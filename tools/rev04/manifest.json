@@ -1,5 +1,5 @@
 {
- "surum": "25a1485db225",
+ "surum": "d47ea4fc597b",
  "paketler": {
   "esya": {
    "bayt": 1598004,
@@ -8,6 +8,30 @@
   "kahraman": {
    "bayt": 1395926,
    "sha256": "c3fd8c9077358d6a7d4909eb8870119787d6fe90458ae5bf416df915b66f683a"
+  },
+  "kisi": {
+   "bayt": 693284,
+   "sha256": "fb3ac9b1d1748ccbcbd23626192d594af41b759edad4440bcd1b3d5250de8b06"
+  },
+  "vfx": {
+   "bayt": 1111586,
+   "sha256": "d32330bf746ec2266f30ab1fba7b199052a37d23a2d3a4f1a5b72d6910dd49ae"
+  },
+  "yaratik1": {
+   "bayt": 1679140,
+   "sha256": "227abf9d62523bc15f45af0411cb54555dcbb01e093dc8b49f1e196797fbae20"
+  },
+  "yaratik2": {
+   "bayt": 1538558,
+   "sha256": "905e4b641e1702002f9e09b533f4ca8f20e11caec007087488d6b5826c95501d"
+  },
+  "yaratik3": {
+   "bayt": 2045324,
+   "sha256": "15a75bec7e5e46d683476f499d88c86813e746d09cd579cde17d7334580e0dd1"
+  },
+  "yaratik4": {
+   "bayt": 2772354,
+   "sha256": "da5f5f2995cbc26914cadda5d74eadf2886478ff5464452e40f7af6b29ba0f31"
   },
   "yetenek": {
    "bayt": 1011972,
@@ -5039,6 +5063,4640 @@
    "ofset": 1388140,
    "uzunluk": 7786,
    "yayin_sha256": "afa7d0852cae43fcfd41761a7f7bf6177a2d39db393679360c306ca4eccecc3f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "npc:halvor",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_full_768.webp",
+   "kaynak_sha256": "36949ea1617d8fddb55ef503044dd6a0c6d594be1520dee95745112cba48daff",
+   "boyut": [
+    528,
+    704
+   ],
+   "paket": "kisi",
+   "ofset": 0,
+   "uzunluk": 56710,
+   "yayin_sha256": "8c5bc1c4c6290645977e131a022c055dd11754ae6150ee7a23376dc957a95182",
+   "bayt_ayni": false
+  },
+  {
+   "k": "npc:halvor-yuz",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P032_npc_tuccar_halvor_portrait_256.webp",
+   "kaynak_sha256": "afffa73f09efdc3f2b46864f4387f4f8f7f72cbc9b35414dd6ae0afc511280e0",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 56710,
+   "uzunluk": 23854,
+   "yayin_sha256": "afffa73f09efdc3f2b46864f4387f4f8f7f72cbc9b35414dd6ae0afc511280e0",
+   "bayt_ayni": true
+  },
+  {
+   "k": "npc:npc_silahci-yuz",
+   "kaynak": "KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_silahci-yuz_256.webp",
+   "kaynak_sha256": "ae24cbcf8dc05713d02c333710005b65993c0a8d8372077f4b760d156ecce368",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 80564,
+   "uzunluk": 15238,
+   "yayin_sha256": "a5764a8fece366878e625ac56c46b152c744c9893794224d77d217ebccb10372",
+   "bayt_ayni": false
+  },
+  {
+   "k": "npc:npc_takici-yuz",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P035_npc_taki_saticisi_portrait_256.webp",
+   "kaynak_sha256": "f7c528f7f2dd61068955846cba1123ef973bde9f63a2374b58bb31256bb35b94",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 95802,
+   "uzunluk": 19110,
+   "yayin_sha256": "f7c528f7f2dd61068955846cba1123ef973bde9f63a2374b58bb31256bb35b94",
+   "bayt_ayni": true
+  },
+  {
+   "k": "npc:npc_zirhci-yuz",
+   "kaynak": "KAPANIS/03_EKSIK_6_AKTIF_NPC/npc_zirhci-yuz_256.webp",
+   "kaynak_sha256": "55704e2784bf79f0552af12f42c868211de90f4660e3e4b40bbf5a3011bf7e45",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 114912,
+   "uzunluk": 16596,
+   "yayin_sha256": "9ac4f2a428a0e28329cc7179dcc5a9000d9159f72f85b15981c0ce005c155277",
+   "bayt_ayni": false
+  },
+  {
+   "k": "npc:yashka",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_full_768.webp",
+   "kaynak_sha256": "2d3e9630251298b0df56c7dc9448f07c65a3670a4a06ec2a64cec2e8c7ed85e6",
+   "boyut": [
+    528,
+    704
+   ],
+   "paket": "kisi",
+   "ofset": 131508,
+   "uzunluk": 65390,
+   "yayin_sha256": "8817094e79d096293e8a72b027b3f0b3dc6074246562a6b69491e22e2f07ed2a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "npc:yashka-yuz",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P031_npc_saman_yashka_portrait_256.webp",
+   "kaynak_sha256": "48f368a8098f7ed3e1bb415bae0a54f510508374ea012832a6c84f7a473ac05d",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 196898,
+   "uzunluk": 27348,
+   "yayin_sha256": "48f368a8098f7ed3e1bb415bae0a54f510508374ea012832a6c84f7a473ac05d",
+   "bayt_ayni": true
+  },
+  {
+   "k": "rozet:agu",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_agu_256.webp",
+   "kaynak_sha256": "f42c821c7e8c15c8477536417ff5ed05d2da3ed772eec64616ac76d8699bd9f6",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 224246,
+   "uzunluk": 21834,
+   "yayin_sha256": "f42c821c7e8c15c8477536417ff5ed05d2da3ed772eec64616ac76d8699bd9f6",
+   "bayt_ayni": true
+  },
+  {
+   "k": "rozet:bozan",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_lanet_256.webp",
+   "kaynak_sha256": "f091fd66611cad8021337a24b521af02fad37355734c2e043a93551b1cd73de8",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 246080,
+   "uzunluk": 19186,
+   "yayin_sha256": "f091fd66611cad8021337a24b521af02fad37355734c2e043a93551b1cd73de8",
+   "bayt_ayni": true
+  },
+  {
+   "k": "rozet:nisanci",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_rogue_nisanci_256.webp",
+   "kaynak_sha256": "79a4d60a3935d2475f6d019553876799fe4aefb58c0e17b8a64fa43863aa566e",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 265266,
+   "uzunluk": 18684,
+   "yayin_sha256": "79a4d60a3935d2475f6d019553876799fe4aefb58c0e17b8a64fa43863aa566e",
+   "bayt_ayni": true
+  },
+  {
+   "k": "rozet:otaci",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_priest_kutsama_256.webp",
+   "kaynak_sha256": "415cfb83e97abd77514e3bac1eabfb4a96f0a2d65378f6cbc30b15c90bcd3223",
+   "boyut": [
+    120,
+    120
+   ],
+   "paket": "kisi",
+   "ofset": 283950,
+   "uzunluk": 7270,
+   "yayin_sha256": "b43d60826c701024fadba161acf303d690ff8ecaef10117a28bebaed720477f5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "rozet:sur",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_sur_256.webp",
+   "kaynak_sha256": "e38b2ee8c512b1cd3c59ded110a626a8fd82faf5b1d2dd88e8d0cba649c13365",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 291220,
+   "uzunluk": 18636,
+   "yayin_sha256": "e38b2ee8c512b1cd3c59ded110a626a8fd82faf5b1d2dd88e8d0cba649c13365",
+   "bayt_ayni": true
+  },
+  {
+   "k": "rozet:yaran",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek4b_8_uzmanlik_rozeti/badge_spec_warrior_yaran_256.webp",
+   "kaynak_sha256": "eebb17a0a0d971424539feef3e200cd5c519bb0ab240b98d8be3c2d43699cb4d",
+   "boyut": [
+    256,
+    256
+   ],
+   "paket": "kisi",
+   "ofset": 309856,
+   "uzunluk": 19694,
+   "yayin_sha256": "eebb17a0a0d971424539feef3e200cd5c519bb0ab240b98d8be3c2d43699cb4d",
+   "bayt_ayni": true
+  },
+  {
+   "k": "yoldas:elentha_aslan",
+   "kaynak": "TABAN/02_PARTI_A_DESTAN_SAFIR_ASLAN/04_Yoldas_Safir_Aslan_512.webp",
+   "kaynak_sha256": "52778dfbb5663b3d9b377307904c0d36d601511a46c1be16ff9b6392f7f3fc08",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "kisi",
+   "ofset": 329550,
+   "uzunluk": 62108,
+   "yayin_sha256": "52778dfbb5663b3d9b377307904c0d36d601511a46c1be16ff9b6392f7f3fc08",
+   "bayt_ayni": true
+  },
+  {
+   "k": "yoldas:elentha_at",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P061_yoldas_zirhli_savas_ati_full_512.webp",
+   "kaynak_sha256": "957ccd2fa9bdc30e0babea651c405bf7a729b9dad4626f802058398fb996b9e8",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "kisi",
+   "ofset": 391658,
+   "uzunluk": 60126,
+   "yayin_sha256": "957ccd2fa9bdc30e0babea651c405bf7a729b9dad4626f802058398fb996b9e8",
+   "bayt_ayni": true
+  },
+  {
+   "k": "yoldas:elentha_sahin",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P062_yoldas_gumus_sahin_full_512.webp",
+   "kaynak_sha256": "7c3974a0d107709e78f0b8c6ce3b0a1ee9ddd9ef9e6c60c056c076e5b26a8a99",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "kisi",
+   "ofset": 451784,
+   "uzunluk": 59930,
+   "yayin_sha256": "7c3974a0d107709e78f0b8c6ce3b0a1ee9ddd9ef9e6c60c056c076e5b26a8a99",
+   "bayt_ayni": true
+  },
+  {
+   "k": "yoldas:kragmir_domuz",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P064_yoldas_demir_yaban_domuzu_full_512.webp",
+   "kaynak_sha256": "08d45ad7087b02b842e2af689194e6ef70abb020ebda7a6b0b67b790ad1fa892",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "kisi",
+   "ofset": 511714,
+   "uzunluk": 58206,
+   "yayin_sha256": "08d45ad7087b02b842e2af689194e6ef70abb020ebda7a6b0b67b790ad1fa892",
+   "bayt_ayni": true
+  },
+  {
+   "k": "yoldas:kragmir_ejder",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P065_yoldas_kul_ejderi_full_512.webp",
+   "kaynak_sha256": "4bb45b89133e7902991fa4f4a8186f586c7473cd7e5400fce88bac8718ec44b7",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "kisi",
+   "ofset": 569920,
+   "uzunluk": 65318,
+   "yayin_sha256": "4bb45b89133e7902991fa4f4a8186f586c7473cd7e5400fce88bac8718ec44b7",
+   "bayt_ayni": true
+  },
+  {
+   "k": "yoldas:kragmir_kurt",
+   "kaynak": "EK_URETIM/03_YOLDAS_VE_NPC_EK3_EK4B/ek3_yoldaslar_ve_temel_npcler/P063_yoldas_kara_savas_kurdu_full_512.webp",
+   "kaynak_sha256": "e03cd3453f5a657c3282672d06656d043eedb55b26bde29c40c9f9d499e7219f",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "kisi",
+   "ofset": 635238,
+   "uzunluk": 58046,
+   "yayin_sha256": "e03cd3453f5a657c3282672d06656d043eedb55b26bde29c40c9f9d499e7219f",
+   "bayt_ayni": true
+  },
+  {
+   "k": "vfx:01_steel_slash",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_01_steel_slash_512.webp",
+   "kaynak_sha256": "9539e6136fa952640cc5ef17ca5e17258bb06dcb824feca6f0cd265127bb4957",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 0,
+   "uzunluk": 36352,
+   "yayin_sha256": "acedf26a474fee590b3016976f515eab17b4951e24072050455057431c2b8f5b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:02_venom_cross",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_02_venom_cross_512.webp",
+   "kaynak_sha256": "59b8d953c6354a30e1c0dacd8abd1ddb1e10f861fe40c63b430db73c6b5f1941",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 36352,
+   "uzunluk": 47014,
+   "yayin_sha256": "2a7d99ba799a91f00214c9594a30d51aa964b288b95b31bfc17199fbaabad956",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:03_heavy_impact",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_03_heavy_impact_512.webp",
+   "kaynak_sha256": "88e8fe89693bc78a7b3b676cc791c2a7408003f0123b5a4c1996dc019ad91668",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 83366,
+   "uzunluk": 62988,
+   "yayin_sha256": "fcc51952f1947ff186e825ba5784a6b78b1bbf23e20b59eafa5d4887231d4d3a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:04_arrow_pierce",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_04_arrow_pierce_512.webp",
+   "kaynak_sha256": "ddeb7d16af156a8d704e55efecd23cd96e9154ae3aaf48b210334928c4fac70d",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 146354,
+   "uzunluk": 45464,
+   "yayin_sha256": "c572a7caee36cf121d44a13b9f4888f1db95e268afdaeb9ecbc37a9ec1629e9c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:05_fire_burst",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_05_fire_burst_512.webp",
+   "kaynak_sha256": "692bdd3ebf6d7342d44f4b4a540805b215c484aa960175958ca44dedfabd50f1",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 191818,
+   "uzunluk": 67984,
+   "yayin_sha256": "1bac298dcc0a76d13adcc711a283c1595e7cfe98f93fe1f276b27b1bb4c4452d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:06_frost_shatter",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_06_frost_shatter_512.webp",
+   "kaynak_sha256": "77ec05b4bd67492d02c8878e3dc8665f18be703606985fa1f68e3bee4fedfbc3",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 259802,
+   "uzunluk": 87278,
+   "yayin_sha256": "e17625e67e2318ca56513f875a340b2eb1da2b6ce24dbbfd90868aa25005ed56",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:07_lightning_bolt",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_07_lightning_bolt_512.webp",
+   "kaynak_sha256": "ba64def8266f50e0389c09f1703bdae1bdabbe54b5292a2c685f0142b184d0a8",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 347080,
+   "uzunluk": 62950,
+   "yayin_sha256": "de24d87909b48c80fa64eeed175d925c728c30abc42e3d7721c27336ce164449",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:08_poison_cloud",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_08_poison_cloud_512.webp",
+   "kaynak_sha256": "010f2baa151a8f33c460cc75a18bff6fe24947b9465e507d0c110e527a7e40db",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 410030,
+   "uzunluk": 61186,
+   "yayin_sha256": "4599483d124b1a61404f7b53e94d1c6413ab79d291e70318fbe62a73dc4802d1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:09_holy_heal_pillar",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_09_holy_heal_pillar_512.webp",
+   "kaynak_sha256": "0712ea3e9e2c8b394f5009ae3b8d97d47f08979c490044e2e34899a315536115",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 471216,
+   "uzunluk": 56894,
+   "yayin_sha256": "ceae9ab4ac51ad7a28885564d9ce53406ca19ddda7c2a942c7600fc56d94d1d1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:10_arcane_shield_dome",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_10_arcane_shield_dome_512.webp",
+   "kaynak_sha256": "8736550da1aa215887aa1f85e16506e49d4767735d38bdb5a68f4d4278d3f176",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 528110,
+   "uzunluk": 64086,
+   "yayin_sha256": "6ee2cffa119004f0b8d7b605c046320de954aa8e2be1e01c136a3e2fefa7ee7b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:11_crit_starburst",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_11_crit_starburst_512.webp",
+   "kaynak_sha256": "ca107950764f351ff80738c574666b78fcc9cb92a61901e75dde871553ed9740",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 592196,
+   "uzunluk": 48266,
+   "yayin_sha256": "42bf6697c360f8925fc04a17c2cd95e52380d177ad60bcbad6c2283818134186",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:12_shadow_curse_ring",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_12_shadow_curse_ring_512.webp",
+   "kaynak_sha256": "1d8c2819f5d1ebfd1354cc4f4f1c0ddc969d39ff5b50e7726711103d0e572783",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 640462,
+   "uzunluk": 51174,
+   "yayin_sha256": "9ad00199fcfadaa38b1453361f7b95691eabd9d79032439483fa1f27cc403e21",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:13_blood_rend",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_13_blood_rend_512.webp",
+   "kaynak_sha256": "7e7b615aaf1f3ef37be16ec29bdaa3e51f9994d78ef36d3bc67355df1d9b6825",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 691636,
+   "uzunluk": 64826,
+   "yayin_sha256": "27fd8cc1bd027911d3622555136ea74899b7a0bd27b0a9581af4b4d2602e09c4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:14_earth_shockwave",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_14_earth_shockwave_512.webp",
+   "kaynak_sha256": "f0498622881fe27a22b489641ce724030a4d5061ef358ec3f8d67ccb9aad33af",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 756462,
+   "uzunluk": 62396,
+   "yayin_sha256": "cd46617b61ace859cc18dad4ba0d18dcd7d0f4f7098db3d27a3178e7edb1f735",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:15_levelup_radiance",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_15_levelup_radiance_512.webp",
+   "kaynak_sha256": "44930f00be3a50fd75c0a3a249055c56ec7f6cdbc97b749b9555409efbcc6782",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 818858,
+   "uzunluk": 55682,
+   "yayin_sha256": "0f2af9e7b8c519466a89e0f3ab5516fb96d0922fa024e2c4f23901c8e4955160",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:16_boss_enrage_aura",
+   "kaynak": "EK_URETIM/08_MODULER_VFX_P071_P075/vfx_16_boss_enrage_aura_512.webp",
+   "kaynak_sha256": "6a70e7ca039f3f918ca093926fa4fa7e62cc33683d8bb569fde407783891dfbe",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 874540,
+   "uzunluk": 39306,
+   "yayin_sha256": "0b709f175448b3c8840dfc43407c3064f7637f7f772f101ae749f380987b0713",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:boss_phase2_aura",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_boss_phase2_aura_512.webp",
+   "kaynak_sha256": "bbd7528b758cf95ee6febc062d4e4f078657293ac588439d53186f102f2b6655",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 913846,
+   "uzunluk": 36906,
+   "yayin_sha256": "bc4ff901912e0dee5da16c31c1cb4699465bd8c60412591cfc32f86f5e7e8ed7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:boss_telegraph_ring",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_boss_telegraph_ring_512.webp",
+   "kaynak_sha256": "06c5d60a4414cd47fa85db856423dea74be58110f7ed15c5d7b6af908a106d45",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 950752,
+   "uzunluk": 48962,
+   "yayin_sha256": "9f074c571f4e7d0464529b97e4eb2ede92cc78662c2a8fb827059102e5381c15",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:guard_ward_ring",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_guard_ward_ring_512.webp",
+   "kaynak_sha256": "3ffc2068fcd89144e8d8a7a980ba223ffe002f98ab66a0376c1cf5ecacf9af78",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 999714,
+   "uzunluk": 59964,
+   "yayin_sha256": "a89bd90f11ee728ec2fa735cbfb974cba6fb32b9c5be81f7d97684093af150bf",
+   "bayt_ayni": false
+  },
+  {
+   "k": "vfx:hit_recoil_flash",
+   "kaynak": "KAPANIS/05_AFISLER_TASLAR_VE_SAVAS_VFX_KATMANLARI/vfx_hit_recoil_flash_512.webp",
+   "kaynak_sha256": "4d0da19295c11b8fa8fb6215af4251b905f346c41d688030051f6c063fa29091",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "vfx",
+   "ofset": 1059678,
+   "uzunluk": 51908,
+   "yayin_sha256": "7e7958ea398622c8b6128e06a272087e2bcfba8277bcf540aa67c44dbc0d06fa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bandicoot",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M002_bandicoot_512px.webp",
+   "kaynak_sha256": "a6626d814071e4808400ec7c7b863f18487ee2089ddc1f00f34d6ea8ff1bf1c9",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 0,
+   "uzunluk": 40532,
+   "yayin_sha256": "6a0f36a0a5ce8eb7a87c978aefc88c27c455babfb280a8095f873cce822ae234",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bandicoot:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M002_bandicoot_512px.webp",
+   "kaynak_sha256": "a6626d814071e4808400ec7c7b863f18487ee2089ddc1f00f34d6ea8ff1bf1c9",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 40532,
+   "uzunluk": 7206,
+   "yayin_sha256": "4f125e5ab76d828b639e14dbc1bb043d34d0b9e3d75a54804b69b76296441e0e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:blood_worm",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M009_blood_worm_512px.webp",
+   "kaynak_sha256": "d52aa52ffe80fa4ed4617df3694e6b8e14584aa3376040908a7d650a3f60f0d2",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 47738,
+   "uzunluk": 40598,
+   "yayin_sha256": "4c90381f3d4a25460126174066536b133300305930cf749ef140994e70d5bdfa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:blood_worm:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M009_blood_worm_512px.webp",
+   "kaynak_sha256": "d52aa52ffe80fa4ed4617df3694e6b8e14584aa3376040908a7d650a3f60f0d2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 88336,
+   "uzunluk": 6634,
+   "yayin_sha256": "862bd08b5aaf6cf028e6d9b3e7d779dfd69ea92aefa043f6b1b7db42ab2296fe",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bugbear",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M018_bugbear_512px.webp",
+   "kaynak_sha256": "8de2bfcf71dda07a9966cedb0c883e61a2c07bde715e64009d6d99ead26ba904",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 94970,
+   "uzunluk": 43180,
+   "yayin_sha256": "ced810a4bdca3bfaf69b9de80b61b2ce66b2bc9a59f912624cac86e42584c76f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bugbear:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M018_bugbear_512px.webp",
+   "kaynak_sha256": "8de2bfcf71dda07a9966cedb0c883e61a2c07bde715e64009d6d99ead26ba904",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 138150,
+   "uzunluk": 7890,
+   "yayin_sha256": "afe49cf54c798809addf8caddf8fa32d4956be7563e67d3932a36b42e2fe764c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:burning_skeleton",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M022_burning_skeleton_512px.webp",
+   "kaynak_sha256": "4b9e774370d4b3d064350de6363a7abf0eda88a795e6a59d80cbd3768e89ea7c",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 146040,
+   "uzunluk": 51124,
+   "yayin_sha256": "bffc144d4f078a8eff81c63aea20990e76bccc22add5409b7f700d2a90866eee",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:burning_skeleton:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M022_burning_skeleton_512px.webp",
+   "kaynak_sha256": "4b9e774370d4b3d064350de6363a7abf0eda88a795e6a59d80cbd3768e89ea7c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 197164,
+   "uzunluk": 9974,
+   "yayin_sha256": "fe4fdf2f1c383d0caf9c4d3002c9b5c02f86b9c5321604c8b2c6dcf881742c08",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:cannibal_bandicoot",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M006_cannibal_bandicoot_512px.webp",
+   "kaynak_sha256": "acd091bc56e589acf70116d98d5227dfec0b6cbdc58278731fa2af00b29b7516",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 207138,
+   "uzunluk": 47172,
+   "yayin_sha256": "61d69002a4424a7312c6fdf85a4a39945f514b18f349bccb59eba6f1a2bb2760",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:cannibal_bandicoot:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M006_cannibal_bandicoot_512px.webp",
+   "kaynak_sha256": "acd091bc56e589acf70116d98d5227dfec0b6cbdc58278731fa2af00b29b7516",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 254310,
+   "uzunluk": 7434,
+   "yayin_sha256": "908e222b82c610c3262968c9a5686bcb2b40863275c5eecd156c63ff0e37f5c4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:cave_leech",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M010_cave_leech_512px.webp",
+   "kaynak_sha256": "993be6149e464031ae4fbf2543ec16c5c7ccc5008e28f8285bc27a6d76f0d827",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 261744,
+   "uzunluk": 29570,
+   "yayin_sha256": "1cc551fb2fff31dc6cf80c6b0c52dfc9aed87b359b1396c37c6c0582aaeaac21",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:cave_leech:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M010_cave_leech_512px.webp",
+   "kaynak_sha256": "993be6149e464031ae4fbf2543ec16c5c7ccc5008e28f8285bc27a6d76f0d827",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 291314,
+   "uzunluk": 6048,
+   "yayin_sha256": "3cfab18e7645b1219e2ae132fe6fa5ff58bc78d8f581380150e41f3eedfecfe5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:devsolucan",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M139_devsolucan_768px.webp",
+   "kaynak_sha256": "7d4773fbf305edcbb9691dd7b6bb9350e8067e547d343a0da465d090621350ad",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik1",
+   "ofset": 297362,
+   "uzunluk": 71596,
+   "yayin_sha256": "cbb83410d9e3a4ec47a50d85453982273f92e7833d4e748d3ea5406536f2f248",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:devsolucan:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M139_devsolucan_768px.webp",
+   "kaynak_sha256": "7d4773fbf305edcbb9691dd7b6bb9350e8067e547d343a0da465d090621350ad",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 368958,
+   "uzunluk": 7526,
+   "yayin_sha256": "73f1a6bdf6a483d4460aa3e723ffc7e5d1eab71575bb46af889b9921cc9d0ae1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dire_wolf",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M025_dire_wolf_512px.webp",
+   "kaynak_sha256": "d2bb89fe0b718b0a36c77853bd4585406301481711b4b202bf1665edc2924292",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 376484,
+   "uzunluk": 50002,
+   "yayin_sha256": "bd3aaa557e2b2a8d207f0fcc0f0f46735e230d4a148bd5e4ecad41f5fa59bdaa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dire_wolf:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M025_dire_wolf_512px.webp",
+   "kaynak_sha256": "d2bb89fe0b718b0a36c77853bd4585406301481711b4b202bf1665edc2924292",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 426486,
+   "uzunluk": 7764,
+   "yayin_sha256": "2f5ed5ce412a17e7a8a8a1edd1f39a7c2070157c32bb15d39f9a4d02c79ac6be",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:earth_worm",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M008_earth_worm_512px.webp",
+   "kaynak_sha256": "9ef98003a1aaf7764dafcd441b2bcb2183b20389a2ee8e9e11e61df55cd622cd",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 434250,
+   "uzunluk": 38682,
+   "yayin_sha256": "764ddfc3cfe6ad66e351071c393b081df731e90d85758414d8dcf3a3d065ea7a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:earth_worm:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M008_earth_worm_512px.webp",
+   "kaynak_sha256": "9ef98003a1aaf7764dafcd441b2bcb2183b20389a2ee8e9e11e61df55cd622cd",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 472932,
+   "uzunluk": 5972,
+   "yayin_sha256": "ab2c33a8c9c478533b8b2aaac60c0b0e79fb3301597f7250396d6e809b9035a4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:gloom_hound",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M027_gloom_hound_512px.webp",
+   "kaynak_sha256": "46f6da6c0a070f155e63ad9b2fc4355a8220f81fd49983ea905d9f880a4bcad1",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 478904,
+   "uzunluk": 53710,
+   "yayin_sha256": "9e7d2e36126e3f600485c8548d3b45fbe603979823eae3bd1fccd96bdbb08d8d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:gloom_hound:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M027_gloom_hound_512px.webp",
+   "kaynak_sha256": "46f6da6c0a070f155e63ad9b2fc4355a8220f81fd49983ea905d9f880a4bcad1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 532614,
+   "uzunluk": 8874,
+   "yayin_sha256": "a2e6d1355d18599ad25de6a8719e124c167a80f11f2b65ba3890c2303d39f2d3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M013_goblin_512px.webp",
+   "kaynak_sha256": "ae6030ee3a14b760103be506e7e306db92f03be8f219c5797c880fd99eef070c",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 541488,
+   "uzunluk": 39328,
+   "yayin_sha256": "04c90dd389f2fd4c05cc7ed7b4897b44c40e01a0ede2c405ed8ce3336d11710b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M013_goblin_512px.webp",
+   "kaynak_sha256": "ae6030ee3a14b760103be506e7e306db92f03be8f219c5797c880fd99eef070c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 580816,
+   "uzunluk": 6780,
+   "yayin_sha256": "3d3d4429f9ce2ac8e9fba44e9468ccfac4f91667773e6ade62ddd611987acba8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin_bouncer",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M014_goblin_bouncer_512px.webp",
+   "kaynak_sha256": "073c3c696d6c168abb7e80a6a2686e815fbd55783737872c1ac6db1fbf7477c4",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 587596,
+   "uzunluk": 37440,
+   "yayin_sha256": "1edce340d3c2588f21c3377914b45445f5d1897f3458667c013cd0d0cb87f046",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin_bouncer:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M014_goblin_bouncer_512px.webp",
+   "kaynak_sha256": "073c3c696d6c168abb7e80a6a2686e815fbd55783737872c1ac6db1fbf7477c4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 625036,
+   "uzunluk": 5770,
+   "yayin_sha256": "30a7ee701f34f024228ebff0d30b0a1094d0271f52bb7fd008698a231c833d57",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin_juggler",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M017_goblin_juggler_512px.webp",
+   "kaynak_sha256": "71c023975505d8e6f3146c2165a35a79d878a90aacee0da6f217ada16a258095",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 630806,
+   "uzunluk": 39114,
+   "yayin_sha256": "18081706e6c79bc6aad163355b052b9e39d36cfd14036d882a0b86f0fefe6657",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin_juggler:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M017_goblin_juggler_512px.webp",
+   "kaynak_sha256": "71c023975505d8e6f3146c2165a35a79d878a90aacee0da6f217ada16a258095",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 669920,
+   "uzunluk": 8538,
+   "yayin_sha256": "ea7cd18482c4066c4208f6eb8856f5a1ea70de75fd4c85c259b53b71f425bc53",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin_necromancer",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M015_goblin_necromancer_512px.webp",
+   "kaynak_sha256": "0d9b6bdcc64a22d5237866da89e1c2acc90197624aa00ba18398c3196cf90c98",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 678458,
+   "uzunluk": 36722,
+   "yayin_sha256": "950a2d78172224bbd5f9d7de288ff8b09428ce5ac46dd70bfb6c8ce596de6317",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:goblin_necromancer:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M015_goblin_necromancer_512px.webp",
+   "kaynak_sha256": "0d9b6bdcc64a22d5237866da89e1c2acc90197624aa00ba18398c3196cf90c98",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 715180,
+   "uzunluk": 8616,
+   "yayin_sha256": "133cfbc0b31d2b44ad3d42850962d87a3ea9e3ffbefffc00c0ebe10316d0c052",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:hell_hound",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M028_hell_hound_512px.webp",
+   "kaynak_sha256": "09bb70894ebbfbd4e32f0d8f73eec9b2a065a6313da542c308cb0a265b6d70d1",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 723796,
+   "uzunluk": 45948,
+   "yayin_sha256": "9e3921ca585f8341dd3ca05b6f55ef17f11834250477b04d2b865be0b1f6d2f1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:hell_hound:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M028_hell_hound_512px.webp",
+   "kaynak_sha256": "09bb70894ebbfbd4e32f0d8f73eec9b2a065a6313da542c308cb0a265b6d70d1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 769744,
+   "uzunluk": 7746,
+   "yayin_sha256": "b8630a6b9104ba0d909d4f743690041163bcf64c35a7ec7636a0ed5a347830cd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:hobgoblin",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M019_hobgoblin_512px.webp",
+   "kaynak_sha256": "f8c16a8ec952781428d5d3790dfc6ff705e0cd01dc8ae91e50ce95174e9e9d6c",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 777490,
+   "uzunluk": 32674,
+   "yayin_sha256": "ad594d152778c5c1c75a73a27c07fc81e8195d495c92229d67e06751ada70e9f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:hobgoblin:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M019_hobgoblin_512px.webp",
+   "kaynak_sha256": "f8c16a8ec952781428d5d3790dfc6ff705e0cd01dc8ae91e50ce95174e9e9d6c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 810164,
+   "uzunluk": 6666,
+   "yayin_sha256": "a23c2e57f1ed591b98b81c09897488a15ea208ae32d8aef2e958c26d9b4f33ac",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:karaduman",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M145_karaduman_768px.webp",
+   "kaynak_sha256": "8159603878b99711d11bef453079784dadf44deb9391a47f46ca2d2ddc098cc5",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik1",
+   "ofset": 816830,
+   "uzunluk": 70300,
+   "yayin_sha256": "aa2caf3d19313b7df1725ca6a19e31258c3fc81ce2a66317f80b9c65d71d7a57",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:karaduman:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M145_karaduman_768px.webp",
+   "kaynak_sha256": "8159603878b99711d11bef453079784dadf44deb9391a47f46ca2d2ddc098cc5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 887130,
+   "uzunluk": 9256,
+   "yayin_sha256": "df327b8ac034a6482490694d9a295b2697b570f46576929615bee1054b251fd0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:kobold",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M016_kobold_512px.webp",
+   "kaynak_sha256": "8c369851cf54f917ac8ccd9e26f25fcee0ef6b106af646b747b6910719ce5a9e",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 896386,
+   "uzunluk": 36114,
+   "yayin_sha256": "8fe924e8b4d0b90dc75a816c49987575ba7958004e55ead9426a3a2fc87f033c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:kobold:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M016_kobold_512px.webp",
+   "kaynak_sha256": "8c369851cf54f917ac8ccd9e26f25fcee0ef6b106af646b747b6910719ce5a9e",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 932500,
+   "uzunluk": 7354,
+   "yayin_sha256": "527e1e0f9dbe0665a104cdbb11462140dfd61ad6a40397fd0af25928a866b692",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:rabbit",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M146_rabbit_512px.webp",
+   "kaynak_sha256": "ed054192a8f29dc9e420bc7c30f79b2b89192c454b3a8f52451b09f054c9b7a2",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 939854,
+   "uzunluk": 47228,
+   "yayin_sha256": "d5fdea419a17b165fad0251f91fb992618383cf78db8cfedadacb791b197a289",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:rabbit:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M146_rabbit_512px.webp",
+   "kaynak_sha256": "ed054192a8f29dc9e420bc7c30f79b2b89192c454b3a8f52451b09f054c9b7a2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 987082,
+   "uzunluk": 9134,
+   "yayin_sha256": "2a1a09f208ca8af6b8842a3fc7115732890d659b23e75efd20cd536f5d1230d4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:rabid_bandicoot",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M004_rabid_bandicoot_512px.webp",
+   "kaynak_sha256": "934985f6753392758c2bad828b2685b52bbd644be7b54dc327776c538bf2743e",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 996216,
+   "uzunluk": 45108,
+   "yayin_sha256": "4d08785951158902236094efdd3dddfeae84814355da079604d9df7839b330fd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:rabid_bandicoot:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M004_rabid_bandicoot_512px.webp",
+   "kaynak_sha256": "934985f6753392758c2bad828b2685b52bbd644be7b54dc327776c538bf2743e",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1041324,
+   "uzunluk": 9002,
+   "yayin_sha256": "54086b02fef40d1dc4186f68a5764b95ae63d6b6fe37f5f92f790d04aa4e565f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:scavenger_bandicoot",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M005_scavenger_bandicoot_512px.webp",
+   "kaynak_sha256": "e576e391e6dc7e842b8b40f61cd395336918512de30e99634ca7a3767c3dfe71",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1050326,
+   "uzunluk": 46382,
+   "yayin_sha256": "7bbeef462f2b06431c7643d203a0e30bb12700339fd5809984fbbf8bb04ce6cd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:scavenger_bandicoot:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M005_scavenger_bandicoot_512px.webp",
+   "kaynak_sha256": "e576e391e6dc7e842b8b40f61cd395336918512de30e99634ca7a3767c3dfe71",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1096708,
+   "uzunluk": 8166,
+   "yayin_sha256": "5e177d936074084ac747cbe3151bf6c55559415f4a781f21934d0f4032a50444",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M020_skeleton_512px.webp",
+   "kaynak_sha256": "e8832acf1848d745dd944443dc8f5fe5cde6faf737daddfe54278845ae5e11b6",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1104874,
+   "uzunluk": 33788,
+   "yayin_sha256": "23d040a86dfb741eec66628f967cb885acec3f0eade45654e3246cd3a3357a6c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M020_skeleton_512px.webp",
+   "kaynak_sha256": "e8832acf1848d745dd944443dc8f5fe5cde6faf737daddfe54278845ae5e11b6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1138662,
+   "uzunluk": 8106,
+   "yayin_sha256": "1ddafcdf7c1d773bbdf37e2590d8e36caffd81ed00192cfe67badb4907c981bb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_champion",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M024_skeleton_champion_512px.webp",
+   "kaynak_sha256": "405afa8263c0f800ec3a941a077300c624ddbf6b012cfaf14cfb8e2a827685ed",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1146768,
+   "uzunluk": 32620,
+   "yayin_sha256": "d814d77cca5d6f3900c3477793c84b5a04c1d20408de21b49e7c85cb35fb8cea",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_champion:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M024_skeleton_champion_512px.webp",
+   "kaynak_sha256": "405afa8263c0f800ec3a941a077300c624ddbf6b012cfaf14cfb8e2a827685ed",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1179388,
+   "uzunluk": 7826,
+   "yayin_sha256": "e193ac6cd8bcfd6edeaec23cc9886ed655ef4ea5b6266f68fc1bf7c734bd6fb7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_knight",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M023_skeleton_knight_512px.webp",
+   "kaynak_sha256": "ebb41fe88b1f731e03d9fa2d8db0910d47a3a9a45fa2dd8ec85d88d3f00e9dd5",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1187214,
+   "uzunluk": 34784,
+   "yayin_sha256": "4edcd88f8636cc3c7d7840d80a79ba926af9cfd65169f0185fd50310756a8c7f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_knight:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M023_skeleton_knight_512px.webp",
+   "kaynak_sha256": "ebb41fe88b1f731e03d9fa2d8db0910d47a3a9a45fa2dd8ec85d88d3f00e9dd5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1221998,
+   "uzunluk": 5974,
+   "yayin_sha256": "6fc17089c429156485e73351b7c319ee3594d8b276ef6e35bd24f0045d2a9172",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_warrior",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M021_skeleton_warrior_512px.webp",
+   "kaynak_sha256": "d2ff563b9218620835f094a3b22ae3cd72e8010c7955aa4dde2ec078d87b899f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1227972,
+   "uzunluk": 30722,
+   "yayin_sha256": "8782cc6262a6c3c0fcb347bf00ddc9f3b11064d34a528346b9ccc93488507899",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_warrior:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M021_skeleton_warrior_512px.webp",
+   "kaynak_sha256": "d2ff563b9218620835f094a3b22ae3cd72e8010c7955aa4dde2ec078d87b899f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1258694,
+   "uzunluk": 7164,
+   "yayin_sha256": "f5dcc595fcb1c83f5d6bb6fdcd7387a005fa3ce17ace923f73b5fb55ba0dd432",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:small_bandicoot",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M001_small_bandicoot_512px.webp",
+   "kaynak_sha256": "9a1a8c4106add2f7002f74a7dfc30a350828cba924fc7e4e69517597c0ecd2c6",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1265858,
+   "uzunluk": 35758,
+   "yayin_sha256": "48e957043c461d8e09524ff8e329262baa39f3134ed8a803de71a40f351896fa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:small_bandicoot:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M001_small_bandicoot_512px.webp",
+   "kaynak_sha256": "9a1a8c4106add2f7002f74a7dfc30a350828cba924fc7e4e69517597c0ecd2c6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1301616,
+   "uzunluk": 6396,
+   "yayin_sha256": "b96be8b5a024e856bfd91766e803ea45a15ea6239c823904cd216800dbdb5135",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:snatcher",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M012_snatcher_512px.webp",
+   "kaynak_sha256": "2cceddabe1da2d58998b247940cdbb763477d5c5dc0c7729b2edd954b8247019",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1308012,
+   "uzunluk": 38814,
+   "yayin_sha256": "ce17f4902d134da23692c4ec9ce2683b774391e02936af7ade67b14a86ab4873",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:snatcher:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M012_snatcher_512px.webp",
+   "kaynak_sha256": "2cceddabe1da2d58998b247940cdbb763477d5c5dc0c7729b2edd954b8247019",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1346826,
+   "uzunluk": 6006,
+   "yayin_sha256": "11bcdfcd4913c8b400b8e76ee7a17ec6042259b2a4686365ac38c37a361736b5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tepegoz",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M142_tepegoz_768px.webp",
+   "kaynak_sha256": "f95b97fa42fac60dab17d9ef7279f72ee569918f3eb1fefa7a62af0fa51b283f",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik1",
+   "ofset": 1352832,
+   "uzunluk": 58852,
+   "yayin_sha256": "af485ab0db09d059b08b13656d8521a79a69bedf37319f25f58af8d206ab5ecf",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tepegoz:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M142_tepegoz_768px.webp",
+   "kaynak_sha256": "f95b97fa42fac60dab17d9ef7279f72ee569918f3eb1fefa7a62af0fa51b283f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1411684,
+   "uzunluk": 7094,
+   "yayin_sha256": "b463c5b41ff4a240b1ef6170bd165b33e900896f24bd9339f0bbdcad5aa39509",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:werewolf",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M029_werewolf_768px.webp",
+   "kaynak_sha256": "1d639d533f5773c41b67e7d74bfebd3c2e67254fb8e237c9dfa1d85d9ef22484",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik1",
+   "ofset": 1418778,
+   "uzunluk": 61450,
+   "yayin_sha256": "6f951151baf1d7a2e81ae405f71f754cdc33e4135515c6ddb427d3957783e3c1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:werewolf:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M029_werewolf_768px.webp",
+   "kaynak_sha256": "1d639d533f5773c41b67e7d74bfebd3c2e67254fb8e237c9dfa1d85d9ef22484",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1480228,
+   "uzunluk": 7956,
+   "yayin_sha256": "25ba71c01c419ede71b7f2b53fd37054163001c6c21dfb8dd20f1bde824a07bc",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wild_bandicoot",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M003_wild_bandicoot_512px.webp",
+   "kaynak_sha256": "0da1b12f28238001a8ad67fd449c15f0e678c6b18be15fe321e270c8b2238628",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1488184,
+   "uzunluk": 40472,
+   "yayin_sha256": "e428f0c29d57da93257b25a5ceadb5e929b9d0b879c4318812f0faf6e971128c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wild_bandicoot:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M003_wild_bandicoot_512px.webp",
+   "kaynak_sha256": "0da1b12f28238001a8ad67fd449c15f0e678c6b18be15fe321e270c8b2238628",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1528656,
+   "uzunluk": 7246,
+   "yayin_sha256": "daf330afd6a7afa4842eaad502ab8b961494a0c1828c48ec0110c2a3074cfc2e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wolfhound",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M026_wolfhound_512px.webp",
+   "kaynak_sha256": "dbdd0a8b03e9005014e9d7bb434fc6667292041ebdf0aeaae3b58ce4375a6ebc",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1535902,
+   "uzunluk": 40030,
+   "yayin_sha256": "1c0b0d93e9878ec02efecc6764fed9d4d01bbd6b7bc7829c3b8d300dd56875bb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wolfhound:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M026_wolfhound_512px.webp",
+   "kaynak_sha256": "dbdd0a8b03e9005014e9d7bb434fc6667292041ebdf0aeaae3b58ce4375a6ebc",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1575932,
+   "uzunluk": 8066,
+   "yayin_sha256": "96f1ced57c30912df950b5181332a932ea7039d839aabb4dad46fa619a6c07c3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wood_leech",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M011_wood_leech_512px.webp",
+   "kaynak_sha256": "985b693c39d693b0e1aec4367bc0f32ba2db3cef1789e5613fa3c8ce2a922d6f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1583998,
+   "uzunluk": 43218,
+   "yayin_sha256": "facd6b153be61b1907e74c1045e6acd5ce5ecb0e1247c4cb2038cff9df1f7825",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wood_leech:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M011_wood_leech_512px.webp",
+   "kaynak_sha256": "985b693c39d693b0e1aec4367bc0f32ba2db3cef1789e5613fa3c8ce2a922d6f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1627216,
+   "uzunluk": 7080,
+   "yayin_sha256": "cfd74e30a8f07576ad08fd512599f3054134e5a045b382cb8ab6ed2d92c9493d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:worm",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M007_worm_512px.webp",
+   "kaynak_sha256": "33fec0820a90d3a606dcee372c50c13359e00943cf34cc7f309749fd669977d8",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik1",
+   "ofset": 1634296,
+   "uzunluk": 37234,
+   "yayin_sha256": "9b874ecebfdce3bcb43c1af57f8ffe32d93bffe41d0b3dce3015d7bdc6e7d565",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:worm:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M007_worm_512px.webp",
+   "kaynak_sha256": "33fec0820a90d3a606dcee372c50c13359e00943cf34cc7f309749fd669977d8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik1",
+   "ofset": 1671530,
+   "uzunluk": 7610,
+   "yayin_sha256": "fecd42d10fcf952f6f0aac944aa56b8be06060bd70d62f65138704ee4ce87f3a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ash_knight",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M041_ash_knight_512px.webp",
+   "kaynak_sha256": "b1cd7ddee57fc2d17c50ff50be4c40dfd2db61de036fd58d8057d5eb34782e64",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 0,
+   "uzunluk": 41526,
+   "yayin_sha256": "57046718b678339c1851ab40b9f3631e8613acf42389cfbfba515b31b93e738a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ash_knight:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M041_ash_knight_512px.webp",
+   "kaynak_sha256": "b1cd7ddee57fc2d17c50ff50be4c40dfd2db61de036fd58d8057d5eb34782e64",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 41526,
+   "uzunluk": 8514,
+   "yayin_sha256": "dae7c2c56ae1989fcccd870bf0574475943910428a88ecd62647d98ff1a39d02",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:black_widow",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M032_black_widow_512px.webp",
+   "kaynak_sha256": "2114a3343461f07205e7a8699b7c8b1a24943d218ebf4a17e0e5c7baca32e193",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 50040,
+   "uzunluk": 36588,
+   "yayin_sha256": "c52e1749f3ef0c611d6d8151e0e0bc867cf7199695f905028684c292b73bb6b7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:black_widow:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M032_black_widow_512px.webp",
+   "kaynak_sha256": "2114a3343461f07205e7a8699b7c8b1a24943d218ebf4a17e0e5c7baca32e193",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 86628,
+   "uzunluk": 6922,
+   "yayin_sha256": "94c65497355d210a8e95bd8c13a09f372d98610b981f5a109eeb748d270fb914",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_stone",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M051_dark_stone_512px.webp",
+   "kaynak_sha256": "2264d5f09277f18af1215b3fcb34e3a94a2dbde7feb1369530de3423e7a34a87",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 93550,
+   "uzunluk": 47302,
+   "yayin_sha256": "a58f1b7dd0d723969a32db5a7960c122732399d887c9c967be30eb9534e2f098",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_stone:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M051_dark_stone_512px.webp",
+   "kaynak_sha256": "2264d5f09277f18af1215b3fcb34e3a94a2dbde7feb1369530de3423e7a34a87",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 140852,
+   "uzunluk": 9140,
+   "yayin_sha256": "dcac8c25e07eadc02c61ff736bb48b4291bdf39ae0e23d9fbd2bd29d9a999a71",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:decayed_zombie",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M039_decayed_zombie_512px.webp",
+   "kaynak_sha256": "5f2a57e677ebb17d27cc79dac8344241927e9294268d3406acb1fa059bfd8f14",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 149992,
+   "uzunluk": 42282,
+   "yayin_sha256": "f526b70aaf04aa0bd3e8b18f7fdd568c816cdeb99ec4ffc422c65a1b04c0ec8a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:decayed_zombie:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M039_decayed_zombie_512px.webp",
+   "kaynak_sha256": "5f2a57e677ebb17d27cc79dac8344241927e9294268d3406acb1fa059bfd8f14",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 192274,
+   "uzunluk": 6556,
+   "yayin_sha256": "b99ff2db39168dc050ced2364e12aeae44e833dbfb0200ed8872408c3a2501a4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:desert_golem",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M056_desert_golem_512px.webp",
+   "kaynak_sha256": "c5f16220a110d846bd6b59a2215844d0a41b3ff483f47addea0a45912dbfd244",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 198830,
+   "uzunluk": 48180,
+   "yayin_sha256": "0cf15efe5a9fa4f52fadbd1a9da4e51829d5be7cb192b9b1f3d92ba1a74f659f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:desert_golem:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M056_desert_golem_512px.webp",
+   "kaynak_sha256": "c5f16220a110d846bd6b59a2215844d0a41b3ff483f47addea0a45912dbfd244",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 247010,
+   "uzunluk": 8110,
+   "yayin_sha256": "dd425d39a4092ed524555703b82b8d231d0e42e9cd388a5562040f9fc67a3d92",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:flame_rock",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M047_flame_rock_512px.webp",
+   "kaynak_sha256": "6307bcade835117b44cf0cd6dcc81ac5c32498c6c513f92768d71f8c49e725b3",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 255120,
+   "uzunluk": 51716,
+   "yayin_sha256": "6c4c672b124ffbe99decfeadafe575db4ad1caa94fee5d959f38007f2a378b23",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:flame_rock:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M047_flame_rock_512px.webp",
+   "kaynak_sha256": "6307bcade835117b44cf0cd6dcc81ac5c32498c6c513f92768d71f8c49e725b3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 306836,
+   "uzunluk": 8776,
+   "yayin_sha256": "402bdd225313735f4df203a5363c44f3b49c9c22f3c92ae06d3c191a7c65a0a2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:giant_golem",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M052_giant_golem_768px.webp",
+   "kaynak_sha256": "1b7abfa5cae02fb89aadd6152a715ccaa95a02eb0a16c8cb58cb148d31289237",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik2",
+   "ofset": 315612,
+   "uzunluk": 64024,
+   "yayin_sha256": "2f2e6691bc684dd1077afffd1ef782c3a626d2b871b7edbe263a7279a050a0e5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:giant_golem:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M052_giant_golem_768px.webp",
+   "kaynak_sha256": "1b7abfa5cae02fb89aadd6152a715ccaa95a02eb0a16c8cb58cb148d31289237",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 379636,
+   "uzunluk": 7446,
+   "yayin_sha256": "fac407ce08b07c59409da16fd16c13dac83e38fb56eb5731803a77ae46c5ee66",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:giant_rock",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M050_giant_rock_512px.webp",
+   "kaynak_sha256": "e7a00eb1c9b221af09d042358f5b08315c1f965e1ceadc0f4be8f32a0914ea41",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 387082,
+   "uzunluk": 42256,
+   "yayin_sha256": "bf06259df7ccc8e7ad855fba96037f163797637bde743eeecebd3a7dd9c3b1c6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:giant_rock:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M050_giant_rock_512px.webp",
+   "kaynak_sha256": "e7a00eb1c9b221af09d042358f5b08315c1f965e1ceadc0f4be8f32a0914ea41",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 429338,
+   "uzunluk": 7426,
+   "yayin_sha256": "f893c5bfab7bd5c3f63ab5718a0dadd17071dc547f85dbef7355d98eeda616f5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lizardman",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M042_lizardman_512px.webp",
+   "kaynak_sha256": "4ea18bb95693458537c0366dc316c4c99b9edd52acd1740e6cb904af73c7de07",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 436764,
+   "uzunluk": 35928,
+   "yayin_sha256": "1c719ff513a85891c40e5985cbc31544ea42dbd24a91d3af0adb18efbe3761f3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lizardman:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M042_lizardman_512px.webp",
+   "kaynak_sha256": "4ea18bb95693458537c0366dc316c4c99b9edd52acd1740e6cb904af73c7de07",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 472692,
+   "uzunluk": 4980,
+   "yayin_sha256": "3ed315e4009701c6e5b5995a2a7dff060116f433df8d7b31f612092dccded1aa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lizardman_captain",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M046_lizardman_captain_768px.webp",
+   "kaynak_sha256": "99f00292c17e49494b7d13773740bd4d6296199d435c704d9ea761304a513c6f",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik2",
+   "ofset": 477672,
+   "uzunluk": 62764,
+   "yayin_sha256": "ea39c7a1bace123f8e96fa6e59aa53502fbdbc02a7a6d430c98ce16df6199de2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lizardman_captain:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M046_lizardman_captain_768px.webp",
+   "kaynak_sha256": "99f00292c17e49494b7d13773740bd4d6296199d435c704d9ea761304a513c6f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 540436,
+   "uzunluk": 7668,
+   "yayin_sha256": "0c671cf5703ec409a681585d028bd88053f99c204af3a77641746c615a19f544",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lizardman_warrior",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M043_lizardman_warrior_512px.webp",
+   "kaynak_sha256": "aa15d6afe7c5db0b6058258c83232cbcf27aa38466180103e26730c0cf43b959",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 548104,
+   "uzunluk": 41376,
+   "yayin_sha256": "7b0207d02c62bdbfdafaef52e7e735e8d9d1f1be80dd993dcc016c1e8d360240",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lizardman_warrior:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M043_lizardman_warrior_512px.webp",
+   "kaynak_sha256": "aa15d6afe7c5db0b6058258c83232cbcf27aa38466180103e26730c0cf43b959",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 589480,
+   "uzunluk": 5658,
+   "yayin_sha256": "edb5576ab5d975606dc4c730bf244cf4e2fd6ee2e04e7c5303154396d5d53018",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:man_eating_tarantula",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M040_man_eating_tarantula_512px.webp",
+   "kaynak_sha256": "907ebc2b78226e79f2f06735fdd0cf5f19e9af7a1bfaecd744e5f8021257952f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 595138,
+   "uzunluk": 43160,
+   "yayin_sha256": "87c5feecc8543460e51df2c9bfc10371f867e3b60b77e4c7f6f86d8976ca8f12",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:man_eating_tarantula:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M040_man_eating_tarantula_512px.webp",
+   "kaynak_sha256": "907ebc2b78226e79f2f06735fdd0cf5f19e9af7a1bfaecd744e5f8021257952f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 638298,
+   "uzunluk": 7736,
+   "yayin_sha256": "02e7e0615d927623679dfa6d2eb57f32fe442fa4c5492f159d452ede3cc166b8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mudman",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M044_mudman_512px.webp",
+   "kaynak_sha256": "1de62bc6d2e2c19cbf8d266e667ce61d6d177b27c9fb64158ec2b87e9db8ca3f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 646034,
+   "uzunluk": 43078,
+   "yayin_sha256": "58c4f0a09fe24ee28fa533a0438c1f575d04b65298504ecf2c446bc3a72735a6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mudman:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M044_mudman_512px.webp",
+   "kaynak_sha256": "1de62bc6d2e2c19cbf8d266e667ce61d6d177b27c9fb64158ec2b87e9db8ca3f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 689112,
+   "uzunluk": 7092,
+   "yayin_sha256": "08f4111733c0c27ad51ead5311650f8f61e55e8e975bcbf4e35447c74e8f1ca7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:paralyzer",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M034_paralyzer_512px.webp",
+   "kaynak_sha256": "64bf082352cca07bffe1c8373db898f5bddf6455d39d73db42d6bec7d4281172",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 696204,
+   "uzunluk": 48856,
+   "yayin_sha256": "1aec8fcb48626b38d61a84ca508d3f7f12a0ecf10e78a36092c411444cc91119",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:paralyzer:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M034_paralyzer_512px.webp",
+   "kaynak_sha256": "64bf082352cca07bffe1c8373db898f5bddf6455d39d73db42d6bec7d4281172",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 745060,
+   "uzunluk": 5358,
+   "yayin_sha256": "8c00141602c05a06c2c24d56709b8fc7bc7a8b8aabed7ee8ea6d2d26b026ba90",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:pincers_scorpion",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M031_pincers_scorpion_512px.webp",
+   "kaynak_sha256": "396c9cd50e17e4ad99f2bab2b888006720917e6d63b00d3189f351890996c4ea",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 750418,
+   "uzunluk": 44088,
+   "yayin_sha256": "e4e9deed7f618320f232540f9615937a8f7afd14a0b09a286f5eb45f62bceac8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:pincers_scorpion:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M031_pincers_scorpion_512px.webp",
+   "kaynak_sha256": "396c9cd50e17e4ad99f2bab2b888006720917e6d63b00d3189f351890996c4ea",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 794506,
+   "uzunluk": 4724,
+   "yayin_sha256": "ffc647b3744c8b4369b339b1866f2d979ab8c326b58afa2731e65e2b3f19d73e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:rotten_eyes",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M038_rotten_eyes_512px.webp",
+   "kaynak_sha256": "bda01e047791de87f9395ae280a9f6e190a985bc78dd30c5fbbaf28a8e1713b2",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 799230,
+   "uzunluk": 42758,
+   "yayin_sha256": "c9db13e5e4637ea6d3fd49d4995dacdae8535d34db7db2dc3263d8afb7ce4570",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:rotten_eyes:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M038_rotten_eyes_512px.webp",
+   "kaynak_sha256": "bda01e047791de87f9395ae280a9f6e190a985bc78dd30c5fbbaf28a8e1713b2",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 841988,
+   "uzunluk": 8578,
+   "yayin_sha256": "898f136e3234c3cb8645fc25e35dcd59fc639d4d18ebbeed855e1b8eaa2b6de4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:sand_man",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M045_sand_man_512px.webp",
+   "kaynak_sha256": "309733659d3e59dd0673d559806f4e2ce879eceb46144d172e3dcb9dc313a890",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 850566,
+   "uzunluk": 61454,
+   "yayin_sha256": "023b1ed5ba6eb85ab815524b2e9c7a848db859c7c721651f32fbed1bc97a2581",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:sand_man:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M045_sand_man_512px.webp",
+   "kaynak_sha256": "309733659d3e59dd0673d559806f4e2ce879eceb46144d172e3dcb9dc313a890",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 912020,
+   "uzunluk": 10958,
+   "yayin_sha256": "8fe62fc673377c06bda0792e64ed899d8275473b8cbd94c07c50440db84af23b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:scorpion",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M033_scorpion_512px.webp",
+   "kaynak_sha256": "33ddd267c042f1d9d1a7b20a3a89c90a6e6ab504b92716fd04baf5ad61f9f296",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 922978,
+   "uzunluk": 43738,
+   "yayin_sha256": "4afe5b48a6872df046eb3d9425e25d356003f8d851c6967c5028ca2160e21a10",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:scorpion:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M033_scorpion_512px.webp",
+   "kaynak_sha256": "33ddd267c042f1d9d1a7b20a3a89c90a6e6ab504b92716fd04baf5ad61f9f296",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 966716,
+   "uzunluk": 4688,
+   "yayin_sha256": "99a0ea44e84e662eb4e7da5b9fa41a116637aa40a470681fc0b80f88fff1a050",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:stinger",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M035_stinger_512px.webp",
+   "kaynak_sha256": "637102bc58b5af0f5114c00fd6a1967742d51692031b0e883d7876771514d2a3",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 971404,
+   "uzunluk": 45076,
+   "yayin_sha256": "ba81f61b3845ca96aa13961d59e9640dbf19ff559d069856facd2daf4919be43",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:stinger:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M035_stinger_512px.webp",
+   "kaynak_sha256": "637102bc58b5af0f5114c00fd6a1967742d51692031b0e883d7876771514d2a3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1016480,
+   "uzunluk": 4512,
+   "yayin_sha256": "9765c9a4a36004a87b805f617985dfecc8f80199862c8ef90627dafaf9e98acd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:stone_golem",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M048_stone_golem_512px.webp",
+   "kaynak_sha256": "73f1e083094665aed5228f629094165ea35e2c6bed01093591960bcf50ce8725",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1020992,
+   "uzunluk": 42214,
+   "yayin_sha256": "ae4d07a66035d26de4f4bd1f83085a010a7c39b48c93076387fa5b4fd94f39fa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:stone_golem:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M048_stone_golem_512px.webp",
+   "kaynak_sha256": "73f1e083094665aed5228f629094165ea35e2c6bed01093591960bcf50ce8725",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1063206,
+   "uzunluk": 7414,
+   "yayin_sha256": "52c61dff983ebf312e1b36eccf5eecdc2f3d13f3eb7ea5abcf8d128bed0428d5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tarantula",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M030_tarantula_512px.webp",
+   "kaynak_sha256": "2324cfccc0c6f892609ac82936ee4f0ee412d486aba45181b8c4ec5772e10d5a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1070620,
+   "uzunluk": 36380,
+   "yayin_sha256": "00673687a32e388ae75436fc51923ac019e0925f48a794316668b3a513b6a1ad",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tarantula:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M030_tarantula_512px.webp",
+   "kaynak_sha256": "2324cfccc0c6f892609ac82936ee4f0ee412d486aba45181b8c4ec5772e10d5a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1107000,
+   "uzunluk": 8500,
+   "yayin_sha256": "5be23fb366afac2fdc2c3547f291b69fa6c1edd80798585c0340287ff7b2d6e7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:titan_sapling",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M055_titan_sapling_512px.webp",
+   "kaynak_sha256": "62f9dc138354da8240298f8359dc436cd41dc8ef85b6ce3ef8413fc8a707f37f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1115500,
+   "uzunluk": 51924,
+   "yayin_sha256": "d569c332468ee94b14d5a0ff82df4faeb8ce2952a483179b0faec63ed162fa7f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:titan_sapling:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M055_titan_sapling_512px.webp",
+   "kaynak_sha256": "62f9dc138354da8240298f8359dc436cd41dc8ef85b6ce3ef8413fc8a707f37f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1167424,
+   "uzunluk": 8408,
+   "yayin_sha256": "9ce0208d97c34ea0c211afd13ae9b222d284b3c18069050ce9bad1a3f71b3718",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tree_ghost",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M053_tree_ghost_512px.webp",
+   "kaynak_sha256": "65a1bfd7449949ba6bfc5ababb5a55bd7667f637fb7c1c69e45e945fc32cdfd5",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1175832,
+   "uzunluk": 52542,
+   "yayin_sha256": "58993682db063323ef2a94a91225dae0c8d5ab9f95e754e6a7fc22208d35a3e8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tree_ghost:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M053_tree_ghost_512px.webp",
+   "kaynak_sha256": "65a1bfd7449949ba6bfc5ababb5a55bd7667f637fb7c1c69e45e945fc32cdfd5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1228374,
+   "uzunluk": 11592,
+   "yayin_sha256": "0f02925a715161a22513f70232f4f56fb3f0b4058dc859d923776d365c34d9b7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tree_ghost_king",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M057_tree_ghost_king_768px.webp",
+   "kaynak_sha256": "7292de0ef121227fb839286da6196c3ff64072d543c8b9435ed679bb590631a8",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik2",
+   "ofset": 1239966,
+   "uzunluk": 95400,
+   "yayin_sha256": "f78e74d42f1e2a1b80986af5017d4a5bddd822bf2f4892f7d8e7357c58ba3424",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tree_ghost_king:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M057_tree_ghost_king_768px.webp",
+   "kaynak_sha256": "7292de0ef121227fb839286da6196c3ff64072d543c8b9435ed679bb590631a8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1335366,
+   "uzunluk": 10734,
+   "yayin_sha256": "9dd9232394413a1b92c113de44163d61e6fb7f1ff143414aff1d80a88942b5f3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tree_ghost_variant",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M054_tree_ghost_variant_512px.webp",
+   "kaynak_sha256": "6477ec8b0feb715aefcd075cdaf06929bffeb7cc91078290d060e025f6d08c94",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1346100,
+   "uzunluk": 46994,
+   "yayin_sha256": "45ca27f73b1d49e4cf804fe29c0af6e26f187dc2ae53aa3a664a9c0a5e0b5780",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:tree_ghost_variant:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M054_tree_ghost_variant_512px.webp",
+   "kaynak_sha256": "6477ec8b0feb715aefcd075cdaf06929bffeb7cc91078290d060e025f6d08c94",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1393094,
+   "uzunluk": 10906,
+   "yayin_sha256": "a11ca817c5094deafc6be3b007c7bbbb7293d561077a56ca6bf6ed9fd94edce4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:undying",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M037_undying_512px.webp",
+   "kaynak_sha256": "d2a71980862a2ca24a0960a9d1304ddfa30f7d5be977f8ebae64f2fe0aff05b4",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1404000,
+   "uzunluk": 29018,
+   "yayin_sha256": "3c82e0863cd3fae986999383fb232c1a9661177964663b7b36f1ba643d10a93c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:undying:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M037_undying_512px.webp",
+   "kaynak_sha256": "d2a71980862a2ca24a0960a9d1304ddfa30f7d5be977f8ebae64f2fe0aff05b4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1433018,
+   "uzunluk": 6830,
+   "yayin_sha256": "b2a76ea38ab8423d58f401e232e305b3da135b64bf725ef08636302218f31ebd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:volcanic_rock",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M049_volcanic_rock_512px.webp",
+   "kaynak_sha256": "77803a09473727b340470ffa0cae783d8a316d9be0249aa2d33e0b8c47a32579",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1439848,
+   "uzunluk": 49112,
+   "yayin_sha256": "cd23c348a223f62fceab4cecb08abf91edd115e9462118226b4a0880af7c1832",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:volcanic_rock:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M049_volcanic_rock_512px.webp",
+   "kaynak_sha256": "77803a09473727b340470ffa0cae783d8a316d9be0249aa2d33e0b8c47a32579",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1488960,
+   "uzunluk": 10106,
+   "yayin_sha256": "5f8ee4ef7fa39e2b1b71df61a860f0dbc752e3102cdf803848efb7d7af26abcb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:zombie",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M036_zombie_512px.webp",
+   "kaynak_sha256": "bd0d0252c323c8464f98dfeacd7346d5b5d3526c069ff072c2c7f2dd67e70917",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik2",
+   "ofset": 1499066,
+   "uzunluk": 32120,
+   "yayin_sha256": "0e4c4b149955d52936c5890de0c4ce5afe18b36073c72d5644b94044e6959f83",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:zombie:p",
+   "kaynak": "TABAN/16_PARTI_E1_CANAVARLAR_48_V2/M036_zombie_512px.webp",
+   "kaynak_sha256": "bd0d0252c323c8464f98dfeacd7346d5b5d3526c069ff072c2c7f2dd67e70917",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik2",
+   "ofset": 1531186,
+   "uzunluk": 7372,
+   "yayin_sha256": "a83341a032f7ac85c26864a132cb4acbe065970ea54684c80ed16bc141b0ba6c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ape",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M084_ape_512px.webp",
+   "kaynak_sha256": "7489d4ce0133c9ce966982df3878fab5c3abd17ab080ee5c5a857192b73bce3b",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 0,
+   "uzunluk": 47760,
+   "yayin_sha256": "fc35c719cebbdd8b6b1618b03a50111b8300221fc27d7d4f7488067699d781fc",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ape:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M084_ape_512px.webp",
+   "kaynak_sha256": "7489d4ce0133c9ce966982df3878fab5c3abd17ab080ee5c5a857192b73bce3b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 47760,
+   "uzunluk": 7730,
+   "yayin_sha256": "a1aebcbba9fde74efe3c2789d208845339f5c4ac5a338b51d9d149d585c25144",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M072_centaur_512px.webp",
+   "kaynak_sha256": "83a1e584eb5dbc7180934f8197c92d841107948a60e3471c738fa7b0d79b7dd7",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 55490,
+   "uzunluk": 42254,
+   "yayin_sha256": "ddeaa68f1d21b2a9af78f5f90b554634e4b577a17528337fae27e1d6345313cb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M072_centaur_512px.webp",
+   "kaynak_sha256": "83a1e584eb5dbc7180934f8197c92d841107948a60e3471c738fa7b0d79b7dd7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 97744,
+   "uzunluk": 5288,
+   "yayin_sha256": "d20d9f2a5d01ed4094cc4dff5bd9508207f5ed9c9c7ccf24a2d5b21f044d9cb9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_archer",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M074_centaur_archer_512px.webp",
+   "kaynak_sha256": "e448adbf1e0a6ad5fcd4f48208d14e1d777269ed04da55c49654445840df845e",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 103032,
+   "uzunluk": 35180,
+   "yayin_sha256": "47aa313c5014e6875ffc3e7d9f8d6f55d76af429ff42536f8c8593daa3e17ede",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_archer:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M074_centaur_archer_512px.webp",
+   "kaynak_sha256": "e448adbf1e0a6ad5fcd4f48208d14e1d777269ed04da55c49654445840df845e",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 138212,
+   "uzunluk": 7564,
+   "yayin_sha256": "a9a591a08b0bd39cfdf6afd994eaf8e33de7205579ebf08180732931aba28ad6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_captain",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M076_centaur_captain_768px.webp",
+   "kaynak_sha256": "a9b0764670264b94a23ddf3c6aeb528c0359c539c122132acf01b7b505d11aa5",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik3",
+   "ofset": 145776,
+   "uzunluk": 68966,
+   "yayin_sha256": "aff0191b802660e2bead07735943e9befa3b98147ee899159f4f6f98d7e35253",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_captain:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M076_centaur_captain_768px.webp",
+   "kaynak_sha256": "a9b0764670264b94a23ddf3c6aeb528c0359c539c122132acf01b7b505d11aa5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 214742,
+   "uzunluk": 6298,
+   "yayin_sha256": "41749294dc9f6f278043d0fb3914cd2bb2e547d499d1eb096abb6191963abbb2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_ranger",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M073_centaur_ranger_512px.webp",
+   "kaynak_sha256": "291061a952ac7c3b45f523ed2a6855e564559ed7fe8df94c03ca18deb41314af",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 221040,
+   "uzunluk": 35018,
+   "yayin_sha256": "5c61d22cb0ed3baf2cc0c7a4be366a14cb80ae54c27a6b5b79d3921b208d69ff",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_ranger:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M073_centaur_ranger_512px.webp",
+   "kaynak_sha256": "291061a952ac7c3b45f523ed2a6855e564559ed7fe8df94c03ca18deb41314af",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 256058,
+   "uzunluk": 6760,
+   "yayin_sha256": "666c010309c655f484f78158a44374d0927eb25db29800653913e380e9e02288",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_sniper",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M075_centaur_sniper_512px.webp",
+   "kaynak_sha256": "81f4920638027d624349ec8302d62709567355878c7381e7e3ae776a138fd53c",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 262818,
+   "uzunluk": 31426,
+   "yayin_sha256": "ac786868551a898660a4984bb6395ae13a9838a724088bf1ab8193a0ec191736",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:centaur_sniper:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M075_centaur_sniper_512px.webp",
+   "kaynak_sha256": "81f4920638027d624349ec8302d62709567355878c7381e7e3ae776a138fd53c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 294244,
+   "uzunluk": 6386,
+   "yayin_sha256": "11b6b79419e2096164be06a10b0304e29c44a955e4be2dddcccb4c766cda327d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:crimson_wing",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M078_crimson_wing_512px.webp",
+   "kaynak_sha256": "2d4ecaf981970aacf06c49fa33aa4bea68f369762acd259cff1d1b13ecf113de",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 300630,
+   "uzunluk": 53768,
+   "yayin_sha256": "67ffea13f2b5fbcd21ec266d84cd397605de3cf9641581ab75c0e3db4a64a3c6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:crimson_wing:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M078_crimson_wing_512px.webp",
+   "kaynak_sha256": "2d4ecaf981970aacf06c49fa33aa4bea68f369762acd259cff1d1b13ecf113de",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 354398,
+   "uzunluk": 8444,
+   "yayin_sha256": "51006a2321e27d7f08ad73ba31306353be036efd3bc2a8bc1e21b7750015c266",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:falcon",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M077_falcon_512px.webp",
+   "kaynak_sha256": "d8a6bc4da51bc8b0cfeaeb83ef084e94a758bb1d6bfd2b319bc95d1469dcb1d7",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 362842,
+   "uzunluk": 52290,
+   "yayin_sha256": "e0018bc31c155130a8066e48b80fd8c3fdbe6b72d89c8b0a5289ff0c9bed7fe6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:falcon:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M077_falcon_512px.webp",
+   "kaynak_sha256": "d8a6bc4da51bc8b0cfeaeb83ef084e94a758bb1d6bfd2b319bc95d1469dcb1d7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 415132,
+   "uzunluk": 7290,
+   "yayin_sha256": "ecf5414afc05b4da930dc4477ebed27a9a196319c5fbeb9e0623f22aa5204195",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:gargoyle",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M082_gargoyle_512px.webp",
+   "kaynak_sha256": "aa3bfd154f25cabf0ab13e11d79d14c58232e593344160570817550477102e3b",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 422422,
+   "uzunluk": 42388,
+   "yayin_sha256": "c1970ead265a7abe3a04203b55394eeba773b1ef4651a697e8c2519efc4095e3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:gargoyle:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M082_gargoyle_512px.webp",
+   "kaynak_sha256": "aa3bfd154f25cabf0ab13e11d79d14c58232e593344160570817550477102e3b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 464810,
+   "uzunluk": 6436,
+   "yayin_sha256": "0dc11fa61249800fe112883a878ec0aa98e2661a137dabfc4668e01e1f481153",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:glyptodont",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M085_glyptodont_512px.webp",
+   "kaynak_sha256": "faf51cfcba5f24efdcd69478282ad10d848f1d3e3c575a5e081fdf957e8b1093",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 471246,
+   "uzunluk": 38432,
+   "yayin_sha256": "b7b073d11758c60d84a14eb17b84680599af972a163da479868fd25b10a1e209",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:glyptodont:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M085_glyptodont_512px.webp",
+   "kaynak_sha256": "faf51cfcba5f24efdcd69478282ad10d848f1d3e3c575a5e081fdf957e8b1093",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 509678,
+   "uzunluk": 6576,
+   "yayin_sha256": "74904a65eee7b437d953caadaebd12c52ae49e09896cc4c1da439a260e2425c6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:half_troll_captain",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M070_half_troll_captain_512px.webp",
+   "kaynak_sha256": "2d28ecdca0490201b05e2f6ca00f8b942cca1884a8c127609e847726bb5b6227",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 516254,
+   "uzunluk": 35264,
+   "yayin_sha256": "42aac20209b02b635317e72a44b940eb458fb1a047b844b92024da2018d629c8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:half_troll_captain:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M070_half_troll_captain_512px.webp",
+   "kaynak_sha256": "2d28ecdca0490201b05e2f6ca00f8b942cca1884a8c127609e847726bb5b6227",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 551518,
+   "uzunluk": 7270,
+   "yayin_sha256": "5f61a8ad3a62d285c4fdeae8ea57f5e92387bc3a995d9676cd8a0dd53a9f048d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:half_troll_warrior",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M068_half_troll_warrior_512px.webp",
+   "kaynak_sha256": "190ae89317a5a40db2e1150f5e7b9118a616a5fe201fbed903bedb8efa35588d",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 558788,
+   "uzunluk": 33056,
+   "yayin_sha256": "45b315d75a3106de781fea12c4e091ce9aac5b82da7cf3ba3468a2d702785358",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:half_troll_warrior:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M068_half_troll_warrior_512px.webp",
+   "kaynak_sha256": "190ae89317a5a40db2e1150f5e7b9118a616a5fe201fbed903bedb8efa35588d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 591844,
+   "uzunluk": 6912,
+   "yayin_sha256": "55785d09d5baacffbfd960a81f0b24506d694bb4e5ec123a9125704a867080d6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:harpy",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M080_harpy_512px.webp",
+   "kaynak_sha256": "cfc19999c1198a5d70255ff690598df2e43e3b53dd10150b7d8674b9797ddd97",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 598756,
+   "uzunluk": 55006,
+   "yayin_sha256": "8a12fb55ef966d0152a4920cec5d994f9390a68c07a5f40f6a1667d8cc91503a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:harpy:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M080_harpy_512px.webp",
+   "kaynak_sha256": "cfc19999c1198a5d70255ff690598df2e43e3b53dd10150b7d8674b9797ddd97",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 653762,
+   "uzunluk": 7828,
+   "yayin_sha256": "9e97a1e7aff051e97e8d20e7770a24c54198cdb558c588a2f4e64fa1c27398ca",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:harpy_queen",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M083_harpy_queen_768px.webp",
+   "kaynak_sha256": "d54e3717226f8a595e6c27665df2161c1ff1ff85b8ed7f0bbb1460938cf25e2a",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik3",
+   "ofset": 661590,
+   "uzunluk": 87332,
+   "yayin_sha256": "ec952478ac11210704ec3fa0244d8cacce2a7b9c1421851c5ef7506186dd205a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:harpy_queen:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M083_harpy_queen_768px.webp",
+   "kaynak_sha256": "d54e3717226f8a595e6c27665df2161c1ff1ff85b8ed7f0bbb1460938cf25e2a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 748922,
+   "uzunluk": 8332,
+   "yayin_sha256": "0d832d7b315a4bf0115e00c7e9b4f6637709e07f1a03ac89c8fa461c70135ca5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:hornet",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M079_hornet_512px.webp",
+   "kaynak_sha256": "e7a8d36f26257fd7f07c99a354b380bfa9238aaf3bebb2210c0fa2215ec09139",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 757254,
+   "uzunluk": 55326,
+   "yayin_sha256": "db1eb0264a7920dc8cfcb082f31fd0479887af2387684659259a0e6d62d51def",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:hornet:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M079_hornet_512px.webp",
+   "kaynak_sha256": "e7a8d36f26257fd7f07c99a354b380bfa9238aaf3bebb2210c0fa2215ec09139",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 812580,
+   "uzunluk": 8656,
+   "yayin_sha256": "2c8713bc66212d0eb52da688991aa633364927c929e3f2c45d84582cbd2eb8ac",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:kristalbekci",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M143_kristalbekci_512px.webp",
+   "kaynak_sha256": "391941d77ce89b2621bf05892cdf936940620284a1b722f5e551f59d18e98461",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 821236,
+   "uzunluk": 38216,
+   "yayin_sha256": "eddbbb895189ad69f306efa9596e17fa0d1be89c035f221c766d47487b93174b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:kristalbekci:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M143_kristalbekci_512px.webp",
+   "kaynak_sha256": "391941d77ce89b2621bf05892cdf936940620284a1b722f5e551f59d18e98461",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 859452,
+   "uzunluk": 8940,
+   "yayin_sha256": "58117bec51f65401641a1d274fdfe5ed2677469039d1063da53d198a49e053b6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:leader_of_barbarian",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M092_leader_of_barbarian_512px.webp",
+   "kaynak_sha256": "d870737b78c3001e63e65deea07897b05af02027849e1f473ab469a18ad316a3",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 868392,
+   "uzunluk": 34732,
+   "yayin_sha256": "c6cf97839778479d73e47b18b59695675a68db9b628bd456a75e011bfa7927d0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:leader_of_barbarian:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M092_leader_of_barbarian_512px.webp",
+   "kaynak_sha256": "d870737b78c3001e63e65deea07897b05af02027849e1f473ab469a18ad316a3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 903124,
+   "uzunluk": 7412,
+   "yayin_sha256": "89387c62ae448ddb3caa8de5985a900e2c635a0462a5fd2e3bea59f2a7098d5c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:loup_garou",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M090_loup_garou_512px.webp",
+   "kaynak_sha256": "59af2682d95c0bb139ce76d5351e2de31ad6153c3d6c79fb8e001438d3764953",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 910536,
+   "uzunluk": 44650,
+   "yayin_sha256": "d8765abf76dc5fd4eaad46e02bbda142bd73af75be6e7316258c53dd9ae3f5e7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:loup_garou:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M090_loup_garou_512px.webp",
+   "kaynak_sha256": "59af2682d95c0bb139ce76d5351e2de31ad6153c3d6c79fb8e001438d3764953",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 955186,
+   "uzunluk": 8652,
+   "yayin_sha256": "ab6c2bd7650dd093b4530ef6728eed31aeb88cad041d5d4e4bc8e134d3cec917",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lycan",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M089_lycan_512px.webp",
+   "kaynak_sha256": "b0daf14baa747ce65edda4c60addb1a2a02f0661dcd58697be7b55b84f497b2f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 963838,
+   "uzunluk": 41648,
+   "yayin_sha256": "da0d4a55732febe5998982ca8fb39c73816e43ea87df6b6442de6e86d6600c42",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lycan:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M089_lycan_512px.webp",
+   "kaynak_sha256": "b0daf14baa747ce65edda4c60addb1a2a02f0661dcd58697be7b55b84f497b2f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1005486,
+   "uzunluk": 6426,
+   "yayin_sha256": "3003116a84feeeb54ce743e2905641f6c0a4d8e6c5614efa6a6dd75d431ddad9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:machairodus",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M061_machairodus_512px.webp",
+   "kaynak_sha256": "3a98a22f1fe7aecd4305cc3f9b7f830ff8b0adc0fed348a42007e851f2ff2f33",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1011912,
+   "uzunluk": 40826,
+   "yayin_sha256": "3288461381aef6828a83d28c18ad0e8c332ffc44fe8a8c3409b4780b8144becd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:machairodus:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M061_machairodus_512px.webp",
+   "kaynak_sha256": "3a98a22f1fe7aecd4305cc3f9b7f830ff8b0adc0fed348a42007e851f2ff2f33",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1052738,
+   "uzunluk": 7772,
+   "yayin_sha256": "abe8bd068a6090c63cd81de099a70294a962d46970e4dd9795dcde5c7d2e8399",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:manticore",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M093_manticore_768px.webp",
+   "kaynak_sha256": "fdd830f69c96c13fd85d9335224a72ad12068922b25d4c9726a927f3ee4aabf1",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik3",
+   "ofset": 1060510,
+   "uzunluk": 72630,
+   "yayin_sha256": "df779c78bf5fa25ce1fca7b5b7477f994e8bf5aa533bbd7e223f24b75bbdab41",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:manticore:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M093_manticore_768px.webp",
+   "kaynak_sha256": "fdd830f69c96c13fd85d9335224a72ad12068922b25d4c9726a927f3ee4aabf1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1133140,
+   "uzunluk": 6554,
+   "yayin_sha256": "c028098dfee0fabcceb437188b9aff46c3bd16b807c7a793e439e9e178fb0fd8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mastodon",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M088_mastodon_512px.webp",
+   "kaynak_sha256": "ae9dc50de159d97c3420f4dabe981ee3f6f317259fd2c712a4f80d24a2a9e068",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1139694,
+   "uzunluk": 41338,
+   "yayin_sha256": "98e39d4859883286983ceaafd11fa64e4cc542599240cb6d1899df168a9deece",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mastodon:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M088_mastodon_512px.webp",
+   "kaynak_sha256": "ae9dc50de159d97c3420f4dabe981ee3f6f317259fd2c712a4f80d24a2a9e068",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1181032,
+   "uzunluk": 7284,
+   "yayin_sha256": "92bb85cd3f0f6b4e033fd887dcfe5da9eaa0ab27b0ad186710dce960aa244e50",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:meganthereon",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M062_meganthereon_768px.webp",
+   "kaynak_sha256": "44dc7441de5231d80cec041271fcbbac6e2de7678e8ad537bf14f1d59eec4a2a",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik3",
+   "ofset": 1188316,
+   "uzunluk": 72912,
+   "yayin_sha256": "645f2e717c6a9bad5a372fb1fb413c46447e0c59a746ce1563de9463b5eca163",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:meganthereon:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M062_meganthereon_768px.webp",
+   "kaynak_sha256": "44dc7441de5231d80cec041271fcbbac6e2de7678e8ad537bf14f1d59eec4a2a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1261228,
+   "uzunluk": 7796,
+   "yayin_sha256": "5f63c083b50250945f0e0ce9f5366f90f62de21c823ba83375f9d21ceae435da",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:minotaur",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M091_minotaur_512px.webp",
+   "kaynak_sha256": "39cbf49323f5a8a171621a44cf17b204157cf1828827c48f331190c792a5e77a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1269024,
+   "uzunluk": 37798,
+   "yayin_sha256": "e056d56c3b6b2b10574d94d3b53f6822bd0debfb0db56c2d48f5dc3cbda24350",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:minotaur:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M091_minotaur_512px.webp",
+   "kaynak_sha256": "39cbf49323f5a8a171621a44cf17b204157cf1828827c48f331190c792a5e77a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1306822,
+   "uzunluk": 7438,
+   "yayin_sha256": "b8fb4b7fca1c9f256c3f55ac3bc4a54a78273aa999c2ee3938f7bdf604dde681",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:raven_harpy",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M081_raven_harpy_512px.webp",
+   "kaynak_sha256": "df5d5046486d394fda4f21cc30394559a6e9a9419f55a009f589985e3ef563d4",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1314260,
+   "uzunluk": 49284,
+   "yayin_sha256": "7fecb684b3df316a08803f15eca59c7e88ee68b77e1b76bc37dea2edcfe644ef",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:raven_harpy:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M081_raven_harpy_512px.webp",
+   "kaynak_sha256": "df5d5046486d394fda4f21cc30394559a6e9a9419f55a009f589985e3ef563d4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1363544,
+   "uzunluk": 6642,
+   "yayin_sha256": "8878f1316e8ea9cc1c03b418d4b1750f8c024aad49f35c4f02005b5e309cb2c4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:red_dragon_hatchling",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M133_red_dragon_hatchling_768px.webp",
+   "kaynak_sha256": "5221a769f750d1176fb9f6b6977a523ac2a510a51ac02072319024e007ae24fe",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik3",
+   "ofset": 1370186,
+   "uzunluk": 61690,
+   "yayin_sha256": "fd1725b5db1baf7dea06a15b7bf1dd1407fa2092628c8a7f7493fcdbe0d71aa6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:red_dragon_hatchling:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M133_red_dragon_hatchling_768px.webp",
+   "kaynak_sha256": "5221a769f750d1176fb9f6b6977a523ac2a510a51ac02072319024e007ae24fe",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1431876,
+   "uzunluk": 8094,
+   "yayin_sha256": "74267f8f7c2f6a02a776c41980d6c8f0dfb37563da8fd3d6ca82bb40a3b60552",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:saber_tooth",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M060_saber_tooth_512px.webp",
+   "kaynak_sha256": "a6d0cee5ef2da9bf46e9529f396869943988b013a5f9250acac2f7fa3f617810",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1439970,
+   "uzunluk": 39006,
+   "yayin_sha256": "46537bf5f91d36bcffd1cbec9c06e51c3aa1690f76be329e82035c1a981dde8b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:saber_tooth:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M060_saber_tooth_512px.webp",
+   "kaynak_sha256": "a6d0cee5ef2da9bf46e9529f396869943988b013a5f9250acac2f7fa3f617810",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1478976,
+   "uzunluk": 8236,
+   "yayin_sha256": "321ce6dc8c928b27cb72de11988305c8013ca092e606b8730600336c6725ba5f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:smilodon",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M058_smilodon_512px.webp",
+   "kaynak_sha256": "ef09b61853bc2e5ce90001ef7c391d676429463995e6118783a5641065fb9e0c",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1487212,
+   "uzunluk": 42174,
+   "yayin_sha256": "9580ef468b1aa7d777e79ffdcb05d6a690d74191c307f6ddb991d663e67d72df",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:smilodon:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M058_smilodon_512px.webp",
+   "kaynak_sha256": "ef09b61853bc2e5ce90001ef7c391d676429463995e6118783a5641065fb9e0c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1529386,
+   "uzunluk": 7594,
+   "yayin_sha256": "bac401691c14a2cc79374fdb5d1b2fc95e92c3177080bfa5c4fcc63981cdecba",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:stegodon",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M087_stegodon_512px.webp",
+   "kaynak_sha256": "f1faf324db4fa0d3f59a7782d3a33a36b08eee67f8c0bafd588ad918dc3c2535",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1536980,
+   "uzunluk": 36944,
+   "yayin_sha256": "2f9d749cec7003093362c91db3a5819e77b00e93a4cdb56968a13e2862e8c08c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:stegodon:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M087_stegodon_512px.webp",
+   "kaynak_sha256": "f1faf324db4fa0d3f59a7782d3a33a36b08eee67f8c0bafd588ad918dc3c2535",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1573924,
+   "uzunluk": 6568,
+   "yayin_sha256": "d7c4eca61ea7e8fa677417fbba40ccd0f63e6ed3a98d677654a88922d216933c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M063_troll_512px.webp",
+   "kaynak_sha256": "3634c8d673d6fa1f16da1c2642b16ada425a8c82de0766a9ea8767c5f940d5c1",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1580492,
+   "uzunluk": 37810,
+   "yayin_sha256": "94e44a8d3f1c0771646b3ea940ac5d3c598a426161b0661b2ae17cbe03d3c5a4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M063_troll_512px.webp",
+   "kaynak_sha256": "3634c8d673d6fa1f16da1c2642b16ada425a8c82de0766a9ea8767c5f940d5c1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1618302,
+   "uzunluk": 7348,
+   "yayin_sha256": "76bc8a05603622c3d795993d452dd529dba910d5382a0b1cfcc41d2b41604bf3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_berserker",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M067_troll_berserker_512px.webp",
+   "kaynak_sha256": "8c7e92ada8a58d51976684eaeb44be6cf60ff2b7cd36c780c0e19e701f0be98b",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1625650,
+   "uzunluk": 40574,
+   "yayin_sha256": "5ee3e859fb66d7ab2b91dedbe6db702eb6a4baec1b2837b385f6250ec0135c6f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_berserker:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M067_troll_berserker_512px.webp",
+   "kaynak_sha256": "8c7e92ada8a58d51976684eaeb44be6cf60ff2b7cd36c780c0e19e701f0be98b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1666224,
+   "uzunluk": 6322,
+   "yayin_sha256": "eaa3a1d8b9eef4b3e6a49c550d066624f57030bf4e9d9811ad7c9ec57f995457",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_captain",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M069_troll_captain_512px.webp",
+   "kaynak_sha256": "539c4748ad8c0fbd22dae2141f12e905dbe3ab14741fa6cd07b09d586821d85f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1672546,
+   "uzunluk": 37848,
+   "yayin_sha256": "5246a5500fcc8a7f4d9f40ea49cffbf64a9baad7414bf070e2b55983df11bb0d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_captain:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M069_troll_captain_512px.webp",
+   "kaynak_sha256": "539c4748ad8c0fbd22dae2141f12e905dbe3ab14741fa6cd07b09d586821d85f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1710394,
+   "uzunluk": 7198,
+   "yayin_sha256": "43d4e34e950539c13acbf7002740d91a634e950fcbfa891a3552a9b0303200e8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_king",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M071_troll_king_768px.webp",
+   "kaynak_sha256": "85b59d9cc7af990a0fefa57bd7cc528518911a5d9c7b6a603d4ad63f57315a03",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik3",
+   "ofset": 1717592,
+   "uzunluk": 65888,
+   "yayin_sha256": "52ee3bc9b45f275d45c6e9d9cc70473c81aa717e26de7343994c4af79153804a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_king:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M071_troll_king_768px.webp",
+   "kaynak_sha256": "85b59d9cc7af990a0fefa57bd7cc528518911a5d9c7b6a603d4ad63f57315a03",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1783480,
+   "uzunluk": 6304,
+   "yayin_sha256": "7d661fda876d4abf268d75a21c84164736b2572be25388abde788ebb716847f6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_shaman",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M065_troll_shaman_512px.webp",
+   "kaynak_sha256": "0a9feabd29d3a62e08682ea29dc5de49069e013a5b9e6e9d0245ab2e765a98b7",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1789784,
+   "uzunluk": 42164,
+   "yayin_sha256": "f774290c174504e068b9cd13325ecb3ddf68688b43d3dcd5242bc8b5516ddcfb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_shaman:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M065_troll_shaman_512px.webp",
+   "kaynak_sha256": "0a9feabd29d3a62e08682ea29dc5de49069e013a5b9e6e9d0245ab2e765a98b7",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1831948,
+   "uzunluk": 8888,
+   "yayin_sha256": "eba36d647e6ecee0b2c11efcce97bc838b79d6377f9f8843490a8f93669c2855",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_warrior",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M064_troll_warrior_512px.webp",
+   "kaynak_sha256": "5e4529ae349f9453c3947ae97b423e4982e797b667f593529d7a11bc012aaed1",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1840836,
+   "uzunluk": 40606,
+   "yayin_sha256": "c672e52d6758d66f790429c2ad787960117ace09b8c8a9a38d14ff3b4e760941",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_warrior:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M064_troll_warrior_512px.webp",
+   "kaynak_sha256": "5e4529ae349f9453c3947ae97b423e4982e797b667f593529d7a11bc012aaed1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1881442,
+   "uzunluk": 6072,
+   "yayin_sha256": "5123701b14d3313ae9ad37af08345a45bbd06a06778d741adcf3d47e6f7b62cc",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_witch_doctor",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M066_troll_witch_doctor_512px.webp",
+   "kaynak_sha256": "9e93d538de897ecf5ce0a6d7d624610121a058f79ae0e0ebe62992e4eb27b77e",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1887514,
+   "uzunluk": 48142,
+   "yayin_sha256": "d7db3c231251b99098f1a772ce4f66bb50970982d36e0e529a9339fc32ba13cb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:troll_witch_doctor:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M066_troll_witch_doctor_512px.webp",
+   "kaynak_sha256": "9e93d538de897ecf5ce0a6d7d624610121a058f79ae0e0ebe62992e4eb27b77e",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1935656,
+   "uzunluk": 9786,
+   "yayin_sha256": "1115e3ea5abf294037d9795b4953cc42614660e1b0fa2f7917c63ebe740a6261",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:twin_ape",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M086_twin_ape_512px.webp",
+   "kaynak_sha256": "c96f923ea632f375ccf5b67d0c81bd96bd3f494a900923085c0f7d3a64f4e601",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1945442,
+   "uzunluk": 42758,
+   "yayin_sha256": "700e123e14162a743eab1689984c82ab7d5c5bd56a94f571f752f720f45ea442",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:twin_ape:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M086_twin_ape_512px.webp",
+   "kaynak_sha256": "c96f923ea632f375ccf5b67d0c81bd96bd3f494a900923085c0f7d3a64f4e601",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 1988200,
+   "uzunluk": 7552,
+   "yayin_sha256": "db4102eeebed06659943c3ef56046cb43cb7350862b74289814313dab9650452",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wild_smilodon",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M059_wild_smilodon_512px.webp",
+   "kaynak_sha256": "f60ec21f10da071b7d9220cfb1455c70598fea57340717d25001662010e8374f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik3",
+   "ofset": 1995752,
+   "uzunluk": 41680,
+   "yayin_sha256": "d59799fc6a4d4862db9f28928d18e888ba44d95ed6a24b7bc9d90e4fb6252ef2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wild_smilodon:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M059_wild_smilodon_512px.webp",
+   "kaynak_sha256": "f60ec21f10da071b7d9220cfb1455c70598fea57340717d25001662010e8374f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik3",
+   "ofset": 2037432,
+   "uzunluk": 7892,
+   "yayin_sha256": "3a88f5e680c64cb8eefbcd7ffb5a89dedecf8182c43b3f9fe63a749ebfe6564f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:black_guard",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M108_black_guard_512px.webp",
+   "kaynak_sha256": "ffee3f17d1defcf2519dbadacce6dd5c922dcc37e40f9136b6140230b53efc8e",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 0,
+   "uzunluk": 29476,
+   "yayin_sha256": "035c587ba8bbbd73eb3c3dac196b9b2c8352cdcd7ccf97770500cd4a9878873b",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:black_guard:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M108_black_guard_512px.webp",
+   "kaynak_sha256": "ffee3f17d1defcf2519dbadacce6dd5c922dcc37e40f9136b6140230b53efc8e",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 29476,
+   "uzunluk": 6024,
+   "yayin_sha256": "0946395401d2d2859b4e32ea2efbaaa63c5beb172f3f1c07b5f4763c4d13cb48",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:blue_dragon",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M135_blue_dragon_768px.webp",
+   "kaynak_sha256": "543687cfa78d566e1e3411ae1fd81013c63c087358fd07822dbbc3618d4300f5",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 35500,
+   "uzunluk": 81226,
+   "yayin_sha256": "1343c8652e03c3289fe42c72da695e2fa5b238ccc59fed97f28af8e12b5c3f04",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:blue_dragon:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M135_blue_dragon_768px.webp",
+   "kaynak_sha256": "543687cfa78d566e1e3411ae1fd81013c63c087358fd07822dbbc3618d4300f5",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 116726,
+   "uzunluk": 9740,
+   "yayin_sha256": "01009b38ed3bf74f8f96b5bafe130bdae1a773f24f2da335617c464471e35d19",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bone_dragon",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M134_bone_dragon_768px.webp",
+   "kaynak_sha256": "3125ece0bff5e5ea9f6e6d245d8d82dbe6480770f8b4adfd1d942d3298ca6aab",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 126466,
+   "uzunluk": 93040,
+   "yayin_sha256": "5e3471a200aed1f0040cbfee42aa8727f284f473be034881ed01d68d92fdc3d4",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bone_dragon:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M134_bone_dragon_768px.webp",
+   "kaynak_sha256": "3125ece0bff5e5ea9f6e6d245d8d82dbe6480770f8b4adfd1d942d3298ca6aab",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 219506,
+   "uzunluk": 10886,
+   "yayin_sha256": "5ecb89cce12ad46934abe331a427c816bebaf9e1e49ecdf94d51ce6940746c63",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bozdag",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M141_bozdag_768px.webp",
+   "kaynak_sha256": "5656f5d8bc47cb2792196106329ee5db17142583ad3cd3f9b0139688f21c71b6",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 230392,
+   "uzunluk": 74574,
+   "yayin_sha256": "d9894968a5b40f78a8bef62c535855dc0c68f255cb2c372221a1f2cc28a07431",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:bozdag:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M141_bozdag_768px.webp",
+   "kaynak_sha256": "5656f5d8bc47cb2792196106329ee5db17142583ad3cd3f9b0139688f21c71b6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 304966,
+   "uzunluk": 10268,
+   "yayin_sha256": "44a33320f7e573b83d78686d0ea7d8b598e836e74d2d32174ca7ce640281d2f5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_dragon",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M136_dark_dragon_768px.webp",
+   "kaynak_sha256": "0556cc3c9282bf1e15dab3255545da56103937a58150575be2efb4fae1da9d1a",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 315234,
+   "uzunluk": 78160,
+   "yayin_sha256": "afdc2debf3775489ac2a6f258f7d0016ea8bbc58109a732762b59898dc7e9998",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_dragon:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M136_dark_dragon_768px.webp",
+   "kaynak_sha256": "0556cc3c9282bf1e15dab3255545da56103937a58150575be2efb4fae1da9d1a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 393394,
+   "uzunluk": 9132,
+   "yayin_sha256": "bce97f95cfdf248a2baeb29a39a0a35b50a0b02e0cf19d152a4ad14e60e080d0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M110_dark_knight_512px.webp",
+   "kaynak_sha256": "aba4cb4909e801ea997bf6c1794cbf170c1589e5eb8a1402f6880783626742c9",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 402526,
+   "uzunluk": 34558,
+   "yayin_sha256": "d27bf806123b5a80373e754f2b1be76e06403f7e43d2291868d4c15808ed6f6d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M110_dark_knight_512px.webp",
+   "kaynak_sha256": "aba4cb4909e801ea997bf6c1794cbf170c1589e5eb8a1402f6880783626742c9",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 437084,
+   "uzunluk": 8156,
+   "yayin_sha256": "9bc95cb67662b8521171f62aea5a71c4bb541323221deb5db5e592386f72d174",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_mare",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M124_dark_mare_512px.webp",
+   "kaynak_sha256": "0c69b0c4101630db778e771c24c12a1f630d5432aa19d627c5d2fe0072eb5e9d",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 445240,
+   "uzunluk": 58210,
+   "yayin_sha256": "aaf6bf6ccb2ff40da3ae8b7432254ad39b3cef312fc5e4cf122c987942a10873",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_mare:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M124_dark_mare_512px.webp",
+   "kaynak_sha256": "0c69b0c4101630db778e771c24c12a1f630d5432aa19d627c5d2fe0072eb5e9d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 503450,
+   "uzunluk": 9752,
+   "yayin_sha256": "a946e117d1016954704929643fa5ba8c2717070a5ebb7575f4585855cf408e5a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_soldier",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M107_dark_soldier_512px.webp",
+   "kaynak_sha256": "abe620d226c84efce6aa1bc19c0abb6b25e41a5b7a8919fa540b9280c28fcf85",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 513202,
+   "uzunluk": 29614,
+   "yayin_sha256": "6a5f73143fdc459beacc4522cc7a066912ecf6a02dc7f68d30fd000183d532ff",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dark_soldier:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M107_dark_soldier_512px.webp",
+   "kaynak_sha256": "abe620d226c84efce6aa1bc19c0abb6b25e41a5b7a8919fa540b9280c28fcf85",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 542816,
+   "uzunluk": 5592,
+   "yayin_sha256": "cce6da2e072274564106f089c9a210ae0da983fecab277f5790a4c5b4cd092fa",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:death_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M116_death_knight_768px.webp",
+   "kaynak_sha256": "ba4542c3a76e1a3f0989223f3a8c038da783a2cb7896169130e193f9e2fee5c9",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 548408,
+   "uzunluk": 60500,
+   "yayin_sha256": "38ac220f1e474611e03373b036bf90713987f120a57c975ce90cc38fc8ecf2be",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:death_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M116_death_knight_768px.webp",
+   "kaynak_sha256": "ba4542c3a76e1a3f0989223f3a8c038da783a2cb7896169130e193f9e2fee5c9",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 608908,
+   "uzunluk": 7392,
+   "yayin_sha256": "6560d20bd599d9ff5880e4f21bd9f8cb798dc745daeb0a35cee4de27c337c81f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:death_mare",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M126_death_mare_512px.webp",
+   "kaynak_sha256": "88ab163f669e05ac174b0fc32e8352a5ad40e3a010114064c1ee0f27b65aa464",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 616300,
+   "uzunluk": 60686,
+   "yayin_sha256": "da24c532a9f403b30e9a6abfab9981700a3b30ff4969c21a1ec085c9e7cbfb5e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:death_mare:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M126_death_mare_512px.webp",
+   "kaynak_sha256": "88ab163f669e05ac174b0fc32e8352a5ad40e3a010114064c1ee0f27b65aa464",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 676986,
+   "uzunluk": 9772,
+   "yayin_sha256": "2cfff0e7916b73b6f6228aae53a62f0332ad7e0a2dd1ebfcacd618a5d294216a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:death_wizard",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M119_death_wizard_512px.webp",
+   "kaynak_sha256": "93ec1fc6c71b056b287780b00ecb3484bca34bfe97c57a50e6089d0279a67a27",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 686758,
+   "uzunluk": 44234,
+   "yayin_sha256": "7a64b80cab7e5aaab456743910a7cdf7845d72e43930cb1e70a92456dac3e71a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:death_wizard:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M119_death_wizard_512px.webp",
+   "kaynak_sha256": "93ec1fc6c71b056b287780b00ecb3484bca34bfe97c57a50e6089d0279a67a27",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 730992,
+   "uzunluk": 7536,
+   "yayin_sha256": "5ae13b885b59bebdff318886fa44f2922de824d10d68a8398e2a764b54fc8fef",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:doom_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M114_doom_knight_512px.webp",
+   "kaynak_sha256": "03cdd87651729f390259163584549557dadfc7405a470c4fba82fa57a0dd695b",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 738528,
+   "uzunluk": 40114,
+   "yayin_sha256": "6cfdea45360f30a46b9a276b6b23c24c78fd2df3c6aa8bd99d5dd8e38df4b934",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:doom_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M114_doom_knight_512px.webp",
+   "kaynak_sha256": "03cdd87651729f390259163584549557dadfc7405a470c4fba82fa57a0dd695b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 778642,
+   "uzunluk": 8304,
+   "yayin_sha256": "a8a053e4025cca8bad5adb418237a16a9453a4b5574ef0dad4369f6e44b73ae9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:doom_soldier",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M109_doom_soldier_512px.webp",
+   "kaynak_sha256": "840591c0dd1414d8cf88295ac958b7cae0910e75d0d84154c609f780f902d996",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 786946,
+   "uzunluk": 35646,
+   "yayin_sha256": "e0ebab7c38100e18e78d55ebe20fd7885f143a27f8609580c9c926952a404091",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:doom_soldier:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M109_doom_soldier_512px.webp",
+   "kaynak_sha256": "840591c0dd1414d8cf88295ac958b7cae0910e75d0d84154c609f780f902d996",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 822592,
+   "uzunluk": 8046,
+   "yayin_sha256": "175582ee43b790946465d3797744334d80cddca3edea4676d2af26269ebebfcd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dragon_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M131_dragon_knight_512px.webp",
+   "kaynak_sha256": "3337fc8c9e84dfa5f914bf690b0ce49e87b3cf1e8f32c0e46d417f2261ec2e34",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 830638,
+   "uzunluk": 39540,
+   "yayin_sha256": "be11d379abf0229c0fa98af99e5f01446d887663075090bb0f6beda37fc16340",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dragon_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M131_dragon_knight_512px.webp",
+   "kaynak_sha256": "3337fc8c9e84dfa5f914bf690b0ce49e87b3cf1e8f32c0e46d417f2261ec2e34",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 870178,
+   "uzunluk": 8494,
+   "yayin_sha256": "5a067e5b5de7c83fc642272285e469f9df8deb5efe46f0ff0499ea7a7616745a",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dragon_servant",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M130_dragon_servant_512px.webp",
+   "kaynak_sha256": "f447746500a7e3bffde3f78e36343927182726720a8ad4a758080340af91ac19",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 878672,
+   "uzunluk": 40364,
+   "yayin_sha256": "67de20a3d6ece3ae62781ca8ccb2710460622613c8fae7ca7950c92d9c178dab",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dragon_servant:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M130_dragon_servant_512px.webp",
+   "kaynak_sha256": "f447746500a7e3bffde3f78e36343927182726720a8ad4a758080340af91ac19",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 919036,
+   "uzunluk": 7666,
+   "yayin_sha256": "388f6c58bfc2ba51a764cbb403d762fe956f66fc2330a8edcb19de89ea388317",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dread_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M113_dread_knight_512px.webp",
+   "kaynak_sha256": "f1bfbd0c09a8f75f09e130caa3c549a98d54628f12d93f63430bfaf205733160",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 926702,
+   "uzunluk": 40848,
+   "yayin_sha256": "f127292704caedb3fe3d81c3d5990bbed178eef345fd6ef80bbf355d84534ff6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dread_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M113_dread_knight_512px.webp",
+   "kaynak_sha256": "f1bfbd0c09a8f75f09e130caa3c549a98d54628f12d93f63430bfaf205733160",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 967550,
+   "uzunluk": 7708,
+   "yayin_sha256": "ea7994861d281d4a8681ef4cbad750fe69d6558270e8b1c9f6a4d316ba50d5a0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dread_mare",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M127_dread_mare_512px.webp",
+   "kaynak_sha256": "33239626a019bf7c8a3677deaf5b7ad9ed9e7da4b0e8ff3e6e28ecc99427a5b3",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 975258,
+   "uzunluk": 45392,
+   "yayin_sha256": "33cca210c052b2a2d79394c6e6db6bf1bcf4d467629c5fabeaa3e71770b543c3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:dread_mare:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M127_dread_mare_512px.webp",
+   "kaynak_sha256": "33239626a019bf7c8a3677deaf5b7ad9ed9e7da4b0e8ff3e6e28ecc99427a5b3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1020650,
+   "uzunluk": 8796,
+   "yayin_sha256": "96f72e6482e951ef902aa1973fccd39f9e8d9090da3558f3b6c958dbd91cb6d8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:erlik",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M140_erlik_768px.webp",
+   "kaynak_sha256": "dc15c17f0981aa8c73be3c643ab8cab1172846aa29807c90eec95219cbabadd4",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 1029446,
+   "uzunluk": 56146,
+   "yayin_sha256": "66f873e35dcdadf2438e99eb868214937b06de97053b5f3cec769abd7c1f6067",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:erlik:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M140_erlik_768px.webp",
+   "kaynak_sha256": "dc15c17f0981aa8c73be3c643ab8cab1172846aa29807c90eec95219cbabadd4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1085592,
+   "uzunluk": 8400,
+   "yayin_sha256": "e40e281135bd9c64f0edfcd2fda59b1f0218b544eeb50af603a6484474de12a9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:evil_wizard",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M117_evil_wizard_512px.webp",
+   "kaynak_sha256": "fea8d501bfdbd790c1b59c2602a1f95cff1e250b257dba616df87cf9d8149e88",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1093992,
+   "uzunluk": 31704,
+   "yayin_sha256": "d0afdaa6b66829223aab4957e46bc455fe56b5005b7a8564f972a8eee8f19738",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:evil_wizard:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M117_evil_wizard_512px.webp",
+   "kaynak_sha256": "fea8d501bfdbd790c1b59c2602a1f95cff1e250b257dba616df87cf9d8149e88",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1125696,
+   "uzunluk": 8222,
+   "yayin_sha256": "a1bfeab0e7d42d456f2345603ba44d704323161c7a96a30c07181cf70cc8caf5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ghost",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M094_ghost_512px.webp",
+   "kaynak_sha256": "2aabf3842bbff2b8e84bd26d9aae5f77af1ea06e6ee93a631988f3b86205ff4a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1133918,
+   "uzunluk": 51062,
+   "yayin_sha256": "6a624643d4621c6abcd386e92d5474dbc7c96094a1b3dcb3a2c35054a879e502",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ghost:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M094_ghost_512px.webp",
+   "kaynak_sha256": "2aabf3842bbff2b8e84bd26d9aae5f77af1ea06e6ee93a631988f3b86205ff4a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1184980,
+   "uzunluk": 7612,
+   "yayin_sha256": "a4fa675b5a0a13668a45eed8412a90ef4cc072f4497a111cf058a91bc9a1c116",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ghost_warrior",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M095_ghost_warrior_512px.webp",
+   "kaynak_sha256": "4936d3fb0f55cfb20ebcb1127775bb10ceca482f73a3a5e83880e720b8d29e7b",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1192592,
+   "uzunluk": 41014,
+   "yayin_sha256": "5ae63c63500f5a20d9760cec9918aae067ceee62feee2d164f56aa0dfad41e5d",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:ghost_warrior:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M095_ghost_warrior_512px.webp",
+   "kaynak_sha256": "4936d3fb0f55cfb20ebcb1127775bb10ceca482f73a3a5e83880e720b8d29e7b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1233606,
+   "uzunluk": 9698,
+   "yayin_sha256": "1fbca98862570e1eeab2d919982b66e56e04720079cabc477e25668883257db2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:gold_dragon",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M137_gold_dragon_768px.webp",
+   "kaynak_sha256": "72d05eb04903ddd40223ce3aad71d0702695ac11daaa35e54330b2cde8864493",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 1243304,
+   "uzunluk": 84172,
+   "yayin_sha256": "16a31dc8ad15951104576fcf8004276dbc9cc43ff8b04fb6b4f4c6bb22e3f3d3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:gold_dragon:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M137_gold_dragon_768px.webp",
+   "kaynak_sha256": "72d05eb04903ddd40223ce3aad71d0702695ac11daaa35e54330b2cde8864493",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1327476,
+   "uzunluk": 9206,
+   "yayin_sha256": "84fce47b8a22ad21c207c84c6508668dfc091404e618daf41af439c52a227e9e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lamentation",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M122_lamentation_512px.webp",
+   "kaynak_sha256": "8c2ebec2edab815a0dce3e3b0885e6e9a8f5edb6c91804fa0a0b951c1e77a217",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1336682,
+   "uzunluk": 42816,
+   "yayin_sha256": "1b6a7a34fb9815b82b02bf94dcf31a30d4fe1482dae344600e1732878679cb95",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lamentation:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M122_lamentation_512px.webp",
+   "kaynak_sha256": "8c2ebec2edab815a0dce3e3b0885e6e9a8f5edb6c91804fa0a0b951c1e77a217",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1379498,
+   "uzunluk": 6612,
+   "yayin_sha256": "7ebfe943245fd619da1dcba51dcde2ccc20aa613a0e437b86cc1d651621241b8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lamia",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M128_lamia_512px.webp",
+   "kaynak_sha256": "71c3da0bc2ee5176e6ce79e070a09bc77bf436443584b984f15dc461d247864a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1386110,
+   "uzunluk": 38114,
+   "yayin_sha256": "59c7a154b39dc1c41bd255396a7854dab86307228c6e138a360f57122a6e76fb",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lamia:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M128_lamia_512px.webp",
+   "kaynak_sha256": "71c3da0bc2ee5176e6ce79e070a09bc77bf436443584b984f15dc461d247864a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1424224,
+   "uzunluk": 8836,
+   "yayin_sha256": "2d8953fe1dde6e9a067d814a75a42ef2f3ea77aa1f564f88bde6ff99555aa8a7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lavyurek",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M144_lavyurek_768px.webp",
+   "kaynak_sha256": "674e194d132073d8f757d042cb817ef938e33ca57801039ac97dd1c66336e1ed",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 1433060,
+   "uzunluk": 64730,
+   "yayin_sha256": "dfa858766576fd59fb86ef78fc344dbff8a905d1a8819455b1edf5a2f8ba2c58",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lavyurek:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M144_lavyurek_768px.webp",
+   "kaynak_sha256": "674e194d132073d8f757d042cb817ef938e33ca57801039ac97dd1c66336e1ed",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1497790,
+   "uzunluk": 8104,
+   "yayin_sha256": "838d7d19fb6745cc37f2b65c1f4dbb82b7dfbeb4663b67f2c2e1da02f71d392e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lich",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M123_lich_768px.webp",
+   "kaynak_sha256": "4050672ab7475298e96c31bc069fb63d923cc6163fec0f5b785908ea75a3d107",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 1505894,
+   "uzunluk": 69696,
+   "yayin_sha256": "2490555a1daa6c7b901e02b30720f05c62d0fca4e005d54bf1f68cc2305bad60",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:lich:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M123_lich_768px.webp",
+   "kaynak_sha256": "4050672ab7475298e96c31bc069fb63d923cc6163fec0f5b785908ea75a3d107",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1575590,
+   "uzunluk": 8698,
+   "yayin_sha256": "e3ef315797344605806177f798529720ccd69fe029247190959551af80d5b396",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mage_ghost",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M104_mage_ghost_512px.webp",
+   "kaynak_sha256": "bf3b71e31d556de8159fd2938655e0f97429136e16fb70c81f562ece308566c8",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1584288,
+   "uzunluk": 48474,
+   "yayin_sha256": "4b4663f294134ca222df87cdc5c3e763ae60d56fa6899c0c5f8e7b4ff2b00547",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mage_ghost:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M104_mage_ghost_512px.webp",
+   "kaynak_sha256": "bf3b71e31d556de8159fd2938655e0f97429136e16fb70c81f562ece308566c8",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1632762,
+   "uzunluk": 7894,
+   "yayin_sha256": "2dcd09543da37cbc247ef788b83fe040e91708352522b363bd23f90251ae49ab",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mana_predator",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M106_mana_predator_768px.webp",
+   "kaynak_sha256": "6ae58b2baf2ad3c5c76b5776d87a83d698b20f99dd92fe98c0d4bf869ebac8c4",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 1640656,
+   "uzunluk": 91980,
+   "yayin_sha256": "09b2cc7d0ef7361e8f559dd6a13a8444ae9671abc416d07128635690367adde8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mana_predator:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M106_mana_predator_768px.webp",
+   "kaynak_sha256": "6ae58b2baf2ad3c5c76b5776d87a83d698b20f99dd92fe98c0d4bf869ebac8c4",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1732636,
+   "uzunluk": 10970,
+   "yayin_sha256": "02fed02b9ba9b1d245f04dd37fc735eb7fe28aa9d422456ab3ba2393ac941c39",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mana_spectre",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M103_mana_spectre_512px.webp",
+   "kaynak_sha256": "13947bce4ee2351f46a24a0331f636db79a4fb7fd90bcafeeb08ea4c6816cf9c",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1743606,
+   "uzunluk": 57694,
+   "yayin_sha256": "e86398c923573ec75d54926bbf4b4e0d3cf70f9af4ec7ee70dfe1b60cdc486e3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:mana_spectre:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M103_mana_spectre_512px.webp",
+   "kaynak_sha256": "13947bce4ee2351f46a24a0331f636db79a4fb7fd90bcafeeb08ea4c6816cf9c",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1801300,
+   "uzunluk": 10580,
+   "yayin_sha256": "b6b5d8ee20760edd67308fec3c07be4c3d9a8b863587e52051ccf0c8b6bfb9a8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:nightmare",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M129_nightmare_512px.webp",
+   "kaynak_sha256": "742e36d1e15cf439a146a15431030b6446fe1e3f4ba7a2e53597492a9b672bef",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1811880,
+   "uzunluk": 44158,
+   "yayin_sha256": "dbaf83ce911f7a37793d66adc992be1d92f21705467be6179a111d00ff9c61c9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:nightmare:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M129_nightmare_512px.webp",
+   "kaynak_sha256": "742e36d1e15cf439a146a15431030b6446fe1e3f4ba7a2e53597492a9b672bef",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1856038,
+   "uzunluk": 7678,
+   "yayin_sha256": "5885ea3aca61a753c524b6b20d42fcf5ed039cac63db3433635c0a70995fa900",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:phantom",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M098_phantom_512px.webp",
+   "kaynak_sha256": "3c37390c02d934d6fb72a5b8c123a9a783316acbfe5b3a7a5982592f6648d3ae",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1863716,
+   "uzunluk": 44860,
+   "yayin_sha256": "3b55ddd730cb6b9cac00154659d0855d7ffeedc2841aa3be659ac7cec9de63b7",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:phantom:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M098_phantom_512px.webp",
+   "kaynak_sha256": "3c37390c02d934d6fb72a5b8c123a9a783316acbfe5b3a7a5982592f6648d3ae",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1908576,
+   "uzunluk": 6322,
+   "yayin_sha256": "e19570d8f0f2bba460cdc696b9590e26a2152291e3c2531f213ae89ba881ace5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:reaper",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M120_reaper_512px.webp",
+   "kaynak_sha256": "1ff16f84edc0730eafde1cebd628eb2386083d4ef26e790dcc3b750206b6b81a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 1914898,
+   "uzunluk": 37114,
+   "yayin_sha256": "1f3f2f9381186b6a476883083263d0534f03df8086e6edd8632f8c817728ef30",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:reaper:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M120_reaper_512px.webp",
+   "kaynak_sha256": "1ff16f84edc0730eafde1cebd628eb2386083d4ef26e790dcc3b750206b6b81a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 1952012,
+   "uzunluk": 7796,
+   "yayin_sha256": "a058e7dd29d34605f8da8512b47256eed4b4ab632141b5beb6093aaf139a348e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:red_dragon",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M138_red_dragon_768px.webp",
+   "kaynak_sha256": "3ca2b588623a88beb360f31beda07d09c15fa519dbfadc783ea85888e4f8f6c6",
+   "boyut": [
+    512,
+    512
+   ],
+   "paket": "yaratik4",
+   "ofset": 1959808,
+   "uzunluk": 75766,
+   "yayin_sha256": "aabcda79d8e6b7e5077964a0c905975b604e2c94ef3921dbca2b3f0d8e426ea3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:red_dragon:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M138_red_dragon_768px.webp",
+   "kaynak_sha256": "3ca2b588623a88beb360f31beda07d09c15fa519dbfadc783ea85888e4f8f6c6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2035574,
+   "uzunluk": 8560,
+   "yayin_sha256": "7924e6d5f38c31d36b94d36d8a27d837b73142d7fa6a7533415a2593c72f142c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:red_ghost",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M100_red_ghost_512px.webp",
+   "kaynak_sha256": "698c0c192af0b8711addf0545fac81fb11992e249eedb9e0459efab16de399b3",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2044134,
+   "uzunluk": 44052,
+   "yayin_sha256": "3ecf657b824749126100c0110ae05b5ff4310ec02448837bbfe86924c5ca35fd",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:red_ghost:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M100_red_ghost_512px.webp",
+   "kaynak_sha256": "698c0c192af0b8711addf0545fac81fb11992e249eedb9e0459efab16de399b3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2088186,
+   "uzunluk": 7344,
+   "yayin_sha256": "597a3e9dcf8d78e1a73466cb1717732104d9e55463a8474cc2b42a9fbbc110c1",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:revenge_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M115_revenge_knight_512px.webp",
+   "kaynak_sha256": "4aca1b35505659a91fb0083c31f7d01592f0f2a9e6d6bdb09c2ac8e39159154f",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2095530,
+   "uzunluk": 35930,
+   "yayin_sha256": "d002135ee9f853056114346d84ec14e59b6747efc0d8c2486115d75849ed41f9",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:revenge_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M115_revenge_knight_512px.webp",
+   "kaynak_sha256": "4aca1b35505659a91fb0083c31f7d01592f0f2a9e6d6bdb09c2ac8e39159154f",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2131460,
+   "uzunluk": 7156,
+   "yayin_sha256": "9a4172c73abb8d9a5d42c2bc6b4a3ea837ab153926f005192100913015d05028",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:screamer",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M121_screamer_512px.webp",
+   "kaynak_sha256": "6fee47ef665940ed74f86fe74e74c75a09ab3b41e38d1d09102e613dc03d16f1",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2138616,
+   "uzunluk": 56212,
+   "yayin_sha256": "f225be1aa8999f117fd7f79fa281c858aa91d4e825767a51df20fc37746e947e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:screamer:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M121_screamer_512px.webp",
+   "kaynak_sha256": "6fee47ef665940ed74f86fe74e74c75a09ab3b41e38d1d09102e613dc03d16f1",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2194828,
+   "uzunluk": 9670,
+   "yayin_sha256": "93965a3397b58c3c81ac12e331ecd33cdbc541c6a0910ef4a03f163e1345ac9f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shade_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M111_shade_knight_512px.webp",
+   "kaynak_sha256": "751f02f14ea8baf293c388564a3076412af6a43ffd18ab83fb8a04921522ce3a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2204498,
+   "uzunluk": 33800,
+   "yayin_sha256": "53e490db40813450d2187fdfef8bf48a7a827dc87012c097129282e4b6301138",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shade_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M111_shade_knight_512px.webp",
+   "kaynak_sha256": "751f02f14ea8baf293c388564a3076412af6a43ffd18ab83fb8a04921522ce3a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2238298,
+   "uzunluk": 6260,
+   "yayin_sha256": "06d53989012580096c78a53f01bca57d90bf9276e78c867d0e9c9df2bd614972",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shade_mare",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M125_shade_mare_512px.webp",
+   "kaynak_sha256": "bca5045a36fad7d2dff5ee05ea5c8d2003fb3ca24511b08387663ff16cbe536a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2244558,
+   "uzunluk": 53332,
+   "yayin_sha256": "deaad17d2fa77bbb11b357e78f63133a95d43af3d1256f360d4b7bd0921f440f",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shade_mare:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M125_shade_mare_512px.webp",
+   "kaynak_sha256": "bca5045a36fad7d2dff5ee05ea5c8d2003fb3ca24511b08387663ff16cbe536a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2297890,
+   "uzunluk": 8458,
+   "yayin_sha256": "9f0196d0bb23fc7f966b5b9a9d9415b6aba407e02d12262d53eeff3357c70a01",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shadow",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M099_shadow_512px.webp",
+   "kaynak_sha256": "201d9ffa07bb84669b324ab08b285c85152c5a6094f64534ef560d0601c38951",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2306348,
+   "uzunluk": 49238,
+   "yayin_sha256": "95267311fbee85fd912e5ce1c6c20ae0d0cd4485da2c55cb36a882dc67b73fd5",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shadow:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M099_shadow_512px.webp",
+   "kaynak_sha256": "201d9ffa07bb84669b324ab08b285c85152c5a6094f64534ef560d0601c38951",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2355586,
+   "uzunluk": 7472,
+   "yayin_sha256": "32d1a44c2736137ed414f001336e0d12339990383a4a44ff6f5b4233ab1540e2",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shadow_knight",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M112_shadow_knight_512px.webp",
+   "kaynak_sha256": "5657b535f2ea0f23dcfa46c75e015ddfd7cf8525e9520fd244106f22aea5f98d",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2363058,
+   "uzunluk": 38412,
+   "yayin_sha256": "fcf33c4ed41ea6aa5749dfd4558fa36e6185f2f696872d806000cb22e5ab004c",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shadow_knight:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M112_shadow_knight_512px.webp",
+   "kaynak_sha256": "5657b535f2ea0f23dcfa46c75e015ddfd7cf8525e9520fd244106f22aea5f98d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2401470,
+   "uzunluk": 8862,
+   "yayin_sha256": "da2a0e7f46b7c5dbfeb87133ef19718a7ea7f14b6d30ae153852566d65ea1507",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shadow_spectre",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M102_shadow_spectre_512px.webp",
+   "kaynak_sha256": "a842900eab95487c4741fbb9ec7c2df673f93777fa9d26b3fd2459fbe15ea5a3",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2410332,
+   "uzunluk": 47128,
+   "yayin_sha256": "1f3ede8b830738ae758cd47d0bcf8312a631d8987af10496ccb121ea032f04cf",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:shadow_spectre:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M102_shadow_spectre_512px.webp",
+   "kaynak_sha256": "a842900eab95487c4741fbb9ec7c2df673f93777fa9d26b3fd2459fbe15ea5a3",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2457460,
+   "uzunluk": 8570,
+   "yayin_sha256": "bd8d4ad6e2911ad6673c375cbadbbc7e7e047b244661c81d3e633a7427a88678",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_lord",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M118_skeleton_lord_512px.webp",
+   "kaynak_sha256": "89b2c685b4b868a8b072668b60a024c32573d204bcd431a9c25a37fe634c09c6",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2466030,
+   "uzunluk": 39102,
+   "yayin_sha256": "e44f8685c013b402bfce8c12f0f1452d2c6c52716ea7a4d92e2f16ccad2008d6",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:skeleton_lord:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M118_skeleton_lord_512px.webp",
+   "kaynak_sha256": "89b2c685b4b868a8b072668b60a024c32573d204bcd431a9c25a37fe634c09c6",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2505132,
+   "uzunluk": 7716,
+   "yayin_sha256": "6f7a8189939c37e3e4a607fecca074732ac4e1140e4feaab02df64c6cd9bfd47",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:snake_queen",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M132_snake_queen_512px.webp",
+   "kaynak_sha256": "55d5a5e425c0aff487bc0146d14cf5edabfdc59c7427d3c67d3f386881cc1a9d",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2512848,
+   "uzunluk": 43312,
+   "yayin_sha256": "a9d0f7701495563eae4768ca106db56b99dafdf232f9706b566d34a1b31f91af",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:snake_queen:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M132_snake_queen_512px.webp",
+   "kaynak_sha256": "55d5a5e425c0aff487bc0146d14cf5edabfdc59c7427d3c67d3f386881cc1a9d",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2556160,
+   "uzunluk": 7636,
+   "yayin_sha256": "2ee27c8dee91145502eccd713046db1cecdba61ee0c8cca7ff67cc6cfb961549",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:specter",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M096_specter_512px.webp",
+   "kaynak_sha256": "a2aba8669ec3f885572d15d868e2520b8fd90b5d11f819092009b9fe20b3643a",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2563796,
+   "uzunluk": 51338,
+   "yayin_sha256": "c01b5b9cac9ac3cc651cb7804eee4935bc4b72ec31b3fae8a1e06b66c72df7f3",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:specter:p",
+   "kaynak": "TABAN/17_PARTI_E2_CANAVARLAR_48/M096_specter_512px.webp",
+   "kaynak_sha256": "a2aba8669ec3f885572d15d868e2520b8fd90b5d11f819092009b9fe20b3643a",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2615134,
+   "uzunluk": 8218,
+   "yayin_sha256": "963f4dad2dc75a8aa067d1eb0efd5ce60f8d9c245157116e0c849df81e70e7f0",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wandering_knight_ghost",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M105_wandering_knight_ghost_512px.webp",
+   "kaynak_sha256": "bd1b08cdffde3d40bc2d29b677e25196edbe8aed9f036d686c88626c692fbc16",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2623352,
+   "uzunluk": 42724,
+   "yayin_sha256": "2b5be5f39d7792b37e3910faff555b43badbcbbc9e4a5d75fd854e79c3c7f5ea",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wandering_knight_ghost:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M105_wandering_knight_ghost_512px.webp",
+   "kaynak_sha256": "bd1b08cdffde3d40bc2d29b677e25196edbe8aed9f036d686c88626c692fbc16",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2666076,
+   "uzunluk": 7876,
+   "yayin_sha256": "6e424ac69cd9fdecc3a3cbe89036d7e7a43983dea7c6e1d057c746c3f76e09f8",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wandering_spectre",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M101_wandering_spectre_512px.webp",
+   "kaynak_sha256": "5005140b24620d805a29b2b5bb09332edd50ce69e191ebf7325c89f9da5fc51b",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2673952,
+   "uzunluk": 37772,
+   "yayin_sha256": "d58381628f63d03df00db02c5af9dcbda0c34bc96646b34cc3a460f17f03187e",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wandering_spectre:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M101_wandering_spectre_512px.webp",
+   "kaynak_sha256": "5005140b24620d805a29b2b5bb09332edd50ce69e191ebf7325c89f9da5fc51b",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2711724,
+   "uzunluk": 7516,
+   "yayin_sha256": "7b305bf73417e9f5e83d7ca1d59e24c205e609bacce718fbd785cbcf5ed79aad",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wraith",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M097_wraith_512px.webp",
+   "kaynak_sha256": "50c78b4e25abc5c841fcce80bd6ddca232e0d6e9d5e4175529f821690fa4cc39",
+   "boyut": [
+    384,
+    384
+   ],
+   "paket": "yaratik4",
+   "ofset": 2719240,
+   "uzunluk": 45058,
+   "yayin_sha256": "1b87c3bebc0ccd94484b1b388a108a494804ff62b49fec723fc1c1c895e48633",
+   "bayt_ayni": false
+  },
+  {
+   "k": "yaratik:wraith:p",
+   "kaynak": "TABAN/18_PARTI_E3_CANAVARLAR_50_V2/M097_wraith_512px.webp",
+   "kaynak_sha256": "50c78b4e25abc5c841fcce80bd6ddca232e0d6e9d5e4175529f821690fa4cc39",
+   "boyut": [
+    128,
+    128
+   ],
+   "paket": "yaratik4",
+   "ofset": 2764298,
+   "uzunluk": 8056,
+   "yayin_sha256": "fff8d291d91aa831e4f462ac848603291baaa9e3dcf48177028e9fa059df9144",
    "bayt_ayni": false
   },
   {
