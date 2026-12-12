@@ -104,14 +104,20 @@ Koşul: nihai adayda `git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu
 - `test/ses/ses_manifest.py`, `yeniden_uret.sh` — girdi zip'leri ve `/home/claude` yolları yok; bağımsız ölçümle ikame edildi.
 - Ses dinleme, Safari/iOS, gerçek mobil cihaz, gerçek kota doldurma — ortamda yok / kapsam dışı.
 
-### 4.4 Henüz başlanmamış kapsam
-- Hisar penceresi içi kuşatma kaçışı ayrı koşulmadı; canlı düelloda gerçek iki istemcili eşleşme; ortak nöbet odasında kaçış (yalnız okuma). [Seri savaş, 17 kip kaçış tablosu ve DD_KOR SRI ile tamamlandı.]
-- `nobet.claim` paralel canlı koşu (BLOCKED: nöbet zafer durumu kurulamadı); Meydan sezon ödülünün ilk-100 sıra kolu (yalnız lig kolu ölçüldü). [Diğer ödüller ODL ile tamamlandı.]
-- `test/sunucu/guvenlik-yuk.mjs`, `test/pve/EKONOMI_65.mjs` ve `calistir.sh` dışı betikler.
-- PG altında bellek ölçümü, 30+ dk istemci oturumu, `kaynak.html` canlı turu, Yapıt iframe ortamı.
-- Klan yarış senaryolarının PG/dosya deposunda koşusu; hisar kuşatma/vergi havuzu yetki yönü; 429 sonrası açık kalan savaşın kapanışı; çok sunucu örneğinde fren. [Yetki matrisi ve CGNAT ölçümü YTK ile tamamlandı.]
-
-Bu kalan teknik kapsam P8 planı gereği GPT 6.2 veya katkısız uygun bir Neon yürütücüsüne açıkça atanmalıdır.
+### 4.4 Açık kapsam (12.12 sonu durumu; 13.12 devam işleri §7'de)
+| Madde | 12.12 sonu durumu | Kanıt |
+|---|---|---|
+| `test/sunucu/guvenlik-yuk.mjs` | **TAMAMLANDI** (50×40 ve 200×40, RC=0, 0 hata) | `opus_cekirdek/kanit/guvenlik_yuk_50x40.json`, `…200x40.json` |
+| `test/pve/EKONOMI_65.mjs` | KAPSAM DIŞI (Opus): denge/ekonomi simülasyonu Neon kapsamı; teknik/güvenlik negatifleri EKO/ODL'de | — |
+| Klan yetki matrisi | **TAMAMLANDI** bellek deposunda (38 işlem × 9 aktör, 342 çağrı, beklenmeyen izin/ret 0) | `klan_fren/` |
+| CGNAT / ortak adres freni | **TAMAMLANDI** (istemci hızı ölçüldü; 429 eşikleri gerçek deneyle; YTK-01..03 FAIL) | `klan_fren/kanit/` |
+| Klan yarışları PG/FileStore; hisar savaş/vergi yetkisi; Hisar gerçek penceresi | AÇIK → 13.12 HSR- işi | §7 |
+| Nöbet ortak odası kopma/çekilme/ödül, `nobet.claim` | AÇIK (12.12'de BLOCKED: oda kurulamadı) → 13.12 NBT- işi | §7 |
+| Canlı Meydan iki istemci; sezon ilk-100 | AÇIK → 13.12 MYD- işi | §7 |
+| 30+ dk istemci, gerçek ağ kopması, 429 sonrası açık savaş, `kaynak.html`, ferman/ulus postası canlı XSS | AÇIK → 13.12 UZN- işi | §7 |
+| PG altında uzun süreli sunucu belleği | AÇIK → 13.12 koordinatör (PGB-) | §7 |
+| Çok sunucu örneğinde fren | Tasarım gereği örnek başına (belgeli, `sunucu/OKU.md`); ACIK_RISK, ölçülmedi | — |
+| Yapıt iframe ortamı, gerçek mobil cihaz, Safari | P7/özel Yapıt gelince; fiziksel cihaz kapsam dışı (H-7) | — |
 
 ## 5. Yeniden koşma
 - Aday ağacı: `git worktree add --detach <dizin> d80a31e1` (ya da nihai SHA); `cd sunucu && npm ci`.
@@ -121,3 +127,8 @@ Bu kalan teknik kapsam P8 planı gereği GPT 6.2 veya katkısız uygun bir Neon 
 
 ## 6. Bağımsızlık ve katkı beyanı
 Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamıştır (başka Opus oturumlarının tarihsel katkıları ayrıca katkı matrisinde izlenmelidir). Önceki Opus katkıları (R28/R29 dengesi, `team-b/opus-balance`) savaş dengesi alanındadır; bu raporda denge hükmü verilmedi (Neon kapsamı). Alt ajanlar aynı oturumun parçasıdır; ayrı bağımsız imza sayılmaz.
+
+## 7. 13.12 devamı (P7 öncesi, ara aday)
+- Fable ara ürünü `838032c7fb0c1309d8942c4b77d17b9a8b303c00`. `git diff --name-only d80a31e1 838032c7 -- oyun-son/shared sunucu test/sunucu test/uyum` **boş** → §2–§3'teki sunucu/kural kanıtları etkin girdi eşitliğiyle 838032c7 için de geçerli. Fark: `unity/` (51 dosya, arayüz testleri) ve REV04 istemci dosyaları (`js/combat.js`, `icons.js`, `iksir.js`, `rev04*.js`, `sahne.js`, `savas-birim2d.js`, paketler) → istemci tarafı kanıtlar (BEL-03, XSS istemci, KAY istemci yolları) nihai adayda yeniden doğrulanacaklar listesinde kalır.
+- P7 hazır değil (`p8_ready:false`); AV/oynanış raporu ve gerçek Yapıt/B4 incelemesi P7 adayına bırakıldı.
+- Devam işleri ve sonuçları aşağıya işlenir.
