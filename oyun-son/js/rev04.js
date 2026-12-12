@@ -1,0 +1,66 @@
+// REV04 grafik katmanı yükleyicisi. Parçalar img/r4/<paket>.bin içinde (tools/rev04/paketle.py; dizin js/rev04-dizin.js ÜRETİLMİŞ).
+// Anahtar: `<kategori>:<oyun kimliği>[@halk]`. Her kullanım noktası `r4Url(anahtar) || <eski görsel>` biçiminde yazılır: paket
+// inmemişse, kategori kapalıysa ya da REV04 geri alınmışsa eski (izinli) görsel kalır.
+// Fail-closed: inen paketin boyu ve SHA-256'sı dizindeki değerle karşılaştırılır; uyuşmazlıkta (bozuk/bayat/eksik paket, geçersiz
+// aralık, WebP olmayan parça) o paketten HİÇBİR parça kullanılmaz ve REV04 bu oturumda TÜMÜYLE geri alınır (karışık görünüm yok).
+// Geri alma: dd_r4='0' / ?r4=0 (tamamı) · dd_r4_<kategori>='0' / ?r4_<kategori>=0 (tek kategori). Kayıtlara dokunulmaz.
+// Olaylar: 'dd-r4' { paket } (paket hazır) · 'dd-r4-geri' { neden } (oturumda geri alındı).
+import { R4 } from './rev04-dizin.js';
+const root = document.documentElement, URLS = new Map(), bekleyen = new Map(), hazir = new Set(), PAKET = new Map(), hatalar = [];
+let geri = false;
+const ayar = a => { try { return localStorage.getItem('dd_' + a) === '0' || new URLSearchParams(location.search).get(a) === '0'; } catch { return false; } };
+if (ayar('r4')) geri = true;
+const katKapali = new Map(), kapaliMi = kat => { if (!katKapali.has(kat)) katKapali.set(kat, ayar('r4_' + kat)); return katKapali.get(kat); };
+for (const [p, d] of Object.entries(R4.p)) for (const [k] of d.v) PAKET.set(k, p);
+const halk = () => root.dataset.faction === 'sancak' ? 'sancak' : root.dataset.faction === 'ocak' ? 'ocak' : null;
+const olay = (ad, detail) => { try { window.dispatchEvent(new CustomEvent(ad, { detail })); } catch { /* pencere yok */ } };
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+
+function geriAl(neden) {
+  hatalar.push(neden); if (geri) return; geri = true;
+  for (const u of URLS.values()) { try { URL.revokeObjectURL(u); } catch { /* yok */ } }
+  URLS.clear(); hazir.clear(); root.classList.remove('r4');
+  for (const p of Object.keys(R4.p)) root.classList.remove('r4-' + p);
+  try { console.error('[REV04] geri alındı:', neden); } catch { /* konsol yok */ }
+  olay('dd-r4-geri', { neden });
+}
+async function dogrula(p, b) {
+  const d = R4.p[p];
+  if (b.byteLength !== d.n) throw new Error(`boy ${b.byteLength} ≠ ${d.n}`);
+  if (globalThis.crypto?.subtle) { const h = hex(await crypto.subtle.digest('SHA-256', b)); if (h !== d.h) throw new Error('karma uyuşmuyor'); }
+  const u8 = new Uint8Array(b);
+  for (const [k, o, n] of d.v) {
+    if (!(o >= 0 && n > 12 && o + n <= u8.length)) throw new Error('geçersiz aralık: ' + k);
+    if (!(u8[o] === 0x52 && u8[o + 1] === 0x49 && u8[o + 2] === 0x46 && u8[o + 3] === 0x46 && u8[o + 8] === 0x57 && u8[o + 9] === 0x45 && u8[o + 10] === 0x42 && u8[o + 11] === 0x50)) throw new Error('WebP imzası yok: ' + k);
+  }
+}
+/** Paketi indirir, doğrular, parçalarını Blob adresine çevirir. true: hazır; false: kapalı/yok/geri alındı. */
+export function r4Yukle(p) {
+  if (geri || !R4.p[p]) return Promise.resolve(false);
+  if (hazir.has(p)) return Promise.resolve(true);
+  if (!bekleyen.has(p)) bekleyen.set(p, fetch(R4.p[p].u).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+    .then(async b => { await dogrula(p, b); if (geri) return false;
+      for (const [k, o, n] of R4.p[p].v) URLS.set(k, URL.createObjectURL(new Blob([new Uint8Array(b, o, n)], { type: 'image/webp' })));
+      hazir.add(p); root.classList.add('r4', 'r4-' + p); olay('dd-r4', { paket: p }); return true; })
+    .catch(e => { bekleyen.delete(p); geriAl(`${p}: ${e && e.message || e}`); return false; }));
+  return bekleyen.get(p);
+}
+const coz = (k, h) => PAKET.has(k) ? k : (h && PAKET.has(k + '@' + h)) ? k + '@' + h : null;
+/** Parçanın Blob adresi; hazır değilse/kapalıysa ''. Halka özgü parçalarda (`…@halk`) halk verilmezse etkin halk. */
+export function r4Url(k, h = halk()) {
+  if (geri) return ''; const a = coz(k, h); if (!a || kapaliMi(a.split(':', 1)[0])) return '';
+  return URLS.get(a) || '';
+}
+/** Parça dizinde var mı ve kategorisi açık mı (paket henüz inmemiş olabilir). */
+export function r4Var(k, h = halk()) { if (geri) return false; const a = coz(k, h); return !!a && !kapaliMi(a.split(':', 1)[0]); }
+/** Parçanın paketini (gerekirse) indirip adresini verir; yoksa/kapalıysa ''. */
+export function r4Hazir(k, h = halk()) {
+  if (!r4Var(k, h)) return Promise.resolve('');
+  return r4Yukle(PAKET.get(coz(k, h))).then(ok => ok ? r4Url(k, h) : '');
+}
+/** Bir paketin anahtarları (kategori açıkken); CSS değişkeni yazan katmanlar için. */
+export function r4Anahtarlar(p) { return geri || !R4.p[p] ? [] : R4.p[p].v.map(x => x[0]).filter(k => !kapaliMi(k.split(':', 1)[0])); }
+export const r4Durum = () => ({ surum: R4.s, geri, hazir: [...hazir], hatalar: [...hatalar], paketler: Object.keys(R4.p) });
+/** Oturumda tam geri alma (test ve acil durum): bütün REV04 parçaları bırakılır, eski görseller kalır. */
+export function r4GeriAl(neden = 'istek') { geriAl(neden); }
+try { window.DD_R4 = { yukle: r4Yukle, url: r4Url, var: r4Var, hazir: r4Hazir, durum: r4Durum, geriAl: r4GeriAl }; } catch { /* pencere yok */ }
