@@ -6,3 +6,6 @@ yapit_cikti/
 __pycache__/
 *.pyc
 yapit_paket/
+
+# Unity varlık aracı çıktısı (unity/tools/varlik_cikar.mjs ile yeniden üretilir; büyük ikili dosyalar)
+unity/cikti/

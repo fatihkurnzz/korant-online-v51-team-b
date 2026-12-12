@@ -1,0 +1,118 @@
+{
+  "_aciklama": "Unity Sprite Editor border değerleri: [sol, alt, sağ, üst] piksel (Vector4 x=sol, y=alt, z=sağ, w=üst). Kaynak: oyun-son/_tasarim/p35-v16/KORANT_V16_DOKUZ_DILIM_OLCULERI.json (CSS border-image-slice üst/sağ/alt/sol). \"border\" kaynak_boyut içindir; oyun_paketi.border aynı parçanın oyundaki (v16 .bin) boyutuna ölçeklenmiştir. Üretici: unity/tools/varlik_cikar.mjs",
+  "parcalar": {
+    "Ortak_ahsap_parsomen_panel_v16_9slice": {
+      "kaynak_boyut": [512, 384],
+      "border": [52, 52, 52, 52],
+      "cikti": "dilim/Ortak_ahsap_parsomen_panel_v16_9slice.png"
+    },
+    "Ortak_koyu_demir_savas_panel_v16_9slice": {
+      "kaynak_boyut": [512, 384],
+      "border": [52, 52, 52, 52],
+      "cikti": "dilim/Ortak_koyu_demir_savas_panel_v16_9slice.png"
+    },
+    "Ortak_koleksiyon_kart_cerceve_v16_9slice": {
+      "kaynak_boyut": [320, 420],
+      "border": [46, 58, 46, 58],
+      "cikti": "dilim/Ortak_koleksiyon_kart_cerceve_v16_9slice.png"
+    },
+    "Ortak_uzmanlik_yolu_karti_v16_9slice": {
+      "kaynak_boyut": [360, 480],
+      "border": [50, 58, 50, 58],
+      "cikti": "dilim/Ortak_uzmanlik_yolu_karti_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/uzmanlik-yolu-karti",
+        "cikti": "gorsel/bin/p35/v16-kit/uzmanlik-yolu-karti.png",
+        "boyut": [360, 480],
+        "border": [50, 58, 50, 58]
+      }
+    },
+    "Ortak_uzmanlik_secili_cerceve_v16_9slice": {
+      "kaynak_boyut": [360, 480],
+      "border": [56, 64, 56, 64],
+      "cikti": "dilim/Ortak_uzmanlik_secili_cerceve_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/uzmanlik-secili-cerceve",
+        "cikti": "gorsel/bin/p35/v16-kit/uzmanlik-secili-cerceve.png",
+        "boyut": [360, 480],
+        "border": [56, 64, 56, 64]
+      }
+    },
+    "Elentha_vs_taraf_paneli_v16_9slice": {
+      "kaynak_boyut": [384, 480],
+      "border": [54, 60, 54, 78],
+      "cikti": "dilim/Elentha_vs_taraf_paneli_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/vs-taraf-paneli@sancak",
+        "cikti": "gorsel/bin/p35/v16-kit/vs-taraf-paneli@sancak.png",
+        "boyut": [384, 480],
+        "border": [54, 60, 54, 78]
+      }
+    },
+    "Kragmir_vs_taraf_paneli_v16_9slice": {
+      "kaynak_boyut": [384, 480],
+      "border": [54, 62, 54, 78],
+      "cikti": "dilim/Kragmir_vs_taraf_paneli_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/vs-taraf-paneli@ocak",
+        "cikti": "gorsel/bin/p35/v16-kit/vs-taraf-paneli@ocak.png",
+        "boyut": [384, 480],
+        "border": [54, 62, 54, 78]
+      }
+    },
+    "Ortak_vs_dusman_paneli_v16_9slice": {
+      "kaynak_boyut": [384, 480],
+      "border": [56, 62, 56, 78],
+      "cikti": "dilim/Ortak_vs_dusman_paneli_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/vs-dusman-paneli",
+        "cikti": "gorsel/bin/p35/v16-kit/vs-dusman-paneli.png",
+        "boyut": [384, 480],
+        "border": [56, 62, 56, 78]
+      }
+    },
+    "Ortak_vs_ganimet_bari_v16_9slice": {
+      "kaynak_boyut": [640, 112],
+      "border": [54, 26, 54, 26],
+      "cikti": "dilim/Ortak_vs_ganimet_bari_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/vs-ganimet-bari",
+        "cikti": "gorsel/bin/p35/v16-kit/vs-ganimet-bari.png",
+        "boyut": [640, 112],
+        "border": [54, 26, 54, 26]
+      }
+    },
+    "Ortak_harita_bilgi_karti_v16_9slice": {
+      "kaynak_boyut": [384, 256],
+      "border": [56, 56, 56, 56],
+      "cikti": "dilim/Ortak_harita_bilgi_karti_v16_9slice.png"
+    },
+    "Ortak_pazar_fiyat_plakasi_v16_9slice": {
+      "kaynak_boyut": [320, 80],
+      "border": [42, 22, 42, 22],
+      "cikti": "dilim/Ortak_pazar_fiyat_plakasi_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/pazar-fiyat-plakasi",
+        "cikti": "gorsel/bin/p35/v16-kit/pazar-fiyat-plakasi.png",
+        "boyut": [320, 80],
+        "border": [42, 22, 42, 22]
+      }
+    },
+    "Ortak_gorev_satir_karti_v16_9slice": {
+      "kaynak_boyut": [640, 112],
+      "border": [46, 24, 46, 24],
+      "cikti": "dilim/Ortak_gorev_satir_karti_v16_9slice.png"
+    },
+    "Ortak_takvim_hucre_bugun_v16_9slice": {
+      "kaynak_boyut": [192, 192],
+      "border": [44, 44, 44, 44],
+      "cikti": "dilim/Ortak_takvim_hucre_bugun_v16_9slice.png",
+      "oyun_paketi": {
+        "anahtar": "p35/v16-kit/takvim-hucre-bugun",
+        "cikti": "gorsel/bin/p35/v16-kit/takvim-hucre-bugun.png",
+        "boyut": [192, 192],
+        "border": [44, 44, 44, 44]
+      }
+    }
+  }
+}

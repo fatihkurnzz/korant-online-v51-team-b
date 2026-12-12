@@ -1,0 +1,58 @@
+# Varlık aracı (varlik_cikar.mjs)
+
+Web oyununun (`oyun-son/`) görsel ve seslerini Unity'nin içe aktarabileceği dosyalara çevirir. Unity WebP ve Opus-ogg dosyalarını içe aktaramadığı için bu araç gerekir. Ayrıntılı gerekçe: `unity/GECIS_REHBERI.md`, "Varlık yönetimi" bölümü.
+
+## Çalıştırma
+
+Depo kökünden (Node 22, `/usr/bin/ffmpeg` gerekir; npm paketi gerekmez):
+
+```
+node unity/tools/varlik_cikar.mjs                  # hepsi (~1 dk)
+node unity/tools/varlik_cikar.mjs --yalniz=gorsel  # yalnız görseller (ses | dilim)
+node unity/tools/varlik_cikar.mjs --kuru           # hiçbir şey yazmadan ne yapılacağını listeler
+```
+
+- Başka bir ffmpeg kullanmak için: `FFMPEG=/yol/ffmpeg node ...`
+- `--yalniz` ile çalışınca listedeki öteki bölümlerin kayıtları korunur.
+- Çıkış kodu: 0 başarılı, 2 en az bir girdi atlandı (hatalar ekrana ve listeye yazılır), 64 yanlış bayrak.
+- Araç `oyun-son/` altına hiçbir şey yazmaz. JS dosyalarını çalıştırmaz, metin olarak okur.
+
+## Çıktılar
+
+| Yer | Depoda | İçerik |
+| --- | --- | --- |
+| `unity/cikti/` | Hayır (.gitignore) | PNG, WAV ve MP3 dosyaları (yaklaşık 900 MB) ve `hatalar.json` (hatalar ve uyarılar) |
+| `unity/tools/varlik_listesi.json` | Evet | Her çıktı için bir satır: anahtar, tür, kaynak, çıktı yolu, genişlik, yükseklik, bayt, sha256. En üstte özet ve hata listesi bulunur |
+| `unity/tools/dokuz_dilim.json` | Evet | 9 dilimli panellerin Unity sprite border değerleri |
+
+`unity/cikti/` altındaki klasörler:
+
+- `gorsel/bin/<paket>/<anahtar>.png`: `.bin` paketlerinden çıkan görseller. Paketlerin dizinleri şu dosyalardadır: `p35-v13/v15/v15-giris/v16/fx-dizin.js`, `ikili-dizin.js` (KD, GORSEL) ve `v51k-kit-dizin.js`.
+  - Efekt şeritleri (`p35/fx-*`) yatay kare şerididir. Listede `kare`, `kare_ms`, `kare_genislik` ve `kare_yukseklik` alanları bulunur.
+  - `v51k/kit/atlas` bir atlastır. Parça dikdörtgenleri listedeki `atlas.parcalar` alanındadır. Koordinatlar sol üstten ölçülür; Unity'de y ekseni ters çevrilir.
+- `gorsel/webp/...`: `oyun-son/img` altındaki tekil `.webp` dosyaları. Klasör yapısı kaynaktakiyle aynıdır.
+- `gorsel/js/<dosya>/<anahtar>.png`: JS dosyalarına gömülü base64 görseller (`b2d-*.js` hariç).
+  - Görselin adı, bulunduğu nesnedeki anahtar yolundan gelir (ör. `npc-kare-png/lira.agiz-acik`, `p34-katman-png/carsi.e.tente-01`).
+  - Anahtar bulunamazsa ad `<dosya>_<sıra>` olur.
+  - Görselin yanındaki sayısal alanlar (konum, kare sayısı, fps vb.) listede `js_ek` alanına yazılır.
+- `ses/v51/muzik`, `ses/v51/amb`: müzik ve ambiyans. Kaynak olarak Opus yerine m4a (AAC) yedeği kullanılır ve 44,1 kHz stereo WAV'a çevrilir. Yedeği mp3 olan dosyalar (`intro`, `kizil-goz`) olduğu gibi kopyalanır.
+- `ses/sfx/*.wav`, `ses/npc/<halk>/*.wav`: `sfx.ogg` ve `npc-*.ogg` ses sprite'larından, `js/ses-v51-harita.js` içindeki [başlangıç, süre] konumlarıyla kesilen klipler (mono, 44,1 kHz, 16 bit).
+- `dilim/*.png`: 9 dilimli panellerin asıl kaynakları (`_tasarim/p35-v16/kit`).
+
+`dokuz_dilim.json` içindeki `border` değeri `[sol, alt, sağ, üst]` sırasındadır. Bu sıra Unity Sprite Editor'daki Vector4 sırasıyla aynıdır. Kaynaktaki CSS `border-image-slice` değerleri bu sıraya çevrilmiştir. Parça oyundaki v16 paketinde de varsa, `oyun_paketi` alanında o görselin yolu ve boyutuna ölçeklenmiş border bulunur.
+
+## Bilinen sınırlar
+
+- **Renk farkları:** WebP'yi ffmpeg'in kendi çözücüsü açar.
+  - Kayıpsız (VP8L) görseller ve alfa kanalı libwebp ile bire bir aynıdır.
+  - Kayıplı görsellerde renk ortalama ±1/255 kadar farklıdır. Keskin renk kenarlarında tek tük pikselde fark daha büyük olabilir (kroma büyütme filtresi libwebp'ninkinden farklı).
+  - İnce yazılı görseller gözle kontrol edilmelidir.
+- **Canlandırmalı WebP desteklenmez:** Böyle bir girdi hata olarak raporlanır. Bugün böyle bir dosya yok.
+- **Kaynak seçimi:** `_tasarim/` altındaki asıl kaynaklar yalnız 9 dilim parçaları için kullanılır. Öteki görseller oyundaki WebP'den çevrilir; daha iyi bir kaynak varsa elle değiştirilmesi gerekir.
+- **Kapsam dışı:**
+  - `oyun-son/img` altındaki `.png` ve `.jpg` dosyaları: Unity bunları doğrudan içe aktarabilir.
+  - CSS içine gömülü base64 görseller (yaklaşık 270 adet).
+  - `models/` altındaki dosyalar.
+- **JS adlandırma:** JS dosyalarındaki adlar anahtar yolundan tahmin edilir. Küçültülmüş paketlerdeki (`pk-oyun-*.js`, `portraits.js`) 3 küçük görselin (tarayıcı WebP testi ve 1×1 GIF) anahtarı yoktur; bunlar sıra numarasıyla adlandırılır. `pk-oyun-*.js` içindeki birkaç görsel başka dosyalardaki görsellerin kopyasıdır.
+- **Eski dosyalar:** Araç `unity/cikti/` klasörünü temizlemez. Silinen ya da adı değişen varlıkların eski dosyaları orada kalır. Temiz bir çıktı için klasörü silip aracı yeniden çalıştırın.
+- **Rehberle sayı farkı:** Rehberdeki "39 .bin, ~2.857 base64 görsel" sayıları bugünkü depoyla tutmuyor. Bugün 35 `.bin` ve `b2d` dışında 41 JS dosyasında 1.918 görsel var. 2.857'ye yakın olan toplam, `b2d-*.js` dosyalarındaki 963 görsel de sayıldığında çıkıyor.
