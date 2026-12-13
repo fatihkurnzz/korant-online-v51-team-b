@@ -1,0 +1,7 @@
+alan,kontrol,pass,fail,sinir
+Ana gorev odul ve kilit,384,384,0,iki halk 64 dugum x3; ilerleme fiksturu
+Canta ve NPC,56,56,0,8 halk sinif; lvl10 fikstur
+Uzmanlik nitelik,56,56,0,8 halk sinif; mekanik denge degil
+Dolu canta,2,2,0,120 esya; iki halk
+Destan,44,44,0,16/16 bolum; 24 savas; lvl65 +10 fixture
+Destan gecikmeli iptal,1,0,1,VM+dispatch; canli BLOCKED
