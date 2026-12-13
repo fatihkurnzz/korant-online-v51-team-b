@@ -41,7 +41,7 @@
 | ORTA | OPUS-02/IST-01/IST-03, OPUS-08/ODL-02, **UZN-03** | T09 |
 | ORTA | EKO-01 | T10 |
 | ORTA | SAV-02, SAV-04, SAV-05 | T03 |
-| ORTA | SRI-01, MYD-03, MYD-01 | T11, T06 |
+| ORTA | SRI-01, MYD-03, MYD-01, **NBT-02** | T11, T06 |
 | ORTA | YTK-01..03 | T12 |
 | ORTA | KAY-05 | T14 |
 | ORTA | KAY-06..08, **UZN-01** (KAY-07/12 canlı teyit) | T02, T13 |
@@ -55,7 +55,6 @@
 | DUSUK | OPUS-03/04, EKO-03, OPUS-09/SAV-06, IST-02 | T18 |
 | DUSUK | SES-03..07, SES-09 | T20 |
 | DUSUK/BILGI | **NBT-01, NBT-03, SES-11**, HSR-04..06, MYD-05..08, SRI-03, REG-05, IST-05/06, OPUS-06/07, SAV-07 | T20, T21, bilgi |
-| ACIK_RISK | **NBT-02** | T11 |
 
 KRITIK bulgu yok. Ölçülen kapsamda para/eşya çoğaltma, çift ödül, çift harcama yok.
 
@@ -69,7 +68,7 @@ KRITIK bulgu yok. Ölçülen kapsamda para/eşya çoğaltma, çift ödül, çift
 | Ses dinleme | İnsan kulağı/kapsam dışı | nihai adayda |
 
 ## D. Kısmen yapılan / ölçülmeyen
-- NBT-02 katkı etkisi ölçülmedi; tarayıcı kopması yalnız mem deposunda (sunucu tarafı PG'de koşuldu); `bots:true` ile Nöbet/Hisar koşulmadı.
+- NBT-02 yalnız 1 çekilen oyuncuyla ve sahte saatle ölçüldü; tarayıcı kopması yalnız mem deposunda (sunucu tarafı PG'de koşuldu); `bots:true` ile Nöbet/Hisar koşulmadı.
 - Hisar: yüzlerce eşzamanlı istekle PG settle/finish (en büyük ölçek 90); gerçek tarayıcıda conflict → terk zinciri (istemci yolu okuma + HTTP benzetimi).
 - UZN: 60+ dk ve çoklu sekme; paket kaybı/düşük bant benzetimi; kişisel `mail.send` susturma davranışı; UZN-05 kök satırı.
 - Canlı Meydan iki Chromium istemcisi (mimaride oyuncu-oyuncu mesajı yok).

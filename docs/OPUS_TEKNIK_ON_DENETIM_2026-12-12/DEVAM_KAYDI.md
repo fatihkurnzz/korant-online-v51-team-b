@@ -45,3 +45,6 @@
 - Teslim belgeleri: `FABLE_TEKNIK_IS_LISTESI.md` (T01–T21), `KONTROL_DURUMU.md` (PASS/FAIL/BLOCKED/nihai adaya), `KANIT_MANIFESTI_2026-12-13.txt` (sha256), birleşik rapor §8.
 - Kalan (bilerek): grafik/SSIM, ses dinleme, oynanış hissi, Yapıt/B4 — nihai adayda. NBT-02 ölçümü, UZN-05 kök satırı, Apple/ARM determinizmi açık.
 - PG kümeleri durduruldu (`/tmp/pgk/guv`); çalışan sunucu/tarayıcı yok.
+
+## 13.12 — NBT-02 ölçüldü
+- `nobet/betik/nbt02.mjs` mem+PG (RC 0/0): dürüst oda pw=3, lobiden çekilme + 3 paralel tekli savaş pw=12, enerji 0 → NBT-02 ORTA FAIL (T11). PG kümesi /tmp/pgk/nbt02 durduruldu.

@@ -66,11 +66,11 @@ Her iş: **Bulgular** (alt rapor kimlikleri) · **Önem** · **Yer** · **Beklen
 - Bulgular: EKO-01. Yer: `shared/clanrules.js:204-225,278,298`. Gerçek: kabul edilmiş başvuru varken `clan.join/create` → oyuncu iki klan listesinde, reislik hayalete geçiyor. Tekrar: `ekonomi/` `node betik/eko-s5-sirali.mjs mem`; `eko-saldiri.mjs <mem|file|pg> S5`. Çözüm: katılımda bekleyen başvuruları geçersiz kıl, üyelik tek kaynaktan (oyuncu `p.clan`) doğrulansın.
 
 ### T11 — Çekilme kaçışları (ORTA)
-- Bulgular: SRI-01 (tekli Kristal Nöbeti `battle.abandon` cezasız), MYD-03, NBT-02 (ACIK_RISK).
-- Yer: `shared/game.js:40`, `shared/nobet.js:264-277`, `coop.js:300`, `modes.js:506-520`.
-- Gerçek: tekli nöbette çeken oyuncu 8 çekilmeden sonra ayakta; ortak odada çekilme cezası **doğru** (NBT C1/C2 PASS); lobiden çekilen oyuncu parti yapay müttefikle oynarken tekli nöbet açabiliyor (katkı etkisi ölçülmedi).
-- Tekrar: `seri/` `cd sunucu && node ../betik/nobet_kacis.mjs [pg]`; `nobet/` `node betik/cekilme.mjs mem|pg` (C3).
-- Çözüm: `battle.abandon` = kayıp (parti kaybı + kişisel kayıp); odanın `setup.party`'sinde yer alan oyuncuya tekli nöbeti kapat; NBT-02'yi ölç (tekli savaşı bitirip `pw`/`by` oku).
+- Bulgular: SRI-01 (tekli Kristal Nöbeti `battle.abandon` cezasız), MYD-03, **NBT-02 (ORTA, 13.12 ölçüldü)**.
+- Yer: `shared/game.js:40`, `shared/nobet.js:264-277,290-295`, `coop.js:300`, `modes.js:506-520`.
+- Gerçek: tekli nöbette çeken oyuncu 8 çekilmeden sonra ayakta; ortak odada çekilme cezası **doğru** (NBT C1/C2 PASS); lobiden çekilen oyuncunun aynı kahramanı odada tam güçlü yapay müttefik olarak savaşırken oyuncu eşzamanlı tekli nöbet savaşları açıyor ve ikisi de partiye yazılıyor: dürüst oda `pw`=3, çekilme + 3 tekli savaş `pw`=12, enerji 0 (mem+PG).
+- Tekrar: `seri/` `cd sunucu && node ../betik/nobet_kacis.mjs [pg]`; `nobet/` `node betik/cekilme.mjs mem|pg` (C3), `node betik/nbt02.mjs mem|pg 3` (RC 0; kanıt `nobet/kanit/nbt02_*.log`).
+- Çözüm: `battle.abandon` = kayıp (parti kaybı + kişisel kayıp); odanın `setup.party`'sinde (yapay müttefik olarak da) yer alan oyuncuya tekli nöbeti `in-battle` ile kapat ya da çekilenin kahramanını odaya koyma; `nobet.sync` ret metnini ("…veya lobiden ayrıl") düzelt. Düzeltme sonrası `nbt02.mjs` S senaryosunda tekli `start` reddedilmeli ya da `pw` T ile orantılı kalmalı.
 
 ### T12 — Adres başına fren: CGNAT, giriş kilidi, çok sunucu (ORTA/DUSUK)
 - Bulgular: YTK-01, YTK-02, YTK-03, YTK-04, OPUS-05/BEL-02/YTK-09, **FRN-01 (yeni, DUSUK)**.

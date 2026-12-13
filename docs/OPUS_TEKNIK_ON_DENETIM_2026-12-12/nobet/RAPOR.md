@@ -9,10 +9,10 @@
 | ID | Önem | Durum | Kısa tanım |
 |---|---|---|---|
 | NBT-01 | DUSUK | Ölçüldü (canlı, mem+pg) | Odada hiç hamle yapmayan (kopuk/AFK) oyuncu, yapay hamleyle biten odanın akçe payını ve nöbet sandığını tam alıyor. Tasarım olabilir; "asalak" katılım riski |
-| NBT-02 | ACIK_RISK | Kısmi koşu + okuma | Lobiden `coop.leave` eden oyuncu, partisi onun yerine yapay müttefikle oynarken ayrı tekli nöbet savaşı (`battle.start{mode:'nobet'}`) açabiliyor; dalga katkısının iki kanaldan sayılıp sayılmadığı ölçülmedi |
+| NBT-02 | ORTA | FAIL (canlı, mem+pg, 2 sunucu) | Lobiden `coop.leave` eden oyuncunun **aynı kahramanı** odada yapay müttefik olarak tam güçle savaşırken oyuncu eşzamanlı tekli nöbet savaşları açıyor; ikisi de partinin dalga sayacına yazılıyor. Ölçüm: dürüst 3 kişilik oda `pw`=3; aynı süre içinde çekilme senaryosu `pw`=12 (oda 3 + 3 tekli savaş 9), enerji 0 |
 | NBT-03 | BILGI | Koşu | Ortak odada `dd_oto='1'` tercihi Otomatik'i açmıyor; tarayıcı oyuncusu sırasını elle oynamazsa sırası 30 sn zaman aşımıyla yapay hamleye düşüyor (12.12 koşusu bu yüzden hamlesiz kaldı) |
 
-KRITIK/YUKSEK bulgu yok. Çift ödül, kayıp ödül, takılan oda yok.
+KRITIK/YUKSEK bulgu yok. Çift ödül (sandık/oda payı), kayıp ödül, takılan oda yok. NBT-02 nöbet katkısını (dalga) katlıyor, ödülü çoğaltmıyor.
 
 ## PASS (gerçek koşu)
 | # | Senaryo | mem | pg | Kanıt |
@@ -24,7 +24,7 @@ KRITIK/YUKSEK bulgu yok. Çift ödül, kayıp ödül, takılan oda yok.
 | K4 | Kopan dönmeden parti yeni odaya geçiyor; kopan `coop.join` → `room-running`; eski odanın payı nöbet bitmeden ödenmiyor, nöbet sonu süpürmesi kopana 227 akçeyi **bir kez** ödüyor, sonra `coop.done` → `done` | PASS | PASS | 〃 |
 | C1 | Koşan odada `coop.leave`: oyuncu odadan çıkmıyor (insan kaydı kalıyor), başka savaş (`nobet`, `stage`) `in-battle`, `nobet.leave` `in-battle`; oda kaybedilince ceza çekilene de yazılıyor (`by.lost=1`, parti kaybı 1) → **savaştan kaçış yok** | PASS | PASS | `kanit/cekilme_{mem,pg}.log` |
 | C2 | Üst üste 3 kayıp odada (her birinde bir oyuncu çekiliyor) parti 3. kayıpta düşüyor (`failed:true`), 4. `coop.join` `party-failed`, tekli nöbet `closed` (SRI-01'in ortak oda karşılığı **yok**: ortak odada çekilme cezasız değil) | PASS | PASS | 〃 |
-| C3 | Lobide `coop.leave`: oyuncu odadan çıkıyor, yeri yapay müttefik; çekilene kişisel sonuç yazılmıyor | PASS | PASS | 〃 (→ NBT-02) |
+| C3 | Lobide `coop.leave`: oyuncu odadan çıkıyor, yeri yapay müttefik; çekilene oda sonucu yazılmıyor (ama paralel tekli savaş açabiliyor → NBT-02 FAIL) | PASS | PASS | 〃 |
 | O1 | Kazanılan nöbet, nöbet süresi içinde: 5 oyuncu × 8–10 paralel `nobet.claim` + `coop.done` (son odada kopan dahil) + 4 eşzamanlı süpürme, iki sunucu: her katılan **tam 1 sandık** (mavi, 60.487 akçe + 40 yakut) ve **tam 1 oda payı**; hiç katılmayan `no-chest`/`not-member`; ikinci tur hepsi ret | PASS (n10) | PASS (n8) | `kanit/odul_*_kazan_ici_*` |
 | O2 | Aynısı nöbet bittikten sonra (+16 dk; süpürme payı da öder) n=10/20 | PASS | PASS | `kanit/odul_*_kazan_sonra*` |
 | O3 | Kaybedilen nöbet: `nobet.claim` `no-chest` ("Nöbet başarısız oldu"), oda payı 100 akçe bir kez; nöbet sürerken `not-over` | PASS | PASS | `kanit/odul_*_kaybet_*` |
@@ -38,11 +38,21 @@ KRITIK/YUKSEK bulgu yok. Çift ödül, kayıp ödül, takılan oda yok.
 - Öneri: ürün kararı. İstenirse insan hamlesi sayısı 0 olan üyeye `done` payını vermemek ya da yarıya indirmek; sandık hakkı için en az bir insan hamlesi şartı.
 - Bağımsız (yeni). REV04 etkisi: HAYIR.
 
-### NBT-02 (ACIK_RISK) — Lobiden çekilip paralel tekli nöbet
-- Yer: `coop.js:300` (lobide `coop.leave` insan kaydını siler), `modes.js:506-520` (tekli `nobet` kipi, `p.nobet` kayıtlı oyuncuya açık), `modes.js` `nobetLocked` yalnız nöbet dışı kipleri kapatıyor.
-- Koşu: C3'te çekilen oyuncu `battle.start{mode:'nobet'}` → `ok` (C1'de koşan oda varken `in-battle`). Parti odası onun birimini yapay müttefik olarak oynadı.
-- Ölçülmeyen: tekli savaşın dalgalarının partinin payına (`pw`) eklenmesi ve aynı oyuncunun kahramanının aynı anda iki savaşta yer alması. Yapılacak ölçüm: C3'ten sonra tekli savaşı bitirip `pw` ve `by[pid]`'yi oku.
-- Öneri: oyuncu aynı nöbet diliminde bir odanın `setup.party`'sinde (yapay müttefik olarak da) yer alıyorsa tekli `nobet` başlatmayı reddet ya da sunucu kipinde tekli nöbeti kapat.
+### NBT-02 (ORTA) — Aynı kahraman eşzamanlı iki nöbet savaşında: parti katkısı katlanıyor
+- Kaynak SHA: ürün bd6491ac (izole kopya `k2-nobet` ile `diff -r` boş). Ölçüm 13.12, koordinatör.
+- Yer: `oyun-son/shared/coop.js:300` (lobide `coop.leave` yalnız `humans` kaydını siler), `coop.js` oda başlangıcı (eksik gerçek üye partinin kayıtlı kahramanıyla **yapay müttefik** olur), `shared/nobet.js:290-295` (`nobet.sync forStart` yalnız odanın `humans`'ındaki oyuncuyu engeller; ret metni "…veya lobiden ayrıl" bu yolu açıkça önerir), `nobet.js:264-276` (`after`: tekli savaş sonucu `partyOf(pid)` partisine `credit` ile yazılır), `nobet.js:234-247` (`credit`: `pw[party] += w`).
+- Tekrar: `node _opus_denetim/betik/nbt02.mjs mem 3` ve `DATABASE_URL=postgres://korant@127.0.0.1:55451/korant_test node _opus_denetim/betik/nbt02.mjs pg 3` (cwd izole kopya kökü; PG: `PGDIR=/tmp/pgk/nbt02 PGPORT=55451 bash test/sunucu/pg-hazirla.sh`). **RC 0 / 0.**
+- Adımlar: 3 oyuncu (savaşçı/büyücü/suikastçı, sv 55) nöbete kayıt. **T (dürüst taban):** üçü aynı odaya girer, oda oynanır. **S:** L lobiye girer ve `coop.leave`; öbür ikisi girer; lobi süresi dolunca oda başlar; oda 6 hamle koşarken L sırayla 3 gerçek tekli nöbet savaşı oynar (`battle.start{mode:'nobet'}` → kör tohumlu `battle.act` → `battle.finish`); sonra oda bitirilir.
+- Beklenen: bir kahraman aynı anda tek nöbet savaşında yer almalı; çekilen oyuncunun birimi odada kalıyorsa tekli savaş açılmamalı (ya da odadaki kopyası çıkarılmalı). Parti katkısı oyuncu sayısıyla sınırlı kalmalı.
+- Gerçek (mem ve PG aynı):
+  - Odanın kurulumunda L'nin kahramanı `{ai:true, cls:'warrior', name:'S0…', atk:1450, hp:6551}` — tam güçlü kopya; oda kazanıldı (+3 dalga).
+  - Oda `run` durumundayken L'nin 3 tekli savaşı `ok`, hepsi zafer, her biri +3 dalga, **enerji farkı 0**, savaş başına 245–396 akçe.
+  - Parti `pw`: **T = 3, S = 12**; L kişisel kaydı `w:9, wins:3, d:33.372` (dürüst üyeler `w:3`).
+  - L oda payını alamıyor (`coop.done` → `not-member`), odadaki iki üye alıyor.
+- Etki: nöbetin parti kotası (pay 54 dalga) ve Lav Yürek'e erişim, oyuncunun lobiden çıkıp paralel tekli oynamasıyla hızlanıyor; aynı kahraman iki savaşta sayılıyor. N kişilik partide N−1 kişi çıkarsa oda N−1 yapay kopya + 1 insanla sürer, buna N−1 tekli akış eklenir (okuma ile çıkarım; 1 çekilenle ölçüldü). Sandık haftalık sınırlı olduğu için çift sandık yok; ekonomi etkisi tekli savaş akçesiyle sınırlı.
+- Kanıt: `kanit/nbt02_mem.log`, `kanit/nbt02_pg.log`.
+- Öneri: oyuncu o nöbet diliminde koşan bir odanın `setup.party`'sinde yer alıyorsa (yapay müttefik olarak da) tekli `nobet` başlatmayı `in-battle` ile reddet; ya da lobiden çıkan oyuncunun birimini odaya hiç koyma (genel yapay müttefik kullan). `nobet.sync` ret metnini buna göre düzelt.
+- Bağımsızlık: bu oturum ortak oda/nöbet kodunu yazmadı. REV04 etkisi: HAYIR.
 
 ### NBT-03 (BILGI) — Ortak odada Otomatik tercihi
 - 12.12 koşusu (`kanit/tarayici_kopma_mem.*`, RC=124) tarayıcı savaş ekranında olduğu hâlde hiç hamle yapmadığı için zaman aşımına uğradı (`tarayici_1_savas.jpg`: sıra sayacı açık, Otomatik kapalı). Test betiği eksiğiydi: 13.12'de `#bauto` tıklanarak yeniden koşuldu → PASS (B1). Ürün davranışı: `combat.js:507` öğretici dışında `dd_oto` ile açılması beklenir; ortak odada açılmadı (`otoOnce.auto=false`). Oyuncu sırasını kaçırırsa 30 sn bekleme. Hata sayılmadı; Fable'a bilgi.
@@ -59,8 +69,10 @@ KRITIK/YUKSEK bulgu yok. Çift ödül, kayıp ödül, takılan oda yok.
 | `node _opus_denetim/betik/odul.mjs pg kazan 8 ici` / `pg kazan 20 sonra` / `pg kaybet 12 ici` / `pg kaybet 20 sonra` | 0 | kanit/odul_pg_* |
 | `node _opus_denetim/betik/tarayici_kopma.mjs mem` (12.12) | **124** (betik eksiği, NBT-03) | kanit/tarayici_kopma_mem.* |
 | `timeout 540 node _opus_denetim/betik/tarayici_kopma2.mjs mem` (13.12, koordinatör) | 0 (94 sn) | kanit/tarayici_kopma2_mem.* |
+| `node _opus_denetim/betik/nbt02.mjs mem 3` (13.12, koordinatör) | 0 | kanit/nbt02_mem.log |
+| `PGDIR=/tmp/pgk/nbt02 PGPORT=55451 bash test/sunucu/pg-hazirla.sh` → `DATABASE_URL=postgres://korant@127.0.0.1:55451/korant_test node _opus_denetim/betik/nbt02.mjs pg 3` | 0 / 0 | kanit/nbt02_pg.log |
 
 ## BLOCKED / yapılmayan
 - Tarayıcı kopması yalnız mem deposunda koşuldu (PG'de sunucu tarafı K1–K4 koşuldu). Tarayıcıda oda koşarken uzun (>30 sn) kopma ve kopukken oda bitmeden dönüş koşulmadı (sahte saatle oda 5 sn'de bitti); HTTP K2 bu yolu kapsıyor.
 - `bots:true` (üretim varsayılanı) ile yapay partiler koşulmadı.
-- NBT-02 ölçümü (yukarıda).
+- NBT-02 yalnız 1 çekilen oyuncuyla ölçüldü; N−1 çekilme ve gerçek saatli akış hızı karşılaştırması ölçülmedi (sahte saat).
