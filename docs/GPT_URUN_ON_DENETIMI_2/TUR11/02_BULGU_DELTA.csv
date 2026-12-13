@@ -1,0 +1,3 @@
+id,durum,pass,fail,kapsam,kabul
+P8U-006-CHAR,MEVCUT_VM_FAIL_CANLI_ACIK,8,16,m02/m03 x iki halk x Git/izleme x 3 onceki sekme,Her iki rota karakter ekipman/nitelik bolumune acilir
+P8U-006-MARKET,EK_VM_FAIL_ALIAS_TEYIDI_ACIK,12,12,m14/m38 x iki halk x Git/izleme x 3 onceki alt sekme,m14 alis; m38 satis/ilan yonetimine uygun hedef; kullanici manuel sekme degistirmeye zorlanmaz
