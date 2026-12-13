@@ -1,0 +1,11 @@
+kosu,halk,sinif,durum,sonuclanan_savas,zafer,yenilgi,son_kayitli_seviye,gecilen_asama,ana_gorev,son_gecilen_asama,simule_gun
+natural_route,sancak,warrior,battle-budget,104,77,27,22,24,10,1-24,1.036
+natural_route,sancak,mage,battle-budget,104,91,13,25,34,13,2-9,1.036
+natural_route,sancak,priest,battle-budget,104,80,24,22,23,10,1-23,1.036
+natural_route,sancak,rogue,battle-budget,104,83,21,22,24,10,1-24,1.036
+natural_route,ocak,warrior,battle-budget,104,77,27,22,24,10,1-24,1.036
+natural_route,ocak,mage,battle-budget,104,91,13,25,34,13,2-9,1.036
+natural_route,ocak,priest,battle-budget,104,80,24,22,23,10,1-23,1.036
+natural_route,ocak,rogue,battle-budget,104,83,21,22,24,10,1-24,1.036
+natural_route_long,sancak,warrior,battle-budget,504,338,166,36,54,16,3-4,5.175
+natural_route_long,ocak,mage,TIMEOUT_PARTIAL,209,151,58,30,48,13,2-23,UNKNOWN
