@@ -1,0 +1,7 @@
+alan,pass,fail,sinir
+Pazar normal,34,0,iki halk; dispatch
+Posta,16,0,iki halk; dispatch
+Klan,46,0,iki halk; secili normal rotalar
+Sehir,62,0,iki halk; kontrollu kaynaklar
+Pazar arama,2,3,201 gercek ilan; VM filtre + dispatch
+Karaborsa eski onay,0,2,iki halk; VM onay + dispatch
