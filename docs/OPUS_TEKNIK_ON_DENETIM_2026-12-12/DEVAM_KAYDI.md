@@ -38,3 +38,10 @@
 - `git diff --name-only 838032c7 bd6491ac -- oyun-son sunucu test` **boş** → web oyunu ve sunucu 838032c7 ile bayt bayt aynı; bu rapordaki bütün sunucu/istemci kanıtları bd6491ac için de geçerli. Fark yalnız `unity/` (466+50+20 dosya) ve `.github/workflows/unity-motor.yml`.
 - Son Yapıt: 1797114528-93ca (838032c7 kanıt commit'i); daha yeni Yapıt kaydı yok.
 - Koordinasyon (`team-b/integration` 912be1df): REV04 bütünsel görsel dönüşüm sürüyor; kullanıcı 69 yeni ekranı Gemini'ye düzelttirip fizibilite istiyor; P7/P8 başlamadı.
+
+## 13.12 ~15:00 UTC — NBT/HSR/UZN ve ek kapsam TAMAM (ürün bd6491ac)
+- Kurtarma: `scratchpad/k2-{nobet,hisar,uzun}/_opus_denetim` → `nobet/`, `hisar/`, `uzun/` (commit cd408818). Model doğrulandı (`get_session`: opus-5-5).
+- NBT raporu + tarayıcı kopma yeniden koşusu (`tarayici_kopma2.mjs`, RC 0); HSR raporu + koordinatör doğrulaması; UZN raporu (yeni koşu yok); `ek_kapsam/` (PG güvenlik 30/30, FRN-01, JSC/SM PASS, ses BLOCKED/kısmi).
+- Teslim belgeleri: `FABLE_TEKNIK_IS_LISTESI.md` (T01–T21), `KONTROL_DURUMU.md` (PASS/FAIL/BLOCKED/nihai adaya), `KANIT_MANIFESTI_2026-12-13.txt` (sha256), birleşik rapor §8.
+- Kalan (bilerek): grafik/SSIM, ses dinleme, oynanış hissi, Yapıt/B4 — nihai adayda. NBT-02 ölçümü, UZN-05 kök satırı, Apple/ARM determinizmi açık.
+- PG kümeleri durduruldu (`/tmp/pgk/guv`); çalışan sunucu/tarayıcı yok.

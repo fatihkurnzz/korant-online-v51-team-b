@@ -1,6 +1,7 @@
 # Korant Online V51 — Opus ağır teknik ön denetim (birleşik rapor)
 
 12.12.2026 · Yürütücü: Claude Opus (koordinatör + ana inceleme) ve 9 alt iş kolu (7 Opus, 2 Sonnet alt ajanı; 17:40–21:50 UTC arası kullanım sınırı kesintisi, sonra kaldığı yerden sürdürüldü; Sonnet yalnız test/ölçüm, oyun kodu değiştirmedi).
+**13.12 güncellemesi:** ürün başı `bd6491aca9c1eabffa1282868ceeeb4df7bd1720`; NBT/HSR/UZN ve ek kapsam tamamlandı (§8). Fable iş listesi: [`FABLE_TEKNIK_IS_LISTESI.md`](FABLE_TEKNIK_IS_LISTESI.md); kontrol durumu: [`KONTROL_DURUMU.md`](KONTROL_DURUMU.md).
 **Bu belge P8 kabulü DEĞİLDİR.** P8 teknik yükünü azaltmak için yapılmış bağımsız ön denetimdir. Ölçülmemiş hiçbir şeye PASS verilmedi.
 
 ## 0. Kimlik ve sınırlar
@@ -27,6 +28,10 @@
 | [`seri/`](seri/RAPOR.md) | Seri/otomatik savaş (sweep, depth.sweep, quick.run), 17 kipte kaçış tablosu, DD_KOR | SRI- |
 | [`klan_fren/`](klan_fren/RAPOR.md) | Klan/ittifak yetki matrisi (38 işlem × 9 aktör), yaşam döngüsü yarışları, istemci istek hızı ve CGNAT/fren | YTK- |
 | [`meydan/`](meydan/RAPOR.md) | 13.12: Canlı Meydan eşleşmesi (2 sunucu, PG), yan hesap, sezon dökümü ve ilk-100 ödülü | MYD- |
+| [`nobet/`](nobet/RAPOR.md) | 13.12: Kristal Nöbeti ortak oda — kopma, çekilme, ödül, `nobet.claim`, gerçek Chromium kopma | NBT- |
+| [`hisar/`](hisar/RAPOR.md) | 13.12: Hisar gerçek penceresi, PG/FileStore klan yarışları, hisar/vergi yetkisi | HSR- |
+| [`uzun/`](uzun/RAPOR.md) | 13.12: 33 dk istemci, gerçek ağ kopması, 429 sonrası savaş, kaynak.html, ferman/ulus XSS | UZN- |
+| [`ek_kapsam/`](ek_kapsam/RAPOR.md) | 13.12: PG güvenlik alt testi, çok sunucu freni, JSC/SpiderMonkey, ses yeniden üretimi | FRN-, SES-11 |
 | [`regresyon/`](regresyon/RAPOR.md) | Tam regresyon (`test/calistir.sh` ± tarayıcı), PG sunucu testleri, test güvenilirliği, mutasyon | REG- |
 
 Her bulgunun dosya:satır, tekrar komutu, beklenen/gerçek, ham kanıt yolu, kök neden ve öneri ayrıntısı ilgili alt rapordadır. Koordinatör doğrulamaları her alt raporun sonunda "Koordinatör doğrulaması" bölümündedir.
@@ -51,6 +56,9 @@ KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya
 | 9e | MYD-04 | **YUKSEK** | FAIL (canlı HTTP, PG) | Sezon dökümü ve `season.view` ham puana göre ilk 200 kaydı alıp eleyiciyi SONRA uyguluyor; bırakan oyuncuların eski kayıtları pencereyi doldurunca döküm boş (`top=[]`), ilk-100 ödülü kimseye verilmiyor | `shared/pvpops.js:146`, `:198` | HAYIR |
 | 9f | MYD-03, MYD-01 | ORTA | FAIL (canlı HTTP) | `battle.abandon` yayımlanmış Meydan kaydını tazelemiyor (10. maçı çekilme olan dökümden düşer); Canlı Meydan eşzamanlı değil, sonuç tek taraflı, "Ayrı sıralama" metni yanlış (puan hiçbir yerde sıralanmıyor) | `game.js:271`, `pvpops.js:187-191`, `modes.js:450` | Metin: BELKI |
 | 16d | MYD-05..08 | DUSUK/BILGI | Ölçüm | Eşit puanda kimlik metinsel karşılaştırılıyor (pid 10 < 9); yasaklıya sezon postası; sezon sonu ms sınırı açık risk; sezon dönümünde 244 eşzamanlı ilk isteğin 110'u conflict (ödül kaybı yok) | `pvpops.js:146` | HAYIR |
+| 9g | HSR-01 | ORTA | FAIL (canlı, mem/file/pg) | Hisar sahipliği güç sıralı ilk 200 klandan seçiliyor: puansız 200 güçlü klan varken en yüksek puanlı klan sonuca girmiyor (sahipsiz ya da yanlış sahip) | `hisarops.js:71,75,82-92` | HAYIR |
+| 9h | UZN-03 | ORTA | FAIL (canlı HTTP, kaynak doğrulandı) | Susturulmuş Başbuğ ulus postası gönderebiliyor (`mail.nation` susturma denetlemiyor); OPUS-02 yaptırım ailesi | `world.js:130-136` | HAYIR |
+| 9i | UZN-01 (= KAY-07/12 canlı teyit) | ORTA | FAIL (gerçek Chromium + PG) | 60 sn çevrimdışı / 20 sn sunucu kesintisinde bağlantı dönse de istemci savaşı bırakıp ana ekranda terk ediyor, enerji yanıyor | `ui-battle.js:300-306`, `ui-hub.js:283` | HAYIR |
 | 10 | SAV-04 | ORTA | FAIL (koşu) | `battle.act` hamleyi motorda doğrulamadan kalıcı yazıyor; uyumsuzlukta dürüst oyuncu ödülsüz kalır + 30 hile puanı | `shared/game.js:228-238` | BELKI (combat.js) |
 | 11 | SAV-05 | ORTA | FAIL (koşu) | `coop.act` istemci `c` dizisini normalize etmeden yazıyor; hamle başına ~60 KB, oda ≤~25 MB | `shared/coop.js:275` | HAYIR |
 | 12 | SAV-03, REG-03 | ORTA | FAIL (koşu) | Replay fikstürleri v11/19/82/90; güncel v91–v93 ve kör tohum dallarına enjekte edilen hatalar hiçbir uyum testinde yakalanmadı; canlı replay adımı (5c) bu depoda hep sessizce atlanıyor | `test/uyum/`, `test/calistir.sh` 5c | HAYIR |
@@ -60,6 +68,8 @@ KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya
 | 16 | REG-01 | ORTA | FAIL (koşu) | Paket tazeliği, stil eşdeğerliği, ses_denetim (4 NPC bina) kırmızı — REV04 ara durumu | `tools/paket`, `test/birim/ses_denetim.mjs` | **EVET** |
 | 16b | SRI-02 | DUSUK | FAIL (ölçüm) | `quick.info` (salt-okur, bedelsiz) her çağrıda 5 tam savaş oynatıyor: 10–23 ms/istek; tek adres freni içinde 0,3–0,5 CPU-sn/sn | `shared/kesifops.js:73-89` | HAYIR |
 | 16c | YTK-04..07 | DUSUK | FAIL (canlı) | Kayıt freni 6/saat/adres (CGNAT); atılan üyede `p.clan` ve karargâh bonusları bir sonraki ping'e dek kalıyor; dağılan klan ittifakta yer tutuyor; dolu yardımcı yuvasında devir metni yanlış ("Yardımcı olacaksın" → Kıdemli) | `auth.mjs:30`, `clanrules.js`, `hisarops.js`, `js/ui-klan.js:189` | HAYIR |
+| 16e | HSR-02, FRN-01, UZN-02, UZN-04, UZN-05 | DUSUK | FAIL (canlı) | Hisar çözüm anı finish↔settle yarışı (PG 12/15); frenler örnek başına — 2 örnekte kayıt 6→12, hatalı giriş 8→16, API 80→163; çevrimdışı bildirim seli; yasaklı Başbuğ görevde; oturum devrinde asılı `run()` | `modes.js:608`, `auth.mjs:17-31`, `sunucu.mjs:84-86`, `js/api.js` | HAYIR |
+| 16f | NBT-01, NBT-03, SES-11, HSR-04..06; NBT-02 (ACIK_RISK) | DUSUK/BILGI | Ölçüm | AFK ortak oda üyesine tam pay; ortak odada `dd_oto` uygulanmıyor; Neon teslimindeki 4 NPC sesi karması farklı; karakter başına hisar hakkı; lobiden çekilip paralel tekli nöbet | `coop.js:287-300`, `modes.js:506-520` | HAYIR |
 | 17 | OPUS-03/EKO-04/IST-04 | DUSUK | Canlı doğrulandı | Tek oturum/eski sürüm kilidi başlıksız istekte atlanıyor (tasarım) | `shared/guard.js:93-99` | HAYIR |
 | 18 | OPUS-04 | DUSUK | Okuma + ölçüm | `meta/champ` ve meydan bildirim sayacı koşulsuz yazım (kayıp güncelleme, kozmetik) | `world.js:466-474`, `metaops.js:318` | HAYIR |
 | 19 | OPUS-05, BEL-02, YTK-09 | DUSUK | Okuma + ölçüm | Fren tabloları kapasitede toplu siliniyor → tüm adreslerin sayaçları sıfırlanır | `sunucu.mjs:86`, `auth.mjs:27,30` | HAYIR |
@@ -104,10 +114,10 @@ Koşul: nihai adayda `git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu
 - Ses: dosyalar değişirse SES-01 karşılaştırması (`ses_bellek/betik/`).
 
 ### 4.3 Gerçek engel nedeniyle tamamlanamayanlar (BLOCKED)
-- Ortak oda (Nöbet) ortasında kopma — oda açılamadı (KAY).
-- Başbuğ fermanı/ulus postasının canlı XSS turu — seçim gerektiriyor; gösterim kodu statik olarak kaçışlı (IST).
-- Tarayıcı motorları arası (JSC/SpiderMonkey) determinizm — motor yok (SAV-06).
-- `test/ses/ses_manifest.py`, `yeniden_uret.sh` — girdi zip'leri ve `/home/claude` yolları yok; bağımsız ölçümle ikame edildi.
+- ~~Ortak oda (Nöbet) ortasında kopma~~ → 13.12 NBT ile PASS (oda gerçek akışla kuruldu).
+- ~~Başbuğ fermanı/ulus postası canlı XSS~~ → 13.12 UZN ile gerçek seçim akışında PASS.
+- ~~Tarayıcı motorları arası (JSC/SpiderMonkey) determinizm~~ → 13.12 Ubuntu deposundaki JSC 2.52.6 ve SpiderMonkey 115 ile PASS; Apple/ARM libm BLOCKED (cihaz yok).
+- `test/ses/ses_manifest.py`, `yeniden_uret.sh` — 13.12 gerçekten koşuldu: ölçüm aşaması PASS (90 dosya fark 0), lisans/zip aşaması RC=1, girdiler yok → BLOCKED (`ek_kapsam/`).
 - Ses dinleme, Safari/iOS, gerçek mobil cihaz, gerçek kota doldurma — ortamda yok / kapsam dışı.
 
 ### 4.4 Açık kapsam (12.12 sonu durumu; 13.12 devam işleri §7'de)
@@ -117,12 +127,12 @@ Koşul: nihai adayda `git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu
 | `test/pve/EKONOMI_65.mjs` | KAPSAM DIŞI (Opus): denge/ekonomi simülasyonu Neon kapsamı; teknik/güvenlik negatifleri EKO/ODL'de | — |
 | Klan yetki matrisi | **TAMAMLANDI** bellek deposunda (38 işlem × 9 aktör, 342 çağrı, beklenmeyen izin/ret 0) | `klan_fren/` |
 | CGNAT / ortak adres freni | **TAMAMLANDI** (istemci hızı ölçüldü; 429 eşikleri gerçek deneyle; YTK-01..03 FAIL) | `klan_fren/kanit/` |
-| Klan yarışları PG/FileStore; hisar savaş/vergi yetkisi; Hisar gerçek penceresi | AÇIK → 13.12 HSR- işi | §7 |
-| Nöbet ortak odası kopma/çekilme/ödül, `nobet.claim` | AÇIK (12.12'de BLOCKED: oda kurulamadı) → 13.12 NBT- işi | §7 |
+| Klan yarışları PG/FileStore; hisar savaş/vergi yetkisi; Hisar gerçek penceresi | **TAMAMLANDI (13.12)**: HSR-01 ORTA, HSR-02 DUSUK FAIL; yarışlar S1–S14 file+PG, yetki Y1–Y7 PASS | `hisar/` |
+| Nöbet ortak odası kopma/çekilme/ödül, `nobet.claim` | **TAMAMLANDI (13.12)**: K1–K4, C1–C3, O1–O3, Chromium B1 PASS; NBT-01/03 BILGI, NBT-02 ACIK_RISK | `nobet/` |
 | Canlı Meydan iki istemci; sezon ilk-100 | **TAMAMLANDI (13.12, 838032c7, PG 2 sunucu)**: MYD-02/04 YÜKSEK, MYD-03/01 ORTA FAIL; L2a/L2b/L4a/L4b/S2/S4a/S5a/S5c/S7/S8 PASS. İki Chromium istemcisi koşulmadı (mimaride oyuncu-oyuncu mesajı yok) → ölçülmedi | `meydan/` |
-| 30+ dk istemci, gerçek ağ kopması, 429 sonrası açık savaş, `kaynak.html`, ferman/ulus postası canlı XSS | AÇIK → 13.12 UZN- işi | §7 |
+| 30+ dk istemci, gerçek ağ kopması, 429 sonrası açık savaş, `kaynak.html`, ferman/ulus postası canlı XSS | **TAMAMLANDI (13.12)**: 33 dk PG oturumu, 429, kaynak.html, XSS PASS; UZN-01/03 ORTA, UZN-02/04/05 DUSUK | `uzun/` |
 | PG altında uzun süreli sunucu belleği | **TAMAMLANDI (13.12)**: 40 oyuncu × 25 dk, 215.081 istek, 5xx/ağ/conflict 0; heap 17–19 MB düz, RSS 214 MB'ta yataylaşıp yük sonrası 160 MB'a indi; havuz bekleyen 0 → PASS | `pg_bellek/` |
-| Çok sunucu örneğinde fren | Tasarım gereği örnek başına (belgeli, `sunucu/OKU.md`); ACIK_RISK, ölçülmedi | — |
+| Çok sunucu örneğinde fren | **ÖLÇÜLDÜ (13.12)**: iki süreçte bütün sınırlar ikiye katlanıyor → FRN-01 DUSUK | `ek_kapsam/` |
 | Yapıt iframe ortamı, gerçek mobil cihaz, Safari | P7/özel Yapıt gelince; fiziksel cihaz kapsam dışı (H-7) | — |
 
 ## 5. Yeniden koşma
@@ -141,3 +151,12 @@ Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamı�
 - **MYD (13.12, tamam):** `meydan/` — 2 YÜKSEK (MYD-02 yan hesapla puan, MYD-04 boş sezon dökümü), 2 ORTA, 4 DÜŞÜK/BİLGİ; 10 senaryo PASS. Koordinatör MYD-02/04'ü kaynakta doğruladı.
 - **PGB (13.12, tamam):** `pg_bellek/`: PG altında 25 dk bellek sızıntısı yok (PASS, ölçüldü).
 - **Kota kesintisi (13.12 ~02:10 UTC):** NBT/HSR/UZN alt ajanları 5 saatlik sınıra takılıp rapor yazamadan durdu (sıfırlanma 03:00 UTC). Model değiştirilmedi. Bu üç madde §4.4'te AÇIK kalır; sınır kalkınca aynı ajanlar SendMessage ile sürdürülecek (çalışma kopyaları `scratchpad/k2-{nobet,hisar,uzun}`).
+
+## 8. 13.12 sonuçları (ürün bd6491ac) — NBT / HSR / UZN / ek kapsam
+- Yarım kalan alt ajan çalışmaları `scratchpad/k2-{nobet,hisar,uzun}` altından eksiksiz kurtarıldı (commit `cd408818`); izole kopyaların ürün ağaçları bd6491ac ile `diff -r` boş. Tamamlanmış koşular tekrarlanmadı; yalnız RC=124 ile kalan Nöbet tarayıcı koşusu (betik eksiği) düzeltilip yeniden koşuldu.
+- Etkin girdi: `git diff --name-only d80a31e1 bd6491ac -- oyun-son/shared sunucu test/sunucu test/uyum` → 0 dosya; bulgu konusu istemci dosyaları da aynı. 12.12 kanıtları bd6491ac için geçerli; REV04'e bağlı yeniden doğrulamalar `KONTROL_DURUMU.md` §E.
+- **NBT** (`nobet/`): Ortak oda gerçek akışla kuruldu ve nöbet 19 odada gerçekten kazanıldı. Kopma/yeniden bağlanma, çekilme cezası (ortak odada SRI-01 karşılığı **yok**), `nobet.claim`/`coop.done` 8–20 paralel × 2 sunucu tam bir kez, tekrar/yanlış talepler ret, gerçek Chromium çevrimdışı/dönüş → PASS. NBT-01/03 BILGI, NBT-02 ACIK_RISK.
+- **HSR** (`hisar/`): HSR-01 ORTA (ilk-200 güç sorgusu), HSR-02 DUSUK (çözüm anı yarışı), HSR-03 = T01'in Hisar etkisi; FileStore ve 2 sunuculu PG klan yarışlarında yeni FAIL yok; hisar/vergi yetkisi PASS.
+- **UZN** (`uzun/`): 33 dk PG oturumu bellek plato, 429 sonrası savaş PASS, kaynak.html eşdeğer, ferman/ulus XSS PASS. UZN-03 ORTA (susturulmuş Başbuğ ulus postası), UZN-01 ORTA (KAY-07/12 canlı teyit), UZN-02/04/05 DUSUK.
+- **Ek kapsam** (`ek_kapsam/`): PG güvenlik alt testi 30/30 skip 0; FRN-01 DUSUK; JSC/SpiderMonkey determinizmi PASS; ses yeniden üretimi ölçüm PASS / tam üretim BLOCKED; SES-11 BILGI.
+- Yeni KRITIK/YUKSEK bulgu yok. Bağımsızlık: bu oturum NBT/HSR/UZN/FRN konusu ürün kodunu yazmadı; geçmiş Opus savaş/denge katkılarına (team-b/opus-balance) bağımsız kabul verilmedi ve bu raporda denge hükmü yok.

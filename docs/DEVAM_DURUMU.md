@@ -33,3 +33,6 @@ Girdi: 13 ZIP + V50 nihai hedefler (scratchpad `gelen/`, kaynak `/root/.claude/u
 ## 28.11 — Görev ve yetki protokolü
 - Opus (yönetici/entegratör/geliştirici) + Sonnet (risksiz araştırma/test/rapor) protokolü `CLAUDE.md` başına eklendi; çelişen eski kurallar güncellendi.
 - Devam noktası: oyun tarafı 28.11 25. oturum durumunda (sürüm 42'ye dönüş); açık iş yok, kullanıcı yeni görev verecek.
+
+## 13.12 — Opus teknik ön denetim devamı (V51, ürün bd6491ac)
+- NBT/HSR/UZN ve ek kapsam tamamlandı; ayrıntı ve devam noktası `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/DEVAM_KAYDI.md`, iş listesi `FABLE_TEKNIK_IS_LISTESI.md`.
