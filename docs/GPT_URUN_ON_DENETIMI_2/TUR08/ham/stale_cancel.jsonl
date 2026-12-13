@@ -1,0 +1,3 @@
+{"id":"P8U-007/cancel/sancak","old":{"id":1,"dur":"k15"},"current":{"id":2,"dur":"k4"},"request":{"type":"kesif.cancel","args":null},"actual":{"active":null},"expected":{"active":2},"status":"FAIL","scope":"actual ACT.kesifDon source VM + dispatch; second tab simulated sequentially; no concurrency or DOM"}
+{"id":"P8U-007/cancel/ocak","old":{"id":1,"dur":"k15"},"current":{"id":2,"dur":"k4"},"request":{"type":"kesif.cancel","args":null},"actual":{"active":null},"expected":{"active":2},"status":"FAIL","scope":"actual ACT.kesifDon source VM + dispatch; second tab simulated sequentially; no concurrency or DOM"}
+{"summary":{"pass":0,"fail":2,"error":0}}
