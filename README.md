@@ -48,7 +48,9 @@
 
 Korant Online V51 — Team B. Proje aktif geliştirme aşamasındadır.
 
-Güncel geliştirme dalı: [team-b/integration](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/team-b/integration)
+Koordinasyon dalı: [team-b/integration](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/team-b/integration). Mevcut ürün geliştirme dalı: [team-b/batu-devam](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/team-b/batu-devam).
+
+Geliştirici ve denetçi görevleri için [güncel bağlayıcı talimat](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_BAGLAYICI_TALIMAT.md) esas alınır. `main` dalı güncel ürün adayı veya kabul kanıtı değildir.
 
 <details>
 <summary>Geliştirici araçları ve kurulum bilgileri</summary>
