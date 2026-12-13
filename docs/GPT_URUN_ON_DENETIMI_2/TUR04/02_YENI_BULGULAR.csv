@@ -1,0 +1,2 @@
+id,sha,onem,durum,kaynak,beklenen,gercek,tekrar,kanit,sahip,alias,katki,kabul
+GPT2-003,bd6491aca9c1eabffa1282868ceeeb4df7bd1720,P3,VM+DISPATCH FAIL; CANLI BLOCKED,ui-zafer.js:35-40/46/50-56; shared/zafer.js:42-56,Yeni gun odul dugmesi aktif,Eski disabled durum ve 23:59 sayaci,23:59:58 TRT odul al; acik pencere 00:00:01,ham/zafer_reset_ui.jsonl,Fable,reset/Zafer kayitlariyla capraz kontrol acik,GPT kendi kosucusuna bagimsiz imza vermez,Iki halk TR/EN gun siniri ve dogru tek odul
