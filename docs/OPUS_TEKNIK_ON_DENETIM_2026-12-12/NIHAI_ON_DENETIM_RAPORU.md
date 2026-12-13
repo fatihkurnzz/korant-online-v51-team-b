@@ -121,7 +121,7 @@ Koşul: nihai adayda `git diff --stat d80a31e1 <final> -- oyun-son/shared sunucu
 | Nöbet ortak odası kopma/çekilme/ödül, `nobet.claim` | AÇIK (12.12'de BLOCKED: oda kurulamadı) → 13.12 NBT- işi | §7 |
 | Canlı Meydan iki istemci; sezon ilk-100 | **TAMAMLANDI (13.12, 838032c7, PG 2 sunucu)**: MYD-02/04 YÜKSEK, MYD-03/01 ORTA FAIL; L2a/L2b/L4a/L4b/S2/S4a/S5a/S5c/S7/S8 PASS. İki Chromium istemcisi koşulmadı (mimaride oyuncu-oyuncu mesajı yok) → ölçülmedi | `meydan/` |
 | 30+ dk istemci, gerçek ağ kopması, 429 sonrası açık savaş, `kaynak.html`, ferman/ulus postası canlı XSS | AÇIK → 13.12 UZN- işi | §7 |
-| PG altında uzun süreli sunucu belleği | AÇIK → 13.12 koordinatör (PGB-) | §7 |
+| PG altında uzun süreli sunucu belleği | **TAMAMLANDI (13.12)**: 40 oyuncu × 25 dk, 215.081 istek, 5xx/ağ/conflict 0; heap 17–19 MB düz, RSS 214 MB'ta yataylaşıp yük sonrası 160 MB'a indi; havuz bekleyen 0 → PASS | `pg_bellek/` |
 | Çok sunucu örneğinde fren | Tasarım gereği örnek başına (belgeli, `sunucu/OKU.md`); ACIK_RISK, ölçülmedi | — |
 | Yapıt iframe ortamı, gerçek mobil cihaz, Safari | P7/özel Yapıt gelince; fiziksel cihaz kapsam dışı (H-7) | — |
 
@@ -139,3 +139,5 @@ Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamı�
 - P7 hazır değil (`p8_ready:false`); AV/oynanış raporu ve gerçek Yapıt/B4 incelemesi P7 adayına bırakıldı.
 - Devam işleri ve sonuçları aşağıya işlenir.
 - **MYD (13.12, tamam):** `meydan/` — 2 YÜKSEK (MYD-02 yan hesapla puan, MYD-04 boş sezon dökümü), 2 ORTA, 4 DÜŞÜK/BİLGİ; 10 senaryo PASS. Koordinatör MYD-02/04'ü kaynakta doğruladı.
+- **PGB (13.12, tamam):** `pg_bellek/`: PG altında 25 dk bellek sızıntısı yok (PASS, ölçüldü).
+- **Kota kesintisi (13.12 ~02:10 UTC):** NBT/HSR/UZN alt ajanları 5 saatlik sınıra takılıp rapor yazamadan durdu (sıfırlanma 03:00 UTC). Model değiştirilmedi. Bu üç madde §4.4'te AÇIK kalır; sınır kalkınca aynı ajanlar SendMessage ile sürdürülecek (çalışma kopyaları `scratchpad/k2-{nobet,hisar,uzun}`).
