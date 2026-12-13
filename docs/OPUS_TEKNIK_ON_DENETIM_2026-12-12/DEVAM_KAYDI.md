@@ -32,3 +32,9 @@
 - Ara aday 838032c7: shared/sunucu/test-sunucu/test-uyum d80a31e1 ile aynı (girdi eşitliği).
 - Açılan işler (Opus alt ajanları): NBT- Nöbet ortak oda; HSR- Hisar penceresi + klan PG/file + hisar yetki; MYD- canlı Meydan + sezon ilk-100; UZN- 30+ dk istemci, ağ kopması, 429 sonrası savaş, ferman/ulus XSS, kaynak.html. Koordinatör: PGB- PG uzun bellek (40 oyuncu × 25 dk, `k2-pgbel/_opus_denetim/betik/pg_sunucu.mjs` + `pg_yuk.mjs`).
 - Kesilirse yeniden koşma: her iş kolunun betikleri rapor klasörüne kopyalanır; PG `PGDIR=/tmp/pgk/<ad>`.
+
+## 13.12 ~10:00 UTC — güncel ürün başı çekildi
+- `origin/team-b/batu-devam` = `bd6491ac` (Unity geçişi F0–F2 + devir belgesi). Çalışma kopyası: `scratchpad/son` (detached worktree, salt okunur).
+- `git diff --name-only 838032c7 bd6491ac -- oyun-son sunucu test` **boş** → web oyunu ve sunucu 838032c7 ile bayt bayt aynı; bu rapordaki bütün sunucu/istemci kanıtları bd6491ac için de geçerli. Fark yalnız `unity/` (466+50+20 dosya) ve `.github/workflows/unity-motor.yml`.
+- Son Yapıt: 1797114528-93ca (838032c7 kanıt commit'i); daha yeni Yapıt kaydı yok.
+- Koordinasyon (`team-b/integration` 912be1df): REV04 bütünsel görsel dönüşüm sürüyor; kullanıcı 69 yeni ekranı Gemini'ye düzelttirip fizibilite istiyor; P7/P8 başlamadı.
