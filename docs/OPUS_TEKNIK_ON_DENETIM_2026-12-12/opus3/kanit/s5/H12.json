@@ -1,0 +1,258 @@
+{
+  "arac": "tools/kabul/holdout_on_kontrol.py",
+  "bicim": 1,
+  "kip": "acik_deneme",
+  "aday": "c98c583b0c49572f1ee83183b677b33dbe0e4baf",
+  "tohumlar_gizli": false,
+  "denetimler": {
+    "a_agac_ve_aday": {
+      "durum": "GECTI",
+      "ayrinti": {
+        "head": "c98c583b0c49572f1ee83183b677b33dbe0e4baf",
+        "aday": "c98c583b0c49572f1ee83183b677b33dbe0e4baf",
+        "aday_cozumu": "c98c583b0c49572f1ee83183b677b33dbe0e4baf",
+        "kirli_dosya_sayisi": 0,
+        "kirli_ornek": []
+      }
+    },
+    "b_dondurulmus_sha256": {
+      "durum": "GECTI",
+      "ayrinti": {
+        "belge": "docs/B_KOORDINASYON/B2_OLCUM_TANIMI_NI2.md",
+        "revizyon": "REV04/KS1",
+        "dosyalar": {
+          "test/denge/r28_actual.mjs": {
+            "dosya": "56b1a7375da24f0d8bd3917068d9eea8ba4e8c33c2ede9551f0bb82bde8cfa16",
+            "belge": [
+              "56b1a7375da24f0d8bd3917068d9eea8ba4e8c33c2ede9551f0bb82bde8cfa16"
+            ],
+            "arac_sabiti": "56b1a7375da24f0d8bd3917068d9eea8ba4e8c33c2ede9551f0bb82bde8cfa16",
+            "esit": true
+          },
+          "test/denge/kabul_altyapi.mjs": {
+            "dosya": "ab14bd930021cac2501fb0d64a6aace908fb60d166ed625ffa03b3fb049cc9b2",
+            "belge": [
+              "ab14bd930021cac2501fb0d64a6aace908fb60d166ed625ffa03b3fb049cc9b2"
+            ],
+            "arac_sabiti": "ab14bd930021cac2501fb0d64a6aace908fb60d166ed625ffa03b3fb049cc9b2",
+            "esit": true
+          },
+          "test/denge/R28_HEDEFLERI.json": {
+            "dosya": "3cbfc2f1c30dec8bb3f8ba864f8f215d796dd2cf8593ff7206122dc69844743e",
+            "belge": [
+              "3cbfc2f1c30dec8bb3f8ba864f8f215d796dd2cf8593ff7206122dc69844743e"
+            ],
+            "arac_sabiti": "3cbfc2f1c30dec8bb3f8ba864f8f215d796dd2cf8593ff7206122dc69844743e",
+            "esit": true
+          },
+          "test/denge/R29_META_OLCUTU.json": {
+            "dosya": "30c2cc8f0489fe696d51ad2b3d268aaf87ec348805697bf067d92cc8329b4424",
+            "belge": [
+              "30c2cc8f0489fe696d51ad2b3d268aaf87ec348805697bf067d92cc8329b4424"
+            ],
+            "arac_sabiti": "30c2cc8f0489fe696d51ad2b3d268aaf87ec348805697bf067d92cc8329b4424",
+            "esit": true
+          },
+          "test/denge/evidence/fixtures_default.json": {
+            "dosya": "077686d41cb224c2ac1b74cae47f1677d2aca9525792cdc75cbf8e33a505f874",
+            "belge": [
+              "077686d41cb224c2ac1b74cae47f1677d2aca9525792cdc75cbf8e33a505f874"
+            ],
+            "arac_sabiti": "077686d41cb224c2ac1b74cae47f1677d2aca9525792cdc75cbf8e33a505f874",
+            "esit": true
+          },
+          "test/denge/evidence/fixtures_alt.json": {
+            "dosya": "aed0774f6dbfa77666c4404bc4ae1d7ec729e1b5b8c9a660f1dbd9ffc37fdcfe",
+            "belge": [
+              "aed0774f6dbfa77666c4404bc4ae1d7ec729e1b5b8c9a660f1dbd9ffc37fdcfe"
+            ],
+            "arac_sabiti": "aed0774f6dbfa77666c4404bc4ae1d7ec729e1b5b8c9a660f1dbd9ffc37fdcfe",
+            "esit": true
+          },
+          "test/denge/evidence/fixtures_offense.json": {
+            "dosya": "e520ae80dc896f89d9f7dc2c03aede70d3a5f51f5232ed31d6cfa11c9f8981ae",
+            "belge": [
+              "e520ae80dc896f89d9f7dc2c03aede70d3a5f51f5232ed31d6cfa11c9f8981ae"
+            ],
+            "arac_sabiti": "e520ae80dc896f89d9f7dc2c03aede70d3a5f51f5232ed31d6cfa11c9f8981ae",
+            "esit": true
+          }
+        },
+        "rev04_tanimlar": {
+          "test/denge/KS1_KABUL_TANIMI.json": {
+            "dosya": "9a3398ee0564ce8bbe57712583a7843e6338b225bff050ff2a671981883273af",
+            "rev04_sabiti": "9a3398ee0564ce8bbe57712583a7843e6338b225bff050ff2a671981883273af",
+            "esit": true
+          },
+          "test/denge/R29_META_OLCUTU_v2.json": {
+            "dosya": "8dfa1582ba1e90b510506ee87b51cc8ed94f3c88654b0ee3974c2d76d71d0468",
+            "rev04_sabiti": "8dfa1582ba1e90b510506ee87b51cc8ed94f3c88654b0ee3974c2d76d71d0468",
+            "esit": true
+          }
+        },
+        "rev04_araclar": {
+          "tools/denge/r29_secici.mjs": {
+            "dosya": "e9be053d9bbdf1da033a8f39197d2c8106f54d96c204658a9e5ea483ef3023a1",
+            "var": true,
+            "ni2_tarihsel": null
+          },
+          "tools/denge/meydan_kalibre.mjs": {
+            "dosya": "171a5bfbf6722fc41cd16fc886fa6b820462e1243f044535066a85145d229f99",
+            "var": true,
+            "ni2_tarihsel": "82376710304b41f850f753e051790976afcbaf40e01656cba8a57349fcb648bb"
+          },
+          "test/denge/r28_ozet.py": {
+            "dosya": "92e87648cabb64764a189b793f1acc42ab84dd112ec813430a6d650c5fb7145d",
+            "var": true,
+            "ni2_tarihsel": null
+          },
+          "test/denge/kabul.py": {
+            "dosya": "d796a34349157f935de6f1a6689133c3ee1178c13164af821099f34f4c2221b3",
+            "var": true,
+            "ni2_tarihsel": "c23fa2cf52984ff00e1beabd04b9f5d249f20e1bf95436d62af95d3327279944"
+          },
+          "test/denge/kabul_test.py": {
+            "dosya": "94f1957fbcaee399d5cb31f52f3e9c12fe9888da042134f35fd1d23451268c60",
+            "var": true,
+            "ni2_tarihsel": "f8b8c3d4818d1e6efebe0c3f0fac7e5ff7bd0f4d0967fc175ee930ea771da356"
+          }
+        },
+        "rev04_notu": "NI-2 belgesi değiştirilmez; REV04 koşucularının son hashleri aday dondurulurken emanetçi tarafından sabitlenir ve h_etkin_girdiler denetiminde (--girdi-manifesti) doğrulanır; burada yalnız varlık bakılır."
+      }
+    },
+    "c_sabitler": {
+      "durum": "GECTI",
+      "ayrinti": {
+        "beklenen": {
+          "N": 200,
+          "NT": 40,
+          "seviye_sayisi": 54,
+          "ilk_seviye": 12,
+          "son_seviye": 65
+        },
+        "kabul_py": {
+          "N": 200,
+          "NT": 40,
+          "seviye_sayisi": 54,
+          "ilk_seviye": 12,
+          "son_seviye": 65
+        },
+        "formul": {
+          "r28": "[r28, r28+2N)",
+          "r29_turnuva": "[r29+L*100000, +2NT)",
+          "r29_olcum": "[r29+50000000+L*100000, +2N)",
+          "alt": 900000000,
+          "ust": 4238466896,
+          "ust_ifade": "2 ** 32 - 50000000 - max(LEVELS) * 100000 - 400"
+        }
+      }
+    },
+    "d_kabul_araligi": {
+      "durum": "KALDI",
+      "ayrinti": {
+        "r28_r29_araligi": [
+          900000000,
+          4238466896
+        ],
+        "h1_araligi": [
+          900000000,
+          4292967296
+        ],
+        "verilen": [
+          "h1_blok_tohumlari",
+          "r28_seed",
+          "r29_seed"
+        ],
+        "sorunlar": [
+          "H1 için blok tohumları ve koz_seed birlikte verilmeli"
+        ]
+      }
+    },
+    "e_aralar_ayrik": {
+      "durum": "GECTI",
+      "ayrinti": {
+        "aralik_sayisi": 125,
+        "gruplar": [
+          "H1-ekonomi",
+          "R28",
+          "R29-olcum",
+          "R29-turnuva"
+        ],
+        "cakismalar": [],
+        "cakisma_sayisi": 0,
+        "koz_notu": "Köz savaş tohumları karma (OFF + i*0x9e3779b1 mod 2^32) olduğundan aralık olarak denetlenemez; yalnız taban ve bootstrap (taban+1) aralık olarak, tabanlar kafes kesişimiyle denetlenir. Baskın simülatörü R28/R29 simülatöründen ayrıdır."
+      }
+    },
+    "f_kayitla_cakisma": {
+      "durum": "GECTI",
+      "ayrinti": {
+        "kayit": "test/denge/TOHUM_KAYDI.json",
+        "kayit_girdi_sayisi": 178,
+        "cakisan_kayit_sayisi": 0,
+        "yogun_bant_uyarisi_sayisi": 0,
+        "cakisan_aday_gruplari": [],
+        "cakisan_kayitlar": [],
+        "yogun_bantlar": []
+      }
+    },
+    "g_taahhut": {
+      "durum": "BILINMIYOR",
+      "ayrinti": {
+        "beklenen": "ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75",
+        "tanim": "Taahhüdün hangi bayt dizisinden hesaplandığı depoda YAZMIYOR (BİLİNMİYOR); araç \"taahhüt dosyasının ham baytlarının SHA-256'sı\" varsayımını kullanır. REV04/R29-meta-v2 gereği aday dondurulmadan önce emanetçi kapsamı doğrular.",
+        "neden": "--taahhut-dosyasi verilmedi"
+      }
+    },
+    "h_etkin_girdiler": {
+      "durum": "BILINMIYOR",
+      "ayrinti": {
+        "neden": "--girdi-manifesti verilmedi; etkin araç/girdi SHA-256 sabitlemesi doğrulanamadı"
+      }
+    }
+  },
+  "ozet": {
+    "GECTI": 5,
+    "KALDI": 1,
+    "BILINMIYOR": 2
+  },
+  "kalan": [
+    "d_kabul_araligi"
+  ],
+  "bilinmeyen": [
+    "g_taahhut",
+    "h_etkin_girdiler"
+  ],
+  "engelleyen_bilinmeyen": [],
+  "kosuya_hazir": false,
+  "holdout_sayilir": false,
+  "tohumlar": {
+    "r28_seed": 2900000001,
+    "r29_seed": 3000000001,
+    "h1_blok_tohumlari": [
+      3201000001,
+      3203000001,
+      3205000001,
+      3207000001,
+      3209000001,
+      3211000001,
+      3213000001,
+      3215000001,
+      3217000001,
+      3219000001,
+      3221000001,
+      3223000001,
+      3225000001,
+      3227000001,
+      3229000001,
+      3231000001
+    ],
+    "koz_seed": null,
+    "koz_savas": null
+  },
+  "deneme_notu": "AÇIK DENEME: bu tohumlar açıklanmıştır; TOHUM_KAYDI.json'a \"acik_deneme_yanmis\" olarak kaydedilmelidir ve sonuç bağımsız holdout SAYILMAZ.",
+  "komutlar": {
+    "ortam": "export NODE_PATH=/opt/korant-tools/node_modules:/opt/node22/lib/node_modules",
+    "r28": "python3 test/denge/kabul.py '<ÇIKTI>/r28' --protocol r28 --r28-seed 2900000001 --r29-seed 3000000001 --jobs 2",
+    "r29": "python3 test/denge/kabul.py '<ÇIKTI>/r29' --protocol r29 --r28-seed 2900000001 --r29-seed 3000000001 --jobs 2"
+  }
+}

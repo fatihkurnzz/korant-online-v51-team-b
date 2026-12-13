@@ -1,0 +1,20 @@
+H0 deneme pozitif kontrol	RC0 hazır	0	True	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=BILINMIYOR h=BILINMIYOR
+H1 holdout: taahhüt yok, manifest yok	RC1	1	False	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=BILINMIYOR h=BILINMIYOR
+H2 holdout: manifest var, taahhüt yok (UNKNOWN g)	RC1	1	False	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=BILINMIYOR h=GECTI
+H3 holdout: sentetik taahhüt dosyası (varsayılan beklenen taahhütle uyuşmaz)	RC1	1	False	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=KALDI h=GECTI
+H4 holdout: --taahhut <sentetik dosyanın kendi SHA'sı> ile beklenen taahhüt geçersiz kılındı	RC1 beklenir (beklenen taahhüt CLI'dan değiştirilmemeli)	0	True	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=GECTI h=GECTI
+H5 holdout: manifestte yanlış SHA	RC1, h=KALDI	1	False	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=GECTI h=KALDI
+H6 holdout: manifestte eksik girdi (sayı tutarlı)	RC1, h=KALDI	1	False	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=GECTI h=KALDI
+H7 holdout: manifest şeması yanlış	RC1	1	False	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=GECTI h=KALDI
+H8 yanlış aday SHA	RC1, a=KALDI	1	False	a=KALDI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=BILINMIYOR h=GECTI
+H9 kirli ağaç (izlenmeyen dosya)	RC1, a=KALDI	1	False	a=KALDI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=BILINMIYOR h=BILINMIYOR
+H10 git çalışmıyor (PATH'te yok) — deneme	RC1, a=BILINMIYOR	1	RAPOR_YOK	Traceback (most recent call last):
+  File "/tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/tools/kabul/holdout_on_ko
+H11 r28 tohumu aralık dışı	RC1, d=KALDI	1	False	a=GECTI b=GECTI c=GECTI d=KALDI e=GECTI f=GECTI g=BILINMIYOR h=BILINMIYOR
+H12 Köz tohumu eksik (verilmedi)	RC1	1	False	a=GECTI b=GECTI c=GECTI d=KALDI e=GECTI f=GECTI g=BILINMIYOR h=BILINMIYOR
+H13 deneme kipinde YANLIŞ SHA'lı manifest	RC1 (deneme h bilinmeyebilir ama yanlış olamaz)	1	False	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=BILINMIYOR h=KALDI
+H14 holdout: tam set (sentetik taahhüt + geçersiz kılma + doğru manifest) — H4 tekrar, rapor işareti	-	0	True	a=GECTI b=GECTI c=GECTI d=GECTI e=GECTI f=GECTI g=GECTI h=GECTI
+H14 g ayrıntı: {"durum": "GECTI", "ayrinti": {"beklenen": "7f6631b8ae5104a74496863eaaccb3cf18312b102eb8fc9138b54b76193ac068", "dosya_sha256": "7f6631b8ae5104a74496863eaaccb3cf18312b102eb8fc9138b54b76193ac068", "tanim": "Taahhüdün hangi bayt dizisinden hesaplandığı depoda YAZMIYOR (BİLİNMİYOR); araç \"taahhüt dosyasının ham baytlarının SHA-256'sı\" varsayımını kullanır. REV04/R29-meta-v2 gereği aday dondurulmadan önce emanetçi kapsamı doğrular."}}
+rapor anahtarları: ['arac', 'bicim', 'kip', 'aday', 'tohumlar_gizli', 'denetimler', 'ozet', 'kalan', 'bilinmeyen', 'engelleyen_bilinmeyen', 'kosuya_hazir', 'holdout_sayilir', 'tohumlar', 'komutlar']
+ağaç sonda: 0 değişiklik
+RC=0
