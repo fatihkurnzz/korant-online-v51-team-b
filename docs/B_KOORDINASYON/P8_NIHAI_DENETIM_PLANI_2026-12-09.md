@@ -1,5 +1,7 @@
 # KORANT ONLINE V51 — Nihai bağımsız denetim ve teslim planı
 
+> **13.12.2026 — Son kullanıcı kararı:** Astra'nın tamamladığı grafikler olduğu gibi kalır. Ayrı bağımsız görsel denetim, estetik puanlama, SSIM ve görünür katkı ölçümü zorunlu kabul kapısı değildir; Astra kendi çalışmasına bağımsız imza atmaz. Önceki görsel kabul koşuları ve ayrı görsel denetçi önerileri yürürlükten kalkmıştır. Antigravity mevcut tasarım kapsam hazırlığını sürdürür. Astra grafik teslimi ve gerçek kaynak SHA'sı sabitlenince Fable aynı ürünün grafik dışı işlerine geçer. İşlev/erişim, teknik güvenlik, mekanik, ekonomi, ses, performans, paket ve P7–P10 grafik dışı bağımsız kabul devam eder. Görsel başarıya ilişkin ölçülmemiş PASS verilmez. [Güncel bağlayıcı talimat](GUNCEL_BAGLAYICI_TALIMAT.md) üstündür.
+
 > **13.12.2026 — YÜRÜRLÜK / TARİHSEL AYRIM:** [Tek güncel bağlayıcı talimat](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_BAGLAYICI_TALIMAT.md) görev, rol, dil, tasarım/çözünürlük, kabul ve uygulama önceliğinde üstündür. Aşağıdaki eski durumlar ve görev komutları tarihsel kayıttır; yeniden etkinleştirilmez. Geçerli özgün teknik sözleşmeler ve ham kanıtlar korunur. Bu tur yalnız Türkçe, responsive yeni sanat, ekipman yeni üretimi hariç, her ekran ≥90/100, P7/P8 henüz başlamadı.
 
 
