@@ -447,3 +447,8 @@ html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-msgs {
  .a-soz:not(.icm-sakin) .icm-soz::before {animation:soz-selam 1.6s ease-in-out;transform-origin:50% 85%}
  @keyframes soz-selam {0%,100% {transform:none} 28% {transform:translateY(-2px) rotate(-3deg)} 52% {transform:translateY(1px) rotate(2deg)}}
 }
+/* Kaydırma kısayolları bitişik satırların dokunma alanına taşmaz. */
+#game #win .g2-iksir h3.ik-grp {min-height:46px!important;display:flex;align-items:center;justify-content:center}
+#game #win .g2-iksir .ik-git {min-height:44px!important;min-width:44px!important;top:50%!important}
+#game #win .g2-iksir .ik-git::after {content:none!important}
+#game button.btn.dlg-b[data-a] {min-width:44px!important;min-height:44px!important}
