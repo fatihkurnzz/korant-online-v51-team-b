@@ -1,0 +1,110 @@
+{
+  "kind": "OTOMATIK_YASAL_ROTA",
+  "reached_lvl": 65,
+  "target_lvl": 65,
+  "completed_65": true,
+  "wall_s": 48.3,
+  "sim_days_elapsed": 57,
+  "total_legal_actions": 9102,
+  "relogins": 1,
+  "not": "tut.skip yasal API ile ogretici atlandi (dogal FTUE degil); savas istemci Battle.autoChoice ile sunucuya oynandi; dev.* ve DB yazimi yok",
+  "xp": 24669,
+  "akce": 5269904,
+  "yakut": 1998,
+  "stages_cleared": 97,
+  "milestones_saved": [
+    {
+      "milestone_lvl": 5,
+      "wall_s": 1,
+      "simDays": 0,
+      "totalActs": 79,
+      "highest_stage": "1-4"
+    },
+    {
+      "milestone_lvl": 10,
+      "wall_s": 2.2,
+      "simDays": 0,
+      "totalActs": 282,
+      "highest_stage": "1-9"
+    },
+    {
+      "milestone_lvl": 15,
+      "wall_s": 4.5,
+      "simDays": 0,
+      "totalActs": 792,
+      "highest_stage": "1-9"
+    },
+    {
+      "milestone_lvl": 20,
+      "wall_s": 5.1,
+      "simDays": 0,
+      "totalActs": 921,
+      "highest_stage": "1-9"
+    },
+    {
+      "milestone_lvl": 25,
+      "wall_s": 7.4,
+      "simDays": 1,
+      "totalActs": 1419,
+      "highest_stage": "2-6"
+    },
+    {
+      "milestone_lvl": 30,
+      "wall_s": 8.8,
+      "simDays": 1,
+      "totalActs": 1692,
+      "highest_stage": "2-9"
+    },
+    {
+      "milestone_lvl": 35,
+      "wall_s": 10.9,
+      "simDays": 3,
+      "totalActs": 2116,
+      "highest_stage": "2-9"
+    },
+    {
+      "milestone_lvl": 40,
+      "wall_s": 14.9,
+      "simDays": 5,
+      "totalActs": 2874,
+      "highest_stage": "2-9"
+    },
+    {
+      "milestone_lvl": 45,
+      "wall_s": 17.7,
+      "simDays": 7,
+      "totalActs": 3421,
+      "highest_stage": "3-6"
+    },
+    {
+      "milestone_lvl": 50,
+      "wall_s": 21.9,
+      "simDays": 11,
+      "totalActs": 4136,
+      "highest_stage": "3-9"
+    },
+    {
+      "milestone_lvl": 55,
+      "wall_s": 28.6,
+      "simDays": 23,
+      "totalActs": 5425,
+      "highest_stage": "3-9"
+    },
+    {
+      "milestone_lvl": 60,
+      "wall_s": 36.4,
+      "simDays": 39,
+      "totalActs": 6886,
+      "highest_stage": "3-9"
+    },
+    {
+      "milestone_lvl": 65,
+      "wall_s": 48.3,
+      "simDays": 57,
+      "totalActs": 9102,
+      "highest_stage": "4-9"
+    }
+  ],
+  "user": "prog_u1",
+  "char_name": "ProgHero"
+}

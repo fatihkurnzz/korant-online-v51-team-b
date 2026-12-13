@@ -1,0 +1,665 @@
+{
+  "kind": "OTOMATIK_YASAL_ROTA",
+  "milestone_lvl": 10,
+  "lvl": 10,
+  "xp": 353,
+  "akce": 8430,
+  "yakut": 61,
+  "simDays": 0,
+  "totalActs": 282,
+  "wall_s": 2.2,
+  "stages_cleared": 11,
+  "highest_stage": "1-9",
+  "state": {
+    "v": 6,
+    "xpCurve": "p35-r23",
+    "p35TierPolicy": 1,
+    "p35TierLegacy": [
+      false,
+      false
+    ],
+    "p35MonthClock": 1,
+    "name": "ProgHero",
+    "faction": "sancak",
+    "createdAt": 1796112000000,
+    "lvl": 10,
+    "xp": 353,
+    "akce": 8430,
+    "toz": 50,
+    "yakut": 61,
+    "stones": [
+      13,
+      1,
+      0
+    ],
+    "charms": 1,
+    "energy": 1023,
+    "energyAt": 1796112062240,
+    "heroes": {
+      "h0": {
+        "cls": "warrior",
+        "name": "ProgHero",
+        "pts": {
+          "str": 24,
+          "vit": 0,
+          "dex": 0,
+          "int": 0,
+          "mp": 0
+        },
+        "tree": {},
+        "act": [
+          "w_k1",
+          "w_k2",
+          "w_k3",
+          "w_k4"
+        ],
+        "pas": null,
+        "eq": {
+          "helm": 1,
+          "legs": 10,
+          "wl": 6
+        },
+        "path": null,
+        "pn": 0,
+        "ppas": null
+      }
+    },
+    "items": [
+      {
+        "id": 1,
+        "b": "a:warrior:0:helm",
+        "p": 1,
+        "nt": 1,
+        "g": 1
+      },
+      {
+        "id": 2,
+        "b": "w:sword:0",
+        "p": 1,
+        "nt": 1,
+        "g": 0
+      },
+      {
+        "id": 3,
+        "b": "w:sword:0",
+        "p": 4,
+        "g": 0
+      },
+      {
+        "id": 4,
+        "b": "w:sword:0",
+        "p": 1,
+        "g": 0
+      },
+      {
+        "id": 5,
+        "b": "a:rogue:0:legs",
+        "p": 1,
+        "g": 1
+      },
+      {
+        "id": 6,
+        "b": "w:sword:0",
+        "p": 1,
+        "g": 0
+      },
+      {
+        "id": 7,
+        "b": "w:spear:0:1",
+        "p": 4,
+        "g": 0
+      },
+      {
+        "id": 8,
+        "b": "a:mage:0:legs",
+        "p": 1,
+        "g": 0
+      },
+      {
+        "id": 9,
+        "b": "a:priest:0:gloves",
+        "p": 1,
+        "g": 0
+      },
+      {
+        "id": 10,
+        "b": "a:warrior:0:legs",
+        "p": 1,
+        "g": 0
+      },
+      {
+        "id": 11,
+        "b": "a:priest:0:legs",
+        "p": 1,
+        "g": 0
+      },
+      {
+        "id": 12,
+        "b": "w:mace:0:1",
+        "p": 1,
+        "g": 1
+      },
+      {
+        "id": 13,
+        "b": "a:mage:0:legs",
+        "p": 1,
+        "g": 1
+      },
+      {
+        "id": 14,
+        "b": "a:priest:0:chest",
+        "p": 1,
+        "g": 1
+      },
+      {
+        "id": 15,
+        "b": "a:mage:0:legs",
+        "p": 1,
+        "g": 0
+      }
+    ],
+    "nextItem": 16,
+    "nextBattle": 14,
+    "stages": {
+      "1-1": 3,
+      "1-2": 3,
+      "1-3": 3,
+      "1-4": 3,
+      "1-5": 3,
+      "1-6": 3,
+      "1-7": 2,
+      "1-8": 2,
+      "1-9": 3,
+      "1-10": 1,
+      "1-11": 2
+    },
+    "marks": {},
+    "codex": {
+      "small_bandicoot": {
+        "k": 19,
+        "d": {
+          "gear": 1,
+          "dust": 2
+        }
+      },
+      "wild_bandicoot": {
+        "k": 13,
+        "d": {
+          "dust": 1
+        }
+      },
+      "rabid_bandicoot": {
+        "k": 6,
+        "d": {
+          "gear": 2
+        }
+      },
+      "scavenger_bandicoot": {
+        "k": 2,
+        "d": {}
+      },
+      "bandicoot": {
+        "k": 2,
+        "d": {
+          "gear": 1,
+          "dust": 1
+        }
+      },
+      "cannibal_bandicoot": {
+        "k": 1,
+        "d": {
+          "gear": 1,
+          "stone0": 1,
+          "dust": 1
+        }
+      },
+      "blood_worm": {
+        "k": 9,
+        "d": {
+          "gear": 1,
+          "stone1": 1
+        }
+      },
+      "worm": {
+        "k": 20,
+        "d": {
+          "stone0": 1,
+          "dust": 2,
+          "gear": 1
+        }
+      },
+      "earth_worm": {
+        "k": 24,
+        "d": {
+          "gear": 2,
+          "dust": 2
+        }
+      },
+      "wood_leech": {
+        "k": 3,
+        "d": {}
+      },
+      "cave_leech": {
+        "k": 6,
+        "d": {
+          "stone0": 1,
+          "dust": 1
+        }
+      },
+      "snatcher": {
+        "k": 1,
+        "d": {
+          "gear": 1,
+          "stone0": 1,
+          "dust": 1
+        }
+      },
+      "goblin_necromancer": {
+        "k": 1,
+        "d": {}
+      },
+      "goblin": {
+        "k": 4,
+        "d": {
+          "dust": 1
+        }
+      },
+      "goblin_bouncer": {
+        "k": 3,
+        "d": {}
+      },
+      "goblin_juggler": {
+        "k": 1,
+        "d": {
+          "dust": 1
+        }
+      }
+    },
+    "battle": null,
+    "stats": {
+      "battles": 13,
+      "wins": 13,
+      "upOk": 6,
+      "upFail": 0,
+      "rejected": 0
+    },
+    "freeReset": {
+      "stat": 3,
+      "skill": 3
+    },
+    "ore": 0,
+    "san": 0,
+    "seals": 0,
+    "embers": 0,
+    "kozp": 0,
+    "kozr": 0,
+    "shards": {},
+    "depth": 0,
+    "kule": 0,
+    "wellBest": 0,
+    "trials": {},
+    "premium": {
+      "tier": 0,
+      "until": 0
+    },
+    "avatar": "h:warrior",
+    "lastStage": "1-9",
+    "mine": {
+      "lvl": 1,
+      "at": 1796112000000
+    },
+    "idle": {
+      "at": 1796112000000
+    },
+    "daily": {
+      "day": 20788,
+      "q": {
+        "spin": 1,
+        "win": 13,
+        "up": 6
+      },
+      "qdone": {
+        "spin": true
+      },
+      "boss": {},
+      "bonusRequired": [
+        "win",
+        "up",
+        "break",
+        "collect",
+        "spin",
+        "chest",
+        "fish",
+        "kesif"
+      ],
+      "gift": true,
+      "freeSpin": 1,
+      "npc_warrior": 3,
+      "farmRuns": 13
+    },
+    "weekly": {
+      "week": 2970,
+      "bonusRequired": [
+        "win",
+        "up",
+        "break",
+        "collect",
+        "daily"
+      ],
+      "q": {
+        "cal": 2,
+        "spin": 1,
+        "terr": 15,
+        "win": 13,
+        "up": 6
+      },
+      "done": {}
+    },
+    "monthly": {
+      "month": 24323,
+      "q": {
+        "cal": 2,
+        "spin": 1,
+        "terr": 15,
+        "win": 13,
+        "up": 6
+      },
+      "done": {},
+      "bonusRequired": [
+        "win",
+        "up",
+        "break",
+        "collect",
+        "daily"
+      ]
+    },
+    "welcome": 0,
+    "rseen": 1796112000000,
+    "arena": {
+      "rating": 1000,
+      "wins": 0,
+      "losses": 0,
+      "opp": [],
+      "oppAt": 0,
+      "wk": 2970,
+      "sn": 742,
+      "sw": 0,
+      "sl": 0,
+      "vs": {},
+      "peak": 1000
+    },
+    "hall": {
+      "hp": 0,
+      "atk": 0,
+      "def": 0
+    },
+    "market": {
+      "ids": []
+    },
+    "clan": null,
+    "pend": {
+      "clan": 0,
+      "war": 0,
+      "siege": 0
+    },
+    "war": {
+      "week": 2970,
+      "pts": 13,
+      "buffUntil": 0
+    },
+    "nisan": 0,
+    "clanTag": null,
+    "clanApps": [],
+    "hunt": null,
+    "csync": null,
+    "upkeep": null,
+    "social": {
+      "block": [],
+      "spam": null
+    },
+    "pay": {
+      "first": {},
+      "card": {
+        "end": 0,
+        "day": 0,
+        "n": 0
+      },
+      "n": 0,
+      "refunds": 0
+    },
+    "ach": {
+      "c": {
+        "equip": 39,
+        "cal": 2,
+        "spin": 1,
+        "wheel": 1,
+        "qclaim": 1,
+        "terr": 15,
+        "win": 13,
+        "up": 6,
+        "plus": 4
+      },
+      "t": {
+        "wins": 1,
+        "codex": 1,
+        "level": 1
+      },
+      "title": null,
+      "init": 1
+    },
+    "cal": {
+      "n7": {
+        "n": 1,
+        "day": 20788
+      },
+      "m": {
+        "c": 742,
+        "got": [
+          15
+        ]
+      }
+    },
+    "tut": {
+      "s": 0,
+      "end": "skip",
+      "f": {},
+      "sv": 2
+    },
+    "notif": {
+      "readAt": 1796112000000,
+      "off": {},
+      "list": [
+        {
+          "k": "ach",
+          "a": "wins",
+          "n": 1,
+          "at": 1796112002720
+        },
+        {
+          "k": "ach",
+          "a": "codex",
+          "n": 1,
+          "at": 1796112021920
+        },
+        {
+          "k": "ach",
+          "a": "level",
+          "n": 1,
+          "at": 1796112062240
+        }
+      ],
+      "dev": null,
+      "eta": 0,
+      "ps": {
+        "open": true,
+        "at": 1796112062240
+      }
+    },
+    "berat": 0,
+    "realm": {
+      "week": 2970,
+      "vote": null,
+      "ruled": 0
+    },
+    "terr": {
+      "week": 2970,
+      "wins": 13,
+      "counted": false,
+      "pend": [
+        14,
+        0,
+        0,
+        0
+      ],
+      "flushAt": 1796112002720,
+      "own": {
+        "week": 2970,
+        "z": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "tstages": {
+      "1": {},
+      "2": {}
+    },
+    "depthC": 742,
+    "depthBest": 0,
+    "depthPrev": 0,
+    "farm": null,
+    "settings": {
+      "lang": "tr"
+    },
+    "pots": {
+      "hp": 0,
+      "mp": 5
+    },
+    "kesif": null,
+    "hav": {
+      "until": 0
+    },
+    "avTok": 0,
+    "ahir": {
+      "own": {},
+      "active": null,
+      "feedDay": 0,
+      "feeds": 0
+    },
+    "han": {
+      "buff": null,
+      "soupDay": 20788,
+      "soups": 0
+    },
+    "zafer": {
+      "claimDay": 20788,
+      "buffUntil": 1796198400000
+    },
+    "p35PeriodPolicy": 1,
+    "char": {
+      "race": "sancak",
+      "cls": "warrior",
+      "gender": "f",
+      "face": 0,
+      "hair": 3,
+      "hairColor": "#3a2a1c",
+      "eyeColor": "#4a6a8a",
+      "skin": "#e2b48c",
+      "beard": 0,
+      "body": 1,
+      "height": 1,
+      "name": "ProgHero",
+      "createdAt": 1796112000000,
+      "id": "1"
+    },
+    "collection": {
+      "v": 2,
+      "items": [
+        [
+          "a:warrior:0:helm",
+          2
+        ],
+        [
+          "w:sword:0",
+          1
+        ],
+        [
+          "a:rogue:0:legs",
+          2
+        ],
+        [
+          "w:spear:0:1",
+          1
+        ],
+        [
+          "a:mage:0:legs",
+          3
+        ],
+        [
+          "a:priest:0:gloves",
+          1
+        ],
+        [
+          "a:warrior:0:legs",
+          1
+        ],
+        [
+          "a:priest:0:legs",
+          1
+        ],
+        [
+          "w:mace:0:1",
+          2
+        ],
+        [
+          "a:priest:0:chest",
+          2
+        ]
+      ]
+    },
+    "p35CollectionPolicy": 1,
+    "nufus": {
+      "reg": 1,
+      "w": 2970,
+      "at": 1796112000000,
+      "minor": null,
+      "closed": null
+    },
+    "rk": {
+      "per": {
+        "d": {
+          "k": 20788,
+          "b": 1000,
+          "s": 0
+        },
+        "w": {
+          "k": 2970,
+          "b": 1000,
+          "s": 0
+        },
+        "m": {
+          "k": 24323,
+          "b": 1000,
+          "s": 0
+        }
+      },
+      "pc": {},
+      "cc": {},
+      "fr": [],
+      "sel": null
+    },
+    "seenPub": 1796112000000,
+    "warJoin": 2970,
+    "mq": {
+      "done": {
+        "m01": 1,
+        "m02": 1,
+        "m03": 1,
+        "m04": 1,
+        "m05": 1
+      }
+    }
+  }
+}

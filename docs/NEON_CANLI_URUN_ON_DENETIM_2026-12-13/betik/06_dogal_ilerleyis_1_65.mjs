@@ -96,13 +96,19 @@ async function main() {
     await postJson(`http://127.0.0.1:${CTRL_PORT}/__auth/reset_throttle`, {});
 
     const reg = await postJson(`${BASE_URL}/api/auth/register`, { user: 'prog_u1', pass: 'AuditPass1' });
-    const tok = reg.body.token;
+    let tok = reg.body.token;
+    let relogins = 0;
     const ch = await postJson(`${BASE_URL}/api/char`, { type: 'char.create', name: 'ProgHero', race: 'sancak', cls: 'warrior', gender: 'f' }, tok);
     p = ch.body.state;
 
     const act = async (type, payload = {}) => {
       totalActs++;
-      const res = await postJson(`${BASE_URL}/api/act`, { type, ...payload }, tok);
+      let res = await postJson(`${BASE_URL}/api/act`, { type, ...payload }, tok);
+      if (res.status === 401 || res.body?.code === 'auth') { // devir: 30 gunluk oturum simule saatte doluyor -> yasal yeniden giris
+        await postJson(`http://127.0.0.1:${CTRL_PORT}/__auth/reset_throttle`, {});
+        const li = await postJson(`${BASE_URL}/api/auth/login`, { user: 'prog_u1', pass: 'AuditPass1' });
+        if (li.body?.token) { tok = li.body.token; relogins++; res = await postJson(`${BASE_URL}/api/act`, { type, ...payload }, tok); }
+      }
       if (res.body?.state) p = res.body.state;
       return res;
     };
@@ -335,6 +341,8 @@ async function main() {
       wall_s: Math.round((Date.now() - tStart) / 100) / 10,
       sim_days_elapsed: simDays,
       total_legal_actions: totalActs,
+      relogins,
+      not: 'tut.skip yasal API ile ogretici atlandi (dogal FTUE degil); savas istemci Battle.autoChoice ile sunucuya oynandi; dev.* ve DB yazimi yok',
       xp: p.xp,
       akce: p.akce,
       yakut: p.yakut,
