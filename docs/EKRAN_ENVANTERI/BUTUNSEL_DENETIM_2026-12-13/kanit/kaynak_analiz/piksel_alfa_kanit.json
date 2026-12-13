@@ -1,0 +1,1552 @@
+{
+  "total_webp": 140,
+  "non_1600x900_ekranlar": [
+    {
+      "path": "ekranlar/R039_00_Kristal_Nobeti_Ayri_Kristal_Katmani.webp",
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "bytes": 66192,
+      "sha256": "7697c5a4260500a4038f5b586ac8862457e78056544e95d35da3c1bc0760504a"
+    },
+    {
+      "path": "ekranlar/R039_00_Kristal_Nobeti_Kristalsiz_Fon.webp",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 293140,
+      "sha256": "f906610f40a267210f2a965547c92d19f79eba977097941760338d3f796db783"
+    }
+  ],
+  "t01_768_audit": {
+    "file": "rotus/hero_sancak_priest_m_full_768_clean.webp",
+    "sha256": "88054eda9ff70e77eb608012ab877374cff371f0ccff0f9f9d2b27ce50459212",
+    "width": 768,
+    "height": 768,
+    "transparent_bg_pct": 72.6,
+    "exterior_bg_pixels": 427653,
+    "interior_hard_hole_pixels": 811,
+    "interior_soft_alpha_lt240_pixels": 4189,
+    "interior_hole_components_count": 18,
+    "top_interior_hole_components": [
+      {
+        "pixels": 790,
+        "bbox": [
+          309,
+          267,
+          363,
+          369
+        ]
+      },
+      {
+        "pixels": 2,
+        "bbox": [
+          152,
+          475,
+          153,
+          475
+        ]
+      },
+      {
+        "pixels": 2,
+        "bbox": [
+          154,
+          476,
+          155,
+          476
+        ]
+      },
+      {
+        "pixels": 2,
+        "bbox": [
+          181,
+          510,
+          181,
+          511
+        ]
+      },
+      {
+        "pixels": 2,
+        "bbox": [
+          182,
+          512,
+          182,
+          513
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          409,
+          37,
+          409,
+          37
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          408,
+          38,
+          408,
+          38
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          332,
+          371,
+          332,
+          371
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          250,
+          461,
+          250,
+          461
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          156,
+          477,
+          156,
+          477
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          157,
+          478,
+          157,
+          478
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          158,
+          479,
+          158,
+          479
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          159,
+          480,
+          159,
+          480
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          160,
+          481,
+          160,
+          481
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          180,
+          509,
+          180,
+          509
+        ]
+      }
+    ],
+    "semi_transparent_white_fringe_pixels": 5,
+    "opaque_near_white_pixels": 15
+  },
+  "t01_512_audit": {
+    "file": "rotus/hero_sancak_priest_m_full_512_clean.webp",
+    "sha256": "737ab76f3d28b668d3d854395187665327501e18be17187f5e712a4ddd582869",
+    "width": 512,
+    "height": 512,
+    "transparent_bg_pct": 72.38,
+    "exterior_bg_pixels": 189642,
+    "interior_hard_hole_pixels": 322,
+    "interior_soft_alpha_lt240_pixels": 2900,
+    "interior_hole_components_count": 8,
+    "top_interior_hole_components": [
+      {
+        "pixels": 229,
+        "bbox": [
+          206,
+          208,
+          230,
+          245
+        ]
+      },
+      {
+        "pixels": 78,
+        "bbox": [
+          233,
+          179,
+          241,
+          199
+        ]
+      },
+      {
+        "pixels": 7,
+        "bbox": [
+          231,
+          200,
+          232,
+          205
+        ]
+      },
+      {
+        "pixels": 3,
+        "bbox": [
+          164,
+          321,
+          165,
+          322
+        ]
+      },
+      {
+        "pixels": 2,
+        "bbox": [
+          230,
+          206,
+          230,
+          207
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          272,
+          25,
+          272,
+          25
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          104,
+          318,
+          104,
+          318
+        ]
+      },
+      {
+        "pixels": 1,
+        "bbox": [
+          295,
+          360,
+          295,
+          360
+        ]
+      }
+    ],
+    "semi_transparent_white_fringe_pixels": 5,
+    "opaque_near_white_pixels": 2
+  },
+  "r039_crystal_layer_audit": {
+    "file": "ekranlar/R039_00_Kristal_Nobeti_Ayri_Kristal_Katmani.webp",
+    "sha256": "7697c5a4260500a4038f5b586ac8862457e78056544e95d35da3c1bc0760504a",
+    "width": 768,
+    "height": 768,
+    "transparent_bg_pct": 71.29,
+    "exterior_bg_pixels": 412344,
+    "interior_hard_hole_pixels": 8410,
+    "interior_soft_alpha_lt240_pixels": 10528,
+    "interior_hole_components_count": 1,
+    "top_interior_hole_components": [
+      {
+        "pixels": 8410,
+        "bbox": [
+          253,
+          573,
+          515,
+          621
+        ]
+      }
+    ],
+    "semi_transparent_white_fringe_pixels": 3,
+    "opaque_near_white_pixels": 11
+  },
+  "r039_kristalsiz_fon_center_cyan_blue_pixels": 76189,
+  "proof_images": {
+    "t01_768_feet": "docs/EKRAN_ENVANTERI/BUTUNSEL_DENETIM_2026-12-13/kanit/kaynak_analiz/T01_768_ayak_bw_x3.png",
+    "t01_768_upper": "docs/EKRAN_ENVANTERI/BUTUNSEL_DENETIM_2026-12-13/kanit/kaynak_analiz/T01_768_ust_bw_x2.png",
+    "r039_crystal": "docs/EKRAN_ENVANTERI/BUTUNSEL_DENETIM_2026-12-13/kanit/kaynak_analiz/R039_kristal_katman_bw_x1.png"
+  },
+  "assets": [
+    {
+      "path": "ekranlar/R001_01_Acilis_ve_Yukleme_Hazir.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 220466,
+      "sha256": "e165f25a02bc9c74602316a2c22a857eca9dc988f55d44ad83e5f5bbf61ba34c"
+    },
+    {
+      "path": "ekranlar/R001_02_Oyun_Ici_Gecis_Yukleme.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 198328,
+      "sha256": "92ea5877af45d4b79e5392dad1c35cfb102d7f113e2f28166d9e75aa9ccf6d10"
+    },
+    {
+      "path": "ekranlar/R002_01_Hesap_Girisi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 125696,
+      "sha256": "e570f8a553490d99a7b6658312dca843354e8d9d12a04ffeb460044872f44245"
+    },
+    {
+      "path": "ekranlar/R002_02_Hesap_Kayit_ve_Hata.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 114786,
+      "sha256": "82c3e376aec5a1639c1da76ebcaec86307d785ed2525b80acd60649b60377bb1"
+    },
+    {
+      "path": "ekranlar/R003_01_Karakter_Secimi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 225162,
+      "sha256": "923be9b3e0caaa7c3bed8e1c613b276af69492e25e1010fb21c849531e4637ba"
+    },
+    {
+      "path": "ekranlar/R004_01_Karakter_Olusturma_Kragmir.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 214860,
+      "sha256": "c5f27d56c4dbb6fe788e607efbcb3b7146ffe8f1f70d40c8f0b1d32c88c5cbac"
+    },
+    {
+      "path": "ekranlar/R005_01_Kendi_Profili.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 84444,
+      "sha256": "c794df126a3dface31bdc6da62d9ae482ac1a78c9c5afa9130fa7ea2887dc28c"
+    },
+    {
+      "path": "ekranlar/R005_02_Baska_Oyuncu_Karti.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 77918,
+      "sha256": "64b4217039f6490c855552a27dcbbc5bc61cbe21541b9a9cdec2a0a29204f873"
+    },
+    {
+      "path": "ekranlar/R006_01_Ayarlar_Grafik_Onizleme.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 74574,
+      "sha256": "0e220b806aee1ca88132414ad06ffd94dbe8651330ca789c57227576cb4bf10f"
+    },
+    {
+      "path": "ekranlar/R006_02_Menu_Cekmecesi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 186030,
+      "sha256": "15e688c9d5762ca29855207230b2307f31af8c48bc6814b6aa388a7ed7187dd5"
+    },
+    {
+      "path": "ekranlar/R006_03_Ayarlar_Erisilebilirlik_ve_Sekmeler.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 68670,
+      "sha256": "5bf79bf6c2ccbf1de8efbbefe0e19fb59a4c50d6e3a758b1e5d4f48447d026b0"
+    },
+    {
+      "path": "ekranlar/R007_E007_Yemin_Pazari_03_04_HUD.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 298148,
+      "sha256": "b0d57d10299480ed1fc832ca434f21c6e79c29e6cc61a288a3ad9d70b8704bb8"
+    },
+    {
+      "path": "ekranlar/R008_01_Klan_Obasi_Elentha_03_04_HUD.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 343590,
+      "sha256": "c0cb50865cc71f6d23237280d5b5118c940eae0a7fa9907780adb3f197a500db"
+    },
+    {
+      "path": "ekranlar/R008_02_Klan_Obasi_Kragmir_03_04_HUD.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 349472,
+      "sha256": "acc48e7fc57ab1ef0ad3abf8ba80cce02d2fb241c1c08b0c3bb7d51a48b74952"
+    },
+    {
+      "path": "ekranlar/R009_01_Isinlanma_Kapisi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 159390,
+      "sha256": "8d8f613866f81613953e92d60497f50fe16f53861ce7d8392f079a2345763b9b"
+    },
+    {
+      "path": "ekranlar/R009_02_Savas_Secim_Modali.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 132948,
+      "sha256": "fab830ffcf633173b89eb28306de96f3601d469f497b80ee22b6ffbf70447d58"
+    },
+    {
+      "path": "ekranlar/R009_03_CZ_PK_Secimi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 145442,
+      "sha256": "b2ee4b9c0ad71b7e9b3b674dc5f92da48a14648f863789b18e414568860e0fc0"
+    },
+    {
+      "path": "ekranlar/R010_01_Diyar_Haritasi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 377854,
+      "sha256": "a18b78e8e48940247e48f4518373ad568974adee66600bd2e2f016ac83e7d99c"
+    },
+    {
+      "path": "ekranlar/R010_02_Diyarin_Hali_Modali.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 115726,
+      "sha256": "978a140d9259a976e50d45b3d192e417be8b4cfbd853a7e45e4da994cc679018"
+    },
+    {
+      "path": "ekranlar/R011_01_Otag_Elentha_Basbug.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 209728,
+      "sha256": "9c0cae3e5e350f852fa8bf3875d529909f9df35be5edbaea3e4d9ef0d89a7123"
+    },
+    {
+      "path": "ekranlar/R011_02_Otag_Kragmir_Basbug.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 187960,
+      "sha256": "5014520854c9a4a1f084db673ac00c1ba646933199510a842dc8e2f040d905e7"
+    },
+    {
+      "path": "ekranlar/R011_03_Otag_Hazine_ve_Ulufe.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 103232,
+      "sha256": "82a13cd9eadf0bd56b2609f9e0127f32063a73ac2e021fad5fb8b94de2e007d9"
+    },
+    {
+      "path": "ekranlar/R012_01_Han_Elentha_Aktif_Etki.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 208082,
+      "sha256": "e171a1efb9b771f09123e57d2a45f4ca58f70e8481f9191bae6e3ac03013e546"
+    },
+    {
+      "path": "ekranlar/R012_02_Han_Kragmir.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 214156,
+      "sha256": "0dfd6c712b94ab1d5df51f2233ed20fc21983a39ac2094577b4b1a42f30cbaf2"
+    },
+    {
+      "path": "ekranlar/R012_03_Han_Degistirme_Onayi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 103580,
+      "sha256": "9cd1e2e36e4a11014e4f17562bf009195680de4267019346b130768c1de1e8dc"
+    },
+    {
+      "path": "ekranlar/R013_01_Ahir_Elentha.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 232274,
+      "sha256": "e97e352313a189d56d4868973594c6f9727feb14142866b9755828fc220ea3c3"
+    },
+    {
+      "path": "ekranlar/R013_02_Ahir_Kragmir.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 242710,
+      "sha256": "d8250c3e701498b2faca06a3484662c40ac6e5f2a188c3b6e43dae73dae95981"
+    },
+    {
+      "path": "ekranlar/R014_01_Iksir_ve_Parsomen_Elentha.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 219296,
+      "sha256": "1f042452b0ffbea5ea39e6ea8b9a21881f895c0673328a51a923961a15140644"
+    },
+    {
+      "path": "ekranlar/R014_02_Iksir_ve_Parsomen_Kragmir.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 180548,
+      "sha256": "3671c032d926cfe46dca7ff83db082e354802b8492579b548cd7eacc6370494a"
+    },
+    {
+      "path": "ekranlar/R015_01_Karaborsa.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 185384,
+      "sha256": "45b737d5ebbb6fb81f5ec07dd5a2395856424bb765c5aa153af0a70710918478"
+    },
+    {
+      "path": "ekranlar/R016_01_Kader_Carki.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 185152,
+      "sha256": "80d622f482c6d108de6578d315a930e082d9bf57cec60ad7ba1e0136717d4a49"
+    },
+    {
+      "path": "ekranlar/R017_01_Tuccar_Halvor.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 216316,
+      "sha256": "24e8baa2d7d2a81b886ee2d6768bfb935cc1d8bd308b44a3e072d33bce5ed3df"
+    },
+    {
+      "path": "ekranlar/R018_01_Silah_Zirh_Taki_Ortak_Duzen.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 97476,
+      "sha256": "7c9b6a744c39d78f5d2c59359d34965df40009b0d7a4d6cfa9543f2bffe4b457"
+    },
+    {
+      "path": "ekranlar/R019_01_Balik_Tut_Iskele.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 188238,
+      "sha256": "62cebc3f57a6eddc1732badd22e059a7914fb55930f349853e5270ce4e1bcd80"
+    },
+    {
+      "path": "ekranlar/R019_02_Balik_Sonuc_ve_Defter.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 82088,
+      "sha256": "9f747245a44c11fa6df093b5bcdc3195fc9bec39afbd637a2feb65744841fa4d"
+    },
+    {
+      "path": "ekranlar/R020_01_NPC_Diyalogu_Saman_Yashka.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 236940,
+      "sha256": "8c5e9b9a72792cc7b222923acd05040a1711148afbad2a667e33609662278a15"
+    },
+    {
+      "path": "ekranlar/R020_02_NPC_Diyalogu_Kral.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 266206,
+      "sha256": "dd59a0058f3f493f91d2df9338949845976e4b37ee100ac5c3595c0a29a60e10"
+    },
+    {
+      "path": "ekranlar/R021_01_Bagimsiz_Canta.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 166810,
+      "sha256": "b7c1bec703c83cfac3f3f617bd432e81b9401ae54c59c5e974b0f866692e81c8"
+    },
+    {
+      "path": "ekranlar/R022_01_Parcala_ya_da_Sat_Onay.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 94110,
+      "sha256": "5c861776da62c30802bedddd86f15caf04e02457e47d8ac01244126bc56102ee"
+    },
+    {
+      "path": "ekranlar/R023_01_Unvan_Sec_Modali.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 115282,
+      "sha256": "33dc92d5381b49761b587fad450e5d285fcd2c5d48241268067a32e17018667b"
+    },
+    {
+      "path": "ekranlar/R023_02_Yol_Uzmanlik_Sec_Modali.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 111002,
+      "sha256": "13790231addf9749ac3a9aaa1e7d793af6a273f969aa79b3bc8fa9ffd30ceeca"
+    },
+    {
+      "path": "ekranlar/R024_01_Basarimlar_ve_Unvanlar.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 147400,
+      "sha256": "e0faecc2a509431ba46ace44b11ace0f5a03fa1e22d89ac5e6a125dde055da0e"
+    },
+    {
+      "path": "ekranlar/R024_02_Vahran_Koleksiyonu_ve_Oduller.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 74608,
+      "sha256": "b6667cf5a70e10fbf103176428bd79392b0622ea1b30532f9a9b89075cc83ca5"
+    },
+    {
+      "path": "ekranlar/R025_01_Gorevler_Ana_ve_Defter.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 128844,
+      "sha256": "9962f699e0fbe28c825b1f3eb4d17eb1a59cb38fd100de69c31d4b696369f457"
+    },
+    {
+      "path": "ekranlar/R025_02_Gorevler_Gunluk_Haftalik_Aylik.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 118134,
+      "sha256": "538fcd6807e31ab19bc2dd56dcc142936e3068e3d69a2385443a2d56440ed8bc"
+    },
+    {
+      "path": "ekranlar/R025_02_Gorevler_Haftalik.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 81604,
+      "sha256": "7a245656a6cbb79d1d9767e0a7a5a964392449eb84ffcc3071929e29a4bb3822"
+    },
+    {
+      "path": "ekranlar/R025_03_Gorevler_Aylik.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 77860,
+      "sha256": "69b04f83974334d29c33d745f29454256f297985677f0e90e4de8c813e3c4bcd"
+    },
+    {
+      "path": "ekranlar/R027_01_Ogretici_Orman_Yashka_Diyalog.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 241026,
+      "sha256": "021bb5358216d09671f56d8012ec79e9ce905c0d0a14387ab097c800fdcb07cc"
+    },
+    {
+      "path": "ekranlar/R027_02_Ogretici_Savas_Kul_Kurdu_09HUD.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 302646,
+      "sha256": "28c8a7d357fd38477594b94a2568dd84ba6174abf0578dcb3c6a9130ddb9037c"
+    },
+    {
+      "path": "ekranlar/R027_03_Ogretici_Halvor_ve_Kurtarma.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 196508,
+      "sha256": "9c8696b7eb2a2e463c6e405a93d9ad18486a7b4024853039b3a39af041df2035"
+    },
+    {
+      "path": "ekranlar/R029_01_Ansiklopedi_Rehber_ve_Yaratiklar.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 166230,
+      "sha256": "8b64dc7f1b4049bd51bbfdc35c730a75ee4c6a2f3c60de6a8d8514525afc13bc"
+    },
+    {
+      "path": "ekranlar/R029_02_Ansiklopedi_Detay_Modali.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 85666,
+      "sha256": "064890ee257e23ae6a0081610ee3d7f4d54c5cf192eabeb001392ca8b786cd59"
+    },
+    {
+      "path": "ekranlar/R030_01_Savas_Oncesi_VS.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 189228,
+      "sha256": "0906ed999e64d374a2153a8ac648de6c7ca904d9699f14273bf6d96f1929dd90"
+    },
+    {
+      "path": "ekranlar/R030_02_Seri_Savas_ve_Hizli_Av.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 89832,
+      "sha256": "b27b48c00953736b074fdf7d1f91b5b0d3cf24af633496e10652eef171cc138d"
+    },
+    {
+      "path": "ekranlar/R031_01_Kapi_Bolgeler_Zindanlar_Etkinlikler.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 168312,
+      "sha256": "07088efe3f960101bfde13348e849a943c256381919a02935b8739ee3a84ce85"
+    },
+    {
+      "path": "ekranlar/R032_01_Yeralti_Ocagi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 194264,
+      "sha256": "41099f2b30190476b3d114dd0357f9326d0a4fc1fa7bfb0f0c7d196d80a4ce21"
+    },
+    {
+      "path": "ekranlar/R032_02_Yeralti_Ocagi_Sonuc.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 83036,
+      "sha256": "912c2adff56fc0bb6c0b7584db7e424d384d4bcc90af88d03a9160f7f89d0ffe"
+    },
+    {
+      "path": "ekranlar/R033_01_Kul_Kulesi_Boss_Kati.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 170848,
+      "sha256": "3b466f6ae4c4ce8bbd1792e9f653f89f968ea87da0fb5c2de3eb45ac5d0886e7"
+    },
+    {
+      "path": "ekranlar/R033_02_Kul_Kulesi_Normal_Kat.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 200200,
+      "sha256": "7ca4c7ea50699e85a82c7e58b0d7c5d22b062c1211ad4c338e8aaf6806881f4a"
+    },
+    {
+      "path": "ekranlar/R034_01_Gok_Yarigi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 160480,
+      "sha256": "6c69bdc321d115975c0fdf0a3360e9e1bd768422c5de455f3016b342e50c9d2b"
+    },
+    {
+      "path": "ekranlar/R034_02_Gok_Yarigi_Savas.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 308834,
+      "sha256": "d5ff076d0e9998eaa23b717039ce9f580528dc7d882b3d84dfdf6eb96260d0aa"
+    },
+    {
+      "path": "ekranlar/R035_01_Muhurlu_Oda_Kapali.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 177718,
+      "sha256": "b75b8af7adf885160e941b1f440dc0e57a5dc5211484956499316fecd2b5d3a7"
+    },
+    {
+      "path": "ekranlar/R035_02_Muhurlu_Oda_Acik_Boss.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 253520,
+      "sha256": "aa480d41172436baf2e699ab84771aaa5af744aec99eb8afca7262ef56130d29"
+    },
+    {
+      "path": "ekranlar/R036_01_Dunya_Baskini_Karadun.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 189218,
+      "sha256": "3323f0581bf60d7f4b21989c03a4f4bc2301ed9c9e871fa9933769937abfc30d"
+    },
+    {
+      "path": "ekranlar/R037_01_Avci_Seferi_Rota.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 148352,
+      "sha256": "072b74ea3c8ab84099addc3e04580a8eb045afeeaf43ef8ade0644905ec91835"
+    },
+    {
+      "path": "ekranlar/R037_02_Akin_Skor_Yarisi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 128960,
+      "sha256": "1fe0b10dfca57c6bd85f6d5da872691f3ffd946fb3310cba49375f2e89cd080b"
+    },
+    {
+      "path": "ekranlar/R038_01_Tas_Yemini.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 190082,
+      "sha256": "6843740a5a9f5067a9ceddc2bf03e5e6d398f4cddfda20592d1ff7bce3695172"
+    },
+    {
+      "path": "ekranlar/R038_02_Tas_Yemini_Sonuc.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 99132,
+      "sha256": "d9d6a7e93083c0fa2f8913cb20bbb6a6dbf7891c13e35d91c8832de1ba3a4b01"
+    },
+    {
+      "path": "ekranlar/R039_00_Kristal_Nobeti_Ayri_Kristal_Katmani.webp",
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "bytes": 66192,
+      "sha256": "7697c5a4260500a4038f5b586ac8862457e78056544e95d35da3c1bc0760504a"
+    },
+    {
+      "path": "ekranlar/R039_00_Kristal_Nobeti_Kristalsiz_Fon.webp",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 293140,
+      "sha256": "f906610f40a267210f2a965547c92d19f79eba977097941760338d3f796db783"
+    },
+    {
+      "path": "ekranlar/R039_01_Kristal_Nobeti_Kayit.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 162930,
+      "sha256": "ebd2d484ccbbfdb66d8a4ba004c48e451bf17e5f65d0273ff210258174eab0ca"
+    },
+    {
+      "path": "ekranlar/R039_02_Kristal_Nobeti_Aktif_Dalga.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 260906,
+      "sha256": "8d61966f263243b19bbf73d067a40db71cf29a178d4d09f41843fe47a1294c34"
+    },
+    {
+      "path": "ekranlar/R039_02_Kristal_Nobeti_Aktif_ve_Sonuc.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 195026,
+      "sha256": "cc2727d40a616f3dfd435152bd52e6a475f37f59c24b7385ed659a227e8d6487"
+    },
+    {
+      "path": "ekranlar/R039_03_Kristal_Nobeti_Sonuc.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 98840,
+      "sha256": "1f41f94d006f09665f63864983651593c8a579fbde53a1e9702ccd7d46e3548d"
+    },
+    {
+      "path": "ekranlar/R040_01_Kesif_Bos_ve_Aktif_Avantajlar.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 201842,
+      "sha256": "f853f557ab214800228433d3e47fadabba989989a154799654d5e84a3fded673"
+    },
+    {
+      "path": "ekranlar/R040_02_Kesif_Aktif_ve_Erken_Don.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 94492,
+      "sha256": "8ae74c94b867ef2cdd25f002b9c6f1194f417807bd809f6bba7e3bf4bdf75b54"
+    },
+    {
+      "path": "ekranlar/R040_03_Kesif_Tamamlandi_Odul.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 90442,
+      "sha256": "3e67fe3a9d64ebd0b6050c7651a2fdaab806640f5e562c1865cf0197235bbf56"
+    },
+    {
+      "path": "ekranlar/R042_01_Savas_HUD_Boss_Coklu_Birim.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 185964,
+      "sha256": "ae0ef54b46e7605d74bfc7bbc712d3cfa985f1ebb32cc9cfa289f9b654052d74"
+    },
+    {
+      "path": "ekranlar/R042_01_Savas_HUD_Boss_Lav_Yurek.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 265278,
+      "sha256": "80a24dbc2ad011ca28e43cc1f5a600750aba9caebe50a59ca422be908124cd09"
+    },
+    {
+      "path": "ekranlar/R043_01_Savas_Sonucu_Yenilgi_10Kalibi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 110354,
+      "sha256": "532af4233b58d2963bbc164d911659797c8ae4d9c44e378cad8c56b4ab26c4b4"
+    },
+    {
+      "path": "ekranlar/R043_02_Savas_Dokumu_Modali.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 77952,
+      "sha256": "7e08026890d5d54d18c47f3844b60b3c5aafd35f44f75f2e22f8b639bf755460"
+    },
+    {
+      "path": "ekranlar/R044_01_Meydan_Kan_Davasi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 78352,
+      "sha256": "0ea612779659e22f990b4deef8534a0fa90fc157e3397bf13899e70025a33f30"
+    },
+    {
+      "path": "ekranlar/R044_01_Meydan_Kan_Davasi_ve_Savunma.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 162260,
+      "sha256": "3f7fb3ee968572bfeddfeb219c09cc41e76785900815db3cd5ad7912a627600f"
+    },
+    {
+      "path": "ekranlar/R044_02_Meydan_Savunma.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 87708,
+      "sha256": "701384c5d41e9519ebf24efc3a28dd08dfecf47be400045a4bbe4912ce893fe1"
+    },
+    {
+      "path": "ekranlar/R045_01_Meydan_Marketi_ve_San_Divani.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 92394,
+      "sha256": "1e9e154c16ec91d2ffa82e7b8925bb7950b3d9775c3964e20f40fc8be13f41a1"
+    },
+    {
+      "path": "ekranlar/R046_01_Canli_Meydan_ve_Sezon.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 57868,
+      "sha256": "a42a763197ff605e4aca340f9cb745a894c9c1cab52d5d237147b30829e10cfe"
+    },
+    {
+      "path": "ekranlar/R047_01_Siralama.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 138976,
+      "sha256": "b546ce35976e41a84205524eb7c89511f7ec9bfc543431054e24948ec85ad86e"
+    },
+    {
+      "path": "ekranlar/R047_02_Siralama_Odulleri.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 66716,
+      "sha256": "afe67920ad6274edb1e598ad8c09b39b68b9e13fccff0d9e270fee2cdadb8a91"
+    },
+    {
+      "path": "ekranlar/R048_01_Sancak_Savasi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 191994,
+      "sha256": "72fc963b8e748785f1c5c8fb835ba49263189a2c1a22a1d16c786ed44dd45ca8"
+    },
+    {
+      "path": "ekranlar/R049_01_Anit_Savasi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 186314,
+      "sha256": "af07101c4618db0d2d7364aa6873d86353b2c4f1bfd9b3aa6520c1fa3289b08a"
+    },
+    {
+      "path": "ekranlar/R050_01_Klan_Bul_ve_Kur.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 123862,
+      "sha256": "6ec5e5f5402434dd8cd6819ef0010051cd378b38b3b72bb94eae88a9ce0d859e"
+    },
+    {
+      "path": "ekranlar/R050_02_Klan_Karargahi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 114158,
+      "sha256": "e05cf1ee086443f19c618cb78deaf5add946388e3ab1aa10e122d3e88bdac1d2"
+    },
+    {
+      "path": "ekranlar/R051_01_Klan_Genel_Uyeler_Hazine.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 150044,
+      "sha256": "96238a64b0ea7646e698c2141149ac1d6843459ffe1e389fbc869eebf532e9b2"
+    },
+    {
+      "path": "ekranlar/R051_02_Klan_Uye_Karti_ve_Duyuru.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 84346,
+      "sha256": "15f799d62f6b4a8895fd4626037943bb1b5559c5096487ad0ebfd652fa6b3482"
+    },
+    {
+      "path": "ekranlar/R052_01_Klan_Gorevler.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 170362,
+      "sha256": "76632867170ed20f5a6e1cf48a96e8dc07438bf11a51e4b83b733dc4dab5517f"
+    },
+    {
+      "path": "ekranlar/R052_02_Klan_Dukkani.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 66582,
+      "sha256": "4054f223855d75b30bfbb8bbb17bfdb8e0253096892e558c8587084f217e8d6b"
+    },
+    {
+      "path": "ekranlar/R053_01_Klan_Sancagi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 184622,
+      "sha256": "fcb908579e00d1a5d35e068d5153bca3d02adf4a9182287882de2429199194a3"
+    },
+    {
+      "path": "ekranlar/R054_01_Oba_Avi_Tepegoz.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 212898,
+      "sha256": "ee5a2017e8864b49db0681cf8804db989de3df0b53aa38e725c83f618dd9fdff"
+    },
+    {
+      "path": "ekranlar/R055_01_Karakaya_Hisari_Kusatma.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 162396,
+      "sha256": "8ce460c1092be2d2f298561e981be3da26dbf596be13f47144da08a3fc311ee0"
+    },
+    {
+      "path": "ekranlar/R055_02_Karakaya_Hisari_Ittifak.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 92766,
+      "sha256": "2b81df951d0ab964eda03db41e52106e1b8c92acf1b492c979840fe6df291ae0"
+    },
+    {
+      "path": "ekranlar/R056_01_Pazar_Sat_Ilan_Ac.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 70954,
+      "sha256": "5f59093128d6bf5f97b751be06d831c83c314e4c9bf18bcdef0d1be0898811c2"
+    },
+    {
+      "path": "ekranlar/R056_02_Pazar_Ilanlarim_8Yuva.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 67734,
+      "sha256": "a32f1cf89602cc715dd8f291acb12d094af7efe4926d5c10aa43405d2d246912"
+    },
+    {
+      "path": "ekranlar/R057_01_Arkadaslar_ve_Onay.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 144462,
+      "sha256": "9e499a98d52369f6be525d7f88f5f2bdf4ff9b4bc5a957ea2903bb1958da1547"
+    },
+    {
+      "path": "ekranlar/R058_01_Posta_Gelen.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 136692,
+      "sha256": "693df0264b89288b4e97ab0493d29fb0ab10087d8b39de72f38003d1443f5a3f"
+    },
+    {
+      "path": "ekranlar/R058_02_Posta_Yaz.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 51120,
+      "sha256": "8663f75e938fa574bba179696fd502f29d8aec87980f6f9ddae4be618cad38f8"
+    },
+    {
+      "path": "ekranlar/R058_03_Posta_Savas_Raporlari.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 61618,
+      "sha256": "ced8df306add0b245e55ffb9e8adf25ada0bb36cbb56b185ba16c7e7139924e3"
+    },
+    {
+      "path": "ekranlar/R059_01_Sohbet_Kanallari.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 130818,
+      "sha256": "13ccb718761a8ce43061d72ed0c7400b78258a8c44726a5eea1090585836278e"
+    },
+    {
+      "path": "ekranlar/R059_02_Sohbet_Mesaj_Menusu_Emoji_Sikayet.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 75312,
+      "sha256": "a0cc1c5bbb98fe41ffb27f21cd65537ebc40bc3a0e2983b55d64501ae50a3e3b"
+    },
+    {
+      "path": "ekranlar/R060_01_Kervan_Magazasi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 60662,
+      "sha256": "e54715a770a03d6fd60a63448414ff3f7cbc7e4ef0ebd283659343017552e0ec"
+    },
+    {
+      "path": "ekranlar/R060_02_Premium_Bronz_Gumus_Platin.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 68786,
+      "sha256": "00ffb3f8c430d07496ad408ebf278421990a8d3ef4f1c8d738580165299516f5"
+    },
+    {
+      "path": "ekranlar/R061_01_Yakut_Al_Paketler.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 64468,
+      "sha256": "f2996217c18cd5fd5c5b333dce03347675b306ccabfdce912b4ead4e3ec6bc6e"
+    },
+    {
+      "path": "ekranlar/R061_02_Yakut_Karti_ve_Gecmis.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 66654,
+      "sha256": "36554842458225e831c267e081642f3111ee2c854b3ef6bb06fe82db6bb61ab5"
+    },
+    {
+      "path": "ekranlar/R062_01_Takvim_Etkinlikler.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 85322,
+      "sha256": "efe0b9ce6214c3646c6417ea8a3e2a2ef674cb62977743cb78a1c20f43762a02"
+    },
+    {
+      "path": "ekranlar/R062_01_Takvim_Etkinlikler_ve_7Gun.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 132612,
+      "sha256": "948baa4b74f7cec8c81f258cf1b6deed77466a29bc775e9d5043e6562ee09bf6"
+    },
+    {
+      "path": "ekranlar/R062_02_Takvim_Aylik_28Gun.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 90160,
+      "sha256": "d69a6b3d7ab6461a2d0f5e67474c9f40badba7b78a877f62a772809607f962ad"
+    },
+    {
+      "path": "ekranlar/R063_01_Cevrimici_Oduller.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 123614,
+      "sha256": "cc7d82a4631e785b0f6d90cfa922b3acef6c9cba64e3d63167a02c4b92f36362"
+    },
+    {
+      "path": "ekranlar/R064_01_Promosyon_Kodu.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 146608,
+      "sha256": "758ccb2e4e42a03b16da060a2a86cfce9beb265689e8af4f0fe57509085bbe59"
+    },
+    {
+      "path": "ekranlar/R065_01_Duyurular.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 60418,
+      "sha256": "d4f4f1a614668168b6cc73f8b71ec7ef0a04233bd9112ab00860e65ff2cb289f"
+    },
+    {
+      "path": "ekranlar/R065_01_Duyurular_ve_Diyar_Akisi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 143312,
+      "sha256": "6c150d91b86ffe3d9fd978b023bd323c20d040a6a23c28407cca6f90e358356e"
+    },
+    {
+      "path": "ekranlar/R065_02_Bildirimler_ve_Ayarlar.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 57336,
+      "sha256": "78eefbe7ecf07e4bfd93cdd98d2010893842ebdeabfaa7a4085f6b3278a05e9a"
+    },
+    {
+      "path": "ekranlar/R065_02_Diyar_Akisi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 61570,
+      "sha256": "b4dfcb402fbff060750b0b17f479d3696b54e2be1a3ba45cdfe98fa84a6c97a9"
+    },
+    {
+      "path": "ekranlar/R065_03_Bildirimler.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 49206,
+      "sha256": "3007a1bac5a8e7677988af70ba23127659488278461b5d4647aaefb0dd72a166"
+    },
+    {
+      "path": "ekranlar/R065_04_Bildirim_Ayarlari.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 62212,
+      "sha256": "ce649e642ebb2ef9a78b3bbb6d3a1b5687a369f2d735dd13277f63cf1e5e54b3"
+    },
+    {
+      "path": "ekranlar/R066_01_Sorun_ve_Teknik_Destek.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 103526,
+      "sha256": "485b8b8a7aec09271929508d52a3da51ef92625e0bc1bf4d0661692558ceed19"
+    },
+    {
+      "path": "ekranlar/R067_01_Ortak_Durumlar_Canta_Dolu_ve_Bildirim.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 100000,
+      "sha256": "4dfe06cc88895f45bb9238d4fe55a95d0f16789d42ac2cd9597facdd8fec9bc7"
+    },
+    {
+      "path": "ekranlar/Y01_01_Sistem_Kayit_Kurtarma.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 182372,
+      "sha256": "ae43b47659e794e8e0fa22593a7e18f1b3225dd870a058c2134d62a1c13ddc5b"
+    },
+    {
+      "path": "ekranlar/Y01_02_Sistem_Kayit_Yazilamadi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 180520,
+      "sha256": "b846f8db24d93020616b4ffd049d8d38d50e4d38abe55f5ec079f55683c35d58"
+    },
+    {
+      "path": "ekranlar/Y01_03_Sistem_Yasak_Ekrani.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 153578,
+      "sha256": "a44441d6d16372a61bb5f0c6de4fbcd104fc80e2150ecc04b07bc469b319bc96"
+    },
+    {
+      "path": "ekranlar/Y01_04_Sistem_Baska_Cihazda_Oturum.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 187372,
+      "sha256": "35d48678fa1f5c3bdd840e5eb5e338bbc938a1eac51ab586bb4c6f567f310ea9"
+    },
+    {
+      "path": "ekranlar/Y01_05_Sistem_Baska_Sekmede_Acik.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 186048,
+      "sha256": "065f06db23eaf4fc4261d15fce20e23ccc6d8205b1ec8976922a98f845a6e77d"
+    },
+    {
+      "path": "ekranlar/Y01_06_Sistem_Oyun_Guncellendi.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 187342,
+      "sha256": "29298aa8331894ccf996eff8fa661150ddba34643115775a911a6f41f3c6b713"
+    },
+    {
+      "path": "ekranlar/Y02_01_Klavye_Turkce_Q.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 236756,
+      "sha256": "c05702f190a4055537ae9cc36b3eb95405ae9aaffe548d58a1a8b87dd6bf24a1"
+    },
+    {
+      "path": "ekranlar/Y02_02_Klavye_Rakam_Isaret.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 230494,
+      "sha256": "55f7423b9865de08c0fc1388691f782555afc7090fc8266960560048e5e73f35"
+    },
+    {
+      "path": "ekranlar/Y02_03_Klavye_Sayi_Duzeni.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 219504,
+      "sha256": "c751ae27acfb93b688d09ec68a3bac0985f4553a43655800a3ec1a5e1f0224e2"
+    },
+    {
+      "path": "ekranlar/Y03_01_Bilgi_Modali_Tablo_Sunucu_Bilgileri.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 125492,
+      "sha256": "abda96c80dfcb4a8c2a7e5c28fbea3f1d6c6cc0efe7e1c28a7931d88753c15ec"
+    },
+    {
+      "path": "ekranlar/Y03_02_Bilgi_Modali_Madde_ve_Bildirim_Izni.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 104982,
+      "sha256": "ab99b433ac1ec3c82c20e3d83258fa199401d3e2d72af598002dabff12671432"
+    },
+    {
+      "path": "ekranlar/Y04_01_Secim_Modali_Iz_Takasi_Esya.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 89438,
+      "sha256": "0501ab34113db0b0a4f11d4f8ed2f3b9008aa0ef139bf72c09d953064c2bb580"
+    },
+    {
+      "path": "ekranlar/Y04_02_Secim_Modali_Portre_ve_Cerceve.webp",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha": false,
+      "bytes": 132724,
+      "sha256": "6c54dd9972f5dd1937b888c6a42b422f1f032c79753892ce024778c5dbb28fe7"
+    },
+    {
+      "path": "rotus/hero_sancak_priest_m_full_512_clean.webp",
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "bytes": 129504,
+      "sha256": "737ab76f3d28b668d3d854395187665327501e18be17187f5e712a4ddd582869"
+    },
+    {
+      "path": "rotus/hero_sancak_priest_m_full_768_clean.webp",
+      "width": 768,
+      "height": 768,
+      "mode": "RGBA",
+      "has_alpha": true,
+      "bytes": 238196,
+      "sha256": "88054eda9ff70e77eb608012ab877374cff371f0ccff0f9f9d2b27ce50459212"
+    }
+  ]
+}

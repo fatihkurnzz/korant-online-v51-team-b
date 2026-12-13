@@ -1,0 +1,633 @@
+[
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R033_01_Kul_Kulesi_Boss_Kati.webp",
+    "screen_id": "R033_01",
+    "production_quality": "Orta-Düşük — Kule sahnesi ve sağ kart çizimi temiz olsa da altta kat butonunu örten PIL şeridi ve çoklu kural çelişkisi var",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Ekranın alt ortasında kırmızı çerçeveli PIL/Pillow bilgi kapsülü ('● Mevcut Kat: 20. Kat (Boss Katı • Her 10 Katta Boss)') doğrudan 'Kat 23' butonunun alt kenarının üstüne biniyor.",
+      "Sol üst başlıkta ('KORANT ONLINE — KÜL KULESİ') '< Geri' dönüş düğmesi yok.",
+      "Onaylı '11 PvE Bölgeler ve Zindanlar' düzeni yerine bağımsız tam ekran kullanılmış; ui-zindan.js'deki zindan seçim şeridi ve Olası Ganimet şeridi yok."
+    ],
+    "faction_lore_class_issues": [
+      "Kat Ödülleri içinde 'Köz Kristali' adlı uydurma eşya adı yer alıyor (oyunda 'Tav Közü' var, Kül Kulesi'nde de Köz düşmez)."
+    ],
+    "functional_alignment": "shared/kule.js ile ağır çelişki: (1) Sol yığın 'Kat 25 — Boss Katı' gösteriyor, oysa KULE.bossEvery = 10 (Boss katları 10, 20, 30... olur; alttaki PIL şeridi bile kendiyle çelişip 'Her 10 Katta Boss / 20. Kat' diyor). (2) Sağ kart 'Seviye: 45 | Zorluk: Kabus' ve '20 Enerji' yazıyor; gerçekte KULE.unlock = 65 (65. seviyede açılır, yaratıklar Sv. 65), KULE.energy = 8 Enerji (20 değil), ayrıca 'Zorluk: Kabus' ve 'Önerilen Güç: 58.000' oyunu yansıtmıyor. (3) kuleRewards(f) (shared/kule.js:45) akçe + Kaba Bileği Taşı (+ boss katında 15 Yakut ve Nadir eşya) verir; 'Kül Muhafızı Miğferi' ve 'Köz Kristali' katalogda yok.",
+    "mobile_ergonomics": "'KULEYE GİR' büyük ve dokunulabilir ancak alt PIL şeridi 'Kat 23' butonunu kapatıyor ve 'Önerilen Güç: 58.000' alt kenara sıkışmış; geri tuşu eksik.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (PIL şeridi kaldırılmalı; Kat 10/20/30 Boss kuralı, Sv.65, 8 Enerji ve gerçek kuleRewards ödülleriyle yeniden üretilmeli)",
+    "evidence": "Görsel R033_01: sol yığın 'Kat 25 — Boss Katı', alt PIL şeridi 'Mevcut Kat: 20. Kat (Her 10 Katta Boss)', sağ kart 'Seviye: 45 | Zorluk: Kabus', '20 Enerji', 'Köz Kristali'. Kaynak: shared/kule.js:9-19,43-45 (unlock:65, energy:8, bossEvery:10).",
+    "solution": "Alttaki kırmızı PIL bandını kaldır; Kül Kulesi kartını 11 PvE/Zindanlar düzeninde (veya temiz ayrı kat kartında) Sv.65 kilidi, 8 Enerji maliyeti, 10 katta bir Adsız boss katı ve gerçek Akçe/Taş/Yakut/Nadir Eşya ödülleriyle yeniden çiz."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R033_02_Kul_Kulesi_Normal_Kat.webp",
+    "screen_id": "R033_02",
+    "production_quality": "Orta-Yüksek — Çakışan PIL bandı yok, boyalı ocak sahnesi ve ince altın çerçeve temiz; ancak içerik ve ödül verisi kaynakla çelişiyor",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "Sol üstteki altın kartal rozeti tek başlı görünüyor; Elentha'nın onaylı çift başlı kartal arması değil.",
+      "Ekranın yaklaşık %75'i boş mağara arka planı; tüm bilgi alttaki tek küçük kutuda toplanmış, dalga/düşman önizlemesi ve Olası Ganimet şeridi yok.",
+      "Sağ üst kaynak çubuğunda Akçe ve Yakut yerine Kül Kulesi ile ilgisiz 'Mühür Taşı: 6' gösteriliyor."
+    ],
+    "faction_lore_class_issues": [
+      "Sol üst başlık arması tek başlı kartal; çift başlı Elentha kartalı ya da Kragmir alevli gözüyle uyumlu değil."
+    ],
+    "functional_alignment": "shared/kule.js ile ödül ve bedel uyuşmazlığı: Kartta 'Ödül: 3.200 Akçe & 12 Örs Tozu' yazıyor; gerçek kuleRewards(24) (shared/kule.js:45) 2400 + 180×24 = 6.720 akçe ve 2 + floor(24/10) = 4 Kaba Bileği Taşı verir (Örs Tozu vermez). 'KATA SALDIR' düğmesinde 8 Enerji bedeli gösterilmiyor. 'Sonraki Boss Katı: 30. Kat' bilgisi ise bossEvery:10 ile doğru ve 95/120 Enerji tavanı gerçek.",
+    "mobile_ergonomics": "'< Geri' ve 'KATA SALDIR' düğmeleri yeterince büyük ve boşluklu; alt karttaki ödül yazısı küçük ama okunur.",
+    "category_A_G": "D",
+    "severity": "Orta",
+    "responsible": "Gemini (gerçek kuleRewards ödülleri, 8 Enerji maliyeti, Mühür Taşı yerine Akçe/Yakut ve doğru ırk armasıyla düzeltilmeli)",
+    "evidence": "Görsel R033_02: '24. KAT — KÜL MUHAFIZLARI', 'Ödül: 3.200 Akçe & 12 Örs Tozu', sağ üst 'Mühür Taşı: 6'. Kaynak: shared/kule.js:11,17-18,45 (energy:8, kuleRewards(24)=6720 akçe + 4 Kaba Bileği Taşı).",
+    "solution": "Üst kaynak şeridinden ilgisiz Mühür Taşı'nı çıkarıp Akçe/Yakut/Enerji göster; ödül satırını '6.720 Akçe + 4 Kaba Bileği Taşı' yap; 'KATA SALDIR (8 ENERJİ)' yaz ve sol üst armayı çift başlı kartala düzelt."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R034_01_Gok_Yarigi.webp",
+    "screen_id": "R034_01",
+    "production_quality": "Düşük — V3 ile güncellenmiş olmasına rağmen alt PIL şeridi sağ panel yazısını kesiyor ve kendi içinde iki kural çelişkisi barındırıyor",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Ekranın alt ortasında mavi çerçeveli PIL bilgi kapsülü ('● Hafta Sonu (Cmt–Paz) • Günlük Hak: 2/2 • Ödül: Kor / Ayaz / Şimşek Parçası') sağdaki panelin üzerine binerek 'Önerilen Güç: 52.000' yazısının üst yarısını kapatıyor.",
+      "Sol üstte '< Geri' dönüş düğmesi yok ('KORANT ONLINE — GÖK YARIĞI').",
+      "Sağ üst kaynakta '95/120' yanında 'Enerji' metni eksik."
+    ],
+    "faction_lore_class_issues": [
+      "Sağ kartta tek jenerik 'Kader Çarkı Parçası' ikonu var; üç gerçek parça adı (Kor Parçası, Ayaz Parçası, Şimşek Parçası — shared/content.js:226) yalnızca alttaki yamalı PIL şeridine sıkıştırılmış."
+    ],
+    "functional_alignment": "Çoklu kaynak ve iç çelişki: (1) Sağ panel 'Günlük Hak: 3 / 3' derken alttaki PIL şeridi 'Günlük Hak: 2/2' diyor (shared/rules.js RULES.rift.daily = 3). (2) Sağ panel '⚡ 25 Enerji' maliyeti gösteriyor, oysa ui-zindan.js:102 ('Zindanlar enerji yerine günlük hak ya da anahtar ister') ve shared/modes.js:367-374'e göre Gök Yarığı 0 Enerji (yalnız günlük hak) ister. (3) 'Haftalık Etkinlik Ödülleri: Kader Çarkı Parçası / Akçe / Yakut' yanlış; Gök Yarığı zindandır ve zaferde 3–5 adet Kor/Ayaz/Şimşek Parçası verir (doğrudan Yakut ödülü yok). (4) 'Önerilen Güç: 52.000' uydurma; yaratıklar S.lvl ile ölçeklenir.",
+    "mobile_ergonomics": "'Önerilen Güç: 52.000' satırı alt PIL bandı tarafından kesilmiş; 'YARIĞA GİR' butonu büyük ama geri düğmesi yok.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (V3 sonrası kalan PIL bandı kaldırılmalı; 25 Enerji silinmeli, Günlük Hak 3/3 ve Kor/Ayaz/Şimşek Parçası ödülleri temizlenmeli)",
+    "evidence": "Görsel R034_01: 'Günlük Hak: 3 / 3' vs PIL 'Günlük Hak: 2/2'; '25 Enerji'; kesilmiş 'Önerilen Güç: 52.000'. Kaynak: shared/rules.js RULES.rift {waves:3, shards:[3,5], daily:3}, ui-zindan.js:91-93,102, shared/modes.js:367-384.",
+    "solution": "Alttaki PIL bandını tamamen kaldır; '25 Enerji' ve 'Önerilen Güç' alanlarını sil; 'Hafta Sonu (Cmt–Paz) • Günlük Hak: 3/3 • 3 Dalga • Ödül: 3–5 Kor / Ayaz / Şimşek Parçası' bilgilerini sağ panel içine temiz yerleştir ve '< Geri' ekle."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R034_02_Gok_Yarigi_Savas.webp",
+    "screen_id": "R034_02",
+    "production_quality": "Yüksek (görsel katman) — V3 sahnesi temiz, PIL yama bandı veya beyaz hale yok, tur/sıra şeridi kaldırılmış; ancak 09 HUD eksikleri ve uydurma yetenek/yaratık adları var",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "Onaylı '09_Savas_Ekrani_HUD' yapısından sapma: sol üstte oyuncunun kendi Can/Mana/Seviye portre çerçevesi hiç yok (oyuncu kendi canını/manasını göremiyor).",
+      "Düşmanın tepesinde HP barı yok; sağ üstte Çekil/Ayarlar (duraklatma) düğmesi eksik.",
+      "Alt eylem çubuğunda 11 öğe (Temel Saldırı + 5 yetenek + 2 iksir + 3 kontrol) tek satıra sıkışmış, metinler küçük."
+    ],
+    "faction_lore_class_issues": [
+      "Sınıf yetenek adları uyumsuz/karışık: '1. Buz Oku' shared/skills.js:159 & adlar-tr.js'ye göre Suikastçı yay yeteneğidir (yay8), Büyücü yeteneği değildir! '2. Donma Halkası', '3. Alev Küresi', '4. Büyü Kalkanı', '5. Boran Fırtınası' da Büyücünün gerçek yetenek adlarıyla (Buzul Halkası, Ateş Topu, Şimşek Kubbesi, Boran Tipisi) örtüşmüyor; Büyücü temel saldırısı 'Kıvılcım' olmalı.",
+      "Düşman 'YARIK AVCISI' shared/zones.js MOBS kataloğunda yok; modes.js:372 3. dalgada seviyeye göre 5 normal/azılı bölge yaratığı çıkarır (tek dev kemik liç değil).",
+      "Olumlu: Büyücü (Elentha asalı büyücü) modeli tutarlı ve sıra şeridi / tur sayacı doğru biçimde kaldırılmış."
+    ],
+    "functional_alignment": "DALGA 3/3 (RULES.rift.waves=3), 'ÖDÜL: AYAZ PARÇASI' (zaferde 3–5 parça) ve PvE 'Hız 2× / Oto Savaş: AÇIK / Oto İksir' (modes.js FAST_OFF rift'i kapatmaz) kurallarla uyumlu; ancak savaş içi yaratık bileşimi ve oyuncu can/mana göstergesi eksik.",
+    "mobile_ergonomics": "Alt 11 butonlu çubuk dar mobilde (667×375) parmak hedefini daraltır; oyuncu Can/Mana barının ve çıkış butonunun olmaması oynanabilirliği zedeler.",
+    "category_A_G": "C",
+    "severity": "Orta",
+    "responsible": "Gemini (09 HUD sol üst oyuncu Can/Mana çerçevesi, çıkış butonu ve gerçek Büyücü yetenek adları + çoklu bölge yaratıkları)",
+    "evidence": "Görsel R034_02: oyuncu Can/Mana paneli yok, alt çubukta '1. Buz Oku' (yay8 Suikastçı) ve 'YARIK AVCISI'. Kaynak: shared/skills.js:159,259-314; js/adlar-tr.js:3; shared/modes.js:372; referans 09_Savas_Ekrani_HUD_3834.jpg.",
+    "solution": "09 referansındaki sol üst oyuncu portre/Can/Mana çerçevesi ile sağ üst duraklat/çıkış butonunu ekle; '1. Buz Oku' ve uydurma yetenekleri gerçek Büyücü yetenekleriyle ('Kıvılcım', 'Buzul Halkası', 'Ateş Topu', 'Boran Tipisi' vb.) değiştir."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R035_01_Muhurlu_Oda_Kapali.webp",
+    "screen_id": "R035_01",
+    "production_quality": "Yüksek (görsel) — Boyalı mühürlü kapı ve sağ kart temiz, PIL yaması yok; ancak V3 manifesti dosya adını yanlış yazmış ve birkaç içerik detayı eksik",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "V3 manifest hatası: TESLIM_MANIFEST_V3_DELTA.md ve GEMINI_NIHAI_99_IS_DURUM.csv dosyaları 'R035_01_Muhurlu_Oda.webp' adını yazıyor, oysa gerçek dosya V2 tabanındaki 'R035_01_Muhurlu_Oda_Kapali.webp'dir.",
+      "Sol üstteki kalkan arması Elentha çift başlı kartalı yerine jenerik kılıç/kanat simgesi kullanıyor.",
+      "'Olası Ödüller:' altındaki 3 kare eşya adı veya Standart/Nadir/Eşsiz nadirlik bilgisi içermiyor."
+    ],
+    "faction_lore_class_issues": [
+      "Sol üstte 'Korant Savaşçısı • Sv. 58' jenerik yer tutucu unvan yazıyor (Elentha/Kragmir oyuncu adı değil).",
+      "Mühürlü kapı arkasındaki boynuzlu siluet jenerik iblis görünümünde."
+    ],
+    "functional_alignment": "Temel kurallar ('Mühür Taşı: 3', 'Rastgele bir Boss çıkar', 'Günlük sınır yok', 'MÜHRÜ KIR') ui-zindan.js:94-96 ve modes.js:401-417 ile uyumlu; ancak 'Eşsiz eşya şansı artar' yerine net 'Eşsiz şansı 3 kat' (RULES.seal.unique = 3) yazılmalı ve üst çubuktaki '85 Enerji' (/120 yok) ile '420 Köz' Mühürlü Oda'da kullanılmayan ilgisiz kaynaklardır.",
+    "mobile_ergonomics": "'MÜHRÜ KIR' ve 'GERİ DÖN' butonları büyük ve dokunulabilir; ancak geri düğmesi standart sol üst '< Geri' yerine sol altta konumlanmış.",
+    "category_A_G": "B",
+    "severity": "Orta",
+    "responsible": "Gemini / Manifest (manifest dosya adı R035_01_Muhurlu_Oda_Kapali.webp olarak düzeltilmeli; '3 kat eşsiz şansı', gerçek ırk arması ve ilgili kaynaklar)",
+    "evidence": "Dosya adı: merged_v2_v3/ekranlar/R035_01_Muhurlu_Oda_Kapali.webp (V3 TESLIM_MANIFEST_V3_DELTA.md:16 yanlışlıkla 'R035_01_Muhurlu_Oda.webp' yazıyor). Görsel: 'Korant Savaşçısı', 'Eşsiz eşya şansı artar', '85 Enerji', '420 Köz'. Kaynak: shared/rules.js RULES.seal.unique=3.",
+    "solution": "Manifest kaydını gerçek dosya adıyla eşitle; 'Eşsiz şansı 3 kat' ifadesini yaz, ilgisiz Enerji/Köz göstergelerini ve jenerik 'Korant Savaşçısı' başlığını gerçek oyuncu/ırk kimliğiyle değiştir."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R035_02_Muhurlu_Oda_Acik_Boss.webp",
+    "screen_id": "R035_02",
+    "production_quality": "Orta — V3 sahnesi temiz ve PIL bandı yok; ancak Savaşçıda kalkan eksik (2H kılıç) ve kritik oyun kuralı ('GARANTİLİ BOSS İZİ') yanlış",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "09_Savas_Ekrani_HUD referansına göre sol üst oyuncu Can/Mana/Seviye çerçevesi, düşman üstü HP barı ve sağ üst çıkış/duraklatma butonu eksik.",
+      "Alt yetenek çubuğu 11 butonla tek satıra sıkışmış."
+    ],
+    "faction_lore_class_issues": [
+      "KRİTİK SINIF/SİLAH KUSURU: Soldaki Elentha Savaşçısı (yeteneğinde '2. Kalkan Duvarı' yazmasına rağmen!) KALKANSIZ olarak iki elle dev çift elli kılıç (2H sword) tutuyor! Korant Online'da Savaşçı kimliği Kılıç+Kalkan'dır (05_Karakter_Olustur & 09_Savas_Ekrani_HUD).",
+      "Uydurma boss/yetenek adları: 'KADİM MÜHÜR BEKÇİSİ' shared/zones.js'de yok (modes.js:406 açık bölgelerden rastgele boss + 2 azılı yaratık seçer); yeteneklerde temel saldırı '1. Kılıç Darbesi' slota konmuş, 'Kalkan Duvarı' pasiftir ve '3. Zırh Kırıcı / 4. Savaş Narası / 5. Kudret Darbesi' gerçek Savaşçı yetenek adları değil."
+    ],
+    "functional_alignment": "KRİTİK KURAL ÇELİŞKİSİ: Üst bantta 'GARANTİLİ BOSS İZİ' yazıyor! Oysa shared/modes.js:413 Mühürlü Oda'da açıkça `drop: { uniqueMult: SEAL_UNIQUE, noMark: true }` verir — Mühürlü Oda'da Boss İzi HİÇ DÜŞMEZ (`noMark: true`); yalnızca Eşsiz düşme şansı 3 kat (`SEAL_UNIQUE = 3`) ve zaferde 1 İnce Bileği Taşı vardır.",
+    "mobile_ergonomics": "Oyuncu Can/Mana göstergesi olmaması ve 11 sıkışık buton mobil savaş ergononomisini düşürür.",
+    "category_A_G": "E",
+    "severity": "Kritik",
+    "responsible": "Gemini (Savaşçı Kılıç+Kalkan görseline çevrilmeli, 'GARANTİLİ BOSS İZİ' -> 'EŞSİZ ŞANSI 3 KAT' yapılmalı, 09 HUD tamamlanmalı)",
+    "evidence": "Görsel R035_02: kalkanı olmayan çift elli kılıçlı Savaşçı + '2. Kalkan Duvarı' + 'GARANTİLİ BOSS İZİ'. Kaynak: shared/modes.js:413 (`noMark: true`), kaynak_gercekleri.json ('Savaşçı (Kılıç+Kalkan)'), referans 05 & 09.",
+    "solution": "Savaşçı karakterini Kılıç+Kalkan görseliyle değiştir; üst bandı 'EŞSİZ ŞANSI 3 KAT' ve gerçek bir bölge boss'u (ör. 3-birim dalga) olarak güncelle; 09 HUD sol üst HP/MP çerçevesini ekle."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R036_01_Dunya_Baskini_Karadun.webp",
+    "screen_id": "R036_01",
+    "production_quality": "Düşük — Altta yatan Karadun illüstrasyonu ve iki ırk arması kaliteli olsa da üstüne 4 farklı kaba PIL yaması yapıştırılarak mevcut barlar ve sandıklar ezilmiş",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "AĞIR PIL BİNDİRMESİ (1): 'Ortak Hasar:' altında sahnedeki süslü metalik ilerleme çubuğunun üzerine düz kırmızı, sarı kenarlıklı kaba bir PIL dikdörtgeni ('%74,2 Ortak Can (Dinamik Ölçek)') yapıştırılmış; alttaki süslü çubuğun uçları ve kesik '...U' harfi dışarı taşıyor!",
+      "AĞIR PIL BİNDİRMESİ (2): Üst ortada süslü kırmızı boss can barının üstünde koyu kahverengi düz bir PIL yamasıyla 'KÜL AĞASI KARADUN' başlığı kaplanmış ve ekranda iki ayrı ilerleme çubuğu oluşmuş.",
+      "AĞIR PIL BİNDİRMESİ (3): Sağ üst köşede kahverengi dikdörtgen yama içinde '● 3/3 Günlük Hak' PIL kapsülü yapıştırılmış; hemen solundaki '45 Enerji' göstergesinin sağ kenarıyla bitişik/kırpık duruyor.",
+      "AĞIR PIL BİNDİRMESİ (4): Sol altta 'EŞİK ÖDÜLLERİ (ORTAK HASAR)' PIL kutusu doğrudan zemindeki orijinal sandık/rozet satırının üstüne basılmış; orijinal sandık tepeleri kutu üst kenarından kesik biçimde görünüyor."
+    ],
+    "faction_lore_class_issues": [
+      "Olumlu: Boyalı boss 'Kül Ağası Karadun' (MOBS.karaduman.name) ve Elentha çift başlı kartal / Kragmir alevli göz armaları doğru.",
+      "Üstte gösterilen '45 Enerji' (/120 yok) Dünya Baskını'nda kullanılmaz."
+    ],
+    "functional_alignment": "shared/baskin.js & ui-baskin.js ile kritik ödül çelişkisi: Eşik ödülleri görselde '%33: 5.000 Akçe / %66: 2 İnce Taş / %100: 30 Yakut' yazıyor. Gerçek BASKIN.gifts (shared/baskin.js:22-26): %33 = 2.500 akçe + 2 Kaba taş + 2 Tav Közü; %66 = 5.000 akçe + 3 Kaba taş + 1 Mühür Taşı; %100 = 8.000 akçe + 1 Usta taş + 2 Mühür Taşı + 5 Tav Közü (Yakut HİÇ YOKTUR; Tav Közü ve Mühür Taşı gizlenmiş!). Ayrıca 'Ortak Hasar' çubuğunda '%74,2 Ortak Can' denmesi yön karışıklığı yaratıyor; geri sayım sayacı, Kül Öfkesi / Köz kuralı ve katkı sıralaması eksik.",
+    "mobile_ergonomics": "Üst sağ kapsül ve sol alt yamalı kutu içi ilaç/ödül hapları çok küçük ve sıkışık; alttaki sandıkların kesilmesi kötü ergonomi.",
+    "category_A_G": "C",
+    "severity": "Kritik",
+    "responsible": "Gemini (4 PIL yaması tamamen temizlenip yerel UI ile yeniden çizilmeli; BASKIN.gifts gerçek Tav Közü/Mühür Taşı ödülleri yazılmalı)",
+    "evidence": "Görsel R036_01: 'Ortak Hasar' altında çakışan kırmızı PIL barı ve alttan taşan '...U', sağ üstte kırpık '3/3 Günlük Hak' yaması, sol altta sandıkları ezen 'EŞİK ÖDÜLLERİ' (%100: 30 Yakut). Kaynak: shared/baskin.js:14-26, ui-baskin.js:26-54.",
+    "solution": "Temiz Karadun arka planı üzerine PIL yaması olmadan tek ortak hasar havuzu çubuğu, gerçek BASKIN.gifts (%33/%66/%100 Tav Közü ve Mühür Taşı dahil), ırk katkısı ve hafta sonu geri sayımını yerleşik kartlar olarak üret."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R037_01_Avci_Seferi_Rota.webp",
+    "screen_id": "R037_01",
+    "production_quality": "Orta-Düşük — Harita sahnesi temiz olsa da üstteki PIL bandı Akçe rakamını örtüyor ve tüm oyun kuralları yanlış",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Üst ortada sarı çerçeveli PIL bandı ('● AVCI SEFERİ — ROTA SEÇİMİ (GÜVENLİ / RİSKLİ / BOSS)') doğrudan sağ üstteki '210.300 Akçe' göstergesinin üstüne binerek sayıyı ve 'Akçe' yazısını kapatıyor.",
+      "Sağ altta Avcı Seferi sekmesi açıkken yanında alakasız ikinci ana buton ('AKINA KATIL') yan yana duruyor."
+    ],
+    "faction_lore_class_issues": [
+      "'Düşen Eşyalar' altında adı/derecesi belirsiz jenerik zırh/miğfer/kılıç ikonları gösteriliyor (oysa Avcı Seferi eşya düşürmez)."
+    ],
+    "functional_alignment": "shared/avci.js, shared/rules.js & shared/modes.js ile çoklu çelişki: (1) PIL şeridi 'Güvenli / Riskli / Boss' diyor, haritada doğrusal 10 düğüm ve 'Dalga 7 (Güncel)' var; gerçekte Avcı Seferi 1–3, 4–5, 6–10 dalga fazlarında iki yaratık havuzu dalı ('İz 1' / 'İz 2') seçilen tek 10-dalgalık koşudur. (2) 'Enerji Maliyeti: 24 Enerji' YANLIŞ — Avcı Seferi 0 Enerji ister (günde 2 hak, RULES.well.daily = 2). (3) '12.500 Akçe' ve 'Düşen Eşyalar' YANLIŞ — modes.js:241-242 açıkça `drops: false` kullanır ve her geçilen dalga için 1 Bileği Taşı (1–4 Kaba, 5–8 İnce, 9–10 Usta) + kesim Akçesi/XP verir.",
+    "mobile_ergonomics": "'210.300 Akçe' göstergesi üst PIL şeridi tarafından okunmaz hale getirilmiş; harita ve düğmeler büyük.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (üst PIL şeridi kaldırılmalı; 0 Enerji, İz 1/İz 2 dal seçimi, Günlük 0/2 hak ve Bileği Taşı ödülleriyle yeniden üretilmeli)",
+    "evidence": "Görsel R037_01: '210.300' üstünde PIL bandı, 'Enerji Maliyeti: 24 Enerji', 'Düşen Eşyalar' + eşya ikonları, 'SEFERE ÇIK / AKINA KATIL'. Kaynak: shared/avci.js:11-29, shared/modes.js:228-247 (`drops: false`), shared/rules.js RULES.well.",
+    "solution": "Üst PIL bandını ve 'AKINA KATIL' çift butonunu kaldır; 24 Enerjiyi sil; İz 1/İz 2 (1–3 / 4–5 / 6–10) dal seçimi, 'Bugün 0/2 hak', 'En iyi X/10 dalga' ve 'Dalga başına 1 Bileği Taşı' ödül bilgisini yerleştir."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R037_02_Akin_Skor_Yarisi.webp",
+    "screen_id": "R037_02",
+    "production_quality": "Yüksek (görsel) — Çakışan PIL yaması yok, modal net ve sade; ancak tüm Akın zamanlama/ödül/enerji verileri yanlış",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "Sol üstteki altın kartal arması tek başlı görünüyor (Elentha çift başlı kartalı değil).",
+      "Modal içi 3 satırlık sıralama dışında geniş siyah boşluk bırakıyor; 12 dalga / 130 tur / günlük 3 hak bilgileri yok."
+    ],
+    "faction_lore_class_issues": [
+      "Sıralama isimleri jenerik İngilizce fantastik adlar ('Vaelen', 'Kaelen (SEN)', 'Zephyra') ve ırk renkleri/armaları eksik."
+    ],
+    "functional_alignment": "ui-battle.js:125-127,265 & shared/rules.js ile tamamen uyumsuz: (1) Başlık 'HAFTALIK AKIN — DALGA SKOR YARIŞI' diyor, oysa Akın 4 saatte bir 1 saat açık kalır (günlük 3 hak). (2) Sıralamada '100 / 60 / 40 Yakut' ödülleri uydurulmuş; gerçek RULES.akin 12 dalga / 130 tur, öldürme başına 10 puan, zafer +200 puan, 300+ puanda İnce Taş ve 500+ puanda +1 Tav Közü (+ Şan) verir, Yakut ödülü yok! (3) 'AKINA BAŞLA (10 ENERJİ)' YANLIŞ — Akın 0 Enerji ile günlük hakla (3/3) oynanır.",
+    "mobile_ergonomics": "'< Geri' ve 'AKINA BAŞLA' butonları iri ve okunaklı.",
+    "category_A_G": "D",
+    "severity": "Yüksek",
+    "responsible": "Gemini (4 saatte bir/1 saat açık, 0 Enerji, günlük 3 hak, İnce Taş/Tav Közü eşikleri ve gerçek isimlerle güncellenmeli)",
+    "evidence": "Görsel R037_02: 'HAFTALIK AKIN', '100/60/40 Yakut', 'AKINA BAŞLA (10 ENERJİ)', 'Vaelen/Kaelen/Zephyra'. Kaynak: ui-battle.js:125-127,265; shared/rules.js RULES.akin.",
+    "solution": "Başlığı 'AKIN — 4 SAATTE BİR (1 SAAT AÇIK)' olarak değiştir; buton maliyetini '0 Enerji (Bugün X/3)' yap; Yakut yerine '300+ Puan: İnce Taş · 500+ Puan: +1 Tav Közü' ve gerçek ırk/isim sıralaması göster."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R038_01_Tas_Yemini.webp",
+    "screen_id": "R038_01",
+    "production_quality": "Orta — Yemin Taşı, Elentha/Kragmir sancakları ve alt slogan görseli çok iyi; ancak sağ üstte PIL yaması, kart arkasında gizli kutu ve kalkansız Savaşçı var",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Sağ üst köşede kahverengi dikdörtgen yama içinde sarı çerçeveli PIL kapsülü ('● Haftalık: 1/1') üst üste bindirilmiş.",
+      "Kragmir Suikastçısı kartının sol arkasında kırmızı çerçeveli, 'K...' ile başlayan başka bir kutu/buton parçası yarım örtülü biçimde sızıyor.",
+      "Sol üst geri okunda '<' yazısı yok ve üstte '60 Enerji' (/120 yok) Taş Yemini'nde harcanmayan kaynak olarak duruyor."
+    ],
+    "faction_lore_class_issues": [
+      "KRİTİK SAVAŞÇI SİLAH KUSURU: 'Sv. 54 Elentha Savaşçısı' kartı iki elle tutulan dev 2H kılıçlı ve KALKANSIZ modeli kullanıyor (Savaşçı = Kılıç+Kalkan).",
+      "Olumlu: Solda çift başlı Elentha kartalı, sağda alevli Kragmir gözü sancakları kusursuz; Kragmir Suikastçısı (ork) ve Kragmir Şamanı (gürz+alevli göz kalkanı) + 2 Elentha / 2 Kragmir grup dağılımı YEMIN.allies ile uyumlu."
+    ],
+    "functional_alignment": "Kendi içinde çelişki: Sağ üst PIL bandı 'Haftalık: 1/1' yazarken sol alt 'Haftalık durum: Bu hafta hazır' diyor. Taş Yemini 0 Enerji ile girilir (shared/modes.js:310-318) ama üstte Enerji gösteriliyor; ödül bilgisi (3.000+120×Lv akçe, 4 Kaba Bileği Taşı, Taş Yemini çerçevesi) ve '3 dalga · Yemin Bozan' detayı eksik.",
+    "mobile_ergonomics": "'YEMİN ET' ve karakter kartları rahat; ancak gizli 'K...' kutusu görsel kirlilik yaratıyor.",
+    "category_A_G": "E",
+    "severity": "Yüksek",
+    "responsible": "Gemini (Elentha Savaşçısı Kılıç+Kalkan yapılmalı; sağ üst PIL yaması ve kart arkasındaki gizli 'K...' kutusu kaldırılmalı)",
+    "evidence": "Görsel R038_01: sol kartta kalkansız 2H kılıçlı Savaşçı, Kragmir kartı arkasında 'K...' kırmızı kenar, sağ üstte PIL 'Haftalık: 1/1' vs sol altta 'Bu hafta hazır'. Kaynak: shared/yemin.js, ui-yemin.js, kaynak_gercekleri.json.",
+    "solution": "Elentha Savaşçısını Kılıç+Kalkan portresiyle değiştir; kart arkasındaki eski kutuyu ve sağ üst PIL bandını sil; 'Bu hafta açık (0/1) · 3 Dalga · Yemin Bozan' ve gerçek ödülleri ekle."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R038_02_Tas_Yemini_Sonuc.webp",
+    "screen_id": "R038_02",
+    "production_quality": "Orta-Düşük — R038_01 arka planındaki PIL kusurlarını devralıyor, modal ödül rakamları tamamen uydurma ve 10 kalıbına uymuyor",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Arka planda R038_01'in sağ üst '● Haftalık: 1/1' PIL yaması, gizli 'K...' kutusu ve kalkansız Savaşçı kartı aynen duruyor.",
+      "Sonuç ekranı onaylı '10_Zafer_Odul_Ekrani' (p25r 3 metal ödül kartı + Savaş Dökümü) kalıbına uymuyor."
+    ],
+    "faction_lore_class_issues": [
+      "Arka planda Elentha Savaşçısı kalkansız 2H kılıçla görünüyor."
+    ],
+    "functional_alignment": "KRİTİK ÖDÜL ÇELİŞKİSİ (shared/yemin.js:16-18,32): Ekranda '+150 Yakut • +4 İnce Bileği Taşı • +12.000 Akçe' yazıyor! Gerçek yeminRewards(lvl): [{t:'akce', n: 3000 + 120*lvl}, {t:'stone', g:0, n:4}] + ilk zaferde 'Taş Yemini' çerçevesi (ty). Yani Yakut HİÇ YOK, taş 'İnce' değil 'Kaba Bileği Taşı' ve Sv.54 için Akçe 9.480 (en yüksek Sv.65'te bile 10.800 — 12.000 olamaz!). Yalnız 'Yemin Bozan Yenildi • 3 / 3 Dalga' ve 4 sınıf doğru.",
+    "mobile_ergonomics": "'ÖDÜLLERİ AL' butonu net ve büyük; ancak Savaş Dökümü ve ana üsse dönüş butonları eksik.",
+    "category_A_G": "D",
+    "severity": "Yüksek",
+    "responsible": "Gemini (10 kalıbı sonuç şablonuna uyarlanmalı; +150 Yakut kaldırılıp gerçek Akçe + 4 Kaba Bileği Taşı + Taş Yemini çerçevesi yazılmalı)",
+    "evidence": "Görsel R038_02: '+150 Yakut • +4 İnce Bileği Taşı • +12.000 Akçe'. Kaynak: shared/yemin.js:16-18,32 (yeminRewards: 3000+120*lvl akçe, 4 stone g:0, ty çerçevesi; Yakut yok).",
+    "solution": "Sonucu 10 kalıbında (Akçe / Deneyim / Eşya-Taş-Çerçeve kartları + Savaş Dökümü + Dönüş butonu) yeniden üret ve yeminRewards(54) = 9.480 Akçe + 4 Kaba Bileği Taşı + Taş Yemini çerçevesiyle düzelt."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R039_00_Kristal_Nobeti_Ayri_Kristal_Katmani.webp",
+    "screen_id": "R039_00_katman",
+    "production_quality": "Yüksek — 768×768 RGBA kesim çok temiz; piksel/alfa analizinde kenar halelenmesi neredeyse sıfır (3 px) ve halka içi boşluk kasıtlı",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "Önemli kusur yok: piksel_alfa_kanit.json'daki 1 adet iç delik bileşeni (8.410 px, bbox [253,573,515,621]) havada süzülen kristal ucu ile taş kaide halkası arasındaki kasıtlı şeffaf boşluktur; beyaz kenar halelenmesi yalnızca 3 px."
+    ],
+    "faction_lore_class_issues": [
+      "Yok — Sönmüş Mabet'in rünlü mavi Kül Kristali kimliğiyle uyumlu."
+    ],
+    "functional_alignment": "Dinamik kristal katmanı olarak amaca tam uygun (768×768 RGBA, has_alpha: true); ancak üstüne konulacağı R039_00_Kristal_Nobeti_Kristalsiz_Fon.webp temizlenmediği için R039_02'de çift kristal çakışmasına yol açmış.",
+    "mobile_ergonomics": "Uygulanamaz (bağımsız 768×768 RGBA katman varlığı).",
+    "category_A_G": "A",
+    "severity": "Yok",
+    "responsible": "Yok / Onaylı (bu katman temiz; eşleştirileceği Kristalsiz_Fon düzeltilmeli)",
+    "evidence": "piksel_alfa_kanit.json & R039_kristal_katman_bw_x1.png: 768×768 RGBA, transparent_bg_pct 71.29, semi_transparent_white_fringe_pixels 3, opaque_near_white_pixels 11, tek iç boşluk halka içi [253,573,515,621].",
+    "solution": "Bu RGBA kristal katmanını olduğu gibi koru; yalnızca R039_00_Kristal_Nobeti_Kristalsiz_Fon içindeki gömülü kristali temizle."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R039_00_Kristal_Nobeti_Kristalsiz_Fon.webp",
+    "screen_id": "R039_00_fon",
+    "production_quality": "Kritik Kusurlu — Adı 'Kristalsiz Fon' olmasına rağmen ortadaki dev mavi kristal ve taş kaidesi hâlâ arka planın içine gömülü",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "KRİTİK VARLIK HATASI: 'Kristalsiz_Fon' dosyasında merkezdeki dev parlayan mavi kristal ve kaidesi HÂLÂ duruyor (silinmemiş)!",
+      "piksel_alfa_kanit.json ölçümü merkezde 76.189 adet camgöbeği/mavi kristal pikseli saptadı; R039_02_Kristal_Nobeti_Aktif_Dalga'da bu fonun üstüne ayrı kristal katmanı konduğunda iç içe geçmiş iki kristal görülüyor.",
+      "Boyutu 1920×1080 RGB (diğer ekranların 1600×900'ünden farklı)."
+    ],
+    "faction_lore_class_issues": [
+      "Mabet taş kemerleri ve dağ arka planı güzel, fakat gömülü kristal nedeniyle katman ayrıştırma başarısız."
+    ],
+    "functional_alignment": "V3 TESLIM_MANIFEST_V3_DELTA.md ('kristalsiz arka plan') şartını açıkça ihlal ediyor; ayrı kristal katmanıyla (R039_00_Ayri_Kristal_Katmani) üst üste bindirilemez.",
+    "mobile_ergonomics": "Uygulanamaz (arka plan sahne varlığı).",
+    "category_A_G": "E",
+    "severity": "Kritik",
+    "responsible": "Gemini (merkezdeki kristal ve kaide boyanarak tamamen temizlenmeli, boş dairesel taş platform kalmalı)",
+    "evidence": "Görsel R039_00_Kristal_Nobeti_Kristalsiz_Fon.webp & piksel_alfa_kanit.json: r039_kristalsiz_fon_center_cyan_blue_pixels = 76189, 1920×1080 RGB. R039_02'de çift kristal çakışmasının doğrudan kanıtı.",
+    "solution": "Ortadaki tüm mavi kristal gövdesini, mavi alev partiküllerini ve kaide halkasını temizleyip yerini boş taş zemin/basamaklarla boya (1920×1080 veya 1600×900)."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R039_01_Kristal_Nobeti_Kayit.webp",
+    "screen_id": "R039_01",
+    "production_quality": "Yüksek (görsel) — Şaman Yashka ve sağ kayıt tablosu keskin, PIL çakışması yok; yalnız başarı ödülü kuralında önemli bir yanlış tanım var",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "Sol üst başlık arması tek başlı kartal görünümlü (onaylı çift başlı Elentha kartalı değil).",
+      "Sol arka plan karanlık gotik katedral içi (Sönmüş Mabet'in açık dağlık taş tapınağıyla tam örtüşmüyor)."
+    ],
+    "faction_lore_class_issues": [
+      "Şaman Yashka (yaşlı ork şaman) ve 'Savaşçı • Suikastçı • Şifacı / Şaman • Büyücü' sınıf adları %100 doğru."
+    ],
+    "functional_alignment": "100.000 Akçe (İade edilmez), Sv. 46–59 | Sv. 60+, Şaman Yashka, 55 Dalga / 15 Dakika, Lav Yürek ve geri sayım (02:45) shared/nobet.js ile doğru. ANCAK 'BAŞARI ÖDÜLLERİ' satırında 'Mavi Sandık (55. Dalga) • Yeşil Sandık (Ara Eşikler)' yazması YANLIŞ! Gerçekte (shared/nobet.js & ui-nobet.js:50) ikisi de zafer sonunda parti hasarı sıralamasına göre verilir (üst yarı Mavi Sandık, alt yarı Yeşil Sandık; ara eşik sandığı yoktur). Ayrıca 'Her 20 dk', haftalık 1 tam sandık tavanı ve sandık içerikleri (60k/30k Akçe, 40/15 Yakut, 3/1 Tav Közü) gösterilmiyor.",
+    "mobile_ergonomics": "'< Geri', 'NÖBETE KAYIT OL (100.000 AKÇE)' ve 'GERİ SAYIM: 02:45' butonları iri ve çok rahat okunuyor.",
+    "category_A_G": "D",
+    "severity": "Orta",
+    "responsible": "Gemini (BAŞARI ÖDÜLLERİ metni 'Üst Yarı: Mavi Sandık • Alt Yarı: Yeşil Sandık' olarak düzeltilmeli ve haftalık 1 tam sandık tavanı eklenmeli)",
+    "evidence": "Görsel R039_01: 'BAŞARI ÖDÜLLERİ: Mavi Sandık (55. Dalga) • Yeşil Sandık (Ara Eşikler)'. Kaynak: ui-nobet.js:50,53 & shared/nobet.js:17-37 ('üst yarı Mavi, alt yarı Yeşil Sandık', weeklyChests:1).",
+    "solution": "'Ara Eşikler' ifadesini kaldırıp 'Zafer Ödülleri: Üst Yarı Mavi Sandık (60k Akçe, 40 Yakut, 2 Usta Taş, 3 Köz, 1 Mühür) • Alt Yarı Yeşil Sandık (30k Akçe, 15 Yakut, 3 İnce Taş, 1 Köz) • Haftada 1 tam sandık' bilgisini yaz."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R039_02_Kristal_Nobeti_Aktif_Dalga.webp",
+    "screen_id": "R039_02",
+    "production_quality": "Düşük (birleştirme kusuru) — V3 yeni ekranında kristalsiz olmayan arka plan üstüne ayrı kristal katmanı basıldığı için ortada ÇİFT KRISTAL VE ÇİFT KAİDE var",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "KRİTİK ÇİFT KRİSTAL KUSURU: Kristalsiz_Fon içinde gömülü dev kristal silinmediği için R039_00_Ayri_Kristal_Katmani tam önüne yapıştırılmış ve merkezde üst üste binmiş iki kristal + iki yuvarlak taş kaide oluşmuş!",
+      "09 HUD eksikleri: kahramanların ve boss Lav Yürek'in Can/Mana barları yok; duraklatma/çıkış butonu yok; alt bar 11 butonla sıkışık.",
+      "Sol üstte tek başlı kartal arması kullanılmış."
+    ],
+    "faction_lore_class_issues": [
+      "KRİTİK SAVAŞÇI SİLAH KUSURU: Soldaki Savaşçı '2. Kalkan Duvarı' yeteneğine rağmen KALKANSIZ olarak çift elli kılıç tutuyor (Savaşçı = Kılıç+Kalkan).",
+      "Karışık/uydurma yetenek çubuğu: Savaşçı ('1. Kılıç Darbesi', pasif '2. Kalkan Duvarı') ve Şifacı ('4. Toplu Şifa') yetenekleri + uydurma '3. Kristal Koruma', '5. Yıkıcı Vuruş' aynı barda karışmış.",
+      "Olumlu: Elentha Şifacısı (altın gürz + çift başlı kartal kalkanı) ve Lav Yürek (lav çekiçli volkan golemi) görselleri çok başarılı."
+    ],
+    "functional_alignment": "'DALGA 55/55 (BOSS: LAV YÜREK)', 'Süre: 03:12' (15 dk içinde) ve 'Kül Kristali Canı: %84' shared/nobet.js ile uyumlu; ancak savaşta kahraman/boss HP barlarının gizli olması ve Savaşçı silahı sorunlu.",
+    "mobile_ergonomics": "Oyuncu/boss HP barlarının olmaması ve sıkışık 11 butonlu alt şerit savaş takibini zorlaştırır.",
+    "category_A_G": "E",
+    "severity": "Kritik",
+    "responsible": "Gemini (temiz Kristalsiz_Fon + tek kristal katmanı birleştirilmeli; Savaşçı Kılıç+Kalkan yapılmalı; 09 HUD HP/MP barları eklenmeli)",
+    "evidence": "Görsel R039_02: merkezde iç içe iki kristal ve iki taş kaide, solda kalkansız 2H kılıçlı Savaşçı, yetenek çubuğunda '2. Kalkan Duvarı' + '4. Toplu Şifa' + uydurma '3. Kristal Koruma'. Kaynak: piksel_alfa_kanit.json & shared/nobet.js.",
+    "solution": "Önce R039_00_Kristalsiz_Fon'u temizle ve üstüne tek Ayri_Kristal_Katmani koy; Savaşçıyı Kılıç+Kalkan görseliyle değiştir; gerçek sınıf yetenekleri ve 09 HUD Can/Mana panellerini ekle."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R039_03_Kristal_Nobeti_Sonuc.webp",
+    "screen_id": "R039_03",
+    "production_quality": "Orta — Modal temiz ve okunaklı ancak arka planda R039_02'nin çift kristal kusuru sürüyor ve ödül kuralı yanlış",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "Karartılmış arka planda R039_02'deki çift kristal/kaide çakışması ve kalkansız Savaşçı hâlâ görünüyor.",
+      "10_Zafer_Odul_Ekrani (10 kalıbı) 3 ödül kartı + Savaş Dökümü şablonu yerine düz sade modal kullanılmış."
+    ],
+    "faction_lore_class_issues": [
+      "'Takım: Savaşçı • Suikastçı • Şifacı • Büyücü (Sv. 46-59 Grubu)' sınıf adları ve seviye kuşağı doğru."
+    ],
+    "functional_alignment": "KRİTİK ÖDÜL ÇELİŞKİSİ (shared/nobet.js & ui-nobet.js:44,50): Ekranda 'Kazanılan Ödüller: 1× Mavi Sandık • 2× Yeşil Sandık' yazıyor! Gerçek kuralda her oyuncu/parti hasar sırasına göre YALNIZCA TEK SANDIK alır (üst yarı 1× Mavi Sandık VEYA alt yarı 1× Yeşil Sandık — asla ikisi birden 1× + 2× değil!). Ayrıca haftalık tam sandık tavanı 1'dir (NOBET.weeklyChests=1) ve sandık içeriği (60k/30k Akçe, 40/15 Yakut, Köz, Taş) gösterilmiyor.",
+    "mobile_ergonomics": "'ÖDÜLLERİ AL VE ÇIK' butonu büyük ve net; Savaş Dökümü butonu eksik.",
+    "category_A_G": "D",
+    "severity": "Yüksek",
+    "responsible": "Gemini (tek sandık kuralı + haftalık tavan + sandık içeriği ve temiz fon ile 10 kalıbına uyarlanmalı)",
+    "evidence": "Görsel R039_03: 'Kazanılan Ödüller: 1× Mavi Sandık • 2× Yeşil Sandık'. Kaynak: shared/nobet.js:18,31-37; ui-nobet.js:44,50,52.",
+    "solution": "Arka plandaki çift kristali temizle; ödül satırını parti sırasına göre tek sandık (ör. '1× Mavi Sandık: 60.000 Akçe, 40 Yakut, 2 Usta Taş, 3 Tav Közü, 1 Mühür Taşı') ve haftalık hak (1/1) gösterecek biçimde 10 kalıbında çiz."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R040_01_Kesif_Bos_ve_Aktif_Avantajlar.webp",
+    "screen_id": "R040_01",
+    "production_quality": "Düşük — Alttaki devasa PIL şeridi butonları ve metinleri kesiyor; harita bölgeleri, durum ve ödül rakamları kodla tamamen uyumsuz",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "AĞIR PIL BİNDİRMESİ: Alt kenar boyunca yapıştırılan sarı çerçeveli dev PIL kutusu ('BOŞ KEŞİF — BÖLGE SEÇ: VAHRAN OVASI / KÜL GEÇİDİ / DEMİR YAMAÇ', 'Aktif Avantajlar...' + 'KEŞFİ BAŞLAT') sağ panelin altındaki 'KEŞFE ÇIK' butonunu tamamen örtüyor ve '⚠️ Erken dönüşte ödül verilmez' uyarısını ortadan ikiye kesiyor.",
+      "Sağ üstte 'Akçe / Yakut / Enerji' rozetlerinin içinde hiçbir sayı değeri yok (boş!).",
+      "Sol haritada 'Elentha Tapınağı' yazısı alt PIL bandı tarafından yarı kesilmiş."
+    ],
+    "faction_lore_class_issues": [
+      "Harita ve PIL bandında uydurma yer adları: 'Karanlık Orman', 'Kragmir Sınırı', 'Elentha Tapınağı', 'DEMİR YAMAÇ' — gerçek 4 bölge (Vahran Ovası, Kül Geçidi, Kızıl Bahar, Sisli Çukur) ile örtüşmüyor.",
+      "PIL şeridindeki 'Yoldaş (+%10 Hız)' sahte/kaldırılmış mekanik: Yoldaşlar savaş dışı (CLEAN-05) ve Hız özelliği askıda (SPEED_OFF)."
+    ],
+    "functional_alignment": "shared/kesif.js & ui-kesif.js ile çoklu çelişki: (1) Keşifte BÖLGE SEÇİMİ YOKTUR, yalnız süre seçilir (15 dk / 1 sa / 4 sa / 8 sa / 24 sa Premium). (2) Boş keşif ekranında hem '15 dk' seçili hem 'Aktif Süre: 03:14:20' geri sayım çubuğu hem 'Erken dönüşte ödül verilmez' uyarısı aynı anda görünüyor (boş ve aktif durum karışmış). (3) 15 dk için '+45.000 TP' abartılı/yanlış (shared/kesif.js xpShare = 0.02, çok düşük XP). (4) 'Aktif Avantajlar' ayrı HUD penceresidir (ui-kesif.js:202), burada olmamalı ve Yoldaş +10% Hız yoktur.",
+    "mobile_ergonomics": "Alttaki PIL bandı ana eylem butonunu ('KEŞFE ÇIK') tamamen gizliyor ve uyarı satırını kesiyor.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (PIL şeridi kaldırılmalı; bölge seçimsiz ve yalnızca süre+Akçe/XP mantığıyla temiz ui-kesif.js ekranı çizilmeli)",
+    "evidence": "Görsel R040_01: alt PIL bandı 'KEŞFE ÇIK' üstünde, boş Akçe/Yakut/Enerji, '15 dk' + '03:14:20', 'Yoldaş (+%10 Hız)', '+45.000 TP', 'Karanlık Orman/Demir Yamaç'. Kaynak: shared/kesif.js:5-20, ui-kesif.js:69-97,202-214.",
+    "solution": "Alt PIL şeridini sil; haritayı gerçek Vahran diyarını gösterecek dekoratif arka plan olarak bırak (bölge seçimi yok); süre seçimi (15 dk..24 sa), tek net 'Keşfe Çık' butonu, gerçek Akçe+XP ödülü ve dolu üst kaynak barı ile yeniden üret."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R040_02_Kesif_Aktif_ve_Erken_Don.webp",
+    "screen_id": "R040_02",
+    "production_quality": "Düşük — Bozuk R040_01 üstüne konan PIL modalı hem sağ kenardaki eski yazıları kesiyor hem de erken dönüş ve taş ödülü kurallarını tersine çeviriyor",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "PIL modalı ('KEŞİF DEVAM EDİYOR — KÜL GEÇİDİ') sağdaki R040_01 süre ve ödül yazılarının üstüne binerek '...at', '03:14:20', '...Ödüller', 'Tecrübe: +45.000 TP' parçalarının dışarı taşmasına yol açıyor.",
+      "Arka planda boş Akçe/Yakut/Enerji göstergeleri ve uydurma harita adları duruyor."
+    ],
+    "faction_lore_class_issues": [
+      "Arka plan haritasında 'Karanlık Orman' / 'Elentha Tapınağı' uydurma adları var."
+    ],
+    "functional_alignment": "İKİ KRİTİK KURAL HATASI (ui-kesif.js:101 & shared/kesif.js:10-11): (1) Modal 'Erken dönersen yalnızca şu ana kadar biriken oranlı ödülü alırsın.' diyor — TAMAMEN YANLIŞ! ui-kesif.js:101 kesin olarak 'Keşiften şimdi dönersen hiç ödül alamazsın' der (hatta kendi arka planında bile 'Erken dönüşte ödül verilmez' yazıyor!). (2) 'Biriken Tahmini Ödül: 2.150 Akçe • 1.400 XP • 2 Kaba Taş' YANLIŞ — shared/kesif.js:11'e göre Keşif YALNIZCA deneyim ve akçe verir; Kaba Taş ASLA vermez! (3) 'KÜL GEÇİDİ' bölge seçimi yok.",
+    "mobile_ergonomics": "'ERKEN DÖN (ONAYLA)' ve 'KEŞFE DEVAM ET' butonları net ama arka plan sızıntısı karmaşa yaratıyor.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (Erken Dön = HİÇ ödül yok kuralı, taşsız yalnız Akçe+XP ve temiz arka planla yeniden çizilmeli)",
+    "evidence": "Görsel R040_02: 'Erken dönersen... oranlı ödülü alırsın', '2 Kaba Taş', arka planda 'Erken dönüşte ödül verilmez' ve kesik '...at / 03:14:20'. Kaynak: ui-kesif.js:72-79,101; shared/kesif.js:11.",
+    "solution": "Aktif Keşif ekranında (arka plan çakışması olmadan) kalan süre sayacı, toplam Akçe+XP hedefi, 'Keşif boyunca savaşlara katılamazsın' uyarısı ve Erken Dön onayında 'Hiç ödül alamazsın' metniyle yeniden üret."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R040_03_Kesif_Tamamlandi_Odul.webp",
+    "screen_id": "R040_03",
+    "production_quality": "Düşük — R040_01 arka planındaki kesik öğeler dışarı sızıyor ve Keşfin vermediği taş/eşya ödüllerini vaat ediyor",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Yeşil kenarlıklı PIL modalının sağ kenarından R040_01'in kesik '...at', '03:14:20', 'Tecrübe: +45.000 TP', 'KEŞFE ÇIK' yazıları sızıyor.",
+      "Arka planda boş Akçe/Yakut/Enerji simgeleri ve uydurma harita adları kalmış."
+    ],
+    "faction_lore_class_issues": [
+      "Arka plan haritasında 'Karanlık Orman' / 'Elentha Tapınağı' uydurma adları."
+    ],
+    "functional_alignment": "KRİTİK ÖDÜL ÇELİŞKİSİ (shared/kesif.js:10-11 & ui-kesif.js:80-86): Modal '+3.800 Akçe • +2.450 XP • +3 Kaba Bileği Taşı • +1 Nadir Eşya' ve 'Vahran Ovası (60 dk)' gösteriyor! Gerçekte Keşifte bölge seçimi yoktur ve Keşif ASLA Bileği Taşı ya da Nadir Eşya vermez — yalnızca Akçe ve XP ('yalnız deneyim ve akçe; yeni ödül kaynağı, Köz ya da eşya yok'). Düğme adı ui-kesif.js:86'da 'Ödülü Al'dır.",
+    "mobile_ergonomics": "'ÖDÜLLERİ TOPLA' butonu okunaklı fakat arka plan sızıntısı görsel kaliteyi bozuyor.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (Kaba Bileği Taşı & Nadir Eşya kaldırılmalı, yalnızca Akçe + XP ve temiz Tamamlandı ekranı çizilmeli)",
+    "evidence": "Görsel R040_03: 'Vahran Ovası (60 dk)', '+3 Kaba Bileği Taşı • +1 Nadir Eşya'. Kaynak: shared/kesif.js:10-11, ui-kesif.js:80-86,105.",
+    "solution": "Temiz arka plan üzerinde sadece süre (ör. '1 Saat'), kazanılan Akçe ve XP değerleri ile 'Ödülü Al' butonunu gösteren Tamamlandı ekranını üret."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R042_01_Savas_HUD_Boss_Lav_Yurek.webp",
+    "screen_id": "R042_01",
+    "production_quality": "Orta — V3 Lav Yürek, Şifacı ve Büyücü çizimleri ile 09 tarzı sıra-şeritsiz alt çubuk iyi; ancak Savaşçı kalkansız (2H kılıç), üstte PIL evre bandı var ve parti HUD'u eksik",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Boss HP barının hemen altında havada yüzen kırmızı çerçeveli PIL bandı ('● EVRE GEÇİŞİ: Lav Yürek öfkelendi — Alan ateşi hasarı arttı!') var.",
+      "Sol üst parti kutusunda ('Kaelen / Lirael / Zephyra') yalnızca yeşil can çubukları var; Mana barı, sayısal HP/MP değerleri, seviye ve portreler eksik.",
+      "09 referansındaki birim üstü HP barları ve sağ üst duraklatma/çıkış butonu yok; alt bar 11 butonla sıkışık."
+    ],
+    "faction_lore_class_issues": [
+      "KRİTİK SAVAŞÇI SİLAH KUSURU: 'Kaelen (Savaşçı)' figürü '2. Kalkan Duvarı' yeteneğine rağmen KALKANSIZ olarak iki elle dev 2H mavi kılıç tutuyor (Savaşçı = Kılıç+Kalkan!).",
+      "Jenerik İngilizce isimler ('Kaelen', 'Lirael', 'Zephyra') kullanılmış.",
+      "Alt yetenek çubuğu Savaşçı ('1. Kılıç Darbesi', pasif '2. Kalkan Duvarı', uydurma '3. Zırh Kırıcı', '5. Kudret Darbesi') ile Şifacı ('4. Toplu Şifa') yeteneklerini karıştırmış.",
+      "Olumlu: Şifacı (altın gürz + Elentha kartal kalkanı), Büyücü (mor asa) ve Boss Lav Yürek (dev lav golemi) çizimleri mükemmel; sıra şeridi ve tur sayacı doğru biçimde yok."
+    ],
+    "functional_alignment": "'BOSS: LAV YÜREK' ve 'DALGA 55/55' Kristal Nöbeti (shared/nobet.js) çoklu birim savaşıyla bağlantılı, ancak Kristal Nöbeti sahnesi Sönmüş Mabet'tir (bu sahne lavlı örs mağarası — Kül Kulesi arka planı) ve shared/nobet.js'de 'EVRE 2/3: LAV PATLAMASI' adında bir evre mekaniği yok (Lav Yürek 'Lav Dalgası' / 'Kül Fırtınası' atar; öfke turları ise Dünya Baskını veya boss enrageTurn içindir).",
+    "mobile_ergonomics": "Sol üst HP kutusunda sayı/mana olmaması ve 11 sıkışık alt buton mobil savaşta okunurluğu azaltıyor.",
+    "category_A_G": "E",
+    "severity": "Kritik",
+    "responsible": "Gemini (Savaşçı Kılıç+Kalkan yapılmalı, PIL evre bandı kaldırılmalı, 09 HUD Can/Mana/portre/çıkış ve tek sınıf yetenek barı eklenmeli)",
+    "evidence": "Görsel R042_01: 2H kılıçlı kalkansız Savaşçı + '2. Kalkan Duvarı' + '4. Toplu Şifa' + havada PIL 'EVRE GEÇİŞİ' bandı + Kaelen/Lirael/Zephyra. Kaynak: kaynak_gercekleri.json, shared/nobet.js, referans 09.",
+    "solution": "Savaşçıyı onaylı Kılıç+Kalkan modeliyle değiştir; PIL evre bandını yerleşik savaş duyuru şeridine dönüştür (veya kaldır); sol üstte her birim için portre+Can/Mana değeri ekle ve alt yetenek çubuğunu aktif kahramanın gerçek sınıf yetenekleriyle sınırla."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R043_01_Savas_Sonucu_Yenilgi_10Kalibi.webp",
+    "screen_id": "R043_01",
+    "production_quality": "Orta-Düşük — 10_Zafer_Odul_Ekrani (kılıç kaldıran zafer şövalyeleri!) arka planının üstüne kaba siyah bir Yenilgi PIL kutusu konmuş",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Ters ton çakışması: Arka planda 10_Zafer_Odul_Ekrani_3829.jpg'nin güneş ışınlı, kılıç kaldırıp tezahürat yapan şövalyeleri ve tepede altın kanatlı zafer arması 'YENİLGİ — GERİ ÇEKİLME' kutusunun arkasından taşarak görünüyor.",
+      "ui-battle.js:373-381'deki 10 kalıbı (p25r: Akçe / Deneyim / Eşya 3 metal kart + üst arma) kullanılmamış."
+    ],
+    "faction_lore_class_issues": [
+      "Han İkramları ipucunda '+%10 Savunma & Can' ifadesi shared/han.js:13 Demir Kalkan Birası'nın kısaltması (+%10 Savunma ve +%10 azami Can)."
+    ],
+    "functional_alignment": "shared/kule.js & shared/modes.js:303 ile çelişki: 'KÜL KULESİ 20. KAT (BOSS)' için 'Harcanan Enerji: 10' yazılmış — YANLIŞ, Kül Kulesi 8 Enerji harcar (KULE.energy = 8)! Ayrıca yenilgide bile kesilenlerden gelen Akçe'nin %25'i verilir ve oyunda 'Kaybedilen Akçe' mekaniği yoktur. 'Tekrar' butonu eksik.",
+    "mobile_ergonomics": "Düğmeler ('SAVAŞ DÖKÜMÜNÜ GÖR', 'ŞEHRE DÖN') ve 3 ipucu kartı rahat dokunulur ve okunur.",
+    "category_A_G": "C",
+    "severity": "Yüksek",
+    "responsible": "Gemini (10 kalıbının mat gümüş-demir Yenilgi teması + 3 kartlı düzeni ve Kül Kulesi 8 Enerji kuralıyla yeniden üretilmeli)",
+    "evidence": "Görsel R043_01: arkada 10_Zafer tezahürat arka planı ve altın arma, önde 'YENİLGİ — GERİ ÇEKİLME', 'Harcanan Enerji: 10'. Kaynak: shared/kule.js:11, shared/modes.js:303, ui-battle.js:363-381, referans 10.",
+    "solution": "Zafer arka planı yerine koyu/yenilgi tonlu 10 kalıbını (mat demir arma, 3 kart: Akçe / Deneyim / Eşya, ipucu satırı, 'Tekrar / Savaş Dökümü / Ana Üs') kullan ve Kül Kulesi enerji değerini 8 yap."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R043_02_Savas_Dokumu_Modali.webp",
+    "screen_id": "R043_02",
+    "production_quality": "Düşük — 10_Zafer arka planı şeffaf modalın arkasından okunuyor ve kaldırılan Yoldaş/At birimi ile uydurma Muhafız yolu yer alıyor",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Yarı saydam PIL modalı arkasından 10_Zafer_Odul_Ekrani'nin alt butonları ('Tekrar', 'Devam', 'Savaş Dökümü', 'Elentha Ak Kuleleri') ve tepedeki altın kartal arması belirgin biçimde sızıyor.",
+      "ui-rapor.js:37-59'daki özet kutular (Süre, Kritik vuruş, Öldürme, En büyük vuruş), Kullanılan Yetenekler, Düşman sütunu ve katlanır 'Ayrıntılı kayıt (tur tur)' yok."
+    ],
+    "faction_lore_class_issues": [
+      "KRİTİK KALDIRILAN SİSTEM / LORE HATASI: 4. satırda 'Zırhlı Savaş Atı (Yoldaş) — 5.840 Verilen Hasar' var! V51'de Yoldaşlar savaşmaz (CLEAN-05 / tek kahraman); binekler savaşta birim olup hasar vermez!",
+      "KRİTİK UZMANLIK ADI HATASI: 1. satır 'Kaelen (Savaşçı • Muhafız)' diyor — Savaşçının uzmanlık yolları 'Yaran' ve 'Sur Bekçisi'dir (shared/paths.js); 'Muhafız' diye uzmanlık yolu yok!",
+      "Jenerik İngilizce adlar (Kaelen, Lirael, Zephyra)."
+    ],
+    "functional_alignment": "ui-rapor.js ile kısmen uyumlu (Verilen Hasar / Alınan Hasar / İyileştirme), ancak 'Emilen Kalkan' satır barı yok, 'Yoldaş' savaş hasarı imkansız ve buton 'Geri' yerine 'KAPAT' yazıyor.",
+    "mobile_ergonomics": "Tablo okunaklı ancak arkadaki ghosting yazı karmaşası dikkat dağıtıyor.",
+    "category_A_G": "E",
+    "severity": "Kritik",
+    "responsible": "Gemini (Zırhlı Savaş Atı Yoldaş satırı silinmeli, Muhafız -> Sur Bekçisi/Yaran yapılmalı, opak modal + ui-rapor.js döküm bileşenleri eklenmeli)",
+    "evidence": "Görsel R043_02: arkada 10_Zafer butonları sızıyor; 'Kaelen (Savaşçı • Muhafız)'; 'Zırhlı Savaş Atı (Yoldaş) 5.840'. Kaynak: shared/paths.js, shared/roster.js, js/ui-rapor.js:37-79, V51_KALDIRILMIS_SISTEMLER_VE_TEMIZLIK.md CLEAN-05.",
+    "solution": "Opak arka planlı yeni modalda Savaş Atı/Yoldaş satırını kaldır, Muhafız'ı Sur Bekçisi yap ve ui-rapor.js'deki özet kutuları (Süre/Kritik/Öldürme/En Büyük Vuruş), Kullanılan Yetenekler ile Düşman karşılaştırmasını ekle."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R044_01_Meydan_Kan_Davasi.webp",
+    "screen_id": "R044_01",
+    "production_quality": "Orta-Yüksek — 12 Meydan çerçevesi, 5 sol sekme ve Kragmir rakipleri (Okçu yok!) çok iyi; ancak sol panel ile liste arasında hayalet metin sızıyor ve 5. sekme yanlış",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "HAYALET METİN SIZINTISI: Sol sekme çubuğu ile sağdaki Kan Davası kutusunun arasındaki dar alanda (x≈%20..%23) altta kalmış eski bir ekrandan kesilmiş bulanık yazılar ('...aş/...se', '...D/...yer', '...un/...hm', '...da/...ye', '...D/...be') görünüyor!",
+      "Sol üst başlık rozeti tek başlı kartal; 12 referansındaki sağ üst 'X' kapatma düğmesi yok."
+    ],
+    "faction_lore_class_issues": [
+      "OKÇU SINIFI YOK (DOĞRULANDI): 4 rakip de Kragmir ırkından ve gerçek 4 sınıftan oluşuyor — Alkar (Savaşçı), Boral (Suikastçı), Erlik (Büyücü), Varg (Şaman).",
+      "Küçük silah notu: Alkar (Kragmir Savaşçı) çift elli balta tutuyor (content.js:49 axe2 Savaşçıya tanımlı olsa da genel Kılıç+Kalkan Savaşçı kimliğine dikkat edilmeli); Varg (Şaman) gürz + Kragmir alevli göz kalkanıyla çok iyi."
+    ],
+    "functional_alignment": "ui-meydan.js:42-43 & shared/content.js:219 ile 2 sapma: (1) Sol 5. sekme 'Sezon' yazıyor, oysa ui-meydan.js & 12 referansında 5. sekme 'Şan Dükkânı'dır (Sezon, Savaş sekmesi içindeki bir butondur). (2) Sağ üstte '5/5 Hak' yazıyor, oysa ARENA.tickets = 10'dur (10/10). (3) Kan Davası alt yazısı '24 dk önce saldırdı' yerine ui-meydan.js:101'deki 'Seni meydanda yendi / Savunmanı düşürdü' formatını kullanmalı.",
+    "mobile_ergonomics": "12 çerçevesindeki 5 sol sekme ve 4 'RÖVANŞ AL' butonu mobil ergonomi için mükemmel boyut ve aralıktadır.",
+    "category_A_G": "C",
+    "severity": "Orta",
+    "responsible": "Gemini (sol sütun sağındaki hayalet metin temizlenmeli, 5. sekme 'Şan Dükkânı' ve hak '10/10' yapılmalı)",
+    "evidence": "Görsel R044_01: x≈%20-%23 arası hayalet metin sızıntısı, 5. sekme 'Sezon', '5/5 Hak'; Okçu sınıfı yok (Savaşçı/Suikastçı/Büyücü/Şaman). Kaynak: js/ui-meydan.js:42-43,101; shared/content.js:219; referans 12_Meydan_PvP_Arena_3828.jpg.",
+    "solution": "Sağ panel ile sol menü arasındaki hayalet metin artıklarını tamamen maskele; 5. sekmeyi 'Şan Dükkânı' olarak düzelt; hakkı '10/10 Hak' ve alt açıklamayı 'Seni meydanda yendi / Savunmanı düşürdü' yap."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R044_02_Meydan_Savunma.webp",
+    "screen_id": "R044_02",
+    "production_quality": "Orta — 12 Meydan çerçevesi düzenli ve Okçu yok; ancak aynı hayalet metin sızıntısı, 3 kahramanlı sahte diziliş ve kalkansız Savaşçı var",
+    "pil_overlay_detected": false,
+    "visual_defects": [
+      "HAYALET METİN SIZINTISI: Sol sekme çubuğu ile sağdaki Savunma paneli arasında (x≈%20..%23) R044_01 ile aynı kesik hayalet yazılar ('...aş/...se', '...D/...yer' vb.) sızıyor.",
+      "Sol üst başlık arması tek başlı kartal görünümlü."
+    ],
+    "faction_lore_class_issues": [
+      "KRİTİK SAVAŞÇI SİLAH KUSURU: 'KAELEN • SV. 54 SAVAŞÇI' kartında yine KALKANSIZ çift elli kılıçlı Savaşçı modeli kullanılmış!",
+      "Jenerik İngilizce adlar ('Kaelen', 'Zephyra', 'Veyra'); ancak uzmanlık yolları ('Sur Bekçisi', 'Alazcı', 'Ağu Ustası') shared/paths.js ile tamamen doğru ve Okçu sınıfı yok!"
+    ],
+    "functional_alignment": "KRİTİK V12 KURAL ÇELİŞKİSİ (shared/hero.js:2 & ui-meydan.js:110-117): Ekranda 'MEYDAN SAVUNMA EKİBİ — Ön Hat / Arka Hat / Yan Hat' adıyla 3 KAHRAMANLI parti dizilişi gösteriliyor! Oysa V51 (Sürüm 12) tek kahramanlıdır ve ui-meydan.js:112 açıkça 'Meydanda sana saldıranlara karşı karakterin dövüşür; onu yapay zekâ oynar' der — 3 kahramanlı hat dizilimi yoktur! Ayrıca sol 5. sekme 'Sezon' yerine 'Şan Dükkânı' olmalı ve 'Savunma kayıtları' butonu eksik.",
+    "mobile_ergonomics": "12 çerçevesi ve düğme hedefleri temiz; hayalet metin şeridi temizlenmeli.",
+    "category_A_G": "E",
+    "severity": "Kritik",
+    "responsible": "Gemini (tek kahramanlı Savunma düzenine çevrilmeli, Savaşçı Kılıç+Kalkan yapılmalı, hayalet metin silinmeli, 5. sekme Şan Dükkânı)",
+    "evidence": "Görsel R044_02: 3 kahramanlı Ön/Arka/Yan Hat dizilimi, kalkansız 2H kılıçlı Kaelen Savaşçı, x≈%20-%23 hayalet yazı, 5. sekme 'Sezon'. Kaynak: shared/hero.js:2, js/ui-meydan.js:43,110-117.",
+    "solution": "3 kartlı ekip yerine tek ana kahramanın (Kılıç+Kalkanlı Savaşçı) savunma gücü özetini, 'Karakteri düzenle' ve 'Savunma kayıtları' butonlarını yerleştir; hayalet yazıyı temizle ve 5. sekmeyi 'Şan Dükkânı' yap."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R045_01_Meydan_Marketi_ve_San_Divani.webp",
+    "screen_id": "R045_01",
+    "production_quality": "Düşük — Eski bir ekranın üstüne yapıştırılan PIL modalının altından kartlar taşıyor ve '(GERÇEK FİYATLAR)' başlığına rağmen hemen bütün fiyat/ürünler yanlış",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "PIL modalı ('MEYDAN MARKETİ VE ŞAN DİVANI (GERÇEK FİYATLAR)') alttaki başka bir 12-tarzı ekranın üstüne basılmış; modal altından 3 kartın alt uçları ve üstünden hayalet sekme yazıları taşıyor.",
+      "Sağ üstte mor kenarlıklı '2.800 Şan' PIL kapsülü yapıştırılmış; yanındaki Akçe ve 'Yakut +' ikonları boş ve karartılmış.",
+      "Üst başlık 'ŞAN DÜKKÂNI' derken modal 'ŞAN DİVANI' diyor."
+    ],
+    "faction_lore_class_issues": [
+      "Yok (ancak 'Yakut +' ikonu alım kısayolu izlenimi veriyor)."
+    ],
+    "functional_alignment": "shared/content.js:210-223 (ARENA_SHOP & HALL) ile toplu çelişki: (1) 'Kaba Bileği Taşı (×3) 120 Şan' — ARENA_SHOP'ta YOK. (2) 'İnce Bileği Taşı (×2) 400 Şan' — YANLIŞ (gerçek: ×1 için 120 Şan, günde 3). (3) 'Usta Bileği Taşı 300 Şan' — YANLIŞ (gerçek: 400 Şan, günde 1). (4) 'Can İksiri Paketi 80 Şan' — YOK (gerçek 80 Şan = Savaşçı Erzağı +30 Enerji). (5) 'Uğur Muskası 350 Şan' — YANLIŞ (gerçek: 300 Şan, günde 1). (6) 'Tav Közü 150 Şan' — YOK (gerçek 150 Şan = Meydan Bileti +2 hak; Mühür Taşı 350 Şan da eksik!). (7) HALL: 3 ayrı nitelik (Can, Saldırı ve büyü, Savunma) her seviyede +%2 (Sv.10 = +%20) kalıcı artış verir; görseldeki gibi tek '+%10 Meydan Saldırı & Savunma' değil! (Yalnız 1.000 Şan Sv.9→10 maliyeti ve 90 Şan Örs Tozu fiyatı doğru). Ayrıca iki sekme 12 Meydan çerçevesinde ayrı olmalı.",
+    "mobile_ergonomics": "'SATIN AL' ve 'YÜKSELT' butonları net ama alttan taşan kartlar düzeni bozuyor; günlük limitler ('Bugün 0/3') eksik.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (12 Meydan çerçevesinde iki ayrı sekme olarak gerçek ARENA_SHOP & HALL verileriyle sıfırdan üretilmeli)",
+    "evidence": "Görsel R045_01: alttan taşan 3 kart, '(GERÇEK FİYATLAR)' altında İnce Taş 400 / Usta Taş 300 / Can İksiri 80 / Tav Közü 150 / Şan Divanı +%10. Kaynak: shared/content.js:210-223, js/ui-meydan.js:120-139.",
+    "solution": "PIL modalını kaldırıp 12 Meydan'ın 4. ('Meydan Marketi') ve 5. ('Şan Dükkânı') sekmeleri olarak gerçek 7 ARENA_SHOP ürününü/fiyatını/günlük sınırını ve 3 ayrı HALL statını (+%2/sv, maks +%20) çiz."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R046_01_Canli_Meydan_ve_Sezon.webp",
+    "screen_id": "R046_01",
+    "production_quality": "Düşük — Alttaki 'SEZON ÖDÜLLERİ' butonu taşan PIL modalı içinde hem tüm lig Yakut ödülleri yanlış hem iki ayrı özellik birbirine karıştırılmış",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "PIL modalı ('MEYDAN SEZONU VE CANLI RAKİP ARAMA') eski bir ekranın üstüne yapıştırılmış; altta dev 'SEZON ÖDÜLLERİ' butonu dışarı taşıyor ve üstte hayalet sekme yazıları görülüyor.",
+      "Sağ üstteki 'Akçe / Yakut / Şan +' ikonlarının sayıları boş."
+    ],
+    "faction_lore_class_issues": [
+      "Yok."
+    ],
+    "functional_alignment": "shared/pvp.js:101-124 & ui-pvp.js:161,174-203 ile kritik çelişki: (1) Tüm lig ödülleri YANLIŞ: görsel 'Bronz 25 / Gümüş 50 / Altın 100 / Şampiyon 200 Yakut' diyor; gerçek LEAGUE_REWARD: Bronz 30 Yakut (+2×3 parça), Gümüş 80 Yakut (+4×3 parça + 1 Usta Taş + Gümüş Yiğit), Altın 150 Yakut (+8×3 parça + 2 Usta Taş + Altın Yiğit), Şampiyon 300 Yakut (+14×3 parça + 4 Usta Taş + Şampiyon Yiğit). (Lig eşikleri 0/1050/1150/1300 doğru). (2) Sekme hatası: Meydan Sezonu (ACT.season) 3 sekmelidir ('Sezon / Ödüller / Geçmiş'); 'Canlı Meydan' sezonun sekmesi değil, Meydan→Savaş'ta 13:00 ve 21:00'de açılan 15 sn hamle süreli ayrı moddur.",
+    "mobile_ergonomics": "Sekme ve CTA butonları dokunulabilir olsa da alttan taşan hayalet buton ve boş başlık çubuğu kötü ergonomi.",
+    "category_A_G": "D",
+    "severity": "Yüksek",
+    "responsible": "Gemini (Canlı Meydan kartı ve Meydan Sezonu ayrı ekranlar olarak gerçek LEAGUE_REWARD tablosuyla üretilmeli)",
+    "evidence": "Görsel R046_01: altta taşan 'SEZON ÖDÜLLERİ', 'Bronz 25 / Gümüş 50 / Altın 100 / Şampiyon 200 Yakut', 'Canlı Meydan' sekmesi. Kaynak: shared/pvp.js:101-114, js/ui-pvp.js:161,174-203, js/ui-meydan.js:77.",
+    "solution": "PIL modalını kaldır; Meydan Sezonu ekranında (Sezon/Ödüller/Geçmiş) lig arması, güncel puan, haftalık/sezonluk sıfırlama tahmini ve gerçek LEAGUE_REWARD ödüllerini göster; Canlı Meydan'ı (13:00/21:00, 15 sn) ayrı kart olarak sun."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R047_01_Siralama.webp",
+    "screen_id": "R047_01",
+    "production_quality": "Çok Düşük — Onaylı K14 ekranının üstüne yarı saydam sahte sıralama basılmış; 4. satırda 'Rahip' üstüne siyah 'Şaman' yaması ve altta ölü ödül bandı var",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "AĞIR HAYALET KATMANI: Arkadaki 14_Zafer_Aniti_Seref_Siralamasi_HD_3728.jpg bütünüyle okunuyor ('ZAFER ANITI — ŞEREF SIRALAMASI', 'BİREYSEL / KLANLAR / SEZON', 'Oyuncu Ara...', 'Alparslan / Savaşçı / Lvl 90', 'Gromgar / Barbar', 'Turgut / Okçu', 'Oğuzhan / Şövalye', 'DemirBilek').",
+      "KABA SİYAH SANSÜR YAMASI: 4. satırda (Morghul) eski 'Rahip' yazısının üstüne düz siyah bir dikdörtgen içine 'Şaman' yamalanmış; 'Rahip' harflerinin altı dışarı taşıyor!",
+      "ALTTA PIL ÖDÜL BANDI: 'Kendi Sıralaman: #142 • Büyücü • Sv. 56 • 38.200 Puan / Günlük 1.: 20 Yakut + 2 İnce Taş... + ÖDÜL TABLOSU' kutusu alt butonları kapatıyor."
+    ],
+    "faction_lore_class_issues": [
+      "KALDIRILAN SINIF SIZINTISI: Arka plan sızıntısı nedeniyle ekranda 'Barbar', 'Okçu', 'Şövalye' ve 'Lvl 90' (tavan 65) açıkça görünüyor!",
+      "Ön planda jenerik İngilizce isimler ('Vaelen', 'Kaelis', 'Zephyra', 'Morghul', 'Dorian') kullanılmış."
+    ],
+    "functional_alignment": "KATEGORİ F BAĞLANTISI: Alttaki PIL bandı ve 'ÖDÜL TABLOSU' butonu (ui-social.js:257-266 rkRewards/rkClaim) oyunda HİÇBİR DÜĞMEYE BAĞLI DEĞİLDİR ve shared/rankper.js:94 'rank.claim' çağrısını 'Sıralama ödülleri kaldırıldı.' diyerek kapatır! Ayrıca ui-social.js:238'deki 'Tümü / Irkım' filtresi eksik ve '84.500 Puan' Meydan puan ölçeğiyle (1000 taban) uyumsuz.",
+    "mobile_ergonomics": "Çift metin bindirmesi ve siyah yama nedeniyle ciddi görsel okunabilirlik felaketi.",
+    "category_A_G": "E",
+    "severity": "Kritik",
+    "responsible": "Gemini (K14 tabanı sıfırdan temiz uyarlanmalı; hayalet Barbar/Okçu/Şövalye ve siyah Şaman yaması temizlenmeli; ölü ÖDÜL TABLOSU/rkRewards bandı tamamen çıkarılmalı)",
+    "evidence": "Görsel R047_01: 14_Zafer_Aniti hayalet yazıları (Barbar/Okçu/Şövalye/Lvl 90), 4. satırda siyah 'Şaman' dikdörtgeni altında taşan 'Rahip', alt PIL 'ÖDÜL TABLOSU'. Kaynak: js/ui-social.js:236-266 (rkRewards/rkClaim bağsız), shared/rankper.js:94 ('Sıralama ödülleri kaldırıldı.'), referans 14_Zafer_Aniti_Seref_Siralamasi_HD_3728.jpg.",
+    "solution": "Onaylı K14 kompozisyonunu temiz fonla uyarlayarak 'Sıralama' (Oyuncular / Klanlar / Irk Üstünlüğü + Genel/Günlük/Haftalık/Aylık + Tümü/Irkım) üret; siyah yamayı ve kaldırılmış olan ÖDÜL TABLOSU / dönem ödülü alt bandını tamamen kaldır."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R047_02_Siralama_Odulleri.webp",
+    "screen_id": "R047_02",
+    "production_quality": "Düşük — Bozuk R047_01 üstüne konan PIL modalı; içerdiği ödül sistemi ise canlı oyunda tamamen kaldırılmış ve bağlantısız",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "R047_01'in arkasındaki hayalet 14_Zafer_Aniti metinlerini ('DemirBilek', 'Lvl 83', çift başlık) ve alttaki 'ÖDÜL TABLOSU' PIL bandını olduğu gibi devralıyor."
+    ],
+    "faction_lore_class_issues": [
+      "Arka planda sızan 14_Zafer_Aniti satırları ve hayalet metinler."
+    ],
+    "functional_alignment": "KATEGORİ F — KALDIRILAN / BAĞLANTISIZ ÖZELLİK: İçerideki tablo (1. Sıra: 20/60/160 Yakut + 2/6/16 İnce Taş, 2.-3.: 10/30/80 Yakut + 1/3/8 İnce Taş, 4.-10.: 3/9/24 Kaba Bileği Taşı) shared/rankper.js:26-31'deki ölü RANK_REWARDS tablosuyla eşleşse de, (1) js/ui-social.js:236-266'da ACT.rkRewards ve ACT.rkClaim HİÇBİR düğmeye bağlı değildir (ulaşılamaz), (2) shared/rankper.js:94 'rank.claim' eylemini açıkça `fail('closed', 'Sıralama ödülleri kaldırıldı.')` (19 Kas kullanıcı kararı) ile kapatmıştır! Oyuncuya ulaşılamayan/kaldırılmış ödül vaadi gösterilemez.",
+    "mobile_ergonomics": "Modal tablosu okunaklı olsa da arka plan gürültüsü var ve özellik oyunda yok.",
+    "category_A_G": "F",
+    "severity": "Yüksek",
+    "responsible": "Kapsam / Fable (R047_02 oyundan kaldırıldığı için üretim/kapsam dışı bırakılmalı; ui-social.js & rankper.js ölü rkRewards/rkClaim kalıntıları temizlenmeli)",
+    "evidence": "Görsel R047_02: 'SIRALAMA DÖNEM ÖDÜLLERİ' modalı. Kaynak: js/ui-social.js:236-266 (rankBar içinde rkRewards/rkClaim butonu yok), shared/rankper.js:94 (`fail('closed', 'Sıralama ödülleri kaldırıldı.')`).",
+    "solution": "19 Kasım kullanıcı kararıyla Sıralama dönem ödülleri kaldırıldığı için R047_02 ekranını kapsam dışı (Kategori F) olarak işaretle ve oyunda/tasarımda R047_01 üzerindeki 'ÖDÜL TABLOSU' bağlantısı ile birlikte kaldır."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R048_01_Sancak_Savasi.webp",
+    "screen_id": "R048_01",
+    "production_quality": "Orta-Düşük — Sancak görselliği atmosferik olsa da alttaki PIL bandı görseldeki 3 eşzamanlı sancak ve 15/15 kuralıyla bizzat çelişiyor",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "Altta sarı kenarlıklı PIL kapsülü ('● Aktif Sancak: Tek Sancak Mücadelesi (Eşzamanlı 3 sancak yok) • Ödül: Şan & Akçe') doğrudan sahnenin kendisiyle çelişecek şekilde yapıştırılmış.",
+      "Sol üstte '< Geri' dönüş düğmesi yok."
+    ],
+    "faction_lore_class_issues": [
+      "Üst puan çubuğundaki Elentha çift başlı kartal ve Kragmir alevli göz sancakları doğru; ancak sahnede 30 kadar minyatür ortaçağ askeri ve 3 ayrı sancak ('Sol/Merkez/Sağ Sancak') çizilmiş."
+    ],
+    "functional_alignment": "shared/modes.js:566-584 & ui-battle.js:267 ile kritik çoklu çelişki: (1) Sancak Savaşı sahnede çizildiği gibi eşzamanlı 3 sancak ele geçirme değil, sırayla oynanan 3 rauntluk (tek kontrol noktası/raunt, her nokta en fazla 80 hamle) sıra tabanlı savaştır (alttaki PIL şeridi bile bunu itiraf ediyor). (2) Sol kutuda 'Oyuncu Sayısı: 15 / 15' ve 'Savaş Süresi: 06:42' yazıyor — YANLIŞ! Takım boyutu 4'e 4'tür (1 oyuncu + 3 YZ müttefik vs 4 rakip) ve gerçek zamanlı saat sayacı yoktur. (3) Sağ kutu '850 Şan • 12.500 Akçe' ödül vaat ediyor — YANLIŞ! shared/modes.js:580 yalnız 10 + 20×puan Şan (en çok 70 Şan!) ve 0 Akçe (+ raunt başı 3 sefer puanı) verir.",
+    "mobile_ergonomics": "'SAVAŞA KATIL' butonu iri, ancak sol alttaki 'Savaş Süresi' metni küçük ve '< Geri' butonu eksik.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (PIL şeridi kaldırılmalı; 4v4 sıralı 3 raunt, 80 hamle, maks 70 Şan gerçekleriyle yeniden çizilmeli)",
+    "evidence": "Görsel R048_01: sahnede 'Sol/Merkez/Sağ Sancak', 'Oyuncu Sayısı: 15 / 15', 'Savaş Süresi: 06:42', '850 Şan / 12.500 Akçe', alt PIL 'Eşzamanlı 3 sancak yok'. Kaynak: shared/modes.js:566-584, ui-battle.js:267.",
+    "solution": "PIL bandını ve 3 eşzamanlı sancak / 15v15 / 06:42 sayaç kurgusunu kaldır; tek aktif kontrol noktası konseptiyle 4v4 3 raunt (80 hamle/raunt, 10+20×puan = en çok 70 Şan) ve '< Geri' düğmeli yeni ekran üret."
+  },
+  {
+    "file": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/46d83b5d-6a1b-4bf5-b099-aab5fdfa08d8/scratch/korant_audit/merged_v2_v3/ekranlar/R049_01_Anit_Savasi.webp",
+    "screen_id": "R049_01",
+    "production_quality": "Düşük — Alttaki PIL bandı ana aksiyon butonunun ('ANIT SAVAŞINA GİR') üstünü tamamen kapatıyor ve metinlerin tamamı shared/anit.js kurallarıyla çelişiyor",
+    "pil_overlay_detected": true,
+    "visual_defects": [
+      "AĞIR PIL ÇAKIŞMASI: Alttaki sarı çerçeveli PIL şeridi ('● Zafer Anıtı: Puan Yarışı (Süreli geri sayım yok) • Giriş / Aktif / Sonuç') doğrudan 'ANIT SAVAŞINA GİR' düğmesinin tam üstüne basılmış, butonun alt yarısını tamamen örtüyor ve sağdaki '1.200 Şan' yazısının başını kesiyor!",
+      "Sol üstte '< Geri' düğmesi yok.",
+      "Onaylı '13_Zafer_Aniti_Sonuc' çerçeve dilinden (R049: 13 korunur) ve aktif 09 savaş görünümünden bağımsız tek giriş afişi olarak bırakılmış."
+    ],
+    "faction_lore_class_issues": [
+      "Olumlu: Soldaki 'ELENTHA ORDUSU' çift başlı kartal sancağı ve sağdaki 'KRAGMİR LEJYONU' alevli göz sancağı doğru.",
+      "'Savaş Bölgesi: Kadim Sütunlar' uydurma bölge adı (gerçek ad: 'Sınır Anıtı'; oyundaki 4 bölge: Vahran Ovası, Kül Geçidi, Kızıl Bahar, Sisli Çukur)."
+    ],
+    "functional_alignment": "shared/anit.js & ui-anit.js ile tamamen çelişiyor: (1) 'Kalan Süre: 18:45' ve 'Anıtı ele geçir ve 10 dakika boyunca savun. En çok puanı toplayan ırk bölge hakimiyetini kazanır.' — TAMAMEN YANLIŞ! Anıt Savaşı 20 rauntluk sıra tabanlı 4v4 + Sınır Anıtı savaşıdır (gerçek zamanlı süre geri sayımı yok; hatta PIL bandı kendi görselini yalanlayıp 'Süreli geri sayım yok' diyor) ve bölge hâkimiyeti vermez. (2) 'Katılım Ödülleri: 1.200 Şan • 35.000 Akçe • 150 Yakut' — TAMAMEN YANLIŞ! shared/anit.js:19 zaferde 60×Sv akçe (Sv.65'te en çok 3.900 akçe) + 40 Şan (+ öldürme başı 2 Şan) verir; 150 Yakut ve 35.000 Akçe YOKTUR! (3) Sv.20+ kilidi, Şaman Yashka bağlantısı ve günlük 5 hak bilgisi eksik.",
+    "mobile_ergonomics": "Ana CTA düğmesi ('ANIT SAVAŞINA GİR') PIL bandı altında kalmış (dokunulamaz/kesik); '< Geri' yok.",
+    "category_A_G": "D",
+    "severity": "Kritik",
+    "responsible": "Gemini (PIL şeridi kaldırılmalı; 20 raunt Sınır Anıtı kuralları, gerçek Akçe/Şan ödülleri ve 13/09 uyumlu ekranlarla yeniden üretilmeli)",
+    "evidence": "Görsel R049_01: 'ANIT SAVAŞINA GİR' butonunu ezen PIL şeridi, 'Kalan Süre: 18:45', '10 dakika boyunca savun', 'Kadim Sütunlar', '1.200 Şan / 35.000 Akçe / 150 Yakut'. Kaynak: shared/anit.js:8-20, ui-anit.js:17-32, referans 13_Zafer_Aniti_Sonuc_3823.jpg.",
+    "solution": "PIL bandını ve sahte 18:45/10 dk/bölge hakimiyeti/150 Yakut metinlerini sil; Şaman Yashka girişindeki 20 raunt, %50,1 Anıt hasarı / puan yarışı, Sv.20+, 5/5 günlük hak ve 60×Sv akçe + 40 Şan ödüllerini temiz düzenle ve 13/09 uyumlu aktif/sonuç ekranları üret."
+  }
+]
