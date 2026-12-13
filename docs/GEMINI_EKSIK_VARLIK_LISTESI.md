@@ -1,5 +1,8 @@
 # Gemini üretim listesi — eksik ve hatalı 2B varlıklar (V51)
 
+> **13.12.2026 — YÜRÜRLÜK / TARİHSEL AYRIM:** [Tek güncel bağlayıcı talimat](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_BAGLAYICI_TALIMAT.md) görev, rol, dil, tasarım/çözünürlük, kabul ve uygulama önceliğinde üstündür. Aşağıdaki eski durumlar ve görev komutları tarihsel kayıttır; yeniden etkinleştirilmez. Geçerli özgün teknik sözleşmeler ve ham kanıtlar korunur. Bu tur yalnız Türkçe, responsive yeni sanat, ekipman yeni üretimi hariç, her ekran ≥90/100, P7/P8 henüz başlamadı.
+
+
 Kaynak: `oyun-son/` (A01 sonrası) gömülü paketlerinin gerçek içeriği; araç `test/envanter/` (gorsel_envanter.mjs → gorsel_alfa.py → gemini_liste.py). Yalnız eksik/hatalı olanlar listelenir. 3B savaş kapsam dışı.
 
 Taranan: 146 yaratık/boss kimliği, 16 kahraman seti × 7 poz, 698 eşya tabanı, 203 yetenek kartı, 1596 gömülü görsel.
