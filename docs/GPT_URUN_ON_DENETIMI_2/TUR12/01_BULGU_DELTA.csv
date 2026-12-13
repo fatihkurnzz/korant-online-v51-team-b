@@ -1,0 +1,4 @@
+id,pass,fail,senaryo,gercek,beklenen,kanit
+P8U-002-DAILY,18,2,10 takvim girisi iki halk,main,daily,VM gercek kaynak; canli acik
+P8U-005,6,4,0/6/7/10/bonus alindi iki halk,7 alindi=3 ve 10 alindi=0,7 alindi=4 ve 10 alindi=1,VM gercek kaynak + dispatch; canli acik
+TAKVIM_SAAT_KONTROL,12,0,6 saat siniri iki halk,uyumlu,UTC+3 saat beklentisi,VM eventList
