@@ -228,8 +228,11 @@ async function main() {
     recordCall('hisar.view', { type: 'hisar.view' }, await postJson(`${BASE_URL}/api/act`, { type: 'hisar.view' }, tok1));
 
     // Seed sancak realm ruler in dd_docs so mail.nation is testable in HTTP+PG!
-    const realmDoc = JSON.stringify({ f: 'sancak', week: 0, gold: 100000, base: 100000, given: 0, grants: {}, ruler: { id: String(pid1), name: 'Act213San' } }).replace(/'/g, "''");
-    psql(`INSERT INTO dd_docs (coll, id, doc, ver, k1, n1) VALUES ('realm','sancak','${realmDoc}',1,'sancak',0) ON CONFLICT (coll, id) DO UPDATE SET doc=EXCLUDED.doc, ver=dd_docs.ver+1;`);
+    // devir duzeltmesi (13.12): realmops.js newRealm semasi + guncel weekKey; week uyusmazsa roll() hukumdari yeniden secer (FIKSTUR)
+    const { weekKey } = await import(path.join(RUNTIME, 'oyun-son/shared/content.js'));
+    const W = weekKey(baseNow);
+    const realmDoc = JSON.stringify({ gold: 100000, tin: 100000, out: 0, week: W, base: 100000, given: 0, rec: {}, ruler: { id: String(pid1), name: 'Act213San', av: 'h:warrior', votes: 1, total: 1, week: W, at: baseNow }, lastGrant: 0, ann: null, annAt: 0, annDay: 0, annN: 0 }).replace(/'/g, "''");
+    psql(`INSERT INTO dd_docs (coll, id, doc, ver, k1, n1) VALUES ('realm','sancak','${realmDoc}',1,'sancak',100000) ON CONFLICT (coll, id) DO UPDATE SET doc=EXCLUDED.doc, ver=dd_docs.ver+1;`);
     recordCall('mail.nation', { type: 'mail.nation' }, await postJson(`${BASE_URL}/api/act`, { type: 'mail.nation', text: 'OPUS14 bagimsiz canli ferman dogrulamasi' }, tok1));
 
     // Live stage battle: battle.start -> battle.act -> battle.abandon
@@ -315,7 +318,7 @@ async function main() {
       status = liveRec ? `KALDIRILMIS_RET_DOGRULANDI(${liveRec.status}:${liveRec.code})` : 'F01_KALDIRILMIS';
       stats.f01_removed_verified++;
     } else if (isOpus14) {
-      status = liveRec ? 'OPUS4_COZULDU_VE_NEON_HTTP_PG_TEYITLI' : 'OPUS4_COZULDU';
+      status = liveRec ? (liveRec.ok ? 'OPUS4_COZULDU_VE_NEON_HTTP_PG_OK' : `OPUS4_COZULDU_NEON_HTTP(${liveRec.status}:${liveRec.code})`) : 'OPUS4_COZULDU'; // devir duzeltmesi: basarisiz cagri TEYITLI sayilmaz
     } else if (liveRec) {
       status = `NEON_CANLI_HTTP_PG(${liveRec.status}:${liveRec.ok ? 'OK' : liveRec.code})`;
     } else if (gptHits.length || row.onceki_kosucu_ve_gunluk || row.ham_islem_adi_kaynagi) {

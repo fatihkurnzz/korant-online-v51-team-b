@@ -1,0 +1,1494 @@
+{
+  "meta": {
+    "viewport": "880x406",
+    "db": "korant_neon_audit"
+  },
+  "findings": {
+    "P8U-001": {
+      "kind": "DOGAL_CANLI",
+      "status": "TEKNIK_GATE1_KANITLI_PARITE_ACIK",
+      "note": "Gate1 769 dosya tum agac envanteri resmi 511 yayin filtresiyle ayni degil; yayin agaci paritesi ve yonetisim sarti ayri ve acik, PASS verilmez",
+      "build_id": "fa3dc75b6573",
+      "negative_tests": {
+        "mutated_js_bundle": {
+          "target": "pk-oyun-ee4cfa9676.js",
+          "paket_taze_rc": 1,
+          "paket_taze_out": {
+            "gecti": false,
+            "girdi": 308,
+            "kaynak_karmasi": "fe72507f1c7fb8e8",
+            "ikili_dosya": 131,
+            "surumlu_basvuru": 376,
+            "paketler": {
+              "giris": "js/pk-giris-9bd8eaa140.js",
+              "oyun": "js/pk-oyun-ee4cfa9676.js",
+              "stil": "css/pk-stil-cebaf30fbd.css",
+              "gorsel": "css/pk-gorsel-a775a31da8.css",
+              "karakter": "css/pk-karakter-87dfed2f6d.css"
+            },
+            "hata": [
+              "çıktı derlemeden sonra değişmiş (elle düzenleme?): js/pk-oyun-ee4cfa9676.js",
+              "ad karması içerikle uyuşmuyor: js/pk-oyun-ee4cfa9676.js"
+            ]
+          },
+          "build_id_changed": true,
+          "new_build_id": "2105b753461a"
+        },
+        "mutated_css_bundle": {
+          "target": "pk-stil-cebaf30fbd.css",
+          "paket_taze_rc": 1,
+          "build_id_changed": true,
+          "new_build_id": "e01212891d2c"
+        },
+        "mutated_versioned_asset": {
+          "target": "js/svg-veri.js",
+          "paket_taze_rc": 1,
+          "hata_count": 7
+        },
+        "unused_port": {
+          "failed_as_expected": true,
+          "error": "<urlopen error [Errno 111] Connection refused>"
+        },
+        "stale_build_409_and_gvlock": {
+          "http_direct": {
+            "status": 409,
+            "body": {
+              "ok": false,
+              "code": "stale-client",
+              "message": "Oyun güncellendi. Devam etmek için sayfayı yenile.",
+              "block": {
+                "kind": "stale"
+              },
+              "time": 1797183561283
+            }
+          },
+          "browser_gvlock_rendered": true,
+          "gvlock_title": "Oyun güncellendi"
+        }
+      },
+      "stale_409_gvlock": {
+        "http_direct": {
+          "status": 409,
+          "body": {
+            "ok": false,
+            "code": "stale-client",
+            "message": "Oyun güncellendi. Devam etmek için sayfayı yenile.",
+            "block": {
+              "kind": "stale"
+            },
+            "time": 1797183561283
+          }
+        },
+        "browser_gvlock_rendered": true,
+        "gvlock_title": "Oyun güncellendi"
+      },
+      "ref": "kanit/01_ilk_kontrol/gate1_rapor.json"
+    },
+    "P8U-004": {
+      "kind": "YONETISIM",
+      "status": "GOVERNANCE_PRESERVED",
+      "note": "Opus4 KATKI_MATRISI.csv caveats preserved; NEON-CANLI has 0 lines in oyun-son/sunucu/test/tools"
+    },
+    "P8U-002": {
+      "kind": "FIKSTUR_CANLI",
+      "cases": [
+        {
+          "case": "sancak_lv45_tr",
+          "lrail_cal_vis": false,
+          "title": "Takvim",
+          "tabs": [
+            {
+              "id": "ev",
+              "on": false,
+              "txt": "Etkinlikler\n5 etkinlik açık"
+            },
+            {
+              "id": "n7",
+              "on": true,
+              "txt": "Yedi Gün\nHoş geldin"
+            },
+            {
+              "id": "m28",
+              "on": false,
+              "txt": "Aylık\n28 günlük döngü"
+            }
+          ],
+          "claimBtns": [
+            {
+              "k": "n7",
+              "disabled": false,
+              "txt": "ÖDÜLÜ AL"
+            }
+          ],
+          "ev_git_hedefi": {
+            "daily": {
+              "title": "Görevler",
+              "tab": "main"
+            },
+            "weekly": {
+              "title": "Görevler",
+              "tab": "weekly"
+            },
+            "monthly": {
+              "title": "Görevler",
+              "tab": "monthly"
+            }
+          }
+        },
+        {
+          "case": "sancak_lv45_en",
+          "lrail_cal_vis": false,
+          "title": "Calendar",
+          "tabs": [
+            {
+              "id": "ev",
+              "on": false,
+              "txt": "Events\n5 events open"
+            },
+            {
+              "id": "n7",
+              "on": true,
+              "txt": "Seven Days\nWelcome"
+            },
+            {
+              "id": "m28",
+              "on": false,
+              "txt": "Monthly\n28-day cycle"
+            }
+          ],
+          "claimBtns": [
+            {
+              "k": "n7",
+              "disabled": false,
+              "txt": "CLAIM REWARD"
+            }
+          ],
+          "ev_git_hedefi": {
+            "daily": {
+              "title": "Quests",
+              "tab": "main"
+            },
+            "weekly": {
+              "title": "Quests",
+              "tab": "weekly"
+            },
+            "monthly": {
+              "title": "Quests",
+              "tab": "monthly"
+            }
+          }
+        },
+        {
+          "case": "ocak_lv45_tr",
+          "lrail_cal_vis": false,
+          "title": "Takvim",
+          "tabs": [
+            {
+              "id": "ev",
+              "on": false,
+              "txt": "Etkinlikler\n5 etkinlik açık"
+            },
+            {
+              "id": "n7",
+              "on": true,
+              "txt": "Yedi Gün\nHoş geldin"
+            },
+            {
+              "id": "m28",
+              "on": false,
+              "txt": "Aylık\n28 günlük döngü"
+            }
+          ],
+          "claimBtns": [
+            {
+              "k": "n7",
+              "disabled": false,
+              "txt": "ÖDÜLÜ AL"
+            }
+          ],
+          "ev_git_hedefi": {
+            "daily": {
+              "title": "Görevler",
+              "tab": "main"
+            },
+            "weekly": {
+              "title": "Görevler",
+              "tab": "weekly"
+            },
+            "monthly": {
+              "title": "Görevler",
+              "tab": "monthly"
+            }
+          }
+        },
+        {
+          "case": "sancak_lv1_tr",
+          "lrail_cal_vis": false,
+          "title": "Takvim",
+          "tabs": [
+            {
+              "id": "ev",
+              "on": false,
+              "txt": "Etkinlikler\n3 etkinlik açık"
+            },
+            {
+              "id": "n7",
+              "on": true,
+              "txt": "Yedi Gün\nHoş geldin"
+            },
+            {
+              "id": "m28",
+              "on": false,
+              "txt": "Aylık\n28 günlük döngü"
+            }
+          ],
+          "claimBtns": [
+            {
+              "k": "n7",
+              "disabled": false,
+              "txt": "ÖDÜLÜ AL"
+            }
+          ],
+          "ev_git_hedefi": {
+            "daily": {
+              "title": "Görevler",
+              "tab": "main"
+            },
+            "weekly": {
+              "title": "Görevler",
+              "tab": "weekly"
+            },
+            "monthly": {
+              "title": "Görevler",
+              "tab": "monthly"
+            }
+          }
+        }
+      ],
+      "status": "OBSERVED_LIVE"
+    },
+    "P8U-005": {
+      "kind": "FIKSTUR_CANLI",
+      "cases": [
+        {
+          "case": "sancak_lv45_tr",
+          "claimed": 0,
+          "k11_badge": "9+",
+          "dock_badge": "9+",
+          "daily_tab": "10\nGünlük\n10 ödül hazır",
+          "bonus_disabled": true,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv45_tr",
+          "claimed": 6,
+          "k11_badge": "4",
+          "dock_badge": "4",
+          "daily_tab": "4\nGünlük\n4 ödül hazır",
+          "bonus_disabled": true,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv45_tr",
+          "claimed": 7,
+          "k11_badge": "4",
+          "dock_badge": "4",
+          "daily_tab": "3\nGünlük\n3 ödül hazır",
+          "bonus_disabled": false,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv45_tr",
+          "claimed": 10,
+          "k11_badge": "1",
+          "dock_badge": "1",
+          "daily_tab": "Günlük\n00:00’da yenilenir",
+          "bonus_disabled": false,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv45_tr",
+          "claimed": "all",
+          "k11_badge": null,
+          "dock_badge": null,
+          "daily_tab": "Günlük\n00:00’da yenilenir",
+          "bonus_disabled": true,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv45_en",
+          "claimed": 7,
+          "k11_badge": "4",
+          "dock_badge": "4",
+          "daily_tab": "3\nDaily\n3 rewards ready",
+          "bonus_disabled": false,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv45_en",
+          "claimed": "all",
+          "k11_badge": null,
+          "dock_badge": null,
+          "daily_tab": "Daily\nResets at 00:00",
+          "bonus_disabled": true,
+          "bonus_text": null
+        },
+        {
+          "case": "ocak_lv45_tr",
+          "claimed": 7,
+          "k11_badge": "4",
+          "dock_badge": "4",
+          "daily_tab": "3\nGünlük\n3 ödül hazır",
+          "bonus_disabled": false,
+          "bonus_text": null
+        },
+        {
+          "case": "ocak_lv45_tr",
+          "claimed": "all",
+          "k11_badge": null,
+          "dock_badge": null,
+          "daily_tab": "Günlük\n00:00’da yenilenir",
+          "bonus_disabled": true,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv1_tr",
+          "claimed": 7,
+          "k11_badge": "4",
+          "dock_badge": "4",
+          "daily_tab": "3\nGünlük\n3 ödül hazır",
+          "bonus_disabled": false,
+          "bonus_text": null
+        },
+        {
+          "case": "sancak_lv1_tr",
+          "claimed": "all",
+          "k11_badge": null,
+          "dock_badge": null,
+          "daily_tab": "Günlük\n00:00’da yenilenir",
+          "bonus_disabled": true,
+          "bonus_text": null
+        }
+      ],
+      "status": "OBSERVED_LIVE"
+    },
+    "P8U-006": {
+      "kind": "FIKSTUR_CANLI",
+      "quests": [
+        {
+          "qid": "m02",
+          "clicked": true,
+          "winOpen": true,
+          "winTitle": "Karakter",
+          "activeTab": "eq",
+          "subOn": null,
+          "pageHead": "Sv.25 G16MqHero\nElentha · Savaşçı\nEşya Sv. 0\nSavaş Gücü\n612\nTemel Özellikler\nCan\n1.552\nMana\n104\nSaldırı\n107\nSavunma\n98\nKritik Oran\n%8\nKritik Hasar\n%150\nNitelikler\nDağıtılabilir Pua",
+          "modalTitle": null
+        },
+        {
+          "qid": "m03",
+          "clicked": true,
+          "winOpen": true,
+          "winTitle": "Yetenek",
+          "activeTab": "skill",
+          "subOn": null,
+          "pageHead": "SAVAŞÇI\nG16MqHero\nSEVİYE\n25\nGÜÇ\n612\nEŞYA SV.\n0\n\nSavaş düzeni 1 temel + 5 aktif. Açık bir yeteneğe dokunarak ekle ya da çıkar. Açık pasiflerin hepsi her zaman etkindir.\n\nKılıç Darbe",
+          "modalTitle": null
+        },
+        {
+          "qid": "m14",
+          "clicked": true,
+          "winOpen": true,
+          "winTitle": "Pazar",
+          "activeTab": null,
+          "subOn": "buy",
+          "pageHead": "Satın al\nSat · İlan aç\nİlanlarım 0/8\n\nYükleniyor…",
+          "modalTitle": null
+        },
+        {
+          "qid": "m38",
+          "clicked": true,
+          "winOpen": true,
+          "winTitle": "Pazar",
+          "activeTab": null,
+          "subOn": "buy",
+          "pageHead": "Satın al\nSat · İlan aç\nİlanlarım 0/8\n\nYükleniyor…",
+          "modalTitle": null
+        },
+        {
+          "qid": "m60",
+          "clicked": true,
+          "winOpen": true,
+          "winTitle": "Kapı",
+          "activeTab": "zones",
+          "subOn": null,
+          "pageHead": "Vahran Ovası\n3/75 ★\nKül Geçidi\nKızıl Bahar Meydanı\nSisli Çukur\n1\n2\nKapı\nKapı\nKapı\nKapı\nBoss\nDiyar Haritası",
+          "modalTitle": null
+        }
+      ]
+    },
+    "P8U-007": {
+      "stale_claim_when_new_done": {
+        "b_http_claim10_ok": true,
+        "b_http_start11_id": 11,
+        "ui_istemci_gonderdigi_eski_id": 10,
+        "ui_claim_resp": {
+          "status": 200,
+          "ok": true,
+          "code": null,
+          "result": {
+            "id": 11,
+            "dur": "k15",
+            "mult": 1,
+            "stage": "2-1",
+            "xp": 32,
+            "akce": 141,
+            "levels": 0
+          }
+        },
+        "pg_kesifGot_sonra": {
+          "id": 11,
+          "at": 1796814905000,
+          "dur": "k15",
+          "mult": 1,
+          "xp": 32,
+          "akce": 141,
+          "levels": 0
+        },
+        "pg_kesif_sonra": null,
+        "eski_id_ile_yeni_odul_alindi": true
+      },
+      "kind": "FIKSTUR_CANLI",
+      "stale_claim_ui_resp": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "code": "kesif-active",
+          "message": "Keşif henüz bitmedi."
+        }
+      },
+      "stale_claim_toast": "Keşif henüz bitmedi.",
+      "b_http_claim1": {
+        "status": 200,
+        "ok": true,
+        "code": null,
+        "result": {
+          "id": 1,
+          "dur": "k15",
+          "mult": 1,
+          "stage": "1-1",
+          "xp": 120,
+          "akce": 500,
+          "levels": 0
+        }
+      },
+      "b_http_start2": {
+        "status": 200,
+        "ok": true,
+        "code": null,
+        "result": {
+          "kesif": {
+            "id": 2,
+            "dur": "k4",
+            "start": 1796814905000,
+            "end": 1796829305000,
+            "prem": 0,
+            "mult": 1,
+            "stage": "2-1",
+            "xp": 319,
+            "akce": 1409
+          }
+        }
+      },
+      "ui_after_stale_claim": {
+        "page": "KEŞİF TAMAMLANDI\n15 Dakika\n\nKazanılan ödüller\n\n+500\nAkçe\n+%0,08 XP\n\nÖdülü almadan yeni keşfe çıkılmaz.\n\nÖdülü Al",
+        "modal": null
+      },
+      "b_http_cancel2": {
+        "status": 200,
+        "ok": true,
+        "code": null,
+        "result": {
+          "early": true,
+          "id": 2
+        }
+      },
+      "b_http_start3": {
+        "status": 200,
+        "ok": true,
+        "code": null,
+        "result": {
+          "kesif": {
+            "id": 3,
+            "dur": "k8",
+            "start": 1796814905000,
+            "end": 1796843705000,
+            "prem": 0,
+            "mult": 1,
+            "stage": "2-1",
+            "xp": 510,
+            "akce": 2255
+          }
+        }
+      },
+      "new_kesif_id_preserved_after_stale_claim": 2,
+      "stale_cancel_before_id": 3,
+      "stale_cancel_ui_resp": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "result": {
+            "ms": 90000,
+            "got": []
+          },
+          "state": {
+            "v": 6,
+            "xpCurve": "p35-r23",
+            "p35TierPolicy": 1,
+            "p35TierLegacy": [
+              false,
+              false
+            ],
+            "p35MonthClock": 1,
+            "name": "G16SanHero",
+            "faction": "sancak",
+            "createdAt": 1795950000000,
+            "lvl": 45,
+            "xp": 120,
+            "akce": 495500,
+            "toz": 0,
+            "yakut": 5000,
+            "stones": [
+              3,
+              0,
+              0
+            ],
+            "charms": 0,
+            "energy": 145,
+            "energyAt": 1796814905000,
+            "heroes": {
+              "h0": {
+                "cls": "warrior",
+                "name": "G16SanHero",
+                "pts": {
+                  "str": 0,
+                  "vit": 0,
+                  "dex": 0,
+                  "int": 0,
+                  "mp": 0
+                },
+                "tree": {},
+                "act": [],
+                "pas": null,
+                "eq": {},
+                "path": null,
+                "pn": 0,
+                "ppas": null
+              }
+            },
+            "items": [
+              {
+                "id": 301,
+                "b": "w:sword:2",
+                "g": 1,
+                "p": 2,
+                "nt": 0
+              },
+              {
+                "id": 302,
+                "b": "w:sword:3",
+                "g": 1,
+                "p": 3,
+                "nt": 0
+              }
+            ],
+            "nextItem": 310,
+            "nextBattle": 1,
+            "stages": {
+              "1-1": 3,
+              "1-2": 3,
+              "1-3": 3,
+              "1-4": 3,
+              "1-5": 3,
+              "2-1": 3
+            },
+            "marks": {},
+            "codex": {},
+            "battle": null,
+            "stats": {
+              "battles": 0,
+              "wins": 0,
+              "upOk": 0,
+              "upFail": 0,
+              "rejected": 0
+            },
+            "freeReset": {
+              "stat": 3,
+              "skill": 3
+            },
+            "ore": 0,
+            "san": 0,
+            "seals": 0,
+            "embers": 0,
+            "kozp": 0,
+            "kozr": 0,
+            "shards": {},
+            "depth": 0,
+            "kule": 0,
+            "wellBest": 0,
+            "trials": {},
+            "premium": {
+              "tier": 0,
+              "until": 0
+            },
+            "avatar": "h:warrior",
+            "lastStage": "1-1",
+            "mine": {
+              "lvl": 1,
+              "at": 1796814000000
+            },
+            "idle": {
+              "at": 1796814000000
+            },
+            "daily": {
+              "day": 20796,
+              "q": {
+                "win": 99,
+                "up": 9,
+                "break": 9,
+                "boss": 9,
+                "arena": 9,
+                "collect": 9,
+                "spin": 9,
+                "chest": 9,
+                "fish": 9,
+                "kesif": 10
+              },
+              "qdone": {
+                "win": true,
+                "up": true,
+                "break": true,
+                "boss": true,
+                "arena": true,
+                "collect": true,
+                "spin": true,
+                "chest": true,
+                "fish": true,
+                "kesif": true,
+                "all": true
+              },
+              "gift": true
+            },
+            "weekly": {
+              "week": 2971,
+              "bonusRequired": [
+                "win",
+                "up",
+                "break",
+                "collect",
+                "daily"
+              ],
+              "q": {
+                "kesif": 1
+              },
+              "done": {}
+            },
+            "monthly": {
+              "month": 24323,
+              "q": {
+                "kesif": 1
+              },
+              "done": {},
+              "bonusRequired": [
+                "win",
+                "up",
+                "break",
+                "collect",
+                "daily"
+              ]
+            },
+            "welcome": 0,
+            "rseen": 1796814000000,
+            "arena": {
+              "rating": 1000,
+              "wins": 0,
+              "losses": 0,
+              "opp": [],
+              "oppAt": 0,
+              "wk": 2971,
+              "sn": 742,
+              "sw": 0,
+              "sl": 0,
+              "vs": {},
+              "peak": 1000
+            },
+            "hall": {
+              "hp": 0,
+              "atk": 0,
+              "def": 0
+            },
+            "market": {
+              "ids": []
+            },
+            "clan": "f64fd4bef4b4fb55",
+            "pend": {
+              "clan": 0,
+              "war": 0,
+              "siege": 0
+            },
+            "war": {
+              "week": 0,
+              "pts": 0,
+              "buffUntil": 0
+            },
+            "nisan": 0,
+            "clanTag": {
+              "lvl": 1,
+              "b": {
+                "a": 6,
+                "s": "basak",
+                "c": 6
+              },
+              "r": "reis",
+              "f": {}
+            },
+            "clanApps": [],
+            "hunt": {
+              "day": 20796,
+              "clan": "f64fd4bef4b4fb55",
+              "diff": 0
+            },
+            "csync": {
+              "day": 20796,
+              "win": 99
+            },
+            "upkeep": null,
+            "social": {
+              "block": [],
+              "spam": null
+            },
+            "pay": {
+              "first": {},
+              "card": {
+                "end": 0,
+                "day": 0,
+                "n": 0
+              },
+              "n": 0,
+              "refunds": 0
+            },
+            "ach": {
+              "c": {
+                "clan": 1,
+                "qclaim": 1,
+                "kesif": 1
+              },
+              "t": {
+                "level": 2,
+                "clan": 1
+              },
+              "title": null,
+              "init": 1
+            },
+            "cal": {
+              "n7": {
+                "n": 1,
+                "day": 0
+              },
+              "m28": {
+                "c": 0,
+                "got": [],
+                "day": 0
+              },
+              "m": {
+                "c": 0,
+                "got": []
+              }
+            },
+            "tut": {
+              "s": 12,
+              "f": {
+                "pot": 1,
+                "bar": 1,
+                "buy": 1,
+                "worm": 1,
+                "q": 1
+              },
+              "end": true,
+              "sv": 2
+            },
+            "notif": {
+              "readAt": 1796814000000,
+              "off": {},
+              "list": [
+                {
+                  "k": "ach",
+                  "a": "level",
+                  "n": 2,
+                  "at": 1796814000000
+                },
+                {
+                  "k": "ach",
+                  "a": "clan",
+                  "n": 1,
+                  "at": 1796814000000
+                }
+              ],
+              "dev": null,
+              "eta": 0,
+              "ps": {
+                "open": true,
+                "at": 1796814000000
+              },
+              "clan": "f64fd4bef4b4fb55",
+              "clanAt": 1796814000000
+            },
+            "berat": 0,
+            "realm": {
+              "week": 2971,
+              "vote": null,
+              "ruled": 0
+            },
+            "terr": {
+              "week": 2971,
+              "wins": 0,
+              "counted": false,
+              "pend": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "flushAt": 0,
+              "own": {
+                "week": 2971,
+                "z": [
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            },
+            "tstages": {
+              "1": {},
+              "2": {}
+            },
+            "depthC": 742,
+            "depthBest": 0,
+            "depthPrev": 0,
+            "farm": null,
+            "settings": {
+              "lang": "tr"
+            },
+            "pots": {
+              "hp": 5,
+              "mp": 5
+            },
+            "kesif": {
+              "id": 10,
+              "dur": "k15",
+              "start": 1796813705000,
+              "end": 1796814605000,
+              "prem": 0,
+              "mult": 1,
+              "stage": "1-1",
+              "xp": 100,
+              "akce": 400
+            },
+            "hav": {
+              "until": 0
+            },
+            "avTok": 0,
+            "ahir": {
+              "own": {},
+              "active": null,
+              "feedDay": 0,
+              "feeds": 0
+            },
+            "han": {
+              "buff": null,
+              "soupDay": 0,
+              "soups": 0
+            },
+            "zafer": {
+              "claimDay": 0,
+              "buffUntil": 0
+            },
+            "p35PeriodPolicy": 1,
+            "char": {
+              "race": "sancak",
+              "cls": "warrior",
+              "gender": "f",
+              "face": 0,
+              "hair": 3,
+              "hairColor": "#3a2a1c",
+              "eyeColor": "#4a6a8a",
+              "skin": "#e2b48c",
+              "beard": 0,
+              "body": 1,
+              "height": 1,
+              "name": "G16SanHero",
+              "createdAt": 1796814000000,
+              "id": "1"
+            },
+            "collection": {
+              "v": 2,
+              "items": []
+            },
+            "p35CollectionPolicy": 1,
+            "nufus": {
+              "reg": 1,
+              "w": 2971,
+              "at": 1796814905000,
+              "minor": "ocak",
+              "closed": null
+            },
+            "rk": {
+              "per": {
+                "d": {
+                  "k": 20796,
+                  "b": 1000,
+                  "s": 0
+                },
+                "w": {
+                  "k": 2971,
+                  "b": 1000,
+                  "s": 0
+                },
+                "m": {
+                  "k": 24323,
+                  "b": 1000,
+                  "s": 0
+                }
+              },
+              "pc": {},
+              "cc": {},
+              "fr": [],
+              "sel": null
+            },
+            "seenPub": 1796814905000,
+            "mq": {
+              "done": {
+                "m01": true,
+                "m02": true,
+                "m03": true,
+                "m04": true,
+                "m05": true,
+                "m06": true,
+                "m07": true,
+                "m08": true,
+                "m09": true,
+                "m10": true,
+                "m11": true,
+                "m12": true,
+                "m13": true,
+                "m14": true,
+                "m15": true,
+                "m16": true,
+                "m17": true,
+                "m18": true,
+                "m19": true,
+                "m20": true,
+                "m21": true,
+                "m22": true,
+                "m23": true,
+                "m24": true,
+                "m25": true,
+                "m26": true,
+                "m27": true,
+                "m28": true,
+                "m29": true,
+                "m30": true,
+                "m31": true,
+                "m32": true,
+                "m33": true,
+                "m34": true,
+                "m35": true,
+                "m36": true,
+                "m37": true,
+                "m38": true,
+                "m39": true,
+                "m40": true,
+                "m41": true,
+                "m42": true,
+                "m43": true,
+                "m44": true,
+                "m45": true,
+                "m46": true,
+                "m47": true,
+                "m48": true,
+                "m49": true,
+                "m50": true,
+                "m51": true,
+                "m52": true,
+                "m53": true,
+                "m54": true,
+                "m55": true,
+                "m56": true
+              }
+            },
+            "clanName": "G16SancakKlan",
+            "online": {
+              "day": 20796,
+              "ms": 90000,
+              "at": 1796814905000,
+              "got": [],
+              "v": 2
+            },
+            "kesifN": 10,
+            "kesifGot": null
+          },
+          "time": 1796814905000,
+          "dev": false,
+          "build": "fa3dc75b6573"
+        }
+      },
+      "stale_cancel_after_kesif": null,
+      "stale_cancel_wiped_new_record": true,
+      "valid_early_cancel": {
+        "status": 200,
+        "ok": true,
+        "code": null,
+        "result": {
+          "early": true,
+          "id": 4
+        }
+      }
+    },
+    "P8U-003": {
+      "kind": "FIKSTUR_CANLI",
+      "cases": [
+        {
+          "case": "srv_open_cli_minus30m",
+          "whenTxt": "Kuşatma sürüyor\nBitişe\n19:59",
+          "siegeBtnVisible": true,
+          "cal_hisar_row": "Hisar Kuşatması Haftalık · klan\nKlanınla muhafızlara saldır; haftalık klan sıralaması.\nAçık\n27sa 49dk kaldı\nGit"
+        },
+        {
+          "case": "srv_closed_cli_plus30m",
+          "whenTxt": "Sonraki kuşatma:\nCumartesi 20:00–20:30\n·\n19:59",
+          "siegeBtnVisible": false,
+          "cal_hisar_row": "Hisar Kuşatması Haftalık · klan\nKlanınla muhafızlara saldır; haftalık klan sıralaması.\nAçık\n28sa 19dk kaldı\nGit"
+        }
+      ]
+    },
+    "GPT2-008": {
+      "kind": "FIKSTUR_CANLI",
+      "cases": [
+        {
+          "case": "sat_2035_settling",
+          "whenTxt": "Sonraki kuşatma:\nCumartesi 20:00–20:30\n·\n167sa 24dk",
+          "siegeBtnVisible": false,
+          "hasSettlingChip": false
+        },
+        {
+          "case": "sat_2046_resolved",
+          "whenTxt": "Sonraki kuşatma:\nCumartesi 20:00–20:30\n·\n167sa 13dk",
+          "siegeBtnVisible": false,
+          "hasSettlingChip": false
+        }
+      ]
+    },
+    "GPT2-001": {
+      "kind": "FIKSTUR_CANLI",
+      "page_errors": [],
+      "after_delayed_a_vs_b_dom": "‹ Geri\nTicket B Test\n\nDiğer · Açık\n\nG16SanHero 09.12.2026 14:00\n\nBody B\n\nGönder\nTalebi kapat",
+      "stale_a_overwrote_b": false,
+      "a_bekliyorken_geri_dugmesi_vardi": false,
+      "b_tiklandi": true,
+      "gecikme_log": [
+        {
+          "type": "ticket.get",
+          "id": "0mxg0nvk0289m6e",
+          "ms": 3000,
+          "at": 1797201717841
+        }
+      ],
+      "a_bekleme_gorunum": "Yükleniyor…",
+      "yol": "kapat_yeniden_ac",
+      "b_acikken_dom": "‹ Geri\nTicket B Test\n\nDiğer · Açık\n\nG16SanHero 09.12.2026 14:00\n\nBody B\n\nGönder\nTalebi kapat"
+    },
+    "GPT2-002": {
+      "kind": "FIKSTUR_CANLI",
+      "hud_input_k11_gorunur": false,
+      "hud_draft_after_delayed_success": null,
+      "full_draft_after_delayed_success": "",
+      "full_draft_wiped_after_success": true,
+      "full_draft_wiped_after_err": false,
+      "full_draft_after_delayed_err": "FullDraftKeepOnErr",
+      "gecikme_log": [
+        {
+          "type": "chat.send",
+          "id": null,
+          "ms": 1200,
+          "at": 1797201736376
+        },
+        {
+          "type": "chat.send",
+          "id": null,
+          "ms": 1200,
+          "at": 1797201738095
+        }
+      ]
+    },
+    "GPT2-003": {
+      "kind": "FIKSTUR_CANLI",
+      "pre_midnight_odul": "Zafer Lütufu\n+1.200 Akçe · +25 Enerji · 24 saat +%5 XP / +%5 Akçe\nBugünkü Ödül Alındı\n00:00",
+      "open_modal_after_midnight_server": "Zafer Lütufu\n+1.200 Akçe · +25 Enerji · 24 saat +%5 XP / +%5 Akçe\nBugünkü Ödül Alındı\n23:59",
+      "open_modal_auto_unlocked_at_midnight": false,
+      "reopened_after_midnight_btn_enabled": true,
+      "reopened_odul": "Zafer Lütufu\n+1.200 Akçe · +25 Enerji · 24 saat +%5 XP / +%5 Akçe\nÖdülü Al",
+      "single_reward_repeat_code": "daily-limit"
+    },
+    "GPT2-004": {
+      "gecikme_log": [
+        {
+          "type": "destan.solve",
+          "id": 7,
+          "ms": 2500,
+          "at": 1797201775425
+        }
+      ],
+      "kind": "FIKSTUR_CANLI",
+      "senaryo": "VII runes son secim destan.solve 2,5 sn gecikmeli -> Vazgec",
+      "vazgec_dugmesi_vardi": true,
+      "vazgec_sonrasi": {
+        "win": true,
+        "winTitle": "Destan"
+      },
+      "pg_destan_pz7": 1,
+      "late_battle_opened_after_user_backed_out": true,
+      "server_battle_created_while_backed_out": true
+    },
+    "GPT2-005": {
+      "kind": "FIKSTUR_CANLI",
+      "cases": [
+        {
+          "seeded_active": 61,
+          "api_returned": 60,
+          "truncated_at_60": true,
+          "initial_pager": "‹\n1 / 12\n60 ilan\n›",
+          "armor_pager": "‹\n1 / 6\n30 ilan\n›",
+          "search_pager": "‹\n1 / 1\n0 ilan\n›"
+        },
+        {
+          "seeded_active": 201,
+          "api_returned": 60,
+          "truncated_at_60": true,
+          "initial_pager": "‹\n1 / 12\n60 ilan\n›",
+          "armor_pager": "‹\n1 / 6\n30 ilan\n›",
+          "search_pager": "‹\n1 / 1\n0 ilan\n›"
+        }
+      ]
+    },
+    "GPT2-006": {
+      "kind": "FIKSTUR_CANLI",
+      "pre_period": 62389,
+      "pre_offer0": {
+        "give": {
+          "t": "item",
+          "b": "w:lance:4",
+          "g": 1
+        },
+        "price": 77
+      },
+      "post_period_offer0": {
+        "give": {
+          "t": "item",
+          "b": "j:ring:4",
+          "g": 1
+        },
+        "price": 85
+      },
+      "modal_pre_txt": "✕\nKaraborsa\n\nÇengelli Kargı · 77 yakut (%17 indirim). Alınsın mı?\n\nEvet\nVazgeç",
+      "yakut_before": 5000,
+      "yakut_after": 4915,
+      "yakut_spent": 85,
+      "stale_confirm_charged_without_period_check": true
+    },
+    "GPT2-007": {
+      "kind": "FIKSTUR_CANLI",
+      "thresholds": [
+        {
+          "karsi_halk_onde": 29,
+          "genel_tum_satir": 30,
+          "genel_benim_satirim_var_mi_tum": true,
+          "irkim_genel": 1,
+          "irkim_gunluk": 1,
+          "irkim_haftalik": 1,
+          "irkim_aylik": 1,
+          "gunluk_tum_satir": 30
+        },
+        {
+          "karsi_halk_onde": 30,
+          "genel_tum_satir": 30,
+          "genel_benim_satirim_var_mi_tum": false,
+          "irkim_genel": 0,
+          "irkim_gunluk": 1,
+          "irkim_haftalik": 1,
+          "irkim_aylik": 1,
+          "gunluk_tum_satir": 30,
+          "dom_irkim": "Genel\nGünlük\nHaftalık\nAylık\nTümü\nIrkım\n\nBir oyuncuya dokun: kartı açılır. Birinci, Şampiyon unvanını taşır.\n\nHenüz kimse yok.",
+          "dom_dugmeler": [
+            "closeWin::",
+            "closeWin::✕",
+            "tab:players:Oyuncular\nMeydan pua",
+            "tab:clans:Klanlar\nKlan gücü",
+            "tab:race:Irk Üstünlüğü\nHaftal",
+            "rkPer:now:Genel",
+            "rkPer:d:Günlük",
+            "rkPer:w:Haftalık",
+            "rkPer:m:Aylık",
+            "rkFac:0:Tümü",
+            "rkFac:1:Irkım",
+            "pcard:34:1.\nRseedbd\nSv. 30 · ",
+            "pcard:33:2.\nRseedbc\nSv. 30 · ",
+            "pcard:32:3.\nRseedbb\nSv. 30 · ",
+            "pcard:31:4.\nRseedba\nSv. 30 · ",
+            "pcard:30:5.\nRseedaz\nSv. 30 · ",
+            "pcard:29:6.\nRseeday\nSv. 30 · ",
+            "pcard:28:7.\nRseedax\nSv. 30 · ",
+            "pcard:27:8.\nRseedaw\nSv. 30 · ",
+            "pcard:26:9.\nRseedav\nSv. 30 · ",
+            "pcard:25:10.\nRseedau\nSv. 30 ·",
+            "pcard:24:11.\nRseedat\nSv. 30 ·",
+            "pcard:23:12.\nRseedas\nSv. 30 ·",
+            "pcard:22:13.\nRseedar\nSv. 30 ·",
+            "pcard:21:14.\nRseedaq\nSv. 30 ·",
+            "pcard:20:15.\nRseedap\nSv. 30 ·",
+            "pcard:19:16.\nRseedao\nSv. 30 ·",
+            "pcard:18:17.\nRseedan\nSv. 30 ·",
+            "pcard:17:18.\nRseedam\nSv. 30 ·",
+            "pcard:16:19.\nRseedal\nSv. 30 ·",
+            "pcard:15:20.\nRseedak\nSv. 30 ·",
+            "pcard:14:21.\nRseedaj\nSv. 30 ·",
+            "pcard:13:22.\nRseedai\nSv. 30 ·",
+            "pcard:12:23.\nRseedah\nSv. 30 ·",
+            "pcard:11:24.\nRseedag\nSv. 30 ·",
+            "pcard:10:25.\nRseedaf\nSv. 30 ·",
+            "pcard:9:26.\nRseedae\nSv. 30 ·",
+            "pcard:8:27.\nRseedad\nSv. 30 ·",
+            "pcard:7:28.\nRseedac\nSv. 30 ·",
+            "pcard:6:29.\nRseedab\nSv. 30 ·"
+          ]
+        },
+        {
+          "karsi_halk_onde": 59,
+          "genel_tum_satir": 30,
+          "genel_benim_satirim_var_mi_tum": false,
+          "irkim_genel": 0,
+          "irkim_gunluk": 1,
+          "irkim_haftalik": 1,
+          "irkim_aylik": 1,
+          "gunluk_tum_satir": 30
+        },
+        {
+          "karsi_halk_onde": 60,
+          "genel_tum_satir": 30,
+          "genel_benim_satirim_var_mi_tum": false,
+          "irkim_genel": 0,
+          "irkim_gunluk": 0,
+          "irkim_haftalik": 0,
+          "irkim_aylik": 0,
+          "gunluk_tum_satir": 30,
+          "dom_irkim": "Genel\nGünlük\nHaftalık\nAylık\nTümü\nIrkım\n\nBir oyuncuya dokun: kartı açılır. Birinci, Şampiyon unvanını taşır.\n\nHenüz kimse yok.",
+          "dom_dugmeler": [
+            "closeWin::",
+            "closeWin::✕",
+            "tab:players:Oyuncular\nMeydan pua",
+            "tab:clans:Klanlar\nKlan gücü",
+            "tab:race:Irk Üstünlüğü\nHaftal",
+            "rkPer:now:Genel",
+            "rkPer:d:Günlük",
+            "rkPer:w:Haftalık",
+            "rkPer:m:Aylık",
+            "rkFac:0:Tümü",
+            "rkFac:1:Irkım",
+            "pcard:64:1.\nRseedch\nSv. 30 · ",
+            "pcard:63:2.\nRseedcg\nSv. 30 · ",
+            "pcard:62:3.\nRseedcf\nSv. 30 · ",
+            "pcard:61:4.\nRseedce\nSv. 30 · ",
+            "pcard:60:5.\nRseedcd\nSv. 30 · ",
+            "pcard:59:6.\nRseedcc\nSv. 30 · ",
+            "pcard:58:7.\nRseedcb\nSv. 30 · ",
+            "pcard:57:8.\nRseedca\nSv. 30 · ",
+            "pcard:56:9.\nRseedbz\nSv. 30 · ",
+            "pcard:55:10.\nRseedby\nSv. 30 ·",
+            "pcard:54:11.\nRseedbx\nSv. 30 ·",
+            "pcard:53:12.\nRseedbw\nSv. 30 ·",
+            "pcard:52:13.\nRseedbv\nSv. 30 ·",
+            "pcard:51:14.\nRseedbu\nSv. 30 ·",
+            "pcard:50:15.\nRseedbt\nSv. 30 ·",
+            "pcard:49:16.\nRseedbs\nSv. 30 ·",
+            "pcard:48:17.\nRseedbr\nSv. 30 ·",
+            "pcard:47:18.\nRseedbq\nSv. 30 ·",
+            "pcard:46:19.\nRseedbp\nSv. 30 ·",
+            "pcard:45:20.\nRseedbo\nSv. 30 ·",
+            "pcard:44:21.\nRseedbn\nSv. 30 ·",
+            "pcard:43:22.\nRseedbm\nSv. 30 ·",
+            "pcard:42:23.\nRseedbl\nSv. 30 ·",
+            "pcard:41:24.\nRseedbk\nSv. 30 ·",
+            "pcard:40:25.\nRseedbj\nSv. 30 ·",
+            "pcard:39:26.\nRseedbi\nSv. 30 ·",
+            "pcard:38:27.\nRseedbh\nSv. 30 ·",
+            "pcard:37:28.\nRseedbg\nSv. 30 ·",
+            "pcard:36:29.\nRseedbf\nSv. 30 ·"
+          ]
+        }
+      ],
+      "faction_full_nedeniyle_pg_irk_cevrilen": [
+        "Rseedbu",
+        "Rseedbv",
+        "Rseedbw",
+        "Rseedbx",
+        "Rseedby",
+        "Rseedbz",
+        "Rseedca",
+        "Rseedcb",
+        "Rseedcc",
+        "Rseedcd",
+        "Rseedce",
+        "Rseedcf",
+        "Rseedcg",
+        "Rseedch"
+      ],
+      "klan_kapsamlari": "canli olculmedi; ayni filtre deseni kaynakta (rankper.js:80-81, world.js clan.top)"
+    },
+    "GPT2-009": {
+      "gecikme_log": [
+        {
+          "type": "clan.view",
+          "id": null,
+          "ms": 1500,
+          "at": 1797201870255
+        },
+        {
+          "type": "clan.view",
+          "id": null,
+          "ms": 1500,
+          "at": 1797201873000
+        }
+      ],
+      "kind": "FIKSTUR_CANLI",
+      "active_tab_after_race": "hisar",
+      "page_sample": "YELKAYA HİSARI\nHisar sahipsiz: vergi Irk Hazinesi’ne gider.\nSonraki kuşatma:\nCumartesi 20:00–20:30\n·\n78sa 0dk\nVERGİ DAĞILIMI · BU HAFTA\n1/3 · Hisar sahibi\nsahipsiz\n0\n1/3 · İttifak ortakları\n—\n0\n1/3 · ",
+      "hisar_content_present_tr_metin": true,
+      "stale_genel_overwrote_hisar": false,
+      "active_tab_after_err_race": "hisar",
+      "err_sample": "YELKAYA HİSARI\nHisar sahipsiz: vergi Irk Hazinesi’ne gider.\nSonraki kuşatma:\nCumartesi 20:00–20:30\n·\n77sa 59dk\nVERGİ DAĞILIMI · BU HAFTA\n1/3 · Hisar sahibi\nsahipsiz\n0\n1/3 · İttifak ortakları\n—\n0\n1/3 ·"
+    }
+  },
+  "menu_modali_gozlem_NEON_CANLI_F04": [
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"settings\"]",
+      "menu_modali_ustte_kaldi": false,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"settings\"]",
+      "menu_modali_ustte_kaldi": false,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"calendar\"]",
+      "menu_modali_ustte_kaldi": true,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"supportMenu\"]",
+      "menu_modali_ustte_kaldi": false,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"supportMenu\"]",
+      "menu_modali_ustte_kaldi": false,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"rankMenu\"]",
+      "menu_modali_ustte_kaldi": false,
+      "pencere_acik": true
+    },
+    {
+      "oge": "#modal [data-a=\"rankMenu\"]",
+      "menu_modali_ustte_kaldi": false,
+      "pencere_acik": true
+    }
+  ]
+}

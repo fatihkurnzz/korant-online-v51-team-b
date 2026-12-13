@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "viewport": "880x406",
+    "db": "korant_neon_audit"
+  },
+  "findings": {
+    "P8U-001": {
+      "kind": "DOGAL_CANLI",
+      "status": "TEKNIK_GATE1_KANITLI_PARITE_ACIK",
+      "note": "Gate1 769 dosya tum agac envanteri resmi 511 yayin filtresiyle ayni degil; yayin agaci paritesi ve yonetisim sarti ayri ve acik, PASS verilmez",
+      "build_id": "fa3dc75b6573",
+      "negative_tests": {
+        "mutated_js_bundle": {
+          "target": "pk-oyun-ee4cfa9676.js",
+          "paket_taze_rc": 1,
+          "paket_taze_out": {
+            "gecti": false,
+            "girdi": 308,
+            "kaynak_karmasi": "fe72507f1c7fb8e8",
+            "ikili_dosya": 131,
+            "surumlu_basvuru": 376,
+            "paketler": {
+              "giris": "js/pk-giris-9bd8eaa140.js",
+              "oyun": "js/pk-oyun-ee4cfa9676.js",
+              "stil": "css/pk-stil-cebaf30fbd.css",
+              "gorsel": "css/pk-gorsel-a775a31da8.css",
+              "karakter": "css/pk-karakter-87dfed2f6d.css"
+            },
+            "hata": [
+              "çıktı derlemeden sonra değişmiş (elle düzenleme?): js/pk-oyun-ee4cfa9676.js",
+              "ad karması içerikle uyuşmuyor: js/pk-oyun-ee4cfa9676.js"
+            ]
+          },
+          "build_id_changed": true,
+          "new_build_id": "2105b753461a"
+        },
+        "mutated_css_bundle": {
+          "target": "pk-stil-cebaf30fbd.css",
+          "paket_taze_rc": 1,
+          "build_id_changed": true,
+          "new_build_id": "e01212891d2c"
+        },
+        "mutated_versioned_asset": {
+          "target": "js/svg-veri.js",
+          "paket_taze_rc": 1,
+          "hata_count": 7
+        },
+        "unused_port": {
+          "failed_as_expected": true,
+          "error": "<urlopen error [Errno 111] Connection refused>"
+        },
+        "stale_build_409_and_gvlock": {
+          "http_direct": {
+            "status": 409,
+            "body": {
+              "ok": false,
+              "code": "stale-client",
+              "message": "Oyun güncellendi. Devam etmek için sayfayı yenile.",
+              "block": {
+                "kind": "stale"
+              },
+              "time": 1797183561283
+            }
+          },
+          "browser_gvlock_rendered": true,
+          "gvlock_title": "Oyun güncellendi"
+        }
+      },
+      "stale_409_gvlock": {
+        "http_direct": {
+          "status": 409,
+          "body": {
+            "ok": false,
+            "code": "stale-client",
+            "message": "Oyun güncellendi. Devam etmek için sayfayı yenile.",
+            "block": {
+              "kind": "stale"
+            },
+            "time": 1797183561283
+          }
+        },
+        "browser_gvlock_rendered": true,
+        "gvlock_title": "Oyun güncellendi"
+      },
+      "ref": "kanit/01_ilk_kontrol/gate1_rapor.json"
+    },
+    "P8U-004": {
+      "kind": "YONETISIM",
+      "status": "GOVERNANCE_PRESERVED",
+      "note": "Opus4 KATKI_MATRISI.csv caveats preserved; NEON-CANLI has 0 lines in oyun-son/sunucu/test/tools"
+    },
+    "P8U-003": {
+      "kind": "FIKSTUR_CANLI",
+      "cases": [
+        {
+          "case": "srv_open_cli_minus30m",
+          "whenTxt": "Kuşatma sürüyor\nBitişe\n19:59",
+          "siegeBtnVisible": true,
+          "cal_hisar_row": "Hisar Kuşatması Haftalık · klan\nKlanınla muhafızlara saldır; haftalık klan sıralaması.\nAçık\n27sa 49dk kaldı\nGit"
+        },
+        {
+          "case": "srv_closed_cli_plus30m",
+          "whenTxt": "Sonraki kuşatma:\nCumartesi 20:00–20:30\n·\n19:59",
+          "siegeBtnVisible": false,
+          "cal_hisar_row": "Hisar Kuşatması Haftalık · klan\nKlanınla muhafızlara saldır; haftalık klan sıralaması.\nAçık\n28sa 19dk kaldı\nGit"
+        }
+      ]
+    },
+    "GPT2-008": {
+      "kind": "FIKSTUR_CANLI",
+      "cases": [
+        {
+          "case": "sat_2035_settling",
+          "whenTxt": "Sonraki kuşatma:\nCumartesi 20:00–20:30\n·\n167sa 24dk",
+          "siegeBtnVisible": false,
+          "hasSettlingChip": false
+        },
+        {
+          "case": "sat_2046_resolved",
+          "whenTxt": "Sonraki kuşatma:\nCumartesi 20:00–20:30\n·\n167sa 13dk",
+          "siegeBtnVisible": false,
+          "hasSettlingChip": false
+        }
+      ]
+    },
+    "GPT2-003": {
+      "kind": "FIKSTUR_CANLI",
+      "pre_midnight_odul": "Zafer Lütufu\n+1.200 Akçe · +25 Enerji · 24 saat +%5 XP / +%5 Akçe\nBugünkü Ödül Alındı\n00:00",
+      "open_modal_after_midnight_server": "Zafer Lütufu\n+1.200 Akçe · +25 Enerji · 24 saat +%5 XP / +%5 Akçe\nBugünkü Ödül Alındı\n23:59",
+      "open_modal_auto_unlocked_at_midnight": false,
+      "reopened_after_midnight_btn_enabled": true,
+      "reopened_odul": "Zafer Lütufu\n+1.200 Akçe · +25 Enerji · 24 saat +%5 XP / +%5 Akçe\nÖdülü Al",
+      "single_reward_repeat_code": "daily-limit"
+    },
+    "GPT2-009": {
+      "kind": "FIKSTUR_CANLI",
+      "active_tab_after_race": "hisar",
+      "page_sample": "YELKAYA HİSARI\nHisar sahipsiz: vergi Irk Hazinesi’ne gider.\nSonraki kuşatma:\nCumartesi 20:00–20:30\n·\n77sa 59dk\nVERGİ DAĞILIMI · BU HAFTA\n1/3 · Hisar sahibi\nsahipsiz\n0\n1/3 · İttifak ortakları\n—\n0\n1/3 ·",
+      "hisar_content_present": true,
+      "stale_genel_overwrote_hisar": false,
+      "active_tab_after_err_race": "hisar",
+      "err_sample": "YELKAYA HİSARI\nHisar sahipsiz: vergi Irk Hazinesi’ne gider.\nSonraki kuşatma:\nCumartesi 20:00–20:30\n·\n77sa 59dk\nVERGİ DAĞILIMI · BU HAFTA\n1/3 · Hisar sahibi\nsahipsiz\n0\n1/3 · İttifak ortakları\n—\n0\n1/3 ·"
+    }
+  },
+  "kosucu_hatalari": {
+    "bolum_1": "Locator.click: Timeout 30000ms exceeded.",
+    "bolum_2": "Locator.click: Timeout 30000ms exceeded.",
+    "bolum_3": "Locator.wait_for: Timeout 6000ms exceeded.",
+    "bolum_5": "list index out of range",
+    "bolum_6": "Locator.fill: Timeout 30000ms exceeded.",
+    "bolum_8": "Page.evaluate: ReferenceError: ACT is not defined",
+    "bolum_9": "'result'",
+    "bolum_10": "'result'",
+    "bolum_11": "Command '['env', 'PGPASSWORD=korant_audit', 'psql', '-h', '127.0.0.1', '-U', 'korant_audit', '-d', 'korant_neon_audit', '-t', '-A', '-c', 'INSERT INTO dd_players (acct, name, name_key, ver, state) VALUES (\\'rseed_acct_0\\',\\'RSeed0\\',\\'rseed_0\\',1,\\'{\"id\": 9000, \"name\": \"RSeed0\", \"name_key\": \"rseed_0"
+  }
+}

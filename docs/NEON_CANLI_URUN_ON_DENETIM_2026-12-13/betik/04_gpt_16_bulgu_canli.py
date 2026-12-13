@@ -145,6 +145,12 @@ def open_drawer_item(page, item_sel):
     page.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
     page.locator(item_sel).first.wait_for(state='visible', timeout=6000)
     click_vis(page, item_sel)
+    # devir eki (NEON-CANLI-F04): bazi Menu ogeleri pencereyi acip Menu modalini acik birakiyor; gozlem kaydedilir, modal kapatilir
+    page.wait_for_timeout(700)
+    kaldi = page.evaluate("() => !document.getElementById('modal').hidden && !!document.querySelector('#modal .p23m-grid, #modal [data-a=\"mail\"]')")
+    MENU_GOZLEM.append({'oge': item_sel, 'menu_modali_ustte_kaldi': kaldi, 'pencere_acik': page.evaluate("() => !document.getElementById('win').hidden")})
+    if kaldi:
+        modal_kapat(page, 1200)
 
 
 def switch_lang(page, lang):
@@ -172,7 +178,59 @@ def mk_acc(u, cname, race, cls):
     r = post_json(f'http://127.0.0.1:{PORT}/api/auth/register', {'user': u, 'pass': 'AuditPass1'})['body']
     tok = r['token']
     c = post_json(f'http://127.0.0.1:{PORT}/api/char', {'type': 'char.create', 'name': cname, 'race': race, 'cls': cls, 'gender': 'f'}, token=tok)['body']
+    if 'result' not in c:
+        raise RuntimeError(f'mk_acc {u}/{cname}: ' + json.dumps({k: v for k, v in c.items() if k != 'state'}, ensure_ascii=False)[:200])
     return tok, int(c['result']['id'])
+
+
+GEC_JS = """() => { if (window.__gecKur) return; window.__gecKur = 1; window.__GEC = {rules: [], log: []}; const of = window.fetch.bind(window);
+window.fetch = async (u, o) => { try { if (String(u).includes('/api/act') && o && o.body) { const b = JSON.parse(o.body);
+  for (const r of window.__GEC.rules) { if (r.type === b.type && (r.id === undefined || r.id === b.id) && (r.mode === undefined || r.mode === b.mode) && (r.n === undefined || r.n > 0)) {
+    if (r.n !== undefined) r.n--; window.__GEC.log.push({type: b.type, id: b.id, ms: r.ms, at: Date.now()}); await new Promise(z => setTimeout(z, r.ms));
+    if (r.fail) return new Response(JSON.stringify({ok: false, code: 'err', message: 'sim err'}), {status: 500, headers: {'Content-Type': 'application/json'}}); break; } } } } catch (e) {} return of(u, o); }; }"""
+
+
+def gecikme(page, rules):
+    # devir eki: Neon'un route+time.sleep gecikmesi senkron Playwright'ta Python is parcacigini kilitledigi icin yaris olusmuyordu;
+    # gecikme tarayici icinde fetch sarmalayicisiyla (bloklamadan) verilir. Bu bir test enjeksiyonudur (FIKSTUR), dogal ag gecikmesi degildir.
+    page.evaluate(GEC_JS)
+    page.evaluate("r => { window.__GEC.rules = r; }", rules)
+
+
+def gecikme_log(page):
+    return page.evaluate("() => (window.__GEC && window.__GEC.log) || []")
+
+
+def taze_tok(user, passwd='AuditPass1'):
+    # devir eki: onceki bolumlerdeki saat oynatmalari HTTP oturumunu dusurebiliyor ('auth'); bolum basinda taze giris
+    post_json(f'http://127.0.0.1:{CTRL_PORT}/__auth/reset_throttle')
+    r = post_json(f'http://127.0.0.1:{PORT}/api/auth/login', {'user': user, 'pass': passwd})
+    return r['body']['token']
+
+
+class _Atla(Exception):
+    pass
+
+
+MENU_GOZLEM = []
+BOLUMLER = os.environ.get('BOLUMLER', '1,2,3,4,5,6,7,8,9,10,11,12').split(',')
+
+
+def hata_ekran(browser, ad):
+    import traceback
+    _tb = [l for l in traceback.format_exc().splitlines() if '04_gpt_16' in l]
+    print('HATA_SATIRI', ad, _tb[-1:] , flush=True)
+    try:
+        for _ci, _c in enumerate(browser.contexts):
+            for _pi, _pp in enumerate(_c.pages):
+                _pp.screenshot(path=str(OUT_DIR / f'HATA_{ad}_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+    except Exception:
+        pass
+    for _c in list(browser.contexts):
+        try:
+            _c.close()
+        except Exception:
+            pass
 
 
 def main():
@@ -250,6 +308,7 @@ def main():
 
             try:
                 # =========================================================
+                if '1' not in BOLUMLER: raise _Atla()
                 # 1. P8U-002 & P8U-005: Takvim + Daily Quest Badges (TR/EN, Sancak/Ocak, Lv1/Lv45)
                 # =========================================================
                 p2_obs = []
@@ -281,8 +340,18 @@ def main():
                         const claimBtns = [...document.querySelectorAll('#page [data-a="calClaim"]')].map(b => ({k: b.dataset.k, disabled: b.disabled, txt: b.innerText}));
                         return { title: document.querySelector('#win h2')?.innerText, tabs, claimBtns };
                     }''')
+                    # devir eki (GPT P8U-002): Takvim > Etkinlikler > 'Gunluk gorevler' Git -> hangi pencere/sekme aciliyor
+                    pg.locator('#win .tabs [data-id="ev"]').click(); pg.wait_for_timeout(600)
+                    git_hedef = {}
+                    for ev_id in ('daily', 'weekly', 'monthly'):
+                        _b = pg.locator(f'#page [data-a="evGo"][data-id="{ev_id}"]')
+                        if _b.count() and _b.first.is_visible():
+                            _b.first.click(); pg.wait_for_timeout(700)
+                            git_hedef[ev_id] = pg.evaluate("() => ({title: document.querySelector('#win h2')?.innerText || null, tab: document.querySelector('#win .tabs button.on')?.dataset?.id || null})")
+                            pg.locator('#win header button[data-a="closeWin"]').click(); pg.wait_for_timeout(300)
+                            open_drawer_item(pg, '#modal [data-a="calendar"]'); pg.locator('#win .tabs [data-id="ev"]').click(); pg.wait_for_timeout(500)
                     pg.locator('#win header button[data-a="closeWin"]').click()
-                    p2_obs.append({'case': label, 'lrail_cal_vis': has_lrail_cal, **cal_info})
+                    p2_obs.append({'case': label, 'lrail_cal_vis': has_lrail_cal, **cal_info, 'ev_git_hedefi': git_hedef})
 
                     # P8U-005: Check badges across 0, 6, 7, 10 claimed quests and after bonus (only full sweep on first case)
                     stages = [0, 6, 7, 10, 'all'] if label == 'sancak_lv45_tr' else [7, 'all']
@@ -332,16 +401,24 @@ def main():
                             return { daily_tab: tab, bonus_disabled: bbtn ? bbtn.disabled : null, bonus_text: bbtn?.innerText?.trim() || null };
                         }''')
                         p5_obs.append({'case': label, 'claimed': sc, **hud_badge, **win_info})
+                    if lang == 'en':
+                        # devir eki: dil secimi hesapta kalici; sonraki bolumler TR olculsun diye geri alinir
+                        pg.locator('#win header button[data-a="closeWin"]').click(); pg.wait_for_timeout(300)
+                        switch_lang(pg, 'tr')
                     ctx.close()
 
                 F['P8U-002'] = {'kind': 'FIKSTUR_CANLI', 'cases': p2_obs, 'status': 'OBSERVED_LIVE'}
                 F['P8U-005'] = {'kind': 'FIKSTUR_CANLI', 'cases': p5_obs, 'status': 'OBSERVED_LIVE'}
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_1'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 1:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_1'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_1')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 1:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '2' not in BOLUMLER: raise _Atla()
                 # 2. P8U-006: Main Quest "Git" (m02, m03 eq/stat, m14 buy, m38 sell, m60 Olağan)
                 # =========================================================
                 p6_obs = []
@@ -363,7 +440,7 @@ def main():
                     # Pre-set Karakter/Kapı state to detect tab/tier bleed on m03 & m60!
                     if qid == 'm03':
                         click_vis(pg, '[data-a="party"]')
-                        pg.locator('#win .tabs [data-id="bag"]').click()
+                        pg.locator('#win .tabs button').nth(1).click()  # devir eki: urunde 'bag' sekmesi yok; ikinci sekme (Yetenek) on-ayar olarak secilir
                         pg.wait_for_timeout(200)
                         pg.locator('#win header button[data-a="closeWin"]').click()
                     elif qid == 'm60':
@@ -398,10 +475,14 @@ def main():
                 F['P8U-006'] = {'kind': 'FIKSTUR_CANLI', 'quests': p6_obs}
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_2'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 2:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_2'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_2')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 2:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '3' not in BOLUMLER: raise _Atla()
                 # 3. P8U-007 (+ P8U-007-CANCEL): Two-client Keşif stale claim & stale early cancel
                 # =========================================================
                 # Setup ended kesif #1
@@ -417,7 +498,7 @@ def main():
                 pa = c_a.new_page()
                 browser_login_enter(pa, 'g16_san_u')
                 pa.evaluate('ACT.kesif()')
-                pa.locator('#win [data-a="kesifAl"]').wait_for(state='visible', timeout=6000)
+                pa.locator('[data-a="kesifAl"]:visible').wait_for(state='visible', timeout=6000)
 
                 # Client B logs in (or HTTP + Client B) claims #1 and starts NEW #2 (`id: 2`)
                 b_claim = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'kesif.claim', 'id': 1}, token=tok_san)
@@ -433,14 +514,20 @@ def main():
                         except Exception:
                             pass
                 pa.on('response', cap_claim)
-                pa.locator('#win [data-a="kesifAl"]').click()
+                pa.locator('[data-a="kesifAl"]:visible').click()
                 pa.wait_for_timeout(600)
                 toast_after_stale_claim = pa.locator('#toastAlt').inner_text() if pa.locator('#toastAlt').count() > 0 else ''
                 _, st_after_claim = get_player_state('g16sanhero')
 
                 # Now test stale CANCEL (`P8U-007-CANCEL`): Advance past #2? No, #2 is running (`id: 2`), Client A is on active #2 cancel button, Client B cancels #2 and starts #3 (`id: 3`)!
+                # devir eki: eski claim sonrasi istemci A'nin gorunumu kaydedilir; iptal testi icin A yeni oturumla (#2 aktif) acilir
+                ui_after_stale_claim = pa.evaluate("() => ({page: document.getElementById('page')?.innerText?.slice(0,200), modal: !document.getElementById('modal').hidden ? document.getElementById('modal').innerText.slice(0,200) : null})")
+                pa.screenshot(path=str(OUT_DIR / 'p8u007_eski_claim_sonrasi.jpg'), type='jpeg', quality=75)
+                pa.remove_listener('response', cap_claim)
+                browser_login_enter(pa, 'g16_san_u')
+                pa.on('response', cap_claim)
                 pa.evaluate('ACT.kesif()')
-                pa.locator('#win [data-a="kesifDon"]').wait_for(state='visible', timeout=6000)
+                pa.locator('[data-a="kesifDon"]:visible').wait_for(state='visible', timeout=6000)
                 b_cancel2 = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'kesif.cancel'}, token=tok_san)
                 b_start3 = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'kesif.start', 'dur': 'k8'}, token=tok_san)
                 _, st_before_stale_cancel = get_player_state('g16sanhero')
@@ -455,11 +542,10 @@ def main():
                         except Exception:
                             pass
                 pa.on('response', cap_cancel)
-                pa.locator('#win [data-a="kesifDon"]').click()
-                pa.wait_for_timeout(300)
-                if pa.locator('#modal .btn.red, #modal [data-a="ok"], #modal button.green').count() > 0:
-                    pa.locator('#modal .btn.red, #modal [data-a="ok"], #modal button.green').first.click()
-                pa.wait_for_timeout(600)
+                pa.locator('[data-a="kesifDon"]:visible').click()
+                pa.wait_for_timeout(900)  # devir eki: modal hayalet-tiklama korumasi; onay dugmesi data-a=yes
+                pa.locator('#modal [data-a="yes"]').click()
+                pa.wait_for_timeout(900)
                 _, st_after_stale_cancel = get_player_state('g16sanhero')
 
                 # Also test valid early cancel on active #3 (if still active)
@@ -471,26 +557,63 @@ def main():
                     post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'kesif.start', 'dur': 'k15'}, token=tok_san)
                     valid_cancel = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'kesif.cancel'}, token=tok_san)
 
+                # devir eki: GPT senaryosu - yeni kesif de BITMIS iken eski claim (id N) gonderilir
+                set_now = k_end + 5000
+                update_player_state('g16sanhero', lambda st: st.update({'kesifN': 10, 'kesif': {'id': 10, 'dur': 'k15', 'start': set_now - 20 * 60000, 'end': set_now - 5 * 60000, 'prem': 0, 'mult': 1, 'stage': '1-1', 'xp': 100, 'akce': 400}, 'kesifGot': None}))
+                browser_login_enter(pa, 'g16_san_u')
+                pa.evaluate('ACT.kesif()')
+                pa.locator('[data-a="kesifAl"]:visible').wait_for(state='visible', timeout=6000)
+                b_claim10 = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'kesif.claim', 'id': 10}, token=tok_san)
+                b_start11 = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'kesif.start', 'dur': 'k15'}, token=tok_san)
+                update_player_state('g16sanhero', lambda st: st['kesif'].update({'end': set_now - 1000}))  # FIKSTUR: #11 bitmis yapilir
+                done_resp = {}
+                def cap_done(r):
+                    if '/api/act' in r.url:
+                        try:
+                            done_resp['status'] = r.status; b = r.json(); done_resp['ok'] = b.get('ok'); done_resp['code'] = b.get('code'); done_resp['result'] = b.get('result')
+                        except Exception:
+                            pass
+                pa.remove_listener('response', cap_cancel)
+                pa.on('response', cap_done)
+                pa.locator('[data-a="kesifAl"]:visible').click()
+                pa.wait_for_timeout(900)
+                _, st_after_done_claim = get_player_state('g16sanhero')
+                stale_done = {
+                    'b_http_claim10_ok': b_claim10['body'].get('ok'), 'b_http_start11_id': ((b_start11['body'].get('result') or {}).get('kesif') or {}).get('id'),
+                    'ui_istemci_gonderdigi_eski_id': 10, 'ui_claim_resp': done_resp,
+                    'pg_kesifGot_sonra': st_after_done_claim.get('kesifGot'), 'pg_kesif_sonra': st_after_done_claim.get('kesif'),
+                    'eski_id_ile_yeni_odul_alindi': (st_after_done_claim.get('kesifGot') or {}).get('id') == 11,
+                }
+                pa.screenshot(path=str(OUT_DIR / 'p8u007_eski_id_yeni_odul.jpg'), type='jpeg', quality=75)
+                kisa = lambda v: {'status': v.get('status'), 'ok': (v.get('body') or {}).get('ok'), 'code': (v.get('body') or {}).get('code'), 'result': (v.get('body') or {}).get('result')}
                 F['P8U-007'] = {
+                    'stale_claim_when_new_done': stale_done,
                     'kind': 'FIKSTUR_CANLI',
                     'stale_claim_ui_resp': claim_resp,
                     'stale_claim_toast': toast_after_stale_claim,
+                    'b_http_claim1': kisa(b_claim), 'b_http_start2': kisa(b_start),
+                    'ui_after_stale_claim': ui_after_stale_claim,
+                    'b_http_cancel2': kisa(b_cancel2), 'b_http_start3': kisa(b_start3),
                     'new_kesif_id_preserved_after_stale_claim': (st_after_claim.get('kesif') or {}).get('id'),
                     'stale_cancel_before_id': (st_before_stale_cancel.get('kesif') or {}).get('id'),
                     'stale_cancel_ui_resp': cancel_resp,
                     'stale_cancel_after_kesif': st_after_stale_cancel.get('kesif'),
                     'stale_cancel_wiped_new_record': st_after_stale_cancel.get('kesif') is None,
-                    'valid_early_cancel': valid_cancel,
+                    'valid_early_cancel': kisa(valid_cancel),
                 }
                 c_a.close()
                 # Ensure clean no-kesif state before later tests
                 update_player_state('g16sanhero', lambda st: st.update({'kesif': None}))
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_3'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 3:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_3'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_3')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 3:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '4' not in BOLUMLER: raise _Atla()
                 # 4. P8U-003 & GPT2-008: Hisar clock skew & Sat 20:35 settling phase
                 # =========================================================
                 # Advance clock to Saturday 2026-12-12 19:50 TRT (before 20:00 open), 20:10 (open), 20:35 (grace settling), 20:46 (resolved)
@@ -550,14 +673,19 @@ def main():
                 F['GPT2-008'] = {'kind': 'FIKSTUR_CANLI', 'cases': g8_obs}
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_4'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 4:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_4'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_4')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 4:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '5' not in BOLUMLER: raise _Atla()
                 # 5. GPT2-001: Support delayed /api/act + navigate Back / open B / error
                 # =========================================================
                 # Seed 2 tickets via HTTP
                 post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'ticket.open', 'cat': 'bug', 'subject': 'Ticket A Test', 'text': 'Body A'}, token=tok_san)
+                post_json(f'http://127.0.0.1:{CTRL_PORT}/__clock/set', {'advanceMs': 15000})  # devir eki: SUPPORT.gapMs=10 sn; sabit saatte ikinci talep 'ticket-fast' ile reddediliyordu
                 post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'ticket.open', 'cat': 'other', 'subject': 'Ticket B Test', 'text': 'Body B'}, token=tok_san)
                 tl = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'ticket.list'}, token=tok_san)
                 tickets = tl['body']['result']['tickets']
@@ -569,94 +697,114 @@ def main():
                 pg.on('pageerror', lambda e: g1_errs.append(str(e)))
                 browser_login_enter(pg, 'g16_san_u')
 
-                def route_delay_ticket_a(route):
-                    try:
-                        data = route.request.post_data_json or {}
-                    except Exception:
-                        data = {}
-                    if data.get('type') == 'ticket.get' and data.get('id') == tid_a:
-                        time.sleep(1.2)
-                    route.continue_()
-
-                pg.route('**/api/act', route_delay_ticket_a)
+                gecikme(pg, [{'type': 'ticket.get', 'id': tid_a, 'ms': 3000, 'n': 1}])
                 open_drawer_item(pg, '#modal [data-a="supportMenu"]')
                 pg.locator(f'#page [data-a="spOpen"][data-id="{tid_a}"]').wait_for(state='visible', timeout=6000)
                 pg.locator(f'#page [data-a="spOpen"][data-id="{tid_a}"]').click()
                 # Immediately navigate Back and open B!
-                pg.wait_for_timeout(150)
-                if pg.locator('#page [data-a="spList"]').count() > 0:
+                for _ in range(12):
+                    pg.wait_for_timeout(100)
+                    if pg.locator('#page [data-a="spList"]').count() > 0:
+                        break
+                geri_var = pg.locator('#page [data-a="spList"]').count() > 0; b_tik = False
+                a_bekleme_gorunum = pg.locator('#page').inner_text()[:120]
+                yol = 'geri'
+                if geri_var:
                     pg.locator('#page [data-a="spList"]').click()
                     pg.wait_for_timeout(100)
+                else:
+                    # devir eki: A yuklenirken 'Yukleniyor...' gorunur, Geri yok; dogal alternatif pencereyi kapatip Destek'i yeniden acmak
+                    yol = 'kapat_yeniden_ac'
+                    pg.locator('#win header button[data-a="closeWin"]').click()
+                    pg.wait_for_timeout(200)
+                    open_drawer_item(pg, '#modal [data-a="supportMenu"]')
+                for _ in range(10):
                     if pg.locator(f'#page [data-a="spOpen"][data-id="{tid_b}"]').count() > 0:
-                        pg.locator(f'#page [data-a="spOpen"][data-id="{tid_b}"]').click()
-                pg.wait_for_timeout(1500)
+                        pg.locator(f'#page [data-a="spOpen"][data-id="{tid_b}"]').click(); b_tik = True; break
+                    pg.wait_for_timeout(100)
+                pg.wait_for_timeout(700)
+                b_acikken_dom = pg.locator('#page').inner_text()[:160]
+                pg.wait_for_timeout(3000)
                 after_race_dom = pg.locator('#page').inner_text()[:220]
                 stale_a_overwrote_b = ('Ticket A Test' in after_race_dom) and ('Ticket B Test' not in after_race_dom)
-                pg.unroute('**/api/act')
+                g1_log = gecikme_log(pg)
                 ctx.close()
                 F['GPT2-001'] = {
                     'kind': 'FIKSTUR_CANLI',
                     'page_errors': g1_errs,
                     'after_delayed_a_vs_b_dom': after_race_dom,
                     'stale_a_overwrote_b': stale_a_overwrote_b,
+                    'a_bekliyorken_geri_dugmesi_vardi': geri_var, 'b_tiklandi': b_tik, 'gecikme_log': g1_log, 'a_bekleme_gorunum': a_bekleme_gorunum, 'yol': yol, 'b_acikken_dom': b_acikken_dom,
                 }
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_5'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 5:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_5'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_5')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 5:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '6' not in BOLUMLER: raise _Atla()
                 # 6. GPT2-002: Chat delayed chat.send vs new draft preservation
                 # =========================================================
                 ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
                 pg = ctx.new_page()
                 browser_login_enter(pg, 'g16_san_u')
 
-                chat_mode = {'fail': False}
-                def route_delay_chat(route):
-                    try:
-                        data = route.request.post_data_json or {}
-                    except Exception:
-                        data = {}
-                    if data.get('type') == 'chat.send':
-                        time.sleep(1.0)
-                        if chat_mode['fail']:
-                            return route.fulfill(status=500, content_type='application/json', body='{"ok":false,"code":"err","message":"sim err"}')
-                    return route.continue_()
-
-                pg.route('**/api/act', route_delay_chat)
-                # Test A: HUD chatbar delayed success while typing new draft
-                pg.locator('#cbtext').fill('FirstDelayedMsg')
-                pg.locator('#chatbar [data-a="cbSend"]').click()
-                pg.wait_for_timeout(150)
-                pg.locator('#cbtext').fill('NewDraftWhileSending')
-                pg.wait_for_timeout(1100)
-                cb_val_after_success = pg.locator('#cbtext').input_value()
-
-                # Test B: full chat delayed error
-                chat_mode['fail'] = True
-                pg.locator('#chatbar [data-a="cbFull"]').click()
+                gecikme(pg, [{'type': 'chat.send', 'ms': 1200, 'n': 1}])
+                # devir eki: K11 ana ekranda #cbtext gizli (alt serit yalniz 'Sohbeti ac' kutusu); dogal yol tam sohbet penceresi
+                hud_input_gorunur = pg.locator('#cbtext').is_visible() if pg.locator('#cbtext').count() else False
+                cb_val_after_success = None
+                if hud_input_gorunur:
+                    pg.locator('#cbtext').fill('FirstDelayedMsg')
+                    pg.locator('#chatbar [data-a="cbSend"]').click()
+                    pg.wait_for_timeout(150)
+                    pg.locator('#cbtext').fill('NewDraftWhileSending')
+                    pg.wait_for_timeout(1300)
+                    cb_val_after_success = pg.locator('#cbtext').input_value()
+                click_vis(pg, '[data-a="cbFull"]')
                 pg.locator('#chtext').wait_for(state='visible', timeout=6000)
+                # A2: tam sohbet, gecikmeli BASARILI gonderim sirasinda yeni taslak
+                pg.locator('#chtext').fill('FirstDelayedMsg')
+                pg.locator('#page [data-a="chSend"]').click()
+                pg.wait_for_timeout(150)
+                pg.locator('#chtext').fill('NewDraftWhileSending')
+                pg.wait_for_timeout(1500)
+                full_val_after_success = pg.locator('#chtext').input_value()
+                post_json(f'http://127.0.0.1:{CTRL_PORT}/__clock/set', {'advanceMs': 15000})
+                # B: tam sohbet, gecikmeli HATA
+                gecikme(pg, [{'type': 'chat.send', 'ms': 1200, 'n': 1, 'fail': True}])
                 pg.locator('#chtext').fill('FirstErrMsg')
                 pg.locator('#page [data-a="chSend"]').click()
                 pg.wait_for_timeout(150)
                 pg.locator('#chtext').fill('FullDraftKeepOnErr')
-                pg.wait_for_timeout(1100)
+                pg.wait_for_timeout(1500)
                 full_val_after_err = pg.locator('#chtext').input_value()
-                pg.unroute('**/api/act')
+                pg.screenshot(path=str(OUT_DIR / 'gpt2_002_sohbet_taslak.jpg'), type='jpeg', quality=75)
+                g2_log = gecikme_log(pg)
                 ctx.close()
                 F['GPT2-002'] = {
                     'kind': 'FIKSTUR_CANLI',
+                    'hud_input_k11_gorunur': hud_input_gorunur,
                     'hud_draft_after_delayed_success': cb_val_after_success,
-                    'hud_draft_wiped_bug': cb_val_after_success != 'NewDraftWhileSending',
+                    'full_draft_after_delayed_success': full_val_after_success,
+                    'full_draft_wiped_after_success': full_val_after_success != 'NewDraftWhileSending',
+                    'full_draft_wiped_after_err': full_val_after_err != 'FullDraftKeepOnErr',
                     'full_draft_after_delayed_err': full_val_after_err,
+                    'gecikme_log': g2_log,
                 }
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_6'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 6:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_6'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_6')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 6:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '7' not in BOLUMLER: raise _Atla()
+                set_clock(base_now); tok_san = taze_tok('g16_san_u'); tok_oca = taze_tok('g16_oca_u')
                 # 7. GPT2-003: Zafer Anıtı open modal across TRT midnight (23:59:55 -> 00:00:05)
                 # =========================================================
                 pre_mid = trt_ms(2026, 12, 9, 23, 59, 55)
@@ -696,80 +844,83 @@ def main():
                 }
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_7'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 7:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_7'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_7')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 7:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '8' not in BOLUMLER: raise _Atla()
                 # 8. GPT2-004: Destan delayed battle.start + Vazgeç / switch chapter
                 # =========================================================
                 ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
                 pg = ctx.new_page()
                 browser_login_enter(pg, 'g16_san_u')
-                # Ensure chapter 1 battle is unlocked and open
-                update_player_state('g16sanhero', lambda st: st.update({'destan': {}}))
-                pg.reload(wait_until='domcontentloaded')
-                pg.locator('#loading .sv-go, #loading .ld-go').wait_for(state='visible', timeout=15000)
-                pg.locator('#loading .sv-go, #loading .ld-go').click()
-                pg.locator('#tkenter').wait_for(state='visible', timeout=15000)
-                pg.locator('#tkenter').click()
-                pg.locator('#hud').wait_for(state='visible', timeout=15000)
-
-                def route_delay_destan(route):
-                    try:
-                        data = route.request.post_data_json or {}
-                    except Exception:
-                        data = {}
-                    if data.get('type') == 'battle.start' and data.get('mode') == 'destan':
-                        time.sleep(1.3)
-                    route.continue_()
-
-                pg.route('**/api/act', route_delay_destan)
+                # devir duzeltmesi: GPT senaryosu VII (runes) son run secimi -> destan.solve gecikir -> Vazgec -> savas acilmamali.
+                # FIKSTUR: Sv55, I-VI tamam; dogru run secimleri shared/destan.js puzzle[].a (1,0,1); gecikme tarayici ici enjeksiyon.
+                update_player_state('g16sanhero', lambda st: st.update({'lvl': 55, 'destan': {'done': {str(i): 1 for i in range(1, 7)}, 'pz': {'4': 1, '5': 1}}, 'battle': None}))
+                browser_login_enter(pg, 'g16_san_u')
                 pg.evaluate('ACT.destan()')
-                pg.locator('#page [data-a="destanPlay"][data-id="1"]').wait_for(state='visible', timeout=6000)
-                pg.locator('#page [data-a="destanPlay"][data-id="1"]').click()
-                pg.locator('#modal [data-a="destanGo"][data-id="1"]').wait_for(state='visible', timeout=6000)
-                pg.locator('#modal [data-a="destanGo"][data-id="1"]').click()
-                # While delayed battle.start is in flight (~1.3s), user closes #win (returns to hub)!
-                pg.wait_for_timeout(150)
-                if not pg.evaluate('document.getElementById("win").hidden'):
-                    pg.locator('#win header button[data-a="closeWin"]').click()
-                pg.wait_for_timeout(1600)
-                battle_opened_unwantedly = not pg.evaluate('document.getElementById("battleUI").hidden')
-                pg.unroute('**/api/act')
-                # Clean up any active battle on server so valid re-entry check works
+                pg.locator('#page [data-a="destanPlay"][data-id="7"], #modal [data-a="destanPlay"][data-id="7"]').first.wait_for(state='visible', timeout=6000)
+                pg.locator('#page [data-a="destanPlay"][data-id="7"], #modal [data-a="destanPlay"][data-id="7"]').first.click()
+                pg.wait_for_timeout(900)
+                pg.locator('#modal [data-a="destanGo"][data-id="7"]').click()
+                pg.wait_for_timeout(900)
+                gecikme(pg, [{'type': 'destan.solve', 'ms': 2500, 'n': 1}])
+                for i, pick in enumerate([1, 0, 1]):
+                    pg.locator(f'#modal [data-a="destanPick"][data-i="{pick}"]').click()
+                    pg.wait_for_timeout(500 if i < 2 else 250)
+                # son run gonderildi; gecikme surerken Vazgec
+                vazgec_var = pg.locator('#modal [data-a="destanBack"]').count() > 0
+                if vazgec_var:
+                    pg.locator('#modal [data-a="destanBack"]').click()
+                pg.wait_for_timeout(600)
+                vazgec_sonrasi = pg.evaluate("() => ({win: !document.getElementById('win').hidden, winTitle: document.querySelector('#win h2')?.innerText || null})")
+                pg.wait_for_timeout(3500)
+                battle_opened_unwantedly = pg.evaluate("() => { const b = document.getElementById('battleUI'); return !!b && !b.hidden; }")
+                pg.screenshot(path=str(OUT_DIR / 'gpt2_004_vazgec_sonrasi.jpg'), type='jpeg', quality=75)
+                g4_log = gecikme_log(pg)
                 _, st_d = get_player_state('g16sanhero')
                 active_bid = (st_d.get('battle') or {}).get('id')
+                pz7 = ((st_d.get('destan') or {}).get('pz') or {}).get('7')
                 if active_bid:
                     post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'battle.abandon', 'id': active_bid}, token=tok_san)
+                update_player_state('g16sanhero', lambda st: st.update({'lvl': 45, 'battle': None}))
                 ctx.close()
-                F['GPT2-004'] = {
+                F['GPT2-004'] = {'gecikme_log': g4_log,
                     'kind': 'FIKSTUR_CANLI',
+                    'senaryo': 'VII runes son secim destan.solve 2,5 sn gecikmeli -> Vazgec',
+                    'vazgec_dugmesi_vardi': vazgec_var, 'vazgec_sonrasi': vazgec_sonrasi, 'pg_destan_pz7': pz7,
                     'late_battle_opened_after_user_backed_out': battle_opened_unwantedly,
                     'server_battle_created_while_backed_out': bool(active_bid),
                 }
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_8'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 8:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_8'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_8')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 8:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '9' not in BOLUMLER: raise _Atla()
+                set_clock(base_now); tok_san = taze_tok('g16_san_u'); tok_oca = taze_tok('g16_oca_u')
                 # 9. GPT2-005: Market 61 & 201 listings (+ expired) filter/search/sort/pager
                 # =========================================================
                 def seed_market_n(n_active, expired_n=2):
+                    # devir duzeltmesi: dd_docs semasi gercek market.sell satirindan dogrulandi (coll=market, k1=tur, n1=fiyat, n2=bitis).
+                    # FIKSTUR: tek saticidan 8 yuva sinirini asan ilan sayisi; yalniz liste/suzgec davranisini olcmek icin.
                     psql_query("DELETE FROM dd_docs WHERE coll = 'market';")
                     vals = []
+                    def satir(lid, b, k1, price, exp, x):
+                        doc = json.dumps({'seller': pid_oca, 'name': 'G16OcaHero', 'fac': 'ocak', 'item': {'b': b, 'p': 1, 'x': x}, 'price': price, 'at': base_now - x * 1000, 'exp': exp}).replace("'", "''")
+                        return f"('market','{lid}','{doc}',1,'{k1}',{price},{exp})"
                     for idx in range(n_active):
-                        lid = f'mkt_{idx:03d}'
-                        kind_b = 'w:sword:1' if idx % 2 == 0 else 'a:warrior:1:chest'
-                        price = 1000 + (n_active - idx) * 10
-                        exp = base_now + (idx + 1) * 60000
-                        doc = json.dumps({'seller': pid_oca, 'name': 'G16OcaHero', 'fac': 'ocak', 'item': {'b': kind_b, 'g': 0, 'p': 0, 'x': idx}, 'price': price, 'at': base_now - idx * 1000, 'exp': exp}).replace("'", "''")
-                        vals.append(f"('market','{lid}','{doc}',1,'{pid_oca}',{exp},0)")
+                        b, k1 = (('w:sword:1', 'sword') if idx % 2 == 0 else ('a:warrior:1:chest', 'chest'))
+                        vals.append(satir(f'mkt{idx:03d}', b, k1, 60 + (idx % 300), base_now + 2 * DAY + idx * 60000, idx + 1))
                     for j in range(expired_n):
-                        lid = f'mktexp_{j}'
-                        exp = base_now - 60000
-                        doc = json.dumps({'seller': pid_oca, 'name': 'G16OcaHero', 'fac': 'ocak', 'item': {'b': 'w:sword:0', 'g': 0, 'p': 0, 'x': j}, 'price': 999, 'at': base_now - 100000, 'exp': exp}).replace("'", "''")
-                        vals.append(f"('market','{lid}','{doc}',1,'{pid_oca}',{exp},0)")
+                        vals.append(satir(f'mktexp{j}', 'w:sword:1', 'sword', 61, base_now - 60000, 900 + j))
                     psql_query("INSERT INTO dd_docs (coll, id, doc, ver, k1, n1, n2) VALUES " + ','.join(vals) + ";")
 
                 g5_obs = []
@@ -795,17 +946,27 @@ def main():
                 F['GPT2-005'] = {'kind': 'FIKSTUR_CANLI', 'cases': g5_obs}
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_9'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 9:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_9'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_9')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 9:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '10' not in BOLUMLER: raise _Atla()
+                set_clock(base_now); tok_san = taze_tok('g16_san_u'); tok_oca = taze_tok('g16_oca_u')
                 # 10. GPT2-006: Karaborsa rollover stale confirm vs fresh confirm
                 # =========================================================
                 kb_per_ms = 8 * HOUR
                 cur_per = int(base_now // kb_per_ms)
                 next_per_ms = (cur_per + 1) * kb_per_ms + 5000
                 update_player_state('g16sanhero', lambda st: st.update({'yakut': 5000, 'kb': {'per': cur_per, 'got': []}}))
-                kb_view_pre = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'karaborsa.view'}, token=tok_san)['body']['result']
+                set_clock(base_now)
+                _kbr = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'karaborsa.view'}, token=tok_san)
+                if 'result' not in _kbr['body']:
+                    raise RuntimeError('karaborsa.view: ' + json.dumps({k: v for k, v in _kbr['body'].items() if k != 'state'}, ensure_ascii=False)[:200])
+                kb_view_pre = _kbr['body']['result']
+                next_per_ms = kb_view_pre['ends'] + 5000  # devir eki: donem sonu sunucunun 'ends' alanindan
                 offer0_pre = kb_view_pre['offers'][0]
 
                 ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
@@ -821,7 +982,8 @@ def main():
                 set_clock(next_per_ms)
                 # Clear auto-reload interval or immediately click OK on the open confirm dialog
                 _, st_kb_pre = get_player_state('g16sanhero')
-                ok_btn = pg.locator('#modal .mbtns button').first
+                pg.wait_for_timeout(900)  # devir eki: modal hayalet-tiklama korumasi
+                ok_btn = pg.locator('#modal [data-a="yes"]')
                 ok_btn.click()
                 pg.wait_for_timeout(500)
                 _, st_kb_post = get_player_state('g16sanhero')
@@ -842,160 +1004,135 @@ def main():
                 }
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_10'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 10:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_10'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_10')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 10:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '11' not in BOLUMLER: raise _Atla()
+                set_clock(base_now); tok_san = taze_tok('g16_san_u'); tok_oca = taze_tok('g16_oca_u')
                 # 11. GPT2-007: Rank "Irkım" filter at 29/30/59/60 across all 5 scopes
                 # =========================================================
-                # Evaluate at both 29 opposite-faction ahead + 1 mine (=30 total) AND 60 opposite-faction ahead + 1 mine (=61 total)!
+                # devir duzeltmesi: Neon'un tahmini dd_players/dd_docs eklemesi gercek semayla uyusmuyordu. Gercek akis:
+                # karsi halk hesaplari HTTP ile acilir; arena.list (dogal yazma) once taban kaydi, PG'de puan artisi (FIKSTUR),
+                # ikinci arena.list ile gercek 'arena' ve 'rkp' satirlari urun koduyla yazilir. Klan kapsamlari ayri olculmedi (kaynak).
+                set_clock(base_now)
+                def arena_kayit(tok, nk, rating):
+                    post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'arena.list'}, token=tok)
+                    update_player_state(nk, lambda st: st['arena'].update({'rating': rating}))
+                    return post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'arena.list'}, token=tok)['body'].get('ok')
+                update_player_state('g16sanhero', lambda st: st.update({'lvl': 45}))
+                arena_kayit(tok_san, 'g16sanhero', 1100)
                 g7_obs = []
+                acik = 0
+                IRK_CEVRILEN = []
                 for opp_n in [29, 30, 59, 60]:
-                    # Seed opp_n 'ocak' players above pid_san (g16sanhero) + 'rkp' period rows (d,w,m) + 'clan' docs!
-                    psql_query(f"DELETE FROM dd_players WHERE name_key LIKE 'rseed_%';")
-                    psql_query(f"DELETE FROM dd_docs WHERE coll IN ('rkp','clan') AND (id LIKE 'seed%' OR id LIKE '%:seed%' OR id LIKE 'p:%' OR id LIKE 'c:%');")
-                    # Ensure g16sanhero has known arena rating & rank period scores > 0
-                    update_player_state('g16sanhero', lambda st: st.update({
-                        'arena': {'rating': 1100, 'wins': 5, 'losses': 0},
-                        'lvl': 45,
-                    }))
-                    # Insert opp_n 'ocak' players with arena rating 2000..2000+opp_n
-                    p_vals = []
-                    d_key = int(base_now // DAY)
-                    w_key = int((d_key + 3) // 7)
-                    import datetime
-                    dt_now = datetime.datetime.fromtimestamp(base_now / 1000, tz=datetime.timezone.utc)
-                    m_key = dt_now.year * 12 + (dt_now.month - 1)
-                    rkp_vals = []
-                    clan_vals = []
-                    # Seed g16sanhero's rkp rows + clan rkp rows so our hero/clan definitely has score > 0!
-                    for per, pk in [('d', d_key), ('w', w_key), ('m', m_key)]:
-                        rkp_vals.append(f"('rkp','p:{per}:{pk}:{pid_san}','{json.dumps({'name':'G16SanHero','faction':'sancak','lvl':45,'av':'h:warrior','fr':None,'ti':None,'score':100})}','p:{per}:{pk}',100)")
-                        # Ensure sancak clan doc is in rkp too
-                        c_row = psql_query("SELECT id FROM dd_docs WHERE coll='clan' LIMIT 1;")
-                        if c_row:
-                            rkp_vals.append(f"('rkp','c:{per}:{pk}:{c_row}','{json.dumps({'name':'G16SancakKlan','faction':'sancak','lvl':1,'score':100})}','c:{per}:{pk}',100)")
-
-                    for i in range(opp_n):
-                        rt = 5000 + i
-                        nk = f'rseed_{i}'
-                        st_j = json.dumps({'id': 9000 + i, 'name': f'RSeed{i}', 'name_key': nk, 'faction': 'ocak', 'lvl': 50, 'power': rt, 'arena': {'rating': rt}}).replace("'", "''")
-                        p_vals.append(f"('rseed_acct_{i}','RSeed{i}','{nk}',1,'{st_j}')")
-                        for per, pk in [('d', d_key), ('w', w_key), ('m', m_key)]:
-                            rkp_vals.append(f"('rkp','p:{per}:{pk}:rs{i}','{json.dumps({'name':f'RSeed{i}','faction':'ocak','lvl':50,'av':'h:warrior','fr':None,'ti':None,'score':rt})}','p:{per}:{pk}',{rt})")
-                            rkp_vals.append(f"('rkp','c:{per}:{pk}:seedc{i}','{json.dumps({'name':f'SeedClan{i}','faction':'ocak','lvl':5,'score':rt})}','c:{per}:{pk}',{rt})")
-                        cdoc = json.dumps({'name': f'SeedClan{i}', 'faction': 'ocak', 'lvl': 5, 'leader': f'rs{i}', 'members': [{'id': f'rs{i}', 'name': f'RSeed{i}', 'lvl': 50, 'power': rt}]}).replace("'", "''")
-                        clan_vals.append(f"('clan','seedc{i}','{cdoc}',1,'ocak',{rt},0)")
-
-                    psql_query("INSERT INTO dd_players (acct, name, name_key, ver, state) VALUES " + ','.join(p_vals) + ";")
-                    psql_query("INSERT INTO dd_docs (coll, id, doc, ver, k1, n1) VALUES " + ','.join(rkp_vals) + " ON CONFLICT (coll, id) DO UPDATE SET doc=EXCLUDED.doc, n1=EXCLUDED.n1;")
-                    psql_query("INSERT INTO dd_docs (coll, id, doc, ver, k1, n1, n2) VALUES " + ','.join(clan_vals) + " ON CONFLICT (coll, id) DO NOTHING;")
-
-                    # Query all 5 scopes with fac=True directly via HTTP + also verify DOM on 60 case!
-                    s_genel = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'rank.top', 'fac': True}, token=tok_san)['body']['result']['top']
-                    s_gun   = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'rank.period', 'kind': 'p', 'per': 'd', 'fac': True}, token=tok_san)['body']['result']['top']
-                    s_hafta = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'rank.period', 'kind': 'p', 'per': 'w', 'fac': True}, token=tok_san)['body']['result']['top']
-                    s_ay    = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'rank.period', 'kind': 'p', 'per': 'm', 'fac': True}, token=tok_san)['body']['result']['top']
-                    s_klan  = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'clan.top', 'fac': True}, token=tok_san)['body']['result']['top']
-                    s_klan_w = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'rank.period', 'kind': 'c', 'per': 'w', 'fac': True}, token=tok_san)['body']['result']['top']
-
+                    while acik < opp_n:
+                        u = f'g16r{acik}'
+                        _ad = 'Rseed' + chr(97 + acik // 26) + chr(97 + acik % 26)  # urun adlarinda rakam kabul etmiyor
+                        try:
+                            tk, _ = mk_acc(u + '_u', _ad, 'ocak', 'warrior')
+                        except RuntimeError as _fe:
+                            if 'faction-full' not in str(_fe):
+                                raise
+                            # urun irk dengesi (faction-full) ~46 fazla Kragmir'den sonra yeni ork acilisini durduruyor; FIKSTUR: Elentha acilip PG'de faction=ocak
+                            tk, _ = mk_acc(u + '_s', _ad, 'sancak', 'warrior'); IRK_CEVRILEN.append(_ad)
+                            update_player_state(_ad.lower(), lambda st: st.update({'faction': 'ocak'}))
+                        update_player_state(_ad.lower(), lambda st: st.update({'lvl': 30, 'createdAt': base_now - 10 * DAY, 'tut': {'s': 12, 'f': {}, 'end': True}}))
+                        arena_kayit(tk, _ad.lower(), 2000 + acik)
+                        acik += 1
+                    def kapsam(body):
+                        return [x for x in (body.get('result') or {}).get('top', [])]
+                    q = lambda d: post_json(f'http://127.0.0.1:{PORT}/api/act', d, token=tok_san)['body']
+                    s_genel_all = kapsam(q({'type': 'rank.top'}))
+                    s_genel = kapsam(q({'type': 'rank.top', 'fac': True}))
+                    s_gun = kapsam(q({'type': 'rank.period', 'kind': 'p', 'per': 'd', 'fac': True}))
+                    s_hafta = kapsam(q({'type': 'rank.period', 'kind': 'p', 'per': 'w', 'fac': True}))
+                    s_ay = kapsam(q({'type': 'rank.period', 'kind': 'p', 'per': 'm', 'fac': True}))
+                    s_gun_all = kapsam(q({'type': 'rank.period', 'kind': 'p', 'per': 'd'}))
                     entry = {
-                        'opp_ahead': opp_n,
-                        'genel_sancak_count': len(s_genel),
-                        'gunluk_sancak_count': len(s_gun),
-                        'haftalik_sancak_count': len(s_hafta),
-                        'aylik_sancak_count': len(s_ay),
-                        'klan_genel_sancak_count': len(s_klan),
-                        'klan_haftalik_sancak_count': len(s_klan_w),
+                        'karsi_halk_onde': opp_n,
+                        'genel_tum_satir': len(s_genel_all), 'genel_benim_satirim_var_mi_tum': any(x.get('me') for x in s_genel_all),
+                        'irkim_genel': len(s_genel), 'irkim_gunluk': len(s_gun), 'irkim_haftalik': len(s_hafta), 'irkim_aylik': len(s_ay),
+                        'gunluk_tum_satir': len(s_gun_all),
                     }
-                    if opp_n == 60:
+                    if opp_n in (30, 60):
                         ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
                         pg = ctx.new_page()
                         browser_login_enter(pg, 'g16_san_u')
-                        pg.evaluate('ACT.rank({tab:"players"})')
-                        pg.locator('#page [data-a="rkFac"][data-id="1"]').wait_for(state='visible', timeout=6000)
-                        pg.locator('#page [data-a="rkFac"][data-id="1"]').click()
-                        pg.wait_for_timeout(400)
-                        dom_genel = pg.locator('#page .board').inner_text()[:120]
-                        pg.locator('#page [data-a="rkPer"][data-id="d"]').click()
-                        pg.wait_for_timeout(400)
-                        dom_gunluk = pg.locator('#page .board').inner_text()[:120]
-                        entry['dom_60_genel'] = dom_genel
-                        entry['dom_60_gunluk'] = dom_gunluk
+                        open_drawer_item(pg, '#modal [data-a="rankMenu"]')
+                        pg.locator('#win').wait_for(state='visible', timeout=6000)
+                        pg.wait_for_timeout(600)
+                        dugmeler = pg.evaluate("() => [...document.querySelectorAll('#win [data-a]')].map(b => b.dataset.a + ':' + (b.dataset.id || b.dataset.k || '') + ':' + (b.innerText || '').trim().slice(0, 20)).slice(0, 40)")
+                        irk = pg.locator('#win [data-a]:has-text("Irkım")')
+                        if irk.count():
+                            irk.first.click(); pg.wait_for_timeout(700)
+                        entry['dom_irkim'] = pg.locator('#page').inner_text()[:300]
+                        entry['dom_dugmeler'] = dugmeler
+                        pg.screenshot(path=str(OUT_DIR / f'gpt2_007_irkim_{opp_n}.jpg'), type='jpeg', quality=75)
                         ctx.close()
                     g7_obs.append(entry)
-                # Cleanup seeded rank rows
-                psql_query("DELETE FROM dd_players WHERE name_key LIKE 'rseed_%';")
-                psql_query("DELETE FROM dd_docs WHERE coll IN ('rkp','clan') AND (id LIKE 'seed%' OR id LIKE '%:seed%' OR id LIKE 'p:%' OR id LIKE 'c:%');")
-                F['GPT2-007'] = {'kind': 'FIKSTUR_CANLI', 'thresholds': g7_obs}
+                F['GPT2-007'] = {'kind': 'FIKSTUR_CANLI', 'thresholds': g7_obs, 'faction_full_nedeniyle_pg_irk_cevrilen': IRK_CEVRILEN, 'klan_kapsamlari': 'canli olculmedi; ayni filtre deseni kaynakta (rankper.js:80-81, world.js clan.top)'}
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_11'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 11:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_11'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_11')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 11:', str(_e).splitlines()[0][:200], flush=True)
             try:
                 # =========================================================
+                if '12' not in BOLUMLER: raise _Atla()
+                set_clock(base_now); tok_san = taze_tok('g16_san_u'); tok_oca = taze_tok('g16_oca_u')
                 # 12. GPT2-009: Clan tabs delayed clan.view overwriting Hisar tab + close/reopen
                 # =========================================================
                 ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
                 pg = ctx.new_page()
                 browser_login_enter(pg, 'g16_san_u')
 
-                delay_cfg = {'armed': False, 'calls': 0, 'err_mode': False}
-                def route_delay_clan(route):
-                    try:
-                        data = route.request.post_data_json or {}
-                    except Exception:
-                        data = {}
-                    if data.get('type') == 'clan.view' and delay_cfg['armed']:
-                        delay_cfg['calls'] += 1
-                        if delay_cfg['calls'] == 1:
-                            time.sleep(1.5)
-                            if delay_cfg['err_mode']:
-                                return route.fulfill(status=500, content_type='application/json', body='{"ok":false,"code":"err","message":"sim err"}')
-                    return route.continue_()
-
-                pg.route('**/api/act', route_delay_clan)
                 pg.evaluate('ACT.clan({tab:"hisar"})')
                 pg.locator('#win .tabs [data-id="genel"]').wait_for(state='visible', timeout=6000)
                 pg.wait_for_timeout(350)
 
-                delay_cfg['armed'] = True
+                gecikme(pg, [{'type': 'clan.view', 'ms': 1500, 'n': 1}])
                 pg.locator('#win .tabs [data-id="genel"]').click()
                 pg.wait_for_timeout(120)
-                pg.evaluate('ACT.clan({tab:"hisar"})')
+                pg.locator('#win .tabs [data-id="hisar"]').click()  # devir eki: dogal sekme tiklamasi (ACT cagrisi yerine)
                 pg.wait_for_timeout(2000)
                 active_tab_after = pg.locator('#win .tabs button.on').get_attribute('data-id')
                 page_txt_after = pg.locator('#page').inner_text()[:200]
 
                 # Also test delayed Genel error while Hisar is active
-                delay_cfg['armed'] = False
-                delay_cfg['calls'] = 0
-                delay_cfg['err_mode'] = True
                 pg.evaluate('ACT.clan({tab:"hisar"})')
                 pg.wait_for_timeout(300)
-                delay_cfg['armed'] = True
+                gecikme(pg, [{'type': 'clan.view', 'ms': 1500, 'n': 1, 'fail': True}])
                 pg.locator('#win .tabs [data-id="genel"]').click()
                 pg.wait_for_timeout(120)
-                pg.evaluate('ACT.clan({tab:"hisar"})')
+                pg.locator('#win .tabs [data-id="hisar"]').click()  # devir eki: dogal sekme tiklamasi (ACT cagrisi yerine)
                 pg.wait_for_timeout(2000)
                 active_tab_err = pg.locator('#win .tabs button.on').get_attribute('data-id')
                 page_txt_err = pg.locator('#page').inner_text()[:200]
 
-                pg.unroute('**/api/act')
+                g9_log = gecikme_log(pg)
                 ctx.close()
-                F['GPT2-009'] = {
+                F['GPT2-009'] = {'gecikme_log': g9_log,
                     'kind': 'FIKSTUR_CANLI',
                     'active_tab_after_race': active_tab_after,
                     'page_sample': page_txt_after,
-                    'hisar_content_present': 'Hisar' in page_txt_after or 'Kuşatma' in page_txt_after,
+                    'hisar_content_present_tr_metin': 'Hisar' in page_txt_after or 'Kuşatma' in page_txt_after,
                     'stale_genel_overwrote_hisar': active_tab_after != 'hisar' or ('Hisar' not in page_txt_after and 'Kuşatma' not in page_txt_after),
                     'active_tab_after_err_race': active_tab_err,
                     'err_sample': page_txt_err,
                 }
 
             except Exception as _e:
-                results.setdefault('kosucu_hatalari', {})['bolum_12'] = str(_e).splitlines()[0][:300]
-                print('BOLUM_HATA 12:', str(_e).splitlines()[0][:200], flush=True)
+                if isinstance(_e, _Atla): pass
+                else:
+                    results.setdefault('kosucu_hatalari', {})['bolum_12'] = str(_e).splitlines()[0][:300]
+                    hata_ekran(browser, 'bolum_12')
+                if not isinstance(_e, _Atla): print('BOLUM_HATA 12:', str(_e).splitlines()[0][:200], flush=True)
             browser.close()
     finally:
         srv.terminate()
@@ -1005,7 +1142,8 @@ def main():
             srv.kill()
         srv_log.close()
 
-    (OUT_DIR / 'gpt_16_canli.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    results['menu_modali_gozlem_NEON_CANLI_F04'] = MENU_GOZLEM
+    (OUT_DIR / os.environ.get('CIKTI', 'gpt_16_canli.json')).write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('GPT16_DONE:', sorted(F.keys()), 'total:', len(F), flush=True)
 
 
