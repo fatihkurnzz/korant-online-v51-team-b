@@ -103,6 +103,12 @@ def main():
             ilk = api(toks['AisSatici'], 'market.sell', id=901, price=5000)
             K.post_json(f'http://127.0.0.1:{CTRL}/__clock/set', {'advanceMs': 4 * 86400000})
             sat = api(toks['AisSatici'], 'market.sell', id=901, price=5000)
+            fiyat_denemesi = None
+            if sat.get('code') == 'bad-price':  # devir duzeltmesi: urunun fiyat bandi (guard.js priceBounds) mesajdan okunur
+                sayilar = re.findall(r'(\d+)\s*-\s*(\d+)', sat.get('message') or '')
+                if sayilar:
+                    fiyat_denemesi = int(sayilar[0][0])
+                    sat = api(toks['AisSatici'], 'market.sell', id=901, price=fiyat_denemesi)
             lst = api(toks['AisAlici'], 'market.list')
             ilanlar = ((lst.get('result') or {}).get('listings') or [])
             lid = ilanlar[0].get('id') if ilanlar else None
@@ -110,9 +116,9 @@ def main():
             mail = api(toks['AisSatici'], 'mail.list')
             R['AIS_ESY_10_http'] = {'kind': 'FIKSTUR_HTTP_PG + MESRU_TEST_SAATI(+4g)',
                                     'ilk_satis_yasi_reddi': {k: ilk.get(k) for k in ('ok', 'code', 'msg') if k in ilk},
-                                    'satis': {k: sat.get(k) for k in ('ok', 'code', 'msg') if k in sat}, 'ilan_sayisi': len(ilanlar),
+                                    'satis': {k: sat.get(k) for k in ('ok', 'code', 'msg', 'message') if k in sat}, 'bant_alt_fiyat': fiyat_denemesi, 'ilan_sayisi': len(ilanlar),
                                     'alis': {k: al.get(k) for k in ('ok', 'code', 'msg', 'not') if k in al},
-                                    'satici_posta_http': ((mail.get('result') or {}).get('list') or [])[:3]}
+                                    'satici_posta_http': ((mail.get('result') or {}).get('mail') or [])[:3]}
         except Exception as e:
             rep['kosucu_hatalari']['AIS_ESY_10_http'] = str(e).splitlines()[0][:300]
 
@@ -131,10 +137,16 @@ def main():
                             tik(pg, '[data-a="mail"]')
                         else:
                             tik(pg, '[data-a="k11Kume"][data-k="sag"]'); pg.wait_for_timeout(400); tik(pg, '#modal [data-a="mail"]')
-                        pg.locator('#win').wait_for(state='visible', timeout=6000); pg.wait_for_timeout(700)
+                        pg.locator('#win').wait_for(state='visible', timeout=6000); pg.wait_for_timeout(900)
+                        # NEON-CANLI-F04: Kisayollar modali Posta'nin ustunde kalir; kaydedilip kapatilir
+                        row['kisayollar_modali_ustte_kaldi_F04'] = pg.locator('#modal:visible').count() > 0
+                        if row['kisayollar_modali_ustte_kaldi_F04']:
+                            pg.screenshot(path=str(OUT / f'F04_posta_ustu_modal_{lang}.jpg'), type='jpeg', quality=75)
+                            pg.locator('#modal [data-a="closeModal"]:visible').first.click(timeout=3000); pg.wait_for_timeout(500)
                         row['posta_metni'] = pg.locator('#page').inner_text()[:600]
-                        acil = pg.locator('#page [data-a="mailOpen"]:visible, #page [data-a="mailRead"]:visible')
-                        if acil.count():
+                        # satis postasi varsa listeden secilir (ilk posta zaten sag panelde acik)
+                        acil = pg.locator('#page [data-a="mailOpen"]:visible, #page [data-a="mailRead"]:visible, #page [data-a="mailSel"]:visible')
+                        if acil.count() > 1:
                             acil.first.click(timeout=4000); pg.wait_for_timeout(600)
                             row['posta_ayrinti'] = (pg.locator('#modal').inner_text() if pg.locator('#modal:visible').count() else pg.locator('#page').inner_text())[:500]
                         pg.screenshot(path=str(OUT / f'posta_{lang}.jpg'), type='jpeg', quality=75)
@@ -144,6 +156,9 @@ def main():
                     # ansiklopedi
                     tik(pg, '[data-a="codex"]'); pg.locator('#win').wait_for(state='visible', timeout=6000); pg.wait_for_timeout(800)
                     row['codex_sekmeler'] = pg.evaluate("() => [...document.querySelectorAll('#win .tabs [data-id]')].map(e => e.dataset.id + ':' + e.innerText.replace(/\\n/g, ' '))")
+                    if pg.locator('#win .tabs [data-id="mobs"]').count():  # devir duzeltmesi: varsayilan sekme Rehber; Canavarlar'a gecilir
+                        tik(pg, '#win .tabs [data-id="mobs"]'); pg.wait_for_timeout(800)
+                        row['canavar_filtreleri'] = pg.evaluate("() => [...document.querySelectorAll('#page [data-a]')].slice(0,40).map(e => e.dataset.a + ':' + (e.dataset.id||e.dataset.f||e.dataset.k||'') + ':' + e.innerText.replace(/\\n/g,' ').slice(0,30))")
                     yar = pg.locator('#page').inner_text()
                     row['yaratiklar_ilk_metin'] = yar[:900]
                     boss_sec = pg.locator('#page [data-a="cxBoss"], #page [data-f="boss"], #page [data-k="boss"]')

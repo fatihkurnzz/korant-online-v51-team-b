@@ -1,0 +1,236 @@
+{
+  "urun_sha": "bd6491aca9c1eabffa1282868ceeeb4df7bd1720",
+  "sonuclar": {
+    "AIS_ESY_10_http": {
+      "kind": "FIKSTUR_HTTP_PG + MESRU_TEST_SAATI(+4g)",
+      "ilk_satis_yasi_reddi": {
+        "ok": false,
+        "code": "too-new"
+      },
+      "satis": {
+        "ok": true
+      },
+      "bant_alt_fiyat": 120,
+      "ilan_sayisi": 1,
+      "alis": {
+        "ok": true
+      },
+      "satici_posta_http": [
+        {
+          "id": "ed3b6c9337290242",
+          "text": "Satıldı: Short Sword +1",
+          "give": [
+            {
+              "t": "akce",
+              "n": 115
+            }
+          ],
+          "item": null,
+          "at": 1797547983871
+        },
+        {
+          "id": "welcome",
+          "text": "Hoş geldin, kahraman! Korant Online’a adım attığın için küçük bir armağan.",
+          "give": [
+            {
+              "t": "energy",
+              "n": 30
+            },
+            {
+              "t": "akce",
+              "n": 500
+            },
+            {
+              "t": "stone",
+              "g": 0,
+              "n": 2
+            }
+          ],
+          "item": null,
+          "at": 1797202383542,
+          "system": 1
+        }
+      ]
+    },
+    "tarayici_tr": {
+      "kind": "CANLI_TARAYICI (hesap FIKSTUR)",
+      "lang": "tr",
+      "html_lang": "tr",
+      "kisayollar_modali_ustte_kaldi_F04": true,
+      "posta_metni": "2 posta · 2 ekli\nSatıldı: Short Sword +1\n18 Aralık · eki var\nHoş geldin, kahraman! Korant Online’a adım attığın için küçük bir armağan.\n14 Aralık · eki var\nTüm ekleri al\nPAZAR POSTASI\n18 Aralık\n\nSatıldı: Short Sword +1\n\nEKLER\n115 Akçe\nSİL\nEKLERİ AL",
+      "posta_ayrinti": "2 posta · 2 ekli\nSatıldı: Short Sword +1\n18 Aralık · eki var\nHoş geldin, kahraman! Korant Online’a adım attığın için küçük bir armağan.\n14 Aralık · eki var\nTüm ekleri al\nPAZAR POSTASI\n18 Aralık\n\nSatıldı: Short Sword +1\n\nEKLER\n115 Akçe\nSİL\nEKLERİ AL",
+      "codex_sekmeler": [
+        "rehber:Rehber 24 bölüm",
+        "mobs:Canavarlar 144 yaratık",
+        "items:Eşyalar 1.247 eşya kaydı"
+      ],
+      "canavar_filtreleri": [
+        "cxZone::Vahran Ovası",
+        "cxZone::Kül Geçidi",
+        "cxZone::Kızıl Bahar Meydanı",
+        "cxZone::Sisli Çukur",
+        "mob:small_bandicoot:Küçük Bandikut Yaratık · henüz",
+        "mob:bandicoot:Bandikut Yaratık · henüz kesil",
+        "mob:wild_bandicoot:Yaban Bandikut Yaratık · henüz",
+        "mob:rabid_bandicoot:Kuduz Bandikut Yaratık · henüz",
+        "mob:scavenger_bandicoot:Leşçil Bandikut Yaratık · henü",
+        "mob:cannibal_bandicoot:Yamyam Bandikut Kapı kaptanı ·",
+        "mob:worm:Solucan Yaratık · henüz kesilm",
+        "mob:earth_worm:Toprak Solucanı Yaratık · henü",
+        "mob:blood_worm:Kan Solucanı Yaratık · henüz k",
+        "mob:cave_leech:Mağara Sülüğü Yaratık · henüz ",
+        "mob:wood_leech:Orman Sülüğü Yaratık · henüz k",
+        "mob:snatcher:Kapkaççı Kapı kaptanı · henüz ",
+        "mob:goblin:Goblin Yaratık · henüz kesilme",
+        "mob:goblin_bouncer:Goblin Fedai Yaratık · henüz k",
+        "mob:goblin_necromancer:Goblin Ölücü Yaratık · henüz k",
+        "mob:kobold:Kobold Yaratık · henüz kesilme",
+        "mob:goblin_juggler:Goblin Hokkabaz Yaratık · henü",
+        "mob:bugbear:Öcü Yaratık · henüz kesilmedi",
+        "mob:hobgoblin:Hobgoblin Kapı kaptanı · henüz",
+        "mob:skeleton:İskelet Yaratık · henüz kesilm",
+        "mob:skeleton_warrior:İskelet Savaşçı Yaratık · henü",
+        "mob:burning_skeleton:Yanan İskelet Yaratık · henüz ",
+        "mob:skeleton_knight:İskelet Şövalye Yaratık · henü",
+        "mob:skeleton_champion:İskelet Er Başı Kapı kaptanı ·",
+        "mob:dire_wolf:Azman Kurt Yaratık · henüz kes",
+        "mob:wolfhound:Kurt Tazısı Yaratık · henüz ke",
+        "mob:gloom_hound:Kasvet Tazısı Yaratık · henüz ",
+        "mob:hell_hound:Cehennem Tazısı Yaratık · henü",
+        "mob:werewolf:Kurtadam Günlük Boss · henüz k",
+        "mob:tepegoz:Tepegöz Klan avı yaratığı · he",
+        "mob:karaduman:Kül Ağası Karadun Klan avı yar"
+      ],
+      "yaratiklar_ilk_metin": "Vahran Ovası\nKül Geçidi\nKızıl Bahar Meydanı\nSisli Çukur\n\nBütün yaratıklar ve ganimet oranları açıktır. Bir yaratığa dokun: yetenekleri, saldırı türü, dirençleri ve düşürdükleri görünür.\n\nKüçük Bandikut\nYaratık · henüz kesilmedi\nBandikut\nYaratık · henüz kesilmedi\nYaban Bandikut\nYaratık · henüz kesilmedi\nKuduz Bandikut\nYaratık · henüz kesilmedi\nLeşçil Bandikut\nYaratık · henüz kesilmedi\nYamyam Bandikut\nKapı kaptanı · henüz kesilmedi\nSolucan\nYaratık · henüz kesilmedi\nToprak Solucanı\nYaratık · henüz kesilmedi\nKan Solucanı\nYaratık · henüz kesilmedi\nMağara Sülüğü\nYaratık · henüz kesilmedi\nOrman Sülüğü\nYaratık · henüz kesilmedi\nKapkaççı\nKapı kaptanı · henüz kesilmedi\nGoblin\nYaratık · henüz kesilmedi\nGoblin Fedai\nYaratık · henüz kesilmedi\nGoblin Ölücü\nYaratık · henüz kesilmedi\nKobold\nYaratık · henüz kesilmedi\nGoblin Hokkabaz\nYaratık · henüz kesilmedi\nÖcü\nYaratık · henüz kesilmedi\nHobgoblin\nKapı k",
+      "esyalar_ornek": "Kılıç\nBalta\nÇift El Kılıç\nÇift El Balta\nMızrak\nUzun Mızrak\nÇift El Topuz\nHançer\nJamadar\nYay\nArbalet\nTopuz\nAsa\nKalkan\nBaş\nGövde\nBacak\nEl\nAyak\nKüpe\nKolye\nYüzük\nKemer\nKor Küpesi\nKor Kolyesi\nKor Yüzüğü\nAlaz Küpesi\nAlaz Kolyesi\nAlaz Yüzüğü\nŞimşek Küpesi\nŞimşek Kolyesi\nŞimşek Yüzüğü\nFırtına Küpesi\nFırtına Kolyesi\nFırtına Yüzüğü\n\nOyundaki bütün eşyalar. Bir eşyaya dokun: statları, katsayıları ve nereden hangi oranla düştüğü görünür.\n\n1.247 kayıt, 698 eşya çeşididir: Standart ve Nadir sürümler ayrı kayıttır, Eşsizler tektir. Koleksiyon çeşitleri sayar.\n\nEşsiz\n4 eşya\nSancak Palası\nSv. 1\nKül Dilimi Kılı",
+      "rehber_konulari": [
+        "baslarken:Başlarken",
+        "savas:Savaş",
+        "siniflar:Sınıflar ve Karakter",
+        "seviye:Seviye ve Statlar",
+        "yetenek:Yetenekler ve Uzmanlık",
+        "esya:Eşyalar ve Nadirlik",
+        "yan:Yan Statlar",
+        "set:Set Bonusları",
+        "ors:Örs ve Artı Basma",
+        "parilti:Parıltı",
+        "maden:Maden",
+        "pazar:Yemin Pazarı: Pazar ve Tüccar",
+        "balik:Balık Tutma",
+        "carki:Kader Çarkı",
+        "gorev:Görevler",
+        "klan:Klan ve Klan Karargâhı",
+        "hisar:Hisar Kuşatması ve İttifak",
+        "meydan:Meydan",
+        "zindan:Zindanlar ve Etkinlikler",
+        "kesif:Keşif ve Hızlı Av",
+        "otag:Otağ, Başbuğ ve Bölge",
+        "kervan:Kervan, Premium ve Ödüller",
+        "sohbet:Sohbet ve Duyurular",
+        "ayarlar:Ayarlar ve Erişilebilirlik"
+      ],
+      "rehber_konu": "zindan",
+      "rehber_yarik_satirlari": [
+        "Bölge aşamalarından sonra gelen zindanlar kaynak ve eşya kazandırır; çoğunun günlük hakkı ya da zamanı vardır.",
+        "Avcı Seferi\t25\t10 dalga, günde 2 hak",
+        "Gök Yarığı\t35\tYalnızca cumartesi ve pazar; günde 3 hak; parça kazandırır",
+        "Sancak Savaşı\t40\tKarakterinle, yapay müttefiklerle; günde 5 hak",
+        "Hisar Kuşatması\t40\tKlan gerekir; haftada 3 hak",
+        "Dünya Baskını\t15\tCumartesi ve pazar; günde 3 hak; iki ırk ortak havuz",
+        "İpucu. Enerji ve haklar boşa gitmesin: günlük hakları sıfırlanmadan önce kullan."
+      ],
+      "page_errors": []
+    },
+    "tarayici_en": {
+      "kind": "CANLI_TARAYICI (hesap FIKSTUR)",
+      "lang": "en",
+      "html_lang": "en",
+      "kisayollar_modali_ustte_kaldi_F04": true,
+      "posta_metni": "2 mail · 2 with attachments\nSold: Short Sword +1\nDecember 18 · has attachment\nWelcome, hero! A small gift for stepping into Korant Online.\nDecember 14 · has attachment\nClaim all\nMARKET MAIL\nDecember 18\n\nSold: Short Sword +1\n\nATTACHMENTS\n115 Akçe\nDELETE\nCLAIM",
+      "posta_ayrinti": "2 mail · 2 with attachments\nSold: Short Sword +1\nDecember 18 · has attachment\nWelcome, hero! A small gift for stepping into Korant Online.\nDecember 14 · has attachment\nClaim all\nMARKET MAIL\nDecember 18\n\nSold: Short Sword +1\n\nATTACHMENTS\n115 Akçe\nDELETE\nCLAIM",
+      "codex_sekmeler": [
+        "rehber:Guide 24 sections",
+        "mobs:Monsters 144 creatures",
+        "items:Items 1,247 item entries"
+      ],
+      "canavar_filtreleri": [
+        "cxZone::Vahran Plain",
+        "cxZone::Ash Pass",
+        "cxZone::Crimson Spring Field",
+        "cxZone::Misty Hollow",
+        "mob:small_bandicoot:Small Bandicoot Creature · not",
+        "mob:bandicoot:Bandicoot Creature · not slain",
+        "mob:wild_bandicoot:Wild Bandicoot Creature · not ",
+        "mob:rabid_bandicoot:Rabid Bandicoot Creature · not",
+        "mob:scavenger_bandicoot:Scavenger Bandicoot Creature ·",
+        "mob:cannibal_bandicoot:Cannibal Bandicoot Gate Captai",
+        "mob:worm:Worm Creature · not slain yet",
+        "mob:earth_worm:Earth worm Creature · not slai",
+        "mob:blood_worm:Blood worm Creature · not slai",
+        "mob:cave_leech:Cave leech Creature · not slai",
+        "mob:wood_leech:Wood Leech Creature · not slai",
+        "mob:snatcher:Snatcher Gate Captain · not sl",
+        "mob:goblin:Goblin Creature · not slain ye",
+        "mob:goblin_bouncer:GOBLIN bouncer Creature · not ",
+        "mob:goblin_necromancer:Goblin Necromancer Creature · ",
+        "mob:kobold:Kobold Creature · not slain ye",
+        "mob:goblin_juggler:GOBLIN juggler Creature · not ",
+        "mob:bugbear:Bugbear Creature · not slain y",
+        "mob:hobgoblin:Hobgoblin Gate Captain · not s",
+        "mob:skeleton:Skeleton Creature · not slain ",
+        "mob:skeleton_warrior:Skeleton warrior Creature · no",
+        "mob:burning_skeleton:Burning Skeleton Creature · no",
+        "mob:skeleton_knight:Skeleton knight Creature · not",
+        "mob:skeleton_champion:Skeleton champion Gate Captain",
+        "mob:dire_wolf:Dire wolf Creature · not slain",
+        "mob:wolfhound:Wolfhound Creature · not slain",
+        "mob:gloom_hound:Gloom hound Creature · not sla",
+        "mob:hell_hound:Hell hound Creature · not slai",
+        "mob:werewolf:Werewolf Daily Boss · not slai",
+        "mob:tepegoz:Tepegöz Clan Hunt creature · n",
+        "mob:karaduman:Ash Lord Karadun Clan Hunt cre"
+      ],
+      "yaratiklar_ilk_metin": "Vahran Plain\nAsh Pass\nCrimson Spring Field\nMisty Hollow\n\nAll creatures and loot rates are open. Tap a creature to see its skills, attack type, resistances and drops.\n\nSmall Bandicoot\nCreature · not slain yet\nBandicoot\nCreature · not slain yet\nWild Bandicoot\nCreature · not slain yet\nRabid Bandicoot\nCreature · not slain yet\nScavenger Bandicoot\nCreature · not slain yet\nCannibal Bandicoot\nGate Captain · not slain yet\nWorm\nCreature · not slain yet\nEarth worm\nCreature · not slain yet\nBlood worm\nCreature · not slain yet\nCave leech\nCreature · not slain yet\nWood Leech\nCreature · not slain yet\nSnatcher\nGate Captain · not slain yet\nGoblin\nCreature · not slain yet\nGOBLIN bouncer\nCreature · not slain yet\nGoblin Necromancer\nCreature · not slain yet\nKobold\nCreature · not slain yet\nGOBLIN juggler\nCreature · not slain yet\nBugbear\nCreature · not slain yet\nHobgoblin\nGate Captain · not slain yet\nSkeleton\nCr",
+      "esyalar_ornek": "Sword\nAxe\nTwo-Handed Sword\nTwo-Handed Axe\nSpear\nPolearm\nTwo-Handed Mace\nDagger\nJamadar\nBow\nCrossbow\nBun\nStaff\nShield\nHead\nChest\nLegs\nHands\nFeet\nEarring\nNecklace\nRing\nBelt\nEmber Earring\nEmber Necklace\nEmber Ring\nBlaze Earring\nBlaze Necklace\nBlaze Ring\nLightning Earring\nLightning Necklace\nLightning Ring\nStorm Earring\nStorm Necklace\nStorm Ring\n\nEvery item in the game. Tap an item to see its stats, coefficients and where it drops at what rate.\n\n1,247 entries make 698 item kinds: Standard and Rare versions are separate entries, Uniques are single. The Collection counts kinds.\n\nUnique\n4 items\nHanguk",
+      "rehber_konulari": [
+        "baslarken:Getting Started",
+        "savas:Battle",
+        "siniflar:Classes and Character",
+        "seviye:Levels and Stats",
+        "yetenek:Skills and Specialization",
+        "esya:Items and Rarity",
+        "yan:Sub-stats",
+        "set:Set Bonuses",
+        "ors:Anvil and Upgrading",
+        "parilti:Sparkle",
+        "maden:Mine",
+        "pazar:Oath Market: Market & Merchant",
+        "balik:Fishing",
+        "carki:Wheel of Fate",
+        "gorev:Quests",
+        "klan:Clan and Clan Hall",
+        "hisar:Fortress Siege and Alliance",
+        "meydan:Arena",
+        "zindan:Dungeons and Events",
+        "kesif:Expedition and Quick Hunt",
+        "otag:Otağ, Başbuğ and Zones",
+        "kervan:Caravan, Premium and Rewards",
+        "sohbet:Chat and Announcements",
+        "ayarlar:Settings and Accessibility"
+      ],
+      "rehber_konu": "zindan",
+      "rehber_yarik_satirlari": [
+        "The dungeons that come after the zone stages give resources and items; most have daily entries or set times.",
+        "Hunter Expedition\t25\t10 waves, 2 entries a day",
+        "Sky Rift\t35\tSaturdays and Sundays only; 3 entries a day; earns shards",
+        "Banner War\t40\tWith your character and AI allies; 5 entries a day",
+        "Fortress Siege\t40\tRequires a clan; 3 entries a week",
+        "World Raid\t15\tSaturday and Sunday; 3 attempts a day; shared pool for both races",
+        "Every week the next modifier applies to the creatures of the Hunter Expedition, Deep Forge, Sky Rift and Sealed Chamber:",
+        "Tip. Don't waste energy and entries: use your daily entries before they reset."
+      ],
+      "page_errors": []
+    }
+  },
+  "kosucu_hatalari": {}
+}
