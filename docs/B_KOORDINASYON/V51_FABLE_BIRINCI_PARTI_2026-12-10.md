@@ -1,4 +1,7 @@
 # V51 — Fable birinci parti / son ön denetim birleşimi
+
+> **13.12.2026 — YÜRÜRLÜK / TARİHSEL AYRIM:** [Tek güncel bağlayıcı talimat](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_BAGLAYICI_TALIMAT.md) görev, rol, dil, tasarım/çözünürlük, kabul ve uygulama önceliğinde üstündür. Aşağıdaki eski durumlar ve görev komutları tarihsel kayıttır; yeniden etkinleştirilmez. Geçerli özgün teknik sözleşmeler ve ham kanıtlar korunur. Bu tur yalnız Türkçe, responsive yeni sanat, ekipman yeni üretimi hariç, her ekran ≥90/100, P7/P8 henüz başlamadı.
+
 10.12.2026 | İki parti teslim sırası: ilk parti tüm gerçek işlevsel/teknik/içerik/ekonomi/UI yerleşim kusurları; ikinci parti Gemini varlık entegrasyonu ve son sanat turu. İlk parti bağımsız kabul veya nihai ürün değildir. Bu ek önceki belgelerdeki artık güncel olmayan ölçüm/tespit hükümlerini düzeltir; ürün kararlarını veya eşikleri değiştirmez.
 
 **Son kullanıcı kararı:** [Tek birleşik nihai görev](V51_FABLE_TEK_BIRLESIK_GOREV_2026-12-10.md) uyarınca iki ayrı görev mesajı gönderilmeyecek. İki parti, tek görevin kendi iç uygulama aşamalarıdır; son REV02 grafik paketi doğrulandı ve aynı dalda aktarıldı; tek nihai devir yürürlükte. Bu yeni sıra önceki ayrı mesaj hükümlerine üstündür.
