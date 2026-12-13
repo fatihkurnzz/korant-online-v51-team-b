@@ -184,10 +184,12 @@ def main():
         g1 = json.loads(GATE1_PATH.read_text(encoding='utf-8')) if GATE1_PATH.exists() else {}
         F['P8U-001'] = {
             'kind': 'DOGAL_CANLI',
-            'status': 'PASS' if g1.get('gate1_ok') else 'FAIL',
+            # devir duzeltmesi: gercek alanlar gate1_live_browser ve negative_tests.stale_build_409_and_gvlock
+            'status': (lambda lb, st: 'TEKNIK_GATE1_KANITLI_PARITE_ACIK' if (lb and not lb.get('page_errors') and not lb.get('failed_http') and (st or {}).get('http_direct', {}).get('status') == 409 and (st or {}).get('browser_gvlock_rendered')) else 'KANIT_YOK')(g1.get('gate1_live_browser'), (g1.get('negative_tests') or {}).get('stale_build_409_and_gvlock')),
+            'note': 'Gate1 769 dosya tum agac envanteri resmi 511 yayin filtresiyle ayni degil; yayin agaci paritesi ve yonetisim sarti ayri ve acik, PASS verilmez',
             'build_id': g1.get('build_id'),
             'negative_tests': g1.get('negative_tests'),
-            'stale_409_gvlock': g1.get('live_browser', {}).get('stale_check'),
+            'stale_409_gvlock': (g1.get('negative_tests') or {}).get('stale_build_409_and_gvlock'),
             'ref': 'kanit/01_ilk_kontrol/gate1_rapor.json',
         }
 

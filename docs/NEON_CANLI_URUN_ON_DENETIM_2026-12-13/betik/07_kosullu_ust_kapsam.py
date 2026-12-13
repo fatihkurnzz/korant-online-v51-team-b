@@ -7,7 +7,7 @@ for upper-level and conditional modules (Plan Step 1.1 / NEON-CANLI handover):
   - Realm Grant & Decree (aged legal election -> Basbug -> realm.grant error codes & ledger/mail, realm.announce)
   - Kristal Nobeti (nobet.join reg window, mode lock, nobet.leave non-refund & mode unlock, NBT-05 weekMax=1)
   - Achievements (syncAch -> state.ach.t & notif.list), title.set, collection.claim, wheel.spin, cal.claim (n7 + m28), online.tick/claim
-  - Promo code (promo.redeem runtime FNV-1a solver -> bad-code, success, used-code repeat & 2nd char)
+  - Promo code: yalniz red yolu (cozucu devirde kaldirildi; basari yolu BLOCKED)
   - Ahir, Han, Maden, Balik, boss.exchange
   - Chromium UI load verification on 06's progressed snapshot_final.json
 """
@@ -165,35 +165,6 @@ console.log(JSON.stringify({ started: true, moves: acts.length, over: r.over, fi
         capture_output=True, text=True, check=True, timeout=120,
     )
     return json.loads(p.stdout.strip().splitlines()[-1])
-
-
-def solve_promo_code_3r8rv2():
-    script = r"""
-import { promoKey } from '/tmp/korant_runtime/oyun-son/shared/promo.js';
-const target = '3r8rv2';
-const AB = 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789', P = 16777619;
-let inv = P;
-for (let i = 0; i < 5; i++) inv = Math.imul(inv, 2 - Math.imul(P, inv));
-const fwd = new Map();
-const hedef = parseInt(target, 36) | 0;
-for (const a of AB) for (const b of AB) for (const c of AB) for (const d of AB) {
-  let x = 2166136261 | 0;
-  for (const ch of [a, b, c, d]) x = Math.imul(x ^ ch.charCodeAt(0), P);
-  fwd.set(x, a + b + c + d);
-}
-for (const a of AB) for (const b of AB) for (const c of AB) for (const d of AB) {
-  let x = hedef;
-  for (const ch of [d, c, b, a]) x = Math.imul(x, inv) ^ ch.charCodeAt(0);
-  const pre = fwd.get(x | 0);
-  if (pre) {
-    const code = pre + a + b + c + d;
-    if (promoKey(code) === target) { console.log(code); process.exit(0); }
-  }
-}
-process.exit(1);
-"""
-    p = subprocess.run(['node', '-e', script], capture_output=True, text=True, check=True, timeout=30)
-    return p.stdout.strip().splitlines()[-1]
 
 
 def click_vis(page, selector, timeout=6000):
@@ -602,26 +573,21 @@ def main():
         }
 
         # ---------------- 6. PROMO REDEEM ----------------
-        promo_code = solve_promo_code_3r8rv2()
+        # Devir duzeltmesi (13.12): urunun gizli tuttugu gercek promosyon kodunu ozetinden geri cozmek
+        # "gercek kullanici kodu yok / yalniz yetkili izole fixture" kuralina aykiri. Cozucu kaldirildi.
+        # Yalniz gecersiz kod yolu dogal olarak sinanir; basarili/tekrar/ikinci karakter yolu BLOCKED.
         tok_p = auth_reg('ust_promo1')
         char_create(tok_p, 'PromoBir', race='sancak', cls='warrior')
-        _, p_pre = get_player_state('promobir')
         p_bad = act(tok_p, 'promo.redeem', code='OLMAYANKOD')
-        p_ok = act(tok_p, 'promo.redeem', code=promo_code)
-        p_dup1 = act(tok_p, 'promo.redeem', code=promo_code)
-        _, p_post = get_player_state('promobir')
-        # Second character on same account
-        char_create(tok_p, 'PromoIki', race='ocak', cls='mage')
-        p_dup2 = act(tok_p, 'promo.redeem', code=promo_code)
-
+        p_short = act(tok_p, 'promo.redeem', code='AB')
         out['modules']['promo_redeem'] = {
-            'kind': 'DOGAL_CANLI',
+            'kind': 'DOGAL_CANLI_YALNIZ_RED_YOLU',
+            'bad_code_http': p_bad['status'],
             'bad_code_err': p_bad['body'].get('code'),
-            'valid_redeem_ok': bool(p_ok['body'].get('ok')),
-            'yakut_delta': (p_post.get('yakut', 0) - p_pre.get('yakut', 0)),
-            'stone1_delta': (p_post.get('stones', {}).get('1', 0) - p_pre.get('stones', {}).get('1', 0)),
-            'same_char_repeat_err': p_dup1['body'].get('code'),
-            'second_char_same_acct_err': p_dup2['body'].get('code'),
+            'short_code_err': p_short['body'].get('code'),
+            'valid_redeem': 'BLOCKED: yetkili izole test kodu yok; gercek kod cozulmedi/kullanilmadi',
+            'same_char_repeat': 'BLOCKED (ayni neden)',
+            'second_char_same_acct': 'BLOCKED (ayni neden)',
         }
 
         # ---------------- 7. CHROMIUM UI CHECK ON 06's snapshot_final.json ----------------

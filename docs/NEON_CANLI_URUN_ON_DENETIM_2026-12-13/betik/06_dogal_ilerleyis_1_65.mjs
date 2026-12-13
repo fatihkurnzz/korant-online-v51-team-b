@@ -28,7 +28,7 @@ const DB_URL = 'postgres://korant_audit:korant_audit@127.0.0.1:5432/korant_neon_
 const PORT = 18087;
 const CTRL_PORT = 18097;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
-const MAX_WALL_MS = 240_000;
+const MAX_WALL_MS = +(process.env.MAX_WALL_MS || 240_000); // devir: proje kurali yapay sure tavani yok; env ile genisletilebilir
 
 function checkPortFree(port) {
   return new Promise(resolve => {

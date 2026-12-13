@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 REPO = Path('/home/antigravity/fatihkurnzz/korant-online-v51-team-b')
 RUNTIME = Path('/tmp/korant_runtime')
-OUT_DIR = REPO / 'docs/NEON_CANLI_URUN_ON_DENETIM_2026-12-13/kanit/02_ftue'
+OUT_DIR = REPO / 'docs/NEON_CANLI_URUN_ON_DENETIM_2026-12-13/kanit' / os.environ.get('FTUE_OUT', '02_ftue_devam')  # devir: Neon ozgun 02_ftue/ korunur
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 BETIK_DIR = REPO / 'docs/NEON_CANLI_URUN_ON_DENETIM_2026-12-13/betik'
 DB_URL = 'postgres://korant_audit:korant_audit@127.0.0.1:5432/korant_neon_audit'
