@@ -1,0 +1,15 @@
+alan,pass,fail,sinir
+Hesap ve karakter,28,0,iki halk uc yuva; charOp MemoryStore
+Hizli Av,18,0,yuksek seviye kusam; gercek av
+Kesif,76,0,bes sure iki halk; kontrollu zaman
+Gunluk gorev,48,0,sayac fiksturu
+Haftalik gorev,36,0,sayac fiksturu
+Aylik gorev,32,0,sayac fiksturu
+Odeme katalog kart,14,0,yerel fikstur; gercek odeme yok
+Premium,8,0,Bronz fikstur yakutu
+Ors arti basma,6,0,kontrollu RNG; oran testi degil
+Ulus,16,0,adaylik oy harita; secim sonucu degil
+Karargah,50,0,5 tesis ilk seviye
+Gunluk bonus token,16,0,6/10 7/10 ve tavan; UI rozet degil
+Premium bekleme,10,0,bekleme fiksturu; uc hak ve gun donumu
+Kesif eski iptal,0,2,P8U-007-CANCEL; VM ve dispatch
