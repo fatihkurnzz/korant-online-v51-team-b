@@ -1,0 +1,361 @@
+{
+ "tur": "pg",
+ "satir": [
+  {
+   "ad": "İksir alımı (Tüccar)",
+   "type": "npc.pot",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "akce": [
+     5000000,
+     4999725
+    ],
+    "hp": [
+     5,
+     6
+    ]
+   },
+   "ikinciFark": {
+    "akce": [
+     4999725,
+     4999450
+    ],
+    "hp": [
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "ad": "Tüccar malı (malzeme)",
+   "type": "npc.buy",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "akce": [
+     4999450,
+     4998550
+    ],
+    "toz": [
+     100000,
+     100020
+    ]
+   },
+   "ikinciFark": {
+    "akce": [
+     4998550,
+     4997650
+    ],
+    "toz": [
+     100020,
+     100040
+    ]
+   }
+  },
+  {
+   "ad": "Tüccar malı (silah)",
+   "type": "npc.buy",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "akce": [
+     4997650,
+     4997230
+    ],
+    "items": [
+     0,
+     1
+    ]
+   },
+   "ikinciFark": {
+    "akce": [
+     4997230,
+     4996810
+    ],
+    "items": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "ad": "Yakut dükkânı",
+   "type": "shop.buy",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "yakut": [
+     5000,
+     4970
+    ],
+    "energy": [
+     50,
+     110
+    ]
+   },
+   "ikinciFark": {
+    "yakut": [
+     4970,
+     4940
+    ],
+    "energy": [
+     110,
+     170
+    ]
+   }
+  },
+  {
+   "ad": "Karaborsa rafı",
+   "type": "karaborsa.buy",
+   "sinif": "TEK",
+   "ilk": "ok",
+   "ikinci": "sold",
+   "ilkFark": {
+    "yakut": [
+     4940,
+     4861
+    ],
+    "items": [
+     2,
+     3
+    ]
+   },
+   "ikinciFark": {}
+  },
+  {
+   "ad": "Han çorbası",
+   "type": "han.drink",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "akce": [
+     4996810,
+     4996310
+    ],
+    "energy": [
+     10,
+     45
+    ]
+   },
+   "ikinciFark": {
+    "akce": [
+     4996310,
+     4995810
+    ],
+    "energy": [
+     45,
+     80
+    ]
+   }
+  },
+  {
+   "ad": "Çark (parça)",
+   "type": "wheel.spin",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "items": [
+     3,
+     4
+    ],
+    "shards": [
+     "{\"kor\":100,\"ayaz\":100,\"simsek\":100}",
+     "{\"kor\":90,\"ayaz\":100,\"simsek\":100}"
+    ]
+   },
+   "ikinciFark": {
+    "stones": [
+     "[100,100,100]",
+     "[100,103,100]"
+    ],
+    "shards": [
+     "{\"kor\":90,\"ayaz\":100,\"simsek\":100}",
+     "{\"kor\":80,\"ayaz\":100,\"simsek\":100}"
+    ]
+   }
+  },
+  {
+   "ad": "Örs taşı üretimi",
+   "type": "anvil.craft",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "akce": [
+     4995810,
+     4995610
+    ],
+    "stones": [
+     "[100,103,100]",
+     "[101,103,100]"
+    ],
+    "toz": [
+     100040,
+     100030
+    ]
+   },
+   "ikinciFark": {
+    "akce": [
+     4995610,
+     4995410
+    ],
+    "stones": [
+     "[101,103,100]",
+     "[102,103,100]"
+    ],
+    "toz": [
+     100030,
+     100020
+    ]
+   }
+  },
+  {
+   "ad": "Günlük giriş ödülü",
+   "type": "daily.gift",
+   "sinif": "TEK",
+   "ilk": "ok",
+   "ikinci": "claimed",
+   "ilkFark": {
+    "akce": [
+     4995410,
+     4996810
+    ],
+    "yakut": [
+     4861,
+     4872
+    ],
+    "energy": [
+     80,
+     100
+    ],
+    "gift": [
+     false,
+     true
+    ]
+   },
+   "ikinciFark": {}
+  },
+  {
+   "ad": "Eşya satışı (Tüccar)",
+   "type": "item.sell",
+   "sinif": "TEK",
+   "ilk": "ok",
+   "ikinci": "no-item",
+   "ilkFark": {
+    "akce": [
+     4996810,
+     4998410
+    ],
+    "items": [
+     4,
+     3
+    ]
+   },
+   "ikinciFark": {}
+  },
+  {
+   "ad": "Eşya parçalama",
+   "type": "item.dismantle",
+   "sinif": "TEK",
+   "ilk": "ok",
+   "ikinci": "no-item",
+   "ilkFark": {
+    "items": [
+     3,
+     2
+    ],
+    "toz": [
+     100020,
+     100044
+    ]
+   },
+   "ikinciFark": {}
+  },
+  {
+   "ad": "Klan bağışı",
+   "type": "clan.donate",
+   "sinif": "CIFT",
+   "ilk": "ok",
+   "ikinci": "ok",
+   "ilkFark": {
+    "akce": [
+     4995000,
+     4994000
+    ]
+   },
+   "ikinciFark": {
+    "akce": [
+     4994000,
+     4993000
+    ]
+   }
+  },
+  {
+   "ad": "Pazara ilan",
+   "type": "market.sell",
+   "sinif": "TEK",
+   "ilk": "ok",
+   "ikinci": "no-item",
+   "ilkFark": {
+    "akce": [
+     5000000,
+     4999995
+    ],
+    "items": [
+     1,
+     0
+    ]
+   },
+   "ikinciFark": {}
+  },
+  {
+   "ad": "Pazardan alım",
+   "type": "market.buy",
+   "sinif": "ATLANDI",
+   "ilk": "no-listing",
+   "ikinci": "no-listing",
+   "ilkFark": {},
+   "ikinciFark": {},
+   "neden": "Bu ilan artık yok."
+  },
+  {
+   "ad": "Posta ödülü talebi",
+   "type": "mail.claim",
+   "sinif": "TEK",
+   "ilk": "ok",
+   "ikinci": "no-mail",
+   "ilkFark": {
+    "akce": [
+     4993000,
+     4993500
+    ],
+    "energy": [
+     50,
+     80
+    ],
+    "stones": [
+     "[100,100,100]",
+     "[102,100,100]"
+    ],
+    "welcome": [
+     false,
+     true
+    ]
+   },
+   "ikinciFark": {}
+  }
+ ],
+ "hatalar": [],
+ "ozet": {
+  "CIFT": 8,
+  "TEK": 6,
+  "ATLANDI": 1
+ }
+}
