@@ -48,3 +48,6 @@
 
 ## 13.12 — NBT-02 ölçüldü
 - `nobet/betik/nbt02.mjs` mem+PG (RC 0/0): dürüst oda pw=3, lobiden çekilme + 3 paralel tekli savaş pw=12, enerji 0 → NBT-02 ORTA FAIL (T11). PG kümesi /tmp/pgk/nbt02 durduruldu.
+
+## 13.12 — OPUS2 tamam
+- `opus2/` (6 betik, 11 ham kanıt, mem+PG). T-listesi deltası: T01/T02/T09/T10/T13 + yeni T22. PG kümesi `/tmp/pgk/opus2` durduruldu. Ürün kopyası koşu sonrası bd6491ac ile `diff -r` boş.

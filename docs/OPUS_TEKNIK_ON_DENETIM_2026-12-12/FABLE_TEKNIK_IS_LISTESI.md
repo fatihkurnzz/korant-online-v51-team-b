@@ -1,5 +1,7 @@
 # Fable — teknik iş listesi (Opus ağır teknik ön denetimden, mükerrersiz)
 
+> **13.12 OPUS2 deltası:** T01 (DS-21 seçim belgesi), T02 (KRT-01: 8/14 işlem yeniden gönderimde çift), T09 (PST-01 kişisel posta), T10 (DS-23 klan gücü), T13 (UZN-05 → BILGI), **yeni T22** (NBT-04/05). Çürütülenler en sonda. Ayrıntı `opus2/RAPOR.md`.
+
 13.12.2026 · Kaynak: `claude/clever-mayer-klxexg` → `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/`. **P8 kabulü değildir.** Düzeltme yapılmadı; bu liste Fable'ın grafik tesliminden sonraki grafik dışı geliştirme görevine doğrudan eklenmek içindir.
 
 ## Kaynak SHA ve geçerlilik
@@ -20,12 +22,14 @@ Her iş: **Bulgular** (alt rapor kimlikleri) · **Önem** · **Yer** · **Beklen
 - Tekrar: `opus_cekirdek/` `sohbet_cekisme.mjs 30`; `ekonomi/` `eko-cekisme.mjs pg`; `odul/` `odl-hafta-yuk.mjs pg 40`; `hisar/` `hsr-sicak.mjs pg 20 [istemci]`.
 - Kanıt: `opus_cekirdek/kanit/`, `ekonomi/kanit/08_cekisme_pg.log`, `odul/kanit/`, `hisar/kanit/sicak_pg_*.json`.
 - Çözüm: sunucuda artan rastgele bekleme + daha çok deneme; sayaç/budama/klan katkısını sıcak belgeden ayır (ekleme-yalnız alt belgeler, `tax` deseni); istemcide `conflict`'i yeniden dene (özellikle `battle.finish`).
+- **OPUS2 (13.12) yeni senaryo — DS-21 seçim belgesi:** `elect/<hafta>:<ırk>` (`realmops.js:297-311`) aynı sıcak belge davranışında: PG 2 sunucuda 30 eşzamanlı oyun 17'si, tek yeniden denemede 9'u daha, hafta dönümünde 18/30 `conflict` (bütünlük PASS). Tekrar: `opus2/` `node betik/ds21_oy.mjs pg 30`; kanıt `opus2/kanit/ds21_oy_pg.log`. Fable sonrası: `conflict` = 0 ya da istemci yeniden denemesiyle bütün oylar sayılmalı.
 
 ### T02 — İstek kimliği (idempotency) yok; yanıtı kaybolan işlem iki kez uygulanıyor (YUKSEK)
 - Bulgular: KAY-02 (+ KAY-06, KAY-08 aynı aile).
 - Yer: `sunucu/sunucu.mjs:105-110`, `js/api.js`.
 - Gerçek: yanıtı düşen Tüccar alımı yeniden gönderilince iksir +20, akçe −300 iki kez. Tekrar: `kayit/` `SPORT=18436 node betik/t4_sunucu_ag.js . out.json` (PG: `DATABASE_URL=…`). Kanıt: `kayit/kanit/`.
 - Çözüm: istemci her `act` için istek kimliği üretsin; sunucu oyuncu başına son N sonucu saklayıp tekrarı aynı yanıtla dönsün.
+- **OPUS2 (13.12) kapsam genişlemesi — KRT-01:** yanıt kaybı/20 sn zaman aşımı sonrası yeniden gönderimde **8/14 işlem ikinci kez uygulanıyor**: `npc.pot`, `npc.buy` (malzeme ve silah), `shop.buy`, `han.drink`, `wheel.spin`, `anvil.craft`, `clan.donate`; kimliğe bağlı `karaborsa.buy`, `daily.gift`, `item.sell`, `item.dismantle`, `market.sell`, `mail.claim` tek. Tekrar: `opus2/` `node betik/kurtarma.mjs mem|pg` (RC 0/0); kanıt `opus2/kanit/kurtarma_*.json`. Fable sonrası: bütün satırlar TEK; ölçülmeyenler (`ahir.feed`, `npc.scroll`, `clan.buy`, `anvil.upgrade/reforge`, `skill.add`, `market.buy`) eklenmeli.
 
 ### T03 — Savaş/oda hamle kaydı tavansız ve doğrulamasız (YUKSEK/ORTA)
 - Bulgular: SAV-01 (YUKSEK), SAV-04, SAV-05, SAV-02.
@@ -61,9 +65,11 @@ Her iş: **Bulgular** (alt rapor kimlikleri) · **Önem** · **Yer** · **Beklen
 - Gerçek: yasaklı hesap diğer/yeni karakterle oynuyor; 3 karakter → 3 Başbuğ oyu; **susturulmuş Başbuğ bütün ırka ulus postası gönderdi** (aynı anda `realm.announce` ve sohbet `muted`); yasaklı Başbuğ görevde kalıyor.
 - Tekrar: `istemci/` `timeout 300 node betik/hesap.mjs`; `opus_cekirdek/` `oy_hesap.mjs`; `uzun/` `DATABASE_URL=… PORT=8862 node betik/ferman.mjs` → `yetki.susturulmus_mailnation ok:true`. Kanıt: `istemci/kanit/hesap.json`, `uzun/kanit/ferman/ferman.json`.
 - Çözüm: yasak/susturma/oy/hisar hakkı için hesap anahtarlı kayıt; `mail.nation` başına `mute` denetimi; yasakta Başbuğluğu düşür (ürün kararı).
+- **OPUS2 (13.12) yeni bulgu — PST-01 (ORTA):** kişisel posta `mail.send` (`world.js:118-129`) susturma, engel listesi ve spam denetimini uygulamıyor; `mail.list` engellenen göndereni süzmüyor. Susturulmuş oyuncu 12/12 posta gönderdi; engellenen oyuncunun postası ulaştı ve listede görünüyor; aynı metin 8 kez cezasız (mem+PG). Tekrar: `opus2/` `node betik/mail_susturma.mjs mem|pg` (RC 0/0). Çözüm: `mail.send`/`mail.nation` için `chatGate` benzeri ortak kapı (`social.js:64-90`), `mail.list`'te `blockedIds` süzgeci; hangi denetimin postaya uygulanacağı ürün kararı.
 
 ### T10 — Hayalet klan üyeliği (ORTA)
 - Bulgular: EKO-01. Yer: `shared/clanrules.js:204-225,278,298`. Gerçek: kabul edilmiş başvuru varken `clan.join/create` → oyuncu iki klan listesinde, reislik hayalete geçiyor. Tekrar: `ekonomi/` `node betik/eko-s5-sirali.mjs mem`; `eko-saldiri.mjs <mem|file|pg> S5`. Çözüm: katılımda bekleyen başvuruları geçersiz kıl, üyelik tek kaynaktan (oyuncu `p.clan`) doğrulansın.
+- **OPUS2 (13.12) yeni senaryo — DS-23:** hayalet üyenin gücü iki klanın gücüne de ekleniyor (X +1.148, Y +1.154; `clanrules.js:46-47` `clanPower`), klan sıralaması ve Hisar aday sorgusu (`hisarops.js:71`, T07) bu değeri kullanıyor. Meydan sezonu bireysel; sezon çift sayımı yok (DS-23 öncülü çürüdü). Tekrar: `opus2/` `node betik/ds23_klan.mjs mem|pg` (RC 0/0). Fable sonrası: hayalet üye oluşmamalı; oluşmuş kayıtlar göçle tek klana indirilmeli.
 
 ### T11 — Çekilme kaçışları (ORTA)
 - Bulgular: SRI-01 (tekli Kristal Nöbeti `battle.abandon` cezasız), MYD-03, **NBT-02 (ORTA, 13.12 ölçüldü)**.
@@ -85,6 +91,7 @@ Her iş: **Bulgular** (alt rapor kimlikleri) · **Önem** · **Yer** · **Beklen
 - Gerçek: 60 sn çevrimdışı ya da 20 sn sunucu kesintisinde bağlantı dönse de istemci savaşı bırakıyor, ana ekranda terk ediyor (enerji yanıyor); çevrimdışıyken 60 sn'de 23 bildirim, 5 dk'da 77 istek; oturum devrinde bekleyen `run()` 25 sn dönmüyor; 401'de giriş ekranı yok; 429'da "Sunucuya ulaşılamadı".
 - Tekrar: `uzun/` `DATABASE_URL=… SPORT=8863 node betik/ag.js out.json s5,s6,s2,s3,s8`; `kayit/` `t4_sunucu_ag.js`. Kanıt: `uzun/kanit/ag/ag.json`, `kayit/kanit/`.
 - Çözüm: savaşı kesinti boyunca koru ve kuyruğu sürdür; otomatik terk yerine "Savaşa dön / Terk et"; çevrimdışı algısı + artan bekleme + tek şerit; 401'de giriş ekranı; 409/429'a özgü metin ve bekleyen sözlerin çözülmesi.
+- **OPUS2 (13.12):** UZN-05 kök satırı `api.js:38-41,62,197,216` — kilitte bekleyen çağrılar bilerek `never()` ile asılı; **BILGI'ye indirildi (tasarım)**, iş gerektirmez.
 
 ### T14 — Eksik içerik kimliğinde hesap kilidi (ORTA, REV04: BELKI)
 - Bulgular: KAY-05. Yer: `shared/items.js:721`. Gerçek: kuşanılı eşyanın tabanı içerikten kalkarsa `itemScore` null, `/api/me` 500. Tekrar: `kayit/` `node betik/b1b_yigin.mjs oyun-son`. Çözüm: bilinmeyen tabanı güvenli yer tutucuya göç ettir. REV04 eşya kimlikleri kaldırılırsa tetiklenir → grafik tesliminden sonra eski kayıtlarla `ping` denetimi.
@@ -110,6 +117,22 @@ Her iş: **Bulgular** (alt rapor kimlikleri) · **Önem** · **Yer** · **Beklen
 
 ### T21 — Nöbet ortak oda küçükleri (DUSUK/BILGI)
 - NBT-01 (kopuk/AFK üye tam pay + sandık; ürün kararı), NBT-03 (ortak odada `dd_oto` Otomatik'i açmıyor). Tekrar: `nobet/` `kopma.mjs mem|pg` (K1), `tarayici_kopma.mjs` vs `tarayici_kopma2.mjs`.
+
+
+### T22 — Kristal Nöbeti: alınmamış sandık yeni katılımda kayboluyor; yeniden katılım sınırları (ORTA) — OPUS2 yeni
+- Bulgular: **NBT-04 (ORTA)**, **NBT-05 (DUSUK)**. Kaynak SHA bd6491ac (ölçüm doğrudan bu ağaçta).
+- Yer: `shared/nobet.js:300-311` (`nobet.join` önceki `p.nobet`'i koşulsuz ezer), `:328-339` (`nobet.claim` yalnız güncel kayıt), `:263` (`mySlot` 6 sa penceresi), `js/ui-nobet.js:38,43-45`.
+- Beklenen: kazanılmış sandık yeni nöbete katılımda kaybolmamalı; arayüz kuralı ("her 20 dakikada bir") ile katılım olanağı tutarlı olmalı.
+- Gerçek (mem+PG, 2 sunucu): S1 gerçekten kazanıldı; sandığını almadan S2'ye katılan A'nın mavi sandığı kayboldu (talepler S2'ye gidiyor); 6 sa 15 dk sonra arayüz eski sandığı gizleyip yeni kaydı sunuyor, bu yolu izleyen D'nin sandığı kayboldu (C yalnız API ile alabildi). Arayüz nöbet sonrası 6 sa 15 dk katılım sunmuyor, API 20 dk'da kabul ediyor; bırakılan kayıt aynı dilime "zaten kayıtlısın" ile geri alınamıyor. 12 paralel katılımda ücret tek (PASS); iadesizlik sözleşme gereği (`ui-nobet.js:64`).
+- Tekrar: `opus2/` `node betik/nbt_ucret.mjs mem` / `DATABASE_URL=… node betik/nbt_ucret.mjs pg` (RC 0/0); kanıt `opus2/kanit/nbt_ucret_*.log`.
+- Çözüm: `nobet.join`'de alınmamış kazanılmış sandığı önce ver/postala ya da `pending-chest` ile reddet; görünüm alınmamış sandığı süresiz göstersin; sonuç ekranında "Sıradaki nöbet" katılımı (ürün kararı); bırakılan kayıt için açık ret metni. Fable sonrası: U3/U4'te A ve D sandığını alabilmeli.
+- Bağımsızlık: bu oturum nöbet kodunu yazmadı.
+
+### Çürütülen DeepSeek öncülleri (iş açılmaz) — OPUS2
+- DS-12 ortak RNG: savaş ve ödül bağımsız kaynaklar; 35 savaşta ödül akışı ve ek çekilişler savaşı değiştirmedi (`opus2/kanit/ds12_rng.json`).
+- DS-14 "100k iadesiz": sözleşme gereği; ücret paralelde tek.
+- DS-22 FileStore + ikinci sekme: farklı kipler (`api.js:188`); T04 ve T05 ayrı kalır.
+- DS-23 sezon çift sayımı: sezon bireysel; gerçek bağ klan gücünde (T10 senaryosu).
 
 ---
 Kapsam dışı (bu listede yok): grafik, SSIM, görsel puan, ses dinleme/oynanış hissi, gerçek Yapıt ve B4 performansı (nihai ürün adayında).

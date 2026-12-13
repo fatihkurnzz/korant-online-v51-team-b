@@ -32,6 +32,7 @@
 | [`hisar/`](hisar/RAPOR.md) | 13.12: Hisar gerçek penceresi, PG/FileStore klan yarışları, hisar/vergi yetkisi | HSR- |
 | [`uzun/`](uzun/RAPOR.md) | 13.12: 33 dk istemci, gerçek ağ kopması, 429 sonrası savaş, kaynak.html, ferman/ulus XSS | UZN- |
 | [`ek_kapsam/`](ek_kapsam/RAPOR.md) | 13.12: PG güvenlik alt testi, çok sunucu freni, JSC/SpiderMonkey, ses yeniden üretimi | FRN-, SES-11 |
+| [`opus2/`](opus2/RAPOR.md) | 13.12 OPUS2: DeepSeek DS-12/14/21/22/23 öncül doğrulama, Nöbet ücret/yeniden katılım, kişisel posta, işlem kurtarma, UZN-05 kökü | NBT-04/05, PST-01, KRT-01 |
 | [`regresyon/`](regresyon/RAPOR.md) | Tam regresyon (`test/calistir.sh` ± tarayıcı), PG sunucu testleri, test güvenilirliği, mutasyon | REG- |
 
 Her bulgunun dosya:satır, tekrar komutu, beklenen/gerçek, ham kanıt yolu, kök neden ve öneri ayrıntısı ilgili alt rapordadır. Koordinatör doğrulamaları her alt raporun sonunda "Koordinatör doğrulaması" bölümündedir.
@@ -69,6 +70,9 @@ KRITIK bulgu yok. Ölçülen kapsamda **para/eşya çoğaltma, çift ödül veya
 | 16b | SRI-02 | DUSUK | FAIL (ölçüm) | `quick.info` (salt-okur, bedelsiz) her çağrıda 5 tam savaş oynatıyor: 10–23 ms/istek; tek adres freni içinde 0,3–0,5 CPU-sn/sn | `shared/kesifops.js:73-89` | HAYIR |
 | 16c | YTK-04..07 | DUSUK | FAIL (canlı) | Kayıt freni 6/saat/adres (CGNAT); atılan üyede `p.clan` ve karargâh bonusları bir sonraki ping'e dek kalıyor; dağılan klan ittifakta yer tutuyor; dolu yardımcı yuvasında devir metni yanlış ("Yardımcı olacaksın" → Kıdemli) | `auth.mjs:30`, `clanrules.js`, `hisarops.js`, `js/ui-klan.js:189` | HAYIR |
 | 16e | HSR-02, FRN-01, UZN-02, UZN-04, UZN-05 | DUSUK | FAIL (canlı) | Hisar çözüm anı finish↔settle yarışı (PG 12/15); frenler örnek başına — 2 örnekte kayıt 6→12, hatalı giriş 8→16, API 80→163; çevrimdışı bildirim seli; yasaklı Başbuğ görevde; oturum devrinde asılı `run()` | `modes.js:608`, `auth.mjs:17-31`, `sunucu.mjs:84-86`, `js/api.js` | HAYIR |
+| 9k | NBT-04 | ORTA | FAIL (canlı, mem+PG) | Kazanılmış ama alınmamış nöbet sandığı yeni nöbete katılınca kayboluyor (arayüz 6 sa sonra bu yolu sunuyor) | `nobet.js:263,300-311,328-339` | HAYIR |
+| 9l | PST-01 | ORTA | FAIL (canlı, mem+PG) | Kişisel posta susturma, engel listesi ve spam denetimini aşıyor | `world.js:118-129,142-153` | HAYIR |
+| 2b | KRT-01 (= KAY-02 kapsamı) | YUKSEK | FAIL (canlı, mem+PG) | Yanıt kaybı/zaman aşımında yeniden gönderilen 14 işlemin 8'i iki kez uygulanıyor (iksir, Tüccar, dükkân, Han, çark, örs taşı, klan bağışı) | `sunucu.mjs:105-110`, `api.js:51`, `ui-core.js:73` | HAYIR |
 | 9j | NBT-02 | ORTA | FAIL (canlı, mem+PG, 2 sunucu) | Lobiden çekilen oyuncunun kahramanı odada yapay müttefik olarak savaşırken oyuncu eşzamanlı tekli nöbet savaşları açıyor; ikisi de partiye yazılıyor (dürüst `pw`=3 → 12, enerji 0). Ödül çoğaltmıyor, nöbet katkısını katlıyor | `coop.js:300`, `nobet.js:264-276,290-295` | HAYIR |
 | 16f | NBT-01, NBT-03, SES-11, HSR-04..06 | DUSUK/BILGI | Ölçüm | AFK ortak oda üyesine tam pay; ortak odada `dd_oto` uygulanmıyor; Neon teslimindeki 4 NPC sesi karması farklı; karakter başına hisar hakkı | `coop.js:287-300`, `modes.js:506-520` | HAYIR |
 | 17 | OPUS-03/EKO-04/IST-04 | DUSUK | Canlı doğrulandı | Tek oturum/eski sürüm kilidi başlıksız istekte atlanıyor (tasarım) | `shared/guard.js:93-99` | HAYIR |
@@ -161,3 +165,12 @@ Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamı�
 - **UZN** (`uzun/`): 33 dk PG oturumu bellek plato, 429 sonrası savaş PASS, kaynak.html eşdeğer, ferman/ulus XSS PASS. UZN-03 ORTA (susturulmuş Başbuğ ulus postası), UZN-01 ORTA (KAY-07/12 canlı teyit), UZN-02/04/05 DUSUK.
 - **Ek kapsam** (`ek_kapsam/`): PG güvenlik alt testi 30/30 skip 0; FRN-01 DUSUK; JSC/SpiderMonkey determinizmi PASS; ses yeniden üretimi ölçüm PASS / tam üretim BLOCKED; SES-11 BILGI.
 - Yeni KRITIK/YUKSEK bulgu yok. Yeni ORTA: HSR-01, UZN-01, UZN-03, NBT-02. Bağımsızlık: bu oturum NBT/HSR/UZN/FRN konusu ürün kodunu yazmadı; geçmiş Opus savaş/denge katkılarına (team-b/opus-balance) bağımsız kabul verilmedi ve bu raporda denge hükmü yok.
+
+## 9. OPUS2 (13.12, ürün bd6491ac) — DeepSeek öncülleri ve açık sınırlar
+- Görev `team-b/integration` `DEEPSEEK_26_HIPOTEZ_VE_DEVAM_GOREVLERI_2026-12-13.md` §OPUS2; pinler doğrulandı; önceki ölçümler yeniden başlatılmadı.
+- **Çürütülen öncüller:** DS-12 (ortak RNG yok; 35 savaşta ödül akışı savaşı değiştirmedi), DS-14 "iadesiz" (sözleşme), DS-22 (farklı kipler, `api.js:188`), DS-23 sezon kısmı (sezon bireysel).
+- **Yeni gerçek bulgular:** NBT-04 ORTA, NBT-05 DUSUK (T22), PST-01 ORTA (T09), KRT-01 YUKSEK kapsam (T02).
+- **Mevcut işlere yeni senaryo:** DS-21 → T01 (seçim belgesi `elect`, PG %57–60 `conflict`, bütünlük PASS); DS-23 → T10 (hayalet üye gücü iki klanda).
+- **Düzeltilen:** UZN-05 → BILGI (tasarım, `api.js:38-41,62`).
+- KRITIK yok; ölçülen kapsamda para/eşya çoğaltma veya çift ödül yok (KRT-01 çift harcama + çift ürün: oyuncu aleyhine, istem dışı).
+

@@ -78,3 +78,18 @@ KRITIK bulgu yok. Ölçülen kapsamda para/eşya çoğaltma, çift ödül, çift
 - Nihai ses dinleme, oynanış hissi, gerçek Yapıt (iframe) ortamı ve B4 performansı.
 - REV04'ten etkilenebilecek yeniden doğrulamalar: REG-01 (paket/stil/ses_denetim), KAY-05 (eşya kimlikleri), SAV-04 istemci yolu (`combat.js`), BEL-03 istemci belleği ve XSS istemci şablonları (`esc()` statik taraması), SW/paketleyici çıktısı (IST-02/06), ses dosyaları değişirse SES-01.
 - Nihai SHA'da §4.1 koşulu: `git diff --name-only bd6491ac <nihai> -- oyun-son/shared sunucu test/sunucu test/uyum` boşsa sunucu kanıtları aynen geçerli; değilse değişen dosyaların bulgu/PASS'leri yeniden koşulur.
+
+## F. OPUS2 (13.12) — hedefli ek sınır denetimi (`opus2/RAPOR.md`)
+| Kontrol | Durum |
+|---|---|
+| DS-12 savaş/ödül RNG bağımlılığı | **PASS / öncül çürütüldü** (35 savaş, 854 hamle) |
+| Nöbet ücreti paralel tahsil (12×, 2 sunucu) | **PASS** (mem+PG) |
+| Nöbet: alınmamış sandık + yeni katılım | **FAIL — NBT-04 ORTA** (mem+PG) |
+| Nöbet yeniden katılım sınırları | **FAIL — NBT-05 DUSUK** |
+| DS-21 oy/yasak/nüfus bütünlüğü | **PASS** (mem+PG); oy `conflict` %57–60 → T01 senaryosu |
+| DS-22 FileStore + ikinci sekme birleşimi | **Öncül çürütüldü** (farklı kipler; T04/T05 korunur) |
+| DS-23 çift klan + sezon | Sezon öncülü çürütüldü; klan gücü çift sayımı → T10 senaryosu |
+| UZN-05 asılı çağrı | Kök bulundu → **BILGI (tasarım)** |
+| Kişisel posta susturma/engel/spam | **FAIL — PST-01 ORTA** (mem+PG) |
+| İşlem kurtarma (yeniden gönderim) | **FAIL — KRT-01** (8/14 çift; T02 genişlemesi); `market.buy` ölçülmedi |
+

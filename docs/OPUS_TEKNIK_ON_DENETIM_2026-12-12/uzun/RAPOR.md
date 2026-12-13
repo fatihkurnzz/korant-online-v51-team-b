@@ -12,7 +12,7 @@
 | UZN-02 | DUSUK | FAIL (canlı) | Çevrimdışıyken istemci yoklamayı beklemesiz sürdürüyor ve her hatada aynı bildirimi basıyor: 60 sn'de 23 "Sunucuya ulaşılamadı", 5 dk'da 77 başarısız istek; çevrimdışı algısı/geri çekilme yok | `js/api.js` yoklama döngüleri |
 | UZN-03 | ORTA | FAIL (canlı HTTP) + kaynak doğrulandı | **Susturulmuş Başbuğ ulus postası gönderebiliyor** (`mail.nation` susturma denetlemiyor; aynı oyuncunun `realm.announce` ve sohbeti `muted` ile reddediliyor) → yaptırım altındaki oyuncu bütün ırkın posta kutusuna günde bir yayın yapabiliyor | `shared/world.js:130-136` |
 | UZN-04 | DUSUK | Ölçüldü (canlı) | Yasaklanan Başbuğ görevde kalıyor (`realm.view` hâlâ sahip gösteriyor, son ferman sabit); hafta sonuna dek ırkın Başbuğ işlevleri (ferman, ulufe, ulus postası) işlemez | `shared/realmops.js` (rulersNow) |
-| UZN-05 | DUSUK | Ölçüldü (canlı) | Oturum devrinde (başka cihaz girişi) ilk sekmedeki bekleyen `run()` 25 sn içinde dönmedi; ekran uyarısı ("Hesabın başka bir cihazda açıldı") ve kilit doğru | `js/api.js` 409 `session` yolu |
+| UZN-05 | ~~DUSUK~~ → BILGI (13.12 OPUS2: tasarım, `api.js:38-41,62`) | Ölçüldü (canlı) | Oturum devrinde (başka cihaz girişi) ilk sekmedeki bekleyen `run()` 25 sn içinde dönmedi; ekran uyarısı ("Hesabın başka bir cihazda açıldı") ve kilit doğru | `js/api.js` 409 `session` yolu |
 | (KAY-10 teyidi) | DUSUK | Canlı teyit | Çıkış sonrası 401: giriş ekranı açılmıyor, jeton localStorage'da kalıyor | mevcut KAY-10 |
 | (YTK-03 teyidi) | – | Canlı teyit | 429 alan istemci "Sunucuya ulaşılamadı" diyor (yanıltıcı metin) | mevcut YTK-03 |
 
@@ -73,3 +73,7 @@ Not: argüman biçimi betik başlıklarından; RC'ler kanıt dosyalarındaki `RC
 - Uzun oturum tek tarayıcı örneğiyle; 60+ dk ve çoklu sekme koşulmadı.
 - UZN-05 kök satırı okuma ile belirlenmedi.
 - Kişisel `mail.send`'in susturma davranışı ölçülmedi.
+
+## OPUS2 güncellemesi (13.12)
+- UZN-05 kök satırı belirlendi: `js/api.js:38-41` (kilitte bekleyen çağrılar bilerek sonuçlanmaz), `:41` `never`, `:62` 409 `block` → `setLock` + `never()`, `:197,216`. Sunucu isteği uygulamadan reddettiği için veri etkisi yok → **BILGI (tasarım)**. Ayrıntı `opus2/RAPOR.md` §6.
+- Kişisel `mail.send` susturma sözleşmesi ölçüldü → PST-01 ORTA (`opus2/RAPOR.md` §7).

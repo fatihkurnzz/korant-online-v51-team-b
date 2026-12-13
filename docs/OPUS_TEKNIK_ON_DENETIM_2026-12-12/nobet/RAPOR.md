@@ -76,3 +76,6 @@ KRITIK/YUKSEK bulgu yok. Çift ödül (sandık/oda payı), kayıp ödül, takıl
 - Tarayıcı kopması yalnız mem deposunda koşuldu (PG'de sunucu tarafı K1–K4 koşuldu). Tarayıcıda oda koşarken uzun (>30 sn) kopma ve kopukken oda bitmeden dönüş koşulmadı (sahte saatle oda 5 sn'de bitti); HTTP K2 bu yolu kapsıyor.
 - `bots:true` (üretim varsayılanı) ile yapay partiler koşulmadı.
 - NBT-02 yalnız 1 çekilen oyuncuyla ölçüldü; N−1 çekilme ve gerçek saatli akış hızı karşılaştırması ölçülmedi (sahte saat).
+
+## OPUS2 güncellemesi (13.12)
+- Ücretli katılım ve yeniden katılım ölçüldü (`opus2/betik/nbt_ucret.mjs`, mem+PG RC 0/0): ücret paralelde tek (PASS); **NBT-04 ORTA** (alınmamış kazanılmış sandık yeni katılımda kayboluyor, arayüz yolu dahil), **NBT-05 DUSUK** (arayüzde 6 sa 15 dk yeniden katılım yok; bırakılan kayıt geri alınamıyor). Ayrıntı `opus2/RAPOR.md` §2, iş T22.
