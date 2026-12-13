@@ -1,0 +1,12 @@
+A0 taban (sentetik yok)	satır 50	GECTI	GECTI	HATA=0	# tests 20 # pass 20 # fail 0 # skipped 0 
+A1 pve: 1 test ATLANDI	satır 50	KALDI	GECTI	HATA=0	# tests 21 # pass 20 # fail 0 # skipped 1 
+A2 pve: 1 test başarısız (pozitif kontrol)	satır 50	KALDI	KALDI	HATA=1	# tests 21 # pass 20 # fail 1 # skipped 0 
+A3 pve: todo + hata	satır 50	KALDI	GECTI	HATA=0	# tests 21 # pass 20 # fail 0 # skipped 0 
+B1 savas_otorite: +1 atlanan	satır 78	KALDI	GECTI	HATA=0	# tests 5 # pass 4 # fail 0 # skipped 1 
+B2 savas_otorite: +1 başarısız (pozitif kontrol)	satır 78	KALDI	KALDI	HATA=1	# tests 5 # pass 4 # fail 1 # skipped 0 
+C1 holdout ön kontrol testi: +1 atlanan (unittest)	satır 54	KALDI	GECTI	HATA=0	OK (skipped=1) 
+C2 holdout ön kontrol testi: +1 başarısız (pozitif kontrol)	satır 54	KALDI	KALDI	HATA=1	FAILED (failures=1) 
+kopya temiz mi: 2 değişiklik
+D1 Meydan kabul_test.py: +1 atlanan (unittest)	satır 51	KALDI	GECTI	HATA=0	OK (skipped=1) 
+izlenen dosya değişikliği: 0
+RC=0

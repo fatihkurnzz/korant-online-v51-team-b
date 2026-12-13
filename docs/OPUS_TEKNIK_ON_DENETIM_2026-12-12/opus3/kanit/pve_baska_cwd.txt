@@ -1,0 +1,142 @@
+TAP version 13
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/oyun-son/shared/bots.js' imported from /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/ortak.mjs
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+#     at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+#     at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+#     at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+#     at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/oyun-son/shared/bots.js'
+# }
+# Node.js v22.23.5
+# Subtest: /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_h1_contract.test.mjs
+not ok 1 - /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_h1_contract.test.mjs
+  ---
+  duration_ms: 49.09929
+  type: 'test'
+  location: '/tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_h1_contract.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 1) personal kaynağı sabit nokta ve eski/yeni taşma korunumu
+ok 2 - 1) personal kaynağı sabit nokta ve eski/yeni taşma korunumu
+  ---
+  duration_ms: 0.860792
+  type: 'test'
+  ...
+# Subtest: 2) raid_mail botsuz baraj 0/2/7 ve katılımsız ret
+ok 3 - 2) raid_mail botsuz baraj 0/2/7 ve katılımsız ret
+  ---
+  duration_ms: 10.671687
+  type: 'test'
+  ...
+# Subtest: 3) monthly, depth, nobet, drops yasal Köz kaynakları ve tekrar koruması
+ok 4 - 3) monthly, depth, nobet, drops yasal Köz kaynakları ve tekrar koruması
+  ---
+  duration_ms: 33.14474
+  type: 'test'
+  ...
+# Subtest: 4) akin gerçek savaşta <500 ve >=500 Köz sınırı + günlük 3 hak
+ok 5 - 4) akin gerçek savaşta <500 ve >=500 Köz sınırı + günlük 3 hak
+  ---
+  duration_ms: 51.682672
+  type: 'test'
+  ...
+# Subtest: 5) örs (anvil.upgrade) Köz kuralları: harcamasız, ×1.2, +5 taban ve +10 tavan
+ok 6 - 5) örs (anvil.upgrade) Köz kuralları: harcamasız, ×1.2, +5 taban ve +10 tavan
+  ---
+  duration_ms: 2.746814
+  type: 'test'
+  ...
+# Subtest: 6) kısa canlı EKONOMI_65 XP ve cüzdan korunumu duman testi (DAYS=45, TIERS=3)
+ok 7 - 6) kısa canlı EKONOMI_65 XP ve cüzdan korunumu duman testi (DAYS=45, TIERS=3)
+  ---
+  duration_ms: 9931.801363
+  type: 'test'
+  ...
+# Subtest: 7) canlı 65 günlük Normal rota defter testi (low, TIERS=0, H1_ROUTE_ONLY=1)
+ok 8 - 7) canlı 65 günlük Normal rota defter testi (low, TIERS=0, H1_ROUTE_ONLY=1)
+  ---
+  duration_ms: 12155.459307
+  type: 'test'
+  ...
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/oyun-son/shared/bots.js' imported from /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/ortak.mjs
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+#     at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+#     at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+#     at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+#     at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/oyun-son/shared/bots.js'
+# }
+# Node.js v22.23.5
+# Subtest: /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_h1_sources.test.mjs
+not ok 3 - /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_h1_sources.test.mjs
+  ---
+  duration_ms: 76.947931
+  type: 'test'
+  location: '/tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_h1_sources.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/oyun-son/shared/bots.js' imported from /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/ortak.mjs
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+#     at onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:680:36)
+#     at TracingChannel.tracePromise (node:diagnostics_channel:350:14)
+#     at ModuleLoader.import (node:internal/modules/esm/loader:679:21)
+#     at defaultImportModuleDynamicallyForModule (node:internal/modules/esm/utils:222:31) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/oyun-son/shared/bots.js'
+# }
+# Node.js v22.23.5
+# Subtest: /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_koz_sabit.test.mjs
+not ok 4 - /tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_koz_sabit.test.mjs
+  ---
+  duration_ms: 47.493927
+  type: 'test'
+  location: '/tmp/claude-0/s/123195740413/scratchpad/opus3/kopya/test/pve/b2_koz_sabit.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 7
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22330.138536

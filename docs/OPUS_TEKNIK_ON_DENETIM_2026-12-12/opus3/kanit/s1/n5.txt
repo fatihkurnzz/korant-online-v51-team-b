@@ -1,0 +1,1 @@
+duman hükmü: çıktı okunamadı/bozuk: ENOENT: no such file or directory, open '/tmp/tmp.Qm9NWFYKPk/n5.json'

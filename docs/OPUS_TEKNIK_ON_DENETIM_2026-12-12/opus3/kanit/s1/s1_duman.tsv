@@ -1,0 +1,8 @@
+senaryo	beklenen	gercek_rc	hukum
+P0 pozitif: taze geçerli RC0	GECTI	0	GECTI
+N1 eski yeşil JSON + RC7	KALDI	1	KALDI
+N1b eski JSON silinmiş mi	silinmeli	yok	PASS
+N2 çıktı yolu dizin	KALDI	1	KALDI
+N3 günlük yazılamaz (root ise chmod etkisiz olabilir: 0)	KALDI	0	GECTI
+N4 geç yazan eski süreç, yeni süreç yazmadı RC0	KALDI	0	GECTI
+N5 RC0 yazmadan	KALDI	1	KALDI
