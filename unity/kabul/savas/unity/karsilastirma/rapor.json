@@ -1,0 +1,233 @@
+{
+  "kapi": "BEKLİYOR (Unity Editor yok)",
+  "esikler": {
+    "ssim_en_az": 0.9,
+    "fark_yuzde_en_cok": 10.0,
+    "piksel_esik_0_255": 24.0
+  },
+  "ssim_yontemi": "kendi: BT.601 Y, Gauss 11 σ1.5, K1 .01, K2 .03, geçerli bölge",
+  "goruntuler": [
+    {
+      "ad": "bitis_elentha_667x375_yalnizhud",
+      "web": "savas/web/bitis_elentha_667x375_yalnizhud.png",
+      "unity": "savas/unity/bitis_elentha_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "bitis_elentha_880x406_yalnizhud",
+      "web": "savas/web/bitis_elentha_880x406_yalnizhud.png",
+      "unity": "savas/unity/bitis_elentha_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "bitis_kragmir_667x375_yalnizhud",
+      "web": "savas/web/bitis_kragmir_667x375_yalnizhud.png",
+      "unity": "savas/unity/bitis_kragmir_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "bitis_kragmir_880x406_yalnizhud",
+      "web": "savas/web/bitis_kragmir_880x406_yalnizhud.png",
+      "unity": "savas/unity/bitis_kragmir_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "hasar_elentha_667x375_yalnizhud",
+      "web": "savas/web/hasar_elentha_667x375_yalnizhud.png",
+      "unity": "savas/unity/hasar_elentha_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "hasar_elentha_880x406_yalnizhud",
+      "web": "savas/web/hasar_elentha_880x406_yalnizhud.png",
+      "unity": "savas/unity/hasar_elentha_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "hasar_kragmir_667x375_yalnizhud",
+      "web": "savas/web/hasar_kragmir_667x375_yalnizhud.png",
+      "unity": "savas/unity/hasar_kragmir_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "hasar_kragmir_880x406_yalnizhud",
+      "web": "savas/web/hasar_kragmir_880x406_yalnizhud.png",
+      "unity": "savas/unity/hasar_kragmir_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "sira_elentha_667x375_yalnizhud",
+      "web": "savas/web/sira_elentha_667x375_yalnizhud.png",
+      "unity": "savas/unity/sira_elentha_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "sira_elentha_880x406_yalnizhud",
+      "web": "savas/web/sira_elentha_880x406_yalnizhud.png",
+      "unity": "savas/unity/sira_elentha_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "sira_kragmir_667x375_yalnizhud",
+      "web": "savas/web/sira_kragmir_667x375_yalnizhud.png",
+      "unity": "savas/unity/sira_kragmir_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "sira_kragmir_880x406_yalnizhud",
+      "web": "savas/web/sira_kragmir_880x406_yalnizhud.png",
+      "unity": "savas/unity/sira_kragmir_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": []
+    },
+    {
+      "ad": "yenilgi_elentha_667x375_yalnizhud",
+      "web": "savas/web/yenilgi_elentha_667x375_yalnizhud.png",
+      "unity": "savas/unity/yenilgi_elentha_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "yenilgi_elentha_880x406_yalnizhud",
+      "web": "savas/web/yenilgi_elentha_880x406_yalnizhud.png",
+      "unity": "savas/unity/yenilgi_elentha_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "yenilgi_kragmir_667x375_yalnizhud",
+      "web": "savas/web/yenilgi_kragmir_667x375_yalnizhud.png",
+      "unity": "savas/unity/yenilgi_kragmir_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "yenilgi_kragmir_880x406_yalnizhud",
+      "web": "savas/web/yenilgi_kragmir_880x406_yalnizhud.png",
+      "unity": "savas/unity/yenilgi_kragmir_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "zafer_elentha_667x375_yalnizhud",
+      "web": "savas/web/zafer_elentha_667x375_yalnizhud.png",
+      "unity": "savas/unity/zafer_elentha_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "zafer_elentha_880x406_yalnizhud",
+      "web": "savas/web/zafer_elentha_880x406_yalnizhud.png",
+      "unity": "savas/unity/zafer_elentha_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "zafer_kragmir_667x375_yalnizhud",
+      "web": "savas/web/zafer_kragmir_667x375_yalnizhud.png",
+      "unity": "savas/unity/zafer_kragmir_667x375_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "zafer_kragmir_880x406_yalnizhud",
+      "web": "savas/web/zafer_kragmir_880x406_yalnizhud.png",
+      "unity": "savas/unity/zafer_kragmir_880x406_yalnizhud.png",
+      "durum": "BEKLİYOR (Unity Editor yok)",
+      "maske": [
+        {
+          "ad": "basarim_bildirimi",
+          "px": [
+            10.0,
+            6.0,
+            110.0,
+            56.0
+          ]
+        }
+      ]
+    }
+  ],
+  "kapsam": "savaş HUD'u, yalnız HUD (#stage gizli, zemin #120d09); 5 an × 2 halk × 2 boyut",
+  "maske": "savas/maske.json"
+}

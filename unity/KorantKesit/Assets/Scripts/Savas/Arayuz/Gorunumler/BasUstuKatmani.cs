@@ -1,0 +1,148 @@
+// Sahne üstü HUD: baş üstü göstergeleri (.hud 88×22 px, sabit px) ve uçan sayılar (#overlay .float). İkisi de havuzlu,
+// kendi alt tuvallerinde; her kare yalnız konum/ölçek/alfa yazılır (ayırma yok). Konum: BirimGorunumu.CanCubuguCapasi
+// (yoksa birim kökü) → kamera izdüşümü → tuval birimi. Kabul çekiminde konum doğrudan CSS px verilir (SabitKonum).
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Korant.Savas.Arayuz
+{
+    public sealed class BasUstuKatmani : MonoBehaviour
+    {
+        [SerializeField] BasUstuGostergesi _sablon;
+        readonly List<BasUstuGostergesi> _bos = new List<BasUstuGostergesi>();
+        readonly List<BasUstuGostergesi> _etkin = new List<BasUstuGostergesi>();
+        SavasArayuzu _hud;
+        SavasHudAyarlari _ayarlar;
+
+        public IReadOnlyList<BasUstuGostergesi> Etkin => _etkin;
+        public event Action<int> Tiklandi;
+
+        public void SablonAta(BasUstuGostergesi s) => _sablon = s;
+
+        public void Kur(SavasArayuzu hud, SavasHudAyarlari ayarlar)
+        {
+            _hud = hud;
+            _ayarlar = ayarlar;
+            if (_sablon == null) return;
+            _sablon.gameObject.SetActive(false);
+            for (int i = 0; i < ayarlar.basUstuHavuzu; i++) _bos.Add(Yeni());
+        }
+
+        BasUstuGostergesi Yeni()
+        {
+            var g = Instantiate(_sablon, transform, false);
+            g.Kur(_hud, _ayarlar);
+            g.Tiklandi += id => Tiklandi?.Invoke(id);
+            g.gameObject.SetActive(false);
+            return g;
+        }
+
+        public BasUstuGostergesi Al(int birimId)
+        {
+            for (int i = 0; i < _etkin.Count; i++)
+                if (_etkin[i].BirimId == birimId)
+                    return _etkin[i];
+            if (_sablon == null) return null;
+            BasUstuGostergesi g;
+            if (_bos.Count > 0)
+            {
+                g = _bos[_bos.Count - 1];
+                _bos.RemoveAt(_bos.Count - 1);
+            }
+            else g = Yeni();
+
+            g.BirimId = birimId;
+            g.SabitKonum(false, default);
+            g.gameObject.SetActive(true);
+            _etkin.Add(g);
+            return g;
+        }
+
+        public BasUstuGostergesi Bul(int birimId)
+        {
+            for (int i = 0; i < _etkin.Count; i++)
+                if (_etkin[i].BirimId == birimId)
+                    return _etkin[i];
+            return null;
+        }
+
+        public void Birak(int birimId)
+        {
+            for (int i = 0; i < _etkin.Count; i++)
+            {
+                if (_etkin[i].BirimId != birimId) continue;
+                var g = _etkin[i];
+                _etkin.RemoveAt(i);
+                g.gameObject.SetActive(false);
+                g.Capa = null;
+                g.BirimId = -1;
+                _bos.Add(g);
+                return;
+            }
+        }
+
+        void LateUpdate() => Konumla();
+
+        /// <summary>Her kare (LateUpdate); edit modunda (kabul çekimi) doğrudan çağrılır.</summary>
+        public void Konumla()
+        {
+            if (_hud == null || _etkin.Count == 0) return;
+            var o = _hud.Olcekleyici;
+            var kam = _hud.Kamera;
+            float kenar = _ayarlar.jeton.zaman.basUstuKenar;
+            for (int i = 0; i < _etkin.Count; i++)
+            {
+                var g = _etkin[i];
+                var rt = g.Rt;
+                rt.localScale = new Vector3(o.SabitOlcek, o.SabitOlcek, 1f);
+                Vector2 konum;
+                if (g.SabitKonumVar) konum = o.CssdenTuvale(g.SabitKonumCss.x, g.SabitKonumCss.y);
+                else
+                {
+                    if (g.Capa == null || kam == null) continue;
+                    var ekran = kam.WorldToScreenPoint(g.Capa.position);
+                    if (ekran.z <= 0f)
+                    {
+                        if (g.Grup != null) g.Grup.alpha = 0f;
+                        continue;
+                    }
+
+                    if (g.Grup != null) g.Grup.alpha = 1f;
+                    konum = o.EkrandanTuvale(ekran);
+                }
+
+                // translate(−50%, −100%): pivot alt orta; x ekran içinde [hw/2 + kenar, W − hw/2 − kenar]
+                float yarim = rt.sizeDelta.x * o.SabitOlcek * 0.5f, sinir = kenar * o.BirimPx;
+                float tuvalGen = o.CssGen * o.BirimPx;
+                konum.x = Mathf.Clamp(konum.x, yarim + sinir, Mathf.Max(yarim + sinir, tuvalGen - yarim - sinir));
+                rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+                rt.pivot = new Vector2(0.5f, 0f);
+                rt.anchoredPosition = konum;
+            }
+
+            Ayir(o.BirimPx * _ayarlar.jeton.zaman.basUstuBosluk, o.SabitOlcek);
+        }
+
+        /// <summary>hudAyir (combat.js:198-247) yaklaşığı: üst üste binen göstergelerden üstteki yukarı itilir.</summary>
+        void Ayir(float bosluk, float olcek)
+        {
+            for (int i = 0; i < _etkin.Count; i++)
+            for (int j = 0; j < _etkin.Count; j++)
+            {
+                if (i == j) continue;
+                var a = _etkin[i].Rt;
+                var b = _etkin[j].Rt;
+                var pa = a.anchoredPosition;
+                var pb = b.anchoredPosition;
+                float ga = a.sizeDelta.x * olcek, ya = a.sizeDelta.y * olcek, gb = b.sizeDelta.x * olcek, yb = b.sizeDelta.y * olcek;
+                if (Mathf.Abs(pa.x - pb.x) * 2f >= ga + gb) continue;
+                // a alttaki (y daha negatif) kalır, b yukarıdaysa ve çakışıyorsa itilir
+                if (pb.y < pa.y) continue;
+                float cakisma = pa.y + ya + bosluk - pb.y;
+                if (cakisma > 0f && pb.y - pa.y < ya + bosluk) b.anchoredPosition = new Vector2(pb.x, pa.y + ya + bosluk);
+            }
+        }
+    }
+}

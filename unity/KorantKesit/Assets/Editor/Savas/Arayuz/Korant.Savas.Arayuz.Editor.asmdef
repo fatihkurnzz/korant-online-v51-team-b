@@ -1,0 +1,30 @@
+{
+    "name": "Korant.Savas.Arayuz.Editor",
+    "rootNamespace": "Korant.Savas.Arayuz.Araclar",
+    "references": [
+        "Korant.Savas.Arayuz",
+        "Korant.Savas.Arayuz.Saf",
+        "Korant.Savas",
+        "Korant.Savas.Saf",
+        "Korant.Savas.Editor",
+        "Korant.Motor",
+        "Korant.Arayuz",
+        "Korant.Arayuz.Saf",
+        "Korant.Arayuz.Bilesenler",
+        "Korant.Arayuz.Bilesenler.Saf",
+        "Korant.Arayuz.Editor",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

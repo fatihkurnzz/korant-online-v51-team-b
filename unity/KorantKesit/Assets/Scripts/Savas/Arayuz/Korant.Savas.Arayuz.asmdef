@@ -1,0 +1,32 @@
+{
+    "name": "Korant.Savas.Arayuz",
+    "rootNamespace": "Korant.Savas.Arayuz",
+    "references": [
+        "Korant.Savas",
+        "Korant.Savas.Saf",
+        "Korant.Motor",
+        "Korant.Arayuz",
+        "Korant.Arayuz.Saf",
+        "Korant.Arayuz.Bilesenler",
+        "Korant.Arayuz.Bilesenler.Saf",
+        "Korant.Savas.Arayuz.Saf",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "KORANT_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,15 @@
+{
+  "aciklama": "Savaş HUD'u (yalnız HUD) karşılaştırma maskesi. Bölgeler hem web hem Unity görüntüsünde dolgu rengiyle boyanır, sonra karsilastir.py ölçüleri (SSIM, piksel fark %) aynen uygulanır. Yalnız HUD jetonlarının dışında kalan içerik maskelenir; HUD bileşenleri maskelenmez.",
+  "bicim": "bolge: { ad, anlar[] (boşsa hepsi), boyutlar[] (boşsa hepsi), kutu {x,y,g,yuk} ve/veya ogeler[] (savas_duzeni.json öğe kimlikleri; sonda * önek eşler), dolgu_px?, neden }",
+  "birim": "css px = görüntü pikseli (DPR 1); sol-üst köşe",
+  "dolgu_px": 2,
+  "dolgu_rengi": "#120d09",
+  "bolgeler": [
+    {
+      "ad": "basarim_bildirimi",
+      "anlar": ["zafer", "yenilgi"],
+      "kutu": { "x": 12, "y": 8, "g": 96, "yuk": 46 },
+      "neden": "Oyunun başarım bildirimi ('BAŞARIM 1', sol üst, sabit px); savaş HUD jetonlarında ve savas_duzeni.json öğelerinde yok, F2 kapsamı dışı."
+    }
+  ]
+}

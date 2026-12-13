@@ -63,6 +63,8 @@ jobs:
         run: |
           node unity/tools/EfektTest/efekt_eslemesi.mjs --denetle
           dotnet run --project unity/tools/EfektTest -c Release
+      - name: SavasArayuzTest (savaş HUD ölçek kuralları ve veri modeli)
+        run: dotnet test unity/tools/SavasArayuzTest -c Release
 
   lisans:
     runs-on: ubuntu-latest

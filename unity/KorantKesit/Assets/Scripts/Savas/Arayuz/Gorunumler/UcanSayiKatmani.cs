@@ -1,0 +1,162 @@
+// Sahne üstü HUD: baş üstü göstergeleri (.hud 88×22 px, sabit px) ve uçan sayılar (#overlay .float). İkisi de havuzlu,
+// kendi alt tuvallerinde; her kare yalnız konum/ölçek/alfa yazılır (ayırma yok). Konum: BirimGorunumu.CanCubuguCapasi
+// (yoksa birim kökü) → kamera izdüşümü → tuval birimi. Kabul çekiminde konum doğrudan CSS px verilir (SabitKonum).
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Korant.Savas.Arayuz
+{
+    public sealed class UcanSayiKatmani : MonoBehaviour, IEtkinSayilar
+    {
+        [SerializeField] UcanSayi _sablon;
+        readonly List<UcanSayi> _bos = new List<UcanSayi>();
+        readonly List<UcanSayi> _etkin = new List<UcanSayi>();
+        SavasArayuzu _hud;
+        SavasHudAyarlari _ayarlar;
+        System.Random _rastgele = new System.Random(1);
+
+        public void SablonAta(UcanSayi s) => _sablon = s;
+
+        /// <summary>Kabul çekimi için yatay kaymanın tohumu.</summary>
+        public void Tohum(int t) => _rastgele = new System.Random(t);
+
+        public void Kur(SavasArayuzu hud, SavasHudAyarlari ayarlar)
+        {
+            _hud = hud;
+            _ayarlar = ayarlar;
+            if (_sablon == null) return;
+            _sablon.gameObject.SetActive(false);
+            for (int i = 0; i < ayarlar.ucanSayiHavuzu; i++) _bos.Add(Yeni());
+        }
+
+        UcanSayi Yeni()
+        {
+            var u = Instantiate(_sablon, transform, false);
+            u.Kur(_hud, _ayarlar);
+            u.gameObject.SetActive(false);
+            return u;
+        }
+
+        public int Sayi => _etkin.Count;
+
+        public void Al(int i, out float x, out float y, out float z, out float yas, out int satir)
+        {
+            var u = _etkin[i];
+            x = u.Dunya.x;
+            y = u.Dunya.y;
+            z = u.Dunya.z;
+            yas = u.Yas;
+            satir = u.Satir;
+        }
+
+        /// <summary>Yeni sayı; metin kalıpla yazılmış karakter tamponu. capa null ise dunya noktası sabit.</summary>
+        public UcanSayi Goster(Transform capa, Vector3 dunya, string durum, KarakterYazici metin, bool renkZorla, Color renk)
+        {
+            if (_sablon == null) return null;
+            UcanSayi u;
+            if (_bos.Count > 0)
+            {
+                u = _bos[_bos.Count - 1];
+                _bos.RemoveAt(_bos.Count - 1);
+            }
+            else if (_etkin.Count > 0)
+            {
+                // havuz doluysa en eski sayı yeniden kullanılır
+                u = _etkin[0];
+                _etkin.RemoveAt(0);
+            }
+            else u = Yeni();
+
+            var a = _ayarlar.jeton.ucanSayi;
+            u.Capa = capa;
+            u.Dunya = capa != null ? capa.position : dunya;
+            u.SabitVar = false;
+            u.Satir = UcanSayiEgrisi.Satir(u.Dunya.x, u.Dunya.y, u.Dunya.z, this, a);
+            u.Dx = UcanSayiEgrisi.Kayma((float)_rastgele.NextDouble(), a);
+            u.Kalan = a.omur;
+            u.Yas = 0f;
+            u.Durum = durum;
+            if (u.Yazi != null)
+            {
+                u.Yazi.Durum = durum;
+                u.Yazi.RenkZorla(renkZorla, renk);
+                u.Yazi.Yaz(metin);
+            }
+
+            u.gameObject.SetActive(true);
+            _etkin.Add(u);
+            Konumla(u, a);
+            return u;
+        }
+
+        /// <summary>Kabul çekimi: CSS px konumda, verilen ömür anında dondurulmuş sayı.</summary>
+        public void SabitGoster(Vector2 css, string durum, string metin, float kalan)
+        {
+            var y = new KarakterYazici(48).Ekle(metin);
+            var u = Goster(null, Vector3.zero, durum, y, false, Color.white);
+            if (u == null) return;
+            u.SabitVar = true;
+            u.SabitCss = css;
+            u.Dx = 0f;
+            u.Satir = 0;
+            u.Kalan = kalan;
+            Konumla(u, _ayarlar.jeton.ucanSayi);
+        }
+
+        public bool Dondur { get; set; }
+
+        void Update()
+        {
+            if (_etkin.Count == 0 || _hud == null || Dondur) return;
+            var a = _ayarlar.jeton.ucanSayi;
+            float dt = Time.unscaledDeltaTime; // web: gerçek zaman (realDt), savaş hızından bağımsız
+            for (int i = _etkin.Count - 1; i >= 0; i--)
+            {
+                var u = _etkin[i];
+                u.Kalan -= dt;
+                u.Yas += dt;
+                if (u.Kalan <= 0f)
+                {
+                    u.gameObject.SetActive(false);
+                    _etkin.RemoveAt(i);
+                    _bos.Add(u);
+                    continue;
+                }
+
+                Konumla(u, a);
+            }
+        }
+
+        void Konumla(UcanSayi u, UcanSayiAyari a)
+        {
+            var o = _hud.Olcekleyici;
+            float basX, basY;
+            if (u.SabitVar)
+            {
+                basX = u.SabitCss.x;
+                basY = u.SabitCss.y;
+            }
+            else
+            {
+                var kam = _hud.Kamera;
+                if (kam == null) return;
+                var ekran = kam.WorldToScreenPoint(u.Capa != null ? u.Capa.position : u.Dunya);
+                var t = o.EkrandanTuvale(ekran);
+                basX = t.x / o.BirimPx;
+                basY = -t.y / o.BirimPx;
+            }
+
+            float k = UcanSayiEgrisi.K(u.Kalan, a);
+            UcanSayiEgrisi.Konum(basX, basY, u.Dx, k, u.Satir, o.CssYuk, a, out var x, out var y);
+            var rt = u.Rt;
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = o.CssdenTuvale(x, y);
+            float s = UcanSayiEgrisi.Olcek(k, a) * o.SabitOlcek;
+            rt.localScale = new Vector3(s, s, 1f);
+            if (u.Grup != null) u.Grup.alpha = UcanSayiEgrisi.Alfa(u.Kalan, a);
+        }
+    }
+}

@@ -1,0 +1,863 @@
+// Savaş HUD'u: ISavasArayuzu uygulaması (SavasYonetmeni.arayuzKancasi). Kural (SAVAS_HUD_VERISI.md): ekran oynatılan
+// olayın değerlerini gösterir — her şey olaylardan; adım sonunda IpucuUygulayici.Esitlendi aynı olaylarla düzeltir.
+// Alt tuvaller: Ust (kartlar/dalga/boss), Alt (beceri çubuğu/kontroller), Sahne (baş üstü), Sayilar (uçan sayılar),
+// Katman (duyuru/kartlar/vinyet), Sonuc. Işın hedefi yalnız düğmelerde ve sahne dokunma alanında.
+// Oyuncu seçimi: BeceriSecimiIste gelince beceri çubuğu etkinleşir; beceri → hedef (baş üstü ya da sahneye dokunma,
+// 70 px yakınlık) → OyuncuSecimi; Otomatik açıksa null (motor seçer). İksir: OyuncuSecimi.Iksir("hp"/"mp").
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Korant.Arayuz;
+using Korant.Arayuz.Bilesenler;
+using Korant.Motor;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.EventSystems;
+
+namespace Korant.Savas.Arayuz
+{
+    [DisallowMultipleComponent]
+    [AddComponentMenu("Korant/Savaş/Savaş Arayüzü (HUD)")]
+    public sealed class SavasArayuzu : MonoBehaviour, ISavasArayuzu
+    {
+        [SerializeField] SavasHudAyarlari _ayarlar;
+        [SerializeField] SavasYonetmeni _yonetmen;
+        [SerializeField] Camera _kamera;
+        [SerializeField] TemaYoneticisi _tema;
+        [SerializeField] HudOlcekleyici _olcekleyici;
+
+        [Header("Görünümler")]
+        [SerializeField] OyuncuKartiGorunumu _oyuncuKarti;
+        [SerializeField] HedefKartiGorunumu _hedefKarti;
+        [SerializeField] DalgaGorunumu _dalga;
+        [SerializeField] BossCubuguGorunumu _bossCubugu;
+        [SerializeField] SiraSeridiGorunumu _siraSeridi;
+        [SerializeField] SiraSeridiGorunumu _partiRayi;
+        [SerializeField] BeceriCubuguGorunumu _beceriCubugu;
+        [SerializeField] BilgiSatiriGorunumu _bilgiSatiri;
+        [SerializeField] KontrolGorunumu _kontrol;
+        [SerializeField] AnlikKart _vinyet;
+        [SerializeField] BasUstuKatmani _basUstu;
+        [SerializeField] UcanSayiKatmani _sayilar;
+        [SerializeField] AnlikKart _duyuru;
+        [SerializeField] AnlikKart _acilisKarti;
+        [SerializeField] AnlikKart _bitisKarti;
+        [SerializeField] AnlikKart _bossKarti;
+        [SerializeField] AnlikKart _ustaVinyet;
+        [SerializeField] AnlikKart _otoIpucu;
+        [SerializeField] SonucPaneli _sonuc;
+
+        [Header("Olaylar")]
+        public UnityEvent cikisIstendi = new UnityEvent();
+        public UnityEvent<int> sonucDugmesi = new UnityEvent<int>();
+
+        /// <summary>SavasSonucu.Ozet → panel içeriği (motor özeti oyuna özgü; atanmazsa yalnız zafer/yenilgi).</summary>
+        public Func<SavasSonucu, SonucBilgisi> SonucSaglayici;
+        /// <summary>Birim portresi (atanmazsa prefab'daki varsayılan).</summary>
+        public Func<BirimGorunumu, Sprite> PortreSaglayici;
+        /// <summary>Beceri ikonu (birim id, beceri id).</summary>
+        public Func<int, string, Sprite> BeceriIkonuSaglayici;
+        /// <summary>Kilitli beceriler (seviye ile açılan; motor arayüzünde yok): birim id → (ad, seviye) listesi.</summary>
+        public Func<int, IReadOnlyList<(string ad, int seviye)>> KilitliBecerilerSaglayici;
+        /// <summary>Bilgi satırı açıklaması (web describe(); motor arayüzünde yok): (birim id, beceri id) → metin.</summary>
+        public Func<int, string, string> BeceriAciklamasiSaglayici;
+
+        static readonly string[] TurAdlari = Enum.GetNames(typeof(HasarSayisiTuru));
+        const string BilgiAyirici = " — "; // combat.js #bwho: "<ad> — <beceri>"
+
+        readonly SavasHudModeli _model = new SavasHudModeli();
+        readonly Dictionary<int, BirimGorunumu> _gorunumler = new Dictionary<int, BirimGorunumu>();
+        readonly Dictionary<string, MetinKalibi> _sayiKaliplari = new Dictionary<string, MetinKalibi>(StringComparer.Ordinal);
+        readonly KarakterYazici _y = new KarakterYazici(48);
+        readonly List<int> _hedeflenen = new List<int>();
+        readonly BeceriYuvaVerisi[] _yuvaVerisi = new BeceriYuvaVerisi[6];
+        readonly string[] _yuvaBeceri = new string[6];
+        readonly int[] _yuvaSecenek = new int[6];
+        KurulumMetaIcerigi _meta;
+        BeceriSecimIstegi _istek;
+        Action<OyuncuSecimi> _geriCagri;
+        int _seciliYuva = -1;
+        string _sonKullanilan;
+        int _iksirCanKullanilan, _iksirManaKullanilan;
+        bool _otomatik, _otoIksir;
+        int _hiz = 1;
+        bool _sonucBekliyor;
+        float _sonucSayac;
+        SonucBilgisi _bekleyenSonuc;
+
+        public SavasHudModeli Model => _model;
+        public SavasHudAyarlari Ayarlar => _ayarlar;
+        public TemaVarligi Tema => _tema != null ? _tema.Etkin : null;
+        public Camera Kamera => _kamera;
+        public HudOlcekleyici Olcekleyici => _olcekleyici;
+        public OyuncuKartiGorunumu OyuncuKarti => _oyuncuKarti;
+        public HedefKartiGorunumu HedefKarti => _hedefKarti;
+        public DalgaGorunumu Dalga => _dalga;
+        public BeceriCubuguGorunumu BeceriCubugu => _beceriCubugu;
+        public BilgiSatiriGorunumu BilgiSatiri => _bilgiSatiri;
+        public KontrolGorunumu Kontrol => _kontrol;
+        public BasUstuKatmani BasUstu => _basUstu;
+        public UcanSayiKatmani Sayilar => _sayilar;
+        public AnlikKart Duyuru => _duyuru;
+        public AnlikKart BitisKarti => _bitisKarti;
+        public AnlikKart AcilisKarti => _acilisKarti;
+        public SonucPaneli Sonuc => _sonuc;
+        public bool SecimBekliyor => _geriCagri != null;
+
+        public void Tanimla(SavasHudAyarlari ayarlar, TemaYoneticisi tema, HudOlcekleyici olcek)
+        {
+            _ayarlar = ayarlar;
+            _tema = tema;
+            _olcekleyici = olcek;
+        }
+
+        public void GorunumleriAta(OyuncuKartiGorunumu oyuncu, HedefKartiGorunumu hedef, DalgaGorunumu dalga, BossCubuguGorunumu boss,
+            SiraSeridiGorunumu sira, SiraSeridiGorunumu parti, BeceriCubuguGorunumu beceri, BilgiSatiriGorunumu bilgi, KontrolGorunumu kontrol,
+            AnlikKart vinyet, BasUstuKatmani basUstu, UcanSayiKatmani sayilar, AnlikKart duyuru, AnlikKart acilis, AnlikKart bitis,
+            AnlikKart bossKarti, AnlikKart ustaVinyet, AnlikKart otoIpucu, SonucPaneli sonuc)
+        {
+            _oyuncuKarti = oyuncu;
+            _hedefKarti = hedef;
+            _dalga = dalga;
+            _bossCubugu = boss;
+            _siraSeridi = sira;
+            _partiRayi = parti;
+            _beceriCubugu = beceri;
+            _bilgiSatiri = bilgi;
+            _kontrol = kontrol;
+            _vinyet = vinyet;
+            _basUstu = basUstu;
+            _sayilar = sayilar;
+            _duyuru = duyuru;
+            _acilisKarti = acilis;
+            _bitisKarti = bitis;
+            _bossKarti = bossKarti;
+            _ustaVinyet = ustaVinyet;
+            _otoIpucu = otoIpucu;
+            _sonuc = sonuc;
+        }
+
+        public void YonetmenAta(SavasYonetmeni y) => _yonetmen = y;
+
+        // ------------------------------------------------------------------ kurulum
+
+        bool _kuruldu;
+
+        void Awake() => Kur();
+
+        /// <summary>Awake'te bir kez; edit modunda (kabul çekimi) elle çağrılır. Tekrar çağrı bir şey yapmaz.</summary>
+        public void Kur()
+        {
+            if (_kuruldu) return;
+            _kuruldu = true;
+            if (_ayarlar == null)
+            {
+                Debug.LogError("[SavasArayuzu] SavasHudAyarlari atanmamış (Korant/Savaş HUD prefab'larını üret)");
+                enabled = false;
+                return;
+            }
+
+            if (Application.isPlaying) OlaySistemi.Garanti(null); // sahnede yoksa (tıklanabilir düğmeler için gerekli)
+            if (_tema != null) _tema.Ayarla(_ayarlar.elenthaTemasi, _ayarlar.kragmirTemasi);
+            _model.DusukCanOrani = _ayarlar.jeton.zaman.dusukCanOrani;
+            SayiKaliplariniHazirla();
+            foreach (var g in new HudBileseni[]
+                     {
+                         _oyuncuKarti, _hedefKarti, _dalga, _bossCubugu, _siraSeridi, _partiRayi, _beceriCubugu, _bilgiSatiri, _kontrol, _vinyet,
+                         _duyuru, _acilisKarti, _bitisKarti, _bossKarti, _ustaVinyet, _otoIpucu, _sonuc,
+                     })
+                if (g != null)
+                    g.Kur(this, _ayarlar);
+            if (_basUstu != null)
+            {
+                _basUstu.Kur(this, _ayarlar);
+                _basUstu.Tiklandi += HedefTiklandi;
+            }
+
+            if (_sayilar != null) _sayilar.Kur(this, _ayarlar);
+            if (_beceriCubugu != null)
+            {
+                foreach (var y in _beceriCubugu.Yuvalar) y.Tiklandi += BeceriTiklandi;
+                foreach (var i in _beceriCubugu.Iksirler) i.Tiklandi += IksirTiklandi;
+                _beceriCubugu.Etkilesim(false);
+            }
+
+            if (_kontrol != null)
+            {
+                _kontrol.CikisTiklandi += () => cikisIstendi.Invoke();
+                _kontrol.HizTiklandi += HizDegistir;
+                _kontrol.OtomatikTiklandi += OtomatikDegistir;
+                _kontrol.OtoIksirTiklandi += OtoIksirDegistir;
+            }
+
+            if (_sonuc != null) _sonuc.DugmeTiklandi += no => sonucDugmesi.Invoke(no);
+            if (_olcekleyici != null) _olcekleyici.Degisti += OlcekDegisti;
+            if (_vinyet != null) _vinyet.Ac(null, 0f);
+            _otoIksir = PlayerPrefs.GetInt("dd_autopot", 1) != 0; // web PREF dd_autopot (varsayılan açık)
+            _hiz = Mathf.Clamp(PlayerPrefs.GetInt("dd_speed", 1), 1, 3);
+            KontrolYaz();
+        }
+
+        IEnumerator Start()
+        {
+            if (_kamera == null) _kamera = Camera.main;
+            if (_yonetmen != null && _hiz != 1) _yonetmen.HizAyarla(_hiz);
+            if (string.IsNullOrEmpty(_ayarlar.kurulumMetaYolu)) yield break;
+            var sonuc = new IndirmeSonucu();
+            yield return AkisYukleyici.Indir(_ayarlar.kurulumMetaYolu, sonuc, true);
+            if (!sonuc.Tamam)
+            {
+                Debug.LogWarning("[SavasArayuzu] içerik meta okunamadı: " + sonuc.Hata);
+                yield break;
+            }
+
+            try
+            {
+                MetaAta(KurulumMetaIcerigi.Coz(sonuc.Metin));
+            }
+            catch (FormatException e)
+            {
+                Debug.LogWarning("[SavasArayuzu] kurulum_meta çözülemedi: " + e.Message);
+            }
+        }
+
+        /// <summary>İçerik meta (Türkçe adlar, iksir sayıları, durum adları). Kabul çekimi doğrudan verir.</summary>
+        public void MetaAta(KurulumMetaIcerigi meta)
+        {
+            _meta = meta;
+            foreach (var b in _model.Birimler)
+            {
+                var m = meta?.Birim(b.Id);
+                if (m != null && !string.IsNullOrEmpty(m.Ad)) b.Ad = m.Ad;
+            }
+
+            KartlariYaz(HudDegisiklik.Oyuncu | HudDegisiklik.Hedef);
+            YuvalariMetadanKur();
+        }
+
+        public void TarafSec(Taraf taraf)
+        {
+            if (_tema != null) _tema.TarafSec(taraf);
+        }
+
+        void SayiKaliplariniHazirla()
+        {
+            var sayi = _ayarlar.jeton.Bilesen("sayi");
+            if (sayi == null) return;
+            foreach (var d in sayi.durumlar)
+            {
+                var k = _ayarlar.jeton.Kalip("sayi", SayiTurleri.KalipDurumu(d), "yazi");
+                if (k == null) continue;
+                var metin = k.kalip;
+                if (d == "emildi")
+                {
+                    // hasar_kalkanli "64◈ −20" → emilen kısım "◈ −{0}"
+                    int i = metin.IndexOf("{0}", StringComparison.Ordinal);
+                    if (i >= 0) metin = metin.Substring(i + 3).Replace("{1}", "{0}");
+                }
+                else if (SayiTurleri.EzilenRenk(d) && d != "durum_iyi" && d != "durum_kotu")
+                    metin = TurSimgesiniAt(metin); // ☠/🔥/✂ türe bağlı; motor arayüzü türü göndermiyor
+
+                _sayiKaliplari[d] = new MetinKalibi(metin);
+            }
+        }
+
+        /// <summary>Baştaki tür simgesini ve boşluğu atar ("☠ −{0}" → "−{0}").</summary>
+        static string TurSimgesiniAt(string s)
+        {
+            int i = 0;
+            while (i < s.Length && (char.IsSurrogate(s[i]) || char.GetUnicodeCategory(s[i]) == System.Globalization.UnicodeCategory.OtherSymbol ||
+                                    s[i] == '️' || s[i] == ' '))
+                i++;
+            return s.Substring(i);
+        }
+
+        void OlcekDegisti()
+        {
+            if (_beceriCubugu != null && _olcekleyici != null) _beceriCubugu.Yerlesim(_olcekleyici.Dar);
+        }
+
+        // ------------------------------------------------------------------ ISavasArayuzu
+
+        public void BirimEklendi(BirimGorunumu birim)
+        {
+            if (birim == null || birim.Sablon == null) return;
+            var s = birim.Sablon;
+            var m = _meta?.Birim(birim.Id);
+            var b = new HudBirimi
+            {
+                Id = birim.Id,
+                Dost = s.Taraf == 'A',
+                Ad = m != null && !string.IsNullOrEmpty(m.Ad) ? m.Ad : s.Ad,
+                Seviye = s.Seviye,
+                Boss = s.Boss,
+                YapayZeka = s.YapayZeka,
+                Dalga = s.Dalga,
+                Yuva = s.Yuva,
+                CanMax = s.CanMax,
+                MpMax = s.MpMax,
+                Can = s.CanMax,
+                Mp = s.MpMax,
+            };
+            _gorunumler[birim.Id] = birim;
+            var d = _model.Ekle(b);
+            if (_basUstu != null)
+            {
+                var g = _basUstu.Al(birim.Id);
+                if (g != null)
+                {
+                    g.Capa = birim.CanCubuguCapasi != null ? birim.CanCubuguCapasi : birim.transform;
+                    g.Seviye(b.Seviye);
+                    g.Degerler(b.Can, b.CanMax, b.Mp, b.MpMax);
+                }
+            }
+
+            if (b.Boss && !b.Dost && _bossKarti != null)
+            {
+                _bossKarti.Metin("ad", b.Ad);
+                _bossKarti.Ac(null, _ayarlar.jeton.zaman.bossCikisSn);
+            }
+
+            BasUstuDurumlari();
+            KartlariYaz(d | HudDegisiklik.Hedef);
+            if (b.Id == _model.OyuncuId) YuvalariMetadanKur();
+        }
+
+        public void BirimKaldirildi(BirimGorunumu birim)
+        {
+            if (birim == null) return;
+            _gorunumler.Remove(birim.Id);
+            _basUstu?.Birak(birim.Id);
+            KartlariYaz(_model.Kaldir(birim.Id));
+        }
+
+        public void CanDegisti(BirimGorunumu birim, double can, double canMax, double mp, double mpMax)
+        {
+            if (birim == null) return;
+            var d = _model.CanDegisti(birim.Id, can, canMax, mp, mpMax);
+            if (d == HudDegisiklik.Yok) return;
+            var g = _basUstu != null ? _basUstu.Bul(birim.Id) : null;
+            if (g != null) g.Degerler(can, canMax, mp, mpMax);
+            if (birim.Id == _model.OyuncuId) d |= HudDegisiklik.Oyuncu;
+            if (birim.Id == _model.HedefId) d |= HudDegisiklik.Hedef;
+            KartlariYaz(d);
+            if ((d & HudDegisiklik.Can) != 0) BasUstuDurumlari();
+            if ((d & HudDegisiklik.Mana) != 0 && birim.Id == (_istek != null ? _istek.BirimId : _model.OyuncuId)) YuvalariYaz();
+        }
+
+        public void DurumlarDegisti(BirimGorunumu birim, IReadOnlyList<string> durumlar)
+        {
+            if (birim == null) return;
+            var b = _model.Birim(birim.Id);
+            if (b == null) return;
+            // yeni eklenen durumlar → durum sayısı (web st good/bad; motor "durum uygulandı" olayı göndermiyor: fark ile)
+            if (durumlar != null && _sayilar != null)
+                for (int i = 0; i < durumlar.Count; i++)
+                    if (!b.Durumlar.Contains(durumlar[i]))
+                        DurumSayisi(birim, durumlar[i]);
+            if (_model.DurumlarDegisti(birim.Id, durumlar) != HudDegisiklik.Yok) BasUstuDurumlari();
+        }
+
+        public void HasarSayisi(BirimGorunumu birim, int miktar, HasarSayisiTuru tur)
+        {
+            if (birim == null) return;
+            int t = (int)tur;
+            var durum = SayiTurleri.Durum(t >= 0 && t < TurAdlari.Length ? TurAdlari[t] : null, _ayarlar.renkliEzilenSayilar);
+            if (_sayiKaliplari.TryGetValue(durum, out var k)) k.Yaz(_y.Sifirla(), miktar);
+            else _y.Sifirla().Sayi(miktar);
+            SayiGoster(birim, durum, _y);
+            if (tur == HasarSayisiTuru.Hasar || tur == HasarSayisiTuru.Kritik || tur == HasarSayisiTuru.Zayiflik)
+                KartlariYaz(_model.Vuruldu(birim.Id));
+        }
+
+        public void SiraDegisti(BirimGorunumu aktif)
+        {
+            if (aktif == null) return;
+            if (_model.SiraDegisti(aktif.Id) == HudDegisiklik.Yok) return;
+            if (_istek != null && _istek.BirimId != aktif.Id) SecimiKapat();
+            BasUstuDurumlari();
+        }
+
+        public void BeceriSecimiIste(BeceriSecimIstegi istek, Action<OyuncuSecimi> geriCagri)
+        {
+            if (istek == null || geriCagri == null) return;
+            if (_otomatik)
+            {
+                geriCagri(null); // motor seçer (OtoIlerle)
+                return;
+            }
+
+            _istek = istek;
+            _geriCagri = geriCagri;
+            KartlariYaz(_model.OyuncuBelirle(istek.BirimId) | HudDegisiklik.Oyuncu);
+            YuvalariKur(istek);
+            int varsayilan = VarsayilanYuva(istek);
+            YuvaSec(varsayilan);
+            _beceriCubugu?.Etkilesim(true);
+        }
+
+        public void DalgaDegisti(int dalga, int toplam)
+        {
+            var d = _model.DalgaDegisti(dalga, toplam);
+            if ((d & HudDegisiklik.Dalga) != 0 && _dalga != null) _dalga.Ayarla(dalga, toplam);
+            if (dalga == 0 && _acilisKarti != null)
+                _acilisKarti.Ac(null, _ayarlar.jeton.zaman.acilisSn, _hiz, _olcekleyici != null ? _olcekleyici.CssGen : 0f);
+            KartlariYaz(d);
+        }
+
+        public void Bildir(in SavasBildirimi b)
+        {
+            switch (b.Tur)
+            {
+                case SavasBildirimTuru.Ofke:
+                    if (_sayiKaliplari.TryGetValue("ofke", out var k)) k.Yaz(_y.Sifirla(), (long)b.Deger);
+                    SayiGoster(b.Birim, "ofke", _y);
+                    break;
+                case SavasBildirimTuru.Direnc:
+                case SavasBildirimTuru.Sakinma:
+                    _y.Sifirla();
+                    if (_sayiKaliplari.TryGetValue("iska", out var ik)) ik.Yaz(_y);
+                    SayiGoster(b.Birim, "iska", _y);
+                    break;
+                case SavasBildirimTuru.SiraAtlandi:
+                    if (b.Birim != null && b.Metin != null) DurumSayisi(b.Birim, b.Metin);
+                    break;
+                case SavasBildirimTuru.Evre:
+                    _bossCubugu?.Evre(b.Metin);
+                    DuyuruGoster("boss_uyari", b.Metin);
+                    break;
+                case SavasBildirimTuru.Yoldas:
+                case SavasBildirimTuru.SonKarsilik:
+                case SavasBildirimTuru.SiraItme:
+                case SavasBildirimTuru.AnitRaunt:
+                case SavasBildirimTuru.SancakPuani:
+                    if (!string.IsNullOrEmpty(b.Metin))
+                        DuyuruGoster(b.Birim != null && b.Birim.Sablon != null && b.Birim.Sablon.Taraf == 'B' ? "dusman" : "oyuncu", b.Metin);
+                    break;
+            }
+        }
+
+        public void Bitti(SavasSonucu sonuc)
+        {
+            SecimiKapat();
+            if (sonuc == null) return;
+            string durum = sonuc.Kazanan == "A" ? "zafer" : sonuc.Kazanan == "D" ? "beraberlik" : "yenilgi";
+            if (_bitisKarti != null)
+            {
+                _bitisKarti.Ac(durum, _ayarlar.jeton.zaman.bitisSn);
+                OrnekMetinleri(_bitisKarti);
+            }
+
+            _bekleyenSonuc = SonucSaglayici != null ? SonucSaglayici(sonuc) : null;
+            if (_bekleyenSonuc == null) _bekleyenSonuc = new SonucBilgisi { Zafer = sonuc.OyuncuKazandi };
+            _sonucBekliyor = _sonuc != null;
+            // web: sonuç paneli OYUN saatiyle 1,6 sn sonra (3x: 0,53 sn)
+            _sonucSayac = _ayarlar.jeton.zaman.sonucGecikmeSn / Mathf.Max(1, _hiz);
+        }
+
+        void Update()
+        {
+            if (!_sonucBekliyor) return;
+            _sonucSayac -= Time.unscaledDeltaTime;
+            if (_sonucSayac > 0f) return;
+            _sonucBekliyor = false;
+            _sonuc.Ac(_bekleyenSonuc);
+            OrnekMetinleri(_sonuc);
+        }
+
+        /// <summary>Durumun sabit metinleri (jeton örnekleri: "Zafer", "Düşman dize geldi", "ZAFER", düğme adları).</summary>
+        public void OrnekMetinleri(HudBileseni b)
+        {
+            foreach (var p in b.Parcalar)
+            {
+                if (p == null || p.Yazi == null) continue;
+                var k = _ayarlar.jeton.Kalip(GorselDurumAdlari.Anahtar(b.BilesenAdi, b.Durum, p.Parca));
+                if (k?.Sabit != null) p.Yaz(k.Sabit);
+            }
+        }
+
+        // ------------------------------------------------------------------ yardımcılar
+
+        void SayiGoster(BirimGorunumu birim, string durum, KarakterYazici metin)
+        {
+            if (_sayilar == null || birim == null) return;
+            bool renkli = _ayarlar.renkliEzilenSayilar && SayiTurleri.EzilenRenk(durum);
+            var renk = durum == "efsun" ? _ayarlar.renkliEfsun : durum == "durum_iyi" ? _ayarlar.renkliDurumIyi :
+                durum == "durum_kotu" ? _ayarlar.renkliDurumKotu : _ayarlar.renkliSureli;
+            var capa = birim.CanCubuguCapasi != null ? birim.CanCubuguCapasi : birim.transform;
+            _sayilar.Goster(capa, capa.position, durum, metin, renkli, renk);
+        }
+
+        void DurumSayisi(BirimGorunumu birim, string kod)
+        {
+            string ad = kod;
+            bool iyi = false;
+            if (_meta != null) _meta.Durum(kod, out ad, out iyi);
+            // #overlay .float.st { text-transform: uppercase } — tr büyük harf
+            _y.Sifirla().Ekle(MetinYardimci.BuyukHarf(ad ?? kod));
+            SayiGoster(birim, iyi ? "durum_iyi" : "durum_kotu", _y);
+        }
+
+        void DuyuruGoster(string durum, string metin)
+        {
+            if (_duyuru == null) return;
+            _duyuru.Metin("baslik", metin);
+            _duyuru.Ac(durum, _ayarlar.jeton.zaman.duyuruSn);
+        }
+
+        void KartlariYaz(HudDegisiklik d)
+        {
+            if ((d & (HudDegisiklik.Oyuncu | HudDegisiklik.Can | HudDegisiklik.Mana)) != 0 && _oyuncuKarti != null)
+            {
+                var o = _model.Oyuncu;
+                if (o != null)
+                {
+                    if ((d & HudDegisiklik.Oyuncu) != 0)
+                        _oyuncuKarti.Kimlik(o.Ad, o.Seviye, PortreSaglayici != null && _gorunumler.TryGetValue(o.Id, out var og) ? PortreSaglayici(og) : null);
+                    _oyuncuKarti.Degerler(o.Can, o.CanMax, o.Mp, o.MpMax, _model.DusukCan(o));
+                }
+            }
+
+            if ((d & (HudDegisiklik.Hedef | HudDegisiklik.Can | HudDegisiklik.Birimler)) != 0 && _hedefKarti != null)
+            {
+                var h = _model.Hedef;
+                _hedefKarti.Goster(h != null);
+                if (h != null)
+                {
+                    if ((d & (HudDegisiklik.Hedef | HudDegisiklik.Birimler)) != 0)
+                        _hedefKarti.Kimlik(h.Ad, h.Seviye, h.Boss, PortreSaglayici != null && _gorunumler.TryGetValue(h.Id, out var hg) ? PortreSaglayici(hg) : null);
+                    _hedefKarti.Degerler(h.Can, h.CanMax);
+                }
+            }
+
+            if (_bossCubugu != null && (d & (HudDegisiklik.Can | HudDegisiklik.Birimler | HudDegisiklik.Hedef)) != 0)
+            {
+                var b = _model.Boss;
+                _bossCubugu.Goster(b != null);
+                if (b != null) _bossCubugu.Ayarla(b.Ad, b.Can, b.CanMax);
+            }
+        }
+
+        void BasUstuDurumlari()
+        {
+            if (_basUstu == null) return;
+            var et = _basUstu.Etkin;
+            for (int i = 0; i < et.Count; i++)
+            {
+                var g = et[i];
+                var b = _model.Birim(g.BirimId);
+                if (b == null) continue;
+                bool hedef = _hedeflenen.Contains(b.Id);
+                string durum;
+                if (hedef) durum = b.Dost ? "muttefik_hedef" : "dusman_hedeflenebilir";
+                else if (b.Dost && b.Id == _model.AktifId) durum = "oyuncu_aktif";
+                else if (b.Boss && !b.Dost) durum = "boss";
+                else if (_model.DusukCan(b)) durum = "dusuk_can";
+                else if (b.Durumlar.Count > 0) durum = "durumlu";
+                else durum = b.Dost ? "oyuncu_aktif" : "dusman";
+                g.Durum = durum;
+                g.Hedeflenebilir(hedef);
+                if (g.Grup != null && b.Olu) g.Grup.alpha = 0f; // web: ölü ve can 0 → opaklık 0
+            }
+        }
+
+        // ------------------------------------------------------------------ seçim
+
+        void YuvalariKur(BeceriSecimIstegi istek)
+        {
+            for (int i = 0; i < _yuvaVerisi.Length; i++)
+            {
+                _yuvaVerisi[i] = new BeceriYuvaVerisi { Bos = true };
+                _yuvaBeceri[i] = null;
+                _yuvaSecenek[i] = -1;
+            }
+
+            // yuva 0: temel saldırı (meta tur "basic"; yoksa ilk seçenek), 1-5: diğerleri sırayla, sonra kilitliler
+            int temel = -1;
+            for (int i = 0; i < istek.Beceriler.Count; i++)
+            {
+                var y = _meta?.Yetenek(istek.BirimId, istek.Beceriler[i].Id);
+                if (y != null && y.Tur == "basic")
+                {
+                    temel = i;
+                    break;
+                }
+            }
+
+            if (temel < 0 && istek.Beceriler.Count > 0) temel = 0;
+            int yuva = 0;
+            for (int i = -1; i < istek.Beceriler.Count && yuva < _yuvaVerisi.Length; i++)
+            {
+                int no = i < 0 ? temel : i;
+                if (no < 0 || (i >= 0 && i == temel)) continue;
+                var s = istek.Beceriler[no];
+                _yuvaVerisi[yuva] = new BeceriYuvaVerisi
+                {
+                    Id = s.Id,
+                    Ad = _meta != null ? _meta.BeceriAdi(istek.BirimId, s.Id, s.Ad) : s.Ad,
+                    MpBedeli = (int)Math.Round(s.MpBedeli),
+                    Bekleme = s.Bekleme,
+                    Kullanilabilir = s.Kullanilabilir,
+                    Ikon = BeceriIkonuSaglayici != null ? BeceriIkonuSaglayici(istek.BirimId, s.Id) : _ayarlar.BeceriIkonu(s.Id),
+                };
+                _yuvaBeceri[yuva] = s.Id;
+                _yuvaSecenek[yuva] = no;
+                yuva++;
+            }
+
+            var kilitli = KilitliBecerilerSaglayici?.Invoke(istek.BirimId);
+            for (int i = 0; kilitli != null && i < kilitli.Count && yuva < _yuvaVerisi.Length; i++, yuva++)
+                _yuvaVerisi[yuva] = new BeceriYuvaVerisi { Ad = kilitli[i].ad, Kilitli = true, KilitSeviye = kilitli[i].seviye };
+            YuvalariYaz();
+        }
+
+        void YuvalariYaz()
+        {
+            if (_beceriCubugu == null) return;
+            int birimId = _istek != null ? _istek.BirimId : _model.OyuncuId;
+            if (birimId < 0) return;
+            var o = _model.Birim(birimId);
+            double mp = o != null ? o.Mp : 0;
+            var yuvalar = _beceriCubugu.Yuvalar;
+            for (int i = 0; i < yuvalar.Length && i < _yuvaVerisi.Length; i++) yuvalar[i].Ayarla(_yuvaVerisi[i], mp, i == _seciliYuva);
+            var m = _meta?.Birim(birimId);
+            foreach (var ik in _beceriCubugu.Iksirler)
+            {
+                int kalan = m == null ? -1 : ik.Mana ? m.IksirMana - _iksirManaKullanilan : m.IksirCan - _iksirCanKullanilan;
+                bool izin = _istek == null || (ik.Mana ? _istek.IksirMana : _istek.IksirCan);
+                ik.Ayarla(kalan, izin);
+            }
+
+            _beceriCubugu.Secili(_seciliYuva); // boş yuvalar ızgarada yer kaplamaz → yerleşim durumlardan sonra
+        }
+
+        /// <summary>Seçim isteği gelmeden (rakip sırası, demo kipi) çubuk oyuncunun meta becerileriyle dolar; tıklanmaz.</summary>
+        void YuvalariMetadanKur()
+        {
+            if (_istek != null || _beceriCubugu == null) return;
+            var m = _meta?.Birim(_model.OyuncuId);
+            if (m == null) return;
+            for (int i = 0; i < _yuvaVerisi.Length; i++)
+            {
+                _yuvaVerisi[i] = new BeceriYuvaVerisi { Bos = true };
+                _yuvaBeceri[i] = null;
+                _yuvaSecenek[i] = -1;
+            }
+
+            int yuva = 0;
+            for (int tur = 0; tur < 2; tur++) // önce temel ("basic"), sonra diğerleri
+                for (int i = 0; i < m.Yetenekler.Count && yuva < _yuvaVerisi.Length; i++)
+                {
+                    var y = m.Yetenekler[i];
+                    if ((y.Tur == "basic") != (tur == 0)) continue;
+                    _yuvaVerisi[yuva] = new BeceriYuvaVerisi
+                    {
+                        Id = y.Id,
+                        Ad = y.Ad,
+                        MpBedeli = y.Mp,
+                        Kullanilabilir = true,
+                        Ikon = BeceriIkonuSaglayici != null ? BeceriIkonuSaglayici(m.Id, y.Id) : _ayarlar.BeceriIkonu(y.Id),
+                    };
+                    _yuvaBeceri[yuva++] = y.Id;
+                }
+
+            var kilitli = KilitliBecerilerSaglayici?.Invoke(m.Id);
+            for (int i = 0; kilitli != null && i < kilitli.Count && yuva < _yuvaVerisi.Length; i++, yuva++)
+                _yuvaVerisi[yuva] = new BeceriYuvaVerisi { Ad = kilitli[i].ad, Kilitli = true, KilitSeviye = kilitli[i].seviye };
+            _seciliYuva = -1;
+            YuvalariYaz();
+            _beceriCubugu.Etkilesim(false);
+        }
+
+        int VarsayilanYuva(BeceriSecimIstegi istek)
+        {
+            int ilkEtkin = -1, temel = -1;
+            for (int i = 0; i < _yuvaVerisi.Length; i++)
+            {
+                if (_yuvaSecenek[i] < 0) continue;
+                var v = _yuvaVerisi[i];
+                var o = _model.Birim(istek.BirimId);
+                bool uygun = BeceriDurumlari.Tiklanir(BeceriDurumlari.Hesapla(v.Bos, v.Kilitli, v.Bekleme, v.MpBedeli, o != null ? o.Mp : 0, v.Kullanilabilir, false));
+                if (!uygun) continue;
+                if (v.Id == _sonKullanilan) return i;
+                if (i == 0) temel = i;
+                else if (ilkEtkin < 0) ilkEtkin = i;
+            }
+
+            return ilkEtkin >= 0 ? ilkEtkin : temel;
+        }
+
+        void YuvaSec(int yuva)
+        {
+            _seciliYuva = yuva;
+            _beceriCubugu?.Secili(yuva);
+            YuvalariYaz();
+            HedefleriIsaretle();
+            if (_bilgiSatiri != null && _istek != null && yuva >= 0)
+            {
+                var o = _model.Birim(_istek.BirimId);
+                var ad = _yuvaVerisi[yuva].Ad;
+                _bilgiSatiri.Ayarla((o != null ? o.Ad : "") + BilgiAyirici + ad, BeceriAciklamasiSaglayici?.Invoke(_istek.BirimId, _yuvaBeceri[yuva]));
+            }
+        }
+
+        IReadOnlyList<int> Hedefler(int yuva)
+        {
+            if (_istek == null || yuva < 0 || _yuvaSecenek[yuva] < 0) return null;
+            int no = _yuvaSecenek[yuva];
+            return no < _istek.Hedefler.Count ? _istek.Hedefler[no] : null;
+        }
+
+        void HedefleriIsaretle()
+        {
+            HalkalariKapat();
+            var h = Hedefler(_seciliYuva);
+            if (h != null)
+                for (int i = 0; i < h.Count; i++)
+                {
+                    _hedeflenen.Add(h[i]);
+                    if (_gorunumler.TryGetValue(h[i], out var g))
+                    {
+                        var b = _model.Birim(h[i]);
+                        g.HalkaGoster(true, b != null && b.Dost ? _ayarlar.hedefHalkaDost : _ayarlar.hedefHalkaDusman);
+                    }
+                }
+
+            BasUstuDurumlari();
+        }
+
+        void HalkalariKapat()
+        {
+            for (int i = 0; i < _hedeflenen.Count; i++)
+                if (_gorunumler.TryGetValue(_hedeflenen[i], out var g))
+                    g.HalkaGoster(false, Color.clear);
+            _hedeflenen.Clear();
+        }
+
+        void BeceriTiklandi(int yuva)
+        {
+            if (_istek == null) return;
+            if (yuva != _seciliYuva)
+            {
+                YuvaSec(yuva);
+                return;
+            }
+
+            // seçili beceriye ikinci dokunuş: hedef gerekmiyorsa (öz / tüm / rastgele) gönder
+            var h = Hedefler(yuva);
+            if (h == null || h.Count == 0) Gonder(new OyuncuSecimi(_yuvaBeceri[yuva], 0));
+            else if (h.Count == 1) Gonder(new OyuncuSecimi(_yuvaBeceri[yuva], h[0]));
+        }
+
+        void HedefTiklandi(int birimId)
+        {
+            if (_istek == null || _seciliYuva < 0) return;
+            var h = Hedefler(_seciliYuva);
+            if (h == null || !Icerir(h, birimId)) return;
+            KartlariYaz(_model.HedefSecildi(birimId));
+            Gonder(new OyuncuSecimi(_yuvaBeceri[_seciliYuva], birimId));
+        }
+
+        static bool Icerir(IReadOnlyList<int> l, int v)
+        {
+            for (int i = 0; i < l.Count; i++)
+                if (l[i] == v)
+                    return true;
+            return false;
+        }
+
+        /// <summary>Sahneye dokunma (SahneDokunmaAlani): ekran noktasına en yakın hedeflenebilir birim (≤ hedefDokunmaPx CSS px).</summary>
+        public void SahneyeDokunuldu(Vector2 ekranPx)
+        {
+            if (_istek == null || _kamera == null || _olcekleyici == null) return;
+            float enIyi = _ayarlar.hedefDokunmaPx * _olcekleyici.Dpr;
+            enIyi *= enIyi;
+            int secilen = -1;
+            for (int i = 0; i < _hedeflenen.Count; i++)
+            {
+                if (!_gorunumler.TryGetValue(_hedeflenen[i], out var g)) continue;
+                foreach (var nokta in new[] { g.transform.position, g.CanCubuguCapasi != null ? g.CanCubuguCapasi.position : g.transform.position })
+                {
+                    var e = _kamera.WorldToScreenPoint(nokta);
+                    if (e.z <= 0f) continue;
+                    float d = ((Vector2)e - ekranPx).sqrMagnitude;
+                    if (d < enIyi)
+                    {
+                        enIyi = d;
+                        secilen = _hedeflenen[i];
+                    }
+                }
+            }
+
+            if (secilen >= 0) HedefTiklandi(secilen);
+        }
+
+        void IksirTiklandi(bool mana)
+        {
+            if (_istek == null) return;
+            if (mana) _iksirManaKullanilan++;
+            else _iksirCanKullanilan++;
+            Gonder(OyuncuSecimi.Iksir(mana ? "mp" : "hp"));
+        }
+
+        void Gonder(OyuncuSecimi secim)
+        {
+            var geri = _geriCagri;
+            if (secim != null && !secim.BeceriId.StartsWith("@", StringComparison.Ordinal)) _sonKullanilan = secim.BeceriId;
+            SecimiKapat();
+            geri?.Invoke(secim);
+        }
+
+        void SecimiKapat()
+        {
+            _istek = null;
+            _geriCagri = null;
+            _seciliYuva = -1;
+            HalkalariKapat();
+            YuvalariYaz(); // seçili vurgusu kalkar, yuvalar son içerikle kalır
+            _beceriCubugu?.Etkilesim(false);
+            _bilgiSatiri?.Ayarla(null, null);
+            BasUstuDurumlari();
+        }
+
+        // ------------------------------------------------------------------ kontroller
+
+        void HizDegistir()
+        {
+            _hiz = _hiz >= 3 ? 1 : _hiz + 1;
+            PlayerPrefs.SetInt("dd_speed", _hiz);
+            if (_yonetmen != null) _yonetmen.HizAyarla(_hiz);
+            KontrolYaz();
+        }
+
+        void OtomatikDegistir()
+        {
+            _otomatik = !_otomatik;
+            KontrolYaz();
+            if (_otomatik && _geriCagri != null) Gonder(null);
+        }
+
+        void OtoIksirDegistir()
+        {
+            // web: PREF dd_autopot → battle.noAutoPot; motor arayüzünde karşılığı yok (yalnız tercih saklanır; raporlandı)
+            _otoIksir = !_otoIksir;
+            PlayerPrefs.SetInt("dd_autopot", _otoIksir ? 1 : 0);
+            KontrolYaz();
+        }
+
+        // hız düğmesi kapalı görünümü (web ui.fast=false: PvP) bu kesitte yok: hep izinli
+        void KontrolYaz() => _kontrol?.Ayarla(_otomatik, _otoIksir, _hiz, true);
+
+        /// <summary>Kabul çekimi / dış kontrol: otomatik, oto iksir ve hız göstergesi.</summary>
+        public void KontrolDurumu(bool otomatik, bool otoIksir, int hiz)
+        {
+            _otomatik = otomatik;
+            _otoIksir = otoIksir;
+            _hiz = Mathf.Clamp(hiz, 1, 3);
+            KontrolYaz();
+        }
+
+        /// <summary>Adım atlama (web'de sahneye çift dokunma yok; dış düğme bağlayabilir).</summary>
+        public void AdimiAtla() => _yonetmen?.Atla();
+    }
+}

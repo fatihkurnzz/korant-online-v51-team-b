@@ -1,0 +1,16 @@
+{
+    "name": "Korant.Savas.Arayuz.Saf",
+    "rootNamespace": "Korant.Savas.Arayuz",
+    "references": [
+        "Korant.Arayuz.Bilesenler.Saf"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

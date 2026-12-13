@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Korant.Savas.Arayuz.Saf (savaş HUD'unun UnityEngine'siz mantığı: üç ölçek kuralı, uçan sayı eğrisi, keyframe
+    örnekleme, jeton okuma, görünüm modeli) Unity olmadan sınanır.
+    Çalıştırma:  dotnet test unity/tools/SavasArayuzTest -c Release
+    Veri: unity/tools/savas_jetonlari.json, unity/kabul/savas/savas_duzeni.json, StreamingAssets/kesit/kurulum_meta.json
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Korant.Savas.Arayuz.Testler</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Arayuz/Saf/*.cs" Link="Saf/%(Filename)%(Extension)" />
+    <!-- bağımlılık: Korant.Arayuz.Bilesenler.Saf (JsonCozucu, GorselDurumAdlari) -->
+    <Compile Include="../../KorantKesit/Assets/Scripts/Arayuz/Bilesenler/Saf/*.cs" Link="BilesenSaf/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

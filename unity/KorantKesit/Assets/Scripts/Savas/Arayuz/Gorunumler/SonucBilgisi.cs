@@ -1,0 +1,21 @@
+// Anlık katmanlar: duyuru bandı, açılış / bitiş / boss kartları, usta vinyeti, Oto ipucu, vinyet ve sonuç paneli.
+// Süreler ve animasyonlar jetondan (HudZamanlari + keyframes); açılış kartı süresi web'deki gibi savaş hızına bölünür.
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Korant.Savas.Arayuz
+{
+    /// <summary>Sonuç paneli içeriği: SavasSonucu.Ozet motora özgü nesne olduğundan SavasArayuzu.SonucSaglayici doldurur.</summary>
+    public sealed class SonucBilgisi
+    {
+        public bool Zafer;
+        public int Yildiz = -1;
+        public string AltYazi, AkceNot, Deneyim, Ek;
+        /// <summary>Son düğme (web: halk başkenti adı, "Elentha Ak Kuleleri"); null → prefab metni.</summary>
+        public string SehirAdi;
+        public long Akce = -1;
+        public readonly List<string> Esyalar = new List<string>();
+    }
+}
