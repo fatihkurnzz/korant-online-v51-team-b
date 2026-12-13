@@ -1,0 +1,3 @@
+id,onem,durum,sorumlu,kok,kanit
+GPT2-005,P2,DISPATCH+VM FAIL / CANLI ACIK,Fable,Global 200 ve 60 ilan kesimi filtre ve sayfalamadan once,ham/market_filter.jsonl
+GPT2-006,P2,DISPATCH+VM FAIL / CANLI ACIK,Fable,Karaborsa eski onay yalniz slot kimligi ile yeni urun satin alir,ham/karaborsa_stale.jsonl
