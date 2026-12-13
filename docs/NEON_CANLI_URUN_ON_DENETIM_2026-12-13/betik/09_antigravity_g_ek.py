@@ -40,13 +40,17 @@ def gir(page, user):
     page.locator('#giris button.gr-go').click()
     page.locator('#tkenter').click(timeout=15000)
     page.locator('#hud').wait_for(state='visible', timeout=15000)
-    page.wait_for_timeout(1200)
-    for _ in range(4):
+    page.wait_for_timeout(800)
+    bos = 0
+    for _ in range(30):  # bilgi pencereleri gec acilabilir: 2 sn bos gecene kadar bekle-kapat
         m = page.locator('#modal [data-a="closeModal"]:visible')
         if m.count():
-            m.last.click(timeout=3000); page.wait_for_timeout(400)
+            m.last.click(timeout=3000); page.wait_for_timeout(400); bos = 0
         else:
-            break
+            bos += 1
+            if bos >= 8:
+                break
+            page.wait_for_timeout(250)
 
 
 def api(tok, typ, **kw):
@@ -187,6 +191,58 @@ def main():
                 ctx.close()
             except Exception as e:
                 rep['kosucu_hatalari']['G_Y01_02'] = str(e).splitlines()[0][:300]
+            # --- DEV-F-006: eski oturum orman sahnesinde; gercek islem yapabiliyor mu? (HTTP durum + PG) ---
+            try:
+                K.post_json(f'http://127.0.0.1:{CTRL}/__auth/reset_throttle')
+                tok = K.post_json(f'{BASE}api/auth/register', {'user': 'g9_orman_u', 'pass': 'AuditPass1'})['token']
+                K.post_json(f'{BASE}api/char', {'type': 'char.create', 'name': 'GdokuzOrman', 'race': 'sancak', 'cls': 'warrior', 'gender': 'f'}, token=tok)
+                c1 = b.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
+                p1 = c1.new_page(); yanit = []
+                p1.on('response', lambda r: yanit.append({'url': r.url.split('/api/')[-1][:40], 'st': r.status}) if '/api/' in r.url else None)
+                p1.goto(BASE, wait_until='domcontentloaded')
+                p1.locator('#loading .sv-go, #loading .ld-go').first.click(timeout=15000)
+                p1.locator('#giris input[name="user"]').fill('g9_orman_u'); p1.locator('#giris input[name="pass"]').fill('AuditPass1')
+                p1.locator('#giris button.gr-go').click(); p1.locator('#tkenter').click(timeout=15000)
+                for _ in range(40):
+                    if p1.locator('#fragman .fskip:visible').count():
+                        p1.locator('#fragman .fskip').click();
+                    if p1.locator('#p26orman [data-o="next"]:visible').count():
+                        break
+                    p1.wait_for_timeout(300)
+                once = pg_state('GdokuzOrman').get('tut')
+                c2 = b.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
+                p2 = c2.new_page()
+                p2.goto(BASE, wait_until='domcontentloaded')
+                p2.locator('#loading .sv-go, #loading .ld-go').first.click(timeout=15000)
+                p2.locator('#giris input[name="user"]').fill('g9_orman_u'); p2.locator('#giris input[name="pass"]').fill('AuditPass1')
+                p2.locator('#giris button.gr-go').click(); p2.locator('#tkenter').click(timeout=15000); p2.wait_for_timeout(2500)
+                yanit.clear()
+                # eski oturum: once ileri (sunucuya tut.next gider), sonra atla + Evet
+                for _ in range(4):
+                    if p1.locator('#p26orman [data-o="next"]:visible:not([disabled])').count():
+                        try:
+                            p1.locator('#p26orman [data-o="next"]').click(timeout=1500)
+                        except Exception:
+                            pass
+                    p1.wait_for_timeout(500)
+                gv_var = p1.locator('#gvlock.gv-session').count() > 0
+                atla = {}
+                try:
+                    p1.locator('#p26orman [data-o="skip"]').click(timeout=2000); p1.wait_for_timeout(400)
+                    atla['onay_acildi'] = p1.locator('#p26orman .p26o-onay:visible').count() > 0
+                    p1.locator('#p26orman [data-o="skipYes"]').click(timeout=2000); p1.wait_for_timeout(2500)
+                    atla['evet_tiklandi'] = True
+                except Exception as e:
+                    atla['hata'] = str(e).splitlines()[0][:200]
+                sonra = pg_state('GdokuzOrman').get('tut')
+                ust = p1.evaluate("() => { const g = document.getElementById('gvlock'); const t = document.elementFromPoint(440, 203); return {gvVar: !!g, gvGorunur: !!g && g.getClientRects().length > 0, merkezGvIcinde: !!g && g.contains(t), merkezId: t && (t.id || t.className)} }")
+                p1.screenshot(path=str(OUT / 'devf006_eski_oturum_atla_sonrasi.jpg'), type='jpeg', quality=75)
+                R['DEV_F_006_sunucu'] = {'kind': 'DOGAL_CANLI_IKI_ISTEMCI_HTTP_PG', 'gvlock_session_dom': gv_var, 'atla': atla,
+                                         'eski_oturum_api_yanitlari': yanit[:20], 'pg_tut_once': once, 'pg_tut_sonra': sonra,
+                                         'pg_degismedi': once == sonra, 'ust_katman': ust}
+                c2.close(); c1.close()
+            except Exception as e:
+                rep['kosucu_hatalari']['DEV_F_006_sunucu'] = str(e).splitlines()[0][:300]
             b.close()
     finally:
         srv.terminate()

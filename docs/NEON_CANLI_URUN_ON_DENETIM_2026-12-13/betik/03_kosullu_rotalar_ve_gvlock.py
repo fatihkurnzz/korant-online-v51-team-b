@@ -85,10 +85,31 @@ def click_vis(page, selector, timeout=6000):
 def open_hud_mail(page):
     if any(page.locator('[data-a="mail"]').nth(i).is_visible() for i in range(page.locator('[data-a="mail"]').count())):
         click_vis(page, '[data-a="mail"]')
-    else:
+    elif page.locator('[data-a="k11Kume"][data-k="sag"]:visible').count():
         click_vis(page, '[data-a="k11Kume"][data-k="sag"]')
+        page.wait_for_timeout(700)
         click_vis(page, '#modal [data-a="mail"]')
+    else:  # devir eki: Sv1'de K11 sag kume gorunmuyor; posta cekmeceden
+        click_vis(page, '[data-a="drawer"]')
+        page.wait_for_timeout(700)
+        click_vis(page, '#modal [data-a="mail"], #modal [data-a="mailMenu"]')
 
+
+
+def modal_kapat(page, bekle_ms=3000):
+    # devir eki: fikstur hesabina girişte bir kez acilan bilgi pencereleri (or. 'OTO savas') gec acilabilir; bekleyerek kapatilir
+    t = 0; kapanan = 0
+    while t < bekle_ms:
+        m = page.locator('#modal:not([hidden]) [data-a="closeModal"]:visible')
+        if m.count():
+            try:
+                m.last.click(timeout=2000); kapanan += 1; t = 0
+            except Exception:
+                pass
+        page.wait_for_timeout(250); t += 250
+        if kapanan >= 4:
+            break
+    return kapanan
 
 def browser_login_enter(page, user, passwd='AuditPass1', url=BASE_URL):
     page.goto(url, wait_until='domcontentloaded')
@@ -108,13 +129,7 @@ def browser_login_enter(page, user, passwd='AuditPass1', url=BASE_URL):
     # devir eki: hub acilinca fikstur hesabina bir kez gosterilen bilgi pencereleri (or. 'OTO savas') kapatilir
     try:
         page.locator('#hud').wait_for(state='visible', timeout=6000)
-        page.wait_for_timeout(900)
-        for _ in range(4):
-            m = page.locator('#modal:not([hidden]) [data-a="closeModal"]:visible')
-            if m.count():
-                m.last.click(timeout=3000); page.wait_for_timeout(350)
-            else:
-                break
+        modal_kapat(page)
     except Exception:
         pass
     return 'entered'
@@ -243,15 +258,24 @@ def main():
                 page.locator('#tkenter').click()
                 page.locator('#hud').wait_for(state='visible', timeout=15000)
                 page.wait_for_timeout(400)
+                modal_kapat(page)
 
                 # Sv1 Clan locked check + Empty Mail + Empty Bag + Empty Support
                 click_vis(page, '[data-a="clan"]')
                 page.wait_for_timeout(350)
                 clan_lock_toast = page.locator('#toastAlt').inner_text() if page.locator('#toastAlt').count() > 0 else ''
                 clan_win_open = not page.evaluate('document.getElementById("win").hidden')
+                # devir eki: Sv1'de Klan penceresi acilir ve kilit metnini pencere icinde gosterir; metin kaydedilip pencere kapatilir
+                clan_lock_page = page.locator('#page').inner_text()[:200] if clan_win_open else ''
+                if clan_win_open:
+                    page.locator('#win header button[data-a="closeWin"]').click(); page.wait_for_timeout(300)
 
                 open_hud_mail(page)
                 page.locator('#win').wait_for(state='visible', timeout=6000)
+                # devir eki: cekmece yolunda 'Kisayollar' modali Posta penceresinin ustunde acik kalabiliyor; kayit + kapatma
+                page.wait_for_timeout(500)
+                mail_kisayol_modal_ustte = page.locator('#modal:not([hidden])').count() > 0 and page.locator('#modal').is_visible()
+                modal_kapat(page, 1500)
                 mail_empty_txt = page.locator('#page').inner_text()[:200]
                 page.locator('#win header button[data-a="closeWin"]').click()
 
@@ -261,23 +285,43 @@ def main():
                 page.locator('#win header button[data-a="closeWin"]').click()
 
                 click_vis(page, '[data-a="drawer"]')
-                page.locator('#modal [data-a="supportMenu"]').click()
-                page.locator('#win').wait_for(state='visible', timeout=6000)
-                page.wait_for_timeout(300)
-                support_empty_txt = page.locator('#page').inner_text()[:200]
+
+                page.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
+                kisayol_eylemleri = page.evaluate("[...document.querySelectorAll('#modal [data-a]')].map(b => b.dataset.a + ':' + (b.innerText||'').trim()).slice(0,20)")
+                if page.locator('#modal [data-a="supportMenu"]').count():
+                    page.locator('#modal [data-a="supportMenu"]').click()
+                    page.locator('#win').wait_for(state='visible', timeout=6000)
+                    page.wait_for_timeout(300)
+                    support_empty_txt = page.locator('#page').inner_text()[:200]
+                else:
+                    support_empty_txt = 'SV1_KISAYOLLARDA_DESTEK_YOK: ' + ', '.join(kisayol_eylemleri)
+                    modal_kapat(page, 1200)
 
                 report['edge_and_error_states']['sv1_locks_and_empty_states'] = {
-                    'clan_lv1_locked': not clan_win_open,
+                    'clan_lv1_locked': (not clan_win_open) or ('Seviye 20' in clan_lock_page),
+                    'clan_lv1_win_lock_text': clan_lock_page,
                     'clan_lv1_toast': clan_lock_toast,
                     'mail_empty': mail_empty_txt,
                     'bag_empty': bag_empty_txt,
                     'support_empty': support_empty_txt,
+                    'mail_kisayollar_modali_ustte_kaldi': mail_kisayol_modal_ustte,
                 }
                 ctx.close()
 
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['A_giris_bos_durumlar'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA A_giris_bos_durumlar:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_A_giris_bos_durumlar_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 # Full Bag 120/120 test (G-R067_01)
                 update_player_state('edgelvone', lambda st: st.update({
@@ -295,6 +339,7 @@ def main():
                 p_bag.locator('#win header button[data-a="closeWin"]').click()
                 # Also check Kapı bagNote when bag is full
                 click_vis(p_bag, '[data-a="savas"]')
+                p_bag.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
                 p_bag.locator('#modal [data-a="svGo"]').click()
                 p_bag.locator('#win').wait_for(state='visible', timeout=6000)
                 kapi_full_txt = p_bag.locator('#page').inner_text()
@@ -308,6 +353,17 @@ def main():
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['dolu_canta_120'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA dolu_canta_120:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_dolu_canta_120_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 # B. Antigravity Gaps: No-clan lobby (G-R050_01), Clan Banner (R053_01), Sweep (B01-sweep), Battle Report Log (R043_02), Live 2-client PvP (G-PVP-CANLI)
                 ctx1 = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
@@ -343,6 +399,7 @@ def main():
                 try:
                     # B01-sweep (3* stage 1-1)
                     click_vis(p1, '[data-a="savas"]')
+                    p1.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
                     p1.locator('#modal [data-a="svGo"]').click()
                     p1.locator('#win').wait_for(state='visible', timeout=6000)
                     p1.locator('#page [data-a="stage"][data-id="1-1"]').click()
@@ -361,12 +418,19 @@ def main():
                     report.setdefault('kosucu_hatalari', {})['B01_sweep'] = str(_e2).splitlines()[0][:300]
                     print('ALT_HATA B01_sweep:', str(_e2).splitlines()[0][:200], flush=True)
                     try:
+                        for _ci, _c in enumerate(browser.contexts):
+                            for _pi, _pp in enumerate(_c.pages):
+                                _pp.screenshot(path=str(OUT_DIR / f'HATA_B01_sweep_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                    except Exception:
+                        pass
+                    try:
                         p1.keyboard.press('Escape'); p1.wait_for_timeout(300)
                     except Exception:
                         pass
                 try:
                     # R043_02 Battle Report Log (run 1-1 battle with Auto, click repLog)
                     click_vis(p1, '[data-a="savas"]')
+                    p1.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
                     p1.locator('#modal [data-a="svGo"]').click()
                     p1.locator('#win').wait_for(state='visible', timeout=6000)
                     p1.locator('#page [data-a="stage"][data-id="1-1"]').click()
@@ -390,6 +454,12 @@ def main():
                     report.setdefault('kosucu_hatalari', {})['G_R043_02_repLog'] = str(_e2).splitlines()[0][:300]
                     print('ALT_HATA G_R043_02_repLog:', str(_e2).splitlines()[0][:200], flush=True)
                     try:
+                        for _ci, _c in enumerate(browser.contexts):
+                            for _pi, _pp in enumerate(_c.pages):
+                                _pp.screenshot(path=str(OUT_DIR / f'HATA_G_R043_02_repLog_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                    except Exception:
+                        pass
+                    try:
                         p1.keyboard.press('Escape'); p1.wait_for_timeout(300)
                     except Exception:
                         pass
@@ -397,27 +467,51 @@ def main():
                     # G-PVP-CANLI: 2-context Live Arena PvP
                     ctx2 = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
                     p2 = ctx2.new_page()
+                    # devir eki: Canli Meydan penceresi 13:00/21:00 TRT; yalniz izole test sunucusunun saati 13:05 TRT'ye kaydirilir
+                    _simdi = int(time.time() * 1000); _gun = (_simdi + 3 * 3600000) // 86400000 * 86400000
+                    _hedef = _gun + 13 * 3600000 + 5 * 60000 - 3 * 3600000
+                    if _hedef < _simdi: _hedef += 86400000
+                    post_json(f'http://127.0.0.1:{CTRL_PORT}/__clock/set', {'offsetMs': _hedef - _simdi})
                     browser_login_enter(p2, 'gap_oca_u')
                     p2.locator('#hud').wait_for(state='visible', timeout=15000)
+                    browser_login_enter(p1, 'gap_san_u')  # istemci saat farki yeni oturumda alinir
+                    p1.locator('#hud').wait_for(state='visible', timeout=15000)
 
                     click_vis(p1, '[data-a="savas"]')
-                    click_vis(p1, '#modal [data-a="svDivan"]')  # devir eki: dogal yol Savas -> Divan/Meydan (ACT global degil)
+
+                    p1.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
+                    click_vis(p1, '#modal [data-a="svCz"]')  # devir eki: dogal yol Savas -> Meydan karti
                     p1.locator('#win').wait_for(state='visible', timeout=6000)
-                    p1.wait_for_timeout(400)
-                    if p1.locator('#page [data-a="liveFind"]').count() > 0:
-                        p1.locator('#page [data-a="liveFind"]').click()
+                    p1.wait_for_timeout(600)
+                    pvp_saat_trt = p1.evaluate("import('./js/api.js').then(m => new Date(m.now() + 3*3600000).toISOString().slice(11,16))")
+                    p1.screenshot(path=str(OUT_DIR / 'pvp_meydan_1305.jpg'), type='jpeg', quality=75)
+                    live_btn_enabled = p1.locator('#page [data-a="liveFind"]').count() > 0 and p1.locator('#page [data-a="liveFind"]').first.is_enabled()
+                    if live_btn_enabled:
+                        p1.locator('#page [data-a="liveFind"]').first.click()
                         p1.locator('#modal [data-a="vsStart"], #page [data-a="vsStart"]').first.wait_for(state='visible', timeout=8000)
                         live_foe = p1.locator('#modal').inner_text()[:180]
                         click_vis(p1, '#modal [data-a="vsStart"], #page [data-a="vsStart"]')
                         p1.locator('#battleUI').wait_for(state='visible', timeout=8000)
                         timer_txt = p1.locator('#btimer').inner_text() if p1.locator('#btimer').count() > 0 else ''
-                        report['antigravity_gaps']['G-PVP-CANLI'] = {'live_find_matched': True, 'foe': live_foe, 'timer_visible': timer_txt}
+                        p1.screenshot(path=str(OUT_DIR / 'pvp_canli_savas.jpg'), type='jpeg', quality=75)
+                        report['antigravity_gaps']['G-PVP-CANLI'] = {'kind': 'FIKSTUR_CANLI_SAAT_KAYDIRMALI', 'istemci_saat_trt': pvp_saat_trt, 'live_find_matched': True, 'foe': live_foe, 'timer_visible': timer_txt, 'not': 'Urun metni: rakibi yapay zeka oynar; iki gercek istemci eslesmesi urunde yok'}
                     else:
-                        report['antigravity_gaps']['G-PVP-CANLI'] = {'live_find_matched': False, 'page_sample': p1.locator('#page').inner_text()[:200]}
+                        report['antigravity_gaps']['G-PVP-CANLI'] = {'kind': 'FIKSTUR_CANLI_SAAT_KAYDIRMALI', 'istemci_saat_trt': pvp_saat_trt, 'live_find_matched': False, 'live_btn_enabled': live_btn_enabled, 'page_sample': p1.locator('#page').inner_text()[:300]}
+                    post_json(f'http://127.0.0.1:{CTRL_PORT}/__clock/set', {'offsetMs': 0})
                     ctx2.close()
                 except Exception as _e2:
                     report.setdefault('kosucu_hatalari', {})['G_PVP_CANLI'] = str(_e2).splitlines()[0][:300]
                     print('ALT_HATA G_PVP_CANLI:', str(_e2).splitlines()[0][:200], flush=True)
+                    try:
+                        post_json(f'http://127.0.0.1:{CTRL_PORT}/__clock/set', {'offsetMs': 0})
+                    except Exception:
+                        pass
+                    try:
+                        for _ci, _c in enumerate(browser.contexts):
+                            for _pi, _pp in enumerate(_c.pages):
+                                _pp.screenshot(path=str(OUT_DIR / f'HATA_G_PVP_CANLI_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                    except Exception:
+                        pass
                     try:
                         p1.keyboard.press('Escape'); p1.wait_for_timeout(300)
                     except Exception:
@@ -427,6 +521,17 @@ def main():
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['B_antigravity_bosluklar'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA B_antigravity_bosluklar:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_B_antigravity_bosluklar_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 # C. #gvlock Behavioral Verification (DEV-F-006):
                 # (a) Hub takeover + click blocking + HTTP 409 + reload
@@ -441,9 +546,15 @@ def main():
                 pb.locator('#hud').wait_for(state='visible', timeout=15000)
 
                 pa_409 = []
-                pa.on('response', lambda r: pa_409.append(r.status) if '/api/act' in r.url and r.status == 409 else None)
-                click_vis(pa, '[data-a="party"]')
-                pa.locator('#gvlock.gv-session').wait_for(state='visible', timeout=8000)
+                pa.on('response', lambda r: pa_409.append(r.status) if '/api/' in r.url and r.status == 409 else None)
+                # devir eki: urun eski oturumda kilidi tiklama beklemeden aninda gosteriyor; once bu kaydedilir, tiklama yalniz kilit yoksa denenir
+                anlik_kilit = False
+                try:
+                    pa.locator('#gvlock.gv-session').wait_for(state='visible', timeout=4000); anlik_kilit = True
+                except Exception:
+                    click_vis(pa, '[data-a="party"]')
+                    pa.locator('#gvlock.gv-session').wait_for(state='visible', timeout=8000)
+                party_gorunur = pa.locator('[data-a="party"]:visible').count() > 0
                 hub_gv = pa.evaluate('''() => {
                     const g = document.getElementById('gvlock');
                     const top = document.elementFromPoint(440, 203);
@@ -455,13 +566,24 @@ def main():
                 }''')
                 pa.locator('#gvlock [data-gv="reload"]').click()
                 pa.locator('#loading .sv-go, #loading .ld-go').wait_for(state='visible', timeout=15000)
-                report['gvlock_dev_f_006']['hub_takeover'] = {'http_409_seen': 409 in pa_409, **hub_gv, 'reload_reclaim_ok': True}
+                report['gvlock_dev_f_006']['hub_takeover'] = {'anlik_kilit_tiklamasiz': anlik_kilit, 'party_dugmesi_gorunur': party_gorunur, 'http_409_seen': 409 in pa_409, **hub_gv, 'reload_reclaim_ok': True}
                 c_a.close()
                 c_b.close()
 
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['C_a_gvlock_hub'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA C_a_gvlock_hub:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_C_a_gvlock_hub_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 # (b) #p26orman Tutorial Forest takeover (DEV-F-006!)
                 ct1 = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
@@ -526,6 +648,17 @@ def main():
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['C_b_gvlock_orman'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA C_b_gvlock_orman:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_C_b_gvlock_orman_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 # (c) Open #modal takeover (check z-index of #gvlock vs #modal / #win)
                 cm1 = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
@@ -533,35 +666,56 @@ def main():
                 browser_login_enter(pm1, 'gap_san_u')
                 pm1.locator('#hud').wait_for(state='visible', timeout=15000)
                 click_vis(pm1, '[data-a="savas"]')
+                pm1.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
                 pm1.locator('#modal').wait_for(state='visible', timeout=5000)
                 cm2 = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
                 pm2 = cm2.new_page()
                 browser_login_enter(pm2, 'gap_san_u')
                 pm2.wait_for_timeout(400)
-                # Trigger /api/act via ping in pm1 or close modal and open clan
-                pm1.evaluate("document.querySelector('#modal [data-a=\"svGo\"]')?.click()")
-                pm1.wait_for_timeout(400)
-                pm1.locator('#win').wait_for(state='visible', timeout=5000)
-                pm1.locator('#win .tabs [data-id="events"]').click()
-                pm1.locator('#gvlock.gv-session').wait_for(state='attached', timeout=8000)
+                # devir eki: eski oturumda kilit aninda gelebilir; gelmezse modal uzerinden eylem denenir
+                anlik_kilit_c = False
+                try:
+                    pm1.locator('#gvlock.gv-session').wait_for(state='visible', timeout=4000); anlik_kilit_c = True
+                except Exception:
+                    pm1.evaluate("document.querySelector('#modal [data-a=\"svGo\"]')?.click()")
+                    pm1.wait_for_timeout(400)
+                    pm1.locator('#win').wait_for(state='visible', timeout=5000)
+                    pm1.locator('#win .tabs [data-id="events"]').click()
+                    pm1.locator('#gvlock.gv-session').wait_for(state='attached', timeout=8000)
+                modal_acik_kilitte = pm1.evaluate("!!document.getElementById('modal') && !document.getElementById('modal').hidden")
                 modal_gv = pm1.evaluate('''() => {
                     const g = document.getElementById('gvlock');
                     const w = document.getElementById('win');
+                    const m = document.getElementById('modal');
                     const top = document.elementFromPoint(440, 203);
                     return {
                         gvZ: getComputedStyle(g).zIndex,
                         winZ: getComputedStyle(w).zIndex,
+                        modalZ: m ? getComputedStyle(m).zIndex : null,
                         centerInGv: g.contains(top),
                         centerInWin: w.contains(top),
+                        centerInModal: m ? m.contains(top) : false,
                     };
                 }''')
-                report['gvlock_dev_f_006']['win_takeover'] = modal_gv
+                pm1.screenshot(path=str(OUT_DIR / 'gvlock_modal_acikken.jpg'), type='jpeg', quality=75)
+                report['gvlock_dev_f_006']['win_takeover'] = {'anlik_kilit_tiklamasiz': anlik_kilit_c, 'modal_kilit_aninda_acik': modal_acik_kilitte, **modal_gv}
                 cm2.close()
                 cm1.close()
 
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['C_c_gvlock_win'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA C_c_gvlock_win:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_C_c_gvlock_win_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 # D. PG-seeded Ban & Chat Mute UI (FIKSTUR_CANLI)
                 now_ms = int(time.time() * 1000)
@@ -584,6 +738,17 @@ def main():
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['D_gecici_ban'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA D_gecici_ban:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_D_gecici_ban_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 update_player_state('gvbanhero', lambda st: st.update({
                     'guard': {'score': 350, 'until': 0, 'perm': True, 'why': 'conduct', 'by': {}, 'at': now_ms}
@@ -603,6 +768,17 @@ def main():
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['D_kalici_ban'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA D_kalici_ban:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_D_kalici_ban_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             try:
                 # Chat mute UI (G-K02-MUT)
                 pid_mute = update_player_state('gvmutehero', lambda st: st.update({
@@ -632,6 +808,17 @@ def main():
             except Exception as _e:
                 report.setdefault('kosucu_hatalari', {})['D_sohbet_susturma'] = str(_e).splitlines()[0][:300]
                 print('BOLUM_HATA D_sohbet_susturma:', str(_e).splitlines()[0][:200], flush=True)
+                try:
+                    for _ci, _c in enumerate(browser.contexts):
+                        for _pi, _pp in enumerate(_c.pages):
+                            _pp.screenshot(path=str(OUT_DIR / f'HATA_D_sohbet_susturma_{_ci}_{_pi}.jpg'), type='jpeg', quality=70)
+                except Exception:
+                    pass
+                for _c in list(browser.contexts):  # devir eki: yarim kalan bolumun oturumlari sonraki bolumu devralmasin
+                    try:
+                        _c.close()
+                    except Exception:
+                        pass
             browser.close()
     finally:
         srv.terminate()

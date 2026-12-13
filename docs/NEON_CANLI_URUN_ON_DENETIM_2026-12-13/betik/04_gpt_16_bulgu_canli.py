@@ -102,6 +102,22 @@ def click_vis(page, selector, timeout=6000):
     raise RuntimeError(f'No visible element clicked for {selector}')
 
 
+
+def modal_kapat(page, bekle_ms=3000):
+    # devir eki: fikstur hesabina girişte bir kez acilan bilgi pencereleri (or. 'OTO savas') gec acilabilir; bekleyerek kapatilir
+    t = 0; kapanan = 0
+    while t < bekle_ms:
+        m = page.locator('#modal:not([hidden]) [data-a="closeModal"]:visible')
+        if m.count():
+            try:
+                m.last.click(timeout=2000); kapanan += 1; t = 0
+            except Exception:
+                pass
+        page.wait_for_timeout(250); t += 250
+        if kapanan >= 4:
+            break
+    return kapanan
+
 def browser_login_enter(page, user, passwd='AuditPass1', char_idx=0):
     page.goto(BASE_URL, wait_until='domcontentloaded')
     page.locator('#loading .sv-go, #loading .ld-go').wait_for(state='visible', timeout=15000)
@@ -117,14 +133,7 @@ def browser_login_enter(page, user, passwd='AuditPass1', char_idx=0):
         cards.nth(char_idx).click()
     page.locator('#tkenter').click()
     page.locator('#hud').wait_for(state='visible', timeout=15000)
-    page.wait_for_timeout(900)
-    # devir eki: fikstur hesabina bir kez gosterilen bilgi pencereleri kapatilir
-    for _ in range(4):
-        m = page.locator('#modal:not([hidden]) [data-a="closeModal"]:visible')
-        if m.count():
-            m.last.click(timeout=3000); page.wait_for_timeout(350)
-        else:
-            break
+    modal_kapat(page)
     # devir eki: paketli urunde ACT global degil; asagidaki 'ACT.x()' cagrilari icin modulden alinir.
     # Bu cagrilar DOGAL YOL DEGILDIR (dogrudan eylem cagrisi); raporda ayri etiketlenir.
     page.evaluate("import('./js/ui-core.js').then(m => { window.ACT = m.ACT; })")
@@ -132,6 +141,8 @@ def browser_login_enter(page, user, passwd='AuditPass1', char_idx=0):
 
 def open_drawer_item(page, item_sel):
     click_vis(page, '[data-a="drawer"]')
+    page.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
+    page.wait_for_timeout(800)  # devir eki: modal hayalet-tiklama korumasi
     page.locator(item_sel).first.wait_for(state='visible', timeout=6000)
     click_vis(page, item_sel)
 

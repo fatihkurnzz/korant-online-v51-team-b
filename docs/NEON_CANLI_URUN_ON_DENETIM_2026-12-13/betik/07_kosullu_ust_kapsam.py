@@ -626,6 +626,12 @@ def main():
                 page.locator('#tkenter').click()
                 page.locator('#hud').wait_for(state='visible', timeout=15000)
                 page.wait_for_timeout(1200)
+                for _ in range(12):  # devir eki: bilgi pencereleri gec acilabilir
+                    _m = page.locator('#modal [data-a="closeModal"]:visible')
+                    if _m.count():
+                        _m.last.click(timeout=2000); page.wait_for_timeout(400)
+                    else:
+                        page.wait_for_timeout(250)
                 page.screenshot(path=str(OUT_DIR / 'progressed_hud_ui.jpg'), type='jpeg', quality=80)
 
                 hud_lvl = page.locator('#hud').inner_text()
@@ -633,17 +639,17 @@ def main():
                 if click_vis(page, '.k11h-nav[data-a="party"], [data-a="party"]', 4000):
                     page.wait_for_timeout(500)
                     opened_tabs.append('Karakter:' + (page.locator('#win header h2').inner_text() if page.locator('#win').is_visible() else 'ERR'))
-                    click_vis(page, '#win [data-a="closeWin"]', 2000)
+                    click_vis(page, '#win header button[data-a="closeWin"]', 2000)
                 if click_vis(page, '#hud .k11h-savas, [data-a="savas"]', 4000):
-                    page.wait_for_timeout(400)
+                    page.wait_for_timeout(900)  # devir eki: modal hayalet-tiklama korumasi
                     if click_vis(page, '#modal [data-a="svGo"]', 3000):
                         page.wait_for_timeout(500)
                         opened_tabs.append('Kapi:' + (page.locator('#win header h2').inner_text() if page.locator('#win').is_visible() else 'ERR'))
-                        click_vis(page, '#win [data-a="closeWin"]', 2000)
+                        click_vis(page, '#win header button[data-a="closeWin"]', 2000)
                 if click_vis(page, '.k11h-nav[data-a="quests"], [data-a="quests"]', 4000):
                     page.wait_for_timeout(500)
                     opened_tabs.append('Gorevler:' + (page.locator('#win header h2').inner_text() if page.locator('#win').is_visible() else 'ERR'))
-                    click_vis(page, '#win [data-a="closeWin"]', 2000)
+                    click_vis(page, '#win header button[data-a="closeWin"]', 2000)
 
                 ui_check = {
                     'snapshot_found': True,

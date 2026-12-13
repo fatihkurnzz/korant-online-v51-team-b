@@ -1,0 +1,107 @@
+{
+  "edge_and_error_states": {
+    "reg_429_rate_limit": [
+      {
+        "i": 0,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 6,
+        "status": 429,
+        "code": "rate"
+      }
+    ],
+    "api_pay_403": {
+      "status": 403,
+      "body": {
+        "ok": false,
+        "code": "pay-off",
+        "message": "Bu sürümde satın alma yok; mağaza yakında açılıyor."
+      }
+    },
+    "corrupted_localStorage_recovery": {
+      "recovered_to_login": true,
+      "page_errors": []
+    },
+    "invalid_login_ui": "Kullanıcı adı ya da şifre yanlış.",
+    "duplicate_char_name_ui": "Bu ad alınmış."
+  },
+  "antigravity_gaps": {
+    "G-R050_01_noclan_lobby": {
+      "rendered": true,
+      "sample": "Klan, aynı taraftan oyuncuların birliğidir: birlikte Oba Avı'na çıkar, klan görevlerini tamamlar, bağışla klanı büyütür. Klan seviyesi üye sınırını ve pelerininin boyunu belirler: klana girince karakterin klanın pelerinini kuşanır.\nKlan kur\n( 5.000 akçe)\nKur\nT"
+    },
+    "G-R053_01_clan_sancak_tab": {
+      "tab_present_in_ui": false,
+      "note": "Sancak tab only accessible via direct tab arg"
+    }
+  },
+  "gvlock_dev_f_006": {
+    "p26orman_takeover": {
+      "gvZ": "25",
+      "ormanZ": "45",
+      "centerTopId": "",
+      "centerTopInGv": false,
+      "centerTopInOrman": true,
+      "btnTopInGv": false,
+      "btnTopInOrman": true,
+      "underlying_p26orman_clickable_while_locked": true
+    }
+  },
+  "ban_and_mute_ui": {
+    "temp_ban": {
+      "kind": "FIKSTUR_CANLI",
+      "status": "gvlock",
+      "title": "Hesabın geçici olarak kapatıldı",
+      "has_countdown": true,
+      "has_recheck_btn": true
+    },
+    "perm_ban": {
+      "kind": "FIKSTUR_CANLI",
+      "status": "gvlock",
+      "title": "Hesabın kalıcı olarak kapatıldı",
+      "body": "NEDEN\nOyun kurallarına aykırı davranış nedeniyle yönetici kararıyla kapatıldı.\nBİTİŞ\nSüresiz: yönetici kararı kaldırana dek\n\nBu hesapla oyuna girilemez. Bir yanlışlık olduğunu düşünüyorsan oyunun dest"
+    },
+    "chat_mute_G_K02_MUT": {
+      "kind": "FIKSTUR_CANLI",
+      "chatbarText": "",
+      "pageText": "✦\nDuyuru: Canlı Meydan açıldı (13:00). Bir saat boyunca eşleşme var.\n13:00\n\nHenüz mesaj yok.\n\nSohbetin kapalı. Çok hızlı ya da yinelenen mesaj yazdın.\nBitiş: 14.12.2026 01:26 (sunucu saati) · Kalan: 5",
+      "inpDisabled": false
+    }
+  },
+  "kosucu_hatalari": {
+    "A_giris_bos_durumlar": "No visible element clicked for [data-a=\"clan\"]",
+    "dolu_canta_120": "Locator.wait_for: Timeout 6000ms exceeded.",
+    "B01_sweep": "Locator.wait_for: Timeout 6000ms exceeded.",
+    "G_R043_02_repLog": "Locator.wait_for: Timeout 6000ms exceeded.",
+    "G_PVP_CANLI": "Locator.wait_for: Timeout 6000ms exceeded.",
+    "C_a_gvlock_hub": "No visible element clicked for [data-a=\"party\"]",
+    "C_c_gvlock_win": "Locator.wait_for: Timeout 5000ms exceeded."
+  }
+}

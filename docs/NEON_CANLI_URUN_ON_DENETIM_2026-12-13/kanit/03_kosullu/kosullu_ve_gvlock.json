@@ -1,0 +1,146 @@
+{
+  "edge_and_error_states": {
+    "reg_429_rate_limit": [
+      {
+        "i": 0,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 1,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 2,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 3,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 4,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 5,
+        "status": 200,
+        "code": null
+      },
+      {
+        "i": 6,
+        "status": 429,
+        "code": "rate"
+      }
+    ],
+    "api_pay_403": {
+      "status": 403,
+      "body": {
+        "ok": false,
+        "code": "pay-off",
+        "message": "Bu sürümde satın alma yok; mağaza yakında açılıyor."
+      }
+    },
+    "corrupted_localStorage_recovery": {
+      "recovered_to_login": true,
+      "page_errors": []
+    },
+    "invalid_login_ui": "Kullanıcı adı ya da şifre yanlış.",
+    "duplicate_char_name_ui": "Bu ad alınmış.",
+    "sv1_locks_and_empty_states": {
+      "clan_lv1_locked": true,
+      "clan_lv1_win_lock_text": " Seviye 20 olunca açılır.",
+      "clan_lv1_toast": "",
+      "mail_empty": "1 posta · 1 ekli\nHoş geldin, kahraman! Korant Online’a adım attığın için küçük bir armağan.\n14 Aralık · eki var\nTüm ekleri al\nSİSTEM POSTASI\n14 Aralık\n\nHoş geldin, kahraman! Korant Online’a adım attığ",
+      "bag_empty": "Bir eşyaya dokun: bilgileri burada açılır.\n\nHepsi\nSilah\nZırh\nTakı\nBoşta\nKuşanılı\n0/120 Yuva\nSırala: Değer\nToplu sat / parçala",
+      "support_empty": "Bir sorun mu var?\n\nHata, hesap ya da ödeme: talebini yaz, yanıt bu pencereye gelir. En çok 5 açık talebin olabilir.\n\nYeni talep aç\n\nHenüz bir talebin yok. Her şey yolunda görünüyor.",
+      "mail_kisayollar_modali_ustte_kaldi": true
+    },
+    "full_bag_120_G_R067_01": {
+      "kx_foot": "120 / 120\nToplu\n500",
+      "warn_class_present": true,
+      "kapi_full_notice_present": true
+    }
+  },
+  "antigravity_gaps": {
+    "G-R050_01_noclan_lobby": {
+      "rendered": true,
+      "sample": "Klan, aynı taraftan oyuncuların birliğidir: birlikte Oba Avı'na çıkar, klan görevlerini tamamlar, bağışla klanı büyütür. Klan seviyesi üye sınırını ve pelerininin boyunu belirler: klana girince karakterin klanın pelerinini kuşanır.\nKlan kur\n( 5.000 akçe)\nKur\nT"
+    },
+    "G-R053_01_clan_sancak_tab": {
+      "tab_present_in_ui": false,
+      "note": "Sancak tab only accessible via direct tab arg"
+    },
+    "B01_sweep": {
+      "sweep_ok": true,
+      "sample": "✕\nSeri Savaş\n\n5 savaş · 5 zafer\n\n +%23 XP ·  +325 akçe\n\nÖrs Tozu ×11\nKeten Otacı Miğfer\nMühür Taşı ×1\nDeri Gölge Gövdelik\nKeten Otacı Dizlik\nTamam"
+    },
+    "G-R043_02_repLog": {
+      "repLog_opened": true,
+      "sample": "✕\nSavaş Dökümü\n\nVahran Ovası 1 · Küçük Bandikut\n\nSÜRE\n20 tur · 3 dalga\nVERİLEN HASAR\n1.077\nALINAN HASAR\n75\nİYİLEŞTİRME\n0\nKRİTİK VURUŞ\n1 / 8\nÖLDÜRME\n8\nEN BÜYÜK VURUŞ\n200 · Kılıç Darbesi\nKullanılan yetenekler\nKılıç Darbesi ×8 · 1.077 hasar\nVerilen hasar\nAlınan hasar\nİyileştirme\nSen"
+    },
+    "G-PVP-CANLI": {
+      "kind": "FIKSTUR_CANLI_SAAT_KAYDIRMALI",
+      "istemci_saat_trt": "13:05",
+      "live_find_matched": false,
+      "live_btn_enabled": false,
+      "page_sample": "BRONZ · 1000\nMEYDAN PUANI\nGümüş ligine 50 puan · 0 G / 0 M / 0 B\nMEYDAN HAKKI\n10/10\n Sezon\n Sıralama\nGünün ırk yarışı\nZafer +3 · savunma +3 puan ırkına yazılır\nKragmir 0\n0 Elentha\nÜstün ırk 3 kat ödül alır (3:1)\nÖdül için bugün en az 1 Meydan savaşı yap\nDün Meydan’da puan yazılmadı\nRakipler\nyalnız k"
+    }
+  },
+  "gvlock_dev_f_006": {
+    "hub_takeover": {
+      "anlik_kilit_tiklamasiz": true,
+      "party_dugmesi_gorunur": false,
+      "http_409_seen": false,
+      "gvZ": "25",
+      "topId": "",
+      "topInGv": true,
+      "reload_reclaim_ok": true
+    },
+    "p26orman_takeover": {
+      "gvZ": "25",
+      "ormanZ": "45",
+      "centerTopId": "",
+      "centerTopInGv": false,
+      "centerTopInOrman": true,
+      "btnTopInGv": false,
+      "btnTopInOrman": true,
+      "underlying_p26orman_clickable_while_locked": false
+    },
+    "win_takeover": {
+      "anlik_kilit_tiklamasiz": true,
+      "modal_kilit_aninda_acik": true,
+      "gvZ": "25",
+      "winZ": "50",
+      "modalZ": "50",
+      "centerInGv": true,
+      "centerInWin": false,
+      "centerInModal": false
+    }
+  },
+  "ban_and_mute_ui": {
+    "temp_ban": {
+      "kind": "FIKSTUR_CANLI",
+      "status": "gvlock",
+      "title": "Hesabın geçici olarak kapatıldı",
+      "has_countdown": true,
+      "has_recheck_btn": true
+    },
+    "perm_ban": {
+      "kind": "FIKSTUR_CANLI",
+      "status": "gvlock",
+      "title": "Hesabın kalıcı olarak kapatıldı",
+      "body": "NEDEN\nOyun kurallarına aykırı davranış nedeniyle yönetici kararıyla kapatıldı.\nBİTİŞ\nSüresiz: yönetici kararı kaldırana dek\n\nBu hesapla oyuna girilemez. Bir yanlışlık olduğunu düşünüyorsan oyunun dest"
+    },
+    "chat_mute_G_K02_MUT": {
+      "kind": "FIKSTUR_CANLI",
+      "chatbarText": "",
+      "pageText": "✦\nDuyuru: Canlı Meydan açıldı (13:00). Bir saat boyunca eşleşme var.\n13:00\n\nHenüz mesaj yok.\n\nSohbetin kapalı. Çok hızlı ya da yinelenen mesaj yazdın.\nBitiş: 14.12.2026 01:39 (sunucu saati) · Kalan: 5",
+      "inpDisabled": false
+    }
+  }
+}
