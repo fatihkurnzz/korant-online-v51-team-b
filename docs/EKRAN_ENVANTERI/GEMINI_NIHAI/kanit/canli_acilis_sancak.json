@@ -1,0 +1,1205 @@
+{
+ "err": [],
+ "res": [
+  {
+   "act": "achs",
+   "sonuc": "ok",
+   "win": "Başarımlar",
+   "tabs": [
+    "Başarımlar20/119 kademe",
+    "Unvan ve BonusKalıcı güç",
+    "Vahran Koleksiyonu105/698 eşya"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "ahir",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "anit",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Anıt Savaşı",
+   "tam": []
+  },
+  {
+   "act": "anvil",
+   "sonuc": "ok",
+   "win": "Örs",
+   "tabs": [
+    "GüçlendirArtı yükselt",
+    "Su Ver+7 ve üstü",
+    "Taş ÜretTozdan üret",
+    "BakımGünlük hizmet"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "arenaRefresh",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "avantaj",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Aktif Avantajlar",
+   "tam": []
+  },
+  {
+   "act": "avatarPick",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Profil fotoğrafı",
+   "tam": []
+  },
+  {
+   "act": "ayEmek",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "✕Emeği GeçenlerOyundaki bazı simgeler game-icons.n",
+   "tam": []
+  },
+  {
+   "act": "backClan",
+   "sonuc": "ACT-yok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "bag",
+   "sonuc": "ok",
+   "win": "Çanta",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "balik",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Balık Tut",
+   "tam": []
+  },
+  {
+   "act": "balikDefter",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Balık Defteri",
+   "tam": []
+  },
+  {
+   "act": "baskin",
+   "sonuc": "ok",
+   "win": "Kapı",
+   "tabs": [
+    "BölgelerSefer",
+    "ZindanlarGünlük",
+    "EtkinliklerSefer, akın"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "blockAsk",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "breakWin",
+   "sonuc": "ok",
+   "win": "Parçala ya da Sat",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "calendar",
+   "sonuc": "ok",
+   "win": "Takvim",
+   "tabs": [
+    "Etkinlikler6 etkinlik açık",
+    "Yedi GünHoş geldin",
+    "Aylık28 günlük döngü"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "chatMenu",
+   "sonuc": "ok",
+   "win": "Sohbet",
+   "tabs": [
+    "GenelHerkes",
+    "IrkIrkdaşların",
+    "KlanKlan üyeleri",
+    "ÖzelBirebir"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "chatOpen",
+   "sonuc": "ok",
+   "win": "Sohbet",
+   "tabs": [
+    "GenelHerkes",
+    "IrkIrkdaşların",
+    "KlanKlan üyeleri",
+    "ÖzelBirebir"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "clan",
+   "sonuc": "ok",
+   "win": "Klan Karargâhı",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "clanHisar",
+   "sonuc": "ok",
+   "win": "Klan Karargâhı",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "clanPage",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "clanhq",
+   "sonuc": "ok",
+   "win": "Klan Karargâhı",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "closeModal",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "codex",
+   "sonuc": "ok",
+   "win": "Ansiklopedi",
+   "tabs": [
+    "Rehber24 bölüm",
+    "Canavarlar144 yaratık",
+    "Eşyalar1.247 eşya kaydı"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "collectionRewards",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Koleksiyon ödülleri",
+   "tam": []
+  },
+  {
+   "act": "cxItem",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "czpk",
+   "sonuc": "ok",
+   "win": "Meydan",
+   "tabs": [
+    "SavaşRakip seç",
+    "Kan DavasıSeni yenenler",
+    "SavunmaSavunma dizilişi",
+    "Meydan MarketiŞan ile",
+    "Şan DükkânıKalıcı bonus"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "depthFloors",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Yeraltı Ocağı",
+   "tam": []
+  },
+  {
+   "act": "depthSweep",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Seri iniş",
+   "tam": []
+  },
+  {
+   "act": "destan",
+   "sonuc": "ok",
+   "win": "Destan",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "devAsk",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Bildirimler",
+   "tam": []
+  },
+  {
+   "act": "diyarMap",
+   "sonuc": "ok",
+   "win": "Otağ · Elentha",
+   "tabs": [
+    "BaşbuğTaht ve seçim",
+    "HazineUlufe defteri",
+    "UlufeDağıt, ferman yaz",
+    "HaritaBölge hâkimiyeti"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "drawer",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Menü",
+   "tam": []
+  },
+  {
+   "act": "erisim",
+   "sonuc": "ok",
+   "win": "Ayarlar",
+   "tabs": [
+    "GrafikDüşük",
+    "Ses%70",
+    "ErişilebilirlikGörme, duyma, d",
+    "DilTürkçe",
+    "BildirimlerKategoriler",
+    "HesapKimlik, profil"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "exchange",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "frRemoveAsk",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "frameSel",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Profil çerçevesi",
+   "tam": []
+  },
+  {
+   "act": "friends",
+   "sonuc": "ok",
+   "win": "Arkadaşlar",
+   "tabs": [
+    "ArkadaşlarSon görülme",
+    "İsteklerGelen ve giden",
+    "EngellenenlerEngel listesi"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "friendsMenu",
+   "sonuc": "ok",
+   "win": "Arkadaşlar",
+   "tabs": [
+    "ArkadaşlarSon görülme",
+    "İsteklerGelen ve giden",
+    "EngellenenlerEngel listesi"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "gate",
+   "sonuc": "ok",
+   "win": "Kapı",
+   "tabs": [
+    "BölgelerSefer",
+    "ZindanlarGünlük",
+    "EtkinliklerSefer, akın"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "gateDestan",
+   "sonuc": "ok",
+   "win": "Destan",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "gateEvents",
+   "sonuc": "ok",
+   "win": "Kapı",
+   "tabs": [
+    "BölgelerSefer",
+    "ZindanlarGünlük",
+    "EtkinliklerSefer, akın"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "gateMenu",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Kapı",
+   "tam": []
+  },
+  {
+   "act": "gatePvp",
+   "sonuc": "ok",
+   "win": "Meydan",
+   "tabs": [
+    "SavaşRakip seç",
+    "Kan DavasıSeni yenenler",
+    "SavunmaSavunma dizilişi",
+    "Meydan MarketiŞan ile",
+    "Şan DükkânıKalıcı bonus"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "gateZones",
+   "sonuc": "ok",
+   "win": "Kapı",
+   "tabs": [
+    "BölgelerSefer",
+    "ZindanlarGünlük",
+    "EtkinliklerSefer, akın"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "hall",
+   "sonuc": "ok",
+   "win": "Meydan",
+   "tabs": [
+    "SavaşRakip seç",
+    "Kan DavasıSeni yenenler",
+    "SavunmaSavunma dizilişi",
+    "Meydan MarketiŞan ile",
+    "Şan DükkânıKalıcı bonus"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "han",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "havKos",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "hotbar",
+   "sonuc": "ok",
+   "win": "Yetenek",
+   "tabs": [
+    "KarakterEkipman, nitelik, enva",
+    "Yetenek (88)Yol seçilmedi",
+    "UnvanBaşarım unvanları"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "hsInvite",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "iksir",
+   "sonuc": "ok",
+   "win": "İksir ve Parşömen",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "k11Kume",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "karaborsa",
+   "sonuc": "ok",
+   "win": "Karaborsa",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "karakter",
+   "sonuc": "ok",
+   "win": "Yetenek",
+   "tabs": [
+    "KarakterEkipman, nitelik, enva",
+    "Yetenek (88)Yol seçilmedi",
+    "UnvanBaşarım unvanları"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "kesif",
+   "sonuc": "ok",
+   "win": "Keşif",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "kesifAl",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "klMember",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "klNotice",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "kxPick",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "mail",
+   "sonuc": "ok",
+   "win": "Posta",
+   "tabs": [
+    "Gelen1 posta",
+    "Posta YazOyuncu, klan, ulus",
+    "RaporlarSavaş kayıtları"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "market",
+   "sonuc": "ok",
+   "win": "Pazar",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "meydan",
+   "sonuc": "ok",
+   "win": "Meydan",
+   "tabs": [
+    "SavaşRakip seç",
+    "Kan DavasıSeni yenenler",
+    "SavunmaSavunma dizilişi",
+    "Meydan MarketiŞan ile",
+    "Şan DükkânıKalıcı bonus"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "mine",
+   "sonuc": "ok",
+   "win": "Maden",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "mnBaskin",
+   "sonuc": "ok",
+   "win": "Kapı",
+   "tabs": [
+    "BölgelerSefer",
+    "ZindanlarGünlük",
+    "EtkinliklerSefer, akın"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "mnFish",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Balık Tut",
+   "tam": []
+  },
+  {
+   "act": "mnHisar",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Hisar ve İttifak",
+   "tam": []
+  },
+  {
+   "act": "mnMain",
+   "sonuc": "ok",
+   "win": "Görevler",
+   "tabs": [
+    "Ana GörevlerRehber ve ödül",
+    "1Günlük1 ödül hazır",
+    "HaftalıkPazartesi yenilenir",
+    "AylıkAyın 1’inde yenilenir"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "mob",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "modInfo",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Zindan düzenleri",
+   "tam": []
+  },
+  {
+   "act": "monument",
+   "sonuc": "ok",
+   "win": "Taş Yemini",
+   "tabs": [
+    "ŞampiyonMeydan birincisi",
+    "Lider KlanEn güçlü klan",
+    "BaşbuğIrk önderleri",
+    "Üstün IrkHaftalık sefer"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "msgMenu",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "nbGo",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "news",
+   "sonuc": "ok",
+   "win": "Duyurular",
+   "tabs": [
+    "DuyurularOyun haberleri",
+    "Diyar akışıSunucu olayları"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "nobet",
+   "sonuc": "ok",
+   "win": "Kristal Nöbeti",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "notifs",
+   "sonuc": "ok",
+   "win": "Bildirimler",
+   "tabs": [
+    "BildirimlerSon olaylar",
+    "AyarlarKategori ve cihaz"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "npcKing",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "✕\n    \n    \n    Kral EdranElentha Kralı\n    Derler",
+   "tam": []
+  },
+  {
+   "act": "npcMerchant",
+   "sonuc": "ok",
+   "win": "Tüccar Halvor",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "onlineOpen",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Çevrimiçi ödülleri",
+   "tam": []
+  },
+  {
+   "act": "otag",
+   "sonuc": "ok",
+   "win": "Otağ · Elentha",
+   "tabs": [
+    "BaşbuğTaht ve seçim",
+    "HazineUlufe defteri",
+    "UlufeDağıt, ferman yaz",
+    "HaritaBölge hâkimiyeti"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "otagMenu",
+   "sonuc": "ok",
+   "win": "Otağ · Elentha",
+   "tabs": [
+    "BaşbuğTaht ve seçim",
+    "HazineUlufe defteri",
+    "UlufeDağıt, ferman yaz",
+    "HaritaBölge hâkimiyeti"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "party",
+   "sonuc": "ok",
+   "win": "Yetenek",
+   "tabs": [
+    "KarakterEkipman, nitelik, enva",
+    "Yetenek (88)Yol seçilmedi",
+    "UnvanBaşarım unvanları"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "pathPick",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "payCard",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "pazar",
+   "sonuc": "ok",
+   "win": "Pazar",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "pcard",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "portalMenu",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Işınlanma Kapısı",
+   "tam": []
+  },
+  {
+   "act": "premium",
+   "sonuc": "ok",
+   "win": "Premium",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "premiumMenu",
+   "sonuc": "ok",
+   "win": "Premium",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "profile",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Profil",
+   "tam": []
+  },
+  {
+   "act": "promoMenu",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Promosyon kodu",
+   "tam": []
+  },
+  {
+   "act": "questLog",
+   "sonuc": "ok",
+   "win": "Görev Defteri",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "quests",
+   "sonuc": "ok",
+   "win": "Görevler",
+   "tabs": [
+    "Ana GörevlerRehber ve ödül",
+    "1Günlük1 ödül hazır",
+    "HaftalıkPazartesi yenilenir",
+    "AylıkAyın 1’inde yenilenir"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "quick",
+   "sonuc": "ok",
+   "win": "1. Küçük Bandikut",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "quoteMsg",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "rGrant",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "rVote",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "rank",
+   "sonuc": "ok",
+   "win": "Sıralama",
+   "tabs": [
+    "OyuncularMeydan puanı",
+    "KlanlarKlan gücü",
+    "Irk ÜstünlüğüHaftalık sefer"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "rankMenu",
+   "sonuc": "ok",
+   "win": "Sıralama",
+   "tabs": [
+    "OyuncularMeydan puanı",
+    "KlanlarKlan gücü",
+    "Irk ÜstünlüğüHaftalık sefer"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "rehber",
+   "sonuc": "ok",
+   "win": "Ansiklopedi",
+   "tabs": [
+    "Rehber24 bölüm",
+    "Canavarlar144 yaratık",
+    "Eşyalar1.247 eşya kaydı"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "repLog",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "reports",
+   "sonuc": "ok",
+   "win": "Posta",
+   "tabs": [
+    "Gelen1 posta",
+    "Posta YazOyuncu, klan, ulus",
+    "RaporlarSavaş kayıtları"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "rkRewards",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Sıralama ödülleri",
+   "tam": []
+  },
+  {
+   "act": "savas",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Savaş",
+   "tam": []
+  },
+  {
+   "act": "season",
+   "sonuc": "ok",
+   "win": "Meydan Sezonu",
+   "tabs": [
+    "SezonDurum, sıralama",
+    "ÖdüllerLig ve sıra",
+    "GeçmişKapanan sezonlar"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "seriesOpen",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "server",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Korant Online",
+   "tam": []
+  },
+  {
+   "act": "settings",
+   "sonuc": "ok",
+   "win": "Ayarlar",
+   "tabs": [
+    "GrafikDüşük",
+    "Ses%70",
+    "ErişilebilirlikGörme, duyma, d",
+    "DilTürkçe",
+    "BildirimlerKategoriler",
+    "HesapKimlik, profil"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "shop",
+   "sonuc": "ok",
+   "win": "Kervan",
+   "tabs": [
+    "Yakut ileGünlük erzak",
+    "Gerçek paraPaket ve üyelik"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "supportMenu",
+   "sonuc": "ok",
+   "win": "Sorun / Teknik Destek",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "sweep",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "tierInfo",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "titlePick",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Unvan seç",
+   "tam": []
+  },
+  {
+   "act": "titles",
+   "sonuc": "ok",
+   "win": "Başarımlar",
+   "tabs": [
+    "Başarımlar20/119 kademe",
+    "Unvan ve BonusKalıcı güç",
+    "Vahran Koleksiyonu105/698 eşya"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "titlesMenu",
+   "sonuc": "ok",
+   "win": "Başarımlar",
+   "tabs": [
+    "Başarımlar20/119 kademe",
+    "Unvan ve BonusKalıcı güç",
+    "Vahran Koleksiyonu105/698 eşya"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "tuccar",
+   "sonuc": "ok",
+   "win": "Tüccar Halvor",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "upPrev",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Önizleme",
+   "tam": []
+  },
+  {
+   "act": "vsCoef",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Saldırı Türleri",
+   "tam": []
+  },
+  {
+   "act": "vsReturn",
+   "sonuc": "ok",
+   "win": "1. Küçük Bandikut",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "wheel",
+   "sonuc": "ok",
+   "win": "Kader Çarkı",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "wheelFreeInfo",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Ücretsiz çevirme oranları",
+   "tam": []
+  },
+  {
+   "act": "worldInfo",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Diyarın Hâli",
+   "tam": []
+  },
+  {
+   "act": "yakutAl",
+   "sonuc": "ok",
+   "win": "Yakut Al",
+   "tabs": [
+    "Yakut PaketleriTek seferlik",
+    "Yakut KartıGünlük yakut",
+    "GeçmişSatın almalar"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "yakutMenu",
+   "sonuc": "ok",
+   "win": "Yakut Al",
+   "tabs": [
+    "Yakut PaketleriTek seferlik",
+    "Yakut KartıGünlük yakut",
+    "GeçmişSatın almalar"
+   ],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "yashka",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "✕\n    \n    \n    Şaman YashkaKemik okuyucu\n    Kemi",
+   "tam": []
+  },
+  {
+   "act": "yeminGo",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": "Taş Yemini",
+   "tam": []
+  },
+  {
+   "act": "yes",
+   "sonuc": "ok",
+   "win": null,
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  },
+  {
+   "act": "zaferAniti",
+   "sonuc": "ok",
+   "win": "Taş Yemini",
+   "tabs": [],
+   "modal": null,
+   "tam": []
+  }
+ ]
+}

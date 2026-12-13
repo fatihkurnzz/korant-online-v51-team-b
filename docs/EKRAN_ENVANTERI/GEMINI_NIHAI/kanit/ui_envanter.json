@@ -1,0 +1,1222 @@
+[
+{
+"f": "js/ui-anit.js",
+"l": 20,
+"kind": "modal",
+"act": "anit",
+"title": "${ANIT.name}",
+"tabs": []
+},
+{
+"f": "js/ui-ayarlar.js",
+"l": 178,
+"kind": "modal",
+"act": "ayEmek",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-ayarlar.js",
+"l": 211,
+"kind": "win",
+"act": "settings",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-balik.js",
+"l": 72,
+"kind": "modal",
+"act": "balik",
+"title": "Balık Tut",
+"tabs": []
+},
+{
+"f": "js/ui-balik.js",
+"l": 107,
+"kind": "onay",
+"act": "balikRod",
+"title": "'Olta yükselt'",
+"tabs": []
+},
+{
+"f": "js/ui-balik.js",
+"l": 117,
+"kind": "modal",
+"act": "balikDefter",
+"title": "Balık Defteri",
+"tabs": []
+},
+{
+"f": "js/ui-battle.js",
+"l": 45,
+"kind": "win",
+"act": "gate",
+"title": "'Kapı'",
+"tabs": [
+[
+"zones",
+"'Bölgeler'"
+],
+[
+"dungeons",
+"'Zindanlar'"
+],
+[
+"events",
+"'Etkinlikler'"
+]
+]
+},
+{
+"f": "js/ui-battle.js",
+"l": 153,
+"kind": "win",
+"act": "arenaRefresh",
+"title": "cfg.title",
+"tabs": []
+},
+{
+"f": "js/ui-battle.js",
+"l": 230,
+"kind": "modal",
+"act": "vsCoef",
+"title": "Saldırı Türleri",
+"tabs": []
+},
+{
+"f": "js/ui-battle.js",
+"l": 234,
+"kind": "win",
+"act": "vsReturn",
+"title": "VS.title",
+"tabs": []
+},
+{
+"f": "js/ui-battle.js",
+"l": 237,
+"kind": "modal",
+"act": "sweep",
+"title": "Seri Savaş",
+"tabs": []
+},
+{
+"f": "js/ui-battle.js",
+"l": 254,
+"kind": "modal",
+"act": "exchange",
+"title": "İz Takası",
+"tabs": []
+},
+{
+"f": "js/ui-battle.js",
+"l": 309,
+"kind": "onay",
+"act": "liveFind",
+"title": "'Savaştan çekil'",
+"tabs": []
+},
+{
+"f": "js/ui-battle.js",
+"l": 373,
+"kind": "modal",
+"act": "backClan",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-cevrimici.js",
+"l": 104,
+"kind": "modal",
+"act": "onlineOpen",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 242,
+"kind": "modal",
+"act": null,
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 255,
+"kind": "onay",
+"act": "closeModal",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 257,
+"kind": "modal",
+"act": "closeModal",
+"title": "${title}",
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 273,
+"kind": "win",
+"act": "yes",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-destan.js",
+"l": 42,
+"kind": "win",
+"act": "destan",
+"title": "'Destan'",
+"tabs": []
+},
+{
+"f": "js/ui-destan.js",
+"l": 53,
+"kind": "modal",
+"act": "destan",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-destek.js",
+"l": 29,
+"kind": "win",
+"act": "news",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-destek.js",
+"l": 84,
+"kind": "win",
+"act": "supportMenu",
+"title": "'Sorun / Teknik Destek'",
+"tabs": []
+},
+{
+"f": "js/ui-diyalog.js",
+"l": 36,
+"kind": "modal",
+"act": null,
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-diyalog.js",
+"l": 37,
+"kind": "modal",
+"act": null,
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-dunya.js",
+"l": 120,
+"kind": "modal",
+"act": "worldInfo",
+"title": "Diyarın Hâli",
+"tabs": []
+},
+{
+"f": "js/ui-dunya.js",
+"l": 167,
+"kind": "win",
+"act": "otag",
+"title": "`${KINGDOM.court} · ${fname(S.faction)}`",
+"tabs": []
+},
+{
+"f": "js/ui-dunya.js",
+"l": 210,
+"kind": "modal",
+"act": "rVote",
+"title": "Oy ver",
+"tabs": []
+},
+{
+"f": "js/ui-dunya.js",
+"l": 259,
+"kind": "modal",
+"act": "rGrant",
+"title": "${GRANT.name} ver",
+"tabs": []
+},
+{
+"f": "js/ui-envanter.js",
+"l": 66,
+"kind": "win",
+"act": "bag",
+"title": "'Çanta'",
+"tabs": []
+},
+{
+"f": "js/ui-envanter.js",
+"l": 80,
+"kind": "onay",
+"act": "bagOne",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-esya.js",
+"l": 97,
+"kind": "modal",
+"act": "upPrev",
+"title": "Önizleme",
+"tabs": []
+},
+{
+"f": "js/ui-esya.js",
+"l": 134,
+"kind": "win",
+"act": "codex",
+"title": "'Ansiklopedi'",
+"tabs": [
+[
+"mobs",
+"'Yaratıklar'"
+],
+[
+"items",
+"'Eşyalar'"
+]
+]
+},
+{
+"f": "js/ui-esya.js",
+"l": 146,
+"kind": "modal",
+"act": "mob",
+"title": "${esc(M.name)}",
+"tabs": []
+},
+{
+"f": "js/ui-esya.js",
+"l": 191,
+"kind": "modal",
+"act": "cxItem",
+"title": "${esc(B.name)}",
+"tabs": []
+},
+{
+"f": "js/ui-hisar.js",
+"l": 75,
+"kind": "modal",
+"act": "hsInvite",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-hisar.js",
+"l": 80,
+"kind": "onay",
+"act": "hsLeave",
+"title": "'İttifaktan ayrıl'",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 112,
+"kind": "modal",
+"act": "npcKing",
+"title": "${esc(baslik)}",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 134,
+"kind": "modal",
+"act": "gateMenu",
+"title": "Kapı",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 156,
+"kind": "modal",
+"act": "portalMenu",
+"title": "Işınlanma Kapısı",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 439,
+"kind": "modal",
+"act": "savas",
+"title": "Savaş",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 451,
+"kind": "win",
+"act": "questLog",
+"title": "'Görev Defteri'",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 545,
+"kind": "modal",
+"act": "k11Kume",
+"title": "${d.k === 'sekme' ? 'Sohbet kanalı' : d.k === 'kart' ? 'Arkadaşlar ve ",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 658,
+"kind": "modal",
+"act": "czpk",
+"title": "CZ - PK",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 672,
+"kind": "modal",
+"act": "drawer",
+"title": "Menü",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 683,
+"kind": "modal",
+"act": "drawer",
+"title": "Menü",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 697,
+"kind": "onay",
+"act": "logoutMenu",
+"title": "'Çıkış yap'",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 717,
+"kind": "modal",
+"act": "mnHisar",
+"title": "Hisar ve İttifak",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 728,
+"kind": "modal",
+"act": "promoMenu",
+"title": "Promosyon kodu",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 739,
+"kind": "modal",
+"act": "profile",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 778,
+"kind": "modal",
+"act": "profile",
+"title": "Profil",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 808,
+"kind": "modal",
+"act": "avatarPick",
+"title": "Profil fotoğrafı",
+"tabs": []
+},
+{
+"f": "js/ui-hub.js",
+"l": 819,
+"kind": "onay",
+"act": "devReset",
+"title": "'Kaydı sıfırla'",
+"tabs": []
+},
+{
+"f": "js/ui-isik.js",
+"l": 18,
+"kind": "modal",
+"act": null,
+"title": "Grafik",
+"tabs": []
+},
+{
+"f": "js/ui-kahraman.js",
+"l": 84,
+"kind": "modal",
+"act": "kxPick",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-kahraman.js",
+"l": 91,
+"kind": "onay",
+"act": "kxSell",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 32,
+"kind": "modal",
+"act": null,
+"title": "OTO savaş",
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 137,
+"kind": "win",
+"act": "notifs",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 188,
+"kind": "win",
+"act": "calendar",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 249,
+"kind": "win",
+"act": "quests",
+"title": "'Görevler'",
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 269,
+"kind": "win",
+"act": "achs",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 301,
+"kind": "modal",
+"act": "collectionRewards",
+"title": "Koleksiyon ödülleri",
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 349,
+"kind": "modal",
+"act": "titlePick",
+"title": "Unvan seç",
+"tabs": []
+},
+{
+"f": "js/ui-kalicilik.js",
+"l": 427,
+"kind": "modal",
+"act": "devAsk",
+"title": "Bildirimler",
+"tabs": []
+},
+{
+"f": "js/ui-karaborsa.js",
+"l": 43,
+"kind": "win",
+"act": "karaborsa",
+"title": "'Karaborsa'",
+"tabs": []
+},
+{
+"f": "js/ui-karaborsa.js",
+"l": 55,
+"kind": "onay",
+"act": "kbBuy",
+"title": "'Karaborsa'",
+"tabs": []
+},
+{
+"f": "js/ui-kesif.js",
+"l": 53,
+"kind": "modal",
+"act": "savas",
+"title": "Savaş",
+"tabs": []
+},
+{
+"f": "js/ui-kesif.js",
+"l": 68,
+"kind": "win",
+"act": "kesif",
+"title": "'Keşif'",
+"tabs": []
+},
+{
+"f": "js/ui-kesif.js",
+"l": 101,
+"kind": "onay",
+"act": "kesifDon",
+"title": "'Erken Dön'",
+"tabs": []
+},
+{
+"f": "js/ui-kesif.js",
+"l": 105,
+"kind": "modal",
+"act": "kesifAl",
+"title": "Keşif Ödülü",
+"tabs": []
+},
+{
+"f": "js/ui-kesif.js",
+"l": 147,
+"kind": "modal",
+"act": "havKos",
+"title": "Hızlı Av",
+"tabs": []
+},
+{
+"f": "js/ui-kesif.js",
+"l": 213,
+"kind": "modal",
+"act": "avantaj",
+"title": "Aktif Avantajlar",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 51,
+"kind": "win",
+"act": "clan",
+"title": "'Klan Karargâhı'",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 52,
+"kind": "win",
+"act": "clan",
+"title": "'Klan Karargâhı'",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 58,
+"kind": "win",
+"act": "clan",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 151,
+"kind": "modal",
+"act": "klNotice",
+"title": "Duyuru ve tanıtım",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 179,
+"kind": "modal",
+"act": "klMember",
+"title": "${tName(m.name, m.ti, m.rk)}",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 188,
+"kind": "onay",
+"act": "klKick",
+"title": "'Klandan çıkar'",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 189,
+"kind": "onay",
+"act": "klTransfer",
+"title": "'Reisliği devret'",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 190,
+"kind": "onay",
+"act": "clanLeave",
+"title": "'Klandan ayrıl'",
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 274,
+"kind": "onay",
+"act": "klHunt",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-klan.js",
+"l": 363,
+"kind": "onay",
+"act": "klFac",
+"title": "`${F.name} Sv. ${l + 1}`",
+"tabs": []
+},
+{
+"f": "js/ui-meydan.js",
+"l": 41,
+"kind": "win",
+"act": "meydan",
+"title": "'Meydan'",
+"tabs": []
+},
+{
+"f": "js/ui-minidizi.js",
+"l": 16,
+"kind": "modal",
+"act": null,
+"title": "Mini Dizi",
+"tabs": []
+},
+{
+"f": "js/ui-nobet.js",
+"l": 60,
+"kind": "win",
+"act": "nobet",
+"title": "NOBET.name",
+"tabs": []
+},
+{
+"f": "js/ui-nobet.js",
+"l": 63,
+"kind": "onay",
+"act": "nbJoin",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-nobet.js",
+"l": 64,
+"kind": "onay",
+"act": "nbLeave",
+"title": "'Kaydı bırak'",
+"tabs": []
+},
+{
+"f": "js/ui-nobet.js",
+"l": 79,
+"kind": "modal",
+"act": "nbGo",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-nobet.js",
+"l": 97,
+"kind": "onay",
+"act": "nbGo",
+"title": "'Parti savaşından çık'",
+"tabs": []
+},
+{
+"f": "js/ui-odeme.js",
+"l": 112,
+"kind": "win",
+"act": "yakutAl",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-odeme.js",
+"l": 121,
+"kind": "modal",
+"act": "payCard",
+"title": "Satın alma tamam",
+"tabs": []
+},
+{
+"f": "js/ui-odeme.js",
+"l": 216,
+"kind": "win",
+"act": "shop",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-odeme.js",
+"l": 253,
+"kind": "win",
+"act": "friends",
+"title": "'Arkadaşlar'",
+"tabs": [
+[
+"list",
+"'Arkadaşlar'"
+],
+[
+"req",
+"'İstekler'"
+],
+[
+"blocked",
+"'Engellenenler'"
+]
+]
+},
+{
+"f": "js/ui-odeme.js",
+"l": 263,
+"kind": "modal",
+"act": "frRemoveAsk",
+"title": "Arkadaşlıktan çıkar",
+"tabs": []
+},
+{
+"f": "js/ui-odeme.js",
+"l": 269,
+"kind": "modal",
+"act": "blockAsk",
+"title": "Oyuncuyu engelle",
+"tabs": []
+},
+{
+"f": "js/ui-odeme.js",
+"l": 275,
+"kind": "modal",
+"act": "msgMenu",
+"title": "${esc(d.name)}",
+"tabs": []
+},
+{
+"f": "js/ui-odeme.js",
+"l": 288,
+"kind": "modal",
+"act": "quoteMsg",
+"title": "Şikâyet et",
+"tabs": []
+},
+{
+"f": "js/ui-ogretici.js",
+"l": 29,
+"kind": "win",
+"act": "npcMerchant",
+"title": "NPC.merchant.name",
+"tabs": []
+},
+{
+"f": "js/ui-party.js",
+"l": 29,
+"kind": "win",
+"act": "party",
+"title": "'Karakter'",
+"tabs": []
+},
+{
+"f": "js/ui-party.js",
+"l": 126,
+"kind": "onay",
+"act": "skillReset",
+"title": "'Yetenekleri sıfırla'",
+"tabs": []
+},
+{
+"f": "js/ui-party.js",
+"l": 146,
+"kind": "onay",
+"act": "statReset",
+"title": "'Nitelikleri sıfırla'",
+"tabs": []
+},
+{
+"f": "js/ui-pvp.js",
+"l": 35,
+"kind": "modal",
+"act": null,
+"title": "Çanta dolu",
+"tabs": []
+},
+{
+"f": "js/ui-pvp.js",
+"l": 63,
+"kind": "modal",
+"act": "tierInfo",
+"title": "${T.name} kademe",
+"tabs": []
+},
+{
+"f": "js/ui-pvp.js",
+"l": 95,
+"kind": "modal",
+"act": "modInfo",
+"title": "Zindan düzenleri",
+"tabs": []
+},
+{
+"f": "js/ui-pvp.js",
+"l": 121,
+"kind": "modal",
+"act": "depthFloors",
+"title": "Yeraltı Ocağı",
+"tabs": []
+},
+{
+"f": "js/ui-pvp.js",
+"l": 128,
+"kind": "onay",
+"act": "depthSweep",
+"title": "'Seri iniş'",
+"tabs": []
+},
+{
+"f": "js/ui-pvp.js",
+"l": 130,
+"kind": "modal",
+"act": "depthSweep",
+"title": "Seri İniş",
+"tabs": []
+},
+{
+"f": "js/ui-pvp.js",
+"l": 161,
+"kind": "win",
+"act": "season",
+"title": "'Meydan Sezonu'",
+"tabs": [
+[
+"now",
+"'Sezon'"
+],
+[
+"rew",
+"'Ödüller'"
+],
+[
+"hist",
+"'Geçmiş'"
+]
+]
+},
+{
+"f": "js/ui-rapor.js",
+"l": 78,
+"kind": "modal",
+"act": "repLog",
+"title": "Savaş Dökümü",
+"tabs": []
+},
+{
+"f": "js/ui-sinif.js",
+"l": 103,
+"kind": "modal",
+"act": "pathPick",
+"title": "${mine ? 'Yol değiştir' : 'Yol seç'}",
+"tabs": []
+},
+{
+"f": "js/ui-social.js",
+"l": 129,
+"kind": "win",
+"act": "chatOpen",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-social.js",
+"l": 206,
+"kind": "modal",
+"act": "pcard",
+"title": "${esc(c.name)}",
+"tabs": []
+},
+{
+"f": "js/ui-social.js",
+"l": 241,
+"kind": "win",
+"act": "rank",
+"title": "'Sıralama'",
+"tabs": [
+[
+"players",
+"'Oyuncular'"
+],
+[
+"clans",
+"'Klanlar'"
+],
+[
+"race",
+"'Irk Üstünlüğü'"
+]
+]
+},
+{
+"f": "js/ui-social.js",
+"l": 264,
+"kind": "modal",
+"act": "rkRewards",
+"title": "Sıralama ödülleri",
+"tabs": []
+},
+{
+"f": "js/ui-social.js",
+"l": 269,
+"kind": "modal",
+"act": "frameSel",
+"title": "Profil çerçevesi",
+"tabs": []
+},
+{
+"f": "js/ui-social.js",
+"l": 280,
+"kind": "modal",
+"act": "clanPage",
+"title": "${esc(c.name)}",
+"tabs": []
+},
+{
+"f": "js/ui-social.js",
+"l": 312,
+"kind": "win",
+"act": "monument",
+"title": "'Taş Yemini'",
+"tabs": [
+[
+"champ",
+"TITLES.champ.name"
+],
+[
+"clan",
+"TITLES.clan.name"
+],
+[
+"ruler",
+"TITLES.ruler.name"
+],
+[
+"race",
+"WAR_BONUS.name"
+]
+]
+},
+{
+"f": "js/ui-sunucu.js",
+"l": 61,
+"kind": "modal",
+"act": "server",
+"title": "Sunucu Bilgileri",
+"tabs": []
+},
+{
+"f": "js/ui-sunucu.js",
+"l": 65,
+"kind": "modal",
+"act": "server",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 54,
+"kind": "win",
+"act": "anvil",
+"title": "'Örs'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 56,
+"kind": "win",
+"act": "breakWin",
+"title": "'Parçala ya da Sat'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 90,
+"kind": "win",
+"act": "mine",
+"title": "'Maden'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 161,
+"kind": "win",
+"act": "market",
+"title": "PZ_TITLE",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 170,
+"kind": "win",
+"act": "pazar",
+"title": "shopTitle(k)",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 318,
+"kind": "onay",
+"act": "tcPlain",
+"title": "'Sıradanları sat'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 371,
+"kind": "win",
+"act": "iksir",
+"title": "IK_TITLE",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 372,
+"kind": "win",
+"act": "iksir",
+"title": "IK_TITLE",
+"tabs": [
+[
+"pots",
+"'İksirler'"
+],
+[
+"scrolls",
+"'Parşömenler'"
+]
+]
+},
+{
+"f": "js/ui-town.js",
+"l": 384,
+"kind": "win",
+"act": "mail",
+"title": "'Posta'",
+"tabs": [
+[
+"sys",
+"'Gelen'"
+],
+[
+"yaz",
+"'Posta Yaz'"
+],
+[
+"rep",
+"'Raporlar'"
+]
+]
+},
+{
+"f": "js/ui-town.js",
+"l": 447,
+"kind": "onay",
+"act": "mailDelete",
+"title": "'Postayı sil'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 456,
+"kind": "win",
+"act": "hall",
+"title": "'Şan Divanı'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 489,
+"kind": "win",
+"act": "wheel",
+"title": "'Kader Çarkı'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 503,
+"kind": "modal",
+"act": "wheelFreeInfo",
+"title": "Ücretsiz çevirme oranları",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 519,
+"kind": "win",
+"act": "premium",
+"title": "'Premium'",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 536,
+"kind": "onay",
+"act": "premBuy",
+"title": "`${T.name} Premium`",
+"tabs": []
+},
+{
+"f": "js/ui-town.js",
+"l": 552,
+"kind": "win",
+"act": "quests",
+"title": "'Günlük Görevler'",
+"tabs": []
+},
+{
+"f": "js/ui-yemin.js",
+"l": 21,
+"kind": "modal",
+"act": "yeminGo",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 242,
+"kind": "modal",
+"act": null,
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 255,
+"kind": "onay",
+"act": "closeModal",
+"title": null,
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 257,
+"kind": "modal",
+"act": "closeModal",
+"title": "${title}",
+"tabs": []
+},
+{
+"f": "js/ui-core.js",
+"l": 273,
+"kind": "win",
+"act": "yes",
+"title": null,
+"tabs": []
+}
+]
