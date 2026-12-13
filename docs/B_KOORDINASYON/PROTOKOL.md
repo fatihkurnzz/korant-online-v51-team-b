@@ -1,5 +1,8 @@
 # KORANT ONLINE V51 — FABLE TEK YETKİLİ YÖNETİM PROTOKOLÜ (V5-FABLE — ETKİN)
 
+> **13.12.2026 — YÜRÜRLÜK / TARİHSEL AYRIM:** [Tek güncel bağlayıcı talimat](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_BAGLAYICI_TALIMAT.md) görev, rol, dil, tasarım/çözünürlük, kabul ve uygulama önceliğinde üstündür. Aşağıdaki eski durumlar ve görev komutları tarihsel kayıttır; yeniden etkinleştirilmez. Geçerli özgün teknik sözleşmeler ve ham kanıtlar korunur. Bu tur yalnız Türkçe, responsive yeni sanat, ekipman yeni üretimi hariç, her ekran ≥90/100, P7/P8 henüz başlamadı.
+
+
 > **13.12.2026 — GÜNCEL YÜRÜRLÜK:** [Aktif durum ve görev sırası](AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md) ve [P7–P10 güncel planı](P8_NIHAI_DENETIM_PLANI_2026-12-09.md) rol ve güncel durum bakımından bu belgedeki önceki tarihli ifadelerin önündedir. Fable tek geliştirici; Opus ağır teknik + ayrı A/V/oynanış; Neon mekanik/ekonomi; Astra tüm görsel; genel GPT 6.2 koordinasyon ve ürün denetimini bizzat yürütür. Sonnet, Codex ve ayrı GPT aktif görev değil. Dört bağımsız aktör/beş alan raporu; önceki kayıt ve kanıtlar tarihsel korunur. P7/P8 başlamadı. Eşikler ve teknik sözleşmeler değişmez.
 
 > **Arşiv notu:** Aşağıdaki önceki tarihli durum ve atamalar tarihsel bağlamdır; güncel iş emri olarak kullanılmaz. Ekran ID'leri, ürün ve teknik sözleşmeler yalnız daha yeni kararla çelişmiyorsa korunur.
