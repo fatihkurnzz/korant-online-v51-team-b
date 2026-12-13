@@ -1,0 +1,15 @@
+islem,senaryo,kaynak,duzey,sinir
+battle.abandon,UZN-01/KAY-12,uzun/RAPOR.md;uzun/kanit/ag/ag.json,HAM_JSON_VE_RAPOR,Açık savaşın otomatik terki FAIL korunur
+battle.act,UZN A5/A6; SAV-01/04,uzun/RAPOR.md;uzun/kanit/ag/ag.json;savas/RAPOR.md,HAM_JSON_VE_RAPOR,Geçerli hamle ve teknik FAIL kayıtları ayrı
+coop.act,NBT K2/B1; SAV-05,nobet/RAPOR.md;nobet/betik/kopma.mjs;nobet/betik/tarayici_kopma2.mjs;nobet/kanit/tarayici_kopma2_mem.json,RAPOR_KOSUCU_VE_KISMI_JSON,K2 ve SAV-05 tam log okunmadı
+coop.done,NBT K1-K4/O1-O3/B1,nobet/RAPOR.md;nobet/betik/odul.mjs;nobet/kanit/tarayici_kopma2_mem.json,RAPOR_KOSUCU_VE_KISMI_JSON,"B1 sonuç JSON mevcut, ödül yarış logları okunmadı"
+coop.join,NBT N1/K1/K2/C2/B1,nobet/RAPOR.md;nobet/betik/nb.mjs;nobet/betik/kopma.mjs;nobet/kanit/tarayici_kopma2_mem.json,RAPOR_KOSUCU_VE_KISMI_JSON,Bazı adlandırılmış loglar 404
+coop.leave,NBT C1-C3/NBT-02,nobet/RAPOR.md;nobet/betik/cekilme.mjs;nobet/betik/nbt02.mjs,RAPOR_KOSUCU_HAM_LOG_ACIK,NBT-02 FAIL korunur; loglar 404
+coop.view,NBT K2/K4/B1,nobet/RAPOR.md;nobet/betik/kopma.mjs;nobet/betik/tarayici_kopma2.mjs;nobet/kanit/tarayici_kopma2_mem.json,RAPOR_KOSUCU_VE_KISMI_JSON,K2/K4 ham log okunmadı
+hisar.view,HSR P1-P8/Y3,hisar/RAPOR.md;hisar/betik/hsr-pencere.mjs;hisar/kanit/pencere_mem.json,HAM_JSON_VE_RAPOR,HSR-01/02 ve P8U-003 korunur; PG bütün ham loglar okunmadı
+mail.nation,UZN X2/X3/UZN-03,uzun/RAPOR.md;uzun/kanit/ferman/ferman.json,HAM_JSON_VE_RAPOR,UZN-03 FAIL korunur
+nobet.claim,NBT O1-O3,nobet/RAPOR.md;nobet/betik/odul.mjs,RAPOR_KOSUCU_HAM_LOG_ACIK,Ödül yarış logları okunmadı
+nobet.join,NBT N1; TUR10 kayıt,nobet/RAPOR.md;nobet/betik/nb.mjs;10/nobet_view,RAPOR_KOSUCU_VE_YEREL_CAGRI,TUR10 normal kayıt; NBT tam log açık
+nobet.leave,NBT C1,nobet/RAPOR.md;nobet/betik/cekilme.mjs,RAPOR_KOSUCU_HAM_LOG_ACIK,Koşan oda ret senaryosu; normal erken çıkış ek kapsam
+nobet.sync,NBT-02 dolaylı; TUR10 doğrudan,nobet/RAPOR.md;world.js:593;10/nobet_view,DOLAYLI_VE_YEREL_CAGRI,NBT-02 FAIL korunur
+nobet.view,TUR10 doğrudan,10/nobet_view,YEREL_CAGRI,Opus raporunda işlem adına özel ham kanıt bulunamadı
