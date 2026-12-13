@@ -466,9 +466,12 @@ const whPct = x => Math.round(100 * x.w / WHEEL.pool.reduce((a, y) => a + y.w, 0
 // B3 T7 (ortak, G1/G5 isteği): çark havuzdaki öğe sayısı kadar dilimle çizilir (--n; dilimler ve ayraçlar b3-g5.css'te CSS ile, ilk dilim
 // ibrenin altında). Simgeler büyük boyalı ödül simgesi (riBuyuk; boyalısı olmayan türde aynı kutuda kod simgesi). Yalnız çizim: oran ve
 // sunucu seçimi (WHEEL.pool, wheel.spin) değişmez. Simge merkezi: dilimin ortası, çark yarıçapının %29'u (göbek ile iç çember arası).
-const whPool = () => { const n = WHEEL.pool.length;
-  return `<ul class="wh-pool" style="--n:${n}" aria-label="Çarkın ödülleri">${WHEEL.pool.map((x, i) => { const a = 2 * Math.PI * i / n;
-    return `<li title="${esc(x.name)}" style="left:${(50 + 29 * Math.sin(a)).toFixed(2)}%;top:${(50 - 29 * Math.cos(a)).toFixed(2)}%">${riBuyuk(WH_IC(x))}<b>%${whPct(x)}</b></li>`; }).join('')}</ul>`; };
+let spinningFree = false;
+const whPool = () => {
+  const free = wheelAnim ? spinningFree : !!wheelLast?.free;
+  const pool = (free ? WHEEL_FREE : WHEEL).pool, n = pool.length;
+  return `<ul class="wh-pool" data-slices="${n}" style="--n:${n}" aria-label="Çarkın ödülleri">${pool.map((x, i) => { const a = 2 * Math.PI * i / n;
+    return `<li title="${esc(x.name)}" style="left:${(50 + 29 * Math.sin(a)).toFixed(2)}%;top:${(50 - 29 * Math.cos(a)).toFixed(2)}%">${riBuyuk(WH_IC(x))}<b>%${free ? whFreePct(x) : whPct(x)}</b></li>`; }).join('')}</ul>`; };
 ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_simsek'].map(p24Img)).then(() => { if (cur()?.title === 'Kader Çarkı' && !wheelAnim) redraw(); }); openWin({ title: 'Kader Çarkı', render: () => {
   if (locked('wheel')) return lockPage('wheel');
   const has = k => (S.shards[k] || 0) >= WHEEL.cost && !wheelAnim;
@@ -490,6 +493,7 @@ ACT.wheelBack = () => { wheelLast = null; redraw(); };
 ACT.spin = async d => {
   if (wheelAnim) return;
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  spinningFree = d.k === 'free';
   wheelAnim = d.k === 'free' ? 'kor' : d.k; wheelLast = null; redraw(); // 'free': günlük ücretsiz çevirme (parçasız); kristal animasyonu için bir renk seçilir. Reklam çevirmesi yok (sunucu 'ad' isteğini reddeder)
   const [r] = await Promise.all([run('wheel.spin', { k: d.k }), new Promise(res => setTimeout(res, quick ? 250 : 1350))]); // sunucu yanıtı kristal kırılmasıyla aynı anda beklenir
   wheelAnim = null; if (r) wheelLast = r; redraw();

@@ -245,3 +245,130 @@ html.r4-astra #win button:is([data-a^=ay],[data-a^=ae],[data-a=clanPage],[data-a
   min-height:44px!important; min-width:44px!important;
 }
 html body #game #gvlock {z-index:2147483647!important}
+
+/* K03 ve K04. Her bölge kendi içeriğini ve dokunma alanını taşır. */
+#hud .realm {
+ --type:clamp(11px,1.07vw,32px);
+ --key:clamp(44px,3.15vw,105px);
+ --gold:#ffda83;
+}
+#hud .realm button {
+ pointer-events:auto;position:relative;min-width:44px;min-height:44px;
+ color:#fff0cb;font:600 var(--type)/1.1 Georgia,serif;
+ text-shadow:0 1px 2px black,0 0 4px black;background:none;border:0;padding:0;cursor:pointer
+}
+#hud .realm button:active {filter:brightness(1.5);translate:0 1px}
+#hud .realm em {position:absolute;right:3%;top:2%;font:700 11px/16px Roboto,sans-serif;min-width:16px;border-radius:15px;color:white;background:#932418;border:1px solid #edb568}
+#hud .realm [data-region] {position:absolute;background-size:100% 100%;background-repeat:no-repeat}
+#hud .realm .r-profile {
+ left:1%;top:1.8%;width:max(185px,26%);height:max(60px,9.9vw);
+ background-image:var(--r-karakter_karti);display:flex;align-items:center;padding:0 1.2% 1% .8%;gap:4%
+}
+#hud .realm .r-face {width:29%;height:77%;overflow:hidden;border:1px solid #aa8346;background:#17191e}
+#hud .realm .r-face img {width:100%;height:100%;object-fit:cover;object-position:50% 20%;scale:1.21}
+#hud .realm .r-name {text-align:left;line-height:1.55;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+#hud .realm .r-name strong {color:var(--gold);font-size:1.32em}
+#hud .realm .r-name i {display:block;height:clamp(4px,.48vw,18px);background:linear-gradient(90deg,#ebb456 var(--progress),#14171b 0);border:1px solid #937345}
+#hud .realm .r-prem {color:var(--gold);min-height:44px}
+#hud .realm .r-city {right:.7%;top:1%;width:max(190px,23%);height:max(44px,4.35vw);background-image:var(--r-sehir_basligi)}
+#hud .realm .r-city button {width:100%;height:100%;text-transform:uppercase;color:var(--gold);letter-spacing:.05em;font-size:max(12px,1.24vw)}
+#hud .realm .r-wallet {
+ right:.7%;top:max(46px,5.3vw);width:max(196px,22.5%);height:max(88px,5.6vw);
+ background-image:var(--r-kaynak_grubu);display:grid;grid-template-columns:repeat(3,1fr);padding-inline:1%
+}
+#hud .realm .r-wallet button {font-size:max(11px,.89vw)}
+#hud .realm .r-wallet b {color:var(--gold)}
+#hud .realm .r-side {display:flex;position:absolute;left:1.4%;top:max(66px,10.8vw);gap:2px}
+#hud .realm .r-side button {background:linear-gradient(#252227,#0a1119);color:#ead197;border:1px solid #94723f;border-radius:4px;padding:2px 4px}
+#hud .realm nav {bottom:0;left:50%;translate:-50% 0;width:max(298px,38.4%);height:max(56px,6.25vw);padding:0 1.6% .15%;display:flex;align-items:end;background-image:var(--r-alt_kisayol_bari)}
+#hud .realm nav button {flex:1;height:82%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px}
+#hud .realm nav i {width:100%;height:62%;background:center /contain no-repeat}
+#hud .realm nav span {font-size:max(11px,1vw);white-space:nowrap}
+#hud .realm .k11h-savas {right:.7%;bottom:.5%;width:max(104px,15.6%);height:max(46px,5.4vw);background-image:var(--r-savas_butonu);font-size:max(16px,2vw);text-transform:uppercase}
+#hud .realm .k11h-savas:active {background-image:var(--r-savas_butonu_pressed)}
+html.k11 #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
+ font:600 clamp(11px,1.1vw,32px)/1.16 Georgia,serif!important;color:#ffefcc!important;
+ background:linear-gradient(#332c25,#09090bf0)!important;
+ border:1px solid #957344;border-radius:3px;padding:.15em .55em!important;text-shadow:0 1px 2px #000
+}
+html.k11 #game #hud #blabels .blabel.s2.s2y:not(.me) {min-height:44px!important;min-width:44px!important}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar:not([hidden]) {
+ left:.5%!important;bottom:.5%!important;top:auto!important;right:auto!important;
+ width:max(172px,24vw)!important;height:max(63px,9.5vw)!important;
+ background:var(--r-sohbet_cercevesi) center/100% 100% no-repeat!important;
+ border:0!important;transform:none!important;display:block!important;zoom:1!important;pointer-events:auto!important
+}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-msgs {
+ position:absolute!important;inset:25% 5% 4%!important;width:auto!important;height:auto!important;
+ font:500 max(11px,.95vw)/1.25 Roboto,sans-serif!important;overflow:hidden!important;
+ color:#fff3d4!important;display:flex!important;flex-direction:column!important;justify-content:end!important;
+ padding:0!important;transform:none!important;background:none!important
+}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-msgs>* {font:inherit!important;display:block!important;transform:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;flex-shrink:0}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-tabs,
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-in,
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-b {display:none!important}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .k11-kutu {position:absolute;inset:0!important;height:100%!important;width:100%!important;min-height:44px;background:none;border:0;pointer-events:auto}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .k11-kume {display:none!important}
+@media(max-height:550px){
+ #hud .realm .r-profile {top:1%;height:15.5vh}
+ #hud .realm .r-side {top:max(65px,17vh)}
+ #hud .realm .r-city {top:0;height:44px}
+ #hud .realm .r-wallet {top:44px;height:44px;width:30%;background:#12161aea;border:1px solid #957344}
+ #hud .realm .r-wallet button:nth-child(n+4){display:none}
+ #hud .realm .r-side button {min-width:44px}
+ #hud .realm nav span{font-family:Roboto,sans-serif}
+ #hud .realm nav .k11h-nav-ansiklopedi span {transform:scaleX(.78)}
+ #hud .realm nav {height:max(50px,13vh)}
+}
+@media(max-width:700px){
+ #hud .realm .r-side {top:0;left:calc(1% + 188px)}
+ #hud .realm .r-side button:nth-child(n+2){display:none}
+ #hud .realm nav{width:270px;padding:0}
+}
+.r-bleed {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(.6);pointer-events:none}
+.r-forecast {display:grid;gap:14px;padding:20px}
+#hud .realm .r-wallet i {display:inline-block;vertical-align:middle;width:1.3em;height:1.3em;background:var(--r-ikon_akce_v11) center/contain no-repeat}
+#hud .realm .r-wallet :nth-child(2) i {background-image:var(--r-ikon_enerji_v11)}
+#hud .realm .r-wallet :nth-child(3) i {background-image:var(--r-ikon_yakut_v11)}
+#hud .realm .r-name strong {display:inline-block;vertical-align:middle;max-width:calc(100% - 3em);overflow:hidden;text-overflow:ellipsis}
+#hud .realm .r-side {top:1%;left:28%;flex-wrap:wrap;max-width:21%}
+#hud .realm .r-side button {background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat;border:0}
+#hud .realm .r-wallet button:nth-child(n+4) {background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat}
+#hud .realm .r-prem {background:var(--r-buton_kusan_altin_v9_9slice) center/100% 80% no-repeat;color:white}
+#hud .realm .r-city button {font:700 max(12px,1.16vw) Roboto,sans-serif}
+#hud .realm nav i {height:58%}
+#hud .realm nav span {font:500 max(11px,1vw) Roboto,sans-serif}
+@media (max-width:1000px),(max-height:550px){
+ #hud .realm .r-side {left:max(28%,196px);max-width:none}
+ #hud .realm .r-side button:nth-child(n+3){display:none}
+ #hud .realm .r-wallet {width:31%;padding-inline:0}
+ #hud .realm .r-wallet i {display:none}
+ #hud .realm .r-profile {gap:1%;padding:0 1%}
+ #hud .realm .r-name strong{font-size:1.06em}
+}
+@media (min-width:1100px) and (min-height:650px) {
+ #hud .realm .r-profile {left:1.1765%;top:2.222%;width:25.956%;height:9.853vw}
+ #hud .realm[data-irk=ocak] .r-profile {left:.882%;top:1.176%;width:22.353%;height:11.176vw}
+ #hud .realm .r-wallet {right:.735%;top:9.15%;width:22.28%;height:max(88px,5.588vw)}
+ #hud .realm[data-irk=ocak] .r-wallet {right:.81%;top:9.935%;width:22.13%;height:max(88px,5.735vw)}
+ #hud .realm .r-city {right:.662%;top:1.176%;width:22.647%;height:4.191vw}
+ #hud .realm[data-irk=ocak] .r-city {right:.81%;top:1.438%;width:22.794%;height:4.632vw}
+ #hud .realm nav {width:38.382%;height:6.25vw;padding-bottom:.75%;padding-inline:2.8%}
+ #hud .realm[data-irk=ocak] nav {width:36.69%;height:5.956vw}
+ #hud .realm .k11h-savas {right:.662%;bottom:.784%;width:15.588%;height:5.368vw}
+ #hud .realm[data-irk=ocak] .k11h-savas {right:.588%;width:15.147%;height:5.147vw}
+ html.k11 #game #chatbar#chatbar#chatbar#chatbar:not([hidden]) {left:.515%!important;bottom:.523%!important;width:23.897%!important;height:9.559vw!important}
+}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar:not([hidden]) .cb-tabs {position:absolute!important;display:flex!important;inset:0 auto auto 2%!important;z-index:5;gap:0!important;pointer-events:auto!important;width:auto!important;height:44px!important}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-tabs button {min-width:44px!important;min-height:44px!important;display:block!important;pointer-events:auto!important;color:#f8ebce!important;font:600 max(11px,.84vw) Georgia!important;background:none!important;transform:none!important;padding:0!important;border:0!important}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-tabs button.on {color:#ffd266!important;text-decoration:underline}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar:not([hidden]) {min-width:182px!important;min-height:88px!important}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .k11-kutu {top:44px!important;height:calc(100% - 44px)!important}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-msgs {top:max(44px,23%)!important;pointer-events:none!important}
+html[data-faction] #win#win#win .g2-cark > .wh-pool[data-slices]::before {inset:0!important;background:var(--r-kader_carki_govde_6dilim_ucretli_640) center/contain no-repeat!important;border:0!important;box-shadow:none!important}
+html[data-faction] #win#win#win .g2-cark > .wh-pool[data-slices="8"]::before {background-image:var(--r-kader_carki_govde_v12)!important}
+html[data-faction] #win#win#win .g2-cark > .wh-pool::after {background-image:var(--r-kader_carki_merkez_v12)!important;width:24%!important}
+html.k11 #game #chatbar#chatbar#chatbar#chatbar .cb-tabs button {
+ position:static!important;inset:auto!important;translate:none!important;width:max(44px,3.4vw)!important;height:44px!important;margin:0!important;letter-spacing:normal!important
+}

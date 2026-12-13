@@ -1,4 +1,4 @@
-"""Korant Online V51 — yerel ve yalnızca bu bilgisayara açık Astra adayı."""
+"""Korant Online V51 — yerel ve yalnızca bu bilgisayara açık oyun."""
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from functools import partial

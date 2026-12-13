@@ -257,26 +257,29 @@ const S2_ODAK = 0.44; // kırpılan payın üstten alınan oranı (object-positi
 function s2Pos(id) {
   const q = S2[id]; if (!q || !s2R.w) return null;
   const m = 20; // dar/uzun ekranda kenara taşan etiket ekranın içine çekilir
-  if (s2k11) return { x: s2R.x + q[0] / 100 * s2R.w, y: s2R.y + q[1] / 100 * s2R.h }; // v11: pin sahne dönüşümüne bağlı kalır (kenara sıkıştırma yok)
+  if (s2k11) {
+    const x = s2R.x + q[0] * s2R.w / 100;
+    let y = s2R.y + q[1] * s2R.h / 100;
+    if (id === 'portal') y = Math.min(view.h - 78, y);
+    if (id === 'iksir' || id === 'wheel') y = Math.max(view.h <= 550 ? 111 : 159, y);
+    return { x, y };
+  } // v11: pin sahne dönüşümüne bağlı kalır (kenara sıkıştırma yok)
   return { x: Math.min(view.w - m, Math.max(m, s2R.x + q[0] / 100 * s2R.w)), y: Math.min(view.h - 18, Math.max(18, s2R.y + q[1] / 100 * s2R.h)) };
 }
-// V51 HUD v11 (2737/2739, Gemini v11.1 sahneleri): başkent fotoğrafı 16:9 (1920x1080) ve 20:9 (2400x1080; orta 1920 aynı, yanlar 240 px
-// doğal devam). Ekran oranı >= 1,92 ise 20:9 iner. Sahne ekranı KAPLAR (cover); etiket noktaları orta 1920x1080 çekirdeğin yüzdesidir,
-// yani fotoğrafla aynı dönüşümü kullanır (pin binadan kopmaz). Kapatma: ?k11=0 / dd_k11='0' → önceki sahne ve HUD.
+// K03/K04 · 2720×1530 temiz sahne ile aynı normalize koordinat sistemi.
 export const k11On = () => { try { return !/[?&]k11=0/.test(location.search) && localStorage.getItem('dd_k11') !== '0'; } catch { return true; } };
-export const S2_BG11 = { sancak: ['sahneler/baskent_elentha_v11.webp', 'sahneler/baskent_elentha_v11_20x9.webp'], ocak: ['sahneler/baskent_kragmir_v11.webp', 'sahneler/baskent_kragmir_v11_20x9.webp'] };
-const S2_IRK11 = { // etiket merkezi, çekirdek yüzdesi (referans 1536x864 ölçümü); king/clanhq etiketsiz (referansta yazı yok), dokunma alanı sarayda
-  sancak: { anvil: [36.07, 32.06, 0], mine: [19.53, 48.03, 0], han: [12.43, 59.61, 0], zaferAniti: [35.03, 57.06, 0], monument: [53.97, 40.86, 0], portal: [58.79, 57.75, 0], iksir: [75.52, 31.25, 0], karaborsa: [73.37, 45.49, 0], wheel: [91.34, 41.2, 0], ahir: [90.3, 61.11, 0], clanhq: [54, 28.5, 0], king: [54, 15.5, 0] },
-  ocak: { anvil: [29.17, 26.97, 0], mine: [18.36, 44.79, 0], han: [31.77, 64.81, 0], zaferAniti: [43.03, 44.33, 0], monument: [54.49, 31.83, 0], portal: [59.31, 56.83, 0], iksir: [74.54, 28.7, 0], karaborsa: [73.37, 45.14, 0], wheel: [93.16, 33.22, 0], ahir: [81.77, 68.52, 0], clanhq: [54, 19.4, 0], king: [54, 6.5, 0] } };
-let s2k11 = false, s2gen = false;
+const S2_IRK11 = {
+  sancak: { mine:[10,33],anvil:[29,28],han:[14,58],zaferAniti:[33,76],monument:[50,40],portal:[50,86],iksir:[65,22],karaborsa:[71,55],wheel:[89,25],ahir:[89,61],clanhq:[42,18],king:[50,11] },
+  ocak: { mine:[10,44],anvil:[29,44],han:[13,59],zaferAniti:[32,75],monument:[50,51],portal:[50,85],iksir:[65,45],karaborsa:[71,67],wheel:[88,48],ahir:[86,81],clanhq:[41,18],king:[50,10] }
+};
+let s2k11 = false;
 function s2Layout() {
   const w = view.w, h = view.h;
   if (!w || !h) { requestAnimationFrame(s2Layout); return; }
   if (s2k11) {
-    const gen = w / h >= 1.92, bgW = gen ? 2400 : 1920, pad = gen ? 240 : 0, k = Math.max(w / bgW, h / 1080), ox = (w - bgW * k) / 2, oy = (h - 1080 * k) * (gen ? .5 : .24);
-    s2R = { x: ox + pad * k, y: oy, w: 1920 * k, h: 1080 * k };
-    if (s2box) { const st = s2box.style; st.left = ox + 'px'; st.top = oy + 'px'; st.width = bgW * k + 'px'; st.height = 1080 * k + 'px'; st.setProperty('--u', 1920 * k / 100 + 'px');
-      if (gen !== s2gen) { s2gen = gen; const im = s2box.querySelector('.s2-bg'); if (im) im.src = S2_BG11[s2f][gen ? 1 : 0]; } }
+    const bw = Math.min(w, h * 2.02), bh = bw * 9 / 16;
+    s2R = { x:(w-bw)/2, y:(h-bh)*.48, w:bw, h:bh };
+    if (s2box) Object.assign(s2box.style, {left:s2R.x+'px',top:s2R.y+'px',width:bw+'px',height:bh+'px'});
     document.documentElement.style.setProperty('--s2k', Math.max(.78, Math.min(1.25, Math.min(w / 1000, h / 480))).toFixed(3));
     return;
   }
@@ -292,7 +295,7 @@ async function s2Kur(yer) {
   const klan = yer.startsWith('klan'), alt = klan || yer === 'carsi', dF = document.documentElement.dataset.faction;
   const f = klan ? yer.slice(5) : alt ? (dF === 'ocak' ? 'ocak' : 'sancak') : yer; // renk/ikon paketi (halk)
   s2f = f; cur = yer; for (const k of Object.keys(S2)) delete S2[k];
-  s2k11 = !alt && k11On() && !!S2_IRK11[f]; s2gen = s2k11 && view.w / (view.h || 1) >= 1.92;
+  s2k11 = !alt && k11On() && !!S2_IRK11[f];
   Object.assign(S2, alt ? S2_YER[klan ? 'klan' : 'carsi'] : s2k11 ? S2_IRK11[f] : S2_IRK[f] || S2_IRK.ocak); D = SAHNE[yer]; wrap = null; glowEl = null; cvs = null; hitData = null; npcLbl = {};
   if (!layer) {
     layer = document.createElement('div'); layer.id = 'hub2d'; document.getElementById('stage').after(layer); bind();
@@ -302,8 +305,9 @@ async function s2Kur(yer) {
   root.dataset.hub2d = klan ? 'klan' : yer; root.dataset.sehir2 = '1';
   layer.innerHTML = ''; s2box = null; s2cv = null;
   // başkent, Yemin Pazarı (P28) ve Klan Obası (P29): tek <img>, düz koyu zemin (#hub2d arka planı), efekt/sprite/ikon yok; eski map_carsi/map_klan_* inmez
-  const src = klan ? S2_KLAN_BG[f] || S2_KLAN_BG.ocak : alt ? S2_CARSI_BG : s2k11 ? S2_BG11[f][s2gen ? 1 : 0] : S2_BG[f] || S2_BG.ocak;
+  const src = klan ? S2_KLAN_BG[f] || S2_KLAN_BG.ocak : alt ? S2_CARSI_BG : s2k11 ? f === 'ocak' ? 'sahneler/k04.webp' : 'sahneler/k03.webp' : S2_BG[f] || S2_BG.ocak;
   layer.innerHTML = `<div class="s2-box s2-foto"><img class="s2-bg" src="${src}" alt="" draggable="false" decoding="async"></div>`;
+  if (s2k11) layer.insertAdjacentHTML('afterbegin', '<img class="r-bleed" src="'+src+'" alt="">');
   s2box = layer.querySelector('.s2-box'); s2Layout();
   if (alt && !klan) s2Figur(s2box);
 }

@@ -2,6 +2,7 @@
 import { r4Url, r4Yukle, r4Anahtarlar } from './rev04.js';
 
 export async function astraBaslat() {
+  kitLoad().catch(e=>console.warn(e.message));
   if (!await r4Yukle('astra')) return;
   const css = document.createElement('style');
   css.id = 'astra-kaynak';
@@ -35,4 +36,27 @@ export function ortam(tur) {
     tur==='ahir'?prop('at','ahir_warhorse_bust')+prop('eyer','ahir_saddle_rack'):
     '';
   return '<div class="a-ortam" aria-hidden="true">'+esya+'</div>';
+}
+
+import { KIT } from './kit-dizin.js';
+const kitUrls = new Map();
+export const kitUrl = key => kitUrls.get(key);
+async function kitLoad() {
+  const res = await fetch('img/r4/kit.bin?v='+KIT.h.slice(0,10));
+  if (!res.ok) throw Error('Arayüz '+res.status);
+  const bytes = await res.arrayBuffer();
+  if (crypto.subtle) {
+    const digest = await crypto.subtle.digest('SHA-256',bytes);
+    if (Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!==KIT.h) throw Error('Arayüz bütünlüğü');
+  }
+  const groups = {sancak:[],ocak:[],ortak:[]};
+  for (const [key,start,len] of KIT.parts) {
+    const url = URL.createObjectURL(new Blob([bytes.slice(start,start+len)],{type:'image/webp'}));
+    kitUrls.set(key,url);
+    const side = key.startsWith('elentha_')?'sancak':key.startsWith('kragmir_')?'ocak':'ortak';
+    groups[side].push('--r-'+key.replace(/^(elentha|kragmir)_/,'')+':url("'+url+'")');
+  }
+  const st = document.createElement('style');
+  st.textContent='html{'+groups.ortak.concat(groups.sancak).join(';')+'}html[data-faction=ocak]{'+groups.ocak.join(';')+'}';
+  document.head.append(st);
 }

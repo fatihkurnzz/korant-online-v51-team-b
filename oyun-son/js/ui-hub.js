@@ -1,3 +1,4 @@
+import { kitUrl } from './astra.js';
 import { r4Url as astraUrl } from './rev04.js';
 import { dailyBonusReady } from '../shared/meta.js';
 // Hesap açılışı ve Vahran Sınırı (ana üs). Yerleşim yataydır:
@@ -376,6 +377,8 @@ function v15Portre() {
   if (!S) return '';
   const c = S.char?.cls || clsOf(S, mainId(S)), av = String(S.avatar || '').split(':'), k = V15_SINIF[c];
   if (!k || (S.avatar && !(av[0] === 'h' && av[1] === c))) return '';
+  const key = c === 'mage' && S.char?.gender === 'm' ? 'buyucu_erkek' : c === 'priest' && S.char?.gender === 'f' ? 'sifaci_kadin' : '';
+  if (S.faction === 'ocak' && key && kitUrl('portre_kragmir_'+key+'_768')) return kitUrl('portre_kragmir_'+key+'_768');
   const portre = astraUrl('kahraman:bust.'+S.faction+'.'+c+'.'+(S.char?.gender==='f'?'f':'m'));
   if (portre) return portre;
   const u = v15Url(`portre-${k}-${S.char?.gender === 'f' ? 'kadin' : 'erkek'}`);
@@ -407,6 +410,10 @@ function p23Tick() {
   }
 }
 ACT.p23Hava = () => { hvOpen = !hvOpen; p23Tick(); };
+ACT.realmWeather = () => {
+  const info = k11Hava(true);
+  showModal('<h2>Hava Durumu · '+clockOf(now())+'</h2>'+info.slice(info.indexOf('<div')).replace('ph-tip k11-tip','in r-forecast'), 'realm-weather');
+};
 document.addEventListener('click', e => { if (hvOpen && !e.composedPath().some(n => n.classList?.contains('p23-hv') || n.classList?.contains('s2-hv'))) { hvOpen = false; p23Tick(); } }, true);
 
 // Oyuncu kartının hemen altında üyelik şeridi: kademe ve kalan gün, yoksa çağrı
@@ -566,50 +573,37 @@ function k11Posta(zorla) {
 hooks.k11PostaN = n => { K11P.n = n; K11P.at = Date.now(); const e = document.getElementById('k11posta'); if (e) e.hidden = !n; };
 /** Sohbet şeridinin v11 dokunma kutuları (bir kez eklenir): mesaj satırı (tam sohbet) ve sekme kümesi. */
 function k11Sohbet() {
+  chatbar.dataset.region = 'sohbet_cercevesi';
   if (chatbar.querySelector('.k11-kutu')) return;
   chatbar.insertAdjacentHTML('beforeend', '<button class="k11-kutu" data-a="cbFull" aria-label="Sohbeti aç"></button><button class="k11-kume" data-a="k11Kume" data-k="sekme" aria-label="Sohbet kanalı seç" hidden></button>');
 }
 function k11Html(pts, qr) {
   const t = myTier(), need = xpNeed(S.lvl), xp = need > 0 ? Math.max(0, Math.min(100, 100 * S.xp / need)) : 0, f = S.faction === 'ocak' ? 'ocak' : 'sancak';
-  const p = ad => `<i class="k11p k11-${ad}" aria-hidden="true"></i>`;
-  const bd = (n, c) => n ? `<span class="k11-rz ${c}"><i class="k11p k11-rozet" aria-hidden="true"></i><b>${cap9(n)}</b></span>` : '';
   const wk = weeklyReady(S) + monthlyReady(S), en = energyNow();
   const nav = [['party', 'karakter', 'Karakter', pts || ''], ['bag', 'canta', 'Çanta', S.items.length >= BAG_LIMIT ? '!' : ''], ['codex', 'ansiklopedi', 'Ansiklopedi', ''], ['quests', 'gorev', 'Görevler', qr + wk || ''], ['clan', 'klan', 'Klan', ''], ['shop', 'kervan', 'Kervan', '']];
   const av = hooks.avSay?.() || { n: 0, hazir: false }, menuNk = me.req || supportBadge().tickets || supportBadge().news || seriesNewCount(S);
-  // Görsel katman: dört öbek (.k11g) referans pikseliyle (1536×864) kurulur ve tek dönüşümle ölçeklenir → parçalar aygıt pikseline ayrı ayrı
-  // yuvarlanmaz, referans geometrisi kesirli ölçekte de korunur. Öbekler köşelerine tutunur. Dokunma kutuları (.k11h) ölçeksiz katmandadır.
-  return `<div class="k11hud" data-irk="${f}">
-    <div class="k11g k11g-tl" aria-hidden="true">
-      <span class="k11-av">${v15PortreImg() || avatarImg('ava')}</span>${p('kart')}<i class="k11-xp" style="--xp:${xp.toFixed(2)}"></i>
-      <b class="k11t k11-lv">${S.lvl}</b><b class="k11t k11-ad">${esc(S.name)}</b><span class="k11t k11-gucl">Güç</span><b class="k11t k11-guc">${fmt(partyPower(S))}</b>
-      <b class="k11t k11-avn${av.hazir ? ' hazir' : ''}">${av.n}</b><b class="k11t k11-prem t${t}">PREMIUM</b>${me.req ? '<span class="k11-nk k11-nk-ark"></span>' : ''}
-      ${p('menu')}<span class="k11t k11-menut">Menü</span>${menuNk ? '<span class="k11-nk k11-nk-menu"></span>' : ''}
-      ${p('sandik')}${p('sure')}<b class="k11t k11-suret"></b>
+  const title = PLACE.cur === 'carsi' ? 'Yemin Pazarı' : PLACE.cur === 'klan' ? 'Klan Obası' : f === 'ocak' ? 'Kragmir Başkenti' : 'Elentha Başkenti';
+  const seal = n => n ? `<em>${cap9(n)}</em>` : '';
+  return `<div class="k11hud realm" data-irk="${f}">
+    <div class="r-profile" data-region="karakter_karti">
+      <button data-a="profile" class="r-face k11h-pf" aria-label="Profil">${v15PortreImg() || avatarImg('ava')}</button>
+      <button data-a="profile" class="r-name"><strong>${esc(S.name)}</strong> Sv.${S.lvl}<br>⚔ Güç ${fmt(partyPower(S))}
+      <i style="--progress:${xp}%"></i></button>
+      <button data-a="premium" class="r-prem">Premium${t ? ' '+t : ''}</button>
     </div>
-    <div class="k11g k11g-tr" aria-hidden="true">
-      ${p('akce')}<b class="k11t k11-akcet">${fmt(S.akce)}</b>${p('enerji')}<b class="k11t k11-enerjit"><span class="s2-enr">${en.e}/${ENERGY.max}</span></b>${p('yakut')}<b class="k11t k11-yakutt">${fmt(S.yakut)}</b>
-      ${p('posta')}<i class="k11p k11-nokta" id="k11posta" hidden></i>${p('kupa')}${p('ayar')}
-      ${p('hava')}<span class="k11-hv k11-hvy s2-hv">${k11Hava(false)}</span>
+    <div class="r-city" data-region="sehir_basligi"><button data-a="drawer" class="k11h-menu">${title} ≡${seal(menuNk)}</button></div>
+    <div class="r-wallet" data-region="kaynak_grubu">
+      <button data-a="shop"><i></i>Akçe <b>${fmt(S.akce)}</b></button><button data-a="shop"><i></i>Enerji <b class="s2-enr">${en.e}/${ENERGY.max}</b></button><button data-a="yakutAl"><i></i>Yakut <b>${fmt(S.yakut)}</b></button>
+      <button data-a="mail">Posta<em id="k11posta" hidden>!</em></button><button data-a="drawer" class="r-menu">Menü</button><button data-a="settings">Ayarlar</button>
     </div>
-    <div class="k11g k11g-br" aria-hidden="true">
-      ${nav.map(([, k, ad, rz]) => `${p('nav-' + k)}<span class="k11t k11-navt k11-navt-${k}">${ad}</span>${bd(rz, 'k11-rz-' + k)}`).join('')}
-      ${p('savas')}<b class="k11t k11-savast">SAVAŞ</b>${devUI() ? `${p('deneme')}<span class="k11t k11-denemet">${LOCAL ? 'DENEME SÜRÜMÜ' : 'TEST SUNUCUSU'}</span>` : ''}
+    <div class="r-side">
+      <button data-a="onlineOpen" class="k11-sandik" aria-label="Çevrimiçi ödül"><b class="k11-suret">Ödül</b></button>
+      <button data-a="avantaj" aria-label="Avantajlar">✦ ${av.n}</button>
+      <button data-a="friendsMenu">Dostlar${seal(me.req)}</button>
+      <button data-a="realmWeather">${esc(WEATHER[weatherAt(now())].name)}</button>
     </div>
-    <button class="k11h k11h-pf" data-a="profile" aria-label="Profil: ${esc(S.name)}, seviye ${S.lvl}, güç ${fmt(partyPower(S))}" title="Deneyim ${fmt(S.xp)} / ${fmt(need)} (%${xp.toFixed(2).replace('.', ',')})"></button>
-    <button class="k11h k11h-ark" data-a="friendsMenu" data-kume="kart" aria-label="Arkadaşlar${me.req ? `: ${me.req} yeni istek` : ''}"></button>
-    <button class="k11h k11h-avn" data-a="avantaj" data-kume="kart" aria-label="Aktif avantajlar: ${av.n}"></button>
-    <button class="k11h k11-kume k11h-kart" data-a="k11Kume" data-k="kart" aria-label="Arkadaşlar ve avantajlar" hidden></button>
-    <button class="k11h k11h-prem" data-a="premium" aria-label="Premium"></button>
-    <button class="k11h k11h-menu" data-a="drawer" aria-label="Menü"></button>
-    <button class="k11h k11h-sandik" data-a="onlineOpen" aria-label="Çevrimiçi ödülleri"></button>
-    <button class="k11h k11h-akce" data-a="shop" aria-label="Akçe: ${fmt(S.akce)}" title="Akçe"></button>
-    <button class="k11h k11h-enerji" data-a="shop" aria-label="Enerji: ${en.e}/${ENERGY.max}" title="Enerji"></button>
-    <button class="k11h k11h-yakut" data-a="yakutAl" aria-label="Yakut: ${fmt(S.yakut)}" title="Yakut al"></button>
-    <button class="k11h k11h-posta" data-a="mail" data-kume="sag" aria-label="Posta"></button><button class="k11h k11h-kupa" data-a="achs" data-kume="sag" aria-label="Başarımlar"></button><button class="k11h k11h-ayar" data-a="settings" data-kume="sag" aria-label="Ayarlar"></button>
-    <button class="k11h k11-kume k11h-sag" data-a="k11Kume" data-k="sag" aria-label="Posta, başarımlar ve ayarlar" hidden></button>
-    <div class="k11-hv k11-hvd s2-hv ${hvOpen ? 'open' : ''}">${k11Hava(true)}</div>
-    ${nav.map(([a, k, ad, rz]) => `<button class="k11h k11h-nav k11h-nav-${k}" data-a="${a}" aria-label="${ad}${rz ? ` (${rz})` : ''}"></button>`).join('')}
-    <button class="k11h k11h-savas" data-a="savas" aria-label="Savaş"></button>
+    <nav data-region="alt_kisayol_bari">${nav.map(([a,k,ad,n])=>`<button class="k11h-nav-${k}" data-a="${a}"><i style="background-image:var(--k11-nav-${k})"></i><span>${ad}</span>${seal(n)}</button>`).join('')}</nav>
+    <button data-region="savas_butonu" class="k11h-savas" data-a="savas">Savaş</button>
   </div>`;
 }
 /** v11 hava hapı: saat · evre simgesi · hava adı. dok=false: ölçekli yazı katmanı; dok=true: dokunma kutusu + açıklama balonu (önceki hava kutusuyla aynı veri). */
@@ -686,7 +680,7 @@ function p23Drawer() {
   showModal(`<div class="p23m-hd"><h2>Menü</h2><button class="p23m-srv" data-a="server"><i style="--g:var(--p23-glif-sunucu)"></i><b>Sunucu bilgileri</b></button></div>
     <div class="p23m-grid">${[
       ...(SEHIR2 ? [ic('notifs', BELL_SVG, 'Bildirimler', 'Sunucu ve hesap bildirimleri'), ic('calendar', svg('gift'), 'Takvim', 'Giriş ödülleri ve etkinlikler'), ic('achs', svg('trophy'), 'Başarımlar', 'Başarım ve unvanlar'), ic('onlineOpen', svg('timer'), 'Çevrimiçi Ödül', 'Süreli sandıklar')] : []),
-      ...(K11() ? [ic('news', svg('news'), 'Duyurular', 'Haberler ve güncellemeler'), ic('diyarMap', svg('map'), 'Diyar Haritası', 'Bölgeler ve hâkimiyet')] : []),
+      ...(K11() ? [ic('mail', svg('mail'), 'Posta', 'Gelen kutusu'), ic('avantaj', svg('gift'), 'Avantajlar', 'Güncel fırsatlar'), ic('realmWeather', svg('timer'), 'Hava Durumu', 'Saat ve tahmin'), ic('news', svg('news'), 'Duyurular', 'Haberler ve güncellemeler'), ic('diyarMap', svg('map'), 'Diyar Haritası', 'Bölgeler ve hâkimiyet')] : []),
       card('rankMenu', 'siralama', 'Sıralama', 'Sunucu ve halk sıralaması'),
       card('rehber', 'rehber', 'Rehber', 'Oyun sistemleri ve kurallar'),
       card('friendsMenu', 'arkadaslar', 'Arkadaşlar', me.req ? `${me.req} yeni istek` : 'Liste, istekler ve çevrimiçi', me.req),
