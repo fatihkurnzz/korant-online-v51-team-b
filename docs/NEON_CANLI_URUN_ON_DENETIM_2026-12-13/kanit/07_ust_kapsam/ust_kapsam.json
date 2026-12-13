@@ -1,0 +1,852 @@
+{
+  "meta": {
+    "port": 18088,
+    "ctrl_port": 18098
+  },
+  "modules": {
+    "clan_hq_and_hunt": {
+      "kind": "FIKSTUR_CANLI",
+      "clan_id": "cd619ca7d8e2c904",
+      "don1_ok": true,
+      "don2_ok": true,
+      "don_over_40k_err": "daily-limit",
+      "quest_kese_ok": true,
+      "clan_buy_tas0_ok": true,
+      "hqup_talim_ok": true,
+      "hqup_second_busy_err": "hq-busy",
+      "talim_lvl_after_11m": 1,
+      "ham_clanTag_after_hq": "{\"lvl\": 2, \"b\": {\"a\": 8, \"s\": \"burc\", \"c\": 8}, \"r\": \"reis\", \"f\": {\"talim\": 1}}",
+      "hunt_diff1_ok": false,
+      "clanboss_damage": 5683,
+      "codex_tepegoz": {
+        "k": 0,
+        "d": {}
+      },
+      "hunt_repeat_after_start_err": "locked",
+      "ham_hunt1": "{\"ok\": false, \"code\": \"hunt-started\", \"message\": \"Bugünkü av çoktan başladı; kademe yarın değiştirilebilir.\"}",
+      "ham_clanboss": "{\"started\": true, \"moves\": 24, \"over\": \"B\", \"finishRes\": {\"status\": 200, \"body\": {\"ok\": true, \"result\": {\"mode\": \"clanboss\", \"title\": \"Oba Avı · Tepegöz\", \"win\": true, \"turns\": 45, \"deaths\": 1, \"stars\": 0, \"xp\": 0, \"akce\": 338, \"loot\": [{\"t\": \"san\", \"n\": 20}], \"levels\": 0, \"damage\": 5683, \"pots\": {\"hp\": 2, \"mp\": 0}, \"report\": {\"v\": 1, \"turns\": 45, \"winner\": \"B\", \"units\": [{\"id\": 1, \"s\": \"A\", \"n\": \"ObaReis\", \"c\": \"warrior\", \"f\": \"sancak\", \"l\": 50, \"w\": 0, \"d\": 3552, \"t\": 5901, \"h\": 0, \"a\": 0, \"k\": 0, \"x\": 1}, {\"id\": 2, \"s\": \"B\", \"n\": \"Tepegöz\", \"m\": \"tepegoz\", \"l\": 50, \"w\": 0, \"d\": 5901, \"t\": 3"
+    },
+    "world_raid_ais_pve_04": {
+      "kind": "FIKSTUR_CANLI",
+      "weekday_closed_err": "closed",
+      "saturday_view_ok": true,
+      "baskin_battle_finished": true,
+      "baskin_result": {
+        "mode": "baskin",
+        "title": "Dünya Baskını · Kül Ağası Karadun",
+        "win": true,
+        "turns": 29,
+        "deaths": 1,
+        "stars": 0,
+        "xp": 0,
+        "akce": 164,
+        "loot": [
+          {
+            "t": "san",
+            "n": 15
+          }
+        ],
+        "levels": 0,
+        "raid": {
+          "w": 2971,
+          "d": 3805,
+          "total": 7363985,
+          "target": 26560000,
+          "tier": 0,
+          "was": 0,
+          "rank": 15
+        },
+        "katki": {
+          "v": 1,
+          "D": 2378,
+          "H": 0,
+          "A": 0,
+          "M": 0,
+          "Cn": 0,
+          "C": 0,
+          "acts": 15,
+          "eff": 15,
+          "foeActs": 14,
+          "bHp": 140963,
+          "ok": false,
+          "why": "low",
+          "sc": 0.0169,
+          "d": 0.0169,
+          "sup": 0,
+          "parts": {
+            "H": 0,
+            "A": 0,
+            "M": 0,
+            "C": 0
+          },
+          "effR": 1,
+          "base": 0,
+          "bonus": 0,
+          "pay": 0,
+          "payUnits": 0,
+          "kozp": 0,
+          "kozr": 0
+        },
+        "pots": {
+          "hp": 2,
+          "mp": 0
+        },
+        "report": {
+          "v": 1,
+          "turns": 29,
+          "winner": "B",
+          "units": [
+            {
+              "id": 1,
+              "s": "A",
+              "n": "ObaReis",
+              "c": "warrior",
+              "f": "sancak",
+              "l": 50,
+              "w": 0,
+              "d": 2378,
+              "t": 5983,
+              "h": 0,
+              "a": 0,
+              "k": 0,
+              "x": 1
+            },
+            {
+              "id": 2,
+              "s": "B",
+              "n": "Kül Ağası Karadun",
+              "m": "karaduman",
+              "l": 50,
+              "w": 0,
+              "d": 5983,
+              "t": 2378,
+              "h": 0,
+              "a": 0,
+              "k": 1,
+              "x": 0
+            }
+          ],
+          "log": [
+            [
+              "w",
+              0,
+              1,
+              0
+            ],
+            [
+              "s",
+              1,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  172,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              2,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  161,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              3,
+              2,
+              "x_fire",
+              [
+                [
+                  "d",
+                  1,
+                  323,
+                  0,
+                  0
+                ],
+                [
+                  "b",
+                  1,
+                  "burn"
+                ]
+              ]
+            ],
+            [
+              "t",
+              4,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              4,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  169,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              5,
+              2,
+              "x_smash",
+              [
+                [
+                  "d",
+                  1,
+                  408,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "t",
+              6,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              6,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  171,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              7,
+              2,
+              "x_firestorm",
+              [
+                [
+                  "d",
+                  1,
+                  175,
+                  0,
+                  0
+                ],
+                [
+                  "b",
+                  1,
+                  "burn"
+                ]
+              ]
+            ],
+            [
+              "t",
+              8,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              8,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  166,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              9,
+              2,
+              "x_fire",
+              [
+                [
+                  "d",
+                  1,
+                  323,
+                  0,
+                  0
+                ],
+                [
+                  "r",
+                  1,
+                  "burn"
+                ]
+              ]
+            ],
+            [
+              "t",
+              10,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              10,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  163,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              11,
+              2,
+              "x_smash",
+              [
+                [
+                  "d",
+                  1,
+                  637,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              "s",
+              12,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  158,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              13,
+              2,
+              "x_roar",
+              [
+                [
+                  "d",
+                  1,
+                  177,
+                  0,
+                  1
+                ],
+                [
+                  "b",
+                  1,
+                  "atkDown"
+                ]
+              ]
+            ],
+            [
+              "s",
+              14,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  121,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              15,
+              2,
+              "x_fire",
+              [
+                [
+                  "d",
+                  1,
+                  326,
+                  0,
+                  0
+                ],
+                [
+                  "b",
+                  1,
+                  "burn"
+                ]
+              ]
+            ],
+            [
+              "t",
+              16,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              16,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  117,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              17,
+              2,
+              "x_smash",
+              [
+                [
+                  "d",
+                  1,
+                  594,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              "t",
+              18,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              18,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  258,
+                  0,
+                  1
+                ]
+              ]
+            ],
+            [
+              "s",
+              19,
+              2,
+              "x_firestorm",
+              [
+                [
+                  "d",
+                  1,
+                  188,
+                  0,
+                  0
+                ],
+                [
+                  "r",
+                  1,
+                  "burn"
+                ]
+              ]
+            ],
+            [
+              "s",
+              20,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  159,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              21,
+              2,
+              "x_fire",
+              [
+                [
+                  "d",
+                  1,
+                  321,
+                  0,
+                  0
+                ],
+                [
+                  "b",
+                  1,
+                  "burn"
+                ]
+              ]
+            ],
+            [
+              "t",
+              22,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              22,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  167,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              23,
+              2,
+              "x_smash",
+              [
+                [
+                  "d",
+                  1,
+                  395,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "t",
+              24,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              24,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  166,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              25,
+              2,
+              "x_roar",
+              [
+                [
+                  "d",
+                  1,
+                  116,
+                  0,
+                  0
+                ],
+                [
+                  "b",
+                  1,
+                  "atkDown"
+                ]
+              ]
+            ],
+            [
+              "s",
+              26,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  117,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              27,
+              2,
+              "x_fire",
+              [
+                [
+                  "d",
+                  1,
+                  325,
+                  0,
+                  0
+                ],
+                [
+                  "b",
+                  1,
+                  "burn"
+                ]
+              ]
+            ],
+            [
+              "t",
+              28,
+              1,
+              [
+                [
+                  "burn",
+                  139,
+                  0
+                ]
+              ],
+              0,
+              0
+            ],
+            [
+              "s",
+              28,
+              1,
+              "w_basic",
+              [
+                [
+                  "d",
+                  2,
+                  113,
+                  0,
+                  0
+                ]
+              ]
+            ],
+            [
+              "s",
+              29,
+              2,
+              "x_smash",
+              [
+                [
+                  "d",
+                  1,
+                  424,
+                  0,
+                  2
+                ]
+              ]
+            ],
+            [
+              "e",
+              "B",
+              29
+            ]
+          ]
+        }
+      },
+      "codex_karaduman_after_damage_only": {
+        "k": 0,
+        "d": {}
+      },
+      "ais_pve_04_damage_only_k_is_zero": true,
+      "raid_total_before": 7359334,
+      "raid_total_after": 7363985,
+      "ham_baskin_sat": "{\"started\": true, \"moves\": 17, \"over\": \"B\", \"finishRes\": {\"status\": 200, \"body\": {\"ok\": true, \"result\": {\"mode\": \"baskin\", \"title\": \"Dünya Baskını · Kül Ağası Karadun\", \"win\": true, \"turns\": 29, \"deaths\": 1, \"stars\": 0, \"xp\": 0, \"akce\": 164, \"loot\": [{\"t\": \"san\", \"n\": 15}], \"levels\": 0, \"raid\": {\"w\": 2971, \"d\": 3805, \"total\": 7363985, \"target\": 26560000, \"tier\": 0, \"was\": 0, \"rank\": 15}, \"katki\": {\"v\": 1, \"D\": 2378, \"H\": 0, \"A\": 0, \"M\": 0, \"Cn\": 0, \"C\": 0, \"acts\": 15, \"eff\": 15, \"foeActs\": 14, \"bHp\": 140963, \"ok\": false, \"why\": \"low\", \"sc\": 0.0169, \"d\": 0.0169, \"sup\": 0, \"parts\": {\"H\": 0, \"A\":"
+    },
+    "realm_grant_and_decree": {
+      "kind": "FIKSTUR_CANLI",
+      "realm_run_ok": true,
+      "realm_vote_ok": true,
+      "is_ruler_after_roll": true,
+      "treasury_base": 288192,
+      "self_grant_err": "self-grant",
+      "bad_amount_err": "bad-amount",
+      "grant_cap_err": "grant-cap",
+      "valid_grant_ok": true,
+      "grant_wait_err": "grant-wait",
+      "recipient_wait_err": "recipient-wait",
+      "given_to_r2_total": 2606,
+      "recipient_cap_after_25h_code": "recipient-cap",
+      "ledger_top_to": "UlufeAlici",
+      "recipient_mail_count": 0,
+      "recipient_mail_count_mail_alani": 4,
+      "ham_mail_r2": "{\"ok\": true, \"result\": {\"mail\": [{\"id\": \"905669e762b764c3\", \"text\": \"Başbuğ BasbugAday, Irk Hazinesi'nden sana ulufe verdi.\", \"give\": [{\"t\": \"akce\", \"n\": 1253}], \"item\": null, \"at\": 1798617665000}, {\"id\": \"bfbd87c26f4101a3\", \"text\": \"Başbuğ BasbugAday, Irk Hazinesi'nden sana ulufe verdi.\", \"give\": [{\"t\": \"akce\", \"n\": 1253}], \"item\": null, \"at\": 1798527665000}, {\"id\": \"f589ffb63aaae55e\", \"text\": \"Başbuğ BasbugAday, Irk Hazinesi'nden sana ulufe verdi.\", \"give\": [{\"t\": \"akce\", \"n\": 100}], \"item\": null, \"at\": 1798437600000}, {\"id\": \"welcome\", \"text\": \"Hoş geldin, kahraman! Korant Online’a adım att",
+      "announce_ok": true,
+      "decree_wait_err": "decree-wait"
+    },
+    "kristal_nobeti": {
+      "kind": "FIKSTUR_CANLI",
+      "reg_phase": "reg",
+      "week_max": 1,
+      "akce_before": 200000,
+      "join_ok": true,
+      "akce_after_join": 100000,
+      "stage_blocked_while_joined_err": "nobet",
+      "leave_ok": true,
+      "p_nobet_left": 1,
+      "akce_after_leave_non_refunded": 100000,
+      "fee_not_refunded_verified": true,
+      "stage_unlocked_after_leave_ok": true,
+      "ham_stage_after_leave": "{\"started\": true, \"moves\": 8, \"over\": \"A\", \"finishRes\": {\"status\": 200, \"body\": {\"ok\": true, \"result\": {\"mode\": \"stage\", \"title\": \"Vahran Ovası 1 · Küçük Bandikut\", \"win\": true, \"turns\": 21, \"deaths\": 0, \"stars\": 3, \"xp\": 90, \"akce\": 119, \"loot\": [{\"t\": \"dust\", \"n\": 6, \"key\": \"dust\"}], \"levels\": 0, \"stage\": \"1-1\", \"tier\": 0, \"first\": true, \"bossDamage\": 0, \"pots\": {\"hp\": 0, \"mp\": 0}, \"report\": {\"v\": 1, \"turns\": 21, \"winner\": \"A\", \"units\": [{\"id\": 1, \"s\": \"A\", \"n\": \"ObaReis\", \"c\": \"warrior\", \"f\": \"sancak\", \"l\": 50, \"w\": 0, \"d\": 2037, \"t\": 60, \"h\": 0, \"a\": 0, \"k\": 8, \"x\": 0}, {\"id\": 2, \"s\": \"B\","
+    },
+    "meta_and_side_systems": {
+      "kind": "FIKSTUR_CANLI",
+      "ach_wins_tier": 1,
+      "ach_notifs_count": 3,
+      "title_set_ok": false,
+      "ham_title_set": "{\"ok\": false, \"code\": \"title-locked\", \"message\": \"Bu unvan henüz kazanılmadı.\"}",
+      "ham_ach_t": "{\"c\": {\"terr\": 1, \"win\": 1, \"spin\": 1, \"wheel\": 1, \"collect\": 1, \"ore\": 119, \"chest\": 1, \"cal\": 35}, \"t\": {\"level\": 3, \"uniq\": 1, \"wins\": 1, \"cal\": 2}, \"title\": null, \"init\": 1}",
+      "title_set_bad_err": "title-locked",
+      "wheel_free_ok": true,
+      "wheel_free_dup_err": "free-used",
+      "wheel_ad_err": "ads-off",
+      "coll_a10_ok": true,
+      "coll_u1_ok": true,
+      "coll_dup_err": "claimed",
+      "mine_upgrade_ok": true,
+      "mine_collect_ore": 119,
+      "mine_trade_ok": true,
+      "online_claim0_ok": true,
+      "cal_n7_claimed_days": 7,
+      "cal_m28_claimed_days": 28,
+      "cal_m28_dup_err": "claimed",
+      "cal_n7_after_7_err": "cal-done",
+      "boss_exchange_ok": true,
+      "ahir_unlock_ok": true,
+      "ahir_equip_ok": true,
+      "ahir_feed_ok": true,
+      "han_drink_ok": true,
+      "fish_cast_ok": true,
+      "fish_reel_caught": true,
+      "fish_sell_akce": 55,
+      "fish_rod_ok": true
+    },
+    "promo_redeem": {
+      "kind": "DOGAL_CANLI_YALNIZ_RED_YOLU",
+      "bad_code_http": 200,
+      "bad_code_err": "bad-code",
+      "short_code_err": "bad-code",
+      "valid_redeem": "BLOCKED: yetkili izole test kodu yok; gercek kod cozulmedi/kullanilmadi",
+      "same_char_repeat": "BLOCKED (ayni neden)",
+      "second_char_same_acct": "BLOCKED (ayni neden)"
+    },
+    "progressed_ui_check": {
+      "snapshot_found": true,
+      "loaded_in_chromium": true,
+      "snapshot_lvl": 65,
+      "hud_contains_lvl": true,
+      "opened_tabs": [
+        "Karakter:Karakter",
+        "Kapi:Kapı",
+        "Gorevler:Görevler"
+      ],
+      "console_errors": [],
+      "page_errors": [],
+      "http_errors": [],
+      "screenshot": "kanit/07_ust_kapsam/progressed_hud_ui.jpg"
+    }
+  }
+}

@@ -157,11 +157,14 @@ while (!r.over) {
 const needMs = acts.length * minTurnMs + 80;
 const waitMs = needMs - (Date.now() - t0);
 if (waitMs > 0) await new Promise(res => setTimeout(res, waitMs));
+// devir duzeltmesi (13.12): saat sabit (nowMs) oldugu icin gercek bekleme sunucu saatini ilerletmez -> battle-too-fast.
+// Mesru test saati savas suresi kadar ileri alinir (06 ile ayni kural: max(1200, tur*160)).
+await fetch(process.argv[6] + '/__clock/set', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ advanceMs: Math.max(1200, bt.summary().turns * 200) }) });
 const fin = await post('/api/act', { type: 'battle.finish', id: b.id, actions: acts });
 console.log(JSON.stringify({ started: true, moves: acts.length, over: r.over, finishRes: fin }));
 """
     p = subprocess.run(
-        ['node', '-e', script, BASE_URL, tok, mode, json.dumps(args or {}), str(min_turn_ms)],
+        ['node', '-e', script, BASE_URL, tok, mode, json.dumps(args or {}), str(min_turn_ms), f'http://127.0.0.1:{CTRL_PORT}'],
         capture_output=True, text=True, check=True, timeout=120,
     )
     return json.loads(p.stdout.strip().splitlines()[-1])
@@ -284,10 +287,13 @@ def main():
             'hqup_talim_ok': bool(hq1['body'].get('ok')),
             'hqup_second_busy_err': hq_busy['body'].get('code'),
             'talim_lvl_after_11m': c1_after_hq.get('clanTag', {}).get('f', {}).get('talim'),
+            'ham_clanTag_after_hq': json.dumps(c1_after_hq.get('clanTag'), ensure_ascii=False)[:600],
             'hunt_diff1_ok': bool(hunt1['body'].get('ok')),
             'clanboss_damage': cb_battle.get('finishRes', {}).get('body', {}).get('result', {}).get('damage'),
             'codex_tepegoz': c1_after_cb.get('codex', {}).get('tepegoz'),
             'hunt_repeat_after_start_err': hunt_dup['body'].get('code'),
+            'ham_hunt1': json.dumps(hunt1['body'], ensure_ascii=False)[:600],
+            'ham_clanboss': json.dumps(cb_battle, ensure_ascii=False)[:600],
         }
 
         # ---------------- 2. WORLD RAID / BASKIN (AIS-PVE-04) ----------------
@@ -312,6 +318,7 @@ def main():
             'ais_pve_04_damage_only_k_is_zero': (c1_after_baskin.get('codex', {}).get('karaduman', {}).get('k', 0) == 0),
             'raid_total_before': baskin_view['body'].get('result', {}).get('total'),
             'raid_total_after': baskin_view2['body'].get('result', {}).get('total'),
+            'ham_baskin_sat': json.dumps(baskin_sat, ensure_ascii=False)[:600],
         }
 
         # ---------------- 3. REALM GRANT & ELECTION (Basbug / Ulufe / Ferman) ----------------
@@ -406,6 +413,8 @@ def main():
             'recipient_cap_after_25h_code': g_rec_cap['body'].get('code') if not g_rec_cap['body'].get('ok') else 'OK',
             'ledger_top_to': (rledger['body'].get('result', {}).get('list') or [{}])[0].get('toName'),
             'recipient_mail_count': len(mail_r2['body'].get('result', {}).get('list', [])),
+            'recipient_mail_count_mail_alani': len(mail_r2['body'].get('result', {}).get('mail', [])),
+            'ham_mail_r2': json.dumps(mail_r2['body'], ensure_ascii=False)[:600],
             'announce_ok': bool(ann_ok['body'].get('ok')),
             'decree_wait_err': ann_wait['body'].get('code'),
         }
@@ -445,6 +454,7 @@ def main():
             'akce_after_leave_non_refunded': after_leave['akce'],
             'fee_not_refunded_verified': (after_leave['akce'] == akce_before - 100000),
             'stage_unlocked_after_leave_ok': bool(stage_unlocked.get('started') and stage_unlocked.get('finishRes', {}).get('body', {}).get('ok')),
+            'ham_stage_after_leave': json.dumps(stage_unlocked, ensure_ascii=False)[:600],
         }
 
         # ---------------- 5. ACHIEVEMENTS, TITLES, COLLECTIONS, WHEEL, CALENDAR 7D/28D, ONLINE ----------------
@@ -546,6 +556,8 @@ def main():
             'ach_wins_tier': m1_st.get('ach', {}).get('t', {}).get('wins'),
             'ach_notifs_count': len(ach_notifs),
             'title_set_ok': bool(tset_ok['body'].get('ok')),
+            'ham_title_set': json.dumps(tset_ok['body'], ensure_ascii=False)[:600],
+            'ham_ach_t': json.dumps(m1_st.get('ach', {}), ensure_ascii=False)[:600],
             'title_set_bad_err': tset_bad['body'].get('code'),
             'wheel_free_ok': bool(wh_ok['body'].get('ok')),
             'wheel_free_dup_err': wh_dup['body'].get('code'),
