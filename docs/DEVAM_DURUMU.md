@@ -36,3 +36,8 @@ Girdi: 13 ZIP + V50 nihai hedefler (scratchpad `gelen/`, kaynak `/root/.claude/u
 
 ## 13.12 — Opus teknik ön denetim devamı (V51, ürün bd6491ac)
 - NBT/HSR/UZN ve ek kapsam tamamlandı; ayrıntı ve devam noktası `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/DEVAM_KAYDI.md`, iş listesi `FABLE_TEKNIK_IS_LISTESI.md`.
+
+## 13.12 — OPUS4 çapraz kanıt/çelişki denetimi tamamlandı
+- Teslim: `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/opus4/` (RAPOR, CELISKI_SICILI 33, OZ_GOREV_KAYNAK_DELTA 12, KABUL_MATRISI_DELTA 20, KATKI_MATRISI 26, SHA256SUMS).
+- Kanıt açığı kapatıldı: `.gitignore *.log` → 243 ham kanıt dosyası 2f844583 ile Git'te.
+- Devam noktası: kullanıcı/koordinatör kararları (71–105 devir ZIP'i, POLICY_CAP 70/100, P8 aktör tablosu). Yeni Opus işi yok.

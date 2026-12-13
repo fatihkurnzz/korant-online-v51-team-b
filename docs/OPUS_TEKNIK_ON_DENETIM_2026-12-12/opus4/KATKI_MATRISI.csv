@@ -1,0 +1,27 @@
+alan,dosya,yasayan_satir,opus_satir,opus_yuzde,kok_icealim_satir,opus_on_denetim_hukmu,opus_PASS_bagimsizligi,onerilen_katkisiz_dogrulayici
+kurulum kiti,oyun-son/shared/kitsecici.js,59,59,100.0,0,KIT_URUN=1 (Opus geliştirici),BAGIMSIZ_DEGIL,Neon
+paket tazeliği,test/statik/paket_taze.mjs,54,54,100.0,0,S3 241 modül PASS; KSU-05,BAGIMSIZ_DEGIL,GPT
+güvenlik testi,test/sunucu/guvenlik.test.mjs,670,651,97.2,0,PG 30/30 PASS,BAGIMSIZ_DEGIL,GPT/Neon + yeni negatifler
+koşucu,test/bekci.mjs,54,45,83.3,0,S1 RC PASS; KSU-09,BAGIMSIZ_DEGIL,GPT
+Köz/katkı,oyun-son/shared/katki.js,134,102,76.1,0,H1 altyapısı (Opus geliştirici),BAGIMSIZ_DEGIL,Neon
+grup/Sancak/Anıt,oyun-son/shared/grup.js,63,34,54.0,29,-,BAGIMSIZ_DEGIL,"Neon (N2-PVE-02, NEON:SAV-05)"
+Kül Kulesi,oyun-son/shared/kule.js,59,24,40.7,35,DS-12 çürütme (5 Kule kurulmadı),BAGIMSIZ_DEGIL,Neon
+tekli PvE,oyun-son/shared/solo.js,222,90,40.5,132,SRI-01 FAIL; DS-22,BAGIMSIZ_DEGIL,Neon
+PvP denge,oyun-son/shared/meydan-denge.js,305,111,36.4,96,R28/R29 T2 (Opus geliştirici),BAGIMSIZ_DEGIL,Neon + muhafız
+sunucu/otorite,sunucu/sunucu.mjs,184,44,23.9,131,PG güvenlik 30/30 PASS; PGB PASS; YTK/KAY FAIL,BAGIMSIZ_DEGIL,GPT/Neon
+Keşif,oyun-son/shared/kesif.js,30,7,23.3,0,XP payı kararları (Opus geliştirici),BAGIMSIZ_DEGIL,Neon/GPT
+koşucu,test/calistir.sh,118,24,20.3,54,KSU-01/03 FAIL; S1 PASS,BAGIMSIZ_DEGIL,GPT
+holdout ön kontrol,tools/kabul/holdout_on_kontrol.py,562,52,9.3,0,S5 12/14 PASS; KSU-06,KISMI_SERH,Muhafız/GPT
+referans testi,test/statik/referans.mjs,212,18,8.5,194,N2-TEST-01 teyidi,KISMI_SERH,Opus teyidi geçerli (çıkış satırları kök)
+sunucu/kimlik,sunucu/auth.mjs,91,7,7.7,84,YTK-02 giriş kilidi FAIL; PG güvenlik PASS,KISMI_SERH,GPT/Neon
+kayıt/durum,oyun-son/shared/state.js,190,14,7.4,173,KAY-09..13,KISMI_SERH,GPT/Neon
+savaş motoru,oyun-son/shared/battle.js,1402,98,7.0,1296,JSC/SM/V8 1.320 savaş PASS; DS-12 çürütme; SAV-01/04,KISMI_SERH,Neon
+çekirdek eylem,oyun-son/shared/game.js,384,23,6.0,354,KRT-01 FAIL; OPUS-04,KISMI_SERH,GPT/Neon
+kahraman,oyun-son/shared/hero.js,240,12,5.0,219,-,KISMI_SERH,Neon
+Kristal Nöbeti,oyun-son/shared/nobet.js,342,16,4.7,313,NBT-02/04/05 FAIL; oda/ödül PASS,KISMI_SERH,GPT/Neon (oda PASS için)
+kipler,oyun-son/shared/modes.js,700,26,3.7,653,UZN-01/KAY-12,KISMI_SERH,GPT/Neon
+ortak oda,oyun-son/shared/coop.js,304,10,3.3,292,NBT oda/kopma PASS; SAV-05 FAIL,KISMI_SERH,GPT/Neon
+eşya,oyun-son/shared/items.js,798,22,2.8,766,-,KISMI_SERH,Neon
+depo/PG,sunucu/store-pg.mjs,110,0,0.0,99,PGB PASS; KAY-14 FAIL,KOK_SONRASI_OPUS_YOK(kok_oncesi_bilinmiyor),Kök sonrası Opus katkısı yok; kök öncesi yazarlık bilinmiyor → katkısız teyit önerilir
+depo/File,sunucu/store-file.mjs,30,0,0.0,30,KAY-03/04 FAIL,KOK_SONRASI_OPUS_YOK(kok_oncesi_bilinmiyor),Kök sonrası Opus katkısı yok; kök öncesi yazarlık bilinmiyor → katkısız teyit önerilir
+Hisar,oyun-son/shared/hisar.js,28,0,0.0,28,HSR-01..06,KOK_SONRASI_OPUS_YOK(kok_oncesi_bilinmiyor),Kök sonrası Opus katkısı yok; kök öncesi yazarlık bilinmiyor → katkısız teyit önerilir

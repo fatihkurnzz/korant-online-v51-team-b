@@ -147,3 +147,11 @@ Her iş: **Bulgular** (alt rapor kimlikleri) · **Önem** · **Yer** · **Beklen
 
 ---
 Kapsam dışı (bu listede yok): grafik, SSIM, görsel puan, ses dinleme/oynanış hissi, gerçek Yapıt ve B4 performansı (nihai ürün adayında).
+
+### OPUS4 deltası (13.12) — yeni iş yok, yalnız alias ve kabul notu
+- **T22:** NEON:ETK-02'nin yeniden giriş kısmı = NBT-05 (aynı kök). "100k iade" kısmı iş değildir; `ui-nobet.js:64` sözleşmesi (X06).
+- **T23:** N2-TEST-01 (`referans.mjs` EKSIK varken RC=0) Opus tarafından teyit edildi. KSU-03 ile aynı "RC yutma" ailesinde; kabul ölçütü: negatif fikstürde RC≠0 (X04).
+- **T02:** anvil.craft F01'de kaldırılırsa KRT-01'in o ölçümü düşer. Toz göçü N2-EKO-01 ile birlikte yapılmalı (X25).
+- **T07 / T06 / GPT2-005/007 (ilk-N):** tek yardımcı düzeltme deseni, ayrı kabul (X19).
+- **T02 / GPT2-006 / P8U-007 (işlem kimliği):** ortak "işlem kimliği + nesne sürümü" sözleşmesi önerisi (X20).
+- **Kabul notu (tüm T'ler):** Opus yazımı kod/testteki Opus PASS'leri bağımsız kabul değildir (KATKI_MATRISI.csv). Düzeltme sonrası kabulü katkısız denetçi (GPT/Neon) verir.

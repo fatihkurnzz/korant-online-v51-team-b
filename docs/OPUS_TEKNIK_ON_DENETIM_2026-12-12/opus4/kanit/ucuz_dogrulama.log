@@ -1,0 +1,49 @@
+# OPUS4 ucuz ayırt edici doğrulamalar 2026-12-13T16:39:38Z
+## 1. N2-TEST-01: test/statik/referans.mjs (bd6491ac kopyası /tmp/claude-0/s/123195740413/scratchpad/son)
+bd6491aca9c1eabffa1282868ceeeb4df7bd1720
+3526a51577fef459355f2e49dff270933737589a
+6b9c9eff03751bb0d21c2554e841f22f58526e3a
+3526a51577fef459355f2e49dff270933737589a
+6b9c9eff03751bb0d21c2554e841f22f58526e3a
+    if (!sabit.has(T[i].v)) sabit.set(T[i].v, new Set()); sabit.get(T[i].v).add(T[i + 2].v); }
+  const joker = ad => (ad && sabit.has(ad) ? { j: ad, v: [...sabit.get(ad)] } : { j: ad || '' });
+  const lit = k => k.t === 's' ? [k.v] : k.t === 'tpl' ? k.parca.map(x => typeof x === 'string' ? x : joker(/^[A-Za-z_$][\w$]*$/.test(x.j) ? x.j : '')) : null;
+  const ileri = j => { if (j >= T.length) return j; const k = T[j];
+    if (k.t === 'p' && (k.v === '(' || k.v === '[')) return kapat(j) + 1;
+    j++; while (j < T.length) { const m = T[j];
+      if (m.t === 'p' && m.v === '.' && T[j + 1]?.t === 'id') { j += 2; continue; }
+      if (m.t === 'p' && m.v === '?' && T[j + 1]?.v === '.') { j += 2; if (T[j]?.t === 'id') j++; continue; }
+      if (m.t === 'p' && (m.v === '[' || m.v === '(')) { j = kapat(j) + 1; continue; }
+      break; } return j; };
+  const kapat = j => { const ac = T[j].v, kp = ac === '(' ? ')' : ac === '[' ? ']' : '}'; let d = 0;
+    for (let x = j; x < T.length; x++) { if (T[x].t !== 'p') continue; if (T[x].v === ac) d++; else if (T[x].v === kp && --d === 0) return x; } return T.length - 1; };
+  const tekAd = j => T[j]?.t === 'id' && !(T[j + 1]?.t === 'p' && /^[.([]$/.test(T[j + 1].v)) ? T[j].v : '';
+  const kullanildi = new Set();
+  for (let i = 0; i < T.length; i++) {
+    if (T[i].t === 'tpl' && derinlik < 4) for (const x of T[i].parca) if (x && typeof x === 'object' && x.j) out.push(...jsKaliplar(x.j, derinlik + 1)); // ${…} içindeki dizeler
+RC=0
+1
+EKSIK shared/minidizi.js video/bolum-*.mp4
+yok       fonts/OFL.txt 
+yok       shared/pvpcalc.js 
+EKSIK shared/minidizi.js video/bolum-*.mp4
+## 2. guvenlik.test.mjs Opus payı
+dosya,toplam_satir,opus_satir,opus_yuzde,kok_icealim_satir,opus_commitleri
+test/sunucu/guvenlik.test.mjs,670,651,97.2,0,01b3daa6 3250a057 48e55d51 e89db74a 
+test/statik/referans.mjs,212,18,8.5,194,25d24b77 
+## 3. Grok SHA256SUMS
+00_NIHAI_RAPOR.md: OK
+00_ONCEKI_RAPOR_KOPYASI.md: OK
+01_106_GOREV_TAM_ESLEME.csv: OK
+02_KURTARILAN_OZGUN_GOREVLER.md: OK
+03_KANIT_GUVENILIRLIGI_DENETIMI.csv: OK
+04_NEGATIF_TEST_SENARYOLARI.md: OK
+05_FABLE_BAGIMLILIK_VE_IS_SIRASI.md: OK
+06_CAPRAZ_ETKI_REGRESYON_MATRISI.csv: OK
+07_P7_P10_NIHAI_KONTROL_DEFTERI.csv: OK
+08_KATKI_VE_BAGIMSIZLIK_MATRISI.csv: OK
+09_EKSIK_KAYNAK_KURTARMA_LISTESI.csv: OK
+10_ACIK_VE_BLOCKED_ISLER.md: OK
+SHA256SUMS.txt: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+RC=1

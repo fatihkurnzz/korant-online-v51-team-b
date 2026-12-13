@@ -54,3 +54,7 @@
 
 ## 13.12 — OPUS3 tamam
 - `opus3/` (7 betik, s1–s5 ham kanıt). T23 eklendi. İzole kopya `scratchpad/opus3/kopya` (izlenen değişiklik 0). Açık süreç yok.
+
+## 13.12 — OPUS4 tamam
+- `opus4/` (5 betik, 7 ham kanıt, 4 CSV, RAPOR). `.gitignore *.log` kanıt açığı 2f844583 ile kapatıldı. Ürün kodu değişmedi; koşu yalnız `referans.mjs` (bd6491ac kopyası, salt okunur).
+- Açık: 71–105 devir ZIP'i, POLICY_CAP kararı, P8 aktör tablosu (koordinatör/kullanıcı).

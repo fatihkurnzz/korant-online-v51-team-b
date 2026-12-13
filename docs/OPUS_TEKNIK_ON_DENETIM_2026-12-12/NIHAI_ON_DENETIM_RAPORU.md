@@ -180,3 +180,18 @@ Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamı�
 - **Yeni bulgular (T23):** KSU-01 ORTA sessiz SKIP (4 adım), KSU-02 ORTA P8U-001 doğrulandı (eski süreç/ham ağaç kabul), KSU-06 ORTA holdout `--taahhut` geçersiz kılma ile `holdout_sayilir=true`; KSU-03/04/05/07/08 DUSUK, KSU-09 BILGI.
 - **PASS:** duman taze kanıt temel sözleşmesi, `bekci` RC, paket tazeliği bayat/SHA/manifest, gerçek paket kapsamı 241/241, holdout ön kontrolü 12/14 kapalı hüküm.
 - KRITIK/YUKSEK yok; P8 kabulü değildir.
+
+## 11. OPUS4 (13.12, ürün bd6491ac, koordinasyon 6652f099) — çapraz kanıt ve çelişki denetimi
+Ayrıntı: [opus4/RAPOR.md](opus4/RAPOR.md), `CELISKI_SICILI.csv` (33), `OZ_GOREV_KAYNAK_DELTA.csv` (12), `KABUL_MATRISI_DELTA.csv` (20), `KATKI_MATRISI.csv` (26).
+- **Öz-düzeltme (X16):** `.gitignore` `*.log` kuralı Opus ham loglarını Git dışında bırakmıştı (GPT TUR10 "404" doğru). `2f844583` ile 243 dosya eklendi; manifestteki 34 eksik kaydın karması 34/34 eşleşti.
+- **Katkı (X17/X18):** Opus PASS'lerinin bir kısmı Opus yazımı kodda/testte: guvenlik.test.mjs %97,2 (PG 30/30), paket_taze %100, bekci %83,3, kule %40,7 (DS-12). Bunlar ön denetim kanıtıdır, bağımsız kabul değildir. 106 takipte 21–38/41–105 geliştirici kanıtı Opus yürütücülü.
+- **Çelişkiler:**
+  - Köz Sv65: defter "1,15–1,30" eski; REV04 + KS1 [1,08;1,30] ve nominal 1,10 üstün (X09).
+  - NEON:ETK-02 iade kısmı oyuncuya gösterilen sözleşmeye uygun, yeniden giriş kısmı = NBT-05 (X06).
+  - N2-TEST-01 teyit edildi (X04).
+  - Grok 07/08'deki biçim ve ölçüt hataları: X10–X12, X15, X29.
+- **BLOCKED / karar:**
+  - 71–105 bireysel tanım Git'te yok; kaynak Git dışı devir ZIP'i (X30). 39–40 faz boşluğu (X31).
+  - POLICY_CAP 70 (referans) ↔ 100 (tavan) tanımı: Opus hakem değil (X08).
+  - P8 aktör tablosu ve ürün alanının katkısız yürütücüsü (X13/X32).
+- Yeni ürün kusuru yok; T listesine yalnız alias/kabul notları eklendi.

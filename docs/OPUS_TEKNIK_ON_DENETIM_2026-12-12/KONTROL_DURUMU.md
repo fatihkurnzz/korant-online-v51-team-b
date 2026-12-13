@@ -104,3 +104,16 @@ KRITIK bulgu yok. Ölçülen kapsamda para/eşya çoğaltma, çift ödül, çift
 | P9-D holdout ön kontrolü kapalı hüküm (sentetik) | 12/14 **PASS**; `--taahhut` geçersiz kılma **FAIL KSU-06 ORTA**; git yokken rapor yok **KSU-07 DUSUK** |
 | Çağrı dizini bağımlılığı | **FAIL KSU-08 DUSUK** (kapalı yönde) |
 | Resmi holdout koşucusu / gizli girdiler | **BLOCKED (görev sınırı)** |
+
+## H. OPUS4 (13.12) — çapraz denetim
+| Kontrol | Durum |
+|---|---|
+| Opus ham log erişimi (GPT 404 bulgusu) | **DÜZELTİLDİ** 2f844583 (243 dosya, manifest 34/34) |
+| Çapraz çelişki sicili (Opus/Neon1/Neon2/GPT/Grok/DS2) | **TAMAM** 33 kayıt |
+| 106 takip 71–105 bireysel tanım | **BLOCKED** (Git dışı devir ZIP'i); 39–40 faz boşluğu BILGI |
+| P7–P10 / F01–F07 kabul matrisi deltası | **TAMAM** 20 kapı (5 uyumlu, 11 delta, 4 karar/blocked/düzeltildi) |
+| Köz Sv65 eşik izi | **ÇÖZÜLDÜ (öneri)**: REV04 [1,08;1,30]+1,10 üstün |
+| POLICY_CAP 70/100 tanımı | **BLOCKED_KARAR** (Opus katkılı iz; birincil kaynak Git dışı) |
+| N2-TEST-01 bağımsız teyit | **FAIL teyit** (RC=0, EKSIK var) |
+| Katkı matrisi (Opus) | **TAMAM** 26 dosya; 12 dosyada Opus PASS'i bağımsız değil |
+| Yüksek ayarlı Neon, ağır denge, canlı ürün, grafik | **Kapsam dışı / bekleniyor** |
