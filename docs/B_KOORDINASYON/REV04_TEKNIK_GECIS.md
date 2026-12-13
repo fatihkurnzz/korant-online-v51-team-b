@@ -1,5 +1,8 @@
 # REV04 — Teknik geçiş ve koordinasyon kaydı (08.12.2026)
 
+> **13.12.2026 — YÜRÜRLÜK / TARİHSEL AYRIM:** [Tek güncel bağlayıcı talimat](GUNCEL_BAGLAYICI_TALIMAT.md) görev, rol, dil, tasarım/çözünürlük ve kabul önceliğinde üstündür. Eski görev/durum hükümleri tarihsel; özgün geçerli teknik sözleşmeler ve ham kanıtlar korunur.
+
+
 Bu kayıt yeni bir görev/faz/ara onay kapısı değildir. [Onaylı özgün REV04](KORANT_ONLINE_V51_NIHAI_PLAN_VE_KABUL_REV04_SON.md) ve [yürürlük kararı](B2_KARAR_REV04_KABUL.md) esastır. Özgün belge 33.812 bayt; SHA256 c039f6a15a3127a8a76ce06a5b7d94e90abcac3c7b708504e582462c95b84bf4; Git blob fbe29caf3d4590739123653255a9884ac38a2ef5 (yerel ve uzak eşit). Kaynak belge içindeki "onay bekliyor/yazılmadı" ifadeleri tarihsel, yürürlük kaydı güncel.
 
 ## 1. Sahiplik ve mevcut kanıt
