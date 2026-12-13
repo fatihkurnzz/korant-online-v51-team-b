@@ -1,0 +1,12 @@
+# REV04 — 366 güncel adayın kaynak sanat kabulü
+13.12.2026. PART01 (238 WebP) ve PART02 (161 WebP) içindeki toplam 399 kaydın ortak görev envanterine göre 366 etkin aday,27 değiştirilen,6 atıl aday. Bu inceleme yalnız 366 etkin yeni adayın görsel sanat incelemesidir; eski altı REV04 ZIP'teki bütün kaynakların tekrar bağımsız kabulü veya canlı oyun ekranı kabulü değildir. Dokuz paftada 366/366 görünüm incelendi, seçili 12 sorunlu parça büyütülerek koyu zemin ve alfa değerleri kontrol edildi.
+**317 kaynak sanat kabulü,22 teknik temizleme gerektiren,21 koşullu,6 dinamik barda kullanılmayacak eski çerçeveli dolgu.** Sanat kabulü: paftada stil ve görünür çizim uygun; slot/semantik ve canlı kompozisyon ayrıca doğrulanır. Tam ekran 90/100, SSIM veya P8 kabulü değildir. 
+Kanıt ZIP (366 satırlık tam dosya adı+SHA256+karar CSV, 9 pafta, ayrıntı paftası): https://drive.google.com/file/d/1n0Ae1R8355P2NvPg7XVu4I-F7heSzFSN/view
+ZIP SHA256 9b5f36ce2ad86a77df9302df773d188dd879bd66ec1c6fe3e55d4e230ba18633; CSV SHA256 666e5d8e08dcbe432c9ea6e4b8ada53a85a2a820dc5c1fea2fe367ac090a604f.
+## Düzeltme ve kullanım koşulları
+- 001–004 Kragmir kadın savaşçı kol/gövde/kalkan arası beyaz opak boşluk; 009–010 Elentha erkek rahip ayak altı açık zemin; 019–022 Bran kol altı; 031–034 Maelis kol/gövde arasındaki beyaz zemin. Mevcut çizimi, kimliği ve türevlerini koruyarak yalnız alfa temizliği.
+- 161,174,186,198,199: checkbox/slot selected ve Kragmir kilitli yuvada opak siyah/düzensiz dış halo ve ayrı kenar artığı; temizle.
+- 313–314 kılıç glifinin arkasındaki düzensiz koyu kesim artığı; 359 Han feneri opak beyaz oval (yarı saydam ışığı ayır). 
+- 023–026 Corin kol arası alfa kontrolü; 051–052 Sancak Savaşı genel ikon, gerçek halk arması yerine kullanma; 204–205 gömülü kristalli sahne, 355–356 ayrı kristal nesnesi ile çift çizim yapma; 226–234 Dark Mare/Nightmare/Shade Mare tür eşliği ve duman/kenar kontrolü; 353–354 anonim rakip portresi yalnız anonim durum, gerçek karakterin halk/sınıf portresiyle karışmasın.
+- 148–153 eski çerçeveli barlar dinamik dolgu olarak kullanılmasın; PART02 saf dolgu/boş raylar 206–225 kullanılır.
+- Diğer 317 aday kaynak sanat açısından kabul. Çizimleri gereksiz yeniden üretme. Teknik düzeltmeler bu grafik turunun parçası; her iki aday aynı kaynak ve aynı kusur listesinden başlar, yeni ürün mekaniği değişmez. Eşleme/katman/poz ve hareket tarifleri canlı oyunda doğrulanır. Önceki 605/251 kapanış etiketi tek başına PASS değil. 203 yetenek ve 26 STATUS tamamı mevcut+ek kaynakla anlamsal karşılaştırılmalı. 
