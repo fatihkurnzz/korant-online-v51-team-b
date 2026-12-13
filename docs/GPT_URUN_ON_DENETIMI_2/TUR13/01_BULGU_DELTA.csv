@@ -1,0 +1,4 @@
+id,pass,fail,durum,kapsam,kanit
+P8U-003,6,8,MEVCUT_VM_DISPATCH_FAIL,Hisar yerel ve sunucu saat farki,ham/hisar_secili.jsonl
+GPT2-008,8,6,P3_ADAY_VM_DISPATCH_FAIL,Sonuclandirma evresinde gelecek hafta sayaci,ham/hisar_secili.jsonl
+GPT2-009,4,2,P3_ADAY_VM_DISPATCH_FAIL,Eski genel sekme yaniti hisar verisini ezer,ham/tab_reload.jsonl
