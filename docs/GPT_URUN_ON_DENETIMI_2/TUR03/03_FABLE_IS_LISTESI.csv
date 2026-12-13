@@ -1,0 +1,3 @@
+"id","sahip","is","kabul","durum"
+"GPT2-001","Fable","Yanita baslarken ticket ID ve pencere kimligi yakala; stale callback yeni baglami degistirmesin","A yaniti dogru kayda; Geri/B sonrasi istisna veya yanlis pencere yok","ON BULGU; CANLI TEKRAR"
+"GPT2-002","Fable","Gonderilen taslak ile sonraki yeni metni ayir; cevap yeni taslagi silmesin","Gecikmeli basari/hata; iki sohbet kutusu; yeni taslak korunur","ON BULGU; CANLI TEKRAR"
