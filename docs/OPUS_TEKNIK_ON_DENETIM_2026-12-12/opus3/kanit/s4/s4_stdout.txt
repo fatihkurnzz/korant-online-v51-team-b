@@ -1,0 +1,6 @@
+K0 kapı boş (normal yol)	yeni sunucu açılır, HATA=0	0|kapı kabul edildi (sonuc yok)|yeni_sunucu=4685|sunulan_sw=09eefabede0e	dogru_sw=09eefabede0e
+K1 eski süreç: index ayni, sw.js farklı	KALDI beklenir (etkin ağaç farklı)	0|kapı kabul edildi (sonuc yok)|yeni_sunucu=yok|sunulan_sw=c1542a69290f	dogru_sw=09eefabede0e
+K2 eski süreç ham oyun-son sunuyor	KALDI beklenir (yayın kümesi değil)	0|kapı kabul edildi (sonuc yok)|yeni_sunucu=yok|sunulan_sw=09eefabede0e	kaynak.html=200 js/a11y.js=200 (yayın kümesinde bu iki dosyadan 0 tane var)
+K3 kapıda başka uygulama (index farklı)	KALDI	1|Kapı 18765 bu ağacı sunmuyor (index.html farklı) KALDI |yeni_sunucu=yok|sunulan_sw=860b53ed6ea6	-
+K4 kapıda index 404 veren süreç	açık KALDI beklenir	0|kapı kabul edildi (sonuc yok)|yeni_sunucu=4802|sunulan_sw=860b53ed6ea6	kapı kabulünden sonra index=404
+RC=0

@@ -1,0 +1,13 @@
+{
+ "giris": [
+  "js/main.js",
+  "js/v51-neon-ui-hooks.js"
+ ],
+ "kapanis": 241,
+ "dinamik": 238,
+ "girdi": 308,
+ "kapanista_olup_girdide_olmayan": 0,
+ "ornek": [],
+ "bunlardan_dinamik": 0,
+ "bunlardan_kaynak_yalniz": 0
+}

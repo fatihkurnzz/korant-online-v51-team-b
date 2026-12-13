@@ -1,0 +1,97 @@
+{
+ "satir": [
+  {
+   "ad": "P0 taban (bd6491ac)",
+   "beklenen": "GECTI",
+   "hukum": "GECTI",
+   "rc": 0,
+   "sonuc": "PASS",
+   "hata": []
+  },
+  {
+   "ad": "M1 paketlenen kaynak değişti (js/a11y.js)",
+   "beklenen": "KALDI",
+   "hukum": "KALDI",
+   "rc": 1,
+   "sonuc": "PASS",
+   "hata": [
+    "PAKET BAYAT: kaynaklar derlemeden sonra değişmiş (kaynak karması e2ebcc2ecda7 ≠ fe72507f1c7f). Çalıştır: NODE_PATH=/opt/npm-tools/node_modules node tools/paket/"
+   ]
+  },
+  {
+   "ad": "M2 paket çıktısı elle değişti (js/pk-oyun-ee4cfa9676.js)",
+   "beklenen": "KALDI",
+   "hukum": "KALDI",
+   "rc": 1,
+   "sonuc": "PASS",
+   "hata": [
+    "çıktı derlemeden sonra değişmiş (elle düzenleme?): js/pk-oyun-ee4cfa9676.js",
+    "ad karması içerikle uyuşmuyor: js/pk-oyun-ee4cfa9676.js"
+   ]
+  },
+  {
+   "ad": "M3 durum.json yok",
+   "beklenen": "KALDI",
+   "hukum": "KALDI",
+   "rc": 1,
+   "sonuc": "PASS",
+   "hata": [
+    "tools/paket/durum.json yok: paket hiç üretilmemiş"
+   ]
+  },
+  {
+   "ad": "M4 manifestte yanlış SHA (img/ik/kar/sancak.warrior.f.webp)",
+   "beklenen": "KALDI",
+   "hukum": "KALDI",
+   "rc": 1,
+   "sonuc": "PASS",
+   "hata": [
+    "çıktı derlemeden sonra değişmiş (elle düzenleme?): img/ik/kar/sancak.warrior.f.webp"
+   ]
+  },
+  {
+   "ad": "M5 bozuk durum.json",
+   "beklenen": "KALDI",
+   "hukum": "KALDI",
+   "rc": 1,
+   "sonuc": "PASS",
+   "hata": []
+  },
+  {
+   "ad": "M6a eksik ama tutarlı manifest (kaynak değişmeden)",
+   "beklenen": "GECTI",
+   "hukum": "GECTI",
+   "rc": 0,
+   "sonuc": "PASS",
+   "hata": []
+  },
+  {
+   "ad": "M6b eksik manifest + çıkarılan kaynak değişti (js/a11y.js) → paket bayat",
+   "beklenen": "KALDI",
+   "hukum": "GECTI",
+   "rc": 0,
+   "sonuc": "FAIL",
+   "hata": []
+  },
+  {
+   "ad": "M7 artık pk-* dosyası",
+   "beklenen": "KALDI",
+   "hukum": "KALDI",
+   "rc": 1,
+   "sonuc": "PASS",
+   "hata": [
+    "artık paket dosyası (durum.json'da yok): js/pk-artik-0123456789.js"
+   ]
+  }
+ ],
+ "kapsam": {
+  "giris_modulleri": 2,
+  "statik_kapanis": 14,
+  "girdilerde_olmayan": 0,
+  "ornek": []
+ },
+ "ozet": {
+  "PASS": 8,
+  "FAIL": 1
+ }
+}

@@ -1,0 +1,11 @@
+{"PASS":8,"FAIL":1} {"giris_modulleri":2,"statik_kapanis":14,"girdilerde_olmayan":0,"ornek":[]}
+PASS P0 taban (bd6491ac) GECTI GECTI 0 
+PASS M1 paketlenen kaynak değişti (js/a11y.js) KALDI KALDI 1 PAKET BAYAT: kaynaklar derlemeden sonra değişmiş (kaynak karması e2ebcc2ecda7 ≠ fe72507f1c7f). Çalıştır: NODE_PATH=/opt/npm-tools/node_modules node tools/paket/
+PASS M2 paket çıktısı elle değişti (js/pk-oyun-ee4cfa9676.js) KALDI KALDI 1 çıktı derlemeden sonra değişmiş (elle düzenleme?): js/pk-oyun-ee4cfa9676.js
+PASS M3 durum.json yok KALDI KALDI 1 tools/paket/durum.json yok: paket hiç üretilmemiş
+PASS M4 manifestte yanlış SHA (img/ik/kar/sancak.warrior.f.webp) KALDI KALDI 1 çıktı derlemeden sonra değişmiş (elle düzenleme?): img/ik/kar/sancak.warrior.f.webp
+PASS M5 bozuk durum.json KALDI KALDI 1 
+PASS M6a eksik ama tutarlı manifest (kaynak değişmeden) GECTI GECTI 0 
+FAIL M6b eksik manifest + çıkarılan kaynak değişti (js/a11y.js) → paket bayat KALDI GECTI 0 
+PASS M7 artık pk-* dosyası KALDI KALDI 1 artık paket dosyası (durum.json'da yok): js/pk-artik-0123456789.js
+RC=0
