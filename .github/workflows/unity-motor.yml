@@ -59,6 +59,10 @@ jobs:
         run: dotnet test unity/tools/ArayuzTest -c Release
       - name: SavasTest (olay ayrıştırma ve oynatma çizelgesi, Node akışlarıyla)
         run: dotnet run --project unity/tools/SavasTest -c Release
+      - name: EfektTest (efekt katalogu, kamera kadrajı, web eşlemesi güncel mi)
+        run: |
+          node unity/tools/EfektTest/efekt_eslemesi.mjs --denetle
+          dotnet run --project unity/tools/EfektTest -c Release
 
   lisans:
     runs-on: ubuntu-latest

@@ -1,0 +1,18 @@
+{
+    "name": "Korant.Savas.Efekt",
+    "rootNamespace": "Korant.Savas.Efekt",
+    "references": [
+        "Korant.Savas",
+        "Korant.Savas.Saf",
+        "Korant.Savas.Efekt.Saf"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

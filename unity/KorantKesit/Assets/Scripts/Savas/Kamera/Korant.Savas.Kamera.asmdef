@@ -1,0 +1,25 @@
+{
+    "name": "Korant.Savas.Kamera",
+    "rootNamespace": "Korant.Savas.Kamera",
+    "references": [
+        "Korant.Savas",
+        "Korant.Savas.Saf",
+        "Korant.Savas.Kamera.Saf",
+        "Unity.Cinemachine"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.cinemachine",
+            "expression": "3.0.0",
+            "define": "KORANT_CINEMACHINE"
+        }
+    ],
+    "noEngineReferences": false
+}

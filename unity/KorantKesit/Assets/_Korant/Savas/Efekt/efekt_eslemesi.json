@@ -1,0 +1,7203 @@
+{
+ "surum": 1,
+ "uretici": "unity/tools/EfektTest/efekt_eslemesi.mjs",
+ "kaynakOzeti": "822adac09732d12b",
+ "seritler": [
+  {
+   "ad": "ates",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_ates.png",
+   "kare": 8,
+   "kareMs": 600,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "buz",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_buz.png",
+   "kare": 8,
+   "kareMs": 640,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "yildirim",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_yildirim.png",
+   "kare": 6,
+   "kareMs": 360,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "zehir",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_zehir.png",
+   "kare": 8,
+   "kareMs": 760,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "sifa",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_sifa.png",
+   "kare": 8,
+   "kareMs": 680,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "kalkan",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_kalkan.png",
+   "kare": 8,
+   "kareMs": 720,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "blok",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_blok.png",
+   "kare": 6,
+   "kareMs": 390,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "kritik",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_kritik.png",
+   "kare": 6,
+   "kareMs": 390,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "yenilgi",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_yenilgi.png",
+   "kare": 8,
+   "kareMs": 800,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "bossyer",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_bossyer.png",
+   "kare": 8,
+   "kareMs": 640,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "bossdalga",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_bossdalga.png",
+   "kare": 8,
+   "kareMs": 680,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "bossofke",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_bossofke.png",
+   "kare": 8,
+   "kareMs": 720,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "darbe",
+   "grup": "fx-savas",
+   "dosya": "fx-savas_darbe.png",
+   "kare": 6,
+   "kareMs": 360,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "seviye",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_seviye.png",
+   "kare": 8,
+   "kareMs": 680,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "portal",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_portal.png",
+   "kare": 8,
+   "kareMs": 760,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "sancak",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_sancak.png",
+   "kare": 8,
+   "kareMs": 880,
+   "genislik": 192,
+   "yukseklik": 256
+  },
+  {
+   "ad": "mesale",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_mesale.png",
+   "kare": 8,
+   "kareMs": 680,
+   "genislik": 192,
+   "yukseklik": 256
+  },
+  {
+   "ad": "ors",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_ors.png",
+   "kare": 8,
+   "kareMs": 640,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "zafer",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_zafer.png",
+   "kare": 8,
+   "kareMs": 960,
+   "genislik": 256,
+   "yukseklik": 256
+  },
+  {
+   "ad": "nadir",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_nadir.png",
+   "kare": 8,
+   "kareMs": 1400,
+   "genislik": 192,
+   "yukseklik": 192
+  },
+  {
+   "ad": "tarama",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_tarama.png",
+   "kare": 8,
+   "kareMs": 680,
+   "genislik": 384,
+   "yukseklik": 96
+  },
+  {
+   "ad": "cark",
+   "grup": "fx-ui",
+   "dosya": "fx-ui_cark.png",
+   "kare": 8,
+   "kareMs": 720,
+   "genislik": 256,
+   "yukseklik": 256
+  }
+ ],
+ "tanimlar": [
+  {
+   "ad": "darbe",
+   "aciklama": "web hit: darbe şeridi + kıvılcım (fx.js IMPL.hit, SPARK_FX.slash)",
+   "sure": 0.442,
+   "eszamanli": 6,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "darbe",
+     "boyut": 2,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0.5
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 10,
+     "renk": "#fff0c8",
+     "boyut": 0.05,
+     "hiz": 4.6,
+     "omur": 0.34,
+     "yercekimi": -7,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "kritik",
+   "aciklama": "web critHit: kritik şeridi + altın halka + ışık (sarsıntı çekirdekte)",
+   "sure": 0.39,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "kritik",
+     "boyut": 3.2,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.2,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0.3
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 16,
+     "renk": "#ffd23a",
+     "boyut": 0.06,
+     "hiz": 5,
+     "omur": 0.3,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#ffe0a0",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.3,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "zayif",
+   "aciklama": "web weakHit (+hit): darbe şeridi + yükselen sarı işaret",
+   "sure": 0.65,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "darbe",
+     "boyut": 2,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0.5
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 6,
+     "renk": "#ffe066",
+     "boyut": 0.1,
+     "hiz": 1.6,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0.7,
+     "gecikme": 0
+    },
+    {
+     "bicim": "kivilcim",
+     "sayi": 8,
+     "renk": "#fff0c8",
+     "boyut": 0.05,
+     "hiz": 4.6,
+     "omur": 0.34,
+     "yercekimi": -7,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "silah.poison",
+   "aciklama": "silah etkisi Zehir: küçük element çarpması (web yalnız yazı; elementImpact küçük ölçek 0.6)",
+   "sure": 0.76,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "zehir",
+     "boyut": 1.8,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#d63cff",
+     "boyut": 0.05,
+     "hiz": 2.4,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "silah.flame",
+   "aciklama": "silah etkisi Alev: küçük element çarpması (web yalnız yazı; elementImpact küçük ölçek 0.6)",
+   "sure": 0.6,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "ates",
+     "boyut": 1.8,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#ff6a1e",
+     "boyut": 0.05,
+     "hiz": 2.4,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "silah.lightning",
+   "aciklama": "silah etkisi Şimşek: küçük element çarpması (web yalnız yazı; elementImpact küçük ölçek 0.6)",
+   "sure": 0.52,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "yildirim",
+     "boyut": 2.04,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0.3,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#6ad8ff",
+     "boyut": 0.05,
+     "hiz": 2.4,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "silah.glacier",
+   "aciklama": "silah etkisi Buzul: küçük element çarpması (web yalnız yazı; elementImpact küçük ölçek 0.6)",
+   "sure": 0.64,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "buz",
+     "boyut": 1.8,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#9ee8ff",
+     "boyut": 0.05,
+     "hiz": 2.4,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "silah.genel",
+   "aciklama": "bilinmeyen silah etkisi: renkli kıvılcım",
+   "sure": 0.52,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 8,
+     "renk": "#d63cff",
+     "boyut": 0.05,
+     "hiz": 2.4,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "himaye",
+   "aciklama": "web guardHit: shieldHit(renk guard); şerit türetildi",
+   "sure": 0.72,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "kalkan",
+     "boyut": 3,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "#ffc85a",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "sakinma",
+   "aciklama": "web wardOff: shieldHit(renk ward); şerit türetildi",
+   "sure": 0.72,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "kalkan",
+     "boyut": 3,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "#bfe6ff",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "blok",
+   "aciklama": "web resist: blok şeridi + gri halka",
+   "sure": 0.39,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "blok",
+     "boyut": 2.4,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0.4
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "halka",
+     "sayi": 10,
+     "renk": "#c8d2e0",
+     "boyut": 0.06,
+     "hiz": 2.2,
+     "omur": 0.3,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "sifa",
+   "aciklama": "web heal: şifa şeridi + yeşil aura + ışık",
+   "sure": 1.17,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "sifa",
+     "boyut": 3,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0.2,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "aura",
+     "sayi": 12,
+     "renk": "#6dff8a",
+     "boyut": 0.07,
+     "hiz": 0.9,
+     "omur": 0.9,
+     "yercekimi": -1,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#6dff8a",
+    "yogunluk": 2,
+    "menzil": 5,
+    "sure": 0.4,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "dirilis",
+   "aciklama": "web revive: altın aura + ışın (şifa şeridi altın renkle türetildi)",
+   "sure": 1.3,
+   "eszamanli": 2,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "sifa",
+     "boyut": 3,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0.2,
+     "renk": "#fff0a0",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "aura",
+     "sayi": 16,
+     "renk": "#fff0a0",
+     "boyut": 0.08,
+     "hiz": 1,
+     "omur": 1,
+     "yercekimi": -1,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "yukselen",
+     "sayi": 10,
+     "renk": "#ffffff",
+     "boyut": 0.05,
+     "hiz": 3,
+     "omur": 0.8,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#fff0a0",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.8,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "sokme",
+   "aciklama": "web strip: düşen mor kırıntılar + halka",
+   "sure": 0.78,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "dusen",
+     "sayi": 12,
+     "renk": "#c8b8e0",
+     "boyut": 0.06,
+     "hiz": 2,
+     "omur": 0.6,
+     "yercekimi": 4,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 10,
+     "renk": "#c8b8e0",
+     "boyut": 0.05,
+     "hiz": 2.4,
+     "omur": 0.3,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "arindirma",
+   "aciklama": "web cleanse: beyaz kıvılcım + zemin halkası",
+   "sure": 0.78,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 14,
+     "renk": "#eafaff",
+     "boyut": 0.06,
+     "hiz": 2.2,
+     "omur": 0.6,
+     "yercekimi": 1,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 16,
+     "renk": "#bfe6ff",
+     "boyut": 0.06,
+     "hiz": 3,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "patlatma",
+   "aciklama": "web detonate: durum renginde patlama + sarsıntı",
+   "sure": 0.65,
+   "eszamanli": 3,
+   "sarsinti": 0.25,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 18,
+     "renk": "#ff8a3a",
+     "boyut": 0.08,
+     "hiz": 3.6,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#ff8a3a",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "mana.yakma",
+   "aciklama": "mpBurn: web görselsiz (yalnız yazı); mavi içe çekim türetildi",
+   "sure": 0.78,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "icecekim",
+     "sayi": 10,
+     "renk": "#5aa8ff",
+     "boyut": 0.06,
+     "hiz": 2,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "dusen",
+     "sayi": 6,
+     "renk": "#5aa8ff",
+     "boyut": 0.05,
+     "hiz": 1,
+     "omur": 0.6,
+     "yercekimi": 2,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "tempo",
+   "aciklama": "web tempo: yükselen yeşil işaretler (motor anahtarı yönsüz; artış rengi)",
+   "sure": 0.65,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 8,
+     "renk": "#8fffd0",
+     "boyut": 0.09,
+     "hiz": 1.4,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "evre",
+   "aciklama": "web phase: bossdalga şeridi + şok dalgası + kızıl ışık (sarsıntı çekirdekte)",
+   "sure": 0.91,
+   "eszamanli": 1,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "bossdalga",
+     "boyut": 5,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.2,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 20,
+     "renk": "#ff5a3a",
+     "boyut": 0.08,
+     "hiz": 3.4,
+     "omur": 0.7,
+     "yercekimi": 1,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 24,
+     "renk": "#ff5a3a",
+     "boyut": 0.08,
+     "hiz": 4,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#ff5a3a",
+    "yogunluk": 4,
+    "menzil": 10,
+    "sure": 0.6,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.up",
+   "aciklama": "işaret up: yükselen oklar",
+   "sure": 0.78,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 8,
+     "renk": "",
+     "boyut": 0.09,
+     "hiz": 1.6,
+     "omur": 0.6,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.down",
+   "aciklama": "işaret down: alçalan oklar",
+   "sure": 0.78,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "dusen",
+     "sayi": 8,
+     "renk": "",
+     "boyut": 0.09,
+     "hiz": 1.4,
+     "omur": 0.6,
+     "yercekimi": 1,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "bas",
+     "yOfset": 0.3,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.dome",
+   "aciklama": "işaret dome: kalkan kubbesi (kalkan şeridi)",
+   "sure": 0.72,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "kalkan",
+     "boyut": 2.6,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 0.7,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.ring",
+   "aciklama": "işaret ring: zemin halkası",
+   "sure": 0.65,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "halka",
+     "sayi": 18,
+     "renk": "",
+     "boyut": 0.07,
+     "hiz": 2.2,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.1,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.reticle",
+   "aciklama": "işaret reticle: nişan çemberi",
+   "sure": 0.65,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "halka",
+     "sayi": 14,
+     "renk": "",
+     "boyut": 0.06,
+     "hiz": -1.2,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.wisp",
+   "aciklama": "işaret wisp: koyu duman",
+   "sure": 1.17,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "toz",
+     "sayi": 6,
+     "renk": "",
+     "boyut": 0.35,
+     "hiz": 0.6,
+     "omur": 0.9,
+     "yercekimi": -0.4,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.flame",
+   "aciklama": "işaret flame: küçük alev (ateş şeridi)",
+   "sure": 0.65,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "ates",
+     "boyut": 1.6,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 6,
+     "renk": "",
+     "boyut": 0.07,
+     "hiz": 1.4,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.drip",
+   "aciklama": "işaret drip: damlalar",
+   "sure": 0.78,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "dusen",
+     "sayi": 8,
+     "renk": "",
+     "boyut": 0.07,
+     "hiz": 0.8,
+     "omur": 0.6,
+     "yercekimi": 5,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.orbit",
+   "aciklama": "işaret orbit: başın çevresinde dönen noktalar",
+   "sure": 1.17,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "yorunge",
+     "sayi": 6,
+     "renk": "",
+     "boyut": 0.09,
+     "hiz": 2.5,
+     "omur": 0.9,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "bas",
+     "yOfset": 0.25,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.crystal",
+   "aciklama": "işaret crystal: buz kristalleri (buz şeridi)",
+   "sure": 0.64,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "buz",
+     "boyut": 1.8,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 0.9,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.mote",
+   "aciklama": "işaret mote: yükselen zerreler",
+   "sure": 1.17,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 10,
+     "renk": "",
+     "boyut": 0.05,
+     "hiz": 1.2,
+     "omur": 0.9,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.4,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.glint",
+   "aciklama": "işaret glint: keskin parıltı",
+   "sure": 0.325,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 8,
+     "renk": "",
+     "boyut": 0.06,
+     "hiz": 3.5,
+     "omur": 0.25,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "bas",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.gust",
+   "aciklama": "işaret gust: hız çizgileri",
+   "sure": 0.455,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 8,
+     "renk": "",
+     "boyut": 0.06,
+     "hiz": 3,
+     "omur": 0.35,
+     "yercekimi": 0,
+     "yayilma": 0.3,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "durum.genel",
+   "aciklama": "bilinmeyen durum: beyaz halka",
+   "sure": 0.52,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "halka",
+     "sayi": 12,
+     "renk": "#ffffff",
+     "boyut": 0.06,
+     "hiz": 2,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.1,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "tik.burn",
+   "aciklama": "web burnTick: turuncu kıvılcım + parıltı",
+   "sure": 0.65,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 8,
+     "renk": "#ff6a1a",
+     "boyut": 0.08,
+     "hiz": 1.4,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#ff6a1a",
+    "yogunluk": 1.5,
+    "menzil": 3,
+    "sure": 0.3,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "tik.poison",
+   "aciklama": "web poisonTick: zehir şeridi + kabarcık + duman",
+   "sure": 1.17,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "zehir",
+     "boyut": 2.4,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 0.85,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 7,
+     "renk": "#8aff3a",
+     "boyut": 0.08,
+     "hiz": 1,
+     "omur": 0.8,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "toz",
+     "sayi": 3,
+     "renk": "#3a5a1e",
+     "boyut": 0.2,
+     "hiz": 0.6,
+     "omur": 0.9,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "tik.bleed",
+   "aciklama": "web bleedTick: kırmızı damlalar",
+   "sure": 0.78,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "dusen",
+     "sayi": 7,
+     "renk": "#d0202a",
+     "boyut": 0.06,
+     "hiz": 1.2,
+     "omur": 0.6,
+     "yercekimi": 5,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "tik.regen",
+   "aciklama": "web regenTick: yükselen yeşil zerreler",
+   "sure": 1.17,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 8,
+     "renk": "#7dff8a",
+     "boyut": 0.05,
+     "hiz": 1.2,
+     "omur": 0.9,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.4,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "tik.genel",
+   "aciklama": "bilinmeyen tik: küçük kıvılcım",
+   "sure": 0.52,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#ffffff",
+     "boyut": 0.05,
+     "hiz": 1.2,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "yenilgi",
+   "aciklama": "web dissolve (ölüm): yenilgi şeridi + kor + duman (sarsıntı çekirdekte)",
+   "sure": 1.3,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "yenilgi",
+     "boyut": 3,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0.2,
+     "renk": "",
+     "parlaklik": 1,
+     "alfa": 0.9,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 10,
+     "renk": "#ff8a3a",
+     "boyut": 0.05,
+     "hiz": 1.2,
+     "omur": 0.9,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "toz",
+     "sayi": 6,
+     "renk": "#3a3030",
+     "boyut": 0.3,
+     "hiz": 0.6,
+     "omur": 1,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "giris",
+   "aciklama": "web waveIn: ayak tozu",
+   "sure": 0.91,
+   "eszamanli": 6,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "toz",
+     "sayi": 5,
+     "renk": "#8a7a66",
+     "boyut": 0.2,
+     "hiz": 1.4,
+     "omur": 0.7,
+     "yercekimi": 0.3,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.25,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "giris.boss",
+   "aciklama": "web bossEntrance: bossyer şeridi + toz + kıvılcım + halkalar + sarsıntı",
+   "sure": 1.43,
+   "eszamanli": 1,
+   "sarsinti": 0.45,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "bossyer",
+     "boyut": 5.2,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.9,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "toz",
+     "sayi": 14,
+     "renk": "#6a5a4a",
+     "boyut": 0.3,
+     "hiz": 2.6,
+     "omur": 1.1,
+     "yercekimi": 0.3,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.3,
+     "gecikme": 0
+    },
+    {
+     "bicim": "yukselen",
+     "sayi": 22,
+     "renk": "#ff5a3a",
+     "boyut": 0.07,
+     "hiz": 3,
+     "omur": 0.9,
+     "yercekimi": 1.5,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.4,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 24,
+     "renk": "#ff5a3a",
+     "boyut": 0.08,
+     "hiz": 4,
+     "omur": 0.7,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "sira",
+   "aciklama": "web turnMark: altın zemin halkası",
+   "sure": 0.455,
+   "eszamanli": 2,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "halka",
+     "sayi": 12,
+     "renk": "#ffd36a",
+     "boyut": 0.07,
+     "hiz": -1.5,
+     "omur": 0.35,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "ofke",
+   "aciklama": "web enrage: bossofke şeridi (döngü) + kızıl kıvılcım + halka",
+   "sure": 1.44,
+   "eszamanli": 1,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "bossofke",
+     "boyut": 4.2,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.2,
+     "alfa": 1,
+     "dongu": true,
+     "donguSuresi": 1.44,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 16,
+     "renk": "#ff3a2a",
+     "boyut": 0.08,
+     "hiz": 2.4,
+     "omur": 0.7,
+     "yercekimi": 2.5,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 16,
+     "renk": "#ff3a2a",
+     "boyut": 0.08,
+     "hiz": 3.4,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "zafer",
+   "aciklama": "zafer: zafer şeridi (fx-ui) savaş ortasında + altın zerreler (web victory: altın parçacık + pozlama)",
+   "sure": 1.82,
+   "eszamanli": 1,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "zafer",
+     "boyut": 4,
+     "an": "baslangic",
+     "yer": "merkez",
+     "nokta": "cagri",
+     "yOfset": 2.4,
+     "renk": "",
+     "parlaklik": 1.1,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "yukselen",
+     "sayi": 40,
+     "renk": "#ffd36a",
+     "boyut": 0.07,
+     "hiz": 2.2,
+     "omur": 1.4,
+     "yercekimi": 0,
+     "yayilma": 3,
+     "an": "baslangic",
+     "yer": "merkez",
+     "nokta": "cagri",
+     "yOfset": 0.3,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "genel",
+   "aciklama": "genel varsayılan: küçük beyaz parıltı",
+   "sure": 0.52,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 8,
+     "renk": "#ffffff",
+     "boyut": 0.05,
+     "hiz": 1.8,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "hazirlik.arcane",
+   "aciklama": "web cast (orb): Efsun hazırlığı",
+   "sure": 0.585,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "icecekim",
+     "sayi": 12,
+     "renk": "#b48aff",
+     "boyut": 0.06,
+     "hiz": 1.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "aura",
+     "sayi": 6,
+     "renk": "#f2e8ff",
+     "boyut": 0.05,
+     "hiz": 0.6,
+     "omur": 0.3,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#9a6aff",
+    "yogunluk": 2,
+    "menzil": 4,
+    "sure": 0.35,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "hazirlik.fire",
+   "aciklama": "web cast (flare): Ateş hazırlığı",
+   "sure": 0.585,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "icecekim",
+     "sayi": 12,
+     "renk": "#ff6a1a",
+     "boyut": 0.06,
+     "hiz": 1.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "aura",
+     "sayi": 6,
+     "renk": "#ffe08a",
+     "boyut": 0.05,
+     "hiz": 0.6,
+     "omur": 0.3,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#ff7a2a",
+    "yogunluk": 2,
+    "menzil": 4,
+    "sure": 0.35,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "hazirlik.ice",
+   "aciklama": "web cast (frost): Buz hazırlığı",
+   "sure": 0.585,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "icecekim",
+     "sayi": 12,
+     "renk": "#6fd0ff",
+     "boyut": 0.06,
+     "hiz": 1.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "aura",
+     "sayi": 6,
+     "renk": "#eafaff",
+     "boyut": 0.05,
+     "hiz": 0.6,
+     "omur": 0.3,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#7fd8ff",
+    "yogunluk": 2,
+    "menzil": 4,
+    "sure": 0.35,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "hazirlik.bolt",
+   "aciklama": "web cast (charge): Yıldırım hazırlığı",
+   "sure": 0.585,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "icecekim",
+     "sayi": 12,
+     "renk": "#ffe45a",
+     "boyut": 0.06,
+     "hiz": 1.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#ffffff",
+     "boyut": 0.05,
+     "hiz": 3.5,
+     "omur": 0.3,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "cagri",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#fff2a0",
+    "yogunluk": 2,
+    "menzil": 4,
+    "sure": 0.35,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "hazirlik.yoldas",
+   "aciklama": "web playPet: altın hazırlık",
+   "sure": 0.585,
+   "eszamanli": 2,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "icecekim",
+     "sayi": 12,
+     "renk": "#ffd36a",
+     "boyut": 0.06,
+     "hiz": 1.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#ffd36a",
+    "yogunluk": 1.5,
+    "menzil": 4,
+    "sure": 0.3,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "vurus.yakin",
+   "aciklama": "melee: savurma kıvılcımı (çarpma efekti dmg ile gelir)",
+   "sure": 0.26,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#fff0c8",
+     "boyut": 0.05,
+     "hiz": 3,
+     "omur": 0.2,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "vurus.kasirga",
+   "aciklama": "whirl: dönen halka (ANIM_FX area ring)",
+   "sure": 0.455,
+   "eszamanli": 2,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "halka",
+     "sayi": 20,
+     "renk": "#ffe2b8",
+     "boyut": 0.07,
+     "hiz": 3.2,
+     "omur": 0.35,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "kaynak",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "vurus.ok",
+   "aciklama": "arrow: ok mermisi 0.26 s, yay 0.25",
+   "sure": 0.2,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [],
+   "mermi": {
+    "tur": "ok",
+    "sabitSure": 0.26,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0.25,
+    "boyut": 0.18,
+    "renk": "#ffe2b8",
+    "serit": "",
+    "iz": 14,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "vurus.ok.buyuk",
+   "aciklama": "arrowBig: ok mermisi 0.18 s (renk ffe066)",
+   "sure": 0.2,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [],
+   "mermi": {
+    "tur": "ok",
+    "sabitSure": 0.18,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0.25,
+    "boyut": 0.18,
+    "renk": "#ffe066",
+    "serit": "",
+    "iz": 14,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "vurus.buyu.phys",
+   "aciklama": "bolt: Çelik mermisi 0.34 s, yay 0.6; varışta elementImpact",
+   "sure": 0.52,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#ffe2b8",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "top",
+    "sabitSure": 0.34,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0.6,
+    "boyut": 0.45,
+    "renk": "#ffe2b8",
+    "serit": "",
+    "iz": 18,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "vurus.buyu.arcane",
+   "aciklama": "bolt: Efsun mermisi 0.34 s, yay 0.6; varışta elementImpact",
+   "sure": 0.52,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#b48aff",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "top",
+    "sabitSure": 0.34,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0.6,
+    "boyut": 0.45,
+    "renk": "#b48aff",
+    "serit": "",
+    "iz": 18,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#9a6aff",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.buyu.fire",
+   "aciklama": "bolt: Ateş mermisi 0.34 s, yay 0.6; varışta elementImpact (ates şeridi)",
+   "sure": 0.6,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "ates",
+     "boyut": 3,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#ff6a1a",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "top",
+    "sabitSure": 0.34,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0.6,
+    "boyut": 0.45,
+    "renk": "#ff6a1a",
+    "serit": "",
+    "iz": 18,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#ff7a2a",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.buyu.ice",
+   "aciklama": "bolt: Buz mermisi 0.34 s, yay 0.6; varışta elementImpact (buz şeridi)",
+   "sure": 0.64,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "buz",
+     "boyut": 3,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#6fd0ff",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "top",
+    "sabitSure": 0.34,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0.6,
+    "boyut": 0.45,
+    "renk": "#6fd0ff",
+    "serit": "",
+    "iz": 18,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#7fd8ff",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.buyu.bolt",
+   "aciklama": "bolt: Yıldırım mermisi 0.34 s, yay 0.6; varışta elementImpact (yildirim şeridi)",
+   "sure": 0.52,
+   "eszamanli": 3,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "yildirim",
+     "boyut": 3.4,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0.5,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#ffe45a",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "top",
+    "sabitSure": 0.34,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0.6,
+    "boyut": 0.45,
+    "renk": "#ffe45a",
+    "serit": "",
+    "iz": 18,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "#fff2a0",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.meteor.arcane",
+   "aciklama": "meteor: gökten Efsun (0.4 s) + patlama + sarsıntı 0.45",
+   "sure": 1.04,
+   "eszamanli": 4,
+   "sarsinti": 0.45,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#b48aff",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 20,
+     "renk": "#b48aff",
+     "boyut": 0.08,
+     "hiz": 3.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    },
+    {
+     "bicim": "toz",
+     "sayi": 6,
+     "renk": "#6a5a4a",
+     "boyut": 0.3,
+     "hiz": 1.6,
+     "omur": 0.8,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.3,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "gokten",
+    "sabitSure": 0.4,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0,
+    "boyut": 0.8,
+    "renk": "#b48aff",
+    "serit": "",
+    "iz": 24,
+    "ofset": [
+     1.5,
+     9,
+     -2
+    ]
+   },
+   "isik": {
+    "renk": "#9a6aff",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.meteor.fire",
+   "aciklama": "meteor: gökten Ateş (0.4 s) + patlama + sarsıntı 0.45",
+   "sure": 1.04,
+   "eszamanli": 4,
+   "sarsinti": 0.45,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "ates",
+     "boyut": 3,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#ff6a1a",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 20,
+     "renk": "#ff6a1a",
+     "boyut": 0.08,
+     "hiz": 3.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    },
+    {
+     "bicim": "toz",
+     "sayi": 6,
+     "renk": "#6a5a4a",
+     "boyut": 0.3,
+     "hiz": 1.6,
+     "omur": 0.8,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.3,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "gokten",
+    "sabitSure": 0.4,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0,
+    "boyut": 0.8,
+    "renk": "#ff6a1a",
+    "serit": "",
+    "iz": 24,
+    "ofset": [
+     1.5,
+     9,
+     -2
+    ]
+   },
+   "isik": {
+    "renk": "#ff7a2a",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.meteor.ice",
+   "aciklama": "meteor: gökten Buz (0.4 s) + patlama + sarsıntı 0.45",
+   "sure": 1.04,
+   "eszamanli": 4,
+   "sarsinti": 0.45,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "buz",
+     "boyut": 3,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#6fd0ff",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 20,
+     "renk": "#6fd0ff",
+     "boyut": 0.08,
+     "hiz": 3.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    },
+    {
+     "bicim": "toz",
+     "sayi": 6,
+     "renk": "#6a5a4a",
+     "boyut": 0.3,
+     "hiz": 1.6,
+     "omur": 0.8,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.3,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "gokten",
+    "sabitSure": 0.4,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0,
+    "boyut": 0.8,
+    "renk": "#6fd0ff",
+    "serit": "",
+    "iz": 24,
+    "ofset": [
+     1.5,
+     9,
+     -2
+    ]
+   },
+   "isik": {
+    "renk": "#7fd8ff",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.meteor.bolt",
+   "aciklama": "meteor: gökten Yıldırım (0.2 s, şimşek) + patlama + sarsıntı 0.45",
+   "sure": 1.04,
+   "eszamanli": 4,
+   "sarsinti": 0.45,
+   "ekBekleme": 0,
+   "seritler": [
+    {
+     "serit": "yildirim",
+     "boyut": 3.4,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0.5,
+     "renk": "",
+     "parlaklik": 1.15,
+     "alfa": 1,
+     "dongu": false,
+     "donguSuresi": 0,
+     "gecikme": 0,
+     "rastgeleDonus": 0
+    }
+   ],
+   "parcaciklar": [
+    {
+     "bicim": "patlama",
+     "sayi": 14,
+     "renk": "#ffe45a",
+     "boyut": 0.06,
+     "hiz": 2.6,
+     "omur": 0.4,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    },
+    {
+     "bicim": "halka",
+     "sayi": 20,
+     "renk": "#ffe45a",
+     "boyut": 0.08,
+     "hiz": 3.6,
+     "omur": 0.45,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    },
+    {
+     "bicim": "toz",
+     "sayi": 6,
+     "renk": "#6a5a4a",
+     "boyut": 0.3,
+     "hiz": 1.6,
+     "omur": 0.8,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "varis",
+     "yer": "hedef",
+     "nokta": "ayak",
+     "yOfset": 0.3,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "gokten",
+    "sabitSure": 0.2,
+    "hiz": 0,
+    "enAz": 0.1,
+    "enCok": 1.2,
+    "yay": 0,
+    "boyut": 0.3,
+    "renk": "#ffe45a",
+    "serit": "",
+    "iz": 40,
+    "ofset": [
+     1.5,
+     9,
+     -2
+    ]
+   },
+   "isik": {
+    "renk": "#fff2a0",
+    "yogunluk": 3,
+    "menzil": 6,
+    "sure": 0.35,
+    "an": "varis"
+   }
+  },
+  {
+   "ad": "vurus.tepinme",
+   "aciklama": "stomp: şok dalgası + toz, sarsıntı 0.4, isabet 0.15 s sonra",
+   "sure": 1.04,
+   "eszamanli": 2,
+   "sarsinti": 0.4,
+   "ekBekleme": 0.15,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "halka",
+     "sayi": 26,
+     "renk": "#c8a060",
+     "boyut": 0.09,
+     "hiz": 4.2,
+     "omur": 0.5,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "kaynak",
+     "nokta": "ayak",
+     "yOfset": 0.16,
+     "gecikme": 0
+    },
+    {
+     "bicim": "toz",
+     "sayi": 8,
+     "renk": "#8a7a66",
+     "boyut": 0.3,
+     "hiz": 1.8,
+     "omur": 0.8,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "kaynak",
+     "nokta": "ayak",
+     "yOfset": 0.25,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  },
+  {
+   "ad": "vurus.genel",
+   "aciklama": "bilinmeyen vuruş: küçük kıvılcım (mermisiz)",
+   "sure": 0.325,
+   "eszamanli": 4,
+   "sarsinti": 0,
+   "ekBekleme": 0,
+   "seritler": [],
+   "parcaciklar": [
+    {
+     "bicim": "kivilcim",
+     "sayi": 6,
+     "renk": "#ffffff",
+     "boyut": 0.05,
+     "hiz": 2.4,
+     "omur": 0.25,
+     "yercekimi": 0,
+     "yayilma": 1,
+     "an": "baslangic",
+     "yer": "hedef",
+     "nokta": "gogus",
+     "yOfset": 0,
+     "gecikme": 0
+    }
+   ],
+   "mermi": {
+    "tur": "yok",
+    "sabitSure": 0,
+    "hiz": 0,
+    "enAz": 0,
+    "enCok": 0,
+    "yay": 0,
+    "boyut": 0,
+    "renk": "",
+    "serit": "",
+    "iz": 0,
+    "ofset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "isik": {
+    "renk": "",
+    "yogunluk": 0,
+    "menzil": 0,
+    "sure": 0,
+    "an": "baslangic"
+   }
+  }
+ ],
+ "anahtarlar": [
+  {
+   "anahtar": "dmg",
+   "tanim": "darbe",
+   "renk": "",
+   "kaynak": "EVENT_FX.dmg=hit"
+  },
+  {
+   "anahtar": "dmg.kritik",
+   "tanim": "kritik",
+   "renk": "",
+   "kaynak": "EVENT_FX.crit=critHit"
+  },
+  {
+   "anahtar": "dmg.zayif",
+   "tanim": "zayif",
+   "renk": "",
+   "kaynak": "EVENT_FX.weak=weakHit"
+  },
+  {
+   "anahtar": "dmg.efx:poison",
+   "tanim": "silah.poison",
+   "renk": "#d63cff",
+   "kaynak": "items.js WEAPON_FX (web: yalnız yazı)"
+  },
+  {
+   "anahtar": "dmg.efx:flame",
+   "tanim": "silah.flame",
+   "renk": "#ff6a1e",
+   "kaynak": "items.js WEAPON_FX (web: yalnız yazı)"
+  },
+  {
+   "anahtar": "dmg.efx:lightning",
+   "tanim": "silah.lightning",
+   "renk": "#6ad8ff",
+   "kaynak": "items.js WEAPON_FX (web: yalnız yazı)"
+  },
+  {
+   "anahtar": "dmg.efx:glacier",
+   "tanim": "silah.glacier",
+   "renk": "#9ee8ff",
+   "kaynak": "items.js WEAPON_FX (web: yalnız yazı)"
+  },
+  {
+   "anahtar": "guard",
+   "tanim": "himaye",
+   "renk": "",
+   "kaynak": "EVENT_FX.guard=guardHit"
+  },
+  {
+   "anahtar": "heal",
+   "tanim": "sifa",
+   "renk": "",
+   "kaynak": "EVENT_FX.heal=heal"
+  },
+  {
+   "anahtar": "revive",
+   "tanim": "dirilis",
+   "renk": "",
+   "kaynak": "EVENT_FX.revive=revive"
+  },
+  {
+   "anahtar": "strip",
+   "tanim": "sokme",
+   "renk": "",
+   "kaynak": "EVENT_FX.strip=strip"
+  },
+  {
+   "anahtar": "cleanse",
+   "tanim": "arindirma",
+   "renk": "",
+   "kaynak": "EVENT_FX.cleanse=cleanse"
+  },
+  {
+   "anahtar": "det",
+   "tanim": "patlatma",
+   "renk": "",
+   "kaynak": "EVENT_FX.det=detonate"
+  },
+  {
+   "anahtar": "mpBurn",
+   "tanim": "mana.yakma",
+   "renk": "",
+   "kaynak": "combat.js applyFx: mpBurn görselsiz → türetildi"
+  },
+  {
+   "anahtar": "tm",
+   "tanim": "tempo",
+   "renk": "",
+   "kaynak": "EVENT_FX.tm=tempo"
+  },
+  {
+   "anahtar": "phase",
+   "tanim": "evre",
+   "renk": "",
+   "kaynak": "EVENT_FX.phase=phase"
+  },
+  {
+   "anahtar": "olum",
+   "tanim": "yenilgi",
+   "renk": "",
+   "kaynak": "EVENT_FX.kill=dissolve"
+  },
+  {
+   "anahtar": "giris",
+   "tanim": "giris",
+   "renk": "",
+   "kaynak": "EVENT_FX.wave=waveIn"
+  },
+  {
+   "anahtar": "giris.boss",
+   "tanim": "giris.boss",
+   "renk": "",
+   "kaynak": "EVENT_FX.boss=bossEntrance (oynatıcı boss/kaptan girişinde kullanır)"
+  },
+  {
+   "anahtar": "sira",
+   "tanim": "sira",
+   "renk": "",
+   "kaynak": "EVENT_FX.turn=turnMark"
+  },
+  {
+   "anahtar": "ofke",
+   "tanim": "ofke",
+   "renk": "",
+   "kaynak": "EVENT_FX.enrage=enrage"
+  },
+  {
+   "anahtar": "sonkarsilik",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "combat.js: lastStand → resist"
+  },
+  {
+   "anahtar": "zafer",
+   "tanim": "zafer",
+   "renk": "",
+   "kaynak": "EVENT_FX.victory=victory (zafer şeridi türetildi)"
+  },
+  {
+   "anahtar": "sancak",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "combat.js: bannerPoint yalnız afiş (arayüz)"
+  },
+  {
+   "anahtar": "anit:rise",
+   "tanim": "dirilis",
+   "renk": "",
+   "kaynak": "combat.js: rise → revive"
+  },
+  {
+   "anahtar": "anit:mend",
+   "tanim": "sifa",
+   "renk": "#ffd27a",
+   "kaynak": "combat.js: mend → heal(0xffd27a)"
+  },
+  {
+   "anahtar": "anit:round",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "combat.js: round yalnız afiş (arayüz)"
+  },
+  {
+   "anahtar": "pot:hp",
+   "tanim": "sifa",
+   "renk": "#ff5a4a",
+   "kaynak": "combat.js: pot hp → heal(0xff5a4a)"
+  },
+  {
+   "anahtar": "pot:mp",
+   "tanim": "sifa",
+   "renk": "#5aa8ff",
+   "kaynak": "combat.js: pot mp → heal(0x5aa8ff)"
+  },
+  {
+   "anahtar": "st:armorUp",
+   "tanim": "durum.ring",
+   "renk": "#b8c4d0",
+   "kaynak": "STATUS_FX.armorUp.mark=ring"
+  },
+  {
+   "anahtar": "st:atkDown",
+   "tanim": "durum.down",
+   "renk": "#9a8aa8",
+   "kaynak": "STATUS_FX.atkDown.mark=down"
+  },
+  {
+   "anahtar": "resist:atkDown",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:atkDown",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "st:atkUp",
+   "tanim": "durum.up",
+   "renk": "#ff9a3a",
+   "kaynak": "STATUS_FX.atkUp.mark=up"
+  },
+  {
+   "anahtar": "st:bleed",
+   "tanim": "durum.drip",
+   "renk": "#d0202a",
+   "kaynak": "STATUS_FX.bleed.mark=drip"
+  },
+  {
+   "anahtar": "resist:bleed",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:bleed",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "tick:bleed",
+   "tanim": "tik.bleed",
+   "renk": "",
+   "kaynak": "EVENT_FX['tick.bleed']=bleedTick"
+  },
+  {
+   "anahtar": "st:burn",
+   "tanim": "durum.flame",
+   "renk": "#ff6a1a",
+   "kaynak": "STATUS_FX.burn.mark=flame"
+  },
+  {
+   "anahtar": "resist:burn",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:burn",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "tick:burn",
+   "tanim": "tik.burn",
+   "renk": "",
+   "kaynak": "EVENT_FX['tick.burn']=burnTick"
+  },
+  {
+   "anahtar": "st:critUp",
+   "tanim": "durum.glint",
+   "renk": "#ffe066",
+   "kaynak": "STATUS_FX.critUp.mark=glint"
+  },
+  {
+   "anahtar": "st:defDown",
+   "tanim": "durum.down",
+   "renk": "#c87a4a",
+   "kaynak": "STATUS_FX.defDown.mark=down"
+  },
+  {
+   "anahtar": "resist:defDown",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:defDown",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "st:defUp",
+   "tanim": "durum.ring",
+   "renk": "#9ab8e0",
+   "kaynak": "STATUS_FX.defUp.mark=ring"
+  },
+  {
+   "anahtar": "st:freeze",
+   "tanim": "durum.crystal",
+   "renk": "#8fdcff",
+   "kaynak": "STATUS_FX.freeze.mark=crystal"
+  },
+  {
+   "anahtar": "resist:freeze",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:freeze",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "skip:freeze",
+   "tanim": "durum.crystal",
+   "renk": "#8fdcff",
+   "kaynak": "EVENT_FX.skip=skipTurn → statusMark(freeze)"
+  },
+  {
+   "anahtar": "st:guard",
+   "tanim": "durum.ring",
+   "renk": "#ffc85a",
+   "kaynak": "STATUS_FX.guard.mark=ring"
+  },
+  {
+   "anahtar": "st:hpDown",
+   "tanim": "durum.wisp",
+   "renk": "#7a8a3a",
+   "kaynak": "STATUS_FX.hpDown.mark=wisp"
+  },
+  {
+   "anahtar": "resist:hpDown",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:hpDown",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "st:hpUp",
+   "tanim": "durum.up",
+   "renk": "#7dff8a",
+   "kaynak": "STATUS_FX.hpUp.mark=up"
+  },
+  {
+   "anahtar": "st:mark",
+   "tanim": "durum.reticle",
+   "renk": "#ff3a3a",
+   "kaynak": "STATUS_FX.mark.mark=reticle"
+  },
+  {
+   "anahtar": "resist:mark",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:mark",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "st:poison",
+   "tanim": "durum.drip",
+   "renk": "#8aff3a",
+   "kaynak": "STATUS_FX.poison.mark=drip"
+  },
+  {
+   "anahtar": "resist:poison",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:poison",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "tick:poison",
+   "tanim": "tik.poison",
+   "renk": "",
+   "kaynak": "EVENT_FX['tick.poison']=poisonTick"
+  },
+  {
+   "anahtar": "st:provoked",
+   "tanim": "durum.ring",
+   "renk": "#ff5a3a",
+   "kaynak": "STATUS_FX.provoked.mark=ring"
+  },
+  {
+   "anahtar": "resist:provoked",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:provoked",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "st:regen",
+   "tanim": "durum.mote",
+   "renk": "#7dff8a",
+   "kaynak": "STATUS_FX.regen.mark=mote"
+  },
+  {
+   "anahtar": "tick:regen",
+   "tanim": "tik.regen",
+   "renk": "",
+   "kaynak": "EVENT_FX['tick.regen']=regenTick"
+  },
+  {
+   "anahtar": "st:resUp",
+   "tanim": "durum.ring",
+   "renk": "#bfe6ff",
+   "kaynak": "STATUS_FX.resUp.mark=ring"
+  },
+  {
+   "anahtar": "st:rot",
+   "tanim": "durum.wisp",
+   "renk": "#7a8a3a",
+   "kaynak": "STATUS_FX.rot.mark=wisp"
+  },
+  {
+   "anahtar": "resist:rot",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:rot",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "st:shield",
+   "tanim": "durum.dome",
+   "renk": "#7fc8ff",
+   "kaynak": "STATUS_FX.shield.mark=dome"
+  },
+  {
+   "anahtar": "st:spdDown",
+   "tanim": "durum.down",
+   "renk": "#7a9ab8",
+   "kaynak": "STATUS_FX.spdDown.mark=down"
+  },
+  {
+   "anahtar": "resist:spdDown",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:spdDown",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "st:spdUp",
+   "tanim": "durum.gust",
+   "renk": "#8fffd0",
+   "kaynak": "STATUS_FX.spdUp.mark=gust"
+  },
+  {
+   "anahtar": "st:strUp",
+   "tanim": "durum.up",
+   "renk": "#ff9a3a",
+   "kaynak": "STATUS_FX.strUp.mark=up"
+  },
+  {
+   "anahtar": "st:stun",
+   "tanim": "durum.orbit",
+   "renk": "#ffe066",
+   "kaynak": "STATUS_FX.stun.mark=orbit"
+  },
+  {
+   "anahtar": "resist:stun",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:stun",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "skip:stun",
+   "tanim": "durum.orbit",
+   "renk": "#ffe066",
+   "kaynak": "EVENT_FX.skip=skipTurn → statusMark(stun)"
+  },
+  {
+   "anahtar": "st:taunt",
+   "tanim": "durum.ring",
+   "renk": "#ff5a3a",
+   "kaynak": "STATUS_FX.taunt.mark=ring"
+  },
+  {
+   "anahtar": "st:ward",
+   "tanim": "durum.dome",
+   "renk": "#bfe6ff",
+   "kaynak": "STATUS_FX.ward.mark=dome"
+  },
+  {
+   "anahtar": "st:weakP",
+   "tanim": "durum.down",
+   "renk": "#9a8aa8",
+   "kaynak": "STATUS_FX.weakP.mark=down"
+  },
+  {
+   "anahtar": "resist:weakP",
+   "tanim": "blok",
+   "renk": "",
+   "kaynak": "EVENT_FX.resist=resist"
+  },
+  {
+   "anahtar": "ward:weakP",
+   "tanim": "sakinma",
+   "renk": "",
+   "kaynak": "EVENT_FX.ward=wardOff"
+  },
+  {
+   "anahtar": "pet:atkUp",
+   "tanim": "durum.up",
+   "renk": "#ff9a3a",
+   "kaynak": "battle.js pet etkisi (web yalnız yazı) → durum işareti"
+  },
+  {
+   "anahtar": "pet:atkDown",
+   "tanim": "durum.down",
+   "renk": "#9a8aa8",
+   "kaynak": "battle.js pet etkisi (web yalnız yazı) → durum işareti"
+  },
+  {
+   "anahtar": "yoldas:bleed",
+   "tanim": "hazirlik.yoldas",
+   "renk": "",
+   "kaynak": "ahir.js COMPANIONS kind=bleed; combat.js playPet → cast 0xffd36a"
+  },
+  {
+   "anahtar": "yoldas:rally",
+   "tanim": "hazirlik.yoldas",
+   "renk": "",
+   "kaynak": "ahir.js COMPANIONS kind=rally; combat.js playPet → cast 0xffd36a"
+  },
+  {
+   "anahtar": "yoldas:shake",
+   "tanim": "hazirlik.yoldas",
+   "renk": "",
+   "kaynak": "ahir.js COMPANIONS kind=shake; combat.js playPet → cast 0xffd36a"
+  },
+  {
+   "anahtar": "yoldas:shield",
+   "tanim": "hazirlik.yoldas",
+   "renk": "",
+   "kaynak": "ahir.js COMPANIONS kind=shield; combat.js playPet → cast 0xffd36a"
+  },
+  {
+   "anahtar": "yoldas:strike",
+   "tanim": "hazirlik.yoldas",
+   "renk": "",
+   "kaynak": "ahir.js COMPANIONS kind=strike; combat.js playPet → cast 0xffd36a"
+  },
+  {
+   "anahtar": "hazirlik:agu_um1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:agu_um1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:agu_um2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl.cast=false"
+  },
+  {
+   "anahtar": "vurus:agu_um2",
+   "tanim": "vurus.kasirga",
+   "renk": "#6fd0ff",
+   "kaynak": "ANIM_FX.whirl (area ring)"
+  },
+  {
+   "anahtar": "hazirlik:agu_um3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:agu_um3",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:alaz_um1",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:alaz_um1",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:alaz_um2",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:alaz_um2",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:ates1",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates1",
+   "tanim": "vurus.buyu.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:ates10",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates10",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:ates12",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.meteor.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:ates12",
+   "tanim": "vurus.meteor.arcane",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:ates13",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates13",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:ates2",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates2",
+   "tanim": "vurus.buyu.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:ates3",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates3",
+   "tanim": "vurus.buyu.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:ates4",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates4",
+   "tanim": "vurus.buyu.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:ates5",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates5",
+   "tanim": "vurus.buyu.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:ates6",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates6",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:ates7",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates7",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:ates8",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates8",
+   "tanim": "vurus.buyu.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:ates9",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:ates9",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:boran_um1",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:boran_um1",
+   "tanim": "vurus.meteor.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:boran_um2",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:boran_um2",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:bozan_um1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.meteor.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:bozan_um1",
+   "tanim": "vurus.meteor.arcane",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:bozan_um2",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:bozan_um2",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:buz1",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:buz1",
+   "tanim": "vurus.buyu.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:buz2",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:buz2",
+   "tanim": "vurus.buyu.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:buz3",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:buz3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:buz4",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:buz4",
+   "tanim": "vurus.buyu.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:buz5",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:buz5",
+   "tanim": "vurus.buyu.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:buz6",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:buz6",
+   "tanim": "vurus.buyu.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:buz7",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:buz7",
+   "tanim": "vurus.meteor.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:buz8",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:buz8",
+   "tanim": "vurus.meteor.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:hancer1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer1",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer10",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer10",
+   "tanim": "vurus.kasirga",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl (area ring)"
+  },
+  {
+   "anahtar": "hazirlik:hancer11",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer11",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer12",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:hancer12",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:hancer13",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer13",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer2",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer3",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer4",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer5",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer5",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer6",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer7",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer7",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer8",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer8",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hancer9",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hancer9",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum1",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum10",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum10",
+   "tanim": "vurus.kasirga",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl (area ring)"
+  },
+  {
+   "anahtar": "hazirlik:hucum11",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum11",
+   "tanim": "vurus.tepinme",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp (quake)"
+  },
+  {
+   "anahtar": "hazirlik:hucum12",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum12",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum13",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum13",
+   "tanim": "vurus.kasirga",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl (area ring)"
+  },
+  {
+   "anahtar": "hazirlik:hucum14",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum14",
+   "tanim": "vurus.kasirga",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl (area ring)"
+  },
+  {
+   "anahtar": "hazirlik:hucum2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum2",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum3",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum4",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum5",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum5",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum6",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum7",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum7",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum8",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum8",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:hucum9",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:hucum9",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:iz1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:iz1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:iz2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:iz2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:iz4",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:iz4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:iz6",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:iz6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:iz7",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:iz7",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:iz8",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:iz8",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:iz9",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:iz9",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama11",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama11",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama12",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama12",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama13",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama13",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama14",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:kutsama14",
+   "tanim": "vurus.yakin",
+   "renk": "#ffe2a0",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama15",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:kutsama15",
+   "tanim": "vurus.yakin",
+   "renk": "#ffe2a0",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama16",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp.cast=false"
+  },
+  {
+   "anahtar": "vurus:kutsama16",
+   "tanim": "vurus.tepinme",
+   "renk": "#ffe2a0",
+   "kaynak": "ANIM_FX.stomp (quake)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama17",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama17",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama18",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama18",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama19",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama19",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama3",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama4",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama7",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama7",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:kutsama9",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:kutsama9",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:lanet1",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:lanet1",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet10",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:lanet10",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet11",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.meteor.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet11",
+   "tanim": "vurus.meteor.arcane",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:lanet13",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet13",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet14",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:lanet14",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet15",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:lanet15",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet16",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:lanet16",
+   "tanim": "vurus.meteor.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:lanet2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet2",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet3",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet3",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet4",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet4",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet5",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet5",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet6",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet6",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet7",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet7",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:lanet8",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:lanet8",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:m_basic",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:m_basic",
+   "tanim": "vurus.buyu.arcane",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:m_k1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:m_k1",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:m_k2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:m_k2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:nisanci_um1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:nisanci_um1",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:nisanci_um2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:nisanci_um2",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:nisanci_um3",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:nisanci_um3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:ofke1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:ofke1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:ofke2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:ofke2",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:ofke4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:ofke4",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:ofke5",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:ofke5",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:ofke6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:ofke6",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:otaci_um1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:otaci_um1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:otaci_um2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:otaci_um2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:p_basic",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:p_basic",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:p_k1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:p_k1",
+   "tanim": "vurus.yakin",
+   "renk": "#ffe2a0",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:p_k2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:p_k2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:p_k3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:p_k3",
+   "tanim": "vurus.yakin",
+   "renk": "#ffe2a0",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:p_um1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:p_um1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:r_basic",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:r_basic",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:r_k1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:r_k1",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:r_k2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:r_k2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:r_k3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:r_k3",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:sifa1",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sifa2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sifa3",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sifa4",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sifa5",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa5",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sifa6",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sifa7",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa7",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sifa8",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sifa8",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:siper5",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:siper5",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:siper7",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:siper7",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:siper8",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:siper8",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:sur_um2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:sur_um2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:w_basic",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:w_basic",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:w_k1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:w_k1",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:w_k2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:w_k2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:w_k3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:w_k3",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:w_k4",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:w_k4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:w_k5",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:w_k5",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:w_k6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:w_k6",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:x_aim",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_aim",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:x_bigheal",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_bigheal",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:x_blizzard",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:x_blizzard",
+   "tanim": "vurus.meteor.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:x_bolt",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:x_bolt",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:x_cleave",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_cleave",
+   "tanim": "vurus.kasirga",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl (area ring)"
+  },
+  {
+   "anahtar": "hazirlik:x_crush",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_crush",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:x_curse",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:x_curse",
+   "tanim": "vurus.meteor.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:x_drain",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_drain",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:x_execute",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_execute",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:x_fire",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:x_fire",
+   "tanim": "vurus.buyu.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:x_firestorm",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:x_firestorm",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:x_freeze",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:x_freeze",
+   "tanim": "vurus.buyu.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:x_frost",
+   "tanim": "hazirlik.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=ice"
+  },
+  {
+   "anahtar": "vurus:x_frost",
+   "tanim": "vurus.buyu.ice",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:x_guard",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_guard",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:x_hex",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_hex",
+   "tanim": "vurus.buyu.arcane",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:x_hit",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_hit",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:x_howl",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_howl",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:x_lavanova",
+   "tanim": "hazirlik.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=fire"
+  },
+  {
+   "anahtar": "vurus:x_lavanova",
+   "tanim": "vurus.meteor.fire",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:x_mark",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_mark",
+   "tanim": "vurus.buyu.arcane",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:x_mend",
+   "tanim": "hazirlik.arcane",
+   "renk": "#6dff8a",
+   "kaynak": "ANIM_FX.heal.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_mend",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.heal (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:x_mire",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_mire",
+   "tanim": "vurus.tepinme",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp (quake)"
+  },
+  {
+   "anahtar": "hazirlik:x_quake",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_quake",
+   "tanim": "vurus.tepinme",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp (quake)"
+  },
+  {
+   "anahtar": "hazirlik:x_rage",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_rage",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:x_roar",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_roar",
+   "tanim": "vurus.tepinme",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp (quake)"
+  },
+  {
+   "anahtar": "hazirlik:x_shot",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_shot",
+   "tanim": "vurus.ok",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow (proj arrow)"
+  },
+  {
+   "anahtar": "hazirlik:x_smash",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_smash",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:x_stab",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:x_stab",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:x_volley",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_volley",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:x_ward",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:x_ward",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:yaran_um1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl.cast=false"
+  },
+  {
+   "anahtar": "vurus:yaran_um1",
+   "tanim": "vurus.kasirga",
+   "renk": "",
+   "kaynak": "ANIM_FX.whirl (area ring)"
+  },
+  {
+   "anahtar": "hazirlik:yaran_um2",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee.cast=false"
+  },
+  {
+   "anahtar": "vurus:yaran_um2",
+   "tanim": "vurus.yakin",
+   "renk": "",
+   "kaynak": "ANIM_FX.melee (dash)"
+  },
+  {
+   "anahtar": "hazirlik:yaran_um3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp.cast=false"
+  },
+  {
+   "anahtar": "vurus:yaran_um3",
+   "tanim": "vurus.tepinme",
+   "renk": "",
+   "kaynak": "ANIM_FX.stomp (quake)"
+  },
+  {
+   "anahtar": "hazirlik:yay1",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow.cast=false"
+  },
+  {
+   "anahtar": "vurus:yay1",
+   "tanim": "vurus.ok",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow (proj arrow)"
+  },
+  {
+   "anahtar": "hazirlik:yay10",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yay10",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:yay11",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yay11",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:yay12",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yay12",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:yay13",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yay13",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:yay2",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yay2",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:yay3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow.cast=false"
+  },
+  {
+   "anahtar": "vurus:yay3",
+   "tanim": "vurus.ok",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrow (proj arrow)"
+  },
+  {
+   "anahtar": "hazirlik:yay4",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow.cast=false"
+  },
+  {
+   "anahtar": "vurus:yay4",
+   "tanim": "vurus.ok",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow (proj arrow)"
+  },
+  {
+   "anahtar": "hazirlik:yay5",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yay5",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:yay6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow.cast=false"
+  },
+  {
+   "anahtar": "vurus:yay6",
+   "tanim": "vurus.ok",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow (proj arrow)"
+  },
+  {
+   "anahtar": "hazirlik:yay7",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow.cast=false"
+  },
+  {
+   "anahtar": "vurus:yay7",
+   "tanim": "vurus.ok",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow (proj arrow)"
+  },
+  {
+   "anahtar": "hazirlik:yay8",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrow.cast=false"
+  },
+  {
+   "anahtar": "vurus:yay8",
+   "tanim": "vurus.ok",
+   "renk": "#6fd0ff",
+   "kaynak": "ANIM_FX.arrow (proj arrow)"
+  },
+  {
+   "anahtar": "hazirlik:yay9",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ff6a1a",
+   "kaynak": "ANIM_FX.arrowBig.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yay9",
+   "tanim": "vurus.ok.buyuk",
+   "renk": "",
+   "kaynak": "ANIM_FX.arrowBig (proj arrow, cast)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim1",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim1",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim10",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim10",
+   "tanim": "vurus.meteor.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim11",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim11",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim12",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim12",
+   "tanim": "vurus.meteor.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.meteor (sky, blast)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim13",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim13",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim2",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim2",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim3",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yildirim3",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim4",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim4",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim5",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim5",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim6",
+   "tanim": "hazirlik.arcane",
+   "renk": "#ffd36a",
+   "kaynak": "ANIM_FX.buff.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yildirim6",
+   "tanim": "bos",
+   "renk": "",
+   "kaynak": "ANIM_FX.buff (self; görsel heal/st satırıyla gelir)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim7",
+   "tanim": "hazirlik.arcane",
+   "renk": "#9a6aff",
+   "kaynak": "ANIM_FX.bolt.cast; arcane renk kuralı"
+  },
+  {
+   "anahtar": "vurus:yildirim7",
+   "tanim": "vurus.buyu.phys",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim8",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim8",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  },
+  {
+   "anahtar": "hazirlik:yildirim9",
+   "tanim": "hazirlik.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt.cast; el=bolt"
+  },
+  {
+   "anahtar": "vurus:yildirim9",
+   "tanim": "vurus.buyu.bolt",
+   "renk": "",
+   "kaynak": "ANIM_FX.bolt (proj element)"
+  }
+ ],
+ "turVarsayilanlari": [
+  {
+   "tur": "hazirlik",
+   "tanim": "hazirlik.arcane",
+   "renk": ""
+  },
+  {
+   "tur": "vurus",
+   "tanim": "vurus.genel",
+   "renk": ""
+  },
+  {
+   "tur": "yoldas",
+   "tanim": "hazirlik.yoldas",
+   "renk": ""
+  },
+  {
+   "tur": "dmg.efx",
+   "tanim": "silah.genel",
+   "renk": ""
+  },
+  {
+   "tur": "dmg",
+   "tanim": "darbe",
+   "renk": ""
+  },
+  {
+   "tur": "heal",
+   "tanim": "sifa",
+   "renk": ""
+  },
+  {
+   "tur": "guard",
+   "tanim": "himaye",
+   "renk": ""
+  },
+  {
+   "tur": "revive",
+   "tanim": "dirilis",
+   "renk": ""
+  },
+  {
+   "tur": "st",
+   "tanim": "durum.genel",
+   "renk": ""
+  },
+  {
+   "tur": "resist",
+   "tanim": "blok",
+   "renk": ""
+  },
+  {
+   "tur": "ward",
+   "tanim": "sakinma",
+   "renk": ""
+  },
+  {
+   "tur": "strip",
+   "tanim": "sokme",
+   "renk": ""
+  },
+  {
+   "tur": "cleanse",
+   "tanim": "arindirma",
+   "renk": ""
+  },
+  {
+   "tur": "det",
+   "tanim": "patlatma",
+   "renk": ""
+  },
+  {
+   "tur": "mpBurn",
+   "tanim": "mana.yakma",
+   "renk": ""
+  },
+  {
+   "tur": "tm",
+   "tanim": "tempo",
+   "renk": ""
+  },
+  {
+   "tur": "phase",
+   "tanim": "evre",
+   "renk": ""
+  },
+  {
+   "tur": "pet",
+   "tanim": "durum.genel",
+   "renk": ""
+  },
+  {
+   "tur": "tick",
+   "tanim": "tik.genel",
+   "renk": ""
+  },
+  {
+   "tur": "skip",
+   "tanim": "durum.orbit",
+   "renk": ""
+  },
+  {
+   "tur": "pot",
+   "tanim": "sifa",
+   "renk": ""
+  },
+  {
+   "tur": "anit",
+   "tanim": "genel",
+   "renk": ""
+  },
+  {
+   "tur": "olum",
+   "tanim": "yenilgi",
+   "renk": ""
+  },
+  {
+   "tur": "giris",
+   "tanim": "giris",
+   "renk": ""
+  },
+  {
+   "tur": "sira",
+   "tanim": "sira",
+   "renk": ""
+  },
+  {
+   "tur": "ofke",
+   "tanim": "ofke",
+   "renk": ""
+  },
+  {
+   "tur": "sonkarsilik",
+   "tanim": "blok",
+   "renk": ""
+  },
+  {
+   "tur": "zafer",
+   "tanim": "zafer",
+   "renk": ""
+  },
+  {
+   "tur": "sancak",
+   "tanim": "genel",
+   "renk": ""
+  }
+ ],
+ "genelVarsayilan": "genel",
+ "kamera": {
+  "acilis": 1.6,
+  "saldiri": 0.38,
+  "beceri": 0.6,
+  "usta": 0.85,
+  "boss": 1,
+  "toparlanma": 0.8,
+  "donus": 0.55,
+  "yaw": 0.3,
+  "pitch": 0.2,
+  "odakYaklasma": 0.35,
+  "odakZoom": 0.1,
+  "beceriYaklasma": 0.55,
+  "beceriZoom": 0.18,
+  "sarsintiKritik": 0.32,
+  "sarsintiKritikOzel": 0.45
+ },
+ "kapsam": {
+  "anahtar": 476,
+  "tanim": 65,
+  "bos": 122,
+  "beceri": 191,
+  "beceriHazirlikGorselli": 125,
+  "beceriVurusGorselli": 137,
+  "durum": 26,
+  "webSeritKullanimi": 11,
+  "turetilen": [
+   "mana.yakma",
+   "silah.flame",
+   "silah.genel",
+   "silah.glacier",
+   "silah.lightning",
+   "silah.poison",
+   "zafer"
+  ],
+  "budanan": [
+   "hazirlik.dark",
+   "hazirlik.holy",
+   "vurus.buyu.dark",
+   "vurus.buyu.holy",
+   "vurus.meteor.dark",
+   "vurus.meteor.holy"
+  ]
+ }
+}

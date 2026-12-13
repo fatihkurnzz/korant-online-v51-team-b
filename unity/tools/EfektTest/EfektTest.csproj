@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Savaş efekt/kamera saf mantığı testi (UnityEngine'siz). Kullanım (depo kökünden):
+       dotnet run (proje: unity/tools/EfektTest, yapılandırma Release; Node 18+ PATH içinde olmalı) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Unity 6 ile aynı dil düzeyi -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Çekirdeğin saf derlemesi (Korant.Savas.Saf; yalnız okunur): anahtar sözlüğü, olay ayrıştırıcı, çizelge -->
+    <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Saf/**/*.cs" Link="Saf/%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Bu görevin saf derlemeleri: Korant.Savas.Efekt.Saf ve Korant.Savas.Kamera.Saf (noEngineReferences) -->
+    <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Efekt/Saf/**/*.cs" Link="EfektSaf/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Kamera/Saf/**/*.cs" Link="KameraSaf/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
