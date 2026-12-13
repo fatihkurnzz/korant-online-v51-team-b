@@ -1,0 +1,814 @@
+{
+ "kok": "/tmp/claude-0/s/123195740413/scratchpad/son/oyun-son",
+ "sonuc": [
+  {
+   "kip": "stage",
+   "seed": 9100,
+   "sayacA": {
+    "start": {
+     "rand": 1
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 9,
+     "hamle": 9
+    },
+    "finish": {
+     "rand": 66
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":354,\"turns\":20,\"wave\":2}"
+  },
+  {
+   "kip": "depth",
+   "seed": 9131,
+   "sayacA": {
+    "start": {
+     "rand": 9
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 8,
+     "hamle": 8
+    },
+    "finish": {
+     "rand": 3
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":2011,\"turns\":16,\"wave\":1}"
+  },
+  {
+   "kip": "rift",
+   "seed": 9193,
+   "sayacA": {
+    "start": {
+     "rand": 14
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 19,
+     "hamle": 19
+    },
+    "finish": {
+     "rand": 4
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5178,\"turns\":38,\"wave\":2}"
+  },
+  {
+   "kip": "akin",
+   "seed": 9224,
+   "sayacA": {
+    "start": {
+     "rand": 61
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 39,
+     "hamle": 39
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":3607,\"turns\":102,\"wave\":11}"
+  },
+  {
+   "kip": "well",
+   "seed": 9255,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 51,
+     "hamle": 51
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":8120,\"turns\":124,\"wave\":9}"
+  },
+  {
+   "kip": "seal",
+   "seed": 9286,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 29,
+     "hamle": 29
+    },
+    "finish": {
+     "rand": 64
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5076,\"turns\":61,\"wave\":0}"
+  },
+  {
+   "kip": "banner",
+   "seed": 9317,
+   "sayacA": {
+    "start": {
+     "rand": 16
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 24,
+     "hamle": 24
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":2,\"xp\":0,\"turns\":142,\"wave\":2}"
+  },
+  {
+   "kip": "stage",
+   "seed": 9348,
+   "sayacA": {
+    "start": {
+     "rand": 1
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 9,
+     "hamle": 9
+    },
+    "finish": {
+     "rand": 66
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":354,\"turns\":20,\"wave\":2}"
+  },
+  {
+   "kip": "depth",
+   "seed": 9379,
+   "sayacA": {
+    "start": {
+     "rand": 7
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 22,
+     "hamle": 22
+    },
+    "finish": {
+     "rand": 3
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5550,\"turns\":42,\"wave\":1}"
+  },
+  {
+   "kip": "rift",
+   "seed": 9441,
+   "sayacA": {
+    "start": {
+     "rand": 14
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 7,
+     "hamle": 7
+    },
+    "finish": {
+     "rand": 4
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5178,\"turns\":12,\"wave\":2}"
+  },
+  {
+   "kip": "akin",
+   "seed": 9472,
+   "sayacA": {
+    "start": {
+     "rand": 61
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 36,
+     "hamle": 36
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":3607,\"turns\":101,\"wave\":11}"
+  },
+  {
+   "kip": "well",
+   "seed": 9503,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 52,
+     "hamle": 52
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":8120,\"turns\":125,\"wave\":9}"
+  },
+  {
+   "kip": "seal",
+   "seed": 9534,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 24,
+     "hamle": 24
+    },
+    "finish": {
+     "rand": 64
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5076,\"turns\":51,\"wave\":0}"
+  },
+  {
+   "kip": "banner",
+   "seed": 9565,
+   "sayacA": {
+    "start": {
+     "rand": 16
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 17,
+     "hamle": 17
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":2,\"xp\":0,\"turns\":120,\"wave\":2}"
+  },
+  {
+   "kip": "stage",
+   "seed": 9596,
+   "sayacA": {
+    "start": {
+     "rand": 1
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 11,
+     "hamle": 11
+    },
+    "finish": {
+     "rand": 71
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":354,\"turns\":26,\"wave\":2}"
+  },
+  {
+   "kip": "depth",
+   "seed": 9627,
+   "sayacA": {
+    "start": {
+     "rand": 9
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 4,
+     "hamle": 4
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":false,\"stars\":0,\"xp\":0,\"turns\":8,\"wave\":0}"
+  },
+  {
+   "kip": "rift",
+   "seed": 9689,
+   "sayacA": {
+    "start": {
+     "rand": 14
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 15,
+     "hamle": 15
+    },
+    "finish": {
+     "rand": 4
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5178,\"turns\":32,\"wave\":2}"
+  },
+  {
+   "kip": "akin",
+   "seed": 9720,
+   "sayacA": {
+    "start": {
+     "rand": 61
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 39,
+     "hamle": 39
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":3607,\"turns\":102,\"wave\":11}"
+  },
+  {
+   "kip": "well",
+   "seed": 9751,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 28,
+     "hamle": 28
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":8120,\"turns\":73,\"wave\":9}"
+  },
+  {
+   "kip": "seal",
+   "seed": 9782,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 29,
+     "hamle": 29
+    },
+    "finish": {
+     "rand": 64
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5076,\"turns\":61,\"wave\":0}"
+  },
+  {
+   "kip": "banner",
+   "seed": 9813,
+   "sayacA": {
+    "start": {
+     "rand": 16
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 24,
+     "hamle": 24
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":2,\"xp\":0,\"turns\":142,\"wave\":2}"
+  },
+  {
+   "kip": "stage",
+   "seed": 9844,
+   "sayacA": {
+    "start": {
+     "rand": 1
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 11,
+     "hamle": 11
+    },
+    "finish": {
+     "rand": 71
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":354,\"turns\":26,\"wave\":2}"
+  },
+  {
+   "kip": "depth",
+   "seed": 9875,
+   "sayacA": {
+    "start": {
+     "rand": 9
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 16,
+     "hamle": 16
+    },
+    "finish": {
+     "rand": 3
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":1724,\"turns\":31,\"wave\":1}"
+  },
+  {
+   "kip": "rift",
+   "seed": 9937,
+   "sayacA": {
+    "start": {
+     "rand": 14
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 19,
+     "hamle": 19
+    },
+    "finish": {
+     "rand": 4
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5178,\"turns\":38,\"wave\":2}"
+  },
+  {
+   "kip": "akin",
+   "seed": 9968,
+   "sayacA": {
+    "start": {
+     "rand": 61
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 40,
+     "hamle": 40
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":3607,\"turns\":103,\"wave\":11}"
+  },
+  {
+   "kip": "well",
+   "seed": 9999,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 51,
+     "hamle": 51
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":8120,\"turns\":124,\"wave\":9}"
+  },
+  {
+   "kip": "seal",
+   "seed": 10030,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 39,
+     "hamle": 39
+    },
+    "finish": {
+     "rand": 64
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5076,\"turns\":81,\"wave\":0}"
+  },
+  {
+   "kip": "banner",
+   "seed": 10061,
+   "sayacA": {
+    "start": {
+     "rand": 16
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 25,
+     "hamle": 25
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":2,\"xp\":0,\"turns\":147,\"wave\":2}"
+  },
+  {
+   "kip": "stage",
+   "seed": 10092,
+   "sayacA": {
+    "start": {
+     "rand": 1
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 11,
+     "hamle": 11
+    },
+    "finish": {
+     "rand": 71
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":354,\"turns\":26,\"wave\":2}"
+  },
+  {
+   "kip": "depth",
+   "seed": 10123,
+   "sayacA": {
+    "start": {
+     "rand": 9
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 15,
+     "hamle": 15
+    },
+    "finish": {
+     "rand": 3
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":2107,\"turns\":28,\"wave\":1}"
+  },
+  {
+   "kip": "rift",
+   "seed": 10185,
+   "sayacA": {
+    "start": {
+     "rand": 14
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 14,
+     "hamle": 14
+    },
+    "finish": {
+     "rand": 4
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5178,\"turns\":26,\"wave\":2}"
+  },
+  {
+   "kip": "akin",
+   "seed": 10216,
+   "sayacA": {
+    "start": {
+     "rand": 61
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 36,
+     "hamle": 36
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":3607,\"turns\":101,\"wave\":11}"
+  },
+  {
+   "kip": "well",
+   "seed": 10247,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 29,
+     "hamle": 29
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":8120,\"turns\":74,\"wave\":9}"
+  },
+  {
+   "kip": "seal",
+   "seed": 10278,
+   "sayacA": {
+    "start": {
+     "rand": 2
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 28,
+     "hamle": 28
+    },
+    "finish": {
+     "rand": 64
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": true,
+   "ganimetFarkli_AC": true,
+   "ozet": "{\"win\":true,\"stars\":3,\"xp\":5076,\"turns\":59,\"wave\":0}"
+  },
+  {
+   "kip": "banner",
+   "seed": 10309,
+   "sayacA": {
+    "start": {
+     "rand": 16
+    },
+    "act": {
+     "rand": 0,
+     "nonce": 24,
+     "hamle": 24
+    },
+    "finish": {
+     "rand": 0
+    }
+   },
+   "savasAyni_AB": true,
+   "savasAyni_AC": true,
+   "ganimetFarkli_AB": false,
+   "ganimetFarkli_AC": false,
+   "ozet": "{\"win\":true,\"stars\":2,\"xp\":0,\"turns\":142,\"wave\":2}"
+  }
+ ],
+ "hata": [
+  {
+   "kip": "kule",
+   "seed": 9162,
+   "e": "locked"
+  },
+  {
+   "kip": "kule",
+   "seed": 9410,
+   "e": "locked"
+  },
+  {
+   "kip": "kule",
+   "seed": 9658,
+   "e": "locked"
+  },
+  {
+   "kip": "kule",
+   "seed": 9906,
+   "e": "locked"
+  },
+  {
+   "kip": "kule",
+   "seed": 10154,
+   "e": "locked"
+  }
+ ],
+ "toplam": {
+  "n": 35,
+  "savasHepAyni": true,
+  "actRandToplam": 0,
+  "actNonce": 854,
+  "hamle": 854,
+  "finishRandMin": 0,
+  "finishRandMax": 71,
+  "ganimetDegisen_AB": 19,
+  "ganimetDegisen_AC": 19,
+  "hata": 5
+ }
+}
