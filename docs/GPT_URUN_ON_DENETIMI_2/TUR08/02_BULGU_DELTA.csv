@@ -1,0 +1,2 @@
+id,alias,durum,kanit,sorumlu,kabul
+P8U-007-CANCEL,P8U-007 / NEON:ETK-01,VM+DISPATCH FAIL; CANLI ACIK,ham/stale_cancel.jsonl,Fable,Eski veya eksik iptal kimligi yeni kesfi kaldirmamali; gecerli iptal korunmali
