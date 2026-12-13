@@ -163,3 +163,11 @@ Uyarlama: pg/file'da nüfus sayacı silme (`nufus` belgeleri), conflict sayımı
 - Yük altında (yüzlerce eşzamanlı) PG settle/finish ölçümü yapılmadı; en büyük ölçek 90 eşzamanlı istek.
 - HSR-02'nin üretimdeki olasılığı (çözüm anına denk gelen finish sayısı) ölçülmedi. Yarış penceresi ≈ finish işlem süresi (PG'de ölçülen 6–15 ms).
 - Okuma (koşulmadı): `siege.top` aynı limit/sıralama deseni (HSR-01 önerisi içinde).
+
+## Koordinatör doğrulaması (13.12, ürün bd6491ac)
+- Kurtarma: alt ajan 13.12 ~02:10 UTC kota kesintisinde durmuştu; rapor ve bütün kanıtlar (`betik/`, `kanit/`) `scratchpad/k2-hisar/_opus_denetim` altından eksiksiz kurtarıldı. Komut tablosundaki her kanıt dosyası mevcut. İzole kopyanın `oyun-son/`, `sunucu/`, `test/` ağaçları bd6491ac ile `diff -r` boş → sonuçlar **bd6491ac için geçerli** (838032c7 ile bu ağaçlar özdeş).
+- HSR-01 kaynaktan doğrulandı: `oyun-son/shared/hisarops.js:71` `ctx.store.query('clan', { k1: f, order: '-n1', limit: 200 })` (n1 = güç); `:75` puanı 0 olanı ancak sorgudan SONRA eliyor; `settle` (`:82-92`) sahibi bu listeden seçiyor.
+- HSR-02 kaynaktan doğrulandı: `modes.js:608` puan kararı isteğin `env.now`'ı ile; `settle` klan belgelerini sürüm bağı olmadan okuyor, `hisar/<ırk>` belgesi finish'te yazılmıyor → aralarında sıralama yok.
+- HSR-03 yeni kök değildir (OPUS-01/EKO-02 + KAY-12); birleşik listede #1'in Hisar etkisi olarak işlenir.
+- Tekrar etmeyen PASS'ler (bellek deposu YTK matrisi, ODL havuz dağıtımı) bu iş kolunda yeniden koşulmadı; HSR'nin yaptığı yalnız eksik PG/FileStore ve Hisar penceresi kapsamıdır.
+- Bağımsızlık: bu oturum hisar/klan kodunu yazmadı.
