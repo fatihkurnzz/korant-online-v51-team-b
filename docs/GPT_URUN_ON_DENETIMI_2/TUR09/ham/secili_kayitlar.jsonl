@@ -1,0 +1,24 @@
+{"id":"sancak/stat-paid","actual":[13000,13000],"expected":[13000,13000],"status":"PASS"}
+{"id":"sancak/skill-paid","actual":[13000,13000],"expected":[13000,13000],"status":"PASS"}
+{"id":"sancak/ally-accept","actual":"Audit A sancak","expected":"Audit A sancak","status":"PASS"}
+{"id":"sancak/help-give","actual":true,"expected":true,"status":"PASS"}
+{"id":"sancak/transfer","actual":"3","expected":"3","status":"PASS"}
+{"id":"sancak/kick","actual":false,"expected":false,"status":"PASS"}
+{"id":"ocak/ally-accept","actual":"Audit A ocak","expected":"Audit A ocak","status":"PASS"}
+{"id":"ocak/help-give","actual":true,"expected":true,"status":"PASS"}
+{"id":"ocak/transfer","actual":"6","expected":"6","status":"PASS"}
+{"id":"ocak/kick","actual":false,"expected":false,"status":"PASS"}
+{"summary":{"pass":102,"fail":0,"error":0},"scope":"actual dispatch, controlled level/time/currency, no browser or PG"}
+{"id":"sancak/player-card","actual":"2","expected":"2","status":"PASS"}
+{"id":"sancak/report","actual":true,"expected":true,"status":"PASS"}
+{"id":"sancak/npc-sell","actual":[1,10,10],"expected":[1,10,10],"status":"PASS"}
+{"id":"sancak/live-closed","actual":"closed","expected":"closed","status":"PASS"}
+{"id":"sancak/sweep","actual":[2,2,null],"expected":[2,2,null],"status":"PASS"}
+{"id":"sancak/depth-sweep","actual":[2,2,null],"expected":[2,2,null],"status":"PASS"}
+{"id":"ocak/player-card","actual":"4","expected":"4","status":"PASS"}
+{"id":"ocak/report","actual":true,"expected":true,"status":"PASS"}
+{"id":"ocak/npc-sell","actual":[1,10,10],"expected":[1,10,10],"status":"PASS"}
+{"id":"ocak/live-closed","actual":"closed","expected":"closed","status":"PASS"}
+{"id":"ocak/sweep","actual":[2,2,null],"expected":[2,2,null],"status":"PASS"}
+{"id":"ocak/depth-sweep","actual":[2,2,null],"expected":[2,2,null],"status":"PASS"}
+{"summary":{"pass":32,"fail":0,"error":0},"scope":"actual dispatch, controlled level and gear, no real moderation or battle balance test"}
