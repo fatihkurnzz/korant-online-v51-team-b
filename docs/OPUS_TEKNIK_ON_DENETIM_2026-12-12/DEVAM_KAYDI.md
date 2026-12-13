@@ -51,3 +51,6 @@
 
 ## 13.12 — OPUS2 tamam
 - `opus2/` (6 betik, 11 ham kanıt, mem+PG). T-listesi deltası: T01/T02/T09/T10/T13 + yeni T22. PG kümesi `/tmp/pgk/opus2` durduruldu. Ürün kopyası koşu sonrası bd6491ac ile `diff -r` boş.
+
+## 13.12 — OPUS3 tamam
+- `opus3/` (7 betik, s1–s5 ham kanıt). T23 eklendi. İzole kopya `scratchpad/opus3/kopya` (izlenen değişiklik 0). Açık süreç yok.

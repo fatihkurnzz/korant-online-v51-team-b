@@ -1,5 +1,6 @@
 # Fable — teknik iş listesi (Opus ağır teknik ön denetimden, mükerrersiz)
 
+> **13.12 OPUS3 deltası:** yeni **T23** (KSU-01..09, kanıt koşucusu güvenilirliği; P8U-001/DS-20 sentetik doğrulandı). Ayrıntı `opus3/RAPOR.md`.
 > **13.12 OPUS2 deltası:** T01 (DS-21 seçim belgesi), T02 (KRT-01: 8/14 işlem yeniden gönderimde çift), T09 (PST-01 kişisel posta), T10 (DS-23 klan gücü), T13 (UZN-05 → BILGI), **yeni T22** (NBT-04/05). Çürütülenler en sonda. Ayrıntı `opus2/RAPOR.md`.
 
 13.12.2026 · Kaynak: `claude/clever-mayer-klxexg` → `docs/OPUS_TEKNIK_ON_DENETIM_2026-12-12/`. **P8 kabulü değildir.** Düzeltme yapılmadı; bu liste Fable'ın grafik tesliminden sonraki grafik dışı geliştirme görevine doğrudan eklenmek içindir.
@@ -127,6 +128,16 @@ Her iş: **Bulgular** (alt rapor kimlikleri) · **Önem** · **Yer** · **Beklen
 - Tekrar: `opus2/` `node betik/nbt_ucret.mjs mem` / `DATABASE_URL=… node betik/nbt_ucret.mjs pg` (RC 0/0); kanıt `opus2/kanit/nbt_ucret_*.log`.
 - Çözüm: `nobet.join`'de alınmamış kazanılmış sandığı önce ver/postala ya da `pending-chest` ile reddet; görünüm alınmamış sandığı süresiz göstersin; sonuç ekranında "Sıradaki nöbet" katılımı (ürün kararı); bırakılan kayıt için açık ret metni. Fable sonrası: U3/U4'te A ve D sandığını alabilmeli.
 - Bağımsızlık: bu oturum nöbet kodunu yazmadı.
+
+
+### T23 — Kanıt koşucusu güvenilirliği: sessiz SKIP, index-only kapı, kendini onaylayan manifest, holdout taahhüt geçersiz kılma (ORTA) — OPUS3 yeni
+- Bulgular: **KSU-01 (ORTA)** sessiz SKIP (`calistir.sh:50,51,54,78`), **KSU-02 (ORTA)** = P8U-001/DS-20 kapıda eski süreç yalnız index paritesiyle kabul (`calistir.sh:99-101`), **KSU-03 (DUSUK)** kapı/yayın RC yutulması (`:100`), **KSU-04 (DUSUK)** duman JSON'u koşuya bağlı değil (`duman_kos.sh`), **KSU-05 (DUSUK, gizli)** eksik ama tutarlı `durum.json` yanlış PASS (`paket_taze.mjs`), **KSU-06 (ORTA)** `holdout_on_kontrol.py --taahhut` ile holdout kipinde `holdout_sayilir=true` (`:73,520,469-470`), **KSU-07 (DUSUK)** git yokken rapor yazılmadan çöküş (`:105-106`), **KSU-08 (DUSUK)** `test/pve` çağrı dizinine bağlı (`ortak.mjs:12-14`), KSU-09 (BILGI) `bekci.mjs` yanlış tanı etiketi.
+- Kaynak SHA bd6491ac (blob listesi `opus3/RAPOR.md`); izole kopyada gerçek koşucu satırları + sentetik fikstür + pozitif kontroller; bütün betikler RC 0.
+- Tekrar: `opus3/betik/s1_duman.sh`, `s2_rc_skip.sh`, `s2b_bekci.sh`, `s3_paket.mjs`, `s3b_kapsam.mjs`, `s4_p8u001.sh`, `s5_holdout.sh` (`<kopya_kök> <kanıt>`).
+- Doğrulanan PASS'ler (yeniden açılmaz): duman taze kanıt temel sözleşmesi (geliştirici testi 34/34 + bağımsız N1/N2/N5), `bekci.mjs` RC aktarımı, `paket_taze` bayat/yanlış SHA/eksik/bozuk manifest, gerçek ağaçta paket kapsamı 241/241, holdout ön kontrolü 12/14 kapalı hüküm senaryosu.
+- Çözüm (öneri, düzeltme emri değil): `skipped 0`/`todo 0` denetimi bütün `node --test` ve unittest adımlarına; kapıda süreç varsa reddet ya da tam yayın listesi bayt paritesi + duman JSON'una kapı/karma; koşu kimliği; paket girdi kapsamını import kapanışıyla denetle; holdout kipinde CLI taahhüdünü reddet ve `taahhut_kaynagi` alanı; `git()` OSError yakalama; `yukle()` dosya göreli.
+- F07 kabul senaryoları: `opus3/RAPOR.md` §F07.
+- Bağımsızlık: bu oturum koşucuları yazmadı.
 
 ### Çürütülen DeepSeek öncülleri (iş açılmaz) — OPUS2
 - DS-12 ortak RNG: savaş ve ödül bağımsız kaynaklar; 35 savaşta ödül akışı ve ek çekilişler savaşı değiştirmedi (`opus2/kanit/ds12_rng.json`).

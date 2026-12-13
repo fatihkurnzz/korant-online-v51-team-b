@@ -93,3 +93,14 @@ KRITIK bulgu yok. Ölçülen kapsamda para/eşya çoğaltma, çift ödül, çift
 | Kişisel posta susturma/engel/spam | **FAIL — PST-01 ORTA** (mem+PG) |
 | İşlem kurtarma (yeniden gönderim) | **FAIL — KRT-01** (8/14 çift; T02 genişlemesi); `market.buy` ölçülmedi |
 
+## G. OPUS3 (13.12) — kanıt koşucusu güvenilirliği (`opus3/RAPOR.md`)
+| Kontrol | Durum |
+|---|---|
+| Duman bayat JSON + RC (temel sözleşme) | **PASS** (34/34 geliştirici + bağımsız); geç yazan eski süreç **FAIL KSU-04 DUSUK** |
+| `bekci.mjs` RC aktarımı | **PASS** (KSU-09 bilgi) |
+| Sessiz SKIP (`calistir.sh` 50/51/54/78) | **FAIL KSU-01 ORTA** |
+| P8U-001 index-only kapı (yanlış port/eski süreç) | **FAIL KSU-02 ORTA**, RC yutulması **KSU-03 DUSUK** |
+| Paket tazeliği: bayat/yanlış SHA/eksik/bozuk manifest | **PASS**; eksik ama tutarlı manifest **FAIL KSU-05 (gizli)**; gerçek kapsam 241/241 PASS |
+| P9-D holdout ön kontrolü kapalı hüküm (sentetik) | 12/14 **PASS**; `--taahhut` geçersiz kılma **FAIL KSU-06 ORTA**; git yokken rapor yok **KSU-07 DUSUK** |
+| Çağrı dizini bağımlılığı | **FAIL KSU-08 DUSUK** (kapalı yönde) |
+| Resmi holdout koşucusu / gizli girdiler | **BLOCKED (görev sınırı)** |

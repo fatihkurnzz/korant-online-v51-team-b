@@ -1,0 +1,7 @@
+senaryo	rc
+exit 0 → 0	0
+exit 3 → 3	3
+SIGKILL (beklenen 128)	152
+askı 2 sn durgun → 124	124
+BEKCI opus3: CPU SINIRI AŞILDI (ulimit -t 0): cpu=0.0s duvar=0s — sonsuz döngü ya da beklenmedik iş artışı. son çıktı: 
+BEKCI opus3: bitti rc=152 duvar=0s cpu=0.0s (sınır 0) load=0.05 0.46 0.53

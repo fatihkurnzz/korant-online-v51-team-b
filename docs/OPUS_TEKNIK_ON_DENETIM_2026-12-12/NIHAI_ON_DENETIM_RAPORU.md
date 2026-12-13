@@ -33,6 +33,7 @@
 | [`uzun/`](uzun/RAPOR.md) | 13.12: 33 dk istemci, gerçek ağ kopması, 429 sonrası savaş, kaynak.html, ferman/ulus XSS | UZN- |
 | [`ek_kapsam/`](ek_kapsam/RAPOR.md) | 13.12: PG güvenlik alt testi, çok sunucu freni, JSC/SpiderMonkey, ses yeniden üretimi | FRN-, SES-11 |
 | [`opus2/`](opus2/RAPOR.md) | 13.12 OPUS2: DeepSeek DS-12/14/21/22/23 öncül doğrulama, Nöbet ücret/yeniden katılım, kişisel posta, işlem kurtarma, UZN-05 kökü | NBT-04/05, PST-01, KRT-01 |
+| [`opus3/`](opus3/RAPOR.md) | 13.12 OPUS3: kanıt koşucusu güvenilirliği (sessiz SKIP, P8U-001 kapı, RC, manifest, holdout ön kontrol) | KSU- |
 | [`regresyon/`](regresyon/RAPOR.md) | Tam regresyon (`test/calistir.sh` ± tarayıcı), PG sunucu testleri, test güvenilirliği, mutasyon | REG- |
 
 Her bulgunun dosya:satır, tekrar komutu, beklenen/gerçek, ham kanıt yolu, kök neden ve öneri ayrıntısı ilgili alt rapordadır. Koordinatör doğrulamaları her alt raporun sonunda "Koordinatör doğrulaması" bölümündedir.
@@ -174,3 +175,8 @@ Bu denetim oturumu adayın hiçbir commit'ini yazmamış, aday dalına yazmamı�
 - **Düzeltilen:** UZN-05 → BILGI (tasarım, `api.js:38-41,62`).
 - KRITIK yok; ölçülen kapsamda para/eşya çoğaltma veya çift ödül yok (KRT-01 çift harcama + çift ürün: oyuncu aleyhine, istem dışı).
 
+## 10. OPUS3 (13.12, ürün bd6491ac, koordinasyon 2cd91ee2) — kanıt koşucusu güvenilirliği
+- Gerçek `calistir.sh` satırları ve açık araçlar izole kopyada sentetik fikstür ve pozitif kontrolle koşuldu; ürün/test dosyaları değişmedi; gizli holdout girdisine erişilmedi.
+- **Yeni bulgular (T23):** KSU-01 ORTA sessiz SKIP (4 adım), KSU-02 ORTA P8U-001 doğrulandı (eski süreç/ham ağaç kabul), KSU-06 ORTA holdout `--taahhut` geçersiz kılma ile `holdout_sayilir=true`; KSU-03/04/05/07/08 DUSUK, KSU-09 BILGI.
+- **PASS:** duman taze kanıt temel sözleşmesi, `bekci` RC, paket tazeliği bayat/SHA/manifest, gerçek paket kapsamı 241/241, holdout ön kontrolü 12/14 kapalı hüküm.
+- KRITIK/YUKSEK yok; P8 kabulü değildir.
