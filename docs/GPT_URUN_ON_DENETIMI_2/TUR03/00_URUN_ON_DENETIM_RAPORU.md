@@ -16,3 +16,6 @@ P8U-001 yayın paritesi Opus; 002 etkinlik takvimi/alternatif giriş açık; 003
 node ham/async_ux_model.mjs RC=0 (yerel kaynak kesiti/stub harness; gerçek modül, DOM veya sunucu değil).
 ## Durum
 KISMİ / BLOCKED canlı. Tam ACT/dispatch, doğal FTUE, tüm rota ve koşullu durumlar açık. Ürün ve koordinasyon dallarına yazılmadı. P7/P8 kabulü yok. Gizli holdout ve grafik ölçümü yok.
+
+## Sonraki checkpoint — kaynak erişimi ve dispatch
+Önceki 'yerel kaynak yok/dispatch 0' satırı ilk checkpoint durumudur. 137 JS arşivi doğrulandı; 138/138 iç hash OK. 50 istemci ve 31 ortak modül statik indekslendi. Gerçek registry 213 benzersiz işlem. Destek/duyuru MemoryStore dispatch 13/13 PASS, RC0. 5 giriş modülü güncel Git blob eşliği 5/5. Diğer bağımlılıklar arşiv ve kayıtlı ağaç eşliğine dayanır. Ayrıntı ham/support_dispatch_kanit.md. HTTP/Chromium, doğal FTUE, tüm ürün işlevleri ve koşullu rotalar halen tamamlanmadı. 2 yeni kaynak düzeyi aday bulgu, 7 devralınan bulgu; nihai P8 yok.
