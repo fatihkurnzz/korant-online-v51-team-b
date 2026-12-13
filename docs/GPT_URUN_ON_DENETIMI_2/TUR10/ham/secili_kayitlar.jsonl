@@ -1,0 +1,25 @@
+{"id":"sancak/hunt/credit","actual":["clanboss",true,true,true,true],"expected":["clanboss",true,true,true,true],"status":"PASS"}
+{"id":"sancak/chest/full","actual":[4,6,4],"expected":[4,6,4],"status":"PASS"}
+{"id":"sancak/realm/elected","actual":[true,"4",2,1020000],"expected":[true,"4",2,1020000],"status":"PASS"}
+{"id":"sancak/realm/grant","actual":[1000,1019000,1000000],"expected":[1000,1019000,1000000],"status":"PASS"}
+{"id":"sancak/realm/claim-mail","actual":1000,"expected":1000,"status":"PASS"}
+{"id":"sancak/realm/claim-repeat","actual":1000,"expected":1000,"status":"PASS"}
+{"id":"sancak/season/title","actual":"sz3","expected":"sz3","status":"PASS"}
+{"id":"ocak/hunt/credit","actual":["clanboss",true,true,true,true],"expected":["clanboss",true,true,true,true],"status":"PASS"}
+{"id":"ocak/chest/full","actual":[4,6,4],"expected":[4,6,4],"status":"PASS"}
+{"id":"ocak/realm/elected","actual":[true,"12",2,1020000],"expected":[true,"12",2,1020000],"status":"PASS"}
+{"id":"ocak/realm/grant","actual":[1000,1019000,1000000],"expected":[1000,1019000,1000000],"status":"PASS"}
+{"id":"ocak/realm/claim-mail","actual":1000,"expected":1000,"status":"PASS"}
+{"id":"ocak/realm/claim-repeat","actual":1000,"expected":1000,"status":"PASS"}
+{"id":"ocak/season/title","actual":"sz3","expected":"sz3","status":"PASS"}
+{"summary":{"pass":48,"fail":0,"error":0},"scope":"actual dispatch; explicit clan level, chest threshold, tax, season mark fixtures; no HTTP/PG/DOM/real money"}
+{"id":"sancak/live/match","actual":["ocak","2"],"expected":["ocak","2"],"status":"PASS"}
+{"id":"sancak/live/finished","actual":["live",true,true],"expected":["live",true,true],"status":"PASS"}
+{"id":"ocak/live/match","actual":["sancak","1"],"expected":["sancak","1"],"status":"PASS"}
+{"id":"ocak/live/finished","actual":["live",true,true],"expected":["live",true,true],"status":"PASS"}
+{"summary":{"pass":12,"fail":0,"error":0},"scope":"real recorded opponent via arena.list; live mode AI-controlled snapshot, not synchronous PvP; actual dispatch; controlled gear and time"}
+{"id":"sancak/view/running","actual":[true,"run",true,true],"expected":[true,"run",true,true],"status":"PASS"}
+{"id":"sancak/sync/ended","actual":true,"expected":true,"status":"PASS"}
+{"id":"ocak/view/running","actual":[true,"run",true,true],"expected":[true,"run",true,true],"status":"PASS"}
+{"id":"ocak/sync/ended","actual":true,"expected":true,"status":"PASS"}
+{"summary":{"pass":16,"fail":0,"error":0},"scope":"ordinary Nöbet view/sync reads; no combat/cooperative race/settlement/technical tests; actual dispatch"}
