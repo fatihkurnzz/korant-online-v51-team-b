@@ -1,0 +1,9 @@
+{"faction":"sancak","id":"m02","route":"mqGo","prior":"eq","state":"open","actual":{"window":"party","tab":"eq"},"expected":["eq","stat"],"closed":1,"status":"PASS"}
+{"faction":"sancak","id":"m02","route":"mqGo","prior":"skill","state":"open","actual":{"window":"party","tab":"skill"},"expected":["eq","stat"],"closed":1,"status":"FAIL"}
+{"faction":"sancak","id":"m03","route":"mqGo","prior":"eq","state":"open","actual":{"window":"party","tab":"eq"},"expected":["eq","stat"],"closed":1,"status":"PASS"}
+{"faction":"sancak","id":"m03","route":"mqGo","prior":"skill","state":"open","actual":{"window":"party","tab":"skill"},"expected":["eq","stat"],"closed":1,"status":"FAIL"}
+{"faction":"sancak","id":"m14","route":"mqGo","prior":"buy","state":"open","actual":{"window":"market","tab":"buy"},"expected":["buy"],"closed":1,"status":"PASS"}
+{"faction":"sancak","id":"m14","route":"mqGo","prior":"sell","state":"open","actual":{"window":"market","tab":"sell"},"expected":["buy"],"closed":1,"status":"FAIL"}
+{"faction":"sancak","id":"m38","route":"mqGo","prior":"sell","state":"open","actual":{"window":"market","tab":"sell"},"expected":["sell","mine"],"closed":1,"status":"PASS"}
+{"faction":"sancak","id":"m38","route":"mqGo","prior":"buy","state":"open","actual":{"window":"market","tab":"buy"},"expected":["sell","mine"],"closed":1,"status":"FAIL"}
+{"summary":{"pass":20,"fail":28,"skip":0},"scope":"exact GO, mqGo/mqTrack, party/market handlers in VM; real quest gating; fixture; openWin captured; not real DOM"}
