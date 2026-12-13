@@ -1,5 +1,8 @@
 # Korant Online V51 — aktif durum, temizlik ve görev sırası
 
+> **13.12.2026 — YÜRÜRLÜK / TARİHSEL AYRIM:** [Tek güncel bağlayıcı talimat](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_BAGLAYICI_TALIMAT.md) görev, rol, dil, tasarım/çözünürlük, kabul ve uygulama önceliğinde üstündür. Aşağıdaki eski durumlar ve görev komutları tarihsel kayıttır; yeniden etkinleştirilmez. Geçerli özgün teknik sözleşmeler ve ham kanıtlar korunur. Bu tur yalnız Türkçe, responsive yeni sanat, ekipman yeni üretimi hariç, her ekran ≥90/100, P7/P8 henüz başlamadı.
+
+
 **13.12.2026 — Son kullanıcı yönü (Yapıt incelemesi sonrası):** [REV04 bütünsel görsel dönüşüm](V51_REV04_BUTUNSEL_GORSEL_DONUSUM_2026-12-13.md) yürürlüktedir. Fable'ın bildirilen geliştirici kapanışı yeterli değildir; mevcut görev devam eder. Yeni grafik tasarımına göre arayüz/etkileşim/uygulama mimarisi yeniden kurulabilir; bağlayıcı çekirdek mekanik kuralları, açık korumalar, bağımsızlık ve kabul eşikleri korunur. Eski "Fable'a yeni mesaj yok" durumu artık geçerli değil; tek güncel devam talimatı gönderilir. P7/P8 henüz başlamaz.
 
 
