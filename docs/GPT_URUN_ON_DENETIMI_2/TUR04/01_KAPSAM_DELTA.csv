@@ -1,0 +1,10 @@
+alan,gercek_kosul,sonuc,sinir
+Ogretici baslangic/atlama,8 kombinasyon 48 kontrol,48/48 PASS,dispatch
+Ogretici tam kural rotasi,8 yeni kayit 13 adim 32 savas,8/8 PASS,otomatik hamle ve tek acik tohum; DOM yok
+Sosyal ve bildirim,20 kontrol,20/20 PASS,MemoryStore
+Ahir/Han,32 kontrol,32/32 PASS,MemoryStore fixture
+Dil ayari,3 kontrol,3/3 PASS,TR/EN metin incelemesi degil
+Ana gorev/Destan IV/Mini Dizi,18 kontrol,18/18 PASS,fixture; tum 64/8 rota degil
+Zafer Aniti,6 kontrol,6/6 PASS,dispatch
+Zafer Aniti acik pencere gun degisimi,1 VM+dispatch senaryosu,FAIL GPT2-003,canli tarayici tekrar acik
+Diger gercek UI ve kosullu rotalar,tam kapsam,BLOCKED,Chromium yonetim politikasi
