@@ -1,0 +1,147 @@
+{
+  "kind": "FIKSTUR_CANLI",
+  "specs_8": [
+    {
+      "race": "sancak",
+      "cls": "warrior",
+      "char": "SpecWar",
+      "sp1": "sur",
+      "sp2": "yaran",
+      "sp1_ok": false,
+      "sp2_ok": false,
+      "hata": "Locator.scroll_into_view_if_needed: Element is not attached to the DOM",
+      "ekran": "uzmanlik_hata_SpecWar.jpg",
+      "page_errors": [],
+      "durum": "KOSUCU_ADIMI_TAMAMLANAMADI"
+    },
+    {
+      "race": "sancak",
+      "cls": "rogue",
+      "char": "SpecRog",
+      "sp1": "agu",
+      "sp2": "nisanci",
+      "sp1_ok": false,
+      "sp2_ok": false,
+      "hata": "Locator.click: Timeout 30000ms exceeded.",
+      "ekran": "uzmanlik_hata_SpecRog.jpg",
+      "page_errors": [],
+      "durum": "KOSUCU_ADIMI_TAMAMLANAMADI"
+    },
+    {
+      "race": "ocak",
+      "cls": "priest",
+      "char": "SpecPri",
+      "sp1": "otaci",
+      "sp2": "bozan",
+      "sp1_ok": false,
+      "sp2_ok": false,
+      "hata": "Locator.click: Timeout 30000ms exceeded.",
+      "ekran": "uzmanlik_hata_SpecPri.jpg",
+      "page_errors": [],
+      "durum": "KOSUCU_ADIMI_TAMAMLANAMADI"
+    },
+    {
+      "race": "ocak",
+      "cls": "mage",
+      "char": "SpecMag",
+      "sp1": "alaz",
+      "sp2": "boran",
+      "sp1_ok": false,
+      "sp2_ok": false,
+      "hata": "Locator.click: Timeout 30000ms exceeded.",
+      "ekran": "uzmanlik_hata_SpecMag.jpg",
+      "page_errors": [],
+      "durum": "KOSUCU_ADIMI_TAMAMLANAMADI"
+    }
+  ],
+  "viewport_tr_en": [],
+  "ai_studio_live": {
+    "market_sell_ilk_red": {
+      "ok": false,
+      "code": "too-new",
+      "message": "Pazar, hesap 3 günlük olunca açılır."
+    },
+    "market_http": {
+      "sell": {
+        "ok": false,
+        "code": "too-new",
+        "message": "Pazar, hesap 3 günlük olunca açılır."
+      },
+      "list_n": 0,
+      "buy": {
+        "ok": false,
+        "not": "ilan yok"
+      }
+    },
+    "AIS-GOR-03_tr": [
+      "Yetenek Puanı"
+    ]
+  },
+  "kosucu_hatalari": [
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "tr 880x406 sancak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "en 880x406 sancak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "tr 667x375 sancak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "en 667x375 sancak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "tr 412x915 sancak",
+      "hata": "Locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "en 412x915 sancak",
+      "hata": "Locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "tr 880x406 ocak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "en 880x406 ocak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "tr 667x375 ocak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "en 667x375 ocak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "tr 412x915 ocak",
+      "hata": "Locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "bolum": "B_dil_viewport",
+      "ctx": "en 412x915 ocak",
+      "hata": "Locator.click: Timeout 30000ms exceeded."
+    },
+    {
+      "bolum": "C_AIS_GOR_03",
+      "ctx": "en 412x915 ocak",
+      "hata": "Locator.scroll_into_view_if_needed: Timeout 8000ms exceeded."
+    }
+  ]
+}

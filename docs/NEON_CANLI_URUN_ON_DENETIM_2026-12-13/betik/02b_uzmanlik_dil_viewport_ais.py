@@ -90,6 +90,26 @@ def browser_login_enter(page, user, passwd='AuditPass1', char_idx=0):
     page.locator('#tkenter').click()
     page.locator('#hud').wait_for(state='visible', timeout=15000)
     page.wait_for_timeout(500)
+    # devir eki: fikstur hesabinda ilk giriste acilan tek seferlik bilgi pencereleri (or. 'OTO savas' -> Anladim) kapatilir
+    for _ in range(4):
+        m = page.locator('#modal:not([hidden]) [data-a="closeModal"]')
+        if m.count() and m.last.is_visible():
+            m.last.click(timeout=3000)
+            page.wait_for_timeout(350)
+        else:
+            break
+
+
+YEDEK_TIK = []
+def tikla(page, sel, etiket, timeout=8000):
+    # devir eki: once gercek isaretci tiklamasi; olmazsa hata ayrintisi kaydedilir (yedek DOM tiklamasi kullanilmaz)
+    loc = page.locator(sel + ':visible').first
+    loc.scroll_into_view_if_needed(timeout=timeout)
+    try:
+        loc.click(timeout=timeout)
+    except Exception as e:
+        info = page.evaluate('''s => { const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length); if(!e) return 'yok'; const r=e.getBoundingClientRect(); const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2); return {r:[r.x,r.y,r.width,r.height].map(Math.round), hit:h?(h.tagName+'.'+h.className):null} }''', sel)
+        raise RuntimeError(f'{etiket} tiklanamadi: {str(e).splitlines()[0]} | {info}')
 
 
 def measure_dom_usability(page):
@@ -214,181 +234,228 @@ def main():
         update_player_state('aistest', prep_m03)
 
         # Trigger a real market listing & sale over HTTP+PG so spec_war_u gets a real server-generated sale mail!
-        post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'market.sell', 'id': 101, 'price': 500}, token=tokens['spec_war_u'])
-        mlist = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'market.list'}, token=tokens['spec_rog_u'])
-        listing_id = mlist['result']['items'][0]['id']
-        mbuy = post_json(f'http://127.0.0.1:{PORT}/api/act', {'type': 'market.buy', 'id': listing_id}, token=tokens['spec_rog_u'])
+        # devir duzeltmesi: market.list yaniti 'listings' dondurur; hata yaniti ham kaydedilir, kalan kapsam surer
+        def _safe(url, body, token):
+            try:
+                return post_json(url, body, token=token)
+            except Exception as exc:
+                return {'ok': False, 'exc': str(exc)[:300]}
+        msell = _safe(f'http://127.0.0.1:{PORT}/api/act', {'type': 'market.sell', 'id': 101, 'price': 500}, tokens['spec_war_u'])
+        if not (msell.get('ok')):
+            # fiyat sinirina takildiysa sinirin icindeki bir fiyatla tekrar dene (reddi de kanit olarak tut)
+            report['ai_studio_live']['market_sell_ilk_red'] = msell
+            msell = _safe(f'http://127.0.0.1:{PORT}/api/act', {'type': 'market.sell', 'id': 101, 'price': 5000}, tokens['spec_war_u'])
+        mlist = _safe(f'http://127.0.0.1:{PORT}/api/act', {'type': 'market.list'}, tokens['spec_rog_u'])
+        lst = ((mlist.get('result') or {}).get('listings') or [])
+        listing_id = lst[0]['id'] if lst else None
+        mbuy = _safe(f'http://127.0.0.1:{PORT}/api/act', {'type': 'market.buy', 'id': listing_id}, tokens['spec_rog_u']) if listing_id else {'ok': False, 'not': 'ilan yok'}
+        report['ai_studio_live']['market_http'] = {'sell': msell, 'list_n': len(lst), 'buy': mbuy}
 
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True, args=['--no-sandbox', '--disable-dev-shm-usage'])
 
             # Part A: All 8 specializations in real Chrome
             for race, cls, user, cname, (sp1, sp2) in SPECS_BY_CLS:
-                ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
-                page = ctx.new_page()
+                ctx = None
                 errs = []
-                page.on('pageerror', lambda e: errs.append(str(e)))
-                browser_login_enter(page, user)
+                try:
+                    ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR', service_workers='block')
+                    page = ctx.new_page()
+                    errs = []
+                    page.on('pageerror', lambda e: errs.append(str(e)))
+                    browser_login_enter(page, user)
 
-                click_vis(page, '#hud [data-a="party"]')
-                page.locator('#win .tabs [data-id="skill"]').wait_for(state='visible', timeout=8000)
-                page.locator('#win .tabs [data-id="skill"]').click()
-                page.wait_for_timeout(300)
-                if page.locator('[data-a="skv"][data-id="path"]').count() > 0 and page.locator('[data-a="skv"][data-id="path"]').is_visible():
-                    page.locator('[data-a="skv"][data-id="path"]').click()
+                    click_vis(page, '[data-a="party"]')
+                    page.locator('#win .tabs [data-id="skill"]').wait_for(state='visible', timeout=8000)
+                    page.locator('#win .tabs [data-id="skill"]').click()
                     page.wait_for_timeout(300)
+                    if page.locator('[data-a="skv"][data-id="path"]').count() > 0 and page.locator('[data-a="skv"][data-id="path"]').is_visible():
+                        page.locator('[data-a="skv"][data-id="path"]').click()
+                        page.wait_for_timeout(300)
 
-                # Pick sp1
-                page.locator(f'[data-a="pathPick"][data-k="{sp1}"]').click()
-                page.locator(f'#modal [data-a="pathGo"][data-k="{sp1}"]').wait_for(state='visible', timeout=5000)
-                page.locator(f'#modal [data-a="pathGo"][data-k="{sp1}"]').click()
-                page.wait_for_timeout(500)
-                sp1_dom = page.locator('#page .yhead').inner_text() if page.locator('#page .yhead').count() > 0 else page.locator('#page').inner_text()[:200]
-                sp1_pg = json.loads(psql_query(f"SELECT state FROM dd_players WHERE name_key = '{cname.lower()}';"))['heroes']['h0'].get('path')
+                    # Pick sp1
+                    tikla(page, f'[data-a="pathPick"][data-k="{sp1}"]', 'pathPick sp1')
+                    page.locator(f'#modal [data-a="pathGo"][data-k="{sp1}"]').wait_for(state='visible', timeout=5000)
+                    try:
+                        tikla(page, f'#modal [data-a="pathGo"][data-k="{sp1}"]', 'pathGo sp1')
+                    except Exception as _e:
+                        raise RuntimeError('pathGo sp1 tiklanamadi: ' + str(_e).splitlines()[0])
+                    page.wait_for_timeout(500)
+                    sp1_dom = page.locator('#page .yhead').inner_text() if page.locator('#page .yhead').count() > 0 else page.locator('#page').inner_text()[:200]
+                    sp1_pg = json.loads(psql_query(f"SELECT state FROM dd_players WHERE name_key = '{cname.lower()}';"))['heroes']['h0'].get('path')
 
-                # Switch to sp2
-                page.locator('[data-a="pathChange"]').click()
-                page.locator(f'[data-a="pathPick"][data-k="{sp2}"]').wait_for(state='visible', timeout=5000)
-                page.locator(f'[data-a="pathPick"][data-k="{sp2}"]').click()
-                page.locator(f'#modal [data-a="pathGo"][data-k="{sp2}"]').wait_for(state='visible', timeout=5000)
-                page.locator(f'#modal [data-a="pathGo"][data-k="{sp2}"]').click()
-                page.wait_for_timeout(500)
-                sp2_dom = page.locator('#page .yhead').inner_text() if page.locator('#page .yhead').count() > 0 else page.locator('#page').inner_text()[:200]
-                sp2_pg = json.loads(psql_query(f"SELECT state FROM dd_players WHERE name_key = '{cname.lower()}';"))['heroes']['h0'].get('path')
+                    # Switch to sp2 (devir: yol gorunumu yeniden acilir)
+                    if not page.locator('[data-a="pathChange"]').is_visible() and page.locator('[data-a="skv"][data-id="path"]').count() > 0:
+                        page.locator('[data-a="skv"][data-id="path"]').first.click()
+                        page.wait_for_timeout(400)
+                    page.locator('[data-a="pathChange"]').first.click(timeout=8000)
+                    page.locator(f'[data-a="pathPick"][data-k="{sp2}"]').wait_for(state='visible', timeout=5000)
+                    tikla(page, f'[data-a="pathPick"][data-k="{sp2}"]', 'pathPick sp2')
+                    page.locator(f'#modal [data-a="pathGo"][data-k="{sp2}"]').wait_for(state='visible', timeout=5000)
+                    try:
+                        tikla(page, f'#modal [data-a="pathGo"][data-k="{sp2}"]', 'pathGo sp2')
+                    except Exception as _e:
+                        raise RuntimeError('pathGo sp2 tiklanamadi: ' + str(_e).splitlines()[0])
+                    page.wait_for_timeout(500)
+                    sp2_dom = page.locator('#page .yhead').inner_text() if page.locator('#page .yhead').count() > 0 else page.locator('#page').inner_text()[:200]
+                    sp2_pg = json.loads(psql_query(f"SELECT state FROM dd_players WHERE name_key = '{cname.lower()}';"))['heroes']['h0'].get('path')
 
-                report['specs_8'].append({
-                    'race': race, 'cls': cls, 'char': cname,
-                    'sp1': sp1, 'sp1_pg': sp1_pg, 'sp1_ok': sp1_pg == sp1, 'sp1_head': sp1_dom.splitlines()[0] if sp1_dom else '',
-                    'sp2': sp2, 'sp2_pg': sp2_pg, 'sp2_ok': sp2_pg == sp2, 'sp2_head': sp2_dom.splitlines()[0] if sp2_dom else '',
-                    'page_errors': errs,
-                })
-                ctx.close()
+                    report['specs_8'].append({
+                        'race': race, 'cls': cls, 'char': cname,
+                        'sp1': sp1, 'sp1_pg': sp1_pg, 'sp1_ok': sp1_pg == sp1, 'sp1_head': sp1_dom.splitlines()[0] if sp1_dom else '',
+                        'sp2': sp2, 'sp2_pg': sp2_pg, 'sp2_ok': sp2_pg == sp2, 'sp2_head': sp2_dom.splitlines()[0] if sp2_dom else '',
+                        'page_errors': errs,
+                    })
+                    ctx.close()
+                except Exception as exc:
+                    shot = OUT_DIR / f'uzmanlik_hata_{cname}.jpg'
+                    try:
+                        page.screenshot(path=str(shot), type='jpeg', quality=75)
+                    except Exception:
+                        pass
+                    report['specs_8'].append({'race': race, 'cls': cls, 'char': cname, 'sp1': sp1, 'sp2': sp2, 'sp1_ok': False, 'sp2_ok': False,
+                                              'hata': str(exc).splitlines()[0][:300], 'ekran': shot.name, 'page_errors': errs, 'durum': 'KOSUCU_ADIMI_TAMAMLANAMADI'})
+                    try:
+                        ctx.close()
+                    except Exception:
+                        pass
 
             # Part B: 2 Factions x TR/EN x 3 Viewports + AI Studio §20 Live Checks
             for race, user in [('sancak', 'spec_war_u'), ('ocak', 'spec_pri_u')]:
                 for vw, vh in VIEWPORTS:
                     for lang in ['tr', 'en']:
-                        ctx = browser.new_context(viewport={'width': vw, 'height': vh}, has_touch=True, is_mobile=True, locale='tr-TR' if lang == 'tr' else 'en-US', service_workers='block')
-                        page = ctx.new_page()
-                        p_errs = []
-                        c_errs = []
-                        page.on('pageerror', lambda e: p_errs.append(str(e)))
-                        page.on('console', lambda m: c_errs.append(m.text) if m.type == 'error' and 'favicon.ico' not in (m.location or {}).get('url', '') else None)
+                        try:
+                            ctx = browser.new_context(viewport={'width': vw, 'height': vh}, has_touch=True, is_mobile=True, locale='tr-TR' if lang == 'tr' else 'en-US', service_workers='block')
+                            page = ctx.new_page()
+                            p_errs = []
+                            c_errs = []
+                            page.on('pageerror', lambda e: p_errs.append(str(e)))
+                            page.on('console', lambda m: c_errs.append(m.text) if m.type == 'error' and 'favicon.ico' not in (m.location or {}).get('url', '') else None)
 
-                        browser_login_enter(page, user)
-                        # Switch language via UI Settings -> Dil tab
-                        click_vis(page, '#hud [data-a="drawer"]')
-                        page.locator('#modal [data-a="settings"]').wait_for(state='visible', timeout=5000)
-                        page.locator('#modal [data-a="settings"]').click()
-                        page.locator('#win .tabs [data-id="dil"]').wait_for(state='visible', timeout=5000)
-                        page.locator('#win .tabs [data-id="dil"]').click()
-                        page.locator(f'#page [data-a="ayLang"][data-l="{lang}"]').click()
-                        page.wait_for_timeout(450)
-                        page.locator('#win [data-a="closeWin"]').click()
-                        page.wait_for_timeout(300)
+                            browser_login_enter(page, user)
+                            # Switch language via UI Settings -> Dil tab
+                            click_vis(page, '[data-a="drawer"]')
+                            tikla(page, '#modal [data-a="settings"]', '\'#modal [data-a="settings"]\'')
+                            tikla(page, '#win .tabs [data-id="dil"]', '\'#win .tabs [data-id="dil"]\'')
+                            tikla(page, f'#page [data-a="ayLang"][data-l="{lang}"]', 'f\'#page [data-a="ayLang"][data-l="{lang}')
+                            page.wait_for_timeout(450)
+                            tikla(page, '#win [data-a="closeWin"]', '\'#win [data-a="closeWin"]\'')
+                            page.wait_for_timeout(300)
 
-                        screens_metrics = {}
-                        screens_metrics['hub'] = measure_dom_usability(page)
+                            screens_metrics = {}
+                            screens_metrics['hub'] = measure_dom_usability(page)
 
-                        routes = [
-                            ('karakter', lambda: click_vis(page, '#hud [data-a="party"]')),
-                            ('gorevler', lambda: click_vis(page, '#hud [data-a="quests"]')),
-                            ('klan',     lambda: click_vis(page, '#hud [data-a="clan"]')),
-                        ]
-                        for rname, opener in routes:
-                            opener()
+                            routes = [
+                                ('karakter', lambda: click_vis(page, '[data-a="party"]')),
+                                ('gorevler', lambda: click_vis(page, '[data-a="quests"]')),
+                                ('klan',     lambda: click_vis(page, '[data-a="clan"]')),
+                            ]
+                            for rname, opener in routes:
+                                opener()
+                                page.locator('#win').wait_for(state='visible', timeout=6000)
+                                page.wait_for_timeout(350)
+                                screens_metrics[rname] = measure_dom_usability(page)
+                                tikla(page, '#win [data-a="closeWin"]', '\'#win [data-a="closeWin"]\'')
+                                page.wait_for_timeout(200)
+
+                            # Drawer -> Codex/Rehber + Kapı Dungeons & Events
+                            click_vis(page, '[data-a="drawer"]')
+                            click_vis(page, '#modal [data-a="codexMenu"], #modal [data-a="codex"]')
                             page.locator('#win').wait_for(state='visible', timeout=6000)
                             page.wait_for_timeout(350)
-                            screens_metrics[rname] = measure_dom_usability(page)
-                            page.locator('#win [data-a="closeWin"]').click()
+                            screens_metrics['rehber'] = measure_dom_usability(page)
+                            if race == 'sancak' and vw == 880:
+                                tikla(page, '#page [data-a="rhSel"][data-id="zindan"]', '\'#page [data-a="rhSel"][data-id="zindan"')
+                                page.wait_for_timeout(250)
+                                zindan_txt = page.locator('#page .rh-page').inner_text()
+                                tikla(page, '#page [data-a="rhSel"][data-id="esya"]', '\'#page [data-a="rhSel"][data-id="esya"]\'')
+                                page.wait_for_timeout(250)
+                                esya_txt = page.locator('#page .rh-page').inner_text()
+                                report['ai_studio_live'][f'rehber_{lang}'] = {
+                                    'AIS-ETK-01_rift_line': [l for l in zindan_txt.splitlines() if 'yarık' in l.lower() or 'rift' in l.lower() or '3' in l or '5' in l][:4],
+                                    'AIS-ESY-01_esya_sample': esya_txt[:450],
+                                }
+                            tikla(page, '#win [data-a="closeWin"]', '\'#win [data-a="closeWin"]\'')
                             page.wait_for_timeout(200)
 
-                        # Drawer -> Codex/Rehber + Kapı Dungeons & Events
-                        click_vis(page, '#hud [data-a="drawer"]')
-                        click_vis(page, '#modal [data-a="codexMenu"], #modal [data-a="codex"]')
-                        page.locator('#win').wait_for(state='visible', timeout=6000)
-                        page.wait_for_timeout(350)
-                        screens_metrics['rehber'] = measure_dom_usability(page)
-                        if race == 'sancak' and vw == 880:
-                            page.locator('#page [data-a="rhSel"][data-id="zindan"]').click()
-                            page.wait_for_timeout(250)
-                            zindan_txt = page.locator('#page .rh-page').inner_text()
-                            page.locator('#page [data-a="rhSel"][data-id="esya"]').click()
-                            page.wait_for_timeout(250)
-                            esya_txt = page.locator('#page .rh-page').inner_text()
-                            report['ai_studio_live'][f'rehber_{lang}'] = {
-                                'AIS-ETK-01_rift_line': [l for l in zindan_txt.splitlines() if 'yarık' in l.lower() or 'rift' in l.lower() or '3' in l or '5' in l][:4],
-                                'AIS-ESY-01_esya_sample': esya_txt[:450],
-                            }
-                        page.locator('#win [data-a="closeWin"]').click()
-                        page.wait_for_timeout(200)
-
-                        # Kapı -> Dungeons & Events (AIS-PVE-01/02)
-                        click_vis(page, '#hud [data-a="savas"]')
-                        page.locator('#modal [data-a="svGo"]').wait_for(state='visible', timeout=5000)
-                        page.locator('#modal [data-a="svGo"]').click()
-                        page.locator('#win').wait_for(state='visible', timeout=6000)
-                        page.wait_for_timeout(350)
-                        screens_metrics['kapi_zones'] = measure_dom_usability(page)
-                        page.locator('#win .tabs [data-id="dungeons"]').click()
-                        page.wait_for_timeout(350)
-                        screens_metrics['kapi_dungeons'] = measure_dom_usability(page)
-                        if race == 'sancak' and vw == 880:
-                            dng_txt = page.locator('#page').inner_text()
-                            page.locator('#win .tabs [data-id="events"]').click()
-                            page.wait_for_timeout(450)
-                            ev_txt = page.locator('#page').inner_text()
-                            report['ai_studio_live'][f'kapi_{lang}'] = {
-                                'dungeons_sample': dng_txt[:400],
-                                'events_sample': ev_txt[:400],
-                            }
-                        page.locator('#win [data-a="closeWin"]').click()
-                        page.wait_for_timeout(200)
-
-                        # Posta (check AIS-ESY-10 on spec_war_u)
-                        if race == 'sancak' and vw == 880:
-                            # Handle k11 collapsed cluster if k11h-posta is inside k11h-sag
-                            if not any(page.locator('#hud [data-a="mail"]').nth(i).is_visible() for i in range(page.locator('#hud [data-a="mail"]').count())):
-                                click_vis(page, '#hud [data-a="k11Kume"][data-k="sag"]')
-                                page.locator('#modal [data-a="mail"]').click()
-                            else:
-                                click_vis(page, '#hud [data-a="mail"]')
+                            # Kapı -> Dungeons & Events (AIS-PVE-01/02)
+                            click_vis(page, '[data-a="savas"]')
+                            tikla(page, '#modal [data-a="svGo"]', '\'#modal [data-a="svGo"]\'')
                             page.locator('#win').wait_for(state='visible', timeout=6000)
-                            page.wait_for_timeout(400)
-                            mail_txt = page.locator('#page').inner_text()
-                            report['ai_studio_live'][f'mail_{lang}'] = mail_txt[:400]
-                            page.locator('#win [data-a="closeWin"]').click()
+                            page.wait_for_timeout(350)
+                            screens_metrics['kapi_zones'] = measure_dom_usability(page)
+                            tikla(page, '#win .tabs [data-id="dungeons"]', '\'#win .tabs [data-id="dungeons"]\'')
+                            page.wait_for_timeout(350)
+                            screens_metrics['kapi_dungeons'] = measure_dom_usability(page)
+                            if race == 'sancak' and vw == 880:
+                                dng_txt = page.locator('#page').inner_text()
+                                tikla(page, '#win .tabs [data-id="events"]', '\'#win .tabs [data-id="events"]\'')
+                                page.wait_for_timeout(450)
+                                ev_txt = page.locator('#page').inner_text()
+                                report['ai_studio_live'][f'kapi_{lang}'] = {
+                                    'dungeons_sample': dng_txt[:400],
+                                    'events_sample': ev_txt[:400],
+                                }
+                            tikla(page, '#win [data-a="closeWin"]', '\'#win [data-a="closeWin"]\'')
+                            page.wait_for_timeout(200)
 
-                        report['viewport_tr_en'].append({
-                            'race': race, 'viewport': f'{vw}x{vh}', 'lang': lang,
-                            'overflow_screens': [k for k, m in screens_metrics.items() if m['overflowX']],
-                            'small_target_screens': {k: m['smallTargetCount'] for k, m in screens_metrics.items() if m['smallTargetCount'] > 0},
-                            'small_font_screens': {k: m['smallFontCount'] for k, m in screens_metrics.items() if m['smallFontCount'] > 0},
-                            'page_errors': p_errs,
-                            'console_errors': c_errs,
-                        })
-                        ctx.close()
+                            # Posta (check AIS-ESY-10 on spec_war_u)
+                            if race == 'sancak' and vw == 880:
+                                # Handle k11 collapsed cluster if k11h-posta is inside k11h-sag
+                                if not any(page.locator('[data-a="mail"]').nth(i).is_visible() for i in range(page.locator('[data-a="mail"]').count())):
+                                    click_vis(page, '[data-a="k11Kume"][data-k="sag"]')
+                                    tikla(page, '#modal [data-a="mail"]', '\'#modal [data-a="mail"]\'')
+                                else:
+                                    click_vis(page, '[data-a="mail"]')
+                                page.locator('#win').wait_for(state='visible', timeout=6000)
+                                page.wait_for_timeout(400)
+                                mail_txt = page.locator('#page').inner_text()
+                                report['ai_studio_live'][f'mail_{lang}'] = mail_txt[:400]
+                                tikla(page, '#win [data-a="closeWin"]', '\'#win [data-a="closeWin"]\'')
 
+                            report['viewport_tr_en'].append({
+                                'race': race, 'viewport': f'{vw}x{vh}', 'lang': lang,
+                                'overflow_screens': [k for k, m in screens_metrics.items() if m['overflowX']],
+                                'small_target_screens': {k: m['smallTargetCount'] for k, m in screens_metrics.items() if m['smallTargetCount'] > 0},
+                                'small_font_screens': {k: m['smallFontCount'] for k, m in screens_metrics.items() if m['smallFontCount'] > 0},
+                                'page_errors': p_errs,
+                                'console_errors': c_errs,
+                            })
+                            ctx.close()
+
+                        except Exception as exc:
+                            report.setdefault('kosucu_hatalari', []).append({'bolum': 'B_dil_viewport', 'ctx': str(locals().get('lang')) + ' ' + str(locals().get('vw')) + 'x' + str(locals().get('vh')) + ' ' + str(locals().get('race')), 'hata': str(exc).splitlines()[0][:300]})
+                            try:
+                                ctx.close()
+                            except Exception:
+                                pass
             # Part C: AIS-GOR-03 m03 live check in TR & EN
-            for lang in ['tr', 'en']:
-                ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR' if lang == 'tr' else 'en-US', service_workers='block')
-                page = ctx.new_page()
-                browser_login_enter(page, 'ais_test_u')
-                if lang == 'en':
-                    click_vis(page, '#hud [data-a="drawer"]')
-                    page.locator('#modal [data-a="settings"]').click()
-                    page.locator('#win .tabs [data-id="dil"]').click()
-                    page.locator('#page [data-a="ayLang"][data-l="en"]').click()
+            try:
+                for lang in ['tr', 'en']:
+                    ctx = browser.new_context(viewport={'width': 880, 'height': 406}, has_touch=True, is_mobile=True, locale='tr-TR' if lang == 'tr' else 'en-US', service_workers='block')
+                    page = ctx.new_page()
+                    browser_login_enter(page, 'ais_test_u')
+                    if lang == 'en':
+                        click_vis(page, '[data-a="drawer"]')
+                        tikla(page, '#modal [data-a="settings"]', '\'#modal [data-a="settings"]\'')
+                        tikla(page, '#win .tabs [data-id="dil"]', '\'#win .tabs [data-id="dil"]\'')
+                        tikla(page, '#page [data-a="ayLang"][data-l="en"]', '\'#page [data-a="ayLang"][data-l="en"]\'')
+                        page.wait_for_timeout(350)
+                        tikla(page, '#win [data-a="closeWin"]', '\'#win [data-a="closeWin"]\'')
+                    click_vis(page, '[data-a="quests"]')
+                    page.locator('#win').wait_for(state='visible', timeout=6000)
+                    tikla(page, '#win .tabs [data-id="main"]', '\'#win .tabs [data-id="main"]\'')
                     page.wait_for_timeout(350)
-                    page.locator('#win [data-a="closeWin"]').click()
-                click_vis(page, '#hud [data-a="quests"]')
-                page.locator('#win').wait_for(state='visible', timeout=6000)
-                page.locator('#win .tabs [data-id="main"]').click()
-                page.wait_for_timeout(350)
-                mq_txt = page.locator('#page').inner_text()
-                report['ai_studio_live'][f'AIS-GOR-03_{lang}'] = [l for l in mq_txt.splitlines() if 'yetenek' in l.lower() or 'skill' in l.lower() or 'stat' in l.lower() or 'puan' in l.lower()][:6]
-                ctx.close()
+                    mq_txt = page.locator('#page').inner_text()
+                    report['ai_studio_live'][f'AIS-GOR-03_{lang}'] = [l for l in mq_txt.splitlines() if 'yetenek' in l.lower() or 'skill' in l.lower() or 'stat' in l.lower() or 'puan' in l.lower()][:6]
+                    ctx.close()
 
+            except Exception as exc:
+                report.setdefault('kosucu_hatalari', []).append({'bolum': 'C_AIS_GOR_03', 'ctx': str(locals().get('lang')) + ' ' + str(locals().get('vw')) + 'x' + str(locals().get('vh')) + ' ' + str(locals().get('race')), 'hata': str(exc).splitlines()[0][:300]})
+                try:
+                    ctx.close()
+                except Exception:
+                    pass
             browser.close()
     finally:
         srv.terminate()

@@ -630,17 +630,17 @@ def main():
 
                 hud_lvl = page.locator('#hud').inner_text()
                 opened_tabs = []
-                if click_vis(page, '.k11h-nav[data-a="party"], #hud [data-a="party"]', 4000):
+                if click_vis(page, '.k11h-nav[data-a="party"], [data-a="party"]', 4000):
                     page.wait_for_timeout(500)
                     opened_tabs.append('Karakter:' + (page.locator('#win header h2').inner_text() if page.locator('#win').is_visible() else 'ERR'))
                     click_vis(page, '#win [data-a="closeWin"]', 2000)
-                if click_vis(page, '#hud .k11h-savas, #hud [data-a="savas"]', 4000):
+                if click_vis(page, '#hud .k11h-savas, [data-a="savas"]', 4000):
                     page.wait_for_timeout(400)
                     if click_vis(page, '#modal [data-a="svGo"]', 3000):
                         page.wait_for_timeout(500)
                         opened_tabs.append('Kapi:' + (page.locator('#win header h2').inner_text() if page.locator('#win').is_visible() else 'ERR'))
                         click_vis(page, '#win [data-a="closeWin"]', 2000)
-                if click_vis(page, '.k11h-nav[data-a="quests"], #hud [data-a="quests"]', 4000):
+                if click_vis(page, '.k11h-nav[data-a="quests"], [data-a="quests"]', 4000):
                     page.wait_for_timeout(500)
                     opened_tabs.append('Gorevler:' + (page.locator('#win header h2').inner_text() if page.locator('#win').is_visible() else 'ERR'))
                     click_vis(page, '#win [data-a="closeWin"]', 2000)

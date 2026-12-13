@@ -1,0 +1,2231 @@
+{
+ "kind": "FIKSTUR_CANLI",
+ "urun_sha": "bd6491aca9c1eabffa1282868ceeeb4df7bd1720",
+ "uzmanlik": [
+  {
+   "race": "sancak",
+   "cls": "warrior",
+   "char": "SpecWar",
+   "sp1": "sur",
+   "sp2": "yaran",
+   "ilk_giris_bilgi_pencereleri": [
+    "OTO savaş"
+   ],
+   "sp1_pg": "sur",
+   "sp1_ok": true,
+   "sp1_baslik": "Sur BekçisiTank0/8 açıkSiper ağacı: 0 puan",
+   "sp2_bedel_metni": "Bedel Bedelsiz Akçen 100.000 Sonraki değişiklik 12.500 akçe",
+   "sp2_pg": "yaran",
+   "sp2_ok": true,
+   "akce_once_sonra": [
+    100000,
+    100000
+   ],
+   "sp2_baslik": "Zırh YaranSaldırgan1/14 açıkHücum ağacı: 0 puan",
+   "page_errors": []
+  },
+  {
+   "race": "sancak",
+   "cls": "rogue",
+   "char": "SpecRog",
+   "sp1": "agu",
+   "sp2": "nisanci",
+   "ilk_giris_bilgi_pencereleri": [
+    "OTO savaş",
+    "OTO savaş"
+   ],
+   "sp1_pg": "agu",
+   "sp1_ok": true,
+   "sp1_baslik": "Ağu UstasıSuikastçı1/13 açıkHançer ağacı: 0 puan",
+   "sp2_bedel_metni": "Bedel Bedelsiz Akçen 100.000 Sonraki değişiklik 12.500 akçe",
+   "sp2_pg": "nisanci",
+   "sp2_ok": true,
+   "akce_once_sonra": [
+    100000,
+    100000
+   ],
+   "sp2_baslik": "Keskin NişancıOkçu1/13 açıkYay ağacı: 0 puan",
+   "page_errors": []
+  },
+  {
+   "race": "ocak",
+   "cls": "priest",
+   "char": "SpecPri",
+   "sp1": "otaci",
+   "sp2": "bozan",
+   "ilk_giris_bilgi_pencereleri": [
+    "OTO savaş"
+   ],
+   "sp1_pg": "otaci",
+   "sp1_ok": true,
+   "sp1_baslik": "OtacıGüçlendirici1/15 açıkRün Mührü ağacı: 0 puan",
+   "sp2_bedel_metni": "Bedel Bedelsiz Akçen 100.000 Sonraki değişiklik 12.500 akçe",
+   "sp2_pg": "bozan",
+   "sp2_ok": true,
+   "akce_once_sonra": [
+    100000,
+    100000
+   ],
+   "sp2_baslik": "BüyübozanZayıflatıcı1/14 açıkKara Rün ağacı: 0 puan",
+   "page_errors": []
+  },
+  {
+   "race": "ocak",
+   "cls": "mage",
+   "char": "SpecMag",
+   "sp1": "alaz",
+   "sp2": "boran",
+   "ilk_giris_bilgi_pencereleri": [
+    "OTO savaş",
+    "OTO savaş"
+   ],
+   "sp1_pg": "alaz",
+   "sp1_ok": true,
+   "sp1_baslik": "AlazcıAlev1/13 açıkAteş ağacı: 0 puan",
+   "sp2_bedel_metni": "Bedel Bedelsiz Akçen 100.000 Sonraki değişiklik 12.500 akçe",
+   "sp2_pg": "boran",
+   "sp2_ok": true,
+   "akce_once_sonra": [
+    100000,
+    100000
+   ],
+   "sp2_baslik": "Boran BilgesiYıldırım1/13 açıkYıldırım ağacı: 0 puan",
+   "page_errors": []
+  }
+ ],
+ "dil_viewport": [
+  {
+   "race": "sancak",
+   "viewport": "880x406",
+   "lang": "tr",
+   "ekranlar": {
+    "hub": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 249
+    },
+    "karakter": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 383,
+     "baslik": "Karakter"
+    },
+    "gorevler": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1473,
+     "baslik": "Görevler"
+    },
+    "klan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 408,
+     "baslik": "Klan Karargâhı"
+    },
+    "codex": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2508,
+     "baslik": "Ansiklopedi"
+    },
+    "kapi": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 132,
+       "h": 38,
+       "txt": "Diyar Haritası"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 184
+    },
+    "kapi_zindan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 627
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "tr",
+   "zindan_metni": "Haftanın düzeni: Tez Ayak\nBitişine 6g 23sa\n\n\nYaratıkların hızı +12 · Yaratıkların kritik şansı +%10.\n\n\nZaferde ek ganimet: \n25 Örs Tozu\nDüzenler\nZindanlar enerji yerine günlük hak ya da anahtar ister. Düşmanlar seviyene göre kurulur. Yolu ilerlettikçe ödüller büyür.\nAvcı Seferi\nBugün 0/2\nYeraltı Ocağı\nSv. 30\nKül Kulesi\nKilitli · Sv. 65\nGök Yarığı\nSv. 35\nMühürlü Oda\nSv. 30\nAvcı Seferi\nOLASI GANİMET\nKaba Bileği Taşı\nİnce Bileği Taşı\nUsta Bileği Taşı\n\n10 dalga dayan; geçtiğin her dalga bir bileği t",
+   "etkinlik_metni": "DÜNYA BASKINI · KÜLLERİN TARİKATI\nKül Ağası Karadun\nCumartesi 00:00'a 4g 23sa\nOrtak hasar 0 / 3.200.000\nBaraj 0/3\n%33\n2.500 akçe\n2 İnce Bileği Taşı\n2 Tav Közü\n%66\n5.000 akçe\n3 İnce Bileği Taşı\n1 Mühür Taşı\n%100\n8.000 akçe\n1 Usta Bileği Taşı\n2 Mühür Taşı\n5 Tav Közü\nIrk katkısı\nKragmir %0 · 0 kişi\nElentha %0 · 0 kişi\nHafta sonu açılır\nBugün 0/3\nSaldır\nBaskın ve Köz kuralları\n\nBu hafta henüz kimse saldırmadı.\n\nTaş Yemini\n· haftalık ortak baskın\nİki halk, tek taş\nKragmir yoldaşlarınla aynı gruptasın",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "sancak",
+   "viewport": "880x406",
+   "lang": "en",
+   "ekranlar": {
+    "hub": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 262
+    },
+    "karakter": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 383,
+     "baslik": "Character"
+    },
+    "gorevler": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1636,
+     "baslik": "Quests"
+    },
+    "klan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 428,
+     "baslik": "Clan Hall"
+    },
+    "codex": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2657,
+     "baslik": "Codex"
+    },
+    "kapi": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 106,
+       "h": 38,
+       "txt": "Realm Map"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 175
+    },
+    "kapi_zindan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 625
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "en",
+   "zindan_metni": "This week's rotation: Swift Foot\nEnds in 6d 23h\n\n\nCreature Speed +12 · Creature Crit chance +10%.\n\n\nBonus loot on victory: \n25 Anvil Dust\nRotations\nDungeons cost daily entries or keys instead of energy. Enemies scale to your level. Rewards grow as you progress.\nHunter Expedition\nToday 0/2\nDeep Forge\nLv. 30\nAsh Tower\nLocked · Lv. 65\nSky Rift\nLv. 35\nSealed Chamber\nLv. 30\nHunter Expedition\nPOSSIBLE LOOT\nCoarse Whetstone\nFine Whetstone\nMaster Whetstone\n\nHold for 10 waves; every wave you clear gives ",
+   "etkinlik_metni": "WORLD RAID · ORDER OF ASHES\nAsh Lord Karadun\nUntil Saturday 00:00 4d 23h\nShared damage 0 / 3,200,000\nThreshold 0/3\n33%\n2,500 Akçe\n2 Fine Whetstones\n2 Tempering Ember\n66%\n5,000 Akçe\n3 Fine Whetstones\n1 Seal Stone\n100%\n8,000 Akçe\n1 Master Whetstone\n2 Seal Stones\n5 Tempering Ember\nRace contribution\nKragmir 0% · 0 players\nElentha 0% · 0 players\nOpens on weekends\nToday 0/3\nAttack\nRaid and Ember rules\n\nNo one has attacked this week yet.\n\nOath Stone\n· weekly shared raid\nTwo peoples, one stone\nYou are g",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "sancak",
+   "viewport": "667x375",
+   "lang": "tr",
+   "ekranlar": {
+    "hub": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 249
+    },
+    "karakter": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 383,
+     "baslik": "Karakter"
+    },
+    "gorevler": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1473,
+     "baslik": "Görevler"
+    },
+    "klan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 413,
+     "baslik": "Klan Karargâhı"
+    },
+    "codex": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2508,
+     "baslik": "Ansiklopedi"
+    },
+    "kapi": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 132,
+       "h": 38,
+       "txt": "Diyar Haritası"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 184
+    },
+    "kapi_zindan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 623
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "tr",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "sancak",
+   "viewport": "667x375",
+   "lang": "en",
+   "ekranlar": {
+    "hub": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 262
+    },
+    "karakter": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 383,
+     "baslik": "Character"
+    },
+    "gorevler": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1636,
+     "baslik": "Quests"
+    },
+    "klan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 442,
+     "baslik": "Clan Hall"
+    },
+    "codex": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2657,
+     "baslik": "Codex"
+    },
+    "kapi": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 106,
+       "h": 38,
+       "txt": "Realm Map"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 175
+    },
+    "kapi_zindan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 621
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "en",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "sancak",
+   "viewport": "412x915",
+   "lang": "tr",
+   "ekranlar": {
+    "hub": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 249
+    },
+    "karakter": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 376,
+     "baslik": "Karakter"
+    },
+    "gorevler": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1454,
+     "baslik": "Görevler"
+    },
+    "klan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 413,
+     "baslik": "Klan Karargâhı"
+    },
+    "codex": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2483,
+     "baslik": "Ansiklopedi"
+    },
+    "kapi": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 38,
+       "h": 132,
+       "txt": "Diyar Haritası"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 184
+    },
+    "kapi_zindan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 627
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "tr",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "sancak",
+   "viewport": "412x915",
+   "lang": "en",
+   "ekranlar": {
+    "hub": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 262
+    },
+    "karakter": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 376,
+     "baslik": "Character"
+    },
+    "gorevler": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1618,
+     "baslik": "Quests"
+    },
+    "klan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 428,
+     "baslik": "Clan Hall"
+    },
+    "codex": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2629,
+     "baslik": "Codex"
+    },
+    "kapi": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 38,
+       "h": 106,
+       "txt": "Realm Map"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 175
+    },
+    "kapi_zindan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 625
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "en",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "ocak",
+   "viewport": "880x406",
+   "lang": "tr",
+   "ekranlar": {
+    "hub": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 250
+    },
+    "karakter": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 3,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      }
+     ],
+     "textLen": 407,
+     "baslik": "Karakter"
+    },
+    "gorevler": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1473,
+     "baslik": "Görevler"
+    },
+    "klan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 409,
+     "baslik": "Klan Karargâhı"
+    },
+    "codex": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2508,
+     "baslik": "Ansiklopedi"
+    },
+    "kapi": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 132,
+       "h": 38,
+       "txt": "Diyar Haritası"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 184
+    },
+    "kapi_zindan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 627
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "tr",
+   "zindan_metni": "Haftanın düzeni: Tez Ayak\nBitişine 6g 23sa\n\n\nYaratıkların hızı +12 · Yaratıkların kritik şansı +%10.\n\n\nZaferde ek ganimet: \n25 Örs Tozu\nDüzenler\nZindanlar enerji yerine günlük hak ya da anahtar ister. Düşmanlar seviyene göre kurulur. Yolu ilerlettikçe ödüller büyür.\nAvcı Seferi\nBugün 0/2\nYeraltı Ocağı\nSv. 30\nKül Kulesi\nKilitli · Sv. 65\nGök Yarığı\nSv. 35\nMühürlü Oda\nSv. 30\nAvcı Seferi\nOLASI GANİMET\nKaba Bileği Taşı\nİnce Bileği Taşı\nUsta Bileği Taşı\n\n10 dalga dayan; geçtiğin her dalga bir bileği t",
+   "etkinlik_metni": "DÜNYA BASKINI · KÜLLERİN TARİKATI\nKül Ağası Karadun\nCumartesi 00:00'a 4g 23sa\nOrtak hasar 0 / 3.200.000\nBaraj 0/3\n%33\n2.500 akçe\n2 İnce Bileği Taşı\n2 Tav Közü\n%66\n5.000 akçe\n3 İnce Bileği Taşı\n1 Mühür Taşı\n%100\n8.000 akçe\n1 Usta Bileği Taşı\n2 Mühür Taşı\n5 Tav Közü\nIrk katkısı\nKragmir %0 · 0 kişi\nElentha %0 · 0 kişi\nHafta sonu açılır\nBugün 0/3\nSaldır\nBaskın ve Köz kuralları\n\nBu hafta henüz kimse saldırmadı.\n\nTaş Yemini\n· haftalık ortak baskın\nİki halk, tek taş\nElentha yoldaşlarınla aynı gruptasın",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "ocak",
+   "viewport": "880x406",
+   "lang": "en",
+   "ekranlar": {
+    "hub": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 263
+    },
+    "karakter": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 3,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      }
+     ],
+     "textLen": 407,
+     "baslik": "Character"
+    },
+    "gorevler": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1636,
+     "baslik": "Quests"
+    },
+    "klan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 441,
+     "baslik": "Clan Hall"
+    },
+    "codex": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2657,
+     "baslik": "Codex"
+    },
+    "kapi": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 106,
+       "h": 38,
+       "txt": "Realm Map"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 175
+    },
+    "kapi_zindan": {
+     "vw": 880,
+     "vh": 406,
+     "rot": false,
+     "sw": 880,
+     "cw": 880,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 625
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "en",
+   "zindan_metni": "This week's rotation: Swift Foot\nEnds in 6d 23h\n\n\nCreature Speed +12 · Creature Crit chance +10%.\n\n\nBonus loot on victory: \n25 Anvil Dust\nRotations\nDungeons cost daily entries or keys instead of energy. Enemies scale to your level. Rewards grow as you progress.\nHunter Expedition\nToday 0/2\nDeep Forge\nLv. 30\nAsh Tower\nLocked · Lv. 65\nSky Rift\nLv. 35\nSealed Chamber\nLv. 30\nHunter Expedition\nPOSSIBLE LOOT\nCoarse Whetstone\nFine Whetstone\nMaster Whetstone\n\nHold for 10 waves; every wave you clear gives ",
+   "etkinlik_metni": "WORLD RAID · ORDER OF ASHES\nAsh Lord Karadun\nUntil Saturday 00:00 4d 23h\nShared damage 0 / 3,200,000\nThreshold 0/3\n33%\n2,500 Akçe\n2 Fine Whetstones\n2 Tempering Ember\n66%\n5,000 Akçe\n3 Fine Whetstones\n1 Seal Stone\n100%\n8,000 Akçe\n1 Master Whetstone\n2 Seal Stones\n5 Tempering Ember\nRace contribution\nKragmir 0% · 0 players\nElentha 0% · 0 players\nOpens on weekends\nToday 0/3\nAttack\nRaid and Ember rules\n\nNo one has attacked this week yet.\n\nOath Stone\n· weekly shared raid\nTwo peoples, one stone\nYou are g",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "ocak",
+   "viewport": "667x375",
+   "lang": "tr",
+   "ekranlar": {
+    "hub": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 250
+    },
+    "karakter": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 3,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      }
+     ],
+     "textLen": 407,
+     "baslik": "Karakter"
+    },
+    "gorevler": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1473,
+     "baslik": "Görevler"
+    },
+    "klan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 402,
+     "baslik": "Klan Karargâhı"
+    },
+    "codex": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2508,
+     "baslik": "Ansiklopedi"
+    },
+    "kapi": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 132,
+       "h": 38,
+       "txt": "Diyar Haritası"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 184
+    },
+    "kapi_zindan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 623
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "tr",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "ocak",
+   "viewport": "667x375",
+   "lang": "en",
+   "ekranlar": {
+    "hub": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 263
+    },
+    "karakter": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 3,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      }
+     ],
+     "textLen": 407,
+     "baslik": "Character"
+    },
+    "gorevler": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1636,
+     "baslik": "Quests"
+    },
+    "klan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 441,
+     "baslik": "Clan Hall"
+    },
+    "codex": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2657,
+     "baslik": "Codex"
+    },
+    "kapi": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 106,
+       "h": 38,
+       "txt": "Realm Map"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 175
+    },
+    "kapi_zindan": {
+     "vw": 667,
+     "vh": 375,
+     "rot": false,
+     "sw": 667,
+     "cw": 667,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 621
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "en",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "ocak",
+   "viewport": "412x915",
+   "lang": "tr",
+   "ekranlar": {
+    "hub": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 250
+    },
+    "karakter": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 3,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      }
+     ],
+     "textLen": 400,
+     "baslik": "Karakter"
+    },
+    "gorevler": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1454,
+     "baslik": "Görevler"
+    },
+    "klan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 402,
+     "baslik": "Klan Karargâhı"
+    },
+    "codex": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2483,
+     "baslik": "Ansiklopedi"
+    },
+    "kapi": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 38,
+       "h": 132,
+       "txt": "Diyar Haritası"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 184
+    },
+    "kapi_zindan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 627
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "tr",
+   "page_errors": [],
+   "console_errors": []
+  },
+  {
+   "race": "ocak",
+   "viewport": "412x915",
+   "lang": "en",
+   "ekranlar": {
+    "hub": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 0,
+     "smallFontsSample": [],
+     "textLen": 263
+    },
+    "karakter": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 3,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      },
+      {
+       "fs": 9,
+       "txt": "E"
+      }
+     ],
+     "textLen": 400,
+     "baslik": "Character"
+    },
+    "gorevler": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 1618,
+     "baslik": "Quests"
+    },
+    "klan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 432,
+     "baslik": "Clan Hall"
+    },
+    "codex": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 2629,
+     "baslik": "Codex"
+    },
+    "kapi": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 1,
+     "smallTargetsSample": [
+      {
+       "tag": "BUTTON",
+       "cls": "btn sm sf-diyar",
+       "a": "diyarMap",
+       "w": 38,
+       "h": 106,
+       "txt": "Realm Map"
+      }
+     ],
+     "smallFontCount": 1,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      }
+     ],
+     "textLen": 175
+    },
+    "kapi_zindan": {
+     "vw": 412,
+     "vh": 915,
+     "rot": true,
+     "sw": 412,
+     "cw": 412,
+     "overflowX": false,
+     "smallTargetCount": 0,
+     "smallTargetsSample": [],
+     "smallFontCount": 11,
+     "smallFontsSample": [
+      {
+       "fs": 0,
+       "txt": "✕"
+      },
+      {
+       "fs": 0,
+       "txt": "1"
+      },
+      {
+       "fs": 0,
+       "txt": "2"
+      },
+      {
+       "fs": 0,
+       "txt": "3"
+      },
+      {
+       "fs": 0,
+       "txt": "4"
+      },
+      {
+       "fs": 0,
+       "txt": "5"
+      },
+      {
+       "fs": 0,
+       "txt": "6"
+      },
+      {
+       "fs": 0,
+       "txt": "7"
+      }
+     ],
+     "textLen": 625
+    }
+   },
+   "adim_hatalari": {},
+   "html_lang": "en",
+   "page_errors": [],
+   "console_errors": []
+  }
+ ],
+ "hatalar": []
+}
