@@ -1,0 +1,17 @@
+id	onem	sahip	durum	kanit	kabul
+P8U-001	P2	Opus/Fable F07	Kanıt riski; KSU-02/03 alias	REV03 TUR01; Opus KSU	Etkin tüm yayın manifesti; eski port ve farklı JS/CSS/asset negatif test
+P8U-002	P2 aday	Fable F05; Astra yerleşim	VM FAIL; canlı açık	TUR12 calendar_bonus 18/2	Takvim daily sekmesi, alternatif girişler; erişilemezlik otomatik hüküm değil
+P8U-003	P2	Fable F05	VM+dispatch FAIL	TUR13 hisar_routes 6/8	Sunucu saati, pencere ± ofset, doğru hak ve düğme; HSR tekrar değil
+P8U-004	P2	Koordinatör	Yönetişim açık	REV03 TUR01	Nihai gerçek katkı matrisi; kendi katkısına bağımsız kabul yok
+P8U-005	P3	Fable F05; Astra yerleşim	VM+dispatch FAIL	TUR12 calendar_bonus 6/4	0/6/7/10 ve toplu sonrası doğru rozet, düşük seviye ve iki dil/halk
+P8U-006	P3	Fable F05	VM FAIL	TUR11 quest_go 20/28; TUR14 m60 4/8	m02/m03 eq/stat, m14 buy, m38 sell/ilan, m60 Olağan; Git/izleme ve önceki sekme/kademe; F01 ayrı
+P8U-007	P2	Fable F02/F05	Dispatch/VM FAIL; Neon ETK-01	REV03 TUR02 stale_claim; TUR08 stale_cancel 0/2	Eski/eksik claim/cancel ID yeni kayda dokunmasın, doğru makbuz ve geçerli erken dönüş; iki istemci
+GPT2-001	P3	Fable F05	İzole handler; canlı açık	TUR03 async_ux_model	Geri/B/yeniden aç, geç/hata yanıt doğru bağlam; null TypeError yok
+GPT2-002	P3	Fable F05	İzole handler; canlı açık	TUR03 async_ux_model	HUD/tam sohbet; yeni taslak geç başarı/hata yanıtında korunur
+GPT2-003	P3	Fable F05	VM+dispatch FAIL	TUR04 zafer_reset_ui	Gün sınırı açık modal, yeni hak, doğru sayaç ve tek ödül
+GPT2-004	P3	Fable F05	VM+dispatch FAIL	TUR05 destan_pending_ui	Vazgeç/geri/başka bölümde geç yanıt savaş açmasın; geçerli yeniden giriş
+GPT2-005	P2	Fable F02/F05	VM+dispatch FAIL	TUR06 market_filter 2/3	60/61/200/201 ilan; arama/tür/fiyat/yeni sıra/sayfa, süresi dolmuş ilan
+GPT2-006	P2	Fable F02/F05	VM+dispatch FAIL	TUR06 karaborsa_stale 0/2	Eski dönem/teklif/fiyat kimliği reddi, masrafsız; yeni onay/bakiye/çanta
+GPT2-007	P2	Fable F05	Dispatch FAIL	TUR07 rank_filter 12/8	Irkım filtre kesimden önce; 29/30/59/60, genel/günlük ve ölçülmeyen hafta/ay/klan
+GPT2-008	P3	Fable F05	VM+dispatch FAIL	TUR13 hisar_routes 8/6	Sonuçlandırma evresi 20:30–20:45, sonraki hafta ayrımı; P8U-003 ayrı neden aday
+GPT2-009	P3	Fable F05	VM+dispatch FAIL	TUR13 tab_reload 4/2	Gecikmiş Genel yanıtı Hisar verisini ezmesin; aynı sekme reload/başka pencere/hata
