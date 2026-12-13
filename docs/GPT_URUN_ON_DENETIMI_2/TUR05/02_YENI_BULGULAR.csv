@@ -1,0 +1,2 @@
+id,onem,durum,sorumlu,kaynak,senaryo,beklenen,gercek,kanit
+GPT2-004,P3,VM+DISPATCH FAIL / CANLI BLOCKED,Fable,ui-destan.js:75/86/88-98,VII son run yaniti beklerken Vazgec,Iptalden sonra otomatik savas yok,Gecikmis yanit battle.mode=destan ref=7 baslatir,ham/destan_pending_ui.jsonl
