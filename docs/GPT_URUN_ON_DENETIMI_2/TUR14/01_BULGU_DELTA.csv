@@ -1,0 +1,3 @@
+id,pass,fail,durum,kapsam
+P8U-006-TIER,4,8,VM_FAIL_CANLI_ACIK,m60 Git ve izleme normal yildiz hedefi onceki kademe 0/1/2 iki halk
+KALAN_60_MQ,780,0,VM_HEDEF_KONTROLU,60 dugum iki halk kilit/alindi/seviye/rota; hedef icinde DOM degil
