@@ -215,7 +215,8 @@ async function main() {
       const raw = psql(`SELECT id, state FROM dd_players WHERE name_key='${nk}';`);
       const [id, stS] = raw.split('|');
       const st = JSON.parse(stS);
-      Object.assign(st, { lvl: 45, akce: 500000, yakut: 5000, energy: 120, tut: { s: 12, f: { pot: 1, bar: 1, buy: 1, worm: 1, q: 1 }, end: true }, stages: { '1-1': 3 }, ...extra });
+      Object.assign(st, { lvl: 50, // devir: Kristal Nobeti Sv46'da acilir
+  akce: 500000, yakut: 5000, energy: 120, tut: { s: 12, f: { pot: 1, bar: 1, buy: 1, worm: 1, q: 1 }, end: true }, stages: { '1-1': 3 }, ...extra });
       const js = JSON.stringify(st).replace(/'/g, "''");
       psql(`UPDATE dd_players SET state='${js}', ver=ver+1 WHERE id=${Number(id)};`);
     };

@@ -1,0 +1,24 @@
+{"action":"clan.create","status":200,"ok":true,"code":null,"req":{"type":"clan.create"},"sample":"{\"id\":\"fad68f2278c3a1f7\"}"}
+{"action":"hisar.view","status":200,"ok":true,"code":null,"req":{"type":"hisar.view"},"sample":"{\"f\":\"sancak\",\"name\":\"Yelkaya Hisarı\",\"owner\":null,\"ownerAllies\":0,\"win\":{\"start\":1797094800000,\"end\":1797096600000,\"resolveAt\":1797097500000,\"open\":false},\"tries\":{\"used\":0,\"max\":5},\"live\":null,\"last\":{\"week\":2970,\"top\""}
+{"action":"mail.nation","status":200,"ok":true,"code":null,"req":{"type":"mail.nation"},"sample":"{\"ok\":1}"}
+{"action":"battle.start","status":200,"ok":true,"code":null,"req":{"type":"battle.start","stage":"1-1"},"sample":"{\"battle\":{\"id\":1,\"mode\":\"stage\",\"ref\":\"1-1\",\"seed\":2562888684,\"party\":[{\"key\":\"h0\",\"cls\":\"warrior\",\"specPath\":null,\"name\":\"Act213San\",\"lvl\":50,\"weak\":null,\"ccRes\":0,\"maxHp\":3572,\"atk\":243,\"mag\":0,\"def\":170,\"fire\":0,\"bol"}
+{"action":"battle.act","status":200,"ok":true,"code":null,"req":{"type":"battle.act","id":1,"i":0},"sample":"{\"nz\":3249322772,\"i\":0}"}
+{"action":"battle.abandon","status":200,"ok":true,"code":null,"req":{"type":"battle.abandon","id":1},"sample":"{}"}
+{"action":"nobet.view","status":200,"ok":true,"code":null,"req":{"type":"nobet.view"},"sample":"{\"br\":\"low\",\"start\":1796817600000,\"key\":\"low:1796817600000\",\"regAt\":1796817300000,\"end\":1796818500000,\"phase\":\"reg\",\"minute\":0,\"waves\":0,\"of\":55,\"buffs\":0,\"boss\":false,\"bossReady\":false,\"won\":false,\"lost\":true,\"over\":tru"}
+{"action":"nobet.join","status":200,"ok":true,"code":null,"req":{"type":"nobet.join"},"sample":"{\"ok\":1,\"start\":1796817600000}"}
+{"action":"nobet.sync","status":200,"ok":true,"code":null,"req":{"type":"nobet.sync"},"sample":"{\"boss\":false,\"over\":false,\"failed\":false}"}
+{"action":"coop.view","status":200,"ok":false,"code":"no-room","req":{"type":"coop.view"},"sample":"{\"ok\":false,\"code\":\"no-room\",\"message\":\"Savaş odası bulunamadı.\"}"}
+{"action":"nobet.leave","status":200,"ok":true,"code":null,"req":{"type":"nobet.leave"},"sample":"{\"ok\":1}"}
+{"action":"ad.claim","status":200,"ok":false,"code":"ads-off","req":{"type":"ad.claim"},"sample":"{\"ok\":false,\"code\":\"ads-off\",\"message\":\"Reklam ödülleri şu an kapalı.\"}"}
+{"action":"idle.collect","status":200,"ok":false,"code":"removed","req":{"type":"idle.collect"},"sample":"{\"ok\":false,\"code\":\"removed\",\"message\":\"Çırak oyundan kaldırıldı.\"}"}
+{"action":"anvil.craft","status":200,"ok":false,"code":"bad-craft","req":{"type":"anvil.craft"},"sample":"{\"ok\":false,\"code\":\"bad-craft\",\"message\":\"bad-craft\"}"}
+{"action":"anvil.reforge","status":200,"ok":false,"code":"no-item","req":{"type":"anvil.reforge"},"sample":"{\"ok\":false,\"code\":\"no-item\",\"message\":\"no-item\"}"}
+{"action":"upkeep.buy","status":200,"ok":false,"code":"bad-tier","req":{"type":"upkeep.buy"},"sample":"{\"ok\":false,\"code\":\"bad-tier\",\"message\":\"Böyle bir bakım yok.\"}"}
+{"action":"mastery.up","status":200,"ok":false,"code":"removed","req":{"type":"mastery.up"},"sample":"{\"ok\":false,\"code\":\"removed\",\"message\":\"Ustalık kaldırıldı.\"}"}
+{"action":"arena.list","status":200,"ok":true,"code":null,"req":{"type":"arena.list"},"sample":"{\"opp\":[{\"name\":\"SarpŞahin\",\"faction\":\"ocak\",\"lvl\":39,\"power\":1593,\"il\":17,\"rating\":967,\"units\":[{\"cls\":\"warrior\",\"wm\":{\"fx\":null,\"weapon\":\"axe\",\"plus\":1,\"g\":0,\"shield\":false,\"ap\":0,\"ag\":0},\"faction\":\"ocak\"}]},{\"name\":\"D"}
+{"action":"baskin.view","status":200,"ok":true,"code":null,"req":{"type":"baskin.view"},"sample":"{\"week\":2971,\"open\":false,\"start\":1797022800000,\"end\":1797195600000,\"target\":3200000,\"total\":0,\"tier\":0,\"bars\":[33,66,100],\"dmg\":{\"ocak\":0,\"sancak\":0},\"n\":{\"ocak\":0,\"sancak\":0},\"top\":[],\"me\":null,\"tries\":3,\"used\":0,\"day\""}
+{"action":"ann.feed","status":200,"ok":true,"code":null,"req":{"type":"ann.feed"},"sample":"{\"list\":[],\"pin\":{\"id\":\"ruler:2971:sancak\",\"k\":\"ruler\",\"text\":\"Yeni Elentha Başbuğu: Act213San\",\"at\":1796814000000,\"f\":\"sancak\",\"pinAt\":1796814000000},\"now\":1796817420000}"}
+{"action":"feud.list","status":200,"ok":true,"code":null,"req":{"type":"feud.list"},"sample":"{\"feud\":[]}"}
+{"action":"chat.peek","status":200,"ok":true,"code":null,"req":{"type":"chat.peek"},"sample":"{\"msgs\":[],\"unread\":0,\"title\":\"champ\",\"req\":0}"}
+{"action":"online.tick","status":200,"ok":true,"code":null,"req":{"type":"online.tick"},"sample":"{\"ms\":0,\"got\":[]}"}
+{"action":"ally.list","status":200,"ok":true,"code":null,"req":{"type":"ally.list"},"sample":"{\"clans\":[]}"}
