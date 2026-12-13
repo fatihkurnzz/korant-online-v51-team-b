@@ -1,5 +1,4 @@
-import { kitUrl } from './astra.js';
-import { r4Url as astraUrl } from './rev04.js';
+import { heroBust } from './astra.js';
 import { dailyBonusReady } from '../shared/meta.js';
 // Hesap açılışı ve Vahran Sınırı (ana üs). Yerleşim yataydır:
 //  - meydanın ortasında Kapı (portal), çevresinde dokunulabilir binalar
@@ -347,10 +346,10 @@ export function showHub() {
 }
 ACT.hub = showHub;
 function renderEnergy() {
-  const el = $('#enr'); if (!el) return;
+  const el = $('#enr');
   const { e, left } = energyNow();
   const h = `<b>${e}/${ENERGY.max}</b>${left ? `<small>${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}</small>` : ''}`;
-  if (el._h !== h) { el._h = h; el.innerHTML = h; }
+  if (el && el._h !== h) { el._h = h; el.innerHTML = h; }
   for (const x of hud.querySelectorAll('.s2-enr')) x.textContent = `${e}/${ENERGY.max}`; // 23 Kas: yeni ana ekran kapsülü
   if (P23() || SEHIR2) p23Tick();
 }
@@ -377,9 +376,7 @@ function v15Portre() {
   if (!S) return '';
   const c = S.char?.cls || clsOf(S, mainId(S)), av = String(S.avatar || '').split(':'), k = V15_SINIF[c];
   if (!k || (S.avatar && !(av[0] === 'h' && av[1] === c))) return '';
-  const key = c === 'mage' && S.char?.gender === 'm' ? 'buyucu_erkek' : c === 'priest' && S.char?.gender === 'f' ? 'sifaci_kadin' : '';
-  if (S.faction === 'ocak' && key && kitUrl('portre_kragmir_'+key+'_768')) return kitUrl('portre_kragmir_'+key+'_768');
-  const portre = astraUrl('kahraman:bust.'+S.faction+'.'+c+'.'+(S.char?.gender==='f'?'f':'m'));
+  const portre = heroBust(S.faction,c,S.char?.gender==='f'?'f':'m');
   if (portre) return portre;
   const u = v15Url(`portre-${k}-${S.char?.gender === 'f' ? 'kadin' : 'erkek'}`);
   if (!u) v15Yukle('portre'); // inince 'dd-v15' → HUD yeniden çizilir (aşağıda); ikinci çağrı olay yaymaz
@@ -404,6 +401,8 @@ function havaHtml(s2) {
 const havaBox = () => `<div class="p23-hv ${hvOpen ? 'open' : ''}">${havaHtml()}</div>`;
 /** Saat ve hava değişince kutuyu tazeler (elemanı değiştirmez; açık balon kapanmaz). */
 function p23Tick() {
+  const sky = hud.querySelector('[data-a="realmWeather"]');
+  if (sky) sky.textContent = WEATHER[weatherAt(now())].name;
   for (const el of hud.querySelectorAll('.p23-hv, .s2-hv')) {
     const h = el.classList.contains('k11-hv') ? k11Hava(el.classList.contains('k11-hvd')) : havaHtml(el.classList.contains('s2-hv')); if (el._h !== h) { el._h = h; el.innerHTML = h; }
     el.classList.toggle('open', hvOpen);
@@ -574,8 +573,15 @@ hooks.k11PostaN = n => { K11P.n = n; K11P.at = Date.now(); const e = document.ge
 /** Sohbet şeridinin v11 dokunma kutuları (bir kez eklenir): mesaj satırı (tam sohbet) ve sekme kümesi. */
 function k11Sohbet() {
   chatbar.dataset.region = 'sohbet_cercevesi';
-  if (chatbar.querySelector('.k11-kutu')) return;
-  chatbar.insertAdjacentHTML('beforeend', '<button class="k11-kutu" data-a="cbFull" aria-label="Sohbeti aç"></button><button class="k11-kume" data-a="k11Kume" data-k="sekme" aria-label="Sohbet kanalı seç" hidden></button>');
+  const messages = chatbar.querySelector('.cb-msgs');
+  if (messages) {
+    messages.setAttribute('role','button');
+    messages.setAttribute('aria-label','Sohbeti aç');
+    messages.tabIndex = 0;
+    messages.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); messages.click(); }
+    };
+  }
 }
 function k11Html(pts, qr) {
   const t = myTier(), need = xpNeed(S.lvl), xp = need > 0 ? Math.max(0, Math.min(100, 100 * S.xp / need)) : 0, f = S.faction === 'ocak' ? 'ocak' : 'sancak';
@@ -587,7 +593,7 @@ function k11Html(pts, qr) {
   return `<div class="k11hud realm" data-irk="${f}">
     <div class="r-profile" data-region="karakter_karti">
       <button data-a="profile" class="r-face k11h-pf" aria-label="Profil">${v15PortreImg() || avatarImg('ava')}</button>
-      <button data-a="profile" class="r-name"><strong>${esc(S.name)}</strong> Sv.${S.lvl}<br>⚔ Güç ${fmt(partyPower(S))}
+      <button data-a="profile" class="r-name"><strong>${esc(S.name)}</strong><span>Sv.${S.lvl}</span><br>⚔ ${fmt(partyPower(S))}
       <i style="--progress:${xp}%"></i></button>
       <button data-a="premium" class="r-prem">Premium${t ? ' '+t : ''}</button>
     </div>

@@ -269,8 +269,8 @@ function s2Pos(id) {
 // K03/K04 · 2720×1530 temiz sahne ile aynı normalize koordinat sistemi.
 export const k11On = () => { try { return !/[?&]k11=0/.test(location.search) && localStorage.getItem('dd_k11') !== '0'; } catch { return true; } };
 const S2_IRK11 = {
-  sancak: { mine:[10,33],anvil:[29,28],han:[14,58],zaferAniti:[33,76],monument:[50,40],portal:[50,86],iksir:[65,22],karaborsa:[71,55],wheel:[89,25],ahir:[89,61],clanhq:[42,18],king:[50,11] },
-  ocak: { mine:[10,44],anvil:[29,44],han:[13,59],zaferAniti:[32,75],monument:[50,51],portal:[50,85],iksir:[65,45],karaborsa:[71,67],wheel:[88,48],ahir:[86,81],clanhq:[41,18],king:[50,10] }
+  sancak: { mine:[10,33],anvil:[29,28],han:[14,58],zaferAniti:[33,76],monument:[50,40],portal:[50,86],iksir:[65,22],karaborsa:[71,55],wheel:[89,25],ahir:[89,61],clanhq:[58,12],king:[43,12] },
+  ocak: { mine:[10,44],anvil:[29,44],han:[13,59],zaferAniti:[32,75],monument:[50,51],portal:[50,85],iksir:[65,45],karaborsa:[71,67],wheel:[88,48],ahir:[86,81],clanhq:[58,12],king:[43,12] }
 };
 let s2k11 = false;
 function s2Layout() {

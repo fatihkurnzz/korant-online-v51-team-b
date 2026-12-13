@@ -72,9 +72,15 @@ function open() {
     <div class="vz-hero" id="vzhero" aria-hidden="true"><img alt="" draggable="false"></div>
     <h1 class="vz-title"><span>Karakter Oluştur</span></h1>
     <div class="vz-meta"><span class="vz-lang" translate="no">${LANG_KEYS.map(k => `<button data-o="lang" data-l="${k}" class="${lang() === k ? 'on' : ''}" lang="${k}">${k.toUpperCase()}</button>`).join('')}</span><span class="vz-slots" title="${LOCAL ? 'Karakterler bu cihazda saklanır.' : ''}">Hesap ${n}/${ACC?.max || CHAR.slots}</span></div>
-    <section class="vz-side" aria-label="Taraf seç"><h2 class="vz-h">Taraf Seç</h2><div class="vz-banners" id="olzl" role="radiogroup"></div></section>
-    <nav class="vz-faces" id="vzfaces" role="radiogroup" aria-label="Yüz"></nav>
-    <section class="vz-right" aria-label="Sınıf ve görünüm"><div id="olzr"></div></section>
+    <section class="forge-left" aria-label="Halk ve sınıf">
+      <h2>Halk Seç</h2><div id="olzl" role="radiogroup" aria-label="Halk"></div>
+      <div id="forge-class"></div>
+    </section>
+    <section class="forge-right" aria-label="Görünüm">
+      <div class="forge-tabs"><button data-o="appearance" data-v="look" aria-pressed="true">Görünüm</button><button data-o="appearance" data-v="faces" aria-pressed="false">Yüzler</button></div>
+      <div id="forge-look"></div>
+      <nav hidden id="vzfaces" role="radiogroup" aria-label="Yüz"></nav>
+    </section>
     <button class="vz-back" data-o="back"><i aria-hidden="true">←</i><span>Geri</span></button>
     <div class="vz-name"><label><i class="vz-quill" aria-hidden="true"></i><input type="text" id="olzname" maxlength="${CHAR.name.max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter Adı" aria-label="Karakter adı" value="${esc(CR.name)}" data-enter="olzCreate"></label>
       <button class="vz-dice" data-o="dice" id="olzdice" aria-label="Rastgele ad" title="Rastgele ad"></button>
@@ -101,6 +107,11 @@ function onClick(e) {
   hooks.sfx?.('tap', 'olz'); wake();
   const d = b.dataset, L = CR.look;
   switch (d.o) {
+    case 'appearance':
+      $('#vzfaces').hidden = d.v !== 'faces';
+      $('#forge-look').hidden = d.v === 'faces';
+      for (const tab of V.box.querySelectorAll('[data-o=appearance]')) tab.setAttribute('aria-pressed',String(tab === b));
+      return;
     case 'race': if (NF?.closed === d.v) return toast(FULL_TEXT); if (CR.race === d.v) return; CR.race = d.v; Object.assign(CR, SIDE_DEF[d.v]); CR.look.hair = lookDefault(CR.race, CR.cls, CR.gender).hair; applyFactionNames(CR.race); fitLook(false); redraw(); return;
     case 'cls': if (CR.cls === d.v) return; CR.cls = d.v; drawR(); hero(); return;
     case 'gender': if (CR.gender === d.v) return; CR.gender = d.v; CR.look.hair = lookDefault(CR.race, CR.cls, CR.gender).hair; fitLook(true); drawF(); drawR(); hero(); return;
@@ -129,20 +140,20 @@ function drawL() {
 function drawF() {
   const el = $('#vzfaces'); if (!el) return;
   const O = lookOptions(CR.race, CR.gender).face;
-  el.innerHTML = O.map(f => `<button class="vz-face ${CR.look.face === f ? 'on' : ''}" data-o="face" data-v="${f}" role="radio" aria-checked="${CR.look.face === f}" title="${esc(faceName(CR.race, f))}" aria-label="Yüz: ${esc(faceName(CR.race, f))}"><img src="${yuzUrl(CR.race, CR.gender, f) || ''}" alt="" draggable="false"></button>`).join('');
+  el.innerHTML = O.map(f => `<button class="forge-face ${CR.look.face === f ? 'on' : ''}" data-o="face" data-v="${f}" role="radio" aria-checked="${CR.look.face === f}" title="${esc(faceName(CR.race, f))}" aria-label="Yüz: ${esc(faceName(CR.race, f))}"><img src="${yuzUrl(CR.race, CR.gender, f) || ''}" alt="" draggable="false"></button>`).join('');
 }
 // ---------- Sağ: sınıf, cinsiyet, görünüm ----------
-const stepRow = (k, label, body, i, n) => `<div class="vz-row"><span class="vz-lab">${label}</span><button data-o="step" data-k="${k}" data-d="-1" aria-label="${label}: önceki">◀</button><b>${body}</b><button data-o="step" data-k="${k}" data-d="1" aria-label="${label}: sonraki">▶</button>${n ? `<small class="vz-n">${i + 1}/${n}</small>` : ''}</div>`;
+const stepRow = (k, label, body, i, n) => `<div class="forge-row" data-key="${k}"><span class="forge-label">${label}</span><button data-o="step" data-k="${k}" data-d="-1" aria-label="${label}: önceki">◀</button><b>${body}</b><button data-o="step" data-k="${k}" data-d="1" aria-label="${label}: sonraki">▶</button>${n ? `<small class="forge-count">${i + 1}/${n}</small>` : ''}</div>`;
 const pill = c => `<i class="vz-pill" style="--c:${c}" title="${esc(colorName(c))}"></i>`;
 function drawR() {
-  const el = $('#olzr'); if (!el) return;
+  const el = $('#forge-class'); if (!el) return;
   const L = CR.look, O = lookOptions(CR.race, CR.gender), orc = CR.race === 'ocak';
-  el.innerHTML = `<h2 class="vz-h">Sınıf Seç</h2>
-    <div class="vz-cls" role="radiogroup" aria-label="Sınıf">${CLS_ORDER.filter(k => CLASS_KEYS.includes(k)).map(k => `<button class="${CR.cls === k ? 'on' : ''}" data-o="cls" data-v="${k}" role="radio" aria-checked="${CR.cls === k}" title="${esc(CLASSES[k].role || '')}"><i class="vz-ci" data-c="${k}" aria-hidden="true">${IC[k] || ''}</i><span>${CLASSES[k].name}</span></button>`).join('')}</div>
-    <h2 class="vz-h vz-h2">Cinsiyet</h2>
-    <div class="vz-gen" role="radiogroup" aria-label="Cinsiyet">${[['m', '♂', 'Erkek'], ['f', '♀', 'Kadın']].map(([g, s, n]) => `<button class="${CR.gender === g ? 'on' : ''}" data-o="gender" data-v="${g}" role="radio" aria-checked="${CR.gender === g}" aria-label="${n}" title="${n}">${s}</button>`).join('')}</div>
-    <h2 class="vz-h vz-h2">Görünüm</h2>
-    <div class="vz-look">
+  el.innerHTML = `<h2>Sınıf Seç</h2>
+    <div class="forge-classes" role="radiogroup" aria-label="Sınıf">${CLS_ORDER.filter(k => CLASS_KEYS.includes(k)).map(k => `<button class="${CR.cls === k ? 'on' : ''}" data-o="cls" data-v="${k}" role="radio" aria-checked="${CR.cls === k}" title="${esc(CLASSES[k].role || '')}"><i class="vz-ci" data-c="${k}" aria-hidden="true">${IC[k] || ''}</i><span>${CLASSES[k].name}</span></button>`).join('')}</div>
+    <h2>Cinsiyet</h2>
+    <div class="forge-gender" role="radiogroup" aria-label="Cinsiyet">${[['m', '♂', 'Erkek'], ['f', '♀', 'Kadın']].map(([g, s, n]) => `<button class="${CR.gender === g ? 'on' : ''}" data-o="gender" data-v="${g}" role="radio" aria-checked="${CR.gender === g}" aria-label="${n}" title="${n}">${s} ${n}</button>`).join('')}</div>
+    `;
+  $('#forge-look').innerHTML = `<div class="forge-options">
       ${stepRow('face', 'Yüz', esc(faceName(CR.race, L.face)), O.face.indexOf(L.face), O.face.length)}
       ${stepRow('hair', 'Saç Stili', esc(hairName(L.hair)), O.hair.indexOf(L.hair), O.hair.length)}
       ${stepRow('hairColor', 'Saç Rengi', pill(L.hairColor))}
@@ -168,11 +179,11 @@ function hero() {
 function placeHero() {
   const B = V.box, h = B?.querySelector('#vzhero'); if (!h || !B.offsetWidth) return;
   const W = B.offsetWidth, H = B.offsetHeight, bx = sprBox(CR.race, CR.cls, CR.gender) || [0, 0, 512, 768];
-  const u = Math.min(H / 406, W / 880);
-  const { foot, top } = p23On() ? p23Fit(H, W) : { foot: H * 0.835, top: H * 0.085 };
-  const room = W - 2 * 205 * u; // sol sancak + portre sütunu ile sağ panel arası
+
+  const foot = H - Math.max(66, H * .17), top = Math.max(44, H * .115);
+  const room = W * .36; // sol sancak + portre sütunu ile sağ panel arası
   let s = (foot - top) / (bx[3] - bx[1]); s = Math.min(s, Math.max(120, room) / (bx[2] - bx[0]));
-  const cx = W * 0.5 - (p23On() ? 0 : 4 * u); // P23: karakter ve mühür tam ortada (daire merkezi x=440)
+  const cx = W * .5; // P23: karakter ve mühür tam ortada (daire merkezi x=440)
   h.style.cssText = `width:${512 * s}px;height:${768 * s}px;left:${cx - ((bx[0] + bx[2]) / 2) * s}px;top:${foot - bx[3] * s}px`;
 }
 

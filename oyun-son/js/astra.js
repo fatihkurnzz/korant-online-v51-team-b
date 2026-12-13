@@ -60,3 +60,9 @@ async function kitLoad() {
   st.textContent='html{'+groups.ortak.concat(groups.sancak).join(';')+'}html[data-faction=ocak]{'+groups.ocak.join(';')+'}';
   document.head.append(st);
 }
+
+export function heroBust(faction, cls, gender) {
+  const key = cls === 'mage' && gender === 'm' ? 'buyucu_erkek' : cls === 'priest' && gender === 'f' ? 'sifaci_kadin' : '';
+  const retouch = faction === 'ocak' && key && kitUrl('portre_kragmir_'+key+'_768');
+  return retouch || r4Url('kahraman:bust.'+faction+'.'+cls+'.'+gender);
+}
