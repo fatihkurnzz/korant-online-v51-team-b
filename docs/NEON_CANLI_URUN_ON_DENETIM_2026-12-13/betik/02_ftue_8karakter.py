@@ -408,6 +408,9 @@ def run_one_character(browser, idx, race, cls, user, passwd, char_name, is_new_a
                 if click_if_visible(page, '#modal [data-a="kxEquip"]'):
                     page.wait_for_timeout(450)
                     continue
+                if click_if_visible(page, '#modal button[data-a="dlgNext"]'):  # devir eki: NPC diyalogu kapatilmadan ilerletilir
+                    page.wait_for_timeout(450)
+                    continue
                 if click_if_visible(page, '#modal [data-a="closeModal"], #modal .mx'):
                     page.wait_for_timeout(350)
                     continue
