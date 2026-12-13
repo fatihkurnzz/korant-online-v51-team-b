@@ -1,0 +1,4 @@
+{"case":"support_reply_back","sentTicket":"A","view":"list","error":"Cannot read properties of null (reading 'id')","scope":"isolated_handler"}
+{"case":"support_reply_switch","sentTicket":"A","reopenedTicket":"B","scope":"isolated_handler"}
+{"case":"chat_draft_loss","handler":"cbSend","sent":"ilk mesaj","typedWhilePending":"ikinci taslak","after":"","scope":"isolated_handler"}
+{"case":"chat_draft_loss","handler":"chSend","sent":"ilk mesaj","typedWhilePending":"ikinci taslak","after":"","scope":"isolated_handler"}
