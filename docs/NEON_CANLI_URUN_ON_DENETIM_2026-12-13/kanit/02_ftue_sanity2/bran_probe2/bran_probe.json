@@ -1,0 +1,353 @@
+{
+ "basla": {
+  "labels": [
+   {
+    "id": "clanhq",
+    "vis": true,
+    "txt": "Kral Otağı"
+   },
+   {
+    "id": "anvil",
+    "vis": true,
+    "txt": "Örs"
+   },
+   {
+    "id": "mine",
+    "vis": true,
+    "txt": "Maden"
+   },
+   {
+    "id": "iksir",
+    "vis": true,
+    "txt": "İksir ve Parşömen"
+   },
+   {
+    "id": "wheel",
+    "vis": true,
+    "txt": "Kader Çarkı"
+   },
+   {
+    "id": "monument",
+    "vis": true,
+    "txt": "Taş Yemini"
+   },
+   {
+    "id": "han",
+    "vis": true,
+    "txt": "Han"
+   },
+   {
+    "id": "ahir",
+    "vis": true,
+    "txt": "Ahır"
+   },
+   {
+    "id": "zaferAniti",
+    "vis": true,
+    "txt": "Zafer Anıtı"
+   },
+   {
+    "id": "portal",
+    "vis": true,
+    "txt": "Işınlanma Kapısı"
+   },
+   {
+    "id": "karaborsa",
+    "vis": true,
+    "txt": "Karaborsa"
+   },
+   {
+    "id": "king",
+    "vis": true,
+    "txt": "Kral Edran"
+   },
+   {
+    "id": "me",
+    "vis": false,
+    "txt": "ElSavas"
+   }
+  ],
+  "tut": "Prenses Lira\nAdım 7/12\n\nIşınlanma Kapısı’na dokun, Yemin Pazarı’nı seç.",
+  "hole": true,
+  "carsiBtn": [],
+  "scene": null,
+  "hub2d": true,
+  "blk": [
+   "left: 0px; top: 0px; width: 880px; height: 207.5px;",
+   "left: 0px; top: 261.5px; width: 880px; height: 144.5px;",
+   "left: 0px; top: 207.5px; width: 444.922px; height: 54px;",
+   "left: 562.078px; top: 207.5px; width: 317.922px; height: 54px;"
+  ]
+ },
+ "pazar_modal": [
+  [
+   "closeModal",
+   "✕"
+  ],
+  [
+   "gateCapital",
+   "Elentha Ak Kuleleri\nIrkının ba"
+  ],
+  [
+   "gateCarsi",
+   "Yemin Pazarı\nSilah, zırh, takı"
+  ],
+  [
+   "gateKlan",
+   "Klan toprağı\nBir klana katılın"
+  ]
+ ],
+ "carsi_ornek": [
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  },
+  {
+   "child": true,
+   "vis": true,
+   "cls": "blabel s2 s2y  s2-child",
+   "r": [
+    346,
+    248,
+    79
+   ],
+   "tut": "Biri sana sesleniyor! Koşarak gelen Küçük Bran’ya dokun.",
+   "win": null,
+   "modal": false,
+   "hole": "left: 340.648px; top: 243px; width: 88.7031px; height: 54px; border-radius: 18px;",
+   "ids": "c_silah,pazar,karaborsa,yashka,portal,merchant,child"
+  }
+ ],
+ "child_click": "ok",
+ "after_child": {
+  "modal": [
+   "closeModal",
+   "dlgNext",
+   "dlgNext",
+   "dlgNext"
+  ],
+  "tut": "Prenses Lira\nAdım 7/12\n\nPencereyi kapat: Küçük Bran sana sesleniyor."
+ },
+ "pageerrors": []
+}

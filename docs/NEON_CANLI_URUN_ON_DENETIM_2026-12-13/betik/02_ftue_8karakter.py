@@ -511,7 +511,19 @@ def run_one_character(browser, idx, race, cls, user, passwd, char_name, is_new_a
                                 page.locator('#page .kx-slot[data-s="wr"]').wait_for(state='visible', timeout=10000)
                                 click_if_visible(page, '#page [data-a="kxF"][data-id="weapon"]')
                                 page.wait_for_timeout(250)
-                                picks = page.locator('#page [data-a="kxPick"]')
+                                # devir duzeltmesi: ogretici adimi yalniz satin alinan silah (tut.f.buyId) kusaninca kapanir;
+                                # PG durumundan buyId okunur ve once o esya denenir (KURTARMALI etiketi korunur).
+                                buy_id = None
+                                try:
+                                    _q = subprocess.run(['env', 'PGPASSWORD=korant_audit', 'psql', '-h', '127.0.0.1', '-U', 'korant_audit', '-d', 'korant_neon_audit', '-tAc',
+                                                         f"select (state::jsonb)->'tut'->'f'->>'buyId' from dd_players where name_key = lower('{char_name}')"],
+                                                        capture_output=True, text=True, timeout=10)
+                                    buy_id = (_q.stdout.strip() or None)
+                                except Exception:
+                                    buy_id = None
+                                result['recovery_buy_id'] = buy_id
+                                picks = page.locator(f'#page [data-a="kxPick"][data-id="{buy_id}"]') if buy_id and page.locator(f'#page [data-a="kxPick"][data-id="{buy_id}"]').count() else page.locator('#page [data-a="kxPick"]')
+                                result['recovery_pick_by_buy_id'] = bool(buy_id) and picks.count() > 0 and picks.first.get_attribute('data-id') == buy_id
                                 equipped_ok = False
                                 for pi in range(picks.count() - 1, -1, -1):
                                     picks.nth(pi).click()
@@ -549,6 +561,15 @@ def run_one_character(browser, idx, race, cls, user, passwd, char_name, is_new_a
                 click_if_visible(page, '#win [data-a="closeWin"]')
                 page.wait_for_timeout(350)
                 continue
+
+            # devir eki: NPC diyalog modali (Bran) -> once 'Goreve cik', yoksa 'Ileri'
+            if st['modalVis'] and not st['battleOn']:
+                if click_if_visible(page, '#modal [data-a="npcWorm"]'):
+                    page.wait_for_timeout(500)
+                    continue
+                if click_if_visible(page, '#modal button[data-a="dlgNext"]'):
+                    page.wait_for_timeout(450)
+                    continue
 
             # 7. Hub / Carsi scene clicks
             if st['hudVis'] and not st['ormanOn']:
