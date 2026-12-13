@@ -38,7 +38,7 @@ try { window.addEventListener('dd-r4-geri', () => { r4Sinif(false); yay(); }); }
 /** REV04 kişi görseli (npc:<ad>[-yuz] · yoldas:<kimlik> · rozet:<yol>); hazır değilse/kapalıysa ''. */
 export const kisiUrl = k => r4Url(k);
 // REV04 sahneleri (şimdilik yalnız koru-ocak; `simge` paketinde): paket hazır ve kategori açıksa --sc-<anahtar> yeni görsele döner; geri almada eskiye.
-const R4_SAHNE = ['koru-ocak'];
+const R4_SAHNE = ['koru-ocak','koru-sancak','dipsiz-kuyu','yeralti-ocagi'];
 const r4Sahne = () => r4Yukle('simge').catch(() => false).then(() => { for (const k of R4_SAHNE) { const u = r4Url('sahne:' + k); if (u) root.style.setProperty('--sc-' + k, `url(${u})`); } });
 try { window.addEventListener('dd-r4-geri', () => { for (const k of R4_SAHNE) if (GD[k]) root.style.setProperty('--sc-' + k, `url(${tam(GD[k])})`); }); } catch { /* pencere yok */ }
 /** G4–G6 görselleri (eski adıyla gorsel-png paketi) — artık her zaman hazır; simgeler ilk istenince iner. */

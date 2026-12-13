@@ -110,7 +110,7 @@ export const T3 = { cls: 'warrior', lvl: 45, art: T3_AC ? { ocak: { warrior: ['m
  *  Cinsiyet bilinmiyorsa (undefined) false: asla karşı cinsiyetin çizimine düşülmez, karakter kendi normal görseline kalır. */
 export const t3Uygun = (halk, cls, gender, lvl) => (lvl || 0) >= T3.lvl && !!T3.art[halk === 'sancak' ? 'sancak' : 'ocak']?.[cls]?.includes(gender);
 /** Bu kahraman t3 görünümünde mi (boyalı 2B açık + t3Uygun). gender: 'm' | 'f'; halk: 'ocak' | 'sancak'. */
-export const t3Mi = (cls, lvl, gender, halk) => B2D.on && t3Uygun(halk, cls, gender, lvl);
+export const t3Mi = (cls, lvl, gender, halk) => B2D.on && !r4Url('kahraman:'+halk+'.'+cls+'.'+gender) && t3Uygun(halk, cls, gender, lvl);
 /** t3 tam boy resmi (data URL); paket inmediyse indirmeyi başlatır, inince `hazir()` çağrılır ve null döner. */
 export function t3Resim(halk, hazir) {
   const b = P26_HAM?.[halk === 'sancak' ? 't3_sancak' : 't3_ocak'];
@@ -160,7 +160,7 @@ function hazirla(id, full) {
     if (!full) { const b = p23Portre(id); if (b) return 'data:image/webp;base64,' + b; }
     const d = P?.[s.anahtar], b64 = d && (full ? d.bekleme : d.portre || d.bekleme);
     if (!b64) return null;
-    const ham = 'data:image/webp;base64,' + b64;
+    const ham = d.adres ? b64 : 'data:image/webp;base64,' + b64;
     return s.tint === 0xffffff ? ham : boya(ham, s.tint);
   }).then(u => { if (u) { URL_.set(k, u); yerlestir(k, u); } return u; }).catch(() => null);
   ISLENIYOR.set(k, p);

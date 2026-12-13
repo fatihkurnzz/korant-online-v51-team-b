@@ -111,7 +111,14 @@ const cartKey = (h, f) => `araba-${h}_${[0, 25, 50, 75, 100][Math.round(Math.max
 // B6 V15-28: Kragmir madenci kareleri (v15-pve paketi `madenci-<poz>-<nn>`, aynı 320² tuval ve hizalama; gölge değişmez).
 // Paket Maden açılınca istenir; inene dek / V15 kapalıyken (dd_v15='0' / ?v15=0) eski kareler.
 const v15Madenci = k => { const m = /^madenci-kragmir_([a-z]+)_(\d+)$/.exec(k); return m && document.documentElement.classList.contains('v15-pve') ? v15Url(`madenci-${m[1]}-${m[2]}`, 'ocak') : ''; };
-const setImg = (el, k) => { if (el && el._k !== k) { el._k = k; const u = v15Madenci(k) || mUrl(k); if (u) el.src = u; } };
+import { r4Url as astraUrl } from './rev04.js';
+const yeniMaden = k => {
+  if (/^araba-.*_100$/.test(k)) return astraUrl('ui:prop_mine_cart_512');
+  const match = /^madenci-(kragmir|elentha)_bekle_/.exec(k);
+  if (match) return astraUrl(match[1]==='kragmir'?'npc:kragmir_madenci':'npc:madenci_elentha');
+  return '';
+};
+const setImg = (el, k) => { if (el && el._k !== k) { el._k = k; const u = yeniMaden(k) || v15Madenci(k) || mUrl(k); if (u) el.src = u; } };
 function p23Mine(fill, faction) {
   const h = faction === 'ocak' ? 'kragmir' : 'elentha';
   MS.fillNow = Math.max(0, Math.min(1, fill || 0));

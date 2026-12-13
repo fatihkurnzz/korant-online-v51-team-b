@@ -1,0 +1,247 @@
+/* Görsel kabuk. Yerleşim ve veri eylemleri pencere sahibinde kalır. */
+html.r4-astra {
+  --a-ana:#10233c; --a-derin:#091323; --a-vurgu:#89caef; --a-altin:#ffdc95;
+  --a-yazi:#fff2d1; --a-soluk:#d6c6a7;
+}
+html.r4-astra[data-faction=ocak] {
+  --a-ana:#381619; --a-derin:#1a0d10; --a-vurgu:#ffad77;
+}
+html.r4-astra :is(#win,#modal) {
+  --ink:var(--a-yazi); --ink2:var(--a-soluk); --mut:var(--a-soluk);
+  --parch:var(--a-ana); --parch2:var(--a-derin);
+}
+html.r4-astra #win:not(.icm-var)>.frame,
+html.r4-astra #modal>.box {
+  color:var(--a-yazi)!important;
+  background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) repeat!important;
+  border:solid transparent!important; border-width:6px!important;
+  border-image:var(--a-ui_halk_panel_window_9slice) 72 64 64 64 fill / 19px stretch!important;
+  box-shadow:0 9px 36px #000c!important; border-radius:8px!important;
+}
+html.r4-astra #win>.frame>header,html.r4-astra #modal>.box>h2 {
+  min-height:44px; color:var(--a-altin)!important;
+  background:linear-gradient(90deg,transparent,var(--a-ana) 35%,transparent),var(--a-derin)!important;
+  border-bottom:1px solid #c39856!important; text-shadow:0 2px 3px #000;
+}
+html.r4-astra #win>.frame .tabs {
+  background:linear-gradient(90deg,#0007,transparent),var(--a-derin)!important;
+  padding:5px; gap:3px; overflow-y:auto;
+}
+html.r4-astra #win>.frame .tabs>button {
+  min-height:44px!important; flex-shrink:0; color:var(--a-soluk)!important;
+  background:var(--a-tab_vertical_inactive) center/100% 100% no-repeat!important;
+  text-shadow:0 1px 3px #000; border:none!important;
+}
+html.r4-astra #win>.frame .tabs>button.on {
+  background-image:var(--a-tab_vertical_active)!important; color:var(--a-altin)!important;
+}
+html.r4-astra :is(#win,#modal) button.btn {
+  --a-face:var(--a-ui_halk_btn_primary_normal);
+  min-width:44px; min-height:44px; background:var(--a-face) center/100% 100% no-repeat!important;
+  color:var(--a-yazi)!important; border:0!important; box-shadow:none!important;
+  padding-inline:max(12px,1.4em); text-shadow:0 1px 3px #000!important;
+}
+html.r4-astra :is(#win,#modal) button.btn:is(.dim,.sub,.muted,.gray){--a-face:var(--a-ui_halk_btn_secondary_muted)}
+html.r4-astra :is(#win,#modal) button.btn.red{--a-face:var(--a-ui_halk_btn_danger)}
+html.r4-astra :is(#win,#modal) button.btn:active{--a-face:var(--a-ui_halk_btn_primary_pressed);filter:brightness(1.18)}
+html.r4-astra :is(#win,#modal) button.btn:disabled{--a-face:var(--a-ui_halk_btn_disabled);color:#c4c0ba!important}
+html.r4-astra :is(#win,#modal) button.x {
+  background:var(--a-ui_halk_icon_btn_close) center/92% 92% no-repeat!important;
+  min-width:44px!important; min-height:44px!important; color:transparent!important;
+  border:none!important; text-shadow:none!important; box-shadow:none!important;
+}
+html.r4-astra #win button.x.bk{background-image:var(--a-ui_halk_icon_btn_back)!important}
+html.r4-astra :is(#win,#modal) :is(.card,.panel) {
+  border-image:var(--a-ui_halk_card_frame_9slice) 48 fill / 12px stretch!important;
+  color:var(--a-yazi); text-shadow:0 1px 2px #000;
+}
+html.r4-astra :is(#win,#modal) :is(.slot,.islot) {
+  background-image:var(--a-ui_halk_slot_empty)!important; background-size:100% 100%!important;
+}
+html.r4-astra :is(#win,#modal) :is(.slot,.islot):is(.sel,.on){background-image:var(--a-ui_halk_slot_selected)!important}
+html.r4-astra :is(#win,#modal) :is(.slot,.islot).locked{background-image:var(--a-ui_halk_slot_locked)!important}
+html.r4-astra :is(#win,#modal) input[type=search]{background:var(--a-search_input_9slice) center/100% 100%;color:var(--a-yazi);min-height:44px}
+html.r4-astra :is(#win,#modal) :is(.badge,.count){background:var(--a-ui_halk_badge_pill) center/100% 100%;color:white}
+html.r4-astra :is(#toast,.tooltip){border-image:var(--a-ui_halk_tooltip_frame_9slice) 32 fill / 12px;color:var(--a-yazi)}
+html.r4-astra button:focus-visible{outline:2px solid var(--a-vurgu);outline-offset:-3px}
+html.r4-astra .a-ortam{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.a-ortam img,.a-fener{position:absolute;object-fit:contain;filter:drop-shadow(0 4px 6px #0008)}
+.a-fener{width:9%;aspect-ratio:1;top:0;left:53%;transform-origin:50% 0;animation:a-sal 5s ease-in-out infinite alternate}
+.a-fener img{inset:0;width:100%}
+.a-fener .a-isik{mix-blend-mode:screen;animation:a-isik 2.4s ease-in-out infinite alternate}
+.a-at{width:21%;bottom:-5%;right:2%;transform-origin:50% 95%;animation:a-nefes 4s ease-in-out infinite alternate}
+.a-eyer{width:14%;bottom:0;right:32%}
+@keyframes a-nefes{to{transform:rotate(-1deg) scale(1.025)}}
+@keyframes a-sal{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes a-isik{to{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.a-ortam *,.a-konusan{animation:none!important}}
+/* Boya katmanı tam ray genişliğinde kalır. Savaşın verdiği genişlik yalnız kırpma alanıdır. */
+html.r4-astra :is(.bars,.ybars) :is(.hp,.mp) {
+  container-type:inline-size;
+  background:var(--a-bar_track_empty_halk_512x48) center/100% 100% no-repeat!important;
+}
+html.r4-astra :is(.bars,.ybars) :is(.hp,.mp)>:is(i,div) {
+  background:var(--a-dolgu,var(--a-bar_fill_hp_pure_480x26)) left center/100cqw 100% no-repeat!important;
+}
+html.r4-astra :is(.bars,.ybars) .mp{--a-dolgu:var(--a-bar_fill_mp_pure_480x26)}
+html.r4-astra .a-zehir .bars .hp{--a-dolgu:var(--a-bar_fill_poison_pure_480x26)}
+html.r4-astra .low :is(.bars,.ybars) .hp{--a-dolgu:var(--a-bar_fill_hp_low_critical_pure_480x26)}
+html.r4-astra .a-kalkan .bars .hp{outline:1px solid #9ef6ff;box-shadow:0 0 4px #29bdff}
+html.r4-astra .sts i img{display:block;width:100%;height:100%;object-fit:contain}
+html.r4-astra #page .nb-head:has(.a-nobet){position:relative;overflow:hidden;min-height:clamp(118px,34vh,260px);isolation:isolate;background:#101b2a!important}
+.a-nobet{position:absolute;height:100%;aspect-ratio:16/9;right:0;top:0;background:var(--a-scene_kristal_nobeti_kristalsiz_1920x1080) center/cover}
+.a-nobet i{position:absolute;left:50%;top:58%;height:49%;aspect-ratio:1;transform-origin:50% 88%;translate:-50% -88%;background:var(--a-obj_kristal_nobeti_crystal_512) center/contain no-repeat;filter:drop-shadow(0 0 8px #29aeff)}
+html.r4-astra #page .a-nobet+.nb-hd{position:relative;z-index:1;max-width:46%;background:linear-gradient(90deg,#071222ed 65%,transparent);color:white;text-shadow:0 1px 3px black}
+@media(prefers-reduced-motion:no-preference){.a-nobet i{animation:a-kristal 3s ease-in-out infinite alternate}}
+@keyframes a-kristal{to{transform:translateY(-4%) scale(1.02);filter:drop-shadow(0 0 16px #39d6ff)}}
+html.r4-astra .vz-cls button{background:var(--a-ui_halk_tab_inactive) center/100% 100% no-repeat!important;color:var(--a-yazi)!important}
+html.r4-astra .vz-cls button.on{background-image:var(--a-ui_halk_tab_active)!important;color:var(--a-altin)!important}
+html.r4-astra :is(.vz-cls,.vz-gen,.vz-faces) button{min-width:44px;min-height:44px}
+html.r4-astra #olzgo{background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;color:var(--a-yazi)!important}
+html.r4-astra #olzgo:active{background-image:var(--a-ui_halk_btn_primary_pressed)!important}
+html.r4-astra #olzdice{background:var(--a-zar-ikon_256) center/contain no-repeat!important;min-width:44px;min-height:44px}
+/* 2737/2739 köşe grupları gerçek ölçek ve dokunma alanlarını korur. */
+html.k11.r4-astra .k11hud .k11t{font-size:max(calc(11px / var(--kun,.5)),calc(var(--fs)*var(--ku)))}
+/* Başkentte 2737/2739 için hazırlanmış yazısız menü ve navigasyon parçaları kullanılır. */
+html.r4-astra #modal .p23m-grid {gap:clamp(4px,.8vw,12px);padding:6px}
+html.r4-astra #modal .p23m-grid button.mc{
+  border:0!important;border-image:var(--a-ui_halk_card_frame_9slice) 48 fill / 10px!important;
+  background:var(--a-ana)!important;color:var(--a-yazi)!important;
+  min-height:48px;text-shadow:0 1px 3px #000;box-shadow:0 3px 6px #0005!important
+}
+html.r4-astra #modal .p23m-grid .mc-t b {font-size:clamp(12px,1.5vw,18px);color:var(--a-altin)!important}
+html.r4-astra #modal .p23m-grid .mc-t small{font-size:clamp(11px,1.15vw,14px);color:var(--a-soluk)!important}
+html.r4-astra #modal .p23m-grid .mc:active{filter:brightness(1.4)}
+.mc[data-a=notifs]{--glyph:var(--a-simge-bildirim_256)}
+.mc[data-a=calendar]{--glyph:var(--a-simge-takvim_256)}
+.mc[data-a=achs]{--glyph:var(--a-simge-basarim_256)}
+.mc[data-a=onlineOpen]{--glyph:var(--a-icon_sandik_odul_256)}
+.mc[data-a=news]{--glyph:var(--a-simge-duyuru_256)}
+.mc[data-a=diyarMap]{--glyph:var(--a-simge-diyar-haritasi_256)}
+.mc[data-a=seriesOpen]{--glyph:var(--a-simge-mini-dizi_256)}
+.mc[data-a=rehber]{--glyph:var(--a-simge-ansiklopedi_256)}
+html.r4-astra #modal .mc:is([data-a=seriesOpen],[data-a=rehber]) .mc-g,
+html.r4-astra #modal .mc .mc-g.s2i{background:var(--glyph) center/contain no-repeat!important}
+html.r4-astra #modal .mc .mc-g.s2i svg{display:none}
+html.r4-astra #modal .dlg-por.r4n img{transform-origin:bottom center;animation:a-nefes 4s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){html.r4-astra #modal .dlg-por.r4n img{animation:none}}
+@layer astra {
+  html.r4-astra #win .ivc, html.r4-astra #win .kx-slot,html.r4-astra #anv .ors-c {
+    background:var(--a-ui_halk_slot_empty) center/100% 100% no-repeat!important;
+    border:0!important;box-shadow:none!important
+  }
+  html.r4-astra #win :is(.ivc,.kx-slot).sel,html.r4-astra #anv .ors-c.on{background-image:var(--a-ui_halk_slot_selected)!important}
+  html.r4-astra #win :is(.ivf,.kx-ftabs)>button {
+    background:var(--a-ui_halk_tab_inactive) center/100% 100% no-repeat!important;
+    color:var(--a-yazi)!important;border:0!important
+  }
+  html.r4-astra #win :is(.ivf,.kx-ftabs)>button.on{background-image:var(--a-ui_halk_tab_active)!important;color:var(--a-altin)!important}
+  html.r4-astra #win :is(.ivacts,.ivalt,.kx-foot) button,
+  html.r4-astra #modal :is(.p23m-ft button,.sv-opt em,.sv-opt i:not(.ico)){
+    background:var(--a-ui_halk_btn_secondary_muted) center/100% 100% no-repeat!important;
+    text-shadow:0 1px 3px #000!important;color:var(--a-yazi)!important;border:none!important;
+    padding:3px 10px!important;box-shadow:none!important
+  }
+  html.r4-astra #win .ivacts button[data-to=party]{background-image:var(--a-btn_kusan_altin_9slice)!important}
+  html.r4-astra #win .ivacts button.red{background-image:var(--a-ui_halk_btn_danger)!important}
+  html.r4-astra #modal .p23m-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(46px,1fr)!important;
+    overflow:auto!important;gap:4px!important;padding:6px!important
+  }
+  html.r4-astra #modal .p23m-grid .mc{
+    height:100%!important;min-height:46px!important;padding:5px 9px!important;gap:5px!important;
+    background:var(--a-derin)!important;border-image:var(--a-ui_halk_card_frame_9slice) 48 fill/10px!important;
+  }
+  html.r4-astra #modal .p23m-grid .mc-t b{font-size:clamp(11px,1.35vw,18px)!important;white-space:normal!important}
+  html.r4-astra #modal .p23m-grid .mc-t small{font-size:11px!important;white-space:normal!important}
+  @media(max-height:440px),(max-width:860px){html.r4-astra #modal .p23m-grid .mc-t small{display:none!important}}
+  html.r4-astra #modal .p23m-grid .mc-g{flex:0 0 30px!important;height:30px!important}
+  html.r4-astra #modal .mc:is([data-a=seriesOpen],[data-a=rehber]) .mc-g,
+  html.r4-astra #modal .mc .mc-g.s2i{background:var(--glyph) center/contain no-repeat!important}
+  html.r4-astra :is(#modal,#win) button.x{background:var(--a-ui_halk_icon_btn_close) center/90% 90% no-repeat!important;color:transparent!important;border:0!important}
+  html.r4-astra #win button.x.bk{background-image:var(--a-ui_halk_icon_btn_back)!important}
+  @media(max-height:520px){html.r4-astra .k11hud .k11-navt{--sx:.86!important}}
+  @media(max-height:520px){html.r4-astra .k11hud .k11-navt-ansiklopedi{--sx:.7!important}}
+  @media(max-height:390px){html.r4-astra .k11hud .k11-navt-ansiklopedi{--sx:.61!important}}
+}
+@layer astra {
+  html.k11.r4-astra .k11hud .k11-av>img.v15por{transform-origin:50% 18%!important;transform:scale(1.44)!important}
+  @media(max-height:520px){
+    html.k11.r4-astra .k11hud .k11-gucl{--sx:.86!important}
+    html.k11.r4-astra .k11hud .k11-guc{--x:247!important;--sx:.86!important}
+    html.k11.r4-astra .k11hud .k11-prem{--sx:.84!important}
+  }
+  html.r4-astra .a-ortam,html.r4-astra .a-konusan{user-select:none}
+}
+@layer astra {
+  .a-soz .icm-soz::before{content:"";display:block;float:left;margin-right:7px;width:36px;height:36px;border-radius:50%;background:var(--a-npc) center/cover #1c1715;box-shadow:0 0 0 1px #dfb770}
+  html.r4-astra .icm-kapali>.icm-maden .icm-sahne{bottom:0!important;height:100%!important;width:100%!important}
+  html.r4-astra .icm-kapali>.icm-maden .icm-bg{object-fit:cover!important;height:100%!important}
+  html.r4-astra .a-ortam{z-index:1}
+  html.r4-astra .a-fener{left:44%;top:0;width:12%}
+  html.r4-astra .icm-han .g5-hanci{object-fit:contain!important;object-position:50% 100%!important;transform-origin:bottom center}
+  html.r4-astra .icm-han:not(.icm-sakin):has(.icm-soz) .g5-hanci{animation:a-nefes 2.4s ease-in-out infinite alternate!important}
+  html.r4-astra .icm-goz{min-width:44px!important;min-height:44px!important}
+  .a-ors-baslik{position:absolute;top:4px;left:8px;color:var(--a-altin);font-size:12px;pointer-events:none}
+}
+@layer astra {
+  html.r4-astra .icm-kapali>.icm-maden .icm-bg{translate:none!important}
+  html.r4-astra #p28bina.icm-kapali .ka-vit{display:none!important}
+  html.r4-astra #p28bina.korant-modal-stable:not(.icm-kapali) .ka-vit{bottom:clamp(94px,25vh,126px)!important}
+  html.r4-astra #p28bina.korant-modal-stable .icm-soz{bottom:8px!important}
+  html.r4-astra #p28bina.korant-modal-tavern.icm-kapali .g5-hanci{height:84%!important}
+  html.r4-astra .icm .a-ortam .a-fener {left:38%;width:clamp(72px,11%,156px)}
+  html.r4-astra .icm .a-fener .a-isik {scale:1.55}
+  html.r4-astra #win .a-ors-baslik{display:none}
+  html.r4-astra #win:has(.a-ors-baslik) header h2::after{content:" · + Basma";font-size:.75em}
+}
+/* Savaşta ayrı portre, seviye rozeti ve raylar. Dolgu genişliği motorun verdiği oranla kırpılır. */
+@layer astra {
+  html.r4-astra #battleUI #ystat {
+    background:var(--a-hud_halk_plate_bg_open_socket) center/100% 100% no-repeat!important;
+    border:0!important;box-shadow:none!important;overflow:visible!important;
+    width:clamp(192px,28vw,380px)!important;height:clamp(68px,10vw,130px)!important;
+    top:4px!important;left:4px!important
+  }
+  html.r4-astra #ystat .yport {
+    top:10%!important;left:3%!important;height:auto!important;width:28%!important;
+    aspect-ratio:1;background:transparent!important;overflow:visible!important
+  }
+  html.r4-astra #ystat .yport>:is(img,svg){
+    top:13%!important;left:13%!important;width:74%!important;height:74%!important;
+    border-radius:50%!important;object-fit:cover!important;background:#110f12!important
+  }
+  html.r4-astra #ystat .yport::after{
+    content:''!important;position:absolute!important;inset:-4%!important;
+    background:var(--a-ui_halk_portrait_ring_transparent) center/contain no-repeat!important
+  }
+  html.r4-astra #ystat .ylv{
+    position:absolute!important;display:grid!important;place-items:center!important;
+    inset:auto auto -8% 30%!important;width:40%!important;height:40%!important;
+    background:var(--a-hud_halk_level_crest) center/contain no-repeat,radial-gradient(#17100b 53%,transparent 55%)!important;
+    border:0!important;font:700 clamp(11px,1.35vw,18px)/1 Georgia,serif!important;
+    z-index:3!important;color:#ffdf99!important
+  }
+  html.r4-astra #ystat .ybars {
+    left:32%!important;top:20%!important;width:59%!important;height:64%!important;
+    gap:3%!important;display:flex!important;flex-direction:column!important
+  }
+  html.r4-astra #ystat .ynm{
+    height:37%!important;font:700 clamp(11px,1.45vw,18px)/1 Georgia,serif!important;
+    padding-left:4%!important;text-shadow:0 1px 2px black!important
+  }
+  html.r4-astra #ystat .ysv{display:none!important}
+  html.r4-astra #ystat .yb{
+    container-type:inline-size!important;overflow:hidden!important;position:relative!important;
+    height:27%!important;width:88%!important;background:#17121b var(--a-bar_track_empty_halk_512x48) center/100% 100% no-repeat!important;
+    border:0!important;clip-path:none!important;transform:none!important;border-radius:3px!important
+  }
+  html.r4-astra #ystat .yb.mp{width:81%!important}
+  html.r4-astra #ystat .yb i{background:var(--a-dolgu,var(--a-bar_fill_hp_pure_480x26)) left center/100cqw 100% no-repeat!important}
+  html.r4-astra #ystat .yb b{font:700 clamp(11px,1.2vw,15px)/1 Georgia,serif!important;display:grid!important;place-items:center!important;inset:0!important;text-shadow:0 1px 2px black!important}
+}
+/* Kısa ayar satırları ve klan sekmeleri için parmak alanı. */
+html.r4-astra #win button:is([data-a^=ay],[data-a^=ae],[data-a=clanPage],[data-a=diyarMap],[data-a=denetci]) {
+  min-height:44px!important; min-width:44px!important;
+}
+html body #game #gvlock {z-index:2147483647!important}

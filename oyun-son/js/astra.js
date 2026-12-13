@@ -1,0 +1,38 @@
+// Aynı yükleyici ve geri alma yolu. Halk değişimi CSS seçicisinden okunur.
+import { r4Url, r4Yukle, r4Anahtarlar } from './rev04.js';
+
+export async function astraBaslat() {
+  if (!await r4Yukle('astra')) return;
+  const css = document.createElement('style');
+  css.id = 'astra-kaynak';
+  const common = [], factions = {elentha:[], kragmir:[]};
+  for (const key of r4Anahtarlar('astra')) {
+    const [type,name] = key.split(':');
+    if (!['ui','sahne','vfx'].includes(type)) continue;
+    const url = 'url("' + r4Url(key) + '")';
+    const team = Object.keys(factions).find(f=>name.includes(f));
+    const token = team ? name.replace(team,'halk') : name;
+    (team ? factions[team] : common).push('--a-'+token+':'+url);
+  }
+  css.textContent = 'html.r4-astra{'+common.concat(factions.elentha).join(';')+'}'+
+    'html.r4-astra[data-faction="ocak"]{'+factions.kragmir.join(';')+'}';
+  document.head.append(css);
+  window.addEventListener('dd-r4-geri',()=>css.remove(),{once:true});
+}
+export function konusan(tur, halk) {
+  if (!r4Url('ui:prop_mine_cart_512')) return '';
+  const ocak = halk === 'ocak';
+  const kisi = {han:ocak?'kragmir_hanci':'hanci_elentha',maden:ocak?'kragmir_madenci':'madenci_elentha',
+    taht:ocak?'volgar':'edran',ors:'ortak_demirci_ors',karaborsa:'ortak_karaborsa_kacakci',
+    ahir:ocak?'kragmir_ahir_ustasi':null}[tur];
+  return kisi && tur!=='han' ? r4Url('npc:'+kisi+'-yuz') : '';
+}
+export function ortam(tur) {
+  if (!r4Url('ui:prop_mine_cart_512')) return '';
+  const img = (klass,src)=>src?'<img class="a-'+klass+'" alt="" draggable="false" src="'+src+'">':'';
+  const prop = (klass,id)=>img(klass,r4Url('ui:prop_'+id+'_512'));
+  const esya = tur==='han'?'<span class="a-fener">'+prop('isik','han_hanging_lantern_glow')+prop('lamba','han_hanging_lantern')+'</span>':
+    tur==='ahir'?prop('at','ahir_warhorse_bust')+prop('eyer','ahir_saddle_rack'):
+    '';
+  return '<div class="a-ortam" aria-hidden="true">'+esya+'</div>';
+}

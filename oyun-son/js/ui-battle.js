@@ -163,7 +163,8 @@ const vsMain = units => units.reduce((m, u) => !m ? u : (u.boss && !m.boss) || (
 // V15-03: VS kahraman kartında göğüs üstü portre (etkin halkın portre paketi; sınıf + cinsiyet). Kragmir'de iki portre bilerek yok
 // (portre-buyucu-erkek, portre-sifaci-kadin): v15Url '' döner → eski tam boy çizim kalır.
 const V15_SINIF = { warrior: 'savasci', rogue: 'suikastci', mage: 'buyucu', priest: 'sifaci' };
-const vsPortre = () => { const c = S.char, k = c && V15_SINIF[c.cls]; return k ? v15Url(`portre-${k}-${c.gender === 'f' ? 'kadin' : 'erkek'}`) : ''; };
+import { r4Url as astraUrl } from './rev04.js';
+const vsPortre = () => { const c = S.char, k = c && V15_SINIF[c.cls]; return k ? astraUrl('kahraman:bust.'+S.faction+'.'+c.cls+'.'+c.gender) || v15Url(`portre-${k}-${c.gender === 'f' ? 'kadin' : 'erkek'}`) : ''; };
 const vsArt = (u, mine) => { if (!u) return ''; if (mine && S.char) { const pv = vsPortre(); if (pv) return `<span class="vs2-img v15p"><img src="${pv}" alt="" draggable="false"></span>`; const t3 = t3Mi(S.char.cls || u.cls, S.lvl, S.char.gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .vs2')) redraw(); }); if (t3) return `<img class="vs2-img hero2b p26-t3" src="${t3}" alt="" draggable="false">`; const s = sprUrl(S.char.race || S.faction, S.char.cls, S.char.gender); if (s) return `<img class="vs2-img hero2b" src="${s}" alt="" draggable="false">`; }
   return u.cls ? heroImg(u.cls, true, 'vs2-img', u.faction || S.faction, u.wm || DEF_W[u.cls], u.cape || null, u.v || 0) : mobImg(u.mob, true, 'vs2-img'); };
 const rankTxt = u => u.boss ? 'Boss' : u.captain ? 'Dalga Lideri' : u.elite ? 'Azılı' : u.cls ? (CLASSES[u.cls]?.name || '') : 'Yaratık';

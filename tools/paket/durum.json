@@ -1,9 +1,10 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "fe72507f1c7fb8e828ce80bba4041faa8f4ab7157a08762dbf4fbc715fdb5d6c",
+ "kaynak_karmasi": "3b5582b64b7d6f3833d069ccd1f673676b6a99d992931310d514d9b79d486a0c",
  "girdiler": [
   "css/arayuz.css",
+  "css/astra.css",
   "css/b3-fable.css",
   "css/b3-g1.css",
   "css/b3-g2.css",
@@ -68,6 +69,8 @@
   "js/anit-model.js",
   "js/api-temel.js",
   "js/api.js",
+  "js/astra-dizin.js",
+  "js/astra.js",
   "js/audio.js",
   "js/b2d-ocak.js",
   "js/b2d-sancak.js",
@@ -465,17 +468,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-cebaf30fbd.css": "cebaf30fbd70f66d8824b6cba37d45f34d989c79bdfb2d42652ba9cd3892b793",
+  "css/pk-stil-c146ee4a2a.css": "c146ee4a2a77762e1f2699336feafc4ef4e549129296fa215432f0cb8035eb30",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-9bd8eaa140.js": "9bd8eaa140ebb8e05ba62e853ddbd032a458dc47b6e7f0368548bd81fc519feb",
-  "js/pk-oyun-ee4cfa9676.js": "ee4cfa967653fc8b0aa0ee733dfdf1993949aa883cb4584961cdc52337634193",
-  "index.html": "5d309712a177da27a19d74218cd6c02df48b778dae251e2ac2cbb6a9fc7d14d5"
+  "js/pk-giris-470312e417.js": "470312e4172ba38b6cefdafe1d5cf8fe42310176123122aedf190e9826f9b5ae",
+  "js/pk-oyun-3b309f0e4a.js": "3b309f0e4a94502e886f208937ff0a54cbfb5c7432aa14b2ee06d51afd53ac22",
+  "index.html": "491a1d56d274c5c04e8c2641b73df7f62b5e0454c0f3a78d39540a605326ef5f"
  },
  "paketler": {
-  "giris": "js/pk-giris-9bd8eaa140.js",
-  "oyun": "js/pk-oyun-ee4cfa9676.js",
-  "stil": "css/pk-stil-cebaf30fbd.css",
+  "giris": "js/pk-giris-470312e417.js",
+  "oyun": "js/pk-oyun-3b309f0e4a.js",
+  "stil": "css/pk-stil-c146ee4a2a.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -517,8 +520,10 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-9bd8eaa140.js": [
+  "js/pk-giris-470312e417.js": [
    "js/api-temel.js",
+   "js/astra-dizin.js",
+   "js/astra.js",
    "js/audio.js",
    "js/gfx.js",
    "js/i18n.js",
@@ -526,6 +531,7 @@
    "js/orient.js",
    "js/p35-v15-giris-dizin.js",
    "js/p35-v15-giris.js",
+   "js/rev04.js",
    "js/ses-acilis.js",
    "js/ui-acilis.js",
    "js/v51-neon-ui-hooks.js",
@@ -533,7 +539,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-ee4cfa9676.js": [
+  "js/pk-oyun-3b309f0e4a.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -581,7 +587,6 @@
    "js/p35-v16.js",
    "js/pay-native.js",
    "js/portraits.js",
-   "js/rev04.js",
    "js/sahne.js",
    "js/savas-arka.js",
    "js/savas-birim2d.js",
@@ -731,7 +736,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-cebaf30fbd.css": [
+  "css/pk-stil-c146ee4a2a.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -790,11 +795,14 @@
    "css/b3-g4.css",
    "css/b3-g5.css",
    "css/v51-kesif.css",
-   "css/p35-v16.css"
+   "css/p35-v16.css",
+   "css/astra.css"
   ]
  },
  "asama1_moduller": [
   "js/api-temel.js",
+  "js/astra-dizin.js",
+  "js/astra.js",
   "js/audio.js",
   "js/gfx.js",
   "js/i18n.js",
@@ -802,6 +810,7 @@
   "js/orient.js",
   "js/p35-v15-giris-dizin.js",
   "js/p35-v15-giris.js",
+  "js/rev04.js",
   "js/ses-acilis.js",
   "js/ui-acilis.js",
   "js/v51-neon-ui-hooks.js",
@@ -892,6 +901,7 @@
  },
  "kaynak_yalniz": [
   "css/arayuz.css",
+  "css/astra.css",
   "css/b3-fable.css",
   "css/b3-g1.css",
   "css/b3-g2.css",
@@ -955,6 +965,8 @@
   "js/anit-model.js",
   "js/api-temel.js",
   "js/api.js",
+  "js/astra-dizin.js",
+  "js/astra.js",
   "js/audio.js",
   "js/b2d-ocak.js",
   "js/b2d-sancak.js",
@@ -1191,16 +1203,16 @@
    66980
   ],
   [
-   "js/ui-town.js",
-   55753
+   "js/ui-kalicilik.js",
+   56061
   ],
   [
    "js/ui-hub.js",
-   55567
+   55664
   ],
   [
-   "js/ui-kalicilik.js",
-   55384
+   "js/ui-town.js",
+   52548
   ],
   [
    "shared/battle.js",
@@ -1208,7 +1220,7 @@
   ],
   [
    "shared/items.js",
-   44331
+   44149
   ],
   [
    "js/sfx.js",
@@ -1216,15 +1228,15 @@
   ],
   [
    "js/ui-rehber.js",
-   42002
+   41924
   ],
   [
    "js/combat.js",
-   41052
+   41339
   ],
   [
    "js/ui-battle.js",
-   37450
+   37510
   ],
   [
    "js/ui-klan.js",
@@ -1232,7 +1244,7 @@
   ],
   [
    "js/ui-dunya.js",
-   33966
+   33963
   ],
   [
    "js/fx.js",

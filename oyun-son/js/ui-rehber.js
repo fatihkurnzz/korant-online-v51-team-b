@@ -6,7 +6,7 @@ import { ACT, cur, redraw, closeWin, locked, toast, closeModal } from './ui-core
 import { svg } from './icons.js';
 import { GAME, FACTIONS, FACTION_BONUS, CAPITALS, CLASSES, CLASS_KEYS, STATS, STAT_POINTS_PER_LEVEL, SKILL_POINTS_FROM_LEVEL, SKILL_POINTS_PER_LEVEL, TREE_NODES, TREE_MAX, TREES,
   xpNeed, ENERGY, BAG_LIMIT, RESET_COST, STATUS, TURN_CAP, UNLOCK, QUESTS, QUEST_ALL, QUEST_BONUS_NEED, WHEEL_FREE, HIZLI_AV_JETON, SHOP, ARENA, ARENA_SHOP, LEAGUES, HALL, MINE, WHEEL, SHARDS, CLAN, PREMIUM, CHAT, WAR_BONUS, bonusLines } from '../shared/content.js';
-import { SLOTS, GRADES, TIERS, MAX_PLUS, SAFE_PLUS, UP_CHANCE, UP_STONES, maxPlusOf, KO_JEWEL_IDS, PLUS_MULT, EMBER_MULT, FOG_UP, STONES, REFORGE, SUBS, SUB_N, SUB_UP, COEF, IL, ARMOR_SETS, SET_PIECES,
+import { SLOTS, GRADES, TIERS, MAX_PLUS, SAFE_PLUS, UP_CHANCE, UP_STONES, maxPlusOf, KO_JEWEL_IDS, PLUS_MULT, EMBER_MULT, FOG_UP, STONES, SUBS, SUB_N, SUB_UP, COEF, IL, ARMOR_SETS, SET_PIECES,
   WEAPONS, WEAPON_NAMES, JEWELS, JEWEL_NAMES, setBonus, fmtSetFx, fmtPct, upFee } from '../shared/items.js';
 import { HISAR } from '../shared/content.js';
 import { RANKS as SAN_RANKS } from '../shared/rutbe.js';
@@ -123,7 +123,7 @@ export const SECTIONS = [
       '# İki elle kavrama', 'Sol el boşken sağ eldeki tek el silahı (kılıç, balta, hançer, jamadar, topuz) iki elle kavranır: silahın saldırı ve büyü değeri ×1,5 olur. Sol ele kalkan ya da ikinci bir silah takılınca kavrama biter. Çift el silahlar bu kuraldan etkilenmez.',
       '# Direnç ve savunma delme', `${TIERS[COEF.minTier].req}. seviye ve üstü eşyalarda küçük silah/element direnci ve savunma delme katsayıları bulunur (toplam direnç en çok ${pct(COEF.resCap)}, delme en çok ${pct(COEF.penCap)}).`,
       '# Koleksiyon ödülleri', `Topladığın eşya çeşitleri Profil → Koleksiyon’da sayılır. Belirli sayılara ulaşınca tek seferlik ödül alırsın (${COLLECTION_REWARDS.filter(R => R.track === 'all').map(R => R.need).join(', ')} eşya çeşidi; ${COLLECTION_REWARDS.filter(R => R.track === 'uniq').map(R => R.need).join(', ')} Eşsiz çeşidi). Ödüller Yakut ve geliştirme malzemesidir; kalıcı güç ya da stat vermez. Yaratık Ansiklopedisi ve Gören Göz ayrı sistemlerdir.`,
-      '# Su verme', `+${REFORGE.minPlus} ve üstü bir eşya artısını sıfırlayıp kalıcı olarak güçlenebilir (tabanı ×${REFORGE.mult}); ${REFORGE.stones} bileği taşı ve ücret ister, sonra yeniden basılabilir.`],
+      '# + Basma', 'Örs penceresinde eşyayı seç ve olası sonuçları kontrol et. Parçala ve Sat işlemleri Çanta içindedir.'],
     tip: 'Eşya hiçbir koşulda yok olmaz: örste kötü sonuç en kötü +5’e düşürür.' },
 
   { id: 'yan', icon: 'ring', title: 'Yan Statlar', go: { act: 'bag', label: 'Çanta' },

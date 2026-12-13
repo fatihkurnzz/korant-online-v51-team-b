@@ -1,3 +1,4 @@
+import { r4Url as astraUrl } from './rev04.js';
 // Meydan (CZ - PK binası): Raid tarzı arena merkezi. Sol menü: Savaş · Savunma · Meydan Marketi · Şan Dükkânı.
 // Kural yok: rakip listesi, savaş, satın alma ve bonuslar sunucuya sorulur (arena.list, battle.start, arena.shop, hall.up).
 // Kapı'daki eski Meydan sekmesi kaldırıldı; Meydan'a giden bütün yollar (bildirim, takvim, sonuç ekranı) buraya yönlenir.
@@ -20,7 +21,12 @@ export function v15OppPortre(list) {
   v15Yukle('portre', 'sancak'); v15Yukle('portre', 'ocak'); // ikisi de bir kez iner; inince açık pencere yeniden çizilir
   const used = new Set();
   return list.map(o => {
-    const c = V15_SINIF[o?.units?.[0]?.cls || o?.cls], h = o?.faction; if (!c || (h !== 'sancak' && h !== 'ocak')) return '';
+    const hero = o?.units?.[0], cls = hero?.cls || o?.cls, h = o?.faction, c = V15_SINIF[cls];
+    const gender = hero?.gender || hero?.look?.gender || o?.gender;
+    if (!c || !['sancak','ocak'].includes(h) || !['m','f'].includes(gender))
+      return astraUrl('ui:hud_meydan_rival_portrait_256');
+    const portrait = astraUrl('kahraman:bust.'+h+'.'+cls+'.'+gender);
+    if (portrait) return portrait;
     let s = 7; for (const ch of String(o.id ?? o.name ?? '')) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
     const sira = (s >> 3) & 1 ? ['erkek', 'kadin'] : ['kadin', 'erkek'], var_ = sira.map(g => [h + c + g, v15Url(`portre-${c}-${g}`, h)]).filter(x => x[1]);
     const x = var_.find(v => !used.has(v[0])) || var_[0]; if (!x) return '';

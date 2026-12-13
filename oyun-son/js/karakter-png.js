@@ -1,3 +1,4 @@
+import { KUTU } from './astra-dizin.js';
 // Karakter çizimleri API'si. GPT "VAHRAN Claude Devir" paketi: 16 tam boy 2B seçim görseli (512×768; anahtar ırk.sınıf.cinsiyet)
 // + 20 yüz portresi (yuz.ırk.cinsiyet.yüz). Görsel verisi (base64 KAYNAK) js/karakter-png-veri.js'tedir (P26 O15'te ayrıldı;
 // _tasarim/araclar/karakter-gom.py hâlâ eski tek dosya biçimini yazar — çalıştırılırsa veri karakter-png-veri.js'e taşınmalı).
@@ -49,6 +50,7 @@ const r_ = r => (r === 'ocak' ? 'ocak' : 'sancak'), g_ = g => (g === 'f' ? 'f' :
 // Tam boy: ırk (sancak|ocak), sınıf (warrior|rogue|mage|priest), cinsiyet (m|f)
 export const sprKey = (race, cls, g) => `${r_(race)}.${BOX[`${r_(race)}.${cls}.m`] ? cls : 'warrior'}.${g_(g)}`;
 export const sprUrl = (race, cls, g) => url(sprKey(race, cls, g));
+Object.assign(BOX4,KUTU);
 export const sprBox = (race, cls, g) => { const k = sprKey(race, cls, g); return (BOX4[k] && r4Url('kahraman:' + k) && BOX4[k]) || BOX[k]; };
 // Yüz portresi: oyundaki yüz seçeneği (shared/gorunus.js FACES, 0-4) ile birebir
 export const yuzUrl = (race, g, face) => url(`yuz.${r_(race)}.${g_(g)}.${Math.max(0, Math.min(4, face | 0))}`);

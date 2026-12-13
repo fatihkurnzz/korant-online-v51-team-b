@@ -1,3 +1,4 @@
+import { r4Url } from './rev04.js';
 // Kristal Nöbeti penceresi (Yemin Pazarı → Şaman Yashka). Kurallar shared/nobet.js'tedir.
 // Kayıtlı oyuncu nöbet başlayınca nereden olursa olsun (savaş dışındaysa) ilk dalga savaşına kendiliğinden çekilir.
 import { S, now } from './api.js';
@@ -22,7 +23,9 @@ const gName = g => (g.t === 'akce' ? `${fmt(g.n)} akçe` : g.t === 'yakut' ? `${
 // P29: üst afiş düz dosya (sahneler/banner_kristal_nobeti.webp; pencere açılınca iner). Eski SVG çizim kalktı; img olduğu için duzen.css'in
 // html.sahneli :has(> svg.nb-art) kuralı (eski --sc-kristal-nobeti) artık eşleşmez.
 // V15-09 (G2): V15 kristal afişi (pve paketi; ACT.nobet açılırken istenir), yoksa eski düz dosya.
-const art = () => { const u = v15Url('kristal-nobeti-afis'); return `<img class="p29-ban nb-ban${u ? ' v15a' : ''}" src="${u || 'sahneler/banner_kristal_nobeti.webp'}" alt="" decoding="async" draggable="false">`; };
+const art = () => {
+  if (r4Url('ui:obj_kristal_nobeti_crystal_512')) return '<div class="a-nobet" aria-hidden="true"><i></i></div>';
+  const u = v15Url('kristal-nobeti-afis'); return `<img class="p29-ban nb-ban${u ? ' v15a' : ''}" src="${u || 'sahneler/banner_kristal_nobeti.webp'}" alt="" decoding="async" draggable="false">`; };
 
 function html(D) {
   if (!D) return '<p class="mut">Yükleniyor…</p>';

@@ -1,3 +1,4 @@
+import { r4Url as astraUrl } from './rev04.js';
 import { dailyBonusReady } from '../shared/meta.js';
 // Hesap açılışı ve Vahran Sınırı (ana üs). Yerleşim yataydır:
 //  - meydanın ortasında Kapı (portal), çevresinde dokunulabilir binalar
@@ -375,6 +376,8 @@ function v15Portre() {
   if (!S) return '';
   const c = S.char?.cls || clsOf(S, mainId(S)), av = String(S.avatar || '').split(':'), k = V15_SINIF[c];
   if (!k || (S.avatar && !(av[0] === 'h' && av[1] === c))) return '';
+  const portre = astraUrl('kahraman:bust.'+S.faction+'.'+c+'.'+(S.char?.gender==='f'?'f':'m'));
+  if (portre) return portre;
   const u = v15Url(`portre-${k}-${S.char?.gender === 'f' ? 'kadin' : 'erkek'}`);
   if (!u) v15Yukle('portre'); // inince 'dd-v15' → HUD yeniden çizilir (aşağıda); ikinci çağrı olay yaymaz
   return u;

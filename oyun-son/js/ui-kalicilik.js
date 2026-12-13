@@ -120,7 +120,6 @@ const GO = {
   friends: () => ACT.friends({ tab: 'req' }), paycard: () => ACT.yakutAl({ tab: 'card' }), // ui-odeme.js
   deflog: () => ACT.reports({ tab: 'def' }), // ui-rapor.js: savunmana yapılan saldırıların kaydı
   party: () => ACT.party(),
-  bakim: () => ACT.anvil({ tab: 'bakim' }), // ui-rapor.js: Örs → Bakım
   kesif: () => ACT.kesif(), // ui-kesif.js
   rift: () => ACT.gate({ tab: 'dungeons' }), // Gök Yarığı (cihaz hatırlatması)
   yol: () => ACT.partyPath(), // ui-party.js: Karakter → Yetenek → Uzmanlık yolu
@@ -134,7 +133,12 @@ function jump(go) {
   goLater = null; closeModal(); fn();
 }
 ACT.notifGo = d => jump(d.go);
-ACT.notifs = d => openWin({
+// Çekmece üzerinden gelindiyse yeni pencerenin sekmelerini örtmesin.
+function menuPenceresi(cfg) {
+  if (!modal.hidden && modal.querySelector('.p23m-grid')) closeModal();
+  return openWin(cfg);
+}
+ACT.notifs = d => menuPenceresi({
   title: 'Bildirimler', scr: 'bildirim', tab: d?.tab || 'list', tabs: [{ id: 'list', label: 'Bildirimler', small: 'Son olaylar', pre: tico(BELL) }, { id: 'set', label: 'Ayarlar', small: 'Kategori ve cihaz', pre: tico(SLID) }],
   load: async t => {
     await DV.refresh();
@@ -185,7 +189,7 @@ const dropChip = d => (d.t === 'gear' ? `<span class="chip rw">${ri('gear')}${ge
 // (rastgele) büyük gün sandığıyla gösterilir; ad ve adet aynı kalır.
 const dropIc = (d, big) => { const k = d.t === 'gear' ? (big ? 'sandik7' : '') : lootKind(d); return k && ribUrl(k) ? riBuyuk(k) : ri(d.t === 'gear' ? 'gear' : lootKind(d)); };
 const dropMini = (d, big) => `<span class="kd">${dropIc(d, big)}<b>${d.t === 'gear' ? GRADES[d.g].name : fmt(d.n)}</b></span>`;
-ACT.calendar = d => openWin({
+ACT.calendar = d => menuPenceresi({
   // alınacak giriş ödülü varsa o sekme, yoksa etkinlikler açılır
   title: 'Takvim', tab: d?.tab || (calReady(S, now()) ? (S.cal.n7.n < CAL7.length && cal7Ready(S, now()) ? 'n7' : 'm28') : 'ev'),
   tabs: [{ id: 'ev', label: 'Etkinlikler', small: evOpenCount() ? `${evOpenCount()} etkinlik açık` : 'Program', pre: tico(svg('timer')) }, { id: 'n7', label: 'Yedi Gün', small: S.cal.n7.n >= CAL7.length ? 'Tamamlandı' : 'Hoş geldin', pre: tico(CALI) }, { id: 'm28', label: 'Aylık', small: '28 günlük döngü', pre: tico(CALI) }],
@@ -266,7 +270,7 @@ ACT.weeklyBonus = async () => { const r = await run('weekly.bonus'); if (r) { lo
 const AC = { cat: 'all' };
 const ACH_ICON = { anvil: 'forge', mine: 'mine', battle: 'battle', boss: 'boss', arena: 'arena', clan: 'clan', market: 'market', coll: 'book', loyal: 'quest' };
 const bonusLine = () => { const b = achBonus(S); return Object.keys(ACH_STAT).map(k => `${ACH_STAT[k]} +${stepPct(Math.min(ACH_CAP_STEPS, b.steps[k]))}`).join(' · '); };
-ACT.achs = d => openWin({
+ACT.achs = d => menuPenceresi({
   title: 'Başarımlar', top: true, tab: ['titles','collection'].includes(d?.tab) ? d.tab : 'list',
   tabs: [{ id: 'list', label: 'Başarımlar', small: `${ACH.reduce((a, A) => a + achHeld(S, A.id), 0)}/${ACH.reduce((a, A) => a + A.tiers.length, 0)} kademe`, icon: 'trophy' }, { id: 'titles', label: 'Unvan ve Bonus', small: 'Kalıcı güç', icon: 'crown' }, { id: 'collection', label: 'Vahran Koleksiyonu', small: `${collectionView(S).collected}/${collectionView(S).total} eşya`, icon: 'book' }],
   render: t => (t === 'titles' ? titlesHtml() : t === 'collection' ? collectionHtml() : achListHtml()),
@@ -486,7 +490,7 @@ const withBtn = (g, btn) => (g.target === CLOSE_WIN ? g : { ...g, btn }); // pen
 const SV_GO = '#modal [data-a="svGo"]', PT_CARSI = '#modal [data-a="gateCarsi"]';
 /** Savaşa çıkış ipucu: pre = adıma özgü giriş ("… sağ alttaki " ile biter); text/away = eski Kapı etiketi metinleri. */
 const toGate = (pre, text, away) => (vis(q1(SV_GO)) ? { text: '<b>Sefer</b>’i seç: bölgeler ve aşamalar orada.', target: SV_GO }
-  : !vis(q1('.blabel[data-id="gate"]')) && q1('.s2-savas') ? hubOr('.s2-savas', `${pre}<b>SAVAŞ</b> düğmesine dokun, <b>Sefer</b>’i seç.`, 'Ana ekrana dön: sağ alttaki SAVAŞ düğmesine dokun, Sefer’i seç.')
+  : !vis(q1('.blabel[data-id="gate"]')) && q1('.k11h-savas, .s2-savas') ? hubOr('.k11h-savas, .s2-savas', `${pre}<b>SAVAŞ</b> düğmesine dokun, <b>Sefer</b>’i seç.`, 'Ana ekrana dön: sağ alttaki SAVAŞ düğmesine dokun, Sefer’i seç.')
   : hubOr('.blabel[data-id="gate"]', text, away));
 // Bulunulan adım ve ekrana göre gösterilecek ipucu: { text, target?, btn?, top?, strip? }
 // strip: ince şerit — 'battle' savaşta altta (düğmelerle yetenekler arasında), 'modal' açık pencerenin dışında
@@ -548,7 +552,7 @@ function guide() {
     if (result) return { text: `Güzel! Zafer ${w}/${TUT_HUNT}. Sıradaki yaratıklara geçelim.`, strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Hazırsan savaşı başlat.', target: '[data-a="vsStart"]' };
     if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
-    if (inCarsi && !q1('.s2-savas')) return toCarsi();
+    if (inCarsi && !q1('.k11h-savas, .s2-savas')) return toCarsi();
     return toGate(`Birkaç yaratık daha kes (${w}/${TUT_HUNT}): sağ alttaki `, `Birkaç yaratık daha kes (${w}/${TUT_HUNT}): ortadaki <b>Kapı</b>’ya dokun.`, 'Ana üsse dön ve Kapı’ya dokun.');
   }
   if (step === 'carsi') return { text: 'Seni şimdi iki ırkın buluştuğu tarafsız pazar kasabası <b>Yemin Pazarı</b>’na bırakıyorum. Tüccarlar, gezginler ve yardım bekleyenler orada.', btn: 'Yemin Pazarı’na git', top: true };
@@ -562,12 +566,20 @@ function guide() {
     const it = S.items.find(x => x.id === S.tut.f?.buyId), name = it ? itemBase(it.b).name : 'Yeni silahın';
     if (!tutItemHeld(S) || Object.values(S.heroes).some(h => Object.values(h.eq).includes(S.tut.f?.buyId))) return { text: 'Yeni silahın elinde! Kuşanılan her eşya karakterini güçlendirir.', btn: 'Devam', top: true };
     if (title === 'Karakter') {
+      const item = S.tut.f.buyId;
+      const wear = `#modal [data-a="kxEquip"][data-id="${item}"]:not([disabled])`;
+      if (vis(q1(wear))) return { text: `${name}: Kuşan’a dokun.`, target: wear, strip: 'modal' };
+      if (vis(q1('#modal .mx'))) return { text: 'Kartı kapat ve yeni silahını seç.', target: '#modal .mx', strip: 'modal' };
+      const choose = `#page [data-a="kxPick"][data-id="${item}"]`;
+      if (vis(q1(choose))) return { text: `Çantandan ${name} seç.`, target: choose };
+      const weapon = '#page [data-a="kxF"][data-id="weapon"]:not(.on)';
+      if (vis(q1(weapon))) return { text: 'Silah sekmesini aç.', target: weapon };
       const eqSel = `#page [data-a="equip"][data-id="${S.tut.f.buyId}"]:not([disabled])`;
       if (vis(q1(eqSel))) return { text: `${name}: “Kuşan”a dokun.`, target: eqSel };
-      if (!vis(q1('.ds[data-s="wr"]'))) return { text: 'Ekipman sekmesine geç.', target: '.tabs [data-id="eq"]' };
-      return { text: 'Karakterin <b>Sağ El</b> yuvasına dokun.', target: '.ds[data-s="wr"]' };
+      if (!vis(q1('.kx-slot[data-s="wr"], .ds[data-s="wr"]'))) return { text: 'Ekipman sekmesine geç.', target: '.tabs [data-id="eq"]' };
+      return { text: 'Karakterin <b>Sağ El</b> yuvasına dokun.', target: '.kx-slot[data-s="wr"], .ds[data-s="wr"]' };
     }
-    return hubOr('.s2-dock [data-a="party"], .dock [data-a="party"]', `<b>${name}</b> çantanda. Kuşanmak için <b>Karakter</b>’i aç.`, `Ana ekranda Karakter’i açıp ${name} kuşan.`);
+    return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', `<b>${name}</b> çantanda. Kuşanmak için <b>Karakter</b>’i aç.`, `Ana ekranda Karakter’i açıp ${name} kuşan.`);
   }
   const goWorm = vis(q1('#modal [data-a="npcWorm"]')) ? { text: 'Bran kardeşi için yalvarıyor. <b>Göreve çık</b>’a dokun.', target: '#modal [data-a="npcWorm"]', strip: 'modal' } : null; // Bran'ın sözü açık: şerit, sözü örtmesin
   if (step === 'child') {
@@ -590,13 +602,13 @@ function guide() {
   if (step === 'skills') {
     if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Karakterin savaşa temel saldırı ve en çok <b>${LOADOUT_ACTIVES} aktif</b> yetenekle girer; açılan pasiflerin hepsi her zaman etkindir. Sınıfının temel yetenekleri ${temelSeviyeler()} seviyede açılır. ${SKILL_POINTS_FROM_LEVEL}. seviyeden sonra gelen puanları ağaçlara dağıtır, güçlü yetenekleri yuvalara koyarsın.`, btn: 'Devam', top: true };
     if (title === 'Karakter') return { text: 'Şimdi <b>Yetenek</b> sekmesine dokun.', target: '.tabs [data-id="skill"]' };
-    return hubOr('.s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklere bakalım: <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
+    return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklere bakalım: <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
   }
   if (step === 'anvil') return { ...hubOr('.blabel[data-id="anvil"]', `<b>Örs</b> ${UNLOCK.anvil}. seviyede açılır. Eşyana artı basarsın: eşyan asla yanmaz; yüksek artılarda başarısızlık bir artı düşürebilir.`, `Örs ${UNLOCK.anvil}. seviyede açılır: eşyana artı basarsın, eşya asla yanmaz.`), btn: 'Devam' };
   if (step === 'quests') {
     if (S.tut.f?.q) return { text: 'Görevler her gün 00:00’da, haftalık görevler pazartesi yenilenir. Sağ üstteki Takvim de her gün bir ödül verir.', btn: 'Devam', top: true };
     if (title === 'Görevler') return vis(q1('#page [data-a="gift"]')) ? { text: 'Günlük giriş ödülünü al.', target: '#page [data-a="gift"]' } : { text: 'Günlük sekmesine geç.', target: '.tabs [data-id="daily"]' };
-    return hubOr('.s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün giriş ödülü seni bekliyor.', 'Ana üste Görevler’i aç ve giriş ödülünü al.');
+    return hubOr('.k11h-nav-karakter, .s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün giriş ödülü seni bekliyor.', 'Ana üste Görevler’i aç ve giriş ödülünü al.');
   }
   return withBtn(hubOr('#chatbar', 'Burası <b>sohbet</b>: genel kanala yaz, klan kur, oyunculara özel mesaj at. Artık hazırsın.', 'Ana üsteki sohbet şeridinden diğer oyunculara yazabilirsin. Artık hazırsın.'), 'Bitir');
 }

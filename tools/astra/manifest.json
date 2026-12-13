@@ -1,0 +1,1604 @@
+{
+ "ui:icon_akin_256": {
+  "sanat": "48",
+  "dosya": "icon_akin_256.webp",
+  "kaynak": "6fa94efcf0111bca5674e0bd53254cdbf4f47549d4a2e742bf1ae633d947d9fe",
+  "yayin": "6fa94efcf0111bca5674e0bd53254cdbf4f47549d4a2e742bf1ae633d947d9fe"
+ },
+ "ui:icon_arena_meydan_256": {
+  "sanat": "50",
+  "dosya": "icon_arena_meydan_256.webp",
+  "kaynak": "3de90c3184d885bfdcebfaf0e45761a52c7d643a796ab99ab0e280f2b2beb954",
+  "yayin": "3de90c3184d885bfdcebfaf0e45761a52c7d643a796ab99ab0e280f2b2beb954"
+ },
+ "ui:icon_banner_sancak_savasi_256": {
+  "sanat": "52",
+  "dosya": "icon_banner_sancak_savasi_256.webp",
+  "kaynak": "04de42a403328e9be168088971473be3ba31580984cd48d87837ede7a52d11d9",
+  "yayin": "04de42a403328e9be168088971473be3ba31580984cd48d87837ede7a52d11d9"
+ },
+ "ui:icon_berat_256": {
+  "sanat": "54",
+  "dosya": "icon_berat_256.webp",
+  "kaynak": "db6bc6859d8f66a8f409083860d3dde6cc8abab151e79d37f7d33d34ab96f7d1",
+  "yayin": "db6bc6859d8f66a8f409083860d3dde6cc8abab151e79d37f7d33d34ab96f7d1"
+ },
+ "ui:icon_charm_ugur_muskasi_256": {
+  "sanat": "56",
+  "dosya": "icon_charm_ugur_muskasi_256.webp",
+  "kaynak": "e4a5a5314181e539d65c6f300e1229140b36f4b69de8776b2bf6622f234519f3",
+  "yayin": "e4a5a5314181e539d65c6f300e1229140b36f4b69de8776b2bf6622f234519f3"
+ },
+ "ui:icon_crystal_256": {
+  "sanat": "58",
+  "dosya": "icon_crystal_256.webp",
+  "kaynak": "d3e749cb689c95f7a51e13eb04999ded1db520a7b1d3a4b2eea9083ef53bb692",
+  "yayin": "d3e749cb689c95f7a51e13eb04999ded1db520a7b1d3a4b2eea9083ef53bb692"
+ },
+ "ui:icon_ember_tav_kozu_256": {
+  "sanat": "60",
+  "dosya": "icon_ember_tav_kozu_256.webp",
+  "kaynak": "14ce0b2c1df7ec93e7e251125bde1bd1d0f7194be4c39d793644fd4b9bfc3842",
+  "yayin": "14ce0b2c1df7ec93e7e251125bde1bd1d0f7194be4c39d793644fd4b9bfc3842"
+ },
+ "ui:icon_key_anahtar_256": {
+  "sanat": "62",
+  "dosya": "icon_key_anahtar_256.webp",
+  "kaynak": "a94c8f613f77df2e9a7f9fd43860a54dd1f4f90f97d9c27836c3a889e1efc0a6",
+  "yayin": "a94c8f613f77df2e9a7f9fd43860a54dd1f4f90f97d9c27836c3a889e1efc0a6"
+ },
+ "ui:icon_nal_256": {
+  "sanat": "64",
+  "dosya": "icon_nal_256.webp",
+  "kaynak": "31c19c511c9ff3609ba9662f536cc909ec02779867f855e7036f13ba063fd529",
+  "yayin": "31c19c511c9ff3609ba9662f536cc909ec02779867f855e7036f13ba063fd529"
+ },
+ "ui:icon_olta_balik_256": {
+  "sanat": "66",
+  "dosya": "icon_olta_balik_256.webp",
+  "kaynak": "5b4a5b34a85254090dc91fc7c56dc85ca0276352ec01b5d7553bf499d1877979",
+  "yayin": "5b4a5b34a85254090dc91fc7c56dc85ca0276352ec01b5d7553bf499d1877979"
+ },
+ "ui:icon_pot_hp_256": {
+  "sanat": "68",
+  "dosya": "icon_pot_hp_256.webp",
+  "kaynak": "2c7c26f56c02aa2f93da570a14aafbf82919b5cfdb09695e8591c5c4f084cda8",
+  "yayin": "2c7c26f56c02aa2f93da570a14aafbf82919b5cfdb09695e8591c5c4f084cda8"
+ },
+ "ui:icon_pot_mp_256": {
+  "sanat": "70",
+  "dosya": "icon_pot_mp_256.webp",
+  "kaynak": "2da80f3c8146745113b8fb400841fad55e818c63472a77f414fd881eddf37e09",
+  "yayin": "2da80f3c8146745113b8fb400841fad55e818c63472a77f414fd881eddf37e09"
+ },
+ "ui:icon_sandik_odul_256": {
+  "sanat": "72",
+  "dosya": "icon_sandik_odul_256.webp",
+  "kaynak": "14209398c144db56a7fe1e560058342be3cbe7324b79198b40825440dc8fefa4",
+  "yayin": "14209398c144db56a7fe1e560058342be3cbe7324b79198b40825440dc8fefa4"
+ },
+ "ui:icon_stone0_kaba_bilegi_256": {
+  "sanat": "74",
+  "dosya": "icon_stone0_kaba_bilegi_256.webp",
+  "kaynak": "006d4a7e6de863cdc300499e3fad13b61c6c45f598294966d9bd8553f385472d",
+  "yayin": "006d4a7e6de863cdc300499e3fad13b61c6c45f598294966d9bd8553f385472d"
+ },
+ "ui:icon_stone1_256": {
+  "sanat": "76",
+  "dosya": "icon_stone1_256.webp",
+  "kaynak": "188721d7b602eac7f6c13560c03cb8735874b83252b2000ae0754b5b12661aa9",
+  "yayin": "188721d7b602eac7f6c13560c03cb8735874b83252b2000ae0754b5b12661aa9"
+ },
+ "ui:icon_stone2_usta_bilegi_256": {
+  "sanat": "78",
+  "dosya": "icon_stone2_usta_bilegi_256.webp",
+  "kaynak": "93850b218c18d59cc7a1ec7be57ab47493b20dd8bcb1026b8a218af823591a46",
+  "yayin": "93850b218c18d59cc7a1ec7be57ab47493b20dd8bcb1026b8a218af823591a46"
+ },
+ "ui:icon_well_avci_seferi_256": {
+  "sanat": "80",
+  "dosya": "icon_well_avci_seferi_256.webp",
+  "kaynak": "41ee1aed688bd42191870ece12bb1c0372be7efeb216a50242cd50cda57c0243",
+  "yayin": "41ee1aed688bd42191870ece12bb1c0372be7efeb216a50242cd50cda57c0243"
+ },
+ "ui:prop_banner_elentha_512": {
+  "sanat": "138",
+  "dosya": "prop_banner_elentha_512.webp",
+  "kaynak": "4004674772e8ea9bd93116ce90001679fb57313e8a1eacf1e67cfa9162c23fc9",
+  "yayin": "4004674772e8ea9bd93116ce90001679fb57313e8a1eacf1e67cfa9162c23fc9"
+ },
+ "ui:prop_banner_kragmir_512": {
+  "sanat": "139",
+  "dosya": "prop_banner_kragmir_512.webp",
+  "kaynak": "a9d455d3ae38a438bd7085d684ca27085c563df9090326c8210aa0682a421c73",
+  "yayin": "a9d455d3ae38a438bd7085d684ca27085c563df9090326c8210aa0682a421c73"
+ },
+ "vfx:02_venom_cross": {
+  "sanat": "140",
+  "dosya": "vfx_02_venom_cross_512.webp",
+  "kaynak": "c6ad375cba59af482d2f6df3394690398fa48d18370ef010561d2653b2656d2d",
+  "yayin": "c6ad375cba59af482d2f6df3394690398fa48d18370ef010561d2653b2656d2d"
+ },
+ "vfx:03_heavy_impact": {
+  "sanat": "141",
+  "dosya": "vfx_03_heavy_impact_512.webp",
+  "kaynak": "73c74e2be52470c1669d96f0272a0bb7abdf223b3c1137fd9e5c7a447a79cd85",
+  "yayin": "73c74e2be52470c1669d96f0272a0bb7abdf223b3c1137fd9e5c7a447a79cd85"
+ },
+ "vfx:04_arrow_pierce": {
+  "sanat": "142",
+  "dosya": "vfx_04_arrow_pierce_512.webp",
+  "kaynak": "7aa9276bedf7081d747a120af73236d2084999621f7731279d9ff058b77a83e4",
+  "yayin": "7aa9276bedf7081d747a120af73236d2084999621f7731279d9ff058b77a83e4"
+ },
+ "vfx:13_blood_rend": {
+  "sanat": "143",
+  "dosya": "vfx_13_blood_rend_512.webp",
+  "kaynak": "09874014ce815833a6e6d390921d8da528e18472f4f86e39fec0d22d7ee3f684",
+  "yayin": "09874014ce815833a6e6d390921d8da528e18472f4f86e39fec0d22d7ee3f684"
+ },
+ "vfx:14_earth_shockwave": {
+  "sanat": "144",
+  "dosya": "vfx_14_earth_shockwave_512.webp",
+  "kaynak": "bf4982aebc93bec3fe7ca83bf39b1dab02697753da9b4e346411d9de2efc13a0",
+  "yayin": "bf4982aebc93bec3fe7ca83bf39b1dab02697753da9b4e346411d9de2efc13a0"
+ },
+ "vfx:16_boss_enrage_aura": {
+  "sanat": "145",
+  "dosya": "vfx_16_boss_enrage_aura_512.webp",
+  "kaynak": "38eb8db402acf274578ebd26b4bd4447bd08a96b02f724f9df292f594ed0028a",
+  "yayin": "38eb8db402acf274578ebd26b4bd4447bd08a96b02f724f9df292f594ed0028a"
+ },
+ "vfx:ambient_torch_ember": {
+  "sanat": "146",
+  "dosya": "vfx_ambient_torch_ember_512.webp",
+  "kaynak": "4423d15bbbc68f8bcaed591e00b06d72711559923e1fe46850eceedb3c9e5daf",
+  "yayin": "4423d15bbbc68f8bcaed591e00b06d72711559923e1fe46850eceedb3c9e5daf"
+ },
+ "vfx:ui_upgrade_flash": {
+  "sanat": "147",
+  "dosya": "vfx_ui_upgrade_flash_512.webp",
+  "kaynak": "4fa3c6d70af1b2eb81515a383f6479e908f6fd66e37b1c57800b1f2c89de6a5a",
+  "yayin": "4fa3c6d70af1b2eb81515a383f6479e908f6fd66e37b1c57800b1f2c89de6a5a"
+ },
+ "ui:ui_elentha_badge_pill": {
+  "sanat": "154",
+  "dosya": "ui_elentha_badge_pill.webp",
+  "kaynak": "86ffd9c74f225ae5b6a832435d0f114c1b2a8366b715b5956f9a74fc1dbb0e15",
+  "yayin": "86ffd9c74f225ae5b6a832435d0f114c1b2a8366b715b5956f9a74fc1dbb0e15"
+ },
+ "ui:ui_elentha_btn_danger": {
+  "sanat": "155",
+  "dosya": "ui_elentha_btn_danger.webp",
+  "kaynak": "7a3491273dac609a3481742c8822733566256a8f23622b53aecaf9b7434305ae",
+  "yayin": "7a3491273dac609a3481742c8822733566256a8f23622b53aecaf9b7434305ae"
+ },
+ "ui:ui_elentha_btn_disabled": {
+  "sanat": "156",
+  "dosya": "ui_elentha_btn_disabled.webp",
+  "kaynak": "1fd4c2a3ab451fd5c20030138386bb376f486fb608a9662941582a0c9a38698c",
+  "yayin": "1fd4c2a3ab451fd5c20030138386bb376f486fb608a9662941582a0c9a38698c"
+ },
+ "ui:ui_elentha_btn_primary_normal": {
+  "sanat": "157",
+  "dosya": "ui_elentha_btn_primary_normal.webp",
+  "kaynak": "0b00ad911b49552bc1f89d1ad85d15866001a3dd4dd013b8a9d0f1d6478fbc3d",
+  "yayin": "0b00ad911b49552bc1f89d1ad85d15866001a3dd4dd013b8a9d0f1d6478fbc3d"
+ },
+ "ui:ui_elentha_btn_primary_pressed": {
+  "sanat": "158",
+  "dosya": "ui_elentha_btn_primary_pressed.webp",
+  "kaynak": "e5c8ae1aa0f9f3531f808db4330e33ec1814945c1f8d74d28b9892e741111152",
+  "yayin": "e5c8ae1aa0f9f3531f808db4330e33ec1814945c1f8d74d28b9892e741111152"
+ },
+ "ui:ui_elentha_btn_secondary_muted": {
+  "sanat": "159",
+  "dosya": "ui_elentha_btn_secondary_muted.webp",
+  "kaynak": "a0116f95a80ec581de5f2a463cc3b84f7316426ee5aef9f91ea596aebfefb905",
+  "yayin": "a0116f95a80ec581de5f2a463cc3b84f7316426ee5aef9f91ea596aebfefb905"
+ },
+ "ui:ui_elentha_card_frame_9slice": {
+  "sanat": "160",
+  "dosya": "ui_elentha_card_frame_9slice.webp",
+  "kaynak": "844fef8ef834c0c91449f64c02265d4476064a3da091a3043910472c13257036",
+  "yayin": "844fef8ef834c0c91449f64c02265d4476064a3da091a3043910472c13257036"
+ },
+ "ui:ui_elentha_checkbox_checked": {
+  "sanat": "161",
+  "dosya": "ui_elentha_checkbox_checked.webp",
+  "kaynak": "2a6f949f456acf7a7d70bde793e744436218a9695e16d9a34343d7bc60e0cebe",
+  "yayin": "2a6f949f456acf7a7d70bde793e744436218a9695e16d9a34343d7bc60e0cebe"
+ },
+ "ui:ui_elentha_checkbox_empty": {
+  "sanat": "162",
+  "dosya": "ui_elentha_checkbox_empty.webp",
+  "kaynak": "b133952ae213713628798a2ca659ba6834e48b750de823a9d559cdf4fe2a3ec1",
+  "yayin": "b133952ae213713628798a2ca659ba6834e48b750de823a9d559cdf4fe2a3ec1"
+ },
+ "ui:ui_elentha_counter_pill": {
+  "sanat": "163",
+  "dosya": "ui_elentha_counter_pill.webp",
+  "kaynak": "3e30b2887d80ba8af38e2a7814ec627cb9f923a8b7c813fba1338ba6ba856a64",
+  "yayin": "3e30b2887d80ba8af38e2a7814ec627cb9f923a8b7c813fba1338ba6ba856a64"
+ },
+ "ui:ui_elentha_divider_horizontal": {
+  "sanat": "164",
+  "dosya": "ui_elentha_divider_horizontal.webp",
+  "kaynak": "63f485f4836add3ab28da486445f7f3b3558dda479963fe632a520723449c46f",
+  "yayin": "63f485f4836add3ab28da486445f7f3b3558dda479963fe632a520723449c46f"
+ },
+ "ui:ui_elentha_icon_btn_back": {
+  "sanat": "165",
+  "dosya": "ui_elentha_icon_btn_back.webp",
+  "kaynak": "e2dae1774d84b7d8e2d589699122826c21d9e0f478a7d4609a8cff9ec651d51b",
+  "yayin": "e2dae1774d84b7d8e2d589699122826c21d9e0f478a7d4609a8cff9ec651d51b"
+ },
+ "ui:ui_elentha_icon_btn_close": {
+  "sanat": "166",
+  "dosya": "ui_elentha_icon_btn_close.webp",
+  "kaynak": "9af68d5e00ec2db7489a8a4991ab9d3e6e59304904eee087ef7f4bf388756393",
+  "yayin": "9af68d5e00ec2db7489a8a4991ab9d3e6e59304904eee087ef7f4bf388756393"
+ },
+ "ui:ui_elentha_icon_btn_confirm": {
+  "sanat": "167",
+  "dosya": "ui_elentha_icon_btn_confirm.webp",
+  "kaynak": "8a61329ea2a3ee9ea9f491cdb477373e91465109e44b2ec2490b043955713f65",
+  "yayin": "8a61329ea2a3ee9ea9f491cdb477373e91465109e44b2ec2490b043955713f65"
+ },
+ "ui:ui_elentha_icon_btn_settings": {
+  "sanat": "168",
+  "dosya": "ui_elentha_icon_btn_settings.webp",
+  "kaynak": "7a1777b9567dd91801813b3ebcad4428d4cedc9048ee882db27039f2087a7559",
+  "yayin": "7a1777b9567dd91801813b3ebcad4428d4cedc9048ee882db27039f2087a7559"
+ },
+ "ui:ui_elentha_panel_center_tile_512": {
+  "sanat": "169",
+  "dosya": "ui_elentha_panel_center_tile_512.webp",
+  "kaynak": "afd3c6ffa77528f1befbff96bedb00ac1d854e985a5e79c1186889324175a994",
+  "yayin": "afd3c6ffa77528f1befbff96bedb00ac1d854e985a5e79c1186889324175a994"
+ },
+ "ui:ui_elentha_panel_window_9slice": {
+  "sanat": "170",
+  "dosya": "ui_elentha_panel_window_9slice.webp",
+  "kaynak": "4c500e7390edb144a87956b3fb57867f7d84d588384754844a826b4757f9db0e",
+  "yayin": "4c500e7390edb144a87956b3fb57867f7d84d588384754844a826b4757f9db0e"
+ },
+ "ui:ui_elentha_scrollbar_vertical": {
+  "sanat": "171",
+  "dosya": "ui_elentha_scrollbar_vertical.webp",
+  "kaynak": "88cc63cb3e87b9424a6df4626c0760ddf2a704c9bc105531ed7cfad62cf69ffd",
+  "yayin": "88cc63cb3e87b9424a6df4626c0760ddf2a704c9bc105531ed7cfad62cf69ffd"
+ },
+ "ui:ui_elentha_slot_empty": {
+  "sanat": "172",
+  "dosya": "ui_elentha_slot_empty.webp",
+  "kaynak": "bea0bf9d8292aad7c7cea17c708c4353359a980acec38b066c1c257f4335eb76",
+  "yayin": "bea0bf9d8292aad7c7cea17c708c4353359a980acec38b066c1c257f4335eb76"
+ },
+ "ui:ui_elentha_slot_locked": {
+  "sanat": "173",
+  "dosya": "ui_elentha_slot_locked.webp",
+  "kaynak": "c741845a391303d9e4c384a7e8db278cb072962d5b3b6aa49fa47a4af9b3d34f",
+  "yayin": "c741845a391303d9e4c384a7e8db278cb072962d5b3b6aa49fa47a4af9b3d34f"
+ },
+ "ui:ui_elentha_slot_selected": {
+  "sanat": "174",
+  "dosya": "ui_elentha_slot_selected.webp",
+  "kaynak": "8e75b97fb6e1689ea4bfa43a7f65ee823c505647eb095eb92e987a01f86480c5",
+  "yayin": "8e75b97fb6e1689ea4bfa43a7f65ee823c505647eb095eb92e987a01f86480c5"
+ },
+ "ui:ui_elentha_tab_active": {
+  "sanat": "175",
+  "dosya": "ui_elentha_tab_active.webp",
+  "kaynak": "c73fda3d7670a6bf8a920e1e8d08ee2c8c80891918e7d3d2cc74b8606ee1821c",
+  "yayin": "c73fda3d7670a6bf8a920e1e8d08ee2c8c80891918e7d3d2cc74b8606ee1821c"
+ },
+ "ui:ui_elentha_tab_inactive": {
+  "sanat": "176",
+  "dosya": "ui_elentha_tab_inactive.webp",
+  "kaynak": "801ba3de0e499d9cfb2a640f8eab5fd67edd5eaacda839a22c9b3d7998ec72a3",
+  "yayin": "801ba3de0e499d9cfb2a640f8eab5fd67edd5eaacda839a22c9b3d7998ec72a3"
+ },
+ "ui:ui_elentha_title_banner_9slice": {
+  "sanat": "177",
+  "dosya": "ui_elentha_title_banner_9slice.webp",
+  "kaynak": "4b62f7ba033f20cc3767f03ee46db0549a98dd56569fc1cd62c3c6f853d1af74",
+  "yayin": "4b62f7ba033f20cc3767f03ee46db0549a98dd56569fc1cd62c3c6f853d1af74"
+ },
+ "ui:ui_elentha_tooltip_frame_9slice": {
+  "sanat": "178",
+  "dosya": "ui_elentha_tooltip_frame_9slice.webp",
+  "kaynak": "f1fbb163fea1737f1e9fbcbd7d9a5d69065c467a96f058c600da2ff4ca38de6c",
+  "yayin": "f1fbb163fea1737f1e9fbcbd7d9a5d69065c467a96f058c600da2ff4ca38de6c"
+ },
+ "ui:ui_kragmir_badge_pill": {
+  "sanat": "179",
+  "dosya": "ui_kragmir_badge_pill.webp",
+  "kaynak": "443b6920057da9c7bf0e97c8e1388db3fcb4e4f0293c687bf66b10e570ae31a2",
+  "yayin": "443b6920057da9c7bf0e97c8e1388db3fcb4e4f0293c687bf66b10e570ae31a2"
+ },
+ "ui:ui_kragmir_btn_danger": {
+  "sanat": "180",
+  "dosya": "ui_kragmir_btn_danger.webp",
+  "kaynak": "be97833cd01181bb81357e902281e612a85dcd79cece7c97f20f24df44846956",
+  "yayin": "be97833cd01181bb81357e902281e612a85dcd79cece7c97f20f24df44846956"
+ },
+ "ui:ui_kragmir_btn_disabled": {
+  "sanat": "181",
+  "dosya": "ui_kragmir_btn_disabled.webp",
+  "kaynak": "20c941e3c4a2493b6da14ba725d335586bc722a9fccb2e4515a623f60b2c098b",
+  "yayin": "20c941e3c4a2493b6da14ba725d335586bc722a9fccb2e4515a623f60b2c098b"
+ },
+ "ui:ui_kragmir_btn_primary_normal": {
+  "sanat": "182",
+  "dosya": "ui_kragmir_btn_primary_normal.webp",
+  "kaynak": "8b88c9315f7367cb1c51f342d9a8ab2ec8a5bd661c97b8060bc9bef0a0c727cf",
+  "yayin": "8b88c9315f7367cb1c51f342d9a8ab2ec8a5bd661c97b8060bc9bef0a0c727cf"
+ },
+ "ui:ui_kragmir_btn_primary_pressed": {
+  "sanat": "183",
+  "dosya": "ui_kragmir_btn_primary_pressed.webp",
+  "kaynak": "47bfc41ce923aa7cb8c98c4433decf8b76635386a62c32fcfc5236f1b90da7fd",
+  "yayin": "47bfc41ce923aa7cb8c98c4433decf8b76635386a62c32fcfc5236f1b90da7fd"
+ },
+ "ui:ui_kragmir_btn_secondary_muted": {
+  "sanat": "184",
+  "dosya": "ui_kragmir_btn_secondary_muted.webp",
+  "kaynak": "2e7119c8beb97991482c7ba07f50ef4b1eabb948b75fdef6494354ce82af3637",
+  "yayin": "2e7119c8beb97991482c7ba07f50ef4b1eabb948b75fdef6494354ce82af3637"
+ },
+ "ui:ui_kragmir_card_frame_9slice": {
+  "sanat": "185",
+  "dosya": "ui_kragmir_card_frame_9slice.webp",
+  "kaynak": "84a50dec856bf44fa42528b7465b35217fcffea3679e0dcd47d2494095caec75",
+  "yayin": "84a50dec856bf44fa42528b7465b35217fcffea3679e0dcd47d2494095caec75"
+ },
+ "ui:ui_kragmir_checkbox_checked": {
+  "sanat": "186",
+  "dosya": "ui_kragmir_checkbox_checked.webp",
+  "kaynak": "1602d5dfee5db6b3662d418bc6f33ea529f855bfc10ecf9fda09772b983948d0",
+  "yayin": "1602d5dfee5db6b3662d418bc6f33ea529f855bfc10ecf9fda09772b983948d0"
+ },
+ "ui:ui_kragmir_checkbox_empty": {
+  "sanat": "187",
+  "dosya": "ui_kragmir_checkbox_empty.webp",
+  "kaynak": "fefe546ac1405aff546c81813e1f938a863faef7af12a466d96225f318f8f34f",
+  "yayin": "fefe546ac1405aff546c81813e1f938a863faef7af12a466d96225f318f8f34f"
+ },
+ "ui:ui_kragmir_counter_pill": {
+  "sanat": "188",
+  "dosya": "ui_kragmir_counter_pill.webp",
+  "kaynak": "8532809cffcab80be15d8f9e25e47256646316882230ec46fc4e53116bfecfef",
+  "yayin": "8532809cffcab80be15d8f9e25e47256646316882230ec46fc4e53116bfecfef"
+ },
+ "ui:ui_kragmir_divider_horizontal": {
+  "sanat": "189",
+  "dosya": "ui_kragmir_divider_horizontal.webp",
+  "kaynak": "daa2959f9f1e24f1a53c3279d4ce134e7c4a68d3185206825f28693cedb9cffb",
+  "yayin": "daa2959f9f1e24f1a53c3279d4ce134e7c4a68d3185206825f28693cedb9cffb"
+ },
+ "ui:ui_kragmir_icon_btn_back": {
+  "sanat": "190",
+  "dosya": "ui_kragmir_icon_btn_back.webp",
+  "kaynak": "bae7e2eb22dff12ddb9b4f42c750a75298a8059f4c26014ec95c8749014cf05f",
+  "yayin": "bae7e2eb22dff12ddb9b4f42c750a75298a8059f4c26014ec95c8749014cf05f"
+ },
+ "ui:ui_kragmir_icon_btn_close": {
+  "sanat": "191",
+  "dosya": "ui_kragmir_icon_btn_close.webp",
+  "kaynak": "313cb6d7573fca3e9b9793ce9f9f16751d50b67ed2baea1ed43f277f9626971c",
+  "yayin": "313cb6d7573fca3e9b9793ce9f9f16751d50b67ed2baea1ed43f277f9626971c"
+ },
+ "ui:ui_kragmir_icon_btn_confirm": {
+  "sanat": "192",
+  "dosya": "ui_kragmir_icon_btn_confirm.webp",
+  "kaynak": "4c25fd54cfb487d5e21c0e8ae4daf4d8a380df87a6fd8dadf717f287d72084c8",
+  "yayin": "4c25fd54cfb487d5e21c0e8ae4daf4d8a380df87a6fd8dadf717f287d72084c8"
+ },
+ "ui:ui_kragmir_icon_btn_settings": {
+  "sanat": "193",
+  "dosya": "ui_kragmir_icon_btn_settings.webp",
+  "kaynak": "0911233d531269eca96ae0660c8b712ebf66b6d9ab7bdbf7e673b87df6038a8a",
+  "yayin": "0911233d531269eca96ae0660c8b712ebf66b6d9ab7bdbf7e673b87df6038a8a"
+ },
+ "ui:ui_kragmir_panel_center_tile_512": {
+  "sanat": "194",
+  "dosya": "ui_kragmir_panel_center_tile_512.webp",
+  "kaynak": "6a8f004b24762558b2d0375e9f450bbdd6f6e940fde80837230da1bbceb3ddbf",
+  "yayin": "6a8f004b24762558b2d0375e9f450bbdd6f6e940fde80837230da1bbceb3ddbf"
+ },
+ "ui:ui_kragmir_panel_window_9slice": {
+  "sanat": "195",
+  "dosya": "ui_kragmir_panel_window_9slice.webp",
+  "kaynak": "9c4257f99d9ca87f5d0b13d86ce747328bee040afbdeade99fb935bc7b0f4c40",
+  "yayin": "9c4257f99d9ca87f5d0b13d86ce747328bee040afbdeade99fb935bc7b0f4c40"
+ },
+ "ui:ui_kragmir_scrollbar_vertical": {
+  "sanat": "196",
+  "dosya": "ui_kragmir_scrollbar_vertical.webp",
+  "kaynak": "5ce33c752041e89806379b27f4bd1392ea47c08541d17be3e8443a3be3af6385",
+  "yayin": "5ce33c752041e89806379b27f4bd1392ea47c08541d17be3e8443a3be3af6385"
+ },
+ "ui:ui_kragmir_slot_empty": {
+  "sanat": "197",
+  "dosya": "ui_kragmir_slot_empty.webp",
+  "kaynak": "b58f00d630834cbd0e8deff2770d8593b84dc4f4a9f20e940db7aa33a500f52b",
+  "yayin": "b58f00d630834cbd0e8deff2770d8593b84dc4f4a9f20e940db7aa33a500f52b"
+ },
+ "ui:ui_kragmir_slot_locked": {
+  "sanat": "198",
+  "dosya": "ui_kragmir_slot_locked.webp",
+  "kaynak": "79021e3783e146fbe51bf9aab38b5603466948d052fd3f178f4cc8e3383d8b70",
+  "yayin": "79021e3783e146fbe51bf9aab38b5603466948d052fd3f178f4cc8e3383d8b70"
+ },
+ "ui:ui_kragmir_slot_selected": {
+  "sanat": "199",
+  "dosya": "ui_kragmir_slot_selected.webp",
+  "kaynak": "bdc6a6b5eed27093c0cdba0cff73410fda82a7540dc26ef076544b8d8c36af3f",
+  "yayin": "bdc6a6b5eed27093c0cdba0cff73410fda82a7540dc26ef076544b8d8c36af3f"
+ },
+ "ui:ui_kragmir_tab_active": {
+  "sanat": "200",
+  "dosya": "ui_kragmir_tab_active.webp",
+  "kaynak": "e888770cf0ab7f640ab03a16fc1285ce925a1f34fa9b1f954902b26797d83f5d",
+  "yayin": "e888770cf0ab7f640ab03a16fc1285ce925a1f34fa9b1f954902b26797d83f5d"
+ },
+ "ui:ui_kragmir_tab_inactive": {
+  "sanat": "201",
+  "dosya": "ui_kragmir_tab_inactive.webp",
+  "kaynak": "88ab27b68073c6d774390408e5e2aaf6bbadcf11efbf7f80a05822db2deef9a2",
+  "yayin": "88ab27b68073c6d774390408e5e2aaf6bbadcf11efbf7f80a05822db2deef9a2"
+ },
+ "ui:ui_kragmir_title_banner_9slice": {
+  "sanat": "202",
+  "dosya": "ui_kragmir_title_banner_9slice.webp",
+  "kaynak": "2a057c573df9cf8aeb2398e24f39716b3d5b98140872ad6278568f369000ca3c",
+  "yayin": "2a057c573df9cf8aeb2398e24f39716b3d5b98140872ad6278568f369000ca3c"
+ },
+ "ui:ui_kragmir_tooltip_frame_9slice": {
+  "sanat": "203",
+  "dosya": "ui_kragmir_tooltip_frame_9slice.webp",
+  "kaynak": "6051ee3c11728e4a7119cdf2fb478d02daa6a7b980d42958dd03e7a241b78e89",
+  "yayin": "6051ee3c11728e4a7119cdf2fb478d02daa6a7b980d42958dd03e7a241b78e89"
+ },
+ "ui:scene_kristal_nobeti_kristalsiz_1920x1080": {
+  "sanat": "205",
+  "dosya": "scene_kristal_nobeti_kristalsiz_1920x1080.webp",
+  "kaynak": "e1b3f5d673062d263460b860e87cc62cdc521c8a6a2c8e0a0fdacb43f19e92f6",
+  "yayin": "e1b3f5d673062d263460b860e87cc62cdc521c8a6a2c8e0a0fdacb43f19e92f6"
+ },
+ "ui:bar_fill_energy_pure_480x26": {
+  "sanat": "206",
+  "dosya": "bar_fill_energy_pure_480x26.webp",
+  "kaynak": "b9c2bba07cd01b0bb6513b10f65223166a526ab7bc63e32504046175412de712",
+  "yayin": "b9c2bba07cd01b0bb6513b10f65223166a526ab7bc63e32504046175412de712"
+ },
+ "ui:bar_fill_hp_low_critical_pure_480x26": {
+  "sanat": "208",
+  "dosya": "bar_fill_hp_low_critical_pure_480x26.webp",
+  "kaynak": "1595b869960aa2a48312c46fde7e520ea55ed4f216232a719913c62c18f4b6ae",
+  "yayin": "1595b869960aa2a48312c46fde7e520ea55ed4f216232a719913c62c18f4b6ae"
+ },
+ "ui:bar_fill_hp_pure_480x26": {
+  "sanat": "210",
+  "dosya": "bar_fill_hp_pure_480x26.webp",
+  "kaynak": "584d44e52b8218b562ed1060e5f5652060ff7ae6ff2c722799ad482508d020b6",
+  "yayin": "584d44e52b8218b562ed1060e5f5652060ff7ae6ff2c722799ad482508d020b6"
+ },
+ "ui:bar_fill_mp_pure_480x26": {
+  "sanat": "212",
+  "dosya": "bar_fill_mp_pure_480x26.webp",
+  "kaynak": "6391b8f0226ed0d6d39a5f132d6c7522a8723a1a5b744b8ea4f072f6dd7b38e9",
+  "yayin": "6391b8f0226ed0d6d39a5f132d6c7522a8723a1a5b744b8ea4f072f6dd7b38e9"
+ },
+ "ui:bar_fill_poison_pure_480x26": {
+  "sanat": "214",
+  "dosya": "bar_fill_poison_pure_480x26.webp",
+  "kaynak": "580cb5e2c3c0b6618e9c75ed64ef241906ee657701ba75bd50f38630447850d4",
+  "yayin": "580cb5e2c3c0b6618e9c75ed64ef241906ee657701ba75bd50f38630447850d4"
+ },
+ "ui:bar_fill_shield_pure_480x26": {
+  "sanat": "216",
+  "dosya": "bar_fill_shield_pure_480x26.webp",
+  "kaynak": "6c6c3d3ba9d2bf1c883803c006057d0ad3b4d1e63db36f4cc05ff1b9c8c2d16a",
+  "yayin": "6c6c3d3ba9d2bf1c883803c006057d0ad3b4d1e63db36f4cc05ff1b9c8c2d16a"
+ },
+ "ui:bar_fill_xp_pure_480x26": {
+  "sanat": "218",
+  "dosya": "bar_fill_xp_pure_480x26.webp",
+  "kaynak": "4aa8ce3312cc3ae76a857088b702412284a053a8da76f72078270af1b706925b",
+  "yayin": "4aa8ce3312cc3ae76a857088b702412284a053a8da76f72078270af1b706925b"
+ },
+ "ui:bar_track_empty_elentha_512x48": {
+  "sanat": "221",
+  "dosya": "bar_track_empty_elentha_512x48.webp",
+  "kaynak": "8734ca067235e02f941fc285cff271ccc733bfcb038813619b5d93b2cb4e681a",
+  "yayin": "8734ca067235e02f941fc285cff271ccc733bfcb038813619b5d93b2cb4e681a"
+ },
+ "ui:bar_track_empty_kragmir_512x48": {
+  "sanat": "223",
+  "dosya": "bar_track_empty_kragmir_512x48.webp",
+  "kaynak": "883abcb375b26459cd1df9bba94e81408f54013efdb1c0c77f497ae9bb6c2058",
+  "yayin": "883abcb375b26459cd1df9bba94e81408f54013efdb1c0c77f497ae9bb6c2058"
+ },
+ "ui:bar_track_empty_neutral_512x48": {
+  "sanat": "225",
+  "dosya": "bar_track_empty_neutral_512x48.webp",
+  "kaynak": "9525c01a512e6b9f236645322dc68e473f6034bf0434a12efb8f0f40d52a2661",
+  "yayin": "9525c01a512e6b9f236645322dc68e473f6034bf0434a12efb8f0f40d52a2661"
+ },
+ "ui:hud_elentha_level_crest": {
+  "sanat": "243",
+  "dosya": "hud_elentha_level_crest.webp",
+  "kaynak": "eda4de07d1ed6cfab015aaaaf2180eb95b945b08d931fdf4ee232d5d4b0c5868",
+  "yayin": "eda4de07d1ed6cfab015aaaaf2180eb95b945b08d931fdf4ee232d5d4b0c5868"
+ },
+ "ui:hud_elentha_plate_bg_open_socket": {
+  "sanat": "244",
+  "dosya": "hud_elentha_plate_bg_open_socket.webp",
+  "kaynak": "b808065d8fd1ea9dc22c25dd4f6b600c65a60f87ba7a6ca12127aca3c96cd0ed",
+  "yayin": "b808065d8fd1ea9dc22c25dd4f6b600c65a60f87ba7a6ca12127aca3c96cd0ed"
+ },
+ "ui:hud_kragmir_level_crest": {
+  "sanat": "245",
+  "dosya": "hud_kragmir_level_crest.webp",
+  "kaynak": "27838eccc6bd16e0119395fd2843e31ec86e0ad88b39d133e2304f16d0687e35",
+  "yayin": "27838eccc6bd16e0119395fd2843e31ec86e0ad88b39d133e2304f16d0687e35"
+ },
+ "ui:hud_kragmir_plate_bg_open_socket": {
+  "sanat": "246",
+  "dosya": "hud_kragmir_plate_bg_open_socket.webp",
+  "kaynak": "4d1f57941a0c0c9fa610d91d4adddc270b3a61a2a9c7ac944a50f3c6a3aa7d75",
+  "yayin": "4d1f57941a0c0c9fa610d91d4adddc270b3a61a2a9c7ac944a50f3c6a3aa7d75"
+ },
+ "ui:ui_elentha_portrait_ring_transparent": {
+  "sanat": "247",
+  "dosya": "ui_elentha_portrait_ring_transparent.webp",
+  "kaynak": "db5d1ab0d9770602d97e3b165fea1d2fbb848f616b172b3201950e8e671c0789",
+  "yayin": "db5d1ab0d9770602d97e3b165fea1d2fbb848f616b172b3201950e8e671c0789"
+ },
+ "ui:ui_kragmir_portrait_ring_transparent": {
+  "sanat": "248",
+  "dosya": "ui_kragmir_portrait_ring_transparent.webp",
+  "kaynak": "548a92d1048a0ed1602a79ff22a6a91ff98c1e6573fc76b7b937a05f0e9e1e9c",
+  "yayin": "548a92d1048a0ed1602a79ff22a6a91ff98c1e6573fc76b7b937a05f0e9e1e9c"
+ },
+ "ui:ui-icon-completed-seal_256": {
+  "sanat": "250",
+  "dosya": "ui-icon-completed-seal_256.webp",
+  "kaynak": "fe8402ab87a6e71ed12a10d0151f15dde92b724b89f7459a50ee8dcf68fdf713",
+  "yayin": "fe8402ab87a6e71ed12a10d0151f15dde92b724b89f7459a50ee8dcf68fdf713"
+ },
+ "ui:ui-icon-dropdown_256": {
+  "sanat": "252",
+  "dosya": "ui-icon-dropdown_256.webp",
+  "kaynak": "4a5e8477d8ed7d3690d659558c8b13d9acd03be8969af56eb2fef66989106efd",
+  "yayin": "4a5e8477d8ed7d3690d659558c8b13d9acd03be8969af56eb2fef66989106efd"
+ },
+ "ui:ui-icon-empty-state_256": {
+  "sanat": "254",
+  "dosya": "ui-icon-empty-state_256.webp",
+  "kaynak": "6521b24b9324e37d629fb2efbd5afcea7a2260ab3712930309428c2d4402d196",
+  "yayin": "6521b24b9324e37d629fb2efbd5afcea7a2260ab3712930309428c2d4402d196"
+ },
+ "ui:ui-icon-error-alert_256": {
+  "sanat": "256",
+  "dosya": "ui-icon-error-alert_256.webp",
+  "kaynak": "eb90e5fe86a6534af6824c02d038c4101263482e23151676d26a7f82fa3bee58",
+  "yayin": "eb90e5fe86a6534af6824c02d038c4101263482e23151676d26a7f82fa3bee58"
+ },
+ "ui:ui-icon-filter_256": {
+  "sanat": "258",
+  "dosya": "ui-icon-filter_256.webp",
+  "kaynak": "b97e51558903cf7b7dfc15bc7fa99d361b9030adaedd3fc968cb2a0538f94a03",
+  "yayin": "b97e51558903cf7b7dfc15bc7fa99d361b9030adaedd3fc968cb2a0538f94a03"
+ },
+ "ui:ui-icon-hizli-av_256": {
+  "sanat": "260",
+  "dosya": "ui-icon-hizli-av_256.webp",
+  "kaynak": "8f4cc503246de641fb81b567eda159b1eb59990455b8c2f2ad20ee3b8b195f98",
+  "yayin": "8f4cc503246de641fb81b567eda159b1eb59990455b8c2f2ad20ee3b8b195f98"
+ },
+ "ui:ui-icon-info_256": {
+  "sanat": "262",
+  "dosya": "ui-icon-info_256.webp",
+  "kaynak": "b52f678593265c46cdc752110e11da7dccefa9c36153668147af64dbc272a290",
+  "yayin": "b52f678593265c46cdc752110e11da7dccefa9c36153668147af64dbc272a290"
+ },
+ "ui:ui-icon-kusan-altin_256": {
+  "sanat": "264",
+  "dosya": "ui-icon-kusan-altin_256.webp",
+  "kaynak": "d91666ada5ead77081ea7807cbe8294d98809e257c0ce6e95c68af2d614a722b",
+  "yayin": "d91666ada5ead77081ea7807cbe8294d98809e257c0ce6e95c68af2d614a722b"
+ },
+ "ui:ui-icon-loading_256": {
+  "sanat": "266",
+  "dosya": "ui-icon-loading_256.webp",
+  "kaynak": "af72f663f670ad01b6ce9cb6d40ae4fe1c93e663e9c79049cc31da74a552fc79",
+  "yayin": "af72f663f670ad01b6ce9cb6d40ae4fe1c93e663e9c79049cc31da74a552fc79"
+ },
+ "ui:ui-icon-locked-padlock_256": {
+  "sanat": "268",
+  "dosya": "ui-icon-locked-padlock_256.webp",
+  "kaynak": "b4c11609546a55f347ab88f2f4df4e99f61811a432d7eb51db0a61134245802d",
+  "yayin": "b4c11609546a55f347ab88f2f4df4e99f61811a432d7eb51db0a61134245802d"
+ },
+ "ui:ui-icon-parcala_256": {
+  "sanat": "270",
+  "dosya": "ui-icon-parcala_256.webp",
+  "kaynak": "7a1ea70c33b16420f5e5fed90fa1f4322187db4a7c636374c1005cc03f819155",
+  "yayin": "7a1ea70c33b16420f5e5fed90fa1f4322187db4a7c636374c1005cc03f819155"
+ },
+ "ui:ui-icon-profil_256": {
+  "sanat": "272",
+  "dosya": "ui-icon-profil_256.webp",
+  "kaynak": "2efc55dd97ecddba31fbd7572163909f4f729d8987454aee1fb5460ab5261e4e",
+  "yayin": "2efc55dd97ecddba31fbd7572163909f4f729d8987454aee1fb5460ab5261e4e"
+ },
+ "ui:ui-icon-refresh_256": {
+  "sanat": "274",
+  "dosya": "ui-icon-refresh_256.webp",
+  "kaynak": "105b01ff19df5e9567f00a7e595f22d320cf148bf78cd6a2df2e9a1719142e72",
+  "yayin": "105b01ff19df5e9567f00a7e595f22d320cf148bf78cd6a2df2e9a1719142e72"
+ },
+ "ui:ui-icon-search_256": {
+  "sanat": "276",
+  "dosya": "ui-icon-search_256.webp",
+  "kaynak": "4a0ce06d78384f5f6b9fd745cf0d3eb467d10738e4e9a8beb5258442048f62f1",
+  "yayin": "4a0ce06d78384f5f6b9fd745cf0d3eb467d10738e4e9a8beb5258442048f62f1"
+ },
+ "ui:ui-icon-sefer_256": {
+  "sanat": "278",
+  "dosya": "ui-icon-sefer_256.webp",
+  "kaynak": "e9a1c97324175d14ad08e9f835d71932421f3d65ce255350a88a689cce9a0499",
+  "yayin": "e9a1c97324175d14ad08e9f835d71932421f3d65ce255350a88a689cce9a0499"
+ },
+ "ui:ui-icon-sort_256": {
+  "sanat": "280",
+  "dosya": "ui-icon-sort_256.webp",
+  "kaynak": "535ec2b77bace602485992180183f66738e134be39ba338b284bfd47efa998ff",
+  "yayin": "535ec2b77bace602485992180183f66738e134be39ba338b284bfd47efa998ff"
+ },
+ "ui:btn_kusan_altin_9slice": {
+  "sanat": "281",
+  "dosya": "btn_kusan_altin_9slice.webp",
+  "kaynak": "21a8ce81413074c89c95ca442c1b354bcf020ce2db49cbd3382019e95e41bd63",
+  "yayin": "21a8ce81413074c89c95ca442c1b354bcf020ce2db49cbd3382019e95e41bd63"
+ },
+ "ui:btn_parcala_9slice": {
+  "sanat": "282",
+  "dosya": "btn_parcala_9slice.webp",
+  "kaynak": "c6ded93f25781405c609df4e1dd3e1b136b6f9266f37212280215f3184bb1b81",
+  "yayin": "c6ded93f25781405c609df4e1dd3e1b136b6f9266f37212280215f3184bb1b81"
+ },
+ "ui:list_row_elentha_9slice": {
+  "sanat": "283",
+  "dosya": "list_row_elentha_9slice.webp",
+  "kaynak": "8b882c47c611334aa661fa588bfcc6e837396703c5e4b77a209c82355de655ba",
+  "yayin": "8b882c47c611334aa661fa588bfcc6e837396703c5e4b77a209c82355de655ba"
+ },
+ "ui:list_row_kragmir_9slice": {
+  "sanat": "284",
+  "dosya": "list_row_kragmir_9slice.webp",
+  "kaynak": "9861fe95461c7bc6816c9223567d878f3b3dc264bdd01f536559d47b52b0c8d2",
+  "yayin": "9861fe95461c7bc6816c9223567d878f3b3dc264bdd01f536559d47b52b0c8d2"
+ },
+ "ui:scrollbar_thumb_grip": {
+  "sanat": "285",
+  "dosya": "scrollbar_thumb_grip.webp",
+  "kaynak": "d87782225aea0a12472a9ab61d478fd8b66363a1616786a87980b34c859a6761",
+  "yayin": "d87782225aea0a12472a9ab61d478fd8b66363a1616786a87980b34c859a6761"
+ },
+ "ui:search_input_9slice": {
+  "sanat": "286",
+  "dosya": "search_input_9slice.webp",
+  "kaynak": "34a4a922831fdf60ea058951549d2369e71d96b3f825996a7ba0c1a162f379b2",
+  "yayin": "34a4a922831fdf60ea058951549d2369e71d96b3f825996a7ba0c1a162f379b2"
+ },
+ "ui:tab_vertical_active": {
+  "sanat": "287",
+  "dosya": "tab_vertical_active.webp",
+  "kaynak": "bcfa4803b03f300a124beb5a90dc24afab264af0aaedb3f4fdcacd84a3e0fd5d",
+  "yayin": "bcfa4803b03f300a124beb5a90dc24afab264af0aaedb3f4fdcacd84a3e0fd5d"
+ },
+ "ui:tab_vertical_inactive": {
+  "sanat": "288",
+  "dosya": "tab_vertical_inactive.webp",
+  "kaynak": "3526eb4fa7682b7f1da3e2c7ab1c02e1e160d3f45019495e6585627c7848f921",
+  "yayin": "3526eb4fa7682b7f1da3e2c7ab1c02e1e160d3f45019495e6585627c7848f921"
+ },
+ "ui:bildirim-kesif-ikon_256": {
+  "sanat": "290",
+  "dosya": "bildirim-kesif-ikon_256.webp",
+  "kaynak": "63ebfd1beae46b18fefc4fe0e2763acea893d0a577ccb85f9458ea836697cf55",
+  "yayin": "63ebfd1beae46b18fefc4fe0e2763acea893d0a577ccb85f9458ea836697cf55"
+ },
+ "ui:ikon-akce_256": {
+  "sanat": "292",
+  "dosya": "ikon-akce_256.webp",
+  "kaynak": "e40f62ba2e3d5877a493d8846d5414ab71d3f9145b0bb0bb7155dbe0c36837de",
+  "yayin": "e40f62ba2e3d5877a493d8846d5414ab71d3f9145b0bb0bb7155dbe0c36837de"
+ },
+ "ui:ikon-enerji_256": {
+  "sanat": "294",
+  "dosya": "ikon-enerji_256.webp",
+  "kaynak": "5508efc0918e9cee1628b6b5a6ee9d1c9f4337149b2b1f1dc60980c2fc8f8d7b",
+  "yayin": "5508efc0918e9cee1628b6b5a6ee9d1c9f4337149b2b1f1dc60980c2fc8f8d7b"
+ },
+ "ui:ikon-kulce_256": {
+  "sanat": "296",
+  "dosya": "ikon-kulce_256.webp",
+  "kaynak": "3c80dd3118a27da1c1b30345e392d67b1416a84eae5d21944a24e7d13bb1e29c",
+  "yayin": "3c80dd3118a27da1c1b30345e392d67b1416a84eae5d21944a24e7d13bb1e29c"
+ },
+ "ui:ikon-onur-madalyon_256": {
+  "sanat": "298",
+  "dosya": "ikon-onur-madalyon_256.webp",
+  "kaynak": "caf193ca5fdd27e9fcb2756a389ed8da2969952f735e17f125a9ff29e54ff14d",
+  "yayin": "caf193ca5fdd27e9fcb2756a389ed8da2969952f735e17f125a9ff29e54ff14d"
+ },
+ "ui:ikon-ors-tozu-kesesi_256": {
+  "sanat": "300",
+  "dosya": "ikon-ors-tozu-kesesi_256.webp",
+  "kaynak": "3f3fe1339777529e79dabb34351ff0a0da03c7ba2e492b9b3bf3001bfa1e5fa3",
+  "yayin": "3f3fe1339777529e79dabb34351ff0a0da03c7ba2e492b9b3bf3001bfa1e5fa3"
+ },
+ "ui:ikon-ors_256": {
+  "sanat": "302",
+  "dosya": "ikon-ors_256.webp",
+  "kaynak": "afbcf4fc63f0778ee5b0318f9c469ec32532936b1504bdef5c80045c36f1a50d",
+  "yayin": "afbcf4fc63f0778ee5b0318f9c469ec32532936b1504bdef5c80045c36f1a50d"
+ },
+ "ui:ikon-usta-isi-bilegi-tasi_256": {
+  "sanat": "304",
+  "dosya": "ikon-usta-isi-bilegi-tasi_256.webp",
+  "kaynak": "6a8bc0ffe863921ba03824a28cec792d0d89fa6bf9818ed559ec7e37a706cb0b",
+  "yayin": "6a8bc0ffe863921ba03824a28cec792d0d89fa6bf9818ed559ec7e37a706cb0b"
+ },
+ "ui:ikon-xp-kalkani_256": {
+  "sanat": "306",
+  "dosya": "ikon-xp-kalkani_256.webp",
+  "kaynak": "d0dfbfcf4abc51973b13750e7d618de2a2c14c5fb06d01194c673f126a83c439",
+  "yayin": "d0dfbfcf4abc51973b13750e7d618de2a2c14c5fb06d01194c673f126a83c439"
+ },
+ "ui:ikon-yakut_256": {
+  "sanat": "308",
+  "dosya": "ikon-yakut_256.webp",
+  "kaynak": "b90bb7e8f2a93682ff2c3cf3bdf18383243af4e674242dcfd6b4d522c8076328",
+  "yayin": "b90bb7e8f2a93682ff2c3cf3bdf18383243af4e674242dcfd6b4d522c8076328"
+ },
+ "ui:ikon-yedinci-gun-sandigi_256": {
+  "sanat": "310",
+  "dosya": "ikon-yedinci-gun-sandigi_256.webp",
+  "kaynak": "efde68b4a704f21c3e84f5244d8eba26eea9d6e607e649c8f043f2e5d0db6190",
+  "yayin": "efde68b4a704f21c3e84f5244d8eba26eea9d6e607e649c8f043f2e5d0db6190"
+ },
+ "ui:maden-kazma-ikon_256": {
+  "sanat": "312",
+  "dosya": "maden-kazma-ikon_256.webp",
+  "kaynak": "6d03720e1080de1726ea8827ec2ed59396eb4519e12bd2ffd483451421851c1c",
+  "yayin": "6d03720e1080de1726ea8827ec2ed59396eb4519e12bd2ffd483451421851c1c"
+ },
+ "ui:simge-savas_256": {
+  "sanat": "314",
+  "dosya": "simge-savas_256.webp",
+  "kaynak": "1343a16941f95bb271c68acebd0e1c8899af5a964fbcebedd3ad8ecd9253913b",
+  "yayin": "1343a16941f95bb271c68acebd0e1c8899af5a964fbcebedd3ad8ecd9253913b"
+ },
+ "ui:simge-takvim_256": {
+  "sanat": "316",
+  "dosya": "simge-takvim_256.webp",
+  "kaynak": "561863d0f4e460651cf316e87584cc1dc093cdd717faaeb1a58e4450f7766741",
+  "yayin": "561863d0f4e460651cf316e87584cc1dc093cdd717faaeb1a58e4450f7766741"
+ },
+ "ui:simge-zindan_256": {
+  "sanat": "318",
+  "dosya": "simge-zindan_256.webp",
+  "kaynak": "28920ad6308d1f5dd2c5e1723590ba2e65feb51647dc06d6c5fa9972e916f5af",
+  "yayin": "28920ad6308d1f5dd2c5e1723590ba2e65feb51647dc06d6c5fa9972e916f5af"
+ },
+ "ui:zar-ikon_256": {
+  "sanat": "320",
+  "dosya": "zar-ikon_256.webp",
+  "kaynak": "0aedff571d41e665e9f4887de6bf26dee8572aeac639fba0df4e14f781ada8a6",
+  "yayin": "0aedff571d41e665e9f4887de6bf26dee8572aeac639fba0df4e14f781ada8a6"
+ },
+ "ui:simge-ana-gorev_256": {
+  "sanat": "322",
+  "dosya": "simge-ana-gorev_256.webp",
+  "kaynak": "872e2eb29e689ca2719b618ac8942d8889e947665fa111b2a6c1d41b0f675fea",
+  "yayin": "872e2eb29e689ca2719b618ac8942d8889e947665fa111b2a6c1d41b0f675fea"
+ },
+ "ui:simge-ansiklopedi_256": {
+  "sanat": "324",
+  "dosya": "simge-ansiklopedi_256.webp",
+  "kaynak": "04ca8a5c006f3c08d7b4ab46081ec32fc360cf94e6995df61a01e196e87eeb4e",
+  "yayin": "04ca8a5c006f3c08d7b4ab46081ec32fc360cf94e6995df61a01e196e87eeb4e"
+ },
+ "ui:simge-basarim_256": {
+  "sanat": "326",
+  "dosya": "simge-basarim_256.webp",
+  "kaynak": "b808d81b8a17ebdf20ea8fc6238d045fddb9a6b1d8c875e1d4e69b326e2aad7b",
+  "yayin": "b808d81b8a17ebdf20ea8fc6238d045fddb9a6b1d8c875e1d4e69b326e2aad7b"
+ },
+ "ui:simge-baskin_256": {
+  "sanat": "328",
+  "dosya": "simge-baskin_256.webp",
+  "kaynak": "83bb0a9034ec4d5ed55ff6ee0188e35f619d73ab826abff584f0c37152324e0e",
+  "yayin": "83bb0a9034ec4d5ed55ff6ee0188e35f619d73ab826abff584f0c37152324e0e"
+ },
+ "ui:simge-bildirim_256": {
+  "sanat": "330",
+  "dosya": "simge-bildirim_256.webp",
+  "kaynak": "0cb41c4e6ef0b2e98041c04cd37890d2d0a54c651197514d1e6c2e61ccb3fb3c",
+  "yayin": "0cb41c4e6ef0b2e98041c04cd37890d2d0a54c651197514d1e6c2e61ccb3fb3c"
+ },
+ "ui:simge-canta_256": {
+  "sanat": "332",
+  "dosya": "simge-canta_256.webp",
+  "kaynak": "ceafd8aecc6cc3532e64628658470a0916aae65980f8492b69f587c195cdf6f0",
+  "yayin": "ceafd8aecc6cc3532e64628658470a0916aae65980f8492b69f587c195cdf6f0"
+ },
+ "ui:simge-diyar-haritasi_256": {
+  "sanat": "334",
+  "dosya": "simge-diyar-haritasi_256.webp",
+  "kaynak": "352f650c0654972a4d5c67f67faaee8435cb9157ad5b64df05782d1e9534a760",
+  "yayin": "352f650c0654972a4d5c67f67faaee8435cb9157ad5b64df05782d1e9534a760"
+ },
+ "ui:simge-duyuru_256": {
+  "sanat": "336",
+  "dosya": "simge-duyuru_256.webp",
+  "kaynak": "82552e528c942a2c3f347996b2f84d7eb92bef3e4aecaf0bae7f6b4c3caec4a7",
+  "yayin": "82552e528c942a2c3f347996b2f84d7eb92bef3e4aecaf0bae7f6b4c3caec4a7"
+ },
+ "ui:simge-etkinlik_256": {
+  "sanat": "338",
+  "dosya": "simge-etkinlik_256.webp",
+  "kaynak": "b1eb5a1e58e4781f221e1deffecd67f7f47a80744959221765de710d91add78e",
+  "yayin": "b1eb5a1e58e4781f221e1deffecd67f7f47a80744959221765de710d91add78e"
+ },
+ "ui:simge-gorevler_256": {
+  "sanat": "340",
+  "dosya": "simge-gorevler_256.webp",
+  "kaynak": "ea7f313aac3d978cc1ab6d4283da9df9c3953049b1d3c5a494a63c85d5e115e2",
+  "yayin": "ea7f313aac3d978cc1ab6d4283da9df9c3953049b1d3c5a494a63c85d5e115e2"
+ },
+ "ui:simge-karakter_256": {
+  "sanat": "342",
+  "dosya": "simge-karakter_256.webp",
+  "kaynak": "1198103db706429d47053725ca1d67e0cfe6d3737c18c9042727bebb35b05402",
+  "yayin": "1198103db706429d47053725ca1d67e0cfe6d3737c18c9042727bebb35b05402"
+ },
+ "ui:simge-kervan_256": {
+  "sanat": "344",
+  "dosya": "simge-kervan_256.webp",
+  "kaynak": "59716ca3bd493257937dd06b5213fdb8b55c7bf3e102556f2b694c9ace45680f",
+  "yayin": "59716ca3bd493257937dd06b5213fdb8b55c7bf3e102556f2b694c9ace45680f"
+ },
+ "ui:simge-klan_256": {
+  "sanat": "346",
+  "dosya": "simge-klan_256.webp",
+  "kaynak": "6032dad042043c2e78bb96edb4296bd2a0927e5cc8d98f42995acc704f3ec845",
+  "yayin": "6032dad042043c2e78bb96edb4296bd2a0927e5cc8d98f42995acc704f3ec845"
+ },
+ "ui:simge-menu_256": {
+  "sanat": "348",
+  "dosya": "simge-menu_256.webp",
+  "kaynak": "01c7f43100ce9b4f6f0fc71b1b6f395b3a18ce3f7fb40600be19fa2faa1c7aaf",
+  "yayin": "01c7f43100ce9b4f6f0fc71b1b6f395b3a18ce3f7fb40600be19fa2faa1c7aaf"
+ },
+ "ui:simge-mini-dizi_256": {
+  "sanat": "350",
+  "dosya": "simge-mini-dizi_256.webp",
+  "kaynak": "b8b2011dbcdb86bf514a7d5ca291e7aea54f3fc558b7f2bfa4bbfe601c16dee9",
+  "yayin": "b8b2011dbcdb86bf514a7d5ca291e7aea54f3fc558b7f2bfa4bbfe601c16dee9"
+ },
+ "ui:simge-posta_256": {
+  "sanat": "352",
+  "dosya": "simge-posta_256.webp",
+  "kaynak": "309e1d20cc219e45a52e5f1689156708cb7010386c96caa674e9113959936b6e",
+  "yayin": "309e1d20cc219e45a52e5f1689156708cb7010386c96caa674e9113959936b6e"
+ },
+ "ui:hud_meydan_rival_portrait_256": {
+  "sanat": "354",
+  "dosya": "hud_meydan_rival_portrait_256.webp",
+  "kaynak": "ee6dd5894773e2164646b92a955a3a814503e215ad56ef123b1f91391e113a84",
+  "yayin": "ee6dd5894773e2164646b92a955a3a814503e215ad56ef123b1f91391e113a84"
+ },
+ "ui:obj_kristal_nobeti_crystal_512": {
+  "sanat": "355",
+  "dosya": "obj_kristal_nobeti_crystal_512.webp",
+  "kaynak": "a96e81f6bb751ec60c3a2c690e649acd793371a211cd215afb51cafc0657dc3a",
+  "yayin": "a96e81f6bb751ec60c3a2c690e649acd793371a211cd215afb51cafc0657dc3a"
+ },
+ "ui:prop_ahir_saddle_rack_512": {
+  "sanat": "357",
+  "dosya": "prop_ahir_saddle_rack_512.webp",
+  "kaynak": "f82c9586651e29f4977d9913a76772e767b6b0e2e29cb027e9a9937aee32c7f0",
+  "yayin": "f82c9586651e29f4977d9913a76772e767b6b0e2e29cb027e9a9937aee32c7f0"
+ },
+ "ui:prop_ahir_warhorse_bust_512": {
+  "sanat": "358",
+  "dosya": "prop_ahir_warhorse_bust_512.webp",
+  "kaynak": "1b7a9877b95ba3382a86f5ac07c788c7fe58cc535b40b2022ca1f114607193dd",
+  "yayin": "1b7a9877b95ba3382a86f5ac07c788c7fe58cc535b40b2022ca1f114607193dd"
+ },
+ "ui:prop_han_hanging_lantern_512": {
+  "sanat": "359",
+  "dosya": "prop_han_hanging_lantern_512.webp",
+  "kaynak": "0792cb210c7c2bb9788776b765f03b2165a0e716767300fdaeb54f8268c449f0",
+  "yayin": "0792cb210c7c2bb9788776b765f03b2165a0e716767300fdaeb54f8268c449f0"
+ },
+ "ui:prop_mine_cart_512": {
+  "sanat": "360",
+  "dosya": "prop_mine_cart_512.webp",
+  "kaynak": "967e4606371f286f41625c4c27dbdf0a078ce7d6b4f713f3414d5512b67fc029",
+  "yayin": "967e4606371f286f41625c4c27dbdf0a078ce7d6b4f713f3414d5512b67fc029"
+ },
+ "ui:prop_miner_pickaxe_swing_512": {
+  "sanat": "361",
+  "dosya": "prop_miner_pickaxe_swing_512.webp",
+  "kaynak": "b5daffe1d5c41e56d37bb488e6e6b7fdfa9caa0987028dd3407d6afe81a878aa",
+  "yayin": "b5daffe1d5c41e56d37bb488e6e6b7fdfa9caa0987028dd3407d6afe81a878aa"
+ },
+ "ui:ui_npc_speech_indicator_256": {
+  "sanat": "362",
+  "dosya": "ui_npc_speech_indicator_256.webp",
+  "kaynak": "8c237164fc71e90f5074051d8339013a90cd1866e985aa4ee0c250065b8c662e",
+  "yayin": "8c237164fc71e90f5074051d8339013a90cd1866e985aa4ee0c250065b8c662e"
+ },
+ "vfx:boss_phase_shatter": {
+  "sanat": "363",
+  "dosya": "vfx_boss_phase_shatter_512.webp",
+  "kaynak": "5be3cf3c050ecdcdfb38554a06addc32db0595258da8acc030e266c2bdacd5af",
+  "yayin": "5be3cf3c050ecdcdfb38554a06addc32db0595258da8acc030e266c2bdacd5af"
+ },
+ "vfx:combat_dodge_whoosh": {
+  "sanat": "364",
+  "dosya": "vfx_combat_dodge_whoosh_512.webp",
+  "kaynak": "88a8fb4bc4b41e8b23fb8ac6e6164b3deddec13990dbbf6ae2f58f82ff8ae765",
+  "yayin": "88a8fb4bc4b41e8b23fb8ac6e6164b3deddec13990dbbf6ae2f58f82ff8ae765"
+ },
+ "vfx:ui_click_spark": {
+  "sanat": "365",
+  "dosya": "vfx_ui_click_spark_512.webp",
+  "kaynak": "18e8718c4de910e1a8b5b1268d7b61c649de1fc1768eea5b1fd26c1c5ef1b377",
+  "yayin": "18e8718c4de910e1a8b5b1268d7b61c649de1fc1768eea5b1fd26c1c5ef1b377"
+ },
+ "vfx:ui_loot_burst": {
+  "sanat": "366",
+  "dosya": "vfx_ui_loot_burst_512.webp",
+  "kaynak": "cc50e6fde56bbb55bc9aeaa5cb21635b09a8b47cc3b4df5ee406713d2fd05ee8",
+  "yayin": "cc50e6fde56bbb55bc9aeaa5cb21635b09a8b47cc3b4df5ee406713d2fd05ee8"
+ },
+ "ui:prop_han_hanging_lantern_glow_512": {
+  "sanat": "367",
+  "dosya": "prop_han_hanging_lantern_glow_512.webp",
+  "kaynak": "7cfc77a34ebb42881a2e99005349527e86da7bc8878eb3c9ac768e03a3f09836",
+  "yayin": "7cfc77a34ebb42881a2e99005349527e86da7bc8878eb3c9ac768e03a3f09836"
+ },
+ "yaratik:kul_kurdu": {
+  "sanat": "135",
+  "dosya": "mob_kul_kurdu_full_512.webp",
+  "kaynak": "656f6eeb074d03122a74c5e13797690b76f7d2ef36d54dab6bfea977e8ba8130",
+  "yayin": "656f6eeb074d03122a74c5e13797690b76f7d2ef36d54dab6bfea977e8ba8130"
+ },
+ "yaratik:kul_kurdu:p": {
+  "sanat": "137",
+  "dosya": "mob_kul_kurdu_portrait_256.webp",
+  "kaynak": "27daed9fef0dd41dc1c06cddf88705b9f5de0013df5ed001413df4427b26aaf4",
+  "yayin": "27daed9fef0dd41dc1c06cddf88705b9f5de0013df5ed001413df4427b26aaf4"
+ },
+ "kahraman:sancak.warrior.m": {
+  "sanat": "16",
+  "dosya": "hero_sancak_warrior_m_full_768.webp",
+  "kaynak": "77695d54858b905881a005ed0f096ce259cb869ec8811353de1adfc8ea845c7b",
+  "yayin": "9c49467639c2358ba50983d28087c51354d8efe5fcc4bc38e1b094e0a127da65"
+ },
+ "kahraman:bust.sancak.warrior.m": {
+  "sanat": "18",
+  "dosya": "hero_sancak_warrior_m_portrait_256.webp",
+  "kaynak": "27973ba327119713dd25dbe0bd27070dabf81f903418b4d60205cc1ee19d36c1",
+  "yayin": "27973ba327119713dd25dbe0bd27070dabf81f903418b4d60205cc1ee19d36c1"
+ },
+ "kahraman:sancak.warrior.f": {
+  "sanat": "12",
+  "dosya": "hero_sancak_warrior_f_full_768.webp",
+  "kaynak": "71b1e79f1fdfa5337f0da4094a202f238eeea646015fb48c343e673192c5ba6b",
+  "yayin": "47fd300bd17fdc22ce8ccad60598d7c741f86f7af2f0e216d7ef25d0c99f3c9b"
+ },
+ "kahraman:bust.sancak.warrior.f": {
+  "sanat": "14",
+  "dosya": "hero_sancak_warrior_f_portrait_256.webp",
+  "kaynak": "5dfd30c212bb564959450cdd963be6a629e13476738c5584d7e5ce2f7eb1a9db",
+  "yayin": "5dfd30c212bb564959450cdd963be6a629e13476738c5584d7e5ce2f7eb1a9db"
+ },
+ "kahraman:ocak.warrior.m": {
+  "sanat": "6",
+  "dosya": "hero_ocak_warrior_m_full_768.webp",
+  "kaynak": "29f0576d32f4326d63c8ca29be258e185471ad99cb0bc258ad3488c5ea803629",
+  "yayin": "827c641bd266556e3bfcc39298534aa7764508c099188f8e5fbcb7306561bbbc"
+ },
+ "kahraman:bust.ocak.warrior.m": {
+  "sanat": "8",
+  "dosya": "hero_ocak_warrior_m_portrait_256.webp",
+  "kaynak": "941fa0f8e9f56a031dc3d736de26a37b1019c8d1f472ca6f1dbb6a91823fb528",
+  "yayin": "941fa0f8e9f56a031dc3d736de26a37b1019c8d1f472ca6f1dbb6a91823fb528"
+ },
+ "kahraman:ocak.warrior.f": {
+  "sanat": "2",
+  "dosya": "hero_ocak_warrior_f_full_768.webp",
+  "kaynak": "7f5598b756f02d404b10f87375406a793745c17270f78d34b8b669706d7e60ee",
+  "yayin": "8e6e876f7464164bf3f5d66c9caa3b282d8196d78d8746dd4b0d5ad617a34dec"
+ },
+ "kahraman:bust.ocak.warrior.f": {
+  "sanat": "4",
+  "dosya": "hero_ocak_warrior_f_portrait_256.webp",
+  "kaynak": "68482a09a2fc790c79fa66142d8bafb6a7c257f2abdae3edc34727711bfbdc20",
+  "yayin": "68482a09a2fc790c79fa66142d8bafb6a7c257f2abdae3edc34727711bfbdc20"
+ },
+ "npc:edran": {
+  "sanat": "28",
+  "dosya": "npc_edran_full_768.webp",
+  "kaynak": "5ce456e864d52937606e710b9e90b9323d2159f06fd4b75eaab039bae2e77112",
+  "yayin": "5ce456e864d52937606e710b9e90b9323d2159f06fd4b75eaab039bae2e77112"
+ },
+ "npc:edran-yuz": {
+  "sanat": "30",
+  "dosya": "npc_edran_portrait_256.webp",
+  "kaynak": "c85172768f4ad4b858c6d3328245c175d1185bf66080e7e510fa1148753296ae",
+  "yayin": "c85172768f4ad4b858c6d3328245c175d1185bf66080e7e510fa1148753296ae"
+ },
+ "npc:volgar": {
+  "sanat": "40",
+  "dosya": "npc_volgar_full_768.webp",
+  "kaynak": "65153ee34aeab6e81a3a030ab9ee5248281c5a7e604c0345420d4794393abc10",
+  "yayin": "65153ee34aeab6e81a3a030ab9ee5248281c5a7e604c0345420d4794393abc10"
+ },
+ "npc:volgar-yuz": {
+  "sanat": "42",
+  "dosya": "npc_volgar_portrait_256.webp",
+  "kaynak": "1498cac3266cf9b9c31b44eb9d333e88607f3e52572a14754589b7bc065d84bc",
+  "yayin": "1498cac3266cf9b9c31b44eb9d333e88607f3e52572a14754589b7bc065d84bc"
+ },
+ "npc:maelis": {
+  "sanat": "32",
+  "dosya": "npc_maelis_full_768.webp",
+  "kaynak": "170a6b620449034993b729eb6e44b5330effa48399866a7af54e1c83fafdc01c",
+  "yayin": "170a6b620449034993b729eb6e44b5330effa48399866a7af54e1c83fafdc01c"
+ },
+ "npc:maelis-yuz": {
+  "sanat": "34",
+  "dosya": "npc_maelis_portrait_256.webp",
+  "kaynak": "e3ac431ef9436aedecfe98d3b9e3eb5d5b0a0146d46527d8375b4c1c173b59f4",
+  "yayin": "e3ac431ef9436aedecfe98d3b9e3eb5d5b0a0146d46527d8375b4c1c173b59f4"
+ },
+ "npc:corin": {
+  "sanat": "24",
+  "dosya": "npc_corin_full_768.webp",
+  "kaynak": "bcd7a8f73a0da9a9b11f3be8266601df7e1a2c4cac0e010a1a2dce49c47672be",
+  "yayin": "bcd7a8f73a0da9a9b11f3be8266601df7e1a2c4cac0e010a1a2dce49c47672be"
+ },
+ "npc:corin-yuz": {
+  "sanat": "26",
+  "dosya": "npc_corin_portrait_256.webp",
+  "kaynak": "2c93d549ae50cd01dbccaee92e1e5ba1a3669730d3149bcfb31bc16330a5dc9b",
+  "yayin": "2c93d549ae50cd01dbccaee92e1e5ba1a3669730d3149bcfb31bc16330a5dc9b"
+ },
+ "npc:nessa": {
+  "sanat": "36",
+  "dosya": "npc_nessa_full_768.webp",
+  "kaynak": "1013811fd0df55df0a315d96a05b430deda97f30520eb27a97a020c0ede0431b",
+  "yayin": "1013811fd0df55df0a315d96a05b430deda97f30520eb27a97a020c0ede0431b"
+ },
+ "npc:nessa-yuz": {
+  "sanat": "38",
+  "dosya": "npc_nessa_portrait_256.webp",
+  "kaynak": "55bf249b7f1bcb02d6f64847c7b3b9d814ff105621973d2357c7dab242c3ad51",
+  "yayin": "55bf249b7f1bcb02d6f64847c7b3b9d814ff105621973d2357c7dab242c3ad51"
+ },
+ "npc:bran": {
+  "sanat": "20",
+  "dosya": "npc_bran_full_768.webp",
+  "kaynak": "5914e8a3e9f4a1fae90413a0655e010869b8ab5679e7723e46ae59605cfe3a8b",
+  "yayin": "5914e8a3e9f4a1fae90413a0655e010869b8ab5679e7723e46ae59605cfe3a8b"
+ },
+ "npc:bran-yuz": {
+  "sanat": "22",
+  "dosya": "npc_bran_portrait_256.webp",
+  "kaynak": "d894b295ffc7915d9913aa3c703ebc29fb0a7740e7943a583cba7d3e714fb8b6",
+  "yayin": "d894b295ffc7915d9913aa3c703ebc29fb0a7740e7943a583cba7d3e714fb8b6"
+ },
+ "npc:lira": {
+  "sanat": "236",
+  "dosya": "npc_lira_full_768.webp",
+  "kaynak": "59433a201250cb5d03cdfc6e35dbaad270b971504372633d7e3a769a32aea376",
+  "yayin": "59433a201250cb5d03cdfc6e35dbaad270b971504372633d7e3a769a32aea376"
+ },
+ "npc:lira-yuz": {
+  "sanat": "238",
+  "dosya": "npc_lira_portrait_256.webp",
+  "kaynak": "ec6382b23c6ed9a45749ac10150a44d42ba6680690adfe60c3b35e4d8a6b7d4f",
+  "yayin": "ec6382b23c6ed9a45749ac10150a44d42ba6680690adfe60c3b35e4d8a6b7d4f"
+ },
+ "npc:thrak": {
+  "sanat": "240",
+  "dosya": "npc_thrak_full_768.webp",
+  "kaynak": "a9b8f796aa72450933e85391740af0612b3b39fe20a9c903f8ff033ca9de3dfa",
+  "yayin": "a9b8f796aa72450933e85391740af0612b3b39fe20a9c903f8ff033ca9de3dfa"
+ },
+ "npc:thrak-yuz": {
+  "sanat": "242",
+  "dosya": "npc_thrak_portrait_256.webp",
+  "kaynak": "e0e5294a4dc1f1b9cdcfb0c16ff77e3cbf052bf152d9cd095299c6f91a86f397",
+  "yayin": "e0e5294a4dc1f1b9cdcfb0c16ff77e3cbf052bf152d9cd095299c6f91a86f397"
+ },
+ "npc:elentha_iksirci": {
+  "sanat": null,
+  "dosya": "npc_elentha_iksirci_full_768.webp",
+  "kaynak": "994c7a14bb3997c92f3f8d756cdd1214f7228f688690df1a960e7a0cc44bca63",
+  "yayin": "994c7a14bb3997c92f3f8d756cdd1214f7228f688690df1a960e7a0cc44bca63"
+ },
+ "npc:elentha_iksirci-yuz": {
+  "sanat": null,
+  "dosya": "npc_elentha_iksirci_portrait_256.webp",
+  "kaynak": "8740c1c32d8120f2aa7a7096ff3db9d6ff47e73840e6ba50af62830b6785dfee",
+  "yayin": "8740c1c32d8120f2aa7a7096ff3db9d6ff47e73840e6ba50af62830b6785dfee"
+ },
+ "npc:hanci_elentha": {
+  "sanat": null,
+  "dosya": "P033_npc_hanci_elentha_full_768.webp",
+  "kaynak": "a2da0817536d7e3d127b5fef4d844c89a53a586e0e9d3e6d2e184213187ead4b",
+  "yayin": "a2da0817536d7e3d127b5fef4d844c89a53a586e0e9d3e6d2e184213187ead4b"
+ },
+ "npc:hanci_elentha-yuz": {
+  "sanat": null,
+  "dosya": "P033_npc_hanci_elentha_portrait_256.webp",
+  "kaynak": "9437f4b70e710ad076bcc171f5179659df7cca4d711a0462e8e7e620af69b68e",
+  "yayin": "9437f4b70e710ad076bcc171f5179659df7cca4d711a0462e8e7e620af69b68e"
+ },
+ "npc:kragmir_hanci": {
+  "sanat": null,
+  "dosya": "npc_kragmir_hanci_full_768.webp",
+  "kaynak": "f916dbd1af0210b44fa0010770ef9e7559abbccb7098d525f6e8ad0cc4b0a590",
+  "yayin": "f916dbd1af0210b44fa0010770ef9e7559abbccb7098d525f6e8ad0cc4b0a590"
+ },
+ "npc:kragmir_hanci-yuz": {
+  "sanat": null,
+  "dosya": "npc_kragmir_hanci_portrait_256.webp",
+  "kaynak": "83352d428385e428c7d3e6602f5a868ccc02a0c4047530e0afd708e7174a5883",
+  "yayin": "83352d428385e428c7d3e6602f5a868ccc02a0c4047530e0afd708e7174a5883"
+ },
+ "npc:madenci_elentha": {
+  "sanat": null,
+  "dosya": "P034_npc_madenci_elentha_full_768.webp",
+  "kaynak": "b8eb17b62cdde43121c1cec2815102e92161224aa446add499956d180d6e72bf",
+  "yayin": "b8eb17b62cdde43121c1cec2815102e92161224aa446add499956d180d6e72bf"
+ },
+ "npc:madenci_elentha-yuz": {
+  "sanat": null,
+  "dosya": "P034_npc_madenci_elentha_portrait_256.webp",
+  "kaynak": "548e65371c1c3bb4ac26f17e44d8f4af4e9b24afeb32ca8a9e7ad1558ad8f8d0",
+  "yayin": "548e65371c1c3bb4ac26f17e44d8f4af4e9b24afeb32ca8a9e7ad1558ad8f8d0"
+ },
+ "npc:kragmir_madenci": {
+  "sanat": null,
+  "dosya": "npc_kragmir_madenci_full_768.webp",
+  "kaynak": "c820211955a8beae37f5c9d81e831d85aec9264f038cbbe91b59d615e18e4581",
+  "yayin": "c820211955a8beae37f5c9d81e831d85aec9264f038cbbe91b59d615e18e4581"
+ },
+ "npc:kragmir_madenci-yuz": {
+  "sanat": null,
+  "dosya": "npc_kragmir_madenci_portrait_256.webp",
+  "kaynak": "eddd26da7fb1938261b2a3f3f681ae3ee47b3d38908f7f888a1889b14332c76b",
+  "yayin": "eddd26da7fb1938261b2a3f3f681ae3ee47b3d38908f7f888a1889b14332c76b"
+ },
+ "npc:kragmir_ahir_ustasi": {
+  "sanat": null,
+  "dosya": "npc_kragmir_ahir_ustasi_full_768.webp",
+  "kaynak": "6575a87524d7b14eae29a45d70edf41c001f4ab460a224dc2dc1ea343c483e5d",
+  "yayin": "6575a87524d7b14eae29a45d70edf41c001f4ab460a224dc2dc1ea343c483e5d"
+ },
+ "npc:kragmir_ahir_ustasi-yuz": {
+  "sanat": null,
+  "dosya": "npc_kragmir_ahir_ustasi_portrait_256.webp",
+  "kaynak": "86747d1f08afa00f0b0bc3012917db569f4c08bbb328bd2bed83d00e90ca9103",
+  "yayin": "86747d1f08afa00f0b0bc3012917db569f4c08bbb328bd2bed83d00e90ca9103"
+ },
+ "npc:ortak_demirci_ors": {
+  "sanat": null,
+  "dosya": "npc_ortak_demirci_ors_full_768.webp",
+  "kaynak": "8c79307e635a0a54ca564455912312a4055fae2fe1bbe98daa080d6aa1f69851",
+  "yayin": "8c79307e635a0a54ca564455912312a4055fae2fe1bbe98daa080d6aa1f69851"
+ },
+ "npc:ortak_demirci_ors-yuz": {
+  "sanat": null,
+  "dosya": "npc_ortak_demirci_ors_portrait_256.webp",
+  "kaynak": "d3a61557e36ab506f43b2ceacb129addadb46437fdc6ea95cc1f8a74a2e7a516",
+  "yayin": "d3a61557e36ab506f43b2ceacb129addadb46437fdc6ea95cc1f8a74a2e7a516"
+ },
+ "npc:ortak_karaborsa_kacakci": {
+  "sanat": null,
+  "dosya": "npc_ortak_karaborsa_kacakci_full_768.webp",
+  "kaynak": "63a542b82b195ab4781f0fea873cb3b3c4918c8c2e4adc4e0897662adb70d9e6",
+  "yayin": "63a542b82b195ab4781f0fea873cb3b3c4918c8c2e4adc4e0897662adb70d9e6"
+ },
+ "npc:ortak_karaborsa_kacakci-yuz": {
+  "sanat": null,
+  "dosya": "npc_ortak_karaborsa_kacakci_portrait_256.webp",
+  "kaynak": "e97cf729ad4ac7493ef6a820e89c5da81eb2b4e196d7b37f48d826e8b6f3d26a",
+  "yayin": "e97cf729ad4ac7493ef6a820e89c5da81eb2b4e196d7b37f48d826e8b6f3d26a"
+ },
+ "rozet:boran": {
+  "sanat": "46",
+  "dosya": "badge_boran_256.webp",
+  "kaynak": "050fe6fc479a333b41b7f2eb4243edcfb063241278b54a48edbc8e92aca282e1",
+  "yayin": "050fe6fc479a333b41b7f2eb4243edcfb063241278b54a48edbc8e92aca282e1"
+ },
+ "rozet:alaz": {
+  "sanat": "44",
+  "dosya": "badge_alaz_256.webp",
+  "kaynak": "72dde6e48109e5a869ee25bd838125f417aaed1683d844e95ea8a96ab77cc3a6",
+  "yayin": "72dde6e48109e5a869ee25bd838125f417aaed1683d844e95ea8a96ab77cc3a6"
+ },
+ "yetenek:hucum14": {
+  "sanat": "82",
+  "dosya": "skill_hucum14_256.webp",
+  "kaynak": "f1c6a56f37d3d4fd0ace284a7588313d34ddb2bc13257c4404dfb3e234386b32",
+  "yayin": "f1c6a56f37d3d4fd0ace284a7588313d34ddb2bc13257c4404dfb3e234386b32"
+ },
+ "yetenek:hucum3": {
+  "sanat": "84",
+  "dosya": "skill_hucum3_256.webp",
+  "kaynak": "06cf46abbabe7654344d5cd7786eaa1148e8adf78137159b84a05f19008a5046",
+  "yayin": "06cf46abbabe7654344d5cd7786eaa1148e8adf78137159b84a05f19008a5046"
+ },
+ "yetenek:hucum8": {
+  "sanat": "86",
+  "dosya": "skill_hucum8_256.webp",
+  "kaynak": "873321e01c4cd19b861528da8421476ef341a80c021834ffebd9e1229e70cdd3",
+  "yayin": "873321e01c4cd19b861528da8421476ef341a80c021834ffebd9e1229e70cdd3"
+ },
+ "yetenek:kutsama15": {
+  "sanat": "88",
+  "dosya": "skill_kutsama15_256.webp",
+  "kaynak": "5bec055960f1debe5c22498ed61180cc9b9095bc8bb7e15b3a35cfc66e4969a6",
+  "yayin": "5bec055960f1debe5c22498ed61180cc9b9095bc8bb7e15b3a35cfc66e4969a6"
+ },
+ "yetenek:kutsama7": {
+  "sanat": "90",
+  "dosya": "skill_kutsama7_256.webp",
+  "kaynak": "abe7780351696f772ae7f3e999ca09c0162e6689d10f9b7db0e23f2fb2410d51",
+  "yayin": "abe7780351696f772ae7f3e999ca09c0162e6689d10f9b7db0e23f2fb2410d51"
+ },
+ "yetenek:lanet15": {
+  "sanat": "92",
+  "dosya": "skill_lanet15_256.webp",
+  "kaynak": "ae5e68a90c5ebdb2f7dad9a9b85c6ce18e4877c2dc9d8b884268b706b7033a71",
+  "yayin": "ae5e68a90c5ebdb2f7dad9a9b85c6ce18e4877c2dc9d8b884268b706b7033a71"
+ },
+ "yetenek:lanet16": {
+  "sanat": "94",
+  "dosya": "skill_lanet16_256.webp",
+  "kaynak": "cbdf11d804c476a11ff4679c0ff824db565ca86eecd313dde546d606064a8b68",
+  "yayin": "cbdf11d804c476a11ff4679c0ff824db565ca86eecd313dde546d606064a8b68"
+ },
+ "yetenek:ofke3": {
+  "sanat": "96",
+  "dosya": "skill_ofke3_256.webp",
+  "kaynak": "f99f2fd34dc4f468d17f21a2ec3ed7d77d886a7d271824f5a412dfdc2f9cded7",
+  "yayin": "f99f2fd34dc4f468d17f21a2ec3ed7d77d886a7d271824f5a412dfdc2f9cded7"
+ },
+ "yetenek:ofke5": {
+  "sanat": "98",
+  "dosya": "skill_ofke5_256.webp",
+  "kaynak": "ce1bf1008fb1d9f40e997a10c22915fad8872973322bc3d38aecd3de334c3415",
+  "yayin": "ce1bf1008fb1d9f40e997a10c22915fad8872973322bc3d38aecd3de334c3415"
+ },
+ "yetenek:sifa8": {
+  "sanat": "100",
+  "dosya": "skill_sifa8_256.webp",
+  "kaynak": "3e0b0b6d3cf864ffa325d73afb88a3cf8d64c904c1a58f74ec482f1d7eb7db7e",
+  "yayin": "3e0b0b6d3cf864ffa325d73afb88a3cf8d64c904c1a58f74ec482f1d7eb7db7e"
+ },
+ "yetenek:siper8": {
+  "sanat": "102",
+  "dosya": "skill_siper8_256.webp",
+  "kaynak": "40a77efbd09f7cf9d57fe026dae9cfa04a3d84f6913b112d2819ad4bba0b50a4",
+  "yayin": "40a77efbd09f7cf9d57fe026dae9cfa04a3d84f6913b112d2819ad4bba0b50a4"
+ },
+ "durum:atkUp": {
+  "sanat": null,
+  "dosya": "01_st_atk_up_128.webp",
+  "kaynak": "1d1d205e791ddb3978dd299e2d1dfb32bc23f071259e902adf733a02fdd90243",
+  "yayin": "1d1d205e791ddb3978dd299e2d1dfb32bc23f071259e902adf733a02fdd90243"
+ },
+ "durum:armorUp": {
+  "sanat": "103",
+  "dosya": "status_armorUp_128.webp",
+  "kaynak": "1733653f9e81937ed4776edbfed36d121d0bfd3278ad4a1a50c6e9c914929910",
+  "yayin": "1733653f9e81937ed4776edbfed36d121d0bfd3278ad4a1a50c6e9c914929910"
+ },
+ "durum:defUp": {
+  "sanat": null,
+  "dosya": "02_st_def_up_128.webp",
+  "kaynak": "a574e6de33759f8eadb54c3a1f1b4a1dcc910084858acc6be6a21c594ea121b2",
+  "yayin": "a574e6de33759f8eadb54c3a1f1b4a1dcc910084858acc6be6a21c594ea121b2"
+ },
+ "durum:spdUp": {
+  "sanat": null,
+  "dosya": "04_st_spd_up_128.webp",
+  "kaynak": "2c7ee718823533838a846cf65c0eef16afba606ba95ec998f699b0c8cb7b8ce0",
+  "yayin": "2c7ee718823533838a846cf65c0eef16afba606ba95ec998f699b0c8cb7b8ce0"
+ },
+ "durum:critUp": {
+  "sanat": null,
+  "dosya": "17_st_crit_up_128.webp",
+  "kaynak": "cf30e402eb640efbda8124eb709c615ca8deae49a51a68571b22af91de5ef175",
+  "yayin": "cf30e402eb640efbda8124eb709c615ca8deae49a51a68571b22af91de5ef175"
+ },
+ "durum:regen": {
+  "sanat": null,
+  "dosya": "05_st_regen_128.webp",
+  "kaynak": "444098de9181eb63c45f0629f88cb1777bad29a9fdd46bf96137acb3f3723070",
+  "yayin": "444098de9181eb63c45f0629f88cb1777bad29a9fdd46bf96137acb3f3723070"
+ },
+ "durum:shield": {
+  "sanat": null,
+  "dosya": "16_st_shield_128.webp",
+  "kaynak": "01dfe82ef673ac7c38b5e1de7a8b04a5469aeafb621eff2d099c23b51c6a195d",
+  "yayin": "01dfe82ef673ac7c38b5e1de7a8b04a5469aeafb621eff2d099c23b51c6a195d"
+ },
+ "durum:taunt": {
+  "sanat": "123",
+  "dosya": "status_taunt_128.webp",
+  "kaynak": "edcb36705b32ad0bb6e7cdb4ae50ab72ade18012ce86065f96f086f28b8cb39e",
+  "yayin": "edcb36705b32ad0bb6e7cdb4ae50ab72ade18012ce86065f96f086f28b8cb39e"
+ },
+ "durum:provoked": {
+  "sanat": "115",
+  "dosya": "status_provoked_128.webp",
+  "kaynak": "9688799344e6768e48946ed0c8a3411d5a6767568164b58bb92b1bbe806f11ae",
+  "yayin": "9688799344e6768e48946ed0c8a3411d5a6767568164b58bb92b1bbe806f11ae"
+ },
+ "durum:atkDown": {
+  "sanat": "105",
+  "dosya": "status_atkDown_128.webp",
+  "kaynak": "9384e2f2f7ebe6f0f45949c5b75996b98325d84b1039f283726cbca247b7255c",
+  "yayin": "9384e2f2f7ebe6f0f45949c5b75996b98325d84b1039f283726cbca247b7255c"
+ },
+ "durum:defDown": {
+  "sanat": null,
+  "dosya": "11_st_armor_break_128.webp",
+  "kaynak": "ebe0b85339a65f1a58a46ca01791451df2ddde7902729bd055c48479953ca9f3",
+  "yayin": "ebe0b85339a65f1a58a46ca01791451df2ddde7902729bd055c48479953ca9f3"
+ },
+ "durum:spdDown": {
+  "sanat": null,
+  "dosya": "15_st_slow_128.webp",
+  "kaynak": "b08c880e70b9bb7a996412abc54c6a1adc619187b493a0a19d7e73d8a15a26db",
+  "yayin": "b08c880e70b9bb7a996412abc54c6a1adc619187b493a0a19d7e73d8a15a26db"
+ },
+ "durum:mark": {
+  "sanat": "113",
+  "dosya": "status_mark_128.webp",
+  "kaynak": "d10cd426c3e4f883c3d34d95141f469cc163f0eba96e5b094323fada4f0604e2",
+  "yayin": "d10cd426c3e4f883c3d34d95141f469cc163f0eba96e5b094323fada4f0604e2"
+ },
+ "durum:rot": {
+  "sanat": "119",
+  "dosya": "status_rot_128.webp",
+  "kaynak": "4c91e5f224376fb1c23965d1435c25ab72e65bd948e6c37a7c86a88a4a5323a1",
+  "yayin": "4c91e5f224376fb1c23965d1435c25ab72e65bd948e6c37a7c86a88a4a5323a1"
+ },
+ "durum:burn": {
+  "sanat": null,
+  "dosya": "07_st_burn_128.webp",
+  "kaynak": "71979d4fd240d24ca3f64a29fb490837b03b5d4e0426a305b8a9531c76151d2d",
+  "yayin": "71979d4fd240d24ca3f64a29fb490837b03b5d4e0426a305b8a9531c76151d2d"
+ },
+ "durum:poison": {
+  "sanat": null,
+  "dosya": "06_st_poison_128.webp",
+  "kaynak": "054cfdaac87aca27d68664b1ec06f189ca10aeab3a9f12a95aa5700b6e9d7c4b",
+  "yayin": "054cfdaac87aca27d68664b1ec06f189ca10aeab3a9f12a95aa5700b6e9d7c4b"
+ },
+ "durum:stun": {
+  "sanat": null,
+  "dosya": "09_st_stun_128.webp",
+  "kaynak": "cb6deb82fbd6936f9137f2ddc37400ba96a091369d15bc85fae5bd1247153668",
+  "yayin": "cb6deb82fbd6936f9137f2ddc37400ba96a091369d15bc85fae5bd1247153668"
+ },
+ "durum:freeze": {
+  "sanat": null,
+  "dosya": "10_st_freeze_128.webp",
+  "kaynak": "1e5f26212c16f777849e16230e16d57dbb50aded8af1ca6b96a6e7c811bc9445",
+  "yayin": "1e5f26212c16f777849e16230e16d57dbb50aded8af1ca6b96a6e7c811bc9445"
+ },
+ "durum:bleed": {
+  "sanat": null,
+  "dosya": "08_st_bleed_128.webp",
+  "kaynak": "cec6f03d59a1f80f97721ad30d26e5a4b2c7988e94af482ff2ae9918c38af82c",
+  "yayin": "cec6f03d59a1f80f97721ad30d26e5a4b2c7988e94af482ff2ae9918c38af82c"
+ },
+ "durum:guard": {
+  "sanat": "107",
+  "dosya": "status_guard_128.webp",
+  "kaynak": "8ec46f384028a75deea4af0a43861910deea863afe0c7795a0d1490a2d4f7ac4",
+  "yayin": "8ec46f384028a75deea4af0a43861910deea863afe0c7795a0d1490a2d4f7ac4"
+ },
+ "durum:hpUp": {
+  "sanat": "111",
+  "dosya": "status_hpUp_128.webp",
+  "kaynak": "d4e2b2ddd612f5af3096a9f04bc841a75168873d08932ed2ff087d5137566907",
+  "yayin": "d4e2b2ddd612f5af3096a9f04bc841a75168873d08932ed2ff087d5137566907"
+ },
+ "durum:strUp": {
+  "sanat": "121",
+  "dosya": "status_strUp_128.webp",
+  "kaynak": "3fa712910df959db6064c19e07ef85a2f436f7b10d940339396a84d28479eae7",
+  "yayin": "3fa712910df959db6064c19e07ef85a2f436f7b10d940339396a84d28479eae7"
+ },
+ "durum:resUp": {
+  "sanat": "117",
+  "dosya": "status_resUp_128.webp",
+  "kaynak": "e943da4bf19061f28f91dc0115627ac643646203a7fd87f9e532bab51e9a6801",
+  "yayin": "e943da4bf19061f28f91dc0115627ac643646203a7fd87f9e532bab51e9a6801"
+ },
+ "durum:weakP": {
+  "sanat": "127",
+  "dosya": "status_weakP_128.webp",
+  "kaynak": "6c8777ce506aa7915be68a3b78879fa0b55366267da14ec36becfe60efa9a401",
+  "yayin": "6c8777ce506aa7915be68a3b78879fa0b55366267da14ec36becfe60efa9a401"
+ },
+ "durum:hpDown": {
+  "sanat": "109",
+  "dosya": "status_hpDown_128.webp",
+  "kaynak": "2db532d4f502548079c82a0002ad6d96b555ff6e12a11f0ca8eb1dfaeaadde25",
+  "yayin": "2db532d4f502548079c82a0002ad6d96b555ff6e12a11f0ca8eb1dfaeaadde25"
+ },
+ "durum:ward": {
+  "sanat": "125",
+  "dosya": "status_ward_128.webp",
+  "kaynak": "9d56b37ff87bb0d4146ce7ea608f51b78dca9530174c6e212986e44835915f4c",
+  "yayin": "9d56b37ff87bb0d4146ce7ea608f51b78dca9530174c6e212986e44835915f4c"
+ },
+ "yaratik:nightmare": {
+  "sanat": "229",
+  "dosya": "mob_nightmare_full_512.webp",
+  "kaynak": "db3fa761c614e5b0957814c392107709074518df90c5f9e3a908f434e29e404e",
+  "yayin": "db3fa761c614e5b0957814c392107709074518df90c5f9e3a908f434e29e404e"
+ },
+ "yaratik:nightmare:p": {
+  "sanat": "231",
+  "dosya": "mob_nightmare_portrait_256.webp",
+  "kaynak": "5916da39c7af6f9b33b5c485a15f474f5e4afd9d6b886541e1f98ac55603dff6",
+  "yayin": "5916da39c7af6f9b33b5c485a15f474f5e4afd9d6b886541e1f98ac55603dff6"
+ },
+ "yaratik:dark_mare": {
+  "sanat": "226",
+  "dosya": "mob_dark_mare_full_512.webp",
+  "kaynak": "17d8cd75d51887fd47c2b14e26c17a3aa1580784415d4af20b1a16845016f726",
+  "yayin": "17d8cd75d51887fd47c2b14e26c17a3aa1580784415d4af20b1a16845016f726"
+ },
+ "yaratik:dark_mare:p": {
+  "sanat": "228",
+  "dosya": "mob_dark_mare_portrait_256.webp",
+  "kaynak": "d43ce769e706a5794c7e07568ad4ca66b6c568c75d12e6f7f1b483764d2e3ffd",
+  "yayin": "d43ce769e706a5794c7e07568ad4ca66b6c568c75d12e6f7f1b483764d2e3ffd"
+ },
+ "yaratik:shade_mare": {
+  "sanat": "232",
+  "dosya": "mob_shade_mare_full_512.webp",
+  "kaynak": "af7835ce0950d4c2c386c832354cd1f912bbd7d1ab10555a18465d6c174ff531",
+  "yayin": "af7835ce0950d4c2c386c832354cd1f912bbd7d1ab10555a18465d6c174ff531"
+ },
+ "yaratik:shade_mare:p": {
+  "sanat": "234",
+  "dosya": "mob_shade_mare_portrait_256.webp",
+  "kaynak": "a3e2be890fef4b6387020d3a50cd9a7dbb8abe40ad790bf65f51c2d89da2c899",
+  "yayin": "a3e2be890fef4b6387020d3a50cd9a7dbb8abe40ad790bf65f51c2d89da2c899"
+ },
+ "yaratik:erlik": {
+  "sanat": "132",
+  "dosya": "mob_erlik_full_512.webp",
+  "kaynak": "d75ab8698d60befc916e3ba40d824c8dcc9caf9229e3a77d42b7363368311c75",
+  "yayin": "d75ab8698d60befc916e3ba40d824c8dcc9caf9229e3a77d42b7363368311c75"
+ },
+ "yaratik:erlik:p": {
+  "sanat": "134",
+  "dosya": "mob_erlik_portrait_256.webp",
+  "kaynak": "9d405e77b8446141022a2e5335885133e49f7821401741bbf300a502338d031d",
+  "yayin": "9d405e77b8446141022a2e5335885133e49f7821401741bbf300a502338d031d"
+ },
+ "yaratik:bozdag": {
+  "sanat": "129",
+  "dosya": "mob_bozdag_full_512.webp",
+  "kaynak": "2e11d725e46e464fff635f91f5c003b49232856fc02223acbb734654e9880c68",
+  "yayin": "2e11d725e46e464fff635f91f5c003b49232856fc02223acbb734654e9880c68"
+ },
+ "yaratik:bozdag:p": {
+  "sanat": "131",
+  "dosya": "mob_bozdag_portrait_256.webp",
+  "kaynak": "1ee57d63244608a7ccd836a4aceeb8366185e6d7cd0c83e3df89542e9e7dd3ea",
+  "yayin": "1ee57d63244608a7ccd836a4aceeb8366185e6d7cd0c83e3df89542e9e7dd3ea"
+ },
+ "kahraman:sancak.priest.m": {
+  "sanat": "10",
+  "dosya": "hero_sancak_priest_m_full_768_clean.webp",
+  "kaynak": "92f7c57f23b76d6f5719c84403a73b38364e695ff60eb615151652371e209be3",
+  "yayin": "5f1ef2e52230418d2ad2272bac8c77830f87c458459ca925f2a8a722cc946d61"
+ },
+ "simge:akce": {
+  "sanat": "292",
+  "dosya": "ikon-akce_256.webp",
+  "kaynak": "e40f62ba2e3d5877a493d8846d5414ab71d3f9145b0bb0bb7155dbe0c36837de",
+  "yayin": "e40f62ba2e3d5877a493d8846d5414ab71d3f9145b0bb0bb7155dbe0c36837de"
+ },
+ "simge:energy": {
+  "sanat": "294",
+  "dosya": "ikon-enerji_256.webp",
+  "kaynak": "5508efc0918e9cee1628b6b5a6ee9d1c9f4337149b2b1f1dc60980c2fc8f8d7b",
+  "yayin": "5508efc0918e9cee1628b6b5a6ee9d1c9f4337149b2b1f1dc60980c2fc8f8d7b"
+ },
+ "simge:gem": {
+  "sanat": "308",
+  "dosya": "ikon-yakut_256.webp",
+  "kaynak": "b90bb7e8f2a93682ff2c3cf3bdf18383243af4e674242dcfd6b4d522c8076328",
+  "yayin": "b90bb7e8f2a93682ff2c3cf3bdf18383243af4e674242dcfd6b4d522c8076328"
+ },
+ "simge:kulce": {
+  "sanat": "296",
+  "dosya": "ikon-kulce_256.webp",
+  "kaynak": "3c80dd3118a27da1c1b30345e392d67b1416a84eae5d21944a24e7d13bb1e29c",
+  "yayin": "3c80dd3118a27da1c1b30345e392d67b1416a84eae5d21944a24e7d13bb1e29c"
+ },
+ "simge:iksir-can": {
+  "sanat": "68",
+  "dosya": "icon_pot_hp_256.webp",
+  "kaynak": "2c7c26f56c02aa2f93da570a14aafbf82919b5cfdb09695e8591c5c4f084cda8",
+  "yayin": "2c7c26f56c02aa2f93da570a14aafbf82919b5cfdb09695e8591c5c4f084cda8"
+ },
+ "simge:iksir-mana": {
+  "sanat": "70",
+  "dosya": "icon_pot_mp_256.webp",
+  "kaynak": "2da80f3c8146745113b8fb400841fad55e818c63472a77f414fd881eddf37e09",
+  "yayin": "2da80f3c8146745113b8fb400841fad55e818c63472a77f414fd881eddf37e09"
+ },
+ "simge:ember": {
+  "sanat": "60",
+  "dosya": "icon_ember_tav_kozu_256.webp",
+  "kaynak": "14ce0b2c1df7ec93e7e251125bde1bd1d0f7194be4c39d793644fd4b9bfc3842",
+  "yayin": "14ce0b2c1df7ec93e7e251125bde1bd1d0f7194be4c39d793644fd4b9bfc3842"
+ },
+ "sahne:secim-elentha": {
+  "sanat": null,
+  "dosya": "scene_elentha_karakter_secimi_1920x1080.webp",
+  "kaynak": "f4273a1dd3cf9fe3d059840866774f2876d2e761ac2270531abefa2c53a9272e",
+  "yayin": "f4273a1dd3cf9fe3d059840866774f2876d2e761ac2270531abefa2c53a9272e"
+ },
+ "sahne:secim-kragmir": {
+  "sanat": null,
+  "dosya": "scene_kragmir_karakter_secimi_1920x1080.webp",
+  "kaynak": "b68737e61509319ff7ef7fdffb80bed467b52a3f1c92d5274513d9c95694f760",
+  "yayin": "b68737e61509319ff7ef7fdffb80bed467b52a3f1c92d5274513d9c95694f760"
+ },
+ "sahne:dipsiz-kuyu": {
+  "sanat": null,
+  "dosya": "dipsiz-kuyu_1920x1080.webp",
+  "kaynak": "a94b3a0bf03cf204decebdcd6067c6f425047c4dd2885b757110f65a6f6c265a",
+  "yayin": "a94b3a0bf03cf204decebdcd6067c6f425047c4dd2885b757110f65a6f6c265a"
+ },
+ "sahne:yeralti-ocagi": {
+  "sanat": null,
+  "dosya": "yeralti-ocagi_1920x1080.webp",
+  "kaynak": "1ac64d43c1aec4aa01f73fdc62157069d17f9d9ec69adf2a7888c3aeebcb6054",
+  "yayin": "1ac64d43c1aec4aa01f73fdc62157069d17f9d9ec69adf2a7888c3aeebcb6054"
+ },
+ "sahne:koru-sancak": {
+  "sanat": null,
+  "dosya": "koru-sancak_oba_avi_1920x1080.webp",
+  "kaynak": "8531f36c215539376f3a50bb7ae64193f4bc639ad69ee2bbbe57de8f00989cfa",
+  "yayin": "8531f36c215539376f3a50bb7ae64193f4bc639ad69ee2bbbe57de8f00989cfa"
+ }
+}

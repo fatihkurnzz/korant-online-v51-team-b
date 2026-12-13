@@ -1,3 +1,4 @@
+import { astraBaslat } from './astra.js';
 // Açılış: hesabı sunucudan al; karakteri yoksa oluşturmaya, varsa karakter seçme ekranına (sonra başkente) gir.
 // İskeletli modeller (models/, ~0,9 MB) başkente varıştan sonra boşta yüklenir (P28 yuk-2; modelleriErtele). Kapatmak için: Profil → Grafik: Düşük ya da ?hd=0.
 // Grafik kademesi (gfx.js) Düşük ise (oyuncu seçtiyse ya da cihaz zayıfsa) modeller hiç indirilmez.
@@ -107,6 +108,7 @@ function yuklenemedi(e) {
   say('Dil dosyaları yükleniyor', 8);
   await initI18n().catch(() => {}); // kayıtlı dil (dd_lang); İngilizce sözlük yalnızca seçiliyse indirilir
   say('Oyun dosyaları yükleniyor', 14);
+  await astraBaslat();
   say('Hazır', 100);
   const bas = showStart(); // sunucu seçimi + giriş / oyuna gir (ui-acilis.js)
   // 2. aşama arkada iner; ekran görselleri (ertelenmiş CSS) de ardından. Hata, düğmeye basılınca gösterilir.

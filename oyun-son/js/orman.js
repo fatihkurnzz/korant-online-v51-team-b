@@ -21,6 +21,7 @@ import { ACT, hud, hooks, esc, toast, run, closeWin, closeModal, ico, fmt } from
 import { ri } from './icons.js';
 import { TUT_STEPS, tutActive } from '../shared/meta.js';
 import { itemBase } from '../shared/items.js';
+import { r4Url } from './rev04.js';
 import { YARATIK, ozelPaket } from './yaratik2d.js';
 import { OZEL_BG } from './savas-arka.js';
 
@@ -68,7 +69,11 @@ function ozelAc() {
   if (OZ.on) return;
   OZ.on = true; OZ.eski = YARATIK[MOB];
   YARATIK[MOB] = ['p26orman', 'kurt', 0xffffff];
-  ozelPaket('p26orman', paketYukle().then(P => ({ kurt: { bekleme: P?.kurt_bekleme, portre: P?.kurt_portre } })), [MOB]);
+  ozelPaket('p26orman', paketYukle().then(P => {
+    const bekleme = r4Url('yaratik:kul_kurdu'), portre = r4Url('yaratik:kul_kurdu:p');
+    return { kurt: bekleme && portre ? { bekleme, portre, adres: true }
+      : { bekleme: P?.kurt_bekleme, portre: P?.kurt_portre } };
+  }), [MOB]);
   OZEL_BG.id = 'orman';
   adDegistir(document.body);
   OZ.mo = new MutationObserver(L => { for (const r of L) adDegistir(r.target.nodeType === 3 ? r.target.parentNode || document.body : r.target); });
@@ -127,7 +132,7 @@ function ciz() {
   const dlg = O.onay
     ? `<div class="p26o-onay"><p>Atlarsan öğretici bir daha açılmaz; bitirme hediyesi yine de çantana eklenir.</p><div class="p26o-onb"><button class="btn sm" data-o="skipYes">Evet, atla</button><button class="btn sm green" data-o="skipNo">Devam et</button></div></div>`
     : `<p class="p26o-txt">${esc(metin)}</p>${satir ? `<small class="p26o-say">${O.i + 1} / ${satir.length}</small>` : ''}<button class="p26o-ileri" data-o="next" ${O.mesgul ? 'disabled' : ''}><span>${ileri}</span><i aria-hidden="true">›</i></button>`;
-  O.el.querySelector('.p26o-ic').innerHTML = `${n === 2 ? `<img class="p26o-kurt" src="${url('kurt_bekleme')}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
+  O.el.querySelector('.p26o-ic').innerHTML = `${n === 2 ? `<img class="p26o-kurt" src="${r4Url('yaratik:kul_kurdu') || url('kurt_bekleme')}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
     ${n === 3 ? ganimet() : ''}
     <div class="p26o-dlg">
       ${yashkaUrl() ? `<img class="p26o-yashka" src="${yashkaUrl()}" alt="" draggable="false">` : ''}

@@ -26,10 +26,10 @@ import { anvilUp, resetUp } from './ui-esya.js';
 import { mineScene, p23MineCollect, p23MineFly } from './ui-sahne.js';
 import { icmMaden } from './ic-mekan.js';
 import { questBoard } from './ui-gorev.js'; // Maden ve Kader Çarkı sahneleri // Örs'ün "Bas" sayfası ve Ansiklopedi orada
-import { bakimPage, taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js'; // Örs'ün "Bakım" sayfası, pazarın dilimli vergi metni
+import { taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js';
 import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, WHEEL_FREE, freeSpinLeft, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
-import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, REFORGE, SAFE_PLUS, EMBER_MULT, isCoef, minPlus, islenmemis, reforgePreview } from '../shared/items.js';
+import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, isCoef, minPlus, islenmemis } from '../shared/items.js';
 import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js';
 import { heroStats, equippedIds, itemOf } from '../shared/hero.js';
 import { mineStock, mineRate, marketTax, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
@@ -42,25 +42,16 @@ const lockPage = key => `<div class="hint">${ri('lock')} ${lockNote(key)}</div>`
 const used = k => S.daily[k] || 0;
 const sortedItems = () => { const eq = equippedIds(S); return [...S.items].sort((a, b) => (eq.has(b.id) - eq.has(a.id)) || (b.g - a.g) || (itemBase(b.b).tier - itemBase(a.b).tier) || (b.p - a.p)); };
 
-// ---------- Örs: bas, su ver, parçala/sat, taş üret ----------
+// ---------- Örs ve Çanta ----------
 const AV = { pick: new Set() };
-// Örs sekmeleri: Güçlendir (artı basma) · Su Ver (anvil.reforge) · Taş Üret (anvil.craft: Örs Tozu'nun harcandığı yer) · Bakım
-// (upkeep.buy). Su verme, taş üretimi ve Bakım kuralları hep vardı (shared/items.js, game.js, sinks.js; başarımlar, Rehber,
-// Tüccar'ın Örs Tozu Kesesi bunlara dayanır); VAHRAN düzeninde pencere yalnız artı basmayı gösterdiği için sayfaları
-// açılamıyordu. Yeni kural/kip yok: var olan gerçek eylemlere bağlanır (K-6).
-const ORS_TABS = () => [{ id: 'up', label: 'Güçlendir', small: 'Artı yükselt', icon: 'anvil' }, { id: 'su', label: 'Su Ver', small: `+${REFORGE.minPlus} ve üstü`, icon: 'ember' },
-  { id: 'tas', label: 'Taş Üret', small: 'Tozdan üret', icon: 'stone' }, { id: 'bakim', label: 'Bakım', small: 'Günlük hizmet', icon: 'timer' }];
-const ORS_PAGE = { up: () => anvilUp(), su: () => anvilReforge(), tas: () => anvilStone(), bakim: () => bakimPage() };
-ACT.anvil = d => { resetUp(); const tab = ORS_PAGE[d?.tab] ? d.tab : 'up'; openWin({ title: 'Örs', tab, tabs: ORS_TABS(), render: t => locked('anvil') ? lockPage('anvil') : (ORS_PAGE[t] || ORS_PAGE.up)() }); };
+// Örs tek işlem. Çanta'nın ayrı Parçala / Sat rotası devam eder.
+ACT.anvil = () => {
+  resetUp();
+  openWin({ title: 'Örs', tab: 'up',
+    render: () => locked('anvil') ? lockPage('anvil') : '<div class="a-ors-baslik">+ Basma</div>'+anvilUp() });
+};
 // Parçala / sat: Örs'ten çıkarıldı; Çanta'dan ve günlük görevden ayrı pencere olarak açılır (çanta dolunca savaşa girilmez)
 ACT.breakWin = () => { resetUp(); openWin({ title: 'Parçala ya da Sat', render: () => locked('anvil') ? lockPage('anvil') : anvilBreak() }); };
-function anvilReforge() {
-  const items = sortedItems().filter(x => x.p >= REFORGE.minPlus && !x.r);
-  return `<div class="hint"><b>Su verme:</b> +${REFORGE.minPlus} ve üstü eşyanın ana gücüne (saldırı, büyü, savunma, element gücü) kalıcı ×${String(REFORGE.mult).replace('.', ',')} çarpan verir. Eşyanın artısı başlangıç artısına döner ve yeniden basılabilir; artıyla büyüyen öbür nitelikler yeniden basana kadar düşer. Her satırda şimdiki → su verilmiş değerler yazar. Başarısızlık yoktur.<br>Bedel: ${REFORGE.stones} Usta Bileği Taşı (elinde ${S.stones[2]}) + akçe.</div>
-    ${items.length ? items.map(x => { const fee = REFORGE.fee(x); return `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}<br><span class="up">Su verilince (+${minPlus(x.b)}): ${reforgePreview(x).map(({ k, once, sonra }) => `${STAT_LABEL[k]} ${fmtStat(k, once)} → ${fmtStat(k, sonra)}`).join(' · ')}</span></div><button class="btn red sm" data-a="reforge" data-id="${x.id}" ${S.stones[2] >= REFORGE.stones && S.akce >= fee ? '' : 'disabled'}>Su ver (${fmt(fee)})</button></div>`; }).join('') : `<p class="mut">+${REFORGE.minPlus} ya da üstü eşyan yok.</p>`}
-    ${S.items.some(x => x.r) ? `<h3>Su verilmiş eşyaların</h3>${S.items.filter(x => x.r).map(x => `<div class="row">${ico(x)}<div class="grow">${itemLine(x)}</div></div>`).join('')}` : ''}`;
-}
-ACT.reforge = async d => { const r = await doAct('anvil.reforge', { id: +d.id }); if (r) toast('Su verildi: eşya kalıcı olarak güçlendi.'); };
 function anvilBreak() {
   const eq = equippedIds(S), items = sortedItems().filter(x => !eq.has(x.id));
   for (const id of [...AV.pick]) if (!items.some(x => x.id === id)) AV.pick.delete(id);
@@ -77,14 +68,6 @@ ACT.pick = d => { const id = +d.id; AV.pick.has(id) ? AV.pick.delete(id) : AV.pi
 ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && islenmemis(x)).map(x => x.id)); redraw(); };
 ACT.dismantle = async () => { const r = await doAct('item.dismantle', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.toz)} Örs Tozu`); redraw(); } };
 ACT.sell = async () => { const r = await doAct('item.sell', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
-function anvilStone() {
-  return `<div class="hint">Bileği taşı örste her denemede harcanır. Standart eşya <b>Kaba</b>, Nadir eşya <b>İnce</b>, Eşsiz eşya <b>Usta</b> taş ister; su verme de Usta taş ister. (Elinde ${ri('toz')} ${fmt(S.toz)} toz)</div>
-    ${STONES.map((st, g) => { const n = Math.min(Math.floor(S.toz / st.dust), Math.floor(S.akce / st.akce)); return `<div class="row">${resTile('stone' + g)}<div class="grow"><b>${st.name}</b> <span class="chip">Elinde ${S.stones[g]}</span><br><span class="mut">${ri('toz')} ${st.dust} toz + ${ri('akce')} ${fmt(st.akce)} akçe</span></div>
-      <button class="btn sm" data-a="craft" data-g="${g}" data-n="1" ${n >= 1 ? '' : 'disabled'}>Üret</button><button class="btn sm" data-a="craft" data-g="${g}" data-n="5" ${n >= 5 ? '' : 'disabled'}>×5</button></div>`; }).join('')}
-    <h3>Örs sarf malzemeleri</h3><div class="row">${resTile('charm')}<div class="grow"><b>Uğur Muskası</b> <span class="chip">Elinde ${S.charms}</span><br><span class="mut">+${SAFE_PLUS + 1} ve üstündeki denemede seviye kaybını önler; her denemede bir tane harcanır. Boss'lardan, Kervan'dan, Karaborsa'dan, Meydan Marketi'nden, Kader Çarkı'ndan, klandan ve görev, takvim ödüllerinden gelir.</span></div></div>
-    <div class="row">${resTile('ember')}<div class="grow"><b>Tav Közü</b> <span class="chip">Elinde ${S.embers || 0}</span><br><span class="mut">Bir denemede başarı şansını ${String(EMBER_MULT).replace('.', ',')} katına çıkarır. Nadirdir: boss ve kaptanlardan düşer, Akın'da 500 puanı geçene verilir.</span></div></div>`;
-}
-ACT.craft = d => doAct('anvil.craft', { g: +d.g, n: +d.n });
 
 // ---------- Maden ----------
 ACT.mine = () => openWin({ title: 'Maden', render: () => {

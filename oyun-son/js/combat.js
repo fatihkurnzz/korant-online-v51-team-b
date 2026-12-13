@@ -430,7 +430,9 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     const key = a.unit.st.map(x => x.s + x.t).join();
     if (a.stKey === key) return;
     a.stKey = key;
-    a.stEl.innerHTML = a.unit.st.map(x => `<i class="${STATUS[x.s].good ? '' : 'bad'}" title="${STATUS[x.s].name}">${STATUS[x.s].icon}</i>`).join('');
+    a.hud.classList.toggle('a-zehir',a.unit.st.some(x=>x.s==='poison'));
+    a.hud.classList.toggle('a-kalkan',a.unit.st.some(x=>x.s==='shield'));
+    a.stEl.innerHTML = a.unit.st.map(x => `<i class="${STATUS[x.s].good ? '' : 'bad'}" title="${STATUS[x.s].name}">${r4Url('durum:'+x.s) ? '<img width="18" height="18" src="'+r4Url('durum:'+x.s)+'" alt="'+STATUS[x.s].name+'">' : STATUS[x.s].icon}</i>`).join('');
   }
 
   let firstA = null;
@@ -483,7 +485,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   const portOf = u => { let v = PORT.get(u.id); if (!v) { v = portraitOf(u); if (v && !v.includes('data:image/gif')) PORT.set(u.id, v); } return v || ''; }; // boş portre saklanmaz (22 Kas: düşman çerçevesi boş kalıyordu)
   // 23 Kas: oyuncunun kahramanı oluşturmada seçtiği boyalı yüzle görünür (karakter-png.js; yoksa eski sınıf portresi)
   const yuzOf = u => { if (!u.cls || !KP) return ''; const L = charLookFor({ ...u, model: { hero: true } }); const s = L && KP.yuzUrl(L.race, L.gender, L.face); return s ? `<img class="pt hero yuz2b" src="${s}" alt="">` : ''; };
-  const mob2b = u => { if (R4S && !u.cls && !u.mon) { const r = r4Url('yaratik:' + u.mob + ':p'); if (r) return `<img class="pt mob2b" src="${r}" alt="">`; } const d = !u.cls && b2dPortre(u); return d ? `<img class="pt mob2b" src="${mobResim(u.mob) || 'data:image/webp;base64,' + d}" alt="">` : ''; }; // renk çarpanlı türler arayüzdekiyle aynı (yaratik2d.js)
+  const mob2b = u => { if (R4S && !u.cls && !u.mon) { const r = r4Url('yaratik:' + u.mob + ':p'); if (r) return `<img class="pt mob2b" src="${r}" alt="">`; } const d = !u.cls && b2dPortre(u); return d ? `<img class="pt mob2b" src="${d.startsWith('blob:') ? d : mobResim(u.mob) || 'data:image/webp;base64,' + d}" alt="">` : ''; }; // renk çarpanlı türler arayüzdekiyle aynı (yaratik2d.js)
   const portraitOf = u => { try { const y = yuzOf(u) || mob2b(u); if (y) return y; return u.side === 'A' || u.cls ? heroImg(u.cls, false, '', u.faction, u.wm) : u.mob ? mobImg(u.mob) : ''; } catch { return ''; } };
   function renderOrder() {
     const el = $('#border'); if (!el) return;
@@ -693,7 +695,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     else if (f.k === 'revive') {
       c.revive(a.face, a.home); a.shown = f.hp;
       fx(EVENT_FX.revive, c); floatText(c.headPos(), 'Dirildi', 'heal'); vfxR4('09_holy_heal_pillar', c, { ank: 'yukari' });
-    } else if (f.k === 'phase') { showBanner(f.text, a.unit.name, 'B'); fx(EVENT_FX.phase, c); flashScreen(); c.haberci?.(1.5, 1.0); } // REV04: evre geçişinde haberci halkası; kalıcı aura/ton Birim2D.fazGor
+    } else if (f.k === 'phase') { vfxR4('boss_phase_shatter', c); showBanner(f.text, a.unit.name, 'B'); fx(EVENT_FX.phase, c); flashScreen(); c.haberci?.(1.5, 1.0); } // REV04: evre geçişinde haberci halkası; kalıcı aura/ton Birim2D.fazGor
     // ---- uzmanlık yollarının olayları (battle.js sürüm 2) ----
     else if (f.k === 'det') { // patlatılan süren hasar: etkilerin simgeleri + hasar
       c.hit(from, true); a.shown = f.hp;

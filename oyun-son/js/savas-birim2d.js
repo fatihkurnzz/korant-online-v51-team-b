@@ -46,11 +46,14 @@ const r4O = (T, o, boss) => { const h = T.h * o[0], boy = o[3] * h; return { w: 
 export function r4Bas(u) { const R = r4Spec(u); if (!R) return null; const T = u.boss ? OLCU.boss : OLCU.mob; return u.boss ? T.h * R.o[0] * 0.88 : r4O(T, R.o, false).bas; }
 // ---- REV04 (K03): kahraman sprite'ı ----
 // 12 kahraman (Suikastçı, Büyücü, Şifacı × iki halk × iki cinsiyet) savaşta da karakter ekranındaki AYNI tam boyu (`kahraman:<halk>.<sınıf>.
-// <cinsiyet>`, 512×768, img/r4/kahraman.bin) kullanır: tek duruş + kod devinimi; hiçbir pozda eski b2d kimliğine sıçranmaz. 4 Savaşçı eski
-// poz setinde kalır (kılıç+kalkan kararı). Kimlik başına dönüşüm (ÖLÇÜLMÜŞ: tools/rev04/olc_kahraman.py; --denetle bu tabloyu doğrular):
+// <cinsiyet>`, 512×768, img/r4/kahraman.bin) kullanır: tek duruş + kod devinimi; hiçbir pozda eski b2d kimliğine sıçranmaz. 4 savaşçı kılıç ve kalkanlıdır. Kimlik başına dönüşüm (ÖLÇÜLMÜŞ: tools/rev04/olc_kahraman.py; --denetle bu tabloyu doğrular):
 // [düzlem boyu (dünya), taban (ayak çizgisinin alttan oranı), yön (1 doğal sağa: düşman tarafında çevrilir · 2 cepheden: çevrilmez),
 //  baş tepesi (dünya), gölge x (ayak bandı merkezi − 0,5), ayak bandı eni (tuval oranı)]
 export const KOLCU = {
+  'sancak.warrior.m': [2.48,0.0182,2,2.04,0,0.48],
+  'sancak.warrior.f': [2.55,0.0182,2,2.00,0,0.46],
+  'ocak.warrior.m': [2.49,0.0182,2,2.04,0,0.48],
+  'ocak.warrior.f': [2.68,0.0182,2,1.99,0,0.46],
   'sancak.rogue.m': [2.234,0.0169,2,1.880,0.002,0.471],
   'sancak.rogue.f': [2.119,0.0169,1,1.918,-0.061,0.447],
   'sancak.mage.m': [2.201,0.0182,2,1.880,0.032,0.488],
@@ -166,7 +169,7 @@ export class Birim2D {
     let p = d[poz] ? poz : this.hero ? 'bekleme' : ({ 'saldiri-hazirlik': 'bekleme', 'saldiri-vurus': 'saldiri', buyu: 'saldiri', 'yere-dusus': 'vurulma', zafer: 'saldiri' }[poz] || 'bekleme');
     if (!d[p]) p = 'bekleme'; // 23 Kas: yalnız bekleme pozu olan türler
     if (this.evre2 && d[p + '2']) p += '2'; // G3 bosslar: canı yarıya inince (ya da evre/öfke) 2. evre çizimi
-    const m = d.r4 ? doku('r4', this.r4.id, p, d[p], true) : doku(this.spec.ad, this.spec.anahtar, p, d[p]);
+    const m = d.r4 ? doku('r4', this.r4.id, p, d[p], true) : doku(this.spec.ad, this.spec.anahtar, p, d[p], !!d.adres);
     if (this.mat.map !== m) { this.mat.map = m; this.mat.needsUpdate = true; }
   }
   update(dt, t) {

@@ -1,3 +1,4 @@
+import { ortam, konusan } from './astra.js';
 // P30 — İç mekân katmanı (şartname docs/referans/p30-ic-mekan/TALIMAT.md, interiors.json).
 // Han, Ahır, Taht Salonu (Otağ), Karaborsa, Maden, Klan Karargâhı ve Örs açılınca pencerenin arkasına o mekânın boyalı
 // sahnesi gelir. NPC'ler görselle tek parçadır: ayrı sprite YOK; NPC'nin üstünde görünmez dokunma alanı paneli geri açar.
@@ -70,7 +71,7 @@ function katmanHtml(tur) {
   const arma = (V.arma || []).map(([x, y, w]) => `<span class="icm-arma" style="left:${yuzde(x)};top:${yuzde(y)};width:${w}%"></span>`).join('');
   const np = V.np ? `<button class="icm-np" data-a="icmAc" aria-label="${M.ad}: paneli aç" style="left:${yuzde(V.np[0])};top:${yuzde(V.np[1])}"></button>` : '';
   const oran = M.oran ? ` style="aspect-ratio:${M.oran};width:max(100cqw, 100cqh * ${M.oran})"` : '';
-  return `<div class="icm-sahne"${oran}><img class="icm-bg" src="${mekanYol(tur)}" alt="" decoding="async" draggable="false">${fx}${kv}${arma}${np}</div>
+  return `<div class="icm-sahne"${oran}><img class="icm-bg" src="${mekanYol(tur)}" alt="" decoding="async" draggable="false">${fx}${kv}${arma}${np}</div>${ortam(tur)}
     <div class="icm-on"></div>${sozHtml(tur)}
     <div class="icm-ust"><button class="icm-btn" data-a="icmAc">Paneli Aç</button><button class="icm-btn icm-cik" data-a="icmCik">Çıkış</button></div>`;
 }
@@ -112,6 +113,11 @@ export function icmKur(kap, tur, once) {
   const el = document.createElement('div');
   el.className = `icm icm-${tur}${sakin() ? ' icm-sakin' : ''}`; el.dataset.icm = tur;
   if (MEKAN[tur].alt) el.style.setProperty('--icm-altn0', MEKAN[tur].alt / 100);
+  const portrait = konusan(tur,halk());
+  if (portrait) {
+    el.classList.add('a-soz');
+    el.style.setProperty('--a-npc','url("'+portrait+'")');
+  }
   el.innerHTML = katmanHtml(tur);
   kap.insertBefore(el, once || kap.firstChild);
   kap.classList.add('icm-var'); kap.classList.remove('icm-kapali'); kap.dataset.icm = tur;

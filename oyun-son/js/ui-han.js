@@ -45,8 +45,9 @@ async function drink(id, confirm) {
 }
 /** B3 G5 (V15-19): iç mekân sahnesinin önüne boyalı hancı (halka göre; 900×1100 alfa, altı soluk) ve Kragmir'de armasız kızıl sancak
  *  (özgün halk arması --amb-ocak CSS ile bindirilir). Paket inmemişse ya da V15 kapalıysa hiçbir şey eklenmez (sahnedeki hancı kalır). */
+import { r4Url as astraUrl } from './rev04.js';
 function hanV15() {
-  const icm = document.querySelector('#p28bina.korant-modal-tavern > .icm'), u = icm && v15Url('han-hanci');
+  const icm = document.querySelector('#p28bina.korant-modal-tavern > .icm'), u = icm && (astraUrl(S.faction==='ocak'?'npc:kragmir_hanci':'npc:hanci_elentha') || v15Url('han-hanci'));
   if (!u || icm.querySelector('.g5-hanci')) return;
   const sn = v15Url('han-kizil-sancak') || v15Url('han-kizil-sancak', 'ocak'); // yalnız Kragmir parçası var; B3 T8 (G5): Elentha'da aynı armasız sancak CSS ile maviye çekilir + --amb-sancak
   icm.querySelector('.icm-sahne')?.insertAdjacentHTML('afterend', `${sn ? `<span class="g5-hsancak" aria-hidden="true"><img src="${sn}" alt="" draggable="false"></span>` : ''}<img class="g5-hanci" src="${u}" alt="" aria-hidden="true" draggable="false" decoding="async">`);

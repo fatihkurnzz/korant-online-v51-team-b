@@ -4,7 +4,7 @@
 import { S, now } from './api.js';
 import { ACT, modal, esc, fmt, run, showModal, closeModal, openWin, redraw, cur, heroImg, mobImg, DEF_W, loading, toast, resTile } from './ui-core.js';
 import { ri } from './icons.js';
-import { UPKEEP, upkeepOf, upkeepCost, taxRates, saleTax, saleNet, listFee } from '../shared/sinks.js';
+import { taxRates, saleTax, saleNet, listFee } from '../shared/sinks.js';
 import { describe, sideStats, moveName, REPORT_KEEP, DEF_KEEP, REPORT_DAYS, F_CRIT } from '../shared/report.js';
 import { SKILLS } from '../shared/skills.js';
 import { CLASSES, FACTIONS } from '../shared/content.js';
@@ -123,12 +123,3 @@ export const taxText = faction => { const R = taxRates(faction); return `satış
 export const netLine = (price, faction) => (Number.isInteger(price) && price > 0 ? `İlan ücreti ${fmt(listFee(price))} akçe · satılırsa vergi ${fmt(saleTax(price, faction))} akçe · eline geçecek: <b>${fmt(saleNet(price, faction))} akçe</b>` : 'Geçerli bir fiyat gir.');
 // Fiyat kutusu değiştikçe "eline geçecek" satırı yenilenir
 document.addEventListener('input', e => { if (e.target?.id !== 'mprice') return; const el = document.getElementById('mnet'); if (el) el.innerHTML = netLine(/^\d{1,10}$/.test(e.target.value.trim()) ? +e.target.value.trim() : NaN, S.faction); });
-const leftText = ms => { const m = Math.max(1, Math.ceil(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60} dk` : `${m} dk`; };
-export function bakimPage() {
-  const cur = upkeepOf(S, now());
-  return `<div class="hint"><b>Bakım:</b> Örs ustası takımını elden geçirir; ${UPKEEP.hours} saat boyunca savaşlarda <b>eşya düşme oranı</b> artar. Eşyalar yıpranmaz: bakım yaptırmamak hiçbir şeyi kötüleştirmez. Bedel seviyene göredir (şu an ${S.lvl}).</div>
-    ${cur ? `<div class="row bk-on">${resTile('gear')}<div class="grow"><b>${cur.name} sürüyor</b> <span class="chip up">Eşya düşme +%${cur.drop}</span><br><span class="mut">Kalan süre: ${leftText(cur.until - now())}. Daha üstün bir bakım alırsan süre baştan başlar.</span></div></div>` : ''}
-    ${UPKEEP.tiers.map((T, i) => { const cost = upkeepCost(i, S.lvl), on = cur && cur.i === i, low = cur && cur.i > i; return `<div class="row">${resTile('anvil')}<div class="grow"><b>${T.name}</b> <span class="chip up">Eşya düşme +%${T.drop}</span> <span class="chip">${UPKEEP.hours} saat</span><br><span class="mut">${T.note} Bedel: ${ri('akce')} ${fmt(cost)} akçe (seviye başına ${T.per}).</span></div>
-      <button class="btn sm${on || low ? '' : ' red'}" data-a="bakimBuy" data-tier="${T.id}" ${on || low || S.akce < cost ? 'disabled' : ''}>${on ? 'Sürüyor' : low ? 'Üstü sürüyor' : 'Yaptır'}</button></div>`; }).join('')}`;
-}
-ACT.bakimBuy = async d => { const r = await run('upkeep.buy', { tier: d.tier }); if (r) { toast(`${UPKEEP.tiers.find(t => t.id === r.tier).name} yapıldı: ${UPKEEP.hours} saat eşya düşme +%${r.drop}.`); redraw(); } };

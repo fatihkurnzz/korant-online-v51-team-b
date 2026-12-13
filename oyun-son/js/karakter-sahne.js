@@ -1,3 +1,4 @@
+import { r4Url as astraUrl } from './rev04.js';
 // Karakter ekranlarının sahnesi (sürüm 13): seçme (ui-karakter.js) ve oluşturma (ui-olustur.js) ekranları aynı küçük dioramayı
 // kullanır. Kasaba ortamı kurulmaz (ağır): açık olan ortam gizlenir, yerine ırka özgü hafif bir sahne kurulur:
 //   · boyalı arka plan: koddan çizilen bir tuval (İnsan — şafakta taş kale, sancaklar, sis; Ork — kor ışığında savaş otağı,
@@ -296,7 +297,7 @@ export const BG_ODAK = { sancak: 0, ocak: 0 }; // P29: yeni sahnede kaide alt-or
 // B3 T7 (G4): V15 açıkken (paket 'olustur' inmişse) aday ışık sahnesi; yoksa özgün sahne (yedek). Paket sonradan inerse (dd-v15)
 // açık sahnenin zemini bir kez değiştirilir (aynı adres yeniden yüklenmez; gölge düzlemi bir kez eklenir).
 function loadBg(race) {
-  const src = v15Url('karakter-secme-isik-aday', race) || BG[race];
+  const src = astraUrl('sahne:secim-'+(race==='ocak'?'kragmir':'elentha')) || v15Url('karakter-secme-isik-aday', race) || BG[race];
   if (ST.bgSrc === src && ST.bgRace === race && ST.g?.userData.bgOk) return;
   ST.bgSrc = src; ST.bgRace = race;
   new THREE.TextureLoader().load(src, t => {
