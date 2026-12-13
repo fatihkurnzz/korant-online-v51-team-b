@@ -1,0 +1,124 @@
+{
+ "aday_sha": "838032c7fb0c1309d8942c4b77d17b9a8b303c00",
+ "sayfa": {
+  "kaynak.html": {
+   "hata": [],
+   "konsol": [
+    "warning: [.WebGL-0x2f5c003cf600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x2f5c003cf600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x2f5c003cf600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x2f5c003cf600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+    "error: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+   ],
+   "http4xx5xx": [
+    "400 http://127.0.0.1:8865/api/act"
+   ],
+   "failed": [
+    "http://127.0.0.1:8865/audio/kizil-goz.ogg net::ERR_ABORTED",
+    "http://127.0.0.1:8865/audio/v51/muzik/m02_kragmir_baskent.ogg net::ERR_ABORTED"
+   ],
+   "istek": 422,
+   "html_durum": 200,
+   "ldgo": false,
+   "svgo": true,
+   "acilis_ms": 55438,
+   "durum": {
+    "DD_LOCAL": false,
+    "ad": "Kaynakci",
+    "irk": "ocak",
+    "lvl": 1,
+    "paket": false,
+    "hub": null
+   },
+   "islem": {
+    "npc.pot": "ret bad-item",
+    "realm.view": "ok {\"faction\":\"ocak\",\"week\":2971,\"endsAt\":1797195600000,\"treasu",
+    "market.list": "ret too-new",
+    "chat.send": "ok {\"sent\":true}",
+    "dev.give": "ret bad-action",
+    "battle.abandon": "ret no-battle",
+    "pencere_bag": "açıldı",
+    "pencere_quests": "açıldı",
+    "pencere_mail": "açıldı",
+    "pencere_otag": "açıldı",
+    "akce": 500,
+    "hp": 5
+   },
+   "savas": false,
+   "api_ozet": {
+    "me": 1,
+    "char.select": 1,
+    "char.list": 1,
+    "support.badge": 1,
+    "online.tick": 2,
+    "npc.pot": 1,
+    "realm.view": 2,
+    "market.list": 1,
+    "chat.send": 1,
+    "dev.give": 1,
+    "battle.abandon": 2,
+    "mail.list": 1,
+    "report.list": 1,
+    "battle.start": 1,
+    "battle.act": 5,
+    "notif.peek": 3
+   }
+  },
+  "index.html": {
+   "hata": [],
+   "konsol": [
+    "error: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+   ],
+   "http4xx5xx": [
+    "400 http://127.0.0.1:8865/api/act"
+   ],
+   "failed": [],
+   "istek": 188,
+   "html_durum": 200,
+   "ldgo": false,
+   "svgo": true,
+   "acilis_ms": 53412,
+   "durum": {
+    "DD_LOCAL": false,
+    "ad": "Dizinci",
+    "irk": "ocak",
+    "lvl": 1,
+    "paket": true,
+    "hub": null
+   },
+   "islem": {
+    "npc.pot": "ret bad-item",
+    "realm.view": "ok {\"faction\":\"ocak\",\"week\":2971,\"endsAt\":1797195600000,\"treasu",
+    "market.list": "ret too-new",
+    "chat.send": "ok {\"sent\":true}",
+    "dev.give": "ret bad-action",
+    "battle.abandon": "ret no-battle",
+    "pencere_bag": "açıldı",
+    "pencere_quests": "açıldı",
+    "pencere_mail": "açıldı",
+    "pencere_otag": "açıldı",
+    "akce": 500,
+    "hp": 5
+   },
+   "savas": false,
+   "api_ozet": {
+    "me": 1,
+    "char.select": 1,
+    "char.list": 1,
+    "support.badge": 1,
+    "online.tick": 2,
+    "npc.pot": 1,
+    "realm.view": 2,
+    "market.list": 1,
+    "chat.send": 1,
+    "dev.give": 1,
+    "battle.abandon": 2,
+    "mail.list": 1,
+    "report.list": 1,
+    "battle.start": 1,
+    "battle.act": 6,
+    "notif.peek": 3
+   }
+  }
+ }
+}

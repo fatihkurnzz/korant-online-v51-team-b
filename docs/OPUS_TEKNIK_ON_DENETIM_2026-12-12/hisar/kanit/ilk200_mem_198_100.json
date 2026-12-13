@@ -1,0 +1,40 @@
+[
+ {
+  "id": "P10 kuşatma tablosu güce göre ilk 200 klan (198 güçlü klan + zayıf ama en yüksek puanlı klan)",
+  "durum": "PASS",
+  "ayrinti": {
+   "gucluKlan": 198,
+   "zayifKlanGuc": 2601,
+   "zayifKlanHisar": 1544,
+   "finish": "ok",
+   "canliTablodaZayif": true,
+   "canliIlk": {
+    "id": "619886b2c4fd7a91",
+    "name": "ZayifKl",
+    "banner": {
+     "a": 3,
+     "s": "pence",
+     "c": 3
+    },
+    "score": 1544,
+    "mine": true
+   },
+   "sahip": {
+    "id": "619886b2c4fd7a91",
+    "name": "ZayifKl"
+   },
+   "beklenenSahip": "619886b2c4fd7a91",
+   "lastTopIlk": {
+    "id": "619886b2c4fd7a91",
+    "name": "ZayifKl",
+    "banner": {
+     "a": 3,
+     "s": "pence",
+     "c": 3
+    },
+    "score": 1544
+   },
+   "lastTopZayifVar": true
+  }
+ }
+]

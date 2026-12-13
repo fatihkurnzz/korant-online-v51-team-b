@@ -1,0 +1,245 @@
+{
+ "ozet": {
+  "tur": "file",
+  "W": 2971,
+  "win": {
+   "start": "2026-12-12T17:00:00.000Z",
+   "end": "2026-12-12T17:30:00.000Z",
+   "resolveAt": "2026-12-12T17:45:00.000Z"
+  },
+  "ana": {
+   "say": {
+    "istek": 614,
+    "s5xx": 0,
+    "conflict": 0
+   },
+   "hatalar": [],
+   "hataN": 0
+  },
+  "p7": {
+   "say": {
+    "istek": 113,
+    "s5xx": 0,
+    "conflict": 0
+   },
+   "hataN": 0,
+   "hatalar": []
+  }
+ },
+ "satir": [
+  {
+   "id": "P1 pencere öncesi kuşatma hisar puanı yazmaz",
+   "durum": "PASS",
+   "ayrinti": {
+    "ref": "siege",
+    "finish": "ok",
+    "score": 1603,
+    "klanHisar": 0,
+    "weekly": {
+     "siege": 1
+    },
+    "viewOpen": false
+   }
+  },
+  {
+   "id": "P2 pencere öncesi başlayıp içinde biten savaş sayılmaz",
+   "durum": "PASS",
+   "ayrinti": {
+    "ref": "siege",
+    "score": 250,
+    "klanHisar": 0
+   }
+  },
+  {
+   "id": "P3 pencere içi 5 hak, 6. ret, klan puanı = Σ skor",
+   "durum": "PASS",
+   "ayrinti": {
+    "skorlar": [
+     1653,
+     750,
+     1660,
+     750,
+     1640
+    ],
+    "sum": 6453,
+    "klanHisar": 6453,
+    "uyeHs": 6453,
+    "ret": "weekly-limit",
+    "weeklyHisar": 5,
+    "viewTries": {
+     "used": 5,
+     "max": 5
+    },
+    "myScore": 6453,
+    "myPart": 6453
+   }
+  },
+  {
+   "id": "P4 son hak için 6 eşzamanlı başlangıç",
+   "durum": "PASS",
+   "ayrinti": {
+    "kodlar": {
+     "200:ok": 1,
+     "200:in-battle": 5
+    },
+    "weeklyHisar": 5,
+    "klanFark": 7415,
+    "sum": 7415
+   }
+  },
+  {
+   "id": "P9 klan değiştirme: toplam hak 5, savaşta ayrılma yok, puan ilk klanda kalır",
+   "durum": "PASS",
+   "ayrinti": {
+    "busyLeave": "in-battle",
+    "xKazanc": 2526,
+    "sx": 2526,
+    "yKazanc": 3296,
+    "sy": 3296,
+    "YadinaSavas": 2,
+    "ret": "weekly-limit",
+    "ZhalaXuyesi": false,
+    "not": "X, ayrılan üyenin puanını tutar (tasarım)"
+   }
+  },
+  {
+   "id": "P9b aynı hesabın ikinci karakteri aynı pencerede +5 hak",
+   "durum": "BILGI",
+   "ayrinti": {
+    "slots": 3,
+    "pid2": 10,
+    "ikinciKarakterSavas": 5,
+    "xKazanc": 6311,
+    "s2": 6311
+   }
+  },
+  {
+   "id": "P5 son milisaniyede başlayan savaş grace içinde sayılır; kapanıştan sonra başlayan sayılmaz",
+   "durum": "PASS",
+   "ayrinti": {
+    "ref1": "hisar:2971",
+    "score1": 500,
+    "fark1": 500,
+    "ref2": "siege",
+    "fark2": 0
+   }
+  },
+  {
+   "id": "P6 çözüm anından sonra biten pencere savaşı sayılmaz",
+   "durum": "PASS",
+   "ayrinti": {
+    "ref": "hisar:2971",
+    "kod": "ok",
+    "score": 1650,
+    "fark": 0
+   }
+  },
+  {
+   "id": "P8 çözüm anı eşzamanlı ilk istekler: tek sahip, tek sonuç, vergi korunumu",
+   "durum": "PASS",
+   "ayrinti": {
+    "onceHisarWeek": 2970,
+    "sonuc": {
+     "week": 2971,
+     "owner": "5480bf4fc4554a2c",
+     "since": "resolveAt",
+     "last": {
+      "week": 2971,
+      "top": [
+       {
+        "id": "5480bf4fc4554a2c",
+        "name": "XaKl",
+        "banner": {
+         "a": 5,
+         "s": "domuz",
+         "c": 5
+        },
+        "score": 22705
+       },
+       {
+        "id": "e62770ebf5449595",
+        "name": "YaKl",
+        "banner": {
+         "a": 0,
+         "s": "cam",
+         "c": 0
+        },
+        "score": 3796
+       }
+      ]
+     }
+    },
+    "beklenen": "5480bf4fc4554a2c",
+    "xs": 22705,
+    "ys": 3796,
+    "kodlar": {
+     "200:ok": 24
+    },
+    "gorusSahipleri": [
+     "5480bf4fc4554a2c"
+    ],
+    "due": {},
+    "pool": 9002,
+    "realmGoldFark": 0,
+    "treX": 18004,
+    "treY": 0,
+    "toplam": 27006,
+    "vergi": 27006
+   }
+  },
+  {
+   "id": "P8b sahip klan payını eşzamanlı clan.view ile toplama (çift tahsil yok)",
+   "durum": "PASS",
+   "ayrinti": {
+    "due": 20000,
+    "hazineFark": 20000,
+    "kalanDue": 0,
+    "kodlar": {
+     "200:ok": 4
+    }
+   }
+  },
+  {
+   "id": "P7 çözüm anı sınırı: now<resolveAt ile başlayan finish, settle sonrası commit olursa puan sonuca girmez",
+   "durum": "FAIL",
+   "ayrinti": {
+    "tFinish": "resolveAt-1ms",
+    "finish": {
+     "score": 1686
+    },
+    "viewOwner": "3dd2445def923f7b",
+    "settleTop": [
+     {
+      "id": "3dd2445def923f7b",
+      "name": "AaKl",
+      "banner": {
+       "a": 8,
+       "s": "at",
+       "c": 8
+      },
+      "score": 3309
+     },
+     {
+      "id": "d9ab4d598de18173",
+      "name": "BbKl",
+      "banner": {
+       "a": 2,
+       "s": "ayi",
+       "c": 2
+      },
+      "score": 1630
+     }
+    ],
+    "sonA": 3309,
+    "sonB": 3316,
+    "settleSonrasiYazilanB": 1686,
+    "hisarSahibi": "3dd2445def923f7b",
+    "sonPuanlaraGoreSahip": "d9ab4d598de18173",
+    "sahiplikYanlis": true,
+    "sa": 3309,
+    "sb": 1630,
+    "gecikmeMs": 1500
+   }
+  }
+ ]
+}

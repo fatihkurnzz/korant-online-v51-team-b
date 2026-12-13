@@ -1,0 +1,15 @@
+[
+ {
+  "id": "P7b çözüm anı sınırı (yapay gecikmesiz)",
+  "durum": "PASS",
+  "ayrinti": {
+   "N": 10,
+   "kayipN": 0,
+   "finishMs": {
+    "min": 2,
+    "med": 3,
+    "max": 4
+   }
+  }
+ }
+]

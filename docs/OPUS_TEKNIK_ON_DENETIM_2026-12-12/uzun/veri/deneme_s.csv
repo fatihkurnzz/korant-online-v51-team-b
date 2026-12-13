@@ -1,0 +1,5 @@
+t,etiket,dongu,heap,heapGcOncesi,heapTotal,nodes,listeners,docs,frames,layoutObjects,dom,canv,geometries,textures,programs,textureMB,istek,api,fail,s4xx,s5xx,s429,hata,savas_ok,savas_fail
+55.4,baslangic,0,18756420,18930728,19734528,859,176,4,4,255,413,2,19,17,16,0,96,11,0,0,0,0,0,0,0
+116.7,dakika_savas,1,30544832,36826396,32129024,1020,191,3,3,151,536,2,61,36,25,1.9,275,38,0,0,0,0,0,0,0
+177.5,dakika_savas,2,31555300,33181908,33177600,1027,191,3,3,155,539,2,61,37,25,1.9,438,66,0,0,0,0,0,1,0
+197.8,son,2,30583748,31274044,32129024,1021,191,3,3,213,498,2,25,37,21,0,465,72,0,0,0,0,0,2,0

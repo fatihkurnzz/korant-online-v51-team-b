@@ -1,0 +1,176 @@
+{
+ "aday_sha": "838032c7fb0c1309d8942c4b77d17b9a8b303c00",
+ "depo": "pg",
+ "senaryo": {
+  "s1_cevrimdisi_5sn": {
+   "islem_sonra": "ok",
+   "kopukken_api_denemesi": 2,
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "ad": "s1",
+   "istemci": {
+    "akce": 1000320,
+    "hp": 6,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "kilit": null,
+    "sonuc": null,
+    "savasEkrani": false
+   },
+   "sunucu": {
+    "akce": 1000320,
+    "hp": 6,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "8hynq9"
+   },
+   "akce_hp_esya_savas_esit": true
+  },
+  "s4_sunucu_olduruldu": {
+   "once_sunucu": {
+    "akce": 1000320,
+    "hp": 6,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "8hynq9"
+   },
+   "kapaliyken_islem": "null(ret/hata)",
+   "yeniden_baslatma_sonrasi_islem": "ok",
+   "beklenen_hp_artisi": 1,
+   "gercek_hp_artisi": 1,
+   "toast": [],
+   "ad": "s4",
+   "istemci": {
+    "akce": 1000140,
+    "hp": 7,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "kilit": null,
+    "sonuc": null,
+    "savasEkrani": false
+   },
+   "sunucu": {
+    "akce": 1000140,
+    "hp": 7,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "8hynq9"
+   },
+   "akce_hp_esya_savas_esit": true
+  }
+ },
+ "toast": [],
+ "hata": [
+  [
+   45.3,
+   "console",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  [
+   49.1,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   53.5,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   54.1,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   59.2,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ]
+ ],
+ "istek_fail": 5,
+ "http": {
+  "200": 12
+ },
+ "giris": {
+  "akce": 1000500,
+  "hp": 5,
+  "energy": 3000,
+  "battle": null,
+  "items": 0,
+  "kilit": null,
+  "sonuc": null,
+  "savasEkrani": false
+ },
+ "api_tur_son": [
+  [
+   35.3,
+   "me"
+  ],
+  [
+   38.4,
+   "char.select"
+  ],
+  [
+   38.6,
+   "char.list"
+  ],
+  [
+   39.2,
+   "chat.peek"
+  ],
+  [
+   39.9,
+   "support.badge"
+  ],
+  [
+   40.1,
+   "mail.list"
+  ],
+  [
+   40.2,
+   "online.tick"
+  ],
+  [
+   40.3,
+   "notif.peek"
+  ],
+  [
+   44.1,
+   "chat.peek"
+  ],
+  [
+   49.1,
+   "chat.peek"
+  ],
+  [
+   51.4,
+   "npc.pot"
+  ],
+  [
+   53.5,
+   "npc.pot"
+  ],
+  [
+   54.1,
+   "chat.peek"
+  ],
+  [
+   59.1,
+   "chat.peek"
+  ],
+  [
+   62.7,
+   "notif.peek"
+  ],
+  [
+   63.5,
+   "npc.pot"
+  ]
+ ]
+}

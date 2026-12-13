@@ -1,0 +1,364 @@
+[
+ {
+  "id": "Y1 kuşatma savaşı rütbe×klan (puan yalnız kendi klanına; klansız ret; atılmış üye puan yazamaz)",
+  "durum": "PASS",
+  "ayrinti": {
+   "M": {
+    "R": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 1604,
+     "fark": {
+      "X": 1604,
+      "C": 0,
+      "B": 0
+     },
+     "pendHisar": 0,
+     "pclan": "466ce661670cdf91"
+    },
+    "Y": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 1687,
+     "fark": {
+      "X": 1687,
+      "C": 0,
+      "B": 0
+     },
+     "pendHisar": 0,
+     "pclan": "466ce661670cdf91"
+    },
+    "K": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 1534,
+     "fark": {
+      "X": 1534,
+      "C": 0,
+      "B": 0
+     },
+     "pendHisar": 0,
+     "pclan": "466ce661670cdf91"
+    },
+    "U": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 1646,
+     "fark": {
+      "X": 1646,
+      "C": 0,
+      "B": 0
+     },
+     "pendHisar": 0,
+     "pclan": "466ce661670cdf91"
+    },
+    "RC": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 500,
+     "fark": {
+      "X": 0,
+      "C": 500,
+      "B": 0
+     },
+     "pendHisar": 0,
+     "pclan": "f2422d59a95bb2a3"
+    },
+    "UC": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 750,
+     "fark": {
+      "X": 0,
+      "C": 750,
+      "B": 0
+     },
+     "pendHisar": 0,
+     "pclan": "f2422d59a95bb2a3"
+    },
+    "R2": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 750,
+     "fark": {
+      "X": 0,
+      "C": 0,
+      "B": 750
+     },
+     "pendHisar": 0,
+     "pclan": "e02bb6083f4c2b0e"
+    },
+    "U2": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 1600,
+     "fark": {
+      "X": 0,
+      "C": 0,
+      "B": 1600
+     },
+     "pendHisar": 0,
+     "pclan": "e02bb6083f4c2b0e"
+    },
+    "N": {
+     "start": "r:no-clan",
+     "fark": {
+      "X": 0,
+      "C": 0,
+      "B": 0
+     },
+     "pclan": null
+    },
+    "KK": {
+     "start": "İ",
+     "ref": "hisar:2971",
+     "finish": "ok",
+     "score": 250,
+     "fark": {
+      "X": 0,
+      "C": 0,
+      "B": 0
+     },
+     "pendHisar": 0,
+     "pclan": null
+    }
+   },
+   "sapma": []
+  }
+ },
+ {
+  "id": "Y2 dev.hisar score/resolve/pay sunucu kipinde herkese kapalı",
+  "durum": "PASS",
+  "ayrinti": {
+   "R": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "Y": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "K": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "U": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "RC": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "UC": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "R2": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "U2": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "N": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ],
+   "KK": [
+    "r:bad-action",
+    "r:bad-action",
+    "r:bad-action"
+   ]
+  }
+ },
+ {
+  "id": "Y3 hisar.view rütbe×klan görünümü ve çözüm",
+  "durum": "PASS",
+  "ayrinti": {
+   "owner": "YetkiX",
+   "v": {
+    "R": {
+     "owner": "YetkiX",
+     "mine": true,
+     "ally": false,
+     "canAlly": true
+    },
+    "Y": {
+     "owner": "YetkiX",
+     "mine": true,
+     "ally": false,
+     "canAlly": true
+    },
+    "K": {
+     "owner": "YetkiX",
+     "mine": true,
+     "ally": false,
+     "canAlly": false
+    },
+    "U": {
+     "owner": "YetkiX",
+     "mine": true,
+     "ally": false,
+     "canAlly": false
+    },
+    "RC": {
+     "owner": "YetkiX",
+     "mine": false,
+     "ally": true,
+     "canAlly": true
+    },
+    "UC": {
+     "owner": "YetkiX",
+     "mine": false,
+     "ally": true,
+     "canAlly": false
+    },
+    "R2": {
+     "owner": "YetkiX",
+     "mine": false,
+     "ally": false,
+     "canAlly": true
+    },
+    "U2": {
+     "owner": "YetkiX",
+     "mine": false,
+     "ally": false,
+     "canAlly": false
+    },
+    "N": "r:no-clan",
+    "KK": "r:no-clan"
+   }
+  }
+ },
+ {
+  "id": "Y4 vergi bölüşümü: klansız oyuncunun realm.view sweep tetiklemesi paylaşımı değiştirmiyor (sistem işi)",
+  "durum": "PASS",
+  "ayrinti": {
+   "realmView": "İ",
+   "due": {
+    "466ce661670cdf91": 20000,
+    "f2422d59a95bb2a3": 20000
+   },
+   "pool": 20001,
+   "inc": {
+    "week": 2971,
+    "own": 20000,
+    "ally": 20000,
+    "pool": 20001
+   }
+  }
+ },
+ {
+  "id": "Y5 pay tahsili clan.view: her üye kendi klanının payını hazineye alır, kişiye akçe yok, başkası alamaz",
+  "durum": "PASS",
+  "ayrinti": {
+   "dueX": 20000,
+   "dueC": 20000,
+   "t": {
+    "U": {
+     "kod": "İ",
+     "hazineFark": {
+      "X": 20000,
+      "C": 0,
+      "B": 0
+     },
+     "akceFark": 0
+    },
+    "UC": {
+     "kod": "İ",
+     "hazineFark": {
+      "X": 0,
+      "C": 20000,
+      "B": 0
+     },
+     "akceFark": 0
+    },
+    "U2": {
+     "kod": "İ",
+     "hazineFark": {
+      "X": 0,
+      "C": 0,
+      "B": 0
+     },
+     "akceFark": 0
+    },
+    "N": {
+     "kod": "r:no-clan",
+     "hazineFark": {
+      "X": 0,
+      "C": 0,
+      "B": 0
+     },
+     "akceFark": 0
+    },
+    "KK": {
+     "kod": "r:no-clan",
+     "hazineFark": {
+      "X": 0,
+      "C": 0,
+      "B": 0
+     },
+     "akceFark": 0
+    },
+    "R": {
+     "kod": "İ",
+     "hazineFark": {
+      "X": 0,
+      "C": 0,
+      "B": 0
+     },
+     "akceFark": 0
+    },
+    "RC": {
+     "kod": "İ",
+     "hazineFark": {
+      "X": 0,
+      "C": 0,
+      "B": 0
+     },
+     "akceFark": 0
+    }
+   }
+  }
+ },
+ {
+  "id": "Y6 ittifak bozulduktan sonra pay yönü",
+  "durum": "PASS",
+  "ayrinti": {
+   "UCayrilma": "r:no-perm",
+   "RCayrilma": "İ",
+   "dueCOnce": 3000,
+   "dueCSonra": 3000,
+   "tahsil": 3000,
+   "dueX": 9000
+  }
+ },
+ {
+  "id": "Y7 vergi gelirini (hazine) harcama: clan.hqup",
+  "durum": "PASS",
+  "ayrinti": {
+   "U": "r:no-perm",
+   "K": "r:no-perm",
+   "Y": "İ"
+  }
+ }
+]

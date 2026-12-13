@@ -1,0 +1,37 @@
+[
+ {
+  "id": "P11i 20 üye aynı anda finish; conflict alanlar istemci gibi terk eder",
+  "durum": "FAIL",
+  "ayrinti": {
+   "ilkTur": {
+    "200:ok": 4,
+    "200:conflict": 16
+   },
+   "terk": {
+    "200:ok": 16
+   },
+   "kaybedenSavas": 16,
+   "kaybedenHakKullanildi": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "kaybedenAcikSavas": 0,
+   "klanHisar": 4037,
+   "okSkorToplam": 4037
+  }
+ }
+]

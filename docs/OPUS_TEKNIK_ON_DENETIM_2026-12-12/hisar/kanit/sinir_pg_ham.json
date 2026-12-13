@@ -1,0 +1,167 @@
+[
+ {
+  "t": 0,
+  "d": 0,
+  "finishMs": 13,
+  "finish": 750,
+  "view": "ok",
+  "turns": 19,
+  "lastB": 0,
+  "sonB": 0,
+  "kayip": 0
+ },
+ {
+  "t": 1,
+  "d": 1,
+  "finishMs": 11,
+  "finish": 250,
+  "view": "ok",
+  "turns": 27,
+  "lastB": 0,
+  "sonB": 0,
+  "kayip": 0
+ },
+ {
+  "t": 2,
+  "d": 2,
+  "finishMs": 9,
+  "finish": 1668,
+  "view": "ok",
+  "turns": 32,
+  "lastB": 0,
+  "sonB": 1668,
+  "kayip": 1668
+ },
+ {
+  "t": 3,
+  "d": 3,
+  "finishMs": 9,
+  "finish": 1648,
+  "view": "ok",
+  "turns": 52,
+  "lastB": 0,
+  "sonB": 1648,
+  "kayip": 1648
+ },
+ {
+  "t": 4,
+  "d": 4,
+  "finishMs": 11,
+  "finish": 750,
+  "view": "ok",
+  "turns": 10,
+  "lastB": 0,
+  "sonB": 750,
+  "kayip": 750
+ },
+ {
+  "t": 5,
+  "d": 0,
+  "finishMs": 12,
+  "finish": 1600,
+  "view": "ok",
+  "turns": 100,
+  "lastB": 0,
+  "sonB": 1600,
+  "kayip": 1600
+ },
+ {
+  "t": 6,
+  "d": 1,
+  "finishMs": 7,
+  "finish": 1681,
+  "view": "ok",
+  "turns": 19,
+  "lastB": 0,
+  "sonB": 1681,
+  "kayip": 1681
+ },
+ {
+  "t": 7,
+  "d": 2,
+  "finishMs": 10,
+  "finish": 1621,
+  "view": "ok",
+  "turns": 79,
+  "lastB": 0,
+  "sonB": 1621,
+  "kayip": 1621
+ },
+ {
+  "t": 8,
+  "d": 3,
+  "finishMs": 6,
+  "finish": 500,
+  "view": "ok",
+  "turns": 5,
+  "lastB": 0,
+  "sonB": 500,
+  "kayip": 500
+ },
+ {
+  "t": 9,
+  "d": 4,
+  "finishMs": 15,
+  "finish": 1572,
+  "view": "ok",
+  "turns": 128,
+  "lastB": 0,
+  "sonB": 1572,
+  "kayip": 1572
+ },
+ {
+  "t": 10,
+  "d": 0,
+  "finishMs": 7,
+  "finish": 500,
+  "view": "ok",
+  "turns": 12,
+  "lastB": 0,
+  "sonB": 500,
+  "kayip": 500
+ },
+ {
+  "t": 11,
+  "d": 1,
+  "finishMs": 7,
+  "finish": 1659,
+  "view": "ok",
+  "turns": 41,
+  "lastB": 0,
+  "sonB": 0,
+  "kayip": 0
+ },
+ {
+  "t": 12,
+  "d": 2,
+  "finishMs": 7,
+  "finish": 1690,
+  "view": "ok",
+  "turns": 10,
+  "lastB": 0,
+  "sonB": 1690,
+  "kayip": 1690
+ },
+ {
+  "t": 13,
+  "d": 3,
+  "finishMs": 6,
+  "finish": 1666,
+  "view": "ok",
+  "turns": 34,
+  "lastB": 0,
+  "sonB": 1666,
+  "kayip": 1666
+ },
+ {
+  "t": 14,
+  "d": 4,
+  "finishMs": 7,
+  "finish": 1679,
+  "view": "ok",
+  "turns": 21,
+  "lastB": 0,
+  "sonB": 1679,
+  "kayip": 1679
+ }
+]

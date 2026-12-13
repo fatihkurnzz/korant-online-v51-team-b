@@ -1,0 +1,112 @@
+[
+ {
+  "t": 0,
+  "d": 0,
+  "finishMs": 3,
+  "finish": 1679,
+  "view": "ok",
+  "turns": 21,
+  "lastB": 1679,
+  "sonB": 1679,
+  "kayip": 0
+ },
+ {
+  "t": 1,
+  "d": 1,
+  "finishMs": 3,
+  "finish": 750,
+  "view": "ok",
+  "turns": 73,
+  "lastB": 750,
+  "sonB": 750,
+  "kayip": 0
+ },
+ {
+  "t": 2,
+  "d": 2,
+  "finishMs": 3,
+  "finish": 1680,
+  "view": "ok",
+  "turns": 20,
+  "lastB": 1680,
+  "sonB": 1680,
+  "kayip": 0
+ },
+ {
+  "t": 3,
+  "d": 3,
+  "finishMs": 3,
+  "finish": 1675,
+  "view": "ok",
+  "turns": 25,
+  "lastB": 1675,
+  "sonB": 1675,
+  "kayip": 0
+ },
+ {
+  "t": 4,
+  "d": 4,
+  "finishMs": 2,
+  "finish": 250,
+  "view": "ok",
+  "turns": 6,
+  "lastB": 250,
+  "sonB": 250,
+  "kayip": 0
+ },
+ {
+  "t": 5,
+  "d": 0,
+  "finishMs": 4,
+  "finish": 1626,
+  "view": "ok",
+  "turns": 74,
+  "lastB": 1626,
+  "sonB": 1626,
+  "kayip": 0
+ },
+ {
+  "t": 6,
+  "d": 1,
+  "finishMs": 3,
+  "finish": 1666,
+  "view": "ok",
+  "turns": 34,
+  "lastB": 1666,
+  "sonB": 1666,
+  "kayip": 0
+ },
+ {
+  "t": 7,
+  "d": 2,
+  "finishMs": 3,
+  "finish": 1637,
+  "view": "ok",
+  "turns": 63,
+  "lastB": 1637,
+  "sonB": 1637,
+  "kayip": 0
+ },
+ {
+  "t": 8,
+  "d": 3,
+  "finishMs": 2,
+  "finish": 500,
+  "view": "ok",
+  "turns": 12,
+  "lastB": 500,
+  "sonB": 500,
+  "kayip": 0
+ },
+ {
+  "t": 9,
+  "d": 4,
+  "finishMs": 3,
+  "finish": 1638,
+  "view": "ok",
+  "turns": 62,
+  "lastB": 1638,
+  "sonB": 1638,
+  "kayip": 0
+ }
+]

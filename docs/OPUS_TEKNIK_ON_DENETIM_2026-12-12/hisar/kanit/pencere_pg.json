@@ -1,0 +1,219 @@
+[
+ {
+  "id": "P1 pencere öncesi kuşatma hisar puanı yazmaz",
+  "durum": "PASS",
+  "ayrinti": {
+   "ref": "siege",
+   "finish": "ok",
+   "score": 1650,
+   "klanHisar": 0,
+   "weekly": {
+    "siege": 1
+   },
+   "viewOpen": false
+  }
+ },
+ {
+  "id": "P2 pencere öncesi başlayıp içinde biten savaş sayılmaz",
+  "durum": "PASS",
+  "ayrinti": {
+   "ref": "siege",
+   "score": 250,
+   "klanHisar": 0
+  }
+ },
+ {
+  "id": "P3 pencere içi 5 hak, 6. ret, klan puanı = Σ skor",
+  "durum": "PASS",
+  "ayrinti": {
+   "skorlar": [
+    1645,
+    1606,
+    1575,
+    1605,
+    1630
+   ],
+   "sum": 8061,
+   "klanHisar": 8061,
+   "uyeHs": 8061,
+   "ret": "weekly-limit",
+   "weeklyHisar": 5,
+   "viewTries": {
+    "used": 5,
+    "max": 5
+   },
+   "myScore": 8061,
+   "myPart": 8061
+  }
+ },
+ {
+  "id": "P4 son hak için 6 eşzamanlı başlangıç",
+  "durum": "PASS",
+  "ayrinti": {
+   "kodlar": {
+    "200:ok": 1,
+    "200:in-battle": 5
+   },
+   "weeklyHisar": 5,
+   "klanFark": 8383,
+   "sum": 8383
+  }
+ },
+ {
+  "id": "P9 klan değiştirme: toplam hak 5, savaşta ayrılma yok, puan ilk klanda kalır",
+  "durum": "PASS",
+  "ayrinti": {
+   "busyLeave": "in-battle",
+   "xKazanc": 2895,
+   "sx": 2895,
+   "yKazanc": 3258,
+   "sy": 3258,
+   "YadinaSavas": 2,
+   "ret": "weekly-limit",
+   "ZhalaXuyesi": false,
+   "not": "X, ayrılan üyenin puanını tutar (tasarım)"
+  }
+ },
+ {
+  "id": "P9b aynı hesabın ikinci karakteri aynı pencerede +5 hak",
+  "durum": "BILGI",
+  "ayrinti": {
+   "slots": 3,
+   "pid2": 10,
+   "ikinciKarakterSavas": 5,
+   "xKazanc": 4873,
+   "s2": 4873
+  }
+ },
+ {
+  "id": "P5 son milisaniyede başlayan savaş grace içinde sayılır; kapanıştan sonra başlayan sayılmaz",
+  "durum": "PASS",
+  "ayrinti": {
+   "ref1": "hisar:2971",
+   "score1": 1641,
+   "fark1": 1641,
+   "ref2": "siege",
+   "fark2": 0
+  }
+ },
+ {
+  "id": "P6 çözüm anından sonra biten pencere savaşı sayılmaz",
+  "durum": "PASS",
+  "ayrinti": {
+   "ref": "hisar:2971",
+   "kod": "ok",
+   "score": 750,
+   "fark": 0
+  }
+ },
+ {
+  "id": "P8 çözüm anı eşzamanlı ilk istekler: tek sahip, tek sonuç, vergi korunumu",
+  "durum": "PASS",
+  "ayrinti": {
+   "onceHisarWeek": 2970,
+   "sonuc": {
+    "week": 2971,
+    "owner": "b4e85caa64b96669",
+    "since": "resolveAt",
+    "last": {
+     "week": 2971,
+     "top": [
+      {
+       "id": "b4e85caa64b96669",
+       "name": "XaKl",
+       "banner": {
+        "a": 5,
+        "s": "domuz",
+        "c": 5
+       },
+       "score": 24212
+      },
+      {
+       "id": "90a75490a44488f8",
+       "name": "YaKl",
+       "banner": {
+        "a": 0,
+        "s": "cam",
+        "c": 0
+       },
+       "score": 4899
+      }
+     ]
+    }
+   },
+   "beklenen": "b4e85caa64b96669",
+   "xs": 24212,
+   "ys": 4899,
+   "kodlar": {
+    "200:ok": 23,
+    "200:conflict": 1
+   },
+   "gorusSahipleri": [
+    "b4e85caa64b96669"
+   ],
+   "due": {
+    "b4e85caa64b96669": 18004
+   },
+   "pool": 9002,
+   "realmGoldFark": 0,
+   "treX": 0,
+   "treY": 0,
+   "toplam": 27006,
+   "vergi": 27006
+  }
+ },
+ {
+  "id": "P8b sahip klan payını eşzamanlı clan.view ile toplama (çift tahsil yok)",
+  "durum": "PASS",
+  "ayrinti": {
+   "due": 38004,
+   "hazineFark": 38004,
+   "kalanDue": 0,
+   "kodlar": {
+    "200:ok": 4
+   }
+  }
+ },
+ {
+  "id": "P7 çözüm anı sınırı: now<resolveAt ile başlayan finish, settle sonrası commit olursa puan sonuca girmez",
+  "durum": "FAIL",
+  "ayrinti": {
+   "tFinish": "resolveAt-1ms",
+   "finish": {
+    "score": 750
+   },
+   "viewOwner": "86712719d9745678",
+   "settleTop": [
+    {
+     "id": "86712719d9745678",
+     "name": "AaKl",
+     "banner": {
+      "a": 8,
+      "s": "at",
+      "c": 8
+     },
+     "score": 3344
+    },
+    {
+     "id": "e76b43b923525a30",
+     "name": "BbKl",
+     "banner": {
+      "a": 2,
+      "s": "ayi",
+      "c": 2
+     },
+     "score": 500
+    }
+   ],
+   "sonA": 3344,
+   "sonB": 1250,
+   "settleSonrasiYazilanB": 750,
+   "hisarSahibi": "86712719d9745678",
+   "sonPuanlaraGoreSahip": "86712719d9745678",
+   "sahiplikYanlis": false,
+   "sa": 3344,
+   "sb": 500,
+   "gecikmeMs": 1500
+  }
+ }
+]

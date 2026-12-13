@@ -1,0 +1,15 @@
+[
+ {
+  "id": "P7b çözüm anı sınırı (yapay gecikmesiz)",
+  "durum": "FAIL",
+  "ayrinti": {
+   "N": 15,
+   "kayipN": 12,
+   "finishMs": {
+    "min": 6,
+    "med": 9,
+    "max": 15
+   }
+  }
+ }
+]

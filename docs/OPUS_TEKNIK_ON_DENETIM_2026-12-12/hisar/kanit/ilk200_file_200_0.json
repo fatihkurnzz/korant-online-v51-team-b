@@ -1,0 +1,16 @@
+[
+ {
+  "id": "P10 kuşatma tablosu güce göre ilk 200 klan (200 güçlü klan, hisar puanı 0 + zayıf ama en yüksek puanlı klan)",
+  "durum": "FAIL",
+  "ayrinti": {
+   "gucluKlan": 200,
+   "zayifKlanGuc": 2601,
+   "zayifKlanHisar": 750,
+   "finish": "ok",
+   "canliTablodaZayif": false,
+   "sahip": null,
+   "beklenenSahip": "9e80015377332576",
+   "lastTopZayifVar": false
+  }
+ }
+]

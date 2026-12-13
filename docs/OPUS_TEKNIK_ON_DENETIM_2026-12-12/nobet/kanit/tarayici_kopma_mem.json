@@ -1,0 +1,98 @@
+{
+ "tur": "mem",
+ "olay": [
+  "[0.3s] kayıt tamam; saat 2026-12-13T09:19:20.000Z",
+  "[41.9s] giriş {\"ldgo\":false,\"svgo\":true,\"tkenter\":true,\"durum\":{\"local\":false,\"ad\":\"TrTaramem\",\"nobet\":{\"key\":\"low:1797153600000\",\"br\":\"low\",\"start\":1797153600000,\"buffs\":0},\"simdi\":1797153601551}}",
+  "[41.9s] http lobi low:1797153600000:0:1",
+  "[42.9s] oda run insanlar 1,2,3",
+  "[102.9s] tarayıcı ilk hamle i= -1 toplam 3",
+  "[103.5s] ağ kesildi; n= 3",
+  "[127.8s] ağ açıldı; n= 3",
+  "[128.8s] bekle run 6 {}",
+  "[138.9s] bekle run 6 {}",
+  "[148.9s] bekle run 6 {}",
+  "[158.9s] bekle run 6 {}",
+  "[168.9s] bekle run 9 {}",
+  "[178.9s] bekle run 9 {}",
+  "[188.9s] bekle run 9 {}",
+  "[198.9s] bekle run 9 {}"
+ ],
+ "err": [
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+ ],
+ "giris": {
+  "ldgo": false,
+  "svgo": true,
+  "tkenter": true,
+  "durum": {
+   "local": false,
+   "ad": "TrTaramem",
+   "nobet": {
+    "key": "low:1797153600000",
+    "br": "low",
+    "start": 1797153600000,
+    "buffs": 0
+   },
+   "simdi": 1797153601551
+  }
+ },
+ "otomatikCekilme": true,
+ "ilkTarayiciHamlesi": -1,
+ "kesinti": {
+  "nKes": 3,
+  "nAc": 3,
+  "autoB": 0,
+  "istekHatasi": 25,
+  "status": "run"
+ },
+ "sonuc": {
+  "status": "run",
+  "acts": 9,
+  "bHamleToplam": 0,
+  "bHamleKesintidenSonra": 0,
+  "auto": 4,
+  "autoB": 0,
+  "done": {}
+ },
+ "istemci": {
+  "HATA": "page.evaluate: Target page, context or browser has been closed"
+ },
+ "akce": {
+  "tarayici": 900000,
+  "http": [
+   900000
+  ]
+ },
+ "istek": {
+  "act": 43,
+  "hata": 26
+ },
+ "by": {},
+ "HATA": "page.screenshot: Target page, context or browser has been closed\n    at /tmp/claude-0/s/123195740413/scratchpad/k2-nobet/_opus_denetim/betik/tarayici_kopma.mjs:55:11",
+ "sunucuHatalari": []
+}

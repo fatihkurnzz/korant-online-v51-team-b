@@ -1,0 +1,2146 @@
+{
+ "aday_sha": "838032c7fb0c1309d8942c4b77d17b9a8b303c00",
+ "depo": "pg",
+ "senaryo": {
+  "s1_cevrimdisi_5sn": {
+   "islem_sonra": "ok",
+   "kopukken_api_denemesi": 2,
+   "toast": [
+    "Hoş geldin Agci. Elentha Ak Kuleleri seni bekliyor.",
+    "Hoş geldin Agci. Elentha Ak Kuleleri seni bekliyor.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "ad": "s1",
+   "istemci": {
+    "akce": 1000320,
+    "hp": 6,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "kilit": null,
+    "sonuc": null,
+    "savasEkrani": false
+   },
+   "sunucu": {
+    "akce": 1000320,
+    "hp": 6,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "akce_hp_esya_savas_esit": true
+  },
+  "s2_cevrimdisi_60sn": {
+   "once_sunucu": {
+    "akce": 1000320,
+    "hp": 6,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "kopukken_islem": "null(ret/hata)",
+   "kopukken_istemci": {
+    "akce": 1000320,
+    "hp": 6,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "kilit": null,
+    "sonuc": null,
+    "savasEkrani": false
+   },
+   "sonra_islem": "ok",
+   "beklenen_hp_artisi": 1,
+   "gercek_hp_artisi": 1,
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "ad": "s2",
+   "istemci": {
+    "akce": 1000140,
+    "hp": 7,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "kilit": null,
+    "sonuc": null,
+    "savasEkrani": false
+   },
+   "sunucu": {
+    "akce": 1000140,
+    "hp": 7,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "akce_hp_esya_savas_esit": true
+  },
+  "s3_cevrimdisi_5dk": {
+   "kopukken_basarisiz_istek": 77,
+   "kopukken_yeni_hata": [
+    [
+     122.6,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     125.9,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     130.9,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     135.9,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     140.9,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     145.9,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     150.9,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     152.6,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     155.9,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    [
+     160.6,
+     "console",
+     "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ]
+   ],
+   "geri_gelince_30sn_api": 7,
+   "geri_gelince_turler": [
+    "notif.peek",
+    "chat.peek"
+   ],
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "ad": "s3",
+   "istemci": {
+    "akce": 1000140,
+    "hp": 7,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "kilit": null,
+    "sonuc": null,
+    "savasEkrani": false
+   },
+   "sunucu": {
+    "akce": 1000140,
+    "hp": 7,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "akce_hp_esya_savas_esit": true,
+   "sonra_islem": "ok",
+   "sonra": {
+    "ad": "s3b",
+    "istemci": {
+     "akce": 999960,
+     "hp": 8,
+     "energy": 3000,
+     "battle": null,
+     "items": 0,
+     "kilit": null,
+     "sonuc": null,
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999960,
+     "hp": 8,
+     "energy": 3000,
+     "battle": null,
+     "items": 0,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   }
+  },
+  "s4_sunucu_olduruldu": {
+   "once_sunucu": {
+    "akce": 999960,
+    "hp": 8,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "kapaliyken_islem": "null(ret/hata)",
+   "yeniden_baslatma_sonrasi_islem": "ok",
+   "beklenen_hp_artisi": 1,
+   "gercek_hp_artisi": 1,
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "ad": "s4",
+   "istemci": {
+    "akce": 999780,
+    "hp": 9,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "kilit": null,
+    "sonuc": null,
+    "savasEkrani": false
+   },
+   "sunucu": {
+    "akce": 999780,
+    "hp": 9,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "akce_hp_esya_savas_esit": true
+  },
+  "s5_savas_ortasi_60sn_cevrimdisi": {
+   "savas_basladi": true,
+   "once_sunucu": {
+    "akce": 999780,
+    "hp": 9,
+    "energy": 3000,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "kopma_aninda_sunucu": {
+    "akce": 999780,
+    "hp": 9,
+    "energy": 2994,
+    "battle": {
+     "id": 1,
+     "n": 1
+    },
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "izleme": [
+    [
+     "66",
+     1,
+     null,
+     false
+    ],
+    [
+     "68",
+     1,
+     null,
+     false
+    ],
+    [
+     "70",
+     1,
+     null,
+     false
+    ],
+    [
+     "72",
+     1,
+     null,
+     false
+    ],
+    [
+     "74",
+     1,
+     null,
+     false
+    ],
+    [
+     "76",
+     1,
+     null,
+     false
+    ],
+    [
+     "78",
+     1,
+     null,
+     false
+    ],
+    [
+     "80",
+     1,
+     null,
+     false
+    ],
+    [
+     "82",
+     1,
+     null,
+     false
+    ],
+    [
+     "84",
+     1,
+     null,
+     false
+    ],
+    [
+     "86",
+     1,
+     null,
+     false
+    ],
+    [
+     "88",
+     1,
+     null,
+     false
+    ],
+    [
+     "90",
+     1,
+     null,
+     false
+    ],
+    [
+     "92",
+     1,
+     null,
+     false
+    ],
+    [
+     "94",
+     1,
+     null,
+     false
+    ],
+    [
+     "96",
+     1,
+     null,
+     false
+    ],
+    [
+     "98",
+     1,
+     null,
+     false
+    ],
+    [
+     "100",
+     1,
+     null,
+     false
+    ],
+    [
+     "102",
+     1,
+     null,
+     false
+    ],
+    [
+     "104",
+     1,
+     null,
+     false
+    ]
+   ],
+   "sw": "startBattle döndü",
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Bağlantı zayıf, hamle yeniden gönderiliyor…",
+    "Savaş sunucuya ulaştırılamadı.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "son": {
+    "ad": "s5",
+    "istemci": {
+     "akce": 999780,
+     "hp": 9,
+     "energy": 2994,
+     "battle": {
+      "id": 1
+     },
+     "items": 0,
+     "kilit": null,
+     "sonuc": null,
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999780,
+     "hp": 9,
+     "energy": 2994,
+     "battle": {
+      "id": 1,
+      "n": 1
+     },
+     "items": 0,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "hub_sonrasi": {
+    "ad": "s5_hub",
+    "istemci": {
+     "akce": 999780,
+     "hp": 9,
+     "energy": 2994,
+     "battle": null,
+     "items": 0,
+     "kilit": null,
+     "sonuc": null,
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999780,
+     "hp": 9,
+     "energy": 2994,
+     "battle": null,
+     "items": 0,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "sonraki_battle_start": "ok",
+   "sunucu_son": {
+    "akce": 999780,
+    "hp": 9,
+    "energy": 2994,
+    "battle": {
+     "id": 1,
+     "n": 1
+    },
+    "items": 0,
+    "sess": "zdrwxk"
+   }
+  },
+  "s6a_savas_ortasi_sunucu_3sn": {
+   "savas_basladi": true,
+   "once_sunucu": {
+    "akce": 999780,
+    "hp": 9,
+    "energy": 2988,
+    "battle": null,
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "kopma_aninda_sunucu": {
+    "akce": 999780,
+    "hp": 9,
+    "energy": 2982,
+    "battle": {
+     "id": 3,
+     "n": 2
+    },
+    "items": 0,
+    "sess": "zdrwxk"
+   },
+   "izleme": [
+    [
+     "8",
+     3,
+     null,
+     true
+    ],
+    [
+     "10",
+     3,
+     null,
+     true
+    ],
+    [
+     "12",
+     3,
+     null,
+     true
+    ],
+    [
+     "14",
+     3,
+     null,
+     true
+    ],
+    [
+     "16",
+     3,
+     null,
+     true
+    ],
+    [
+     "18",
+     3,
+     null,
+     true
+    ],
+    [
+     "20",
+     3,
+     null,
+     true
+    ],
+    [
+     "22",
+     3,
+     null,
+     true
+    ],
+    [
+     "25",
+     3,
+     null,
+     true
+    ],
+    [
+     "27",
+     3,
+     null,
+     true
+    ],
+    [
+     "29",
+     3,
+     null,
+     true
+    ],
+    [
+     "31",
+     3,
+     null,
+     true
+    ],
+    [
+     "33",
+     3,
+     null,
+     true
+    ],
+    [
+     "35",
+     null,
+     "zafer",
+     false
+    ]
+   ],
+   "sw": "startBattle döndü",
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "son": {
+    "ad": "s6a",
+    "istemci": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2982,
+     "battle": null,
+     "items": 1,
+     "kilit": null,
+     "sonuc": "zafer",
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2982,
+     "battle": null,
+     "items": 1,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "hub_sonrasi": {
+    "ad": "s6a_hub",
+    "istemci": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2982,
+     "battle": null,
+     "items": 1,
+     "kilit": null,
+     "sonuc": null,
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2982,
+     "battle": null,
+     "items": 1,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "sonraki_battle_start": "ok",
+   "sunucu_son": {
+    "akce": 999899,
+    "hp": 9,
+    "energy": 2982,
+    "battle": null,
+    "items": 1,
+    "sess": "zdrwxk"
+   }
+  },
+  "s6b_savas_ortasi_sunucu_20sn": {
+   "savas_basladi": true,
+   "once_sunucu": {
+    "akce": 999899,
+    "hp": 9,
+    "energy": 2976,
+    "battle": null,
+    "items": 1,
+    "sess": "zdrwxk"
+   },
+   "kopma_aninda_sunucu": {
+    "akce": 999899,
+    "hp": 9,
+    "energy": 2970,
+    "battle": {
+     "id": 5,
+     "n": 1
+    },
+    "items": 1,
+    "sess": "zdrwxk"
+   },
+   "izleme": [
+    [
+     "27",
+     5,
+     null,
+     false
+    ],
+    [
+     "29",
+     5,
+     null,
+     false
+    ],
+    [
+     "31",
+     5,
+     null,
+     false
+    ],
+    [
+     "33",
+     5,
+     null,
+     false
+    ],
+    [
+     "35",
+     5,
+     null,
+     false
+    ],
+    [
+     "37",
+     5,
+     null,
+     false
+    ],
+    [
+     "39",
+     5,
+     null,
+     false
+    ],
+    [
+     "41",
+     5,
+     null,
+     false
+    ],
+    [
+     "43",
+     5,
+     null,
+     false
+    ],
+    [
+     "45",
+     5,
+     null,
+     false
+    ],
+    [
+     "47",
+     5,
+     null,
+     false
+    ],
+    [
+     "49",
+     5,
+     null,
+     false
+    ],
+    [
+     "51",
+     5,
+     null,
+     false
+    ],
+    [
+     "53",
+     5,
+     null,
+     false
+    ],
+    [
+     "55",
+     5,
+     null,
+     false
+    ],
+    [
+     "57",
+     5,
+     null,
+     false
+    ],
+    [
+     "59",
+     5,
+     null,
+     false
+    ],
+    [
+     "61",
+     5,
+     null,
+     false
+    ],
+    [
+     "63",
+     5,
+     null,
+     false
+    ],
+    [
+     "65",
+     5,
+     null,
+     false
+    ]
+   ],
+   "sw": "startBattle döndü",
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Bağlantı zayıf, hamle yeniden gönderiliyor…",
+    "Savaş sunucuya ulaştırılamadı.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "son": {
+    "ad": "s6b",
+    "istemci": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2970,
+     "battle": {
+      "id": 5
+     },
+     "items": 1,
+     "kilit": null,
+     "sonuc": null,
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2970,
+     "battle": {
+      "id": 5,
+      "n": 1
+     },
+     "items": 1,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "hub_sonrasi": {
+    "ad": "s6b_hub",
+    "istemci": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2970,
+     "battle": null,
+     "items": 1,
+     "kilit": null,
+     "sonuc": null,
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999899,
+     "hp": 9,
+     "energy": 2970,
+     "battle": null,
+     "items": 1,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "sonraki_battle_start": "ok",
+   "sunucu_son": {
+    "akce": 999899,
+    "hp": 9,
+    "energy": 2970,
+    "battle": {
+     "id": 5,
+     "n": 1
+    },
+    "items": 1,
+    "sess": "zdrwxk"
+   }
+  },
+  "s7_savas_ortasi_429": {
+   "savas_basladi": true,
+   "once_sunucu": {
+    "akce": 999899,
+    "hp": 9,
+    "energy": 2964,
+    "battle": null,
+    "items": 1,
+    "sess": "zdrwxk"
+   },
+   "kopma_aninda_sunucu": {
+    "akce": 999899,
+    "hp": 9,
+    "energy": 2958,
+    "battle": {
+     "id": 7,
+     "n": 2
+    },
+    "items": 1,
+    "sess": "zdrwxk"
+   },
+   "izleme": [
+    [
+     "27",
+     7,
+     null,
+     true
+    ],
+    [
+     "29",
+     7,
+     null,
+     true
+    ],
+    [
+     "31",
+     7,
+     null,
+     true
+    ],
+    [
+     "33",
+     null,
+     "zafer",
+     false
+    ]
+   ],
+   "sw": "startBattle döndü",
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ],
+   "son": {
+    "ad": "s7",
+    "istemci": {
+     "akce": 999964,
+     "hp": 9,
+     "energy": 2958,
+     "battle": null,
+     "items": 1,
+     "kilit": null,
+     "sonuc": "zafer",
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999964,
+     "hp": 9,
+     "energy": 2958,
+     "battle": null,
+     "items": 1,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "hub_sonrasi": {
+    "ad": "s7_hub",
+    "istemci": {
+     "akce": 999964,
+     "hp": 9,
+     "energy": 2958,
+     "battle": null,
+     "items": 1,
+     "kilit": null,
+     "sonuc": null,
+     "savasEkrani": false
+    },
+    "sunucu": {
+     "akce": 999964,
+     "hp": 9,
+     "energy": 2958,
+     "battle": null,
+     "items": 1,
+     "sess": "zdrwxk"
+    },
+    "akce_hp_esya_savas_esit": true
+   },
+   "sonraki_battle_start": "ok",
+   "sunucu_son": {
+    "akce": 999964,
+    "hp": 9,
+    "energy": 2958,
+    "battle": null,
+    "items": 1,
+    "sess": "zdrwxk"
+   },
+   "sel_istek": {
+    "n": 1260,
+    "k429": 686
+   },
+   "sonraki_60sn_sunucu": [
+    [
+     0,
+     {
+      "akce": 999964,
+      "hp": 9,
+      "energy": 2952,
+      "battle": null,
+      "items": 1,
+      "sess": "zdrwxk"
+     }
+    ],
+    [
+     10,
+     {
+      "akce": 999964,
+      "hp": 9,
+      "energy": 2952,
+      "battle": null,
+      "items": 1,
+      "sess": "zdrwxk"
+     }
+    ],
+    [
+     20,
+     {
+      "akce": 999964,
+      "hp": 9,
+      "energy": 2952,
+      "battle": null,
+      "items": 1,
+      "sess": "zdrwxk"
+     }
+    ],
+    [
+     30,
+     {
+      "akce": 999964,
+      "hp": 9,
+      "energy": 2952,
+      "battle": null,
+      "items": 1,
+      "sess": "zdrwxk"
+     }
+    ],
+    [
+     40,
+     {
+      "akce": 999964,
+      "hp": 9,
+      "energy": 2952,
+      "battle": null,
+      "items": 1,
+      "sess": "zdrwxk"
+     }
+    ],
+    [
+     50,
+     {
+      "akce": 999964,
+      "hp": 9,
+      "energy": 2952,
+      "battle": null,
+      "items": 1,
+      "sess": "zdrwxk"
+     }
+    ]
+   ]
+  },
+  "s8a_409_oturum_devri": {
+   "ilk_sekme_islem": "__ZAMAN_ASIMI_25s",
+   "kilit": "session",
+   "ekran": "Hesabın başka bir cihazda açıldı",
+   "toast": [
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+    "Sunucuya ulaşılamadı. Bağlantını kontrol et."
+   ]
+  },
+  "s8b_401_cikis": {
+   "run": null,
+   "giris_ekrani": false,
+   "jeton": true
+  }
+ },
+ "toast": [],
+ "hata": [
+  [
+   47,
+   "console",
+   "Failed to load resource: net::ERR_FAILED"
+  ],
+  [
+   50.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   55.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   60.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   62.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   63.3,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   65.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   70.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   75.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   80.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   85.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   90.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   92.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   95.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   100.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   100.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   105.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   110.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   122.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   125.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   130.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   135.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   140.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   145.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   150.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   152.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   155.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   160.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   160.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   165.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   170.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   175.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   180.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   182.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   185.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   190.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   195.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   200.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   205.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   210.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   212.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   215.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   220.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   220.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   225.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   230.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   235.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   240.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   242.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   242.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   245.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   250.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   255.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   260.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   265.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   270.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   272.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   275.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   280.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   280.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   285.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   290.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   295.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   300.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   302.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   305.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   310.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   315.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   320.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   325.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   330.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   332.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   335.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   340.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   340.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   345.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   350.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   355.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   360.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   362.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   362.7,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   365.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   370.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   375.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   380.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   385.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   390.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   392.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   395.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   400.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   400.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   405.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   410.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   415.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   420.9,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   452.6,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   453.5,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   455.9,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   460.6,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   460.9,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   469.4,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   470.3,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   472,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   474.4,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   477.4,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   481.3,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   481.4,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   481.4,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   482.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   482.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   486.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   491.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   496.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   501.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   506.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   511.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   512.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   516.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   520.6,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   521.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   526.2,
+   "console",
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  [
+   576.2,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   613.6,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   614.6,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   616.3,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   618.6,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   621.7,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   625.5,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   625.5,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   626.6,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   630.4,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   632.6,
+   "console",
+   "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  [
+   780,
+   "console",
+   "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ]
+ ],
+ "istek_fail": 132,
+ "http": {
+  "200": 105,
+  "409": 1
+ },
+ "giris": {
+  "akce": 1000500,
+  "hp": 5,
+  "energy": 3000,
+  "battle": null,
+  "items": 0,
+  "kilit": null,
+  "sonuc": null,
+  "savasEkrani": false
+ },
+ "api_tur_son": [
+  [
+   610,
+   "battle.act"
+  ],
+  [
+   613.6,
+   "battle.act"
+  ],
+  [
+   614.6,
+   "battle.act"
+  ],
+  [
+   616.2,
+   "battle.act"
+  ],
+  [
+   618.6,
+   "battle.act"
+  ],
+  [
+   621.6,
+   "battle.act"
+  ],
+  [
+   625.5,
+   "battle.abandon"
+  ],
+  [
+   625.5,
+   "chat.peek"
+  ],
+  [
+   626.6,
+   "notif.peek"
+  ],
+  [
+   630.4,
+   "chat.peek"
+  ],
+  [
+   632.6,
+   "notif.peek"
+  ],
+  [
+   635.4,
+   "chat.peek"
+  ],
+  [
+   640.4,
+   "chat.peek"
+  ],
+  [
+   640.6,
+   "online.tick"
+  ],
+  [
+   645.4,
+   "chat.peek"
+  ],
+  [
+   650.4,
+   "chat.peek"
+  ],
+  [
+   655.4,
+   "chat.peek"
+  ],
+  [
+   660.4,
+   "chat.peek"
+  ],
+  [
+   662.6,
+   "notif.peek"
+  ],
+  [
+   665.4,
+   "chat.peek"
+  ],
+  [
+   670.4,
+   "chat.peek"
+  ],
+  [
+   673.9,
+   "battle.abandon"
+  ],
+  [
+   674,
+   "mail.list"
+  ],
+  [
+   674,
+   "chat.peek"
+  ],
+  [
+   676.9,
+   "battle.start"
+  ],
+  [
+   677,
+   "battle.abandon"
+  ],
+  [
+   677,
+   "battle.start"
+  ],
+  [
+   677.8,
+   "battle.act"
+  ],
+  [
+   679.5,
+   "battle.act"
+  ],
+  [
+   682.2,
+   "battle.act"
+  ],
+  [
+   687.8,
+   "battle.act"
+  ],
+  [
+   691,
+   "battle.act"
+  ],
+  [
+   697.8,
+   "battle.act"
+  ],
+  [
+   700.6,
+   "online.tick"
+  ],
+  [
+   702.5,
+   "battle.act"
+  ],
+  [
+   705.7,
+   "battle.act"
+  ],
+  [
+   708.9,
+   "battle.finish"
+  ],
+  [
+   709.9,
+   "chat.peek"
+  ],
+  [
+   710,
+   "chat.peek"
+  ],
+  [
+   710.6,
+   "notif.peek"
+  ],
+  [
+   713,
+   "battle.start"
+  ],
+  [
+   713,
+   "battle.abandon"
+  ],
+  [
+   715,
+   "chat.peek"
+  ],
+  [
+   720,
+   "chat.peek"
+  ],
+  [
+   722.6,
+   "support.badge"
+  ],
+  [
+   722.6,
+   "notif.peek"
+  ],
+  [
+   725,
+   "chat.peek"
+  ],
+  [
+   730,
+   "chat.peek"
+  ],
+  [
+   735,
+   "chat.peek"
+  ],
+  [
+   740,
+   "chat.peek"
+  ],
+  [
+   745,
+   "chat.peek"
+  ],
+  [
+   750,
+   "chat.peek"
+  ],
+  [
+   752.6,
+   "notif.peek"
+  ],
+  [
+   755,
+   "chat.peek"
+  ],
+  [
+   760,
+   "chat.peek"
+  ],
+  [
+   760.6,
+   "online.tick"
+  ],
+  [
+   765,
+   "chat.peek"
+  ],
+  [
+   770,
+   "chat.peek"
+  ],
+  [
+   775,
+   "chat.peek"
+  ],
+  [
+   780,
+   "chat.peek"
+  ]
+ ]
+}

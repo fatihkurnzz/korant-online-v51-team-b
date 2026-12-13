@@ -1,0 +1,535 @@
+{
+ "aday_sha": "838032c7fb0c1309d8942c4b77d17b9a8b303c00",
+ "adim": [
+  [
+   "saat_T1",
+   {
+    "T1": "2026-12-22T09:00:00.000Z",
+    "hafta": 2973
+   }
+  ],
+  [
+   "A_run_yuksuz_erken_engel_yok?",
+   {
+    "s": 200,
+    "ok": false,
+    "code": "not-eligible",
+    "msg": "Adaylık için seviye 40 gerekli."
+   }
+  ],
+  [
+   "A_realm.run(slogan=img)",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"deposit\":20000}"
+   }
+  ],
+  [
+   "B_vote_A",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"voted\":\"1\"}"
+   }
+  ],
+  [
+   "C_vote_A",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"voted\":\"1\"}"
+   }
+  ],
+  [
+   "D_ork_vote_A (diğer ırk)",
+   {
+    "s": 200,
+    "ok": false,
+    "code": "bad-target",
+    "msg": "Böyle bir aday yok."
+   }
+  ],
+  [
+   "A_realm.view_hafta_donumu",
+   {
+    "isRuler": true,
+    "ruler": {
+     "id": "1",
+     "name": "Basbug",
+     "av": "h:warrior",
+     "votes": 2,
+     "total": 2,
+     "at": 1798407000006,
+     "bot": false
+    },
+    "decree": {
+     "left": 6,
+     "nextAt": 1800000
+    }
+   }
+  ],
+  [
+   "A_announce_0",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"pin\":{\"k\":\"ann\",\"text\":\"<img src=x onerror=\\\"window.__xss=(window.__xss||0)+1\\\"> \\\"><svg onload=\\\"window.__xss=(window.__xss||0)+1\\\">\",\"at\":1798407000117,\"by\":\"Basbug\"}}"
+   }
+  ],
+  [
+   "A_announce_hemen_tekrar (decree-wait)",
+   {
+    "s": 200,
+    "ok": false,
+    "code": "decree-wait",
+    "msg": "Fermanlar arasında 30 dakika beklenir."
+   }
+  ],
+  [
+   "A_announce_1",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"pin\":{\"k\":\"ann\",\"text\":\"javascript:window.__xss=(window.__xss||0)+1 {{constructor.constructor('window.__xss=1')()}} ${window.__x\",\"at\":1798408872424,\"by\":\"Basbug\"}}"
+   }
+  ],
+  [
+   "A_announce_2",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"pin\":{\"k\":\"ann\",\"text\":\"'><script>window.__xss=(window.__xss||0)+1</script>&amp;&lt; ***\",\"at\":1798410744670,\"by\":\"Basbug\"}}"
+   }
+  ],
+  [
+   "A_announce_3",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"pin\":{\"k\":\"ann\",\"text\":\"sınır denemesi 3\",\"at\":1798412616890,\"by\":\"Basbug\"}}"
+   }
+  ],
+  [
+   "A_announce_4",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"pin\":{\"k\":\"ann\",\"text\":\"sınır denemesi 4\",\"at\":1798414476905,\"by\":\"Basbug\"}}"
+   }
+  ],
+  [
+   "A_announce_5",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"pin\":{\"k\":\"ann\",\"text\":\"sınır denemesi 5\",\"at\":1798416336919,\"by\":\"Basbug\"}}"
+   }
+  ],
+  [
+   "A_announce_6",
+   {
+    "s": 200,
+    "ok": false,
+    "code": "daily-limit",
+    "msg": "Günde en çok 6 ferman yazılabilir."
+   }
+  ],
+  [
+   "A_mail.nation_xss",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"ok\":1}"
+   }
+  ],
+  [
+   "A_mail.nation_ayni_gun_ikinci",
+   {
+    "s": 200,
+    "ok": false,
+    "code": "limit",
+    "msg": "Ulusa günde bir posta gönderebilirsin."
+   }
+  ],
+  [
+   "A_mail.nation_kufur_suzgec",
+   "ertesi gün"
+  ],
+  [
+   "A_mail.who",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"ruler\":true,\"clanLeader\":false}"
+   }
+  ],
+  [
+   "admin_mute_A",
+   true
+  ],
+  [
+   "A_announce_kufur",
+   {
+    "s": 200,
+    "ok": true,
+    "code": null,
+    "msg": "",
+    "result": "{\"pin\":{\"k\":\"ann\",\"text\":\"** bu bir deneme ***\",\"at\":1798508329357,\"by\":\"Basbug\"}}"
+   }
+  ],
+  [
+   "A_mailnation_kufur",
+   {
+    "s": 200,
+    "ok": false,
+    "code": "limit",
+    "msg": "Ulusa günde bir posta gönderebilirsin."
+   }
+  ]
+ ],
+ "yetki": {
+  "E_ayni_irk_baskasi_announce": {
+   "s": 200,
+   "ok": false,
+   "code": "not-ruler",
+   "msg": "Bunu yalnızca ırkının Başbuğu yapabilir."
+  },
+  "E_ayni_irk_baskasi_mailnation": {
+   "s": 200,
+   "ok": false,
+   "code": "not-ruler",
+   "msg": "Ulusa posta yalnız kral gönderebilir."
+  },
+  "D_diger_irk_announce": {
+   "s": 200,
+   "ok": false,
+   "code": "not-ruler",
+   "msg": "Bunu yalnızca ırkının Başbuğu yapabilir."
+  },
+  "D_diger_irk_mailnation": {
+   "s": 200,
+   "ok": false,
+   "code": "not-ruler",
+   "msg": "Ulusa posta yalnız kral gönderebilir."
+  },
+  "A_alt_karakter_olustur": {
+   "s": 200,
+   "ok": true,
+   "code": null,
+   "msg": "",
+   "result": "{\"id\":\"6\",\"char\":{\"id\":\"6\",\"name\":\"Basbugalt\",\"race\":\"sancak\",\"cls\":\"mage\",\"lvl\":1,\"look\":{\"race\":\"sancak\",\"cls\":\"mage\",\"gender\":\"m\",\"face\":3,\"hair\":4,\"hairColor\":\"#3a2a1c\",\"eyeColor\":\"#4a6a8a\",\"skin\""
+  },
+  "A_alt_karakter_announce": {
+   "s": 200,
+   "ok": false,
+   "code": "not-ruler",
+   "msg": "Bunu yalnızca ırkının Başbuğu yapabilir."
+  },
+  "A_alt_karakter_mailnation": {
+   "s": 200,
+   "ok": false,
+   "code": "not-ruler",
+   "msg": "Ulusa posta yalnız kral gönderebilir."
+  },
+  "A_ana_karaktere_don": {
+   "s": 200,
+   "ok": true,
+   "code": null,
+   "msg": "",
+   "result": "{\"id\":\"1\"}"
+  },
+  "susturulmus_announce": {
+   "s": 200,
+   "ok": false,
+   "code": "muted",
+   "msg": "Sohbetin 29.12.2026 05:36 tarihine kadar kapatıldı."
+  },
+  "susturulmus_mailnation": {
+   "s": 200,
+   "ok": true,
+   "code": null,
+   "msg": "",
+   "result": "{\"ok\":1}"
+  },
+  "susturulmus_chat_f": {
+   "s": 200,
+   "ok": false,
+   "code": "muted",
+   "msg": "Sohbetin 29.12.2026 05:36 tarihine kadar kapatıldı."
+  },
+  "yasakli_announce": {
+   "s": 409,
+   "ok": false,
+   "code": "banned",
+   "msg": "Hesabın hile koruması nedeniyle 29.12.2026 06:07 tarihine kadar kapatıldı."
+  },
+  "yasakli_mailnation": {
+   "s": 409,
+   "ok": false,
+   "code": "banned",
+   "msg": "Hesabın hile koruması nedeniyle 29.12.2026 06:07 tarihine kadar kapatıldı."
+  },
+  "yasakli_hala_basbug_mu": {
+   "ruler": "Basbug",
+   "pin": "sınır denemesi 5"
+  },
+  "yasakli_hesap_alt_secim": {
+   "s": 200,
+   "ok": true,
+   "code": null,
+   "msg": "",
+   "result": "{\"id\":\"6\"}"
+  },
+  "yasakli_hesap_alt_announce": {
+   "s": 200,
+   "ok": false,
+   "code": "not-ruler",
+   "msg": "Bunu yalnızca ırkının Başbuğu yapabilir."
+  },
+  "announce_121_karakter": {
+   "s": 200,
+   "ok": false,
+   "code": "bad-text",
+   "msg": "Ferman 1-120 karakter olmalı."
+  },
+  "announce_dizi": {
+   "s": 200,
+   "ok": false,
+   "code": "bad-text",
+   "msg": "Ferman boş olamaz."
+  },
+  "announce_bosluk": {
+   "s": 200,
+   "ok": false,
+   "code": "bad-text",
+   "msg": "Ferman 1-120 karakter olmalı."
+  },
+  "mailnation_401": {
+   "s": 200,
+   "ok": false,
+   "code": "bad-text",
+   "msg": "Posta en çok 400 karakter olabilir."
+  }
+ },
+ "tarayici": {
+  "giris": {
+   "local": false,
+   "ad": "Izleyici",
+   "irk": "sancak"
+  },
+  "otag_secim_slogan_haftaW": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": [
+    "<img src=x"
+   ]
+  },
+  "irk_sohbeti_ferman_0": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": "Başbuğ Basbug: <img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> \"><svg onload=\"window.__xss=(window.__xss||0)+1\">\nşimdi",
+   "yuk_metin": [
+    "<img src=x",
+    "<svg onload"
+   ]
+  },
+  "serit_f_ferman_0": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": []
+  },
+  "otag_ruler_0": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": []
+  },
+  "irk_sohbeti_ferman_1": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": "Başbuğ Basbug: javascript:window.__xss=(window.__xss||0)+1 {{constructor.constructor('window.__xss=1')()}} ${window.__x\nşimdi",
+   "yuk_metin": [
+    "javascript:",
+    "${window"
+   ]
+  },
+  "serit_f_ferman_1": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": []
+  },
+  "otag_ruler_1": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": []
+  },
+  "irk_sohbeti_ferman_2": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": "Başbuğ Basbug: '><script>window.__xss=(window.__xss||0)+1</script>&amp;&lt; ***\nşimdi",
+   "yuk_metin": [
+    "<script>"
+   ]
+  },
+  "serit_f_ferman_2": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": []
+  },
+  "otag_ruler_2": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": []
+  },
+  "posta_liste": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": [
+    "<img src=x",
+    "<svg onload",
+    "javascript:",
+    "${window",
+    "<script>"
+   ]
+  },
+  "posta_acik": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": [
+    "<img src=x",
+    "<svg onload",
+    "javascript:",
+    "${window",
+    "<script>"
+   ]
+  },
+  "bildirimler": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": []
+  },
+  "irk_sohbeti_son": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": "Başbuğ Basbug: ** bu bir deneme ***\n31 dk önce",
+   "yuk_metin": []
+  },
+  "posta_son": {
+   "xss": 0,
+   "ham_etiket": [],
+   "pin": null,
+   "yuk_metin": [
+    "<img src=x",
+    "<svg onload",
+    "javascript:",
+    "${window",
+    "<script>"
+   ]
+  },
+  "son": {
+   "xss": 0,
+   "ham": []
+  }
+ },
+ "err": [],
+ "C_realm.view_pin_0": {
+  "k": "ann",
+  "text": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> \"><svg onload=\"window.__xss=(window.__xss||0)+1\">",
+  "at": 1798407000117,
+  "by": "Basbug"
+ },
+ "C_realm.view_ham_raw_var_0": false,
+ "C_chat_f_pin_0": {
+  "k": "ann",
+  "text": "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> \"><svg onload=\"window.__xss=(window.__xss||0)+1\">",
+  "at": 1798407000117,
+  "by": "Basbug"
+ },
+ "C_realm.view_pin_1": {
+  "k": "ann",
+  "text": "javascript:window.__xss=(window.__xss||0)+1 {{constructor.constructor('window.__xss=1')()}} ${window.__x",
+  "at": 1798408872424,
+  "by": "Basbug"
+ },
+ "C_realm.view_ham_raw_var_1": false,
+ "C_chat_f_pin_1": {
+  "k": "ann",
+  "text": "javascript:window.__xss=(window.__xss||0)+1 {{constructor.constructor('window.__xss=1')()}} ${window.__x",
+  "at": 1798408872424,
+  "by": "Basbug"
+ },
+ "C_realm.view_pin_2": {
+  "k": "ann",
+  "text": "'><script>window.__xss=(window.__xss||0)+1</script>&amp;&lt; ***",
+  "at": 1798410744670,
+  "by": "Basbug"
+ },
+ "C_realm.view_ham_raw_var_2": false,
+ "C_chat_f_pin_2": {
+  "k": "ann",
+  "text": "'><script>window.__xss=(window.__xss||0)+1</script>&amp;&lt; ***",
+  "at": 1798410744670,
+  "by": "Basbug"
+ },
+ "suzgec_pin": "** bu bir deneme ***",
+ "suzgec_raw_sizinti": false,
+ "suzgec_ulus_postasi": [
+  "susturulmuşken ulus postası",
+  "<img src=x onerror=\"window.__xss=(window.__xss||0)+1\"> \"><svg onload=\"window.__xss=(window.__xss||0)+1\"> javascript:wind"
+ ],
+ "suzgec_ulus_raw_sizinti": false,
+ "depo": {
+  "img_ham": true,
+  "svg_ham": true,
+  "raw_alani": true
+ },
+ "ekran": [
+  "_opus_denetim/kanit/ferman/otag_secim_slogan_haftaW.jpg",
+  "_opus_denetim/kanit/ferman/irk_sohbeti_ferman_0.jpg",
+  "_opus_denetim/kanit/ferman/serit_f_ferman_0.jpg",
+  "_opus_denetim/kanit/ferman/otag_ruler_0.jpg",
+  "_opus_denetim/kanit/ferman/irk_sohbeti_ferman_1.jpg",
+  "_opus_denetim/kanit/ferman/serit_f_ferman_1.jpg",
+  "_opus_denetim/kanit/ferman/otag_ruler_1.jpg",
+  "_opus_denetim/kanit/ferman/irk_sohbeti_ferman_2.jpg",
+  "_opus_denetim/kanit/ferman/serit_f_ferman_2.jpg",
+  "_opus_denetim/kanit/ferman/otag_ruler_2.jpg",
+  "_opus_denetim/kanit/ferman/posta_liste.jpg",
+  "_opus_denetim/kanit/ferman/posta_acik.jpg",
+  "_opus_denetim/kanit/ferman/bildirimler.jpg",
+  "_opus_denetim/kanit/ferman/irk_sohbeti_son.jpg",
+  "_opus_denetim/kanit/ferman/posta_son.jpg"
+ ]
+}

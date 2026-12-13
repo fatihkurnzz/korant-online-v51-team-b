@@ -1,0 +1,40 @@
+[
+ {
+  "id": "P10 kuşatma tablosu güce göre ilk 200 klan (200 güçlü klan + zayıf ama en yüksek puanlı klan)",
+  "durum": "FAIL",
+  "ayrinti": {
+   "gucluKlan": 200,
+   "zayifKlanGuc": 2601,
+   "zayifKlanHisar": 500,
+   "finish": "ok",
+   "canliTablodaZayif": false,
+   "canliIlk": {
+    "id": "hsrg-0",
+    "name": "Guc0",
+    "banner": {
+     "a": 10,
+     "s": "ors",
+     "c": 10
+    },
+    "score": 100,
+    "mine": false
+   },
+   "sahip": {
+    "id": "hsrg-0",
+    "name": "Guc0"
+   },
+   "beklenenSahip": "fde8cd7821a143f6",
+   "lastTopIlk": {
+    "id": "hsrg-0",
+    "name": "Guc0",
+    "banner": {
+     "a": 10,
+     "s": "ors",
+     "c": 10
+    },
+    "score": 100
+   },
+   "lastTopZayifVar": false
+  }
+ }
+]

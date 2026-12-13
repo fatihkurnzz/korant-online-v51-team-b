@@ -1,0 +1,204 @@
+{
+ "log": [
+  {
+   "id": "S1 çift devir",
+   "durum": "PASS",
+   "x": {
+    "N": 15,
+    "ihlal": 0,
+    "dag": {
+     "ok/no-perm": 15
+    }
+   }
+  },
+  {
+   "id": "S2 devir+atma",
+   "durum": "PASS",
+   "x": {
+    "N": 15,
+    "ihlal": 0,
+    "dag": {
+     "ok/no-perm": 15
+    }
+   }
+  },
+  {
+   "id": "S3 düşür+atma",
+   "durum": "PASS",
+   "x": {
+    "N": 15,
+    "ihlal": 0,
+    "dag": {
+     "ok/no-perm": 15
+    }
+   }
+  },
+  {
+   "id": "S4 yuva yarışı",
+   "durum": "PASS",
+   "x": {
+    "N": 15,
+    "ihlal": 0,
+    "dag": {
+     "ok/rank-full": 15
+    }
+   }
+  },
+  {
+   "id": "S5 çift kabul",
+   "durum": "PASS",
+   "x": {
+    "N": 15,
+    "ihlal": 0,
+    "dag": {
+     "ok/no-apply": 15
+    }
+   }
+  },
+  {
+   "id": "S6 ayrıl+devir",
+   "durum": "PASS",
+   "x": {
+    "N": 15,
+    "ihlal": 0,
+    "dag": {
+     "ok/no-clan": 15
+    },
+    "ornek": null
+   }
+  },
+  {
+   "id": "S7 ayrılan reis devri",
+   "durum": "PASS",
+   "x": {
+    "ranks": [
+     "uye",
+     "kidemli",
+     "reis"
+    ],
+    "log": [
+     {
+      "at": 1797066000000,
+      "t": "join",
+      "a": "YrU91317317"
+     },
+     {
+      "at": 1797066000000,
+      "t": "create",
+      "a": "YrR91316316"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S8 devir sonrası eski reis rütbesi",
+   "durum": "FAIL",
+   "x": {
+    "eskiReis": "kidemli",
+    "not": "ui-klan.js:189 metni \"sen Yardımcı olacaksın\""
+   }
+  },
+  {
+   "id": "S9 dağılma: belge+ad silindi, ad yeniden",
+   "durum": "PASS",
+   "x": {
+    "gone": true,
+    "nameFree": true,
+    "yeniAd": true,
+    "ayniId": false
+   }
+  },
+  {
+   "id": "S9b eski klana katılım/davet",
+   "durum": "PASS",
+   "x": {
+    "join": "no-clan",
+    "davetler": []
+   }
+  },
+  {
+   "id": "S9c ölü klan ittifak yuvası",
+   "durum": "FAIL",
+   "x": {
+    "dagilmaSonrasiAlly": [
+     "516feaa3d78dbaab",
+     "9950b59a6cb1cb5f"
+    ],
+    "olu": "516feaa3d78dbaab",
+    "inv1": [
+     "ok",
+     "ok"
+    ],
+    "inv2": [
+     "ally-full",
+     "no-invite"
+    ],
+    "son": [
+     "516feaa3d78dbaab",
+     "9950b59a6cb1cb5f",
+     "2e8aa5ee04bc3b30"
+    ],
+    "allyMax": 3
+   }
+  },
+  {
+   "id": "S10 atılan üye",
+   "durum": "FAIL",
+   "x": {
+    "donate": "no-clan",
+    "hisar": "no-clan",
+    "clan": "b8b2c5da79432aac"
+   }
+  },
+  {
+   "id": "S11 yardım yetkisi",
+   "durum": "PASS",
+   "x": {
+    "r": {
+     "A.U(isteyen)": "self",
+     "A.R": "ok",
+     "B.U(müttefik)": "ok",
+     "X.U(yabancı)": "not-ally",
+     "N(klansız)": "no-clan"
+    },
+    "ikinci": "helped",
+    "ittifakSonrasi": "not-ally"
+   }
+  },
+  {
+   "id": "S12 ittifak dolu yarışı",
+   "durum": "PASS",
+   "x": {
+    "ihlal": 0,
+    "dag": {
+     "ok/ally-full": 8
+    }
+   }
+  },
+  {
+   "id": "S13 atma+rütbe+ayrılma",
+   "durum": "PASS",
+   "x": {
+    "N": 15,
+    "ihlal": 0,
+    "dag": {
+     "ok/no-member/ok": 15
+    }
+   }
+  },
+  {
+   "id": "S14 bayat teklif → dolu ittifak",
+   "durum": "PASS",
+   "x": {
+    "kod": "ally-full",
+    "ittifak": 3
+   }
+  }
+ ],
+ "say": {
+  "istek": 1777,
+  "s5xx": 0,
+  "conflict": 0
+ },
+ "hatalar": []
+}

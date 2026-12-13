@@ -1,0 +1,21 @@
+[
+ {
+  "id": "P11 8 üye aynı anda finish (sıcak klan belgesi)",
+  "durum": "PASS",
+  "ayrinti": {
+   "uye": 8,
+   "ilkTur": {
+    "200:conflict": 4,
+    "200:ok": 4
+   },
+   "conflictIlk": 4,
+   "conflictOrani": 0.5,
+   "tekrar": {
+    "200:ok": 4
+   },
+   "klanHisar": 10943,
+   "uyeHsToplam": 10943,
+   "basariliSkorToplam": 10943
+  }
+ }
+]

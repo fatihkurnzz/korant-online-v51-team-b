@@ -1,0 +1,83 @@
+[
+ {
+  "id": "P8+ çözüm anı 3x10 oyuncu × 3 istek eşzamanlı, 3 tekrar",
+  "durum": "PASS",
+  "ayrinti": {
+   "ihlal": 0,
+   "istek": 270,
+   "conflict": 0,
+   "conflictOrani": 0,
+   "sonuc": [
+    {
+     "t": 0,
+     "puanlar": [
+      500,
+      3361,
+      4976
+     ],
+     "sahip": "beklenen",
+     "lastWeek": 2971,
+     "gorusSahip": 1,
+     "toplam": 100000,
+     "vergi": 100000,
+     "istek": 90,
+     "kodlar": {
+      "200:ok": 90
+     },
+     "conflict": 0,
+     "conflictTip": {
+      "hisar.view": 0,
+      "clan.view": 0,
+      "realm.view": 0
+     }
+    },
+    {
+     "t": 1,
+     "puanlar": [
+      500,
+      2141,
+      1750
+     ],
+     "sahip": "beklenen",
+     "lastWeek": 2971,
+     "gorusSahip": 1,
+     "toplam": 100000,
+     "vergi": 100000,
+     "istek": 90,
+     "kodlar": {
+      "200:ok": 90
+     },
+     "conflict": 0,
+     "conflictTip": {
+      "hisar.view": 0,
+      "clan.view": 0,
+      "realm.view": 0
+     }
+    },
+    {
+     "t": 2,
+     "puanlar": [
+      1607,
+      2409,
+      4963
+     ],
+     "sahip": "beklenen",
+     "lastWeek": 2971,
+     "gorusSahip": 1,
+     "toplam": 100000,
+     "vergi": 100000,
+     "istek": 90,
+     "kodlar": {
+      "200:ok": 90
+     },
+     "conflict": 0,
+     "conflictTip": {
+      "hisar.view": 0,
+      "clan.view": 0,
+      "realm.view": 0
+     }
+    }
+   ]
+  }
+ }
+]
