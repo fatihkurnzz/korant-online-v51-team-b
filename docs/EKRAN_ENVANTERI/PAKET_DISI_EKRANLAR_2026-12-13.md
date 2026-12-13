@@ -1,7 +1,7 @@
 # Korant Online V51: revize paketinde olmayan ekranlar
 
 - **Karşılaştırılan paket:** `KORANT_V51_SON_EKRAN_REVIZE_KAPANIS_PART01.zip`. Paketteki ekranlar şunlar: `E001`–`E067` (E007, E008a/b ve E011a/b ile toplam 69 revize), korunan referanslar `03`–`22` ve 2 rahip rötuşu.
-- **Oyun kaynağı:** `team-b/batu-devam` @ `838032c7`. `oyun-son/js/ui-*.js` altındaki 57 arayüz dosyası tarandı:
+- **Oyun kaynağı:** son Yapıt **1797114528-93ca** (ürün `ce2b690`) = `838032c7` = güncel dal başı `bd6491ac`. Üçünde de `oyun-son/` bayt bayt aynı (`git diff` boş); liste son sürüm için geçerli. `oyun-son/js/ui-*.js` altındaki 57 arayüz dosyası tarandı:
   - bütün `openWin` pencereleri ve sekmeleri;
   - bütün `showModal` açılır kutuları;
   - tam ekran durumlar;
