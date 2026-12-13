@@ -1,0 +1,107 @@
+{
+ "tur": "mem",
+ "olay": [
+  "[0.2s] kayıt tamam; saat 2026-12-13T09:19:20.000Z",
+  "[40.7s] giriş {\"ldgo\":false,\"svgo\":true,\"tkenter\":true,\"durum\":{\"local\":false,\"ad\":\"TrTaramem\",\"nobet\":{\"key\":\"low:1797153600000\",\"br\":\"low\",\"start\":1797153600000,\"buffs\":0},\"simdi\":1797153600500}}",
+  "[40.8s] http lobi low:1797153600000:0:1",
+  "[41.8s] oda run insanlar 1,2,3",
+  "[45.8s] Otomatik tıklandı true",
+  "[46.8s] tarayıcı ilk hamle i= 0 toplam 3",
+  "[47.0s] ağ kesildi; n= 3",
+  "[47.0s] tarayıcının sırası zaman aşımıyla yapay hamle: i= 3",
+  "[47.8s] tarayıcının sırası zaman aşımıyla yapay hamle: i= 6",
+  "[48.6s] tarayıcının sırası zaman aşımıyla yapay hamle: i= 9",
+  "[49.3s] tarayıcının sırası zaman aşımıyla yapay hamle: i= 12",
+  "[51.7s] ağ açıldı; n= 15",
+  "[52.7s] bekle over 15 {}",
+  "[62.7s] bekle over 15 {}",
+  "[72.7s] bekle over 15 {}",
+  "[82.7s] bekle over 15 {}",
+  "[92.7s] bekle over 15 {}",
+  "[94.0s] son {\"status\":\"over\",\"winner\":\"A\",\"acts\":15,\"bHamleToplam\":1,\"bHamleKesintidenSonra\":0,\"auto\":4,\"autoB\":4,\"done\":{\"3\":1},\"credited\":1}"
+ ],
+ "err": [
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+  "C: Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+ ],
+ "giris": {
+  "ldgo": false,
+  "svgo": true,
+  "tkenter": true,
+  "durum": {
+   "local": false,
+   "ad": "TrTaramem",
+   "nobet": {
+    "key": "low:1797153600000",
+    "br": "low",
+    "start": 1797153600000,
+    "buffs": 0
+   },
+   "simdi": 1797153600500
+  }
+ },
+ "otomatikCekilme": true,
+ "otoOnce": {
+  "auto": false
+ },
+ "otoTik": true,
+ "ilkTarayiciHamlesi": 0,
+ "kesinti": {
+  "nKes": 3,
+  "nAc": 15,
+  "autoB": 4,
+  "istekHatasi": 4,
+  "status": "over"
+ },
+ "sonuc": {
+  "status": "over",
+  "winner": "A",
+  "acts": 15,
+  "bHamleToplam": 1,
+  "bHamleKesintidenSonra": 0,
+  "auto": 4,
+  "autoB": 4,
+  "done": {
+   "3": 1
+  },
+  "credited": 1
+ },
+ "istemci": {
+  "bt": false,
+  "modal": "✕\nZAFER\n\nKristal Nöbeti · parti savaşı · Savaş tamamlandı\n\nAKÇE\n+227\nDENEYİM\n—\nEŞYA\n—\n\nKristal Nöbeti: 3/55 dalga · 1. Parti payı 3/54 · Güçlendirme 0\n\nSonraki dalga\nElentha Ak Kuleleri",
+  "akce": 900227
+ },
+ "akce": {
+  "tarayici": 900227,
+  "http": [
+   900000
+  ]
+ },
+ "istek": {
+  "act": 18,
+  "hata": 4
+ },
+ "by": {
+  "1": {
+   "d": 9095,
+   "w": 3,
+   "lost": 0,
+   "wins": 1
+  },
+  "2": {
+   "d": 9095,
+   "w": 3,
+   "lost": 0,
+   "wins": 1
+  },
+  "3": {
+   "d": 9095,
+   "w": 3,
+   "lost": 0,
+   "wins": 1
+  }
+ },
+ "sunucuHatalari": []
+}
