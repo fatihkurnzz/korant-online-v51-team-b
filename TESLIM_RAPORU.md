@@ -1,5 +1,8 @@
 # Korant Online V51 — Fable bağımsız nihai kabul raporu (2. tur, son hâl)
 
+> **13.12.2026 — YÜRÜRLÜK / TARİHSEL AYRIM:** [Tek güncel bağlayıcı talimat](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_BAGLAYICI_TALIMAT.md) görev, rol, dil, tasarım/çözünürlük, kabul ve uygulama önceliğinde üstündür. Aşağıdaki eski durumlar ve görev komutları tarihsel kayıttır; yeniden etkinleştirilmez. Geçerli özgün teknik sözleşmeler ve ham kanıtlar korunur. Bu tur yalnız Türkçe, responsive yeni sanat, ekipman yeni üretimi hariç, her ekran ≥90/100, P7/P8 henüz başlamadı.
+
+
 > **TARİHSEL RAPOR — 13.12.2026 indeks notu:** Aşağıdaki şartlı kabul yalnız belirtilen eski 4a304b2 / motor 91 adayına aittir. Güncel V51 B ekibi P7/P8/P10 kabulü değildir. [Aktif durum ve görev sırası](docs/B_KOORDINASYON/AKTIF_DURUM_VE_GOREV_SIRASI_2026-12-13.md) ve [nihai plan](docs/B_KOORDINASYON/P8_NIHAI_DENETIM_PLANI_2026-12-09.md) esas. Özgün rapor metni ve geçmiş sonuçlar aşağıda korunur.
 
 
