@@ -71,6 +71,67 @@ Kanıt türleri ayrı tutulur:
 
 `onlineOpen` HUD'da ve çekmecede görünür. Bu, 07.12 kullanıcı kararıyla (U-2/K-12/O-4) kapsamdan çıkarılan işlevdir. Yeni kök değildir; DEV-F-004 açık kalır.
 
----
+## NEON-CANLI-F04 — Menü/Kısayollar öğesi pencereyi açıp modalı üstte bırakıyor — **P2, YENİ**
 
-(Sonraki bölümler koşucu 02b2/03/04/05/06/07/09 sonuçlarıyla eklenir.)
+**Kanıt (DOĞAL_CANLI):**
+- Menü → Takvim: 4/4 vaka (`kanit/04_gpt16/gpt_16_canli.json` → `menu_modali_gozlem_NEON_CANLI_F04`).
+- Kısayollar → Posta: Sv1 (`kanit/03_kosullu/kosullu_ve_gvlock.json` → `mail_kisayollar_modali_ustte_kaldi: true`) ve Sv25 TR/EN (`kanit/10_ai_studio_canli/ai_studio_canli.json` → `kisayollar_modali_ustte_kaldi_F04: true`, `F04_posta_ustu_modal_{tr,en}.jpg`).
+
+**Gözlem:** Pencere arkada açılıyor, modal üstte kalıyor; oyuncu modalı ayrıca kapatmak zorunda. Arka plandaki pencereye tıklanamıyor.
+
+**Kök neden (KAYNAK):** Menü öğeleri `ACT.<x>`'i doğrudan çağırıyor (`ui-hub.js:683-690`, K11 kısayolları `ui-hub.js:544`). `ACT.calendar`, `ACT.notifs`, `ACT.achs` (`ui-kalicilik.js:137,188,269`) ve `ACT.mail` (`ui-town.js:384`) `openWin` öncesi `closeModal()` çağırmıyor. Bildirimler ve Başarımlar için yalnız kaynak çıkarımıdır.
+
+## NEON-CANLI-F05 — TR modunda pazar satış postasında eşya adı İngilizce — **P3, YENİ (AIS-ESY-10 ile ilişkili)**
+
+**Kanıt (FİKSTÜR_CANLI + HTTP/PG):** `kanit/10_ai_studio_canli/` — gerçek `market.sell` + `market.buy` (izole saat +4 gün, hesap yaşı kapısı için). TR arayüzde posta: "Satıldı: **Short Sword** +1"; EN: "Sold: Short Sword +1".
+
+**Kök neden (KAYNAK):** Posta metni sunucuda yazılıyor: `shared/world.js:226,258` `Satıldı: ${itemName(...)}`; `itemName` (`shared/items.js:722`) taban (İngilizce) adı kullanıyor. İstemci yalnız "Satıldı: {0}" kalıbını çeviriyor; eşya adı TR dil katmanından (`adlar-tr.js`) geçmiyor. Kullanıcı kararı "TR seçiliyken her şey Türkçe" ile çelişir.
+
+## NEON-CANLI-F06 — EN modunda "Topuz" silah türü "Bun" olarak çevriliyor — **P3, YENİ**
+
+**Kanıt (DOĞAL_CANLI, hesap fikstürü):** Ansiklopedi → Eşyalar, EN: silah türleri listesinde "Topuz" → **"Bun"** (`kanit/10_ai_studio_canli/codex_esya_en.jpg`, `ai_studio_canli.json` → `esyalar_ornek`). "Çift El Topuz" doğru ("Two-Handed Mace").
+
+**Kök neden (KAYNAK):** `js/i18n/en-ui.js:543` saç modeli sözlüğünde `'Topuz': 'Bun'`; sözlük düz anahtarlı olduğu için silah türü "Topuz" da aynı karşılığı alıyor.
+
+## NEON-CANLI-F07 — Ansiklopedi'de etkinlik bosslarının türü yanlış — **P3, YENİ (AIS-PVE-01/02 ile ilişkili)**
+
+**Kanıt (DOĞAL_CANLI + KAYNAK):** Ansiklopedi → Canavarlar, TR/EN: Kül Ağası Karadun "Klan avı yaratığı / Clan Hunt creature" olarak etiketli (`ai_studio_canli.json` → `canavar_filtreleri`). Karadun yalnız Dünya Baskını bossudur (`shared/baskin.js:15`; 07 koşusunda "Dünya Baskını · Kül Ağası Karadun").
+
+**Kök neden (KAYNAK):** `js/ui-esya.js:133` `mobKind`: `boss && event` → her zaman "Klan avı yaratığı". `event: true` taşıyan bosslar: Dev Solucan (öğretici, `modes.js:392`), Tepegöz (klan avı — doğru), Lav Yürek (Kristal Nöbeti, `nobet.js:29`), Karadun (Dünya Baskını). Dev Solucan ve Lav Yürek için yalnız kaynak çıkarımıdır.
+
+## DEV-F-006 (Antigravity) — #gvlock öğretici ormanının altında — **ALIAS, yeniden üretildi**
+
+- Görsel/katman: `kanit/03_kosullu/dev_f006_gvlock_under_p26orman.jpg` (kilit z 25, orman z 45; ekran ortası orman katmanında). 09 koşusunda da ekran ortası `p26o-bg`.
+- Sunucu tarafı (09, DOĞAL_CANLI iki istemci + HTTP/PG): eski oturumdan giden istek **409**; PG `tut` değişmedi. Yani etki yalnız görsel/katman; veri bozulması gözlenmedi.
+- Yeni kök değildir; Antigravity DEV-F-006 açık kalır.
+
+## GPT 16 kimlik — canlı sonuç ve alias eşlemesi
+
+Ayrıntı: `04_GPT_16_BULGU_CANLI.md`. Aynı kök birleştirmeleri:
+
+| GPT kimliği | Canlı sonuç | Kök/alias notu |
+|---|---|---|
+| P8U-001 | Teknik Gate 1 kanıtlı; parite/yönetişim açık | Gate 1 (`kanit/01_ilk_kontrol/gate1_rapor.json`) |
+| P8U-002 | DOĞRULANDI | Takvim "Git" yönlendirme kökü; P8U-006 ile aynı aile (yanlış sekme hedefi) ama ayrı çağrı yeri |
+| P8U-003 | Canlıda üretilemedi (±30 dk); ±2 sn AÇIK | — |
+| P8U-004 | Yönetişim açık | Opus4 katkı şerhleri |
+| P8U-005 | DOĞRULANDI | — |
+| P8U-006 | KISMEN DOĞRULANDI (m03, m38) | P8U-002 ile aynı aile |
+| P8U-007 | DOĞRULANDI | Keşif kimliği doğrulanmıyor (`kesif.claim`, `kesif.cancel`) |
+| P8U-007-CANCEL | P8U-007 takma adı | Ayrı kök değil |
+| GPT2-001 | Canlıda üretilemedi | Kaynak riski açık |
+| GPT2-002 | DOĞRULANDI (tam sohbet) | — |
+| GPT2-003 | DOĞRULANDI | — |
+| GPT2-004 | DOĞRULANDI | — |
+| GPT2-005 | DOĞRULANDI | 60 satır kesimi kökü; GPT2-007 ile aynı aile (kesim sonrası süzgeç) |
+| GPT2-006 | DOĞRULANDI | — |
+| GPT2-007 | DOĞRULANDI | GPT2-005 ile aynı aile; ayrı çağrı yerleri (`world.js:309-311`, `rankper.js:80-81`) |
+| GPT2-008 | DOĞRULANDI | — |
+| GPT2-009 | Canlıda üretilemedi (DOM) | Kaynak riski açık |
+
+## Koşucu kaynaklı olup ürün kusuru SAYILMAYANLAR
+
+- 07'de ilk koşudaki `battle-too-fast` retleri: izole saat sabitken gerçek bekleme sunucu saatini ilerletmiyordu (koşucu düzeltildi, ürün koruması doğru çalışıyor).
+- 07 `clan.hunt diff=1` → `hunt-started`: av başladıktan sonra kademe değişimi ürün kuralı ("kademe yarın değiştirilebilir").
+- 07 `title.set` → `title-locked`: fikstür unvanı kazanmamıştı; başarı yolu ölçülmedi (AÇIK).
+- 10 ilk koşuda `bad-price`: koşucu fiyatı ürünün fiyat bandı dışındaydı.

@@ -1,0 +1,59 @@
+grup,kimlik,kapsam,durum,kanit_etiketi,kanit,not
+GPT_16,P8U-001,GPT bulgu kimliği,TEKNIK_GATE1_KANITLI_PARITE_ACIK,"Gate1 (önceki, geçerli)",kanit/01_ilk_kontrol/gate1_rapor.json,769 dosya envanteri resmi 511 filtre değil; PASS/FAIL yok
+GPT_16,P8U-002,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,P8U-003,GPT bulgu kimliği,URETILEMEDI_KISMI_ACIK,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,±2 sn sınırı ölçülmedi
+GPT_16,P8U-004,GPT bulgu kimliği,YONETISIM_ACIK,YONETISIM,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,P8U-005,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,P8U-006,GPT bulgu kimliği,KISMEN_DOGRULANDI,FIKSTUR_CANLI + ACT ile pencere,kanit/04_gpt16/gpt_16_canli.json,m60 kademe AÇIK
+GPT_16,P8U-007,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI + HTTP/PG,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,P8U-007-CANCEL,GPT bulgu kimliği,ALIAS(P8U-007),—,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,GPT2-001,GPT bulgu kimliği,URETILEMEDI,FIKSTUR_CANLI + ENJEKSIYON,kanit/04_gpt16/gpt_16_canli.json,kaynak riski açık
+GPT_16,GPT2-002,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI + ENJEKSIYON,kanit/04_gpt16/gpt_16_canli.json,"K11 alt şerit girişi gizli, ölçülmedi"
+GPT_16,GPT2-003,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,GPT2-004,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI + ENJEKSIYON,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,GPT2-005,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,GPT2-006,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,GPT2-007,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,klan kapsamları ölçülmedi
+GPT_16,GPT2-008,GPT bulgu kimliği,DOGRULANDI,FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+GPT_16,GPT2-009,GPT bulgu kimliği,URETILEMEDI_DOM,FIKSTUR_CANLI + ENJEKSIYON,kanit/04_gpt16/gpt_16_canli.json,W.data iç durumu ölçülmedi
+ISLEM_213,213 işlem,GPT 213 işlem matrisi,"0 ACIK; 166 GPT arşivi korundu, 9 Neon canlı HTTP/PG, 12 emekli, 12 dev",HTTP/PG + GPT arşivi,04_ISLEM_213_VE_OPUS_14_GUNCEL.csv,canlı tarayıcı kanıtı değildir
+ISLEM_213,103 referans,KOSUCU_VE_SENARYO_GUNLUGU,GPT_ARSIV_KANITI_KORUNDU (yeniden koşulmadı),GPT arşivi,04_ISLEM_213_VE_OPUS_14_GUNCEL.csv,
+ISLEM_213,Opus 14,Opus eşleme,14/14 Opus4 günlük+SHA; 8 canlı HTTP/PG OK; coop.view canlı no-room; coop.act/done/join/leave + nobet.claim yalnız Opus4,HTTP/PG + Opus4 arşivi,kanit/05_islem_213/ek_islem_kanit.jsonl,katkı şerhi korunur
+ISLEM_213,11 Opus dış,OPUS_RAPOR_VE_KANIT_REFERANSI,Opus 14 içinde çözüldü,Opus4 arşivi,04_ISLEM_213_VE_OPUS_14_GUNCEL.csv,
+ISLEM_213,12 emekli,F01_KALDIRMA + KALDIRILMIS_RET,"6 canlı ret doğrulandı (ad.claim ads-off, idle.collect removed, mastery.up removed, anvil.craft/reforge, upkeep.buy); 6 yalnız matris",HTTP/PG,kanit/05_islem_213/ek_islem_kanit.jsonl,
+ISLEM_213,12 dev.*,GELISTIRICI_KAPSAM_DISI,KAPSAM_DISI (sunucuda bad-action),KAYNAK,sunucu/sunucu.mjs:107,
+OGRETICI_114,114 durum,Antigravity öğretici kareleri,"64 DOGAL_CANLI, 40 DOGAL_CANLI_FAIL (Adım 6 softlock), 10 KURTARMALI",DOGAL_CANLI / KURTARMALI,05_OGRETICI_114_ESLEME.csv,KURTARMALI doğal FTUE PASS değil
+ANTIGRAVITY_G21,B01-havKos,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI,FIKSTUR_CANLI,kanit/09_antigravity_g_ek/,
+ANTIGRAVITY_G21,B01-kesifAl,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI (+P8U-007 kusuru),FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+ANTIGRAVITY_G21,B01-klMember,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI (yalnız açılış),FIKSTUR_CANLI,kanit/09_antigravity_g_ek/,
+ANTIGRAVITY_G21,B01-payCard,ACIK_VE_BLOCKED_ISLER.md,BLOCKED (gerçek ödeme yasak); /api/pay/create 403 pay-off,HTTP,kanit/03_kosullu/,
+ANTIGRAVITY_G21,B01-rGrant,ACIK_VE_BLOCKED_ISLER.md,HTTP/PG DOGRULANDI; tarayıcı formu AÇIK,FIKSTUR_HTTP,kanit/07_ust_kapsam/,
+ANTIGRAVITY_G21,B01-rVote,ACIK_VE_BLOCKED_ISLER.md,HTTP/PG DOGRULANDI; tarayıcı modalı AÇIK,FIKSTUR_HTTP,kanit/07_ust_kapsam/,
+ANTIGRAVITY_G21,B01-repLog,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI,DOGAL_CANLI,kanit/03_kosullu/,
+ANTIGRAVITY_G21,B01-seriesOpen,ACIK_VE_BLOCKED_ISLER.md,KAPSAM_DISI (SERIES_ACIK=false; ACT.seriesOpen pencere açmıyor),KAYNAK,shared/minidizi.js:9,
+ANTIGRAVITY_G21,B01-sweep,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI,FIKSTUR_CANLI,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-R050_01,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI,DOGAL_CANLI,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-R043_02,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI,DOGAL_CANLI,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-R053_01,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI (sekmede yok; yalnız doğrudan argümanla),DOGAL_CANLI + KAYNAK,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-Y01_02,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI,ENJEKSIYON,kanit/09_antigravity_g_ek/,
+ANTIGRAVITY_G21,G-Y01_06,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI (stale build 409 + gvlock),Gate1 negatif test,kanit/01_ilk_kontrol/gate1_rapor.json,
+ANTIGRAVITY_G21,G-R067_01,ACIK_VE_BLOCKED_ISLER.md,KISMEN (çanta 120/120 doğrulandı; zayıf ağ kartı ölçülmedi),FIKSTUR_CANLI,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-EK-EK-T-16,ACIK_VE_BLOCKED_ISLER.md,YALNIZ KURTARMALI (doğal yol F01 ile bloklu),KURTARMALI,kanit/02_ftue_devam/,
+ANTIGRAVITY_G21,G-EK-EK-T-17,ACIK_VE_BLOCKED_ISLER.md,YALNIZ KURTARMALI (doğal yol F01 ile bloklu),KURTARMALI,kanit/02_ftue_devam/,
+ANTIGRAVITY_G21,G-K01-BAN,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI (geçici + kalıcı),FIKSTUR_CANLI,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-K02-MUT,ACIK_VE_BLOCKED_ISLER.md,DOGRULANDI,FIKSTUR_CANLI,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-PVP-CANLI,ACIK_VE_BLOCKED_ISLER.md,BLOCKED (üründe iki gerçek istemcili PvP yok; rakip yapay zekâ),FIKSTUR_CANLI + KAYNAK,kanit/03_kosullu/,
+ANTIGRAVITY_G21,G-HISAR-SAVAS,ACIK_VE_BLOCKED_ISLER.md,KISMEN (pencere/zaman ekranları; çoklu klan kuşatma savaşı ölçülmedi),FIKSTUR_CANLI,kanit/04_gpt16/gpt_16_canli.json,
+ANTIGRAVITY_F,DEV-F-006,#gvlock < #p26orman,"YENIDEN URETILDI (görsel); sunucu 409, PG değişmedi",DOGAL_CANLI + HTTP/PG,kanit/03_kosullu/ ; kanit/09_antigravity_g_ek/,
+ANTIGRAVITY_F,DEV-F-004,onlineOpen kalıntısı,ACIK (NEON-CANLI-G01 alias),DOGAL_CANLI,02_BULGULAR_VE_ALIAS.md,
+AI_STUDIO,AIS-ESY-10,AI Studio canlı maddeler,DOGRULANDI + F05 (TR eşya adı İngilizce),FIKSTUR_CANLI + HTTP/PG,kanit/10_ai_studio_canli/ ; kanit/07_ust_kapsam/,
+AI_STUDIO,"AIS-PVE-01/02, AIS-DIL-06",AI Studio canlı maddeler,DOGRULANDI liste + F07 (Karadun türü); boss ayrıntı kartı AÇIK,DOGAL_CANLI,kanit/10_ai_studio_canli/ ; kanit/07_ust_kapsam/,
+AI_STUDIO,AIS-ETK-01,AI Studio canlı maddeler,DOGRULANDI (günde 3 hak; rules.js ile tutarlı),DOGAL_CANLI + KAYNAK,kanit/10_ai_studio_canli/ ; kanit/07_ust_kapsam/,
+AI_STUDIO,AIS-ESY-01,AI Studio canlı maddeler,DOGRULANDI + F06 (EN Topuz→Bun),DOGAL_CANLI,kanit/10_ai_studio_canli/ ; kanit/07_ust_kapsam/,
+AI_STUDIO,AIS-PVE-04 Tepegöz/Karadun,AI Studio canlı maddeler,DOGRULANDI (HTTP),FIKSTUR_HTTP,kanit/10_ai_studio_canli/ ; kanit/07_ust_kapsam/,
+KARAKTER,2 halk × 4 sınıf,FTUE,8/8 Adım 6 softlock (doğal); kurtarmalı adım 7–12 8/8,DOGAL_CANLI / KURTARMALI,kanit/02_ftue_devam/,
+KARAKTER,8 uzmanlık,yol seçimi/değişimi,8/8 GEÇTİ; ücretli 2. değişim AÇIK,FIKSTUR_CANLI,kanit/02b2_uzmanlik_dil/,
+DIL_VIEWPORT,TR/EN × 2 halk × 880×406/667×375/412×915,7 ekran/satır,12/12 açıldı; hata 0,FIKSTUR_CANLI,kanit/02b2_uzmanlik_dil/,EN metin eksiksizliği yalnız örneklendi (10)
+ROTA,Koşullu rotalar,03 koşucusu,tablo 05_KOSULLU_ROTALAR_VE_GVLOCK.md,karışık,kanit/03_kosullu/,
+ROTA,Doğal ilerleyiş Sv1→65,06 koşucusu,Sv65 ulaşıldı,OTOMATIK_YASAL_ROTA (HTTP/PG),kanit/06_ilerleyis/,tarayıcı oynanışı değil; tut.skip
+ROTA,Üst kapsam,07 koşucusu,bkz. 06_ILERLEYIS_UST_KAPSAM_ANTIGRAVITY_AISTUDIO.md,FIKSTUR_CANLI,kanit/07_ust_kapsam/,promosyon başarı yolu BLOCKED

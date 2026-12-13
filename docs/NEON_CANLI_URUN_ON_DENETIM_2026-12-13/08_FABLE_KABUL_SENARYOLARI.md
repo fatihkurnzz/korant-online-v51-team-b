@@ -39,7 +39,10 @@ Bu denetimi yürüten oturum daha önce Fable/Batu entegratörü olarak REV04 en
 | FK-16 | GPT2-008 | Cumartesi 20:30–20:45 ve sonrası Hisar ekranı. | Sonuçlandırma durumu/metni gösterilir. | FİKSTÜR_CANLI |
 | FK-17 | P8U-003, GPT2-001, GPT2-009 | Canlıda üretilemedi; kaynak riski açık. | ±2 sn sınır anı ve `W.data` iç durumu katkısız denetçi tarafından ölçülür; üretilemezse AÇIK kalır, PASS verilmez. | ENJEKSİYON + KAYNAK |
 | FK-18 | DEV-F-004 / NEON-CANLI-G01 | HUD ve çekmece. | `onlineOpen` ve Çevrimiçi Liste bağları yok (U-2/K-12/O-4). | DOĞAL_CANLI |
-| FK-19 | 06/07 kapsamı | Doğal ilerleyişte erişilemeyen seviyeler. | `06` OTOMATIK_YASAL_ROTA ile ulaşılan seviyenin üstü BLOCKED; P8'de ayrı ölçülür. | HTTP/PG |
+| FK-20 | NEON-CANLI-F05 (P3) | TR arayüzde pazar satışı sonrası satıcı postası. | Eşya adı TR dil katmanından geçer; TR modunda İngilizce taban ad görünmez; EN modunda İngilizce. | FİKSTÜR_CANLI + HTTP/PG |
+| FK-21 | NEON-CANLI-F06 (P3) | EN Ansiklopedi → Eşyalar, Karakter oluşturma saç seçenekleri. | Silah türü "Topuz" → Mace; saç modeli "Topuz" → Bun; iki bağlam ayrı. | DOĞAL_CANLI |
+| FK-22 | NEON-CANLI-F07 (P3) | Ansiklopedi → Canavarlar boss türleri TR/EN. | Karadun = Dünya Baskını, Lav Yürek = Kristal Nöbeti, Dev Solucan = öğretici, Tepegöz = Klan avı. | DOĞAL_CANLI |
+| FK-19 | 06/07 kapsamı | Yeni adayda `06` yasal HTTP rotası (Sv1→65) ve 07 üst kapsam yeniden koşulur. | Sv65'e `dev.*` ve PG yazımı olmadan ulaşılır; 07 alt senaryoları bu denetimdeki sonuçlarla tutarlı. Doğal tarayıcı oynanışıyla Sv65 bu denetimde ölçülmedi; P8'de ayrı ölçülür. | HTTP/PG |
 
 ## Kabul dışı
 
