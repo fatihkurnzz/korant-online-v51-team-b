@@ -1,0 +1,118 @@
+{
+  "urun_sha": "bd6491aca9c1eabffa1282868ceeeb4df7bd1720",
+  "sonuclar": {
+    "klan_kurulum_http": {
+      "kind": "FIKSTUR_HTTP",
+      "create": {
+        "ok": true
+      },
+      "clan_id": "ccd54ec9ac4c326e",
+      "join": {
+        "ok": true
+      },
+      "uye_pg_clan": "ccd54ec9ac4c326e"
+    },
+    "B01_klMember": {
+      "kind": "FIKSTUR_CANLI_TARAYICI",
+      "sekmeler": [
+        "hq",
+        "genel",
+        "uyeler",
+        "hazine",
+        "gorev",
+        "dukkan",
+        "av"
+      ],
+      "uye_sekmesi": "uyeler",
+      "yonet_dugme_sayisi": 1,
+      "modal_metni": "✕\nGdokuzUye\n\nÜye Sv. 25 · 611 güç\n\nKlana katılış: bugün · son giriş: bugün · toplam bağış: 0 akçe\n\nYardımcı yap\nKıdemli yap\nKlandan çıkar\nReisliği devret",
+      "modal_eylemleri": [
+        "closeModal",
+        "klRank",
+        "klRank",
+        "klKick",
+        "klTransfer"
+      ],
+      "page_errors": []
+    },
+    "B01_havKos": {
+      "kind": "FIKSTUR_CANLI_TARAYICI",
+      "acik_asama_dugmeleri": [
+        "1-1",
+        "1-2",
+        "1-3",
+        "1-4"
+      ],
+      "hav_asama": "1-4",
+      "havKos_var": true,
+      "dugme_metni": "Hızlı Av 6 Uygun ✓",
+      "havKos_etkin": true,
+      "sonuc_modali": "✕\nHızlı Av\n\nZafer · Vahran Ovası 4 · Küçük Bandikut\n\n +%2,5 XP ·  +367 akçe\n\nMeşin Savaşçı Dizlik\n\nSefer savaşı ve Hızlı Av 5 dakika bekler.\n\nTamam",
+      "pg_once_sonra": {
+        "xp": [
+          0,
+          299
+        ],
+        "akce": [
+          200000,
+          200367
+        ],
+        "energy": [
+          120,
+          114
+        ],
+        "lvl": [
+          25,
+          25
+        ]
+      },
+      "page_errors": []
+    },
+    "G_Y01_02_kayit_yazilamadi": {
+      "kind": "ORTAM_HATA_ENJEKSIYONU_YEREL_KIP",
+      "adimlar": [
+        "olustur"
+      ],
+      "uyari_goruldu": true,
+      "uyari_ornek": [
+        "Kayıt yazılamadı: cihazda yer kalmadı. İlerlemen kaybolmasın diye tarayıcıda yer aç.\nKayıt yazılamadı: cihazda yer kalmadı. İlerlemen kaybol"
+      ],
+      "page_errors": [],
+      "not": "localStorage.setItem dd_local_world* icin QuotaExceededError firlatildi (yalniz test tarayicisi); urun kodu degismedi"
+    },
+    "DEV_F_006_sunucu": {
+      "kind": "DOGAL_CANLI_IKI_ISTEMCI_HTTP_PG",
+      "gvlock_session_dom": true,
+      "atla": {
+        "onay_acildi": false,
+        "hata": "Locator.click: Timeout 2000ms exceeded."
+      },
+      "eski_oturum_api_yanitlari": [
+        {
+          "url": "act",
+          "st": 409
+        }
+      ],
+      "pg_tut_once": {
+        "s": 0,
+        "end": null,
+        "f": {},
+        "sv": 2
+      },
+      "pg_tut_sonra": {
+        "s": 0,
+        "end": null,
+        "f": {},
+        "sv": 2
+      },
+      "pg_degismedi": true,
+      "ust_katman": {
+        "gvVar": true,
+        "gvGorunur": true,
+        "merkezGvIcinde": false,
+        "merkezId": "p26o-bg"
+      }
+    }
+  },
+  "kosucu_hatalari": {}
+}
