@@ -1,0 +1,67 @@
+
+Welcome to .NET 8.0!
+---------------------
+SDK Version: 8.0.134
+
+----------------
+Installed an ASP.NET Core HTTPS development certificate.
+To trust the certificate, view the instructions: https://aka.ms/dotnet-https-linux
+
+----------------
+Write your first app: https://aka.ms/dotnet-hello-world
+Find out what's new: https://aka.ms/dotnet-whats-new
+Explore documentation: https://aka.ms/dotnet-docs
+Report issues and find source on GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+modüller: 78 dosya (account.js, ahir.js, anagorev.js, anit.js, avci.js, badwords.js, balik.js, baskin.js, battle.js, bestiary.js, bots.js, calc.js, chatfilter.js, clan.js, clanrules.js, collection.js, config/storePrices.js, content.js, coop.js, daily.js, destan.js, destekdata.js, destekops.js, drops.js, duyuru.js, game.js, gorunus.js, grup.js, guard.js, han.js, hero.js, hisar.js, hisarops.js, items-var.js, items.js, karaborsa.js, katki.js, kesif.js, kesifops.js, kitsecici.js, kule.js, mana.js, memstore.js, meta.js, metaops.js, meydan-denge.js, minidizi.js, modes.js, nobet.js, npc.js, nufus.js, paths.js, pay.js, promo.js, pvp.js, pvpops.js, rankper.js, realm.js, realmops.js, reasons.js, reklam.js, report.js, reportops.js, rng.js, roster.js, rules.js, rutbe.js, settings.js, sinks.js, skills.js, social.js, solo.js, state.js, util.js, world.js, yemin.js, zafer.js, zones.js)
+
+[0] V8 Math.exp / Math.log aktarımı (Node değerleriyle bit bit)
+  200018 değer: exp farkı 0, log farkı 0 (karşılaştırma: .NET Math.Exp 17444 değerde V8'den farklı)
+
+[1] ornek_kayit.json adım adım
+  Olustur: ilk 553 ms, ikinci 94 ms
+  15 adım, hepsi AYNI (olay JSON'u bayt bayt, pending, over, birimler, özet)
+  süre/advance: ort 2.74 ms, en çok 14.78 ms, ilk (Baslat) 14.78 ms
+
+[2] OtoSecim ile tam savaş vs Node autoPlay (kesit kurulumu, tohumlar 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)
+  16 savaş, 120 hamle: hamleler, tüm olaylar ve özetler AYNI
+  süre: OtoSecim ort 13.25 ms (en çok 72.75), Ilerle ort 1.71 ms (en çok 13.52)
+
+[2] OtoSecim ile tam savaş vs Node autoPlay (zor, tohumlar 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)
+  16 savaş, 464 hamle: hamleler, tüm olaylar ve özetler AYNI
+  süre: OtoSecim ort 3.32 ms (en çok 167.44), Ilerle ort 1.10 ms (en çok 99.76)
+
+[2] OtoSecim ile tam savaş vs Node autoPlay (duello, tohumlar 1,2,3,4,5,6,7,8,9)
+  9 savaş, 26 hamle: hamleler, tüm olaylar ve özetler AYNI
+  süre: OtoSecim ort 20.74 ms (en çok 208.49), Ilerle ort 8.57 ms (en çok 16.02)
+
+[3] Array.prototype.sort kararlılığı (Jint)
+  kararlı (2..50000 öğe)
+
+[4] iş parçacıkları: Olustur arka planda, adımlar dönüşümlü ana/arka iş parçacığında
+  Olustur (arka plan, ayrıştırma önbellekte): 68 ms
+  15 adım: AYNI
+
+[5] DunyaMotoru: world.js dispatch / account.js charOp / calc.js vs Node (dunya_kayit.mjs)
+  node: dunya_kayit: 42 calc.js hesabı
+  node: dunya_kayit: 71 adım (61 başarılı, 10 kural reddi), 33 eylem türü: char.nameFree, char.create, char.list, char.select, ping, tut.skip, yok.boyle, dev.level, dev.give, stat.add, loadout.auto, dev.gear, item.equip, item.unequip, anvil.upgrade, item.sell, battle.start, battle.act, battle.finish, arena.list, rank.top, clan.top, chat.send, chat.list, mail.list, clan.create, clan.donate, promo.redeem, market.list, market.buy, mine.collect, wheel.spin, settings.set
+  Olustur: ilk 573 ms (78 modül ayrıştırma + yükleme), ikinci 149 ms
+  71 adım (61 başarılı, 10 kural reddi), 33 eylem türü; 142 bayt bayt karşılaştırma (zarf + depo): hepsi AYNI
+  türler: anvil.upgrade, arena.list, battle.act, battle.finish, battle.start, char.create, char.list, char.nameFree, char.select, chat.list, chat.send, clan.create, clan.donate, clan.top, dev.gear, dev.give, dev.level, item.equip, item.sell, item.unequip, loadout.auto, mail.list, market.buy, market.list, mine.collect, ping, promo.redeem, rank.top, settings.set, stat.add, tut.skip, wheel.spin, yok.boyle
+  süre/dispatch: ort 68.81 ms (savaş dışı 115.55, battle.* 10.01), en uzun 4141.8 ms (arena.list), ilk çağrı 70.7 ms
+  depo yükle (adım 34) + 36 adım devam, OyuncuJson: AYNI
+  calc.js: 42 hesap (8 işlev: bossAvailable, marketTax, mineRate, mineStock, parTurns, questProgress, stageOpen, tierOpen) AYNI, ort 0.47 ms
+
+[6] V8/ICU uyum eşdeğerleri (YerelAyarEsdegeri, V8Siralama) vs Node: uyum_sina.js derlemi
+  karakter: 63488 öğe, AYNI
+  metin: 168 öğe, AYNI
+  sayi: 48123 öğe, AYNI
+  karsilastir: 29025 öğe, AYNI
+  siralama: 175 öğe, AYNI
+  klon: 13 öğe, AYNI
+  bilgi_trKarsilastir: 2000 öğe, 654 fark (kapsam dışı, yalnız bilgi) örn. #3: node "1" / jint "-1"
+  Jint süresi: 5819 ms
+
+SONUÇ: GEÇTİ (hepsi bit bit aynı)
+RC=0

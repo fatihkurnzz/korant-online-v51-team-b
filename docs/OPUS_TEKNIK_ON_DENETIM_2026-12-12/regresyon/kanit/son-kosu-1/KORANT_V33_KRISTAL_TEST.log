@@ -1,0 +1,255 @@
+{
+  "checks": 320,
+  "scenarios": 32,
+  "rows": [
+    {
+      "br": "low",
+      "f": "ocak",
+      "n": 1,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "low",
+      "f": "ocak",
+      "n": 2,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "low",
+      "f": "ocak",
+      "n": 4,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "low",
+      "f": "ocak",
+      "n": 8,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "low",
+      "f": "sancak",
+      "n": 1,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "low",
+      "f": "sancak",
+      "n": 2,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "low",
+      "f": "sancak",
+      "n": 4,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "low",
+      "f": "sancak",
+      "n": 8,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "ocak",
+      "n": 1,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "ocak",
+      "n": 2,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "ocak",
+      "n": 4,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "ocak",
+      "n": 8,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "sancak",
+      "n": 1,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "sancak",
+      "n": 2,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "sancak",
+      "n": 4,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "br": "high",
+      "f": "sancak",
+      "n": 8,
+      "waves": 55,
+      "won": true
+    },
+    {
+      "f": "ocak",
+      "lvl": 50,
+      "bossPreviouslyKilled": false,
+      "actualSoloBoss": true,
+      "waveCount": 1,
+      "winner": "A",
+      "partyWaves": 0,
+      "bossAfter": 1
+    },
+    {
+      "f": "ocak",
+      "lvl": 50,
+      "bossPreviouslyKilled": true,
+      "actualSoloBoss": false,
+      "waveCount": 3,
+      "winner": "A",
+      "partyWaves": 3,
+      "bossAfter": 1
+    },
+    {
+      "f": "ocak",
+      "lvl": 65,
+      "bossPreviouslyKilled": false,
+      "actualSoloBoss": true,
+      "waveCount": 1,
+      "winner": "A",
+      "partyWaves": 0,
+      "bossAfter": 1
+    },
+    {
+      "f": "ocak",
+      "lvl": 65,
+      "bossPreviouslyKilled": true,
+      "actualSoloBoss": false,
+      "waveCount": 3,
+      "winner": "A",
+      "partyWaves": 3,
+      "bossAfter": 1
+    },
+    {
+      "f": "sancak",
+      "lvl": 50,
+      "bossPreviouslyKilled": false,
+      "actualSoloBoss": true,
+      "waveCount": 1,
+      "winner": "A",
+      "partyWaves": 0,
+      "bossAfter": 1
+    },
+    {
+      "f": "sancak",
+      "lvl": 50,
+      "bossPreviouslyKilled": true,
+      "actualSoloBoss": false,
+      "waveCount": 3,
+      "winner": "A",
+      "partyWaves": 3,
+      "bossAfter": 1
+    },
+    {
+      "f": "sancak",
+      "lvl": 65,
+      "bossPreviouslyKilled": false,
+      "actualSoloBoss": true,
+      "waveCount": 1,
+      "winner": "A",
+      "partyWaves": 0,
+      "bossAfter": 1
+    },
+    {
+      "f": "sancak",
+      "lvl": 65,
+      "bossPreviouslyKilled": true,
+      "actualSoloBoss": false,
+      "waveCount": 3,
+      "winner": "A",
+      "partyWaves": 3,
+      "bossAfter": 1
+    },
+    {
+      "f": "ocak",
+      "lvl": 50,
+      "bossPreviouslyKilled": false,
+      "actualCoopBoss": true,
+      "waveCount": 1
+    },
+    {
+      "f": "ocak",
+      "lvl": 50,
+      "bossPreviouslyKilled": true,
+      "actualCoopBoss": false,
+      "waveCount": 3
+    },
+    {
+      "f": "ocak",
+      "lvl": 65,
+      "bossPreviouslyKilled": false,
+      "actualCoopBoss": true,
+      "waveCount": 1
+    },
+    {
+      "f": "ocak",
+      "lvl": 65,
+      "bossPreviouslyKilled": true,
+      "actualCoopBoss": false,
+      "waveCount": 3
+    },
+    {
+      "f": "sancak",
+      "lvl": 50,
+      "bossPreviouslyKilled": false,
+      "actualCoopBoss": true,
+      "waveCount": 1
+    },
+    {
+      "f": "sancak",
+      "lvl": 50,
+      "bossPreviouslyKilled": true,
+      "actualCoopBoss": false,
+      "waveCount": 3
+    },
+    {
+      "f": "sancak",
+      "lvl": 65,
+      "bossPreviouslyKilled": false,
+      "actualCoopBoss": true,
+      "waveCount": 1
+    },
+    {
+      "f": "sancak",
+      "lvl": 65,
+      "bossPreviouslyKilled": true,
+      "actualCoopBoss": false,
+      "waveCount": 3
+    }
+  ]
+}
+BEKCI KORANT_V33_KRISTAL_TEST: bitti rc=0 duvar=0.2s cpu=0.0s (sınır 0) load=0.69 0.24 0.09

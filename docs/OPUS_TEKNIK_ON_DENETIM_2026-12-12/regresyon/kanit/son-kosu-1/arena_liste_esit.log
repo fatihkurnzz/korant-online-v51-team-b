@@ -1,0 +1,12 @@
+file:///tmp/arena-once-qMTSDr/oyun-son/shared/pvpops.js:19
+  LEAGUE_REWARD, rankReward, FARM, farmFocus, farmActive, validTier,
+                             ^^^^
+SyntaxError: The requested module './pvp.js' does not provide an export named 'FARM'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async Promise.all (index 0)
+    at async yukle (file:///tmp/claude-0/s/123195740413/scratchpad/k-kos/test/birim/arena_liste_esit.mjs:25:129)
+    at async file:///tmp/claude-0/s/123195740413/scratchpad/k-kos/test/birim/arena_liste_esit.mjs:26:47
+
+Node.js v22.23.5

@@ -1,0 +1,11 @@
+[mem] PASS  ULF-1 24 paralel ulufe (60 sn arası kuralı) :: {"ok":1,"hazineDusus":30000,"given":30000,"postaAkce":30000,"posta":1,"grantBelge":1,"kodlar":{"200:grant-wait":23,"200:ok":1},"s500":0}
+[mem] PASS  ULF-2 haftalık sınır sonu, 3 tur x 24 paralel :: {"okToplam":1,"hazineDusus":30000,"givenSon":1990000,"tavan":2000000,"sorun":[]}
+[mem] PASS  ULF-3 neredeyse boş hazine x24 :: {"ok":1,"gold":49850,"kodlar":{"200:ok":1,"200:grant-wait":23}}
+[mem] sunucu console.error satırı: 0
+[mem] PASS  HFT-1 hafta dönümü 54 eşzamanlı ilk istek :: {"week":[2971,2972],"ruler":"1","adaylar":["1","2","3"],"oylar":[12,12,0],"depozitoPostasi":[{"n":1,"akce":20000},{"n":1,"akce":20000},{"n":1,"akce":0}],"goldArtis":32000,"beklenenHazine":32000,"base":32000,"kalanTax":0,"kodlar":{"200:ok":54},"s500":0}
+[mem] sunucu console.error satırı: 0
+[mem] PASS  SZN-1 sezon dönümü 12 oyuncu x3 eşzamanlı istek :: {"sezonPostasiOyuncuBasi":[1,1,1,1,1,1,1,1,1,1,1,1],"dokum":0,"metaSn":743,"kodlar":{"200:ok":36},"s500":0}
+[mem] PASS  SZN-2 aynı oyuncu sonraki 24 istek :: {"posta":1,"kodlar":{"200:ok":24}}
+[mem] sunucu console.error satırı: 0
+[mem] PASS  HVZ-1 hisar havuzu 10 katılımcı x30 eşzamanlı hisar.view :: {"postaKisiBasi":[1,1,1,1,1,1,1,1,1,1],"postaAkce":100000,"havuzKalan":0,"beklenenPay":10000,"paidOnce":2969,"paidSon":2970,"last":{"week":2970,"f":"sancak","n":100000,"each":10000,"count":10,"real":10},"kodlar":{"200:ok":30},"s500":0}
+[mem] sunucu console.error satırı: 0

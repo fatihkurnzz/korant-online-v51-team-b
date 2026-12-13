@@ -1,0 +1,181 @@
+{
+ "turlar": 24,
+ "cift_ilerleme_ya_da_baskasi": 0,
+ "replay_hatasi": 0,
+ "ornek": [
+  {
+   "gec": null,
+   "n0": 0,
+   "yeni": [
+    "sahip"
+   ],
+   "sahip_ok": 1,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "ok",
+    "stale"
+   ]
+  },
+  {
+   "gec": 0,
+   "n0": 1,
+   "yeni": [
+    "auto"
+   ],
+   "sahip_ok": 0,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "stale",
+    "ok"
+   ]
+  },
+  {
+   "gec": 1,
+   "n0": 2,
+   "yeni": [
+    "auto"
+   ],
+   "sahip_ok": 0,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "stale",
+    "ok"
+   ]
+  },
+  {
+   "gec": 3,
+   "n0": 3,
+   "yeni": [
+    "auto"
+   ],
+   "sahip_ok": 0,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "stale",
+    "ok"
+   ]
+  },
+  {
+   "gec": 8,
+   "n0": 4,
+   "yeni": [
+    "sahip"
+   ],
+   "sahip_ok": 1,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "ok",
+    "stale",
+    "bad-action",
+    "not-your-turn"
+   ]
+  },
+  {
+   "gec": null,
+   "n0": 5,
+   "yeni": [
+    "sahip"
+   ],
+   "sahip_ok": 1,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "stale",
+    "ok",
+    "not-your-turn"
+   ]
+  },
+  {
+   "gec": 0,
+   "n0": 6,
+   "yeni": [
+    "auto"
+   ],
+   "sahip_ok": 0,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "stale",
+    "ok"
+   ]
+  },
+  {
+   "gec": 1,
+   "n0": 7,
+   "yeni": [
+    "auto"
+   ],
+   "sahip_ok": 0,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "stale",
+    "ok"
+   ]
+  },
+  {
+   "gec": 3,
+   "n0": 8,
+   "yeni": [
+    "sahip"
+   ],
+   "sahip_ok": 1,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "ok",
+    "stale"
+   ]
+  },
+  {
+   "gec": 8,
+   "n0": 9,
+   "yeni": [
+    "sahip"
+   ],
+   "sahip_ok": 1,
+   "baskasi_ok": 0,
+   "kodlar": [
+    "stale",
+    "ok",
+    "not-your-turn"
+   ]
+  }
+ ],
+ "dagilim": {
+  "null:sahip": 5,
+  "0:auto": 5,
+  "1:auto": 5,
+  "3:auto": 4,
+  "8:sahip": 4,
+  "3:sahip": 1
+ },
+ "done": [
+  {
+   "ok": 1,
+   "akce_fark": 227,
+   "odul": 227
+  },
+  {
+   "ok": 1,
+   "akce_fark": 227,
+   "odul": 227
+  },
+  {
+   "ok": 1,
+   "akce_fark": 227,
+   "odul": 227
+  },
+  {
+   "ok": 1,
+   "akce_fark": 227,
+   "odul": 227
+  }
+ ],
+ "done_kodlar": [
+  "done",
+  "ok"
+ ],
+ "oda": {
+  "status": "over",
+  "credited": 1,
+  "acts": 24,
+  "auto": 14
+ }
+}

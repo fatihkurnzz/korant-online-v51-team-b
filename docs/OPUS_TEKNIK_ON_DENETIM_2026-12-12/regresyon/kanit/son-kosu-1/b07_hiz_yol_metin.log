@@ -1,0 +1,9 @@
+GECTI hız kararı korunuyor: SPEED_OFF açık (hız kendiliğinden açılmadı)
+GECTI Çabukluk/Yavaşlık veren her yetenek açıklamasında "hız askıda" notu var; vermeyenlerde yok
+GECTI yalnız hız etkisi veren (savaşta bir şey kazandırmayan) yetenekler: Sprint ×4, Light Feet, Slow
+GECTI tek başına savaşta etkisiz Meydan Okuma/Kışkırtma: kendine Meydan Okuma ya da düşmana Kışkırtma veren her yetenek (Taunt, Binding, Provoke) "yalnız grup savaşında" der; öbürleri demez
+GECTI Rehber sırayı hıza bağlamıyor (eski yanlış cümleler yok, askı notu var)
+GECTI uzmanlık vaatleri: motorun yol yeteneklerinde bulunmayan mekanikler (Himaye, Patlatma, Fırsat vuruşu, Sıra çubuğu, Nişan) anılmaz
+GECTI olumsuz denetim: eski vaat tablosu (Sur Bekçisi: Himaye, Sıra çubuğu) bu denetimden geçemezdi
+GECTI Kül Öfkesi: HUD sayacı tavanla gösterilir, kural sayıları değişmedi, metin ulaşılamayan Himaye’yi anmaz
+b07_hiz_yol_metin: 8 denetim GEÇTİ

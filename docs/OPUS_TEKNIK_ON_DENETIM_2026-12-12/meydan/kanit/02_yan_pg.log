@@ -1,0 +1,2 @@
+[L3d] FAIL  MYD-L3d aynı hesabın iki karakteri birbirine Meydan puanı verir mi :: {"ikinciKarakter":"ok","p1":1,"p2":2,"yanKayit":true,"anaSaldiri":[{"n":0,"win":true,"puan":3},{"n":1,"win":true,"puan":3},{"n":2,"win":true,"puan":3}],"puanSaldiriSonrasi":1009,"yanSaldiri":[{"n":0,"win":false},{"n":1,"win":false},{"n":2,"win":false}],"defGain":9,"puanSon":1018,"gunlukKazanc":18}
+console.error: 0 []

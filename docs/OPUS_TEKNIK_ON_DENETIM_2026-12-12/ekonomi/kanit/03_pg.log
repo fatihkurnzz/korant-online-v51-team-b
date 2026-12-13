@@ -1,0 +1,15 @@
+[pg] PASS  S1 pazar alım/iptal/mine yarışı :: {"buyB":1,"buyC":0,"cancel":0,"mine":5,"kopya":1,"odenen":11158,"alan":1,"price":11158,"satisPostasi":1,"kodlar":{"200:ok":6,"200:no-listing":29,"200:conflict":5}}
+[pg] PASS  S1b satış postası 24 paralel claim :: {"ok":1,"akceArtis":10712,"beklenen":10712,"net":10712,"kodlar":{"200:no-mail":23,"200:ok":1}}
+[pg] PASS  S2 posta claim/delete yarışı (6 tur x 40) :: {"tamam":6,"hata":[]}
+[pg] PASS  S3 eşya tüketim yarışı :: {"sorun":[],"ids":[1,2,3,4]}
+[pg] PASS  S4 klan bağış + hqup yarışı :: {"don":6,"hqup":1,"t0":2000000,"t1":1994000,"bedel":12000,"akceDusen":6000,"kodlar":{"200:ok":7,"200:conflict":19,"200:hq-busy":1,"200:bad-fac":3},"hqKodlar":["hq-busy","bad-fac","bad-fac","bad-fac","ok"]}
+[pg] FAIL  S5 clan.accept vs clan.join (hayalet üyelik) :: {"hayalet":7,"sonuc":[{"i":0,"accept":"ok","join":"ok","pClan":"Y","inX":true,"inY":true,"hayalet":true},{"i":1,"accept":"ok","join":"ok","pClan":"Y","inX":true,"inY":true,"hayalet":true},{"i":2,"accept":"no-apply","join":"ok","pClan":"Y","inX":false,"inY":true,"hayalet":false},{"i":3,"accept":"ok","join":"ok","pClan":"Y","inX":true,"inY":true,"hayalet":true},{"i":4,"accept":"ok","join":"ok","pClan":"Y","inX":true,"inY":true,"hayalet":true},{"i":5,"accept":"ok","join":"ok","pClan":"Y","inX":true,"inY":true,"hayalet":true},{"i":6,"accept":"ok","join":"ok","pClan":"Y","inX":true,"inY":true,"hayalet":true},{"i":7,"accept":"ok","join":"ok","pClan":"Y","inX":true,"inY":true,"hayalet":true}]}
+[pg] PASS  S6 daily.gift 30 paralel :: {"ok":1,"akce":1100,"yakut":11,"energy":20,"kodlar":{"200:claimed":29,"200:ok":1}}
+[pg] PASS  S6 zafer.claim 30 paralel :: {"ok":1,"akce":1200,"yakut":0,"energy":25,"kodlar":{"200:daily-limit":29,"200:ok":1}}
+[pg] PASS  S6 mail.claim 30 paralel :: {"ok":1,"akce":500,"yakut":0,"energy":30,"kodlar":{"200:no-mail":29,"200:ok":1}}
+[pg] PASS  S6 cal.claim 30 paralel :: {"ok":1,"akce":500,"yakut":0,"energy":0,"kodlar":{"200:claimed":29,"200:ok":1}}
+[pg] BILGI S6 quick.claim 30 paralel :: {"ok":0,"akce":0,"yakut":0,"energy":0,"kodlar":{"200:bad-action":30}}
+[pg] BILGI S6 monthly.claim 30 paralel :: {"ok":0,"akce":0,"yakut":0,"energy":0,"kodlar":{"200:bad-quest":30}}
+[pg] BILGI S6 weekly.claim 30 paralel :: {"ok":0,"akce":0,"yakut":0,"energy":0,"kodlar":{"200:bad-quest":30}}
+[pg] PASS  S7 tam bakiyeyle iki ilan paralel :: {"ok":1,"akce":0,"kodlar":{"200:no-akce":10,"200:no-listing":9,"200:ok":1}}
+[pg] PASS  S8 süresi dolan ilan cancel/mine yarışı :: {"esyaSayisi":1,"kodlar":{"200:conflict":11,"200:no-listing":14,"200:ok":5}}

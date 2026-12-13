@@ -1,0 +1,6 @@
+GECTI tezgâh örneklemi dolu (4480 alım; Paper setleri dahil)
+GECTI yapay alıcı tezgâh eşyasına tezgâh fiyatından fazlasını ödemez (kârlı döngü yok)
+GECTI olumsuz denetim: eski tavan (adil değer × buyHi) aynı tezgâhta kârlı döngü veriyordu
+GECTI tezgâhta olmayan (düşen) eşyanın alım tavanı değişmedi
+GECTI yapay nüfus 104 hafta boyunca iki ırkta eşit: Bereket yapay nüfustan doğmaz
+b05_arbitraj_nufus: 5 denetim GEÇTİ

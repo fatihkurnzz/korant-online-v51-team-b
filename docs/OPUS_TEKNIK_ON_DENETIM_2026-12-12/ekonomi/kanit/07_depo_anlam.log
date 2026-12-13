@@ -1,0 +1,2 @@
+iki ver:null put (aynı id): MemoryStore=true PgStore=false FARKLI
+ver:null put + ver:1 put (aynı id, yokken): MemoryStore=false PgStore=false AYNI

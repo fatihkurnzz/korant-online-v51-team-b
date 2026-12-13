@@ -1,0 +1,41 @@
+işlem                              R   Y   K   U   R2  U2  RC  UC  N   
+clan.kick U(A)                     İ   İ   r   r   r   r   r   r   r   
+clan.kick K(A)                     İ   İ   r   r   r   r   r   r   r   
+clan.kick Y(A)                     İ   r   r   r   r   r   r   r   r   
+clan.kick R(A)                     r   r   r   r   r   r   r   r   r   
+clan.kick U2(B)                    r   r   r   r   İ   r   r   r   r   
+clan.kick UC(C,müttefik)           r   r   r   r   r   r   İ   r   r   
+clan.rank U→kidemli                İ   İ   r   r   r   r   r   r   r   
+clan.rank U→yardimci               İ   r   r   r   r   r   r   r   r   
+clan.rank U→reis                   r   r   r   r   r   r   r   r   r   
+clan.rank Y→uye                    İ   r   r   r   r   r   r   r   r   
+clan.rank R→uye (reisi düşür)      r   r   r   r   r   r   r   r   r   
+clan.rank kendini→yardimci         r   r   r   r   r   r   r   r   r   
+clan.rank U2(B)→kidemli            r   r   r   r   İ   r   r   r   r   
+clan.transfer →U(A)                İ   r   r   r   r   r   r   r   r   
+clan.transfer →kendisi             r   r   r   r   r   r   r   r   r   
+clan.transfer →U2(B)               r   r   r   r   İ   r   r   r   r   
+clan.settings open                 İ   İ   r   r   İ   r   İ   r   r   
+clan.settings notice               İ   İ   r   r   İ   r   İ   r   r   
+clan.banner                        İ   r   r   r   İ   r   İ   r   r   
+clan.hqup talim                    İ   İ   r   r   İ   r   İ   r   r   
+clan.hunt diff1                    İ   İ   İ   r   İ   r   İ   r   r   
+clan.accept N2 (A başvurusu)       İ   İ   İ   r   r   r   r   r   r   
+clan.accept N3 (B başvurusu)       r   r   r   r   İ   r   r   r   r   
+clan.reject N2                     İ   İ   İ   r   r   r   r   r   r   
+clan.invite T                      İ   İ   İ   r   İ   r   İ   r   r   
+clan.invite O (öbür ırk)           r   r   r   r   r   r   r   r   r   
+clan.mail                          İ   r   r   r   İ   r   İ   r   r   
+clan.donate 1000                   İ   İ   İ   İ   İ   İ   İ   İ   r   
+clan.leave                         İ   İ   İ   İ   İ   İ   İ   İ   İ   
+clan.view                          İ   İ   İ   İ   İ   İ   İ   İ   r   
+clan.unapply A (N2 değil)          r   r   r   r   r   r   r   r   r   
+clan.decline B-daveti (davet yok)  r   r   r   r   r   r   r   r   r   
+ally.invite B                      İ   İ   r   r   r   r   İ   r   r   
+ally.accept B (teklif yok)         r   r   r   r   r   r   r   r   r   
+ally.decline B                     İ   İ   r   r   İ   r   İ   r   r   
+ally.leave                         İ   İ   r   r   r   r   İ   r   r   
+hisar.view                         İ   İ   İ   İ   İ   İ   İ   İ   r   
+help.ask (iş yok)                  r   r   r   r   r   r   r   r   r   
+SAPMA 0
+5xx/çökme: 0 hatalar: 0 []

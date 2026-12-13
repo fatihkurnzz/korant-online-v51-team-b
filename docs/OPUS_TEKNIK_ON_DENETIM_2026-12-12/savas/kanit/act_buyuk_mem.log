@@ -1,0 +1,5 @@
+{"N":0,"act_ms_medyan":3.3,"act_ms_max":17.1,"yanit_bayt":9257,"code":"ok","ping_ms":3.6,"ping_bayt":9236}
+{"N":10000,"act_ms_medyan":15.1,"act_ms_max":22.1,"yanit_bayt":179261,"code":"ok","ping_ms":14.7,"ping_bayt":179236}
+{"N":50000,"act_ms_medyan":44.2,"act_ms_max":66.8,"yanit_bayt":859259,"code":"ok","ping_ms":62.8,"ping_bayt":859234}
+{"N":100000,"act_ms_medyan":81,"act_ms_max":87.5,"yanit_bayt":1709260,"code":"ok","ping_ms":134,"ping_bayt":1709234}
+{"depo":"bellek","out":[{"N":0,"act_ms_medyan":3.3,"act_ms_max":17.1,"yanit_bayt":9257,"code":"ok","ping_ms":3.6,"ping_bayt":9236},{"N":10000,"act_ms_medyan":15.1,"act_ms_max":22.1,"yanit_bayt":179261,"code":"ok","ping_ms":14.7,"ping_bayt":179236},{"N":50000,"act_ms_medyan":44.2,"act_ms_max":66.8,"yanit_bayt":859259,"code":"ok","ping_ms":62.8,"ping_bayt":859234},{"N":100000,"act_ms_medyan":81,"act_ms_max":87.5,"yanit_bayt":1709260,"code":"ok","ping_ms":134,"ping_bayt":1709234},{"finish_code":"battle-rejected","finish_ms":90}]}

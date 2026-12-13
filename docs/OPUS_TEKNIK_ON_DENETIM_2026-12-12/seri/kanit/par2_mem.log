@@ -1,0 +1,4 @@
+A_sweep_2sunucu {"kodlar":{"ok":10,"farm-daily-cap":20},"runs":100,"enerji":[999,399],"beklenen_enerji":399,"farm":[0,100],"akce_fark":195900,"yanit_akce":195900,"battles_fark":100,"items":[12,108],"yanit_esya":96}
+B_quickrun_2sunucu {"kodlar":{"ok":1,"hav-cd":29},"zafer":1,"yenilgi":0,"enerji":[999,993],"harcanan":6,"asama_enerji":6,"hav":{"until":1795774800000},"battles_fark":1}
+C_depth_2sunucu {"kodlar":{"ok":4,"no-sweep":16},"runs":40,"depth":[0,40],"depthPrev":40,"enerji":[999,679],"harcanan":320,"beklenen":320,"farm":40}
+D_karisik_2sunucu {"kodlar":{"ok":10,"farm-daily-cap":10,"no-sweep":10},"sweep_runs":100,"start_ok":0,"enerji":[999,399],"son":{"energy":399,"farmRuns":100,"akce":231700,"xp":277200,"lvl":60,"battles":100,"depth":0,"hav":{"until":0},"battle":false,"items":115}}

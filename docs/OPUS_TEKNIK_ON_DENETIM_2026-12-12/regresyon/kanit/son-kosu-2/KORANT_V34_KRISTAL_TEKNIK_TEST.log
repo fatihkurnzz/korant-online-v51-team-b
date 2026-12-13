@@ -1,0 +1,303 @@
+{
+  "checks": 480,
+  "scenarios": 44,
+  "rows": [
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 1,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 1,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 2,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 2,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 9,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 9,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 10,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 10,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 11,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 11,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 12,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 12,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 20,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 20,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 50,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 50,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 100,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "low",
+      "n": 100,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 1,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 1,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 2,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 2,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 9,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 9,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 10,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 10,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 11,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 11,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 12,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 12,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 20,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 20,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 50,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 50,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 100,
+      "failed": false,
+      "waves": 55
+    },
+    {
+      "type": "quota",
+      "br": "high",
+      "n": 100,
+      "failed": true,
+      "waves": 55
+    },
+    {
+      "type": "guard",
+      "br": "low",
+      "f": "ocak"
+    },
+    {
+      "type": "claim_race",
+      "br": "low",
+      "f": "ocak",
+      "claims": 1
+    },
+    {
+      "type": "guard",
+      "br": "low",
+      "f": "sancak"
+    },
+    {
+      "type": "claim_race",
+      "br": "low",
+      "f": "sancak",
+      "claims": 1
+    },
+    {
+      "type": "guard",
+      "br": "high",
+      "f": "ocak"
+    },
+    {
+      "type": "claim_race",
+      "br": "high",
+      "f": "ocak",
+      "claims": 1
+    },
+    {
+      "type": "guard",
+      "br": "high",
+      "f": "sancak"
+    },
+    {
+      "type": "claim_race",
+      "br": "high",
+      "f": "sancak",
+      "claims": 1
+    }
+  ]
+}
+BEKCI KORANT_V34_KRISTAL_TEKNIK_TEST: bitti rc=0 duvar=0.2s cpu=0.0s (sınır 0) load=6.70 8.83 5.20

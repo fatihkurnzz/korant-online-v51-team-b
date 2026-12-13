@@ -1,0 +1,17 @@
+[mem] PASS  quest.claim boss x24 :: {"ok":1,"fark":{"yakut":10},"okLootToplam":{"yakut":10},"kodlar":{"200:claimed":23,"200:ok":1},"s500":0}
+[mem] PASS  quest.bonus x24 :: {"ok":1,"fark":{"yakut":15,"avTok":1},"okLootToplam":{"yakut":15},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0,"avTok":[0,1]}
+[mem] PASS  weekly.claim boss x24 :: {"ok":1,"fark":{"yakut":35},"okLootToplam":{"yakut":35},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0}
+[mem] PASS  weekly.bonus x24 :: {"ok":1,"fark":{"yakut":50},"okLootToplam":{"yakut":50,"seal":1,"charm":1},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0}
+[mem] PASS  monthly.claim collect x24 :: {"ok":1,"fark":{"yakut":80},"okLootToplam":{"yakut":80},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0}
+[mem] PASS  monthly.bonus x24 :: {"ok":1,"fark":{"yakut":150},"okLootToplam":{"yakut":150,"seal":2,"ember":2},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0}
+[mem] PASS  karışık dönem talepleri x39 :: {"ok":13,"fark":{"akce":900,"yakut":140,"energy":25,"san":40,"avTok":1,"toz":60,"st0":3,"st1":1},"okLootToplam":{"energy":25,"st0":3,"akce":900,"yakut":140,"san":40,"st1":1,"dust":60},"kodlar":{"200:ok":13,"200:claimed":26},"s500":0,"okTip":{"0":1,"1":1,"2":1,"3":1,"4":1,"5":1,"6":1,"7":1,"8":1,"9":1,"10":1,"11":1,"12":1},"done":["win","up","break","boss","arena","collect","spin","chest","fish","kesif","all"]}
+[mem] PASS  collection.claim u1 x24 (çantada 1 eşsiz) :: {"ok":1,"fark":{"yakut":15},"okLootToplam":{"yakut":15},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0,"collRew":{"u1":1}}
+[mem] PASS  online.claim i=0 x24 :: {"ok":1,"fark":{"akce":300,"energy":10},"okLootToplam":{"akce":300,"energy":10},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0,"got":[0]}
+[mem] PASS  online.claim i=0|1 karışık x24 :: {"ok":1,"fark":{"akce":300,"energy":10},"okLootToplam":{"akce":300,"energy":10},"kodlar":{"200:ok":1,"200:not-yet":12,"200:claimed":11},"s500":0,"got":[0]}
+[mem] PASS  kesif.claim/cancel/start x24 :: {"ok":12,"fark":{"akce":4321},"okLootToplam":{},"kodlar":{"200:ok":12,"200:no-kesif":6,"200:bad-dur":6},"s500":0,"claimGercek":1,"makbuz":11,"kesifSon":null,"kesifGot":1}
+[mem] PASS  mq.claim m01 x24 :: {"ok":1,"fark":{"akce":300},"okLootToplam":{"akce":300},"kodlar":{"200:ok":1,"200:claimed":23},"s500":0}
+[mem] PASS  quick.skip tok x24 :: {"ok":1,"fark":{"avTok":-1},"okLootToplam":{},"kodlar":{"200:ok":1,"200:hav-nocd":23},"s500":0,"avTok":[1,0]}
+[mem] PASS  quick.run x24 (Hızlı Av) :: {"ok":1,"fark":{"akce":116,"energy":-6,"items":1},"okLootToplam":{"item":1},"kodlar":{"200:ok":1,"200:hav-cd":23},"s500":0,"kazanilan":1,"ilkHata":"hav-cd"}
+[mem] PASS  rank.claim x24 (kapalı) :: {"ok":0,"fark":{},"okLootToplam":{},"kodlar":{"200:closed":24},"s500":0}
+[mem] PASS  clan.claim x24 :: {"ok":1,"fark":{"yakut":20,"st0":3,"st1":2,"st2":1},"okLoot":{"st0":3,"st1":2,"st2":1,"charm":1,"yakut":20,"seal":1},"kodlar":{"200:ok":1,"200:not-done":23},"clanChest":4,"ilkOk":4}
+[mem] sunucu console.error satırı: 0

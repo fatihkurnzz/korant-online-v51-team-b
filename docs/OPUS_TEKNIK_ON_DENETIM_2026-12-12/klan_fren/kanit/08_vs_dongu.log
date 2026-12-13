@@ -1,0 +1,54 @@
+{
+ "ozet": {
+  "acilis": {
+   "sure_sn": 46,
+   "istek": 10,
+   "ort_rps": 0.218,
+   "tepe_1sn": 6,
+   "tepe_5sn": 8,
+   "tip": {
+    "/api/me": 1,
+    "char.select": 1,
+    "char.list": 1,
+    "chat.peek": 3,
+    "mail.list": 1,
+    "notif.peek": 1,
+    "support.badge": 1,
+    "online.tick": 1
+   }
+  },
+  "vs_acik_429_15s": {
+   "sure_sn": 15.5,
+   "istek": 4,
+   "ort_rps": 0.258,
+   "tepe_1sn": 3,
+   "tepe_5sn": 3,
+   "tip": {
+    "codex.stage": 1,
+    "quick.info": 2,
+    "notif.peek": 1
+   }
+  },
+  "vs_kapandi_10s": {
+   "sure_sn": 10.1,
+   "istek": 4,
+   "ort_rps": 0.398,
+   "tepe_1sn": 1,
+   "tepe_5sn": 3,
+   "tip": {
+    "chat.peek": 3,
+    "notif.peek": 1
+   }
+  }
+ },
+ "r429": 2,
+ "r429tip": {
+  "quick.info": 1,
+  "notif.peek": 1
+ },
+ "TOAST": [
+  "Hoş geldin Olcumcu. Elentha Ak Kuleleri seni bekliyor.",
+  "Çok hızlı istek. Biraz yavaşla."
+ ],
+ "err": []
+}

@@ -1,0 +1,373 @@
+{
+  "checks": 1826,
+  "actions": 1638,
+  "rows": [
+    {
+      "type": "deadline",
+      "lvl": 50,
+      "ix": 0,
+      "order": "forward",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 50,
+      "ix": 0,
+      "order": "reverse",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 50,
+      "ix": 0,
+      "order": "race",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 50,
+      "ix": 1,
+      "order": "forward",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 50,
+      "ix": 1,
+      "order": "reverse",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 50,
+      "ix": 1,
+      "order": "race",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 65,
+      "ix": 0,
+      "order": "forward",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 65,
+      "ix": 0,
+      "order": "reverse",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 65,
+      "ix": 0,
+      "order": "race",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 65,
+      "ix": 1,
+      "order": "forward",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 65,
+      "ix": 1,
+      "order": "reverse",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "deadline",
+      "lvl": 65,
+      "ix": 1,
+      "order": "race",
+      "partial": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ],
+      "waves": 2
+    },
+    {
+      "type": "boss",
+      "lvl": 50,
+      "ix": 0,
+      "order": "forward",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 50,
+      "ix": 0,
+      "order": "reverse",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 50,
+      "ix": 0,
+      "order": "race",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 50,
+      "ix": 1,
+      "order": "forward",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 50,
+      "ix": 1,
+      "order": "reverse",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 50,
+      "ix": 1,
+      "order": "race",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 65,
+      "ix": 0,
+      "order": "forward",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 65,
+      "ix": 0,
+      "order": "reverse",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 65,
+      "ix": 0,
+      "order": "race",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 65,
+      "ix": 1,
+      "order": "forward",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 65,
+      "ix": 1,
+      "order": "reverse",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "boss",
+      "lvl": 65,
+      "ix": 1,
+      "order": "race",
+      "winners": [
+        "A",
+        "A"
+      ],
+      "boss": 1
+    },
+    {
+      "type": "cutoff_win",
+      "lvl": 50,
+      "order": "view",
+      "waves": 55,
+      "won": true
+    },
+    {
+      "type": "cutoff_win",
+      "lvl": 50,
+      "order": "claim",
+      "waves": 55,
+      "won": true
+    },
+    {
+      "type": "cutoff_win",
+      "lvl": 50,
+      "order": "race",
+      "waves": 55,
+      "won": true
+    },
+    {
+      "type": "cutoff_win",
+      "lvl": 65,
+      "order": "view",
+      "waves": 55,
+      "won": true
+    },
+    {
+      "type": "cutoff_win",
+      "lvl": 65,
+      "order": "claim",
+      "waves": 55,
+      "won": true
+    },
+    {
+      "type": "cutoff_win",
+      "lvl": 65,
+      "order": "race",
+      "waves": 55,
+      "won": true
+    },
+    {
+      "type": "stale_lobby",
+      "lvl": 50,
+      "closed": true,
+      "award": 0
+    },
+    {
+      "type": "stale_lobby",
+      "lvl": 65,
+      "closed": true,
+      "award": 0
+    }
+  ]
+}
+BEKCI KORANT_V35_KRISTAL_MULTI_ROOM_TEST: bitti rc=0 duvar=2s cpu=1.4s (sınır 0) load=6.89 8.83 5.22

@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: [MemoryStore] TECH01 depo: aynı belgeye eşzamanlı N adet ver:null yazımından TAM biri tutar, belge kazananındır
+ok 1 - [MemoryStore] TECH01 depo: aynı belgeye eşzamanlı N adet ver:null yazımından TAM biri tutar, belge kazananındır
+  ---
+  duration_ms: 3.398605
+  type: 'test'
+  ...
+# Subtest: [MemoryStore] TECH02 depo: aynı jetonla ikinci kayıt token-taken (500 değil); eşzamanlı 10 denemeden tam biri kayıt açar
+ok 2 - [MemoryStore] TECH02 depo: aynı jetonla ikinci kayıt token-taken (500 değil); eşzamanlı 10 denemeden tam biri kayıt açar
+  ---
+  duration_ms: 1.204824
+  type: 'test'
+  ...
+# Subtest: [MemoryStore] TECH01 HTTP: iki sunucuda aynı ada eşzamanlı kayıt → tam bir hesap; kazananın şifresi geçerli, öbürlerininki değil
+ok 3 - [MemoryStore] TECH01 HTTP: iki sunucuda aynı ada eşzamanlı kayıt → tam bir hesap; kazananın şifresi geçerli, öbürlerininki değil
+  ---
+  duration_ms: 2875.094544
+  type: 'test'
+  ...
+# Subtest: [MemoryStore] TECH02 HTTP: aynı hesapta eşzamanlı char.create → 500 yok, yetim kayıt yok, yer sınırı aşılmaz
+ok 4 - [MemoryStore] TECH02 HTTP: aynı hesapta eşzamanlı char.create → 500 yok, yetim kayıt yok, yer sınırı aşılmaz
+  ---
+  duration_ms: 408.529474
+  type: 'test'
+  ...
+# Subtest: [MemoryStore] TECH02 HTTP: char.create ile eşzamanlı char.select → hesap bozulmaz, sonraki char.create çalışır
+ok 5 - [MemoryStore] TECH02 HTTP: char.create ile eşzamanlı char.select → hesap bozulmaz, sonraki char.create çalışır
+  ---
+  duration_ms: 542.140808
+  type: 'test'
+  ...
+# Subtest: [MemoryStore] TECH02 geçmiş bozuk hesap: yarıda kalmış kayıt (next jetonunda, hesaba bağlı değil) silinmeden bağlanır; next alanı olmayan eski belge çalışır
+ok 6 - [MemoryStore] TECH02 geçmiş bozuk hesap: yarıda kalmış kayıt (next jetonunda, hesaba bağlı değil) silinmeden bağlanır; next alanı olmayan eski belge çalışır
+  ---
+  duration_ms: 3.23319
+  type: 'test'
+  ...
+# Subtest: [MemoryStore] TECH09 promosyon: hesap başına bir kez (3 karakter → 1 ödül); eşzamanlı iki karakterde tam bir ödül; eski kullanım kaydı sayılır ve korunur
+ok 7 - [MemoryStore] TECH09 promosyon: hesap başına bir kez (3 karakter → 1 ödül); eşzamanlı iki karakterde tam bir ödül; eski kullanım kaydı sayılır ve korunur
+  ---
+  duration_ms: 1146.213619
+  type: 'test'
+  ...
+# Subtest: [PostgreSQL] TECH01 depo: aynı belgeye eşzamanlı N adet ver:null yazımından TAM biri tutar, belge kazananındır
+ok 8 - [PostgreSQL] TECH01 depo: aynı belgeye eşzamanlı N adet ver:null yazımından TAM biri tutar, belge kazananındır
+  ---
+  duration_ms: 192.90838
+  type: 'test'
+  ...
+# Subtest: [PostgreSQL] TECH02 depo: aynı jetonla ikinci kayıt token-taken (500 değil); eşzamanlı 10 denemeden tam biri kayıt açar
+ok 9 - [PostgreSQL] TECH02 depo: aynı jetonla ikinci kayıt token-taken (500 değil); eşzamanlı 10 denemeden tam biri kayıt açar
+  ---
+  duration_ms: 59.319523
+  type: 'test'
+  ...
+# Subtest: [PostgreSQL] TECH01 HTTP: iki sunucuda aynı ada eşzamanlı kayıt → tam bir hesap; kazananın şifresi geçerli, öbürlerininki değil
+ok 10 - [PostgreSQL] TECH01 HTTP: iki sunucuda aynı ada eşzamanlı kayıt → tam bir hesap; kazananın şifresi geçerli, öbürlerininki değil
+  ---
+  duration_ms: 2530.384511
+  type: 'test'
+  ...
+# Subtest: [PostgreSQL] TECH02 HTTP: aynı hesapta eşzamanlı char.create → 500 yok, yetim kayıt yok, yer sınırı aşılmaz
+ok 11 - [PostgreSQL] TECH02 HTTP: aynı hesapta eşzamanlı char.create → 500 yok, yetim kayıt yok, yer sınırı aşılmaz
+  ---
+  duration_ms: 997.319748
+  type: 'test'
+  ...
+# Subtest: [PostgreSQL] TECH02 HTTP: char.create ile eşzamanlı char.select → hesap bozulmaz, sonraki char.create çalışır
+ok 12 - [PostgreSQL] TECH02 HTTP: char.create ile eşzamanlı char.select → hesap bozulmaz, sonraki char.create çalışır
+  ---
+  duration_ms: 1125.030133
+  type: 'test'
+  ...
+# Subtest: [PostgreSQL] TECH02 geçmiş bozuk hesap: yarıda kalmış kayıt (next jetonunda, hesaba bağlı değil) silinmeden bağlanır; next alanı olmayan eski belge çalışır
+ok 13 - [PostgreSQL] TECH02 geçmiş bozuk hesap: yarıda kalmış kayıt (next jetonunda, hesaba bağlı değil) silinmeden bağlanır; next alanı olmayan eski belge çalışır
+  ---
+  duration_ms: 63.401159
+  type: 'test'
+  ...
+# Subtest: [PostgreSQL] TECH09 promosyon: hesap başına bir kez (3 karakter → 1 ödül); eşzamanlı iki karakterde tam bir ödül; eski kullanım kaydı sayılır ve korunur
+ok 14 - [PostgreSQL] TECH09 promosyon: hesap başına bir kez (3 karakter → 1 ödül); eşzamanlı iki karakterde tam bir ödül; eski kullanım kaydı sayılır ve korunur
+  ---
+  duration_ms: 373.924438
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10542.88416

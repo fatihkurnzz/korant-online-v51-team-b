@@ -1,0 +1,14 @@
+43s giriş adımları {"giris":false,"olustur":true,"olzgo":true,"tkenter":true,"hub":"sancak"}
+44s baslangic heap 21.3 nodes 1145 listeners 191 docs 5 dom 410 canv 2 {"geometries":19,"textures":17,"programs":16,"particles":0,"textureMB":0,"calls":16,"tier":"high"}
+72s pencere_dongu_3 heap 32.5 nodes 1042 listeners 189 docs 4 dom 408 canv 2 {"geometries":21,"textures":24,"programs":17,"particles":0,"textureMB":0,"calls":16,"tier":"high"}
+72s pencere_sonu heap 32.5 nodes 1014 listeners 189 docs 4 dom 408 canv 2 {"geometries":21,"textures":24,"programs":17,"particles":0,"textureMB":0,"calls":16,"tier":"high"}
+133s savaş 1 basladi sonuç true
+137s savas_1 heap 37.0 nodes 1276 listeners 204 docs 4 dom 503 canv 2 {"geometries":25,"textures":40,"programs":21,"particles":0,"textureMB":0,"calls":24,"tier":"high"}
+197s savaş 2 basladi sonuç true
+201s savas_2 heap 37.3 nodes 1324 listeners 204 docs 4 dom 503 canv 2 {"geometries":25,"textures":40,"programs":21,"particles":0,"textureMB":0,"calls":24,"tier":"high"}
+247s savaş 3 basladi sonuç true
+250s savas_3 heap 36.7 nodes 1276 listeners 204 docs 4 dom 503 canv 2 {"geometries":25,"textures":40,"programs":21,"particles":0,"textureMB":0,"calls":24,"tier":"high"}
+312s savaş 4 basladi sonuç true
+315s savas_4 heap 36.7 nodes 1241 listeners 204 docs 4 dom 503 canv 2 {"geometries":25,"textures":40,"programs":21,"particles":0,"textureMB":0,"calls":24,"tier":"high"}
+377s savaş 5 basladi sonuç true
+381s savas_5 heap 36.7 nodes 1292 listeners 204 docs 4 dom 504 canv 2 {"geometries":25,"textures":40,"programs":21,"particles":0,"textureMB":0,"calls":24,"tier":"high"}

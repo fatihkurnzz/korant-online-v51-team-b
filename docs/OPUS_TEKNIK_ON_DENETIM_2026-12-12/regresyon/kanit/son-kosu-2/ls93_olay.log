@@ -1,0 +1,12 @@
+GECTI A: çoklu vuruş — öldürücü vuruştan sonra kalan vuruşlar v93'te kesilir (v92'de son karşılığa düşen rakibe işler)
+GECTI A: ayna çoklu vuruş savaşlarında iki taraf da düşer; v93'te aşırı hasar kıyası simetrik (ilk oynayan lehine değil)
+GECTI B: son karşılıkta bekleyen yanık v93'te işlenmez ve kıyasa eklenmez (v92'de bir tur fazla sayılıyordu)
+GECTI C: son karşılığı tetikleyen vuruşta silah efekti ve kritik yanık v93'te çalışmaz (karşılık verenin öldürücü vuruşuyla aynı)
+GECTI Kalkan son vuruşu kısmen emer: aşırı hasar = net hasar − önceki can (v93)
+GECTI Beraberlik: eşit aşırı hasar D sonucunu verir
+GECTI turnCap: sınıra ulaşılmışken öldürücü vuruş son karşılık tetiklemez (v92 = v93)
+GECTI Evcil hayvan vuruşu son karşılığı tetikler; karşılık eylemi kaldırılmaz (v93)
+GECTI Ters çevrilmiş eşli savaşlar: aynı iki yapılandırma A↔B yer değiştirince son karşılık kıyası ilk oynayana göre simetrik (v93)
+GECTI fork: değerlendirme kopyasında öldürücü olay kuralı gerçek savaşla aynı (kalan vuruş yok, son karşılık var)
+GECTI PvE/çok dalga: v93 kuralı devreye girmez, olaylar v92 ile aynı
+ls93_olay: 11 test GECTI

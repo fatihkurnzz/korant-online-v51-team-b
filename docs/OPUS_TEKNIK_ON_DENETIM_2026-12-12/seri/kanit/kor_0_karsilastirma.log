@@ -1,0 +1,3 @@
+env_DD_KOR "0"
+3_kor_varsayilan {"duz":{"status":200,"acts_dizi":false,"nz_dizi":false,"istemci_listesiyle_finish":"ok(winner=true)"},"arg_kor0":{"status":200,"acts_dizi":false,"nz_dizi":false,"istemci_listesiyle_finish":"ok(winner=true)"},"arg_korfalse_dev":{"status":200,"acts_dizi":false,"nz_dizi":false,"istemci_listesiyle_finish":"ok(winner=true)"},"baslik":{"status":200,"acts_dizi":false,"nz_dizi":false,"istemci_listesiyle_finish":"ok(winner=true)"},"sorgu":{"status":200,"acts_dizi":false,"nz_dizi":false,"istemci_listesiyle_finish":"ok(winner=true)"}}
+RC=0

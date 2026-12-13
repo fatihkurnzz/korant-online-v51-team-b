@@ -1,0 +1,131 @@
+TAP version 13
+# Subtest: H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir
+ok 1 - H1 sabit nokta ve eski kayıt taşması, prototip ile bire bir
+  ---
+  duration_ms: 6.503701
+  type: 'test'
+  ...
+# Subtest: H1 eşit katkı ve geçerli katılımın pozitif tabanı
+ok 2 - H1 eşit katkı ve geçerli katılımın pozitif tabanı
+  ---
+  duration_ms: 0.408801
+  type: 'test'
+  ...
+# Subtest: H1 eski eşik negatif kontrolü
+ok 3 - H1 eski eşik negatif kontrolü
+  ---
+  duration_ms: 0.76593
+  type: 'test'
+  ...
+# Subtest: H1 yuvarlamasız getiri tüm geçerli aralıkta içbükey
+ok 4 - H1 yuvarlamasız getiri tüm geçerli aralıkta içbükey
+  ---
+  duration_ms: 72.946518
+  type: 'test'
+  ...
+# Subtest: H1 sabit nokta monotonluğu, eşik geçişi ve yarım alt birim hata sınırı
+ok 5 - H1 sabit nokta monotonluğu, eşik geçişi ve yarım alt birim hata sınırı
+  ---
+  duration_ms: 217.756435
+  type: 'test'
+  ...
+# Subtest: gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş
+ok 6 - gerçek baskında bölünmüş kayıt ve eski kz bulunmayan savaş
+  ---
+  duration_ms: 153.563581
+  type: 'test'
+  ...
+# Subtest: 1) personal kaynağı sabit nokta ve eski/yeni taşma korunumu
+ok 7 - 1) personal kaynağı sabit nokta ve eski/yeni taşma korunumu
+  ---
+  duration_ms: 0.865922
+  type: 'test'
+  ...
+# Subtest: 2) raid_mail botsuz baraj 0/2/7 ve katılımsız ret
+ok 8 - 2) raid_mail botsuz baraj 0/2/7 ve katılımsız ret
+  ---
+  duration_ms: 26.659205
+  type: 'test'
+  ...
+# Subtest: 3) monthly, depth, nobet, drops yasal Köz kaynakları ve tekrar koruması
+ok 9 - 3) monthly, depth, nobet, drops yasal Köz kaynakları ve tekrar koruması
+  ---
+  duration_ms: 211.56684
+  type: 'test'
+  ...
+# Subtest: 4) akin gerçek savaşta <500 ve >=500 Köz sınırı + günlük 3 hak
+ok 10 - 4) akin gerçek savaşta <500 ve >=500 Köz sınırı + günlük 3 hak
+  ---
+  duration_ms: 162.676959
+  type: 'test'
+  ...
+# Subtest: 5) örs (anvil.upgrade) Köz kuralları: harcamasız, ×1.2, +5 taban ve +10 tavan
+ok 11 - 5) örs (anvil.upgrade) Köz kuralları: harcamasız, ×1.2, +5 taban ve +10 tavan
+  ---
+  duration_ms: 5.532773
+  type: 'test'
+  ...
+# Subtest: 6) kısa canlı EKONOMI_65 XP ve cüzdan korunumu duman testi (DAYS=45, TIERS=3)
+ok 12 - 6) kısa canlı EKONOMI_65 XP ve cüzdan korunumu duman testi (DAYS=45, TIERS=3)
+  ---
+  duration_ms: 15156.386855
+  type: 'test'
+  ...
+# Subtest: 7) canlı 65 günlük Normal rota defter testi (low, TIERS=0, H1_ROUTE_ONLY=1)
+ok 13 - 7) canlı 65 günlük Normal rota defter testi (low, TIERS=0, H1_ROUTE_ONLY=1)
+  ---
+  duration_ms: 12309.725421
+  type: 'test'
+  ...
+# {"successful_final_floor":["sur","agu","otaci","bozan","alaz","boran","nisanci","yaran"]}
+# Subtest: aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+ok 14 - aylık 6/6 gerçek işlemi iki Köz verir ve yineleme reddedilir
+  ---
+  duration_ms: 6.791282
+  type: 'test'
+  ...
+# Subtest: son Yeraltı Ocağı katı ve gerçek nihaî ödül
+ok 15 - son Yeraltı Ocağı katı ve gerçek nihaî ödül
+  ---
+  duration_ms: 281.409331
+  type: 'test'
+  ...
+# Subtest: botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+ok 16 - botsuz baraj 0/2/7, Kristal ve düşüm kaynakları gerçek tablolarda
+  ---
+  duration_ms: 46.747
+  type: 'test'
+  ...
+# Subtest: eski Köz bakiyesi ve seri kayıt dönüşleri tam korunur
+ok 17 - eski Köz bakiyesi ve seri kayıt dönüşleri tam korunur
+  ---
+  duration_ms: 10.183668
+  type: 'test'
+  ...
+# Subtest: exponential: pozitif taban, azalan getiri ve rol eşitliği
+ok 18 - exponential: pozitif taban, azalan getiri ve rol eşitliği
+  ---
+  duration_ms: 0.84837
+  type: 'test'
+  ...
+# Subtest: rational: pozitif taban, azalan getiri ve rol eşitliği
+ok 19 - rational: pozitif taban, azalan getiri ve rol eşitliği
+  ---
+  duration_ms: 0.376403
+  type: 'test'
+  ...
+# Subtest: gerçek baskın ve yeniden oynatma katkısı sabit nokta prototipinde kullanılır
+ok 20 - gerçek baskın ve yeniden oynatma katkısı sabit nokta prototipinde kullanılır
+  ---
+  duration_ms: 4838.703316
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28403.553955

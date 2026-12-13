@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ 100000000
+- 99999840
+
+    at eq (file:///tmp/claude-0/s/123195740413/scratchpad/k-kos/_opus_denetim/mut/test/kabul/a01/TESTLER/KORANT_V22_ORS_TEST.mjs:4:70)
+    at file:///tmp/claude-0/s/123195740413/scratchpad/k-kos/_opus_denetim/mut/test/kabul/a01/TESTLER/KORANT_V22_ORS_TEST.mjs:18:357 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 100000000,
+  expected: 99999840,
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
+RC=1

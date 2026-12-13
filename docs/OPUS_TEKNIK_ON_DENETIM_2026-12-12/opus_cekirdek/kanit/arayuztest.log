@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /tmp/claude-0/s/123195740413/scratchpad/k-unity/unity/tools/ArayuzTest/ArayuzTest.csproj (in 5.73 sec).
+  ArayuzTest -> /tmp/claude-0/s/123195740413/scratchpad/k-unity/unity/tools/ArayuzTest/bin/Release/net8.0/ArayuzTest.dll
+Test run for /tmp/claude-0/s/123195740413/scratchpad/k-unity/unity/tools/ArayuzTest/bin/Release/net8.0/ArayuzTest.dll (.NETCoreApp,Version=v8.0)
+Microsoft (R) Test Execution Command Line Tool Version 17.8.1 (x64)
+Copyright (c) Microsoft Corporation.  All rights reserved.
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   133, Skipped:     0, Total:   133, Duration: 1 s - ArayuzTest.dll (net8.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

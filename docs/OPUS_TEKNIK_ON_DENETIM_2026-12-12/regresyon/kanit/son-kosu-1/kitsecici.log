@@ -1,0 +1,7 @@
+GECTI v1, dondurulmuş koşucunun satır içi puanlayıcısıyla 54×8×2 hücrede birebir aynı
+GECTI v2 rahip dışı altı uzmanlıkta v1 ile aynı (kapsam dışı değişiklik yok)
+GECTI v2 yasal ve işlevli: yalnız açık yetenek, tekrar yok, ≤5 yuva, açıksa asgari saldırı, şifa tavanı, işlevsiz düz şifa yok
+GECTI belirlenimci: aynı girdi aynı kit; girdi sırası sonucu değiştirmez
+GECTI bilinmeyen sürüm reddedilir; ürün sürümü kayıtlı (botParty kit alanı)
+GECTI ürün botu (botDuelBuild) ile tek kaynak aynı kiti üretir
+kitsecici: 6 test GECTI

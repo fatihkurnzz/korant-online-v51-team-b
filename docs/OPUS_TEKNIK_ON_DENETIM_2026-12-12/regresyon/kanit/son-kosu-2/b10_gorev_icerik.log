@@ -1,0 +1,11 @@
+GECTI klan görevi (m15) hiçbir görevin önkoşulu değil ve zorunlu yolda değil
+GECTI klansız oyuncu 63 görevin hepsini sırayla alabilir (yalnız m15 kalır)
+GECTI olumsuz denetim: m15 yeniden m25/m56 önkoşulu yapılırsa zincir kilitlenir (denetim gerçekten ölçüyor)
+GECTI ters bağımlılık yok: hiçbir görev daha ileri bölümdeki bir göreve bağlı değil (m24 ← m28 kalktı)
+GECTI m03 2. seviyede yapılabilir: stat puanı dağıtmak sayılır (yetenek ağacı 10. seviyede açılır)
+GECTI Kristal Nöbeti savaşında kesilen türler Ansiklopedi’ye yazılır; akçe dışında ödül kuralı değişmez
+GECTI eşya kaynakları: 149 eşsizin hepsinin gerçek kaynağı var; Paper → tezgâh, ejder eşsizleri → Mühürlü Oda
+GECTI Tavşan (savaşılmayan görsel yaratık) Ansiklopedi listesinde ve başarım tavanında sayılmaz; listelenen her tür bir savaşta karşılaşılabilir
+GECTI öğretici: çubuk adımı iksir içmeden de tamamlanır (kazanılan çubuk savaşı yeter); iksir kilidi yalnız can/mana düşükken
+GECTI öğretici çubuk adımı: "yuvalar seviye atladıkça açılır" cümlesi aynı savaşın balonlarında yalnız bir kez geçer (tekrar eden metin)
+b10_gorev_icerik: 10 denetim GEÇTİ

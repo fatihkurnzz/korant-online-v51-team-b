@@ -1,0 +1,34 @@
+# CAP70/100 karar izi (bd6491ac) 2026-12-13T16:36:36Z
+
+### A1. Hedefin tanımı ve referans politika (kaynaklardan)
+
+| Kaynak | Söylediği |
+|---|---|
+| `korant_src/TUM/GIRDILER/fable_teslim/00_V50_FABLE_NIHAI_HEDEFLER.md` §2 K-07 | "yoğun aktif 65. seviye referans hedefleri **40/36/32/28 gün**" |
+| aynı belge §5 | "65 tavan … **70/100 günlük kapasite** … premium XP %0/10/27/47 … Bronz 500 Yakut" |
+| `KORANT_V51_B1_XP_EKONOMI_HAM_KAYITLAR_VE_ADAY.zip` → `00_RAPOR_VE_ENTEGRASYON_TALIMATI.md` | Korunan sabitler: "**100 farm üst sınırı, 70 farm referans davranışı**"; tablo başlığı "70 Farm Referans & 100 Farm Üst Sınır"; doğrulama komutu `XP_POLICY.mjs … POLICY_CAP=70` |
+| `KORANT_V51_FABLE_BIRLESIK_MEKANIK_NIHAI_TESLIM_TUR46.zip` → `NEON_TESLIM/00_TESLIM.md` | "70 ve 100 kapasiteyi aynı güne zorlamak için hiçbir XP/premium/limit katsayısı değiştirilmedi"; "70 kapasitedeki 32 mevcut defter aynen korunur" |
+| `shared/content.js` R16/R20 notları | "R13 70 entries / 80% wins / two full chests"; "R20: mixed 70-entry / 80% conditional calibration" |
+| `KORANT_V51_A02_GPT_ICERIK_VE_XP_KONTROL.zip` → `00_A02_DEVIR.md` | XP pilotu "dört oturum/gün … Hedef 40/36/32/28. K07 kabul açık" |
+| `test/pve/XP_POLICY.mjs` (TUR46, değiştirilmedi) kapsam metni | 4 oturum/gün (6 saat arayla), enerji ya da günlük sınır bitene kadar; sınır aşaması önce, sonra son 12 sonuca göre beklenen XP/enerji en yüksek tekrar; günde bir Avcı Seferi; silah +5 hedefi; sandık; dönem görevleri; Bronz ilk uygun oturumda Yakut'la; NPC eşyası, dünya görevi, PvP, pazar, gerçek ödeme yok |
+
+**Sonuç:** hedefin tanımı, `XP_POLICY.mjs` ile **POLICY_CAP = 70** (günde en çok 70 bölge girişi; 4 oturum) "yoğun aktif oyuncu"
+politikasıdır; 100 giriş üst sınır/duyarlılık senaryosudur. Kaynaklardaki "%80 zafer" bir ayar notudur (R13–R20); politika
+zaferi dayatmaz, gerçek savaş sonucunu kullanır (ölçülen tekrar zafer oranı ~%99). Bu tanım sonuca bakılmadan seçildi.
+Kademe = premium kademesi (0 Normal, 1 Bronz: Yakut'la, 2 Gümüş / 3 Platin: benzetimde yerel `applyPurchase`, gerçek ödeme yok).
+
+### A2. Eğri değişikliği (R20 → R21)
+
+`content.js`: `XP_CURVE_R21[L] = round(XP_CURVE_R20[L] × (1 + 0,04 × (L − 20) / 44))`, yalnız **Sv 21–64**; Sv 1–20 ve 65 aynen.
+-- FABLE_TUM_HATALAR.json:225
+   "bulgu": "65. seviye süresi (referans politika XP_POLICY POLICY_CAP=70 = günde 70 giriş, 4 oturum; kaynak V50 K-07 + B1 '70 farm referans'): R20 eğrisiyle 38,1 / 35,8 / 30,3 / 27,0 gün (hedef 40/36/32/28; sapma −1,9 / −0,2 / −1,7 / −1,0); uzmanlıklar arası yayılım 3–5 gün.",
+-- KOZ_KATKI_SISTEMI.md:146
+**Ölçüm.** `test/pve/EKONOMI_65.mjs` (XP_POLICY referans politikası, günde 70 giriş, 65 gün, 8 uzmanlık × 4 kademe, tohum 968000001)
+-- content.js:129
+export const ENERGY = { max: 120, regenMs: 205714, levelUpBonus: 120, dailyBattleCap: 100 };
+-- XP_POLICY.mjs:5 (varsayılan)
+const policyCap=Number(process.env.POLICY_CAP||100);assert(Number.isInteger(policyCap)&&policyCap>=1&&policyCap<=100);const seedOffset=Number(process.env.SEED_OFFSET||0);const start=Date.parse('2026-1
+-- koordinasyon N2-05
+24:N2-05: dört XP hedefi 40/36/32/28 ±1 ve POLICY_CAP=100; +120 mevcut enerjiye eklemeli kullanıcı kuralı, Bronz %13. Bilinen FAIL'leri kör tekrar etme; eksik meşru senaryo ve koşucu tutarlılığı.
+-- blob
+91b2479f1a9f72307f3e220aeaf90ae2ffb28f76

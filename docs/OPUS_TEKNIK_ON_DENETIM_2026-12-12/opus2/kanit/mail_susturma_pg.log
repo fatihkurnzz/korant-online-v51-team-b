@@ -1,0 +1,48 @@
+{
+ "tur": "pg",
+ "taban": {
+  "mail": "ok",
+  "pm": "ok",
+  "Bposta": 1
+ },
+ "susturma": {
+  "admin": 200,
+  "chatF": "muted",
+  "pm": "muted",
+  "mail": "ok",
+  "Bpostaya_ulasti": 1,
+  "seri": {
+   "ok": 12
+  }
+ },
+ "engel": {
+  "block": "ok",
+  "pm": "blocked",
+  "mail": "ok",
+  "Bpostaya_ulasti": 1,
+  "Blistede_Cden": 1
+ },
+ "yeniHesap": {
+  "chatP": {
+   "ok": 6
+  },
+  "mail": {
+   "ok": 6
+  }
+ },
+ "spamPosta": {
+  "kodlar": [
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok",
+   "ok"
+  ],
+  "sonraChatF": "ok"
+ },
+ "hatalar": []
+}
+RC=0

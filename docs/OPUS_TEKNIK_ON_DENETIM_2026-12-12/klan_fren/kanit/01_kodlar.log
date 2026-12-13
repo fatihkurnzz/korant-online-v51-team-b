@@ -1,0 +1,122 @@
+clan.kick U(A) | ok :: R,Y
+clan.kick U(A) | no-perm :: K,U,U2,UC
+clan.kick U(A) | no-member :: R2,RC
+clan.kick U(A) | no-clan :: N
+clan.kick K(A) | ok :: R,Y
+clan.kick K(A) | no-perm :: K,U,U2,UC
+clan.kick K(A) | no-member :: R2,RC
+clan.kick K(A) | no-clan :: N
+clan.kick Y(A) | ok :: R
+clan.kick Y(A) | bad-target :: Y
+clan.kick Y(A) | no-perm :: K,U,U2,UC
+clan.kick Y(A) | no-member :: R2,RC
+clan.kick Y(A) | no-clan :: N
+clan.kick R(A) | bad-target :: R
+clan.kick R(A) | no-perm :: Y,K,U,U2,UC
+clan.kick R(A) | no-member :: R2,RC
+clan.kick R(A) | no-clan :: N
+clan.kick U2(B) | no-member :: R,Y,RC
+clan.kick U2(B) | no-perm :: K,U,U2,UC
+clan.kick U2(B) | ok :: R2
+clan.kick U2(B) | no-clan :: N
+clan.kick UC(C,müttefik) | no-member :: R,Y,R2
+clan.kick UC(C,müttefik) | no-perm :: K,U,U2,UC
+clan.kick UC(C,müttefik) | ok :: RC
+clan.kick UC(C,müttefik) | no-clan :: N
+clan.rank U→kidemli | ok :: R,Y
+clan.rank U→kidemli | no-perm :: K,U,U2,UC
+clan.rank U→kidemli | no-member :: R2,RC
+clan.rank U→kidemli | no-clan :: N
+clan.rank U→yardimci | ok :: R
+clan.rank U→yardimci | no-perm :: Y,K,U,U2,UC
+clan.rank U→yardimci | no-member :: R2,RC
+clan.rank U→yardimci | no-clan :: N
+clan.rank U→reis | bad-rank :: R,Y,R2,RC
+clan.rank U→reis | no-perm :: K,U,U2,UC
+clan.rank U→reis | no-clan :: N
+clan.rank Y→uye | ok :: R
+clan.rank Y→uye | no-perm :: Y,K,U,U2,UC
+clan.rank Y→uye | no-member :: R2,RC
+clan.rank Y→uye | no-clan :: N
+clan.rank R→uye (reisi düşür) | no-perm :: R,Y,K,U,U2,UC
+clan.rank R→uye (reisi düşür) | no-member :: R2,RC
+clan.rank R→uye (reisi düşür) | no-clan :: N
+clan.rank kendini→yardimci | no-perm :: R,Y,K,U,R2,U2,RC,UC
+clan.rank kendini→yardimci | no-clan :: N
+clan.rank U2(B)→kidemli | no-member :: R,Y,RC
+clan.rank U2(B)→kidemli | no-perm :: K,U,U2,UC
+clan.rank U2(B)→kidemli | ok :: R2
+clan.rank U2(B)→kidemli | no-clan :: N
+clan.transfer →U(A) | ok :: R
+clan.transfer →U(A) | no-perm :: Y,K,U,U2,UC
+clan.transfer →U(A) | no-member :: R2,RC
+clan.transfer →U(A) | no-clan :: N
+clan.transfer →kendisi | bad-target :: R,R2,RC
+clan.transfer →kendisi | no-perm :: Y,K,U,U2,UC
+clan.transfer →kendisi | no-clan :: N
+clan.transfer →U2(B) | no-member :: R,RC
+clan.transfer →U2(B) | no-perm :: Y,K,U,U2,UC
+clan.transfer →U2(B) | ok :: R2
+clan.transfer →U2(B) | no-clan :: N
+clan.settings open | ok :: R,Y,R2,RC
+clan.settings open | no-perm :: K,U,U2,UC
+clan.settings open | no-clan :: N
+clan.settings notice | ok :: R,Y,R2,RC
+clan.settings notice | no-perm :: K,U,U2,UC
+clan.settings notice | no-clan :: N
+clan.banner | ok :: R,R2,RC
+clan.banner | no-perm :: Y,K,U,U2,UC
+clan.banner | no-clan :: N
+clan.hqup talim | ok :: R,Y,R2,RC
+clan.hqup talim | no-perm :: K,U,U2,UC
+clan.hqup talim | no-clan :: N
+clan.hunt diff1 | ok :: R,Y,K,R2,RC
+clan.hunt diff1 | no-perm :: U,U2,UC
+clan.hunt diff1 | no-clan :: N
+clan.accept N2 (A başvurusu) | ok :: R,Y,K
+clan.accept N2 (A başvurusu) | no-perm :: U,U2,UC
+clan.accept N2 (A başvurusu) | no-apply :: R2,RC
+clan.accept N2 (A başvurusu) | no-clan :: N
+clan.accept N3 (B başvurusu) | no-apply :: R,Y,K,RC
+clan.accept N3 (B başvurusu) | no-perm :: U,U2,UC
+clan.accept N3 (B başvurusu) | ok :: R2
+clan.accept N3 (B başvurusu) | no-clan :: N
+clan.reject N2 | ok :: R,Y,K
+clan.reject N2 | no-perm :: U,U2,UC
+clan.reject N2 | no-apply :: R2,RC
+clan.reject N2 | no-clan :: N
+clan.invite T | ok :: R,Y,K,R2,RC
+clan.invite T | no-perm :: U,U2,UC
+clan.invite T | no-clan :: N
+clan.invite O (öbür ırk) | bad-target :: R,Y,K,R2,RC
+clan.invite O (öbür ırk) | no-perm :: U,U2,UC
+clan.invite O (öbür ırk) | no-clan :: N
+clan.mail | ok :: R,R2,RC
+clan.mail | not-leader :: Y,K,U,U2,UC
+clan.mail | no-clan :: N
+clan.donate 1000 | ok :: R,Y,K,U,R2,U2,RC,UC
+clan.donate 1000 | no-clan :: N
+clan.leave | ok :: R,Y,K,U,R2,U2,RC,UC,N
+clan.view | ok :: R,Y,K,U,R2,U2,RC,UC
+clan.view | no-clan :: N
+clan.unapply A (N2 değil) | no-apply :: R,Y,K,U,R2,U2,RC,UC,N
+clan.decline B-daveti (davet yok) | no-invite :: R,Y,K,U,R2,U2,RC,UC,N
+ally.invite B | ok :: R,Y,RC
+ally.invite B | no-perm :: K,U,U2,UC
+ally.invite B | no-clan :: R2,N
+ally.accept B (teklif yok) | has-ally :: R,Y,RC
+ally.accept B (teklif yok) | no-perm :: K,U,U2,UC
+ally.accept B (teklif yok) | no-invite :: R2
+ally.accept B (teklif yok) | no-clan :: N
+ally.decline B | ok :: R,Y,R2,RC
+ally.decline B | no-perm :: K,U,U2,UC
+ally.decline B | no-clan :: N
+ally.leave | ok :: R,Y,RC
+ally.leave | no-perm :: K,U,U2,UC
+ally.leave | no-ally :: R2
+ally.leave | no-clan :: N
+hisar.view | ok :: R,Y,K,U,R2,U2,RC,UC
+hisar.view | no-clan :: N
+help.ask (iş yok) | no-job :: R,Y,K,U,R2,U2,RC,UC
+help.ask (iş yok) | no-clan :: N
+hqup akce: R:0:1000000,985000 Y:0:1000000,985000 K:0:1000000,1000000 U:0:1000000,1000000 R2:0:1000000,1000000 U2:0:1000000,1000000 RC:0:1000000,1000000 UC:0:1000000,1000000 N:0:1000000,1000000

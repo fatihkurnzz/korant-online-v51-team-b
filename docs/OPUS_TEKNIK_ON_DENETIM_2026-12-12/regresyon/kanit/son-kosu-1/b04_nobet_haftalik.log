@@ -1,0 +1,8 @@
+GECTI tavan sabiti: haftada 1 tam sandık
+GECTI haftanın ilk sandığı tam: Köz sandık içeriği kadar gelir (H1 sözleşmesi: Mavi 3, Yeşil 1)
+GECTI aynı haftada kazanılan 2. ve 3. sandık: yalnız akçe (Köz, Yakut, taş, mühür artmaz) — tavan kalkarsa bu denetim kalır
+GECTI yeni haftada hak yenilenir: sandık yeniden tam
+GECTI sandığı sonraki haftaya saklamak ek hak vermez (hafta = nöbetin başladığı hafta)
+GECTI pencere sandığın tam mı akçe mi olacağını claim ile aynı kuralla söyler (chest.full; hafta = nöbetin haftası)
+GECTI kayıt: p.nobetW son haftayı ve kullanılan hakkı tutar
+b04_nobet_haftalik: 7 denetim GEÇTİ

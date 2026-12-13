@@ -1,0 +1,110 @@
+# HEAD=a7c47dbda619c228e6f30ae842f045064b09c36d tarih=2026-12-13T16:31:15Z
+## 1. GOREV_TAKIP.json geçmişi (tüm dallar)
+838032c7fb0c1309d8942c4b77d17b9a8b303c00 2026-12-12 Claude REV04: Yapıt 1797114528-93ca kanıtı ve görev takip kaydı (independent_acceptance/p8_ready false)
+eb1fa2cdae5089e399e0e037e68ddee9a212a49d 2026-12-11 Claude Aşama II: Yapıt 1796984112-afeb kanıtı ve kayıtlar
+f3ee2bf76c813a423b8c4066ef9edfe04fe79d3f 2026-12-11 Claude Aşama II: Yapıt 1796973314-fafc kanıtı ve kayıtlar
+37f022ee2cab4daa75067919393ddb2434c3a311 2026-12-11 Claude Aşama II: Yapıt 1796964634-6df3 kanıtı ve kayıtlar
+cdf90eaaf0cba4772839a0866dc1233f8f26d264 2026-12-11 Claude Yapıt 1796959959-acfb (ee92c7c): doğrulama kanıtları ve kayıtlar
+3ff7b929cd2bc828aa3ddc2db5aeef5d03645af5 2026-12-11 Claude Aşama II durum kaydı, Yapıt 1796957956-962b kanıtları
+0b6a0457f7739692f492c2de84a7c4b20636a6fc 2026-12-11 Claude Kullanıcı kararı: Keşif XP versin ama az → xpShare 0,02 korunur, k4x4 kademe 2'deki 0,05 günlük aşım kabul
+11f3b8ec27649f73105f589b650da30dced0c152 2026-12-11 Claude Aşama I kapanış kaydı tamamlandı; R23 Keşif ayar turu 1 (11/12, 0,05 gün) kanıtı; ara Yapıt 1796947912-76c5 yayında
+eddcef8587c7a569038c27aab3a80f4498aec553 2026-12-10 Claude Yapıt: bilgi bandı olan VS ekranlarında orta sütun sıkıştırması; doğrulama kanıtı (7/7) ve teslim kaydı güncellendi (yayın 1796904487-7e6f)
+005cf4e9451b8c39f50634f96279cd01696a6fcd 2026-12-10 Claude Teslim kaydı gün sonu eki: aday 76e28d4, Yapıt 1796896268-5562, açık kalanlar
+74604d552d377d8382c72f78048f648e80f57ad6 2026-12-10 Claude Keşif: süre ağırlıkları tersine çevrildi (kısa keşif saatlik daha cazip; kullanıcı kararı)
+2e058547cd3f1f54e41c9d5b6cb8c8fb50b49d1c 2026-12-10 Claude Teslim kaydı: Bronz XP tam koşu sonucu, HUD eylem bağı testi, açık kalanlar
+ae81f39f8e6fc26d27b8f4ca436895d54be27077 2026-12-09 fatihkurnzz docs: R28 kullanici istisnasi ile kapali; son Fable/P8 karari
+11c100813cee58c8f7c11c6a8964ca15facedae0 2026-12-09 Claude Güncel durum kaydı (§8): uygulananlar, ölçüm kapıları, açık kalanlar; B4 yükleme ölçümü
+f94b744e840c5d1a7b09d81c418ac21df2ad5264 2026-12-09 Claude R28/R29: kullanıcı kararı kaydı (yeni tur yok, kapı açık); görev takibi güncellendi
+fdf64a2460adb3009f7c875a0b1685da04565aa1 2026-12-09 Claude Takip/devir kayıtları: T2 FAIL (R28 0, R29 3), Opus+GPT birleşimi KIT_URUN=1, yeni aday 72eb36e
+a2c04e99073f235888d08df3664f9b294c990315 2026-12-08 Claude Faz 3-7: GPT REV04 deneme birleşimi, P7-A PG16, B4, B5, yapıt paritesi; B6-Ara/P7 dondurma (P8 öncesi dur)
+a5cd69357bbbfe445de8f50bcb721fbda3b9211f 2026-12-08 Claude Faz 2 kapanış: canlı doğrulama 21/21, Tur17 12/12, yapıt 511 dosya; Madde 24-25 şerhli BLOCKED
+a00c7c493d0ef5cbb96bc2e474d0be5e7846a6ef 2026-12-08 zSARI-stack Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi
+0335b170920fbf8bf98beed482fa1de73cf7b109 2026-12-08 zSARI-stack Faz 1: B3 gorsel/ses/animasyon/savas-O gelistirici kanitlari, Tur 17 duzeltmeleri ve GitHub devir hazirligi
+40a059d4367711a120ff1e65d1b50568ce6f8de9 2026-12-08 zSARI-stack devir(neon): K1-K4 etkinlestirme, ortam dogrulama, Orchestrator kurallari ve kalici takip kayitlari
+## 2. İlk sürüm (40a059d4) alanları: id/status/evidence/source_sha/independent_acceptance — tanım alanı var mı?
+items 105 alanlar ['evidence', 'id', 'independent_acceptance', 'source_sha', 'status']
+838032c7 items 106 alanlar ['evidence', 'id', 'independent_acceptance', 'note', 'source_sha', 'status']
+## 3. Kaynak paket adı (Git dışı yol)
+8:- Paket: `/home/antigravity/KORANT_V51_NEON_ANTIGRAVITY_NIHAI_DEVIR.zip`
+10:- **Manifest Doğrulaması:** `KORANT_V51_NEON_ANTIGRAVITY_NIHAI_DEVIR.zip` → `SHA256SUMS.txt` 12/12 `OK` (`/home/antigravity/korant-kanit/00_manifest_dogrulama.txt`).
+15:- **Sonraki Adım:** Faz 1 (Madde 1–20: P35 özgün 1536×864 referansını geri kur, Kristal Nöbeti E/K, Yetenekler Ağaç E/K, Kragmir 4 ganimet zafer düğmesi, Onaylı Diyar Haritası, 412×915 ve B3 takip/A/V/kapanış/varlık doğrulamaları).
+17:  - Opus R28/R29 T1 (`b2d08761`) `in_progress` (Madde 41–53 dış teslim bekleniyor).
+## 4. 71-106 'Madde' atıfları (Neon takip commit'leri)
+005cf4e9:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+005cf4e9:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+005cf4e9:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+0335b170:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:31:Madde 71–105): P7-A PostgreSQL + sunucu güvenlik/yük testleri → Boş VM'de B4 performans ölçümleri 
+0b6a0457:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+0b6a0457:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+0b6a0457:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+11c10081:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+11c10081:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+11c10081:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:48:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+11f3b8ec:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+11f3b8ec:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+11f3b8ec:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+2e058547:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+2e058547:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+2e058547:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+37f022ee:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+37f022ee:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+37f022ee:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+3ff7b929:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+3ff7b929:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+3ff7b929:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+74604d55:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+74604d55:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+74604d55:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+838032c7:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+838032c7:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+838032c7:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+a00c7c49:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+a00c7c49:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:40:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+a2c04e99:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+a2c04e99:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+a2c04e99:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:44:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+a5cd6935:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+a5cd6935:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:42:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+ae81f39f:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+ae81f39f:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+ae81f39f:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:48:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+cdf90eaa:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+cdf90eaa:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+cdf90eaa:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+eb1fa2cd:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+eb1fa2cd:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+eb1fa2cd:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+eddcef85:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+eddcef85:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+eddcef85:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+f3ee2bf7:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+f3ee2bf7:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+f3ee2bf7:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:50:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+f94b744e:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+f94b744e:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+f94b744e:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:48:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+fdf64a24:docs/B_KOORDINASYON/kanit_neon/CLAUDE_FABLE_DEVIR_PROMPTU.md:40:Madde 71–105):
+fdf64a24:docs/B_KOORDINASYON/kanit_neon/FAZ4_P7A_RAPOR.md:1:Madde 71–80 kapsamı)
+fdf64a24:docs/B_KOORDINASYON/kanit_neon/KALDIGIM_YER.md:46:Madde 71–105):** P7-A gerçek PG16 (`55432`) sunucu/yük/güvenlik testleri → Boş VM'de B4 performans m
+## 5. Tüm geçmişte dosya adı taraması
+docs/B_KOORDINASYON/GOREV_106_OZGUN_KANIT_SICILI_2026-12-13.csv
+docs/B_KOORDINASYON/KORANT_V51_BATU_NIHAI_DEVIR_2.md
+docs/B_KOORDINASYON/V51_FABLE_REV04_NIHAI_DEVIR_2026-12-12.md
+docs/B_KOORDINASYON_ROL/codex/b3-test-hazirlik/pilot/P35-029_sancak_412x915_en_base/av-frames/000106.jpg
+## 6. Pickaxe 'Madde 71' / 'Madde 81' / 'Madde 91' / 'Madde 101' (tüm dallar)
+-- Madde 71
+a2c04e99 2026-12-08 Faz 3-7: GPT REV04 deneme birleşimi, P7-A PG16, B4, B5, yapıt paritesi; B6-Ara/P7 dondurma (P8 öncesi dur)
+a00c7c49 2026-12-08 Faz 2 ara checkpoint: urun/ses/EN/paket dogrulamasi ve Claude Fable GitHub devir paketi
+0335b170 2026-12-08 Faz 1: B3 gorsel/ses/animasyon/savas-O gelistirici kanitlari, Tur 17 duzeltmeleri ve GitHub devir hazirligi
+-- Madde 81
+-- Madde 91
+-- Madde 101
+-- Madde 105
+## 7. Numaralı liste adayları (106 satırlı tablo/numaralı liste var mı)
+docs/B_KOORDINASYON/B6_ARA_DEVIR_SERHLI.md @44a0c7a2 numarali_satir=24 en_buyuk_no=7
+docs/B_KOORDINASYON/KORANT_V51_BATU_NIHAI_DEVIR_2.md @bf958c0a numarali_satir=6 en_buyuk_no=6
+docs/B_KOORDINASYON/KORANT_ONLINE_V51_NIHAI_PLAN_VE_KABUL_REV04_SON.md @1cdc886a numarali_satir=12 en_buyuk_no=7
+docs/B_KOORDINASYON/KORANT_ONLINE_V51_NIHAI_PLAN_VE_PROMPTLAR_REV04.md @7c9d41a3 numarali_satir=5 en_buyuk_no=5
+docs/B_KOORDINASYON/KORANT_ONLINE_V51_NIHAI_PLAN_VE_PROMPTLAR_REV03.md @4547a571 numarali_satir=0 en_buyuk_no=0
+docs/B_GOREV_MATRISI.md @af282d0c numarali_satir=0 en_buyuk_no=0
+RC=0

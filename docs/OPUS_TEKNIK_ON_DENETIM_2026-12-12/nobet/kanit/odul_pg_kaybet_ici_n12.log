@@ -1,0 +1,347 @@
+{
+ "tur": "pg",
+ "kip": "kaybet",
+ "NP": 12,
+ "yaris": "ici",
+ "kayit": [
+  {
+   "pid": 1,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 2,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 3,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 4,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 5,
+   "ok": true,
+   "code": null
+  }
+ ],
+ "bossOdasi": "low:1797153600000:0:3",
+ "kurulum_ms": 617,
+ "odalar": [
+  {
+   "k": 0,
+   "id": "low:1797153600000:0:1",
+   "winner": "A",
+   "pw": 3,
+   "pl": 0
+  },
+  {
+   "k": 1,
+   "id": "low:1797153600000:0:2",
+   "winner": "A",
+   "pw": 6,
+   "pl": 0
+  }
+ ],
+ "nobetOnce": {
+  "pw": {
+   "0": 6
+  },
+  "pl": {},
+  "boss": 0,
+  "end": 0,
+  "by": {
+   "1": {
+    "d": 22243,
+    "w": 6,
+    "lost": 0,
+    "wins": 2
+   },
+   "2": {
+    "d": 22243,
+    "w": 6,
+    "lost": 0,
+    "wins": 2
+   },
+   "3": {
+    "d": 22243,
+    "w": 6,
+    "lost": 0,
+    "wins": 2
+   },
+   "4": {
+    "d": 22243,
+    "w": 6,
+    "lost": 0,
+    "wins": 2
+   }
+  }
+ },
+ "sweep": [
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 0,
+   "err": 0,
+   "conf": 0
+  },
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 0,
+   "err": 0,
+   "conf": 0
+  },
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 0,
+   "err": 0,
+   "conf": 0
+  },
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 0,
+   "err": 0,
+   "conf": 0
+  }
+ ],
+ "oyuncu": [
+  {
+   "pid": 1,
+   "rol": "katilan",
+   "istek": {
+    "claim": {
+     "no-chest": 12
+    },
+    "done": {
+     "not-over": 12
+    },
+    "claimWhy": "Nöbet sürüyor."
+   },
+   "once": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 13,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "sonra": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 13,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "fark": {
+    "akce": 0,
+    "yakut": 0,
+    "items": 0
+   }
+  },
+  {
+   "pid": 2,
+   "rol": "katilan",
+   "istek": {
+    "claim": {
+     "no-chest": 12
+    },
+    "done": {
+     "not-over": 12
+    },
+    "claimWhy": "Nöbet sürüyor."
+   },
+   "once": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 13,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "sonra": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 13,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "fark": {
+    "akce": 0,
+    "yakut": 0,
+    "items": 0
+   }
+  },
+  {
+   "pid": 3,
+   "rol": "katilan",
+   "istek": {
+    "claim": {
+     "no-chest": 12
+    },
+    "done": {
+     "not-over": 12
+    },
+    "claimWhy": "Nöbet sürüyor."
+   },
+   "once": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "sonra": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "fark": {
+    "akce": 0,
+    "yakut": 0,
+    "items": 0
+   }
+  },
+  {
+   "pid": 4,
+   "rol": "son-odada-kopan",
+   "istek": {
+    "claim": {
+     "no-chest": 12
+    },
+    "done": {
+     "not-over": 12
+    },
+    "claimWhy": "Nöbet sürüyor."
+   },
+   "once": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "sonra": {
+    "akce": 900556,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 2
+   },
+   "fark": {
+    "akce": 0,
+    "yakut": 0,
+    "items": 0
+   }
+  },
+  {
+   "pid": 5,
+   "rol": "hic-katilmadi",
+   "istek": {
+    "claim": {
+     "no-chest": 12
+    },
+    "done": {
+     "not-over": 12
+    },
+    "claimWhy": "Nöbet sürüyor."
+   },
+   "once": {
+    "akce": 900000,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 0
+   },
+   "sonra": {
+    "akce": 900000,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 0
+   },
+   "fark": {
+    "akce": 0,
+    "yakut": 0,
+    "items": 0
+   }
+  }
+ ],
+ "ikinciTur": {
+  "no-chest": 5,
+  "not-over": 5
+ },
+ "nobetSon": {
+  "pw": {
+   "0": 6
+  },
+  "pl": {},
+  "boss": 0,
+  "end": 0,
+  "byD": {
+   "d": 22243,
+   "w": 6,
+   "lost": 0,
+   "wins": 2
+  },
+  "byX": null
+ },
+ "bossOdaSon": {
+  "status": "run",
+  "done": {},
+  "forfeited": null
+ },
+ "sonSupurme": {
+  "awarded": 4,
+  "settled": 1,
+  "err": 0
+ },
+ "hatalar": []
+}

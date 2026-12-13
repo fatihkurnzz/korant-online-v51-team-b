@@ -1,0 +1,26 @@
+dosya,toplam_satir,opus_satir,opus_yuzde,kok_icealim_satir,opus_commitleri
+sunucu/sunucu.mjs,184,44,23.9,131,0351c188 3250a057 370979e1 48e55d51 
+sunucu/auth.mjs,91,7,7.7,84,48e55d51 
+sunucu/store-pg.mjs,110,0,0.0,99,
+sunucu/store-file.mjs,30,0,0.0,30,
+sunucu/store-mem.mjs,0,0,0.0,0,
+oyun-son/shared/nobet.js,342,16,4.7,313,d8e4be8c e5ba321b 
+oyun-son/shared/coop.js,304,10,3.3,292,3250a057 
+oyun-son/shared/game.js,384,23,6.0,354,1cf99065 3250a057 6d75a2f8 9ac94f9f ab45f39f 
+oyun-son/shared/state.js,190,14,7.4,173,9ac94f9f c506bba7 c85e3640 
+oyun-son/shared/battle.js,1402,98,7.0,1296,03bfa423 08397aa7 10be0432 2c650fa6 3dd1901d 5744f454 81f76caf 957db81b 9ac94f9f aaf503a2 b81eb608 bddae7a4 
+oyun-son/shared/meydan-denge.js,305,111,36.4,96,4d035dc3 78323f9f ada4e965 c14c0e84 ca728f7f d6f4d52f e47e6257 
+oyun-son/shared/kitsecici.js,59,59,100.0,0,10be0432 1ce33595 8c0c8c4d ab45f39f 
+oyun-son/shared/solo.js,222,90,40.5,132,1ebc9cd3 4c690268 63ae4827 81f76caf b81eb608 d55f16b9 e8c92d89 eb9152f0 fe1e724e 
+oyun-son/shared/grup.js,63,34,54.0,29,03bfa423 0dca1a57 957db81b 9bfe7eb2 ce220d40 f950c7eb 
+oyun-son/shared/hisar.js,28,0,0.0,28,
+oyun-son/shared/kesif.js,30,7,23.3,0,0b6a0457 4d78a060 74604d55 
+oyun-son/shared/hero.js,240,12,5.0,219,5744f454 
+oyun-son/shared/items.js,798,22,2.8,766,1e2995c1 5744f454 6d75a2f8 74f062db d8e4be8c f0ae26ce 
+oyun-son/shared/katki.js,134,102,76.1,0,01b3daa6 9ac94f9f bbd1832a 
+oyun-son/shared/modes.js,700,26,3.7,653,08397aa7 0dca1a57 3dd1901d 4c690268 81f76caf 9ac94f9f e8c92d89 
+oyun-son/shared/kule.js,59,24,40.7,35,75a77cb3 c2b51ecf d55f16b9 
+test/calistir.sh,118,24,20.3,54,10bb00b3 25d24b77 2e953347 370979e1 63756234 781f3614 d66535ed 
+test/bekci.mjs,54,45,83.3,0,10bb00b3 
+test/statik/paket_taze.mjs,54,54,100.0,0,25d24b77 3ca1be3d 
+tools/kabul/holdout_on_kontrol.py,562,52,9.3,0,20547cc6 

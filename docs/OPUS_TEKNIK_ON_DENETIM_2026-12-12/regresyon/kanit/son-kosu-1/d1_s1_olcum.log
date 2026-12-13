@@ -1,0 +1,5 @@
+GECTI Kül Öfkesi kapalıyken baskın kurulumunda öfke yok (enrageTurn 0); salt enrageTurn (ilk deneme) kaynakta yok
+GECTI E=0 sarmalayıcı ürünle bayt eşit (özet ve katkı)
+GECTI E=44: kayıt enrageTurn taşır, motor öfkesi çalışır, sunucu tekrarı tutarlı; baskın dışı mod etkilenmez
+GECTI geçersiz ENRAGE reddedilir
+d1_s1_olcum: 4 test GECTI

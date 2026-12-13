@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": 29723,
+  "migrations": 5376,
+  "levelups": 512,
+  "energyCases": 12,
+  "totalXpTo65": 6876043,
+  "scope": "local XP curve, migration, level-up/energy boundary and configured premium rates; not leveling-day acceptance"
+}
+BEKCI KORANT_V23_XP_RULE_TEST: bitti rc=0 duvar=0.5s cpu=0.0s (sınır 0) load=6.70 8.83 5.20

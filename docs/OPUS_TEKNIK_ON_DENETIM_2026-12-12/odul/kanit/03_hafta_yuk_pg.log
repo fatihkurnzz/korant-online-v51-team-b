@@ -1,0 +1,8 @@
+[pg] dalga 1: istek 40 → {"200:conflict":30,"200:ok":10}
+[pg] dalga 2: istek 30 → {"200:conflict":24,"200:ok":6}
+[pg] dalga 3: istek 24 → {"200:conflict":18,"200:ok":6}
+[pg] dalga 4: istek 18 → {"200:ok":5,"200:conflict":13}
+[pg] dalga 5: istek 13 → {"200:ok":5,"200:conflict":8}
+[pg] dalga 6: istek 8 → {"200:ok":4,"200:conflict":4}
+[pg] dalga 7: istek 4 → {"200:ok":4}
+[pg] SONUÇ: 40 oyuncu, 7 dalgada bitti, hâlâ başarısız 0; haftalık etkin sayaç 0→40 (beklenen 40); realm.week=2972 (beklenen 2972); 500/console.error=0

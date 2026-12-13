@@ -1,0 +1,1033 @@
+{
+  "status": "PASS",
+  "checks": 640,
+  "battles": 128,
+  "rows": [
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "sancak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "sancak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "sancak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "sancak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "ocak",
+      "cls": "warrior",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "ocak",
+      "cls": "rogue",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "ocak",
+      "cls": "mage",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 0,
+      "expired": false,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 0,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 1,
+      "expired": false,
+      "xp": 102
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 1,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 2,
+      "expired": false,
+      "xp": 114
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 2,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 3,
+      "expired": false,
+      "xp": 132
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": false,
+      "tier": 3,
+      "expired": true,
+      "xp": 90
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 0,
+      "expired": false,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 0,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 1,
+      "expired": false,
+      "xp": 592
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 1,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 2,
+      "expired": false,
+      "xp": 665
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 2,
+      "expired": true,
+      "xp": 524
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 3,
+      "expired": false,
+      "xp": 770
+    },
+    {
+      "faction": "ocak",
+      "cls": "priest",
+      "repeat": true,
+      "tier": 3,
+      "expired": true,
+      "xp": 524
+    }
+  ],
+  "scope": "Real stage start/autoPlay/replay/finish. Level 20 fixture, stage 1-1, first/repeat, four classes, two factions, four tiers, active/expired."
+}
+BEKCI KORANT_V23_XP_BATTLE_TEST: bitti rc=0 duvar=0.4s cpu=0.0s (sınır 0) load=0.69 0.24 0.09

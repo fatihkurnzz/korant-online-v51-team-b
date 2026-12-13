@@ -1,0 +1,68 @@
+{
+ "s1": {
+  "once": 5,
+  "kayit_once": [
+   5
+  ],
+  "ekranda_sonra": 10,
+  "yeniden_acinca": 5,
+  "kayit_sonra": [
+   5
+  ],
+  "err": [],
+  "kayip": true
+ },
+ "s2": {
+  "sekme1_baslangic": 5,
+  "sekme1_sonra": 35,
+  "kayit_sekme1_sonrasi": [
+   35
+  ],
+  "sekme2_secince_gordugu": 5,
+  "kayit_sekme2_devirden_sonra": [
+   5
+  ],
+  "ucuncu_acilis": 5,
+  "err": [],
+  "err2": [],
+  "kayip": true
+ },
+ "s3": {
+  "tam_kayit_bayt": 4955,
+  "acilis_basina_bozuk_kopya": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "son_anahtarlar": {
+   "dd_local_world_v2": 4945,
+   "dd_local_world_v2_yedek": 4867,
+   "dd_local_world_v2_bozuk_1797095132055": 4945,
+   "dd_local_world_v2_bozuk_1797095171407": 4945,
+   "dd_local_world_v2_bozuk_1797095151703": 4945,
+   "dd_local_world_v2_bozuk_1797095112101": 4945
+  },
+  "err": []
+ },
+ "s4": {
+  "kayit_once": [
+   5
+  ],
+  "ekranda": 7,
+  "kayit_sonra": [
+   5
+  ],
+  "olay_sayisi": 1,
+  "uyari_metni": "Kayıt yazılamadı: cihazda yer kalmadı. İlerlemen kaybolmasın diye tarayıcıda yer aç.",
+  "err": []
+ },
+ "s5": {
+  "secim_hatasi": "page.evaluate: TypeError: Cannot read properties of null (reading 'tier')\n    at fR (http://localhost:18434/js/pk-oyun-7d6ee18958.js:1:57412)\n    at yI (http://localhost:18434/js/pk-oyun-7d6ee18958.js",
+  "S_var": false,
+  "kart": false,
+  "ekran_metni": "KARAKTERLER 1/3\nKusanan\nİnsan · Savaşçı\nSv.\n1\nYENİ KARAKTER\nBoş yer\nYENİ KARAKTER\nBoş yer\nİNSAN\nELENTHA\nKUSANAN\nSavaşçı\nÖn hat: tank ya da ağır vuruş\nSEVİYE 1\nOYUNA GİR",
+  "kayit_degismedi": false,
+  "err": []
+ }
+}

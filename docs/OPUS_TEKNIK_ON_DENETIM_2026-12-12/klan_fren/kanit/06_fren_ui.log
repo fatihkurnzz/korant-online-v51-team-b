@@ -1,0 +1,126 @@
+{
+ "ozet": {
+  "acilis": {
+   "sure_sn": 46.6,
+   "istek": 10,
+   "ort_rps": 0.215,
+   "tepe_1sn": 5,
+   "tepe_5sn": 8,
+   "tip": {
+    "/api/me": 1,
+    "char.select": 1,
+    "char.list": 1,
+    "chat.peek": 3,
+    "mail.list": 1,
+    "support.badge": 1,
+    "notif.peek": 1,
+    "online.tick": 1
+   }
+  },
+  "bosta_anaekran_60s": {
+   "sure_sn": 60,
+   "istek": 15,
+   "ort_rps": 0.25,
+   "tepe_1sn": 1,
+   "tepe_5sn": 3,
+   "tip": {
+    "chat.peek": 12,
+    "notif.peek": 2,
+    "online.tick": 1
+   }
+  },
+  "serit_klan_sekmesi_30s": {
+   "sure_sn": 30,
+   "istek": 8,
+   "ort_rps": 0.267,
+   "tepe_1sn": 1,
+   "tepe_5sn": 2,
+   "tip": {
+    "chat.list": 7,
+    "notif.peek": 1
+   }
+  },
+  "pencere_ac_kapa_40s": {
+   "sure_sn": 41.3,
+   "istek": 37,
+   "ort_rps": 0.896,
+   "tepe_1sn": 4,
+   "tepe_5sn": 7,
+   "tip": {
+    "chat.peek": 2,
+    "mail.list": 5,
+    "clan.view": 4,
+    "notif.peek": 8,
+    "report.list": 4,
+    "rank.top": 4,
+    "rank.info": 3,
+    "notif.list": 4,
+    "notif.read": 2,
+    "online.tick": 1
+   }
+  },
+  "sohbet_penceresi_30s": {
+   "sure_sn": 30.1,
+   "istek": 10,
+   "ort_rps": 0.332,
+   "tepe_1sn": 2,
+   "tepe_5sn": 3,
+   "tip": {
+    "chat.list": 9,
+    "notif.peek": 1
+   }
+  },
+  "savas_1-1_oto": {
+   "sure_sn": 66.7,
+   "istek": 28,
+   "ort_rps": 0.42,
+   "tepe_1sn": 13,
+   "tepe_5sn": 24,
+   "tip": {
+    "mail.list": 1,
+    "chat.peek": 1,
+    "notif.peek": 4,
+    "codex.stage": 1,
+    "quick.info": 18,
+    "battle.start": 1,
+    "online.tick": 1,
+    "support.badge": 1
+   }
+  },
+  "savas_sonrasi_bosta_20s": {
+   "sure_sn": 20,
+   "istek": 8,
+   "ort_rps": 0.399,
+   "tepe_1sn": 4,
+   "tepe_5sn": 5,
+   "tip": {
+    "mail.list": 1,
+    "chat.peek": 5,
+    "notif.peek": 1,
+    "online.tick": 1
+   }
+  }
+ },
+ "r429": 49,
+ "r429tip": {
+  "mail.list": 5,
+  "support.badge": 1,
+  "notif.peek": 6,
+  "online.tick": 2,
+  "report.list": 4,
+  "rank.info": 3,
+  "notif.read": 2,
+  "rank.top": 1,
+  "clan.view": 2,
+  "notif.list": 2,
+  "chat.list": 1,
+  "chat.peek": 1,
+  "codex.stage": 1,
+  "quick.info": 17,
+  "battle.start": 1
+ },
+ "TOAST": [
+  "Çok hızlı istek. Biraz yavaşla."
+ ],
+ "err": []
+}

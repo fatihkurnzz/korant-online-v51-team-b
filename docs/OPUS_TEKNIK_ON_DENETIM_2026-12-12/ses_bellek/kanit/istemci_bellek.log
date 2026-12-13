@@ -1,0 +1,19 @@
+51s giriş adımları {"giris":false,"olustur":true,"olzgo":true,"tkenter":true,"hub":"sancak"}
+52s baslangic heap 21.2 nodes 1118 listeners 191 docs 5 dom 410 canv 2 null
+116s pencere_dongu_3 heap 31.9 nodes 1041 listeners 189 docs 4 dom 408 canv 2 null
+140s pencere_dongu_6 heap 32.1 nodes 1041 listeners 189 docs 4 dom 408 canv 2 null
+160s pencere_dongu_9 heap 32.3 nodes 1068 listeners 189 docs 4 dom 408 canv 2 null
+180s pencere_dongu_12 heap 32.4 nodes 1069 listeners 189 docs 4 dom 408 canv 2 null
+180s pencere_sonu heap 32.4 nodes 1014 listeners 189 docs 4 dom 408 canv 2 null
+245s savaş 1 basladi sonuç true
+249s savas_1 heap 36.2 nodes 1241 listeners 204 docs 4 dom 503 canv 2 null
+314s savaş 2 basladi sonuç true
+318s savas_2 heap 36.4 nodes 1241 listeners 204 docs 4 dom 503 canv 2 null
+372s savaş 3 basladi sonuç true
+375s savas_3 heap 36.5 nodes 1242 listeners 204 docs 4 dom 503 canv 2 null
+432s savaş 4 basladi sonuç true
+436s savas_4 heap 36.6 nodes 1268 listeners 204 docs 4 dom 503 canv 2 null
+496s savaş 5 basladi sonuç true
+499s savas_5 heap 36.6 nodes 1250 listeners 204 docs 4 dom 508 canv 2 null
+590s savaş 6 basladi sonuç false
+593s savas_6 heap 36.7 nodes 1346 listeners 204 docs 5 dom 508 canv 2 null

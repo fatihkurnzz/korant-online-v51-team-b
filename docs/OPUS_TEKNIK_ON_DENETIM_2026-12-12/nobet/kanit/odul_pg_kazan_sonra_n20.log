@@ -1,0 +1,590 @@
+{
+ "tur": "pg",
+ "kip": "kazan",
+ "NP": 20,
+ "yaris": "sonra",
+ "kayit": [
+  {
+   "pid": 1,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 2,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 3,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 4,
+   "ok": true,
+   "code": null
+  },
+  {
+   "pid": 5,
+   "ok": true,
+   "code": null
+  }
+ ],
+ "bossOdasi": "low:1797153600000:0:19",
+ "kurulum_ms": 3650,
+ "odalar": [
+  {
+   "k": 0,
+   "id": "low:1797153600000:0:1",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 3,
+   "pl": 0,
+   "dakika": 0.17,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 1,
+   "id": "low:1797153600000:0:2",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 6,
+   "pl": 0,
+   "dakika": 0.33,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 2,
+   "id": "low:1797153600000:0:3",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 9,
+   "pl": 0,
+   "dakika": 0.5,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 3,
+   "id": "low:1797153600000:0:4",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 12,
+   "pl": 0,
+   "dakika": 0.67,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 4,
+   "id": "low:1797153600000:0:5",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 15,
+   "pl": 0,
+   "dakika": 0.83,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 5,
+   "id": "low:1797153600000:0:6",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 18,
+   "pl": 0,
+   "dakika": 1,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 6,
+   "id": "low:1797153600000:0:7",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 21,
+   "pl": 0,
+   "dakika": 1.17,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 7,
+   "id": "low:1797153600000:0:8",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 24,
+   "pl": 0,
+   "dakika": 1.34,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 8,
+   "id": "low:1797153600000:0:9",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 27,
+   "pl": 0,
+   "dakika": 1.51,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 9,
+   "id": "low:1797153600000:0:10",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 30,
+   "pl": 0,
+   "dakika": 1.67,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 10,
+   "id": "low:1797153600000:0:11",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 33,
+   "pl": 0,
+   "dakika": 1.84,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 11,
+   "id": "low:1797153600000:0:12",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 36,
+   "pl": 0,
+   "dakika": 2.01,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 12,
+   "id": "low:1797153600000:0:13",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 39,
+   "pl": 0,
+   "dakika": 2.18,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 13,
+   "id": "low:1797153600000:0:14",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 42,
+   "pl": 0,
+   "dakika": 2.35,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 14,
+   "id": "low:1797153600000:0:15",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 45,
+   "pl": 0,
+   "dakika": 2.52,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 15,
+   "id": "low:1797153600000:0:16",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 48,
+   "pl": 0,
+   "dakika": 2.68,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 16,
+   "id": "low:1797153600000:0:17",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 51,
+   "pl": 0,
+   "dakika": 2.85,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 17,
+   "id": "low:1797153600000:0:18",
+   "winner": "A",
+   "boss": 0,
+   "guard": 0,
+   "pw": 54,
+   "pl": 0,
+   "dakika": 3.02,
+   "bossDoc": 0,
+   "end": 0
+  },
+  {
+   "k": 18,
+   "id": "low:1797153600000:0:19",
+   "winner": "A",
+   "boss": 1,
+   "guard": 0,
+   "pw": 54,
+   "pl": 0,
+   "dakika": 7.36,
+   "bossDoc": 1,
+   "end": 1
+  }
+ ],
+ "nobetOnce": {
+  "pw": {
+   "0": 54
+  },
+  "pl": {},
+  "boss": 1,
+  "end": 1797154041360,
+  "by": {
+   "1": {
+    "d": 247201,
+    "w": 55,
+    "lost": 0,
+    "wins": 19
+   },
+   "2": {
+    "d": 247201,
+    "w": 55,
+    "lost": 0,
+    "wins": 19
+   },
+   "3": {
+    "d": 247201,
+    "w": 55,
+    "lost": 0,
+    "wins": 19
+   },
+   "4": {
+    "d": 247201,
+    "w": 55,
+    "lost": 0,
+    "wins": 19
+   }
+  }
+ },
+ "sweep": [
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 0,
+   "err": 0,
+   "conf": 0
+  },
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 4,
+   "err": 0,
+   "conf": 0
+  },
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 0,
+   "err": 0,
+   "conf": 0
+  },
+  {
+   "scanned": 0,
+   "settled": 0,
+   "awarded": 0,
+   "err": 0,
+   "conf": 0
+  }
+ ],
+ "oyuncu": [
+  {
+   "pid": 1,
+   "rol": "katilan",
+   "istek": {
+    "claim": {
+     "claimed": 19,
+     "ok": 1
+    },
+    "done": {
+     "done": 20
+    },
+    "claimWhy": "Sandığını aldın.",
+    "sandik": "blue"
+   },
+   "once": {
+    "akce": 905693,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 13,
+    "got": 0,
+    "nobetW": null,
+    "wins": 18
+   },
+   "sonra": {
+    "akce": 966180,
+    "yakut": 40,
+    "embers": 3,
+    "seals": 1,
+    "stones": "[3,0,2]",
+    "items": 13,
+    "got": 1,
+    "nobetW": {
+     "wk": 2971,
+     "n": 1
+    },
+    "wins": 19
+   },
+   "fark": {
+    "akce": 60487,
+    "yakut": 40,
+    "items": 0
+   }
+  },
+  {
+   "pid": 2,
+   "rol": "katilan",
+   "istek": {
+    "claim": {
+     "ok": 1,
+     "claimed": 19
+    },
+    "done": {
+     "done": 20
+    },
+    "sandik": "blue",
+    "claimWhy": "Sandığını aldın."
+   },
+   "once": {
+    "akce": 905693,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 13,
+    "got": 0,
+    "nobetW": null,
+    "wins": 18
+   },
+   "sonra": {
+    "akce": 966180,
+    "yakut": 40,
+    "embers": 3,
+    "seals": 1,
+    "stones": "[3,0,2]",
+    "items": 13,
+    "got": 1,
+    "nobetW": {
+     "wk": 2971,
+     "n": 1
+    },
+    "wins": 19
+   },
+   "fark": {
+    "akce": 60487,
+    "yakut": 40,
+    "items": 0
+   }
+  },
+  {
+   "pid": 3,
+   "rol": "katilan",
+   "istek": {
+    "claim": {
+     "ok": 1,
+     "claimed": 19
+    },
+    "done": {
+     "done": 20
+    },
+    "sandik": "blue",
+    "claimWhy": "Sandığını aldın."
+   },
+   "once": {
+    "akce": 905693,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 18
+   },
+   "sonra": {
+    "akce": 966180,
+    "yakut": 40,
+    "embers": 3,
+    "seals": 1,
+    "stones": "[3,0,2]",
+    "items": 12,
+    "got": 1,
+    "nobetW": {
+     "wk": 2971,
+     "n": 1
+    },
+    "wins": 19
+   },
+   "fark": {
+    "akce": 60487,
+    "yakut": 40,
+    "items": 0
+   }
+  },
+  {
+   "pid": 4,
+   "rol": "son-odada-kopan",
+   "istek": {
+    "claim": {
+     "claimed": 19,
+     "ok": 1
+    },
+    "done": {
+     "done": 20
+    },
+    "claimWhy": "Sandığını aldın.",
+    "sandik": "blue"
+   },
+   "once": {
+    "akce": 905693,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 18
+   },
+   "sonra": {
+    "akce": 966180,
+    "yakut": 40,
+    "embers": 3,
+    "seals": 1,
+    "stones": "[3,0,2]",
+    "items": 12,
+    "got": 1,
+    "nobetW": {
+     "wk": 2971,
+     "n": 1
+    },
+    "wins": 19
+   },
+   "fark": {
+    "akce": 60487,
+    "yakut": 40,
+    "items": 0
+   }
+  },
+  {
+   "pid": 5,
+   "rol": "hic-katilmadi",
+   "istek": {
+    "claim": {
+     "no-chest": 20
+    },
+    "done": {
+     "not-member": 20
+    },
+    "claimWhy": "Ödül için nöbette en az bir savaş kazanmalısın."
+   },
+   "once": {
+    "akce": 900000,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 0
+   },
+   "sonra": {
+    "akce": 900000,
+    "yakut": 0,
+    "embers": 0,
+    "seals": 0,
+    "stones": "[3,0,0]",
+    "items": 12,
+    "got": 0,
+    "nobetW": null,
+    "wins": 0
+   },
+   "fark": {
+    "akce": 0,
+    "yakut": 0,
+    "items": 0
+   }
+  }
+ ],
+ "ikinciTur": {
+  "claimed": 4,
+  "done": 4,
+  "no-chest": 1,
+  "not-member": 1
+ },
+ "nobetSon": {
+  "pw": {
+   "0": 54
+  },
+  "pl": {},
+  "boss": 1,
+  "end": 441360,
+  "byD": {
+   "d": 247201,
+   "w": 55,
+   "lost": 0,
+   "wins": 19
+  },
+  "byX": null
+ },
+ "bossOdaSon": {
+  "status": "over",
+  "winner": "A",
+  "credited": 1,
+  "done": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1
+  },
+  "forfeited": null
+ },
+ "sonSupurme": {
+  "awarded": 0,
+  "settled": 0,
+  "err": 0
+ },
+ "hatalar": []
+}

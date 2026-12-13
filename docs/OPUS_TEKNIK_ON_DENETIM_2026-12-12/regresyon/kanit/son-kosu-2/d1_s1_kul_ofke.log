@@ -1,0 +1,7 @@
+GECTI ürün sabiti ve seviye eğrisi: Sv≤50 yok, Sv65 tam, arası doğrusal
+GECTI Sv≤50 baskın kurulumu ve sonucu mekanizma kapalıyken ile bayt eş
+GECTI Sv65: kayıt alanı taşır, öfke 36. turdan sonra başlar, ilk 36 tur kapalıyla aynı, sunucu tekrarı tutarlı
+GECTI tek vuruş tavanı: öfke bir vuruşu azami canın %30'unun üstüne çıkaramaz (aşırı basamakla bile); tam candan ölüm yok
+GECTI alanı taşımayan kayıt (eski kurulum) eski öfke yoluyla tekrar eder; yeni yol yalnız `ofke` alanıyla
+GECTI baskın dışı kurulumlar değişmez (sefer, Yeraltı Ocağı, Kül Kulesi; Sv65)
+d1_s1_kul_ofke: 6 test GECTI

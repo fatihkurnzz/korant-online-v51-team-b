@@ -1,0 +1,17 @@
+PASS  S1 çift devir :: {"N":15,"ihlal":0,"dag":{"ok/no-perm":15}}
+PASS  S2 devir+atma :: {"N":15,"ihlal":0,"dag":{"ok/no-perm":15}}
+PASS  S3 düşür+atma :: {"N":15,"ihlal":0,"dag":{"ok/no-perm":15}}
+PASS  S4 yuva yarışı :: {"N":15,"ihlal":0,"dag":{"ok/rank-full":15}}
+PASS  S5 çift kabul :: {"N":15,"ihlal":0,"dag":{"ok/no-apply":15}}
+PASS  S6 ayrıl+devir :: {"N":15,"ihlal":0,"dag":{"ok/no-clan":15},"ornek":null}
+PASS  S7 ayrılan reis devri :: {"ranks":["uye","kidemli","reis"],"log":[{"at":1796811300000,"t":"join","a":"YrU91317"},{"at":1796811300000,"t":"create","a":"YrR91316"}]}
+FAIL  S8 devir sonrası eski reis rütbesi :: {"eskiReis":"kidemli","not":"ui-klan.js:189 metni \"sen Yardımcı olacaksın\""}
+PASS  S9 dağılma: belge+ad silindi, ad yeniden :: {"gone":true,"nameFree":true,"yeniAd":true,"ayniId":false}
+PASS  S9b eski klana katılım/davet :: {"join":"no-clan","davetler":[]}
+FAIL  S9c ölü klan ittifak yuvası :: {"dagilmaSonrasiAlly":["d711df3d5b6d451e","e2409f796557267f"],"olu":"d711df3d5b6d451e","inv1":["ok","ok"],"inv2":["ally-full","no-invite"],"son":["d711df3d5b6d451e","e2409f796557267f","faa74165c34ac6d5"],"allyMax":3}
+FAIL  S10 atılan üye :: {"donate":"no-clan","hisar":"no-clan","clan":"af9445a6f9ac9a1a"}
+PASS  S11 yardım yetkisi :: {"r":{"A.U(isteyen)":"self","A.R":"ok","B.U(müttefik)":"ok","X.U(yabancı)":"not-ally","N(klansız)":"no-clan"},"ikinci":"helped","ittifakSonrasi":"not-ally"}
+PASS  S12 ittifak dolu yarışı :: {"ihlal":0,"dag":{"ok/ally-full":8}}
+PASS  S13 atma+rütbe+ayrılma :: {"N":15,"ihlal":0,"dag":{"ok/no-member/ok":15}}
+PASS  S14 bayat teklif → dolu ittifak :: {"kod":"ally-full","ittifak":3}
+hatalar 0 []

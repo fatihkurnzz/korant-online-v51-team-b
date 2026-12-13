@@ -1,0 +1,5 @@
+AUTH {"maxFail":8,"maxFailIp":60,"failWindowMs":900000,"maxRegIp":6,"regWindowMs":3600000}
+kayıt (aynı adres, 8 farklı kişi): 200:ok 200:ok 200:ok 200:ok 200:ok 200:ok 429:rate 429:rate
+meşru giriş (önce): 200
+saldırgan 61 deneme: {"401":60,"429":1}
+meşru giriş (sonra, doğru şifre, başka kullanıcı): 429 rate Çok fazla hatalı deneme. Biraz sonra tekrar dene.

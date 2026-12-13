@@ -1,0 +1,2 @@
+{"tur":"pg","N":30,"adaylik":["ok","ok"],"V1":{"kodlar":{"conflict":17,"ok":13},"total":13,"aday":13,"kvote":13},"V1b":{"tekrar":17,"kodlar":{"conflict":9,"ok":8},"total":21,"aday":21,"kvote":21},"adaylik2":["ok","ok"],"V2":{"hafta":2973,"kodlar":{"conflict":18,"ok":12},"total":12,"aday":12,"kvote":12},"V3":{"kodlar":{"vote:banned":12,"ban:ok":12},"oyArtisi":0,"kvote":0,"banli":12,"banliVeOyuSayilan":0},"butunluk":{"V1":true,"V2":true,"V3":true},"hatalar":[]}
+RC=0

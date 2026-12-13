@@ -1,0 +1,19 @@
+56.5s giriş {"ldgo":false,"olustur":true,"olzgo":true,"tkenter":true,"giris":{"local":true,"ad":"Uzunyerel","lvl":3,"enerji":160,"hub":"sancak"}}
+57s baslangic heap 21.0 nodes 1165 lst 194 docs 5 dom 419 gl 19 17 16 api 0 hata 0
+118.9s dakika_savas heap 32.5 nodes 1210 lst 202 docs 4 dom 542 gl 49 36 25 api 0 hata 0
+179.2s dakika_savas heap 32.8 nodes 1186 lst 201 docs 4 dom 534 gl 37 38 25 api 0 hata 0
+239.3s dakika_savas heap 32.9 nodes 1247 lst 207 docs 4 dom 545 gl 61 38 25 api 0 hata 0
+300.1s dakika_savas heap 33.0 nodes 1247 lst 207 docs 4 dom 544 gl 61 38 25 api 0 hata 0
+361s dakika_savas heap 33.1 nodes 1219 lst 204 docs 4 dom 547 gl 49 38 25 api 0 hata 0
+422s dakika_savas heap 33.1 nodes 1187 lst 201 docs 4 dom 538 gl 37 38 25 api 0 hata 0
+481.9s dakika_savas heap 33.4 nodes 1251 lst 207 docs 4 dom 545 gl 61 38 25 api 0 hata 0
+542s dakika_savas heap 33.4 nodes 1238 lst 204 docs 4 dom 551 gl 49 38 25 api 0 hata 0
+602.7s dakika_savas heap 33.7 nodes 1230 lst 204 docs 4 dom 550 gl 49 38 25 api 0 hata 0
+662.9s dakika heap 33.4 nodes 1254 lst 207 docs 4 dom 510 gl 25 38 21 api 0 hata 0
+723.7s dakika_savas heap 33.9 nodes 1295 lst 207 docs 4 dom 548 gl 61 38 25 api 0 hata 0
+784.4s dakika_savas heap 34.7 nodes 1443 lst 211 docs 4 dom 549 gl 61 38 25 api 0 hata 0
+844.9s dakika_savas heap 34.2 nodes 1223 lst 204 docs 4 dom 548 gl 49 38 25 api 0 hata 0
+905s dakika_savas heap 34.3 nodes 1225 lst 204 docs 4 dom 549 gl 49 38 25 api 0 hata 0
+965s dakika_savas heap 34.5 nodes 1235 lst 204 docs 4 dom 550 gl 49 38 25 api 0 hata 0
+1015.8s son heap 34.2 nodes 1254 lst 207 docs 4 dom 510 gl 25 38 21 api 0 hata 0
+RC=0

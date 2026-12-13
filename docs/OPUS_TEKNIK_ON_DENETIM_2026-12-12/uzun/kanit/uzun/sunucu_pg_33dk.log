@@ -1,0 +1,36 @@
+55.5s giriş {"kayit":[200,200,true],"yama":true,"ldgo":false,"svgo":true,"giris":{"local":false,"ad":"Uzunncumo","lvl":30,"enerji":3000,"hub":"sancak"}}
+56s baslangic heap 18.7 nodes 861 lst 176 docs 4 dom 414 gl 19 17 16 api 11 hata 0
+117.5s dakika_savas heap 30.5 nodes 1054 lst 188 docs 3 dom 537 gl 49 36 25 api 38 hata 0
+178.2s dakika heap 30.7 nodes 1052 lst 191 docs 3 dom 500 gl 25 38 21 api 55 hata 0
+239.7s dakika_savas heap 31.3 nodes 1027 lst 191 docs 3 dom 540 gl 61 38 25 api 72 hata 0
+300.5s dakika_savas heap 31.0 nodes 1026 lst 191 docs 3 dom 539 gl 61 38 25 api 101 hata 0
+360.6s dakika_savas heap 31.0 nodes 1000 lst 188 docs 3 dom 541 gl 49 38 25 api 126 hata 0
+421.2s dakika_savas heap 30.9 nodes 991 lst 185 docs 3 dom 532 gl 37 38 25 api 154 hata 0
+482.5s dakika_savas heap 31.1 nodes 1046 lst 191 docs 3 dom 544 gl 61 38 25 api 163 hata 0
+542.1s dakika_savas heap 31.4 nodes 1033 lst 191 docs 3 dom 542 gl 61 38 25 api 189 hata 0
+602.4s dakika_savas heap 31.6 nodes 1174 lst 191 docs 3 dom 542 gl 49 38 25 api 218 hata 0
+662.6s dakika_savas heap 31.6 nodes 1037 lst 188 docs 3 dom 538 gl 37 38 25 api 244 hata 0
+722.9s dakika_savas heap 31.7 nodes 1035 lst 191 docs 3 dom 542 gl 61 38 25 api 253 hata 0
+783.2s dakika_savas heap 32.0 nodes 1035 lst 191 docs 3 dom 542 gl 61 38 25 api 281 hata 0
+844.4s dakika_savas heap 32.2 nodes 1036 lst 191 docs 3 dom 541 gl 61 38 25 api 311 hata 0
+904.4s dakika_savas heap 32.2 nodes 1087 lst 188 docs 3 dom 541 gl 49 38 25 api 338 hata 0
+964.7s dakika_savas heap 31.9 nodes 994 lst 185 docs 3 dom 534 gl 37 38 25 api 367 hata 0
+1025.4s dakika heap 31.9 nodes 1059 lst 191 docs 3 dom 503 gl 25 38 21 api 391 hata 0
+1085.8s dakika heap 31.9 nodes 1032 lst 191 docs 3 dom 503 gl 25 38 21 api 409 hata 0
+1147.2s dakika_savas heap 32.2 nodes 1109 lst 191 docs 3 dom 600 gl 61 38 25 api 433 hata 0
+1208s dakika_savas heap 32.4 nodes 1034 lst 191 docs 3 dom 543 gl 61 38 25 api 460 hata 0
+1268.7s dakika_savas heap 32.5 nodes 1034 lst 191 docs 3 dom 542 gl 61 38 25 api 487 hata 0
+1329.2s dakika_savas heap 32.5 nodes 1035 lst 191 docs 3 dom 542 gl 61 38 25 api 519 hata 0
+1389.3s dakika_savas heap 32.7 nodes 1040 lst 191 docs 3 dom 546 gl 61 38 25 api 547 hata 0
+1449.3s dakika_savas heap 32.8 nodes 1044 lst 191 docs 3 dom 545 gl 61 38 25 api 575 hata 0
+1509.8s dakika_savas heap 32.8 nodes 1038 lst 191 docs 3 dom 545 gl 61 38 25 api 602 hata 0
+1570.1s dakika_savas heap 32.6 nodes 1005 lst 188 docs 3 dom 542 gl 49 38 25 api 628 hata 0
+1630.5s dakika_savas heap 33.0 nodes 1073 lst 188 docs 3 dom 544 gl 49 38 25 api 655 hata 0
+1690.8s dakika_savas heap 32.5 nodes 975 lst 185 docs 3 dom 534 gl 37 38 25 api 685 hata 0
+1751.4s dakika_savas heap 32.5 nodes 983 lst 185 docs 3 dom 534 gl 37 38 25 api 714 hata 0
+1811.2s dakika heap 32.4 nodes 1059 lst 191 docs 3 dom 503 gl 25 38 21 api 737 hata 0
+1872.3s dakika heap 32.4 nodes 1059 lst 191 docs 3 dom 503 gl 25 38 21 api 765 hata 0
+1932.8s dakika heap 32.5 nodes 1032 lst 191 docs 3 dom 503 gl 25 38 21 api 789 hata 0
+1994s dakika_savas heap 32.8 nodes 1047 lst 191 docs 3 dom 546 gl 61 38 25 api 812 hata 0
+1998.5s son heap 32.4 nodes 1060 lst 191 docs 3 dom 503 gl 25 38 21 api 816 hata 0
+RC=0

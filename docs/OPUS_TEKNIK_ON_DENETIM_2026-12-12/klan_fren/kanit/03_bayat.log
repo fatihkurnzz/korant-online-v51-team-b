@@ -1,0 +1,8 @@
+önce 41ad9fd87f129f07 {"talim":3,"demirhane":3} talim% 6 demirhane% -6
+kick true
+mail.who     ok | p.clan= 41ad9fd87f129f07 talim% 6 demirhane% -6
+mail.list    ok | p.clan= 41ad9fd87f129f07 talim% 6 demirhane% -6
+clan.donate  no-clan | p.clan= 41ad9fd87f129f07 talim% 6 demirhane% -6
+hisar.view   no-clan | p.clan= 41ad9fd87f129f07 talim% 6 demirhane% -6
+arena.list   ok | p.clan= 41ad9fd87f129f07 talim% 6 demirhane% -6
+ping true | p.clan= null talim% 0

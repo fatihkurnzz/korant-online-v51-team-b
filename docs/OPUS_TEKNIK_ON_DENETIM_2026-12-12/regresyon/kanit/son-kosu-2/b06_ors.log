@@ -1,0 +1,10 @@
+GECTI toplu seçim: +1 başlayan silah/zırh ve +0 takı seçilir; basılmış ya da su verilmiş eşya seçilmez
+GECTI arayüz aynı kuralı kullanır (ui-town.js pickGrade → islenmemis; eski p === 0 süzgeci yok)
+GECTI Su Verme: 149 eşsizin hiçbirinde büyü (INT) ya da element statı geride kalmaz (eski: 12 eşsiz)
+GECTI Su Verme önizlemesi gerçek statla aynı: önizleme itemStats({ …, p: minPlus, r: r + 1 }) değerini okur
+GECTI Örs sekmeleri: Güçlendir, Su Ver, Taş Üret, Bakım sayfaları pencereden açılır ve gerçek eylemlere bağlıdır
+GECTI önizleme = gerçek (anvil.reforge dispatch, 8 eşya, 53 stat)
+GECTI olumsuz denetim: dirençlerde gerçek düşüş var (11 stat) — eski önizleme isCoef süzgeciyle bunları gizliyordu
+GECTI taş adları: taş veren 13 ödül/dükkân kaydı taşın asıl adını (Kaba/İnce/Usta Bileği Taşı) kullanır
+GECTI olumsuz denetim: Meydan Marketi İnce taşına eski "Usta İşi" adı verilirse denetim yakalar
+b06_ors: 9 denetim GEÇTİ
