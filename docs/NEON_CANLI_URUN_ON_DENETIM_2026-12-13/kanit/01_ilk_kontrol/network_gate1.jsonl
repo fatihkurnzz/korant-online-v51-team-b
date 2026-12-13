@@ -1,0 +1,68 @@
+{"url": "http://127.0.0.1:18081/", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/html; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/css/pk-stil-cebaf30fbd.css", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/css; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/js/pk-giris-9bd8eaa140.js", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/fonts/cinzel-latin-700-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/fonts/source-serif-4-latin-400-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/fonts/source-serif-4-latin-ext-400-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/js/p23-acilis-png.js?v=1a632562ed", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/img/p35/v15-giris.bin?v=fcd8e2b311", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/img/korant-acilis.jpg", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/jpeg"}
+{"url": "blob:http://127.0.0.1:18081/90f86280-09c7-4869-83da-9b8a193fdd7d", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/232464a8-de4c-4fbc-a2ac-12139d86eba5", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "http://127.0.0.1:18081/js/rev04-dizin.js?v=a0b328ee75", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/js/svg-veri.js?v=6f00cfaf31", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/vendor/three/build/three.module.min.js?v=3e690ac7d1", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/js/hub2d-grafik5-veri.js?v=9b5dd0533f", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/js/p23-anaekran-png.js?v=bb4bf222fc", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/js/p23-giris-png.js?v=11b874b4dc", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/js/pk-oyun-ee4cfa9676.js", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/js/amblem-glif-png.js?v=bcac51025c", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/img/r4/simge.bin?v=1d622ca86a", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/css/pk-karakter-87dfed2f6d.css", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/css; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/sahneler/karakter_secim_elentha.webp", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "http://127.0.0.1:18081/img/r4/kahraman.bin?v=9e13cf171d", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "blob:http://127.0.0.1:18081/515ce548-fe6c-4402-8df7-fbfbdc213af0", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/46ed9452-268d-466b-ac23-6b0366ca89e6", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/45c5aece-1d6a-489b-9c3e-851a6c15dcb6", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/45fd1243-73c1-4df2-97dc-594732eb46cc", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/5896663e-6d17-497a-b18d-c8ab0305b7b7", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "http://127.0.0.1:18081/img/ik/kar/sancak.warrior.f.webp?v=9f08d6f7e7", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "http://127.0.0.1:18081/js/p25-a-png.js?v=71ffca1811", "method": "GET", "status": 200, "content_encoding": "br", "content_type": "text/javascript; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/fonts/cinzel-latin-900-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/fonts/cinzel-latin-ext-900-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "blob:http://127.0.0.1:18081/c10b8038-fba3-42f8-acef-f06cb1fa3d9a", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "http://127.0.0.1:18081/fonts/source-serif-4-latin-700-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "blob:http://127.0.0.1:18081/d26d5fe7-e568-4559-8cc5-cbb4c40f6b28", "method": "GET", "status": 206, "content_encoding": "", "content_type": "audio/wav"}
+{"url": "http://127.0.0.1:18081/fonts/source-serif-4-latin-ext-700-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/audio/intro.ogg", "method": "GET", "status": 206, "content_encoding": "", "content_type": "audio/ogg"}
+{"url": "http://127.0.0.1:18081/fonts/source-serif-4-latin-600-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/audio/intro.ogg", "method": "GET", "status": 206, "content_encoding": "", "content_type": "audio/ogg"}
+{"url": "http://127.0.0.1:18081/api/auth/register", "method": "POST", "status": 200, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/api/me", "method": "POST", "status": 200, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/fonts/cinzel-latin-ext-700-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/img/p35/v15-olustur.bin?v=7a28e92476", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/img/p35/v16-ortak.bin?v=b805e2acba", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/api/nufus", "method": "POST", "status": 200, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/audio/v51/amb/amb_elentha_gece.ogg", "method": "GET", "status": 200, "content_encoding": "", "content_type": "audio/ogg"}
+{"url": "http://127.0.0.1:18081/audio/v51/amb/amb_hava_sis.ogg", "method": "GET", "status": 200, "content_encoding": "", "content_type": "audio/ogg"}
+{"url": "http://127.0.0.1:18081/img/p35/v13-sancak.bin?v=6482ed49a4", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/img/p35/v13-ortak.bin?v=c001afabc9", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/audio/v51/muzik/m01_elentha_baskent.ogg", "method": "GET", "status": 206, "content_encoding": "", "content_type": "audio/ogg"}
+{"url": "blob:http://127.0.0.1:18081/94aa0ec3-7e9f-4829-8b1f-ccec6de443a3", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/03c3d097-af13-47ba-96a3-a61a47b449b3", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/b2c699e6-a260-4840-afc0-4d46e6cbe279", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/7526ba5d-dc18-477e-99d5-3ff90f94d26f", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/e3ccd508-ee52-4cdd-b6c7-649d7b3b7881", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/f28f6102-278e-4428-a8fc-f937153dc20e", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "blob:http://127.0.0.1:18081/0b9a27b1-4712-4f92-b3a0-779ff3765941", "method": "GET", "status": 200, "content_encoding": "", "content_type": "image/webp"}
+{"url": "http://127.0.0.1:18081/img/p35/v15-sancak.bin?v=04bcf6e8bf", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/img/p35/v15-ortak.bin?v=3a770f2ab2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/img/p35/v16-kit.bin?v=424e41501e", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/api/char", "method": "POST", "status": 200, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/api/char", "method": "POST", "status": 200, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/fonts/source-serif-4-latin-ext-600-normal.woff2", "method": "GET", "status": 200, "content_encoding": "", "content_type": "font/woff2"}
+{"url": "http://127.0.0.1:18081/api/act", "method": "POST", "status": 200, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/api/act", "method": "POST", "status": 200, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/api/char", "method": "POST", "status": 409, "content_encoding": "", "content_type": "application/json; charset=utf-8"}
+{"url": "http://127.0.0.1:18081/img/p35/v13-ek.bin?v=12d37df170", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}
+{"url": "http://127.0.0.1:18081/img/ik/kd-ortak.bin?v=c48f87d8d8", "method": "GET", "status": 200, "content_encoding": "", "content_type": "application/octet-stream"}

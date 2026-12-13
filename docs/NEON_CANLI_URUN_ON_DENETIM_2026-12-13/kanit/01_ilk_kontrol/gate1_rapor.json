@@ -1,0 +1,168 @@
+{
+  "pinned_product_sha": "bd6491aca9c1eabffa1282868ceeeb4df7bd1720",
+  "chrome_policies": {
+    "/etc/opt/chrome/policies/managed/antigravity-devbox-ca.json": {
+      "exists": true,
+      "sha256": "1d68d7d59126f12b2336370fefa289370d6a9b23c7c88717fc32cb756928ce6f",
+      "keys": [
+        "CACertificates"
+      ],
+      "has_URLBlocklist": false
+    },
+    "/etc/chromium/policies/managed/antigravity-devbox-ca.json": {
+      "exists": true,
+      "sha256": "1d68d7d59126f12b2336370fefa289370d6a9b23c7c88717fc32cb756928ce6f",
+      "keys": [
+        "CACertificates"
+      ],
+      "has_URLBlocklist": false
+    }
+  },
+  "published_manifest": {
+    "file_count": 769,
+    "total_bytes": 190128880,
+    "manifest_sha256": "9a43cc32fbcac0a40d776dfc82c8af870463a960918c97aae05ea9ad163016b6",
+    "excluded_dir": "_tasarim"
+  },
+  "paket_taze": {
+    "rc": 0,
+    "parsed": {
+      "gecti": true,
+      "girdi": 308,
+      "kaynak_karmasi": "fe72507f1c7fb8e8",
+      "ikili_dosya": 131,
+      "surumlu_basvuru": 376,
+      "paketler": {
+        "giris": "js/pk-giris-9bd8eaa140.js",
+        "oyun": "js/pk-oyun-ee4cfa9676.js",
+        "stil": "css/pk-stil-cebaf30fbd.css",
+        "gorsel": "css/pk-gorsel-a775a31da8.css",
+        "karakter": "css/pk-karakter-87dfed2f6d.css"
+      },
+      "hata": []
+    }
+  },
+  "build_id": "fa3dc75b6573",
+  "negative_tests": {
+    "mutated_js_bundle": {
+      "target": "pk-oyun-ee4cfa9676.js",
+      "paket_taze_rc": 1,
+      "paket_taze_out": {
+        "gecti": false,
+        "girdi": 308,
+        "kaynak_karmasi": "fe72507f1c7fb8e8",
+        "ikili_dosya": 131,
+        "surumlu_basvuru": 376,
+        "paketler": {
+          "giris": "js/pk-giris-9bd8eaa140.js",
+          "oyun": "js/pk-oyun-ee4cfa9676.js",
+          "stil": "css/pk-stil-cebaf30fbd.css",
+          "gorsel": "css/pk-gorsel-a775a31da8.css",
+          "karakter": "css/pk-karakter-87dfed2f6d.css"
+        },
+        "hata": [
+          "çıktı derlemeden sonra değişmiş (elle düzenleme?): js/pk-oyun-ee4cfa9676.js",
+          "ad karması içerikle uyuşmuyor: js/pk-oyun-ee4cfa9676.js"
+        ]
+      },
+      "build_id_changed": true,
+      "new_build_id": "2105b753461a"
+    },
+    "mutated_css_bundle": {
+      "target": "pk-stil-cebaf30fbd.css",
+      "paket_taze_rc": 1,
+      "build_id_changed": true,
+      "new_build_id": "e01212891d2c"
+    },
+    "mutated_versioned_asset": {
+      "target": "js/svg-veri.js",
+      "paket_taze_rc": 1,
+      "hata_count": 7
+    },
+    "unused_port": {
+      "failed_as_expected": true,
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    "stale_build_409_and_gvlock": {
+      "http_direct": {
+        "status": 409,
+        "body": {
+          "ok": false,
+          "code": "stale-client",
+          "message": "Oyun güncellendi. Devam etmek için sayfayı yenile.",
+          "block": {
+            "kind": "stale"
+          },
+          "time": 1797183561283
+        }
+      },
+      "browser_gvlock_rendered": true,
+      "gvlock_title": "Oyun güncellendi"
+    }
+  },
+  "gate1_live_browser": {
+    "url": "http://127.0.0.1:18081/",
+    "viewport": {
+      "w": 880,
+      "h": 406,
+      "sw": 880,
+      "cw": 880
+    },
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "DD_LOCAL": false,
+    "DD_PAKET": {
+      "oyun": "js/pk-oyun-ee4cfa9676.js",
+      "on": [
+        "js/rev04-dizin.js?v=a0b328ee75",
+        "vendor/three/build/three.module.min.js?v=3e690ac7d1",
+        "js/svg-veri.js?v=6f00cfaf31",
+        "js/hub2d-grafik5-veri.js?v=9b5dd0533f",
+        "js/p23-anaekran-png.js?v=bb4bf222fc",
+        "js/p23-giris-png.js?v=11b874b4dc"
+      ],
+      "css": [
+        "css/pk-gorsel-a775a31da8.css"
+      ],
+      "cssOn": [
+        "css/pk-karakter-87dfed2f6d.css"
+      ]
+    },
+    "dom_before_click": {
+      "hasLoading": true,
+      "btnText": "OYUNA GİR"
+    },
+    "dom_after_reg": {
+      "hasGiris": false,
+      "hasOlz": false,
+      "hasTksel": true,
+      "bodyLen": 210
+    },
+    "console_errors_excluding_favicon": [],
+    "favicon_404_count": 2,
+    "page_errors": [],
+    "failed_http": [],
+    "request_failed": [
+      {
+        "url": "http://127.0.0.1:18081/audio/intro.ogg",
+        "method": "GET",
+        "failure": "net::ERR_ABORTED"
+      }
+    ]
+  },
+  "pg_check": {
+    "rc": 0,
+    "docs_rows": [
+      "acct|u:neon_gate_01|2",
+      "auth_sess|cbcb1195b9f7a2cf4a0a32866be4a18423bba23294f8cd719de9b5d0501fca81|1",
+      "auth_user|neon_gate_01|1",
+      "meta|terr|1",
+      "nufus|reg:sancak|1",
+      "nufus|w2971:sancak|1",
+      "realm|sancak|1",
+      "seen|1|1"
+    ],
+    "players_rows": [
+      "1|gatebir|4"
+    ]
+  }
+}
