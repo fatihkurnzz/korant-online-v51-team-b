@@ -1,0 +1,56 @@
+[
+  {
+    "path": "oyun-son/shared/world.js",
+    "git_blob_sha": "5f109e2bab2ae88b16aea7624bbdfe0fa31cc5d5",
+    "sha256": "3dbf92b5dfd405d3bed6a4e9b42096a2589d353b5a095585c0fe4f2318990417",
+    "verified": true
+  },
+  {
+    "path": "oyun-son/shared/clanrules.js",
+    "git_blob_sha": "be26ce67c144a4ae19a2ea221b57a50614b922e2",
+    "sha256": "9b84a8230c84d2081e94a34f4f5d481a1d7372a10328f4e44d7297b340ab351f",
+    "verified": true
+  },
+  {
+    "path": "oyun-son/shared/hisarops.js",
+    "git_blob_sha": "9fac3f0d5b37ffcac3b4e1b2fe96b1976d121f88",
+    "sha256": "847c523c2c964690630800a41ee930141f9b0b13d1c8c20d8a168cf4c7fb69b9",
+    "verified": true
+  },
+  {
+    "path": "oyun-son/shared/clan.js",
+    "git_blob_sha": "4cb06dbb298b25e9826b62f33920b3f313b03b8a",
+    "sha256": "fe862f06a662a8ee76fdf9dfb19ae96ee1bf1e59dceba8fc56a82052f322e369",
+    "verified": true
+  },
+  {
+    "path": "oyun-son/shared/content.js",
+    "git_blob_sha": "01f93c1d64d932201806843b68f8caacbd8acfee",
+    "sha256": "0801acdf1177ae1398b9fc6647acc138d6f177cda87035166e4a26026d5c160c",
+    "verified": true
+  },
+  {
+    "path": "oyun-son/shared/state.js",
+    "git_blob_sha": "2dca9d9066074c81c6d22845447d411914b9409f",
+    "sha256": "f0dab37f7acff287798fb14fc074db36e00d6b8c8a51b1dc593f299c44250379",
+    "verified": true
+  },
+  {
+    "path": "oyun-son/shared/memstore.js",
+    "git_blob_sha": "3e140693e084d205bec5581d91ecbfca9b391ddf",
+    "sha256": "df0efefcf17c11b4f56d13c1125ed5cf0dac832ea6305f987ad757ef27330f62",
+    "verified": true
+  },
+  {
+    "path": "oyun-son/shared/rng.js",
+    "git_blob_sha": "6c99fd380019920f4aaf26772b337ec0846c78b4",
+    "sha256": "3d5fe78073baa90684bff6d7d493d3de95944a2ac8ea32e88a944b9928d1425a",
+    "verified": true
+  },
+  {
+    "path": "sunucu/store-pg.mjs",
+    "git_blob_sha": "b0ae2d040b2657fbf9d667ea16206b2c303c82bd",
+    "sha256": "8737b328f8060176d49c121e8bfed62ce66ad6af2b15ffa08c19a0eac32a4423",
+    "verified": true
+  }
+]
