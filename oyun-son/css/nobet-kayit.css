@@ -1,0 +1,54 @@
+/* R039 · Şaman Yashka ve Sönmüş Mabet */
+@layer astra {
+ #game #win.full:not(.icm-kapali) .frame:has(#page .watch-desk) {
+  background:linear-gradient(90deg,#0c12244a,#11101bc9 72%),var(--a-scene_kristal_nobeti_kristalsiz_1920x1080) 25% center/cover!important
+ }
+ #game #win.full:has(.watch-desk):not(.icm-kapali) .wbody {grid-template-rows:minmax(0,1fr)!important}
+ #game #win.full #page .social-room.watch-desk {
+  --w:clamp(11px,min(1.08vw,2.13vmin),24px);
+  margin:2vmin 2.5% 5.7vmin auto;width:62.5%!important;padding:2.5vmin 2.6%;
+  font:600 var(--w)/1.25 "Source Serif 4",Georgia,serif;
+  background:radial-gradient(ellipse at 30% top,#151c2f,#0e101c 68%,#070910);
+  border:1.5px solid #74bad3;box-shadow:inset 0 0 0 3px #050713,0 4px 14px #000a;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:1.1vmin;
+  color:#f2e3c8;text-shadow:0 1px 2px #000
+ }
+ #game #win.full .frame:has(#page .watch-desk)>header h2 {font-size:clamp(13px,1.7vw,32px)!important}
+ #game #win #page .watch-guide {
+  position:absolute;top:19%;left:5%;width:30%;height:67%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(3px 6px 7px #000b);pointer-events:none
+ }
+ #game #win #page .watch-heading {text-align:center;display:grid;gap:.5em;padding:1.55vmin 0 2.7vmin}
+ #game #win #page .watch-heading b {text-transform:uppercase;font-size:1.65em;color:#efce85}
+ #game #win #page .watch-heading small {color:#92c6ef;font-size:1em}
+ #game #win #page .watch-sheet {display:grid;align-content:start;grid-auto-rows:minmax(min(9.6vmin,21%),auto);gap:1.75vmin;min-height:0;overflow:auto}
+ #game #win #page .watch-rule,#game #win #page .watch-foot>* {
+  background:linear-gradient(#212536,#131622);border:1px solid #956f32;border-radius:5px;
+  display:flex;align-items:center;padding:.5em 1.35em;gap:1em;
+  box-shadow:inset 0 0 0 2px #060910, inset 0 0 0 3px #c096412b,0 4px 9px #0005
+ }
+ #game #win #page .watch-rule {justify-content:space-between}
+ #game #win #page .watch-rule strong {text-transform:uppercase;color:#e3c078;flex:none}
+ #game #win #page .watch-rule span {text-align:right}
+ #game #win #page .watch-foot {display:grid;grid-template-columns:1.17fr 1fr;gap:3%}
+ #game #win #page .watch-foot>* {justify-content:center;min-height:max(44px,8vmin);text-align:center}
+ #game #win #page .watch-desk button {
+  min-height:44px;font:inherit!important;color:#fff3d7!important;text-shadow:0 1px 2px #1f1009;cursor:pointer
+ }
+ #game #win #page .watch-foot button {background:linear-gradient(#be8a30,#653702);border-color:#ffe097;text-transform:uppercase}
+ #game #win #page .watch-foot button:disabled {opacity:.84;filter:saturate(.46);cursor:default}
+ #game #win #page .watch-foot time {font-size:1.26em;color:#b0e3ff;font-variant-numeric:tabular-nums}
+ #game #win #page .watch-info {display:flex;align-items:center;justify-content:space-between;gap:1em;color:#e0c8a7}
+ #game #win #page .watch-info button {flex:none;background:none;border:0;text-decoration:underline;text-underline-offset:.24em}
+ #game #win #page .watch-desk button:active:not(:disabled) {filter:brightness(1.32)}
+ #game #win #page .watch-notes.nb {min-height:0;overflow:auto;width:100%;padding:0;margin:0;display:block}
+ @media (max-height:500px),(max-width:850px) {
+  #game #win.full #page .social-room.watch-desk {margin:1.5vmin 1.5% 1.5vmin auto;width:69%!important;padding:1.5vmin 2%;gap:.45vmin}
+  #game #win #page .watch-guide {left:0;width:29%}
+  #game #win #page .watch-heading {gap:.25em;padding:.25em 0}
+  #game #win #page .watch-heading b {font-size:1.25em}
+  #game #win #page .watch-sheet {gap:1vmin;grid-auto-rows:minmax(22%,auto)}
+  #game #win #page .watch-rule,#game #win #page .watch-foot>* {padding:.2em .55em;gap:.45em}
+  #game #win #page .watch-info span {text-align:right}
+ }
+}

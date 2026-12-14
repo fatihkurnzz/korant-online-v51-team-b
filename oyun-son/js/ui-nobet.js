@@ -2,7 +2,7 @@ import { r4Url } from './rev04.js';
 // Kristal Nöbeti penceresi (Yemin Pazarı → Şaman Yashka). Kurallar shared/nobet.js'tedir.
 // Kayıtlı oyuncu nöbet başlayınca nereden olursa olsun (savaş dışındaysa) ilk dalga savaşına kendiliğinden çekilir.
 import { S, now } from './api.js';
-import { ACT, esc, fmt, toast, run, openWin, reload, cur, confirmBox, closeModal, closeWin, hud, lootKind } from './ui-core.js';
+import { ACT, esc, fmt, toast, run, openWin, reload, redraw, cur, confirmBox, closeModal, closeWin, hud, lootKind } from './ui-core.js';
 import { ri, riBuyuk, ribUrl } from './icons.js';
 import { v15Url, v15Yukle } from './p35-v15.js';
 import { FACTIONS, CLASSES } from '../shared/content.js';
@@ -27,23 +27,47 @@ const art = () => {
   if (r4Url('ui:obj_kristal_nobeti_crystal_512')) return '<div class="a-nobet" aria-hidden="true"><i></i></div>';
   const u = v15Url('kristal-nobeti-afis'); return `<img class="p29-ban nb-ban${u ? ' v15a' : ''}" src="${u || 'sahneler/banner_kristal_nobeti.webp'}" alt="" decoding="async" draggable="false">`; };
 
+// R039 · Sönmüş Mabet. Zaman ve katılma durumu daima nobet.view yanıtından gelir.
+function watchDesk(D, details) {
+  const { brackets: b, fee, npc, runMin, waves, every } = NOBET;
+  const reg = D.phase === 'reg', end = reg ? D.start : D.regAt, locked = !D.br;
+  const row = (name, val) => `<div class="watch-rule"><strong>${name}</strong><span>${val}</span></div>`;
+  const title = cur().watchDetails ? 'Kurallar ve ödüller' : 'Kül Kristali savunması — Kayıt';
+  const portrait = r4Url('npc:yashka') || 'img/ik/gorsel/yashka.webp';
+  const lines = [
+    row('Katılım ücreti', fmt(fee) + ' Akçe (iade edilmez)'),
+    row('Seviye grupları', b.low.name + '　·　' + b.high.name),
+    row('Takım rolleri', Object.values(CLASSES).map(c => esc(c.name)).join(' · ')),
+    row('Başarı ödülleri', NOBET.chests.blue.name + '　·　' + NOBET.chests.green.name)
+  ].join('');
+  const label = locked ? `Seviye ${D.min} gerekli` : reg ? (D.joined ? 'Kaydı bırak' : `Nöbete kayıt ol · ${fmt(fee)} Akçe`) : `Sıradaki nöbet · ${clock(D.start)}`;
+  const note = locked ? `Her ${every} dakikada bir` : reg ? `${D.regN} nöbetçi · ${D.joined ? 'Kayıtlısın' : 'Kayıt açık'}` : 'Kayıt açılıyor';
+  return `<section class="social-room watch-desk">
+    <img class="watch-guide" alt="" draggable="false" src="${portrait}">
+    <div class="watch-heading"><b>${title}</b><small>${esc(npc)} · ${waves} dalga / ${runMin} dakika · Lav Yürek</small></div>
+    ${cur().watchDetails ? `<div class="watch-notes nb">${details}</div>` : `<div class="watch-sheet">${lines}</div>`}
+    <div class="watch-info"><button data-a="nbDetails">${cur().watchDetails ? '‹ Kayıt bilgileri' : 'Kurallar ve ödüller ›'}</button>
+    ${reg ? '<span>Kayıtlıyken başka savaşa giremezsin.</span>' : ''}</div>
+    <div class="watch-foot"><button ${reg ? 'data-a="' + (D.joined ? 'nbLeave' : 'nbJoin') + '"' : 'disabled'}>${label}</button>
+    <div>${note}${locked ? '' : ` <time data-watch="${end}">${mmss(end - now())}</time>`}</div></div>
+  </section>`;
+}
+ACT.nbDetails = () => { const w = cur(); if (w?.title === NOBET.name) { w.watchDetails = !w.watchDetails; redraw(); } };
+
 function html(D) {
   if (!D) return '<p class="mut">Yükleniyor…</p>';
   const b = NOBET.brackets, intro = `<div class="nb-head">${art()}<div class="nb-hd"><small>${esc(NOBET.npc)} · ${esc(NOBET.place)}</small><b>${esc(NOBET.name)}</b>
     <p>“Kristal söndüğü gün Tarikat geri döner. İki ırk da olsa, nöbeti birlikte tutacaksınız.”</p></div></div>`;
   const rules = `<div class="nb-rules"><span><b>Her ${NOBET.every} dakikada bir</b></span><span><b>${b.low.name}</b> · <b>${b.high.name}</b> ayrı nöbet</span>
     <span>Ücret <b>${fmt(NOBET.fee)} akçe</b></span><span>${NOBET.runMin} dk · ${NOBET.waves} dalga</span><span>Irkınla otomatik parti · her partide bir ${esc(CLASSES.priest?.name || 'Rahip')}</span><span>Parti hedefi: <b>dalgaların %${Math.round(NOBET.share * 100)}'u</b></span></div>`;
-  if (!D.br) return `${intro}${rules}<p class="mut">Nöbete ${D.min}. seviyeden itibaren katılabilirsin.</p>`;
+  const desk = !D.br || D.phase === 'wait' || D.phase === 'reg';
   const t = now(), my = (D.parties || []).find(g => g.id === D.mine);
   let body = '';
-  if (D.phase === 'wait') body = `<div class="nb-st"><small>Sıradaki nöbet (${esc(b[D.br].name)})</small><b>${clock(D.start)}</b><em>Kayıt ${mmss(D.regAt - t)} sonra açılır</em></div>`;
-  else if (D.phase === 'reg') body = `<div class="nb-st on"><small>Kayıt açık · ${D.regN} nöbetçi</small><b>${mmss(D.start - t)}</b><em>${D.joined ? 'Kayıtlısın. Geri sayım bitince nöbete çekileceksin; bu sürede başka savaşa giremezsin.' : 'Katılınca geri sayım bitene kadar başka savaşa ya da etkinliğe giremezsin.'}</em>
-    ${D.joined ? '<div class="mbtns"><button class="btn" data-a="nbLeave">Kaydı bırak</button></div>' : `<div class="mbtns"><button class="btn red" data-a="nbJoin">Katıl · ${fmt(NOBET.fee)} akçe</button></div>`}</div>`;
-  else if (D.phase === 'run' && !D.over) body = `<div class="nb-st run"><small>Nöbet sürüyor · ${Math.floor(D.minute) + 1}. dakika</small><b>${mmss(D.end - t)}</b>
+  if (!desk && D.phase === 'run' && !D.over) body = `<div class="nb-st run"><small>Nöbet sürüyor · ${Math.floor(D.minute) + 1}. dakika</small><b>${mmss(D.end - t)}</b>
     ${my ? `<div class="nb-bar cr"><i style="width:${my.pct}%"></i><span>${esc(my.name)} payı ${my.done}/${my.quota} dalga${my.failed ? ' · DÜŞTÜ' : ''}</span></div>` : ''}<div class="nb-bar wv"><i style="width:${100 * D.waves / D.of}%"></i><span>Dalga ${D.waves}/${D.of}</span></div>
     <em>Güçlendirme: ${D.buffs ? `saldırı ve savunma +%${Math.round(NOBET.buff * 100 * D.buffs)}` : 'yok (5. ve 10. dakikada Kristal Muhafızı çıkar)'}</em>${D.bossReady ? '<div class="nb-boss"><b>Lav Yürek geldi</b><span>Ateş direnci önemli</span></div>' : ''}
     ${D.joined && !D.left && !my?.failed ? '<div class="mbtns"><button class="btn red" data-a="nbGo">Nöbete gir</button></div>' : my?.failed ? '<p class="mut">Partin düştü: kalan payın öbür partilere geçti.</p>' : `<p class="mut">Bu nöbete kayıtlı değilsin.</p><div class="nb-sira"><small>Sıradaki nöbet (${esc(b[D.br].name)})</small><b>${clock(D.start + NOBET.every * MIN)}</b><em>Kayıt bu nöbet bitince açılır</em><span class="nb-bas">Başlangıç saati</span></div>`}</div>`; // B3: kayıtsızken sıradaki nöbet (kayıt bu nöbetin bitişinde açılır; shared/nobet.js slotOf)
-  else body = `<div class="nb-st ${D.won ? 'win' : 'lose'}"><small>Nöbet bitti</small><b>${D.won ? 'Kristal ayakta' : 'Kristal düştü'}</b><em>${D.waves}/${D.of} dalga</em>
+  else if (!desk) body = `<div class="nb-st ${D.won ? 'win' : 'lose'}"><small>Nöbet bitti</small><b>${D.won ? 'Kristal ayakta' : 'Kristal düştü'}</b><em>${D.waves}/${D.of} dalga</em>
     ${D.joined ? (D.got ? '<p class="mut">Sandığını aldın.</p>' : D.chest?.chest ? `<div class="mbtns"><button class="btn green" data-a="nbClaim">${NOBET.chests[D.chest.chest].name}’nı al</button></div><p class="mut">Hasar sıran: ${D.chest.rank}/${D.chest.of}</p>${D.chest.full === false ? '<p class="mut">Bu haftanın tam sandık hakkı doldu: bu sandıktan yalnız akçe çıkar.</p>' : ''}` : `<p class="mut">${esc(D.chest?.why || '')}</p>`) : ''}</div>`;
   const CI = { warrior: 'W', rogue: 'S', priest: 'R', mage: 'B' };
   const parties = D.parties?.length ? `<div class="nb-pt"><small>Partiler (ırkına göre, otomatik) · düşen partinin kalan payı ayaktakilere eşit paylaşılır</small>${D.parties.map(g => `<div class="nb-p ${g.failed ? 'fail' : g.ok ? 'ok' : ''} ${g.id === D.mine ? 'mine' : ''}">
@@ -53,15 +77,35 @@ function html(D) {
   const chests = `<div class="nb-ch">${['blue', 'green'].map(k => `<div class="${k}"><b>${NOBET.chests[k].name}</b><small>${k === 'blue' ? 'Parti hasarında üst yarı' : 'Parti hasarında alt yarı'}</small><span class="nb-od">${NOBET.chests[k].give.map(x => `<i${rbVar() ? ' class="nb-rb"' : ''}>${rbVar() ? riBuyuk(lootKind(x)) : ri(lootKind(x))}${gName(x)}</i>`).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
   // Haftalık tam sandık hakkı (shared/nobet.js weeklyChests): tavandan sonra sandık yalnız akçe verir
   const hak = D.weekMax ? `<p class="mut nb-foot nb-hak">Tam sandık (Köz, Yakut, taş, mühür) haftada en çok ${D.weekMax} kez alınır; sonraki zaferlerde sandıktan yalnız akçe çıkar. Bu hafta kalan hak: ${D.weekLeft}/${D.weekMax}</p>` : '';
-  return `<div class="nb">${intro}${body}${parties}${rules}${top}${chests}<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p>${hak}</div>`;
+  const info = `${chests}<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p>${hak}`;
+  if (desk) return watchDesk(D, `${intro}${rules}${info}`);
+  return `<div class="nb">${intro}${body}${parties}${rules}${top}${info}</div>`;
 }
 
 // V15-02 (G2): sandık ödüllerinde büyük ödül simgesi (V15 açık ve kit inmişse; Tav Közü / Mühür Taşı riBuyuk kod simgesiyle aynı boyda)
 const rbVar = () => document.documentElement.classList.contains('v15') && !!ribUrl('akce');
 let tick = null;
 ACT.nobet = () => { v15Yukle('pve');
-  openWin({ title: NOBET.name, load: () => run('nobet.view'), render: () => html(cur()?.data) });
-  clearInterval(tick); tick = setInterval(() => { if (cur()?.title !== NOBET.name || document.getElementById('win').hidden) { clearInterval(tick); return; } const el = document.querySelector('#page .nb'); if (el) reload(); }, 5000);
+  openWin({ title: NOBET.name, displayTitle: NOBET.name + " · " + NOBET.place, load: () => run('nobet.view'), render: () => html(cur()?.data) });
+  const w = cur();
+  let next = now() + 5000;
+  clearInterval(tick);
+  tick = setInterval(() => {
+    if (cur() !== w || document.getElementById('win').hidden) { clearInterval(tick); return; }
+    const counter = document.querySelector('#page [data-watch]'), t = now();
+    if (counter) {
+      const left = +counter.dataset.watch - t;
+      counter.textContent = mmss(left);
+      if (left <= 0) {
+        const action = document.querySelector('#page .watch-foot button');
+        if (action) action.disabled = true;
+        if (w.watchDetails) { w.watchDetails = false; next = t; }
+      }
+    }
+    if (w.watchDetails || t < next || (w.data && !w.data.br)) return;
+    next = t + 5000;
+    reload();
+  }, 1000);
 };
 ACT.nbJoin = () => confirmBox(NOBET.name, `${fmt(NOBET.fee)} akçe ile katıl? Geri sayım ve nöbet boyunca başka savaşa giremezsin.`, async () => { closeModal(); const r = await run('nobet.join'); if (r) { toast('Nöbete kaydoldun. Geri sayım bitince çekileceksin.'); reload(); } });
 ACT.nbLeave = () => confirmBox('Kaydı bırak', 'Kaydı bırakırsan ücret geri verilmez. Emin misin?', async () => { closeModal(); const r = await run('nobet.leave'); if (r) reload(); });

@@ -399,7 +399,8 @@ const CTX = [
   ['scr:vs', { res: ['energy'] }],
   ...['Silah ve Kalkan', 'Zırh', 'Takı', 'Tüccar', 'Pazar', 'İksir ve Parşömen', 'Parçala ya da Sat', 'Örs', 'Maden', 'Çanta'].map(t => [t, { res: ['akce'] }]),
   ...['Karaborsa', 'Premium', 'Yakut Al', 'Kervan'].map(t => [t, { res: ['yakut'] }]),
-  ...['Kapı', 'Destan', 'Kristal Nöbeti', 'Meydan Sezonu'].map(t => [t, { res: ['energy'] }]),
+  ['Kristal Nöbeti', { res: ['akce', 'yakut'] }],
+  ...['Kapı', 'Destan', 'Meydan Sezonu'].map(t => [t, { res: ['energy'] }]),
   ['Meydan', { res: ['energy'] }],
   ...['Kader Çarkı', 'Klan', 'Şan Divanı'].map(t => [t, {}]), // yalnız binaya özgü cüzdan
   ['Ansiklopedi', { tag: TAGS.codex }], ['Başarımlar', { tag: TAGS.ach }], ['Taş Yemini', { tag: TAGS.yemin }], [KINGDOM.court, { tag: TAGS.otag }],
