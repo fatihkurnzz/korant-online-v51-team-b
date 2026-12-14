@@ -3399,6 +3399,7 @@ export const EN_UI = {
   // dil.js "kacan" listesi (DD_I18N.misses): sözlükte hiç karşılığı olmayan arayüz metinleri
   'Emoji ekle': 'Add emoji', 'Sıra şeridi': 'Turn order', 'Oto İksir': 'Auto Potion', 'Oto': 'Auto', 'Sohbeti kapat': 'Close chat',
   'Taraf seç': 'Choose a side', 'Taraf Seç': 'Choose Side', 'İnsan Krallığı': 'Human Kingdom', 'Ork İmparatorluğu': 'Orc Empire',
+  'Eşya Çantası': 'Item bag',
   'Karakter seçimi': 'Character selection', 'Karakter yuvaları': 'Character slots', 'Boş karakter yuvası': 'Empty character slot',
   'Halk Seç': 'Choose Faction', 'Halk ve sınıf': 'Faction and class', 'Yüzler': 'Faces',
   'Sınıf ve görünüm': 'Class and appearance', 'Sınıf Seç': 'Choose Class', 'Görünüm': 'Appearance', 'Saç Stili': 'Hair Style', 'Saç Rengi': 'Hair Color',
@@ -3895,6 +3896,9 @@ export const EN_EXTRA = {
   "Unvan Seç": "Choose Title",
   "Sola döndür": "Rotate left",
   "Sağa döndür": "Rotate right",
+  "Dağıtılabilir Puan: {0}": "Points to spend: {0}",
+  "Eşya Sv. {0}": "Item Lv. {0}",
+  "Toplu": "Bulk",
   "✕ Süzgeci kaldır": "✕ Clear filter",
   "Çantanda bu yuvaya uyan eşya yok.": "Nothing in your bag fits this slot.",
   "Bu sınıf kuşanamaz.": "This class cannot equip it.",

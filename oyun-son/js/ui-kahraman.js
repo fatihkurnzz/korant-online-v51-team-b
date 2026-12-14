@@ -6,9 +6,9 @@
 //     Güçlendir, Sat, Parçala). Yuvaya dokununca ızgara o yuvaya uyan eşyalara süzülür.
 // Bütün işlemler var olan eylemlerle yapılır (item.equip / item.unequip / item.sell / item.dismantle / stat.add / stat.reset).
 import { S } from './api.js';
-import { ACT, esc, fmt, pct, toast, confirmBox, doAct, redraw, showModal, closeModal, ico, slotIco, heroView, avatarImg } from './ui-core.js';
+import { ACT, esc, fmt, pct, toast, confirmBox, doAct, redraw, showModal, closeModal, ico, slotIco, heroView } from './ui-core.js';
 import { ri } from './icons.js';
-import { sprUrl } from './karakter-png.js'; // 2B tam boy (C6)
+import { sprUrl, sprBox } from './karakter-png.js'; // 2B tam boy (C6)
 import { B2D, t3Mi, t3Resim } from './yaratik2d.js'; // P26 G1: Sv.45+ Savaşçı yüksek kademe görünümü
 import { invGrid, itemCard, sortItems, cmpWith } from './ui-envanter.js';
 import { CLASSES, STATS, STAT_KEYS, BAG_LIMIT, FACTIONS } from '../shared/content.js';
@@ -25,7 +25,7 @@ const RQ = { str: 'STR', vit: 'HP', dex: 'DEX', int: 'INT', mp: 'MP' };
 
 function slotBtn(h, s) {
   const it = itemOf(S, h.eq[s]);
-  return `<button class="kx-slot ${KV.slot === s ? 'sel' : ''} ${it ? 'full' : ''}" data-a="kxSlot" data-s="${s}" title="${SLOTS[s]}${it ? ': ' + esc(itemName(it)) : ''}">${it ? ico(it) : slotIco(s)}<small>${SLOTS[s]}</small></button>`;
+  return `<button class="kx-slot gear-socket ${KV.slot === s ? 'sel' : ''} ${it ? 'full' : ''}" data-a="kxSlot" data-s="${s}" aria-pressed="${KV.slot === s}" aria-label="${esc(SLOTS[s])}" title="${SLOTS[s]}${it ? ': ' + esc(itemName(it)) : ''}">${it ? ico(it) : slotIco(s)}<small>${SLOTS[s]}</small></button>`;
 }
 const fits = (it, s, cls) => { const B = itemBase(it.b); return B.slots.includes(s) && (!B.cls || B.cls.includes(cls)); };
 function passes(x, eq, cls) {
@@ -34,34 +34,39 @@ function passes(x, eq, cls) {
   return KV.f === 'all' || (KV.f === 'free' ? !eq.has(x.id) : k === KV.f || (KV.f === 'weapon' && k === 'shield'));
 }
 
-export function kxView(hid, tabsHtml = '') {
+export function kxView(hid) {
   const h = S.heroes[hid], cls = clsOf(S, hid), C = CLASSES[cls], st = heroStats(S, hid), u = partyUnits(S)[0] || {};
   const F = FACTIONS[S.faction] || {}, P = pathOf(h), free = statPointsFree(S, hid), T = statTotals(S, hid), eq = equippedIds(S);
-  const head = `<div class="kx-head">${avatarImg('kx-ava')}<div><b><em>Sv.${S.lvl}</em> ${esc(S.name)}</b><span class="kx-fac" style="--fc:${F.color || '#c9a24a'}"><i></i>${esc(F.name || '')} · ${esc(C.name)}${P && PATHS[P] ? ` · ${esc(PATHS[P].role)}` : ''}</span></div></div>`;
-  // 23 Kas (C6 · M4 maketi): ortada boyalı 2B tam boy kahraman (karakter-png); döndürme yalnız eski 3B görünümde (dd_b2d='0')
-  // P28 M1: t3 yalnız halk+sınıf+cinsiyet eşleşirse (yaratik2d.js T3.art); yoksa kendi cinsiyetinin normal görseli
-  const t3 = B2D.on && t3Mi(cls, S.lvl, S.char?.gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .kx')) redraw(); }); // inince pencere yeniden çizilir
+  const head = `<div class="ward-id"><span>Seviye ${S.lvl}</span><span>${esc(C.name)}</span><b translate="no">${esc(S.name)}</b></div>`;
+  const t3 = B2D.on && t3Mi(cls, S.lvl, S.char?.gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .wardrobe')) redraw(); }); // inince pencere yeniden çizilir
   const c2 = t3 || (B2D.on && S.char && sprUrl(S.char.race || S.faction, S.char.cls || cls, S.char.gender));
-  // P24 (G4): karakterin arkasında ırka göre taş kaide; görsel ilk açılışta yüklenir, yüklenince pencere yeniden çizilir
-  // P29: kaide zemini karakter seçim sahnesinden (sahneler/karakter_secim_*; --kx-stage css/p28-arka.css'te, pencere açılınca iner)
-  const model = c2 ? `<div class="kx-model kx-2b"><img class="kx-hero2b${t3 ? ' p26-t3' : ''}" src="${c2}" alt="${esc(C.name)}" draggable="false"><span class="kx-ilv" title="Eşya seviyesi">Eşya Sv. ${heroItemLevel(S, hid)}</span></div>`
-    : `<div class="kx-model"><button class="kx-rot l" data-a="kxRot" data-d="-1" title="Sola döndür">‹</button>${heroView(hid, KV.rot)}<button class="kx-rot r" data-a="kxRot" data-d="1" title="Sağa döndür">›</button><span class="kx-ilv" title="Eşya seviyesi">Eşya Sv. ${heroItemLevel(S, hid)}</span></div>`;
+  const [x0,y0,x1,y1] = (!t3 && sprBox(S.faction,cls,S.char?.gender)) || [0,0,512,768];
+  const body = c2 ? `<div class="ward-sprite" style="--w:${x1-x0};--h:${y1-y0}"><img src="${c2}" alt="${esc(C.name)}" draggable="false" style="width:${51200/(x1-x0)}%;height:${76800/(y1-y0)}%;left:${-100*x0/(x1-x0)}%;top:${-100*y0/(y1-y0)}%"></div>` :
+    `<button class="kx-rot l" data-a="kxRot" data-d="-1" title="Sola döndür">‹</button>${heroView(hid,KV.rot)}<button class="kx-rot r" data-a="kxRot" data-d="1" title="Sağa döndür">›</button>`;
   const trees = treeOf(cls).map(t => `<span class="${P && PATHS[P]?.tree === t.key ? 'on' : ''}">${esc(t.name)}</span>`).join('');
-  const hero = `<div class="kx-hero">${head}<div class="kx-doll"><div class="kx-col">${SL.map(s => slotBtn(h, s)).join('')}</div>${model}<div class="kx-col">${SR.map(s => slotBtn(h, s)).join('')}</div></div>
-    <div class="kx-cls"><b>${esc(C.name)}${P && PATHS[P] ? ` · ${esc(PATHS[P].role)}` : ''}</b><span class="kx-trees">${trees}</span></div></div>`;
-  const row = (icon, l, v) => `<div class="kx-r">${ri(icon)}<span>${l}</span><b>${v}</b></div>`;
-  const base = [row('hp', 'Can', fmt(st.maxHp)), u.maxMp ? row('mag', 'Mana', fmt(u.maxMp)) : '', row('atk', 'Saldırı', fmt(st.atk)), st.mag ? row('mag', 'Büyü', fmt(st.mag)) : '',
-    st.fire ? row('mag', 'Alev Hasarı', fmt(st.fire)) : '', st.bolt ? row('mag', 'Yıldırım Hasarı', fmt(st.bolt)) : '', row('def', 'Savunma', fmt(st.def)), row('crit', 'Kritik Oran', pct(st.crit)), st.critDmg ? row('crit', 'Kritik Hasar', pct(st.critDmg)) : ''].join('');
-  const attrs = STAT_KEYS.map(k => `<div class="kx-a ${C.main === k ? 'main' : ''}" title="${esc(STATS[k].desc)}"><span>${STATS[k].name} <small>${RQ[k]}</small></span><b>${T[k]}</b><button class="kx-plus" data-a="sp" data-k="${k}" data-n="1" ${free >= 1 ? '' : 'disabled'} aria-label="${STATS[k].name} +1">+</button></div>`).join('');
-  const stats = `<div class="kx-stats"><div class="kx-pow">${ri('power')}<span><small>Savaş Gücü</small><b>${fmt(power(st))}</b></span></div>
-    <h4>Temel Özellikler</h4><div class="kx-base">${base}</div><h4>Nitelikler</h4>
-    <div class="kx-free">Dağıtılabilir Puan: <b class="${free ? 'on' : ''}">${free}</b></div><div class="kx-attrs">${attrs}<button class="kx-reset" data-a="statReset">${ri('list')}Sıfırla</button></div></div>`; // B3 T8 (G4): nitelikler kendi kaydırma kutusunda (44 px satır)
+  const hero = `<div class="ward-stage">
+    <div class="gear-column">${SL.map(s => slotBtn(h,s)).join('')}</div>
+    <div class="ward-scene">${body}<span>Eşya Sv. ${heroItemLevel(S,hid)}</span></div>
+    <div class="gear-column">${SR.map(s => slotBtn(h,s)).join('')}</div>
+  </div>`;
+  const row = (l, v) => `<div class="ward-value"><span>${l}</span><b>${v}</b></div>`;
+  const base = [row('Can', fmt(st.maxHp)), u.maxMp ? row('Mana', fmt(u.maxMp)) : '', row('Saldırı', fmt(st.atk)), st.mag ? row('Büyü', fmt(st.mag)) : '',
+    st.fire ? row('Alev Hasarı', fmt(st.fire)) : '', st.bolt ? row('Yıldırım Hasarı', fmt(st.bolt)) : '', row('Savunma', fmt(st.def)), row('Kritik Oran', pct(st.crit)), st.critDmg ? row('Kritik Hasar', pct(st.critDmg)) : ''].join('');
+  const attrs = STAT_KEYS.map(k => `<div class="ward-stat ${C.main === k ? 'main' : ''}" title="${esc(STATS[k].desc)}"><span>${STATS[k].name} <small>${RQ[k]}</small></span><b>${T[k]}</b><button class="ward-add" data-a="sp" data-k="${k}" data-n="1" ${free >= 1 ? '' : 'disabled'} aria-label="${STATS[k].name} +1">+</button></div>`).join('');
+  const stats = `<section class="ward-stats">
+    <div class="ward-summary"><b>Nitelikler</b><span>Dağıtılabilir Puan: ${free}</span></div>
+    <div class="ward-columns"><div>${attrs}<button data-a="statReset">${ri('list')}Sıfırla</button></div>
+    <div class="ward-numbers"><div class="ward-value"><span>Savaş Gücü</span><b>${fmt(power(st))}</b></div>${base}</div></div>
+    <div class="ward-path"><b>${esc(F.name || '')} · ${esc(C.name)}${P && PATHS[P] ? ' · '+esc(PATHS[P].role) : ''}</b>${trees}</div>
+  </section>`;
   const list = sortItems(S.items.filter(x => passes(x, eq, cls)));
-  const tabs = KV.slot ? `<div class="kx-ftabs"><button class="on">${SLOTS[KV.slot]}</button><button data-a="kxSlot" data-s="${KV.slot}">✕ Süzgeci kaldır</button></div>`
-    : `<div class="kx-ftabs">${FILT.map(([k, n]) => `<button data-a="kxF" data-id="${k}" class="${KV.f === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-  const bag = `<div class="kx-bag">${tabs}<div class="kx-grid">${invGrid(list, { act: 'kxPick', sel: KV.sel, fill: KV.slot || KV.f !== 'all' ? 0 : Math.max(list.length, 25), empty: KV.slot ? 'Çantanda bu yuvaya uyan eşya yok.' : 'Bu türde eşya yok.' })}</div>
-    <div class="kx-foot"><span class="${S.items.length >= BAG_LIMIT ? 'warn' : ''}">${ri('bag')}${S.items.length} / ${BAG_LIMIT}</span><button class="kx-bulk" data-a="breakWin" title="Örs: toplu sat ya da parçala">${ri('shatter')}Toplu</button><span>${ri('akce')}${fmt(S.akce)}</span></div></div>`;
-  return `<div class="kx">${hero}${stats}${bag}</div>`;
+  const tabs = KV.slot ? `<div class="ward-filters"><span class="on">${SLOTS[KV.slot]}</span><button data-a="kxSlot" data-s="${KV.slot}">✕ Süzgeci kaldır</button></div>`
+    : `<div class="ward-filters">${FILT.map(([k, n]) => `<button data-a="kxF" data-id="${k}" aria-pressed="${KV.f === k}" class="${KV.f === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+  const bag = `<div class="ward-items"><div class="ward-summary"><b>Eşya Çantası</b><span>${S.items.length} / ${BAG_LIMIT}</span></div>${tabs}<div class="ward-grid">${invGrid(list, { act: 'kxPick', sel: KV.sel, fill: KV.slot || KV.f !== 'all' ? 0 : Math.max(list.length, 30), empty: KV.slot ? 'Çantanda bu yuvaya uyan eşya yok.' : 'Bu türde eşya yok.' })}</div>
+    <div class="ward-foot"><span class="${S.items.length >= BAG_LIMIT ? 'warn' : ''}">${ri('bag')}${S.items.length} / ${BAG_LIMIT}</span><button class="ward-bulk" data-a="breakWin" title="Örs: toplu sat ya da parçala">${ri('shatter')}Toplu</button><span>${ri('akce')}${fmt(S.akce)}</span></div></div>`;
+  return `<div class="wardrobe"><div class="ward-left" data-panel="gear">${head}${hero}${stats}
+    <button class="ward-toggle" data-a="wardPanel" aria-expanded="false">Nitelikler</button>
+  </div>${bag}</div>`;
 }
 
 // ---- Eşya bilgi kartı ve işlemler ----
@@ -78,6 +83,15 @@ function cardFor(it) {
   return itemCard(it, acts, cmpWith(it, KV.slot));
 }
 const sync = () => { if (KV.sel != null && !S.items.some(x => x.id === KV.sel)) KV.sel = null; };
+ACT.wardPanel = () => {
+  const pane = document.querySelector('#page .ward-left');
+  if (!pane) return;
+  const stats = pane.dataset.panel !== 'stats';
+  pane.dataset.panel = stats ? 'stats' : 'gear';
+  const toggle = pane.querySelector('.ward-toggle');
+  toggle.setAttribute('aria-expanded',String(stats));
+  toggle.textContent = stats ? 'Ekipman' : 'Nitelikler';
+};
 ACT.kxRot = d => { KV.rot = (KV.rot + (+d.d) + 8) % 8; redraw(); };
 ACT.kxF = d => { KV.f = d.id; KV.slot = null; redraw(); };
 ACT.kxSlot = d => { KV.slot = KV.slot === d.s ? null : d.s; const id = S.heroes[mainId(S)].eq[d.s]; if (KV.slot && id != null) { KV.sel = id; } redraw(); };

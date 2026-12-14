@@ -318,7 +318,15 @@ const BLD_WALLET = {
 export function redraw() {
   if (!W || win.hidden) return hooks.hud();
   const page = $('#page'), y = page.scrollTop;
+  // Bir nitelik puanı harcandığında oyuncuyu açık panelinde ve aynı satırda tut.
+  const ward = page.querySelector('.ward-left[data-panel=stats]');
+  const statScroll = page.querySelector('.ward-stats')?.scrollTop || 0;
+  const oldFilter = page.querySelector('.ward-filters')?.scrollLeft || 0;
   page.innerHTML = W.render(W.tab);
+  if (ward && page.querySelector('.ward-left')) ACT.wardPanel();
+  const stats = page.querySelector('.ward-stats'), filters = page.querySelector('.ward-filters');
+  if (stats) stats.scrollTop = statScroll;
+  if (filters) filters.scrollLeft = oldFilter;
   if (W.tabsFn) { W.tabs = W.tabsFn(); const nav = win.querySelector('nav.tabs'); if (nav) { const h = tabsHtml(); if (nav._h !== h) { nav._h = h; nav.innerHTML = h; } } } // sekme etiketleri durumdan (ör. Karakter: dağıtılmamış puan)
   page.scrollTop = y;
   // P27 Bölüm 2: başlık şeridi bağlamsaldır (CTX tablosu): binaya özgü kaynaklar (BLD_WALLET) + o ekranda harcanan genel kaynak ya da durum etiketi
