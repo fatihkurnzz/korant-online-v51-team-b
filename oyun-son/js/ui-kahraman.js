@@ -1,10 +1,5 @@
-// Karakter ekranı ana görünümü (19 Kas gece, kullanıcının karakter/envanter referansı): üç bölüm yan yana.
-//  1) Kahraman: başlık (portre, "Sv.X Ad", halk), iki yanda ekipman yuvaları, ortada döndürülebilir 3B görünüm
-//     (portraits.js 'big', 45° adım; ekipman değişince yeniden çizilir), altta sınıf ve ağaç şeridi.
-//  2) Özellikler: Savaş Gücü, temel değerler, nitelikler (+ ile puan), dağıtılabilir puan, sıfırlama.
-//  3) Envanter: süzgeç sekmeleri, eşya ızgarası, çanta doluluğu ve akçe. Eşyaya dokununca bilgi kartı (Kuşan, Çıkar,
-//     Güçlendir, Sat, Parçala). Yuvaya dokununca ızgara o yuvaya uyan eşyalara süzülür.
-// Bütün işlemler var olan eylemlerle yapılır (item.equip / item.unequip / item.sell / item.dismantle / stat.add / stat.reset).
+// Karakter, nitelikler ve çanta. Küçük ekranda nitelikler ve ekipman aynı alanı paylaşır.
+// 2B kahramanın iki yanındaki yuvalar çantayı süzer. Kayıt ve eşya eylemleri ortaktır.
 import { S } from './api.js';
 import { ACT, esc, fmt, pct, toast, confirmBox, doAct, redraw, showModal, closeModal, ico, slotIco, heroView } from './ui-core.js';
 import { ri } from './icons.js';
@@ -95,6 +90,13 @@ ACT.wardPanel = () => {
 ACT.kxRot = d => { KV.rot = (KV.rot + (+d.d) + 8) % 8; redraw(); };
 ACT.kxF = d => { KV.f = d.id; KV.slot = null; redraw(); };
 ACT.kxSlot = d => { KV.slot = KV.slot === d.s ? null : d.s; const id = S.heroes[mainId(S)].eq[d.s]; if (KV.slot && id != null) { KV.sel = id; } redraw(); };
+// Bağımsız çantadan ayrıldığında son yetenek sekmesi veya eski bir filtre seçili eşyayı saklamasın.
+ACT.wardItem = d => {
+  KV.f = 'all';
+  KV.slot = null;
+  ACT.party({ tab: 'eq', back: 'bag' });
+  ACT.kxPick(d);
+};
 ACT.kxPick = d => { KV.sel = +d.id; const it = S.items.find(x => x.id === KV.sel); if (it) showModal(`<div class="kx-card">${cardFor(it)}</div>`, 'kxcard'); redraw(); };
 ACT.kxEquip = async d => { closeModal(); const r = await doAct('item.equip', { hero: mainId(S), id: +d.id, ...(KV.slot && fits(S.items.find(x => x.id === +d.id), KV.slot, clsOf(S, mainId(S))) ? { slot: KV.slot } : {}) }); if (r) { KV.slot = null; toast('Kuşanıldı.'); } };
 ACT.kxUnequip = async d => { closeModal(); if (await doAct('item.unequip', { hero: mainId(S), slot: d.s })) toast('Çıkarıldı.'); };

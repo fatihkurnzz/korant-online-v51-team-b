@@ -5025,6 +5025,8 @@ export const EN_EXTRA = {
 
 // Aynı Türkçe sözcüğün iki anlamı: metnin durduğu öğeye göre karşılık (ekran katmanı: i18n.js addContext)
 export const EN_CTX = {
+  'Boşta': [['.satchel .ivf button, .ward-filters button', 'In bag']],
+  'Kuşanılı': [['.satchel .ivf button', 'Worn']],
   'Nöbet bitti': [['.nb-st', 'Vigil ended']], // B3 T9 (B): Kristal Nöbeti = Vigil (boşta Nöbet = Watch)
   'Açılış': [['.yt-kv span', 'Unlocks at']], // B3 T8 G4: yetenek bilgi satırı ("Opening: level 3" yerine)
   'Güç': [['small, p.mut, .k11-gucl', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği

@@ -62,11 +62,24 @@ function bagHtml() {
       <strong>${S.items.length} / ${BAG_LIMIT}</strong>
       <div>${BAG_F.slice(1,4).map(([key,name]) => `<span>${name} <b>${S.items.filter(x => passes(x,key,eq)).length}</b></span>`).join('')}</div>
     </div>`;
-  return `<div class="ivbag"><div class="ivside">${detail}</div>
-    <div class="ivmain">${full ? '<div class="ivtop"><span class="mut">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</span></div>' : ''}
-      <div class="sub ivf">${BAG_F.map(([k, n, ic]) => `<button data-a="bagF" aria-pressed="${BAGV.f === k}" data-id="${k}" class="${BAGV.f === k ? 'on' : ''}">${ri(ic)}${n}</button>`).join('')}</div>
-      ${invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0, empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' })}
-      <div class="ivalt"><b class="ivsay${full ? ' warn' : ''}">${ri('bag')} ${S.items.length}/${BAG_LIMIT} Yuva</b><button class="btn sm ivsrt" data-a="bagSrt">${ri('list')}Sırala: ${BAG_SRT.find(x => x[0] === BAGV.srt)[1]}</button><button class="btn sm ivbulk" data-a="breakWin">${ri('shatter')}Toplu sat / parçala</button></div></div></div>`;
+  const coin = (icon, name, amount) => `<span>${ri(icon)}<span>${name}</span><b>${fmt(amount)}</b></span>`;
+  const filters = BAG_F.map(([k, n]) => `<button type="button" data-a="bagF" aria-pressed="${BAGV.f === k}" data-id="${k}">${n}</button>`).join('');
+  const items = invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0,
+    empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' });
+  return `<div class="satchel">
+    <div class="bag-purse">${coin('akce','Akçe',S.akce)}${coin('gem','Yakut',S.yakut)}${coin('toz','Örs Tozu',S.toz)}</div>
+    <div class="ivmain">
+      ${full ? '<div class="bag-full">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</div>' : ''}
+      <div class="ivf">${filters}</div>
+      ${items}
+      <div class="bag-tools">
+        <b class="${full ? 'warn' : ''}">${ri('bag')}${S.items.length} / ${BAG_LIMIT}</b>
+        <button data-a="bagSrt">Sırala: ${BAG_SRT.find(x => x[0] === BAGV.srt)[1]}</button>
+        <button data-a="breakWin">Toplu sat / parçala</button>
+      </div>
+    </div>
+    <div class="ivside">${detail}</div>
+  </div>`;
 }
 // Eşya seçiminde kaydırılan alan ızgaradır. Yeni filtre her zaman en baştan açılır.
 function redrawBag(reset = false) {
@@ -87,7 +100,7 @@ ACT.bagPick = d => { BAGV.sel = +d.id; redrawBag(); };
 // Eşyayı ilgili ekranda seçili açar
 ACT.bagGo = d => {
   const id = BAGV.sel; if (id == null) return;
-  if (d.to === 'party') return ACT.party();
+  if (d.to === 'party') return ACT.wardItem({ id });
   if (d.to === 'anvil') { ACT.anvil({ tab: 'up' }); return ACT.pickUp?.({ id }); }
   if (d.to === 'market') { ACT.market({ sub: 'sell' }); return ACT.marketPick?.({ id }); }
 };
