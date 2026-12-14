@@ -23,7 +23,7 @@ import { TUT_STEPS, tutActive } from '../shared/meta.js';
 import { itemBase } from '../shared/items.js';
 import { r4Url } from './rev04.js';
 import { YARATIK, ozelPaket } from './yaratik2d.js';
-import { OZEL_BG } from './savas-arka.js';
+import { OZEL_BG, sahUrl } from './savas-arka.js';
 
 // İzci tarafa göre (eski metinlerde geçer; ui-kalicilik.js ORMAN.name kullanır)
 export const ORMAN = { name: 'Kemikli Koru', get scout() { return S?.faction === 'sancak' ? 'İzci Corin' : 'İzci Thrak'; } };
@@ -59,7 +59,21 @@ const resimHazir = src => new Promise(ok => { if (!src) return ok(); const im = 
 
 // ---------- Öğretici savaşının görünümü (Kül Kurdu, orman arka planı) ----------
 const OZ = { on: false, eski: null, mo: null };
-OZEL_BG.yukle = () => paketYukle().then(() => url('bg') || null);
+// İlk savaşa geçerken ışık ve zemin sabit kalır. Bağlantı koparsa yerel orman kullanılır.
+let zemin;
+function koruZemini() {
+  if (!zemin) {
+    const src = sahUrl('sah:savas_vahran_ovasi');
+    const im = new Image();
+    im.src = src;
+    zemin = im.decode().then(() => src).catch(() => {
+      zemin = null;
+      return paketYukle().then(() => url('bg'));
+    });
+  }
+  return zemin;
+}
+OZEL_BG.yukle = koruZemini;
 // Görünen ad: savaş ve VS ekranındaki "Küçük Bandikut" metinleri yalnız istemcide "Kül Kurdu" olur (shared ad değişmez)
 function adDegistir(kok) {
   const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
@@ -111,11 +125,11 @@ function kur() {
   }
   if (!O.on) { O.on = true; O.i = 0; O.onay = false; O.sig = ''; }
   if (TUT_STEPS[S.tut.s] === 'story') O.w0 = wins();
-  Promise.all([paketYukle(), yashkaYukle()]).then(() => resimHazir(url('bg'))).then(() => {
+  Promise.all([koruZemini(), yashkaYukle().then(() => resimHazir(yashkaUrl())), paketYukle()]).then(([bg]) => {
     if (!O.on || !O.el) return;
     if (!O.el.classList.contains('yukleniyor')) return ciz(); // savaştan dönüş: sahne hazır
     O.el.classList.remove('yukleniyor'); O.sig = '';
-    O.el.innerHTML = `<img class="p26o-bg" src="${url('bg')}" alt="" draggable="false"><div class="p26o-ic"></div>`; // arka plan bir kez çizilir (replikler arasında yanıp sönmez)
+    O.el.innerHTML = `<img class="p26o-bg" src="${bg}" alt="" draggable="false"><div class="p26o-ic"></div>`; // arka plan bir kez çizilir (replikler arasında yanıp sönmez)
     ciz();
   });
 }
@@ -127,17 +141,25 @@ function ciz() {
   const satir = n === 1 ? SAHNE1 : n === 3 ? SAHNE3(S.faction) : null;
   if (satir && O.i >= satir.length) O.i = satir.length - 1;
   const son = satir && O.i === satir.length - 1;
-  const ileri = n === 1 ? (son ? 'Silahını kavra' : 'İleri') : n === 3 ? (son ? 'Başkente yürü' : 'İleri') : 'Saldır';
+  const ileri = n === 1 ? (son ? 'Kül Kurdu’na saldır' : 'İleri') : n === 3 ? (son ? 'Başkente yürü' : 'İleri') : 'Kül Kurdu’na saldır';
   const metin = satir ? satir[O.i] : 'Kül kokusu taşıyan avcı patikada. Kül Kurdu seni bekliyor.';
   const dlg = O.onay
     ? `<div class="p26o-onay"><p>Atlarsan öğretici bir daha açılmaz; bitirme hediyesi yine de çantana eklenir.</p><div class="p26o-onb"><button class="btn sm" data-o="skipYes">Evet, atla</button><button class="btn sm green" data-o="skipNo">Devam et</button></div></div>`
     : `<p class="p26o-txt">${esc(metin)}</p>${satir ? `<small class="p26o-say">${O.i + 1} / ${satir.length}</small>` : ''}<button class="p26o-ileri" data-o="next" ${O.mesgul ? 'disabled' : ''}><span>${ileri}</span><i aria-hidden="true">›</i></button>`;
-  O.el.querySelector('.p26o-ic').innerHTML = `${n === 2 ? `<img class="p26o-kurt" src="${r4Url('yaratik:kul_kurdu') || url('kurt_bekleme')}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
+  const showWolf = n === 2 || (n === 1 && O.i >= 2);
+  const step = S.tut.s + 1;
+  O.el.querySelector('.p26o-ic').innerHTML = `
+    <header class="grove-head">
+      ${satir && O.i > 0 && !O.onay ? '<button data-o="prev">‹ Geri</button>' : ''}
+      <strong>Öğretici · ${ORMAN.name}</strong>
+      <span>Adım ${step}/${TUT_STEPS.length}</span>
+      <button class="grove-skip" data-o="skip" ${O.onay ? 'disabled' : ''} aria-label="Öğreticiyi atla">Atla ›</button>
+    </header>
+    ${showWolf ? `<img class="p26o-kurt" src="${r4Url('yaratik:kul_kurdu') || url('kurt_bekleme')}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
     ${n === 3 ? ganimet() : ''}
-    <div class="p26o-dlg">
-      ${yashkaUrl() ? `<img class="p26o-yashka" src="${yashkaUrl()}" alt="" draggable="false">` : ''}
+    ${yashkaUrl() ? `<img class="p26o-yashka" src="${yashkaUrl()}" alt="" draggable="false">` : ''}
+    <div class="p26o-dlg" aria-live="polite">
       <div class="p26o-ad"><b>${KIM.ad}</b><span> · ${KIM.unvan}</span></div>
-      <button class="p26o-x" data-o="skip" title="Öğreticiyi atla" aria-label="Öğreticiyi atla"><span class="p26o-sr">Öğreticiyi atla</span><i aria-hidden="true">×</i></button>
       ${dlg}
     </div>`;
 }
@@ -152,11 +174,13 @@ function ganimet() {
 async function tikla(e) {
   const b = e.target.closest('[data-o]'), o = b?.dataset.o;
   if (O.mesgul || O.gecis) return;
+  if (o === 'prev') { O.i = Math.max(0, O.i - 1); return ciz(); }
+  if (!o && e.target.closest('.grove-head, .p26o-gan, .p26o-txt')) return;
   if (o === 'skip') { O.onay = true; return ciz(); }
   if (o === 'skipNo') { O.onay = false; return ciz(); }
   if (o === 'skipYes') return atla();
   if (O.onay) return;
-  if (!o && !e.target.closest('.p26o-dlg')) { if (sahneNo() === 2) return; } // sahneye dokunmak da ilerletir (savaş sahnesinde yalnız düğme)
+  if (!o && sahneNo() === 2) return; // sahneye dokunmak da ilerletir (savaş sahnesinde yalnız düğme)
   const n = sahneNo(), satir = n === 1 ? SAHNE1 : n === 3 ? SAHNE3(S.faction) : null;
   if (satir && O.i < satir.length - 1) { O.i++; return ciz(); }
   if (n === 2) return ACT.ormanFight();

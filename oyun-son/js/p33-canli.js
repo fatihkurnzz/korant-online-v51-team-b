@@ -8,6 +8,7 @@
 //  4. Ayarlar: Çevre animasyonları (dd_canli), Efekt yoğunluğu (dd_efekt: 'az'), Kare hızı sınırı (dd_fps: '30'), Pil tasarrufu (dd_pil).
 //     "Hareketi azalt" (dd_motion) açıkken 1 ve 3'ün hareketli kısımları çizilmez. Sekme arka plandayken tuval durur.
 import { taps, onState, now } from './api.js';
+import { achOf } from '../shared/meta.js';
 import { phaseOf } from '../shared/realm.js';
 import { S2 } from './hub2d.js';
 import { ANVIL_TENSION_MS } from './sfx.js';
@@ -234,7 +235,9 @@ onState(s => {
   if (ad && ad !== s.name) seritTemizle();
   if (ad === s.name && lv !== null && s.lvl > lv) { const n = s.lvl; seritPlanla(`Seviye ${n}`, 'Yeni güç kazandın', 'seviye', document.getElementById('battleUI')?.hidden === false ? 1300 : 150); }
   const last = s.notif?.list?.at?.(-1), key = last ? `${last.a}:${last.n}:${last.at}` : '';
-  if (ad === s.name && ach !== null && key && key !== ach && last?.k === 'ach') seritPlanla('Başarım', String(last.n || last.a || ''), 'basarim', 600);
+  if (ad === s.name && ach !== null && key && key !== ach && last?.k === 'ach') {
+    seritPlanla('Başarım', achOf(last.a)?.name || 'Yeni kademe', 'basarim', 600);
+  }
   lv = s.lvl; ad = s.name; ach = key;
 });
 

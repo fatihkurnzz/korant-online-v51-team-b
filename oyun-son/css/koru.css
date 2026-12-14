@@ -1,0 +1,111 @@
+/* R027 · Konuşma sayfası ve öğretici adımı farklı sayaçlardır. */
+@layer astra {
+ #game #p26orman {
+  --grove-font:clamp(12px,min(1.33cqw,2.73cqh),32px);
+  --grove-pad:clamp(6px,2cqh,32px);
+  --grove-end:calc(max(115px,28cqh) + var(--sab,0px) + 3.8cqh);
+  --grove-bar:max(44px,7cqh);
+  --grove-gold:#e3b975
+ }
+ #game #p26orman .grove-head {
+  position:absolute;inset:0 0 auto;z-index:4;
+  padding:var(--sat,0px) max(1.5cqw,var(--sar,0px)) 0 max(1.5cqw,var(--sal,0px));
+  display:flex;gap:1.5cqw;align-items:center;min-height:var(--grove-bar);
+  background:linear-gradient(#1d1d2a,#0b0b10);border-bottom:1px solid #a5814b;
+  color:#f6e5bf;font:600 var(--grove-font)/1.1 "Source Serif 4",Georgia,serif
+ }
+ #game #p26orman .grove-head strong {font-size:1.15em;text-transform:uppercase;color:var(--grove-gold)}
+ #game #p26orman .grove-head span {margin-left:auto}
+ #game #p26orman :is(.grove-head,.p26o-dlg) button {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;flex:none!important;
+  min-height:44px!important;min-width:64px!important;height:auto!important;width:auto!important;
+  padding:.46em 1.25em!important;gap:.42em!important;margin:0!important;
+  background:linear-gradient(#282939,#11121c)!important;border:1px solid #ac874b!important;
+  border-radius:5px!important;box-shadow:inset 0 0 0 2px #110f118a!important;
+  color:#ffedcd!important;font:600 var(--grove-font)/1.13 "K11 Sans",Arial,sans-serif!important;text-shadow:0 1px 2px black
+ }
+ #game #p26orman :is(.grove-head,.p26o-dlg) button:active {filter:brightness(1.3)}
+ #game #p26orman .p26o-ic :is(.p26o-yashka,.p26o-kurt) {
+  position:absolute!important;inset:auto auto calc(var(--grove-end) - 1px) 12%!important;
+  height:calc((100cqh - var(--grove-end) - var(--grove-bar) - var(--sat,0px)) * 1.16)!important;
+  width:31%!important;max-height:none!important;max-width:none!important;object-fit:contain!important;
+  object-position:center bottom!important;filter:drop-shadow(0 3px 6px #000b)!important;pointer-events:none!important;
+  transform:none!important;z-index:1!important
+ }
+ #game #p26orman .p26o-ic .p26o-kurt {left:57%!important;width:34%!important;height:calc((100cqh - var(--grove-end) - var(--grove-bar)) * .76)!important}
+ #game #p26orman .p26o-ic .p26o-kurtad {display:none!important}
+ #game #p26orman .p26o-ic .p26o-dlg {
+  position:absolute!important;inset:auto calc(6% + var(--sar,0px)) calc(3.8cqh + var(--sab,0px)) calc(6% + var(--sal,0px))!important;
+  display:grid!important;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto!important;gap:.28em!important;
+  min-height:0!important;height:max(115px,28cqh)!important;width:auto!important;max-width:none!important;
+  margin:0!important;padding:var(--grove-pad) calc(1.6 * var(--grove-pad))!important;transform:none!important;
+  background:linear-gradient(108deg,#181822fb,#08090efa)!important;
+  border:1px solid #c99852!important;border-radius:5px!important;box-shadow:0 4px 16px #000a,inset 0 0 0 3px #181208!important;
+  color:#f8edda!important;font:500 var(--grove-font)/1.3 "K11 Sans",Arial,sans-serif!important;z-index:3!important
+ }
+ #game #p26orman .p26o-ic .p26o-dlg :is(.p26o-ad,.p26o-txt,.p26o-say,.p26o-onay) {
+  position:static!important;inset:auto!important;width:auto!important;max-width:none!important;height:auto!important;
+  font:inherit!important;color:inherit!important;margin:0!important;padding:0!important;
+  transform:none!important;translate:none!important;border:none!important;background:none!important;box-shadow:none!important
+ }
+ #game #p26orman .p26o-ic .p26o-ad {grid-area:1/1/2/3}
+ #game #p26orman .p26o-ic .p26o-ad b {font:700 1.12em "Source Serif 4",Georgia,serif;color:var(--grove-gold)}
+ #game #p26orman .p26o-ic .p26o-ad span {color:#a2d7e5}
+ #game #p26orman .p26o-ic .p26o-txt {grid-area:2/1/3/3;overflow:auto;touch-action:pan-y}
+ #game #p26orman .p26o-ic .p26o-say {grid-area:3/1;align-self:center}
+ #game #p26orman .p26o-ic .p26o-ileri {grid-area:3/2;justify-self:end}
+ #game #p26orman .p26o-ic .p26o-dlg :is(.p26o-ileri,[data-o=skipNo]) {
+  min-width:19cqw!important;background:linear-gradient(#ae7b30,#654114)!important;border-color:#f9d37e!important
+ }
+ #game #p26orman .p26o-ic .p26o-onay {grid-area:2/1/4/3;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:3px}
+ #game #p26orman .p26o-ic .p26o-onay p {overflow:auto;margin:0}
+ #game #p26orman .p26o-ic .p26o-onb {justify-content:end}
+ #game #p26orman .p26o-ic .p26o-gan {
+  position:absolute!important;inset:calc(var(--grove-bar) + 3cqh + var(--sat,0px)) 7% calc(var(--grove-end) + 3cqh) auto!important;
+  min-width:0!important;width:46%!important;height:auto!important;max-height:none!important;transform:none!important;
+  padding:var(--grove-pad)!important;align-content:safe center;overflow:auto!important;touch-action:pan-y;cursor:auto
+ }
+ #game #p26orman .p26o-ic .p26o-gl {
+  display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  width:100%;min-width:0;gap:max(3px,.5cqw)!important;margin:0!important
+ }
+ #game #p26orman .p26o-ic .p26o-gl .p26o-gch {
+  min-width:0!important;align-content:center;overflow-wrap:anywhere
+ }
+ #game #p26orman .p26o-ic .p26o-gan {grid-template-columns:minmax(0,1fr)}
+ @container (height < 420px) {
+  #game #p26orman .p26o-ic .p26o-gl .p26o-gch {padding:2px!important;gap:2px!important}
+  #game #p26orman .p26o-ic .p26o-gan {gap:3px!important}
+  #game #p26orman .p26o-ic .p26o-gan .p26o-gch :is(.ico,img) {height:28px!important;width:28px!important}
+ }
+ #game #p26orman .p26o-ic:has(.p26o-kurt)::before {
+  content:"";position:absolute;pointer-events:none;inset:auto 13% var(--grove-end) auto;
+  width:26%;height:8cqh;background:radial-gradient(ellipse,#100e0ab8,transparent 69%)
+ }
+ #game #p26orman .p26o-ic .p26o-gch {padding:.5cqh 1cqw!important}
+ /* Başarım şeridi ganimetin ya da alt diyaloğun üzerinde kalmaz. */
+ body:has(#p26orman[data-s="3"]):not(:has(#battleUI:not([hidden]),#modal:not([hidden]),#win:not([hidden]))) .p33-serit {
+  left:23%!important;top:calc(max(46px,7.5vh) + var(--sat,0px))!important;bottom:auto!important;
+  padding:4px 1em!important;max-width:38%!important;text-align:center;translate:-50% 0!important;
+  animation:p33-serit-sabit 2.3s ease forwards!important
+ }
+ body:has(#p26orman[data-s="3"]) .p33-serit b {font-size:clamp(12px,1.9vw,20px)!important}
+ body:has(#p26orman[data-s="3"]) .p33-serit small {white-space:normal}
+ @media (prefers-reduced-motion:reduce) {
+  body:has(#p26orman[data-s="3"]) .p33-serit {animation:none!important}
+ }
+ #game #p26orman .p26o-gan .p26o-gch small {font-size:max(11px,1.9cqh)!important}
+ #game #p26orman .p26o-gan>small {font-size:max(11px,2cqh)!important}
+ html #tut .tbub.grove-tip {
+  pointer-events:none!important;gap:5px!important;padding:6px 9px!important;
+  transition:none!important;text-align:left
+ }
+ html #tut .tbub.grove-tip .tpor {display:none!important}
+ html #tut .tbub.grove-tip :is(.ttxt,.ttype) {
+  font:500 clamp(11px,min(.014 * var(--lw),.032 * var(--lh)),18px)/1.28 "K11 Sans",sans-serif!important
+ }
+ #game #p26orman .p26o-onb button::before,#game #p26orman .p26o-onb button::after,
+ #game #p26orman .p26o-dlg::before,#game #p26orman .p26o-dlg::after,
+ #game #p26orman .p26o-ad::after,#game #p26orman .p26o-ad::before {content:none!important}
+}

@@ -559,15 +559,15 @@ function guide() {
   const SK = '#skills .skill.act:not([disabled])', POTB = '#skills .skill.pot:not([disabled])';
   const forest = ormanOn(); // P26 K4: açılış ormanı (2B, orman.js) yalnız hikâye ve ilk savaş; savaş Yashka'nın sahnesinden açılır
   if (step === 'battle') {
-    if (inBattle && BT.auto) return { text: 'Otomatik açık: kendin oynamak için sağ alttaki <b>OTO</b>’yu kapat.', target: '#bauto', strip: 'battle' };
+    if (inBattle && BT.auto) return { text: 'Kendin oynamak için <b>Otomatik</b> düğmesini kapat.', target: '#bauto', strip: 'battle' };
     if (!inBattle) TU.fTur = 0;
     if (inBattle && forest) { // P28 M5: tek Kül Kurdu, tek dalga; tur = oyuncunun sırasının kaçıncı kez geldiği (temel saldırı, ilk yetenek, bitiriş)
       const BAS = '#skills .skill.basic:not([disabled])', sira = vis(q1(BAS));
       if (sira && !TU.fOn) TU.fTur = (TU.fTur | 0) + 1;
       TU.fOn = sira; const tur = Math.max(1, TU.fTur | 0);
-      if (tur <= 1) return vis(q1(BAS)) ? { text: '<b>1. tur · Temel saldırı</b>: soldaki ilk yuvaya dokun, sonra Kül Kurdu’na.', target: BAS, strip: 'battle' } : { text: '<b>1. tur · Temel saldırı</b>: sıran gelince temel saldırıyı seç.', target: '#skills', strip: 'battle' };
+      if (tur <= 1) return vis(q1(BAS)) ? { text: '<b>1. tur</b> · Önce soldaki ilk yuvaya, sonra Kül Kurdu’na dokun.', target: BAS, strip: 'battle' } : { text: '<b>1. tur · Temel saldırı</b>: sıran gelince temel saldırıyı seç.', target: '#skills', strip: 'battle' };
       if (tur === 2) return vis(q1(SK)) ? { text: '<b>2. tur · İlk yetenek</b>: yanındaki yetenek yuvasına dokun, sonra hedefe. Mavi rozet mana bedelidir.', target: SK, strip: 'battle' }
-        : vis(q1(POTB)) ? { text: '<b>2. tur · İksirler</b>: sağdaki iksirler canın azalınca içilir; içmek turunu bitirmez. Şimdi saldırmaya devam et.', target: vis(q1(BAS)) ? BAS : '#skills', strip: 'battle' } : // B10: tam canda iksir içirtilmez
+        : vis(q1(POTB)) ? { text: '<b>2. tur</b> · Canın azalırsa iksir iç. Turun bitmez. Saldırıya devam et.', target: vis(q1(BAS)) ? BAS : '#skills', strip: 'battle' } : // B10: tam canda iksir içirtilmez
           { text: '<b>2. tur</b>: sıran gelince temel saldırıyla devam et.', target: '#skills', strip: 'battle' };
       return { text: '<b>3. tur · Bitiriş</b>: Kül Kurdu’nu yere ser!', target: '#skills', strip: 'battle' };
     }
@@ -583,11 +583,11 @@ function guide() {
     const f = S.tut.f || {}, potsLeft = (S.pots?.hp | 0) + (S.pots?.mp | 0), done = !!(f.pot || f.bar || !potsLeft), next = `1-${Math.min(TUT_HUNT, S.stats.wins + 1)}`; // f.bar: çubuk savaşı kazanıldı (B10: can hiç düşmediyse iksir şartı aranmaz)
     if (inBattle) {
       const kilit = BT.low && !BT.pot && !f.pot && potsLeft; // iksir kilidi yalnız can/mana düşükken (combat.js potLock)
-      if (BT.auto && !BT.sk && !f.sk) return { text: 'Bu savaşı kendin oyna: <b>OTO</b>’yu kapat, çubuğu birlikte kullanalım.', target: '#bauto', strip: 'battle' };
-      if (kilit) return { text: vis(q1(POTB)) ? `<b>Canın azaldı: önce iksir!</b> Sağdaki yanıp sönen Can ya da Mana iksirine dokun; iksir içmeden saldıramaz, savaştan çıkamazsın. İçmek turunu bitirmez; savaş başına her türden en çok ${POT.cap} tane.` : 'Canın azaldı: sıran gelince önce sağdaki <b>iksirlerden</b> birine dokun: iksir içmeden saldıramazsın.', target: vis(q1(POTB)) ? POTB : undefined, strip: 'battle' };
+      if (BT.auto && !BT.sk && !f.sk) return { text: 'Çubuğu kullanmak için <b>Otomatik</b> düğmesini kapat.', target: '#bauto', strip: 'battle' };
+      if (kilit) return { text: vis(q1(POTB)) ? `Saldırmak veya çıkmak için <b>önce iksir iç</b>. Turun bitmez. Her türden en çok ${POT.cap} tane içebilirsin.` : 'Canın azaldı: sıran gelince önce sağdaki <b>iksirlerden</b> birine dokun: iksir içmeden saldıramazsın.', target: vis(q1(POTB)) ? POTB : undefined, strip: 'battle' };
       // P28 doğrulama: düşük seviyede hiç açık yetenek yuvası yoksa (#skills .skill.act yok) "yeteneğe dokun" istenemez; temel saldırıya yönlendir
-      if (!BT.sk && !f.sk && !q1('#skills .skill.act')) return { text: 'Yetenek yuvaların seviye atladıkça açılır. Şimdilik soldaki <b>temel saldırıyla</b> savaşı bitir.', target: vis(q1('#skills .skill.basic:not([disabled])')) ? '#skills .skill.basic:not([disabled])' : undefined, strip: 'battle' };
-      if (!BT.sk && !f.sk) return { text: vis(q1(SK)) ? '<b>Yetenek</b>: yuvalardan birine dokun, sonra hedefine (düşmana; şifa ve güçlendirmede kendine ya da yuvaya yeniden). Mavi rozet <b>mana</b> bedelidir; mana (mavi çubuk) her turunun başında biraz dolar.' : 'Sıranı bekle; sonra bir <b>yetenek</b> yuvasına dokun.', target: vis(q1(SK)) ? SK : undefined, strip: 'battle' };
+      if (!BT.sk && !f.sk && !q1('#skills .skill.act')) return { text: 'Yeteneklerin seviye atladıkça açılır. Şimdi <b>temel saldırıyı</b> seç.', target: vis(q1('#skills .skill.basic:not([disabled])')) ? '#skills .skill.basic:not([disabled])' : undefined, strip: 'battle' };
+      if (!BT.sk && !f.sk) return { text: vis(q1(SK)) ? '<b>Yetenek</b> seçip hedefine dokun. Şifa için kendini seç. Mavi sayı mana bedelidir. Mana her tur yenilenir.' : 'Sıranı bekle; sonra bir <b>yetenek</b> yuvasına dokun.', target: vis(q1(SK)) ? SK : undefined, strip: 'battle' };
       return { text: BT.pot || f.pot || !potsLeft ? 'Harika! Şimdi savaşı bitir.' : 'Harika! Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.', strip: 'battle' }; // B10: yuva açılma cümlesi bir önceki ve sonraki balonda zaten var; üçüncü kez tekrarlanmaz
     }
     if (done) return { text: `Savaş çubuğunu öğrendin: <b>6 yetenek yuvası</b> seviye atladıkça dolar, iksirleri <b>dükkânlardan</b> alırsın.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
@@ -726,9 +726,10 @@ function tutTick() {
   const sig = `${S.tut.s}|${g.text}|${g.btn || ''}|${g.strip || ''}`;
   if (sig !== TU.sig) {
     TU.sig = sig; TU.el = null; TU.scrolled = '';
-    const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length - 1; // P26 K4: ormanda rehber Şaman Yashka
-    bub.className = `tbub ${g.strip ? 'strip' : ''}`;
-    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${S.tut.s}/${total}</small><i><b style="width:${Math.round(S.tut.s / total * 100)}%"></b></i></span></div><div class="tline"><p class="ttxt">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
+    const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length, step = S.tut.s + 1; // P26 K4: ormanda rehber Şaman Yashka
+    bub.style.removeProperty('max-width');
+    bub.className = `tbub ${g.strip ? 'strip' : ''} ${g.strip === 'battle' ? 'grove-tip' : ''}`;
+    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small><i><b style="width:${Math.round(step / total * 100)}%"></b></i></span></div><div class="tline"><p class="ttxt">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
     bub.classList.remove('tin-anim'); void bub.offsetWidth; bub.classList.add('tin-anim');
     typeStart(`${S.tut.s}|${g.text}`);
   }
@@ -763,17 +764,14 @@ function place() {
   if (F) { css(hole, box); css(ring, box); css(pulse, box); }
   let x, y;
   const bw = bub.offsetWidth, bh = bub.offsetHeight, rbox = s => { const e = q1(s); return vis(e) ? lrect(e) : null; };
-  if (g.strip === 'battle') { // savaş (19 Kas düzeni): soldaki dikey yetenek çubuğuyla sağ alttaki hız/OTO düğmelerinin arası, altta
-    const a = rbox('#skills'), b = rbox('#bctl2'), x0 = (a ? a.x + a.w : 0) + 8, x1 = (b ? b.x : W) - 8, R0 = document.documentElement;
-    if (x1 - x0 >= 240 || R0.classList.contains('rot')) { // arada yer var (ya da döndürülmüş kip): eski yerleşim
-      const mw = `${Math.max(200, x1 - x0)}px`; if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
-      x = Math.max(x0, x0 + (x1 - x0 - bw) / 2); y = H - bh - pad;
-    } else { // B3 G4: dar ekranda (667) yetenek çubuğu ile OTO arası şeride yetmez (200 px'e açılıp yaratığın ve Otomatik düğmesinin üstüne
-      // biniyordu) → sol üstte, oyuncu çerçevesinin altında dar sütun (yaratıklar sağda, düğmeler altta; metin aynı)
-      const cs = getComputedStyle(R0), sv = k => parseFloat(cs.getPropertyValue(k)) || 0;
-      const mw = `${Math.round(Math.min(250, Math.max(168, W * 0.27)))}px`; if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
-      x = Math.max(8, sv('--sal')); y = sv('--sat') + (R0.classList.contains('narrow') ? 68 : 80);
-    }
+  if (g.strip === 'battle') {
+    // Yatay ve döndürülmüş görünüm aynı mantıksal ölçülerle hesaplanır.
+    const card = rbox('#ystat'), hero = rbox('#overlay .hud.A');
+    x = Math.max(pad, card?.x || 0);
+    y = card ? card.y + card.h + 6 : H * .22;
+    const room = Math.min(W * .27, (hero?.x ?? W) - x - 6);
+    const mw = Math.round(Math.max(114, Math.min(345, room))) + 'px';
+    if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
   } else if (g.strip) { // açık pencere (savaş sonucu): altında yer varsa altına, yoksa üstüne; ikisi de yoksa en üste
     if (bub.style.maxWidth) bub.style.maxWidth = '';
     const A = rbox('#modal .box'), below = A ? H - (A.y + A.h) : 0;
