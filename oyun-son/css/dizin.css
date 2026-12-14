@@ -1,0 +1,327 @@
+/* K18, R029 · Ansiklopedi. Gezinme sabit, içerik kendi sütununda kayar. */
+@layer astra {
+ #game #win.full:is([data-scr=book],:has(.relics)):not([hidden]) {
+  --text:clamp(11px,min(var(--lw)*.0125,var(--lh)*.026),28px);
+  --gap:clamp(4px,calc(var(--lh)*.012),20px);
+  --edge:#927146;--gilt:#f9d497;--tray:linear-gradient(#262634,#10111c);
+  --line:max(44px,calc(.081 * var(--lh)));
+  position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
+  transform:none!important;zoom:1!important;max-width:none!important;max-height:none!important;
+  width:100%!important;height:100%!important;overflow:hidden!important;background:#0203097a!important;
+  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) :is(.frame,.wbody,#page) {
+  display:grid!important;position:relative!important;inset:auto!important;translate:none!important;transform:none!important;
+  width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;max-width:none!important;max-height:none!important;
+  zoom:1!important;scale:1!important;gap:0!important;overflow:hidden!important;align-self:stretch!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:none!important;box-shadow:none!important;grid-template:var(--line) minmax(0,1fr)/minmax(0,1fr)!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) .frame:not(#page) {
+  width:92%!important;height:91%!important;align-self:center!important;z-index:2!important;
+  border:3px ridge var(--edge)!important;border-radius:6px!important;box-shadow:0 6px 30px #000c,inset 0 0 0 3px #09090e!important;
+  background:linear-gradient(140deg,#171820f3,#0d0d11f5),var(--a-ui_halk_panel_center_tile_512) center/440px!important;
+  color:#f8ebd7!important;font:500 var(--text)/1.32 "K11 Sans",Arial,sans-serif!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) #page {
+  grid-template-rows:minmax(0,1fr)!important;padding:var(--gap)!important;scrollbar-color:var(--edge) transparent
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) :is(.frame,.wbody,header,h2,#page,.tabs,button,.rh,.rh-page,.rh-nav,.cxtypes,.icards,h3)::before,
+ #game #win.full:is([data-scr=book],:has(.relics)) :is(.frame,.wbody,header,h2,#page,.tabs,button,.rh,.rh-page,.rh-nav,.cxtypes,.icards,h3)::after {content:none!important}
+ #game #win.full:is([data-scr=book],:has(.relics)) :is(.wres,.wemb,.kp-hi,.tico) {display:none!important}
+ #game #win.full:is([data-scr=book],:has(.relics)) .frame>header {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;
+  min-height:0!important;height:auto!important;background:linear-gradient(#252432,#090a12)!important;border:0!important;border-bottom:1px solid var(--edge)!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) .frame>header h2 {
+  position:static!important;display:block!important;background:none!important;padding:0!important;margin:0!important;
+  transform:none!important;text-transform:uppercase!important;letter-spacing:.08em!important;height:auto!important;
+  min-height:0!important;text-align:center!important;color:var(--gilt)!important;font:700 calc(1.5 * var(--text))/1.1 "Source Serif 4",Georgia,serif!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) .frame>header .x {position:absolute!important;inset:0 0 auto auto!important;transform:none!important;margin:0!important;width:var(--line)!important;height:var(--line)!important}
+ #game #win.full:is([data-scr=book],:has(.relics)) .wbody>.tabs {
+  display:grid!important;grid-template:1fr/repeat(3,minmax(0,1fr))!important;position:static!important;
+  height:auto!important;min-height:0!important;max-height:none!important;width:auto!important;max-width:none!important;
+  transform:none!important;padding:0 var(--gap)!important;margin:0!important;gap:var(--gap)!important;
+  background:none!important;border:0!important;box-shadow:none!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) .tabs button,#game #win.full:is([data-scr=book],:has(.relics)) #page button {
+  min-height:44px!important;min-width:44px!important;max-height:none!important;max-width:none!important;
+  position:relative!important;inset:auto!important;translate:none!important;transform:none!important;box-shadow:none!important;
+  margin:0!important;padding:.32em .65em!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:.45em!important;border-radius:4px!important;border:1px solid var(--edge)!important;background:var(--tray)!important;
+  color:#fff0d3!important;letter-spacing:0!important;font:600 var(--text)/1.14 "K11 Sans",Arial,sans-serif!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) .tabs button {height:100%!important;width:100%!important}
+ #game #win.full:is([data-scr=book],:has(.relics)) .tabs button :is(span,small) {display:block!important;font:inherit!important;color:inherit!important}
+ #game #win.full:is([data-scr=book],:has(.relics)) .tabs button small {font-weight:400!important;opacity:.86!important}
+ #game #win.full:is([data-scr=book],:has(.relics)) .tabs .on,#game #win.full:is([data-scr=book],:has(.relics)) #page button:is(.on,[aria-pressed=true],[data-a=mob],[data-a=rhGo]) {
+  color:white!important;background:linear-gradient(#a07332,#52300f)!important;border-color:#efbd70!important;box-shadow:inset 0 0 0 2px #372213!important
+ }
+ #game #win.full:is([data-scr=book],:has(.relics)) #page button[hidden] {display:none!important}
+ #game #win.full:is([data-scr=book],:has(.relics)) button:active {filter:brightness(1.4)}
+ #game #win.full:is([data-scr=book],:has(.relics)) button:focus-visible {outline:2px solid #fff!important;outline-offset:-3px}
+ #game #win[data-scr=book] #page :is(.rh,.book-inventory,.book-beasts) {
+  display:grid!important;grid-template:minmax(0,1fr)/28% minmax(0,1fr)!important;gap:var(--gap)!important;
+  width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;
+  padding:0!important;overflow:hidden!important;background:none!important;margin:0!important
+ }
+ #game #win[data-scr=book] #page :is(.rh-nav,.rh-page,.book-entry,.book-shelf,.book-list) {
+  position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;
+  min-height:0!important;min-width:0!important;width:auto!important;max-height:none!important;height:auto!important;max-width:none!important;
+  margin:0!important;padding:0!important;gap:var(--gap)!important;background:none!important;overflow:auto!important;
+  scrollbar-width:thin;overscroll-behavior:contain;mask-image:none!important;border:0!important;box-shadow:none!important
+ }
+ #game #win[data-scr=book] #page :is(.rh-nav,.book-list) button {flex:none!important;height:auto!important;justify-content:flex-start!important;text-align:left!important;width:100%!important;white-space:normal!important}
+ #game #win[data-scr=book] #page .rh-nav button :is(i,svg) {width:1.5em!important;height:1.5em!important;flex:none!important}
+ #game #win[data-scr=book] #page .rh-nav button span {font:inherit!important;white-space:normal!important}
+ #game #win[data-scr=book] #page :is(.rh-page,.book-entry) {
+  display:block!important;box-sizing:border-box!important;padding:var(--gap) calc(1.6 * var(--gap))!important;
+  background:linear-gradient(115deg,#22232e,#0b0c13)!important;border:1px solid var(--edge)!important;border-radius:5px!important
+ }
+ #game #win[data-scr=book] #page :is(.rh-page,.book-entry) :is(p,td,th,.hint) {
+  font:500 var(--text)/1.45 "K11 Sans",Arial,sans-serif!important;color:#efe7dc!important;
+  text-shadow:none!important;margin:.5em 0!important;text-align:left!important
+ }
+ #game #win[data-scr=book] #page :is(h3,h4,.rh-h span) {
+  font:700 calc(1.2 * var(--text))/1.17 "Source Serif 4",Georgia,serif!important;
+  color:var(--gilt)!important;background:none!important;letter-spacing:.02em!important;margin:.3em 0!important
+ }
+ #game #win[data-scr=book] #page .rh-tw {overflow:auto!important}
+ #game #win[data-scr=book] #page .rh-t {background:#10111b!important;width:100%}
+ #game #win[data-scr=book] #page .rh-t :is(td,th) {background:#161921!important;padding:.5em!important}
+ #game #win[data-scr=book] #page .book-beasts {grid-template-rows:auto minmax(0,1fr)!important}
+ #game #win[data-scr=book] #page .book-index {min-height:0;display:grid;grid-template-rows:44px minmax(0,1fr);gap:var(--gap)}
+ #game #win[data-scr=book] #page #cx-search {width:100%;min-width:0;height:44px;padding:.4em;background:#090a11;border:1px solid var(--edge);color:white;font-size:max(16px,var(--text))}
+ #game #win[data-scr=book] #page .book-zones {grid-column:1/-1;display:flex;gap:var(--gap);overflow:auto;scrollbar-width:thin}
+ #game #win[data-scr=book] #page .book-zones button {flex:1 0 max-content!important;white-space:nowrap!important}
+ #game #win[data-scr=book] #page .book-name img {width:2.5em!important;height:2.5em!important;flex:none!important}
+ #game #win[data-scr=book] #page .book-entry:has(.book-record) {display:grid!important;grid-template-columns:56% minmax(0,1fr)!important}
+ #game #win[data-scr=book] #page .book-record {min-width:0}
+ #game #win[data-scr=book] #page img.book-art {
+  width:100%!important;height:100%!important;max-height:calc(var(--lh)*.51)!important;max-width:none!important;object-fit:contain!important;
+  align-self:center!important;border:none!important;box-shadow:none!important;border-radius:0!important;background:none!important;filter:drop-shadow(0 6px 6px #0009)
+ }
+ #game #win[data-scr=book] #page .book-inventory {grid-template:auto minmax(0,1fr)/minmax(0,1fr)!important}
+ #game #win[data-scr=book] #page .book-inventory:has(.book-zones) {grid-template-rows:auto auto minmax(0,1fr)!important}
+ #game #win[data-scr=book] #page .book-rail {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:var(--gap)}
+ #game #win[data-scr=book] #page .book-rail>[data-a=cxSlide] {padding:0!important;font-size:1.7em!important}
+ #game #win[data-scr=book] #page .cxtypes {
+  display:flex!important;overflow:auto!important;gap:var(--gap)!important;margin:0!important;padding:0!important;
+  width:auto!important;height:auto!important;position:static!important;scrollbar-width:none;background:none!important;border:none!important
+ }
+ #game #win[data-scr=book] #page .cxtypes button {
+  display:grid!important;grid-template:1fr auto/minmax(0,1fr)!important;flex:0 0 max(66px,calc(10% - var(--gap)))!important;
+  height:max(54px,calc(var(--lh)*.12))!important;padding:1px!important;gap:1px!important;white-space:normal!important
+ }
+ #game #win[data-scr=book] #page .cxtypes button>span:last-child {color:inherit!important;font:inherit!important;white-space:normal!important}
+ #game #win.full #page :is(.cxtypes,.icard,.relic-card,.relic-log) .ico {
+  display:grid!important;place-items:center!important;position:relative!important;inset:auto!important;
+  min-width:0!important;min-height:0!important;max-height:none!important;max-width:none!important;
+  width:100%!important;height:100%!important;margin:0!important;transform:none!important;
+  border:0!important;box-shadow:none!important;background:none!important
+ }
+ #game #win.full #page :is(.cxtypes,.icard,.relic-card,.relic-log) .ico :is(.ig,img) {
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;max-width:none!important;max-height:none!important;transform:none!important
+ }
+ #game #win[data-scr=book] #page .book-count {font:500 var(--text)/1.23 "K11 Sans",Arial,sans-serif!important;border:1px solid #79603a;padding:.48em;margin:0!important}
+ #game #win[data-scr=book] #page .book-shelf {display:block!important}
+ #game #win[data-scr=book] #page .cxh {display:flex!important;align-items:center;justify-content:center;gap:.6em}
+ #game #win[data-scr=book] #page .icards {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:var(--gap)!important}
+ #game #win[data-scr=book] #page .icards .icard {
+  display:grid!important;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)!important;gap:2px!important;
+  width:100%!important;height:max(110px,calc(var(--lh)*.30))!important;
+  background:radial-gradient(ellipse at center,#26364c,#0b101c 85%)!important;text-align:center!important
+ }
+ #game #win[data-scr=book] #page .icards .icard.g2 {
+  background:radial-gradient(ellipse at center,#724424,#32202a 54%,#150d12)!important;
+  border:2px ridge #d5a050!important;box-shadow:inset 0 0 0 2px #362114,inset 0 0 24px #12080d!important
+ }
+ #game #win[data-scr=book] #page .icards .icard.g2 .gn {color:#ffdc89!important}
+ #game #win[data-scr=book] #page .icards .icard :is(.gn,small) {font:inherit!important;white-space:normal!important;display:block!important;color:#f6ebd4!important}
+ #game #win[data-scr=book] #page .icards .icard small {color:#d7c59e!important}
+ @media (max-height:570px) and (orientation:landscape),(max-width:570px) and (orientation:portrait) {
+  #game #win.full:is([data-scr=book],:has(.relics)) .frame:not(#page) {width:100%!important;height:100%!important}
+  #game #win[data-scr=book] #page .book-entry .book-record p {margin:.18em 0!important}
+  #game #win[data-scr=book] #page .book-rail {gap:2px}
+  #game #win[data-scr=book] #page .book-count {padding:.22em}
+ }
+}
+/* Ayrıntı ve ödüller aynı çerçevede, metin ve sayılar canlı. */
+@layer astra {
+ #game #modal:not([hidden]):has(>.box:is(.cxbox,.beast-detail,.relic-rewards)) {
+  --size:clamp(12px,min(.0135 * var(--lw),.032 * var(--lh)),25px);
+  display:grid!important;place-items:center!important;position:absolute!important;inset:0!important;
+  width:auto!important;height:auto!important;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
+  background:#04060bba!important;transform:none!important;zoom:1!important
+ }
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards) {
+  position:relative!important;display:grid!important;grid-template:auto minmax(0,1fr)/minmax(0,1fr)!important;
+  inset:auto!important;transform:none!important;translate:none!important;zoom:1!important;
+  width:clamp(min(100%,630px),72%,1480px)!important;height:89%!important;
+  max-height:none!important;max-width:none!important;min-height:0!important;overflow:hidden!important;
+  padding:0!important;margin:0!important;box-shadow:0 9px 40px #000b,inset 0 0 0 2px #0c0908!important;
+  border:3px ridge #caa061!important;border-radius:6px!important;
+  background:linear-gradient(116deg,#191929,#0c0e18)!important;color:#fbeedc!important;
+  font:500 var(--size)/1.32 "K11 Sans",Arial,sans-serif!important
+ }
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)>h2 {
+  display:grid!important;place-items:center!important;position:static!important;
+  transform:none!important;height:auto!important;min-height:44px!important;width:100%!important;
+  padding:.4em 48px!important;margin:0!important;background:#090c16!important;
+  border-bottom:1px solid #c19958!important;text-align:center!important;
+  font:700 calc(1.28 * var(--size))/1.14 "Source Serif 4",Georgia,serif!important;color:#ffdc90!important
+ }
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)>.mx {position:absolute!important;inset:0 0 auto auto!important;transform:none!important;width:44px!important;height:44px!important;margin:0!important;z-index:4!important}
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)>.in {
+  position:static!important;display:block!important;margin:0!important;overflow:auto!important;padding:1em!important;
+  width:100%!important;max-height:none!important;min-height:0!important;height:auto!important;scrollbar-width:thin
+ }
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards) :is(p,small,.grow,.mut,.tag,.node span) {font:inherit!important;line-height:1.38!important;white-space:normal!important;color:#f2e8d8!important}
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards) :is(.row,.phead,.node,.kol-or) {
+  display:flex!important;align-items:center!important;gap:.8em!important;min-height:0!important;height:auto!important;
+  max-height:none!important;padding:.6em!important;border-radius:5px!important;margin:0 0 .5em!important;
+  border:1px solid #856438!important;background:linear-gradient(110deg,#222539,#101422)!important
+ }
+ #game #modal .box:is(.cxbox,.beast-detail) :is(.phead>div,.grow,.node>span) {min-width:0!important;flex:1!important}
+ #game #modal .box:is(.cxbox,.beast-detail) .phead>:first-child {
+  height:calc(var(--size)*7)!important;width:calc(var(--size)*7)!important;object-fit:contain!important;flex:none!important
+ }
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards) :is(.btn,.mx) {min-width:44px!important;min-height:44px!important}
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)::before,
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)::after,
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)>h2::before,
+ #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)>h2::after {content:none!important}
+}
+@layer astra {
+ #game #win.full #page .relics {
+  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 35%;gap:var(--gap);
+  min-height:0;min-width:0;font-size:var(--text)
+ }
+ #game #win.full #page .relics :is(.relic-top,.relic-pages,.kol-odul) {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  margin:0!important;padding:0!important;position:static!important;gap:var(--gap)!important;
+  background:none!important;box-shadow:none!important;border:none!important;min-height:44px!important;min-width:0!important;height:auto!important
+ }
+ #game #win.full #page .relics .relic-top b {font:700 1.1em "Source Serif 4",Georgia,serif;color:var(--gilt)}
+ #game #win.full #page .relics .relic-pages {grid-area:3/1;justify-content:center!important}
+ #game #win.full #page .relics button:disabled {opacity:.5}
+ #game #win.full #page .relics .relic-cards,#game #win.full #page .relics .relic-log {
+  grid-area:2/1;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(132px,calc(var(--lw)*.109)),1fr));
+  gap:var(--gap);overflow:auto;align-content:start;scrollbar-width:thin;overscroll-behavior:contain;
+  padding:var(--gap);border:1px solid var(--edge);background:#090c14a8
+ }
+ #game #win.full #page .relics .relic-log {grid-area:1/2/3/3;grid-template-columns:minmax(0,1fr);background:var(--tray)}
+ #game #win.full #page .relics .relic-log h3 {
+  text-align:center;color:var(--gilt)!important;display:block!important;margin:.18em!important;
+  font:700 1.22em "Source Serif 4",Georgia,serif!important;background:none!important
+ }
+ #game #win.full #page .relics .relic-log button {
+  display:grid!important;grid-template:auto auto/18% 1fr auto!important;gap:.25em .55em!important;
+  min-height:max(54px,calc(var(--lh)*.105))!important;text-align:left!important
+ }
+ #game #win.full #page .relics .relic-log button>i {grid-row:1/3;display:grid;place-items:center;width:100%;height:100%}
+ #game #win.full #page .relics .relic-log button .ri {font-size:1.8em}
+ #game #win.full #page .relics progress {width:100%;height:.9em;grid-column:2/-1;accent-color:#dbad53}
+ #game #win.full #page .relics .relic-card {
+  display:grid;grid-template-rows:max(50px,calc(var(--lh)*.085)) auto auto 1fr;gap:.25em;text-align:center;
+  background:radial-gradient(#262332,#10111b);border:1px solid #484551;border-radius:4px;padding:4px
+ }
+ #game #win.full #page .relics .relic-card>span {display:grid;place-items:center;position:relative;min-height:0}
+ #game #win.full #page .relics .relic-card>span>img {height:100%!important;width:auto!important;max-width:100%;object-fit:contain;position:absolute}
+ #game #win.full #page .relics .relic-card:not(.owned)>span {filter:grayscale(.7);opacity:.62}
+ #game #win.full #page .relics .relic-card.owned {border-color:#c69950;box-shadow:inset 0 0 1.5em #784a2344}
+ #game #win.full #page .relics .relic-card small {font:inherit!important;color:#c1b5a2!important}
+ #game #win.full #page .relics .relic-card.owned small {color:#ffcf71!important}
+ #game #win.full #page .relics .relic-card>div {display:flex;align-self:end;gap:3px}
+ #game #win.full #page .relics .relic-card button {padding:.2em!important;flex:auto!important;font-size:max(11px,.88em)!important;white-space:normal!important}
+ #game #win.full #page .relics .kol-odul {grid-area:3/2;justify-content:center!important}
+ #game #win.full #page .relics .kol-odul-t {min-width:0!important;display:block!important}
+ #game #win.full #page .relics .kol-odul-t :is(b,small) {display:block!important;font:inherit!important;color:var(--gilt)!important;white-space:normal!important}
+ #game #win.full #page .relics .kol-odul .btn {flex:none!important;background:linear-gradient(#97611e,#56320f)!important}
+ #game #modal .relic-rewards .kol-ol {display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-height:none!important;overflow:visible!important}
+ #game #modal .relic-rewards .kol-or-t {flex:1!important}
+ #game #modal .relic-rewards .kol-or .chips {flex:2!important;display:flex!important;flex-wrap:wrap!important}
+ @media (max-height:520px) and (orientation:landscape),(max-width:520px) and (orientation:portrait) {
+  #game #win.full #page .relics .kol-odul-t b,#game #win.full #page .relics .kol-odul-t small span:not(:first-child) {display:none!important}
+  #game #win.full #page .relics .relic-log button {padding:.25em!important}
+ }
+}
+@layer astra {
+ #game #win.full #page :is(.book-inventory,.relics) .ico::before,
+ #game #win.full #page :is(.book-inventory,.relics) .ico::after,
+ #game #win.full #page :is(.book-inventory,.relics) .ig::before,
+ #game #win.full #page :is(.book-inventory,.relics) .ig::after {content:none!important}
+ #game #win.full #page .relics .relic-card>span .ico {width:auto!important;aspect-ratio:1;justify-self:center}
+ #game #win.full #page .relics .relic-card .ig img {filter:drop-shadow(1px 2px 3px #000c)}
+ #game #win.full #page .relics .relic-card.owned {background:radial-gradient(ellipse at top,#604526,#171620 74%)}
+ #game #win.full #page .relics .kol-odul-t small>span:first-child {white-space:nowrap}
+ #game #win.full #page .relics .relic-log>button>i {position:relative;max-width:4em;justify-self:center}
+ #game #win.full #page .relics .relic-log>button>i>.ico {position:absolute!important;inset:0!important}
+ #game #win.full #page .relics.honors {grid-template-rows:minmax(0,1fr)}
+ #game #win.full #page .honors .relic-log {grid-area:1/2}
+ #game #win.full #page .honors .relic-log>button {min-height:max(62px,calc(var(--lh)*.16))!important}
+ #game #win.full #page .honors .kol-odul {grid-area:auto!important;flex-wrap:wrap}
+ #game #win.full #page .honors .relic-log .kol-odul button {display:flex!important}
+ #game #win.full #page .honors-list {min-width:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+ #game #win.full #page .honors-list :is(.pa-bonus,.hint,.mut,.pa-ab small,.tbtn small,.kbon small) {
+  font:500 var(--text)/1.3 "K11 Sans",Arial,sans-serif!important;color:#e5d7c6!important;white-space:normal!important;
+  padding:.22em!important;overflow:visible!important;max-height:none!important;margin:0!important
+ }
+ #game #win.full #page .honors-list .pa-cats {
+  display:flex!important;gap:.4em!important;flex-wrap:nowrap!important;overflow:auto!important;scrollbar-width:thin;
+  margin:.4em 0!important;position:sticky!important;top:0!important;background:#111019!important;z-index:3
+ }
+ #game #win.full #page .honors-list .pa-cats button {flex:none!important;width:auto!important;white-space:nowrap!important}
+ #game #win.full #page .honors-list .pa-achs {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:var(--gap)!important}
+ #game #win.full #page .honors-list .pa-ach {
+  display:flex!important;align-items:center!important;width:100%!important;gap:.7em!important;
+  background:linear-gradient(130deg,#242838,#141521)!important;border:1px solid var(--edge)!important;
+  padding:.65em!important;height:auto!important;min-height:max(71px,calc(.135 * var(--lh)))!important
+ }
+ #game #win.full #page .honors-list .pa-ach .pa-ab {display:grid!important;gap:.25em!important;flex:1!important;min-width:0!important}
+ #game #win.full #page .honors-list .pa-ab b {color:#ffe4b3!important;white-space:normal!important;font:700 1.08em/1.15 "Source Serif 4",Georgia,serif!important}
+ #game #win.full #page .honors-list .pa-bar {height:1.4em!important;min-height:17px;background:#0b0c13!important}
+ #game #win.full #page .honors-list .pa-bar span {font:600 var(--text)/1 "K11 Sans",sans-serif!important}
+ #game #win.full #page .honors-list .pa-roz {flex:none!important;width:14%!important;min-width:46px!important}
+ #game #win.full #page .honors-list .tgrid {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(142px,1fr))!important;gap:var(--gap)!important}
+ #game #win.full #page .honors-list .tgrid button {display:grid!important;min-height:64px!important;height:auto!important;text-align:center!important}
+ #game #win.full #page .honors-list .kbon {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.3em!important}
+}
+/* En kısa telefonlarda ilk sıranın eylemleri de panelin içine sığar. */
+@layer astra {
+ @media (max-height:360px) and (orientation:landscape),(max-width:360px) and (orientation:portrait) {
+  #game #win.full #page .relics .relic-cards {padding:2px}
+  #game #win.full #page .relics .relic-card {
+   grid-template:32px auto 44px/minmax(0,1fr);gap:1px;padding:2px;position:relative
+  }
+  #game #win.full #page .relics .relic-card>span {margin-right:40%}
+  #game #win.full #page .relics .relic-card small {position:absolute;right:4px;top:10px}
+  #game #win.full #page .relics .relic-card b {font-weight:600;line-height:1.1}
+  #game #win.full #page .relics .relic-card>div:empty {height:0}
+  #game #win.full #page .relics .relic-card:has(>div:empty) {grid-template-rows:42px auto auto}
+ }
+}
+/* Geniş ekranda K18 arşiv çerçevesinin çevresindeki taş salon görünür. */
+@layer astra {
+ #game #win.full[data-scr=book]:has(.book-inventory) {--hall:url(../interiors/elentha/klan-karargahi/bg.webp)}
+ html[data-faction=ocak] #game #win.full[data-scr=book]:has(.book-inventory) {--hall:url(../interiors/kragmir/klan-karargahi/bg.webp)}
+ #game #win.full[data-scr=book]:has(.book-inventory)>.scrim {
+  position:absolute!important;inset:0!important;background:linear-gradient(#05061289,#08081174),var(--hall) center/cover!important
+ }
+ #game #win.full[data-scr=book] #page .icards button.icard.g2::after {
+  content:""!important;position:absolute!important;inset:3px!important;pointer-events:none;
+  --tip:linear-gradient(135deg,#ddb56f 0 21%,transparent 22% 34%,#b8894880 35% 42%,transparent 43%);
+  background:var(--tip) top left,linear-gradient(225deg,#ddb56f 0 21%,transparent 22% 34%,#b8894880 35% 42%,transparent 43%) top right,
+   linear-gradient(45deg,#ddb56f 0 21%,transparent 22% 34%,#b8894880 35% 42%,transparent 43%) bottom left,
+   linear-gradient(315deg,#ddb56f 0 21%,transparent 22% 34%,#b8894880 35% 42%,transparent 43%) bottom right;
+  background-size:1.1em 1.1em;background-repeat:no-repeat;border:1px solid #e9bd6940
+ }
+ #game #win.full[data-scr=book] #page .icards .icard .ig img {filter:drop-shadow(1px 2px 4px #000) brightness(1.13)}
+ @media (min-width:960px) and (min-height:550px) {
+  #game #win.full[data-scr=book] .frame:not(#page):has(.book-inventory) {width:74%!important;height:83%!important}
+  #game #win.full[data-scr=book] #page .book-rail .cxtypes button {flex-basis:max(54px,calc(10% - var(--gap)))!important}
+ }
+}

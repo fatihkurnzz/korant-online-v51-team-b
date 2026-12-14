@@ -1,6 +1,7 @@
 // Rehber: Ansiklopedi penceresinin ilk sekmesi. Solda bölüm listesi, sağda seçilen bölümün sayfası.
 // İçerik SECTIONS dizisindedir (kolay güncellensin); sayılar kural dosyalarından okunur, elle yazılmaz.
 // Yazılmakta olan sistemler (Pazar ve Tüccar, Klan Karargâhı, ana görev ağacı, zırh parıltısı) kesin sayısız anlatılır.
+import { LOCAL } from './api.js';
 import { NUFUS, NUFUS_LINE } from '../shared/nufus.js'; // nüfus dengesi maddesi
 import { ACT, cur, redraw, closeWin, locked, toast, closeModal } from './ui-core.js';
 import { svg } from './icons.js';
@@ -54,7 +55,7 @@ export const SECTIONS = [
       `Kragmir: ${FACTIONS.ocak.desc} Irk bonusu "${FACTION_BONUS.ocak.name}": ${bonusLines('ocak').join(', ')}. Başkenti ${CAPITALS.ocak}.`,
       `Elentha: ${FACTIONS.sancak.desc} Irk bonusu "${FACTION_BONUS.sancak.name}": ${bonusLines('sancak').join(', ')}. Başkenti ${CAPITALS.sancak}.`,
       `Her hafta bir ırk "${WAR_BONUS.name}" olabilir: ${WAR_BONUS.days} gün boyunca %${WAR_BONUS.drop} fazla eşya düşer. Yemin Pazarı, iki ırkın da girebildiği tarafsız pazar kasabasıdır.`,
-      `Nüfus dengesi: ırklar arasındaki nüfus farkı %5'i aşarsa sayıca azınlıkta kalan ırk kendiliğinden "${NUFUS.name}" alır: ${NUFUS_LINE} (savaş ve görev kazancına). Bir ırkın sayısı ötekinin %${NUFUS.capPct}'sini geçerse o ırka yeni hesap açılmaz; var olan oyuncular etkilenmez. ${NUFUS.minTotal} kişinin altındaki sunucuda kapama uygulanmaz.`,
+      `Nüfus dengesi: ırklar arasındaki nüfus farkı %5'i aşarsa sayıca azınlıkta kalan ırk kendiliğinden "${NUFUS.name}" alır: ${NUFUS_LINE} (savaş ve görev kazancına). Bir ırkın sayısı ötekinin %${NUFUS.capPct}'sini geçerse o ırktan yeni karakter oluşturulamaz, var olan oyuncular etkilenmez. ${NUFUS.minTotal} kişinin altındaki sunucuda kapama uygulanmaz.`,
       '# Ana ekran',
       'Sol üstte oyuncu kartı, altında Menü, Duyuru ve kasaba kısayolu durur. Sağ üstte Enerji, Akçe ve Yakut görünür. Alttaki çubukta Karakter, Çanta, Klan, Sıralama, Görevler, Posta, Ansiklopedi ve Kervan vardır. Binalara (Örs, Maden, Pazar…) dokunarak girersin.',
       '# Enerji',
@@ -85,7 +86,7 @@ export const SECTIONS = [
     tip: 'Hız askıdayken sıra kazandırmaz: yetenek yuvalarını hasar, şifa, kalkan ve denetim (sersemletme, donma) yeteneklerine ayır.' },
 
   { id: 'siniflar', icon: 'party', title: 'Sınıflar ve Karakter', go: { act: 'party', label: 'Karakter' },
-    intro: `Dört sınıf vardır. Oyunu tek karakterle oynarsın: ırkını ve sınıfını oluştururken seçersin, sonradan değişmez. Bir hesapta en çok ${CHAR.slots} karakter olabilir; her karakterin seviyesi, çantası, akçesi ve görevleri ayrıdır.`,
+    intro: `Dört sınıf vardır. Oyunu tek karakterle oynarsın: ırkını ve sınıfını oluştururken seçersin, sonradan değişmez. ${LOCAL ? 'Bu cihazda' : 'Bir hesapta'} en çok ${CHAR.slots} karakter olabilir. Her karakterin seviyesi, çantası, akçesi ve görevleri ayrıdır.`,
     items: () => ['# Sınıflar (1. seviye değerleri)',
       tbl(['Sınıf', 'Rol', 'Ana stat', 'Can', 'Saldırı', 'Büyü', 'Savunma', 'Hız'], CLASS_KEYS.map(k => { const C = CLASSES[k]; return [C.name, C.role, STATS[C.main].name, C.base.hp, C.base.atk, C.base.mag, C.base.def, C.base.spd]; })),
       '# Karakter yerleri', `Açılışta karakter seçme ekranı gelir: karakterine dokunup "Oyuna gir"e bas. Yeni karakter boş bir yerden açılır; ad ${CHAR.name.min}-${CHAR.name.max} harf ya da rakamdır ve sunucuda benzersizdir. Karakter silinemez. Oyun içinden Menü → Karakter değiştir ile seçme ekranına dönülür.`,
@@ -294,11 +295,11 @@ export const SECTIONS = [
     tip: 'Sohbette kişisel bilgi (adres, numara) paylaşma.' },
 
   { id: 'ayarlar', icon: 'menu', title: 'Ayarlar ve Erişilebilirlik', go: { act: 'settings', label: 'Ayarlar' },
-    intro: 'Ayarlar; Grafik, Ses, Erişilebilirlik, Dil, Bildirimler ve Hesap sekmelerinden oluşur. Oyun yalnızca yatay ekranda oynanır.',
+    intro: `Ayarlar ekranında Grafik, Ses, Erişilebilirlik, Dil, Bildirimler ve ${LOCAL ? 'Kayıt' : 'Hesap'} sekmeleri bulunur. Oyun yatay ekranda oynanır.`,
     items: () => ['# Grafik ve ses', 'Grafik kalitesi kademelidir (Düşük, Orta, Yüksek); telefon ısınıyor ya da kasıyorsa kademeyi düşür. Ses sekmesinde ana ses, müzik ve efektler ayrı ayarlanır.',
       '# Erişilebilirlik', 'Arayüz ölçeği, yazı boyutu (normal, büyük, çok büyük), renk körü modu, yüksek kontrast, ışık çakması / sarsıntı / parlama azaltma, tek kanal ses, ses altyazıları, büyük dokunma alanı, Canlı Meydan hamle süresini ikiye katlama, tek elle oynama (alt menü sola/sağa), varsayılan savaş hızı, büyütülmüş sıra çubuğu ve sohbet / duyuru şeridini gizleme seçenekleri vardır.',
       '# Bildirimler', `Cihaz bildirimleri isteğe bağlıdır ve sen açmadıkça gelmez. Enerji, maden, Bakım, günlük/haftalık yenilenme ve Keşif tamamlanması için kurulur; her kategori ayrı kapatılır. Gök Yarığı açılışı ve Meydan sezonu sonu hatırlatmalarını istersen Etkinlik hatırlatması kategorisinden açarsın. ${String(NOTIF_QUIET.from).padStart(2, '0')}:00 – ${String(NOTIF_QUIET.to).padStart(2, '0')}:00 arası sessiz saattir ve bir günde en çok ${NOTIF_DEVICE_DAY_MAX} cihaz bildirimi kurulur.`,
-      '# Dil ve hesap', 'Dil sekmesinden Türkçe ve İngilizce arasında geçersin. Hesap sekmesi kimlik, profil ve cihaz bilgilerini gösterir.'],
+      LOCAL ? '# Dil ve kayıt' : '# Dil ve hesap', 'Dil sekmesinden Türkçe ve İngilizce arasında geçersin.', LOCAL ? 'Kayıt sekmesinde karakter bilgilerini görebilirsin. İlerlemen bu cihazda saklanır. Tarayıcı verilerini silersen yerel kaydını kaybedebilirsin.' : 'Hesap sekmesi kimlik, profil ve cihaz bilgilerini gösterir.'],
     tip: 'Ayarlar cihazında saklanır; başka cihazda yeniden seçmen gerekebilir.' },
 ];
 
@@ -309,7 +310,13 @@ export function renderRehber() {
   const s = SECTIONS.find(x => x.id === sel) || SECTIONS[0];
   return `<div class="rh"><nav class="rh-nav" aria-label="Rehber bölümleri">${SECTIONS.map(x => `<button data-a="rhSel" data-id="${x.id}" class="${x.id === s.id ? 'on' : ''}"><i>${svg(x.icon)}</i><span>${x.title}</span></button>`).join('')}</nav><article class="rh-page">${html(s)}</article></div>`;
 }
-ACT.rhSel = d => { sel = d.id; redraw(); const p = document.querySelector('#page'); if (p) p.scrollTop = 0; };
+ACT.rhSel = d => {
+  const y = document.querySelector('#page .rh-nav')?.scrollTop || 0;
+  sel = d.id;
+  redraw();
+  const nav = document.querySelector('#page .rh-nav');
+  if (nav) { nav.scrollTop = y; nav.querySelector('.on')?.scrollIntoView({block:'nearest'}); }
+};
 ACT.rhGo = d => {
   const s = SECTIONS.find(x => x.id === d.id);
   if (!s?.go) return;

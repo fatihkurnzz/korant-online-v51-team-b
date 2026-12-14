@@ -273,22 +273,71 @@ const bonusLine = () => { const b = achBonus(S); return Object.keys(ACH_STAT).ma
 ACT.achs = d => menuPenceresi({
   title: 'Başarımlar', top: true, tab: ['titles','collection'].includes(d?.tab) ? d.tab : 'list',
   tabs: [{ id: 'list', label: 'Başarımlar', small: `${ACH.reduce((a, A) => a + achHeld(S, A.id), 0)}/${ACH.reduce((a, A) => a + A.tiers.length, 0)} kademe`, icon: 'trophy' }, { id: 'titles', label: 'Unvan ve Bonus', small: 'Kalıcı güç', icon: 'crown' }, { id: 'collection', label: 'Vahran Koleksiyonu', small: `${collectionView(S).collected}/${collectionView(S).total} eşya`, icon: 'book' }],
-  render: t => (t === 'titles' ? titlesHtml() : t === 'collection' ? collectionHtml() : achListHtml()),
+  render: honorsHtml,
 });
 const VC = {cat:'all', page:0, missing:false};
 const VC_CATS = {all:'Tüm eşyalar',weapon:'Silahlar',armor:'Zırhlar',shield:'Kalkanlar',jewel:'Takılar',mob:'Yaratıklar',boss:'Bosslar',story:'Destan'};
-function collectionHtml(){
-  const V=collectionView(S), mobs=codexMobs().map(id=>[id,MOBS[id]]), seen=mobs.filter(([id])=>(S.codex?.[id]?.k||0)>0).length, chapters=DESTAN.filter(c=>S.destan?.done?.[c.id]).length;
-  let rows=VC.cat==='story'?DESTAN.map(c=>({owned:!!S.destan?.done?.[c.id],html:`<b>${esc(c.title||c.name||('Bölüm '+c.id))}</b>`})):['mob','boss'].includes(VC.cat)?mobs.filter(([,m])=>VC.cat==='boss'?m.boss:!m.boss).map(([id,m])=>({owned:(S.codex?.[id]?.k||0)>0,html:`<b>${esc(m.name)}</b><button class="btn sm" data-a="mob" data-id="${esc(id)}">Bilgi</button>`})):V.items.filter(x=>VC.cat==='all'||x.kind===VC.cat).map(x=>({owned:x.owned,html:`${ico({b:x.b,g:x.unique?2:(x.badges.at(-1)??0),p:0})}<b>${esc(x.name)}</b><span class="mut">${x.badges.map(g=>esc(GRADES[g].name)).join(' · ')||'—'}</span>${(x.unique?[2]:[0,1]).map(g=>`<button class="btn sm" data-a="cxItem" data-b="${esc(x.b)}" data-g="${g}">${esc(GRADES[g].name)} kaynağı</button>`).join('')}`}));
-  if(VC.missing)rows=rows.filter(x=>!x.owned);
-  const pages=Math.max(1,Math.ceil(rows.length/24));VC.page=Math.max(0,Math.min(VC.page,pages-1));
-  // B3: üstte dört koleksiyon kartı (P35 Koleksiyon): gerçek sayılar + ilerleme çubuğu; karta dokunmak aynı süzgeci (collectionCat) seçer.
-  const nb=mobs.filter(([,m])=>m.boss), sb=nb.filter(([id])=>(S.codex?.[id]?.k||0)>0).length, kart=(k,ad,n,t,gl,mini)=>`<button class="b3-kol${VC.cat===k?' on':''}" data-a="collectionCat" data-k="${k}" aria-pressed="${VC.cat===k}"><i class="b3-kol-g">${ri(gl)}</i><b>${ad}</b><span>${n}/${t}</span><em class="b3-kol-p">%${t?Math.floor(n/t*100):0}</em><i class="b3-kol-bar"><i style="width:${t?Math.round(n/t*100):0}%"></i></i><i class="b3-kol-ic">${mini}</i></button>`;
-  // B3 tur 4: kartın simge sırası gerçek kayıtlardan (eşya: her türün ilk toplanmış eşyası; yaratık/boss: görülenler önce; destan: ilk dört bölüm), eksikler soluk.
-  const seenOf=id=>(S.codex?.[id]?.k||0)>0, mobRow=L=>[...L].sort((a,b)=>seenOf(b[0])-seenOf(a[0])).slice(0,4).map(([id])=>`<i class="b3-kol-m${seenOf(id)?'':' eksik'}">${mobImg(id)}</i>`).join('');
-  const miniE=['weapon','armor','shield','jewel'].map(k=>{const L=V.items.filter(x=>x.kind===k);return L.find(x=>x.owned)||L[0];}).filter(Boolean).map(x=>ico({b:x.b,g:x.unique?2:(x.badges.at(-1)??0),p:0},x.owned?'':'eksik')).join('');
-  const miniD=DESTAN.slice(0,4).map(c=>`<i class="b3-kol-d${S.destan?.done?.[c.id]?'':' eksik'}">${esc(c.roman||String(c.id))}</i>`).join('');
-  return `<div class="b3-kols">${kart('all','Eşyalar',V.collected,V.total,'bag',miniE)}${kart('mob','Yaratıklar',seen-sb,mobs.length-nb.length,'skull',mobRow(mobs.filter(([,m])=>!m.boss)))}${kart('boss','Bosslar',sb,nb.length,'crown',mobRow(nb))}${kart('story','Destan',chapters,DESTAN.length,'book',miniD)}</div>${kolOdulSerit()}<p class="mut b3-kol-not">Koleksiyon ${V.total} eşya çeşidini sayar; Standart ve Nadir sürümler aynı çeşidin rozetidir (Ansiklopedi bunları ayrı kayıt olarak listeler). Koleksiyon kalıcı güç vermez.</p><div class="pa-cats">${Object.entries(VC_CATS).map(([k,n])=>`<button class="${VC.cat===k?'on':''}" data-a="collectionCat" data-k="${k}">${n}</button>`).join('')}<button class="${VC.missing?'on':''}" data-a="collectionMissing">Sadece eksikler</button></div><div class="pa-achs">${rows.slice(VC.page*24,VC.page*24+24).map(x=>`<div class="pa-ach b3-kr ${x.owned?'ok':'eksik'}"><div class="pa-ab">${x.html}<small>${x.owned?'Tamamlandı':'Eksik'}</small></div></div>`).join('')||'<p>Bu filtrede kayıt yok.</p>'}</div><div class="mbtns"><button class="btn sm" data-a="collectionPage" data-d="-1" ${VC.page===0?'disabled':''}>Önceki</button><span>${VC.page+1}/${pages}</span><button class="btn sm" data-a="collectionPage" data-d="1" ${VC.page===pages-1?'disabled':''}>Sonraki</button></div><p class="mut">Savaş ve klan ilerlemesi mevcut Başarımlar sekmesinde korunur.</p>`;
+function collectionModel() {
+  const V = collectionView(S), mobs = codexMobs(), seen = id => (S.codex?.[id]?.k || 0) > 0;
+  const groups = {
+    mob: mobs.filter(id => !MOBS[id].boss),
+    boss: mobs.filter(id => MOBS[id].boss),
+    story: DESTAN
+  };
+  const found = (key, x) => key === 'story' ? !!S.destan?.done?.[x.id] : groups[key] ? seen(x) : x.owned;
+  const list = key => groups[key] || (key === 'all' ? V.items : V.items.filter(x => x.kind === key));
+  const meter = (key, overview = false) => {
+    const group = list(key), total = key === 'all' ? V.total : group.length;
+    const count = key === 'all' ? V.collected : group.filter(x => found(key, x)).length;
+    const art = groups[key] ? ri(key === 'story' ? 'book' : key === 'boss' ? 'crown' : 'skull') : key === 'all' ? ri('bag') : group.length ? ico({ b:group[0].b, g:0, p:0 }) : '';
+    return `<button data-a="${overview ? 'collectionOpen' : 'collectionCat'}" data-k="${key}" aria-pressed="${!overview && VC.cat === key}">
+      <i>${art}</i><span>${VC_CATS[key]}</span><b>${count}/${total}</b>
+      <progress max="${total || 1}" value="${count}" aria-label="${VC_CATS[key]}"></progress></button>`;
+  };
+  return { V, groups, found, list, meter };
+}
+function honorsHtml(tab) {
+  if (tab === 'collection') return collectionHtml();
+  const {meter} = collectionModel();
+  return `<section class="relics honors"><div class="honors-list">${tab === 'titles' ? titlesHtml() : achListHtml()}</div>
+    <aside class="relic-log"><h3>Koleksiyon ilerlemesi</h3>${['weapon','armor','mob'].map(k => meter(k, true)).join('')}${kolOdulSerit()}</aside></section>`;
+}
+ACT.collectionOpen = d => {
+  if (!Object.hasOwn(VC_CATS, d.k)) return;
+  VC.cat = d.k; VC.page = 0;
+  ACT.tab({id:'collection'});
+};
+function collectionHtml() {
+  const { V, groups, found, list, meter } = collectionModel();
+  const rows = list(VC.cat).filter(x => !VC.missing || !found(VC.cat, x));
+  const pages = Math.max(1, Math.ceil(rows.length / 24));
+  VC.page = Math.max(0, Math.min(VC.page, pages - 1));
+  const card = x => {
+    const owned = found(VC.cat, x), status = owned ? 'Tamamlandı' : 'Eksik';
+    let image, name, actions = '';
+    if (VC.cat === 'story') {
+      image = ri('book');
+      name = x.title || x.name || ('Bölüm ' + x.id);
+    } else if (groups[VC.cat]) {
+      image = mobImg(x);
+      name = MOBS[x].name;
+      actions = `<button data-a="mob" data-id="${esc(x)}">Bilgi</button>`;
+    } else {
+      image = ico({b:x.b, g:x.unique ? 2 : (x.badges.at(-1) ?? 0), p:0});
+      name = x.name;
+      actions = (x.unique ? [2] : [0,1]).map(g => `<button data-a="cxItem" data-b="${esc(x.b)}" data-g="${g}" aria-label="${esc(x.name)} · ${esc(GRADES[g].name)} kaynağı">${x.badges.includes(g) ? '✓ ' : ''}${esc(GRADES[g].name)}</button>`).join('');
+    }
+    return `<article class="relic-card${owned ? ' owned' : ''}"><span>${image}</span><b>${esc(name)}</b><small>${status}</small><div>${actions}</div></article>`;
+  };
+  return `<section class="relics">
+    <div class="relic-top"><b>Vahran Koleksiyonu · ${VC_CATS[VC.cat]}</b>
+      <button data-a="collectionMissing" aria-pressed="${VC.missing}">${VC.missing ? '✓ ' : ''}Sadece eksikler</button></div>
+    <div class="relic-cards">${rows.slice(VC.page * 24, VC.page * 24 + 24).map(card).join('') || '<p>Bu filtrede kayıt yok.</p>'}</div>
+    <aside class="relic-log"><h3>Koleksiyon ilerlemesi</h3>${Object.keys(VC_CATS).map(key => meter(key)).join('')}
+      <p>Koleksiyon ${V.total} eşya çeşidini sayar. Standart ve Nadir aynı çeşidin rozetleridir. Ödüller kalıcı güç vermez.</p></aside>
+    <div class="relic-pages"><button data-a="collectionPage" data-d="-1" ${VC.page ? '' : 'disabled'}>Önceki</button>
+      <span>${VC.page+1} / ${pages}</span><button data-a="collectionPage" data-d="1" ${VC.page===pages-1?'disabled':''}>Sonraki</button></div>
+    ${kolOdulSerit()}</section>`;
 }
 // Koleksiyon ödülleri (shared/collection.js COLLECTION_REWARDS): tek seferlik kilometre taşları; güç vermez. Şerit sıradaki hedefi ve
 // alınabilir ödül sayısını gösterir; liste ayrı pencerede, her ödül kendi "Ödülü al" düğmesiyle (sunucu sayıyı kayıttan doğrular).
@@ -296,19 +345,25 @@ const KOL_AD = (track, n) => (track === 'uniq' ? `${n} Eşsiz çeşidi` : `${n} 
 function kolOdulSerit() {
   const c = collectionCounts(S), hazir = collectionRewardReady(S), alinan = COLLECTION_REWARDS.filter(R => collectionRewardGot(S, R.id)).length;
   const sira = COLLECTION_REWARDS.find(R => !collectionRewardGot(S, R.id) && c[R.track] < R.need);
-  return `<div class="kol-odul${hazir ? ' rdy' : ''}"><span class="kol-odul-t"><b>Koleksiyon ödülleri</b><small><span>${alinan}/${COLLECTION_REWARDS.length} alındı</span>${sira ? ` · <span>sıradaki:</span> <span>${KOL_AD(sira.track, sira.need)}</span> <span>(${c[sira.track]}/${sira.need})</span>` : ''}</small></span><button class="btn ${hazir ? 'green' : 'blue'}" data-a="collectionRewards">${hazir ? `${hazir} ödül hazır` : 'Ödüller'}</button></div>`;
+  return `<div class="kol-odul${hazir ? ' rdy' : ''}"><span class="kol-odul-t"><b>Koleksiyon ödülleri</b><small><span>${alinan}/${COLLECTION_REWARDS.length} alındı</span>${sira ? `<span> · sıradaki:</span> <span>${KOL_AD(sira.track, sira.need)}</span> <span>(${c[sira.track]}/${sira.need})</span>` : ''}</small></span><button class="btn ${hazir ? 'green' : 'blue'}" data-a="collectionRewards">${hazir ? `${hazir} ödül hazır` : 'Ödüller'}</button></div>`;
 }
 ACT.collectionRewards = () => {
   const c = collectionCounts(S);
   const satir = R => { const got = collectionRewardGot(S, R.id), n = Math.min(c[R.track], R.need), can = !got && c[R.track] >= R.need;
     return `<div class="kol-or ${got ? 'done' : can ? 'ready' : ''}"><span class="kol-or-t"><b>${KOL_AD(R.track, R.need)}</b><small>${n}/${R.need}</small></span><span class="chips">${R.give.map(lootChip).join('')}</span>${got ? '<span class="chip kol-or-ok">Alındı</span>' : can ? `<button class="btn green" data-a="collectionClaim" data-id="${R.id}">Ödülü al</button>` : `<span class="chip kol-or-ok">${R.need - n} kaldı</span>`}</div>`; };
   showModal(`<h2>Koleksiyon ödülleri</h2><div class="in kol-om"><p class="mut">Her ödül bir kez alınır. Sayılar bugüne dek topladığın eşya çeşitlerinden okunur; eşiği önceden geçtiysen ödülün seni bekler. Ödüller güç ya da deneyim vermez.</p>
-    <div class="kol-ol">${COLLECTION_REWARDS.map(satir).join('')}</div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div></div>`);
+    <div class="kol-ol">${COLLECTION_REWARDS.map(satir).join('')}</div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div></div>`, 'relic-rewards');
 };
 ACT.collectionClaim = async d => { const r = await run('collection.claim', { id: d.id }); if (r) { lootToast(r.loot); redraw(); ACT.collectionRewards(); } };
-ACT.collectionCat=d=>{if(Object.hasOwn(VC_CATS,d.k)){VC.cat=d.k;VC.page=0;redraw();}};
-ACT.collectionMissing=()=>{VC.missing=!VC.missing;VC.page=0;redraw();};
-ACT.collectionPage=d=>{VC.page+=Number(d.d)===1?1:-1;redraw();};
+function refreshRelics() {
+  const y = document.querySelector('.relic-log')?.scrollTop || 0;
+  redraw();
+  const log = document.querySelector('.relic-log');
+  if (log) log.scrollTop = y;
+}
+ACT.collectionCat=d=>{if(Object.hasOwn(VC_CATS,d.k)){VC.cat=d.k;VC.page=0;refreshRelics();}};
+ACT.collectionMissing=()=>{VC.missing=!VC.missing;VC.page=0;refreshRelics();};
+ACT.collectionPage=d=>{VC.page+=Number(d.d)===1?1:-1;refreshRelics();};
 ACT.titles = () => ACT.achs({ tab: 'titles' });
 // P25-a (referans 02_basarimlar): satır = dairesel madalyon (boyalı örs/maden ya da boş altın halka + simge) · ad · unvan ·
 // ilerleme çubuğu (sayı çubuğun içinde) · sağda kurdeleli kademe rozeti (held/max). Rozet madalyona binmez (css/p25-a.css .pa-ach).
@@ -326,7 +381,11 @@ function achListHtml() {
     <div class="pa-cats">${[['all', 'Tümü'], ...Object.entries(ACH_CATS)].map(([k, n]) => `<button data-a="achCat" data-k="${k}" class="${AC.cat === k ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div class="pa-achs">${list.map(achRow).join('')}</div>`;
 }
-ACT.achCat = d => { AC.cat = d.k === 'all' || Object.hasOwn(ACH_CATS, d.k) ? d.k : 'all'; redraw(); };
+ACT.achCat = d => {
+  AC.cat = d.k === 'all' || Object.hasOwn(ACH_CATS, d.k) ? d.k : 'all';
+  redraw();
+  document.querySelector('.honors .pa-cats .on')?.scrollIntoView({block:'nearest', inline:'nearest'});
+};
 function titlesHtml() {
   const b = achBonus(S), cur0 = S.ach.title, own = ACH.filter(A => achHeld(S, A.id) > 0), rest = ACH.filter(A => achHeld(S, A.id) < 1);
   return `<div class="hint">Kazandığın her başarım kademesi bir niteliğe <b>+${stepPct(1)}</b> ekler. Toplam Bonus her nitelikte <b>en çok +${stepPct(ACH_CAP_STEPS)}</b> olur: sınır dolunca yeni kademeler yalnızca unvan ve ilerleme kazandırır. Bonus bütün partine, bütün savaşlarda uygulanır.</div>

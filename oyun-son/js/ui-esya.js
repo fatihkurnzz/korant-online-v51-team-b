@@ -146,13 +146,56 @@ function entries(type) {
 }
 const ENTRY_COUNT = () => allBases().reduce((a, b) => a + (itemBase(b).unique ? 1 : 2), 0);
 const mobKind = M => M.boss ? (M.event ? 'Klan avı yaratığı' : 'Günlük Boss') : M.captain ? 'Kapı kaptanı' : 'Yaratık';
-ACT.codex = d => openWin({ title: 'Ansiklopedi', top: true, tab: d?.tab || 'mobs', tabs: [{ id: 'mobs', label: 'Yaratıklar', small: `${codexMobs().length} yaratık`, icon: 'boss' }, { id: 'items', label: 'Eşyalar', small: `${ENTRY_COUNT()} eşya kaydı`, icon: 'gear' }], render: t => t === 'items' ? cxItems() : cxMobs() });
+ACT.codex = d => openWin({ title: 'Ansiklopedi', scr: 'book', top: true, tab: d?.tab || 'mobs', tabs: [{ id: 'mobs', label: 'Yaratıklar', small: `${codexMobs().length} yaratık`, icon: 'boss' }, { id: 'items', label: 'Eşyalar', small: `${ENTRY_COUNT()} eşya kaydı`, icon: 'gear' }], render: t => t === 'items' ? cxItems() : cxMobs() });
 function cxMobs() {
   const mobs = [...zoneMobs(CX.zone), ...Object.keys(MOBS).filter(id => MOBS[id].event && !MOBS[id].tut && MOBS[id].zone === CX.zone)];
-  return `<div class="sub">${ZONES.map(z => `<button data-a="cxZone" data-z="${z.id}" class="${z.id === CX.zone ? 'on' : ''}">${ri('zone' + z.id)}${z.name}</button>`).join('')}</div>
-    <p class="mut">Bütün yaratıklar ve ganimet oranları açıktır. Bir yaratığa dokun: yetenekleri, saldırı türü, dirençleri ve düşürdükleri görünür.</p>
-    <div class="cards">${mobs.map(id => { const M = MOBS[id], c = S.codex[id]; return `<button class="card" data-a="mob" data-id="${id}" style="color:var(--ink)">${mobImg(id, false, 'lg')}<b>${esc(M.name)}</b><span class="mut">${mobKind(M)} · ${c ? `${fmt(c.k)} kesim` : 'henüz kesilmedi'}</span></button>`; }).join('')}</div>`;
+  const entry = id => `<button class="book-name" data-a="cxRead" data-id="${id}" aria-pressed="${id === mobs[0]}">${mobImg(id)}<span>${esc(MOBS[id].name)}</span></button>`;
+  return `<div class="book-beasts"><nav class="book-zones" aria-label="Bölge">${ZONES.map(z => `<button data-a="cxZone" data-z="${z.id}" aria-pressed="${z.id === CX.zone}">${ri('zone'+z.id)}${esc(z.name)}</button>`).join('')}</nav>
+    <div class="book-index"><input id="cx-search" type="search" placeholder="Yaratık ara…" aria-label="Bölgede yaratık ara" autocomplete="off">
+      <div class="book-list">${mobs.map(entry).join('')}</div></div>
+    <article class="book-entry" aria-live="polite">${beastPage(mobs[0])}</article></div>`;
 }
+function beastPage(id) {
+  if (!id) return '<p>Bu bölgede eşleşen yaratık yok.</p>';
+  const M = MOBS[id], stages = mobStages(id), c = S.codex[id];
+  return `<div class="book-record">
+    <h3>${esc(M.name)}</h3><p>${mobKind(M)} · ${c?.k ? fmt(c.k)+' kesim' : 'henüz kesilmedi'}</p>
+    <p>Saldırı türü <b>${coefName(mobClass(id))}</b></p>
+    <p>Zayıflık <b>${ELEMENT[M.weak] || 'Yok'}</b></p>
+    ${stages.length ? `<p>Aşama <b>${stages.map(s => s.replace('-', '.')).join(', ')}</b></p>` : ''}
+    <button data-a="mob" data-id="${id}">Yetenekler ve ganimet ›</button></div>${mobImg(id,true,'book-art')}`;
+}
+function readBeast(root, row) {
+  const active = root.querySelector('.book-name[aria-pressed=true]');
+  if (row && row === active) return;
+  active?.setAttribute('aria-pressed', 'false');
+  row?.setAttribute('aria-pressed', 'true');
+  const page = root.querySelector('.book-entry');
+  page.innerHTML = beastPage(row?.dataset.id);
+  page.scrollTop = 0;
+}
+ACT.cxRead = d => {
+  const root = $('#page .book-beasts');
+  if (!root) return;
+  const row = [...root.querySelectorAll('.book-name')].find(b => b.dataset.id === d.id);
+  if (row?.getAttribute('aria-pressed') === 'true') return ACT.mob(d);
+  readBeast(root, row);
+};
+document.addEventListener('input', e => {
+  if (e.target.id !== 'cx-search') return;
+  const root = e.target.closest('.book-beasts');
+  if (!root) return;
+  const fold = s => s.toLocaleLowerCase('tr-TR').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const key = fold(e.target.value.trim());
+  let match;
+  for (const row of root.querySelectorAll('.book-name')) {
+    const title = fold(MOBS[row.dataset.id].name);
+    row.hidden = !title.includes(key);
+    if (title === key) match = row;
+  }
+  root.querySelector('.book-list').scrollTop = 0;
+  readBeast(root, match || root.querySelector('.book-name:not([hidden])'));
+});
 ACT.cxZone = d => { CX.zone = +d.z; redraw(); $('#page').scrollTop = 0; };
 ACT.mob = async d => {
   const M = MOBS[d.id], r = await run('codex.get', { mob: d.id });
@@ -167,22 +210,44 @@ ACT.mob = async d => {
     <p class="sec"><b>Yetenekleri</b></p>${M.skills.map(s => `<div class="node">${sico(SKILLS[s])}<span><b>${SKILLS[s].name}</b>${describe(SKILLS[s])}</span></div>`).join('')}
     <p class="sec" style="margin-top:8px"><b>Ganimet</b> <span class="mut">kesim başına</span></p>${r.rows.map(x => `<div class="row">${dropIco(x.key)}<div class="grow"><b>${esc(dropLabel(x.key))}</b><br><span class="mut">${x.got} kez düşürdün</span></div><span class="tag rate">${fmtRate(x.rate)}<small>${oneIn(x.rate)}</small></span></div>`).join('')}
     ${r.elite?.length ? `<p class="sec" style="margin-top:8px"><b>Azılı hâli</b> <span class="mut">kesim başına</span></p><div class="chips elc">${r.elite.map(x => `<span class="chip">${esc(dropLabel(x.key))} <b>${fmtRate(x.rate)}</b></span>`).join('')}</div>` : ''}
-    <div class="mbtns">${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Git</button>` : ''}</div></div>`);
+    <div class="mbtns">${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Git</button>` : ''}</div></div>`, 'beast-detail');
 };
 ACT.goStage = d => { closeModal(); ACT.gate({ tab: 'zones', zone: d.id.split('-')[0] }); };
 
 function cxItems() {
   const T = TYPES.find(t => t.k === CX.type) || TYPES[0], rows = entries(T.k).filter(([b]) => !T.armor || CX.cls === 'all' || itemBase(b).cls[0] === CX.cls);
-  const card = ([b, g]) => { const B = itemBase(b); return `<button class="icard g${g}" data-a="cxItem" data-b="${b}" data-g="${g}">${ico({ b, g, p: 0 })}<span><span class="gn g${g}">${esc(B.name)}</span><small>Sv. ${B.req}${B.kind === 'armor' ? ' · ' + CLASSES[B.cls[0]].name : ''}</small></span></button>`; };
-  const group = g => { const list = rows.filter(r => r[1] === g); return list.length ? `<h3 class="cxh">${rarTag(g)} <span class="mut">${list.length} eşya</span></h3><div class="icards">${list.map(card).join('')}</div>` : ''; };
-  return `<div class="cxtypes">${TYPES.map(t => `<button data-a="cxType" data-k="${t.k}" class="${t.k === T.k ? 'on' : ''}">${ico({ b: t.icon, g: 0, p: 0 }, 'sm')}<span>${t.name}</span></button>`).join('')}</div>
-    ${T.armor ? `<div class="sub">${[['all', 'Tüm sınıflar'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])].map(([k, n]) => `<button data-a="cxCls" data-c="${k}" class="${CX.cls === k ? 'on' : ''}">${n}</button>`).join('')}</div>` : ''}
-    <p class="mut">Oyundaki bütün eşyalar. Bir eşyaya dokun: statları, katsayıları ve nereden hangi oranla düştüğü görünür.</p>
-    <p class="mut">${fmt(ENTRY_COUNT())} kayıt, ${fmt(allBases().length)} eşya çeşididir: Standart ve Nadir sürümler ayrı kayıttır, Eşsizler tektir. Koleksiyon çeşitleri sayar.</p>
-    ${[2, 1, 0].map(group).join('')}`;
+  const card = ([b, g]) => {
+    const B = itemBase(b);
+    return `<button class="icard g${g}" data-a="cxItem" data-b="${b}" data-g="${g}">
+      <span class="gn g${g}">${esc(B.name)}</span>${ico({ b, g, p: 0 })}
+      <small>Sv. ${B.req}${B.kind === 'armor' ? ' · ' + CLASSES[B.cls[0]].name : ''}</small></button>`;
+  };
+  const group = g => {
+    const list = rows.filter(r => r[1] === g);
+    return list.length ? `<h3 class="cxh">${rarTag(g)} <span>· ${list.length} eşya</span></h3><div class="icards">${list.map(card).join('')}</div>` : '';
+  };
+  return `<section class="book-inventory">
+    <div class="book-rail"><button data-a="cxSlide" data-d="-1" aria-label="Önceki türler">‹</button>
+    <div class="cxtypes">${TYPES.map(t => `<button data-a="cxType" data-k="${t.k}" aria-pressed="${t.k === T.k}" class="${t.k === T.k ? 'on' : ''}">${ico({ b: t.icon, g: 0, p: 0 }, 'sm')}<span>${t.name}</span></button>`).join('')}</div>
+    <button data-a="cxSlide" data-d="1" aria-label="Sonraki türler">›</button></div>
+    ${T.armor ? `<nav class="book-zones" aria-label="Sınıf">${[['all', 'Tüm sınıflar'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])].map(([k, n]) => `<button data-a="cxCls" data-c="${k}" aria-pressed="${CX.cls === k}">${n}</button>`).join('')}</nav>` : ''}
+    <div class="book-shelf"><p class="book-count">${fmt(ENTRY_COUNT())} kayıt, ${fmt(allBases().length)} eşya çeşidi. Standart ve Nadir ayrı kayıttır. Eşsizler tektir.</p>
+    ${[2, 1, 0].map(group).join('') || '<p>Bu sınıfa uygun eşya yok.</p>'}</div></section>`;
 }
-ACT.cxType = d => { CX.type = d.k; redraw(); $('#page').scrollTop = 0; };
-ACT.cxCls = d => { CX.cls = d.c; redraw(); };
+ACT.cxSlide = d => {
+  const row = $('#page .cxtypes');
+  if (row) row.scrollLeft += Math.sign(Number(d.d)) * Math.max(44, row.clientWidth - row.firstElementChild.offsetWidth);
+};
+function refreshShelf() {
+  const x = $('#page .cxtypes')?.scrollLeft || 0;
+  redraw();
+  const row = $('#page .cxtypes');
+  if (!row) return;
+  row.scrollLeft = x;
+  row.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+ACT.cxType = d => { CX.type = d.k; refreshShelf(); };
+ACT.cxCls = d => { CX.cls = d.c; refreshShelf(); };
 const RANK_NAME = { n: '', e: 'Azılı ', c: '', b: '' };
 const stageSpan = (a, b) => a === b ? a.replace('-', '.') : `${a.replace('-', '.')} – ${b.replace('-', '.')}`;
 function sourceRow(x, B) {
