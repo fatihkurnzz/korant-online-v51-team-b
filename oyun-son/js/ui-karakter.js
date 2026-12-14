@@ -71,7 +71,7 @@ function placeHero(c = cards().find(x => x.id === SEL)) {
   h.style.cssText = `width:${512 * s}px;height:${768 * s}px;left:${W * 0.5 - ((bx[0] + bx[2]) / 2) * s}px;top:${foot - bx[3] * s}px`;
 }
 let offView = null;
-const closeSel = () => { offView?.(); offView = null; box?.remove(); box = null; };
+export const closeSel = () => { offView?.(); offView = null; box?.remove(); box = null; };
 
 // ---------- Karakter seçme ----------
 ACT.charSelect = async d => {
