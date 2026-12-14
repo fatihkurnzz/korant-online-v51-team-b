@@ -305,7 +305,15 @@ html body #game #gvlock {z-index:2147483647!important}
  html.k11 #chatbar .cb-in button.cb-b {font-size:20px!important;position:relative!important;isolation:isolate}
  html.k11 #chatbar .cb-in .gi {width:22px;height:22px}
  @container chat (width >= 340px) {
-  html.k11 #chatbar .cb-msgs {justify-content:start!important;padding-top:1%!important}
+  html.k11 #chatbar .cb-tabs {width:71%!important;left:.45%!important}
+  html.k11 #chatbar .cb-tabs button {
+   color:#b9b4ac!important;font:400 max(11px,3.25cqw)/1.15 Arial,sans-serif!important
+  }
+  html.k11 #chatbar .cb-tabs button.on {color:#fffaf0!important;text-decoration:none}
+  html.k11 #chatbar .cb-msgs {justify-content:start!important;padding-top:1%!important;text-align:left!important}
+  html.k11 #chatbar .cb-msgs>* {text-align:left!important;font:400 max(11px,3.55cqw)/1.24 Arial,sans-serif!important}
+  html.k11 #chatbar .cb-in {bottom:2.4%!important}
+  html.k11 #chatbar #cbtext {box-shadow:none!important;border:none!important}
   html.k11 #chatbar .cb-msgs .mut {font-weight:400!important;color:#e6ddc8!important}
   html.k11 #chatbar .cb-in {background:transparent!important;flex-direction:row-reverse}
   html.k11 #chatbar #cbtext {background:transparent!important;padding:0 2%!important}
@@ -421,6 +429,10 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 #hud .realm .r-profile>* {position:absolute}
 #hud .realm .r-face {left:4%;top:10.4%;width:26.35%;height:69.4%;overflow:hidden;background:radial-gradient(#716052,#0d1519)}
 #hud .realm .r-face img {width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+#hud .realm .r-face img.v15por {transform-origin:45% 9%;transform:scale(1.72)}
+#hud .realm[data-irk=ocak] .r-face {background:radial-gradient(#822e24,#210809)}
+#hud .realm[data-irk=ocak] .r-face img.v15por {transform-origin:49% 9%;transform:scale(1.95)}
+#hud .realm[data-irk=ocak] .r-exp::before {font-size:max(11px,6.9cqw);right:105%}
 #hud .realm .r-name {top:8%;left:34.6%;width:60%;height:43%;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1em;font-size:max(11px,1.15cqw)}
 #hud .realm .r-name strong {font:inherit;font-size:1.33em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hud .realm .r-name span {color:var(--ink)}
@@ -431,8 +443,8 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 #hud .realm .r-tools button+button {background:linear-gradient(#915719,#3d1e07)}
 #hud .realm svg {display:inline-block;width:1.45em;height:1.45em;vertical-align:middle;color:#efd099}
 #hud .realm .r-tools i {display:inline-block;width:.95em;height:.95em;border:solid #ffd871;border-width:.18em .18em 0 0;rotate:-45deg;translate:0 30%;filter:drop-shadow(-.2em .2em #a35a08) drop-shadow(-.23em .23em #ffe984)}
-#hud .realm .r-exp {left:12%;top:86.2%;width:83%;height:5%;container-type:inline-size;background:#080808}
-#hud .realm .r-exp::before {content:'EXP';position:absolute;right:101%;top:50%;translate:0 -50%;font:500 max(11px,.74cqw) var(--type);color:var(--ink)}
+#hud .realm .r-exp {left:12%;top:86.2%;width:83%;height:5%;container-type:inline-size;background:linear-gradient(#0a0907,#302519);box-shadow:inset 0 0 0 1px #8c7040}
+#hud .realm .r-exp::before {content:'EXP';position:absolute;right:103%;top:50%;translate:0 -50%;font:500 max(11px,3.5cqw) var(--type);color:var(--ink)}
 #hud .realm .r-exp i {display:block;height:100%;background:var(--a-bar_fill_xp_pure_480x26) left/100cqw 100% no-repeat;filter:drop-shadow(1px 0 3px #ffc03d)}
 #hud .realm[data-irk=ocak] .r-face {left:5.9%;top:14.47%;width:23%;height:46%;border-radius:50%}
 #hud .realm[data-irk=ocak] .r-name {top:13%;width:56%;height:29%}
@@ -469,6 +481,28 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  #hud .realm[data-irk=ocak] .r-city button {padding:0 0 0 .58cqw;letter-spacing:.01em;font-size:1.33cqw}
  #hud .realm .r-wallet button:nth-child(n+4) i {filter:sepia(.85);width:1.55em;height:1.55em}
  #hud .realm .r-wallet em {right:-4px;top:-6px}
+ #hud .realm nav,#hud .realm[data-irk=ocak] nav {
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-inline:2.25cqw;padding-bottom:.48cqw
+ }
+ #hud .realm[data-irk=ocak] nav {padding-inline:2.8cqw;padding-bottom:.6cqw}
+ #hud .realm nav button {font:400 max(11px,1cqw)/1.15 Arial,sans-serif;gap:.18cqw}
+ #hud .realm nav button span {transform:scaleX(.92)}
+ #hud .realm nav i {height:68%}
+ #hud .realm .r-wallet button {font-family:Arial,sans-serif;font-weight:400}
+ #hud .realm .r-wallet button:nth-child(n+4) {top:2%}
+ #hud .realm[data-irk=ocak] .r-wallet button:nth-child(-n+3) {top:11%}
+}
+@container realm (width >= 1800px) and (height >= 570px) {
+ #hud .realm .r-name {left:35%;top:10%;height:42%;font-size:1.1cqw}
+ #hud .realm .r-name small {font-size:1cqw}
+ #hud .realm .r-tools {top:55%;height:23%;gap:3%}
+ #hud .realm .r-tools button {border:.07cqw solid var(--metal);box-shadow:0 0 0 .1cqw #080706,inset 0 0 0 .09cqw #0a101c,inset 0 .18cqw .28cqw #ffffff3d}
+ #hud .realm[data-irk=ocak] .r-name {top:12%;height:30%;font-size:.98cqw}
+ #hud .realm[data-irk=ocak] .r-name span {top:183%;right:114%;width:32%;font-size:1.1cqw}
+ #hud .realm[data-irk=ocak] .r-name small {font-size:.91cqw}
+ #hud .realm[data-irk=ocak] .r-tools {width:24%;gap:8%;height:20%;top:45%}
+ #hud .realm[data-irk=ocak] .r-prem {right:5%;width:20%}
+ #hud .realm .r-name small {filter:sepia(.85)}
 }
 @container realm (width < 1800px) {
  #hud .realm .r-tools {display:none}
