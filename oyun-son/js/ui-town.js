@@ -483,25 +483,30 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     const D = cur().data;
     if (!D) return loading;
     setTimeout(() => mailBadges(D), 0);
-    if (tab === 'rep') { repSeen(D); return `<section class="social-room report-room">${reportsTab(D)}</section>`; }
-    if (tab === 'yaz') return `<section class="social-room write-room">${writeTab()}</section>`;
-    if (!D.mail.length) return '<section class="social-room mail-empty"><i aria-hidden="true"></i><b>Postan boş.</b><p>Pazarda satılan eşyalarının akçesi buraya düşer.</p></section>';
-    // 19 Kas: posta listesi kapalı zarflar; dokununca içerik aynı yerde açılır (Geri ile listeye dönülür)
-    // B3 (P35 Posta): solda liste, sağda seçili postanın parşömeni yan yana; seçim yoksa ilk posta gösterilir (yalnız görünüm, okundu/silme yan etkisi yok)
-    const open = (MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open))) || D.mail[0];
-    const gift = m => m.give.length || m.item, subj = m => m.from ? String(m.text || '') : String(trText(m.text || '')); // B3 t4: konu kırpılmaz (tam metin; liste kartı sarar, b3-g3.css); sistem postası çevrilmiş verilir, oyuncu postasına dokunulmaz
-    const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }) : ''); // ay adı seçili dilde
-    // B3 tur 3: parşömenin tepesinde posta türü başlığı + gönderen/tarih satırı (P35 Posta); tarih üst şeritten parşömene taşındı
-    // B3 V15 (G3): pazar satış postası (sunucu: gönderensiz "Satıldı: <eşya>" + akçe eki) kendi başlığıyla; ekler büyük boyalı simgeyle (riBuyuk, V15-04 ek yuvasında)
-    const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : satisPostasi(m) ? 'Pazar postası' : 'Sistem postası');
-    const ekChip = l => lootChip(l).replace(/^(<span class="chip rw">)<span class="ri [^>]*>(?:<svg[^]*?<\/svg>|<img[^>]*>)<\/span>/, (x, a) => `${a}${riBuyuk(lootKind(l))}`);
-    const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button></header>
-      <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><div class="mlx-ph"><b>${tur(open)}</b><small>${open.from ? `Gönderen: ${esc(fromLine(open))} · ` : ''}${esc(when(open))}</small></div><p>${esc(open.text)}</p>
-      ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(ekChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
-      <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}${gift(open) && !open.system ? (satisPostasi(open) ? `<button class="btn pst-del pst-dis" data-a="mailDelNo" aria-disabled="true">Sil</button>` : `<button class="btn pst-del" data-a="mailDelete" data-id="${esc(open.id)}">Sil</button>`) : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
-    const ekli = D.mail.filter(gift).length;
-    return `<div class="mlx-2 social-room"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn red mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
+    if (tab !== 'rep' && tab !== 'yaz') return inbox(D);
+    if (tab === 'rep') repSeen(D);
+    // Diğer sekmelerde zarf yığını arka planda kalır. Metin ve eylemler yalnız gelen kutusunda.
+    const stack = D.mail.length ? `<aside class="mail-stack" aria-hidden="true" inert>${D.mail.slice(0, 4).map(() => '<i></i>').join('')}</aside>` : '';
+    return stack + (tab === 'rep' ? `<section class="social-room report-room">${reportsTab(D)}</section>` : `<section class="social-room write-room">${writeTab()}</section>`);
   } }); };
+function inbox(D) {
+  if (!D.mail.length) return '<section class="social-room mail-empty"><i aria-hidden="true"></i><b>Postan boş.</b><p>Pazarda satılan eşyalarının akçesi buraya düşer.</p></section>';
+  // 19 Kas: posta listesi kapalı zarflar; dokununca içerik aynı yerde açılır (Geri ile listeye dönülür)
+  // B3 (P35 Posta): solda liste, sağda seçili postanın parşömeni yan yana; seçim yoksa ilk posta gösterilir (yalnız görünüm, okundu/silme yan etkisi yok)
+  const open = (MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open))) || D.mail[0];
+  const gift = m => m.give.length || m.item, subj = m => m.from ? String(m.text || '') : String(trText(m.text || '')); // B3 t4: konu kırpılmaz (tam metin; liste kartı sarar, b3-g3.css); sistem postası çevrilmiş verilir, oyuncu postasına dokunulmaz
+  const when = m => (m.at ? new Date(m.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long', timeZone: 'Europe/Istanbul' }) : ''); // ay adı seçili dilde
+  // B3 tur 3: parşömenin tepesinde posta türü başlığı + gönderen/tarih satırı (P35 Posta); tarih üst şeritten parşömene taşındı
+  // B3 V15 (G3): pazar satış postası (sunucu: gönderensiz "Satıldı: <eşya>" + akçe eki) kendi başlığıyla; ekler büyük boyalı simgeyle (riBuyuk, V15-04 ek yuvasında)
+  const tur = m => (m.kind === 'p' ? 'Oyuncu postası' : m.kind === 'clan' ? 'Klan postası' : m.kind === 'nation' ? 'Kral postası' : satisPostasi(m) ? 'Pazar postası' : 'Sistem postası');
+  const ekChip = l => lootChip(l).replace(/^(<span class="chip rw">)<span class="ri [^>]*>(?:<svg[^]*?<\/svg>|<img[^>]*>)<\/span>/, (x, a) => `${a}${riBuyuk(lootKind(l))}`);
+  const detay = `<article class="mlx-open"><header><button class="btn sm" data-a="mailBack">‹ Geri</button></header>
+    <div class="mlx-paper"><div class="mlx-seal">${med('mail', 'blue')}</div><div class="mlx-ph"><b>${tur(open)}</b><small>${open.from ? `Gönderen: ${esc(fromLine(open))} · ` : ''}${esc(when(open))}</small></div><p>${esc(open.text)}</p>
+    ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(ekChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
+    <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}${gift(open) && !open.system ? (satisPostasi(open) ? `<button class="btn pst-del pst-dis" data-a="mailDelNo" aria-disabled="true">Sil</button>` : `<button class="btn pst-del" data-a="mailDelete" data-id="${esc(open.id)}">Sil</button>`) : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
+  const ekli = D.mail.filter(gift).length;
+  return `<div class="mlx-2 social-room"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn red mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
+}
 const MAILV = { open: null, to: null, who: null, friends: null };
 // 19 Kas: posta yazma. Alıcı: arkadaş listesi ya da oyuncu kartındaki "Posta yaz"; klan lideri bütün klana, kral bütün ulusa yazabilir
 const fromLine = m => (m.kind === 'nation' ? `Kral ${m.from} · ulusa` : m.kind === 'clan' ? `${m.from} · ${m.cname || 'klan'} lideri` : m.from);
@@ -511,10 +516,13 @@ function writeTab() {
     ...(MAILV.to ? [[`p:${MAILV.to.id}`, MAILV.to.name]] : []), ...(MAILV.friends || []).filter(f => !MAILV.to || String(f.id) !== String(MAILV.to.id)).map(f => [`p:${f.id}`, f.name])];
   const sel = MAILV.to ? `p:${MAILV.to.id}` : opts[0]?.[0] || '';
   return `<div class="pst-write"><label><small>Alıcı</small><select id="mwTo">${opts.length ? opts.map(([v, t]) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(t)}</option>`).join('') : '<option value="">Arkadaş yok: oyuncu kartından "Posta yaz"</option>'}</select></label>
-    <label><small>Mesaj</small><textarea id="mwText" maxlength="400" rows="5" placeholder="Postanı yaz…"></textarea></label>
+    <label for="mwText"><small>Mesaj <span id="mwCount" aria-live="off">0/400</span></small><textarea id="mwText" maxlength="400" rows="5" placeholder="Postanı yaz…"></textarea></label>
     <p class="mut">Günde 20 oyuncu postası; klan lideri günde 3 klan postası, kral günde 1 ulus postası gönderebilir. İletişim bilgisi ve küfür gizlenir.</p>
     <div class="mbtns"><button class="btn red" data-a="mailSend">Gönder</button></div></div>`;
 }
+document.addEventListener('input', e => {
+  if (e.target.id === 'mwText') $('#mwCount').textContent = e.target.value.length + '/400';
+});
 ACT.mailTo = d => { if (!d?.name) return; closeModal(); MAILV.to = { id: d.id, name: d.name }; if (!$('#win').hidden && cur()?.title === 'Posta') ACT.tab({ id: 'yaz' }); else ACT.mail({ tab: 'yaz' }); };
 ACT.mailSend = async () => {
   const to = $('#mwTo')?.value || '', text = $('#mwText')?.value || '';
@@ -522,7 +530,7 @@ ACT.mailSend = async () => {
   const r = to === 'nation' ? await run('mail.nation', { text }) : to === 'clan' ? await run('clan.mail', { text }) : await run('mail.send', { to: to.slice(2), text });
   if (!r) return;
   toast(to === 'nation' ? 'Postan bütün ulusa gönderildi.' : to === 'clan' ? `Postan ${r.sent} klan üyesine gönderildi.` : `Postan ${r.to} adlı oyuncuya gönderildi.`);
-  $('#mwText').value = '';
+  if ($('#mwText')) { $('#mwText').value = ''; $('#mwCount').textContent = '0/400'; }
 };
 ACT.mailOpen = d => { MAILV.open = d.id; redraw(); };
 ACT.mailBack = () => { MAILV.open = null; redraw(); };
