@@ -1,0 +1,169 @@
+/* R063 ve R064 · Gerçek sandık ilerlemesi ve kod girişi */
+@layer astra {
+ #game #modal:not([hidden]):has(>.bounty) {
+  display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;align-items:stretch!important;
+  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;overflow:hidden!important
+ }
+ #game #modal>.box.bounty {
+  --unit:clamp(12px,min(.014 * var(--lw),.03 * var(--lh)),28px);--edge:#977441;--bar:max(44px,10.2vmin);
+  display:grid!important;grid-template:var(--bar) minmax(0,1fr)/minmax(0,1fr)!important;
+  align-self:stretch!important;justify-self:stretch!important;place-items:stretch!important;
+  position:relative!important;inset:auto!important;width:100%!important;height:100%!important;transform:none!important;
+  max-height:none!important;max-width:none!important;margin:0!important;gap:0!important;overflow:hidden!important;
+  border:0!important;border-image:none!important;padding:0!important;box-shadow:inset 0 0 0 2px #5b4a2b!important;
+  background:radial-gradient(ellipse at 50% 32%,#203446,#0a131e 70%,#060a10)!important;
+  font:500 var(--unit)/1.2 "Source Serif 4",Georgia,serif!important;color:#f1d196!important
+ }
+ #game #modal>.box.bounty:has(.redeem) {background:radial-gradient(ellipse at 50% 40%,#213043,#0b121b 63%,#04070a)!important}
+ #game #modal>.box.bounty::before,#game #modal>.box.bounty::after,
+ #game #modal>.box.bounty :is(h2,.in,.onx-c,.onx-loot,.onx-foot,.crow)::before,
+ #game #modal>.box.bounty :is(h2,.in,.onx-c,.onx-loot,.onx-foot,.crow)::after {content:none!important;display:none!important}
+ #game #modal>.box.bounty>h2 {
+  position:static!important;inset:auto!important;transform:none!important;grid-area:1/1;
+  height:auto!important;width:100%!important;min-height:0!important;max-width:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font:700 1.8em/1.1 "Source Serif 4",Georgia,serif!important;letter-spacing:.04em!important;
+  color:#f4ce8a!important;text-shadow:0 2px 4px #02060c;text-transform:uppercase;
+  background:linear-gradient(105deg,#18232b,#1a2b38,#0e1822)!important;padding:0!important;
+  margin:0!important;border:0!important;border-bottom:1px solid var(--edge)!important;box-shadow:none!important
+ }
+ #game #modal>.box.bounty>.x.mx {
+  position:absolute!important;right:1%!important;left:auto!important;top:calc(var(--bar)/2)!important;transform:translateY(-50%)!important;
+  width:max(44px,2.5em)!important;height:max(44px,2.5em)!important;margin:0!important;z-index:5!important;padding:0!important;line-height:1!important
+ }
+ #game #modal>.box.bounty>.reward-band,#game #modal>.box.bounty>.mctx {
+  position:absolute!important;top:0!important;height:var(--bar)!important;display:flex!important;align-items:center!important;
+  gap:1em!important;z-index:2!important;pointer-events:none;font:600 .81em/1 "K11 Sans",sans-serif!important
+ }
+ #game #modal>.box.bounty>.mctx {left:3%!important;right:auto!important;transform:none!important;color:#e4ca9c!important}
+ #game #modal>.box.bounty>.reward-band {right:max(62px,7%)}
+ #game #modal .bounty .reward-band>span {display:flex;align-items:center;gap:.25em;color:#f1e2ca}
+ #game #modal .bounty .reward-band .ri {width:1.7em!important;height:1.7em!important}
+ #game #modal>.box.bounty>.in {
+  grid-area:2/1;position:relative!important;inset:auto!important;display:grid!important;
+  grid-template: auto minmax(0,1fr)/minmax(0,1fr)!important;gap:2vmin!important;
+  width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:4vmin 4% 3vmin!important;margin:0!important;border:none!important;box-shadow:none!important;
+  background:none!important;overscroll-behavior:contain;overflow:auto!important;scrollbar-width:thin
+ }
+ #game #modal .bounty .onl-tip {
+  text-align:center!important;margin:0!important;background:none!important;border:0!important;padding:0!important;
+  font:600 1em/1.3 "Source Serif 4",Georgia,serif!important;color:#ffce7c!important
+ }
+ #game #modal .bounty .onl-tip .mut {display:block;font-size:max(11px,.88em)!important;color:#dac590!important}
+ #game #modal .bounty .onx-row {
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;
+  min-height:0!important;gap:0!important;margin:0!important;border:none!important;padding:0!important;overflow:visible!important
+ }
+ #game #modal .bounty .onx-c {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:1fr 3fr .75fr minmax(44px,1.4fr) 2.8fr!important;
+  align-items:center!important;justify-items:center!important;width:100%!important;min-width:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;gap:0!important;position:relative!important;inset:auto!important;
+  border:0!important;background:none!important;box-shadow:none!important;outline:none!important;overflow:visible!important
+ }
+ #game #modal .bounty .onx-c :is(.onx-t,.onx-ch,.pbar,.onx-foot,.onx-loot) {position:relative!important;inset:auto!important;transform:none!important;margin:0!important}
+ #game #modal .bounty .onx-c .onx-no,#game #modal .bounty .onx-c .onx-ch svg {display:none!important}
+ #game #modal .bounty .onx-c .onx-t {
+  background:none!important;padding:0!important;font:700 1.3em/1.1 "Source Serif 4",Georgia,serif!important;color:#ffd581!important
+ }
+ #game #modal .bounty .onx-c .onx-ch {height:100%!important;width:94%!important;max-height:none!important;max-width:none!important}
+ #game #modal .bounty .onx-c.run .onx-ch {filter:drop-shadow(0 0 1.8vmin #f2a13b99)!important}
+ #game #modal .bounty .onx-c.lock:last-child .onx-ch {background:var(--p25b-onl_suslu) center/contain no-repeat!important;filter:none!important}
+ #game #modal .bounty .onx-c .pbar {
+  display:block!important;grid-row:3;width:100%!important;height:max(6px,1.35vmin)!important;overflow:visible!important;
+  background:#080c12!important;border:solid #966632!important;border-width:1px 0!important;border-radius:0!important
+ }
+ #game #modal .bounty .onx-c .pbar i {
+  background:linear-gradient(#ffe18b,#ce8331)!important;height:100%!important;display:block;transition:width .35s linear
+ }
+ #game #modal .bounty .onx-c .pbar::after {
+  content:""!important;display:block!important;position:absolute;top:50%;left:50%;width:1em;height:1em;
+  background:#303241;border:2px ridge #bd9f65;box-shadow:0 0 0 2px #090d15;transform:translate(-50%,-50%) rotate(45deg)
+ }
+ #game #modal .bounty .onx-c:is(.run,.ok) .pbar::after {background:#f9c556}
+ #game #modal .bounty .onx-c.got .pbar::after {background:#36af80}
+ #game #modal .bounty .onx-c .onx-foot {grid-row:4;display:grid!important;width:80%!important;justify-items:center!important}
+ #game #modal .bounty .onx-c .onx-loot {
+  grid-row:5;width:max-content!important;font-size:var(--unit)!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+  align-self:start!important;gap:.4em!important;min-width:0!important;max-width:95%;padding:0!important;height:auto!important
+ }
+ #game #modal .bounty .onx-loot .chip {
+  display:flex!important;align-items:center!important;gap:.35em!important;padding:0!important;margin:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;white-space:normal!important;overflow-wrap:anywhere;
+  color:#f1e5d0!important;font:600 max(11px,calc(var(--unit)*.96))/1.25 "K11 Sans",sans-serif!important;text-align:left
+ }
+ #game #modal .bounty .onx-loot .chip .ri {display:inline-flex!important;width:1.4em!important;height:1.4em!important;flex:none!important}
+ #game #modal .bounty .onx-c :is(.onx-st,.onx-al) {
+  position:static!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:.3em .7em!important;min-width:70%!important;gap:.4em!important;margin:0!important;
+  background:linear-gradient(#3c4251,#191e29)!important;color:#dedad2!important;border:1px solid #826c50!important;border-radius:2em!important;
+  font:600 1em/1.15 "K11 Sans",sans-serif!important
+ }
+ #game #modal .bounty .onx-st svg {width:1em!important;height:1em!important;fill:currentColor}
+ #game #modal .bounty .onx-c .onx-st.got {color:#9debb3!important;background:#103d2e!important}
+ #game #modal .bounty .onx-c :is(.onx-al,.onx-st.run) {color:white!important;background:linear-gradient(#b17f38,#73430f)!important}
+ #game #modal .bounty .onx-c .onx-al {min-height:44px!important;min-width:44px!important;width:90%!important}
+}
+@layer astra {
+ #game #modal>.box.bounty>.redeem {
+  grid-template:minmax(4em,2fr) auto auto auto/minmax(0,1fr)!important;justify-items:center!important;
+  align-content:center!important;padding-block:5vmin 8vmin!important;gap:2.6vmin!important
+ }
+ #game #modal .bounty .royal-letter {
+  width:82%;height:100%;position:relative;display:grid;place-items:center;isolation:isolate;
+  background:radial-gradient(ellipse at center,#e9982633,transparent 65%)
+ }
+ #game #modal .bounty .royal-letter::before {
+  content:"";position:absolute;width:63%;height:65%;border-radius:6%;
+  background:var(--r-parsomen_sayfa_v10_9slice) center/100% 100% no-repeat;filter:drop-shadow(0 7px 7px #000d)
+ }
+ #game #modal .bounty .royal-letter::after {
+  content:"";position:absolute;inset:10% -3%;z-index:-1;
+  background:var(--r-baslik_kemer_v13_9slice) center/100% 100% no-repeat;filter:drop-shadow(0 3px 5px #000)
+ }
+ #game #modal .bounty .royal-letter i {
+  display:block;height:56%;aspect-ratio:1;z-index:1;border-radius:50%;border:.42vmin ridge #c58a57;
+  background:var(--v15-menu-promosyon-kodu,var(--a-simge-posta_256,none)) center/78% no-repeat,radial-gradient(#a52718,#510a06);
+  box-shadow:0 0 0 .38vmin #481308,0 0 0 .6vmin #b68240,0 5px 16px #150b05,inset 0 0 18px #3c0705
+ }
+ #game #modal .bounty .redeem p.mut {
+  width:82%!important;max-width:82%!important;justify-self:center!important;text-wrap:balance;color:#e8d3af!important;font:500 1em/1.26 "Source Serif 4",Georgia,serif!important;text-align:center;margin:0!important
+ }
+ #game #modal .bounty .redeem .crow {width:56%;display:block!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
+ #game #modal .bounty .redeem #promo {
+  width:100%!important;height:max(44px,8.5vmin)!important;max-height:none!important;border:2px ridge #ac804c!important;
+  border-radius:6px!important;box-shadow:0 0 0 3px #20160f,0 0 0 5px #795433,inset 0 0 16px #05090e!important;
+  background:#131c24!important;color:#ffebbc!important;text-align:center!important;font:600 max(16px,1.24em)/1.2 "K11 Sans",sans-serif!important;
+  padding:0 .8em!important;caret-color:#ffd077
+ }
+ #game #modal .bounty .redeem #promo:focus {outline:2px solid #ffdb88!important;outline-offset:3px}
+ #game #modal .bounty .redeem .mbtns {display:flex!important;gap:1.2em!important;width:56%;margin:0!important;justify-content:center}
+ #game #modal .bounty .redeem .mbtns .btn {
+  height:max(44px,9vmin)!important;min-width:44px!important;padding:0 .6em!important;margin:0!important;
+  border:0!important;box-shadow:none!important;width:40%!important;background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  font:700 1.1em/1.1 "Source Serif 4",Georgia,serif!important;color:#fff2ce!important
+ }
+ #game #modal .bounty .redeem .mbtns .btn.green {
+  background-image:var(--r-buton_kusan_altin_v9_9slice)!important;text-shadow:0 1px 2px #2c1400!important
+ }
+ @media (max-width:960px),(max-height:540px) {
+  #game #modal>.box.bounty>h2 {justify-content:flex-start!important;padding-left:3%!important;font-size:1.38em!important}
+  #game #modal>.box.bounty>.mctx {display:none!important}
+  #game #modal>.box.bounty>.reward-band {gap:.6em!important;font-size:11px!important}
+  #game #modal>.box.bounty>.in {padding:2vmin 2.4%!important;gap:1.4vmin!important}
+  #game #modal>.box.bounty>.redeem {gap:3.4vmin!important}
+  #game #modal .bounty .redeem :is(.crow,.mbtns) {width:72%!important}
+  #game #modal .bounty .onx-c .onx-t {font-size:1.08em!important}
+  #game #modal .bounty .onx-c .onx-loot {gap:3px!important;align-items:center!important}
+  #game #modal .bounty .onx-loot .chip {font-size:11px!important;gap:2px!important;line-height:1.08!important}
+  #game #modal .bounty .onx-loot .chip .ri {width:14px!important;height:14px!important}
+  #game #modal .bounty .onx-c .onx-foot {width:95%!important}
+  #game #modal .bounty .onx-row {min-height:202px!important}
+  #game #modal .bounty .onx-c :is(.onx-st,.onx-al) {font-size:11px!important}
+ }
+ @media (max-height:265px) {
+  #game #modal .bounty>.redeem .royal-letter {display:none!important}
+  #game #modal>.box.bounty>.redeem {display:flex!important;flex-direction:column;align-items:center;justify-content:safe center}
+ }
+}

@@ -278,6 +278,11 @@ export function energyNow() {
   const n = Math.floor((now() - S.energyAt) / ENERGY.regenMs), e = Math.min(ENERGY.max, S.energy + n);
   return { e, left: e >= ENERGY.max ? 0 : ENERGY.regenMs - ((now() - S.energyAt) % ENERGY.regenMs) };
 }
+export function rewardBand() {
+  const pill = (icon, title, value) => `<span title="${title}">${ri(icon)}${fmt(value)}</span>`;
+  return `<div class="reward-band">${pill('akce', 'Akçe', S.akce)}${pill('gem', 'Yakut', S.yakut)}${pill('energy', 'Enerji', energyNow().e)}</div>`;
+}
+
 export function openWin(cfg) { if (W?.title !== cfg?.title) clearToast(); hooks.sfx?.('win'); W = cfg; win.hidden = false; drawWin(); reload(); }
 export async function reload() {
   const w = W; if (!w?.load) return;

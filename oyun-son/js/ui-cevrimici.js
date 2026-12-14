@@ -3,8 +3,7 @@
 // Süreyi sunucu sayar: oyun görünürken dakikada bir "online.tick" gönderilir. Ekrandaki sayaç iki bildirim arasında
 // yerelde ilerler (gösterim içindir; ödülü sunucunun saydığı süre açar).
 import { S, onState } from './api.js';
-import { ACT, hud, modal, run, showModal, lootChip, lootToast, toast, energyNow } from './ui-core.js';
-import { p24Band } from './ui-kaplama.js';
+import { ACT, hud, modal, run, showModal, lootChip, lootToast, toast, rewardBand } from './ui-core.js';
 import { p25bImg } from './ui-town.js'; // P25-b: sandık görselleri (p25-b-png.js)
 import { ONLINE, onlineOf, onlineNext } from '../shared/meta.js';
 import { now } from './api.js';
@@ -58,7 +57,19 @@ function paint() {
     hud.querySelector('.k11hud .k11-sandik')?.classList.toggle('hazir', srvRdy);
     if (chk) tick(true);
   }
-  const rail = hud.querySelector('.krail'); if (!rail || hud.hidden) return;
+  const rail = hud.querySelector('.krail');
+  if (rail && !hud.hidden) paintRail(rail);
+  // Yeni başkentte eski yan şerit yok. Açık pencerenin sayacı bağımsız ilerler.
+  if (modal.hidden || !modal.querySelector('.onlw')) return;
+  const n = nextI(), el = modal.querySelector(`[data-onl="${n}"]`);
+  if (!el) return;
+  const ms = elapsed(), srvRdy = isServerReady(), chk = isChecking(ms);
+  if (srvRdy && !el.classList.contains('ok')) return ACT.onlineOpen();
+  el.querySelector('.pbar i').style.width = `${Math.min(100, 100 * ms / need(n))}%`;
+  const w = el.querySelector('.onl-left');
+  if (w) w.textContent = srvRdy ? '' : chk ? 'Kontrol…' : mmss(need(n) - ms);
+}
+function paintRail(rail) {
   let b = rail.querySelector('[data-a="onlineOpen"]');
   if (!b) { rail.insertAdjacentHTML('beforeend', `<button class="lbtn onl" data-a="onlineOpen" title="Çevrimiçi ödülleri"><i>${CHEST}</i><span class="onl-t"></span><span class="badge" hidden></span></button>`); b = rail.querySelector('[data-a="onlineOpen"]'); }
   const ms = elapsed(), n = nextI(), srvRdy = isServerReady(), chk = isChecking(ms), done = n < 0;
@@ -66,17 +77,11 @@ function paint() {
   const bd = b.querySelector('.badge'); bd.hidden = !srvRdy; bd.textContent = srvRdy ? 1 : '';
   b.classList.toggle('ready', srvRdy);
   if (chk) tick(true);
-  if (!modal.hidden && modal.querySelector('.onlw')) {
-    const el = modal.querySelector(`[data-onl="${n}"]`); if (!el) return;
-    if (srvRdy && !el.classList.contains('ok')) return ACT.onlineOpen(); // sunucu onayladı: kart "Al" durumuna geçer
-    el.querySelector('.pbar i').style.width = `${Math.min(100, 100 * ms / need(n))}%`;
-    const w = el.querySelector('.onl-left'); if (w) w.textContent = srvRdy ? '' : chk ? 'Kontrol…' : `${mmss(need(n) - ms)}`;
-  }
 }
 new MutationObserver(() => paint()).observe(hud, { childList: true });
 
 // ---------- Pencere: sıralı sandıklar ----------
-const label = m => (m >= 60 ? `${m / 60} saat` : `${m} dk`);
+const label = m => `${m} dk`;
 function html() {
   const ms = elapsed(), n = nextI(), srvRdy = isServerReady();
   const cards = ONLINE.steps.map((s, i) => {
@@ -96,12 +101,11 @@ function html() {
   const tip = n < 0 ? 'Bugünün bütün sandıklarını aldın. Yarın 00:00’da yeniden başlar.'
     : srvRdy ? 'Sandık hazır! Aldığın an sıradakinin sayacı başlar.'
       : n === 0 ? 'İlk sandığın sayacı işliyor.' : 'Sayaç, bir önceki sandığı aldığın andan beri işliyor.';
-  const band = p24Band && ''; // P27 Bölüm 2: kaynak bandı yok; durum etiketi ui-core.js MODAL_CTX'ten (Sunucu Saati)
-  return `<h2>Çevrimiçi ödülleri</h2>${band}<div class="in onlw"><p class="onl-tip">${tip} <span class="mut">Sandıklar sırayla açılır; her gün 00:00’da yenilenir.</span></p>
+  return `<h2>Çevrimiçi ödülleri</h2>${rewardBand()}<div class="in onlw"><p class="onl-tip">${tip} <span class="mut">Sandıklar sırayla açılır; her gün 00:00’da yenilenir.</span></p>
     <div class="onx-row">${cards}</div></div>`;
 }
-/** Çevrimiçi ödülleri penceresi (modal, sınıf 'onl p25b'): beş sıralı sandık. */
-ACT.onlineOpen = () => { p25bImg(); showModal(html(), 'onl p25b'); paint(); };
+/** Çevrimiçi ödülleri penceresi (modal, sınıf 'onl p25b bounty'): beş sıralı sandık. */
+ACT.onlineOpen = () => { p25bImg(); showModal(html(), 'onl p25b bounty'); paint(); };
 let claiming = false;
 ACT.onlineClaim = async d => {
   if (claiming) return;

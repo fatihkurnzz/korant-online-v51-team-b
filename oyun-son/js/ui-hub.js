@@ -12,7 +12,7 @@ import { rankIdx, rankName, nextRank, sanTotal } from '../shared/rutbe.js';
 import { playFragman } from './ui-fragman.js';
 import { S, now, DEV, devUI, LOCAL, resetLocal, onState } from './api.js';
 import { NUFUS_LINE, FULL_TEXT, blessed } from '../shared/nufus.js'; // nüfus dengesi: Bereket rozeti, dolu ırk kartı
-import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
+import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, rewardBand, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
 import { camRig, project, setShift, setHfov, THREE, RENDER } from './engine3d.js';
 import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_CARSI_BG, S2_KLAN_BG, S2_BG, k11On } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
 import { gfx, TIER_NAMES } from './gfx.js';
@@ -764,9 +764,9 @@ ACT.gatePvp = () => { closeModal(); ACT.gate({ tab: 'pvp' }); };
 ACT.chatMenu = () => { closeModal(); ACT.chatOpen(); };
 ACT.premiumMenu = () => { closeModal(); ACT.premium(); };
 // Promosyon kodu: hesap başına bir kez; ödül hemen verilir (shared/promo.js)
-ACT.promoMenu = () => showModal(`<h2>Promosyon kodu</h2><div class="in"><p class="mut">Etkinliklerde ve duyurularda paylaşılan kodu yaz. Her kod hesap başına bir kez kullanılır.</p>
+ACT.promoMenu = () => showModal(`<h2>Promosyon kodu</h2>${rewardBand()}<div class="in redeem"><div class="royal-letter" aria-hidden="true"><i></i></div><p class="mut">Etkinliklerde ve duyurularda paylaşılan kodu yaz. Her kod hesap başına bir kez kullanılır.</p>
   <div class="crow"><input type="text" id="promo" maxlength="32" placeholder="Kodu giriniz" aria-label="Promosyon kodu" autocomplete="off" data-enter="promoDo" style="text-transform:uppercase"></div>
-  <div class="mbtns"><button class="btn green" data-a="promoDo">Kullan</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
+  <div class="mbtns"><button class="btn green" data-a="promoDo">Kodu Kullan</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'bounty');
 ACT.promoDo = async () => { const code = ($('#promo')?.value || '').trim(); if (!code) return toast('Önce kodu yaz.'); const r = await run('promo.redeem', { code }); if (r) { closeModal(); lootToast(r.loot); toast('Kod kullanıldı, ödülün çantanda.'); } };
 // Profil: kahraman kartı. Üstte avatar, ad, ırk, seviye, güç ve deneyim; sağ üstte ayarlar simgesi;
 // ortada üyelik / klan / ırk bonusu şeridi; altta istatistik kutuları ve eylemler.
