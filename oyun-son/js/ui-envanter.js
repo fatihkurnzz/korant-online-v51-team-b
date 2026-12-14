@@ -71,25 +71,25 @@ function bagHtml() {
     <div class="ivmain">
       ${full ? '<div class="bag-full">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</div>' : ''}
       <div class="ivf">${filters}</div>
-      ${items}
+      <div class="bag-scroll">${items}</div>
       <div class="bag-tools">
         <b class="${full ? 'warn' : ''}">${ri('bag')}${S.items.length} / ${BAG_LIMIT}</b>
         <button data-a="bagSrt">Sırala: ${BAG_SRT.find(x => x[0] === BAGV.srt)[1]}</button>
         <button data-a="breakWin">Toplu sat / parçala</button>
       </div>
     </div>
-    <div class="ivside">${detail}</div>
+    <div class="ivside" aria-live="polite">${detail}</div>
   </div>`;
 }
 // Eşya seçiminde kaydırılan alan ızgaradır. Yeni filtre her zaman en baştan açılır.
 function redrawBag(reset = false) {
   const page = $('#page');
   if (!page) return;
-  const grid = page.querySelector('.ivmain .ivg');
+  const grid = page.querySelector('.bag-scroll');
   const offset = reset ? 0 : grid?.scrollTop || 0;
   const filters = page.querySelector('.ivf')?.scrollLeft || 0;
   page.innerHTML = bagHtml();
-  const next = page.querySelector('.ivmain .ivg');
+  const next = page.querySelector('.bag-scroll');
   if (next) next.scrollTop = offset;
   page.querySelector('.ivf').scrollLeft = filters;
 }
