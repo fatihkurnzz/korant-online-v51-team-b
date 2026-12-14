@@ -192,9 +192,8 @@ const dropMini = (d, big) => `<span class="kd">${dropIc(d, big)}<b>${d.t === 'ge
 ACT.calendar = d => menuPenceresi({
   // alınacak giriş ödülü varsa o sekme, yoksa etkinlikler açılır
   title: 'Takvim', tab: d?.tab || (calReady(S, now()) ? (S.cal.n7.n < CAL7.length && cal7Ready(S, now()) ? 'n7' : 'm28') : 'ev'),
-  tabs: [{ id: 'ev', label: 'Etkinlikler', small: evOpenCount() ? `${evOpenCount()} etkinlik açık` : 'Program', pre: tico(svg('timer')) }, { id: 'n7', label: 'Yedi Gün', small: S.cal.n7.n >= CAL7.length ? 'Tamamlandı' : 'Hoş geldin', pre: tico(CALI) }, { id: 'm28', label: 'Aylık', small: '28 günlük döngü', pre: tico(CALI) }],
-  // 19 Kas: koyu, altın işlemeli takvim (.calx; css/v14-arayuz.css) ve sekmeye göre başlık şeridi
-  render: t => `<div class="calx calx-${t}"><div class="calx-band"><span class="calx-ic">${svg(t === 'ev' ? 'timer' : 'gift')}</span><div><small>${t === 'ev' ? 'Sunucu saatiyle etkinlik programı' : t === 'n7' ? 'Yeni gelenlere yedi günlük hediye' : '28 günlük giriş döngüsü'}</small><b>${t === 'ev' ? 'Etkinlikler' : t === 'n7' ? 'Yedi Gün' : 'Aylık Takvim'}</b></div></div>${t === 'ev' ? eventsHtml() : t === 'n7' ? cal7Html() : cal28Html()}</div>`,
+  tabs: [{ id: 'ev', label: 'Etkinlikler', small: evOpenCount() ? `${evOpenCount()} etkinlik açık` : 'Program', pre: tico(svg('timer')) }, { id: 'n7', label: 'Yedi Gün', small: S.cal.n7.n >= CAL7.length ? 'Tamamlandı' : 'Hoş geldin', pre: tico(CALI) }, { id: 'm28', label: 'Aylık (28 Gün)', small: '28 günlük döngü', pre: tico(CALI) }],
+  render: t => `<section class="social-room almanac" data-calendar="${t}">${t === 'ev' ? eventsHtml() : t === 'n7' ? cal7Html() : cal28Html()}</section>`,
 });
 // ---------- Takvim › Etkinlikler: bütün zamanlı etkinlikler tek yerde ----------
 // Her satır: şu an açık mı (ne kadar kaldı) ya da ne zaman başlar; "Git" ilgili ekranı açar. Saatler sunucu saatidir (UTC+3).
@@ -233,16 +232,37 @@ function eventsHtml() {
 }
 ACT.evGo = d => { closeWin(); EVGO[d.id]?.(); };
 function cal7Html() {
-  const n = S.cal.n7.n, done = n >= CAL7.length, ready = cal7Ready(S, now());
-  return `<div class="hint"><b>Hoş geldin takvimi:</b> her gün bir ödül, yedi ödülle tamamlanır. Gün kaçırırsan sıfırlanmaz; kaldığın günden devam edersin.</div>
-    <div class="cal7">${CAL7.map((drops, i) => `<button class="kc ${i < n ? 'got' : i === n && ready ? 'now' : ''} ${i === CAL7.length - 1 ? 'big' : ''}" data-a="calInfo" data-k="n7" data-i="${i}"><small>${i + 1}. gün${i === CAL7.length - 1 ? '<b class="cal7-buyuk"> · Büyük Ödül</b>' : ''}</small><span class="kr">${drops.map(x => dropMini(x, i === CAL7.length - 1)).join('')}</span>${i < n ? '<em>Alındı</em>' : ''}</button>`).join('')}</div>
-    ${done ? '<p class="mut">Yedi ödülün hepsini aldın. Aylık takvim her gün yeni bir ödül verir.</p>' : `<div class="row">${med('gift', 'gold')}<div class="grow"><b>${n + 1}. gün ödülü</b><div class="chips">${CAL7[n].map(dropChip).join('')}</div></div><button class="btn green" data-a="calClaim" data-k="n7" ${ready ? '' : 'disabled'}>${ready ? 'Ödülü Al' : `${clockText(nextDayAt(now()) - now())} sonra`}</button></div>`}`;
+  const t = now(), n = S.cal.n7.n, ready = cal7Ready(S, t);
+  const cards = CAL7.map((drops, i) => {
+    const last = i === CAL7.length - 1, active = i === n && ready;
+    const state = i < n ? 'Alındı' : i === n ? `${clockText(nextDayAt(t) - t)} sonra` : 'Bekliyor';
+    const label = `${i + 1}. Gün${last ? ' · Büyük Ödül' : ''}`;
+    const detail = drops.map(dropFull).join(', ');
+    return `<article class="gift-day ${i < n ? 'got' : active ? 'now' : ''}${last ? ' finale' : ''}">
+      <button data-a="calInfo" data-k="n7" data-i="${i}" aria-label="${esc(label + ' · ' + detail)}">
+        <b>${label}</b><span class="gift-set">${drops.map(d => dropMini(d, last)).join('')}</span>
+      </button>
+      ${active ? '<button class="day-claim" data-a="calClaim" data-k="n7">Ödülü Al</button>' : `<span class="gift-status">${state}</span>`}
+    </article>`;
+  }).join('');
+  return `<div class="gift-week">${cards}</div>
+    <p class="gift-note">${n >= CAL7.length ? 'Yedi ödülü de aldın. Aylık takvim her gün yeni bir ödül verir.' : 'Her gün bir ödül. Bir gün kaçırırsan kaldığın yerden devam edersin. Ayrıntılar için güne dokun.'}</p>`;
 }
 function cal28Html() {
   const t = now(), i = monthDay(t), got = monthGot(S, t), ready = cal28Ready(S, t);
-  return `<div class="row">${med('gift', 'gold')}<div class="grow"><b>Bugün: ${i + 1}. gün</b><div class="chips">${CAL28[i].map(dropChip).join('')}</div></div><button class="btn green" data-a="calClaim" data-k="m28" ${ready ? '' : 'disabled'}>${ready ? 'Al' : 'Alındı'}</button></div>
-    <div class="cal28">${CAL28.map((drops, d) => `<button class="kc ${got.includes(d) ? 'got' : d < i ? 'miss' : d === i ? 'now' : ''} ${d % 7 === 6 ? 'big' : ''}" data-a="calInfo" data-k="m28" data-i="${d}"><small>${d + 1}</small><span class="kr">${dropMini(drops[0])}${drops.length > 1 ? `<i>+${drops.length - 1}</i>` : ''}</span></button>`).join('')}</div>
-    <p class="mut">Her günün ödülü yalnızca o gün alınır; kaçırılan günün ödülü gelmez. 7., 14., 21. ve 28. günler büyük ödüldür. Takvim ${untilText(monthEndAt(t) - t)} sonra baştan başlar. Bir güne dokun: ödülün tamamını görürsün.</p>`;
+  const cards = CAL28.map((drops, d) => {
+    const taken = got.includes(d), big = d % 7 === 6;
+    const state = taken ? 'Alındı' : d < i ? 'Kaçırıldı' : d === i ? 'Bugün' : '';
+    return `<button class="month-day ${taken ? 'got' : d < i ? 'miss' : d === i ? 'now' : ''}${big ? ' finale' : ''}" data-a="calInfo" data-k="m28" data-i="${d}"
+      aria-label="${esc([d + 1 + '. Gün', state, ...drops.map(dropFull)].filter(Boolean).join(' · '))}">
+      <b>${d + 1}. Gün</b><span class="gift-set">${dropMini(drops[0])}${drops.length > 1 ? `<i>+${drops.length - 1}</i>` : ''}</span>
+      ${state ? `<small>${state}</small>` : ''}
+    </button>`;
+  }).join('');
+  return `<div class="gift-month">${cards}</div>
+    <div class="today-gift"><b>Bugün · ${i + 1}. Gün</b><div class="chips">${CAL28[i].map(dropChip).join('')}</div>
+    <button class="day-claim" data-a="calClaim" data-k="m28" ${ready ? '' : 'disabled'}>${ready ? 'Ödülü Al' : 'Alındı'}</button></div>
+    <p class="gift-note">Ödüller yalnızca kendi gününde alınır. Her yedinci gün büyük ödül var. Yeni takvime ${untilText(monthEndAt(t) - t)} kaldı. Ayrıntılar için güne dokun.</p>`;
 }
 ACT.calInfo = d => { const T = d.k === 'n7' ? CAL7 : CAL28, i = +d.i; if (T[i]) toast(`${i + 1}. gün: ${T[i].map(dropFull).join(', ')}`); };
 ACT.calClaim = async d => { const r = await run('cal.claim', { k: d.k }); if (r) { lootToast(r.loot); redraw(); } };

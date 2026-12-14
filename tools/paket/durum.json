@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "064b959418e9f60c6c6ec17dfa42b8c1f0842f94e73eb023cfe68545e0af058f",
+ "kaynak_karmasi": "7e59e0b573174298dee2667996f291eb17fc29c47f3f02a2c931ff09ef62f289",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -81,6 +81,7 @@
   "css/sonuc.css",
   "css/sosyal.css",
   "css/soylesi.css",
+  "css/takvim.css",
   "css/temel.css",
   "css/tercihler.css",
   "css/v26-gpt4.css",
@@ -502,17 +503,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-5485b9eac9.css": "5485b9eac954be387f9957e0d2b08559d7c9b08682312aaeb5bc5fb109eb2c0a",
+  "css/pk-stil-eea721add6.css": "eea721add68283cce2928fdeb2ee8c58ddedbdcd93210f6c07ffcdb6f4ff62d8",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-49ce91adbf.js": "49ce91adbf58a0ceb734150d1bf9c152571f40a5413672f95f1e96655f067818",
-  "js/pk-oyun-ef7ca78d9e.js": "ef7ca78d9e8f95c7086e195773a60f1273f6989293d17c4ec3b3b0ac3c69c501",
-  "index.html": "bb65892a6ce612d4bdd3fdc0f8f1bff60f46bd4ceb4bba9cda8b67e578a1a1fc"
+  "js/pk-oyun-eac2c48333.js": "eac2c483331f62731a2f3d272e96f5f4353ea99e9dfc2bce256bf26b0df26642",
+  "index.html": "35a0ad76202b75ace8e91117ba26f8424ceee62df17c0ed8e25976cf57d0439d"
  },
  "paketler": {
   "giris": "js/pk-giris-49ce91adbf.js",
-  "oyun": "js/pk-oyun-ef7ca78d9e.js",
-  "stil": "css/pk-stil-5485b9eac9.css",
+  "oyun": "js/pk-oyun-eac2c48333.js",
+  "stil": "css/pk-stil-eea721add6.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -575,7 +576,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-ef7ca78d9e.js": [
+  "js/pk-oyun-eac2c48333.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -774,7 +775,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-5485b9eac9.css": [
+  "css/pk-stil-eea721add6.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -862,6 +863,7 @@
    "css/maden.css",
    "css/sosyal.css",
    "css/duyurular.css",
+   "css/takvim.css",
    "css/soylesi.css",
    "css/dizin.css",
    "css/koru.css",
@@ -1047,6 +1049,7 @@
   "css/sonuc.css",
   "css/sosyal.css",
   "css/soylesi.css",
+  "css/takvim.css",
   "css/temel.css",
   "css/tercihler.css",
   "css/v26-gpt4.css",
@@ -1310,7 +1313,7 @@
   ],
   [
    "js/ui-kalicilik.js",
-   55511
+   55282
   ],
   [
    "js/ui-town.js",
