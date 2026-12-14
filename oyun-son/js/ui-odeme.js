@@ -61,9 +61,13 @@ const buyBtn = (D, P, label) => `<button class="btn red ybuy" data-a="payBuy" da
 // P27 3.2: paket görselleri (saydam, ucuzdan pahalıya; game/img/p27). Ürün kimliği → görsel; eşleşmeyen pakette eski vektör elmas kalır.
 const YAKUT_IMG = { yakut100: 'yakut_1_avuc', yakut320: 'yakut_2_kese', yakut600: 'yakut_3_sandik', yakut1300: 'yakut_4_kupu', yakut2800: 'yakut_5_hazine', yakut7500: 'yakut_6_hakan' };
 const packArt = (P, i) => YAKUT_IMG[P.sku] ? `<img class="yp-art" ${gp(`img/p27/${YAKUT_IMG[P.sku]}.webp`)} alt="" draggable="false" loading="lazy">` : `<i class="ygem s${Math.min(5, i)}">${svg('gem')}</i>`;
+const shopRoom = (tab, content) => `<section class="social-room market-hall" data-counter="${tab}">${content}</section>`;
 function packsHtml(D) {
   const packs = D.products.filter(P => P.kind === 'yakut');
   return `${banner(D)}${curSwitch(D)}
+    ${D.products.filter(P => P.kind === 'card').map(P => `<button class="ruby-route" data-a="tab" data-id="card">
+      <img ${gp('img/p27/yakut_karti_arma.webp')} alt=""><strong>${esc(P.name)}</strong>
+      <span>${P.days} gün · Her gün ${fmt(P.daily)} yakut</span><b>Kartı incele ›</b></button>`).join('')}
     <div class="ypacks yp27">${packs.map((P, i) => `<div class="ypack yp27c${P.bonus ? ' yfirst' : ''}">
       ${P.bonus ? `<span class="yrib">İlk alım: +${fmt(P.bonus)}</span>` : ''}
       ${packArt(P, i)}
@@ -108,7 +112,7 @@ async function loadPay(tab) {
 ACT.yakutAl = d => {
   Y.cfg = { title: 'Yakut Al', tab: d?.tab || 'packs', tabs: [{ id: 'packs', label: 'Yakut Paketleri', small: 'Tek seferlik', icon: 'gem' }, { id: 'card', label: 'Yakut Kartı', small: 'Günlük yakut', icon: 'gift' }, { id: 'hist', label: 'Geçmiş', small: 'Satın almalar', icon: 'quest' }],
     load: loadPay,
-    render: t => { const D = cur().data; return !D ? loading : t === 'hist' ? histHtml(D) : t === 'card' ? cardHtml(D) : packsHtml(D); } };
+    render: t => { const D = cur().data; return !D ? loading : shopRoom(t, t === 'hist' ? histHtml(D) : t === 'card' ? cardHtml(D) : packsHtml(D)); } };
   openWin(Y.cfg);
   resumePending();
 };
@@ -209,7 +213,7 @@ function shopMoney(D) {
   return `${banner(D)}${curSwitch(D)}
     <h3>Yakut paketleri</h3>
     <div class="kv-grid money">${packs.map((P, i) => `<div class="kv-card${P.bonus ? ' first' : ''}">
-      ${P.bonus ? `<span class="kv-badge hot">İlk alım x${P.total / P.yakut} değer</span>` : ''}<i class="ygem s${Math.min(5, i)}">${svg('gem')}</i>
+      ${P.bonus ? `<span class="kv-badge hot">İlk alım x${P.total / P.yakut} değer</span>` : ''}${packArt(P, i)}
       <b class="kv-name">${esc(P.name)}</b><span class="yamt">${fmt(P.total)} <small>yakut</small></span>
       <span class="mut ysub">${P.bonus ? `${fmt(P.yakut)} + ${fmt(P.bonus)} bonus` : `${fmt(P.yakut)} yakut`}</span>${buyBtn(D, P)}</div>`).join('')}</div>
     <h3>Premium üyelik</h3>
@@ -219,12 +223,13 @@ function shopMoney(D) {
     <div class="row">${resTile('gem')}<div class="grow"><b>Yakut Kartı</b><br><span class="mut">30 gün boyunca her gün yakut.</span></div><button class="btn" data-a="yakutAl" data-tab="card">Kart</button><button class="btn" data-a="yakutAl" data-tab="hist">Geçmiş</button></div>`;
 }
 ACT.shop = d => {
-  Y.shop = { title: 'Kervan', top: true, tab: d?.tab === 'money' || d?.tab === 'copy' ? 'money' : 'yakut', tabs: [{ id: 'yakut', label: 'Yakut ile', small: 'Günlük erzak', icon: 'gem' }, { id: 'money', label: 'Gerçek para', small: 'Paket ve üyelik', icon: 'cart' }],
+  Y.shop = { title: 'Kervan', top: true, tab: d?.tab === 'money' || d?.tab === 'copy' ? 'money' : 'yakut', tabs: [{ id: 'yakut', label: 'Yakut ile', small: 'Günlük erzak', icon: 'gem' }, { id: 'premium', label: 'Premium Üyelik', openAction: 'premium' }, { id: 'money', label: 'Gerçek para', small: 'Paket ve üyelik', icon: 'cart' }],
     load: t => (t === 'money' ? loadPay('packs') : null),
-    render: t => { if (t !== 'money') return shopYakut(); const D = cur().data; return D ? shopMoney(D) : loading; } };
+    render: t => { if (t !== 'money') return shopRoom(t, shopYakut()); const D = cur().data; return D ? shopRoom(t, shopMoney(D)) : loading; } };
   openWin(Y.shop);
   if (Y.shop.tab === 'money') resumePending();
 };
+ACT.shopPacks = () => ACT.shop({ tab: 'money' });
 ACT.shopBuy = async d => { const r = await doAct('shop.buy', { id: d.id }); if (r) { lootToast(r.loot); if (d.id === 'ticket') toast('+5 meydan hakkı'); } };
 
 // ====================================================================================================================

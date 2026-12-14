@@ -656,7 +656,11 @@ ACT.spin = async d => {
 ACT.devPremium = () => doAct('dev.premium');
 
 // ---------- Premium üyelik: Bronz, Gümüş, Platin ----------
-ACT.premium = () => openWin({ title: 'Premium', render: () => {
+ACT.premium = () => openWin({ title: 'Premium', tab: 'premium', tabs: [
+  { id: 'yakut', label: 'Yakut ile', openAction: 'shop' },
+  { id: 'premium', label: 'Premium Üyelik' },
+  { id: 'money', label: 'Gerçek para', openAction: 'shopPacks' },
+], render: () => {
   const cur2 = myTier(), days = cur2 ? Math.max(1, Math.ceil((S.premium.until - now()) / 86400000)) : 0;
   const card = T => {
     const label = cur2 === T.id ? 'Uzat (+30 gün)' : cur2 > T.id ? 'Üst kademedesin' : cur2 ? 'Yükselt' : 'Al';
@@ -665,10 +669,10 @@ ACT.premium = () => openWin({ title: 'Premium', render: () => {
       <div class="tier-action">${T.yakut ? `<button class="btn ${cur2 > T.id ? '' : 'red'}" data-a="premBuy" data-t="${T.id}" ${cur2 > T.id || S.yakut < T.cost ? 'disabled' : ''}>${label}</button>${cur2 <= T.id && S.yakut < T.cost ? `<br><span class="warn" style="font-size:11px">${fmt(T.cost - S.yakut)} yakut eksik</span>` : ''}`
         : `<button class="btn ${cur2 > T.id ? '' : 'red'}" data-a="shop" data-tab="money" ${cur2 > T.id ? 'disabled' : ''}>${cur2 > T.id ? label : LOCAL ? 'Yakında' : 'Kervan\'da gör'}</button>`}</div></div>`;
   };
-  return `<div class="hint">${cur2 ? `Etkin üyeliğin: <b>${PREMIUM[cur2].name} Premium</b> · ${days} gün kaldı.` : 'Şu an üyeliğin yok.'} Elinde ${ri('gem')} <b>${fmt(S.yakut)}</b> yakut var.</div>
+  return `<section class="social-room market-hall" data-counter="premium"><div class="hint">${cur2 ? `Etkin üyeliğin: <b>${PREMIUM[cur2].name} Premium</b> · ${days} gün kaldı.` : 'Şu an üyeliğin yok.'} Elinde ${ri('gem')} <b>${fmt(S.yakut)}</b> yakut var.</div>
     <div class="memberships">${PREMIUM.slice(1).map(card).join('')}</div>
     <p class="mut">Bronz yakutla, Gümüş ve Platin yalnızca gerçek parayla alınır. Aynı kademeyi yeniden almak süreyi 30 gün uzatır. Üst kademeye geçince alt kademenin kalan süresi devredilmez. Üyelik eşsiz eşya, Boss hakkı ya da örs şansı vermez.</p>
-    ${devUI() ? '<div class="mbtns"><button class="btn sm" data-a="devPremium">Test: kademeyi değiştir</button></div>' : ''}`;
+    ${devUI() ? '<div class="mbtns"><button class="btn sm" data-a="devPremium">Test: kademeyi değiştir</button></div>' : ''}</section>`;
 } });
 ACT.premBuy = d => {
   const T = PREMIUM[+d?.t], cur2 = myTier(); if (!T) return; // P33 (C13 kuralı): parametresiz çağrıda sessiz döner
