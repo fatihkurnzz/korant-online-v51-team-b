@@ -990,3 +990,112 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
   outline:2px solid var(--a-altin)!important;outline-offset:-3px
  }
 }
+
+/* Çerçeve içindeki veri alanı, pencere yerine kendi genişliğine göre dizilir. */
+@layer astra {
+ html.r4-astra #win:is([data-scr=karakter],[data-scr=canta]):not(.icm-var)>.scrim {
+  background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/420px!important
+ }
+ html.r4-astra #win .kx-stats {
+  container:stats / inline-size;min-height:0!important;padding:9px 12px 12px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+  scrollbar-width:thin!important;scrollbar-color:#ba9555 var(--a-derin);
+  border-image-width:7px!important
+ }
+ html.r4-astra #win .kx-stats::-webkit-scrollbar {display:block!important;width:5px}
+ html.r4-astra #win .kx-pow {
+  margin:0!important;padding:2px 4px!important;justify-content:center!important;
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #win .kx-base {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:1px 4px!important;height:auto!important;max-height:none!important
+ }
+ html.r4-astra #win .kx-base .kx-r {
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  justify-content:space-between!important;height:auto!important;min-height:18px!important;
+  gap:0 3px!important;background:transparent!important
+ }
+ html.r4-astra #win .kx-base .kx-r>:is(span:not(.ri),b) {
+  width:auto!important;height:auto!important;flex:none!important;white-space:normal!important;
+  font:500 clamp(11px,5.6cqw,14px)/1.14 "K11 Sans",sans-serif!important;overflow-wrap:anywhere
+ }
+ html.r4-astra #win .kx-base .kx-r>b {color:var(--a-yazi)!important;font-weight:700!important}
+ html.r4-astra #win .kx-attrs {
+  height:auto!important;overflow:visible!important;max-height:none!important;box-shadow:none!important
+ }
+ html.r4-astra #win .kx-attrs .kx-a {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  padding:0 0 0 7px!important;gap:2px!important
+ }
+ html.r4-astra #win .kx-attrs .kx-a span {white-space:normal!important;line-height:1.1!important}
+ html.r4-astra #win .kx-attrs .kx-reset {
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border-image:none!important;align-self:center!important
+ }
+ @container stats (width < 204px) {
+  html.r4-astra #win .kx-base .kx-r {flex-direction:column!important;justify-content:center!important;text-align:center}
+  html.r4-astra #win .kx-base .kx-r>b {color:var(--a-altin)!important}
+  html.r4-astra #win .kx-stats h4 {font-size:11px!important;letter-spacing:0!important;text-align:center!important}
+  html.r4-astra #win .kx-attrs .kx-a span {font:500 11px/1.1 "K11 Sans",sans-serif!important}
+  html.r4-astra #win .kx-attrs .kx-a small {display:block;font-size:11px!important}
+ }
+ html.r4-astra #win :is(.ivf,.kx-ftabs)>button {
+  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
+  clip-path:none!important;border-image:none!important;text-shadow:0 1px 2px #000!important
+ }
+ html.r4-astra #win :is(.ivf,.kx-ftabs)>button::before {content:none!important}
+ html.r4-astra #win :is(.ivf,.kx-ftabs)>button.on {
+  background-image:var(--r-sekme_aktif_v9_9slice,var(--r-sekme_aktif_v12_9slice))!important;
+  color:var(--a-altin)!important
+ }
+ html.r4-astra[data-faction=ocak] #win :is(.ivf,.kx-ftabs)>button.on {
+  background-image:var(--r-sekme_aktif_v12_9slice)!important
+ }
+ html.r4-astra #win .kx-grid .ivg {
+  background:var(--a-ui_halk_panel_center_tile_512) center/300px!important;box-shadow:none!important
+ }
+ html.r4-astra #win .kx-grid .ivc.nil {opacity:1!important;filter:none!important}
+}
+@layer astra {
+ html.r4-astra #win .kx-hero {
+  container:doll / size;overflow:auto!important;overscroll-behavior:contain;
+  scrollbar-width:thin!important;scrollbar-color:#b28a48 var(--a-derin);
+  background:var(--a-ui_halk_panel_center_tile_512) center/280px!important;box-shadow:none!important
+ }
+ html.r4-astra #win .kx-doll {
+  min-height:264px!important;column-gap:clamp(0px,calc((100cqw - 176px)/5),4px)!important
+ }
+ @container doll (width < 190px) {
+  html.r4-astra #win .kx-doll {
+   grid-template-columns:44px 0 minmax(0,1fr) minmax(0,1fr) 0 44px!important
+  }
+ }
+ html.r4-astra #win .kx-stats .kx-a span {min-width:0!important;overflow-wrap:anywhere}
+ @container stats (width < 132px) {
+  html.r4-astra #win .kx-stats .kx-a {
+   display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;
+   grid-template-rows:auto auto!important;gap:0!important;padding:3px 0 3px 6px!important;
+   height:auto!important;min-height:50px!important
+  }
+  html.r4-astra #win .kx-stats .kx-plus {grid-area:1 / 2 / 3 / 3}
+  html.r4-astra #win .kx-stats .kx-a small {display:inline}
+ }
+ html.r4-astra #win .kx-stats .kx-plus {
+  background:var(--a-ui_halk_btn_secondary_muted) center/80% 80% no-repeat!important;
+  color:var(--a-altin)!important;text-shadow:0 1px 2px #000!important
+ }
+ html.r4-astra #win :is(.kx,.ivbag) .ico.it::before {
+  background:var(--a-ui_halk_slot_empty) center/100% 100% no-repeat!important;
+  border-image:none!important
+ }
+ html.r4-astra #win :is(.kx,.ivbag) .ico.it.g1::before {
+  background-image:var(--r-yuva_nadirlik_nadir_v11)!important
+ }
+ html.r4-astra #win :is(.kx,.ivbag) .ico.it:is(.g2,.g3)::before {
+  background-image:var(--r-yuva_nadirlik_efsanevi_v11)!important
+ }
+ html.r4-astra #win:is([data-scr=karakter],[data-scr=canta]) .frame>header h2 {
+  border-image:var(--r-baslik_kemer_v13_9slice) var(--arch-cut) fill / 8px 32px 5px stretch!important
+ }
+}
