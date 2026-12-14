@@ -581,6 +581,10 @@ function guide() {
     }
     return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', `<b>${name}</b> çantanda. Kuşanmak için <b>Karakter</b>’i aç.`, `Ana ekranda Karakter’i açıp ${name} kuşan.`);
   }
+  const branNext = '#modal .dlg[data-npc="bran"] button[data-a="dlgNext"]';
+  if ((step === 'child' || step === 'worm') && vis(q1(branNext))) {
+    return { text:'Bran’ı dinle. Devam etmek için <b>İleri</b>’ye dokun.', target:branNext, strip:'modal' };
+  }
   const goWorm = vis(q1('#modal [data-a="npcWorm"]')) ? { text: 'Bran kardeşi için yalvarıyor. <b>Göreve çık</b>’a dokun.', target: '#modal [data-a="npcWorm"]', strip: 'modal' } : null; // Bran'ın sözü açık: şerit, sözü örtmesin
   if (step === 'child') {
     if (goWorm) return goWorm;
@@ -606,7 +610,7 @@ function guide() {
   }
   if (step === 'anvil') return { ...hubOr('.blabel[data-id="anvil"]', `<b>Örs</b> ${UNLOCK.anvil}. seviyede açılır. Eşyana artı basarsın: eşyan asla yanmaz; yüksek artılarda başarısızlık bir artı düşürebilir.`, `Örs ${UNLOCK.anvil}. seviyede açılır: eşyana artı basarsın, eşya asla yanmaz.`), btn: 'Devam' };
   if (step === 'quests') {
-    if (S.tut.f?.q) return { text: 'Görevler her gün 00:00’da, haftalık görevler pazartesi yenilenir. Sağ üstteki Takvim de her gün bir ödül verir.', btn: 'Devam', top: true };
+    if (S.tut.f?.q) return { text: 'Görevler her gün 00:00’da, haftalık görevler pazartesi yenilenir. Menüdeki Takvim de her gün bir ödül verir.', btn: 'Devam', top: true };
     if (title === 'Görevler') return vis(q1('#page [data-a="gift"]')) ? { text: 'Günlük giriş ödülünü al.', target: '#page [data-a="gift"]' } : { text: 'Günlük sekmesine geç.', target: '.tabs [data-id="daily"]' };
     return hubOr('.k11h-nav-gorev, .s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün giriş ödülü seni bekliyor.', 'Ana üste Görevler’i aç ve giriş ödülünü al.');
   }

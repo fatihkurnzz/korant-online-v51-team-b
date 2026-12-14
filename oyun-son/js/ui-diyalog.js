@@ -26,7 +26,7 @@ function ciz(ilk) {
   const dug = son
     ? (s.son.length ? s.son : [{ t: 'Tamam', a: 'closeModal', ana: true }]).map(b => `<button class="btn dlg-b ${b.ana ? 'ana' : ''}" data-a="${b.a}"${b.d ? Object.entries(b.d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('') : ''}>${esc(b.t)}</button>`).join('')
     : '<button class="btn dlg-b ana" data-a="dlgNext">İleri <i aria-hidden="true">›</i></button>';
-  const body = `<div class="dlg" data-h="${s.halk === 'ocak' ? 'ocak' : 'sancak'}">
+  const body = `<div class="dlg" data-npc="${esc(s.kim || '')}" data-h="${s.halk === 'ocak' ? 'ocak' : 'sancak'}">
     <div class="dlg-por${r4 ? ' r4n' : ''}">${por ? `<img src="${por}" alt="${esc(s.ad)}" draggable="false">` : s.svg}</div>
     <div class="dlg-serit" data-a="dlgNext"></div>
     <div class="dlg-ad"><b>${esc(s.ad)}</b>${s.unvan ? `<small>${esc(s.unvan)}</small>` : ''}</div>

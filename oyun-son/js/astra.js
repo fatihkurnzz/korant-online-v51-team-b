@@ -19,7 +19,19 @@ export async function astraBaslat() {
   css.textContent = 'html.r4-astra{'+common.concat(factions.elentha).join(';')+'}'+
     'html.r4-astra[data-faction="ocak"]{'+factions.kragmir.join(';')+'}';
   document.head.append(css);
-  window.addEventListener('dd-r4-geri',()=>css.remove(),{once:true});
+  const effects = new AbortController();
+  document.addEventListener('click', e => {
+    if (!e.isTrusted || !e.detail || !e.target.closest?.('#game button:not(:disabled)')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const url = r4Url('vfx:ui_click_spark');
+    if (!url) return;
+    const flash = document.createElement('img');
+    flash.alt = ''; flash.className = 'touch-spark'; flash.src = url;
+    flash.style.left = e.clientX+'px'; flash.style.top = e.clientY+'px';
+    document.body.append(flash);
+    setTimeout(()=>flash.remove(),350);
+  }, {capture:true, signal:effects.signal});
+  window.addEventListener('dd-r4-geri',()=>{ css.remove(); effects.abort(); },{once:true});
 }
 export function konusan(tur, halk) {
   if (!r4Url('ui:prop_mine_cart_512')) return '';

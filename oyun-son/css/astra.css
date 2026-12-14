@@ -468,3 +468,80 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  #hud .realm .r-profile,#hud .realm[data-irk=ocak] .r-profile {width:181px}
  #hud .realm .r-name small {font-size:11px;letter-spacing:-.5px}
 }
+/* Kervan erzak rafı ve üyelik karşılaştırması */
+#game #win #page:has(>.supply-grid),#game #win #page:has(>.memberships){
+ container:offer / inline-size;overflow-y:auto!important;scrollbar-gutter:stable;scrollbar-width:thin;
+ font:500 clamp(11px,calc(var(--lw)*.014),20px)/1.28 "K11 Sans",sans-serif
+}
+#game #win #page .supply-grid,#game #win #page .memberships {
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(6px,1cqw);
+ margin:6px 0;padding:0 3px;color:#f2e3c8;
+}
+#game #win #page :is(.supply,.membership){
+ --trim:#af8956;position:relative;overflow:hidden;min-width:0;
+ border:1px solid var(--trim);border-radius:5px;padding:clamp(6px,1.2cqw,18px);
+ box-shadow:inset 0 0 0 3px #0006,0 3px 5px #0008;
+ background:linear-gradient(120deg,#633d2655,transparent 55%),var(--a-derin,#121419)
+}
+#game #win #page .supply {display:grid;grid-template-columns:27% 1fr;grid-template-rows:1fr auto;gap:6px;align-items:center}
+#game #win #page .supply b {font:700 1.05em Inter,serif;color:var(--a-altin)}
+#game #win #page .supply p {margin:.28em 0!important;font:inherit!important;color:inherit}
+#game #win #page .supply small {font-size:max(11px,.92em);color:#d6bc91}
+#game #win #page .supply-art {aspect-ratio:1;display:grid;place-items:center;background:var(--a-ui_halk_slot_empty) center/contain no-repeat;position:relative}
+#game #win #page .supply-art::after {content:'';position:absolute;inset:10%;background:var(--goods) center/contain no-repeat;filter:drop-shadow(1px 3px 3px #000c)}
+.supply[data-stock=energy] {--goods:var(--a-ikon-enerji_256)}
+.supply[data-stock=ticket] {--goods:var(--a-icon_arena_meydan_256)}
+.supply[data-stock=stone2] {--goods:var(--a-icon_stone2_usta_bilegi_256)}
+.supply[data-stock=charm] {--goods:var(--a-icon_charm_ugur_muskasi_256)}
+.supply[data-stock=bronze] {--goods:var(--r-premium_bronz_arma_v12)}
+#game #win #page .supply:not([data-stock=seal]) .kv-ico {display:none!important}
+#game #win #page .supply .kv-ico {width:80%!important;height:80%!important;margin:0!important}
+#game #win #page .supply-info {color:#ffde91;min-height:44px;min-width:44px;background:none;border:none;text-decoration:underline;padding:0}
+#game #win #page :is(.supply,.membership)>.btn {
+ grid-column:1 / -1;width:100%;height:auto!important;min-height:44px!important;white-space:normal!important;
+ font:700 max(11px,1em) Inter,serif!important;letter-spacing:normal!important;
+ background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;
+ border:0!important;padding:4px!important;color:#fff1c8!important;text-shadow:0 1px 3px black
+}
+#game #win #page :is(.supply,.membership)>.btn:disabled {background-image:var(--r-buton_devre_disi_v12_9slice)!important;opacity:.85!important;color:#ded7c7!important}
+#game #win #page .membership {
+ display:flex;flex-direction:column;gap:5px;
+ background:linear-gradient(160deg,var(--shade),#0f0d13 76%);text-align:center
+}
+.membership.t1 {--mark:var(--r-premium_bronz_arma_v12);--shade:#62412b;--hue:#ffbd81}
+.membership.t2 {--mark:var(--r-premium_gumus_arma_v12);--shade:#405673;--hue:#dee9ff}
+.membership.t3 {--mark:var(--r-premium_platin_arma_v12);--shade:#69521c;--hue:#ffe29f}
+#game #win #page .membership.on {box-shadow:0 0 9px #fad483,inset 0 0 12px #daaf58}
+#game #win #page .membership h4 {margin:0;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--hue);font:700 clamp(14px,2cqw,26px) Cinzel,serif}
+.membership h4 i {width:clamp(30px,6cqw,72px);aspect-ratio:1;background:var(--mark) center/contain no-repeat}
+#game #win #page .membership .dues {font:inherit;color:#fff5dc}
+#game #win #page .membership ul {padding:0 3px 0 1.25em;text-align:left;line-height:1.55;margin:4px 0;flex:1;max-height:calc(var(--lh)*.4);overflow-y:auto;scrollbar-width:thin;border-block:1px solid #f3d49940}
+#game #win #page .membership li::marker {color:var(--hue)}
+#game #win #page .membership li b {color:var(--hue)}
+#game #win #page .membership br {display:none}
+@container offer (width < 555px){
+ #game #win #page .supply-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #game #win #page .membership h4 {font-size:12px}
+}
+#game #win #page button:is([data-a=evGo],[data-a=achCat],[data-a=collectionPage]) {min-width:44px!important;min-height:44px!important}
+#hud .realm nav .k11h-nav-ansiklopedi {flex-grow:1.18}
+#hud .realm nav .k11h-nav-klan {flex-grow:.91}
+@container realm (width < 830px) {
+ #hud .realm nav,#hud .realm[data-irk=ocak] nav {padding-inline:2px}
+ #hud .realm nav button {min-width:44px}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .touch-spark {position:fixed;width:clamp(40px,6vmax,93px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;user-select:none;z-index:2000000;animation:tap-light .31s ease-out both}
+ @keyframes tap-light {0%{scale:.36;opacity:.87}100%{scale:1.1;opacity:0}}
+ #game #anv.o-ok .up2-core::after,#game #modal .zafer .p25r-arma::after {
+   content:'';position:absolute;inset:-44%;z-index:4;pointer-events:none;
+   background:var(--a-ui_upgrade_flash) center/contain no-repeat;mix-blend-mode:screen;animation:treasure .93s ease-out both
+ }
+ #game #modal .zafer .p25r-arma {position:relative}
+ #game #modal .zafer .p25r-arma::after {background-image:var(--a-ui_loot_burst)}
+ @keyframes treasure {0%{scale:.27;opacity:0}28%{scale:.96;opacity:.95}100%{scale:1.4;opacity:0}}
+}
+#game #win #page .membership ul {max-height:clamp(68px,calc(var(--lh) - 330px),400px);min-height:60px;overscroll-behavior:auto;touch-action:pan-y}
+#game #win #page .membership>.btn {position:sticky;bottom:0}
+#game #win #page .membership .dues {font-size:max(11px,.92em)}
+#game #win #page .membership button[data-a=shop] {background-image:var(--a-ui_halk_btn_secondary_muted)!important}

@@ -187,12 +187,21 @@ function shopYakut() {
   const T = PREMIUM[1], tier = myTier();
   const bn = new URL('sahneler/banner_kervan.webp', document.baseURI).href; // P29: Kervan afişi düz dosya (p24 ban_kervan kalktı; sayfa açılınca iner)
   return `<div class="hint kv-ban" ${bn ? `style="--kv-ban:url(${bn})"` : ''}><span>Kervan <b>Yakut</b> ile çalışır. Yakut günlük görevlerden, meydandan, ilk Boss ve kapı geçişlerinden gelir. Eşsiz eşya ve Boss hakkı satılmaz. (Elinde ${ri('gem')} ${fmt(S.yakut)})</span></div>
-    <div class="kv-grid">${SHOP.map(x => { const n = used('shop_' + x.id), ok = S.yakut >= x.cost && n < x.max; return `<div class="kv-card">
-      <span class="kv-badge">Günde ${x.max}</span>${resTile(x.give ? lootKind(x.give) : 'ticket', 'kv-ico')}
-      <b class="kv-name">${x.name}</b><span class="mut kv-desc">${x.desc}</span><span class="chip">Bugün ${n}/${x.max}</span>
-      <button class="btn kv-buy" data-a="shopBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('gem')} ${x.cost} yakut</button></div>`; }).join('')}
-      <div class="kv-card kv-prem t1"><span class="kv-badge">30 gün</span>${`<span class="kv-ico">${med('crown', 'gold')}</span>`}<b class="kv-name">${T.name} Premium</b><ul class="kv-perks">${perkList(T)}</ul>
-        <button class="btn red kv-buy" data-a="premBuy" data-t="1" ${tier > 1 || S.yakut < T.cost ? 'disabled' : ''}>${ri('gem')} ${fmt(T.cost)} yakut</button></div></div>
+    <section class="supply-grid" aria-label="Günlük erzak">${SHOP.map(x => {
+      const n = used('shop_' + x.id), ok = S.yakut >= x.cost && n < x.max;
+      const desc = x.id === 'stone2' ? 'Eşsiz eşyaları güçlendirir' : x.desc;
+      return `<article class="supply" data-stock="${x.id}">
+        <div class="supply-art" aria-hidden="true">${resTile(x.give ? lootKind(x.give) : 'ticket', 'kv-ico')}</div>
+        <div><b>${esc(x.name)}</b><p>${esc(desc)}</p><small>Bugün ${n}/${x.max}</small></div>
+        <button class="btn" data-a="shopBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>
+          ${ri('gem')} ${x.cost} yakut · ${n >= x.max ? 'Tükendi' : 'Satın al'}
+        </button></article>`; }).join('')}
+      <article class="supply" data-stock="bronze">
+        <div class="supply-art"></div>
+        <div><b>${T.name} Premium</b><p>${T.days} gün</p><button class="supply-info" data-a="premium">Avantajları gör ›</button></div>
+        <button class="btn" data-a="premBuy" data-t="1" ${tier > 1 || S.yakut < T.cost ? 'disabled' : ''}>${ri('gem')} ${fmt(T.cost)} yakut · ${tier === 1 ? 'Uzat' : tier > 1 ? 'Üst kademe' : 'Satın al'}</button>
+      </article>
+    </section>
     <p class="mut">Gümüş ve Platin Premium yalnızca gerçek parayla alınır; “Gerçek para” sayfasına bak.</p>`;
 }
 function shopMoney(D) {
