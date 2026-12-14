@@ -142,6 +142,7 @@ function onClick(e) {
       const palette = lookOptions(CR.race, CR.gender)[d.k];
       if (!palette.includes(d.v)) return;
       L[d.k] = d.v;
+      if (d.k === 'hairColor') V.box.style.setProperty('--strand', L.hairColor);
       for (const swatch of b.parentElement.children) swatch.setAttribute('aria-checked', String(swatch === b));
       b.closest('.birth-palette').querySelector('output').textContent = colorName(d.v);
       showColor(b);
@@ -155,6 +156,7 @@ function onClick(e) {
       const options = lookOptions(CR.race, CR.gender)[d.k], i = options.indexOf(L[d.k]);
       L[d.k] = options[(Math.max(0, i) + Number(d.d) + options.length) % options.length];
       const row = b.parentElement;
+      row.querySelector('.birth-seal').outerHTML = styleSeal(d.k);
       row.querySelector('b').textContent = (d.k === 'hair' ? hairName : beardName)(L[d.k]);
       row.querySelector('small').textContent = (options.indexOf(L[d.k]) + 1) + '/' + options.length;
       return;
@@ -212,11 +214,45 @@ function showColor(button) {
   list.scrollLeft = button.offsetLeft - (list.clientWidth - button.offsetWidth) / 2;
   showRail(list);
 }
+// Siluetler shared/gorunus.js kimliklerini izler. Seçili saç rengi sakala da uygulanır.
+const locks = {
+  hair: [
+    'M6 26Q4 7 21 5Q38 5 36 26Q33 9 21 9Q9 9 6 26Z',
+    'M6 28L4 18Q5 7 14 6L13 3L22 5L29 3L28 6Q39 9 36 26L32 20L30 14Q22 19 11 14L10 21Z',
+    'M2 24L6 13L2 14L12 8L9 3L20 6L29 1L28 6L39 8L35 14L40 21L35 20L33 28L28 15L22 21L21 14L13 19L14 14L8 27L8 20Z',
+    'M4 36Q8 30 5 19Q3 3 21 3Q38 4 36 21Q34 31 40 36L30 34L26 39Q34 21 21 11Q10 18 13 35L9 32Z',
+    'M8 30Q0 14 12 9Q19 2 28 9Q36 1 39 12Q34 10 38 22Q42 37 29 38Q37 31 30 20L29 15Q17 19 12 14Z',
+    'M7 27Q0 5 20 4Q33 3 33 18Q38 20 34 24Q39 25 35 29Q39 32 35 34L37 40L30 38L32 34Q27 31 31 28Q26 26 30 23Q26 22 28 18L20 12L10 17Z',
+    'M14 11C7 -2 34 -2 28 11Q41 14 33 32L30 21Q21 18 21 15Q17 19 12 21L8 32Q1 16 14 11Z',
+    'M17 36Q15 25 12 18L6 14L15 12L9 6L18 7L22 1L26 8L35 6L29 13L37 17L30 19L24 36L21 24Z',
+    'M6 38L8 32Q3 30 7 26Q3 22 8 20Q3 17 7 11L21 3L35 11Q39 17 34 20Q39 22 35 26Q39 30 34 32L36 38L28 39L31 32Q27 30 31 26Q26 23 30 20L21 11L12 20Q16 23 11 26Q15 30 11 32L14 39Z',
+    'M6 30Q0 20 9 10L10 16Q11 5 24 2L21 8L34 4L31 12Q41 17 35 31L30 17Q27 27 15 28L21 18Q17 22 12 20Z'
+  ],
+  beard: [
+    'M7 9Q13 37 35 10Q21 44 7 9Z',
+    'M6 10L12 20L21 25L30 20L36 10L34 25L31 23L28 30L25 28L21 33L17 28L14 30L11 23L8 25Z',
+    'M6 6L12 19L21 23L30 19L36 6L35 24L29 30L21 34L13 30L7 24Z',
+    'M5 5L12 16L21 19L30 16L37 5L34 26L30 23L27 34L25 31L21 40L16 31L14 34L11 23L8 26Z',
+    'M21 15C11 9 9 26 2 18Q4 32 21 21Q38 32 40 18C33 26 31 9 21 15Z',
+    'M6 6L14 15L21 16L28 15L36 6L32 22L25 24Q30 27 24 29Q29 32 23 34L26 40L16 40L19 34Q13 32 18 29Q12 27 17 24L10 22Z',
+    'M13 16Q21 21 29 16L25 30L23 27L20 37L16 27Z'
+  ]
+};
+function styleSeal(key) {
+  const d = locks[key][CR.look[key]];
+  return `<svg class="birth-seal" aria-hidden="true" viewBox="0 0 42 42">
+    <defs><linearGradient id="strand-${key}" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#fff0bc"/><stop offset=".38" stop-color="currentColor"/><stop offset="1" stop-color="#160d0a"/>
+    </linearGradient></defs>
+    <path d="${d}" fill="url(#strand-${key})" stroke="#ebbe75" stroke-linejoin="round" stroke-width=".95"/>
+  </svg>`;
+}
 function options() {
   const view = V.box.querySelector('.birth-options'), look = CR.look, choices = lookOptions(CR.race, CR.gender);
+  V.box.style.setProperty('--strand', look.hairColor);
   const cycle = (key,label,describe) => `<div class="birth-cycle">
     <button data-o="step" data-k="${key}" data-d="-1" aria-label="${label} −">‹</button>
-    <div><span>${label}</span> <small>${choices[key].indexOf(look[key]) + 1}/${choices[key].length}</small><b>${esc(describe(look[key]))}</b></div>
+    <div class="birth-cut" aria-live="polite">${styleSeal(key)}<div><span>${label}</span> <small>${choices[key].indexOf(look[key]) + 1}/${choices[key].length}</small><b>${esc(describe(look[key]))}</b></div></div>
     <button data-o="step" data-k="${key}" data-d="1" aria-label="${label} +">›</button></div>`;
   const palette = (key,title) => `<div class="birth-palette">
     <div><span>${title}</span><output>${esc(colorName(look[key]))}</output></div>
