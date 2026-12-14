@@ -1,0 +1,148 @@
+/* R057 ve R058. Liste ile mektup birbirinden bağımsız kayar. */
+@layer astra {
+ #game #win.full:has(.social-room) {
+  --ink:#f5ce84;--alloy:#927442;--line:#715932;
+  --space:clamp(6px,1.1vmin,16px)
+ }
+ #game #win.full:not(.icm-kapali) .frame:has(#page .social-room) {
+  background:radial-gradient(ellipse at 50% 20%,#171a22 0%,#0c0d12 86%)!important
+ }
+ #game #win.full:has(.social-room) .frame>header h2 {border-image:none!important;overflow:visible!important;max-width:none!important;width:max-content!important;height:auto!important;flex:none!important}
+ #game #win.full:has(.social-room) .frame>header .wres {margin-left:auto!important;flex:0 1 auto!important}
+ #game #win.full:has(.social-room) .wbody>.tabs {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;width:70%!important;
+  padding:var(--pad) 0 .35em!important;align-items:center!important
+ }
+ #game #win.full:has(.social-room) .tabs button {
+  height:max(44px,2.45em)!important;font-size:.92em!important;border-radius:4px!important;
+  background:linear-gradient(#222634,#121520)!important
+ }
+ #game #win.full:has(.social-room) .tabs button.on {
+  background:linear-gradient(#c88f31,#895510)!important;border-color:#f4c45d!important;text-shadow:0 1px 2px #261100!important
+ }
+ #game #win.full:has(.social-room) .tabs button small.mail-count {display:inline!important;color:#fff3c4!important;font-size:.84em!important;margin-left:.55em!important}
+ #game #win.full #page .social-room {
+  min-width:0;min-height:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  margin:var(--pad) auto 3.5vmin;width:87%;padding:1.7vmin 2%;
+  background:linear-gradient(#12151f,#0b0d15);border:1px solid var(--alloy);border-radius:5px;
+  box-shadow:0 5px 10px #0006,inset 0 0 0 2px #080911,inset 0 0 0 3px #bc93462e;
+  font:500 var(--letter)/1.3 "Source Serif 4",Georgia,serif;color:#f6e3c8;overflow-wrap:anywhere;
+  scrollbar-width:thin;scrollbar-color:var(--alloy) transparent
+ }
+ #game #win.full #page .social-room :is(.mut,.hint,.fr-top) {
+  color:#d6cbbb!important;font-size:max(11px,.82em)!important;line-height:1.3!important;margin:0 auto .6em!important
+ }
+ #game #win.full #page .social-room :is(.frow,.rrep) {
+  display:flex!important;align-items:center!important;gap:.55em!important;
+  min-height:max(52px,11.6vmin)!important;padding:.35em 1em!important;margin:0 0 .45em!important;
+  background:linear-gradient(#1d2230,#161b27)!important;box-shadow:inset 0 1px #ffffff0c!important;
+  border:1px solid var(--line)!important;border-image:none!important;border-radius:5px!important;
+  font-size:1em!important
+ }
+ #game #win.full #page .social-room .fwho {flex:1;min-width:0;min-height:44px;font-size:1em!important;text-align:left}
+ #game #win.full #page .social-room .fwho span {font-size:max(11px,.8em)!important}
+ #game #win.full #page .social-room :is(.btn,.sub button,.flink) {
+  min-height:max(44px,2.55em)!important;min-width:44px!important;padding:0 1.1em!important;
+  background:linear-gradient(#23293a,#0f1423)!important;border:1px solid var(--alloy)!important;
+  border-radius:4px!important;border-image:none!important;box-shadow:inset 0 0 0 2px #0006!important;
+  color:#ffedcf!important;font:700 max(12px,.84em)/1.15 "Source Serif 4",Georgia,serif!important
+ }
+ #game #win.full #page .social-room :is([data-a=pm],[data-a=frAccept],.sub .on) {
+  background:linear-gradient(#2b4778,#132343)!important;border-color:#758cc0!important
+ }
+ #game #win.full #page .social-room :is([data-a=mailSend],[data-a=mailClaim].pst-claim,.mlx-hepsi) {
+  background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;
+  border:none!important;min-width:min(12em,100%)!important;color:white!important;text-shadow:0 1px 2px #311800!important
+ }
+ #game #win.full #page .social-room button:active {filter:brightness(1.28)!important}
+ #game #win.full #page .social-room :is(.fr-empty,.fr-top) {text-align:center!important;max-width:42em!important;margin-inline:auto!important}
+ #game #win.full #page .social-room .fr-empty {width:88%!important;margin-top:4vmin;padding:1.25em!important;font-size:1em!important}
+ #game #win.full #page .social-room .fr-empty b {font-size:max(14px,1.15em)!important}
+ #game #win.full #page .social-room .fr-empty p {font-size:max(12px,.92em)!important}
+ #game #win.full #page .social-room .fr-med {width:4em!important;height:4em!important}
+ /* Posta salonu */
+ #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page .social-room) {
+  background:radial-gradient(ellipse at 50% 16%,#233137,#141719 74%)!important;
+  border-image:var(--r-ana_cerceve_v13_9slice) var(--rim-cut) / 2vmin stretch!important
+ }
+ #game #win.full:has(.social-room)[data-scr=posta] .frame>header {
+  background:none!important;border:none!important;justify-content:center!important
+ }
+ #game #win.full:has(.social-room)[data-scr=posta] .frame>header h2 {
+  position:absolute!important;left:50%!important;transform:translateX(-50%)!important;justify-content:center!important;font-size:1.75em!important;letter-spacing:.08em!important;text-shadow:0 2px 4px #000
+ }
+ #game #win.full:has(.social-room)[data-scr=posta] .frame>header .x {margin-left:1em!important}
+ #game #win.full[data-scr=posta] .frame:has(#page :is(.report-room,.write-room)) {
+  background:radial-gradient(ellipse at 50% 25%,#1e2429,#0f1115 78%)!important
+ }
+ #game #win.full #page .social-room .mlx-att .chip:not(.gn) {
+  font:600 max(11px,.8em)/1.12 "K11 Sans",sans-serif!important;color:#fff0c8!important;
+  text-shadow:0 1px 2px #000!important;background:#1a1b1e!important;border:1px solid #a78144!important
+ }
+ #game #win.full:has(.social-room)[data-scr=posta] .wbody>.tabs {width:54%!important}
+ #game #win.full #page .social-room.mail-empty {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;
+  background:#151719cc;text-align:center
+ }
+ #game #win.full #page .mail-empty i {width:4em;height:4em;background:var(--a-simge-posta_256) center/contain no-repeat}
+ #game #win.full #page .mail-empty p {margin:0}
+ #game #win.full #page .social-room.mlx-2 {
+  display:grid!important;grid-template-columns:minmax(0,37fr) minmax(0,63fr)!important;
+  gap:2.2vmin!important;height:auto!important;overflow:hidden!important;box-shadow:none!important;
+  background:none!important;border:none!important;padding:0!important
+ }
+ #game #win.full #page .social-room :is(.mlx-sol,.mlx-open) {min-height:0!important;min-width:0!important;gap:var(--space)!important}
+ #game #win.full #page .social-room .mlx-list {overscroll-behavior:contain;scrollbar-width:thin}
+ #game #win.full #page .social-room .pst-row {
+  min-height:max(48px,13vmin)!important;padding:.38em .6em!important;
+  background:linear-gradient(120deg,#24292c,#1d2225)!important;border:1px solid var(--line)!important;
+  border-radius:4px!important;gap:.6em!important
+ }
+ #game #win.full #page .social-room .pst-row.on {background:linear-gradient(120deg,#69502e,#31271d)!important;border-color:#e8b96b!important}
+ #game #win.full #page .social-room .pst-row :is(.ico,.med) {width:2.45em!important;height:2.45em!important;flex:none!important}
+ #game #win.full #page .social-room .pst-row b {font:700 max(12px,.94em)/1.15 "Source Serif 4",Georgia,serif!important;color:#ffefd1!important}
+ #game #win.full #page .social-room :is(.pst-row small,.mlx-ph small,.mlx-say) {font:500 max(11px,.76em)/1.18 "K11 Sans",sans-serif!important;color:#d9c5a2!important}
+ #game #win.full #page .social-room .mlx-paper {
+  background:linear-gradient(#16191b,#131415)!important;box-shadow:inset 0 0 2em #0006!important;
+  border:1px solid var(--line)!important;color:#eddfc8!important;padding:1em!important;scrollbar-width:thin
+ }
+ #game #win.full #page .social-room .mlx-paper::before,#game #win.full #page .social-room .mlx-paper::after {display:none!important}
+ #game #win.full #page .social-room .mlx-ph b {font:700 1.12em/1.25 "Source Serif 4",Georgia,serif!important;color:#f0c175!important;text-transform:uppercase}
+ #game #win.full #page .social-room .mlx-paper p {font:500 max(12px,.93em)/1.33 "Source Serif 4",Georgia,serif!important;color:#eddfc8!important}
+ #game #win.full #page .social-room .mlx-att {text-align:center;border-color:var(--line)!important}
+ #game #win.full #page .social-room .pst-ekler {color:#eac68a!important;font-size:.9em!important}
+ #game #win.full #page :is(.write-room,.report-room) {width:68%;padding:1em 3%;background:linear-gradient(#151720,#0b0d13)}
+ #game #win.full #page .social-room :is(.sub,.mbtns) {display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:var(--space)!important}
+ #game #win.full #page .social-room .pst-write {display:grid;align-content:space-evenly;min-height:100%;gap:var(--space);margin:auto;max-width:none!important}
+ #game #win.full #page .social-room .pst-write label {display:block;margin:0!important;color:var(--ink)}
+ #game #win.full #page .social-room .pst-write :is(textarea,select) {
+  display:block;width:100%!important;max-width:100%!important;min-height:44px!important;border-radius:4px!important;
+  font:500 max(14px,.9em)/1.2 "K11 Sans",sans-serif!important;padding:.6em!important;margin:.24em 0 0!important;
+  background:#080910!important;color:#f9edd8!important;border:1px solid var(--line)!important;resize:vertical
+ }
+ #game #win.full #page .social-room .pst-write textarea {height:15vmin!important}
+ #game #win.full #page .social-room :is(select,textarea):focus {outline:2px solid var(--ink)!important;outline-offset:1px}
+ @media (max-width:960px),(max-height:540px) {
+  #game #win.full:has(.social-room) .wbody>.tabs,#game #win.full:has(.social-room)[data-scr=posta] .wbody>.tabs {width:92%!important;padding:0!important}
+  #game #win.full:has(.social-room) .tabs button {font-size:max(12px,var(--letter))!important}
+  #game #win.full #page .social-room {width:95%!important;margin:var(--space) auto;padding:var(--space) 1.5%}
+  #game #win.full #page .social-room .fr-empty {margin-top:0;padding:.5em!important}
+  #game #win.full #page .social-room .pst-write {gap:4px}
+  #game #win.full #page .social-room .pst-write label {display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center}
+  #game #win.full #page .social-room .pst-write label small {font-size:12px!important;margin:0!important}
+  #game #win.full #page .social-room .pst-write :is(textarea,select) {margin:0!important}
+  #game #win.full #page .social-room :is(.btn,.sub button) {padding:0 .7em!important}
+  #game #win.full #page .social-room .mlx-paper {padding:3px .6em!important}
+  #game #win.full #page .social-room .mlx-att {display:flex!important;align-items:center;gap:5px}
+  #game #win.full #page .social-room .mlx-att .chips {flex:1;min-width:0}
+  #game #win.full #page .social-room .mlx-att .chips .chip {font-size:11px!important;line-height:1.1!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  #game #win.full #page .social-room .mlx-att .chips .chip:not(.gn) {flex:1 1 70px!important;max-width:104px!important}
+  #game #win.full #page .social-room .mlx-ph {display:flex!important;align-items:center;justify-content:center;gap:.7em!important;margin:0 0 3px!important;padding:0 0 3px!important}
+  #game #win.full #page .social-room .mlx-paper p {margin:0 0 3px!important}
+  #game #win.full #page .social-room .mlx-att {padding:3px 0 0!important}
+  #game #win.full #page .social-room .mlx-att .pst-ekler {margin:0 0 3px!important}
+  #game #win.full #page .social-room .mlx-att .chips {gap:4px!important}
+  #game #win.full #page .social-room .mlx-att .chip {height:auto!important;min-height:0!important;gap:2px!important;padding:3px!important}
+  #game #win.full #page .social-room .mlx-att .chip :is(.ri,.ico) {width:26px!important;height:26px!important}
+ }
+}

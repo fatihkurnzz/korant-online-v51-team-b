@@ -474,7 +474,7 @@ function mailBadges(D) {
   const nav = document.querySelector('#win .tabs'); if (!nav || !D) return;
   const sys = D.mail.length, rep = unreadReports(D.rep, D.rseen);
   hooks.k11PostaN?.(sys); // HUD v11 posta noktası (ui-hub.js)
-  for (const [id, n] of [['sys', sys], ['rep', rep]]) { const sp = nav.querySelector(`[data-id="${id}"] > span:not(.tico)`); if (sp) sp.innerHTML = `${MAILTAB[id]}<small>${n ? `${n} ${id === 'rep' ? 'yeni' : 'posta'}` : id === 'rep' ? 'Savaş kayıtları' : 'Sistem postaları'}</small>`; }
+  for (const [id, n] of [['sys', sys], ['rep', rep]]) { const sp = nav.querySelector(`[data-id="${id}"] > span:not(.tico)`); if (sp) sp.innerHTML = `${MAILTAB[id]}<small${n ? ' class="mail-count"' : ''}>${n ? `${n} ${id === 'rep' ? 'yeni' : 'posta'}` : id === 'rep' ? 'Savaş kayıtları' : 'Sistem postaları'}</small>`; }
 }
 ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if (d?.tab !== 'yaz') MAILV.to = null; let first = true; p25bImg(); openWin({ title: 'Posta', scr: 'posta', top: true, tab: d?.tab === 'rep' || d?.tab === 'yaz' ? d.tab : 'sys', tabs: [{ id: 'sys', label: 'Gelen', small: 'Postaların', pre: p25Tab('ic_gelen') }, { id: 'yaz', label: 'Posta Yaz', small: 'Oyuncu, klan, ulus', pre: p25Tab('ic_yaz') }, { id: 'rep', label: 'Raporlar', small: 'Savaş kayıtları', pre: p25Tab('ic_rapor') }],
   onTab: () => repReset(null),
@@ -483,9 +483,9 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     const D = cur().data;
     if (!D) return loading;
     setTimeout(() => mailBadges(D), 0);
-    if (tab === 'rep') { repSeen(D); return reportsTab(D); }
-    if (tab === 'yaz') return writeTab();
-    if (!D.mail.length) return '<p class="mut">Postan boş. Pazarda satılan eşyalarının akçesi buraya düşer.</p>';
+    if (tab === 'rep') { repSeen(D); return `<section class="social-room report-room">${reportsTab(D)}</section>`; }
+    if (tab === 'yaz') return `<section class="social-room write-room">${writeTab()}</section>`;
+    if (!D.mail.length) return '<section class="social-room mail-empty"><i aria-hidden="true"></i><b>Postan boş.</b><p>Pazarda satılan eşyalarının akçesi buraya düşer.</p></section>';
     // 19 Kas: posta listesi kapalı zarflar; dokununca içerik aynı yerde açılır (Geri ile listeye dönülür)
     // B3 (P35 Posta): solda liste, sağda seçili postanın parşömeni yan yana; seçim yoksa ilk posta gösterilir (yalnız görünüm, okundu/silme yan etkisi yok)
     const open = (MAILV.open != null && D.mail.find(m => String(m.id) === String(MAILV.open))) || D.mail[0];
@@ -500,7 +500,7 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
       ${gift(open) ? `<div class="mlx-att"><small class="pst-ekler">Ekler</small><div class="chips">${open.give.map(ekChip).join('')}${open.item ? `${ico(open.item)}<span class="chip rw gn g${open.item.g}">${esc(itemName(open.item))}</span>` : ''}</div></div>` : ''}</div>
       <div class="mbtns">${open.kind === 'p' && open.fid ? `<button class="btn" data-a="mailTo" data-id="${esc(open.fid)}" data-name="${esc(open.from)}">Yanıtla</button>` : ''}${gift(open) && !open.system ? (satisPostasi(open) ? `<button class="btn pst-del pst-dis" data-a="mailDelNo" aria-disabled="true">Sil</button>` : `<button class="btn pst-del" data-a="mailDelete" data-id="${esc(open.id)}">Sil</button>`) : ''}<button class="btn ${gift(open) ? 'red pst-claim' : ''}" data-a="mailClaim" data-id="${open.id}">${gift(open) ? 'Ekleri al' : 'Postayı sil'}</button></div></article>`;
     const ekli = D.mail.filter(gift).length;
-    return `<div class="mlx-2"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn red mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
+    return `<div class="mlx-2 social-room"><div class="mlx-sol"><div class="mlx-say"><b>${D.mail.length}</b> posta${ekli ? ` · ${ekli} ekli` : ''}</div><div class="mlx-list">${D.mail.map(m => `<button class="pst-row${gift(m) ? ' gift' : ''}${m === open ? ' on' : ''}" data-a="mailOpen" data-id="${m.id}">${m.item ? ico(m.item) : med('mail', gift(m) ? 'green' : 'blue')}<span class="grow"><b>${esc(subj(m))}</b><small>${m.from ? `${esc(fromLine(m))} · ` : ''}${esc(when(m))}${gift(m) ? ' · eki var' : ''}</small></span><i class="mlx-go" aria-hidden="true">›</i></button>`).join('')}</div>${ekli ? '<button class="btn red mlx-hepsi" data-a="mailClaimAll">Tüm ekleri al</button>' : ''}</div>${detay}</div>`;
   } }); };
 const MAILV = { open: null, to: null, who: null, friends: null };
 // 19 Kas: posta yazma. Alıcı: arkadaş listesi ya da oyuncu kartındaki "Posta yaz"; klan lideri bütün klana, kral bütün ulusa yazabilir
