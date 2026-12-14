@@ -9,26 +9,13 @@ import { ilvTag } from './esya-parts.js';
 import { bannerSvg } from './banner.js';
 import { can, RANKS } from '../shared/clan.js';
 import { PERIODS, FRAMES, RANK_REWARDS } from '../shared/rankper.js';
-import { v15Url, v15Yukle } from './p35-v15.js';
-
-// B3 V15-03 (G3): Sıralama satırı küçük portresi iki halkın portre paketinden. Yalnız sınıf portresi (av 'h:<sınıf>') seçmiş oyuncuda;
-// yaratık yüzü seçen kendi yüzünü korur. Kendi satırında kendi cinsiyetin; diğerlerinde cinsiyet verisi yok → kimlikten belirlenimci,
-// listede mümkünse tekrar etmez (tekrarda aynalanır). Parça yoksa (Kragmir büyücü erkek / şifacı kadın öbür cinsiyete düşer) ya da
-// V15 kapalıysa yüz değişmez (faceImg). Çerçeve (unvan/sezon/sıralama) aynen kalır; yalnız <img> değişir.
-const V15_SINIF = { warrior: 'savasci', mage: 'buyucu', priest: 'sifaci', rogue: 'suikastci' };
-function v15Faces(list, size) {
-  v15Yukle('portre', 'sancak'); v15Yukle('portre', 'ocak');
-  const used = new Map();
-  return list.map(x => {
-    const [k, v] = String(x.av || 'h:warrior').split(':'), c = k === 'h' ? V15_SINIF[CLASSES[v] ? v : 'warrior'] : null, h = x.faction;
-    const html = faceImg(x, size); if (!c || (h !== 'sancak' && h !== 'ocak')) return html;
-    let s = 7; for (const ch of String(x.id ?? x.name ?? '')) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
-    const myG = x.me && S.char?.gender ? (S.char.gender === 'f' ? 'kadin' : 'erkek') : null;
-    const sira = myG ? [myG] : (s >> 3) & 1 ? ['erkek', 'kadin'] : ['kadin', 'erkek'], var_ = sira.map(g => [h + c + g, v15Url(`portre-${c}-${g}`, h)]).filter(y => y[1]);
-    const y = var_.find(z => !used.has(z[0])) || var_[0]; if (!y) return html;
-    used.set(y[0], (used.get(y[0]) || 0) + 1);
-    return html.replace(/<img class="pt hero[^>]*>/, `<img class="pt hero ${size} v15f${used.get(y[0]) > 1 ? ' ayna' : ''}" src="${y[1]}" alt="" draggable="false" decoding="async">`);
-  });
+// Sıralamada ve açılan kartta aynı kişi aynı portreyi taşır. Sunucuda
+// cinsiyet yoksa önceki sabit kimlik seçimini kullan. Yaratık avatarı korunur.
+function rankFace(x, size, id = x.id) {
+  let seed = 7;
+  for (const ch of String(id ?? x.name ?? '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const gender = x.me ? S.char?.look?.gender ?? S.char?.gender : x.gender;
+  return faceImg(x, size, gender ?? ((seed >> 3) & 1 ? 'm' : 'f'));
 }
 
 const hhmm = t => { const m = Math.floor((t + 3 * 3600000) / 60000); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; // sunucu saati (UTC+3; shared/realm.js clockOf ile aynı): üstteki saat ve etkinlik saatleriyle tutarlı
@@ -208,7 +195,7 @@ ACT.pcard = async d => {
   const c = r.card, F = FACTIONS[c.faction];
   if (c.me && c.title !== me.title) { me.title = c.title; hooks.hud(); }
   showModal(`<h2>${esc(c.name)}</h2><div class="in pc">
-    <div class="pc-head" style="--fc:${F.color}">${faceImg(c, 'lg')}<div><p class="pc-name" style="color:${F.color}">${tName(c.name, c.ti, c.rk)}</p><p>${F.name} · Seviye ${c.lvl}</p>
+    <div class="pc-head" style="--fc:${F.color}">${rankFace(c, 'lg', d.id)}<div><p class="pc-name" style="color:${F.color}">${tName(c.name, c.ti, c.rk)}</p><p>${F.name} · Seviye ${c.lvl}</p>
       <p>Klan: <b>${bannerSvg(c.banner, 'xs')}${c.clan ? esc(c.clan) : '—'}</b></p>
       <div class="pc-tags">${titleChip(c.title)}${c.tier ? `<span class="chip up">${PREMIUM[c.tier].name} Premium</span>` : ''}${c.fr ? `<span class="chip">${FRAMES[c.fr] || ''}</span>` : ''}</div></div></div>
     <div class="pc-kv"><div><small>Güç</small>${fmt(c.power)}</div><div><small>Eşya seviyesi</small>${c.il != null ? fmt(c.il) : '—'}</div><div><small>Meydan puanı</small>${c.rating != null ? c.rating : '—'}</div><div><small>Lig</small>${c.rating != null ? leagueOf(c.rating).name : '—'}</div></div>
@@ -237,10 +224,31 @@ function raceHtml(D) {
 const R = { per: 'now', fac: false };
 const rkLoot = l => l.map(x => x.t === 'yakut' ? `${x.n} Yakut` : x.t === 'stone' ? `${x.n} Bileği Taşı` : `${x.n} ${x.t}`).join(', ');
 const giveText = give => give.map(x => x.t === 'yakut' ? `${x.n} Yakut` : x.t === 'stone' ? `${x.n} ${['Kaba', 'İnce', 'Usta'][x.g] || ''} Bileği Taşı` : `${x.n}`).join(' + ');
-function rankBar(info) {
-  return `<div class="rk-bar"><div class="rk-seg">${[['now', 'Genel'], ...Object.entries(PERIODS).map(([k, v]) => [k, v])].map(([k, v]) => `<button class="${R.per === k ? 'on' : ''}" data-a="rkPer" data-id="${k}">${v}</button>`).join('')}</div>
-    <div class="rk-seg"><button class="${R.fac ? '' : 'on'}" data-a="rkFac" data-id="0">Tümü</button><button class="${R.fac ? 'on' : ''}" data-a="rkFac" data-id="1">Irkım</button></div>
-    <span class="rk-sp"></span></div>`;
+function rankBar() {
+  const segment = (action, entries, selected, label) => `<div class="league-switch" role="group" aria-label="${label}">${entries.map(([key, name]) =>
+    `<button data-a="${action}" data-id="${key}" aria-pressed="${key === selected}">${name}</button>`).join('')}</div>`;
+  return `<div class="league-tools">
+    ${segment('rkPer', [['now', 'Genel'], ...Object.entries(PERIODS)], R.per, 'Dönem')}
+    ${segment('rkFac', [['0', 'Tümü'], ['1', 'Irkım']], R.fac ? '1' : '0', 'Halk')}
+  </div>`;
+}
+function rankRows(list, players) {
+  const period = R.per !== 'now';
+  if (!list.length) return `<p class="league-empty">${players ? 'Henüz kimse yok.' : 'Henüz klan yok.'}</p>`;
+  return list.map((x, index) => {
+    const mine = players ? x.me : x.mine;
+    const score = period ? x.score : players ? x.rating : x.power;
+    const info = period ? PERIODS[R.per] : players ? ilvTag(x.il) : `${x.members}/${x.max} üye`;
+    const name = players ? tName(x.name, x.ti, x.rk) : esc(x.name);
+    const icon = players ? (period ? '' : titleIcon(x.title)) : x.lead ? titleIcon('clan') : '';
+    return `<button class="league-row" data-a="${players ? 'pcard' : 'clanPage'}" data-id="${esc(x.id)}" data-mine="${!!mine}">
+      <span class="league-pos">#${index + 1}</span>
+      <span class="league-medal">${players ? rankFace(x, 'xs') : bannerSvg(x.banner, 'sm')}</span>
+      <span class="league-identity"><b>${name}${icon}</b><small>Sv. ${x.lvl} · ${info}</small></span>
+      <span class="league-side">${esc(FACTIONS[x.faction].name)}</span>
+      <strong>${period ? '+' : ''}${fmt(score)} ${players ? 'puan' : 'güç'}</strong>
+    </button>`;
+  }).join('');
 }
 ACT.rank = d => openWin({ title: 'Sıralama', tab: d?.tab || 'players', tabs: [{ id: 'players', label: 'Oyuncular', small: 'Meydan puanı' }, { id: 'clans', label: 'Klanlar', small: 'Klan gücü' }, { id: 'race', label: 'Irk Üstünlüğü', small: 'Haftalık sefer' }],
   load: async t => {
@@ -251,10 +259,14 @@ ACT.rank = d => openWin({ title: 'Sıralama', tab: d?.tab || 'players', tabs: [{
   render: t => {
     const D = cur().data;
     if (!D) return loading;
-    if (t === 'race') return raceHtml(D);
-    const bar = rankBar(D.info), per = R.per !== 'now', rng = per ? ` Dönem kazancı sıralanır (${PERIODS[R.per].toLowerCase()}, UTC).` : '';
-    if (t === 'players') return `${bar}<p class="mut">Bir oyuncuya dokun: kartı açılır. Birinci, <b>${TITLES.champ.name}</b> unvanını taşır.${rng}</p><div class="board faces">${((fc) => D.top.map((x, i) => `<button class="${x.me ? 'me' : ''}" data-a="pcard" data-id="${esc(x.id)}"><span>${i + 1}.</span>${fc[i]}<b style="color:${FACTIONS[x.faction].color}">${tName(x.name, x.ti, x.rk)}${per ? '' : titleIcon(x.title)}</b><span>${per ? `Sv. ${x.lvl} · +${fmt(x.score)} puan` : `Sv. ${x.lvl} · ${ilvTag(x.il)} · <em class="rk-pt">${fmt(x.rating)} Puan</em>`}</span></button>`).join(''))(v15Faces(D.top, 'xs')) || '<p class="mut">Henüz kimse yok.</p>'}</div>`;
-    return `${bar}<p class="mut">Bir klana dokun: sayfası açılır. Klan gücü, üyelerin güçlerinin toplamıdır.${rng}</p><div class="board">${D.top.map((x, i) => `<button class="${x.mine ? 'me' : ''}" data-a="clanPage" data-id="${esc(x.id)}"><span>${i + 1}.</span>${bannerSvg(x.banner, 'sm')}<b style="color:${FACTIONS[x.faction].color}">${esc(x.name)}${x.lead ? titleIcon('clan') : ''}</b><span>${per ? `Sv. ${x.lvl} · +${fmt(x.score)} güç` : `Sv. ${x.lvl} · ${x.members}/${x.max} üye · ${fmt(x.power)} güç`}</span></button>`).join('') || '<p class="mut">Henüz klan yok.</p>'}</div>`;
+    if (t === 'race') return `<section class="honours standings" data-table="race">${raceHtml(D)}</section>`;
+    const players = t === 'players';
+    const note = players ? `Birinci oyuncu ${TITLES.champ.name} unvanını taşır.` : 'Klan gücü, üyelerin güçleri toplamıdır.';
+    return `<section class="standings" data-table="${t}">
+      ${rankBar()}
+      <div class="league-list" aria-label="${players ? 'Oyuncu' : 'Klan'} sıralaması">${rankRows(D.top, players)}</div>
+      <small class="league-note">${R.per === 'now' ? note : `${PERIODS[R.per]} kazançlar UTC saatine göre sıralanır.`}</small>
+    </section>`;
   } });
 ACT.rkPer = d => { R.per = d.id; reload(); };
 ACT.rkFac = d => { R.fac = d.id === '1'; reload(); };

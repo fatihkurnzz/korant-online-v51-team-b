@@ -224,11 +224,12 @@ function rkShape(i) {
 export const rkBadge = rk => { const i = Math.max(0, Math.min(8, rk | 0)); return `<i class="rkb" title="${rankName(i)}" style="--rc:${RK_COL[i]}"><svg viewBox="0 0 16 16">${rkShape(i)}</svg></i>`; };
 export const tName = (name, id, rk) => `${rk != null ? rkBadge(rk) : ''}${tPre(id)}${esc(name)}`;
 // who: { av: 'h:sınıf' | 'm:yaratık', faction, tier, title, wm? } · size: 'xs' | 'sm' | '' | 'lg' | 'ava'
-export function faceImg(who, size = 'sm') {
+export function faceImg(who, size = 'sm', gender) {
   const [k, v] = (who.av || 'h:warrior').split(':'), c = CLASSES[v] ? v : 'warrior';
   let frame = TITLES[who.title] ? who.title : seasonTitle(who.ti) ? `sz ${who.ti}` : who.tier ? `pr${who.tier}` : ''; // sezon unvanı (pvp.js) kendi çerçevesini takar: css/pvp.css
   if (who.fr && /^([pc][dwm]|ty)$/.test(who.fr)) frame = `rf-${who.fr}`; // sıralama çerçevesi (shared/rankper.js): oyuncunun seçtiği, diğer çerçevelerin önünde
-  const portrait = who.own && k === 'h' ? heroBust(who.faction, c, (S.char?.look?.gender ?? S.char?.gender) === 'f' ? 'f' : 'm') : '';
+  const sex = who.own ? S.char?.look?.gender ?? S.char?.gender ?? 'm' : gender;
+  const portrait = sex && k === 'h' ? heroBust(who.faction, c, sex === 'f' ? 'f' : 'm') : '';
   const img = portrait ? `<img class="pt hero ${frame ? '' : size}" src="${portrait}" alt="${esc(CLASSES[c].name)}" draggable="false">`
     : k === 'm' && MOBS[v] ? mobImg(v, false, frame ? '' : size) : heroImg(c, false, frame ? '' : size, who.faction || S.faction, who.wm || DEF_W[c]);
   return frame ? `<span class="avf ${frame} ${size}">${img}${TITLES[who.title] ? `<i class="avb">${TITLE_SVG[who.title]}</i>` : ''}</span>` : img;
