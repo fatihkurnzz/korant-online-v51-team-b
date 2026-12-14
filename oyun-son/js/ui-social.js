@@ -1,6 +1,7 @@
 // Oyuncular arası ekranlar: ana üsteki sohbet şeridi, tam ekran sohbet (genel, klan, özel), oyuncu kartı,
 // sıralama (oyuncular, klanlar, ırk üstünlüğü) ve Taş Yemini (şampiyon, lider klan, üstün ırk).
 import { S, now } from './api.js';
+import { r4Url } from './rev04.js';
 import { ACT, $, win, reload, esc, fmt, toast, run, showModal, closeModal, openWin, cur, heroImg, mobImg, loading, DEF_W, hooks, me, faceImg, titleIcon, titleChip, bonusBox, clockText, achTag, titleSvg, tName } from './ui-core.js';
 import { FACTIONS, CLASSES, PREMIUM, CHAT, TITLES, WAR_BONUS, leagueOf, warBonusLine } from '../shared/content.js';
 import { MOBS } from '../shared/zones.js';
@@ -11,11 +12,14 @@ import { can, RANKS } from '../shared/clan.js';
 import { PERIODS, FRAMES, RANK_REWARDS } from '../shared/rankper.js';
 // Sıralamada ve açılan kartta aynı kişi aynı portreyi taşır. Sunucuda
 // cinsiyet yoksa önceki sabit kimlik seçimini kullan. Yaratık avatarı korunur.
-function rankFace(x, size, id = x.id) {
+function rankGender(x, id = x.id) {
   let seed = 7;
   for (const ch of String(id ?? x.name ?? '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   const gender = x.me ? S.char?.look?.gender ?? S.char?.gender : x.gender;
-  return faceImg(x, size, gender ?? ((seed >> 3) & 1 ? 'm' : 'f'));
+  return gender ?? ((seed >> 3) & 1 ? 'm' : 'f');
+}
+function rankFace(x, size, id) {
+  return faceImg(x, size, rankGender(x, id));
 }
 
 const hhmm = t => { const m = Math.floor((t + 3 * 3600000) / 60000); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; // sunucu saati (UTC+3; shared/realm.js clockOf ile aynı): üstteki saat ve etkinlik saatleriyle tutarlı
@@ -306,7 +310,14 @@ ACT.cpGo = async d => {
 };
 
 // ---------- Taş Yemini: şampiyon (meydan birincisi), lider klan (en güçlü klan), üstün ırk (haftalık sefer) ----------
-const statueImg = c => { const [k, v] = (c.av || 'h:warrior').split(':'), cls = CLASSES[v] ? v : 'warrior'; return k === 'm' && MOBS[v] ? mobImg(v, true, 'full') : heroImg(cls, true, 'full', c.faction, DEF_W[cls]); };
+function statueImg(c) {
+  const [kind, avatar] = (c.av || 'h:warrior').split(':');
+  if (kind === 'm' && MOBS[avatar]) return mobImg(avatar, true, 'full');
+  const cls = CLASSES[avatar] ? avatar : 'warrior';
+  const src = r4Url(`kahraman:${c.faction}.${cls}.${rankGender(c)}`);
+  return src ? `<img src="${src}" alt="${esc(CLASSES[cls].name)}" draggable="false">`
+    : heroImg(cls, true, 'full', c.faction, DEF_W[cls]);
+}
 function champHtml(c) {
   if (!c) return `<div class="hint"><b>Henüz şampiyon yok.</b> Meydan sıralamasının birincisi burada anılır; Meydan seviye 12'de açılır.</div>`;
   const F = FACTIONS[c.faction];
