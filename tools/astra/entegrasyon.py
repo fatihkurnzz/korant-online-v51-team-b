@@ -75,6 +75,13 @@ def package(out):
     needed = sorted(k for k in changed if final[k])
     data = dict(surum=head, hedef=final, dosyalar=needed, tabanlar=bases)
     prompt = f"""Korant V51 grafiklerini bu paketteki halleriyle birebir aktar. Hedef sürüm {head}.
+Depo https://github.com/fatihkurnzz/korant-online-v51-team-b
+Grafik dalı team-b/batu-devam. Hedefi dal adından tahmin etme. Yukarıdaki tam commit imzasını kullan.
+KARARLAR.md ve AKTARIM.md içindeki uygulama sırasını izle. GitHub üzerinde yalnız okuma gerekir.
+Temiz kaynak gerekiyorsa yeni ve boş bir konumda şu komutları sırayla çalıştır.
+git -c core.autocrlf=false clone --no-checkout --single-branch --branch team-b/batu-devam https://github.com/fatihkurnzz/korant-online-v51-team-b.git KorantKaynak
+git -C KorantKaynak -c core.autocrlf=false checkout --detach {BASE}
+Bu komutlar eski tabanı temiz bir kopyaya getirir. Onun üstüne ZIP uygulanacak.
 Depo kökünde oyun-son ve tools/paket bulunur. ZIP'i depo dışında boş bir dizine çıkar.
 Python 3.9 veya üstü yeterli. Ek paket, internet ya da oyunu yeniden derleme gerekmez.
 Önce 'python3 aktar.py /depo/koku' ile kontrol et. Kaynak doğrulanınca 'python3 aktar.py /depo/koku --uygula' çalıştır.
@@ -90,7 +97,7 @@ Başlangıç {BASE}. Desteklenen diğer kaynaklar manifest.json tabanlar bölüm
     with ZipFile(out, 'x', ZIP_DEFLATED, compresslevel=6) as z:
         z.writestr('00_BASLA.txt', prompt)
         z.writestr('manifest.json', json.dumps(data, indent=1, ensure_ascii=False))
-        for f in ['aktar.py','KARARLAR.md']:
+        for f in ['aktar.py','KARARLAR.md','AKTARIM.md']:
             z.write(HERE/f, f)
         for k in needed:
             z.writestr('grafik/'+k, git('cat-file','blob',current[k]))
