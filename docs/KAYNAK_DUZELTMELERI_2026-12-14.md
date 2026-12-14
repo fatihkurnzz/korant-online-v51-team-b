@@ -37,7 +37,7 @@ Kullanıcı, 27 konu + Ek-01 danışması sonrasında **“Tamam kararını ver 
 
 ## Dar doğrulama ve sınırlar
 
-Gerçek oyun, tarayıcı akışı, savaş simülasyonu, eski kabul/holdout koşucusu veya yeni geniş test programı çalıştırılmadı. Gizli girdiler açılmadı.
+Yerelde oyun, tarayıcı oynanışı, savaş simülasyonu veya eski kabul/holdout koşucusu başlatılmadı; yeni geniş test programı kurulmadı. Gizli girdiler açılmadı. Push sonrasında depoda zaten var olan Unity CI otomatik çalıştı; aşağıdaki kayıt bu otomatik koşuyu ayrıca açıklar.
 
 - 01/03: gerçek değişen işlevler, sentetik depolama/zamanlayıcı/promise/UI bağımlılıklarıyla **14** durumda kontrol edildi. Kota, kilit, resetten sonra geç dirty, yedekten sonra geç dirty, A→B→A, aynı sekme ve kapanan pencere kapsamı var.
 - 04/05/08: **7** sentetik saklama/işlem, **6** takvim sınırı ve **6** gizleme durumu kontrol edildi. Gerçek holdout aracı veya girdisi çalıştırılmadı.
@@ -53,3 +53,13 @@ Paketleyicilerde hedef dosyaların tek tek değiştirilmesi bütün kümeyi atom
 `a776f5a4abf1f7d5dcedeca28e990bb7a89c7459` denetim manifestindeki 26 `.log` dosyasının özgün baytlarına bu ortamda ulaşılamadı. Elde bulunan `korant-v51-neon3-high-tam-teslim-temiz(1).zip` içinde doğrudan günlük yok. İçindeki farklı `team-b/neon3-high` dalına ait artımlı bundle'ın 40 blobu, 26 hedef SHA-256 ile karşılaştırıldı: **0 eşleşme**.
 
 Bu dosyalar yeniden koşu yapılarak üretilmedi; manifest geçer göstermek için değiştirilmedi. Kurtarma için özgün makinedeki dosyalar veya aynı baytları taşıyan arşiv gerekir. `.gitignore` istisnası eksik dosyaları kendiliğinden geri getirmez.
+
+## GitHub aktarımı ve mevcut CI eşlikçisi
+
+Kaynak düzeltmeleri `488bacc6f8c524b0d0a49587afa5c7cec5238ac5` ile `team-b/batu-devam` dalına normal ileri güncelleme olarak aktarıldı. Uzak ağaç `7872a872b7a1a67141b1f149279d9816ad12942c`, yerelde doğrulanan ağaçla aynıydı. Sonrasında gelen Maelis güncellemesi bu commit'i içeriyor; aşağıdaki metadata eşitlemesi `927ce835dc2b79e599a973b48856ec12eee10303` üzerine uygulanıyor.
+
+Var olan `unity-motor` CI, push nedeniyle otomatik çalıştı ([49387429714](https://github.com/fatihkurnzz/korant-online-v51-team-b/actions/runs/49387429714)). Kaynak kopyası, MotorTest, ArayuzTest ve SavasTest adımları geçti; EfektTest adımı üretilmiş `efekt_eslemesi.json` güncel olmadığı için durdu. Bu otomatik akış test/savaş örnekleri çalıştırır; bizim yerelde yeni kabul programı başlatmadığımız beyanıyla karıştırılmamalı.
+
+Kök neden önceki tabanda da bulunan kaynak özeti sapmasıdır: JSON `822adac09732d12b`, aynı altı kaynağın üretici sözleşmesine göre karması `b722642c75a707e8`. Bu kaynaklar ve üretici `78b5f1b4 → 488bacc6` arasında değişmedi; `engine3d.js` bu özete katılmıyor. Mevcut `efekt_eslemesi.mjs` üreticisiyle yeniden yazımda **yalnız kaynakOzeti alanı değişti**. 476 anahtar, 65 tanım, 22 şerit ve diğer JSON alanları aynı kaldı. Test beklentisi, test kodu veya denetim eşiği değiştirilmedi.
+
+Bu metadata eşitlemesi için web varlıkları/paketleri yeniden üretilmedi; son Maelis değişiklikleri korundu. Sonraki mevcut CI sonucu kendi SHA'sı üzerinden ayrıca okunmalıdır.
