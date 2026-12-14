@@ -43,7 +43,7 @@ const zoneOpen = z => stageOpen(S, `${z}-1`, PV.tier); // PV.tier: seçili zorlu
 ACT.gate = d => { savasOnYukle(); v15Yukle('pve');
   GV.tab = d?.tab || GV.tab;
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
-  openWin({ title: 'Kapı', tab: GV.tab, tabs: [{ id: 'zones', label: 'Bölgeler', small: 'Sefer', icon: 'zones' }, { id: 'dungeons', label: 'Zindanlar', small: 'Günlük', icon: 'dungeon' }, { id: 'events', label: 'Etkinlikler', small: 'Sefer, akın', icon: 'events' }],
+  openWin({ title: 'Kapı', displayTitle: 'PvE', scr: 'sefer', tab: GV.tab, tabs: [{ id: 'zones', label: 'Bölgeler', small: 'Sefer', icon: 'zones' }, { id: 'dungeons', label: 'Zindanlar', small: 'Günlük', icon: 'dungeon' }, { id: 'events', label: 'Etkinlikler', small: 'Sefer, akın', icon: 'events' }],
     render: renderGate, load: loadGate, onTab: t => { GV.tab = t; } });
 };
 async function loadGate(tab) {

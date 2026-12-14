@@ -1397,6 +1397,8 @@ export const EN_UI = {
   'Diyarın hâlini aç': 'View realm conditions',
   'Diyarın Hâli — Saat, hava ve etkin bonuslar': 'Realm conditions — Time, weather and bonuses',
   'Hafta {0} sonra biter.': 'Week ends in {0}.',
+  'Savaş öncesi': 'Battle preview',
+  'Geçerli aşamayı göster': 'Center current stage',
   'Diyarın Hâli': 'State of the Realm',
   'Etkin bonuslar': 'Active bonuses',
   'Hava tahmini': 'Weather forecast',

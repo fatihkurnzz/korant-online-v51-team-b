@@ -1,0 +1,220 @@
+/* 11 / R031 · Sefer, zindanlar, etkinlikler. */
+@layer astra {
+ #game #win[data-scr=sefer]:not([hidden]) {
+  container:campaign / size;position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  padding:0!important;overflow:hidden!important;zoom:1!important;transform:none!important;
+  --accent:#f9d190;--ink:#fff2d9;--metal:#a48653;--metal2:#c2a059;--face:#212e3d;--base:#161c24;
+  --line:clamp(1px,.126cqw,3px);--round:max(5px,.55cqw);--letter:"Source Serif 4",Georgia,serif;
+  --txt:max(13px,1.18cqw);--help:max(11px,1.15cqw);--pad:1.7cqw;
+  --trim:inset 0 0 0 2px #17171c,inset 0 0 0 3px #443d32,0 2px 4px #010105
+ }
+ html[data-faction=ocak] #game #win[data-scr=sefer]:not([hidden]) {--face:#281f27;--base:#171218;--metal:#ae7445}
+ #game #win[data-scr=sefer]>.scrim {background:linear-gradient(#04071080,#07070a9c),url(../img/p27/card_sefer.webp) center/cover no-repeat!important;backdrop-filter:none!important}
+ #game #win[data-scr=sefer]>.frame {
+  position:absolute!important;inset:max(9.8cqh,var(--sat,0px)) max(8.25cqw,var(--sar,0px)) max(5.1cqh,var(--sab,0px)) max(8.25cqw,var(--sal,0px))!important;
+  display:grid!important;grid-template-rows:max(44px,8.1cqh) minmax(0,1fr)!important;
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0 var(--pad) 2.5cqh!important;transform:none!important;translate:none!important;overflow:visible!important;zoom:1!important;
+  background:linear-gradient(125deg,#261d18c7,#120b09cc),var(--a-ui_halk_panel_center_tile_512)!important;color:var(--ink)!important;
+  border:var(--line) solid var(--metal2)!important;border-radius:var(--round)!important;box-shadow:var(--trim),0 10px 48px #020206cf!important;
+  font:500 var(--txt)/1.22 Roboto,Arial,sans-serif!important;text-shadow:0 1px 3px #000
+ }
+ #game #win[data-scr=sefer] :is(.frame,header,h2,.tabs,.wbody,.page,button)::before,
+ #game #win[data-scr=sefer] :is(.frame,header,h2,.tabs,.wbody,.page,button)::after,
+ #game #win[data-scr=sefer] header>:not(h2,.x,.wres),#game #win[data-scr=sefer] .tabs button>:not(span:last-child),#game #win[data-scr=sefer] .tabs button>i {display:none!important;content:none!important}
+ #game #win[data-scr=sefer]>.frame>header,#game #win[data-scr=sefer]>.frame>header h2,#game #win[data-scr=sefer] .wbody,#game #win[data-scr=sefer] nav.tabs,#game #win[data-scr=sefer] #page {
+  position:relative!important;inset:auto!important;float:none!important;transform:none!important;translate:none!important;zoom:1!important;
+  background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;clip-path:none!important;
+  margin:0!important;padding:0!important;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;
+  max-width:none!important;max-height:none!important;gap:0!important;animation:none!important
+ }
+ #game #win[data-scr=sefer]>.frame>header {
+  display:grid!important;position:relative!important;place-items:center!important;overflow:visible!important;
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  margin:0 calc(-1 * var(--pad))!important;border-bottom:2px ridge var(--metal)!important
+ }
+ #game #win[data-scr=sefer]>.frame>header h2 {
+  display:grid!important;place-items:center!important;position:relative!important;
+  width:35cqw!important;height:130%!important;color:var(--accent)!important;overflow:visible!important;
+  background:var(--r-baslik_kemer_v13_9slice) center/100% 100% no-repeat!important;
+  font:700 max(18px,3cqw)/1 var(--letter)!important;text-transform:uppercase;letter-spacing:.05em;
+  padding-bottom:0!important;transform:translateY(-13%)!important
+ }
+ #game #win[data-scr=sefer] header .x {position:absolute!important;inset:50% .25% auto auto!important;transform:none!important;translate:0 -50%!important;width:max(44px,5cqw)!important;height:max(44px,5cqw)!important;font-size:18px!important;background:var(--a-ui_halk_icon_btn_close) center/75% no-repeat!important;color:transparent!important}
+ #game #win[data-scr=sefer] .wbody {display:grid!important;grid-template-columns:23.5% minmax(0,1fr)!important;padding-top:4.2cqh!important;overflow:hidden!important}
+ #game #win[data-scr=sefer] nav.tabs {display:flex!important;flex-direction:column!important;overflow:auto!important;gap:1.7cqh!important;border-right:1px solid #ab916f66!important;padding:.6cqh 1.4cqw .6cqh 0!important}
+ #game #win[data-scr=sefer] nav.tabs>button {
+  display:grid!important;place-items:center!important;flex:none!important;position:static!important;
+  padding:0!important;margin:0!important;transform:none!important;translate:none!important;
+  min-height:44px!important;width:100%!important;height:max(44px,8.6cqh)!important;
+  color:#ecd09c!important;background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
+  font:600 max(13px,1.66cqw)/1 Roboto,Arial,sans-serif!important;border:none!important;box-shadow:none!important
+ }
+ #game #win[data-scr=sefer] nav.tabs>button.on {color:white!important;background-image:var(--r-buton_kusan_altin_v9_9slice)!important;filter:drop-shadow(0 0 4px #ecae45a6)}
+ #game #win[data-scr=sefer] .tabs button>span:last-child {font:inherit!important;color:inherit!important;text-transform:none!important;overflow:visible!important;white-space:normal!important}
+ #game #win[data-scr=sefer] #page {display:block!important;padding-left:1.4cqw!important;overflow:auto!important}
+ #game #win[data-scr=sefer] header .wres {
+  display:flex!important;position:absolute!important;inset:0 max(5.9cqw,46px) auto auto!important;
+  align-items:center;justify-content:flex-end;gap:.9em;height:100%!important;max-width:29%!important;
+  font:600 var(--hint, max(12px,1.1cqw))/1.2 Arial!important
+ }
+ #game #win[data-scr=sefer] header .wres>span {color:#ffe6bb!important;white-space:nowrap}
+ #game #win[data-scr=sefer] nav.tabs>button {height:max(48px,11.9cqh)!important;font-family:var(--letter)!important}
+ #game #win[data-scr=sefer] .tabs button small {display:block!important;margin:.18em auto 0!important;color:#e7d9c0!important;font:400 max(11px,1.08cqw)/1.1 Arial!important}
+ #game #win[data-scr=sefer] #page:has(.sf-kap) {scrollbar-width:thin;padding-block:0!important}
+ #game #win[data-scr=sefer] .zbg.sfr {
+  display:flex!important;flex-flow:column!important;align-items:stretch!important;gap:.75cqh!important;
+  margin:0!important;padding:0!important;min-height:100%!important;height:auto!important;
+  background:none!important;box-shadow:none!important;overflow:visible!important
+ }
+ #game #win[data-scr=sefer] .zbg.sfr:not(:has(.pv-tiers)) {height:100%!important}
+ #game #win[data-scr=sefer] .zbg.sfr::before,#game #win[data-scr=sefer] .zbg.sfr::after {display:none!important}
+ #game #win[data-scr=sefer] .zonerow {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.5cqw!important;
+  height:auto!important;min-height:44px!important;flex:none!important;padding:0!important;margin:0!important
+ }
+ #game #win[data-scr=sefer] :is(.zonerow,.route-actions) button {
+  display:flex!important;position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
+  min-height:44px!important;min-width:44px!important;width:auto!important;height:auto!important;justify-content:center!important;align-items:center!important;
+  padding:.36em .4em!important;gap:.4em!important;flex-wrap:wrap;margin:0!important;border:1px ridge var(--metal)!important;
+  box-shadow:var(--trim)!important;background:linear-gradient(#392c23,#17120f)!important;border-radius:var(--round)!important;
+  font:600 max(12px,1.04cqw)/1.15 Roboto,Arial,sans-serif!important;color:#fae9c2!important;text-transform:none!important;white-space:normal!important
+ }
+ #game #win[data-scr=sefer] .zonerow button span {
+  position:static!important;margin:0!important;display:block!important;line-height:1.08!important;font-size:inherit!important;white-space:normal!important;
+  overflow:visible!important;min-width:0!important;max-width:100%!important;color:inherit!important
+ }
+ #game #win[data-scr=sefer] .zonerow button .zr-yil {position:static!important;font-size:var(--help)!important;color:#ffde85!important;line-height:1!important}
+ #game #win[data-scr=sefer] .zonerow button.on {border-color:#f0c06d!important;background:linear-gradient(#906023,#392317)!important}
+ #game #win[data-scr=sefer] .zonerow button:disabled {opacity:1!important;filter:none!important;color:#c4b9aa!important;background:#141215!important;border-color:#635442!important}
+ #game #win[data-scr=sefer] .sf-kap {min-height:144px!important;flex:1 0 144px!important;flex-direction:column!important;gap:1cqh!important}
+ #game #win[data-scr=sefer] .sf-gor {
+  flex:1 1 0!important;min-height:90px!important;min-width:0!important;overflow:auto!important;
+  border:2px ridge #b29254!important;border-radius:var(--round)!important;box-shadow:0 0 0 2px #090706!important;
+  scrollbar-width:thin;scrollbar-color:#97723c #151313;touch-action:pan-x pan-y
+ }
+ #game #win[data-scr=sefer] .sf-tuval {
+  width:max(1540px,126cqw,158cqh)!important;height:auto!important;aspect-ratio:3061/1312;
+  box-shadow:inset 0 0 3em #150802
+ }
+ #game #win[data-scr=sefer] .sf-yol .sf-y0 {stroke:#ffd478;stroke-width:4;stroke-dasharray:1 10;filter:drop-shadow(0 1px 2px #281707)}
+ #game #win[data-scr=sefer] .sf-yol .sf-y1 {stroke:#ffeab0;stroke-width:5;stroke-dasharray:2 8;filter:drop-shadow(0 0 4px #e5a020)}
+ #game #win[data-scr=sefer] .sf-d {
+  width:max(44px,3.4cqw)!important;height:max(44px,3.4cqw)!important;border:2px ridge #c39954!important;
+  border-radius:50%!important;background:radial-gradient(#aa6421,#4e270e)!important;
+  box-shadow:inset 0 0 0 2px #261505,0 0 0 2px #160c05,0 3px 10px #000a!important
+ }
+ #game #win[data-scr=sefer] .sf-d.lock {background:radial-gradient(#594634,#201a12)!important;color:#e1c698!important;border-color:#a48965!important}
+ #game #win[data-scr=sefer] .sf-d.simdi {background:radial-gradient(#eeaa3b,#9a340d)!important;border-color:#ffe696!important;box-shadow:0 0 0 3px #733413,0 0 0 5px #ffe2a5,0 0 24px 7px #f99528!important;color:white!important}
+ #game #win[data-scr=sefer] .sf-d b {font-size:max(15px,1.45cqw)!important}
+ #game #win[data-scr=sefer] .sf-d .sf-tur {font-size:var(--help)!important;white-space:nowrap}
+ #game #win[data-scr=sefer] .route-actions {display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:1cqw;flex:none}
+ #game #win[data-scr=sefer] .route-actions button {min-height:max(44px,7.5cqh)!important;font:700 max(12px,1.4cqw)/1.08 var(--letter)!important}
+ #game #win[data-scr=sefer] .route-actions .route-prepare {
+  font-variant:small-caps!important;background:linear-gradient(#b02b1d,#460907)!important;border-color:#efc370!important
+ }
+ #game #win[data-scr=sefer] .route-actions svg {width:1.3em;height:1.3em;fill:currentColor}
+ #game #win[data-scr=sefer] :focus-visible {outline:2px solid #ffe7a7!important;outline-offset:-3px}
+ @container campaign (width < 1100px) or (height < 665px) {
+  #game #win[data-scr=sefer]>.frame {inset:max(3px,var(--sat,0px)) max(5px,var(--sar,0px)) max(3px,var(--sab,0px)) max(5px,var(--sal,0px))!important;padding:0 .9cqw 1cqh!important}
+  #game #win[data-scr=sefer]>.frame>header h2 {height:100%!important;transform:none!important}
+  #game #win[data-scr=sefer] .wbody {grid-template-columns:19% minmax(0,1fr)!important;padding-top:1.6cqh!important}
+  #game #win[data-scr=sefer] nav.tabs {gap:.9cqh!important;padding-right:.5cqw!important}
+  #game #win[data-scr=sefer] .zonerow .ri {display:none!important}
+  #game #win[data-scr=sefer] .zonerow button {gap:2px!important;font-size:11px!important;padding:2px 3px!important}
+  #game #win[data-scr=sefer] #page {padding-left:.6cqw!important}
+ }
+}
+@layer astra {
+ #game #win[data-scr=sefer] .sf-d.lock b svg {color:#ebd4a2!important;fill:currentColor!important;opacity:1!important;filter:drop-shadow(0 1px 2px #000)}
+ #game #win[data-scr=sefer] .sf-d.lock b svg path {fill:currentColor}
+ #game #win[data-scr=sefer] #page {scrollbar-width:thin;scrollbar-color:var(--metal) #21180f;overscroll-behavior:contain}
+ #game #win[data-scr=sefer] #page:has(.zsec)>.hint,
+ #game #win[data-scr=sefer] #page #bkCard .bk-info {
+  position:static!important;inset:auto!important;transform:none!important;margin:.7em 0!important;
+  width:auto!important;min-height:0!important;max-height:none!important;height:auto!important;
+  display:block!important;font:500 var(--help)/1.3 Roboto,Arial,sans-serif!important;
+  border:1px solid #92774e!important;box-shadow:none!important;padding:.6em .8em!important;
+  background:linear-gradient(120deg,#151619,#2b2019)!important;color:#e6d9c4!important;overflow:visible!important
+ }
+ #game #win[data-scr=sefer] #bkCard .bk-info summary {min-height:44px!important;display:flex!important;align-items:center;cursor:pointer}
+ #game #win[data-scr=sefer] #page .zsec {
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:.55cqw!important;overflow:visible!important;height:auto!important;
+  margin:1cqh 0 1.5cqh!important;padding:0!important
+ }
+ #game #win[data-scr=sefer] #page .zsec .zsec-k {
+  display:flex!important;position:relative!important;flex-direction:column!important;
+  align-items:center;justify-content:flex-end;gap:.3em;min-width:0!important;
+  min-height:max(66px,12.6cqh)!important;height:auto!important;padding:.39em .1em!important;
+  border:2px ridge #806d53!important;box-shadow:inset 0 0 .8em #000!important;border-radius:5px!important;
+  font:700 var(--help)/1.14 var(--letter)!important;overflow:hidden!important
+ }
+ #game #win[data-scr=sefer] #page .zsec .zsec-k.on {border-color:#ffc969!important;box-shadow:inset 0 0 0 1px #ffe7b2,0 0 .55em #e8942c66!important}
+ #game #win[data-scr=sefer] #page .zsec-k :is(b,small) {
+  display:block!important;white-space:normal!important;color:#fce9c2!important;font:inherit!important;
+  line-height:1.12!important;text-align:center!important;text-shadow:0 1px 3px black,0 0 4px #000
+ }
+ #game #win[data-scr=sefer] #page .zsec-k small {color:#e0d9c9!important;font-size:max(11px,1cqw)!important}
+ #game #win[data-scr=sefer] #page .zgrid.ztek {display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
+ #game #win[data-scr=sefer] #page .zgrid .zcard {
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;
+  gap:1.15em!important;padding:1em!important;min-height:max(185px,34cqh)!important;height:auto!important;
+  color:var(--ink)!important;background:#110e0d!important;border:2px ridge #9c794b!important;box-shadow:var(--trim)!important
+ }
+ #game #win[data-scr=sefer] #page .zgrid .zcard .zscene {
+  position:relative!important;inset:auto!important;width:auto!important;height:auto!important;
+  min-height:120px!important;border-radius:.46em!important;overflow:hidden!important;box-shadow:0 0 0 1px #785b42!important
+ }
+ #game #win[data-scr=sefer] #page .zgrid .zcard .zname {
+  position:absolute!important;inset:8px auto auto 9px!important;display:block!important;
+  max-width:78%;font:700 max(14px,1.55cqw)/1.08 var(--letter)!important;color:var(--accent)!important
+ }
+ #game #win[data-scr=sefer] #page .zgrid .zcard .zbody {
+  display:flex!important;flex-direction:column!important;justify-content:center;gap:.75em!important;
+  overflow:visible!important;position:static!important;min-width:0!important;min-height:0!important;
+  height:auto!important;padding:0!important;margin:0!important;background:none!important;transform:none!important;box-shadow:none!important
+ }
+ #game #win[data-scr=sefer] #page .zcard .zbody>p.mut {position:static!important;display:block!important;font:500 var(--txt)/1.28 Arial!important;white-space:normal!important;color:#f1e3c5!important;overflow:visible!important}
+ #game #win[data-scr=sefer] #page .zcard .zbody :is(.zbtns,.chips) {position:static!important;display:flex!important;flex-wrap:wrap!important;align-items:center;gap:4px!important;justify-content:center!important;width:auto!important}
+ #game #win[data-scr=sefer] #page .zcard .zbody .zbtns button {min-height:44px!important;min-width:44px!important;height:auto!important;flex:1 1 6em!important}
+ #game #win[data-scr=sefer] #page .zcard .zbody .chip {font-size:var(--help)!important}
+ #game #win[data-scr=sefer] #page:has(#bkCard) :is(.bk-tiers>div,.row) {background-color:#201b1bec!important;border:1px solid #977348!important;border-radius:var(--round)!important}
+ #game #win[data-scr=sefer] #page:has(#bkCard) .row {padding:.68em!important;gap:1em;min-height:58px!important}
+ #game #win[data-scr=sefer] #page:has(#bkCard) h3 {font:700 max(14px,1.44cqw)/1.18 var(--letter)!important;color:#efd29d!important}
+ #game #win[data-scr=sefer] #page:has(#bkCard) .row .mut {font:500 var(--help)/1.24 Arial!important;white-space:normal!important}
+ @container campaign (width < 940px) {
+  #game #win[data-scr=sefer] #page .zgrid .zcard {gap:6px!important;padding:5px!important}
+  #game #win[data-scr=sefer] #page .zgrid .zcard .zname {font-size:13px!important;max-width:65%!important}
+  #game #win[data-scr=sefer] #page .zsec .zsec-k {font:600 11px/1.1 Roboto,Arial,sans-serif!important}
+ }
+}
+@layer astra {
+ #game #win[data-scr=sefer] #page .zgrid .zcard {grid-template-rows:auto!important;overflow:visible!important}
+ #game #win[data-scr=sefer] #page .zgrid .zcard::before,#game #win[data-scr=sefer] #page .zgrid .zcard::after {display:none!important}
+ #game #win[data-scr=sefer] #page .zgrid .zcard>.zscene {
+  grid-area:1/1!important;display:flex!important;align-items:stretch!important;justify-content:space-between!important;flex-direction:column!important;
+  isolation:isolate;gap:1.25em;min-width:0!important;padding:.5em!important
+ }
+ #game #win[data-scr=sefer] #page .zgrid .zscene>:is(svg,img.p31-zs) {
+  position:absolute!important;inset:0!important;z-index:-1!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;filter:brightness(.8) saturate(1.08)!important
+ }
+ #game #win[data-scr=sefer] #page .zgrid .zscene :is(.zname,.z-gnm) {
+  position:static!important;inset:auto!important;align-self:stretch!important;display:block!important;
+  color:#ffe1a3!important;transform:none!important;height:auto!important;width:auto!important;margin:0!important;
+  white-space:normal!important;text-shadow:0 1px 3px black,0 0 4px black
+ }
+ #game #win[data-scr=sefer] #page .zgrid .zscene .zlock {position:absolute!important;inset:6px 4px auto auto!important}
+ #game #win[data-scr=sefer] #page .zgrid .zscene .z-gnm {font-size:var(--help)!important;padding:.35em!important;background:#000b!important;max-width:none!important}
+ #game #win[data-scr=sefer] #page .zgrid .zscene .z-gnm .gnm-k {min-width:0!important;text-overflow:ellipsis}
+ #game #win[data-scr=sefer] #page .zgrid .zcard>.zbody {grid-area:1/2!important}
+ #game #win[data-scr=sefer] #page .zgrid .zcard>.zbody>* {
+  position:static!important;inset:auto!important;width:100%!important;max-width:none!important;
+  transform:none!important;align-self:stretch!important;justify-self:stretch!important;margin:0!important
+ }
+ #game #win[data-scr=sefer] #page .zgrid .zcard>.zbody>.zt {flex-wrap:wrap!important;min-width:0!important;gap:3px!important;height:auto!important}
+ #game #win[data-scr=sefer] #page .zgrid .zbody .zt.waves>i {flex:1 0 8px!important;max-width:24px!important}
+ #game #win[data-scr=sefer] #page .zgrid .zcard .zbtns>button {max-width:none!important;padding:.3em .5em!important}
+ #game #win[data-scr=sefer] #page:has(#bkCard) button {min-height:44px!important;min-width:44px!important}
+}

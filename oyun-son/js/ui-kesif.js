@@ -183,13 +183,37 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
     if (sfElle) { g.scrollLeft = sfX; g.scrollTop = sfY; } // aynı bölge yeniden çizilince oyuncunun kaydırması korunur
     else { g.scrollLeft = d.offsetLeft - g.clientWidth / 2; g.scrollTop = d.offsetTop - g.clientHeight / 2; }
     if (!g.dataset.b) { g.dataset.b = '1';
-      const elle = () => { sfElle = true; };
+      // Ekran döndüğünde, elle kaydırılmamış haritada geçerli düğüm görünür kalır.
+      const watch = new ResizeObserver(() => {
+        if (!g.isConnected) return watch.disconnect();
+        if (!sfElle && sfOdak === anahtar) {
+          g.scrollLeft = d.offsetLeft - g.clientWidth / 2;
+          g.scrollTop = d.offsetTop - g.clientHeight / 2;
+        }
+      });
+      watch.observe(g);
+      const elle = () => { sfElle = true; sfX = g.scrollLeft; sfY = g.scrollTop; };
       g.addEventListener('pointerdown', elle, { passive: true }); g.addEventListener('wheel', elle, { passive: true }); g.addEventListener('touchstart', elle, { passive: true });
       g.addEventListener('scroll', () => { if (sfElle) { sfX = g.scrollLeft; sfY = g.scrollTop; } }, { passive: true });
     }
   };
   requestAnimationFrame(odakla); setTimeout(odakla, 260);
-  return `<div class="sf-kap"><div class="sf-gor"><div class="sf-tuval" style="background-image:url(img/v51k/sefer_${Z.id}.webp)"><svg class="sf-yol" viewBox="0 0 ${SF_EN} ${SF_BOY}" preserveAspectRatio="none" aria-hidden="true"><path class="sf-y0" d="${yol}"/>${gecen ? `<path class="sf-y1" d="${gecen}"/>` : ''}</svg>${dugum}</div></div><button class="btn sm sf-diyar" data-a="diyarMap">Diyar Haritası</button></div>`;
+  // Mevcut bölgenin son açık düğümü. Aynı stage eylemi hazırlık ekranına gider.
+  const current = stages[hedef];
+  return `<div class="sf-kap"><div class="sf-gor"><div class="sf-tuval" style="background-image:url(img/v51k/sefer_${Z.id}.webp)"><svg class="sf-yol" viewBox="0 0 ${SF_EN} ${SF_BOY}" preserveAspectRatio="none" aria-hidden="true"><path class="sf-y0" d="${yol}"/>${gecen ? `<path class="sf-y1" d="${gecen}"/>` : ''}</svg>${dugum}</div></div>
+    <div class="route-actions">
+      <button class="btn sm sf-diyar" data-a="diyarMap">Diyar Haritası</button>
+      <button class="route-focus" data-a="routeFocus" aria-label="Geçerli aşamayı göster">${svg('zones')} <span>${current.n}/${stages.length}</span></button>
+      <button class="route-prepare" data-a="stage" data-id="${current.id}" data-t="${T}">Savaş öncesi</button>
+    </div></div>`;
+};
+ACT.routeFocus = () => {
+  const g = document.querySelector('#win .sf-gor'), d = g?.querySelector('.sf-d.simdi');
+  if (!d) return;
+  sfElle = false;
+  g.scrollLeft = d.offsetLeft - g.clientWidth / 2;
+  g.scrollTop = d.offsetTop - g.clientHeight / 2;
+  d.focus({preventScroll:true});
 };
 
 // ---------- HUD: kompakt Avantajlar erişimi + panel (gerçek, mevcut bonuslar ve kalan süreler) ----------
