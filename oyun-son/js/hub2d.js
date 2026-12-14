@@ -257,6 +257,28 @@ const S2_ODAK = 0.44; // kırpılan payın üstten alınan oranı (object-positi
 function s2Pos(id) {
   const q = S2[id]; if (!q || !s2R.w) return null;
   const m = 20; // dar/uzun ekranda kenara taşan etiket ekranın içine çekilir
+  if (cur.startsWith('klan') && k11On()) {
+    // 8 levhayı her iki obanın gerçek yapılarına bağla. Kısa ekranda sohbet ve üst kartlara dokunmasın.
+    const small = view.h < 430 || view.w < 850;
+    const anchors = {
+      portal:[50,28], k_sancak:[small ? 28 : 31,30], k_hq:[50,44],
+      k_hazine:[17,43], k_dukkan:[32,56], k_gorev:[64,58], k_av:[84,53], gate:[26,69]
+    };
+    const at = anchors[id];
+    if (at) {
+      const x = s2R.x + s2R.w * at[0] / 100;
+      let y = s2R.y + s2R.h * at[1] / 100;
+      if (small) {
+        const mid = Math.max(133, view.h * .45);
+        if (id === 'portal' || id === 'k_sancak') y = mid - 48;
+        if (id === 'k_hq' || id === 'k_hazine') y = mid;
+        if (id === 'k_dukkan' || id === 'k_gorev') y = mid + 48;
+        if (id === 'gate') return { x: Math.max(220, x), y: Math.min(mid + 96, view.h - 76) };
+        if (id === 'k_av') y = mid - 1;
+      }
+      return { x, y };
+    }
+  }
   if (cur === 'carsi' && k11On()) {
     // İki dar sırada da levhalar için 44 px ayır. Portaldan aşağısı figürler ve yol.
     const mobile = view.w < 850 || view.h < 420;

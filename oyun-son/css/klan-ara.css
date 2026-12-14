@@ -91,3 +91,32 @@
   #game #win #page .guild-desk button {padding:.25em .48em!important}
  }
 }
+/* R008 · Obada aynı sekiz nokta, Salon ve Hisar alt seçimleriyle birlikte. */
+@layer astra {
+ html.k11[data-hub2d=klan] #game #hud .realm .r-city button>span {
+  display:block;max-width:76%;margin:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font-size:clamp(11px,1vw,22px)
+ }
+ html.k11[data-hub2d=klan] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
+  display:flex!important;align-items:center;gap:.5em;background:linear-gradient(#2b231e,#0b0a10)!important;
+  border:1px solid #d8af6d!important;border-radius:30px!important;
+  box-shadow:inset 0 0 0 1px #0009,0 3px 6px #0009!important;
+  padding:.34em .75em!important;font-size:clamp(11px,1vw,26px)!important
+ }
+ html.k11[data-hub2d=klan] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n::before {
+  content:'';display:block;width:.5em;height:.5em;transform:rotate(45deg);background:#e3b259;box-shadow:0 0 5px #ffb130ab
+ }
+ html.k11[data-hub2d=klan][data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
+  background:linear-gradient(#3b1715,#110b0b)!important;border-color:#cc875d!important
+ }
+ html.k11[data-hub2d=klan] #hub2d .s2-box .s2-bg {filter:brightness(1.09) saturate(1.09)}
+ html.k11[data-hub2d=klan] #hub2d .s2-box::after {
+  content:'';position:absolute;left:44%;top:9%;width:12%;height:20%;pointer-events:none;
+  background:radial-gradient(ellipse,#88eaff7a,transparent 65%);mix-blend-mode:screen
+ }
+ html.k11[data-hub2d=klan][data-faction=ocak] #hub2d .s2-box::after {background:radial-gradient(ellipse,#ff7037a6,transparent 65%)}
+ @media(prefers-reduced-motion:no-preference) {
+  html.k11[data-hub2d=klan]:not(.motion-less,.a-nofl) #hub2d .s2-box::after {animation:camp-gate 4.2s ease-in-out infinite alternate}
+ }
+ @keyframes camp-gate {from{opacity:.42;scale:.83}to{opacity:1;scale:1.1}}
+}

@@ -594,7 +594,7 @@ function k11Html(pts, qr) {
   const wk = weeklyReady(S) + monthlyReady(S), en = energyNow();
   const nav = [['party', 'karakter', 'Karakter', pts || ''], ['bag', 'canta', 'Çanta', S.items.length >= BAG_LIMIT ? '!' : ''], ['codex', 'ansiklopedi', 'Ansiklopedi', ''], ['quests', 'gorev', 'Görevler', qr + wk || ''], ['clan', 'klan', 'Klan', ''], ['shop', 'kervan', 'Kervan', '']];
   const av = hooks.avSay?.() || { n: 0, hazir: false }, menuNk = me.req || supportBadge().tickets || supportBadge().news || seriesNewCount(S);
-  const title = PLACE.cur === 'carsi' ? 'Yemin Pazarı' : PLACE.cur === 'klan' ? 'Klan Obası' : f === 'ocak' ? 'Kragmir Başkenti' : 'Elentha Başkenti';
+  const title = PLACE.cur === 'carsi' ? 'Yemin Pazarı' : PLACE.cur === 'klan' ? (S.clanName ? esc(S.clanName) + ' · ' : '') + 'Klan Obası' : f === 'ocak' ? 'Kragmir Başkenti' : 'Elentha Başkenti';
   const seal = n => n ? `<em>${cap9(n)}</em>` : '';
   const links = [
     ['shop', 'Akçe', 'akce', fmt(S.akce)],
