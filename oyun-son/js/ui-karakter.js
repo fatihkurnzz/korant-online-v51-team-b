@@ -44,16 +44,19 @@ function stage(c, first) {
     im.classList.remove('swap'); im.src = src || ''; void im.offsetWidth; im.classList.add('swap');
   }
   placeHero(c);
+  if (first) box.querySelector('.roster-slot.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function placeHero(c = cards().find(x => x.id === SEL)) {
   const figure = box?.querySelector('#kshero');
   if (!figure || !c || !box.offsetWidth) return;
   const w = box.offsetWidth, h = box.offsetHeight;
-  const right = box.querySelector('section').offsetLeft, cx = Math.min(w * .38, right * .61);
+  const right = box.querySelector('section').offsetLeft;
+  const cx = Math.min(w * .376, right * .615);
   const bx = sprBox(c.race, c.cls, gOf(c)) || [0, 0, 512, 768];
-  const foot = h * .835, top = Math.max(46, h * .15);
+  const foot = Math.min(h * .84, (box.querySelector('p')?.offsetTop ?? h) - 4);
+  const top = Math.max(box.querySelector('header').offsetHeight + 6, h * .157);
   const s = Math.min((foot - top) / (bx[3] - bx[1]), 1.92 * (right - cx) / (bx[2] - bx[0]));
-  figure.style.cssText = `width:${512 * s}px;height:${768 * s}px;left:${cx - (bx[0] + bx[2]) * s / 2}px;top:${foot - bx[3] * s}px`;
+  figure.style.cssText = `--foot:${100*bx[3]/768}%;--axis:${100*(bx[0]+bx[2])/1024}%;width:${512 * s}px;height:${768 * s}px;left:${cx - (bx[0] + bx[2]) * s / 2}px;top:${foot - bx[3] * s}px`;
 }
 let offView = null;
 export const closeSel = () => { offView?.(); offView = null; box?.remove(); box = null; };
@@ -69,24 +72,24 @@ ACT.charSelect = async d => {
   stage(cards().find(x => x.id === SEL), true);
 };
 function card(c) {
-  if (!c) return `<button class="ks-card ks-new" data-a="charCreate">
+  if (!c) return `<button class="roster-slot roster-add" data-a="charCreate">
     <b><span aria-hidden="true">＋</span> <span>Boş karakter yuvası</span></b><small>Yeni karakter</small></button>`;
   const cls = CLASSES[c.cls], title = c.cls === 'priest' ? PRIEST_NAME[c.race] : cls?.name;
   const portrait = heroBust(c.race, c.cls, gOf(c)) || yuzUrl(c.race, gOf(c), c.look?.face);
-  return `<button class="ks-card ${c.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(c.id)}"
+  return `<button class="roster-slot ${c.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(c.id)}"
       data-race="${c.race}" aria-pressed="${c.id === SEL}">
-    <span class="company-portrait"><img src="${portrait || ''}" alt="" draggable="false"></span>
-    <span class="company-details">
+    <span class="roster-portrait" aria-hidden="true"><img src="${portrait || ''}" alt="" draggable="false"></span>
+    <span class="roster-details">
       <b translate="no">${esc(c.name)}</b>
       <small><span>Sv.</span> ${c.lvl} <span>${esc(title || '')}</span> · ${FACTIONS[c.race]?.name || ''} · <span>${RACE[c.race] || ''}</span></small>
       ${c.clan ? `<small translate="no">${esc(c.clan)}</small>` : ''}
-      <small class="company-role">${esc(cls?.role || '')}</small>
+      <small class="roster-role">${esc(cls?.role || '')}</small>
     </span></button>`;
 }
 function drawSel() {
   closeSel(); v16Yukle('ortak');
   const view = box = document.createElement('div');
-  view.id = 'tksel'; view.className = 'company';
+  view.id = 'tksel'; view.className = 'roster';
   view.addEventListener('click', e => {
     const b = e.target.closest('[data-a]');
     if (!b || !view.contains(b) || view !== box || b.disabled || view.inert) return;
@@ -94,13 +97,18 @@ function drawSel() {
     ACT[b.dataset.a]?.(b.dataset, b);
   });
   const list = cards(), slots = Array.from({ length: max() }, (_, i) => list[i] || null);
-  view.innerHTML = `<div id="kshero" class="origin-figure" aria-hidden="true"><img alt="" draggable="false"></div>
-    <header><i aria-hidden="true"></i><h1>Karakter seçimi</h1><span><span>Karakterler</span> · ${max()}</span></header>
-    <section>
-      <h2><span>Karakter yuvaları</span> (${list.length} / ${max()})</h2>
-      <nav>${slots.map(card).join('')}</nav>
+  view.innerHTML = `<div id="kshero" class="roster-figure" aria-hidden="true"><img alt="" draggable="false"></div>
+    <header>
+      <i aria-hidden="true"></i><h1>Karakter seçimi</h1>
+      <div class="roster-count"><span>Karakterler</span> <b>${list.length} / ${max()}</b>
+        <i aria-hidden="true">${slots.map(c => c ? '<em class="set"></em>' : '<em></em>').join('')}</i>
+      </div>
+    </header>
+    <section aria-labelledby="roster-title">
+      <h2 id="roster-title"><span>Karakter yuvaları</span> (${list.length} / ${max()})</h2>
+      <nav aria-labelledby="roster-title">${slots.map(card).join('')}</nav>
     </section>
-    <button data-a="tkEnter" id="tkenter"><span>Oyuna gir</span> — <b translate="no"></b></button>
+    <button data-a="tkEnter" id="tkenter" aria-live="polite"><span>Oyuna gir</span> — <b translate="no"></b></button>
     ${LOCAL ? '<p>Karakterler bu cihazda saklanır.</p>' : ''}`;
   const game = document.getElementById('game');
   if (game) game.insertBefore(view, document.getElementById('win')); else document.body.appendChild(view);
@@ -117,6 +125,7 @@ ACT.tkPick = d => {
     button.setAttribute('aria-pressed', String(selected));
   }
   stage(c);
+  box.querySelector('.roster-slot.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
 };
 ACT.tkEnter = async () => {
   const b = $('#tkenter');
