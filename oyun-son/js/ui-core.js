@@ -1,5 +1,6 @@
 // Arayüz çekirdeği: ortak yardımcılar, tıklama yönlendirme, pencere ve modal sistemi, eşya/portre parçaları.
 // Arayüz kural hesaplamaz: gösterim için shared/ tablolarını okur, her değişikliği api.act ile sunucuya sorar.
+import { heroBust } from './astra.js';
 import { rankName } from '../shared/rutbe.js';
 import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js (DOSYA_SINIRI.md)
 import { S, act, now } from './api.js';
@@ -227,7 +228,9 @@ export function faceImg(who, size = 'sm') {
   const [k, v] = (who.av || 'h:warrior').split(':'), c = CLASSES[v] ? v : 'warrior';
   let frame = TITLES[who.title] ? who.title : seasonTitle(who.ti) ? `sz ${who.ti}` : who.tier ? `pr${who.tier}` : ''; // sezon unvanı (pvp.js) kendi çerçevesini takar: css/pvp.css
   if (who.fr && /^([pc][dwm]|ty)$/.test(who.fr)) frame = `rf-${who.fr}`; // sıralama çerçevesi (shared/rankper.js): oyuncunun seçtiği, diğer çerçevelerin önünde
-  const img = k === 'm' && MOBS[v] ? mobImg(v, false, frame ? '' : size) : heroImg(c, false, frame ? '' : size, who.faction || S.faction, who.wm || DEF_W[c]);
+  const portrait = who.own && k === 'h' ? heroBust(who.faction, c, (S.char?.look?.gender ?? S.char?.gender) === 'f' ? 'f' : 'm') : '';
+  const img = portrait ? `<img class="pt hero ${frame ? '' : size}" src="${portrait}" alt="${esc(CLASSES[c].name)}" draggable="false">`
+    : k === 'm' && MOBS[v] ? mobImg(v, false, frame ? '' : size) : heroImg(c, false, frame ? '' : size, who.faction || S.faction, who.wm || DEF_W[c]);
   return frame ? `<span class="avf ${frame} ${size}">${img}${TITLES[who.title] ? `<i class="avb">${TITLE_SVG[who.title]}</i>` : ''}</span>` : img;
 }
 // Taraf bonusu kutusu (açılış ekranı, ırk üstünlüğü): satırlar tablodan gelir, her biri kendi içinde bölünmez
@@ -236,7 +239,7 @@ export const bonusBox = f => `<span class="fbon"><em>${FACTION_BONUS[f].name}</e
 export const me = { title: null };
 export function avatarImg(cls = 'ava') {
   const c = (S.avatar || '').split(':')[1];
-  return faceImg({ av: S.avatar, faction: S.faction, tier: myTier(), title: me.title, ti: S.ach?.title || null, fr: S.rk?.sel || null, wm: CLASSES[c] ? (c === clsOf(S) ? weaponModel(S, mainId(S)) : DEF_W[c]) : null }, cls);
+  return faceImg({ own: true, av: S.avatar || `h:${clsOf(S)}`, faction: S.faction, tier: myTier(), title: me.title, ti: S.ach?.title || null, fr: S.rk?.sel || null, wm: CLASSES[c] ? (c === clsOf(S) ? weaponModel(S, mainId(S)) : DEF_W[c]) : null }, cls);
 }
 // Savaş birimi (kahraman ya da yaratık) için küçük portre
 export const unitImg = (u, cls = 'sm') => u.cls ? heroImg(u.cls, false, cls, u.faction || S.faction, u.wm || DEF_W[u.cls], u.cape || null, u.v || 0) : mobImg(u.mob, false, cls);

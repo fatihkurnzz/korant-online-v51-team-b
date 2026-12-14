@@ -8,6 +8,11 @@
 // EN_EXTRA: çalışırken kurulan metinlerin kalıpları ve parçaları (savaş kaydı satırları, küçük harfli ekler).
 // EN_CODES: sunucu hata kodlarının genel karşılıkları (iletinin kendi çevirisi yoksa kullanılır).
 export const EN_UI = {
+  'Çerçeve seç': 'Choose frame',
+  'Üyelik ve çerçeve': 'Membership and frame',
+  'Kariyer': 'Career',
+  'Diğer yuvalar': 'Other slots',
+  'Profilim': 'My profile',
   'Oyun başka bir sekmede açıldı': 'The game was opened in another tab',
   'Bu oyun az önce aynı tarayıcıda başka bir sekmede açıldı. Kayıt bozulmasın diye bu sekme artık yazmıyor.': 'This game was just opened in another tab of this browser. To keep the save safe, this tab no longer writes.',
   'İlerlemen bu cihazda kayıtlı; kayıp yok. Bu ekranda yarım kalmış bir savaş varsa sonucu sayılmaz.': 'Your progress is saved on this device; nothing is lost. An unfinished battle on this screen does not count.',

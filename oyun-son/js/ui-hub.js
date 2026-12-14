@@ -7,11 +7,12 @@ import { dailyBonusReady } from '../shared/meta.js';
 import './sahne.js'; // 23 Kas: G4–G6 görselleri arkada yüklenir (--sc-* CSS değişkenleri)
 import { CAPITALS, capitalOf, dayKey } from '../shared/content.js';
 import { serverTag, serverEmblem } from './ui-sunucu.js';
-import { rankIdx, rankName, nextRank } from '../shared/rutbe.js';
+import { FRAMES } from '../shared/rankper.js';
+import { rankIdx, rankName, nextRank, sanTotal } from '../shared/rutbe.js';
 import { playFragman } from './ui-fragman.js';
 import { S, now, DEV, devUI, LOCAL, resetLocal, onState } from './api.js';
 import { NUFUS_LINE, FULL_TEXT, blessed } from '../shared/nufus.js'; // nüfus dengesi: Bereket rozeti, dolu ırk kartı
-import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, ico, slotIco, myTier, DEF_W, energyNow, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
+import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
 import { camRig, project, setShift, setHfov, THREE, RENDER } from './engine3d.js';
 import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_CARSI_BG, S2_KLAN_BG, S2_BG, k11On } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
 import { gfx, TIER_NAMES } from './gfx.js';
@@ -25,7 +26,7 @@ import { ilvTag } from './esya-parts.js';
 import { showChatBar, hideChatBar } from './ui-social.js';
 import { CLASSES, GAME, FACTIONS, CLASS_KEYS, UNLOCK, ENERGY, QUESTS, PREMIUM, xpNeed, BAG_LIMIT, FACTION_BONUS, WAR_BONUS, bonusLines, warBonusLine } from '../shared/content.js';
 import { partyUnits, partyPower, statPointsFree, skillPointsFree, itemLevel, equippedIds, ownerOf, itemOf } from '../shared/hero.js';
-import { itemBase, SLOT_KEYS } from '../shared/items.js';
+import { itemBase, SLOT_KEYS, SLOTS, itemName } from '../shared/items.js';
 import { partyIds, clsOf, mainId } from '../shared/roster.js';
 import { sprUrl, sprBox } from './karakter-png.js'; // B3: profilde boyalı tam boy portre
 import { mineStock, mineRate, questProgress, stageOpen } from '../shared/calc.js';
@@ -381,9 +382,9 @@ function v15Portre() {
   if (!S) return '';
   const c = S.char?.cls || clsOf(S, mainId(S)), av = String(S.avatar || '').split(':'), k = V15_SINIF[c];
   if (!k || (S.avatar && !(av[0] === 'h' && av[1] === c))) return '';
-  const portre = heroBust(S.faction,c,S.char?.gender==='f'?'f':'m');
+  const portre = heroBust(S.faction,c,(S.char?.look?.gender ?? S.char?.gender)==='f'?'f':'m');
   if (portre) return portre;
-  const u = v15Url(`portre-${k}-${S.char?.gender === 'f' ? 'kadin' : 'erkek'}`);
+  const u = v15Url(`portre-${k}-${(S.char?.look?.gender ?? S.char?.gender) === 'f' ? 'kadin' : 'erkek'}`);
   if (!u) v15Yukle('portre'); // inince 'dd-v15' → HUD yeniden çizilir (aşağıda); ikinci çağrı olay yaymaz
   return u;
 }
@@ -797,45 +798,76 @@ ACT.profile = () => {
     ${devUI() ? `<div class="hint"><b>Test araçları</b><div class="mbtns"><button class="btn sm" data-a="devEnergy">Enerji doldur</button><button class="btn sm" data-a="devLevel">Seviye +5</button><button class="btn sm" data-a="devGive">Kaynak ver</button><button class="btn sm" data-a="devGear">Eşya ver</button><button class="btn sm" data-a="devUnlock">Tüm aşamaları aç</button>${LOCAL ? '<button class="btn sm red tehlike" data-a="devReset">Kaydı sıfırla</button>' : ''}</div></div>` : ''}
   `, `prof pf-${S.faction}`);
 };
-// 23 Kas (P23 K10b): Gemini N8 düzeni + GPT A8 arka planı (tembel yüklenir); Test araçları bölümü K10a bayrağına (devUI) bağlıdır
+// R005 • Oyuncunun canlı kaydı. Dev araçları yine yalnız devUI ile açılır.
 const profileOld = ACT.profile;
-ACT.profile = () => P23() ? p23Profile() : profileOld();
-function p23Profile() {
-  const st = S.stats, F = FACTIONS[S.faction], t = myTier(), need = xpNeed(S.lvl), xpPct = Math.min(100, 100 * S.xp / need);
-  const winRate = st.battles ? Math.round(100 * st.wins / st.battles) : 0, upRate = st.upOk + st.upFail ? Math.round(100 * st.upOk / (st.upOk + st.upFail)) : 0;
-  const nr = nextRank(S), rk = `${rankName(rankIdx(S))}${nr ? ` · ${rankName(nr.i)} için ${fmt(nr.need)} Şan` : ''}`;
-  const tile = (label, val, sub = '') => `<div class="pp-tile"><small>${label}</small><b>${val}${sub ? `<em>${sub}</em>` : ''}</b></div>`;
+ACT.profile = () => P23() ? realmProfile() : profileOld();
+ACT.profilePage = (_, button) => {
+  const panel = button.closest('.ledger');
+  const second = button.getAttribute('aria-pressed') !== 'true';
+  panel.querySelectorAll('.ledger-kit').forEach((row,i) => { row.hidden = i !== Number(second); });
+  button.setAttribute('aria-pressed', String(second));
+  button.querySelector('b').textContent = second ? '2 / 2' : '1 / 2';
+};
+function realmProfile() {
+  const st = S.stats, F = FACTIONS[S.faction], t = myTier(), need = xpNeed(S.lvl);
+  const pct = need > 0 ? Math.min(100, 100 * S.xp / need) : 0, en = energyNow();
+  const winRate = st.battles ? Math.round(100 * st.wins / st.battles) : 0;
+  const upRate = st.upOk + st.upFail ? Math.round(100 * st.upOk / (st.upOk + st.upFail)) : 0;
+  const nr = nextRank(S), rank = rankName(rankIdx(S));
+  const tile = (label, val) => `<div><strong>${val}</strong><small>${label}</small></div>`;
   const tools = devUI() ? `<div class="pp-dev"><div class="pp-dh"><b>TEST ARAÇLARI · ${LOCAL ? 'DENEME SÜRÜMÜ' : 'TEST SUNUCUSU'}</b><small>Mağaza derlemesinde gizlenir</small></div><div class="mbtns"><button class="btn sm" data-a="devEnergy">Enerji doldur</button><button class="btn sm" data-a="devLevel">Seviye +5</button><button class="btn sm" data-a="devGive">Kaynak ver</button><button class="btn sm" data-a="devGear">Eşya ver</button><button class="btn sm" data-a="devUnlock">Tüm aşamaları aç</button>${LOCAL ? '<button class="btn sm red tehlike" data-a="devReset">Kaydı sıfırla</button>' : ''}</div></div>` : '';
-  // B3 (P35 Profil): solda boyalı tam boy portre + ad/sınıf/unvan/klan; sağda Güç / Meydan Puanı / Başarım satırları, kuşanılan eşya şeridi, sayaçlar ve eylemler
-  const hid = mainId(S), cls = clsOf(S, hid), eq = S.heroes[hid]?.eq || {}, por = S.char && sprUrl(S.char.race || S.faction, S.char.cls || cls, S.char.gender);
-  // portre kadrajı: 512×768 tuvaldeki görünür kutunun (sprBox) üst %58'i, çerçeve oranı 150:164 (yüzde ile; çerçeve boyutundan bağımsız)
-  const bx = por && sprBox(S.char.race || S.faction, S.char.cls || cls, S.char.gender), rh = bx ? (bx[3] - bx[1]) * 0.58 : 0, rw = rh * 150 / 164, t0 = bx ? Math.max(0, bx[1] - 8) : 0, l0 = bx ? (bx[0] + bx[2]) / 2 - rw / 2 : 0;
-  const porSt = bx ? `position:absolute;max-width:none;width:${(51200 / rw).toFixed(1)}%;height:${(76800 / rh).toFixed(1)}%;left:${(-100 * l0 / rw).toFixed(1)}%;top:${(-100 * t0 / rh).toFixed(1)}%` : '';
-  const held = ACH.reduce((a, A) => a + achHeld(S, A.id), 0), all = ACH.reduce((a, A) => a + A.tiers.length, 0), il = itemLevel(S);
-  const eqHtml = SLOT_KEYS.map(k => { const it = eq[k] != null ? itemOf(S, eq[k]) : null; return it ? ico(it) : slotIco(k); }).join('');
-  showModal(`<h2 class="pq-ttl">Profil</h2>
-    <button class="pp-gear" data-a="settings" title="Ayarlar" aria-label="Ayarlar"><i style="--g:var(--p23-glif-ayarlar)"></i></button>
-    <div class="pq">
-      <div class="pq-l">
-        <div class="pq-por">${v15Portre() ? `<img class="pq-img v15por" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%" src="${v15Portre()}" alt="${esc(CLASSES[cls].name)}" draggable="false">` : por ? `<img class="pq-img" style="${porSt}" src="${por}" alt="${esc(CLASSES[cls].name)}" draggable="false">` : avatarImg('lg')}
-          <button class="pp-ava" data-a="avatarPick" title="Fotoğrafı değiştir" aria-label="Fotoğrafı değiştir">${avatarImg('lg')}<span class="pp-lv">✎</span></button></div>
-        <div class="pq-nm">${rkBadge(rankIdx(S))}<b>${esc(S.name)}</b></div>
-        <div class="pq-sub">Sv. ${S.lvl} · ${esc(CLASSES[cls].name)} · <span class="pp-fac">${F.name}</span></div>
-        <button class="pq-un" data-a="titlePick" title="Unvan seç">Unvan: <b>${S.ach?.title ? esc(achTitle(S.ach.title)) : 'Seç'}</b> ▾</button>
-        <button class="pq-kl" data-a="pfGo" data-to="clan">${S.clanName ? bannerSvg(S.clanTag?.b, 'xs') : ri('clan')}<span>Klan: <b>${S.clanName ? esc(S.clanName) : 'Klansız'}</b></span></button>
-      </div>
-      <div class="pq-r">
-        <div class="pq-rows"><div>Güç: <b>${fmt(partyPower(S))}</b></div><div>Meydan Puanı: <b>${fmt(S.arena?.rating ?? 0)}</b></div><div>Başarım: <b>${held}/${all}</b></div></div>
-        <div class="pq-rk" title="Rütbe ömür boyu kazandığın Şan’dan gelir; harcamak düşürmez."><span>${rk}</span><span class="pp-xp"><span class="pp-bar"><i style="width:${xpPct}%"></i></span><small>XP %${xpPct >= 10 ? Math.floor(xpPct) : xpPct.toFixed(1).replace('.', ',')}</small></span></div>
-        <div class="pq-eqh"><b>Ekipman</b><small>Eşya Sv. ${il ?? '—'}</small></div>
-        <div class="pq-eq">${eqHtml}</div>
-        <div class="pq-st">${tile('Savaş', fmt(st.battles))}${tile('Zafer', fmt(st.wins), `%${winRate}`)}${tile('Başarılı Basma', fmt(st.upOk), `%${upRate}`)}${tile('Başarısız Basma', fmt(st.upFail))}${tile('Çanta', S.items.length, `/${BAG_LIMIT}`)}</div>
-        <div class="pq-bon"><small>${FACTION_BONUS[S.faction].name}</small><b>${bonusLines(S.faction).join(' · ')}</b></div>
-        <div class="pq-acts"><button class="btn" data-a="pfGo" data-to="party">Karakter</button><button class="btn" data-a="premiumMenu">Üyelik: ${t ? `${PREMIUM[t].name}` : 'Yok'}</button>${S.rk?.fr?.length ? '<button class="btn" data-a="frameSel">Çerçeve</button>' : '<button class="btn" data-a="pfGo" data-to="achs">Başarımlar</button>'}</div>
-      </div>
-    </div>
-    ${tools}`, `p23p pq-box ${devUI() ? '' : 'nodev'}`);
-  import('./p23-profil-png.js').then(m => { const el = document.querySelector('#modal .box.p23p'); if (el) el.style.setProperty('--p23-pbg', `url(data:image/webp;base64,${m.default[S.faction === 'ocak' ? 'kragmir' : 'elentha']})`); }).catch(() => {});
+  const hid = mainId(S), cls = clsOf(S, hid), eq = S.heroes[hid]?.eq || {};
+  const race = S.char?.race || S.faction, gender = (S.char?.look?.gender ?? S.char?.gender) === 'f' ? 'f' : 'm';
+  const por = sprUrl(race, cls, gender);
+  const [x,y,x2,y2] = sprBox(race, cls, gender) || [0,0,512,768];
+  const bounds = `--sw:${x2-x};--sh:${y2-y};--x:${-100*x/512}%;--y:${-100*y/768}%`;
+  const held = ACH.reduce((a,A) => a + achHeld(S, A.id), 0);
+  const all = ACH.reduce((a,A) => a + A.tiers.length, 0);
+  const slot = key => {
+    const it = eq[key] != null ? itemOf(S, eq[key]) : null;
+    return `<div title="${esc(it ? itemName(it) : SLOTS[key])}">${it ? ico(it) : slotIco(key)}
+      <span>${SLOTS[key]}</span></div>`;
+  };
+  showModal(`<header>
+      <button data-a="closeModal"><i aria-hidden="true">‹</i><span>Geri</span></button>
+      <i></i><h2><span>Profilim</span> <b translate="no">${esc(S.name)}</b></h2>
+      <span><span>Sv.</span> ${S.lvl}</span><span>${en.e}/${ENERGY.max} <span>Enerji</span></span>
+      <button data-a="settings" aria-label="Ayarlar">${PF_GEAR}</button>
+    </header>
+    <section>
+      <aside>
+        <div class="ledger-stage">
+          <figure style="${bounds}"><img src="${por}" alt="${esc(CLASSES[cls].name)}" draggable="false"></figure>
+          <button data-a="avatarPick" title="Fotoğrafı değiştir" aria-label="Fotoğrafı değiştir">${avatarImg('lg')}<i>✎</i></button>
+        </div>
+        <button data-a="titlePick" title="Unvan seç"><b translate="no">${esc(S.name)}</b> · <span>${S.ach?.title ? esc(achTitle(S.ach.title)) : esc(CLASSES[cls].name)}</span> ▾</button>
+        <button data-a="pfGo" data-to="clan"><span>${F.name}</span> · <b>${S.clanName ? esc(S.clanName) : 'Klansız'}</b></button>
+        <div class="ledger-xp"><i style="width:${pct}%"></i><b>XP %${Math.floor(pct)} · <span>${rank}</span></b></div>
+      </aside>
+      <article>
+        <div class="ledger-flow">
+          <div class="ledger-heading"><h3>Ekipman</h3><span><span>Eşya Sv.</span> ${itemLevel(S) ?? '—'}</span>
+            <button data-a="profilePage" aria-pressed="false" aria-label="Diğer yuvalar"><b>1 / 2</b> ↔</button>
+          </div>
+          <div class="ledger-kit">${SLOT_KEYS.slice(0,8).map(slot).join('')}</div>
+          <div class="ledger-kit" hidden>${SLOT_KEYS.slice(8).map(slot).join('')}</div>
+          <h3>Kariyer</h3>
+          <div class="ledger-stats">
+            ${tile('Savaş Gücü',fmt(partyPower(S)))}${tile('Zafer',fmt(st.wins))}
+            ${tile('Meydan Puanı',fmt(S.arena?.rating ?? 0))}${tile('Şan',fmt(sanTotal(S)))}
+            <button data-a="pfGo" data-to="achs"><strong>${held}/${all}</strong><small>Başarımlar</small></button>
+          </div>
+          <div class="ledger-info">
+            <h3>Üyelik ve çerçeve</h3>
+            <div><span>${t ? PREMIUM[t].name : 'Üyelik yok'}</span> · <span>${FRAMES[S.rk?.sel] || 'Çerçevesiz'}</span>
+              ${nr ? ` · <span>${rankName(nr.i)} için ${fmt(nr.need)} Şan</span>` : ''}</div>
+            <div><span>${FACTION_BONUS[S.faction].name}</span> · ${bonusLines(S.faction).join(' · ')}</div>
+            <div><span>Savaş</span> ${fmt(st.battles)} (%${winRate}) · <span>Çanta</span> ${S.items.length}/${BAG_LIMIT} · <span>Başarılı Basma</span> ${fmt(st.upOk)} (%${upRate}) · <span>Başarısız Basma</span> ${fmt(st.upFail)}</div>
+          </div>${tools}
+        </div>
+        <footer><button data-a="pfGo" data-to="party">Karakter</button><button data-a="premiumMenu">Üyelik</button><button data-a="frameSel">Çerçeve seç</button></footer>
+      </article>
+    </section>`, 'ledger');
 }
 ACT.pfGo = d => { if (!['party', 'achs', 'clan'].includes(d?.to)) return; closeModal(); ACT[d.to]({}); }; // B3: profilden pencereye geçişte profil kutusu kapanır
 // Grafik ayarı (ACT.gfx): ui-isik.js, kademeler gfx.js
@@ -844,7 +876,7 @@ ACT.avatarPick = () => {
   const opt = (id, img) => `<button class="avopt ${S.avatar === id ? 'on' : ''}" data-a="avatarSet" data-id="${id}">${img}</button>`;
   const mobs = Object.keys(S.codex).filter(m => MOBS[m]);
   showModal(`<h2>Profil fotoğrafı</h2><div class="in"><p class="mut">Karakterini ya da ansiklopedide keşfettiğin bir yaratığı seç.</p>
-    <div class="avgrid">${[clsOf(S)].map(c => opt(`h:${c}`, heroImg(c))).join('')}${mobs.map(m => opt(`m:${m}`, mobImg(m))).join('')}</div>
+    <div class="avgrid">${[clsOf(S)].map(c => opt(`h:${c}`, faceImg({ own: true, av: `h:${c}`, faction: S.faction }, 'lg'))).join('')}${mobs.map(m => opt(`m:${m}`, mobImg(m))).join('')}</div>
     ${mobs.length ? '' : '<p class="mut">Yaratık keşfettikçe burada yeni seçenekler açılır.</p>'}
     <div class="mbtns"><button class="btn" data-a="profile">Geri</button></div></div>`);
 };

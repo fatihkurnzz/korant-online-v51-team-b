@@ -266,7 +266,7 @@ ACT.rkRewards = () => showModal(`<h2>Sıralama ödülleri</h2><div class="in"><p
   <p class="mut">Çerçeveler: ${Object.values(FRAMES).join(', ')}.</p></div>`);
 ACT.frameSel = () => {
   const own = S.rk?.fr || [], sel = S.rk?.sel || null;
-  showModal(`<h2>Profil çerçevesi</h2><div class="in"><div class="rk-frames"><button class="${sel ? '' : 'on'}" data-a="frameSet" data-id="">${faceImg({ av: S.avatar, faction: S.faction }, 'ava')}<small>Çerçevesiz</small></button>${own.map(f => `<button class="${sel === f ? 'on' : ''}" data-a="frameSet" data-id="${f}">${faceImg({ av: S.avatar, faction: S.faction, fr: f }, 'ava')}<small>${FRAMES[f]}</small></button>`).join('')}</div>
+  showModal(`<h2>Profil çerçevesi</h2><div class="in"><div class="rk-frames"><button class="${sel ? '' : 'on'}" data-a="frameSet" data-id="">${faceImg({ own: true, av: S.avatar, faction: S.faction }, 'ava')}<small>Çerçevesiz</small></button>${own.map(f => `<button class="${sel === f ? 'on' : ''}" data-a="frameSet" data-id="${f}">${faceImg({ own: true, av: S.avatar, faction: S.faction, fr: f }, 'ava')}<small>${FRAMES[f]}</small></button>`).join('')}</div>
     <div class="mbtns"><button class="btn" data-a="profile">Geri</button></div></div>`);
 };
 ACT.frameSet = async d => { if (await run('rank.frame', { id: d.id || null })) { hooks.hud(); ACT.frameSel(); } };
