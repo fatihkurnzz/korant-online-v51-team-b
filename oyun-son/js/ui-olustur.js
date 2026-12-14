@@ -89,7 +89,7 @@ function open() {
       <button data-o="dice" id="olzdice" aria-label="Rastgele ad" title="Rastgele ad"></button>
       <span id="olzmsg" aria-live="polite"></span>
     </div>
-    <button data-o="create" id="olzgo"><span>Oluştur</span></button>`;
+    <button data-o="create" id="olzgo"><span class="birth-long">Karakter Oluştur</span><span>Oluştur</span></button>`;
   const g = document.getElementById('game'); // #game içinde: modal ve bildirim bu katmanın üstünde kalır
   if (g) g.insertBefore(b, document.getElementById('win')); else document.body.appendChild(b);
   b.addEventListener('click', onClick);
@@ -282,8 +282,8 @@ function placeHero() {
 
   const orc = CR.race === 'ocak';
   const footer = B.querySelector('#olzgo');
-  const foot = Math.min(footer.offsetTop - (B.classList.contains('birth-compact') ? 19 : 8), H * (orc ? .838 : .863));
-  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .137 : .19));
+  const foot = Math.min(footer.offsetTop - (B.classList.contains('birth-compact') ? 19 : 8), H * (orc ? .846 : .863));
+  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .145 : .199));
   const left = B.querySelector('.birth-nation'), right = B.querySelector('.birth-appearance');
   const room = right.offsetLeft - left.offsetLeft - left.offsetWidth;
   const s = Math.min(Math.max(1, foot - top) / (bx[3] - bx[1]), Math.max(1, room - 8) / (bx[2] - bx[0]));
