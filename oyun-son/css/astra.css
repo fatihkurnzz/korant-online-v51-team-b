@@ -346,59 +346,6 @@ html body #game #gvlock {z-index:2147483647!important}
 html[data-faction] #win#win#win .g2-cark > .wh-pool[data-slices]::before {inset:0!important;background:var(--r-kader_carki_govde_6dilim_ucretli_640) center/contain no-repeat!important;border:0!important;box-shadow:none!important}
 html[data-faction] #win#win#win .g2-cark > .wh-pool[data-slices="8"]::before {background-image:var(--r-kader_carki_govde_v12)!important}
 html[data-faction] #win#win#win .g2-cark > .wh-pool::after {background-image:var(--r-kader_carki_merkez_v12)!important;width:24%!important}
-/* Karakter oluşturma. Dönüşte #game içindeki mantıksal yönü izle. */
-#game #olz.vz {container-type:size}
-#game #olz :is(.forge-left,.forge-right) {
- --fs:clamp(11px,min(1.44cqw,3cqh),28px);
- --accent:#ffd68d;
- position:absolute;top:max(44px,11cqh);bottom:max(55px,14cqh);width:30%;
- color:#f7e5bd;font:600 var(--fs)/1.2 Georgia,serif;text-shadow:0 1px 2px black;
- border:solid transparent clamp(6px,1cqw,18px);border-image:var(--a-ui_halk_card_frame_9slice) 44 fill;
- background:linear-gradient(#141820ec,#0b0d14f2);box-shadow:0 8px 20px #0009;
- overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;touch-action:pan-y;z-index:3
-}
-#game #olz .forge-left {left:1.5%}
-#game #olz .forge-right {right:1.5%}
-#game #olz :is(.forge-left,.forge-right) h2 {margin:0;display:grid;place-items:center;min-height:5.2cqh;font:700 1.05em Georgia;text-transform:uppercase;color:var(--accent);letter-spacing:.075em;background:linear-gradient(90deg,transparent,#95744555,transparent)}
-#game #olz :is(.forge-left,.forge-right) button {
- display:flex;align-items:center;justify-content:center;position:relative;min-width:44px;min-height:44px;height:auto;width:auto;gap:3px;
- border:1px solid #826740;border-radius:3px;color:#ffeac7;font:inherit;cursor:pointer;
- background:linear-gradient(#2a2420,#0c0d12);padding:0;box-shadow:inset 0 0 5px #000;
-}
-#game #olz :is(.forge-left,.forge-right) button.on {border-color:var(--accent);background:var(--r-buton_secili_basili_v12_9slice) center/100% 100% no-repeat,#69391a;box-shadow:inset 0 0 10px #ed9e36;color:white}
-#game #olz :is(#olzl,.forge-classes,.forge-gender) {display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin:2px 0}
-#game #olz #olzl .vz-ban {height:max(54px,21cqh);flex-direction:column;filter:none}
-#game #olz #olzl .vz-emb {height:55%;width:100%;background-size:contain;background-position:center;background-repeat:no-repeat;position:relative;inset:auto}
-#game #olz #olzl .vz-ban :is(b,small) {font:inherit}
-#game #olz .forge-classes button {min-height:max(44px,8cqh);font-family:Roboto,sans-serif}
-#game #olz .forge-classes .vz-ci {width:2em;height:2em;display:grid;place-items:center}
-#game #olz .forge-classes svg {width:100%;height:100%}
-#game #olz .forge-gender button {min-height:max(44px,10cqh)}
-#game #olz .forge-row {display:grid;position:relative;align-items:center;grid-template-columns:44px 1fr 44px;grid-template-rows:1fr 1fr;min-height:max(44px,8.4cqh);border-bottom:1px solid #a78c542e}
-#game #olz .forge-row button {grid-row:1/3;background:transparent;border:0;box-shadow:none;color:var(--accent);font-size:1.15em;align-self:stretch}
-#game #olz .forge-row button:last-of-type {grid-column:3}
-#game #olz .forge-label,#game #olz .forge-row b {grid-column:2;grid-row:1;text-align:center}
-#game #olz .forge-row b {grid-row:2;color:white}
-#game #olz .forge-count {position:absolute;right:4px;bottom:0;font:inherit;pointer-events:none}
-#game #olz .forge-row .vz-pill {display:inline-block;width:2.6em;height:1.1em;background:var(--c);border:1px solid #e8c085;border-radius:8px}
-#game #olz .forge-right #vzfaces {display:flex;justify-content:safe center;gap:2px;overflow:auto;margin:4px 0}
-#game #olz #vzfaces .forge-face {width:max(44px,18%);flex:none;aspect-ratio:1;overflow:hidden}
-#game #olz #vzfaces img {width:100%;height:100%;object-fit:cover}
-@container (min-width:960px) {
- #game #olz .forge-classes {grid-template-columns:repeat(4,1fr)}
- #game #olz .forge-classes button {flex-direction:column;height:16cqh}
- #game #olz .forge-classes .vz-ci {width:3em;height:3em}
-}
-#game #olz#olz.vz {--b3-dx:0px}
-#game #olz .forge-tabs {display:grid;grid-template-columns:1fr 1fr;gap:2px}
-#game #olz .forge-tabs button[aria-pressed=true] {color:#ffda88;background:var(--a-ui_halk_tab_active) center/100% 100%}
-#game #olz .forge-right #vzfaces[hidden] {display:none}
-#game #olz .forge-right #vzfaces:not([hidden]) {display:grid;grid-template-columns:repeat(3,1fr);padding:4px}
-#game #olz .forge-right #vzfaces .forge-face {width:100%}
-#game #olz .forge-row[data-key=face] {display:none}
-#game #olz .forge-row {min-height:max(44px,11.8cqh)}
-#game #olz .forge-left #olzl .vz-ban {height:max(54px,18cqh);gap:0}
-#game #olz .forge-left #olzl .vz-emb {height:50%}
 html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 @media(prefers-reduced-motion:no-preference){
  .a-soz:not(.icm-sakin) .icm-soz::before {animation:soz-selam 1.6s ease-in-out;transform-origin:50% 85%}
@@ -1587,55 +1534,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
 }
 
-/* İki form aynı halk malzemelerini kullanır. Kaydırma alanları ayrı kalır. */
 @layer astra {
- html.r4-astra #olz :is(.forge-left,.forge-right) {
-  background:var(--a-ui_halk_panel_center_tile_512) center/320px!important;
-  scroll-padding-block:4px
- }
- html.r4-astra #olz #olzl .vz-ban {
-  height:auto!important;min-height:max(76px,19cqh)!important;
-  display:flex!important;flex-direction:column!important;justify-content:center!important;
-  gap:0!important;padding:8px 2px 10px!important;overflow-wrap:anywhere;white-space:normal!important
- }
- html.r4-astra #olz #olzl .vz-emb {height:clamp(23px,8cqh,86px)!important;top:0!important;flex:none!important}
- html.r4-astra #olz #olzl .vz-ban :is(b,small) {font:600 clamp(11px,1.36cqw,27px)/1.08 "Source Serif 4",serif!important}
- html.r4-astra #olz #olzl .vz-ban small {font:500 clamp(11px,1.23cqw,24px)/1.12 Roboto,sans-serif!important}
- html.r4-astra #olz :is(.forge-tabs,.forge-classes,.forge-gender,#olzl) button {
-  border:none!important;box-shadow:none!important;background:var(--a-ui_halk_tab_inactive) center/100% 100% no-repeat!important
- }
- html.r4-astra #olz :is(.forge-tabs,.forge-classes,.forge-gender,#olzl) button:is(.on,[aria-pressed=true]) {
-  background-image:var(--a-ui_halk_tab_active)!important;color:#fff4cf!important;text-shadow:0 1px 3px #000!important
- }
- html.r4-astra #olz .forge-classes button {gap:1px!important}
- html.r4-astra #olz .forge-classes .vz-ci {width:1.55em;height:1.55em}
- html.r4-astra #olz .forge-row {
-  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important
- }
- html.r4-astra #olz .forge-row button {font-size:0!important;min-height:44px!important}
- html.r4-astra #olz .forge-row button::before {
-  content:"";width:9px;height:9px;transform:rotate(45deg);border:solid #ffda8f;border-width:0 0 2px 2px;
-  filter:drop-shadow(1px 1px 1px black)
- }
- html.r4-astra #olz .forge-row button:last-of-type::before {transform:rotate(225deg)}
- html.r4-astra #olz .forge-row button:active::before {border-color:white}
- html.r4-astra #olz .vz-title {
-  min-width:32cqw!important;min-height:clamp(29px,8cqh,78px)!important;display:grid!important;place-items:center!important;font-size:clamp(12px,1.75cqw,36px)!important;letter-spacing:.07em!important;
-  border-image:var(--a-ui_halk_title_banner_9slice) 32 86 fill / 8px 22px!important
- }
- html.r4-astra #olz :is(.vz-back,.vz-name,.vz-lang button) {
-  background:var(--a-ui_halk_btn_secondary_muted) center/100% 100% no-repeat!important;
-  border-image:none!important;box-shadow:none!important
- }
- html.r4-astra #olz :is(.vz-lang button.on,#olzgo) {
-  background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
-  border-image:none!important;color:#fff4cf!important;text-shadow:0 1px 2px black!important
- }
- html.r4-astra #olz #olzgo:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
- html.r4-astra #olz #olzdice {background:var(--a-zar-ikon_256) center/contain no-repeat!important}
- html.r4-astra #olz :is(.vz-slots,.olz-msg,.vz-meta button,.vz-back,#olzname) {font-size:clamp(11px,1.38cqw,28px)!important}
- html.r4-astra #olz .vz-name {border-width:0!important;padding-inline:6px!important}
- html.r4-astra #olz .forge-left,.r4-astra #olz .forge-right {padding-block:4px!important}
  html.r4-astra #tksel.ks {container-type:size}
  html.r4-astra #tksel .ks-list {width:min(32cqw,clamp(205px,29cqw,560px))!important;left:max(var(--pad-l),1.6cqw)!important}
  html.r4-astra #tksel .ks-list .ks-card {
@@ -1663,5 +1562,241 @@ html:not(.r4-astra) .kf-explorer {display:none}
   html.r4-astra #tksel .ks-card .ks-info b {letter-spacing:0!important}
   html.r4-astra #tksel .ks-card .ks-lv {width:26px!important}
   html.r4-astra #tksel .ks-plate .ks-name {font-size:clamp(16px,3.1cqw,21px)!important;letter-spacing:.02em!important}
+ }
+}
+
+/* 05 / R004. Çerçeve ve başlık sabit, seçenekler kendi içinde kayar. */
+html #game #olz.vz {container-type:size;--b3-dx:0px!important}
+ #game #olz :is(.forge-left,.forge-right) {
+  --forge-ink:#ead6af;--forge-rule:#796345;
+  position:absolute;z-index:3;top:max(45px,18cqh);bottom:max(54px,13.2cqh);
+  width:24.5%;display:grid;grid-template-rows:12.5% minmax(0,1fr);
+  padding:0 1.85cqw 2.9cqh;box-sizing:border-box;
+  background:var(--form-E03,linear-gradient(#231e1a,#0e0d0e)) center/100% 100% no-repeat;
+  color:var(--forge-ink);font:600 clamp(11px,1.29cqw,30px)/1.15 "Source Serif 4",Georgia,serif;
+  text-shadow:0 1px 2px #000,0 0 3px #000;touch-action:pan-x pan-y
+ }
+ #game #olz .forge-left {left:max(2.9%,var(--pad-l,0px))}
+ #game #olz .forge-right {right:max(2.9%,var(--pad-r,0px))}
+ #game #olz .forge-body {
+  min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+  scrollbar-color:#8a6b42 #180f0b;overscroll-behavior:contain;touch-action:pan-x pan-y
+ }
+ #game #olz :is(.forge-left,.forge-right) h2 {
+  margin:0;display:flex;align-items:center;justify-content:center;min-width:0;
+  font:700 1.12em/1.05 "Source Serif 4",serif;text-transform:uppercase;
+  color:#e5ceaa;letter-spacing:.04em;text-align:center
+ }
+ #game #olz .forge-body h2 {height:max(21px,6.55cqh);gap:.6em}
+ #game #olz .forge-body h2::before,#game #olz .forge-body h2::after {
+  content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#806444)
+ }
+ #game #olz .forge-body h2::after {transform:rotate(180deg)}
+ #game #olz :is(.forge-left,.forge-right) button {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;position:relative;
+  min-width:44px;min-height:44px;height:auto;width:auto;gap:2px;filter:none!important;
+  border:0;border-radius:0;color:inherit;font:inherit;cursor:pointer;text-shadow:inherit;
+  background:none;padding:0;box-shadow:none;touch-action:pan-x pan-y
+ }
+ #game #olz :is(.forge-left,.forge-right) button:focus-visible {outline:2px solid #fbd785;outline-offset:-3px}
+ #game #olz :where(#olzl,.forge-classes,.forge-gender) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65cqw}
+ #game #olz #olzl {padding:1cqh 1.3cqw 0}
+ #game #olz #olzl .forge-banner {
+  background:var(--form-E04,linear-gradient(#473b33,#1a1718)) center/100% 100% no-repeat;
+  min-height:max(70px,18.5cqh);flex-direction:column;gap:0;padding:6% 3%;white-space:normal!important
+ }
+ #game #olz #olzl .forge-banner::before {
+  content:"";position:absolute;inset:6%;background:radial-gradient(ellipse at 50% 20%,#2f446d,#0d162b 85%);
+  box-shadow:inset 0 0 7px #000
+ }
+ #game #olz #olzl [data-v=ocak].forge-banner::before {background:radial-gradient(ellipse at 50% 20%,#842d22,#29090a 85%)}
+ #game #olz #olzl .forge-banner :is(b,small) {position:relative;inset:auto!important;font:inherit!important;white-space:normal}
+ #game #olz #olzl .forge-banner b {text-transform:uppercase;font-size:max(11px,.9em)!important}
+ #game #olz #olzl .forge-banner b+small {display:block;max-width:100%;overflow-wrap:anywhere}
+ #game #olz #olzl .forge-emblem {height:max(37px,11cqh)!important;width:90%!important;background:center/contain no-repeat;position:relative;inset:auto!important;flex:none}
+ #game #olz .forge-classes {grid-template-columns:repeat(4,minmax(0,1fr));gap:.25cqw}
+ #game #olz .forge-classes button {
+  background:var(--form-E04,linear-gradient(#42372c,#100b08)) center/100% 100% no-repeat;
+  flex-direction:column;height:max(66px,14.6cqh);font:600 max(11px,.97cqw)/1.1 "Source Serif 4",serif
+ }
+ #game #olz .forge-classes small {display:none}
+ #game #olz .forge-classes .vz-ci {width:80%!important;height:54%!important;display:grid;place-items:center;position:relative;inset:auto!important;background-size:contain!important}
+ #game #olz .forge-classes svg {width:100%;height:100%}
+ #game #olz :is(.forge-classes,#olzl) button.on::after {
+  content:"";display:block;position:absolute;inset:0!important;pointer-events:none;
+  background:var(--form-E05,linear-gradient(#ffc45526,#ff9f0a20)) center/100% 100% no-repeat;
+  box-shadow:inset 0 0 7px #d08025
+ }
+ #game #olz .forge-gender button {
+  height:max(44px,6.8cqh);text-transform:uppercase;background:var(--form-E04,linear-gradient(#43352a,#160f0b)) center/100% 100% no-repeat
+ }
+ #game #olz .forge-gender button.on {box-shadow:inset 0 0 0 2px #c8924e,inset 0 0 12px #d09442;background:linear-gradient(#885424,#3b1b09);color:white}
+ #game #olz .forge-row {
+  display:grid;position:relative;align-items:center;grid-template-columns:minmax(0,1fr) 44px minmax(4.5em,1fr) 44px;
+  min-height:max(44px,6.1cqh)
+ }
+ #game #olz .forge-row button {grid-row:1;grid-column:2;align-self:stretch;font-size:0!important;position:relative}
+ #game #olz .forge-row button:last-of-type {grid-column:4}
+ #game #olz .forge-row button::before {
+  content:"";width:8px;height:8px;transform:rotate(45deg);border:solid #f4cf99;border-width:0 0 2px 2px;
+  filter:drop-shadow(1px 1px 1px black)
+ }
+ #game #olz .forge-row button:last-of-type::before {transform:rotate(225deg)}
+ #game #olz .forge-row button:active::before {border-color:white}
+ #game #olz .forge-row::before {
+  content:"";position:absolute;grid-column:2/-1;inset:12% 3px;
+  background:linear-gradient(90deg,#482719,#121010 26%,#121010 74%,#482719);
+  border:1px solid #63462f;box-shadow:inset 0 0 4px black;pointer-events:none
+ }
+ #game #olz .forge-label {grid-column:1;grid-row:1;overflow-wrap:anywhere}
+ #game #olz .forge-row b {position:relative;grid-column:3;grid-row:1;text-align:center;font-size:max(.88em,11px);line-height:1.05;overflow-wrap:anywhere}
+ #game #olz .forge-count {position:absolute;right:50%;bottom:0;transform:translateX(50%);font:500 max(11px,.85em)/1.1 Roboto,sans-serif;color:#e6c996;pointer-events:none;grid-column:3}
+ #game #olz .forge-palette {display:grid;grid-template-columns:33% minmax(0,1fr);align-items:center}
+ #game #olz .forge-palette [role=radiogroup] {
+  display:flex;position:relative;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:#795434 #2a1a11;touch-action:pan-x pan-y
+ }
+ #game #olz .forge-palette button {flex:1 0 44px;scroll-snap-align:center}
+ #game #olz .forge-palette button::before {
+  content:"";width:clamp(23px,2.15cqw,54px);aspect-ratio:1;background:var(--c);border-radius:50%;
+  border:1px solid #917655;box-shadow:inset 0 0 5px #140800b0,0 2px 3px #000
+ }
+ #game #olz .forge-palette button[aria-checked=true]::before {outline:2px solid #f4cb7f;outline-offset:2px}
+ #game #olz .forge-right #vzfaces {border-top:1px solid #59452c;margin:.6cqh 0 0;padding:.6cqh 0 0}
+ #game #olz #vzfaces .forge-face {width:min(30%,8.4cqh);aspect-ratio:1;overflow:hidden;border:2px ridge #765e43}
+ #game #olz #vzfaces .forge-face.on {border-color:#ffda89;box-shadow:0 0 5px #b9782c}
+ #game #olz #vzfaces img {width:100%;height:100%;object-fit:cover}
+ #game #olz .forge-realm {display:none}
+@layer astra {
+ html.r4-form #game #olz .p23-seal {display:none!important}
+ html.r4-form #game #olz .vz-title {
+  top:0!important;left:0!important;transform:none!important;width:100%!important;height:10.3cqh!important;
+  min-height:38px!important;font-size:clamp(12px,2.04cqw,52px)!important;letter-spacing:.04em!important;
+  background:var(--form-E02) center/100% 100% no-repeat!important;border:0!important;
+  display:flex!important;align-items:center;justify-content:center;padding:0 0 1.4cqh!important;box-shadow:none!important
+ }
+ html #game #olz .vz-meta {z-index:5;left:max(1%,var(--pad-l,0px));height:max(44px,8.6cqh)}
+ html #game #olz .vz-lang button {height:44px!important;margin:0!important;font-size:max(11px,1.15cqw)!important;background:none!important;border:0!important;box-shadow:none!important}
+ html #game #olz .vz-lang button.on {color:#ffd380!important;text-decoration:underline;text-underline-offset:4px}
+ html #game #olz :where(.vz-back,#olzgo,.vz-name) {bottom:max(4px,1.6cqh)!important;height:max(44px,7.4cqh)!important;box-shadow:none!important;border:0!important}
+ html #game #olz :where(.vz-back,#olzgo) {
+  width:18cqw!important;min-width:104px!important;font-size:max(12px,1.6cqw)!important;
+  background:linear-gradient(180deg,#633c29,#2a140d 56%,#53311e) center/100% 100% no-repeat!important;
+  border:3px ridge #97734c!important;border-radius:6px!important;color:#ffe7be!important
+ }
+ html #game #olz .vz-back {left:6%!important}
+ html #game #olz #olzgo {right:5.1%!important;width:20.2cqw!important;border:none!important;background:var(--r-savas_butonu,linear-gradient(#892219,#530406 60%,#811812)) center/100% 100% no-repeat!important}
+ html #game #olz[data-race=sancak] .vz-back {border:none!important;background:var(--r-buton_ikincil_v9_9slice,linear-gradient(#775037,#391e0f)) center/100% 100% no-repeat!important}
+ html #game #olz .vz-name .vz-quill {display:none!important}
+ html #game #olz #olzgo:active {box-shadow:inset 0 0 14px black!important}
+ html #game #olz .vz-name {width:30cqw!important;min-width:196px!important;background:none!important;padding:0!important;gap:0!important}
+ html #game #olz #olzname {height:100%!important;font-size:max(12px,1.38cqw)!important;background:#0c0a09!important;border:2px ridge #70543b!important}
+ html #game #olz #olzdice {background:var(--a-zar-ikon_256) center/contain no-repeat!important;width:max(44px,4cqw)!important;height:max(44px,4cqw)!important;margin:0!important}
+ html #game #olz #olzdice::after,html #game #olz .vz-lang button::after {display:none!important}
+ html #game #olz :is(.vz-slots,.olz-msg) {font-size:max(11px,1.24cqw)!important}
+}
+#game #olz #olzl [data-v=sancak] .forge-emblem {background-image:var(--v16-arma-sancak)}
+#game #olz #olzl [data-v=ocak] .forge-emblem {background-image:var(--v16-arma-ocak)}
+#game #olz .forge-body .forge-palette button {min-height:max(44px,5.7cqh)}
+#game #olz .forge-body .forge-row {padding-block:1px}
+#game #olz .forge-body .forge-row .forge-count {bottom:3px}
+#game #olz .forge-body .forge-row b {padding-bottom:1em}
+#game #olz .forge-body .forge-row::before {inset:4% 0;grid-row:1}
+#game #olz .forge-body .forge-row .forge-label {font-size:max(11px,.95em)}
+#game #olz[data-race=ocak] :is(.forge-left,.forge-right) {
+ top:max(48px,10cqh);bottom:max(55px,14cqh);width:25%;grid-template-rows:6.2cqh minmax(0,1fr);
+ padding:1.3cqh 1.3cqw 1.6cqh;background:linear-gradient(135deg,#2b1717f5,#0d080bee 65%,#1b0d0cf7);
+ border:3px ridge #ab793f;border-radius:7px;box-shadow:inset 0 0 0 2px #120607,0 3px 9px black
+}
+#game #olz[data-race=ocak] #olzl {padding:0}
+#game #olz[data-race=ocak] #olzl .forge-banner {min-height:max(44px,6.4cqh);padding:2px;box-shadow:inset 0 0 0 2px #805832}
+#game #olz[data-race=ocak] #olzl .forge-emblem {display:none}
+#game #olz[data-race=ocak] .forge-classes {grid-template-columns:1fr;gap:1.2cqh}
+#game #olz[data-race=ocak] .forge-classes button {
+ align-items:flex-start;padding:0 1.2cqw;background:linear-gradient(100deg,#201516,#190e10);
+ border:2px ridge #62412d;border-radius:5px;height:max(47px,9.25cqh);gap:.65cqh;
+ font-size:max(12px,1.26cqw);text-align:left
+}
+#game #olz[data-race=ocak] .forge-classes .vz-ci {display:none}
+#game #olz[data-race=ocak] .forge-classes small {display:block;font:500 max(11px,.88cqw)/1.15 Roboto,sans-serif;color:#cfbba8}
+#game #olz[data-race=ocak] .forge-classes button.on {border-color:#ffc669;background:linear-gradient(120deg,#412219,#1d1114)}
+#game #olz[data-race=ocak] :is(.forge-classes,#olzl) button.on::after {background:none}
+#game #olz[data-race=ocak] .forge-options {display:flex;flex-direction:column}
+#game #olz[data-race=ocak] .forge-palette {display:block;margin:0 0 2cqh;order:-1}
+#game #olz[data-race=ocak] .forge-palette[data-key=skin] {order:-2}
+#game #olz[data-race=ocak] .forge-palette [role=radiogroup] {margin-top:.9cqh}
+#game #olz[data-race=ocak] .forge-palette button {min-height:max(44px,6cqh)}
+#game #olz[data-race=ocak] .forge-palette button::before {width:clamp(26px,2.65cqw,66px)}
+#game #olz[data-race=ocak] .forge-gender .on {background:linear-gradient(#c89030,#6b400a)}
+@layer astra {
+ html.r4-form #game #olz[data-race=ocak] .vz-title {height:max(44px,7cqh)!important;background:linear-gradient(#211c1d,#0c090a)!important;border-bottom:2px solid #996634!important;padding:0!important;font-size:max(12px,1.7cqw)!important}
+ html.r4-form #game #olz[data-race=ocak] .forge-realm {display:inline!important}
+ html.r4-form #game #olz[data-race=ocak] .forge-realm::before {content:" — "}
+ html #game #olz[data-race=ocak] #olzgo {background-image:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#c28929,#795116))!important}
+}
+@container (max-width:950px) {
+ #game #olz :is(.forge-left,.forge-right),#game #olz[data-race=ocak] :is(.forge-left,.forge-right) {width:27%;top:12cqh;bottom:max(52px,12cqh)}
+ #game #olz .forge-left {left:max(1.3%,var(--pad-l,0px))}
+ #game #olz .forge-right {right:max(1.3%,var(--pad-r,0px))}
+ #game #olz .forge-classes button {height:max(58px,14cqh)}
+ #game #olz #olzl .forge-banner {min-height:16cqh;padding:3%}
+ #game #olz .forge-body h2 {height:max(21px,5cqh)}
+ #game #olz .forge-classes {gap:1px}
+ #game #olz .forge-classes button span {font-family:Roboto,sans-serif}
+}
+@container (max-width:785px) {
+ #game #olz :is(.forge-left,.forge-right),#game #olz[data-race=ocak] :is(.forge-left,.forge-right) {width:30%;top:45px;bottom:51px}
+ #game #olz .forge-classes {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #game #olz .forge-classes button {height:52px}
+ #game #olz .forge-row {grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto}
+ #game #olz .forge-row::before {grid-area:1/1/3/-1}
+ #game #olz .forge-row button {grid-row:1/3;grid-column:1}
+ #game #olz .forge-row button:last-of-type {grid-column:3}
+ #game #olz .forge-row .forge-label {grid-column:2;justify-self:center;position:relative}
+ #game #olz .forge-row b {grid-area:2/2;color:white}
+ #game #olz .forge-row .forge-count {grid-column:3;grid-row:1/3}
+ #game #olz .forge-body .forge-row b {padding:0}
+ #game #olz .forge-palette {grid-template-columns:39% minmax(0,1fr)}
+ #game #olz #olzl {padding-inline:0}
+ #game #olz #olzl .forge-banner b {font-family:Roboto,sans-serif!important}
+ #game #olz .forge-body .forge-row button::before {margin-bottom:8px}
+}
+@container (max-height:380px) {
+ #game #olz :is(.forge-left,.forge-right) h2 {font-size:11px}
+}
+/* Beş portre için ortalanmış 3 + 2 sıra. */
+#game #olz .forge-right #vzfaces {
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;
+ justify-items:center;gap:.5cqh 0
+}
+#game #olz #vzfaces .forge-face {grid-column:span 2;width:min(96%,8.35cqh)}
+#game #olz #vzfaces .forge-face:nth-child(4) {grid-column:2/span 2}
+#game #olz .forge-body h2 {font-size:max(11px,1.01em)}
+#game #olz :is(.forge-left,.forge-right)>h2 {padding-top:1.25cqh}
+#game #olz .forge-classes button {overflow-wrap:normal}
+#game #olz :is(.forge-classes,.forge-gender,#olzl) button:active {filter:brightness(1.26)!important}
+#game #olz[data-race=ocak] :is(.forge-left,.forge-right)>h2 {padding-top:0}
+#game #olz[data-race=ocak] .forge-palette {margin-bottom:1cqh}
+@container (min-width:1100px) {
+ #game #olz[data-race=ocak] .forge-right #vzfaces {display:flex;flex-wrap:nowrap;gap:.35cqw}
+ #game #olz[data-race=ocak] #vzfaces .forge-face {width:18%}
+ #game #olz[data-race=ocak] .forge-left {left:2.25%}
+ #game #olz[data-race=ocak] .forge-right {right:2.25%;padding-bottom:13cqh}
+ #game #olz[data-race=ocak] .forge-body h2:last-of-type {margin-block:.4cqh}
+ #game #olz[data-race=ocak] .forge-classes button {height:max(48px,8.9cqh)}
+ #game #olz[data-race=ocak] .forge-palette {margin-bottom:.55cqh}
+ #game #olz[data-race=ocak] .forge-palette [role=radiogroup] {margin-top:.35cqh}
+ #game #olz[data-race=ocak] .forge-palette button {min-height:max(44px,5.65cqh)}
+ #game #olz[data-race=ocak] .forge-row {min-height:5.75cqh;padding:0}
+ #game #olz[data-race=ocak] .forge-right #vzfaces {margin:0;padding-block:.35cqh}
+ #game #olz[data-race=ocak] #vzfaces .forge-face {width:clamp(44px,6.5cqh,18%)}
+}
+@layer astra {
+ @container (min-width:1100px) {
+  html.r4-form #game #olz[data-race=ocak] .vz-title {justify-content:flex-start!important;padding-left:10.5cqw!important}
+  html #game #olz[data-race=ocak] .vz-meta {left:auto!important;right:2cqw;height:7cqh}
+  html #game #olz[data-race=ocak] .vz-back {top:1cqh!important;left:1.1cqw!important;width:8cqw!important;height:5cqh!important;min-height:44px!important;background:#161419!important;font-size:1.15cqw!important}
+  html #game #olz[data-race=ocak] #olzgo {left:37%!important;right:auto!important;width:26%!important;bottom:3.5cqh!important}
+  html #game #olz[data-race=ocak] .vz-name {left:auto!important;right:3.7cqw!important;transform:none!important;bottom:17cqh!important;width:22cqw!important;z-index:5}
  }
 }
