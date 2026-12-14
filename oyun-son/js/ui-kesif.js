@@ -3,6 +3,7 @@
 // Görseller tembel iner: kit (img/v51k/kit.bin: 7 yüzey + ikon atlası) ilgili ekran ilk açılınca; panoramalar yalnız seçilen bölgede.
 import { S, now } from './api.js';
 import { ACT, hooks, fmt, esc, run, toast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, xpGain, lootBox } from './ui-core.js';
+import { sprUrl } from './karakter-png.js';
 import { ri, svg } from './icons.js';
 import { PREMIUM, WAR_BONUS } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
@@ -94,7 +95,9 @@ function kesifCiz() {
       <p class="kf-uyari">${svg('lock')}<span>Keşif boyunca savaşlara katılamazsın. Enerji harcanmaz.</span></p>
       <button class="btn red big kf-git" data-a="kesifCik"${S.battle ? ' disabled' : ''}>Keşfe Çık</button>`;
   }
-  return `<div class="kf kf-${halk()}"><div class="kf-bg" style="background-image:url(img/v51k/kesif_${halk()}.webp)"></div><div class="kf-panel">${panel}</div></div>`;
+  const hero = S.char && sprUrl(S.char.race || S.faction, S.char.cls, S.char.gender);
+  const explorer = hero ? `<div class="kf-explorer" aria-hidden="true"><img src="${esc(hero)}" alt="" draggable="false"></div>` : '';
+  return `<div class="kf kf-${halk()}"><div class="kf-bg" style="background-image:url(img/v51k/kesif_${halk()}.webp)"></div>${explorer}<div class="kf-panel">${panel}</div></div>`;
 }
 ACT.kesifSure = d => { if (!d || !Object.hasOwn(KESIF.durs, d.d)) return; if (KESIF.durs[d.d].prem && myTier() <= 0) return toast('24 saatlik keşif Premium üyelere açıktır.'); KV.dur = d.d; redraw(); };
 ACT.kesifCik = async () => { const r = await run('kesif.start', { dur: KV.dur }); if (r) { sonDurum = durum(); redraw(); } };

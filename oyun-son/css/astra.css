@@ -1236,3 +1236,197 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  html.r4-astra #win #page .calx .kd b {color:var(--a-yazi)!important;text-shadow:0 1px 2px black,0 0 3px black!important}
  html.r4-astra #win #page .rk-bar~.board>.me {outline:1px solid var(--a-altin)!important;outline-offset:-3px}
 }
+
+/* Başkentten açılan panellerde de canlı profil verisi ve ödül durumu korunur. */
+@layer astra {
+ html.r4-astra #modal:has(>.box:is(.pq-box,.onl,.k4sv,.p23m)) {
+  background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/400px!important
+ }
+ html.r4-astra #modal>.box:is(.pq-box,.onl,.k4sv,.p23m) {
+  border-image:var(--r-ana_cerceve_v13_9slice) var(--rim-cut) fill / clamp(12px,2vw,30px) stretch!important;
+  background:var(--a-ui_halk_panel_center_tile_512) center/320px!important;box-shadow:none!important
+ }
+ html.r4-astra #modal>.box:is(.pq-box,.onl,.k4sv,.p23m)>:is(h2,.p23m-hd) {
+  border-image:var(--r-baslik_kemer_v13_9slice) var(--arch-cut) fill / 10px 38px 7px!important;
+  background:transparent!important;color:var(--a-altin)!important
+ }
+ html.r4-astra #modal .pq-box :is(.pq-rows>div,.pq-st>div,.pq-un,.pq-kl,.pq-bon),
+ html.r4-astra #modal .onl .onx-st {
+  border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 9px!important;
+  background:transparent!important;box-shadow:none!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #modal .pq-box :is(.pq-un,.pq-kl,.pp-gear,.pp-ava,.pq-acts button) {min-width:44px!important;min-height:44px!important}
+ html.r4-astra #modal .pq-box .pp-gear {
+  background:var(--a-ui_halk_icon_btn_settings) center/contain no-repeat!important;
+  border:none!important;box-shadow:none!important
+ }
+ html.r4-astra #modal .pq-box .pp-gear i {display:none!important}
+ html.r4-astra #modal .pq-box .pq-eq>.ico::before {
+  background:var(--a-ui_halk_slot_empty) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #modal .pq-box .pq-eq>.ico.it.g1::before {background-image:var(--r-yuva_nadirlik_nadir_v11)!important}
+ html.r4-astra #modal .pq-box .pq-eq>.ico.it:is(.g2,.g3)::before {background-image:var(--r-yuva_nadirlik_efsanevi_v11)!important}
+ html.r4-astra #modal .pq-acts button,html.r4-astra #modal .onl .onx-al {
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border:none!important;box-shadow:none!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #modal .pq-acts button:first-child,html.r4-astra #modal .onl .onx-al {
+  background-image:var(--r-buton_birincil_v9_9slice)!important
+ }
+ html.r4-astra #modal .onl .onx-c {
+  background:var(--r-odul_sandik_karti_v11_9slice) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important
+ }
+ html.r4-astra #modal .onl .onx-c:is(.run,.ok) {outline:1px solid var(--a-altin);outline-offset:-4px}
+ html.r4-astra #modal .onl .onx-c .onx-ch {
+  background:var(--r-odul_sandigi_kapali_v12) center/contain no-repeat!important
+ }
+ html.r4-astra #modal .onl .onx-c.lock .onx-ch {filter:saturate(.3) brightness(.8)!important}
+ html.r4-astra #modal .onl .onx-c:is(.got,.ok) .onx-ch {background-image:var(--r-odul_sandigi_acik_v12)!important}
+ html.r4-astra #modal .onl .onx-al {min-height:44px!important;min-width:44px!important}
+}
+@media(prefers-reduced-motion:no-preference) {
+ html.r4-astra:not(.motion-less) #modal .onl .onx-c.ok .onx-ch {animation:astra-chest 1.9s ease-in-out infinite alternate}
+ @keyframes astra-chest {from {filter:drop-shadow(0 0 3px #f09236)} to {filter:drop-shadow(0 0 9px #ffd979)}}
+}
+@layer astra {
+ html.r4-astra #modal:has(>.box.pq-box) {padding:4px!important;align-items:center!important}
+ html.r4-astra #modal>.box.pq-box {
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  max-height:calc(var(--lh) - 12px)!important;padding:12px 18px 16px!important
+ }
+ html.r4-astra #modal .pq-box>h2 {flex:none!important;min-height:44px!important}
+ html.r4-astra #modal .pq-box>.pq {
+  overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:#ab894f var(--a-derin);min-height:0!important;padding:0 4px 8px!important
+ }
+ html.r4-astra #modal .pq-box>.pq::-webkit-scrollbar {display:block!important;width:5px}
+ html.r4-astra #modal .pq-box .pq-st>div {padding-block:5px!important}
+ html.r4-astra #modal .box.onl .onlw {
+  background:var(--a-ui_halk_panel_center_tile_512) center/320px!important;
+  overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;min-height:0!important
+ }
+ html.r4-astra #modal .onl .onx-row {gap:4px!important;background:transparent!important}
+ html.r4-astra #modal .onl .onx-c .onx-t {
+  font:700 clamp(11px,calc(var(--lw)*.016),16px)/1.2 "K11 Sans",sans-serif!important;
+  padding:3px 0 3px 14px!important;background:none!important
+ }
+ html.r4-astra #modal .onl .onx-c .onx-no {
+  width:20px!important;height:20px!important;inset:5px auto auto 4px!important;
+  background:var(--a-ui_halk_badge_pill) center/100% 100% no-repeat!important;font-size:11px!important
+ }
+ html.r4-astra #modal .onl .onx-ch {height:clamp(44px,calc(var(--lh)*.17),102px)!important}
+ html.r4-astra #modal .onl .onx-c .pbar {
+  background:var(--r-ilerleme_bari_cerceve_v10_9slice) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #modal .onl .onx-c .pbar i {background:var(--a-bar_fill_xp_pure_480x26) center/cover no-repeat!important}
+ html.r4-astra #modal .k4sv .in {
+  background:var(--a-ui_halk_panel_center_tile_512) center/300px!important;
+  padding:4px 6px!important;overflow:auto!important
+ }
+ html.r4-astra #modal .k4sv .k4-kart {
+  height:clamp(120px,calc(var(--lh) - 190px),330px)!important;
+  border:none!important;box-shadow:none!important
+ }
+ html.r4-astra #modal .k4sv .k4-kart::after {
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 / 9px stretch!important
+ }
+ html.r4-astra #modal .k4sv .k4-res::after {content:none!important}
+ html.r4-astra #modal .k4sv .k4-sefer .k4-res {background-image:url(../sahneler/savas_kul_gecidi.webp)!important}
+ html.r4-astra #modal .k4sv .k4-meydan .k4-res {background-image:url(../sahneler/savas_pvp_arena.webp)!important}
+ html.r4-astra #modal .k4sv .k4-kesif .k4-res {background:url(../sahneler/savas_vahran_ovasi.webp) center/cover!important}
+ html.r4-astra #modal .k4sv .k4-bas {
+  margin:5px 5px 0!important;padding:6px 4px!important;
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #modal .k4sv .k4-bas b {font-size:clamp(12px,calc(var(--lw)*.019),22px)!important}
+ html.r4-astra #modal .k4sv .k4-bas small {font-size:11px!important}
+ html.r4-astra #modal .k4sv :is(.k4-ek,.k4-gir) {
+  min-height:44px!important;box-shadow:none!important;border:none!important;
+  font-size:clamp(12px,calc(var(--lw)*.016),18px)!important;text-shadow:0 1px 2px #000!important;
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #modal .k4sv .k4-gir {margin:0 8px 6px!important;background-image:var(--r-buton_kusan_altin_v9_9slice)!important}
+ html.r4-astra #modal .k4sv .k4-ek::before {content:none!important}
+ html.r4-astra #modal .k4sv :is(.off .k4-gir,.k4-ek:disabled) {background-image:var(--r-buton_devre_disi_v12_9slice)!important}
+}
+@layer astra {
+ html.r4-astra #modal>.box.k4sv {
+  width:min(calc(var(--lw) - 22px),960px)!important;max-width:calc(var(--lw) - 16px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  border-width:4px!important;padding:10px 14px 14px!important;max-height:calc(var(--lh) - 12px)!important
+ }
+ html.r4-astra #modal>.box.k4sv>.mx {
+  position:absolute!important;inset:9px 12px auto auto!important;z-index:5!important;
+  width:44px!important;height:44px!important;margin:0!important;transform:none!important;translate:none!important
+ }
+ html.r4-astra #modal>.box.k4sv>.in {min-height:0!important;flex:1 1 auto!important}
+ html.r4-astra #modal>.box.k4sv::before {content:none!important}
+ html.r4-astra #modal>.box.k4sv>h2 {
+  position:relative!important;inset:auto!important;translate:none!important;
+  height:44px!important;line-height:1!important;float:none!important;
+  border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px!important
+ }
+ html.r4-astra #modal>.box:is(.onl,.k4sv)>h2 {
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  width:100%!important;max-width:none!important;min-height:44px!important;flex-shrink:0!important;
+  padding:0 44px!important;box-sizing:border-box!important;margin:0 auto 3px!important;
+  background:var(--a-ui_halk_panel_center_tile_512) center/260px!important;
+  font-size:clamp(13px,calc(var(--lw)*.02),22px)!important;
+  letter-spacing:.02em!important;text-align:center!important;transform:none!important
+ }
+ html.r4-astra #modal>.box.k4sv>h2::before,html.r4-astra #modal>.box.k4sv>h2::after {content:none!important}
+ html.r4-astra #modal>.box.onl>.mctx {font-size:11px!important;pointer-events:none}
+ html.r4-astra #modal>.box.k4sv .k4-alt {flex-wrap:nowrap!important}
+ html.r4-astra #modal>.box.k4sv .k4-alt button {min-width:44px!important;flex:1 1 0;max-width:216px!important;padding:0 5px!important}
+ html.r4-astra #modal>.box.onl .onx-loot {font-size:clamp(11px,calc(var(--lw)*.014),16px)!important}
+}
+
+/* Keşif kartındaki Vahran yoluna oyuncunun kendi karakteriyle girilir. */
+html:not(.r4-astra) .kf-explorer {display:none}
+@layer astra {
+ html.r4-astra #win[data-scr=kesif]>.scrim {
+  background:var(--a-ui_halk_panel_center_tile_512) center/400px!important
+ }
+ html.r4-astra #win[data-scr=kesif] #page {padding:0!important;overflow:hidden!important}
+ html.r4-astra #win[data-scr=kesif] #page::after {content:none!important}
+ html.r4-astra #win .kf {min-height:0!important;container:trail / size}
+ html.r4-astra #win .kf-bg {background:url(../sahneler/savas_vahran_ovasi.webp) center 62%/cover no-repeat!important}
+ html.r4-astra #win .kf-explorer {
+  display:block;position:absolute;inset:6% 60% 2% 0;pointer-events:none
+ }
+ html.r4-astra #win .kf-explorer::before {
+  content:'';position:absolute;inset:84% 16% 0;background:radial-gradient(ellipse,#110e08cc,transparent 70%)
+ }
+ html.r4-astra #win .kf-explorer img {
+  position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(1px 4px 5px #1e120dbb)
+ }
+ html.r4-astra #win .kf-panel {
+  width:clamp(314px,56%,640px)!important;max-width:94%;max-height:96%!important;
+  border:0!important;border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 12px!important;
+  padding:14px!important;overflow:auto!important;overscroll-behavior:contain;gap:5px!important;
+  justify-content:safe center!important;scrollbar-width:thin;filter:drop-shadow(0 2px 5px #0009)!important
+ }
+ html.r4-astra #win .kf-panel>* {flex-shrink:0!important}
+ html.r4-astra #win .kf-sureler {grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(66px,1.3fr)!important}
+ html.r4-astra #win .kf-sure {
+  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
+  border:0!important;min-height:58px!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #win .kf-sure.on {background-image:var(--r-buton_kusan_altin_v9_9slice)!important;color:white!important;text-shadow:0 1px 2px #000}
+ html.r4-astra #win .kf-sure.kil {background-image:var(--r-buton_devre_disi_v12_9slice)!important}
+ html.r4-astra #win .kf-panel :is(.kf-git,.kf-don) {
+  background:var(--r-buton_birincil_v9_9slice) center/100% 100% no-repeat!important;
+  color:var(--a-yazi)!important;min-height:44px!important;padding:4px 18px!important;border:none!important
+ }
+ html.r4-astra #win .kf-panel :is(.kf-git,.kf-don)::before {content:none!important}
+ html.r4-astra #win .kf-saat .k-ik {background:var(--a-bildirim-kesif-ikon_256) center/contain no-repeat!important}
+ html.r4-astra #win .kf-saat.bitti .k-ik {background-image:var(--a-ui-icon-completed-seal_256)!important}
+ @container trail (height < 280px) {
+  html.r4-astra #win .kf-panel {gap:2px!important;padding-block:9px!important}
+  html.r4-astra #win .kf-panel .kf-bas {font-size:15px!important}
+  html.r4-astra #win .kf-sure {min-height:50px!important}
+  html.r4-astra #win .kf-uyari {font-size:11px!important}
+ }
+}
