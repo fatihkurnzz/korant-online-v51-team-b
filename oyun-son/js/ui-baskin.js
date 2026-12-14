@@ -1,7 +1,8 @@
 // Dünya Baskını (Kapı → Etkinlikler kartı, Menü kısayolu, savaş sonucu satırı). Kurallar shared/baskin.js'tedir.
 // Irk adları ve renkleri FACTIONS'tan okunur; ad değişirse kart kendiliğinden güncellenir.
 import { S, now } from './api.js';
-import { ACT, hooks, esc, fmt, closeModal, mobImg, lootKind } from './ui-core.js';
+import { ACT, cur, openWin, reload, hooks, esc, fmt, closeModal, mobImg, run, lootKind } from './ui-core.js';
+import { r4Hazir } from './rev04.js';
 import { ri, riBuyuk, ribUrl } from './icons.js';
 import { v15Url } from './p35-v15.js';
 import { FACTIONS } from '../shared/content.js';
@@ -36,17 +37,53 @@ function raceShare(D) {
 }
 const tiers = D => `<div class="bk-tiers">${BASKIN.gifts.map((g, i) => `<div class="${D.tier > i ? 'on' : ''}"><b>%${BASKIN.bars[i]}</b><span class="bk-od">${g.map(odulK).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
 
-hooks.baskinCard = D => {
-  if (!D) return '';
+// R036 · Etkinlik listesinden açılan ayrıntı aynı baskın verisini kullanır.
+function raidDetail(D, image) {
+  if (!D) return '<p class="mut">Baskın bilgileri yükleniyor…</p>';
+  const { W, usedN, can, clock, lk } = raidState();
+  const p = Math.min(100, Math.max(0, 100 * D.total / Math.max(1, D.target)));
+  const remaining = Math.max(0, BASKIN.tries - usedN);
+  const label = lk ? `Seviye ${BASKIN.lvl} gerekli` : !W.open ? 'Hafta sonu açılır' : !remaining ? 'Bugünkü hakların bitti' : 'Baskına saldır';
+  return `<section class="social-room raid-stage">
+    <div class="raid-pool">
+      <div><b>Ortak hasar havuzu · ${fmt(D.total)} / ${fmt(D.target)}</b><span>${clock}</span></div>
+      <div class="raid-meter" role="progressbar" aria-label="Ortak hasar" aria-valuenow="${Math.floor(p)}" aria-valuemin="0" aria-valuemax="100">
+        <i style="width:${p}%"></i><strong>%${Math.floor(p)} tamamlandı · Baraj ${D.tier}/${D.bars.length}</strong>
+      </div>
+    </div>
+    <div class="raid-foe">
+      ${image ? `<img alt="${esc(bossName())}" src="${image}" draggable="false">` : mobImg(BASKIN.boss, true, 'raid-fallback')}
+      <b>${esc(bossName())}</b><div>${raceShare(D)}</div>
+    </div>
+    <div class="raid-rewards"><strong>Başarı ödülleri · Baskın Ganimeti</strong>
+      <div class="raid-list">${BASKIN.gifts.map((g,i) => `<div class="${D.tier > i ? 'earned' : ''}">
+        <b>%${BASKIN.bars[i]} barajı · ${D.tier > i ? 'Açıldı' : 'Bekleniyor'}</b>
+        <span>${g.map(gName).join(' · ')}</span></div>`).join('')}</div>
+      <button data-a="baskinGo" ${can ? '' : 'disabled'}>${label} · ${remaining}/${BASKIN.tries} hak</button>
+    </div>
+  </section>`;
+}
+ACT.baskinDetail = () => openWin({
+  title: 'Dünya Baskını', displayTitle: 'Dünya Baskını · ' + bossName(), scr: 'raid', back: 'mnBaskin',
+  load: async () => Promise.all([run('baskin.view'), r4Hazir('yaratik:' + BASKIN.boss)]),
+  render: () => raidDetail(...(cur().data || []))
+});
+
+function raidState() {
   const t = now(), W = raidWindow(t), lk = S.lvl < BASKIN.lvl, usedN = (S.daily && S.daily.baskin) || 0, can = W.open && !lk && usedN < BASKIN.tries;
   const clock = W.open ? `Bitişe <b class="bk-left" data-end="${W.end}">${left(W.end - t)}</b>` : `Cumartesi 00:00'a <b class="bk-left" data-end="${W.start}">${left(W.start - t)}</b>`;
+  return { W, lk, usedN, can, clock };
+}
+hooks.baskinCard = D => {
+  if (!D) return '';
+  const { W, lk, usedN, can, clock } = raidState();
   const both = FK.map(f => `<b style="color:${FACTIONS[f].color}">${esc(FACTIONS[f].name)}</b>`).join(' ve ');
   return `<div class="bk-card ${W.open ? 'open' : 'shut'}" id="bkCard">
     <div class="bk-scene${v15Url('dunya-baskini-karadun-afis') ? ' v15a' : ''}">${bossBan()}${MOBS[BASKIN.boss] ? mobImg(BASKIN.boss, true, 'bk-mob') : ''}<div class="bk-title"><small>Dünya Baskını · Küllerin Tarikatı</small><b>${esc(bossName())}</b></div><span class="bk-clock">${clock}</span></div>
     <div class="bk-body">
       ${poolBar(D)}${tiers(D)}
       <div class="bk-alt"><div class="bk-irk"><h4>Irk katkısı</h4>${raceShare(D)}</div><div class="bk-eylem"><div class="chips"><span class="chip">${W.open ? 'Açık' : 'Hafta sonu açılır'}</span><span class="chip">Bugün ${usedN}/${BASKIN.tries}</span>${D.me ? `<span class="chip">Katkın ${fmt(D.me.dmg)} · ${D.me.rank}.</span>` : ''}${lk ? `<span class="chip">Kilitli · Sv. ${BASKIN.lvl}</span>` : ''}</div>
-      <div class="zbtns"><button class="btn red" data-a="baskinGo" ${can ? '' : 'disabled'}>Saldır</button></div></div></div>
+      <div class="zbtns"><button class="btn" data-a="baskinDetail">Ayrıntılar</button><button class="btn red" data-a="baskinGo" ${can ? '' : 'disabled'}>Saldır</button></div></div></div>
       <details class="bk-info"><summary>Baskın ve Köz kuralları</summary><p class="mut">Hafta içi rakip olan ${both}, hafta sonu aynı düşmana karşı birleşir: iki ırkın hasarı tek havuzda toplanır. Baraj geçildikçe saldırmış herkes (iki ırk) kademe ödülünü pazartesi postayla alır.</p>
       ${BASKIN.ofke ? `<p class="mut bk-ofke">${esc(ofkeMetni(bossName()))}</p>` : ''}
       <p class="mut bk-kural">${KOZ_KURAL}${S.kozp ? ` <b>Birikimin ${kozK(S.kozp)}/1,00.</b>` : ''}</p></details>
@@ -78,6 +115,12 @@ ACT.baskin = ACT.mnBaskin;
 
 // Geri sayım (kart açıkken saniyede bir)
 setInterval(() => {
-  const el = document.querySelector('#bkCard .bk-left');
-  if (el) el.textContent = left(+el.dataset.end - now());
+  const el = document.querySelector('#bkCard .bk-left,.raid-stage .bk-left');
+  if (!el || el.closest('[hidden]')) return;
+  const ms = +el.dataset.end - now();
+  if (ms <= 0 && !el.dataset.expired) {
+    el.dataset.expired = '1';
+    reload();
+  }
+  el.textContent = left(ms);
 }, 1000);
