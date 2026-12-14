@@ -1,7 +1,9 @@
 // Anıt Savaşı (shared/anit.js): Yemin Pazarı'nda Şaman Yashka'nın penceresinden girilir (Kristal Nöbeti ile aynı NPC).
 // Yashka'ya dokununca seçim: Kristal Nöbeti ya da Anıt Savaşı. Savaş ekranındaki puan/anıt şeridi combat.js'tedir.
+import { ri } from './icons.js';
+import { v16Yukle } from './p35-v16.js';
 import { S } from './api.js';
-import { ACT, esc, showModal, closeModal } from './ui-core.js';
+import { ACT, esc, fmt, showModal, closeModal } from './ui-core.js';
 import { ANIT, bracketOf } from '../shared/anit.js';
 import { NOBET } from '../shared/nobet.js';
 import { FACTIONS } from '../shared/content.js';
@@ -15,18 +17,52 @@ ACT.yashka = async () => { const { diyalog } = await import('./ui-diyalog.js');
     son: [{ t: NOBET.name, a: 'yashkaNobet' }, { t: ANIT.name, a: 'anit', ana: true }] }); };
 ACT.yashkaNobet = () => { closeModal(); ACT.nobet(); };
 ACT.anit = () => {
-  const br = bracketOf(S.lvl), left = Math.max(0, ANIT.daily - (S.daily?.anit || 0)), foe = S.faction === 'ocak' ? 'sancak' : 'ocak';
+  const br = bracketOf(S.lvl), left = Math.max(0, ANIT.daily - (S.daily?.anit || 0));
   const lock = S.lvl < ANIT.minLevel;
-  showModal(`<h2>${ANIT.name}</h2><div class="in anit-info">
-    <p><b style="color:${FACTIONS[S.faction]?.color}">${esc(FACTIONS[S.faction]?.name || '')}</b> partin ile <b style="color:${FACTIONS[foe]?.color}">${esc(FACTIONS[foe]?.name || '')}</b> partisi sınırda karşılaşır. Sahanın sağında iki tarafın da vurabildiği <b>${ANIT.mon}</b> durur.</p>
-    <ul class="anit-rules">
-      <li>${ANIT.side}'e ${ANIT.side} · ${ANIT.rounds} raunt (raunt: sahadaki herkes bir kez oynar)</li>
-      <li>Rakip öldürmek <b>1 puan</b> · düşen kahraman <b>${ANIT.respawn} raunt</b> sonra tam canla döner</li>
-      <li>Anıt her ${ANIT.regenEvery} rauntta canının %${Math.round(ANIT.regenPct * 100)}'ini yeniler</li>
-      <li>Anıt kesilirse anıta verilen hasarın <b>%50,1</b> ve fazlasını vuran taraf kazanır</li>
-      <li>Kesilmezse çok puanlı taraf; puan eşitse anıta çok hasar veren kazanır</li>
-    </ul>
-    <p class="mut">${br ? `Kuşağın: Sv. ${br.min}–${br.max}` : ''} · Bugün kalan hak: <b>${left}/${ANIT.daily}</b> · Bu sürümde yoldaşların ve rakipler yapay zekâyla oynar.</p>
-    <div class="mbtns"><button class="btn red" data-a="anitGo" ${lock || !left ? 'disabled' : ''}>${lock ? `Sv. ${ANIT.minLevel}'de açılır` : left ? 'Savaşa gir' : 'Bugünlük hak bitti'}</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'anit-box');
+  v16Yukle('ortak');
+  const flag = (id, group) => `<div class="march-flag ${id} ${id === S.faction ? 'home' : ''}">
+    <div><i aria-hidden="true"></i><b>${esc(FACTIONS[id].name)}</b><span>${group}</span></div></div>`;
+  const reward = (caption, r) => `<div><b>${caption}</b><span>${ri('san')} ${r.san} Şan</span><span>${ri('akce')} ${fmt(S.lvl * r.akcePer)} Akçe</span></div>`;
+  const caption = lock ? `Sv. ${ANIT.minLevel} gerekli` : left ? 'Anıt Savaşı’na gir' : 'Günlük hak bitti';
+  showModal(`<section class="march" aria-label="${ANIT.name}">
+    <div class="march-heading"><b translate="no">KORANT <small>ONLINE</small></b><strong role="heading" aria-level="2">${ANIT.name}</strong>
+      <button data-a="closeModal" aria-label="Vazgeç">‹ Geri</button></div>
+    <div class="march-field">
+      ${flag('sancak','Ordusu')}
+      <div class="march-versus"><div><span>Günlük hak</span><b>${left} / ${ANIT.daily}</b></div>
+        <img src="img/p27/vs_amblem.webp" alt="VS" draggable="false">
+        <div><span>${ANIT.mon}</span><b>${ANIT.side} × ${ANIT.side}</b></div></div>
+      ${flag('ocak','Lejyonu')}
+      <div class="march-level">${ANIT.rounds} raunt · ${br ? 'Sv. '+br.min+'–'+br.max : 'Sv. '+ANIT.minLevel+'+'}</div>
+    </div>
+    <div class="march-bottom">
+      <div class="march-note"><b>Kurallar</b><span>Rakip başına 1 puan. Anıt düşerse hasarın en az %50,1’ini veren taraf kazanır.</span>
+        <button data-a="marchRules" aria-controls="march-rules" aria-expanded="false">Tüm kurallar</button></div>
+      <button class="march-go" data-a="anitGo" ${!left || lock ? 'disabled' : ''}>${caption}</button>
+      <div class="march-prize">${reward('Zafer',ANIT.reward.win)}${reward('Yenilgi',ANIT.reward.lose)}
+        <small>Rakip başına +${ANIT.reward.perKill} Şan</small></div>
+    </div>
+    <section class="march-sheet" id="march-rules" hidden>
+      <b>Sınır Anıtı</b>
+      <ul class="anit-rules" tabindex="0">
+        <li>Her iki taraf da sahanın sağındaki anıta saldırabilir. Yoldaşlarını ve rakiplerini yapay zekâ yönetir.</li>
+        <li>${ANIT.side} kişilik iki takım ${ANIT.rounds} raunt oynar. Her canlı kahraman rauntta bir kere oynar.</li>
+        <li>Her rakip 1 puan değerindedir. Düşen kahraman ${ANIT.respawn} raunt sonra tam canla döner.</li>
+        <li>Anıt her ${ANIT.regenEvery} rauntta canının %${Math.round(ANIT.regenPct*100)}’ini yeniler.</li>
+        <li>Anıt yıkılırsa toplam anıt hasarının en az %50,1’ini veren taraf kazanır.</li>
+        <li>Anıt ayakta kalırsa puanı yüksek taraf kazanır. Puanlar eşitse anıta daha fazla hasar veren taraf kazanır.</li>
+      </ul>
+      <button data-a="marchRules">Kapat</button>
+    </section>
+  </section>`, 'anit-box');
+};
+ACT.marchRules = () => {
+  const sheet = document.getElementById('march-rules');
+  if (!sheet) return;
+  const open = sheet.hidden, trigger = sheet.parentElement.querySelector('[aria-controls=march-rules]');
+  sheet.hidden = !open;
+  for (const e of sheet.parentElement.children) if (e !== sheet) e.inert = open;
+  trigger.setAttribute('aria-expanded',String(open));
+  (open ? sheet.querySelector('button') : trigger).focus({preventScroll:true});
 };
 ACT.anitGo = () => { closeModal(); startBattle({ mode: 'anit' }); };
