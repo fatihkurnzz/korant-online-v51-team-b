@@ -1464,3 +1464,125 @@ html:not(.r4-astra) .kf-explorer {display:none}
   html.r4-astra #win .kf-uyari {font-size:11px!important}
  }
 }
+
+/* Karakter alt sekmeleri ve Ansiklopedi. Ağaç bağlantılarının koordinatını
+   ve mevcut yatay/dikey kaydırma alanlarını koru. */
+@layer astra {
+ html.r4-astra #win:not(.icm-var):has(.yt,.chx-unvan,[data-a=tab][data-id=rehber])>.scrim {
+  background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/420px!important
+ }
+ html.r4-astra #win:has(.yt,.chx-unvan,[data-a=tab][data-id=rehber]) .frame>header h2 {
+  border-image:var(--r-baslik_kemer_v13_9slice) var(--arch-cut) fill / 8px 32px 5px stretch!important
+ }
+ html.r4-astra #win #page :is(.yt-left,.yt-det,.yt-tree,.yt-mid,.rh-nav,.cxtypes) {
+  background:var(--a-ui_halk_panel_center_tile_512) center/320px!important;
+  border-image:none!important;box-shadow:none!important
+ }
+ html.r4-astra #win #page :is(.yt-cls,.yt-bar,.yt-tree .yt-th,.yt-note,.yt-add,.yt-dh,.rh-nav button,.cxtypes button,.tbtn,.kbon>div,[data-a=cxZone],[data-a=cxCls]) {
+  background:transparent!important;box-shadow:none!important;color:var(--a-yazi)!important;
+  border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 5px 8px!important
+ }
+ html.r4-astra #win #page :is(.yt-cls,.rh-nav button,.cxtypes button,.tbtn,[data-a=cxZone],[data-a=cxCls]).on {
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 7px!important;
+  outline:1px solid var(--a-altin)!important;outline-offset:-3px!important;color:var(--a-altin)!important
+ }
+ html.r4-astra #win #page .yt-map {
+  background:var(--a-ui_halk_panel_center_tile_512) center/240px!important;
+  scrollbar-color:var(--a-altin) var(--a-derin);scrollbar-width:thin
+ }
+ html.r4-astra #win #page .yt-lk {
+  background:var(--a-ui-icon-locked-padlock_256) center/contain no-repeat!important;
+  width:15px!important;height:15px!important;border:none!important
+ }
+ html.r4-astra #win .yt-lk svg {display:none!important}
+ html.r4-astra #win .yt-n.sel {outline:2px solid var(--a-altin)!important;outline-offset:-2px}
+ html.r4-astra #win #page :is(.yt-btn,.yt-pv button,.yt-bb,.yt-bar button) {
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border:none!important;color:var(--a-yazi)!important;min-height:44px!important;min-width:44px!important
+ }
+ html.r4-astra #win #page :is(.yt-btn.go,.yt-bb.on) {background-image:var(--r-buton_birincil_v9_9slice)!important}
+ html.r4-astra #win #page :is(.yt-btn,.yt-pv button,.yt-bb):disabled {background-image:var(--r-buton_devre_disi_v12_9slice)!important}
+ html.r4-astra #win #page .rh-page {
+  background:#ead6ad var(--r-parsomen_sayfa_v10_9slice) center/100% 100% no-repeat!important;
+  border-image:none!important;box-shadow:none!important;
+  padding:clamp(13px,2cqw,28px) clamp(18px,3cqw,44px)!important;
+  scrollbar-width:thin;scrollbar-color:#734518 #e7c58d
+ }
+ html.r4-astra #win #page .rh-page :is(.rh-intro,.rh-li) {
+  font:500 clamp(12px,1.6cqw,19px)/1.4 "K11 Sans",sans-serif!important;color:#28170e!important
+ }
+ html.r4-astra #win #page :is(.rh-nav button,.tbtn,.cxtypes button,[data-a=cxCls],[data-a=cxZone]) {
+  min-width:44px!important;min-height:44px!important;white-space:normal!important
+ }
+ html.r4-astra #win #page :is([data-a=cxItem],[data-a=mob]) {
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 7px!important;
+  background:var(--a-ui_halk_panel_center_tile_512) center/280px!important;box-shadow:none!important;
+  min-width:44px!important;min-height:44px!important
+ }
+}
+@layer astra {
+ html.r4-astra #win #page:has(>.yt) {container:skills / inline-size}
+ html.r4-astra #win #page .yt :is(.yt-tree,.yt-det,.yt-left) {
+  overflow-y:auto!important;overscroll-behavior:contain;
+  scrollbar-color:#927043 var(--a-derin)
+ }
+ html.r4-astra #win #page .yt :is(.yt-lk,.yt-n>em) {pointer-events:none}
+ html.r4-astra #win #page .yt :is(.yt-n,.yt-b)::before {
+  background:var(--a-ui_halk_slot_empty) center/100% 100% no-repeat!important;
+  box-shadow:none!important;border-image:none!important
+ }
+ html.r4-astra #win #page .yt :is(.yt-n,.yt-b).sel::before {
+  background-image:var(--a-ui_halk_slot_selected)!important
+ }
+ html.r4-astra #win #page .yt .yt-kv {
+  background:var(--a-ui_halk_panel_center_tile_512) center/230px!important;box-shadow:none!important
+ }
+ html.r4-astra #win #page .yt .yt-pv {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #win #page .yt .yt-tree>.yt-add {
+  background:var(--a-ui_halk_panel_center_tile_512) center/230px!important;
+  box-shadow:none!important
+ }
+ @container skills (width < 615px) {
+  html.r4-astra #win #page .yt {grid-template-columns:92px minmax(0,1fr) clamp(126px,25cqw,148px)!important;gap:3px!important}
+  html.r4-astra #win #page .yt .yt-left h5 {white-space:normal!important}
+  html.r4-astra #win #page .yt .yt-cls b {font-size:11px!important}
+  html.r4-astra #win #page .yt .yt-left {overflow-x:hidden!important;padding:0!important}
+  html.r4-astra #win #page .yt .yt-trees {
+   grid-template-columns:repeat(3,minmax(94px,1fr))!important;gap:2px!important;
+   overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x proximity;
+   overscroll-behavior:contain;scrollbar-width:thin!important
+  }
+  html.r4-astra #win #page .yt .yt-tree {height:100%!important;scroll-snap-align:start;scroll-padding-block:22px 45px!important}
+  html.r4-astra #win #page .yt .yt-th {gap:1px!important;padding:0 4px!important}
+  html.r4-astra #win #page .yt .yt-th::before {display:none!important}
+  html.r4-astra #win #page .yt .yt-th b {font-size:11px!important;letter-spacing:0!important}
+  html.r4-astra #win #page .yt .yt-load small {display:none!important}
+  html.r4-astra #win #page .yt .yt-bar {gap:0 2px!important;padding:1px!important}
+  html.r4-astra #win #page .yt .yt-bar .yt-bb {font:500 11px/1.1 "K11 Sans",sans-serif!important;white-space:normal!important;padding:2px 4px!important}
+  html.r4-astra #win #page .yt .yt-bar .yt-load {gap:1px!important}
+  html.r4-astra #win #page .yt .yt-bar .yt-ls {width:17px!important;height:17px!important}
+  html.r4-astra #win #page .yt .yt-pv {display:grid!important;grid-template-columns:1fr 1fr;justify-items:center}
+  html.r4-astra #win #page .yt .yt-pv>span {grid-column:span 2;flex-direction:row!important;gap:4px}
+  html.r4-astra #win #page .yt .yt-det {display:block!important;padding-inline:4px!important}
+  html.r4-astra #win #page .yt .yt-det .yt-btn {width:100%;white-space:normal!important}
+ }
+ html.r4-astra #win #page :is(.chx-band,.chx-unvan>.hint,.kbon>div,.tbtn) {
+  background:transparent!important;border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px!important;
+  box-shadow:none!important
+ }
+ html.r4-astra #win #page .chx-band .chx-pills>span {
+  background:var(--a-ui_halk_panel_center_tile_512) center/240px!important;
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 5px!important
+ }
+ html.r4-astra #win #page .chx-unvan .pbar {background:var(--r-ilerleme_bari_cerceve_v10_9slice) center/100% 100% no-repeat!important}
+ html.r4-astra #win #page .sub>button:is([data-a=cxZone],[data-a=cxCls]) {
+  clip-path:none!important;text-shadow:0 1px 2px #000!important
+ }
+ html.r4-astra #win #page .sub>button:is([data-a=cxZone],[data-a=cxCls])::before {content:none!important}
+ html.r4-astra #win #page:has(>.cxtypes)>.mut {
+  font:500 clamp(11px,1.3cqw,16px)/1.22 "K11 Sans",sans-serif!important;
+  margin:3px 0!important;color:var(--a-soluk)!important
+ }
+}
