@@ -1,0 +1,135 @@
+/* R019 · Gölet ve yakalama defteri. Su yüzeyi de aynı atış denetimini kullanır. */
+@layer astra {
+ #game #modal:not([hidden]):has(>.pier51),#game #modal>.box.pier51 {
+  position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;transform:none!important;translate:none!important;zoom:1!important;
+  box-shadow:none!important;border:0!important;border-radius:0!important;animation:none!important;background:#0e121c!important;
+  backdrop-filter:none!important
+ }
+ #game #modal>.pier51 {
+  --pier-h:max(48px,calc(.074 * var(--lh)));--pier-line:#d1a761;--pier-panel:#0f131b;
+  --pier-f:clamp(11px,min(.0128 * var(--lw),.025 * var(--lh)),27px);
+  --pier-g:clamp(4px,calc(.01 * var(--lh)),16px);
+  font:500 var(--pier-f)/1.15 "K11 Sans",Arial,sans-serif!important;color:#faedce!important;
+  text-shadow:0 1px 1px #000!important
+ }
+ #game #modal>.pier51::before,#game #modal>.pier51::after,
+ #game #modal>.pier51 :is(button,h2)::before,#game #modal>.pier51 :is(button,h2)::after {content:none!important}
+ #game .pier51 .pier-water {
+  position:absolute;inset:0;background:var(--gol,none) center/cover;
+  touch-action:manipulation;cursor:pointer
+ }
+ #game .pier51.pier-fallback .pier-water {background-image:url(../sahneler/sahne_balik_tutma.webp)}
+ #game .pier51:not(:is([data-state=wait],[data-state=bite],[data-state=bar])) .pier-float {display:none}
+ #game .pier51[data-state=book] .pier-water {pointer-events:none}
+ #game .pier51[data-state=book] .pier-water::after {content:"";position:absolute;inset:0;background:rgba(5,8,16,.73)}
+ #game .pier51 .pier-head {
+  display:flex;align-items:center;position:absolute;inset:0 0 auto;
+  height:calc(var(--pier-h) + var(--sat,0px));padding:var(--sat,0px) calc(var(--sar,0px) + 1%) 0 calc(var(--sal,0px) + max(72px,8%));
+  background:var(--pier-panel);border-block:2px solid var(--pier-line);gap:var(--pier-g)
+ }
+ #game #modal>.pier51 .pier-title {
+  display:block!important;margin:0!important;padding:0!important;height:auto!important;min-width:0!important;width:auto!important;
+  font:700 1.18em/1.08 "Source Serif 4",Georgia,serif!important;letter-spacing:.01em!important;
+  text-transform:uppercase!important;text-align:left!important;color:#f0c078!important;
+  background:none!important;box-shadow:none!important;border:none!important;text-shadow:0 1px #000!important
+ }
+ #game #modal>.pier51 button {
+  display:inline-flex!important;justify-content:center!important;align-items:center!important;gap:.35em!important;
+  min-height:44px!important;height:auto!important;min-width:44px!important;width:auto!important;max-width:none!important;
+  padding:.26em .7em!important;margin:0!important;position:relative!important;inset:auto!important;
+  color:#fff0cd!important;background:#1c2330!important;border:1px solid var(--pier-line)!important;border-radius:.45em!important;
+  font:700 .93em/1.1 "K11 Sans",Arial,sans-serif!important;letter-spacing:normal!important;text-shadow:0 1px 2px #090807!important;
+  white-space:normal!important;transform:none!important;box-shadow:inset 0 0 0 1px #483727!important;touch-action:manipulation
+ }
+ #game #modal>.pier51 button:enabled:active {filter:brightness(1.35)!important}
+ #game #modal>.pier51 button:focus-visible {outline:2px solid white!important;outline-offset:-3px}
+ #game #modal>.pier51 button:disabled {color:#c3c6c9!important;background:#242831!important;filter:none!important;opacity:1!important}
+ #game #modal>.pier51>.mx {
+  position:absolute!important;left:calc(var(--sal,0px) + 1%)!important;
+  top:calc(var(--sat,0px) + var(--pier-h) * .5)!important;transform:translateY(-50%)!important;
+  width:max(56px,5.8%)!important;padding:.2em!important;z-index:4!important
+ }
+ #game .pier-tools,#game .pier-cash {display:flex;gap:var(--pier-g);align-items:center;white-space:nowrap;margin-inline-start:auto}
+ #game .pier-tools i {width:1.7em;height:1.7em;background:var(--olta) center/contain no-repeat}
+ #game .pier-tools .pier-book i {background-image:var(--sazan)}
+ #game .pier-tools strong {color:#e9c782}
+ #game .pier51 .pier-panel {
+  display:grid;position:absolute;inset:auto auto calc(var(--sab,0px) + 3.2%) 50%;transform:translateX(-50%);
+  width:57.5%;height:max(94px,16.8%);max-width:calc(100% - var(--sal,0px) - var(--sar,0px) - 10px);
+  padding:var(--pier-g) 3%;gap:calc(.55 * var(--pier-g));grid-template:1fr max(14px,calc(.033 * var(--lh))) max-content/minmax(0,1fr);
+  align-items:center;justify-items:center;background:var(--pier-panel);
+  border:2px solid var(--pier-line);border-radius:.65em;box-shadow:0 3px 10px #0404058c
+ }
+ #game #modal>.pier51 .pier-panel p {
+  color:#f4c676!important;font:700 .92em/1.12 "Source Serif 4",Georgia,serif!important;
+  text-align:center!important;text-transform:uppercase!important;margin:0!important;padding:0!important
+ }
+ #game .pier-track {position:relative;width:100%;height:100%;border:2px solid #a1793c;background:#0d1017;border-radius:.35em}
+ #game .pier-track>* {position:absolute;inset:0 auto 0 0;background:#3a9fc8;border-radius:.18em}
+ #game .pier-track .pier-zone {background:#399865;border-inline:2px solid #abff9d}
+ #game .pier-track .pier-mark {width:max(4px,.32em);inset-block:-4px;transform:translateX(-50%);background:#fff4b9;box-shadow:0 0 4px #19150d}
+ #game #modal>.pier51 .pier-go {min-width:min(100%,15.5em)!important;text-transform:uppercase!important;background:linear-gradient(#b88b39,#845b1e)!important}
+ #game #modal>.pier51:is([data-state=bite],[data-state=bar]) .pier-go {background:linear-gradient(#a54623,#682910)!important}
+ #game .pier51:is([data-state=wait],[data-state=bite],[data-state=bar]) .pier-float {
+  position:absolute;left:78%;top:60%;width:max(12px,1%);aspect-ratio:.8;
+  background:linear-gradient(#ffd275 12%,#e34728 12% 46%,#fff0be 46% 80%,#232131 80%);border:1px solid #311d16;
+  border-radius:65% 65% 49% 49%;animation:pier-bob 1.7s ease-in-out infinite;box-shadow:0 5px 6px #1d273b
+ }
+ #game .pier-float::before,#game .pier-float::after {content:"";position:absolute;left:-170%;width:440%;height:65%;bottom:-15%;border:2px solid #f2faffaa;border-radius:50%;animation:pier-ring 2s linear infinite}
+ #game .pier-float::after {animation-delay:-1s}
+ #game .pier51[data-state=bite] .pier-float {animation:none;transform:translateY(85%) scaleY(.55);box-shadow:0 0 13px 5px #ffc560}
+ @keyframes pier-bob {50% {transform:translateY(25%) rotate(6deg)}}
+ @keyframes pier-ring {from {transform:scale(.5)} to {transform:scale(1.9);opacity:0}}
+ @media (prefers-reduced-motion:reduce) {
+  #game .pier51 .pier-float,#game .pier51 .pier-float::before,#game .pier51 .pier-float::after {animation:none!important}
+ }
+ #game .pier51[data-state=book] .pier-panel {
+  inset:calc(var(--sat,0px) + max(var(--pier-h) + var(--pier-g),12.7%)) auto calc(var(--sab,0px) + 5.5%) 50%;
+  width:72.5%;height:auto;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:1.4% 2.6%;gap:2%
+ }
+ #game .pier-panel header {display:grid;text-align:center;gap:.55em;align-content:center;min-height:calc(.12 * var(--lh))}
+ #game .pier-panel header b {color:#f0c478;font:700 1.28em/1.13 "Source Serif 4",Georgia,serif;text-transform:uppercase}
+ #game .pier-panel ol {
+  width:100%;height:100%;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(40px,1fr);gap:var(--pier-g) 1.5%;overflow:auto;touch-action:pan-y;scrollbar-width:thin
+ }
+ #game .pier-panel li {display:grid;align-content:center;justify-items:start;text-align:left;gap:.22em;padding:.15em .85em;border:1px solid #bc9458;
+  background:#181e2a;border-radius:.5em;font-size:.91em}
+ #game .pier-panel li.caught {border-color:var(--rare);box-shadow:inset 0 0 0 1px var(--rare);background:#20303c}
+ #game .pier-panel li span {color:#d7d8de;font-size:.9em}
+ #game .pier-panel footer {display:flex;gap:1em;justify-content:center;margin-top:.7em;width:100%}
+ #game #modal>.pier51[data-state=book] footer button {min-width:min(46%,14em)!important;min-height:max(44px,calc(.065 * var(--lh)))!important}
+ #game #modal>.pier51 .pier-sell:enabled {background:#196340!important}
+ /* R019 defter · aynı yükseklikte beş satır ve altta bağımsız işlem sırası. */
+ @media (min-width:901px) and (min-height:541px) and (orientation:landscape) {
+  #game .pier51[data-state=book] .pier-panel {
+   top:max(calc(var(--sat,0px) + var(--pier-h) + 6px),12.67%);bottom:max(calc(var(--sab,0px) + 6px),5.9%);
+   grid-template-rows:minmax(0,1fr) 62% minmax(0,.9fr);
+   gap:0;padding:0 calc(.02625 * var(--lw))
+  }
+  #game .pier-panel ol {row-gap:3.75%;column-gap:3.63%}
+  #game .pier-panel li {
+   border:2px solid #b99152;padding-inline:1em;font-size:.9em;
+   background:#181e2b;line-height:1.17
+  }
+  #game .pier-panel li:not(.known) {display:flex;gap:.65em;align-items:center;justify-content:flex-start}
+  #game .pier-panel header {min-height:0}
+  #game .pier-panel footer {margin-top:.55em}
+  #game #modal>.pier51[data-state=book] footer button {border-width:2px!important;min-width:min(46%,calc(.169 * var(--lw)))!important;text-transform:uppercase!important}
+ }
+ @media (max-height:540px),(max-width:900px),(orientation:portrait) {
+  #game .pier51 .pier-panel {width:72%;bottom:calc(var(--sab,0px) + 2%)}
+  #game .pier51[data-state=book] .pier-panel {width:90%;inset-block:calc(var(--sat,0px) + var(--pier-h) + 4px) calc(var(--sab,0px) + 4px);gap:4px;padding:4px 1.4%}
+  #game .pier-panel header {gap:2px;min-height:0}
+  #game .pier-panel header b {font-size:1.1em}
+  #game .pier-panel footer {margin:0}
+  #game .pier-panel ol {grid-auto-rows:minmax(30px,1fr);gap:3px 1.3%}
+  #game #modal>.pier51 .pier-title {font-size:1.02em!important}
+  #game .pier-tools .pier-energy {display:none}
+  #game .pier-tools .pier-rod {display:grid!important;grid-template-columns:auto auto;gap:0 .25em!important}
+  #game .pier-tools .pier-rod i {grid-row:span 2}
+  #game #modal>.pier51 button {padding:.22em .42em!important}
+ }
+}
