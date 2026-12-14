@@ -118,7 +118,7 @@ ACT.mineTrade = async d => { const r = await doAct('mine.trade', { k: d.k, n: +d
 // Sürüm 13: Yemin Pazarı'nda iki ayrı yer ve iki ayrı pencere. Pazar: oyuncudan oyuncuya ilanlar (market.list / sell / mine / cancel / buy).
 // Tüccar: NPC dükkânı (npc.buy / npc.sell; shared/npc.js). İksirler başkentteki İksir ve Parşömen dükkânına taşındı (aşağıda).
 const MV = { sub: 'buy', kind: 'all', rar: 'all', cls: 'all', sort: 'new', q: '', sel: null, bsel: null, pg: 0 };
-const TV = { sub: 'weapons', shop: 'halvor', cls: 'all', pick: new Set(), last: null, soz: null };
+const TV = { sub: 'weapons', shop: 'halvor', inspect: null, cls: 'all', pick: new Set(), last: null, soz: null };
 // P33 (GPT NPC replikleri): tezgâh → GPT eylem adı; satış/alış SONUCUNDAN sonra NPC satırı (TR'de; Kragmir tüccarına Halvor satırı kopyalanmaz)
 const SOZ_TEZGAH = { halvor: 'merchant', silah: 'c_silah', zirh: 'c_zirh', taki: 'c_taki' };
 const tezgahSoz = ok => { TV.soz = soz(SOZ_TEZGAH[TV.shop], ok ? 'basari' : 'basarisizlik', TV.shop === 'halvor' ? S.faction : 'ortak'); };
@@ -171,12 +171,12 @@ ACT.market = d => {
 ACT.pazar = () => ACT.market({ tab: 'pazar' });
 // Tüccar penceresi: Silahlar · Zırhlar · Erzak · Tüccara sat. Öğreticideki ilk alım Tüccar Halvor penceresinde (ui-ogretici.js)
 function openShop(k, sub) {
-  TV.shop = k; TV.soz = null; TV.greet = k === 'halvor' && S.faction === 'ocak' ? soz('merchant', 'selamlama', S.faction) : null; const c = SHOPS[k]; TV.sub = sub && c.tabs.some(t => t[0] === sub) ? sub : c.tabs[0][0];
+  TV.shop = k; TV.soz = null; TV.inspect = null; TV.pick.clear(); TV.last = null; TV.greet = k === 'halvor' && S.faction === 'ocak' ? soz('merchant', 'selamlama', S.faction) : null; const c = SHOPS[k]; TV.sub = sub && c.tabs.some(t => t[0] === sub) ? sub : c.tabs[0][0];
   if (k === 'taki') { MV.kind = 'jewel'; MV.rar = 'all'; MV.cls = 'all'; MV.q = ''; }
   if (c.face.startsWith('npc_')) p24Img(c.face).then(u => { if (u && TV.shop === k && cur()?.title === shopTitle(k)) redraw(); });
   if (k !== 'halvor') p25bImg();
-  if (k === 'halvor') { TV.goods = null; TV.pick.clear(); TV.last = null; }
-  openWin({ title: shopTitle(k), displayTitle: k === 'halvor' ? c.name : undefined, scr: k === 'halvor' ? 'halvor' : 'dukkan', load: async () => k === 'taki' && TV.sub === 'jewels' && !locked('market') ? run('market.list') : null, render: tuccarPage });
+  if (k === 'halvor') TV.goods = null;
+  openWin({ title: shopTitle(k), displayTitle: k === 'halvor' ? c.name : 'Yemin Pazarı · Silah, Zırh ve Takı', scr: k === 'halvor' ? 'halvor' : 'dukkan', load: async () => k === 'taki' && TV.sub === 'jewels' && !locked('market') ? run('market.list') : null, render: tuccarPage });
 }
 // Tüccar Halvor: yalnız Erzak / Örs Malzemeleri / Genel satış. Öğreticideki ilk alım Halvor penceresinde (ui-ogretici.js)
 ACT.tuccar = () => {
@@ -311,63 +311,99 @@ function halvorPage(SH, C) {
         <button data-a="tcBuy" data-id="${item.id}" ${reason ? 'disabled' : ''}>${reason || 'Satın al · ' + fmt(item.price) + ' Akçe'}</button>
       </div></div>`;
   };
-  const sell = () => {
-    const items = shopSellable(), ids = new Set(items.map(x => x.id));
-    for (const id of TV.pick) if (!ids.has(id)) TV.pick.delete(id);
-    const sel = items.filter(x => TV.pick.has(x.id)), total = sel.reduce((a, x) => a + sellPrice(x), 0);
-    const focus = items.find(x => x.id === TV.last);
-    const count = items.filter(x => x.g === 0 && !x.p && !x.r).length, fish = fishBagValue(S);
-    return `<div class="hv-sell">
-      <div class="hv-actions">
-        <button data-a="tcPlain" ${count ? '' : 'disabled'}>Sıradanları sat (${count})</button>
-        <button data-a="tcPickG" data-g="0">Standartları seç</button>
-        <button data-a="tcPickG" data-g="-1">Temizle</button>
-        ${fish ? `<button data-a="balikSat">Balıkları sat (+${fmt(fish)})</button>` : ''}
-      </div>
-      <div class="hv-bag">
-        ${invGrid(items, { act: 'tcPick', sel: TV.pick, note: x => fmt(sellPrice(x)), empty: 'Satılabilecek eşyan yok.' })}
-        <div class="hv-inspect">${focus ? `<button class="hv-summary" data-a="hvBilgi" data-id="${focus.id}">
-          <b>${esc(itemName(focus))}</b><span>${fmt(sellPrice(focus))} Akçe · Ayrıntılar</span></button>` : ''}
-          <div class="hv-full">${itemCard(focus)}</div></div>
-      </div>
-      <div class="hv-total"><span>Çanta ${S.items.length}/${BAG_LIMIT}</span>
-        <button data-a="tcSell" ${sel.length ? '' : 'disabled'}>${sel.length ? `${sel.length} eşyayı sat · +${fmt(total)} Akçe` : 'Eşya seç'}</button></div>
-      </div>`;
-  };
   return `<div class="hv-shop"><div class="hv-owner"><img src="${src}" alt="${esc(C.name)}">${say}</div>
-    <div class="hv-counter"><div class="hv-tabs">${tabs}</div>${satis ? sell() : goods()}</div></div>`;
+    <div class="hv-counter"><div class="hv-tabs">${tabs}</div>${satis ? merchantSale() : goods()}</div></div>`;
 }
 ACT.hvBilgi = d => {
   const it = shopSellable().find(x => x.id === +d.id);
   if (it) showModal(`<h2>Eşya ayrıntıları</h2><div class="in">${itemCard(it)}</div>`);
 };
 ACT.hvSec = d => { TV.goods = d.id; redraw(); };
-function tuccarPage() {
-  const first = tutorialBuy(), SH = merchantShelves(S, now()), C = shopOf(), subs = pzSub(TV.sub, C.tabs, 'tcSub');
-  if (TV.shop === 'halvor') return halvorPage(SH, C);
-  const head = `<div class="pz-head k-card2 tc-${TV.shop}"><div class="pz-bigpor">${shopFace(C)}</div><div class="grow"><b>${C.name}</b><p>${TV.soz ? esc(TV.soz) : TV.sub === 'sell' ? C.sellSay : C.say}</p>${!TV.soz && TV.greet ? `<p class="mut">${esc(TV.greet)}</p>` : ''}</div>${TV.shop === 'silah' || TV.shop === 'zirh' ? '<i class="dk-ocak" aria-hidden="true"></i>' : ''}</div>`;
-  const ware = x => { const it = { b: x.b, g: 0, p: 0 }, B = itemBase(x.b), left = npcLeft(S, x.id), ok = S.akce >= x.price && left > 0;
-    // P25-b: 2'li ızgarada perçinli kart; solda büyük simge kuyusu, sağda ad / nitelik · stok / fiyat + Al
-    return `<div class="pz-card dk-card g0"><div class="dk-well">${ico(it, 'lg')}</div><div class="dk-body"><div class="pz-nm">${itemLine(it)}</div><div class="pz-bd">${B.cls ? `<span class="pz-b">${B.cls.map(c => CLASSES[c].name).join(' · ')}</span>` : ''}${B.set ? `<span class="pz-b pz-st">Set: ${esc(B.set)}</span>` : ''}<span class="dk-stok">Stok: ${left}</span></div><div class="pz-bot"><b class="price">${ri('akce')} ${fmt(x.price)} <small>Akçe</small></b><button class="btn sm ${ok ? 'red' : ''}" data-a="${first && CLASSES[x.id] ? 'npcBuy' : 'tcBuy'}" data-id="${x.id}" ${ok ? '' : 'disabled'}>Al</button></div></div></div>`; };
-  const nt = `<p class="mut">Her üründen günde ${NPC_DAILY} tane; hepsi Standart nadirliktedir. Daha iyisi yaratıklardan, Boss’lardan ve pazardan gelir.</p>`;
-  if (TV.sub === 'weapons' || TV.sub === 'shields') { const sh = TV.sub === 'shields', rows = SH.weapons.filter(x => (itemBase(x.b).kind === 'shield') === sh); return `${head}${subs}<div class="dk-grid">${rows.map(ware).join('')}</div>${nt}`; }
-  if (TV.sub === 'jewels') {
-    if (locked('market')) return `${head}${subs}<div class="pz-note">Takı tezgâhı seviye ${UNLOCK.market} olunca açılır.</div>`;
-    const D = cur().data; if (!D) return `${head}${subs}${loading}`;
-    return `${head}${subs}<div class="hint">Mücevherci Selin’in vitrininde oyuncuların koyduğu takı ilanları durur (Yüzük, Kolye, Kemer, Tılsım). Alım Pazar kurallarıyla yapılır.</div><div id="pzlist">${pzListHtml(D.listings)}</div>`;
-  }
-  if (TV.sub === 'armors') {
-    const c = TV.cls, rows = SH.armors.filter(x => c === 'all' || x.cls === c);
-    return `${head}${subs}${pzSub(c, [['all', 'Hepsi'], ...CLASS_KEYS.map(k => [k, CLASSES[k].name])], 'tcCls')}<div class="dk-grid">${rows.length ? rows.map(ware).join('') : '<p class="mut">Bu sınıfın bugünkü rafı boş; yarın yenilenir.</p>'}</div><p class="mut">Zırh rafı her gün farklı 12 parçaya döner. Yenilenmeye ${clockText(nextDay() - now())} var.</p>`;
-  }
-  const items = shopSellable();
-  for (const id of [...TV.pick]) if (!items.some(x => x.id === id)) TV.pick.delete(id);
-  const sel = items.filter(x => TV.pick.has(x.id)), total = sel.reduce((a, x) => a + sellPrice(x), 0), plain = items.filter(x => x.g === 0 && !x.p && !x.r);
-  return `${head}${subs}<div class="sub"><button data-a="tcPlain" ${plain.length ? '' : 'disabled'}>Sıradanları sat (${plain.length})</button><button data-a="tcPickG" data-g="0">Standartları seç</button><button data-a="tcPickG" data-g="-1">Temizle</button>${fishBagValue(S) ? `<button data-a="balikSat">Balıkları sat (+${fmt(fishBagValue(S))})</button>` : ''}<span class="sp"></span><button data-a="tcSell" class="on" ${sel.length ? '' : 'disabled'}>${ri('akce')} ${sel.length} eşyayı sat (+${fmt(total)})</button></div>
-    ${itemCard(items.find(x => x.id === TV.last))}${invGrid(items, { act: 'tcPick', sel: TV.pick, note: x => `${fmt(sellPrice(x))}`, empty: 'Satılabilecek (kuşanılmamış) eşyan yok.' })}`;
+function merchantSale() {
+  const items = shopSellable(), ids = new Set(items.map(x => x.id));
+  for (const id of TV.pick) if (!ids.has(id)) TV.pick.delete(id);
+  const sel = items.filter(x => TV.pick.has(x.id)), total = sel.reduce((a, x) => a + sellPrice(x), 0);
+  const focus = items.find(x => x.id === TV.last);
+  const count = items.filter(x => x.g === 0 && !x.p && !x.r).length, fish = fishBagValue(S);
+  return `<div class="hv-sell">
+    <div class="hv-actions">
+      <button data-a="tcPlain" ${count ? '' : 'disabled'}>Sıradanları sat (${count})</button>
+      <button data-a="tcPickG" data-g="0">Standartları seç</button>
+      <button data-a="tcPickG" data-g="-1">Temizle</button>
+      ${fish ? `<button data-a="balikSat">Balıkları sat (+${fmt(fish)})</button>` : ''}
+    </div>
+    <div class="hv-bag">
+      ${invGrid(items, { act: 'tcPick', sel: TV.pick, note: x => fmt(sellPrice(x)), empty: 'Satılabilecek eşyan yok.' })}
+      <div class="hv-inspect">${focus ? `<button class="hv-summary" data-a="hvBilgi" data-id="${focus.id}">
+        <b>${esc(itemName(focus))}</b><span>${fmt(sellPrice(focus))} Akçe · Ayrıntılar</span></button>` : ''}
+        <div class="hv-full">${itemCard(focus)}</div></div>
+    </div>
+    <div class="hv-total"><span>Çanta ${S.items.length}/${BAG_LIMIT}</span>
+      <button data-a="tcSell" ${sel.length ? '' : 'disabled'}>${sel.length ? `${sel.length} eşyayı sat · +${fmt(total)} Akçe` : 'Eşya seç'}</button></div>
+    </div>`;
 }
-ACT.tcSub = d => { TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { const w = cur(); if (w) w.data = null; redraw(); reload(); } else redraw(); };
-ACT.tcCls = d => { TV.cls = d.k; redraw(); };
+// R018. Seçim yalnız arayüzde tutulur. Alım kimliği ve stok ticaret katmanından gelir.
+const stalls = ['silah','zirh','taki'];
+ACT.stallOpen = d => { if (stalls.includes(d.k)) { if (d.k === TV.shop && TV.sub !== "sell") return; openShop(d.k); } };
+ACT.stallInspect = d => {
+  const y = $('#win .stall-grid')?.scrollTop || 0;
+  TV.inspect = d.id;
+  redraw();
+  const grid = $('#win .stall-grid');
+  if (grid) {
+    grid.scrollTop = y;
+    grid.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  }
+};
+function stallPage(SH, C) {
+  const shop = TV.shop, selling = TV.sub === 'sell', jewels = shop === 'taki';
+  const spec = shop === 'zirh', denied = jewels && locked('market');
+  const tabs = stalls.map(k => `<button data-a="stallOpen" data-k="${k}" aria-pressed="${k === shop && !selling}">${esc(SHOPS[k].name)}</button>`).join('');
+  const banner = `<div class="stall-tabs">${tabs}<button data-a="tcSub" data-k="sell" aria-pressed="${selling}">Tüccara sat</button></div>`;
+  const heading = `<div class="stall-owner"><div class="stall-face">${shopFace(C)}</div>
+    <div><b>${esc(C.name)}</b><span>${esc(TV.soz || (selling ? C.sellSay : C.say))}</span></div></div>`;
+  if (selling) return `<section class="stalls">${banner}<div class="stall-sell hv-counter">${heading}${merchantSale()}</div></section>`;
+  const list = cur()?.data?.listings;
+  const products = jewels ? (denied || !list ? [] : pzRows(list).map(x => ({ ...x, left:1 }))) :
+    (spec ? SH.armors.filter(x => TV.cls === 'all' || x.cls === TV.cls) :
+    SH.weapons.filter(x => (itemBase(x.b).kind === 'shield') === (TV.sub === 'shields')))
+      .map(x => ({ ...x, item:{ b:x.b, g:0, p:0 }, left:npcLeft(S,x.id) }));
+  const choice = products.find(x => String(x.id) === TV.inspect) || products[0];
+  const rail = (keys, act, value) => `<div class="stall-filter">${keys.map(([id,label]) =>
+    `<button data-a="${act}" data-k="${id}" aria-pressed="${id===value}">${esc(label)}</button>`).join('')}</div>`;
+  const filters = jewels ? '' : spec ? rail([['all','Hepsi'],...CLASS_KEYS.map(k => [k,CLASSES[k].name])],'tcCls',TV.cls)
+    : rail(C.tabs.filter(([k]) => k !== 'sell'),'tcSub',TV.sub);
+  const empty = denied ? `Takı tezgâhı seviye ${UNLOCK.market} olunca açılır.` :
+    jewels ? (list ? 'Takı ilanı yok.' : 'İlanlar yükleniyor…') : spec ? 'Bu sınıfın rafı bugün boş.' : 'Bu rafta eşya yok.';
+  const price = x => Number.isFinite(x.price) ? fmt(x.price) + ' Akçe' : '—';
+  const cards = products.map(x => `<button class="stall-item" data-a="stallInspect" data-id="${esc(String(x.id))}" aria-pressed="${x === choice}">
+    <span class="stall-art">${ico(x.item,'lg')}</span><span><b>${esc(itemName(x.item))}</b>
+    <small>${esc(jewels ? x.name : x.left ? 'Standart' : 'Tükendi')} · ${price(x)}</small></span></button>`).join('');
+  const note = jewels ? 'Takı ilanları oyunculara aittir. Pazar kuralları geçerlidir.' :
+    spec ? 'Zırh rafı her gün değişir. Yenilenmeye ' + clockText(nextDay() - now()) + ' var.' : 'Her üründen günde ' + NPC_DAILY + ' tane alınabilir.';
+  let details = '';
+  if (choice) {
+    const {item, left, mine} = choice, base = itemBase(item.b);
+    const reason = mine ? 'Kendi ilanın' : !left ? 'Stok tükendi' : !Number.isFinite(choice.price) ? 'Satışa kapalı' : S.akce < choice.price ? 'Akçe yetersiz' : '';
+    const action = jewels ? 'marketBuy' : tutorialBuy() && CLASSES[choice.id] ? 'npcBuy' : 'tcBuy';
+    const tags = jewels ? pzBadges(item) : [base.cls?.map(c => CLASSES[c].name).join(' · '),base.set,'Stok ' + left].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
+    details = `<div class="stall-description"><span class="stall-art">${ico(item,'lg')}</span>
+      <div class="stall-line">${itemLine(item)}</div><div class="stall-tags">${tags}</div>
+      ${jewels ? '<span>' + esc(choice.name) + '</span>' : ''}<small>${note}</small></div>
+      <button class="stall-pay" data-a="${action}" data-id="${esc(String(choice.id))}" ${reason ? 'disabled' : ''}>
+       ${reason || 'Satın al'} · ${price(choice)}</button>`;
+  }
+  return `<section class="stalls">${banner}
+    <div class="stall-main"><section class="stall-shelf${filters ? '' : ' single'}">${heading}${filters}
+      <div class="stall-grid" tabindex="0" aria-label="${esc(C.title)}">${cards || '<p>' + empty + '</p>'}</div>
+    </section><aside class="stall-side" aria-live="polite"><b>Seçili eşya bilgisi</b>${details || '<p>' + note + '</p>'}</aside></div></section>`;
+}
+function tuccarPage() {
+  const SH = merchantShelves(S, now()), C = shopOf();
+  return TV.shop === 'halvor' ? halvorPage(SH, C) : stallPage(SH, C);
+}
+ACT.tcSub = d => { TV.inspect = null; TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { const w = cur(); if (w) w.data = null; redraw(); reload(); } else redraw(); };
+ACT.tcCls = d => { TV.inspect = null; TV.cls = d.k; redraw(); };
 ACT.tcBuy = async d => { const r = await run('npc.buy', { id: d.id }); tezgahSoz(!!r); if (!r) return redraw(); toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`); redraw(); };
 ACT.tcPot = async d => { const r = await run('npc.pot', { k: d.k, n: +d.n }); if (!r) return; toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); redraw(); };
 ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; const y = $('#win :is(.tc-canta,.hv-bag) .ivg')?.scrollTop || 0; redraw(); const g = $('#win :is(.tc-canta,.hv-bag) .ivg'); if (g) g.scrollTop = y; };

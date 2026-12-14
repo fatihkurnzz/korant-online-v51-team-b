@@ -1,0 +1,84 @@
+/* R018. Dört bölüm, bağımsız raf ve seçilen eşyaya bağlı işlem. */
+@layer astra {
+ #game #win[data-scr=dukkan] #page {container:stalls / size!important}
+ #game .stalls {
+  --edge:#a88552;--dark:#0f111beF;--paper:#1a1e2e;--warm:#f3d28e;--serif:"Source Serif 4",Georgia,serif;
+  --gap:clamp(4px,1.05cqw,28px);--gutter:clamp(5px,1.65cqw,42px);
+  display:grid;grid-template: max(44px,6.7cqh) minmax(0,1fr)/minmax(0,1fr);
+  padding:2.6cqh 4.65cqw 4.1cqh;gap:2.65cqh;min-height:0;overflow:hidden;
+  background:linear-gradient(#09081094,#070811dc),url(../sahneler/yemin_pazari.webp) center/cover;
+  font:500 max(11px,min(1.18cqw,2.7cqh))/1.18 "K11 Sans",Arial,sans-serif;color:#ebdfc0
+ }
+ html[data-faction=ocak] #game .stalls {--dark:#1a0e13f5;--paper:#2e1e22;--edge:#be8650}
+ #game .stall-main {display:grid;grid-template-columns:minmax(0,1fr) 33%;gap:1.7cqw;min-height:0}
+ #game .stall-tabs,#game .stall-filter {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap)}
+ #game .stall-filter {gap:calc(var(--gap) * .55)}
+ #game #win .stalls :is(.stall-tabs,.stall-filter,.stall-grid) button,#game #win .stalls .stall-pay {
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;
+  padding:.38em .55em!important;min-height:44px!important;min-width:44px!important;width:auto!important;height:auto!important;
+  border:1px solid var(--edge)!important;border-radius:.4em!important;white-space:normal!important;
+  font:600 1em/1.14 var(--serif)!important;cursor:pointer;color:#ffefcd!important;
+  box-shadow:inset 0 0 0 2px #0f0d10,inset 0 0 0 3px #90724744,0 2px 4px #030305!important;
+  background:linear-gradient(155deg,#33333f,var(--paper))!important
+ }
+ #game #win .stalls button:not(.ivc)::before,#game #win .stalls button:not(.ivc)::after {content:none!important}
+ #game #win .stalls :is(.stall-tabs,.stall-filter) button[aria-pressed=true],#game #win .stalls .stall-pay {
+  background:linear-gradient(#b58937,#855d21 66%,#a77c2f)!important;color:white!important;border:1px solid #ffda86!important
+ }
+ #game #win .stalls .stall-pay {font-size:1.07em!important;min-height:max(44px,9cqh)!important}
+ #game #win .stalls .stall-pay:disabled {background:#322b23!important;color:#efcf9a!important;cursor:default}
+ #game #win .stalls button:focus-visible {outline:2px solid #ffdf95!important;outline-offset:-3px!important}
+ #game #win .stalls button:not(:disabled):active {filter:brightness(1.25)}
+ #game .stall-shelf,#game .stall-side,#game .stall-sell {
+  display:grid;min-width:0;min-height:0;gap:var(--gap);padding:var(--gutter);
+  border:2px ridge var(--edge);border-radius:.66em;background:var(--dark);
+  box-shadow:inset 0 0 0 2px #110d0c,inset 0 0 0 3px #80653f85,0 4px 12px #000a
+ }
+ #game .stall-shelf {grid-template-rows:auto auto minmax(0,1fr)}
+ #game .stall-shelf.single,#game .stall-sell {grid-template-rows:auto minmax(0,1fr)}
+ #game .stall-owner {display:flex;gap:1em;align-items:center;min-width:0}
+ #game .stall-owner b,#game .stall-side>b {color:var(--warm);font:700 1.17em/1.17 var(--serif);text-transform:uppercase}
+ #game .stall-owner span {display:block;margin-top:.2em}
+ #game .stall-face {width:max(44px,6.6cqh);aspect-ratio:1;flex:none;overflow:hidden;border:1px solid var(--edge);border-radius:50%;background:#191619}
+ #game .stall-face :is(img,svg) {display:block;width:100%!important;height:100%!important;object-fit:cover}
+ #game .stall-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(max(60px,16.1cqh),auto);align-content:start;gap:var(--gap);padding:2px}
+ #game .stall-grid,#game .stall-description {overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--edge) #0a0a0c;overscroll-behavior:contain}
+ #game #win .stalls .stall-grid .stall-item {
+  display:grid;grid-template-columns:min(25%,max(46px,10.2cqh)) minmax(0,1fr);align-items:center;text-align:left;gap:.65em;
+  background:linear-gradient(110deg,var(--paper),#171720)!important
+ }
+ #game #win .stalls .stall-grid .stall-item[aria-pressed=true] {border:2px solid #ffe3a0!important;background:linear-gradient(120deg,#433322,var(--paper))!important}
+ #game .stall-item b {display:block;color:var(--warm);overflow-wrap:anywhere}
+ #game .stalls small {display:block;margin-top:.38em;font:500 max(11px,.93em)/1.2 "K11 Sans",Arial,sans-serif;color:#ecdebf}
+ #game .stall-art {display:grid;place-items:center;aspect-ratio:1;min-width:0}
+ #game .stall-art>.ico {width:100%!important;height:100%!important}
+ #game .stall-side {grid-template-rows:auto minmax(0,1fr) auto;text-align:center}
+ #game .stall-description {display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:var(--gap);line-height:1.45}
+ #game .stall-description>* {flex:none}
+ #game .stall-description .stall-art {width:min(46%,17cqh)}
+ #game #win .stalls .stall-description .gn {display:block;font:700 1.3em/1.16 var(--serif)!important;color:var(--warm)!important}
+ #game #win .stalls .stall-description .mut {display:inline;font:inherit!important;color:#f3e6d1!important}
+ #game .stall-tags {display:flex;justify-content:center;flex-wrap:wrap;gap:.5em}
+ #game .stall-tags span {border:1px solid var(--edge);border-radius:.3em;padding:.21em .5em}
+ @container stalls (height < 520px) or (width < 960px) {
+  #game .stalls {padding:1.2cqh 1.3cqw 1.6cqh;gap:4px;--gap:5px;--gutter:6px}
+  #game .stall-main {gap:6px;grid-template-columns:minmax(0,1fr) 34%}
+  #game .stall-owner {gap:.55em}
+  #game .stall-face {width:33px}
+  #game .stall-grid {grid-auto-rows:minmax(62px,auto)}
+  #game .stall-item .stall-art {max-width:48px;justify-self:center;width:100%}
+  #game #win .stalls .stall-grid .stall-item {gap:4px;padding:4px!important}
+  #game #win .stalls .stall-filter button {padding:2px!important}
+  #game .stall-owner b,#game .stall-side>b {font-size:1em}
+  #game .stall-description .stall-art {width:42px}
+  #game .stall-description {line-height:1.2}
+  #game #win .stalls .stall-description .gn {font-size:1.1em!important}
+ }
+ @container stalls (height < 315px) {
+  #game .stall-owner span {display:none}
+  #game .stall-face {width:26px}
+  #game .stall-owner {height:26px}
+  #game .stall-sell .stall-owner {display:none}
+  #game .stall-sell {grid-template-rows:minmax(0,1fr)}
+ }
+}
