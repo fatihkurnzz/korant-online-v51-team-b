@@ -1,4 +1,7 @@
 # KORANT ONLINE V51 — Fable grafik sonrası ana iş defteri
+
+> **14.12.2026 — En güncel karar:** Kullanıcı K-01–K-05'in 5/5'ini onayladı; bağlayıcı ayrıntı [Güncel talimat](GUNCEL_BAGLAYICI_TALIMAT.md) üst kaydında ve §42'de. F02/F03/F04/F05 kümeleri buna göre güncellendi. Astra gerçek grafik geliştirmesinde; NEON3 HIGH ve NEON CANLI ön denetimleri teslim edildi. Fable grafik sonrası yeni SHA'da başlayacak; mevcut aşamada geliştirme yetkisi yok. Eski "karar bekliyor", "Astra başlamadı" ve "Neon HIGH bekliyor" satırları tarihsel.
+
 13.12.2026 | REV04 | DURUM: HAZIRLIK / GELİŞTİRME YETKİSİ YOK
 Bu belge tek güncel grafik dışı iş girişidir. Eski bulguların tamamı kaynak kimlikleriyle korunur. Antigravity raporu geldiğinde bu belge revize edilir; Fable'a şu anda iş verilmez.
 
@@ -37,18 +40,30 @@ Yalnız + Basma/Güçlendir; Su Ver, Taş Üret, Bakım/Tamirat kaldırılır. A
 - OPUS:MYD-02 yan karakter sezon puan manipülasyonu; MYD-04 filtre öncesi ilk 200 ve boş sezon ödülü; MYD-01/03 gerçek Canlı Meydan sözleşmesi, çekilme/döküm; MYD-05..08 düşük/bilgi eşitlik, yasaklı posta, zaman sınırı, sezon çatışması.
 - Neon ETK-01/GPT P8U-007: stale/eksik/yanlış Keşif ID'si yeni aktif keşfi tüketiyor; tek kök neden, MemoryStore/HTTP/PG negatifleri; çift ödeme olarak etiketleme.
 
+
+- **Onaylı K-04 bağlantısı (§42):** N3-EKO-01 pazar botu geçersiz/sonlu olmayan fiyat ve yasal olmayan eşya ilanı kökü F04 ile tek iş; sunucu otoritesi ve MemoryStore/PG eşliği, geçerli fiyat bandı, reddin yan etkisizliği. Yeni vergi veya güvenlik kuralı uydurma.
+
 ### F03 — Savaş, sınıf, PvE/PvP ve denge (P1)
 NEON:SAV-01 PvP ölü PvE yetenekleri; SAV-02 F01 bağımlı; SAV-03 8 PATH_KIT/24 erişilemez yetenek; SAV-04 ölü SPD (16 yetenek/111 eşya/4 set, power); SAV-05 Sancak/Anıt rahip çarpanları, rol 27/56 ve taraf 23/56; SAV-06 eşit bütçe silah ve bozan KO kilidi; SAV-07 yüksek AC büyü nüfuzu; SAV-08 mızrak direnci seçeneği tasarım değerlendirmesi; SAV-09 EN turu; SAV-10 test onarımı F07; SAV-11 PvE Sefer/Çetin-Yaman/Dev Solucan evre/Kül Kulesi yüksek katlar. OPUS:SAV-06/OPUS-09 deterministik sıralama ve ULP, JSC/SpiderMonkey kanıtı F07.
 R28 ham FAIL 55,008929 >55, kullanıcının 0,009 istisnası kabul; yeniden kalibrasyon yok. R29 T3 0 ihlal geliştirici PASS; KS1/R29 NT40, yasal kurulum/alternatif ve bağımsız kanıt planı korunur; eski FAIL'leri gizleme. Yeni ürün kuralı/denge hedefi uydurma.
+
+
+- **Onaylı K-01, K-02, K-05 (§42):** Çift silah sınıfa duyarlı düzeltme (N3-SAV-01), 10 asa/3 eşsiz ve mpRec katalog hizası (N3-SAV-02 ailesi), v18 Anıt DoT koruma. Mevcut SAV/R29/PvE ve GK3 KARAR-07 tanısal kurulum kaydıyla tekilleştir; yeni resmî R29 eşiği yok. Silah çıkarma, eşya ID/sayı/kazanılmış güç kaybı yok; doğrudan birim/dispatch, replay ve ilgili mevcut denge senaryoları ile doğrula. Anıt grup katkısı yalnız gerçek sorun kanıtlanırsa mevcut tablo ile düzeltilir.
 
 ### F04 — Ekonomi, Köz, H1/H2, XP (P1)
 NEON:EKO-01 ürün günlük savaş tavanı 100; 70 referans davranışı / 100 üst sınır ölçüm ayrımı OPUS4 X08 kaynak kararı bekliyor (CAP100 ürün kuralı korunur), dört kademe ve uzmanlık; EKO-02 +120 mevcut enerjiye eklemeli kullanıcı kararı (sözleşmeye aykırı fren/tavan ekleme); EKO-03 kısa keşif avantajı ve ergonomi/bot riski; EKO-04 Pazar tavanı/fairValue; EKO-05 kağıt zırh slot fiyatı; EKO-06 premium/Yakut/Karaborsa/Maden fiyat/erişim (ürün kararı gerektiren öneriler ayrı); EKO-07 bilgi/tasarım döngüleri, kapalı sistemleri açma; EKO-08 eski H1 girdi kayması, Lv50 H2 K2 1,3494; EKO-09 12 profil/16 rota defter, düşük profil Akın bağımlılığı, 8-slot modeli ve holdout bağımsız kabul.
 Köz Sv30/50 GA [1,15;1,30], Sv65 GA [1,08;1,30] ve nominal ≥1,10 (REV04 §4; §17 kaynak düzeltmesi); H1 N64/16×64, H2 K1–K4; 12 profil/16 rota 65/180/365 gün defter; dört XP hedefi Normal 40, Bronz 36, Gümüş 32, Platin 28 gün ±1; Bronz %13; mevcut resmi sözleşme ve eski kanıtın girdi değişimi kontrolü. P9-D gizli tohumları Fable'a verilmez. H1/H2/Köz/B2 geliştirici koşularının tümü bağımsız PASS değildir.
 
+
+- **Onaylı K-03 ve K-04 (§42):** Han %15 XP/Akçe/5 savaş korunur; perDay 2–4 gerçek motorla seçilir, XP eğrisi ve kademe orantılı Keşif tek GK3 KARAR-06 işi (ikinci kalibrasyon görevi değil). Dört XP hedefi ±1, Bronz %13, +120, CAP100, X08 tarihsel 70 ayrımı ve seviye düşürmeyen kayıt göçü korunur. N3-EKO-01 geçerli fiyat botu/F02 ile tek kök; +9/+10 gerçek maliyet/fairValue fiyat tavanı önceki NEON:EKO-04'e eklenir. Mevcut Hisar vergi dağılımı değişmez; F01 sonrası mevcut 8 yuva/12 profil/16 rota 65/180/365g ekonomi incelemesinde gerçek sorun görülürse yeni vergi kararı kullanıcıya sunulur. K-02 katalog değişikliğinin değer/direnç/kuşanma etkisi aynı işin doğrulamasıdır, ikinci eşya görevi değildir.
+
 ### F05 — Etkinlik, ürün işlevi, içerik ve dil (P1)
 NEON:ETK-02 Nöbet çıkış/yeniden kayıt hata sözleşmesi; ETK-03 21:00 TRT Meydan duyurusu; ETK-04 TRT günlük/haftalık/aylık reset; ETK-05 EN 21 karma anahtar, 3 kesik anahtar, TR/EN formül/para ve 7/8 Destan adı; ETK-06 minLvl 4 terslik; ETK-07 Hisar tasarım ve PG test kapsamı (tasarım PASS, ölçülmeyeni açık tut). SAV-09 EN eşya adı çakışmaları. Dil turu grafik sonrasında, Türkçe kabulü ve grafik kimliğini bozma.
 GPT:P8U-001 gerçek yayın ağacı/HTTP paritesi yalnız index değil; 002 takvim ve giriş rotaları (erişilemezlik kesinleşmedi); 003 Hisar yerel/sunucu saati; 004 katkı matrisi; 005 7/10 günlük bonus rozeti; 006 ana görev Git yanlış sekme; 007 F02 ortak Keşif. 005/006 ve 002 görsel yerleşim kısmı Astra'ya, gerçek durum/hesap/rota sözleşmesi Fable'a; Antigravity kanıtı ile sınırı kesinleştir. m23 şüphesi çürütüldü, tekrar kusur açma.
 Kaldırılmış sistemler geri getirilmez; eski kayıt ve kaynak temizliği (A/B/G/K/CLEAN) özgün nihai plan ve 106 kayıt üzerinden izlenir.
+
+
+- **Onaylı K-05 (§42):** Anıtın v18 kuralında DoT hasarı almadığını doğru TR/EN ipucu/rehber metniyle açıkla; F03 mekanik korumasıyla tek kayıt, Astra'nın görsel tasarımı değişmez. K-01/K-02/K-03/K-04 değişikliklerinden etkilenen açıklamaları gerçek kural ile eşle.
 
 ### F06 — Açık teknik senaryolar, ses, performans (P2)
 - NBT: ortak Nöbet oda, ağ kopması, çekilme, ödül/nobet.claim. HSR: gerçek Hisar penceresi, PG/FileStore klan yarışları/yetkiler/vergi. UZN: 30+ dk istemci, gerçek ağ kopması, 429 sonrası savaş, kaynak.html, ferman/ulus postası canlı XSS; yeni UI kaçış/istemci bellek BEL-03.
@@ -231,3 +246,16 @@ Kullanıcının yüklediği özgün korant-v51-neon3-high-tam-teslim-temiz.zip: 
 - XP 42/37/33/29, 32/28/24/21,28/25/22/19,25/22/20/17 gün **analitik duyarlılık modeli**: betik bestStageForLevel, varsayılan 420 günlük enerji, varsayımsal ekler ve savaş başına XP; tam gerçek oyuncu/motor ilerleyişi değil. 40/36/32/28 ±1, +120, ürün CAP100 korunur; tarihsel 70 aktif ölçüm X08 ayrımı çözülmeden H1 politika_tavani otomatik 100 yapılmaz. GK3 KARAR02–07 hâlâ öneri, bu rapor kullanıcı onayı yerine geçmez. K01 çift silah, K02 asa/stat, K03 Han XP sınırı, K04 vergi yakımı/fiyat tavanı, K05 Anıt DoT karar bekler; K05 mevcut kuralı koruma varsayılanı. Vergide hq.tre aktarım anı yakım değil, yalnız fiilî clan.hqup tüketiminde yakım; sabit %50 önerisi yeni ürün kararı. 
 - R28/R29 54 seviyeli eşit bütçeli koşular, 8 yuva/12 profil/16 rota 65/180/365g tam uzun vade, gerçek PG ve gizli nihai kabul yapılmadı. K12 matrisi kısmi; diğer TAM_DENETLENDI ifadeleri kapsam taraması, her kombinasyonun koşulduğu anlamına gelmez. Referans RC0 fakat eksik1; arena N20 kendiyle kıyas (PASS değil), xp_goc dış CWD RC1, H1 iki RC0 CAP sözleşmesini kanıtlamaz. Yeni ağır ön denetim döngüsü açma; mevcut ham kanıtları Fable kabul senaryolarına bağla, açıkları doğru aşamada tamamla. Neon HIGH ön denetim teslimi şerhli alındı; kararlar ve arşiv erişimi Fable öncesi kapatılacak. P8 başlamadı.
 - NEON CANLI son a776f5a raporu teslim edilmiş, eski SHA ön denetimi; OPUS5'in kendi oturumu kota nedeniyle bitmemiş, kalan işin teslimi CANLI dalında. Ayrı tekrar yok.
+
+## 42. Kullanıcı kararı — NEON3 HIGH K-01–K-05 (14.12.2026)
+Kullanıcı koordinatörün iki danışman görüşü sonrası nihai önerilerinin beşini de açıkça onayladı: K-01 C-revize, K-02 A, K-03 A-esnek sınır, K-04 B, K-05 A. [Güncel bağlayıcı talimat](GUNCEL_BAGLAYICI_TALIMAT.md) üst kaydındaki hükümler tam karar kapsamıdır. §41 kaynak ve ölçüm şerhleri aynen korunur; yalnız karar bekleme durumu kapanır. F01/F02/F03/F04/F05/F06/F07 iş kümeleri, özgün kaynak kimlikleri ve resmî P7–P10 kabul kapıları korunur.
+
+| Karar | Ana küme | Birleşen eski iş | Uygulama/kabul durumu |
+|---|---|---|---|
+| K-01 C-revize | F03 | N3-SAV-01, yasal kurulum/NEON:SAV-06, GK3 KARAR-07 tanısal kapsam | ONAYLI / UYGULAMA BEKLİYOR; sol el atk/mag/pdmg 0,50 Savaşçı/Rahip; Suikastçı çift hançer kimliği ve C'nin pdmg kısıtı, atk denge kanıtıyla; kayıt ve replay |
+| K-02 A | F03/F04 | N3-SAV-02 ailesi, eşya katalog/fiyat kapsamı | ONAYLI / UYGULAMA BEKLİYOR; 10 asa, mpRec katalog ≤0,10, 3 eşsiz statı, tüm ID/+ değerleri korunur; sayısal kalibrasyon ve fiyat/kuşanma kontrolü |
+| K-03 A-esnek | F04 | GK3 KARAR-06, NEON:EKO-01/02/03/09, X08 | ONAYLI / UYGULAMA BEKLİYOR; Han %15/5 savaş, 2–4 kullanım ölçüme bağlı; XP/Keşif tek çalışma; 40/36/32/28±1, Bronz %13, +120, CAP100, tarihsel H1 70 ayrı; mevcut oyuncu ilerleyişini koru |
+| K-04 B | F02/F04 | N3-EKO-01, NEON:EKO-04, F01 ekonomi etkisi | ONAYLI / UYGULAMA BEKLİYOR; bot geçerli fiyat/eşya, +9/+10 tavan maliyet uyumu, mevcut Hisar dağılımı; yeni vergi oranı YOK, uzun vade ölçüme göre ayrı karar |
+| K-05 A | F03/F05 | v18 Anıt tasarımı, grup kalibrasyonu, doğru açıklama | ONAYLI / UYGULAMA BEKLİYOR; DoT mekanizması korunur, metin düzeltilir; yalnız kanıtlı grup dengesizliğinde mevcut tabloya müdahale |
+
+Karar onayı uygulama veya PASS değildir. Yeni sayısal eşikler, önerilmiş %20/%50 vergi, 6–8 asa, Han avantajını %8–12'ye indirme, sınıf kısıtı/ekipman silme, v18 değişikliği reddedilmiştir. GK3 02/03/04/05/07'nin bu onayların dışındaki önerileri otomatik onaylanmış sayılmaz. Gereksiz yeni danışmanlık, ağır ön denetim veya ikinci aynı iş açma. Fable'ın gerçek grafik sonrası SHA'sı henüz sabitlenmedi. Ürün koduna dokunulmadı.
