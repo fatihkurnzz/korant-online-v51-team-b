@@ -1,5 +1,7 @@
 # Git bütünlük ve koordinasyon denetimi — 14.12.2026
 
+> **Kapsam düzeltmesi — 14.12.2026:** Aşağıdaki sabit pinli kayıt yalnız tarihsel Git/kaynak inceleme gözlemidir. Görev atama, ek test, geliştirme veya kabul hükmü içeren eski ifadeler aktif talimat değildir. Kapsam dışı oyun denetimi geri çekilmiştir. Daha önce kullanıcıca onaylanmış yükümlülükler bu notla kaldırılmaz.
+
 ## Kapsam ve pinler
 - 76/76 uzak dalın kök ağaç kayıtları karşılaştırıldı. Ürün ve koordinasyonun recursive ağaçları listelendi; ürün için ilk pin 3079c0410ae850bfc5e6983233f0344e39ce835b (9843 kayıt, 9147 blob), son pin c59d4d7748a6ed30a22f129accb7d31e4fbb3d52 (9849 kayıt, 9153 blob), truncated=false. Koordinasyon denetim başlangıcı bad1624cd9da5eec3fc17e0c274d0aa2f84dd435, 4122 kayıt/3855 blob, truncated=false. Bu sayımlar içeriklerin tamamının okunması veya çalıştırılması değildir.
 - Son ürün commit 14.12.2026 17:45:20 TRT. Astra başlangıç bd6491aca9c1eabffa1282868ceeeb4df7bd1720 üzerine ilk 22 commit ve iki yeni commit; toplam 24. Son iki commit 05/R004 sınıf, yüz, renk ve poz düzenlemeleri; 24 değişen dosya. Son ürün ağacında sunucu 1cebf27794f9dd5abf52b0336d3c2e84ee955213 ve test 6b9c9eff03751bb0d21c2554e841f22f58526e3a değişmemiş. Sunucu, test ve çekirdek mekanik kabulü çıkarılamaz.
