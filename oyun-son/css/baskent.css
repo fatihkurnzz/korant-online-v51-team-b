@@ -200,22 +200,6 @@
  #hud .realm[data-irk=ocak] .r-identity strong {top:16.5%}
  #hud .realm[data-irk=ocak] .r-identity .r-level {top:81.25%}
  #hud .realm[data-irk=ocak] .r-identity .r-power {top:37.5%}
- #hud .realm .r-wallet {padding:0 .62cqw .12cqw;gap:0;grid-template-columns:1fr 1.14fr .87fr}
- #hud .realm .r-wallet button {font:400 .78cqw/1.1 Arial,sans-serif}
- #hud .realm .r-value {padding-top:.19cqw}
- #hud .realm .r-wallet .r-shortcut {
-  position:absolute;top:58%;height:31%;gap:.32cqw;color:#e3d6bc;
-  border:.12cqw ridge #4a5861;border-radius:.12cqw;
-  box-shadow:0 0 0 .12cqw #070706,0 0 0 .27cqw #0e131a,inset 0 0 .26cqw #000a
- }
- #hud .realm .r-wallet .r-shortcut[data-a=mail] {left:11.6%;width:22.1%}
- #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:35.5%;width:28.4%}
- #hud .realm .r-wallet .r-shortcut[data-a=settings] {left:65.9%;width:22.7%}
- #hud .realm .r-wallet .r-shortcut em {font-size:.66cqw;top:-22%;right:-4%}
- #hud .realm[data-irk=ocak] .r-wallet {padding-top:.56cqw;padding-bottom:0}
- #hud .realm[data-irk=ocak] .r-wallet .r-shortcut {top:57.5%;height:32%;border-color:#74614d;border-radius:.22cqw;box-shadow:0 0 0 .12cqw #080704,0 0 0 .27cqw #181411,inset 0 0 .26cqw #000a}
- #hud .realm .r-city button>span {color:#dfc69b;transform:translate(-.22cqw,-.25735cqw) scale(.946,.93);text-shadow:0 .08cqw .1cqw #000,0 0 .09cqw #33200f}
- #hud .realm[data-irk=ocak] .r-city button>span {color:#d7ac6d;transform:translateY(-.07353cqw) scale(.924,1.08)}
  #hud .realm[data-irk=ocak] .r-profile .r-identity strong {color:#efd9c9}
  #hud .realm .k11h-savas span {transform:translate(.03676cqw,.07353cqw) scale(.985,1.02)}
  #hud .realm[data-irk=ocak] .k11h-savas span {transform:translate(.1103cqw,-.023cqw) scale(.985,1.02)}
@@ -347,16 +331,6 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  #hud .realm[data-irk=ocak] nav {padding:1.47cqw 3.19cqw .54cqw}
  #hud .realm[data-irk=ocak] nav button {font-size:.91cqw;color:#eeded3}
  #hud .realm nav em {top:-16%;right:3%}
- #hud .realm .r-wallet .r-value {padding-bottom:0}
- #hud .realm[data-irk=ocak] .r-wallet .r-value {padding-bottom:.05cqw}
- #hud .realm .r-wallet button {font:500 .734cqw/1.1 var(--letter);gap:.24cqw}
- #hud .realm .r-wallet .r-shortcut {border-radius:2px;color:#f4e6d0;font-size:.77cqw}
- #hud .realm .r-wallet .r-shortcut em {right:0}
- #hud .realm .r-wallet .r-value i {width:1.94em;height:1.94em}
- #hud .realm .r-wallet .r-shortcut i {width:1.9em;height:1.9em}
- html.lang-en #hud .realm .r-wallet .r-shortcut {font-size:.698cqw;gap:.14cqw}
- html.lang-en #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:34.65%;width:30.3%}
- html.lang-en #hud .realm .r-wallet .r-shortcut i {width:1.68em;height:1.68em}
 
 }
 @container realm (width < 1321px) {
@@ -434,4 +408,56 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 @media(prefers-reduced-motion:no-preference){
  #hud .realm .r-city button:active i {transform:scale(1.18)}
  #hud .realm .k11h-savas:active span {translate:0 1px}
+}
+
+/* Mine ve yazı ölçekleri iki isimliğin kendi oyma boşluğunu izler. */
+@container realm (width >= 1910px) and (height > 580px) {
+ #hud .realm .r-city::before {
+  content:"";position:absolute;inset:25% 18.5% 33% 18%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#172537 12%,#19283a 56%,#142234 90%,transparent)
+ }
+ #hud .realm[data-irk=ocak] .r-city::before {
+  inset:27% 16.5% 31% 17%;background:linear-gradient(90deg,transparent,#3b0a0c 16%,#570c12 53%,#36090a 88%,transparent)
+ }
+ #hud .realm .r-city button>span {text-shadow:0 .07cqw .11cqw black;filter:drop-shadow(0 0 .04cqw #1b0c04);color:#dbc499;transform:translate(-0.220588cqw,-0.312500cqw) scale(0.9500,1.0000);-webkit-text-stroke:0.013235cqw}
+ #hud .realm[data-irk=ocak] .r-city button>span {color:#edc584;transform:translate(0.036765cqw,-0.073529cqw) scale(0.9340,1.0600);-webkit-text-stroke:0.008824cqw}
+ #hud .realm .r-city em {font-size:.58cqw;right:2.1%;top:7%}
+}
+/* Değişken uzunluktaki miktar simgeleri kaydırmasın. */
+@container realm (width >= 1910px) and (height > 580px) {
+ #hud .realm .r-wallet {
+  gap:0;padding:0 .74cqw .12cqw .96cqw;grid-template-columns:1.01fr 1.035fr .75fr
+ }
+ #hud .realm .r-wallet .r-value {
+  justify-content:start;padding-top:.32cqw;font:500 .797cqw/1 var(--letter);
+  gap:.14cqw;color:#f3efe3
+ }
+ #hud .realm .r-wallet .r-value i {width:1.47cqw;height:1.47cqw}
+ #hud .realm[data-irk=ocak] .r-wallet {padding:.56cqw .74cqw 0 .88cqw}
+ #hud .realm[data-irk=ocak] .r-wallet .r-value {padding-bottom:.05cqw;padding-top:.01cqw;color:#e5dcc9}
+ #hud .realm .r-wallet .r-shortcut {
+  position:absolute;top:58.5%;height:28%;gap:.285cqw;padding:0;
+  font:500 .82cqw/1 var(--letter);color:#ddcfb2;
+  border:.1cqw solid #42505c;border-radius:.07cqw;
+  box-shadow:0 0 0 .1cqw #080a0e,0 0 0 .21cqw #12171c,inset 0 0 .18cqw #090a0b
+ }
+ #hud .realm[data-irk=ocak] .r-wallet .r-shortcut {
+  height:30.7%;border-radius:.22cqw;top:58%;border-color:#504637;box-shadow:0 0 0 .1cqw #110d09,0 0 0 .17cqw #665842,inset 0 0 .25cqw #000;
+  font-size:.792cqw;gap:.26cqw;background:linear-gradient(#302a21,#17130f)
+ }
+ #hud .realm .r-wallet .r-shortcut i {width:1.47cqw;height:1.47cqw}
+ #hud .realm .r-wallet .r-shortcut[data-a=mail] {left:12.2%;width:21.35%}
+ #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:36%;width:27.35%}
+ #hud .realm .r-wallet .r-shortcut[data-a=settings] {left:66.3%;width:22%}
+ #hud .realm .r-wallet .r-shortcut em {font-size:max(11px,.59cqw);top:-16%;right:-1%}
+ #hud .realm .r-wallet::before {
+  content:"";position:absolute;inset:55% 8% 8%;background:linear-gradient(90deg,transparent,#10171e 3% 97%,transparent);pointer-events:none
+ }
+ #hud .realm[data-irk=ocak] .r-wallet::before {
+  background:linear-gradient(90deg,transparent,#171310 3% 97%,transparent)
+ }
+ #hud .realm .r-wallet .r-shortcut:focus-visible {outline-offset:-3px}
+ html.lang-en #hud .realm .r-wallet .r-shortcut {font-size:.698cqw;gap:.14cqw}
+ html.lang-en #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:34.65%;width:30.3%}
+ html.lang-en #hud .realm .r-wallet .r-shortcut i {width:1.68em;height:1.68em}
 }
