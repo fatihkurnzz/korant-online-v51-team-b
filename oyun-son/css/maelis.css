@@ -1,0 +1,107 @@
+/* R014 · Maelis, dört ürün ve seçimin gerçek fiyatı. */
+@layer astra {
+ #game #win.full[data-scr=maelis]:not([hidden]) {
+  --ap-gap:clamp(4px,min(.011 * var(--lh),.008 * var(--lw)),18px);
+  --ap-gold:#e9bc72;--ap-dark:#19120f;--ap-f:clamp(11px,min(.014 * var(--lw),.026 * var(--lh)),28px);
+  --epic-metal:#ab854d;
+  position:absolute!important;inset:0!important;display:block!important;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
+  width:100%!important;height:100%!important;transform:none!important;zoom:1!important;
+  background:#211813!important
+ }
+ html[data-faction=ocak] #game #win.full[data-scr=maelis] {--ap-dark:#1a0e11;--ap-gold:#efbf83}
+ #game #win[data-scr=maelis] :is(.frame,.wbody,:where(#page)) {
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  padding:0!important;margin:0!important;zoom:1!important;display:grid!important;
+  width:100%!important;height:100%!important;overflow:hidden!important;
+  grid-template:minmax(0,1fr)/minmax(0,1fr)!important;gap:0!important;
+  background:none!important;border:0!important;box-shadow:none!important
+ }
+ #game #win.full[data-scr=maelis]>.frame {
+  grid-template-rows:max(44px,calc(.077 * var(--lh))) minmax(0,1fr)!important;
+  font:500 var(--ap-f)/1.18 "K11 Sans",Arial,sans-serif!important;color:#ffedcf!important;z-index:2!important
+ }
+ #game #win[data-scr=maelis] .ap-shop {
+  position:relative;display:grid;grid-template:minmax(0,1fr)/43% minmax(0,1fr);isolation:isolate;container-type:size;
+  padding:1.5%;gap:1%;height:100%;width:100%;overflow:hidden
+ }
+ #game .ap-shop::before,html.v15-mekan #game .ap-shop::after {
+  content:"";position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,216.667cqh);
+  aspect-ratio:2340/1080;z-index:-1;transform:scaleX(-1);pointer-events:none;
+  background:linear-gradient(90deg,#140f0fee,#100d0c40 54%,#1d151438),var(--v15-maelis-dukkan-arkaplan,url(../interiors/elentha/han/bg.webp)) center/cover
+ }
+ /* Ön kenar aynı sahne koordinatlarında Maelis'in önünden geçer. */
+ html.v15-mekan #game .ap-shop::after {
+  z-index:1;clip-path:polygon(47% 74.1%,53.4% 70.8%,72.6% 71.1%,80.3% 71.3%,80.6% 66.9%,84.4% 66.9%,84.8% 72.4%,100% 73.6%,100% 100%,47% 100%)
+ }
+ html[data-faction=ocak] #game .ap-shop::before,html.v15-mekan[data-faction=ocak] #game .ap-shop::after {filter:sepia(.32) brightness(.78);background-color:#402422}
+ #game .ap-artist {position:relative;min-height:0}
+ #game .ap-artist img {
+  position:absolute;inset:0;width:100%;height:121%;object-fit:contain;object-position:center 55%;transform:translateY(-3%);
+  filter:drop-shadow(.2em .3em .28em #100905ad)
+ }
+ #game .ap-guide {
+  position:absolute;bottom:3%;left:4%;z-index:3;width:36%;max-height:92%;overflow:auto;
+  border-radius:.45em;border:1px solid #ae874a;background:#120f0fef;text-align:center;
+  box-shadow:0 .26em .65em #110708c4;scrollbar-width:thin
+ }
+ #game .ap-guide summary {
+  display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;
+  font:700 1.02em/1.2 "Source Serif 4",Georgia,serif;color:var(--ap-gold)
+ }
+ #game .ap-guide summary::after {content:" ▴";margin-inline-start:.5em}
+ #game .ap-guide[open] summary::after {content:" ▾"}
+ #game .ap-guide p {margin:0 0 .7em;padding:0 .8em;text-align:left;line-height:1.28}
+ #game .ap-counter {
+  position:relative;z-index:2;min-height:0;display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);gap:var(--ap-gap);
+  border:2px ridge #ba9255;border-radius:.55em;padding:calc(1.45 * var(--ap-gap));background:linear-gradient(130deg,var(--ap-dark),#090709f7);
+  box-shadow:inset 0 0 0 3px #0c0708,inset 0 0 0 4px #97643689,0 .35em 1em #090502aa
+ }
+ #game .ap-shelf {display:grid;min-height:0;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:var(--ap-gap)}
+ #game #win[data-scr=maelis] .ap-counter button {
+  position:relative!important;inset:auto!important;transform:none!important;min-height:44px!important;min-width:44px!important;
+  border:1px solid #916d3b!important;border-radius:.35em!important;padding:.35em!important;margin:0!important;
+  background:linear-gradient(#382920,#191210)!important;box-shadow:inset 0 0 0 2px #120c0a!important;
+  font:inherit!important;line-height:1.18!important;letter-spacing:0!important;color:inherit!important;white-space:normal!important;
+  touch-action:manipulation;text-shadow:0 1px 1px #000!important
+ }
+ #game #win[data-scr=maelis] .ap-counter button:is([aria-pressed=true],:focus-visible) {
+  border-color:#fed38c!important;outline:1px solid #ffdda0!important;outline-offset:-3px!important;
+  background:radial-gradient(ellipse at top,#664629,#271a11)!important;box-shadow:inset 0 0 16px #d0923557!important
+ }
+ #game #win[data-scr=maelis] .ap-counter .ap-item {
+  display:grid!important;grid-template:minmax(0,1fr) auto auto auto/minmax(0,1fr);gap:.12em;justify-items:center;align-items:center;
+  width:100%!important;height:100%!important
+ }
+ #game .ap-art {display:block;min-height:0;height:100%;width:100%;position:relative}
+ #game .ap-art :is(img,svg) {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #080606b0)}
+ #game .ap-art .ap-seal {
+  inset:49% 0 0 50%;height:41%;width:auto;aspect-ratio:1;object-fit:cover;transform:translateX(-28%);
+  border:1px solid #d1a857;border-radius:50%;background:#341713
+ }
+ #game .ap-item b {font:700 1.1em/1.12 "Source Serif 4",Georgia,serif;color:#ffe5ae}
+ #game .ap-item small {font:inherit;font-size:.9em;color:#dbc6af}
+ #game .ap-info {text-align:center;padding:.32em 0}
+ #game .ap-info b {color:var(--ap-gold)}
+ #game .ap-order,.ap-count {display:flex;align-items:center;gap:var(--ap-gap)}
+ #game .ap-order {justify-content:space-between}
+ #game #win[data-scr=maelis] .ap-count button {height:max(44px,2.5em)!important;width:max(44px,3.2em)!important}
+ #game #win[data-scr=maelis] .ap-counter .ap-buy {
+  flex:1;max-width:57%;height:max(44px,2.7em)!important;border-color:#fed08c!important;
+  font-weight:700!important;background:linear-gradient(#b57f36,#653911)!important
+ }
+ #game #win[data-scr=maelis] .ap-buy:disabled {filter:none!important;opacity:1!important;background:#30272a!important;color:#d8cfca!important}
+ @media (max-width:900px),(max-height:535px),(orientation:portrait) {
+  #game #win[data-scr=maelis] .ap-shop {grid-template-columns:35% minmax(0,1fr);padding:var(--ap-gap)}
+  #game .ap-guide {left:1%;width:33%}
+  #game .ap-counter {padding:calc(1.5 * var(--ap-gap))}
+  #game #win[data-scr=maelis] .ap-counter .ap-item {
+   grid-template:repeat(3,minmax(0,1fr))/33% minmax(0,1fr);justify-items:start;text-align:left!important;align-content:center
+  }
+  #game .ap-art {grid-row:1/4;height:85%}
+  #game .ap-art .ap-seal {height:min(39%,calc(.033 * var(--lw)))}
+  #game .ap-item small {font-size:1em}
+  #game .ap-info {padding:0}
+  #game .ap-item b {font-size:1em}
+ }
+}

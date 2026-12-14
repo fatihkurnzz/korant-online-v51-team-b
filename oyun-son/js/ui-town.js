@@ -34,7 +34,8 @@ import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js
 import { heroStats, equippedIds, itemOf } from '../shared/hero.js';
 import { mineStock, mineRate, marketTax, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
-import { v15Url, v15Yukle } from './p35-v15.js'; // B3 G1 V15: Maelis dükkânı (mekan paketi), kaideli iksirler ve Halvor malzeme simgeleri (riBuyuk)
+import { r4Url } from './rev04.js';
+import { v15Yukle } from './p35-v15.js'; // B3 G1 V15: Maelis dükkânı (mekan paketi), kaideli iksirler ve Halvor malzeme simgeleri (riBuyuk)
 import { WEATHER, weatherAt } from '../shared/realm.js';
 import { RULES } from '../shared/rules.js';
 
@@ -315,31 +316,62 @@ export const scrollSvg = (k = 'energy') => { const c = k === 'arena' ? ['#ff8a5a
   return `<svg viewBox="0 0 32 32" class="potsvg" aria-hidden="true"><rect x="7" y="6" width="18" height="20" fill="#f1e2bc" stroke="#6a4a24" stroke-width="1.3"/><rect x="4" y="3.5" width="24" height="4.5" rx="2.2" fill="#d9bf86" stroke="#6a4a24" stroke-width="1.3"/><rect x="4" y="24" width="24" height="4.5" rx="2.2" fill="#d9bf86" stroke="#6a4a24" stroke-width="1.3"/><path d="M10.5 11h11M10.5 14.5h9M10.5 18h7" stroke="#a88a52" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="20" r="3.6" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.2"/><path d="M22 18.3v3.4M20.3 20h3.4" stroke="#fff" stroke-width="1" opacity=".85"/></svg>`; };
 const IK_TITLE = `<span class="pz-tt"><span class="pz-por">${IKSIRCI_SVG}</span><span>İksir ve Parşömen</span></span>`;
 const ikHead = t => `<div class="pz-head ik-head k-card2"><div class="ik-por">${npcBas('maelis', IKSIRCI_SVG)}</div><div class="grow"><b>${NPC.apothecary.name}</b><p>${ikSoz(t)}</p></div><span class="chip rw">${ri('akce')} ${fmt(S.akce)}</span></div>`;
-// P23 K9: tek kaydırılabilir sayfa: Maelis şeridi + İKSİRLER + PARŞÖMENLER (Gemini N7). Sekme menüsü yok.
-// B3 G1 V15-10: Maelis dükkân sahnesi (v15-mekan) pencerenin arkasında; Maelis (img/ik/gorsel/maelis.webp, mevcut) tezgâhın ardında,
-// adı ve sözü sahnede (referans 081). Paket inmemişse ya da V15 kapalıysa katman kurulmaz → eski düzen (sağ sütunda Maelis).
-const ikSoz = t => t === 'pots' ? 'Kazanda yeni kaynadı! Savaşta bir yudum, turunu bile bitirmez.' : 'Mühürlü parşömenler: açtığın an etkisi başlar. Her gün yenileri yazılır.';
-function ikSahne() {
-  const w = document.getElementById('win'), fr = w?.querySelector(':scope > .frame'), u = v15Url('maelis-dukkan-arkaplan');
-  if (!fr) return; w.classList.toggle('g1-mk-var', !!u); if (!u) { w.querySelector(':scope > .g1-mk')?.remove(); return; }
-  let k = w.querySelector(':scope > .g1-mk');
-  if (!k) { k = document.createElement('div'); k.className = 'g1-mk'; w.insertBefore(k, fr); }
-  const h = `<div class="g1-mk-sahne"><i class="g1-mk-bg"></i><i class="g1-mk-npc"></i><i class="g1-mk-tezgah"></i></div><div class="g1-mk-soz"><b>${NPC.apothecary.name}</b><p>${ikSoz('pots')}</p></div>`;
-  if (k._h !== h) { k._h = h; k.innerHTML = h; }
+// R014 · Yalnız dört gerçek ürün. Stok, paket sınırı, ücret ve kilit güncel kayıttan gelir.
+const ikSoz = t => t === 'pots' ? 'Kazanda yeni kaynadı! Savaşta bir yudum, turunu bile bitirmez.' : 'Mühürlü parşömenler açtığın an etkisini gösterir.';
+function ikMuhur(x, url) {
+  const id = 'ap-paper-' + x.icon;
+  return `<svg viewBox="0 0 96 96" aria-hidden="true">
+    <defs><linearGradient id="${id}" x2=".25" y2="1">
+      <stop stop-color="#734025"/><stop offset=".18" stop-color="#fbe3a3"/><stop offset=".54" stop-color="#dfbc77"/>
+      <stop offset=".85" stop-color="#b6854b"/><stop offset="1" stop-color="#613114"/>
+    </linearGradient></defs>
+    <g transform="rotate(13 48 48)" stroke="#633a1c" stroke-width="1.5" fill="url(#${id})">
+      <path d="M18 14H72Q85 42 72 77H18Q32 41 18 14Z"/>
+      <path d="M14 20C8 7 15 5 19 5H75Q86 6 80 20ZM13 86Q3 75 13 68H76Q85 76 76 86Z"/>
+      <path d="M14 10H76M12 74H74" stroke="#ffe6b5"/>
+      <path d="M30 28H67M31 33H61M31 38H65M31 43H53M31 48H45" opacity=".75"/>
+      <path d="M44 54L35 79L43 74L47 80L55 54Z" fill="#801c17"/>
+    </g></svg><img class="ap-seal" src="${url}" alt="">`;
 }
 function iksirPage23() {
-  v15Yukle('mekan'); queueMicrotask(ikSahne);
-  const potIco = k => { const r = k === 'hp' ? 'iksir_can' : 'iksir_mana'; return ribUrl(r) ? riBuyuk(r) : potSvg(k); };
-  const pots = npcPots(S).map(x => `<div class="pz-card potcard ik-card k-card"><div class="pz-top"><span class="potico">${potIco(x.k)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="ik-etki ik-${x.k}">+%${Math.round(x.pct * 100)} ${x.k === 'hp' ? 'Anında Can' : 'Anında Mana'}</span><span class="mut">${x.k === 'hp' ? 'Azami canının' : 'Azami mananın'} %${Math.round(x.pct * 100)}’ini hemen yeniler.</span></div><span class="ik-stok">Elinde ${x.have}/${POT.max}</span></div>
-    <div class="potbuy">${POT_PACKS.map(n => { const ok = S.akce >= x.price * n && x.have + n <= POT.max; return `<button class="btn sm ${ok ? 'green' : ''}" data-a="tcPot" data-k="${x.k}" data-n="${n}" ${ok ? '' : 'disabled'}>${ri('akce')}<span><b class="ik-n">×${n}</b><i class="ik-sep"> · </i>${fmt(x.price * n)}</span></button>`; }).join('')}</div></div>`).join('');
-  const scr = npcScrolls(S).map(x => { const ok = !x.lock && x.left > 0 && S.akce >= x.price;
-    return `<div class="pz-card potcard ik-card k-card ${x.lock ? 'dim' : ''}"><div class="pz-top"><span class="potico">${scrollSvg(x.icon)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div><span class="ik-stok">${x.lock ? `${ri('lock')} Sv. ${x.lock}` : `Bugün ${x.left}/${x.max}`}</span></div>
-      <div class="potbuy one"><button class="btn sm ${ok ? 'green' : ''}" data-a="ikScroll" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('akce')}<span>Al · ${fmt(x.price)}</span></button></div></div>`; }).join('');
-  return `<div class="g2-iksir">${ikHead('pots')}<h3 class="ik-grp" id="ik-pots">İksirler<button class="ik-git" data-a="ikGit" data-to="ik-scrolls">Parşömenler ▾</button></h3><div class="pz-grid ik-grid">${pots}</div>
-    <p class="mut">İksirler çantada yer kaplamaz, satılamaz ve takas edilemez. Savaşta çubuğun sağındaki iki yuvadan içilir: içmek turunu bitirmez; savaş başına her türden en çok ${POT.cap} tane, aynı türü içtikten sonra ${POT.cd} tur bekleme. Meydan ve kuşatmada iksir yoktur. Fiyat seviyenle artar.</p>
-    <h3 class="ik-grp" id="ik-scrolls">Parşömenler<button class="ik-git" data-a="ikGit" data-to="ik-pots">İksirler ▴</button></h3><div class="pz-grid ik-grid">${scr}</div>
-    <p class="mut">Parşömenler alındığı anda açılır, çantada yer kaplamaz. Günlük stok 00:00’da yenilenir; fiyat seviyenle artar.</p></div>`;
+  const pots = npcPots(S), scrolls = npcScrolls(S);
+  const items = [
+    ...pots.map(x => ({ ...x, key: x.k, iconKey: 'ui:icon_pot_' + x.k + '_256', stock: `Çantada ${x.have}/${POT.max}`,
+      info: `Anında %${Math.round(x.pct * 100)} ${x.k === 'hp' ? 'can' : 'mana'} yeniler.` })),
+    ...scrolls.map(x => ({ ...x, key: x.id, iconKey: x.icon === 'energy' ? 'simge:energy' : 'ui:icon_arena_meydan_256',
+      stock: x.lock ? `Sv. ${x.lock} gerekli` : `Bugün ${x.left}/${x.max}`, info: x.desc }))
+  ];
+  const sel = items.find(x => x.key === IV.key) || items[0];
+  const quantity = sel.k ? IV.n : 1, price = sel.price * quantity;
+  const reason = sel.lock ? sel.stock : !sel.k && !sel.left ? 'Günlük sınır doldu' : sel.k && sel.have + quantity > POT.max ? 'İksir sınırı aşılıyor' : S.akce < price ? 'Akçe yetersiz' : '';
+  const shelf = items.map(x => {
+    const u = r4Url(x.iconKey);
+    const icon = x.k ? (u ? `<img src="${u}" alt="">` : potSvg(x.k)) : (u ? ikMuhur(x, u) : scrollSvg(x.icon));
+    return `<button class="ap-item" data-a="ikSec" data-key="${x.key}" aria-pressed="${sel === x}">
+      <span class="ap-art">${icon}</span><b>${esc(x.name)}</b>
+      <span>${fmt(x.price)} Akçe</span><small>${x.stock}</small></button>`;
+  }).join('');
+  const counts = POT_PACKS.map(n => `<button data-a="ikAdet" data-n="${n}" aria-pressed="${quantity === n}">×${n}</button>`).join('');
+  const src = r4Url('npc:maelis') || 'img/ik/gorsel/maelis.webp';
+  const sale = sel.k ? `data-a="tcPot" data-k="${sel.k}" data-n="${quantity}"` : `data-a="ikScroll" data-id="${sel.id}"`;
+  return `<div class="ap-shop">
+    <div class="ap-artist"><img src="${src}" alt="${esc(NPC.apothecary.name)}"></div>
+    <div class="ap-counter">
+      <div class="ap-shelf">${shelf}</div>
+      <div class="ap-info" aria-live="polite"><b>${esc(sel.name)}</b> · ${esc(sel.info)}</div>
+      <div class="ap-order">
+        ${sel.k ? `<div class="ap-count" role="group" aria-label="Adet">${counts}</div>` : '<span>Alındığında hemen açılır.</span>'}
+        <button class="ap-buy" ${sale} ${reason ? 'disabled' : ''}>${reason || (sel.k ? 'Satın al' : 'Al ve aç') + ' · ' + fmt(price) + ' Akçe'}</button>
+      </div>
+    </div>
+    <details class="ap-guide"><summary>Maelis · Kullanım</summary><div>
+      <p>${ikSoz(sel.k ? 'pots' : 'scrolls')}</p>
+      <p>İksirler çantada yer kaplamaz. Satılmaz ve takas edilmez. Savaşta sağdaki iki yuvadan içebilirsin. Her türden en çok ${POT.cap} tane, aynı tür için ${POT.cd} tur ara. Meydan ve kuşatmada kullanılamaz.</p>
+      <p>Parşömenler anında açılır. Günlük stok 00.00’da yenilenir. Fiyatlar seviyenle artar.</p>
+    </div></details></div>`;
 }
+ACT.ikSec = d => { IV.key = d.key; IV.n = 1; redraw(); };
+ACT.ikAdet = d => { if (POT_PACKS.includes(+d.n)) { IV.n = +d.n; redraw(); } };
 function iksirPage(t) {
   if (t === 'scrolls') return `${ikHead(t)}<div class="pz-grid ik-grid">${npcScrolls(S).map(x => { const ok = !x.lock && x.left > 0 && S.akce >= x.price;
     return `<div class="pz-card g0 potcard ik-card ${x.lock ? 'dim' : ''}"><div class="pz-top"><span class="potico">${scrollSvg(x.icon)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div></div>
@@ -351,9 +383,14 @@ function iksirPage(t) {
 const SCROLL_TAB = '<span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 0 4h-1v10a2 2 0 0 1-2 2H5a2 2 0 0 1 0-4h1z" /><path d="M9 9h5M9 12h5" stroke="#0007" stroke-width="1.4"/></svg></span>';
 const POT_TAB = '<span class="tico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v3.5c3 1.1 5 3.9 5 7.2C19 19 15.9 22 12 22s-7-3-7-7.3c0-3.3 2-6.1 5-7.2V4H9z"/></svg></span>';
 ACT.iksir = d => { if (d?.tab) IV.tab = d.tab === 'scrolls' ? 'scrolls' : 'pots';
-  if (document.documentElement.classList.contains('p23')) { openWin({ title: IK_TITLE, render: iksirPage23 }); if (d?.tab === 'scrolls') setTimeout(() => document.getElementById('ik-scrolls')?.scrollIntoView(), 60); return; }
+  if (document.documentElement.classList.contains('p23')) {
+    IV.key = d?.tab === 'scrolls' ? npcScrolls(S)[0].id : npcPots(S)[0].k;
+    IV.n = 1;
+    v15Yukle('mekan');
+    openWin({ title: 'İksir ve Parşömen', displayTitle: 'İksir ve Parşömen · Maelis', scr: 'maelis', render: iksirPage23 });
+    return;
+  }
   openWin({ title: IK_TITLE, tab: IV.tab, tabs: [{ id: 'pots', label: 'İksirler', small: 'Can · Mana', pre: POT_TAB }, { id: 'scrolls', label: 'Parşömenler', small: 'Enerji · Meydan', pre: SCROLL_TAB }], onTab: t => { IV.tab = t; }, render: iksirPage }); };
-ACT.ikGit = d => document.getElementById(d.to)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); // B3: iki bölüm arası geçiş (yalnız kaydırma)
 ACT.ikScroll = async d => { const r = await run('npc.scroll', { id: d.id }); if (!r) return; const x = npcScrolls(S).find(s => s.id === r.id); toast(`${x ? x.name : 'Parşömen'} açıldı${r.loot?.length ? '' : ': bugün +1 meydan hakkı'}.`); if (r.loot?.length) lootToast(r.loot); redraw(); };
 
 const MAILTAB = { sys: 'Gelen', rep: 'Raporlar' };
