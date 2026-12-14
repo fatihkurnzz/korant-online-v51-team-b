@@ -129,7 +129,7 @@ function kur() {
     if (!O.on || !O.el) return;
     if (!O.el.classList.contains('yukleniyor')) return ciz(); // savaştan dönüş: sahne hazır
     O.el.classList.remove('yukleniyor'); O.sig = '';
-    O.el.innerHTML = `<img class="p26o-bg" src="${bg}" alt="" draggable="false"><div class="p26o-ic"></div>`; // arka plan bir kez çizilir (replikler arasında yanıp sönmez)
+    O.el.innerHTML = `<img class="p26o-bg" src="${bg}" alt="" draggable="false"><div class="grove-light" aria-hidden="true"><i></i><i></i></div><div class="p26o-ic"></div>`; // arka plan bir kez çizilir (replikler arasında yanıp sönmez)
     ciz();
   });
 }

@@ -109,3 +109,97 @@
  #game #p26orman .p26o-dlg::before,#game #p26orman .p26o-dlg::after,
  #game #p26orman .p26o-ad::after,#game #p26orman .p26o-ad::before {content:none!important}
 }
+
+/* İlk derste yalnızca gerçek eylem ve iksir yuvaları. */
+@layer astra {
+ #game #battleUI.grove-fight {
+  container:kdbat lesson / size!important;
+  --deck:max(56px,calc(var(--lh) * .115));--ground:calc(var(--sab,0px) + 1.6cqh)
+ }
+ @container lesson (min-width:750px) and (min-height:340px) {
+  #game #battleUI.grove-fight #skills {
+   position:absolute!important;inset:auto calc(var(--sar,0px) + max(178px,18cqw)) var(--ground) calc(var(--sal,0px) + 1.15cqw)!important;
+   width:auto!important;height:var(--deck)!important;display:block!important;transform:none!important;
+   padding:.52cqh!important;box-sizing:border-box!important;border:2px ridge #b99550!important;border-radius:6px!important;
+   background:linear-gradient(#251f1b,#09080c)!important;box-shadow:0 3px 8px #070508bd!important
+  }
+  #game #battleUI.grove-fight #skills .yrow {
+   display:grid!important;grid-template-rows:minmax(0,1fr)!important;grid-template-columns:repeat(6,minmax(0,1fr)) repeat(2,minmax(0,.87fr))!important;
+   width:100%!important;height:100%!important;gap:.32cqw!important;padding:0!important;
+   align-items:stretch!important;background:none!important;border:0!important;box-shadow:none!important
+  }
+  #game #battleUI.grove-fight #skills .ypots {display:contents!important}
+  #game #battleUI.grove-fight #skills .yr-end, #game #battleUI.grove-fight #skills .yrow::before, #game #battleUI.grove-fight #skills .yrow::after {display:none!important}
+  #game #battleUI.grove-fight #skills .skill {
+   display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:1px!important;
+   inset:auto!important;position:relative!important;width:100%!important;min-height:44px!important;min-width:44px!important;
+   height:100%!important;box-sizing:border-box!important;margin:0!important;padding:1px 2px!important;
+   background:linear-gradient(#2c4161,#151c33)!important;border:1px solid #8d7453!important;border-radius:4px!important;
+   box-shadow:inset 0 0 0 1px #130f0e,inset 0 0 8px #080914!important;
+   font:600 clamp(11px,min(1.02cqw,2.44cqh),24px)/1.06 "K11 Sans",Arial,sans-serif!important;
+   opacity:1!important;filter:none!important;color:#fff0c7!important;text-shadow:0 1px 2px #040309!important;transform:none!important
+  }
+  #game #battleUI.grove-fight #skills .basic {background:linear-gradient(#a77226,#563312)!important;border-color:#eec677!important}
+  #game #battleUI.grove-fight #skills .hp {background:linear-gradient(#8e2622,#411412)!important}
+  #game #battleUI.grove-fight #skills .mp {background:linear-gradient(#204c8d,#101d47)!important}
+  #game #battleUI.grove-fight #skills .skill:disabled {color:#d0c9bf!important;box-shadow:inset 0 0 0 99px #05030c52!important}
+  #game #battleUI.grove-fight #skills .skill:not(:disabled):is(:active,.sel) {background:linear-gradient(#ae823d,#694310)!important;outline:2px solid #ffe490!important;outline-offset:-2px!important}
+  #game #battleUI.grove-fight #skills .skill small,
+  #game #battleUI.grove-fight #skills .skill :is(.lv,.pn,.mpc) {
+   display:block!important;position:static!important;inset:auto!important;transform:none!important;translate:none!important;
+   width:auto!important;max-width:100%!important;height:auto!important;max-height:none!important;
+   color:inherit!important;background:none!important;border:0!important;padding:0!important;white-space:normal!important;
+   font:inherit!important;text-align:center!important;opacity:1!important;overflow:visible!important
+  }
+  #game #battleUI.grove-fight #skills .skill small {order:-1}
+  #game #battleUI.grove-fight #skills .skill .lv {color:#d1b688!important}
+  #game #battleUI.grove-fight #skills .skill>span {display:none!important}
+  #game #battleUI.grove-fight #skills .skill em {font:inherit!important;display:grid!important;place-items:center;background:#0c0a13e8!important}
+  #game #battleUI.grove-fight #bwho {bottom:calc(var(--ground) + var(--deck) + 4px)!important;left:50%!important}
+  #game #battleUI.grove-fight #bctl2 {
+   position:absolute!important;inset:auto calc(var(--sar,0px) + .7cqw) var(--ground) auto!important;
+   box-sizing:border-box!important;padding:0!important;margin:0!important;width:max(166px,16.5cqw)!important;height:var(--deck)!important;display:flex!important;
+   justify-content:space-evenly!important;align-items:center!important;gap:2px!important;transform:none!important
+  }
+  #game #battleUI.grove-fight #bctl2 .rb:not([hidden]) {
+   position:relative!important;inset:auto!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;
+   max-width:none!important;max-height:none!important;width:clamp(50px,5.1cqw,8.8cqh)!important;
+   height:clamp(50px,5.1cqw,8.8cqh)!important;flex:none!important;transform:none!important
+  }
+ }
+}
+
+/* Güneş ışığı ve ateş böcekleri replikler değişirken yeniden başlamaz. */
+@layer astra {
+ #game #p26orman .grove-light {
+  position:absolute;pointer-events:none;inset:var(--grove-bar) 0 var(--grove-end);overflow:hidden;
+  background:radial-gradient(ellipse at 52% 9%,#ffe9b642,transparent 45%),
+   linear-gradient(116deg,transparent 39%,#ffdb8c18 42%,transparent 43% 47%,#ffeabc14 49%,transparent 54%)
+ }
+ #game #p26orman .grove-light i {
+  position:absolute;left:44%;top:71%;width:clamp(2px,.23cqw,5px);height:auto;aspect-ratio:1;
+  border-radius:50%;background:#fff5bc;
+  box-shadow:0 0 6px #ffbd46,3cqw -5cqh 2px #ffdd7b,12cqw 4cqh 1px #e8fcac,-27cqw -12cqh 1px #ede188,
+   -9cqw 7cqh 3px #f4fc7e,45cqw -9cqh 1px #e8f6ad,22cqw -7cqh 3px #f3ffaf
+ }
+ #game #p26orman .grove-light i+i {left:32%;top:67%;opacity:.62}
+ @media (prefers-reduced-motion:no-preference) {
+  #game #p26orman .grove-light i {animation:grove-flies 7s ease-in-out infinite alternate}
+  #game #p26orman .grove-light i+i {animation-duration:9s;animation-delay:-5s}
+ }
+ @keyframes grove-flies {
+  0% {opacity:.05;transform:translate(-1cqw,4cqh)}
+  38% {opacity:.92;transform:translate(1cqw,0)}
+  76% {opacity:.44;transform:translate(-1cqw,-3cqh)}
+  100% {opacity:.09;transform:translate(.5cqw,-5cqh)}
+ }
+ @container (min-height:560px) and (min-width:980px) {
+  #game #p26orman .grove-head span {padding:.42em 1.3em;background:#090b13;border:1px ridge #be995b;border-radius:2em}
+  #game #p26orman .p26o-ic .p26o-dlg {
+   gap:1.75cqh!important;border:2px ridge #cb9d55!important;
+   box-shadow:inset 0 0 0 2px #100c0b,inset 0 0 0 3px #59462c,0 5px 16px #070508ba!important
+  }
+  #game #p26orman .p26o-ic .p26o-ad {display:flex;align-items:baseline;gap:.45em}
+  #game #p26orman .p26o-ic .p26o-ileri {min-height:7.3cqh!important}
+ }
+}

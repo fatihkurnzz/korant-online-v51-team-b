@@ -367,7 +367,7 @@ function bossCard(u) {
 // onDone(kazandı, hamleler) · onExit: oyuncu çekilirse
 // coop (ortak savaş, coop.js): { me: oyuncu kimliği, getAct(i) → i. hamle (sunucudan, gelene dek bekler), putAct(i, c) → kabul edildi mi }
 // Başka oyuncunun biriminin sırasında hamle sunucudan beklenir; kendi biriminde seçilen hamle sunucuya gönderilir (reddedilirse sunucununki alınır).
-export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, onExit, coop = null, fast = true, mode = '', faction = '', step = null }) { // step(i, c) → nonce: sunucu otoriteli hamle kaydı (v91 kör tohum) // 23 Kas: arka plan kuralı için mod/halk
+export function runBattle({ setup, env, title, groveLesson = false, auto = false, timer = 0, onDone, onExit, coop = null, fast = true, mode = '', faction = '', step = null }) { // step(i, c) → nonce: sunucu otoriteli hamle kaydı (v91 kör tohum) // 23 Kas: arka plan kuralı için mod/halk
   globalThis.DD_SAVAS = { mod: mode || 'stage', bolge: (mode || 'stage') === 'stage' ? (globalThis.DD_SAVAS_BOLGE || 0) : 0 }; // V51: savaş müziği seçimi (ui-ses.js okur; yalnız ses)
   document.getElementById('bdwbar')?.remove();
   ui.fast = fast && !coop; // 2x/3x yalnız PvE ve tek oyunculu savaşta (ortak savaş ve PvP'de 1x)
@@ -535,11 +535,12 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   Object.assign(ui, { auto, choose: null, active: null, onExit, legal: [] });
   if (ui.fast && [2, 3].includes(+PREF.get('dd_speed'))) ui.speed = +PREF.get('dd_speed'); // hatırlanan hız (PvE; 22 Kas: OTO'dan bağımsız)
   clock.scale = ui.speed;
+  battleUI.classList.toggle('grove-fight', groveLesson);
   battleUI.hidden = false;
   const setTitle = (w = battle.wave) => { // B3 T9 (B): dalga sayacı afişle aynı anda (yalnız gösterim)
     $('#btitle').textContent = title;
     const n = setup.waves.length;
-    $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
+    $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : groveLesson ? 'Öğretici' : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
   };
   // Sıra şeridi: sıradaki birimler (sıra çubuğu benzetimi; hız değişikliği yok sayılır, yalnızca gösterim)
   const PORT = new Map();
