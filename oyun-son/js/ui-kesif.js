@@ -67,6 +67,11 @@ const KV = { dur: 'k4' };
 const DUR_AD = { k15: ['15', 'Dakika'], k1: ['1', 'Saat'], k4: ['4', 'Saat'], k8: ['8', 'Saat'], k24: ['24', 'Saat'] };
 const durMetin = k => `${DUR_AD[k][0]} ${DUR_AD[k][1]}`;
 ACT.kesif = () => { closeModal(); kitYukle(); tikBasla(); openWin({ title: 'Keşif', scr: 'kesif', derli: false, render: kesifCiz }); };
+// Çok küçük pozitif ödüllerin yuvarlandığında sıfır gibi görünmesini önle.
+function kesifXp(amount, level) {
+  const text = xpGain(amount, level);
+  return amount > 0 && text === '+%0,00 XP' ? '&lt;%0,01 XP' : text;
+}
 function kesifCiz() {
   const t = now(), k = S.kesif, prem = myTier() > 0;
   let panel;
@@ -75,29 +80,29 @@ function kesifCiz() {
       <p class="kf-sec">Seçilen Süre: <b>${durMetin(k.dur)}</b>${k.mult > 1 ? ` · <span class="kf-2x">${ik('kesif_premium_2x', 18)} Premium 2×</span>` : ''}</p>
       <div class="kf-saat">${ik('kesif_aktif', 30)}<b data-ks>${sure(k.end - t)}</b></div>
       <div class="kf-cubuk"><i data-kp style="width:${(100 * (t - k.start) / (k.end - k.start)).toFixed(2)}%"></i></div>
-      <p class="kf-odul">${ri('akce')} +${fmt(k.akce)} · ${ri('xp')} ${xpGain(k.xp)}</p>
-      <p class="kf-uyari kilit">${ik('kesif_kilitli_savas', 22)}<span>${KESIF.lockMsg}</span></p>
+      <p class="kf-odul">${ri('akce')} +${fmt(k.akce)} · ${ri('xp')} ${kesifXp(k.xp)}</p>
+      <p class="kf-uyari kilit">${ik('kesif_kilitli_savas', 22)}<span>${KESIF.lockMsg} Erken dönersen ödül alamazsın.</span></p>
       <button class="btn kf-don" data-a="kesifDon">${ik('kesif_erken_donus', 20)}Erken Dön</button>`;
   } else if (k) {
     panel = `<h3 class="kf-bas">Keşif Tamamlandı</h3>
       <div class="kf-saat bitti">${ik('kesif_tamamlandi_bildirim', 34)}<b>${durMetin(k.dur)}</b></div>
       <p class="kf-sec">Kazanılan ödüller${k.mult > 1 ? ` · <span class="kf-2x">${ik('kesif_premium_2x', 18)} Premium 2×</span>` : ''}</p>
-      <div class="kf-oduller"><span>${ri('akce')}<b>+${fmt(k.akce)}</b><small>Akçe</small></span><span>${ri('xp')}<b>${xpGain(k.xp)}</b></span></div>
+      <div class="kf-oduller"><span>${ri('akce')}<b>+${fmt(k.akce)}</b><small>Akçe</small></span><span>${ri('xp')}<b>${kesifXp(k.xp)}</b></span></div>
       <p class="kf-uyari">Ödülü almadan yeni keşfe çıkılmaz.</p>
       <button class="btn red big kf-git" data-a="kesifAl">Ödülü Al</button>`;
   } else {
     if (KESIF.durs[KV.dur].prem && !prem) KV.dur = 'k4';
     const od = kesifReward(S, KV.dur, prem ? KESIF.premMult : 1);
-    panel = `<h3 class="kf-bas">Keşif Modu</h3>
-      <div class="kf-sureler">${KESIF_KEYS.map(d => { const kil = KESIF.durs[d].prem && !prem; return `<button class="kf-sure${d === KV.dur ? ' on' : ''}${kil ? ' kil' : ''}${KESIF.durs[d].prem ? ' pr' : ''}" data-a="kesifSure" data-d="${d}" aria-pressed="${d === KV.dur}"><b>${DUR_AD[d][0]}</b><small>${DUR_AD[d][1]}</small>${KESIF.durs[d].prem ? '<em>Premium</em>' : ''}</button>`; }).join('')}</div>
+    panel = `
+      <div class="kf-sureler">${KESIF_KEYS.map(d => { const kil = KESIF.durs[d].prem && !prem; return `<button class="kf-sure${d === KV.dur ? ' on' : ''}${kil ? ' kil' : ''}${KESIF.durs[d].prem ? ' pr' : ''}" data-a="kesifSure" data-d="${d}" aria-disabled="${kil}" aria-pressed="${d === KV.dur}"><b>${DUR_AD[d][0]}</b><small>${DUR_AD[d][1]}</small>${KESIF.durs[d].prem ? '<em>Premium</em>' : ''}</button>`; }).join('')}</div>
       <p class="kf-sec">Tahmini Ödüller${prem ? ` · <span class="kf-2x">${ik('kesif_premium_2x', 18)} Premium 2×</span>` : ''}</p>
-      <div class="kf-oduller"><span>${ri('akce')}<b>+${fmt(od.akce)}</b><small>Akçe</small></span><span>${ri('xp')}<b>${xpGain(od.xp)}</b></span></div>
-      <p class="kf-uyari">${svg('lock')}<span>Keşif boyunca savaşlara katılamazsın. Enerji harcanmaz.</span></p>
+      <div class="kf-oduller"><span>${ri('akce')}<b>+${fmt(od.akce)}</b><small>Akçe</small></span><span>${ri('xp')}<b>${kesifXp(od.xp)}</b></span></div>
+      <p class="kf-uyari">${svg('lock')}<span>Keşif sırasında savaşamazsın. Enerji harcanmaz.</span></p>
       <button class="btn red big kf-git" data-a="kesifCik"${S.battle ? ' disabled' : ''}>Keşfe Çık</button>`;
   }
-  const hero = S.char && sprUrl(S.char.race || S.faction, S.char.cls, S.char.gender);
+  const hero = S.char && sprUrl(S.char.race || S.faction, S.char.cls, S.char.look?.gender ?? S.char.gender);
   const explorer = hero ? `<div class="kf-explorer" aria-hidden="true"><img src="${esc(hero)}" alt="" draggable="false"></div>` : '';
-  return `<div class="kf kf-${halk()}"><div class="kf-bg" style="background-image:url(img/v51k/kesif_${halk()}.webp)"></div>${explorer}<div class="kf-panel">${panel}</div></div>`;
+  return `<div class="kf social-room kf-${halk()}" data-phase="${!k ? 'idle' : t < k.end ? 'active' : 'complete'}"><div class="kf-bg" role="img" aria-label="Vahran Diyar Haritası"></div>${explorer}<div class="kf-panel">${panel}</div></div>`;
 }
 ACT.kesifSure = d => { if (!d || !Object.hasOwn(KESIF.durs, d.d)) return; if (KESIF.durs[d.d].prem && myTier() <= 0) return toast('24 saatlik keşif Premium üyelere açıktır.'); KV.dur = d.d; redraw(); };
 ACT.kesifCik = async () => { const r = await run('kesif.start', { dur: KV.dur }); if (r) { sonDurum = durum(); redraw(); } };
@@ -105,7 +110,7 @@ ACT.kesifDon = () => confirmBox('Erken Dön', 'Keşiften şimdi dönersen <b>hi�
 ACT.kesifAl = async () => {
   const id = S.kesif?.id, lv = S.lvl, r = await run('kesif.claim', { id }); if (!r) return;
   sonDurum = durum();
-  showModal(`<h2>Keşif Ödülü</h2><div class="in"><p><b>${durMetin(r.dur)}</b>${r.mult > 1 ? ' · Premium 2×' : ''}</p><p>${ri('xp')} ${xpGain(r.xp, lv)} · ${ri('akce')} +${fmt(r.akce)} akçe</p>${r.levels ? `<p class="up">Seviye atladın: ${lv} → ${S.lvl}</p>` : ''}<div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`);
+  showModal(`<h2>Keşif tamamlandı · Keşif ödülü</h2><div class="in"><p><b>${durMetin(r.dur)}</b>${r.mult > 1 ? ' · Premium 2×' : ''}</p><p>${ri('xp')} ${kesifXp(r.xp, lv)} · ${ri('akce')} +${fmt(r.akce)} akçe</p>${r.levels ? `<p class="up">Seviye atladın: ${lv} → ${S.lvl}</p>` : ''}<div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`, 'trip-loot');
   redraw();
 };
 // Keşif kilidi: istemci de savaş girişlerinde aynı metni gösterir (asıl ret sunucudadır: startBattle / coop.join)
@@ -132,7 +137,7 @@ hooks.vsHav = c => {
   if (uyumsuz ? (!I || t - HV.at > 2500) : t - HV.at > (I.ok ? 20000 : 2500)) havBilgi(uyumsuz);
   const tok = S.avTok || 0, free = havFreeLeft(S, myTier());
   // Şerit yok: hazırlık ekranı dikeyde dolu; durum, alt sıradaki düğmenin ikinci satırında durur.
-  if (kAktif()) return { kilit: true, serit: '', btn: `<span class="hv-not kilit">${ik('kesif_kilitli_savas', 20)}<span>${KESIF.lockMsg}</span></span>` };
+  if (kAktif()) return { kilit: true, serit: '', btn: `<span class="hv-not kilit">${ik('kesif_kilitli_savas', 20)}<span>${KESIF.lockMsg} Erken dönersen ödül alamazsın.</span></span>` };
   if (cd > 0) return { kilit: true, serit: '',
     btn: `<button class="btn vs2-hav hv-atla" data-a="havAtla" data-v="tok" title="Sefer savaşı ve Hızlı Av ortak bekleme"${tok > 0 ? '' : ' disabled'}>${ik('hizli_av_tokeni', 18)}<span><i>Bekleme <b data-hc>${sure(cd)}</b></i><small>Kaldır · Token: ${tok}</small></span></button>${myTier() > 0 ? `<button class="btn vs2-hav hv-atla" data-a="havAtla" data-v="prem"${free > 0 ? '' : ' disabled'}><span><i>Premium hakkı</i><small>${free}/${HAV.premFree}</small></span></button>` : ''}` };
   if (!buAsama) return null;
