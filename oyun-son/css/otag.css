@@ -1,0 +1,121 @@
+/* R011 · Otağ. Mekânı görüntüleme ve harita kendi kabuklarını korur. */
+@layer astra {
+ #game #win.full:has(.court):not([hidden],.icm-kapali) {
+  --letter:clamp(11px,min(.014 * var(--lw),.031 * var(--lh)),24px);
+  --pad:clamp(4px,calc(.013 * var(--lh)),16px);
+  --alloy:#c69b53;--paper:#181c29;--ink:#ffdda0;
+  position:absolute!important;inset:0!important;margin:0!important;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
+  display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;
+  transform:none!important;zoom:1!important;overflow:hidden!important;width:100%!important;height:100%!important
+ }
+ html[data-faction=ocak] #game #win:has(.court) {--alloy:#b88252;--paper:#22181d}
+ #game #win.full:has(.court):not(.icm-kapali) :is(.frame,.wbody,#page) {
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;zoom:1!important;scale:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-self:stretch!important;
+  min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;height:auto!important;width:auto!important;
+  overflow:hidden!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  gap:0!important;padding:0!important;margin:0!important;background:none!important
+ }
+ #game #win.full:has(.court):not(.icm-kapali) #page {grid-template-rows:minmax(0,1fr)!important}
+ #game #win.full:not(.icm-kapali):has(.court) :is(.frame,.wbody) {
+  grid-template-rows:max(44px,calc(.078 * var(--lh))) minmax(0,1fr)!important
+ }
+ #game #win.full:not(.icm-kapali):has(.court) .frame {
+  background:linear-gradient(#04071199,#09091081)!important;z-index:2!important;
+  color:#f4e3c5!important;font:500 var(--letter)/1.25 "Source Serif 4",Georgia,serif!important
+ }
+ #game #win.full:has(.court) :is(.frame,.wbody,#page,header,h2,.icm-goz,.x,.tabs,.tabs button,.okart,.row)::before,
+ #game #win.full:has(.court) :is(.frame,.wbody,#page,header,h2,.icm-goz,.x,.tabs,.tabs button,.okart,.row)::after {display:none!important;content:none!important}
+ #game #win.full:has(.court) .frame>header {
+  position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;padding:0 1%!important;
+  transform:none!important;margin:0!important;min-height:0!important;width:auto!important;height:auto!important;gap:var(--pad)!important;
+  background:linear-gradient(#191b25,#0b0d16)!important;border:0!important;border-bottom:1px solid var(--alloy)!important
+ }
+ #game #win.full:has(.court) .frame>header h2 {
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;position:static!important;transform:none!important;
+  font:700 calc(1.42 * var(--letter))/1.1 "Source Serif 4",Georgia,serif!important;
+  color:var(--ink)!important;letter-spacing:.025em!important;text-transform:uppercase!important;background:none!important;
+  width:auto!important;height:auto!important;min-height:0!important;flex:1;padding:0!important;margin:0!important;overflow:visible!important
+ }
+ #game #win.full:has(.court) .frame>header button {
+  position:relative!important;inset:auto!important;transform:none!important;min-width:44px!important;min-height:44px!important;margin:0!important
+ }
+ #game #win.full:has(.court) .wbody>.tabs {
+  position:static!important;transform:none!important;display:grid!important;grid-template:1fr/repeat(4,minmax(0,1fr))!important;
+  width:77%!important;max-width:none!important;min-width:0!important;height:auto!important;margin:0 auto!important;
+  background:none!important;gap:var(--pad)!important;overflow:visible!important;border:0!important;box-shadow:none!important;padding:0!important
+ }
+ #game #win.full:has(.court) .tabs button {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:44px!important;max-height:none!important;
+  padding:0!important;margin:0!important;transform:none!important;border:1px solid var(--alloy)!important;
+  border-radius:5px!important;background:linear-gradient(#252937,#10121b)!important;color:#f5dfbf!important;
+  font:700 var(--letter)/1.15 "Source Serif 4",Georgia,serif!important
+ }
+ #game #win.full:has(.court) .tabs button.on {background:linear-gradient(#ba8842,#704311)!important;color:white!important}
+ #game #win.full:has(.court) .tabs :is(small,.tico) {display:none!important}
+ #game #win.full:has(.court) .tabs button b {font:inherit!important;color:inherit!important}
+ #game #win .court {
+  position:relative;display:block;margin:var(--pad) 4%;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;
+  color:#e8decf;font:500 var(--letter)/1.25 "Source Serif 4",Georgia,serif
+ }
+ #game #win .court[data-chapter=ruler] {display:grid;grid-template:minmax(0,1fr)/36% minmax(0,1fr);gap:calc(var(--pad)*1.6);overflow:hidden}
+ #game #win .court>:is(.court-seat,.court-choices),#game #win .court:not([data-chapter=ruler]) {
+  min-height:0;overflow:auto;padding:var(--pad);border:1px solid var(--alloy);border-radius:6px;
+  background:linear-gradient(#0d0f16f5,#0b0d13ef),var(--a-ui_halk_panel_center_tile_512) center/380px;
+  box-shadow:inset 0 0 0 2px #0e0a08,inset 0 0 0 3px #94704166;scrollbar-width:thin;scrollbar-color:var(--alloy) transparent
+ }
+ #game #win .court :is(p,span.mut,div.mut,.hint,.cslo,.grow,.tag,.kv>div,small) {
+  font:500 var(--letter)/1.23 "Source Serif 4",Georgia,serif!important;white-space:normal!important;
+  max-height:none!important;text-overflow:clip!important;overflow-wrap:anywhere!important
+ }
+ #game #win .court :is(h3,.grow>b,.tag) {font:700 calc(1.12 * var(--letter))/1.2 "Source Serif 4",Georgia,serif!important;color:var(--ink)!important;letter-spacing:0!important}
+ #game #win .court h3 {margin:0 0 .5em!important;background:none!important;text-align:left!important;display:block!important}
+ #game #win .court .okart {
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:.4em!important;
+  width:100%!important;height:auto!important;min-height:100%!important;max-height:none!important;padding:0!important;margin:0!important;
+  border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;text-align:center!important
+ }
+ #game #win .court .okart h3 {text-align:center!important}
+ #game #win .court .okart p {margin:.4em 0!important}
+ #game #win .court .okart .p23-taht {
+  position:relative!important;display:grid!important;place-items:center!important;flex:1 0 auto!important;
+  margin:0!important;transform:none!important;width:100%!important;height:calc(var(--lh)*.45)!important;max-height:none!important
+ }
+ #game #win .court .p23-taht:has(.court-hero) :is(.th-golge,.th-art) {opacity:.15!important}
+ #game #win .court .p23-taht .oface {
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;
+  display:grid!important;place-items:center!important;background:none!important;border:0!important;box-shadow:none!important;margin:0!important
+ }
+ #game #win .court .okart>.oface {position:relative!important;width:100%!important;height:calc(.4 * var(--lh))!important}
+ #game #win .court img.court-hero {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 4px 7px black)}
+ #game #win .court .row {
+  display:flex!important;position:relative!important;align-items:center!important;gap:.65em!important;min-width:0!important;
+  width:100%!important;min-height:max(64px,calc(.145 * var(--lh)))!important;height:auto!important;max-height:none!important;overflow:visible!important;
+  padding:.5em .7em!important;margin:.55em 0!important;border:1px solid var(--alloy)!important;border-radius:6px!important;
+  background:linear-gradient(#ffffff06,#0003),var(--paper)!important;box-shadow:inset 0 1px #fff1!important
+ }
+ #game #win .court .row.cand {min-height:max(64px,calc(.17 * var(--lh)))!important}
+ #game #win .court .row .grow {display:block!important;min-width:0!important;flex:1!important}
+ #game #win .court .row.cand .tag {display:grid!important;flex-shrink:0!important}
+ #game #win .court .row.cand .pbar {position:relative!important;inset:auto!important;width:100%!important;transform:none!important;display:block!important;margin:.5em 0 0!important;height:max(6px,.5em)!important;background:#09090b!important;border:1px solid #604c33!important}
+ #game #win .court .row.cand .pbar i {display:block!important;height:100%!important;background:linear-gradient(#f8d480,#905b19)!important}
+ #game #win .court .row.cand .p23-oy {display:none!important}
+ #game #win .court :is(button:not(.oface),input,select) {
+  min-height:44px!important;min-width:44px!important;max-width:100%!important;font-size:var(--letter)!important;white-space:normal!important
+ }
+ #game #win .court .row button {min-width:24%!important;background:linear-gradient(#30456d,#192b49)!important;border:1px solid #719edf!important;border-radius:5px!important;color:white!important;padding:.4em!important;letter-spacing:0!important}
+ #game #win .court .row button::after,#game #win .court .row button::before {content:none!important}
+ #game #win .court button:disabled {opacity:.72!important;filter:saturate(.35)!important}
+ #game #win .court .tre {display:grid!important;grid-template-columns:1fr!important;gap:.45em!important}
+ #game #win .court .tre .tgold {display:flex!important;align-items:center!important;justify-content:center!important;gap:.6em!important}
+ #game #win .court .tre .kv {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.55em!important}
+ #game #win .court .tre .kv>div {display:grid!important;gap:.55em!important;background:var(--paper)!important;border:1px solid #886c41!important;min-height:3em!important;padding:.5em!important;color:#ffd98d!important}
+ #game #win .court .tre .kv small {color:#e1dace!important}
+ @media (max-height:480px) and (orientation:landscape),(max-width:480px) and (orientation:portrait) {
+  #game #win.full:has(.court) .wbody>.tabs {width:94%!important}
+  #game #win .court {margin:var(--pad) 1%}
+  #game #win .court .okart .p23-taht {height:calc(.34 * var(--lh))!important}
+  #game #win .court .okart p.mut {text-align:left!important}
+ }
+}

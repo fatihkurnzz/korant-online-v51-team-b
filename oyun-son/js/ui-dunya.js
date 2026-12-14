@@ -3,6 +3,7 @@
 // sekmesi, bölge ekranı ve ırk üstünlüğü görünümündeki hâkimiyet satırları.
 // Arayüz kural hesaplamaz: sayılar sunucudan (realm.*) ya da ortak tablolardan (shared/realm.js) gelir.
 import { S, now, DEV, act } from './api.js';
+import { sprUrl } from './karakter-png.js';
 import { weekKey } from '../shared/content.js';
 import { ACT, $, hud, win, esc, fmt, energyNow, toast, run, showModal, closeModal, openWin, reload, cur, loading, hooks, me, faceImg, titleChip, titleSvg, clockText, myPerks, myTier } from './ui-core.js';
 import { FACTIONS, ENERGY, FACTION_BONUS, WAR_BONUS, PREMIUM, bonusLines } from '../shared/content.js';
@@ -170,7 +171,9 @@ ACT.otagMenu = () => ACT.otag();
 function renderOtag(tab) {
   const D = cur().data;
   if (!D) return loading;
-  return tab === 'map' ? mapHtml(D.map) : tab === 'treasury' ? treasuryHtml(D) : tab === 'grant' ? grantHtml(D) : rulerHtml(D.v);
+  if (tab === 'map') return mapHtml(D.map);
+  const page = tab === 'treasury' ? treasuryHtml(D) : tab === 'grant' ? grantHtml(D) : rulerHtml(D.v);
+  return `<section class="court" data-chapter="${esc(tab)}">${page}</section>`;
 }
 const ledgerRows = list => (list.length ? `<div class="board led">${list.map(e => `<div><span>${ago(e.at)}</span><b>${esc(e.toName)}</b><span>${ri('akce')} <b>${fmt(e.n)}</b> · ${esc(e.byName)}</span></div>`).join('')}</div>` : '<p class="mut">Henüz ulufe verilmedi.</p>');
 
@@ -183,27 +186,36 @@ const tahtYukle = () => (THL ||= import('./p23-taht-png.js').then(m => { const r
   r.classList.add('p23-tahtli'); }).catch(() => null));
 /** Tahtın HTML'i: f = 'ocak' | 'sancak'; inner = tahtın oturağındaki portre (hükümdar varsa). */
 const tahtHtml = (f, inner = '') => { tahtYukle(); return `<div class="p23-taht ${inner ? 'dolu' : 'bos'}" data-t="${f === 'ocak' ? 'kragmir' : 'elentha'}"><span class="th-golge"></span><span class="th-art"></span>${inner}</div>`; };
+// Kendi kahramanında kayıtlı görünümü kullan. Başka oyuncunun seçtiği avatarı koru.
+function courtPortrait(v) {
+  const R = v.ruler;
+  const cls = /^h:(warrior|mage|priest|rogue)$/.exec(R.av)?.[1];
+  const gender = v.isRuler ? (S.char?.look?.gender ?? S.char?.gender) : (R.bot ? 'm' : null);
+  const src = cls && gender && sprUrl(v.faction, cls, gender);
+  const portrait = src ? `<img src="${src}" alt="" class="court-hero" draggable="false">` : faceImg({ av: R.av, faction: v.faction, title: 'ruler' }, 'lg');
+  return `<button class="oface" data-a="pcard" data-id="${esc(R.id)}" aria-label="${esc(R.name)} profili">${portrait}</button>`;
+}
 function rulerHtml(v) {
   const E = v.election, top = Math.max(1, ...E.cands.map(c => c.votes)), R = v.ruler;
-  const head = p23On() ? (R ? `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction, `<button class="oface" data-a="pcard" data-id="${esc(R.id)}">${faceImg({ av: R.av, faction: v.faction, title: 'ruler' }, 'lg')}</button>`)}
+  const head = p23On() ? (R ? `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction, courtPortrait(v))}
       <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}u. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
       <p class="mut">${KINGDOM.title}, ${KINGDOM.treasury}'nden ırkdaşlarına ulufe dağıtır ve ırk sohbetine ferman yazar. Görevi pazartesi 00:00'da biter.</p></div></div>`
     : `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction)}<div><h3>Taht boş</h3><p>Pazartesi 00:00'da seçilen oturur.</p><p class="mut">Geçen hafta kimse seçilmedi.</p></div></div>`)
-    : R ? `<div class="okart" style="--fc:${fcol(v.faction)}"><button class="oface" data-a="pcard" data-id="${esc(R.id)}">${faceImg({ av: R.av, faction: v.faction, title: 'ruler' }, 'lg')}</button>
+    : R ? `<div class="okart" style="--fc:${fcol(v.faction)}">${courtPortrait(v)}
       <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}u. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
       <p class="mut">${KINGDOM.title}, ${KINGDOM.treasury}'nden ırkdaşlarına ulufe dağıtır ve ırk sohbetine ferman yazar. Görevi pazartesi 00:00'da biter.</p></div></div>`
     : `<div class="hint"><b>Taht boş.</b> Geçen hafta kimse seçilmedi. Bu haftanın seçimini kazanan, pazartesi 00:00'da ${KINGDOM.title} olur.</div>`;
   const cand = c => `<div class="row cand ${c.me ? 'me' : ''}">${faceImg({ av: c.av, faction: v.faction }, 'sm')}<div class="grow"><b>${esc(c.name)}</b> <span class="mut">Sv. ${c.lvl}${c.me ? ' · sen' : ''}</span>${p23On() ? ` <span class="chip p23-oy">${fmt(c.votes)} oy</span>` : ''}${c.slogan ? `<br><span class="cslo">“${esc(String(c.id).startsWith('bot:') ? tr(c.slogan) : c.slogan)}”</span>` : ''}
       <div class="pbar"><i style="width:${Math.round(100 * c.votes / top)}%"></i></div></div><span class="tag">${fmt(c.votes)}<small>oy</small></span>
       ${E.voted === c.id ? '<span class="chip up">Oyun</span>' : `<button class="btn sm red" data-a="rVote" data-id="${esc(c.id)}" data-name="${esc(c.name)}" ${E.voteBlock ? 'disabled' : ''}>Oy ver</button>`}</div>`;
-  return `${head}
+  return `<section class="court-seat">${head}</section><section class="court-choices">
     <h3>Gelecek haftanın seçimi <span class="mut">· sandık ${left(v.endsAt - now())} sonra kapanır · ${fmt(E.total)} oy</span></h3>
     ${E.cands.map(cand).join('') || '<p class="mut">Henüz aday yok. İlk aday sen ol.</p>'}
     ${E.voteBlock ? `<p class="mut">${E.voteBlock}</p>` : '<p class="mut">Haftada tek oy kullanılır ve oy değiştirilemez.</p>'}
     <div class="row runrow"><div class="grow"><b>Aday ol</b><br><span class="mut">${E.runBlock || `Depozito ${fmt(KINGDOM.deposit)} akçe; kazanırsan ya da oyların en az %${KINGDOM.refundPct}'unu alırsan geri döner.`}</span>
       ${E.runBlock ? '' : `<input type="text" id="rslogan" maxlength="${KINGDOM.sloganMax}" placeholder="Sözün (isteğe bağlı, en çok ${KINGDOM.sloganMax} harf)" autocomplete="off">`}</div>
       <button class="btn green" data-a="rRun" ${E.runBlock ? 'disabled' : ''}>Aday ol</button></div>
-    <div class="hint"><b>Kurallar:</b> aday olmak için seviye ${KINGDOM.candLvl}, elde ${fmt(KINGDOM.candSan)} Şan ve ${KINGDOM.candAgeDays} günlük hesap; oy vermek için seviye ${KINGDOM.voteLvl} ve ${KINGDOM.voteAgeDays} günlük hesap gerekir. Oylar pazartesi 00:00'da (UTC+3) sayılır; eşitlikte önce aday olan kazanır.</div>`;
+    <div class="hint"><b>Kurallar:</b> aday olmak için seviye ${KINGDOM.candLvl}, elde ${fmt(KINGDOM.candSan)} Şan ve ${KINGDOM.candAgeDays} günlük hesap; oy vermek için seviye ${KINGDOM.voteLvl} ve ${KINGDOM.voteAgeDays} günlük hesap gerekir. Oylar pazartesi 00:00'da (UTC+3) sayılır; eşitlikte önce aday olan kazanır.</div></section>`;
 }
 ACT.rVote = d => !d?.name ? undefined : showModal(`<h2>Oy ver</h2><div class="in"><p>Oyunu <b>${esc(d.name)}</b> için kullanmak üzeresin.</p><p class="mut">Haftada tek oy kullanılır ve oy değiştirilemez.</p>
   <div class="mbtns"><button class="btn red" data-a="rVoteGo" data-id="${esc(d.id)}">Oyumu ver</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
