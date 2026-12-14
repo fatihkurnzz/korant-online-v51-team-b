@@ -1,5 +1,7 @@
 # KORANT ONLINE V51 — REV04 TEK AKTİF GRAFİK GÖREVİ
 
+> **14.12.2026 — SON KAYNAK DURUMU:** [Tek güncel devir girişi](GUNCEL_REFERANS.md) ve [Git bütünlük denetimi](GIT_BUTUNLUK_DENETIMI_2026-12-14.md). Son gözlenen ürün c59d4d7748a6ed30a22f129accb7d31e4fbb3d52, 24 Astra commit, 499/511 yayın dosyası. Bu ara durumdur; nihai teslim değil. Önceki kararlar aynen geçerlidir.
+
 > **14.12.2026 — GK3 önceki kullanıcı kararının kurtarılması / X08 kesin kaynak ayrımı.** Geçmiş sohbet karar kaydında 13.12.2026 20:29 TRT tarihli kullanıcı onayı GK3-02=A (def% sayaçlarını +Basma/Parçala'ya taşı, r=1 tarihsel eşya koru, upkeep kaldır), 03=A, 04=B, 05=A, 07=B olarak bulunmuştur. Özgün kullanıcı mesajının tam bayt/alinti metni elde değildir; bu kayıt geçmiş sohbetin tarihli kullanıcı kararı özetidir, yeni danışman onayı veya 14.12 "devam" mesajından çıkarılmış yeni tercih değildir. [GK3 nihai karar desteği](https://drive.google.com/file/d/1p3uB9XXVOkHuhcX16UcIrZ8Ee8VhhFlS/view) ve [Neon2 özgün seçenek kaynağı](GK3_NEON2_KARAR_KAYNAKLARI_2026-12-13.md) ile eşleşir. Eski "onay bekliyor" notları bu beş karar için tarihsel kalmıştır.
 >
 > - **GK3-01 A:** REV04 Köz Sv30/50 GA [1,15;1,30], Sv65 GA [1,08;1,30], nominal ≥1,10; S1 kapalı, ölçüm/koşucu doğruluğu korunur.

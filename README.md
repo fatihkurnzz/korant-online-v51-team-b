@@ -48,7 +48,7 @@
 
 Korant Online V51 — Team B. Proje aktif geliştirme aşamasındadır.
 
-Güncel geliştirme dalı: [team-b/integration](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/team-b/integration)
+Güncel gerçek ürün dalı: [team-b/batu-devam](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/team-b/batu-devam). Koordinasyon belgeleri: [tek güncel devir girişi](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/team-b/integration/docs/B_KOORDINASYON/GUNCEL_REFERANS.md).
 
 <details>
 <summary>Geliştirici araçları ve kurulum bilgileri</summary>
@@ -63,7 +63,7 @@ Claude Code için mevcut skill ve agent koleksiyonları `vendor/` altında git s
 | [donchitos/claude-code-game-studios](https://github.com/donchitos/claude-code-game-studios) | `vendor/claude-code-game-studios` |
 
 ```sh
-git clone --branch team-b/integration --recurse-submodules https://github.com/fatihkurnzz/korant-online-v51-team-b.git
+git clone --branch team-b/batu-devam --recurse-submodules https://github.com/fatihkurnzz/korant-online-v51-team-b.git
 # veya mevcut klonda:
 git submodule update --init
 ```

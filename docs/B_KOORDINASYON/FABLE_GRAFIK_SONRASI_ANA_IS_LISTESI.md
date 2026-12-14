@@ -1,5 +1,7 @@
 # KORANT ONLINE V51 — Fable grafik sonrası ana iş defteri
 
+> **14.12.2026 — §48 / Git bütünlük:** [Tek güncel giriş](GUNCEL_REFERANS.md) ve [GD-01..08 denetim kaydı](GIT_BUTUNLUK_DENETIMI_2026-12-14.md). GD-03/04/05, ayrı yeni denetim değil, mevcut F06/F07 doğrulamalarına bağlıdır. Ürün henüz Astra geliştirme aşamasında; Fable başlatılmaz. Tarihsel B1 arşiv açığı korunur.
+
 > **14.12.2026 — Güncel öncelik:** §47 ile GK3-02/03/04/05/07 geçmiş kullanıcı onayı kurtarıldı; K-01–K-05 zaten onaylı. §44–46 kaynak kurtarımı ve X08 anlam ayrımı tamamlandı. B1 ham ZIP tarihsel arşiv açığı; 35+2 özgün tanım artık mevcut. [Güncel bağlayıcı talimat](GUNCEL_BAGLAYICI_TALIMAT.md) en üst kayıt geçerlidir. Fable yalnız Astra'nın nihai grafik tesliminden sonra başlar.
 
 > **14.12.2026 — En güncel karar:** Kullanıcı K-01–K-05'in 5/5'ini onayladı; bağlayıcı ayrıntı [Güncel talimat](GUNCEL_BAGLAYICI_TALIMAT.md) üst kaydında ve §42'de. F02/F03/F04/F05 kümeleri buna göre güncellendi. Astra gerçek grafik geliştirmesinde; NEON3 HIGH ve NEON CANLI ön denetimleri teslim edildi. Fable grafik sonrası yeni SHA'da başlayacak; mevcut aşamada geliştirme yetkisi yok. Eski "karar bekliyor", "Astra başlamadı" ve "Neon HIGH bekliyor" satırları tarihsel.
