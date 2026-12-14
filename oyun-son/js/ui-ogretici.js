@@ -9,6 +9,7 @@ import { NPC, merchantStock } from '../shared/npc.js';
 import { itemBase, minPlus } from '../shared/items.js';
 import { clsOf } from '../shared/roster.js';
 import { ri } from './icons.js';
+import { r4Url } from './rev04.js';
 import { npcBas, sahneUrl } from './sahne.js';
 
 const step = () => (S?.tut && !S.tut.end ? TUT_STEPS[S.tut.s] : null);
@@ -79,7 +80,7 @@ export const RESCUE_SVG = `<svg viewBox="0 0 400 230" class="resc-art" aria-hidd
 </svg>`;
 // Öğretici katmanı (ui-kalicilik.js) solucan yenilince bu kartı gösterir
 // P34-09 (GPT): Bran ve Nessa'nın boyalı G4 portreleri (gorsel-png.js) hazırsa SVG illüstrasyonun yerine ikisi yan yana; değilse eski SVG.
-const rescueArt = () => { const b = sahneUrl('bran'), n = sahneUrl('nessa'); return b && n ? `<div class="resc-por" aria-hidden="true"><img src="${b}" alt="" draggable="false"><img src="${n}" alt="" draggable="false"></div>` : RESCUE_SVG; };
+const rescueArt = () => { const b = r4Url('npc:bran') || sahneUrl('bran'), n = r4Url('npc:nessa') || sahneUrl('nessa'); return b && n ? `<div class="resc-por" aria-hidden="true"><img src="${b}" alt="" draggable="false"><img src="${n}" alt="" draggable="false"></div>` : RESCUE_SVG; };
 export const rescueCard = () => `<div class="tscrim"></div><div class="tcard resc"><h2>${NPC.sibling} kurtuldu!</h2><div class="tin">${rescueArt()}
   <p>Dev Solucan son kez kıvranıp yere serildi. Yarılan karnından önce minik bir el, sonra sırılsıklam ama gülümseyen ${NPC.sibling} çıktı. ${NPC.child.name} sazlığın içinden koşarak kardeşine sarıldı.</p>
   <div class="tb"><button class="btn red" data-t="rescue">Onları Yemin Pazarı’na götür</button></div></div></div>`;
