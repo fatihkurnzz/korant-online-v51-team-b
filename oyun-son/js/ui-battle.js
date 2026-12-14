@@ -424,14 +424,14 @@ export function showResult(b, r, args, auto) {
   const vurgu = r.win && next && stageOpen(S, next.id, tier) ? 'next' : 'hub'; // tek vurgulu düğme: Devam varsa o, yoksa ana üs
   const B = (a, t) => `<button class="p25b k-btn2${a === vurgu ? ' k-btn1 on' : ''}" data-a="${a}">${t}</button>`;
   showModal(`<div class="p25r-ust"><i class="p25r-arma" aria-hidden="true"></i><div class="p25r-t" role="heading" aria-level="2">${title}</div>${yil}<p class="p25r-alt">${sub}</p></div>
-    <div class="p25r-in">
+    <div class="p25r-in">${stage ? '<div class="rewards" aria-label="Sefer ödülleri" role="region" tabindex="0">' : ''}
     <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(r.akce || 0)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}</div><div class="p25r-card es"><small>Eşya</small>${loot || `<b class="p25r-none">${r.win && m === 'stage' ? 'Bu sefer düşmedi' : '—'}</b>`}</div></div>
     ${puan}
     <div class="p25r-ek">${extra.map(x => `<p>${x}</p>`).join('')}
     ${r.levels ? levelUpNote(S.lvl - r.levels, S.lvl, `+${r.levels * ENERGY.levelUpBonus} enerji, +${r.levels * 3} nitelik puanı`) : ''}
     ${!r.win && m === 'stage' ? '<p class="mut">Karakterini güçlendirip tekrar dene: Örs’te bas, nitelik ve yetenek puanlarını dağıt, İksir ve Parşömen dükkânından iksir al.</p>' : ''}
     ${r.win && m === 'stage' && r.stars < 3 ? `<p class="mut">${r.stars < 2 ? 'Canın %25\'in üstündeyken bitirirsen 2 yıldız.' : 'Canın %50\'nin üstündeyken bitirirsen 3 yıldız ve seri savaş açılır.'}</p>` : ''}</div>
-    <div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${vurgu === 'next' ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
+    ${stage ? '</div>' : ''}<div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${vurgu === 'next' ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${stage ? 'stage-summary ' : ''}${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
   // Sonuç penceresi arenada açılır: kapatılırsa (✕, dışarı dokunma, geri tuşu) oyuncu düğmesiz bir sahnede kalırdı. Kapatma
   // düğmesi ana üsse döner; dışarı dokunma ve geri tuşu pencereyi kapatmaz (core: closeModal düğmesi olmayan modal kapanmaz).
   const x = document.querySelector('#modal .mx[data-a="closeModal"]');

@@ -1,0 +1,92 @@
+/* 10 · Sefer özeti. Asıl ödüller ve düğmeler daima aynı sonuç nesnesinden gelir. */
+@layer astra {
+ #game #modal:has(> .stage-summary):not([hidden]) {
+  --h:var(--lh);--w:var(--lw);--txt:clamp(11px,min(.016 * var(--w),.033 * var(--h)),26px);
+  --rim:clamp(8px,calc(.021 * var(--h)),30px);
+  display:grid!important;grid-template: minmax(0,1fr)/minmax(0,1fr)!important;place-items:center!important;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
+  overflow:hidden!important
+ }
+ #game #modal .box.stage-summary {
+  display:grid!important;position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
+  grid-template: auto minmax(0,1fr)/minmax(0,1fr)!important;gap:calc(.01 * var(--h))!important;
+  width:min(97%,max(510px,min(.63 * var(--w),1.32 * var(--h))))!important;
+  min-width:0!important;max-width:100%!important;min-height:0!important;max-height:91%!important;
+  height:clamp(279px,calc(.78 * var(--h)),91%)!important;
+  box-sizing:border-box!important;margin:calc(.087 * var(--h)) 0 0!important;overflow:visible!important;zoom:1!important;
+  border:var(--rim) solid #583c26!important;
+  border-image:var(--a-ui_halk_panel_window_9slice) 72 64 64 64 / calc(1.45 * var(--rim)) stretch!important;
+  background:linear-gradient(#160f0bea,#0908079e),var(--a-ui_halk_panel_center_tile_512) center/360px!important;
+  color:#ffe6b4!important;text-align:center!important;padding:0 var(--rim) calc(.5 * var(--rim))!important;
+  box-shadow:0 10px 28px #000c,inset 0 0 20px #070303!important;
+  font:500 var(--txt)/1.16 "Source Serif 4",Georgia,serif!important
+ }
+ #game #modal .box.stage-summary::before,#game #modal .box.stage-summary::after {content:none!important}
+ #game #modal .stage-summary>.mx {
+  display:grid!important;place-items:center!important;position:absolute!important;inset:-7px -7px auto auto!important;
+  margin:0!important;padding:0!important;width:max(44px,calc(.075 * var(--h)))!important;height:max(44px,calc(.075 * var(--h)))!important;
+  z-index:4!important;transform:none!important;box-shadow:none!important
+ }
+ #game #modal .stage-summary .p25r-ust {position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;margin:0!important;gap:0!important}
+ #game #modal .stage-summary .p25r-arma {
+  position:absolute!important;top:calc(-.121 * var(--h))!important;left:50%!important;transform:translateX(-50%)!important;
+  width:42%!important;height:calc(.157 * var(--h))!important;pointer-events:none!important;margin:0!important
+ }
+ #game #modal .stage-summary .p25r-t {
+  position:relative!important;margin:0!important;min-width:58%!important;letter-spacing:.045em!important;
+  font:700 clamp(23px,calc(.084 * var(--h)),98px)/1.12 "Source Serif 4",Georgia,serif!important;
+  text-align:center!important;filter:drop-shadow(0 2px 2px black)!important
+ }
+ #game #modal .stage-summary .p25r-yil {margin:0!important;gap:.2em!important}
+ #game #modal .stage-summary .p25r-yil i {width:calc(.051 * var(--h))!important;height:calc(.051 * var(--h))!important}
+ #game #modal .stage-summary .p25r-alt {font:inherit!important;margin:.22em 0!important;width:100%!important}
+ #game #modal .stage-summary .p25r-in {
+  display:grid!important;grid-template:minmax(0,1fr) auto/minmax(0,1fr)!important;gap:calc(.015 * var(--h))!important;
+  min-height:0!important;min-width:0!important;align-items:stretch!important;margin:0!important;padding:0!important
+ }
+ #game #modal .stage-summary .rewards {
+  min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:#b29460 #191412;display:flex;flex-direction:column;gap:.35em;touch-action:pan-y
+ }
+ #game #modal .stage-summary :is(.p25r-ust,.p25r-cards,.p25r-in,.p25r-card,.mbtns) {
+  align-self:stretch!important;max-width:none!important;max-height:none!important;width:100%!important;
+  box-sizing:border-box!important;min-width:0!important;position:relative!important;inset:auto!important
+ }
+ #game #modal .stage-summary :is(.p25r-in,.p25r-ust,.p25r-cards) {height:auto!important;overflow:visible!important}
+ #game #modal .stage-summary .p25r-cards {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(.012 * var(--h))!important;
+  grid-template-rows:auto 1fr;flex:1 0 auto!important;align-items:stretch!important;min-width:0!important
+ }
+ #game #modal .stage-summary .p25r-card {
+  display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;flex-direction:row!important;
+  gap:.2em .6em!important;padding:.2em .48em!important;min-height:calc(.115 * var(--h))!important;height:auto!important;
+  border:4px solid #a27e4d!important;border-image:var(--a-ui_halk_card_frame_9slice) 48 / var(--rim) stretch!important;
+  background:radial-gradient(ellipse at bottom,#5c3923,#251812 78%)!important
+ }
+ #game #modal .stage-summary .p25r-card small {font:600 var(--txt)/1.15 "Source Serif 4",Georgia,serif!important;text-transform:uppercase;letter-spacing:.02em!important}
+ #game #modal .stage-summary .p25r-card>b {flex-direction:row!important;gap:.25em!important;margin:0!important;font:700 calc(1.25 * var(--txt))/1.1 Georgia,serif!important;color:#ffdc85!important}
+ #game #modal .stage-summary .p25r-card>b :is(img,.ri,.rib) {height:calc(.061 * var(--h))!important;width:calc(.061 * var(--h))!important;object-fit:contain}
+ #game #modal .stage-summary .p25r-card em {max-width:100%!important;display:block!important;flex-basis:100%;font:inherit!important}
+ #game #modal .stage-summary .p25r-card.es {
+  grid-column:1/-1;flex-direction:column!important;flex-wrap:nowrap!important;
+  background:radial-gradient(ellipse at center,#332319,#140f0d 75%)!important
+ }
+ #game #modal .stage-summary .es .loot {height:auto!important;max-height:none!important;overflow:visible!important;mask-image:none!important;display:flex!important;flex-wrap:wrap!important;flex-direction:row!important;justify-content:center!important;gap:.3em .7em!important}
+ #game #modal .stage-summary .es .loot>div {flex:0 0 auto!important;min-height:0!important;max-height:none!important;height:auto!important;font:inherit!important;white-space:normal!important}
+ #game #modal .stage-summary .es .loot :is(.ico,.ri) {width:max(32px,calc(.09 * var(--h)))!important;height:max(32px,calc(.09 * var(--h)))!important}
+ #game #modal .stage-summary :is(.p25r-ek,.p25r-ek p,.p25r-card .p25r-none) {display:block!important;font:inherit!important;color:#f8dbac!important;margin:0!important;max-height:none!important}
+ #game #modal .stage-summary .p25r-ek:not(:has(>*)) {display:none!important}
+ #game #modal .stage-summary .mbtns {
+  position:static!important;display:flex!important;width:100%!important;flex-wrap:nowrap!important;justify-content:center!important;
+  align-items:stretch!important;gap:.36em!important;padding:0!important;margin:0!important;transform:none!important
+ }
+ #game #modal .stage-summary .mbtns button {
+  display:grid!important;place-items:center!important;flex:1 1 0!important;
+  padding:.28em .4em!important;margin:0!important;border:0!important;min-width:44px!important;width:auto!important;
+  height:auto!important;min-height:max(44px,calc(.085 * var(--h)))!important;max-height:none!important;
+  background:var(--a-ui_halk_btn_secondary_muted) center/100% 100% no-repeat!important;
+  color:#ffedcf!important;text-shadow:0 1px 2px black!important;box-shadow:none!important;
+  white-space:normal!important;font:700 var(--txt)/1.12 "Source Serif 4",Georgia,serif!important;letter-spacing:0!important
+ }
+ #game #modal .stage-summary .mbtns .on {background-image:var(--a-ui_halk_btn_primary_normal)!important}
+ #game #modal .stage-summary .mbtns button:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
+}

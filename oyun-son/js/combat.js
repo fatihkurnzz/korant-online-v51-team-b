@@ -55,7 +55,7 @@ function otoHint() {
   try { localStorage.setItem(OTO_HINT, String(n + 1)); } catch { }
   document.querySelector('.oto-tip')?.remove();
   const t = document.createElement('div'); t.className = 'oto-tip';
-  t.innerHTML = ui.auto ? '<b>Otomatik savaş açık.</b> Kapatmak için dokun.' : 'Savaşı otomatiğe almak için <b>Otomatik</b> düğmesine dokun.';
+  t.innerHTML = ui.auto ? '<b>Otomatik savaş açık.</b> Kapatmak için Otomatik düğmesine dokun.' : 'Savaşı otomatiğe almak için <b>Otomatik</b> düğmesine dokun.';
   // P33 (Gemini N5-01): ipucu 3 sn sonra kendiliğinden, dokununca hemen kapanır (önce 7 sn düğmelerin önünde kalıyordu)
   const kapa = () => { t.remove(); $('#bauto')?.classList.remove('tut-pulse'); };
   t.addEventListener('pointerdown', kapa, { once: true });

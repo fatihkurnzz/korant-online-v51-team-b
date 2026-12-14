@@ -74,10 +74,22 @@ export const reportBtn = r => (r?.report?.units?.length ? '<button class="btn" d
 export const reportClass = r => (r?.report?.units?.length ? ' rbox' : '');
 ACT.repLog = () => {
   if (!LAST) return;
-  PREV = { html: modal.innerHTML };
+  const fromResult = !!modal.querySelector('.p25r');
+  PREV = { html: modal.innerHTML, scroll: modal.querySelector('.rewards')?.scrollTop || 0 };
   showModal(`<h2>Savaş Dökümü</h2><div class="in dokum"><p class="mut">${esc(LAST.title)}</p>${dokum(LAST.rep, LAST.view)}<div class="mbtns"><button class="btn" data-a="repBack">Geri</button></div></div>`, 'rbox');
+  // Sonuçtan açılan dökümü kapatınca oyuncu boş savaş alanında kalmasın.
+  if (fromResult) {
+    const close = modal.querySelector('.mx');
+    if (close) { close.dataset.a = 'repBack'; close.setAttribute('aria-label', 'Sonuca dön'); }
+  }
 };
-ACT.repBack = () => { if (PREV) { modal.innerHTML = PREV.html; PREV = null; } };
+ACT.repBack = () => {
+  if (!PREV) return;
+  modal.innerHTML = PREV.html;
+  const rewards = modal.querySelector('.rewards');
+  if (rewards) rewards.scrollTop = PREV.scroll;
+  PREV = null;
+};
 
 // ---------- Savaş Raporları penceresi (profil ve bildirimden açılır) ----------
 const RV = { doc: null, sub: 'mine' };
