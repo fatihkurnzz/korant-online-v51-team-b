@@ -854,7 +854,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
   --camp:url(../sahneler/klan_obasi_elentha.webp);
   container:camp / size;display:flex;align-items:stretch;min-height:0;
   background:var(--camp) 35% 48%/cover no-repeat;
-  box-shadow:inset 0 0 24px #000b
+  box-shadow:inset 0 0 8px #0008
  }
  html.r4-astra #win .clan-preview[data-side=ocak] {--camp:url(../sahneler/klan_obasi_kragmir.webp)}
  html.r4-astra #win .clan-entry {
@@ -862,7 +862,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
   width:clamp(164px,32cqw,380px);padding:3cqh 2cqw;gap:2cqh;text-align:center;
   color:var(--a-yazi);background:var(--a-ui_halk_panel_center_tile_512) center/300px;
   border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / clamp(8px,1.8cqw,18px);
-  border-right:1px solid #be976f99;box-shadow:8px 0 26px #0007
+  border-right:1px solid #be976f99;box-shadow:3px 0 6px #0007
  }
  html.r4-astra #win .clan-standard {
   background:var(--a-prop_banner_halk_512) center/contain no-repeat;
@@ -993,7 +993,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 
 /* Çerçeve içindeki veri alanı, pencere yerine kendi genişliğine göre dizilir. */
 @layer astra {
- html.r4-astra #win:is([data-scr=karakter],[data-scr=canta]):not(.icm-var)>.scrim {
+ html.r4-astra #win:not(.icm-var,.g1-mk-var):has(.kx,.ivbag,.memberships,.supply-grid,.mq-tree)>.scrim {
   background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/420px!important
  }
  html.r4-astra #win .kx-stats {
@@ -1095,7 +1095,63 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  html.r4-astra #win :is(.kx,.ivbag) .ico.it:is(.g2,.g3)::before {
   background-image:var(--r-yuva_nadirlik_efsanevi_v11)!important
  }
- html.r4-astra #win:is([data-scr=karakter],[data-scr=canta]) .frame>header h2 {
+ html.r4-astra #win:has(.kx,.ivbag,.memberships,.supply-grid,.mq-tree,.clan-preview) .frame>header h2 {
   border-image:var(--r-baslik_kemer_v13_9slice) var(--arch-cut) fill / 8px 32px 5px stretch!important
+ }
+}
+@layer astra {
+ html.r4-astra #win:has(.clan-preview) .icm-soz {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  padding:10px 14px!important;box-shadow:none!important;border:none!important;
+  color:var(--a-yazi)!important;font-size:clamp(11px,1.3cqw,18px)!important
+ }
+ html.r4-astra #win:has(.clan-preview) :is(.wbody,#page,.frame) {box-shadow:none!important}
+ html.r4-astra #win .clan-preview {
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 / clamp(7px,1cqw,14px)!important
+ }
+ html.r4-astra #win .mq-tree {box-shadow:inset 0 0 6px #000a!important}
+ html.r4-astra #win .supply {box-shadow:none!important;border:0!important}
+}
+@layer astra {
+ html.r4-astra #win .hint.kv-ban {
+  display:flex!important;align-items:center!important;padding:4px 5px 4px 45%!important;
+  background:var(--kv-ban) left center/cover no-repeat!important
+ }
+ html.r4-astra #win .hint.kv-ban>span {
+  border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px stretch!important;
+  padding:8px 12px!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #win .mq-n .mq-ic {
+  background:var(--a-ui_halk_slot_empty) center/contain no-repeat!important;
+  border:0!important;box-shadow:none!important;border-radius:0!important
+ }
+ html.r4-astra #win .mq-n.locked .mq-ic {
+  background:var(--a-ui-icon-locked-padlock_256) center/contain no-repeat!important
+ }
+ html.r4-astra #win .mq-n.locked .mq-ic svg {display:none!important}
+ html.r4-astra #win .mq-n:not(.sel) {box-shadow:none!important}
+ html.r4-astra #win .mq-btns .btn {
+  border-image:none!important;background:var(--r-buton_birincil_v9_9slice) center/100% 100% no-repeat!important;
+  color:var(--a-yazi)!important;text-shadow:0 1px 2px #000!important;box-shadow:none!important
+ }
+ html.r4-astra #win .mq-btns .btn::before {content:none!important}
+ html.r4-astra #win .mq-btns .btn:disabled {background-image:var(--r-buton_devre_disi_v12_9slice)!important}
+ html.r4-astra #win:has(.clan-preview) .icm-goz {
+  background:var(--a-ui_halk_slot_empty) center/contain no-repeat!important;
+  box-shadow:none!important;border:none!important;border-radius:0!important
+ }
+}
+@layer astra {
+ /* Kilitli oba tek karede görünür. Alt kenarda kaydırma ipucu gerekmez. */
+ html.r4-astra #win #page:has(>.clan-preview)::after {content:none!important}
+ html.r4-astra #win:has(.clan-preview) .icm-sahne::after {
+  background:radial-gradient(ellipse at center,transparent 74%,#170e0840)!important
+ }
+ html.r4-astra #win:has(.clan-preview) .frame>header .x {
+  background:var(--a-ui_halk_icon_btn_close) center/contain no-repeat!important
+ }
+ html.r4-astra #win:has(.clan-preview) .clan-level {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat;
+  padding:5px 9px
  }
 }
