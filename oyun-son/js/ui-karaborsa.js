@@ -2,45 +2,50 @@
 // alınınca "Alındı" mührü. Raf 8 saatte bir yenilenir (shared/karaborsa.js); geri sayım başlıkta.
 import { icmSoz } from './ic-mekan.js'; // P33: kaçakçı başarı/başarısızlık satırı (GPT)
 import { S, now } from './api.js';
-import { ACT, esc, fmt, run, openWin, redraw, cur, reload, clockText, ico, lootToast, toast, confirmBox, statText } from './ui-core.js';
+import { ACT, esc, fmt, run, showModal, openWin, redraw, cur, reload, clockText, ico, lootToast, toast, confirmBox, statText } from './ui-core.js';
 import { itemBase, GRADES, gradeOf, mainStats, isCoef } from '../shared/items.js';
-import { svg } from './icons.js';
-// P29: üst afiş düz dosya sahneler/banner_karaborsa.webp (p24 ban_karaborsa kalktı; pencere açılınca iner)
-const BAN = new URL('sahneler/banner_karaborsa.webp', document.baseURI).href; // tam adres: --ban p24-ekranlar.css'te çözülür (göreli yol css/ altına düşerdi)
+import { KARABORSA } from '../shared/karaborsa.js';
+import { ri, riBuyuk } from './icons.js';
+import { r4Url } from './rev04.js';
 
-const GEM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9z" fill="#ff3a5a"/><path d="M7 3l5 6 5-6M3 9h18M12 9v12" stroke="#ffb3c0" stroke-width="1" fill="none" opacity=".7"/></svg>';
-const goodsIcon = g => svg(g.t === 'stone' ? 'anvil' : g.t === 'charm' ? 'star' : g.t === 'seal' ? 'key' : g.t === 'dust' ? 'gem' : 'gift');
+const goodsIcon = g => {
+  const key = { stone: g.g === 2 ? 'icon_stone2_usta_bilegi_256' : 'icon_stone1_256', dust: 'ikon-ors-tozu-kesesi_256',
+    seal: 'ui-icon-completed-seal_256', charm: 'icon_charm_ugur_muskasi_256' }[g.t];
+  const u = key && r4Url('ui:' + key);
+  return u ? `<img src="${u}" alt="">` : riBuyuk(g.t === 'stone' ? 'stone' + g.g : g.t === 'dust' ? 'toz' : g.t);
+};
 let tick = null;
 
 function card(o, got) {
   const it = o.give.t === 'item' ? { b: o.give.b, g: o.give.g, p: 1 } : null, B = it && itemBase(it.b);
   const g = it ? gradeOf(it.b, it.g) : null, gc = g != null ? GRADES[g].color : '#c9b8ff';
   const name = it ? B.name : o.name, sub = it ? `${GRADES[g].name} · ${B.req > 1 ? `Sv. ${B.req}` : 'şartsız'}` : 'Malzeme';
-  const pic = it ? ico(it, 'kb-ico') : `<span class="kb-gico">${goodsIcon(o.give)}</span>`;
+  const pic = it ? ico(it) : goodsIcon(o.give);
   // B3 (P35 Karaborsa): kartta eşyanın ana niteliği (ör. "Saldırı 48"); malzemede satır yok
   const st0 = it ? Object.entries(mainStats(it)).find(([k]) => !isCoef(k)) : null, stat = st0 ? statText({ [st0[0]]: st0[1] }, it) : '';
-  return `<article class="kb-card k-card2${got ? ' got' : ''}" style="--gc:${gc}">
-    <span class="kb-off">−%${o.disc}</span>
-    <div class="kb-pic">${pic}</div>
-    <b class="kb-name" title="${esc(name)}">${esc(name)}</b><small class="kb-sub">${esc(sub)}</small>${stat ? `<small class="kb-stat">${esc(stat)}</small>` : ''}
-    <div class="kb-price"><s>${fmt(o.base)}</s><span>${GEM}${fmt(o.price)}</span></div>
-    ${got ? '<span class="kb-seal">Alındı</span>' : `<button class="kb-buy k-btn1" data-a="kbBuy" data-i="${o.i}" ${S.yakut < o.price ? 'data-poor="1"' : ''}>Satın al</button>`}
-  </article>`;
+  const durum = got ? 'Alındı' : 'Satın al';
+  return `<button class="smug-card" data-a="kbBuy" data-i="${o.i}" ${got ? 'disabled' : ''}
+    aria-label="${esc([name, sub, stat, '%' + o.disc + ' indirim', fmt(o.price) + ' Yakut', durum].filter(Boolean).join(' · '))}"
+    style="--rarity:${gc}">
+    <span class="smug-art">${pic}</span><b class="smug-disc">−%${o.disc}</b>
+    <strong>${esc(name)}</strong>
+    <span class="smug-desc">${esc(sub)}${stat ? ' · ' + esc(stat) : ''}</span>
+    <span class="smug-price">${got ? 'Alındı' : `<s>${fmt(o.base)}</s> ${ri('gem')} <b>${fmt(o.price)}</b>`}</span>
+  </button>`;
 }
 function page() {
   const D = cur()?.data;
   if (!D) return '<p class="mut">Karaborsa açılıyor…</p>';
   const left = Math.max(0, D.ends - now());
-  const ban = BAN;
-  return `<div class="kb">
-    <header class="kb-head${ban ? ' kb-ban' : ''}"${ban ? ` style="--ban:url(${ban})"` : ''}><div><small>Yemin Pazarı'nın gölgesinde</small><h3>Karaborsa</h3><p>Raf her 8 saatte bir değişir. Her ürün bu dönemde yalnız bir kez alınır; fiyatlar %5–25 indirimlidir.</p></div>
-      <div class="kb-clock"><small>Yeni raf</small><b id="kbleft">${clockText(left)}</b><span class="kb-wal">${GEM}${fmt(S.yakut)}</span></div></header>
-    <div class="kb-grid">${D.offers.map(o => card(o, D.got.includes(o.i))).join('')}</div>
-    <footer class="kb-foot"><span>Kaçak teklifler · ödeme: <b>Yakut</b></span>${D.offers.length > 3 ? `<span class="kb-more">${D.offers.length} teklif · kaydır ▾</span>` : ''}</footer></div>`;
+  return `<div class="smug">
+    <div class="smug-time">Yeni raf <b id="kbleft">${clockText(left)}</b></div>
+    <div class="smug-grid">${D.offers.map(o => card(o, D.got.includes(o.i))).join('')}</div>
+    <div class="smug-foot"><b>${KARABORSA.periodMs / 3600000} saatte bir yenilenir</b><span>%${KARABORSA.disc.join('–%')} indirim · Ödeme Yakut</span></div>
+  </div>`;
 }
 ACT.karaborsa = () => {
   clearInterval(tick);
-  openWin({ title: 'Karaborsa', load: () => run('karaborsa.view'), render: page });
+  openWin({ title: 'Karaborsa', scr: 'karaborsa', fitInterior: true, load: () => run('karaborsa.view'), render: page });
   tick = setInterval(() => {
     const w = cur(); if (!w || w.title !== 'Karaborsa') return clearInterval(tick);
     const el = document.getElementById('kbleft'); if (!el || !w.data) return;
@@ -50,13 +55,24 @@ ACT.karaborsa = () => {
 };
 ACT.kbBuy = d => {
   const w = cur(), o = w?.data?.offers?.[+d.i]; if (!o) return;
-  if (S.yakut < o.price) { icmSoz('basarisizlik'); return toast('Yeterli yakut yok.'); }
-  const name = o.give.t === 'item' ? itemBase(o.give.b).name : o.name;
-  confirmBox('Karaborsa', `<b>${esc(name)}</b> · ${fmt(o.price)} yakut (%${o.disc} indirim). Alınsın mı?`, async () => {
+  const it = o.give.t === 'item' ? { b: o.give.b, g: o.give.g, p: 1 } : null;
+  const name = it ? itemBase(it.b).name : o.name;
+  const info = it ? `${esc(GRADES[gradeOf(it.b, it.g)].name)} · ${esc(statText(mainStats(it), it))}<br>` : '';
+  const detail = `<b>${esc(name)}</b><br>${info}${fmt(o.price)} Yakut · %${o.disc} indirim`;
+  if (S.yakut < o.price) {
+    icmSoz('basarisizlik');
+    showModal(`<h2>Karaborsa</h2><div class="in"><p>${detail}</p><p>Yeterli yakut yok. ${fmt(o.price - S.yakut)} Yakut eksik.</p>
+      <div class="mbtns"><button class="btn" data-a="closeModal">Rafa dön</button></div></div>`);
+    return;
+  }
+  const shelf = w.data;
+  confirmBox('Karaborsa', `${detail}<br>Alınsın mı?`, async () => {
+    if (cur() !== w || w.data !== shelf || now() >= shelf.ends) return toast('Raf yenilendi. Yeni fiyatı kontrol et.');
     const r = await run('karaborsa.buy', { i: o.i });
     icmSoz(r ? 'basari' : 'basarisizlik');
     if (!r) return;
     lootToast(r.loot);
-    w.data.got = [...w.data.got, o.i]; redraw();
+    if (w.data === shelf) shelf.got = [...shelf.got, o.i];
+    if (cur() === w) redraw();
   });
 };

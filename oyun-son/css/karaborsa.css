@@ -1,0 +1,76 @@
+/* R015 · Karaborsa. Teklifler dönemin dokuz gerçek kaydından oluşur. */
+@layer astra {
+ #game #win.full[data-scr=karaborsa]:has(.smug):not(.icm-kapali) {
+  --smug-w:clamp(58%,calc(58% + (860px - var(--lw)) * .37),79%);
+  --letter:clamp(11px,min(.013 * var(--lw),.025 * var(--lh)),26px);
+  --pad:clamp(3px,calc(.011 * var(--lh)),14px)
+ }
+ #game #win.full[data-scr=karaborsa]:has(.smug):not(.icm-kapali)>.frame {
+  background:linear-gradient(90deg,#0c0b1008,#0c080c11 29%,#100d14b0 67%)!important
+ }
+ #game #win.full[data-scr=karaborsa]:has(.smug):not(.icm-kapali) .wbody {
+  grid-template-rows:minmax(0,1fr)!important
+ }
+ #game #win.full[data-scr=karaborsa]:not(.icm-kapali) .icm-sahne {
+  left:calc((100% - var(--smug-w)) * .5 + max(100cqw,235.714cqh) * .223)!important;
+  transform:translate(-50%,-50%) scaleX(-1)!important
+ }
+ #game #win.full[data-scr=karaborsa]:not(.icm-kapali) .icm-soz {
+  position:absolute!important;inset:auto auto 4% 1%!important;width:calc(98% - var(--smug-w))!important;
+  min-width:0!important;max-width:none!important;white-space:normal!important;transform:none!important;
+  font:600 var(--letter)/1.2 "Source Serif 4",Georgia,serif!important;text-align:center!important
+ }
+ #game #win.full[data-scr=karaborsa] .smug {
+  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:var(--pad);justify-self:end;
+  width:var(--smug-w);height:100%;min-height:0;min-width:0;padding:var(--pad) calc(1.4 * var(--pad));
+  background:linear-gradient(120deg,#241e1bf2,#090c14f7);border-inline:1px solid #946b40;
+  color:#fbead4;font:500 var(--letter)/1.15 "K11 Sans",Arial,sans-serif
+ }
+ #game .smug-time,#game .smug-foot {
+  display:flex;align-items:center;justify-content:center;gap:.65em;min-width:0;
+  text-align:center;color:#efc785;font-variant-numeric:tabular-nums
+ }
+ #game .smug-time b {color:#ffe9c4}
+ #game .smug-grid {display:grid;gap:var(--pad);grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));min-height:0}
+ #game #win[data-scr=karaborsa] .smug-card {
+  display:grid!important;grid-template:minmax(0,1fr) auto auto auto/minmax(0,1fr);gap:.1em;
+  position:relative!important;align-items:center;justify-items:center;min-width:44px!important;min-height:44px!important;
+  margin:0!important;inset:auto!important;transform:none!important;width:100%!important;height:100%!important;padding:.32em!important;
+  color:#fbead4!important;font:inherit!important;letter-spacing:0!important;line-height:1.14!important;
+  background:radial-gradient(ellipse at top,#39363e,#161b24 70%)!important;
+  border:1px solid #a78150!important;border-radius:.42em!important;overflow:hidden;
+  text-align:center;white-space:normal!important;box-shadow:inset 0 0 0 2px #090911,0 1px 3px #0007!important;
+  touch-action:manipulation;text-shadow:0 1px 2px #000!important
+ }
+ #game #win[data-scr=karaborsa] .smug-card:enabled:is(:active,:focus-visible) {outline:2px solid #ffdd91;outline-offset:-3px;filter:brightness(1.25)}
+ #game #win[data-scr=karaborsa] .smug-card:disabled {filter:saturate(.44)!important;opacity:.84!important}
+ #game #win[data-scr=karaborsa] .frame>header h2 {border-image:none!important;box-shadow:none!important}
+ #game .smug-card strong {font:700 1.01em/1.1 "Source Serif 4",Georgia,serif;color:#ffedce}
+ #game .smug-card .smug-desc {color:#e0ccb1;font-size:.83em}
+ #game .smug-card .smug-art {display:grid;position:relative;min-height:0;max-width:100%;height:100%;aspect-ratio:1}
+ #game #win[data-scr=karaborsa] .smug-art :is(.ico,.ig,.rib,img,svg) {
+  margin:0!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  width:100%!important;height:100%!important;position:absolute!important;inset:0!important;object-fit:contain;transform:none!important
+ }
+ #game #win[data-scr=karaborsa] .smug-art .ico em {
+  position:absolute!important;inset:0 0 auto auto!important;transform:none!important;
+  margin:0!important;padding:0 .16em!important;line-height:1.12!important
+ }
+ #game #win[data-scr=karaborsa] .smug-art .ico {box-sizing:border-box!important;border:1px ridge var(--rarity);background:#110e13;box-shadow:0 0 8px #0009}
+ #game .smug-card .smug-disc {
+  position:absolute;top:.14em;left:.13em;padding:.22em .46em;color:#ffe3bc;
+  background:linear-gradient(#9c382c,#641317);border:1px solid #cd7450;border-radius:.32em;
+  font:700 .9em/1.08 "K11 Sans",Arial,sans-serif
+ }
+ #game .smug-card .smug-price {display:flex;align-items:center;gap:.38em;font-variant-numeric:tabular-nums;color:#ffcf8a}
+ #game .smug-price s {color:#cebda7}
+ #game #win .smug-price .ri {width:1.2em!important;height:1.2em!important}
+ @media (max-height:550px),(max-width:900px),(orientation:portrait) {
+  #game #win[data-scr=karaborsa] .smug-card {padding:.26em!important;gap:.12em}
+  #game .smug-card .smug-desc {display:none}
+  #game .smug-card strong {font-size:1em}
+  #game .smug-card .smug-disc {font-size:1em;padding:.1em .2em}
+  #game .smug-art .ico em {font-size:10px!important}
+  #game #win.full[data-scr=karaborsa] .frame>header h2 {font-size:1.16em!important}
+ }
+}

@@ -1,6 +1,6 @@
 /* R011 · Otağ ve Taş Yemini sekmeleri. Mekânı görüntüleme ve harita kendi kabuklarını korur. */
 @layer astra {
- #game #win.full:has(.court,.honours,.standings):not([hidden],.icm-kapali) {
+ #game #win.full:has(.court,.honours,.standings,.smug):not([hidden],.icm-kapali) {
   --letter:clamp(11px,min(.014 * var(--lw),.031 * var(--lh)),24px);
   --pad:clamp(4px,calc(.013 * var(--lh)),16px);
   --alloy:#c69b53;--paper:#181c29;--ink:#ffdda0;
@@ -8,36 +8,36 @@
   display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;
   transform:none!important;zoom:1!important;overflow:hidden!important;width:100%!important;height:100%!important
  }
- html[data-faction=ocak] #game #win:has(.court,.honours,.standings) {--alloy:#b88252;--paper:#22181d}
- #game #win.full:has(.court,.honours,.standings):not(.icm-kapali) :is(.frame,.wbody,#page) {
+ html[data-faction=ocak] #game #win:has(.court,.honours,.standings,.smug) {--alloy:#b88252;--paper:#22181d}
+ #game #win.full:has(.court,.honours,.standings,.smug):not(.icm-kapali) :is(.frame,.wbody,#page) {
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;zoom:1!important;scale:1!important;
   display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-self:stretch!important;
   min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;height:auto!important;width:auto!important;
   overflow:hidden!important;border:0!important;box-shadow:none!important;border-radius:0!important;
   gap:0!important;padding:0!important;margin:0!important;background:none!important
  }
- #game #win.full:has(.court,.honours,.standings):not(.icm-kapali) #page {grid-template-rows:minmax(0,1fr)!important}
- #game #win.full:not(.icm-kapali):has(.court,.honours,.standings) :is(.frame,.wbody) {
+ #game #win.full:has(.court,.honours,.standings,.smug):not(.icm-kapali) #page {grid-template-rows:minmax(0,1fr)!important}
+ #game #win.full:not(.icm-kapali):has(.court,.honours,.standings,.smug) :is(.frame,.wbody) {
   grid-template-rows:max(44px,calc(.078 * var(--lh))) minmax(0,1fr)!important
  }
- #game #win.full:not(.icm-kapali):has(.court,.honours,.standings) .frame {
+ #game #win.full:not(.icm-kapali):has(.court,.honours,.standings,.smug) .frame {
   background:linear-gradient(#04071199,#09091081)!important;z-index:2!important;
   color:#f4e3c5!important;font:500 var(--letter)/1.25 "Source Serif 4",Georgia,serif!important
  }
- #game #win.full:has(.court,.honours,.standings) :is(.frame,.wbody,#page,header,h2,.icm-goz,.x,.tabs,.tabs button,.okart,.row)::before,
- #game #win.full:has(.court,.honours,.standings) :is(.frame,.wbody,#page,header,h2,.icm-goz,.x,.tabs,.tabs button,.okart,.row)::after {display:none!important;content:none!important}
- #game #win.full:has(.court,.honours,.standings) .frame>header {
+ #game #win.full:has(.court,.honours,.standings,.smug) :is(.frame,.wbody,#page,header,h2,.icm-goz,.x,.tabs,.tabs button,.okart,.row)::before,
+ #game #win.full:has(.court,.honours,.standings,.smug) :is(.frame,.wbody,#page,header,h2,.icm-goz,.x,.tabs,.tabs button,.okart,.row)::after {display:none!important;content:none!important}
+ #game #win.full:has(.court,.honours,.standings,.smug) .frame>header {
   position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;padding:0 1%!important;
   transform:none!important;margin:0!important;min-height:0!important;width:auto!important;height:auto!important;gap:var(--pad)!important;
   background:linear-gradient(#191b25,#0b0d16)!important;border:0!important;border-bottom:1px solid var(--alloy)!important
  }
- #game #win.full:has(.court,.honours,.standings) .frame>header h2 {
+ #game #win.full:has(.court,.honours,.standings,.smug) .frame>header h2 {
   display:flex!important;align-items:center!important;justify-content:flex-start!important;position:static!important;transform:none!important;
   font:700 calc(1.42 * var(--letter))/1.1 "Source Serif 4",Georgia,serif!important;
   color:var(--ink)!important;letter-spacing:.025em!important;text-transform:uppercase!important;background:none!important;
   width:auto!important;height:auto!important;min-height:0!important;flex:1;padding:0!important;margin:0!important;overflow:visible!important
  }
- #game #win.full:has(.court,.honours,.standings) .frame>header button {
+ #game #win.full:has(.court,.honours,.standings,.smug) .frame>header button {
   position:relative!important;inset:auto!important;transform:none!important;min-width:44px!important;min-height:44px!important;margin:0!important
  }
  #game #win.full:has(.court,.honours,.standings) .wbody>.tabs {
