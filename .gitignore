@@ -1,7 +1,12 @@
 sunucu/node_modules/
+test/css/node_modules/
+tools/paket/node_modules/
 test/son-kosu/
 sunucu/veri/
 *.log
+# İki kayıtlı teslimde manifestte bulunup commit dışında kalan kanıt yolları.
+!docs/NEON_CANLI_URUN_ON_DENETIM_2026-12-13/kanit/**/*.log
+!docs/B_KOORDINASYON_ROL/neon/b3_dalga1_kanit/rev2/dom/vis_all12.log
 yapit_cikti/
 __pycache__/
 *.pyc

@@ -88,6 +88,7 @@ const remote = {
 
 // Yerel (deneme) arka ucu: sunucudaki dağıtıcı ve bellek deposu tarayıcıda çalışır; "dünya" yapay oyuncularla dolar.
 let W = null, G = null, N = null, AC = null, store = null, pid = null, saveT = null;
+let savePending = false, yazHata = false;
 export const SAVE_V = 2, K_WORLD = 'dd_local_world_v2';
 // ---- V51 F-001: yerel kayıt koruması ----
 // Okunamayan ya da sürümü uyumsuz kayıt SESSİZCE YOK SAYILMAZ ve EZİLMEZ: ham veri K_BOZUK_<zaman> anahtarına kopyalanır,
@@ -109,12 +110,25 @@ export function kayitCoz(raw, gocTablo = GOC, hedef = SAVE_V) {
   return { ok: true, dump: d.dump, goc: ilk !== hedef ? ilk : null };
 }
 let kayitSorun = null, yazKapali = false;
+function kayitBeklemesiniBirak() { clearTimeout(saveT); saveT = null; savePending = false; }
+function flushSave() {
+  if (!savePending) return;
+  clearTimeout(saveT); saveT = null;
+  if (!store || yazKapali || lock || (ls.get(K_SESS) || SID) !== SID) return;
+  const onceki = ls.get(K_WORLD), yeni = JSON.stringify({ v: SAVE_V, dump: store.dump() });
+  if (onceki && onceki !== yeni && kayitCoz(onceki).ok) ls.set(K_YEDEK, onceki);
+  if (ls.set(K_WORLD, yeni)) savePending = false;
+  else if (!yazHata) { yazHata = true; window.dispatchEvent(new CustomEvent('dd-kayit-yazilamadi')); }
+}
+// Mobilde sekme gizlenirken bekleyen değişiklikleri aynı oturum/yedek/kota korumasıyla tamamla.
+window.addEventListener('pagehide', flushSave);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
 /** Açılışta kayıt okunamadıysa ayrıntı ({ neden, anahtar, bayt, yedek, v }), yoksa null. */
 export const kayitSorunu = () => kayitSorun;
 export const kayitHam = k => ls.get(k);
 /** Kurtarma kartının seçimleri. 'yedek': son geçerli yedeği asıl kayda koyar · 'yeni': (onaylı) boş dünyayla devam, bozuk veri yedek anahtarında kalır. */
 export function kayitKarar(secim, zorla = false) {
-  if (secim === 'yedek') { const y = ls.get(K_YEDEK); if (!y || !kayitCoz(y).ok) return false; if (!ls.set(K_WORLD, y)) return false; location.reload(); return true; }
+  if (secim === 'yedek') { const y = ls.get(K_YEDEK); if (!y || !kayitCoz(y).ok) return false; if (!ls.set(K_WORLD, y)) return false; yazKapali = true; kayitBeklemesiniBirak(); location.reload(); return true; }
   if (secim === 'yeni') { if (kayitSorun?.anahtar === K_WORLD && !zorla) return false; yazKapali = false; kayitSorun = null; store?.dirty?.(); return true; } // ham veri ayrı anahtara alınamadıysa (kota) yalnız ikinci, açık onayla
   return false;
 }
@@ -139,13 +153,8 @@ const local = {
     }
     // Kayıt bu cihazdadır: başka bir sekme devraldıysa (K_SESS) bu sekme artık yazmaz, yoksa iki sekme birbirinin kaydını ezerdi.
     // F-001: yazım kilitliyken (okunamayan kayıt, karar bekleniyor) hiç yazmaz; yazmadan önce önceki geçerli kayıt K_YEDEK'e geçer.
-    let yazHata = false;
-    store.dirty = () => { clearTimeout(saveT); saveT = setTimeout(() => {
-      if (yazKapali || lock || (ls.get(K_SESS) || SID) !== SID) return;
-      const onceki = ls.get(K_WORLD), yeni = JSON.stringify({ v: SAVE_V, dump: store.dump() });
-      if (onceki && onceki !== yeni && kayitCoz(onceki).ok) ls.set(K_YEDEK, onceki);
-      if (!ls.set(K_WORLD, yeni) && !yazHata) { yazHata = true; window.dispatchEvent(new CustomEvent('dd-kayit-yazilamadi')); } // kota dolu: oyuncu uyarılır (ui-kayit.js)
-    }, 250); };
+    kayitBeklemesiniBirak(); yazHata = false;
+    store.dirty = () => { savePending = true; clearTimeout(saveT); saveT = setTimeout(flushSave, 250); };
     // Duyuru panosu yerel kipte boş kalmasın: iki gerçek yazı (karşılama + bu sürümün notu). Yönetici duyurusu değildir, yalnız bu cihazdadır;
     // metinler bunu açıkça söyler. Eski kayıtlardaki yer tutucu "Örnek duyuru: bakım notu" da sürüm notuyla değiştirilir.
     {
@@ -194,7 +203,7 @@ export function act(type, payload = {}) {
   queue = p.catch(() => {});
   return p;
 }
-export function resetLocal() { clearTimeout(saveT); const r = ls.get(K_WORLD); if (r) ls.set(K_YEDEK, r); ls.del(K_WORLD); location.reload(); } // açık sıfırlamada da son kayıt yedekte kalır
+export function resetLocal() { yazKapali = true; kayitBeklemesiniBirak(); const r = ls.get(K_WORLD); if (r) ls.set(K_YEDEK, r); ls.del(K_WORLD); location.reload(); } // geç kalan işlem kapanışta eski kaydı geri yazamaz; son kayıt yedekte kalır
 // Gerçek parayla satın alma uçları (/api/pay/order, /api/pay/confirm): yalnızca sunucuda vardır. Çevrimdışı denemede
 // ödeme alınamaz; arayüz bunu oyuncuya açıklar (ui-odeme.js). Diğer işlemlerle aynı sırada gönderilir.
 export function payCall(path, body = {}) {

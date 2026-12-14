@@ -4,7 +4,7 @@
 // hafta ve saat takviminden türeyenler (Başbuğ, bölge, etkinlik) yazılmaz, her okumada aynı biçimde üretilir.
 // Sabit duyuru kuralı (pinOf): bir duyuru sabitlenince en az ANN.hold kalır; o sırada gelen yeniler beklemez, süre dolunca
 // en yenisi yerine geçer.
-import { FACTIONS, weekKey, hourOf } from './content.js';
+import { FACTIONS, dayKey, weekKey } from './content.js';
 import { weekStartAt } from './realm.js';
 import { itemBase, itemName } from './items.js';
 import { rulersNow, terrBrief } from './realmops.js';
@@ -22,6 +22,35 @@ export function announce(ctx, k, text, extra = {}) {
   ctx.ops.push({ t: 'put', coll: 'ann', id, ver: null, doc: { k, text: String(text).slice(0, 140), at, ...extra }, k1: 'all', n1: at });
 }
 
+// Depo sorgusu bekleyen işlemleri görmez; aynı işlemdeki ekleme/silmeler de sınıra dahildir.
+function annRows(ctx, stored) {
+  const rows = new Map(stored.map(r => [String(r.id), { ...r, id: String(r.id) }]));
+  for (const o of ctx.ops) if (o.coll === 'ann') {
+    const id = String(o.id);
+    if (o.t === 'del') rows.delete(id);
+    else if (o.t === 'put') rows.set(id, { id, doc: o.doc });
+  }
+  // Eşit zamanlarda kesim yalnız zamana bağlı değildir: kimlik kararlı bir sıra verir.
+  return [...rows.values()].sort((a, b) => b.doc.at - a.doc.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+async function trimAnn(ctx, stored) {
+  // Depo başına sorgu tavanı 200: eski büyük birikim her çağrıda bir parça küçülür.
+  if (!stored) stored = await ctx.store.query('ann', { k1: 'all', order: '-n1', limit: 200 });
+  const rows = annRows(ctx, stored), drop = new Set(rows.slice(ANN.keep).map(r => r.id));
+  if (drop.size) {
+    // Yeni bir put için del eklemek commit'in ön kontrolünde reddedilir; put'u hiç yazma.
+    for (let i = ctx.ops.length - 1; i >= 0; i--) {
+      const o = ctx.ops[i];
+      if (o.coll === 'ann' && o.t === 'put' && drop.has(String(o.id))) ctx.ops.splice(i, 1);
+    }
+    const deleted = new Set(ctx.ops.filter(o => o.coll === 'ann' && o.t === 'del').map(o => String(o.id)));
+    for (const r of stored) if (drop.has(String(r.id)) && !deleted.has(String(r.id))) {
+      ctx.ops.push({ t: 'del', coll: 'ann', id: r.id, ver: r.ver });
+    }
+  }
+  return rows.slice(0, ANN.keep);
+}
+
 // Doğrulanmış her işlemden sonra (world.js dispatch): yalnızca sunucunun kendi sonucundan okunur
 export async function afterAnn(ctx, p, action, result) {
   const t = action.type, who = p.name;
@@ -31,16 +60,17 @@ export async function afterAnn(ctx, p, action, result) {
   }
   const loot = t === 'battle.finish' ? result?.loot : t === 'wheel.spin' ? (result?.loot || (result?.drop ? [result.drop] : [])) : null;
   if (Array.isArray(loot)) for (const l of loot) if (l?.t === 'item' && itemBase(l.b)?.unique && !String(l.b).startsWith('s:')) announce(ctx, 'unique', `${who} eşsiz bir eşya buldu: ${itemBase(l.b).name}!`, { f: p.faction });
+  if (ctx.ops.some(o => o.coll === 'ann' && o.t === 'put')) await trimAnn(ctx);
 }
 
 // Takvimden türeyen duyurular: Canlı Meydan pencereleri (10 dk önce ve açılışta), bu haftanın Başbuğları, bölge hâkimiyeti
 async function derived(ctx) {
   const out = [], now = ctx.now, W = weekKey(now), ws = weekStartAt(W);
-  for (const back of [0, 1]) { // bugünün ve dünün pencereleri (saatler UTC+3 hourOf ile aynı tabandadır)
-    const day0 = now - (now % (24 * HOUR)) - back * 24 * HOUR;
-    for (const h of [13, 21]) for (let off = -12; off <= 12; off++) {
-      const t = day0 + off * HOUR;
-      if (hourOf(t) !== h || t > now + 10 * MIN) continue;
+  for (const back of [0, 1]) { // bugünün ve dünün pencereleri; dayKey sayısal UTC+3 gün anahtarıdır
+    const day0 = (dayKey(now) - back) * 24 * HOUR - 3 * HOUR;
+    for (const h of [13, 21]) {
+      const t = day0 + h * HOUR;
+      if (t > now + 10 * MIN) continue;
       if (t - 10 * MIN <= now) out.push({ id: `ev:${t}:pre`, k: 'event', text: `Canlı Meydan ${h}:00'da açılıyor! Hakkını hazırla.`, at: t - 10 * MIN });
       if (t <= now) out.push({ id: `ev:${t}:open`, k: 'event', text: `Canlı Meydan açıldı (${h}:00). Bir saat boyunca eşleşme var.`, at: t });
     }
@@ -83,13 +113,13 @@ export async function annPin(ctx) { return pinOf(await allAnn(ctx, await ctx.sto
 export const ANN_WORLD = {
   // Şerit ve sabit duyuru: son duyurular (eskiden yeniye) + sabitlenen. since: istemcinin son gördüğü zaman (yalnızca yeniler)
   async 'ann.feed'(ctx, p, { since } = {}) {
-    let rows = await ctx.store.query('ann', { k1: 'all', order: '-n1', limit: ANN.keep });
+    const stored = await ctx.store.query('ann', { k1: 'all', order: '-n1', limit: 200 });
+    const rows = annRows(ctx, stored);
     if (ctx.bots) {
       const last = rows[0]?.doc.at || 0, gap = ANN.botEvery[0] + ((last >> 7) % 1000) / 1000 * (ANN.botEvery[1] - ANN.botEvery[0]);
-      if (ctx.now - last > gap) { botAnn(ctx); const op = ctx.ops[ctx.ops.length - 1]; rows = [{ id: op.id, doc: op.doc }, ...rows]; }
+      if (ctx.now - last > gap) botAnn(ctx);
     }
-    if (rows.length >= ANN.keep) for (const r of rows.slice(ANN.keep)) ctx.ops.push({ t: 'del', coll: 'ann', id: r.id });
-    const all = await allAnn(ctx, rows);
+    const all = await allAnn(ctx, await trimAnn(ctx, stored));
     const s = Number.isFinite(since) ? since : ctx.now - 2 * MIN;
     return { list: all.filter(a => a.at > s).slice(-ANN.feed), pin: pinOf(all, ctx.now), now: ctx.now };
   },

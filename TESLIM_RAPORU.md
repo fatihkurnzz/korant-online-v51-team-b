@@ -1,5 +1,7 @@
 # Korant Online V51 — Fable bağımsız nihai kabul raporu (2. tur, son hâl)
 
+> **Tarihsel rapor — 1 Aralık 2026, motor 91.** Bu kabul yalnız aşağıdaki `4a304b2f15199e501490fd66eb10a35569bf1e0a` commit'inin dönemine aittir; sonraki ürün sürümlerine kabul taşımaz. Güncel kurulum [KURULUM.md](KURULUM.md), ürün kararları [tools/astra/KARARLAR.md](tools/astra/KARARLAR.md) içindedir. Özgün sonuçlar aşağıda korunmuştur.
+
 **Karar: ŞARTLI KABUL.** Açık P0/P1 kusur kalmadı; ama zorunlu denge ölçütü (özgün R28) 3456 kapıdan 4'ünde sınırı
 en çok 1,2 puan aşıyor ve dış bağımlılığa takılan kabuller (dinleme, gerçek cihaz) yapılamadı. Bu yüzden tam kabul verilmedi.
 Oyun yayımlanmadı, mağaza başvurusu yapılmadı, gerçek para/ödeme sistemi eklenmedi.

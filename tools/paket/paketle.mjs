@@ -8,17 +8,46 @@
 //   tools/paket/durum.json  girdiler, kaynak karması, çıktıların sha256'sı, yayından çıkan kaynaklar (kaynak_yalniz)
 // Paketlenmeyenler: büyük saf veri modülleri (içe aktarması olmayan, > 20 KB; ör. kd-png.js, three.module.min.js) ayrı dosya kalır ve
 // paketten `?v=<içerik karması>` ile istenir; hesaplanan import() aileleri (ortak.mjs AILELER) hiç dokunulmadan kalır.
-// Kullanım: NODE_PATH=/opt/npm-tools/node_modules node tools/paket/paketle.mjs [oyun-son]
-import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
-import { sha, kisa, AILELER, aileMi, kaynakKarmasi, indexUret, stilBolgesi, girisModulleri, DURUM_YOLU, ARAC_DIZIN } from './ortak.mjs';
+// Kullanım: NODE_PATH=<arac-dizini>/node_modules node tools/paket/paketle.mjs [oyun-son] (kurulum: KURULUM.md)
+import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+import { sha, kisa, AILELER, aileMi, indexUret, stilBolgesi, girisModulleri, DURUM_YOLU, ARAC_DIZIN } from './ortak.mjs';
 const require = createRequire(import.meta.url);
 const esbuild = require('esbuild'), acorn = require('acorn'), walk = require('acorn-walk');
 const KOK = path.resolve(process.argv[2] || path.join(ARAC_DIZIN, '../../oyun-son'));
 const rel = p => path.relative(KOK, p).split(path.sep).join('/');
-const oku = r => fs.readFileSync(path.join(KOK, r), 'utf8');
+// Bütün üretim/derleme ve metadata hazırlığı bitene kadar geçerli çıktılara yazılmaz.
+const HAZIR = new Map(); // oyun-son'a göre yol → yeni çıktı baytları
+const baytOku = r => HAZIR.has(r) ? HAZIR.get(r) : fs.readFileSync(path.join(KOK, r));
+const oku = r => baytOku(r).toString('utf8');
+const hazirla = (r, s) => { const b = Buffer.isBuffer(s) ? s : Buffer.from(s, 'utf8'); HAZIR.set(r, b); return sha(b); };
 const BUYUK_VERI = 20 * 1024;
 const GIRDI = new Set(); // kaynak karmasına giren dosyalar (oyun-son köküne göre)
 const uyar = []; const hata = m => { throw new Error(m); };
+
+// ortak.mjs kaynakKarmasi ile aynı sözleşme; henüz yazılmayan üretilmiş girdiler HAZIR'dan okunur.
+function hazirKaynakKarmasi(girdiler) {
+  const h = createHash('sha256');
+  for (const f of [path.join(ARAC_DIZIN, 'paketle.mjs'), path.join(ARAC_DIZIN, 'ortak.mjs')]) h.update(path.basename(f)).update('\0').update(fs.readFileSync(f)).update('\0');
+  for (const g of [...girdiler].sort()) h.update(g).update('\0').update(HAZIR.has(g) || fs.existsSync(path.join(KOK, g)) ? baytOku(g) : 'YOK').update('\0');
+  return h.digest('hex');
+}
+
+// Önce bütün kardeş geçici dosyalar yazılır; sonra tek tek değiştirilir.
+// Derleme/bütçe/yazma hazırlığı hatası eski dosyaları korur; çok dosyalı rename aşaması atomik değildir.
+function ciktilariYaz(dosyalar) {
+  const geciciler = [];
+  try {
+    for (const [hedef, b] of dosyalar) {
+      fs.mkdirSync(path.dirname(hedef), { recursive: true });
+      const gec = path.join(path.dirname(hedef), `.${path.basename(hedef)}.tmp-${process.pid}-${geciciler.length}`);
+      const fd = fs.openSync(gec, 'wx'); geciciler.push([gec, hedef]);
+      try { fs.writeFileSync(fd, b); } finally { fs.closeSync(fd); }
+    }
+    for (const [gec, hedef] of geciciler) fs.renameSync(gec, hedef);
+  } finally {
+    for (const [gec] of geciciler) { try { fs.rmSync(gec, { force: true }); } catch {} }
+  }
+}
 
 // ---------------- JS: modül çözümleme yardımcıları ----------------
 const ayristir = new Map();
@@ -47,7 +76,7 @@ const disSurum = new Map(); // paketlenmeyen veri modülü → ?v= karması
 const disYol = (hedefRel, cikisDizinRel) => { // paketten (js/ dizini) dış dosyaya göreli yol + sürüm
   let y = path.posix.relative(cikisDizinRel, hedefRel); if (!y.startsWith('.')) y = './' + y;
   if (aileMi(hedefRel)) return y;
-  if (!disSurum.has(hedefRel)) { disSurum.set(hedefRel, kisa(fs.readFileSync(path.join(KOK, hedefRel)))); GIRDI.add(hedefRel); }
+  if (!disSurum.has(hedefRel)) { disSurum.set(hedefRel, kisa(baytOku(hedefRel))); GIRDI.add(hedefRel); }
   return y + '?v=' + disSurum.get(hedefRel);
 };
 // Paketlenmeyen (ayrı dosya kalan) modüller: hesaplanan aileler; içe aktarması olmayan (yaprak) üçüncü taraf kitaplıklar (vendor/:
@@ -68,11 +97,12 @@ function eklenti({ s1 = null, s1Dosya = null, disarida = {}, asama1 = false } = 
       // main.js'in kaynak kipi dalı: import('./oyun-yukle.js') 1. aşamaya GİRMEZ (paketli yayında DD_PAKET.oyun dalı çalışır)
       if (asama1 && hedef === 'js/oyun-yukle.js') return { path: './oyun-yukle.js', external: true };
       if (s1 && s1.has(hedef)) return { path: hedef, namespace: 'dd-s1' };
+      if (HAZIR.has(hedef)) return { path: path.join(KOK, hedef) };
       return undefined;
     });
     b.onLoad({ filter: /.*/, namespace: 'dd-s1' }, a => ({ contents: `export { ${s1.get(a.path).map(([ic, dis]) => `${dis} as ${ic === 'default' ? 'default' : ic}`).join(', ')} } from 'DD-S1-PAKET';`, loader: 'js' }));
     b.onLoad({ filter: /\.js$/, namespace: 'file' }, a => { // hesaplanan import(): esbuild klasör taraması yapmasın (((s) => s)(…) sarmalı; değer aynı)
-      const r = rel(a.path); GIRDI.add(r); const bi = modulBilgi(r); let src = fs.readFileSync(a.path, 'utf8');
+      const r = rel(a.path); GIRDI.add(r); const bi = modulBilgi(r); let src = oku(r);
       hesaplananDenetle(r, bi.hes);
       for (const h of [...bi.hes].sort((x, y) => y.bas - x.bas)) src = src.slice(0, h.bas) + '((s) => s)(' + src.slice(h.bas, h.son) + ')' + src.slice(h.son);
       return { contents: src, loader: 'js' };
@@ -83,7 +113,10 @@ const kimlik = r => r.replace(/\.js$/, '').replace(/[^A-Za-z0-9]/g, '_'); // js/
 /** Bir modülün dışa aktardığı adlar (export * dahil) — esbuild ile tek başına paketlenerek bulunur. */
 async function disaAktarimlar(r) {
   const o = await esbuild.build({ entryPoints: [path.join(KOK, r)], bundle: true, format: 'esm', write: false, metafile: true, logLevel: 'silent', outdir: '/tmp/dd-pk-probe',
-    plugins: [{ name: 'p', setup(b) { b.onResolve({ filter: /.*/ }, a => (a.kind === 'dynamic-import' ? { path: a.path, external: true } : undefined)); b.onLoad({ filter: /\.js$/ }, a => { const bi = modulBilgi(rel(a.path)); let s = fs.readFileSync(a.path, 'utf8'); for (const h of [...bi.hes].sort((x, y) => y.bas - x.bas)) s = s.slice(0, h.bas) + '((s) => s)(' + s.slice(h.bas, h.son) + ')' + s.slice(h.son); return { contents: s, loader: 'js' }; }); } }] });
+    plugins: [{ name: 'p', setup(b) { b.onResolve({ filter: /.*/ }, a => {
+      if (a.kind === 'dynamic-import') return { path: a.path, external: true };
+      const hedef = path.resolve(a.resolveDir, a.path); return HAZIR.has(rel(hedef)) ? { path: hedef } : undefined;
+    }); b.onLoad({ filter: /\.js$/ }, a => { const bi = modulBilgi(rel(a.path)); let s = oku(rel(a.path)); for (const h of [...bi.hes].sort((x, y) => y.bas - x.bas)) s = s.slice(0, h.bas) + '((s) => s)(' + s.slice(h.bas, h.son) + ')' + s.slice(h.son); return { contents: s, loader: 'js' }; }); } }] });
   return Object.values(o.metafile.outputs)[0].exports;
 }
 const ESB = { bundle: true, format: 'esm', target: 'esnext', minify: true, legalComments: 'inline', charset: 'utf8', write: false, metafile: true, logLevel: 'silent', outdir: path.join(KOK, 'js') };
@@ -146,7 +179,7 @@ function cssIsle(ogeler) {
       if (/^(https?:|\/\/|\/|#|about:|blob:)/i.test(deger) || !deger) return;
       const temiz = deger.replace(/[?#].*$/, ''), ek = deger.slice(temiz.length);
       const hedef = path.posix.normalize(path.posix.join(kaynakDizin, temiz));
-      if (!fs.existsSync(path.join(KOK, hedef))) { uyar.push(`CSS url yok: ${hedef} (${o.href || 'satır içi'})`); return; }
+      if (!HAZIR.has(hedef) && !fs.existsSync(path.join(KOK, hedef))) { uyar.push(`CSS url yok: ${hedef} (${o.href || 'satır içi'})`); return; }
       // Yol yalnız css/ dizinine göre yeniden yazılır; ?v= EKLENMEZ: aynı görsel JS'ten ya da <link rel=preload>'dan sürümsüz adla da
       // isteniyor (ör. img/korant-acilis.jpg, sahneler/*.webp) — iki farklı adres aynı dosyayı iki kez indirirdi.
       const yeniYol = path.posix.relative('css', hedef) + ek;
@@ -189,7 +222,6 @@ function veriNesnesi(r) {
   return en.properties.map(x => [x.key.type === 'Literal' ? x.key.value : x.key.name, x.value.value]);
 }
 function ikiliUret() {
-  fs.rmSync(path.join(KOK, IKILI_DIZIN), { recursive: true, force: true }); fs.mkdirSync(path.join(KOK, IKILI_DIZIN), { recursive: true });
   const cikti = {}, dizin = {}, rapor = {};
   for (const T of IKILI) {
     GIRDI.add(T.kaynak); const veri = veriNesnesi(T.kaynak); const D = (dizin[T.ad] = {}); rapor[T.ad] = { kaynak: T.kaynak, gorsel: veri.length, bayt: 0 };
@@ -198,23 +230,23 @@ function ikiliUret() {
     const paketler = T.tur === 'paket' ? veri : T.tur === 'karma' ? veri.filter(([k]) => !T.dosyaMi(k)) : [];
     const Dd = T.tur === 'karma' ? (D.dosya = {}) : D;
     if (dosyalar.length) {
-      fs.mkdirSync(path.join(KOK, IKILI_DIZIN, T.dizin), { recursive: true }); const adlar = new Set();
+      const adlar = new Set();
       for (const [k, b64] of dosyalar) { const b = Buffer.from(b64, 'base64'); if (!imza(b) || b.toString('base64') !== b64) hata(`${T.kaynak}: ${k} WebP değil ya da base64 bozuk`);
         const ad = k.replace(/[^A-Za-z0-9._-]/g, '_'); if (adlar.has(ad)) hata(`${T.kaynak}: dosya adı çakışması ${ad}`); adlar.add(ad);
-        const r = `${IKILI_DIZIN}/${T.dizin}/${ad}.webp`; fs.writeFileSync(path.join(KOK, r), b); cikti[r] = sha(b); Dd[k] = `${r}?v=${kisa(b)}`; rapor[T.ad].bayt += b.length; }
+        const r = `${IKILI_DIZIN}/${T.dizin}/${ad}.webp`; cikti[r] = hazirla(r, b); Dd[k] = `${r}?v=${kisa(b)}`; rapor[T.ad].bayt += b.length; }
     }
     if (paketler.length) {
       const gruplar = {}; for (const [k, b64] of paketler) (gruplar[T.grup(k)] ||= []).push([k, b64]);
       D.paket = {}; D.dizin = {};
       for (const [g, liste] of Object.entries(gruplar).sort()) { const parca = []; let ofs = 0;
         for (const [k, b64] of liste) { const b = Buffer.from(b64, 'base64'); if (!imza(b) || b.toString('base64') !== b64) hata(`${T.kaynak}: ${k} WebP değil ya da base64 bozuk`); D.dizin[k] = [g, ofs, b.length]; parca.push(b); ofs += b.length; }
-        const buf = Buffer.concat(parca), r = `${IKILI_DIZIN}/${T.ad.toLowerCase()}-${g}.bin`; fs.writeFileSync(path.join(KOK, r), buf); cikti[r] = sha(buf); D.paket[g] = `${r}?v=${kisa(buf)}`; rapor[T.ad].bayt += buf.length; }
+        const buf = Buffer.concat(parca), r = `${IKILI_DIZIN}/${T.ad.toLowerCase()}-${g}.bin`; cikti[r] = hazirla(r, buf); D.paket[g] = `${r}?v=${kisa(buf)}`; rapor[T.ad].bayt += buf.length; }
     }
   }
   const modul = `// OTOMATİK ÜRETİLİR (tools/paket/paketle.mjs "İkili görseller") — elle düzenleme. Kaynaklar: ${IKILI.map(t => t.kaynak).join(', ')}.\n`
     + `// Adresler oyun-son köküne (sayfaya) göredir; ?v= içerik karmasıdır (sürümlü önbellek). docs/fable/PERFORMANS.md (2. tur).\n`
     + Object.entries(dizin).map(([ad, D]) => `export const ${ad} = ${JSON.stringify(D)};\n`).join('');
-  fs.writeFileSync(path.join(KOK, IKILI_MODUL), modul); cikti[IKILI_MODUL] = sha(modul);
+  cikti[IKILI_MODUL] = hazirla(IKILI_MODUL, modul);
   return { cikti, rapor };
 }
 
@@ -223,13 +255,12 @@ function ikiliUret() {
 // Yayında: js/b2d-<halk>-y.js (yaratıklar) + js/b2d-<halk>-k-<kahraman>.js; gövdeler (base64 dizeleri) AYNEN. yaratik2d.js paket(ad, anahtar).
 const B2D_BOL = ['sancak', 'ocak'], B2D_KAHRAMAN = /^(savasci|suikastci|buyucu|sifaci)-(kadin|erkek)$/;
 async function b2dBol() {
-  for (const f of fs.readdirSync(path.join(KOK, 'js'))) if (/^b2d-(sancak|ocak)-(y|k-[a-z-]+)\.js$/.test(f)) fs.unlinkSync(path.join(KOK, 'js', f));
   const cikti = {}, rapor = {};
   for (const h of B2D_BOL) {
     const r = `js/b2d-${h}.js`; GIRDI.add(r);
     const B = (await import(pathToFileURL(path.join(KOK, r)).href + '?t=' + Date.now())).B;
     const bas = `// OTOMATİK ÜRETİLİR (tools/paket/paketle.mjs "b2d bölme") — elle düzenleme. Kaynak: ${r} (gövdeler aynen). PERFORMANS.md 2. tur.\n`;
-    const yaz2 = (ad, obj) => { const t = bas + `export const B = ${JSON.stringify(obj)};\n`; fs.writeFileSync(path.join(KOK, ad), t); cikti[ad] = sha(t); };
+    const yaz2 = (ad, obj) => { const t = bas + `export const B = ${JSON.stringify(obj)};\n`; cikti[ad] = hazirla(ad, t); };
     const y = {}; rapor[h] = { kahraman: 0, yaratik: 0 };
     for (const [k, v] of Object.entries(B)) { if (B2D_KAHRAMAN.test(k)) { yaz2(`js/b2d-${h}-k-${k}.js`, { [k]: v }); rapor[h].kahraman++; } else { y[k] = v; rapor[h].yaratik++; } }
     yaz2(`js/b2d-${h}-y.js`, y);
@@ -244,7 +275,7 @@ async function hud21Bol() {
   const H = (await import(pathToFileURL(path.join(KOK, r)).href + '?t=' + Date.now())).default;
   for (const h of ['sancak', 'ocak']) { const ad = `js/v51-hud21-${h}.js`;
     const t = `// OTOMATİK ÜRETİLİR (tools/paket/paketle.mjs "hud21 bölme") — elle düzenleme. Kaynak: ${r} (gövdeler aynen). PERFORMANS.md 2. tur.\nexport default ${JSON.stringify({ ortak: H.ortak, [h]: H[h] })};\n`;
-    fs.writeFileSync(path.join(KOK, ad), t); cikti[ad] = sha(t); }
+    cikti[ad] = hazirla(ad, t); }
   return { cikti };
 }
 
@@ -252,8 +283,6 @@ async function hud21Bol() {
 const IK = ikiliUret(), B2 = await b2dBol(), H21 = await hud21Bol();
 const kaynak = oku('kaynak.html'); GIRDI.add('kaynak.html');
 const S = stilBolgesi(kaynak), G = girisModulleri(kaynak);
-// eski paketleri sil
-for (const d of ['js', 'css']) for (const f of fs.readdirSync(path.join(KOK, d))) if (/^pk-[a-z]+-[0-9a-f]{10}\.(js|css)$/.test(f)) fs.unlinkSync(path.join(KOK, d, f));
 
 // 1) CSS
 const C = cssIsle(S.ogeler);
@@ -293,9 +322,8 @@ const oyun = b2.outputFiles[0].text, oyunAd = `js/pk-oyun-${kisa(oyun)}.js`;
 // 2. aşamada yalnız tembel (dinamik) ulaşılan modüller paketin içinde tembel kalır (esbuild __esm sarmalı)
 const s2Tembel = s2Tum.filter(m => !s2Statik.has(m) && !s1.has(m));
 
-// 4) yaz
-const yaz = (r, s) => fs.writeFileSync(path.join(KOK, r), s);
-yaz(stilAd, stilMin.code); yaz(gorselAd, C.gorselCss); yaz(karAd, C.karCss); yaz(girisAd, giris); yaz(oyunAd, oyun);
+// 4) çıktı kümesini ve giriş belgesini bellekte tamamla
+hazirla(stilAd, stilMin.code); hazirla(gorselAd, C.gorselCss); hazirla(karAd, C.karCss); hazirla(girisAd, giris); hazirla(oyunAd, oyun);
 // import haritası: dd-giris / dd-oyun + test dış yüzleri (data: modülü, canlı bağ) + paketlenmiş diğer kaynaklar → bilinçli 404
 const veri = s => 'data:text/javascript,' + encodeURIComponent(s).replace(/%20/g, ' ').replace(/%2C/g, ',').replace(/%7B/g, '{').replace(/%7D/g, '}').replace(/%24/g, '$').replace(/%27/g, "'");
 const imap = { imports: { 'dd-giris': './' + girisAd, 'dd-oyun': './' + oyunAd } };
@@ -306,17 +334,17 @@ const paketlenen = [...new Set([...s1Liste, ...s2Tum])].filter(m => !disMi(m)).s
 for (const m of paketlenen) if (!imap.imports['./' + m]) imap.imports['./' + m] = './' + m + '#paketli-yayinda-yok';
 const onYukle = [girisAd, ...Object.values(b1.metafile.outputs)[0].imports.filter(i => i.external && i.kind === 'import-statement' && i.path.startsWith('./')).map(i => 'js/' + i.path.slice(2))];
 const index = indexUret(kaynak, { stil: stilAd, giris: girisAd, onYukle, paket: { oyun: oyunAd, on: [...new Set(Object.values(b2.metafile.outputs)[0].imports.filter(i => i.external && i.kind === 'import-statement' && i.path.includes('?v=')).map(i => path.posix.normalize('js/' + i.path)))].filter(u => !onYukle.includes(u)), css: [gorselAd], cssOn: [karAd] }, importmap: imap });
-yaz('index.html', index);
+hazirla('index.html', index);
 
 // 5) durum.json
 const cssDosyalari = S.ogeler.filter(o => o.tur === 'dosya').map(o => o.href);
 const kaynakYalniz = [...new Set(['kaynak.html', ...paketlenen, ...cssDosyalari, ...IKILI.map(t => t.kaynak), ...B2D_BOL.map(h => `js/b2d-${h}.js`), 'js/v51-hud21-png.js'])].sort(); // ikili görsellerin ve bölünen b2d paketlerinin kaynakları yayına girmez
 const girdiler = [...GIRDI].sort();
 const ciktilar = {}; Object.assign(ciktilar, IK.cikti, B2.cikti, H21.cikti);
-for (const r of [stilAd, gorselAd, karAd, girisAd, oyunAd, 'index.html']) ciktilar[r] = sha(fs.readFileSync(path.join(KOK, r)));
+for (const r of [stilAd, gorselAd, karAd, girisAd, oyunAd, 'index.html']) ciktilar[r] = sha(baytOku(r));
 const durum = {
   aciklama: 'tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs',
-  esbuild: esbuild.version, kaynak_karmasi: kaynakKarmasi(KOK, girdiler), girdiler, ciktilar,
+  esbuild: esbuild.version, kaynak_karmasi: hazirKaynakKarmasi(girdiler), girdiler, ciktilar,
   paketler: { giris: girisAd, oyun: oyunAd, stil: stilAd, gorsel: gorselAd, karakter: karAd },
   ikili: IK.rapor, b2d_bolme: B2.rapor,
   paket_girdileri: { [girisAd]: [...s1Liste].sort(), [oyunAd]: s2Tum.filter(m => !s1.has(m) && !disMi(m)).sort(), [stilAd]: ['kaynak.html', ...cssDosyalari] },
@@ -325,8 +353,31 @@ const durum = {
   oyun_en_buyuk: Object.entries(Object.values(b2.metafile.outputs)[0].inputs).map(([k, v]) => [k.includes('<') ? k : rel(path.resolve(k)), v.bytesInOutput]).sort((a, b) => b[1] - a[1]).slice(0, 25),
   css: C.rapor && { ...C.rapor, secici_ornek: undefined },
 };
-fs.writeFileSync(DURUM_YOLU, JSON.stringify(durum, null, 1) + '\n');
-fs.writeFileSync(path.join(ARAC_DIZIN, 'css-ertelenen.json'), JSON.stringify(C.rapor.secici_ornek, null, 0).replace(/\],\[/g, '],\n['));
+const durumMetni = JSON.stringify(durum, null, 1) + '\n';
+const cssRaporu = JSON.stringify(C.rapor.secici_ornek, null, 0).replace(/\],\[/g, '],\n[');
+
+// Eski dosya listesini de yazmadan önce çıkar. Yalnız bu üreticinin çıktı aileleri temizlenir.
+const eskiler = [];
+const ikiliEskileri = d => {
+  if (!fs.existsSync(d)) return;
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) ikiliEskileri(p); else if (!HAZIR.has(rel(p))) eskiler.push(p);
+  }
+};
+ikiliEskileri(path.join(KOK, IKILI_DIZIN));
+for (const d of ['js', 'css']) for (const f of fs.readdirSync(path.join(KOK, d))) {
+  if (/^pk-[a-z]+-[0-9a-f]{10}\.(js|css)$/.test(f) || (d === 'js' && /^b2d-(sancak|ocak)-(y|k-[a-z-]+)\.js$/.test(f))) {
+    const r = `${d}/${f}`; if (!HAZIR.has(r)) eskiler.push(path.join(KOK, r));
+  }
+}
+// Giriş belgesi en son değiştirilir; temizlik ancak bütün yeni dosyalar yazıldıktan sonra yapılır.
+ciktilariYaz([
+  ...[...HAZIR].filter(([r]) => r !== 'index.html').map(([r, b]) => [path.join(KOK, r), b]),
+  [DURUM_YOLU, durumMetni], [path.join(ARAC_DIZIN, 'css-ertelenen.json'), cssRaporu],
+  [path.join(KOK, 'index.html'), HAZIR.get('index.html')],
+]);
+for (const p of eskiler) fs.rmSync(p, { force: true });
 const kb = s => (Buffer.byteLength(s) / 1024).toFixed(0) + ' KB';
 console.log(JSON.stringify({ giris: [girisAd, kb(giris), s1Liste.length + ' modül'], oyun: [oyunAd, kb(oyun), s2Tum.length + ' modül (' + s2Tembel.length + ' tembel)'],
   stil: [stilAd, kb(stilMin.code)], gorsel: [gorselAd, kb(C.gorselCss)], karakter: [karAd, kb(C.karCss)], ikili: IK.rapor, index: kb(index), dis_surumlu: disSurum.size, yuzler: { giris: yuz1, oyun: yuz2, erisilemez: yuzYok },

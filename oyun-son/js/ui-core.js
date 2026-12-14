@@ -257,7 +257,7 @@ function modalYenile() {
   modalSessiz = true; try { ACT[a.k]?.(a.d); } catch { /* eylem yok */ } finally { modalSessiz = false; }
 }
 let modalClosedAt = 0; // kapatılıp hemen (aynı dokunuşta) yeniden açılan pencere açılış animasyonunu yeniden oynatmaz
-export function closeModal() { if (!modal.hidden) { hooks.sfx?.('modalClose'); modalClosedAt = performance.now(); } modal.hidden = true; modal.innerHTML = ''; }
+export function closeModal() { if (!modal.hidden) { hooks.sfx?.('modalClose'); modalClosedAt = performance.now(); } modal.hidden = true; modal.innerHTML = ''; confirmYes = null; }
 ACT.closeModal = closeModal;
 let confirmYes = null;
 export function confirmBox(title, text, yes, label = 'Evet') {
@@ -279,7 +279,13 @@ export function energyNow() {
   return { e, left: e >= ENERGY.max ? 0 : ENERGY.regenMs - ((now() - S.energyAt) % ENERGY.regenMs) };
 }
 export function openWin(cfg) { if (W?.title !== cfg?.title) clearToast(); hooks.sfx?.('win'); W = cfg; win.hidden = false; drawWin(); reload(); }
-export async function reload() { const w = W; if (!w?.load) return; w.data = await w.load(w.tab); if (W === w) redraw(); }
+export async function reload() {
+  const w = W; if (!w?.load) return;
+  const tab = w.tab, seq = w._loadSeq = (w._loadSeq || 0) + 1;
+  const data = await w.load(tab);
+  if (W !== w || w.tab !== tab || w._loadSeq !== seq) return;
+  w.data = data; redraw();
+}
 const tabsHtml = () => `${W.tabs.map(t => `<button data-a="tab" data-id="${t.id}" class="${t.id === W.tab ? 'on' : ''}" ${t.off ? 'disabled style="opacity:.5"' : ''}>${t.pre || tabPre(t)}<span>${t.label}${t.small ? `<small>${t.small}</small>` : ''}</span>${t.dot ? '<i class="tdot" aria-label="Bekleyen puan"></i>' : ''}</button>`).join('')}`;
 // GPT Paket 5 (21 Kas): pencere başlığında işlevin nesnesi (örs, defter, mektup, fener, makara, pusula)
 // P27 4.4: Takvim ve Ansiklopedi'de kitap simgesi çerçeve köşesine biniyordu → bu iki pencereden kaldırıldı

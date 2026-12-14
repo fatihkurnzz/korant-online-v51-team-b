@@ -22,6 +22,9 @@ KAPALI HÜKÜM (fail-closed): doğrulanamayan denetim (BILINMIYOR) geçmiş say�
 yalnız bütün denetimler GECTI ise doğrudur; açık denemede (--deneme) yalnız g ve h bilinmeyebilir (deneme taahhüt ve
 dondurulmuş manifest taşımaz), öbür denetimlerin bilinmemesi orada da engeldir.
 
+Holdout kipinde tohum değerleri çıktıda daima gizlenir. Açık değer yalnız --deneme
+kipinde yazılır; --tohumlari-gizle bu kipte de gizlemeyi korur.
+
 Çıkış kodu: 0 = koşuya hazır, 1 = en az bir KALDI ya da engelleyen BILINMIYOR, 2 = kullanım hatası.
 """
 import argparse
@@ -432,8 +435,10 @@ def komutlar(tohum, cikti, is_sayisi, gizle, koz_savas=None):
 
 
 # ---------------------------------------------------------------- ana akış
-def kontrol(depo, aday, tohum, *, taahhut_dosyasi=None, taahhut=TAAHHUT, deneme=False, gizle=False,
+def kontrol(depo, aday, tohum, *, taahhut_dosyasi=None, taahhut=TAAHHUT, deneme=False, gizle=None,
             kayit=..., cikti='<ÇIKTI>', is_sayisi=2, sabit=None, girdi_manifesti=None):
+    # Doğrudan Python çağrıları da CLI ile aynı gizli varsayılanı kullanır.
+    gizle = bool(gizle or not deneme)
     depo = Path(depo)
     if kayit is ...:
         try:
@@ -520,7 +525,8 @@ def main(argv=None):
     p.add_argument('--taahhut', default=TAAHHUT, help='Beklenen taahhüt (varsayılan: B2_BIRLESIK_HOLDOUT_NI2A_V2)')
     p.add_argument('--deneme', action='store_true', help='Açık deneme kipi: sonuç holdout sayılmaz, tohumlar yanar')
     p.add_argument('--kayda-ekle', action='store_true', help='Yalnız --deneme ile: tohumları TOHUM_KAYDI.json\'a yaz')
-    p.add_argument('--tohumlari-gizle', action='store_true', help='Çıktıya tohum değeri/çakışan kayıt yazma')
+    p.add_argument('--tohumlari-gizle', action='store_true',
+                   help='Açık denemede de tohum değeri/çakışan kayıt yazma (holdout kipinde zaten gizli)')
     p.add_argument('--cikti-dizini', default='<ÇIKTI>', help='Önerilen komutlardaki çıktı dizini')
     p.add_argument('--jobs', type=int, default=2)
     p.add_argument('--rapor', type=Path, help='JSON raporu ayrıca bu dosyaya yaz')

@@ -144,6 +144,26 @@ def kanon_oku():
     return girdiler
 
 
+def ciktilari_yaz(ciktilar):
+    """Önce bütün geçici dosyaları yaz; ardından tek tek değiştir (kümenin tamamı atomik değildir)."""
+    geciciler = []
+    try:
+        for hedef, b in ciktilar.items():
+            hedef.parent.mkdir(parents=True, exist_ok=True)
+            gec = hedef.with_name(f'.{hedef.name}.tmp-{os.getpid()}-{len(geciciler)}')
+            with gec.open('xb') as f:
+                geciciler.append((gec, hedef))
+                f.write(b)
+        for gec, hedef in geciciler:
+            gec.replace(hedef)
+    finally:
+        for gec, _ in geciciler:
+            try:
+                gec.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+
 def uret():
     teslim = teslim_listesi()
     girdiler = kanon_oku()
@@ -165,10 +185,8 @@ def uret():
             boyut = list(Image.open(io.BytesIO(y)).size)
         paketler.setdefault(e['paket'], []).append((e, y, boyut))
     cik = OYUN / 'img/r4'
-    cik.mkdir(parents=True, exist_ok=True)
-    for f in cik.glob('*.bin'):
-        if f.stem not in paketler:
-            f.unlink()
+    # Bütün tamponlar, bütçeler ve metadata hazır olmadan geçerli çıktılara dokunma.
+    ciktilar, rapor = {}, []
     dizin, man, toplam = {}, [], 0
     for p in sorted(paketler):
         l = sorted(paketler[p], key=lambda x: x[0]['k'])
@@ -177,7 +195,7 @@ def uret():
             dur(f'paket bütçesi aşıldı: {p} {len(buf)} > {PAKET_BUTCE}')
         toplam += len(buf)
         ph = sha(buf)
-        (cik / f'{p}.bin').write_bytes(buf)
+        ciktilar[cik / f'{p}.bin'] = buf
         o, v = 0, []
         for e, y, boyut in l:
             v.append([e['k'], o, len(y)])
@@ -185,41 +203,56 @@ def uret():
                         'ofset': o, 'uzunluk': len(y), 'yayin_sha256': sha(y), 'bayt_ayni': y is not None and sha(y) == e['sha256'].lower()})
             o += len(y)
         dizin[p] = {'u': f'img/r4/{p}.bin?v={ph[:10]}', 'n': len(buf), 'h': ph, 'v': v}
-        print(f'{p:16} {len(l):4} parça {len(buf):9} bayt')
+        rapor.append(f'{p:16} {len(l):4} parça {len(buf):9} bayt')
     if toplam > TOPLAM_BUTCE:
         dur(f'toplam bütçe aşıldı: {toplam} > {TOPLAM_BUTCE}')
     surum = sha(json.dumps(dizin, sort_keys=True).encode())[:12]
-    (OYUN / 'js/rev04-dizin.js').write_text(
+    dizin_metni = (
         '// OTOMATİK ÜRETİLİR (tools/rev04/paketle.py) — elle düzenleme. p[paket] = { u: adres, n: bayt, h: sha256, v: [[anahtar, ofset, uzunluk]] }\n'
-        + 'export const R4 = ' + json.dumps({'s': surum, 'p': dizin}, ensure_ascii=False, separators=(',', ':')) + ';\n', 'utf8')
-    MANIFEST.write_text(json.dumps({'surum': surum, 'paketler': {p: {'bayt': d['n'], 'sha256': d['h']} for p, d in dizin.items()},
-                                    'parcalar': man}, ensure_ascii=False, indent=1) + '\n', 'utf8')
+        + 'export const R4 = ' + json.dumps({'s': surum, 'p': dizin}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    manifest_metni = json.dumps({'surum': surum, 'paketler': {p: {'bayt': d['n'], 'sha256': d['h']} for p, d in dizin.items()},
+                                'parcalar': man}, ensure_ascii=False, indent=1) + '\n'
+    ciktilar[MANIFEST] = manifest_metni.encode('utf8')
+    ciktilar[OYUN / 'js/rev04-dizin.js'] = dizin_metni.encode('utf8')
+    h = denetle(ciktilar)
+    if h:
+        dur('yazma öncesi denetim: ' + '; '.join(h))
+    eskiler = [f for f in cik.glob('*.bin') if f not in ciktilar]
+    # Geçici dosyaları hazırladıktan sonraki çok dosyalı değiştirme, I/O/süreç kesintisinde atomik değildir.
+    ciktilari_yaz(ciktilar)
+    for f in eskiler:
+        f.unlink(missing_ok=True)
+    for satir in rapor:
+        print(satir)
     print(f'toplam {len(man)} parça, {len(dizin)} paket, {toplam} bayt, sürüm {surum}')
 
 
-def denetle():
-    """Depodaki paketler manifest ve dizinle tutarlı mı (kaynak gerekmez). Hata listesi döner."""
+def denetle(hazir=None):
+    """Hazır tamponlar ya da depodaki paketler manifest/dizinle tutarlı mı (kaynak gerekmez)."""
+    var = (lambda f: f.is_file()) if hazir is None else (lambda f: f in hazir)
+    oku = (lambda f: f.read_bytes()) if hazir is None else (lambda f: hazir[f])
     hata = []
-    if not MANIFEST.exists():
+    if not var(MANIFEST):
         return ['manifest yok']
-    m = json.loads(MANIFEST.read_text('utf8'))
-    dz = (OYUN / 'js/rev04-dizin.js').read_text('utf8')
+    m = json.loads(oku(MANIFEST))
+    dz = oku(OYUN / 'js/rev04-dizin.js').decode('utf8')
     R4 = json.loads(dz[dz.index('export const R4 = ') + 18:dz.rindex('}') + 1])
     if R4['s'] != m['surum']:
         hata.append('dizin sürümü manifestle uyuşmuyor')
     bufs = {}
     for p, d in m['paketler'].items():
         f = OYUN / f'img/r4/{p}.bin'
-        if not f.is_file():
+        if not var(f):
             hata.append(f'paket yok: {p}')
             continue
-        b = f.read_bytes()
+        b = oku(f)
         bufs[p] = b
         if len(b) != d['bayt'] or sha(b) != d['sha256']:
             hata.append(f'paket karması/boyu uyuşmuyor: {p}')
         if p not in R4['p'] or R4['p'][p]['h'] != d['sha256'] or R4['p'][p]['n'] != d['bayt']:
             hata.append(f'dizin kaydı uyuşmuyor: {p}')
-    for f in (OYUN / 'img/r4').glob('*.bin'):
+    paket_yollari = (OYUN / 'img/r4').glob('*.bin') if hazir is None else (f for f in hazir if f.parent == OYUN / 'img/r4' and f.suffix == '.bin')
+    for f in paket_yollari:
         if f.stem not in m['paketler']:
             hata.append(f'manifestte olmayan paket: {f.name}')
     gor = set()

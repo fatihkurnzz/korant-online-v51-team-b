@@ -12,7 +12,15 @@ import { gfx, initGfx, onTier, frameSample, pauseGovernor, getGfx, setGfx, TIERS
 export { THREE, gfx, onTier, pauseGovernor };
 export const clock = { scale: 1, time: 0 };
 
-export const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+export const renderer = (() => {
+  try { return new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+  catch (cause) {
+    const error = new Error('WebGL renderer initialization failed.');
+    error.code = 'DD_WEBGL_INIT';
+    error.cause = cause;
+    throw error;
+  }
+})();
 // Cihaz ipuçları: ekran kartının adı ancak WebGL bağlamından öğrenilir (gfx.js: pickTier)
 {
   let gpu = '';

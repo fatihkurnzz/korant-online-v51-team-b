@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "31306ab6429efa448c9861f61c3da8c812294b7c72827b694c03e589dfda4c06",
+ "kaynak_karmasi": "d792142f4b16f3fe0b79c554f9ede9c287e289f0888bd36f3a5c948e42e327ab",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -499,13 +499,13 @@
   "css/pk-stil-6f7b6e57aa.css": "6f7b6e57aa6d88a703db3c751d00996cb035ea9fd81877df772cb19148528cf3",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-50c20d8fe5.js": "50c20d8fe50a3a72da14345b0025524c22e2a1e3ac2912f5dcebeb83b136b0c2",
-  "js/pk-oyun-68cf5f6a4f.js": "68cf5f6a4fa274cf04d25e351de714960357c53c7dc4ded4f092308d5edbbc58",
-  "index.html": "8637ce7ce4156e3dd7148447a0d562ea6f023d72f1e5aaf89fc279b037df6407"
+  "js/pk-giris-49ce91adbf.js": "49ce91adbf58a0ceb734150d1bf9c152571f40a5413672f95f1e96655f067818",
+  "js/pk-oyun-35bf849d28.js": "35bf849d2845ee2ecc5d1cc17600147f5a16b610fea9e50a0bc4685c4f1001e4",
+  "index.html": "36d9deb2c623b2236201913e412c467d06b423a21003a337e64376368ff785b1"
  },
  "paketler": {
-  "giris": "js/pk-giris-50c20d8fe5.js",
-  "oyun": "js/pk-oyun-68cf5f6a4f.js",
+  "giris": "js/pk-giris-49ce91adbf.js",
+  "oyun": "js/pk-oyun-35bf849d28.js",
   "stil": "css/pk-stil-6f7b6e57aa.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -548,7 +548,7 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-50c20d8fe5.js": [
+  "js/pk-giris-49ce91adbf.js": [
    "js/ahir-dizin.js",
    "js/astra-dizin.js",
    "js/astra.js",
@@ -569,7 +569,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-68cf5f6a4f.js": [
+  "js/pk-oyun-35bf849d28.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -939,21 +939,11 @@
  },
  "yuzler": {
   "giris": [
-   "js/audio.js",
-   "js/i18n.js"
+   "js/audio.js"
   ],
   "oyun": [
-   "js/api.js",
-   "js/combat.js",
-   "js/engine3d.js",
    "js/p35-fx.js",
-   "js/savas-birim2d.js",
-   "js/ses-v51-harita.js",
-   "js/ui-battle.js",
-   "js/ui-core.js",
-   "js/yaratik2d.js",
-   "shared/battle.js",
-   "shared/hero.js"
+   "js/ui-core.js"
   ],
   "erisilemez": []
  },
@@ -1305,7 +1295,7 @@
   ],
   [
    "shared/battle.js",
-   48727
+   48723
   ],
   [
    "shared/items.js",
@@ -1317,7 +1307,7 @@
   ],
   [
    "js/combat.js",
-   42908
+   42916
   ],
   [
    "js/ui-rehber.js",
@@ -1333,7 +1323,7 @@
   ],
   [
    "js/ui-dunya.js",
-   34492
+   34489
   ],
   [
    "js/fx.js",
@@ -1349,7 +1339,7 @@
   ],
   [
    "js/ui-core.js",
-   25291
+   25379
   ],
   [
    "shared/world.js",
