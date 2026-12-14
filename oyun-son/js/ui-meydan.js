@@ -1,40 +1,35 @@
 import { heroBust } from './astra.js';
-import { r4Url as astraUrl } from './rev04.js';
+import { r4Url as astraUrl, r4Hazir } from './rev04.js';
 // Meydan (CZ - PK binası): Raid tarzı arena merkezi. Sol menü: Savaş · Savunma · Meydan Marketi · Şan Dükkânı.
 // Kural yok: rakip listesi, savaş, satın alma ve bonuslar sunucuya sorulur (arena.list, battle.start, arena.shop, hall.up).
 // Kapı'daki eski Meydan sekmesi kaldırıldı; Meydan'a giden bütün yollar (bildirim, takvim, sonuç ekranı) buraya yönlenir.
 import { S, now, DEV } from './api.js';
-import { ACT, esc, fmt, run, openWin, redraw, cur, loading, locked, lockNote, unitImg, heroPic, heroArt, med, resTile, lootKind, lootToast, toast, doAct, myPerks, tName } from './ui-core.js';
-import { ARENA, ARENA_SHOP, HALL, LEAGUES, FACTIONS, UNLOCK, hourOf } from '../shared/content.js';
+import { ACT, hooks, esc, fmt, run, openWin, redraw, cur, loading, locked, lockNote, unitImg, heroArt, med, lootKind, lootToast, toast, doAct, myPerks, tName } from './ui-core.js';
+import { CLASSES, ARENA, ARENA_SHOP, HALL, LEAGUES, FACTIONS, UNLOCK, hourOf } from '../shared/content.js';
 import { leagueIndex, ARENA_PTS, RACE_DAY } from '../shared/pvp.js';
-import { partyUnits, partyPower, power, soloUnits } from '../shared/hero.js';
+import { partyUnits, partyPower, power } from '../shared/hero.js';
 import { partyIds } from '../shared/roster.js';
 import { RULES } from '../shared/rules.js';
-import { svg, ri, riBuyuk, ribUrl } from './icons.js';
+import { svg, ri, riBuyuk } from './icons.js';
 import { seasonHead, oppTags } from './ui-pvp.js';
-import { v15Url, v15Yukle } from './p35-v15.js';
 
-// B3 V15-03 (G3): rakip kartı portresi iki halkın portre paketinden (rakip karşı halktan). Botlarda cinsiyet verisi yok → kimlikten
-// belirlenimci seçim; aynı listede aynı portre mümkünse tekrar etmez. Pakette olmayan parça (Kragmir büyücü erkek / şifacı kadın)
-// öbür cinsiyete düşer; hiçbiri yoksa ya da V15 kapalıysa '' → eski portre (unitImg) kalır.
-const V15_SINIF = { warrior: 'savasci', mage: 'buyucu', priest: 'sifaci', rogue: 'suikastci' };
-export function v15OppPortre(list) {
-  v15Yukle('portre', 'sancak'); v15Yukle('portre', 'ocak'); // ikisi de bir kez iner; inince açık pencere yeniden çizilir
-  const used = new Set();
-  return list.map(o => {
-    const hero = o?.units?.[0], cls = hero?.cls || o?.cls, h = o?.faction, c = V15_SINIF[cls];
-    const gender = hero?.gender || hero?.look?.gender || o?.gender;
-    if (!c || !['sancak','ocak'].includes(h) || !['m','f'].includes(gender))
-      return astraUrl('ui:hud_meydan_rival_portrait_256');
-    const portrait = heroBust(h,cls,gender);
-    if (portrait) return portrait;
-    let s = 7; for (const ch of String(o.id ?? o.name ?? '')) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
-    const sira = (s >> 3) & 1 ? ['erkek', 'kadin'] : ['kadin', 'erkek'], var_ = sira.map(g => [h + c + g, v15Url(`portre-${c}-${g}`, h)]).filter(x => x[1]);
-    const x = var_.find(v => !used.has(v[0])) || var_[0]; if (!x) return '';
-    used.add(x[0]); return x[1];
-  });
+// Cinsiyet kaydı olmayan rakiplerde sıralamadaki sabit kimlik seçimini kullan.
+function rivalKey(o) {
+  const u = o.units?.[0], cls = u?.cls || o.cls;
+  let seed = 7;
+  for (const ch of String(o.id ?? o.name ?? '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  return [o.faction, cls, u?.gender || u?.look?.gender || o.gender || ((seed >> 3) & 1 ? 'm' : 'f')];
 }
-
+const heroKey = u => 'kahraman:' + [S.faction, u.cls, S.char?.look?.gender || S.char?.gender || 'm'].join('.');
+async function loadMeydan(tab) {
+  if (tab === 'feud') return run('feud.list');
+  if (tab === 'def') await Promise.all(partyUnits(S).map(u => r4Hazir(heroKey(u))));
+  if (tab !== 'fight') return null;
+  const data = await run('arena.list');
+  if (data) await prepareRivals();
+  return data;
+}
+const prepareRivals = () => Promise.all(S.arena.opp.map(o => r4Hazir('kahraman:bust.' + rivalKey(o).join('.'))));
 const MZ = { tab: 'fight' };
 const used = k => S.daily[k] || 0;
 const ticketsLeft = () => ARENA.tickets + (S.daily.arenaBonus || 0) + myPerks().tickets - used('arena');
@@ -45,44 +40,58 @@ const LG_COL = ['#b07a4a', '#c9d2dc', '#f2c24a', '#e0563c'];
 ACT.meydan = d => {
   if (locked('arena')) return toast(`Meydan: ${lockNote('arena')}`);
   MZ.tab = d?.tab || MZ.tab;
-  openWin({ title: 'Meydan', tab: MZ.tab, onTab: t => { MZ.tab = t; },
+  openWin({ title: 'Meydan', scr: 'duello', tab: MZ.tab, onTab: t => { MZ.tab = t; },
     tabs: [{ id: 'fight', label: 'Savaş', small: 'Rakip seç', icon: 'arena' }, { id: 'feud', label: 'Kan Davası', small: 'Seni yenenler', icon: 'sword' }, { id: 'def', label: 'Savunma', small: 'Savunma dizilişi', icon: 'shield' },
       { id: 'shop', label: 'Meydan Marketi', small: 'Şan ile', icon: 'market' }, { id: 'san', label: 'Şan Dükkânı', small: 'Kalıcı bonus', icon: 'san', off: locked('hall') }],
-    load: t => (t === 'fight' ? run('arena.list') : t === 'feud' ? run('feud.list') : null),
-    render: t => `<div class="mz mz-${t}">${t === 'feud' ? feudPage() : t === 'def' ? defPage() : t === 'shop' ? shopPage() : t === 'san' ? sanPage() : fightPage()}</div>` });
+    load: loadMeydan,
+    render: t => `<div class="social-room arena-room arena-${t}">${t === 'feud' ? feudPage() : t === 'def' ? defPage() : t === 'shop' ? shopPage() : t === 'san' ? sanPage() : fightPage()}</div>` });
 };
 
 // ---------- Savaş ----------
 function leagueCrest(l) {
   return `<div class="mz-crest l${l}" style="--lc:${LG_COL[l]}"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v24c0 18-12 28-28 34C16 64 4 54 4 36V12z" fill="var(--lc)" stroke="#1a0f06" stroke-width="3"/><path d="M32 10 52 17v19c0 13-8 21-20 26-12-5-20-13-20-26V17z" fill="#0004"/><g fill="#fff8">${svg('crown').replace(/<\/?svg[^>]*>/g, '')}</g></svg><b>${LEAGUES[l].name}</b></div>`;
 }
+hooks.arenaLive = () => {
+  const h = hourOf(now()), liveOpen = h === 13 || h === 21 || DEV;
+  const left = ticketsLeft();
+  return `<div class="duel-mode"><span>${med('timer', 'blue')}</span><div class="grow"><b>Canlı Meydan</b><small>13:00 ve 21:00 · hamle süresi ${RULES.live.timer} sn · +${RULES.live.san[0]} şan</small><span class="chip">${S.arena.live ?? 1000} puan</span>${locked('live') ? ` <span class="chip">Sv. ${UNLOCK.live}</span>` : ''}</div><button class="btn red" data-a="liveFind" ${!locked('live') && liveOpen && left > 0 ? '' : 'disabled'}>Rakip ara</button></div>`;
+};
 function fightPage() {
   const D = cur().data; if (!D) return loading;
   const A = S.arena, l = leagueIndex(A.rating), next = LEAGUES[l + 1], base = LEAGUES[l].min;
   const prog = next ? Math.max(0, Math.min(1, (A.rating - base) / (next.min - base))) : 1;
   const left = ticketsLeft(), max = ticketsMax(), free = !A.opp.length || now() - A.oppAt >= ARENA.refreshMs;
-  const h = hourOf(now()), liveOpen = h === 13 || h === 21 || DEV;
   const tok = Array.from({ length: Math.min(max, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('');
-  const pv = v15OppPortre(A.opp);
   const opp = A.opp.map((o, i) => {
-    const pw = o.power;
-    return `<div class="mz-opp${pv[i] ? ' v15p' : ''}" style="--fc:${FACTIONS[o.faction].color}">
-      <div class="mz-who">${unitImg(o.units[0], 'sm')}<span><b>${tName(o.name, o.ti, o.rk)}</b><small>Sv. ${o.lvl} · ${o.rating} puan</small><i class="mz-fac">${FACTIONS[o.faction].name}</i>${oppTags(o)}</span></div>
-      <div class="mz-team">${soloUnits(o.units).map((u, j) => `<span class="mz-u">${j === 0 && pv[i] ? `<img class="pt hero mz-v15p${pv.indexOf(pv[i]) < i ? ' ayna' : ''}" src="${pv[i]}" alt="" draggable="false" decoding="async">` : unitImg(u, '')}<small>Sv.${u.lvl || o.lvl}</small></span>`).join('')}</div>
-      <div class="mz-pow"><small>Güç</small><b>${fmt(pw)}</b><em>+${RULES.arena.san[0]} ${ri('san')} · +${ARENA_PTS.win} puan</em></div>
-      <button class="btn red mz-go" data-a="arenaVs" data-i="${i}" ${left > 0 ? '' : 'disabled'}>Savaş</button></div>`;
-  }).join('') || '<p class="mut" style="text-align:center">Rakip kalmadı. Listeyi yenile.</p>';
-  return `<div class="mz-head">${leagueCrest(l)}
+    const portrait = heroBust(...rivalKey(o)), faction = FACTIONS[o.faction];
+    return `<article class="rival" style="--fc:${faction?.color || '#b18446'}">
+      <div class="rival-art">${portrait ? `<img src="${portrait}" alt="">` : unitImg(o.units[0], 'sm')}
+        <span>${faction?.name || ''}</span><strong>${tName(o.name, o.ti, o.rk)}</strong></div>
+      <div class="rival-info">Sv. ${o.lvl} · ${o.rating} puan
+        <b>Güç ${fmt(o.power)}</b>
+        <span>+${RULES.arena.san[0]} ${ri('san')} · +${ARENA_PTS.win} puan</span>${oppTags(o)}</div>
+      <button class="arena-btn" data-a="arenaVs" data-i="${i}" ${left > 0 ? '' : 'disabled'}>Mücadele et</button>
+    </article>`;
+  }).join('') || '<p>Rakip kalmadı. Listeyi yenile.</p>';
+  return `<div class="arena-tools">
+    <b>${LEAGUES[l].name} · ${A.rating} puan</b>
+    <span>Hak ${left}/${max}</span>
+    <button class="arena-btn" data-a="mzRefresh">${free ? 'Rakipleri yenile' : `Yenile · ${ARENA.refreshCost} akçe<small data-mzcd="${A.oppAt + ARENA.refreshMs}">Ücretsiz: ${mmss(A.oppAt + ARENA.refreshMs - now())}</small>`}</button>
+  </div>
+  <div class="rival-grid">${opp}</div>
+  <div class="arena-extras">
+    <button class="arena-btn" data-a="season">Sezon</button><button class="arena-btn" data-a="rank">Sıralama</button>
+    <button data-a="arenaEvents" class="arena-jump">Diğer karşılaşmalar ↓</button>
+  </div>
+  <div id="arena-events" class="mz-head">${leagueCrest(l)}
       <div class="mz-rate"><b>${LEAGUES[l].name} · ${A.rating} <small>Meydan puanı</small></b><div class="pbar"><i style="width:${prog * 100}%"></i></div><span class="mut">${next ? `${next.name} ligine ${next.min - A.rating} puan` : 'En üst lig'} · ${A.wins} G / ${A.losses} M / ${A.draws || 0} B</span></div>
       <div class="mz-tok"><small>Meydan hakkı</small><div class="mz-tk">${tok}</div><b>${left}/${max}</b></div>
-      <div class="mz-hbtn"><button class="btn sm" data-a="season">${ri('gift')} Sezon</button><button class="btn sm" data-a="rank">${ri('rank')} Sıralama</button></div></div>
+    </div>
     ${raceBar(D.race, D.defGain)}
-    <div class="mz-bar"><b>Rakipler</b><small class="mut mz-foe">yalnız karşı ırk</small><span class="sp"></span><button class="btn sm mz-ref ${free ? 'green' : ''}" data-a="mzRefresh">${free ? 'Rakipleri yenile' : `Yenile ${ri('akce')}${ARENA.refreshCost}`}</button>${free ? '' : `<span class="mut mz-cd" data-mzcd="${A.oppAt + ARENA.refreshMs}">Ücretsiz: ${mmss(A.oppAt + ARENA.refreshMs - now())}</span>`}</div>
-    <div class="mz-list">${opp}</div>
-    <details class="mz-more"><summary>Sezon ve eşleştirme</summary>${seasonHead()}</details>
-    <div class="mz-modes">
-      <div class="mz-mode live"><span>${med('timer', 'blue')}</span><div class="grow"><b>Canlı Meydan</b><small>13:00 ve 21:00 · hamle süresi ${RULES.live.timer} sn · +${RULES.live.san[0]} şan</small><span class="chip">${S.arena.live ?? 1000} puan</span>${locked('live') ? ` <span class="chip">Sv. ${UNLOCK.live}</span>` : ''}</div><button class="btn red" data-a="liveFind" ${!locked('live') && liveOpen && left > 0 ? '' : 'disabled'}>Eşleş</button></div>
-      <div class="mz-mode ban"><span>${med('banner', 'red')}</span><div class="grow"><b>Sancak Savaşı</b><small>3 raunt, tek kahramanla · bugün ${used('banner')}/5</small>${locked('banner') ? `<span class="chip">Sv. ${UNLOCK.banner}</span>` : ''}</div><button class="btn red" data-a="mode" data-m="banner" ${!locked('banner') && used('banner') < 5 ? '' : 'disabled'}>Seç</button></div>
+    <details class="duel-more"><summary>Sezon ve eşleştirme</summary>${seasonHead()}</details>
+    <div class="duel-modes">
+      ${hooks.arenaLive()}
+      <div class="duel-mode"><span>${med('banner', 'red')}</span><div class="grow"><b>Sancak Savaşı</b><small>3 raunt, tek kahramanla · bugün ${used('banner')}/5</small>${locked('banner') ? `<span class="chip">Sv. ${UNLOCK.banner}</span>` : ''}</div><button class="btn red" data-a="mode" data-m="banner" ${!locked('banner') && used('banner') < 5 ? '' : 'disabled'}>Seç</button></div>
     </div>`;
 }
 // Günlük ırk yarışı: bugün iki ırkın kazandığı Meydan puanı, dünün üstün ırkı (pvp.js: RACE_DAY)
@@ -94,7 +103,8 @@ function raceBar(R, defGain) {
     <div class="mz-rbar"><span class="f0" style="--fc:${FACTIONS[ks[0]].color}">${FACTIONS[ks[0]].name} <b>${a}</b></span><div class="mz-rtrack"><i style="width:${pa}%;background:${FACTIONS[ks[0]].color}"></i><i style="width:${100 - pa}%;background:${FACTIONS[ks[1]].color}"></i></div><span class="f1" style="--fc:${FACTIONS[ks[1]].color}"><b>${b}</b> ${FACTIONS[ks[1]].name}</span></div>
     <div class="mz-rfoot"><span>Üstün ırk ${RACE_DAY.top} kat ödül alır (${RACE_DAY.top}:${RACE_DAY.low})</span><span>${R.n ? `Bugün ${R.n} savaşın var; ödül yarın postada` : 'Ödül için bugün en az 1 Meydan savaşı yap'}</span><span class="mut">${yw}</span></div></div>`;
 }
-ACT.mzRefresh = async () => { const r = await run('arena.list', { refresh: true }); if (r) { cur().data = r; redraw(); } };
+ACT.arenaEvents = () => document.getElementById("arena-events")?.scrollIntoView({ block: "start" });
+ACT.mzRefresh = async () => { const r = await run('arena.list', { refresh: true }); if (r && cur()?.scr === 'duello' && cur().tab === 'fight') { cur().data = r; redraw(); await prepareRivals(); if (cur()?.data === r) redraw(); } };
 // Ücretsiz yenileme sayacı (pencere açıkken)
 setInterval(() => { const el = document.querySelector('[data-mzcd]'); if (!el) return; const ms = +el.dataset.mzcd - now(); if (ms <= 0) redraw(); else el.textContent = `Ücretsiz: ${mmss(ms)}`; }, 1000);
 
@@ -103,46 +113,56 @@ const ago = at => { const m = Math.max(1, Math.round((now() - at) / 60000)); ret
 function feudPage() {
   const D = cur().data; if (!D) return loading;
   const left = ticketsLeft();
-  const rows = D.feud.map(f => `<div class="fdrow ${f.ok ? 'ok' : ''}" style="--fc:${FACTIONS[f.faction]?.color || '#999'}">
+  const rows = D.feud.map(f => `<div class="revenge-row ${f.ok ? 'ok' : ''}" style="--fc:${FACTIONS[f.faction]?.color || '#999'}">
       <span class="fd-ic">${f.ok ? ri('trophy') : ri('sword')}</span>
       <div class="grow"><b>${tName(f.name, f.ti, f.rk)}</b><small>${f.src === 'def' ? 'Savunmanı düşürdü' : 'Seni meydanda yendi'}${f.n > 1 ? ` · ${f.n} kez` : ''} · ${ago(f.at)}${f.lvl ? ` · Sv. ${f.lvl}` : ''}${f.rating != null ? ` · ${f.rating} puan` : ''}</small></div>
       ${f.ok ? '<span class="chip yw">Öç alındı</span>' : ''}
-      <button class="btn red" data-a="feudGo" data-id="${esc(f.id)}" ${!f.gone && left > 0 ? '' : 'disabled'}>${f.gone ? 'Kaydı yok' : 'Rövanş'}</button></div>`).join('');
-  return `<div class="mz-feudhead">${ri('sword')}<div><b>Kan Davası</b><small>Seni yenen ya da savunmanı düşüren son ${D.feud.length || ''} rakip. Rövanş bir meydan hakkı harcar; yenersen öç alınmış sayılır.</small></div><b class="mz-tkn">${left} hak</b></div>
-    <div class="mz-list">${rows || '<p class="mut" style="text-align:center;padding:18px">Henüz kimse seni yenmedi. Meydan’da kaybettiğin ya da savunmanı düşüren rakipler burada birikir.</p>'}</div>`;
+      <button class="arena-btn" data-a="feudGo" data-id="${esc(f.id)}" ${!f.gone && left > 0 ? '' : 'disabled'}>${f.gone ? 'Kaydı yok' : 'Rövanş'}</button></div>`).join('');
+  return `<div class="revenge-head">${ri('sword')}<div><b>Kan Davası</b><small>${D.feud.length ? 'Son ' + D.feud.length + ' rakip. ' : ''}Rövanş bir meydan hakkı harcar; yenersen öç alınmış sayılır.</small></div><b class="mz-tkn">${left} hak</b></div>
+    <div class="revenge-list">${rows || '<p class="mut" style="text-align:center;padding:18px">Henüz kimse seni yenmedi. Meydan’da kaybettiğin ya da savunmanı düşüren rakipler burada birikir.</p>'}</div>`;
 }
 ACT.feudGo = async d => { const r = await run('feud.revenge', { id: d.id }); if (r) ACT.arenaVs({ i: 0 }); };
 
 // ---------- Savunma ----------
 function defPage() {
   const ids = partyIds(S), units = partyUnits(S), pw = partyPower(S);
-  return `<div class="mz-defhead"><div><b>Savunma</b><small>Meydanda sana saldıranlara karşı karakterin dövüşür; onu yapay zekâ oynar.</small></div>
-      <div class="mz-pow big"><small>Savunma gücü</small><b>${fmt(pw)}</b></div></div>
-    <div class="mz-defrow">${ids.map((id, i) => `<div class="mz-dslot"><span class="mz-dn">${i + 1}</span>${heroArt(id, 'mz-big')}<b>${esc(S.heroes[id].name || '')}</b><small>Güç ${fmt(power(units[i]))}</small></div>`).join('')}</div>
-    <div class="mbtns"><button class="btn red" data-a="party" data-back="mzBackDef">Karakteri düzenle</button><button class="btn" data-a="reports" data-tab="def">Savunma kayıtları</button></div>
-    <p class="mut" style="text-align:center">İpucu: teke tekte hız ve dayanıklılık belirleyicidir; yan statlarda Hız ve Direnç ara.</p>`;
+  const stat = (label, value) => `<div><span>${label}</span><b>${fmt(value)}</b></div>`;
+  return `<h3>Meydan savunma kahramanı</h3>
+    ${ids.map((id, i) => {
+      const u = units[i], src = astraUrl(heroKey(u));
+      return `<div class="guard-sheet">
+        ${src ? `<img src="${src}" alt="${esc(CLASSES[u.cls].name)}">` : heroArt(id, 'guard-backup')}
+        <section><h4>${esc(S.heroes[id].name || S.name)} · Sv. ${S.lvl} ${CLASSES[u.cls].name}</h4>
+        <p>Savunmada karakterin otomatik dövüşür.</p>
+        ${stat('Savunma gücü', ids.length === 1 ? pw : power(u))}
+        ${stat('Can', u.maxHp)}${stat('Saldırı', u.atk)}${stat('Büyü', u.mag)}${stat('Savunma', u.def)}
+        </section></div>`;
+    }).join('')}
+    <div class="guard-actions"><button class="arena-btn" data-a="party" data-back="mzBackDef">Karakteri düzenle</button>
+    <button class="arena-btn" data-a="reports" data-tab="def">Savunma kayıtları</button></div>
+    <p class="guard-tip">Hız ve direnç, teke tek mücadelede avantaj sağlar.</p>`;
 }
 ACT.mzBackDef = () => ACT.meydan({ tab: 'def' });
 
 // ---------- Meydan Marketi (Şan ile, günlük sınırlı) ----------
 function shopPage() {
-  return `<div class="mz-wallet">${ri('san')} <b>${fmt(S.san)}</b> şan <span class="mut">· Şan meydan zaferlerinden, sezon ödüllerinden ve seferden gelir. Ürünler her gün yenilenir.</span></div>
-    <div class="kv-grid mz-shop">${ARENA_SHOP.map(x => { const n = used('ashop_' + x.id), ok = S.san >= x.cost && n < x.max; return `<div class="kv-card ${n >= x.max ? 'sold' : ''}">
-      <span class="kv-badge">Günde ${x.max}</span>${((k) => ribUrl(k) ? `<span class="ico rs kv-ico g3-rb">${riBuyuk(k)}</span>` : resTile(k, 'kv-ico'))(x.give ? lootKind(x.give) : 'ticket')}
-      <b class="kv-name">${x.name}</b><span class="mut kv-desc">${x.desc}</span><span class="chip">Bugün ${n}/${x.max}</span>
-      <button class="btn kv-buy" data-a="mzBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${ri('san')} ${fmt(x.cost)} Şan</button></div>`; }).join('')}</div>`;
+  return `<div class="arena-wallet">${ri('san')} <b>${fmt(S.san)}</b> şan <span class="mut">· Şan meydan zaferlerinden, sezon ödüllerinden ve seferden gelir. Ürünler her gün yenilenir.</span></div>
+    <div class="prize-grid">${ARENA_SHOP.map(x => { const n = used('ashop_' + x.id), ok = S.san >= x.cost && n < x.max; return `<div class="prize-row ${n >= x.max ? 'sold' : ''}">
+      <span class="prize-symbol">${riBuyuk(x.give ? lootKind(x.give) : 'ticket')}</span>
+      <div><b class="prize-name">${x.name}</b><small>${x.desc}</small><span>Bugün ${n}/${x.max}</span></div>
+      <button class="arena-btn" data-a="mzBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${fmt(x.cost)} Şan</button></div>`; }).join('')}</div>`;
 }
 ACT.mzBuy = async d => { const r = await doAct('arena.shop', { id: d.id }); if (r) { if (r.loot?.length) lootToast(r.loot); else toast('+2 meydan hakkı'); } };
 
 // ---------- Şan Dükkânı (eski Şan Divanı: kalıcı parti bonusu) ----------
 function sanPage() {
   if (locked('hall')) return `<div class="hint">${ri('lock')} Şan Dükkânı: ${lockNote('hall')}</div>`;
-  return `<div class="mz-wallet">${ri('san')} <b>${fmt(S.san)}</b> şan <span class="mut">· Her seviye karakterine kalıcı +%${HALL.pct * 100} verir.</span></div>
-    <div class="mz-hall">${Object.entries(HALL.stats).map(([k, n]) => { const l = S.hall[k], cost = HALL.cost(l); return `<div class="mz-hc ${k}">
+  return `<div class="arena-wallet">${ri('san')} <b>${fmt(S.san)}</b> şan <span class="mut">· Her seviye karakterine kalıcı +%${HALL.pct * 100} verir.</span></div>
+    <div class="honour-grid">${Object.entries(HALL.stats).map(([k, n]) => { const l = S.hall[k], cost = HALL.cost(l); return `<div class="honour-row ${k}">
       <span class="mz-hi">${med(k, k === 'hp' ? 'red' : k === 'atk' ? '' : 'blue')}</span><b>${n}</b>
       <div class="mz-pips">${Array.from({ length: HALL.max }, (_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</div>
       <span class="mut mz-hv">Sv. ${l}/${HALL.max} · +%${Math.round(l * HALL.pct * 100)}${l < HALL.max ? ` → +%${Math.round((l + 1) * HALL.pct * 100)}` : ''}</span>
-      ${l < HALL.max ? `<button class="btn mz-hup" data-a="hallUp" data-k="${k}" ${S.san >= cost ? '' : 'disabled'}><span>Yükselt</span> ${ri('san')} ${fmt(cost)} Şan</button>` : '<span class="chip up">En yüksek</span>'}</div>`; }).join('')}</div>`;
+      ${l < HALL.max ? `<button class="arena-btn" data-a="hallUp" data-k="${k}" ${S.san >= cost ? '' : 'disabled'}>Yükselt · ${fmt(cost)} Şan</button>` : '<span class="chip up">En yüksek</span>'}</div>`; }).join('')}</div>`;
 }
 
 // ---------- Eski Meydan yollarını buraya yönlendir ----------
