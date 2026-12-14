@@ -5028,7 +5028,7 @@ export const EN_CTX = {
   'Boşta': [['.satchel .ivf button, .ward-filters button', 'In bag']],
   'Kuşanılı': [['.satchel .ivf button', 'Worn']],
   'Nöbet bitti': [['.nb-st', 'Vigil ended']], // B3 T9 (B): Kristal Nöbeti = Vigil (boşta Nöbet = Watch)
-  'Açılış': [['.yt-kv span', 'Unlocks at']], // B3 T8 G4: yetenek bilgi satırı ("Opening: level 3" yerine)
+  'Açılış': [['.talent-kv span', 'Unlocks at']], // B3 T8 G4: yetenek bilgi satırı ("Opening: level 3" yerine)
   'Güç': [['small, p.mut, .k11-gucl', 'Power']],                 // küçük etiket ve özet satırı: parti gücü · başka yerde Güç niteliği
   'Açık': [['.wclock, .wslot, .whead, .ph-wn, .k11-havat', 'Clear'], ['.dsk-st, .dsx-ft .chip, .zsec-k, .zcard .chip, .bk-eylem .chip', 'Open'], ['.vz-pill, .vz-skin, [data-o="skin"]', 'Light']], // SON: ten rengi ipucu
   'Han': [['td, .pf-rk, .pp-tile, .rkb, .rk, [class*="rutbe"]', 'Khan']],

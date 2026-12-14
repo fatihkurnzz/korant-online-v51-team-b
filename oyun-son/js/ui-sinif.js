@@ -20,7 +20,7 @@ const TRIAL_STEPS = 3; // Usta Sınavı'nın basamak sayısı (modes.js: trial)
 const yico = (S2, cls = '') => `<span class="sico ${S2.type === 'passive' ? 'pas' : ''} ${cls}">${skillIcon(S2.id) || svg(S2.type === 'passive' ? 'passive' : S2.anim)}</span>`;
 // Yolun simgesi: eski usta yeteneğinin çizimi (yetenek listelerde yok ama tanımı durur); yoksa yolun ilk yeteneği
 const sigil = k => SKILLS[`${k}_m`] || pathSkills(k)[0];
-// REV04: yolun kendi rozeti (varsa); yoksa/kapalıysa eski yedek = yol yeteneğinin simgesi (alaz ve boran bilerek eski yedekte)
+// Astra paketi Alazcı ve Boran Bilgesi dahil düzeltilmiş rozetleri sağlar. Paket hazır olana kadar yetenek simgesi kullanılır.
 const yrozet = (k, cls = 'big') => { const u = kisiUrl('rozet:' + k); return u ? `<span class="sico r4r ${cls}"><img src="${u}" alt="" draggable="false"></span>` : yico(sigil(k), cls); };
 const kindOf = S2 => (S2.pm ? 'Usta' : S2.type === 'passive' ? 'Pasif' : 'Aktif');
 // Yeteneğin açılma koşulu (tablodan): seviye ya da Usta Sınavı
@@ -49,23 +49,23 @@ export function pathSlot(hid) {
 function card(hid, k, mine, open) {
   const P = PATHS[k], h = S.heroes[hid], list = pathSkills(k), sel = list[Math.min(YV.row, list.length - 1)], cls = P.cls;
   const fee = mine ? pathFee(S.lvl, h) : 0;
-  const btn = k === mine ? '<span class="chip up">Şu anki yol</span>'
-    : !open ? `<span class="chip">${ri('lock')}Sv. ${PATH.level}</span>`
-    : `<button class="btn sm green" data-a="pathPick" data-k="${k}">${mine ? `Bu yola geç · ${feeText(fee)}` : 'Bu yolu seç'}</button>`;
-  return `<div class="ycard ${k === mine ? 'mine' : ''}">
-    <div class="ych">${yrozet(k)}<div class="grow"><b>${P.name}</b><span class="chip">${P.role}</span><br><span class="mut">${P.desc}</span></div></div>
-    <div class="chips yuses"><span class="chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="chip">${u}</span>`).join('')}</div>
-    <div class="yrows">${list.map((s, i) => `<button class="yrow ${i === YV.row ? 'on' : ''} ${s.type === 'passive' ? 'pas' : ''}" data-a="pathRow" data-i="${i}">${yico(s)}<span><b>${s.name}</b><small>${noteOf(s, cls)}</small></span></button>`).join('')}</div>
-    <div class="ydet"><b>${sel.name}</b> <span class="mut">${noteOf(sel, cls)}</span><br>${describe(sel)}</div>
-    <div class="yfoot">${btn}</div></div>`;
+  const btn = k === mine ? '<span class="paths-chip up">Şu anki yol</span>'
+    : !open ? `<span class="paths-chip">${ri('lock')}Sv. ${PATH.level}</span>`
+    : `<button class="choice" data-a="pathPick" data-k="${k}">${mine ? `Bu yola geç · ${feeText(fee)}` : 'Bu yolu seç'}</button>`;
+  return `<div class="paths-card ${k === mine ? 'mine' : ''}">
+    <div class="paths-ch">${yrozet(k)}<div class="paths-text"><b>${P.name}</b><span class="paths-chip">${P.role}</span><br><span class="mut">${P.desc}</span></div></div>
+    <div class="paths-uses"><span class="paths-chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="paths-chip">${u}</span>`).join('')}</div>
+    <div class="paths-rows" data-key="${k}">${list.map((s, i) => `<button class="paths-row ${i === YV.row ? 'on' : ''} ${s.type === 'passive' ? 'pas' : ''}" data-a="pathRow" data-i="${i}" aria-pressed="${i === YV.row}" aria-label="${esc(s.name)}">${yico(s)}<span><b>${s.name}</b><small>${noteOf(s, cls)}</small></span></button>`).join('')}</div>
+    <div class="paths-det"><b>${sel.name}</b> <span class="mut">${noteOf(sel, cls)}</span><br>${describe(sel)}</div>
+    <div class="paths-foot">${btn}</div></div>`;
 }
 function compare(hid) {
   const cls = clsOf(S, hid), h = S.heroes[hid], mine = pathOf(h), open = S.lvl >= PATH.level, fee = mine ? pathFee(S.lvl, h) : 0;
   const head = mine ? `<b>Yol değiştir</b> <span class="mut">Bu değişiklik: <b>${feeText(fee)}</b>. Öbür uzmanlığın ağacına verdiğin puanlar geri döner; eşyaların yerinde kalır.</span>`
     : open ? `<b>Uzmanlık yolunu seç</b> <span class="mut">İlk seçim bedelsizdir; sonradan değiştirilebilir.</span>`
     : `<b>Uzmanlık yolu ${PATH.level}. seviyede seçilir</b> <span class="mut">${CLASSES[cls].name} sınıfının iki yolu aşağıda; şimdiden inceleyebilirsin.</span>`;
-  return `<div class="yhead cmp"><div class="grow">${head}<br><span class="mut">Bir basamağa dokun: iki yolun o basamaktaki yeteneği yan yana açılır.</span></div>${mine ? '<button class="btn sm" data-a="pathBack">Vazgeç</button>' : ''}</div>
-    <div class="ycmp">${pathsOf(cls).map(k => card(hid, k, mine, open)).join('')}</div>`;
+  return `<div class="paths-head cmp"><div class="paths-text">${head}<br><span class="mut">Bir basamağa dokun: iki yolun o basamaktaki yeteneği yan yana açılır.</span></div>${mine ? '<button class="change" data-a="pathBack">Vazgeç</button>' : ''}</div>
+    <div class="paths-cmp">${pathsOf(cls).map(k => card(hid, k, mine, open)).join('')}</div>`;
 }
 
 // ---------- Yol ağacı ----------
@@ -73,15 +73,15 @@ function tree(hid, k) {
   const P = PATHS[k], h = S.heroes[hid], cls = P.cls, open = unlockedSkills(S, hid), list = pathSkills(k), fee = pathFee(S.lvl, h);
   const node = S2 => {
     const ok = open.includes(S2.id), on = h.act.includes(S2.id) || h.ppas === S2.id;
-    return `<div class="ystep ${ok ? 'ok' : 'lock'} ${on ? 'on' : ''} ${S2.type === 'passive' ? 'pas' : ''} ${S2.pm ? 'pm' : ''}"><span class="ylv">${S2.pm ? 'Usta' : `${(S2.req ?? S2.plv)} puan`}</span>
-      <button class="node ${ok ? '' : 'lock'} ${on ? 'on' : ''}" data-a="skill" data-id="${S2.id}">${yico(S2)}<span><b>${S2.name}</b>${describe(S2)}</span><small>${on ? 'Düzende' : ok ? 'Açık' : `${ri('lock')}${needOf(S2, cls)}`}</small></button></div>`;
+    return `<div class="paths-step ${ok ? 'ok' : 'lock'} ${on ? 'on' : ''} ${S2.type === 'passive' ? 'pas' : ''} ${S2.pm ? 'pm' : ''}"><span class="paths-lv">${S2.pm ? 'Usta' : `${(S2.req ?? S2.plv)} puan`}</span>
+      <button class="paths-node ${ok ? '' : 'lock'} ${on ? 'on' : ''}" data-a="skill" data-id="${S2.id}">${yico(S2)}<span><b>${S2.name}</b>${describe(S2)}</span><small>${on ? 'Düzende' : ok ? 'Açık' : `${ri('lock')}${needOf(S2, cls)}`}</small></button></div>`;
   };
   const act = list.filter(s => s.type === 'active'), pas = list.filter(s => s.type === 'passive'), nOpen = list.filter(s => open.includes(s.id)).length;
-  return `<div class="yhead">${yrozet(k)}<div class="grow"><b>${P.name}</b><span class="chip">${P.role}</span><span class="chip cnt">${nOpen}/${list.length} açık</span><span class="chip">${TREES[P.tree].name} ağacı: ${specPoints(h)} puan</span><br><span class="mut">${P.desc}</span>
-      <div class="chips yuses"><span class="chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="chip">${u}</span>`).join('')}</div></div>
-      <button class="btn sm" data-a="pathChange">Yol değiştir<small>${feeText(fee)}</small></button></div>
-    <div class="ywrap"><div class="ytree"><div class="ycol"><h4>Aktif yetenekler <span>düzende ${LOADOUT_ACTIVES} aktif yuva</span></h4>${act.map(node).join('')}</div>
-      <div class="ycol"><h4>Pasifler <span>açılınca hep etkin</span></h4>${pas.map(node).join('')}</div></div></div>`;
+  return `<div class="paths-head">${yrozet(k)}<div class="paths-text"><b>${P.name}</b><span class="paths-chip">${P.role}</span><span class="paths-chip cnt">${nOpen}/${list.length} açık</span><span class="paths-chip">${TREES[P.tree].name} ağacı: ${specPoints(h)} puan</span><br><span class="mut">${P.desc}</span>
+      <div class="paths-uses"><span class="paths-chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="paths-chip">${u}</span>`).join('')}</div></div>
+      <button class="change" data-a="pathChange">Yol değiştir<small>${feeText(fee)}</small></button></div>
+    <div class="paths-wrap"><div class="paths-tree"><div class="paths-col"><h4>Aktif yetenekler <span>düzende ${LOADOUT_ACTIVES} aktif yuva</span></h4>${act.map(node).join('')}</div>
+      <div class="paths-col"><h4>Pasifler <span>açılınca hep etkin</span></h4>${pas.map(node).join('')}</div></div></div>`;
 }
 
 // Yetenek görünümünün "Uzmanlık yolu" bölümü
@@ -91,7 +91,19 @@ export function pathPanel(hid) {
   return mine && YV.change !== hid ? tree(hid, mine) : compare(hid);
 }
 
-ACT.pathRow = d => { YV.row = +d.i || 0; redraw(); };
+ACT.pathRow = d => {
+  const scroll = [...document.querySelectorAll('.paths-rows')].map(el=>el.scrollLeft);
+  YV.row = +d.i || 0;
+  redraw();
+  document.querySelectorAll('.paths-rows').forEach((el,i)=>{
+    el.scrollLeft = scroll[i] || 0;
+    const selected = el.querySelector('[aria-pressed=true]');
+    if (!selected) return;
+    const left = selected.offsetLeft, right = left + selected.offsetWidth;
+    if (el.scrollLeft > left) el.scrollLeft = left;
+    else if (right > el.scrollLeft + el.clientWidth) el.scrollLeft = right - el.clientWidth;
+  });
+};
 ACT.pathChange = () => { YV.change = mainId(S); redraw(); };
 ACT.pathBack = () => { YV.change = null; redraw(); };
 // Seçim / değişiklik onayı: bedel ve sonraki değişikliğin bedeli aynı işlevden (pathFee) gösterilir

@@ -60,7 +60,7 @@ function renderParty(tab) {
   const st0 = heroStats(S, hid), P0 = pathOf(S.heroes[hid]), CI = { warrior: 'atk', rogue: 'crit', priest: 'hp', mage: 'mag' }[clsOf(S, hid)] || 'atk';
   const head = `<div class="chx-band"><span class="chx-crest">${ri(CI)}</span><div class="chx-id"><small>${esc(C.name)}${P0 && PATHS[P0] ? ` · ${esc(PATHS[P0].role)}` : ''}</small><b>${esc(S.name)}</b></div>
     <div class="chx-pills"><span><small>Seviye</small><b>${S.lvl}</b></span><span><small>Güç</small><b>${fmt(power(st0))}</b></span><span><small>Eşya Sv.</small><b>${heroItemLevel(S, hid)}</b></span></div></div>`;
-  if (PV.sub === 'skill') return (PV.sk[hid] || (pathPending(hid) ? 'path' : 'tree')) === 'tree' ? ytView(hid) : `<div class="chx">${head}${partySkill(hid)}</div>`;
+  if (PV.sub === 'skill') return (PV.sk[hid] || (pathPending(hid) ? 'path' : 'tree')) === 'tree' ? ytView(hid) : partySkill(hid);
   if (PV.sub === 'unvan') return `<div class="chx chx-unvan">${head}${hooks.titlesHtml?.() || ''}</div>`;
   return kxView(hid); // eski görünüm (doll + partyEq/partyStat) yedek olarak duruyor
 }
@@ -93,29 +93,21 @@ ACT.unequip = d => doAct('item.unequip', { hero: HID(), slot: d.s });
 // Yetenek ikonu: yeteneğe özel ikon (skill-icons.js) varsa o, yoksa tür ikonu (pasif / animasyon türü)
 export const sico = S2 => `<span class="sico ${S2.type === 'passive' ? 'pas' : ''}">${skillIcon(S2.id) || svg(S2.type === 'passive' ? 'passive' : S2.anim)}</span>`;
 function partySkill(hid) {
-  const cls = clsOf(S, hid), h = S.heroes[hid], open = unlockedSkills(S, hid), free = skillPointsFree(S, hid), mine = S.lvl >= PATH.level ? pathOf(h) : null, trees = specTrees(cls, mine);
-  const node = (S2, need) => {
-    const ok = open.includes(S2.id), on = h.act.includes(S2.id) || h.pas === S2.id;
-    return `<button class="node ${ok ? '' : 'lock'} ${on ? 'on' : ''}" data-a="skill" data-id="${S2.id}">${sico(S2)}<span><b>${S2.name}${S2.type === 'passive' ? ' · pasif' : ''}</b>${describe(S2)}</span><small>${need}</small></button>`;
-  };
-  const slot = (id, label) => { const S2 = SKILLS[id]; return `<div>${S2 ? sico(S2) : `<span class="sico" style="opacity:.35">${svg('lock')}</span>`}<span>${S2 ? S2.name : label}</span></div>`; };
-  const starters = classSkills(cls).filter(s => s.lvl && !s.hidden);
-  // Görünüm: yol seçimi bekleyen kahramanda ilk açılışta "Uzmanlık yolu", yoksa en son bakılan
-  const view = PV.sk[hid] || (pathPending(hid) ? 'path' : 'tree');
-  const top = `<p><b>Savaş düzeni</b> <span class="mut">1 temel + ${LOADOUT_ACTIVES} aktif. Açık bir yeteneğe dokunarak ekle ya da çıkar. Açık pasiflerin hepsi her zaman etkindir.</span></p>
-    <div class="load yload">${slot(BASIC[cls])}${Array.from({ length: LOADOUT_ACTIVES }, (_, i) => slot(h.act[i], 'Boş aktif')).join('')}</div>
-    <div class="sub ysub"><button data-a="skv" data-id="tree" class="${view === 'tree' ? 'on' : ''}">${ri('skills')}Ağaçlar${free ? ` (${free})` : ''}</button><button data-a="skv" data-id="path" class="${view === 'path' ? 'on' : ''}">${ri('star')}Uzmanlık yolu${pathPending(hid) ? ' <i class="ydot"></i>' : ''}</button></div>`;
-  if (view === 'path') return top + pathPanel(hid);
-  return `${top}
-    <div class="sub"><b>Yetenek puanı: ${free}</b><span class="sp"></span><button data-a="skillReset">${rsLabel('skill')}</button></div>
-    ${S.lvl < SKILL_POINTS_FROM_LEVEL ? `<div class="hint">Yetenek ağaçları ${SKILL_POINTS_FROM_LEVEL}. seviyede açılır: o seviyede uzmanlığını seçersin, sonra her seviye ${SKILL_POINTS_PER_LEVEL} puan verir. Puanı uzmanlığının ağacına ya da ortak ağaca verirsin; uzmanlık ağacındaki puan yolun yeteneklerini de açar. Bir ağaç ${TREE_MAX} puana kadar doldurulur.</div>` : ''}
-    <div class="tree"><h4>Başlangıç yetenekleri</h4>${starters.map(s => node(s, `Sv. ${s.lvl}`)).join('')}</div>
-    ${S.lvl >= PATH.level && !mine ? `<div class="hint">${ri('star')} <b>Uzmanlığını seç</b>: sınıfının iki uzmanlığından birini seçince o uzmanlığın ağacı açılır (Uzmanlık yolu sekmesi). Ortak ağaca şimdiden puan verebilirsin.</div>` : ''}
-    <div class="trees" style="margin-top:6px">${treeOf(cls).map(t => { const ok = trees.includes(t.key), own = pathsOf(cls).find(k => PATHS[k].tree === t.key), lab = own ? `${PATHS[own].role} uzmanlığı` : 'Ortak ağaç';
-      if (!ok) return `<div class="tree lock" style="opacity:.55"><h4>${t.name}<span>${lab}</span></h4><p class="mut">${t.desc}</p><div class="hint">${ri('lock')} ${own ? `Yalnızca ${PATHS[own].role} (${PATHS[own].name}) uzmanlığında açılır.` : `${PATH.level}. seviyede açılır.`}</div></div>`;
-      return `<div class="tree"><h4>${t.name}<span>${lab} · ${h.tree[t.key] || 0}/${TREE_MAX}</span></h4><p class="mut">${t.desc}</p>
-      <div class="sub"><button data-a="tp" data-t="${t.key}" data-n="1" ${free >= 1 ? '' : 'disabled'}>+1</button><button data-a="tp" data-t="${t.key}" data-n="5" ${free >= 5 ? '' : 'disabled'}>+5</button><button data-a="tp" data-t="${t.key}" data-n="${Math.min(free, TREE_MAX - (h.tree[t.key] || 0))}" ${free >= 1 ? '' : 'disabled'}>Hepsi</button></div>
-      ${treeSkills(t.key).map(s2 => node(s2, `${s2.req} puan`)).join('')}</div>`; }).join('')}</div>`;
+  const cls = clsOf(S,hid), h = S.heroes[hid], free = skillPointsFree(S,hid);
+  const ids = [BASIC[cls], ...Array.from({length:LOADOUT_ACTIVES},(_,i) => h.act[i])];
+  const slots = ids.map(id => {
+    const skill = SKILLS[id];
+    return `<span title="${skill ? esc(skill.name) : 'Boş aktif'}">${skill ? sico(skill) : svg('lock')}</span>`;
+  }).join('');
+  return `<div class="specialization">
+    <div class="paths-nav">
+      <button data-a="skv" data-id="tree">${ri('skills')}Ağaçlar${free ? ` (${free})` : ''}</button>
+      <b>${esc(CLASSES[cls].name)} · Sv. ${S.lvl}</b>
+      <div class="paths-load" aria-label="Savaş düzeni">${slots}</div>
+    </div>
+    ${pathPanel(hid)}
+    <div class="paths-tip"><b>Savaş düzeni</b> 1 temel + ${LOADOUT_ACTIVES} aktif. Açık bir yeteneğe dokunarak ekle ya da çıkar. Açık pasiflerin hepsi her zaman etkindir.</div>
+  </div>`;
 }
 ACT.skv = d => { PV.sk[HID()] = d.id === 'path' ? 'path' : 'tree'; redraw(); };
 ACT.tp = d => +d.n > 0 && doAct('skill.add', { hero: HID(), tree: d.t, n: +d.n });
