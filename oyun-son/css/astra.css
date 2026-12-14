@@ -304,6 +304,16 @@ html body #game #gvlock {z-index:2147483647!important}
  }
  html.k11 #chatbar .cb-in button.cb-b {font-size:20px!important;position:relative!important;isolation:isolate}
  html.k11 #chatbar .cb-in .gi {width:22px;height:22px}
+ @container chat (width >= 340px) {
+  html.k11 #chatbar .cb-msgs {justify-content:start!important;padding-top:1%!important}
+  html.k11 #chatbar .cb-msgs .mut {font-weight:400!important;color:#e6ddc8!important}
+  html.k11 #chatbar .cb-in {background:transparent!important;flex-direction:row-reverse}
+  html.k11 #chatbar #cbtext {background:transparent!important;padding:0 2%!important}
+  html.k11 #chatbar #cbtext::placeholder {color:#a19888!important;font-weight:400!important}
+  html.k11 #chatbar .cb-emo {order:-1}
+  html.k11 #chatbar .cb-in button.cb-emo {color:transparent!important;text-shadow:none!important}
+  html.k11 #chatbar button.cb-min {background:transparent!important}
+ }
  html.k11 #chatbar :focus-visible {outline:2px solid #ffdc91!important;outline-offset:-3px}
  @container chat (width < 340px) {
   html.k11 #chatbar .cb-in {display:none!important}
@@ -548,13 +558,13 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 #game #win #page .supply:not([data-stock=seal]) .kv-ico {display:none!important}
 #game #win #page .supply .kv-ico {width:80%!important;height:80%!important;margin:0!important}
 #game #win #page .supply-info {color:#ffde91;min-height:44px;min-width:44px;background:none;border:none;text-decoration:underline;padding:0}
-#game #win #page :is(.supply,.membership)>.btn {
+#game #win #page :is(.supply,.tier-action)>.btn {
  grid-column:1 / -1;width:100%;height:auto!important;min-height:44px!important;white-space:normal!important;
  font:700 max(11px,1em) Inter,serif!important;letter-spacing:normal!important;
  background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;
  border:0!important;padding:4px!important;color:#fff1c8!important;text-shadow:0 1px 3px black
 }
-#game #win #page :is(.supply,.membership)>.btn:disabled {background-image:var(--r-buton_devre_disi_v12_9slice)!important;opacity:.85!important;color:#ded7c7!important}
+#game #win #page :is(.supply,.tier-action)>.btn:disabled {background-image:var(--r-buton_devre_disi_v12_9slice)!important;opacity:.85!important;color:#ded7c7!important}
 #game #win #page .membership {
  display:flex;flex-direction:column;gap:5px;
  background:linear-gradient(160deg,var(--shade),#0f0d13 76%);text-align:center
@@ -592,10 +602,8 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  #game #modal .zafer .p25r-arma::after {background-image:var(--a-ui_loot_burst)}
  @keyframes treasure {0%{scale:.27;opacity:0}28%{scale:.96;opacity:.95}100%{scale:1.4;opacity:0}}
 }
-#game #win #page .membership ul {max-height:clamp(68px,calc(var(--lh) - 330px),400px);min-height:60px;overscroll-behavior:auto;touch-action:pan-y}
-#game #win #page .membership>.btn {position:sticky;bottom:0}
 #game #win #page .membership .dues {font-size:max(11px,.92em)}
-#game #win #page .membership button[data-a=shop] {background-image:var(--a-ui_halk_btn_secondary_muted)!important}
+#game #win #page .membership .tier-action button[data-a=shop] {background-image:var(--a-ui_halk_btn_secondary_muted)!important}
 /* Anlatıcı, konuşma şeridi ve iki öğretici sonuç kartı */
 @layer astra {
  html.r4-astra #tut :is(.tbub,.tcard) {
@@ -653,9 +661,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  html.r4-astra #page :is(.ivinfo,.mq-det,.kx-stats) {
   border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 9px stretch!important
  }
- html.r4-astra #page .membership {
-  background:linear-gradient(160deg,color-mix(in srgb,var(--shade) 85%,transparent),transparent 70%),var(--a-ui_halk_panel_center_tile_512) center/320px!important
- }
+
  html.r4-astra #hud .realm .r-prem {
   background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;
   text-shadow:0 1px 2px black!important
@@ -720,4 +726,115 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  }
  html.k11 #chatbar .cb-in .emopick {width:min(434px,100%)!important}
  html.k11 #game .emopick button {min-width:44px!important;min-height:44px!important;justify-self:center}
+}
+
+/* Üç üyeliğin aynı avantajları tek kaydırma alanında yan yana kalır. */
+#game #win #page .memberships {
+ grid-template-rows:auto repeat(9,auto) auto;row-gap:0;align-items:stretch;
+ max-height:max(195px,calc(var(--lh)*.64));overflow:auto;scrollbar-width:thin;
+ scrollbar-color:#b4935f #17120e;isolation:isolate
+}
+#game #win #page .membership {
+ grid-row:1 / -1;display:grid;grid-template-rows:subgrid;
+ padding:0;gap:0;overflow:visible;border-color:var(--hue);
+ background:var(--a-ui_halk_panel_center_tile_512) center/280px;
+}
+#game #win #page .membership :is(.tier-head,.tier-action) {
+ position:sticky;z-index:2;padding:4px 6px;background:var(--a-derin) var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat;
+ display:flex;flex-direction:column;justify-content:center
+}
+#game #win #page .tier-head {top:0;border-bottom:1px solid var(--hue)}
+#game #win #page .tier-head h4 i {width:clamp(28px,5cqw,66px)}
+#game #win #page .tier-action {bottom:0;border-top:1px solid var(--hue);justify-content:flex-start}
+#game #win #page .tier-action .warn {display:block;line-height:1.2;padding:1px}
+#game #win #page .membership ul {
+ display:grid;grid-row:2 / -2;grid-template-rows:subgrid;overflow:visible;
+ border:0;max-height:none;margin:0;padding:0;list-style:none;line-height:1.2
+}
+#game #win #page .membership li {
+ display:block;padding:.52em .6em .52em 2.25em;position:relative;
+ border-bottom:1px solid #d5ba782e;color:var(--a-yazi);align-content:center
+}
+#game #win #page .membership li:nth-child(odd) {background:#0002}
+#game #win #page .membership li::before {
+ content:'';position:absolute;top:50%;left:.35em;translate:0 -50%;
+ width:1.55em;height:1.55em;background:var(--bonus) center/contain no-repeat
+}
+.membership li:nth-child(1) {--bonus:var(--a-ikon-xp-kalkani_256)}
+.membership li:nth-child(2) {--bonus:var(--r-ikon_akce_v11)}
+.membership li:nth-child(3) {--bonus:var(--a-simge-canta_256)}
+.membership li:nth-child(4) {--bonus:var(--a-ikon-kulce_256)}
+.membership li:nth-child(5) {--bonus:var(--a-simge-kervan_256)}
+.membership li:nth-child(6) {--bonus:var(--a-icon_arena_meydan_256)}
+.membership li:nth-child(7) {--bonus:var(--a-simge-diyar-haritasi_256)}
+.membership li:nth-child(8) {--bonus:var(--a-simge-savas_256)}
+.membership li:nth-child(9) {--bonus:var(--a-simge-etkinlik_256)}
+@layer astra {
+ html.r4-astra #win[data-scr=canta] :is(.ivmain,.ivg,.ivside,.ivbody,.ivhead,.ivalt) {
+  background:transparent!important;border-image:none!important;box-shadow:none!important
+ }
+ html.r4-astra #win[data-scr=canta] .ivmain {
+  background:var(--a-ui_halk_panel_center_tile_512) center/300px!important
+ }
+ html.r4-astra #win[data-scr=canta] .ivg {
+  grid-template-columns:repeat(auto-fill,minmax(clamp(44px,11cqw,86px),1fr))!important;
+  grid-auto-rows:auto!important;gap:3px!important;align-content:start!important;
+  overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:#af8b4d #120f0a
+ }
+ html.r4-astra #win[data-scr=canta] .ivg>.ivc {
+  aspect-ratio:1!important;min-height:44px!important;min-width:44px!important;
+  width:100%!important;height:auto!important
+ }
+ html.r4-astra #win[data-scr=canta] .ivc.sel {outline:2px solid var(--a-altin)!important;outline-offset:-3px}
+ html.r4-astra #win[data-scr=canta] .ivc.nil {opacity:1!important;filter:none!important}
+ html.r4-astra #win[data-scr=canta] .ivinfo :is(.sbx,.stx,.cmpl) {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  padding:7px 10px!important;border:0!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #win[data-scr=canta] .ivinfo .esx {overscroll-behavior:contain;scrollbar-width:thin}
+ html.r4-astra #win[data-scr=canta] .ivinfo .ivhead .ico.lg {
+  width:clamp(48px,6vw,104px)!important;height:clamp(48px,6vw,104px)!important
+ }
+ html.r4-astra #win[data-scr=canta] .ivacts button {min-height:44px!important}
+}
+@layer astra {
+ html.r4-astra #win .frame:has(.memberships) {
+  height:97%!important;max-height:97%!important;width:min(92%,1060px)!important
+ }
+ html.r4-astra #win #page:has(>.memberships) {
+  container:offer / size!important;min-height:0!important;flex:1!important;
+  overflow-y:auto!important;padding-block:4px!important
+ }
+ html.r4-astra #win #page:has(>.memberships)>.hint {
+  padding:3px 10px!important;margin:0!important;min-height:0!important;
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  font-size:max(11px,1em)!important;line-height:1.2!important
+ }
+ html.r4-astra #win #page .memberships {
+  max-height:max(164px,calc(100cqh - 2em - 20px))!important;
+  margin-block:4px!important;overscroll-behavior:auto;touch-action:pan-y
+ }
+ html.r4-astra #win #page .membership .tier-action {justify-content:flex-start!important}
+ html.r4-astra #win #page .membership .tier-action .btn {margin:0!important;min-height:44px!important}
+ html.r4-astra #win #page .membership li {font-size:max(11px,1em)!important}
+ @container offer (height < 225px) {
+  html.r4-astra #win #page .membership .tier-head {padding:2px!important}
+  html.r4-astra #win #page .membership .tier-head i {width:24px!important}
+  html.r4-astra #win #page .membership .tier-action {padding:1px 3px!important}
+  html.r4-astra #win #page .membership .dues {font-size:11px!important}
+ }
+ html.r4-astra #win[data-scr=canta] .ivmain {container:pouch / size!important}
+ html.r4-astra #win[data-scr=canta] .ivf {overflow-x:auto!important;scrollbar-width:none;touch-action:pan-x}
+ @container pouch (width < 310px) {
+  html.r4-astra #win[data-scr=canta] .ivalt {
+   display:grid!important;grid-template-columns:minmax(48px,1fr) 1.12fr 1.4fr!important;
+   padding:0!important;gap:2px!important
+  }
+  html.r4-astra #win[data-scr=canta] .ivalt :is(.ivsay,.btn) {
+   width:100%!important;min-width:44px!important;white-space:normal!important;
+   font:600 11px/1.1 "K11 Sans",Arial,sans-serif!important;text-align:center!important;
+   padding:1px 3px!important;justify-content:center!important;align-content:center!important
+  }
+  html.r4-astra #win[data-scr=canta] .ivalt :is(.ri,svg) {display:none!important}
+ }
 }

@@ -19,7 +19,7 @@ const heroName = id => S.heroes[id]?.name || CLASSES[clsOf(S, id)]?.name || id;
 // fill: ızgarayı bu kadar yuvaya boş kutularla tamamla (çanta sığası) · note: yuvanın altına küçük yazı (ör. toz değeri)
 export function invGrid(items, { act, sel = null, fill = 0, note = null, empty = 'Burada eşya yok.' } = {}) {
   const eq = equippedIds(S), isSel = id => (sel instanceof Set ? sel.has(id) : sel === id);
-  const cells = items.map(x => `<button class="ivc ${isSel(x.id) ? 'sel' : ''} ${eq.has(x.id) ? 'eq' : ''}" data-a="${act}" data-id="${x.id}" title="${esc(itemName(x))}" aria-label="${esc(itemName(x))}">${ico(x)}${eq.has(x.id) ? '<i class="ivq" title="Kuşanılı">E</i>' : ''}${gridBadges(x)}${note ? `<small>${note(x)}</small>` : ''}</button>`);
+  const cells = items.map(x => `<button class="ivc ${isSel(x.id) ? 'sel' : ''} ${eq.has(x.id) ? 'eq' : ''}" data-a="${act}" aria-pressed="${isSel(x.id)}" data-id="${x.id}" title="${esc(itemName(x))}" aria-label="${esc(itemName(x))}">${ico(x)}${eq.has(x.id) ? '<i class="ivq" title="Kuşanılı">E</i>' : ''}${gridBadges(x)}${note ? `<small>${note(x)}</small>` : ''}</button>`);
   for (let i = items.length; i < fill; i++) cells.push('<span class="ivc nil"></span>');
   return cells.length ? `<div class="ivg">${cells.join('')}</div>` : `<p class="mut">${empty}</p>`;
 }
@@ -52,19 +52,30 @@ const BAG_F = [['all', 'Hepsi', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Z
 const passes = (x, f, eq) => f === 'all' || (f === 'free' ? !eq.has(x.id) : f === 'eq' ? eq.has(x.id) : (itemBase(x.b).kind === f || (f === 'weapon' && itemBase(x.b).kind === 'shield')));
 function bagHtml() {
   const eq = equippedIds(S), list = bagSort(S.items.filter(x => passes(x, BAGV.f, eq)));
-  if (!S.items.some(x => x.id === BAGV.sel)) BAGV.sel = list[0]?.id ?? null;
+  if (!list.some(x => x.id === BAGV.sel)) BAGV.sel = list[0]?.id ?? null;
   const it = S.items.find(x => x.id === BAGV.sel), free = it && !eq.has(it.id);
   const acts = it ? `<button class="btn sm green" data-a="bagGo" data-to="party">Kuşan</button><button class="btn sm" data-a="bagGo" data-to="anvil">Örs'te bas</button>${free ? `${it.nt ? '' : '<button class="btn sm" data-a="bagGo" data-to="market">Pazara koy</button>'}<button class="btn sm" data-a="bagOne" data-op="dismantle">Parçala</button><button class="btn sm red" data-a="bagOne" data-op="sell">Sat</button>` : ''}` : '';
   const full = S.items.length >= BAG_LIMIT;
   return `<div class="ivbag"><div class="ivside">${itemCard(it, acts, cmpWith(it))}</div>
     <div class="ivmain">${full ? '<div class="ivtop"><span class="mut">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</span></div>' : ''}
-      <div class="sub ivf">${BAG_F.map(([k, n, ic]) => `<button data-a="bagF" data-id="${k}" class="${BAGV.f === k ? 'on' : ''}">${ri(ic)}${n}</button>`).join('')}</div>
+      <div class="sub ivf">${BAG_F.map(([k, n, ic]) => `<button data-a="bagF" aria-pressed="${BAGV.f === k}" data-id="${k}" class="${BAGV.f === k ? 'on' : ''}">${ri(ic)}${n}</button>`).join('')}</div>
       ${invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0, empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' })}
       <div class="ivalt"><b class="ivsay${full ? ' warn' : ''}">${ri('bag')} ${S.items.length}/${BAG_LIMIT} Yuva</b><button class="btn sm ivsrt" data-a="bagSrt">${ri('list')}Sırala: ${BAG_SRT.find(x => x[0] === BAGV.srt)[1]}</button><button class="btn sm ivbulk" data-a="breakWin">${ri('shatter')}Toplu sat / parçala</button></div></div></div>`;
 }
-const redrawBag = () => { const pg = $('#page'); if (pg) { const y = pg.querySelector('.ivmain')?.scrollTop || 0; pg.innerHTML = bagHtml(); const m = pg.querySelector('.ivmain'); if (m) m.scrollTop = y; } };
+// Eşya seçiminde kaydırılan alan ızgaradır. Yeni filtre her zaman en baştan açılır.
+function redrawBag(reset = false) {
+  const page = $('#page');
+  if (!page) return;
+  const grid = page.querySelector('.ivmain .ivg');
+  const offset = reset ? 0 : grid?.scrollTop || 0;
+  const filters = page.querySelector('.ivf')?.scrollLeft || 0;
+  page.innerHTML = bagHtml();
+  const next = page.querySelector('.ivmain .ivg');
+  if (next) next.scrollTop = offset;
+  page.querySelector('.ivf').scrollLeft = filters;
+}
 ACT.bag = () => openWin({ title: 'Çanta', scr: 'canta', render: bagHtml });
-ACT.bagF = d => { BAGV.f = d.id; redrawBag(); };
+ACT.bagF = d => { BAGV.f = d.id; redrawBag(true); };
 ACT.bagSrt = () => { const i = BAG_SRT.findIndex(x => x[0] === BAGV.srt); BAGV.srt = BAG_SRT[(i + 1) % BAG_SRT.length][0]; redrawBag(); };
 ACT.bagPick = d => { BAGV.sel = +d.id; redrawBag(); };
 // Eşyayı ilgili ekranda seçili açar
