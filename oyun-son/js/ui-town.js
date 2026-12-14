@@ -166,7 +166,7 @@ const tutorialBuy = () => !!(S.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'merc
 ACT.market = d => {
   if (d?.tab === 'tuccar' || tutorialBuy()) return ACT.tuccar();
   if (d?.sub) MV.sub = d.sub;
-  openWin({ title: PZ_TITLE, load: async () => locked('market') ? null : MV.sub === 'buy' ? run('market.list') : MV.sub === 'mine' ? run('market.mine') : null, render: pazarPage });
+  openWin({ title: PZ_TITLE, load: async () => locked('market') ? null : MV.sub === 'buy' ? run('market.list') : MV.sub === 'mine' ? run('market.mine') : null, render: () => `<section class="social-room trade-house" data-trade="${MV.sub}">${pazarPage()}</section>` });
 };
 ACT.pazar = () => ACT.market({ tab: 'pazar' });
 // Tüccar penceresi: Silahlar · Zırhlar · Erzak · Tüccara sat. Öğreticideki ilk alım Tüccar Halvor penceresinde (ui-ogretici.js)
@@ -196,7 +196,7 @@ ACT.marketRar = d => { MV.rar = d.k; MV.pg = 0; redraw(); };
 ACT.marketCls = d => { MV.cls = d.k; MV.pg = 0; redraw(); };
 ACT.marketSort = d => { MV.sort = d.k; MV.pg = 0; redraw(); };
 // B3 (P35 Pazar): satın al listesinde satır seçimi ve sayfa (yalnız görünüm; alım yine marketBuy)
-ACT.pzSec = d => { MV.bsel = +d.id; pzTabloYenile(); };
+ACT.pzSec = d => { MV.bsel = d.id; pzTabloYenile(); };
 ACT.pzSayfa = d => { MV.pg = Math.max(0, +d.pg || 0); MV.bsel = null; pzTabloYenile(); };
 ACT.marketPick = d => { MV.sel = +d.id; redraw(); };
 ACT.pzSet = d => { const el = $('#mprice'); if (el) { el.value = d.v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
@@ -218,10 +218,10 @@ const pzRows = all => {
   }).sort((a, b) => MV.sort === 'lo' ? a.price - b.price : MV.sort === 'hi' ? b.price - a.price : b.exp - a.exp);
 };
 // B3 (P35-031/032 Pazar): sütun başlıklı ilan tablosu + sayfalama + sağda "Seçili Eşya" paneli. Satır sayısı ekran yüksekliğine göre (tam satır).
-// B3 T5: ilk çizimde tahmin; çizimden sonra gövde yüksekliği ölçülür ve tam satır sayısına (44 px satır + 2 px ara) yuvarlanır (pzOlc)
+// B3 T5: ilk çizimde tahmin; çizimden sonra gövde yüksekliği ölçülür ve tam satır sayısına (en az 44 px satır + 2 px ara) yuvarlanır (pzOlc)
 let PZN = 0;
 const pzPer = () => PZN || (innerHeight < 390 ? 3 : innerHeight < 470 ? 4 : 6);
-const pzOlc = () => { const b = document.querySelector('#win #pzlist.pz-tbody'); if (!b || !b.clientHeight) return; const n = Math.max(1, Math.floor((b.clientHeight - 2) / 46)); if (n !== pzPer()) { PZN = n; pzTabloYenile(); } };
+const pzOlc = () => { const b = document.querySelector('#win #pzlist.pz-tbody'); if (!b || !b.clientHeight) return; const n = Math.max(1, Math.min(6, Math.floor((b.clientHeight - 2) / Math.max(46, Math.min(innerHeight, innerWidth) * .127)))); if (n !== pzPer()) { PZN = n; pzTabloYenile(); } };
 function pzStatRows(it) {
   return Object.entries(mainStats(it)).map(([k, v]) => { const val = fmtStat(k, v), t = isCoef(k) ? `${STAT_LABEL[k]} ${val}` : statText({ [k]: v }, it), lb = t.endsWith(val) ? t.slice(0, -val.length).trim() : t;
     return `<div class="pz-sr"><span>${esc(lb)}</span><b>${t.endsWith(val) ? esc(val) : ''}</b></div>`; }).join('');
@@ -280,8 +280,8 @@ function pazarPage() {
   if (!D) return subs + loading;
   if (MV.sub === 'mine') return `${subs}<div class="hint">Yuva: ${D.used}/${D.slots}. Süresi dolan eşya çantana döner; satılanların akçesi <b>Posta</b>'ya düşer.</div>${D.listings.length ? `<div class="pz-grid">${D.listings.map(l => `<div class="pz-card g${gradeOf(l.item.b, l.item.g)}"><div class="pz-top">${ico(l.item, 'lg')}<div class="pz-nm">${itemLine(l.item)}</div></div><div class="pz-bd">${pzBadges(l.item)}</div><div class="pz-bot"><span class="mut">Kalan: ${clockText(l.exp - now())}</span><b class="price">${ri('akce')} ${fmt(l.price)}</b><button class="btn sm" data-a="marketCancel" data-id="${l.id}">Geri çek</button></div></div>`).join('')}</div>` : '<p class="mut">Açık ilanın yok.</p>'}`;
   const KIND = [['all', 'Tümü', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel']], RAR = [['all', 'Her nadirlik'], ['0', 'Standart'], ['1', 'Nadir'], ['2', 'Eşsiz']], T = pzTablo(D.listings);
-  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSel(MV.rar, RAR, 'marketRar', 'Nadirlik')}${pzSel(MV.cls, [['all', 'Her sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls', 'Sınıf')}<div class="pz-sayfa" id="pzsayfa" aria-label="Sayfa">${T.pager}</div>
-    <div class="pz-find"><input type="search" id="pzq" placeholder="Eşya ara…" value="${esc(MV.q)}" autocomplete="off">${pzSel(MV.sort, [['new', 'Yeni'], ['lo', 'Fiyat ↑'], ['hi', 'Fiyat ↓']], 'marketSort', 'Sıralama')}</div></div>
+  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSel(MV.kind, KIND, 'marketKind', 'Eşya türü')}${pzSel(MV.rar, RAR, 'marketRar', 'Nadirlik')}${pzSel(MV.cls, [['all', 'Her sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls', 'Sınıf')}<div class="pz-sayfa" id="pzsayfa" aria-label="Sayfa">${T.pager}</div>
+    <div class="pz-find"><input type="search" id="pzq" aria-label="Eşya ara" placeholder="Eşya ara…" value="${esc(MV.q)}" autocomplete="off">${pzSel(MV.sort, [['new', 'Yeni'], ['lo', 'Fiyat ↑'], ['hi', 'Fiyat ↓']], 'marketSort', 'Sıralama')}</div></div>
     <div id="pztablo" class="pz-tablo">${T.html}</div>`;
 }
 
