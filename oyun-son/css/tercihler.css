@@ -1,0 +1,198 @@
+/* R006 • Tercihler, kalite ve oyuncunun kendi karakteriyle önizleme */
+@layer astra {
+ html.hide-damage .float:is(.crit,.dmg,.dot) {visibility:hidden!important}
+ #game #win[data-scr=ayarlar]:not([hidden]) {
+  container:dial / size;position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  padding:0!important;overflow:hidden!important;zoom:1!important;transform:none!important;
+  --accent:#f9d190;--ink:#fff2d9;--metal:#b99a55;--metal2:#c2a059;--face:#1c202c;--base:#13151f;
+  --line:clamp(1px,.126cqw,3px);--round:max(5px,.55cqw);--letter:"Source Serif 4",Georgia,serif;
+  --txt:max(12px,1.03cqw);--help:max(11px,.88cqw);--pad:2.45cqw;
+  --trim:inset 0 0 0 2px #17171c,inset 0 0 0 3px #443d32,0 2px 4px #010105
+ }
+ html[data-faction=ocak] #game #win[data-scr=ayarlar]:not([hidden]) {--face:#281f27;--base:#171218;--metal:#ae7445}
+ #game #win[data-scr=ayarlar]>.scrim {background:#080a117d!important;backdrop-filter:none!important}
+ #game #win[data-scr=ayarlar]>.frame {
+  position:absolute!important;inset:max(9.11cqh,var(--sat,0px)) max(8.75cqw,var(--sar,0px)) max(8.333cqh,var(--sab,0px)) max(8.75cqw,var(--sal,0px))!important;
+  display:grid!important;grid-template-rows:max(44px,8.444cqh) minmax(0,1fr)!important;
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0 var(--pad) 5.889cqh!important;transform:none!important;translate:none!important;overflow:hidden!important;zoom:1!important;
+  background:linear-gradient(166deg,#151721fc,#0d0e15fd 69%)!important;color:var(--ink)!important;
+  border:var(--line) solid var(--metal2)!important;border-radius:var(--round)!important;box-shadow:var(--trim),0 10px 48px #020206cf!important;
+  font:500 var(--txt)/1.22 Roboto,Arial,sans-serif!important;text-shadow:0 1px 3px #000
+ }
+ #game #win[data-scr=ayarlar] :is(.frame,header,h2,.tabs,.wbody,.page,.row,.aypage,button)::before,
+ #game #win[data-scr=ayarlar] :is(.frame,header,h2,.tabs,.wbody,.page,.row,.aypage,button)::after,
+ #game #win[data-scr=ayarlar] header>:not(h2,.x),#game #win[data-scr=ayarlar] .tabs button>:not(span:last-child),#game #win[data-scr=ayarlar] .tabs button small,
+ #game #win[data-scr=ayarlar] .ay-gfx .row .med {display:none!important;content:none!important}
+ #game #win[data-scr=ayarlar]>.frame>header,#game #win[data-scr=ayarlar]>.frame>header h2,#game #win[data-scr=ayarlar] .wbody,#game #win[data-scr=ayarlar] nav.tabs,#game #win[data-scr=ayarlar] #page,#game #win[data-scr=ayarlar] .aypage {
+  position:static!important;inset:auto!important;float:none!important;transform:none!important;translate:none!important;zoom:1!important;
+  background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;clip-path:none!important;
+  margin:0!important;padding:0!important;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;
+  max-width:none!important;max-height:none!important;gap:0!important;animation:none!important
+ }
+ #game #win[data-scr=ayarlar]>.frame>header {position:relative!important;display:grid!important;place-items:center!important;padding-inline:44px!important}
+ #game #win[data-scr=ayarlar]>.frame>header h2 {
+  font:700 max(14px,1.55cqw)/1.1 var(--letter)!important;letter-spacing:.02em!important;
+  text-align:center!important;text-transform:uppercase!important;color:var(--accent)!important
+ }
+ #game #win[data-scr=ayarlar] .wbody {display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:max(44px,5.556cqh) minmax(0,1fr)!important;gap:4.11cqh!important}
+ #game #win[data-scr=ayarlar] nav.tabs {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr;gap:.63cqw!important;overflow:visible!important}
+ #game #win[data-scr=ayarlar] #page {display:block!important;overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c89955 #070709}
+ #game #win[data-scr=ayarlar] .aypage {display:block!important;overflow:visible!important}
+ #game #win[data-scr=ayarlar] .aypage.ay-gfx {display:grid!important;grid-template-rows:minmax(0,1fr) max(44px,6.667cqh)!important;height:100%!important;gap:5.78cqh!important}
+ #game #win[data-scr=ayarlar] .dial-options {display:grid;min-height:0;grid-auto-rows:minmax(max-content,1fr);gap:1.667cqh;overflow:auto;scrollbar-width:thin;scrollbar-color:#ab8d55 #0d0d10;overscroll-behavior:contain;padding:1px .186cqw}
+ #game #win[data-scr=ayarlar] .dial-options:has(.b3-gfx) {display:block}
+ #game #win[data-scr=ayarlar] .dial-actions {display:grid;grid-template-columns:1.13fr 1fr 1fr 1.28fr;gap:1.35cqw;min-height:0}
+ #game #win[data-scr=ayarlar] .aypage .row,#game #win[data-scr=ayarlar] .aypage button,#game #win[data-scr=ayarlar] nav.tabs button {
+  border:var(--line) solid var(--metal)!important;border-radius:var(--round)!important;
+  background:linear-gradient(var(--face),var(--base))!important;color:var(--ink)!important;
+  box-shadow:var(--trim)!important;text-shadow:0 1px 2px #000!important;letter-spacing:0!important;
+  font:600 var(--txt)/1.13 Roboto,Arial,sans-serif!important
+ }
+ #game #win[data-scr=ayarlar] button {
+  min-height:44px!important;min-width:44px!important;max-height:none!important;max-width:none!important;
+  margin:0!important;padding:3px .65em!important;white-space:normal!important;touch-action:manipulation;
+  position:relative!important;inset:auto!important;transform:none!important;zoom:1!important;cursor:pointer
+ }
+ #game #win[data-scr=ayarlar] button:disabled {opacity:.6!important;filter:grayscale(.9)!important;cursor:default}
+ #game #win[data-scr=ayarlar] button:is(:focus-visible,:active) {outline:2px solid #fff1b6!important;outline-offset:-3px;filter:brightness(1.25)}
+ #game #win[data-scr=ayarlar] header button.x {
+  position:absolute!important;inset:0 calc(var(--pad) * -.86) auto auto!important;height:100%!important;width:max(44px,4.2cqw)!important;
+  color:var(--accent)!important;background:none!important;border:none!important;box-shadow:none!important;font:700 max(17px,1.6cqw)/1 Arial!important
+ }
+ #game #win[data-scr=ayarlar] .tabs button,#game #win[data-scr=ayarlar] .dial-actions button {
+  width:auto!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  background:linear-gradient(#303543,#181b24)!important;overflow-wrap:anywhere;gap:0!important
+ }
+ #game #win[data-scr=ayarlar] .tabs button>span:last-child {font:inherit!important;color:inherit!important;text-transform:none!important;overflow:visible!important;white-space:normal!important}
+ #game #win[data-scr=ayarlar] .tabs button.on,#game #win[data-scr=ayarlar] .dial-actions button:first-child,#game #win[data-scr=ayarlar] .aypage button.on {background:linear-gradient(#bd8c3a,#643f0f)!important;border-color:var(--metal2)!important}
+ #game #win[data-scr=ayarlar] .dial-actions button {text-transform:uppercase}
+ #game #win[data-scr=ayarlar] .dial-actions button:last-child {margin-left:2.8cqw!important;background:linear-gradient(#85221c,#380605)!important}
+ #game #win[data-scr=ayarlar] .aypage .row {
+  display:flex!important;align-items:center!important;gap:1.33cqw!important;padding:1.35cqh 1.46cqw!important;
+  height:auto!important;min-height:max(56px,9.8cqh)!important;max-height:none!important;margin:0 0 1.6cqh!important;text-align:left!important
+ }
+ #game #win[data-scr=ayarlar] .ay-gfx .row {margin:0!important}
+ #game #win[data-scr=ayarlar] .aypage .grow {flex:1 1 0!important;min-width:0!important;overflow-wrap:anywhere}
+ #game #win[data-scr=ayarlar] .aypage .grow>b {font-size:max(13px,1.16cqw)!important;color:var(--accent)!important;line-height:1.2}
+ #game #win[data-scr=ayarlar] .aypage :is(.mut,small) {font:400 var(--help)/1.2 Roboto,Arial,sans-serif!important;color:#e2dacb!important}
+ #game #win[data-scr=ayarlar] .aypage .grow>.mut {display:inline-block;margin-top:.7cqh!important}
+ #game #win[data-scr=ayarlar] .aypage button.aytog {
+  flex:none;width:max(94px,10.65cqw)!important;height:max(44px,4.8cqh)!important;
+  border-color:#baae94!important;background:#0d1018!important;text-transform:uppercase!important;font-size:var(--help)!important
+ }
+ #game #win[data-scr=ayarlar] .aypage button.aytog[aria-pressed=true] {color:#95f0af!important;border-color:#79e79e!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-gfx {display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.6cqw}
+ #game #win[data-scr=ayarlar] .aypage .pa-gfx {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.7cqw!important}
+ #game #win[data-scr=ayarlar] .aypage .pa-opt {width:auto!important;height:auto!important;display:flex!important;flex-direction:column;align-items:start!important;text-align:left;gap:3px;padding:.6em!important}
+ #game #win[data-scr=ayarlar] .aypage .pa-opt:first-child {grid-column:1/-1}
+ #game #win[data-scr=ayarlar] .aypage .pa-opt b {color:var(--accent)!important;font-size:var(--txt)!important}
+ #game #win[data-scr=ayarlar] .aypage .pa-opt small {white-space:normal!important;display:block!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-onz {min-width:0!important;margin:0!important;display:flex!important;flex-direction:column;background:#0e1015!important;border:1px solid var(--metal)!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-onz-sahne {flex:1;min-height:120px!important;position:relative;overflow:hidden;background-size:cover}
+ #game #win[data-scr=ayarlar] .aypage .b3-onz-sahne img {position:absolute;bottom:0;height:96%;width:100%;object-fit:contain;left:0;transform:none!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-onz-cip {display:flex;flex-wrap:wrap;gap:.42em;padding:6px;font-size:var(--help)!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-onz-cip span {font-size:inherit!important}
+ #game #win[data-scr=ayarlar] .dial-options:has(.b3-gfx) .row {margin:1.3cqh 0!important}
+ @container dial (height < 620px) or (width < 950px) {
+  #game #win[data-scr=ayarlar]>.frame {--pad:1.4cqw;inset:max(3px,var(--sat,0px)) max(5px,var(--sar,0px)) max(3px,var(--sab,0px)) max(5px,var(--sal,0px))!important;padding-bottom:1.3cqh!important}
+  #game #win[data-scr=ayarlar] .wbody {gap:1.6cqh!important}
+  #game #win[data-scr=ayarlar] .aypage.ay-gfx {gap:1.55cqh!important}
+  #game #win[data-scr=ayarlar] .dial-options {gap:1cqh}
+  #game #win[data-scr=ayarlar] .aypage .row {padding:.94cqh 1.55cqw!important}
+  #game #win[data-scr=ayarlar] .tabs button,#game #win[data-scr=ayarlar] .dial-actions button {font-size:var(--help)!important;padding:2px!important}
+  #game #win[data-scr=ayarlar] .dial-actions {gap:.9cqw}
+  #game #win[data-scr=ayarlar] .dial-actions button:last-child {margin:0!important}
+ }
+}
+@layer astra {
+ #game #win[data-scr=ayarlar]>.scrim {background:linear-gradient(105deg,#11131bfa,#0e111ae6 65%,#0d1019fb)!important}
+ #game #win[data-scr=ayarlar] .dial-context {
+  display:flex;align-items:center;gap:1.35cqw;padding:0 2cqw;width:100%;height:9.11cqh;
+  box-shadow:0 4px 8px #0006;pointer-events:none;opacity:.58;
+  background:linear-gradient(120deg,#22232e,#0c0e12);border-bottom:2px solid #876945;
+  font:500 1.52cqw/1.1 Roboto,sans-serif;color:#ebd9b2
+ }
+ #game #win[data-scr=ayarlar] .dial-context>b {font:700 3.2cqw/.85 var(--letter);text-transform:uppercase;color:#e3c184;text-align:center;letter-spacing:.04em}
+ #game #win[data-scr=ayarlar] .dial-context small {display:block;font-size:.36em;letter-spacing:.32em}
+ #game #win[data-scr=ayarlar] .dial-context>strong {margin-right:auto;text-transform:uppercase}
+ #game #win[data-scr=ayarlar] .dial-context>span {border:1px solid #655544;border-radius:2em;padding:.22em .55em;display:flex;gap:.26em;align-items:center}
+ #game #win[data-scr=ayarlar] .dial-context i {width:1.45em;aspect-ratio:1;background:var(--crest) center/contain no-repeat}
+ #game #win[data-scr=ayarlar] .dial-context aside {
+  position:absolute;top:17%;left:1.7%;display:grid;gap:5.3cqh;color:#e4cd98
+ }
+ #game #win[data-scr=ayarlar] .dial-context aside span {display:flex;align-items:center;gap:1.1cqw}
+ #game #win[data-scr=ayarlar] .dial-context aside svg {width:2.9cqw;fill:currentColor}
+ #game #win[data-scr=ayarlar] .aypage .row,#game #win[data-scr=ayarlar] .aypage .pa-opt,#game #win[data-scr=ayarlar] .aypage .b3-onz,#game #win[data-scr=ayarlar] .b3-onz .b3-onz-cip span {
+  border-image:none!important;clip-path:none!important
+ }
+ #game #win[data-scr=ayarlar] .aypage .b3-onz h4 {margin:0!important;padding:.45em!important;color:var(--accent)!important;background:none!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-onz .b3-onz-sahne img {
+  position:absolute!important;left:0!important;right:auto!important;top:auto!important;bottom:0!important;
+  width:100%!important;height:98%!important;object-fit:contain!important;translate:none!important;transform:none!important
+ }
+ #game #win[data-scr=ayarlar] .aypage .b3-onz .b3-onz-cip {display:grid!important;grid-template-columns:1fr 1fr!important;gap:3px!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-onz .b3-onz-cip span {display:block!important;min-width:0!important;background:none!important;border:none!important}
+ #game #win[data-scr=ayarlar] .aypage .b3-gfx .pa-opt {text-align:left!important}
+ #game #win[data-scr=ayarlar] .aypage .ntgrid button.tgl {
+  display:flex!important;align-items:center;justify-content:center;min-width:65px!important;
+  font-size:var(--help)!important;text-transform:uppercase;background:#15141c!important;color:#d8c5af!important
+ }
+ #game #win[data-scr=ayarlar] .aypage .ntgrid button.tgl.on {border-color:#89cfa3!important;color:#adffd1!important;background:#0a211b!important}
+ #game #win[data-scr=ayarlar] .aypage .ntgrid button.tgl i {display:none!important}
+ #game #win[data-scr=ayarlar] .aypage .ayopts.two {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #game #win[data-scr=ayarlar] .aypage .ayopts.two .ayopt {display:grid;justify-items:center;text-align:center;gap:.75em;padding:1em!important}
+ #game #win[data-scr=ayarlar] .aypage input[type=range] {min-height:44px!important}
+ #game #win[data-scr=ayarlar] .dial-options:has(.b3-gfx) .row {margin-top:1.6cqh!important}
+ @container dial (height < 620px) or (width < 950px) {
+  #game #win[data-scr=ayarlar] .dial-context {display:none}
+  #game #win[data-scr=ayarlar] .aypage .ntgrid {grid-template-columns:1fr!important}
+  #game #win[data-scr=ayarlar] .aypage .row>.med {display:none!important}
+  #game #win[data-scr=ayarlar] .dial-actions button:last-child {margin:0!important}
+ }
+ @container dial (height < 390px) {
+  #game #win[data-scr=ayarlar]>.frame {inset:max(1px,var(--sat,0px)) max(2px,var(--sar,0px)) max(1px,var(--sab,0px)) max(2px,var(--sal,0px))!important;padding-bottom:2px!important}
+  #game #win[data-scr=ayarlar] .wbody,#game #win[data-scr=ayarlar] .aypage.ay-gfx {gap:2px!important}
+  #game #win[data-scr=ayarlar] .dial-options:not(:has(.b3-gfx)) {gap:1px!important;padding:0}
+  #game #win[data-scr=ayarlar] .dial-options:not(:has(.b3-gfx)) .row {min-height:44px!important;padding:0 1.55cqw!important;border:0!important;box-shadow:inset 0 0 0 1px #836941!important}
+  #game #win[data-scr=ayarlar] .dial-options:not(:has(.b3-gfx)) .row .grow>b {font-size:12px!important}
+  #game #win[data-scr=ayarlar] .dial-options:not(:has(.b3-gfx)) .row .grow>.mut {margin-top:0!important;line-height:1.04!important}
+  #game #win[data-scr=ayarlar] .aypage .b3-gfx {grid-template-columns:1fr!important}
+  #game #win[data-scr=ayarlar] .aypage .b3-gfx .b3-onz {order:-1}
+  #game #win[data-scr=ayarlar] .aypage .b3-gfx .pa-opt {grid-column:1/-1}
+ }
+}
+@layer astra {
+ #game #win[data-scr=ayarlar] .dial-options:not(:has(.b3-gfx)) .row,
+ #game #win[data-scr=ayarlar] nav.tabs button,#game #win[data-scr=ayarlar] footer.dial-actions button {
+  --pin:clamp(4px,.5cqw,13px);
+  --rivet:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23c1a261' d='M4 0 8 4 4 8 0 4Z'/%3E%3C/svg%3E");
+  --fill:linear-gradient(var(--face),var(--base));
+  background:var(--rivet) left 2px top 2px/var(--pin) no-repeat,
+   var(--rivet) left 2px bottom 2px/var(--pin) no-repeat,
+   var(--rivet) right 2px top 2px/var(--pin) no-repeat,
+   var(--rivet) right 2px bottom 2px/var(--pin) no-repeat,var(--fill)!important
+ }
+ #game #win[data-scr=ayarlar] nav.tabs button,#game #win[data-scr=ayarlar] footer.dial-actions button {
+  --fill:linear-gradient(#303543,#181b24);border-color:#927645!important
+ }
+ #game #win[data-scr=ayarlar] nav.tabs button.on,#game #win[data-scr=ayarlar] footer.dial-actions button:first-child {
+  --fill:linear-gradient(#ab7c33,#57380d);border-color:#f8d584!important
+ }
+ #game #win[data-scr=ayarlar] footer.dial-actions button:last-child {--fill:linear-gradient(#84211b,#380605)}
+ @container dial (height >= 620px) and (width >= 950px) {
+  #game #win[data-scr=ayarlar]>.frame {
+   right:8.63cqw!important;bottom:8.333cqh!important;padding-inline:2.375cqw!important;
+   --trim:inset 0 0 0 2px #1b1b21,inset 0 0 0 3px #454333,0 3px 7px #010105a6
+  }
+  #game #win[data-scr=ayarlar] .dial-actions {margin-inline:.25cqw;grid-template-columns:1.12fr 1fr .96fr 1.3fr;gap:1.44cqw}
+  #game #win[data-scr=ayarlar] .dial-options {padding-inline:.25cqw}
+  #game #win[data-scr=ayarlar] .dial-options .grow>b {text-transform:capitalize}
+  #game #win[data-scr=ayarlar] .dial-options .grow>.mut {margin-top:1.42cqh!important;max-width:54cqw}
+  #game #win[data-scr=ayarlar] .dial-options .grow {padding-left:.16cqw}
+  #game #win[data-scr=ayarlar] .dial-options .aytog {width:10.7cqw!important;box-shadow:0 2px 5px #0008!important}
+  #game #win[data-scr=ayarlar] .dial-context>b {font-size:3.1cqw!important}
+  #game #win[data-scr=ayarlar] .dial-context>span {font-size:1.55cqw}
+  #game #win[data-scr=ayarlar] .dial-context .ri {font-size:2.4cqw!important}
+ }
+}

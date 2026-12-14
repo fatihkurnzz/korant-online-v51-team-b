@@ -8,6 +8,13 @@
 // EN_EXTRA: çalışırken kurulan metinlerin kalıpları ve parçaları (savaş kaydı satırları, küçük harfli ekler).
 // EN_CODES: sunucu hata kodlarının genel karşılıkları (iletinin kendi çevirisi yoksa kullanılır).
 export const EN_UI = {
+  'Yerel kayıt': 'Local save',
+  'Ayarlar — Grafik ve önizleme': 'Settings — Graphics and preview',
+  'Kayıt': 'Save',
+  'Grafik önizlemesi': 'Graphics preview',
+  'Vuruşlarda alınan hasarı hedefin üzerinde gösterir.': 'Show damage above the target on impact.',
+  'Savaş hasar sayıları': 'Damage numbers',
+  'Grafik kalitesi': 'Graphics quality',
   'Çerçeve seç': 'Choose frame',
   'Üyelik ve çerçeve': 'Membership and frame',
   'Kariyer': 'Career',

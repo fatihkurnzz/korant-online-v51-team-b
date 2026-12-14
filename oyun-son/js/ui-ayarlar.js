@@ -2,14 +2,14 @@
 // Kural içermez. Grafik kademesi gfx.js'ten, ses audio.js'ten, bildirim kategorileri kalıcılık paketinden (notif.set)
 // sürülür; burası yalnızca düğmeleri ve kaydırıcıları çizer. Dil: i18n.js (cihazda dd_lang, hesapta settings.lang).
 import { S, act, onState, LOCAL, DEV, now } from './api.js';
-import { ACT, $, win, modal, hud, openWin, redraw, cur, run, toast, med, esc, closeModal, showModal, confirmBox, avatarImg, hooks } from './ui-core.js';
-import { FACTIONS } from '../shared/content.js';
+import { ACT, $, win, modal, hud, fmt, energyNow, openWin, redraw, cur, run, toast, med, esc, closeModal, showModal, confirmBox, avatarImg, hooks } from './ui-core.js';
+import { FACTIONS, ENERGY } from '../shared/content.js';
 import { NOTIF_CATS, notifCatOn } from '../shared/meta.js';
 import { SETTING_LANGS } from '../shared/settings.js';
 import { TIER_KEYS, TIER_NAMES, TIER_NOTES, TIERS, getGfx, setGfx } from './gfx.js';
 import { BUSES, BUS_KEYS, getAudio, setVolume, mute, isMuted, play, hasSound, onAudio, playFile, stopFile, filesOn } from './audio.js';
 import { NPC, NPC_METIN } from './ses-v51-harita.js';
-import { svg } from './icons.js';
+import { svg, ri } from './icons.js';
 import { replayFragman } from './ui-fragman.js';
 import { ICON_AUTHORS } from './item-icons.js';
 import { SKILL_ICON_AUTHORS } from './skill-icons.js';
@@ -78,26 +78,52 @@ const pctText = v => `%${Math.round(v * 100)}`;
 const hd = new URLSearchParams(location.search).get('hd');
 const canRig = () => (!window.DD_LOCAL || window.DD_MODELS) && hd !== '0';
 const wantReload = () => hd !== '1' && canRig() && TIERS[getGfx().tier].rigged !== !!window.DD_RIGGED;
+// Yerel sunum tercihi. Yalnız kayan hasar metninin görünümünü etkiler.
+const damageVisible = () => LS.get('dd_damage_numbers') !== 'off';
+root.classList.toggle('hide-damage', !damageVisible());
+ACT.ayNumbers = () => {
+  if (damageVisible()) LS.set('dd_damage_numbers','off'); else LS.del('dd_damage_numbers');
+  root.classList.toggle('hide-damage', !damageVisible());
+  redraw();
+};
+let preview = false;
+ACT.ayPreview = () => {
+  preview = !preview;
+  redraw();
+  const el = $('#page');
+  if (el) el.scrollTop = 0;
+};
+ACT.ayCharacters = () => { ACT.closeWin(); ACT.charSwitchMenu(); };
 function pageGfx() {
   const g = getGfx(), T = TIERS[g.tier], less = motionLess();
   // P25-a: referans 01_ayarlar — yalnız gerçek kademe kartları (Otomatik + 4 kademe), 3+2 dengeli ızgara (css/p25-a.css .pa-gfx)
   const opt = (id, name, note) => `<button class="pa-opt ${g.choice === id ? 'on' : ''}" data-a="aySetGfx" data-t="${id}" aria-pressed="${g.choice === id}"><b>${g.choice === id ? '<i class="pa-ok" aria-hidden="true">✓</i>' : ''}${name}</b><i class="pa-hr" aria-hidden="true"></i><small>${note}</small></button>`;
   // B3: Canlı Önizleme paneli (P35 Ayarlar · Grafik): etkin kademenin gerçek bütçesi (gfx.js TIERS) + oyuncunun 2B karakteri, halkının taht salonunda.
   // Yalnız görünüm; kademe seçimi ve bütçeler değişmez. Önizlemedeki gölge/ışıma/keskinlik farkı CSS'tedir (css/b3-g4.css .b3-onz).
-  const hero = S?.char && sprUrl(S.char.race || S.faction, S.char.cls, S.char.gender);
+  const hero = S?.char && sprUrl(S.char.race || S.faction, S.char.cls, S.char.look?.gender ?? S.char.gender);
   const onz = `<aside class="b3-onz t-${g.tier}${T.post ? ' isik' : ''}${T.shadow ? ' golge' : ''}" aria-label="Canlı önizleme"><h4>Canlı Önizleme · ${TIER_NAMES[g.tier]}</h4>
     <div class="b3-onz-sahne" style="background-image:url(interiors/${S?.faction === 'ocak' ? 'kragmir' : 'elentha'}/taht-salonu/bg.webp)">${hero ? `<i class="b3-onz-golge"></i><img src="${hero}" alt="" draggable="false">` : ''}</div>
     <div class="b3-onz-cip"><span>Çözünürlük: ×${String(T.dpr).replace('.', ',')}</span><span>Gölge: ${T.shadow ? `${T.shadow} px` : 'Zemin lekesi'}</span><span>Işıma: ${T.post ? 'Açık' : 'Kapalı'}</span><span>Efektler: ${['Kapalı', 'Sade', 'Yoğun'][T.fx] || 'Sade'}</span></div></aside>`;
-  return `<div class="b3-gfx"><div class="pa-gfx">${opt('auto', 'Otomatik', `Cihazına göre seçilir; oyun takılırsa bir kademe iner. Şu an: ${TIER_NAMES[g.tier]}.`)}${TIER_KEYS.map(k => opt(k, TIER_NAMES[k], TIER_NOTES[k])).join('')}</div>${onz}</div>
-    <p class="mut aynow pa-foot">${TIER_NAMES[g.tier]}: çözünürlük en çok ×${String(T.dpr).replace('.', ',')} · ${T.shadow ? `gölge ${T.shadow} piksel` : 'zemin lekesi'} · ${T.post ? 'ışıma açık' : 'ışıma kapalı'} · ${T.rigged ? 'ayrıntılı karakterler' : 'hafif karakterler'}${g.forced ? ' · adres çubuğundan zorlanmış' : ''}</p>
-    ${wantReload() ? `<div class="hint ayrel"><span>Karakter modelleri oyun yeniden açılınca ${T.rigged ? 'ayrıntılı (yaklaşık 3,5 MB indirilir)' : 'hafif'} olur.</span><button class="btn sm" data-a="gfxReload">Yeniden aç</button></div>` : ''}
+  const quality = `<div class="row"><div class="grow"><b>Grafik kalitesi</b><br><span class="mut"><span>${TIER_NAMES[g.tier]}</span> · ×${String(T.dpr).replace('.', ',')}</span></div>
+    <button class="btn aytog" data-a="ayPreview"><span>${g.choice === 'auto' ? 'Otomatik' : TIER_NAMES[g.tier]}</span> ›</button></div>`;
+  const list = `${quality}
     <div class="row">${med('timer', less ? 'green' : '')}<div class="grow"><b>Hareketi azalt</b><br><span class="mut">Geçişleri, parlamaları ve döngülü süslemeleri durdurur.${sysCalm() ? ' Cihazının kendi ayarı zaten açık.' : ''}</span></div>${sw(less, 'ayMotion')}</div>
     <div class="row">${med('buff', AYAR.canli ? 'green' : '')}<div class="grow"><b>Çevre animasyonları</b><br><span class="mut">Haritalarda süzülen kor ve ışık zerreleri, Işınlanma Kapısı parçacıkları, uzak kuşlar. Gün evresi rengi her zaman görünür.</span></div>${sw(AYAR.canli, 'ayP33', 'data-k="canli"' + (AYAR.pil ? ' disabled' : ''))}</div>
+    <div class="row"><div class="grow"><b>Savaş hasar sayıları</b><br><span class="mut">Vuruşlarda alınan hasarı hedefin üzerinde gösterir.</span></div>${sw(damageVisible(), 'ayNumbers')}</div>`;
+  const advanced = `<div class="b3-gfx"><div class="pa-gfx">${opt('auto', 'Otomatik', `Cihazına göre seçilir; oyun takılırsa bir kademe iner. Şu an: ${TIER_NAMES[g.tier]}.`)}${TIER_KEYS.map(k => opt(k, TIER_NAMES[k], TIER_NOTES[k])).join('')}</div>${onz}</div>
+    <p class="mut aynow pa-foot">${TIER_NAMES[g.tier]}: çözünürlük en çok ×${String(T.dpr).replace('.', ',')} · ${T.shadow ? `gölge ${T.shadow} piksel` : 'zemin lekesi'} · ${T.post ? 'ışıma açık' : 'ışıma kapalı'} · ${T.rigged ? 'ayrıntılı karakterler' : 'hafif karakterler'}${g.forced ? ' · adres çubuğundan zorlanmış' : ''}</p>
+    ${wantReload() ? `<div class="hint ayrel"><span>Karakter modelleri oyun yeniden açılınca ${T.rigged ? 'ayrıntılı (yaklaşık 3,5 MB indirilir)' : 'hafif'} olur.</span><button class="btn sm" data-a="gfxReload">Yeniden aç</button></div>` : ''}
     <div class="row">${med('bolt', AYAR.efektAz ? 'green' : '')}<div class="grow"><b>Efekt yoğunluğu: Az</b><br><span class="mut">Savaş ve harita parçacıkları yarıya iner. Hasar, sıra ve süreler değişmez.</span></div>${sw(AYAR.efektAz, 'ayP33', 'data-k="efekt"' + (AYAR.pil ? ' disabled' : ''))}</div>
     <div class="row">${med('timer', AYAR.fps30 ? 'green' : '')}<div class="grow"><b>Kare hızı sınırı: 30</b><br><span class="mut">Savaşta da en çok 30 kare/sn. Telefon daha az ısınır.</span></div>${sw(AYAR.fps30, 'ayP33', 'data-k="fps"' + (AYAR.pil ? ' disabled' : ''))}</div>
     <div class="row">${med('energy', AYAR.pil ? 'green' : '')}<div class="grow"><b>Pil tasarrufu</b><br><span class="mut">Çevre animasyonlarını kapatır, efektleri azaltır, kare hızını 30'a (ana üste 20'ye) indirir, geri bildirim hareketlerini durdurur.</span></div>${sw(AYAR.pil, 'ayP33', 'data-k="pil"')}</div>
-    <div class="row">${med('timer', 'blue')}<div class="grow"><b>Oyun Denetçisi</b><br><span class="mut">Kare hızını (FPS), kare süresini, belleği ve çizim yükünü köşede gösterir; 30 saniyelik ölçüm özeti alır.</span></div><button class="btn sm" data-a="denetci">Aç / kapat</button></div>
     <p class="mut">Telefon ısınmasın diye kare hızı sınırlıdır: savaşta 60 (Düşük kademede 30), ana üste 30, açık pencerenin arkasında 15. Otomatik kademe takılmayı kendisi giderir.</p>`;
+  return `<div class="dial-options">${preview ? advanced : list}</div>
+    <footer class="dial-actions">
+      <button data-a="ayPreview" aria-pressed="${preview}">${preview ? 'Geri' : 'Grafik önizlemesi'}</button>
+      <button data-a="denetci">Oyun Denetçisi</button>
+      <button data-a="ayEmek">Emeği Geçenler</button>
+      <button data-a="ayCharacters">Karakter Değiştir</button>
+    </footer>`;
 }
 ACT.aySetGfx = d => { setGfx(d.t); redraw(); };
 ACT.ayMotion = () => { setMotion(!motionLess()); redraw(); };
@@ -155,7 +181,7 @@ const CAT_ICON = { energy: 'energy', stock: 'mine', market: 'market', arena: 'ar
 function pageNotif() {
   const off = S.notif?.off || {};
   return `<div class="hint">Kapalı kategori bildirim göndermez ve zil sayacına eklenmez; kayıtları listede sessiz olarak kalır. Ayarlar hesabında saklanır.</div>
-    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(S.notif, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div><button class="tgl${notifCatOn(S.notif, k) ? ' on' : ''}" data-a="notifCat" data-k="${k}" role="switch" aria-checked="${notifCatOn(S.notif, k)}" aria-label="${c.name}"><i></i></button></div>`).join('')}</div>
+    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(S.notif, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div><button class="tgl${notifCatOn(S.notif, k) ? ' on' : ''}" data-a="notifCat" data-k="${k}" role="switch" aria-checked="${notifCatOn(S.notif, k)}" aria-label="${c.name}"><span>${notifCatOn(S.notif, k) ? 'Açık' : 'Kapalı'}</span></button></div>`).join('')}</div>
     <div class="row">${med('gift', '')}<div class="grow"><b>Cihaz bildirimleri</b><br><span class="mut">Oyunda değilken telefonuna gelen bildirimler ve deneme düğmesi Bildirimler penceresindedir.</span></div><button class="btn sm" data-a="ayNotifs">Aç</button></div>`;
 }
 ACT.ayNotifs = () => ACT.notifs?.({ tab: 'set' });
@@ -164,12 +190,12 @@ ACT.ayNotifs = () => ACT.notifs?.({ tab: 'set' });
 function pageAcc() {
   const F = FACTIONS[S.faction], D = AY.data || {};
   return `<div class="ayacc">${avatarImg('lg')}<div class="grow"><h3 translate="no">${esc(S.name)}</h3><p><b style="color:${F.color}">${F.name}</b> · Seviye ${S.lvl}</p>
-      <p class="mut">${D.createdAt ? `Hesap açılışı: ${fmtDate(D.createdAt)}` : ''}</p></div></div>
+      <p class="mut">${D.createdAt ? `${LOCAL ? t("Kayıt") : t("Hesap")}: ${fmtDate(D.createdAt)}` : ''}</p></div></div>
     <div class="row">${med('key', '')}<div class="grow"><b>Oyuncu kimliği</b><br><span class="mut">Destek isterken bu kimliği yaz.</span><br><code class="ayid" translate="no">${D.id ? esc(D.id) : '…'}</code></div><button class="btn sm" data-a="ayCopy" ${D.id ? '' : 'disabled'}>Kopyala</button></div>
     <div class="row">${med('party', '')}<div class="grow"><b>Profil</b><br><span class="mut">Fotoğraf, unvan, istatistikler ve savaş raporları.</span></div><button class="btn sm" data-a="ayProfile">Aç</button></div>
     <div class="row">${med('events', '')}<div class="grow"><b>Fragmanı izle</b><br><span class="mut">Açılış sinematiğini yeniden oynat.</span></div><button class="btn sm" data-a="ayFragman">İzle</button></div>
     <div class="row">${med('crown', '')}<div class="grow"><b>Emeği Geçenler</b><br><span class="mut">Simge yazarları ve lisans (CC BY 3.0).</span></div><button class="btn sm" data-a="ayEmek">Aç</button></div>
-    ${LOCAL ? `<div class="row">${med('lock', '')}<div class="grow"><b>Deneme kaydı</b><br><span class="mut">Bu sürümde ilerleme yalnızca bu cihazda saklanır; oturum kapatma yoktur. Kaydı silersen oyun baştan başlar.</span></div><button class="btn sm red tehlike" data-a="devReset">Kaydı sıfırla</button></div>`
+    ${LOCAL ? `<div class="row">${med('lock', '')}<div class="grow"><b>Yerel kayıt</b><br><span class="mut">Bu sürümde ilerleme yalnızca bu cihazda saklanır; oturum kapatma yoktur. Kaydı silersen oyun baştan başlar.</span></div><button class="btn sm red tehlike" data-a="devReset">Kaydı sıfırla</button></div>`
       : '<p class="mut">Hesabın bu cihaza bağlıdır; oturum kapatma ve hesap taşıma henüz yoktur. Tarayıcı verilerini silersen hesaba erişimin kaybolur.</p>'}`;
 }
 ACT.ayCopy = async () => { const id = AY.data?.id; if (!id) return; try { await navigator.clipboard.writeText(id); toast(t('Kimlik kopyalandı.')); } catch { toast(t('Kopyalanamadı. Kimliği elle seç.')); } };
@@ -195,20 +221,34 @@ export function p25aImg() {
 }
 setTimeout(p25aImg, 1200);
 
+function contextBar() {
+  const bg = win.querySelector('.scrim');
+  if (cur() !== AY || !bg) return;
+  bg.innerHTML = `<div class="dial-context" aria-hidden="true">
+    <b translate="no">Korant<small>Online</small></b><strong>Ayarlar</strong>
+    <span>${ri('akce')} ${fmt(S.akce)} <span>Akçe</span></span>
+    <span>${ri('gem')} ${fmt(S.yakut)} <span>Yakut</span></span>
+    <span>${ri('energy')} ${energyNow().e}/${ENERGY.max} <span>Enerji</span></span>
+    <aside>${AY.tabs.map(t => `<span>${ICON[t.id]}<span>${t.label}</span></span>`).join('')}</aside>
+  </div>`;
+}
 const PAGES = { gfx: pageGfx, ses: pageSes, erisim: pageErisim, dil: pageDil, notif: pageNotif, acc: pageAcc };
 const AY = {
-  title: 'Ayarlar', tab: 'gfx', scr: 'ayarlar',
+  title: 'Ayarlar', tab: 'gfx', scr: 'ayarlar', onTab: () => { preview = false; },
   get tabs() {
     return [{ id: 'gfx', label: 'Grafik', small: TIER_NAMES[getGfx().tier], pre: tico(ICON.gfx) }, { id: 'ses', label: 'Ses', small: isMuted() ? 'Kapalı' : pctText(getAudio().master), pre: tico(ICON.ses) },
-      { id: 'erisim', label: 'Erişilebilirlik', small: 'Görme, duyma, dokunma', pre: tico(ICON.erisim) }, { id: 'dil', label: 'Dil', small: LANGS[lang()].name, pre: tico(ICON.dil) }, { id: 'notif', label: 'Bildirimler', small: 'Kategoriler', pre: tico(ICON.notif) }, { id: 'acc', label: 'Hesap', small: 'Kimlik, profil', pre: tico(ICON.acc) }];
+      { id: 'erisim', label: 'Erişilebilirlik', small: 'Görme, duyma, dokunma', pre: tico(ICON.erisim) }, { id: 'dil', label: 'Dil', small: LANGS[lang()].name, pre: tico(ICON.dil) }, { id: 'notif', label: 'Bildirimler', small: 'Kategoriler', pre: tico(ICON.notif) }, { id: 'acc', label: LOCAL ? 'Kayıt' : 'Hesap', small: 'Kimlik, profil', pre: tico(ICON.acc) }];
   },
   load: async tab => (tab === 'acc' ? (await run('settings.view')) || {} : {}),
   // Yapıt derlemesi (tools/yapit): derleme kimliği satırı + "Bu derleme hakkında"; ana yayında window.__KORANT_YAPIT tanımsız → boş
-  render: tab => { const h = `<div class="aypage ay-${tab}">${(PAGES[tab] || pageGfx)()}${window.__KORANT_YAPIT?.satir?.() || ''}</div>`; queueMicrotask(() => { syncSes(); syncTabs(); }); return h; },
+  render: tab => { const h = `<div class="aypage ay-${tab}">${(PAGES[tab] || pageGfx)()}${window.__KORANT_YAPIT?.satir?.() || ''}</div>`; queueMicrotask(() => { syncSes(); syncTabs(); contextBar();
+    const title = win.querySelector('header h2');
+    if (cur() === AY && title) title.textContent = tab === 'gfx' ? t('Ayarlar — Grafik ve önizleme') : t('Ayarlar');
+   }); return h; },
 };
 // Sekmelerin küçük yazısı (etkin kademe, ses yüzdesi, dil) sayfa her çizildiğinde tazelenir
 function syncTabs() { if (cur() !== AY) return; const T = AY.tabs; for (const b of win.querySelectorAll('.tabs button')) { const x = T.find(y => y.id === b.dataset.id), s = b.querySelector('small'); if (x && s && s.textContent !== x.small) s.textContent = x.small; } }
-ACT.settings = d => { closeModal(); AY.tab = Object.hasOwn(PAGES, d?.tab) ? d.tab : AY.tab; openWin(AY); };
+ACT.settings = d => { preview = false; closeModal(); AY.tab = Object.hasOwn(PAGES, d?.tab) ? d.tab : AY.tab; openWin(AY); };
 
 // ---------- Girişler: Menü ve Profil ----------
 // Menü listesine "Ayarlar" satırı, Profil düğmelerine "Ayarlar" düğmesi eklenir (özgün pencereler olduğu gibi kalır).
