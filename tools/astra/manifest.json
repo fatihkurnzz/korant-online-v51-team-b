@@ -990,52 +990,60 @@
   "yayin": "27daed9fef0dd41dc1c06cddf88705b9f5de0013df5ed001413df4427b26aaf4"
  },
  "kahraman:sancak.warrior.m": {
-  "sanat": "16",
+  "sanat": null,
   "dosya": "hero_sancak_warrior_m_full_768.webp",
-  "kaynak": "77695d54858b905881a005ed0f096ce259cb869ec8811353de1adfc8ea845c7b",
-  "yayin": "9c49467639c2358ba50983d28087c51354d8efe5fcc4bc38e1b094e0a127da65"
+  "kaynak": "eb502b4bcf7a0226993c6aa899be9b0cf19a7b507a0e28f0ec7ac232c6623173",
+  "yayin": "c1c10fd1aa8b914dc463d214f676903f134f4a46dde72008bdf7728f33f84a97",
+  "secim": "EK4A-B"
  },
  "kahraman:bust.sancak.warrior.m": {
-  "sanat": "18",
+  "sanat": null,
   "dosya": "hero_sancak_warrior_m_portrait_256.webp",
-  "kaynak": "27973ba327119713dd25dbe0bd27070dabf81f903418b4d60205cc1ee19d36c1",
-  "yayin": "27973ba327119713dd25dbe0bd27070dabf81f903418b4d60205cc1ee19d36c1"
+  "kaynak": "2057e666a2e025925d7b7daf0d9637df449420a6359d00a99d5623bc037f3fbf",
+  "yayin": "2057e666a2e025925d7b7daf0d9637df449420a6359d00a99d5623bc037f3fbf",
+  "secim": "EK4A-B"
  },
  "kahraman:sancak.warrior.f": {
-  "sanat": "12",
+  "sanat": null,
   "dosya": "hero_sancak_warrior_f_full_768.webp",
-  "kaynak": "71b1e79f1fdfa5337f0da4094a202f238eeea646015fb48c343e673192c5ba6b",
-  "yayin": "47fd300bd17fdc22ce8ccad60598d7c741f86f7af2f0e216d7ef25d0c99f3c9b"
+  "kaynak": "45f130520ef1910e52d34154a0217b5c9d66b11500cd5b1c6bb2c8378a313f55",
+  "yayin": "d3a0b598901e8f5fa0b405f3dca93266cbbc69b254ff751fd1902a6b094326f6",
+  "secim": "EK4A-B"
  },
  "kahraman:bust.sancak.warrior.f": {
-  "sanat": "14",
+  "sanat": null,
   "dosya": "hero_sancak_warrior_f_portrait_256.webp",
-  "kaynak": "5dfd30c212bb564959450cdd963be6a629e13476738c5584d7e5ce2f7eb1a9db",
-  "yayin": "5dfd30c212bb564959450cdd963be6a629e13476738c5584d7e5ce2f7eb1a9db"
+  "kaynak": "29000bf756c5246e84baa92f24c87bfac2775edc062a4ba85e0f801ca926707a",
+  "yayin": "29000bf756c5246e84baa92f24c87bfac2775edc062a4ba85e0f801ca926707a",
+  "secim": "EK4A-B"
  },
  "kahraman:ocak.warrior.m": {
-  "sanat": "6",
+  "sanat": null,
   "dosya": "hero_ocak_warrior_m_full_768.webp",
-  "kaynak": "29f0576d32f4326d63c8ca29be258e185471ad99cb0bc258ad3488c5ea803629",
-  "yayin": "827c641bd266556e3bfcc39298534aa7764508c099188f8e5fbcb7306561bbbc"
+  "kaynak": "93ef865d38882e3afe71a0b89d91c029bc41301285b6fd1a728e67e77ec2acab",
+  "yayin": "4da448ddfc3188c54a585f6507070d353bbdf81a7e058452eb0642d43caf0aaf",
+  "secim": "EK4A-B"
  },
  "kahraman:bust.ocak.warrior.m": {
-  "sanat": "8",
+  "sanat": null,
   "dosya": "hero_ocak_warrior_m_portrait_256.webp",
-  "kaynak": "941fa0f8e9f56a031dc3d736de26a37b1019c8d1f472ca6f1dbb6a91823fb528",
-  "yayin": "941fa0f8e9f56a031dc3d736de26a37b1019c8d1f472ca6f1dbb6a91823fb528"
+  "kaynak": "3291d6340cc630d851cbe5a0653d75f0b03659b32611ec9e7d2983cc5d9ee388",
+  "yayin": "3291d6340cc630d851cbe5a0653d75f0b03659b32611ec9e7d2983cc5d9ee388",
+  "secim": "EK4A-B"
  },
  "kahraman:ocak.warrior.f": {
-  "sanat": "2",
+  "sanat": null,
   "dosya": "hero_ocak_warrior_f_full_768.webp",
-  "kaynak": "7f5598b756f02d404b10f87375406a793745c17270f78d34b8b669706d7e60ee",
-  "yayin": "8e6e876f7464164bf3f5d66c9caa3b282d8196d78d8746dd4b0d5ad617a34dec"
+  "kaynak": "d6dca9458afd759e6f69ddde5ab5a1343e10e1fba107f810805650ed09d08ddf",
+  "yayin": "7b3692f9a0436f196444a2be9d1af2943c5cde827c179c0a70446e0fbd8074ef",
+  "secim": "EK4A-B"
  },
  "kahraman:bust.ocak.warrior.f": {
-  "sanat": "4",
+  "sanat": null,
   "dosya": "hero_ocak_warrior_f_portrait_256.webp",
-  "kaynak": "68482a09a2fc790c79fa66142d8bafb6a7c257f2abdae3edc34727711bfbdc20",
-  "yayin": "68482a09a2fc790c79fa66142d8bafb6a7c257f2abdae3edc34727711bfbdc20"
+  "kaynak": "17d04d0636e69cc04bb26484f5eafe903a3d52f3356020ed704c5eaaf8d395a1",
+  "yayin": "17d04d0636e69cc04bb26484f5eafe903a3d52f3356020ed704c5eaaf8d395a1",
+  "secim": "EK4A-B"
  },
  "npc:edran": {
   "sanat": "28",

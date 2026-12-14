@@ -1,3 +1,4 @@
+import { formYukle } from './astra.js';
 // Karakter oluşturma ekranı (sürüm 23, 22 Kas: GPT "VAHRAN Claude Devir" onaylı referansı
 // _tasarim/gelen/karakter-son/00_REFERANS/ONAYLI_KARAKTER_OLUSTUR.png). ACT.charCreate bu ekranı açar.
 //   Üst orta: başlık levhası · Sol: TARAF SEÇ (Elentha / Kragmir sancakları) + yüz portresi sütunu (5 yüz = oyundaki yüz
@@ -93,6 +94,7 @@ function open() {
   inp.addEventListener('input', () => { CR.name = inp.value; checkName(); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ACT.olzCreate(); } });
   redraw(); checkName();
+  formYukle().then(() => { if (V.box === b && b.isConnected) stageRace(CR.race, true); });
   V.offView = onView(() => requestAnimationFrame(placeHero));
   requestAnimationFrame(() => V.box?.classList.add('in'));
 }
@@ -165,7 +167,7 @@ function drawR() {
 // ---------- Orta: 2B tam boy ----------
 function hero() {
   const B = V.box; if (!B) return;
-  setMood(CR.race); stageRace(CR.race); B.dataset.race = CR.race; B.dataset.cls = CR.cls; B.dataset.g = CR.gender;
+  setMood(CR.race); stageRace(CR.race, true); B.dataset.race = CR.race; B.dataset.cls = CR.cls; B.dataset.g = CR.gender;
   const im = B.querySelector('#vzhero img'), u = sprUrl(CR.race, CR.cls, CR.gender);
   if (im && im.getAttribute('src') !== u) { im.classList.remove('swap'); void im.offsetWidth; im.src = u || ''; im.classList.add('swap'); }
   if (p23On()) {

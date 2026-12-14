@@ -277,10 +277,11 @@ function disposeGroup(g) {
 
 // ---------- dışa açık işlevler ----------
 // Sahneyi aç (ya da ırk değiştiyse yeniden kur). Çağıran önce clearScene() yapmış olmalı.
-export function stageRace(race) {
+export function stageRace(race, form = false) {
+  ST.form = form;
   race = race === 'ocak' ? 'ocak' : 'sancak';
   if (!ST.on) open();
-  if (ST.race === race && ST.g) return;
+  if (ST.race === race && ST.g) { loadBg(race); return; }
   if (ST.g) disposeGroup(ST.g);
   ST.race = race; ST.g = build(race); scene.add(ST.g);
   loadBg(race);
@@ -297,7 +298,7 @@ export const BG_ODAK = { sancak: 0, ocak: 0 }; // P29: yeni sahnede kaide alt-or
 // B3 T7 (G4): V15 açıkken (paket 'olustur' inmişse) aday ışık sahnesi; yoksa özgün sahne (yedek). Paket sonradan inerse (dd-v15)
 // açık sahnenin zemini bir kez değiştirilir (aynı adres yeniden yüklenmez; gölge düzlemi bir kez eklenir).
 function loadBg(race) {
-  const src = astraUrl('sahne:secim-'+(race==='ocak'?'kragmir':'elentha')) || v15Url('karakter-secme-isik-aday', race) || BG[race];
+  const src = (ST.form && astraUrl(race === 'ocak' ? 'form:K01' : 'form:E01')) || astraUrl('sahne:secim-'+(race==='ocak'?'kragmir':'elentha')) || v15Url('karakter-secme-isik-aday', race) || BG[race];
   if (ST.bgSrc === src && ST.bgRace === race && ST.g?.userData.bgOk) return;
   ST.bgSrc = src; ST.bgRace = race;
   new THREE.TextureLoader().load(src, t => {

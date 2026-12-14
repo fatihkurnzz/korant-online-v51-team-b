@@ -1,6 +1,17 @@
 // Aynı yükleyici ve geri alma yolu. Halk değişimi CSS seçicisinden okunur.
 import { r4Url, r4Yukle, r4Anahtarlar } from './rev04.js';
 
+let formStil;
+export async function formYukle() {
+  if (formStil || !await r4Yukle('form') || formStil) return;
+  const style = document.createElement('style');
+  style.textContent = 'html.r4-form{' + r4Anahtarlar('form').map(k =>
+    '--form-' + k.split(':')[1] + ':url("' + r4Url(k) + '")').join(';') + '}';
+  document.head.append(style);
+  formStil = style;
+  window.addEventListener('dd-r4-geri', () => { style.remove(); formStil = null; }, {once:true});
+}
+
 export async function astraBaslat() {
   const [ready, kit] = await Promise.all([r4Yukle('astra'), r4Yukle('kit')]);
   if (!ready || !kit) return;

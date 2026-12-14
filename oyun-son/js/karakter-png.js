@@ -6,7 +6,7 @@ import { KUTU } from './astra-dizin.js';
 import { KAR } from './ikili-dizin.js';
 import { r4Url, r4Yukle, r4Var } from './rev04.js'; // REV04: 12 kahraman tam boyu + büstü, 20 yüz (img/r4/kahraman.bin)
 export const BOX = {"sancak.mage.m":[22,254,491,745],"sancak.mage.f":[22,222,491,745],"sancak.priest.m":[21,181,491,745],"sancak.priest.f":[23,151,491,745],"sancak.warrior.m":[93,241,419,738],"sancak.warrior.f":[60,145,452,737],"sancak.rogue.m":[21,166,491,745],"sancak.rogue.f":[21,134,489,745],"ocak.mage.m":[5,215,508,763],"ocak.mage.f":[6,5,506,764],"ocak.priest.m":[4,206,507,763],"ocak.priest.f":[5,180,508,763],"ocak.warrior.m":[26,125,486,738],"ocak.warrior.f":[114,238,398,738],"ocak.rogue.m":[4,211,507,764],"ocak.rogue.f":[4,195,508,763]};
-// REV04 (tools/rev04/kanon_karakter.py çıktısı): yeni tam boyların 512×768 tuvaldeki görünür kutusu. Savaşçılar yok (eski grafikte kalır).
+// REV04 (tools/rev04/kanon_karakter.py çıktısı): yeni tam boyların 512×768 tuvaldeki görünür kutusu. B savaşçıları için ASTRA ölçüleri önceliklidir.
 // sprBox yalnız yeni görsel ETKİNKEN bu kutuyu verir (paket inmemiş / ?r4_kahraman=0 / geri alınmış → eski BOX).
 const BOX4 = {"sancak.rogue.m":[6,107,507,755],"sancak.rogue.f":[6,53,506,755],"sancak.mage.m":[54,44,458,754],"sancak.mage.f":[63,39,449,754],"sancak.priest.m":[13,48,499,754],"sancak.priest.f":[6,50,506,755],"ocak.rogue.m":[5,107,507,755],"ocak.rogue.f":[26,39,486,754],"ocak.mage.m":[38,39,474,754],"ocak.mage.f":[31,39,482,754],"ocak.priest.m":[6,98,507,755],"ocak.priest.f":[12,39,501,754]};
 // 2. tur (docs/fable/PERFORMANS.md): yayında her görsel ayrı .webp (img/ik/kar/, baytlar karakter-png-veri.js'tekiyle AYNI; paketle.mjs

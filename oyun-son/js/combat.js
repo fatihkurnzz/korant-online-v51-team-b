@@ -341,7 +341,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   // REV04 (K03) savaş kararı: bütün dalgalardaki yaratıkların yeni sprite'ı hazırsa savaş yeni sprite'larla, değilse TÜMÜYLE eski çizimle oynar
   const tumBirim = [...battle.units, ...(setup.waves || []).flat()], R4S = r4Savas(tumBirim);
   // REV04 kahraman kararı (savaş başına tek): kapsamdaki kahramanların (gerçek görünüş modeliyle çözülen) HEPSİNİN tam boyu hazırsa yeni sprite,
-  // biri bile eksikse hepsi eski poz setiyle. Savaşçılar her iki durumda eski pozda kalır.
+  // biri bile eksikse hepsi eski poz setiyle. B savaşçıları aynı seçim yolunu kullanır.
   const kahCoz = u => (u && u.cls && !u.mon ? b2dOf({ ...u, model: unitLook(u).model }) : null), R4K = r4KahSavas(tumBirim.map(kahCoz));
   b2dYukle(tumBirim.filter(u => (u.cls ? !(R4K && R4_KOLCU[kahCoz(u)?.kim]) : !R4S))); // 2B poz paketlerini önden indir (REV04 ile çizilen birimlerin eski paketi inmez)
   if (!R4S || !R4K) savasR4Hazirla(tumBirim).catch(() => {}); // perde beklemeden açılan savaş: paket sonraki savaş için iner (bu savaş eski çizimle tutarlı kalır)

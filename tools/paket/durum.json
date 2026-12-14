@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "e50d4ff55890ea0ca76fe27ab48b4ee3dcb380da7f625de3e89c81be74a7dbd1",
+ "kaynak_karmasi": "04b0db59329790bb2c4a9184ebd2030e3010a5ba5427a06a95727895d10feb57",
  "girdiler": [
   "css/arayuz.css",
   "css/astra.css",
@@ -162,6 +162,7 @@
   "js/sfx.js",
   "js/skill-icons.js",
   "js/skinned.js",
+  "js/sunum-dizin.js",
   "js/svg-veri.js",
   "js/town.js",
   "js/ui-acilis.js",
@@ -472,13 +473,13 @@
   "css/pk-stil-2e13fa803e.css": "2e13fa803e2cbc17089ea822012f981200e07e608a25e38a3ebab72118c7fadc",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-455b9d66c0.js": "455b9d66c019a66ac998ac117e271786dd0593a716abb1a0d314a7f3e85ede79",
-  "js/pk-oyun-7b4f13d68a.js": "7b4f13d68af36fd7da205ada18687fb4f8577a10265964cc98ae73beebd20d29",
-  "index.html": "b668a7b7f2ee5dacd293feab3e3455dc677f64baa6edaf1ebcca38fc17c76e07"
+  "js/pk-giris-44200a3c32.js": "44200a3c32fc741cffb50e3698135e5e3d43c42b8a0e0687fb35570ff79eee98",
+  "js/pk-oyun-47163697e7.js": "47163697e759b11459c438dcda338a3939a0430a2550e3ca92d51b563f55a68d",
+  "index.html": "9c2bfd6b5e7aad708af4ebef163da505e6a1db300c217eef08307c04a970515c"
  },
  "paketler": {
-  "giris": "js/pk-giris-455b9d66c0.js",
-  "oyun": "js/pk-oyun-7b4f13d68a.js",
+  "giris": "js/pk-giris-44200a3c32.js",
+  "oyun": "js/pk-oyun-47163697e7.js",
   "stil": "css/pk-stil-2e13fa803e.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -521,7 +522,7 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-455b9d66c0.js": [
+  "js/pk-giris-44200a3c32.js": [
    "js/api-temel.js",
    "js/astra-dizin.js",
    "js/astra.js",
@@ -535,13 +536,14 @@
    "js/p35-v15-giris.js",
    "js/rev04.js",
    "js/ses-acilis.js",
+   "js/sunum-dizin.js",
    "js/ui-acilis.js",
    "js/v51-neon-ui-hooks.js",
    "js/yukleme-metin.js",
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-7b4f13d68a.js": [
+  "js/pk-oyun-47163697e7.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -815,6 +817,7 @@
   "js/p35-v15-giris.js",
   "js/rev04.js",
   "js/ses-acilis.js",
+  "js/sunum-dizin.js",
   "js/ui-acilis.js",
   "js/v51-neon-ui-hooks.js",
   "js/yukleme-metin.js",
@@ -1038,6 +1041,7 @@
   "js/sfx.js",
   "js/skill-icons.js",
   "js/skinned.js",
+  "js/sunum-dizin.js",
   "js/town.js",
   "js/ui-acilis.js",
   "js/ui-ahir.js",

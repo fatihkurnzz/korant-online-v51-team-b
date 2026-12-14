@@ -1,0 +1,312 @@
+{
+ "kahraman:sancak.warrior.m": [
+  "B/hero_sancak_warrior_m_full_768.webp",
+  "eb502b4bcf7a0226993c6aa899be9b0cf19a7b507a0e28f0ec7ac232c6623173",
+  "c1c10fd1aa8b914dc463d214f676903f134f4a46dde72008bdf7728f33f84a97"
+ ],
+ "kahraman:bust.sancak.warrior.m": [
+  "B/hero_sancak_warrior_m_portrait_256.webp",
+  "2057e666a2e025925d7b7daf0d9637df449420a6359d00a99d5623bc037f3fbf",
+  "2057e666a2e025925d7b7daf0d9637df449420a6359d00a99d5623bc037f3fbf"
+ ],
+ "kahraman:sancak.warrior.f": [
+  "B/hero_sancak_warrior_f_full_768.webp",
+  "45f130520ef1910e52d34154a0217b5c9d66b11500cd5b1c6bb2c8378a313f55",
+  "d3a0b598901e8f5fa0b405f3dca93266cbbc69b254ff751fd1902a6b094326f6"
+ ],
+ "kahraman:bust.sancak.warrior.f": [
+  "B/hero_sancak_warrior_f_portrait_256.webp",
+  "29000bf756c5246e84baa92f24c87bfac2775edc062a4ba85e0f801ca926707a",
+  "29000bf756c5246e84baa92f24c87bfac2775edc062a4ba85e0f801ca926707a"
+ ],
+ "kahraman:ocak.warrior.m": [
+  "B/hero_ocak_warrior_m_full_768.webp",
+  "93ef865d38882e3afe71a0b89d91c029bc41301285b6fd1a728e67e77ec2acab",
+  "4da448ddfc3188c54a585f6507070d353bbdf81a7e058452eb0642d43caf0aaf"
+ ],
+ "kahraman:bust.ocak.warrior.m": [
+  "B/hero_ocak_warrior_m_portrait_256.webp",
+  "3291d6340cc630d851cbe5a0653d75f0b03659b32611ec9e7d2983cc5d9ee388",
+  "3291d6340cc630d851cbe5a0653d75f0b03659b32611ec9e7d2983cc5d9ee388"
+ ],
+ "kahraman:ocak.warrior.f": [
+  "B/hero_ocak_warrior_f_full_768.webp",
+  "d6dca9458afd759e6f69ddde5ab5a1343e10e1fba107f810805650ed09d08ddf",
+  "7b3692f9a0436f196444a2be9d1af2943c5cde827c179c0a70446e0fbd8074ef"
+ ],
+ "kahraman:bust.ocak.warrior.f": [
+  "B/hero_ocak_warrior_f_portrait_256.webp",
+  "17d04d0636e69cc04bb26484f5eafe903a3d52f3356020ed704c5eaaf8d395a1",
+  "17d04d0636e69cc04bb26484f5eafe903a3d52f3356020ed704c5eaaf8d395a1"
+ ],
+ "form:E01": [
+  "Gemini/01_Form/E01_salon.png",
+  "60804d8f07c4ef5feb717a83f31a440ef2bd002a780b0cff5126d3b46e237e04",
+  "54aa45803a1da3324fc87c831d401367ddab2ff63c624cd620e1b41b7911abb7"
+ ],
+ "form:K01": [
+  "Gemini/01_Form/K01_kale.png",
+  "9e46215f7da0370f3071b965b1626e4583343def578eb2a7a625d31c0061cfc4",
+  "ed3e0bc16c3b3b853ce479a5e766773a67412216260937c75fe5e89f5fec58a8"
+ ],
+ "form:E02": [
+  "Gemini/01_Form/E02_ust_serit.png",
+  "9733f1ae0ba2085108373aa0b37f983d27f5bf413c5b6812b2307ed05865f3d1",
+  "35c8592abc8f3c9221cd3090e0a1802ae4dc759041a422e1e9e9ce07096fd0f4"
+ ],
+ "form:E03": [
+  "Gemini/01_Form/E03_yan_panel.png",
+  "ad7ac174eb5ebe819c8ca2ce03e5a603e798a0d5a99b355932b3718a7cd03672",
+  "3d771dc51fc0d5d4e48f7f34dd1c13701b9f3b260745e7099147c537ad1f31ce"
+ ],
+ "form:E04": [
+  "Gemini/01_Form/E04_sinif_yuvasi.png",
+  "8adae3b4fbceaa49d35c63ac6fd812182731924b4136a72c394ee14b9883016a",
+  "ec6c011c3ceeabf0bb583133b6d485cafeccce1eedb7fade02dc50cdf2a50588"
+ ],
+ "form:E05": [
+  "Gemini/01_Form/E05_secim_halkasi.png",
+  "99de0b4fb5a6cb1a7609c2ebee2cc0524f84cb63bd7d7391d82595a1885c698b",
+  "4c5155cb36b4b14a526ff390146060fc4750cfe48135d549270bde5017171510"
+ ],
+ "poz:sancak.warrior.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.warrior.m/saldiri-hazirlik.png",
+  "3e10e74ce1ef2d6fcb33596b3e90cce8c2ca7d23d157bb83542ca8bbc9229105",
+  "70b2c325d42ad127fc9eb8880a05041a4ad27869069edfd4bfbbe9b506eeba8a"
+ ],
+ "poz:sancak.warrior.m.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.warrior.m/saldiri-vurus.png",
+  "45d63225b46878b4ae31dba6cdabe60dca36cb91067dc00175ded310a71631fe",
+  "7888949853a7fa39ce6095ce5c088eab07c01e66b266923c765f3052401e6872"
+ ],
+ "poz:sancak.warrior.m.vurulma": [
+  "Gemini/02_Poz/sancak.warrior.m/vurulma.png",
+  "49d4c2a199c2c51729dddc7cc4d03431ad7ef97949ce86e7ffb053b7acffafcf",
+  "353522a0201fc3a4d6cccce61e250c6dd929a33a6fad395ea3888b37b53e90f7"
+ ],
+ "poz:sancak.warrior.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.warrior.f/saldiri-hazirlik.png",
+  "d8ca5e2f98851ff90c6f34cf5f396cc5099564ff8b83ed1c74792877e952bf4a",
+  "cda95f6392429cd5f5b946e50f8d5cf6b16b5d0e166fc1fbf7652d142c4afec8"
+ ],
+ "poz:sancak.warrior.f.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.warrior.f/saldiri-vurus.png",
+  "bde8e1e1e00de82ddd88be2746c00e50392957d6f189b4f87918c757d1c09b3a",
+  "f963adf5495a931428fbf5f0495451d50599a1c61ecfe5d6988ffd1cfef79d0e"
+ ],
+ "poz:sancak.warrior.f.vurulma": [
+  "Gemini/02_Poz/sancak.warrior.f/vurulma.png",
+  "ace62a37e9221dbbf82e1042c96e1821290ff263fb4833267c01b8d348388066",
+  "eb0b7422c6b89edaae79b273848cd0a7ad1f11086ea721cfb864840f31cd6981"
+ ],
+ "poz:ocak.warrior.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.warrior.m/saldiri-hazirlik.png",
+  "8cd1edd292b5570c5c4ac3ca1ab6d75b016b3e3184f828cff6eafe9c4e0bda80",
+  "8c2137ab45e105b9999562527a32308177f61a4b5226fe37c167592754de0c16"
+ ],
+ "poz:ocak.warrior.m.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.warrior.m/saldiri-vurus.png",
+  "91195ad39c10219ac83a65b1ed3c9121d4db294605f45e88d7c5521e14273817",
+  "967a8efcc415fa4fd7bd64c030923844cb6e87a2f950de25d3273cee79eef151"
+ ],
+ "poz:ocak.warrior.m.vurulma": [
+  "Gemini/02_Poz/ocak.warrior.m/vurulma.png",
+  "11d9e3a1d6c65fb3878277b87bf5417a2526fae5ef85f2dae26c12090f6e8ffb",
+  "2246302f9fa2bc718282b3fffc222f75e84dbc62a2936d423374e84cecc5e1a1"
+ ],
+ "poz:ocak.warrior.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.warrior.f/saldiri-hazirlik.png",
+  "fbb98b3d3537bffa9df5e0cfcf479eb510f27905df9aee0b258ebad30fa2e7f9",
+  "e40a5d0eab84410e0f5f583f72af6564792d12c9395cfcb18d1a485afb4b5740"
+ ],
+ "poz:ocak.warrior.f.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.warrior.f/saldiri-vurus.png",
+  "817f341b9c10550624f8f966ab68a1cbbc2b4ca1628a9d831445f34ce8cce946",
+  "16a7ece39fc92b07ef095db1dfaca270e6f7212904457cbc9581a1340870eb56"
+ ],
+ "poz:ocak.warrior.f.vurulma": [
+  "Gemini/02_Poz/ocak.warrior.f/vurulma.png",
+  "8a345270191f4d33cc9d3a3c4d77a9fd8596cffd9b8efacb0e4b26a15ea800ec",
+  "ee06a07cc1418d5a6bc0963853ca7cf90c4c8fef6724fe1cec91a000a80c442f"
+ ],
+ "poz:ocak.mage.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.mage.f/saldiri-hazirlik.png",
+  "a363ed7e42acc97f1000861c31805927d1a2ffbf225711807ef0e04d228e97cc",
+  "f75203c1925824274dcce7db6d1f8bf8964380b3166dfbd84ba9e04f247a3b08"
+ ],
+ "poz:ocak.mage.f.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.mage.f/saldiri-vurus.png",
+  "32360674a3c6182c80ee95a936099178d6717f9b1dacc0ba2041e915f70c1b1f",
+  "d96486eb62c2983842cfb5718f4ae8b8198cde254b580d5f950fd83042ab7960"
+ ],
+ "poz:ocak.mage.f.vurulma": [
+  "Gemini/02_Poz/ocak.mage.f/vurulma.png",
+  "96490c964505142557f49e92f80182acc8dcbee86c8387f093440618518327ee",
+  "6b5adb86a853a4868334737ec70ee98219eb8dee465ae666b0797cdf0fbabd5f"
+ ],
+ "poz:ocak.mage.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.mage.m/saldiri-hazirlik.png",
+  "60125d34f7110234e43779c02acda21481a679b4d1b706c2d687e6b8ea124509",
+  "9f09cda2af5e1f1a1a829b83c822033fe0ff88132e04caee87152275623ebcb5"
+ ],
+ "poz:ocak.mage.m.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.mage.m/saldiri-vurus.png",
+  "88f78406502fb4ffc4fc3bd8e3dac1eb34a6d789d0aa96c2c71660672a130d15",
+  "143deddfbdb6ddaee4a94f6efc833da57065db14e0570f6518d8c4efff3e6d1d"
+ ],
+ "poz:ocak.mage.m.vurulma": [
+  "Gemini/02_Poz/ocak.mage.m/vurulma.png",
+  "45a1a76236ce0966ede9b250f2b7e5ff89ace2730f40d2641507da6b56d1d6d7",
+  "ca0c7286da85baa596fa92c9c453852d4b78b07ff0d36bd5b745d679e86f5d90"
+ ],
+ "poz:ocak.priest.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.priest.f/saldiri-hazirlik.png",
+  "4693478dce2f30394a9c1ea6f49da0912305cf499275b198077d3610d9b6ac0b",
+  "199a3feda06116383a59c72a6b2d80465f8891d7ccd18f7d41e471ac6f37b383"
+ ],
+ "poz:ocak.priest.f.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.priest.f/saldiri-vurus.png",
+  "c26a5af942cd9029a910a0152363a9a689aa6b3483babf3cc2f5407437977b88",
+  "0b3fc926d95c3066cefdec55d0a48666d1ec9a91684bcf481818de61d250ce27"
+ ],
+ "poz:ocak.priest.f.vurulma": [
+  "Gemini/02_Poz/ocak.priest.f/vurulma.png",
+  "a9c627533942586417008d0d23e785f26c0da3a6792d19a1d853b443debf632a",
+  "afd02086f7cd23a6a88016afb45da6e2d7a2626212868aa2cf2ffc15104a449d"
+ ],
+ "poz:ocak.priest.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.priest.m/saldiri-hazirlik.png",
+  "e0a3c26bd6efb36619a62454ebd5e661f266a891694a01dca6e2f0661478e809",
+  "cadbf696b8f321d927304a429b557218d4c7d4d9cf5726c541cbf400265c2842"
+ ],
+ "poz:ocak.priest.m.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.priest.m/saldiri-vurus.png",
+  "a9fc43e6ade6b4ed91a66c34adf769511f46da4f6bd2f5972e55d34c1644e7cf",
+  "abc2b12305f50e6ac7a5e3701b31fff21f4809c7f03ee271b8776893ce3da9a5"
+ ],
+ "poz:ocak.priest.m.vurulma": [
+  "Gemini/02_Poz/ocak.priest.m/vurulma.png",
+  "5e06797dcd0725cd5ecf362b1f30d0a1ca7d332f24f324bc888a342423ecb9b9",
+  "3b0bb1307ce716822c518ee76cf373cb72bfc2e150ca7c8b5d6cc4d5ba4aa911"
+ ],
+ "poz:ocak.rogue.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.rogue.f/saldiri-hazirlik.png",
+  "2a29209f744ad041189e0120ff54fc9150ddcd1634d758515c6e1381f41d9c6e",
+  "ab25749e160214436d68f15a2743cf561824199fa62178e309d89ede74401d4c"
+ ],
+ "poz:ocak.rogue.f.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.rogue.f/saldiri-vurus.png",
+  "e72f19c3f1b170c4d72adc16d721510f0c6499dfeda60ca2a730119386bccc38",
+  "813ecf5c0aa28d7de59613cd473a522293f745d144719398a3c5c1e6511a1592"
+ ],
+ "poz:ocak.rogue.f.vurulma": [
+  "Gemini/02_Poz/ocak.rogue.f/vurulma.png",
+  "441991690724c3b63aff4c0f275ee217dabad946583dc1d79bb91b1c281013c3",
+  "b0a7118adba30c5fd6bb166cf2c72020515abbe631e7986dbbdc18ef36fdbb05"
+ ],
+ "poz:ocak.rogue.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/ocak.rogue.m/saldiri-hazirlik.png",
+  "4d65f44fc62518bd30e45fa481e3454a0b84f6654ae635dc6faf3bda9644c6c9",
+  "c4e4eb717cb9b8387725fa4c6e0eeedf40941a44fc89fbca35027144ccf53128"
+ ],
+ "poz:ocak.rogue.m.saldiri-vurus": [
+  "Gemini/02_Poz/ocak.rogue.m/saldiri-vurus.png",
+  "c9e3b80e7ab6d55cf185ec3b27b266ee27ebca03ccceef4598fbc41280a2c0d1",
+  "5dd5ddb466584e409cbecb82a936efce8e9ae160acb4cc5486036ff34d9f7222"
+ ],
+ "poz:ocak.rogue.m.vurulma": [
+  "Gemini/02_Poz/ocak.rogue.m/vurulma.png",
+  "332e551c2792b0ee8e7dd22ff077107c83a1de86afa15b1044a27eba932e6d7f",
+  "bd6bb77b7ba4afce8f1c5b4b69b04c0d5cbfb5efdca2e09e1549ff703b1cd488"
+ ],
+ "poz:sancak.mage.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.mage.f/saldiri-hazirlik.png",
+  "be2e02f1a3a827163086c569d5241f8cff2e50e48293b54e48b204d61af9bd6f",
+  "e242fece9974be2a2be2ba294433abab129c95f8604b6d55f1a8695296bd6be6"
+ ],
+ "poz:sancak.mage.f.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.mage.f/saldiri-vurus.png",
+  "67d3190c6f59a0de372865392d9746f23887493fda5eabe16dd962da6dafdb0e",
+  "4e4c2b9978b0a3ac09319a8b3ea98f911ad5c8323992b388d95da0ab4152439e"
+ ],
+ "poz:sancak.mage.f.vurulma": [
+  "Gemini/02_Poz/sancak.mage.f/vurulma.png",
+  "741f08c655ee13a823e6d1647dd2927a4a20561c1b7c5de0d2e0ca56cae40056",
+  "3350caf7e0ff972ea6ccd47606c638f126f9d06d743549a6bb300f5dd0096df7"
+ ],
+ "poz:sancak.mage.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.mage.m/saldiri-hazirlik.png",
+  "71e87b8fe4ec598e6c93a55a84ff74a84d211f6fc236355c6231af34dff1e37f",
+  "4b5b2f3381f01318f06f95759dfd7ba57047390bf6751d2fc88d90fca5fbd209"
+ ],
+ "poz:sancak.mage.m.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.mage.m/saldiri-vurus.png",
+  "630ba809bc6209e91fecb98651cc32ca41296b371cf3b9067e964c77e1f28e6d",
+  "22605e0632dd613f875569747d6a9f9980d06e6208474e281999a86ef28a3ded"
+ ],
+ "poz:sancak.mage.m.vurulma": [
+  "Gemini/02_Poz/sancak.mage.m/vurulma.png",
+  "4da72bcc42a316ace616d2a6b260f5e9dcf9b2b2afe91290b8280dac926a8d23",
+  "f551f3d0267da32fbc8fb72f40168b95e0806e4999561f11ac69b2be5204adc0"
+ ],
+ "poz:sancak.priest.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.priest.f/saldiri-hazirlik.png",
+  "c3328d6c37510c6c264f67dfaffb969088483fce8b6eb9b5f0fbbe007149db35",
+  "dd2789f4c66914960021fc51be85fbbba8e62c8a46dd0660369603e8a027805b"
+ ],
+ "poz:sancak.priest.f.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.priest.f/saldiri-vurus.png",
+  "069037e124c217dcf4547c8036756daade3e8664d20af5c3f87205a869138f81",
+  "88f6cc67f9b060652989ef0832b359ed8de093298038cd93bbc1fbf168b96a7c"
+ ],
+ "poz:sancak.priest.f.vurulma": [
+  "Gemini/02_Poz/sancak.priest.f/vurulma.png",
+  "b5e8553dfa9e2807a53639cd298889417c5d82ad264048c09797628d893cd67b",
+  "0982c67f7af863788d621915333c8d30776c2d5b887524ad7bba48eb8d02f999"
+ ],
+ "poz:sancak.priest.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.priest.m/saldiri-hazirlik.png",
+  "4103cdb5f0d604c0990d5c9f0b88644e583fbc8d3acb8e884be740418faabb7c",
+  "396621d3179a7a737b6851b9916bd2dfdeb54a81bee649464e88dfaba68fa90d"
+ ],
+ "poz:sancak.priest.m.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.priest.m/saldiri-vurus.png",
+  "1df5ae3a552f94284703502a1465ff0b64a09569ea20237f58e6c73fbbeb610a",
+  "54bb2a0a7dd54b62ff9d921d4c60b6347db4264800e0f1831ceb392f64b7d719"
+ ],
+ "poz:sancak.priest.m.vurulma": [
+  "Gemini/02_Poz/sancak.priest.m/vurulma.png",
+  "c41d751a5db21567f3226039e1a241548abde9cb7b9859b635c9c12400312a3e",
+  "1df6f298d27c1ee710ebe793b9c2fe438c5abcb8ef7a7cc62b2f956e7f1b2946"
+ ],
+ "poz:sancak.rogue.f.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.rogue.f/saldiri-hazirlik.png",
+  "06f4313fec5ebc2b0f060ee0e5f47ab2725047a3ab4ea02abdab2440bd250550",
+  "c46e0baadbfca8f56bdcd92fec4ef2d1eacab34a4c97e902e430df83da0421b4"
+ ],
+ "poz:sancak.rogue.f.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.rogue.f/saldiri-vurus.png",
+  "dac72a26b807a16993a16ed526168734a4fa2674c3077083b29a8f4327d19d48",
+  "d288058ced78668b265ecd77af0973478d13ff4e5ed290546a69ec23c8157a8f"
+ ],
+ "poz:sancak.rogue.f.vurulma": [
+  "Gemini/02_Poz/sancak.rogue.f/vurulma.png",
+  "54cee8cdb52ee9eb5c9ae302975133d68f9b0d65143ed13c94d9c303df626949",
+  "a028928e5faec05496c0bc34e4cd63b3755bbd9eede54eefb13a71e4f58dbde5"
+ ],
+ "poz:sancak.rogue.m.saldiri-hazirlik": [
+  "Gemini/02_Poz/sancak.rogue.m/saldiri-hazirlik.png",
+  "94e12a1bbbcb7f3b9fbecad8b526be02e64241a9a3297b031eeae3feef9d25ab",
+  "a2ea5f826af5f20543d20f1233c0d52c688c830e909e6fce0f3994a4af265e62"
+ ],
+ "poz:sancak.rogue.m.saldiri-vurus": [
+  "Gemini/02_Poz/sancak.rogue.m/saldiri-vurus.png",
+  "3746fb2651b207f9b03bc7b9676cc818ddadfb6e75092f57d8e84c2d9d3d0b08",
+  "4618f239e27dd6049b01deb99d01daf538b43c22525e1d9ef900174dd8cf896d"
+ ],
+ "poz:sancak.rogue.m.vurulma": [
+  "Gemini/02_Poz/sancak.rogue.m/vurulma.png",
+  "eb8d52bc2ef147175312dc51f64a58189edfa46346f1fd7e244feb2fa7b4f8c6",
+  "8b68c4e621f7a5dcffe7a4ff85e6d35359c6fba32b663de46a109744fc566efb"
+ ]
+}

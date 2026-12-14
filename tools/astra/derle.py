@@ -1,9 +1,10 @@
-"""python derle.py <açılmış nihai paket> <açılmış altı önceki sanat ZIP'i> <depo>"""
+"""python derle.py <açılmış nihai paket> <açılmış altı önceki sanat ZIP'i> <depo> <Astra63 FINAL.zip>"""
 import csv, hashlib, io, json, re, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
-g, a, repo = map(Path, sys.argv[1:])
+g, a, repo, son = map(Path, sys.argv[1:])
+if not son.is_file(): raise SystemExit('B ve Gemini kaynak arşivi gerekli')
 root = repo/'oyun-son'
 tools = repo/'tools/astra'
 tools.mkdir(parents=True, exist_ok=True)
@@ -77,3 +78,5 @@ d = dict(u='img/r4/astra.bin?v='+sha(buf)[:10],n=len(buf),h=sha(buf),v=keys)
 (root/'js/astra-dizin.js').write_text('export const ASTRA = '+json.dumps(d)+';\nexport const KUTU = '+json.dumps(boxes)+';\n')
 (tools/'manifest.json').write_text(json.dumps(manifest,indent=1,ensure_ascii=False))
 print(len(keys),len(buf),boxes)
+
+subprocess.run([sys.executable, str(tools/'guncelle.py'), str(son)], check=True)

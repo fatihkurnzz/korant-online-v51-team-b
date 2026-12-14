@@ -7,11 +7,13 @@
 // Olaylar: 'dd-r4' { paket } (paket hazır) · 'dd-r4-geri' { neden } (oturumda geri alındı).
 import { R4 } from './rev04-dizin.js';
 import { KIT } from './kit-dizin.js';
+import { SUNUM } from './sunum-dizin.js';
 import { ASTRA } from './astra-dizin.js';
 // Yeni kaynakların sahipliği tek pakette. Geç tamamlanan eski istek aynı adresi ezemez.
 const yeni = new Set(ASTRA.v.map(([k])=>k));
 for (const d of Object.values(R4.p)) d.v = d.v.filter(([k])=>!yeni.has(k));
 R4.p.astra = ASTRA;
+Object.assign(R4.p, SUNUM);
 // Kit, ayrı bir kaynak sınıfı. Aynı boyut, bütünlük ve geri alma kuralları.
 R4.p.kit = {
   u:'img/r4/kit.bin?v='+KIT.h.slice(0,10), h:KIT.h,
@@ -55,7 +57,13 @@ export function r4Yukle(p) {
     .then(async b => { await dogrula(p, b); if (geri) return false;
       for (const [k, o, n] of R4.p[p].v) URLS.set(k, URL.createObjectURL(new Blob([new Uint8Array(b, o, n)], { type: 'image/webp' })));
       hazir.add(p); root.classList.add('r4', 'r4-' + p); olay('dd-r4', { paket: p }); return true; })
-    .catch(e => { bekleyen.delete(p); geriAl(`${p}: ${e && e.message || e}`); return false; }));
+    .catch(e => { bekleyen.delete(p);
+      // İsteğe bağlı bir sahne/poz paketi kaybolursa çalışan ana karakteri geri alma.
+      if (Object.hasOwn(SUNUM, p)) {
+        hatalar.push(p + ': ' + e.message);
+        return false;
+      }
+      geriAl(`${p}: ${e && e.message || e}`); return false; }));
   return bekleyen.get(p);
 }
 const coz = (k, h) => PAKET.has(k) ? k : (h && PAKET.has(k + '@' + h)) ? k + '@' + h : null;
