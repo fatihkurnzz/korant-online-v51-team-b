@@ -601,13 +601,12 @@ function k11Html(pts, qr) {
     ['yakutAl', 'Yakut', 'yakut', fmt(S.yakut)]
   ];
   const utilities = [['mail','Posta'], ['achs','Başarımlar'], ['settings','Ayarlar']];
-  const glyph = k => k === 'gorev' ? 'gorevler' : k;
   const profile = `<div class="r-profile" data-region="karakter_karti">
     <button data-a="profile" class="r-identity k11h-pf" aria-label="${esc(S.name)} · Seviye ${S.lvl}">
       <span class="r-face">${v15PortreImg() || avatarImg('ava')}</span>
       <strong translate="no">${esc(S.name)}</strong>
       <span class="r-level"><span>Sv.</span>${S.lvl}</span>
-      <span class="r-power"><i aria-hidden="true">⚔︎</i> <span>Güç</span> ${fmt(partyPower(S))}</span>
+      <span class="r-power"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 2 5 1 18 19 3-2 1 2-3 3 4 4-2 2-4-4-3 3-2-2 3-3L3 7Zm28 0-1 5-8 9-4-4L25 3ZM4 20l3 2 5-5 3 3-5 5 3 3-2 2-3-3-4 4-2-2 4-4-3-3Z"/></svg> <span>Güç</span> ${fmt(partyPower(S))}</span>
     </button>
     <button data-a="premium" class="r-prem"><span>Premium${t ? ' '+t : ''}</span></button>
     <div class="r-tools">
@@ -617,22 +616,23 @@ function k11Html(pts, qr) {
     <div class="r-exp" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Deneyim" aria-valuenow="${Math.round(xp)}"><i style="width:${xp}%"></i></div>
   </div>`;
   const resources = `<div class="r-wallet" data-region="kaynak_grubu">
-    ${links.map(([a,label,key,value]) => `<button data-a="${a}" class="r-value r-${key}"><i aria-hidden="true"></i><span>${label}</span><b class="${key==='enerji'?'s2-enr':''}">${value}</b></button>`).join('')}
-    ${utilities.map(([a,label]) => `<button data-a="${a}" class="r-shortcut ${a==='mail'?'k11h-posta':''}"><i aria-hidden="true"></i><span>${label}</span>${a==='mail'?'<em id="k11posta" hidden>!</em>':''}</button>`).join('')}
+    ${links.map(([a,label,key,value],i) => `<button data-a="${a}" class="r-value r-${key}"><i aria-hidden="true" style="--cell:${i * 20}%"><span class="r-glyph"></span></i><span>${label}</span><b class="${key==='enerji'?'s2-enr':''}">${value}</b></button>`).join('')}
+    ${utilities.map(([a,label],i) => `<button data-a="${a}" class="r-shortcut ${a==='mail'?'k11h-posta':''}"><i aria-hidden="true" style="--cell:${(i + 3) * 20}%"><span class="r-glyph"></span></i><span>${label}</span>${a==='mail'?'<em id="k11posta" hidden>!</em>':''}</button>`).join('')}
   </div>`;
-  const quick = nav.map(([a,k,ad,n])=>`<button class="k11h-nav-${k}" data-a="${a}">
-    <i aria-hidden="true" style="--crest:var(--a-simge-${glyph(k)}_256,var(--k11-nav-${k}))"></i>
+  const quick = nav.map(([a,k,ad,n],i)=>`<button class="k11h-nav-${k}" data-a="${a}">
+    <i aria-hidden="true" style="--cell:${i * 20}%"><span class="r-glyph"></span></i>
     <span>${ad}</span>${seal(n)}</button>`).join('');
+  const trim = '<b aria-hidden="true" class="r-crown"></b><b aria-hidden="true" class="r-rim"></b>';
   return `<div class="realm k11hud" data-irk="${f}">
     ${profile}
-    <div class="r-city" data-region="sehir_basligi"><button data-a="drawer" class="k11h-menu" aria-label="${title} · Menü"><span>${title}</span><i aria-hidden="true">≡</i>${seal(menuNk)}</button></div>
+    <div class="r-city" data-region="sehir_basligi">${f === 'ocak' ? trim : ''}<button data-a="drawer" class="k11h-menu" aria-label="${title} · Menü"><span>${title}</span><i aria-hidden="true">≡</i>${seal(menuNk)}</button></div>
     ${resources}
     <div class="r-side">
       <button data-a="onlineOpen" class="k11-sandik" aria-label="Çevrimiçi ödül"><b class="k11-suret">Ödül</b></button>
       <button data-a="realmWeather">${esc(WEATHER[weatherAt(now())].name)}</button>
     </div>
     <nav data-region="alt_kisayol_bari">${quick}</nav>
-    <button data-region="savas_butonu" class="k11h-savas" data-a="savas"><span>Savaş</span></button>
+    <button data-region="savas_butonu" class="k11h-savas" data-a="savas"><b class="r-glaze" aria-hidden="true"></b>${trim}<span>Savaş</span></button>
   </div>`;
 }
 /** v11 hava hapı: saat · evre simgesi · hava adı. dok=false: ölçekli yazı katmanı; dok=true: dokunma kutusu + açıklama balonu (önceki hava kutusuyla aynı veri). */
