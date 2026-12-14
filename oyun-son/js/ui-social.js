@@ -298,7 +298,7 @@ const statueImg = c => { const [k, v] = (c.av || 'h:warrior').split(':'), cls = 
 function champHtml(c) {
   if (!c) return `<div class="hint"><b>Henüz şampiyon yok.</b> Meydan sıralamasının birincisi burada anılır; Meydan seviye 12'de açılır.</div>`;
   const F = FACTIONS[c.faction];
-  return `<div class="mon"><button class="statue" data-a="pcard" data-id="${esc(c.id)}" style="--fc:${F.color}"><span class="sfig">${statueImg(c)}</span><span class="sped"><b>${TITLES.champ.name}</b><small>${esc(c.name)}</small></span></button>
+  return `<div class="mon"><button class="honour-statue" data-a="pcard" data-id="${esc(c.id)}" style="--fc:${F.color}"><span class="honour-figure">${statueImg(c)}</span><span class="honour-name"><b>${TITLES.champ.name}</b><small>${esc(c.name)}</small></span></button>
     <div class="minfo"><h3><span style="color:${F.color}">${esc(c.name)}</span> ${titleChip('champ')}${c.me ? ' <span class="chip up">Bu sensin</span>' : ''}</h3>
       <div class="kv"><div><small>Taraf</small><span style="color:${F.color}">${F.name}</span></div><div><small>Seviye</small>${c.lvl}</div><div><small>Güç</small>${fmt(c.power)}</div><div><small>Klan</small>${c.clan ? esc(c.clan) : '—'}</div><div><small>Meydan puanı</small>${c.rating != null ? fmt(c.rating) : '—'}</div><div><small>Lig</small>${c.rating != null ? leagueOf(c.rating).name : '—'}</div></div>
       <p class="mut">Meydan sıralamasının birincisi ${TITLES.champ.name} unvanını ve özel çerçevesini taşır. Unvan en geç 10 dakikada bir güncellenir.</p>
@@ -307,7 +307,7 @@ function champHtml(c) {
 function topClanHtml(c) {
   if (!c) return `<div class="hint"><b>Henüz klan yok.</b> En güçlü klan burada anılır; klanlar seviye 20'de açılır.</div>`;
   const F = FACTIONS[c.faction];
-  return `<div class="mon"><div class="crest p27-crest" style="--fc:${F.color}"><img src="img/p27/lider_klan_sancak.webp" alt="" draggable="false"><small>${TITLES.clan.name}</small></div>
+  return `<div class="mon"><div class="honour-crest" style="--fc:${F.color}"><img src="img/p27/lider_klan_sancak.webp" alt="" draggable="false"><small>${TITLES.clan.name}</small></div>
     <div class="minfo"><h3><span style="color:${F.color}">${esc(c.name)}</span> ${titleChip('clan')}${c.mine ? ' <span class="chip up">Senin klanın</span>' : ''}</h3>
       <div class="kv"><div><small>Taraf</small><span style="color:${F.color}">${F.name}</span></div><div><small>Lider</small>${c.leader ? esc(c.leader) : '—'}</div><div><small>Üye</small>${c.members}/${c.max}</div><div><small>Klan seviyesi</small>${c.lvl}</div><div><small>Klan gücü</small>${fmt(c.power)}</div></div>
       <p class="mut">Klan gücü en yüksek klanın bütün üyeleri ${TITLES.clan.name} unvanını ve çerçevesini taşır. Unvan en geç 10 dakikada bir güncellenir.</p>
@@ -319,5 +319,6 @@ ACT.monument = d => openWin({ title: 'Taş Yemini', top: true, tab: d?.tab || 'c
   render: t => {
     const D = cur().data;
     if (!D) return loading;
-    return t === 'champ' ? champHtml(D.champ) : t === 'clan' ? topClanHtml(D.clan) : t === 'ruler' ? hooks.rulers?.(D) || '' : raceHtml({ ...D.war, mine: D.mine?.mine, buff: D.mine?.buff });
+    const panel = t === 'champ' ? champHtml(D.champ) : t === 'clan' ? topClanHtml(D.clan) : t === 'ruler' ? hooks.rulers?.(D) || '' : raceHtml({ ...D.war, mine: D.mine?.mine, buff: D.mine?.buff });
+    return `<section class="honours" data-table="${t}">${panel}</section>`;
   } });
