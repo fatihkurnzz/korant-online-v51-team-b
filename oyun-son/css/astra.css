@@ -1825,23 +1825,20 @@ html:not(.r4-astra) .kf-explorer {display:none}
 }
 #giris .arrival-hall,#kayit-kurtar.arrival-recovery::before {
  content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(#06080eb0,#17121940 65%,#03040899),var(--form-E01,radial-gradient(#353944,#060709)) center/cover
+ background:linear-gradient(#080b12a8,#070810bf),url(../sahneler/k03.webp) center/cover
 }
-#giris .arrival-hall i {position:absolute;top:14%;left:9%;width:15%;height:55%;background:var(--v16-sancak-sancak) center/contain no-repeat;filter:drop-shadow(2px 6px 7px #0009)}
-#giris .arrival-hall i+i {left:auto;right:9%;background-image:var(--v16-sancak-ocak)}
 #giris .arrival-scroll {width:100%;height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;padding:3cqh 0}
 #giris.arrival-account :is(h1,h2),#kayit-kurtar.arrival-recovery h2 {
  text-align:center;color:#f5d39b;font:700 clamp(15px,2.55cqw,48px)/1.12 "Source Serif 4",Georgia,serif;
  text-transform:uppercase;text-shadow:0 2px 5px black;letter-spacing:.04em;margin:0
 }
-#giris.arrival-account h1 {margin:auto 0 1.4cqh}
-#giris.arrival-account h2 {font-size:max(13px,1.47cqw)}
+#giris.arrival-account h1 {font-size:max(16px,1.95cqw)}
 #giris.arrival-account form,#kayit-kurtar.arrival-recovery .kk-kutu {
- width:clamp(350px,42cqw,1000px);max-width:93cqw;box-sizing:border-box;
+ width:clamp(350px,40cqw,1100px);max-width:93cqw;box-sizing:border-box;
  background:linear-gradient(145deg,#161927fa,#070810fa);border:3px ridge #a5793c;border-radius:7px;
  padding:max(9px,2.8cqh) max(14px,2.7cqw);box-shadow:0 0 0 2px #0e0a07,inset 0 0 0 3px #32271b,0 12px 30px #0009
 }
-#giris.arrival-account form {display:grid;gap:max(6px,1.65cqh);margin-bottom:auto}
+#giris.arrival-account form {display:grid;gap:max(6px,1.65cqh);margin:auto 0;border:1px solid #e0b454;box-shadow:0 0 0 2px #15141b,0 10px 28px #020204a1;background:linear-gradient(115deg,#14141e,#0d0e18)}
 #giris.arrival-account .arrival-tabs,#kayit-kurtar.arrival-recovery .kk-btn {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(5px,1cqw)}
 #giris.arrival-account button,#kayit-kurtar.arrival-recovery button {
  min-width:44px;min-height:max(44px,6.5cqh);border:2px ridge #ae854a;border-radius:5px;
@@ -1865,17 +1862,17 @@ html:not(.r4-astra) .kf-explorer {display:none}
 @container (max-height:480px) {
  #giris.arrival-account form {gap:5px;padding-block:8px}
  #giris .arrival-scroll {padding-block:5px}
- #giris.arrival-account h1 {margin-bottom:4px}
- #giris.arrival-account h2 {display:none}
+ #giris.arrival-account h1 {font-size:max(14px,1.8cqw)}
  #giris.arrival-account label input {height:44px}
 }
 
 @container (max-height:390px) and (min-width:530px) {
  #giris.arrival-account form:has([data-m=register][aria-pressed=true]) {
   width:90cqw;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:2cqw;
-  grid-template-areas:"tabs tabs" "user help" "pass note" "repeat error" "repeat submit";
+  grid-template-areas:"title title" "tabs tabs" "user help" "pass note" "repeat error" "repeat submit";
   align-items:center;padding:6px 10px
  }
+ #giris.arrival-account h1 {grid-column:1/-1;grid-row:1}
  #giris .arrival-tabs {grid-area:tabs}
  #giris label:nth-of-type(1) {grid-area:user}
  #giris label:nth-of-type(2) {grid-area:pass}
@@ -1884,12 +1881,24 @@ html:not(.r4-astra) .kf-explorer {display:none}
  #giris form p:last-child {grid-area:note}
  #giris .arrival-error {grid-area:error}
  #giris .gr-go {grid-area:submit}
- #giris.arrival-account form:has([data-m=login][aria-pressed=true]) {grid-template-areas:"tabs" "user" "pass" "error" "submit" "note"}
+ #giris.arrival-account form:has([data-m=login][aria-pressed=true]) {grid-template-areas:"title" "tabs" "user" "pass" "error" "submit" "note"}
 }
 @container (min-height:600px) {
- #giris.arrival-account form {min-height:65cqh;align-content:space-evenly;border:1px solid #c69249;outline:3px double #6c5432;outline-offset:5px}
- #giris.arrival-account h1 {margin-bottom:3cqh}
- #giris.arrival-account label {height:max(50px,6.9cqh)}
+ #giris.arrival-account form {min-height:66.7cqh;align-content:space-between;padding:4.2cqh 3.7cqw 4.7cqh;gap:1.25cqh}
+ #giris.arrival-account form[data-mode=register] {min-height:75.6cqh;gap:1.1cqh;padding-block:3.2cqh}
+ #giris.arrival-account label {display:grid;grid-template-columns:100%;gap:.85cqh;background:none;padding:0;border:none}
+ #giris.arrival-account label span {font-size:max(12px,1.06cqw);font-weight:600;color:#fff4df}
+ #giris.arrival-account input {width:100%;border:1px solid #b99349;background:#0b0b12;border-radius:4px;height:max(44px,5.65cqh);font:500 max(16px,1.15cqw)/1 Roboto,sans-serif}
+ #giris.arrival-account input:focus {outline:2px solid #ffdd8d}
+ #giris.arrival-account form[data-mode=register] input {height:max(44px,4.85cqh)}
+ #giris.arrival-account button {min-height:max(44px,5.3cqh);border:1px solid #b99141}
+ #giris.arrival-account .gr-go {min-height:max(44px,6.8cqh)}
+ #giris.arrival-account :is([aria-pressed=true],.gr-go) {background:linear-gradient(#aa7f34,#956a28);border-color:#ffdc83}
+ #giris.arrival-account p {font-size:max(11px,.98cqw)}
+ #giris.arrival-account .arrival-error {padding:1.25cqh .4em}
+ #giris.arrival-account .arrival-tabs {gap:1.25cqw}
+ #giris.arrival-account form[data-mode=login] .gr-go {margin-top:2.2cqh}
+ #giris.arrival-account form[data-mode=login]:has(.arrival-error:not(:empty)) .gr-go {margin-top:0}
 }
 @layer astra {
  html #loading.ld.stuck .ld-foot :is(.sv-go,.ld-go,.arrival-progress,.ld-ipucu) {display:none!important}

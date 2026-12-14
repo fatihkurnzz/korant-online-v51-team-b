@@ -1,23 +1,18 @@
 // R002. Hesap doğrulaması api.js içinde kalır. Yerel oyunda bu ekran açılmaz.
 import { authCall } from './api.js';
-import { formYukle } from './astra.js';
-import { v16Yukle } from './p35-v16.js';
 
 export function showLogin(note = '') {
-  formYukle();
-  v16Yukle('ortak');
   return new Promise(resolve => {
     const el = document.createElement('div');
     el.id = 'giris';
     el.className = 'arrival-account';
-    el.innerHTML = `<div class="arrival-hall" aria-hidden="true"><i></i><i></i></div>
+    el.innerHTML = `<div class="arrival-hall" aria-hidden="true"></div>
       <div class="arrival-scroll">
-        <h1>Hesap girişi ve kayıt</h1>
         <form autocomplete="on" aria-labelledby="arrival-title">
-          <h2 id="arrival-title"></h2>
+          <h1 id="arrival-title"></h1>
           <div class="arrival-tabs">
             <button type="button" data-m="login">Giriş yap</button>
-            <button type="button" data-m="register">Hesap aç</button>
+            <button type="button" data-m="register">Kayıt ol</button>
           </div>
           <label><span>Kullanıcı adı</span><input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></label>
           <label><span>Şifre</span><input name="pass" type="password" maxlength="72" required></label>
@@ -38,12 +33,13 @@ export function showLogin(note = '') {
       form.setAttribute('aria-busy', String(value));
       for (const button of [...tabs, submit]) button.disabled = value;
       for (const input of [user, pass, pass2]) input.readOnly = value;
-      submit.textContent = value ? 'Bekle…' : mode === 'login' ? 'Giriş yap' : 'Hesabı aç';
+      submit.textContent = value ? 'Bekle…' : mode === 'login' ? 'Giriş yap' : 'Kayıt ol';
     }
     function choose(next) {
       const create = next === 'register';
       mode = next;
-      form.querySelector('h2').textContent = create ? 'Yeni hesap kaydı' : 'Hesap girişi';
+      form.dataset.mode = next;
+      form.querySelector('h1').textContent = create ? 'Yeni hesap oluştur' : 'Korant Online';
       for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.m === mode));
       pass.value = pass2.value = '';
       pass.autocomplete = create ? 'new-password' : 'current-password';
