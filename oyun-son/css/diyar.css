@@ -52,11 +52,35 @@
  #game #win .atlas button:focus-visible,#game #modal :is(.atlas-weather,.atlas-score) button:focus-visible {outline:2px solid white!important;outline-offset:-4px}
  #game #win .atlas-map {min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
  #game #win .atlas-map .dmap {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;border:none!important;filter:none!important;border-radius:0!important}
- #game #win .atlas-map .mpin-g {cursor:pointer}
- #game #win .atlas-map .mpin-g>* {pointer-events:none!important}
- #game #win .atlas-map .mpin-g .mhit2 {display:inline!important;pointer-events:all!important}
- #game #win .atlas-map .mpin-g:is(:focus-visible,:hover) .mlab-bg {fill:#473019;stroke:#ffcd64;stroke-width:2}
- #game #win .atlas-map .mlab {font:700 12px Arial,sans-serif!important;fill:#ffe5af;text-shadow:0 1px 1px #000}
+ #game #win .atlas-map {container:atlasMap / size}
+ #game #win .atlas-bar small {font:inherit}
+ #game #win .atlas-sheet {
+  position:relative;width:min(100cqw,133.33333cqh);aspect-ratio:4/3;container:sheet / size;
+  box-shadow:0 0 24px #000
+ }
+ #game #win .atlas-sheet img {display:block;width:100%;height:100%;pointer-events:none}
+ #game #win .atlas-sheet button.mpin-g {
+  position:absolute!important;left:var(--px)!important;top:var(--py)!important;
+  translate:-50% -50%;width:var(--pw)!important;height:var(--ph)!important;background:none!important;
+  border:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important
+ }
+ #game #win .atlas-sheet .mpin-g>* {position:absolute;left:50%;translate:-50% -50%;pointer-events:none}
+ #game #win .atlas-sheet .mpin-g svg {
+  top:50%;width:clamp(19px,3.6cqw,58px);height:auto;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(#151114 40%,var(--owner));border:1px solid #cfaa63;
+  box-shadow:0 0 0 2px #241307,0 0 8px 2px var(--owner)
+ }
+ #game #win .atlas-sheet .mpin-g.mine svg {border-color:#ffda6e;box-shadow:0 0 0 2px #573f15,0 0 0 3px #ffe694,0 0 14px #ffe48e90}
+ #game #win .atlas-sheet .mlab {
+  top:calc(50% + max(16px,2.27cqw));display:block;width:max-content;min-width:var(--ribbon);
+  padding:.17em .64em .23em;border-radius:.26em;border:1px solid #bd9559;
+  background:linear-gradient(#30221c,#120d0a 57%,#221714);color:#fff0c4;text-shadow:0 1px 1px black;
+  font:700 clamp(11px,1.78cqw,30px)/1.1 var(--serif)!important;white-space:nowrap;
+  box-shadow:inset 0 -2px var(--owner),0 1px 3px #080605
+ }
+ #game #win .atlas-sheet .ash .mlab {color:#ddd4c8;background:#201c1c}
+ #game #win .atlas-sheet .mpin-g:is(:hover,:focus-visible,:active) .mlab {border-color:#ffdc78;color:white;background:#523514}
+ @container realmBook (width < 880px) {#game #win .atlas-bar small {display:none}}
  #game #win .atlas-side {
   background:linear-gradient(var(--dark),#080910);min-height:0;display:grid;
   grid-template-rows:max(44px,8.8cqh) minmax(0,1fr) max(44px,6.66cqh);gap:2.2cqh;
@@ -66,7 +90,7 @@
  #game #win .atlas-info b {color:var(--honey);font:700 max(12px,1.35cqw)/1.05 var(--serif);text-transform:uppercase}
  #game #win .atlas-info span {font-size:var(--hint);color:#dfd6c4}
  #game #win .atlas-info i {position:absolute;right:0;top:50%;translate:0 -50%;border:1px solid #c39854;border-radius:50%;width:1.24em;line-height:1.14;color:#fde1a3}
- #game #win .atlas-zones {display:grid;gap:1.5cqh;grid-template-rows:repeat(4,minmax(max-content,1fr));overflow:auto;padding:3px;scrollbar-width:thin}
+ #game #win .atlas-zones {display:grid;gap:1.5cqh;grid-auto-rows:minmax(max-content,1fr);overflow:auto;padding:3px;scrollbar-width:thin}
  #game #win .atlas .atlas-zone {
   display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;text-align:left;gap:.38em;
   border-color:var(--owner)!important;color:#e7dbc5!important;box-shadow:inset 0 0 0 2px #0c0e14,0 0 6px #000!important
@@ -74,7 +98,7 @@
  #game #win .atlas-zone b {grid-area:1/1;font:700 max(12px,1.15cqw)/1.1 var(--serif);text-transform:uppercase;color:var(--honey)}
  #game #win .atlas-zone .atlas-owner {justify-self:start;grid-row:3;min-width:43%;text-align:center;background:#07080d;color:#f3e4bf;border:1px solid var(--owner);border-radius:1em;padding:.24em .9em;font-size:var(--hint)}
  #game #win .atlas-zone.mine .atlas-owner {color:#ffde91;box-shadow:0 0 .35em var(--owner)}
- #game #win .atlas-zone .atlas-bonus {font-size:var(--hint);font-weight:400}
+ #game #win .atlas-zone .atlas-bonus {grid-column:1/-1;font-size:var(--hint);font-weight:400}
  #game #win .atlas-zone .atlas-lock {grid-column:2;grid-row:1/3;opacity:.86}
  #game #win .atlas-zone .atlas-lock svg {width:1.3em;height:1.3em;fill:#c8aa77}
  #game #win .atlas .atlas-weather-open,#game #modal .atlas-weather .mbtns button:first-child {

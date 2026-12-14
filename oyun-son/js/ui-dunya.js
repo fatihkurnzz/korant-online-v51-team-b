@@ -308,23 +308,31 @@ const RIBBON = (x, y, text, w) => `<g class="rib"><path d="M${x - w / 2 - 8} ${y
 let DIYAR_IMG = null;
 // B3 Tur 17 (Neon): Onaylı Vahran Diyar Haritası (2336x1752, 4:3). Dinamik pin + sahip halk imzası + çevirilebilir bölge plakası
 // (TR ve EN metinler alttaki yerleşik kurdele konumuna oturur; iki dilde de üst üste çift yazı veya komşu iğne çakışması oluşmaz).
-// Koordinatlar: [pinX, pinY, bölge elipsi cx, cy, rx, ry].
 const DIYAR_URL = 'sahneler/diyar_haritasi.webp';
-// Dokunma alanı, iğnenin ucunu da kapsar. Dört bölge her ölçekte ayrıdır.
-const ZHIT = { 1: [1170, 474, 452, 432], 2: [1622, 211, 516, 440], 3: [620, 725, 550, 490], 4: [352, 185, 576, 470] };
+// KOR-SAH-049, 2336×1752. Soldan ve üstten işaret merkezi, dokunma alanı ve yazılı şeridin genişliği.
 const ZPIN = {
-  1: [1412, 686, 1410, 700, 310, 210],
-  2: [1837, 431, 1840, 465, 290, 250],
-  3: [931, 979, 934, 1045, 330, 230],
-  4: [656, 424, 658, 450, 290, 210],
+  1: [1412, 690, 452, 424, 404],
+  2: [1837, 431, 516, 440, 340],
+  3: [931, 993, 584, 490, 512],
+  4: [656, 424, 576, 470, 352],
 };
 function mapImg(zs) {
-  const k = 5.4, W = 2336, H = 1752;
-  const lands = zs.map(z => { const [, , cx, cy, rx, ry] = ZPIN[z.id] || [0, 0, 0, 0, 0, 0], mine = z.owner === S.faction, col = fcol(z.owner);
-    return `<g class="mzf ${z.owner || 'none'} ${mine ? 'mine' : ''} ${zAsh(z.id) ? 'ash' : ''}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" fill-opacity="${z.owner ? .16 : 0}"/>${zAsh(z.id) ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1a1612" fill-opacity=".55"/>` : ''}${mine ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f2cf6a" stroke-width="6" stroke-dasharray="28 14"/>` : ''}</g>`; }).join('');
-  const labels = zs.map(z => { const [lx, ly] = ZPIN[z.id] || [0, 0], rw = Math.max(76, Math.min(168, Math.round((z.name.length + 2) * 7.8 + 12)));
-    return `<g class="mpin-g" tabindex="0" data-a="gate" data-tab="zones" data-zone="${z.id}" role="button" aria-label="${esc(z.name)}" transform="translate(${lx} ${ly}) scale(${k})"><circle class="mhit" cx="0" cy="-2" r="54" fill="transparent"/>${ZHIT[z.id] ? `<rect class="mhit2" x="${(ZHIT[z.id][0] - lx) / k}" y="${(ZHIT[z.id][1] - ly) / k}" width="${ZHIT[z.id][2] / k}" height="${ZHIT[z.id][3] / k}" fill="transparent"/>` : ''}<path d="M0 -24 c-7.5 0 -11.5 4.8 -11.5 10.5 c0 7.5 11.5 17.5 11.5 17.5 s11.5 -10 11.5 -17.5 c0 -5.7 -4 -10.5 -11.5 -10.5z" class="mpin" fill="${fcol(z.owner)}" stroke="#f2cf6a" stroke-width="1.5"/><circle cx="0" cy="-13" r="3.6" fill="#120c08"/>${z.owner ? `<g class="mo-own">${SIGN_SVG[z.owner](0, 29)}</g>` : ''}<rect class="mlab-bg" x="${-rw / 2}" y="2" width="${rw}" height="18" rx="4" fill="#120c08ee" stroke="#c9a45acc" stroke-width="1.1"/><text class="mlab" x="0" y="15.5" text-anchor="middle" aria-hidden="true">${esc(z.name)}</text></g>`; }).join('');
-  return `<svg class="dmap fancy img i18n" viewBox="0 0 ${W} ${H}" role="group" aria-label="Diyar Haritası"><image href="${DIYAR_IMG}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${lands}${labels}</svg>`;
+  const W = 2336, H = 1752;
+  const buttons = zs.map(z => {
+    const pin = ZPIN[z.id];
+    if (!pin) return '';
+    const [x,y,w,h,ribbon] = pin;
+    const owner = z.owner ? fname(z.owner) : 'Sahipsiz';
+    const sigil = SIGN_SVG[z.owner]?.(0,0);
+    const label = esc(z.name);
+    return `<button class="mpin-g${z.owner === S.faction ? ' mine' : ''}${zAsh(z.id) ? ' ash' : ''}" type="button"
+      data-a="gate" data-tab="zones" data-zone="${z.id}" aria-label="${label} · ${esc(owner)}"
+      style="--px:${100*x/W}%;--py:${100*y/H}%;--pw:${100*w/W}%;--ph:${100*h/H}%;--ribbon:${100*ribbon/W}cqw;--owner:${fcol(z.owner)}">
+      <svg viewBox="-14 -14 28 28" aria-hidden="true">${sigil || '<circle r="4" fill="#fff0b5"/>'}</svg>
+      <span class="mlab">${label}</span></button>`;
+  }).join('');
+  return `<div class="atlas-sheet" role="group" aria-label="Diyar Haritası">
+    <img src="${esc(DIYAR_IMG)}" width="${W}" height="${H}" alt="" draggable="false">${buttons}</div>`;
 }
 function mapSvg(zs) {
   const hub = [198, 172];
@@ -363,7 +371,7 @@ function mapHtml(M) {
     <div class="atlas-bar">
       <button data-a="closeWin">‹ <span>Geri</span></button>
       <button data-a="otag">${KINGDOM.court}</button>
-      <strong>Diyar Haritası</strong>
+      <strong>Diyar Haritası <small>(${M.zones.length} bölge)</small></strong>
       <span>${ri('akce')} ${fmt(S.akce)}</span>
       <span>${ri('energy')} ${energyNow().e}/${ENERGY.max}</span>
     </div>
