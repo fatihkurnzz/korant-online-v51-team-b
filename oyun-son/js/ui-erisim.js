@@ -1,6 +1,6 @@
 // Ayarlar → Erişilebilirlik sekmesi ve ana ekrandaki erişilebilirlik simgesi. Ayarlar cihazda saklanır (a11y.js);
 // burası yalnızca düğmeleri çizer ve sesli ipuçlarının ekrandaki yazısını gösterir. Stiller css/v9.css (.ae-*, html.a-*).
-import { ACT, redraw, med, toast } from './ui-core.js';
+import { ACT, cur, redraw, med, toast } from './ui-core.js';
 import { A, A11Y_DEFAULT, setA11y } from './a11y.js';
 import { setPlayHook } from './audio.js';
 import { lang, tr } from './i18n.js';
@@ -11,18 +11,32 @@ const seg = (k, opts) => `<span class="ae-seg">${opts.map(([v, l]) => `<button c
 const row = (icon, name, note, ctl, on) => `<div class="row">${med(icon, on ? 'green' : '')}<div class="grow"><b>${name}</b><br><span class="mut">${note}</span></div><div class="qb">${ctl}</div></div>`;
 const head = t => `<h3 class="ae-h">${t}</h3>`;
 
+ACT.aeMore = () => {
+  const w = cur();
+  if (w?.tab !== 'erisim') return;
+  w.aeMore = !w.aeMore;
+  redraw();
+  const button = document.querySelector('#page [data-a=aeMore]');
+  if (button) {
+    button.focus({ preventScroll: true });
+    if (w.aeMore) button.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+};
+
 export function pageErisim() {
-  const pct = Math.round(A.scale * 100);
+  const pct = Math.round(A.scale * 100), more = !!cur()?.aeMore;
   return `<div class="ae">
     <section class="ae-read">
-    ${row('news', 'Görsel karşılıklar', 'Örs sonucu, Boss girişi, zafer gibi sesli ipuçları ekranda yazıyla da görünür.', sw(A.captions, 'captions'), A.captions)}
-    ${row('book', 'Yazı boyutu', 'Küçük yazılar (10–12 piksel) okunaklı hâle gelir.', seg('text', [['n', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']]), A.text !== 'n')}
-    ${row('star', 'Yüksek kontrast', 'Parşömen üstündeki yazılar koyulaşır, kenarlar netleşir.', sw(A.hc, 'hc'), A.hc)}
-    ${row('gem', 'Renk körü modu', 'Nadirlik çerçeve deseni ve işaretle, olumlu/olumsuz etkiler ▲/▼ ile de ayrılır.', sw(A.cb, 'cb'), A.cb)}
+    ${row('news', 'Sesli ipuçları için altyazı', 'Sesli ipuçlarını yazıyla göster.', sw(A.captions, 'captions'), A.captions)}
+    ${row('book', 'Yazı boyutu', 'Küçük metinleri büyüt.', seg('text', [['n', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']]), A.text !== 'n')}
+    ${row('star', 'Yüksek kontrast', 'Yazıları ve kenarları belirginleştir.', sw(A.hc, 'hc'), A.hc)}
+    ${row('gem', 'Renk körü modu', 'Nadirlik için desen, etkiler için ▲ ve ▼ kullan.', sw(A.cb, 'cb'), A.cb)}
     </section>
     <div class="ae-sample" data-scale="${A.text}" data-ae-contrast="${A.hc}" aria-live="polite">
       <b>Altyazı önizlemesi</b><span>Şaman Yashka: “Kül Geçidi’nde fırtına yükseliyor, hazır ol!”</span>
     </div>
+    <button class="ae-more" data-a="aeMore" aria-controls="ae-options" aria-expanded="${more}">Oyun ölçeği %${pct} · Işık, ses ve dokunma ${more ? '▴' : '▾'}</button>
+    <section id="ae-options" ${more ? '' : 'hidden'}>
     ${head('Oyun ölçeği')}
     <div class="row ae-scale">${med('expand', 'gold')}<div class="grow"><b>Oyunu ölçeklendir</b> <b class="ae-val">%${pct}</b><br><span class="mut">Pencereler, düğmeler ve ana ekran parçaları birlikte küçülür ya da büyür; 3B sahne değişmez.</span>
       <label class="aysl"><input type="range" min="80" max="115" step="5" value="${pct}" data-ae="scale" aria-label="Oyun ölçeği"><output>%${pct}</output></label></div><div class="qb"><button class="btn sm" data-a="aeSet" data-k="scale" data-v="${A11Y_DEFAULT.scale}">Varsayılan</button></div></div>
@@ -45,7 +59,7 @@ export function pageErisim() {
     ${row('quest', 'Öğretici ve fragman', 'Açılış anlatımını yeniden izle.', '<button class="btn sm" data-a="aeTut">İzle</button>', false)}
     ${row('mail', 'Sohbeti kapat', 'Ana ekrandaki sohbet şeridi gizlenir (Menü’den yine açılır). Engelleme ve küfür süzgeci açık kalır.', sw(A.noChat, 'noChat'), A.noChat)}
     ${row('news', 'Bildirim sınırı', 'Etkinlik hatırlatma bandı (başlamadan 1 saat ve 5 dakika önce) gösterilmez; etkinlik saatleri Sefer › Etkinlikler sekmesinde durur.', sw(A.noTicker, 'noTicker'), A.noTicker)}
-    <p class="mut">Erişilebilirlik ayarları bu cihazda saklanır.</p></div>`;
+    <p class="mut">Erişilebilirlik ayarları bu cihazda saklanır.</p></section></div>`;
 }
 const TOGGLE_INV = { noFlash: 1, noShake: 1, noBloom: 1, noStop: 1 };
 ACT.aeTog = d => { const k = d.k; if (k === 'orient') setA11y({ orient: A.orient === 'lock' ? 'auto' : 'lock' }); else setA11y({ [k]: !A[k] }); redraw(); if (TOGGLE_INV[k] === undefined && k !== 'orient') toast(A[k] ? 'Açıldı.' : 'Kapandı.'); };

@@ -260,15 +260,42 @@
 @layer astra {
  @container dial (width >= 1220px) and (height >= 760px) {
   #game #win[data-scr=ayarlar]>.frame:has(.ae-read) {
-   overflow:visible!important;top:10.11cqh!important;bottom:17.55cqh!important;padding-bottom:1cqh!important;
-   grid-template-rows:8.22cqh minmax(0,1fr)!important
+   overflow:visible!important;top:9.94cqh!important;bottom:17.72cqh!important;padding-bottom:1cqh!important;
+   grid-template-rows:8.56cqh minmax(0,1fr)!important
   }
-  #game #win[data-scr=ayarlar] .ae-read {padding:1.9cqh 1.85cqw;margin:0 1.94cqw 1.8cqh}
-  #game #win[data-scr=ayarlar] .ae-read .row {min-height:7.1cqh!important}
+  #game #win[data-scr=ayarlar] .ae-read {padding:2.86cqh 1.85cqw;margin:0 1.88cqw 1.8cqh;gap:0}
+  #game #win[data-scr=ayarlar] .ae-read .row {min-height:6.85cqh!important}
   #game #win[data-scr=ayarlar] .ae-sample {
-   position:absolute;inset:auto 9% -13cqh;min-height:9.78cqh;margin:0;
+   position:absolute;inset:auto 8.9% -13.36cqh;min-height:9.78cqh;margin:0;
    padding:.5cqh 1.1cqw;pointer-events:none
   }
   #game #win[data-scr=ayarlar]>.frame:has(.ae-read) #page {position:static!important}
+ }
+}
+
+@layer astra {
+ #game #win[data-scr=ayarlar] .ae .ae-more {
+  display:block!important;width:max-content!important;max-width:100%!important;margin:.5em auto!important;padding:.3em 1em!important;
+  min-height:44px!important;white-space:normal!important;line-height:1.2!important;
+  background:none!important;border:0!important;box-shadow:none!important;color:var(--accent)!important
+ }
+ #game #win[data-scr=ayarlar] .ae .ae-more:focus-visible {outline:2px solid var(--accent)!important}
+ #game #win[data-scr=ayarlar] #ae-options[hidden] {display:none!important}
+ #game #win[data-scr=ayarlar] .ae-read .row {align-items:center!important}
+ @container dial (width >= 1220px) and (height >= 760px) {
+  #game #win[data-scr=ayarlar]>.frame:has(.ae-read)>header h2 {font-size:1.45cqw!important;padding-top:.35cqh!important}
+  #game #win[data-scr=ayarlar]>.frame:has(.ae-read) .wbody {gap:3.78cqh!important}
+  #game #win[data-scr=ayarlar] .ae-read .row .grow>br {display:none}
+  #game #win[data-scr=ayarlar] .ae-read .row .grow>.mut {
+   display:inline!important;font:500 var(--txt)/1.2 Roboto,Arial,sans-serif!important;margin-left:.7em!important;color:#eee1ca!important
+  }
+  #game #win[data-scr=ayarlar] .ae-read .row .grow>b {color:#f6e7ca!important}
+  #game #win[data-scr=ayarlar] .ae-read .row .grow>b::before {content:'•';margin-right:.55em;color:#ffd48d}
+  #game #win[data-scr=ayarlar] .ae-read .row button {min-height:44px!important}
+  #game #win[data-scr=ayarlar] .ae-read .row .aytog {width:8.6cqw!important}
+  #game #win[data-scr=ayarlar] .ae-read .row .ae-seg {gap:.34cqw}
+  #game #win[data-scr=ayarlar] .ae-read .row button[aria-pressed=false] {
+   box-shadow:none!important;border:1px solid #857354!important;color:#ffe9c7!important;background:#171922!important
+  }
  }
 }
