@@ -1,0 +1,185 @@
+/* R010 · Onaylı Vahran tablosu ve yaşayan bölge kayıtları. */
+@layer astra {
+ #game #win.full:has(.atlas):not([hidden]),#game #modal:not([hidden]):has(:is(.atlas-weather,.atlas-score)) {
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:grid!important;
+  grid-template:minmax(0,1fr)/minmax(0,1fr)!important;place-items:stretch!important;zoom:1!important;
+  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
+  overflow:hidden!important;container:realmBook / size!important;
+  --ink:#f3e6c9;--honey:#f4d089;--metal:#b28c51;--dark:#10111a;--paper:#202332;
+  --trim:inset 0 0 0 2px #08080b,inset 0 0 0 3px #665238,0 3px 6px #0009;
+  --serif:"Source Serif 4",Georgia,serif;--size:max(12px,1.15cqw);--hint:max(11px,.985cqw);
+  --radius:max(5px,.58cqw);--border:clamp(1px,.13cqw,3px)
+ }
+ html[data-faction=ocak] #game #win.full:has(.atlas):not([hidden]),html[data-faction=ocak] #game #modal:not([hidden]):has(.atlas-weather,.atlas-score) {
+  --dark:#180f13;--paper:#2f2025;--metal:#bc8049
+ }
+ #game #win.full:has(.atlas) :is(.frame,.wbody,#page) {
+  position:static!important;inset:auto!important;zoom:1!important;transform:none!important;translate:none!important;
+  display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;overflow:hidden!important;
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  gap:0!important;padding:0!important;margin:0!important;border:none!important;box-shadow:none!important;
+  background:none!important;border-radius:0!important;isolation:isolate
+ }
+ #game #win.full:has(.atlas) :is(.frame>header,.wbody>nav,.scrim),
+ #game #win.full:has(.atlas) :is(.frame,.wbody,#page,h2,button)::before,
+ #game #win.full:has(.atlas) :is(.frame,.wbody,#page,h2,button)::after,
+ #game #modal :is(.atlas-weather,.atlas-score):is(.box,button)::before,
+ #game #modal :is(.atlas-weather,.atlas-score):is(.box,button)::after {display:none!important;content:none!important}
+ #game #win #page .atlas {
+  display:grid;grid-template-columns:minmax(0,1fr) max(29.8cqw,206px);grid-template-rows:max(44px,6.9cqh) minmax(0,1fr);
+  background:radial-gradient(ellipse at 20% 34%,#59432e,transparent 56%),var(--dark);
+  color:var(--ink);font:500 var(--size)/1.2 Roboto,Arial,sans-serif;text-shadow:0 2px 3px black;min-height:0
+ }
+ #game #win .atlas-bar {
+  display:flex;align-items:center;gap:1cqw;padding:0 .8cqw;grid-column:1/-1;min-width:0;
+  background:linear-gradient(#12121cda,#080911ee),var(--a-ui_halk_panel_center_tile_512);
+  border-bottom:2px ridge var(--metal);box-shadow:var(--trim)
+ }
+ #game #win .atlas-bar strong {
+  margin:0 auto 0 0!important;padding:0!important;border:none!important;background:none!important;
+  font:700 max(14px,1.66cqw)/1.1 var(--serif)!important;color:var(--honey)!important;letter-spacing:.028em!important;text-transform:uppercase
+ }
+ #game #win .atlas-bar>span {display:flex;align-items:center;gap:.45em;padding:.26em .8em;border:1px solid var(--metal);border-radius:2em;background:#08080c}
+ #game #win .atlas-bar .ri {font-size:1.15em}
+ #game #win .atlas button,#game #modal .atlas-weather .mbtns button {
+  position:relative!important;inset:auto!important;min-width:44px!important;min-height:44px!important;transform:none!important;
+  white-space:normal!important;margin:0!important;letter-spacing:normal!important;cursor:pointer!important;
+  font:600 var(--size)/1.15 Roboto,Arial,sans-serif!important;padding:.33em .95em!important;
+  color:var(--ink)!important;background:linear-gradient(var(--paper),var(--dark))!important;
+  border:var(--border) solid var(--metal)!important;border-radius:var(--radius)!important;box-shadow:var(--trim)!important
+ }
+ #game #win .atlas button:active,#game #modal .atlas-weather .mbtns button:active {filter:brightness(1.46)}
+ #game #win .atlas button:focus-visible,#game #modal :is(.atlas-weather,.atlas-score) button:focus-visible {outline:2px solid white!important;outline-offset:-4px}
+ #game #win .atlas-map {min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
+ #game #win .atlas-map .dmap {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;border:none!important;filter:none!important;border-radius:0!important}
+ #game #win .atlas-map .mpin-g {cursor:pointer}
+ #game #win .atlas-map .mpin-g>* {pointer-events:none!important}
+ #game #win .atlas-map .mpin-g .mhit2 {display:inline!important;pointer-events:all!important}
+ #game #win .atlas-map .mpin-g:is(:focus-visible,:hover) .mlab-bg {fill:#473019;stroke:#ffcd64;stroke-width:2}
+ #game #win .atlas-map .mlab {font:700 12px Arial,sans-serif!important;fill:#ffe5af;text-shadow:0 1px 1px #000}
+ #game #win .atlas-side {
+  background:linear-gradient(var(--dark),#080910);min-height:0;display:grid;
+  grid-template-rows:max(44px,8.8cqh) minmax(0,1fr) max(44px,6.66cqh);gap:2.2cqh;
+  padding:1.3cqw;margin:2.6cqh 1.45cqw 3.7cqh 0;border:var(--border) solid var(--metal);box-shadow:var(--trim);border-radius:var(--radius)
+ }
+ #game #win .atlas .atlas-info {display:grid;place-content:center;gap:.32em;border:none!important;background:none!important;box-shadow:none!important;padding:0 1.35em!important}
+ #game #win .atlas-info b {color:var(--honey);font:700 max(12px,1.35cqw)/1.05 var(--serif);text-transform:uppercase}
+ #game #win .atlas-info span {font-size:var(--hint);color:#dfd6c4}
+ #game #win .atlas-info i {position:absolute;right:0;top:50%;translate:0 -50%;border:1px solid #c39854;border-radius:50%;width:1.24em;line-height:1.14;color:#fde1a3}
+ #game #win .atlas-zones {display:grid;gap:1.5cqh;grid-template-rows:repeat(4,minmax(max-content,1fr));overflow:auto;padding:3px;scrollbar-width:thin}
+ #game #win .atlas .atlas-zone {
+  display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;text-align:left;gap:.38em;
+  border-color:var(--owner)!important;color:#e7dbc5!important;box-shadow:inset 0 0 0 2px #0c0e14,0 0 6px #000!important
+ }
+ #game #win .atlas-zone b {grid-area:1/1;font:700 max(12px,1.15cqw)/1.1 var(--serif);text-transform:uppercase;color:var(--honey)}
+ #game #win .atlas-zone .atlas-owner {justify-self:start;grid-row:3;min-width:43%;text-align:center;background:#07080d;color:#f3e4bf;border:1px solid var(--owner);border-radius:1em;padding:.24em .9em;font-size:var(--hint)}
+ #game #win .atlas-zone.mine .atlas-owner {color:#ffde91;box-shadow:0 0 .35em var(--owner)}
+ #game #win .atlas-zone .atlas-bonus {font-size:var(--hint);font-weight:400}
+ #game #win .atlas-zone .atlas-lock {grid-column:2;grid-row:1/3;opacity:.86}
+ #game #win .atlas-zone .atlas-lock svg {width:1.3em;height:1.3em;fill:#c8aa77}
+ #game #win .atlas .atlas-weather-open,#game #modal .atlas-weather .mbtns button:first-child {
+  background:linear-gradient(#b48230,#563308)!important;border-color:#edc16a!important;text-transform:uppercase!important;color:white!important
+ }
+ @container realmBook (height < 715px) or (width < 1040px) {
+  #game #win .atlas-side {padding:4px;gap:3px;margin:0;grid-template-rows:44px minmax(0,1fr) 44px}
+  #game #win .atlas-zones {gap:4px;padding:0}
+  #game #win .atlas .atlas-zone {padding:3px 6px!important;gap:3px;grid-template-columns:minmax(0,1fr) auto}
+  #game #win .atlas-zone .atlas-owner {grid-area:1/2;min-width:0;padding:.18em .4em}
+  #game #win .atlas-zone b {grid-column:1;font:700 12px/1.08 Roboto,Arial,sans-serif;text-transform:none}
+  #game #win .atlas-zone .atlas-lock {grid-area:2/2;justify-self:end}
+  #game #win .atlas-zone .atlas-lock svg {width:12px;height:12px}
+  #game #win .atlas-zone .atlas-bonus {grid-area:2/1/3/-1;padding-right:16px}
+  #game #win .atlas-bar>span {padding:3px .4em}
+ }
+ @container realmBook (width < 640px) {
+  #game #win .atlas-bar>span {font-size:11px}
+  #game #win .atlas-bar strong {font-size:12px!important}
+ }
+}
+@layer astra {
+ #game #modal:not([hidden]):has(.atlas-weather,.atlas-score) {place-items:center!important;background:#04060bb0!important;backdrop-filter:none!important}
+ #game #modal .box:is(.atlas-weather,.atlas-score) {
+  position:relative!important;inset:auto!important;display:grid!important;grid-template-rows:max(44px,10.1cqh) minmax(0,1fr)!important;
+  width:80.125cqw!important;height:79.45cqh!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0 2.55cqw 2cqh!important;transform:none!important;translate:none!important;zoom:1!important;
+  background:linear-gradient(130deg,#151724f9,var(--dark))!important;box-shadow:var(--trim),0 10px 35px #000d!important;
+  border:var(--border) solid var(--metal)!important;border-radius:var(--radius)!important;
+  font:500 var(--size)/1.24 Roboto,Arial,sans-serif!important;color:var(--ink)!important;text-shadow:0 1px 3px #000;overflow:hidden!important
+ }
+ #game #modal :is(.atlas-weather,.atlas-score)>h2 {
+  position:static!important;inset:auto!important;display:grid!important;place-items:center!important;
+  width:auto!important;height:100%!important;max-width:none!important;padding:0 44px!important;margin:0!important;
+  background:none!important;border:none!important;box-shadow:none!important;clip-path:none!important;
+  font:700 max(14px,1.63cqw)/1.1 var(--serif)!important;letter-spacing:0!important;text-transform:uppercase!important;
+  color:var(--honey)!important;text-align:center!important;white-space:normal!important
+ }
+ #game #modal :is(.atlas-weather,.atlas-score)>h2::before,#game #modal :is(.atlas-weather,.atlas-score)>h2::after {display:none!important;content:none!important}
+ #game #modal :is(.atlas-weather,.atlas-score)>.x.mx {
+  position:absolute!important;inset:0 0 auto auto!important;translate:none!important;transform:none!important;
+  width:max(44px,4cqw)!important;height:max(44px,4cqw)!important;background:var(--a-ui_halk_icon_btn_close) center/68% no-repeat!important;
+  font-size:16px!important;overflow:hidden!important;color:transparent!important;border:none!important;box-shadow:none!important
+ }
+ #game #modal .atlas-weather>.in.wxin,#game #modal .atlas-score>.in {
+  display:flex!important;flex-direction:column;gap:2.4cqh!important;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important
+ }
+ #game #modal .atlas-weather .wxg {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;gap:2.5cqw!important}
+ #game #modal .atlas-score .atlas-report>div:first-child {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em}
+ #game #modal .atlas-weather .wxg>div,#game #modal .atlas-score article {
+  display:flex!important;flex-direction:column;gap:.6em!important;box-shadow:var(--trim)!important;
+  border:var(--border) solid var(--metal)!important;border-radius:var(--radius)!important;
+  background:linear-gradient(var(--paper),var(--dark))!important;padding:1.55cqw!important
+ }
+ #game #modal .atlas-score .atlas-report {display:block!important;overflow:auto!important;scrollbar-width:thin}
+ #game #modal .atlas-report article>b {color:var(--honey);font:700 1.13em var(--serif)}
+ #game #modal .atlas-report article small {font-size:var(--hint)}
+ #game #modal .atlas-balance {display:flex;gap:.45em;align-items:center;font-size:var(--hint)}
+ #game #modal .atlas-balance i {flex:1;height:.63em;box-shadow:0 0 0 1px #8b7854;border-radius:2em;background:linear-gradient(90deg,#da6946 var(--share),#649eda var(--share))}
+ #game #modal .atlas-balance span:first-child {color:#ff9d83}
+ #game #modal .atlas-balance span:last-child {color:#9fceff}
+ #game #modal .atlas-weather .whead {background:none!important;padding:0!important}
+ #game #modal .atlas-weather :is(.wxg h3,.whead b) {font:700 max(13px,1.24cqw)/1.2 var(--serif)!important;letter-spacing:.01em!important;color:var(--honey)!important;margin:0!important}
+ #game #modal .atlas-weather :is(.wbon,.wfcs) {position:relative;overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:var(--metal) var(--dark)}
+ #game #modal .atlas-weather .wrow {min-height:5.6cqh!important;background:none!important}
+ #game #modal .atlas-weather :is(.wfc em,.wslot b,.wrow b) {font:700 var(--size)/1.23 Roboto,Arial,sans-serif!important}
+ #game #modal .atlas-weather :is(.whead span,.wrow span,.wslot time,.wslot span,.mut,.wbon-more,.wfc-more) {font:400 var(--hint)/1.19 Roboto,Arial,sans-serif!important;white-space:normal!important;color:#eddfca!important}
+ #game #modal .atlas-weather .wslot {
+  grid-template-columns:6.7em 1.8em minmax(0,1fr)!important;align-items:center!important;
+  border:1px solid var(--metal)!important;background:linear-gradient(var(--paper),var(--dark))!important;
+  box-shadow:var(--trim)!important;padding:.52em .7em!important;gap:.2em .6em!important;margin:.35em 0!important
+ }
+ #game #modal .atlas-weather .wslot>span {grid-column:1/-1;display:block!important;height:auto!important;line-height:1.2!important;overflow:visible!important}
+ #game #modal .atlas-weather .wslot.now {border-color:#f7ce6d!important;background:linear-gradient(#59441d,#2c2114)!important}
+ #game #modal .atlas-weather .mbtns {display:flex!important;align-items:center;justify-content:center;gap:2.5cqw!important;flex:none!important;margin:0!important;padding:0!important}
+ #game #modal .atlas-weather .mbtns button {width:27%!important;flex:none!important;min-height:max(44px,6.25cqh)!important}
+ @container realmBook (height < 700px) or (width < 1040px) {
+  #game #modal .box:is(.atlas-score,.atlas-weather) {width:98cqw!important;height:98cqh!important;padding:0 1.2cqw 4px!important}
+  #game #modal .atlas-weather .wxg>div {padding:6px!important;gap:3px!important}
+  #game #modal .atlas-weather .wxg {gap:1cqw!important}
+  #game #modal .atlas-weather>.in.wxin {gap:5px!important}
+  #game #modal .atlas-weather .wslot {padding:4px!important}
+  #game #modal .atlas-weather .mbtns button {width:40%!important}
+ }
+}
+@layer astra {
+ #game #win.full.icm-var[data-icm=taht]:not(:has(.atlas))>.frame {
+  left:max(8px,var(--sal,0px))!important;right:auto!important;
+  width:max(60%,min(520px,100% - 16px))!important;max-width:max(60%,min(520px,100% - 16px))!important;transform:translate(0,-50%)!important
+ }
+ #game #win.full:has(.atlas)>.frame {position:relative!important;z-index:3}
+ #game #win.full:has(.atlas)>.icm {visibility:hidden!important}
+ #game #win .atlas-zone .atlas-owner {grid-column:1}
+ @container realmBook (height < 715px) or (width < 1040px) {
+  #game #win .atlas-zone .atlas-owner {grid-column:2}
+ }
+}
+@layer astra {
+ #game #modal :is(.atlas-weather,.atlas-score)>.x.mx::before,
+ #game #modal :is(.atlas-weather,.atlas-score)>.x.mx::after {display:none!important;content:none!important}
+ @container realmBook (height < 355px) {
+  #game #win .atlas-side {padding:0 2px;gap:0;border:none}
+  #game #win .atlas-zones {gap:2px}
+  #game #win .atlas .atlas-zone {gap:1px;padding:1px 5px!important}
+  #game #win .atlas-zone .atlas-owner {padding:.08em .3em}
+ }
+}

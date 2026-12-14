@@ -4,8 +4,8 @@
 // Arayüz kural hesaplamaz: sayılar sunucudan (realm.*) ya da ortak tablolardan (shared/realm.js) gelir.
 import { S, now, DEV, act } from './api.js';
 import { weekKey } from '../shared/content.js';
-import { ACT, $, hud, win, esc, fmt, toast, run, showModal, closeModal, openWin, reload, cur, loading, hooks, me, faceImg, titleChip, titleSvg, clockText, myPerks, myTier } from './ui-core.js';
-import { FACTIONS, FACTION_BONUS, WAR_BONUS, PREMIUM, bonusLines } from '../shared/content.js';
+import { ACT, $, hud, win, esc, fmt, energyNow, toast, run, showModal, closeModal, openWin, reload, cur, loading, hooks, me, faceImg, titleChip, titleSvg, clockText, myPerks, myTier } from './ui-core.js';
+import { FACTIONS, ENERGY, FACTION_BONUS, WAR_BONUS, PREMIUM, bonusLines } from '../shared/content.js';
 import { ZONES } from '../shared/zones.js';
 import { stageOpen } from '../shared/calc.js';
 const zAsh = id => !stageOpen(S, `${id}-1`, 0); // 20 Kas (Kül, oynanışta): oyuncunun henüz açmadığı bölge haritada küllü durur
@@ -117,13 +117,13 @@ ACT.worldInfo = () => {
   const row = b => `<div class="wrow ${b.tone}"><i class="${v15At(b.v15)}">${b.icon}</i><div><b>${b.src}</b><span>${b.text}</span></div></div>`;
   const slot = f => `<div class="wslot ${f.now ? 'now' : ''} ${f.k}"><time>${hm(f.from)}–${hm(f.to)}</time><i class="${v15At('hava-' + v15Wx(f.k, f.from))}">${WX_ICON[f.k]}</i><b>${WEATHER[f.k].name}</b><span>${WEATHER[f.k].short}</span></div>`;
   const day = d => F.filter(f => Math.floor((f.from + 3 * HOUR) / DAY) === d);
-  showModal(`<h2>Diyarın Hâli</h2><div class="in wxin"><div class="wxg">
+  showModal(`<h2>Diyarın Hâli — Saat, hava ve etkin bonuslar</h2><div class="in wxin"><div class="wxg">
     <div><div class="whead"><i class="wph ${p}${v15At('hava-buyuk-' + (p === 'night' ? 'ay' : 'gunes'))}">${PHASE_ICON[p]}</i><div><b>${clockOf(t)} · ${PHASES[p].name}</b><span>${WEATHER[w].name}${w === 'clear' ? '' : ` · ${WEATHER[w].line}`}</span></div><i class="wwx ${w}${v15At('hava-' + v15Wx(w, t))}">${WX_ICON[w]}</i></div>
       <h3>Etkin bonuslar</h3><div class="wbon">${activeBonuses().map(row).join('')}</div><small class="wbon-more" hidden></small></div>
     <div><h3>Hava tahmini <span class="mut">· herkes için aynı</span></h3>
       <div class="wfcs"><div class="wfc"><em>Bugün</em>${day(today).map(slot).join('')}</div><div class="wfc"><em>Yarın</em>${day(today + 1).map(slot).join('')}</div></div><small class="wfc-more" hidden></small>
       <p class="mut">Saat sunucu saatidir (UTC+3). Hava altı saatte bir değişir; bonusları sunucu uygular.</p></div></div>
-    <div class="mbtns"><button class="btn" data-a="diyarMap">Diyar Haritası</button><button class="btn" data-a="otag">${KINGDOM.court}</button></div></div>`, 'wx');
+    <div class="mbtns"><button class="btn" data-a="diyarMap">Diyar Haritası</button><button class="btn" data-a="otag">${KINGDOM.court}</button></div></div>`, 'wx atlas-weather');
   wbonFit();
   wfcFit();
 };
@@ -164,10 +164,8 @@ async function loadOtag(tab) {
   OT.amRuler = v.isRuler;
   return { v, led: tab === 'treasury' ? await run('realm.ledger') : null, ros: tab === 'grant' && v.isRuler ? await run('realm.roster') : null };
 }
-ACT.otag = d => { closeModal(); openWin({ title: `${KINGDOM.court} · ${fname(S.faction)}`, tab: d?.tab || 'ruler', tabs: TABS(), load: loadOtag, render: renderOtag }); };
+ACT.otag = d => { closeModal(); openWin({ title: `${KINGDOM.court} · ${fname(S.faction)}`, tab: d?.tab || 'ruler', fitInterior: true, tabs: TABS(), load: loadOtag, render: renderOtag }); };
 ACT.diyarMap = () => ACT.otag({ tab: 'map' });
-// B3 T4: bölge kartları tek tek (yarım kart yok); oklar sıradaki/önceki bölgeye geçer (sondan başa döner), kaydırarak da geçilir
-ACT.dmKart = (d, b) => { const s = b?.parentElement?.querySelector('.zcards'); if (!s) return; const cs = [...s.children], n = cs.length, i = Math.round(s.scrollLeft / Math.max(1, s.clientWidth)), j = (((i + (+d.d || 1)) % n) + n) % n; s.scrollTo({ left: cs[j].offsetLeft - cs[0].offsetLeft, behavior: 'smooth' }); };
 ACT.otagMenu = () => ACT.otag();
 function renderOtag(tab) {
   const D = cur().data;
@@ -300,9 +298,8 @@ let DIYAR_IMG = null;
 // (TR ve EN metinler alttaki yerleşik kurdele konumuna oturur; iki dilde de üst üste çift yazı veya komşu iğne çakışması oluşmaz).
 // Koordinatlar: [pinX, pinY, bölge elipsi cx, cy, rx, ry].
 const DIYAR_URL = 'sahneler/diyar_haritasi.webp';
-// Dar ekranda (html.narrow) harita küçülür ve dört iğnenin dairesel dokunma alanı üst üste biner; o durumda
-// birbirini kesmeyen dikdörtgen alanlar kullanılır (harita birimi: [x, y, genişlik, yükseklik]; 667×375'te her biri ≥ 44×44 px).
-const ZHIT = { 1: [1170, 660, 740, 740], 2: [1170, 0, 740, 660], 3: [430, 660, 740, 740], 4: [430, 0, 740, 660] };
+// Dokunma alanı, iğnenin ucunu da kapsar. Dört bölge her ölçekte ayrıdır.
+const ZHIT = { 1: [1170, 474, 452, 432], 2: [1622, 211, 516, 440], 3: [620, 725, 550, 490], 4: [352, 185, 576, 470] };
 const ZPIN = {
   1: [1412, 686, 1410, 700, 310, 210],
   2: [1837, 431, 1840, 465, 290, 250],
@@ -314,8 +311,8 @@ function mapImg(zs) {
   const lands = zs.map(z => { const [, , cx, cy, rx, ry] = ZPIN[z.id] || [0, 0, 0, 0, 0, 0], mine = z.owner === S.faction, col = fcol(z.owner);
     return `<g class="mzf ${z.owner || 'none'} ${mine ? 'mine' : ''} ${zAsh(z.id) ? 'ash' : ''}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${col}" fill-opacity="${z.owner ? .16 : 0}"/>${zAsh(z.id) ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#1a1612" fill-opacity=".55"/>` : ''}${mine ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f2cf6a" stroke-width="6" stroke-dasharray="28 14"/>` : ''}</g>`; }).join('');
   const labels = zs.map(z => { const [lx, ly] = ZPIN[z.id] || [0, 0], rw = Math.max(76, Math.min(168, Math.round((z.name.length + 2) * 7.8 + 12)));
-    return `<g class="mpin-g" data-a="gate" data-tab="zones" data-zone="${z.id}" role="button" aria-label="${esc(z.name)}" transform="translate(${lx} ${ly}) scale(${k})"><circle class="mhit" cx="0" cy="-2" r="54" fill="transparent"/>${ZHIT[z.id] ? `<rect class="mhit2" x="${(ZHIT[z.id][0] - lx) / k}" y="${(ZHIT[z.id][1] - ly) / k}" width="${ZHIT[z.id][2] / k}" height="${ZHIT[z.id][3] / k}" fill="transparent"/>` : ''}<path d="M0 -24 c-7.5 0 -11.5 4.8 -11.5 10.5 c0 7.5 11.5 17.5 11.5 17.5 s11.5 -10 11.5 -17.5 c0 -5.7 -4 -10.5 -11.5 -10.5z" class="mpin" fill="${fcol(z.owner)}" stroke="#f2cf6a" stroke-width="1.5"/><circle cx="0" cy="-13" r="3.6" fill="#120c08"/>${z.owner ? `<g class="mo-own">${SIGN_SVG[z.owner](0, 29)}</g>` : ''}<rect class="mlab-bg" x="${-rw / 2}" y="2" width="${rw}" height="18" rx="4" fill="#120c08ee" stroke="#c9a45acc" stroke-width="1.1"/><text class="mlab" x="0" y="15.5" text-anchor="middle" aria-hidden="true">${esc(z.name)}</text></g>`; }).join('');
-  return `<svg class="dmap fancy img i18n" viewBox="0 0 ${W} ${H}" role="img" aria-label="Diyar Haritası"><image href="${DIYAR_IMG}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${lands}${labels}</svg>`;
+    return `<g class="mpin-g" tabindex="0" data-a="gate" data-tab="zones" data-zone="${z.id}" role="button" aria-label="${esc(z.name)}" transform="translate(${lx} ${ly}) scale(${k})"><circle class="mhit" cx="0" cy="-2" r="54" fill="transparent"/>${ZHIT[z.id] ? `<rect class="mhit2" x="${(ZHIT[z.id][0] - lx) / k}" y="${(ZHIT[z.id][1] - ly) / k}" width="${ZHIT[z.id][2] / k}" height="${ZHIT[z.id][3] / k}" fill="transparent"/>` : ''}<path d="M0 -24 c-7.5 0 -11.5 4.8 -11.5 10.5 c0 7.5 11.5 17.5 11.5 17.5 s11.5 -10 11.5 -17.5 c0 -5.7 -4 -10.5 -11.5 -10.5z" class="mpin" fill="${fcol(z.owner)}" stroke="#f2cf6a" stroke-width="1.5"/><circle cx="0" cy="-13" r="3.6" fill="#120c08"/>${z.owner ? `<g class="mo-own">${SIGN_SVG[z.owner](0, 29)}</g>` : ''}<rect class="mlab-bg" x="${-rw / 2}" y="2" width="${rw}" height="18" rx="4" fill="#120c08ee" stroke="#c9a45acc" stroke-width="1.1"/><text class="mlab" x="0" y="15.5" text-anchor="middle" aria-hidden="true">${esc(z.name)}</text></g>`; }).join('');
+  return `<svg class="dmap fancy img i18n" viewBox="0 0 ${W} ${H}" role="group" aria-label="Diyar Haritası"><image href="${DIYAR_IMG}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>${lands}${labels}</svg>`;
 }
 function mapSvg(zs) {
   const hub = [198, 172];
@@ -340,22 +337,55 @@ function mapSvg(zs) {
 }
 function mapHtml(M) {
   if (!M) return loading;
-  // Bölge kartı: bölgenin manzarası, hâkim ırkın rengi ve imzası, bonus, iki ırkın puan çekişmesi
-  const nZ = M.zones.length;
-  const card = (z, i) => {
-    const tot = Math.max(1, z.score.ocak + z.score.sancak), lead = z.score.ocak === z.score.sancak ? null : z.score.ocak > z.score.sancak ? 'ocak' : 'sancak', mine = z.owner === S.faction, po = Math.round(100 * z.score.ocak / tot);
-    return `<div class="zcard z${z.id} ${mine ? 'mine' : ''} ${z.owner ? 'own-' + z.owner : 'own-none'} ${zAsh(z.id) ? 'ash' : ''}" style="--fc:${fcol(z.owner)}">      <div class="zc-top"><span class="zc-name">${ri('zone' + z.id)}<b>${esc(z.name)}</b></span><span class="zc-own"><i class="zc-sign"></i>${z.owner ? fname(z.owner) : 'Sahipsiz'}</span></div>
-      <div class="zc-bon ${mine ? 'on' : ''}">${zoneBonusText(z.id)}${mine ? ' · <b>sende etkin</b>' : ''}</div>
-      <div class="zc-war"><b style="color:${FACTIONS.ocak.color}">${fmt(z.score.ocak)}</b><div class="zc-bar"><i style="width:${po}%;background:${FACTIONS.ocak.color}"></i><i style="width:${100 - po}%;background:${FACTIONS.sancak.color}"></i><em style="left:${po}%"></em></div><b style="color:${FACTIONS.sancak.color}">${fmt(z.score.sancak)}</b></div>
-      <div class="zc-foot"><small class="zc-next">${lead ? `Gelecek hafta: <b style="color:${fcol(lead)}">${fname(lead)}</b>` : 'Eşit: bölge sahibinde kalır'}</small>${zAsh(z.id) ? '<span class="zc-ash">Küllü · henüz açmadın</span>' : ''}<span class="zc-n">${i + 1}/${nZ}</span></div></div>`;
+  const own = M.zones.filter(z => z.owner === S.faction).length;
+  const zone = z => {
+    const mine = z.owner === S.faction, locked = zAsh(z.id);
+    return `<button type="button" class="atlas-zone${mine ? ' mine' : ''}" style="--owner:${fcol(z.owner)}"
+      data-a="gate" data-tab="zones" data-zone="${z.id}">
+      <b>${esc(z.name)}</b><span class="atlas-bonus">${zoneBonusText(z.id)}</span>
+      <span class="atlas-owner">${z.owner ? fname(z.owner) : 'Sahipsiz'}</span>
+      ${locked ? '<span class="atlas-lock" title="Küllü · henüz açmadın" aria-label="Küllü · henüz açmadın">'+svg('lock')+'</span>' : ''}
+    </button>`;
   };
-  const mineN = M.zones.filter(z => z.owner === S.faction).length;
-  return `<div class="dm-sum" style="--fc:${fcol(S.faction)}"><span class="dm-big"><b>${mineN}</b>/${M.zones.length}</span><span><b>bölge ${fname(S.faction)} hâkimiyetinde</b><br><span class="mut">Hafta ${left(M.endsAt - now())} sonra biter<span class="dm-uz">; puanı yüksek ırk gelecek hafta bölgeyi alır</span>.</span></span></div>
-    <div class="dmw"><div class="dml">${DIYAR_IMG ? mapImg(M.zones) : mapSvg(M.zones)}</div>
-    <div class="dmr zcards">${M.zones.map(card).join('')}</div><button class="dm-pg pv" data-a="dmKart" data-d="-1" aria-label="Önceki bölge">‹</button><button class="dm-pg nx" data-a="dmKart" data-d="1" aria-label="Sonraki bölge">›</button></div>
+  return `<section class="atlas">
+    <div class="atlas-bar">
+      <button data-a="closeWin">‹ <span>Geri</span></button>
+      <button data-a="otag">${KINGDOM.court}</button>
+      <strong>Diyar Haritası</strong>
+      <span>${ri('akce')} ${fmt(S.akce)}</span>
+      <span>${ri('energy')} ${energyNow().e}/${ENERGY.max}</span>
+    </div>
+    <div class="atlas-map">${DIYAR_IMG ? mapImg(M.zones) : mapSvg(M.zones)}</div>
+    <aside class="atlas-side">
+      <button class="atlas-info" data-a="atlasReport"><b>Haftanın bölge hâkimiyeti</b>
+        <span>${fname(S.faction)} · ${own}/${M.zones.length} · ${left(M.endsAt - now())}</span><i aria-hidden="true">i</i></button>
+      <div class="atlas-zones">${M.zones.map(zone).join('')}</div>
+      <button class="atlas-weather-open" data-a="worldInfo">Diyarın hâlini aç</button>
+    </aside>
+  </section>`;
+}
+// Puanlar ve haftalık hesap özeti aynı realm.map yanıtından gelir.
+ACT.atlasReport = () => {
+  const M = cur()?.data?.map;
+  if (!M?.zones) return;
+  const entry = z => {
+    const lead = z.score.ocak === z.score.sancak ? null : z.score.ocak > z.score.sancak ? 'ocak' : 'sancak';
+    const total = z.score.ocak + z.score.sancak;
+    const share = total ? (100 * z.score.ocak / total) : 50;
+    return `<article>
+      <b>${esc(z.name)}</b>
+      <span>${z.owner ? fname(z.owner) : 'Sahipsiz'} · ${zoneBonusText(z.id)}${z.owner === S.faction ? ' · <b>sende etkin</b>' : ''}</span>
+      <div class="atlas-balance"><span>${fname('ocak')} ${fmt(z.score.ocak)}</span><i style="--share:${share}%"></i><span>${fname('sancak')} ${fmt(z.score.sancak)}</span></div>
+      <small>${lead ? `Gelecek hafta: <b style="color:${fcol(lead)}">${fname(lead)}</b>` : 'Eşit: bölge sahibinde kalır'}${zAsh(z.id) ? ' · <span>Küllü · henüz açmadın</span>' : ''}</small>
+    </article>`;
+  };
+  showModal(`<h2>Haftanın bölge hâkimiyeti</h2><div class="in atlas-report">
+    <div>${M.zones.map(entry).join('')}</div>
+    <p>Hafta ${left(M.endsAt - now())} sonra biter.</p>
     <p>Bu haftaki zaferin: <b>${fmt(M.mine.wins)}</b>${M.mine.active ? ' · ırkının etkin oyuncularından sayılıyorsun' : ` · ${TERR.activeWins} zaferde etkin oyuncu sayılırsın`}. Etkin oyuncu: <span style="color:${FACTIONS.ocak.color}"><b>${fmt(M.act.ocak)}</b> ${FACTIONS.ocak.name}</span> · <span style="color:${FACTIONS.sancak.color}"><b>${fmt(M.act.sancak)}</b> ${FACTIONS.sancak.name}</span>.</p>
     <div class="hint"><b>Bölge puanı</b> = 1000 × ırkın o bölgedeki zafer puanı ÷ ırkın etkin oyuncu sayısı (en az ${TERR.minPop}). Yaratık aşaması ${TERR.pts.mob}, kapı ${TERR.pts.gate}, günlük boss ${TERR.pts.boss} puandır. Böylece kalabalık ırk sırf kalabalık olduğu için kazanmaz: kişi başına daha çok zafer kazanan alır.
-      Puanı yüksek olan ırk gelecek hafta bölgeye hâkim olur ve orada <b>+%${TERR.bonusPct}</b> akçe ya da eşya düşürür. Eşitlikte bölge sahibinde kalır.</div>`;
+      Puanı yüksek olan ırk gelecek hafta bölgeye hâkim olur ve orada <b>+%${TERR.bonusPct}</b> akçe ya da eşya düşürür. Eşitlikte bölge sahibinde kalır.</div></div>`, 'atlas-score');
+
 }
 
 // ---------- Öbür ekranlara eklenen satırlar ----------
