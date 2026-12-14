@@ -257,6 +257,23 @@ const S2_ODAK = 0.44; // kırpılan payın üstten alınan oranı (object-positi
 function s2Pos(id) {
   const q = S2[id]; if (!q || !s2R.w) return null;
   const m = 20; // dar/uzun ekranda kenara taşan etiket ekranın içine çekilir
+  if (cur === 'carsi' && k11On()) {
+    // İki dar sırada da levhalar için 44 px ayır. Portaldan aşağısı figürler ve yol.
+    const mobile = view.w < 850 || view.h < 420;
+    const place = {
+      portal:[51.6,30], karaborsa:[74,39], c_silah:[79,61],
+      yashka:[54.1,54], merchant:[25,58], pazar:[mobile ? 27 : 34,40], child:[40,68]
+    }[id];
+    if (place) {
+      let y = s2R.y + s2R.h * place[1] / 100;
+      if (id === 'karaborsa') y = Math.max(y,115);
+      if (id === 'c_silah') y = Math.max(y,163);
+      if (id === 'merchant') y = Math.min(y, view.h - Math.max(114,view.w*.096+24));
+      if (id === 'pazar') y = Math.min(y, view.h - 162);
+      if (id === 'child') y = Math.min(y,view.h - 77);
+      return {x:s2R.x + s2R.w * place[0] / 100, y};
+    }
+  }
   if (s2k11) {
     const px = id === 'iksir' && view.w < 1100 ? 65 : q[0];
     const x = s2R.x + px * s2R.w / 100;

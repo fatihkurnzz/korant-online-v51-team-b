@@ -28,11 +28,12 @@ function ciz(ilk) {
     : '<button class="btn dlg-b ana" data-a="dlgNext">İleri <i aria-hidden="true">›</i></button>';
   const body = `<div class="dlg" data-npc="${esc(s.kim || '')}" data-h="${s.halk === 'ocak' ? 'ocak' : 'sancak'}">
     <div class="dlg-por${r4 ? ' r4n' : ''}">${por ? `<img src="${por}" alt="${esc(s.ad)}" draggable="false">` : s.svg}</div>
-    <div class="dlg-serit" data-a="dlgNext"></div>
+    <section class="dlg-serit" aria-label="Konuşma">
     <div class="dlg-ad"><b>${esc(s.ad)}</b>${s.unvan ? `<small>${esc(s.unvan)}</small>` : ''}</div>
-    <p class="dlg-txt" data-a="dlgNext">${metin}</p>
+    <p class="dlg-txt" aria-live="polite" data-a="dlgNext">${metin}</p>
     ${n > 1 ? `<span class="dlg-say">${D.i + 1} / ${n}</span>` : ''}
-    <div class="dlg-btns">${dug}</div></div>`;
+    <div class="dlg-btns">${dug}${s.kim === 'yashka' && s.son.some(b => b.a === 'anit') ? '<button class="btn dlg-b dlg-exit" data-a="dlgClose">Ayrıl</button>' : ''}</div>
+    </section></div>`;
   if (ilk) showModal(body, 'dlgbox');
   else { const box = document.querySelector('#modal .box.dlgbox'); if (!box) return showModal(body, 'dlgbox'); box.querySelector('.dlg').outerHTML = body; }
   if (r4) durdur(); else if (por) canlan(s.kim, por, String(s.satirlar[D.i] || '').replace(/<[^>]+>/g, '').length);
