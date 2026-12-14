@@ -104,3 +104,44 @@
   #game .march-level {padding:.28em .7em}
  }
 }
+@layer astra {
+ #game #win #page .stage-brief.march-brief {background:linear-gradient(#140e10aa,#140e1055),url(../sahneler/savas_pvp_arena.webp) center/cover}
+ #game #win .march-brief .duel-card {grid-template-rows:minmax(0,1fr) auto auto}
+ #game #win .march-brief .duel-card.sancak {background:radial-gradient(ellipse at 50% 62%,#192538ee,#111521fc 74%);border-color:#caae71}
+ #game #win .march-brief .duel-card.ocak {background:radial-gradient(ellipse at 50% 62%,#391d21ef,#211216fc 74%);border-color:#bf4d42}
+ #game #win .march-brief .sancak .duel-name {color:#ffdc96}
+ #game #win .march-brief .ocak .duel-name {color:#ffad98}
+ #game #win .march-brief .duel-mid {color:#ffebbc;text-shadow:0 2px 3px #000,0 1px 5px #000;font:600 var(--text)/1.15 var(--serif)}
+}
+
+/* Anıt karşılaşmasında genel dalga başlığı yerine raundu ve anıtı göster. */
+@layer astra {
+ #game #battleUI:has(#bdwbar) #bwave {display:none!important}
+ #game #battleUI #bdwbar {
+  position:absolute!important;top:var(--edge)!important;left:50%!important;transform:translateX(-50%)!important;
+  box-sizing:border-box!important;display:grid!important;grid-template-columns:17% minmax(0,1fr) 17%;
+  width:min(36%,calc(100% - var(--plate) * 2 - 4 * var(--edge) - 2 * max(var(--sal,0px),var(--sar,0px))))!important;
+  gap:1%!important;min-width:0!important;max-width:690px!important;padding:.35em .3em!important;margin:0!important;
+  color:#f6dfaf;background:linear-gradient(105deg,#0f223c,#131119 36%,#19131a 64%,#3e1615)!important;
+  border:1px solid #c69c54!important;box-shadow:inset 0 0 0 2px #08060a,0 2px 6px #000b!important;
+  font:600 var(--label)/1.1 "K11 Sans",Arial,sans-serif;letter-spacing:0;z-index:4
+ }
+ #game #bdwbar :is(.bd-a,.bd-b,.bd-mid) {display:grid!important;justify-items:center;gap:.18em!important;min-width:0!important}
+ #game #bdwbar small,#game #bdwbar em {font:600 max(10px,.85em)/1.1 "K11 Sans",Arial,sans-serif!important;opacity:1;letter-spacing:0!important}
+ #game #bdwbar b {font:700 1.48em/1 Georgia,serif!important;min-width:0!important}
+ #game #bdwbar .bd-dmg {height:max(4px,.3em)}
+ #game #bdwbar em {display:flex;justify-content:space-between;width:100%}
+ #game #bdwbar em span:first-child {color:#aed4ff}
+ #game #bdwbar em span:last-child {color:#ffab91}
+}
+@layer astra {
+ #game #btgt .bt-port .march-icon {position:absolute!important;inset:5%!important;width:90%!important;height:90%!important}
+ #game #overlay .hud.mon {
+  display:flex!important;flex-flow:column!important;min-width:0!important;align-items:center!important;
+  height:max-content!important;min-height:0!important;padding:0!important;inset:0 auto auto 0!important;background:none!important;
+  width:clamp(68px,calc(var(--lw) * .113),146px)!important;gap:1px!important
+ }
+ #game #overlay .hud.mon .nm {font:600 clamp(10px,calc(.013 * var(--lw)),18px)/1.05 "K11 Sans",sans-serif!important;letter-spacing:0!important;white-space:nowrap;flex:none!important}
+ #game #overlay .hud.mon .bars {width:100%!important;min-width:0!important}
+ #game #overlay .hud.mon .hp {height:clamp(5px,calc(.012 * var(--lh)),12px)!important}
+}

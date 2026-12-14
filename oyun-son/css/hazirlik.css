@@ -93,7 +93,7 @@
  #game #win .duel-mid button[aria-pressed=true],#game #win .duel-mid button[data-a=sweep],#game #win .duel-actions button[aria-expanded=true] {background:linear-gradient(#b17c33,#603914)!important}
  #game #win .duel-actions {display:flex;justify-content:center;gap:1cqw;min-width:0;flex-wrap:wrap;padding:0 1cqw 1.66cqh}
  #game #win .stage-brief .duel-actions>button {min-width:12cqw!important;min-height:max(44px,8cqh)!important}
- #game #win .stage-brief .duel-actions [data-a=vsStart] {background:linear-gradient(#b42c20,#590a0a)!important;min-width:22cqw!important;text-transform:uppercase!important;font-family:var(--serif)!important}
+ #game #win .stage-brief .duel-actions :is([data-a=vsStart],[data-a=marchStart]) {background:linear-gradient(#b42c20,#590a0a)!important;min-width:22cqw!important;text-transform:uppercase!important;font-family:var(--serif)!important}
  #game #win .duel-actions :is(i,small) {font-size:var(--small)!important;line-height:1.1!important;display:block;color:inherit!important}
  #game #win .duel-actions .hv-not {min-width:0;max-width:36cqw;align-self:center;white-space:normal;font:500 var(--small)/1.2 Arial,sans-serif}
  #game #win .duel-actions .hv-atla {font-size:var(--small)!important}

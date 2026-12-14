@@ -3,11 +3,12 @@
 import { ri } from './icons.js';
 import { v16Yukle } from './p35-v16.js';
 import { S } from './api.js';
-import { ACT, esc, fmt, showModal, closeModal } from './ui-core.js';
+import { ACT, esc, fmt, showModal, closeModal, openWin, closeWin } from './ui-core.js';
 import { ANIT, bracketOf } from '../shared/anit.js';
 import { NOBET } from '../shared/nobet.js';
-import { FACTIONS } from '../shared/content.js';
-import { startBattle } from './ui-battle.js';
+import { FACTIONS, CLASSES } from '../shared/content.js';
+import { mainId, clsOf } from '../shared/roster.js';
+import { duelFigure, startBattle } from './ui-battle.js';
 
 // 23 Kas (C8): görsel roman diyaloğu, G4 Yashka portresi; iki yol son sayfanın düğmeleri
 ACT.yashka = async () => { const { diyalog } = await import('./ui-diyalog.js');
@@ -65,4 +66,41 @@ ACT.marchRules = () => {
   trigger.setAttribute('aria-expanded',String(open));
   (open ? sheet.querySelector('button') : trigger).focus({preventScroll:true});
 };
-ACT.anitGo = () => { closeModal(); startBattle({ mode: 'anit' }); };
+// Rakipler battle.start sırasında belirlenir. Hazırlıkta rakip halkın
+// savaşçı simgesi gösterilir, eşleşme veya günlük hak henüz başlatılmaz.
+function marchBrief() {
+  const race = S.faction, away = race === 'ocak' ? 'sancak' : 'ocak';
+  const cls = clsOf(S, mainId(S)), gender = (S.char?.look?.gender ?? S.char?.gender) === 'f' ? 'f' : 'm';
+  const side = (who, id, figure, title, line) => `<article class="duel-card ${who} ${id}">
+    <div class="duel-art">${figure}</div><b class="duel-name">${esc(title)}</b>
+    <span class="duel-meta">${esc(line)}</span></article>`;
+  const remaining = Math.max(0, ANIT.daily - (S.daily?.anit || 0));
+  return `<section class="stage-brief march-brief">
+    <header class="duel-top"><button data-a="marchBack">‹ Geri</button>
+      <h2>Savaş hazırlığı · ${esc(ANIT.name)}</h2><span>Hak ${remaining}/${ANIT.daily}</span>
+    </header>
+    <div class="duel">
+      ${side('player', race, duelFigure(race,cls,gender), S.name, FACTIONS[race].name + ' · Sv. ' + S.lvl + ' ' + CLASSES[cls].name)}
+      <div class="duel-mid"><b translate="no">VS</b><span>${ANIT.side} × ${ANIT.side}</span><span>${ANIT.rounds} raunt</span></div>
+      ${side('enemy', away, duelFigure(away,'warrior','m'), FACTIONS[away].name, 'Rakip birlik · Her sınıftan bir kahraman')}
+    </div>
+    <footer class="duel-actions"><button data-a="marchStart" ${!remaining || S.lvl < ANIT.minLevel ? 'disabled' : ''}>Savaşa başla · 1 hak</button></footer>
+  </section>`;
+}
+let marching = false;
+ACT.anitGo = () => {
+  closeModal();
+  openWin({title: ANIT.name, back: 'marchBack', scr: 'vs', render: marchBrief});
+};
+ACT.marchBack = () => {
+  if (marching) return;
+  closeWin(true);
+  ACT.anit();
+};
+ACT.marchStart = async () => {
+  const go = document.querySelector('.march-brief [data-a=marchStart]');
+  if (!go || go.disabled || marching) return;
+  marching = go.disabled = true;
+  try { await startBattle({ mode: 'anit' }); }
+  finally { marching = false; if (go.isConnected) go.disabled = false; }
+};

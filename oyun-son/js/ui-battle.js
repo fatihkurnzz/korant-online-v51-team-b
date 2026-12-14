@@ -220,8 +220,11 @@ function stageFigure(me) {
   if (!S.char) return vsArt(me, true);
   const race = S.char.race || S.faction, cls = S.char.cls || me.cls;
   const sex = (S.char.look?.gender ?? S.char.gender) === 'f' ? 'f' : 'm';
+  return duelFigure(race, cls, sex) || vsArt(me, true);
+}
+export function duelFigure(race, cls, sex) {
   const src = sprUrl(race, cls, sex);
-  if (!src) return vsArt(me, true);
+  if (!src) return '';
   const [x,y,r,b] = sprBox(race, cls, sex) || [0,0,512,768];
   return `<figure style="--sw:${r-x};--sh:${b-y};--x:${-100*x/512}%;--y:${-100*y/768}%">
     <img src="${src}" draggable="false" alt="${esc(CLASSES[cls].name)}">

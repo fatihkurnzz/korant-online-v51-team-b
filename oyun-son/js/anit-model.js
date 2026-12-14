@@ -8,11 +8,11 @@ export class MonumentCharacter {
   constructor(look = {}) {
     this.scale = look.scale || 1; this.dead = false; this.deathN = 0; this.flash = 0; this.shake = 0;
     this.root = new THREE.Group(); this.root.scale.setScalar(this.scale);
-    const stone = new THREE.MeshStandardMaterial({ color: 0x6d675f, roughness: 0.92, metalness: 0.05, flatShading: true });
+    const stone = new THREE.MeshStandardMaterial({ color: 0x4f4753, roughness: 0.92, metalness: 0.05, flatShading: true });
     const dark = new THREE.MeshStandardMaterial({ color: 0x3e3934, roughness: 0.95, flatShading: true });
     const runeR = new THREE.MeshStandardMaterial({ color: 0xff4a2a, emissive: 0xff3a1a, emissiveIntensity: 1.6 });
     const runeB = new THREE.MeshStandardMaterial({ color: 0x4aa0ff, emissive: 0x2a7cff, emissiveIntensity: 1.6 });
-    const gold = new THREE.MeshStandardMaterial({ color: 0xd8a84a, metalness: 0.8, roughness: 0.35 });
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffca72, metalness: 0.52, roughness: 0.35, emissive: 0x56310c });
     this.M = { list: [stone, dark, runeR, runeB, gold], stone };
     const add = (geo, mat, y, sx = 1, sy = 1, sz = 1, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; m.scale.set(sx, sy, sz); m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true; this.body.add(m); return m; };
     this.body = new THREE.Group(); this.root.add(this.body);
@@ -20,12 +20,21 @@ export class MonumentCharacter {
     add(new THREE.CylinderGeometry(1.0, 1.15, 0.3, 8), stone, 0.5);
     add(new THREE.CylinderGeometry(0.42, 0.62, 3.0, 4), stone, 2.15, 1, 1, 1, Math.PI / 4); // dikili taş (dört yüzlü, sivrilen)
     add(new THREE.CylinderGeometry(0.05, 0.42, 0.55, 4), stone, 3.92, 1, 1, 1, Math.PI / 4);
-    add(new THREE.TorusGeometry(0.58, 0.06, 6, 16), runeR, 1.3, 1, 1, 1).rotation.x = Math.PI / 2; // rün kuşakları
-    add(new THREE.TorusGeometry(0.5, 0.06, 6, 16), runeB, 2.4, 1, 1, 1).rotation.x = Math.PI / 2;
-    add(new THREE.TorusGeometry(0.47, 0.035, 6, 16), gold, 3.2, 1, 1, 1).rotation.x = Math.PI / 2;
+    // Sekizgen kakmalar ve iki halkın ışıklı taşları.
+    for (const [y, r, h] of [[.32,1.27,.08],[.65,1.03,.095],[.83,.71,.14],[2.74,.57,.1],[3.56,.61,.15]]) {
+      add(new THREE.CylinderGeometry(r*.91, r, h, 8), gold, y);
+    }
+    for (let i = 0; i < 4; i++) {
+      const angle = i*Math.PI/2, x = Math.cos(angle), z = Math.sin(angle);
+      const shard = add(new THREE.OctahedronGeometry(.25), i%2 ? runeR : runeB, 1.8, 1, 3.15, 1);
+      shard.position.set(.34*x, 1.8, .34*z);
+      const fin = add(new THREE.CylinderGeometry(.015, .16, 1.05, 5), gold, 3.86);
+      fin.position.set(.49*x, 3.86, .49*z);
+    }
+    add(new THREE.TorusGeometry(.64, .035, 5, 24), gold, 4.59).rotation.y = Math.PI/2;
     this.gem = new THREE.Group(); this.gem.position.y = 4.65; this.root.add(this.gem);
     const g1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.32), runeR), g2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.32), runeB);
-    g1.position.x = -0.18; g2.position.x = 0.18; this.gem.add(g1, g2);
+    g1.position.z = -0.18; g2.position.z = 0.18; g1.scale.y = g2.scale.y = 1.43; this.gem.add(g1, g2);
     this.light = new THREE.PointLight(0xffd9a0, 0.9, 7); this.light.position.y = 4.4; this.root.add(this.light);
   }
   update(dt, t) {

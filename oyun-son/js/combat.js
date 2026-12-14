@@ -165,7 +165,8 @@ function defaultSpot(u, n, idx = u.slot, hasBoss = false) {
 // Kristal Nöbeti: her sıraya kameranın yatay ekseninde ayrı bir yer ver.
 // Ön ve arka hatlar merkezdeki kristalin iki yanında yelpaze biçiminde durur.
 function watchSpot(u, n, idx = u.slot, hasBoss = false) {
-  if (u.mon || u.boss || hasBoss) return defaultSpot(u, n, idx, hasBoss);
+  if (u.mon) return { x: -4.6 * Math.cos(KAM.VIEW.yaw), z: -4.6 * Math.sin(KAM.VIEW.yaw) };
+  if (u.boss || hasBoss) return defaultSpot(u, n, idx, hasBoss);
   const i = Math.max(0, Math.min(n - 1, idx | 0));
   const side = u.side === 'A' ? 1 : -1;
   const pitch = Math.min(1.08, Math.max(.82, view.w / view.h / 1.86));
@@ -241,11 +242,11 @@ let engel = null, engelN = 0, ustEngel = []; // boss can çubuğu (#bboss) dikd�
 // B3 T8 (G2): HUD sayıları binlik ayırıcılı (dile göre: TR 3.866 · EN 3,866)
 const sayiB = n => n.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'tr-TR');
 function hudAyir(list) {
-  list.sort((p, q) => q.py - p.py);
+  list.sort((p, q) => Number(!!q.unit.mon) - Number(!!p.unit.mon) || q.py - p.py);
   const yer = [];
   if (++engelN % 30 === 1 || list.some(a => a.hudView !== view.w)) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null;
     // B3 T8 (G2, yalnız görünüm): üst HUD panelleri (oyuncu çerçevesi, hedef çerçevesi, dalga bandı, çıkış) dünya üstü çubuklar için ek engel → baş üstü rozet/can çubuğu panelin altına iner
-    ustEngel = Math.abs(innerWidth - view.w) < 2 ? ['ystat', 'btgt', 'bwave', 'bctl'].map(id => document.getElementById(id)).filter(e => e && !e.hidden && e.offsetParent !== null).map(e => e.getBoundingClientRect()).filter(r => r.width && r.top < innerHeight * 0.3) : []; }
+    ustEngel = Math.abs(innerWidth - view.w) < 2 ? ['ystat', 'btgt', 'bwave', 'bctl', 'bdwbar'].map(id => document.getElementById(id)).filter(e => e && !e.hidden && e.offsetParent !== null).map(e => e.getBoundingClientRect()).filter(r => r.width && r.top < innerHeight * 0.3) : []; }
   const cak = (px, hw, y, hh, b) => Math.abs(b.px - px) < (b.hw + hw) / 2 + 4 && y > b.y - b.hh - 7 && y - hh < b.y + 7;
   const eng = (px, hw, y, hh) => engel && Math.abs(px - (engel.left + engel.right) / 2) < engel.width / 2 + hw / 2 && y - hh < engel.bottom + 2 && y > engel.top - 2;
   for (const a of list) {
@@ -389,7 +390,9 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   const actors = new Map(); // birim kimliği → sahne aktörü
   const byId = id => actors.get(id);
 
-  const spot = mode === 'nobet' ? watchSpot : defaultSpot;
+  // İki kalabalık düzende de merkezdeki hedefin iki yanında kademeli sıralar kullan.
+  const formation = mode === 'nobet' || mode === 'anit';
+  const spot = formation ? watchSpot : defaultSpot;
   function place(u, n, idx = u.slot, hasBoss = false) {
     const big = u.boss && u.side !== 'A'; // boss sağ arkada durur (referans): iri gövdesi kadraja sığar, öndeki birimleri örtmez
     const mon = !!u.mon; // Anıt Savaşı: Sınır Anıtı sahanın sağında, iki hattın arasında
@@ -416,7 +419,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     hud.className = 'hud ' + u.side + (u.boss || u.captain || mon ? ' boss' : '') + (mon ? ' mon' : '') + (big ? ' big' : '');
     const compact = !big && !mon && n <= 2 && !hasBoss;
     if (compact) hud.classList.add('unit-sign');
-    if (mode === 'nobet' && !compact && !big && !mon) {
+    if (formation && !compact && !big && !mon) {
       hud.classList.add('watch-rank');
       hud.style.setProperty('--columns', Math.max(3, n));
     }
@@ -476,7 +479,12 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   const syncBdw = () => {
     if (!bdwBar) return;
     const B = battle.bdw, tot = B.dmg.A + B.dmg.B, pa = tot ? Math.round(100 * B.dmg.A / tot) : 50, m = battle.get(B.mon);
-    bdwBar.innerHTML = `<span class="bd-a"><small>Sen</small><b>${B.pts.A}</b></span><span class="bd-mid"><small>Raunt ${Math.min(B.round + 1, B.rounds)}/${B.rounds}</small><i class="bd-dmg"><s style="width:${pa}%"></s></i><em>Anıt hasarı %${pa} · %${100 - pa} · Anıt ${m?.alive ? Math.max(0, Math.round(100 * m.hp / m.maxHp)) + '%' : 'kesildi'}</em></span><span class="bd-b"><b>${B.pts.B}</b><small>Rakip</small></span>`;
+    const health = m?.alive ? '%' + Math.max(0, Math.round(100 * m.hp / m.maxHp)) : 'kesildi';
+    bdwBar.innerHTML = `<span class="bd-a"><small>Sen</small><b>${B.pts.A}</b></span>
+      <span class="bd-mid"><small>Raunt ${Math.min(B.round + 1, B.rounds)}/${B.rounds}</small>
+        <i class="bd-dmg" aria-hidden="true"><s style="width:${pa}%"></s></i>
+        <em aria-label="Anıt hasarı sen %${pa}, rakip %${100 - pa}. Anıt ${health}"><span>%${pa}</span> Anıt ${health} <span>%${100 - pa}</span></em>
+      </span><span class="bd-b"><small>Rakip</small><b>${B.pts.B}</b></span>`;
   };
   syncBdw();
   const restFace = a => { a.char.root.rotation.y = a.face; };
@@ -523,6 +531,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
       if (!calm && active) a.ring.rotation.y += dt * 0.27;
     }
     const gor = []; for (const a of actors.values()) if (!a.gone && a.hop !== 0) gor.push(a);
+    // Sabit anıt iki ordunun arasında. Önce onun üstündeki dar şeride yer ayır.
     hudAyir(gor);
     for (const a of actors.values()) {
       if (a.gone) continue;
@@ -558,7 +567,15 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     const src = portrait || (data.startsWith('blob:') ? data : mobResim(u.mob) || 'data:image/webp;base64,' + data);
     return `<img class="pt mob2b${wolf ? ' wolf-face' : ''}" src="${wolf || src}" alt="">`;
   };
-  const portraitOf = u => { try { const y = yuzOf(u) || mob2b(u); if (y) return y; return u.side === 'A' || u.cls ? heroImg(u.cls, false, '', u.faction, u.wm) : u.mob ? mobImg(u.mob) : ''; } catch { return ''; } };
+  const monumentIcon = `<svg class="march-icon" viewBox="0 0 64 64" aria-hidden="true">
+    <circle cx="32" cy="33" r="26" fill="#241924" stroke="#825633"/>
+    <path d="M6 37 17 17 23 43 11 49Z" fill="#2e78ce"/><path d="M58 37 47 17 41 43 53 49Z" fill="#ca4330"/>
+    <path d="M32 15 39 24 43 45 50 51H14L21 45 25 24Z" fill="#342d35" stroke="#ffdb87" stroke-width="2"/>
+    <path d="M32 15V45H21L25 24Z" fill="#a48b66"/><path d="M21 41H43M24 26H40M14 53H50" stroke="#f2bd6e" stroke-width="2"/>
+    <path d="M25 12 32 3 39 12 32 21Z" fill="#ffd064" stroke="#fff3c4"/>
+    <path d="M27 33 32 27 37 33 32 39Z" fill="#b9ecff" stroke="#2d536f"/>
+  </svg>`;
+  const portraitOf = u => { if (u.mon) return monumentIcon; try { const y = yuzOf(u) || mob2b(u); if (y) return y; return u.side === 'A' || u.cls ? heroImg(u.cls, false, '', u.faction, u.wm) : u.mob ? mobImg(u.mob) : ''; } catch { return ''; } };
   function renderOrder() {
     const el = $('#border'); if (!el) return;
     const live = battle.units.filter(u => u.alive && byId(u.id) && !byId(u.id).gone);
