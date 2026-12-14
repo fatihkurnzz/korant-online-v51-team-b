@@ -3,10 +3,11 @@
 //  Gök Yarığı: haftanın günleri ve günlük haklar · Mühürlü Oda: elindeki mühür taşları.
 // Kural yok: haklar ve kilitler S ve RULES tablolarından okunur; girişler eski "mode" akışını kullanır.
 import { S, now, DEV } from './api.js';
-import { ACT, hooks, fmt, locked, redraw } from './ui-core.js';
+import { ACT, hooks, fmt, locked, redraw, openWin, rewardBand, esc } from './ui-core.js';
 import { UNLOCK, weekDay } from '../shared/content.js';
 import { CLIMB, seasonEndAt } from '../shared/pvp.js';
 import { RULES } from '../shared/rules.js';
+import { r4Hazir, r4Url } from './rev04.js';
 import { ri } from './icons.js';
 import { v15Url, v15Yukle } from './p35-v15.js';
 import { modBanner } from './ui-pvp.js';
@@ -62,39 +63,46 @@ const riftTrack = () => { const wd = weekDay(now()); return `<div class="zt days
 
 function card(id, name, desc, scene, track, chips, btn, lockKey) {
   const lk = lockKey && locked(lockKey);
-  return { id, name, lk: !!lk || (id === 'kule' && S.lvl < KULE.unlock), sub: lk ? `Sv. ${UNLOCK[lockKey]}` : chips[0] || '', html: `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${UNLOCK[lockKey]}</span>` : ''}<b class="zname">${name}</b>${id === ZSEL ? zGanimet(id) : ''}</div>
-    <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${btn}</div></div></div>` };
+  return { id, name, desc, track, chips, btn, lk: !!lk || (id === 'kule' && S.lvl < KULE.unlock), sub: lk ? `Sv. ${UNLOCK[lockKey]}` : chips[0] || '',
+    get html() { return `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${UNLOCK[lockKey]}</span>` : ''}<b class="zname">${name}</b>${id === ZSEL ? zGanimet(id) : ''}</div>
+    <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${btn}</div></div></div>`; }
+  };
 }
 // O-9: seçili zindanın olası ganimeti, sahne resminin altında (sunucu codex.dungeon; kat verilmez → sunucu sıradaki katı alır). Anahtar sonucu değiştiren
 // durumu taşır (kat ilerlemesi, seviye); veri gelene kadar ya da hata olursa şerit çizilmez.
-const ZG_MOD = new Set(['depth', 'kule', 'well', 'rift', 'seal']);
+const ZG_MOD = new Set(Object.keys(ZSAHNE));
 function zGanimet(id) {
   if (!ZG_MOD.has(id)) return '';
   const k = `z:${id}:${id === 'depth' ? S.depth || 0 : id === 'kule' ? S.kule || 0 : ''}:${S.lvl}`;
-  return ganimetSerit(ganimetIste(k, 'codex.dungeon', { mode: id }, () => { if (ZSEL === id && document.querySelector('#win .zsec')) redraw(); }), 'z-gnm');
+  return ganimetSerit(ganimetIste(k, 'codex.dungeon', { mode: id }, () => { if (ZSEL === id && document.querySelector('#win .zsec, #win .vault')) redraw(); }), 'z-gnm');
 }
 const enter = (m, ok, label = 'Gir') => `<button class="btn red" data-a="mode" data-m="${m}" ${ok ? '' : 'disabled'}>${label}</button>`;
 
-hooks.dungeons = () => { v15Yukle('pve'); // ikinci çağrı ucuz; ilk inişte ui-core pencereyi yeniden çizer
+function dungeonList() {
   const kf = (S.kule || 0) + 1; // Kül Kulesi: sıradaki kat
-  const weekend = weekDay(now()) >= 5 || DEV, W = RULES.well, dDone = S.depth >= CLIMB.floors, canSweep = !locked('depth') && S.depth < (S.depthPrev || 0);
+  const weekend = weekDay(now()) >= 5, available = weekend || DEV, W = RULES.well, dDone = S.depth >= CLIMB.floors, canSweep = !locked('depth') && S.depth < (S.depthPrev || 0);
   const Z = [
     card('well', 'Avcı Seferi', `${W.waves} dalga dayan; geçtiğin her dalga bir bileği taşı verir.`, SCENE.well,
       pips(W.waves, S.wellBest || 0, 'waves'), [`Bugün ${used('well')}/${W.daily}`, `En iyi ${S.wellBest || 0}/${W.waves}`],
       enter('well', !locked('well') && used('well') < W.daily), 'well'),
-    card('depth', 'Yeraltı Ocağı', 'Kat kat in; her kat ilk geçişte taş ve Nadir eşya verir. Beş katta bir boss.', SCENE.depth, depthTrack(),
+    card('depth', 'Yeraltı Ocağı', `İlk geçişte taş ve Nadir eşya. Her ${CLIMB.bossEvery} katta bir boss.`, SCENE.depth, depthTrack(),
       [dDone ? `Dönem tamam ${CLIMB.floors}/${CLIMB.floors}` : `Sıradaki kat ${S.depth + 1}/${CLIMB.floors}`, `${CLIMB.energy} enerji`, `Sıfırlanma ${left(seasonEndAt(now()) - now())}`],
       `${enter('depth', !locked('depth') && !dDone, 'İn')}${canSweep ? '<button class="btn sm blue" data-a="depthSweep">Seri iniş</button>' : ''}<button class="btn sm" data-a="depthFloors">Katlar</button>`, 'depth'),
-    card('kule', 'Kül Kulesi', `Bölgelerin bittiği yerde başlar. Sonsuz kat; her ${KULE.bossEvery} katta Küllerin Tarikatı’nın bir adsızı bekler. Katlar sıfırlanmaz.`, '', '',
+    card('kule', 'Kül Kulesi', `Her ${KULE.bossEvery} katta bir Adsız. Katlar sıfırlanmaz.`, '', '',
       [...(S.lvl < KULE.unlock ? [`Kilitli · Sv. ${KULE.unlock}`] : []), `Sıradaki kat ${kf}`, `${KULE.energy} enerji`, ...(isBossFloor(kf) ? [adsizName(kf)] : [])],
       enter('kule', S.lvl >= KULE.unlock, 'Tırman')),
-    card('rift', 'Gök Yarığı', 'Yalnızca cumartesi ve pazar açılır; Kader Çarkı için parça verir.', SCENE.rift, riftTrack(),
-      [weekend ? 'Açık' : 'Hafta sonu açılır', `Bugün ${used('rift')}/${RULES.rift.daily}`, `${RULES.rift.waves} dalga`],
-      enter('rift', !locked('rift') && weekend && used('rift') < RULES.rift.daily), 'rift'),
+    card('rift', 'Gök Yarığı', 'Etkinlik günleri · Cumartesi ve pazar', SCENE.rift, riftTrack(),
+      [weekend ? 'Açık' : DEV ? 'Yerelde açık' : 'Hafta sonu açılır', `Bugün ${used('rift')}/${RULES.rift.daily}`, `${RULES.rift.waves} dalga`],
+      enter('rift', !locked('rift') && available && used('rift') < RULES.rift.daily), 'rift'),
     card('seal', 'Mühürlü Oda', `Bir Mühür Taşı harcar; rastgele bir Boss çıkar. Eşsiz şansı ${RULES.seal.unique} kat.`, SCENE.seal,
       `<div class="zt seals">${Array.from({ length: Math.min(8, Math.max(S.seals, 1)) }, (_, i) => `<i class="${i < S.seals ? 'on' : ''}">${ri('seal')}</i>`).join('')}${S.seals > 8 ? `<em>+${fmt(S.seals - 8)}</em>` : ''}</div>`,
       [`${S.seals} Mühür Taşı`, 'Günlük sınır yok'], enter('seal', !locked('seal') && S.seals > 0, 'Mührü kır'), 'seal')
   ];
+  return Z;
+}
+hooks.dungeons = () => {
+  v15Yukle('pve');
+  const Z = dungeonList();
   // B3 tur 5 (G2): referans hiyerarşisi — üstte zindan seçim şeridi (sahne küçük resmi + ad + ilk durum çipi), altta seçili zindanın
   // büyük ayrıntı kartı (geniş sahne, açıklama, ilerleme yolu, durum çipleri, Gir düğmesi). Kart içerikleri aynı (card()).
   if (!Z.some(z => z.id === ZSEL)) ZSEL = Z[0].id;
@@ -104,4 +112,54 @@ hooks.dungeons = () => { v15Yukle('pve'); // ikinci çağrı ucuz; ilk inişte u
   <div class="zgrid ztek">${sec.html}</div>`;
 };
 let ZSEL = 'well';
-ACT.zSec = d => { if (!d?.id || d.id === ZSEL) return; ZSEL = d.id; redraw(); };
+// R032–034. Ayrıntı sayfası ve küçük kart aynı hak, kilit, ödül ve giriş düğmelerini kullanır.
+const vaults = new Set(['depth', 'kule', 'rift']);
+ACT.zSec = d => {
+  if (!ZG_MOD.has(d?.id)) return;
+  ZSEL = d.id;
+  if (!vaults.has(ZSEL)) return redraw();
+  const id = ZSEL, title = dungeonList().find(z => z.id === id).name;
+  openWin({title, scr:'vault', back:'vaultBack', render:() => vaultPage(id),
+    load: id === 'rift' ? () => r4Hazir('yaratik:blue_dragon') : undefined});
+};
+ACT.vaultBack = () => ACT.gate({tab:'dungeons'});
+
+function floorPath(id) {
+  const mine = id === 'depth', last = mine ? CLIMB.floors : Infinity;
+  const step = mine ? CLIMB.bossEvery : KULE.bossEvery;
+  const past = mine ? S.depth : (S.kule || 0), next = past + 1;
+  const start = Math.max(1, Math.min(next - 1,last - 4));
+  return Array.from({length:5}, (_,i) => {
+    const f = start + i, boss = f % step === 0, here = f === next;
+    const text = `Kat ${f}${boss ? ' · Boss' : ''}${f <= past ? ' ✓' : ''}`;
+    const style = `class="vault-floor${here ? ' here' : ''}${boss ? ' boss' : ''}"${here ? ' aria-current="step"' : ''}`;
+    return mine ? `<button ${style} data-a="depthFloors" data-f="${f}">${text}</button>` : `<span ${style}>${text}</span>`;
+  }).join('');
+}
+function vaultPage(id) {
+  const z = dungeonList().find(x => x.id === id);
+  const rift = id === 'rift', tower = id === 'kule', f = (S.kule || 0) + 1;
+  const dragon = rift && r4Url('yaratik:blue_dragon');
+  const art = rift ? `<div class="vault-dragon">${dragon ? `<img src="${dragon}" alt="">` : ''}<b>Gök Yarığı · ${RULES.rift.waves} dalga</b></div>` :
+    `<div class="vault-floors">${floorPath(id)}</div>`;
+  const subtitle = rift ? 'Gök Yarığı kuralları' : tower && isBossFloor(f) ? esc(adsizName(f)) : esc(z.chips[0]);
+  const facts = rift ? `<div class="vault-week">${z.track}</div>` : '';
+  const nextBoss = tower ? Math.ceil(f / KULE.bossEvery) * KULE.bossEvery : 0;
+  return `<section class="vault vault-${id}">
+    <div class="vault-head"><button data-a="vaultBack" aria-label="Zindanlara dön">‹ Geri</button>
+      <h2>${esc(z.name)}</h2>${rewardBand()}</div>
+    <div class="vault-stage">${art}
+      <div class="vault-panel">
+        <section class="vault-info">
+          <h3>${subtitle}</h3>
+          <div class="vault-numbers">${z.lk && !tower ? `<span>Kilitli · Sv. ${UNLOCK[id]}</span>` : ''}${z.chips.filter((c,i) => (rift || i > 0) && c !== subtitle).map(c => `<span>${esc(c)}</span>`).join('')}</div>
+          ${facts}<p>${esc(z.desc)}</p>
+          ${tower && !isBossFloor(f) ? `<p>Kat ${nextBoss} · ${esc(adsizName(nextBoss))}</p>` : ''}
+          ${rift ? `<p>Zaferde ${RULES.rift.shards.join('–')} Kader Çarkı parçası</p>` : ''}
+          ${zGanimet(id)}
+        </section>
+        <div class="vault-actions">${z.btn}</div>
+      </div>
+    </div>
+  </section>`;
+}

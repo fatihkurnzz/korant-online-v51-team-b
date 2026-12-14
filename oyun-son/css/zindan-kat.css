@@ -1,0 +1,157 @@
+/* R032–R034. Kat levhaları, hafta sonu geçidi ve ganimet penceresi. */
+@layer astra {
+ #game #win.full[data-scr=vault]:not([hidden]) {
+  position:absolute!important;inset:0!important;display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;
+  container:vault/size;transform:none!important;zoom:1!important;width:auto!important;height:auto!important;margin:0!important;
+  background:#100f14!important;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important
+ }
+ #game #win[data-scr=vault] :is(.frame,.wbody,#page) {
+  position:relative!important;inset:auto!important;display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;width:auto!important;height:auto!important;
+  min-height:0!important;min-width:0!important;max-width:none!important;max-height:none!important;
+  transform:none!important;translate:none!important;zoom:1!important;border:0!important;background:none!important;box-shadow:none!important
+ }
+ #game #win[data-scr=vault] :is(.scrim,.frame>header),
+ #game #win[data-scr=vault] :is(.frame,.wbody,#page,h2,button)::before,
+ #game #win[data-scr=vault] :is(.frame,.wbody,#page,h2,button)::after {content:none!important;display:none!important}
+ #game #win .vault {
+  --vellum:#ffebc3;--line:#b78a56;--display:"Source Serif 4",Georgia,serif;
+  --size:clamp(12px,min(1.38cqw,2.65cqh),30px);--edge:clamp(1px,.16cqw,4px);
+  --well:inset 0 0 0 2px #130e0b,inset 0 0 0 3px #86643f,0 5px 12px #080302bc;
+  display:grid;grid-template-rows:max(46px,11cqh) minmax(0,1fr);overflow:hidden;
+  background:linear-gradient(90deg,#08070a36,#170d1021,#0c080aba),var(--scene) center/cover;
+  text-shadow:0 2px 2px #000;font:500 var(--size)/1.23 "K11 Sans",Arial,sans-serif;color:var(--vellum)
+ }
+ #game #win .vault button {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:.35em .86em!important;position:relative!important;inset:auto!important;transform:none!important;
+  width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;min-width:44px!important;min-height:44px!important;
+  background:linear-gradient(#4b4238,#211d19)!important;color:var(--vellum)!important;
+  border:var(--edge) solid var(--line)!important;border-radius:.34em!important;box-shadow:var(--well)!important;
+  font:700 1em/1.1 var(--display)!important;cursor:pointer;text-shadow:0 1px 3px #100900
+ }
+ #game #win .vault button:focus-visible {outline:2px solid #ffda6d!important;outline-offset:-4px}
+ #game #win .vault button:enabled:active {filter:brightness(1.35)}
+ #game #win .vault .vault-head {display:flex;align-items:center;gap:1.4cqw;padding:0 2cqw;background:linear-gradient(#0d0907ef,#13090592);border-bottom:1px solid #b29967}
+ #game #win .vault-head h2 {
+  color:#ffdc96!important;position:static!important;transform:none!important;padding:0!important;margin:0!important;
+  text-transform:uppercase!important;white-space:nowrap!important;
+  font:700 clamp(15px,2.44cqw,5.5cqh)/1.12 var(--display)!important;background:none!important;width:auto!important
+ }
+ #game #win .vault-head .reward-band {position:static!important;display:flex!important;margin:0 0 0 auto!important;gap:1.2cqw!important;transform:none!important}
+ #game #win .vault-head .reward-band span {display:flex;align-items:center;gap:.3em;background:#0e0c0eda;border:1px solid #957245;border-radius:1em;padding:.2em .63em}
+ #game #win .vault-head .ri {width:1.24em!important;height:1.24em!important}
+ #game #win .vault-stage {display:grid;grid-template-columns:58% 42%;padding:3cqh 3cqw;min-height:0}
+ #game #win .vault-floors {
+  position:relative;display:grid;justify-items:center;align-content:space-evenly;overflow:auto;scrollbar-width:thin;
+  background:linear-gradient(90deg,transparent 33%,#1b120e 33.3%,#a97b51 33.7%,#170f0d 34%,transparent 34.2%,transparent 65.8%,#170f0d 66%,#a97b51 66.3%,#1b120e 66.7%,transparent 67%)
+ }
+ #game #win .vault .vault-floor {
+  display:grid!important;place-items:center!important;min-width:44%!important;min-height:max(44px,9cqh)!important;
+  font:700 1.22em/1.08 var(--display)!important;letter-spacing:.01em;color:#f6e4cd;
+  background:linear-gradient(#453c39ed,#1a1617f2)!important;border:var(--edge) ridge #c8a886!important;
+  border-radius:.4em;box-shadow:var(--well)!important
+ }
+ #game #win .vault .vault-floor.boss {background:linear-gradient(#68301c,#320907)!important;border-color:#ff7840!important}
+ #game #win .vault .vault-floor.here {
+  min-width:52%!important;color:white!important;border-color:#ffe4a7!important;
+  background:linear-gradient(#8e5426,#3b1f0d)!important;box-shadow:var(--well),0 0 1em #f89223,inset 0 0 .4em #edaa38!important
+ }
+ #game #win .vault-kule .vault-floors {background:none;align-content:end;gap:2.5cqh;padding-bottom:2cqh}
+ #game #win .vault-kule .vault-floor {min-height:8cqh!important}
+ #game #win .vault-panel {
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:2cqh;min-height:0;min-width:0;padding:3.4cqh 2cqw;
+  background:linear-gradient(150deg,#3e362eef,#1c1714ed),var(--a-ui_halk_panel_center_tile_512);
+  box-shadow:var(--well),inset 0 0 1em #090607;outline:1px solid #392613;border:var(--edge) ridge #ceac79;border-radius:1cqw
+ }
+ #game #win .vault-info {
+  display:flex;flex-direction:column;gap:1.7cqh;justify-content:safe center;text-align:center;
+  overflow:auto;scrollbar-width:thin;min-height:0;min-width:0;padding:.32em
+ }
+ #game #win .vault-info>* {flex:none}
+ #game #win .vault-info p {color:#f2e7d5;line-height:1.3;margin:0}
+ #game #win .vault-numbers {display:flex;justify-content:center;flex-wrap:wrap;gap:.44em}
+ #game #win .vault-numbers>span {background:#0c0908ad;border:1px solid #705c46;border-radius:.35em;padding:.26em .46em}
+ #game #win .vault-actions {display:flex;gap:1cqw;flex-wrap:wrap}
+ #game #win .vault-actions button {flex:auto;min-height:max(44px,8cqh)!important}
+ #game #win .vault-actions [data-a=mode] {order:2;flex-grow:3;font-size:1.24em!important;font-variant:small-caps!important;background:linear-gradient(#ddb353,#8b490e)!important;border-color:#ffdf99!important}
+ #game #win .vault-kule .vault-actions [data-a=mode] {background:linear-gradient(#ab3215,#5a0c08)!important}
+ #game #win .vault-actions [data-a=mode]:disabled {filter:saturate(.13)!important;opacity:.84!important;cursor:default}
+ #game #win .vault .gnm-serit {
+  position:static!important;display:grid!important;gap:.44em!important;min-height:0!important;
+  height:auto!important;width:100%!important;max-height:none!important;padding:.59em!important;
+  background:#0f0e14ab!important;border:1px solid #826644!important;border-radius:.4em!important;transform:none!important
+ }
+ #game #win .vault .gnm-bas {font:600 1em/1.1 var(--display)!important}
+ #game #win .vault .gnm-l {display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.25em!important}
+ #game #win .vault .gnm-k {display:flex!important;flex-direction:column!important;align-items:center!important;max-width:none!important}
+ #game #win .vault .gnm-ad {font-size:max(10px,.78em)!important;line-height:1.12!important;white-space:normal!important;overflow-wrap:anywhere}
+ #game #win .vault .gnm-k > :is(.ico,img) {width:2.24em!important;height:2.24em!important}
+ #game #win .vault-rift .vault-stage {
+  grid-template-columns:44% 56%;margin:2.8cqh 8cqw;background:#0b101bee;box-shadow:inset 0 0 3em #05050a;
+  border:var(--edge) ridge #8ea0b5;border-radius:1cqw
+ }
+ #game #win .vault-rift .vault-panel {background:none;border:none;box-shadow:none;outline:0}
+ #game #win .vault-dragon {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1em;min-height:0;place-items:center;color:#a8dbff;font:700 1.25em/1.2 var(--display)}
+ #game #win .vault-dragon img {width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 19px #488bdd77)}
+ #game #win .vault-week .days i {display:grid;place-items:center;width:2.4em;height:2em;background:#151c29;border:1px solid #716553;border-radius:.3em;font-style:normal}
+ #game #win .vault-week .days i.cur {border-color:#ffce78;box-shadow:0 0 4px #ffcb64}
+ @container vault (height < 570px) or (width < 940px) {
+  #game #win .vault-stage {grid-template-columns:46% 54%;padding:1.7cqh 1.7cqw}
+  #game #win .vault-panel {padding:1.2cqh 1.2cqw;gap:1.15cqh}
+  #game #win .vault-info {justify-content:safe center;gap:1.1cqh}
+  #game #win .vault-head .reward-band span {border:none;padding:.1em .18em}
+  #game #win .vault-rift .vault-stage {margin:1cqh 2cqw;padding:1.3cqh .65cqw;grid-template-columns:38% 62%}
+  #game #win .vault-actions button {padding:.3em .36em!important}
+  #game #win .vault .vault-floor {font-size:1em!important}
+  #game #win .vault .gnm-serit {padding:.3em!important}
+ }
+}
+@layer astra {
+ #game .vault-depth {--scene:url(../sahneler/zindan_yeralti_ocagi.webp)}
+ #game .vault-kule {--scene:url(../sahneler/zindan_kul_kulesi.webp)}
+ #game .vault-rift {--scene:url(../sahneler/zindan_gok_yarigi.webp)}
+ #game #win .vault .gnm-bas {width:auto!important;max-width:none!important;white-space:nowrap!important;text-align:center!important}
+ #game #win .vault-week .days::before,#game #win .vault-week .days::after {display:none!important}
+ #game #win .vault-week .days i {margin:0!important;flex:none!important;transform:none!important}
+ @container vault (height < 395px) {
+  #game #win .vault-info {gap:.25em;padding:0 .2em}
+  #game #win .vault-numbers>span {padding:.12em .38em}
+  #game #win .vault .gnm-serit {padding:.25em!important;gap:.2em!important}
+  #game #win .vault .gnm-l {gap:0!important}
+  #game #win .vault .gnm-k {padding:.18em!important;gap:.14em!important}
+  #game #win .vault .gnm-k > :is(.ico,img) {width:1.72em!important;height:1.72em!important}
+  #game #win .vault-rift .vault-stage {margin-block:0}
+ }
+}
+@layer astra {
+ #game #win .vault .vault-info h3 {
+  font:700 max(14px,calc(1.36 * var(--size)))/1.12 var(--display)!important;
+  margin:0!important;padding:0!important;letter-spacing:.015em!important;border:none!important;
+  background:none!important;color:#ffda88!important
+ }
+ #game #win .vault .vault-week .days {
+  display:flex!important;position:static!important;gap:.42em!important;margin:0 auto!important;padding:0!important;
+  width:auto!important;height:auto!important;align-items:center!important;justify-content:center!important;background:none!important
+ }
+ #game #win .vault .vault-week .days i {
+  display:grid!important;position:static!important;width:2.1em!important;height:1.85em!important;
+  font:500 var(--size)/1 Arial!important;opacity:1!important;background:#131d29!important;border:1px solid #735940!important
+ }
+ #game #win .vault .vault-week .days i.on {background:#154670!important;border-color:#8494b2!important}
+ #game #win .vault .vault-week .days i.cur {border-color:#ffce78!important}
+ #game #win .vault .vault-week .days i b {position:static!important;font:inherit!important;opacity:1!important}
+ #game #win .vault .vault-week .days i::before,#game #win .vault .vault-week .days i::after {display:none!important}
+ #game #win .vault .gnm-k {font-size:var(--size)!important}
+ #game #win .vault .gnm-ad {width:100%!important;max-width:none!important;font-size:clamp(10px,calc(.79 * var(--size)),21px)!important}
+ @container vault (height >= 550px) {
+  #game #win .vault .gnm-k > :is(.ico,img) {width:calc(2.5 * var(--size))!important;height:calc(2.5 * var(--size))!important}
+  #game #win .vault .gnm-serit {padding:1.6cqh!important;gap:1.3cqh!important}
+  #game #win .vault .vault-info {gap:2.8cqh}
+ }
+}
+@layer astra {
+ #game #win .vault .gnm-k > .ico {box-sizing:border-box!important;flex:none!important;display:grid!important;place-items:center!important}
+ #game #win .vault .gnm-k > .ico :is(img,svg) {width:92%!important;height:92%!important;object-fit:contain!important}
+ #game #win .vault .gnm-k > .gnm-ad {flex:none!important;padding-bottom:.1em!important}
+}
