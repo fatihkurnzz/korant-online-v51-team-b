@@ -9,6 +9,10 @@
  }
  #game #win.full:has(.social-room) .frame>header h2 {border:0!important;border-image:none!important;overflow:visible!important;max-width:none!important;width:max-content!important;height:auto!important;flex:none!important}
  #game #win.full:has(.social-room) .frame>header .wres {margin-left:auto!important;flex:0 1 auto!important}
+ #game #win.full:has(.social-room):not([data-scr=posta]) .frame>header .x {margin-left:auto!important}
+ #game #win.full:has(.social-room):not([data-scr=posta]) .frame>header .wres {
+  position:absolute!important;right:max(60px,6%)!important;width:auto!important;max-width:42%!important;white-space:nowrap!important
+ }
  #game #win.full:has(.social-room) .wbody>.tabs {
   grid-template-columns:repeat(3,minmax(0,1fr))!important;width:70%!important;
   padding:var(--pad) 0 .35em!important;align-items:center!important
@@ -197,7 +201,7 @@
    box-shadow:0 0 0 2px #040509,inset 0 0 0 2px #0b0d13,inset 0 0 0 3px #504028;color:#decbaa!important;
    font:500 max(14px,.8em)/1.24 "K11 Sans",sans-serif!important
   }
-  #game #win.full #page .social-room .pst-write p.mut {line-height:1.25!important;background:linear-gradient(#11131c,#090b10)!important}
+  #game #win.full #page .social-room .pst-write p.mut {line-height:1.25!important;font-size:max(13px,.74em)!important;background:linear-gradient(#10121b,#090b10)!important}
   #game #win.full #page .social-room .pst-write label:focus-within {outline:2px solid #eacc83}
   #game #win.full #page .social-room .pst-write label small {font-size:1em!important;color:#eed8b6!important;width:5em!important;flex:none!important;margin:0!important}
   #game #win.full #page .social-room .pst-write label :is(textarea,select) {
@@ -205,6 +209,6 @@
    outline:none!important;background:#0b0d14!important;box-shadow:none!important;font-size:1em!important;resize:none
   }
   #game #win.full #page .social-room .pst-write .mbtns {align-items:end!important}
-  #game #win.full #page .social-room .pst-write [data-a=mailSend] {width:37%!important;height:7.5vmin!important;font-size:1em!important}
+  #game #win.full #page .social-room .pst-write [data-a=mailSend] {width:36.75%!important;height:7.22vmin!important;font-size:1em!important;border:2px solid #ffdb82!important;background:linear-gradient(#98651a,#794710)!important;box-shadow:inset 0 0 0 3px #744217,inset 0 0 0 4px #bc8736,0 2px 8px #0009!important}
  }
 }

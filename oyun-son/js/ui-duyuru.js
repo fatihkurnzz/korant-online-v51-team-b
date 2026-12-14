@@ -257,13 +257,17 @@ function feedCards(d) {
     return `<div class="pa-news pa-feed">${paMed('', K.icon)}<div class="pa-nwb"><h3><em class="pa-tag">${a.plus ? `+${a.plus} basma` : K.tag}</em>${col ? `<span class="pa-fc"><i class="ann2-f" style="--fc:${col}"></i>${esc(FACTIONS[a.f].name)}</span>` : ''}</h3><p>${esc(a.text)}</p><span class="pa-nm"><time>${ago(a.at)}</time></span></div></div>`; };
   return groupBy(list, a => dayLabel(a.at)).map(([k, xs]) => paGrp(k, xs.length, xs.map(card).join(''))).join('') + '<p class="mut pa-foot">Diyar akışı son sunucu duyurularını gösterir.</p>';
 }
-const NEWS_TABS = [{ id: 'news', label: 'Duyurular', small: 'Oyun haberleri', icon: 'news' }, { id: 'feed', label: 'Diyar akışı', small: 'Sunucu olayları', icon: 'star' }];
+// Haberler ve Diyar akışı penceredeki sekmelerdir. Diğer bağlantılar kendi pencerelerini ve okundu işlemlerini kullanır.
+const bulletin = (key, html) => `<section class="social-room bulletin" data-bulletin="${key}">${html}</section>`;
+const NEWS_TABS = [{ id: 'news', label: 'Duyurular', small: 'Oyun haberleri', icon: 'news' }, { id: 'feed', label: 'Diyar akışı', small: 'Sunucu olayları', icon: 'star' },
+  { id: 'alerts', label: 'Bildirimler', openAction: 'notifs' },
+  { id: 'prefs', label: 'Bildirim Ayarları', openAction: 'ayNotifs' }];
 
 // Pencere açıcılarını sar: modüller yüklendikten sonra (sıra bağımsız) bir kez
 setTimeout(() => {
   const n0 = ACT.notifs;
   if (n0 && !n0.v13) {
-    ACT.notifs = d => { n0(d); const w = cur(); if (!w || w.v13) return; w.v13 = 1; const r0 = w.render; w.render = t => (t === 'list' ? notifCards(w, r0(t)) : r0(t)); w.title = 'Bildirimler'; redraw(); };
+    ACT.notifs = d => { n0(d); const w = cur(); if (!w || w.v13) return; w.v13 = 1; const r0 = w.render; w.render = t => bulletin(t, t === 'list' ? notifCards(w, r0(t)) : r0(t)); w.title = 'Bildirimler'; redraw(); };
     ACT.notifs.v13 = 1;
   }
   const s0 = ACT.news;
@@ -272,7 +276,7 @@ setTimeout(() => {
       s0(); const w = cur(); if (!w || w.v13) return;
       const l0 = w.load; w.v13 = 1; w.tabs = NEWS_TABS; w.tab = d?.tab === 'feed' ? 'feed' : 'news';
       w.load = t => (t === 'feed' ? run('ann.feed', { since: 0 }) : l0(t));
-      w.render = t => (t === 'feed' ? feedCards(w.data) : newsCards(w.data));
+      w.render = t => bulletin(t, t === 'feed' ? feedCards(w.data) : newsCards(w.data));
       ACT.tab({ id: w.tab }); // sekmeli kabuk yeniden kurulur ve veri yüklenir
     };
     ACT.news.v13 = 1;

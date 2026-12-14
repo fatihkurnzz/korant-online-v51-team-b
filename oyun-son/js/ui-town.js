@@ -517,8 +517,8 @@ function writeTab() {
   const sel = MAILV.to ? `p:${MAILV.to.id}` : opts[0]?.[0] || '';
   return `<div class="pst-write"><label><small>Alıcı</small><select id="mwTo">${opts.length ? opts.map(([v, t]) => `<option value="${esc(v)}" ${v === sel ? 'selected' : ''}>${esc(t)}</option>`).join('') : '<option value="">Arkadaş yok: oyuncu kartından "Posta yaz"</option>'}</select></label>
     <label for="mwText"><small>Mesaj <span id="mwCount" aria-live="off">0/400</span></small><textarea id="mwText" maxlength="400" rows="5" placeholder="Postanı yaz…"></textarea></label>
-    <p class="mut">Günde 20 oyuncu postası; klan lideri günde 3 klan postası, kral günde 1 ulus postası gönderebilir. İletişim bilgisi ve küfür gizlenir.</p>
-    <div class="mbtns"><button class="btn red" data-a="mailSend">Gönder</button></div></div>`;
+    <p class="mut">Günlük sınır 20 kişisel, 3 klan (lider), 1 ulus (kral). İletişim bilgisi ve küfür gizlenir.</p>
+    <div class="mbtns"><button class="btn red" data-a="mailSend">Postayı Gönder</button></div></div>`;
 }
 document.addEventListener('input', e => {
   if (e.target.id === 'mwText') $('#mwCount').textContent = e.target.value.length + '/400';
