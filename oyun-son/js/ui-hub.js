@@ -698,26 +698,39 @@ ACT.quick = () => {
 ACT.drawer = () => showModal(`<h2>Menü</h2><div class="in">
   ${[['rankMenu', 'rank', 'Sıralama'], ['rehber', 'book', 'Rehber: oyunun bütün sistemleri'], ['friendsMenu', 'party', `Arkadaşlar${me.req ? ` · ${me.req} yeni istek` : ''}`], ['promoMenu', 'gift', 'Promosyon kodu kullan'], ['supportMenu', 'mail', 'Sorun / Teknik Destek'], ...(SERIES_ACIK ? [['seriesOpen', 'film', 'Mini Dizi']] : []), ['server', 'clan', 'Sunucu: Ares'], ['fullscreen', 'expand', 'Tam ekran'], ['charSwitchMenu', 'party', 'Karakter değiştir']].map(([a, i, t]) => `<button class="ibtn" data-a="${a}"><span class="ico g1 sm">${svg(i)}</span><span><b>${t}</b></span>${a === 'seriesOpen' && seriesNewCount(S) ? '<span class="badge dot md-dot"></span>' : ''}</button>`).join('')}
   </div>`, 'menu');
-// 23 Kas (P23 K5): tek ızgara, tek kart biçimi; "Sunucu: Ares" madde değil başlıkta küçük bilgi (css/p23-anaekran.css)
+// R006. Şehir görünür kalır. Kısayollar da HUD'un kullandığı oyun eylemlerini çağırır.
 const drawerOld = ACT.drawer;
-ACT.drawer = () => P23() ? p23Drawer() : drawerOld();
-const BELL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3v1h16v-1l-2-3V9a6 6 0 0 0-6-6zm-2 15a2 2 0 0 0 4 0z"/></svg>';
-function p23Drawer() {
-  p23Images();
-  const card = (a, g, t, sub, dot) => `<button class="mc" data-a="${a}"><span class="mc-g" style="--g:var(--p23-glif-${g})"></span><span class="mc-t"><b>${t}</b><small>${sub}</small></span>${dot ? '<i class="mc-dot"></i>' : ''}</button>`;
-  const ic = (a, g, t, sub) => `<button class="mc" data-a="${a}"><span class="mc-g s2i">${g}</span><span class="mc-t"><b>${t}</b><small>${sub}</small></span></button>`; // 23 Kas: sağ raydan kalkan kısayollar (simge SVG)
-  showModal(`<div class="p23m-hd"><h2>Menü</h2><button class="p23m-srv" data-a="server"><i style="--g:var(--p23-glif-sunucu)"></i><b>Sunucu bilgileri</b></button></div>
-    <div class="p23m-grid">${[
-      ...(SEHIR2 ? [ic('notifs', BELL_SVG, 'Bildirimler', 'Sunucu ve hesap bildirimleri'), ic('calendar', svg('gift'), 'Takvim', 'Giriş ödülleri ve etkinlikler'), ic('achs', svg('trophy'), 'Başarımlar', 'Başarım ve unvanlar'), ic('onlineOpen', svg('timer'), 'Çevrimiçi Ödül', 'Süreli sandıklar')] : []),
-      ...(K11() ? [ic('mail', svg('mail'), 'Posta', 'Gelen kutusu'), ic('avantaj', svg('gift'), 'Avantajlar', 'Güncel fırsatlar'), ic('realmWeather', svg('timer'), 'Hava Durumu', 'Saat ve tahmin'), ic('news', svg('news'), 'Duyurular', 'Haberler ve güncellemeler'), ic('diyarMap', svg('map'), 'Diyar Haritası', 'Bölgeler ve hâkimiyet')] : []),
-      card('rankMenu', 'siralama', 'Sıralama', 'Sunucu ve halk sıralaması'),
-      card('rehber', 'rehber', 'Rehber', 'Oyun sistemleri ve kurallar'),
-      card('friendsMenu', 'arkadaslar', 'Arkadaşlar', me.req ? `${me.req} yeni istek` : 'Liste, istekler ve çevrimiçi', me.req),
-      card('promoMenu', 'promosyon', 'Promosyon Kodu', 'Ödül ve hediye kodu kullan'),
-      card('supportMenu', 'destek', 'Destek', 'İletişim ve yardım', supportBadge().tickets),
-      ...(SERIES_ACIK ? [card('seriesOpen', 'mini-dizi', 'Mini Dizi', 'Korant hikâye bölümleri', seriesNewCount(S))] : []),
-    ].join('')}</div>
-    <div class="p23m-ft"><button class="p23m-alt" data-a="settings"><i style="--g:var(--p23-glif-ayarlar)"></i>Ayarlar</button><button class="p23m-alt" data-a="fullscreen"><i style="--g:var(--p23-glif-tam-ekran)"></i>Tam Ekran</button><button class="p23m-alt" data-a="charSwitchMenu"><i style="--g:var(--p23-glif-karakter-degistir)"></i>Karakter Değiştir</button></div>`, 'p23m');
+ACT.drawer = () => P23() ? cityDrawer(false) : drawerOld();
+ACT.drawerMore = () => cityDrawer(true);
+function cityDrawer(more) {
+  const main = [
+    ['party', 'Karakter', 'eq'], ['bag', 'Çanta'], ['party', 'Yetenekler', 'skill'],
+    ['quests', 'Görevler'], ['achs', 'Başarımlar'], ['codex', 'Ansiklopedi'],
+    ['rankMenu', 'Sıralama'], ['clan', 'Klan'], ['friendsMenu', 'Arkadaşlar', null, me.req],
+    ['mail', 'Posta'], ['calendar', 'Takvim'], ['settings', 'Ayarlar']
+  ];
+  const extra = [
+    ['notifs', 'Bildirimler'], ['news', 'Duyurular', null, supportBadge().news],
+    ['supportMenu', 'Destek', null, supportBadge().tickets],
+    ['avantaj', 'Avantajlar'], ['onlineOpen', 'Çevrimiçi Ödül'], ['promoMenu', 'Promosyon Kodu'],
+    ['realmWeather', 'Hava Durumu'], ['diyarMap', 'Diyar Haritası'], ['rehber', 'Rehber'],
+    ['server', 'Sunucu bilgileri'], ['fullscreen', 'Tam Ekran'],
+    ...(SERIES_ACIK ? [['seriesOpen', 'Mini Dizi', null, seriesNewCount(S)]] : [])
+  ];
+  const links = (more ? extra : main).filter(([key]) => typeof ACT[key] === 'function');
+  const link = ([action,label,tab,notice]) =>
+    `<button type="button" data-a="${action}"${tab ? ` data-tab="${tab}"` : ''} data-dismiss-modal>
+      <span>${label}</span>${notice ? '<i class="drawer-gem" aria-hidden="true"></i>' : ''}
+    </button>`;
+  showModal(`<header><h2>${more ? 'Diğer' : 'Kısayollar'} <span>(${links.length})</span></h2></header>
+    <nav>${links.map(link).join('')}</nav>
+    <footer>
+      <button type="button" data-a="${more ? 'drawer' : 'drawerMore'}">
+        <span>${more ? 'Kısayollar' : 'Diğer'}</span><i aria-hidden="true">${more ? '‹' : '›'}</i>
+        ${!more && extra.some(a => a[3]) ? '<i class="drawer-gem" aria-hidden="true"></i>' : ''}
+      </button>
+      <button type="button" data-a="charSwitchMenu"><span>Karakter Değiştir</span></button>
+    </footer>`, 'realm-menu');
 }
 ACT.rankMenu = () => { closeModal(); ACT.rank(); };
 // Menü kısayolları: pencereyi kapatıp ilgili ekranı açar

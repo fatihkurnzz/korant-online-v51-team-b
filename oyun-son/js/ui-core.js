@@ -97,7 +97,11 @@ for (const root of [hud, win, modal, chatbar]) {
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-a]');
     if (root === modal && performance.now() - modalOpenedAt < 400) return; // 19 Kas: sahneye dokunuşla açılan pencerede aynı dokunuşun 'hayalet tıklaması' ilk seçeneğe (ör. Kapı → Sefer/ışınlanma) basmasın
-    if (b && root.contains(b) && !b.disabled) { ACT[b.dataset.a]?.(b.dataset, b); hooks.sfx?.('tap', b.dataset.a); }
+    if (b && root.contains(b) && !b.disabled) {
+      if (root === modal && b.hasAttribute('data-dismiss-modal')) closeModal();
+      ACT[b.dataset.a]?.(b.dataset, b);
+      hooks.sfx?.('tap', b.dataset.a);
+    }
   });
   // yazı kutusunda Enter: data-enter="işlem"
   root.addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.dataset?.enter) { e.preventDefault(); ACT[t.dataset.enter]?.(t.dataset, t); } });

@@ -1,0 +1,86 @@
+/* R006 • 12 kısayol ve ikincil komutlar. Karartmaya dokunmak çekmeceyi kapatır. */
+@layer astra {
+ /* Arkadaki şehir yalnız dekor olarak görünür. Girdi çekmecede kalır. */
+ #game:has(#modal:not([hidden])>.realm-menu) :is(#hud>.realm,#hud>#blabels,#chatbar:not([hidden])) {
+  visibility:visible!important
+ }
+ #game:has(#modal:not([hidden])>.realm-menu) :is(#hud,#chatbar,#hud *,#chatbar *) {
+  pointer-events:none!important
+ }
+ html #game #modal:not([hidden]):has(>.realm-menu) {
+  container:drawer / size;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;display:block!important;padding:0!important;
+  background:#08090e73!important;backdrop-filter:none!important;overflow:hidden!important
+ }
+ html #game #modal:has(>.realm-menu)::before,html #game #modal:has(>.realm-menu)::after,
+ html #game #modal .realm-menu::before,html #game #modal .realm-menu::after,
+ html #game #modal .realm-menu :is(h2,button)::before,html #game #modal .realm-menu :is(h2,button)::after {display:none!important;content:none!important}
+ html #game #modal>.box.realm-menu {
+  --edge:#a88850;--fire:#e4b969;--cloth:#1c202c;--stone:#151926;
+  --serif:"Source Serif 4",Georgia,serif;--gutter:min(2cqw,3.56cqh);
+  position:absolute!important;inset:max(4.44cqh,var(--sat,0px)) max(2.19cqw,var(--sar,0px)) max(4.44cqh,var(--sab,0px)) auto!important;
+  display:grid!important;grid-template-rows:max(44px,9.89cqh) minmax(0,1fr) max(44px,7.3cqh)!important;
+  width:min(95cqw,max(45.32cqw,450px))!important;height:auto!important;min-width:0!important;min-height:0!important;
+  max-width:none!important;max-height:none!important;margin:0!important;padding:0 var(--gutter) 6cqh!important;
+  gap:0!important;overflow:visible!important;zoom:1!important;transform:none!important;translate:none!important;
+  background:linear-gradient(150deg,#141620fa,#10131cfb 76%)!important;border:2px solid #b39052!important;
+  box-shadow:inset 0 0 0 3px #0b0c11,inset 0 0 26px #020206,-.65em .3em 1.6em #080506a6!important;
+  color:#ffebc7;border-radius:6px!important;text-shadow:0 1px 3px #000
+ }
+ html[data-faction=ocak] #game #modal>.box.realm-menu {--cloth:#251b22;--stone:#160f14;--fire:#e9b077}
+ html #game #modal .realm-menu header {display:grid;place-items:center;padding-inline:44px}
+ html #game #modal .realm-menu h2 {
+  clip-path:none!important;mask:none!important;overflow:visible!important;position:static!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important;
+  background:none!important;border:none!important;color:#ffdc8c!important;text-align:center!important;
+  font:700 max(13px,min(1.45cqw,3cqh))/1.14 var(--serif)!important;letter-spacing:0!important;text-transform:uppercase!important;box-shadow:none!important;border-image:none!important
+ }
+ html #game #modal .realm-menu nav {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(44px,1fr));
+  gap:min(1.25cqw,2.22cqh);margin:0 0 5.43cqh;min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:2px;scrollbar-width:thin;scrollbar-color:#9c7738 #07070a
+ }
+ html #game #modal .realm-menu button {
+  position:relative!important;display:flex!important;align-items:center;justify-content:center;gap:.5em;
+  box-sizing:border-box;min-height:44px!important;min-width:44px!important;margin:0!important;padding:3px 5px!important;
+  border:2px solid var(--edge);border-image:none!important;border-color:var(--edge)!important;border-radius:clamp(5px,.69cqw,14px)!important;color:#f7ddac!important;text-shadow:0 1px 3px black!important;
+  box-shadow:inset 0 0 0 2px #0b0b11,inset 0 0 0 3px #484233,0 2px 4px #030208!important;
+  --stud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23cbad69' d='M4 0L8 4L4 8L0 4Z'/%3E%3C/svg%3E");
+  --pin:clamp(4px,.49cqw,12px);
+  background:var(--stud) left 2px top 2px/var(--pin) no-repeat,
+   var(--stud) right 2px top 2px/var(--pin) no-repeat,
+   var(--stud) left 2px bottom 2px/var(--pin) no-repeat,
+   var(--stud) right 2px bottom 2px/var(--pin) no-repeat,
+   linear-gradient(160deg,var(--cloth),var(--stone))!important;
+  font:700 max(11px,min(1.05cqw,2.45cqh))/1.12 var(--serif)!important;
+  font-variant:normal!important;text-transform:uppercase!important;white-space:normal!important;cursor:pointer;touch-action:manipulation
+ }
+ html #game #modal .realm-menu .mx {
+  position:absolute!important;inset:0 0 auto auto!important;width:max(44px,4cqw)!important;height:max(44px,7cqh)!important;
+  background:none!important;box-shadow:none!important;border:none!important;font-size:max(18px,1.6cqw)!important;z-index:3!important
+ }
+ html #game #modal .realm-menu button>span {min-width:0;overflow-wrap:anywhere;pointer-events:none}
+ html #game #modal .realm-menu button:focus-visible {outline:2px solid #fff2bc;outline-offset:-3px}
+ html #game #modal .realm-menu button:is(:active,:focus-visible) {filter:brightness(1.32);border-color:#ffdd85!important}
+ html #game #modal .realm-menu footer {display:grid;grid-template-columns:1fr 1fr;gap:1.42cqw;padding-inline:2px}
+ html #game #modal .realm-menu footer button {
+  font-variant:normal!important;
+  background:linear-gradient(#2a2f3d,#11131d)!important;font:600 max(12px,1.1cqw)/1.1 Roboto,sans-serif!important;
+  color:#ffedd2!important;text-transform:none!important
+ }
+ html #game #modal .realm-menu footer button:last-child {background:linear-gradient(#741c19,#39090b)!important}
+ html #game #modal .realm-menu footer i {font-style:normal;font-size:1.45em}
+ html #game #modal .drawer-gem {position:absolute;top:5px;right:6px;width:9px;height:9px;rotate:45deg;background:#da4323;border:1px solid #ffd77d;box-shadow:0 0 5px #e56e2a}
+ @container drawer (max-height:560px) {
+  html #game #modal>.box.realm-menu {
+   --gutter:max(7px,1.34cqw);inset:max(4px,var(--sat,0px)) max(7px,var(--sar,0px)) max(4px,var(--sab,0px)) auto!important;
+   padding-bottom:max(5px,1.25cqh)!important;grid-template-rows:44px minmax(0,1fr) max(44px,9cqh)!important;
+   width:min(96cqw,max(52cqw,433px))!important
+  }
+  html #game #modal .realm-menu nav {gap:max(3px,1.45cqh);margin-bottom:max(5px,2cqh)}
+  html #game #modal .realm-menu button {font-variant:normal!important;font-size:max(11px,1.14cqw)!important}
+ }
+ @media(prefers-reduced-motion:no-preference) {
+  html #game #modal>.box.realm-menu:not(.still) {animation:drawer-arrive .18s ease-out!important}
+  @keyframes drawer-arrive {from{translate:8% 0;opacity:0}}
+ }
+}

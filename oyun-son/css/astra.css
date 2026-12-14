@@ -96,27 +96,6 @@ html.r4-astra #page .a-nobet+.nb-hd{position:relative;z-index:1;max-width:46%;ba
 @keyframes a-kristal{to{transform:translateY(-4%) scale(1.02);filter:drop-shadow(0 0 16px #39d6ff)}}
 /* 2737/2739 köşe grupları gerçek ölçek ve dokunma alanlarını korur. */
 html.k11.r4-astra .k11hud .k11t{font-size:max(calc(11px / var(--kun,.5)),calc(var(--fs)*var(--ku)))}
-/* Başkentte 2737/2739 için hazırlanmış yazısız menü ve navigasyon parçaları kullanılır. */
-html.r4-astra #modal .p23m-grid {gap:clamp(4px,.8vw,12px);padding:6px}
-html.r4-astra #modal .p23m-grid button.mc{
-  border:0!important;border-image:var(--a-ui_halk_card_frame_9slice) 48 fill / 10px!important;
-  background:var(--a-ana)!important;color:var(--a-yazi)!important;
-  min-height:48px;text-shadow:0 1px 3px #000;box-shadow:0 3px 6px #0005!important
-}
-html.r4-astra #modal .p23m-grid .mc-t b {font-size:clamp(12px,1.5vw,18px);color:var(--a-altin)!important}
-html.r4-astra #modal .p23m-grid .mc-t small{font-size:clamp(11px,1.15vw,14px);color:var(--a-soluk)!important}
-html.r4-astra #modal .p23m-grid .mc:active{filter:brightness(1.4)}
-.mc[data-a=notifs]{--glyph:var(--a-simge-bildirim_256)}
-.mc[data-a=calendar]{--glyph:var(--a-simge-takvim_256)}
-.mc[data-a=achs]{--glyph:var(--a-simge-basarim_256)}
-.mc[data-a=onlineOpen]{--glyph:var(--a-icon_sandik_odul_256)}
-.mc[data-a=news]{--glyph:var(--a-simge-duyuru_256)}
-.mc[data-a=diyarMap]{--glyph:var(--a-simge-diyar-haritasi_256)}
-.mc[data-a=seriesOpen]{--glyph:var(--a-simge-mini-dizi_256)}
-.mc[data-a=rehber]{--glyph:var(--a-simge-ansiklopedi_256)}
-html.r4-astra #modal .mc:is([data-a=seriesOpen],[data-a=rehber]) .mc-g,
-html.r4-astra #modal .mc .mc-g.s2i{background:var(--glyph) center/contain no-repeat!important}
-html.r4-astra #modal .mc .mc-g.s2i svg{display:none}
 html.r4-astra #modal .dlg-por.r4n img{transform-origin:bottom center;animation:a-nefes 4s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){html.r4-astra #modal .dlg-por.r4n img{animation:none}}
 @layer astra {
@@ -131,27 +110,13 @@ html.r4-astra #modal .dlg-por.r4n img{transform-origin:bottom center;animation:a
   }
   html.r4-astra #win :is(.ivf,.kx-ftabs)>button.on{background-image:var(--a-ui_halk_tab_active)!important;color:var(--a-altin)!important}
   html.r4-astra #win :is(.ivacts,.ivalt,.kx-foot) button,
-  html.r4-astra #modal :is(.p23m-ft button,.sv-opt em,.sv-opt i:not(.ico)){
+  html.r4-astra #modal :is(.sv-opt em,.sv-opt i:not(.ico)){
     background:var(--a-ui_halk_btn_secondary_muted) center/100% 100% no-repeat!important;
     text-shadow:0 1px 3px #000!important;color:var(--a-yazi)!important;border:none!important;
     padding:3px 10px!important;box-shadow:none!important
   }
   html.r4-astra #win .ivacts button[data-to=party]{background-image:var(--a-btn_kusan_altin_9slice)!important}
   html.r4-astra #win .ivacts button.red{background-image:var(--a-ui_halk_btn_danger)!important}
-  html.r4-astra #modal .p23m-grid {
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(46px,1fr)!important;
-    overflow:auto!important;gap:4px!important;padding:6px!important
-  }
-  html.r4-astra #modal .p23m-grid .mc{
-    height:100%!important;min-height:46px!important;padding:5px 9px!important;gap:5px!important;
-    background:var(--a-derin)!important;border-image:var(--a-ui_halk_card_frame_9slice) 48 fill/10px!important;
-  }
-  html.r4-astra #modal .p23m-grid .mc-t b{font-size:clamp(11px,1.35vw,18px)!important;white-space:normal!important}
-  html.r4-astra #modal .p23m-grid .mc-t small{font-size:11px!important;white-space:normal!important}
-  @media(max-height:440px),(max-width:860px){html.r4-astra #modal .p23m-grid .mc-t small{display:none!important}}
-  html.r4-astra #modal .p23m-grid .mc-g{flex:0 0 30px!important;height:30px!important}
-  html.r4-astra #modal .mc:is([data-a=seriesOpen],[data-a=rehber]) .mc-g,
-  html.r4-astra #modal .mc .mc-g.s2i{background:var(--glyph) center/contain no-repeat!important}
   html.r4-astra :is(#modal,#win) button.x{background:var(--a-ui_halk_icon_btn_close) center/90% 90% no-repeat!important;color:transparent!important;border:0!important}
   html.r4-astra #win button.x.bk{background-image:var(--a-ui_halk_icon_btn_back)!important}
   @media(max-height:520px){html.r4-astra .k11hud .k11-navt{--sx:.86!important}}
