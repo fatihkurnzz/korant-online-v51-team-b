@@ -90,7 +90,26 @@
   color:#fff6e3;text-shadow:0 1px 2px #120600;z-index:2
  }
  #game #overlay .hud.unit-sign :is(.mp,.tm) {height:2px!important;margin:0!important;border:0!important}
- #game #overlay .hud.unit-sign:is(.targetable,.ally)::after {
+ #game #overlay .hud.watch-rank {
+  width:clamp(44px,calc(.31 * var(--lw) / var(--columns)),104px)!important;
+  display:flex!important;flex-wrap:wrap!important;gap:0!important
+ }
+ #game #overlay .hud.watch-rank .lv {flex:none!important;width:16px!important;height:16px!important;line-height:16px!important;font-size:10px!important;margin:0 -3px 0 0!important}
+ #game #overlay .hud.watch-rank .bars {flex:1!important;width:auto!important;min-width:0!important;overflow:hidden}
+ #game #overlay .hud.watch-rank .sts:not(:empty) {flex-basis:100%}
+ /* Hücreyi resmin doğal boyutuna bırakırsak durum simgeleri yüzleri örter. */
+ #game #overlay .hud .sts:not(:empty) {
+  --icon:clamp(12px,calc(.025 * var(--lh)),22px);
+  display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;
+  height:var(--icon)!important;max-width:100%;gap:2px;pointer-events:none
+ }
+ #game #overlay .hud .sts i {
+  display:grid!important;place-items:center;box-sizing:border-box;overflow:hidden;
+  flex:0 1 var(--icon)!important;width:var(--icon)!important;height:var(--icon)!important;
+  min-width:0!important;min-height:0!important;padding:0!important
+ }
+ #game #overlay .hud .sts i img {width:100%!important;height:100%!important;object-fit:contain}
+ #game #overlay .hud:is(.targetable,.ally)::after {
   content:'';display:block;position:absolute;inset:50% 0 auto;transform:translateY(-50%);
   min-height:44px;width:100%;pointer-events:auto;background:transparent
  }

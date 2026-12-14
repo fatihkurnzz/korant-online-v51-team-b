@@ -148,7 +148,7 @@ function unitSeal() {
 }
 
 // Yerleşim ve kamera öngörüsü aynı görsel koordinatları kullanır.
-function spot(u, n, idx = u.slot, hasBoss = false) {
+function defaultSpot(u, n, idx = u.slot, hasBoss = false) {
   const big = u.boss && u.side !== 'A', mon = !!u.mon;
   const EF = hasBoss && !big && u.side !== 'A' ? BOSS_ESCORT[n] : null;
   const F = EF || FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, (view.w / view.h / 2.17) ** 1.4); // B3 T8 (G2, yalnız görünüm): dar ekranda (667×375) iki taraf merkeze daha yakın → düşman kenardan taşmaz
@@ -161,6 +161,20 @@ function spot(u, n, idx = u.slot, hasBoss = false) {
   const x = mon ? -4.6 : big ? DD_SAVAS_GORUNUM.bossX : bx;
   const z = mon ? 0 : (u.side === 'A' ? 1 : -1) * (big ? DD_SAVAS_GORUNUM.bossZ : bz) * kz;
   return { x, z };
+}
+// Kristal Nöbeti: her sıraya kameranın yatay ekseninde ayrı bir yer ver.
+// Ön ve arka hatlar merkezdeki kristalin iki yanında yelpaze biçiminde durur.
+function watchSpot(u, n, idx = u.slot, hasBoss = false) {
+  if (u.mon || u.boss || hasBoss) return defaultSpot(u, n, idx, hasBoss);
+  const i = Math.max(0, Math.min(n - 1, idx | 0));
+  const side = u.side === 'A' ? 1 : -1;
+  const pitch = Math.min(1.08, Math.max(.82, view.w / view.h / 1.86));
+  const step = n > 1 ? Math.min(3.2, 7.75 / (n - 1)) : 0;
+  const depth = (i % 2 ? -1.7 : 1.25) - i * .29;
+  // Arkadaki sıra perspektifte merkeze doğru daralır. Yanal aralığı derinlikle birlikte aç.
+  const lateral = side * (2.95 + i * step) * pitch * (1 - depth / 16);
+  const c = Math.cos(KAM.VIEW.yaw), s = Math.sin(KAM.VIEW.yaw);
+  return { x: depth * c - lateral * s, z: depth * s + lateral * c };
 }
 const SCALE_HERO = 1.3, SCALE_MOB = 1.15; // savaşta kahramanlar %30, canavarlar %15 büyük (kullanıcı 19 Kas); DD_SAVAS_GORUNUM.birimOlcek ile çarpılır
 function slowmo(realSec) { clock.scale = ui.speed * 0.25; setTimeout(() => { clock.scale = ui.speed; }, realSec * 1000); }
@@ -244,20 +258,14 @@ function hudAyir(list) {
       y = c.y - c.hh - 8;
     }
     y = Math.max(a.hh + 4, y);
-    if (eng(a.px, a.hw, y, a.hh)) {
-      y = engel.bottom + a.hh + 4;
-      for (let n = 0; n < 8; n++) {
-        const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
-        if (!c) break;
-        y = c.y + a.hh + 8;
-      }
-    }
-    for (let n = 0; n < 8; n++) {
+    if (eng(a.px, a.hw, y, a.hh)) y = engel.bottom + a.hh + 4;
+    for (const r of ustEngel) if (Math.abs(a.px - (r.left + r.right) / 2) < r.width / 2 + a.hw / 2 && y - a.hh < r.bottom + 3) y = r.bottom + a.hh + 4;
+    // Başlık kuşağının altına itilen gösterge önceki satırla yeniden kesişebilir.
+    for (let n = 0; n < yer.length; n++) {
       const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
       if (!c) break;
       y = c.y + a.hh + 8;
     }
-    for (const r of ustEngel) if (Math.abs(a.px - (r.left + r.right) / 2) < r.width / 2 + a.hw / 2 && y - a.hh < r.bottom + 3) y = r.bottom + a.hh + 4;
     a.y = y; yer.push(a);
   }
 }
@@ -381,6 +389,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   const actors = new Map(); // birim kimliği → sahne aktörü
   const byId = id => actors.get(id);
 
+  const spot = mode === 'nobet' ? watchSpot : defaultSpot;
   function place(u, n, idx = u.slot, hasBoss = false) {
     const big = u.boss && u.side !== 'A'; // boss sağ arkada durur (referans): iri gövdesi kadraja sığar, öndeki birimleri örtmez
     const mon = !!u.mon; // Anıt Savaşı: Sınır Anıtı sahanın sağında, iki hattın arasında
@@ -407,6 +416,10 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     hud.className = 'hud ' + u.side + (u.boss || u.captain || mon ? ' boss' : '') + (mon ? ' mon' : '') + (big ? ' big' : '');
     const compact = !big && !mon && n <= 2 && !hasBoss;
     if (compact) hud.classList.add('unit-sign');
+    if (mode === 'nobet' && !compact && !big && !mon) {
+      hud.classList.add('watch-rank');
+      hud.style.setProperty('--columns', Math.max(3, n));
+    }
     hud.innerHTML = `${compact || u.boss || u.captain || mon ? `<b class="nm">${escH(u.name)}${compact && u.side !== 'A' ? '<span class="unit-level"> · Sv. ' + u.lvl + '</span>' : ''}</b>` : ''}<i class="lv">${u.lvl}</i><div class="bars"><div class="hp"><b class="tr"></b><div></div></div>${u.maxMp > 0 ? '<div class="mp"><div></div></div>' : ''}<div class="tm"><div></div></div><div class="sts"></div></div>`;
     a.hpEl = hud.querySelector('.hp div'); a.trEl = hud.querySelector('.hp .tr'); a.tmEl = hud.querySelector('.tm div'); a.stEl = hud.querySelector('.sts'); a.mpEl = hud.querySelector('.mp div'); a.shownMp = u.mp;
     if (compact) {
@@ -474,6 +487,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     a.stKey = key;
     a.hud.classList.toggle('a-zehir',a.unit.st.some(x=>x.s==='poison'));
     a.hud.classList.toggle('a-kalkan',a.unit.st.some(x=>x.s==='shield'));
+    a.hw = 0; // Durum satırı açılıp kapanınca hudAyir boyu yeniden ölçer.
     a.stEl.innerHTML = a.unit.st.map(x => `<i class="${STATUS[x.s].good ? '' : 'bad'}" title="${STATUS[x.s].name}">${r4Url('durum:'+x.s) ? '<img width="18" height="18" src="'+r4Url('durum:'+x.s)+'" alt="'+STATUS[x.s].name+'">' : STATUS[x.s].icon}</i>`).join('');
   }
 

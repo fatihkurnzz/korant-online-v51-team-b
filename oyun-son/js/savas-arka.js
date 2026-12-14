@@ -4,6 +4,7 @@
 // Resim, savaşın taban kamerasından (projektör) zemine ve arkadaki kavisli perdeye yansıtılır: taban kadrajda resim birebir
 // görünür, kamera yaklaşınca ya da döndüğünde zemin ve ufuk gerçek derinlikte kayar (düz bir kâğıt gibi kaymaz).
 // Işıklar resmin ışığına göre ayarlıdır (LIGHT); karakterin gölgesi görünmez bir gölge düzlemine düşer.
+import { r4Url } from './rev04.js';
 import { THREE, camera, renderer } from './engine3d.js';
 
 /** P29: tuval (1824x862, resim genişliğe oturur: 1376x768 → 1824x1018) dikey kırpma oranı; 0 üst … 1 alt (P31-G3: 1'den büyük = resim daha yukarı, alt boşluk aynalı zemin). */
@@ -12,7 +13,10 @@ export const SAH_KIRP = 0.6;
 export const kirpUfuk = (hi, ky = SAH_KIRP) => { const h = 1824 * 768 / 1376; return +((h * hi + (862 - h) * ky) / 862).toFixed(3); };
 const sah = (ad, hi, ky = SAH_KIRP) => ['sah:' + ad, 0, kirpUfuk(hi, ky), ky];
 // ad → [dosya, yarı (0 üst, 1 alt), ufuk: zemin kenarının resimdeki yüksekliği (üstten oran)]
+const mabet = 'ui:scene_kristal_nobeti_kristalsiz_1920x1080';
+const kristal = 'ui:obj_kristal_nobeti_crystal_512';
 export const BGS = {
+  nobet: sah('nobet', .55, .55),
   yemin: [1, 0, 0.48], carsi: [1, 1, 0.42], kapi: [2, 0, 0.49], ocak: [2, 1, 0.47], harabe: [3, 0, 0.47],
   volkan: [3, 1, 0.42], sur: [4, 0, 0.46], selale: [4, 1, 0.5], guz: [5, 0, 0.43], karli: [5, 1, 0.45],
   orman: ['orman', 0, 0.6], // P26 K4: öğretici savaşı (Eğitim Ormanı); resim p26-orman-png.js'ten, OZEL_BG ile seçilir
@@ -35,6 +39,7 @@ export const BGS = {
  * Tabloda olmayan zemin `_` satırını alır.
  */
 export const ZEMIN_TON = {
+  nobet: { ton: [.92, .97, 1.04], golge: .54 },
   _:          { ton: [1, 1, 1],          golge: 0.55 },
   vahran:     { ton: [0.95, 0.98, 0.97], golge: 0.55 }, // bulutlu ova: serin gri-yeşil
   kulgecit:   { ton: [1, 0.93, 0.88],    golge: 0.6 },  // kor ve kül: sıcak
@@ -91,6 +96,7 @@ export const MODE_BG = {
  */
 export function pickBg(kind, seed = 0, mode = '', faction = '', ctx = ARKA_BAGLAM) {
   if (OZEL_BG.id && BGS[OZEL_BG.id]) return OZEL_BG.id; // P26 K4: öğretici savaşı kendi ormanında
+  if (mode === 'nobet' && r4Url(mabet) && r4Url(kristal)) return 'nobet';
   if (PVP_MODES.has(mode)) return PVP_BG;
   if (ZINDAN_MODES.has(mode)) return ZINDAN_BG[mode];
   if ((!mode || mode === 'stage') && ctx?.zone && ZONE_BG[ctx.zone]) return ctx.boss ? BOSS_BG : ZONE_BG[ctx.zone];
@@ -104,6 +110,7 @@ export function pickBg(kind, seed = 0, mode = '', faction = '', ctx = ARKA_BAGLA
 // Işık takımları (resmin saatine ve rengine göre): key = gölge düşüren ana ışık (kameranın yanından), rim = resmin ışık
 // kaynağı yönünden kontur ışığı, hemi = gök/yer dolgusu, sky = ortam yansıması için gök renkleri (resimden örneklendi)
 export const LIGHT = {
+  nobet: { key: [0xc9e7ff, 2.15, [6, 11, -4]], rim: [0x58ceff, 1.25, [-9, 5, 1]], hemi: [0xa9d8ff, 0x515465, .95], sky: ['#476581', '#536079', '#283643'], exp: .93, sh: .37 },
   yemin:  { key: [0xffe6d2, 2.5, [7, 10, 6]], rim: [0xffc8a0, 0.8, [-10, 5, 5]], hemi: [0xdcdcf0, 0x7a746a, 0.95], sky: ['#9594a7', '#91878c', '#6e727d'], exp: 0.92, sh: 0.32 },
   carsi:  { key: [0xffc890, 1.9, [6, 9, -4]], rim: [0x9fb0ff, 0.7, [-9, 6, 0]], hemi: [0x8ea0e0, 0x5a4a3a, 0.85], sky: ['#355388', '#424c66', '#393236'], exp: 0.95, sh: 0.4 },
   kapi:   { key: [0xffb496, 2.0, [6, 9, 6]], rim: [0xff7040, 1.0, [-10, 3, 8]], hemi: [0xb08090, 0x3a2420, 0.75], sky: ['#52383c', '#5c3631', '#4c2e2b'], exp: 0.95, sh: 0.42 },
@@ -137,7 +144,7 @@ export function setProjector(pos, look, minR = 0) {
 export const projector = () => PROJ;
 
 /** P29: 'sah:<ad>' → düz dosya yolu sahneler/<ad>.webp (tembel; yalnız savaş/VS açılınca istenir). */
-export const sahUrl = n => `sahneler/${String(n).slice(4)}.webp`;
+export const sahUrl = n => n === 'sah:nobet' ? r4Url(mabet) : `sahneler/${String(n).slice(4)}.webp`;
 const isSah = n => String(n).startsWith('sah:');
 const cache = new Map(); // dosya no → doku (savaşlar arasında yeniden indirilmez)
 function tex(n, onLoad) {
@@ -172,6 +179,10 @@ void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position
 // Ton eşleme tersi: sahne ACES ile ton eşlenir (engine3d); resim ekranda kendi renginde görünsün diye boya önce ACES'in
 // tersinden geçirilir (ışıma eşiğinin altında tutulur: resim parlamaz).
 const FRAG = `uniform sampler2D map; uniform mat4 pView; uniform mat4 pProj; uniform vec2 sc; uniform float half_, ready, expo; uniform vec3 base;
+#ifdef NOBET
+uniform sampler2D crystal;
+uniform float glow;
+#endif
 varying vec3 vW;
 vec3 invAces(vec3 y){
   const mat3 I = mat3(vec3(0.59719,0.07600,0.02840), vec3(0.35458,0.90834,0.13383), vec3(0.04823,0.01566,0.83777));
@@ -187,6 +198,14 @@ void main(){
   vec2 uv = vec2(0.5 + 0.5 * n.x * sc.x, clamp(0.5 + 0.5 * n.y * sc.y, 0.002, 0.998));
   uv.y = uv.y * 0.5 + (half_ > 0.5 ? 0.0 : 0.5);
   vec3 col = mix(base, texture2D(map, uv).rgb, ready);
+  #ifdef NOBET
+    // Mabet ve kristal aynı projektöre bağlıdır. Kamera döndüğünde kaide yerinde kalır.
+    vec2 point = (vec2(uv.x, uv.y * 2.0 - 1.0) - vec2(0.5, 0.445)) * vec2(1824.0 / 862.0, 1.0);
+    vec2 st = point / 0.455 + vec2(0.5, 0.11);
+    vec4 gem = texture2D(crystal, clamp(st, 0.0, 1.0));
+    float aura = 1.0 - smoothstep(0.02, 0.235, length((point - vec2(0.0, 0.21)) * vec2(1.22, 0.84)));
+    col = mix(col, gem.rgb, gem.a * ready) + glow * ready * (aura + 0.2 * gem.a) * vec3(0.014, 0.105, 0.16);
+  #endif
   gl_FragColor = vec4(min(invAces(col), vec3(1.1)), 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -202,8 +221,16 @@ export function buildBackdrop(group, id) {
     map: { value: null }, pView: { value: PROJ.view }, pProj: { value: new THREE.Matrix4() }, sc: { value: new THREE.Vector2(1, 1) },
     half_: { value: B[1] }, ready: { value: 0 }, expo: { value: 1 }, base: { value: base },
   };
-  const mat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: FRAG, fog: false, depthWrite: true });
+  const watch = id === 'nobet';
+  const mat = new THREE.ShaderMaterial({ defines: watch ? { NOBET: 1 } : {}, uniforms: U, vertexShader: VERT, fragmentShader: FRAG, fog: false, depthWrite: true });
   mat.userData.U = U; mats.add(mat); mat.addEventListener('dispose', () => mats.delete(mat));
+  if (watch) {
+    const crystal = new THREE.TextureLoader().load(r4Url(kristal));
+    crystal.colorSpace = THREE.SRGBColorSpace;
+    U.crystal = { value: crystal };
+    U.glow = { value: 0 };
+    mat.addEventListener('dispose', () => crystal.dispose());
+  }
   const IMG_A = 1824 / 862;
   const geoms = [];
   const root = new THREE.Group();
@@ -212,6 +239,7 @@ export function buildBackdrop(group, id) {
     U.pProj.value.copy(camera.projectionMatrix);
     const a = camera.aspect || 2;
     if (a > IMG_A) U.sc.value.set(1, IMG_A / a); else U.sc.value.set(a / IMG_A, 1);
+    if (watch) U.glow.value = .78 + .22 * Math.sin(performance.now() * .0023);
     U.expo.value = renderer.toneMappingExposure || 1;
   };
   // Perdenin yarıçapı: resimdeki zemin kenarına giden ışının yere değdiği uzaklık (en az 21: boss perdeye girmesin)

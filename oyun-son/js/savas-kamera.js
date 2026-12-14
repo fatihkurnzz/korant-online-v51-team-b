@@ -55,7 +55,8 @@ function measureSafe() {
     bot = Math.min(lim, r.top - 2); } }
   { const r = box('#bctl2'); if (r && r.top > H * 0.5) botR = Math.min(H * 0.91, r.top - 2); else botR = bot; }
   const nd = y => 1 - 2 * y / H;
-  return { xl: -0.94, xr: 0.94, yt: nd(top + 3), yb: nd(bot - 2), ybR: nd(Math.max(bot, botR) - 2), W, H };
+  const edge = document.querySelector('#overlay .watch-rank') ? .84 : .94;
+  return { xl: -edge, xr: edge, yt: nd(top + 3), yb: nd(bot - 2), ybR: nd(Math.max(bot, botR) - 2), W, H };
 }
 
 // Kamera tabanı (r sağ, u yukarı, f ileri) yaw/pitch'ten
@@ -191,7 +192,12 @@ export function step(dt) {
   dt = Math.min(dt, 0.1);
   // Döndürülmüş telefon ve yeniden boyutlandırma için kadrajı mantıksal boyutlarla yenile.
   const rotated = document.documentElement.classList.contains('rot');
-  if (K.safe && (K.safe.W !== (rotated ? innerHeight : innerWidth) || K.safe.H !== (rotated ? innerWidth : innerHeight))) settle(true);
+  if (K.safe && (K.safe.W !== (rotated ? innerHeight : innerWidth) || K.safe.H !== (rotated ? innerWidth : innerHeight))) {
+    // Boyut değişiminde eski kadraj yeni en/boy oranında hedefleri kesebilir.
+    settle(true);
+    K.pos.copy(K.gPos); K.look.copy(K.gLook);
+    K.vp.set(0, 0, 0); K.vl.set(0, 0, 0);
+  }
   // B3 O-1: boss can çubuğu (#bboss) savaş kurulduktan sonra açılır/kapanır; güvenli alan değişince taban kadraj yenilenir
   { const b = document.getElementById('bboss'), on = !!b && !b.hidden; if (on !== K.bbos) { K.bbos = on; if (K.actors && K.safe) { const r = computeIdle(); if (K.state === 'IDLE' || K.state === 'RECOMPOSE' || K.state === 'RECOVER') go(r.pos, r.look, DUR.recompose, 'RECOMPOSE'); else if (K.state === 'ESTABLISH') go(r.pos, r.look, DUR.establish * 0.6, 'ESTABLISH'); } } }
   damp(K.pos, K.gPos, K.vp, K.st, dt); damp(K.look, K.gLook, K.vl, K.st, dt);
