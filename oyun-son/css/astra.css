@@ -1155,3 +1155,84 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
   padding:5px 9px
  }
 }
+
+/* Sosyal pencereler, takvim ve ayarlar. Durumları renk, doku ve işaret ayırır. */
+@layer astra {
+ html.r4-astra #win:is([data-scr=duyuru],[data-scr=bildirim],[data-scr=arkadas],
+ [data-scr=destek],[data-scr=ayarlar],[data-scr=basarim],[data-scr=siralama],
+ [data-scr=gorev]):not(.icm-var,.g1-mk-var)>.scrim {
+  background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/420px!important
+ }
+ html.r4-astra #win:not(.icm-var):has(.pa-news,.pa-nrow,.pa-ach,.pa-dsk,.rk-bar,.fr-top,.b3-gfx,.cal7,.cal28) .frame>header h2 {
+  border-image:var(--r-baslik_kemer_v13_9slice) var(--arch-cut) fill / 8px 32px 5px stretch!important
+ }
+ html.r4-astra #win #page :is(.pa-news,.pa-nrow,.pa-ach,.pa-hero,.pa-tk,.frow,.pa-opt,.rk-seg button,.cal7 .kc,.cal28 .kc),
+ html.r4-astra #win[data-scr=ayarlar] #page>.row,
+ html.r4-astra #win #page .rk-bar~.board>* {
+  border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px stretch!important;
+  background:transparent!important;box-shadow:none!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #win #page :is(.pa-opt.on,.kc.now,.pa-news.new,.pa-nrow.new,.pa-ach.full:not(.got),.rk-seg button.on) {
+  border-image-source:var(--a-ui_halk_card_frame_9slice)!important;
+  border-image-slice:44 fill!important;border-image-width:9px!important;
+  outline:1px solid #f0c15b!important;outline-offset:-3px!important
+ }
+ html.r4-astra #win #page :is(.fr-empty,.pa-dsk .pa-box,.b3-onz) {
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 10px!important;
+  background:var(--a-ui_halk_panel_center_tile_512) center/300px!important;
+  box-shadow:none!important
+ }
+ html.r4-astra #win #page :is(.pa-news,.pa-nrow,.pa-ach,.pa-opt) {
+  padding-inline:clamp(10px,1.6cqw,20px)!important
+ }
+ html.r4-astra #win #page .pa-opt.on b {color:var(--a-altin)!important}
+ html.r4-astra #win #page :is(.pa-tk,.pa-nrow,.rk-seg button,.kc,.pa-opt) {
+  min-height:44px!important;min-width:44px!important;font-size:max(11px,.85em)!important
+ }
+ html.r4-astra #win #page .rk-seg {display:flex!important;flex-wrap:wrap!important}
+ html.r4-astra #win #page .rk-bar {height:auto!important;flex-wrap:wrap!important}
+ html.r4-astra #win #page .pa-nrow.new .pa-nic {filter:drop-shadow(0 0 4px #ffc45680)}
+ html.r4-astra #win #page .pa-news .pa-tag {
+  background:var(--a-ui_halk_badge_pill) center/100% 100% no-repeat!important;
+  padding:3px 9px!important;color:var(--a-altin)!important;font-size:11px!important
+ }
+}
+@layer astra {
+ html.r4-astra #win #page :is(.pa-band,.calx>.hint,.calx>.row,.calx .cal7+.row,.calx .cal28+.row,.calx .hint) {
+  background:transparent!important;box-shadow:none!important;
+  border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px stretch!important
+ }
+ html.r4-astra #win #page .pa-band .pa-env {background:var(--a-simge-posta_256) center/contain no-repeat!important}
+ html.r4-astra #win #page :is(.pa-band,.calx .row) button.btn {
+  background:var(--r-buton_birincil_v9_9slice) center/100% 100% no-repeat!important;
+  color:var(--a-yazi)!important;text-shadow:0 1px 2px #000!important;
+  min-height:44px!important;border:none!important;box-shadow:none!important
+ }
+ html.r4-astra #win #page :is(.pa-band,.calx .row) button.btn:disabled {
+  background-image:var(--r-buton_devre_disi_v12_9slice)!important
+ }
+ html.r4-astra #win #page :is(.pa-band,.calx .row) button.btn::before {content:none!important}
+ html.r4-astra #win #page .pa-cats>button[data-a=achCat] {
+  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
+  color:var(--a-yazi)!important;text-shadow:0 1px 2px #000!important;
+  border:none!important;box-shadow:none!important;min-height:44px!important
+ }
+ html.r4-astra #win #page .pa-cats>button[data-a=achCat].on {
+  background-image:var(--r-buton_kusan_altin_v9_9slice)!important;color:white!important
+ }
+ html.r4-astra #win #page .pa-ach .pa-roz {
+  background:var(--r-basarim_rozet_cerceve_v12) center/contain no-repeat!important
+ }
+ html.r4-astra #win #page .pa-ach .pa-roz b {color:var(--a-yazi)!important;text-shadow:0 1px 3px #000!important}
+ html.r4-astra #win #page .pa-bar {
+  background:var(--r-ilerleme_bari_cerceve_v10_9slice) center/100% 100% no-repeat!important;
+  box-shadow:none!important;border:none!important
+ }
+ html.r4-astra #win #page .pa-bar i {background:var(--a-bar_fill_xp_pure_480x26) left/cover no-repeat!important}
+ html.r4-astra #win #page .calx .kd {
+  background:var(--a-ui_halk_slot_empty) center/100% 100% no-repeat!important;
+  border:none!important;box-shadow:none!important
+ }
+ html.r4-astra #win #page .calx .kd b {color:var(--a-yazi)!important;text-shadow:0 1px 2px black,0 0 3px black!important}
+ html.r4-astra #win #page .rk-bar~.board>.me {outline:1px solid var(--a-altin)!important;outline-offset:-3px}
+}
