@@ -1,0 +1,108 @@
+/* Maden · sahne üstte, üretim ve takas altta. Tek dokunuş alanı en az 44 piksel. */
+@layer astra {
+ #game #win.full[data-scr=maden]:has(.ore-board):not(.icm-kapali) {
+  --pit-h:max(186px,calc(.54 * var(--lh)));--pit-head:max(44px,calc(.08 * var(--lh)));
+  --pad:clamp(3px,calc(.011 * var(--lh)),16px);
+  --letter:clamp(11px,min(.013 * var(--lw),.027 * var(--lh)),26px);
+  --pit-ink:#111621;--pit-gold:#e8c07e
+ }
+ html[data-faction=ocak] #game #win.full[data-scr=maden]:has(.ore-board):not(.icm-kapali) {--pit-ink:#201619;--pit-gold:#f0bb77}
+ #game #win.full[data-scr=maden]:has(.ore-board):not(.icm-kapali)>.frame:has(#page) {
+  align-self:end!important;height:var(--pit-h)!important;
+  grid-template-rows:var(--pit-head) minmax(0,1fr)!important;
+  background:linear-gradient(110deg,#211910,#15141a 60%,#241b16)!important;border-top:2px ridge #967240!important
+ }
+ #game #win.full[data-scr=maden]:has(.ore-board):not(.icm-kapali) .wbody {
+  grid-template-rows:minmax(0,1fr)!important
+ }
+ #game #win.full[data-scr=maden]:not(.icm-kapali) .icm-maden :is(.icm-sahne,.icm-on) {
+  bottom:calc(var(--pit-h) + var(--sab,0px))!important
+ }
+ #game #win.full[data-scr=maden]:not(.icm-kapali) .icm-maden .icm-sahne {
+  inset:0 0 calc(var(--pit-h) + var(--sab,0px)) 0!important;width:100%!important;
+  height:auto!important;aspect-ratio:auto!important;transform:none!important
+ }
+ #game #win.full[data-scr=maden]:not(.icm-kapali) .icm-maden .icm-bg {object-fit:cover!important;object-position:50% 65%;translate:none!important}
+ #game #win.full[data-scr=maden]:not(.icm-kapali) .icm-maden .icm-on {
+  --mh:min(34cqw,calc((100cqh - var(--pit-h) - var(--sab,0px)) * .98))!important;
+  --mz:calc(var(--mh) * .09)
+ }
+ #game #win.full[data-scr=maden] .icm-on .mn-p23 {
+  transform:none!important;scale:none!important;translate:none!important;inset:0!important;
+  margin:0!important;width:100%!important;height:100%!important;overflow:hidden!important
+ }
+ /* Temas ve vagon merkezlerini karakterin çizim ölçeğinde tut. */
+ #game #win.full[data-scr=maden] .icm-on .mn-p23 :is(.p23m-man,.p23m-shm) {
+  left:var(--mx,59%)!important;bottom:0!important;height:var(--mh)!important;width:var(--mh)!important
+ }
+ #game #win.full[data-scr=maden] .icm-on .p23m-rock {
+  left:calc(59% + var(--mh) * .41)!important;bottom:calc(var(--mh) * .06)!important;
+  height:calc(var(--mh) * .49)!important;width:auto!important
+ }
+ #game #win.full[data-scr=maden] .icm-on .p23m-cart {
+  left:calc(42% - var(--mh) * .48)!important;bottom:calc(var(--mh) * .065)!important;
+  height:calc(var(--mh) * .56)!important;width:auto!important
+ }
+ #game #win.full[data-scr=maden] .icm-on .p23m-fly {left:calc(42% - var(--mh) * .48)!important}
+ #game #win.full[data-scr=maden] .icm-on .p23m-spark {
+  left:calc(59% + var(--mh) * .065)!important;bottom:calc(var(--mh) * .05)!important
+ }
+ #game #win.full[data-scr=maden] .ore-board {
+  padding:var(--pad) 4%;display:grid;grid-template:minmax(0,1.12fr) auto minmax(0,1fr)/minmax(0,1fr);
+  gap:var(--pad);color:#f4e5c9;font:500 var(--letter)/1.12 "K11 Sans",Arial,sans-serif;
+  background:linear-gradient(115deg,#090c11cc,#201e21b0),var(--a-ui_halk_panel_center_tile_512,none) center/240px
+ }
+ #game .ore-work,#game .ore-deals {display:grid;gap:var(--pad);grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr))}
+ #game .ore-deals {grid-template-columns:1.35fr 1fr 1fr}
+ #game .ore-label {color:var(--pit-gold);text-align:center;font-weight:700;font-family:"Source Serif 4",Georgia,serif;text-transform:uppercase}
+ #game .ore-work>section,#game .ore-deal {
+  position:relative;display:flex;align-items:center;justify-content:space-evenly;gap:var(--pad);
+  padding:var(--pad);border:1px solid #aa8754;border-radius:.36em;min-height:0;min-width:0;
+  box-shadow:inset 0 0 0 2px #0d0c10,inset 0 0 0 3px #a6885233;
+  background:linear-gradient(115deg,var(--pit-ink),#272329)
+ }
+ #game .ore-work section>div,#game .ore-deal>div:not(.ore-count) {
+  display:grid;gap:.3em;flex:1;min-width:0;text-align:center
+ }
+ #game :is(.ore-work,.ore-deal)>:not(button) b {color:var(--pit-gold);font-family:"Source Serif 4",Georgia,serif}
+ #game .ore-work .ore-meter {
+  display:grid;place-items:center;margin-inline:auto;width:94%;
+  background:#0e0b0b;border:1px solid #987540;border-radius:.33em;overflow:hidden
+ }
+ #game .ore-meter i,#game .ore-meter b {grid-area:1/1}
+ #game .ore-meter i {height:100%;justify-self:start;background:linear-gradient(#50aed7,#20577f)}
+ #game .ore-work .ore-meter b {color:#fff7e3;text-shadow:0 1px 2px #000}
+ #game #win[data-scr=maden] .ore-deal>:is(img,.rib) {width:min(24%,4em)!important;height:auto!important;max-height:92%!important;object-fit:contain}
+ #game .ore-count {display:flex;gap:var(--pad)}
+ #game #win[data-scr=maden] .ore-work>section>:is(.ore-art,.ri,.rib,.ore-rise) {
+  width:min(18%,3.7em)!important;height:auto!important;max-height:95%!important;object-fit:contain;flex:none;aspect-ratio:1
+ }
+ #game #win.full[data-scr=maden]>.frame>header>.x {order:5!important}
+ #game #win.full[data-scr=maden]>.frame>header>.icm-goz {order:4!important}
+ #game #win.full[data-scr=maden]>.frame>header>.wres {margin-inline-start:auto!important}
+ #game #win.full[data-scr=maden]>.frame>header h2 {font-size:1.24em!important;order:1!important}
+ #game #win.full[data-scr=maden]>.frame>header>.wemb {order:0!important}
+ #game #win[data-scr=maden] .ore-board button {
+  display:grid;place-items:center;position:relative!important;inset:auto!important;transform:none!important;
+  padding:.25em .55em!important;margin:0!important;min-width:44px!important;min-height:max(44px,2.35em)!important;
+  height:auto!important;width:auto!important;max-width:46%;border:1px solid #ddb26f!important;border-radius:.28em!important;
+  font:700 1em/1.1 "Source Serif 4",Georgia,serif!important;letter-spacing:normal!important;
+  white-space:normal!important;text-align:center!important;color:#fff1cc!important;
+  background:linear-gradient(#99642d,#4b2916)!important;box-shadow:inset 0 0 0 2px #211408!important;
+  touch-action:manipulation
+ }
+ #game #win[data-scr=maden] .ore-count button {max-width:none;flex:1}
+ #game #win[data-scr=maden] .ore-board button:disabled {filter:none!important;color:#cfbfa6!important;background:#302b2b!important;opacity:1!important;border-color:#7a694a!important}
+ #game #win[data-scr=maden] .ore-board button:enabled:active {filter:brightness(1.3)}
+ @media (max-height:520px),(max-width:900px),(orientation:portrait) {
+  #game #win.full[data-scr=maden] .ore-board {padding:2px var(--pad);gap:2px}
+  #game .ore-work section>div,#game .ore-deal>div:not(.ore-count) {gap:.14em}
+  #game #win[data-scr=maden] .ore-board button {padding:.25em!important}
+  #game #win[data-scr=maden] .ore-cash>.rib,
+  #game #win[data-scr=maden] .ore-work>section>:is(.ore-art,.ri,.rib,.ore-rise) {display:none!important}
+  #game .ore-work>section,#game .ore-deal {padding:2px;gap:2px}
+  #game #win[data-scr=maden] .ore-work section>div {gap:1px;line-height:1.05}
+  #game .ore-label {font-size:11px}
+  #game .ore-deals {grid-template-columns:1.44fr 1fr 1fr}
+ }
+}

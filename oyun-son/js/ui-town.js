@@ -71,16 +71,40 @@ ACT.dismantle = async () => { const r = await doAct('item.dismantle', { ids: [..
 ACT.sell = async () => { const r = await doAct('item.sell', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
 
 // ---------- Maden ----------
-ACT.mine = () => openWin({ title: 'Maden', render: () => {
+ACT.mine = () => openWin({ title: 'Maden', scr: 'maden', fitInterior: true, render: () => {
   if (locked('mine')) return lockPage('mine');
   const M = S.mine, stock = mineStock(S, now()), rate = mineRate(S, now()), cap = rate * MINE.capHours, cost = MINE.upCost(M.lvl);
   const sahne = mineScene(stock / cap, S.faction); // P30: iç mekân açıksa madenci katmanı sahnenin üstünde çalışır, sayfada şerit çizilmez
-  return `<div class="g2-maden">${icmMaden(sahne) ? '' : sahne}<div class="row k-card2">${med('mine')}<div class="grow"><b>Maden seviyesi ${M.lvl}/${MINE.max}</b><br><span class="mut">Saatte ${fmt(rate)} cevher · depo ${MINE.capHours} saatte dolar${weatherAt(now()) === 'rain' ? ` · <b class="up">yağmur: +%${WEATHER.rain.minePct}</b>` : ''}</span><div class="pbar" style="margin-top:4px"><i style="width:${Math.min(100, 100 * stock / cap)}%"></i><em class="mn-say">${fmt(Math.min(stock, cap))} / ${fmt(cap)}</em></div></div><button class="btn green k-btn-ok" data-a="mineCollect" ${stock >= 1 ? '' : 'disabled'}>${ri('ore')} Topla (${fmt(stock)})</button></div>
-    ${M.lvl < MINE.max ? `<div class="row k-card2">${med('grow', 'green')}<div class="grow"><b>Madeni büyüt</b><br><span class="mut">Seviye ${M.lvl + 1}: saatte ${fmt(mineRate(S, now(), M.lvl + 1))} cevher · seviye ${M.lvl * 6} gerekli</span></div><button class="btn mn-up" data-a="mineUp" ${S.akce >= cost && S.lvl >= M.lvl * 6 ? '' : 'disabled'}><b>Büyüt</b>${ri('akce')} ${fmt(cost)} akçe</button></div>` : ''}
-    <h3>Madenci takası <span class="mut">· elinde ${ri('ore')} ${fmt(S.ore)} cevher</span></h3>
-    <div class="row k-card2">${resTile('akce')}<div class="grow"><b>Akçe</b><br><span class="mut">${ri('ore')} ${MINE.trade.akce.ore} cevher → ${ri('akce')} ${MINE.trade.akce.give.n} akçe</span></div><button class="btn sm" data-a="mineTrade" data-k="akce" data-n="100" ${S.ore >= 100 ? '' : 'disabled'}>100 cevher</button><button class="btn sm" data-a="mineTrade" data-k="akce" data-n="${S.ore}" ${S.ore >= 1 ? '' : 'disabled'}>Hepsi</button></div>
-    <div class="row k-card2">${resTile('stone0')}<div class="grow"><b>${STONES[0].name}</b><br><span class="mut">${ri('ore')} ${MINE.trade.stone0.ore} cevher</span></div><button class="btn sm" data-a="mineTrade" data-k="stone0" data-n="1" ${S.ore >= MINE.trade.stone0.ore ? '' : 'disabled'}>Al</button></div>
-    <div class="row k-card2">${resTile('stone1')}<div class="grow"><b>${STONES[1].name}</b><br><span class="mut">${ri('ore')} ${MINE.trade.stone1.ore} cevher</span></div><button class="btn sm" data-a="mineTrade" data-k="stone1" data-n="1" ${S.ore >= MINE.trade.stone1.ore ? '' : 'disabled'}>Al</button></div></div>`;
+  const T = MINE.trade, max = M.lvl >= MINE.max, rain = weatherAt(now()) === 'rain';
+  const next = max ? 'En yüksek seviye' : `Sv. ${M.lvl + 1} · ${fmt(mineRate(S, now(), M.lvl + 1))} cevher/saat`;
+  const icon = (key, fallback) => {
+    const url = r4Url('ui:' + key);
+    return url ? `<img class="ore-art" src="${url}" alt="">` : riBuyuk(fallback);
+  };
+  const stone = (key, i) => `<div class="ore-deal">
+    ${icon(i ? 'icon_stone1_256' : 'icon_stone0_kaba_bilegi_256', key)}
+    <div><b>${esc(STONES[i].name)}</b><span>${fmt(T[key].ore)} cevher</span></div>
+    <button data-a="mineTrade" data-k="${key}" data-n="1" ${S.ore >= T[key].ore ? '' : 'disabled'}>Al</button>
+  </div>`;
+  return `${icmMaden(sahne) ? '' : sahne}<div class="ore-board">
+    <div class="ore-work">
+      <section>${icon('maden-kazma-ikon_256','ore')}<div><b>Maden seviyesi ${M.lvl}/${MINE.max}</b>
+        <span>${fmt(rate)} cevher/saat · ${MINE.capHours} saat${rain ? ` · Yağmur +%${WEATHER.rain.minePct}` : ''}</span>
+        <span class="ore-meter"><i style="width:${Math.min(100, Math.max(0, 100 * stock / cap))}%"></i><b>${fmt(Math.min(stock, cap))} / ${fmt(cap)}</b></span></div>
+        <button data-a="mineCollect" ${stock >= 1 ? '' : 'disabled'}>Topla (${fmt(stock)})</button>
+      </section>
+      <section><span class="ore-rise">${med('grow', 'green')}</span><div><b>${max ? 'Maden tamamlandı' : 'Madeni büyüt'}</b><span>${next}</span>
+        ${!max ? `<span>Gerekli seviye ${M.lvl * 6}</span>` : ''}</div>
+        ${!max ? `<button data-a="mineUp" ${S.akce >= cost && S.lvl >= M.lvl * 6 ? '' : 'disabled'}>Büyüt · ${fmt(cost)} Akçe</button>` : ''}
+      </section>
+    </div>
+    <div class="ore-label">Madenci takası · ${fmt(S.ore)} cevher</div>
+    <div class="ore-deals">
+      <div class="ore-deal ore-cash">${riBuyuk('akce')}<div><b>Akçe</b><span>${T.akce.ore} cevher → ${T.akce.give.n} Akçe</span></div>
+        <div class="ore-count"><button data-a="mineTrade" data-k="akce" data-n="100" ${S.ore >= 100 ? '' : 'disabled'}>100 cevher</button>
+        <button data-a="mineTrade" data-k="akce" data-n="${S.ore}" ${S.ore >= 1 ? '' : 'disabled'}>Hepsi</button></div></div>
+      ${stone('stone0', 0)}${stone('stone1', 1)}
+    </div></div>`;
 } });
 const p23On = () => document.documentElement.classList.contains('p23');
 ACT.mineCollect = async () => { // P23 K6: madenci arabaya yürür, boşaltır; boşaltma anında toplama isteği gider

@@ -105,7 +105,7 @@ let MB = null, MBL = null; const MU = {};
 const madenYukle = () => (MBL ||= import('./p23-maden-png.js').then(m => { MB = m.default; return MB; }).catch(() => null));
 const mUrl = k => { if (!MB || !MB[k]) return ''; if (!MU[k]) { const b = atob(MB[k]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); MU[k] = URL.createObjectURL(new Blob([a], { type: 'image/webp' })); } return MU[k]; };
 const MS = { phase: 'kaz', t0: 0, fillNow: 0, fillHold: 0, collecting: false, unloaded: false, onUnload: null, onEnd: null, hits: 0, lastF: -1, sparkT: -1e9, raf: 0 };
-const KAZ_X = 41, BOS_X = 58, ROCK_X = 17, CART_X = 76; // sahne genişliğinin %'si
+const KAZ_X = 41, BOS_X = 58; // sahne genişliğinin yüzdesi
 const FPS = { kaz: 8, yuru: 10, bosalt: 8, bekle: 4 }, NF = { kaz: 6, yuru: 6, bosalt: 5, bekle: 4 };
 const cartKey = (h, f) => `araba-${h}_${[0, 25, 50, 75, 100][Math.round(Math.max(0, Math.min(1, f)) * 4)]}`;
 // B6 V15-28: Kragmir madenci kareleri (v15-pve paketi `madenci-<poz>-<nn>`, aynı 320² tuval ve hizalama; gölge değişmez).
@@ -152,8 +152,10 @@ function mTick(t) {
     fi = Math.floor(T / 125) % 6; if (fi === 3 && MS.lastF !== 3) { MS.hits++; MS.sparkT = t; } MS.lastF = fi;
   }
   setImg(man, `madenci-${h}_${st}_${String(fi + 1).padStart(2, '0')}`);
-  man.classList.toggle('fl', flip);
-  el.style.setProperty('--mx', x + '%');
+  // İç mekânda kaya sağda, vagon solda. Yürüme ve boşaltma vagon yönüne bakar.
+  const saha = el.closest('.icm-maden') !== null;
+  man.classList.toggle('fl', saha ? st === 'bosalt' || (st === 'yuru' && !flip) : flip);
+  el.style.setProperty('--mx', (saha ? 100 - x : x) + '%');
   setImg(q('.p23m-shm'), `madenci-${h}_golge`);
   setImg(q('.p23m-cart'), cartKey(h, shown));
   setImg(q('.p23m-rock'), `kaya-${h === 'kragmir' ? 'kirmizi' : 'mavi'}_${1 + (MS.hits % 3)}`);
