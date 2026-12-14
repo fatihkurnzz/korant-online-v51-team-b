@@ -24,17 +24,17 @@ function drinkHtml([id, D]) {
   return `<article class="kh-card${on ? ' on' : ''}${pending === id ? ' bekle' : ''}">
     <img class="kh-ic" ${gp(D.icon)} alt="" width="256" height="256" decoding="async">
     <div class="kh-tx"><h3>${esc(D.name)}</h3><p>${esc(D.desc)}</p><small class="${on ? 'kh-etkin' : ''}">${meta}</small></div>
-    <button class="kb-btn gold" data-a="hanIc" data-id="${id}" ${off ? 'disabled' : ''}>${off ? 'Bugünkü hak bitti' : `İç · ${fmt(D.cost)} Akçe`}</button>
+    <button class="kb-btn gold" data-a="hanIc" data-id="${id}" aria-label="${esc(D.name)} · ${off ? 'Bugünkü hak bitti' : fmt(D.cost) + ' Akçe'}" ${off ? 'disabled' : ''}>${off ? 'Bugünkü hak bitti' : `İç · ${fmt(D.cost)} Akçe`}</button>
   </article>`;
 }
 function confirmHtml() {
   const b = tavernBuff(S, now());
   if (!pending || !b) return '';
-  return `<div class="kh-onay" role="alertdialog"><span>${esc(DRINKS[b.id].name)} etkisi silinip ${esc(DRINKS[pending].name)} etkisi başlayacak.</span><button class="kb-btn gold" data-a="hanOnay">Onayla</button><button class="kb-btn" data-a="hanVazgec">Vazgeç</button></div>`;
+  return `<div class="kh-onay" role="alertdialog" aria-label="Etki değişimi"><span>${esc(DRINKS[b.id].name)} etkisi silinip ${esc(DRINKS[pending].name)} etkisi başlayacak.<strong>${fmt(DRINKS[pending].cost)} Akçe</strong></span><button class="kb-btn gold" data-a="hanOnay">Onayla</button><button class="kb-btn" data-a="hanVazgec">Vazgeç</button></div>`;
 }
 const hanHead = () => `<h2 class="kb-h">Han</h2><div class="kb-rs">${kbRes('akce', 'Akçe', fmt(S.akce))}${kbRes('energy', 'Enerji', `${energyNow().e}/${ENERGY.max}`)}</div>`;
 const hanBody = () => `<div class="kh-hanci"><img ${gp('img/p28/han_hanci.webp')} alt="Hancı" width="64" height="64" decoding="async"><p>${HANCI}</p></div>
-  ${confirmHtml()}<div class="kh-grid">${Object.entries(DRINKS).map(drinkHtml).join('')}</div>`;
+  ${confirmHtml()}<div class="kh-grid"${pending && tavernBuff(S, now()) ? ' inert' : ''}>${Object.entries(DRINKS).map(drinkHtml).join('')}</div>`;
 const hanRedraw = () => { if (binaAcik() === 'korant-modal-tavern') binaCiz(hanHead(), hanBody()); };
 
 async function drink(id, confirm) {
@@ -58,11 +58,21 @@ ACT.han = () => { pending = null; binaAc('korant-modal-tavern', 'Han', hanHead()
 ACT.hanIc = d => {
   const id = d.id, b = tavernBuff(S, now());
   if (!Object.hasOwn(DRINKS, id)) return;
-  if (id !== 'corba' && b) { pending = id; return hanRedraw(); }
+  if (id !== 'corba' && b) {
+    pending = id;
+    hanRedraw();
+    document.querySelector('#p28bina [data-a=hanVazgec]')?.focus({ preventScroll: true });
+    return;
+  }
   drink(id, false);
 };
 ACT.hanOnay = () => { if (pending) drink(pending, true); };
-ACT.hanVazgec = () => { pending = null; hanRedraw(); };
+ACT.hanVazgec = () => {
+  const chosen = pending;
+  pending = null;
+  hanRedraw();
+  document.querySelector(`#p28bina [data-a=hanIc][data-id="${chosen}"]`)?.focus({ preventScroll: true });
+};
 /** Şartnamedeki ad (takma ad). */
 export const openTavernModal = () => ACT.han();
 
