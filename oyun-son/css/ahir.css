@@ -1,0 +1,116 @@
+/* R013 · Ahır. Sol seçim, ortada sahne, sağda yoldaşın gerçek özellikleri. */
+@layer astra {
+ #game #p28bina.korant-modal-stable {
+  --stall-side:clamp(158px,calc(.256 * var(--lw)),680px);
+  --stall-pad:max(5px,calc(.011 * var(--lw)));
+  --stall-top:calc(var(--sat,0px) + var(--inn-top) + var(--inn-gap) * 2);
+  --stall-base:calc(var(--sab,0px) + var(--inn-gap) * 2);
+  --stall-gold:#e4bb78;--stall-tone:#211812
+ }
+ html[data-faction=ocak] #game #p28bina.korant-modal-stable {--stall-tone:#240f11;--stall-gold:#e6b17d}
+ #game #p28bina.korant-modal-stable:not(.icm-kapali)>.kb-body {
+  position:absolute!important;
+  inset:var(--stall-top) calc(var(--stall-pad) + var(--sar,0px)) var(--stall-base) calc(var(--stall-pad) + var(--sal,0px))!important;
+  display:grid!important;align-items:center!important;justify-content:space-between!important;
+  grid-template:minmax(0,1fr)/var(--stall-side) var(--stall-side)!important;
+  width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+  min-width:0!important;min-height:0!important;transform:none!important;zoom:1!important;
+  padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;
+  overflow:visible!important;pointer-events:none!important;
+  color:#f4dfbd!important;font:500 var(--inn-font)/1.25 "K11 Sans",Arial,sans-serif!important
+ }
+ #game #p28bina.korant-modal-stable :is(.kb-top,.kb-body,.ka-row,.ka-det,.ka-list,.ka-vit,.ka-bt button)::before,
+ #game #p28bina.korant-modal-stable :is(.kb-top,.kb-body,.ka-row,.ka-det,.ka-list,.ka-bt button)::after {content:none!important}
+ #game #p28bina.korant-modal-stable .kb-body>:is(.ka-list,.ka-det) {
+  position:relative!important;display:grid!important;inset:auto!important;transform:none!important;
+  gap:var(--inn-gap)!important;width:100%!important;height:auto!important;max-height:100%!important;
+  margin:0!important;min-height:0!important;min-width:0!important;max-width:none!important;
+  pointer-events:auto!important;overflow:auto!important;scrollbar-width:thin;touch-action:pan-y;
+  padding:var(--inn-line)!important;border:1px solid #b79356!important;
+  background:linear-gradient(120deg,var(--stall-tone),#0b0a0aee)!important;
+  box-shadow:0 3px 12px #05040799,inset 0 0 0 2px #120c08,inset 0 0 0 3px #95734166!important
+ }
+ #game #p28bina.korant-modal-stable .ka-list .ka-row {
+  display:grid!important;grid-template-columns:26% minmax(0,1fr)!important;align-items:center!important;
+  position:relative!important;inset:auto!important;transform:none!important;
+  min-height:max(54px,calc(var(--lh) * .134))!important;height:auto!important;width:100%!important;max-width:none!important;
+  padding:.42em!important;margin:0!important;gap:.36em!important;color:#ffe9bf!important;
+  background:linear-gradient(#2b2522,#14100e)!important;filter:none!important;opacity:1!important;
+  border:1px solid #856438!important;border-radius:4px!important;box-shadow:inset 0 0 0 2px #070609b3!important;
+  font:inherit!important;text-align:left!important
+ }
+ #game #p28bina.korant-modal-stable .ka-list .ka-row.sec {
+  border-color:#ffde87!important;background:linear-gradient(#725134,#34220e)!important;
+  box-shadow:inset 0 0 9px #e3a54766,0 0 5px #fec35366!important
+ }
+ #game #p28bina.korant-modal-stable .ka-row .ka-por {
+  position:relative!important;inset:auto!important;margin:0!important;width:100%!important;
+  height:auto!important;aspect-ratio:1;min-width:0!important;max-width:none!important;background:#151317!important
+ }
+ #game #p28bina.korant-modal-stable .ka-row .ka-por img {
+  position:absolute!important;inset:0!important;transform:none!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important
+ }
+ #game #p28bina.korant-modal-stable .ka-row :is(.ka-inf,.ka-dr,.ka-inf b),
+ #game #p28bina.korant-modal-stable .ka-det :is(.ka-dtx,h3,small,.ka-sk,.ka-st,.ka-bt) {
+  position:static!important;inset:auto!important;margin:0!important;width:auto!important;
+  min-width:0!important;height:auto!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  transform:none!important;font:inherit!important;letter-spacing:0!important;text-transform:none!important;
+  white-space:normal!important;overflow:visible!important;padding:0!important;background:none!important;
+  color:inherit!important;line-height:1.25!important;text-align:left!important
+ }
+ #game #p28bina.korant-modal-stable .ka-row .ka-inf {display:grid!important;gap:.36em}
+ #game #p28bina.korant-modal-stable .ka-row .ka-inf b,
+ #game #p28bina.korant-modal-stable .ka-det .ka-dtx h3 {
+  font:700 1.06em/1.1 "Source Serif 4",Georgia,serif!important;color:var(--stall-gold)!important
+ }
+ #game #p28bina.korant-modal-stable .kb-body>.ka-det {
+  grid-template:auto auto/minmax(0,1fr)!important;align-self:center!important;align-content:safe center!important;gap:var(--inn-line)!important
+ }
+ #game #p28bina.korant-modal-stable .ka-det>:is(.ka-dtx,.ka-bt) {
+  display:grid!important;grid-area:auto!important;grid-column:1!important;grid-template-columns:minmax(0,1fr)!important;
+  place-self:stretch!important;width:100%!important;gap:.55em!important
+ }
+ #game #p28bina.korant-modal-stable .ka-dtx>:is(.ka-sk,.ka-st,h3,small,.ka-xp) {
+  grid-area:auto!important;grid-column:1!important;place-self:stretch!important;width:100%!important;min-width:0!important
+ }
+ #game #p28bina.korant-modal-stable .ka-det .ka-dtx :is(h3,small) {text-align:center!important}
+ #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:.4em!important;list-style:none!important
+ }
+ #game #p28bina.korant-modal-stable .ka-det .ka-st li {
+  display:flex!important;flex-wrap:wrap;gap:.4em;align-items:center!important;justify-content:space-between;
+  margin:0!important;padding:.4em!important;background:#06070b9c;border-bottom:1px solid #806647;
+  color:#ffe6c3!important;font:inherit!important
+ }
+ #game #p28bina.korant-modal-stable .ka-det .ka-st li :is(span,b,i) {font:inherit!important;white-space:normal!important}
+ #game #p28bina.korant-modal-stable .ka-det .ka-st li b {color:#adeda1!important}
+ #game #p28bina.korant-modal-stable .ka-det .ka-bt {display:grid!important;gap:var(--inn-gap)!important}
+ #game #p28bina.korant-modal-stable .ka-det .kb-btn {
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:.4em!important;
+  min-height:44px!important;width:100%!important;margin:0!important;height:auto!important;padding:.35em!important;
+  white-space:normal!important;font:600 var(--inn-font)/1.2 "K11 Sans",sans-serif!important;
+  border:1px solid #c89e53!important;border-radius:4px!important;background:linear-gradient(#5c4029,#23170f)!important;
+  opacity:1!important;filter:none!important;color:#ffedc9!important
+ }
+ #game #p28bina.korant-modal-stable .ka-det .kb-btn:disabled {background:linear-gradient(#393638,#1c191b)!important;color:#d8c9b1!important}
+ #game #p28bina.korant-modal-stable .ka-det .kb-btn.on {background:linear-gradient(#2b6743,#122615)!important}
+ #game #p28bina.korant-modal-stable:not(.icm-kapali)>.ka-vit {
+  position:absolute!important;inset:calc(var(--stall-top) + 5%) calc(var(--stall-side) + var(--stall-pad) + var(--sar,0px)) 16% calc(var(--stall-side) + var(--stall-pad) + var(--sal,0px))!important;
+  display:block!important;transform:none!important;translate:none!important;pointer-events:none!important;
+  width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+  padding:0!important;margin:0!important;z-index:3!important;background:none!important
+ }
+ #game #p28bina.korant-modal-stable .ka-vit::after {
+  content:""!important;position:absolute;inset:auto 10% -3%;height:13%;
+  background:radial-gradient(ellipse,#0c0806bc,transparent 70%);z-index:-1
+ }
+ #game #p28bina.korant-modal-stable .ka-vit img {
+  position:absolute!important;inset:0!important;object-fit:contain!important;object-position:center bottom!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  transform:none!important;filter:drop-shadow(0 5px 6px #100d08ad)!important
+ }
+ #game #p28bina.korant-modal-stable:not(.icm-kapali) .icm-soz {
+  inset:auto auto 2% 50%!important;transform:translateX(-50%)!important;max-width:34%!important;
+  font:500 var(--inn-font)/1.18 "Source Serif 4",Georgia,serif!important;text-align:center!important
+ }
+}

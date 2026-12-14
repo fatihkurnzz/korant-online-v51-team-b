@@ -73,7 +73,8 @@ function statsHtml(id, lv, owned) {
   const C = COMPANIONS[id], cur = statsAt(id, lv), nx = owned && lv < MAX_LV ? statsAt(id, lv + 1) : null;
   return `<ul class="ka-st">${STAT.filter(([k]) => C.base[k] || C.perLv[k]).map(([k, n, f]) => `<li><span>${n}</span><b>${f(cur[k])}</b>${nx && nx[k] !== cur[k] ? `<i>→ ${f(nx[k])}</i>` : ''}</li>`).join('')}</ul>`;
 }
-function cardHtml([id, C]) {
+function detHtml(id) {
+  const C = COMPANIONS[id];
   const o = S.ahir?.own?.[id], act = S.ahir?.active === id, lv = o?.lv || 1, feeds = feedsToday(), max = lv >= MAX_LV;
   const lockLv = !o && S.lvl < C.lvReq;
   let btns;
@@ -86,34 +87,32 @@ function cardHtml([id, C]) {
       + `<button class="kb-btn" data-a="ahirBesle" data-id="${id}" ${max || feeds >= FEEDS_PER_DAY ? 'disabled' : ''}>${max ? 'En üst seviye' : `Besle (${feeds}/${FEEDS_PER_DAY}) · ${fmt(feedCost(lv))} Akçe`}</button>`;
   }
   const need = xpNeed(lv), xp = o ? (max ? 100 : Math.min(100, 100 * (o.xp || 0) / need)) : 0;
-  return `<article class="ka-card${act ? ' act' : ''}${o ? '' : ' kapali'}${lockLv ? ' kilit' : ''}">
-    <div class="ka-top"><div class="ka-por"><img ${gp(C.img)} alt="${esc(C.name)}" width="512" height="512" decoding="async"><em class="ka-lv">${o ? `Sv. ${lv}` : `Sv. ${C.lvReq}+`}</em></div>
-    <div class="ka-inf"><h3>${esc(C.name)}</h3>${statsHtml(id, lv, !!o)}</div></div>
-    <p class="ka-sk">${esc(C.skill.desc)}</p>
-    <div class="ka-xp" title="Yoldaş deneyimi"><span><i style="width:${xp}%"></i></span><small>${o ? (max ? 'En üst seviye' : `${o.xp || 0} / ${need} XP`) : 'Açılmadı'}</small></div>
+  return `<section class="ka-det" aria-live="polite">
+    <div class="ka-dtx">
+      <h3>${esc(C.name)}</h3>
+      <small>${o ? `Sv. ${lv} · ${act ? 'Aktif' : 'Kuşanılabilir'}` : `Sv. ${C.lvReq} · ${lockLv ? 'Kilitli' : 'Açılabilir'}`}</small>
+      ${statsHtml(id, lv, !!o)}
+      <p class="ka-sk">${esc(C.skill.desc)}</p>
+      ${o ? `<div class="ka-xp" title="Yoldaş deneyimi"><span><i style="width:${xp}%"></i></span><small>${max ? 'En üst seviye' : `${o.xp || 0} / ${need} XP`}</small></div>` : ''}
+    </div>
     <div class="ka-bt">${btns}</div>
-  </article>`;
+  </section>`;
 }
 const ahirHead = () => `<h2 class="kb-h">Ahır</h2><div class="kb-rs">${kbRes('akce', 'Akçe', fmt(S.akce))}${kbRes('gem', 'Yakut', fmt(S.yakut))}</div>`;
-// B3 T4: referans hiyerarşisi — solda sıkı yoldaş listesi (dokun: seç), altında SEÇİLİ yoldaşın ayrıntısı ve tek eylem yeri;
-// sahnede seçili yoldaşın büyük vitrini (mevcut 512² portre) ve ad levhası. Eski kart (cardHtml) yedek olarak durur.
+// Yoldaş listesi ve seçili yoldaşa ait tek eylem paneli.
 let ahirSec = null;
 const secId = () => { const L = mine(); if (ahirSec && L.some(([id]) => id === ahirSec)) return ahirSec; const a = S.ahir?.active; if (a && L.some(([id]) => id === a)) return a; const o = L.find(([id]) => S.ahir?.own?.[id]); return (o || L[0])?.[0] || null; };
 function rowHtml([id, C], sel) {
   const o = S.ahir?.own?.[id], act = S.ahir?.active === id, lockLv = !o && S.lvl < C.lvReq;
-  const durum = o ? `Sv. ${o.lv || 1}${act ? ' · Aktif' : ''}` : lockLv ? `Sv. ${C.lvReq}+ · Kilitli` : 'Açılmadı';
+  const durum = o ? `Sv. ${o.lv || 1}${act ? ' · Aktif' : ''}` : `Sv. ${C.lvReq} · ${fmt(C.cost.akce)} Akçe`;
   return `<button class="ka-row${sel ? ' sec' : ''}${act ? ' act' : ''}${o ? '' : ' kapali'}${lockLv ? ' kilit' : ''}" data-a="ahirSec" data-id="${id}" aria-pressed="${sel}">
-    <span class="ka-por"><img ${gp(C.img)} alt="" width="512" height="512" decoding="async"></span><span class="ka-inf"><b>${esc(C.name)}</b>${statsHtml(id, o?.lv || 1, false)}</span><em class="ka-dr">${durum}</em></button>`;
-}
-function detHtml(id) {
-  const C = COMPANIONS[id]; if (!C) return '';
-  const full = cardHtml([id, C]), bt = full.match(/<div class="ka-bt">([\s\S]*?)<\/div>\s*<\/article>/)?.[1] || '', xp = full.match(/<div class="ka-xp"[\s\S]*?<\/small><\/div>/)?.[0] || '';
-  const o = S.ahir?.own?.[id], lv = o?.lv || 1;
-  return `<div class="ka-det"><div class="ka-dtx"><p class="ka-sk">${esc(C.skill.desc)}</p>${o ? statsHtml(id, lv, true) + xp : ''}</div><div class="ka-bt">${bt}</div></div>`;
+    <span class="ka-por"><img ${gp(C.img)} alt="" width="512" height="512" decoding="async"></span>
+    <span class="ka-inf"><b>${esc(C.name)}</b><em class="ka-dr">${durum}</em></span>
+  </button>`;
 }
 function vitHtml(id) {
-  const C = COMPANIONS[id]; if (!C) return '';
-  return `<div class="ka-vit" aria-hidden="true"><img ${gp(C.img)} alt="" width="512" height="512" decoding="async"><span class="ka-vad"><b>${esc(C.name)}</b>${statsHtml(id, S.ahir?.own?.[id]?.lv || 1, false)}</span></div>`;
+  const C = COMPANIONS[id];
+  return `<div class="ka-vit" aria-hidden="true"><img ${gp(C.img)} alt="" width="512" height="512" decoding="async"></div>`;
 }
 const ahirBody = () => { const sid = secId(); return `<div class="ka-list">${mine().map(e => rowHtml(e, e[0] === sid)).join('')}</div>${detHtml(sid)}${vitHtml(sid)}`; };
 ACT.ahirSec = d => { ahirSec = d.id; ahirRedraw(); };
