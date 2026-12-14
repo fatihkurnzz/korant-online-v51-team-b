@@ -304,7 +304,9 @@ html body #game #gvlock {z-index:2147483647!important}
    color:#b9b4ac!important;font:400 max(11px,3.25cqw)/1.15 Arial,sans-serif!important
   }
   html.k11 #chatbar .cb-tabs button.on {color:#fffaf0!important;text-decoration:none}
-  html.k11 #chatbar .cb-msgs {justify-content:start!important;padding-top:1%!important;text-align:left!important}
+  html.k11 #chatbar .cb-msgs {padding-top:1%!important;text-align:left!important}
+  html.k11 #chatbar .cb-msgs:has(.mut) {justify-content:start!important}
+  html.k11 #chatbar .cb-msgs .cl {text-align:left!important}
   html.k11 #chatbar .cb-msgs>* {text-align:left!important;font:400 max(11px,3.55cqw)/1.24 Arial,sans-serif!important}
   html.k11 #chatbar .cb-in {bottom:2.4%!important}
   html.k11 #chatbar #cbtext {box-shadow:none!important;border:none!important}
@@ -324,6 +326,7 @@ html body #game #gvlock {z-index:2147483647!important}
    background:var(--r-girdi_kutusu_v11_9slice) center/100% 100% no-repeat!important;justify-content:center!important
   }
   html.k11 #chatbar .cb-msgs>:not(:last-child) {display:none!important}
+  html.k11 #chatbar .cb-msgs>.mut {white-space:normal!important;line-height:1.14!important;text-align:center!important;text-wrap:balance}
   html.k11 #chatbar button.cb-min {inset:auto 0 0 auto!important;background:var(--a-ui_halk_icon_btn_close) center/75% no-repeat,var(--a-ui_halk_slot_empty) center/cover no-repeat!important}
   html.k11 #chatbar .cb-tabs {width:100%!important;left:0!important;background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important}
  }
@@ -384,18 +387,18 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 #hud .realm .r-identity strong {left:35.3%;top:11%;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 max(13px,1.34cqw)/1.06 var(--letter)}
 #hud .realm .r-level {right:5%;top:13%;font-size:max(11px,1.065cqw)}
 #hud .realm .r-power {left:35.3%;top:36%;font-size:max(11px,1.01cqw);white-space:nowrap}
-#hud .realm .r-power i {font-style:normal;color:#dec798}
+#hud .realm .r-power i {font-style:normal;color:#dec798;font-variant-emoji:text}
 #hud .realm .r-prem {top:32.4%;right:4.55%;width:27.2%;height:18%;text-transform:uppercase;font-size:max(11px,1.01cqw)}
 #hud .realm .r-prem span {
  display:grid;place-items:center;width:100%;height:100%;border:2px ridge #d4a457;border-radius:6px;
  background:radial-gradient(ellipse at bottom,#985820,#331801);color:#ffdfa1;
  box-shadow:inset 0 0 3px #180a05,0 0 .36cqw #f59e3d80;text-shadow:0 0 5px #f6ac27
 }
-#hud .realm .r-tools {left:35.3%;right:5%;height:24%;top:55%;display:flex;gap:4%}
-#hud .realm .r-tools button {flex:1;border:2px ridge #907148;border-radius:6px;background:var(--slot);box-shadow:inset 0 0 .28cqw #000,0 2px 3px #000}
+#hud .realm .r-tools {left:35.3%;right:5%;height:24%;top:55%;display:flex;gap:3%}
+#hud .realm .r-tools button {flex:1;border:.14cqw ridge #907148;border-radius:.33cqw;background:var(--slot);box-shadow:inset 0 0 0 .1cqw #080604,inset 0 0 .42cqw #000,0 2px 3px #000}
 #hud .realm .r-tools svg {width:35%;height:67%;fill:#e7d9bd;filter:drop-shadow(0 1px 2px #04060b)}
-#hud .realm .r-tools button+button {background:linear-gradient(#704922,#2b1707)}
-#hud .realm .r-tools i {display:inline-block;width:1.04cqw;height:1.04cqw;border:solid #ffd572;border-width:.21cqw .21cqw 0 0;rotate:-45deg;translate:0 28%;filter:drop-shadow(-.22cqw .22cqw #ffc453)}
+#hud .realm .r-tools button+button {background:radial-gradient(ellipse at bottom,#935d27 0%,#23180f 80%)}
+#hud .realm .r-tools i {display:inline-block;width:.87cqw;height:.87cqw;border:solid #ffd572;border-width:.21cqw .21cqw 0 0;rotate:-45deg;translate:0 28%;filter:drop-shadow(-.31cqw .31cqw #ffc453) drop-shadow(0 0 .2cqw #ffc453)}
 #hud .realm .r-exp {left:10.9%;top:86.45%;width:85%;height:6%;container-type:inline-size}
 #hud .realm .r-exp::before {content:"EXP";position:absolute;top:50%;right:101%;translate:0 -50%;font:500 max(11px,3.5cqw)/1 var(--letter);color:#f2d6aa}
 #hud .realm .r-exp i {display:block;height:100%;background:var(--a-bar_fill_xp_pure_480x26) left/100cqw 100% no-repeat;filter:drop-shadow(1px 0 3px #ffc03d)}
@@ -451,7 +454,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 }
 #hud .realm .k11h-savas span {display:inline-block;transform:scaleY(1.09)}
 #hud .realm[data-irk=ocak] .k11h-savas {right:.5882%;width:15.14706cqw;height:5.14706cqw;padding:.38cqw 0 0 .69cqw}
-@media(hover:hover){#hud .realm .k11h-savas:hover {background-image:var(--r-savas_butonu_hover)}}
+@media(hover:hover){#hud .realm .k11h-savas:hover:not(:active) {background-image:var(--r-savas_butonu_hover)}}
 #hud .realm .k11h-savas:active {background-image:var(--r-savas_butonu_pressed)}
 @container realm (width >= 1910px) and (height > 580px) {
  #hud .realm[data-irk=ocak] .r-identity {height:44%}
@@ -459,20 +462,34 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  #hud .realm[data-irk=ocak] .r-identity strong {top:30%}
  #hud .realm[data-irk=ocak] .r-identity .r-level {top:147.73%}
  #hud .realm[data-irk=ocak] .r-identity .r-power {top:68.18%}
- #hud .realm .r-wallet {padding:0 1.02cqw .12cqw;gap:0;grid-template-columns:1fr 1.14fr .87fr}
+ #hud .realm .r-wallet {padding:0 .62cqw .12cqw;gap:0;grid-template-columns:1fr 1.14fr .87fr}
  #hud .realm .r-wallet button {font:400 .78cqw/1.1 Arial,sans-serif}
  #hud .realm .r-value {padding-top:.19cqw}
- #hud .realm .r-wallet .r-shortcut {height:1.64cqw;gap:.33cqw;color:#e3d6bc;border:1px solid #766347;border-radius:2px}
- #hud .realm .r-wallet .r-shortcut[data-a=mail] {left:3%;width:72%;justify-self:end;margin-right:7%}
- #hud .realm .r-wallet .r-shortcut[data-a=achs] {width:88%;justify-self:center;margin-left:-5%}
- #hud .realm .r-wallet .r-shortcut[data-a=settings] {width:88%;justify-self:start;margin-left:-3%}
+ #hud .realm .r-wallet .r-shortcut {
+  position:absolute;top:58%;height:31%;gap:.32cqw;color:#e3d6bc;
+  border:.12cqw ridge #4a5861;border-radius:.12cqw;
+  box-shadow:0 0 0 .12cqw #070706,0 0 0 .27cqw #0e131a,inset 0 0 .26cqw #000a
+ }
+ #hud .realm .r-wallet .r-shortcut[data-a=mail] {left:11.6%;width:22.1%}
+ #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:35.5%;width:28.4%}
+ #hud .realm .r-wallet .r-shortcut[data-a=settings] {left:65.9%;width:22.7%}
  #hud .realm .r-wallet .r-shortcut em {font-size:.66cqw;top:-22%;right:-4%}
- #hud .realm[data-irk=ocak] .r-wallet {padding-top:.19cqw;padding-bottom:.12cqw}
- #hud .realm[data-irk=ocak] .r-wallet .r-shortcut {height:1.74cqw;border-radius:.18cqw}
- #hud .realm .r-city button>span {color:#dfc69b}
- #hud .realm[data-irk=ocak] .r-city button>span {color:#d7ac6d;transform:scaleX(.98)}
+ #hud .realm[data-irk=ocak] .r-wallet {padding-top:.56cqw;padding-bottom:0}
+ #hud .realm[data-irk=ocak] .r-wallet .r-shortcut {top:57.5%;height:32%;border-color:#74614d;border-radius:.22cqw;box-shadow:0 0 0 .12cqw #080704,0 0 0 .27cqw #181411,inset 0 0 .26cqw #000a}
+ #hud .realm .r-city button>span {color:#dfc69b;transform:translate(-.22cqw,-.25735cqw) scale(.946,.93);text-shadow:0 .08cqw .1cqw #000,0 0 .09cqw #33200f}
+ #hud .realm[data-irk=ocak] .r-city button>span {color:#d7ac6d;transform:translateY(-.07353cqw) scale(.924,1.08)}
  #hud .realm[data-irk=ocak] .r-profile .r-identity strong {color:#efd9c9}
- #hud .realm[data-irk=ocak] .k11h-savas span {transform:scaleY(1.04)}
+ #hud .realm .k11h-savas span {transform:translate(.03676cqw,.07353cqw) scale(.985,1.02)}
+ #hud .realm[data-irk=ocak] .k11h-savas span {transform:translateX(.1103cqw) scale(.985,1.02)}
+ #hud .realm .k11h-savas {background-image:radial-gradient(ellipse 33% 38% at 54% 53%,#45090088,transparent),var(--r-savas_butonu)}
+ #hud .realm .k11h-savas:active {background-image:var(--r-savas_butonu_pressed)}
+ #hud .realm nav {padding:.99cqw 2.25cqw .43cqw}
+ #hud .realm nav i {background-size:contain;height:87%;align-self:end}
+ #hud .realm[data-irk=ocak] nav {padding:1.26cqw 3.22cqw .5cqw}
+ #hud .realm .r-identity .r-power {top:35%}
+ #hud .realm[data-irk=ocak] .r-exp {top:73%;left:43.2%;width:52%}
+ #hud .realm .r-prem span {font-size:1.17em;color:#ffebb8;letter-spacing:.02em;border-radius:.36cqw;box-shadow:inset 0 0 .2cqw #e09930,0 0 .46cqw #f59e3dc9}
+ #hud .realm[data-irk=ocak] .r-prem span {font-size:1em}
 }
 @container realm (width < 1910px) {
  #hud .realm .r-tools {display:none}
@@ -1828,7 +1845,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
 }
 /* 06. Ekipman ve çanta aynı pencereyi kullanır. Sekmeler ve eşya eylemleri oyuna bağlıdır. */
 @layer astra {
- html body #game #win.full:has(.wardrobe,.talents,.specialization) {
+ html body #game #win.full:has(.wardrobe,.talents,.specialization):not([hidden]) {
   zoom:1!important;container:armoury / size!important;display:grid!important;place-items:center!important;inset:0!important;
   width:100%!important;height:100%!important;padding:0!important;overflow:hidden!important;
   --ward-edge:#806742;--ward-shade:#111418;--ward-highlight:#e2bd71
@@ -1882,6 +1899,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   overflow:hidden!important;padding:0!important;margin:0!important;position:relative!important;inset:auto!important;background:none!important
  }
  html body #game #win.full #page .wardrobe .gear-socket {
+  scroll-snap-align:start;
   position:relative!important;display:grid!important;place-items:center!important;flex:0 0 auto!important;
   width:100%!important;min-width:44px!important;height:auto!important;min-height:44px!important;aspect-ratio:1!important;
   padding:2px!important;margin:0!important;opacity:1!important;transform:none!important;filter:none!important;
@@ -1904,6 +1922,15 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
  html body #game #win.full #page .wardrobe .ivc.sel {background-image:var(--r-yuva_secili_altin_v10)!important}
  html body #game #win.full #page .wardrobe .ivc .ico {height:100%!important;width:100%!important;position:relative!important}
+ html body #game #win.full:has(.wardrobe,.talents,.specialization)>.frame>header h2 {
+  box-sizing:border-box!important;min-height:0!important;min-width:0!important;border:0!important;border-image:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  height:100%!important;line-height:1.12!important;inset-block-start:50%!important;
+  padding:0 1.35em!important;white-space:nowrap!important;
+  background:linear-gradient(to right,transparent,var(--ward-shade) 14% 86%,transparent)!important;
+  text-shadow:0 2px 3px #000!important
+ }
+ html body #game #win.full:is([data-scr=canta],:has(.wardrobe,.talents,.specialization))>.frame>header :is(.wemb,.kp-hi) {display:none!important}
  @container armoury (width < 1050px) or (height < 690px) {
   html body #game #win.full:has(.wardrobe,.talents,.specialization)>.frame {
    height:100cqh!important;width:calc(100cqw - var(--sal,0px) - var(--sar,0px))!important;margin-left:var(--sal,0px)!important;margin-right:var(--sar,0px)!important;
@@ -1918,7 +1945,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   html body #game #win.full:has(.wardrobe,.talents,.specialization):has(.bk) .frame>header h2 {left:55%!important}
   html body #game #win.full:has(.wardrobe,.talents,.specialization) .wbody>nav.tabs>button {flex:1 0 60px!important;width:auto!important;height:44px!important}
   html body #game #win.full:has(.wardrobe,.talents,.specialization) .wbody>nav.tabs>button>:is(i,svg,img) {display:none!important}
-  html body #game #win.full:has(.wardrobe,.talents,.specialization)>.frame>header h2 {max-width:26%!important;font-size:max(14px,1.6cqw)!important}
+  html body #game #win.full:has(.wardrobe,.talents,.specialization)>.frame>header h2 {max-width:26%!important;font-size:max(14px,1.6cqw)!important;top:50%!important;padding:0 .7em!important}
   html body #game #win.full #page .wardrobe .ivg {grid-template-columns:repeat(auto-fill,minmax(max(44px,5.8cqw),1fr))!important;gap:3px!important}
   html body #game #win.full #page .wardrobe .gear-socket>small {display:none!important}
  }
@@ -1942,7 +1969,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
 .wardrobe .ward-id b {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wardrobe .ward-id span {white-space:nowrap;border-right:1px solid #897252;padding-right:.6em}
 .wardrobe .ward-stage {min-height:0;display:grid;grid-template-columns:max(44px,7cqh) 1fr max(44px,6cqh);gap:.28cqw}
-.wardrobe .gear-column {overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;justify-content:space-between;gap:2px}
+.wardrobe .gear-column {overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b4935a #140d07;scroll-snap-type:y proximity;display:flex;flex-direction:column;justify-content:space-between;gap:2px}
 .wardrobe .ward-scene {
  position:relative;container-type:size;overflow:hidden;isolation:isolate;
  background:linear-gradient(#05080d22,#080a1388),var(--a-secim-halk,var(--kx-stage,linear-gradient(#534634,#1f1914))) center bottom/cover no-repeat
@@ -1990,7 +2017,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
 
 /* R021. Çantanın kaydırma bölgeleri birbirinden ve diğer eşya pencerelerinden bağımsızdır. */
 @layer astra {
- html body #game #win.full[data-scr=canta] {
+ html body #game #win.full[data-scr=canta]:not([hidden]) {
   container:satchel / size!important;inset:0!important;zoom:1!important;display:grid!important;place-items:center!important;
   width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;
   --bag-edge:#826b45;--bag-base:#101c29;--bag-shine:#21384b;--bag-type:max(11px,1.25cqw)
@@ -2013,7 +2040,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
  html body #game #win.full[data-scr=canta]>.frame>header h2 {
   position:static!important;transform:none!important;padding:0 1.5em!important;height:100%!important;display:grid!important;place-items:center!important;
-  width:auto!important;margin:0!important;border:0!important;color:#ffe1a4!important;background:linear-gradient(var(--bag-shine),var(--bag-base))!important;
+  width:auto!important;margin:0!important;border:0!important;color:#ffe1a4!important;background:linear-gradient(90deg,transparent,var(--bag-base) 18% 82%,transparent)!important;
   font:700 max(16px,2.15cqw)/1.02 "Source Serif 4",serif!important;letter-spacing:.04em!important;text-transform:uppercase!important
  }
  html body #game #win.full[data-scr=canta]>.frame>header h2::before,html body #game #win.full[data-scr=canta]>.frame>header h2::after {content:none!important}
@@ -2146,22 +2173,27 @@ html:not(.r4-astra) .kf-explorer {display:none}
 .talent-tree {
  container:branch / inline-size;position:relative;display:flex;flex-direction:column;flex:1 0 103px;
  --tint:#5e96bc;--ink-tree:#1b314a;--wire:#a4cbef;
- background:radial-gradient(ellipse at 50% 50%,var(--ink-tree),#090d14 95%)
+ background:linear-gradient(#07091744,#08070bbb),var(--panel-art,none) center/100% 100% no-repeat,radial-gradient(ellipse at 50% 50%,var(--ink-tree),#090d14 95%);
+ --panel-art:var(--v15-yetenek-pano-savunma,none);--branch-mark:var(--v15-yetenek-kok-savunma,none)
 }
-.talent-tree[data-school=saldiri] {--wire:#ffda87;--tint:#ce9245;--ink-tree:#50351c}
-.talent-tree[data-school=savas-ruhu] {--wire:#ff9158;--tint:#c06441;--ink-tree:#521619}
+.talent-tree[data-school=saldiri] {--panel-art:var(--v15-yetenek-pano-saldiri,none);--branch-mark:var(--v15-yetenek-kok-saldiri,none);--wire:#ffda87;--tint:#ce9245;--ink-tree:#50351c}
+.talent-tree[data-school=savas-ruhu] {--panel-art:var(--v15-yetenek-pano-savas-ruhu,none);--branch-mark:var(--v15-yetenek-kok-savas-ruhu,none);--wire:#ff9158;--tint:#c06441;--ink-tree:#521619}
 .talent-name {
  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px;
  padding:.5em .68em;color:#ffe4ad;border-bottom:1px solid var(--tint);background:linear-gradient(var(--ink-tree),#090402aa)
 }
 .talent-name b {font-family:"Source Serif 4",serif;overflow-wrap:anywhere}
+@container branch (width >= 190px) {
+ .talent-name b {display:flex;gap:.42em;align-items:center}
+ .talent-name b::before {content:"";width:1.6em;height:1.6em;flex:none;background:var(--branch-mark) center/contain no-repeat}
+}
 .talent-lock {text-align:center;padding:2px;color:#efd8b2;background:#0a0807bd}
 .talent-scroll,.talent-detail {overscroll-behavior:contain;overflow:auto;scrollbar-width:thin;scrollbar-color:#977449 #16110c;touch-action:pan-y}
 .talent-scroll {flex:1;min-height:0;padding:3px 0}
 .talent-graph {position:relative;height:max(100%,calc(var(--rows) * (var(--node) + 6px)))}
-.talent-graph>svg {position:absolute;inset:0;width:100%;height:100%;stroke:var(--tint);stroke-width:2;filter:drop-shadow(0 1px 2px #000)}
+.talent-graph>svg {position:absolute;inset:0;width:100%;height:100%;stroke:var(--tint);stroke-width:max(2px,.14cqw);filter:drop-shadow(0 1px 2px #000)}
 .talent-graph line {vector-effect:non-scaling-stroke}
-.talent-graph line.lit {stroke:var(--wire);stroke-width:3}
+.talent-graph line.lit {stroke:var(--wire);stroke-width:max(3px,.2cqw)}
 .talent-graph>svg:nth-child(2) {display:none}
 #page .talents :is(.talent-node,.talent-base),#page .talents .talent-ls {
  display:grid;place-items:center;align-content:stretch;position:relative;aspect-ratio:1;width:var(--node);height:var(--node);flex:none;
@@ -2172,7 +2204,8 @@ html:not(.r4-astra) .kf-explorer {display:none}
 #page .talents :is(.talent-node,.talent-base)[aria-pressed=true] {background-image:var(--r-yuva_secili_altin_v10);filter:drop-shadow(0 0 3px #ecaa4c)}
 .talent-icon {display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0}
 #page .talent-icon :is(img,svg) {display:block;width:100%;height:100%;object-fit:contain}
-.talent-node:not(.learned) .talent-icon,.talent-base:not(.learned) .talent-icon {filter:saturate(.62) brightness(.8)}
+.talent-node:not(.learned) .talent-icon,.talent-base:not(.learned) .talent-icon {filter:saturate(.84) brightness(.91)}
+.talent-node.learned:not([aria-pressed=true]) {box-shadow:inset 0 0 0 2px var(--wire),0 0 5px var(--tint)}
 .talent-node.slotted::after {content:"";position:absolute;right:3px;top:3px;width:15%;height:15%;background:#c8ff83;rotate:45deg;box-shadow:0 0 5px #82cc37}
 .talents button em {position:absolute;bottom:0;right:1px;min-width:1.45em;font:600 max(11px,.68em)/1.15 "K11 Sans",sans-serif;border:1px solid #99774c;border-radius:4px;background:#090909;color:#ffecbd}
 .talent-detail {padding:max(5px,.77cqw);text-align:center;overflow-wrap:anywhere}
@@ -2216,9 +2249,13 @@ html:not(.r4-astra) .kf-explorer {display:none}
 @container armoury (width < 760px) or (height < 370px) {
  #page .talents {grid-template-columns:minmax(0,1fr) max(180px,32%)}
  #page .talents .talent-bar {flex-wrap:nowrap;max-height:none;touch-action:pan-x}
- #page .talents .talent-bb {flex:1 0 24%}
- #page .talent-bar .talent-load {order:2}
- #page .talent-bar .talent-pts {min-width:64px}
+ #page .talents .talent-bar .talent-bb {flex:1 0 70px;padding-inline:3px;white-space:normal;overflow-wrap:anywhere}
+ #page .talents .talent-bar .talent-pts {flex:0 0 62px;padding:0}
+ #page .talents .talent-bar .talent-load {order:2;display:grid;grid-template-columns:repeat(3,20px);gap:1px;padding-inline:1px;scroll-snap-align:end}
+ #page .talents .talent-ls {height:20px;width:20px;min-width:0;min-height:0;padding:1px}
+ #page .talents .talent-bar .talent-pts .ri {display:none}
+ #page .talent-bar {scroll-snap-type:x proximity}
+ #page .talent-bar .talent-pts {scroll-snap-align:start}
  .talent-lock .ri {display:none}
 }
 

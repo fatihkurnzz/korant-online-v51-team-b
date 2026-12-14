@@ -57,7 +57,7 @@ export function kxView(hid) {
   const list = sortItems(S.items.filter(x => passes(x, eq, cls)));
   const tabs = KV.slot ? `<div class="ward-filters"><span class="on">${SLOTS[KV.slot]}</span><button data-a="kxSlot" data-s="${KV.slot}">✕ Süzgeci kaldır</button></div>`
     : `<div class="ward-filters">${FILT.map(([k, n]) => `<button data-a="kxF" data-id="${k}" aria-pressed="${KV.f === k}" class="${KV.f === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-  const bag = `<div class="ward-items"><div class="ward-summary"><b>Eşya Çantası</b><span>${S.items.length} / ${BAG_LIMIT}</span></div>${tabs}<div class="ward-grid">${invGrid(list, { act: 'kxPick', sel: KV.sel, fill: KV.slot || KV.f !== 'all' ? 0 : Math.max(list.length, 30), empty: KV.slot ? 'Çantanda bu yuvaya uyan eşya yok.' : 'Bu türde eşya yok.' })}</div>
+  const bag = `<div class="ward-items"><div class="ward-summary"><b>Eşya Çantası</b>${list.length < S.items.length ? '<span>'+list.length+' / '+S.items.length+'</span>' : ''}</div>${tabs}<div class="ward-grid">${invGrid(list, { act: 'kxPick', sel: KV.sel, fill: KV.slot || KV.f !== 'all' ? 0 : Math.max(list.length, 30), empty: KV.slot ? 'Çantanda bu yuvaya uyan eşya yok.' : 'Bu türde eşya yok.' })}</div>
     <div class="ward-foot"><span class="${S.items.length >= BAG_LIMIT ? 'warn' : ''}">${ri('bag')}${S.items.length} / ${BAG_LIMIT}</span><button class="ward-bulk" data-a="breakWin" title="Örs: toplu sat ya da parçala">${ri('shatter')}Toplu</button><span>${ri('akce')}${fmt(S.akce)}</span></div></div>`;
   return `<div class="wardrobe"><div class="ward-left" data-panel="gear">${head}${hero}${stats}
     <button class="ward-toggle" data-a="wardPanel" aria-expanded="false">Nitelikler</button>

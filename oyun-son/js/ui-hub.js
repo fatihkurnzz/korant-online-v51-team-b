@@ -607,7 +607,7 @@ function k11Html(pts, qr) {
       <span class="r-face">${v15PortreImg() || avatarImg('ava')}</span>
       <strong translate="no">${esc(S.name)}</strong>
       <span class="r-level"><span>Sv.</span>${S.lvl}</span>
-      <span class="r-power"><i aria-hidden="true">⚔</i> <span>Güç</span> ${fmt(partyPower(S))}</span>
+      <span class="r-power"><i aria-hidden="true">⚔︎</i> <span>Güç</span> ${fmt(partyPower(S))}</span>
     </button>
     <button data-a="premium" class="r-prem"><span>Premium${t ? ' '+t : ''}</span></button>
     <div class="r-tools">

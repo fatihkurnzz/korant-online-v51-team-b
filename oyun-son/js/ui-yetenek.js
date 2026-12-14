@@ -120,7 +120,7 @@ ACT.ytAuto = async d => { const r = await doAct('loadout.auto', { hero: d.hid })
 ACT.ytSel = d => {
   const root = document.querySelector('.talents');
   if (!root) return;
-  const scroll = ['.talent-scroll','.talent-tools','.talent-branches','.talent-basics'];
+  const scroll = ['.talent-scroll','.talent-tools','.talent-branches','.talent-basics','.talent-bar'];
   const saved = scroll.map(q => [...root.querySelectorAll(q)].map(el => [el.scrollLeft,el.scrollTop]));
   YV.sel = d.id;
   redraw();
