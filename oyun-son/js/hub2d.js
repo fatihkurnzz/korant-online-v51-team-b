@@ -264,7 +264,13 @@ function s2Pos(id) {
     if (id === 'portal') y = Math.min(view.h - Math.max(78, s2R.w * .075), y);
     if (id === 'king' || id === 'clanhq') y = Math.max(26, y);
     if (id === 'han') y = Math.min(view.h - Math.max(112, view.w*.096+22), y);
-    if (id === 'iksir' || id === 'wheel') y = Math.max(view.h <= 550 ? 111 : 159, y);
+    if (id === 'iksir' || id === 'wheel') {
+      // Kaynak paneli kısa ekranda tek satır. Geniş ekranda posta ve ayarlar da ikinci satıra girer.
+      const compact = view.w <= 1320 || view.h <= 580;
+      const rail = view.w < 1910 ? Math.max(46, view.w * .0542) + Math.max(102, view.w * .0615)
+        : view.h * .09935 + view.w * .05736;
+      y = Math.max(compact ? 111 : rail + Math.max(23, view.w * .013), y);
+    }
     return { x, y };
   } // v11: pin sahne dönüşümüne bağlı kalır (kenara sıkıştırma yok)
   return { x: Math.min(view.w - m, Math.max(m, s2R.x + q[0] / 100 * s2R.w)), y: Math.min(view.h - 18, Math.max(18, s2R.y + q[1] / 100 * s2R.h)) };

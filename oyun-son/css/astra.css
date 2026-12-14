@@ -350,149 +350,203 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 #game #win .g2-iksir .ik-git {min-height:44px!important;min-width:44px!important;top:50%!important}
 #game #win .g2-iksir .ik-git::after {content:none!important}
 #game button.btn.dlg-b[data-a] {min-width:44px!important;min-height:44px!important}
-/* Başkent kontrolleri mantıksal oyun alanına göre ölçeklenir. */
+/* 03/04. Geometri iki ayrı çizimin doğal oranlarını izler. Dinamik yazı ve düğmeler bağımsızdır. */
 #hud .realm {
  position:absolute;inset:0;pointer-events:none;container:realm / size;
- --ink:#ffdf9d;--type:"K11 Sans",Arial,sans-serif;--metal:#b49057;
+ --gold:#ead2a0;--letter:"K11 Sans",Arial,sans-serif;--metal:#927348;--surface:#141c24;
+ --slot:linear-gradient(#263644,#0b1822);--light:#e9c784
 }
-#hud .realm[data-irk=ocak] {--metal:#af7854;--ink:#ffdcac}
+#hud .realm[data-irk=ocak] {
+ --gold:#f8e6ca;--metal:#916c50;--surface:#241612;
+ --slot:linear-gradient(#352d24,#15100d);--light:#f3b980
+}
 #hud .realm button {
- min-width:44px;min-height:44px;position:relative;pointer-events:auto;
- font:500 max(11px,1cqw)/1.12 var(--type);color:#ffe9c2;cursor:pointer;
- border:0;padding:0;background:none;text-shadow:0 1px 3px #000
+ position:relative;min-height:44px;min-width:44px;cursor:pointer;pointer-events:auto;
+ font:500 max(11px,1cqw)/1.12 var(--letter);color:var(--gold);text-shadow:0 1px 2px #000,0 0 3px #070708;
+ border:none;border-radius:0;padding:0;margin:0;background:none
 }
-#hud .realm button:active {filter:brightness(1.38)}
-#hud .realm button:focus-visible {outline:2px solid #ffdd87;outline-offset:-3px}
-#hud .realm em {position:absolute;right:0;top:1px;font:700 max(11px,.76cqw)/1.2 var(--type);min-width:1.4em;border-radius:15px;color:white;background:#982918;border:1px solid #edb568}
-#hud .realm [data-region] {position:absolute;background-size:100% 100%;background-repeat:no-repeat}
-#hud .realm .r-profile {left:1.176%;top:2.22%;width:25.956%;height:9.853cqw;background-image:var(--r-karakter_karti)}
-#hud .realm[data-irk=ocak] .r-profile {left:.882%;top:1.176%;width:22.353%;height:11.176cqw}
+#hud .realm button:active {filter:brightness(1.32)}
+#hud .realm button:focus-visible {outline:2px solid #ffdf8c;outline-offset:-3px}
+#hud .realm button.hazir {box-shadow:0 0 5px #ffc856}
+#hud .realm em {
+ position:absolute;right:0;top:0;min-width:1.36em;border:1px solid #efcd8d;border-radius:2em;
+ background:linear-gradient(#ce4e16,#82120b);color:#fff;font:700 max(11px,.71cqw)/1.25 var(--letter)
+}
+#hud .realm [data-region] {position:absolute;background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+#hud .realm .r-profile {top:2.222%;left:1.1765%;width:25.956cqw;height:9.853cqw;background-image:var(--r-karakter_karti)}
+#hud .realm[data-irk=ocak] .r-profile {top:1.1765%;left:.8824%;width:22.353cqw;height:11.1765cqw}
 #hud .realm .r-profile>* {position:absolute}
-#hud .realm .r-face {left:4%;top:10.4%;width:26.35%;height:69.4%;overflow:hidden;background:radial-gradient(#716052,#0d1519)}
-#hud .realm .r-face img {width:100%;height:100%;object-fit:cover;object-position:50% 10%}
-#hud .realm .r-face img.v15por {transform-origin:45% 9%;transform:scale(1.72)}
-#hud .realm[data-irk=ocak] .r-face {background:radial-gradient(#822e24,#210809)}
-#hud .realm[data-irk=ocak] .r-face img.v15por {transform-origin:49% 9%;transform:scale(1.95)}
-#hud .realm[data-irk=ocak] .r-exp::before {font-size:max(11px,6.9cqw);right:105%}
-#hud .realm .r-name {top:8%;left:34.6%;width:60%;height:43%;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1em;font-size:max(11px,1.15cqw)}
-#hud .realm .r-name strong {font:inherit;font-size:1.33em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#hud .realm .r-name span {color:var(--ink)}
-#hud .realm .r-name small {white-space:nowrap;font-size:max(11px,.91em);grid-column:1 / -1}
-#hud .realm .r-prem {top:31%;right:4%;width:28%;height:18%;border-radius:.55em;color:#ffe2a0;border:1px solid var(--metal);text-transform:uppercase;background:linear-gradient(#64360c,#301a04);box-shadow:inset 0 0 5px #e6a838;font-size:max(11px,1cqw)}
-#hud .realm .r-tools {left:35%;right:5%;top:54%;height:22%;display:flex;gap:5%}
-#hud .realm .r-tools button {flex:1;background:linear-gradient(#22394b,#0a111c);border:1px solid var(--metal);border-radius:4px;box-shadow:inset 0 0 5px #000}
-#hud .realm .r-tools button+button {background:linear-gradient(#915719,#3d1e07)}
-#hud .realm svg {display:inline-block;width:1.45em;height:1.45em;vertical-align:middle;color:#efd099}
-#hud .realm .r-tools i {display:inline-block;width:.95em;height:.95em;border:solid #ffd871;border-width:.18em .18em 0 0;rotate:-45deg;translate:0 30%;filter:drop-shadow(-.2em .2em #a35a08) drop-shadow(-.23em .23em #ffe984)}
-#hud .realm .r-exp {left:12%;top:86.2%;width:83%;height:5%;container-type:inline-size;background:linear-gradient(#0a0907,#302519);box-shadow:inset 0 0 0 1px #8c7040}
-#hud .realm .r-exp::before {content:'EXP';position:absolute;right:103%;top:50%;translate:0 -50%;font:500 max(11px,3.5cqw) var(--type);color:var(--ink)}
+#hud .realm .r-identity {left:0;top:0;width:100%;height:100%;text-align:left;color:#eddbb9}
+#hud .realm .r-identity>* {position:absolute}
+#hud .realm .r-face {left:4.1%;top:10%;width:26.35%;height:69%;overflow:hidden;background:radial-gradient(#566063,#13232b);border-radius:5%}
+#hud .realm .r-face img {width:100%;height:100%;object-fit:cover;object-position:center 10%}
+#hud .realm .r-face img.v15por {transform-origin:48% 11%;transform:scale(1.74)}
+#hud .realm .r-identity strong {left:35.3%;top:11%;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 max(13px,1.34cqw)/1.06 var(--letter)}
+#hud .realm .r-level {right:5%;top:13%;font-size:max(11px,1.065cqw)}
+#hud .realm .r-power {left:35.3%;top:36%;font-size:max(11px,1.01cqw);white-space:nowrap}
+#hud .realm .r-power i {font-style:normal;color:#dec798}
+#hud .realm .r-prem {top:32.4%;right:4.55%;width:27.2%;height:18%;text-transform:uppercase;font-size:max(11px,1.01cqw)}
+#hud .realm .r-prem span {
+ display:grid;place-items:center;width:100%;height:100%;border:2px ridge #d4a457;border-radius:6px;
+ background:radial-gradient(ellipse at bottom,#985820,#331801);color:#ffdfa1;
+ box-shadow:inset 0 0 3px #180a05,0 0 .36cqw #f59e3d80;text-shadow:0 0 5px #f6ac27
+}
+#hud .realm .r-tools {left:35.3%;right:5%;height:24%;top:55%;display:flex;gap:4%}
+#hud .realm .r-tools button {flex:1;border:2px ridge #907148;border-radius:6px;background:var(--slot);box-shadow:inset 0 0 .28cqw #000,0 2px 3px #000}
+#hud .realm .r-tools svg {width:35%;height:67%;fill:#e7d9bd;filter:drop-shadow(0 1px 2px #04060b)}
+#hud .realm .r-tools button+button {background:linear-gradient(#704922,#2b1707)}
+#hud .realm .r-tools i {display:inline-block;width:1.04cqw;height:1.04cqw;border:solid #ffd572;border-width:.21cqw .21cqw 0 0;rotate:-45deg;translate:0 28%;filter:drop-shadow(-.22cqw .22cqw #ffc453)}
+#hud .realm .r-exp {left:10.9%;top:86.45%;width:85%;height:6%;container-type:inline-size}
+#hud .realm .r-exp::before {content:"EXP";position:absolute;top:50%;right:101%;translate:0 -50%;font:500 max(11px,3.5cqw)/1 var(--letter);color:#f2d6aa}
 #hud .realm .r-exp i {display:block;height:100%;background:var(--a-bar_fill_xp_pure_480x26) left/100cqw 100% no-repeat;filter:drop-shadow(1px 0 3px #ffc03d)}
-#hud .realm[data-irk=ocak] .r-face {left:5.9%;top:14.47%;width:23%;height:46%;border-radius:50%}
-#hud .realm[data-irk=ocak] .r-name {top:13%;width:56%;height:29%}
-#hud .realm[data-irk=ocak] .r-name span {position:absolute;right:117%;top:185%;width:27%;text-align:center;font-size:max(11px,.95cqw)}
-#hud .realm[data-irk=ocak] .r-prem {right:7%;top:28%;width:19%;font-size:max(11px,.71cqw);height:11%}
-#hud .realm[data-irk=ocak] .r-tools {top:44%;width:28%;height:18%}
-#hud .realm[data-irk=ocak] .r-exp {left:43.4%;width:47.7%;top:69.7%;height:4.6%}
-#hud .realm .r-city {right:.662%;top:1.176%;width:22.647%;height:4.191cqw;background-image:var(--r-sehir_basligi)}
-#hud .realm[data-irk=ocak] .r-city {right:.81%;top:1.438%;width:22.794%;height:4.632cqw}
-#hud .realm .r-city button {width:100%;height:100%;font-size:max(12px,1.11cqw);text-transform:uppercase;color:var(--ink);padding-bottom:.4cqw}
-#hud .realm[data-irk=ocak] .r-city button {font:600 max(12px,1.38cqw) Georgia,serif}
-#hud .realm .r-city i {position:absolute;right:9%;font-style:normal}
-#hud .realm .r-wallet {right:.735%;top:9.15%;width:22.28%;height:5.588cqw;background-image:var(--r-kaynak_grubu);display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:0 1.3%}
-#hud .realm[data-irk=ocak] .r-wallet {right:.81%;top:9.935%;width:22.13%;height:5.735cqw}
-#hud .realm .r-wallet button {font-size:max(11px,.78cqw);white-space:nowrap}
-#hud .realm .r-wallet button:nth-child(-n+3) {top:6%;color:#ffefd6}
-#hud .realm .r-wallet b {font-weight:500}
-#hud .realm .r-wallet svg {margin-right:.25em}
-#hud .realm .r-wallet i {display:inline-block;vertical-align:middle;width:1.35em;height:1.35em;margin-right:.16em;background:var(--r-ikon_akce_v11) center/contain no-repeat}
-#hud .realm .r-wallet :nth-child(2) i {background-image:var(--r-ikon_enerji_v11)}
-#hud .realm .r-wallet :nth-child(3) i {background-image:var(--r-ikon_yakut_v11)}
+#hud .realm[data-irk=ocak] .r-face {top:11.2%;left:4.9%;width:26.3%;height:51.8%;border-radius:50%;background:radial-gradient(#782523,#1b0a09)}
+#hud .realm[data-irk=ocak] .r-face img.v15por {transform:scale(1.95)}
+#hud .realm[data-irk=ocak] .r-identity strong {top:13.2%;font-size:max(13px,1.13cqw)}
+#hud .realm[data-irk=ocak] .r-level {left:9.5%;top:65%;width:17%;color:#f4e4c2;text-align:center;font-size:max(11px,.97cqw)}
+#hud .realm[data-irk=ocak] .r-power {top:30%;font-size:max(11px,.98cqw)}
+#hud .realm[data-irk=ocak] .r-tools {width:24%;top:45%;gap:8%;height:21%}
+#hud .realm[data-irk=ocak] .r-tools svg {width:68%}
+#hud .realm[data-irk=ocak] .r-prem {top:28%;width:19.5%;right:5%;height:15%;font-size:max(11px,.73cqw)}
+#hud .realm[data-irk=ocak] .r-prem span {height:72%;background:linear-gradient(#631815,#210503);box-shadow:0 1px 3px #000}
+#hud .realm[data-irk=ocak] .r-exp {left:43%;top:71.8%;width:52%;height:4.8%}
+#hud .realm[data-irk=ocak] .r-exp::before {font-size:max(11px,7cqw)}
+#hud .realm .r-city {right:.662%;top:1.1765%;width:22.647cqw;height:4.1912cqw;background-image:var(--r-sehir_basligi)}
+#hud .realm[data-irk=ocak] .r-city {right:.809%;top:1.438%;width:22.794cqw;height:4.6324cqw}
+#hud .realm .r-city button {width:100%;height:100%;padding-left:.68cqw;text-transform:uppercase;font-size:max(12px,1.148cqw)}
+#hud .realm .r-city button>span {display:inline-block;transform:scaleX(.96)}
+#hud .realm[data-irk=ocak] .r-city button {font:700 max(12px,1.43cqw)/1 var(--serif,Georgia,serif);color:#e8bc77}
+#hud .realm .r-city i {position:absolute;right:8%;top:50%;translate:0 -50%;font:500 max(14px,1.1cqw)/1 var(--letter);color:#e5c588}
+#hud .realm .r-wallet {
+ top:9.15%;right:.7353%;width:22.2794cqw;height:5.5882cqw;padding:.25cqw 1.28cqw .65cqw;
+ background-image:var(--r-kaynak_grubu);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.9fr);
+ grid-template-rows:1fr 1fr;align-items:center;gap:.2cqw
+}
+#hud .realm[data-irk=ocak] .r-wallet {top:9.935%;right:.8088%;width:22.1324cqw;height:5.7353cqw}
+#hud .realm .r-wallet button {display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:.18cqw;font:500 max(11px,.785cqw)/1.1 var(--letter);color:#f1e7d5}
+#hud .realm .r-wallet button b {font:inherit;font-variant-numeric:tabular-nums}
+#hud .realm .r-value {height:100%}
+#hud .realm .r-value b {min-width:0;overflow:hidden;text-overflow:ellipsis}
+#hud .realm .r-value span::after {content:":"}
+#hud .realm .r-wallet i {display:block;flex:none;width:1.25em;height:1.25em;background:var(--r-ikon_akce_v11) center/contain no-repeat}
+#hud .realm .r-enerji i {background:radial-gradient(circle at 35% 27%,#c7fdff,#258ed0 26%,#053c86 61%,#021d3a);border-radius:50%;border:1px solid #66c9e0;box-shadow:0 1px 4px #000}
+#hud .realm .r-yakut i {background-image:var(--r-ikon_yakut_v11)}
+#hud .realm .r-wallet .r-shortcut {background:var(--slot);border:2px ridge #776545;box-shadow:0 0 0 2px #070706,inset 0 0 4px #050403;height:86%;border-radius:4px;color:#edd8b6}
+#hud .realm .r-shortcut i {filter:sepia(.8);width:1.55em;height:1.55em}
+#hud .realm .r-shortcut[data-a=mail] i {background:linear-gradient(32deg,transparent 48%,#35190a 50%,transparent 53%) left/50% 100% no-repeat,linear-gradient(-32deg,transparent 48%,#35190a 50%,transparent 53%) right/50% 100% no-repeat,linear-gradient(#efdfbc,#b7956b);height:1em;border:1px solid #1b0f04}
+#hud .realm .r-shortcut[data-a=achs] i {background-image:var(--a-simge-basarim_256)}
+#hud .realm .r-shortcut[data-a=settings] i {background-image:var(--a-ui_halk_icon_btn_settings)}
 #hud .realm .r-side {display:none}
-#hud .realm nav {bottom:0;left:50%;translate:-50% 0;width:38.382%;height:6.25cqw;padding:1.64cqw 2.55cqw .34cqw;display:flex;background-image:var(--r-alt_kisayol_bari)}
-#hud .realm[data-irk=ocak] nav {width:36.69%;height:5.956cqw;padding:1.25cqw 2.99cqw .34cqw}
-#hud .realm nav button {flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0;font-size:max(11px,.96cqw)}
-#hud .realm nav i {width:100%;height:70%;background:center /contain no-repeat}
+#hud .realm nav {
+ bottom:0;left:30.88235%;width:38.38235cqw;height:6.25cqw;background-image:var(--r-alt_kisayol_bari);
+ display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));padding:1.04cqw 2.25cqw .54cqw
+}
+#hud .realm[data-irk=ocak] nav {left:31.61765%;width:36.69118cqw;height:5.95588cqw;padding:1.26cqw 2.72cqw .61cqw}
+#hud .realm nav button {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:.1cqw;font:400 max(11px,.97cqw)/1.12 Arial,sans-serif}
+#hud .realm nav i {width:100%;height:100%;background:var(--crest) center/contain no-repeat;filter:drop-shadow(0 2px 2px #0009)}
 #hud .realm nav span {white-space:nowrap}
-#hud .realm .k11h-savas {right:.662%;bottom:.784%;width:15.588%;height:5.368cqw;background-image:var(--r-savas_butonu);font-size:max(16px,1.98cqw);padding:0.55cqw 0 0 1.36cqw;color:#ffdaaa;text-shadow:0 2px 4px #330400,0 0 1px #491502;text-transform:uppercase}
-#hud .realm[data-irk=ocak] .k11h-savas {right:.588%;width:15.147%;height:5.147cqw;padding:.35cqw 0 0 .74cqw}
+#hud .realm .k11h-savas {
+ right:.66176%;bottom:.78431%;width:15.5882cqw;height:5.36765cqw;
+ background-image:var(--r-savas_butonu);color:#ffdab0;text-shadow:0 .16cqw .16cqw #360300,0 0 2px #591804;
+ font:500 max(16px,2.015cqw)/1 var(--letter);text-transform:uppercase;padding:.475cqw 0 0 1.43cqw
+}
+#hud .realm .k11h-savas span {display:inline-block;transform:scaleY(1.09)}
+#hud .realm[data-irk=ocak] .k11h-savas {right:.5882%;width:15.14706cqw;height:5.14706cqw;padding:.38cqw 0 0 .69cqw}
 @media(hover:hover){#hud .realm .k11h-savas:hover {background-image:var(--r-savas_butonu_hover)}}
 #hud .realm .k11h-savas:active {background-image:var(--r-savas_butonu_pressed)}
-@container realm (width >= 1200px) and (height >= 570px) {
- #hud .realm .r-city button {padding-left:.8cqw}
- #hud .realm[data-irk=ocak] .r-city button {padding:0 0 0 .58cqw;letter-spacing:.01em;font-size:1.33cqw}
- #hud .realm .r-wallet button:nth-child(n+4) i {filter:sepia(.85);width:1.55em;height:1.55em}
- #hud .realm .r-wallet em {right:-4px;top:-6px}
- #hud .realm nav,#hud .realm[data-irk=ocak] nav {
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-inline:2.25cqw;padding-bottom:.48cqw
- }
- #hud .realm[data-irk=ocak] nav {padding-inline:2.8cqw;padding-bottom:.6cqw}
- #hud .realm nav button {font:400 max(11px,1cqw)/1.15 Arial,sans-serif;gap:.18cqw}
- #hud .realm nav button span {transform:scaleX(.92)}
- #hud .realm nav i {height:68%}
- #hud .realm .r-wallet button {font-family:Arial,sans-serif;font-weight:400}
- #hud .realm .r-wallet button:nth-child(n+4) {top:2%}
- #hud .realm[data-irk=ocak] .r-wallet button:nth-child(-n+3) {top:11%}
+@container realm (width >= 1910px) and (height > 580px) {
+ #hud .realm[data-irk=ocak] .r-identity {height:44%}
+ #hud .realm[data-irk=ocak] .r-identity .r-face {top:25.45%;height:117.73%}
+ #hud .realm[data-irk=ocak] .r-identity strong {top:30%}
+ #hud .realm[data-irk=ocak] .r-identity .r-level {top:147.73%}
+ #hud .realm[data-irk=ocak] .r-identity .r-power {top:68.18%}
+ #hud .realm .r-wallet {padding:0 1.02cqw .12cqw;gap:0;grid-template-columns:1fr 1.14fr .87fr}
+ #hud .realm .r-wallet button {font:400 .78cqw/1.1 Arial,sans-serif}
+ #hud .realm .r-value {padding-top:.19cqw}
+ #hud .realm .r-wallet .r-shortcut {height:1.64cqw;gap:.33cqw;color:#e3d6bc;border:1px solid #766347;border-radius:2px}
+ #hud .realm .r-wallet .r-shortcut[data-a=mail] {left:3%;width:72%;justify-self:end;margin-right:7%}
+ #hud .realm .r-wallet .r-shortcut[data-a=achs] {width:88%;justify-self:center;margin-left:-5%}
+ #hud .realm .r-wallet .r-shortcut[data-a=settings] {width:88%;justify-self:start;margin-left:-3%}
+ #hud .realm .r-wallet .r-shortcut em {font-size:.66cqw;top:-22%;right:-4%}
+ #hud .realm[data-irk=ocak] .r-wallet {padding-top:.19cqw;padding-bottom:.12cqw}
+ #hud .realm[data-irk=ocak] .r-wallet .r-shortcut {height:1.74cqw;border-radius:.18cqw}
+ #hud .realm .r-city button>span {color:#dfc69b}
+ #hud .realm[data-irk=ocak] .r-city button>span {color:#d7ac6d;transform:scaleX(.98)}
+ #hud .realm[data-irk=ocak] .r-profile .r-identity strong {color:#efd9c9}
+ #hud .realm[data-irk=ocak] .k11h-savas span {transform:scaleY(1.04)}
 }
-@container realm (width >= 1800px) and (height >= 570px) {
- #hud .realm .r-name {left:35%;top:10%;height:42%;font-size:1.1cqw}
- #hud .realm .r-name small {font-size:1cqw}
- #hud .realm .r-tools {top:55%;height:23%;gap:3%}
- #hud .realm .r-tools button {border:.07cqw solid var(--metal);box-shadow:0 0 0 .1cqw #080706,inset 0 0 0 .09cqw #0a101c,inset 0 .18cqw .28cqw #ffffff3d}
- #hud .realm[data-irk=ocak] .r-name {top:12%;height:30%;font-size:.98cqw}
- #hud .realm[data-irk=ocak] .r-name span {top:183%;right:114%;width:32%;font-size:1.1cqw}
- #hud .realm[data-irk=ocak] .r-name small {font-size:.91cqw}
- #hud .realm[data-irk=ocak] .r-tools {width:24%;gap:8%;height:20%;top:45%}
- #hud .realm[data-irk=ocak] .r-prem {right:5%;width:20%}
- #hud .realm .r-name small {filter:sepia(.85)}
-}
-@container realm (width < 1800px) {
+@container realm (width < 1910px) {
  #hud .realm .r-tools {display:none}
- #hud .realm .r-name {top:12%;height:62%;width:32%}
- #hud .realm[data-irk=ocak] .r-name {width:33%;top:14%;height:45%}
- #hud .realm[data-irk=ocak] .r-name span {right:136%;top:113%;width:44%}
- #hud .realm .r-wallet,#hud .realm[data-irk=ocak] .r-wallet {height:max(90px,5.6cqw);top:max(45px,5.35cqw);padding-inline:.72cqw}
- #hud .realm .r-wallet button:nth-child(n+4) {background:linear-gradient(#272829,#151414);border:1px solid var(--metal);border-radius:4px}
- #hud .realm .r-wallet svg {display:none}
- #hud .realm .r-wallet button:nth-child(-n+3) {top:0}
- #hud .realm .r-city {min-height:44px}
+ #hud .realm .r-identity strong {top:12%;max-width:42%}
+ #hud .realm .r-power {top:56%}
+ #hud .realm[data-irk=ocak] .r-power {top:49%}
+ #hud .realm[data-irk=ocak] .r-prem {width:25%;top:28%}
+ #hud .realm .r-prem {top:26%}
+ #hud .realm .r-wallet,#hud .realm[data-irk=ocak] .r-wallet {
+  top:max(46px,5.42cqw);height:max(102px,6.15cqw);width:max(356px,23cqw);padding:4px 1.1cqw 6px;gap:3px
+ }
+ #hud .realm .r-wallet button {font-size:max(11px,.75cqw)}
 }
-@container realm (width < 1200px) or (height < 570px) {
- #hud .realm .r-profile,#hud .realm[data-irk=ocak] .r-profile {top:1%;left:1%;width:max(196px,25%);height:max(64px,16cqh)}
+@container realm (max-width:1320px) or (max-height:580px) {
+ #hud .realm .r-profile,#hud .realm[data-irk=ocak] .r-profile {
+  top:1%;left:max(1%,var(--sal,0px));width:max(200px,26cqw);height:max(68px,16.7cqh)
+ }
  #hud .realm[data-irk=ocak] .r-profile {height:max(88px,21cqh)}
- #hud .realm[data-irk=ocak] .r-face {top:11%;height:50%}
- #hud .realm[data-irk=ocak] .r-prem {width:25%;right:6%;top:10%}
- #hud .realm .r-prem {top:14%;font-size:11px;box-shadow:none;border:0;background:var(--r-buton_kusan_altin_v9_9slice) center/100% 65% no-repeat}
- #hud .realm .r-name {font-size:11px}
- #hud .realm .r-name strong {font-size:1.1em}
- #hud .realm .r-name small {font-size:11px}
+ #hud .realm .r-tools {display:none}
+ #hud .realm .r-identity {width:69%;height:84%;top:3%}
+ #hud .realm .r-identity .r-face {height:80%;min-height:44px;left:5.2%;top:8%;width:38%}
+ #hud .realm .r-identity strong,#hud .realm[data-irk=ocak] .r-identity strong {top:7%;left:48%;font-size:max(12px,1.33cqw);max-width:50%}
+ #hud .realm .r-identity .r-power,#hud .realm[data-irk=ocak] .r-identity .r-power {top:69%;left:48%;font-size:max(11px,1.15cqw);text-overflow:ellipsis;max-width:54%;overflow:hidden}
+ #hud .realm .r-power i {display:none}
+ #hud .realm .r-level {left:48%;top:39%;right:auto}
+ #hud .realm[data-irk=ocak] .r-identity {height:83%;top:0}
+ #hud .realm[data-irk=ocak] .r-identity .r-face {left:7.4%;top:13%;width:38.4%;height:62%;min-height:0}
+ #hud .realm[data-irk=ocak] .r-level {left:12%;width:28%;top:78%}
+ #hud .realm[data-irk=ocak] .r-identity strong {top:18%;left:51%}
+ #hud .realm[data-irk=ocak] .r-identity .r-power {top:51%;left:51%;max-width:49%}
+ #hud .realm .r-prem,#hud .realm[data-irk=ocak] .r-prem {top:10%;width:27.5%;right:3.2%;font-size:max(11px,1.06cqw);height:59%}
+ #hud .realm .r-prem span,#hud .realm[data-irk=ocak] .r-prem span {height:63%;border:1px solid #c38b3c;border-radius:4px;text-transform:none;white-space:normal;overflow-wrap:anywhere}
  #hud .realm .r-exp::before {display:none}
- #hud .realm .r-city,#hud .realm[data-irk=ocak] .r-city {width:max(197px,25%);top:0;height:44px}
- #hud .realm .r-wallet,#hud .realm[data-irk=ocak] .r-wallet {width:max(201px,29%);padding:0;top:44px;height:44px;background:#110f0cec;border:1px solid #7e6541;border-radius:4px}
- #hud .realm .r-wallet button {white-space:normal;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
- #hud .realm .r-wallet button:nth-child(n+4) {display:none}
- #hud .realm nav,#hud .realm[data-irk=ocak] nav {width:clamp(282px,40%,445px);height:max(54px,6.25cqw);padding:9px 7px 1px}
- #hud .realm nav .k11h-nav-ansiklopedi span {transform:scaleX(.79)}
- #hud .realm .k11h-savas {min-width:102px}
- #hud .realm .r-side {display:flex;position:absolute;left:max(27%,205px);top:1%;gap:3px}
- #hud .realm .r-side button {color:var(--ink);background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat}
+ #hud .realm .r-wallet,#hud .realm[data-irk=ocak] .r-wallet {
+  top:44px;height:44px;right:max(.9%,var(--sar,0px));width:max(202px,27cqw);background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat;
+  grid-template-columns:1fr 1fr 1fr;grid-template-rows:44px;gap:0;padding:0
+ }
+ #hud .realm .r-wallet .r-shortcut {display:none}
+ #hud .realm .r-wallet .r-value {display:grid;grid-template-columns:auto auto;gap:1px 3px;align-content:center;font-size:max(11px,.95cqw)}
+ #hud .realm .r-wallet .r-value span::after {content:none}
+ #hud .realm .r-wallet b {grid-column:1/-1}
+ #hud .realm .r-city,#hud .realm[data-irk=ocak] .r-city {top:0;right:max(.9%,var(--sar,0px));width:max(202px,27cqw);height:44px}
+ #hud .realm .r-city button {font-size:max(12px,1.32cqw)}
+ #hud .realm nav,#hud .realm[data-irk=ocak] nav {left:50%;translate:-50%;width:clamp(282px,40%,495px);height:max(54px,6.4cqw);padding:7px 7px 2px}
+ #hud .realm nav button {letter-spacing:-.26px;min-width:44px}
+ #hud .realm nav .k11h-nav-ansiklopedi span {transform:scaleX(.8)}
+ #hud .realm .k11h-savas {min-width:102px;right:max(1%,var(--sar,0px))}
+ #hud .realm .r-side {position:absolute;top:1%;left:27.6%;display:flex;gap:3px}
+ #hud .realm .r-side button {min-width:62px;background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat}
 }
-@container realm (width < 830px) {#hud .realm .r-side {display:none}}
+@container realm (max-width:1110px) {
+ #hud .realm .r-side {display:none}
+}
+@container realm (max-width:829px) {
+ #hud .realm nav,#hud .realm[data-irk=ocak] nav {padding-inline:2px}
+}
+@container realm (max-width:660px) {
+ #hud .realm nav,#hud .realm[data-irk=ocak] nav {left:186px;translate:none;width:266px;padding-inline:1px}
+ #hud .realm .r-profile,#hud .realm[data-irk=ocak] .r-profile {width:181px}
+ #hud .realm .r-identity strong {font-size:12px}
+ #hud .realm .r-prem span {letter-spacing:-.3px}
+ #hud .realm nav .k11h-nav-ansiklopedi span {transform:scaleX(.72)}
+ #hud .realm nav button span {letter-spacing:-.45px}
+ #hud .realm nav .k11h-nav-karakter span {transform:scaleX(.88)}
+}
 html.k11 #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
  font:500 clamp(11px,calc(var(--lw)*.011),40px)/1.16 "K11 Sans",sans-serif!important;
  color:#ffebc2!important;text-shadow:0 1px 2px #000;
  background:var(--pp,#15100c) url(../img/p35/hud_nameplate_pill.webp) center/100% 100% no-repeat!important;
  padding:.29em .75em!important;transform:none!important;left:0!important;top:0!important
 }
-html.k11 #game #hud #blabels .blabel.s2.s2y:not(.me) {min-width:44px!important;min-height:44px!important}
+html.k11 #game #hud #blabels .blabel.s2.s2y:not(.me) {min-width:44px!important;min-height:max(44px,calc(var(--lw)*.025))!important}
 html.k11 #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {--pp:transparent}
 html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {background:linear-gradient(#411b16,#190807)!important;border:1px solid #a8724b;border-radius:5px}
-#hud .realm .r-wallet button[data-a=mail] i {background-image:var(--a-simge-posta_256)}
-#hud .realm .r-wallet button[data-a=achs] i {background-image:var(--a-simge-basarim_256)}
-#hud .realm .r-wallet button[data-a=settings] i {background-image:var(--a-ui_halk_icon_btn_settings)}
-#hud .realm .r-tools svg {fill:currentColor}
-#hud .realm .r-tools .gi {display:inline-block;width:1.55em;height:1.55em;object-fit:contain}
-#hud .realm nav i {filter:drop-shadow(0 2px 2px #0009)}
-#hud .realm button.hazir {filter:drop-shadow(0 0 4px #ffc54a);color:#ffe796}
 .mc[data-a=mail] {--glyph:var(--a-simge-posta_256)}
 .mc[data-a=avantaj] {--glyph:var(--a-simge-etkinlik_256)}
 .mc[data-a=realmWeather] {--glyph:var(--a-simge-takvim_256)}
@@ -505,11 +559,6 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 @keyframes crystal-light {from {opacity:.18;scale:.84} to {opacity:.5;scale:1.1}}
 @keyframes ember-rise {0% {opacity:0} 35% {opacity:1;translate:210% -1300%} 100% {opacity:0;translate:-80% -3900%}}
 @media(prefers-reduced-motion:reduce){.realm-fx {display:none}}
-@container realm (width < 660px) {
- #hud .realm nav,#hud .realm[data-irk=ocak] nav {left:186px;translate:0;width:266px;padding-inline:1px}
- #hud .realm .r-profile,#hud .realm[data-irk=ocak] .r-profile {width:181px}
- #hud .realm .r-name small {font-size:11px;letter-spacing:-.5px}
-}
 /* Kervan erzak rafı ve üyelik karşılaştırması */
 #game #win #page:has(>.supply-grid),#game #win #page:has(>.memberships){
  container:offer / inline-size;overflow-y:auto!important;scrollbar-gutter:stable;scrollbar-width:thin;
@@ -566,12 +615,6 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  #game #win #page .membership h4 {font-size:12px}
 }
 #game #win #page button:is([data-a=evGo],[data-a=achCat],[data-a=collectionPage]) {min-width:44px!important;min-height:44px!important}
-#hud .realm nav .k11h-nav-ansiklopedi {flex-grow:1.18}
-#hud .realm nav .k11h-nav-klan {flex-grow:.91}
-@container realm (width < 830px) {
- #hud .realm nav,#hud .realm[data-irk=ocak] nav {padding-inline:2px}
- #hud .realm nav button {min-width:44px}
-}
 @media (prefers-reduced-motion:no-preference) {
  .touch-spark {position:fixed;width:clamp(40px,6vmax,93px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;user-select:none;z-index:2000000;animation:tap-light .31s ease-out both}
  @keyframes tap-light {0%{scale:.36;opacity:.87}100%{scale:1.1;opacity:0}}
@@ -643,22 +686,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
   border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 9px stretch!important
  }
 
- html.r4-astra #hud .realm .r-prem {
-  background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;
-  text-shadow:0 1px 2px black!important
- }
- @container realm (width < 1200px) or (height < 570px) {
-  html.r4-astra #hud .realm .r-wallet {
-   background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
-   border:none!important
-  }
-  html.r4-astra #hud .realm .r-wallet button:nth-child(-n+3) {display:grid!important;grid-template-columns:auto auto;align-content:center;justify-content:center;gap:1px 2px}
-  html.r4-astra #hud .realm .r-wallet i {display:block;width:13px;height:13px}
-  html.r4-astra #hud .realm .r-wallet b {grid-column:1 / -1}
-  html.r4-astra #hud .realm .r-prem {background-size:100% 67%!important}
-  html.r4-astra #hud .realm nav span {letter-spacing:-.25px}
-  html.r4-astra #hud .realm nav .k11h-nav-ansiklopedi {flex:1.27;min-width:44px}
- }
+
 }
 @layer astra {
  html.r4-astra #win .mq-tree {
