@@ -576,3 +576,74 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  html.r4-astra #tut .tcard .resc-por {display:flex;justify-content:center;height:min(28vh,190px);background:radial-gradient(closest-side,#ffd07242,transparent)}
  html.r4-astra #tut .tcard .resc-por img {width:auto!important;height:100%!important;max-width:48%!important;object-fit:contain!important}
 }
+
+/* Eski pencere temaları da important kullanıyor. İç mekân sahnelerini ve
+   tam ekran haritaları koruyarak yalnızca arayüz yüzeyini değiştir. */
+@layer astra {
+ html.r4-astra {--rim-cut:64;--arch-cut:42 110}
+ html.r4-astra[data-faction=ocak] {--rim-cut:168 148 136 148;--arch-cut:96 220 36}
+ html.r4-astra #win:not(.icm-var)>.frame {
+  border-image:var(--r-ana_cerceve_v13_9slice) var(--rim-cut) fill / clamp(12px,2vw,32px) stretch!important
+ }
+ html.r4-astra #win:not(.icm-var)>.frame>header {
+  background:var(--a-ui_halk_panel_center_tile_512) center/256px!important;
+  border-image:var(--r-baslik_kemer_v13_9slice) var(--arch-cut) fill / 9px 42px 6px stretch!important
+ }
+ html.r4-astra #win:not(.icm-var) #page {
+  border-image:none!important;
+  background-color:var(--a-derin)!important;
+  background-image:var(--a-ui_halk_panel_center_tile_512)!important;
+  background-size:clamp(240px,35vw,512px)!important;background-repeat:repeat!important
+ }
+ html.r4-astra #page :is(.kx-stats,.mq-det,.supply,.ivinfo,.qx-band,.kx-bag) {
+  background:transparent!important;
+  border-image:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px stretch!important
+ }
+ html.r4-astra #page :is(.ivinfo,.mq-det,.kx-stats) {
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 9px stretch!important
+ }
+ html.r4-astra #page .membership {
+  background:linear-gradient(160deg,color-mix(in srgb,var(--shade) 85%,transparent),transparent 70%),var(--a-ui_halk_panel_center_tile_512) center/320px!important
+ }
+ html.r4-astra #hud .realm .r-prem {
+  background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;
+  text-shadow:0 1px 2px black!important
+ }
+ @container realm (width < 1200px) or (height < 570px) {
+  html.r4-astra #hud .realm .r-wallet {
+   background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+   border:none!important
+  }
+  html.r4-astra #hud .realm .r-wallet button {display:grid;grid-template-columns:auto auto;align-content:center;gap:1px 2px}
+  html.r4-astra #hud .realm .r-wallet i {display:block;width:13px;height:13px}
+  html.r4-astra #hud .realm .r-wallet b {grid-column:1 / -1}
+  html.r4-astra #hud .realm .r-prem {background-size:100% 67%!important}
+  html.r4-astra #hud .realm nav span {letter-spacing:-.25px}
+  html.r4-astra #hud .realm nav .k11h-nav-ansiklopedi {flex:1.27;min-width:44px}
+ }
+}
+@layer astra {
+ html.r4-astra #win .mq-tree {
+  overflow:auto!important;scrollbar-width:thin;scrollbar-color:#b2884a #130f0e;
+  background:var(--a-ui_halk_panel_center_tile_512) center/380px!important;
+  box-shadow:inset 0 0 22px #000a!important
+ }
+ html.r4-astra #win .mq-n {
+  background:var(--a-ui_halk_tab_inactive) center/100% 100% no-repeat!important;
+  border:0!important;padding:3px 7px!important;gap:3px!important;color:var(--a-yazi)!important
+ }
+ html.r4-astra #win .mq-n.ready {background-image:var(--r-buton_kusan_altin_v9_9slice)!important}
+ html.r4-astra #win .mq-n.open {background-image:var(--a-ui_halk_tab_active)!important}
+ html.r4-astra #win .mq-n.locked {filter:grayscale(.8);color:#d3caba!important}
+ html.r4-astra #win .mq-n.done {color:#bbefac!important;border-bottom:2px solid #78b982!important}
+ html.r4-astra #win .mq-n b {font:600 max(11px,.86em)/1.05 "K11 Sans",sans-serif!important;overflow-wrap:anywhere}
+ html.r4-astra #win .mq-det {padding:12px!important;overflow:auto!important}
+ html.r4-astra #win .mq-btns button {min-height:44px!important;min-width:44px!important;background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important}
+ html.r4-astra #win .mq-ch {display:block;padding-inline:6px}
+ html.r4-astra #win .mq-lines path.on {stroke:var(--a-altin)!important}
+ html.k11.r4-astra #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  font:500 clamp(11px,calc(var(--lw)*.0089),36px)/1.14 "K11 Sans",Arial,sans-serif!important;
+  border:none!important;padding:.35em .95em!important
+ }
+}

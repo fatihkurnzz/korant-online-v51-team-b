@@ -296,6 +296,11 @@ export function showHub() {
         if (n) { n.x += (n.tx - n.x) * 0.5; n.y += (n.ty - n.y) * 0.5; }
         let [x, y] = h21 && el._h21 ? el._h21 : [p.x, p.y]; // V51 HUD V2.1: levha şeridin altında, ekranın içinde, raydan ve komşusundan ayrık (h21Yerlesim)
         if (k11c) { if (el._hw == null || f2 % 30 === 2) el._hw = el.offsetWidth / 2; if (el._hw && el._hw * 2 < view.w - 8) x = Math.min(Math.max(x, el._hw + 4), view.w - el._hw - 4); } // geniş olmayan ekranlarda (4:3, 16:10) kenar etiketi ekran dışına taşmasın; 16:9 ve daha geniş telefonda değişmez
+        // Kısa ekranda sohbetin üst sınırı anıtın dokunma alanını kesebilir.
+        if (k11c && el.dataset.id === 'zaferAniti' && el._hw && !chatbar.hidden &&
+            x - el._hw < Math.max(182, view.w * .239) + view.w * .0052 + 2) {
+          y = Math.min(y, view.h * .9947 - Math.max(88, view.w * .0956) - 24);
+        }
         const tf = `translate(${Math.round((x + (n ? n.x : 0)) * 2) / 2}px, ${Math.round((y + (n ? n.y : 0)) * 2) / 2}px) translate(-50%,${k11c ? '-50%' : '-100%'})`;
         if (el._tf !== tf) { el._tf = tf; el.style.transform = tf; }
       }

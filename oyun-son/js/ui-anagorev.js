@@ -78,7 +78,22 @@ function open(d) {
   cfg.tab = tab; cfg.tabs = tabsOf(counts());
   cfg.render = t => { nav(); return t === 'main' ? mainHtml() : `<div class="qx-scope qx-${t}">${band(t)}${render(t)}</div>`; };
   nav(); redrawNow();
-  requestAnimationFrame(() => { const el = document.querySelector('.mq-n.sel'), tr = document.querySelector('.mq-tree'); if (el && tr) tr.scrollLeft = Math.max(0, el.offsetLeft - tr.clientWidth / 2 + NW / 2); });
+  requestAnimationFrame(() => revealQuest());
+}
+// Düğüm seçilince harita sıçramasın. Bölüm değişince yeni hedefi görünür tut.
+function revealQuest(previous) {
+  const tree = document.querySelector('.mq-tree'), node = tree?.querySelector('.mq-n.sel');
+  if (!tree || !node) return;
+  const x = node.offsetLeft, y = node.offsetTop;
+  const visible = previous && x >= previous.left + 4 && x + NW + 4 <= previous.left + tree.clientWidth;
+  tree.scrollLeft = visible ? previous.left : Math.max(0, x + (NW - tree.clientWidth) / 2);
+  tree.scrollTop = Math.max(0, Math.min(y - 4, Math.max(previous?.top || 0, y + NH + 4 - tree.clientHeight)));
+}
+function refreshQuest() {
+  const tree = document.querySelector('.mq-tree');
+  const previous = tree && {left:tree.scrollLeft, top:tree.scrollTop};
+  redrawNow();
+  revealQuest(previous);
 }
 function nav() {
   const cfg = cur(), el = document.querySelector('#win nav.tabs'); if (!cfg || !el) return;
@@ -88,10 +103,10 @@ const redrawNow = () => { const cfg = cur(); const pg = document.querySelector('
 
 old = ACT.quests;
 ACT.quests = open;
-ACT.mqSel = d => { V.sel = d.id; const pg = document.querySelector('#page'), sc = document.querySelector('.mq-tree')?.scrollLeft || 0; redrawNow(); const tr = document.querySelector('.mq-tree'); if (tr) tr.scrollLeft = sc; if (pg) nav(); };
+ACT.mqSel = d => { V.sel = d.id; refreshQuest(); };
 ACT.mqClaim = async d => {
   const r = await doAct('mq.claim', { id: d.id });
-  if (r) { lootToast(r.loot); V.sel = mqNext(S)?.id || d.id; const sc = document.querySelector('.mq-tree')?.scrollLeft || 0; redrawNow(); const tr = document.querySelector('.mq-tree'); if (tr) tr.scrollLeft = sc; nav(); }
+  if (r) { lootToast(r.loot); V.sel = mqNext(S)?.id || d.id; refreshQuest(); }
 };
 ACT.mqGo = d => { const n = MQ_BY[d.id]; if (!n || !mqCanGo(S,n) || !['open','ready'].includes(mqState(S,n))) return; closeWin(); GO[n.go]?.(n); };
 ACT.mqTrack = d => { const n = MQ_BY[d.id]; if (!n) return; if (mqState(S, n) !== 'open' || !mqCanGo(S,n)) ACT.quests({ tab: 'main', id: n.id }); else { GO[n.go]?.(n); } };
