@@ -42,3 +42,27 @@ Kaynak edinimi ve bu sabit sürümdeki hedefli statik/işlev kontrolü kapatıld
 - TypeScript 5.8.3, checkJs/noEmit, ESNext/NodeNext, yerel Node tipleri: 173 tanı, RC2; seçili eksik ad/import/bildirim öncesi kullanım tanı kodları (TS2304/2552/2305/2454/2448/2307) 0. Dinamik JS şekil çıkarımlarına ilişkin tanılar ürün kusuru sayılmaz. Örn. aiFork ve p35PeriodPolicy gerçek kaynakta atanıyor. Temiz TypeScript PASS veya bütün kodun manuel denetimi iddia edilmez.
 - Durum: KD-01/KD-02 halen açık, F02'ye bağlı; KD-03/04 önceki durumunda. Güncel tam Chromium, paket tazeliği ve bağımsız P7–P10 açık. Astra'nın grafik teslimi bitmeden Fable başlatılmaz. İki korumalı holdout aracı açılmadı. Ürün dalı ve test kaynakları değiştirilmedi.
 
+
+
+## 14.12.2026 — Hedefli 4. denetim grubu: çalışma zamanı tip tanıları ve HTTP aktarımı
+
+Sabit gözlem `da259f7b9f4be40aabdf09cba94143016fb46262`. Sunucu ağaç SHA `1cebf27794f9dd5abf52b0336d3c2e84ee955213`, ortak motor `b29772774652e6a8d554b285d139725afb0c2e19`, test `6b9c9eff03751bb0d21c2554e841f22f58526e3a` değişmedi; önceki 93/93 doğrulama geçerli. Yerel Node 22.16.0. Önceki 173 TypeScript tanısından özellikle tablo, sayısal hesap ve eski çağrı biçimi riskleri gerçek işlevlerle ölçüldü.
+
+| Alan | Kapsam | Alt kontrol | Başarısız |
+|---|---:|---:|---:|
+| Eşya kataloğu, sonlu stat/fiyat/puan/gereksinim | 698 taban, 12.357 konfigürasyon | 50.825 | 0 |
+| Düşüş kimliği/oranı ve sekiz kademe havuzu | 337 nadir düşüş kaydı | 382 | 0 |
+| Yaratık ve kademe hesapları | 5.220 örnek | 10.440 | 0 |
+| Kat ödülü ve değiştirici metni | 126 alt kontrol | 126 | 0 |
+| Eski fonksiyon çağrısı eşliği | 35 alt kontrol | 35 | 0 |
+| Toplam | | 61.808 | 0 |
+
+Eşya r=0, tek sabit yan stat tohumu; eski tavan üstü artılar ve tüm tohumlar ölçülmedi. Yaratık örnekleri Sv12/30/50/65, üç kademe ve üç ilerleme noktasıdır, bütün yasal savaş senaryoları değildir. 173 TS tanısının tümü kapatılmadı; denge/ekonomi/bağımsız kabul değil.
+
+Gerçek yerel HTTP sunucusu, MemoryStore, geçici 127.0.0.1 portu: 13 senaryo, 9 PASS / 4 FAIL. Identity/Brotli/Gzip bayt eşliği, 304/HEAD, tam ses, normal/suffix/taşan Range geçti. Tarihsel index.html ve ses dosyası aktarım fikstürleri, güncel grafik kabulü değil. Değişmemiş sunucu ve ortak motor kaynakları kullanıldı.
+
+- **KD-05 (DÜŞÜK, F06):** [sunucu.mjs:135–138,153–154](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/da259f7b9f4be40aabdf09cba94143016fb46262/sunucu/sunucu.mjs#L135-L154). Kaynak ve giriş sayfasında `Accept-Encoding: br;q=0, gzip;q=0, identity;q=1` için 200 Brotli döndü. RFC 9110 §12.5.3. Kabul: reddedilen kodlama seçilmez, identity ve desteklenen sıkıştırma/bayt eşliği korunur.
+- **KD-06 (DÜŞÜK, F06):** [sunucu.mjs:155–162](https://github.com/fatihkurnzz/korant-online-v51-team-b/blob/da259f7b9f4be40aabdf09cba94143016fb46262/sunucu/sunucu.mjs#L155-L162). If-Range eşleşmediğinde beklenen tam 270.270 bayt/200 yerine 100 bayt/206; zayıf doğrulayıcıyla ek negatif senaryoda da 206. Zayıf doğrulayıcı istemci açısından geçerli normal kullanım değildir. RFC 9110 §13.1.5. Kabul: eşleşmeyen doğrulayıcıda Range yok sayılır; normal 206/416, Content-Range ve bayt eşliği korunur.
+- Dört FAIL iki köktür; fiili oyuncu ses kaybı/veri bozulması gösterilmedi. F06 mevcut aktarım/teknik kabulüne ekle, yeni ağır iş açma. Kaynak standardı https://www.rfc-editor.org/rfc/rfc9110.html .
+- Ham kanıt ve koşucular: `KORANT_V51_DENETIM_GRUP4_DELTA_2026-12-14.zip`, 6799 bayt, SHA256 `498a84a591e288e79b75b46548f3af8dcd3de5baabb865fafa7b13491e7bc19d`, CRC ve 5/5 içerik manifesti OK. Dosyalar RAPOR.md, type_runtime.mjs/json, http_transport.mjs/json, SHA256SUMS.txt. Bu arşiv sohbet teslimidir; Git'te ZIP baytları bulunduğu iddia edilmez.
+- Önceki PostgreSQL 14/14 ve KD-01/02 korunur; Astra ürün koduna müdahale edilmedi, Fable başlatılmadı. Tam güncel Chromium, tam TypeScript/semantik inceleme, P7–P10 açık.
