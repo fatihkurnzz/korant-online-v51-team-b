@@ -901,3 +901,62 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  html.r4-astra #win .bag-summary span {display:grid;text-align:center;gap:3px}
  html.r4-astra #win .bag-summary b {color:var(--a-altin)}
 }
+
+/* Savaş eylemleri. Kilit, boş yuva ve seçili yetenek ayrı durumları gösterir. */
+@layer astra {
+ html.r4-astra #battleUI #skills .skill {
+  background:var(--a-ui_halk_slot_empty) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important
+ }
+ html.r4-astra #battleUI #skills .skill.lock {
+  background-image:var(--a-ui_halk_slot_locked)!important;opacity:1!important;filter:none!important
+ }
+ html.r4-astra #battleUI #skills .skill.lock .lv {
+  display:block!important;position:absolute!important;inset:auto 4% 4% 4%!important;
+  padding:1px!important;border-radius:3px;transform:none!important;
+  font:600 clamp(11px,calc(var(--lw)*.012),16px)/1.1 "K11 Sans",Arial,sans-serif!important;
+  text-align:center!important;background:#0e0b09e6!important;color:#ffe1a0!important;
+  text-shadow:0 1px 2px black;white-space:nowrap
+ }
+ html.r4-astra #battleUI #skills .skill.sel {
+  background-image:var(--a-ui_halk_slot_selected)!important;
+  filter:drop-shadow(0 0 4px #ffc775)!important
+ }
+ html.r4-astra #battleUI #skills .skill.pot .pn,
+ html.r4-astra #battleUI #skills .skill .mpc {
+  font-size:clamp(11px,calc(var(--lw)*.013),17px)!important;
+  color:#ffefcf!important;text-shadow:0 1px 1px black!important
+ }
+ html.r4-astra #battleUI #btgt .bt-bar {
+  container-type:inline-size!important;min-height:13px!important;
+  background:var(--a-bar_track_empty_neutral_512x48) center/100% 100% no-repeat!important;
+  border:0!important;clip-path:none!important;overflow:hidden!important
+ }
+ html.r4-astra #battleUI #btgt .bt-bar i {
+  background:var(--a-bar_fill_hp_pure_480x26) left/100cqw 100% no-repeat!important
+ }
+ html.r4-astra #battleUI #btgt .bt-bar em {
+  font:700 clamp(11px,calc(var(--lw)*.012),16px)/1 Georgia,serif!important;
+  display:grid!important;place-items:center!important;inset:0!important;text-shadow:0 1px 2px #000!important
+ }
+ html.r4-astra #battleUI #btgt .bt-port::after {
+  background:var(--a-ui_halk_portrait_ring_transparent) center/contain no-repeat!important
+ }
+ @container pouch (width < 300px) {
+  html.r4-astra #win[data-scr=canta] .ivf>button {
+   padding-inline:0!important;font:500 11px/1 "K11 Sans",Arial,sans-serif!important;letter-spacing:-.35px!important
+  }
+  html.r4-astra #win[data-scr=canta] .ivf {gap:0!important}
+ }
+}
+@layer astra {
+ html.r4-astra #battleUI #btgt .bt-port:has(.wolf-face) {
+  border-radius:50%!important;overflow:hidden!important;
+  background:radial-gradient(#57362a,#120e0a)!important
+ }
+ html.r4-astra #battleUI #btgt .bt-port .wolf-face {
+  position:absolute!important;inset:-72% auto auto -2%!important;
+  width:238%!important;height:238%!important;max-width:none!important;max-height:none!important;
+  background:none!important;object-fit:contain!important;border-radius:0!important
+ }
+}
