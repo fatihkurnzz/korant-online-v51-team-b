@@ -1,6 +1,5 @@
 // Tek dünya. Yükleme, başlangıç ve hata denetimleri müziği ve sahneyi kesmeden aynı yüzeyde kalır.
 import { SERVER } from '../shared/content.js';
-import { v15GirisYukle } from './p35-v15-giris.js';
 
 const SERVER_ID = 'ares';
 const MIN_LOADING_MS = 3000;
@@ -11,14 +10,11 @@ export function serverName() { return SERVER.name; }
 
 /** Başlangıç eylemi beklerken gerçek hata ve tekrar deneme denetimleri bağlı kalır. */
 export async function showStart() {
-  const L = document.getElementById('loading'), foot = L?.querySelector('.ld-foot');
+  const L = document.getElementById('loading'), foot = L?.querySelector('.dawn-controls');
   if (!foot) return;
-  // hata olursa reddedilir → index.html yükleme hatası + "Tekrar yükle". İnince yükleme ekranı görseli de istenebilir (html.ld-bekle, p27-acilis.css)
-  const gorsel = import('./p23-acilis-png.js').then(m => { const PNG = m.SUNUCU; document.documentElement.classList.remove('ld-bekle'); if (PNG?.logo) document.documentElement.style.setProperty('--sv-logo', `url(data:image/webp;base64,${PNG.logo})`); v15GirisYukle(); }); // B3 T7 (G4): --sv-logo kökte de (Karakter Seçme taçlı logo, b3-g4.css)
   // en az 3 sn kuralı: yükleme ekranının ilk boyandığı andan (index.html DDLoad.shownAt) sayılır; +50 ms kare payı
   const shown = window.DDLoad?.shownAt ?? 0;
   await new Promise(r => setTimeout(r, Math.max(0, MIN_LOADING_MS + 50 - (performance.now() - shown))));
-  await gorsel;
   // Kullanıcı kararı (10.12.2026): yükleme bitince ekran AYNI açılış görseliyle kalır; sunucuyla ilgili hiçbir öğe gösterilmez, yalnız "Oyuna gir" düğmesi.
   L.classList.add(g2() ? 'basla' : 'ready');
   const modern = g2();

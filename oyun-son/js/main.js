@@ -59,19 +59,21 @@ function modelleriErtele(preloadModels) {
   setTimeout(yukle, 60000);
 }
 
-/** 2. aşamanın başlama anı: sunucu seçimi ekranı çizildi (#loading.ready) ya da ilk ekran görselleri (sunucu seçimi görselleri, ardından
- *  yükleme ekranı görseli) indi — hangisi önce. Böylece ilk ekranın kendi indirmeleri oyun kodu ile bant genişliği paylaşmaz. */
+/** Tek istek. Sahne yüklenince veya oyuncu hazır olduğunda ikinci aşama açılır. */
 function ilkEkranBosaldi(L) {
-  return new Promise(r => {
-    if (!L || L.classList.contains('ready') || L.classList.contains('basla')) return r();
-    const root = document.documentElement; let im = null;
-    const bak = () => {
-      if (L.classList.contains('ready') || L.classList.contains('basla')) { mo.disconnect(); return r(); }
-      if (!im && !root.classList.contains('ld-bekle')) { im = new Image(); im.onload = im.onerror = () => { mo.disconnect(); r(); }; im.src = 'img/korant-acilis.jpg'; } // CSS'in de istediği görsel (aynı adres)
+  const img = L?.querySelector('.dawn-land');
+  if (!img || img.complete || L.matches('.basla,.ready')) return Promise.resolve();
+  return new Promise(resolve => {
+    const done = () => {
+      observer.disconnect();
+      img.removeEventListener('load', done);
+      img.removeEventListener('error', done);
+      resolve();
     };
-    const mo = new MutationObserver(bak);
-    mo.observe(L, { attributes: true, attributeFilter: ['class'] }); mo.observe(root, { attributes: true, attributeFilter: ['class'] });
-    bak();
+    const observer = new MutationObserver(() => { if (L.matches('.basla,.ready')) done(); });
+    observer.observe(L,{attributes:true,attributeFilter:['class']});
+    img.addEventListener('load',done);
+    img.addEventListener('error',done);
   });
 }
 
@@ -101,13 +103,19 @@ function yuklenemedi(e) {
   const L = document.getElementById('loading');
   // P33 (GPT yükleme metinleri): açılış yüklemesi sürerken bir ipucu (yükleme ekranı kalkınca kendiliğinden gider). EN: sözlük bu satırdan sonra
   // iner; i18n.js dil uygulanınca gövdeyi yeniden çevirir, ipucu da İngilizceye döner (2 Ara 2026: P33 'EN'de boş' kuralı kalktı).
-  try { const ip = ipucu(), F = L?.querySelector('.ld-foot'); if (ip && F && !F.querySelector('.ld-ipucu')) F.insertAdjacentHTML('beforeend', `<div class="ld-ipucu">${ip}</div>`); } catch { }
+  try { const ip = ipucu(), F = L?.querySelector('.dawn-controls'); if (ip && F && !F.querySelector('.ld-ipucu')) F.insertAdjacentHTML('beforeend', `<div class="ld-ipucu">${ip}</div>`); } catch { }
   const LD = window.DDLoad || { set() {}, fail() {} };
   const say = (t, p) => LD.set(p ?? LD.pct ?? 0, t);
   say('Dil dosyaları yükleniyor', 8);
   await initI18n().catch(() => {}); // kayıtlı dil (dd_lang); İngilizce sözlük yalnızca seçiliyse indirilir
   say('Oyun dosyaları yükleniyor', 14);
-  // Korunan açılış resminin yüklemesini sanat arşivinin çözülmesine bağlama.
+  // R001 ana sahnesi bağımsız yüklenir. Kaynak açılamazsa yerel yedek görseli kullan.
+  const art = L?.querySelector('.dawn-land');
+  if (art) {
+    const fallback = () => { art.src = 'img/korant-acilis.jpg'; };
+    if (art.complete && !art.naturalWidth) fallback();
+    else art.addEventListener('error',fallback,{once:true});
+  }
   document.documentElement.classList.remove('ld-bekle');
   await astraBaslat();
   say('Hazır', 100);

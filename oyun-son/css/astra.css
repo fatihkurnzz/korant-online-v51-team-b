@@ -1770,46 +1770,6 @@ html:not(.r4-astra) .kf-explorer {display:none}
 #olz.origin-compact[data-race=ocak] section {bottom:max(64px,16cqh)}
 #olz.origin-compact[data-race=ocak] .origin-options {min-height:100%}
 #olz.origin-compact[data-race=ocak] .origin-back {padding-inline:2px}
-/* R001. Görsel ve ses korunur. Yükleme ile giriş aynı odak çizgisini paylaşır. */
-@layer astra {
- html #loading.ld {container-type:size}
- html #loading.ld .ld-foot {
-  position:absolute!important;display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:flex-end!important;gap:max(3px,.65cqh)!important;
-  width:100%!important;max-width:none!important;inset:auto 0 0!important;
-  transform:none!important;padding:1.3cqh max(8px,var(--sar,0px)) max(5px,var(--sab,0px))!important;
-  background:linear-gradient(transparent,#05050bcf)!important;
-  color:#ffedc6;letter-spacing:normal;font:500 clamp(11px,1.3cqw,24px)/1.2 Roboto,sans-serif!important
- }
- html #loading.ld .ld-foot .ld-ipucu {font-size:clamp(11px,1.12cqw,20px)!important;line-height:1.2!important}
- html #loading.ld:is(.ready,.basla) .ld-ipucu {display:none!important}
- html #loading.ld :is(.sv-go,.ld-go,.ld-retry):not([hidden]) {
-  display:flex!important;position:relative!important;inset:auto!important;align-items:center;justify-content:center;
-  width:clamp(176px,20cqw,445px)!important;height:max(44px,6.7cqh)!important;margin:0!important;
-  background:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#d69e43,#654016)) center/100% 100% no-repeat!important;
-  border:none!important;box-shadow:none!important;transform:none!important;
-  font:700 clamp(13px,1.5cqw,35px)/1.15 "Source Serif 4",Georgia,serif!important;
-  color:#fff2d4!important;text-shadow:0 1px 3px black;cursor:pointer;pointer-events:auto!important
- }
- html #loading.ld .sv-go span {position:static!important;transform:none!important;font:inherit!important;letter-spacing:.045em!important}
- html #loading.ld .ld-foot .ld-note {display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;max-width:95%;color:#fff0ce;font:inherit!important}
- html #loading.ld .ld-foot .ld-note:empty,html #loading.ld .ld-foot [hidden] {display:none!important}
- html #loading.ld .ld-err:not([hidden]) {font-size:max(11px,1.3cqw)!important;overflow-wrap:anywhere;background:#290b09db;color:#ffd8b8;padding:5px;max-height:34cqh;overflow:auto}
-}
-#loading.ld .arrival-progress {
- box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;gap:1em;
- width:clamp(258px,42cqw,1040px);height:clamp(19px,3.3cqh,43px);isolation:isolate;
- border:2px ridge #cf995b;border-radius:4px;background:#13131a;box-shadow:0 0 0 2px #160e0a,0 1px 8px black;
- text-shadow:0 1px 2px black,0 0 3px black;color:#fff6de;font:600 max(11px,1.06cqw)/1 Roboto,sans-serif
-}
-#loading.ld .arrival-progress i {position:absolute;inset:0 auto 0 0;z-index:-1;background:linear-gradient(#ffd779,#a1651d 60%,#df9d33);box-shadow:inset 0 0 4px #5a2708}
-#loading.ld .arrival-progress b {font-variant-numeric:tabular-nums}
-#loading.ld .arrival-progress::before,#loading.ld .arrival-progress::after {
- content:"";position:absolute;top:50%;left:-20%;width:19%;height:56%;transform:translateY(-50%);
- background:linear-gradient(#cab689,#152943 35%,#193e78 74%,#b29156);clip-path:polygon(0 50%,12% 0,100% 12%,100% 88%,12% 100%)
-}
-#loading.ld .arrival-progress::after {left:101%;transform:translateY(-50%) scaleX(-1);background:linear-gradient(#cab689,#5a1510 35%,#84251b 74%,#b29156)}
-#loading.ld .sv-go[aria-busy=true] {filter:saturate(.55);cursor:progress}
 /* Yerel kayıt kurtarma. Gerçek hata metni ve eylemler kaydırılabilir alanda. */
 #kayit-kurtar.arrival-recovery {
  position:absolute;inset:0;container-type:size;display:grid;place-items:center;isolation:isolate;
@@ -1839,10 +1799,6 @@ html:not(.r4-astra) .kf-explorer {display:none}
 #kayit-kurtar.arrival-recovery p {margin:0;color:#d6c9b5;text-align:center;font:400 clamp(11px,1.07cqw,25px)/1.3 Roboto,sans-serif}
 #kayit-kurtar.arrival-recovery .kk-kutu {overflow-y:auto;max-height:94cqh;touch-action:pan-y;display:grid;gap:max(8px,2cqh);width:clamp(455px,60cqw,1050px)}
 #kayit-kurtar.arrival-recovery .kk-not {overflow-wrap:anywhere;color:#ffdc98}
-@layer astra {
- html #loading.ld.stuck .ld-foot :is(.sv-go,.ld-go,.arrival-progress,.ld-ipucu) {display:none!important}
- html #loading.ld .ld-foot .ld-retry:not([hidden]) {width:max(222px,22cqw)!important;letter-spacing:.02em!important}
-}
 /* 06. Ekipman ve çanta aynı pencereyi kullanır. Sekmeler ve eşya eylemleri oyuna bağlıdır. */
 @layer astra {
  html body #game #win.full:has(.wardrobe,.talents,.specialization):not([hidden]) {

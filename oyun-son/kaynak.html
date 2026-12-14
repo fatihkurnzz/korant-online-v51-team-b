@@ -2295,6 +2295,7 @@ html.gfx-low .ico.uq .ig::after { display:none; }
 <link rel="stylesheet" href="css/v51-kesif.css">
 <link rel="stylesheet" href="css/p35-v16.css">
 <link rel="stylesheet" href="css/astra.css">
+<link rel="stylesheet" href="css/acilis.css">
 <script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};if(q.get("p23")!=="0"&&g("dd_p23")!=="0")h.classList.add("p23");if(q.get("giris")!=="0"&&g("dd_giris")!=="0")h.classList.add("giris2");h.classList.add("ld-bekle");setTimeout(function(){h.classList.remove("ld-bekle")},10000);})();</script>
 <div id="game">
   <div id="stage"></div>
@@ -2315,10 +2316,13 @@ html.gfx-low .ico.uq .ig::after { display:none; }
   <div id="win" hidden></div>
   <div id="modal" hidden></div>
   <div id="toast"></div>
-  <div id="loading" class="ld"><div class="ld-blur" aria-hidden="true"></div><div class="ld-art" role="img" aria-label="Korant Online"></div>
-    <div class="ld-foot">
+  <div id="loading" class="dawn">
+    <img class="dawn-land" src="img/korant-iki-diyar.webp" alt="Korant Online" fetchpriority="high" draggable="false">
+    <div class="dawn-atmosphere" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dawn-controls">
       <div class="arrival-progress" role="progressbar" aria-label="Yükleniyor..." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <i></i><span class="arrival-stage">Oyun dosyaları yükleniyor</span><b>%0</b>
+        <div class="dawn-track"><i></i></div>
+        <span class="arrival-stage">Oyun dosyaları yükleniyor</span><b>%0</b>
       </div>
       <div class="ld-err" role="alert" hidden></div><button class="ld-retry" type="button" hidden>Tekrar yükle</button>
     </div>
@@ -2350,8 +2354,8 @@ html.gfx-low .ico.uq .ig::after { display:none; }
         set: function (p, text) {
           p = Math.max(pct, Math.min(100, Math.round(p))); if (p > pct) lastAt = Date.now(); pct = p;
           var i = el('.arrival-progress i'), b = el('.arrival-progress b'), t = el('.arrival-stage');
-          if (i) i.parentNode.setAttribute('aria-valuenow', String(p));
-          if (i) i.style.width = p + '%'; if (b) b.textContent = enDil() ? p + '%' : '%' + p; if (t && text) t.textContent = text;
+          if (i) i.closest('[role=progressbar]').setAttribute('aria-valuenow', String(p));
+          if (i) i.style.width = p + '%'; if (b) b.textContent = enDil() ? p + '%' : '%' + p; if (t && text) t.textContent = p === 100 && text === 'Hazır' ? (enDil() ? 'Loading complete' : 'Yükleme tamamlandı') : text;
         },
         fail: fail, retry: retry, get pct() { return pct; }, get shownAt() { return shownAt; }
       };
