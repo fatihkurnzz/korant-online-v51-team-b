@@ -4,7 +4,7 @@ import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
 import { capitalOf } from '../shared/content.js';
 import { S, act } from './api.js';
-import { ACT, hud, esc, fmt, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
+import { ACT, hud, esc, fmt, energyNow, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
 import { runBattle, otoPref, savasOnYukle, savasHazirla } from './combat.js';
 import { vsArkaId, vsArkaUrl, arkaAsama } from './savas-arka.js'; // 23 Kas (P23 K11.2): VS arka planı
 import { hisarOpen } from '../shared/hisar.js';
@@ -22,7 +22,7 @@ import { now, DEV } from './api.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
 import { v15Url, v15Yukle } from './p35-v15.js'; // V15 (G2): PVE afiş/küçük resim/zindan kartı/aşama rozeti (pve), VS portresi (portre); yoksa eski görsel
 import { v16Yukle } from './p35-v16.js'; // Aşama II V16: VS taraf/düşman panelleri, ganimet barı (kit paketi)
-import { sprUrl } from './karakter-png.js'; // 2B tam boy (VS sol paneli)
+import { sprUrl, sprBox } from './karakter-png.js'; // 2B tam boy (VS sol paneli)
 import { t3Mi, t3Resim } from './yaratik2d.js'; // P26 G1: Sv.45+ Savaşçı yüksek kademe görünümü
 import { vsCoefs, vsCoefTable, ilvTag } from './esya-parts.js';
 import { PV, tierBar, tierNote, bagNote, modBanner, modVsNote, modResultLine, depthRow, depthVs, seasonHead, oppTags, oppRule, dimResult, levelUpNote } from './ui-pvp.js'; // sezon, zorluk kademeleri, zindan düzeni
@@ -184,6 +184,55 @@ function vsBg(c) {
   vsArkaUrl(id).then(u => { if (u) document.querySelectorAll(`.vs2-bg[data-bg="${id}"]`).forEach(e => { e.style.backgroundImage = `url(${u})`; e.classList.add('on'); e.parentElement?.style.setProperty('--vs2-yer', `url(${new URL(u, location.href).href})`); }); }); // B3 T12 (B): aynı zemin portre kutularında net (yalnız görünüm)
   return `<div class="vs2-bg" data-bg="${id}"></div>`;
 }
+// Sefer hazırlığı. Kimlik, düşman ve ödül listesi aynı gerçek aşamadan gelir.
+function stageFigure(me) {
+  if (!S.char) return vsArt(me, true);
+  const race = S.char.race || S.faction, cls = S.char.cls || me.cls;
+  const sex = (S.char.look?.gender ?? S.char.gender) === 'f' ? 'f' : 'm';
+  const src = sprUrl(race, cls, sex);
+  if (!src) return vsArt(me, true);
+  const [x,y,r,b] = sprBox(race, cls, sex) || [0,0,512,768];
+  return `<figure style="--sw:${r-x};--sh:${b-y};--x:${-100*x/512}%;--y:${-100*y/768}%">
+    <img src="${src}" draggable="false" alt="${esc(CLASSES[cls].name)}">
+  </figure>`;
+}
+ACT.stageDetails = () => {
+  if (!VS?.args?.stage) return;
+  VS.details = !VS.details;
+  redraw();
+};
+function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foeSub}) {
+  const side = (who,art,name,meta,u,score) => `<article class="duel-card ${who}">
+    <div class="duel-art">${art}</div>
+    <b class="duel-name">${name}</b><span class="duel-meta">${meta}</span>${vsStat(u, score)}
+  </article>`;
+  const detail = `<div class="duel-facts">
+    <section><h3>Savaş koşulları</h3>${(c.rules || []).map(t=>`<p>${t}</p>`).join('')}
+      ${c.desc ? `<p>${c.desc}</p>` : ''}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
+    <section><h3>Dalgalar</h3>${c.waves.map(waveCard).join('')}${gnm}</section>
+  </div>`;
+  return `<div class="stage-brief">${vsBg(c)}
+    <header class="duel-top">
+      <button data-a="vsBack">‹ <span>Geri</span></button>
+      <h2><span>Savaş hazırlığı</span> · <span>${esc(c.title)}</span></h2>
+      <span>${ri('energy')} ${energyNow().e}/${ENERGY.max}</span>
+    </header>
+    ${c.details ? detail : `<div class="duel">
+      ${side('player',stageFigure(me),meName,meSub,me,pw)}
+      <div class="duel-mid"><b translate="no">VS</b>
+        <button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${c.auto}">Oto${c.auto ? ' ✓' : ''}</button>
+        ${c.sweep ? '<button data-a="sweep" data-n="5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">×10</button>' : ''}
+      </div>
+      ${side('enemy',vsArt(foe),foeName,foeSub+elChips(foe),foe,fpw)}
+    </div>`}
+    <footer class="duel-actions">
+      <button data-a="vsForm">Karakter</button>
+      <button data-a="stageDetails" aria-expanded="${!!c.details}">${c.details ? 'Savaş hazırlığı' : 'Ayrıntılar'}</button>
+      <button class="btn vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Savaşa başla'} ${ri('energy')} ${c.energy}</button>
+      ${hv?.serit || ''}${hv?.btn || ''}
+    </footer>
+  </div>`;
+}
 function renderVs() {
   const c = VS, left = vsLeft(), me = left[0];
   const pw = left.reduce((a, u) => a + power(u), 0);
@@ -194,6 +243,9 @@ function renderVs() {
   const krAlt = mine && !!c.waves; // B3 Tur 14 (yalnız yerleşim): Karakter düğmesi portrenin üstünden alt satıra, Başla'nın yanına (44 px)
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
+  if (c.args?.stage && mine && me && foe) {
+    return stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foeSub});
+  }
   return `<div class="vs vs2">${vsBg(c)}<div class="vside a"><div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span></div><div class="vs2-gv">${vsArt(me, mine)}${others}</div><div class="vs2-yan">${vsStat(me, pw)}${mine && !krAlt ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div></div>
     <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}<div class="vs2-mod">${c.sweep ? `<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>` : ''}<button class="btn vs2-b2 ${VS.auto ? 'on' : ''}" data-a="vsAuto" aria-pressed="${VS.auto}">Oto${VS.auto ? ' ✓' : ''}</button></div></div>
     <div class="vside b${c.args?.mode === 'well' ? ' avci' : ''}"><div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span></div><div class="vs2-gv">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}</div>${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}<div class="vs2-yan">${vsStat(foe, fpw)}</div></div></div>
