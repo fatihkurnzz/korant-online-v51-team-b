@@ -415,8 +415,50 @@ function titlesHtml() {
     <p>${cur0 && achOf(cur0) ? `Seçili: ${achTag(cur0)} <button class="btn sm" data-a="titleSet" data-id="">Kaldır</button>` : own.length ? 'Henüz unvan seçmedin. Aşağıdan birine dokun.' : 'Henüz unvanın yok. Bir başarımın ilk kademesini tamamlayınca unvanı açılır.'}</p>
     <div class="tgrid">${own.map(A => `<button class="tbtn ${cur0 === A.id ? 'on' : ''}" data-a="titleSet" data-id="${A.id}"><b>${A.title}</b><small>${A.name}</small></button>`).join('')}${rest.map(A => `<button class="tbtn lock" data-a="titleLock" data-id="${A.id}"><b>${A.title}</b><small>${A.text(A.tiers[0])}</small></button>`).join('')}</div>`;
 }
-hooks.titlesHtml = titlesHtml; // Aşama 5: Karakter penceresinin Unvan sekmesi de aynı görünümü kullanır
-ACT.titleSet = async d => { const r = await run('title.set', { id: d.id || null }); if (r) { toast(r.title ? `Unvanın: ${achOf(r.title).title}` : 'Unvan kaldırıldı.'); redraw(); } };
+// R023. Karakter sekmesi açık kalır. Kazanılmış kademeler unvan değiştirilince sıfırlanmaz.
+ACT.titlePicker = () => {
+  const current = S.ach.title, bonus = achBonus(S);
+  const rows = ACH.map(A => ({ A, held: achHeld(S, A.id) }));
+  const rank = ({ A, held }) => A.id === current ? 0 : held ? 1 : 2;
+  rows.sort((a,b) => rank(a) - rank(b));
+  const titles = rows.map(({ A, held }) => {
+    const active = A.id === current;
+    const goal = A.text(A.tiers[0]);
+    const progress = (A.title === A.name ? ACH_STAT[A.stat] : A.name) + " · " + held + "/" + A.tiers.length;
+    return `<button class="badge-choice ${active ? 'worn' : held ? 'earned' : 'sealed'}"
+      data-a="${held ? 'titleSet' : 'titleLock'}" data-id="${active ? '' : A.id}"
+      ${held ? 'aria-pressed="' + active + '"' : ''}>
+      <b>${esc(A.title)}</b><span>${held ? esc(progress) : esc(goal)}</span>
+      <strong>${active ? 'Kaldır' : held ? 'Kuşan' : 'Kilitli'}</strong></button>`;
+  }).join('');
+  const summary = current && achOf(current) ? achOf(current).title : rows.some(row => row.held) ? 'Unvan seçilmedi' : 'İlk kademede unvan açılır';
+  showModal(`<div class="badge-top"><b role="heading" aria-level="2">Unvan Seçimi</b><span role="status">${esc(summary)}</span></div>
+    <div class="badge-roll" aria-label="Unvanlar" tabindex="0">${titles}</div>
+    <div class="badge-bonus" hidden><h3>Kalıcı bonuslar</h3>
+      ${Object.keys(ACH_STAT).map(k => `<p class="badge-score"><b>${esc(ACH_STAT[k])}</b><span>${bonus.steps[k]} kademe</span><strong>+${stepPct(Math.min(ACH_CAP_STEPS, bonus.steps[k]))}</strong></p>`).join('')}
+      <p>Her başarım kademesi ilgili niteliğe +${stepPct(1)} ekler. Her nitelik için sınır +${stepPct(ACH_CAP_STEPS)}.</p>
+      <p>Bonuslar unvan seçimine bağlı olmadan tüm ekibine uygulanır. Seçtiğin unvan profilinde, oyuncu kartında, sohbette ve sıralamada görünür.</p>
+    </div>
+    <div class="badge-controls"><button data-a="badgeBonus" aria-expanded="false">Bonuslar</button>
+      <button data-a="closeModal">Kapat</button></div>`, 'badge-picker');
+};
+ACT.badgeBonus = () => {
+  const box = modal.querySelector('.badge-picker');
+  if (!box) return;
+  const bonus = box.querySelector('.badge-bonus'), toggle = box.querySelector('[data-a=badgeBonus]');
+  bonus.hidden = !bonus.hidden;
+  box.querySelector('.badge-roll').hidden = !bonus.hidden;
+  toggle.setAttribute('aria-expanded', String(!bonus.hidden));
+  toggle.textContent = bonus.hidden ? 'Bonuslar' : 'Unvanlar';
+};
+ACT.titleSet = async d => {
+  const box = modal.querySelector('.badge-picker');
+  const r = await run('title.set', { id: d.id || null });
+  if (!r) return;
+  toast(r.title ? `Unvanın: ${achOf(r.title).title}` : 'Unvan kaldırıldı.');
+  redraw();
+  if (box?.isConnected) ACT.titlePicker();
+};
 ACT.titleLock = d => { const A = achOf(d.id); if (A) toast(`${A.title}: ${A.text(A.tiers[0])}.`); };
 
 // Profil penceresi (ui-hub.js): seçili unvan ve Unvan düğmesi eklenir

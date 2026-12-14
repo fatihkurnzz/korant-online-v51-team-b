@@ -19,15 +19,16 @@ import { ytView } from './ui-yetenek.js'; // 19 Kas gece: yetenek ağacı görü
 const PV = { sub: 'eq', slot: null, sk: {} }; // sub: açık bölüm · sk: yetenek görünümü ('tree' ağaçlar · 'path' uzmanlık yolu)
 export const HID = () => mainId(S); // karakterin tek kahramanı
 const nameOf = () => S.name;
-const SUBS = ['eq', 'skill', 'stat', 'unvan'];
+const SUBS = ['eq', 'skill', 'stat'];
 const subTabs = hid => { const sp = statPointsFree(S, hid), kp = skillPointsFree(S, hid);
-  return [{ id: 'eq', label: 'Karakter', small: 'Ekipman, nitelik, envanter', icon: 'party', dot: sp > 0 }, { id: 'skill', label: `Yetenek${kp ? ` (${kp})` : ''}`, small: pathPending(hid) ? 'Yol seçilmedi' : 'Ağaç ve yol', icon: 'skills', dot: kp > 0 }, { id: 'unvan', label: 'Unvan', small: 'Başarım unvanları', icon: 'crown' }]; }; // Aşama 5: Unvan sekmesi (ui-kalicilik.js titlesHtml) // 19 Kas gece: Nitelik bölümü Karakter görünümüne katıldı (sekme 'stat' de Karakter'i açar) };
+  return [{ id: 'eq', label: 'Karakter', small: 'Ekipman, nitelik, envanter', icon: 'party', dot: sp > 0 }, { id: 'skill', label: `Yetenek${kp ? ` (${kp})` : ''}`, small: pathPending(hid) ? 'Yol seçilmedi' : 'Ağaç ve yol', icon: 'skills', dot: kp > 0 }, { id: 'unvan', openAction: 'titlePicker', label: 'Unvan', small: 'Başarım unvanları', icon: 'crown' }]; }; // Aşama 5: Unvan sekmesi (ui-kalicilik.js titlesHtml) // 19 Kas gece: Nitelik bölümü Karakter görünümüne katıldı (sekme 'stat' de Karakter'i açar) };
 // d.tab: açılacak bölüm (eq · skill · stat · mst); verilmezse en son bakılan · d.back: geri düğmesinin işlemi
 ACT.party = d => {
   const tab = d?.tab === 'mst' ? 'eq' : SUBS.includes(d?.tab) ? d.tab : SUBS.includes(PV.sub) ? PV.sub : 'eq';
   PV.sub = tab;
   openWin({ title: 'Karakter', tab: tab === 'stat' ? 'eq' : tab, tabs: subTabs(HID()), tabsFn: () => subTabs(HID()), back: (typeof d?.back === 'string' && d.back) || undefined, render: renderParty, onTab: t => { PV.slot = null; PV.sub = t; winTitle(t); } });
   winTitle(tab);
+  if (d?.tab === 'unvan') ACT.titlePicker();
 };
 // Pencere başlığı sekmeye göre: Karakter / Yetenek / Ustalık / Unvan (pencere kimliği ve sekme çubuğu 'Karakter' olarak kalır)
 const SUB_TITLE = { eq: 'Karakter ve Çanta', stat: 'Karakter ve Çanta', skill: 'Yetenek ve uzmanlık', unvan: 'Unvan' };
@@ -55,13 +56,7 @@ function renderParty(tab) {
   const hid = HID();
   if (!S.heroes[hid]) return '<p class="mut">Karakter bulunamadı.</p>';
   if (SUBS.includes(tab)) PV.sub = tab;
-  const C = CLASSES[clsOf(S, hid)];
-  // 19 Kas: karakter değiştirme kalktı; başlık kahraman şeridi (ad, sınıf ve uzmanlık, seviye, güç, eşya seviyesi)
-  const st0 = heroStats(S, hid), P0 = pathOf(S.heroes[hid]), CI = { warrior: 'atk', rogue: 'crit', priest: 'hp', mage: 'mag' }[clsOf(S, hid)] || 'atk';
-  const head = `<div class="chx-band"><span class="chx-crest">${ri(CI)}</span><div class="chx-id"><small>${esc(C.name)}${P0 && PATHS[P0] ? ` · ${esc(PATHS[P0].role)}` : ''}</small><b>${esc(S.name)}</b></div>
-    <div class="chx-pills"><span><small>Seviye</small><b>${S.lvl}</b></span><span><small>Güç</small><b>${fmt(power(st0))}</b></span><span><small>Eşya Sv.</small><b>${heroItemLevel(S, hid)}</b></span></div></div>`;
   if (PV.sub === 'skill') return (PV.sk[hid] || (pathPending(hid) ? 'path' : 'tree')) === 'tree' ? ytView(hid) : partySkill(hid);
-  if (PV.sub === 'unvan') return `<div class="chx chx-unvan">${head}${hooks.titlesHtml?.() || ''}</div>`;
   return kxView(hid); // eski görünüm (doll + partyEq/partyStat) yedek olarak duruyor
 }
 // Zırh seti bonusları (items.js): giyilen parça sayısı, açık ve kapalı eşikler
