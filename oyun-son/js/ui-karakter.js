@@ -6,38 +6,23 @@ import { heroBust } from './astra.js';
 //                                 beard, body, height } (roster.js normLook + shared/gorunus.js tabloları)
 //   başarıda: charCreated(id)   → karakter seçme ekranı yeni karakter seçili açılır (dışa aktarılır)
 //   ACT.charSelect()            → karakter seçme ekranı · ACT.charSwitch() → oyundan seçme ekranına dönüş
-// Ekran: tam ekran ırk sahnesi (karakter-sahne.js: boyalı arka plan, kürsü, ışık) ortada seçili kahraman; solda karakter
-// kartları (boş yer = "Yeni karakter"), sağda ad levhası ve "Oyuna gir". Kart değişince sahne yeniden kurulmaz (yalnızca
-// kahraman değişir); ırk değişirse kısa bir karartmayla yeni sahne kurulur.
-// Görünüş 3B modele gorunus.js ile uygulanır: seçme ekranında kartın görünüşü (unit.charLook), oyunda seçili karakterin
-// kahramanı (setLookSource → S.char; skinned.js createSkinned bağlar).
+// R003. Seçili kahraman ve kartlar aynı hesabı, halkı ve cinsiyeti kullanır.
 import { S, ACC, act, LOCAL } from './api.js';
-import { ACT, $, hud, esc, toast, run, closeModal, closeWin, heroImg, DEF_W, hooks } from './ui-core.js';
-import { CLASSES, FACTIONS, GAME, capitalOf } from '../shared/content.js';
+import { ACT, $, hud, esc, toast, run, closeModal, closeWin, hooks } from './ui-core.js';
+import { CLASSES, FACTIONS, PRIEST_NAME, capitalOf } from '../shared/content.js';
 import { CHAR } from '../shared/roster.js';
-import { camRig, camera, setShift, setHfov } from './engine3d.js';
+import { setShift, setHfov } from './engine3d.js';
 import { clearScene, setUpdater } from './world.js';
-import { unitLook, hideBattleUI } from './combat.js';
+import { hideBattleUI } from './combat.js';
 import { hideTown } from './town.js';
 import { hideChatBar } from './ui-social.js';
-import { serverTag, serverEmblem } from './ui-sunucu.js';
 import { playFragman } from './ui-fragman.js';
 import { showHub } from './ui-hub.js';
-import { setLookSource, PLACEHOLDER } from './gorunus.js';
+import { setLookSource } from './gorunus.js';
 import { stageRace, stageHero, stageClose } from './karakter-sahne.js';
-import { IC } from './svg-veri.js'; // eski karakter-simge.js (DOSYA_SINIRI.md)
-import { sprUrl, sprBox, yuzUrl } from './karakter-png.js'; // 22 Kas gece: GPT 'VAHRAN Claude Devir' 2B tam boy + yüz portreleri
+import { sprUrl, sprBox, yuzUrl } from './karakter-png.js';
 import { onView } from './orient.js';
-import { v15Yukle } from './p35-v15.js'; // B3 G4 V15: bilgi levhası (olustur paketi)
-import { v16Yukle } from './p35-v16.js'; // Aşama II V16: kaide, arma (ortak paketi)
-import { GIRIS as P23 } from './p23-giris-png.js'; // tools/dosya/veri_birlestir.mjs (DOSYA_SINIRI.md, PERFORMANS.md); // 23 Kas P23: A1 işaret, A2 zemin mührü, A3 başlık levhası (tools/p23-giris-paketle.py; ~93 KB, bu yüzden statik)
-
-/** P23 karakter ekranı bayrağı (html.p23; ?p23=0 ya da localStorage dd_p23=0 ile kapanır, eski görünüş döner). */
-export const p23On = () => document.documentElement.classList.contains('p23');
-/** P23 paket görseli (data: URL). Anahtarlar: isaret, levha-sancak|ocak, muhur-sancak|ocak. */
-export const p23Img = k => (P23[k] ? 'data:image/webp;base64,' + P23[k] : '');
-/** Ayak çizgisi/boy (N1 ölçü §3, 880×406 tuvalinde): ayak y=313 (%77,1), boy 256 (%63); dar ekranda (≤760) boy %58. */
-export const p23Fit = (H, W) => ({ foot: H * 0.771, top: H * 0.771 - H * (W <= 760 ? 0.58 : 0.63) });
+import { v16Yukle } from './p35-v16.js';
 
 setLookSource(() => (S?.char ? { ...S.char, name: S.char.name || S.name } : null)); // oyundaki kahraman: seçili karakterin görünüşü
 
@@ -47,28 +32,28 @@ let SEL = null; // seçili kart kimliği
 let box = null; // seçme ekranının kabı
 const cards = () => ACC?.chars || [];
 const max = () => ACC?.max || CHAR.slots;
-const unitOf = c => ({ key: 'h0', cls: c.cls, faction: c.race, wm: DEF_W[c.cls], name: '', lvl: c.lvl, ...(c.look?.race ? { charLook: { ...c.look, cls: c.cls, race: c.race } } : {}) });
-
-// Irk sahnesi (boyalı arka plan, karakter-sahne.js) + ortada seçili karakterin 2B tam boy görseli (22 Kas gece; önceki 3B
-// geçici model kaldırıldı — oyundaki 3B kahraman değişmedi). Görsel ırk + sınıf + cinsiyete göre; yüz/saç seçimini göstermez.
-const gOf = c => (c?.look?.gender === 'f' ? 'f' : 'm');
+const gOf = c => (c.look?.gender ?? c.gender) === 'f' ? 'f' : 'm';
 function stage(c, first) {
   if (first) { hud.hidden = true; closeWin(true); closeModal(); hideTown(); hideChatBar(); hideBattleUI(); clearScene(); }
   setShift(0, 0.02); setHfov(46); setMood(c.race); setUpdater(null);
   stageRace(c.race); stageHero(null);
-  const im = box?.querySelector('#kshero img'), u = sprUrl(c.race, c.cls, gOf(c));
-  if (im && im.getAttribute('src') !== u) { im.classList.remove('swap'); void im.offsetWidth; im.src = u || ''; im.classList.add('swap'); }
-  const sl = box?.querySelector('.p23-seal img'), su = p23Img('muhur-' + c.race); if (sl && sl.getAttribute('src') !== su) sl.src = su; if (sl) sl.dataset.r = c.race;
+  box.dataset.race = c.race;
+  box.querySelector('#tkenter b').textContent = c.name;
+  const im = box.querySelector('#kshero img'), src = sprUrl(c.race, c.cls, gOf(c));
+  if (im.getAttribute('src') !== src) {
+    im.classList.remove('swap'); im.src = src || ''; void im.offsetWidth; im.classList.add('swap');
+  }
   placeHero(c);
 }
-// Ayak hizası: görünür alt sınır ortak ayak çizgisinde, görünür yükseklik eşit (oluşturma ekranıyla aynı kural)
 function placeHero(c = cards().find(x => x.id === SEL)) {
-  const h = box?.querySelector('#kshero'); if (!h || !c || !box.offsetWidth) return;
-  const W = box.offsetWidth, H = box.offsetHeight, bx = sprBox(c.race, c.cls, gOf(c)) || [0, 0, 512, 768];
-  const u = Math.min(H / 406, W / 880);
-  let { foot, top } = p23On() ? p23Fit(H, W) : { foot: H * 0.86, top: H * 0.1 };
-  let s = (foot - top) / (bx[3] - bx[1]); s = Math.min(s, Math.max(120, W - 2 * 255 * u) / (bx[2] - bx[0]));
-  h.style.cssText = `width:${512 * s}px;height:${768 * s}px;left:${W * 0.5 - ((bx[0] + bx[2]) / 2) * s}px;top:${foot - bx[3] * s}px`;
+  const figure = box?.querySelector('#kshero');
+  if (!figure || !c || !box.offsetWidth) return;
+  const w = box.offsetWidth, h = box.offsetHeight;
+  const right = box.querySelector('section').offsetLeft, cx = Math.min(w * .38, right * .61);
+  const bx = sprBox(c.race, c.cls, gOf(c)) || [0, 0, 512, 768];
+  const foot = h * .835, top = Math.max(46, h * .15);
+  const s = Math.min((foot - top) / (bx[3] - bx[1]), 1.92 * (right - cx) / (bx[2] - bx[0]));
+  figure.style.cssText = `width:${512 * s}px;height:${768 * s}px;left:${cx - (bx[0] + bx[2]) * s / 2}px;top:${foot - bx[3] * s}px`;
 }
 let offView = null;
 export const closeSel = () => { offView?.(); offView = null; box?.remove(); box = null; };
@@ -83,56 +68,62 @@ ACT.charSelect = async d => {
   drawSel();
   stage(cards().find(x => x.id === SEL), true);
 };
-const card = (x, i) => x
-  ? `<button class="ks-card ${x.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(x.id)}" data-race="${x.race}" style="--fc:${FACTIONS[x.race]?.color || '#888'};--i:${i}">
-      <span class="ks-pt ks-yuz"><img src="${heroBust(x.race, x.cls, gOf(x)) || yuzUrl(x.race, gOf(x), x.look?.face) || ''}" alt="" draggable="false"></span>
-      <span class="ks-info"><b translate="no">${esc(x.name)}</b><small><i class="ks-ri">${IC[x.race] || ''}</i>${RACE[x.race] || ''} · ${CLASSES[x.cls]?.name || ''}</small>${x.clan ? `<small class="ks-clan">${esc(x.clan)}</small>` : ''}</span>
-      <span class="ks-lv"><small>Sv.</small><b>${x.lvl}</b></span></button>`
-  : `<button class="ks-card ks-new" data-a="charCreate" style="--i:${i}"><span class="ks-plus"><i></i></span><span class="ks-info"><b>Yeni karakter</b><small>Boş yer</small></span></button>`;
-function plate(c) {
-  const C = CLASSES[c.cls] || {};
-  return `<div class="ks-pl-race"><i class="ks-ri">${IC[c.race] || ''}</i><span>${RACE[c.race] || ''}</span><em>${FACTIONS[c.race]?.name || ''}</em></div>
-    <b class="ks-name" translate="no">${esc(c.name)}</b>
-    <div class="ks-orn" aria-hidden="true"><i></i></div>
-    <div class="ks-pl-cls"><i class="ks-ci" data-c="${c.cls}">${IC[c.cls] || ''}</i><span>${C.name || ''}</span></div>
-    ${C.role ? `<small class="ks-role">${C.role}</small>` : ''}
-    <div class="ks-pl-meta"><span>Seviye <em>${c.lvl}</em></span>${c.clan ? `<span>${esc(c.clan)}</span>` : ''}</div>`;
+function card(c) {
+  if (!c) return `<button class="ks-card ks-new" data-a="charCreate">
+    <b><span aria-hidden="true">＋</span> <span>Boş karakter yuvası</span></b><small>Yeni karakter</small></button>`;
+  const cls = CLASSES[c.cls], title = c.cls === 'priest' ? PRIEST_NAME[c.race] : cls?.name;
+  const portrait = heroBust(c.race, c.cls, gOf(c)) || yuzUrl(c.race, gOf(c), c.look?.face);
+  return `<button class="ks-card ${c.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(c.id)}"
+      data-race="${c.race}" aria-pressed="${c.id === SEL}">
+    <span class="company-portrait"><img src="${portrait || ''}" alt="" draggable="false"></span>
+    <span class="company-details">
+      <b translate="no">${esc(c.name)}</b>
+      <small><span>Sv.</span> ${c.lvl} <span>${esc(title || '')}</span> · ${FACTIONS[c.race]?.name || ''} · <span>${RACE[c.race] || ''}</span></small>
+      ${c.clan ? `<small translate="no">${esc(c.clan)}</small>` : ''}
+      <small class="company-role">${esc(cls?.role || '')}</small>
+    </span></button>`;
 }
 function drawSel() {
-  closeSel(); v15Yukle('olustur'); v16Yukle('ortak');
-  box = document.createElement('div');
-  box.id = 'tksel'; box.className = 'ks';
-  box.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && box?.contains(b) && !b.disabled) { ACT[b.dataset.a]?.(b.dataset, b); hooks.sfx?.('tap', b.dataset.a); } }); // ui-core yalnızca hud/win/modal/chatbar'ı dinler
-  const list = cards(), c = list.find(x => x.id === SEL), slots = Array.from({ length: max() }, (_, i) => list[i] || null);
-  box.dataset.race = c?.race || 'sancak';
-  box.innerHTML = `<div class="ks-shade" aria-hidden="true"></div>${p23On() ? '<div class="p23-seal" aria-hidden="true"><i></i><img alt="" draggable="false"></div>' : ''}<div class="ks-hero" id="kshero" aria-hidden="true"><img alt="" draggable="false"></div>
-    <header class="ks-top"><span class="ks-brand">${p23On() ? `<img class="ks-crest ks-mark" src="${p23Img('isaret')}" alt="" draggable="false">` : serverEmblem('srv-emb ks-crest')}<span><b>${GAME.name}</b></span></span><span class="ks-sp"></span>
-      <span class="ks-count">Karakterler <em>${list.length}/${max()}</em></span></header>
-    <nav class="ks-list">${slots.map(card).join('')}</nav>
-    <section class="ks-plate" id="ksplate">${c ? plate(c) : ''}</section>
-    <button class="ks-enter" data-a="tkEnter" id="tkenter" ${c ? '' : 'disabled'}><span>Oyuna gir</span></button>
-    ${LOCAL ? '<p class="ks-local">Karakterler bu cihazda saklanır.</p>' : ''}
-    <div class="ks-veil" aria-hidden="true"></div>`;
-  document.body.appendChild(box);
-  offView = onView(() => requestAnimationFrame(() => placeHero()));
-  requestAnimationFrame(() => box?.classList.add('in'));
+  closeSel(); v16Yukle('ortak');
+  const view = box = document.createElement('div');
+  view.id = 'tksel'; view.className = 'company';
+  view.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (!b || !view.contains(b) || view !== box || b.disabled || view.inert) return;
+    hooks.sfx?.('tap', b.dataset.a);
+    ACT[b.dataset.a]?.(b.dataset, b);
+  });
+  const list = cards(), slots = Array.from({ length: max() }, (_, i) => list[i] || null);
+  view.innerHTML = `<div id="kshero" class="origin-figure" aria-hidden="true"><img alt="" draggable="false"></div>
+    <header><i aria-hidden="true"></i><h1>Karakter seçimi</h1><span><span>Karakterler</span> · ${max()}</span></header>
+    <section>
+      <h2><span>Karakter yuvaları</span> (${list.length} / ${max()})</h2>
+      <nav>${slots.map(card).join('')}</nav>
+    </section>
+    <button data-a="tkEnter" id="tkenter"><span>Oyuna gir</span> — <b translate="no"></b></button>
+    ${LOCAL ? '<p>Karakterler bu cihazda saklanır.</p>' : ''}`;
+  const game = document.getElementById('game');
+  if (game) game.insertBefore(view, document.getElementById('win')); else document.body.appendChild(view);
+  offView = onView(() => requestAnimationFrame(() => { if (box === view) placeHero(); }));
 }
-// Kart seçimi: DOM yeniden kurulmaz (geçişler yumuşak kalsın); ırk değişirse kısa karartma ardından yeni sahne
 ACT.tkPick = d => {
-  if (SEL === d.id || !box) return;
-  const c = cards().find(x => x.id === d.id); if (!c) return;
-  const prev = cards().find(x => x.id === SEL); SEL = d.id;
-  box.querySelectorAll('.ks-card[data-id]').forEach(b => b.classList.toggle('on', b.dataset.id === SEL));
-  const pl = $('#ksplate'); if (pl) { pl.classList.remove('swap'); void pl.offsetWidth; pl.innerHTML = plate(c); pl.classList.add('swap'); }
-  if (prev?.race !== c.race) {
-    box.classList.add('veil'); box.dataset.race = c.race;
-    setTimeout(() => { if (!box || SEL !== c.id) return; stage(c); requestAnimationFrame(() => box?.classList.remove('veil')); }, 180);
-  } else stage(c);
+  if (SEL === d.id || !box || box.inert) return;
+  const c = cards().find(x => x.id === d.id);
+  if (!c) return;
+  SEL = c.id;
+  for (const button of box.querySelectorAll('[data-id]')) {
+    const selected = button.dataset.id === SEL;
+    button.classList.toggle('on', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+  stage(c);
 };
 ACT.tkEnter = async () => {
-  const b = $('#tkenter'); if (b) b.disabled = true;
+  const b = $('#tkenter');
+  if (!box || box.inert || !b || b.disabled) return;
+  box.inert = true; b.disabled = true;
   const r = await run('char.select', { id: SEL });
-  if (!r || !S) { if (b) b.disabled = false; return; }
+  if (!r || !S) { if (box) box.inert = false; b.disabled = false; return; }
   closeSel(); stageClose(); setUpdater(null);
   if (S.battle) { const r = await run('battle.abandon', { id: S.battle.id }); if (r) toast('Yarım kalan savaş kapatıldı.'); }
   const fresh = !S.tut?.end && !(S.stats?.battles > 0); // yeni karakter: fragman, sonra başkent

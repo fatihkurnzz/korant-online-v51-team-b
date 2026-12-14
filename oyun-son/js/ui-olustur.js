@@ -95,7 +95,8 @@ function open() {
   redraw(); checkName();
   formYukle().then(() => { if (V.box === b && b.isConnected) { stageRace(CR.race, true); placeHero(); } });
   V.offView = onView(() => requestAnimationFrame(() => {
-    placeHero();
+    if (V.box !== b) return;
+    placeName(); placeHero();
     b.querySelectorAll('[data-o=color][aria-checked=true]').forEach(showColor);
   }));
   requestAnimationFrame(() => V.box?.classList.add('in'));
@@ -106,11 +107,16 @@ function close() {
 }
 const redraw = () => {
   hero(); drawL(); drawClasses(); options();
-  const name = V.box.querySelector('.origin-name');
-  const slot = CR.race === 'ocak' ? V.box.querySelector('.origin-appearance .origin-scroll') : V.box;
-  if (slot !== name.parentNode) slot.appendChild(name);
+  placeName();
   for (const body of V.box.querySelectorAll('.origin-scroll')) body.scrollTop = 0;
 };
+function placeName() {
+  const name = V.box.querySelector('.origin-name');
+  const compact = V.box.offsetHeight < 600;
+  V.box.classList.toggle('origin-compact',compact);
+  const slot = CR.race === 'ocak' && !compact ? V.box.querySelector('.origin-appearance .origin-scroll') : V.box;
+  if (slot !== name.parentNode) slot.appendChild(name);
+}
 
 function onClick(e) {
   const b = e.target.closest('[data-o]'); if (V.busy || !b || !V.box?.contains(b) || b.disabled) return;

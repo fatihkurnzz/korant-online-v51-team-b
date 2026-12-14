@@ -1528,35 +1528,61 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
 }
 
-@layer astra {
- html.r4-astra #tksel.ks {container-type:size}
- html.r4-astra #tksel .ks-list {width:min(32cqw,clamp(205px,29cqw,560px))!important;left:max(var(--pad-l),1.6cqw)!important}
- html.r4-astra #tksel .ks-list .ks-card {
-  width:100%!important;min-height:54px!important;height:clamp(56px,14cqh,142px)!important;
-  gap:clamp(4px,.72cqw,15px)!important;padding:0 4px!important;
-  border:6px solid transparent!important;border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 10px!important;
-  background:var(--a-ui_halk_panel_center_tile_512) center/300px!important;
-  box-shadow:0 3px 7px #0008!important;clip-path:none!important
- }
- html.r4-astra #tksel .ks-card.on {border-image-source:var(--r-buton_secili_basili_v12_9slice)!important;transform:none!important}
- html.r4-astra #tksel .ks-card :is(.ks-pt,.ks-plus) {width:clamp(32px,5cqw,88px)!important;height:clamp(32px,5cqw,88px)!important}
- html.r4-astra #tksel .ks-card .ks-info b {font-size:clamp(11px,1.45cqw,29px)!important;letter-spacing:.02em!important}
- html.r4-astra #tksel .ks-card .ks-info small {font-size:clamp(11px,1.27cqw,24px)!important}
- html.r4-astra #tksel .ks-plate {
-  width:min(var(--pw),32cqw)!important;background:var(--a-ui_halk_panel_center_tile_512) center/320px!important;
-  border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 14px!important
- }
- html.r4-astra #tksel .ks-enter {
-  width:calc(min(var(--pw),32cqw) - 28px)!important;background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
-  border:none!important;clip-path:none!important;box-shadow:none!important;font-size:clamp(14px,1.94cqw,30px)!important
- }
- html.r4-astra #tksel .ks-enter:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
- html.r4-astra #tksel .ks-count {background:var(--a-ui_halk_counter_pill) center/100% 100% no-repeat!important;border:none!important}
- @container (width < 685px) {
-  html.r4-astra #tksel .ks-card .ks-info b {letter-spacing:0!important}
-  html.r4-astra #tksel .ks-card .ks-lv {width:26px!important}
-  html.r4-astra #tksel .ks-plate .ks-name {font-size:clamp(16px,3.1cqw,21px)!important;letter-spacing:.02em!important}
- }
+/* R003. Sağdaki üç yuva aynı kahraman sahnesini yönetir. */
+#tksel.company header {
+ display:flex;align-items:center;gap:1.3cqw;position:absolute;inset:0 0 auto;height:max(42px,7.3cqh);
+ background:linear-gradient(#171822,#0c0d13);border-block:3px ridge #936d3f;
+ padding:0 max(2cqw,var(--sar,0px)) 0 max(3cqw,var(--sal,0px))
+}
+#tksel.company header i {width:max(30px,3.3cqw);height:92%;background:var(--v16-arma-sancak) center/contain no-repeat}
+#tksel.company[data-race=ocak] header i {background-image:var(--v16-arma-ocak)}
+#tksel.company h1,#tksel.company h2 {font:700 max(14px,1.63cqw)/1.12 var(--serif);text-transform:uppercase;color:#f5d294;margin:0}
+#tksel.company header>span {margin-left:auto;border:1px solid #bf9653;border-radius:2em;padding:.8cqh 1.2cqw;font-size:max(11px,1.12cqw)}
+#tksel.company section {
+ position:absolute;top:max(49px,12.3cqh);right:max(3cqw,var(--sar,0px));bottom:max(58px,16.6cqh);width:36cqw;
+ background:linear-gradient(110deg,#111420fa,#090b14fc);border:2px ridge #dcab57;box-shadow:0 0 0 1px #170d08,0 6px 15px #0705049c;
+ display:flex;flex-direction:column;border-radius:9px;padding:0 1.84cqw 2cqh
+}
+#tksel.company h2 {display:flex;align-items:center;justify-content:center;gap:.4em;height:max(28px,8.65cqh);flex:none;font-size:max(12px,1.36cqw)}
+#tksel.company nav {display:grid;grid-auto-rows:minmax(max(62px,16cqh),auto);gap:2.4cqh;overflow:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#997147 #0c0e17}
+#tksel.company .ks-card {
+ display:grid;grid-template-columns:auto minmax(0,1fr);width:100%;height:auto;gap:1.1cqw;padding:1cqw;align-items:center;
+ background:linear-gradient(105deg,#111523,#141420);border:1px solid #a8864d;border-radius:6px;
+ box-shadow:inset 0 0 0 2px #13121b;clip-path:none;transform:none;letter-spacing:normal;opacity:1;
+ text-align:left;transition:background-color .15s,border-color .15s;touch-action:pan-y;white-space:normal
+}
+#tksel.company .ks-card::before,#tksel.company .ks-card::after {content:none}
+#tksel.company .ks-card.on {border-color:#ffe199;background:#1e2538;box-shadow:inset 0 0 0 2px #836337}
+#tksel.company .ks-card.on[data-race=ocak] {background:#2a171c}
+#tksel.company .company-portrait {
+ display:block;overflow:hidden;aspect-ratio:1;width:min(7cqw,12.5cqh);border:2px ridge #b99258;background:#090b12;
+ border-radius:5px;box-shadow:0 1px 4px #000
+}
+#tksel.company .company-portrait img {display:block;width:100%;height:100%;object-fit:contain}
+#tksel.company .company-details {min-width:0;display:grid;align-content:center;gap:.65cqh;overflow-wrap:anywhere}
+#tksel.company .ks-card b {font:700 max(13px,1.55cqw)/1.08 var(--serif);color:#f5dfb9}
+#tksel.company .ks-card:is(.on,.ks-new) b {color:#f5cb83}
+#tksel.company .ks-card small {font:500 max(11px,1cqw)/1.18 Roboto,sans-serif;color:#e2dbd2}
+#tksel.company .ks-card .company-role {color:#c4b6a0}
+#tksel.company .ks-new {display:flex;flex-direction:column;justify-content:center;gap:1.2cqh;text-align:center}
+#tksel.company #tkenter {
+ position:absolute;right:max(4.9cqw,calc(var(--sar,0px) + 1.9cqw));bottom:max(6.3cqh,var(--sab,0px));width:32.1cqw;height:max(44px,8cqh);
+ background:linear-gradient(#c3974a,#805116 95%);color:#fff6e0;border:2px ridge #f9d082;border-radius:6px;
+ text-transform:uppercase;font:700 max(13px,1.38cqw)/1.12 var(--serif);box-shadow:0 0 0 2px #251809,0 3px 7px #0008;overflow-wrap:anywhere
+}
+#tksel.company p {position:absolute;bottom:max(1cqh,var(--sab,0px));left:max(2cqw,var(--sal,0px));margin:0;font-size:max(11px,1cqw);color:#d6c8b2;background:#06060bb0;padding:4px;border-radius:4px;max-width:46cqw}
+@container (max-height:620px) or (max-width:940px) {
+ #tksel.company section {top:max(46px,9cqh);bottom:max(55px,14cqh);width:max(39cqw,258px);right:max(1.65cqw,var(--sar,0px));padding:0 1cqw 1.2cqh}
+ #tksel.company nav {gap:1cqh;grid-auto-rows:minmax(57px,1fr);flex:1}
+ #tksel.company h2 {height:max(22px,6.3cqh)}
+ #tksel.company .ks-card {padding:3px 6px;gap:1cqw}
+ #tksel.company .company-portrait {width:clamp(42px,6cqw,12cqh)}
+ #tksel.company .company-details {gap:2px}
+ #tksel.company #tkenter {right:max(1.65cqw,var(--sar,0px));width:max(39cqw,258px);bottom:max(5px,var(--sab,0px))}
+}
+@container (max-height:365px) {
+ #tksel.company .ks-card .company-role {display:none}
+ #tksel.company .company-details small {line-height:1.05}
 }
 
 /* 05 Elentha ve R004 Kragmir. Ortak taslak, iki bağımsız yerleşim. */
@@ -1743,6 +1769,15 @@ html:not(.r4-astra) .kf-explorer {display:none}
  #olz.origin[data-race=ocak] [data-o=color] {height:8.2cqh}
  #olz.origin[data-race=ocak] [data-o=color]::before {width:min(76%,3.2cqw)}
 }
+#olz.origin-compact[data-race=ocak] .origin-name {
+ position:absolute;left:max(5cqw,var(--sal,0px));width:43cqw;bottom:max(5px,var(--sab,0px));margin:0
+}
+#olz.origin.origin-compact[data-race=ocak] button#olzgo {
+ left:auto;transform:none;right:max(5cqw,var(--sar,0px));width:40cqw;bottom:max(5px,var(--sab,0px))
+}
+#olz.origin-compact[data-race=ocak] section {bottom:max(64px,16cqh)}
+#olz.origin-compact[data-race=ocak] .origin-options {min-height:100%}
+#olz.origin-compact[data-race=ocak] .origin-back {padding-inline:2px}
 /* R001. Görsel ve ses korunur. Yükleme ile giriş aynı odak çizgisini paylaşır. */
 @layer astra {
  html #loading.ld {container-type:size}
