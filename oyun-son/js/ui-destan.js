@@ -9,6 +9,7 @@ import { FACTIONS } from '../shared/content.js';
 import { DESTAN, DESTAN_BY, chapterOpen, chapterDone, otherFaction, needsBattle } from '../shared/destan.js';
 import { startBattle } from './ui-battle.js';
 import { destanMedia } from './destan-medya.js';
+import { r4Hazir, r4Url } from './rev04.js';
 import { gorselYukle } from './sahne.js';
 
 const KIND = { battle: 'Savaş', puzzle: 'Arşiv bulmacası', trail: 'İz sürme', runes: 'Rün okuma + boss' };
@@ -21,27 +22,57 @@ const DS = { sel: 0 };
 // html.v15 yokken (?v15=0) CSS döşemeyi gizler, eski çip görünür (css/b3-g4.css V15-02 Vahran). Eşya ödülü eski çipte kalır.
 const rwTile = l => l.t === 'item' ? lootChip(l) : `<span class="chip rw dsx-rt">${ri(lootKind(l))}${riBuyuk(lootKind(l))}<span>${dropText(l)}</span></span>`;
 const dsHall = f => `interiors/${f === 'ocak' ? 'kragmir' : 'elentha'}/taht-salonu/bg.webp`;
+// Yalnız seçili bölümün çiftini getir. Hızlı seçimde önceki resim yeni bölüme yazılmaz.
+function chapterImage(id, fallback, embedded) {
+  const key = 'destan:' + id, src = r4Url(key);
+  if (!src) queueMicrotask(async () => {
+    const img = document.querySelector(`#win [data-epic="${id}"]`);
+    if (!img) return;
+    const u = await r4Hazir(key);
+    if (!img.isConnected) return;
+    if (u && r4Url(key) === u) img.src = u;
+    else if (embedded) {
+      const alt = await gorselYukle().then(m => m.url(embedded)).catch(() => '');
+      if (alt && img.isConnected) img.src = alt;
+    }
+  });
+  return `<img data-epic="${id}" src="${esc(src || fallback)}" alt="" decoding="async">`;
+}
 function listHtml() {
   const n = DESTAN.filter(c => done(c.id)).length;
   if (!DESTAN_BY[DS.sel]) DS.sel = (DESTAN.find(c => chapterOpen(S, c.id) && !done(c.id)) || DESTAN.find(c => !done(c.id)) || DESTAN[0]).id;
   const C = DESTAN_BY[DS.sel], open = chapterOpen(S, C.id), ok = done(C.id), a = destanMedia(C.id, S.faction, 'intro', ok);
-  const art = a?.type === 'file' ? `<img src="${esc(a.key)}" alt="" decoding="async">` : `<img src="${dsHall(S.faction)}" alt="" decoding="async"${a?.type === 'embedded' ? ` data-ds-key="${esc(a.key)}"` : ''}>`;
-  if (a?.type === 'embedded') queueMicrotask(() => { const img = document.querySelector('#win .dsx-art img[data-ds-key]'); if (!img) return; const key = img.dataset.dsKey;
-    gorselYukle().then(m => { const u = m?.url(key); if (u && img.isConnected && img.dataset.dsKey === key) img.src = u; }).catch(() => {}); });
-  const st = c => (done(c.id) ? ['ok', '✓', 'Tamamlandı'] : chapterOpen(S, c.id) ? ['open', '◆', 'Açık'] : ['lock', '', 'Kilitli']);
-  return `<div class="dsx"><aside class="dsx-l"><div class="ds-head"><b>VAHRAN: Tarihin Külleri</b><span class="mut">${n}/${DESTAN.length} bölüm · ${fac(S.faction)} anlatısı</span></div>
+  const art = chapterImage(C.id, a?.type === 'file' ? a.key : dsHall(S.faction), a?.type === 'embedded' ? a.key : null);
+  const neighbour = (step, label) => {
+    const next = DESTAN[DESTAN.indexOf(C) + step];
+    return `<button class="epic-step" data-a="destanSel" ${next ? `data-id="${next.id}"` : 'disabled'}>${label}</button>`;
+  };
+  const st = c => (done(c.id) ? ['ok', 'Bitti', 'Tamamlandı'] : chapterOpen(S, c.id) ? ['open', 'Açık', 'Açık'] : ['lock', 'Kilitli', 'Kilitli']);
+  return `<div class="dsx"><aside class="dsx-l"><div class="ds-head"><b>Bölümler</b><span class="mut">${n}/${DESTAN.length} bölüm · ${fac(S.faction)} anlatısı</span></div>
     <div class="dsx-list" role="listbox" aria-label="Destan bölümleri">${DESTAN.map(c => { const [k, g, lab] = st(c);
       return `<button class="dsx-it ${k}${c.id === C.id ? ' on' : ''}" data-a="destanSel" data-id="${c.id}" role="option" aria-selected="${c.id === C.id}" aria-label="${c.roman} · ${esc(c.name)} · ${lab}"><i class="dsx-rom">${c.roman}</i><b>${esc(c.name)}</b><em class="dsx-st" aria-hidden="true">${g}</em></button>`; }).join('')}</div></aside>
     <section class="dsx-r ${ok ? 'ok' : open ? 'open' : 'lock'}"><figure class="dsx-art">${art}<figcaption><small>Bölüm ${C.roman} · ${KIND[C.kind]}</small><b>${esc(C.name)}</b></figcaption></figure>
       <div class="dsx-info"><p class="dsx-play">${esc(C.play)}</p>
         <div class="dsx-odul"><b>${ok ? 'İlk bitiriş ödülü alındı' : 'İlk bitiriş ödülü'}</b><div class="chips">${C.reward.map(rwTile).join('')}</div></div>
         <div class="dsx-ft"><div class="chips">${ok ? `<span class="chip up">Tamam</span><span class="chip">Kilitli anı açıldı: ${fac(otherFaction(S.faction))}</span>` : open ? '<span class="chip">Açık</span>' : `<span class="chip">Kilitli · Sv. ${C.lvl}${C.id > 1 && !done(C.id - 1) ? ' · önceki bölüm' : ''}</span>`}</div>
-          <div class="ds-btns">${ok ? `<button class="btn sm" data-a="destanMemory" data-id="${C.id}">Anı</button>` : ''}${open ? `<button class="btn ${ok ? '' : 'red'}" data-a="destanPlay" data-id="${C.id}">${ok ? 'Yeniden oyna' : 'Oyna'}</button>` : ''}</div></div></div></section></div>`;
+          <div class="ds-btns">${neighbour(-1, 'Önceki')}${neighbour(1, 'Sonraki')}${ok ? `<button class="btn sm" data-a="destanMemory" data-id="${C.id}">Anı</button>` : ''}${open ? `<button class="btn ${ok ? '' : 'red'}" data-a="destanPlay" data-id="${C.id}">${ok ? 'Yeniden oyna' : 'Oyna'}</button>` : ''}</div></div></div></section></div>`;
 }
-ACT.destanSel = d => { if (DESTAN_BY[+d?.id]) { DS.sel = +d.id; redraw(); } };
-ACT.destan = () => { DS.sel = 0; openWin({ title: 'Destan', scr: 'destan', render: listHtml }); };
+ACT.destanSel = d => {
+  if (!DESTAN_BY[+d?.id]) return;
+  DS.sel = +d.id;
+  const list = document.querySelector('#win .dsx-list'), y = list?.scrollTop || 0;
+  redraw();
+  const current = document.querySelector('#win .dsx-it.on');
+  if (current) {
+    current.parentElement.scrollTop = y;
+    current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+};
+ACT.destan = () => { DS.sel = 0; openWin({ title: 'Destan', displayTitle: 'Destan · Vahran: Tarihin Külleri', scr: 'destan', render: listHtml }); };
 // P35-01: dekoratif, mevcut kaynaklı illüstrasyon; oyun verisine dokunmaz.
 function destanArt(C, f, phase) {
+  const art = phase === 'intro' && r4Url('destan:' + C.id);
+  if (art) return `<figure class="ds-art"><img src="${esc(art)}" alt="" decoding="async"></figure>`;
   const a = destanMedia(C.id, f, phase, done(C.id));
   if (!a) return '';
   const k = esc(a.key);
