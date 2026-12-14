@@ -3396,6 +3396,7 @@ export const EN_UI = {
   // dil.js "kacan" listesi (DD_I18N.misses): sözlükte hiç karşılığı olmayan arayüz metinleri
   'Emoji ekle': 'Add emoji', 'Sıra şeridi': 'Turn order', 'Oto İksir': 'Auto Potion', 'Oto': 'Auto', 'Sohbeti kapat': 'Close chat',
   'Taraf seç': 'Choose a side', 'Taraf Seç': 'Choose Side', 'İnsan Krallığı': 'Human Kingdom', 'Ork İmparatorluğu': 'Orc Empire',
+  'Halk Seç': 'Choose Faction', 'Halk ve sınıf': 'Faction and class', 'Yüzler': 'Faces',
   'Sınıf ve görünüm': 'Class and appearance', 'Sınıf Seç': 'Choose Class', 'Görünüm': 'Appearance', 'Saç Stili': 'Hair Style', 'Saç Rengi': 'Hair Color',
   'Koyu kahve': 'Dark brown', 'Göz Rengi': 'Eye Color', 'Gri mavi': 'Grey blue', 'Ten Rengi': 'Skin Tone', 'Buğday': 'Wheat', 'Karakter Adı': 'Character Name',
   'Başarım unvanları': 'Achievement titles', 'Sv.{0}': 'Lv.{0}', 'Kritik Oran': 'Crit Rate', 'Kritik Hasar': 'Crit Damage', 'Nitelikler': 'Attributes',

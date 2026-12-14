@@ -1586,3 +1586,82 @@ html:not(.r4-astra) .kf-explorer {display:none}
   margin:3px 0!important;color:var(--a-soluk)!important
  }
 }
+
+/* İki form aynı halk malzemelerini kullanır. Kaydırma alanları ayrı kalır. */
+@layer astra {
+ html.r4-astra #olz :is(.forge-left,.forge-right) {
+  background:var(--a-ui_halk_panel_center_tile_512) center/320px!important;
+  scroll-padding-block:4px
+ }
+ html.r4-astra #olz #olzl .vz-ban {
+  height:auto!important;min-height:max(76px,19cqh)!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:0!important;padding:8px 2px 10px!important;overflow-wrap:anywhere;white-space:normal!important
+ }
+ html.r4-astra #olz #olzl .vz-emb {height:clamp(23px,8cqh,86px)!important;top:0!important;flex:none!important}
+ html.r4-astra #olz #olzl .vz-ban :is(b,small) {font:600 clamp(11px,1.36cqw,27px)/1.08 "Source Serif 4",serif!important}
+ html.r4-astra #olz #olzl .vz-ban small {font:500 clamp(11px,1.23cqw,24px)/1.12 Roboto,sans-serif!important}
+ html.r4-astra #olz :is(.forge-tabs,.forge-classes,.forge-gender,#olzl) button {
+  border:none!important;box-shadow:none!important;background:var(--a-ui_halk_tab_inactive) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #olz :is(.forge-tabs,.forge-classes,.forge-gender,#olzl) button:is(.on,[aria-pressed=true]) {
+  background-image:var(--a-ui_halk_tab_active)!important;color:#fff4cf!important;text-shadow:0 1px 3px #000!important
+ }
+ html.r4-astra #olz .forge-classes button {gap:1px!important}
+ html.r4-astra #olz .forge-classes .vz-ci {width:1.55em;height:1.55em}
+ html.r4-astra #olz .forge-row {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #olz .forge-row button {font-size:0!important;min-height:44px!important}
+ html.r4-astra #olz .forge-row button::before {
+  content:"";width:9px;height:9px;transform:rotate(45deg);border:solid #ffda8f;border-width:0 0 2px 2px;
+  filter:drop-shadow(1px 1px 1px black)
+ }
+ html.r4-astra #olz .forge-row button:last-of-type::before {transform:rotate(225deg)}
+ html.r4-astra #olz .forge-row button:active::before {border-color:white}
+ html.r4-astra #olz .vz-title {
+  min-width:32cqw!important;min-height:clamp(29px,8cqh,78px)!important;display:grid!important;place-items:center!important;font-size:clamp(12px,1.75cqw,36px)!important;letter-spacing:.07em!important;
+  border-image:var(--a-ui_halk_title_banner_9slice) 32 86 fill / 8px 22px!important
+ }
+ html.r4-astra #olz :is(.vz-back,.vz-name,.vz-lang button) {
+  background:var(--a-ui_halk_btn_secondary_muted) center/100% 100% no-repeat!important;
+  border-image:none!important;box-shadow:none!important
+ }
+ html.r4-astra #olz :is(.vz-lang button.on,#olzgo) {
+  background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
+  border-image:none!important;color:#fff4cf!important;text-shadow:0 1px 2px black!important
+ }
+ html.r4-astra #olz #olzgo:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
+ html.r4-astra #olz #olzdice {background:var(--a-zar-ikon_256) center/contain no-repeat!important}
+ html.r4-astra #olz :is(.vz-slots,.olz-msg,.vz-meta button,.vz-back,#olzname) {font-size:clamp(11px,1.38cqw,28px)!important}
+ html.r4-astra #olz .vz-name {border-width:0!important;padding-inline:6px!important}
+ html.r4-astra #olz .forge-left,.r4-astra #olz .forge-right {padding-block:4px!important}
+ html.r4-astra #tksel.ks {container-type:size}
+ html.r4-astra #tksel .ks-list {width:min(32cqw,clamp(205px,29cqw,560px))!important;left:max(var(--pad-l),1.6cqw)!important}
+ html.r4-astra #tksel .ks-list .ks-card {
+  width:100%!important;min-height:54px!important;height:clamp(56px,14cqh,142px)!important;
+  gap:clamp(4px,.72cqw,15px)!important;padding:0 4px!important;
+  border:6px solid transparent!important;border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 10px!important;
+  background:var(--a-ui_halk_panel_center_tile_512) center/300px!important;
+  box-shadow:0 3px 7px #0008!important;clip-path:none!important
+ }
+ html.r4-astra #tksel .ks-card.on {border-image-source:var(--r-buton_secili_basili_v12_9slice)!important;transform:none!important}
+ html.r4-astra #tksel .ks-card :is(.ks-pt,.ks-plus) {width:clamp(32px,5cqw,88px)!important;height:clamp(32px,5cqw,88px)!important}
+ html.r4-astra #tksel .ks-card .ks-info b {font-size:clamp(11px,1.45cqw,29px)!important;letter-spacing:.02em!important}
+ html.r4-astra #tksel .ks-card .ks-info small {font-size:clamp(11px,1.27cqw,24px)!important}
+ html.r4-astra #tksel .ks-plate {
+  width:min(var(--pw),32cqw)!important;background:var(--a-ui_halk_panel_center_tile_512) center/320px!important;
+  border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 14px!important
+ }
+ html.r4-astra #tksel .ks-enter {
+  width:calc(min(var(--pw),32cqw) - 28px)!important;background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
+  border:none!important;clip-path:none!important;box-shadow:none!important;font-size:clamp(14px,1.94cqw,30px)!important
+ }
+ html.r4-astra #tksel .ks-enter:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
+ html.r4-astra #tksel .ks-count {background:var(--a-ui_halk_counter_pill) center/100% 100% no-repeat!important;border:none!important}
+ @container (width < 685px) {
+  html.r4-astra #tksel .ks-card .ks-info b {letter-spacing:0!important}
+  html.r4-astra #tksel .ks-card .ks-lv {width:26px!important}
+  html.r4-astra #tksel .ks-plate .ks-name {font-size:clamp(16px,3.1cqw,21px)!important;letter-spacing:.02em!important}
+ }
+}
