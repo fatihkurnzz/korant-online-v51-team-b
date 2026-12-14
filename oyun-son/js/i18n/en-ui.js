@@ -4941,7 +4941,7 @@ export const EN_EXTRA = {
   'Bekleme yokken token ya da Premium hakkı harcanmaz.': 'When there is no cooldown, no token or Premium use is spent.',
   'Günlük görevlerin hepsini bitirip toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.': 'Don\'t forget to finish all daily quests and claim the bonus reward: Quick Hunt Tokens come only from there.',
   // V51 HUD v11 (ui-hub.js k11Html, ui-cevrimici.js): bu dizgeler yanlışlıkla EN_CODES (sunucu hata kodları) içindeydi ve sözlüğe girmiyordu
-  'Kontrol…': 'Checking…', 'SAVAŞ': 'BATTLE', 'AL': 'CLAIM', 'Kısayollar': 'Shortcuts', 'Sohbet kanalı': 'Chat channel', 'Sohbet kanalı seç': 'Choose chat channel',
+  'Kontrol…': 'Checking…', 'SAVAŞ': 'BATTLE', 'AL': 'CLAIM', 'Kısayollar': 'Shortcuts', 'Menü Çekmecesi': 'Menu', 'Sohbet kanalı': 'Chat channel', 'Sohbet kanalı seç': 'Choose chat channel',
   'Arkadaşlar ve avantajlar': 'Friends and bonuses', 'Haberler ve güncellemeler': 'News and updates', 'Bölgeler ve hâkimiyet': 'Regions and control',
   'Posta, başarımlar ve ayarlar': 'Mail, achievements and settings',
   'Bu kanalın deneme sesi kayıtlı ses dosyaları açıkken çalar.': 'This channel\'s test sound plays only when recorded audio files are enabled.',

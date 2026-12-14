@@ -1,0 +1,96 @@
+/* R059 • Kanal defteri. Duyurular ve mesajlar canlı sohbet listesinden gelir. */
+@layer astra {
+ #game #win[data-scr=sohbet]:not([hidden]) {
+  container:channel / size;position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  padding:0!important;overflow:hidden!important;zoom:1!important;transform:none!important;
+  --accent:#f9d190;--ink:#fff2d9;--metal:#a48653;--metal2:#c2a059;--face:#212e3d;--base:#161c24;
+  --line:clamp(1px,.126cqw,3px);--round:max(5px,.55cqw);--letter:"Source Serif 4",Georgia,serif;
+  --txt:max(13px,1.65cqw);--help:max(11px,1.15cqw);--pad:1.7cqw;
+  --trim:inset 0 0 0 2px #17171c,inset 0 0 0 3px #443d32,0 2px 4px #010105
+ }
+ html[data-faction=ocak] #game #win[data-scr=sohbet]:not([hidden]) {--face:#281f27;--base:#171218;--metal:#ae7445}
+ #game #win[data-scr=sohbet]>.scrim {background:#080d13ae!important;backdrop-filter:blur(4px)!important}
+ #game #win[data-scr=sohbet]>.frame {
+  position:absolute!important;inset:max(11.5cqh,var(--sat,0px)) max(8cqw,var(--sar,0px)) max(2.2cqh,var(--sab,0px)) max(8cqw,var(--sal,0px))!important;
+  display:grid!important;grid-template-rows:max(44px,8.444cqh) minmax(0,1fr)!important;
+  width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0 var(--pad) 2.5cqh!important;transform:none!important;translate:none!important;overflow:visible!important;zoom:1!important;
+  background:linear-gradient(140deg,var(--base),var(--face))!important;color:var(--ink)!important;
+  border:var(--line) solid var(--metal2)!important;border-radius:var(--round)!important;box-shadow:var(--trim),0 10px 48px #020206cf!important;
+  font:500 var(--txt)/1.22 Roboto,Arial,sans-serif!important;text-shadow:0 1px 3px #000
+ }
+ #game #win[data-scr=sohbet] :is(.frame,header,h2,.tabs,.wbody,.page,button)::before,
+ #game #win[data-scr=sohbet] :is(.frame,header,h2,.tabs,.wbody,.page,button)::after,
+ #game #win[data-scr=sohbet] header>:not(h2,.x),#game #win[data-scr=sohbet] .tabs button>:not(span:last-child),#game #win[data-scr=sohbet] .tabs button small {display:none!important;content:none!important}
+ #game #win[data-scr=sohbet]>.frame>header,#game #win[data-scr=sohbet]>.frame>header h2,#game #win[data-scr=sohbet] .wbody,#game #win[data-scr=sohbet] nav.tabs,#game #win[data-scr=sohbet] #page {
+  position:static!important;inset:auto!important;float:none!important;transform:none!important;translate:none!important;zoom:1!important;
+  background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;clip-path:none!important;
+  margin:0!important;padding:0!important;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;
+  max-width:none!important;max-height:none!important;gap:0!important;animation:none!important
+ }
+ #game #win[data-scr=sohbet]>.frame>header {
+  display:grid!important;position:relative!important;place-items:center!important;overflow:visible!important;
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  margin:0 calc(-1 * var(--pad))!important;border-bottom:2px ridge var(--metal)!important
+ }
+ #game #win[data-scr=sohbet]>.frame>header h2 {
+  display:grid!important;place-items:center!important;position:relative!important;
+  width:40cqw!important;height:130%!important;color:var(--accent)!important;overflow:visible!important;
+  background:var(--r-baslik_kemer_v13_9slice) center/100% 100% no-repeat!important;
+  font:700 max(17px,2.36cqw)/1 var(--letter)!important;text-transform:uppercase;letter-spacing:.05em;
+  padding-bottom:.25em!important;transform:translateY(-13%)!important
+ }
+ #game #win[data-scr=sohbet]>.frame>header h2::after {
+  content:"KORANT ONLINE"!important;display:block!important;position:absolute!important;
+  inset:auto auto 4% 50%!important;transform:translateX(-50%)!important;translate:none!important;
+  font:700 max(11px,1cqw)/1 var(--letter)!important;color:#f5dc9f!important;white-space:nowrap;
+  background:#151924!important;border:1px solid var(--metal);width:auto!important;height:auto!important;padding:.2em 1.2em!important
+ }
+ #game #win[data-scr=sohbet] header .x {position:absolute!important;inset:50% .25% auto auto!important;transform:none!important;translate:0 -50%!important;width:max(44px,5cqw)!important;height:max(44px,5cqw)!important;font-size:18px!important;background:var(--a-ui_halk_icon_btn_close) center/75% no-repeat!important;color:transparent!important}
+ #game #win[data-scr=sohbet] .wbody {display:grid!important;grid-template-columns:20% minmax(0,1fr)!important;padding-top:3.2cqh!important;overflow:hidden!important}
+ #game #win[data-scr=sohbet] nav.tabs {display:flex!important;flex-direction:column!important;overflow:auto!important;gap:1.7cqh!important;border-right:1px solid #ab916f66!important;padding:.6cqh 1.4cqw .6cqh 0!important}
+ #game #win[data-scr=sohbet] nav.tabs>button {
+  display:grid!important;place-items:center!important;flex:none!important;position:static!important;
+  padding:0!important;margin:0!important;transform:none!important;translate:none!important;
+  min-height:44px!important;width:100%!important;height:max(44px,8.6cqh)!important;
+  color:#ecd09c!important;background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
+  font:600 max(13px,1.83cqw)/1 Roboto,Arial,sans-serif!important;border:none!important;box-shadow:none!important
+ }
+ #game #win[data-scr=sohbet] nav.tabs>button.on {color:white!important;background-image:var(--r-buton_kusan_altin_v9_9slice)!important;filter:drop-shadow(0 0 4px #ecae45a6)}
+ #game #win[data-scr=sohbet] .tabs button>span:last-child {font:inherit!important;color:inherit!important;text-transform:none!important;overflow:visible!important;white-space:normal!important}
+ #game #win[data-scr=sohbet] #page {display:block!important;padding-left:1.4cqw!important;overflow:hidden!important}
+ #game #win .channel-book {height:100%;display:flex;flex-direction:column;gap:1.7cqh;color:#fff;font:inherit}
+ #game #win .channel-book #chpin button {min-height:44px!important}
+ #game #win .channel-book .chpin {font-size:var(--help)!important}
+ #game #win .channel-book #chpin:empty {display:none}
+ #game #win .channel-book #chpin {max-height:34%;overflow:auto}
+ #game #win .channel-book #chlist {padding:1.2cqw!important;border:1px solid #62717c!important;border-radius:var(--round);background:#02050954!important;box-shadow:inset 0 0 1.3em #0006;gap:1.8cqh!important;overflow:auto!important;scrollbar-color:#8a9184 #13191f}
+ #game #win .channel-book #chlist>:is(.mut,.hint) {margin:auto;text-align:center;max-width:34em;line-height:1.45!important;color:#efddbc!important;font-size:var(--txt)!important;text-wrap:balance}
+ #game #win .channel-book #chlist>:is(.mut,.hint)::before {content:"";display:block;margin:0 auto .6em;width:2.6em;height:2.6em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23927a55'/%3E%3Ccircle cx='32' cy='32' r='26' fill='%23222b34' stroke='%23564532'/%3E%3Cpath fill='%23dcb470' d='M32 18c-10 0-18 6-18 13 0 5 4 9 9 11l-3 7 11-5h1c10 0 18-6 18-13s-8-13-18-13Z'/%3E%3Cg fill='%23322c20'%3E%3Ccircle cx='24' cy='31' r='2.2'/%3E%3Ccircle cx='32' cy='31' r='2.2'/%3E%3Ccircle cx='40' cy='31' r='2.2'/%3E%3C/g%3E%3C/svg%3E")}
+ #game #win .channel-book .cm {align-items:center;gap:1cqw;background:none!important;border:0!important;padding:0!important;font:inherit!important}
+ #game #win .channel-book .cm.me {background:linear-gradient(90deg,#eec57110,transparent)!important}
+ #game #win .channel-book .cm .cbody {display:block!important;flex:1;overflow-wrap:anywhere}
+ #game #win .channel-book .cm .ch-copy {display:block;font:inherit!important;color:#f8f9fb!important;white-space:pre-wrap}
+ #game #win .channel-book .ch-tag {color:#ffdc88}
+ #game #win .channel-book[data-channel=f] .ch-tag {color:#b6de95}
+ #game #win .channel-book[data-channel=c] .ch-tag {color:#73c7ff}
+ #game #win .channel-book[data-channel=p] .ch-tag {color:#fcaff1}
+ #game #win .channel-book .cm time {font:500 var(--help)/1 Arial;color:#c2bca8}
+ #game #win .channel-book :is(.cn,.cav,.cmore,.ibtn) {min-width:44px!important;min-height:44px!important;font:inherit!important}
+ #game #win .channel-book .chin:not(.gv-off) {display:flex;align-items:stretch;gap:.7cqw}
+ #game #win .channel-book .chin.gv-off {display:none!important}
+ #game #win .channel-book .chin>:is(button,input) {min-height:44px!important;height:max(44px,7.4cqh)!important;min-width:44px!important;font:inherit!important;color:#fff!important;border-radius:var(--round)!important;padding:0 1cqw!important}
+ #game #win .channel-book #chtext {width:0;flex:1;background:#0f151cb0!important;border:1px solid #67737c!important}
+ #game #win .channel-book #chtext::placeholder {color:#bbb8b0}
+ #game #win .channel-book .chin>.emo {background:var(--r-oyma_yuva_slot_v9) center/100% 100% no-repeat!important;border:none!important;font-size:max(20px,2.2cqw)!important}
+ #game #win .channel-book [data-a=chSend] {width:max(78px,12.5cqw);background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;border:none!important;font-weight:bold!important;text-transform:uppercase}
+ #game #win .channel-book .emopick {max-height:51cqh!important;overflow:auto!important}
+ #game #win[data-scr=sohbet] :focus-visible {outline:2px solid #ffe5a0!important;outline-offset:-3px}
+ @container channel (height < 590px) or (width < 920px) {
+  #game #win[data-scr=sohbet]>.frame {inset:max(3px,var(--sat,0px)) max(5px,var(--sar,0px)) max(3px,var(--sab,0px)) max(5px,var(--sal,0px))!important;padding-bottom:1.7cqh!important}
+  #game #win[data-scr=sohbet]>.frame>header h2 {height:100%!important;transform:none!important;padding:0!important}
+  #game #win[data-scr=sohbet]>.frame>header h2::after {display:none!important}
+  #game #win[data-scr=sohbet] .wbody {padding-top:1.4cqh!important}
+  #game #win[data-scr=sohbet] nav.tabs {gap:3px!important}
+ }
+}

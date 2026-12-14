@@ -723,7 +723,7 @@ function cityDrawer(more) {
     `<button type="button" data-a="${action}"${tab ? ` data-tab="${tab}"` : ''} data-dismiss-modal>
       <span>${label}</span>${notice ? '<i class="drawer-gem" aria-hidden="true"></i>' : ''}
     </button>`;
-  showModal(`<header><h2>${more ? 'Diğer' : 'Kısayollar'} <span>(${links.length})</span></h2></header>
+  showModal(`<header><h2>${more ? 'Diğer' : 'Menü Çekmecesi'} <span>(${links.length})</span></h2></header>
     <nav>${links.map(link).join('')}</nav>
     <footer>
       <button type="button" data-a="${more ? 'drawer' : 'drawerMore'}">

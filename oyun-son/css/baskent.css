@@ -461,3 +461,21 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  html.lang-en #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:34.65%;width:30.3%}
  html.lang-en #hud .realm .r-wallet .r-shortcut i {width:1.68em;height:1.68em}
 }
+
+@layer astra {
+ html.k11 #game #chatbar #cbtext.gv-off {display:none!important}
+ @container chat (width < 340px) {
+  html.k11 #game #chatbar .cb-tabs button[aria-pressed=true] {
+   background:linear-gradient(transparent 45%,#f8b33724) no-repeat center/95% 80%,
+    linear-gradient(90deg,transparent,#eab962,transparent) no-repeat 50% 93%/92% 2px!important;
+   color:#ffe3a3!important;text-decoration:none!important;text-shadow:0 1px 3px #000
+  }
+ }
+}
+/* Orta genişlikte de iki kısayol 44 px dokunma alanına sığdığında görünür. */
+@container realm (1550px <= width < 1910px) and (height > 650px) {
+ #hud .realm[data-irk=sancak] .r-tools {display:flex;top:54.9%;height:28%}
+ #hud .realm[data-irk=sancak] .r-identity .r-power {top:35%}
+ #hud .realm[data-irk=sancak] .r-prem {top:26%;height:28%}
+ #hud .realm[data-irk=sancak] .r-prem span {height:65%}
+}

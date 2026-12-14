@@ -84,3 +84,16 @@
   @keyframes drawer-arrive {from{translate:8% 0;opacity:0}}
  }
 }
+@layer astra {
+ @container drawer (width >= 1200px) and (height >= 680px) {
+  html #game #modal>.box.realm-menu {
+   grid-template-rows:9.78cqh minmax(0,1fr) 7.44cqh!important;
+   bottom:max(4.333cqh,var(--sab,0px))!important;padding-bottom:6cqh!important;--edge:#bf9953;
+   background:linear-gradient(#131620,#101117)!important
+  }
+  html #game #modal .realm-menu nav {gap:2.11cqh 1.19cqw;margin-bottom:5.222cqh}
+  html #game #modal .realm-menu nav button {box-shadow:inset 0 0 0 2px #090a0f,inset 0 0 0 3px #3d3628,0 1px 4px #000!important}
+  html #game #modal .realm-menu button {--pin:.43cqw}
+  html #game #modal .realm-menu footer {gap:1.19cqw}
+ }
+}

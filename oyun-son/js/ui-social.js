@@ -33,17 +33,17 @@ function v15Faces(list, size) {
 
 const hhmm = t => { const m = Math.floor((t + 3 * 3600000) / 60000); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; // sunucu saati (UTC+3; shared/realm.js clockOf ile aynı): üstteki saat ve etkinlik saatleriyle tutarlı
 // Sohbet satırı: gönderenin profil fotoğrafı (çerçevesiyle), adı, klan sancağı, unvan simgesi ve mesaj. Fotoğraf ya da ad kartı açar.
-const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" data-a="pcard" data-id="${esc(m.from)}">${faceImg(m, 'xs')}</button><div class="cbody"><button class="cn" data-a="pcard" data-id="${esc(m.from)}" style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${tName(m.name, m.ti, m.rk)}</button>${bannerSvg(m.banner, 'xs')}${titleIcon(m.title)}<span>${esc(m.text)}</span></div><time>${hhmm(m.at)}</time>${m.me ? '' : `<button class="cmore" data-a="msgMenu" data-id="${esc(m.from)}" data-name="${esc(m.name)}" data-msg="${esc(m.id)}" data-ch="${CH.tab}" data-to="${esc(CH.to || '')}" data-text="${esc(m.text)}" title="Alıntı yap, şikâyet et ya da engelle">⋯</button>`}</div>`;
+const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" aria-label="${esc(m.name)}" data-a="pcard" data-id="${esc(m.from)}">${faceImg(m, 'xs')}</button><div class="cbody"><strong class="ch-tag">[<span>${TABS.find(t => t.id === CH.tab).label}</span>]</strong> <button class="cn" data-a="pcard" data-id="${esc(m.from)}" style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${tName(m.name, m.ti, m.rk)}</button>${bannerSvg(m.banner, 'xs')}${titleIcon(m.title)}<span class="ch-copy">${esc(m.text)}</span></div><time>${hhmm(m.at)}</time>${m.me ? '' : `<button class="cmore" data-a="msgMenu" data-id="${esc(m.from)}" data-name="${esc(m.name)}" data-msg="${esc(m.id)}" data-ch="${CH.tab}" data-to="${esc(CH.to || '')}" data-text="${esc(m.text)}" title="Alıntı yap, şikâyet et ya da engelle">⋯</button>`}</div>`;
 
 // ---------- Ana üsteki sohbet şeridi: son mesajlar + yazma kutusu; dokununca tam ekran ----------
 const bar = $('#chatbar');
 let barTimer = null, barKey = '';
-bar.innerHTML = `<div class="cb-tabs">${[['g', 'Genel'], ['f', 'Irk'], ['c', 'Klan'], ['p', 'Özel']].map(([t, n]) => `<button data-a="cbTab" data-tab="${t}" class="${t === 'g' ? 'on' : ''}">${n}</button>`).join('')}</div><div class="cb-msgs" data-a="cbFull"><div class="mut">Sohbet yükleniyor…</div></div>
-  <div class="cb-in"><input type="text" id="cbtext" maxlength="${CHAT.max}" placeholder="Genel sohbete yaz…" autocomplete="off" data-enter="cbSend"><button class="cb-b cb-emo" data-a="emoOpen" data-for="cbtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="cb-b" data-a="cbSend" title="Gönder">${svg('send')}</button></div>
-  <button class="cb-b cb-exp cb-min" data-a="chatMini" title="Sohbeti küçült" aria-label="Sohbeti küçült"><b class="cb-x">✕</b><b class="cb-p">+</b><span class="badge" id="cbunread" hidden></span></button>`;
+bar.innerHTML = `<div class="cb-tabs">${[['g', 'Genel'], ['f', 'Irk'], ['c', 'Klan'], ['p', 'Özel']].map(([t, n]) => `<button data-a="cbTab" data-tab="${t}" aria-pressed="${t === 'g'}" class="${t === 'g' ? 'on' : ''}">${n}</button>`).join('')}</div><div class="cb-msgs" data-a="cbFull"><div class="mut">Sohbet yükleniyor…</div></div>
+  <div class="cb-in"><input type="text" id="cbtext" maxlength="${CHAT.max}" placeholder="Genel sohbete yaz…" autocomplete="off" data-enter="cbSend"><button class="cb-b cb-emo" data-a="emoOpen" data-for="cbtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="cb-b" data-a="cbSend" title="Gönder" aria-label="Gönder">${svg('send')}</button></div>
+  <button class="cb-b cb-exp cb-min" aria-expanded="true" data-a="chatMini" title="Sohbeti küçült" aria-label="Sohbeti küçült"><b class="cb-x">✕</b><b class="cb-p">+</b><span class="badge" id="cbunread" hidden></span></button>`;
 // 19 Kas (kullanıcı): büyütme simgesi yerine kapatma işareti; basınca sohbet görev izleyicisi gibi tek satıra küçülür (dd_chatmini)
 const MINI_KEY = 'dd_chatmini';
-const setMini = on => { bar.classList.toggle('mini', on); const b = bar.querySelector('.cb-min'); if (b) { b.title = on ? 'Sohbeti aç' : 'Sohbeti küçült'; b.setAttribute('aria-label', b.title); } };
+const setMini = on => { bar.classList.toggle('mini', on); const b = bar.querySelector('.cb-min'); if (b) { b.title = on ? 'Sohbeti aç' : 'Sohbeti küçült'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-expanded', String(!on)); } };
 try { setMini(localStorage.getItem(MINI_KEY) === '1'); } catch {}
 ACT.chatMini = () => { const on = !bar.classList.contains('mini'); setMini(on); try { localStorage.setItem(MINI_KEY, on ? '1' : '0'); } catch {} };
 // 22 Kas (kullanıcı): şeritteki Genel/Irk/Klan/Özel sekmeleri ekranı büyütmeden şeritteki mesajları o kanala çevirir
@@ -52,7 +52,11 @@ const BAR_PH = { g: 'Genel sohbete yaz…', f: 'Irkına yaz…', c: 'Klanına ya
 const cl = m => `<div class="cl"><b style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${esc(m.name)}:</b> ${esc(m.text)}</div>`;
 ACT.cbTab = d => {
   barTab = ['g', 'f', 'c', 'p'].includes(d.tab) ? d.tab : 'g'; barKey = '';
-  bar.querySelectorAll('.cb-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === barTab));
+  bar.querySelectorAll('.cb-tabs button').forEach(b => {
+    const active = b.dataset.tab === barTab;
+    b.classList.toggle('on',active);
+    b.setAttribute('aria-pressed',String(active));
+  });
   const i = $('#cbtext'); if (i) i.placeholder = BAR_PH[barTab];
   if (bar.classList.contains('mini')) setMini(false);
   bar.querySelector('.cb-msgs').innerHTML = '<div class="mut">Yükleniyor…</div>';
@@ -125,7 +129,7 @@ ACT.chatOpen = d => {
   if (d?.tab) CH.tab = d.tab;
   if (d?.to) { CH.tab = 'p'; CH.to = String(d.to); CH.toName = d.name || ''; }
   CH.msgs = []; CH.convs = null; CH.pin = undefined;
-  CH.cfg = { title: 'Sohbet', tab: CH.tab, tabs: TABS, render: chatShell, onTab: t => { CH.tab = t; CH.to = null; CH.msgs = []; CH.convs = null; CH.pin = undefined; setTimeout(pull, 0); } };
+  CH.cfg = { title: 'Sohbet', scr: 'sohbet', tab: CH.tab, tabs: TABS, render: chatShell, onTab: t => { CH.tab = t; CH.to = null; CH.msgs = []; CH.convs = null; CH.pin = undefined; setTimeout(pull, 0); } };
   openWin(CH.cfg);
   clearInterval(CH.timer); CH.timer = setInterval(() => { if (cur() !== CH.cfg) return clearInterval(CH.timer); pull(); }, 3500);
   pull();
@@ -140,7 +144,7 @@ hooks.annPin = a => { if (JSON.stringify(a) === JSON.stringify(CH.ann)) return; 
 // Kabuk bir kez çizilir; yeni mesajlar yalnızca listeyi günceller (yazı kutusu ve odak korunur)
 function chatShell() {
   const head = CH.tab === 'p' && CH.to ? `<div class="sub"><button data-a="chBack">‹ Konuşmalar</button><b>${esc(CH.toName)}</b></div>` : '';
-  return `<div class="chat">${head}<div id="chpin">${pinHtml()}</div><div class="chlist" id="chlist">${listHtml()}</div>
+  return `<div class="chat channel-book" data-channel="${CH.tab}">${head}<div id="chpin">${pinHtml()}</div><div class="chlist" id="chlist" role="log" aria-label="Sohbet">${listHtml()}</div>
     ${canWrite() ? `<div class="chin"><input type="text" id="chtext" maxlength="${CHAT.max}" placeholder="${CH.tab === 'g' ? 'Genel sohbete yaz…' : CH.tab === 'f' ? 'Irkına yaz…' : CH.tab === 'c' ? 'Klanına yaz…' : 'Özel mesaj yaz…'}" autocomplete="off" data-enter="chSend"><button class="btn sm emo" data-a="emoOpen" data-for="chtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="btn red" data-a="chSend">Gönder</button></div>` : ''}</div>`;
 }
 function listHtml() {
