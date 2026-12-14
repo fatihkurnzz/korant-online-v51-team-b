@@ -93,9 +93,8 @@ const ekranBitti = (azami = 4000) => new Promise(r => { const t0 = performance.n
 
 /** 2. aşama inemedi (bağlantı koptu ya da dosya yok): ekranda not + "Tekrar yükle" (önbelleği temizleyip yeniler). */
 function yuklenemedi(e) {
-  const n = document.querySelector('#loading .ld-note');
-  startNote(`Oyun dosyaları yüklenemedi (${e?.message || e}). Bağlantını denetleyip yeniden dene.`);
-  if (n && !n.querySelector('button')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ld-retry'; b.textContent = 'Tekrar yükle'; b.onclick = () => window.DDLoad?.retry?.(); n.appendChild(b); }
+  console.warn('Oyun dosyaları yüklenemedi', e);
+  window.DDLoad.fail('Oyun dosyaları yüklenemedi. Bağlantını denetleyip yeniden dene.');
 }
 
 (async () => {
@@ -108,6 +107,8 @@ function yuklenemedi(e) {
   say('Dil dosyaları yükleniyor', 8);
   await initI18n().catch(() => {}); // kayıtlı dil (dd_lang); İngilizce sözlük yalnızca seçiliyse indirilir
   say('Oyun dosyaları yükleniyor', 14);
+  // Korunan açılış resminin yüklemesini sanat arşivinin çözülmesine bağlama.
+  document.documentElement.classList.remove('ld-bekle');
   await astraBaslat();
   say('Hazır', 100);
   const bas = showStart(); // sunucu seçimi + giriş / oyuna gir (ui-acilis.js)

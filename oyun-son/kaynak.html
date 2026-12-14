@@ -2316,7 +2316,12 @@ html.gfx-low .ico.uq .ig::after { display:none; }
   <div id="modal" hidden></div>
   <div id="toast"></div>
   <div id="loading" class="ld"><div class="ld-blur" aria-hidden="true"></div><div class="ld-art" role="img" aria-label="Korant Online"></div>
-    <div class="ld-foot"><div class="ld-txt">Oyun dosyaları yükleniyor</div><div class="ld-bar"><i></i><b>%0</b></div><div class="ld-err" hidden></div><button class="ld-retry" type="button" hidden>Tekrar yükle</button></div></div>
+    <div class="ld-foot">
+      <div class="arrival-progress" role="progressbar" aria-label="Yükleniyor..." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i></i><span class="arrival-stage">Oyun dosyaları yükleniyor</span><b>%0</b>
+      </div>
+      <div class="ld-err" role="alert" hidden></div><button class="ld-retry" type="button" hidden>Tekrar yükle</button>
+    </div>
   </div>
   <script>
     // Açılış ekranı (Korant Online, 19 Kas): altın yükleme çubuğu yüzdeyle dolar; hata ya da 25 sn ilerlemesizlikte
@@ -2344,7 +2349,8 @@ html.gfx-low .ico.uq .ig::after { display:none; }
       window.DDLoad = {
         set: function (p, text) {
           p = Math.max(pct, Math.min(100, Math.round(p))); if (p > pct) lastAt = Date.now(); pct = p;
-          var i = el('.ld-bar i'), b = el('.ld-bar b'), t = el('.ld-txt');
+          var i = el('.arrival-progress i'), b = el('.arrival-progress b'), t = el('.arrival-stage');
+          if (i) i.parentNode.setAttribute('aria-valuenow', String(p));
           if (i) i.style.width = p + '%'; if (b) b.textContent = enDil() ? p + '%' : '%' + p; if (t && text) t.textContent = text;
         },
         fail: fail, retry: retry, get pct() { return pct; }, get shownAt() { return shownAt; }
@@ -2354,7 +2360,8 @@ html.gfx-low .ico.uq .ig::after { display:none; }
       window.addEventListener('unhandledrejection', function (e) { if (document.getElementById('loading')) fail('Yükleme hatası: ' + String(e.reason && e.reason.message || e.reason)); });
       var t = setInterval(function () {
         var L = document.getElementById('loading'); if (!L) return clearInterval(t);
-        if (L.classList.contains('ready')) { lastAt = Date.now(); return; }
+        if (L.classList.contains('stuck')) return clearInterval(t);
+        if (L.hidden || ((L.classList.contains('ready') || L.classList.contains('basla')) && !L.querySelector('.sv-go:disabled,.ld-go:disabled'))) { lastAt = Date.now(); return; }
         if (Date.now() - lastAt > 25000) { clearInterval(t); fail('25 saniyedir ilerleme yok. Bağlantın yavaş olabilir ya da bir dosya yüklenemedi.'); }
       }, 2000);
     })();

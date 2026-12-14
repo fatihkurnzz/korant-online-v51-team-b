@@ -11,7 +11,7 @@ const indir = (ad, metin) => { try { const a = document.createElement('a'); a.hr
 export function kayitKarti() {
   const S = kayitSorunu(); if (!S) return Promise.resolve(false);
   return new Promise(resolve => {
-    const el = document.createElement('div'); el.id = 'kayit-kurtar'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'kk-bas');
+    const el = document.createElement('div'); el.id = 'kayit-kurtar'; el.className = 'arrival-recovery'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'kk-bas');
     let onay = 0, not = '';
     const ciz = () => {
       const guvende = S.anahtar !== K_WORLD;
@@ -29,7 +29,7 @@ export function kayitKarti() {
       el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => sec(b.dataset.k)));
       el.querySelector('[data-k="tekrar"]')?.focus();
     };
-    const sec = k => {
+    const sec = async k => {
       if (k === 'tekrar') return location.reload();
       if (k === 'yedek') { if (!kayitKarar('yedek')) { not = 'Yedek yüklenemedi.'; ciz(); } return; }
       if (k === 'aktar') {
@@ -38,14 +38,20 @@ export function kayitKarti() {
         // yalnız panoya kopya denenir, sonucu dürüstçe yazılır (metin yapıt betiğinde). Ana yayında window.__KORANT_YAPIT tanımsız.
         const Y = window.__KORANT_YAPIT;
         if (Y?.kayitAktar) { Y.kayitAktar(ham).then(m => { not = m; ciz(); }); return; }
-        const d = indir(ad, ham); navigator.clipboard?.writeText(ham).catch(() => {});
-        not = d ? `Kayıt “${ad}” olarak indirildi (${Math.round(ham.length / 1024)} KB); panoya da kopyalandı.` : 'İndirme açılamadı; kayıt panoya kopyalandı.';
+        const d = indir(ad, ham);
+        let copied = false;
+        try {
+          if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(ham); copied = true; }
+        } catch {}
+        if (!el.isConnected) return;
+        not = d ? (copied ? 'İndirme istendi. Kayıt panoya da kopyalandı.' : 'İndirme istendi. Panoya kopyalanamadı.')
+          : (copied ? 'İndirme açılamadı; kayıt panoya kopyalandı.' : 'İndirme ve panoya kopyalama başarısız oldu.');
         return ciz();
       }
       if (k === 'yeni') { if (!onay) { onay = 1; not = 'Yeni başlarsan bu cihazda boş bir kayıtla devam edilir.'; return ciz(); }
         if (kayitKarar('yeni', S.anahtar === K_WORLD)) { el.remove(); resolve(true); } }
     };
-    ciz(); (document.getElementById('game') || document.body).appendChild(el);
+    (document.getElementById('game') || document.body).appendChild(el); ciz();
   });
 }
 let uyarildi = false;

@@ -399,6 +399,9 @@ export const EN_UI = {
   'XP': 'XP',
   '+%15 XP ve +%15 Akçe kazancı': '+15% XP and +15% Akçe gain',
   // ---- V51 F-001: kayıt kurtarma kartı (ui-kayit.js) ----
+  'İndirme istendi. Kayıt panoya da kopyalandı.': 'Download requested. Save also copied to the clipboard.',
+  'İndirme istendi. Panoya kopyalanamadı.': 'Download requested. Could not copy to the clipboard.',
+  'İndirme ve panoya kopyalama başarısız oldu.': 'Could not download or copy to the clipboard.',
   'Kayıt okunamadı': 'Save could not be read',
   'Kayıt dosyası bozulmuş görünüyor (yarım ya da hatalı veri).': 'The save file appears to be damaged (incomplete or invalid data).',
   'Kayıt, bu sürümün açamadığı eski bir biçimde.': 'The save is in an older format this version cannot open.',
@@ -3600,6 +3603,7 @@ export const EN_EXTRA = {
   'Hasarda üst yarı': 'Top half by damage',
   'Hasarda alt yarı': 'Bottom half by damage',
   // 19 Kas (Korant Online paketi)
+  'Oyun dosyaları yüklenemedi. Bağlantını denetleyip yeniden dene.': 'Game files failed to load. Check your connection and try again.',
   'Oyuna gir': 'Enter game', 'Bağlanılıyor...': 'Connecting...', 'Yükleniyor...': 'Loading...', 'Tekrar yükle': 'Reload', 'Oyun dosyaları yüklenemedi ({0}). Bağlantını denetleyip yeniden dene.': 'Game files could not be loaded ({0}). Check your connection and try again.', 'Oyun dosyaları yükleniyor': 'Loading game files', 'Sunucuya bağlanılıyor': 'Connecting to server',
   'Dil dosyaları yükleniyor': 'Loading language files', 'Portreler hazırlanıyor': 'Preparing portraits', 'Hazır': 'Ready',
   'Savaş dökümü': 'Battle breakdown', 'Savaş Dökümü': 'Battle Breakdown', 'Kullanılan yetenekler': 'Skills used', 'Ayrıntılı kayıt (tur tur)': 'Detailed log (turn by turn)',
@@ -3817,6 +3821,9 @@ export const EN_EXTRA = {
   "Uğur Muskası harcanır; başarısız olursa eşya aynı kalır.": "A Lucky Charm is used; if it fails, the item stays the same.",
   "+{0} ve üstünde başarısız deneme bir artı düşürür. Eşya asla yok olmaz.": "At +{0} and above a failed attempt drops one plus. The item is never destroyed.",
   "Aşama:": "Stage:",
+  "Hesap girişi ve kayıt": "Account access",
+  "Hesap girişi": "Sign in",
+  "Yeni hesap kaydı": "Create an account",
   "Hesap aç": "Create account",
   "Kullanıcı adı": "Username",
   "Şifre": "Password",
