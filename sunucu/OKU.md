@@ -1,5 +1,7 @@
 # Korant sunucusu (V51)
 
+> **Saklanan sunucu bileşeni.** Güncel ürün tarayıcıda yerel kayıt kullanır; bu sunucu yolu etkin değildir. Aşağıdaki bilgiler sunucu yeniden ele alındığında başvurulacak kod/kullanım kaydıdır. Güncel ürün kararı: [KARARLAR.md](../tools/astra/KARARLAR.md). Bu belge sunucuyu veya hesap/giriş özelliklerini açmaz.
+
 Yetkili oyun sunucusu. İstemci (`oyun-son/js/api.js`, uzak kip) hiçbir sonucu kendi hesaplamaz; her işlem burada
 `shared/world.js dispatch` ile — çevrimdışı deneme kipindeki **aynı** kurallarla — uygulanır.
 
@@ -16,7 +18,7 @@ node sunucu.mjs                              # dosya deposu, http://localhost:80
 DATABASE_URL=postgres://… PORT=8081 node sunucu.mjs   # PostgreSQL; aynı veritabanına birden çok örnek = çoklu sunucu
 ```
 Sunucuda `env.dev=false` (dev.* işlemleri kurallarda reddedilir), `env.guard=true` (hile koruması), `env.rules/build` =
-`shared/` özeti (güncellemede açık sekmeler `stale` kilidi alır). Kural reddi HTTP 200 + `{ok:false,code}`.
+`shared/`, `js/`, `css/` altındaki JS/CSS dosyaları ile `index.html` içeriğinin özeti (güncellemede açık sekmeler `stale` kilidi alır). İkili varlıklar ve `_tasarim/` bu özete dahil değildir. Kural reddi HTTP 200 + `{ok:false,code}`.
 
 Test: `export DATABASE_URL=$(bash test/sunucu/pg-hazirla.sh); node --test test/sunucu/sunucu.test.mjs`
 (iki sunucu örneği tek PostgreSQL'de: ad teklik, günlük ödülün 12 eşzamanlı istekte tek kez verilmesi, oturum devri,
@@ -24,7 +26,7 @@ derleme kilidi, dev/ödeme kapalı, şifre değişimi, kötü girdi). Tarayıcı
 
 **Güvenlik ayarları (Fable V51):** `DD_PROXY=1` yalnız güvenilen ters vekil arkasında verilir; o zaman istemci adresi
 `X-Forwarded-For` başlığının en sağdaki kaydından okunur. Verilmezse başlık yok sayılır (istemci yazabildiği için).
-Giriş freni üç sayaçlıdır (kullanıcı+adres 8, kullanıcı 30, adres 60 hatalı deneme / 15 dk); kayıt adres başına saatte 6;
+Giriş freni iki sayaçlıdır (kullanıcı+adres 8, adres 60 hatalı deneme / 15 dk); yalnız kullanıcıya bağlı sayaç kaldırılmıştır. Kayıt adres başına saatte 6;
 hesap başına en çok 10 oturum; scrypt en çok 4 eşzamanlı; API adres başına `DD_API_RPS` (25) / `DD_API_BURST` (80).
 Frenler sunucu örneği başınadır; çoklu sunucuda vekil katmanında da sınır önerilir.
 

@@ -9,7 +9,7 @@ import { astraBaslat } from './astra.js';
 // açılış görseli inince arkada iner; "Oyuna gir"e basılınca beklenir (düğme "Yükleniyor..." gösterir) ve ardından akış eskisiyle
 // birebir aynıdır. Paketli yayında (index.html, tools/paket/paketle.mjs) ikinci aşama window.DD_PAKET.oyun dosyasıdır.
 import { showStart, startNote } from './ui-acilis.js'; // açılış: sunucu seçimi ve giriş
-import { initI18n } from './i18n.js';
+import { initI18n, lang } from './i18n.js';
 import { ipucu } from './yukleme-metin.js'; // P33: GPT ipuçları (açılış yüklemesi)
 import { initAudio, register, setLoops } from './audio.js';
 import { INTRO_DONGU } from './ses-acilis.js'; // 2. tur: açılış müziği 1. aşamadan (ilk dokunuşta başlar)
@@ -93,10 +93,15 @@ const ertelenenCss = () => (cssSoz ||= Promise.all((window.DD_PAKET?.css || []).
 /** 2. tur: ekrandaki görünür <img>'ler bitti ve yazı tipi yüklemesi yok (en çok azami ms) — sıradaki ekranın ön indirmesi bundan sonra. */
 const ekranBitti = (azami = 4000) => new Promise(r => { const t0 = performance.now(); const bak = () => { const ok = [...document.querySelectorAll('img')].every(i => !i.offsetParent || i.complete) && document.fonts?.status !== 'loading'; if (ok || performance.now() - t0 > azami) r(); else setTimeout(bak, 150); }; bak(); });
 
-/** 2. aşama inemedi (bağlantı koptu ya da dosya yok): ekranda not + "Tekrar yükle" (önbelleği temizleyip yeniler). */
+/** 2. aşama yüklenemedi veya grafik motoru başlatılamadı: ekranda neden + "Tekrar yükle". */
 function yuklenemedi(e) {
-  console.warn('Oyun dosyaları yüklenemedi', e);
-  window.DDLoad.fail('Oyun dosyaları yüklenemedi. Bağlantını denetleyip yeniden dene.');
+  const webgl = e?.code === 'DD_WEBGL_INIT', en = lang() === 'en';
+  console.warn(webgl ? 'WebGL başlatılamadı' : 'Oyun dosyaları yüklenemedi', e);
+  window.DDLoad.fail(webgl
+    ? (en ? 'The graphics engine (WebGL) could not start. Check WebGL support and hardware acceleration in your browser, then try again.'
+      : 'Grafik motoru (WebGL) başlatılamadı. Tarayıcının WebGL desteğini ve donanım hızlandırma ayarlarını denetleyip yeniden dene.')
+    : (en ? 'Game files could not be loaded. Check your connection and try again.'
+      : 'Oyun dosyaları yüklenemedi. Bağlantını denetleyip yeniden dene.'));
 }
 
 (async () => {
@@ -117,11 +122,12 @@ function yuklenemedi(e) {
     else art.addEventListener('error',fallback,{once:true});
   }
   document.documentElement.classList.remove('ld-bekle');
-  await astraBaslat();
-  say('Hazır', 100);
+  // İlk düğme ASTRA/kit indirmesini beklemez; yüzde varlıklar tamamlanınca ilerler.
+  const astraP = astraBaslat().then(() => { say('Hazır', 100); });
   const bas = showStart(); // açılış resmi ve Oyuna gir (ui-acilis.js)
-  // 2. aşama arkada iner; ekran görselleri (ertelenmiş CSS) de ardından. Hata, düğmeye basılınca gösterilir.
-  const oyunP = ilkEkranBosaldi(L).then(oyunYukle);
+  // Modül kuruluşu ASTRA'dan sonra kalır (icons.js tek seferlik görsel kurulumu).
+  // Ret aynı turda bu zincire ve aşağıdaki hata işleyicisine bağlanır; hata düğmeye basılınca gösterilir.
+  const oyunP = Promise.all([astraP, ilkEkranBosaldi(L)]).then(oyunYukle);
   // 2. tur: 2. aşama indiyse ve oyuncu henüz "Oyuna gir"e basmadıysa, karakter ekranının görselleri (karakter stili, seçili karakterin
   // çizimi/yüzleri, sahne zemini; son açılışın ipucuyla) boşta önden iner. Ekranın geri kalanı (Kül ve Demir kabuğu, portreler, diğer
   // ekran görselleri) karakter ekranından sonra.

@@ -48,10 +48,16 @@
 
 Korant Online V51 — Team B. Proje aktif geliştirme aşamasındadır.
 
-Güncel geliştirme dalı: [team-b/integration](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/team-b/integration)
+Güncel ürün dalı: [team-b/batu-devam](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/team-b/batu-devam). Oynanabilir web ürünü `oyun-son/` altındadır; yerel kayıt kullanır. `team-b/integration` tarihsel koordinasyon ve devir kayıtlarını taşır.
+
+Kurulum ve paket üretimi: [KURULUM.md](KURULUM.md). Güncel ürün kararları: [tools/astra/KARARLAR.md](tools/astra/KARARLAR.md). Belge önceliği: [GUNCEL_REFERANS.md](docs/B_KOORDINASYON/GUNCEL_REFERANS.md); kullanıcının sonraki açık kararları önceliklidir.
+
+CI sonucu, ilgili commit SHA'sı ve gerçekten çalışan işleriyle okunmalıdır. [Unity workflow'u](.github/workflows/unity-motor.yml) `shared/` kaynak eşliğini ve Unity araçlarını kapsar; tek başına web arayüzünün kabulü değildir. Koşullu Android işinin çalışıp çalışmadığı ayrıca belirtilir.
 
 <details>
-<summary>Geliştirici araçları ve kurulum bilgileri</summary>
+<summary>Tarihsel geliştirici araçları ve submodule kaydı</summary>
+
+Bu bölüm eski ağacın kurulum kaydıdır. Güncel ürün dalında kök `vendor/`, `.gitmodules` ve `.claude/` bulunmaz; aşağıdaki submodule komutları güncel kurulum adımı değildir. `oyun-son/vendor/` içindeki çalışma zamanı bağımlılıkları ayrı ve korunmaktadır.
 
 Claude Code için mevcut skill ve agent koleksiyonları `vendor/` altında git submodule olarak bulunur. `.claude/skills/` ve `.claude/agents/` bağlantıları korunur.
 
