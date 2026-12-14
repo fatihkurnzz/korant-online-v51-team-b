@@ -56,7 +56,13 @@ function bagHtml() {
   const it = S.items.find(x => x.id === BAGV.sel), free = it && !eq.has(it.id);
   const acts = it ? `<button class="btn sm green" data-a="bagGo" data-to="party">Kuşan</button><button class="btn sm" data-a="bagGo" data-to="anvil">Örs'te bas</button>${free ? `${it.nt ? '' : '<button class="btn sm" data-a="bagGo" data-to="market">Pazara koy</button>'}<button class="btn sm" data-a="bagOne" data-op="dismantle">Parçala</button><button class="btn sm red" data-a="bagOne" data-op="sell">Sat</button>` : ''}` : '';
   const full = S.items.length >= BAG_LIMIT;
-  return `<div class="ivbag"><div class="ivside">${itemCard(it, acts, cmpWith(it))}</div>
+  const detail = it ? itemCard(it, acts, cmpWith(it)) : `
+    <div class="ivinfo bag-summary">
+      <i aria-hidden="true"></i>
+      <strong>${S.items.length} / ${BAG_LIMIT}</strong>
+      <div>${BAG_F.slice(1,4).map(([key,name]) => `<span>${name} <b>${S.items.filter(x => passes(x,key,eq)).length}</b></span>`).join('')}</div>
+    </div>`;
+  return `<div class="ivbag"><div class="ivside">${detail}</div>
     <div class="ivmain">${full ? '<div class="ivtop"><span class="mut">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</span></div>' : ''}
       <div class="sub ivf">${BAG_F.map(([k, n, ic]) => `<button data-a="bagF" aria-pressed="${BAGV.f === k}" data-id="${k}" class="${BAGV.f === k ? 'on' : ''}">${ri(ic)}${n}</button>`).join('')}</div>
       ${invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0, empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' })}

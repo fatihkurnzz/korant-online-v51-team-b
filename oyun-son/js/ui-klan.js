@@ -5,7 +5,7 @@ import { S, now } from './api.js';
 import { world } from './world.js';
 import { ACT, $, hud, win, modal, esc, fmt, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, cur, mobImg, lootToast, lootChip, lootKind, locked, lockNote, loading, med, resTile, achTag, tName, clockText } from './ui-core.js';
 import { ilvTag } from './esya-parts.js';
-import { CLAN, FACTIONS, dayKey } from '../shared/content.js';
+import { CLAN, FACTIONS, dayKey, UNLOCK } from '../shared/content.js';
 import { CLAN_LEVELS, CLAN_MAX_LEVEL, CLAN_DONATE, CLAN_XP, NISAN, RANKS, RANK_KEYS, PERMS, can, SUCCESSION_DAYS, CLAN_QUESTS, CLAN_SHOP, HUNT_DIFF, HUNT_CHESTS, huntRankReward, donateCap,
   BANNER_PAIRS, CAPE_COLORS, EMBLEMS, EMBLEM_KEYS, CAPE_STEPS, capeStep, capeOf, HQ_FAC, HQ_KEYS, HQ_MAX, hqLvl, hqCost, hqTime } from '../shared/clan.js';
 import { ri } from './icons.js';
@@ -48,7 +48,18 @@ const mark = () => { K.open = true; win.classList.add('klan'); }; // sekme şeri
 ACT.clan = d => {
   if (d?.tab) K.tab = d.tab;
   if (S.clan) K.fromHq = false;
-  if (locked('clan')) return openWin({ title: 'Klan Karargâhı', render: () => `<div class="hint">${ri('lock')} ${lockNote('clan')}</div>` });
+  if (locked('clan')) return openWin({ title: 'Klan Karargâhı', render: () => `
+    <section class="clan-preview" data-side="${S.faction === 'ocak' ? 'ocak' : 'sancak'}">
+      <div class="clan-entry">
+        <i class="clan-standard" aria-hidden="true"></i>
+        <h3>${FACTIONS[S.faction].name}</h3>
+        <div class="clan-lock">${ri('lock')} ${lockNote('clan')}</div>
+        <div class="clan-level"><b>${S.lvl}</b>
+          <progress value="${S.lvl}" max="${UNLOCK.clan}" aria-label="${lockNote('clan')}"></progress>
+          <b>${UNLOCK.clan}</b>
+        </div>
+      </div>
+    </section>` });
   if (!S.clan) return openWin({ title: 'Klan Karargâhı', load: loadLobby, render: lobby });
   p25cLoad();
   // 19 Kas: sekme şeridinde yalnız altı ana sekme, pencerenin üstünde (top). Sancak ve Hisar klan toprağındaki binalarından açılır;
