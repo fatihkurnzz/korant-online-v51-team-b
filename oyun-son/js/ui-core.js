@@ -399,6 +399,7 @@ const CTX = [
   ['scr:vs', { res: ['energy'] }],
   ...['Silah ve Kalkan', 'Zırh', 'Takı', 'Tüccar', 'Pazar', 'İksir ve Parşömen', 'Parçala ya da Sat', 'Örs', 'Maden', 'Çanta'].map(t => [t, { res: ['akce'] }]),
   ...['Karaborsa', 'Premium', 'Yakut Al', 'Kervan'].map(t => [t, { res: ['yakut'] }]),
+  ['Klan Bul ve Kur', { res: ['akce', 'yakut'] }],
   ['Kristal Nöbeti', { res: ['akce', 'yakut'] }],
   ...['Kapı', 'Destan', 'Meydan Sezonu'].map(t => [t, { res: ['energy'] }]),
   ['Meydan', { res: ['energy'] }],

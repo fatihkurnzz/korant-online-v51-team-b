@@ -1,0 +1,93 @@
+/* R050 · Klan araması, başvurular ve kuruluş masası */
+@layer astra {
+ #game #win.full[data-scr=klanara]:not(.icm-kapali) .frame:has(#page .guild-desk) {
+  grid-template-rows:max(44px,13vmin) minmax(0,1fr)!important;
+  background:radial-gradient(ellipse at 48% 55%,#273333,#171e24 57%,#0c1016)!important
+ }
+ #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header {background:none!important;border:0!important}
+ #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header h2 {
+  position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  font-size:clamp(14px,2.75vw,52px)!important;text-align:center!important;
+  text-shadow:0 2px 2px #000,0 0 11px #d095443d!important
+ }
+ #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header::before {
+  content:''!important;position:absolute!important;left:2%;width:16%;height:85%;display:block!important;
+  background:var(--sv-logo,var(--logo-korant,none)) center/contain no-repeat!important
+ }
+ #game #win.full[data-scr=klanara]:not(.icm-kapali) .wbody:has(#page .guild-desk) {
+  grid-template-rows:max(44px,10vmin) minmax(0,1fr)!important
+ }
+ #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs {
+  width:90%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  padding:0 20%!important;border-bottom:1px solid #96805a!important
+ }
+ #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs button {
+  font:600 max(12px,1.52vw)/1.2 "Source Serif 4",Georgia,serif!important;
+  background:none!important;border:0!important;box-shadow:none!important
+ }
+ #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs button.on {
+  background:linear-gradient(transparent,#c694403b)!important;box-shadow:inset 0 -2px #f4d077!important
+ }
+ #game #win.full #page .social-room.guild-desk {
+  --g:clamp(4px,1.35vmin,16px);
+  display:grid;grid-template:minmax(0,1fr)/minmax(0,1.65fr) minmax(0,1fr);gap:3%;
+  background:none!important;box-shadow:none!important;border:0!important;width:90%!important;margin:4vmin auto 5vmin;
+  padding:0;overflow:hidden;font:500 clamp(12px,1.48vw,26px)/1.2 "Source Serif 4",Georgia,serif
+ }
+ #game #win #page .guild-search {display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;gap:2.6vmin}
+ #game #win #page :is(.guild-guide,.guild-list,.guild-sign) {min-height:0;overflow:auto;scrollbar-color:#79684d #0d1016;scrollbar-width:thin}
+ #game #win #page .guild-list {padding-right:var(--g)}
+ #game #win #page .guild-row:not([hidden]) {
+  display:flex;align-items:center;gap:var(--g);padding:var(--g);margin:0 0 var(--g);min-height:14vmin;
+  background:linear-gradient(110deg,#263133,#1a2026 60%,#252a2c);border:1px solid #8a774f;border-radius:4px;
+  box-shadow:inset 0 0 0 2px #11151b,0 2px 5px #08090c88
+ }
+ #game #win #page .guild-row .grow {min-width:0;flex:1}
+ #game #win #page .guild-row .bnr {width:min(10%,8.6vmin)!important;height:auto!important;flex:none;max-height:11vmin}
+ #game #win #page .guild-row .chip {font:inherit;font-size:.87em}
+ #game #win #page .guild-desk .guild-row .mut {margin:0!important}
+ #game #win #page .guild-desk input {
+  width:100%!important;min-width:0!important;height:max(44px,6.6vmin)!important;
+  color:#ffeeca!important;background:#10151a!important;border:1px solid #706249!important;
+  padding:0 .7em!important;border-radius:4px!important;font:inherit!important
+ }
+ #game #win #page .guild-desk input:focus {outline:2px solid #f7c051;outline-offset:-3px}
+ #game #win #page .guild-desk button {
+  flex:0 0 auto!important;min-height:44px!important;min-width:44px!important;width:auto!important;max-width:28%;
+  padding:.3em .85em!important;color:#fff2d0!important;text-shadow:0 1px 3px #000;
+  background:linear-gradient(#cb9741,#774719)!important;
+  border:1px solid #f1d087!important;box-shadow:inset 0 0 0 2px #392513!important;
+  font:700 max(12px,1em)/1.12 "Source Serif 4",Georgia,serif!important;white-space:normal!important
+ }
+ #game #win #page .guild-desk button:disabled {filter:grayscale(1);opacity:.75}
+ #game #win #page .guild-sign {
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;
+  padding:4vmin 8%;gap:var(--g);text-align:center;align-items:center;
+  background:linear-gradient(#2d2b23a3,#13171c),var(--a-ui_halk_panel_center_tile_512) center/cover;
+  border:1px solid #8e7547;border-image:var(--a-ui_halk_card_frame_9slice) 44 / 3.8vmin;
+  box-shadow:0 3px 8px #07080bba
+ }
+ #game #win #page .guild-sign b {font-size:1.23em;color:#f3d295}
+ #game #win #page .guild-sign .clan-standard {width:100%;height:100%}
+ #game #win #page .guild-sign button {width:85%!important;max-width:none!important;justify-self:center;height:max(44px,8vmin);text-transform:uppercase}
+ #game #win #page .guild-row button.btn {background-image:linear-gradient(#bf9146,#724315)!important}
+ #game #win #page .guild-sites {display:grid;gap:var(--g);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+ #game #win #page .guild-sites>div {
+  background:#10151ba6;border:1px solid #756343;padding:var(--g);border-radius:4px;
+  display:grid;grid-template-columns:clamp(44px,9vmin,84px) minmax(0,1fr);gap:.25em .7em;align-content:center
+ }
+ #game #win #page .guild-sites i {grid-row:span 2;min-height:44px;display:flex;align-items:end;justify-content:end;background:var(--facility) center/contain no-repeat}
+ #game #win #page .guild-sites b {color:#e6bf76}
+ #game #win #page .guild-sites small {font-size:max(11px,.85em);color:#dddfdd}
+ #game #win #page .guild-guide {padding-right:var(--g)}
+ #game #win #page .guild-guide .hint {padding:.7em!important}
+ @media(max-height:500px),(max-width:850px) {
+  #game #win.full #page .social-room.guild-desk {width:96%!important;margin:2vmin auto;gap:1.6%}
+  #game #win #page .guild-search {gap:var(--g)}
+  #game #win #page .guild-sign {padding:2vmin 4%}
+  #game #win #page .guild-sign b {font-size:1.06em}
+  #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs {padding:0 6%!important}
+  #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header h2 {left:43%!important}
+  #game #win #page .guild-desk button {padding:.25em .48em!important}
+ }
+}
