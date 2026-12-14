@@ -1,14 +1,9 @@
-// Sunucu bağlantısı. İstemci hiçbir sonucu kendi hesaplamaz: işlemi gönderir, dönen kaydı gösterir.
-// Sürüm 12: HESAP → en çok 3 KARAKTER. boot() hesabı açar (karakter listesi: ACC), oyun kaydı (S) karakter seçilince gelir.
-// Hesap işlemleri act('char.list' | 'char.create' | 'char.select' | 'char.delete', …) ile gider (shared/account.js);
-// char.select ve char.create seçili karakterin kaydını S'ye yükler.
-//  - Uzak mod (varsayılan): /api uçları, jeton localStorage'da.
-//  - Yerel mod (?local=1 ya da deneme derlemesi): aynı kurallar (shared/game.js) tarayıcıda çalışır,
-//    kayıt bu cihazda tutulur. Yalnızca çevrimdışı deneme içindir; ilerleme sunucuya taşınmaz.
+// Bu sürümde yerel kayıt etkin. Karakter listesi ACC, seçilen karakterin kaydı S içindedir.
+// Uzak istemci çevrimiçi sürüm için korunur. Yerel kayıtlar sunucuya taşınmaz.
 import { applyFactionNames } from '../shared/content.js';
 const params = new URLSearchParams(location.search);
-import { LOCAL, K_TOKEN, hasToken } from './api-temel.js'; // açılış ekranıyla ortak (api-temel.js)
-export { LOCAL, hasToken };
+import { LOCAL, K_TOKEN } from './api-temel.js'; // açılış ekranıyla ortak (api-temel.js)
+export { LOCAL };
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del: k => { try { localStorage.removeItem(k); } catch { } } };
 
 export let S = null;      // seçili karakterin kaydı (sunucudan gelen son hâl); karakter seçilmeden null
@@ -74,14 +69,13 @@ const remote = {
       this.legacy = j; const p = j.state;
       return { chars: p ? [{ id: '1', name: p.name, race: p.faction, cls: p.char?.cls || p.heroes?.h0?.cls || 'warrior', lvl: p.lvl, look: p.char || null, at: p.createdAt || 0 }] : [], max: 3, cur: '1' };
     }
-    catch (e) { if (e.code === 'auth') ls.del(K_TOKEN); throw e; } // süresi dolmuş oturum: main.js giriş ekranını açar
+    catch (e) { if (e.code === 'auth') ls.del(K_TOKEN); throw e; }
   },
-  // Hesap işlemleri: /api/char { type, … } → { result, state? }. Hesap yoksa (jeton yok) ilk char.create /api/register'a gider
   // ve jeton döner. ESKİ SUNUCU (char uçları yok): /api/me'nin kaydı tek karakter sayılır.
   async char(type, a) {
     if (!ls.get(K_TOKEN)) {
       if (type === 'char.list') return { chars: [], max: 3, cur: null };
-      throw new ApiError('auth', 'Önce giriş yap.'); // yeni sunucu: hesap /api/auth ile açılır (ui-giris.js)
+      throw new ApiError('auth', 'Bağlantı kurulamadı.');
     }
     if (this.legacy && (type === 'char.select' || type === 'char.list')) { const L = this.legacy; if (type === 'char.list') return this.boot(); setState(L.state, L.time, L.dev); claimTab(); return { id: '1' }; } // eski sunucu
     const j = await this.call('/api/char', { type, ...a });
@@ -200,15 +194,7 @@ export function act(type, payload = {}) {
   queue = p.catch(() => {});
   return p;
 }
-// ---- Hesap girişi (yeni sunucu, sunucu/auth.js): kullanıcı adı + şifre → oturum jetonu (bu cihazda saklanır) ----
-export async function authCall(kind, user, pass) { // kind: 'login' | 'register'
-  const j = await remote.call(`/api/auth/${kind}`, { user, pass });
-  ls.set(K_TOKEN, j.token); if (j.build) build = j.build; if (j.time) offset = j.time - Date.now();
-  return j.user;
-}
-export async function logout() { if (!LOCAL) { try { await remote.call('/api/auth/logout'); } catch { } } ls.del(K_TOKEN); location.reload(); }
-export async function changePassword(old, pass) { const j = await remote.call('/api/auth/password', { old, pass }); ls.set(K_TOKEN, j.token); return true; }
-export function resetLocal() { clearTimeout(saveT); const r = ls.get(K_WORLD); if (r) ls.set(K_YEDEK, r); ls.del(K_WORLD); ls.del(K_TOKEN); location.reload(); } // açık sıfırlamada da son kayıt yedekte kalır
+export function resetLocal() { clearTimeout(saveT); const r = ls.get(K_WORLD); if (r) ls.set(K_YEDEK, r); ls.del(K_WORLD); location.reload(); } // açık sıfırlamada da son kayıt yedekte kalır
 // Gerçek parayla satın alma uçları (/api/pay/order, /api/pay/confirm): yalnızca sunucuda vardır. Çevrimdışı denemede
 // ödeme alınamaz; arayüz bunu oyuncuya açıklar (ui-odeme.js). Diğer işlemlerle aynı sırada gönderilir.
 export function payCall(path, body = {}) {
@@ -226,6 +212,7 @@ export function payCall(path, body = {}) {
 // Yasak ekranının yoklaması: yasak sürüyorsa güncel bilgisini, bittiyse null döndürür (sıra ve kilit dışında çalışır).
 // Sunucuya ulaşılamazsa ApiError('network') fırlatır.
 export async function recheckBan() {
+  if (LOCAL) return null;
   const j = await remote.call('/api/me');
   if (j.time) offset = j.time - Date.now();
   const b = j.result?.block || null;

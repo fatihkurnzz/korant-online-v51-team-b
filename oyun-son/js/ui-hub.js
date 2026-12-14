@@ -9,7 +9,7 @@ import { CAPITALS, capitalOf, dayKey } from '../shared/content.js';
 import { serverTag, serverEmblem } from './ui-sunucu.js';
 import { rankIdx, rankName, nextRank } from '../shared/rutbe.js';
 import { playFragman } from './ui-fragman.js';
-import { S, now, DEV, devUI, LOCAL, resetLocal, onState, logout } from './api.js';
+import { S, now, DEV, devUI, LOCAL, resetLocal, onState } from './api.js';
 import { NUFUS_LINE, FULL_TEXT, blessed } from '../shared/nufus.js'; // nüfus dengesi: Bereket rozeti, dolu ırk kartı
 import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, ico, slotIco, myTier, DEF_W, energyNow, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
 import { camRig, project, setShift, setHfov, THREE, RENDER } from './engine3d.js';
@@ -696,7 +696,7 @@ ACT.quick = () => {
 };
 // Çanta penceresi: ui-envanter.js
 ACT.drawer = () => showModal(`<h2>Menü</h2><div class="in">
-  ${[['rankMenu', 'rank', 'Sıralama'], ['rehber', 'book', 'Rehber: oyunun bütün sistemleri'], ['friendsMenu', 'party', `Arkadaşlar${me.req ? ` · ${me.req} yeni istek` : ''}`], ['promoMenu', 'gift', 'Promosyon kodu kullan'], ['supportMenu', 'mail', 'Sorun / Teknik Destek'], ...(SERIES_ACIK ? [['seriesOpen', 'film', 'Mini Dizi']] : []), ['server', 'clan', 'Sunucu: Ares'], ['fullscreen', 'expand', 'Tam ekran'], ...(LOCAL ? [] : [['logoutMenu', 'lock', 'Çıkış yap']]), ['charSwitchMenu', 'party', 'Karakter değiştir']].map(([a, i, t]) => `<button class="ibtn" data-a="${a}"><span class="ico g1 sm">${svg(i)}</span><span><b>${t}</b></span>${a === 'seriesOpen' && seriesNewCount(S) ? '<span class="badge dot md-dot"></span>' : ''}</button>`).join('')}
+  ${[['rankMenu', 'rank', 'Sıralama'], ['rehber', 'book', 'Rehber: oyunun bütün sistemleri'], ['friendsMenu', 'party', `Arkadaşlar${me.req ? ` · ${me.req} yeni istek` : ''}`], ['promoMenu', 'gift', 'Promosyon kodu kullan'], ['supportMenu', 'mail', 'Sorun / Teknik Destek'], ...(SERIES_ACIK ? [['seriesOpen', 'film', 'Mini Dizi']] : []), ['server', 'clan', 'Sunucu: Ares'], ['fullscreen', 'expand', 'Tam ekran'], ['charSwitchMenu', 'party', 'Karakter değiştir']].map(([a, i, t]) => `<button class="ibtn" data-a="${a}"><span class="ico g1 sm">${svg(i)}</span><span><b>${t}</b></span>${a === 'seriesOpen' && seriesNewCount(S) ? '<span class="badge dot md-dot"></span>' : ''}</button>`).join('')}
   </div>`, 'menu');
 // 23 Kas (P23 K5): tek ızgara, tek kart biçimi; "Sunucu: Ares" madde değil başlıkta küçük bilgi (css/p23-anaekran.css)
 const drawerOld = ACT.drawer;
@@ -717,10 +717,9 @@ function p23Drawer() {
       card('supportMenu', 'destek', 'Destek', 'İletişim ve yardım', supportBadge().tickets),
       ...(SERIES_ACIK ? [card('seriesOpen', 'mini-dizi', 'Mini Dizi', 'Korant hikâye bölümleri', seriesNewCount(S))] : []),
     ].join('')}</div>
-    <div class="p23m-ft"><button class="p23m-alt" data-a="settings"><i style="--g:var(--p23-glif-ayarlar)"></i>Ayarlar</button><button class="p23m-alt" data-a="fullscreen"><i style="--g:var(--p23-glif-tam-ekran)"></i>Tam Ekran</button><button class="p23m-alt" data-a="charSwitchMenu"><i style="--g:var(--p23-glif-karakter-degistir)"></i>Karakter Değiştir</button>${LOCAL ? '' : '<button class="p23m-alt" data-a="logoutMenu">Çıkış yap</button>'}</div>`, 'p23m');
+    <div class="p23m-ft"><button class="p23m-alt" data-a="settings"><i style="--g:var(--p23-glif-ayarlar)"></i>Ayarlar</button><button class="p23m-alt" data-a="fullscreen"><i style="--g:var(--p23-glif-tam-ekran)"></i>Tam Ekran</button><button class="p23m-alt" data-a="charSwitchMenu"><i style="--g:var(--p23-glif-karakter-degistir)"></i>Karakter Değiştir</button></div>`, 'p23m');
 }
 ACT.rankMenu = () => { closeModal(); ACT.rank(); };
-ACT.logoutMenu = () => confirmBox('Çıkış yap', 'Bu cihazdaki oturumun kapanır. Karakterlerin sunucuda hesabında kalır.', () => logout(), 'Çıkış yap');
 // Menü kısayolları: pencereyi kapatıp ilgili ekranı açar
 // Tam ekran aç/kapa (tarayıcı izin vermezse, ör. iPhone Safari ya da gömülü çerçeve, kısa uyarı)
 ACT.fullscreen = async () => {

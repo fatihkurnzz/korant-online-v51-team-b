@@ -111,7 +111,7 @@ function yuklenemedi(e) {
   document.documentElement.classList.remove('ld-bekle');
   await astraBaslat();
   say('Hazır', 100);
-  const bas = showStart(); // sunucu seçimi + giriş / oyuna gir (ui-acilis.js)
+  const bas = showStart(); // açılış resmi ve Oyuna gir (ui-acilis.js)
   // 2. aşama arkada iner; ekran görselleri (ertelenmiş CSS) de ardından. Hata, düğmeye basılınca gösterilir.
   const oyunP = ilkEkranBosaldi(L).then(oyunYukle);
   // 2. tur: 2. aşama indiyse ve oyuncu henüz "Oyuna gir"e basmadıysa, karakter ekranının görselleri (karakter stili, seçili karakterin
@@ -124,7 +124,7 @@ function yuklenemedi(e) {
   const iz = ad => { try { performance.mark('dd:' + ad); } catch { } }; // 2. tur: ölçüm izleri (tools/perf/akis_olc.js okur)
   iz('tik');
   try { M = await oyunP; } catch (e) { yuklenemedi(e); return; }
-  const { boot, LOCAL, locked, hasToken, showLogin, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle, karakterEkraniOnYukle, baskentOnYukle, savasOnYukleKarakter } = M;
+  const { boot, LOCAL, locked, preloadModels, ACT, gfx, loadPortraitOverrides, kdGorsel, karakterYukle, kayitKartiYukle, karakterEkraniOnYukle, baskentOnYukle, savasOnYukleKarakter } = M;
   // 2. tur: başkent ilk kez göründükten ve kendi gerekleri (yukleme-sira sonraki) + görünen görselleri bittikten sonra boşta, ilk savaşın
   // gerekleri (kahraman parçası, yaratıklar, VFX, VS görselleri) önden iner — başkentin kendi indirmeleriyle yarışmaz.
   // Başkent "giyinik" sayılır: hub2d + etkin HUD'un parçaları uygulandı (html.k11 = onaylı HUD v11; html.h21 = V2.1 yedeği) ya da en geç 20 sn.
@@ -147,11 +147,9 @@ function yuklenemedi(e) {
   const gerek = Promise.all([karakterCss(), loadPortraitOverrides(), karakterYukle()]);
   if (rig) modelleriErtele(preloadModels);
   let s;
-  if (!hasToken()) { L && (L.hidden = true); await showLogin(); if (L) L.hidden = false; } // sunucuya bağlı derleme: önce hesap
   for (;;) {
     try { s = await boot(); break; }
     catch (e) {
-      if (e.code === 'auth') { L && (L.hidden = true); await showLogin('Oturumun sona erdi. Tekrar giriş yap.'); if (L) L.hidden = false; continue; }
       startNote(`${e.message} · Yeniden deneniyor…`); await new Promise(r => setTimeout(r, 3000));
     }
   }

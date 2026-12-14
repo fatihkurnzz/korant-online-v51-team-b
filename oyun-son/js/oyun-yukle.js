@@ -1,8 +1,7 @@
 // Açılışın 2. aşaması (main.js → oyunYukle): ilk dokunulabilir ekranda gerekmeyen bütün oyun modülleri. Sıra, eski main.js'in
 // statik içe aktarma sırasıyla aynıdır (değerlendirme sırası korunur); 1. aşamada zaten yüklenmiş olanlar (ui-acilis, i18n, gfx,
 // yukleme-metin, audio, orient) yeniden değerlendirilmez. Paketli yayında bu modül ve bağımlılıkları tek dosyadır (js/pk-oyun-*.js).
-export { boot, act, LOCAL, locked, hasToken } from './api.js';
-export { showLogin } from './ui-giris.js'; // kullanıcı adı + şifre (yeni sunucu)
+export { boot, act, LOCAL, locked } from './api.js';
 export { preloadModels } from './skinned.js';
 export { ACT } from './ui-core.js';
 import './adlar-tr.js'; // Türkçe eşya/yetenek adları (dil katmanı, M5)

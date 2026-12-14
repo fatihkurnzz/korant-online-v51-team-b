@@ -1,5 +1,4 @@
-// Tek dünya. Yükleme, giriş ve hata denetimleri müziği ve sahneyi kesmeden aynı yüzeyde kalır.
-import { LOCAL, hasToken } from './api-temel.js'; // api.js'in tamamı değil: açılış ekranı oyunun geri kalanını beklemesin (PERFORMANS.md)
+// Tek dünya. Yükleme, başlangıç ve hata denetimleri müziği ve sahneyi kesmeden aynı yüzeyde kalır.
 import { SERVER } from '../shared/content.js';
 import { v15GirisYukle } from './p35-v15-giris.js';
 
@@ -10,7 +9,7 @@ const g2 = () => document.documentElement.classList.contains('giris2');
 const YAPIT = () => window.__KORANT_YAPIT || null;
 export function serverName() { return SERVER.name; }
 
-/** Giriş eylemi beklerken gerçek hata ve tekrar deneme denetimleri bağlı kalır. */
+/** Başlangıç eylemi beklerken gerçek hata ve tekrar deneme denetimleri bağlı kalır. */
 export async function showStart() {
   const L = document.getElementById('loading'), foot = L?.querySelector('.ld-foot');
   if (!foot) return;
@@ -27,7 +26,7 @@ export async function showStart() {
   enter.type = 'button';
   enter.className = modern ? 'sv-go' : 'ld-go';
   const caption = document.createElement('span');
-  caption.textContent = modern || LOCAL || hasToken() ? 'Oyuna gir' : 'Giriş yap';
+  caption.textContent = 'Oyuna gir';
   enter.append(caption);
   const note = document.createElement('div');
   note.className = 'ld-note';

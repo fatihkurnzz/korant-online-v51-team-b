@@ -59,7 +59,7 @@ function renderSupport() {
   if (SP.view === 'new') {
     return `<div class="dsk"><button class="btn sm" data-a="spList">‹ Geri</button>
       <h3>Yeni talep</h3>
-      <p class="mut">Sorununu yaz; yanıtı burada, bu pencerede göreceksin. Şifreni ya da kişisel bilgilerini yazma.</p>
+      <p class="mut">Sorununu yaz. Yanıtı bu pencerede göreceksin. Kişisel bilgilerini paylaşma.</p>
       <div class="dsk-cats">${Object.keys(SUPPORT.cats).map(c => `<button class="btn sm ${SP.cat === c ? 'green' : ''}" data-a="spCat" data-c="${c}">${catIco(c)}${CAT(c)}</button>`).join('')}</div>
       <input type="text" id="spsub" maxlength="${SUPPORT.subject}" placeholder="Başlık" autocomplete="off" style="width:100%">
       <textarea id="sptxt" maxlength="${SUPPORT.text}" rows="5" placeholder="Sorunu anlat" style="width:100%"></textarea>
