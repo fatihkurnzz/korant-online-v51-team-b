@@ -593,22 +593,26 @@ function k11Html(pts, qr) {
   return `<div class="k11hud realm" data-irk="${f}">
     <div class="r-profile" data-region="karakter_karti">
       <button data-a="profile" class="r-face k11h-pf" aria-label="Profil">${v15PortreImg() || avatarImg('ava')}</button>
-      <button data-a="profile" class="r-name"><strong>${esc(S.name)}</strong><span>Sv.${S.lvl}</span><br>⚔ ${fmt(partyPower(S))}
-      <i style="--progress:${xp}%"></i></button>
+      <button data-a="profile" class="r-name" aria-label="${esc(S.name)} · Seviye ${S.lvl}">
+        <strong>${esc(S.name)}</strong><span>Sv.${S.lvl}</span><small>⚔ Güç ${fmt(partyPower(S))}</small>
+      </button>
       <button data-a="premium" class="r-prem">Premium${t ? ' '+t : ''}</button>
+      <div class="r-tools">
+        <button data-a="friends" aria-label="Arkadaşlar">${svg('party')}${seal(me.req)}</button>
+        <button data-a="avantaj" aria-label="Avantajlar"><i></i>${seal(av.n)}</button>
+      </div>
+      <div class="r-exp" role="meter" aria-label="Deneyim" aria-valuenow="${Math.round(xp)}"><i style="width:${xp}%"></i></div>
     </div>
-    <div class="r-city" data-region="sehir_basligi"><button data-a="drawer" class="k11h-menu">${title} ≡${seal(menuNk)}</button></div>
+    <div class="r-city" data-region="sehir_basligi"><button data-a="drawer" class="k11h-menu" aria-label="${title} · Menü">${title}<i aria-hidden="true">≡</i>${seal(menuNk)}</button></div>
     <div class="r-wallet" data-region="kaynak_grubu">
       <button data-a="shop"><i></i>Akçe <b>${fmt(S.akce)}</b></button><button data-a="shop"><i></i>Enerji <b class="s2-enr">${en.e}/${ENERGY.max}</b></button><button data-a="yakutAl"><i></i>Yakut <b>${fmt(S.yakut)}</b></button>
-      <button data-a="mail">Posta<em id="k11posta" hidden>!</em></button><button data-a="drawer" class="r-menu">Menü</button><button data-a="settings">Ayarlar</button>
+      <button data-a="mail"><i></i>Posta<em id="k11posta" hidden>!</em></button><button data-a="achs"><i></i>Başarımlar</button><button data-a="settings"><i></i>Ayarlar</button>
     </div>
     <div class="r-side">
       <button data-a="onlineOpen" class="k11-sandik" aria-label="Çevrimiçi ödül"><b class="k11-suret">Ödül</b></button>
-      <button data-a="avantaj" aria-label="Avantajlar">✦ ${av.n}</button>
-      <button data-a="friendsMenu">Dostlar${seal(me.req)}</button>
       <button data-a="realmWeather">${esc(WEATHER[weatherAt(now())].name)}</button>
     </div>
-    <nav data-region="alt_kisayol_bari">${nav.map(([a,k,ad,n])=>`<button class="k11h-nav-${k}" data-a="${a}"><i style="background-image:var(--k11-nav-${k})"></i><span>${ad}</span>${seal(n)}</button>`).join('')}</nav>
+    <nav data-region="alt_kisayol_bari">${nav.map(([a,k,ad,n])=>`<button class="k11h-nav-${k}" data-a="${a}"><i style="background-image:var(--a-simge-${k==='gorev'?'gorevler':k}_256,var(--k11-nav-${k}))"></i><span>${ad}</span>${seal(n)}</button>`).join('')}</nav>
     <button data-region="savas_butonu" class="k11h-savas" data-a="savas">Savaş</button>
   </div>`;
 }

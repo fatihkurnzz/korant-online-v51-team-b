@@ -6,11 +6,18 @@
 // Geri alma: dd_r4='0' / ?r4=0 (tamamı) · dd_r4_<kategori>='0' / ?r4_<kategori>=0 (tek kategori). Kayıtlara dokunulmaz.
 // Olaylar: 'dd-r4' { paket } (paket hazır) · 'dd-r4-geri' { neden } (oturumda geri alındı).
 import { R4 } from './rev04-dizin.js';
+import { KIT } from './kit-dizin.js';
 import { ASTRA } from './astra-dizin.js';
 // Yeni kaynakların sahipliği tek pakette. Geç tamamlanan eski istek aynı adresi ezemez.
 const yeni = new Set(ASTRA.v.map(([k])=>k));
 for (const d of Object.values(R4.p)) d.v = d.v.filter(([k])=>!yeni.has(k));
 R4.p.astra = ASTRA;
+// Kit, ayrı bir kaynak sınıfı. Aynı boyut, bütünlük ve geri alma kuralları.
+R4.p.kit = {
+  u:'img/r4/kit.bin?v='+KIT.h.slice(0,10), h:KIT.h,
+  n:KIT.parts.reduce((total,[,,length])=>total+length,0),
+  v:KIT.parts.map(([name,start,length])=>['kit:'+name,start,length])
+};
 const DOM = typeof document !== 'undefined';
 const root = DOM ? document.documentElement : { dataset: {}, classList: { add() { }, remove() { } } }, URLS = new Map(), bekleyen = new Map(), hazir = new Set(), PAKET = new Map(), hatalar = [];
 let geri = !DOM; // tarayıcı dışı (node testleri): REV04 yok, eski yol

@@ -258,9 +258,12 @@ function s2Pos(id) {
   const q = S2[id]; if (!q || !s2R.w) return null;
   const m = 20; // dar/uzun ekranda kenara taşan etiket ekranın içine çekilir
   if (s2k11) {
-    const x = s2R.x + q[0] * s2R.w / 100;
+    const px = id === 'iksir' && view.w < 1100 ? 65 : q[0];
+    const x = s2R.x + px * s2R.w / 100;
     let y = s2R.y + q[1] * s2R.h / 100;
-    if (id === 'portal') y = Math.min(view.h - 78, y);
+    if (id === 'portal') y = Math.min(view.h - Math.max(78, s2R.w * .075), y);
+    if (id === 'king' || id === 'clanhq') y = Math.max(26, y);
+    if (id === 'han') y = Math.min(view.h - Math.max(112, view.w*.096+22), y);
     if (id === 'iksir' || id === 'wheel') y = Math.max(view.h <= 550 ? 111 : 159, y);
     return { x, y };
   } // v11: pin sahne dönüşümüne bağlı kalır (kenara sıkıştırma yok)
@@ -269,8 +272,8 @@ function s2Pos(id) {
 // K03/K04 · 2720×1530 temiz sahne ile aynı normalize koordinat sistemi.
 export const k11On = () => { try { return !/[?&]k11=0/.test(location.search) && localStorage.getItem('dd_k11') !== '0'; } catch { return true; } };
 const S2_IRK11 = {
-  sancak: { mine:[10,33],anvil:[29,28],han:[14,58],zaferAniti:[33,76],monument:[50,40],portal:[50,86],iksir:[65,22],karaborsa:[71,55],wheel:[89,25],ahir:[89,61],clanhq:[58,12],king:[43,12] },
-  ocak: { mine:[10,44],anvil:[29,44],han:[13,59],zaferAniti:[32,75],monument:[50,51],portal:[50,85],iksir:[65,45],karaborsa:[71,67],wheel:[88,48],ahir:[86,81],clanhq:[58,12],king:[43,12] }
+  sancak: { mine:[9.65,33],anvil:[29,28.1],han:[15.6,56.9],zaferAniti:[32.9,76.1],monument:[50,40.4],portal:[50,86.3],iksir:[73.3,21.9],karaborsa:[71.2,54.5],wheel:[89.4,25.3],ahir:[88.7,61.1],clanhq:[58,12],king:[43,12] },
+  ocak: { mine:[11.4,48.8],anvil:[28.7,43.7],han:[15.9,76.5],zaferAniti:[30.4,73.9],monument:[50,63.1],portal:[50,88.6],iksir:[69.2,45.2],karaborsa:[70.9,71.8],wheel:[87.5,48.3],ahir:[86.1,81],clanhq:[58,12],king:[43,12] }
 };
 let s2k11 = false;
 function s2Layout() {
@@ -304,12 +307,30 @@ async function s2Kur(yer) {
   const root = document.documentElement;
   root.dataset.hub2d = klan ? 'klan' : yer; root.dataset.sehir2 = '1';
   layer.innerHTML = ''; s2box = null; s2cv = null;
-  // başkent, Yemin Pazarı (P28) ve Klan Obası (P29): tek <img>, düz koyu zemin (#hub2d arka planı), efekt/sprite/ikon yok; eski map_carsi/map_klan_* inmez
+  // Parıltılar yalnız başkentte, sahnenin yerel koordinatlarında hareket eder.
   const src = klan ? S2_KLAN_BG[f] || S2_KLAN_BG.ocak : alt ? S2_CARSI_BG : s2k11 ? f === 'ocak' ? 'sahneler/k04.webp' : 'sahneler/k03.webp' : S2_BG[f] || S2_BG.ocak;
   layer.innerHTML = `<div class="s2-box s2-foto"><img class="s2-bg" src="${src}" alt="" draggable="false" decoding="async"></div>`;
   if (s2k11) layer.insertAdjacentHTML('afterbegin', '<img class="r-bleed" src="'+src+'" alt="">');
   s2box = layer.querySelector('.s2-box'); s2Layout();
   if (alt && !klan) s2Figur(s2box);
+  if (s2k11) {
+    const fire = f === 'ocak';
+    const lights = fire ? [[50,53,10],[50,80.5,12],[36,34,6],[64,34,6],[14,40,4],[87,32,3]]
+                        : [[50,48,10],[50,76,11],[46.5,35,3],[53.5,35,3],[26,40,5],[13,68,3]];
+    const fx = document.createElement('div');
+    fx.className = 'realm-fx '+f; fx.setAttribute('aria-hidden','true');
+    for (const [i,[x,y,size]] of lights.entries()) {
+      const glow = document.createElement('i');
+      glow.style.cssText = `left:${x}%;top:${y}%;width:${size}%;animation-delay:${-i*.47}s`;
+      if (i < 2) for (let j=0; j<6; j++) {
+        const spark = document.createElement('b');
+        spark.style.cssText = `left:${16+j*13}%;animation-delay:${-j*.73-i}s;animation-duration:${2.8+j*.32}s`;
+        glow.append(spark);
+      }
+      fx.append(glow);
+    }
+    s2box.append(fx);
+  }
 }
 // YASHKA (q_yashka, 2 Ara 2026): Yemin Pazarı fotoğrafında Şaman Yashka'nın AYRI figürü (yaşlı ork kadın). Fotoğrafta o kişi boyalı değil;
 // figür fotoğrafın üstünde ayrı katmandır (fotoğraf değişmez). Konum fotoğraf yüzdesiyle: x = ayak merkezi, y = ayak tabanı, h = boy
