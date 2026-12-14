@@ -9,7 +9,6 @@ import { CHAR, validCharName } from '../shared/roster.js';
 import { FULL_TEXT, NUFUS_LINE } from '../shared/nufus.js';
 import { lookOptions, lookDefault, hairName, beardName, colorName } from '../shared/gorunus.js';
 import { rollNames } from './ad-zar.js';
-import { IC } from './svg-veri.js'; // eski karakter-simge.js (DOSYA_SINIRI.md)
 import { stageRace, wake } from './karakter-sahne.js';
 import { setShift, setHfov } from './engine3d.js';
 import { clearScene, setUpdater } from './world.js';
@@ -59,29 +58,34 @@ let nameCheck = null;
 function open() {
   close(); v15Yukle('olustur'); v16Yukle('ortak');
   const b = V.box = document.createElement('div');
-  b.id = 'olz'; b.className = 'origin';
+  b.id = 'olz'; b.className = 'birth'; b.dataset.page = 'colors';
   const n = (ACC?.chars || []).length;
-  b.innerHTML = `<div id="vzhero" class="origin-figure" aria-hidden="true"><img alt="" draggable="false"></div>
+  b.innerHTML = `<div id="vzhero" class="birth-figure" aria-hidden="true"><img alt="" draggable="false"></div>
     <header>
-      <span class="origin-slots" title="${LOCAL ? 'Karakterler bu cihazda saklanır.' : ''}"><span>Hesap</span> ${n}/${ACC?.max || CHAR.slots}</span>
-      <h1><span>Karakter Oluştur</span><span class="origin-realm">Kragmir</span></h1>
-      <div class="origin-lang" translate="no">${LANG_KEYS.map(k => `<button data-o="lang" data-l="${k}" aria-pressed="${lang() === k}" lang="${k}">${k.toUpperCase()}</button>`).join('')}</div>
+      <button class="birth-return" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
+      <span class="birth-slots" title="${LOCAL ? 'Karakterler bu cihazda saklanır.' : ''}"><span>Karakterler</span> ${n}/${ACC?.max || CHAR.slots}</span>
+      <h1><span>Karakter Oluştur</span><span class="birth-realm">Kragmir</span></h1>
+      <div class="birth-lang" translate="no">${LANG_KEYS.map(k => `<button data-o="lang" data-l="${k}" aria-pressed="${lang() === k}" lang="${k}">${k.toUpperCase()}</button>`).join('')}</div>
     </header>
-    <section class="origin-nation" aria-label="Halk ve sınıf">
+    <section class="birth-nation" aria-label="Halk ve sınıf">
       <h2>Halk Seç</h2>
-      <div class="origin-scroll">
+      <div class="birth-scroll">
         <div id="olzl" role="radiogroup" aria-label="Halk"></div>
-        <h3>Sınıf Seç</h3><div class="origin-classes" role="radiogroup" aria-label="Sınıf"></div>
-        <h3>Cinsiyet</h3><div class="origin-gender" role="radiogroup" aria-label="Cinsiyet"></div>
+        <h3>Sınıf Seç</h3><div class="birth-classes" role="radiogroup" aria-label="Sınıf"></div>
+        <h3>Cinsiyet</h3><div class="birth-gender" role="radiogroup" aria-label="Cinsiyet"></div>
       </div>
     </section>
-    <section class="origin-appearance" aria-label="Görünüm">
+    <section class="birth-appearance" aria-label="Görünüm">
       <h2>Görünüm</h2>
-      <div class="origin-scroll"><div class="origin-options"></div></div>
+      <div class="birth-pages" role="group" aria-label="Görünüm">
+        <button data-o="page" data-v="colors" aria-pressed="true">Renkler</button>
+        <button data-o="page" data-v="styles" aria-pressed="false">Stil</button>
+      </div>
+      <div class="birth-scroll"><div class="birth-options"></div><div class="birth-inscription"></div></div>
     </section>
-    <button class="origin-back" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
-    <div class="origin-name">
-      <input type="text" id="olzname" maxlength="${CHAR.name.max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter Adı" aria-label="Karakter adı" aria-describedby="olzmsg" value="${esc(CR.name)}" data-enter="olzCreate">
+    <button class="birth-back" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
+    <div class="birth-name">
+      <input type="text" enterkeyhint="done" id="olzname" maxlength="${CHAR.name.max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter Adı" aria-label="Karakter adı" aria-describedby="olzmsg" value="${esc(CR.name)}" data-enter="olzCreate">
       <button data-o="dice" id="olzdice" aria-label="Rastgele ad" title="Rastgele ad"></button>
       <span id="olzmsg" aria-live="polite"></span>
     </div>
@@ -99,7 +103,7 @@ function open() {
     placeName(); placeHero();
     b.querySelectorAll('[data-o=color][aria-checked=true]').forEach(showColor);
   }));
-  requestAnimationFrame(() => V.box?.classList.add('in'));
+  requestAnimationFrame(() => { if (V.box === b) { b.classList.add('in'); placeHero(); } });
 }
 function close() {
   V.offView?.(); V.offView = null;
@@ -107,15 +111,18 @@ function close() {
 }
 const redraw = () => {
   hero(); drawL(); drawClasses(); options();
-  placeName();
-  for (const body of V.box.querySelectorAll('.origin-scroll')) body.scrollTop = 0;
+  placeName(); placeHero();
+  for (const body of V.box.querySelectorAll('.birth-scroll')) body.scrollTop = 0;
 };
 function placeName() {
-  const name = V.box.querySelector('.origin-name');
-  const compact = V.box.offsetHeight < 600;
-  V.box.classList.toggle('origin-compact',compact);
-  const slot = CR.race === 'ocak' && !compact ? V.box.querySelector('.origin-appearance .origin-scroll') : V.box;
-  if (slot !== name.parentNode) slot.appendChild(name);
+  const name = V.box.querySelector('.birth-name');
+  const compact = V.box.offsetHeight < 540 || V.box.offsetWidth < 900;
+  V.box.classList.toggle('birth-compact',compact);
+  const slot = CR.race === 'ocak' && !compact ? V.box.querySelector('.birth-inscription') : V.box;
+  if (slot === name.parentNode) return;
+  const field = name.querySelector('input'), focused = document.activeElement === field;
+  if (typeof slot.moveBefore === "function") slot.moveBefore(name, null);
+  else { slot.appendChild(name); if (focused) field.focus({ preventScroll: true }); }
 }
 
 function onClick(e) {
@@ -123,13 +130,20 @@ function onClick(e) {
   hooks.sfx?.('tap', 'olz'); wake();
   const d = b.dataset, L = CR.look;
   switch (d.o) {
+    case 'page': {
+      V.box.dataset.page = d.v;
+      for (const tab of b.parentElement.children) tab.setAttribute('aria-pressed',String(tab === b));
+      V.box.querySelector('.birth-appearance .birth-scroll').scrollTop = 0;
+      if (d.v === 'colors') V.box.querySelectorAll('[data-o=color][aria-checked=true]').forEach(showColor);
+      return;
+    }
     case 'color': {
       if (!['skin', 'hairColor', 'eyeColor'].includes(d.k)) return;
       const palette = lookOptions(CR.race, CR.gender)[d.k];
       if (!palette.includes(d.v)) return;
       L[d.k] = d.v;
       for (const swatch of b.parentElement.children) swatch.setAttribute('aria-checked', String(swatch === b));
-      b.closest('.origin-palette').querySelector('output').textContent = colorName(d.v);
+      b.closest('.birth-palette').querySelector('output').textContent = colorName(d.v);
       showColor(b);
       return;
     }
@@ -159,39 +173,61 @@ function goBack() {
 }
 
 // ---------- Sol: taraf sancakları ----------
-const nfTag = k => (NF?.closed === k ? `<small class="origin-note">${svg('lock')} ${FULL_TEXT}</small>` : NF?.minor === k ? `<small class="origin-note">Bereket ${NUFUS_LINE}</small>` : '');
+const nfTag = k => (NF?.closed === k ? `<small class="birth-note">${svg('lock')} ${FULL_TEXT}</small>` : NF?.minor === k ? `<small class="birth-note">Bereket ${NUFUS_LINE}</small>` : '');
 function drawL() {
   const el = $('#olzl'); if (!el) return;
-  el.innerHTML = ['sancak', 'ocak'].map(k => `<button class="origin-banner ${CR.race === k ? 'on' : ''}${NF?.closed === k ? ' lock' : ''}" data-o="race" data-v="${k}" role="radio" aria-checked="${CR.race === k}" title="${SIDE[k][1]}"><i class="origin-emblem" aria-hidden="true"></i><b>${SIDE[k][0]}</b>${nfTag(k)}</button>`).join('');
+  el.innerHTML = ['sancak', 'ocak'].map(k => `<button class="birth-banner ${CR.race === k ? 'on' : ''}${NF?.closed === k ? ' lock' : ''}" data-o="race" data-v="${k}" role="radio" aria-checked="${CR.race === k}" title="${SIDE[k][1]}"><i class="birth-emblem" aria-hidden="true"></i><b>${SIDE[k][0]}</b>${nfTag(k)}</button>`).join('');
+}
+// Dört sınıf, küçük ekranda da ayrı siluetlerle okunur. SVG boyası her simgeye özeldir.
+function classSeal(key) {
+  const gild = 'seal-' + key;
+  const icon = {
+    warrior: '<path d="M14 30L38 5l6-1-1 7-25 23z"/><path fill="#faf6db" d="M16 32L44 4 19 34z"/><path d="M6 25l6 1 10 10 1 6-5-3L9 30zM5 39l8-8 4 4-8 8-5 1z"/>',
+    rogue: '<path d="M14 30C26 23 39 17 41 3c3 16-3 25-21 32z"/><path fill="#e1ebf7" d="M20 32q17-8 21-24-1 16-21 24"/><path d="M9 24l7 4 6 6 3 6-6-3-7-7zM6 42l7-11 4 4-8 9-6 1z"/>',
+    mage: '<path d="M5 42l22-24 3 3L7 45zM25 21Q12 6 32 4q-9 5-4 12 8 5 15-7 1 20-18 12Z"/><circle cx="34" cy="12" r="5" fill="#ffc554"/><path fill="#fff" d="M34 8l3 4-3 2-2-2z"/>',
+    priest: Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+' 24 24)" d="M22 15L24 '+(i%2?6:1)+' 26 15Z"/>').join('')+'<circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="7" fill="#ffeda3"/>'
+  };
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${gild}" x2="80%" y2="96%"><stop stop-color="#ffd98c"/><stop offset=".38" stop-color="#fff6ce"/><stop offset=".52" stop-color="#b67b3c"/><stop offset=".76" stop-color="#edc57a"/><stop offset="1" stop-color="#5c301a"/></linearGradient></defs><g fill="url(#${gild})" stroke="#ffe0a0" stroke-width=".55" stroke-linejoin="round">${icon[key]}</g></svg>`;
 }
 function drawClasses() {
   const b = V.box, keys = CR.race === 'ocak' ? ['warrior', 'rogue', 'priest', 'mage'] : CLS_ORDER;
-  b.querySelector('.origin-classes').innerHTML = keys.filter(k => CLASS_KEYS.includes(k)).map(k =>
+  b.querySelector('.birth-classes').innerHTML = keys.filter(k => CLASS_KEYS.includes(k)).map(k =>
     `<button data-o="cls" data-v="${k}" role="radio" aria-checked="${CR.cls === k}" title="${esc(CLASSES[k].role || '')}">
-      <i aria-hidden="true">${IC[k] || ''}</i><span>${esc(CLASSES[k].name)}</span><small>${esc(CLASSES[k].role)}</small></button>`).join('');
-  b.querySelector('.origin-gender').innerHTML = [['m','Erkek'],['f','Kadın']].map(([k, title]) =>
+      <i aria-hidden="true">${classSeal(k)}</i><span>${esc(CLASSES[k].name)}</span><small>${esc(CLASSES[k].role)}</small></button>`).join('');
+  b.querySelector('.birth-gender').innerHTML = [['m','Erkek'],['f','Kadın']].map(([k, title]) =>
     `<button data-o="gender" data-v="${k}" role="radio" aria-checked="${CR.gender === k}">${title}</button>`).join('');
 }
 function markChoice(key) {
   for (const b of V.box.querySelectorAll('[data-o='+key+']')) b.setAttribute('aria-checked', String(b.dataset.v === CR[key]));
 }
+function showRail(list) {
+  const { clientWidth, scrollWidth, scrollLeft } = list;
+  const overflow = scrollWidth > clientWidth + 1;
+  const style = list.parentElement.style;
+  style.setProperty('--rail-width', overflow ? (100 * clientWidth / scrollWidth) + '%' : '0%');
+  style.setProperty('--rail-x', overflow ? (100 * scrollLeft / scrollWidth) + '%' : '0%');
+}
 function showColor(button) {
   const list = button.parentElement;
   list.scrollLeft = button.offsetLeft - (list.clientWidth - button.offsetWidth) / 2;
+  showRail(list);
 }
 function options() {
-  const view = V.box.querySelector('.origin-options'), look = CR.look, choices = lookOptions(CR.race, CR.gender);
-  const cycle = (key,label,describe) => `<div class="origin-cycle">
+  const view = V.box.querySelector('.birth-options'), look = CR.look, choices = lookOptions(CR.race, CR.gender);
+  const cycle = (key,label,describe) => `<div class="birth-cycle">
     <button data-o="step" data-k="${key}" data-d="-1" aria-label="${label} −">‹</button>
     <div><span>${label}</span> <small>${choices[key].indexOf(look[key]) + 1}/${choices[key].length}</small><b>${esc(describe(look[key]))}</b></div>
     <button data-o="step" data-k="${key}" data-d="1" aria-label="${label} +">›</button></div>`;
-  const palette = (key,title) => `<div class="origin-palette">
+  const palette = (key,title) => `<div class="birth-palette">
     <div><span>${title}</span><output>${esc(colorName(look[key]))}</output></div>
     <div role="radiogroup" aria-label="${title}">${choices[key].map(value =>
       `<button data-o="color" data-k="${key}" data-v="${value}" role="radio" style="--tone:${value}" aria-checked="${value === look[key]}" aria-label="${esc(colorName(value))}" title="${esc(colorName(value))}"></button>`).join('')}</div></div>`;
   const hair = cycle('hair','Saç Stili',hairName) + (CR.gender === 'm' ? cycle('beard','Sakal',beardName) : '');
   const colors = palette('hairColor','Saç Rengi') + palette('eyeColor','Göz Rengi');
   view.innerHTML = CR.race === 'ocak' ? palette('skin','Deri Rengi') + colors + hair : hair + colors + palette('skin','Ten Rengi');
+  for (const list of view.querySelectorAll('[role=radiogroup]')) {
+    list.addEventListener('scroll', () => showRail(list), { passive: true });
+  }
   view.querySelectorAll('[data-o=color][aria-checked=true]').forEach(showColor);
 }
 // ---------- Orta: 2B tam boy ----------
@@ -209,12 +245,14 @@ function placeHero() {
   const W = B.offsetWidth, H = B.offsetHeight, bx = sprBox(CR.race, CR.cls, CR.gender) || [0, 0, 512, 768];
 
   const orc = CR.race === 'ocak';
-  const foot = H - Math.max(61, H * (orc ? .16 : .14)), top = Math.max(49, H * (orc ? .137 : .19));
-  const left = B.querySelector('.origin-nation'), right = B.querySelector('.origin-appearance');
+  const footer = B.querySelector('#olzgo');
+  const foot = Math.min(footer.offsetTop - (B.classList.contains('birth-compact') ? 19 : 8), H * (orc ? .838 : .863));
+  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .137 : .19));
+  const left = B.querySelector('.birth-nation'), right = B.querySelector('.birth-appearance');
   const room = right.offsetLeft - left.offsetLeft - left.offsetWidth;
-  const s = Math.min((foot - top) / (bx[3] - bx[1]), Math.max(80,room) / (bx[2] - bx[0]));
+  const s = Math.min(Math.max(1, foot - top) / (bx[3] - bx[1]), Math.max(1, room - 8) / (bx[2] - bx[0]));
   const cx = right.offsetLeft - room / 2;
-  h.style.cssText = `width:${512 * s}px;height:${768 * s}px;left:${cx - ((bx[0] + bx[2]) / 2) * s}px;top:${foot - bx[3] * s}px`;
+  h.style.cssText = `--ground:${bx[3] / 768 * 100}%;--axis:${(bx[0]+bx[2])/1024*100}%;width:${512 * s}px;height:${768 * s}px;left:${cx - ((bx[0] + bx[2]) / 2) * s}px;top:${foot - bx[3] * s}px`;
 }
 
 // ---------- Ad ----------
@@ -224,6 +262,7 @@ function checkName() {
   V.nameIssue = nameCheck ? nameCheck(n, taken) : (n ? (validCharName(n) ? null : `Ad ${CHAR.name.min}-${CHAR.name.max} harf ya da rakam olmalı, harfle başlamalı.`) : 'Ad zorunlu.');
   msg.className = (V.nameIssue ? (n ? 'bad' : '') : 'ok');
   msg.textContent = V.nameIssue ? (n ? V.nameIssue : `${CHAR.name.min}-${CHAR.name.max} harf ya da rakam`) : `Ad uygun (${n.length}/${CHAR.name.max})`;
+  $('#olzname')?.setAttribute('aria-invalid', String(!!(n && V.nameIssue)));
   if (go) go.classList.toggle('dim', !!V.nameIssue);
 }
 

@@ -1,0 +1,274 @@
+/* 05 • Elentha katedrali ve R004 • Kragmir ocağı */
+#olz.birth {
+ position:absolute;inset:0;z-index:9;isolation:isolate;overflow:hidden;container:birth / size;
+ --metal:#e6c390;--paper:#ffefd2;--face:"Source Serif 4",Georgia,serif;--light:#91d7ff30;
+ color:var(--paper);text-shadow:0 1px 3px #000;font:500 14px/1.15 Roboto,sans-serif;
+ background:linear-gradient(90deg,#05040966,transparent 34% 66%,#05040966)
+}
+#olz.birth * {box-sizing:border-box}
+#olz.birth button {
+ position:relative;min-width:44px;min-height:44px;padding:0;background:none;color:inherit;cursor:pointer;
+ border:none;font:inherit;touch-action:manipulation;text-shadow:inherit
+}
+#olz.birth button:active {filter:brightness(1.38)}
+#olz.birth :is(input,button):focus-visible {outline:2px solid #fff6bc;outline-offset:-3px}
+#olz.birth button:disabled {filter:saturate(.5);cursor:wait}
+.birth-figure {position:absolute;pointer-events:none;z-index:-1}
+.birth-figure::before,.birth-figure::after {position:absolute;content:"";left:var(--axis);translate:-50% -50%;top:var(--ground)}
+.birth-figure::before {width:78%;height:9%;background:radial-gradient(ellipse,#0c0804ee,#0d0a06a1 42%,transparent 72%)}
+.birth-figure::after {top:46%;width:143%;height:90%;z-index:-1;background:radial-gradient(ellipse,var(--light),transparent 68%)}
+.birth-figure img {display:block;position:relative;width:100%;height:100%;filter:drop-shadow(1px 3px 2px #04030ad4)}
+#olz.birth header {
+ position:absolute;inset:0 0 auto;height:max(44px,10.8cqh);display:flex;align-items:center;
+ padding-inline:max(8cqw,var(--sal,0px)) max(4.5cqw,var(--sar,0px));
+ background:var(--form-E02,linear-gradient(#141114,#302218,#0d0a09)) center/100% 100% no-repeat;
+ font:600 max(11px,min(1.2cqw,2.7cqh))/1.1 var(--face);color:var(--metal)
+}
+#olz.birth :is(h1,h2,h3) {text-transform:uppercase;font:700 max(12px,min(1.36cqw,3cqh))/1.05 var(--face);color:var(--metal);text-align:center;margin:0}
+#olz.birth h1 {position:absolute;left:50%;translate:-50% -4%;white-space:nowrap;font-size:max(13px,min(2.01cqw,4.2cqh));letter-spacing:.025em}
+#olz.birth .birth-lang {display:flex;margin-left:auto}
+#olz.birth [data-o=lang] {color:#bea988;width:max(44px,3.35cqw)}
+#olz.birth [data-o=lang][aria-pressed=true] {color:#ffe496;text-decoration:underline;text-underline-offset:.3em;text-shadow:0 0 8px #ffb02db0}
+#olz.birth:is([data-race=sancak]) :is(.birth-return,.birth-realm),#olz.birth[data-race=ocak] .birth-back {display:none}
+#olz.birth section {
+ position:absolute;top:max(46px,18.7cqh);bottom:max(calc(63px + var(--sab,0px)),13.25cqh);
+ width:max(24.1cqw,258px);padding:0 1.55cqw 2.5cqh;display:flex;flex-direction:column;
+ background:var(--form-E03,linear-gradient(#241e1a,#0c0b0c)) center/100% 100% no-repeat;
+ filter:drop-shadow(0 3px 5px #030204bb);font-size:max(11px,min(1.13cqw,2.4cqh))
+}
+#olz.birth .birth-nation {left:max(3cqw,var(--sal,0px))}
+#olz.birth .birth-appearance {right:max(3cqw,var(--sar,0px))}
+#olz.birth h2 {display:grid;place-items:center;flex:none;height:max(24px,8.4cqh);padding-top:2.5cqh}
+#olz.birth h3 {display:flex;align-items:center;justify-content:center;gap:.64em;font-size:max(11px,1.16cqw)}
+#olz.birth h3::before,#olz.birth h3::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#a98954)}
+#olz.birth h3::after {scale:-1}
+.birth-scroll {
+ flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a37d41 #100c0c;
+ padding:.35cqh .2cqw
+}
+.birth-nation .birth-scroll,.birth-options {display:flex;flex-direction:column;justify-content:space-evenly;gap:1.25cqh}
+.birth-nation .birth-scroll>* {flex:none}
+#olzl,.birth-gender,.birth-classes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7cqw}
+#olzl {padding:0 1.95cqw}
+.birth-gender {padding:0 .75cqw}
+.birth-pages {display:none}
+.birth-classes {grid-template-columns:repeat(4,minmax(44px,1fr));gap:.3cqw}
+#olz.birth :is([data-o=race],[data-o=cls],[data-o=gender]) {
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:var(--form-E04,linear-gradient(#352d23,#100f0e)) center/100% 100% no-repeat;
+ font:600 max(11px,1.02cqw)/1.12 var(--face);text-transform:uppercase;isolation:isolate
+}
+#olz.birth [data-o=race] {height:18cqh;min-height:64px;padding:1.3cqh 0;gap:.5cqh}
+#olz.birth .birth-banner::before {content:"";position:absolute;inset:5% 7%;background:radial-gradient(ellipse at top,#263b6a,#0d1c36 80%);z-index:-1}
+#olz.birth .birth-banner[data-v=ocak]::before {background:radial-gradient(ellipse at top,#672023,#350f13 80%)}
+.birth-emblem {width:89%;height:72%;background:var(--v16-arma-sancak) center/contain no-repeat}
+.birth-banner[data-v=ocak] i {background-image:var(--v16-arma-ocak)}
+#olz.birth .birth-note {font:500 max(11px,.87cqw)/1.1 Roboto,sans-serif;text-transform:none}
+#olz.birth .birth-note svg {height:1em;width:1em}
+#olz.birth [data-o=cls] {height:max(54px,14.5cqh);gap:6%;font:600 max(11px,.94cqw)/1.15 Roboto,sans-serif;text-transform:none}
+#olz.birth [data-o=cls] i {display:block;width:84%;height:55%;filter:drop-shadow(0 1px 4px #d87f25b3)}
+#olz.birth [data-o=cls] svg {width:100%;height:100%}
+#olz.birth [data-o=cls] small {display:none}
+#olz.birth [data-o=gender] {height:max(44px,6cqh);font-size:max(11px,1.15cqw)}
+#olz.birth :is([data-o=race],[data-o=cls],[data-o=gender])[aria-checked=true] {
+ color:#fff2c9;background-color:#683215;box-shadow:inset 0 0 12px #e89227,0 0 5px #ffc04f69
+}
+#olz.birth[data-race=sancak] :is([data-o=race],[data-o=cls],[data-o=gender])[aria-checked=true]::after {
+ content:"";position:absolute;inset:0;pointer-events:none;background:var(--form-E05) center/100% 100% no-repeat
+}
+.birth-options {min-height:100%;padding:1cqh .1cqw}
+.birth-cycle {display:grid;grid-template-columns:max(44px,3.65cqw) 1fr max(44px,3.65cqw);align-items:center;text-align:center;background:#0c0a09;border-block:1px solid #715836;color:var(--metal)}
+.birth-cycle div {overflow-wrap:anywhere}
+.birth-cycle small {font:inherit}
+.birth-cycle b {display:block;font:600 max(11px,1.15cqw)/1.14 var(--face);color:#ffebc4;margin-top:.3cqh}
+#olz.birth .birth-cycle button {font:600 max(24px,2.4cqw)/1 var(--face);height:max(44px,6cqh);background:var(--form-E04) center/100% 88% no-repeat}
+.birth-palette>div:first-child {display:flex;align-items:baseline;gap:.25em;justify-content:space-between;font-weight:600}
+.birth-palette output {font:500 max(11px,.95cqw)/1.14 Roboto,sans-serif;color:var(--metal)}
+.birth-palette [role=radiogroup] {
+ display:flex;align-items:center;position:relative;overflow:auto;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior:contain
+}
+#olz.birth [data-o=color] {display:grid;place-items:center;flex:1 0 44px;scroll-snap-align:center;height:max(44px,7.5cqh)}
+#olz.birth [data-o=color]::before {
+ content:"";width:min(74%,3.1cqw);min-width:25px;aspect-ratio:1;border:1px solid #a48460;border-radius:50%;
+ background:radial-gradient(ellipse at 31% 22%,#fff7d143,transparent 48%),var(--tone);
+ box-shadow:inset 0 .13em .45em #0008,0 2px 3px #000
+}
+#olz.birth [data-o=color][aria-checked=true]::before {outline:2px solid #ffe19b;outline-offset:2px;box-shadow:0 0 10px 1px #cc8b338f}
+#olz.birth [data-o=color][aria-checked=true]::after {content:"";position:absolute;width:.38em;height:.38em;background:#fff4ce;rotate:45deg;bottom:3%;box-shadow:0 1px 3px black}
+#olz.birth :is(.birth-back,[data-o=create],.birth-name) {
+ position:absolute;bottom:max(2.3cqh,var(--sab,0px));display:flex;align-items:center;justify-content:center;
+ height:max(44px,7cqh);width:17cqw;gap:.5cqw;
+ font:700 max(13px,min(1.45cqw,3.2cqh))/1.06 var(--face);text-transform:uppercase
+}
+#olz.birth .birth-back {left:5.7cqw;background:var(--form-E04,linear-gradient(#652f19,#321a14)) center/100% 100% no-repeat}
+#olz.birth .birth-back span:first-child {font-size:1.6em}
+#olz.birth #olzgo {
+ right:5.7cqw;isolation:isolate;border:3px ridge #e3b56e;border-radius:6px;letter-spacing:.035em;
+ background:linear-gradient(#992421,#610708 63%,#931617);box-shadow:inset 0 0 0 2px #381c15,0 0 0 2px #180c05,0 3px 6px #000
+}
+#olz.birth #olzgo::before,#olz.birth #olzgo::after {
+ content:"";position:absolute;left:1.5%;width:min(7%,1cqw);aspect-ratio:1;rotate:45deg;
+ background:radial-gradient(#fff1bf,#7e4115 54%,#34170f 63%,#eec688);border:1px solid #664126
+}
+#olz.birth #olzgo::after {left:auto;right:1.5%}
+#olz.birth #olzgo:not(.dim) {box-shadow:inset 0 0 0 2px #522916,0 0 0 2px #180c05,0 0 .85em #ffb2358a}
+#olz.birth .birth-name {width:max(27cqw,235px);left:50%;translate:-50%}
+#olz.birth #olzname {
+ min-width:0;flex:1;min-height:44px;height:100%;font:600 max(16px,1.26cqw)/1.12 var(--face);
+ border:2px ridge #947956;border-radius:3px;background:#0b090af2;box-shadow:0 0 0 2px #16110f;color:#ffecc2;padding-inline:.55em
+}
+#olz.birth #olzname::placeholder {color:#d5c9b3}
+#olz.birth #olzname[aria-invalid=true] {border-color:#ff7259}
+#olz.birth #olzdice {width:max(44px,4.1cqw);height:100%;background:var(--a-zar-ikon_256,var(--v16-zar-ikon)) center/contain no-repeat}
+#olz.birth #olzmsg {
+ position:absolute;bottom:calc(100% + 2px);padding:1px .5em;background:#080607dd;color:var(--metal);
+ border-radius:2px;font:500 max(11px,.99cqw)/1.13 Roboto,sans-serif;text-transform:none;text-align:center
+}
+#olz.birth #olzmsg.bad {color:#ffb39c}
+#olz.birth #olzmsg.ok {color:#d6ebac}
+#olz.birth[data-race=ocak] {--light:#ff642f35;--metal:#f7cd84}
+#olz.birth[data-race=ocak] header {
+ height:max(44px,7.1cqh);padding-inline:max(1cqw,var(--sal,0px)) max(1cqw,var(--sar,0px));
+ background:linear-gradient(#1b1920,#0f0c10);box-shadow:inset 0 0 0 1px #bc8b47,0 2px 5px #100904;gap:1.45cqw
+}
+#olz.birth[data-race=ocak] h1 {position:static;translate:none;order:1;display:flex;align-items:center;font-size:max(13px,min(1.65cqw,3.7cqh))}
+#olz.birth[data-race=ocak] h1::before {content:"";width:2.8cqw;aspect-ratio:1;background:var(--v16-arma-ocak) center/contain no-repeat;margin-right:.75cqw}
+.birth-realm::before {content:" — "}
+#olz.birth[data-race=ocak] .birth-slots {order:2;margin-left:auto}
+#olz.birth[data-race=ocak] .birth-lang {order:3;margin-left:0}
+#olz.birth[data-race=ocak] .birth-return {width:max(70px,6cqw);border-radius:4px;border:1px solid #a98249;background:#17161a}
+#olz.birth[data-race=ocak] section {
+ top:max(48px,10.1cqh);bottom:max(56px,14.25cqh);width:max(24.8cqw,255px);border-radius:7px;
+ background:linear-gradient(140deg,#211218f5,#10090dfc 78%);border:3px ridge #946938;padding:0 1.02cqw 1.25cqh;
+ box-shadow:inset 0 0 18px #080407,0 2px 5px #100701
+}
+#olz.birth[data-race=ocak] .birth-nation {left:max(2.15cqw,var(--sal,0px))}
+#olz.birth[data-race=ocak] .birth-appearance {right:max(2.15cqw,var(--sar,0px))}
+#olz.birth[data-race=ocak] h2 {height:max(25px,6.2cqh);padding-top:.55cqh}
+#olz.birth[data-race=ocak] :is(#olzl,.birth-gender) {padding:0}
+#olz.birth[data-race=ocak] :is(.birth-banner::before,.birth-emblem,.birth-classes+h3,[data-o=cls] i,[aria-checked=true]:not([data-o=color])::after) {display:none}
+#olz.birth[data-race=ocak] :is([data-o=race],[data-o=gender]) {
+ background:linear-gradient(#2e3341,#13131d);border:2px ridge #b18a4b;border-radius:4px;text-transform:none;height:max(44px,6.05cqh);min-height:44px;padding:0
+}
+#olz.birth[data-race=ocak] [data-o=race][aria-checked=true] {background:linear-gradient(#8d211c,#42090d)}
+#olz.birth[data-race=ocak] [data-o=gender][aria-checked=true] {background:linear-gradient(#a37327,#62390f)}
+#olz.birth[data-race=ocak] .birth-classes {grid-template-columns:1fr;gap:1.2cqh}
+#olz.birth[data-race=ocak] [data-o=cls] {
+ align-items:flex-start;gap:.85cqh;height:auto;min-height:max(44px,9.55cqh);padding:.5cqh 1.18cqw;
+ border:1px solid #805637;border-radius:5px;background:linear-gradient(150deg,#291b1c,#120b10);text-align:left
+}
+#olz.birth[data-race=ocak] [data-o=cls] span {font:700 max(11px,1.12cqw)/1.18 var(--face);text-transform:uppercase}
+#olz.birth[data-race=ocak] [data-o=cls] small {display:block;color:#dacebd;font:500 max(11px,.92cqw)/1.13 Roboto,sans-serif}
+#olz.birth[data-race=ocak] [data-o=cls][aria-checked=true] {border-color:#f6c45a;color:#ffdb82;box-shadow:inset 0 0 9px #ab642e}
+#olz.birth[data-race=ocak] [data-o=cls][aria-checked=true]::before {content:"";position:absolute;right:.4em;top:.4em;width:.45em;height:.45em;rotate:45deg;background:#ffd168}
+#olz.birth[data-race=ocak] .birth-appearance .birth-scroll {display:flex;flex-direction:column}
+#olz.birth[data-race=ocak] .birth-options {flex:1 0 auto;min-height:0;gap:.75cqh}
+#olz.birth[data-race=ocak] .birth-inscription {flex:none}
+.birth-inscription:empty {display:none}
+#olz.birth[data-race=ocak] .birth-cycle {background:linear-gradient(#292a35,#10111a);border:1px solid #a07544}
+#olz.birth[data-race=ocak] #olzgo {left:50%;translate:-50%;width:26.4cqw;background:linear-gradient(#bb8836,#845619);height:max(44px,8.35cqh)}
+#olz.birth .birth-inscription:not(:empty) {padding-top:max(17px,2.8cqh)}
+#olz.birth .birth-inscription .birth-name {position:relative;inset:auto;translate:none;width:100%;height:max(44px,7.3cqh)}
+#olz.birth.birth-compact[data-race=ocak] #olzgo {left:auto;translate:none;right:4.8cqw;width:20cqw}
+#olz.birth.birth-compact[data-race=ocak] .birth-options {min-height:100%}
+@container birth (height < 560px) or (width < 900px) {
+ #olz.birth section,#olz.birth[data-race=ocak] section {
+  top:max(46px,11.6cqh);bottom:max(calc(65px + var(--sab,0px)),16cqh);width:max(224px,28.5cqw);
+  padding:0 1.25cqw 1.85cqh
+ }
+ #olz.birth .birth-nation,#olz.birth[data-race=ocak] .birth-nation {left:max(1.2cqw,var(--sal,0px))}
+ #olz.birth .birth-appearance,#olz.birth[data-race=ocak] .birth-appearance {right:max(1.2cqw,var(--sar,0px))}
+ #olz.birth h2,#olz.birth[data-race=ocak] h2 {height:max(23px,6.5cqh);padding-top:3px}
+ #olz.birth #olzl {padding:0 .3cqw}
+ #olz.birth .birth-scroll,#olz.birth .birth-options,#olz.birth[data-race=ocak] .birth-classes {gap:3px}
+ #olz.birth .birth-options {padding:0 .2cqw}
+ #olz.birth .birth-gender {padding:0}
+ #olz.birth [data-o=race] {height:17cqh;min-height:52px;padding:3px 0;gap:0}
+ #olz.birth [data-o=cls] {height:max(48px,14cqh)}
+ #olz.birth [data-o=cls] i {height:49%}
+ #olz.birth [data-o=cls] span {font-size:11px}
+ #olz.birth :is(.birth-back,[data-o=create],.birth-name) {bottom:max(5px,var(--sab,0px))}
+ #olz.birth #olzname {font-size:16px}
+ #olz.birth[data-race=ocak] [data-o=cls] {gap:2px;padding:2px .65cqw}
+ #olz.birth .birth-emblem {height:65%}
+}
+@container birth (width < 740px) {
+ #olz.birth section,#olz.birth[data-race=ocak] section {width:max(202px,31cqw)}
+ #olz.birth .birth-classes {gap:2px}
+ #olz.birth .birth-slots span {display:none}
+ #olz.birth [data-o=cls] span {font-weight:500}
+ #olz.birth[data-race=ocak] .birth-realm {display:none}
+ #olz.birth:not([data-race=ocak]) .birth-lang {margin-right:-8px}
+ #olz.birth .birth-name {width:223px}
+ #olz.birth .birth-back {left:3.2cqw}
+ #olz.birth #olzgo {right:3.2cqw}
+}
+@container birth (width < 540px) {
+ #olz.birth section,#olz.birth[data-race=ocak] section {width:35cqw}
+ #olz.birth .birth-classes {grid-template-columns:repeat(2,1fr)}
+ #olz.birth .birth-name {width:45cqw}
+ #olz.birth .birth-slots {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+ #olz.birth:not(.in) .birth-figure {opacity:0}
+ #olz.birth .birth-figure {transition:opacity .22s ease-out}
+ #olz.birth .birth-figure img.swap {animation:birth-light .3s ease-out}
+ #olz.birth #olzdice.roll {animation:birth-toss .34s ease-out}
+ #olz.birth .olz-flash {animation:birth-light .45s ease-out}
+ @keyframes birth-light {from{opacity:.45;filter:brightness(1.7)}}
+ @keyframes birth-toss {from{rotate:-120deg}}
+}
+
+/* Yatay telefonda taşan ayarları iki erişilebilir gruba ayır. */
+@container birth (height < 480px) {
+ #olz.birth .birth-appearance h2 {display:none}
+ #olz.birth .birth-pages {display:flex;flex:none;background:#100f0fee;border:1px solid #846037;margin:0 .1cqw}
+ #olz.birth .birth-pages button {flex:1;font:600 max(12px,1.3cqw)/1.05 var(--face);color:#c6b495}
+ #olz.birth .birth-pages button[aria-pressed=true] {color:#fff2cc;background:linear-gradient(#66441d,#362214);box-shadow:inset 0 -2px #f3c877}
+ #olz.birth[data-page=styles] .birth-palette,#olz.birth[data-page=colors] .birth-cycle {display:none}
+ #olz.birth[data-race=ocak] .birth-classes {grid-template-columns:repeat(2,1fr)}
+ #olz.birth[data-race=ocak] [data-o=cls] {min-height:max(44px,12cqh);padding:3px;align-items:center;text-align:center}
+ #olz.birth[data-race=ocak] [data-o=cls] small {font-size:11px}
+ #olz.birth .birth-cycle {min-height:max(48px,14cqh)}
+ #olz.birth .birth-palette [role=radiogroup] {margin-block:-1px}
+ #olz.birth .birth-scroll {padding:1px .22cqw}
+}
+@container birth (height < 370px) {
+ #olz.birth[data-race=ocak] [data-o=cls] small,#olz.birth[data-race=ocak] .birth-nation h3 {display:none}
+ #olz.birth[data-race=ocak] .birth-nation h2 {display:none}
+ #olz.birth .birth-appearance .birth-scroll {padding:1px 0}
+ #olz.birth .birth-palette {display:grid;grid-template-columns:31% 69%;align-items:center}
+ #olz.birth .birth-palette>div:first-child {display:grid;justify-content:start;gap:2px}
+ #olz.birth .birth-palette output {font-size:11px}
+ #olz.birth .birth-palette [role=radiogroup] {margin:0}
+ #olz.birth [data-o=color]::before {min-width:22px}
+ #olz.birth[data-race=ocak] .birth-nation .birth-scroll {padding:1px 0;gap:2px}
+ #olz.birth[data-race=ocak] .birth-options {gap:0}
+ #olz.birth[data-race=ocak] .birth-classes {gap:2px}
+ #olz.birth[data-race=ocak] .birth-nation [data-o=cls] {height:44px}
+ #olz.birth[data-race=ocak] .birth-nation [data-o=race] {height:44px;min-height:44px}
+ #olz.birth .birth-appearance .birth-pages button {min-height:44px}
+ #olz.birth .birth-palette>div:first-child {line-height:1.05}
+ #olz.birth .birth-options {gap:0}
+ #olz.birth .birth-nation .birth-scroll {gap:2px}
+ #olz.birth .birth-nation h3 {line-height:1}
+ #olz.birth .birth-nation h2 {padding-top:4px}
+ #olz.birth .birth-nation [data-o=cls] {height:46px}
+ #olz.birth .birth-nation [data-o=race] {min-height:48px;height:48px}
+}
+
+/* Kaydırılabilen renk yolunda görünen aralık, seçimin adı değişmeden izlenir. */
+.birth-palette {position:relative}
+.birth-palette::after {
+ content:"";position:absolute;bottom:0;left:var(--rail-x,0%);width:var(--rail-width,0%);height:2px;
+ border-radius:3px;background:#bc8e50;pointer-events:none
+}
+@container birth (height < 370px) {
+ .birth-palette::after {left:calc(31% + var(--rail-x,0%) * .69);width:calc(var(--rail-width,0%) * .69)}
+}
+@container birth (min-height:480px) and (max-height:620px) {
+ #olz.birth .birth-appearance .birth-options {gap:2px;padding-block:.25cqh}
+ #olz.birth .birth-appearance [data-o=color] {height:44px}
+ #olz.birth[data-race=ocak] .birth-appearance .birth-cycle {min-height:44px}
+ #olz.birth[data-race=ocak] .birth-appearance .birth-cycle button {height:44px}
+}

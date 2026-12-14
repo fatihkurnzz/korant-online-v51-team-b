@@ -1577,199 +1577,23 @@ html:not(.r4-astra) .kf-explorer {display:none}
  #tksel.company .company-details small {line-height:1.05}
 }
 
-/* 05 Elentha ve R004 Kragmir. Ortak taslak, iki bağımsız yerleşim. */
-#olz.origin,#tksel.company {
+/* Karakter seçimi */
+#tksel.company {
  position:absolute;inset:0;isolation:isolate;z-index:9;container-type:size;overflow:hidden;
  --ink:#f8e8cc;--trim:#eac58b;--serif:"Source Serif 4",Georgia,serif;
  color:var(--ink);font:500 14px/1.16 Roboto,sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000;
  background:linear-gradient(90deg,#08070a66,transparent 30% 70%,#08070a66)
 }
-:is(#olz.origin,#tksel.company) button {
+#tksel.company button {
  position:relative;min-width:44px;min-height:44px;cursor:pointer;color:inherit;border:0;background:none;
  font:inherit;padding:0;text-shadow:inherit;touch-action:manipulation
 }
-:is(#olz.origin,#tksel.company) :is(button,input):focus-visible {outline:2px solid #fff0ba;outline-offset:-3px}
-:is(#olz.origin,#tksel.company) button:active {filter:brightness(1.38)}
-:is(#olz.origin,#tksel.company) button:disabled {cursor:wait;filter:saturate(.5)}
+#tksel.company :is(button,input):focus-visible {outline:2px solid #fff0ba;outline-offset:-3px}
+#tksel.company button:active {filter:brightness(1.38)}
+#tksel.company button:disabled {cursor:wait;filter:saturate(.5)}
 .origin-figure {position:absolute;pointer-events:none;z-index:-1}
 .origin-figure img {width:100%;height:100%;filter:drop-shadow(1px 4px 3px #000a)}
 .origin-figure::before {content:"";position:absolute;bottom:1.4%;left:20%;width:60%;height:7%;background:radial-gradient(ellipse,#070504e0,transparent 70%)}
-#olz.origin header {
- position:absolute;inset:0 0 auto;height:max(44px,10cqh);display:flex;align-items:center;justify-content:space-between;
- background:var(--form-E02,linear-gradient(#110e0a,#322920,#0c0b0b)) center/100% 100% no-repeat;
- padding:0 max(4cqw,var(--sar,0px)) 0 max(7cqw,var(--sal,0px))
-}
-#olz.origin h1,#olz.origin h2,#olz.origin h3 {
- margin:0;text-align:center;font:700 max(12px,1.35cqw)/1.04 var(--serif);color:var(--trim);text-transform:uppercase
-}
-#olz.origin h1 {position:absolute;left:50%;transform:translateX(-50%);font-size:max(13px,2.04cqw);white-space:nowrap}
-#olz .origin-realm {display:none}
-#olz .origin-slots {color:#dfc9a3;font:600 max(11px,1.22cqw)/1 var(--serif)}
-#olz .origin-lang {display:flex;align-items:center}
-#olz .origin-lang button {font-size:max(11px,1cqw);color:#bda68d}
-#olz .origin-lang button[aria-pressed=true] {color:#ffdb8a;text-decoration:underline;text-underline-offset:4px}
-#olz.origin section {
- position:absolute;top:max(49px,18.3cqh);bottom:max(52px,13.3cqh);width:clamp(222px,24.6cqw,31cqw);
- display:flex;flex-direction:column;background:var(--form-E03,linear-gradient(#251d17,#0d0c0c)) center/100% 100% no-repeat;
- padding:0 max(9px,1.35cqw) 3.8cqh;filter:drop-shadow(0 4px 4px #0007)
-}
-#olz .origin-nation {left:max(2.9cqw,var(--sal,0px))}
-#olz .origin-appearance {right:max(2.9cqw,var(--sar,0px))}
-#olz.origin h2 {flex:none;height:max(25px,8.3cqh);display:grid;place-items:center}
-#olz.origin h3 {height:max(20px,6.9cqh);display:flex;align-items:center;justify-content:center;gap:5px;font-size:max(11px,1.22cqw)}
-#olz.origin h3::before,#olz.origin h3::after {content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#9c8053)}
-#olz.origin h3::after {transform:scaleX(-1)}
-#olz .origin-scroll {overflow:auto;scrollbar-width:thin;scrollbar-color:#866539 transparent;touch-action:pan-x pan-y;overscroll-behavior:contain;flex:1}
-#olz :where(#olzl,.origin-classes,.origin-gender) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(2px,.45cqw)}
-#olz #olzl {padding:1cqh 1.45cqw .2cqh;gap:1cqw}
-#olz.origin :is([data-o=race],[data-o=cls],[data-o=gender]) {
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- background:var(--form-E04,linear-gradient(#302725,#0c0907)) center/100% 100% no-repeat;
- text-transform:uppercase;font:700 max(11px,1.08cqw)/1.1 var(--serif);isolation:isolate;padding:2px
-}
-#olz.origin [aria-checked=true]:not([data-o=color]) {color:#fff3c3}
-#olz.origin[data-race=sancak] [aria-checked=true]:not([data-o=color])::after {
- content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
- background:var(--form-E05) center/100% 100% no-repeat;box-shadow:inset 0 0 8px #ec9d47
-}
-#olz.origin .origin-banner {height:max(64px,17.6cqh);gap:3%}
-#olz .origin-banner::before {content:"";position:absolute;inset:7%;z-index:-1;background:radial-gradient(#1f3b65,#091126)}
-#olz .origin-banner[data-v=ocak]::before {background:radial-gradient(#752122,#2b0609)}
-#olz .origin-banner i {height:62%;width:87%;background:var(--v16-arma-sancak) center/contain no-repeat}
-#olz .origin-banner[data-v=ocak] i {background-image:var(--v16-arma-ocak)}
-#olz .origin-banner b {font-size:max(11px,1cqw)}
-#olz .origin-banner:has(small) {height:auto;min-height:17.6cqh;padding-block:8px}
-#olz .origin-banner:has(small) i {height:6cqh}
-#olz .origin-note {color:#ffdf8e;font:600 max(11px,.89cqw)/1.15 Roboto,sans-serif;text-transform:none;overflow-wrap:anywhere}
-#olz .origin-note svg {width:1em;height:1em}
-#olz .origin-classes {grid-template-columns:repeat(4,minmax(44px,1fr));gap:max(2px,.25cqw)}
-#olz.origin [data-o=cls] {height:max(55px,14cqh);gap:5%;font:600 max(11px,.89cqw)/1.1 Roboto,sans-serif;text-transform:none}
-#olz [data-o=cls] i {width:82%;height:56%;display:grid;place-items:center;filter:drop-shadow(0 1px 4px #d38843)}
-#olz [data-o=cls] svg {width:100%;height:100%;max-height:8cqh}
-#olz [data-o=cls] small {display:none}
-#olz .origin-gender {padding-inline:1cqw}
-#olz.origin [data-o=gender] {height:max(44px,6cqh)}
-#olz .origin-options {display:flex;flex-direction:column;justify-content:space-evenly;min-height:98%;gap:1.5cqh;padding:1.4cqh .15cqw}
-#olz .origin-cycle {
- display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:center;
- font-size:max(11px,1.07cqw);color:#ffe5b3;background:#08070899;border-block:1px solid #82684d
-}
-#olz .origin-cycle button {font-size:max(24px,2.2cqw);background:var(--form-E04) center/100% 81% no-repeat}
-#olz .origin-cycle b {display:block;margin-top:2px;color:var(--ink)}
-#olz .origin-cycle small {font:inherit}
-#olz .origin-palette {min-width:0}
-#olz .origin-palette>div:first-child {display:flex;justify-content:space-between;gap:3px;font-size:max(11px,1.04cqw);flex-wrap:wrap}
-#olz .origin-palette output {color:#dfbd89}
-#olz .origin-palette [role=radiogroup] {position:relative;display:flex;overflow:auto;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:#866539 transparent;overscroll-behavior-x:contain}
-#olz.origin [data-o=color] {flex:1 0 44px;height:max(44px,6.4cqh);display:grid;place-items:center;touch-action:pan-x pan-y}
-#olz [data-o=color]::before {
- content:"";width:min(80%,max(25px,2.37cqw));aspect-ratio:1;border:1px solid #947247;border-radius:50%;
- background:var(--tone);box-shadow:inset 1px 2px 4px #fff3,inset -1px -3px 3px #11080088,0 1px 3px black
-}
-#olz [data-o=color][aria-checked=true]::before {outline:2px solid #ffe299;outline-offset:1px}
-#olz.origin button.origin-back,#olz.origin button#olzgo,#olz .origin-name {
- position:absolute;bottom:max(2cqh,var(--sab,0px));height:max(44px,7.4cqh);width:18cqw;display:flex;align-items:center;justify-content:center;
- font:700 max(13px,1.46cqw)/1 var(--serif);text-transform:uppercase;color:#ffebca
-}
-#olz.origin .origin-back {left:max(5.6cqw,var(--sal,0px));background:var(--form-E04) center/100% 100% no-repeat;gap:1cqw}
-#olz.origin #olzgo {right:max(5.6cqw,var(--sar,0px));background:linear-gradient(#a02a22,#570504 67%,#811515) !important;border:3px ridge #c59557;border-radius:6px;box-shadow:0 0 0 2px #1a0d08,0 3px 8px #000}
-#olz .origin-name {left:50%;transform:translateX(-50%);width:max(214px,26cqw);gap:4px}
-#olz.origin #olzname {min-width:0;flex:1;min-height:44px;height:100%;background:#09080ad9;border:2px ridge #816849;color:#fff4d4;border-radius:4px;font:600 max(16px,1.3cqw)/1 var(--serif);padding-inline:.6em}
-#olz.origin #olzdice {width:max(44px,4cqw);height:100%;background:var(--a-zar-ikon_256,var(--kz-zar)) center/contain no-repeat!important}
-#olz #olzmsg {position:absolute;bottom:100%;background:#0e0906e0;color:#ffe2ac;font:500 max(11px,1cqw)/1.2 Roboto,sans-serif;text-align:center;padding:2px 6px;border-radius:3px;text-transform:none}
-#olz #olzmsg.bad {color:#ffb39e}
-#olz #olzmsg.ok {color:#bde99d}
-/* Kragmir */
-#olz.origin[data-race=ocak] header {height:max(44px,7cqh);background:linear-gradient(#131419,#09080d);border-block:2px ridge #9e733a;padding-left:12cqw;padding-right:max(2cqw,var(--sar,0px))}
-#olz[data-race=ocak] h1 {position:static;transform:none;order:-1;font-size:max(13px,1.63cqw);margin-right:auto}
-#olz[data-race=ocak] .origin-realm {display:inline}
-#olz[data-race=ocak] .origin-realm::before {content:" — "}
-#olz.origin[data-race=ocak] button.origin-back {top:max(0px,1cqh);bottom:auto;left:max(1cqw,var(--sal,0px));width:9cqw;height:max(44px,4.7cqh);text-transform:none;font-size:max(12px,1.1cqw)}
-#olz[data-race=ocak] section {
- top:max(48px,10.3cqh);bottom:max(53px,14.3cqh);background:linear-gradient(155deg,#190f14f5,#10090dfc);border:3px ridge #a57437;
- padding:0 1.1cqw 1.75cqh;border-radius:7px;box-shadow:inset 0 0 16px #000b
-}
-#olz[data-race=ocak] h2 {height:max(24px,6.6cqh)}
-#olz[data-race=ocak] #olzl {padding:0;gap:.65cqw}
-#olz[data-race=ocak] .origin-banner,#olz[data-race=ocak] [data-o=gender] {border:2px ridge #96632d;background:linear-gradient(#303440,#111321);text-transform:none;min-height:44px;height:max(44px,6.1cqh)}
-#olz[data-race=ocak] [data-o=race][aria-checked=true] {background:linear-gradient(#922419,#390408)}
-#olz[data-race=ocak] [data-o=gender][aria-checked=true] {background:linear-gradient(#b08134,#633b0e)}
-#olz[data-race=ocak] :is(.origin-banner i,.origin-banner::before,[aria-checked=true]:not([data-o=color])::after,[data-o=cls] i,.origin-classes+h3) {display:none}
-#olz.origin[data-race=ocak] .origin-classes {display:grid;grid-template-columns:minmax(0,1fr);gap:1.08cqh}
-#olz.origin[data-race=ocak] [data-o=cls] {min-height:max(44px,9.7cqh);height:auto;align-items:flex-start;text-align:left;border:1px solid #956737;border-radius:5px;padding:4px 1.2cqw;background:linear-gradient(120deg,#24181a,#100b0f);gap:.7cqh}
-#olz[data-race=ocak] [data-o=cls][aria-checked=true] {color:#ffdc8a;border-color:#ffd475;box-shadow:inset 0 0 8px #e49d42;background:linear-gradient(135deg,#39201a,#160d10)}
-#olz[data-race=ocak] [data-o=cls] span {text-transform:uppercase;font:700 max(11px,1.1cqw)/1.1 var(--serif)}
-#olz[data-race=ocak] [data-o=cls] small {display:block;font-size:max(11px,.88cqw);color:#d6c0ad}
-#olz[data-race=ocak] .origin-gender {padding:3cqh 0 0}
-#olz[data-race=ocak] .origin-options {min-height:82%;gap:1.55cqh;padding-top:.8cqh}
-#olz[data-race=ocak] .origin-cycle {background:linear-gradient(#262934,#0e0f18);border:1px solid #996a39}
-#olz[data-race=ocak] .origin-name {position:relative;left:auto;bottom:auto;transform:none;width:100%;margin-top:3.5cqh}
-#olz.origin[data-race=ocak] button#olzgo {left:50%;transform:translateX(-50%);width:max(184px,26.4cqw);height:max(44px,8.4cqh);background:linear-gradient(#c89540,#805315)!important;border-color:#ffdb83}
-@container (max-width:960px) {
- #olz.origin section {width:max(222px,27cqw);padding-inline:9px}
- #olz.origin .origin-nation {left:max(1.3cqw,var(--sal,0px))}
- #olz.origin .origin-appearance {right:max(1.3cqw,var(--sar,0px))}
- #olz.origin .origin-classes {gap:2px}
- #olz.origin .origin-banner b {text-transform:none}
- #olz.origin header {padding-left:max(3cqw,var(--sal,0px));padding-right:max(1.5cqw,var(--sar,0px))}
- #olz.origin [data-o=cls] {font-size:11px}
-}
-@container (max-width:730px) {
- #olz.origin section {width:32cqw;padding-inline:8px}
- #olz.origin .origin-classes {grid-template-columns:repeat(2,minmax(0,1fr))}
- #olz.origin [data-o=cls] {height:47px}
- #olz.origin #olzl {padding-inline:0}
- #olz.origin .origin-scroll {scrollbar-width:none}
- #olz.origin .origin-realm {display:none}
- #olz.origin[data-race=ocak] button.origin-back {width:11cqw}
- #olz.origin[data-race=ocak] header {padding-left:max(14cqw,calc(12cqw + var(--sal,0px)))}
-}
-@container (max-height:500px) {
- #olz.origin section {top:46px;bottom:max(53px,calc(47px + var(--sab,0px)));padding-bottom:10px}
- #olz.origin h2 {height:29px;padding-top:7px}
- #olz.origin[data-race=ocak] h2 {padding-top:0}
- #olz.origin h3 {height:20px}
- #olz.origin .origin-gender {padding-inline:0}
- #olz.origin .origin-options {gap:4px;padding-top:1px}
- #olz.origin .origin-banner {height:65px}
- #olz.origin[data-race=ocak] .origin-banner {height:44px}
- #olz.origin[data-race=ocak] button.origin-back {top:0}
- #olz.origin .origin-nation .origin-scroll {padding-bottom:4px}
- #olz.origin button#olzgo,#olz.origin .origin-name,#olz.origin[data-race=sancak] .origin-back {bottom:max(5px,var(--sab,0px))}
- #olz.origin .origin-scroll {touch-action:pan-x pan-y}
-}
-@media (prefers-reduced-motion:no-preference) {
- .origin-figure img.swap {animation:origin-in .23s ease-out}
- #olzdice.roll {animation:origin-roll .4s ease-out}
-}
-@keyframes origin-in {from {opacity:.15;transform:translateY(-3px)}}
-@keyframes origin-roll {from {transform:rotate(-100deg)}}
-
-@container (max-width:820px) {
- #olz.origin[data-race=sancak] .origin-classes {grid-template-columns:repeat(2,minmax(44px,1fr))}
- #olz.origin[data-race=sancak] [data-o=cls] {height:48px;display:flex;flex-direction:row;gap:3px}
- #olz.origin[data-race=sancak] [data-o=cls] i {width:20%;height:auto}
- #olz.origin .origin-cycle b {overflow-wrap:anywhere}
-}
-@container (max-height:420px) {
- #olz.origin[data-race=ocak] .origin-classes {gap:3px}
- #olz.origin[data-race=ocak] .origin-gender {padding-top:5px}
- #olz.origin[data-race=ocak] .origin-nation .origin-scroll {scrollbar-width:thin}
-}
-@container (min-width:960px) and (min-height:530px) {
- #olz.origin[data-race=ocak] .origin-cycle {min-height:6.4cqh}
- #olz.origin[data-race=ocak] [data-o=color] {height:8.2cqh}
- #olz.origin[data-race=ocak] [data-o=color]::before {width:min(76%,3.2cqw)}
-}
-#olz.origin-compact[data-race=ocak] .origin-name {
- position:absolute;left:max(5cqw,var(--sal,0px));width:43cqw;bottom:max(5px,var(--sab,0px));margin:0
-}
-#olz.origin.origin-compact[data-race=ocak] button#olzgo {
- left:auto;transform:none;right:max(5cqw,var(--sar,0px));width:40cqw;bottom:max(5px,var(--sab,0px))
-}
-#olz.origin-compact[data-race=ocak] section {bottom:max(64px,16cqh)}
-#olz.origin-compact[data-race=ocak] .origin-options {min-height:100%}
-#olz.origin-compact[data-race=ocak] .origin-back {padding-inline:2px}
 /* Yerel kayıt kurtarma. Gerçek hata metni ve eylemler kaydırılabilir alanda. */
 #kayit-kurtar.arrival-recovery {
  position:absolute;inset:0;container-type:size;display:grid;place-items:center;isolation:isolate;
