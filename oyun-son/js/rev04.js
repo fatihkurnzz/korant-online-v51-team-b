@@ -7,6 +7,7 @@
 // Olaylar: 'dd-r4' { paket } (paket hazır) · 'dd-r4-geri' { neden } (oturumda geri alındı).
 import { R4 } from './rev04-dizin.js';
 import { KIT } from './kit-dizin.js';
+import { AHIR } from './ahir-dizin.js';
 import { ISKELE } from './iskele-dizin.js';
 import { DESTAN_RESIM } from './destan-dizin.js';
 import { SUNUM } from './sunum-dizin.js';
@@ -15,7 +16,7 @@ import { ASTRA } from './astra-dizin.js';
 const yeni = new Set(ASTRA.v.map(([k])=>k));
 for (const d of Object.values(R4.p)) d.v = d.v.filter(([k])=>!yeni.has(k));
 R4.p.astra = ASTRA;
-const istegeBagli = { ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE };
+const istegeBagli = { ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
 Object.assign(R4.p, istegeBagli);
 // Kit, ayrı bir kaynak sınıfı. Aynı boyut, bütünlük ve geri alma kuralları.
 R4.p.kit = {

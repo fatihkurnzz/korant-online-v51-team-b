@@ -1,6 +1,8 @@
 /* R013 · Ahır. Sol seçim, ortada sahne, sağda yoldaşın gerçek özellikleri. */
 @layer astra {
  #game #p28bina.korant-modal-stable {
+  --inn-font:clamp(11px,min(.0126 * var(--lw),.025 * var(--lh)),26px);
+  --inn-top:max(44px,calc(.074 * var(--lh)));
   --stall-side:clamp(158px,calc(.256 * var(--lw)),680px);
   --stall-pad:max(5px,calc(.011 * var(--lw)));
   --stall-top:calc(var(--sat,0px) + var(--inn-top) + var(--inn-gap) * 2);
@@ -8,6 +10,14 @@
   --stall-gold:#e4bb78;--stall-tone:#211812
  }
  html[data-faction=ocak] #game #p28bina.korant-modal-stable {--stall-tone:#240f11;--stall-gold:#e6b17d}
+ #game #p28bina.ka-avlu:not(.icm-kapali)>.icm-ahir {background:var(--stall-bg) center/cover!important}
+ #game #p28bina.ka-avlu:not(.icm-kapali) .icm-ahir :is(.icm-sahne,.a-ortam),
+ #game #p28bina.korant-modal-stable .a-ortam .a-at,
+ #game #p28bina.korant-modal-stable.icm-kapali>.ka-vit {display:none!important}
+ #game #p28bina.korant-modal-stable .ka-list>.ka-title {
+  display:block;text-align:center;color:var(--stall-gold);text-transform:uppercase;letter-spacing:.04em;
+  font:700 1.08em/1.2 "Source Serif 4",Georgia,serif
+ }
  #game #p28bina.korant-modal-stable:not(.icm-kapali)>.kb-body {
   position:absolute!important;
   inset:var(--stall-top) calc(var(--stall-pad) + var(--sar,0px)) var(--stall-base) calc(var(--stall-pad) + var(--sal,0px))!important;
@@ -78,12 +88,19 @@
   display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:.4em!important;list-style:none!important
  }
  #game #p28bina.korant-modal-stable .ka-det .ka-st li {
-  display:flex!important;flex-wrap:wrap;gap:.4em;align-items:center!important;justify-content:space-between;
-  margin:0!important;padding:.4em!important;background:#06070b9c;border-bottom:1px solid #806647;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;
+  gap:.22em .32em!important;align-items:center!important;justify-content:stretch!important;
+  margin:0!important;padding:0!important;background:none!important;border:0!important;
   color:#ffe6c3!important;font:inherit!important
  }
  #game #p28bina.korant-modal-stable .ka-det .ka-st li :is(span,b,i) {font:inherit!important;white-space:normal!important}
- #game #p28bina.korant-modal-stable .ka-det .ka-st li b {color:#adeda1!important}
+ #game #p28bina.korant-modal-stable .ka-det .ka-st li b {color:#f4cb81!important}
+ #game #p28bina.korant-modal-stable .ka-det .ka-st li .ka-olcek {
+  grid-column:1/-1!important;display:block!important;width:100%!important;height:clamp(6px,.68em,14px)!important;
+  border:1px solid #9a7847!important;border-radius:5px!important;overflow:hidden!important;background:#08070b!important
+ }
+ #game #p28bina.korant-modal-stable .ka-olcek u {display:block;height:100%;background:linear-gradient(#ffaf4a,#ab451b)}
+ html[data-faction=sancak] #game #p28bina.korant-modal-stable .ka-olcek u {background:linear-gradient(#78caed,#255994)}
  #game #p28bina.korant-modal-stable .ka-det .ka-bt {display:grid!important;gap:var(--inn-gap)!important}
  #game #p28bina.korant-modal-stable .ka-det .kb-btn {
   display:flex!important;align-items:center!important;justify-content:center!important;gap:.4em!important;
@@ -112,5 +129,27 @@
  #game #p28bina.korant-modal-stable:not(.icm-kapali) .icm-soz {
   inset:auto auto 2% 50%!important;transform:translateX(-50%)!important;max-width:34%!important;
   font:500 var(--inn-font)/1.18 "Source Serif 4",Georgia,serif!important;text-align:center!important
+ }
+ @media (min-width:901px) and (min-height:541px) and (orientation:landscape) {
+  #game #p28bina.korant-modal-stable {
+   --stall-top:calc(var(--sat,0px) + .112 * var(--lh));--stall-base:calc(var(--sab,0px) + .174 * var(--lh));
+   --stall-pad:calc(.022 * var(--lw))
+  }
+  #game #p28bina.korant-modal-stable .kb-body>:is(.ka-list,.ka-det) {
+   height:100%!important;align-content:space-evenly!important;gap:calc(.016 * var(--lh))!important;
+   background:#130e10f7!important;border-radius:.7em!important
+  }
+  #game #p28bina.korant-modal-stable .kb-body>.ka-list {grid-template-rows:auto repeat(3,minmax(0,1fr))!important}
+  #game #p28bina.korant-modal-stable .ka-list .ka-row {height:100%!important;grid-template-columns:29% minmax(0,1fr)!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx {gap:calc(.017 * var(--lh))!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st {gap:calc(.023 * var(--lh))!important}
+  #game #p28bina.korant-modal-stable .ka-det .kb-btn {min-height:max(44px,calc(.06 * var(--lh)))!important}
+  #game #p28bina.korant-modal-stable:not(.icm-kapali)>.ka-vit {inset:15% 26.5% 14%!important}
+ }
+ @media (max-height:390px) {
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx,
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st {gap:3px!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-st li .ka-olcek {height:5px!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-st li {row-gap:1px!important}
  }
 }
