@@ -1662,10 +1662,6 @@ html #game #olz.vz {container-type:size;--b3-dx:0px!important}
   border:1px solid #917655;box-shadow:inset 0 0 5px #140800b0,0 2px 3px #000
  }
  #game #olz .forge-palette button[aria-checked=true]::before {outline:2px solid #f4cb7f;outline-offset:2px}
- #game #olz .forge-right #vzfaces {border-top:1px solid #59452c;margin:.6cqh 0 0;padding:.6cqh 0 0}
- #game #olz #vzfaces .forge-face {width:min(30%,8.4cqh);aspect-ratio:1;overflow:hidden;border:2px ridge #765e43}
- #game #olz #vzfaces .forge-face.on {border-color:#ffda89;box-shadow:0 0 5px #b9782c}
- #game #olz #vzfaces img {width:100%;height:100%;object-fit:cover}
  #game #olz .forge-realm {display:none}
 @layer astra {
  html.r4-form #game #olz .p23-seal {display:none!important}
@@ -1764,13 +1760,6 @@ html #game #olz.vz {container-type:size;--b3-dx:0px!important}
 @container (max-height:380px) {
  #game #olz :is(.forge-left,.forge-right) h2 {font-size:11px}
 }
-/* Beş portre için ortalanmış 3 + 2 sıra. */
-#game #olz .forge-right #vzfaces {
- display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;
- justify-items:center;gap:.5cqh 0
-}
-#game #olz #vzfaces .forge-face {grid-column:span 2;width:min(96%,8.35cqh)}
-#game #olz #vzfaces .forge-face:nth-child(4) {grid-column:2/span 2}
 #game #olz .forge-body h2 {font-size:max(11px,1.01em)}
 #game #olz :is(.forge-left,.forge-right)>h2 {padding-top:1.25cqh}
 #game #olz .forge-classes button {overflow-wrap:normal}
@@ -1778,18 +1767,14 @@ html #game #olz.vz {container-type:size;--b3-dx:0px!important}
 #game #olz[data-race=ocak] :is(.forge-left,.forge-right)>h2 {padding-top:0}
 #game #olz[data-race=ocak] .forge-palette {margin-bottom:1cqh}
 @container (min-width:1100px) {
- #game #olz[data-race=ocak] .forge-right #vzfaces {display:flex;flex-wrap:nowrap;gap:.35cqw}
- #game #olz[data-race=ocak] #vzfaces .forge-face {width:18%}
  #game #olz[data-race=ocak] .forge-left {left:2.25%}
  #game #olz[data-race=ocak] .forge-right {right:2.25%;padding-bottom:13cqh}
  #game #olz[data-race=ocak] .forge-body h2:last-of-type {margin-block:.4cqh}
  #game #olz[data-race=ocak] .forge-classes button {height:max(48px,8.9cqh)}
- #game #olz[data-race=ocak] .forge-palette {margin-bottom:.55cqh}
- #game #olz[data-race=ocak] .forge-palette [role=radiogroup] {margin-top:.35cqh}
- #game #olz[data-race=ocak] .forge-palette button {min-height:max(44px,5.65cqh)}
+ #game #olz[data-race=ocak] .forge-palette {margin-bottom:3.1cqh}
+ #game #olz[data-race=ocak] .forge-palette [role=radiogroup] {margin-top:1.15cqh}
+ #game #olz[data-race=ocak] .forge-palette button {min-height:max(44px,6.1cqh)}
  #game #olz[data-race=ocak] .forge-row {min-height:5.75cqh;padding:0}
- #game #olz[data-race=ocak] .forge-right #vzfaces {margin:0;padding-block:.35cqh}
- #game #olz[data-race=ocak] #vzfaces .forge-face {width:clamp(44px,6.5cqh,18%)}
 }
 @layer astra {
  @container (min-width:1100px) {
@@ -1799,4 +1784,18 @@ html #game #olz.vz {container-type:size;--b3-dx:0px!important}
   html #game #olz[data-race=ocak] #olzgo {left:37%!important;right:auto!important;width:26%!important;bottom:3.5cqh!important}
   html #game #olz[data-race=ocak] .vz-name {left:auto!important;right:3.7cqw!important;transform:none!important;bottom:17cqh!important;width:22cqw!important;z-index:5}
  }
+}
+
+/* 14 Aralık kullanıcı kararı. Yüz seçici kaldırıldı. Paletler tüm panel enini kullanır. */
+#game #olz .forge-palette output {color:#dbc08e;font:500 max(11px,.87em)/1.15 Roboto,sans-serif}
+#game #olz .forge-palette>span {display:flex;justify-content:space-between;gap:.35em;align-items:baseline;flex-wrap:wrap}
+#game #olz[data-race=sancak] .forge-palette {display:block;margin-block:1.1cqh}
+#game #olz[data-race=sancak] .forge-palette [role=radiogroup] {margin-top:.6cqh}
+#game #olz[data-race=sancak] .forge-palette button {min-height:max(44px,6.5cqh)}
+#game #olz .forge-palette button[aria-checked=true]::before {outline-offset:1px}
+#game #olz .forge-body {scrollbar-width:thin}
+#game #olz .forge-body .forge-palette [role=radiogroup] {scrollbar-color:#846136 #1e140e}
+@container (max-height:470px) {
+ #game #olz[data-race=sancak] .forge-palette {margin-block:.35cqh}
+ #game #olz[data-race=sancak] .forge-palette [role=radiogroup] {margin-top:0}
 }
