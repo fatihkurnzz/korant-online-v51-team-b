@@ -35,13 +35,14 @@ import { RULES } from '../shared/rules.js';
 import { avciPreview, avciResultKind } from '../shared/avci.js'; // ekranda yazan ödül, bedel ve puanlar sunucuyla aynı tablodan okunur
 import { warBonusLine } from '../shared/content.js';
 
-const GV = { zone: 1, tab: 'zones' };
+const GV = { zone: 1, tab: 'zones', detail: false };
 const used = k => S.daily[k] || 0;
 const zoneOpen = z => stageOpen(S, `${z}-1`, PV.tier); // PV.tier: seçili zorluk kademesi (ui-pvp.js)
 
 // ---------- Kapı ----------
 ACT.gate = d => { savasOnYukle(); v15Yukle('pve');
   GV.tab = d?.tab || GV.tab;
+  GV.detail = !!d?.zone;
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
   openWin({ title: 'Kapı', displayTitle: 'PvE', scr: 'sefer', tab: GV.tab, tabs: [{ id: 'zones', label: 'Bölgeler', small: 'Sefer', icon: 'zones' }, { id: 'dungeons', label: 'Zindanlar', small: 'Günlük', icon: 'dungeon' }, { id: 'events', label: 'Etkinlikler', small: 'Sefer, akın', icon: 'events' }],
     render: renderGate, load: loadGate, onTab: t => { GV.tab = t; } });
@@ -58,10 +59,39 @@ function renderGate(tab) { return tab === 'zones' ? gateZones() : tab === 'dunge
 // x = bölge yazısının resimdeki yatay oranı): 1 Vahran Ovası orta-doğu yeşil (x 0,63), 2 Kül Geçidi doğu volkanik (0,78),
 // 3 Kızıl Bahar güney-orta kızıl ağaçlık (0,46), 4 Sisli Çukur kuzeybatı karlı (0,32)
 const GATE_MAP = 'sahneler/diyar_haritasi.webp', GATE_MX = { 1: 71, 2: 96, 3: 44, 4: 21 };
+// 11 / R031. Bölge işaretleri mevcut 25 aşamalı panoramayı açar.
+// Doğrudan savaş kısayolu da aynı aşamanın hazırlık ekranına gider.
+function routeOverview(Z, stages, T, stars) {
+  const focus = stages.slice().reverse().find(s => stageOpen(S, s.id, T));
+  const boss = stages[stages.length - 1]?.gate;
+  const pins = ZONES.map(z => {
+    const open = zoneOpen(z.id), route = zoneStages(z.id, T);
+    const earned = route.reduce((n, x) => n + (stars[x.id] || 0), 0);
+    const info = open ? `${earned}/${route.length * 3} ★` : 'Kilitli';
+    return `<button type="button" class="road-pin road-z${z.id}" data-a="zone" data-z="${z.id}" ${open ? '' : 'disabled'} ${z.id === Z.id ? 'aria-current="location"' : ''}>
+      <span>${esc(z.name)}</span><small>${open ? '' : ri('lock')}${info}</small>
+    </button>`;
+  }).join('');
+  return `<div class="road-view">
+    <div class="road-land" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <svg class="road-trace" aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <path d="M142 385 Q228 390 255 305 T300 221 Q359 119 478 139 T635 125 Q754 135 786 221 C723 232 751 275 636 318 S590 479 468 439 Q465 307 395 305 T300 221"/>
+    </svg>
+    <i class="road-keep" aria-hidden="true">${boss ? mobImg(boss, false, 'road-foe') : ''}</i>
+    ${pins}
+    <div class="road-go">
+      ${focus ? `<button data-a="stage" data-id="${focus.id}" data-t="${T}" aria-label="Savaş öncesi · ${esc(Z.name)} · ${focus.n}. ${esc(focus.name)}">Savaşa gir <small>· ${focus.n}</small></button>` : ''}
+      <button data-a="diyarMap">Diyar Haritası</button>
+    </div>
+  </div>`;
+}
 function gateZones() {
   const T = PV.tier, SS = starsOf(S, T);
   if (!zoneOpen(GV.zone)) GV.zone = Math.max(1, ...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id)); // kademe değişince açık olan en ileri bölge
   const Z = ZONES[GV.zone - 1], stages = zoneStages(Z.id, T), total = stages.reduce((a, s) => a + (SS[s.id] || 0), 0);
+  if (!GV.detail && hooks.seferMap) {
+    return `<div class="road-atlas">${tierBar()}${bagNote()}${T ? tierNote(T) : ''}${routeOverview(Z, stages, T, SS)}</div>`;
+  }
   const tiles = stages.map(s => {
     const open = stageOpen(S, s.id, T), st = SS[s.id] || 0;
     return `<button class="st ${s.kind} ${s.gate ? 'pic' : ''} ${open ? '' : 'lock'}" data-a="stage" data-id="${s.id}" data-t="${T}">${s.gate ? mobImg(s.gate, false, 'tile') : ''}<b>${s.n}</b>${open ? (s.kind === 'boss' && !bossAvailable(S, s.id, T) ? '<span>YARIN</span>' : stars(st)) : `<span class="ri">${svg('lock')}</span>`}</button>`;
@@ -100,7 +130,8 @@ function stgSigdir() {
   guncelle(); g.onscroll = guncelle;
 }
 addEventListener('resize', () => requestAnimationFrame(stgSigdir));
-ACT.zone = d => { GV.zone = +d.z; redraw(); };
+ACT.zone = d => { GV.zone = +d.z; GV.detail = true; redraw(); };
+ACT.routeOverview = () => { GV.detail = false; redraw(); };
 ACT.stage = d => { if (!d || !d.id) return; const t = +d.t || 0; if (!stageOpen(S, d.id, t)) return toast(t > 0 && S.lvl < 65 && !S.p35TierLegacy?.[t-1] ? 'Üst kademe 65. seviyede açılır.' : 'Kilitli: önce bir önceki aşama geçilmeli.'); openStageVs(d.id, t); };
 
 const card = (pic, name, desc, chips, btn, tone = 'violet') => `<div class="row">${med(pic, tone)}<div class="grow"><b>${name}</b><br><span class="mut">${desc}</span><div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div></div>${btn}</div>`;

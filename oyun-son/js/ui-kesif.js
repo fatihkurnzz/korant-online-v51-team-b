@@ -207,7 +207,7 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
   const current = stages[hedef];
   return `<div class="sf-kap"><div class="sf-gor"><div class="sf-tuval" style="background-image:url(img/v51k/sefer_${Z.id}.webp)"><svg class="sf-yol" viewBox="0 0 ${SF_EN} ${SF_BOY}" preserveAspectRatio="none" aria-hidden="true"><path class="sf-y0" d="${yol}"/>${gecen ? `<path class="sf-y1" d="${gecen}"/>` : ''}</svg>${dugum}</div></div>
     <div class="route-actions">
-      <button class="btn sm sf-diyar" data-a="diyarMap">Diyar Haritası</button>
+      <button class="btn sm sf-diyar" data-a="routeOverview">‹ Bölgeler</button>
       <button class="route-focus" data-a="routeFocus" aria-label="Geçerli aşamayı göster">${svg('zones')} <span>${current.n}/${stages.length}</span></button>
       <button class="route-prepare" data-a="stage" data-id="${current.id}" data-t="${T}">Savaş öncesi</button>
     </div></div>`;
