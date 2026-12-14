@@ -223,3 +223,50 @@
   }
  }
 }
+@layer astra {
+ #game #win[data-scr=ayarlar] .ae-read {
+  margin:.5cqh 1.94cqw 2.4cqh;
+  background:linear-gradient(#1a1e29,#10131c);
+  border:2px solid #af9051;border-radius:var(--round);box-shadow:var(--trim);
+  padding:1.2cqh 1.7cqw;display:grid;gap:.4cqh
+ }
+ #game #win[data-scr=ayarlar] .ae-read .row {
+  background:none!important;border:none!important;box-shadow:none!important;
+  margin:0!important;min-height:max(44px,7.6cqh)!important;padding:.5cqh 0!important
+ }
+ #game #win[data-scr=ayarlar] .ae-read .row .med {display:none!important}
+ #game #win[data-scr=ayarlar] .ae-read .grow>.mut {margin-top:.24em!important}
+ #game #win[data-scr=ayarlar] .ae-read .ae-seg {display:flex;gap:3px;flex-wrap:wrap}
+ #game #win[data-scr=ayarlar] .ae-read .ae-seg button {font-size:max(11px,.94cqw)!important;padding:0 .56em!important}
+ #game #win[data-scr=ayarlar] .ae-sample {
+  background:#050609;border:2px ridge #c19c55;box-shadow:var(--trim);margin:1.8cqh 5cqw 2cqh;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65em;
+  padding:1em;color:#fae8c7;min-height:9.8cqh;
+  font:600 max(12px,1.17cqw)/1.32 Roboto,Arial,sans-serif;text-align:center;text-wrap:balance
+ }
+ #game #win[data-scr=ayarlar] .ae-sample b {color:#e1ba72}
+ #game #win[data-scr=ayarlar] .ae-sample[data-scale=l] span {font-size:1.15em}
+ #game #win[data-scr=ayarlar] .ae-sample[data-scale=xl] span {font-size:1.3em}
+ #game #win[data-scr=ayarlar] .ae-sample[data-ae-contrast=true] {background:#000;color:white}
+ #game #win[data-scr=ayarlar] .ae-h {color:#f3d094;font:700 max(15px,1.46cqw)/1.2 var(--letter);text-align:center}
+ @container dial (width < 950px) or (height < 560px) {
+  #game #win[data-scr=ayarlar] .ae-read {margin-inline:3px}
+  #game #win[data-scr=ayarlar] .ae-sample {margin-inline:3px;padding:.6em}
+  #game #win[data-scr=ayarlar] .ae-read .grow {line-height:1.12}
+ }
+}
+@layer astra {
+ @container dial (width >= 1220px) and (height >= 760px) {
+  #game #win[data-scr=ayarlar]>.frame:has(.ae-read) {
+   overflow:visible!important;top:10.11cqh!important;bottom:17.55cqh!important;padding-bottom:1cqh!important;
+   grid-template-rows:8.22cqh minmax(0,1fr)!important
+  }
+  #game #win[data-scr=ayarlar] .ae-read {padding:1.9cqh 1.85cqw;margin:0 1.94cqw 1.8cqh}
+  #game #win[data-scr=ayarlar] .ae-read .row {min-height:7.1cqh!important}
+  #game #win[data-scr=ayarlar] .ae-sample {
+   position:absolute;inset:auto 9% -13cqh;min-height:9.78cqh;margin:0;
+   padding:.5cqh 1.1cqw;pointer-events:none
+  }
+  #game #win[data-scr=ayarlar]>.frame:has(.ae-read) #page {position:static!important}
+ }
+}

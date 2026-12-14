@@ -243,7 +243,7 @@ const AY = {
   // Yapıt derlemesi (tools/yapit): derleme kimliği satırı + "Bu derleme hakkında"; ana yayında window.__KORANT_YAPIT tanımsız → boş
   render: tab => { const h = `<div class="aypage ay-${tab}">${(PAGES[tab] || pageGfx)()}${window.__KORANT_YAPIT?.satir?.() || ''}</div>`; queueMicrotask(() => { syncSes(); syncTabs(); contextBar();
     const title = win.querySelector('header h2');
-    if (cur() === AY && title) title.textContent = tab === 'gfx' ? t('Ayarlar — Grafik ve önizleme') : t('Ayarlar');
+    if (cur() === AY && title) title.textContent = tab === 'gfx' ? t('Ayarlar — Grafik ve önizleme') : tab === 'erisim' ? t('Erişilebilirlik — Altyazı ve okunaklılık') : t('Ayarlar');
    }); return h; },
 };
 // Sekmelerin küçük yazısı (etkin kademe, ses yüzdesi, dil) sayfa her çizildiğinde tazelenir

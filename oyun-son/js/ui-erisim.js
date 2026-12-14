@@ -7,19 +7,25 @@ import { lang, tr } from './i18n.js';
 import { replayFragman } from './ui-fragman.js';
 
 const sw = (on, k) => `<button class="btn sm ${on ? 'green' : ''} aytog" data-a="aeTog" data-k="${k}" aria-pressed="${on}">${on ? 'Açık' : 'Kapalı'}</button>`;
-const seg = (k, opts) => `<span class="ae-seg">${opts.map(([v, l]) => `<button class="${String(A[k]) === String(v) ? 'on' : ''}" data-a="aeSet" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</span>`;
+const seg = (k, opts) => `<span class="ae-seg">${opts.map(([v, l]) => `<button class="${String(A[k]) === String(v) ? 'on' : ''}" aria-pressed="${String(A[k]) === String(v)}" data-a="aeSet" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</span>`;
 const row = (icon, name, note, ctl, on) => `<div class="row">${med(icon, on ? 'green' : '')}<div class="grow"><b>${name}</b><br><span class="mut">${note}</span></div><div class="qb">${ctl}</div></div>`;
 const head = t => `<h3 class="ae-h">${t}</h3>`;
 
 export function pageErisim() {
   const pct = Math.round(A.scale * 100);
   return `<div class="ae">
+    <section class="ae-read">
+    ${row('news', 'Görsel karşılıklar', 'Örs sonucu, Boss girişi, zafer gibi sesli ipuçları ekranda yazıyla da görünür.', sw(A.captions, 'captions'), A.captions)}
+    ${row('book', 'Yazı boyutu', 'Küçük yazılar (10–12 piksel) okunaklı hâle gelir.', seg('text', [['n', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']]), A.text !== 'n')}
+    ${row('star', 'Yüksek kontrast', 'Parşömen üstündeki yazılar koyulaşır, kenarlar netleşir.', sw(A.hc, 'hc'), A.hc)}
+    ${row('gem', 'Renk körü modu', 'Nadirlik çerçeve deseni ve işaretle, olumlu/olumsuz etkiler ▲/▼ ile de ayrılır.', sw(A.cb, 'cb'), A.cb)}
+    </section>
+    <div class="ae-sample" data-scale="${A.text}" data-ae-contrast="${A.hc}" aria-live="polite">
+      <b>Altyazı önizlemesi</b><span>Şaman Yashka: “Kül Geçidi’nde fırtına yükseliyor, hazır ol!”</span>
+    </div>
+    ${head('Oyun ölçeği')}
     <div class="row ae-scale">${med('expand', 'gold')}<div class="grow"><b>Oyunu ölçeklendir</b> <b class="ae-val">%${pct}</b><br><span class="mut">Pencereler, düğmeler ve ana ekran parçaları birlikte küçülür ya da büyür; 3B sahne değişmez.</span>
       <label class="aysl"><input type="range" min="80" max="115" step="5" value="${pct}" data-ae="scale" aria-label="Oyun ölçeği"><output>%${pct}</output></label></div><div class="qb"><button class="btn sm" data-a="aeSet" data-k="scale" data-v="${A11Y_DEFAULT.scale}">Varsayılan</button></div></div>
-    ${head('Görme')}
-    ${row('book', 'Yazı boyutu', 'Küçük yazılar (10–12 piksel) okunaklı hâle gelir.', seg('text', [['n', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']]), A.text !== 'n')}
-    ${row('gem', 'Renk körü modu', 'Nadirlik çerçeve deseni ve işaretle, olumlu/olumsuz etkiler ▲/▼ ile de ayrılır.', sw(A.cb, 'cb'), A.cb)}
-    ${row('star', 'Yüksek kontrast', 'Parşömen üstündeki yazılar koyulaşır, kenarlar netleşir.', sw(A.hc, 'hc'), A.hc)}
     ${head('Işık ve hareket')}
     ${row('bolt', 'Ekran parlaması', 'Kritik, evre ve örs sonucundaki beyaz parlama.', sw(!A.noFlash, 'noFlash'), !A.noFlash)}
     ${row('stomp', 'Kamera sarsıntısı', 'Kritik vuruş, Boss ve büyü sarsıntıları.', sw(!A.noShake, 'noShake'), !A.noShake)}
@@ -28,7 +34,6 @@ export function pageErisim() {
     ${head('Duyma')}
     ${row('send', 'Ses kanalları', 'Müzik ve ortam, efekt ve arayüz sesleri ayrı ayarlanır.', '<button class="btn sm" data-a="aeSes">Ses ayarları</button>', false)}
     ${row('send', 'Tek kanal (mono) ses', 'İki kulağa aynı ses gider; tek kulaklık kullananlar için.', sw(A.mono, 'mono'), A.mono)}
-    ${row('news', 'Görsel karşılıklar', 'Örs sonucu, Boss girişi, zafer gibi sesli ipuçları ekranda yazıyla da görünür.', sw(A.captions, 'captions'), A.captions)}
     ${head('Dokunma ve zamanlama')}
     ${row('melee', 'Büyük dokunma alanı', 'Düğmeler en az 44 piksel olur (kaynak +, kapatma düğmesi…).', sw(A.bigTouch, 'bigTouch'), A.bigTouch)}
     ${row('timer', 'Süre uzatma', `Canlı Meydan’da hamle süresi iki katına çıkar.`, sw(A.slowTimer, 'slowTimer'), A.slowTimer)}
