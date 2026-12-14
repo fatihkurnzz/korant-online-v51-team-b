@@ -1,3 +1,4 @@
+import { heroBust } from './astra.js';
 // 3D savaş sahnesi: shared/battle.js motorunun olaylarını oynatır (animasyon, kamera, savaş arayüzü)
 // ve oyuncunun hamlelerini kaydeder. Sonucu hesaplamaz; hamle listesi sunucuya gider, ödülü sunucu belirler.
 // Efektler tabloyla sürülür (fx-table.js): olay türü → efekt adı, yeteneğin elementi, vuranın silahı. Çizen taraf fx.js'tir.
@@ -484,7 +485,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
   const PORT = new Map();
   const portOf = u => { let v = PORT.get(u.id); if (!v) { v = portraitOf(u); if (v && !v.includes('data:image/gif')) PORT.set(u.id, v); } return v || ''; }; // boş portre saklanmaz (22 Kas: düşman çerçevesi boş kalıyordu)
   // 23 Kas: oyuncunun kahramanı oluşturmada seçtiği boyalı yüzle görünür (karakter-png.js; yoksa eski sınıf portresi)
-  const yuzOf = u => { if (!u.cls || !KP) return ''; const L = charLookFor({ ...u, model: { hero: true } }); const s = L && KP.yuzUrl(L.race, L.gender, L.face); return s ? `<img class="pt hero yuz2b" src="${s}" alt="">` : ''; };
+  const yuzOf = u => { if (!u.cls) return ''; const L = charLookFor({ ...u, model: { hero: true } }); const s = L && (heroBust(L.race, u.cls, L.gender) || KP?.yuzUrl(L.race, L.gender, L.face)); return s ? `<img class="pt hero yuz2b" src="${s}" alt="">` : ''; };
   const mob2b = u => {
     if (u.cls) return '';
     const portrait = R4S && !u.mon && r4Url('yaratik:' + u.mob + ':p');

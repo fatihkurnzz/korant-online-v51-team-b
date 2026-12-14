@@ -27,7 +27,10 @@ function doku(ad, anahtar, poz, b64, adres = false) { // adres: b64 yerine hazı
   let t = DOKU.get(k);
   if (!t) { let tamam;
     const hazir = new Promise(resolve => { tamam = resolve; });
-    t = yukleyici.load(adres ? b64 : 'data:image/webp;base64,' + b64, () => tamam());
+    t = yukleyici.load(adres ? b64 : 'data:image/webp;base64,' + b64, () => tamam(true), undefined, () => {
+      if (DOKU.get(k) === t) DOKU.delete(k);
+      tamam(false);
+    });
     t.userData.hazir = hazir; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; DOKU.set(k, t); }
   return t;
 }
@@ -48,8 +51,8 @@ const r4O = (T, o, boss) => { const h = T.h * o[0], boy = o[3] * h; return { w: 
 /** Kamera kestirimi için (combat.js açılış kadrajı): REV04 biriminin yerel baş yüksekliği; yoksa null. */
 export function r4Bas(u) { const R = r4Spec(u); if (!R) return null; const T = u.boss ? OLCU.boss : OLCU.mob; return u.boss ? T.h * R.o[0] * 0.88 : r4O(T, R.o, false).bas; }
 // ---- REV04 (K03): kahraman sprite'ı ----
-// 12 kahraman (Suikastçı, Büyücü, Şifacı × iki halk × iki cinsiyet) savaşta da karakter ekranındaki AYNI tam boyu (`kahraman:<halk>.<sınıf>.
-// <cinsiyet>`, 512×768, img/r4/kahraman.bin) kullanır: tek duruş + kod devinimi; hiçbir pozda eski b2d kimliğine sıçranmaz. 4 savaşçı kılıç ve kalkanlıdır. Kimlik başına dönüşüm (ÖLÇÜLMÜŞ: tools/rev04/olc_kahraman.py; --denetle bu tabloyu doğrular):
+// 16 kimliğin tam boyları ve üçer hareket pozu aynı 512×768 koordinat uzayını paylaşır.
+// B savaşçılar dahil, eksik harekette yalnız güncel kimliğin bekleme duruşu kullanılır.
 // [düzlem boyu (dünya), taban (ayak çizgisinin alttan oranı), yön (1 doğal sağa: düşman tarafında çevrilir · 2 cepheden: çevrilmez),
 //  baş tepesi (dünya), gölge x (ayak bandı merkezi − 0,5), ayak bandı eni (tuval oranı)]
 export const KOLCU = {
@@ -70,7 +73,7 @@ export const KOLCU = {
   'ocak.priest.m': [2.205,0.0169,2,1.880,0.059,0.518],
   'ocak.priest.f': [2.120,0.0182,2,1.971,0.069,0.465],
 };
-/** Kahraman çözümünün (cozum) REV04 çizim verisi { url, o, id, kah } ya da null (Savaşçı / t3 / paket inmemiş / ?r4_kahraman=0 / geri alınmış). */
+/** Kahraman çözümünün (cozum) REV04 çizim verisi { url, o, id, kah } ya da null (t3 / paket inmemiş / ?r4_kahraman=0 / geri alınmış). */
 export function r4KahSpec(s) { const o = s && s.hero && s.kim && KOLCU[s.kim], url = o && r4Url('kahraman:' + s.kim); return url ? { url, o, id: s.kim, kah: 1 } : null; }
 /** Savaş kararı (kahraman): REV04 kapsamındaki kahraman çözümlerinin HEPSİNİN sprite'ı hazırsa true; biri eksikse hepsi eski poz setiyle
  *  oynar. `cozumler`: cozum() sonuçları (combat.js gerçek görünüş modeliyle üretir; Savaşçılar/yaratıklar sayılmaz). */
@@ -179,8 +182,8 @@ export class Birim2D {
           this.d[poz] = url;
           if (!this.dead && this.poz === poz) this.set(poz);
         };
-        if (tex.image?.complete) hazir();
-        else tex.userData.hazir?.then(hazir);
+        if (tex.image?.naturalWidth) hazir();
+        else tex.userData.hazir?.then(ok => { if (ok) hazir(); });
       });
     }
   }
@@ -294,7 +297,7 @@ export class Birim2D {
     await to(this, { lunge: 0, hop: 0 }, 0.1);
     wait(0.35).then(() => this.ready());
   }
-  async raiseArms() { this.set(this.hero ? 'buyu' : 'saldiri'); if (this.r4) { this.isik = 1; to(this, { gerim: -0.05 }, 0.28, ease.out).then(() => to(this, { gerim: 0 }, 0.3)); } await to(this, { hop: 0.08 }, 0.3, ease.out); wait(0.35).then(() => { to(this, { hop: 0 }, 0.3); this.ready(); }); }
+  async raiseArms() { this.set(this.r4?.kah ? 'saldiri-hazirlik' : this.hero ? 'buyu' : 'saldiri'); if (this.r4) { this.isik = 1; to(this, { gerim: -0.05 }, 0.28, ease.out).then(() => to(this, { gerim: 0 }, 0.3)); } await to(this, { hop: 0.08 }, 0.3, ease.out); wait(0.35).then(() => { to(this, { hop: 0 }, 0.3); this.ready(); }); }
   async shoot() { this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme'); if (this.r4) { to(this, { tilt: -0.05, gerim: -0.03 }, 0.16, ease.out).then(() => to(this, { tilt: 0.04, gerim: 0.04 }, 0.08)).then(() => to(this, { tilt: 0, gerim: 0 }, 0.3)); } await wait(0.18); this.set(this.hero ? 'saldiri-vurus' : 'saldiri'); await to(this, { lunge: 0.2 }, 0.12); to(this, { lunge: 0 }, 0.3).then(() => wait(0.15)).then(() => this.ready()); }
   async stomp() {
     this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');

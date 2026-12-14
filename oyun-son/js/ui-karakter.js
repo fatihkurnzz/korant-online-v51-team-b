@@ -1,3 +1,4 @@
+import { heroBust } from './astra.js';
 // Hesap ve karakter yerleri (sürüm 13): karakter seçme ekranı. Oluşturma ekranı ui-olustur.js'tedir (ACT.charCreate).
 // Kurallar shared/account.js (char.list / char.create / char.select / char.nameFree); istemci api.js act('char.*').
 // Karakter silme oyundan kaldırıldı (sürüm 13): ne düğmesi ne kuralı vardır.
@@ -84,7 +85,7 @@ ACT.charSelect = async d => {
 };
 const card = (x, i) => x
   ? `<button class="ks-card ${x.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(x.id)}" data-race="${x.race}" style="--fc:${FACTIONS[x.race]?.color || '#888'};--i:${i}">
-      <span class="ks-pt ks-yuz"><img src="${yuzUrl(x.race, gOf(x), x.look?.face) || ''}" alt="" draggable="false"></span>
+      <span class="ks-pt ks-yuz"><img src="${heroBust(x.race, x.cls, gOf(x)) || yuzUrl(x.race, gOf(x), x.look?.face) || ''}" alt="" draggable="false"></span>
       <span class="ks-info"><b translate="no">${esc(x.name)}</b><small><i class="ks-ri">${IC[x.race] || ''}</i>${RACE[x.race] || ''} · ${CLASSES[x.cls]?.name || ''}</small>${x.clan ? `<small class="ks-clan">${esc(x.clan)}</small>` : ''}</span>
       <span class="ks-lv"><small>Sv.</small><b>${x.lvl}</b></span></button>`
   : `<button class="ks-card ks-new" data-a="charCreate" style="--i:${i}"><span class="ks-plus"><i></i></span><span class="ks-info"><b>Yeni karakter</b><small>Boş yer</small></span></button>`;

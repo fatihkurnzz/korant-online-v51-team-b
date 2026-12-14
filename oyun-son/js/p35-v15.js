@@ -16,11 +16,14 @@
 // Kapatma: dd_v15='0' / ?v15=0 (dd_p35='0' / ?p35=0 da kapatır).
 import { V15 } from './p35-v15-dizin.js';
 import { v15Kapali, v15GirisUrl } from './p35-v15-giris.js';
-import { r4Url } from './rev04.js';
-// REV04: tam boyu yenilenen 12 kahramanın (Suikastçı/Büyücü/Şifacı) portresi AYNI yeni kişinin büstüdür (img/r4/kahraman.bin, anahtar
-// kahraman:bust.<halk>.<sınıf>.<m|f>); Savaşçı portreleri ve paket hazır değilken/kapalıyken V15 portresi kalır. HUD, profil, VS, Meydan, listeler.
-const R4_PORTRE = /^portre-(suikastci|buyucu|sifaci)-(erkek|kadin)$/, R4_SINIF = { suikastci: 'rogue', buyucu: 'mage', sifaci: 'priest' };
-const r4Portre = (k, h) => { const m = h && R4_PORTRE.exec(k); return m ? r4Url(`kahraman:bust.${h}.${R4_SINIF[m[1]]}.${m[2] === 'kadin' ? 'f' : 'm'}`) : ''; };
+import { heroBust } from './astra.js';
+// HUD, listeler ve rakipler aynı sınıf portresini kullanır. V15 yalnız yedektir.
+const R4_PORTRE = /^portre-(savasci|suikastci|buyucu|sifaci)-(erkek|kadin)$/;
+const R4_SINIF = { savasci: 'warrior', suikastci: 'rogue', buyucu: 'mage', sifaci: 'priest' };
+function r4Portre(k, halk) {
+  const match = halk && R4_PORTRE.exec(k);
+  return match ? heroBust(halk, R4_SINIF[match[1]], match[2] === 'kadin' ? 'f' : 'm') : '';
+}
 const root = document.documentElement, URLS = new Map(), bekleyen = new Map(), yazilan = new Map();
 const kapali = v15Kapali();
 const halk = () => root.dataset.faction === 'sancak' ? 'sancak' : root.dataset.faction === 'ocak' ? 'ocak' : null;

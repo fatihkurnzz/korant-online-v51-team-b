@@ -1,3 +1,4 @@
+import { heroBust } from './astra.js';
 import { r4Url as astraUrl } from './rev04.js';
 // Meydan (CZ - PK binası): Raid tarzı arena merkezi. Sol menü: Savaş · Savunma · Meydan Marketi · Şan Dükkânı.
 // Kural yok: rakip listesi, savaş, satın alma ve bonuslar sunucuya sorulur (arena.list, battle.start, arena.shop, hall.up).
@@ -25,7 +26,7 @@ export function v15OppPortre(list) {
     const gender = hero?.gender || hero?.look?.gender || o?.gender;
     if (!c || !['sancak','ocak'].includes(h) || !['m','f'].includes(gender))
       return astraUrl('ui:hud_meydan_rival_portrait_256');
-    const portrait = astraUrl('kahraman:bust.'+h+'.'+cls+'.'+gender);
+    const portrait = heroBust(h,cls,gender);
     if (portrait) return portrait;
     let s = 7; for (const ch of String(o.id ?? o.name ?? '')) s = (s * 31 + ch.charCodeAt(0)) >>> 0;
     const sira = (s >> 3) & 1 ? ['erkek', 'kadin'] : ['kadin', 'erkek'], var_ = sira.map(g => [h + c + g, v15Url(`portre-${c}-${g}`, h)]).filter(x => x[1]);
