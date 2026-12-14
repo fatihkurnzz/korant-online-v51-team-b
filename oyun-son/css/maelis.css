@@ -1,6 +1,6 @@
 /* R014 · Maelis, dört ürün ve seçimin gerçek fiyatı. */
 @layer astra {
- #game #win.full[data-scr=maelis]:not([hidden]) {
+ #game #win.full:is([data-scr=maelis],[data-scr=halvor]):not([hidden]) {
   --ap-gap:clamp(4px,min(.011 * var(--lh),.008 * var(--lw)),18px);
   --ap-gold:#e9bc72;--ap-dark:#19120f;--ap-f:clamp(11px,min(.014 * var(--lw),.026 * var(--lh)),28px);
   --epic-metal:#ab854d;
@@ -8,8 +8,8 @@
   width:100%!important;height:100%!important;transform:none!important;zoom:1!important;
   background:#211813!important
  }
- html[data-faction=ocak] #game #win.full[data-scr=maelis] {--ap-dark:#1a0e11;--ap-gold:#efbf83}
- #game #win[data-scr=maelis] :is(.frame,.wbody,:where(#page)) {
+ html[data-faction=ocak] #game #win.full:is([data-scr=maelis],[data-scr=halvor]) {--ap-dark:#1a0e11;--ap-gold:#efbf83}
+ #game #win:is([data-scr=maelis],[data-scr=halvor]) :is(.frame,.wbody,:where(#page)) {
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
   min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
   padding:0!important;margin:0!important;zoom:1!important;display:grid!important;
@@ -17,7 +17,7 @@
   grid-template:minmax(0,1fr)/minmax(0,1fr)!important;gap:0!important;
   background:none!important;border:0!important;box-shadow:none!important
  }
- #game #win.full[data-scr=maelis]>.frame {
+ #game #win.full:is([data-scr=maelis],[data-scr=halvor])>.frame {
   grid-template-rows:max(44px,calc(.077 * var(--lh))) minmax(0,1fr)!important;
   font:500 var(--ap-f)/1.18 "K11 Sans",Arial,sans-serif!important;color:#ffedcf!important;z-index:2!important
  }

@@ -1,0 +1,85 @@
+/* R017 · Halvor. Doğrudan raf seçimi, sabit satın alma ve ayrı satış alanı. */
+@layer astra {
+ #game #win[data-scr=halvor] .hv-shop {
+  display:grid;position:relative;grid-template:minmax(0,1fr)/minmax(0,1fr) 65%;gap:1%;
+  padding:1%;isolation:isolate;background:linear-gradient(90deg,#291c1329,#151315aa),url(../sahneler/yemin_pazari.webp) center/cover
+ }
+ #game .hv-owner {position:relative;min-width:0}
+ #game .hv-owner img {position:absolute;width:100%;height:100%;object-position:center 65%;object-fit:contain;filter:drop-shadow(0 6px 8px #160e0b);transform:scale(1.22)}
+ #game .hv-dialog {
+  position:absolute;inset:auto 1% 1%;max-height:31%;overflow:auto;scrollbar-width:thin;
+  text-align:center;color:#ffedcd;background:#10131cef;border:1px solid #b1915a;
+  font:600 1em/1.2 "Source Serif 4",Georgia,serif;padding:.65em;text-shadow:0 1px #000
+ }
+ #game .hv-counter {
+  z-index:1;display:grid;gap:var(--ap-gap);grid-template:auto minmax(0,1fr)/minmax(0,1fr);
+  padding:calc(1.4 * var(--ap-gap));background:linear-gradient(#25222bf5,#080d15f7);border:2px ridge #b88b4b;
+  box-shadow:inset 0 0 0 2px #110e0f,inset 0 0 0 3px #b79a576b,0 .2em .9em #120a09ad
+ }
+ #game .hv-tabs {display:grid;grid-template-columns:1.45fr 1fr;gap:var(--ap-gap)}
+ #game #win[data-scr=halvor] .hv-counter button:not(.ivc) {
+  display:flex;align-items:center;justify-content:center;gap:.4em;
+  position:relative!important;inset:auto!important;transform:none!important;margin:0!important;
+  min-height:44px!important;min-width:44px!important;white-space:normal!important;overflow-wrap:break-word;
+  padding:.36em .65em!important;border:1px solid #b28b57!important;border-radius:.27em!important;
+  color:#fce9c3!important;font:600 1em/1.13 "K11 Sans",Arial,sans-serif!important;text-shadow:0 1px #04080c;text-align:center;
+  background:linear-gradient(#343641,#181e26)!important;box-shadow:inset 0 0 0 2px #10131b!important
+ }
+ #game #win[data-scr=halvor] .hv-counter button:is([aria-pressed=true],[data-a=tcBuy],[data-a=tcSell]):enabled {
+  border-color:#ffdc8c!important;background:linear-gradient(#a6722e,#56321b)!important;
+  box-shadow:inset 0 0 0 2px #432510,inset 0 0 .85em #f2b24a52!important;color:#fff8dc!important
+ }
+ #game #win[data-scr=halvor] .hv-counter button:disabled {
+  filter:none!important;opacity:1!important;background:#242731!important;color:#cfc8b9!important
+ }
+ #game .hv-wares,#game .hv-bag {
+  display:grid;min-width:0;min-height:0;grid-template:minmax(0,1fr)/minmax(0,1.11fr) minmax(0,1fr);gap:var(--ap-gap)
+ }
+ #game .hv-shelf {display:grid;grid-auto-rows:minmax(0,1fr);gap:var(--ap-gap)}
+ #game #win[data-scr=halvor] .hv-shelf button:not(.ivc) {
+  display:grid;grid-template:repeat(3,minmax(0,1fr))/34% minmax(0,1fr);
+  justify-items:start;align-items:center;gap:.1em .5em;text-align:left
+ }
+ #game .hv-shelf b,#game .hv-detail b {font:700 1.12em/1.12 "Source Serif 4",Georgia,serif;color:#ffe8b9}
+ #game .hv-shelf .hv-art {grid-row:1/4}
+ #game .hv-art {position:relative;width:100%;min-height:0;height:100%}
+ #game .hv-art :is(img,svg,.rib) {position:absolute;inset:0;object-fit:contain;width:100%;height:100%;filter:drop-shadow(0 2px 3px #110c09)}
+ #game .hv-detail {
+  display:grid;grid-template:minmax(0,1fr) repeat(4,auto)/minmax(0,1fr);min-width:0;min-height:0;
+  justify-items:stretch;align-items:center;gap:var(--ap-gap);text-align:center;padding:calc(1.4 * var(--ap-gap));
+  border:1px solid #bd9356;background:radial-gradient(ellipse at top,#3e3540,#131720 65%)
+ }
+ #game .hv-sell {
+  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:var(--ap-gap);
+  min-height:0;min-width:0
+ }
+ #game .hv-actions,#game .hv-total {display:flex;align-items:center;justify-content:space-between;gap:var(--ap-gap)}
+ #game .hv-actions button {flex:1}
+ #game .hv-total button {min-width:48%!important}
+ #game #win[data-scr=halvor] .hv-bag>.ivg,#game .hv-inspect {
+  overflow:auto!important;align-content:start!important;scrollbar-width:thin;min-height:0!important;min-width:0!important;
+  max-height:none!important;max-width:none!important;touch-action:pan-y;padding:3px!important
+ }
+ #game #win[data-scr=halvor] .hv-bag>.ivg {
+  --hv-cell:max(54px,calc(.088 * var(--lh)));
+  display:grid!important;grid-template-columns:repeat(auto-fill,minmax(var(--hv-cell),1fr))!important;
+  grid-auto-rows:var(--hv-cell)!important;justify-items:center!important;gap:var(--ap-gap)!important
+ }
+ #game #win[data-scr=halvor] .hv-bag .ivc {
+  width:var(--hv-cell)!important;height:var(--hv-cell)!important;margin:0!important;position:relative!important
+ }
+ #game .hv-inspect .ivinfo {display:block!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important}
+ #game .hv-bag .mut {align-self:center;text-align:center;color:#e9d3ac!important;font:inherit!important}
+ #game #win[data-scr=halvor] .hv-inspect .hv-summary:not(.ivc) {display:none}
+ @media (max-height:480px),(max-width:830px),(orientation:portrait) {
+  #game #win[data-scr=halvor] .hv-shop {grid-template-columns:minmax(0,1fr) 72%;padding:var(--ap-gap)}
+  #game #win[data-scr=halvor] .hv-counter button:not(.ivc) {padding:.24em .38em!important}
+  #game .hv-shelf b,#game .hv-detail b {font-size:1.02em}
+  #game .hv-dialog {padding:.4em}
+  #game .hv-inspect:has(.hv-summary) .hv-full {display:none}
+  #game #win[data-scr=halvor] .hv-inspect .hv-summary:not(.ivc) {
+   display:flex;flex-direction:column;width:100%;height:100%
+  }
+  #game .hv-owner img {transform:scale(1.42)}
+ }
+}
