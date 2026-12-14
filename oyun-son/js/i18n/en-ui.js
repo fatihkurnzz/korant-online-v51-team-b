@@ -8,6 +8,9 @@
 // EN_EXTRA: çalışırken kurulan metinlerin kalıpları ve parçaları (savaş kaydı satırları, küçük harfli ekler).
 // EN_CODES: sunucu hata kodlarının genel karşılıkları (iletinin kendi çevirisi yoksa kullanılır).
 export const EN_UI = {
+  'Usta Bileği Taşı': 'Master Whetstone',
+  'Kaba Bileği Taşı': 'Coarse Whetstone',
+  'Çanta ekipmanları': 'Bag equipment',
   'Bu yolda eşleşen basamak yok.': 'No matching tier on this path.',
   'Yetenek ve uzmanlık': 'Skills and specialization',
   'Yetenek detayı': 'Skill details',

@@ -277,7 +277,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 @media (prefers-reduced-motion:no-preference) {
  .touch-spark {position:fixed;width:clamp(40px,6vmax,93px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;user-select:none;z-index:2000000;animation:tap-light .31s ease-out both}
  @keyframes tap-light {0%{scale:.36;opacity:.87}100%{scale:1.1;opacity:0}}
- #game #anv.o-ok .up2-core::after,#game #modal .zafer .p25r-arma::after {
+ #game #anv.o-ok .smith-target::after,#game #modal .zafer .p25r-arma::after {
    content:'';position:absolute;inset:-44%;z-index:4;pointer-events:none;
    background:var(--a-ui_upgrade_flash) center/contain no-repeat;mix-blend-mode:screen;animation:treasure .93s ease-out both
  }

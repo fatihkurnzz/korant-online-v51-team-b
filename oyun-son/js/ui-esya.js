@@ -45,51 +45,61 @@ function oddsHtml(it, f) {
 
 
 
-// Yükseltme penceresi (çizilmiş örs yok): ortada büyük eşya yuvası ve çevresinde dönen işaret halkası, altında malzeme
-// yuvaları (bileği taşı, Uğur Muskası, Tav Közü). Basma sürerken halka hızlanır ve yuva nabız gibi atar; sonuçta yuva altın
-// ışınla patlar (başarı), dumanla söner (başarısız), kızıl çatlakla sarsılır (kırılma) ya da kalkanla korunur (muska).
-// Görsel tamamen özgün CSS'tir (css/v9.css: .up2-*); ad, simge ve görünüş başka bir oyundan alınmadı.
-// P24 Örs düzeni: sol üstte hedef eşya, ortada 3x3 malzeme ızgarası (halka çerçeveli), sağ üstte "+N" önizleme; altta başarı
-// oranı + Onayla / İptal / Önizleme; sağda Çanta / Basılacak Eşyalar ızgarası. Basma kuralları ve oranlar değişmedi.
+// 15 • Ocağın iki yanında hedef ve taş, altta önizleme ve gerçek olasılıklar.
 const upCalc = it => { const g = stoneGrade(it), max = it.p >= maxPlusOf(it), c = itemStats(it), nxt = max ? c : itemStats({ ...it, p: it.p + 1 }), f = flags(it);
   const need = max ? 0 : UP_STONES[it.p], fee = max ? 0 : upFee(it, S); return { g, max, c, nxt, f, need, fee, ok: !max && S.stones[g] >= need && S.akce >= fee, risky: it.p > SAFE_PLUS, sure: !max && UP_CHANCE[it.p] >= 1 }; };
 export function anvilUp() {
   const items = sorted();
   if (!itemOf(S, UP.id)) UP.id = items.find(x => upCalc(x).ok)?.id ?? items[0]?.id ?? null;
   const it = itemOf(S, UP.id);
-  const list = invGrid(items, { act: 'pickUp', sel: UP.id, empty: 'Çantanda eşya yok.', fill: Math.max(25, Math.ceil(items.length / 5) * 5) });
+  const list = invGrid(items, { act: 'pickUp', sel: UP.id, empty: 'Çantanda eşya yok.', fill: Math.max(20, Math.ceil(items.length / 4) * 4) });
   let panel = '<p class="mut">Basılacak eşya yok.</p>';
   if (it) {
-    const { g, max, nxt, f, need, fee, ok, risky, sure } = upCalc(it), L = UP.last;
-    const rays = Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30}deg"></i>`).join('');
-    // Izgara yuvaları: orta = bileği taşı; sol = Uğur Muskası, sağ = Tav Közü (dokununca açılır/kapanır); kalanlar boş yuva
-    const mat = (cls, icon, name, n, on, k, off, note) => `<${k ? 'button' : 'div'} class="up2-mat ors-c ${cls} ${on ? 'on' : ''}" ${k ? `data-a="upOpt" data-k="${k}" ${off || UP.busy ? 'disabled' : ''}` : ''} title="${name}${note ? ': ' + note : ''}">${ri(icon)}<small>${n}</small><em class="ors-ml">${name.replace('Bileği taşı', STONES[g].name.replace(' Bileği Taşı', ' Taş'))}</em></${k ? 'button' : 'div'}>`;
-    const cells = Array.from({ length: 9 }, () => '<span class="ors-c nil"></span>');
-    if (!max) {
-      cells[4] = mat('m1', 'stone' + g, 'Bileği taşı', need + '×', true);
-      cells[3] = mat('m2', 'charm', 'Uğur Muskası', f.charm ? '1×' : S.charms, f.charm, 'charm', !risky || S.charms < 1, !risky ? `+${SAFE_PLUS + 1} ve üstünde gerekir` : S.charms < 1 ? 'Elinde yok' : 'Seviye kaybı yok');
-      cells[5] = mat('m3', 'ember', 'Tav Közü', f.ember ? '1×' : (S.embers || 0), f.ember, 'ember', sure || !(S.embers > 0), sure ? 'Başarı zaten kesin' : !(S.embers > 0) ? 'Elinde yok' : `Başarı şansı ×${String(EMBER_MULT).replace('.', ',')}`);
-    }
+    const { g, max, c, nxt, f, need, fee, ok, risky, sure } = upCalc(it), L = UP.last;
+    const mat = (key, icon, name, stock, active, disabled, note) =>
+      `<button class="ors-c boost" data-a="upOpt" data-k="${key}" aria-pressed="${active}"
+       ${disabled || UP.busy ? 'disabled' : ''} title="${esc(note)}">${ri(icon)}
+       <span>${name}</span><small>${active ? '1×' : stock}</small></button>`;
+    const charm = mat('charm','charm','Uğur Muskası',S.charms,f.charm,!risky || S.charms < 1,
+      !risky ? `+${SAFE_PLUS + 1} ve üstünde gerekir` : S.charms < 1 ? 'Elinde yok' : 'Seviye kaybı yok');
+    const ember = mat('ember','ember','Tav Közü',S.embers || 0,f.ember,sure || !(S.embers > 0),
+      sure ? 'Başarı zaten kesin' : !(S.embers > 0) ? 'Elinde yok' : `Başarı şansı ×${String(EMBER_MULT).replace('.', ',')}`);
+    const gains = Object.keys(c).filter(k => !isCoef(k) && c[k] !== nxt[k]).slice(0,2)
+      .map(k => `<span>${STAT_LABEL[k]} ${fmtStat(k,c[k])} → <b>${fmtStat(k,nxt[k])}</b></span>`).join('');
     const okPct = max ? 0 : upOdds(it, { ...f, fog: fogNow(now()) }).ok;
     const altOk = !max && S.stones[g] < need && items.some(x => x.id !== it.id && upCalc(x).ok);
     const riskTxt = altOk
       ? 'Bu kademe için gereken taş elinde yok; sağdaki listeden elindeki taşla basılabilen bir eşya seçebilirsin.'
       : !risky ? 'Başarısız olursa yalnızca taş ve akçe gider.' : f.charm ? 'Uğur Muskası harcanır; başarısız olursa eşya aynı kalır.' : `+${SAFE_PLUS + 1} ve üstünde başarısız deneme bir artı düşürür. Eşya asla yok olmaz.`;
+    const percent = Math.round(okPct * 1000) / 10;
     panel = `<div class="anvil ors ${L ? 'o-' + L.out : ''}" id="anv">
-      <div class="ors-top">
-        <div class="ors-tgt"><div class="up2-core"><div class="up2-rays">${rays}</div><div class="up2-slot">${ico(it, 'lg')}</div><div class="up2-smoke"><i></i><i></i><i></i></div><div class="up2-crack"></div><div class="up2-shield"></div></div></div>
-        ${max ? '' : `<div class="ors-med" aria-hidden="true"><b>%${Math.round(okPct * 1000) / 10}</b><small>Başarı</small></div>`}<div class="ors-grid k-ring">${cells.join('')}</div>
-        <div class="ors-prv ${max ? 'off' : ''}">${max ? '<small>En yüksek</small>' : `${ico({ ...it, p: it.p + 1 }, 'lg')}`}</div>
+      <div class="smith-hearth">
+        <div class="smith-target">${ico(it,'lg')}</div>
+        ${max ? '' : `<div class="smith-stone">${ri('stone'+g)}<span><b>${need}×</b> ${STONES[g].name}</span></div>
+          ${charm}${ember}`}
+        <div class="ors-line"><span class="gn g${it.g}${plusCls(it.p)}">${esc(itemName(it))}</span>
+          <b>${max ? 'En yüksek seviye' : `+${it.p} → +${it.p+1}`}</b></div>
       </div>
-      <p class="ors-line"><span class="gn g${it.g}${plusCls(it.p)}">${esc(itemName(it))}</span>${max ? ' · <b>En yüksek seviye</b>' : ` → <b class="up">+${it.p + 1}</b><span class="ors-oks"> · <b class="orsok">%${Math.round(okPct * 1000) / 10} Başarı</b></span>`}</p>
-      ${max ? '' : `<p class="ors-cost"><span class="nw">${ri('stone' + g)} ${need}× ${STONES[g].name.replace(' Bileği Taşı', ' Taş')} <span class="${S.stones[g] >= need ? 'mut' : 'warn'}">(elinde ${S.stones[g]})</span></span><i> · </i><span class="nw">${ri('akce')} ${fmt(fee)} <span class="${S.akce >= fee ? 'mut' : 'warn'}">akçe</span></span></p>`}
-      ${L ? `<p class="ares ${L.out}">${ri(OUT_ICON[L.out])}<b>${OUT[L.out](L)}</b></p>` : max ? '' : `<p class="mut arisk">${riskTxt}</p>`}
-      <div class="ors-btns"><button class="btn green abtn" data-a="upgrade" ${ok && !UP.busy ? '' : 'disabled'}>Onayla</button><div class="ors-pair"><button class="btn" data-a="upClear" ${UP.busy ? 'disabled' : ''}>İptal</button><button class="btn" data-a="upPrev" ${max || UP.busy ? 'disabled' : ''}>Önizleme</button></div></div><div class="tens"><i></i></div></div>`;
+      <div class="smith-notes" aria-live="polite">
+        ${max ? '' : `${gains ? `<div class="smith-gains">${gains}</div>` : ''}
+          <div class="smith-odds" role="meter" aria-label="Başarı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"
+            style="--odds:${percent}%"><span>Başarı</span> ${percent}%</div>
+          <div class="ors-cost"><span>${ri('stone'+g)} ${need}× <span class="${S.stones[g] >= need ? 'mut' : 'warn'}">(elinde ${S.stones[g]})</span></span>
+            <span>${ri('akce')} ${fmt(fee)} <span class="${S.akce >= fee ? 'mut' : 'warn'}">akçe</span></span></div>`}
+        ${L ? `<div class="ares ${L.out}">${ri(OUT_ICON[L.out])}<b>${OUT[L.out](L)}</b></div>` : max ? '' : `<div class="arisk">${riskTxt}</div>`}
+      </div>
+      <div class="ors-btns">
+        <button class="btn" data-a="upClear" ${UP.busy ? 'disabled' : ''}>İptal</button>
+        <button class="btn abtn" data-a="upgrade" ${ok && !UP.busy ? '' : 'disabled'}>Onayla</button>
+        <button class="btn" data-a="upPrev" ${max || UP.busy ? 'disabled' : ''}>Önizleme</button>
+      </div></div>`;
   }
-  return `<div class="forge up ors-wrap"><div class="ors-l">${panel}</div><div class="ivpick ors-r"><h3 class="ors-rt">Çanta / Basılacak Eşyalar</h3>${list}</div></div>`;
+  return `<div class="smith"><div class="ors-l">${panel}</div>
+    <div class="smith-bag"><h3>Çanta ekipmanları</h3><div class="smith-items">${list}</div>
+    <div class="smith-wallet">${ri('akce')} ${fmt(S.akce)}</div></div></div>`;
 }
 // İptal: seçili sarf malzemelerini ve son sonucu temizler
-ACT.upClear = () => { if (UP.busy) return; UP.charm = false; UP.ember = false; UP.last = null; redraw(); };
+ACT.upClear = () => { if (UP.busy) return; UP.charm = false; UP.ember = false; UP.last = null; redrawForge(); };
 // Önizleme: seçili malzemelerle olasılık tablosu ve bir üst seviyenin nitelikleri
 ACT.upPrev = () => {
   const it = itemOf(S, UP.id); if (!it) return;
@@ -97,9 +107,14 @@ ACT.upPrev = () => {
   showModal(`<h2>Önizleme</h2><div class="in" style="text-align:left"><p><span class="gn g${it.g}${plusCls(it.p)}">${esc(itemName(it))}</span> → <b class="anext">+${it.p + 1}</b></p>${oddsHtml(it, f)}
     <div class="kv">${Object.keys(c).filter(k => !isCoef(k)).map(k => `<div><small>${STAT_LABEL[k]}</small>${fmtStat(k, c[k])}${nxt[k] !== c[k] ? ` <span class="up">→ ${fmtStat(k, nxt[k])}</span>` : ''}</div>`).join('')}</div>${coefChips(nxt)}${subSection(it)}${setSection(S, it, ownerOf(S, it.id), ownIds(S))}</div>`);
 };
-ACT.pickUp = d => { if (UP.busy) return; UP.id = +d.id; UP.last = null; redraw(); };
-ACT.upOpt = d => { if (UP.busy) return; UP[d.k] = !UP[d.k]; UP.last = null; redraw(); };
-const TENSION_MS = 2400; // yükseltme halkası hızlanır, yuva nabız gibi atar (css/v9.css: .anvil.forging .up2-*)
+function redrawForge() {
+  const top = document.querySelector('.smith-items')?.scrollTop || 0;
+  redraw();
+  document.querySelector('.smith-items')?.scrollTo(0,top);
+}
+ACT.pickUp = d => { if (UP.busy) return; UP.id = +d.id; UP.last = null; redrawForge(); };
+ACT.upOpt = d => { if (UP.busy) return; UP[d.k] = !UP[d.k]; UP.last = null; redrawForge(); };
+const TENSION_MS = 2400; // Örs animasyonu ve ses aynı süreyi paylaşır.
 ACT.upgrade = async () => {
   if (UP.busy) return;
   const it = itemOf(S, UP.id); if (!it) return;
@@ -112,7 +127,7 @@ ACT.upgrade = async () => {
   if (S.charms < 1) UP.charm = false;
   if (!(S.embers > 0)) UP.ember = false;
   if (r) { hooks.anvilResult?.(r); const fl = document.createElement('div'); fl.className = 'flash af-' + r.out; document.body.appendChild(fl); setTimeout(() => fl.remove(), r.out === 'break' ? 900 : 550); }
-  redraw();
+  redrawForge();
 };
 
 // ======================= Ansiklopedi =======================

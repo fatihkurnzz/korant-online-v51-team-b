@@ -47,7 +47,7 @@ const AV = { pick: new Set() };
 // Örs tek işlem. Çanta'nın ayrı Parçala / Sat rotası devam eder.
 ACT.anvil = () => {
   resetUp();
-  openWin({ title: 'Örs', tab: 'up',
+  openWin({ title: 'Örs', tab: 'up', fitInterior: !locked('anvil'),
     render: () => locked('anvil') ? lockPage('anvil') : '<div class="a-ors-baslik">+ Basma</div>'+anvilUp() });
 };
 // Parçala / sat: Örs'ten çıkarıldı; Çanta'dan ve günlük görevden ayrı pencere olarak açılır (çanta dolunca savaşa girilmez)

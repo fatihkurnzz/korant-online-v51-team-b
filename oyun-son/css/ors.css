@@ -1,0 +1,211 @@
+/* 15 • Eşya ile taşı ocağın yanında, maliyet ve onayı sabit tut. */
+@layer astra {
+ html body #game #win:has(.smith):not([hidden]) {
+  position:absolute!important;inset:0!important;padding:0!important;zoom:1!important;
+  container:smithy / size!important;display:grid!important;place-items:center!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;
+  width:100%!important;height:100%!important;overflow:hidden!important;
+  --brass:#937043;--iron:#231d19;--ingot:#fadb94;--hot:#af401b;--light:#f9e8c7;
+  --cut:inset 0 0 0 2px #100b09,inset 0 0 0 3px #c3996259,inset 0 0 12px #000c;
+  --type:max(11px,1.21cqw);--title:max(14px,1.58cqw)
+ }
+ html[data-faction=ocak] body #game #win:has(.smith) {--brass:#a56742;--iron:#281510;--hot:#c53910}
+ html body #game #win:has(.smith)>.scrim {background:linear-gradient(#110a0575,#06040070),var(--v13-ors-ocak-sahne) center/cover!important;backdrop-filter:none!important}
+ html body #game #win:has(.smith)>.frame {
+  position:relative!important;inset:auto!important;display:grid!important;grid-template-rows:max(44px,9.6cqh) minmax(0,1fr)!important;
+  width:min(88cqw,168cqh)!important;height:86cqh!important;max-width:none!important;max-height:none!important;
+  transform:none!important;translate:none!important;zoom:1!important;margin:2.4cqh 0 0!important;padding:0 1.75cqw 1.7cqh!important;
+  border:3px ridge var(--brass)!important;border-radius:5px!important;box-shadow:var(--cut),0 6px 18px #000b!important;
+  background:linear-gradient(#2c201595,#15100ee0),var(--a-ui_halk_panel_center_tile_512) center/450px,var(--iron)!important;
+  overflow:visible!important;font:500 var(--type)/1.22 "K11 Sans",sans-serif!important
+ }
+ html body #game #win:has(.smith)>.frame::before,html body #game #win:has(.smith)>.frame::after,
+ html body #game #win:has(.smith)>.frame>header :is(.wemb,.kp-hi),
+ html body #game #win:has(.smith)>.frame>header h2::before,html body #game #win:has(.smith) .wres .wg {display:none!important}
+ html body #game #win:has(.smith)>.frame>header {
+  display:flex!important;align-items:center!important;position:relative!important;inset:auto!important;justify-content:start!important;
+  width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important
+ }
+ html body #game #win:has(.smith)>.frame>header h2 {
+  position:relative!important;inset:auto!important;display:flex!important;justify-content:center!important;align-items:center!important;
+  background:var(--r-baslik_kemer_v13_9slice) center/100% 100% no-repeat!important;color:var(--ingot)!important;
+  border:0!important;padding:0!important;margin:0!important;transform:none!important;translate:none!important;
+  font:700 max(17px,2.03cqw)/1.12 "Source Serif 4",serif!important;white-space:nowrap!important;
+  width:46%!important;height:100%!important;max-width:none!important;min-height:0!important;text-transform:uppercase!important
+ }
+ html body #game #win:has(.smith)>.frame>header h2::after {content:" · + Basma"!important;position:static!important;font:inherit!important;background:none!important;white-space:pre}
+ html.lang-en body #game #win:has(.smith)>.frame>header h2::after {content:" · Upgrade"!important}
+ html body #game #win:has(.smith)>.frame>header .wres {
+  display:flex!important;align-items:center!important;flex-wrap:nowrap!important;justify-content:start!important;overflow:auto!important;
+  position:static!important;max-width:calc(54% - 104px)!important;min-width:0!important;gap:3px!important;scrollbar-width:none!important
+ }
+ html body #game #win:has(.smith)>.frame>header .x,html body #game #win:has(.smith)>.frame>header .icm-goz {
+  position:absolute!important;inset:50% 0 auto auto!important;width:max(44px,4.5cqw)!important;height:max(44px,4.5cqw)!important;
+  transform:translateY(-50%)!important;translate:none!important;overflow:hidden!important
+ }
+ html body #game #win:has(.smith)>.frame>header .icm-goz {right:max(47px,5cqw)!important}
+ html body #game #win:has(.smith) :is(.wbody,#page,.ors-l,#anv,#anv .ors-line,#anv .ors-btns,#anv .ors-cost,#anv .arisk,#anv .ares,.ivg) {
+  display:block!important;position:relative!important;inset:auto!important;min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;
+  width:100%!important;height:100%!important;transform:none!important;zoom:1!important;overflow:hidden!important;
+  border:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;padding:0!important;margin:0!important;gap:0!important;
+  font:inherit!important;letter-spacing:normal!important;text-align:center!important;color:var(--light)!important
+ }
+ html body #game #win #page .smith #anv {display:grid!important;grid-template:minmax(0,1fr) auto max(44px,8cqh) / minmax(0,1fr)!important}
+ html body #game #win:has(.smith) #anv::before,html body #game #win:has(.smith) #anv::after {content:none!important}
+ #game #win #page .smith {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.4cqw;height:100%;min-height:0}
+ html body #game #win #page .smith :is(.ors-l,.smith-bag) {
+  box-shadow:var(--cut)!important;background:var(--iron)!important;border:2px ridge var(--brass)!important;
+  border-radius:5px;min-height:0;min-width:0;overflow:hidden
+ }
+ .smith-bag {display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:.35em}
+ html body #game #win .smith-bag h3,#game #win .smith-wallet {
+  display:flex!important;justify-content:center;align-items:center;gap:.6em;
+  font:700 max(12px,1.42cqw)/1.15 "Source Serif 4",serif!important;color:var(--ingot)!important;text-transform:uppercase;
+  background:linear-gradient(90deg,transparent,#17100a,transparent)!important;padding:.38em 0!important;margin:0!important
+ }
+ .smith-items {overflow:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b68950 #090707}
+ html body #game #win #page .smith .ivg {
+  display:grid!important;grid-template-columns:repeat(4,minmax(44px,1fr))!important;grid-auto-rows:auto!important;
+  align-content:start!important;gap:max(3px,.55cqw)!important;height:auto!important;padding:.45em .65em!important
+ }
+ html body #game #win #page .smith .ivg>.ivc {
+  position:relative!important;display:grid!important;place-items:center!important;aspect-ratio:1!important;
+  width:100%!important;height:auto!important;min-width:44px!important;min-height:44px!important;
+  opacity:1!important;padding:6%!important;border:0!important;margin:0!important;
+  background:var(--r-oyma_yuva_slot_v9) center/100% 100% no-repeat!important;
+  box-shadow:0 3px 5px #0006!important;transform:none!important;overflow:hidden!important
+ }
+ html body #game #win #page .smith .ivg>.ivc.nil {opacity:.67!important}
+ html body #game #win #page .smith .ivg>.ivc.sel {outline:2px solid #ffda77!important;outline-offset:-2px;background-image:var(--r-yuva_secili_altin_v10)!important}
+ html body #game #win #page .smith .ivg .ivc>.ico {width:91%!important;height:91%!important}
+ html body #game #win #page .smith .ico em {font-size:var(--type)!important;inset:0 0 auto auto!important}
+ .smith-hearth {
+  grid-area:1/1;position:relative;display:grid;min-height:0;grid-template: minmax(0,1fr) max(44px,11cqh) / 28% 44% 28%;place-items:center;
+  background:radial-gradient(ellipse at 50% 48%,#ff913a47,transparent 52%),linear-gradient(transparent 55%,#180e06db),var(--v13-ors-ocak-sahne) 50% 100%/cover no-repeat;
+  border-bottom:1px solid var(--brass);isolation:isolate
+ }
+ .smith-target,.smith-stone {position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;align-content:center}
+ .smith-stone {grid-column:3}
+ .smith-stone::before {
+  content:"";position:absolute;background:var(--r-oyma_yuva_slot_v9) center/100% 100% no-repeat;
+  width:min(9cqw,15cqh);aspect-ratio:1;top:calc(50% - .85em);left:50%;translate:-50% -50%;
+  pointer-events:none;z-index:-1
+ }
+ .smith-stone span {z-index:1}
+ .smith-target::before {content:"";position:absolute;inset:5%;pointer-events:none;background:radial-gradient(#ffaa4838,transparent 67%)}
+ .smith-stone span {background:#1a110bea;padding:.25em .5em;line-height:1.18;max-width:100%}
+ html body #game #win #anv .smith-target>.ico,html body #game #win #anv .smith-stone>.ri {
+  display:grid!important;place-items:center!important;position:relative!important;margin:0!important;
+  width:min(9cqw,16cqh)!important;height:min(9cqw,16cqh)!important;
+  filter:drop-shadow(0 1px 4px #ffb04899)
+ }
+ html body #game #win #anv .smith-stone>.ri {width:min(7cqw,12cqh)!important;height:min(7cqw,12cqh)!important}
+ html body #game #win #anv .smith-hearth .boost {
+  position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-direction:column!important;grid-column:1!important;grid-row:2!important;width:94%!important;height:100%!important;
+  min-width:44px!important;min-height:44px!important;max-height:none!important;max-width:none!important;
+  background:linear-gradient(#241b13ab,#0c0907)!important;border:1px ridge var(--brass)!important;border-radius:5px!important;
+  box-shadow:inset 0 0 8px #000!important;font:inherit!important;padding:0!important;margin:0!important;
+  white-space:normal!important;color:var(--light)!important;transform:none!important;gap:1px!important
+ }
+ html body #game #win #anv .smith-hearth .boost[data-k=ember] {grid-column:3!important}
+ html body #game #win #anv .smith-hearth .boost[aria-pressed=true] {box-shadow:inset 0 0 14px #ff9f22!important;border-color:var(--ingot)!important}
+ html body #game #win #anv .smith-hearth .boost:disabled {opacity:.76!important;filter:saturate(.6)!important}
+ html body #game #win #anv .smith-hearth .boost .ri {width:max(20px,6cqh)!important;height:max(20px,6cqh)!important}
+ html body #game #win #anv .smith-hearth .boost small {position:absolute!important;inset:2px 4px auto auto!important;color:#ffdc9a!important;font:inherit!important}
+ html body #game #win #page .smith #anv .ors-line {
+  grid-column:2;grid-row:2;display:grid!important;align-content:center;justify-items:center;gap:2px!important;overflow:auto!important
+ }
+ .smith .ors-line b {font:700 max(15px,2.23cqw)/1 "Source Serif 4",serif;color:#ffce70}
+ .smith-notes {grid-area:2/1;display:grid;justify-items:center;align-content:start;padding:.55em;gap:.4em;background:linear-gradient(#1c1410,#131112);max-height:33cqh;overflow:auto;min-height:0}
+ .smith-gains,.smith-odds,html body #game #win #page .smith #anv .ors-cost {display:flex!important;align-items:center!important;justify-content:center!important;gap:1em!important}
+ .smith-gains b {color:#8ce9ee}
+ .smith-odds {
+  width:76%;padding:.25em 0;border:2px ridge var(--brass);border-radius:1em;font-weight:700;text-shadow:0 1px 2px black;
+  background:linear-gradient(#f2e69744,transparent 65%),linear-gradient(90deg,#334725,#8d9e39 var(--odds),#1a100e var(--odds))
+ }
+ html body #game #win #page .smith #anv .arisk {color:#ffcd9e!important}
+ html body #game #win #page .smith #anv .ares {color:#ffeb8f!important}
+ html body #game #win #page .smith #anv .ors-btns {display:grid!important;grid-area:3/1!important;grid-template-columns:1fr 1.26fr 1fr!important;gap:.45em!important;padding:0 .55em!important}
+ html body #game #win #page .smith #anv .ors-btns .btn {
+  position:relative!important;inset:auto!important;width:100%!important;min-width:44px!important;
+  height:100%!important;min-height:44px!important;margin:0!important;padding:0 3px!important;
+  font:700 var(--type)/1 "K11 Sans",sans-serif!important;text-transform:uppercase!important;color:#ffe6ba!important;
+  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;transform:none!important
+ }
+ html body #game #win #page .smith #anv .ors-btns .abtn {background-image:var(--r-buton_kusan_altin_v9_9slice)!important;filter:hue-rotate(-19deg) saturate(1.6);color:#fff6db!important}
+ html body #game #win #page .smith #anv .ors-btns .btn:disabled {opacity:.55!important;filter:grayscale(.7)}
+ html body #game #win .smith button:focus-visible {outline:2px solid #ffe4a1!important;outline-offset:-3px}
+ @container smithy (width < 930px) or (height < 524px) {
+  html body #game #win:has(.smith)>.frame {
+   width:calc(100cqw - var(--sal,0px) - var(--sar,0px))!important;height:100cqh!important;
+   padding:0 4px 4px!important;margin:0 var(--sar,0px) 0 var(--sal,0px)!important;
+   grid-template-rows:44px minmax(0,1fr)!important
+  }
+  #game #win #page .smith {gap:4px}
+  .smith-notes {padding:3px;gap:2px}
+  .smith-odds {padding:1px}
+  .smith-hearth {grid-template-rows:minmax(0,1fr) 44px}
+  html body #game #win #page .smith #anv .ors-btns {padding:0!important;gap:2px!important}
+ }
+ @container smithy (width < 720px) {
+  html body #game #win #page .smith .ivg {grid-template-columns:repeat(3,minmax(44px,1fr))!important;padding:3px!important}
+  html body #game #win:has(.smith)>.frame>header h2 {font-size:15px!important;width:37%!important}
+  html body #game #win:has(.smith)>.frame>header .wres {max-width:calc(63% - 96px)!important}
+ }
+ @container smithy (width < 510px) {
+  #game #win #page .smith {grid-template:56% minmax(0,1fr)/1fr}
+  html body #game #win #page .smith .ivg {grid-template-columns:repeat(auto-fit,minmax(48px,1fr))!important}
+ }
+}
+@keyframes steel-heat {to {filter:brightness(1.75) drop-shadow(0 0 10px #fead49)}}
+@keyframes steel-glow {from {opacity:0} to {opacity:.9}}
+@media (prefers-reduced-motion:no-preference) {
+ .smith .forging .smith-target {animation:steel-heat .4s ease-in-out 6 alternate}
+ .smith .forging .smith-hearth::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 58%,#ffb025af,transparent 60%);animation:steel-glow .8s ease-in-out 3 alternate}
+}
+@layer astra {
+ html body #game #win:has(.smith)>.frame>header .wres {
+  margin:0!important;padding:0!important;transform:none!important;translate:none!important;
+  flex:1 1 auto!important;position:relative!important;inset:auto!important;gap:3px!important;box-shadow:none!important;
+  height:100%!important;align-items:center!important;touch-action:pan-x!important
+ }
+ html body #game #win:has(.smith)>.frame>header .wres .wx {
+  display:inline-flex!important;position:relative!important;align-items:center!important;gap:3px!important;
+  flex:none!important;min-width:0!important;padding:.2em .35em!important;height:auto!important;
+  font:600 max(11px,1.21cqw)/1.25 "K11 Sans",sans-serif!important;background:#100c0acc!important;color:#ffeec6!important
+ }
+ html body #game #win:has(.smith)>.frame>header .wx .ri {
+  width:1.45em!important;height:1.45em!important;display:inline-block!important;margin:0!important
+ }
+ html body #game #win:has(.smith):not(.icm-kapali) .icm-soz {opacity:0!important;pointer-events:none!important}
+ html body #game #win #page .smith #anv {align-items:stretch!important;justify-items:stretch!important}
+ html body #game #win #page .smith #anv .smith-hearth {
+  align-self:stretch!important;background-size:cover,cover,auto max(100%,32cqw);background-position:center,center,50% 96%
+ }
+ html body #game #win #page .smith #anv .ors-line b {
+  font:700 max(16px,2.12cqw)/1 "Source Serif 4",serif!important;color:#ffd47e!important;
+  text-shadow:0 0 5px #e5771096,0 1px 2px #000
+ }
+ html body #game #win #page .smith #anv .ors-line .gn {
+  font:600 var(--type)/1.13 "K11 Sans",sans-serif!important;text-shadow:0 1px 3px #000,0 1px 6px #000;
+  white-space:normal!important
+ }
+ html body #game #win #page .smith .ivg>.ivc {box-sizing:border-box!important;outline-offset:-2px!important}
+ html body #game #win #page .smith .ivg>.ivc>.ico {width:88%!important;height:88%!important}
+ @container smithy (width >= 940px) and (height >= 530px) {
+  html body #game #win:has(.smith)>.frame>header h2 {position:absolute!important;left:50%!important;translate:-50% 0!important;width:40%!important}
+  html body #game #win:has(.smith)>.frame>header .wres {max-width:30%!important}
+  html body #game #win:has(.smith)>.frame>header .wres .wx {padding:.14em .2em!important}
+ }
+ #game #modal .odds .od {
+  padding:.43em!important;display:grid!important;align-content:center!important;min-height:60px!important;
+  overflow-wrap:anywhere;border:1px solid var(--g,#977040)!important;box-shadow:inset 0 0 10px #0008!important;
+  color:#ffeccc!important;background:linear-gradient(#34291f,#211913)!important;text-align:center
+ }
+ #game #modal .odds .od.ok {background:linear-gradient(#264737,#0e251c)!important;--g:#689a68}
+ #game #modal .odds .od.safe {background:linear-gradient(#183755,#0b1722)!important;--g:#5188b4}
+ #game #modal .odds .od.drop {background:linear-gradient(#5c2e19,#2c1006)!important;--g:#c78359}
+ #game #modal .odds .od :is(b,small,em) {font:500 max(11px,1em)/1.19 "K11 Sans",sans-serif!important;color:inherit!important;opacity:1!important}
+ #game #modal .odds .od b {font-weight:700!important;font-size:1.2em!important}
+}
