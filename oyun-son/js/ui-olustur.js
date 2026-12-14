@@ -283,7 +283,7 @@ function placeHero() {
   const orc = CR.race === 'ocak';
   const footer = B.querySelector('#olzgo');
   const foot = Math.min(footer.offsetTop - (B.classList.contains('birth-compact') ? 19 : 8), H * (orc ? .846 : .863));
-  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .145 : .199));
+  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .145 : .19));
   const left = B.querySelector('.birth-nation'), right = B.querySelector('.birth-appearance');
   const room = right.offsetLeft - left.offsetLeft - left.offsetWidth;
   const s = Math.min(Math.max(1, foot - top) / (bx[3] - bx[1]), Math.max(1, room - 8) / (bx[2] - bx[0]));

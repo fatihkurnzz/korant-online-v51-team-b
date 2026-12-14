@@ -301,7 +301,6 @@
  #olz.birth[data-race=sancak] section {
   width:max(24.1cqw,253px);padding-inline:1.42cqw;top:18.45cqh;bottom:13.1cqh
  }
- #olz.birth[data-race=sancak] header {height:9.65cqh}
  #olz.birth[data-race=sancak] h1 {font-size:min(2.08cqw,4.12cqh)}
  #olz.birth[data-race=sancak] h2 {height:8.05cqh}
  #olz.birth[data-race=sancak] .birth-scroll {padding-inline:0}
@@ -312,10 +311,10 @@
   box-shadow:inset 0 0 0 2px #1b1010,0 2px 5px #000
  }
  #olz.birth[data-race=sancak] :is(.birth-back,#olzgo) {
-  width:16.2cqw;bottom:max(2.25cqh,var(--sab,0px));height:max(44px,6.4cqh);border-radius:8px
+  border-radius:8px
  }
- #olz.birth[data-race=sancak] .birth-back {left:6.7cqw}
- #olz.birth[data-race=sancak] #olzgo {right:6.7cqw}
+ #olz.birth[data-race=sancak] .birth-back {left:6.2cqw}
+ #olz.birth[data-race=sancak] #olzgo {right:6.2cqw}
  #olz.birth[data-race=sancak] :is(.birth-back,#olzgo)::before,
  #olz.birth[data-race=sancak] :is(.birth-back,#olzgo)::after {
   content:"";position:absolute;inset:auto auto auto 3%;width:min(9%,2.9cqh);aspect-ratio:1;
@@ -324,18 +323,9 @@
   box-shadow:1px 1px 2px #090504
  }
  #olz.birth[data-race=sancak] :is(.birth-back,#olzgo)::after {left:auto;right:3%}
- #olz.birth[data-race=sancak] .birth-name {width:23.6cqw;bottom:max(2.6cqh,var(--sab,0px));height:max(44px,5.7cqh)}
+ #olz.birth[data-race=sancak] .birth-name {width:max(24.5cqw,235px)}
  #olz.birth[data-race=sancak] #olzname {background:#0d0b0beb;border:3px ridge #725e4e}
  #olz.birth[data-race=ocak] header {gap:.9cqw}
- #olz.birth[data-race=ocak] section {
-  width:max(25cqw,255px);bottom:13.85cqh;padding-inline:1.22cqw;
-  border:2px ridge #996d44;box-shadow:inset 0 0 0 2px #130b0a,inset 0 0 0 3px #553627,inset 0 0 28px #080407,0 2px 5px #100701
- }
- #olz.birth[data-race=ocak] .birth-options {gap:1.25cqh}
- #olz.birth[data-race=ocak] .birth-nation .birth-scroll {justify-content:space-between}
- #olz.birth[data-race=ocak] .birth-classes {gap:.94cqh}
- #olz.birth[data-race=ocak] [data-o=cls] {min-height:9.52cqh;border-color:#6c4937}
- #olz.birth[data-race=ocak] [data-o=cls][aria-checked=true] {border:2px solid #d49641}
  #olz.birth[data-race=ocak] #olzgo {
   height:max(44px,7.6cqh);bottom:max(3.9cqh,var(--sab,0px));border-color:#efc778;
   background:linear-gradient(#ba8d47,#8c601d 54%,#9a6a22);font-size:max(14px,1.38cqw)
