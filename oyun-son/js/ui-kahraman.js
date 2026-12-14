@@ -33,15 +33,16 @@ export function kxView(hid) {
   const h = S.heroes[hid], cls = clsOf(S, hid), C = CLASSES[cls], st = heroStats(S, hid), u = partyUnits(S)[0] || {};
   const F = FACTIONS[S.faction] || {}, P = pathOf(h), free = statPointsFree(S, hid), T = statTotals(S, hid), eq = equippedIds(S);
   const head = `<div class="ward-id"><span>Seviye ${S.lvl}</span><span>${esc(C.name)}</span><b translate="no">${esc(S.name)}</b></div>`;
-  const t3 = B2D.on && t3Mi(cls, S.lvl, S.char?.gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .wardrobe')) redraw(); }); // inince pencere yeniden çizilir
-  const c2 = t3 || (B2D.on && S.char && sprUrl(S.char.race || S.faction, S.char.cls || cls, S.char.gender));
-  const [x0,y0,x1,y1] = (!t3 && sprBox(S.faction,cls,S.char?.gender)) || [0,0,512,768];
+  const gender = S.char?.look?.gender ?? S.char?.gender;
+  const t3 = B2D.on && t3Mi(cls, S.lvl, gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .wardrobe')) redraw(); }); // inince pencere yeniden çizilir
+  const c2 = t3 || (B2D.on && S.char && sprUrl(S.char.race || S.faction, S.char.cls || cls, gender));
+  const [x0,y0,x1,y1] = (!t3 && sprBox(S.faction,cls,gender)) || [0,0,512,768];
   const body = c2 ? `<div class="ward-sprite" style="--w:${x1-x0};--h:${y1-y0}"><img src="${c2}" alt="${esc(C.name)}" draggable="false" style="width:${51200/(x1-x0)}%;height:${76800/(y1-y0)}%;left:${-100*x0/(x1-x0)}%;top:${-100*y0/(y1-y0)}%"></div>` :
     `<button class="kx-rot l" data-a="kxRot" data-d="-1" title="Sola döndür">‹</button>${heroView(hid,KV.rot)}<button class="kx-rot r" data-a="kxRot" data-d="1" title="Sağa döndür">›</button>`;
   const trees = treeOf(cls).map(t => `<span class="${P && PATHS[P]?.tree === t.key ? 'on' : ''}">${esc(t.name)}</span>`).join('');
   const hero = `<div class="ward-stage">
     <div class="gear-column">${SL.map(s => slotBtn(h,s)).join('')}</div>
-    <div class="ward-scene">${body}<span>Eşya Sv. ${heroItemLevel(S,hid)}</span></div>
+    <div class="ward-scene"><i class="ward-plinth" aria-hidden="true"></i>${body}<span>Eşya Sv. ${heroItemLevel(S,hid)}</span></div>
     <div class="gear-column">${SR.map(s => slotBtn(h,s)).join('')}</div>
   </div>`;
   const row = (l, v) => `<div class="ward-value"><span>${l}</span><b>${v}</b></div>`;
@@ -57,8 +58,9 @@ export function kxView(hid) {
   const list = sortItems(S.items.filter(x => passes(x, eq, cls)));
   const tabs = KV.slot ? `<div class="ward-filters"><span class="on">${SLOTS[KV.slot]}</span><button data-a="kxSlot" data-s="${KV.slot}">✕ Süzgeci kaldır</button></div>`
     : `<div class="ward-filters">${FILT.map(([k, n]) => `<button data-a="kxF" data-id="${k}" aria-pressed="${KV.f === k}" class="${KV.f === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-  const bag = `<div class="ward-items"><div class="ward-summary"><b>Eşya Çantası</b>${list.length < S.items.length ? '<span>'+list.length+' / '+S.items.length+'</span>' : ''}</div>${tabs}<div class="ward-grid">${invGrid(list, { act: 'kxPick', sel: KV.sel, fill: KV.slot || KV.f !== 'all' ? 0 : Math.max(list.length, 30), empty: KV.slot ? 'Çantanda bu yuvaya uyan eşya yok.' : 'Bu türde eşya yok.' })}</div>
-    <div class="ward-foot"><span class="${S.items.length >= BAG_LIMIT ? 'warn' : ''}">${ri('bag')}${S.items.length} / ${BAG_LIMIT}</span><button class="ward-bulk" data-a="breakWin" title="Örs: toplu sat ya da parçala">${ri('shatter')}Toplu</button><span>${ri('akce')}${fmt(S.akce)}</span></div></div>`;
+  const bag = `<div class="ward-items"><div class="ward-summary"><b>Eşya Çantası</b>
+      <span class="ward-counter" aria-live="polite">${list.length} / ${BAG_LIMIT}</span></div>${tabs}<div class="ward-grid" tabindex="0" aria-label="Eşya Çantası">${invGrid(list, { act: 'kxPick', sel: KV.sel, fill: KV.slot || KV.f !== 'all' ? 0 : Math.max(list.length, 30), empty: KV.slot ? 'Çantanda bu yuvaya uyan eşya yok.' : 'Bu türde eşya yok.' })}</div>
+    <div class="ward-foot"><span class="${S.items.length >= BAG_LIMIT ? 'warn' : ''}">${ri('bag')}${S.items.length} / ${BAG_LIMIT}</span><button class="ward-bag" data-a="bag">${ri('bag')}<span>Çanta</span></button><button class="ward-bulk" data-a="breakWin" title="Örs: toplu sat ya da parçala">${ri('shatter')}Toplu</button><span>${ri('akce')}${fmt(S.akce)}</span></div></div>`;
   return `<div class="wardrobe"><div class="ward-left" data-panel="gear">${head}${hero}${stats}
     <button class="ward-toggle" data-a="wardPanel" aria-expanded="false">Nitelikler</button>
   </div>${bag}</div>`;

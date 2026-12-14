@@ -1,0 +1,311 @@
+/* 06 • Karakter ve envanter. İki yandaki yuvalar daima kahramana aittir. */
+@layer astra {
+ html body #game #win.full:has(.wardrobe) {
+  --metal:#8f754e;--ember:#efc477;--blue:#1b3859;--veil:#11151af4;--silk:#ebdbc2;
+  --shrine:var(--a-secim-halk);--crest:var(--v16-arma-sancak);
+  --frame-stroke:inset 0 0 0 2px #110f0e,inset 0 0 0 3px #65544288,0 3px 8px #03020299
+ }
+ html[data-faction=ocak] body #game #win.full:has(.wardrobe) {
+  --blue:#5c2117;--ember:#ffbc77;--metal:#ac7753;--veil:#191213f5;--crest:var(--v16-arma-ocak)
+ }
+ html body #game #win.full:has(.wardrobe)>.scrim {
+  background:linear-gradient(180deg,#0d131a67,#05060857 70%,#03030593),var(--shrine) center 48%/cover no-repeat!important;
+  backdrop-filter:none!important
+ }
+ html body #game #win.full:has(.wardrobe)>.scrim::after {
+  content:"Korant Online"!important;text-transform:uppercase;font:700 min(2.42cqw,4.25cqh)/1 "Source Serif 4",Georgia,serif;
+  text-align:center;letter-spacing:.047em;text-shadow:0 2px 2px #000,0 0 14px #c38937a1;color:#ffdb93;
+  display:grid!important;place-items:center;position:absolute;inset:0 22% auto;height:12.4cqh;
+  background:var(--r-baslik_kemer_v13_9slice) center/100% 100% no-repeat;pointer-events:none
+ }
+ html body #game #win.full:has(.wardrobe)>.frame {
+  width:84.75cqw!important;height:83.5cqh!important;align-self:end!important;margin-bottom:2.6cqh!important;
+  padding:0 .75cqw 1.28cqh!important;grid-template-rows:max(44px,8.4cqh) minmax(0,1fr)!important;
+  background:linear-gradient(90deg,transparent 0 7.75cqw,var(--veil) 7.75cqw)!important;
+  border:none!important;box-shadow:none!important;overflow:visible!important
+ }
+ html body #game #win.full:has(.wardrobe)>.frame::before {
+  content:""!important;display:block!important;position:absolute!important;inset:0 0 0 7.75cqw!important;
+  border:3px ridge var(--metal)!important;box-shadow:var(--frame-stroke),0 12px 24px #0009!important;
+  background:none!important;border-radius:6px;pointer-events:none
+ }
+ html body #game #win.full:has(.wardrobe)>.frame>header {
+  width:auto!important;margin:0 -.58cqw 0 6.93cqw!important;
+  background:var(--a-ui_halk_panel_center_tile_512) repeat!important;border-block:3px ridge var(--metal)!important;
+  box-shadow:inset 0 0 13px #000!important
+ }
+ html body #game #win.full:has(.wardrobe)>.frame>header h2 {
+  position:static!important;translate:none!important;transform:none!important;clip-path:none!important;
+  font:600 max(15px,1.67cqw)/1.1 "Source Serif 4",Georgia,serif!important;
+  letter-spacing:.015em!important;padding:0!important;gap:.45em!important;
+  background:none!important;overflow:visible!important;color:#ffe4a1!important
+ }
+ html body #game #win.full:has(.wardrobe)>.frame>header h2::before,
+ html body #game #win.full:has(.wardrobe)>.frame>header h2::after {
+  content:""!important;display:block!important;position:static!important;inset:auto!important;translate:none!important;
+  transform:rotate(45deg)!important;background:var(--metal)!important;width:.37em!important;height:.37em!important;
+  box-shadow:0 0 0 2px #131210,0 0 0 3px var(--metal)!important;margin:.3em!important
+ }
+ html body #game #win.full:has(.wardrobe)>.frame>header .wres {display:none!important}
+ html body #game #win.full:has(.wardrobe)>.frame>.wbody {
+  grid-template-columns:8.9% minmax(0,1fr)!important;gap:.6cqw!important
+ }
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs {
+  justify-content:start!important;gap:.5cqh!important;overflow:visible!important;padding-top:1cqh!important
+ }
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button {
+  font:600 max(12px,1.05cqw)/1.1 "K11 Sans",Arial,sans-serif!important;
+  color:var(--silk)!important;border:2px ridge var(--metal)!important;box-shadow:var(--frame-stroke)!important;
+  background:linear-gradient(#27272b,#0f1013)!important;border-radius:6px!important;gap:.25em!important;
+  height:min(12.6cqh,7.14cqw)!important;clip-path:none!important
+ }
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button.on {
+  background:linear-gradient(160deg,var(--blue),#0d1217)!important;border-color:var(--ember)!important;color:#ffe1a0!important
+ }
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button::before,
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button::after {content:none!important}
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button>span:last-of-type {font-size:inherit!important}
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button>.tico {
+  width:min(5cqw,7.1cqh)!important;height:min(5cqw,7.1cqh)!important;display:grid!important;place-items:center
+ }
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button[data-id=eq]>.tico {background:var(--crest) center/contain no-repeat!important}
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button[data-id=eq]>.tico>* {display:none!important}
+ html body #game #win.full #page .wardrobe .gear-socket,
+ html body #game #win.full #page .wardrobe .ivc {
+  position:relative!important;display:grid!important;place-items:center!important;min-width:44px!important;min-height:44px!important;
+  height:auto!important;width:100%!important;aspect-ratio:1!important;padding:6%!important;margin:0!important;
+  background:var(--r-oyma_yuva_slot_v9) center/100% 100% no-repeat!important;box-shadow:0 2px 5px #0009!important;
+  border:none!important;transform:none!important;opacity:1!important;filter:none!important;
+  cursor:pointer;scroll-snap-align:start
+ }
+ html body #game #win.full #page .wardrobe :is(.gear-socket,.ivc).sel {
+  background-image:var(--r-yuva_secili_altin_v10)!important;outline:2px solid var(--ember)!important;outline-offset:-2px!important
+ }
+ html body #game #win.full #page .wardrobe .gear-socket>.ico {
+  width:74%!important;height:74%!important;margin-bottom:17%!important
+ }
+ html body #game #win.full #page .wardrobe .gear-socket>small {
+  display:block!important;position:absolute!important;inset:auto 6% 5% 6%!important;text-align:center;
+  font:500 max(11px,.84cqw)/1.04 Roboto,Arial,sans-serif!important;color:var(--silk)!important;
+  text-shadow:0 1px 2px #000;background:#060708bc;white-space:nowrap
+ }
+ html body #game #win.full #page .wardrobe .ivg {
+  display:grid!important;grid-template-columns:repeat(6,minmax(44px,1fr))!important;
+  gap:max(3px,.42cqw)!important;padding:3px!important;align-content:start!important;
+  width:100%!important;height:auto!important;overflow:visible!important
+ }
+ html body #game #win.full #page .wardrobe .ivc.nil {cursor:default;opacity:.74!important}
+ html body #game #win.full #page .wardrobe .ivc .ico {height:100%!important;width:100%!important;position:relative!important}
+ html body #game #win.full #page .wardrobe button:focus-visible {outline:2px solid #fff4ba!important;outline-offset:-3px!important}
+ html body #game #win.full #page .wardrobe button:active {filter:brightness(1.33)!important}
+}
+#page .wardrobe {
+ width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75cqw;
+ color:var(--silk);font:500 max(11px,1.06cqw)/1.14 "K11 Sans",Arial,sans-serif;
+ padding:.9cqh 0 0;text-shadow:0 1px 3px #000
+}
+.wardrobe :is(.ward-left,.ward-items) {
+ position:relative;display:grid;gap:max(3px,.52cqh);min-width:0;min-height:0;
+ background:linear-gradient(#141516c7,#090a0ce8),var(--a-ui_halk_panel_center_tile_512) center/512px;
+ border:2px ridge var(--metal);box-shadow:var(--frame-stroke);padding:.45cqw;border-radius:4px;overflow:hidden
+}
+.wardrobe .ward-left {
+ grid-template-columns:minmax(44px,5.34cqw) minmax(0,1fr) minmax(44px,5.1cqw);
+ grid-template-rows:auto minmax(0,1fr) 31%;column-gap:.48cqw
+}
+.wardrobe .ward-items {grid-template-rows:auto auto minmax(0,1fr) auto}
+.wardrobe :is(.ward-summary,.ward-id,.ward-foot) {
+ display:flex;align-items:center;justify-content:space-between;gap:.5em;min-width:0;
+ color:#f1cd8a;border-block:1px solid #7b6748;background:linear-gradient(#2b2921aa,#171717b3);padding:.76cqh .7cqw
+}
+.wardrobe .ward-id {grid-column:1/-1;justify-content:center;white-space:nowrap;font-size:max(11px,1.17cqw)}
+.wardrobe .ward-id b {text-overflow:ellipsis;overflow:hidden;color:#ffe6ae}
+.wardrobe .ward-id span {border-right:1px solid var(--metal);padding-right:.55em}
+.wardrobe .ward-stage {display:contents}
+.wardrobe .gear-column,.wardrobe .ward-grid,.wardrobe .ward-stats {
+ min-height:0;min-width:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--metal) #0c0a09
+}
+.wardrobe .gear-column {grid-row:2/4;grid-column:1;display:flex;flex-direction:column;gap:.5cqh;justify-content:space-between;scroll-snap-type:y proximity}
+.wardrobe .gear-column:last-child {grid-column:3}
+.wardrobe .gear-column button {flex:none}
+.wardrobe .ward-scene {
+ container:mirror / size;position:relative;isolation:isolate;overflow:hidden;grid-area:2/2;
+ background:radial-gradient(ellipse at 50% 45%,#d0b0742e,transparent 72%),linear-gradient(#0a0c10a6,#141216da),var(--shrine) center bottom/cover no-repeat
+}
+.wardrobe .ward-plinth {
+ position:absolute;inset:auto 8% 1%;height:17%;border-radius:50%;
+ background:radial-gradient(ellipse at center,#0b0b0dde 16%,#554732 53%,#937e55 56%,#161616 58%,#6c5e47 62%,#201e19 65%,transparent 70%);
+ filter:drop-shadow(0 5px 5px #000b)
+}
+.wardrobe .ward-sprite {
+ position:absolute;bottom:9%;left:50%;transform:translateX(-50%);
+ width:min(98cqw,calc(88cqh * var(--w) / var(--h)));aspect-ratio:var(--w) / var(--h);pointer-events:none
+}
+.wardrobe .ward-sprite img {position:absolute;max-width:none;max-height:none;filter:drop-shadow(0 4px 4px #050402c4)}
+.wardrobe .ward-scene>span {position:absolute;inset:auto 2% 1% auto;background:#0a0908cb;border:1px solid #786347;border-radius:4px;color:#f5daa2;padding:.14em .42em;font-size:max(11px,.81em)}
+.wardrobe .ward-stats {grid-area:3/2;border:1px solid #5e4f3a;border-radius:5px}
+.wardrobe .ward-stats .ward-summary {position:sticky;top:0;z-index:1;background:#231f1b;font-size:max(11px,.95em);flex-wrap:wrap}
+.wardrobe .ward-columns {display:grid;grid-template-columns:1fr 1fr;padding:.7cqh .45cqw;gap:.65cqw}
+.wardrobe :is(.ward-stat,.ward-value) {display:flex;align-items:center;gap:.25em;min-height:1.64em}
+.wardrobe :is(.ward-stat,.ward-value)>b {color:#ffe9bf;margin-left:auto}
+.wardrobe .ward-stat.main {color:var(--ember)}
+.wardrobe .ward-stat small {font-size:max(11px,.79em);color:#ac9873}
+.wardrobe .ward-path {display:flex;gap:.6em;flex-wrap:wrap;padding:1em;color:#cdb283}
+.wardrobe .ward-value:nth-child(odd) {background:#65523117}
+#page .wardrobe :is(.ward-stats button,.ward-toggle,.ward-filters>*,.ward-foot button) {
+ min-width:44px;min-height:44px;cursor:pointer;font:inherit;color:#e7ddcc;padding:.24em .7em;border:0;
+ background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat;text-shadow:0 1px 3px #000
+}
+#page .wardrobe .ward-stat button {width:44px;height:44px;padding:0;font-size:max(16px,1.2cqw);flex:none}
+#page .wardrobe button:disabled {opacity:.54}
+#page .wardrobe .ward-toggle {display:none}
+#page .wardrobe .ward-filters {display:flex;gap:3px;overflow:auto;scrollbar-width:none;touch-action:pan-x}
+#page .wardrobe .ward-filters>* {display:grid;place-items:center;flex:1 0 auto}
+#page .wardrobe .ward-filters>.on,#page .wardrobe .ward-toggle {color:#fff0c4;background-image:var(--r-sekme_aktif_v9_9slice)}
+#page .wardrobe .ward-foot {padding-block:0}
+#page .wardrobe .ward-foot>* {display:flex;align-items:center;justify-content:center;gap:.26em}
+#page .wardrobe .ward-foot .ri {width:1.3em;height:1.3em;display:inline-flex!important}
+#page .wardrobe .warn {color:#ff9271}
+@layer astra {
+ @container armoury (width < 1050px) or (height < 690px) {
+  html body #game #win.full:has(.wardrobe)>.frame {
+   width:calc(100cqw - max(4px,var(--sar,0px)) - max(4px,var(--sal,0px)))!important;
+   height:calc(100cqh - max(4px,var(--sat,0px)) - max(4px,var(--sab,0px)))!important;
+   align-self:center!important;justify-self:center!important;margin:0!important;
+   padding:0 3px 3px!important;grid-template-rows:44px minmax(0,1fr)!important;background:var(--veil)!important
+  }
+  html body #game #win.full:has(.wardrobe)>.frame::before {left:0!important}
+  html body #game #win.full:has(.wardrobe)>.scrim::after {content:none!important}
+  html body #game #win.full:has(.wardrobe)>.frame>header {margin:0!important;padding:0!important;justify-content:end!important;border:none!important}
+  html body #game #win.full:has(.wardrobe)>.frame>header h2 {margin-right:23%!important;max-width:34%!important;font-size:max(14px,1.65cqw)!important}
+  html body #game #win.full:has(.wardrobe) .wbody>nav.tabs {
+   padding:0!important;width:41%!important;left:0!important;top:-44px!important;
+   height:44px!important;flex-direction:row!important;gap:2px!important
+  }
+  html body #game #win.full:has(.wardrobe):has(.bk) .wbody>nav.tabs {left:46px!important;width:max(198px,calc(41% - 46px))!important}
+  html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button {
+   width:auto!important;height:44px!important;font-size:max(11px,1.15cqw)!important;
+   flex:1 1 0!important;padding:0 3px!important;box-shadow:inset 0 0 7px #0007!important
+  }
+  html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button>.tico {display:none!important}
+  html body #game #win.full #page .wardrobe .ivg {grid-template-columns:repeat(auto-fill,minmax(max(44px,6.5cqw),1fr))!important;gap:3px!important}
+  html body #game #win.full #page .wardrobe .gear-socket>small {display:none!important}
+  html body #game #win.full #page .wardrobe .gear-socket>.ico {margin:0!important;width:83%!important;height:83%!important}
+ }
+}
+@container armoury (width < 1050px) or (height < 690px) {
+ #page .wardrobe {padding-top:2px;gap:3px}
+ .wardrobe :is(.ward-left,.ward-items) {gap:2px;padding:2px}
+ .wardrobe .ward-left {grid-template-rows:auto minmax(0,1fr) 44px;grid-template-columns:44px minmax(0,1fr) 44px}
+ .wardrobe .gear-column {grid-row:2;scrollbar-width:none;gap:2px}
+ .wardrobe .ward-left .ward-stats {grid-area:2/1/3/-1}
+ #page .wardrobe .ward-toggle {display:block;grid-column:1/-1;grid-row:3}
+ .wardrobe .ward-left[data-panel=gear] .ward-stats,.wardrobe .ward-left[data-panel=stats] .ward-stage {display:none}
+ .wardrobe .ward-stat small {display:none}
+ .wardrobe .ward-columns {grid-template-columns:1.12fr 1fr}
+ .wardrobe .ward-stats .ward-summary {padding-block:4px}
+ .wardrobe .ward-summary,.wardrobe .ward-id {min-height:20px;gap:4px;padding-block:2px}
+ #page .wardrobe .ward-foot {gap:2px;padding-inline:0}
+ #page .wardrobe .ward-foot button {padding-inline:.52em}
+ #page .wardrobe .ward-foot button .ri {display:none!important}
+ #page .wardrobe .ward-filters>* {padding-inline:.36em}
+}
+@container armoury (width < 685px) {
+ .wardrobe .ward-columns {grid-template-columns:1fr}
+ #page .wardrobe .ward-filters {gap:1px}
+ #page .wardrobe .ward-filters>* {padding-inline:.14em}
+ #page .wardrobe .ward-foot button {padding-inline:4px}
+}
+@layer astra {
+ html body #game #win.full:has(.wardrobe) {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs {border:none!important;border-image:none!important;box-shadow:none!important}
+ html body #game #win.full:has(.wardrobe)>.frame>header .x:not(.bk) {
+  width:max(44px,3.2cqw)!important;height:max(44px,3.2cqw)!important;top:50%!important;translate:0 -50%!important;
+  transform:none!important;font-size:max(16px,1.2cqw)!important;overflow:hidden!important
+ }
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button>.tico {
+  margin:0!important;inset:auto!important;overflow:hidden!important;min-height:0!important;min-width:0!important;max-width:92%!important;
+  background-size:contain!important;box-shadow:none!important
+ }
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button>.tico svg {
+  width:83%!important;height:83%!important;max-width:none!important;max-height:none!important;fill:var(--ember)!important
+ }
+ html body #game #win.full #page .wardrobe .ivc {overflow:hidden!important}
+ @container armoury (width < 1050px) or (height < 690px) {
+  html body #game #win.full:has(.wardrobe)>.frame {min-height:0!important;min-width:0!important;overflow:hidden!important}
+ }
+}
+/* Seçilen eşyanın kendisi kaydırılırken alt komutlar sabit kalır. */
+@layer astra {
+ html body #game #win.full:has(.wardrobe)>.frame>header .x:not(.bk)::before,
+ html body #game #win.full:has(.wardrobe)>.frame>header .x:not(.bk)::after {content:none!important;display:none!important}
+ html body #game #win.full:has(.wardrobe)>.frame>header .x:not(.bk) {color:transparent!important;padding:0!important;box-shadow:none!important}
+ html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button {overflow:hidden!important}
+ html body #game #win.full #page .wardrobe .ivc .ico.it {width:93%!important;height:93%!important}
+ html body #game #win.full #page .wardrobe .ivc .ico.it em {inset:0 0 auto auto!important;font-size:max(11px,.92cqw)!important}
+ html body #game #win.full #page .wardrobe .ivc :is(.ivq,.ig,.ico,.gi)::before {max-height:100%;max-width:100%}
+ html #game #modal:has(>.kxcard):not([hidden]) {
+  container:inspect / size;position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
+  padding:0!important;zoom:1!important;width:100%!important;height:100%!important;overflow:hidden!important;
+  background:#02050bd4!important;backdrop-filter:blur(2px)!important
+ }
+ html #game #modal>.box.kxcard {
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;
+  width:min(96cqw,max(540px,49cqw))!important;height:min(96cqh,max(440px,74cqh))!important;
+  min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;
+  display:block!important;padding:max(7px,1.08cqw)!important;overflow:hidden!important;zoom:1!important;
+  border:3px ridge #bd9c5e!important;border-radius:7px!important;background:linear-gradient(#1c2435ed,#090e16f7),var(--a-ui_halk_panel_center_tile_512)!important;
+  box-shadow:inset 0 0 0 3px #0c0b09,inset 0 0 0 4px #795733,0 0 1.5em #0008!important;
+  font:500 max(12px,1.1cqw)/1.28 Roboto,Arial,sans-serif!important;color:#f7e2be!important
+ }
+ html[data-faction=ocak] #game #modal>.box.kxcard {background:linear-gradient(#311a1ce8,#140b11f7),var(--a-ui_halk_panel_center_tile_512)!important}
+ html #game #modal>.box.kxcard::before,html #game #modal>.box.kxcard::after {content:none!important}
+ html #game #modal>.box.kxcard>.mx {
+  position:absolute!important;inset:4px 4px auto auto!important;width:max(44px,3.6cqw)!important;height:max(44px,3.6cqw)!important;
+  margin:0!important;z-index:4!important;transform:none!important;translate:none!important
+ }
+ html #game #modal .kx-card,html #game #modal .kx-card .ivinfo {
+  width:100%!important;height:100%!important;min-height:0!important;display:grid!important;overflow:hidden!important;
+  padding:0!important;margin:0!important;background:none!important;border:none!important;box-shadow:none!important
+ }
+ html #game #modal .kx-card {grid-template-rows:minmax(0,1fr)!important}
+ html #game #modal .kx-card .ivinfo {grid-template-rows:minmax(0,1fr) auto!important;gap:1cqh!important}
+ html #game #modal .kx-card .ivbody {
+  min-height:0!important;max-height:none!important;height:auto!important;overflow:auto!important;padding:0 6px 5px!important;
+  scrollbar-color:#af8b53 #121115;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y
+ }
+ html #game #modal .kx-card .ivhead {
+  position:sticky!important;top:0;z-index:2;background:linear-gradient(#131923,#131923fa)!important;
+  display:flex!important;align-items:center;gap:1em;text-align:left;padding:5px max(44px,3.65cqw) 5px 5px!important;
+  min-height:50px!important;border-bottom:1px solid #a5874d!important
+ }
+ html #game #modal .kx-card .ivhead>.ico {flex:none;width:max(44px,min(6.5cqw,14cqh))!important;height:max(44px,min(6.5cqw,14cqh))!important}
+ html #game #modal .kx-card .ivhead .grow {flex:1;min-width:0;overflow-wrap:anywhere}
+ html #game #modal .kx-card .ivbody :is(.mut,.chip,small,.ivmeta) {font-size:max(11px,.92cqw)!important}
+ html #game #modal .kx-card .ivacts {
+  display:flex!important;align-items:stretch!important;justify-content:center!important;
+  margin:0!important;gap:max(3px,.64cqw)!important;min-height:44px!important;
+  padding:.65cqh 0 0!important;flex-wrap:nowrap!important;border-top:1px solid #806334!important
+ }
+ html #game #modal .kx-card .ivacts>* {flex:1 1 0!important;min-width:0!important;text-align:center;align-content:center}
+ html #game #modal .kx-card .ivacts button {
+  min-height:44px!important;min-width:44px!important;height:auto!important;padding:4px 6px!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.17!important;
+  font:600 max(11px,1.07cqw)/1.16 Roboto,Arial,sans-serif!important;letter-spacing:0!important;
+  background:linear-gradient(#343a47,#131924)!important;border:1px solid #a48651!important;border-radius:5px!important;
+  color:#ffefd6!important;box-shadow:inset 0 0 0 2px #0c0d13!important;margin:0!important
+ }
+ html #game #modal .kx-card .ivacts button[data-a=kxEquip] {background:linear-gradient(#327448,#113424)!important}
+ html #game #modal .kx-card .ivacts button[data-op=dust] {background:linear-gradient(#762719,#390d08)!important}
+ html #game #modal .kx-card .ivacts button[data-op=sell] {background:linear-gradient(#865822,#432608)!important}
+}
+@layer astra {
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivc .ivq {
+  inset:auto auto 3px 50%!important;translate:-50% 0;z-index:6;display:grid;place-items:center;
+  border-radius:50%;background:#164222;border:1px solid #82d27a;
+  width:max(15px,1.32cqw);height:max(15px,1.32cqw);font:700 max(11px,.87cqw)/1 Arial,sans-serif
+ }
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivc::before,
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivc::after {inset:0!important}
+ html body #game #win.full:has(.wardrobe) nav.tabs .tdot {right:3px!important;top:4px!important}
+}

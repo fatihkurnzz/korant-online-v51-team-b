@@ -329,11 +329,21 @@ export function redraw() {
   const ward = page.querySelector('.ward-left[data-panel=stats]');
   const statScroll = page.querySelector('.ward-stats')?.scrollTop || 0;
   const oldFilter = page.querySelector('.ward-filters')?.scrollLeft || 0;
+  // Bir eşyaya ya da uzağa kaydırılmış bir donanım yuvasına dokununca aynı bölge görünür kalsın.
+  const scroll = [...page.querySelectorAll('.gear-column')].map(el => el.scrollTop);
+  const grid = page.querySelector('.ward-grid');
+  const gridY = grid?.scrollTop, filterKey = () => page.querySelector('.ward-filters .on')?.textContent;
+  const oldKey = filterKey();
   page.innerHTML = W.render(W.tab);
   if (ward && page.querySelector('.ward-left')) ACT.wardPanel();
   const stats = page.querySelector('.ward-stats'), filters = page.querySelector('.ward-filters');
   if (stats) stats.scrollTop = statScroll;
-  if (filters) filters.scrollLeft = oldFilter;
+  if (filters) {
+    filters.scrollLeft = oldFilter;
+    const current = page.querySelector('.ward-grid');
+    if (current && gridY && oldKey === filterKey()) current.scrollTop = gridY;
+    page.querySelectorAll('.gear-column').forEach((el,i) => { el.scrollTop = scroll[i] || 0; });
+  }
   if (W.tabsFn) { W.tabs = W.tabsFn(); const nav = win.querySelector('nav.tabs'); if (nav) { const h = tabsHtml(); if (nav._h !== h) { nav._h = h; nav.innerHTML = h; } } } // sekme etiketleri durumdan (ör. Karakter: dağıtılmamış puan)
   page.scrollTop = y;
   // P27 Bölüm 2: başlık şeridi bağlamsaldır (CTX tablosu): binaya özgü kaynaklar (BLD_WALLET) + o ekranda harcanan genel kaynak ya da durum etiketi
