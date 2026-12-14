@@ -583,38 +583,71 @@ const gemArt = (k, big) => { const [c, l, d] = SHARD_COL[k] || SHARD_COL.kor, u 
 // B3 T10 (G5): eşya dilimleri düz kod simgesi (yıldız/kılıç) yerine boyalı ödül sandığı (V13/V15 mevcut varlık)
 const WH_IC = x => x.give === 'gear' ? 'sandik' : x.give === 'unique' ? 'sandik7' : x.give?.t === 'stone' ? 'stone' + x.give.g : x.give?.t === 'yakut' ? 'gem' : x.give?.t || 'passive';
 const whPct = x => Math.round(100 * x.w / WHEEL.pool.reduce((a, y) => a + y.w, 0));
-// B3 T7 (ortak, G1/G5 isteği): çark havuzdaki öğe sayısı kadar dilimle çizilir (--n; dilimler ve ayraçlar b3-g5.css'te CSS ile, ilk dilim
-// ibrenin altında). Simgeler büyük boyalı ödül simgesi (riBuyuk; boyalısı olmayan türde aynı kutuda kod simgesi). Yalnız çizim: oran ve
-// sunucu seçimi (WHEEL.pool, wheel.spin) değişmez. Simge merkezi: dilimin ortası, çark yarıçapının %29'u (göbek ile iç çember arası).
-let spinningFree = false;
-const whPool = () => {
-  const free = wheelAnim ? spinningFree : !!wheelLast?.free;
-  const pool = (free ? WHEEL_FREE : WHEEL).pool, n = pool.length;
-  return `<ul class="wh-pool" data-slices="${n}" style="--n:${n}" aria-label="Çarkın ödülleri">${pool.map((x, i) => { const a = 2 * Math.PI * i / n;
-    return `<li title="${esc(x.name)}" style="left:${(50 + 29 * Math.sin(a)).toFixed(2)}%;top:${(50 - 29 * Math.cos(a)).toFixed(2)}%">${riBuyuk(WH_IC(x))}<b>%${free ? whFreePct(x) : whPct(x)}</b></li>`; }).join('')}</ul>`; };
-ACT.wheel = () => { wheelLast = null; Promise.all(['gem_kor', 'gem_ayaz', 'gem_simsek'].map(p24Img)).then(() => { if (cur()?.title === 'Kader Çarkı' && !wheelAnim) redraw(); }); openWin({ title: 'Kader Çarkı', render: () => {
-  if (locked('wheel')) return lockPage('wheel');
-  const has = k => (S.shards[k] || 0) >= WHEEL.cost && !wheelAnim;
-  const stage = wheelAnim ? crystal(wheelAnim)
-    : wheelLast ? `<div class="hint up wrev"><b>Çıkan: ${(wheelLast.free ? WHEEL_FREE : WHEEL).pool[wheelLast.index].name}</b>${lootBox(wheelLast.loot)}<button class="btn sm" data-a="wheelBack">Mücevherlere dön</button></div>`
-    : `<div class="gem-row">${Object.entries(SHARDS).map(([k, n]) => `<button class="gem-card k-card ${has(k) ? '' : 'off'}" data-a="spin" data-k="${k}" ${has(k) ? '' : 'disabled'}>${gemArt(k, true)}<b>${n}</b><small>${ri('shard_' + k)} ${S.shards[k] || 0}/${WHEEL.cost} parça</small><i class="gem-bar"><i style="width:${Math.min(100, 100 * (S.shards[k] || 0) / WHEEL.cost)}%"></i></i><em>${has(k) ? 'Kır' : 'Parça yetmiyor'}</em></button>`).join('')}</div>`;
-  return `<div class="g2-cark"><div class="hint">Gök Yarığı parçalarıyla bir mücevhere dokun: kırılır, içinden ödül çıkar. Her kırma ${WHEEL.cost} parça ister.</div>
-  <div class="gem-stage">${stage}</div>${whPool()}${wheelAnim ? '' : `<div class="ad-wheel">${whFree()}</div>`}</div>
-`; } }); };
-// Günlük ücretsiz çevirme şeridi (content.js WHEEL_FREE): hak açıkça görünür; kullanıldıysa yenilenme zamanı yazar. Oranlar ayrı pencerede açıktır.
-const whFree = () => { const var_ = freeSpinLeft(S) > 0;
-  return `<div class="wh-free ${var_ ? 'rdy' : 'used'}"><span class="wh-free-t"><b>Günlük hak</b><small>${var_ ? '1 ücretsiz çevirme · birikmez' : '00:00’da yenilenir'}</small></span>
-    <button class="btn sm wh-free-i" data-a="wheelFreeInfo" title="Ücretsiz çevirme oranları" aria-label="Ücretsiz çevirme oranları">%</button>${var_ ? `<button class="btn green wh-free-go" data-a="spin" data-k="free">Ücretsiz çevir</button>` : '<span class="chip wh-free-ok">Kullanıldı</span>'}</div>`; };
+// R016. Gösterilen dilimler, olasılıklar ve ibrenin hedefi aynı havuzdan okunur.
 const whFreePct = x => { const v = 100 * x.w / WHEEL_FREE.pool.reduce((a, y) => a + y.w, 0); return Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ','); };
+let spinningFree = false, viewFree = false;
+// Sabit dış kasnak ve ibre, dönen ödül dilimlerinden ayrıdır.
+const wheelRim = `<svg class="destiny-rim" viewBox="-120 -120 240 240" aria-hidden="true">
+  <defs>
+    <linearGradient id="wheelBrass" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#583319"/><stop offset=".3" stop-color="#e6b56a"/><stop offset=".55" stop-color="#865627"/><stop offset=".7" stop-color="#ffe3a2"/><stop offset="1" stop-color="#65411c"/>
+    </linearGradient>
+    <path id="wheelSpire" d="M-14 -101Q-5 -105 0 -117Q5 -105 14 -101L6 -97 0 -100 -6 -97Z" fill="#2b1a11" stroke="url(#wheelBrass)" stroke-width="1.2"/>
+  </defs>
+  <circle r="105" fill="#201811" stroke="url(#wheelBrass)" stroke-width="1.6"/>
+  <circle r="102" stroke="#c39553" stroke-width="3.3" stroke-dasharray="1.5 5.17" fill="none"/>
+  <circle r="99" stroke="#67421d" stroke-width="2" fill="none"/>
+  ${Array.from({length:16},(_,i)=>`<g transform="rotate(${22.5 * i})"><use href="#wheelSpire"/>
+    <path d="M0 -112L4 -104 0 -97 -4 -104Z" fill="url(#wheelBrass)" stroke="#29160d" stroke-width=".7"/>
+    <path d="M0 -110L0 -99 -2 -104Z" fill="#ffe4a0"/></g>`).join('')}
+</svg>`;
+const whPool = (pool, free) => {
+  const n = pool.length;
+  const turn = wheelLast ? 360 - wheelLast.index * 360 / n : 0;
+  return `<div class="destiny-disc">${wheelRim}<ul class="destiny-ring ${wheelAnim ? 'rolling' : wheelLast ? 'landed' : ''}" data-slices="${n}" style="--landing:${turn}deg" aria-label="Çarkın ödülleri">
+    ${pool.map((x, i) => {
+      const a = 2 * Math.PI * i / n;
+      return `<li title="${esc(x.name)}" class="${i === wheelLast?.index ? 'won' : ''}" style="left:${50 + 29 * Math.sin(a)}%;top:${50 - 29 * Math.cos(a)}%">${riBuyuk(WH_IC(x))}<b>%${free ? whFreePct(x) : whPct(x)}</b></li>`;
+    }).join('')}</ul><i class="destiny-pin" aria-hidden="true"></i></div>`;
+};
+function wheelPanel() {
+  if (locked('wheel')) return lockPage('wheel');
+  const free = wheelAnim ? spinningFree : wheelLast ? !!wheelLast.free : viewFree;
+  const pool = (free ? WHEEL_FREE : WHEEL).pool, remaining = freeSpinLeft(S);
+  const stage = wheelAnim ? (free ? '<b class="orbit-note" role="status">Çark dönüyor…</b>' : crystal(wheelAnim))
+    : wheelLast ? `<div class="destiny-result" role="status"><b>${esc(pool[wheelLast.index].name)}</b>${lootBox(wheelLast.loot)}
+       <button data-a="wheelBack">Çarka dön</button></div>`
+    : `<div class="destiny-free">
+         <button data-a="spin" data-k="free" ${remaining ? '' : 'disabled'}>${remaining ? 'Ücretsiz çevir' : 'Hak kullanıldı'}<small>${remaining ? 'Günlük hak · ' + remaining + '/' + WHEEL_FREE.perDay : '00:00’da yenilenir'}</small></button>
+         <button data-a="wheelFreeInfo" title="Ücretsiz çevirme oranları" aria-label="Ücretsiz çevirme oranları">%</button>
+       </div>
+       <b class="destiny-cost">Parçayla çevir · ${WHEEL.cost} parça</b>
+       <div class="destiny-gems">${Object.entries(SHARDS).map(([k, name]) => {
+         const count = S.shards[k] || 0;
+         return `<button data-a="spin" data-k="${k}" ${count < WHEEL.cost ? 'disabled' : ''} aria-label="${esc(name)} · ${count}/${WHEEL.cost} parça">
+           ${gemArt(k, true)}<span>${esc(name.split(' ')[0])}<small>${count}/${WHEEL.cost}</small></span></button>`;
+       }).join('')}</div>
+       <div class="destiny-odds">${[true,false].map(f => `<button data-a="wheelPool" data-k="${f ? 'free' : 'shard'}" aria-pressed="${f === free}">${f ? 'Ücretsiz' : 'Parçalı'} · ${f ? WHEEL_FREE.pool.length : WHEEL.pool.length} ödül</button>`).join('')}</div>
+       <ul class="destiny-list">${pool.map(x => `<li>${esc(x.name)}<b>%${free ? whFreePct(x) : whPct(x)}</b></li>`).join('')}</ul>`;
+  return `<section class="social-room destiny">${whPool(pool, free)}<div class="destiny-card">${stage}</div></section>`;
+}
+ACT.wheel = () => {
+  wheelLast = null; viewFree = freeSpinLeft(S) > 0;
+  Promise.all(['gem_kor', 'gem_ayaz', 'gem_simsek'].map(p24Img)).then(() => {
+    if (cur()?.title === 'Kader Çarkı' && !wheelAnim && !wheelLast) redraw();
+  });
+  openWin({ title: 'Kader Çarkı', render: wheelPanel });
+};
+ACT.wheelPool = d => { if (!wheelAnim && !wheelLast) { viewFree = d.k === 'free'; redraw(); } };
 ACT.wheelFreeInfo = () => showModal(`<h2>Ücretsiz çevirme oranları</h2><div class="in wh-free-m"><p class="mut">Günde bir ücretsiz çevirme hakkın olur; kullanmazsan ertesi güne devretmez. Ücretsiz çevirme, parçalı çarktan ayrı ve daha hafif bir ödül havuzundan çeker. Çıkan eşya Satılamaz.</p>
   <ul class="wh-free-l">${WHEEL_FREE.pool.map(x => `<li><span>${esc(x.name)}</span><b>%${whFreePct(x)}</b></li>`).join('')}</ul>
   <div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`);
-ACT.wheelBack = () => { wheelLast = null; redraw(); };
+ACT.wheelBack = () => { wheelLast = null; viewFree = freeSpinLeft(S) > 0; redraw(); };
 ACT.spin = async d => {
   if (wheelAnim) return;
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
   spinningFree = d.k === 'free';
-  wheelAnim = d.k === 'free' ? 'kor' : d.k; wheelLast = null; redraw(); // 'free': günlük ücretsiz çevirme (parçasız); kristal animasyonu için bir renk seçilir. Reklam çevirmesi yok (sunucu 'ad' isteğini reddeder)
+  wheelAnim = d.k; wheelLast = null; redraw(); // Günlük hak parça tüketmez. Reklam çevirmesi yok (sunucu 'ad' isteğini reddeder)
   const [r] = await Promise.all([run('wheel.spin', { k: d.k }), new Promise(res => setTimeout(res, quick ? 250 : 1350))]); // sunucu yanıtı kristal kırılmasıyla aynı anda beklenir
   wheelAnim = null; if (r) wheelLast = r; redraw();
 };
