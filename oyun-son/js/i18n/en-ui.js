@@ -8,6 +8,9 @@
 // EN_EXTRA: çalışırken kurulan metinlerin kalıpları ve parçaları (savaş kaydı satırları, küçük harfli ekler).
 // EN_CODES: sunucu hata kodlarının genel karşılıkları (iletinin kendi çevirisi yoksa kullanılır).
 export const EN_UI = {
+  'Bu yolda eşleşen basamak yok.': 'No matching tier on this path.',
+  'Yetenek ve uzmanlık': 'Skills and specialization',
+  'Yetenek detayı': 'Skill details',
   'Karakter ve Çanta': 'Character and Bag',
   'Yerel kayıt': 'Local save',
   'Ayarlar — Grafik ve önizleme': 'Settings — Graphics and preview',

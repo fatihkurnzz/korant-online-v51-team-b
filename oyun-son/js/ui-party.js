@@ -30,7 +30,7 @@ ACT.party = d => {
   winTitle(tab);
 };
 // Pencere başlığı sekmeye göre: Karakter / Yetenek / Ustalık / Unvan (pencere kimliği ve sekme çubuğu 'Karakter' olarak kalır)
-const SUB_TITLE = { eq: 'Karakter ve Çanta', stat: 'Karakter ve Çanta', skill: 'Yetenek', unvan: 'Unvan' };
+const SUB_TITLE = { eq: 'Karakter ve Çanta', stat: 'Karakter ve Çanta', skill: 'Yetenek ve uzmanlık', unvan: 'Unvan' };
 const winTitle = t => { const h = document.querySelector('#win header h2'); if (h) h.textContent = SUB_TITLE[t] || 'Karakter'; };
 ACT.karakter = ACT.party;
 ACT.sub = d => ACT.party({ tab: d.id });

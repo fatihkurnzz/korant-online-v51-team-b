@@ -47,7 +47,7 @@ export function pathSlot(hid) {
 
 // ---------- Yol kartı (karşılaştırma) ----------
 function card(hid, k, mine, open) {
-  const P = PATHS[k], h = S.heroes[hid], list = pathSkills(k), sel = list[Math.min(YV.row, list.length - 1)], cls = P.cls;
+  const P = PATHS[k], h = S.heroes[hid], list = pathSkills(k), sel = list[YV.row], cls = P.cls;
   const fee = mine ? pathFee(S.lvl, h) : 0;
   const btn = k === mine ? '<span class="paths-chip up">Şu anki yol</span>'
     : !open ? `<span class="paths-chip">${ri('lock')}Sv. ${PATH.level}</span>`
@@ -56,7 +56,9 @@ function card(hid, k, mine, open) {
     <div class="paths-ch">${yrozet(k)}<div class="paths-text"><b>${P.name}</b><span class="paths-chip">${P.role}</span><br><span class="mut">${P.desc}</span></div></div>
     <div class="paths-uses"><span class="paths-chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="paths-chip">${u}</span>`).join('')}</div>
     <div class="paths-rows" data-key="${k}">${list.map((s, i) => `<button class="paths-row ${i === YV.row ? 'on' : ''} ${s.type === 'passive' ? 'pas' : ''}" data-a="pathRow" data-i="${i}" aria-pressed="${i === YV.row}" aria-label="${esc(s.name)}">${yico(s)}<span><b>${s.name}</b><small>${noteOf(s, cls)}</small></span></button>`).join('')}</div>
-    <div class="paths-det"><b>${sel.name}</b> <span class="mut">${noteOf(sel, cls)}</span><br>${describe(sel)}</div>
+    <div class="paths-det" aria-live="polite">${sel
+      ? `<b>${sel.name}</b> <span class="mut">${noteOf(sel, cls)}</span><br>${describe(sel)}`
+      : '<span class="mut paths-empty">Bu yolda eşleşen basamak yok.</span>'}</div>
     <div class="paths-foot">${btn}</div></div>`;
 }
 function compare(hid) {
@@ -87,14 +89,18 @@ function tree(hid, k) {
 // Yetenek görünümünün "Uzmanlık yolu" bölümü
 export function pathPanel(hid) {
   const mine = pathOf(S.heroes[hid]);
+  if (YV.hero !== hid) { YV.hero = hid; YV.row = 0; }
   if (YV.change && YV.change !== hid) YV.change = null;
   return mine && YV.change !== hid ? tree(hid, mine) : compare(hid);
 }
 
 ACT.pathRow = d => {
+  const panel = document.querySelector('.specialization');
+  const top = panel?.scrollTop || 0;
   const scroll = [...document.querySelectorAll('.paths-rows')].map(el=>el.scrollLeft);
   YV.row = +d.i || 0;
   redraw();
+  document.querySelector('.specialization')?.scrollTo(0,top);
   document.querySelectorAll('.paths-rows').forEach((el,i)=>{
     el.scrollLeft = scroll[i] || 0;
     const selected = el.querySelector('[aria-pressed=true]');

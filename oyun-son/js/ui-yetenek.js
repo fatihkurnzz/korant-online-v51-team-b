@@ -1,6 +1,6 @@
 // Yetenek ağacı ekranı (19 Kas gece, kullanıcının referansı). Veri ve kurallar değişmez: her sınıfın üç ağacı
 // (content.js TREES; Savaşçı Hücum/Siper/Öfke, Suikastçı Hançer/Yay/İz, Şifacı Şifa/Rün Mührü/Kara Rün, Büyücü Ateş/Buz/Yıldırım),
-// ağaca verilen puan yeteneği açar (skills.js req). Düğümler açılış puanına göre sıralı ve birbirine bağlı (yılan dizilimi).
+// ağaca verilen puan yeteneği açar (skills.js req). Düğümler açılış puanına göre sıralı ve birbirine bağlı (kök ve dallar).
 // Puan yalnız uzmanlık ağacına ve ortak ağaca verilir (paths.js specTrees); öbür uzmanlığın ağacı kilitli görünür.
 // Solda dört sınıf: kendi sınıfın düzenlenir, öbürleri yalnız önizlenir. Sağda seçili yeteneğin bilgisi.
 import { S } from './api.js';
@@ -16,28 +16,36 @@ import { clsOf } from '../shared/roster.js';
 import { PATH, PATHS, pathOf, pathsOf, specTrees, COMMON_TREE } from '../shared/paths.js';
 
 export const YV = { cls: null, sel: null };
-const COLS = 3;
 const TGT = { enemy: 'Tek düşman', enemies: 'Bütün düşmanlar', self: 'Kendisi', ally: 'Tek müttefik', allies: 'Bütün müttefikler', random: 'Rastgele düşmanlar' };
 const ico = S2 => `<span class="talent-icon ${S2.type === 'passive' ? 'pas' : ''}">${skillIcon(S2.id) || svg(S2.type === 'passive' ? 'passive' : S2.anim)}</span>`;
 
-// Düğüm konumu (B3 Tur 12): COLS dallı ağaç dizilimi. Açılış puanına göre sıralı düğümler satır satır soldan sağa dizilir; her sütun
-// kökten inen bir daldır (üstteki düğüm alttakinin ön koşulu: aynı sütunda puan aşağı doğru artar). Yarım kalan son satır ortalanır ve
-// üstündeki komşu dallardan birleşen çizgilerle bağlanır (referanstaki çatallanan/birleşen ağaç). Yüzde olarak.
-function pos(i, n, cols = COLS) {
-  const rows = Math.ceil(n / cols), r = Math.floor(i / cols), c = i % cols, k = r === rows - 1 ? n - r * cols : cols;
-  return [k < cols ? (c + 1) * 100 / (k + 1) : (c + 0.5) * 100 / cols, (r + 0.5) * 100 / rows];
-}
-// Dallar: kökten (üst orta) çatal → ilk satır (B3 Tur 13: çatal haritanın üst kenarında, düğüm yuvalarının üstünde görünür); sonra her düğüm üstündeki dal(lar)dan beslenir. Çizgi, hedef düğüm açıksa parlar.
-function edges(P, n, cols, lit) {
-  const L = (a, b, c, d, on) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${on ? 'lit' : ''}"/>`, out = [];
-  const top = P.slice(0, Math.min(cols, n)), y0 = 0, any = top.some((_, i) => lit(i));
-  out.push(L(50, 0, 50, y0, any)); if (top.length > 1) out.push(L(top[0][0], y0, top[top.length - 1][0], y0, any));
-  top.forEach((q, i) => out.push(L(q[0], y0, q[0], q[1], lit(i))));
-  for (let i = cols; i < n; i++) {
-    const r = Math.floor(i / cols), par = P.slice((r - 1) * cols, r * cols), k = Math.min(cols, n - r * cols), lim = (k === 1 ? 1.1 : k < cols ? 0.6 : 0.01) * 100 / cols;
-    par.forEach(q => { if (Math.abs(q[0] - P[i][0]) <= lim) out.push(L(q[0], q[1], P[i][0], P[i][1], lit(i))); });
+// 08 • Her gerçek beceri bir kez görünür. Bağlantılar ağacın puan sırasını
+// gösterir. Açılma ve harcama koşulları değişmez.
+function skillMap(list, cols, lit) {
+  const coordinates = [], links = [];
+  const counts = [1];
+  for (let left = list.length - 1; left > 0;) {
+    const count = Math.min(cols, left);
+    counts.push(count);
+    left -= count;
   }
-  return out.join('');
+  let last = [];
+  for (const [r,count] of counts.entries()) {
+    const row = [];
+    for (let c=0; c<count; c++) {
+      const x = 50 + (c - (count-1)/2) * 100 / cols;
+      const y = (r + .5) * 100 / counts.length;
+      for (const [i,j] of last) {
+        if (last.length !== 1 && count !== 1 && Math.abs(i-x) > 51 / cols) continue;
+        const middle = (j + y) / 2;
+        links.push(`<path d="M${i} ${j} V${middle} L${x} ${middle} V${y}" class="${lit(coordinates.length) ? 'lit' : ''}"/>`);
+      }
+      coordinates.push([x,y]);
+      row.push([x,y]);
+    }
+    last = row;
+  }
+  return {coordinates,edges:links.join(''),rows:counts.length};
 }
 
 // B3 V15: ağaç sütununun pano/kök görseli (yetenek-pano-*, yetenek-kok-*). Ortak ağaç → savaş ruhu; Tank/Güçlendirici yolunun ağacı → savunma;
@@ -56,11 +64,7 @@ function treeCol(t, ctx) {
   const locked = ctx.own && !ctx.trees.includes(t.key);
   const lit = i => ctx.own && ctx.open.includes(list[i].id);
   const note = locked ? (path ? `Yalnız ${esc(PATHS[path].role)} uzmanlığında` : `${PATH.level}. seviyede`) : '';
-  function graph(cols) {
-    const coordinates = list.map((_,i) => pos(i,list.length,cols));
-    return { coordinates, edges:edges(coordinates,list.length,cols,lit), rows:Math.ceil(list.length/cols) };
-  }
-  const wide = graph(3), narrow = graph(2);
+  const wide = skillMap(list,3,lit), narrow = skillMap(list,2,lit);
   const buttons = list.map((skill,i) => {
     const [x,y] = wide.coordinates[i], [u,v] = narrow.coordinates[i];
     return `<button class="talent-node${lit(i) ? ' learned' : ''}${ctx.own && ctx.h.act.includes(skill.id) ? ' slotted' : ''}"
@@ -91,8 +95,8 @@ function detail(ctx) {
   const pt = ctx.own ? (S2.tree && ctx.trees.includes(S2.tree) ? S2.tree : ctx.trees[ctx.trees.length - 1]) : null, PT = pt ? treeOf(ctx.cls).find(t => t.key === pt) : null;
   const ptp = pt ? (ctx.h.tree[pt] || 0) : 0, ptCan = pt && ctx.free > 0 && ptp < TREE_MAX, pbd = n => `<button data-a="tp" data-t="${pt}" data-n="${n}" ${ptCan && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`;
   const ptRow = PT ? `<div class="talent-pv"><span><b>${esc(PT.name)}</b><small>${ptp}/${TREE_MAX}</small></span>${pbd(1)}${pbd(5)}</div>` : '';
-  return `<div class="talent-detail" data-skill="${S2.id}"><div class="talent-focus">${ico(S2)}<div><b>${esc(S2.name)}</b><small>${on ? (inL ? 'Düzende' : 'Açık') : ctx.own ? 'Kilitli' : ''}</small></div></div>
-    <p class="talent-desc">${esc(describe(S2))}</p><h5>Bilgiler</h5><div class="talent-kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>${btn}${ptRow}</div>`;
+  return `<div class="talent-detail" data-skill="${S2.id}"><h4>Yetenek detayı</h4><div class="talent-focus">${ico(S2)}<div><b>${esc(S2.name)}</b><small>${on ? (inL ? 'Düzende' : 'Açık') : ctx.own ? 'Kilitli' : ''}</small></div></div>
+    <div class="talent-kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="talent-desc">${esc(describe(S2))}</p>${btn}${ptRow}</div>`;
 }
 
 export function ytView(hid) {
@@ -112,7 +116,10 @@ export function ytView(hid) {
     : weakSpec ? `<div class="talent-note">${ri('star')} Öneri: puanları önce ${esc(TREES[st]?.name || st)} ağacına ver; uzmanlığının vuran yetenekleri orada açılır.</div>` : '';
   return `<div class="talents" data-cls="${cls}">
     <div class="talent-tools">${classes}<div class="talent-basics">${basics}</div></div>
-    <div class="talent-center">${note}<div class="talent-branches">${treeOf(cls).map(t => treeCol(t,ctx)).join('')}</div>${bar}</div>
+    <div class="talent-center">${note}<div class="talent-branches">${treeOf(cls).slice().sort((a,b) => {
+      const order = ['savunma','saldiri','savas-ruhu'];
+      return order.indexOf(panoOf(cls,a.key)) - order.indexOf(panoOf(cls,b.key));
+    }).map(t => treeCol(t,ctx)).join('')}</div>${bar}</div>
     ${detail(ctx)}
   </div>`;
 }
