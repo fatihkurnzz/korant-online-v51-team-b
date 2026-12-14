@@ -1,0 +1,85 @@
+/* Y03 · Diyar özeti ve R050 · Klan tanıtımı */
+@layer astra {
+ #game #modal:has(.diyar) {background:rgba(0,0,0,.72)!important;backdrop-filter:none!important}
+ #game #modal .box:has(>.diyar),#game #modal .box:has(>.cp) {
+  zoom:1!important;scale:1!important;--g:clamp(6px,1.45vmin,24px);--gold:#ecc375;
+  width:clamp(min(94vw,720px),58.75vw,1440px)!important;height:clamp(min(94dvh,418px),60.5dvh,840px)!important;
+  max-width:96vw!important;max-height:96dvh!important;position:relative!important;overflow:hidden!important;
+  background:linear-gradient(#332619,#1b140e 13%,#15100d 50%,#17120e)!important;
+  padding:0!important;border:2px solid #ad7b26!important;border-radius:9px!important;
+  box-shadow:0 8px 36px #000c,inset 0 0 0 2px #0c0906,inset 0 0 14px #0007!important;
+  font-size:clamp(12px,1.46vmin,23px)!important
+ }
+ #game #modal .box:has(>.diyar,.cp)::before,#game #modal .box:has(>.diyar,.cp)::after {content:none!important}
+ #game #modal .box:has(>.diyar,.cp)>.mx {
+  position:absolute!important;inset:0 4px auto auto!important;min-width:44px!important;width:max(44px,5.5vmin)!important;
+  height:max(44px,5.5vmin)!important;min-height:44px!important;transform:none!important;z-index:5!important;margin:0!important;
+  background:linear-gradient(#7c3626,#36100c)!important;border:1px solid #956a2e!important;border-radius:5px!important;color:#ffefc6!important
+ }
+ #game #modal .box:has(>.diyar,.cp)>.mx::before,#game #modal .box:has(>.diyar,.cp)>.mx::after {
+  content:""!important;position:absolute!important;inset:50% 27% auto!important;height:2px!important;width:auto!important;
+  display:block!important;background:#ffedbf!important;transform:rotate(45deg)!important;pointer-events:none
+ }
+ #game #modal .box:has(>.diyar,.cp)>.mx::after {transform:rotate(-45deg)!important}
+ #game #modal .box:has(>.diyar,.cp)>.mx {font-size:0!important;text-indent:0!important}
+ #game #modal .box>.in.diyar {
+  padding:0!important;position:relative!important;flex:1!important;width:100%!important;
+  display:grid!important;grid-template-rows:max(44px,7.75vmin) minmax(0,1fr) max(48px,8vmin)!important;
+  height:100%!important;max-height:none!important;overflow:hidden!important;background:none!important;
+  font:inherit!important;color:#f6eddf!important
+ }
+ #game #modal .diyar-title,#game #modal .diyar-foot {display:flex;align-items:center;gap:var(--g);padding:0 calc(var(--g)*2)}
+ #game #modal .diyar-title {border-bottom:1px solid #826226;padding-right:calc(52px + var(--g))}
+ #game #modal .diyar-title .diyar-icon {width:3.8vmin;min-width:22px}
+ #game #modal .diyar-title h2 {font:700 clamp(15px,2.8vmin,41px)/1 Cinzel,Georgia,serif!important;margin:0!important;padding:0!important;color:var(--gold)!important;background:none!important;text-align:left!important;max-width:9em;border:0!important}
+ #game #modal .diyar-title h2::before,#game #modal .diyar-title h2::after {content:none!important}
+ #game #modal .diyar-title span {color:#d9c5aa;font-size:1.03em}
+ #game #modal .diyar-summary:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+ #game #modal .diyar-summary[hidden],#game #modal .diyar-extra[hidden] {display:none!important}
+ #game #modal .diyar-summary,#game #modal .diyar-extra {min-height:0;overflow:auto;padding:calc(var(--g)*1.55) calc(var(--g)*2) 0;overscroll-behavior:contain}
+ #game #modal .diyar-summary section {padding:var(--g);background:#1d1712;border:1px solid #584323;border-radius:6px;min-width:0}
+ #game #modal .diyar-summary h3,#game #modal .cp h3 {font:700 1.13em/1.25 Cinzel,Georgia,serif!important;margin:0 0 .6em!important;color:var(--gold)!important;text-align:left!important}
+ #game #modal .diyar-summary .srv-row {display:grid!important;grid-template-columns:43% 1fr;gap:.5em;padding:.68em .5em!important;line-height:1.22!important;font-size:inherit!important;color:#ecdccb!important}
+ #game #modal .diyar-summary .srv-row b {text-align:left!important;color:#fff0d9!important;overflow-wrap:anywhere}
+ #game #modal .diyar-summary table {border-collapse:collapse;width:100%;text-align:left;font-size:1em}
+ #game #modal .diyar-summary :is(td,th) {padding:.72em .35em;border-bottom:1px solid #87653342}
+ #game #modal .diyar-summary th {color:#f3d389;background:#100c08;border-color:#86642b}
+ #game #modal .diyar-summary td b {display:inline-block;background:color-mix(in srgb,var(--fc) 45%,#090909);border:1px solid var(--fc);padding:.2em .55em;border-radius:4px}
+ #game #modal .diyar-foot {justify-content:space-between}
+ #game #modal .diyar-foot button {font:600 1.06em Georgia,serif;color:#ecd6ba;background:none;border:0;min-height:44px;padding:0;text-align:left}
+ #game #modal .diyar-foot button[data-a=closeModal] {border-radius:6px;border:1px solid #ffda7d;box-shadow:inset 0 0 0 2px #885317;background:linear-gradient(#df9d25,#8e5112);color:#fff3bf;padding:0 1.55em}
+ #game #modal .diyar-foot button:active {filter:brightness(1.28)}
+ #game #modal .box:has(>.cp) {background:linear-gradient(125deg,#171d22,#11191c 53%,#081213)!important;width:max(72vw,min(790px,95vw))!important;height:82dvh!important;display:grid!important;grid-template-rows:max(46px,8vmin) 1fr}
+ #game #modal .box:has(>.cp)>h2 {padding:0 54px!important;margin:0!important;text-align:center!important;align-self:center}
+ #game #modal .box>.cp {height:100%!important;max-height:none!important;min-height:0;overflow:hidden!important;display:grid!important;grid-template-columns:minmax(0,39fr) minmax(0,61fr);grid-template-rows:minmax(0,1fr) auto;gap:var(--g);padding:var(--g)!important;font-size:inherit!important}
+ #game #modal .cp-note,#game #modal .cp-list {min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--g);background:#10171b;border:1px solid #726041;border-radius:4px}
+ #game #modal .cp-note {background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--halk) 36%,#14191d),#101518 85%)}
+ #game #modal .cp-note .phead {display:flex;flex-flow:column;align-items:center;gap:var(--g);text-align:center!important;margin-bottom:1em}
+ #game #modal .cp-note :is(p,.kl-txt) {overflow-wrap:anywhere;line-height:1.4!important;font-size:1.08em!important}
+ #game #modal .cp-note .phead b {color:#ffdc97!important}
+ #game #modal .cp-list .kl-mem {display:grid!important;gap:.4em!important;background:none!important;max-height:none!important;overflow:visible!important}
+ #game #modal .cp-list .kl-mem>div {display:flex!important;align-items:center;justify-content:space-between;gap:.4em;flex-wrap:wrap;padding:.8em!important;background:linear-gradient(100deg,#24343c,#141d23)!important;border:1px solid #726342!important;border-radius:3px;font-size:1.04em!important;color:#f6e5bc!important}
+ #game #modal .cp-list .kl-mem>div span {color:#e2d6be!important;font-size:1em!important}
+ #game #modal .cp .cp-act {grid-column:1/-1;margin:0!important;padding:0!important}
+ #game #modal .cp .cp-act:not(:empty) {display:flex!important;flex-flow:row wrap!important;justify-content:center!important;align-items:center!important;gap:var(--g)!important}
+ #game #modal .cp .cp-act .cp-req {width:auto!important;flex:0 1 auto!important;font-size:1em!important;color:#ffde9f!important}
+ #game #modal .cp .cp-act .cp-req.low {color:#ffab91!important}
+ #game #modal .cp .cp-act .btn {display:block!important;width:auto!important;flex:0 0 auto!important;font-size:1em!important;height:auto!important;min-height:44px!important;padding:.5em 2em!important;border:1px solid #c49350!important;border-radius:4px!important;background:linear-gradient(#a55d31,#582816)!important;color:white!important}
+ #game #modal .cp .cp-act .btn:disabled {background:#37343a!important;color:#d5c7b7!important;opacity:1!important;filter:none!important}
+ #game #modal .cp .cp-act:empty {display:none!important}
+ @media(max-width:740px),(max-height:450px) {
+  #game #modal .box:has(>.cp) {height:95dvh!important}
+  #game #modal .diyar-summary {padding:5px 7px 0}
+  #game #modal .diyar-summary .srv-row {padding:.45em .05em!important;grid-template-columns:49% 1fr}
+  #game #modal .diyar-summary :is(td,th) {padding:.45em .25em}
+  #game #modal .cp-note .phead {flex-flow:row}
+  #game #modal .diyar-summary .srv-row {padding:.29em 0!important}
+  #game #modal .diyar-summary :is(td,th) {padding:.29em .15em}
+  #game #modal .diyar-summary :is(td,th):last-child {width:35%}
+ }
+ @media(max-width:520px) {
+  #game #modal .diyar-summary:not([hidden]) {grid-template-columns:1fr}
+  #game #modal .box>.cp {grid-template-columns:1fr;grid-template-rows:auto auto auto;overflow:auto!important}
+  #game #modal .cp-note,#game #modal .cp-list {overflow:visible}
+ }
+}

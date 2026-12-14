@@ -4,12 +4,11 @@
 import { S, now, LOCAL } from './api.js';
 import { SERVER, FACTIONS, HISAR } from '../shared/content.js';
 const GUN = ['pazartesi', 'salı', 'çarşamba', 'perşembe', 'cuma', 'cumartesi', 'pazar']; // HISAR.day: haftanın günü (0 = pazartesi)
-import { weekStartAt, clockOf, DAY } from '../shared/realm.js';
+import { weekStartAt, clockOf, DAY, zoneBonusText } from '../shared/realm.js';
 import { weekKey } from '../shared/content.js';
 import { modNow } from '../shared/pvp.js';
 import { NUFUS, NUFUS_LINE } from '../shared/nufus.js'; // nüfus dengesi (Bereket, dolu ırk)
-import { ACT, esc, fmt, run, showModal } from './ui-core.js';
-import { p24Img, p24ImgSync } from './ui-kaplama.js';
+import { ACT, esc, fmt, run, showModal, modal } from './ui-core.js';
 
 const LEFT = ms => { const m = Math.max(0, Math.floor(ms / 60000)); return m >= 1440 ? `${Math.floor(m / 1440)} gün ${Math.floor(m % 1440 / 60)} sa` : m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60} dk` : `${m} dk`; };
 const row = (k, v) => (v === null || v === undefined || v === '' ? '' : `<div class="srv-row"><span>${k}</span><b>${v}</b></div>`);
@@ -25,10 +24,7 @@ const SWORDS = '<svg viewBox="0 0 48 48"><g fill="none" stroke-linecap="round"><
 const body = (m, map, rv, sv, wv) => {
   const t = now(), day = Math.max(1, Math.floor((t - SERVER.openAt) / DAY) + 1);
   const W = weekKey(t), weekEnd = weekStartAt(W + 1), M = modNow(t);
-  const ban = p24ImgSync('ban_sunucu_vs'); // P24: üst banner (Elentha vs Kragmir) + ortada SUNUCU · ARES rozeti
-  const head = ban ? `<div class="srv-head srv-ban" style="background-image:url(${ban})"><div class="srv-badge"><small class="srv-kick">Sunucu</small><h2>Korant Online</h2><small>${esc(SERVER.tz)}</small></div></div>`
-    : `<div class="srv-head">${serverEmblem()}<div><small class="srv-kick">Sunucu</small><h2>Korant Online</h2><small>${esc(SERVER.tz)}</small></div></div>`;
-  const stat = `    <div class="srv-stat"><span class="${LOCAL ? 'off' : 'on'}">${LOCAL ? 'Yerel deneme kipi' : 'Çevrimiçi'}</span><span>Sunucu saati ${clockOf(t)}</span><span>Açılıştan beri ${day}. gün</span></div>`;
+  const stat = `    <div class="srv-stat"><span class="${LOCAL ? 'off' : 'on'}">${LOCAL ? 'Yerel kayıt' : 'Çevrimiçi'}</span><span>Sunucu saati ${clockOf(t)}</span><span>Açılıştan beri ${day}. gün</span></div>`;
   // Irklar
   const rulers = m?.rulers || {}, zones = map?.zones || m?.war?.terr || [];
   const races = ['sancak', 'ocak'].map(f => {
@@ -50,17 +46,46 @@ const body = (m, map, rv, sv, wv) => {
     m?.clan ? row('En güçlü klan', `${esc(m.clan.name)}${m.clan.faction && FACTIONS[m.clan.faction] ? ` · ${FACTIONS[m.clan.faction].name}` : ''}`) : '',
     m?.clan?.power ? row('Klan gücü', fmt(m.clan.power)) : ''].join('');
   const N = map?.nufus, nf = N ? `<p class="mut srv-nf"><span>${N.by === 'act' ? 'Nüfus dengesi son 7 günde giren oyuncu sayısına bakar.' : 'Nüfus dengesi kayıtlı oyuncu sayısına bakar.'}</span> <span>Nüfus farkı %5'i aşarsa azınlıktaki ırk Bereket alır; bir ırk ötekinin %${NUFUS.capPct}'sini geçerse ona yeni hesap açılmaz.</span>${N.small ? ` <span>Sunucu küçük (toplam ${fmt(N.total)} < ${NUFUS.minTotal}): giriş kapama uygulanmıyor.</span>` : ''}</p>` : '';
-  return `${head}${stat}<div class="srv-grid srv-vs">${races.replace('</div><div class="srv-card f-ocak"', `</div><div class="srv-x" aria-hidden="true">${SWORDS}</div><div class="srv-card f-ocak"`)}</div>${nf}
+  const ruler = f => rulers[f] ? esc(rulers[f].name) + (rulers[f].lvl ? ` · Sv. ${rulers[f].lvl}` : '') : '—';
+  const summary = row(FACTIONS.sancak.name + ' Başbuğu', ruler('sancak')) + row(FACTIONS.ocak.name + ' Başbuğu', ruler('ocak'))
+    + row('En güçlü klan', m?.clan ? esc(m.clan.name) : '—') + row('Meydan şampiyonu', m?.champ ? esc(m.champ.name) : '—')
+    + row('Aktif sezon', sv ? 'Sezon ' + sv.no : null)
+    + row('Halk hazinesi', rv?.treasury ? fmt(rv.treasury.gold) + ' akçe' : null);
+  const lands = zones.map(z => {
+    const owner = FACTIONS[z.owner];
+    return `<tr><td>${esc(z.name)}</td><td>${owner ? `<b style="--fc:${owner.color}">${owner.name}</b>` : 'Tarafsız'}</td>
+      <td>${owner ? zoneBonusText(z.id) : '—'}</td></tr>`;
+  }).join('');
+  return `<header class="diyar-title">${serverEmblem('diyar-icon')}<h2>Sunucu Bilgileri</h2>
+    <span>${LOCAL ? 'Yerel kayıt' : esc(SERVER.name)} · ${clockOf(t)} <small>${esc(SERVER.tz)}</small></span></header>
+    <div class="diyar-summary"><section><h3>Diyar özeti</h3>${summary}</section>
+    <section><h3>Bölgeler &amp; hâkim halk</h3>${lands ? `<table><thead><tr><th>Bölge</th><th>Hâkim halk</th><th>Etkin bonus</th></tr></thead>
+    <tbody>${lands}</tbody></table>` : '<p>Bölge bilgisi alınamadı.</p>'}</section></div>
+    <div class="diyar-extra" hidden>${stat}<div class="srv-grid srv-vs">${races.replace('</div><div class="srv-card f-ocak"', `</div><div class="srv-x" aria-hidden="true">${SWORDS}</div><div class="srv-card f-ocak"`)}</div>${nf}
     ${sea || cal ? `<div class="srv-sec"><h3>Dönem ve takvim</h3>${sea}${cal}</div>` : ''}
     ${lead ? `<div class="srv-sec"><h3>Sıralama</h3>${lead}</div>` : ''}
     <div class="srv-sec"><h3>Sunucu kuralları</h3><ul class="srv-rules">${SERVER.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>
-    <div class="mbtns"><button class="btn" data-a="supportMenu">Sorun / Teknik Destek</button><button class="btn" data-a="otagMenu">Otağ</button><button class="btn" data-a="closeModal">Kapat</button></div>`;
+    <div class="mbtns"><button class="btn" data-a="supportMenu">Sorun / Teknik Destek</button><button class="btn" data-a="otagMenu">Otağ</button></div></div>
+    <footer class="diyar-foot"><button data-a="srvMore" aria-expanded="false">Halklar, takvim ve kurallar ›</button>
+    <button data-a="closeModal">Kapat</button></footer>`;
+};
+
+ACT.srvMore = () => {
+  const extra = modal.querySelector('.diyar-extra');
+  if (!extra) return;
+  const button = modal.querySelector('[data-a="srvMore"]');
+  extra.hidden = !extra.hidden;
+  modal.querySelector('.diyar-summary').hidden = !extra.hidden;
+  button.setAttribute('aria-expanded', String(!extra.hidden));
+  button.textContent = extra.hidden ? 'Halklar, takvim ve kurallar ›' : '‹ Diyar özetine dön';
+  (extra.hidden ? modal.querySelector('.diyar-summary') : extra).scrollTop = 0;
 };
 
 ACT.server = async () => {
   showModal(`<h2>Sunucu Bilgileri</h2><div class="in"><p class="mut">Sunucu bilgileri yükleniyor…</p></div>`, 'wide');
-  await p24Img('ban_sunucu_vs').catch(() => ''); // P24 banner
+  const pending = modal.firstElementChild;
   const g = n => run(n).catch(() => null);
   const [m, map, rv, sv] = await Promise.all([g('monument.view'), g('realm.map'), S ? g('realm.view') : null, g('season.view')]);
-  showModal(`<div class="in srv">${body(m, map, rv, sv)}</div>`, 'wide');
+  if (modal.hidden || modal.firstElementChild !== pending) return;
+  showModal(`<div class="in srv diyar">${body(m, map, rv, sv)}</div>`, 'wide');
 };

@@ -297,11 +297,11 @@ ACT.clanPage = async d => {
   const act = !r.me.clanless || !r.me.same || c.mine ? '' : c.members.length >= c.max ? '<button class="btn" disabled>Dolu</button>'
     : r.me.applied ? '<button class="btn" disabled>Başvurdun</button>'
     : `<button class="btn red cp-go ${ok ? '' : 'dim'}" data-a="cpGo" data-id="${esc(c.id)}" data-open="${c.open ? 1 : 0}" ${ok ? '' : 'disabled'}>${c.open ? 'Katıl' : 'Başvur'}</button>`;
-  showModal(`<h2>${esc(c.name)}</h2><div class="in cp">
+  showModal(`<h2>${esc(c.name)}</h2><div class="in cp" style="--halk:${F.color}"><div class="cp-note">
     <div class="phead" style="text-align:left">${bannerSvg(c.banner, 'lg')}<div><p><b style="color:${F.color}">${F.name}</b> · Klan seviyesi <b>${c.lvl}</b> · ${c.members.length}/${c.max} üye</p><p>Klan gücü: <b>${fmt(c.power)}</b> · ${c.open ? 'herkese açık' : 'başvuruyla'}</p></div></div>
     <h3>Tanıtım</h3><p class="kl-txt ${c.promo ? '' : 'mut'}"${c.promo ? ' translate="no"' : ''}>${c.promo ? esc(c.promo) : 'Tanıtım yok.'}</p>
-    <h3>Üyeler</h3><div class="board kl-mem">${c.members.map(m => `<div><b>${esc(m.name)}</b><span>${RANKS[m.rank].name} · Sv. ${m.lvl} · ${fmt(m.power)} güç</span></div>`).join('')}</div>
-    <div class="mbtns cp-act">${act ? `<span class="cp-req ${ok ? '' : 'low'}">Gereken güç: <b>${fmt(c.minPower)}</b>${ok ? '' : ` (sende ${fmt(r.me.power)})`}</span>` : ''}${act}</div></div>`, 'kl-wide');
+    </div><div class="cp-list"><h3>Üyeler</h3><div class="board kl-mem">${c.members.map(m => `<div><b>${esc(m.name)}</b><span>${RANKS[m.rank].name} · Sv. ${m.lvl} · ${fmt(m.power)} güç</span></div>`).join('')}</div>
+    </div><div class="mbtns cp-act">${act ? `<span class="cp-req ${ok ? '' : 'low'}">Gereken güç: <b>${fmt(c.minPower)}</b>${ok ? '' : ` (sende ${fmt(r.me.power)})`}</span>` : ''}${act}</div></div>`, 'kl-wide');
 };
 ACT.cpGo = async d => {
   const r = await run(d.open === '1' ? 'clan.join' : 'clan.apply', { id: d.id }); if (!r && d.open === '1') return;
