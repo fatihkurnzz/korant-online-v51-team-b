@@ -14,7 +14,7 @@ import { S, now, DEV, devUI, LOCAL, resetLocal, onState } from './api.js';
 import { NUFUS_LINE, FULL_TEXT, blessed } from '../shared/nufus.js'; // nüfus dengesi: Bereket rozeti, dolu ırk kartı
 import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, rewardBand, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
 import { camRig, project, setShift, setHfov, THREE, RENDER } from './engine3d.js';
-import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_CARSI_BG, S2_KLAN_BG, S2_BG, k11On } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
+import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_BG, k11On } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
 import { gfx, TIER_NAMES } from './gfx.js';
 import { view } from './orient.js';
 import { world, clearScene, ensureEnv, spawn, setUpdater } from './world.js';
@@ -130,10 +130,16 @@ const portalFlash = () => { const g = document.getElementById('game') || documen
 ACT.travel = () => { portalFlash(); PLACE.cur = PLACE.cur === 'carsi' ? 'capital' : 'carsi'; document.documentElement.dataset.place = PLACE.cur; showHub(); toast(PLACE.cur === 'carsi' ? 'Yemin Pazarı: iki ırkın buluştuğu tarafsız pazar kasabası.' : `${CAPITAL[S.faction] || GAME.hub}: ırkının başkenti.`); };
 // Kapı (VAHRAN): her yerde ortadaki geçit; nereye gidileceği seçilir. CZ - PK'ya da buradan girilir (ayrı binası yok).
 // Öğretici sürerken doğrudan sefere açılır (öğretici ipuçları 'Kapı'ya dokun' der).
-ACT.gateMenu = () => { // 19 Kas: her yerde ve öğreticide de önce seçim penceresi açılır (otomatik ışınlama yok)
+// R009 · Gidilecek yerin kilidi ve konumu tek seçim kartında gösterilir.
+const routeCard = (action, title, desc, enter, attrs = '', disabled = false) =>
+  `<button class="route-card" data-a="${action}" ${attrs} ${disabled ? 'disabled' : ''}><b>${title}</b><small>${desc}</small><em>${enter}</em></button>`;
+const routePanel = (title, cards, cls) => showModal(`<h2>${title}</h2>
+  <div class="in"><div class="route-grid">${cards.join('')}</div></div>
+  <button data-a="closeModal" class="route-close">Kapat</button>`, 'gatemenu route-select ' + cls);
+ACT.gateMenu = () => {
   const here = PLACE.cur, cz = locked('arena');
-  const opt = (a, ic, t, sub, off) => `<button class="btn ${off ? '' : 'red'}" data-a="${a}" ${off ? 'disabled' : ''} style="display:flex;align-items:center;gap:10px;justify-content:flex-start"><span class="ico g1 sm">${svg(ic)}</span><span style="text-align:left"><b>${t}</b><br><small>${sub}</small></span></button>`;
-  showModal(`<h2>Kapı</h2><div class="in"><div class="mbtns" style="flex-direction:column;align-items:stretch">${[
+  const opt = (a, ic, t, sub, off) => routeCard(a, t, sub, off ? 'Kilitli' : 'Aç', `data-art="${ic}"`, off);
+  routePanel('Kapı · Savaş seçimi', [
     opt('gateGo', 'battle', 'Sefer', 'Bölgeler ve zindanlar'),
     opt('gateDestan', 'book', 'Destan', 'Tarihin Külleri: sekiz bölüm'),
     ...(hub2dOn() ? [] : [ // 2B haritalarda yer değiştirme ışınlanma kapısındadır (sur kapısı yalnız savaşa açılır)
@@ -141,22 +147,21 @@ ACT.gateMenu = () => { // 19 Kas: her yerde ve öğreticide de önce seçim penc
     here !== 'carsi' ? opt('gateCarsi', 'market', 'Yemin Pazarı', 'İki ırkın buluştuğu tarafsız pazar') : '',
     S.clan && here !== 'klan' ? opt('gateKlan', 'clan', 'Klan toprağı', 'Klanının binaları') : '']),
     opt('gateCz', 'arena', 'CZ - PK', cz ? lockNote('arena') : 'Meydan ve Şan Divanı', cz),
-  ].join('')}</div></div>`, 'gatemenu');
+  ], 'route-gate');
 };
 ACT.gateGo = () => { closeModal(); ACT.gate(); };
-// Işınlanma kapısı (22 Kas): her haritada bir tane; buradan olmayan, erişilebilen yerler seçilir (başkent yalnız kendi halkının,
-// klan toprağı yalnız klan üyesine)
-/** Işınlanma Kapısı (P26 O8): yer başına kit kartı (.k-card) — küçük harita önizlemesi + ad + kısa açıklama; bulunulan yer ve kilitli klan toprağı pasif. */
 ACT.portalMenu = () => {
-  const here = PLACE.cur, f = S.faction;
-  const yer = [
-    { id: 'capital', a: 'gateCapital', t: esc(CAPITAL[f] || GAME.hub), sub: SEHIR2 && hub2dOn() ? 'Irkının başkenti: Örs, Kral, Han ve Ahır' : 'Irkının başkenti: Örs, Kral ve Kapı', bg: 'var(--s2-bg, none)' }, // P28: Kapı/Meydan SAVAŞ düğmesinde
-    { id: 'carsi', a: 'gateCarsi', t: 'Yemin Pazarı', sub: 'Silah, zırh, takı ve erzak tezgâhları', bg: `url(${S2_CARSI_BG})` }, // P29: yeni çarşı sahnesi (her kipte; eski map_carsi inmez)
-    { id: 'klan', a: 'gateKlan', t: 'Klan toprağı', sub: S.clan ? esc(S.clanTag?.n || 'Klanının otağı') : 'Bir klana katılınca açılır', bg: `url(${S2_KLAN_BG[f === 'sancak' ? 'sancak' : 'ocak']})`, lock: !S.clan }]; // P29: klan kartı yeni oba sahnesi (map_klan_* inmez)
-  const kart = y => { const on = here === y.id || (y.id === 'capital' && !['carsi', 'klan'].includes(here));
-    return `<button class="k-card pt-card${on ? ' here' : ''}${y.lock ? ' lock' : ''}" data-a="${y.a}" data-pt="${y.id}"${on || y.lock ? ' disabled' : ''}><span class="pt-img" style="background-image:${y.bg || 'none'}" aria-hidden="true"></span><span class="pt-tx"><b>${y.t}</b><small>${y.sub}</small>${on ? '<em>Buradasın</em>' : y.lock ? `<em class="pt-lk">${svg('lock')} Kilitli</em>` : ''}</span></button>`; };
-  showModal(`<h2>Işınlanma Kapısı</h2><div class="in"><div class="pt-grid">${yer.map(kart).join('')}</div></div>`, 'gatemenu portalm');
-  import('./ui-kaplama.js').then(K => { for (const y of yer) if (y.key) K.p24Img(y.key).then(u => { const el = document.querySelector(`#modal .portalm [data-pt="${y.id}"] .pt-img`); if (u && el) el.style.backgroundImage = `url(${u})`; }); }).catch(() => {});
+  const here = ['klan', 'carsi'].includes(PLACE.cur) ? PLACE.cur : 'capital';
+  const location = (id, action, title, desc, locked = false) => {
+    const current = here === id;
+    return routeCard(action, title, desc, current ? 'Mevcut konum' : locked ? 'Kilitli' : 'Işınlan',
+      `data-pt="${id}"${current ? ' aria-current="location"' : ''}`, current || locked);
+  };
+  routePanel('Işınlanma Kapısı · Hedef', [
+    location('capital', 'gateCapital', esc(CAPITAL[S.faction] || GAME.hub), SEHIR2 && hub2dOn() ? 'Örs, Kral, Han ve Ahır' : 'Örs, Kral ve Kapı'),
+    location('carsi', 'gateCarsi', 'Yemin Pazarı', 'Silah, zırh, takı ve erzak tezgâhları'),
+    location('klan', 'gateKlan', 'Klan Obası', S.clan ? esc(S.clanTag?.n || 'Klanının otağı') : 'Bir klana katılınca açılır', !S.clan)
+  ], 'portalm');
 };
 // Çarşı tezgâhları (yalnız yönlendirme: Tüccar'ın rafı ya da Pazar'ın süzgeci seçili açılır)
 ACT.tcWeapons = () => ACT.tuccarSub?.('weapons'); ACT.tcArmors = () => ACT.tuccarSub?.('armors'); ACT.tcMats = () => ACT.tuccarSub?.('mats');
@@ -166,7 +171,14 @@ ACT.gateDestan = () => { closeModal(); ACT.destan(); };
 ACT.gateCapital = () => { closeModal(); ACT.goCapital(); };
 ACT.gateCarsi = () => { closeModal(); ACT.goCarsi(); };
 ACT.gateKlan = () => { closeModal(); ACT.goKlan(); };
-ACT.gateCz = () => { if (locked('arena')) return toast(`CZ - PK: ${lockNote('arena')}`); closeModal(); ACT.czpk(); };
+ACT.gateCz = () => {
+  if (locked('arena')) return toast(`CZ - PK: ${lockNote('arena')}`);
+  routePanel('CZ - PK · Meydan', [
+    routeCard('czArena', 'Meydan', 'Rakipler, savunma ve rövanş', 'Rakip seç'),
+    routeCard('czHall', 'Şan Divanı', locked('hall') ? esc(lockNote('hall')) : 'Kalıcı özellik güçlendirmeleri', locked('hall') ? 'Kilitli' : 'Divanı aç', '', locked('hall')),
+    routeCard('czMarket', 'Meydan Marketi', 'Şan ile alınabilen günlük ürünler', 'Marketi aç')
+  ], 'route-cz');
+};
 ACT.goCapital = () => { if (PLACE.cur === 'carsi') return ACT.travel(); if (PLACE.cur === 'klan') { portalFlash(); PLACE.cur = 'capital'; document.documentElement.dataset.place = 'capital'; showHub(); toast(`${CAPITAL[S.faction] || GAME.hub}: ırkının başkenti.`); } };
 
 // Taraf havası: arayüz kabuğu kök öznitelikle (html[data-faction]) renklenir; 3B sahne ensureEnv'e verilen havayla kurulur.
@@ -685,7 +697,7 @@ onTownTap(id => { if (!hud.hidden && blds().some(b => b.id === id)) ACT.building
 ACT.czpk = () => showModal(`<h2>CZ - PK</h2><div class="in"><div class="mbtns" style="flex-direction:column;align-items:stretch"><button class="btn red" data-a="czHall">Şan Divanı</button><button class="btn" data-a="czArena">Meydan</button><button class="btn" data-a="czMarket">Meydan Marketi</button></div></div>`);
 ACT.czHall = () => { closeModal(); ACT.hall(); };
 ACT.czArena = () => { closeModal(); ACT.gate({ tab: 'pvp' }); };
-ACT.czMarket = () => { closeModal(); ACT.shop(); };
+ACT.czMarket = () => { closeModal(); ACT.meydan({ tab: 'shop' }); };
 // REV04: alt seçime inen eski nokta kimlikleri (eski harita figürleri/kısayollar bunlarla çağırabilir) aynı işleve gider
 const ESKI_NOKTA = { c_zirh: () => ACT.tcArmors(), c_taki: () => ACT.tcJewels(), c_sarf: () => ACT.tcMats(), pier: () => ACT.balik?.(), k_salon: () => ACT.clan({ tab: 'genel' }), k_hisar: () => ACT.clan({ tab: 'hisar' }) };
 ACT.building = d => { const b = d?.id && blds().find(x => x.id === d.id); if (!b) { if (d?.id && ESKI_NOKTA[d.id] && (PLACE.cur === 'carsi' || PLACE.cur === 'klan')) ESKI_NOKTA[d.id](); return; } if (!ACT[b.act]) return toast('Yakında'); LAST_BLD = d.id; // C13: kimliksiz bina sessiz döner; P28: eylemi henüz yüklenmemiş bina "Yakında"

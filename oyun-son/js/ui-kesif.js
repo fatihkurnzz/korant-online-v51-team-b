@@ -51,12 +51,12 @@ ACT.savas = () => {
   const kilit = ka ? `<em class="k4-kilit">${ik('kesif_kilitli_savas', 22)}<span>Keşiftesin</span></em>` : '';
   const kart = (a, k, ad, alt, rozet = '', off = false, not = '') => `<button class="k4-kart k4-${k}${off ? ' off' : ''}" data-a="${a}"${off ? ' aria-disabled="true"' : ''}><span class="k4-res"></span><span class="k4-bas"><b>${ad}</b><small>${alt}</small></span>${rozet}${not}<span class="k4-gir">${off ? svg('lock') : 'Giriş'}</span></button>`;
   const kRozet = ka ? `<em class="k4-rz">${ik('kesif_aktif', 20)}<span data-ks>${sure(S.kesif.end - now())}</span></em>` : kb ? `<em class="k4-rz hazir">${ik('kesif_tamamlandi_bildirim', 20)}<span>Ödül hazır</span></em>` : '';
-  showModal(`<h2>Savaş</h2><div class="in"><div class="k4-izgara">${[
+  showModal(`<h2>Savaş seçimi · Tüm kipler</h2><div class="in"><div class="k4-izgara">${[
     kart('svGo', 'sefer', 'Sefer', 'Bölge Savaşları', '', false, kilit),
     kart('kesif', 'kesif', 'Keşif', 'Pasif Sefer', kRozet),
     kart('svZindan', 'zindan', 'Zindan', 'Zindan Akını', '', false, kilit),
     kart('svCz', 'meydan', 'Meydan', cz ? lockNote('arena') : 'PvP Düello', '', cz, cz ? '' : kilit),
-  ].join('')}</div><div class="k4-alt"><button class="btn k4-ek" data-a="svDivan"${cz ? ' disabled' : ''}>Şan Divanı</button><button class="btn k4-ek" data-a="svCzPk">CZ - PK</button><button class="btn k4-ek" data-a="svEtkinlik">Etkinlikler</button></div></div>`, `k4sv k4-${halk()}`);
+  ].join('')}</div><div class="k4-alt"><button class="btn k4-ek" data-a="svDivan"${cz ? ' disabled' : ''}>Şan Divanı</button><button class="btn k4-ek" data-a="svCzPk">CZ - PK</button><button class="btn k4-ek" data-a="svEtkinlik">Etkinlikler</button></div></div><button class="route-close" data-a="closeModal">Kapat</button>`, `k4sv route-select k4-${halk()}`);
 };
 ACT.svZindan = () => { closeModal(); ACT.gate({ tab: 'dungeons' }); };
 ACT.svEtkinlik = () => { closeModal(); ACT.gate({ tab: 'events' }); };
