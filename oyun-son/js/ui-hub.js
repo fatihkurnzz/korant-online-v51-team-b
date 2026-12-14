@@ -12,7 +12,7 @@ import { rankIdx, rankName, nextRank, sanTotal } from '../shared/rutbe.js';
 import { playFragman } from './ui-fragman.js';
 import { S, now, DEV, devUI, LOCAL, resetLocal, onState } from './api.js';
 import { NUFUS_LINE, FULL_TEXT, blessed } from '../shared/nufus.js'; // nüfus dengesi: Bereket rozeti, dolu ırk kartı
-import { ACT, $, hud, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, rewardBand, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
+import { ACT, $, hud, cur, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, rewardBand, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
 import { camRig, project, setShift, setHfov, THREE, RENDER } from './engine3d.js';
 import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_BG, k11On } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
 import { gfx, TIER_NAMES } from './gfx.js';
@@ -475,13 +475,17 @@ ACT.svQuick = () => { closeModal(); ACT.quick(); };
 ACT.svCz = () => { closeModal(); ACT.gate({ tab: 'pvp' }); };
 ACT.svDivan = () => { closeModal(); ACT.czHall ? ACT.czHall() : ACT.czpk(); };
 // Tümünü gör: alınmış bütün görevler (ana + günlük + haftalık + aylık) tek listede
-ACT.questLog = () => openWin({ title: 'Görev Defteri', render: questLogHtml });
+ACT.questLog = () => {
+  const tab = cur()?.title === 'Görevler' ? cur().tab : 'main';
+  openWin({ title: 'Görev Defteri', scr: 'taskLog', back: 'logReturn', fromTab: tab, render: questLogHtml });
+};
+ACT.logReturn = () => ACT.quests({ tab: cur()?.fromTab || 'main' });
 function questLogHtml() {
-  const sec = (t, sub, rows) => rows.length ? `<section class="ql-sec"><h3>${t}<small>${sub}</small></h3>${rows.join('')}</section>` : '';
-  const row = (a, tab, id, name, cur, need, done, ask = '') => `<button class="ql-row ${done ? 'done' : cur >= need ? 'rdy' : ''}" data-a="${a}" data-tab="${tab}" data-id="${id}"><b>${esc(name)}${ask ? `<small>${esc(ask)}</small>` : ''}</b><span class="ql-bar"><i style="width:${Math.min(100, 100 * cur / need)}%"></i></span><em>${done ? 'Alındı' : cur >= need ? 'Ödül hazır' : `${fmt(cur)}/${fmt(need)}`}</em></button>`;
+  const sec = (t, sub, rows) => rows.length ? `<section class="log-section"><h3>${t}<small>${sub}</small></h3>${rows.join('')}</section>` : '';
+  const row = (a, tab, id, name, cur, need, done, ask = '') => `<button class="log-row ${done ? 'done' : cur >= need ? 'rdy' : ''}" data-a="${a}" data-tab="${tab}" data-id="${id}"><b>${esc(name)}${ask ? `<small>${esc(ask)}</small>` : ''}</b><span class="log-progress"><i style="width:${Math.min(100, 100 * cur / need)}%"></i></span><em>${done ? 'Alındı' : cur >= need ? 'Ödül hazır' : `${fmt(cur)}/${fmt(need)}`}</em></button>`;
   const n = mqNextMain(S);
   const wd = S.weekly?.done || {}, md = S.monthly?.done || {};
-  return `<div class="qlog">${[
+  return `<div class="social-room log-index">${[
     sec('Ana görev', 'Hikâye sırasıyla', n ? [row('mqTrack', 'main', n.id, n.ad, mqProg(S, n), n.need, false, n.acik)] : []),
     sec('Günlük', '00:00’da yenilenir', QUESTS.map(q => row('qlOpen', 'daily', q.id, q.name, questProgress(S, q), q.need, !!S.daily.qdone?.[q.id]))),
     sec('Haftalık', 'Pazartesi yenilenir', WEEKLY.filter(q => q.id !== 'daily').map(q => row('qlOpen', 'weekly', q.id, q.name, weeklyProgress(S, q), q.need, !!wd[q.id]))),

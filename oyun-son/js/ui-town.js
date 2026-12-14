@@ -686,9 +686,9 @@ const toMidnight = () => { const at = now(); const s = Math.max(0, Math.floor((n
 // Toplu ödüldeki Hızlı Av tokeni (kural: content.js HIZLI_AV_JETON; tek kaynak budur). Tavandaysa token verilmeyeceği ödül alınmadan yazılır.
 const avTokChip = () => `<span class="chip rw qb2-tok" title="Hızlı Av beklemesini kaldırır">+${HIZLI_AV_JETON.n} Hızlı Av Tokeni</span>${!S.daily.qdone.all && havTokGain(S) < HIZLI_AV_JETON.n ? `<small class="mut qb2-tokn">Token tavanda (${S.avTok || 0}/${HIZLI_AV_JETON.tavan}): verilmez</small>` : ''}`;
 export const dailyQuestsHtml = () => {
-  const gift = `<div class="qb2-card gift ${S.daily.gift ? 'done' : 'ready'}"><div class="qb2-top">${med('gift', 'gold')}<span class="qb2-day">Bugün</span></div>
-    <b class="qb2-name">Günlük giriş ödülü</b><div class="qb2-rw"><small>Ödül</small><span class="chips"><span class="chip rw">${ri('akce')}${fmt(RULES.gift.akce(S.lvl))}</span><span class="chip rw">${ri('energy')}${RULES.gift.energy}</span><span class="chip rw">${ri('gem')}${RULES.gift.yakut}</span></span></div>
-    <div class="qb2-act">${S.daily.gift ? '<span class="qb2-got">Alındı</span>' : '<button class="btn green" data-a="gift">Ödülü al</button>'}</div>${S.daily.gift ? '<i class="qb2-stamp">TAMAM</i>' : '<i class="qb2-burst"></i>'}</div>`;
+  const gift = `<div class="period-row gift ${S.daily.gift ? 'done' : 'ready'}"><div class="period-count">Bugün</div>
+    <b class="period-label">Günlük ödül</b><div class="period-reward"><span class="chips"><span class="chip rw">${ri('akce')}${fmt(RULES.gift.akce(S.lvl))}</span><span class="chip rw">${ri('energy')}${RULES.gift.energy}</span><span class="chip rw">${ri('gem')}${RULES.gift.yakut}</span></span></div>
+    <div class="period-action">${S.daily.gift ? '<span class="period-got">Alındı</span>' : '<button class="btn green" data-a="gift">Ödülü al</button>'}</div></div>`;
   return questBoard({ list: QUESTS, prog: q => questProgress(S, q), done: id => !!S.daily.qdone[id], claim: 'questClaim', go: 'questGo', icon: q => QUEST_ICON[q.id] || 'quest',
     kompakt: true, need: dailyBonusNeed(S), count: dailyClaimed(S), needNote: `${QUESTS.length} görevden ${dailyBonusNeed(S)} tanesi toplu ödüle yeter`,
     allDone: periodBonusReady(S, 'daily'), allGot: !!S.daily.qdone.all, bonusAct: 'questBonus', bonus: [QUEST_ALL], bonusEk: avTokChip(), bonusName: `${dailyBonusNeed(S)} görevin ödülünü al`, timer: toMidnight(), extra: gift });

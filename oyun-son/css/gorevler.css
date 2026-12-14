@@ -1,0 +1,142 @@
+/* R025 · Görev defteri, bölüm ağacı ve dönem ödülleri */
+@layer astra {
+ #game #win.full:has(.log-page) .wbody>.tabs {grid-template-columns:repeat(4,minmax(0,1fr))!important;width:78%!important}
+ #game #win.full:has(.log-page) .wbody>.tabs button {gap:.32em!important}
+ #game #win.full:has(.log-page) .wbody>.tabs .qx-bd {font:700 .92em Georgia,serif!important;background:#a24427!important;border-radius:50%;padding:.1em .35em;color:white!important}
+ #game #win.full[data-scr=taskLog]:not(.icm-kapali) .wbody:has(#page) {grid-template-rows:minmax(0,1fr)!important}
+ #game #win.full[data-scr=taskLog] .frame>header .x.bk {margin:0!important}
+ #game #win.full #page .social-room:is(.log-page,.log-index) {
+  --g:clamp(4px,1.05vmin,15px);--rule:#997548;--edge:1px solid var(--rule);
+  --act:max(44px,5.65vmin);--text:clamp(11px,min(1.25vw,2.08vmin),27px);
+  --box:linear-gradient(115deg,#212637,#131725);
+  display:grid!important;grid-template-rows:auto minmax(0,1fr);
+  margin:var(--g) auto 2.5vmin;width:90%!important;min-height:0;gap:var(--g);font-size:var(--text)!important;
+  padding:0!important;background:none!important;overflow:hidden!important;border:0!important;box-shadow:none!important
+ }
+ #game #win.full #page .log-band {display:flex;align-items:center;gap:1em;color:#e7d0a9}
+ #game #win.full #page .log-band>b {font:700 1.1em Cinzel,serif;color:#fad282}
+ #game #win.full #page .log-band button,#game #win.full #page .period-chest {
+  display:flex;gap:.4em;align-items:center;justify-content:center;min-height:var(--act);margin-left:auto;
+  font:700 1em Georgia,serif;color:#fbe5b9;border:var(--edge);border-radius:5px;background:linear-gradient(#2a3546,#141d2a);padding:0 1.3em
+ }
+ #game #win.full #page .log-layout {display:grid;grid-template-columns:2fr 1fr;min-height:0;gap:2%;overflow:hidden}
+ #game #win.full #page :is(.log-chapters,.log-detail,.period-list,.log-section) {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a77f3f #11141a;min-height:0;min-width:0}
+ #game #win.full #page .log-chapters {
+  border:1px solid #67502e;border-radius:6px;background:linear-gradient(#081420c2,#0d171feb),url(../sahneler/savas_vahran_ovasi.webp) center/cover
+ }
+ #game #win.full #page .log-chapter {
+  display:grid;grid-template-columns:1.22fr repeat(4,minmax(0,1fr));position:relative;align-items:center;
+  min-height:33.333%;gap:.35em;border-bottom:1px solid #b989463a;padding:1.5vmin 1% 1.5vmin 0
+ }
+ #game #win.full #page .log-chapter::before {content:"";position:absolute;inset:42% 9% auto 10%;height:3px;background:linear-gradient(#eac98b,#92652f,#402c19);box-shadow:0 0 6px #e5ae3444;pointer-events:none}
+ #game #win.full #page .log-chapter h4 {
+  position:relative;display:grid;align-items:center;gap:.15em;padding:.5em .22em;margin:0;
+  border-block:1px solid #b9914b;background:linear-gradient(#264158,#101e2c);text-align:center;color:#ecc888;font:700 1em/1.15 Georgia,serif
+ }
+ #game #win.full #page .log-chapter:nth-child(3n+2) h4 {background:linear-gradient(#622927,#2a1218)}
+ #game #win.full #page .log-chapter:nth-child(3n) h4 {background:linear-gradient(#384534,#171d16)}
+ #game #win.full #page .log-chapter h4 small {font-size:max(10px,.85em);color:#f1e7cd}
+ #game #win.full #page .log-chapter h4 strong {font-size:.9em;color:#e6d9b7}
+ #game #win.full #page .log-node {
+  position:relative;min-width:44px;min-height:44px;display:grid;justify-items:center;gap:.4em;background:none;border:0;
+  font:inherit;color:#f6e0b2;padding:.3em .05em;cursor:pointer;line-height:1.1
+ }
+ #game #win.full #page .log-node>span {
+  position:relative;display:grid;place-items:center;width:clamp(38px,8.4vmin,106px);aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(#6f4e2a,#291a0f 60%,#1d1112 70%);border:2px solid #b69557;
+  box-shadow:0 0 0 2px #24170f,0 0 0 3px #7d6440,inset 0 0 0 2px #30200c
+ }
+ #game #win.full #page .log-node svg {width:65%;height:65%;fill:currentColor}
+ #game #win.full #page .log-node b {font-size:max(10px,.91em);min-height:2.2em;text-shadow:1px 1px 3px #000}
+ #game #win.full #page .log-node i {display:grid;place-items:center;position:absolute;bottom:-.2em;right:-.35em;min-width:1.6em;height:1.6em;background:#202532;border:1px solid #b89a62;border-radius:50%;font:700 .86em Georgia,serif;color:#ffdb94}
+ #game #win.full #page .log-node.locked {color:#d4c8b6}
+ #game #win.full #page .log-node.locked>span {background:radial-gradient(#60616d,#191e29)}
+ #game #win.full #page .log-node.done>span {background:radial-gradient(#377451,#172517);border-color:#91d6a6}
+ #game #win.full #page .log-node.ready>span {background:radial-gradient(#d38421,#511907)}
+ #game #win.full #page .log-node[aria-pressed=true]>span {box-shadow:0 0 0 2px #fff1b6,0 0 1.4em #fcc54f;background:radial-gradient(#75449d,#28163c);color:#fff}
+ #game #win.full #page .log-detail {
+  border:2px solid #a0824c;border-radius:8px;background:linear-gradient(#412d21d9,#20120fe8),var(--a-ui_halk_panel_center_tile_512) center/280px;
+  box-shadow:inset 0 0 0 3px #170e08,inset 0 0 0 4px #816343;padding:2vmin 7%;display:flex;flex-direction:column;justify-content:safe center;gap:.7em;text-align:center
+ }
+ #game #win.full #page .log-detail>* {margin:0!important;flex-shrink:0}
+ #game #win.full #page .log-detail h3 {font:700 1.42em/1.16 Georgia,serif!important;color:#ffe1a2!important}
+ #game #win.full #page .log-detail .mq-ch {color:#ecce94;font-size:.97em}
+ #game #win.full #page .log-detail .mq-rw {display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;align-items:center;border:1px solid #916e41;border-radius:5px;padding:.8em;background:#21150c}
+ #game #win.full #page .log-detail .mq-rw small {width:100%;font-size:1em;color:#efd793}
+ #game #win.full #page .log-detail .mq-btns {display:grid!important;grid-template-columns:1fr!important;gap:.5em}
+ #game #win.full #page .log-detail .mq-btns .btn {width:100%!important;color:#fff3ce!important;background:linear-gradient(#b77c30,#653510)!important;font-size:1em!important}
+ #game #win.full #page .period-board {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--g);min-height:0}
+ #game #win.full #page .period-list {padding:var(--g) 1.6%;border:var(--edge);border-radius:6px;background:#0b0d17;display:flex;flex-direction:column;gap:clamp(3px,.48vmin,8px)}
+ #game #win.full #page .period-row {
+  flex:1 0 auto;min-height:calc(var(--act) + 6px);display:grid;align-items:center;gap:1%;grid-template-columns:42fr 12fr 27fr 16fr;
+  border:1px solid #947446;border-radius:5px;padding:2px .8% 2px 2%;background:var(--box)
+ }
+ #game #win.full #page .period-label {grid-area:1/1;min-width:0}
+ #game #win.full #page .period-label small {display:block}
+ #game #win.full #page .period-count {grid-area:1/2;display:flex;flex-wrap:wrap;align-items:center;gap:.3em;color:#e9c576;font-weight:700}
+ #game #win.full #page .period-count .med {height:1.5em;width:1.5em}
+ #game #win.full #page .period-reward {grid-area:1/3;justify-self:end;color:#ffcf70}
+ #game #win.full #page .period-row .chip,#game #win.full #page .period-prizes .chip {background:transparent!important;border:none!important;font:inherit!important;color:#f7ce84!important;white-space:normal!important;padding:.05em!important}
+ #game #win.full #page .period-action {grid-area:1/4;text-align:center}
+ #game #win.full #page .period-action button {min-height:var(--act)!important;min-width:44px!important;width:100%!important;height:auto!important;white-space:normal!important;padding:.1em!important;font-size:1em!important}
+ #game #win.full #page .period-row.ready {background:linear-gradient(#1a3032,#101e27);border-color:#5bc88b}
+ #game #win.full #page .period-row.ready .period-count {color:#9cf4ad}
+ #game #win.full #page .period-row.ready .btn,#game #win.full #page .period-chest:not(:disabled) {background:linear-gradient(#2c8552,#174732)!important;border-color:#83cd9c!important}
+ #game #win.full #page .period-row.done {color:#c6c4b7;border-color:#4b614d}
+ #game #win.full #page .period-summary {display:grid;grid-template-columns:1.3fr minmax(0,1fr) 20%;gap:1%;align-items:center;border:var(--edge);border-radius:6px;background:linear-gradient(#302417,#100c08);padding:var(--g) 1.5%;color:#ffda86}
+ #game #win.full #page .period-summary>div:first-child>span {display:block;color:#f1dcc0;font-size:max(10px,.85em)}
+ #game #win.full #page .period-prizes {display:flex;align-items:center;justify-content:end;flex-wrap:wrap;gap:.5em;font-size:max(11px,.95em)}
+ #game #win.full #page .period-chest {background:linear-gradient(#bd7f27,#754516);color:#fff3c7;width:100%;padding:0 .3em}
+ #game #win.full #page .period-chest svg {width:2em;max-height:2em}
+ #game #win.full #page .log-index.social-room {grid-template:repeat(2,minmax(0,1fr))/1fr 1fr;gap:var(--g)}
+ #game #win.full #page .log-section {background:#10151e;border:var(--edge);border-radius:5px;padding:0 var(--g)}
+ #game #win.full #page .log-section h3 {position:sticky;top:0;z-index:1;background:#171f2d;color:#ffda8a;margin:0;padding:.5em}
+ #game #win.full #page .log-section h3 small {font-size:.83em;color:#d0c7b2;margin-left:1em}
+ #game #win.full #page .log-row {width:100%;display:grid;grid-template-columns:1.8fr 1fr 23%;gap:.5em;align-items:center;min-height:var(--act);margin:.3em auto;text-align:left;background:var(--box);border:1px solid #63523b;border-radius:4px;font:inherit;color:#fff0d7}
+ #game #win.full #page .log-row b small {display:block;color:#efce98}
+ #game #win.full #page .log-row em {font-style:normal;text-align:right}
+ #game #win.full #page .log-progress {height:6px;background:#030714}
+ #game #win.full #page .log-progress i {display:block;height:100%;background:linear-gradient(#fec556,#945c21)}
+ #game #win.full #page .log-row.rdy .log-progress i {background:#55b875}
+ @media (max-height:480px) {
+  #game #win.full #page .social-room:is(.log-page,.log-index) {width:97%!important;margin:3px auto 4px!important;gap:3px}
+  #game #win.full #page .log-layout {grid-template-columns:1.8fr 1fr;gap:1%}
+  #game #win.full #page .log-detail {padding:8px;gap:.32em}
+  #game #win.full #page .log-detail h3 {font-size:1.12em!important}
+  #game #win.full #page .log-band {font-size:11px;gap:.5em}
+  #game #win.full #page .log-band span {display:none}
+  #game #win.full #page .log-band button {min-height:44px}
+  #game #win.full #page .period-summary {padding:2px 1%}
+  #game #win.full #page .period-prizes {gap:.3em}
+  #game #win.full #page .period-chest svg {max-width:1.55em}
+  #game #win.full #page .period-count .med {display:none}
+  #game #win.full #page .log-section h3 {font-size:1em}
+ }
+}
+@layer astra {
+ #game #win.full #page .log-detail .log-state {font-size:.95em;color:#8be197}
+ #game #win.full #page .log-detail.locked .log-state {color:#efb485}
+ #game #win.full #page .log-detail .mq-btns .btn:disabled {background:#38332b!important;color:#d7c9b0!important;opacity:1}
+ #game #win.full #page .log-detail .mq-btns .btn.green {background:linear-gradient(#dfa92a,#855618)!important}
+ #game #win.full #page .period-board {--act:max(44px,4.8vmin)}
+ #game #win.full #page .period-list {gap:max(3px,.36vmin);padding:.6vmin 1.4%}
+ #game #win.full #page .period-row {padding-block:1px;min-height:calc(var(--act) + 4px)}
+ #game #win.full #page .period-row.gift .period-count {flex-wrap:nowrap}
+ #game #win.full #page .period-row.gift svg {width:1.25em!important;height:1.25em!important}
+ #game #win.full #page .period-row.gift .period-count .med {display:none!important}
+ #game #win.full #page .period-chest:disabled {background:linear-gradient(#70552d,#382b18);color:#f3dbb0;opacity:1;cursor:default}
+ #game #win.full #page .period-action .btn.blue {background:linear-gradient(#383638,#201e22)!important}
+ #game #win.full #page .log-section h3 {display:flex;flex-wrap:wrap;gap:.25em .75em;align-items:baseline;text-transform:none!important;font:700 1.1em Georgia,serif!important}
+ #game #win.full #page .log-section h3 small {margin:0;font:400 max(10px,.85em) Georgia,serif!important}
+ @media (min-height:620px) {
+  #game #win.full #page .log-detail {font-size:1.13em;gap:1.1em}
+  #game #win.full #page .log-detail h3 {font-size:1.48em!important}
+  #game #win.full #page .log-detail .mq-rw {padding:1.15em}
+  #game #win.full #page .log-detail .mq-btns .btn {min-height:7vmin!important}
+ }
+ @media (max-height:480px) {
+  #game #win.full #page .log-detail .mq-rw {padding:.35em}
+  #game #win.full #page .log-detail .mq-rw small {width:auto}
+  #game #win.full #page .period-row {grid-template-columns:35fr 12fr 33fr 17fr}
+ }
+}
