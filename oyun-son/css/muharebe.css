@@ -1,0 +1,104 @@
+/* 09 · Baş üstü levhaları, dalga sayacı ve iki halkın ortak savaş kumandaları.
+   --lw ve --lh, dik tutulan telefonun da mantıksal oyun ölçüleridir. */
+@layer astra {
+ #game #battleUI {
+  --edge:max(3px,calc(.014 * var(--lh)));
+  --label:clamp(11px,min(1.45 * var(--lw) / 100,2.95 * var(--lh) / 100),24px);
+  --rail:clamp(44px,calc(var(--lh) * .096),96px);
+  --face:clamp(44px,calc(var(--lh) * .132),134px);
+  --plate:clamp(148px,calc(var(--lw) * .296),590px);
+ }
+ #game #battleUI #ystat {
+  width:var(--plate)!important;height:calc(var(--face) * 1.27)!important;
+  top:var(--edge)!important;left:calc(var(--sal,0px) + var(--edge))!important
+ }
+ #game #battleUI #ystat .yport {width:var(--face)!important}
+ #game #battleUI #ystat .ybars {height:70%!important;top:15%!important;left:30%!important;width:64%!important}
+ #game #battleUI #ystat .ynm {font:700 var(--label)/1.1 "Source Serif 4",Georgia,serif!important;overflow:hidden!important}
+ #game #battleUI #ystat .yb {width:93%!important;height:30%!important;min-height:11px!important}
+ #game #battleUI #ystat .yb.mp {width:88%!important}
+ #game #battleUI #ystat .yb b {font-size:max(11px,calc(var(--label) * .87))!important}
+ #game #battleUI #btgt:not([hidden]) {
+  position:absolute!important;inset:calc(var(--edge) * 2) calc(var(--sar,0px) + var(--edge)) auto auto!important;
+  display:flex!important;align-items:center!important;gap:1%!important;transform:none!important;
+  width:var(--plate)!important;height:var(--face)!important;padding:0 0 0 1%!important;
+  background:linear-gradient(100deg,#18161a,#3b3029 80%,#181417)!important;
+  border:2px ridge #b6956a!important;border-radius:6px 40px 40px 6px!important;
+  box-shadow:inset 0 0 0 2px #0d0a08,0 2px 5px #080403bd!important;overflow:visible!important
+ }
+ #game #battleUI #btgt .bt-info {
+  position:static!important;width:auto!important;flex:1;min-width:0;display:grid!important;
+  grid-template-columns:1fr auto;align-items:center;gap:1px 3px;transform:none!important;padding:0!important
+ }
+ #game #battleUI #btgt .bt-info :is(b,small) {
+  position:static!important;transform:none!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  font:600 var(--label)/1.14 "Source Serif 4",Georgia,serif!important;white-space:nowrap!important;
+  color:#ffdfaa!important;text-transform:none!important;text-align:center!important;letter-spacing:0!important
+ }
+ #game #battleUI #btgt .bt-info small {font-size:max(11px,calc(.85 * var(--label)))!important;grid-column:2;grid-row:1}
+ #game #battleUI #btgt .bt-bar {
+  position:relative!important;inset:auto!important;transform:none!important;
+  grid-column:1/-1;grid-row:2;width:100%!important;height:max(13px,calc(var(--face) * .26))!important
+ }
+ #game #battleUI #btgt .bt-port {
+  position:relative!important;inset:auto!important;flex:none;transform:none!important;
+  width:var(--face)!important;height:var(--face)!important;border-radius:50%!important;
+  overflow:hidden!important;background:#1b1110!important;box-shadow:0 0 0 2px #89715b!important
+ }
+ #game #battleUI #btgt .bt-port img:not(.wolf-face) {
+  position:absolute!important;inset:7%!important;width:86%!important;height:86%!important;
+  object-fit:contain!important;transform:none!important;background:none!important;border:none!important
+ }
+ #game #battleUI:not(.bossf) #bwave {
+  top:calc(2 * var(--edge))!important;left:48.5%!important;transform:translateX(-50%)!important;
+  width:20%!important;min-width:0!important;max-width:none!important;height:max(35px,calc(var(--lh) * .1))!important;
+  padding:0!important;background:linear-gradient(#221711,#472c20,#211511)!important;
+  box-shadow:inset 0 0 0 2px #181012,inset 0 0 0 3px #86674c,0 2px 6px #000b!important;
+  border:2px ridge #d6b06f!important;border-radius:8px!important
+ }
+ #game #battleUI:not(.bossf) #bwave .bw-big {text-transform:uppercase!important;letter-spacing:.01em!important;font:700 max(12px,calc(var(--label) * 1.28))/1 "Source Serif 4",Georgia,serif!important;color:#ffdda2!important}
+ #game #battleUI:not(.bossf) #bctl {left:59%!important;top:var(--edge)!important;transform:none!important}
+ #game #battleUI .oto-tip {max-width:min(42%,290px)!important;font-size:var(--label)!important;top:auto!important;bottom:calc(var(--rail) + 27px)!important}
+ #game #overlay .hud.unit-sign {
+  width:clamp(85px,calc(.129 * var(--lw)),207px)!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px!important;
+  padding:0!important;margin:0!important;scale:1!important;zoom:1!important;background:none!important;
+  border:none!important;box-shadow:none!important;overflow:visible!important
+ }
+ #game #overlay .hud.unit-sign .nm {
+  position:static!important;display:block!important;max-width:130%!important;min-width:0!important;
+  white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important;
+  font:600 clamp(11px,calc(.0135 * var(--lw)),21px)/1.13 "Source Serif 4",Georgia,serif!important;
+  color:#ffe5b3!important;text-shadow:0 1px 2px #000,0 0 4px #000,1px 0 #120908,-1px 0 #120908!important;
+  padding:0 2px!important;transform:none!important;background:none!important
+ }
+ #game #overlay .hud.unit-sign .nm {letter-spacing:0!important}
+ @media(max-width:760px) and (orientation:landscape), (max-height:760px) and (orientation:portrait) {
+  #game #overlay .hud.unit-sign .unit-level {display:none!important}
+ }
+ #game #overlay .hud.unit-sign .lv {display:none!important}
+ #game #overlay .hud.unit-sign .bars {position:relative!important;inset:auto!important;width:100%!important;margin:0!important;padding:0!important;transform:none!important;height:auto!important}
+ #game #overlay .hud.unit-sign .hp {
+  display:block!important;position:relative!important;inset:auto!important;overflow:hidden!important;
+  height:clamp(13px,calc(.029 * var(--lh)),29px)!important;width:100%!important;
+  border:1px solid #a78557!important;box-shadow:0 1px 2px black!important;border-radius:6px!important;
+  background:#231416!important;transform:none!important;clip-path:none!important
+ }
+ #game #overlay .hud.unit-sign .hp div {height:100%!important;background:var(--a-bar_fill_hp_pure_480x26,linear-gradient(#ee6751,#8e100c)) left center/cover no-repeat!important}
+ #game #overlay .hud.unit-sign .unit-hp {
+  position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(11px,calc(.012 * var(--lw)),19px)/1 Georgia,serif;
+  color:#fff6e3;text-shadow:0 1px 2px #120600;z-index:2
+ }
+ #game #overlay .hud.unit-sign :is(.mp,.tm) {height:2px!important;margin:0!important;border:0!important}
+ #game #overlay .hud.unit-sign:is(.targetable,.ally)::after {
+  content:'';display:block;position:absolute;inset:50% 0 auto;transform:translateY(-50%);
+  min-height:44px;width:100%;pointer-events:auto;background:transparent
+ }
+ #game #battleUI #skills .skill.sel {outline:1px solid #ffe496!important;outline-offset:-2px}
+ #game #battleUI #bwho:not(:empty) {
+  font:500 var(--label)/1.12 "Source Serif 4",Georgia,serif!important;letter-spacing:0!important;
+  color:#f5dab3!important;background:linear-gradient(#33261cfa,#110d0bf5)!important;
+  border:1px solid #ad8c58!important;border-radius:6px!important;text-shadow:0 1px 2px #000!important
+ }
+ #game #battleUI #bwho span {color:#f9e1bf!important}
+}

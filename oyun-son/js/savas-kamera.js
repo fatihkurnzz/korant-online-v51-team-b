@@ -36,11 +36,11 @@ function measureSafe() {
   const gbr = e => { const r = e.getBoundingClientRect(); return rot ? { left: r.top, top: iw - r.right, right: r.bottom, bottom: iw - r.left, width: r.height, height: r.width } : r; };
   let top = 0.10 * H, bot = 0.82 * H;
   const box = s => { const e = document.querySelector(s); if (!e || e.hidden || !e.offsetParent && getComputedStyle(e).position !== 'fixed') return null; const r = gbr(e); return r.width && r.height ? r : null; };
-  // üst: köşe kartları (#bp/#btgt) orta alanı kapatmadığından en çok %12; orta boss çubuğu (#bboss) görünürse tam alt kenarı (en çok %34)
+  // üst: köşe kartları (#bp/#btgt) orta alanı kapatmadığından birim levhasına alan bırakır; orta boss çubuğu (#bboss) görünürse tam alt kenarı (en çok %34)
   for (const e of document.querySelectorAll('#battleUI > *')) {
     if (e.hidden || e.id === 'skills' || e.id === 'bwho') continue;
     const r = gbr(e); if (!r.width || !r.height || getComputedStyle(e).visibility === 'hidden') continue;
-    if (r.top < H * 0.12 && r.bottom < H * 0.4 && r.width < W * 0.6) top = Math.max(top, Math.min(r.bottom, H * 0.12));
+    if (r.top < H * 0.12 && r.bottom < H * 0.4 && r.width < W * 0.6) top = Math.max(top, Math.min(r.bottom + 12, H * 0.22));
     // B3 O-1: boss can çubuğu (#bboss) üst ortada ama %12'nin altından başlar; kadraja girmezse kahramanın çubuğu onun altına
     // itilip (combat.js hudAyir) yüzünü örtüyordu. Görünürse üst sınır onun alt kenarıdır (en çok %34).
     else if (e.id === 'bboss' && r.top < H * 0.3) top = Math.max(top, Math.min(r.bottom, H * 0.34));
@@ -189,6 +189,9 @@ function damp(cur, goal, vel, st, dt) {
 export function step(dt) {
   if (!K.on || !(dt > 0)) return;
   dt = Math.min(dt, 0.1);
+  // Döndürülmüş telefon ve yeniden boyutlandırma için kadrajı mantıksal boyutlarla yenile.
+  const rotated = document.documentElement.classList.contains('rot');
+  if (K.safe && (K.safe.W !== (rotated ? innerHeight : innerWidth) || K.safe.H !== (rotated ? innerWidth : innerHeight))) settle(true);
   // B3 O-1: boss can çubuğu (#bboss) savaş kurulduktan sonra açılır/kapanır; güvenli alan değişince taban kadraj yenilenir
   { const b = document.getElementById('bboss'), on = !!b && !b.hidden; if (on !== K.bbos) { K.bbos = on; if (K.actors && K.safe) { const r = computeIdle(); if (K.state === 'IDLE' || K.state === 'RECOMPOSE' || K.state === 'RECOVER') go(r.pos, r.look, DUR.recompose, 'RECOMPOSE'); else if (K.state === 'ESTABLISH') go(r.pos, r.look, DUR.establish * 0.6, 'ESTABLISH'); } } }
   damp(K.pos, K.gPos, K.vp, K.st, dt); damp(K.look, K.gLook, K.vl, K.st, dt);

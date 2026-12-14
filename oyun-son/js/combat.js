@@ -54,7 +54,8 @@ function otoHint() {
   if (!OTO.ok() || n >= 3 || TUTLOCK.pot() || TUTLOCK.hold()) return;
   try { localStorage.setItem(OTO_HINT, String(n + 1)); } catch { }
   document.querySelector('.oto-tip')?.remove();
-  const t = document.createElement('div'); t.className = 'oto-tip'; t.innerHTML = '<b>Otomatik</b> açık! Dokunursan savaşı senin yerine oynar; istediğin an kapatırsın.';
+  const t = document.createElement('div'); t.className = 'oto-tip';
+  t.innerHTML = ui.auto ? '<b>Otomatik savaş açık.</b> Kapatmak için dokun.' : 'Savaşı otomatiğe almak için <b>Otomatik</b> düğmesine dokun.';
   // P33 (Gemini N5-01): ipucu 3 sn sonra kendiliğinden, dokununca hemen kapanır (önce 7 sn düğmelerin önünde kalıyordu)
   const kapa = () => { t.remove(); $('#bauto')?.classList.remove('tut-pulse'); };
   t.addEventListener('pointerdown', kapa, { once: true });
@@ -120,11 +121,40 @@ const BOSS_ESCORT = {
   1: [[2.85, 1.75]],
   2: [[3.20, 0.95], [0.55, 3.15]],
 };
-// Birimin sahadaki yeri (yalnız konum; place ve kameranın ilk dalga kestirimi kullanır)
+// Bir savaşın tüm birlikleri aynı saydam zemini paylaşır. Renk ve parlaklık sıraya bağlıdır.
+let seal;
+function unitSeal() {
+  if (seal) return seal;
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 384;
+  const c = tile.getContext('2d');
+  c.translate(192,192);
+  c.strokeStyle = c.fillStyle = '#fff';
+  c.shadowColor = '#fff';
+  c.shadowBlur = 6;
+  for (const [radius,width] of [[134,2],[147,5],[158,2]]) {
+    c.lineWidth = width;
+    c.beginPath(); c.arc(0,0,radius,0,Math.PI*2); c.stroke();
+  }
+  c.shadowBlur = 2;
+  for (let i=0;i<48;i++) {
+    c.rotate(Math.PI/24);
+    if (i%6) { c.fillRect(-1,138,2,i%3 ? 5 : 17); continue; }
+    c.beginPath(); c.moveTo(0,118); c.lineTo(13,147); c.lineTo(0,179); c.lineTo(-13,147);
+    c.closePath(); c.lineWidth=4; c.stroke(); c.fillRect(-4,143,8,8);
+  }
+  seal = new THREE.CanvasTexture(tile);
+  return seal;
+}
+
+// Yerleşim ve kamera öngörüsü aynı görsel koordinatları kullanır.
 function spot(u, n, idx = u.slot, hasBoss = false) {
   const big = u.boss && u.side !== 'A', mon = !!u.mon;
   const EF = hasBoss && !big && u.side !== 'A' ? BOSS_ESCORT[n] : null;
   const F = EF || FORM[n], i = Math.min(Math.max(0, idx | 0), n - 1), kz = Math.min(1, (view.w / view.h / 2.17) ** 1.4); // B3 T8 (G2, yalnız görünüm): dar ekranda (667×375) iki taraf merkeze daha yakın → düşman kenardan taşmaz
+  // Çiftli dalgada uzaktaki yaratığı iç hatta al. İki hedef de ayrı seçilebilir.
+  if (!hasBoss && !big && !mon && u.side === 'B' && u.mob && n === 2)
+    return i ? { x: -0.48, z: -1.92 * kz } : { x: 2.44, z: -5.45 * kz };
   const yay = !EF && n > 1 ? DD_SAVAS_GORUNUM.formYay : 1;
   const bx = F ? F[0][0] + (F[i][0] - F[0][0]) * yay : ((n - 1) / 2 - i) * 1.4 * yay;
   const bz = F ? (F[0][1] + (F[i][1] - F[0][1]) * yay) * (hasBoss && !EF && !big && u.side !== 'A' ? 0.78 : 1) : 3.4;
@@ -199,13 +229,13 @@ const sayiB = n => n.toLocaleString(document.documentElement.lang === 'en' ? 'en
 function hudAyir(list) {
   list.sort((p, q) => q.py - p.py);
   const yer = [];
-  if (++engelN % 30 === 1) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null;
+  if (++engelN % 30 === 1 || list.some(a => a.hudView !== view.w)) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null;
     // B3 T8 (G2, yalnız görünüm): üst HUD panelleri (oyuncu çerçevesi, hedef çerçevesi, dalga bandı, çıkış) dünya üstü çubuklar için ek engel → baş üstü rozet/can çubuğu panelin altına iner
     ustEngel = Math.abs(innerWidth - view.w) < 2 ? ['ystat', 'btgt', 'bwave', 'bctl'].map(id => document.getElementById(id)).filter(e => e && !e.hidden && e.offsetParent !== null).map(e => e.getBoundingClientRect()).filter(r => r.width && r.top < innerHeight * 0.3) : []; }
   const cak = (px, hw, y, hh, b) => Math.abs(b.px - px) < (b.hw + hw) / 2 + 4 && y > b.y - b.hh - 7 && y - hh < b.y + 7;
   const eng = (px, hw, y, hh) => engel && Math.abs(px - (engel.left + engel.right) / 2) < engel.width / 2 + hw / 2 && y - hh < engel.bottom + 2 && y > engel.top - 2;
   for (const a of list) {
-    if (!a.hw || ++a.hudOlc % 90 === 0) { a.hw = a.hud.offsetWidth || 90; a.hh = a.hud.offsetHeight || 20; a.hudOlc = a.hudOlc || 1; } // ölçü ara sıra (yerleşim zorlamasın)
+    if (!a.hw || a.hudView !== view.w || ++a.hudOlc % 90 === 0) { a.hudView = view.w; a.hw = a.hud.offsetWidth || 90; a.hh = a.hud.offsetHeight || 20; a.hudOlc = a.hudOlc || 1; } // ölçü ara sıra (yerleşim zorlamasın)
     let y = a.py;
     for (let n = 0; n < 8; n++) {
       // P33 (Gemini N5-01): komşu can çubukları arasında en az 7 px dikey boşluk (önce 2–3 px idi)
@@ -367,12 +397,23 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
     if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
+    a.ring.geometry.dispose();
+    a.ring.geometry = new THREE.PlaneGeometry(1.76,1.76).rotateX(-Math.PI / 2);
+    a.ring.material.map = unitSeal();
+    a.ring.material.depthWrite = false;
     a.hitbox.scale.setScalar(Math.max(1, 1.1 / a.char.scale)); // küçük yaratıkların dokunma alanı da yeterince büyük kalsın
     a.unit = u; a.home = new THREE.Vector3(x, 0.1, z); a.face = face; a.shown = u.hp; a.hold = { t: Math.random() * 0.16 };
     const hud = a.hud = document.createElement('div');
     hud.className = 'hud ' + u.side + (u.boss || u.captain || mon ? ' boss' : '') + (mon ? ' mon' : '') + (big ? ' big' : '');
-    hud.innerHTML = `${u.boss || u.captain || mon ? `<b class="nm">${escH(u.name)}</b>` : ''}<i class="lv">${u.lvl}</i><div class="bars"><div class="hp"><b class="tr"></b><div></div></div>${u.maxMp > 0 ? '<div class="mp"><div></div></div>' : ''}<div class="tm"><div></div></div><div class="sts"></div></div>`;
+    const compact = !big && !mon && n <= 2 && !hasBoss;
+    if (compact) hud.classList.add('unit-sign');
+    hud.innerHTML = `${compact || u.boss || u.captain || mon ? `<b class="nm">${escH(u.name)}${compact && u.side !== 'A' ? '<span class="unit-level"> · Sv. ' + u.lvl + '</span>' : ''}</b>` : ''}<i class="lv">${u.lvl}</i><div class="bars"><div class="hp"><b class="tr"></b><div></div></div>${u.maxMp > 0 ? '<div class="mp"><div></div></div>' : ''}<div class="tm"><div></div></div><div class="sts"></div></div>`;
     a.hpEl = hud.querySelector('.hp div'); a.trEl = hud.querySelector('.hp .tr'); a.tmEl = hud.querySelector('.tm div'); a.stEl = hud.querySelector('.sts'); a.mpEl = hud.querySelector('.mp div'); a.shownMp = u.mp;
+    if (compact) {
+      a.hpLabel = document.createElement('span');
+      a.hpLabel.className = 'unit-hp';
+      a.hpEl.after(a.hpLabel);
+    }
     hud.onclick = () => tapUnit(a);
     overlay.appendChild(hud);
     a.char.combatTarget = 1;
@@ -436,6 +477,7 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
     a.stEl.innerHTML = a.unit.st.map(x => `<i class="${STATUS[x.s].good ? '' : 'bad'}" title="${STATUS[x.s].name}">${r4Url('durum:'+x.s) ? '<img width="18" height="18" src="'+r4Url('durum:'+x.s)+'" alt="'+STATUS[x.s].name+'">' : STATUS[x.s].icon}</i>`).join('');
   }
 
+  const calm = document.documentElement.matches('.motion-less,.a-nofl') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   let firstA = null;
   setUpdater(dt => {
     KAM.step(dt);
@@ -447,6 +489,10 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       const p = projectTo(a.char.headTo(hv)); a.px = Math.round(p.x * 2) / 2; a.py = Math.round(p.y * 2) / 2; // yazımı hudAyir'den sonra (P26 N2)
       const op = a.shown <= 0 && a.char.dead ? 0 : 1, hp = Math.round(1000 * Math.max(0, a.shown) / u.maxHp) / 10, tm = Math.round(Math.min(100, u.tm / 10));
       if (op !== a.hop) { a.hop = op; a.hud.style.opacity = op; }
+      if (a.hpLabel && a.lastLife !== a.shown) {
+        a.lastLife = a.shown;
+        a.hpLabel.textContent = sayiB(Math.round(Math.max(0, a.shown))) + ' / ' + sayiB(u.maxHp);
+      }
       if (hp !== a.hhp) { a.hhp = hp; a.hpEl.style.width = hp + '%'; a.trEl.style.width = hp + '%'; a.hud.classList.toggle('low', hp < 30); }
       if (tm !== a.htm) { a.htm = tm; a.tmEl.style.width = tm + '%'; }
       if (a.mpEl) { const mp = Math.round(1000 * Math.max(0, a.shownMp) / u.maxMp) / 10; if (mp !== a.hmp) { a.hmp = mp; a.mpEl.style.width = mp + '%'; } }
@@ -459,14 +505,14 @@ export function runBattle({ setup, env, title, auto = false, timer = 0, onDone, 
       a.hud.classList.toggle('ally', targetable && u.side === 'A');
       const active = ui.active === u.id && u.alive;
       a.ring.material.color.set(active ? 0xffd36a : u.side === 'A' ? 0x6dff8a : 0xff3a2a);
-      a.ring.material.opacity = active ? 0.62 : targetable ? 0.5 + Math.sin(performance.now() / 150) * 0.35 : 0;
-      a.ring.rotation.y += 0.01;
+      a.ring.material.opacity = active ? 0.94 : targetable ? (calm ? 0.8 : 0.78 + Math.sin(performance.now() / 330) * 0.15) : 0;
+      if (!calm && active) a.ring.rotation.y += dt * 0.27;
     }
     const gor = []; for (const a of actors.values()) if (!a.gone && a.hop !== 0) gor.push(a);
     hudAyir(gor);
     for (const a of actors.values()) {
       if (a.gone) continue;
-      const hx = Math.min(innerWidth - (a.hw || 90) / 2 - 4, Math.max((a.hw || 90) / 2 + 4, a.px)), hy = a.y ?? a.py; a.y = undefined; // B3 T9 (B): çubuk ekran içinde (girişte sağ kenarda kesilmez)
+      const hx = Math.min(view.w - (a.hw || 90) / 2 - 4, Math.max((a.hw || 90) / 2 + 4, a.px)), hy = a.y ?? a.py; a.y = undefined; // B3 T9 (B): çubuk ekran içinde (girişte sağ kenarda kesilmez)
       if (hx !== a.hx || hy !== a.hy) { a.hx = hx; a.hy = hy; a.hud.style.transform = `translate(${hx}px, ${hy}px) translate(-50%,-100%)`; }
     }
   });
