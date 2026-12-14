@@ -202,23 +202,25 @@
   #game #win[data-scr=ayarlar]>.frame {
    right:max(8.69cqw,var(--sar,0px))!important;padding-bottom:5.778cqh!important;
    --metal:#be9b52;--round:.61cqw;--help:1cqw;
-   background:linear-gradient(135deg,#10111a,#0c0e14 70%)!important
+   background:linear-gradient(180deg,#14171f,#0c0e14)!important
   }
   #game #win[data-scr=ayarlar] .wbody {grid-template-rows:max(44px,5.667cqh) minmax(0,1fr)!important;gap:4cqh!important}
-  #game #win[data-scr=ayarlar] nav.tabs {gap:.6875cqw!important;padding-right:.25cqw!important}
+  #game #win[data-scr=ayarlar] nav.tabs {gap:.6875cqw!important;padding-right:.31cqw!important}
   #game #win[data-scr=ayarlar] .aypage.ay-gfx {grid-template-rows:minmax(0,1fr) 6.778cqh!important}
-  #game #win[data-scr=ayarlar] .dial-actions {gap:1.4375cqw;grid-template-columns:297fr 267fr 257fr 337fr}
-  #game #win[data-scr=ayarlar] .dial-options .row {padding-inline:1.6cqw 1.5cqw!important}
-  #game #win[data-scr=ayarlar] .dial-options .aytog {width:10.69cqw!important}
-  #game #win[data-scr=ayarlar] .dial-context {background:linear-gradient(104deg,#15161b,#0d1216);gap:1.9cqw}
+  #game #win[data-scr=ayarlar] .dial-actions {gap:1.4375cqw;grid-template-columns:297fr 267fr 257fr 343fr}
+  #game #win[data-scr=ayarlar] .dial-options .row {padding-inline:1.6cqw 1.52cqw!important}
+  #game #win[data-scr=ayarlar] .dial-options .aytog {width:10.72cqw!important}
+  #game #win[data-scr=ayarlar] .dial-context {background:linear-gradient(104deg,#15161b,#0d1216);gap:1.55cqw}
   #game #win[data-scr=ayarlar] .dial-context>strong {font-size:2.2cqw}
   #game #win[data-scr=ayarlar] .dial-context>span {font:500 1.75cqw/1.2 Arial;color:#d5b787}
   #game #win[data-scr=ayarlar] .dial-context aside {top:17.5%;left:2.3%;font-size:2.12cqw;gap:5.1cqh}
   #game #win[data-scr=ayarlar] .dial-context aside svg {width:3.25cqw;height:3.25cqw}
-  #game #win[data-scr=ayarlar]>.scrim {background:linear-gradient(105deg,#14151cfa,#0d0e14ef)!important}
+  #game #win[data-scr=ayarlar]>.scrim {background:linear-gradient(105deg,#13181afc,#151b1dfc)!important}
+  #game #win[data-scr=ayarlar] .dial-options .row .grow>.mut {font-size:max(12px,.96cqw)!important}
+  #game #win[data-scr=ayarlar] .dial-options .row {--fill:linear-gradient(#1d202c,#12131c)}
   #game #win[data-scr=ayarlar] .dial-context::after {
-   content:"";display:block;position:absolute;inset:16.2% 1.4% 2% auto;width:10%;
-   background:repeating-linear-gradient(transparent 0 7.4cqh,#625232 7.4cqh 7.55cqh,transparent 7.55cqh 10cqh);
+   content:"";display:block;position:absolute;inset:16.22% 1.4% 4.55% auto;width:10%;
+   background:repeating-linear-gradient(#987346 0 .15cqh,#283339 .15cqh,#192323 7.4cqh,#87643f 7.4cqh 7.58cqh,transparent 7.58cqh 9.84cqh);
    border-right:1px solid #857149;opacity:.68
   }
  }
