@@ -598,11 +598,7 @@
   #game #battleUI.grove-fight #bctl2 #bauto:not([hidden]) {
    display:flex!important;align-items:center!important;justify-content:center!important;gap:.55em!important
   }
-  #game #battleUI.grove-fight #bctl2 #bauto[aria-pressed=true]::before {
-   content:""!important;display:block!important;position:static!important;flex:none;
-   width:.68em!important;height:.36em!important;transform:rotate(-45deg)!important;
-   background:none!important;border:solid #deffcd!important;border-width:0 0 2px 2px!important
-  }
+
  }
 }
 

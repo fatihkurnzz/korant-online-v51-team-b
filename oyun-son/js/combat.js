@@ -252,13 +252,17 @@ const sayiB = n => n.toLocaleString(document.documentElement.lang === 'en' ? 'en
 function hudAyir(list) {
   list.sort((p, q) => Number(!!q.unit.mon) - Number(!!p.unit.mon) || q.py - p.py);
   const yer = [];
-  if (++engelN % 30 === 1 || list.some(a => a.hudView !== view.w)) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null;
+  if (++engelN % 30 === 1 || list.some(a => a.hudView !== view.w || a.hudHeight !== view.h)) { const b = document.getElementById('bboss'), r = b && !b.hidden && Math.abs(innerWidth - view.w) < 2 ? b.getBoundingClientRect() : null; engel = r && r.width ? r : null;
     // B3 T8 (G2, yalnız görünüm): üst HUD panelleri (oyuncu çerçevesi, hedef çerçevesi, dalga bandı, çıkış) dünya üstü çubuklar için ek engel → baş üstü rozet/can çubuğu panelin altına iner
     ustEngel = Math.abs(innerWidth - view.w) < 2 ? ['ystat', 'btgt', 'bwave', 'bctl', 'bdwbar'].map(id => document.getElementById(id)).filter(e => e && !e.hidden && e.offsetParent !== null).map(e => e.getBoundingClientRect()).filter(r => r.width && r.top < innerHeight * 0.3) : []; }
   const cak = (px, hw, y, hh, b) => Math.abs(b.px - px) < (b.hw + hw) / 2 + 4 && y > b.y - b.hh - 7 && y - hh < b.y + 7;
   const eng = (px, hw, y, hh) => engel && Math.abs(px - (engel.left + engel.right) / 2) < engel.width / 2 + hw / 2 && y - hh < engel.bottom + 2 && y > engel.top - 2;
   for (const a of list) {
-    if (!a.hw || a.hudView !== view.w || ++a.hudOlc % 90 === 0) { a.hudView = view.w; a.hw = a.hud.offsetWidth || 90; a.hh = a.hud.offsetHeight || 20; a.hudOlc = a.hudOlc || 1; } // ölçü ara sıra (yerleşim zorlamasın)
+    if (!a.hw || a.hudView !== view.w || a.hudHeight !== view.h || ++a.hudOlc % 90 === 0) { a.hudView = view.w; a.hudHeight = view.h; a.hw = a.hud.offsetWidth || 90; a.hh = a.hud.offsetHeight || 20; a.hudOlc = a.hudOlc || 1; } // ölçü ara sıra (yerleşim zorlamasın)
+    // Çarpışmayı ekranda çizilecek merkezle hesapla. Yaklaşma sırasında
+    // rakibin rozeti diğer savaşçının yüzüne denk gelirse dış kenara kaydır.
+    const edge = a.hw / 2 + 4;
+    a.px = Math.max(edge, Math.min(view.w - edge, a.px));
     let y = a.py;
     for (let n = 0; n < 8; n++) {
       // P33 (Gemini N5-01): komşu can çubukları arasında en az 7 px dikey boşluk (önce 2–3 px idi)
@@ -274,6 +278,26 @@ function hudAyir(list) {
       const c = yer.find(b => cak(a.px, a.hw, y, a.hh, b));
       if (!c) break;
       y = c.y + a.hh + 8;
+    }
+    if (!a.unit.mon && list.length <= 6) {
+      const coveredHead = (x, bottom) => list.find(b =>
+        bottom > b.py + 5 && bottom - a.hh < b.py + view.h * .16 &&
+        Math.abs(b.headX - x) < edge + view.h * .044);
+      const blocker = coveredHead(a.px, y);
+      if (blocker) {
+        const dir = a.unit.side === 'A' ? -1 : 1;
+        const step = edge + view.h * .044 + 1;
+        for (const pos of [blocker.headX + dir * step, blocker.headX - dir * step, a.px + dir * step, a.px - dir * step]) {
+          const x = Math.round(pos);
+          if (Math.abs(x - a.px) > a.hw * 1.35) continue;
+          if (x < edge || x > view.w - edge) continue;
+          const bottom = Math.max(a.hh + 4, a.py);
+          if (coveredHead(x, bottom) || eng(x, a.hw, bottom, a.hh)) continue;
+          if (ustEngel.some(r => x + edge > r.left && x - edge < r.right && bottom - a.hh < r.bottom + 3)) continue;
+          if (yer.some(b => cak(x, a.hw, bottom, a.hh, b))) continue;
+          a.px = x; y = bottom; break;
+        }
+      }
     }
     a.y = y; yer.push(a);
   }
@@ -486,6 +510,8 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
       a.hpEl.after(a.hpLabel);
     }
     hud.onclick = () => tapUnit(a);
+    // Yeni dalga yüklenirken ilk konum güncellemesine kadar sol üstte görünmesin.
+    hud.style.opacity = '0';
     overlay.appendChild(hud);
     a.char.combatTarget = 1;
     actors.set(u.id, a);
@@ -563,7 +589,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
       const u = a.unit;
       if (a.gone) continue;
       // gösterge yalnızca değiştiğinde yazılır (kare başına biçem hesabı ve metin üretimi azalır)
-      const p = projectTo(a.char.headTo(hv)); a.px = Math.round(p.x * 2) / 2; a.py = Math.round(p.y * 2) / 2; // yazımı hudAyir'den sonra (P26 N2)
+      const p = projectTo(a.char.headTo(hv)); a.headX = a.px = Math.round(p.x * 2) / 2; a.py = Math.round(p.y * 2) / 2; // yazımı hudAyir'den sonra (P26 N2)
       const op = a.shown <= 0 && a.char.dead ? 0 : 1, hp = Math.round(1000 * Math.max(0, a.shown) / u.maxHp) / 10, tm = Math.round(Math.min(100, u.tm / 10));
       if (op !== a.hop) { a.hop = op; a.hud.style.opacity = op; }
       if (a.hpLabel && a.lastLife !== a.shown) {
@@ -591,7 +617,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     hudAyir(gor);
     for (const a of actors.values()) {
       if (a.gone) continue;
-      const hx = Math.min(view.w - (a.hw || 90) / 2 - 4, Math.max((a.hw || 90) / 2 + 4, a.px)), hy = a.y ?? a.py; a.y = undefined; // B3 T9 (B): çubuk ekran içinde (girişte sağ kenarda kesilmez)
+      const hx = a.px, hy = a.y ?? a.py; a.y = undefined; // B3 T9 (B): çubuk ekran içinde (girişte sağ kenarda kesilmez)
       if (hx !== a.hx || hy !== a.hy) { a.hx = hx; a.hy = hy; a.hud.style.transform = `translate(${hx}px, ${hy}px) translate(-50%,-100%)`; }
     }
   });
@@ -1150,7 +1176,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   })();
 }
 
-// Hızlandırma (2x/3x) yalnız OTO açıkken (kullanıcı 19 Kas); OTO kapanınca hız 1x'e döner (erişilebilirlik yavaşlatması korunur)
+// Hızlandırma desteklenen savaşlarda otomatik seçimden bağımsızdır.
 const baseSpeed = () => (A11Y.speed < 1 ? A11Y.speed : 1);
 // Birincil Saldır/Kullan düğmesi (22 Kas): sıra oyuncudayken açık; OTO açıkken de basılabilir (yapay zekâdan önce davranır)
 function prim(on, label) { const b = document.getElementById('bprim'); if (!b) return; b.disabled = !on; if (label) b.textContent = label; }
@@ -1159,6 +1185,7 @@ function renderButtons() {
   if (ui.fast === false && ui.speed > 1) { ui.speed = baseSpeed(); clock.scale = ui.speed; } // 22 Kas (kullanıcı): hız OTO kapalıyken de 1x→2x→3x→1x döner
   const autoButton = $('#bauto');
   autoButton.hidden = !OTO.ok();
+  autoButton.title = ui.auto ? 'Otomatik savaş açık' : 'Otomatik savaş kapalı';
   autoButton.classList.toggle('on', ui.auto);
   autoButton.setAttribute('aria-pressed', String(!!ui.auto));
   const pot = $('#bapot');
@@ -1171,7 +1198,8 @@ function renderButtons() {
   }
   const speed = $('#bspeed');
   speed.title = ui.fast === false ? 'Bu savaşta hız sabit' : 'Savaş hızı';
-  speed.setAttribute('aria-label', `Savaş hızı ${ui.speed}x`);
+  speed.setAttribute('aria-label', `${speed.title} · ${ui.speed}x`);
+  speed.classList.toggle('accelerated', ui.speed > 1);
   speed.textContent = `${ui.speed}x`;
   speed.classList.toggle('off', ui.fast === false);
 }
