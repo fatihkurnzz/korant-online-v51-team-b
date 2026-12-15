@@ -1,11 +1,13 @@
 # Korant V51 grafik uygulama kararları
 
-14 Aralık 2026 tarihli kullanıcı kararları önceki tasarım görsellerindeki çelişen öğelerin önündedir.
+Güncel kullanıcı kararları, önceki görsellerdeki çelişen öğelerin önündedir.
 
 - Yerel kayıtla devam edilir. Giriş, şifre ve hesap açma ekranları gösterilmez. Çevrimiçi işlevler ertelendi. Sunucu ve eski kayıtlar korunur.
-- Türkçe tasarla ve test et. Mevcut dil desteğini koru. VS hazırlığı, savaş sahnesi, savaş HUD’u, animasyonlar ve efektlerde yüzde 70 onaylı tasarım ve yüzde 30 özgün tasarım payı hedefle. Diğer alanlarda hedef yüzde 85 ve yüzde 15. Özgün katkıyı SSIM farkından hesaplama. Önceki turdan kabul taşıma.
+- Türkçe tasarla ve test et. Mevcut dil desteğini koru. Tüm ekranlarda %65 referans ve %35 özgün tasarım payı hedefle. Özgün katkıyı SSIM farkından hesaplama.
 - Karakter oluşturmada her iki halk, tüm sınıflar ve cinsiyetler için yüz seçimi kaldırıldı. Yüz galerisi, yüz tipi ve ileri/geri yüz okları geri getirilmez. Yeni karakterde mevcut oyunun sınıfa, halka ve cinsiyete göre belirlediği varsayılan yüz kullanılır. Saç, sakal ve renkler kullanılabilir. Önceden kaydedilmiş görünüşlere ve diğer ekranlardaki portrelere dokunulmaz.
 - Dört savaşçı için B tam boy ve B sınıf portreleri geçerlidir. 05 ve R004 üzerindeki eski savaşçılara dönülmez. Ekran farkları ölçümden maskelenmez.
-- Her ekran aynı durumdaki gerçek referansla yan yana incelenir. Her HUD bileşeni ayrı değerlendirilir. Maskesiz SSIM, görsel kalite ve görünür REV04 hedefleri savaşta 0,70, 70/100 ve yüzde 70, diğer ekranlarda 0,85, 85/100 ve yüzde 85. Başkentteki savaş düğmesi başkent kapsamındadır.
-- Tüm nicel ölçütlerde yüzde ve puanlar için en çok 2 puan, SSIM için 0,02, diğer ölçüler için hedefin en çok yüzde 2’si kadar sapma kabul edilir. Ham ölçümü koru ve toleransla geçenleri ayır. İşlev kusuru, eksik kanıt veya tolerans dışı ölçüm varsa kabul açık kalır.
+- Açılır pencerelerde canlı sahneyi karartma veya değiştirme. Sol üstte plakasız altın başlık, sağ üstte ortak X kullan. Boşluğa dokunma ve X güvenli kapatır. Girilen mekânlar ayrı sahnelerdir.
+- Görsel kalite tabanı 80/100. Yerleşim 25, sahne 15, malzeme 15, tipografi 10, halk kimliği 5, premium hissi 15 ve oyun genelinde tutarlılık 15 puan. Sırıtan katmanları, taşmaları ve işlev hatalarını gider.
+- Aynı durumdaki referansla yan yana incele. Karşılaştırılabilir ekranlarda ve HUD bileşenlerinde maskesiz SSIM hedefi 0,65. Görünür REV04 hedefi %65. Doğrulanmış tüm Gemini teslimleri, NB3 Tum 475 Opt Part1 ve Part2 dahil, REV04 kaynağıdır. Yalnız ekranda görünen katkıyı say. Paket adedi veya arşiv varlığı tek başına kanıt sayılmaz.
+- Tolerans SSIM için 0,01, kalite ve REV04 için 1 puandır. Ham geçişi, toleransla geçişi ve farklı canlı durumlara dayanan ayrı kabulü ayır. Kaynak, paket, durum, boyut ve referans değişmediyse geçerli kanıtı kullan. Oyuncu akışını geliştirici kısayollarından ayrı doğrula.
 - Grafik değişiklikleri yalnız `team-b/batu-devam` dalındaki `oyun-son/` ürününe kaydedilir. ZIP ve başka bir geliştiriciye aktarım iptal edildi. Oyun kuralları, kayıtlar ve diğer dallar korunur. Son uzak sürüm temiz kopyada sınanır.

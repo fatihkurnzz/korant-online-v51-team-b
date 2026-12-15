@@ -743,6 +743,7 @@
   background-image:var(--a-ui_halk_btn_primary_pressed)!important
  }
  html.r4-astra #tut .tbub .tpor {
+  display:grid;place-items:center;color:var(--ko-metal,#c9a364);font:bold 1.35em Georgia,serif;
   background-color:var(--a-derin)!important;
   box-shadow:0 0 0 1px #120d0a,0 0 0 2px var(--ko-metal,#c9a364),0 2px 8px #050308b3!important
  }

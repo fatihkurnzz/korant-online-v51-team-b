@@ -5,11 +5,11 @@ import { periodBonusReady, periodExempt, dailyBonusReady } from '../shared/meta.
 // Kalıcılık katmanının arayüzü: ana üsteki sağ sütun (zil, takvim, başarım), bildirim merkezi ve ayarları, giriş
 // takvimleri, haftalık görevler, başarımlar ve unvanlar, öğretici ve cihaz bildirimleri.
 // Kural hesaplamaz: içerik ve saf hesaplar shared/meta.js'ten okunur, her değişiklik sunucuya sorulur.
-import { npcYuz } from './sahne.js'; // 23 Kas: anlatıcı yüz portresi (G4)
+import { r4Url, r4Hazir } from './rev04.js';
 import { rescueCard, rescueImages } from './ui-ogretici.js';
 import { placeNow } from './ui-hub.js';
 import { ormanOn, ormanSahne } from './orman.js'; // P26 K4: açılış ormanı 2B; hikâye ve ilk savaş ormanda geçer
-import { capitalOf, SKILL_POINTS_FROM_LEVEL } from '../shared/content.js';
+import { SKILL_POINTS_FROM_LEVEL } from '../shared/content.js';
 import { LOADOUT_ACTIVES } from '../shared/hero.js';
 import { baseActives } from '../shared/skills.js';
 import { clsOf } from '../shared/roster.js';
@@ -718,12 +718,26 @@ function clipped(el) {
 }
 const lrect = el => { const r = el.getBoundingClientRect(); return view.rot ? { x: r.top, y: window.innerWidth - r.right, w: r.height, h: r.width } : { x: r.left, y: r.top, w: r.width, h: r.height }; };
 const Z1 = ZONES[0].name;
-// Anlatıcılar (özgün, sadeleştirilmiş çizimler): Elentha'da örgülü saçlı izci Prenses Lira, Kragmir'de savaş boyalı, kemik takılı kadın şaman
 const NARR = {
-  sancak: { k: 'lira', name: 'Prenses Lira', svg: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#16264a"/><path d="M6 48c2-12 10-16 18-16s16 4 18 16z" fill="#3e4a2c"/><path d="M14 40h20" stroke="#5a3a22" stroke-width="2"/><path d="M33 36l5 4" stroke="#8a5a14" stroke-width="2"/><path d="M13 22c0-9 5-14 11-14s11 5 11 14c0 3-1 9-3 12H16c-2-3-3-9-3-12z" fill="#5a3a22"/><ellipse cx="24" cy="23" rx="8" ry="10" fill="#f0c9a4"/><path d="M13 18c2-9 8-12 11-12s9 3 11 12l-3 1c-1-5-5-7-8-7s-7 2-8 7z" fill="#7a3a1e"/><path d="M34 20c2 5 2 10 0 15" stroke="#7a3a1e" stroke-width="3" stroke-dasharray="2 1" fill="none"/><circle cx="20.5" cy="23" r="1.2" fill="#2a3a5a"/><circle cx="27.5" cy="23" r="1.2" fill="#2a3a5a"/><path d="M21 29q3 2 6 0" stroke="#a0463a" fill="none" stroke-width="1.4"/><circle cx="24" cy="38" r="3" fill="#6fb8ff" stroke="#fff4c2"/></svg>' },
-  ocak: { k: 'yashka', name: 'Şaman Yashka', svg: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#3a0f10"/><path d="M5 48c2-12 10-16 19-16s17 4 19 16z" fill="#3a3436"/><path d="M8 36l4-5 2 6M40 36l-4-5-2 6" fill="#e8dcc0"/><path d="M12 20c0-9 5-15 12-15s12 6 12 15c0 4-2 10-4 13H16c-2-3-4-9-4-13z" fill="#1c1416"/><ellipse cx="24" cy="23" rx="8.5" ry="10" fill="#6f8f58"/><path d="M15 21l-4-6M33 21l4-6" stroke="#e8dcc0" stroke-width="2.4" stroke-linecap="round"/><path d="M16.5 22h5M26.5 22h5" stroke="#c0281c" stroke-width="2.6"/><circle cx="19" cy="22.5" r="1.1" fill="#ffd45a"/><circle cx="29" cy="22.5" r="1.1" fill="#ffd45a"/><path d="M20 30l1 3 1.5-3M26 30l1.5 3 1-3" fill="#f4ecd8"/><path d="M18 27h12" stroke="#e8dcc0" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M12 12l-3-6M36 12l3-6" stroke="#e8dcc0" stroke-width="3" stroke-linecap="round"/></svg>' },
+  sancak: { k: 'lira', name: 'Prenses Lira' },
+  ocak: { k: 'yashka', name: 'Şaman Yashka' }
 };
-const nPor = n => { const u = npcYuz(n.k); return u ? `<img class="npc-yuz" src="${u}" alt="" draggable="false">` : n.svg; }; // 23 Kas: GPT G4 boyalı yüz (yüklenmediyse eski çizim)
+// Geciken portre, sonraki adımın anlatıcısını değiştirmemeli.
+function anlaticiYuzu(slot, n) {
+  const key = 'npc:' + n.k + '-yuz';
+  const show = url => {
+    if (!slot.isConnected || !url) return;
+    const img = new Image();
+    img.className = 'npc-yuz';
+    img.alt = '';
+    img.draggable = false;
+    img.onload = () => { if (slot.isConnected) slot.replaceChildren(img); };
+    img.src = url;
+  };
+  const url = r4Url(key);
+  if (url) show(url);
+  else r4Hazir(key).then(show);
+}
 // Gerçek öğretici durumu hem ana panelde hem savaş şeridinde aynı göstergeyi sürer.
 const guideTitles = {
   story: 'Ormanda uyanış', battle: 'Kül Kurdu', bar: 'Savaş çubuğu', hunt: 'İlk av',
@@ -871,7 +885,7 @@ function guide() {
     if (title === 'Görevler') return vis(q1('#page [data-a="gift"]')) ? { text: 'Günlük ödülünü al.', target: '#page [data-a="gift"]' } : { text: 'Günlük sekmesine geç.', target: '.tabs [data-id="daily"]' };
     return hubOr('.k11h-nav-gorev, .s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün ödülü seni bekliyor.', 'Görevler’i aç ve günlük ödülünü al.');
   }
-  return withBtn(hubOr('#chatbar', 'Buradan <b>sohbet</b> kanallarını açabilir, klan sohbetini ve özel mesajlarını görebilirsin.', 'Ana üsteki sohbet şeridinden diğer oyunculara yazabilirsin. Artık hazırsın.'), 'Bitir');
+  return withBtn(hubOr('#chatbar', 'Buradan <b>sohbet</b> kanallarını açabilir, klan sohbetini ve özel mesajlarını görebilirsin.', 'Ana ekrandaki sohbet şeridinden diğer oyunculara yazabilirsin. Artık hazırsın.'), 'Bitir');
 }
 // ---- Anlatıcı paneli: harf harf yazılır, dokununca tamamlanır ----
 // Görünen metin (.ttxt) sözlük katmanınca çevrilir ve yerini tutar (kutu yazılırken büyüyüp kaymaz); üstündeki
@@ -919,7 +933,7 @@ function tutTick() {
   const on = !!S && !TUT_OFF && !document.getElementById('loading') && (tutActive(S) || !!TU.card) && !story && !ormanSahne();
   if (!on) { if (!layer.hidden) { typeStop(); layer.hidden = true; layer.innerHTML = ''; TU.sig = ''; TU.mode = ''; TU.g = null; } return; }
   if (layer.hidden) layer.hidden = false;
-  // Kart: kurtarma illüstrasyonu ve bitiş kutlaması (ortada, arkası karartılmış)
+  // Kart: kurtarma illüstrasyonu ve bitiş kutlaması
   if (TUT_STEPS[S.tut.s] === 'worm' && S.tut.f?.worm && onHub()) {
     if (TU.sig !== 'card:rescue') {
       setCard('card:rescue', rescueCard());
@@ -929,7 +943,7 @@ function tutTick() {
   }
   if (TU.card) return setCard('card:done', `<div class="tscrim" data-t="dismiss" aria-hidden="true"></div>
     <section class="tcard tdone" aria-labelledby="tut-finish">
-      <div class="tfinish-head"><button type="button" class="tfinish-close" data-t="dismiss" aria-label="Kapat"></button><small>${esc(capitalOf(S.faction))} · ${TUT_STEPS.length} / ${TUT_STEPS.length}</small>
+      <div class="tfinish-head"><button type="button" class="tfinish-close" data-t="dismiss" aria-label="Kapat"></button><small>İlk adımlar · ${TUT_STEPS.length} / ${TUT_STEPS.length}</small>
         <h2 id="tut-finish">Öğreticiyi tamamladın</h2></div>
       <div class="tin">
         <div class="tprize"><b>Çantana eklenen ödüller</b><div class="chips">${TU.card.loot.map(lootChip).join('')}</div></div>
@@ -951,7 +965,8 @@ function tutTick() {
     const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length, step = S.tut.s + 1; // P26 K4: ormanda rehber Şaman Yashka
     bub.style.removeProperty('max-width');
     bub.className = `tbub ${g.strip ? 'strip' : ''} ${g.strip === 'battle' ? 'grove-tip' : ''}`;
-    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small></span></div>${guideProgress(step, total)}<div class="tline"><p class="ttxt" role="status" aria-atomic="true">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
+    bub.innerHTML = `<div class="tpor">${n.name[0]}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small></span></div>${guideProgress(step, total)}<div class="tline"><p class="ttxt" role="status" aria-atomic="true">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
+    anlaticiYuzu(bub.querySelector('.tpor'), n);
     bub.classList.remove('tin-anim'); void bub.offsetWidth; bub.classList.add('tin-anim');
     typeStart(`${S.tut.s}|${g.text}`);
   }
