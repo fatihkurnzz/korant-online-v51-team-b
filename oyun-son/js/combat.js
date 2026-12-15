@@ -119,7 +119,7 @@ if (typeof window !== 'undefined') window.DD_SAVAS_GORUNUM = DD_SAVAS_GORUNUM;
 // O-5: boss dalgasında yardımcı yaratıklar bossun ön-solunda kademelenir (boss ile örtüşmez)
 const BOSS_ESCORT = {
   1: [[2.85, 1.75]],
-  2: [[3.20, 0.95], [0.55, 3.15]],
+  2: [[3.12, 0.82], [0.20, 5.68]],
 };
 // Bir savaşın tüm birlikleri aynı saydam zemini paylaşır. Renk ve parlaklık sıraya bağlıdır.
 let seal;
@@ -432,6 +432,9 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     return { x: Math.sin(KAM.VIEW.yaw) * yan, z: -Math.cos(KAM.VIEW.yaw) * yan };
   } : formation ? watchSpot : defaultSpot;
   const dersOlcek = duello ? 0.84 : 1;
+  // İlk kamera hesabı ve gerçek çizim aynı yaratık ölçeğini kullanır.
+  const mobSize = (u, n, hasBoss) => 0.8 * SCALE_MOB * DD_SAVAS_GORUNUM.mobOlcek * dersOlcek *
+    (hasBoss && !u.boss && n <= 2 ? 0.86 : 1) * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
   function place(u, n, idx = u.slot, hasBoss = false) {
     const big = u.boss && u.side !== 'A'; // boss sağ arkada durur (referans): iri gövdesi kadraja sığar, öndeki birimleri örtmez
     const mon = !!u.mon; // Anıt Savaşı: Sınır Anıtı sahanın sağında, iki hattın arasında
@@ -446,7 +449,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO * olc : SCALE_MOB * molc) };
     if (big) lk.look.scale = Math.min(lk.look.scale, 1.9 * olc);
     const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
-    if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * dersOlcek * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
+    if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = mobSize(u, n, hasBoss); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
     a.ring.geometry.dispose();
     a.ring.geometry = new THREE.PlaneGeometry(1.76,1.76).rotateX(-Math.PI / 2);
@@ -456,7 +459,9 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     a.unit = u; a.home = new THREE.Vector3(x, 0.1, z); a.face = face; a.shown = u.hp; a.hold = { t: Math.random() * 0.16 };
     const hud = a.hud = document.createElement('div');
     hud.className = 'hud ' + u.side + (u.boss || u.captain || mon ? ' boss' : '') + (mon ? ' mon' : '') + (big ? ' big' : '');
-    const compact = !big && !mon && n <= 2 && !hasBoss;
+    const escort = !big && !mon && hasBoss && n <= 2 && u.side === 'B';
+    const compact = !big && !mon && n <= 2 && (!hasBoss || escort);
+    if (escort) hud.classList.add('escort');
     if (compact) hud.classList.add('unit-sign');
     if (duello) hud.classList.add('grove-unit');
     if (formation && !compact && !big && !mon) {
@@ -490,7 +495,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
       const b2 = !u.mon && b2dOf({ ...u, model: {} });
       let k, h;
       if (b2 && !b2.hero) {
-        k = 0.8 * SCALE_MOB * molc * dersOlcek * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
+        k = mobSize(u, n, w0Boss);
         h = ((R4S && r4Bas(u)) || (u.boss ? 4.2 * 0.88 : 1.2)) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.16 * Math.max(0.8, k * 0.40));
       } else {
         const M = MOBS[u.mob]?.look || {};
@@ -591,7 +596,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   const setTitle = (w = battle.wave) => { // B3 T9 (B): dalga sayacı afişle aynı anda (yalnız gösterim)
     $('#btitle').textContent = title;
     const n = setup.waves.length;
-    $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : (groveLesson || kurtarma) ? 'Öğretici' : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
+    $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : (groveLesson || kurtarma) ? 'Öğretici' : mode === 'arena' ? 'Meydan' : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
   };
   // Sıra şeridi: sıradaki birimler (sıra çubuğu benzetimi; hız değişikliği yok sayılır, yalnızca gösterim)
   const PORT = new Map();
@@ -679,10 +684,20 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     battleUI.classList.toggle('bossf', !!bo);
     if (!bo) { if (!bossEl.hidden) { bossEl.hidden = true; bossK = ''; } return; }
     const u = bo.unit, p = Math.max(0, Math.min(100, 100 * Math.max(0, bo.shown) / u.maxHp)), ph = u.phase || 0, n = u.phases?.length || 0;
-    const k = `${u.id}:${Math.ceil(p)}:${ph}`;
+    const hp = Math.max(0, Math.round(bo.shown));
+    const k = `${u.id}:${hp}:${Math.ceil(p)}:${ph}`;
     if (k === bossK) return; bossK = k;
     bossEl.hidden = false; bossEl.dataset.ph = Math.min(2, ph);
-    bossEl.innerHTML = `<div class="bb-top"><b>${escH(u.name)}</b>${n ? `<span class="bb-ph">Evre ${ROMAN[ph] || ph + 1} / ${ROMAN[n] || n + 1}</span>` : '<span class="bb-ph">Boss</span>'}</div><div class="bb-bar"><s style="width:${p}%"></s><i style="width:${p}%"></i>${(u.phases || []).map(x => `<u style="left:${(x.at * 100).toFixed(2)}%"></u>`).join('')}<em>%${Math.ceil(p)}</em></div>`;
+    // Sabit levha ve evre işaretleri korunur. Can değişimi tüm başlığı yeniden kurmaz.
+    if (bossEl.dataset.unit !== String(u.id) || !bossEl.firstElementChild) {
+      bossEl.dataset.unit = String(u.id);
+      bossEl.innerHTML = `<div class="bb-top"><b>${escH(u.name)} · Sv. ${u.lvl}</b><span class="bb-ph"></span>
+        ${setup.waves.length > 1 ? `<span>Dalga ${battle.wave + 1}/${setup.waves.length}</span>` : ''}</div>
+        <div class="bb-bar"><s></s><i></i>${(u.phases || []).map(x => `<u style="left:${(x.at * 100).toFixed(2)}%"></u>`).join('')}<em></em></div>`;
+    }
+    bossEl.querySelector('.bb-ph').textContent = n ? `Evre ${ROMAN[ph] || ph + 1} / ${ROMAN[n] || n + 1}` : 'Boss';
+    bossEl.querySelector('.bb-bar s').style.width = bossEl.querySelector('.bb-bar i').style.width = `${p}%`;
+    bossEl.querySelector('.bb-bar em').textContent = `${sayiB(hp)} / ${sayiB(u.maxHp)}  (%${Math.ceil(p)})`;
   }
 
   function syncSide() {

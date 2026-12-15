@@ -154,22 +154,26 @@
   --sheet-h:var(--lh);--sheet-w:var(--lw);
   --body:clamp(11px,min(.0115 * var(--sheet-w),.021 * var(--sheet-h)),30px);
   --gap:clamp(4px,calc(.019 * var(--sheet-h)),30px);
-  --gold:#c29955;--edge:#966f35;
+  --gold:#b49150;
   position:absolute!important;inset:0!important;z-index:100!important;display:grid!important;
   grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;box-sizing:border-box;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px);background:#0807098c;
   color:#eee3cd;font:500 var(--body)/1.22 "Source Sans 3",Arial,sans-serif
  }
  #game #modal .battle-sheet .battle-paper {
-  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);box-sizing:border-box;
+  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);box-sizing:border-box;position:relative;isolation:isolate;
   width:min(96%,max(720px,calc(.725 * var(--sheet-w))));height:min(95%,max(315px,calc(.712 * var(--sheet-h))));
-  gap:var(--gap);padding:calc(1.74 * var(--gap)) min(3%,calc(.036 * var(--sheet-h))) var(--gap);
+  gap:var(--gap);padding:calc(1.8 * var(--gap)) min(3%,calc(.036 * var(--sheet-h))) var(--gap);
   border:2px solid var(--gold);border-radius:calc(.8 * var(--gap));
   background:radial-gradient(circle at 6px 6px,#f4d386 1px,#825622 2px,transparent 3px),
     radial-gradient(circle at calc(100% - 6px) 6px,#f4d386 1px,#825622 2px,transparent 3px),
     linear-gradient(#191922,#10121a 41%,#0d0f15);
   box-shadow:inset 0 0 0 2px #07070d,0 0 0 2px #18110c,0 7px 27px #000b;
   overflow:hidden;text-align:left
+ }
+ #game #modal .battle-paper::before {
+  content:"";position:absolute;inset:2px;pointer-events:none;z-index:-1;border-radius:inherit;
+  background:var(--a-ui_halk_panel_center_tile_512,none) center/cover no-repeat;filter:brightness(.59) saturate(.72)
  }
  #game #modal .battle-paper #reportHeading {
   margin:0!important;inset:auto!important;transform:none!important;display:block!important;
@@ -196,7 +200,7 @@
   background:#15161e;box-shadow:0 -6px #15161e,0 5px 6px #11121a;text-shadow:0 1px #000
  }
  #game #modal .battle-totals thead th:first-child {width:37.5%}
- #game #modal .battle-totals tbody tr {background:linear-gradient(#222532,#13141d 85%)}
+ #game #modal .battle-totals tbody tr {background:#191b25 var(--r-liste_satiri_v10_9slice,none) center/109% 270% no-repeat}
  #game #modal .battle-totals tbody :is(th,td) {
   height:clamp(34px,calc(.0855 * var(--sheet-h)),140px);
   border-block:2px solid var(--gold);padding-block:.37em

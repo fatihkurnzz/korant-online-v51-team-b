@@ -121,3 +121,53 @@
  }
  #game #battleUI #bwho span {color:#f9e1bf!important}
 }
+
+/* R042 · Boss adı, evre ve kalan can tek levhada. Sonraki dalgada normal hedef geri gelir. */
+@layer astra {
+ #game #battleUI.bossf #bwave, #game #battleUI.bossf #btgt.boss .bt-info {display:none!important}
+ #game #battleUI.bossf #bboss:not([hidden]) {
+  --boss-height:clamp(46px,calc(.118 * var(--lh)),135px);
+  position:absolute!important;display:grid!important;grid-template:1fr 1fr/minmax(0,1fr);gap:2px;
+  inset:calc(var(--sat,0px) + var(--edge)) auto auto 31.6%!important;
+  width:49%!important;min-width:0!important;max-width:none!important;
+  height:var(--boss-height)!important;box-sizing:border-box!important;padding:calc(var(--boss-height) * .09) 1.25%!important;
+  margin:0!important;transform:none!important;pointer-events:none;
+  background:linear-gradient(105deg,#1a0b0bf7,#311c19fa,#130f13fa)!important;
+  border:2px ridge #b67857!important;border-radius:5px!important;
+  box-shadow:inset 0 0 0 2px #130808,0 2px 5px #070508ca!important
+ }
+ #game #battleUI.bossf #bboss .bb-top {
+  display:flex!important;justify-content:center!important;align-items:center!important;gap:.65em;min-width:0;padding:0!important;margin:0!important
+ }
+ #game #battleUI.bossf #bboss .bb-top>* {
+  color:#ffdc9f!important;font:700 var(--label)/1.17 "Source Serif 4",Georgia,serif!important;
+  white-space:nowrap;flex:none;letter-spacing:0!important
+ }
+ #game #battleUI.bossf #bboss .bb-top b {flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+ #game #battleUI.bossf #bboss[data-ph]:not([data-ph="0"]) .bb-ph {color:#ff9877!important}
+ #game #battleUI.bossf #bboss .bb-bar {
+  position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+  border:1px solid #ba8154!important;border-radius:4px!important;background:#180b10!important;margin:0!important;overflow:hidden!important
+ }
+ #game #battleUI.bossf #bboss .bb-bar em {
+  position:absolute!important;inset:0!important;display:grid!important;place-items:center;
+  color:#fff6db!important;text-shadow:0 1px 2px #050306,0 0 3px #000;
+  font:700 max(11px,calc(.88 * var(--label)))/1 Georgia,serif!important;transform:none!important;z-index:2
+ }
+ #game #battleUI.bossf #btgt.boss:not([hidden]) {
+  inset:calc(var(--sat,0px) + var(--edge)) auto auto 81.2%!important;
+  border:none!important;background:none!important;box-shadow:none!important;padding:0!important;
+  width:min(8%,var(--face))!important;height:auto!important;aspect-ratio:1
+ }
+ #game #battleUI.bossf #btgt.boss .bt-port {width:100%!important;height:100%!important}
+ #game #battleUI.bossf #bctl {
+  inset:calc(var(--sat,0px) + var(--edge)) calc(var(--sar,0px) + var(--edge)) auto auto!important;
+  transform:none!important;display:grid!important;place-items:center
+ }
+ #game #battleUI.bossf #bexit {min-width:44px!important;min-height:44px!important;margin:0!important}
+ #game #overlay .hud.unit-sign.escort {width:clamp(63px,calc(.11 * var(--lw)),174px)!important}
+ #game #overlay .hud.unit-sign.escort .nm {max-width:100%!important}
+ #game #overlay .hud.unit-sign.escort .unit-level {display:none!important}
+ #game:has(#battleUI.bossf:not([hidden])) #overlay .banner {top:24%!important}
+ #game #battleUI:not(.grove-fight) #bctl2 button:not([hidden]) {min-width:44px!important;min-height:44px!important}
+}

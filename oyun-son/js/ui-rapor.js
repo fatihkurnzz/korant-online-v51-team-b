@@ -76,7 +76,7 @@ export const reportClass = r => (r?.report?.units?.length ? ' rbox' : '');
 function battlefieldLedger(rep, view) {
   const unit = u => {
     const job = CLASSES[u.c]?.name;
-    const details = [job, u.w > 1 ? `${u.w}. dalga` : ''].filter(Boolean);
+    const details = [job, u.s !== view && u.w > 0 ? `${u.w + 1}. dalga` : ''].filter(Boolean);
     return `<tr><th scope="row">${u.s !== view ? '<span class="foe-mark">Rakip</span> ' : ''}${esc(u.name)}${details.length ? ` <small>(${esc(details.join(' · '))})</small>` : ''}</th>
       ${['d', 't', 'h', 'a'].map(k => `<td>${u[k] == null ? '—' : fmt(u[k])}</td>`).join('')}</tr>`;
   };
