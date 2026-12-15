@@ -1,6 +1,6 @@
-import { heroBust, rivalKey } from './astra.js';
+import { heroBust, bustFormat, rivalKey } from './astra.js';
 import { dressedFigure } from './kahraman-renk.js';
-import { r4Hazir } from './rev04.js';
+import { r4Hazir, r4Url } from './rev04.js';
 // Meydan (CZ - PK binası): Raid tarzı arena merkezi. Sol menü: Savaş · Savunma · Meydan Marketi · Şan Dükkânı.
 // Kural yok: rakip listesi, savaş, satın alma ve bonuslar sunucuya sorulur (arena.list, battle.start, arena.shop, hall.up).
 // Kapı'daki eski Meydan sekmesi kaldırıldı; Meydan'a giden bütün yollar (bildirim, takvim, sonuç ekranı) buraya yönlenir.
@@ -78,9 +78,11 @@ function fightPage() {
   const left = ticketsLeft(), max = ticketsMax(), free = !A.opp.length || now() - A.oppAt >= ARENA.refreshMs;
   const tok = Array.from({ length: Math.min(max, 12) }, (_, i) => `<i class="${i < left ? 'on' : ''}"></i>`).join('');
   const opp = A.opp.map((o, i) => {
-    const portrait = heroBust(...rivalKey(o)), faction = FACTIONS[o.faction];
+    const key = rivalKey(o), portrait = heroBust(...key), faction = FACTIONS[o.faction];
+    // Dikey portrelerin üst boşluğu kare savaşçı ve rötuşlu büstlerden farklı.
+    const crop = bustFormat(...key);
     return `<article class="rival" style="--fc:${faction?.color || '#b18446'}">
-      <div class="rival-art">${portrait ? `<img src="${portrait}" alt="">` : unitImg(o.units[0], 'sm')}
+      <div class="rival-art" data-crop="${crop}">${portrait ? `<img src="${portrait}" alt="">` : unitImg(o.units[0], 'sm')}
         <span>${faction?.name || ''}</span><strong>${tName(o.name, o.ti, o.rk)}</strong></div>
       <div class="rival-info">Sv. ${o.lvl} · ${o.rating} puan
         <b>Güç ${fmt(o.power)}</b>
@@ -163,10 +165,18 @@ function defPage() {
 ACT.mzBackDef = () => ACT.meydan({ tab: 'def' });
 
 // ---------- Meydan Marketi (Şan ile, günlük sınırlı) ----------
+const prizeIcons = {
+  a_stone1: 'icon_stone1_256', a_stone2: 'icon_stone2_usta_bilegi_256',
+  a_charm: 'icon_charm_ugur_muskasi_256', a_dust: 'ikon-ors-tozu-kesesi_256', a_energy: 'ikon-enerji_256'
+};
+function prizeIcon(x) {
+  const url = prizeIcons[x.id] && r4Url('ui:' + prizeIcons[x.id]);
+  return url ? `<img src="${url}" alt="" draggable="false">` : riBuyuk(x.give ? lootKind(x.give) : 'ticket');
+}
 function shopPage() {
   return `<div class="arena-wallet">${ri('san')} <b>${fmt(S.san)}</b> şan <span class="mut">· Şan meydan zaferlerinden, sezon ödüllerinden ve seferden gelir. Ürünler her gün yenilenir.</span></div>
     <div class="prize-grid">${ARENA_SHOP.map(x => { const n = used('ashop_' + x.id), ok = !cur().pending && S.san >= x.cost && n < x.max; return `<div class="prize-row ${n >= x.max ? 'sold' : ''}">
-      <span class="prize-symbol">${riBuyuk(x.give ? lootKind(x.give) : 'ticket')}</span>
+      <span class="prize-symbol">${prizeIcon(x)}</span>
       <div><b class="prize-name">${x.name}</b><small>${x.desc}</small><span>Bugün ${n}/${x.max}</span></div>
       <button class="arena-btn" data-a="mzBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${fmt(x.cost)} Şan</button></div>`; }).join('')}</div>`;
 }

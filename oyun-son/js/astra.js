@@ -84,9 +84,16 @@ function installKit() {
   window.addEventListener('dd-r4-geri',()=>st.remove(),{once:true});
 }
 
-export function heroBust(faction, cls, gender) {
+function bustRetouch(faction, cls, gender) {
   const key = cls === 'mage' && gender === 'm' ? 'buyucu_erkek' : cls === 'priest' && gender === 'f' ? 'sifaci_kadin' : '';
-  const retouch = faction === 'ocak' && key && kitUrl('portre_kragmir_'+key+'_768');
+  return faction === 'ocak' && key && kitUrl('portre_kragmir_'+key+'_768');
+}
+export function bustFormat(faction, cls, gender) {
+  if (cls === 'warrior' || bustRetouch(faction, cls, gender)) return 'square';
+  return faction === 'ocak' ? 'tall' : 'standard';
+}
+export function heroBust(faction, cls, gender) {
+  const retouch = bustRetouch(faction, cls, gender);
   return retouch || r4Url('kahraman:bust.'+faction+'.'+cls+'.'+gender);
 }
 

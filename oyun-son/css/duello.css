@@ -46,7 +46,9 @@
   padding:max(4px,.85vmin);border-radius:5px;text-align:center
  }
  #game #win.full[data-scr=duello] .rival-art {overflow:hidden;position:relative;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--fc) 55%,#301b0c),#0e0c0b);border-bottom:1px solid #b79865}
- #game #win.full[data-scr=duello] .rival-art>img {position:absolute!important;inset:0!important;object-fit:contain!important;object-position:center top;height:100%!important;width:100%!important;max-width:none!important}
+ #game #win.full[data-scr=duello] .rival-art>img {position:absolute!important;inset:0!important;object-fit:contain!important;object-position:center top;height:136%!important;translate:0 -4%;width:100%!important;max-width:none!important}
+ #game #win.full[data-scr=duello] .rival-art[data-crop=tall]>img {height:154%!important;translate:0 -14%;mask-image:radial-gradient(ellipse 37% 62% at 50% 55%,black 76%,transparent 99%);width:auto!important;max-width:100%!important;aspect-ratio:3/4;margin-inline:auto!important}
+ #game #win.full[data-scr=duello] .rival-art[data-crop=square]>img {height:118%!important;translate:none}
  #game #win.full[data-scr=duello] .rival-art>span {position:absolute;top:0;right:.4em;font-size:max(.83em,10px);padding:.28em .45em .35em;background:color-mix(in srgb,var(--fc) 67%,black);border:1px solid #d0b075;border-radius:0 0 5px 5px}
  #game #win.full[data-scr=duello] .rival-art strong {position:absolute;inset:auto 0 0;color:#ffdf98;text-shadow:0 1px 3px #000;font-size:1.23em;background:linear-gradient(transparent,#080706ed 46%);padding:1.15em .1em .25em}
  #game #win.full[data-scr=duello] .rival-info {display:grid;gap:.2em;justify-items:center;padding:.55em 0;line-height:1.15}
@@ -76,6 +78,7 @@
  #game #win.full[data-scr=duello] .prize-name {color:#ffda8a;font-size:1.08em}
  #game #win.full[data-scr=duello] .prize-row small {display:block;font-size:max(.89em,11px);margin:.2em 0}
  #game #win.full[data-scr=duello] .prize-row span {color:#e3cc92}
+ #game #win.full[data-scr=duello] .prize-symbol>img {width:100%;height:100%;object-fit:contain}
  #game #win.full[data-scr=duello] .prize-symbol {position:relative;width:2.5em;height:2.5em;display:grid;place-items:center;overflow:hidden;--rib:2.4em;contain:paint}
  #game #win.full[data-scr=duello] .prize-row .arena-btn {flex-direction:row;gap:.3em}
  #game #win.full[data-scr=duello] .honour-row {display:grid;gap:var(--gap);justify-items:center;text-align:center}
