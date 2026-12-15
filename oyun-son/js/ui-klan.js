@@ -3,7 +3,7 @@
 // her işlem sunucuya sorulur (clan.*), ekrandaki sayılar clan.view yanıtından ve oyuncu kaydından gelir.
 import { S, now } from './api.js';
 import { world } from './world.js';
-import { ACT, $, hud, win, modal, esc, fmt, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, cur, mobImg, lootToast, lootChip, lootKind, locked, lockNote, loading, med, resTile, achTag, tName, clockText } from './ui-core.js';
+import { ACT, $, hud, win, modal, esc, fmt, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, cur, mobImg, lootToast, lootChip, lootKind, locked, lockNote, loading, resTile, achTag, tName, clockText } from './ui-core.js';
 import { ilvTag } from './esya-parts.js';
 import { CLAN, FACTIONS, dayKey, UNLOCK } from '../shared/content.js';
 import { CLAN_LEVELS, CLAN_MAX_LEVEL, CLAN_DONATE, CLAN_XP, NISAN, RANKS, RANK_KEYS, PERMS, can, SUCCESSION_DAYS, CLAN_QUESTS, CLAN_SHOP, HUNT_DIFF, HUNT_CHESTS, huntRankReward, donateCap,
@@ -61,7 +61,7 @@ ACT.clan = d => {
       </div>
     </section>` });
   if (!S.clan) return openWin({
-    title: 'Klan Bul ve Kur', scr: 'klanara', tab: 'find', load: loadLobby, render: lobby,
+    title: 'Klan Bul ve Kur', scr: 'klanara', tab: 'find', queries: new Map(), load: loadLobby, render: lobby,
     tabs: lobbyTabs(), tabsFn: () => lobbyTabs(cur().data)
   });
   p25cLoad();
@@ -93,16 +93,19 @@ async function loadHome(tab) {
 
 // ---------- Klansız: davetler, klan kurma, taraftaki klanlar ----------
 // Klan listesi sunucunun aynı halk için döndürdüğü sonuçlarla sınırlıdır.
+const searchKey = text => text.trim().normalize('NFC').toLocaleLowerCase('tr');
 document.addEventListener('input', e => {
   const input = e.target;
   if (!input.closest?.('.guild-desk')) return;
   if (input.id === 'cname') { cur().clanName = input.value; return; }
   if (input.id !== 'guildQuery') return;
-  const q = input.value.trim().toLocaleLowerCase('tr');
+  const desk = cur();
+  desk.queries.set(desk.tab, input.value);
+  const q = searchKey(input.value);
   const list = input.closest('.guild-search');
   let count = 0;
   for (const entry of list.querySelectorAll('[data-guild]')) {
-    entry.hidden = !entry.dataset.guild.toLocaleLowerCase('tr').includes(q);
+    entry.hidden = !searchKey(entry.dataset.guild).includes(q);
     if (!entry.hidden) count++;
   }
   list.querySelector('.guild-none').hidden = !!count;
@@ -117,7 +120,9 @@ function lobby(tab) {
   K.open = true;
   const D = cur().data;
   if (!D) return loading;
-  const row = (c, btn, note = '') => `<div class="guild-row" data-guild="${esc(c.name)}">${bannerSvg(c.banner, 'md')}<div class="grow"><b>${esc(c.name)}</b> <span class="chip">Sv. ${c.lvl}</span><br><span class="mut">${c.members}/${c.max} üye · ${c.open ? 'herkese açık' : 'başvuruyla'}${c.minPower ? ` · en az ${fmt(c.minPower)} güç` : ''}${note}</span></div>${btn}</div>`;
+  const query = cur().queries.get(tab) || '', key = searchKey(query);
+  const matches = c => searchKey(c.name).includes(key);
+  const row = (c, btn, note = '') => `<div class="guild-row"${matches(c) ? '' : ' hidden'} data-guild="${esc(c.name)}">${bannerSvg(c.banner, 'md')}<div class="grow"><b>${esc(c.name)}</b> <span class="chip">Sv. ${c.lvl}</span><br><span class="mut">${c.members}/${c.max} üye · ${c.open ? 'herkese açık' : 'başvuruyla'}${c.minPower ? ` · en az ${fmt(c.minPower)} güç` : ''}${note}</span></div>${btn}</div>`;
   const join = c => c.members >= c.max ? '<button class="btn sm" disabled>Dolu</button>'
     : c.open ? `<button class="btn sm green" data-a="clanJoin" data-id="${esc(c.id)}">Katıl</button>`
     : c.applied ? `<button class="btn sm" data-a="clanUnapply" data-id="${esc(c.id)}">Başvuruyu geri çek</button>`
@@ -128,11 +133,11 @@ function lobby(tab) {
     <b>${esc(HQ_FAC[id].name)}</b><small>${esc(HQ_FAC[id].desc)}</small></div>`).join('')}</div>` : '';
   const invitations = D.invites.length ? `<h3>Davetler</h3>${D.invites.map(c => row(c, `<button class="btn sm green" data-a="clanJoin" data-id="${esc(c.id)}" ${c.members < c.max ? '' : 'disabled'}>Katıl</button><button class="btn sm" data-a="clanDecline" data-id="${esc(c.id)}">Reddet</button>`, ` · davet eden: ${esc(c.by)}`)).join('')}` : '';
   const search = `<div class="guild-search">
-    <input id="guildQuery" aria-label="Klan ara" type="search" placeholder="Klan ara…" autocomplete="off">
+    <input id="guildQuery" value="${esc(query)}" aria-label="Klan ara" type="search" placeholder="Klan ara…" autocomplete="off">
     <div class="guild-list">
-      ${tab === 'apply' && invitations ? `<div class="guild-invites">${invitations}</div>` : ''}
+      ${tab === 'apply' && invitations ? `<div class="guild-invites"${D.invites.some(matches) ? '' : ' hidden'}>${invitations}</div>` : ''}
       ${list.map(c => row(c, join(c))).join('')}
-      <p class="guild-none" role="status" ${list.length || (tab === 'apply' && D.invites.length) ? 'hidden' : ''}>${tab === 'apply' ? 'Eşleşen başvurun veya davetin yok.' : 'Bu adla eşleşen klan yok.'}</p>
+      <p class="guild-none" role="status" ${list.some(matches) || (tab === 'apply' && D.invites.some(matches)) ? 'hidden' : ''}>${tab === 'apply' ? 'Eşleşen başvurun veya davetin yok.' : 'Bu adla eşleşen klan yok.'}</p>
     </div></div>`;
   return `<section class="social-room guild-desk">
     ${tab === 'make' ? `<div class="guild-guide">${explanation}</div>` : search}
@@ -241,7 +246,7 @@ function members(D) {
   const list = [...C.members].sort((a, b) => RANKS[b.rank].order - RANKS[a.rank].order || b.power - a.power);
   const manage = m => !m.me && RANKS[m.rank].order < mine && (can(me, 'kick') || can(me, 'rank'));
   const actions = list.some(manage);
-  return `${C.apps.length ? `<h3>Başvurular <span class="mut">· ${C.apps.length}</span></h3>${C.apps.map(a => `<div class="row">${med('party', 'sm')}<div class="grow"><b>${esc(a.name)}</b><br><span class="mut">Sv. ${a.lvl} · güç ${fmt(a.power)}</span></div><button class="btn sm green" data-a="klAccept" data-id="${esc(a.id)}">Onayla</button><button class="btn sm" data-a="klReject" data-id="${esc(a.id)}">Reddet</button></div>`).join('')}` : ''}
+  return `${C.apps.length ? `<h3>Başvurular <span class="mut">· ${C.apps.length}</span></h3>${C.apps.map(a => `<div class="row">${clanIcon('member')}<div class="grow"><b>${esc(a.name)}</b><br><span class="mut">Sv. ${a.lvl} · güç ${fmt(a.power)}</span></div><button class="btn sm green" data-a="klAccept" data-id="${esc(a.id)}">Onayla</button><button class="btn sm" data-a="klReject" data-id="${esc(a.id)}">Reddet</button></div>`).join('')}` : ''}
     <h3 class="kl-register">Üye listesi ve bağış</h3>
     <div class="kl-roster" role="table" aria-label="Üyeler ve toplam bağışları">
       <div role="row" class="kl-columns"><span role="columnheader">Rütbe</span><span role="columnheader">Üye adı</span><span role="columnheader">Akçe bağışı</span>${actions ? '<span role="columnheader">İşlem</span>' : ''}</div>
@@ -289,12 +294,17 @@ ACT.klTransfer = d => !d?.name ? undefined : confirmBox('Reisliği devret', `Rei
 ACT.clanLeave = () => confirmBox('Klandan ayrıl', 'Pelerinin ve bugünkü Oba Avı sıralama ödülün gider; kazandığın Oba Nişanları sende kalır. Son üye ayrılırsa klan dağılır.', async () => { if (await run('clan.leave')) ACT.clan(); }, 'Ayrıl');
 
 // ---------- Görevler: günlük ve haftalık ortak hedefler ----------
+const clanArt = {
+  don: 'ikon-akce', siege: 'icon_banner_sancak_savasi', wins: 'simge-savas',
+  hunts: 'simge-baskin', dmg: 'icon_akin', member: 'simge-karakter', energy: 'ikon-enerji'
+};
+const clanIcon = key => `<i class="clan-art" style="--guild-art:var(--a-${clanArt[key] || 'simge-klan'}_256)" aria-hidden="true"></i>`;
 function quests(D) {
   const st = Object.fromEntries(D.quests.map(q => [q.id, q]));
   const row = Q => {
     const s = st[Q.id] || { have: 0 }, rew = [...(Q.give || []), { t: 'nisan', n: Q.nisan }];
     const btn = s.claimed ? '<span class="chip up">Alındı</span>' : `<button class="btn sm green" data-a="klQuest" data-id="${Q.id}" ${s.done && !D.me.fresh ? '' : 'disabled'}>Al</button>`;
-    return `<div class="row ${s.claimed ? 'dim' : ''}">${med(Q.key === 'don' ? 'akce' : Q.key === 'siege' ? 'gate' : Q.key === 'wins' ? 'battle' : 'skull', Q.per === 'week' ? 'violet' : '')}<div class="grow"><b>${Q.name}</b> <span class="chip cnt">${fmt(s.have)}/${fmt(Q.need)}</span><br><span class="mut">Klanca ${fmt(Q.need)} ${Q.unit}</span>
+    return `<div class="row ${s.claimed ? 'dim' : ''}">${clanIcon(Q.key)}<div class="grow"><b>${Q.name}</b> <span class="chip cnt">${fmt(s.have)}/${fmt(Q.need)}</span><br><span class="mut">Klanca ${fmt(Q.need)} ${Q.unit}</span>
       <div class="pbar" style="margin:3px 0"><i style="width:${Math.min(100, 100 * s.have / Q.need)}%"></i></div><div class="chips"><span class="chip">Klana +${fmt(Q.xp)} deneyim</span>${rew.map(lootChip).join('')}</div></div>${btn}</div>`;
   };
   return `<div class="hint">Hedefe bütün klan birlikte ulaşır. Görev tamamlanınca klan deneyim kazanır ve <b>her üye</b> kendi ödülünü bir kez alır.${D.me.fresh ? ' <b>Klana bugün katıldın: ödüller yarından itibaren açılır.</b>' : ''}</div>
@@ -311,7 +321,7 @@ function shop(D) {
   return `<div class="row">${resTile('nisan')}<div class="grow"><b>${NISAN.name}: ${fmt(S.nisan || 0)}</b><br><span class="mut">Bağış (${NISAN.donatePer} akçe = 1), Oba Avı saldırısı (+${NISAN.hunt}), kuşatma saldırısı (+${NISAN.siege}), klan görevleri ve av sıralaması kazandırır. Sınırlar haftalıktır.</span></div></div>
     <div class="cards kl-shop">${CLAN_SHOP.map(it => {
       const n = bought[it.id] || 0, lock = C.lvl < it.lvl, ok = !lock && n < it.max && (S.nisan || 0) >= it.cost;
-      return `<div class="card ${lock ? 'soon' : ''}">${resTile(lootKind(it.give))}<b>${it.name}</b><span class="mut">${it.id === 'muska' ? MUSKA_DESC : it.desc || '&nbsp;'}</span>
+      return `<div class="card ${lock ? 'soon' : ''}">${it.give.t === 'energy' ? clanIcon('energy') : resTile(lootKind(it.give))}<b>${it.name}</b><span class="mut">${it.id === 'muska' ? MUSKA_DESC : it.desc || '&nbsp;'}</span>
         <span class="chip cnt">${lock ? `${ri('lock')} Klan Sv. ${it.lvl}` : `Bu hafta ${n}/${it.max}`}</span>
         <button class="btn sm ${ok ? 'green' : ''}" data-a="klBuy" data-id="${it.id}" ${ok ? '' : 'disabled'}>Satın Al ${ri('nisan')} ${it.cost}</button></div>`;
     }).join('')}</div>`;
@@ -370,7 +380,7 @@ function huntTab(D) {
     <div class="board kl-hrank p25c-scroll">${C.members.map(rankRow).join('')}</div>
     <p class="mut">Sıralama ödülü, o gün hasar yazan üye sayısına bağlıdır (en üst basamaklar için en az 5 saldıran). Ödül gün dönümünde klanda olan üyelere gider.</p>
     ${L ? `<h3>Önceki av</h3><div class="board">${L.top.slice(0, 5).map((m, i) => `<div class="${String(m.id) === String(mine?.id) ? 'me' : ''}"><span>${i + 1}.</span><b>${esc(m.name)}</b><span>${fmt(m.dmg)}</span></div>`).join('')}</div><p class="mut">Toplam ${fmt(L.dmg)} hasar · ${L.tier}/${CLAN.tiers.length} sandık.</p>` : ''}
-    <div class="row">${med('siege', 'red')}<div class="grow"><b>Hisar Kuşatması</b> <span class="chip cnt">Bu hafta ${D.siegeUsed}/3</span><br><span class="mut">Klanın kuşatma puanı: <b>${fmt(C.siege)}</b></span></div><button class="btn" data-a="gate" data-tab="events">Etkinlikler</button></div>
+    <div class="row">${clanIcon('siege')}<div class="grow"><b>Hisar Kuşatması</b> <span class="chip cnt">Bu hafta ${D.siegeUsed}/3</span><br><span class="mut">Klanın kuşatma puanı: <b>${fmt(C.siege)}</b></span></div><button class="btn" data-a="gate" data-tab="events">Etkinlikler</button></div>
     </div>
     <div class="hunt-claim"><span>${progress}</span>
       <div class="p25c-bb">

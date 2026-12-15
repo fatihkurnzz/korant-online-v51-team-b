@@ -9,14 +9,7 @@
  }
  #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs {
   width:90%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  padding:0 20%!important;border-bottom:1px solid #96805a!important
- }
- #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs button {
-  font:600 max(12px,1.52vw)/1.2 "Source Serif 4",Georgia,serif!important;
-  background:none!important;border:0!important;box-shadow:none!important
- }
- #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs button.on {
-  background:linear-gradient(transparent,#c694403b)!important;box-shadow:inset 0 -2px #f4d077!important
+  padding:0 8%!important;border-bottom:1px solid #96805a!important
  }
  #game #win.full #page .social-room.guild-desk {
   --g:clamp(4px,1.35vmin,16px);
@@ -29,12 +22,12 @@
  #game #win #page .guild-list {padding-right:var(--g)}
  #game #win #page .guild-row:not([hidden]) {
   display:flex;align-items:center;gap:var(--g);padding:var(--g);margin:0 0 var(--g);min-height:14vmin;
-  background:linear-gradient(110deg,#263133,#1a2026 60%,#252a2c);border:1px solid #8a774f;border-radius:4px;
+  background:linear-gradient(110deg,#30271999,#10131bb3 60%,#211e1a88),var(--r-liste_satiri_v10_9slice) center/115% 165% no-repeat;border:1px solid #8a774f;border-radius:4px;
   box-shadow:inset 0 0 0 2px #11151b,0 2px 5px #08090c88
  }
  #game #win #page .guild-row .grow {min-width:0;flex:1}
  #game #win #page .guild-row .bnr {width:min(10%,8.6vmin)!important;height:auto!important;flex:none;max-height:11vmin}
- #game #win #page .guild-row .chip {font:inherit;font-size:.87em}
+ #game #win #page .guild-row .chip {font:inherit;font-size:max(11px,.87em)}
  #game #win #page .guild-desk .guild-row .mut {margin:0!important}
  #game #win #page .guild-desk input {
   width:100%!important;min-width:0!important;height:max(44px,6.6vmin)!important;
@@ -45,11 +38,12 @@
  #game #win #page .guild-desk button {
   flex:0 0 auto!important;min-height:44px!important;min-width:44px!important;width:auto!important;max-width:28%;
   padding:.3em .85em!important;color:#fff2d0!important;text-shadow:0 1px 3px #000;
-  background:linear-gradient(#cb9741,#774719)!important;
-  border:1px solid #f1d087!important;box-shadow:inset 0 0 0 2px #392513!important;
+  background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;overflow-wrap:anywhere!important;
   font:700 max(12px,1em)/1.12 "Source Serif 4",Georgia,serif!important;white-space:normal!important
  }
- #game #win #page .guild-desk button:disabled {filter:grayscale(1);opacity:.75}
+ #game #win #page .guild-desk button:disabled {background-image:var(--a-ui_halk_btn_disabled)!important;opacity:.8}
+ #game #win #page .guild-desk button:enabled:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
  #game #win #page .guild-sign {
   display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;
   padding:4vmin 8%;gap:var(--g);text-align:center;align-items:center;
@@ -60,7 +54,14 @@
  #game #win #page .guild-sign b {font-size:1.23em;color:#f3d295}
  #game #win #page .guild-sign .clan-standard {width:100%;height:100%}
  #game #win #page .guild-sign button {width:85%!important;max-width:none!important;justify-self:center;height:max(44px,8vmin);text-transform:uppercase}
- #game #win #page .guild-row button.btn {background-image:linear-gradient(#bf9146,#724315)!important}
+ #game #win #page .guild-desk button:focus-visible {outline:2px solid #ffe49b;outline-offset:-4px}
+ #game #win #page .guild-desk .guild-none:not([hidden]) {
+  display:grid;justify-items:center;gap:.6em;text-align:center;padding:1em .5em;color:#ebd5aa
+ }
+ #game #win #page .guild-none::before {
+  content:"";width:clamp(44px,13vmin,92px);aspect-ratio:1;
+  background:var(--a-ui-icon-empty-state_256) center/contain no-repeat
+ }
  #game #win #page .guild-sites {display:grid;gap:var(--g);grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
  #game #win #page .guild-sites>div {
   background:#10151ba6;border:1px solid #756343;padding:var(--g);border-radius:4px;
@@ -77,7 +78,6 @@
   #game #win #page .guild-sign {padding:2vmin 4%}
   #game #win #page .guild-sign b {font-size:1.06em}
   #game #win.full[data-scr=klanara] .wbody:has(#page .guild-desk)>.tabs {padding:0 6%!important}
-  #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header h2 {left:43%!important}
   #game #win #page .guild-desk button {padding:.25em .48em!important}
  }
 }
@@ -478,5 +478,22 @@
   #game #win .clan-desk .kl-stats {font-size:11px}
   #game #win .clan-desk .kl-roster .kl-rk {font-size:10.5px!important}
   #game #win .clan-desk .kl-roster [role=row] {padding:.18em .5em}
+ }
+}
+
+@layer korant {
+ #game #win .clan-desk .clan-art {
+  display:block;flex:none;width:clamp(32px,8vmin,82px);aspect-ratio:1;
+  background:var(--guild-art) center/contain no-repeat;filter:drop-shadow(0 2px 2px #0009)
+ }
+ #game #win .clan-desk .hunt-ledger button[data-a=gate] {
+  height:auto!important;min-height:44px!important;max-height:none!important;
+  padding:.5em .75em!important;font-size:max(11px,.92em)!important;
+  line-height:1.2!important;white-space:nowrap!important
+ }
+ #game #win .clan-desk .hunt-ledger button[data-a=gate]::before,
+ #game #win .clan-desk .hunt-ledger button[data-a=gate]::after {content:none!important}
+ #game #win .clan-desk :is(.hunt-ledger,.clan-pane,button):focus-visible {
+  outline:2px solid #ffd892!important;outline-offset:-3px
  }
 }
