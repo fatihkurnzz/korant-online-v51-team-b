@@ -1154,6 +1154,42 @@ html.a-nofl .bk-crack, html.a-nofl .bk-eye, html.a-nofl .bk-ember circle { anima
   #vk.vk-chat .vk-mode::before {content:"—  "}
   #vk.vk-chat .vk-txt {grid-row:2;grid-column:1/-1;font-size:clamp(17px,calc(var(--vkh)*.34),30px);padding:.63em 1em;border-color:#bc9546}
 }
+/* Y02 · Harf, sayı ve simge düzenlerinin ortak yüzeyleri.
+   Kit yüklenmeden önce temel stiller kalır. Tuş geometrisi değişmez. */
+html.r4-astra #vk {
+  --vk-zemin:var(--r-liste_satiri_v10_9slice) center/250% 390% no-repeat;
+  --vk-tus:linear-gradient(#2b3a5b61,#14203545 50%,#070f204d),var(--r-liste_satiri_v10_9slice) center/450% 460% no-repeat;
+  --vk-islev:var(--r-buton_ikincil_v9_9slice) center/128% 155% no-repeat;
+  --vk-altin:var(--r-buton_kusan_altin_v9_9slice) center/123% 144% no-repeat;
+  background:linear-gradient(#090f1d73,#0307149c),#0d1018 var(--vk-zemin);
+}
+html.r4-astra #vk .vk-k {
+  background:var(--vk-tus);background-color:#171d2d;
+  border-color:#6f604b;
+  box-shadow:inset 0 1px 0 #ffefc52b,inset 0 -2px #0008,0 1px 2px #000b;
+}
+html.r4-astra #vk .vk-f:not(.vk-sp) {
+  background:linear-gradient(#a7672236,#481d0b45),#252328 var(--vk-islev);
+  color:#ffe2a8;
+}
+html.r4-astra #vk .vk-sp {border-color:#b49963}
+html.r4-astra #vk .vk-k.vk-ok {
+  background:#96651e var(--vk-altin);
+  color:#fff7db;border-color:#ffe0a2;text-shadow:0 1px 2px #2a1200,0 0 5px #351800;
+}
+html.r4-astra #vk .vk-k:is(.down,:active,.vk-sh.on) {
+  background:#b88036 var(--vk-altin);color:#1a0c01;border-color:#ffecac;
+  box-shadow:inset 0 2px 4px #3b1807b0;text-shadow:0 1px 1px #ffe3a18a;
+}
+html.r4-astra #vk .vk-sh.lock {box-shadow:inset 0 -4px #5f2509}
+html.r4-astra #vk .vk-txt {
+  background:linear-gradient(#0a0c124d,#0a0c124d),#0c1015 var(--r-girdi_kutusu_v11_9slice) center/142% 185% no-repeat;
+}
+@media (min-height:641px) and (min-width:1000px) {
+  html.r4-astra #vk.vk-chat .vk-entry {
+    background:#101827 var(--r-diyalog_paneli_v10_9slice) center/184% 245% no-repeat;
+  }
+}
 /* hedef kutu: odakta gibi görünür (gerçek odak yok; sistem klavyesi açılmasın diye) */
 .vk-hedef { border-color:#e7c75a !important; box-shadow:0 0 0 2px #e7c75a99 !important; }
 /* klavye açıkken içerik klavyenin üstünde kalsın (--vkb: klavye yüksekliği) */
