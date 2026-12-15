@@ -8,13 +8,13 @@
  html #loading.dawn::after {content:none!important}
  html #loading.dawn .dawn-controls :is(.sv-go,.ld-go,.ld-retry):not([hidden]) {
   position:relative!important;inset:auto!important;transform:none!important;display:grid!important;place-items:center!important;
-  width:clamp(168px,18.8cqw,540px)!important;height:max(44px,6.36cqh)!important;
+  width:clamp(176px,22cqw,560px)!important;height:clamp(46px,8.05cqh,108px)!important;
   min-height:44px!important;flex:none!important;margin:0!important;padding:0 1em!important;
-  border:2px ridge #edc269!important;border-radius:5px!important;box-shadow:inset 0 0 0 1px #69411b,inset 0 .1em .25em #fff4bb60,0 0 0 2px #2c1d10!important;
-  background:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#ebba61,#d99735 43%,#b87b22 53%,#d99b33)) center/112% 148% no-repeat #c88c33!important;
+  border:0!important;border-radius:7px!important;box-shadow:none!important;
+  background:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#ebba61,#d99735 43%,#b87b22 53%,#d99b33)) center/100% 100% no-repeat!important;
   font:700 clamp(14px,min(1.75cqw,3.3cqh),42px)/1.08 "Source Serif 4",Georgia,serif!important;
-  text-transform:uppercase;letter-spacing:.055em;text-shadow:0 1px 1px #ffe783ad!important;
-  color:#1e1206!important;cursor:pointer;pointer-events:auto!important;
+  text-transform:uppercase;letter-spacing:.055em;text-shadow:0 2px 2px #3c1c09,0 0 6px #461d06!important;
+  color:#fff5d9!important;cursor:pointer;pointer-events:auto!important;
   filter:drop-shadow(0 3px 5px #060202);transition:filter .15s ease-out
  }
  html #loading.dawn .dawn-controls button>span {position:static!important;transform:none!important;font:inherit!important;letter-spacing:inherit!important}
@@ -22,6 +22,7 @@
  html #loading.dawn .dawn-controls button:focus-visible {outline:2px solid #fff7af;outline-offset:-2px}
  html #loading.dawn .dawn-controls button:active:not(:disabled) {filter:brightness(1.22);scale:.97}
  html #loading.dawn .dawn-controls button[disabled] {filter:saturate(.6);cursor:progress}
+ html #loading.dawn:is(.basla,.ready) .arrival-progress[aria-valuenow="100"],
  html #loading.dawn [hidden],html #loading.dawn:is(.basla,.ready) .ld-ipucu,
  html #loading.dawn.stuck .dawn-controls :is(.sv-go,.ld-go,.arrival-progress,.ld-ipucu,.ld-note) {display:none!important}
 }
@@ -31,21 +32,28 @@
  content:"";position:absolute;inset:0;mix-blend-mode:screen;
  background:radial-gradient(ellipse 7% 20% at 81% 40%,#ff6b1629,transparent),radial-gradient(ellipse 7% 13% at 21% 48%,#fff3be25,transparent)
 }
+/* Dekor ve düğme aynı merkezde. Tek ilerleme göstergesi hazır olunca yerini düğmeye bırakır. */
 #loading.dawn .dawn-atmosphere::after {
- content:"";position:absolute;inset:84% 6% 1%;background:url(../img/safak-pano.webp) center/100% 100% no-repeat;
- filter:brightness(.88) drop-shadow(0 -6px 8px #0c0709aa);
+ content:"";position:absolute;left:50%;translate:-50% 50%;
+ bottom:calc(var(--dawn-base) + clamp(23px,4.025cqh,54px));
+ width:clamp(226px,29cqw,744px);height:clamp(57px,10.9cqh,146px);
+ background:url(../img/safak-pano.webp) center/100% 100% no-repeat;
+ filter:drop-shadow(0 4px 7px #070409ad)
 }
+#loading.dawn {--dawn-base:max(14px,calc(6.2cqh + var(--sab,0px)))}
+#loading.dawn:not(.ready,.basla) .dawn-atmosphere::after,
+#loading.dawn:has(.ld-note:not(:empty),.ld-err:not([hidden]),.arrival-progress:not([aria-valuenow="100"])) .dawn-atmosphere::after {display:none}
 #loading.dawn .dawn-atmosphere {inset:0;overflow:hidden}
 #loading.dawn .dawn-atmosphere i {display:none}
 #loading.dawn .dawn-controls {
- inset:auto var(--sar,0px) max(6px,calc(3.1cqh + var(--sab,0px))) var(--sal,0px);
+ inset:auto 0 var(--dawn-base);
  display:flex;flex-direction:column;align-items:center;justify-content:end;gap:max(5px,1.05cqh);
  font:500 clamp(11px,min(1.18cqw,2.48cqh),32px)/1.15 "K11 Sans",Arial,sans-serif;
  text-align:center;color:#ffebbe;text-shadow:0 1px 3px #000;pointer-events:auto
 }
 .dawn .arrival-progress {
  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:.54em;
- width:clamp(256px,41.5cqw,105cqh);height:max(21px,3.75cqh);border:1px solid #b9995b;border-radius:4px;
+ width:clamp(266px,43cqw,106cqh);height:max(26px,4.2cqh);border:1px solid #b9995b;border-radius:4px;
  background:var(--r-ilerleme_bari_cerceve_v10_9slice,linear-gradient(#66553a,#191817 24%,#070607 76%,#877252)) center/128% 286% no-repeat #141116;
  box-shadow:0 0 0 2px #0b0807,0 3px 7px #000,0 0 1.2em #e3894444;
  font:inherit;color:#fffbea;text-shadow:0 1px 2px #150c00,1px 0 2px #170601,-1px 0 2px #231001
@@ -58,14 +66,15 @@
  background:linear-gradient(#ffdc81,#c58a31 32%,#8a4d1d 62%,#d68c34);box-shadow:inset 0 0 3px #ffc253
 }
 .dawn .dawn-track i::after {content:"";position:absolute;right:0;inset-block:0;width:3px;background:#fff1b7;box-shadow:0 0 8px 2px #ffbd48}
-.dawn .arrival-progress::before,.dawn .arrival-progress::after {
- --hue:#224a70;top:54%;content:"";position:absolute;right:100%;height:148%;width:34%;
- background:linear-gradient(#f4d794 4%,#382917 12%,var(--hue) 19%,#0d1119 72%,#ab8849 86%,#3f2b1a 98%);
- clip-path:polygon(0 50%,20% 0,100% 0,93% 50%,100% 100%,20% 100%);
-}
-.dawn .arrival-progress::after {--hue:#88301b;left:100%;scale:-1 1}
+#loading.dawn [aria-valuenow="0"] .dawn-track i::after {display:none}
+
 .dawn .ld-note:empty {display:none}
 .dawn .ld-ipucu,.dawn .ld-note,.dawn .ld-err {width:min(84cqw,115cqh);overflow:auto;max-height:17cqh;overflow-wrap:anywhere;padding:.45em .8em;background:#0e0d13db;border-block:1px solid #a9854a75}
+#loading.dawn .ld-ipucu {
+ width:fit-content;max-width:min(78cqw,100cqh);text-wrap:balance;
+ background:linear-gradient(90deg,transparent,#0c0809bc 10% 90%,transparent);border:none;
+ padding:.45em 2.5em;color:#fff1d7;text-shadow:0 1px 3px #000,0 0 4px #000
+}
 #loading.dawn .ld-err {font:inherit!important;letter-spacing:normal!important;color:#ffdcbd;max-height:32cqh}
 @media(prefers-reduced-motion:no-preference){
  html:not(.gfx-low) .dawn .dawn-track i {transition:width .3s ease-out}
@@ -85,8 +94,7 @@
  @keyframes dawn-drift {0%,100%{opacity:0}15%{opacity:.94}62%{opacity:.54;transform:translate(2cqw,-17cqh)}100%{transform:translate(-1cqw,-39cqh) scale(.55)}}
 }
 @container dawn (height < 460px){
- #loading.dawn .dawn-atmosphere::after {inset:auto 2% 2px;height:max(81px,18cqh)}
- #loading.dawn .dawn-controls {bottom:max(7px,var(--sab,0px))}
+ #loading.dawn .dawn-atmosphere::after {height:58px}
  .dawn .arrival-progress {width:52cqw}
 }
 @container dawn (aspect-ratio > 5/2) {

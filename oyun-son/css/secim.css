@@ -1,12 +1,12 @@
 /* R003 • Kayıtlı karakterler. Oyun sahnesinin üstünde canlı yuvalar. */
 #tksel.roster {
  position:absolute;isolation:isolate;inset:0;z-index:9;container:roster / size;overflow:hidden;
- --warm:#e9c57c;--foil:#f8db9f;--iris:#21324a;--flare:#8dceff2e;--paper:#f3e9d6;
+ --active:var(--r-sekme_aktif_v9_9slice);--warm:#e9c57c;--foil:#f8db9f;--iris:#21324a;--flare:#8dceff2e;--paper:#f3e9d6;
  --story:"Source Serif 4",Georgia,serif;--crest:var(--v16-arma-sancak);
  font:500 14px/1.15 Roboto,sans-serif;color:var(--paper);text-shadow:0 1px 2px #000;
  background:linear-gradient(90deg,#05071725,transparent 33%,#0907151f 55%,#09071354)
 }
-#tksel.roster[data-race=ocak] {--iris:#451919;--flare:#ff633320;--crest:var(--v16-arma-ocak)}
+#tksel.roster[data-race=ocak] {--active:var(--r-sekme_aktif_v12_9slice);--iris:#451919;--flare:#ff633320;--crest:var(--v16-arma-ocak)}
 #tksel.roster * {box-sizing:border-box}
 #tksel.roster button {
  position:relative;cursor:pointer;min-height:44px;min-width:44px;font:inherit;text-shadow:inherit;color:inherit;
@@ -16,7 +16,28 @@
 #tksel.roster button:active {filter:brightness(1.24)}
 #tksel.roster button:disabled {cursor:progress;filter:saturate(.5)}
 .roster-window {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-#tksel.roster .look-zoom {top:max(45px,8.7cqh);left:max(1.5cqw,var(--sal,0px))}
+#tksel.roster .roster-scene {
+ position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 100%;
+ pointer-events:none;user-select:none
+}
+#tksel.roster header .look-zoom {
+ position:relative;inset:auto;flex:none;width:clamp(44px,5.7cqw,108px);height:100%;aspect-ratio:auto
+}
+#tksel.roster header .look-zoom::before {
+ inset:12% 1%;border-radius:max(4px,.5cqw);
+ background:#10131c var(--r-buton_ikincil_v9_9slice,none) center/100% 100% no-repeat;
+ border:0;box-shadow:none
+}
+#tksel.roster header .look-zoom[aria-pressed=true]::before {
+ background-image:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#bb872e,#794b17))
+}
+#tksel.roster header .look-zoom svg {width:100%;height:46%}
+#tksel.roster .roster-window::before {
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#05050b57,transparent 19%),radial-gradient(ellipse at 50% 55%,transparent 48%,#08060a47);
+}
+#tksel.roster.roster-zoom .roster-window::before {background:linear-gradient(90deg,#08060b94,#11101939)}
+
 #tksel.roster.roster-zoom .roster-window {mask-image:linear-gradient(#000 75%,transparent)}
 #tksel.roster.roster-zoom .roster-figure::before {display:none}
 .roster-figure {position:absolute;pointer-events:none;z-index:-1}
@@ -25,9 +46,9 @@
 .roster-figure::before {top:var(--foot);width:82%;height:10%;background:radial-gradient(ellipse,#0b0705ed,#100b08a6 42%,transparent 70%)}
 .roster-figure::after {top:50%;width:140%;height:108%;background:radial-gradient(ellipse,var(--flare),transparent 68%)}
 #tksel.roster header {
- position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:.94cqw;height:max(43px,7.15cqh);
- padding-inline:max(2cqw,var(--sal,0px)) max(1.15cqw,var(--sar,0px));border-block:1px solid #b28338;
- background:linear-gradient(90deg,#100e16,var(--iris) 15%,#100f19 50%,#100e15);
+ position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:.94cqw;height:max(46px,7.65cqh);
+ padding-inline:max(1.1cqw,var(--sal,0px)) max(1.15cqw,var(--sar,0px));border-block:1px solid #b28338;
+ background:#100e16 var(--r-liste_satiri_v10_9slice,none) center/115% 155% no-repeat;
  box-shadow:inset 0 0 0 2px #08070b,0 2px 5px #09070a
 }
 #tksel.roster header>i {width:max(28px,3.4cqw);height:92%;background:var(--crest) center/contain no-repeat}
@@ -42,19 +63,19 @@
 .roster-count em {display:block;rotate:45deg;width:.52em;height:.52em;border:1px solid #cb9f5a}
 .roster-count .set {background:#f6cd7e;box-shadow:0 0 .45em #e49a35a8}
 #tksel.roster section {
- position:absolute;top:12.15cqh;bottom:16.85cqh;right:max(2.75cqw,var(--sar,0px));width:36cqw;
- background:linear-gradient(160deg,#0e0f19f8,#11131ffb 68%,#0d0f18f7);
+ position:absolute;top:12.15cqh;bottom:16.85cqh;right:max(2.75cqw,var(--sar,0px));width:28.5cqw;
+ background:#11131f var(--r-ana_cerceve_v13_9slice,none) center/110% 110% no-repeat;
  border:2px ridge #d4ad68;border-radius:max(6px,.9cqw);box-shadow:inset 0 0 0 3px #0d0d15,0 3px 12px #000a;
- display:flex;flex-direction:column;padding:0 1.8cqw 8.45cqh
+ display:flex;flex-direction:column;padding:0 1.25cqw 4.5cqh
 }
-#tksel.roster h2 {display:flex;justify-content:center;align-items:center;gap:.4em;min-height:8.94cqh;font-size:max(12px,1.43cqw);white-space:nowrap}
+#tksel.roster h2 {background:linear-gradient(90deg,transparent,#09090ee8 9% 91%,transparent) center/100% 67% no-repeat;display:flex;justify-content:center;align-items:center;gap:.4em;min-height:8.94cqh;font-size:max(12px,1.43cqw);white-space:nowrap}
 #tksel.roster nav {
- flex:1;display:grid;grid-auto-rows:minmax(62px,1fr);gap:2.28cqh;overflow:auto;overscroll-behavior:contain;
+ flex:1;display:grid;grid-auto-rows:minmax(62px,1fr);min-height:0;gap:2.28cqh;overflow:auto;overscroll-behavior:contain;
  scrollbar-color:#be8c47 #0b1018;scrollbar-width:thin;padding:1px
 }
 #tksel.roster .roster-slot {
  display:flex;align-items:center;gap:1.15cqw;min-width:0;padding:.66cqh 1cqw;text-align:left;
- background:linear-gradient(125deg,#181b29,#141520);border-radius:max(4px,.48cqw);border:1px solid #947543;
+ background:#171922 var(--r-liste_satiri_v10_9slice,none) center/110% 128% no-repeat;border-radius:max(4px,.48cqw);border:1px solid #947543;
  box-shadow:inset 0 0 0 2px #100e15;overflow-wrap:anywhere
 }
 #tksel.roster .roster-slot.on {
@@ -66,7 +87,7 @@
  transform:rotate(45deg);background:#fff3c6;box-shadow:0 0 .56em #ffb22f
 }
 .roster-portrait {
- flex:none;display:block;width:min(6.9cqw,12.15cqh);aspect-ratio:1;border:1px solid #b79156;border-radius:8%;
+ flex:none;display:block;width:min(5.92cqw,11.5cqh);aspect-ratio:1;border:1px solid #b79156;border-radius:8%;
  background:radial-gradient(ellipse at center,#3a3842,#08090d 79%);overflow:hidden
 }
 .roster-portrait img {width:100%;height:100%;display:block;object-fit:contain}
@@ -78,8 +99,8 @@
 #tksel.roster .roster-add {flex-direction:column;justify-content:center;text-align:center;gap:1.5cqh}
 #tksel.roster .roster-add b {font-size:max(13px,1.39cqw)}
 #tksel.roster #tkenter {
- position:absolute;right:max(4.62cqw,calc(var(--sar,0px) + 1.88cqw));bottom:max(5.8cqh,var(--sab,0px));
- width:32.2cqw;min-height:max(44px,8.05cqh);padding:.3em .6em;
+ position:absolute;right:max(2.75cqw,var(--sar,0px));bottom:max(5.8cqh,var(--sab,0px));
+ width:28.5cqw;min-height:max(44px,8.05cqh);padding:.3em .6em;
  border:2px ridge #ffdb81;border-radius:max(4px,.55cqw);box-shadow:inset 0 0 0 2px #754718,0 2px 5px #060309;
  background:linear-gradient(#c69339,#9a661d);font:700 max(13px,min(1.44cqw,3.4cqh))/1.15 Roboto,sans-serif;
  text-transform:uppercase;letter-spacing:.025em;overflow-wrap:anywhere;color:#fff5d7
@@ -90,20 +111,23 @@
 }
 @container roster (height < 600px) or (width < 950px) {
  #tksel.roster section {
-  top:max(46px,9.1cqh);bottom:max(calc(56px + var(--sab,0px)),14.3cqh);width:max(39cqw,258px);
+  top:max(49px,9.1cqh);bottom:max(calc(56px + var(--sab,0px)),14.3cqh);width:max(31cqw,176px);
   right:max(1.5cqw,var(--sar,0px));padding:0 1cqw 1.4cqh
  }
  #tksel.roster nav {grid-auto-rows:minmax(54px,1fr);gap:1cqh}
  #tksel.roster h2 {min-height:max(23px,6.7cqh)}
  #tksel.roster .roster-slot {padding:2px .86cqw;gap:1cqw}
  #tksel.roster .roster-details {gap:1px}
- #tksel.roster .roster-portrait {width:max(41px,min(6.2cqw,13cqh))}
+ #tksel.roster .roster-portrait {width:max(38px,min(5.8cqw,12cqh))}
  #tksel.roster .roster-add {gap:.5cqh}
- #tksel.roster #tkenter {right:max(1.5cqw,var(--sar,0px));width:max(39cqw,258px);bottom:max(5px,var(--sab,0px))}
+ #tksel.roster #tkenter {right:max(1.5cqw,var(--sar,0px));width:max(31cqw,176px);bottom:max(5px,var(--sab,0px))}
 }
 @container roster (height < 391px) {
  #tksel.roster .roster-role {display:none}
  #tksel.roster .roster-slot small {line-height:1.04}
+ #tksel.roster nav {grid-auto-rows:minmax(46px,1fr)}
+ #tksel.roster .roster-portrait {width:38px}
+ #tksel.roster .roster-count {padding:.48em .72em}
 }
 @media (prefers-reduced-motion:no-preference) {
  #tksel.roster .roster-figure .swap {animation:roster-light .28s ease-out}
@@ -116,22 +140,49 @@
 #tksel.roster .roster-slot[data-race=sancak] {--tint:#203756;--edge:#93bad9}
 #tksel.roster .roster-slot[data-race=ocak] {--tint:#53241b;--edge:#ed9d68}
 #tksel.roster .roster-slot.on {
- background:linear-gradient(103deg,var(--tint),#12141cef 83%),url(../img/safak-pano.webp) center/115% 150%;
+ background:linear-gradient(100deg,#09081078,#0d0b1561),var(--active,none) center/120% 167% no-repeat;
  border-color:#ffda85;box-shadow:inset 0 0 0 2px #6a4925,inset 0 0 .8cqw #090604,0 0 .48cqw #d59d463b
 }
-#tksel.roster .roster-slot.on::after {width:.48em;height:.48em;border:1px solid #4a2d15;background:#ffdf85;box-shadow:0 0 0 1px #dba454,0 0 .55em #cd832d}
+#tksel.roster .roster-slot.on::after {width:clamp(5px,.52cqw,12px);height:clamp(5px,.52cqw,12px);border:1px solid #4a2d15;background:#ffdf85;box-shadow:0 0 0 1px #dba454,0 0 .55em #cd832d}
 #tksel.roster .roster-slot .roster-portrait {
  background:radial-gradient(ellipse at 50% 25%,var(--tint),#090a0e);border:2px ridge #cda561;
  box-shadow:0 1px 4px #000c,inset 0 0 .65cqw #0009
 }
 #tksel.roster .roster-slot[data-class=warrior] img {scale:1.22;transform-origin:50% 12%}
 #tksel.roster .roster-level {font-weight:700;color:var(--edge);white-space:nowrap}
-#tksel.roster .roster-add {background:radial-gradient(ellipse,#1d1a1d,#0d0e16);border-color:#766045}
+#tksel.roster .roster-add {background:#10101a var(--r-girdi_kutusu_v11_9slice,none) center/106% 122% no-repeat;border-color:#766045}
 #tksel.roster .roster-add b>span:first-child {color:#ebbd71;text-shadow:0 0 7px #ffad4c80}
 #tksel.roster h2::before,#tksel.roster h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ac8a50)}
 #tksel.roster h2::after {scale:-1 1}
-#tksel.roster #tkenter {background:linear-gradient(#e2b968,#ab7427 18%,#97621f 53%,#794513 55%,#ac7529);text-shadow:0 1px 2px #402007}
+#tksel.roster #tkenter i {font-style:normal}
+#tksel.roster #tkenter {background:#96641f var(--r-buton_kusan_altin_v9_9slice,none) center/102% 118% no-repeat;text-shadow:0 1px 2px #402007}
 @container roster (height >= 540px) {
  #tksel.roster section {padding-bottom:3.5cqh}
- #tksel.roster .roster-slot small {font-size:max(12px,1.05cqw)}
+ #tksel.roster .roster-slot small {font-size:max(11px,1.05cqw)}
+}
+@container roster (width >= 950px) and (height >= 600px) {
+ #tksel.roster section {top:12.55cqh;padding-bottom:4.5cqh}
+ #tksel.roster .roster-details {gap:.84cqh}
+ #tksel.roster .roster-slot small {font-size:max(12px,1cqw)}
+}
+#tksel.roster .roster-slot:not(.roster-add) .roster-details b,
+#tksel.roster .roster-details small {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tksel.roster .roster-slot:hover:not(.on) {border-color:#e0bd78}
+#tksel.roster .roster-slot:focus-visible {outline-offset:-4px}
+
+@container roster (width < 950px) {
+ #tksel.roster :is(.roster-origin,.roster-role) {display:none}
+ #tksel.roster .roster-details {flex:1}
+ #tksel.roster .roster-slot small {font-size:11px}
+ #tksel.roster .roster-slot b {font-size:clamp(12px,1.55cqw,14px)}
+ #tksel.roster #tkenter {font-size:clamp(12px,1.52cqw,14px);padding-inline:3px}
+ #tksel.roster .roster-slot {gap:.7cqw}
+}
+@container roster (width < 715px) {
+ #tksel.roster h2 {font-size:11px;letter-spacing:0;gap:.16em}
+ #tksel.roster .roster-details small {white-space:normal;line-height:1.1}
+ #tksel.roster .roster-details small[translate=no] {white-space:nowrap}
+ #tksel.roster #tkenter {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+ #tksel.roster #tkenter i {display:none}
+ #tksel.roster #tkenter :is(span,b) {font-size:12px;line-height:1.12;letter-spacing:.02em}
 }

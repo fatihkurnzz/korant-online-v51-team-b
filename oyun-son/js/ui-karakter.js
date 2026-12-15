@@ -1,5 +1,6 @@
-import { paintLook, inspectButton, toggleInspect, inspectHero } from './kahraman-renk.js';
+import { eyePoint, paintLook, inspectButton, toggleInspect, inspectHero } from './kahraman-renk.js';
 import { heroBust } from './astra.js';
+import { r4Url } from './rev04.js';
 // Hesap ve karakter yerleri (sürüm 13): karakter seçme ekranı. Oluşturma ekranı ui-olustur.js'tedir (ACT.charCreate).
 // Kurallar shared/account.js (char.list / char.create / char.select / char.nameFree); istemci api.js act('char.*').
 // Karakter silme oyundan kaldırıldı (sürüm 13): ne düğmesi ne kuralı vardır.
@@ -34,11 +35,33 @@ let box = null; // seçme ekranının kabı
 const cards = () => ACC?.chars || [];
 const max = () => ACC?.max || CHAR.slots;
 const gOf = c => (c.look?.gender ?? c.gender) === 'f' ? 'f' : 'm';
+// Hazır 2B dekor için her kart dokunuşunda 3B dekor kurma.
+// Yedek sahne yalnız resim alınamazsa gerekir.
+function backdrop(race) {
+  const el = box.querySelector('.roster-scene');
+  const src = r4Url('sahne:secim-' + (race === 'ocak' ? 'kragmir' : 'elentha'));
+  if (src && el.getAttribute('src') === src) return;
+  function fallback() {
+    if (!box?.contains(el) || box.dataset.race !== race) return;
+    el.hidden = true;
+    el.onerror = null;
+    el.removeAttribute('src');
+    stageRace(race); stageHero(null);
+  }
+  if (!src) return fallback();
+  stageClose();
+  el.onerror = fallback;
+  el.hidden = false;
+  el.src = src;
+}
+function refreshBackdrop(event) {
+  if (box && (event.type === 'dd-r4-geri' || event.detail?.paket === 'astra')) backdrop(box.dataset.race);
+}
 function stage(c, first) {
   if (first) { hud.hidden = true; closeWin(true); closeModal(); hideTown(); hideChatBar(); hideBattleUI(); clearScene(); }
   setShift(0, 0.02); setHfov(46); setMood(c.race); setUpdater(null);
-  stageRace(c.race); stageHero(null);
   box.dataset.race = c.race;
+  backdrop(c.race);
   box.querySelector('#tkenter b').textContent = c.name;
   const im = box.querySelector('#kshero img'), src = sprUrl(c.race, c.cls, gOf(c));
   if (im.getAttribute('src') !== src) {
@@ -53,23 +76,29 @@ function placeHero(c = cards().find(x => x.id === SEL)) {
   if (!figure || !c || !box.offsetWidth) return;
   const w = box.offsetWidth, h = box.offsetHeight;
   const right = box.querySelector('section').offsetLeft;
-  const cx = Math.min(w * .376, right * .615);
+  // Omuz dışına taşan aksesuarlar ve asimetrik pozlar yüzü merkezden kaydırmasın.
+  const cx = w / 2, [axis] = eyePoint(c.race, c.cls, gOf(c));
   const bx = sprBox(c.race, c.cls, gOf(c)) || [0, 0, 512, 768];
   const foot = Math.min(h * .84, (box.querySelector('p')?.offsetTop ?? h) - 4);
-  const top = Math.max(box.querySelector('header').offsetHeight + 6, h * .157);
-  const s = Math.min((foot - top) / (bx[3] - bx[1]), 1.92 * (right - cx) / (bx[2] - bx[0]));
+  const top = Math.max(box.querySelector('header').offsetHeight + 6, h * .136);
+  const s = Math.min((foot - top) / (bx[3] - bx[1]), Math.max(1, right - cx - 6) / Math.max(1, bx[2] - axis));
   const clip = figure.parentElement;
   if (box.classList.contains('roster-zoom')) {
     const edge = box.querySelector('header').offsetHeight;
     const base = box.querySelector('p')?.offsetTop ?? h;
-    inspectHero(figure, c.race, c.cls, gOf(c), 0, edge, right, Math.max(1,base-edge), s);
+    inspectHero(figure, c.race, c.cls, gOf(c), w - right, edge, 2 * right - w, Math.max(1,base-edge), s);
     return;
   }
   clip.removeAttribute('style');
-  figure.style.cssText = `--foot:${100*bx[3]/768}%;--axis:${100*(bx[0]+bx[2])/1024}%;width:${512 * s}px;height:${768 * s}px;left:${cx - (bx[0] + bx[2]) * s / 2}px;top:${foot - bx[3] * s}px`;
+  figure.style.cssText = `--foot:${100*bx[3]/768}%;--axis:${100*axis/512}%;width:${512 * s}px;height:${768 * s}px;left:${cx - axis * s}px;top:${foot - bx[3] * s}px`;
 }
 let offView = null;
-export const closeSel = () => { offView?.(); offView = null; box?.remove(); box = null; };
+export const closeSel = () => {
+  offView?.(); offView = null;
+  window.removeEventListener('dd-r4', refreshBackdrop);
+  window.removeEventListener('dd-r4-geri', refreshBackdrop);
+  box?.remove(); box = null;
+};
 
 // ---------- Karakter seçme ----------
 ACT.charSelect = async d => {
@@ -81,9 +110,9 @@ ACT.charSelect = async d => {
   drawSel();
   stage(cards().find(x => x.id === SEL), true);
 };
-function card(c) {
-  if (!c) return `<button class="roster-slot roster-add" data-a="charCreate">
-    <b><span aria-hidden="true">＋</span> <span>Boş karakter yuvası</span></b><small>Yeni karakter</small></button>`;
+function card(c, index) {
+  if (!c) return `<button class="roster-slot roster-add" data-a="charCreate" aria-label="${index + 1}. yuvada karakter oluştur">
+    <b><span aria-hidden="true">＋</span> <span>Boş karakter yuvası</span></b><small>Yeni karakter oluştur</small></button>`;
   const cls = CLASSES[c.cls], title = c.cls === 'priest' ? PRIEST_NAME[c.race] : cls?.name;
   const portrait = heroBust(c.race, c.cls, gOf(c)) || yuzUrl(c.race, gOf(c), c.look?.face);
   return `<button class="roster-slot ${c.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(c.id)}"
@@ -91,7 +120,7 @@ function card(c) {
     <span class="roster-portrait" aria-hidden="true"><img src="${portrait || ''}" alt="" draggable="false"></span>
     <span class="roster-details">
       <b translate="no">${esc(c.name)}</b>
-      <small><span class="roster-level">Sv. ${c.lvl}</span> <span>${esc(title || '')}</span> · ${FACTIONS[c.race]?.name || ''} · <span>${RACE[c.race] || ''}</span></small>
+      <small><span class="roster-level">Sv. ${c.lvl}</span> <span>${esc(title || '')}</span> · ${FACTIONS[c.race]?.name || ''}<span class="roster-origin"> · ${RACE[c.race] || ''}</span></small>
       ${c.clan ? `<small translate="no">${esc(c.clan)}</small>` : ''}
       <small class="roster-role">${esc(cls?.role || '')}</small>
     </span></button>`;
@@ -107,9 +136,10 @@ function drawSel() {
     ACT[b.dataset.a]?.(b.dataset, b);
   });
   const list = cards(), slots = Array.from({ length: max() }, (_, i) => list[i] || null);
-  view.innerHTML = `<div class="roster-window" aria-hidden="true"><div id="kshero" class="roster-figure"><img alt="" draggable="false"></div></div>
-    ${inspectButton('data-a="tkInspect"')}
+  view.innerHTML = `<img class="roster-scene" alt="" draggable="false" hidden>
+    <div class="roster-window" aria-hidden="true"><div id="kshero" class="roster-figure"><img alt="" draggable="false"></div></div>
     <header>
+      ${inspectButton('data-a="tkInspect"')}
       <i aria-hidden="true"></i><h1>Karakter seçimi</h1>
       <div class="roster-count"><span>${LOCAL ? 'Yerel kayıt' : 'Karakterler'}</span> <b>${list.length} / ${max()}</b>
         <i aria-hidden="true">${slots.map(c => c ? '<em class="set"></em>' : '<em></em>').join('')}</i>
@@ -119,10 +149,12 @@ function drawSel() {
       <h2 id="roster-title"><span>Karakter yuvaları</span> (${list.length} / ${max()})</h2>
       <nav aria-labelledby="roster-title">${slots.map(card).join('')}</nav>
     </section>
-    <button data-a="tkEnter" id="tkenter" aria-live="polite"><span>Oyuna gir</span> — <b translate="no"></b></button>
+    <button data-a="tkEnter" id="tkenter" aria-live="polite"><span>Oyuna gir</span> <i aria-hidden="true">—</i> <b translate="no"></b></button>
     ${LOCAL ? '<p>Karakterler bu cihazda saklanır.</p>' : ''}`;
   const game = document.getElementById('game');
   if (game) game.insertBefore(view, document.getElementById('win')); else document.body.appendChild(view);
+  window.addEventListener('dd-r4', refreshBackdrop);
+  window.addEventListener('dd-r4-geri', refreshBackdrop);
   offView = onView(() => requestAnimationFrame(() => { if (box === view) placeHero(); }));
 }
 ACT.tkInspect = () => {
