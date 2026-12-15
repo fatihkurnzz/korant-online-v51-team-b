@@ -346,7 +346,10 @@ export function redraw() {
   const grid = page.querySelector('.ward-grid');
   const gridY = grid?.scrollTop, filterKey = () => page.querySelector('.ward-filters .on')?.textContent;
   const oldKey = filterKey();
+  // Canlı Oba Avı yenilenirken ve satın alırken açık sütunun konumunu koru.
+  const clanScroll = new Map([...page.querySelectorAll('.clan-pane')].map(el => [el.dataset.view, el.scrollTop]));
   page.innerHTML = W.render(W.tab);
+  if (clanScroll.size) for (const el of page.querySelectorAll('.clan-pane')) el.scrollTop = clanScroll.get(el.dataset.view) || 0;
   if (ward && page.querySelector('.ward-left')) ACT.wardPanel();
   const stats = page.querySelector('.ward-stats'), filters = page.querySelector('.ward-filters');
   if (stats) stats.scrollTop = statScroll;

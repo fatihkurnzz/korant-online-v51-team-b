@@ -65,10 +65,10 @@ ACT.clan = d => {
     tabs: lobbyTabs(), tabsFn: () => lobbyTabs(cur().data)
   });
   p25cLoad();
-  // 19 Kas: sekme şeridinde yalnız altı ana sekme, pencerenin üstünde (top). Sancak ve Hisar klan toprağındaki binalarından açılır;
+  // 19 Kas: sekme şeridinde yalnız yedi ana sekme, pencerenin üstünde (top). Sancak ve Hisar klan toprağındaki binalarından açılır;
   // onlardan biri açıksa şeritte geçici olarak görünür.
   const tabs = TABS.filter(t => TOP_TABS.includes(t.id) || t.id === K.tab);
-  const cfg = { title: 'Klan Karargâhı', tab: K.tab, tabs, top: true, load: loadHome, render: home, onTab: t => { K.tab = t; } };
+  const cfg = { title: 'Klan Karargâhı', fitInterior: true, tab: K.tab, tabs, top: true, load: loadHome, render: home, onTab: t => { K.tab = t; } };
   openWin(cfg);
   // Oba Avı sekmesi açıkken toplam hasar, sandık kademeleri ve sıralama kendiliğinden yenilenir (canlı av)
   clearInterval(K.timer);
@@ -157,7 +157,12 @@ function home(tab) {
   const D = cur().data;
   if (!D) return loading;
   icmArma(D.clan?.banner ? emblemSvg(D.clan.banner.s) : ''); // P30: karargâh sahnesindeki boş sancaklara klan arması
-  return tab === 'hq' ? hq(D) : tab === 'uyeler' ? members(D) : tab === 'gorev' ? quests(D) : tab === 'dukkan' ? shop(D) : tab === 'sancak' ? bannerTab(D) : tab === 'av' ? huntTab(D) : tab === 'hazine' ? treasury(D) : tab === 'hisar' ? hisarTab(D) : general(D);
+  const book = tab === 'gorev' || tab === 'dukkan';
+  const ledger = ['uyeler', 'hazine', 'genel'].includes(tab);
+  const pane = (key, html) => `<section class="clan-pane" data-view="${key}">${html}</section>`;
+  const body = book ? pane('gorev', quests(D)) + pane('dukkan', shop(D))
+    : pane(tab, tab === 'sancak' ? bannerTab(D) : tab === 'hisar' ? hisarTab(D) : tab === 'hq' ? hq(D) : tab === 'av' ? huntTab(D) : tab === 'uyeler' ? members(D) : tab === 'hazine' ? treasury(D) : general(D));
+  return `<div class="clan-desk" data-current="${tab}">${ledger ? clanSeal(D) : tab === 'av' ? `<div class="clan-quarry" aria-hidden="true">${mobImg('tepegoz', true, '')}</div>` : ''}${body}</div>`;
 }
 const myCape = D => ({ c: D.clan.banner.c, a: D.clan.banner.a, s: D.clan.banner.s, l: capeStep(D.clan.lvl) });
 // Bir seviyenin getirdikleri (tablolardan)
@@ -178,15 +183,18 @@ const LOG = {
   tax: l => `Hisar vergisinden klan hazinesine <b>${fmt(l.n)} akçe</b> geçti`,
   fac: l => `<b>${esc(l.a)}</b> ${l.n}. seviyeye yükseldi`, facs: l => `<b>${esc(l.b)}</b>, <b>${esc(l.a)}</b> tesisini ${l.n}. seviyeye yükseltmeye başladı`,
 };
-function general(D) {
-  const C = D.clan, max = C.lvl >= CLAN_MAX_LEVEL, don = S.daily.cdon || 0, left = donateCap(S.lvl) - don;
+function clanSeal(D) {
+  const C = D.clan, max = C.lvl >= CLAN_MAX_LEVEL;
   const power = C.members.reduce((a, m) => a + m.power, 0);
   return `<div class="kl-head">${bannerSvg(C.banner, 'lg')}<div class="grow">
       <h3 class="kl-name"><span style="color:${FACTIONS[C.faction].color}">${esc(C.name)}</span> <span class="chip kl-lv">Seviye ${C.lvl}</span> ${rankChip(D.me.rank)}</h3>
       <div class="pbar"><i style="width:${max ? 100 : Math.min(100, 100 * C.xp / C.need)}%"></i></div>
       <p class="mut">${max ? `En yüksek seviye · ${fmt(C.xp)} klan deneyimi` : `Klan deneyimi <b>${fmt(C.xp)}/${fmt(C.need)}</b> · ${C.lvl + 1}. seviye: ${perksOf(C.lvl + 1).join(', ')}`}</p>
-      <div class="kv kl-kv"><div><small>Üye</small>${C.members.length}/${C.cap}</div><div><small>Klan gücü</small>${fmt(power)}</div><div><small>${NISAN.name}</small>${fmt(S.nisan || 0)}</div></div></div></div>
-    <div class="row">${resTile('akce')}<div class="grow"><b>Klan kasasına bağış</b> <span class="chip cnt">Bugün ${fmt(don)}/${fmt(donateCap(S.lvl))}</span><br><span class="mut">Her ${CLAN_XP.donatePer} akçe 1 klan deneyimi, her ${NISAN.donatePer} akçe 1 ${NISAN.name} kazandırır.</span>
+      <div class="kv kl-kv"><div><small>Üye</small>${C.members.length}/${C.cap}</div><div><small>Klan gücü</small>${fmt(power)}</div><div><small>${NISAN.name}</small>${fmt(S.nisan || 0)}</div></div></div></div>`;
+}
+function general(D) {
+  const C = D.clan, don = S.daily.cdon || 0, left = donateCap(S.lvl) - don;
+  return `<div class="row">${resTile('akce')}<div class="grow"><b>Klan kasasına bağış</b> <span class="chip cnt">Bugün ${fmt(don)}/${fmt(donateCap(S.lvl))}</span><br><span class="mut">Her ${CLAN_XP.donatePer} akçe 1 klan deneyimi, her ${NISAN.donatePer} akçe 1 ${NISAN.name} kazandırır.</span>
       <div class="kl-don">${CLAN_DONATE.steps.map(n => `<button class="btn sm" data-a="klDonate" data-n="${n}" ${n <= left && S.akce >= n ? '' : 'disabled'}>${ri('akce')} ${fmt(n)}</button>`).join('')}</div></div></div>
     <div class="row">${med('quest')}<div class="grow"><b>Klan içi duyuru</b><br><span class="kl-txt ${C.notice ? '' : 'mut'}"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</span><br><b>Tanıtım</b> <span class="mut">(herkese açık · en az güç: ${fmt(C.minPower || 0)})</span><br><span class="kl-txt ${C.promo ? '' : 'mut'}"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(C.promo) : 'Tanıtım yok.'}</span></div>${can(D.me.rank, 'notice') ? '<button class="btn sm" data-a="klNotice">Düzenle</button>' : ''}</div>
     <h3>Bağış sıralaması <span class="mut">· yalnızca klan içinde görünür</span></h3><div class="board kl-mem">${[...C.members].filter(m => m.don > 0).sort((a, b) => b.don - a.don).slice(0, 10).map((m, i) => `<div class="${m.me ? 'me' : ''}"><span>${i + 1}.</span><b>${esc(m.name)}</b><span>${ri('akce')}${fmt(m.don)}</span></div>`).join('') || '<p class="mut">Henüz bağış yok.</p>'}</div>
@@ -266,7 +274,7 @@ function shop(D) {
       const n = bought[it.id] || 0, lock = C.lvl < it.lvl, ok = !lock && n < it.max && (S.nisan || 0) >= it.cost;
       return `<div class="card ${lock ? 'soon' : ''}">${resTile(lootKind(it.give))}<b>${it.name}</b><span class="mut">${it.id === 'muska' ? MUSKA_DESC : it.desc || '&nbsp;'}</span>
         <span class="chip cnt">${lock ? `${ri('lock')} Klan Sv. ${it.lvl}` : `Bu hafta ${n}/${it.max}`}</span>
-        <button class="btn sm ${ok ? 'green' : ''}" data-a="klBuy" data-id="${it.id}" ${ok ? '' : 'disabled'}>${ri('nisan')} ${it.cost}</button></div>`;
+        <button class="btn sm ${ok ? 'green' : ''}" data-a="klBuy" data-id="${it.id}" ${ok ? '' : 'disabled'}>Satın Al ${ri('nisan')} ${it.cost}</button></div>`;
     }).join('')}</div>`;
 }
 ACT.klBuy = async d => { const r = await run('clan.buy', { id: d.id }); if (r) { lootToast(r.loot); redraw(); } };
@@ -307,7 +315,7 @@ function huntTab(D) {
   }).join('');
   const rankRow = (m, i) => { const R = m.dmg > 0 ? huntRankReward(i + 1, dealers.length) : null; return `<div class="${m.me ? 'me' : ''}"><span>${m.dmg > 0 ? `${i + 1}.` : '—'}</span><b>${esc(m.name)}</b><span class="kl-rw">${R ? [...R.give, { t: 'nisan', n: R.nisan }].map(lootChip).join('') : ''}</span><span>${m.dmg > 0 ? fmt(m.dmg) : 'saldırmadı'}</span></div>`; };
   const L = D.hunt.last;
-  return `<img class="p30-avban" src="sahneler/banner_oba_avi_tepegoz.webp" alt="" decoding="async" draggable="false"><div class="p25c-boss"><span class="p25c-port">${mobImg('tepegoz', false, '')}</span><div class="grow"><div class="p25c-bh"><b>Oba Avı: Tepegöz</b><span class="chip">${H.name} · Bugün ${D.bossUsed}/1</span></div>
+  return `<div class="p25c-boss"><div class="grow"><div class="p25c-bh"><b>Oba Avı: Tepegöz</b><span class="chip">${H.name} · Bugün ${D.bossUsed}/1</span></div>
       <span class="p25c-bd">Klanın bugünkü toplam hasarı: <b>${fmt(C.dmg)}</b> · açılan sandık ${D.tier}/${CLAN.tiers.length}</span><div class="pbar"><i style="width:${Math.min(100, 100 * C.dmg / top)}%"></i></div></div>
       <div class="p25c-bb"><button class="btn sm ${canClaim ? 'green' : ''}" data-a="clanClaim" ${canClaim ? '' : 'disabled'}>Sandık</button><button class="btn red" data-a="mode" data-m="clanboss" ${D.bossUsed < 1 ? '' : 'disabled'}>Saldır</button></div></div>
     <div class="p25c-chs">${chests}</div>
@@ -387,7 +395,7 @@ function hq(D) {
     const line = busyMe ? `<em class="p25c-run">${ri('anvil')} Sv. ${U.to} yapılıyor · <b data-hqend="${U.end}">${clockText(U.end - now())}</b>${U.help?.ask ? ` · ${U.help.by.length} yardım` : ''}</em><div class="pbar"><i style="width:${Math.min(100, 100 * (now() - U.at) / Math.max(1, U.end - U.at))}%"></i></div>`
       : top ? '<em>En yüksek seviye</em>' : `<em>${l ? `Şimdi ${facBonus(id, l)} · ` : ''}${clockText(hqTime(to))}${why ? ` · ${why}` : ''}</em>`;
     const btn = busyMe ? (U.help?.ask ? '' : '<button class="btn sm green p25c-fb" data-a="hsAsk">Yardım iste</button>') : top ? ''
-      : `<button class="btn sm ${why ? '' : 'green'} p25c-fb" data-a="klFac" data-id="${id}" ${why ? 'disabled' : ''} title="${why || 'Yükselt'}">${why ? ri('lock') + ' ' : ''}${ri('akce')} ${fmt(cost)}</button>`;
+      : `<button class="btn sm ${why ? '' : 'green'} p25c-fb" data-a="klFac" data-id="${id}" ${why ? 'disabled' : ''} title="${why || 'Yükselt'}">${why ? ri('lock') : 'Yükselt'} ${ri('akce')} ${fmt(cost)}</button>`;
     return `<div class="p25c-fac ${l ? 'on' : ''}" title="${F.desc}"><span class="p25c-fi" data-ic="${FAC_IMG[id] || 'ic_hq'}" aria-hidden="true"></span><div class="grow"><b>${F.name}</b><small>Sv. ${l}/${HQ_MAX}${top ? '' : ` · Sonraki ${facBonus(id, to)}`}</small>${line}</div>${btn}</div>`;
   };
   const logs = C.log.filter(l => ['don', 'fac', 'facs', 'lvl', 'join', 'create', 'tax'].includes(l.t)).slice(0, 8);
