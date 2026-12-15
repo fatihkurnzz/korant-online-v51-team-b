@@ -23,7 +23,7 @@ import { svg } from './icons.js';
 import { skillIcon } from './skill-icons.js';
 import { SFX } from './sfx.js';
 import * as KAM from './savas-kamera.js'; // 22 Kas: dinamik savaş kamerası (durum makinesi, sınırlara göre kadraj)
-import { pickBg, setProjector, arkaOnYukle } from './savas-arka.js'; // 22 Kas: boyalı savaş arka planları
+import { pickBg, setProjector, arkaOnYukle, vsArkaUrl } from './savas-arka.js'; // 22 Kas: boyalı savaş arka planları
 import { cozum as b2dOf, onYukle as b2dYukle, portre as b2dPortre, r4Savas, r4Spec, r4Bas, r4KahSpec, r4KahSavas, KOLCU as R4_KOLCU } from './savas-birim2d.js';
 import { r4Url, r4Yukle, r4Hazir } from './rev04.js'; // REV04 (K03): yaratık sprite'ları ve VFX katmanları // 23 Kas (C3/C5): boyalı 2B savaş birimleri (yalnız çizim)
 import { heroImg, mobImg, hooks } from './ui-core.js';
@@ -275,17 +275,34 @@ function hudAyir(list) {
 // Savaş kurulmadan önce koyu perde iner; birimlerin çizim paketleri, boss çizimleri (decode) ve P26 paketi hazırlanır
 // (en çok 2,5 sn). Sahne ilk kareleri çizince perde yumuşakça kalkar: giriş boyunca beyaz/boş kare görünmez.
 /** Savaş öncesi koyu perdeyi indirir ve görselleri ön-yükler. units: motor birimleri (parti + dalgalar). */
-export async function savasHazirla(units = [], args = null) {
+export async function savasHazirla(units = [], args = null, env = '', halk = '') {
   let pr = document.getElementById('p26perde');
-  if (!pr) { pr = document.createElement('div'); pr.id = 'p26perde'; pr.setAttribute('aria-hidden', 'true'); document.body.appendChild(pr); }
+  if (!pr) { pr = document.createElement('div'); pr.id = 'p26perde'; pr.setAttribute('role', 'status'); document.body.appendChild(pr); }
   pr.className = 'on';
   // P33 (GPT yükleme metinleri): perde bu yükleme boyunca zaten iner; bölge/zindan metni ve ipucu yalnız o sürece görünür (ek bekleme yok)
-  { const m = savasMetni(args), ip = ipucu(); pr.innerHTML = m || ip ? `<div class="p33-yuk">${m ? `<b>${m.ad}</b><p>${m.metin}</p>` : ''}${ip ? `<small>${ip}</small>` : ''}</div>` : ''; }
+  const m = savasMetni(args), ip = ipucu(), mode = args?.mode || 'stage';
+  const vadi = mode === 'worm' || args?.tut || (mode === 'stage' && String(args?.stage).startsWith('1-'));
+  const ad = m?.ad || (mode === 'worm' ? 'Dev Solucan' : 'Savaş');
+  pr.innerHTML = `<div class="passage"><b>${escH(ad)} <span>yükleniyor…</span></b>
+    <div class="passage-meter" role="progressbar" aria-label="${escH(ad)}" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1">
+     <i></i><strong>%25</strong><span>Çizimler hazırlanıyor</span>
+    </div>${ip ? `<small>${escH(ip)}</small>` : ''}</div>`;
+  const meter = pr.querySelector('.passage-meter');
+  if (m?.metin) meter.title = m.metin;
+  // İsteğe bağlı manzara için bekleme ekleme. Eski bir istek sonraki perdeyi değiştiremez.
+  const zemin = vadi ? r4Hazir('vahran:vadi') : vsArkaUrl(pickBg(env, 0, mode, halk));
+  zemin.then(async src => {
+    if (!src || !meter.isConnected) return;
+    const img = new Image(); img.alt = ''; img.className = 'passage-view'; img.src = src;
+    await img.decode();
+    if (meter.isConnected && pr.classList.contains('on')) pr.prepend(img);
+  }).catch(() => {});
   savasOnYukle();
   const decode = b64 => { if (!b64) return null; const im = new Image(); im.src = 'data:image/webp;base64,' + b64; return im.decode().catch(() => {}); };
   // REV04 (K03): sahadaki (bütün dalgalar) yaratıkların sprite paketi ve VFX paketi perde altında beklenir (en çok 6 sn); hepsi hazırsa
   // savaş yeni sprite'larla, biri bile gelmediyse tümüyle eski çizimle kurulur (runBattle r4Savas). Hazırsa eski yaratık paketi indirilmez.
   const r4ok = await savasR4Hazirla(units);
+  perdeAdim(meter, 2, 'Karakterler hazırlanıyor');
   const r4kah = r4KahSavas(units.map(u => u && u.cls ? b2dOf(u) : null)); // REV04 kahraman: hazırsa o kahramanların eski poz paketi indirilmez
   const isler = [p26Paket()];
   for (const u of units) {
@@ -295,6 +312,7 @@ export async function savasHazirla(units = [], args = null) {
     isler.push(b2dPaket(s.ad, s.anahtar).catch(() => null).then(() => (B2D_HAZIR[s.ad]?.[s.anahtar] || !s.yedek) ? null : b2dPaket(s.ad, s.yedek).catch(() => null)).then(() => { const P = B2D_HAZIR[s.ad], d = P?.[s.anahtar] || (s.yedek && P?.[s.yedek]); return u.boss || s.hero ? decode(d?.bekleme) : null; })); // anahtar yoksa (ör. Yashka'nın bekleyen özel çizimi) yedek çizimin paketi istenir
   }
   await Promise.race([Promise.all(isler), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+  perdeAdim(meter, 3, 'Sahne hazırlanıyor');
 }
 /** REV04 yaratık sprite paketlerini (ve VFX paketini) indirip sahadaki sprite'ları çözer; savaşın tamamı REV04 ile kurulabilecekse true.
  *  Paket zaten bellekteyse beklemez. Kapalı/geri alınmış/eksikse false (eski yol). */
@@ -308,12 +326,23 @@ export async function savasR4Hazirla(units = []) {
   await Promise.race([is, new Promise(r => setTimeout(r, 6000))]).catch(() => {});
   return r4Savas(units);
 }
+// Dört adım: savaş verisi, REV04 hazırlığı, yerel kaynak hazırlığı, çizilen sahne.
+function perdeAdim(meter, n, label) {
+  if (!meter?.isConnected) return;
+  meter.setAttribute('aria-valuenow', n);
+  meter.querySelector('strong').textContent = '%' + (n * 25);
+  meter.querySelector('span').textContent = label;
+}
 /** Perdeyi kaldırır (sahne ilk kareleri çizdikten sonra). */
 export function perdeKaldir() {
   const pr = document.getElementById('p26perde'); if (!pr) return;
+  const meter = pr.querySelector('.passage-meter');
   let bitti = false;
-  const kaldir = () => { if (bitti) return; bitti = true; pr.className = 'off'; setTimeout(() => { if (pr.className === 'off') pr.remove(); }, 500); };
-  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(kaldir, 120)));
+  const kaldir = () => { if (bitti || !meter?.isConnected) return; bitti = true; pr.className = 'off'; setTimeout(() => { if (pr.className === 'off') pr.remove(); }, 500); };
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    perdeAdim(meter, 4, 'Hazır');
+    setTimeout(kaldir, 120);
+  }));
   setTimeout(kaldir, 4000); // güvenlik: kare gelmese de perde takılı kalmaz
 }
 function showBanner(text, small, side = 'A') {

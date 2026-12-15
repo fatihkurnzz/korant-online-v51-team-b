@@ -442,3 +442,48 @@
   #game #battleUI.grove-fight #bwho:not(:empty) {bottom:calc(var(--sab,0px) + 65px)!important}
  }
 }
+
+/* R001-02. Savaşın gerçek hazırlık süresince gösterilir. */
+#p26perde {
+ container:passage / size;overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 46% 25%,#4a4243,#0b0a10 75%)
+}
+#p26perde .passage-view {
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+ filter:brightness(.69);pointer-events:none
+}
+#p26perde .passage {
+ box-sizing:border-box;position:absolute;left:50%;translate:-50% 0;
+ bottom:calc(4.9cqh + var(--sab,0px));width:min(70cqw,150cqh);
+ min-height:18.44cqh;display:grid;place-items:center;align-content:space-evenly;
+ gap:.98cqh;padding:1.6cqh 4.3cqw;color:#f3dbad;text-align:center;
+ border:max(1px,.12cqw) solid #ac8e51;border-radius:1.6cqh;
+ box-shadow:0 .3cqh 1cqh #000b,inset 0 0 0 2px #100f16;
+ background:linear-gradient(120deg,#171723f7,#0c0a0ff7);
+ font:500 max(11px,.97cqw)/1.22 "K11 Sans",Arial,sans-serif
+}
+#p26perde .passage>b {
+ font:700 max(14px,1.55cqw)/1.2 "Source Serif 4",Georgia,serif;
+ color:#edcc93;text-transform:uppercase;text-shadow:0 2px 3px #000
+}
+#p26perde .passage small {font:inherit;max-width:100%;color:#f4e3c6;text-wrap:balance}
+#p26perde .passage-meter {
+ display:flex;align-items:center;justify-content:center;gap:.45em;
+ position:relative;isolation:isolate;width:100%;height:max(20px,3.85cqh);
+ color:#fff4d2;text-shadow:0 1px 2px #000,0 0 3px #000;
+ box-shadow:inset 0 1px 4px #000;border:1px solid #bb9859;
+ border-radius:.6cqh;overflow:hidden;background:#100f13;font-weight:600
+}
+#p26perde .passage-meter i {
+ position:absolute;inset:0 auto 0 0;width:25%;z-index:-1;
+ background:linear-gradient(#ddb758,#bd8e37 78%,#94611a);border-right:2px solid #ffdd86
+}
+#p26perde .passage-meter[aria-valuenow="2"] i {width:50%}
+#p26perde .passage-meter[aria-valuenow="3"] i {width:75%}
+#p26perde .passage-meter[aria-valuenow="4"] i {width:100%}
+@container passage (width < 800px) or (aspect-ratio > 2/1) {
+ #p26perde .passage {width:min(92cqw,calc(100% - var(--sal,0px) - var(--sar,0px)));padding:2cqh 3cqw;gap:1.3cqh}
+}
+@media(prefers-reduced-motion:no-preference) {
+ #p26perde .passage-meter i {transition:width .12s ease-out}
+}

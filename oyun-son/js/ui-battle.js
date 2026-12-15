@@ -409,9 +409,9 @@ export async function startBattle(args, auto = false) { savasOnYukle(); globalTh
   const r = await run('battle.start', args);
   if (!r) return;
   const b = r.battle;
-  await savasHazirla([...(b.party || []), ...(b.waves || []).flat()], args); // P26 N1: koyu perde + çizimlerin ön-yüklemesi (en çok 2,5 sn)
-  closeWin(true); closeModal(); hud.hidden = true; hideTown(); hideChatBar(); // 22 Kas (kullanıcı): savaşta sohbet yok
   try { arkaAsama((!args.mode || args.mode === 'stage') && args.stage ? stageDef(args.stage, args.tier || 0) : null); } catch { arkaAsama(null); } // P28: bölge zemini
+  await savasHazirla([...(b.party || []), ...(b.waves || []).flat()], args, b.env, S.faction); // P26 N1: koyu perde + çizimlerin ön-yüklemesi (en çok 2,5 sn)
+  closeWin(true); closeModal(); hud.hidden = true; hideTown(); hideChatBar(); // 22 Kas (kullanıcı): savaşta sohbet yok
   runBattle({
     groveLesson: !!args.tut,
     setup: { party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}) }, env: b.env, mode: args.mode || 'stage', faction: S.faction, title: b.title, auto, timer: (b.opts.timer || 0) * (A11Y.slowTimer ? 2 : 1), fast: !FAST_OFF.has(args.mode),
