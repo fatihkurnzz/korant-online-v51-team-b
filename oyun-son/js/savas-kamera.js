@@ -54,6 +54,14 @@ function measureSafe() {
     if (w) { const wr = gbr(w); if (wr.height > 0 && wr.top > H * 0.5) lim = Math.min(lim, wr.top - 4); }
     bot = Math.min(lim, r.top - 2); } }
   { const r = box('#bctl2'); if (r && r.top > H * 0.5) botR = Math.min(H * 0.91, r.top - 2); else botR = bot; }
+  // Yalnız Koru düellosu. Üstte ilk tur açıklaması için pay bırak,
+  // ikiliyi hareket çubuğunun üstündeki taş platforma yerleştir.
+  if (document.querySelector('#overlay .grove-unit')) {
+    top = Math.max(top, H * 0.253);
+    const skill = box('#skills'), info = box('#bwho');
+    if (skill && skill.top > H * .5) bot = Math.min(H * .85, skill.top - 5, info && info.top > H * .5 ? info.top - 3 : H);
+    botR = bot;
+  }
   const nd = y => 1 - 2 * y / H;
   const edge = document.querySelector('#overlay .watch-rank') ? .84 : .94;
   return { xl: -edge, xr: edge, yt: nd(top + 3), yb: nd(bot - 2), ybR: nd(Math.max(bot, botR) - 2), W, H };

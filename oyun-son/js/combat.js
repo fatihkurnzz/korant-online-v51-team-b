@@ -392,7 +392,15 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
 
   // İki kalabalık düzende de merkezdeki hedefin iki yanında kademeli sıralar kullan.
   const formation = mode === 'nobet' || mode === 'anit';
-  const spot = formation ? watchSpot : defaultSpot;
+  // Öğreticide iki tekli rakibin ayakları aynı derinlikte kalır. Alan daralınca
+  // güvenli kadrajı hâlâ kamera belirler. Diğer dizilişlerin yerlerine dokunma.
+  const duello = groveLesson && tumBirim.filter(u => u.side === 'A').length === 1 &&
+    tumBirim.every(u => u.side === 'A' || u.mob === 'small_bandicoot') && (setup.waves || []).every(w => w.length === 1);
+  const spot = duello ? u => {
+    const yan = u.side === 'A' ? -3.32 : 3.32;
+    return { x: Math.sin(KAM.VIEW.yaw) * yan, z: -Math.cos(KAM.VIEW.yaw) * yan };
+  } : formation ? watchSpot : defaultSpot;
+  const kurtOlcek = duello ? 0.84 : 1;
   function place(u, n, idx = u.slot, hasBoss = false) {
     const big = u.boss && u.side !== 'A'; // boss sağ arkada durur (referans): iri gövdesi kadraja sığar, öndeki birimleri örtmez
     const mon = !!u.mon; // Anıt Savaşı: Sınır Anıtı sahanın sağında, iki hattın arasında
@@ -407,7 +415,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO * olc : SCALE_MOB * molc) };
     if (big) lk.look.scale = Math.min(lk.look.scale, 1.9 * olc);
     const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
-    if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
+    if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * kurtOlcek * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
     a.ring.geometry.dispose();
     a.ring.geometry = new THREE.PlaneGeometry(1.76,1.76).rotateX(-Math.PI / 2);
@@ -419,6 +427,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     hud.className = 'hud ' + u.side + (u.boss || u.captain || mon ? ' boss' : '') + (mon ? ' mon' : '') + (big ? ' big' : '');
     const compact = !big && !mon && n <= 2 && !hasBoss;
     if (compact) hud.classList.add('unit-sign');
+    if (duello) hud.classList.add('grove-unit');
     if (formation && !compact && !big && !mon) {
       hud.classList.add('watch-rank');
       hud.style.setProperty('--columns', Math.max(3, n));
@@ -450,7 +459,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
       const b2 = !u.mon && b2dOf({ ...u, model: {} });
       let k, h;
       if (b2 && !b2.hero) {
-        k = 0.8 * SCALE_MOB * molc * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
+        k = 0.8 * SCALE_MOB * molc * kurtOlcek * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
         h = ((R4S && r4Bas(u)) || (u.boss ? 4.2 * 0.88 : 1.2)) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.16 * Math.max(0.8, k * 0.40));
       } else {
         const M = MOBS[u.mob]?.look || {};
@@ -527,7 +536,8 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
       a.hud.classList.toggle('ally', targetable && u.side === 'A');
       const active = ui.active === u.id && u.alive;
       a.ring.material.color.set(active ? 0xffd36a : u.side === 'A' ? 0x6dff8a : 0xff3a2a);
-      a.ring.material.opacity = active ? 0.94 : targetable ? (calm ? 0.8 : 0.78 + Math.sin(performance.now() / 330) * 0.15) : 0;
+      const glow = active ? 0.94 : targetable ? (calm ? 0.8 : 0.78 + Math.sin(performance.now() / 330) * 0.15) : 0;
+      a.ring.material.opacity = duello ? glow * 0.55 : glow;
       if (!calm && active) a.ring.rotation.y += dt * 0.27;
     }
     const gor = []; for (const a of actors.values()) if (!a.gone && a.hop !== 0) gor.push(a);

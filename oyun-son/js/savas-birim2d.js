@@ -138,7 +138,8 @@ export class Birim2D {
     this.spec = spec; this.hero = spec.hero;
     const T = spec.hero ? OLCU.hero : spec.boss ? OLCU.boss : OLCU.mob;
     const R = this.r4 = spec.r4 || null, RK = R && R.kah ? R : null; // REV04 sprite'ı (combat.js savaş kararıyla verir); RK: kahraman
-    const O = this.O = RK ? r4KO(R.o) : R ? r4O(T, R.o, spec.boss) : T;
+    const O = this.O = RK ? r4KO(R.o) : R ? r4O(T, R.o, spec.boss) :
+      spec.ad === 'p26orman' ? { ...T, bas: 2.46, gogus: 1.27 } : T;
     this.scale = look.scale || 1; this.fx = look.fx || (spec.hero ? 0 : 0); this.phase = Math.random() * 6;
     this.weaponKind = spec.hero ? SILAH[spec.sinif] : 'club'; this.deathN = 0; this.dead = false; this.flash = 0;
     this.root = new THREE.Group(); this.root.scale.setScalar(this.scale);

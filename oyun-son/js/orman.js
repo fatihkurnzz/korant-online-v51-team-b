@@ -162,7 +162,7 @@ function ciz() {
   layer.querySelector('.grove-dialog').innerHTML = `
     <header class="grove-head">
       ${satir && O.i > 0 && !O.onay ? '<button data-o="prev">‹ Geri</button>' : ''}
-      <strong>Öğretici · Vahran Ormanı</strong>
+      <strong>Öğretici · ${esc(ORMAN.name)}</strong>
       <span>Adım ${step}/${TUT_STEPS.length}</span>
       <button class="grove-skip" data-o="skip" ${O.onay ? 'disabled' : ''} aria-label="Öğreticiyi atla">Atla ›</button>
     </header>

@@ -293,3 +293,30 @@
   #game #battleUI.grove-fight #skills .skill.basic {background:#73552a var(--r-buton_kusan_altin_v9_9slice,none) center/106% 125% no-repeat!important}
  }
 }
+
+@layer astra {
+ /* Tek rakipte sayılar üst köşe kartlarında. Durum simgeleri ve seçilebilir
+    hedef işareti birimle birlikte hareket eder. */
+ #game #overlay .hud.unit-sign.grove-unit {width:48px!important;min-height:44px!important;justify-content:center!important}
+ #game #overlay .hud.unit-sign.grove-unit :is(.nm,.hp,.mp,.tm) {display:none!important}
+ #game #overlay .hud.unit-sign.grove-unit .bars {background:none!important;border:0!important;box-shadow:none!important;height:auto!important}
+ #game #overlay .hud.unit-sign.grove-unit:is(.targetable,.ally)::before {
+  content:"";display:block;width:13px;height:13px;transform:rotate(45deg);border:1px solid #ffdc84;
+  background:linear-gradient(135deg,#ffc96c,#a9290f 66%);box-shadow:0 0 0 2px #371c12,0 1px 6px #000b
+ }
+ #game #overlay .hud.unit-sign.grove-unit.ally::before {background:#54885e}
+}
+
+@layer astra {
+ @container lesson (min-width:980px) and (min-height:560px) {
+  #game #battleUI.grove-fight:not(.bossf) #bctl {left:auto!important;right:calc(var(--sar,0px) + 1.2cqw)!important;top:2cqh!important}
+  #game #battleUI.grove-fight #bwho:not(:empty) {bottom:calc(var(--sab,0px) + 11.9cqh)!important}
+  #game #battleUI.grove-fight #skills .skill:not(.basic) {
+   background:linear-gradient(#243859,#162647 60%,#17253e)!important;
+   box-shadow:inset 0 0 0 2px #0c1830!important;border:1px solid #cdad74!important;border-radius:7px!important
+  }
+  #game #battleUI.grove-fight #skills .skill:disabled {opacity:.78!important}
+  #game #battleUI.grove-fight #skills .skill.sel {box-shadow:inset 0 0 0 3px #d4a542,0 0 6px #e9ad43!important}
+  #game #battleUI.grove-fight #skills .skill small {font-size:max(12px,1.02cqw)!important;color:#fbecd3!important}
+ }
+}
