@@ -106,3 +106,47 @@
   #game #win #page .trade-house .pz-sal .price small {display:none}
  }
 }
+
+@layer astra {
+ html #game #win.full #page .trade-house[data-trade=sell] {
+  display:grid!important;grid-template:auto minmax(0,1fr) / minmax(0,1fr) minmax(0,1fr);
+  width:min(96%,calc(1.55 * var(--lh) + 110px))!important;height:96%!important;gap:var(--s);
+  min-height:0;overflow:hidden!important;box-sizing:border-box
+ }
+ html #game #win #page .trade-house[data-trade=sell]>.pz-sub {grid-column:1/-1}
+ html #game #win #page .trade-house[data-trade=sell]>.ivg {
+  grid-area:2/1;overflow:auto!important;contain:layout paint;scrollbar-width:thin;touch-action:pan-y
+ }
+ html #game #win #page .trade-house[data-trade=sell]>.mut {grid-area:2/1;align-self:center}
+ html #game #win #page .trade-house .listing-detail {
+  grid-area:2/2;min-width:0;min-height:0;overflow:hidden;
+  background:linear-gradient(#171b29ef,#0d0c11);border:1px solid #8f754e;padding:.65em
+ }
+ html #game #win #page .trade-house .listing-item {
+  display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;grid-template-columns:minmax(0,1fr)
+ }
+ html #game #win #page .trade-house .listing-copy {
+  overflow:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b98f53 #100e10
+ }
+ html #game #win #page .trade-house .listing-copy #mnet {clear:both;padding:.54em 0;color:#a5d89a}
+ html #game #win #page .trade-house .listing-rules summary {cursor:pointer;padding:.85em 0;color:#eed09a;min-height:44px}
+ html #game #win #page .trade-house .listing-post {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s);border-top:1px solid #81663c;padding-top:var(--s)
+ }
+ html #game #win #page .trade-house .listing-post label {display:flex;align-items:center;gap:.32em;min-width:0}
+ html #game #win #page .trade-house .listing-post .ri {flex:none;width:1.5em!important;height:1.5em!important}
+ html #game #win #page .trade-house .listing-detail .pz-sellbox {
+  display:block!important;min-width:0!important;max-width:none!important;width:100%!important;
+  margin:0!important;background:none!important;border:0!important;padding:0!important
+ }
+ html #game #win #page .trade-house .listing-detail .pz-sellbox>.ico {float:left;margin-right:.55em}
+ html #game #win #page .trade-house .listing-detail :is(.pz-price,.hint) {clear:both;width:100%!important;font:inherit!important;white-space:normal!important}
+ html #game #win #page .trade-house .listing-detail .pz-price {display:grid!important;gap:var(--s);padding-top:.6em}
+ html #game #win #page .trade-house .listing-detail #mprice {width:100%!important;min-width:0!important;font:700 1.1em/1.2 Roboto,Arial,sans-serif!important}
+ html #game #win #page .trade-house .listing-detail .pz-range {display:flex;gap:var(--s)}
+ html #game #win #page .trade-house .listing-detail button {
+  flex:1;min-width:0!important;font:inherit!important;white-space:normal!important;height:auto!important;
+  min-height:44px!important;padding:.3em!important;color:#ffeac6!important;background:linear-gradient(#39333a,#13141b)!important;border:1px solid #a78048!important
+ }
+ html #game #win #page .trade-house .listing-detail [data-a=marketSell] {background:linear-gradient(#815226,#42240f)!important}
+}

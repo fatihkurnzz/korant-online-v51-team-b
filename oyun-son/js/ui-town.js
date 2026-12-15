@@ -21,7 +21,7 @@ import { mainStats } from '../shared/items.js';
 import { ACT, $, hooks, esc, fmt, pct, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, doAct, cur, mobImg, ico, itemLine, lootBox, lootToast, dropText, dropLabel, locked, lockNote, loading, clockText, ELEMENT, myTier, med, resTile, lootChip, lootKind, dropIco } from './ui-core.js';
 import { sico } from './ui-party.js';
 import { p24Img, p24ImgSync } from './ui-kaplama.js'; // P24: Kader Çarkı kristalleri, NPC portreleri
-import { invGrid, itemCard } from './ui-envanter.js'; // eşya ızgarası (Örs › Parçala, Pazar › Sat)
+import { invGrid, itemCard, selectInventoryCell, syncInventoryChecks } from './ui-envanter.js'; // eşya ızgarası (Örs › Parçala, Pazar › Sat)
 import { anvilUp, resetUp } from './ui-esya.js';
 import { mineScene, p23MineCollect, p23MineFly } from './ui-sahne.js';
 import { icmMaden } from './ic-mekan.js';
@@ -56,17 +56,38 @@ ACT.breakWin = () => { resetUp(); openWin({ title: 'Parçala ya da Sat', render:
 function anvilBreak() {
   const eq = equippedIds(S), items = sortedItems().filter(x => !eq.has(x.id));
   for (const id of [...AV.pick]) if (!items.some(x => x.id === id)) AV.pick.delete(id);
+  return `<section class="salvage">
+    <div class="salvage-filter">
+      <button data-a="pickGrade" data-g="0">Standartları seç</button>
+      <button data-a="pickGrade" data-g="1">Nadirleri de seç</button>
+      <button data-a="pickGrade" data-g="-1">Temizle</button>
+    </div>
+    <div class="salvage-items">${invGrid(items, { act: 'pick', sel: AV.pick, note: x => `${dustYield(x)} toz`, empty: 'Çantanda kuşanılmamış eşya yok.' })}</div>
+    <aside class="salvage-card"><div class="salvage-focus">${itemCard(items.find(x => x.id === AV.last))}</div>
+      <p>Parçaladığın eşyalardan Örs Tozu kazanırsın. Tozdan bileği taşı üretebilirsin.</p></aside>
+    <div class="salvage-stock">${ri('toz')} ${fmt(S.toz)} Örs Tozu</div>
+    <div class="salvage-total" aria-live="polite">${salvageTotal(items)}</div>
+  </section>`;
+}
+function salvageTotal(items) {
   const sel = items.filter(x => AV.pick.has(x.id));
   const toz = sel.reduce((a, x) => a + dustYield(x), 0), akce = sel.reduce((a, x) => a + sellPrice(x), 0);
-  return `<div class="hint">Kullanmadığın eşyayı parçala: <b>Örs Tozu</b> verir, tozdan <b>bileği taşı</b> üretilir. Akçe lazımsa satabilirsin. (Elinde ${ri('toz')} ${fmt(S.toz)} toz)</div>
-    <div class="sub"><button data-a="pickGrade" data-g="0">Standartları seç</button><button data-a="pickGrade" data-g="1">Nadirleri de seç</button><button data-a="pickGrade" data-g="-1">Temizle</button><span class="sp"></span><b>${sel.length} seçili</b></div>
-    <div class="sub"><button data-a="dismantle" ${sel.length ? '' : 'disabled'} class="on">${ri('toz')}Parçala (+${fmt(toz)} toz)</button><button data-a="sell" ${sel.length ? '' : 'disabled'}>${ri('akce')}Sat (+${fmt(akce)} akçe)</button></div>
-    ${itemCard(items.find(x => x.id === AV.last))}${invGrid(items, { act: 'pick', sel: AV.pick, note: x => `${dustYield(x)} toz`, empty: 'Çantanda kuşanılmamış eşya yok.' })}`;
+  return `<b>${sel.length} seçili</b>
+    <button data-a="dismantle" ${sel.length ? '' : 'disabled'}>${ri('toz')}Parçala (+${fmt(toz)} toz)</button>
+    <button data-a="sell" ${sel.length ? '' : 'disabled'}>${ri('akce')}Sat (+${fmt(akce)} akçe)</button>`;
 }
-ACT.pick = d => { const id = +d.id; AV.pick.has(id) ? AV.pick.delete(id) : AV.pick.add(id); AV.last = id; redraw(); }; // AV.last: bilgi kartında gösterilen son dokunulan eşya
+function updateSalvage() {
+  const root = $('#page .salvage');
+  if (!root) return;
+  syncInventoryChecks(root.querySelector('.salvage-items'), AV.pick);
+  root.querySelector('.salvage-focus').innerHTML = itemCard(itemOf(S, AV.last));
+  root.querySelector('.salvage-card').scrollTop = 0;
+  root.querySelector('.salvage-total').innerHTML = salvageTotal(S.items);
+}
+ACT.pick = d => { const id = +d.id; AV.pick.has(id) ? AV.pick.delete(id) : AV.pick.add(id); AV.last = id; updateSalvage(); };
 // Toplu seçim: basılmamış (başlangıç artısındaki) ve su verilmemiş eşyalar. Silah/zırh +1'den başlar (items.js minPlus); eski süzgeç
 // (p === 0) yalnız takıyı seçiyordu.
-ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && islenmemis(x)).map(x => x.id)); redraw(); };
+ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && islenmemis(x)).map(x => x.id)); updateSalvage(); };
 ACT.dismantle = async () => { const r = await doAct('item.dismantle', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.toz)} Örs Tozu`); redraw(); } };
 ACT.sell = async () => { const r = await doAct('item.sell', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
 
@@ -198,7 +219,13 @@ ACT.marketSort = d => { MV.sort = d.k; MV.pg = 0; redraw(); };
 // B3 (P35 Pazar): satın al listesinde satır seçimi ve sayfa (yalnız görünüm; alım yine marketBuy)
 ACT.pzSec = d => { MV.bsel = d.id; pzTabloYenile(); };
 ACT.pzSayfa = d => { MV.pg = Math.max(0, +d.pg || 0); MV.bsel = null; pzTabloYenile(); };
-ACT.marketPick = d => { MV.sel = +d.id; redraw(); };
+ACT.marketPick = d => {
+  const panel = $('#page .trade-house .listing-detail');
+  MV.sel = +d.id;
+  if (!panel) return redraw();
+  selectInventoryCell($('#page .trade-house .ivg'), MV.sel);
+  panel.querySelector('.listing-item').innerHTML = listingDetail(itemOf(S, MV.sel));
+};
 ACT.pzSet = d => { const el = $('#mprice'); if (el) { el.value = d.v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
 ACT.marketSell = async () => { const el = $('#mprice'), price = Math.floor(+el.value.replace(/\D/g, '')), mn = +el.dataset.min, mx = +el.dataset.max;
   if (!(price >= mn && price <= mx)) { el.value = Math.min(mx, Math.max(mn, price || mn)); el.dispatchEvent(new Event('input', { bubbles: true })); return toast(`Fiyat ${fmt(mn)} – ${fmt(mx)} akçe bandında olmalı.`); }
@@ -266,15 +293,34 @@ function pzListHtml(all) {
     <div class="pz-bd">${pzBadges(l.item)}</div>
     <div class="pz-bot"><span class="mut">${esc(l.name)}${l.mine ? ' (sen)' : ''}</span><b class="price">${ri('akce')} ${Number.isFinite(l.price) ? fmt(l.price) : '—'}</b><button class="btn sm green" data-a="marketBuy" data-id="${l.id}" ${!l.mine && S.akce >= l.price ? '' : 'disabled'}>Al</button></div></div>`).join('')}</div>`;
 }
+function listingDetail(it) {
+  const rules = `<details class="listing-rules"><summary>İlan koşulları</summary><div class="hint">İlan ${MARKET.hours} saat açık kalır. İlan ücreti %${MARKET.listFee * 100} (iade edilmez), ${taxText(S.faction)}. Satılınca akçe postana düşer. Yuva: ${S.market.ids.length}/${MARKET.slots} · bugünkü işlem: ${used('tx')}/${MARKET.dailyTx}</div></details>`;
+  if (!it) return `<div class="listing-copy"><p>İlana koyacağın eşyayı seç.</p>${rules}</div>`;
+  const head = `<div class="pz-sellbox">${ico(it, 'lg')}<div class="grow">${itemLine(it)}</div></div>`;
+  if (it.nt) return `<div class="listing-copy">${head}
+    <p class="pb-ntx">${ri('lock')} <b>Bağlı eşya.</b> Bu eşyayı pazara koyamazsın. Tüccara satabilirsin.</p>${rules}</div>`;
+  const B = priceBounds(it), ref = Math.min(B.max, Math.max(B.min, fairValue(it)));
+  return `<div class="listing-copy">${head}
+      <div class="pz-bd">${pzBadges(it)}</div>
+      <div id="mnet" aria-live="polite">${netLine(ref, S.faction)}</div>
+      <div class="pz-price">
+        <div class="pb-band">Fiyat aralığı <b>${fmt(B.min)} – ${fmt(B.max)}</b> akçe</div>
+        <div class="pz-range"><button data-a="pzSet" data-v="${B.min}">En düşük ${fmt(B.min)}</button>
+          <button data-a="pzSet" data-v="${ref}">Önerilen ${fmt(ref)}</button>
+          <button data-a="pzSet" data-v="${B.max}">En yüksek ${fmt(B.max)}</button></div>
+      </div>${rules}</div>
+    <div class="listing-post">
+      <label>${ri('akce')}<input type="text" aria-label="İlan fiyatı (akçe)" inputmode="numeric" id="mprice" value="${ref}" data-min="${B.min}" data-max="${B.max}"></label>
+      <button class="btn red" data-a="marketSell">İlana koy</button>
+    </div>`;
+}
 function pazarPage() {
   if (locked('market')) return `<div class="pz-note">Oyuncu pazarı seviye ${UNLOCK.market} olunca açılır. O zamana dek fazla eşyanı yandaki tezgâhta <b>${NPC.merchant.name}</b>’a satabilir, ondan silah ve zırh alabilirsin.</div><div class="mbtns"><button class="btn green" data-a="tuccar">${ri('cart')} Tüccar’a git</button></div>`;
   const D = cur().data, subs = pzSub(MV.sub, [['buy', 'Satın al', 'market'], ['sell', 'Sat · İlan aç', 'pricetag'], ['mine', `İlanlarım ${S.market.ids.length}/${MARKET.slots}`, 'list']], 'marketSub');
   if (MV.sub === 'sell') {
     const eq = equippedIds(S), items = sortedItems().filter(x => !eq.has(x.id)), it = itemOf(S, MV.sel);
-    const nt = it && it.nt, B = it && !nt && priceBounds(it), ref = B ? Math.min(B.max, Math.max(B.min, fairValue(it))) : 0;
-    return `${subs}<div class="hint">İlan ${MARKET.hours} saat açık kalır. İlan ücreti %${MARKET.listFee * 100} (iade edilmez), ${taxText(S.faction)}. Satılınca akçe postana düşer. Yuva: ${S.market.ids.length}/${MARKET.slots} · bugünkü işlem: ${used('tx')}/${MARKET.dailyTx}</div>
-      ${nt ? `<div class="pz-sellbox pb-nt">${ico(it, 'lg')}<div class="grow">${itemLine(it)}<p class="pb-ntx">${ri('lock')} <b>Bağlı eşya.</b> Görev ödülü ya da oyunun hediyesi olan eşya Pazar'a konamaz; yalnızca Tüccar'a satılabilir.</p></div></div>` : it ? `<div class="pz-sellbox">${ico(it, 'lg')}<div class="grow">${itemLine(it)}<div class="pz-bd">${pzBadges(it)}</div><span class="mut" id="mnet">${netLine(ref, S.faction)}</span></div>
-        <div class="pz-price"><input type="text" inputmode="numeric" id="mprice" value="${ref}" data-min="${B.min}" data-max="${B.max}"><div class="pb-band">Fiyat bandı: <b>${fmt(B.min)} – ${fmt(B.max)}</b> akçe</div><div class="pz-range"><button data-a="pzSet" data-v="${B.min}">En düşük ${fmt(B.min)}</button><button data-a="pzSet" data-v="${ref}">Önerilen ${fmt(ref)}</button><button data-a="pzSet" data-v="${B.max}">En yüksek ${fmt(B.max)}</button></div><button class="btn red" data-a="marketSell">İlana koy</button></div></div>` : '<p class="mut ivhint">İlana koyacağın eşyayı seç</p>'}
+    return `${subs}
+      <div class="listing-detail"><div class="listing-item">${listingDetail(it)}</div></div>
       ${invGrid(items, { act: 'marketPick', sel: MV.sel, empty: 'Satılabilecek (kuşanılmamış) eşyan yok.' })}`;
   }
   if (!D) return subs + loading;
@@ -322,8 +368,6 @@ ACT.hvSec = d => { TV.goods = d.id; redraw(); };
 function merchantSale() {
   const items = shopSellable(), ids = new Set(items.map(x => x.id));
   for (const id of TV.pick) if (!ids.has(id)) TV.pick.delete(id);
-  const sel = items.filter(x => TV.pick.has(x.id)), total = sel.reduce((a, x) => a + sellPrice(x), 0);
-  const focus = items.find(x => x.id === TV.last);
   const count = items.filter(x => x.g === 0 && !x.p && !x.r).length, fish = fishBagValue(S);
   return `<div class="hv-sell">
     <div class="hv-actions">
@@ -334,13 +378,31 @@ function merchantSale() {
     </div>
     <div class="hv-bag">
       ${invGrid(items, { act: 'tcPick', sel: TV.pick, note: x => fmt(sellPrice(x)), empty: 'Satılabilecek eşyan yok.' })}
-      <div class="hv-inspect">${focus ? `<button class="hv-summary" data-a="hvBilgi" data-id="${focus.id}">
-        <b>${esc(itemName(focus))}</b><span>${fmt(sellPrice(focus))} Akçe · Ayrıntılar</span></button>` : ''}
-        <div class="hv-full">${itemCard(focus)}</div></div>
+      <div class="hv-inspect">${merchantDetail(items)}</div>
     </div>
-    <div class="hv-total"><span>Çanta ${S.items.length}/${BAG_LIMIT}</span>
-      <button data-a="tcSell" ${sel.length ? '' : 'disabled'}>${sel.length ? `${sel.length} eşyayı sat · +${fmt(total)} Akçe` : 'Eşya seç'}</button></div>
+    <div class="hv-total" aria-live="polite">${merchantTotal(items)}</div>
     </div>`;
+}
+function merchantDetail(items) {
+  const focus = items.find(x => x.id === TV.last);
+  return `${focus ? `<button class="hv-summary" data-a="hvBilgi" data-id="${focus.id}">
+        <b>${esc(itemName(focus))}</b><span>${fmt(sellPrice(focus))} Akçe · Ayrıntılar</span></button>` : ''}
+        <div class="hv-full">${itemCard(focus)}</div>`;
+}
+function merchantTotal(items) {
+  const sel = items.filter(x => TV.pick.has(x.id)), total = sel.reduce((a, x) => a + sellPrice(x), 0);
+  return `<span>Çanta ${S.items.length}/${BAG_LIMIT}</span>
+      <button data-a="tcSell" ${sel.length ? '' : 'disabled'}>${sel.length ? `${sel.length} eşyayı sat · +${fmt(total)} Akçe` : 'Eşya seç'}</button>`;
+}
+function updateMerchant() {
+  const root = $('#page .hv-sell');
+  if (!root) return redraw();
+  const items = shopSellable();
+  syncInventoryChecks(root.querySelector('.ivg'), TV.pick);
+  const card = root.querySelector('.hv-inspect');
+  card.innerHTML = merchantDetail(items);
+  card.scrollTop = 0;
+  root.querySelector('.hv-total').innerHTML = merchantTotal(items);
 }
 // R018. Seçim yalnız arayüzde tutulur. Alım kimliği ve stok ticaret katmanından gelir.
 const stalls = ['silah','zirh','taki'];
@@ -406,8 +468,8 @@ ACT.tcSub = d => { TV.inspect = null; TV.sub = d.k; if (TV.shop === 'taki' && d.
 ACT.tcCls = d => { TV.inspect = null; TV.cls = d.k; redraw(); };
 ACT.tcBuy = async d => { const r = await run('npc.buy', { id: d.id }); tezgahSoz(!!r); if (!r) return redraw(); toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`); redraw(); };
 ACT.tcPot = async d => { const r = await run('npc.pot', { k: d.k, n: +d.n }); if (!r) return; toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); redraw(); };
-ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; const y = $('#win :is(.tc-canta,.hv-bag) .ivg')?.scrollTop || 0; redraw(); const g = $('#win :is(.tc-canta,.hv-bag) .ivg'); if (g) g.scrollTop = y; };
-ACT.tcPickG = d => { const g = +d.g; TV.pick = new Set(g < 0 ? [] : shopSellable().filter(x => x.g <= g && !x.p && !x.r).map(x => x.id)); redraw(); };
+ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; updateMerchant(); };
+ACT.tcPickG = d => { const g = +d.g; TV.pick = new Set(g < 0 ? [] : shopSellable().filter(x => x.g <= g && !x.p && !x.r).map(x => x.id)); updateMerchant(); };
 ACT.tcSell = async () => { const r = await run('npc.sell', { ids: [...TV.pick] }); tezgahSoz(!!r); if (!r) redraw(); if (r) { TV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
 ACT.tcPlain = () => { const ids = shopSellable().filter(x => x.g === 0 && !x.p && !x.r).map(x => x.id), total = ids.reduce((a, id) => a + sellPrice(itemOf(S, id)), 0);
   confirmBox('Sıradanları sat', `${ids.length} Standart, artısız eşya tüccara ${fmt(total)} akçeye satılacak.`, async () => { const r = await run('npc.sell', { ids }); if (r) { TV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } }, 'Sat'); };

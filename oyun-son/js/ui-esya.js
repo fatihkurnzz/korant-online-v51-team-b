@@ -8,7 +8,7 @@ import { plusCls } from './kaplama-parts.js';
 import { sico } from './ui-party.js';
 import { fmtRate, oneIn, coefName, subSection, setSection } from './esya-parts.js';
 import { ownIds } from '../shared/roster.js';
-import { invGrid } from './ui-envanter.js';
+import { invGrid, selectInventoryCell } from './ui-envanter.js';
 import { CLASSES, CLASS_KEYS } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
 import { G_UNIQUE, STONES, TIERS, WEAPONS, JEWELS, ARMOR_SLOTS, SLOTS, RES_KEYS, STAT_LABEL, MAX_PLUS, maxPlusOf, SAFE_PLUS, UP_CHANCE, UP_STONES, EMBER_MULT,
@@ -53,6 +53,11 @@ export function anvilUp() {
   if (!itemOf(S, UP.id)) UP.id = items.find(x => upCalc(x).ok)?.id ?? items[0]?.id ?? null;
   const it = itemOf(S, UP.id);
   const list = invGrid(items, { act: 'pickUp', sel: UP.id, empty: 'Çantanda eşya yok.', fill: Math.max(20, Math.ceil(items.length / 4) * 4) });
+  return `<div class="smith"><div class="ors-l">${forgePanel(items, it)}</div>
+    <div class="smith-bag"><h3>Çanta ekipmanları</h3><div class="smith-items">${list}</div>
+    <div class="smith-wallet">${ri('akce')} ${fmt(S.akce)}</div></div></div>`;
+}
+function forgePanel(items, it) {
   let panel = '<p class="mut">Basılacak eşya yok.</p>';
   if (it) {
     const { g, max, c, nxt, f, need, fee, ok, risky, sure } = upCalc(it), L = UP.last;
@@ -94,12 +99,16 @@ export function anvilUp() {
         <button class="btn" data-a="upPrev" ${max || UP.busy ? 'disabled' : ''}>Önizleme</button>
       </div></div>`;
   }
-  return `<div class="smith"><div class="ors-l">${panel}</div>
-    <div class="smith-bag"><h3>Çanta ekipmanları</h3><div class="smith-items">${list}</div>
-    <div class="smith-wallet">${ri('akce')} ${fmt(S.akce)}</div></div></div>`;
+  return panel;
+}
+function previewForge() {
+  const panel = $('#page .smith .ors-l');
+  if (!panel) return redrawForge();
+  selectInventoryCell($('#page .smith-items'), UP.id);
+  panel.innerHTML = forgePanel(sorted(), itemOf(S, UP.id));
 }
 // İptal: seçili sarf malzemelerini ve son sonucu temizler
-ACT.upClear = () => { if (UP.busy) return; UP.charm = false; UP.ember = false; UP.last = null; redrawForge(); };
+ACT.upClear = () => { if (UP.busy) return; UP.charm = false; UP.ember = false; UP.last = null; previewForge(); };
 // Önizleme: seçili malzemelerle olasılık tablosu ve bir üst seviyenin nitelikleri
 ACT.upPrev = () => {
   const it = itemOf(S, UP.id); if (!it) return;
@@ -112,8 +121,8 @@ function redrawForge() {
   redraw();
   document.querySelector('.smith-items')?.scrollTo(0,top);
 }
-ACT.pickUp = d => { if (UP.busy) return; UP.id = +d.id; UP.last = null; redrawForge(); };
-ACT.upOpt = d => { if (UP.busy) return; UP[d.k] = !UP[d.k]; UP.last = null; redrawForge(); };
+ACT.pickUp = d => { if (UP.busy) return; UP.id = +d.id; UP.last = null; previewForge(); };
+ACT.upOpt = d => { if (UP.busy) return; UP[d.k] = !UP[d.k]; UP.last = null; previewForge(); };
 const TENSION_MS = 2400; // Örs animasyonu ve ses aynı süreyi paylaşır.
 ACT.upgrade = async () => {
   if (UP.busy) return;

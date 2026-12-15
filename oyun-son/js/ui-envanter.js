@@ -62,6 +62,16 @@ export function selectInventoryCell(grid, id) {
   cell.setAttribute('aria-pressed', 'true');
 }
 
+export function syncInventoryChecks(grid, selected) {
+  if (!grid) return;
+  for (const cell of grid.querySelectorAll('button.ivc[data-id]')) {
+    const checked = selected.has(+cell.dataset.id);
+    if (cell.classList.contains('sel') === checked) continue;
+    cell.classList.toggle('sel', checked);
+    cell.setAttribute('aria-pressed', String(checked));
+  }
+}
+
 function bagDetail(eq) {
   const it = S.items.find(x => x.id === BAGV.sel), free = it && !eq.has(it.id);
   const acts = it ? `<button class="btn sm green" data-a="bagGo" data-to="party">Kuşan</button><button class="btn sm" data-a="bagGo" data-to="anvil">Örs'te bas</button>${free ? `${it.nt ? '' : '<button class="btn sm" data-a="bagGo" data-to="market">Pazara koy</button>'}<button class="btn sm" data-a="bagOne" data-op="dismantle">Parçala</button><button class="btn sm red" data-a="bagOne" data-op="sell">Sat</button>` : ''}` : '';
