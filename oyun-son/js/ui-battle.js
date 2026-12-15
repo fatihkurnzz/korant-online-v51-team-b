@@ -5,7 +5,7 @@ import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
 import { capitalOf, CLAN } from '../shared/content.js';
 import { S, act } from './api.js';
-import { ACT, hud, esc, fmt, energyNow, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
+import { ACT, hud, esc, fmt, energyNow, xpGain, pctTxt, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
 import { runBattle, otoPref, savasOnYukle, savasHazirla } from './combat.js';
 import { vsArkaId, vsArkaUrl, arkaAsama } from './savas-arka.js'; // 23 Kas (P23 K11.2): VS arka planı
 import { hisarOpen } from '../shared/hisar.js';
@@ -13,7 +13,7 @@ import { HISAR } from '../shared/content.js';
 import { hideTown } from './town.js';
 import { hideChatBar, showChatBar } from './ui-social.js';
 import { ZONES, MOBS, zoneStages, stageDef, mobUnit } from '../shared/zones.js';
-import { CLASSES, CLASS_KEYS, ENERGY, UNLOCK, ARENA, BOSS_PITY, FACTIONS, GAME, PREMIUM, leagueOf, weekDay, hourOf } from '../shared/content.js';
+import { CLASSES, CLASS_KEYS, ENERGY, UNLOCK, ARENA, BOSS_PITY, FACTIONS, GAME, PREMIUM, xpNeed, leagueOf, weekDay, hourOf } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
 import { partyUnits, heroUnit, partyPower, power, soloUnits } from '../shared/hero.js';
 import { soloWaves } from '../shared/solo.js'; // tek kahramana göre budanmış ve ölçeklenmiş dalgalar (savaşta sunucu aynısını kurar)
@@ -519,6 +519,17 @@ setTimeout(p25dArma, 6000); // savaş bitmeden hazır olsun (küçük paket, ~30
 // eşya ya da birden çok ödül eski liste (lootBox) ile gösterilir.
 const rb = k => (ribUrl(k) ? riBuyuk(k) : '');
 const tekOdul = loot => { if (loot?.length !== 1 || loot[0].t === 'item') return ''; const b = rb(lootKind(loot[0])); return b ? `<div class="loot p25r-rb"><div>${b}<span>${esc(dropText(loot[0]))}</span></div></div>` : ''; };
+// Kazanç yüzdesi önceki seviyeye göre hesaplanır. Çubuk, ödül sonrası güncel seviyeyi gösterir.
+function levelMeter() {
+  const capped = S.lvl >= GAME.maxLevel;
+  const n = capped ? 100 : Math.max(0, Math.min(100, S.xp * 100 / Math.max(1, xpNeed(S.lvl))));
+  if (!Number.isFinite(n)) return '';
+  const label = capped ? 'En yüksek seviye' : 'Seviye ' + S.lvl + ' deneyimi';
+  return `<span class="result-level" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n.toFixed(2)}">
+    <span>Sv. ${S.lvl}</span><i aria-hidden="true"><i style="width:${n}%"></i></i>
+    <span>${capped ? 'En yüksek' : pctTxt(n)}</span>
+  </span>`;
+}
 /** Savaş sonucunu gösterir (PvE/boss/zindan/PvP/klan/baskın; tüm türler aynı ekran). b: battle.start kaydı, r: battle.finish sonucu. */
 export function showResult(b, r, args, auto) {
   hooks.battleResult?.(b?.id, r);
@@ -558,6 +569,9 @@ export function showResult(b, r, args, auto) {
   const items = worm ? (r.loot || []).filter(d => d.t !== 'akce') : r.loot;
   const coins = (r.akce || 0) + (worm ? (r.loot || []).reduce((n, d) => d.t === 'akce' ? n + d.n : n, 0) : 0);
   const loot = tekOdul(items) || lootBox(items);
+  const awards = summary && !loot
+    ? `<div class="result-empty">${stage && r.win ? 'Bu sefer eşya düşmedi' : 'Ek ganimet yok'}</div>`
+    : `<div class="p25r-card es"><small>${summary ? 'Ganimet' : 'Eşya'}</small>${loot || '<b class="p25r-none">—</b>'}</div>`;
   // P25-d (24 Kas, referans docs/referans/p25-ek-ekranlar/09–10): kendi çerçeveli sonuç ekranı — üstte arma (zafer: kanatlı
   // altın, yenilgi: mat gümüş-demir; p25-d-png.js), büyük başlık, yıldızlar, üç metal ödül kartı, PvP puan şeridi, düğmeler.
   // Sınıf "p25bres" eski .bres/.rz2 kurallarını ve P24 kabuğunu ([class*="bres"] hariç tutulur) devre dışı bırakır; görünüm css/p25-d.css.
@@ -571,7 +585,7 @@ export function showResult(b, r, args, auto) {
   const B = (a, t) => `<button class="p25b k-btn2${a === vurgu ? ' k-btn1 on' : ''}" data-a="${a}">${t}</button>`;
   showModal(`<div class="p25r-ust"><i class="p25r-arma" aria-hidden="true"></i><div class="p25r-t" role="heading" aria-level="2">${title}</div>${yil}<p class="p25r-alt">${sub}</p></div>
     <div class="p25r-in">${summary ? '<div class="rewards" aria-label="Sefer ödülleri" role="region" tabindex="0">' : ''}
-    <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(coins)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}</div><div class="p25r-card es"><small>Eşya</small>${loot || `<b class="p25r-none">${r.win && m === 'stage' ? 'Bu sefer düşmedi' : '—'}</b>`}</div></div>
+    <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(coins)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}${summary && r.xp ? levelMeter() : ''}</div>${awards}</div>
     ${puan}
     <div class="p25r-ek">${extra.map(x => `<p>${x}</p>`).join('')}
     ${r.levels ? levelUpNote(S.lvl - r.levels, S.lvl, `+${r.levels * ENERGY.levelUpBonus} enerji, +${r.levels * 3} nitelik puanı`) : ''}
