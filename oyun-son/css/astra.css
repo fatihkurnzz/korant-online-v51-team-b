@@ -593,6 +593,18 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra[data-faction=ocak] #win:not(.icm-var) .wbody>nav.tabs>button.on {
   background-image:var(--r-sekme_aktif_v12_9slice)!important
  }
+ /* Sekme vurgusu kaydırma sırasında da etkin düğmede kalır. */
+ html.r4-astra #win.full .wbody>nav.tabs {
+  scroll-padding:3px;overscroll-behavior:contain;scrollbar-color:#b4965f #100f12;scrollbar-width:thin
+ }
+ html.r4-astra #win.full .wbody>nav.tabs>button[aria-pressed] {
+  touch-action:manipulation;scroll-margin:1px
+ }
+ html.r4-astra #win.full .wbody>nav.tabs>button[aria-pressed=true] {
+  box-shadow:inset 0 -3px 0 #f2c567,inset 0 -6px 9px #d4812633,0 1px 3px #130e09!important
+ }
+ html.r4-astra #win.full .wbody>nav.tabs>button[aria-pressed]:active {filter:brightness(1.2)}
+ html.r4-astra #win.full .wbody>nav.tabs>button:focus-visible,
  html.r4-astra #win:not(.icm-var) .wbody>nav.tabs>button:focus-visible {
   outline:2px solid var(--a-altin)!important;outline-offset:-3px
  }

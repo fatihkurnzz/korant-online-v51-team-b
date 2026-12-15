@@ -1,7 +1,7 @@
 // ui-anagorev.js — Görevler penceresi: Ana Görevler ağacı + Günlük / Haftalık / Aylık sekmelerinin ayrışan görünümü.
 // ACT.quests({tab:'main'|'daily'|'weekly'|'monthly'}) giriş noktasıdır (öğretici de bunu çağırabilir). Kural: shared/anagorev.js.
 // Günlük/Haftalık/Aylık sayfalarını ui-kalicilik.js çizer; burada onun açtığı pencereye sekme ve çerçeve eklenir.
-import { ACT, esc, cur, closeWin, doAct, lootChip, lootToast } from './ui-core.js';
+import { ACT, esc, cur, syncTabs, closeWin, doAct, lootChip, lootToast } from './ui-core.js';
 import { S } from './api.js';
 import { svg } from './icons.js';
 import { QUESTS } from '../shared/content.js';
@@ -21,7 +21,6 @@ const V = { sel: null };
 
 const tabsOf = counts => TABS.map(([id, label, small, ic]) => { const n = counts[id] || 0;
   return { id, label, small: n ? `${n} ödül hazır` : small, pre: `<span class="tico">${svg(ic)}</span>${n ? `<b class="qx-bd">${n}</b>` : ''}` }; });
-const tabNav = cfg => cfg.tabs.map(t => `<button data-a="tab" data-id="${t.id}" class="${t.id === cfg.tab ? 'on' : ''}">${t.pre}<span>${t.label}${t.small ? `<small>${t.small}</small>` : ''}</span></button>`).join('');
 const band = id => `<div class="log-band"><b>${BAND[id][0]}</b><span>${BAND[id][1]}</span><button data-a="questLog">Görev Defteri</button></div>`;
 
 // Bölümler hikâye sırasındadır. Gerçek önkoşullar görev ayrıntısında gösterilir.
@@ -65,10 +64,10 @@ function open(d) {
   old(tab === 'main' ? { tab: 'daily' } : { tab });
   const cfg = cur(); if (!cfg) return;
   const render = cfg.render; 
-  cfg.tab = tab; cfg.tabs = tabsOf(counts());
+  cfg.tab = tab;
   cfg.onTab = t => { if (t === 'main') requestAnimationFrame(() => revealQuest()); };
   cfg.render = t => { nav(); return t === 'main' ? mainHtml() : `<div class="social-room log-page log-${t}">${band(t)}${render(t)}</div>`; };
-  nav(); redrawNow();
+  redrawNow();
   requestAnimationFrame(() => revealQuest());
 }
 // Seçilen görev zaten görünüyorsa dokunulan satır yerinde kalır.
@@ -84,8 +83,8 @@ function refreshQuest() {
   revealQuest(top);
 }
 function nav() {
-  const cfg = cur(), el = document.querySelector('#win nav.tabs'); if (!cfg || !el) return;
-  cfg.tabs = tabsOf(counts()); el.innerHTML = tabNav(cfg); // ödül alınınca sayım rozetleri tazelenir
+  const cfg = cur(); if (!cfg) return;
+  cfg.tabs = tabsOf(counts()); syncTabs(); // ödül alınınca sayım rozetleri tazelenir
 }
 const redrawNow = () => { const cfg = cur(); const pg = document.querySelector('#page'); if (cfg && pg) { pg.innerHTML = cfg.render(cfg.tab); } };
 

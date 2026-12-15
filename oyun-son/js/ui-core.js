@@ -292,7 +292,68 @@ export async function reload() {
   if (W !== w || w.tab !== tab || w._loadSeq !== seq) return;
   w.data = data; redraw();
 }
-const tabsHtml = () => `${W.tabs.map(t => `<button data-a="${t.openAction || 'tab'}" data-id="${t.id}" class="${t.id === W.tab ? 'on' : ''}" ${t.off ? 'disabled style="opacity:.5"' : ''}>${t.pre || tabPre(t)}<span>${t.label}${t.small ? `<small>${t.small}</small>` : ''}</span>${t.dot ? '<i class="tdot" aria-label="Bekleyen puan"></i>' : ''}</button>`).join('')}`;
+// Yatay telefonda kaydırılan sekmelerin odağı, simgesi ve kaydırma konumu
+// ödül rozeti veya aktif sayfa değiştiğinde korunur.
+let tabResize;
+function showSelected(nav) {
+  const active = nav.querySelector('button.on');
+  if (!active || !active.offsetWidth) return;
+  if (nav.scrollHeight > nav.clientHeight + 1 || nav.scrollWidth > nav.clientWidth + 1) {
+    active.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant', container: 'nearest' });
+  }
+}
+export function syncTabs() {
+  if (!W?.tabs) return;
+  const nav = win.querySelector('.wbody>nav.tabs');
+  if (!nav) return;
+  const old = new Map(Array.from(nav.children, el => [el.dataset.id, el]));
+  let changed = false;
+  W.tabs.forEach((t, i) => {
+    const id = String(t.id), active = t.id === W.tab;
+    const button = old.get(id) || document.createElement('button');
+    old.delete(id);
+    const action = t.openAction || 'tab';
+    if (button.dataset.id !== id) button.dataset.id = id;
+    if (button.dataset.a !== action) button.dataset.a = action;
+    if (button.disabled !== !!t.off) {
+      button.disabled = !!t.off;
+      button.style.opacity = t.off ? '.5' : '';
+    }
+    if (button.getAttribute('aria-pressed') !== String(active)) {
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-controls', 'page');
+      changed = true;
+    }
+    const label = `${t.pre || tabPre(t)}<span>${t.label}${t.small ? `<small>${t.small}</small>` : ''}</span>${t.dot ? '<i class="tdot" aria-label="Bekleyen puan"></i>' : ''}`;
+    if (button._tabLabel !== label) {
+      button._tabLabel = label;
+      button.innerHTML = label;
+      changed = true;
+    }
+    if (nav.children[i] !== button) nav.insertBefore(button, nav.children[i] || null);
+  });
+  for (const el of old.values()) el.remove();
+  if (changed && !nav._aligning) {
+    nav._aligning = true;
+    requestAnimationFrame(() => {
+      nav._aligning = false;
+      if (nav.isConnected) showSelected(nav);
+    });
+  }
+}
+function watchTabs() {
+  tabResize?.disconnect();
+  const nav = win.querySelector('.wbody>nav.tabs');
+  if (!nav) return;
+  syncTabs();
+  if (typeof ResizeObserver !== 'undefined') {
+    tabResize ??= new ResizeObserver(entries => {
+      for (const entry of entries) if (entry.target.isConnected) showSelected(entry.target);
+    });
+    tabResize.observe(nav);
+  }
+}
 // GPT Paket 5 (21 Kas): pencere başlığında işlevin nesnesi (örs, defter, mektup, fener, makara, pusula)
 // P27 4.4: Takvim ve Ansiklopedi'de kitap simgesi çerçeve köşesine biniyordu → bu iki pencereden kaldırıldı
 const EMB = [['Örs', 'ors'], ['Görev', 'defter'], ['Günlük Görevler', 'defter'], ['Destan', 'defter'], ['Başarımlar', 'defter'],
@@ -313,15 +374,15 @@ function drawWin() {
   // Aynı pencere açıksa kabuğu yıkma: yalnız sekme çubuğunu yerinde güncelle (titreme olmasın)
   const key = W.title + '|' + (W.back || '') + '|' + (W.tabs ? 1 : 0) + (W.scr || '');
   if (!win.hidden && win._key === key && win.querySelector('#page')) {
-    const nav = win.querySelector('nav.tabs');
-    if (nav && W.tabs) nav.innerHTML = tabsHtml();
+    if (!W.tabsFn) syncTabs();
     return redraw();
   }
   win._key = key;
   win.dataset.scr = W.scr || SCR[W.title] || 'genel'; // Aşama 5: ekran kimliği (css/v24-asama5.css büyük pencere ve tema)
   win.className = derliMi(W) ? 'win full derli' : 'win full'; // 22 Kas (kullanıcı): bütün pencerelerde sekmeler solda (eski 'top' seçeneği yok sayılır)
-  win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame"><header>${W.back ? `<button class="x bk" data-a="${W.back}">‹</button>` : ''}${embOf(W.title)}<h2>${W.displayTitle ? esc(W.displayTitle) : W.title}</h2><div class="wres"></div><button class="x" data-a="closeWin">✕</button></header>
-    <div class="wbody">${W.tabs ? `<nav class="tabs">${tabsHtml()}</nav>` : ''}<section class="page" id="page"></section></div></div>`;
+  win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame"><header>${W.back ? `<button class="x bk" data-a="${W.back}" aria-label="Geri">‹</button>` : ''}${embOf(W.title)}<h2>${W.displayTitle ? esc(W.displayTitle) : W.title}</h2><div class="wres"></div><button class="x" data-a="closeWin" aria-label="Kapat">✕</button></header>
+    <div class="wbody">${W.tabs ? `<nav class="tabs" aria-label="${esc(plainTitle(W.title))}"></nav>` : ''}<section class="page" id="page"></section></div></div>`;
+  watchTabs();
   hooks.icmWin?.(win, W); // P30: iç mekân sahnesi (js/ic-mekan.js); mekânı olmayan pencerede hiçbir şey yapmaz
   window.__KORANT_YAPIT?.pencere?.(win, plainTitle(W.title)); // Yapıt derlemesi (tools/yapit): yerel kip notu; ana yayında tanımsız → hiçbir şey yapmaz
   redraw();
@@ -360,7 +421,7 @@ export function redraw() {
     if (current && gridY && oldKey === filterKey()) current.scrollTop = gridY;
     page.querySelectorAll('.gear-column').forEach((el,i) => { el.scrollTop = scroll[i] || 0; });
   }
-  if (W.tabsFn) { W.tabs = W.tabsFn(); const nav = win.querySelector('nav.tabs'); if (nav) { const h = tabsHtml(); if (nav._h !== h) { nav._h = h; nav.innerHTML = h; } } } // sekme etiketleri durumdan (ör. Karakter: dağıtılmamış puan)
+  if (W.tabsFn) { W.tabs = W.tabsFn(); syncTabs(); }
   page.scrollTop = y;
   // P27 Bölüm 2: başlık şeridi bağlamsaldır (CTX tablosu): binaya özgü kaynaklar (BLD_WALLET) + o ekranda harcanan genel kaynak ya da durum etiketi
   const el = win.querySelector('.wres'), C = ctxOf(W);
@@ -435,7 +496,7 @@ export function fitRes() {
   sp.filter(x => x.classList.contains('wx')).forEach(x => { if (x.getBoundingClientRect().left < L - 1) x.style.display = 'none'; });
 }
 if (typeof window !== 'undefined') window.addEventListener('resize', () => { try { if (W && !win.hidden) fitRes(); } catch { /* pencere yok */ } });
-export function closeWin(silent) { if (!win.hidden) { hooks.sfx?.('winClose', silent); hooks.icmWinKapat?.(win); } W = null; win.hidden = true; win._key = null; win.innerHTML = ''; win.classList.remove('icm-var', 'icm-kapali'); delete win.dataset.icm; if (silent !== true) hooks.hud(); }
+export function closeWin(silent) { tabResize?.disconnect(); if (!win.hidden) { hooks.sfx?.('winClose', silent); hooks.icmWinKapat?.(win); } W = null; win.hidden = true; win._key = null; win.innerHTML = ''; win.classList.remove('icm-var', 'icm-kapali'); delete win.dataset.icm; if (silent !== true) hooks.hud(); }
 ACT.closeWin = () => closeWin();
 ACT.tab = d => { W.tab = d.id; W.data = null; W.onTab?.(d.id); drawWin(); const pg = $('#page'); if (pg) pg.scrollTop = 0; reload(); };
 // Tembel görsel paketleri yüklendi (P26 O15): eşya simgeleri (item-icons/esya-png), karakter (karakter-png), G4–G6 (sahne.js) → açık pencere yeniden çizilir
