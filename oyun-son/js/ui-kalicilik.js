@@ -290,14 +290,19 @@ ACT.weeklyBonus = async () => { const r = await run('weekly.bonus'); if (r) { lo
 
 // ---------- Başarımlar ve unvanlar ----------
 const AC = { cat: 'all' };
-const ACH_ICON = { anvil: 'forge', mine: 'mine', battle: 'battle', boss: 'boss', arena: 'arena', clan: 'clan', market: 'market', coll: 'book', loyal: 'quest' };
+const VC = { cat: 'all', page: 0, missing: false };
+const ACH_ICON = { boss: 'boss', clan: 'clan' };
 const bonusLine = () => { const b = achBonus(S); return Object.keys(ACH_STAT).map(k => `${ACH_STAT[k]} +${stepPct(Math.min(ACH_CAP_STEPS, b.steps[k]))}`).join(' · '); };
-ACT.achs = d => menuPenceresi({
-  title: 'Başarımlar', top: true, tab: ['titles','collection'].includes(d?.tab) ? d.tab : 'list',
-  tabs: [{ id: 'list', label: 'Başarımlar', small: `${ACH.reduce((a, A) => a + achHeld(S, A.id), 0)}/${ACH.reduce((a, A) => a + A.tiers.length, 0)} kademe`, icon: 'trophy' }, { id: 'titles', label: 'Unvan ve Bonus', small: 'Kalıcı güç', icon: 'crown' }, { id: 'collection', label: 'Vahran Koleksiyonu', small: `${collectionView(S).collected}/${collectionView(S).total} eşya`, icon: 'book' }],
-  render: honorsHtml,
-});
-const VC = {cat:'all', page:0, missing:false};
+ACT.achs = d => {
+  const { collected, total } = collectionView(S);
+  AC.cat = 'all';
+  VC.cat = 'all'; VC.page = 0; VC.missing = false;
+  return menuPenceresi({
+    title: 'Başarımlar', displayTitle: 'Başarımlar ve Koleksiyon', top: true, tab: ['titles','collection'].includes(d?.tab) ? d.tab : 'list',
+    tabs: [{ id: 'list', label: 'Başarımlar', small: `${ACH.reduce((a, A) => a + achHeld(S, A.id), 0)}/${ACH.reduce((a, A) => a + A.tiers.length, 0)} kademe`, icon: 'trophy' }, { id: 'titles', label: 'Unvan ve Bonus', small: 'Kalıcı güç', icon: 'crown' }, { id: 'collection', label: 'Vahran Koleksiyonu', small: `${collected}/${total} eşya`, icon: 'book' }],
+    render: honorsHtml,
+  });
+};
 const VC_CATS = {all:'Tüm eşyalar',weapon:'Silahlar',armor:'Zırhlar',shield:'Kalkanlar',jewel:'Takılar',mob:'Yaratıklar',boss:'Bosslar',story:'Destan'};
 function collectionModel() {
   const V = collectionView(S), mobs = codexMobs(), seen = id => (S.codex?.[id]?.k || 0) > 0;
@@ -311,8 +316,11 @@ function collectionModel() {
   const meter = (key, overview = false) => {
     const group = list(key), total = key === 'all' ? V.total : group.length;
     const count = key === 'all' ? V.collected : group.filter(x => found(key, x)).length;
-    const art = groups[key] ? ri(key === 'story' ? 'book' : key === 'boss' ? 'crown' : 'skull') : key === 'all' ? ri('bag') : group.length ? ico({ b:group[0].b, g:0, p:0 }) : '';
-    return `<button data-a="${overview ? 'collectionOpen' : 'collectionCat'}" data-k="${key}" aria-pressed="${!overview && VC.cat === key}">
+    const monster = key === 'mob' || key === 'boss';
+    const art = monster && group.length ? mobImg(group.find(seen) || group[0])
+      : key === 'story' ? riBuyuk('seal') : key === 'all' ? riBuyuk('sandik')
+      : group.length ? ico({ b:group[0].b, g:0, p:0 }) : '';
+    return `<button data-a="${overview ? 'collectionOpen' : 'collectionCat'}" data-k="${key}" ${overview ? '' : `aria-pressed="${VC.cat === key}"`}>
       <i>${art}</i><span>${VC_CATS[key]}</span><b>${count}/${total}</b>
       <progress max="${total || 1}" value="${count}" aria-label="${VC_CATS[key]}"></progress></button>`;
   };
@@ -326,7 +334,7 @@ function honorsHtml(tab) {
 }
 ACT.collectionOpen = d => {
   if (!Object.hasOwn(VC_CATS, d.k)) return;
-  VC.cat = d.k; VC.page = 0;
+  VC.cat = d.k; VC.page = 0; VC.missing = false;
   ACT.tab({id:'collection'});
 };
 function collectionHtml() {
@@ -387,21 +395,30 @@ ACT.collectionCat=d=>{if(Object.hasOwn(VC_CATS,d.k)){VC.cat=d.k;VC.page=0;refres
 ACT.collectionMissing=()=>{VC.missing=!VC.missing;VC.page=0;refreshRelics();};
 ACT.collectionPage=d=>{VC.page+=Number(d.d)===1?1:-1;refreshRelics();};
 ACT.titles = () => ACT.achs({ tab: 'titles' });
-// P25-a (referans 02_basarimlar): satır = dairesel madalyon (boyalı örs/maden ya da boş altın halka + simge) · ad · unvan ·
-// ilerleme çubuğu (sayı çubuğun içinde) · sağda kurdeleli kademe rozeti (held/max). Rozet madalyona binmez (css/p25-a.css .pa-ach).
-const ACH_ART = { anvil: 'ors', mine: 'maden' };
-function achRow(A) {
-  const held = achHeld(S, A.id), max = A.tiers.length, v = achValue(S, A), full = held >= max, goal = A.tiers[Math.min(held, max - 1)];
-  return `<div class="pa-ach ${full ? 'full' : ''} ${held ? 'got' : ''}"><span class="pa-md ${ACH_ART[A.cat] ? `art-${ACH_ART[A.cat]}` : ''}" aria-hidden="true">${ACH_ART[A.cat] ? '' : svg(ACH_ICON[A.cat])}</span>
-    <div class="pa-ab"><b>${A.name} · <em class="${held ? '' : 'off'}">${A.title}</em></b><small>${full ? 'Bütün kademeler tamamlandı' : A.text(goal)} · kademe başına ${ACH_STAT[A.stat]} +${stepPct(1)}</small>
-      <div class="pa-bar"><i style="width:${Math.min(100, 100 * v / goal)}%"></i><span>${fmt(Math.min(v, goal))}/${fmt(goal)}</span></div></div>
-    <span class="pa-roz" title="Kademe ${held}/${max}"><b>${held}/${max}</b></span></div>`;
+// R024. Tamamlanan kademeler kayıttan gelir. Sonraki hedefin sırası yalnız sunumu etkiler.
+const ACH_ART = { anvil: 'ors', mine: 'kulce', battle: 'xp', arena: 'madalya', market: 'akce', coll: 'sandik', loyal: 'sandik7', realm: 'seal' };
+function achProgress(A) {
+  const held = achHeld(S, A.id), max = A.tiers.length, full = held >= max;
+  const goal = A.tiers[full ? max - 1 : held], value = full ? goal : Math.min(achValue(S, A), goal);
+  return { A, held, max, full, goal, value, order: full ? -1 : value / goal };
+}
+function achRow({ A, held, max, full, goal, value }) {
+  const art = ACH_ART[A.cat] ? riBuyuk(ACH_ART[A.cat]) : svg(ACH_ICON[A.cat] || 'trophy');
+  return `<article class="deed${held ? ' earned' : ''}" data-ach="${A.id}" tabindex="-1">
+    <span class="deed-seal" aria-hidden="true">${art}</span>
+    <div class="deed-info"><h3>${A.name}${A.name === A.title ? '' : ` <em>· ${A.title}</em>`}</h3>
+      <div class="deed-track"><progress max="${goal}" value="${value}" aria-label="${A.name}"></progress><b>${fmt(value)} / ${fmt(goal)}</b></div>
+      <small>${full ? 'Bütün kademeler tamamlandı' : A.text(goal)} · Kademe başına ${ACH_STAT[A.stat]} +${stepPct(1)}</small>
+    </div>
+    <span class="deed-level"><b>${full ? 'Tamamlandı' : held ? 'Açıldı' : 'Kademe'}</b>${held} / ${max}</span>
+  </article>`;
 }
 function achListHtml() {
-  const list = ACH.filter(A => AC.cat === 'all' || A.cat === AC.cat);
-  return `<p class="pa-bonus"><b>Kalıcı bonus:</b> ${bonusLine()} <span>(sınır: nitelik başına +${stepPct(ACH_CAP_STEPS)})</span></p>
-    <div class="pa-cats">${[['all', 'Tümü'], ...Object.entries(ACH_CATS)].map(([k, n]) => `<button data-a="achCat" data-k="${k}" class="${AC.cat === k ? 'on' : ''}">${n}</button>`).join('')}</div>
-    <div class="pa-achs">${list.map(achRow).join('')}</div>`;
+  const list = ACH.filter(A => AC.cat === 'all' || A.cat === AC.cat).map(achProgress);
+  if (AC.cat === 'all') list.sort((a, b) => b.order - a.order);
+  return `<p class="pa-bonus"><b>Kalıcı bonus</b> · ${bonusLine()} <span>(sınır +${stepPct(ACH_CAP_STEPS)})</span></p>
+    <div class="pa-cats">${[['all', 'Tümü'], ...Object.entries(ACH_CATS)].map(([k, n]) => `<button data-a="achCat" data-k="${k}" aria-pressed="${AC.cat === k}" class="${AC.cat === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div class="deed-list">${list.map(achRow).join('')}</div>`;
 }
 ACT.achCat = d => {
   AC.cat = d.k === 'all' || Object.hasOwn(ACH_CATS, d.k) ? d.k : 'all';
@@ -410,12 +427,18 @@ ACT.achCat = d => {
 };
 function titlesHtml() {
   const b = achBonus(S), cur0 = S.ach.title, own = ACH.filter(A => achHeld(S, A.id) > 0), rest = ACH.filter(A => achHeld(S, A.id) < 1);
-  return `<div class="hint">Kazandığın her başarım kademesi bir niteliğe <b>+${stepPct(1)}</b> ekler. Toplam Bonus her nitelikte <b>en çok +${stepPct(ACH_CAP_STEPS)}</b> olur: sınır dolunca yeni kademeler yalnızca unvan ve ilerleme kazandırır. Bonus bütün partine, bütün savaşlarda uygulanır.</div>
-    <div class="kbon">${Object.keys(ACH_STAT).map(k => { const n = Math.min(ACH_CAP_STEPS, b.steps[k]); return `<div><small>${ACH_STAT[k]}</small><b>+${stepPct(n)}</b><span class="mut">sınır +${stepPct(ACH_CAP_STEPS)} · ${b.steps[k]} kademe</span><div class="pbar"><i style="width:${100 * n / ACH_CAP_STEPS}%"></i></div></div>`; }).join('')}</div>
-    <h3>Unvanın</h3>
-    <p class="mut">Seçtiğin unvan profilinde, oyuncu kartında, sohbette ve sıralamada adının yanında görünür.</p>
+  const bonus = k => {
+    const steps = b.steps[k], active = Math.min(ACH_CAP_STEPS, steps);
+    return `<div><b>${ACH_STAT[k]}</b><strong>+${stepPct(active)}</strong>
+      <progress value="${active}" max="${ACH_CAP_STEPS}" aria-label="${ACH_STAT[k]}"></progress>
+      <small>${steps} kademe</small></div>`;
+  };
+  return `<div class="honor-bonuses">${Object.keys(ACH_STAT).map(bonus).join('')}</div>
+    <p class="mut">Her kademe tüm partine +${stepPct(1)} verir. Nitelik başına +${stepPct(ACH_CAP_STEPS)} sınırından sonra unvan ve kademe kazanmaya devam edersin.</p>
+    <h3 class="honor-label">Unvanın · ${own.length} / ${ACH.length}</h3>
+    <p class="mut">Unvanın profilde, oyuncu kartında, sohbette ve sıralamada görünür. Kilitli bir unvana dokunarak hedefini görebilirsin.</p>
     <p>${cur0 && achOf(cur0) ? `Seçili: ${achTag(cur0)} <button class="btn sm" data-a="titleSet" data-id="">Kaldır</button>` : own.length ? 'Henüz unvan seçmedin. Aşağıdan birine dokun.' : 'Henüz unvanın yok. Bir başarımın ilk kademesini tamamlayınca unvanı açılır.'}</p>
-    <div class="tgrid">${own.map(A => `<button class="tbtn ${cur0 === A.id ? 'on' : ''}" data-a="titleSet" data-id="${A.id}"><b>${A.title}</b><small>${A.name}</small></button>`).join('')}${rest.map(A => `<button class="tbtn lock" data-a="titleLock" data-id="${A.id}"><b>${A.title}</b><small>${A.text(A.tiers[0])}</small></button>`).join('')}</div>`;
+    <div class="tgrid">${own.map(A => `<button class="tbtn ${cur0 === A.id ? 'on' : ''}" aria-pressed="${cur0 === A.id}" data-a="titleSet" data-id="${A.id}"><b>${A.title}</b><small>${A.name}</small></button>`).join('')}${rest.map(A => `<button class="tbtn lock" data-a="titleGoal" data-id="${A.id}" aria-label="${A.title} için hedefi göster"><b>${A.title}</b><small>${A.text(A.tiers[0])}</small></button>`).join('')}</div>`;
 }
 // R023. Karakter sekmesi açık kalır. Kazanılmış kademeler unvan değiştirilince sıfırlanmaz.
 ACT.titlePicker = () => {
@@ -460,6 +483,18 @@ ACT.titleSet = async d => {
   toast(r.title ? `Unvanın: ${achOf(r.title).title}` : 'Unvan kaldırıldı.');
   redraw();
   if (box?.isConnected) ACT.titlePicker();
+};
+// Yalnız Başarımlar penceresindeki kilitli kartlar hedef satırına gider. Karakter seçicisi ayrı kalır.
+ACT.titleGoal = d => {
+  const A = achOf(d.id);
+  if (!A) return;
+  AC.cat = A.cat;
+  ACT.tab({ id: 'list' });
+  const row = document.querySelector(`.honors [data-ach="${A.id}"]`);
+  if (!row) return;
+  document.querySelector('.honors .pa-cats .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  row.focus({ preventScroll: true });
+  row.scrollIntoView({ block: 'center', inline: 'nearest' });
 };
 ACT.titleLock = d => { const A = achOf(d.id); if (A) toast(`${A.title}: ${A.text(A.tiers[0])}.`); };
 
