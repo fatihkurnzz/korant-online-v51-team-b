@@ -82,10 +82,10 @@ ACT.srvMore = () => {
 };
 
 ACT.server = async () => {
-  showModal(`<strong class="diyar-heading" role="heading" aria-level="2">Sunucu Bilgileri</strong><div class="in"><p class="mut">Sunucu bilgileri yükleniyor…</p></div>`, 'wide');
+  showModal(`<strong class="diyar-heading" role="heading" aria-level="2">Sunucu Bilgileri</strong><div class="in"><p class="mut">Sunucu bilgileri yükleniyor…</p></div>`, 'wide realm-info');
   const pending = modal.firstElementChild;
   const g = n => run(n).catch(() => null);
   const [m, map, rv, sv] = await Promise.all([g('monument.view'), g('realm.map'), S ? g('realm.view') : null, g('season.view')]);
   if (modal.hidden || modal.firstElementChild !== pending) return;
-  showModal(`<div class="in srv diyar">${body(m, map, rv, sv)}</div>`, 'wide');
+  showModal(`<div class="in srv diyar">${body(m, map, rv, sv)}</div>`, 'wide realm-info');
 };
