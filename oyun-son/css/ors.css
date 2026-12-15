@@ -9,7 +9,7 @@
   --type:max(11px,1.21cqw);--title:max(14px,1.58cqw)
  }
  html[data-faction=ocak] body #game #win:has(.smith) {--brass:#a56742;--iron:#281510;--hot:#c53910}
- html body #game #win:has(.smith)>.scrim {background:linear-gradient(#110a0575,#06040070),var(--v13-ors-ocak-sahne) center/cover!important;backdrop-filter:none!important}
+ html body #game #win:has(.smith)>.scrim {background:transparent!important;backdrop-filter:none!important}
  html body #game #win:has(.smith)>.frame {
   position:relative!important;inset:auto!important;display:grid!important;grid-template-rows:max(44px,9.6cqh) minmax(0,1fr)!important;
   width:min(88cqw,168cqh)!important;height:86cqh!important;max-width:none!important;max-height:none!important;
@@ -54,7 +54,7 @@
  html body #game #win:has(.smith) #anv::before,html body #game #win:has(.smith) #anv::after {content:none!important}
  #game #win #page .smith {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.4cqw;height:100%;min-height:0}
  html body #game #win #page .smith :is(.ors-l,.smith-bag) {
-  box-shadow:var(--cut)!important;background:var(--iron)!important;border:2px ridge var(--brass)!important;
+  box-shadow:var(--cut)!important;background:linear-gradient(#190f0766,#0e09099e),var(--a-ui_halk_panel_center_tile_512) center/360px,var(--iron)!important;border:2px ridge var(--brass)!important;
   border-radius:5px;min-height:0;min-width:0;overflow:hidden
  }
  .smith-bag {display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:.35em}
@@ -81,7 +81,7 @@
  html body #game #win #page .smith .ico em {font-size:var(--type)!important;inset:0 0 auto auto!important}
  .smith-hearth {
   grid-area:1/1;position:relative;display:grid;min-height:0;grid-template: minmax(0,1fr) max(44px,11cqh) / 28% 44% 28%;place-items:center;
-  background:radial-gradient(ellipse at 50% 48%,#ff913a47,transparent 52%),linear-gradient(transparent 55%,#180e06db),var(--v13-ors-ocak-sahne) 50% 100%/cover no-repeat;
+  background:radial-gradient(ellipse,#ff913a22,transparent 50%,#100a06ab),linear-gradient(transparent 48%,#180e06e8),url(../interiors/yemin-pazari/ors/bg.webp) center/cover no-repeat;
   border-bottom:1px solid var(--brass);isolation:isolate
  }
  .smith-target,.smith-stone {position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;align-content:center}
@@ -124,7 +124,7 @@
   grid-column:2;grid-row:2;display:grid!important;align-content:center;justify-items:center;gap:2px!important;overflow:auto!important
  }
  .smith .ors-line b {font:700 max(15px,2.23cqw)/1 "Source Serif 4",serif;color:#ffce70}
- .smith-notes {grid-area:2/1;display:grid;justify-items:center;align-content:start;padding:.55em;gap:.4em;background:linear-gradient(#1c1410,#131112);max-height:33cqh;overflow:auto;min-height:0}
+ .smith-notes {grid-area:2/1;display:grid;justify-items:center;align-content:start;padding:.55em;gap:.4em;background:linear-gradient(#21160da1,#131112db),var(--a-ui_halk_panel_center_tile_512) center/360px;max-height:33cqh;overflow:auto;min-height:0}
  .smith-gains,.smith-odds,html body #game #win #page .smith #anv .ors-cost {display:flex!important;align-items:center!important;justify-content:center!important;gap:1em!important}
  .smith-gains b {color:#8ce9ee}
  .smith-odds {
@@ -191,7 +191,7 @@
  html body #game #win:has(.smith):not(.icm-kapali) .icm-soz {opacity:0!important;pointer-events:none!important}
  html body #game #win #page .smith #anv {align-items:stretch!important;justify-items:stretch!important}
  html body #game #win #page .smith #anv .smith-hearth {
-  align-self:stretch!important;background-size:cover,cover,auto max(100%,32cqw);background-position:center,center,50% 96%
+  align-self:stretch!important;background-size:cover,cover,auto max(174%,31cqw);background-position:center,center,50% 65%
  }
  html body #game #win #page .smith #anv .ors-line b {
   font:700 max(16px,2.12cqw)/1 "Source Serif 4",serif!important;color:#ffd47e!important;
