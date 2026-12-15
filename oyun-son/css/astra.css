@@ -370,6 +370,21 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra #win .mq-btns button {min-height:44px!important;min-width:44px!important;background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important}
  html.r4-astra #win .mq-ch {display:block;padding-inline:6px}
  html.r4-astra #win .mq-lines path.on {stroke:var(--a-altin)!important}
+ /* Bildirim metni örtmeden isimliğin sağ üst kenarında kalır. */
+ html.k11.r4-astra:is([data-hub2d=sancak],[data-hub2d=ocak]) #game #hud #blabels .blabel.s2.s2y:not(.me) > .dot {
+  --gem-size:clamp(9px,calc(var(--lw)*.006),16px);
+  position:absolute!important;inset:auto!important;
+  top:calc(50% - clamp(11px,calc(var(--lw)*.0089),36px) - var(--gem-size)*.5)!important;
+  right:0!important;pointer-events:none!important;
+  width:var(--gem-size)!important;height:var(--gem-size)!important;
+  min-width:0!important;min-height:0!important;padding:0!important;
+  border:1px solid #ffdfa0!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 27%,#fff5d2,#ed6732 31%,#a61d10 60%,#440b0a)!important;
+  transform:none!important;box-shadow:0 0 0 1px #391a0d,0 1px 4px #130907!important
+ }
+ html.k11.r4-astra:is([data-hub2d=sancak],[data-hub2d=ocak]) #game #hud #blabels .blabel.s2.s2y:not(.me) > .dot.s2y-altin {
+  background:radial-gradient(circle at 35% 27%,#fffada,#efb342 37%,#855219 80%)!important
+ }
  html.k11.r4-astra #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
   background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
   font:500 clamp(11px,calc(var(--lw)*.0089),36px)/1.14 "K11 Sans",Arial,sans-serif!important;
