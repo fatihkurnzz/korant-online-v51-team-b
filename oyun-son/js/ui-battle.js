@@ -372,7 +372,13 @@ const MODE_VS = {
 // Bunlar seçilebilir havuzlar. Gerçek düşmanlar sefer başlayınca belirlenir.
 const avciAralik = ['1–3', '4–5', '6–10'];
 function avciChoices(route) {
-  return `<section class="hunt-trails"><h3>Av rotası</h3>${avciAralik.map((r,i) =>
+  const deep = avciPreviewV3(S.lvl, 2, route[2]).deep;
+  const track = Array.from({ length: RULES.well.waves }, (_, i) => {
+    const phase = i < 3 ? 0 : i < 5 ? 1 : 2;
+    const tone = deep && i >= 8 ? 'deep' : route[phase] === 1 ? 'focus' : '';
+    return `<i class="${tone}">${i + 1}</i>`;
+  }).join('');
+  return `<section class="hunt-trails" aria-label="Av rotası"><h3 class="hunt-path"><span class="path-label">Av rotası</span><span aria-hidden="true">${track}</span></h3>${avciAralik.map((r,i) =>
     `<div class="hunt-step"><b>${r}<small>Dalga</small></b>${[0,1].map(j => {
       const info = avciPreviewV3(S.lvl, i, j), list = info.mobs, pick = route[i] === j;
       // Aynı havuz birden çok evrede kullanılabilir. İki örneği daima kendi havuzundan göster.

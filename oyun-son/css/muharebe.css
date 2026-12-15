@@ -167,7 +167,12 @@
  #game #battleUI.bossf #bexit {min-width:44px!important;min-height:44px!important;margin:0!important}
  #game #overlay .hud.unit-sign.escort {width:clamp(63px,calc(.11 * var(--lw)),174px)!important}
  #game #overlay .hud.unit-sign.escort .nm {max-width:100%!important}
- #game #overlay .hud.unit-sign.escort .unit-level {display:none!important}
+ #game #overlay .hud.unit-sign.escort .unit-level,
+ #game #overlay .hud.pack-unit .unit-level {display:none!important}
+ #game #overlay .hud.unit-sign.pack-unit {width:clamp(61px,calc(.104 * var(--lw)),155px)!important}
+ #game #overlay .hud.unit-sign.pack-unit .nm {
+  max-width:112%!important;font-size:clamp(11px,calc(.0105 * var(--lw)),18px)!important
+ }
  #game:has(#battleUI.bossf:not([hidden])) #overlay .banner {top:24%!important}
  #game #battleUI:not(.grove-fight) #bctl2 button:not([hidden]) {min-width:44px!important;min-height:44px!important}
 }
@@ -176,7 +181,7 @@
 @layer astra {
  #game #battleUI:not(.grove-fight) {
   --slot:clamp(44px,min(.059 * var(--lw),.118 * var(--lh)),112px);
-  --dial:clamp(44px,min(.055 * var(--lw),.108 * var(--lh)),96px);
+  --dial:clamp(54px,min(.055 * var(--lw),.108 * var(--lh)),96px);
   --joint:clamp(2px,calc(.004 * var(--lw)),8px);
   --bank:calc(3 * var(--dial) + 2 * var(--joint));
   --baseline:calc(var(--sab,0px) + var(--edge))
@@ -229,4 +234,28 @@
   bottom:calc(var(--baseline) + var(--slot) + var(--joint) * 2 + 4px)!important;max-width:67%!important
  }
  #game #battleUI:not(.grove-fight,.bossf) #bexit {min-width:44px!important;min-height:44px!important}
+}
+
+/* Avcı Seferi • Gerçek dalga sayacındaki ilerlemeyi küçük ekranda da göster. */
+@layer astra {
+ #game #battleUI.hunt-fight:not(.bossf) #bwave {
+  display:grid!important;align-content:center!important;justify-items:center!important;
+  gap:clamp(3px,calc(.009 * var(--lh)),9px)!important
+ }
+ #game #battleUI.hunt-fight #bwave>span {
+  display:flex!important;width:86%!important;height:auto!important;position:static!important;
+  gap:1.8%!important;align-items:center!important;justify-content:center!important;pointer-events:none
+ }
+ #game #battleUI.hunt-fight #bwave>span>i {
+  display:block!important;border-radius:50%!important;
+  width:7%!important;height:auto!important;aspect-ratio:1;box-sizing:border-box!important;
+  background:#181419!important;border:1px solid #a39075!important;box-shadow:none!important;
+  transform:none!important;margin:0!important
+ }
+ #game #battleUI.hunt-fight #bwave>span>i:is(:nth-child(3),:nth-child(5)) {margin-right:4%!important}
+ #game #battleUI.hunt-fight #bwave>span>i.done {background:#efb757!important;border-color:#f8d892!important}
+ #game #battleUI.hunt-fight #bwave>span>i.on {
+  background:#c0f8ff!important;border-color:#47cbe2!important;box-shadow:0 0 5px #41dfff!important;
+  transform:scale(1.28)!important
+ }
 }

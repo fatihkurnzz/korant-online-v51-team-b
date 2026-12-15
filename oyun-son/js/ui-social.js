@@ -174,7 +174,7 @@ function paint(stick) {
 function fitRows(el = $('#chlist'), resizing = false) {
   if (!el || cur() !== CH.cfg) return;
   // Yön değişiminden önce son mesajı gören oyuncuyu son satırda tut.
-  const atEnd = resizing && el.dataset.bottom ? el.dataset.bottom === '1' : el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  const atEnd = resizing ? el.dataset.bottom !== '0' : el.scrollHeight - el.scrollTop - el.clientHeight < 40;
   if (!el.dataset.bottom) {
     el.dataset.bottom = atEnd ? '1' : '0';
     el.addEventListener('scroll', () => {

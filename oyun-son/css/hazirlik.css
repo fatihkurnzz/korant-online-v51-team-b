@@ -197,3 +197,39 @@
   padding:.45em .18em;font:600 var(--small)/1.22 "Source Serif 4",Georgia,serif
  }
 }
+
+/* R037. Üç tercih on dalgaya yayılır. Eşikler rota seçimleriyle aynı sıradadır. */
+@layer astra {
+ #game #win .hunt-brief .hunt-trails {
+  background:linear-gradient(#111820b8,#0c1117e3),var(--a-ui_halk_panel_center_tile_512,none) center/cover #171520;
+  border-color:#a28b61
+ }
+ #game #win .hunt-trails .hunt-path {
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.9cqw;
+  padding-inline:.5cqw;color:#f3da9e;font-size:var(--text)
+ }
+ #game #win .hunt-trails .hunt-path>span {display:flex;align-items:center}
+ #game #win .hunt-path i {
+  flex:1;display:grid;place-items:center;position:relative;font:700 max(11px,1.1cqw)/1 Arial,sans-serif;
+  color:#ffedae;font-style:normal;isolation:isolate;text-shadow:0 1px 2px #000
+ }
+ #game #win .hunt-path i::before {
+  content:"";grid-area:1/1;position:absolute;z-index:-1;width:1.4em;height:1.4em;
+  background:radial-gradient(#7b521e,#271c10);border:1px solid #e1b563;border-radius:50%;box-shadow:0 0 .38em #f9a63566
+ }
+ #game #win .hunt-path i::after {
+  content:"";position:absolute;width:100%;height:2px;left:50%;top:50%;background:#e7b551;z-index:-2
+ }
+ #game #win .hunt-path i:last-child::after {content:none}
+ #game #win .hunt-path i:nth-child(3),#game #win .hunt-path i:nth-child(5) {margin-right:.42em}
+ #game #win .hunt-path i:nth-child(3)::after,#game #win .hunt-path i:nth-child(5)::after {width:calc(100% + .42em)}
+ #game #win .hunt-path i.deep::before {border-color:#fa9a6a;background:#6f2518}
+ #game #win .hunt-path i.focus::before {background:#125161;border-color:#90f5ff;box-shadow:0 0 .52em #5be2ff}
+ #game #win .hunt-step button:not([aria-pressed=true]) {
+  background:linear-gradient(#0b192686,#101118a6),var(--r-liste_satiri_v10_9slice,none) center/140% 280% no-repeat #101118!important
+ }
+ @container brief (width < 690px) {
+  #game #win .hunt-trails .hunt-path {grid-template-columns:1fr;min-height:20px}
+  #game #win .hunt-path .path-label {display:none}
+ }
+}

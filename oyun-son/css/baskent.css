@@ -438,15 +438,15 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 /* Değişken uzunluktaki miktar simgeleri kaydırmasın. */
 @container realm (width >= 1910px) and (height > 580px) {
  #hud .realm .r-wallet {
-  gap:0;padding:0 .74cqw .12cqw 1.02cqw;grid-template-columns:200fr 205fr 153fr
+  gap:0;padding:0 .74cqw .12cqw .95cqw;grid-template-columns:202fr 205fr 153fr
  }
  #hud .realm .r-wallet .r-value {
-  justify-content:start;padding-top:.39cqw;font:400 .802cqw/1 Arial,sans-serif;
+  justify-content:start;padding-top:.39cqw;font:400 .776cqw/1 Arial,sans-serif;
   gap:.07cqw;color:#f3efe3
  }
  #hud .realm .r-wallet .r-value i {width:1.47cqw;height:1.47cqw}
  #hud .realm .r-wallet .r-value b {margin-left:.095cqw}
- #hud .realm .r-wallet .r-value i {margin-right:.09cqw}
+ #hud .realm .r-wallet .r-value i {margin-right:.04cqw}
  #hud .realm[data-irk=ocak] .r-wallet {padding:.52cqw .74cqw 0 .87cqw;grid-template-columns:208fr 201fr 149fr}
  #hud .realm[data-irk=ocak] .r-wallet .r-value {padding-bottom:.05cqw;padding-top:.01cqw;color:#e5dcc9}
  #hud .realm .r-wallet .r-shortcut {
@@ -516,7 +516,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
    padding-top:1.1%!important
   }
   html.k11 #game #chatbar .cb-msgs>.cl {
-   font:400 3.76cqw/1.22 "K11 Sans",Arial,sans-serif!important;
+   font:400 3.76cqw/1.22 Arial,sans-serif!important;
    color:#fffaf2!important;text-shadow:0 1px 2px #000!important
   }
   html.k11 #game #chatbar .cb-msgs>.cl b {font-weight:500!important;color:inherit!important}

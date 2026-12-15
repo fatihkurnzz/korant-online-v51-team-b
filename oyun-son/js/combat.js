@@ -155,6 +155,14 @@ function defaultSpot(u, n, idx = u.slot, hasBoss = false) {
   // Çiftli dalgada uzaktaki yaratığı iç hatta al. İki hedef de ayrı seçilebilir.
   if (!hasBoss && !big && !mon && u.side === 'B' && u.mob && n === 2)
     return i ? { x: -0.48, z: -1.92 * kz } : { x: 2.44, z: -5.45 * kz };
+  // Üçlü grupta iç ve dış hattı ayır. Ortadaki yaratık bir adım geride.
+  // Kamera öngörüsü, dokunma hedefi ve çizim aynı noktalardan beslenir.
+  if (!hasBoss && !big && !mon && u.side === 'B' && u.mob && n === 3) {
+    const depth = [1.9, -1.65, .55][i];
+    const lateral = (1.22 + 3.2 * i) * Math.max(.77, kz) * (1 - depth / 16);
+    const c = Math.cos(KAM.VIEW.yaw), s = Math.sin(KAM.VIEW.yaw);
+    return { x: depth * c + lateral * s, z: depth * s - lateral * c };
+  }
   const yay = !EF && n > 1 ? DD_SAVAS_GORUNUM.formYay : 1;
   const bx = F ? F[0][0] + (F[i][0] - F[0][0]) * yay : ((n - 1) / 2 - i) * 1.4 * yay;
   const bz = F ? (F[0][1] + (F[i][1] - F[0][1]) * yay) * (hasBoss && !EF && !big && u.side !== 'A' ? 0.78 : 1) : 3.4;
@@ -460,11 +468,13 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     const hud = a.hud = document.createElement('div');
     hud.className = 'hud ' + u.side + (u.boss || u.captain || mon ? ' boss' : '') + (mon ? ' mon' : '') + (big ? ' big' : '');
     const escort = !big && !mon && hasBoss && n <= 2 && u.side === 'B';
-    const compact = !big && !mon && n <= 2 && (!hasBoss || escort);
+    const pack = !formation && !hasBoss && !mon && !big && u.mob && u.side === 'B' && n === 3;
+    const compact = pack || (!big && !mon && n <= 2 && (!hasBoss || escort));
+    if (pack) hud.classList.add('pack-unit');
     if (escort) hud.classList.add('escort');
     if (compact) hud.classList.add('unit-sign');
     if (duello) hud.classList.add('grove-unit');
-    if (formation && !compact && !big && !mon) {
+    if ((formation || (u.mob && n > 3)) && !compact && !big && !mon) {
       hud.classList.add('watch-rank');
       hud.style.setProperty('--columns', Math.max(3, n));
     }
@@ -592,6 +602,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   clock.scale = ui.speed;
   battleUI.classList.toggle('grove-fight', groveLesson || duello);
   battleUI.classList.toggle('rescue-fight', tekBoss);
+  battleUI.classList.toggle('hunt-fight', mode === 'well');
   battleUI.hidden = false;
   const setTitle = (w = battle.wave) => { // B3 T9 (B): dalga sayacı afişle aynı anda (yalnız gösterim)
     $('#btitle').textContent = title;
