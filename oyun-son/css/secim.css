@@ -1,3 +1,11 @@
+/* Yalnız seçme ve oluşturma için ortak yüzeyler. Çerçeve kesimi dar düğmelerde metni örtmez. */
+:is(#olz.birth,#tksel.roster) {
+ --reg-metal:var(--r-buton_ikincil_v9_9slice,linear-gradient(#393635,#17171a)) center/117% 138% no-repeat;
+ --reg-stone:var(--r-diyalog_paneli_v10_9slice,linear-gradient(#171923,#0c0d12)) center/107% 106% no-repeat;
+ --reg-row:var(--r-liste_satiri_v10_9slice,linear-gradient(#211f23,#14151b)) center/106% 130% no-repeat;
+ --reg-gold:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#b07a35,#734421)) center/100% 100% no-repeat;
+ --reg-wine:var(--r-buton_parcala_v9_9slice,linear-gradient(#7e221f,#42090d)) center/106% 120% no-repeat
+}
 /* R003 • Kayıtlı karakterler. Oyun sahnesinin üstünde canlı yuvalar. */
 #tksel.roster {
  position:absolute;isolation:isolate;inset:0;z-index:9;container:roster / size;overflow:hidden;
@@ -25,7 +33,7 @@
 }
 #tksel.roster header .look-zoom::before {
  inset:12% 1%;border-radius:max(4px,.5cqw);
- background:linear-gradient(#2e2c2b,#14151a);outline:1px solid #8a7658;
+ background:var(--reg-metal);outline:1px solid #8a7658;
  border:0;box-shadow:none
 }
 #tksel.roster header .look-zoom[aria-pressed=true]::before {
@@ -34,7 +42,7 @@
 #tksel.roster header .look-zoom svg {width:100%;height:46%}
 #tksel.roster .roster-window::before {
  content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#05050b57,transparent 19%),radial-gradient(ellipse at 50% 55%,transparent 48%,#08060a47);
+ background:linear-gradient(0deg,#05050b3a,transparent 16%),radial-gradient(ellipse at 50% 55%,transparent 56%,#08060a36);
 }
 #tksel.roster.roster-zoom .roster-window::before {background:linear-gradient(90deg,#08060b94,#11101939)}
 
@@ -48,7 +56,7 @@
 #tksel.roster header {
  position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:.94cqw;height:max(46px,7.65cqh);
  padding-inline:max(1.1cqw,var(--sal,0px)) max(1.15cqw,var(--sar,0px));border-block:1px solid #b28338;
- background:linear-gradient(90deg,var(--slate),var(--iris) 18%,#0c0d12 80%);
+ background:var(--slate) var(--reg-row);
  box-shadow:inset 0 0 0 2px #08070b,0 2px 5px #09070a
 }
 #tksel.roster header>i {width:max(28px,3.4cqw);height:92%;background:var(--crest) center/contain no-repeat}
@@ -103,7 +111,7 @@
  position:absolute;right:max(2.75cqw,var(--sar,0px));bottom:max(5.8cqh,var(--sab,0px));
  width:28.5cqw;min-height:max(44px,8.05cqh);padding:.3em .6em;
  border:1px solid #d7b078;border-radius:max(4px,.4cqw);box-shadow:inset 0 0 0 2px #5d371a,0 2px 5px #060309;
- background:linear-gradient(#a97031,#78421e);font:700 max(13px,min(1.44cqw,3.4cqh))/1.15 Roboto,sans-serif;
+ background:#764318 var(--reg-gold);font:700 max(13px,min(1.44cqw,3.4cqh))/1.15 Roboto,sans-serif;
  text-transform:uppercase;letter-spacing:.025em;overflow-wrap:anywhere;color:#fff5d7
 }
 #tksel.roster p {
@@ -151,7 +159,7 @@
 #tksel.roster h2::before,#tksel.roster h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ac8a50)}
 #tksel.roster h2::after {scale:-1 1}
 #tksel.roster #tkenter i {font-style:normal}
-#tksel.roster #tkenter {text-shadow:0 1px 2px #402007}
+#tksel.roster #tkenter {text-shadow:0 1px 3px #2f1605,0 0 4px #3b1906}
 @container roster (height >= 540px) {
  #tksel.roster section {padding-bottom:3.5cqh}
  #tksel.roster .roster-slot small {font-size:max(11px,1.05cqw)}

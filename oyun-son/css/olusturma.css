@@ -113,7 +113,7 @@
 #olz.birth .birth-back span:first-child {font-size:1.6em}
 #olz.birth #olzgo {
  right:5.7cqw;isolation:isolate;border:3px ridge #e3b56e;border-radius:6px;letter-spacing:.035em;
- background:linear-gradient(#992421,#610708 63%,#931617);box-shadow:inset 0 0 0 2px #381c15,0 0 0 2px #180c05,0 3px 6px #000
+ background:#77111a var(--reg-wine);box-shadow:inset 0 0 0 2px #381c15,0 0 0 2px #180c05,0 3px 6px #000
 }
 #olz.birth #olzgo::before,#olz.birth #olzgo::after {
  content:"";position:absolute;left:1.5%;width:min(7%,1cqw);aspect-ratio:1;rotate:45deg;
@@ -138,7 +138,7 @@
 #olz.birth[data-race=ocak] {--light:#ff642f35;--metal:#f7cd84}
 #olz.birth[data-race=ocak] header {
  height:max(44px,7.1cqh);padding-inline:max(1cqw,var(--sal,0px)) max(1cqw,var(--sar,0px));
- background:linear-gradient(#1b1920,#0f0c10);box-shadow:inset 0 0 0 1px #bc8b47,0 2px 5px #100904;gap:1.45cqw
+ background:#19141b var(--reg-row);box-shadow:inset 0 0 0 1px #bc8b47,0 2px 5px #100904;gap:1.45cqw
 }
 #olz.birth[data-race=ocak] h1 {position:static;translate:none;order:1;display:flex;align-items:center;font-size:max(13px,min(1.65cqw,3.7cqh))}
 #olz.birth[data-race=ocak] h1::before {content:"";width:2.8cqw;aspect-ratio:1;background:var(--v16-arma-ocak) center/contain no-repeat;margin-right:.75cqw}
@@ -148,7 +148,7 @@
 #olz.birth[data-race=ocak] .birth-return {width:max(70px,6cqw);border-radius:4px;border:1px solid #a98249;background:#17161a}
 #olz.birth[data-race=ocak] section {
  top:max(48px,10.1cqh);bottom:max(56px,14.25cqh);width:max(24.8cqw,255px);border-radius:7px;
- background:linear-gradient(140deg,#211218f5,#10090dfc 78%);border:3px ridge #946938;padding:0 1.02cqw 1.25cqh;
+ background:linear-gradient(140deg,#60171a32,#25080718 78%),#10090d var(--reg-stone);border:3px ridge #946938;padding:0 1.02cqw 1.25cqh;
  box-shadow:inset 0 0 18px #080407,0 2px 5px #100701
 }
 #olz.birth[data-race=ocak] .birth-nation {left:max(2.15cqw,var(--sal,0px))}
@@ -157,14 +157,14 @@
 #olz.birth[data-race=ocak] :is(#olzl,.birth-gender) {padding:0}
 #olz.birth[data-race=ocak] :is(.birth-banner::before,.birth-emblem,.birth-role+h3,[data-o=cls] i,[aria-checked=true]:not([data-o=color])::after) {display:none}
 #olz.birth[data-race=ocak] :is([data-o=race],[data-o=gender]) {
- background:linear-gradient(#2e3341,#13131d);border:2px ridge #b18a4b;border-radius:4px;text-transform:none;height:max(44px,6.05cqh);min-height:44px;padding:0
+ background:#19151b var(--reg-metal);border:2px ridge #b18a4b;border-radius:4px;text-transform:none;height:max(44px,6.05cqh);min-height:44px;padding:0
 }
-#olz.birth[data-race=ocak] [data-o=race][aria-checked=true] {background:linear-gradient(#8d211c,#42090d)}
-#olz.birth[data-race=ocak] [data-o=gender][aria-checked=true] {background:linear-gradient(#a37327,#62390f)}
+#olz.birth[data-race=ocak] [data-o=race][aria-checked=true] {background:#510f12 var(--reg-wine)}
+#olz.birth[data-race=ocak] [data-o=gender][aria-checked=true] {background:#77401a var(--reg-gold)}
 #olz.birth[data-race=ocak] .birth-classes {grid-template-columns:1fr;gap:1.2cqh}
 #olz.birth[data-race=ocak] [data-o=cls] {
  align-items:flex-start;gap:.85cqh;height:auto;min-height:max(44px,9.55cqh);padding:.5cqh 1.18cqw;
- border:1px solid #805637;border-radius:5px;background:linear-gradient(150deg,#291b1c,#120b10);text-align:left
+ border:1px solid #805637;border-radius:5px;background:#1a1113 var(--reg-row);text-align:left
 }
 #olz.birth[data-race=ocak] [data-o=cls] span {font:700 max(11px,1.12cqw)/1.18 var(--face);text-transform:uppercase}
 #olz.birth[data-race=ocak] [data-o=cls] small {display:block;color:#dacebd;font:500 max(11px,.92cqw)/1.13 Roboto,sans-serif}
@@ -174,8 +174,8 @@
 #olz.birth[data-race=ocak] .birth-options {flex:1 0 auto;min-height:0;gap:.75cqh}
 #olz.birth[data-race=ocak] .birth-inscription {flex:none}
 .birth-inscription:empty {display:none}
-#olz.birth[data-race=ocak] .birth-cycle {background:linear-gradient(#292a35,#10111a);border:1px solid #a07544}
-#olz.birth[data-race=ocak] #olzgo {left:50%;translate:-50%;width:26.4cqw;background:linear-gradient(#bb8836,#845619);height:max(44px,8.35cqh)}
+#olz.birth[data-race=ocak] .birth-cycle {background:#171319 var(--reg-metal);border:1px solid #a07544}
+#olz.birth[data-race=ocak] #olzgo {left:50%;translate:-50%;width:26.4cqw;background:#764318 var(--reg-gold);text-shadow:0 1px 3px #291204,0 0 4px #3b1906;height:max(44px,8.35cqh)}
 #olz.birth .birth-inscription:not(:empty) {padding-top:max(17px,2.8cqh)}
 #olz.birth .birth-inscription .birth-name {position:relative;inset:auto;translate:none;width:100%;height:max(44px,7.3cqh)}
 #olz.birth.birth-compact[data-race=ocak] #olzgo {left:auto;translate:none;right:4.8cqw;width:20cqw}
@@ -342,7 +342,7 @@
  #olz.birth[data-race=ocak] header {gap:.9cqw}
  #olz.birth[data-race=ocak] #olzgo {
   height:max(44px,7.6cqh);bottom:max(3.9cqh,var(--sab,0px));border-color:#efc778;
-  background:linear-gradient(#ba8d47,#8c601d 54%,#9a6a22);font-size:max(14px,1.38cqw)
+  font-size:max(14px,1.38cqw)
  }
 }
 #olz.birth[data-race=sancak] .birth-long,#olz.birth.birth-compact .birth-long {display:none}
@@ -437,7 +437,7 @@
 }
 #olz.birth .birth-cut b {color:#ffe3a5}
 #olz.birth[data-race=sancak] [data-o=cls][aria-checked=true] i {filter:drop-shadow(0 0 4px #ffab40) brightness(1.22)}
-#olz.birth[data-race=ocak] [data-o=cls][aria-checked=true] {background:linear-gradient(110deg,#612b16,#341313 58%,#201117);border-color:#f6c16e}
+#olz.birth[data-race=ocak] [data-o=cls][aria-checked=true] {background:#350c12 var(--reg-wine);border-color:#f6c16e}
 @container birth (width >= 900px) and (height >= 540px) {
  #olz.birth .birth-palette>div:first-child {font-size:max(12px,1.14cqw)}
  #olz.birth .birth-palette output {font-size:max(11px,1cqw)}
