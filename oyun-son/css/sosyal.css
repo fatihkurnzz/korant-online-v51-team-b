@@ -114,7 +114,7 @@
  #game #win.full #page .social-room .mlx-ph b {font:700 1.12em/1.25 "Source Serif 4",Georgia,serif!important;color:#f0c175!important;text-transform:uppercase}
  #game #win.full #page .social-room .mlx-paper p {font:500 max(12px,.93em)/1.33 "Source Serif 4",Georgia,serif!important;color:#eddfc8!important}
  #game #win.full #page .social-room .mlx-att {text-align:center;border-color:var(--line)!important}
- #game #win.full #page .social-room .pst-ekler {color:#eac68a!important;font-size:.9em!important}
+ #game #win.full #page .social-room .pst-ekler {color:#eac68a!important;font-size:max(11px,.9em)!important}
  #game #win.full #page :is(.write-room,.report-room) {width:68%;padding:1em 3%;background:linear-gradient(#151720,#0b0d13)}
  #game #win.full #page .social-room :is(.sub,.mbtns) {display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:var(--space)!important}
  #game #win.full #page .social-room .pst-write {display:grid;align-content:space-evenly;min-height:100%;gap:var(--space);margin:auto;max-width:none!important}
@@ -215,14 +215,14 @@
 
 /* R058. Kâğıt ve zarf altlığı aynı yazı masasının iki yüzü. */
 @layer astra {
- #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page .write-room) {
+ #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page :is(.write-room,.report-room,.mlx-2,.mail-empty)) {
   --mail-cloth:var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#151725,#10131b));
   --mail-field:var(--r-liste_satiri_v10_9slice,linear-gradient(#1b202b,#141720));
   background:#d5b6b6 var(--mail-cloth) center/142% 156% no-repeat!important;
   background-blend-mode:multiply!important
  }
- #game #win.full[data-scr=posta] .wbody:has(#page .write-room)>.tabs,
- #game #win.full #page .social-room.write-room {
+ #game #win.full[data-scr=posta] .wbody:has(#page :is(.write-room,.report-room,.mlx-2,.mail-empty))>.tabs,
+ #game #win.full #page .social-room:is(.write-room,.report-room) {
   background:#e8d6d6 var(--mail-cloth) center/166% 196% no-repeat!important;
   background-blend-mode:multiply!important
  }
@@ -236,8 +236,8 @@
   text-shadow:0 1px 1px #130d05,0 0 4px #170c03,0 0 6px #110c00!important;
   color:#fff3d3!important;text-transform:uppercase!important;letter-spacing:.035em
  }
- #game #win.full:has(.write-room) .frame>header,
- #game #win.full:has(.write-room) .frame>header .wres {background:transparent!important}
+ #game #win.full:has(:is(.write-room,.report-room,.mlx-2,.mail-empty)) .frame>header,
+ #game #win.full:has(:is(.write-room,.report-room,.mlx-2,.mail-empty)) .frame>header .wres {background:transparent!important}
  #game #win.full #page .social-room.write-room .pst-write [data-a=mailSend]:active {filter:brightness(1.24)}
  #game #win.full #page .write-room .pst-write :is(label small,.mut,#mwCount) {font-size:max(11px,.85em)!important}
  @media (min-height:541px) and (min-width:961px) {
@@ -254,12 +254,91 @@
    inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;translate:none!important;
    height:1.25em!important;min-height:0!important;line-height:1.12!important;margin:0!important;padding:0!important
   }
-  #game #win.full[data-scr=posta] .wbody:has(.write-room)>.tabs button {
+  #game #win.full[data-scr=posta] .wbody:has(:is(.write-room,.report-room,.mlx-2,.mail-empty))>.tabs button {
    background:#191b26 var(--r-buton_ikincil_v9_9slice,none) center/108% 133% no-repeat!important
   }
-  #game #win.full[data-scr=posta] .wbody:has(.write-room)>.tabs button.on {
+  #game #win.full[data-scr=posta] .wbody:has(:is(.write-room,.report-room,.mlx-2,.mail-empty))>.tabs button.on {
    background:#976323 var(--r-buton_kusan_altin_v9_9slice,none) center/105% 128% no-repeat!important;
    text-shadow:0 1px 1px #1c1004,0 0 4px #1b0c00!important
   }
+ }
+}
+
+@layer astra {
+ #game #win.full #page .social-room .mlx-paper {
+  background:#a6a8aa var(--mail-field) center/249% 270% no-repeat!important;
+  background-blend-mode:multiply!important
+ }
+ #game #win.full #page .social-room :is(.pst-row,.rrep) {
+  background:#1d2230 var(--mail-field) center/102% 113% no-repeat!important;
+  border-color:#a38a5a!important
+ }
+ #game #win.full #page .social-room .pst-row.on {
+  background:#704622 var(--r-buton_kusan_altin_v9_9slice,none) center/106% 122% no-repeat!important;
+  background-blend-mode:multiply!important;
+  border-color:#f0c170!important;box-shadow:inset 0 0 0 2px #473728,0 0 6px #e5ac3e59!important
+ }
+ #game #win.full #page .social-room .mlx-ph {padding-bottom:.55em}
+ #game #win.full #page .social-room .mlx-att .chips {justify-content:center;gap:.8em}
+ #game #win.full #page .social-room .mlx-att .chip {min-width:4em}
+ #game #win.full #page .social-room.report-room .sub button {
+  color:#f3dfbc!important;background:#1a1a21 var(--r-buton_ikincil_v9_9slice,none) center/108% 122% no-repeat!important
+ }
+ #game #win.full #page .social-room.report-room .sub button.on {
+  background:#b47728 var(--r-buton_kusan_altin_v9_9slice,none) center/105% 122% no-repeat!important;
+  text-shadow:0 1px 2px #000,0 0 5px #180a00!important;color:#fff4dc!important
+ }
+ #game #win.full #page .social-room.report-room .hint {
+  text-align:center!important;line-height:1.35!important;margin:.65em 0!important;
+  background:transparent!important;box-shadow:none!important;border:0!important
+ }
+ #game #win.full #page .social-room.report-room>.mut:only-of-type {
+  background:var(--mail-field) center/104% 126% no-repeat!important;
+  border:1px solid var(--line);border-radius:.36em
+ }
+ #game #win.full #page .social-room .rrep:has(b.up) {border-left:4px solid #74b083!important}
+ #game #win.full #page .social-room .rrep:has(b.down) {border-left:4px solid #ca6052!important}
+ @media (min-width:961px) and (min-height:541px) {
+  #game #win.full[data-scr=posta] .wbody:has(.mlx-2)>.tabs {
+   width:55%!important;align-items:end!important;gap:.4em!important
+  }
+  #game #win.full[data-scr=posta] .wbody:has(.mlx-2)>.tabs button {
+   background:#1a1a20 var(--mail-field) center/107% 118% no-repeat!important;
+   border:1px solid #755930!important;font-size:1.03em!important;height:max(44px,6.8vmin)!important
+  }
+  #game #win.full[data-scr=posta] .wbody:has(.mlx-2)>.tabs button.on {
+   background:#986d46 var(--r-buton_kusan_altin_v9_9slice,none) center/108% 125% no-repeat!important;
+   background-blend-mode:multiply!important;border-color:#e8be79!important
+  }
+  #game #win.full #page .social-room.mlx-2 {
+   width:85%!important;margin:1.2vmin auto 3.6vmin!important;gap:3.4vmin!important
+  }
+  #game #win.full #page .social-room .mlx-att .chip .ri {width:3em!important;height:3em!important}
+  #game #win.full #page .social-room .mlx-paper {padding:1.45em!important}
+  #game #win.full #page .social-room .mlx-paper p {align-self:start!important;margin-top:1em!important}
+  #game #win.full #page .social-room .mlx-say {text-align:center}
+ }
+}
+@layer astra {
+ #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page :is(.mlx-2,.mail-empty)) {
+  --mail-desk:var(--r-ui_elentha_panel_window_9slice,var(--mail-cloth));
+  background:#a0a6a0 var(--mail-desk) center/221% 274% no-repeat!important;
+  background-blend-mode:multiply!important
+ }
+ html[data-faction=ocak] #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page :is(.mlx-2,.mail-empty)) {
+  --mail-desk:var(--r-ui_kragmir_panel_window_9slice,var(--mail-cloth));background-color:#aaa19a!important
+ }
+ #game #win.full #page .social-room .pst-row.on {background-color:#ab8155!important}
+ #game #win.full #page .social-room.report-room {
+  background:#c4bec6 var(--mail-field) center/323% 560% no-repeat!important;
+  background-blend-mode:multiply!important
+ }
+ #game #win.full #page .social-room.report-room>.mut:only-of-type {
+  min-height:max(44px,8vmin);display:grid;place-items:center;font-size:max(12px,.88em)!important
+ }
+ @media (min-width:961px) and (min-height:541px) {
+  #game #win.full[data-scr=posta] .frame:has(.mlx-2)>header h2 {font-size:2.48em!important}
+  #game #win.full #page .social-room .mlx-att .chips {font-size:1.16em!important}
+  #game #win.full #page .social-room .mlx-paper p {font-size:1.03em!important}
  }
 }
