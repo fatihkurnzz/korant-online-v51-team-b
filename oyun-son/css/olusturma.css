@@ -191,6 +191,11 @@
  #olz.birth #olzname {font-size:16px}
  #olz.birth[data-race=ocak] [data-o=cls] {gap:2px;padding:2px .65cqw}
  #olz.birth .birth-emblem {height:65%}
+ #olz.birth[data-race=sancak] .birth-nation h2 {padding-top:max(5px,1.85cqh)}
+ #olz.birth[data-race=sancak] .birth-back {
+  border:2px ridge #a57b49;border-radius:5px;box-shadow:inset 0 0 0 2px #180e08,0 2px 5px #000;
+  background:linear-gradient(#563320,#2a1610 52%,#442618)
+ }
 }
 @container birth (width < 740px) {
  #olz.birth section,#olz.birth[data-race=ocak] section {width:max(202px,31cqw)}
@@ -299,7 +304,7 @@
 /* Kaide, yan kanatlar ve komut şeridi aynı görsel eksende. */
 @container birth (width >= 980px) and (height >= 560px) {
  #olz.birth[data-race=sancak] section {
-  width:max(24.1cqw,253px);padding-inline:1.42cqw;top:18.45cqh;bottom:13.1cqh
+  width:max(24.1cqw,253px);padding-inline:1.42cqw;top:18.6cqh;bottom:13.3cqh
  }
  #olz.birth[data-race=sancak] h1 {font-size:min(2.08cqw,4.12cqh)}
  #olz.birth[data-race=sancak] h2 {height:8.05cqh}
@@ -357,4 +362,56 @@
 :is(.birth-figure,.roster-figure)>.hero-tone {
  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
  filter:drop-shadow(1px 3px 2px #04030ad4)
+}
+
+/* İsim ve zar tek gruptur. Dar ekranda simge, geniş Kragmir defterinde ayrı satır. */
+#olz.birth #olzdice span {display:none}
+#olz.birth #olzname::placeholder {font-size:max(12px,.87em);letter-spacing:.02em}
+#olz.birth #olzmsg:not(.ok,.bad) {display:none}
+#olz.birth #olzname:focus {box-shadow:0 0 0 2px #16110f,0 0 12px #ffca6755}
+#olz.birth .birth-banner .birth-emblem {filter:drop-shadow(0 2px 2px #060201) saturate(1.14)}
+#olz.birth [data-o=color]::before {width:clamp(23px,66%,2.68cqw);min-width:22px}
+#olz.birth [data-o=color][aria-checked=true]::before {outline-offset:1px}
+#olz.birth [data-o=color][aria-checked=true]::after {bottom:6%}
+@container birth (width >= 980px) and (height >= 560px) {
+ #olz.birth[data-race=sancak] #olzl {padding:0 1.5cqw;gap:1cqw}
+ #olz.birth[data-race=sancak] .birth-banner .birth-emblem {height:76%;width:100%;background-size:auto 112%}
+ #olz.birth[data-race=sancak] .birth-banner b {z-index:1}
+ #olz.birth[data-race=sancak] .birth-classes {gap:.45cqw}
+ #olz.birth[data-race=sancak] [data-o=cls] {gap:7%}
+ #olz.birth[data-race=sancak] [data-o=cls] i {width:78%;height:48%}
+ #olz.birth[data-race=sancak] [data-o=cls][aria-checked=false] i {filter:drop-shadow(0 2px 2px #160a04) saturate(.8)}
+ #olz.birth[data-race=sancak] .birth-appearance .birth-scroll {padding-bottom:1cqh}
+ #olz.birth[data-race=sancak] .birth-options {justify-content:space-evenly;gap:.4cqh;padding:0}
+ #olz.birth[data-race=sancak] .birth-palette>div:first-child {padding-inline:.48cqw}
+ #olz.birth[data-race=sancak] .birth-palette output {color:#dfc69d}
+ #olz.birth[data-race=sancak] .birth-back {width:16.8cqw}
+ #olz.birth[data-race=sancak] #olzname::placeholder {text-transform:uppercase}
+}
+@container birth (width >= 1050px) and (height >= 690px) {
+ #olz.birth[data-race=ocak] .birth-inscription:not(:empty) {padding-top:1cqh}
+ #olz.birth[data-race=ocak] .birth-inscription .birth-name {
+  height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(max(18px,2.5cqh),auto) auto;gap:0
+ }
+ #olz.birth[data-race=ocak] #olzdice {
+  grid-row:1;width:100%;height:max(44px,6.1cqh);
+  display:flex;align-items:center;justify-content:center;gap:.56em;
+  font:700 max(12px,1.01cqw)/1.15 var(--face);text-transform:uppercase;
+  border:2px ridge #aa804b;border-radius:4px;
+  background:linear-gradient(#30323f,#151620);box-shadow:inset 0 0 0 2px #110d13
+ }
+ #olz.birth[data-race=ocak] #olzdice::before {
+  content:"";height:78%;aspect-ratio:1;background:var(--a-zar-ikon_256,var(--v16-zar-ikon)) center/contain no-repeat
+ }
+ #olz.birth[data-race=ocak] #olzdice span {display:inline}
+ #olz.birth[data-race=ocak] #olzdice.roll {animation:none}
+ #olz.birth[data-race=ocak] #olzname {grid-row:3;width:100%;height:max(44px,7.15cqh)}
+ #olz.birth[data-race=ocak] #olzmsg {position:static;grid-row:2;font-size:max(11px,.84cqw);min-height:max(18px,2.5cqh)}
+ #olz.birth[data-race=ocak] .birth-options {padding-block:0;gap:.5cqh}
+ #olz.birth[data-race=ocak] .birth-palette [data-o=color] {height:max(44px,6cqh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ @container birth (width >= 1050px) and (height >= 690px) {
+  #olz.birth[data-race=ocak] #olzdice.roll::before {animation:birth-toss .34s ease-out}
+ }
 }

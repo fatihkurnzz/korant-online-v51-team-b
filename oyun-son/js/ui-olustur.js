@@ -91,8 +91,8 @@ function open() {
     </section>
     <button class="birth-back" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
     <div class="birth-name">
-      <input type="text" enterkeyhint="done" id="olzname" maxlength="${CHAR.name.max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter Adı" aria-label="Karakter adı" aria-describedby="olzmsg" value="${esc(CR.name)}" data-enter="olzCreate">
-      <button data-o="dice" id="olzdice" aria-label="Rastgele ad" title="Rastgele ad"></button>
+      <input type="text" enterkeyhint="done" id="olzname" maxlength="${CHAR.name.max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter Adı (${CHAR.name.min}–${CHAR.name.max})" aria-label="Karakter adı" aria-describedby="olzmsg" value="${esc(CR.name)}" data-enter="olzCreate">
+      <button data-o="dice" id="olzdice" aria-label="Rastgele ad" title="Rastgele ad"><span>Rastgele ad</span></button>
       <span id="olzmsg" aria-live="polite"></span>
     </div>
     <button data-o="create" id="olzgo"><span class="birth-long">Karakter Oluştur</span><span>Oluştur</span></button>`;
@@ -297,8 +297,8 @@ function placeHero() {
 
   const orc = CR.race === 'ocak';
   const footer = B.querySelector('#olzgo');
-  const foot = Math.min(footer.offsetTop - (B.classList.contains('birth-compact') ? 19 : 8), H * (orc ? .846 : .863));
-  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .145 : .19));
+  const foot = Math.min(footer.offsetTop - (B.classList.contains('birth-compact') ? 19 : 8), H * (orc ? .846 : .855));
+  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .139 : .195));
   const left = B.querySelector('.birth-nation'), right = B.querySelector('.birth-appearance');
   const room = right.offsetLeft - left.offsetLeft - left.offsetWidth;
   const s = Math.min(Math.max(1, foot - top) / (bx[3] - bx[1]), Math.max(1, room - 8) / (bx[2] - bx[0]));
