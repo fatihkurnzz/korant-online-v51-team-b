@@ -24,7 +24,7 @@ function rankFace(x, size, id) {
 
 const hhmm = t => { const m = Math.floor((t + 3 * 3600000) / 60000); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; // sunucu saati (UTC+3; shared/realm.js clockOf ile aynı): üstteki saat ve etkinlik saatleriyle tutarlı
 // Sohbet satırı: gönderenin profil fotoğrafı (çerçevesiyle), adı, klan sancağı, unvan simgesi ve mesaj. Fotoğraf ya da ad kartı açar.
-const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" aria-label="${esc(m.name)}" data-a="pcard" data-id="${esc(m.from)}">${faceImg(m, 'xs')}</button><div class="cbody"><strong class="ch-tag">[<span>${TABS.find(t => t.id === CH.tab).label}</span>]</strong> <button class="cn" data-a="pcard" data-id="${esc(m.from)}" style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${tName(m.name, m.ti, m.rk)}</button>${bannerSvg(m.banner, 'xs')}${titleIcon(m.title)}<span class="ch-copy">${esc(m.text)}</span></div><time>${hhmm(m.at)}</time>${m.me ? '' : `<button class="cmore" data-a="msgMenu" data-id="${esc(m.from)}" data-name="${esc(m.name)}" data-msg="${esc(m.id)}" data-ch="${CH.tab}" data-to="${esc(CH.to || '')}" data-text="${esc(m.text)}" title="Alıntı yap, şikâyet et ya da engelle">⋯</button>`}</div>`;
+const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" aria-label="${esc(m.name)}" data-a="pcard" data-id="${esc(m.from)}">${rankFace(m, 'xs', m.from)}</button><div class="cbody"><strong class="ch-tag">[<span>${TABS.find(t => t.id === CH.tab).label}</span>]</strong> <button class="cn" data-a="pcard" data-id="${esc(m.from)}" style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${tName(m.name, m.ti, m.rk)}</button>${bannerSvg(m.banner, 'xs')}${titleIcon(m.title)}<span class="ch-copy">${esc(m.text)}</span></div><time>${hhmm(m.at)}</time>${m.me ? '' : `<button class="cmore" data-a="msgMenu" data-id="${esc(m.from)}" data-name="${esc(m.name)}" data-msg="${esc(m.id)}" data-ch="${CH.tab}" data-to="${esc(CH.to || '')}" data-text="${esc(m.text)}" title="Alıntı yap, şikâyet et ya da engelle">⋯</button>`}</div>`;
 
 // ---------- Ana üsteki sohbet şeridi: son mesajlar + yazma kutusu; dokununca tam ekran ----------
 const bar = $('#chatbar');
@@ -39,10 +39,41 @@ try { setMini(localStorage.getItem(MINI_KEY) === '1'); } catch {}
 ACT.chatMini = () => { const on = !bar.classList.contains('mini'); setMini(on); try { localStorage.setItem(MINI_KEY, on ? '1' : '0'); } catch {} };
 // 22 Kas (kullanıcı): şeritteki Genel/Irk/Klan/Özel sekmeleri ekranı büyütmeden şeritteki mesajları o kanala çevirir
 let barTab = 'g';
-// Taslaklar yalnız görünür sohbet şeridinin ömrü boyunca bu kanalda kalır.
+// Şerit ve tam ekran tek taslağı paylaşır. Özel mesajlar alıcıya, klan yazışmaları klana aittir.
 let drafts = new Map();
 const chatInput = bar.querySelector('#cbtext');
-const chatDraftKey = tab => tab === 'c' ? 'c:' + (S?.clan || '') : tab;
+const chatDraftKey = (tab, to) => tab === 'p' ? 'p:' + (to || '') : tab === 'c' ? 'c:' + (S?.clan || '') : tab;
+function syncBarDraft() {
+  const key = chatDraftKey(barTab);
+  if (chatInput.dataset.draft === key) return;
+  chatInput.dataset.draft = key;
+  chatInput.value = drafts.get(key) || '';
+}
+function updateDraft(key, text) {
+  if (text) drafts.set(key, text);
+  else drafts.delete(key);
+  const full = $('#chtext');
+  if (full?.dataset.draft === key && full.value !== text) full.value = text;
+  if (chatInput.dataset.draft === key && chatInput.value !== text) chatInput.value = text;
+}
+chatInput.addEventListener('input', () => updateDraft(chatInput.dataset.draft, chatInput.value));
+win.addEventListener('input', e => {
+  if (e.target.id === 'chtext') updateDraft(e.target.dataset.draft, e.target.value);
+});
+
+// Yanıt gelene kadar yazılan yeni metni, diğer kanalı veya yeni oturumu temizleme.
+async function submitMessage(input, tab, to) {
+  const session = drafts, key = chatDraftKey(tab, to), submitted = input.value;
+  if (input.dataset.draft && input.dataset.draft !== key) return false;
+  updateDraft(key, submitted);
+  const r = await run('chat.send', { ch: tab, to, text: submitted.trim() });
+  if (!r || session !== drafts) return false;
+  if (r.sent === false) { toast(r.muted.message); return false; }
+  if (drafts.get(key) === submitted) updateDraft(key, '');
+  barKey = '';
+  peek();
+  return true;
+}
 
 const BAR_PH = { g: 'Genel sohbete yaz…', f: 'Irkına yaz…', c: 'Klanına yaz…', p: 'Özel mesaj için dokun…' };
 const channelLabel = { g: 'Genel', f: 'Irk', c: 'Klan', p: 'Özel' };
@@ -56,11 +87,8 @@ channelBox.addEventListener('keydown', e => {
 const cl = m => `<div class="cl" data-channel="${barTab}"><span class="cb-channel">[${channelLabel[barTab]}]</span> <b style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${esc(m.name)}:</b> ${esc(m.text)}</div>`;
 ACT.cbTab = d => {
   const next = ['g', 'f', 'c', 'p'].includes(d.tab) ? d.tab : 'g';
-  if (next !== barTab) {
-    drafts.set(chatDraftKey(barTab), chatInput.value);
-    chatInput.value = drafts.get(chatDraftKey(next)) || '';
-    barTab = next;
-  }
+  barTab = next;
+  syncBarDraft();
   barKey = '';
   bar.querySelectorAll('.cb-tabs button').forEach(b => {
     const active = b.dataset.tab === barTab;
@@ -91,6 +119,7 @@ async function peekTab(tab) {
 }
 async function peek() {
   if (bar.hidden || !win.hidden || document.hidden) return;
+  syncBarDraft();
   if (barTab !== 'g') return peekTab(barTab);
   const r = await run('chat.peek').catch(() => null);
   if (!r || barTab !== 'g') return;
@@ -103,26 +132,22 @@ async function peek() {
     const u = $('#cbunread'); u.hidden = !r.unread; u.textContent = r.unread;
   }
 }
-export function showChatBar() { bar.hidden = false; clearInterval(barTimer); barTimer = setInterval(peek, 5000); peek(); }
+export function showChatBar() { syncBarDraft(); bar.hidden = false; clearInterval(barTimer); barTimer = setInterval(peek, 5000); peek(); }
 export function hideChatBar() {
   bar.hidden = true;
   clearInterval(barTimer);
   chatInput.value = '';
+  delete chatInput.dataset.draft;
+  barKey = '';
+  channelBox.replaceChildren();
   drafts = new Map();
+  CH.to = null; CH.toName = '';
 }
 ACT.cbSend = async () => {
+  syncBarDraft();
   const el = $('#cbtext'), text = el.value.trim();
   if (!text || barTab === 'p' || (barTab === 'c' && !S.clan)) return ACT.chatOpen({ tab: barTab });
-  const session = drafts, key = chatDraftKey(barTab), submitted = el.value;
-  const r = await run('chat.send', { ch: barTab, text });
-  if (!r || session !== drafts) return;
-  if (r.sent === false) toast(r.muted.message);
-  else {
-    if (key === chatDraftKey(barTab) && el.value === submitted) el.value = '';
-    if (drafts.get(key) === submitted) drafts.delete(key);
-  }
-  barKey = '';
-  peek();
+  await submitMessage(el, barTab);
 };
 
 // ---------- Emoji paneli (şerit ve tam ekran sohbet) ----------
@@ -143,7 +168,8 @@ ACT.emoPick = d => {
   const max = +inp.maxLength > 0 ? +inp.maxLength : 200, a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
   const v = inp.value.slice(0, a) + d.e + inp.value.slice(b);
   if (v.length > max) return toast('Mesaj sınırına ulaşıldı.');
-  inp.value = v; const at = a + d.e.length;
+  inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true }));
+  const at = a + d.e.length;
   try { inp.setSelectionRange(at, at); } catch { /* eski tarayıcı */ }
 };
 document.addEventListener('click', e => { if (!e.target.closest('.emopick, [data-a="emoOpen"]')) closeEmo(); }, true);
@@ -152,7 +178,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.emopick, [data
 const CH = { tab: 'g', to: null, toName: '', msgs: [], convs: null, timer: null, cfg: null };
 const TABS = [{ id: 'g', label: 'Genel', small: 'Herkes' }, { id: 'f', label: 'Irk', small: 'Irkdaşların' }, { id: 'c', label: 'Klan', small: 'Klan üyeleri' }, { id: 'p', label: 'Özel', small: 'Birebir' }];
 ACT.chatOpen = d => {
-  if (d?.tab) CH.tab = d.tab;
+  if (d?.tab) { CH.tab = d.tab; CH.to = null; CH.toName = ''; }
   if (d?.to) { CH.tab = 'p'; CH.to = String(d.to); CH.toName = d.name || ''; }
   CH.msgs = []; CH.convs = null; CH.pin = undefined;
   CH.cfg = { title: 'Sohbet', scr: 'sohbet', tab: CH.tab, tabs: TABS, render: chatShell, onTab: t => { CH.tab = t; CH.to = null; CH.msgs = []; CH.convs = null; CH.pin = undefined; setTimeout(pull, 0); } };
@@ -169,9 +195,11 @@ const annPinHtml = a => `<div class="chpin annpin k-${a.k}"><i>✦</i><span><b>D
 hooks.annPin = a => { if (JSON.stringify(a) === JSON.stringify(CH.ann)) return; CH.ann = a; if (CH.tab === 'g') { const el = $('#chpin'); if (el) el.innerHTML = pinHtml(); } };
 // Kabuk bir kez çizilir; yeni mesajlar yalnızca listeyi günceller (yazı kutusu ve odak korunur)
 function chatShell() {
+  const key = chatDraftKey(CH.tab, CH.to);
+  const label = CH.tab === 'p' ? 'Özel mesaj yaz…' : BAR_PH[CH.tab];
   const head = CH.tab === 'p' && CH.to ? `<div class="sub"><button data-a="chBack">‹ Konuşmalar</button><b>${esc(CH.toName)}</b></div>` : '';
   return `<div class="chat channel-book" data-channel="${CH.tab}">${head}<div id="chpin">${pinHtml()}</div><div class="chlist" id="chlist" role="log" aria-label="Sohbet">${listHtml()}</div>
-    ${canWrite() ? `<div class="chin"><input type="text" id="chtext" maxlength="${CHAT.max}" placeholder="${CH.tab === 'g' ? 'Genel sohbete yaz…' : CH.tab === 'f' ? 'Irkına yaz…' : CH.tab === 'c' ? 'Klanına yaz…' : 'Özel mesaj yaz…'}" autocomplete="off" data-enter="chSend"><button class="btn sm emo" data-a="emoOpen" data-for="chtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="btn red" data-a="chSend">Gönder</button></div>` : ''}</div>`;
+    ${canWrite() ? `<div class="chin"><input type="text" id="chtext" data-draft="${esc(key)}" value="${esc(drafts.get(key) || '')}" maxlength="${CHAT.max}" aria-label="${esc(label.replace('…', ''))}" placeholder="${esc(label)}" autocomplete="off" data-enter="chSend"><button class="btn sm emo" data-a="emoOpen" data-for="chtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="btn red" data-a="chSend">Gönder</button></div>` : ''}</div>`;
 }
 function listHtml() {
   if (CH.tab === 'c' && !S.clan) return '<div class="hint">Bir klanda değilsin. Klan sohbeti için önce bir klana katıl ya da klan kur.</div>';
@@ -227,10 +255,13 @@ function fitRows(el = $('#chlist'), resizing = false) {
 }
 addEventListener('resize', () => requestAnimationFrame(() => fitRows($('#chlist'), true)));
 ACT.chSend = async () => {
-  const el = $('#chtext'); if (!el) return;
-  const text = el.value.trim(); if (!text) return;
-  const r = await run('chat.send', { ch: CH.tab, to: CH.to, text });
-  if (r) { el.value = ''; if (r.sent === false) toast(r.muted.message); await pull(); const l = $('#chlist'); if (l) l.scrollTop = l.scrollHeight; }
+  const el = $('#chtext');
+  if (!el?.value.trim() || !canWrite()) return;
+  const { cfg, tab, to } = CH;
+  if (!await submitMessage(el, tab, to) || cur() !== cfg || tab !== CH.tab || to !== CH.to) return;
+  await pull();
+  const l = $('#chlist');
+  if (l && cur() === cfg && tab === CH.tab && to === CH.to) l.scrollTop = l.scrollHeight;
 };
 ACT.chConv = d => { CH.to = d.id; CH.toName = d.name; CH.msgs = []; ACT.chatOpen({ to: d.id, name: d.name }); };
 ACT.chBack = () => { CH.to = null; CH.msgs = []; ACT.chatOpen({ tab: 'p' }); };

@@ -362,7 +362,9 @@ ACT.quoteMsg = d => {
   closeModal();
   const el = document.getElementById('chtext') || document.getElementById('cbtext'); if (!el) return;
   const t = String(d.text || '').replace(/\s+/g, ' ').trim(), q = `» ${d.name}: “${t.length > 40 ? t.slice(0, 39) + '…' : t}” `;
-  el.value = (q + el.value).slice(0, +el.maxLength > 0 ? +el.maxLength : 200); el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); el.scrollLeft = el.scrollWidth; } catch { /* bazı kutularda yok */ }
+  el.value = (q + el.value).slice(0, +el.maxLength > 0 ? +el.maxLength : 200);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+  el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); el.scrollLeft = el.scrollWidth; } catch { /* bazı kutularda yok */ }
 };
 const REP = { id: null, name: '', msg: null, ch: null, to: null, text: '', reason: null };
 function reportBox() {

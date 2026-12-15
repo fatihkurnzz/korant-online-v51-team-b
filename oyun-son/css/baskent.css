@@ -219,7 +219,11 @@
  #hud .realm[data-irk=ocak] .r-identity {height:80%}
  #hud .realm[data-irk=ocak] .r-identity .r-face {top:14%;height:64.75%}
  #hud .realm[data-irk=ocak] .r-identity strong {top:16.5%}
- #hud .realm[data-irk=ocak] .r-identity .r-level {top:81.25%}
+ /* Metal portre halkası levhanın üzerine biner. Sayı halkanın önünde kalmalı. */
+ #hud .realm[data-irk=ocak] .r-identity .r-level {
+  top:80.5%;height:14%;display:flex;align-items:center;justify-content:center;
+  line-height:1;white-space:nowrap;z-index:1
+ }
  #hud .realm[data-irk=ocak] .r-identity .r-power {top:37.5%}
  #hud .realm[data-irk=ocak] .r-profile .r-identity strong {color:#efd9c9}
  #hud .realm .k11h-savas span {transform:translate(.03676cqw,.07353cqw) scale(.985,1.02)}
