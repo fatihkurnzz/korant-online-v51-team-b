@@ -141,7 +141,7 @@
  #game #win[data-scr=ayarlar] .aypage .ntgrid button.tgl.on {border-color:#89cfa3!important;color:#adffd1!important;background:#0a211b!important}
  #game #win[data-scr=ayarlar] .aypage .ntgrid button.tgl i {display:none!important}
  #game #win[data-scr=ayarlar] .aypage .ayopts.two {grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #game #win[data-scr=ayarlar] .aypage .ayopts.two .ayopt {display:grid;justify-items:center;text-align:center;gap:.75em;padding:1em!important}
+ #game #win[data-scr=ayarlar] .aypage .ayopts.two .ayopt {grid-column:auto!important;display:grid;justify-items:center;text-align:center;gap:.75em;padding:1em!important}
  #game #win[data-scr=ayarlar] .aypage input[type=range] {min-height:44px!important}
  #game #win[data-scr=ayarlar] .dial-options:has(.b3-gfx) .row {margin-top:1.6cqh!important}
  @container dial (height < 620px) or (width < 950px) {
@@ -364,5 +364,64 @@
    background:var(--rivets),var(--dial-plate) center/202% 182% no-repeat #080402!important;
    background-blend-mode:normal,normal,normal,normal,screen!important
   }
+ }
+}
+
+/* Grafik sekmesinin çerçevesini ve malzemesini diğer tercihlerde de sürdür. */
+@layer astra {
+ #game #win[data-scr=ayarlar] .frame :is(button,input):focus-visible {
+  outline:2px solid #fff1a8!important;outline-offset:-4px!important
+ }
+ #game #win[data-scr=ayarlar] .frame button:active:not(:disabled) {
+  transform:none!important;scale:1!important;filter:brightness(1.18)
+ }
+ #game #win[data-scr=ayarlar] .aypage :is(.ayacc,.ntgrid .row,.ae-read,.hint,.ayopt.lg) {
+  border:var(--line) solid var(--metal)!important;border-radius:var(--round)!important;
+  background:#0a0501 var(--dial-plate) center/175% 201% no-repeat!important;
+  background-blend-mode:screen!important;box-shadow:var(--trim)!important;color:var(--ink)!important
+ }
+ #game #win[data-scr=ayarlar] .aypage :is(.ayacc,.hint) {
+  padding:1em 1.4em!important;margin:0 0 max(6px,1.4cqh)!important;line-height:1.35!important
+ }
+ #game #win[data-scr=ayarlar] .aypage .ayacc {display:flex;align-items:center;gap:1em}
+ #game #win[data-scr=ayarlar] .ayacc :is(h3,p) {margin:.14em 0}
+ #game #win[data-scr=ayarlar] .ayacc h3 {font:700 1.28em var(--letter);color:var(--accent)}
+ #game #win[data-scr=ayarlar] .ayid {user-select:text;overflow-wrap:anywhere;color:#fff3c1;letter-spacing:.05em}
+ #game #win[data-scr=ayarlar] .ay-acc .row:has(.tehlike) {border-color:#b45c45!important}
+ #game #win[data-scr=ayarlar] .ay-acc button.tehlike {
+  background:#802d23 var(--r-buton_parcala_v9_9slice,none) center/cover!important;
+  border-color:#e58762!important;color:#fff4e5!important
+ }
+ #game #win[data-scr=ayarlar] .aypage .ayopts.two {display:grid!important;gap:1.1cqw;margin-bottom:1.6cqh}
+ #game #win[data-scr=ayarlar] .aypage .ayopt.lg[aria-pressed=true] {
+  border-color:#ffda7b!important;box-shadow:inset 0 0 0 2px #694519,inset 0 0 1.5em #bd842a66!important;
+  color:#ffe39e!important
+ }
+ #game #win[data-scr=ayarlar] .aypage .ayopt.lg[aria-pressed=true] b::before {content:"✓ ";color:#ffdf88}
+ #game #win[data-scr=ayarlar] .aypage .ntgrid {display:grid;gap:max(5px,1.2cqh) 1cqw;margin-bottom:1.3cqh}
+ #game #win[data-scr=ayarlar] .aypage .ntgrid .row {margin:0!important;min-width:0}
+ #game #win[data-scr=ayarlar] .aypage .ntgrid .tgl {flex:none;width:max(74px,7.3cqw)!important}
+ #game #win[data-scr=ayarlar] .aypage .ntgrid .tgl[aria-checked=true] {background:#0a211b var(--dial-plate) center/180% 190%!important;background-blend-mode:screen!important}
+ #game #win[data-scr=ayarlar] .ay-ses .aysl {
+  display:grid;grid-template-columns:minmax(0,1fr) 4.2em;align-items:center;gap:.65em
+ }
+ #game #win[data-scr=ayarlar] .ay-ses .aysl output {font-variant-numeric:tabular-nums;color:var(--accent)!important;text-align:end}
+ #game #win[data-scr=ayarlar] .ay-ses .aysl input[type=range] {
+  width:100%!important;min-width:0!important;height:44px!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;accent-color:#f7c05d;touch-action:pan-y
+ }
+ #game #win[data-scr=ayarlar] .ay-ses .aysl.off {filter:saturate(.15);opacity:.82}
+ #game #win[data-scr=ayarlar] .ay-ses .qb {display:grid!important;gap:4px!important}
+ #game #win[data-scr=ayarlar] .ay-ses .qb button {margin:0!important;width:100%!important}
+ @container dial (width >= 950px) and (height >= 620px) {
+  #game #win[data-scr=ayarlar] .aypage .ntgrid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #game #win[data-scr=ayarlar] .ay-ses .qb {grid-template-columns:repeat(2,minmax(80px,7.5cqw))}
+  #game #win[data-scr=ayarlar] .ay-ses .row.aymaster button {width:calc(15cqw + 4px)!important}
+ }
+ @container dial (width < 950px) or (height < 620px) {
+  #game #win[data-scr=ayarlar] .ay-ses .qb {width:86px}
+  #game #win[data-scr=ayarlar] .ay-ses .row {padding-block:4px!important}
+  #game #win[data-scr=ayarlar] .ay-ses .aysl {gap:4px}
+  #game #win[data-scr=ayarlar] .aypage .ayopts.two .ayopt {padding:6px!important;gap:3px!important}
  }
 }

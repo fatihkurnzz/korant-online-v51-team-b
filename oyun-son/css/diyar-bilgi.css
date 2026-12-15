@@ -437,3 +437,60 @@
  }
  html #game #modal>.diyar-dialog .mbtns>.btn:enabled:active {transform:none!important}
 }
+
+/* Y04 • Portre ve çerçeve seçimi. Her liste kendi konumunda kaydırılır. */
+@layer astra {
+ html #game #modal>.box.diyar-dialog.diyar-portraits {
+  --dw:clamp(780px,calc(.867 * var(--lw)),1860px);
+  height:calc(.91 * var(--lh))!important;overflow:hidden!important
+ }
+ html #game #modal>.diyar-portraits>.in {
+  display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);gap:var(--gap);overflow:hidden!important
+ }
+ html #game #modal>.diyar-portraits .av-panel {
+  min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  border:1px solid var(--edge);border-radius:6px;scroll-padding-top:3em;
+  background:#101421 var(--r-tooltip_cerceve_v10_9slice,none) center/155% 160% no-repeat;
+  padding:0 var(--gap) var(--gap)
+ }
+ html #game #modal>.diyar-portraits .av-panel h3 {
+  position:sticky;top:0;z-index:2;padding:.52em .2em;margin:0 0 var(--gap)!important;
+  background:#111520;color:#f9d995;text-transform:uppercase;text-align:center;
+  border-bottom:1px solid #9e804c88;font:700 1.13em/1.2 "Source Serif 4",Georgia,serif
+ }
+ html #game #modal>.diyar-portraits .av-panel .avgrid {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--gap)
+ }
+ html #game #modal>.diyar-portraits .av-panel .avgrid>.avopt {
+  background:radial-gradient(ellipse at center,#78542831,transparent 75%),var(--tint) var(--r-liste_satiri_v10_9slice,none) center/130% 137% no-repeat!important
+ }
+ html #game #modal>.diyar-portraits .av-panel .avopt.on {
+  border-color:#ffe3a0!important;box-shadow:inset 0 0 0 2px #aa8243,inset 0 0 20px #c4823963!important
+ }
+ html #game #modal>.diyar-portraits .av-panel .avopt.on .av-name::before {content:"✓ "}
+ html #game #modal>.diyar-portraits .av-frames {display:grid;gap:max(5px,var(--gap));grid-template-columns:minmax(0,1fr)}
+ html #game #modal>.diyar-portraits .av-frame {
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.72em;
+  min-width:0!important;width:100%!important;min-height:50px!important;height:auto!important;
+  padding:.55em .85em!important;margin:0!important;text-align:left;white-space:normal!important;
+  background:#141923 var(--r-liste_satiri_v10_9slice,none) center/118% 132% no-repeat!important;
+  color:#f4e5cf!important;border:1px solid #ae905e!important;border-radius:5px!important;
+  font:500 1em/1.15 Roboto,Arial,sans-serif!important;transform:none!important;scale:none!important
+ }
+ html #game #modal>.diyar-portraits .av-frame>span {display:grid;place-items:center;width:3.3em;height:3.3em}
+ html #game #modal>.diyar-portraits .av-frame>span :is(.avf,img) {width:100%!important;height:100%!important;object-fit:contain!important}
+ html #game #modal>.diyar-portraits .av-frame b {overflow-wrap:anywhere}
+ html #game #modal>.diyar-portraits .av-frame small {color:#f9da91;font-size:.93em!important}
+ html #game #modal>.diyar-portraits .av-frame.locked {border-color:#5e574f!important;color:#cabfad!important}
+ html #game #modal>.diyar-portraits .av-frame.locked span {filter:saturate(.25)}
+ html #game #modal>.diyar-portraits .av-frame.locked small {color:#d3b5a7}
+ html #game #modal>.diyar-portraits .av-frame[aria-pressed=true] {
+  color:#ffe6a2!important;border-color:#f5bf60!important;box-shadow:inset 0 0 14px #d587324d!important
+ }
+ html #game #modal>.diyar-portraits .av-panel button:focus-visible {outline:2px solid #ffdc89!important;outline-offset:-3px}
+ html.short #game #modal>.diyar-portraits .av-panel .avgrid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html.short #game #modal>.diyar-portraits .av-panel h3 {font-size:1em;padding:.4em .1em}
+ html.short #game #modal>.diyar-portraits .av-frame {padding:.25em .4em!important;gap:.38em}
+ html.short #game #modal>.diyar-portraits .av-frame>span {width:2.6em;height:2.6em}
+}

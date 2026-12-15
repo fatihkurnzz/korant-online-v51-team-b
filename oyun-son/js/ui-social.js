@@ -327,11 +327,8 @@ ACT.rkClaim = async () => {
 ACT.rkRewards = () => showModal(`<h2>Sıralama ödülleri</h2><div class="in"><p class="mut">Dönem bitince (gün, pazartesi, ayın 1'i; UTC) önceki dönemin sıralamasına göre sandıktan alınır. Klan sıralaması ödülünü klanın bütün üyeleri alır. Her sıralamanın birincisi ayrıca bir profil çerçevesi kazanır.</p>
   <div class="board rk-rw">${Object.entries(RANK_REWARDS).map(([per, bands]) => `<div class="rk-rwh"><b>${PERIODS[per]}</b></div>${bands.map((b, i) => `<div><span>${i === 0 ? '1.' : `${bands[i - 1].to + 1}-${b.to}.`}</span><b>${giveText(b.give)}</b></div>`).join('')}`).join('')}</div>
   <p class="mut">Çerçeveler: ${Object.values(FRAMES).join(', ')}.</p></div>`);
-ACT.frameSel = () => {
-  const own = S.rk?.fr || [], sel = S.rk?.sel || null;
-  showModal(`<h2>Profil çerçevesi</h2><div class="in"><div class="rk-frames"><button class="${sel ? '' : 'on'}" data-a="frameSet" data-id="">${faceImg({ own: true, av: S.avatar, faction: S.faction }, 'ava')}<small>Çerçevesiz</small></button>${own.map(f => `<button class="${sel === f ? 'on' : ''}" data-a="frameSet" data-id="${f}">${faceImg({ own: true, av: S.avatar, faction: S.faction, fr: f }, 'ava')}<small>${FRAMES[f]}</small></button>`).join('')}</div>
-    <div class="mbtns"><button class="btn" data-a="profile">Geri</button></div></div>`);
-};
+// Profilin iki giriş noktası da aynı seçimleri ve kazanılmış çerçeveleri gösterir.
+ACT.frameSel = () => ACT.avatarPick();
 ACT.frameSet = async d => { if (await run('rank.frame', { id: d.id || null })) { hooks.hud(); ACT.frameSel(); } };
 // Klan sayfası (sıralamadan): sancak, üyeler, tanıtım, seviye; klansız bakan başvurabilir
 ACT.clanPage = async d => {

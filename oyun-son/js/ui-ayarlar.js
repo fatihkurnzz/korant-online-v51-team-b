@@ -135,8 +135,8 @@ const BUS_TEST = { ui: ['ui.coins', 'ui.toggle'], battle: ['hit.sword', 'bt.crit
 const slider = (bus, v, off) => `<label class="aysl ${off ? 'off' : ''}"><input type="range" min="0" max="100" step="5" value="${Math.round(v * 100)}" data-sl="${bus}" aria-label="${bus === 'master' ? 'Ana ses' : BUSES[bus]}"><output data-so="${bus}">${pctText(v)}</output></label>`;
 function pageSes() {
   const a = getAudio(), all = !a.on;
-  return `<div class="row aymaster">${med('send', all ? '' : 'green')}<div class="grow"><b>Ana ses</b><br><span class="mut">Bütün sesleri birlikte kısar ya da kapatır.</span>${slider('master', a.master, all)}</div>${sw(!all, 'ayMute')}</div>
-    ${BUS_KEYS.map(b => `<div class="row">${med(b === 'ui' ? 'menu' : b === 'battle' ? 'battle' : b === 'music' ? 'quest' : 'buff', a.mute[b] || all ? '' : 'green')}<div class="grow"><b>${BUSES[b]}</b><br><span class="mut">${BUS_NOTE[b]}</span>${slider(b, a.vol[b], a.mute[b] || all)}</div><div class="qb"><button class="btn sm" data-a="ayTest" data-b="${b}" ${all || a.mute[b] ? 'disabled' : ''}>Dene</button>${sw(!a.mute[b], 'ayMute', `data-b="${b}"`)}</div></div>`).join('')}
+  return `<div class="row aymaster">${med('send', all ? '' : 'green')}<div class="grow"><b>Ana ses</b><br><span class="mut">Bütün sesleri birlikte kısar ya da kapatır.</span>${slider('master', a.master, all)}</div>${sw(!all, 'ayMute', 'aria-label="Ana ses"')}</div>
+    ${BUS_KEYS.map(b => `<div class="row">${med(b === 'ui' ? 'menu' : b === 'battle' ? 'battle' : b === 'music' ? 'quest' : 'buff', a.mute[b] || all ? '' : 'green')}<div class="grow"><b>${BUSES[b]}</b><br><span class="mut">${BUS_NOTE[b]}</span>${slider(b, a.vol[b], a.mute[b] || all)}</div><div class="qb"><button class="btn sm" data-a="ayTest" data-b="${b}" aria-label="${BUSES[b]} sesini dene" ${all || a.mute[b] ? 'disabled' : ''}>Dene</button>${sw(!a.mute[b], 'ayMute', `data-b="${b}" aria-label="${BUSES[b]} sesi"`)}</div></div>`).join('')}
     <p class="mut">Ses ayarları bu cihazda saklanır. Telefonun sessize alındıysa ya da başka bir uygulama ses çalıyorsa oyun sesi duyulmayabilir.</p>`;
 }
 ACT.ayMute = d => { if (d.b) mute(!getAudio().mute[d.b], d.b); else mute(!isMuted()); redraw(); if (!isMuted()) play('ui.toggle'); };
@@ -169,9 +169,9 @@ function syncSes() { const a = getAudio(); for (const el of win.querySelectorAll
 const LANG_NOTE = { tr: 'Oyunun asıl dili.', en: 'Arayüz ve içerik İngilizce gösterilir; özel adlar Türkçe kalır.' };
 function pageDil() {
   const l = lang();
-  return `<div class="ayopts two">${LANG_KEYS.map(k => `<button class="ayopt lg ${l === k ? 'on' : ''}" data-a="ayLang" data-l="${k}" lang="${k}" translate="no">${flag(k)}<b>${LANGS[k].name}</b><small>${k === 'tr' ? 'Türkçe' : 'English'} · ${k.toUpperCase()}</small></button>`).join('')}</div>
+  return `<div class="ayopts two">${LANG_KEYS.map(k => `<button class="ayopt lg ${l === k ? 'on' : ''}" data-a="ayLang" data-l="${k}" lang="${k}" aria-pressed="${l === k}" translate="no">${flag(k)}<b>${LANGS[k].name}</b><small>${k === 'tr' ? 'Türkçe' : 'English'} · ${k.toUpperCase()}</small></button>`).join('')}</div>
     <div class="hint">${LANG_NOTE[l]}</div>
-    <p class="mut">Dil hemen değişir; oyun yeniden açılmaz, yarım kalan işin sürer. Seçimin bu cihazda ve hesabında saklanır.</p>
+    <p class="mut">Dil hemen değişir; oyun yeniden açılmaz, yarım kalan işin sürer. ${LOCAL ? "Seçimin bu cihazda saklanır." : "Seçimin bu cihazda ve hesabında saklanır."}</p>
     <p class="mut">Sohbet mesajları, oyuncu ve klan adları, klan duyuruları çevrilmez: yazıldığı gibi görünür.</p>`;
 }
 ACT.ayLang = d => chooseLang(d.l);
@@ -179,8 +179,7 @@ ACT.ayLang = d => chooseLang(d.l);
 // ---- Bildirimler (kalıcılık paketinin kategorileri: ACT.notifCat sunucuya yazar ve bu pencereyi yeniden çizer) ----
 const CAT_ICON = { energy: 'energy', stock: 'mine', market: 'market', arena: 'arena', clan: 'clan', reset: 'quest', ach: 'trophy', realm: 'crown' };
 function pageNotif() {
-  const off = S.notif?.off || {};
-  return `<div class="hint">Kapalı kategori bildirim göndermez ve zil sayacına eklenmez; kayıtları listede sessiz olarak kalır. Ayarlar hesabında saklanır.</div>
+  return `<div class="hint">Kapalı kategori bildirim göndermez ve zil sayacına eklenmez; kayıtları listede sessiz olarak kalır. ${LOCAL ? "Ayarlar bu cihazda saklanır." : "Ayarlar hesabında saklanır."}</div>
     <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(S.notif, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div><button class="tgl${notifCatOn(S.notif, k) ? ' on' : ''}" data-a="notifCat" data-k="${k}" role="switch" aria-checked="${notifCatOn(S.notif, k)}" aria-label="${c.name}"><span>${notifCatOn(S.notif, k) ? 'Açık' : 'Kapalı'}</span></button></div>`).join('')}</div>
     <div class="row">${med('gift', '')}<div class="grow"><b>Cihaz bildirimleri</b><br><span class="mut">Oyunda değilken telefonuna gelen bildirimler ve deneme düğmesi Bildirimler penceresindedir.</span></div><button class="btn sm" data-a="ayNotifs">Aç</button></div>`;
 }
@@ -233,6 +232,11 @@ function contextBar() {
   </div>`;
 }
 const PAGES = { gfx: pageGfx, ses: pageSes, erisim: pageErisim, dil: pageDil, notif: pageNotif, acc: pageAcc };
+const TITLES = {
+  gfx: 'Ayarlar — Grafik ve önizleme', ses: 'Ayarlar — Ses kanalları',
+  erisim: 'Erişilebilirlik — Altyazı ve okunaklılık', dil: 'Ayarlar — Dil',
+  notif: 'Ayarlar — Bildirimler', acc: LOCAL ? 'Ayarlar — Yerel kayıt' : 'Ayarlar — Hesap',
+};
 const AY = {
   title: 'Ayarlar', tab: 'gfx', scr: 'ayarlar', onTab: () => { preview = false; },
   get tabs() {
@@ -241,10 +245,26 @@ const AY = {
   },
   load: async tab => (tab === 'acc' ? (await run('settings.view')) || {} : {}),
   // Yapıt derlemesi (tools/yapit): derleme kimliği satırı + "Bu derleme hakkında"; ana yayında window.__KORANT_YAPIT tanımsız → boş
-  render: tab => { const h = `<div class="aypage ay-${tab}">${(PAGES[tab] || pageGfx)()}${window.__KORANT_YAPIT?.satir?.() || ''}</div>`; queueMicrotask(() => { syncSes(); syncTabs(); contextBar();
-    const title = win.querySelector('header h2');
-    if (cur() === AY && title) title.textContent = tab === 'gfx' ? t('Ayarlar — Grafik ve önizleme') : tab === 'erisim' ? t('Erişilebilirlik — Altyazı ve okunaklılık') : t('Ayarlar');
-   }); return h; },
+  render: tab => {
+    // Ses ve bildirim değişince, yeniden çizilen satırda klavye odağını koru.
+    const focus = document.activeElement;
+    const keep = focus?.closest('.aypage')?.classList.contains('ay-' + tab) && focus.matches('button:focus-visible[data-a]');
+    const h = `<div class="aypage ay-${tab}">${(PAGES[tab] || pageGfx)()}${window.__KORANT_YAPIT?.satir?.() || ''}</div>`;
+    queueMicrotask(() => {
+      if (cur() !== AY || AY.tab !== tab) return;
+      syncSes();
+      syncTabs();
+      contextBar();
+      const title = win.querySelector('header h2');
+      if (title) title.textContent = t(TITLES[tab] || 'Ayarlar');
+      if (keep && !focus.isConnected && document.activeElement === document.body) {
+        const link = [...win.querySelectorAll('.aypage button[data-a]:enabled')].find(el =>
+          ['a', 'b', 'k', 'l', 'v'].every(key => el.dataset[key] === focus.dataset[key]));
+        link?.focus({ preventScroll: true });
+      }
+    });
+    return h;
+  },
 };
 // Sekmelerin küçük yazısı (etkin kademe, ses yüzdesi, dil) sayfa her çizildiğinde tazelenir
 function syncTabs() { if (cur() !== AY) return; const T = AY.tabs; for (const b of win.querySelectorAll('.tabs button')) { const x = T.find(y => y.id === b.dataset.id), s = b.querySelector('small'); if (x && s && s.textContent !== x.small) s.textContent = x.small; } }

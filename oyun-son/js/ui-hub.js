@@ -912,10 +912,29 @@ ACT.avatarPick = () => {
   const opt = (id, img, name) => `<button class="avopt ${active === id ? 'on' : ''}" data-a="avatarSet" data-id="${id}" aria-pressed="${active === id}">
     <span class="av-art" aria-hidden="true">${img}</span><span class="av-name">${esc(name)}</span></button>`;
   const mobs = Object.keys(S.codex).filter(m => MOBS[m]);
-  showModal(`<h2>Profil fotoğrafı</h2><div class="in"><p class="mut">Karakterini ya da ansiklopedide keşfettiğin bir yaratığı seç.</p>
-    <div class="avgrid">${[clsOf(S)].map(c => opt(`h:${c}`, faceImg({ own: true, av: `h:${c}`, faction: S.faction }, 'lg'), CLASSES[c].name)).join('')}${mobs.map(m => opt(`m:${m}`, mobImg(m), MOBS[m].name)).join('')}</div>
-    ${mobs.length ? '' : '<p class="mut">Yaratık keşfettikçe burada yeni seçenekler açılır.</p>'}
-    </div><div class="mbtns"><button class="btn" data-a="profile">Geri</button></div>`, 'diyar-dialog diyar-portraits');
+  const hero = clsOf(S);
+  const own = S.rk?.fr || [], selected = S.rk?.sel || '';
+  const frame = id => {
+    const equipped = selected === id, locked = id && !own.includes(id);
+    const label = id ? FRAMES[id] : 'Çerçevesiz';
+    const badge = equipped ? 'Seçili' : locked ? 'Kilitli' : 'Kullan';
+    const content = `<span aria-hidden="true">${faceImg({ own: true, av: active, faction: S.faction, fr: id }, 'ava')}</span>
+      <b>${label}</b><small>${badge}</small>`;
+    return locked ? `<div class="av-frame locked">${content}</div>`
+      : `<button class="av-frame" data-a="frameSet" data-id="${id}" aria-pressed="${equipped}">${content}</button>`;
+  };
+  const frames = Object.keys(FRAMES);
+  const ordered = ['', ...frames.filter(f => own.includes(f)), ...frames.filter(f => !own.includes(f))];
+  showModal(`<h2>Portre ve çerçeve</h2><div class="in">
+    <section class="av-panel"><h3>Portre seçimi</h3>
+      <div class="avgrid">${opt(`h:${hero}`, faceImg({ own: true, av: `h:${hero}`, faction: S.faction }, 'lg'), CLASSES[hero].name)}${mobs.map(m => opt(`m:${m}`, mobImg(m), MOBS[m].name)).join('')}</div>
+      <p class="mut">Ansiklopedide keşfettiğin yaratıkları portre olarak kullanabilirsin.</p>
+    </section>
+    <section class="av-panel"><h3>Profil çerçeveleri</h3>
+      <div class="av-frames">${ordered.map(frame).join('')}</div>
+      <p class="mut">Çerçeveler sıralama birinciliğinden veya Taş Yemini zaferinden kazanılır.</p>
+    </section>
+    </div><div class="mbtns"><button class="btn" data-a="profile">Profile dön</button></div>`, 'diyar-dialog diyar-portraits');
 };
 ACT.avatarSet = async d => { if (await run('profile.avatar', { id: d.id })) { renderHud(); ACT.profile(); } };
 ACT.devEnergy = async () => { if (await run('dev.energy')) { renderHud(); } };

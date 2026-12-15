@@ -8,7 +8,7 @@ import { replayFragman } from './ui-fragman.js';
 
 const sw = (on, k) => `<button class="btn sm ${on ? 'green' : ''} aytog" data-a="aeTog" data-k="${k}" aria-pressed="${on}">${on ? 'Açık' : 'Kapalı'}</button>`;
 const seg = (k, opts) => `<span class="ae-seg">${opts.map(([v, l]) => `<button class="${String(A[k]) === String(v) ? 'on' : ''}" aria-pressed="${String(A[k]) === String(v)}" data-a="aeSet" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</span>`;
-const row = (icon, name, note, ctl, on) => `<div class="row">${med(icon, on ? 'green' : '')}<div class="grow"><b>${name}</b><br><span class="mut">${note}</span></div><div class="qb">${ctl}</div></div>`;
+const row = (icon, name, note, ctl, on) => `<div class="row" role="group" aria-label="${name}">${med(icon, on ? 'green' : '')}<div class="grow"><b>${name}</b><br><span class="mut">${note}</span></div><div class="qb">${ctl}</div></div>`;
 const head = t => `<h3 class="ae-h">${t}</h3>`;
 
 ACT.aeMore = () => {
