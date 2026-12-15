@@ -155,3 +155,20 @@
   @keyframes arrive-portrait {from{opacity:.4;transform:translateY(4%)}}
  }
 }
+
+@layer astra {
+ /* Armanın ışığı, profilin halkını kahramanın arkasında da gösterir. */
+ html #game #modal>.ledger .ledger-stage {isolation:isolate}
+ html #game #modal>.ledger .ledger-stage::before,
+ html #game #modal>.ledger .ledger-stage::after {content:"";position:absolute;pointer-events:none;z-index:-1}
+ html #game #modal>.ledger .ledger-stage::before {
+  inset:4% 4% 14%;background:var(--sigil) center/contain no-repeat;opacity:.14;filter:saturate(.68)
+ }
+ html #game #modal>.ledger .ledger-stage::after {
+  inset:auto 9% 0;height:9%;background:radial-gradient(ellipse,#060407 10%,#100d1082 46%,transparent 70%)
+ }
+ html #game #modal>.ledger .ledger-stats>div {
+  background:linear-gradient(180deg,var(--light),transparent 58%),linear-gradient(140deg,var(--face),var(--shade))
+ }
+ html #game #modal>.ledger .ledger-kit>div:has(img) {border-color:#ba9b69;background:linear-gradient(100deg,var(--light),var(--shade) 74%)}
+}
