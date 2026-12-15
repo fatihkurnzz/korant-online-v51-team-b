@@ -578,7 +578,20 @@ export const loading = '<p class="mut" style="text-align:center;padding:20px">Y�
 // ---- Çerçevenin dışına dokunmak açık pencereyi kapatır ----
 // Modal: kutunun dışındaki alana dokununca (kapatma düğmesi olan modallarda; zorunlu seçim ekranları kapanmaz).
 // Pencere: dış alan (scrim) zaten closeWin'e bağlı; ek olarak çerçevenin dışında kalan her dokunuş (HUD üstü dahil) yakalanır.
-modal.addEventListener('click', e => { if (e.target === modal && modal.querySelector('[data-a="closeModal"]')) closeModal(); });
+function dismissModal() {
+  if (modal.querySelector('.p25bres .mx[data-a=hub]')) {
+    ACT.hub();
+    return true;
+  }
+  if (!modal.querySelector('[data-a=closeModal]')) return false;
+  closeModal();
+  return true;
+}
+modal.addEventListener('click', e => {
+  if (e.target !== modal) return;
+  if (performance.now() - modalOpenedAt < 400 && modal.querySelector('.p25bres')) return;
+  dismissModal();
+});
 document.addEventListener('pointerdown', e => {
   if (win.hidden || !modal.hidden) return;
   const f = win.querySelector('.frame');
@@ -609,7 +622,7 @@ function goBack() {
   const finish = document.querySelector('#tut:not([hidden]) .tdone .tfinish-close');
   if (finish) { finish.click(); return true; }
   if (!modal.hidden && modal.querySelector('.battle-sheet')) { ACT.repBack(); return true; }
-  if (!modal.hidden) { if (!modal.querySelector('[data-a="closeModal"]')) return false; closeModal(); return true; }
+  if (!modal.hidden) return dismissModal();
   if (!win.hidden) { if (W?.back) ACT[W.back]?.(); else closeWin(); return true; }
   return false;
 }

@@ -356,8 +356,21 @@ const pendingIcons = new Set();
 function equipmentReady(pack) {
   if (pendingIcons.has(pack)) return;
   pendingIcons.add(pack);
-  r4Yukle(pack).then(() => {
-    if (typeof window !== 'undefined') window.dispatchEvent(new Event('dd-esya2'));
+  r4Yukle(pack).then(ready => {
+    pendingIcons.delete(pack);
+    if (!ready || typeof document === 'undefined') return;
+    // Sonuç kartı ve ganimet penceresi yeniden çizilmeden de yüklemeyi tamamla.
+    for (const slot of document.querySelectorAll('.gi[data-r4-item]')) {
+      const url = r4Url(decodeURIComponent(slot.dataset.r4Item));
+      if (!url) continue;
+      const image = new Image();
+      image.alt = '';
+      image.draggable = false;
+      image.className = 'gi g3d gpng';
+      image.src = url;
+      slot.replaceWith(image);
+    }
+    window.dispatchEvent(new Event('dd-esya2'));
   });
 }
 const kitKey = b => 'kit:nb3_' + String(b).replaceAll(':', '_');
@@ -396,7 +409,8 @@ export const itemPng = b => {
 export const itemIcon = b => {
   const nu = newPngUrl(b);
   if (nu) return `<img class="gi g3d gpng" src="${nu}" alt="" draggable="false">`;
-  if (r4Var('esya:' + b) || r4Var(kitKey(b))) return '<span class="gi gpng" aria-hidden="true"></span>';
+  const key = r4Var(kitKey(b)) ? kitKey(b) : 'esya:' + b;
+  if (r4Var(key)) return `<span class="gi gpng" data-r4-item="${encodeURIComponent(key)}" aria-hidden="true"></span>`;
   const pn = itemPng(b), pu = pn && esyaUrl(pn);
   if (pu) return `<img class="gi g3d gpng" src="${pu}" alt="" draggable="false">`;
   const glb = itemBase(b)?.glb; // hazır 3B modeli olan eşya: modelden çizilmiş görsel (img/items3d, models.js GLB_ITEM)
