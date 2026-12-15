@@ -24,7 +24,7 @@ import { skillIcon } from './skill-icons.js';
 import { SFX } from './sfx.js';
 import * as KAM from './savas-kamera.js'; // 22 Kas: dinamik savaş kamerası (durum makinesi, sınırlara göre kadraj)
 import { pickBg, setProjector, arkaOnYukle, vsArkaUrl } from './savas-arka.js'; // 22 Kas: boyalı savaş arka planları
-import { cozum as b2dOf, onYukle as b2dYukle, portre as b2dPortre, r4Savas, r4Spec, r4Bas, r4KahSpec, r4KahSavas, KOLCU as R4_KOLCU } from './savas-birim2d.js';
+import { cozum as b2dOf, onYukle as b2dYukle, portre as b2dPortre, r4Savas, r4Spec, r4Bas, r4KahSpec, r4KahSavas, pozHazirla, KOLCU as R4_KOLCU } from './savas-birim2d.js';
 import { r4Url, r4Yukle, r4Hazir } from './rev04.js'; // REV04 (K03): yaratık sprite'ları ve VFX katmanları // 23 Kas (C3/C5): boyalı 2B savaş birimleri (yalnız çizim)
 import { heroImg, mobImg, hooks } from './ui-core.js';
 // P28: Ahır yoldaşı hamlelerinin başlık şeridindeki adı (yoldaş kimliği ya da hamle türü → ad; yalnız gösterim)
@@ -350,11 +350,14 @@ export async function savasHazirla(units = [], args = null, env = '', halk = '')
  *  Paket zaten bellekteyse beklemez. Kapalı/geri alınmış/eksikse false (eski yol). */
 export async function savasR4Hazirla(units = []) {
   const ids = [...new Set(units.filter(u => u && !u.cls && !u.mon).map(u => r4Mob(u.mob)).filter(Boolean))];
-  // REV04 kahraman: sahadaki Suikastçı/Büyücü/Şifacı kahramanların tam boyu (img/r4/kahraman.bin; çoğunlukla karakter ekranından bellekte)
+  // REV04 kahraman: sahadaki kahramanların tam boyu (img/r4/kahraman.bin; çoğunlukla karakter ekranından bellekte)
   const kah = [...new Set(units.filter(u => u && u.cls && !u.mon).map(u => b2dOf(u)).filter(s => s && s.hero && R4_KOLCU[s.kim]).map(s => 'kahraman:' + s.kim))];
   if (!ids.length && !kah.length) return false;
   const coz = url => { if (!url) return null; const im = new Image(); im.src = url; return im.decode().catch(() => {}); };
-  const is = Promise.all([ids.length ? r4Yukle('vfx') : null, ...ids.map(k => r4Hazir(k).then(coz)), ...kah.map(k => r4Hazir(k).then(coz))]);
+  const is = Promise.all([ids.length ? r4Yukle('vfx') : null, ...ids.map(k => r4Hazir(k).then(coz)), ...kah.map(k => r4Hazir(k).then(url => {
+    if (url) pozHazirla(k.slice('kahraman:'.length));
+    return coz(url);
+  }))]);
   await Promise.race([is, new Promise(r => setTimeout(r, 6000))]).catch(() => {});
   return r4Savas(units);
 }
@@ -443,7 +446,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   const tumBirim = [...battle.units, ...(setup.waves || []).flat()], R4S = r4Savas(tumBirim);
   // REV04 kahraman kararı (savaş başına tek): kapsamdaki kahramanların (gerçek görünüş modeliyle çözülen) HEPSİNİN tam boyu hazırsa yeni sprite,
   // biri bile eksikse hepsi eski poz setiyle. B savaşçıları aynı seçim yolunu kullanır.
-  const kahCoz = u => (u && u.cls && !u.mon ? b2dOf({ ...u, model: unitLook(u).model }) : null), R4K = r4KahSavas(tumBirim.map(kahCoz));
+  const kahCoz = u => (u && u.cls && !u.mon ? b2dOf(u) : null), R4K = r4KahSavas(tumBirim.map(kahCoz));
   b2dYukle(tumBirim.filter(u => (u.cls ? !(R4K && R4_KOLCU[kahCoz(u)?.kim]) : !R4S))); // 2B poz paketlerini önden indir (REV04 ile çizilen birimlerin eski paketi inmez)
   if (!R4S || !R4K) savasR4Hazirla(tumBirim).catch(() => {}); // perde beklemeden açılan savaş: paket sonraki savaş için iner (bu savaş eski çizimle tutarlı kalır)
   battle.noAutoPot = !potPref(); ui.battle = battle; ui.hasPot = battle.units.some(x => x.side === 'A' && x.potHp !== undefined && (x.potHp > 0 || x.potMp > 0)) && !battle.units.some(x => x.side !== 'A' && x.cls && !x.mon); // Oto İksir yalnız PvE

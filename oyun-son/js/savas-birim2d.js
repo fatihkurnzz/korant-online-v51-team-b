@@ -7,6 +7,7 @@
 import { THREE, camera, to, tween, wait, ease, camRig, hitStop } from './engine3d.js';
 import { play as fxPlay } from './fx.js';
 import { EVENT_FX } from './fx-table.js';
+import { A as A11Y } from './a11y.js';
 import { charLookFor } from './gorunus.js';
 
 import { B2D, YARATIK, halkAd, paket, HAZIR, p23Portre, t3Mi, r4Mob, r4Olcu } from './yaratik2d.js';
@@ -14,6 +15,7 @@ import { r4Url, r4Hazir } from './rev04.js';
 import { ZEMIN, zeminTon } from './savas-arka.js'; // P31-G3: sahne tonu ve temas gölgesi koyuluğu
 export { B2D };
 
+const azHareket = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 const SINIF = { warrior: 'savasci', rogue: 'suikastci', mage: 'buyucu', priest: 'sifaci' };
 const SILAH = { savasci: 'sword', suikastci: 'dagger', buyucu: 'staff', sifaci: 'mace' };
 
@@ -76,7 +78,7 @@ export const KOLCU = {
 /** Kahraman çözümünün (cozum) REV04 çizim verisi { url, o, id, kah } ya da null (t3 / paket inmemiş / ?r4_kahraman=0 / geri alınmış). */
 export function r4KahSpec(s) { const o = s && s.hero && s.kim && KOLCU[s.kim], url = o && r4Url('kahraman:' + s.kim); return url ? { url, o, id: s.kim, kah: 1 } : null; }
 /** Savaş kararı (kahraman): REV04 kapsamındaki kahraman çözümlerinin HEPSİNİN sprite'ı hazırsa true; biri eksikse hepsi eski poz setiyle
- *  oynar. `cozumler`: cozum() sonuçları (combat.js gerçek görünüş modeliyle üretir; Savaşçılar/yaratıklar sayılmaz). */
+ *  oynar. `cozumler`: cozum() sonuçları (combat.js gerçek görünüş modeliyle üretir; yaratıklar sayılmaz). */
 export function r4KahSavas(cozumler) { let n = 0; for (const s of cozumler) { if (!s || !s.hero || !s.kim || !KOLCU[s.kim]) continue; if (!r4KahSpec(s)) return false; n++; } return n > 0; }
 const r4KO = o => ({ w: o[0] * 512 / 768, h: o[0], taban: o[1], bas: Math.max(2.25, o[3] + 0.22), gogus: o[3] * 0.73 });
 let halkaGeo = null;
@@ -93,11 +95,13 @@ export function cozum(u) {
     const f = u.faction === 'sancak' ? 'sancak' : 'ocak';
     // P26 (G1): Sv.45+ Savaşçı yüksek kademe görünümüyle çizilir (tek kare; hareket ileri atılma/sarsılmadan gelir)
     // P28 M1: yalnız o halk+sınıf+cinsiyet için çizim varsa (kadın karakter asla erkek t3 çizimine düşmez)
-    const L = charLookFor(u), g = L?.gender || u.gender || cinsTahmin(u);
+    // Perde ve sahne aynı oyuncu görünümünü çözer. Rakipleri charLookFor ayırır.
+    const L = charLookFor(u.model?.hero ? u : { ...u, model: { hero: true } }), g = L?.gender || u.gender || cinsTahmin(u);
     const kim = !L && u.ai && KIMLIK_SAVAS[u.name]; // YASHKA: adı bilinen hikâye yoldaşının kendi çizimi (yoksa yedek: halkın kadın Şifacı'sı)
     if (kim && kim.sinif === s) return { ad: kim.ad, anahtar: kim.anahtar, yedek: kim.yedek, hero: true, sinif: s, kim: kim.r4 }; // REV04: özel çizimi gelene dek yedeğin (halkın kadın Şifacı'sı) yeni tam boyu
-    if (t3Mi(u.cls, u.lvl, g, f)) return { ad: 'p26', anahtar: `t3-${f}`, hero: true, sinif: s, t3: true };
-    return { ad: f, anahtar: `${s}-${g === 'f' ? 'kadin' : 'erkek'}`, hero: true, sinif: s, kim: `${f}.${u.cls}.${g === 'f' ? 'f' : 'm'}` }; // kim: REV04 kimliği (KOLCU)
+    const id = `${f}.${u.cls}.${g === 'f' ? 'f' : 'm'}`;
+    if (t3Mi(u.cls, u.lvl, g, f)) return { ad: 'p26', anahtar: `t3-${f}`, hero: true, sinif: s, t3: true, kim: id };
+    return { ad: f, anahtar: `${s}-${g === 'f' ? 'kadin' : 'erkek'}`, hero: true, sinif: s, kim: id }; // kim: REV04 kimliği (KOLCU)
   }
   const Y = YARATIK[u.mob]; if (!Y) return null;
   return { ad: Y[0] === 'halk' ? halkAd() : Y[0], anahtar: Y[1], hero: false, tint: Y[2], boss: !!u.boss }; // bandikutlar iki halk dosyasında da var
@@ -133,6 +137,19 @@ function golgeTex() {
   golgeDoku = new THREE.CanvasTexture(c); return golgeDoku;
 }
 
+// Hazırlık perdesi kamera açılmadan önce çözmeyi başlatır. Hareketler
+// isteğe bağlıdır. Tek bir kare eksikse aynı kişinin bekleme pozu görünür.
+export function pozHazirla(id, goster) {
+  for (const poz of ['saldiri-hazirlik', 'saldiri-vurus', 'vurulma']) {
+    const key = 'poz:' + id + '.' + poz;
+    r4Hazir(key).then(async url => {
+      if (!url || r4Url(key) !== url) return;
+      const d = doku('r4', id, poz, url, true);
+      if (goster && (d.image?.naturalWidth || await d.userData.hazir) && r4Url(key) === url) goster(poz, url);
+    }).catch(() => {});
+  }
+}
+
 export class Birim2D {
   constructor(spec, look = {}, sag = true) {
     this.spec = spec; this.hero = spec.hero;
@@ -141,7 +158,7 @@ export class Birim2D {
     const O = this.O = RK ? r4KO(R.o) : R ? r4O(T, R.o, spec.boss) :
       spec.ad === 'p26orman' ? { ...T, bas: 2.46, gogus: 1.27 } : T;
     this.scale = look.scale || 1; this.fx = look.fx || (spec.hero ? 0 : 0); this.phase = Math.random() * 6;
-    this.weaponKind = spec.hero ? SILAH[spec.sinif] : 'club'; this.deathN = 0; this.dead = false; this.flash = 0;
+    this.weaponKind = spec.hero ? SILAH[spec.sinif] : 'club'; this.deathN = 0; this.poseSeq = 0; this.darbe = null; this.dead = false; this.flash = 0;
     this.root = new THREE.Group(); this.root.scale.setScalar(this.scale);
     this.bb = new THREE.Group(); this.root.add(this.bb);
     const geo = new THREE.PlaneGeometry(O.w, O.h); geo.translate(0, O.h / 2 - O.h * O.taban, 0);
@@ -170,25 +187,17 @@ export class Birim2D {
     if (R) { this.d = { bekleme: R.url, r4: 1 }; this.set('bekleme');
       if (RK) this.pozlariYukle(RK.id);
       to(this.mat, { opacity: 1 }, 0.25); return; }
-    paket(spec.ad, spec.anahtar).catch(() => null).then(P => (P?.[spec.anahtar] || !spec.yedek) ? P : paket(spec.ad, spec.yedek).catch(() => null)).then(P => { const k = P?.[spec.anahtar] ? spec.anahtar : spec.yedek, d = k && P?.[k]; if (!d) return; if (k !== spec.anahtar) this.spec = { ...spec, anahtar: k }; this.d = d; this.set(this.poz); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
+    paket(spec.ad, spec.anahtar).catch(() => null).then(P => (P?.[spec.anahtar] || !spec.yedek) ? P : paket(spec.ad, spec.yedek).catch(() => null)).then(P => { const k = P?.[spec.anahtar] ? spec.anahtar : spec.yedek, d = k && P?.[k]; if (!d) return; if (k !== spec.anahtar) this.spec = { ...spec, anahtar: k }; this.d = d; this.set(this.poz, true); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
   }
   pozlariYukle(id) {
-    for (const poz of ['saldiri-hazirlik', 'saldiri-vurus', 'vurulma']) {
-      r4Hazir('poz:' + id + '.' + poz).then(url => {
-        if (!url || this.birakildi) return;
-        const tex = doku('r4', id, poz, url, true);
-        // Doku çözülene kadar beklemeyi göster. Geç gelen kare yeni bir eylemi ezemez.
-        const hazir = () => {
-          if (this.birakildi || !r4Url('poz:' + id + '.' + poz)) return;
-          this.d[poz] = url;
-          if (!this.dead && this.poz === poz) this.set(poz);
-        };
-        if (tex.image?.naturalWidth) hazir();
-        else tex.userData.hazir?.then(ok => { if (ok) hazir(); });
-      });
-    }
+    pozHazirla(id, (poz, url) => {
+      if (this.birakildi) return;
+      this.d[poz] = url;
+      if (!this.dead && this.poz === poz) this.set(poz, true);
+    });
   }
-  set(poz) {
+  set(poz, yenile = false) {
+    if (!yenile) this.poseSeq++;
     this.poz = poz;
     const d = this.d; if (!d) return;
     let p = d[poz] ? poz : this.hero ? 'bekleme' : ({ 'saldiri-hazirlik': 'bekleme', 'saldiri-vurus': 'saldiri', buyu: 'saldiri', 'yere-dusus': 'vurulma', zafer: 'saldiri' }[poz] || 'bekleme');
@@ -200,7 +209,7 @@ export class Birim2D {
   update(dt, t) {
     const U = this.spec.canli; // canlı savaş birimi (combat.js verir); yalnız okunur
     if (this.r4 && U && U.phases?.length && (this.fazN | 0) !== Math.min(U.phase | 0, U.phases.length)) { this.fazN = Math.min(U.phase | 0, U.phases.length); this.tonId = null; } // gerçek motor evresi (zones.js/bestiary.js phases)
-    if (U && !this.evre2 && this.d?.bekleme2 && (U.phase > 0 || U.enrage > 0 || U.hp <= U.maxHp / 2)) { this.evre2 = true; this.set(this.poz); }
+    if (U && !this.evre2 && this.d?.bekleme2 && (U.phase > 0 || U.enrage > 0 || U.hp <= U.maxHp / 2)) { this.evre2 = true; this.set(this.poz, true); }
     // Kameraya dön (yalnız dikey eksende): düzlem her zaman ekrana paralel durur
     // Koru'daki tekli izci çizimini yana doğru genişletmeden göster.
     // Gölge zeminde kalır, yalnızca karakter düzlemi kameraya paraleldir.
@@ -216,14 +225,38 @@ export class Birim2D {
       this.taban.setRGB(this.tint.r * Z.ton[0] * (1 + 0.07 * F), this.tint.g * Z.ton[1] * (1 - 0.07 * F), this.tint.b * Z.ton[2] * (1 - 0.11 * F)); if (!(this.flash > 0)) this.mat.color.copy(this.taban);
     }
     if (this.r4 && !this.hero && U) this.fazGor(U, dt, t);
+    // Darbe, kök konumunu değiştirmeden kamera düzlemine yansır.
+    // İkinci isabet o anki uzaklıktan başlar ve yeni konuma geri söner.
+    let dx = 0, dz = 0, donus = 0;
+    const d = this.darbe;
+    if (d) {
+      d.t += dt;
+      const ileri = d.t < .08;
+      const k = ileri ? 1 - (1 - d.t / .08) ** 2 :
+        .5 + .5 * Math.cos(Math.PI * Math.min(1, (d.t - .08) / .30));
+      const once = ileri ? 1 - k : 0;
+      d.x = d.x0 * once + d.hedefX * k;
+      d.z = d.z0 * once + d.hedefZ * k;
+      d.aci = d.aci0 * once + d.hedefAci * k;
+      const cos = Math.cos(ry), sin = Math.sin(ry);
+      dx = d.x * cos - d.z * sin;
+      dz = d.x * sin + d.z * cos;
+      donus = d.aci;
+      if (d.t >= .38) this.darbe = null;
+    }
+    const F = this.fazN | 0, nefes = this.dead ? 0 : Math.sin(t * (2.2 + 0.55 * F) + this.phase), g = this.gerim + (this.r4 ? donus : 0); // evre: nefes hızlanır ve derinleşir
+    this.mesh.scale.y = (1 + nefes * (scout ? 0.0035 : 0.009 + 0.005 * F)) * (1 - g * 0.6); this.mesh.scale.x = this.yon * (1 - nefes * 0.004) * (1 + g);
+    this.mesh.position.set(this.lunge * this.ileri * 0.35 + dx, this.hop, dz);
+    this.mesh.rotation.z = (this.tilt + donus) * this.egim;
     { const h = Math.max(0, Math.min(0.4, this.hop * 0.7)); // havadayken gölge küçülür ve açılır; vuruşta figürle kayar
       this.golge.position.x = this.mesh.position.x + this.golgeX;
+      this.golge.position.z = this.mesh.position.z;
       this.golge.material.opacity = (this.golgeK ?? 0.55) * this.golgeC * this.mat.opacity * (1 - h);
       this.golge.scale.x = this.golgeEn * (1 - h * 0.5); }
-    const F = this.fazN | 0, nefes = this.dead ? 0 : Math.sin(t * (2.2 + 0.55 * F) + this.phase), g = this.gerim; // evre: nefes hızlanır ve derinleşir
-    this.mesh.scale.y = (1 + nefes * (scout ? 0.0035 : 0.009 + 0.005 * F)) * (1 - g * 0.6); this.mesh.scale.x = this.yon * (1 - nefes * 0.004) * (1 + g);
-    this.mesh.position.set(this.lunge * this.ileri * 0.35, this.hop, 0);
-    this.mesh.rotation.z = this.tilt * this.egim;
+    if (A11Y.noFlash && (this.flash || this.isik)) {
+      this.flash = this.isik = 0;
+      this.mat.color.copy(this.taban);
+    }
     if (this.flash > 0) {
       this.flash = Math.max(0, this.flash - dt * 3.5);
       const k = this.flash; this.mat.color.setRGB(this.taban.r * (1 + k * 0.18), this.taban.g * (1 - k * 0.42), this.taban.b * (1 - k * 0.42));
@@ -271,62 +304,101 @@ export class Birim2D {
     await tween(dur, k => { this.pos.lerpVectors(from, target, k); this.hop = Math.abs(Math.sin(k * Math.PI * 2)) * 0.08; }, ease.inOut);
     this.hop = 0;
   }
-  relax() { } ready() { if (!this.dead) this.set('bekleme'); }
+  relax() { } ready() { if (!this.dead && !this.birakildi) this.set('bekleme'); }
+  // Bir hareketin ikinci karesi ve bekleme dönüşü, araya başka
+  // bir eylem girdiğinde yeni pozu değiştiremez.
+  devam(seq, poz) {
+    if (seq === this.poseSeq && !this.dead && !this.birakildi) this.set(poz, true);
+  }
   async swing() {
     this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');
+    const seq = this.poseSeq;
     if (this.r4?.kah) {
       await to(this, { lunge: -0.32, tilt: -0.035 }, 0.18, ease.out);
-      if (!this.dead && this.poz === 'saldiri-hazirlik') this.set('saldiri-vurus');
+      this.devam(seq, 'saldiri-vurus');
       await to(this, { lunge: 0.86, tilt: 0.035 }, 0.07, ease.in);
-      to(this, { lunge: 0, tilt: 0 }, 0.4, ease.out).then(() => wait(0.05)).then(() => {
-        if (this.poz === 'saldiri-vurus') this.ready();
-      });
-      return;
+      to(this, { lunge: 0, tilt: 0 }, 0.4, ease.out);
+    } else if (this.r4) {
+      await to(this, { lunge: -0.3, tilt: -0.06, gerim: -0.035 }, 0.18, ease.out);
+      await to(this, { lunge: 0.62, tilt: 0.11, gerim: 0.07 }, 0.07, ease.in);
+      to(this, { lunge: 0, tilt: 0, gerim: 0 }, 0.4, ease.out);
+    } else {
+      await to(this, { lunge: -0.25 }, 0.18, ease.out);
+      this.devam(seq, this.hero ? 'saldiri-vurus' : 'saldiri');
+      await to(this, { lunge: 0.55 }, 0.07, ease.in);
+      to(this, { lunge: 0 }, 0.4, ease.out);
     }
-    if (this.r4) { // REV04 tek sprite: gerilme (geri yaslan, büzül) → atılma (öne eğil, uza) → toparlanma; saldırı pozu karesinin yerine
-      const k = 1;
-      await to(this, { lunge: -0.3 * k, tilt: -0.06, gerim: -0.035 }, 0.18, ease.out);
-      await to(this, { lunge: 0.62 * k, tilt: 0.11, gerim: 0.07 }, 0.07, ease.in);
-      to(this, { lunge: 0, tilt: 0, gerim: 0 }, 0.4, ease.out).then(() => wait(0.05)).then(() => this.ready());
-      return;
-    }
-    await to(this, { lunge: -0.25 }, 0.18, ease.out);
-    this.set(this.hero ? 'saldiri-vurus' : 'saldiri');
-    await to(this, { lunge: 0.55 }, 0.07, ease.in);
-    to(this, { lunge: 0 }, 0.4, ease.out).then(() => wait(0.05)).then(() => this.ready());
+    this.toparlan(.45, seq);
+    return seq;
   }
-  async whirl() { await this.swing(); this.set(this.hero ? 'saldiri-vurus' : 'saldiri'); await to(this, { tilt: 0.12 }, 0.12); await to(this, { tilt: 0 }, 0.2); this.ready(); }
+  async whirl() {
+    const seq = await this.swing();
+    this.devam(seq, this.hero ? 'saldiri-vurus' : 'saldiri');
+    await to(this, { tilt: 0.12 }, 0.12);
+    await to(this, { tilt: 0 }, 0.2);
+    if (seq === this.poseSeq) this.ready();
+  }
   async castSpell() {
     this.set(this.r4?.kah ? 'saldiri-hazirlik' : this.hero ? 'buyu' : 'saldiri');
+    const seq = this.poseSeq;
     if (this.r4) { this.isik = 1; to(this, { gerim: -0.04 }, 0.22, ease.out).then(() => to(this, { gerim: 0 }, 0.2)); }
     await to(this, { lunge: 0.15, hop: 0.04 }, 0.25, ease.out);
-    if (this.r4?.kah && !this.dead && this.poz === 'saldiri-hazirlik') this.set('saldiri-vurus');
+    if (this.r4?.kah) this.devam(seq, 'saldiri-vurus');
     await to(this, { lunge: 0, hop: 0 }, 0.1);
-    wait(0.35).then(() => this.ready());
+    this.toparlan(.35, seq);
   }
-  async raiseArms() { this.set(this.r4?.kah ? 'saldiri-hazirlik' : this.hero ? 'buyu' : 'saldiri'); if (this.r4) { this.isik = 1; to(this, { gerim: -0.05 }, 0.28, ease.out).then(() => to(this, { gerim: 0 }, 0.3)); } await to(this, { hop: 0.08 }, 0.3, ease.out); wait(0.35).then(() => { to(this, { hop: 0 }, 0.3); this.ready(); }); }
-  async shoot() { this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme'); if (this.r4) { to(this, { tilt: -0.05, gerim: -0.03 }, 0.16, ease.out).then(() => to(this, { tilt: 0.04, gerim: 0.04 }, 0.08)).then(() => to(this, { tilt: 0, gerim: 0 }, 0.3)); } await wait(0.18); this.set(this.hero ? 'saldiri-vurus' : 'saldiri'); await to(this, { lunge: 0.2 }, 0.12); to(this, { lunge: 0 }, 0.3).then(() => wait(0.15)).then(() => this.ready()); }
+  async raiseArms() {
+    this.set(this.r4?.kah ? 'saldiri-hazirlik' : this.hero ? 'buyu' : 'saldiri');
+    const seq = this.poseSeq;
+    if (this.r4) { this.isik = 1; to(this, { gerim: -0.05 }, 0.28, ease.out).then(() => to(this, { gerim: 0 }, 0.3)); }
+    await to(this, { hop: 0.08 }, 0.3, ease.out);
+    wait(0.35).then(() => {
+      if (!this.dead && !this.birakildi) to(this, { hop: 0 }, 0.3);
+      if (seq === this.poseSeq) this.ready();
+    });
+  }
+  async shoot() {
+    this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');
+    const seq = this.poseSeq;
+    if (this.r4) to(this, { tilt: -0.05, gerim: -0.03 }, 0.16, ease.out)
+      .then(() => to(this, { tilt: 0.04, gerim: 0.04 }, 0.08))
+      .then(() => to(this, { tilt: 0, gerim: 0 }, 0.3));
+    await wait(0.18);
+    this.devam(seq, this.hero ? 'saldiri-vurus' : 'saldiri');
+    await to(this, { lunge: 0.2 }, 0.12);
+    to(this, { lunge: 0 }, 0.3);
+    this.toparlan(.45, seq);
+  }
   async stomp() {
     this.set(this.hero ? 'saldiri-hazirlik' : 'bekleme');
+    const seq = this.poseSeq;
     await to(this, { hop: 0.55 }, 0.22, ease.out);
-    this.set(this.hero ? 'saldiri-vurus' : 'saldiri');
+    this.devam(seq, this.hero ? 'saldiri-vurus' : 'saldiri');
     await to(this, { hop: 0 }, 0.12, ease.in);
-    if (this.r4) to(this, { gerim: -0.09 }, 0.06).then(() => to(this, { gerim: 0 }, 0.28, ease.back)); // inişte ezilme
+    if (this.r4) to(this, { gerim: -0.09 }, 0.06).then(() => to(this, { gerim: 0 }, 0.28, ease.back));
     camRig.shake = Math.max(camRig.shake, 0.25);
-    wait(0.3).then(() => this.ready());
+    this.toparlan(.3, seq);
   }
   // Vurulma: kırmızı parlama, geri savrulma, vurulma pozu. Ağır vuruşta (kritik, özel yetenek) kısa donma ve ekran sarsıntısı (M2 bulgusu)
   hit(from, heavy = false) {
     if (this.dead) return;
-    this.flash = 1;
-    const home = this.pos.clone(), dir = from ? this.pos.clone().sub(from).setY(0).normalize() : new THREE.Vector3();
-    const k = (heavy ? 0.45 : 0.22) / this.scale;
+    this.flash = A11Y.noFlash ? 0 : 1;
+    const dir = from ? this.pos.clone().sub(from).setY(0).normalize() : null;
+    const n = azHareket?.matches ? .18 : 1;
+    const k = (heavy ? .45 : .22) * n / this.scale;
+    const old = this.darbe;
+    this.darbe = {
+      t: 0, x0: old?.x || 0, z0: old?.z || 0, aci0: old?.aci || 0,
+      hedefX: (dir?.x || 0) * k, hedefZ: (dir?.z || 0) * k, hedefAci: (heavy ? -.08 : -.04) * n
+    };
     this.set('vurulma');
     if (heavy) { hitStop(0.06); camRig.shake = Math.max(camRig.shake, 0.18); }
-    tween(0.08, e => this.pos.copy(home).addScaledVector(dir, k * e), ease.out).then(() => tween(0.3, e => this.pos.copy(home).addScaledVector(dir, k * (1 - e)), ease.inOut));
-    to(this, { tilt: heavy ? -0.08 : -0.04 }, 0.07).then(() => to(this, { tilt: 0 }, 0.3, ease.back));
-    if (this.r4) to(this, { gerim: heavy ? -0.08 : -0.045 }, 0.06).then(() => to(this, { gerim: 0 }, 0.3, ease.back)); // vurulma pozu karesinin yerine: kısa büzülme
-    const n = this.deathN; wait(0.42).then(() => { if (!this.dead && n === this.deathN && this.poz === 'vurulma') this.ready(); });
+    this.toparlan(.42);
+  }
+  toparlan(sure, seq = this.poseSeq) {
+    wait(sure).then(() => {
+      if (seq === this.poseSeq && !this.birakildi) this.ready();
+    });
   }
   async die() {
     this.dead = true;
@@ -342,6 +414,7 @@ export class Birim2D {
     if (n === this.deathN) this.root.visible = false;
   }
   revive(face, home) {
+    this.darbe = null; this.flash = this.isik = 0; this.mat.color.copy(this.taban);
     this.deathN++; this.dead = false; this.tilt = 0; this.hop = 0; this.lunge = 0; this.gerim = 0;
     this.root.visible = true; this.root.rotation.set(0, face, 0); if (home) this.pos.copy(home);
     this.mat.opacity = this.d ? 1 : 0; this.set('bekleme');
