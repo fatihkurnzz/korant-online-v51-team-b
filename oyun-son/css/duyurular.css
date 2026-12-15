@@ -1,7 +1,7 @@
 /* R065. Sayfa kendi kaydırma konumunu saklar, kategori değiştiğinde satır yerinde kalır. */
 @layer astra {
  #game #win.full:not(.icm-kapali) .frame:has(#page .social-room.bulletin) {
-  background:linear-gradient(115deg,#090b11,#0d1018 60%,#080b11)!important;
+  background:linear-gradient(115deg,#0a0a1450,#04060982),var(--a-panel) var(--a-derin)!important;
   box-shadow:inset 0 0 0 1px #8e723f,inset 0 0 0 3px #0b0c12,inset 0 0 0 4px #363023!important
  }
  #game #win.full .wbody:has(#page .bulletin)>.tabs {
@@ -16,7 +16,7 @@
  }
  #game #win.full:not(.icm-kapali):has(.bulletin) .wbody #page {
   display:block!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
-  background:linear-gradient(#11131d,#0e1119)!important;border:2px solid #957341!important;border-radius:5px!important;
+  background:linear-gradient(#0709124f,#07091277),var(--a-tas) var(--a-derin)!important;border:2px solid #957341!important;border-radius:5px!important;
   box-shadow:inset 0 0 0 2px #090b10,inset 0 0 0 3px #3e3529!important;
   margin:var(--pad) 4% 4.5vmin!important;padding:0!important;scrollbar-width:thin;scrollbar-color:#af8746 #171824
  }
@@ -25,17 +25,17 @@
   display:grid;align-content:start;gap:var(--pad);background:none;border:none;box-shadow:none;
   padding:var(--pad) 2%;width:auto!important;min-height:100%;margin:0;overflow:visible
  }
- #game #win.full #page .bulletin .pa-list {display:grid!important;gap:2vmin!important;grid-template-columns:minmax(0,1fr)!important}
+ #game #win.full #page .bulletin .pa-list {display:grid!important;gap:clamp(5px,1.25vmin,14px)!important;grid-template-columns:minmax(0,1fr)!important}
  #game #win.full #page .bulletin .pa-grp h4 {margin:.3em auto!important;font-size:max(12px,.85em)!important}
  #game #win.full #page .bulletin :is(.pa-news,.pa-nrow,.row) {
   display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:.8em!important;
   margin:0!important;width:100%!important;min-height:max(54px,11.6vmin)!important;
   padding:.48em 1em!important;position:relative!important;text-align:left!important;
   border:1px solid #9c7c48!important;border-radius:5px!important;border-image:none!important;
-  background:linear-gradient(#1c202e,#161925)!important;box-shadow:inset 0 0 0 2px #0e1018,inset 0 0 0 3px #493e30!important;
+  background:var(--a-kart) var(--a-derin)!important;box-shadow:inset 0 0 0 2px #0e1018,inset 0 0 0 3px #493e30!important;
   color:#f9e6c8!important;font-size:1em!important
  }
- #game #win.full #page .bulletin :is(.pa-news,.pa-nrow).new {border-color:#ffce69!important;background:linear-gradient(#28283b,#202433)!important}
+ #game #win.full #page .bulletin :is(.pa-news,.pa-nrow).new {border-color:#ffce69!important;background:linear-gradient(90deg,#ab631638,transparent 72%),var(--a-kart) var(--a-derin)!important}
  #game #win.full #page .bulletin :is(.grow,.pa-nwb,.pa-nb) {min-width:0!important;flex:1!important;overflow-wrap:anywhere}
  #game #win.full #page .bulletin :is(.pa-nwb h3,.pa-nb b,.grow b) {
   font:700 max(13px,.97em)/1.25 "Source Serif 4",Georgia,serif!important;
@@ -44,6 +44,16 @@
  #game #win.full #page .bulletin :is(.pa-nwb p,.pa-nb small,.mut,.hint,.pa-foot,.pa-bt,.pa-empty p) {
   font:500 max(12px,.78em)/1.32 "K11 Sans",sans-serif!important;
   white-space:normal!important;color:#d9d5ce!important;margin:0!important
+ }
+ #game #win.full #page .bulletin .pa-nrow:focus-visible,
+ #game #win.full #page .bulletin .tgl:focus-visible {outline:2px solid #ffe69c!important;outline-offset:-3px}
+ #game #win.full #page .bulletin .tgl[aria-busy=true] {cursor:wait;filter:brightness(.8)}
+ #game #win.full #page .bulletin .pa-nrow.muted .pa-nic {filter:grayscale(.85)}
+ #game #win.full #page .bulletin .pa-band .pa-env {
+  background:var(--a-simge-posta_256) center/contain no-repeat!important;flex:none!important
+ }
+ #game #win.full #page .bulletin .pa-empty .pa-eart {
+  background:var(--a-ui-icon-empty-state_256) center/contain no-repeat!important
  }
  #game #win.full #page .bulletin .pa-empty {
   display:grid!important;justify-items:center!important;align-content:center!important;text-align:center;
@@ -65,6 +75,13 @@
  #game #win.full #page .bulletin .row .tgl.on {border-color:#659975!important;background:#0e251e!important}
  #game #win.full #page .bulletin .row .tgl i {position:static!important;transform:none!important;margin:0!important;width:1.15em!important;height:1.15em!important;background:#ae9878!important}
  #game #win.full #page .bulletin .row .tgl.on i {order:2;background:#96e5b0!important}
+ #game #win.full #page .bulletin .row .tgl i {
+  display:block!important;flex:none;aspect-ratio:1;border:none!important;box-shadow:none!important;
+  background:var(--a-ui_halk_checkbox_empty) center/contain no-repeat!important
+ }
+ #game #win.full #page .bulletin .row .tgl.on i {
+  background:var(--a-ui_halk_checkbox_checked) center/contain no-repeat!important
+ }
  #game #win.full #page .bulletin .row .tgl::before {content:none!important}
  #game #win.full #page .bulletin .row .tgl::after {
   content:"Kapalı"!important;position:static!important;display:block!important;flex:1;

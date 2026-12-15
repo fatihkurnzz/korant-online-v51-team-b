@@ -725,6 +725,30 @@ ACT.drawer = () => showModal(`<h2>Menü</h2><div class="in">
 const drawerOld = ACT.drawer;
 ACT.drawer = () => P23() ? cityDrawer(false) : drawerOld();
 ACT.drawerMore = () => cityDrawer(true);
+// İki sayfada aynı konumda duran kısayollar. Görsel anahtar yalnız dahili eylemden gelir.
+const drawerArt = {
+  eq: 'simge-karakter_256', bag: 'simge-canta_256',
+  quests: 'simge-gorevler_256', achs: 'simge-basarim_256', codex: 'simge-ansiklopedi_256',
+  clan: 'simge-klan_256',
+  mail: 'simge-posta_256', calendar: 'simge-takvim_256', settings: 'ui_halk_icon_btn_settings',
+  notifs: 'simge-bildirim_256', news: 'simge-duyuru_256', supportMenu: 'ui-icon-info_256',
+  avantaj: 'icon_charm_ugur_muskasi_256', onlineOpen: 'icon_sandik_odul_256', promoMenu: 'icon_berat_256',
+  diyarMap: 'simge-diyar-haritasi_256', rehber: 'simge-ana-gorev_256',
+  server: 'icon_crystal_256', seriesOpen: 'simge-mini-dizi_256'
+};
+const drawerSigns = {
+  fullscreen: 'M4 10V4h6m12 0h6v6m0 12v6h-6M10 28H4v-6M5 5l8 8m14-8-8 8M5 27l8-8m14 8-8-8',
+  k11Kume: 'M3 5h21v15H13l-6 5v-5H3ZM8 10h11M8 15h7M28 12v13h-4v4l-5-4h-4',
+  skill: 'M16 3l4 9-4 4-4-4ZM16 16v12M4 11l8 7v5l-8-6Zm24 0-8 7v5l8-6Z',
+  rankMenu: 'M3 27h26M4 24V14h7v10m2 0V8h6v16m2 0v-7h7v7M13 4h6',
+  friendsMenu: 'M16 11a5 5 0 1 0-10 0 5 5 0 0 0 10 0ZM2 27c0-12 18-12 18 0ZM21 7a4 4 0 0 1 0 8m0 4q8 0 8 8h-5',
+  realmWeather: 'M8 26a5 5 0 1 1 1-10 7 7 0 0 1 14 1 4.5 4.5 0 1 1 1 9ZM5 12a6 6 0 0 1 10-5M10 2v2M2 6l2 2M19 3l-1 2'
+};
+function drawerIcon(key) {
+  const shape = drawerSigns[key];
+  return shape ? `<i class="drawer-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${shape}"/></svg></i>`
+    : `<i class="drawer-icon" aria-hidden="true" style="--art:var(--a-${drawerArt[key]})"></i>`;
+}
 function cityDrawer(more) {
   const main = [
     ['party', 'Karakter', 'eq'], ['bag', 'Çanta'], ['party', 'Yetenekler', 'skill'],
@@ -743,10 +767,11 @@ function cityDrawer(more) {
   const links = (more ? extra : main).filter(([key]) => typeof ACT[key] === 'function');
   const link = ([action,label,tab,notice]) =>
     `<button type="button" data-a="${action}"${action === 'k11Kume' ? ' data-k="sekme"' : ''}${tab ? ` data-tab="${tab}"` : ''} data-dismiss-modal>
-      <span>${label}</span>${notice ? '<i class="drawer-gem" aria-hidden="true"></i>' : ''}
+      ${drawerIcon(tab || action)}
+      <span>${label}</span>${notice ? '<i class="drawer-gem" role="img" aria-label="Yeni"></i>' : ''}
     </button>`;
   showModal(`<header><h2>${more ? 'Diğer' : 'Menü Çekmecesi'} <span>(${links.length} kısayol)</span></h2></header>
-    <nav>${links.map(link).join('')}</nav>
+    <nav aria-label="${more ? 'Diğer kısayollar' : 'Ana kısayollar'}">${links.map(link).join('')}</nav>
     <footer>
       <button type="button" data-a="${more ? 'drawer' : 'drawerMore'}">
         <span>${more ? 'Kısayollar' : 'Diğer'}</span><i aria-hidden="true">${more ? '‹' : '›'}</i>

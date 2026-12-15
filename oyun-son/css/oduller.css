@@ -11,10 +11,10 @@
   position:relative!important;inset:auto!important;width:100%!important;height:100%!important;transform:none!important;
   max-height:none!important;max-width:none!important;margin:0!important;gap:0!important;overflow:hidden!important;
   border:0!important;border-image:none!important;padding:0!important;box-shadow:inset 0 0 0 2px #5b4a2b!important;
-  background:radial-gradient(ellipse at 50% 32%,#203446,#0a131e 70%,#060a10)!important;
+  background:radial-gradient(ellipse at 50% 32%,#526d7e26,#02061285 70%,#020307bb),var(--a-panel) var(--a-derin)!important;
   font:500 var(--unit)/1.2 "Source Serif 4",Georgia,serif!important;color:#f1d196!important
  }
- #game #modal>.box.bounty:has(.redeem) {background:radial-gradient(ellipse at 50% 40%,#213043,#0b121b 63%,#04070a)!important}
+ #game #modal>.box.bounty:has(.redeem) {background:radial-gradient(ellipse at 50% 40%,#a6763533,#05060e65 63%,#020407b5),var(--a-tas) var(--a-derin)!important}
  #game #modal>.box.bounty::before,#game #modal>.box.bounty::after,
  #game #modal>.box.bounty :is(h2,.in,.onx-c,.onx-loot,.onx-foot,.crow)::before,
  #game #modal>.box.bounty :is(h2,.in,.onx-c,.onx-loot,.onx-foot,.crow)::after {content:none!important;display:none!important}
@@ -30,6 +30,12 @@
  #game #modal>.box.bounty>.x.mx {
   position:absolute!important;right:1%!important;left:auto!important;top:calc(var(--bar)/2)!important;transform:translateY(-50%)!important;
   width:max(44px,2.5em)!important;height:max(44px,2.5em)!important;margin:0!important;z-index:5!important;padding:0!important;line-height:1!important
+ }
+ /* Kapatma alanı zaten 44 px. Eski genişletme komşu kaynaklara taşmasın. */
+ #game #modal>.box.bounty>.x.mx::after {content:none!important;display:none!important}
+ html.r4-astra #game #modal>.box.bounty>.x.mx {
+  color:transparent!important;text-shadow:none!important;border:0!important;box-shadow:none!important;
+  background:var(--a-ui_halk_icon_btn_close) center/88% 88% no-repeat!important
  }
  #game #modal>.box.bounty>.reward-band,#game #modal>.box.bounty>.mctx {
   position:absolute!important;top:0!important;height:var(--bar)!important;display:flex!important;align-items:center!important;
@@ -97,13 +103,13 @@
  #game #modal .bounty .onx-c :is(.onx-st,.onx-al) {
   position:static!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;
   padding:.3em .7em!important;min-width:70%!important;gap:.4em!important;margin:0!important;
-  background:linear-gradient(#3c4251,#191e29)!important;color:#dedad2!important;border:1px solid #826c50!important;border-radius:2em!important;
+  background:var(--r-buton_ikincil_v9_9slice) center/112% 138% no-repeat #191e29!important;color:#dedad2!important;border:1px solid #826c50!important;border-radius:2em!important;
   font:600 1em/1.15 "K11 Sans",sans-serif!important
  }
  #game #modal .bounty .onx-st svg {width:1em!important;height:1em!important;fill:currentColor}
  #game #modal .bounty .onx-c .onx-st.got {color:#9debb3!important;background:#103d2e!important}
- #game #modal .bounty .onx-c :is(.onx-al,.onx-st.run) {color:white!important;background:linear-gradient(#b17f38,#73430f)!important}
- #game #modal .bounty .onx-c .onx-al {min-height:44px!important;min-width:44px!important;width:90%!important}
+ #game #modal .bounty .onx-c :is(.onx-al,.onx-st.run) {color:white!important;background:var(--r-buton_kusan_altin_v9_9slice) center/112% 138% no-repeat #73430f!important;text-shadow:0 1px 3px #321906}
+ #game #modal .bounty .onx-c .onx-al {min-height:44px!important;min-width:44px!important;width:90%!important;justify-self:stretch;align-self:center}
 }
 @layer astra {
  #game #modal>.box.bounty>.redeem {
@@ -124,7 +130,7 @@
  }
  #game #modal .bounty .royal-letter i {
   display:block;height:56%;aspect-ratio:1;z-index:1;border-radius:50%;border:.42vmin ridge #c58a57;
-  background:var(--v15-menu-promosyon-kodu,var(--a-simge-posta_256,none)) center/78% no-repeat,radial-gradient(#a52718,#510a06);
+  background:var(--a-icon_berat_256) center/78% no-repeat,radial-gradient(#a52718,#510a06);
   box-shadow:0 0 0 .38vmin #481308,0 0 0 .6vmin #b68240,0 5px 16px #150b05,inset 0 0 18px #3c0705
  }
  #game #modal .bounty .redeem p.mut {

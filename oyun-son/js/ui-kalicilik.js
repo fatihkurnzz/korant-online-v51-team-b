@@ -178,8 +178,32 @@ function notifSettings() {
     <p class="mut">Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, Bakım, Keşif, günlük ve haftalık yenilenme) bu cihazda kurulur. ${DV.native ? 'Uygulama kapalıyken de gelir.' : 'Tarayıcıda yalnızca oyun arka planda açık dururken gelir; Android uygulaması (APK) kapalıyken de gönderir.'}</p>
     ${devUI() ? '<div class="hint"><b>Test araçları</b><div class="mbtns"><button class="btn sm" data-a="devTut">Öğreticiyi yeniden başlat</button></div></div>' : ''}`;
 }
-ACT.notifCat = async d => { if (await run('notif.set', { cat: d.k, on: !notifCatOn(S.notif, d.k) })) { redraw(); planSoon(); } };
-ACT.notifQuiet = async () => { if (await run('notif.set', { cat: 'quiet', on: !notifQuietOn(S.notif) })) { redraw(); planSoon(); } };
+// Yerel ayar işlemi sırasında aynı anahtar iki kez çalışmasın. Kullanıcı
+// başka bir pencereye veya satıra geçmişse odağı geri çekme.
+const pendingSettings = new Set();
+async function switchNotification(cat, on) {
+  if (pendingSettings.has(cat)) return;
+  const page = $('#page'), current = cur();
+  const field = () => Array.from(page?.querySelectorAll('[data-a=notifCat], [data-a=notifQuiet]') || [])
+    .find(b => (b.dataset.k || 'quiet') === cat);
+  const button = field();
+  pendingSettings.add(cat);
+  button?.setAttribute('aria-busy', 'true');
+  try {
+    if (await run('notif.set', { cat, on })) {
+      planSoon();
+      if (cur() !== current) return;
+      const focused = button === document.activeElement;
+      redraw();
+      if (focused) field()?.focus({ preventScroll:true });
+    }
+  } finally {
+    pendingSettings.delete(cat);
+    button?.removeAttribute('aria-busy');
+  }
+}
+ACT.notifCat = d => switchNotification(d.k, !notifCatOn(S.notif, d.k));
+ACT.notifQuiet = () => switchNotification('quiet', !notifQuietOn(S.notif));
 ACT.devTut = async () => { if (await run('dev.tut')) { closeWin(); TU.card = null; TU.sig = ''; tutTick(); } };
 
 // ---------- Giriş takvimleri ----------
@@ -221,15 +245,20 @@ function eventList(t) {
 const evOpenCount = () => eventList(now()).filter(e => e.open && !['daily', 'weekly', 'monthly'].includes(e.id) && !(e.lock && locked(e.lock))).length;
 const EVGO = {};
 const DAYN = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+const eventEmblem = {
+  akin: 'icon_akin', rift: 'simge-zindan', war: 'icon_banner_sancak_savasi', siege: 'simge-klan',
+  terr: 'simge-diyar-haritasi', ruler: 'icon_berat', season: 'icon_arena_meydan',
+  daily: 'simge-gorevler', weekly: 'simge-ana-gorev', monthly: 'simge-takvim'
+};
 function eventsHtml() {
   const t = now(), L = eventList(t), wd = weekDay(t);
   L.forEach(e => { EVGO[e.id] = e.go; });
   const strip = DAYN.map((n, i) => { const mark = [i >= 5 ? '<i class="ev-dot rift" title="Gök Yarığı"></i>' : '', i === 0 ? '<i class="ev-dot week" title="Haftalık yenilenme, Başbuğ ve bölgeler"></i>' : '', '<i class="ev-dot akin" title="Akın: 4 saatte bir"></i>'].join('');
-    return `<div class="ev-day ${i === wd ? 'today' : ''}"><b>${n}</b><span>${mark}</span></div>`; }).join('');
+    return `<div class="ev-day ${i === wd ? 'today' : ''}"${i === wd ? ' aria-current="date"' : ''}><b>${n}</b><span>${mark}</span></div>`; }).join('');
   const rows = L.map(e => { const lk = e.lock && locked(e.lock);
-    return `<div class="ev-row ${e.open ? 'on' : ''} ${lk ? 'lock' : ''}">${med(e.icon, e.open ? 'green' : '')}<div class="grow"><b>${e.name}</b> <span class="chip">${e.every}</span><br><span class="mut">${e.desc}</span></div>
+    return `<div class="ev-row ${e.open && !lk ? 'on' : ''} ${lk ? 'lock' : ''}"><span class="ev-emblem" aria-hidden="true" style="--art:var(--a-${eventEmblem[e.id]}_256)">${svg(e.icon)}</span><div class="grow"><b>${e.name}</b> <span class="chip">${e.every}</span><br><span class="mut">${e.desc}</span></div>
       <div class="ev-when">${lk ? `<span class="chip">Kilitli · Sv. ${UNLOCK[e.lock]}</span>` : e.open ? `<b class="up">Açık</b><small>${clockText(e.at - t)} kaldı</small>` : `<b>Kapalı</b><small>${clockText(e.at - t)} sonra</small>`}</div>
-      <button class="btn sm ${e.open && !lk ? 'green' : ''}" data-a="evGo" data-id="${e.id}" ${lk ? 'disabled' : ''}>Git</button></div>`; }).join('');
+      <button class="btn sm ${e.open && !lk ? 'green' : ''}" data-a="evGo" aria-label="${esc(e.name)} · Git" data-id="${e.id}" ${lk ? 'disabled' : ''}>Git</button></div>`; }).join('');
   return `<div class="ev-strip">${strip}</div><p class="mut ev-leg"><i class="ev-dot akin"></i>Akın <i class="ev-dot rift"></i>Gök Yarığı <i class="ev-dot week"></i>Haftalık yenilenme · Saatler sunucu saatidir.</p><div class="ev-list">${rows}</div>`;
 }
 ACT.evGo = d => { closeWin(); EVGO[d.id]?.(); };
@@ -241,21 +270,21 @@ function cal7Html() {
     const label = `${i + 1}. Gün${last ? ' · Büyük Ödül' : ''}`;
     const detail = drops.map(dropFull).join(', ');
     return `<article class="gift-day ${i < n ? 'got' : active ? 'now' : ''}${last ? ' finale' : ''}">
-      <button data-a="calInfo" data-k="n7" data-i="${i}" aria-label="${esc(label + ' · ' + detail)}">
+      <button data-a="calInfo" data-k="n7" data-i="${i}" aria-pressed="false" aria-label="${esc(label + ' · ' + detail + ' · ' + (active ? 'Alınabilir' : state))}">
         <b>${label}</b><span class="gift-set">${drops.map(d => dropMini(d, last)).join('')}</span>
       </button>
       ${active ? '<button class="day-claim" data-a="calClaim" data-k="n7">Ödülü Al</button>' : `<span class="gift-status">${state}</span>`}
     </article>`;
   }).join('');
-  return `<div class="gift-week">${cards}</div>
-    <p class="gift-note">${n >= CAL7.length ? 'Yedi ödülü de aldın. Aylık takvim her gün yeni bir ödül verir.' : 'Her gün bir ödül. Bir gün kaçırırsan kaldığın yerden devam edersin. Ayrıntılar için güne dokun.'}</p>`;
+  return `<div class="gift-week" aria-label="Yedi gün • ${n}/${CAL7.length} ödül alındı">${cards}</div>
+    <p class="gift-note" role="status">${n >= CAL7.length ? 'Yedi ödülü de aldın. Aylık takvim her gün yeni bir ödül verir.' : 'Her gün bir ödül. Bir gün kaçırırsan kaldığın yerden devam edersin. Ayrıntılar için güne dokun.'}</p>`;
 }
 function cal28Html() {
   const t = now(), i = monthDay(t), got = monthGot(S, t), ready = cal28Ready(S, t);
   const cards = CAL28.map((drops, d) => {
     const taken = got.includes(d), big = d % 7 === 6;
     const state = taken ? 'Alındı' : d < i ? 'Kaçırıldı' : d === i ? 'Bugün' : '';
-    return `<button class="month-day ${taken ? 'got' : d < i ? 'miss' : d === i ? 'now' : ''}${big ? ' finale' : ''}" data-a="calInfo" data-k="m28" data-i="${d}"
+    return `<button class="month-day ${taken ? 'got' : d < i ? 'miss' : d === i ? 'now' : ''}${big ? ' finale' : ''}" data-a="calInfo" data-k="m28" data-i="${d}" aria-pressed="false"${d === i ? ' aria-current="date"' : ''}
       aria-label="${esc([d + 1 + '. Gün', state, ...drops.map(dropFull)].filter(Boolean).join(' · '))}">
       <b>${d + 1}. Gün</b><span class="gift-set">${dropMini(drops[0])}${drops.length > 1 ? `<i>+${drops.length - 1}</i>` : ''}</span>
       ${state ? `<small>${state}</small>` : ''}
@@ -264,10 +293,45 @@ function cal28Html() {
   return `<div class="gift-month">${cards}</div>
     <div class="today-gift"><b>Bugün · ${i + 1}. Gün</b><div class="chips">${CAL28[i].map(dropChip).join('')}</div>
     <button class="day-claim" data-a="calClaim" data-k="m28" ${ready ? '' : 'disabled'}>${ready ? 'Ödülü Al' : 'Alındı'}</button></div>
-    <p class="gift-note">Ödüller yalnızca kendi gününde alınır. Her yedinci gün büyük ödül var. Yeni takvime ${untilText(monthEndAt(t) - t)} kaldı. Ayrıntılar için güne dokun.</p>`;
+    <p class="gift-note" role="status">Ödüller yalnızca kendi gününde alınır. Her yedinci gün büyük ödül var. Yeni takvime ${untilText(monthEndAt(t) - t)} kaldı. Ayrıntılar için güne dokun.</p>`;
 }
-ACT.calInfo = d => { const T = d.k === 'n7' ? CAL7 : CAL28, i = +d.i; if (T[i]) toast(`${i + 1}. gün: ${T[i].map(dropFull).join(', ')}`); };
-ACT.calClaim = async d => { const r = await run('cal.claim', { k: d.k }); if (r) { lootToast(r.loot); redraw(); } };
+ACT.calInfo = d => {
+  const days = d.k === 'n7' ? CAL7 : CAL28, i = Number(d.i);
+  const view = $('#page .almanac');
+  if (!days[i] || view?.dataset.calendar !== d.k) return;
+  const button = view.querySelector(`[data-a=calInfo][data-i="${i}"]`);
+  if (!button) return;
+  const select = button.getAttribute('aria-pressed') !== 'true';
+  for (const day of view.querySelectorAll('[data-a=calInfo]')) {
+    day.setAttribute('aria-pressed', String(select && day === button));
+  }
+  const note = view.querySelector('.gift-note');
+  note.dataset.hint ??= note.textContent;
+  const detail = `${i + 1}. gün · ${days[i].map(dropFull).join(' · ')}`;
+  note.textContent = select ? detail : note.dataset.hint;
+  note.classList.toggle('detail', select);
+  // Dar ekranda not kaydırma alanı dışında kalabilir.
+  const a = note.getBoundingClientRect(), b = $('#page').getBoundingClientRect();
+  if (select && (a.bottom > b.bottom || a.right > b.right || a.left < b.left || a.top < b.top)) toast(detail);
+};
+const pendingClaims = new Set();
+ACT.calClaim = async ({ k }) => {
+  if (pendingClaims.has(k) || !['n7', 'm28'].includes(k)) return;
+  const screen = cur();
+  const button = $(`#page [data-a=calClaim][data-k="${k}"]`);
+  pendingClaims.add(k);
+  if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+  try {
+    const r = await run('cal.claim', { k });
+    if (r) {
+      lootToast(r.loot);
+      if (screen === cur()) redraw();
+    }
+  } finally {
+    pendingClaims.delete(k);
+    if (button?.isConnected) { button.disabled = false; button.removeAttribute('aria-busy'); }
+  }
+};
 
 // ---------- Görevler: Günlük (ui-town.js) + Haftalık ----------
 const QUEST_ICON = { win: 'battle', up: 'forge', break: 'shatter', boss: 'boss', arena: 'arena', collect: 'wagon', daily: 'quest' };

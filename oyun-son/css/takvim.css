@@ -1,15 +1,15 @@
 /* R062 · Etkinlikler, yedi günlük karşılama ve aylık ödüller. */
 @layer astra {
  #game #win.full:not(.icm-kapali) .frame:has(#page .almanac.social-room) {
-  background:linear-gradient(#0b0d14eb,#06080cf2),var(--a-ui_halk_panel_center_tile_512,none) center/30em #11141a!important
+  background:linear-gradient(#0809124a,#03050b80),var(--a-panel) var(--a-derin)!important
  }
  #game #win.full .wbody:has(#page .almanac)>.tabs {width:67%!important}
  #game #win.full #page .social-room.almanac {
   display:flex;flex-direction:column;gap:var(--pad);padding:0 1%;width:92%;margin:var(--pad) auto 2vmin;
   border:0;background:none;box-shadow:none;--gold:#c69b54;--mint:#8be5a9;
-  --line:#836436;--metal:linear-gradient(#1e2232,#141725);--type:clamp(12px,.84em,21px)
+  --line:#836436;--metal:var(--a-kart) var(--a-derin);--type:clamp(12px,.84em,21px)
  }
- #game #win #page .almanac[data-calendar=ev] {background:#0d1019;border:1px solid var(--line);padding:var(--pad) 2%}
+ #game #win #page .almanac[data-calendar=ev] {background:var(--a-tas) var(--a-derin);border:1px solid var(--line);padding:var(--pad) 2%}
  #game #win #page .almanac :is(.gift-week,.gift-month) {
   display:grid;flex:1 0 auto;gap:1.35vmin;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(5.6em,1fr))
  }
@@ -21,17 +21,21 @@
   padding:.36em;margin:0;font:inherit;color:#ebdbc0
  }
  #game #win #page .almanac :is(.gift-day,.month-day) {flex-direction:column;min-height:44px}
- #game #win #page .almanac .gift-day.finale {grid-column:1/-1;flex-direction:row;padding-inline:2%;background:linear-gradient(#2a251d,#1e1a15)!important}
+ #game #win #page .almanac .gift-day.finale {grid-column:1/-1;flex-direction:row;padding-inline:2%;background:linear-gradient(90deg,#9c551942,#3d241b32),var(--metal)!important}
+ #game #win #page .almanac .gift-day.finale::before {
+  content:"";flex:none;width:clamp(38px,7.8vmin,96px);aspect-ratio:1;
+  background:var(--a-icon_sandik_odul_256) center/contain no-repeat;filter:drop-shadow(0 2px 2px #040508)
+ }
  #game #win #page .almanac .gift-day [data-a=calInfo] {
   display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.25em;min-height:44px;min-width:0;
   padding:0;width:100%;flex:1;background:none;border:0;font:inherit;color:inherit
  }
  #game #win #page .almanac :is(.month-day,[data-a=calInfo])>b {font:700 1em/1.1 "Source Serif 4",Georgia,serif;color:#ebc17d}
  #game #win #page .almanac .month-day>b {font-size:var(--type)}
- #game #win #page .almanac .month-day.finale {border-color:#c6a55f!important;background:linear-gradient(#322b22,#191710)!important}
+ #game #win #page .almanac .month-day.finale {border-color:#c6a55f!important;background:linear-gradient(#803d1738,#a270234a),var(--metal)!important}
  #game #win #page .almanac :is(.got,.ev-row.on) {border-color:#468258!important}
  #game #win #page .almanac :is(.now,.ev-day.today) {border-color:#ffcf63!important;box-shadow:inset 0 0 0 2px #cf954b77,inset 0 0 18px #c5873538!important}
- #game #win #page .almanac .month-day.miss {background:#10131b!important;color:#b4b6be}
+ #game #win #page .almanac .month-day.miss {background:linear-gradient(#04050870,#08080968),var(--metal)!important;color:#c9c1b6}
  #game #win #page .almanac .month-day small {font:500 max(11px,.66em)/1.1 "K11 Sans",Arial,sans-serif;color:#eee1ca}
  #game #win #page .almanac .month-day.got small {color:var(--mint)}
  #game #win #page .almanac :is(.gift-set,.kd,.today-gift .chips,.ev-strip) {display:flex;align-items:center;justify-content:center;gap:.6em}
@@ -42,13 +46,13 @@
  #game #win #page .almanac :is(.day-claim,.gift-status,.ev-row button) {
   display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
   width:72%;padding:0 .5em;margin:0;border:1px solid var(--line)!important;border-radius:4px!important;
-  background:linear-gradient(#242b3b,#151828)!important;box-shadow:inset 0 0 0 2px #0a0b1280!important;
+  background:var(--r-buton_ikincil_v9_9slice) center/123% 154% no-repeat var(--a-derin)!important;box-shadow:inset 0 0 0 2px #0a0b1280!important;
   font:700 var(--type)/1.1 "Source Serif 4",Georgia,serif!important;color:#ffe8c0!important
  }
  #game #win #page .almanac .gift-status {min-height:1.95em}
  #game #win #page .almanac .finale :is(.gift-status,.day-claim) {width:30%}
- #game #win #page .almanac .day-claim:enabled {background:linear-gradient(#be8b39,#855316)!important;border-color:#ffca69!important;color:white!important}
- #game #win #page .almanac :is(.got .gift-status,.ev-row.on button:enabled) {background:linear-gradient(#286245,#153c2a)!important;color:#d4f2cc!important;border-color:#557858!important}
+ #game #win #page .almanac .day-claim:enabled {background:var(--r-buton_kusan_altin_v9_9slice) center/108% 133% no-repeat #794617!important;text-shadow:0 1px 3px #311806;border-color:#ffca69!important;color:white!important}
+ #game #win #page .almanac :is(.got .gift-status,.ev-row.on button:enabled) {background:linear-gradient(#175536d1,#0a3827de),var(--metal)!important;color:#d4f2cc!important;border-color:#557858!important}
  #game #win #page .almanac .today-gift {gap:1em;padding:.25em .8em;flex-wrap:wrap}
  #game #win #page .almanac .today-gift .day-claim {width:20%;margin-left:auto}
  #game #win #page .almanac :is(.gift-note,.ev-leg) {margin:0!important;text-align:center;color:#d6c8b5!important;font:500 max(11px,.74em)/1.3 "K11 Sans",sans-serif!important}
@@ -56,12 +60,27 @@
  #game #win #page .almanac .ev-day {flex-direction:column;font-size:var(--type)!important;min-height:3em!important}
  #game #win #page .almanac .ev-list {display:grid;gap:var(--pad)}
  #game #win #page .almanac .ev-row {justify-content:flex-start;gap:.8em;padding:.45em 1em;font-size:var(--type)!important}
+ #game #win #page .almanac .ev-emblem {
+  flex:none;display:block;height:clamp(30px,3em,68px);aspect-ratio:1;background:var(--art,none) center/contain no-repeat
+ }
+ #game #win #page .almanac .ev-emblem svg {width:100%;height:100%}
+ html.r4-astra #game #win #page .almanac .ev-emblem svg {display:none}
  #game #win #page .almanac .ev-row .grow {flex:1;min-width:0}
  #game #win #page .almanac .ev-row .grow>b {font-size:1.1em!important;color:#efc478!important}
  #game #win #page .almanac .ev-row .grow :is(.chip,.mut) {font:500 max(11px,.86em)/1.2 "K11 Sans",sans-serif!important}
  #game #win #page .almanac .ev-row .ev-when {display:grid;justify-items:center;gap:.2em;min-width:6em;font-size:1em!important}
  #game #win #page .almanac .ev-row .ev-when small {font-size:max(11px,.85em)!important}
  #game #win #page .almanac .ev-row button {width:13%!important}
+ #game #win #page .almanac .gift-note.detail {color:#ffe694!important;font-weight:700!important}
+ #game #win #page .almanac :is(button:focus-visible,button[aria-pressed=true]) {
+  outline:2px solid #ffdf96!important;outline-offset:-3px;border-radius:4px
+ }
+ #game #win #page .almanac .ev-row.lock {border-color:#665742!important}
+ #game #win #page .almanac .ev-row.lock button {color:#c9bca7!important;filter:grayscale(.85)}
+ #game #win #page .almanac .ev-day.today b {color:#ffe791;text-decoration:underline;text-underline-offset:2px}
+ #game #win #page .almanac .ev-dot {display:inline-block;width:.55em;height:.55em;background:#ef994c;border-radius:50%;margin:0 .22em;box-shadow:0 0 4px #040507}
+ #game #win #page .almanac .ev-dot.rift {background:#a694ff;rotate:45deg;border-radius:1px}
+ #game #win #page .almanac .ev-dot.week {background:#7cded4;border-radius:1px}
  #game #win #page .almanac button:active {filter:brightness(1.22)}
 }
 @layer astra {
@@ -84,7 +103,7 @@
   #game #win #page .almanac .today-gift {gap:4px;order:-1}
   #game #win #page .almanac .today-gift .chips {gap:3px;flex:1;flex-wrap:wrap}
   #game #win #page .almanac .ev-row {padding:5px;gap:5px}
-  #game #win #page .almanac .ev-row .med {width:30px!important;height:30px!important}
+  #game #win #page .almanac .ev-row .ev-emblem {width:30px!important;height:30px!important}
   #game #win #page .almanac .ev-row .ev-when {width:20%;min-width:5.6em}
  }
 }
