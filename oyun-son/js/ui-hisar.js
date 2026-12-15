@@ -67,7 +67,8 @@ export function hisarTab(D) {
   const rules = `<p class="mut">Hisar Kuşatması her hafta ${slot} (UTC+3) arasında yapılır. Bu pencerede Hisar Kuşatması savaşları ayrı ${HISAR.tries} hak verir ve puanı klanının hisar puanına yazılır; pencere bitince en yüksek puanlı klan bir sonraki kuşatmaya kadar hisarın sahibi olur.</p>`;
   const sum = `<div class="p25c-box"><h4>İttifak ve yardım</h4>${A.inv.length ? `<p class="p25c-c"><b translate="no">${esc(A.inv[0].name)}</b> ittifak teklif etti${A.inv.length > 1 ? ` (+${A.inv.length - 1})` : ''}</p>` : ''}
     <p class="p25c-c">${A.id ? `İttifak: ${A.clans.length} klan` : 'Klanın bir ittifakta değil'}</p><p class="p25c-c">Yardım: Bugünkü ödül ${H.helpToday}/${H.helpMax}</p>${J ? `<p class="p25c-c">Klanının işi: <b data-hsend="${J.end}">${clockText(J.end - t)}</b></p>` : ''}</div>`;
-  return `${head}${split}<div class="p25c-two">${board}${sum}</div>${splitNote}${rules}${pool}${ally}${help}`;
+  return `<div class="siege-view">${head}${board}</div>
+    ${split}<div class="p25c-two">${pool}${sum}</div>${ally}${help}${splitNote}${rules}`;
 }
 
 ACT.hsInvite = async () => {

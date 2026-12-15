@@ -256,3 +256,79 @@
   #game #win .clan-desk .kl-shop {grid-template-columns:repeat(3,minmax(0,1fr))!important}
  }
 }
+
+/* Sancak atölyesi. Seçenekler kayarken kumaş ve kayıt düğmesi yerinde kalır. */
+@layer astra {
+ #game #win .clan-desk .clan-pane[data-view=sancak] {
+  overflow:hidden!important;background:transparent!important;display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)
+ }
+ #game #win .clan-desk .p25c-snc {
+  height:100%;display:grid!important;min-height:0!important;gap:var(--pad)!important;
+  grid-template:minmax(0,1fr)/minmax(0,1.18fr) minmax(0,1fr)!important;align-items:stretch!important
+ }
+ #game #win .clan-desk .p25c-sl {
+  position:static!important;min-height:0;display:grid!important;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:.3em
+ }
+ #game #win .clan-desk .p25c-prev {
+  min-height:0!important;display:grid!important;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);
+  justify-items:center;gap:2px!important;padding:.35em!important;box-sizing:border-box;
+  background:radial-gradient(ellipse at 45% 40%,#e8b76b26,transparent 68%),linear-gradient(transparent 65%,#0d0b10f7),linear-gradient(#160d0666,#100d0b55),url(../sahneler/klan_obasi_elentha.webp) center/cover!important;
+  border:1px solid var(--alloy);border-radius:4px;overflow:hidden
+ }
+ html[data-faction=ocak] #game #win .clan-desk .p25c-prev {
+  background-image:radial-gradient(ellipse at 45% 40%,#ffa55035,transparent 68%),linear-gradient(transparent 65%,#0d0b10f7),linear-gradient(#160d0666,#100d0b55),url(../sahneler/klan_obasi_kragmir.webp)!important
+ }
+ #game #win .clan-desk .p25c-prev>svg.clan-regalia {
+  height:100%!important;width:100%!important;min-height:0!important;max-height:none!important;max-width:none!important;
+  filter:drop-shadow(0 .25em .25em #0a0606de)!important
+ }
+ #game #win .clan-desk .p25c-prev p {margin:0!important;font:700 1.05em/1.1 "Source Serif 4",serif!important}
+ #game #win .clan-desk .p25c-prev small {display:block;line-height:1.14!important;text-align:center}
+ #game #win .clan-desk .p25c-sr {
+  display:block!important;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b2844a #151316;
+  overscroll-behavior:contain;touch-action:pan-y;scroll-padding:1em
+ }
+ #game #win .clan-desk .p25c-sr :is(.p25c-sws,.p25c-ems) {
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(max(44px,calc(.039 * var(--lw))),1fr))!important;gap:4px!important
+ }
+ #game #win .clan-desk .p25c-sr :is(.kl-sw,.kl-em) {
+  aspect-ratio:auto!important;width:100%!important;height:clamp(44px,calc(.062 * var(--lh)),90px)!important;
+  box-sizing:border-box!important;padding:4px!important;position:relative!important;background:#100e13!important;
+  border:1px solid #796344!important;border-radius:5px!important
+ }
+ #game #win .clan-desk .p25c-sr :is(.kl-sw,.kl-em).on {
+  border:2px solid #ffe6a1!important;box-shadow:0 0 5px #eca84f,inset 0 0 8px #eba6379c!important
+ }
+ #game #win .clan-desk .p25c-sr .kl-em svg {width:100%!important;height:100%!important;max-width:100%!important}
+ #game #win .clan-desk .p25c-sr .p25c-steps {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.35em}
+ #game #win .clan-pane:is([data-view=hisar],[data-view=sancak]) .btn {
+  position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:44px!important;min-height:44px!important;height:auto!important;line-height:1.12!important;padding:.65em 1em!important;
+  margin:0!important;border:1px solid #ae894f!important;border-radius:4px!important;
+  background:linear-gradient(#343747,#131522)!important;box-shadow:inset 0 0 0 2px #0c0b0d!important;color:#fff3cc!important
+ }
+ #game #win .clan-pane:is([data-view=hisar],[data-view=sancak]) .btn::before,
+ #game #win .clan-pane:is([data-view=hisar],[data-view=sancak]) .btn::after {content:none!important}
+ #game #win .clan-pane[data-view=hisar] .btn.green {background:linear-gradient(#3c6251,#16311e)!important}
+ #game #win .clan-pane:is([data-view=hisar],[data-view=sancak]) .btn.red {background:linear-gradient(#b48036,#71451d)!important}
+ #game #win .clan-pane[data-view=hisar] .btn.tehlike {background:linear-gradient(#863424,#441514)!important}
+ #game #win .clan-pane[data-view=hisar] .row {flex-wrap:wrap;align-items:center;gap:.5em}
+ #game #win .clan-pane[data-view=hisar] .row .grow {min-width:8em;flex:1}
+ #game #win .clan-desk .siege-view {
+  display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:var(--pad);
+  min-height:calc(.39 * var(--lh));margin-bottom:var(--pad)
+ }
+ #game #win .clan-desk .siege-view>.p25c-hs {display:grid!important;align-items:end!important;margin:0!important;min-height:initial!important}
+ #game #win .clan-desk .siege-view>.p25c-box {margin:0!important;display:grid;align-content:center;gap:.4em}
+ #game #win .clan-desk .siege-view .hs-art {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background-size:cover!important;background-position:center!important}
+ #game #win .clan-desk .siege-view .p25c-bt {
+  position:relative!important;inset:auto!important;z-index:2;width:100%!important;padding:1.45em .6em .7em!important;
+  background:linear-gradient(transparent,#0a0a12dc 30%,#0c0a10ef)!important;text-align:center
+ }
+ #game #win .clan-desk .siege-view .p25c-name {color:#f4d795!important;font:700 1.45em/1.16 "Source Serif 4",serif!important}
+ @media(max-height:445px) and (orientation:landscape),(max-width:445px) and (orientation:portrait) {
+  #game #win .clan-desk .p25c-snc {grid-template-columns:43% minmax(0,1fr)!important}
+  #game #win .clan-desk .siege-view {min-height:max(154px,calc(.46 * var(--lh)))}
+  #game #win .clan-desk .siege-view .p25c-bt {padding:.92em .2em .25em!important}
+ }
+}

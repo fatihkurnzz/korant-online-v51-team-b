@@ -58,3 +58,56 @@ export function drawBanner(b, w = 160, h = 120) {
   return cv;
 }
 export const capeColorHex = cape => CAPE_COLORS[cape?.c] || CAPE_COLORS[0];
+
+// Tek açık sancak atölyesi için yüksek çözünürlüklü askı ve prova mankeni.
+// Renkler, simge ve kumaş boyu sahnedeki gerçek klan verisini izler.
+export function regaliaSvg(b, step) {
+  if (!ok(b) || !CAPE_STEPS[step]) return '';
+  const [base, thread] = BANNER_PAIRS[b.a], color = CAPE_COLORS[b.c];
+  const hem = 72 + 157 * CAPE_STEPS[step].len;
+  const fall = Math.min(231, hem), r = Math.round(12 + 9 * CAPE_STEPS[step].len);
+  const side = 39 + Math.min(26, (hem - 72) * .17);
+  const cloth = `M-35 70 Q-39 ${fall - 22} ${-side} ${fall}` +
+    (hem > fall ? `l-14 9 Q0 255 ${side+14} ${fall+9}l-14-9` : `Q0 ${fall + 11} ${side} ${fall}`) +
+    `Q39 ${fall - 22} 35 70 Q0 48 -35 70Z`;
+  const mark = EMBLEM_PATHS[b.s];
+  return `<svg class="clan-regalia" viewBox="0 0 380 260" role="img" aria-label="${EMBLEMS[b.s]} sancağı ve ${CAPE_STEPS[step].name}">
+    <defs>
+      <linearGradient id="regalia-brass" x2="0" y2="1"><stop stop-color="#442914"/><stop offset=".23" stop-color="#ffedac"/><stop offset=".42" stop-color="#bb853b"/><stop offset=".74" stop-color="#633614"/><stop offset="1" stop-color="#daa152"/></linearGradient>
+      <linearGradient id="regalia-folds">${[.64,.21,.5,.08,.3,.06,.36,.14,.47,.16,.68].map((v,i)=>`<stop offset="${i/10}" stop-color="${i%2 ? '#ffe9b7' : '#0c0405'}" stop-opacity="${v}"/>`).join('')}</linearGradient>
+      <linearGradient id="regalia-metal"><stop stop-color="#12161a"/><stop offset=".25" stop-color="#68717a"/><stop offset=".45" stop-color="#242532"/><stop offset=".82" stop-color="#4e5262"/><stop offset="1" stop-color="#151520"/></linearGradient>
+      <radialGradient id="regalia-ground"><stop stop-opacity=".87"/><stop offset="1" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="99" cy="237" rx="95" ry="14" fill="url(#regalia-ground)"/>
+    <ellipse cx="274" cy="237" rx="98" ry="17" fill="url(#regalia-ground)"/>
+    <g transform="translate(99 0)" stroke-linejoin="round">
+      <path fill="url(#regalia-brass)" stroke="#26190e" d="M-5 9H5V220L38 233V239H-38V233L-5 220Z"/>
+      <path d="M-19 7Q0 35 19 7Q14 26 0 30Q-14 26 -19 7M0 2L6 10L0 18L-6 10Z" fill="url(#regalia-brass)" stroke="#ddb870"/>
+      <path d="M-85 35L-73 29V32H73V29L85 35L73 41V38H-73V41Z" fill="url(#regalia-brass)" stroke="#af8044"/>
+      ${[-53,-27,0,27,53].map(x=>`<rect x="${x-5}" y="30" width="10" height="21" rx="3" fill="${base}" stroke="#d19c53"/>`).join('')}
+      <path d="M-62 44H62V172L0 215L-62 172Z" fill="${base}" stroke="url(#regalia-brass)" stroke-width="4"/>
+      <path d="M-54 52H54V166L0 204L-54 166Z" fill="none" stroke="${thread}" stroke-width="2"/>
+      <path d="${mark}" transform="translate(-46 71) scale(.18)" fill="${thread}"/>
+      <path d="M-62 44H62V172L0 215L-62 172Z" fill="url(#regalia-folds)"/>
+      <path d="M-48 59H48M-48 164L0 197L48 164" stroke="${thread}" fill="none" stroke-dasharray="2 3"/>
+    </g>
+    <g transform="translate(276 0)" stroke-linejoin="round">
+      <path d="M-10 62V39Q0 33 10 39V62M-37 71H37L24 145H-24Z" fill="url(#regalia-metal)" stroke="#ae8851"/>
+      ${[-1,1].map(m=>`<g transform="scale(${m} 1)">
+        <path fill="url(#regalia-metal)" stroke="#211511" stroke-width="2" d="M1 130L24 131L26 224L34 232L33 238H10L5 222L8 195Z"/>
+        <path d="M5 157L25 153M7 170L25 166M9 193L24 190M10 220L25 218" fill="none" stroke="#a78a5b" stroke-width="3"/>
+        <path d="M31 71L50 78L55 146L43 148L29 95Z" fill="url(#regalia-metal)" stroke="#a1895e"/>
+        <path d="M39 111L53 104M40 118L54 111M43 137L55 133" stroke="#b2955a" stroke-width="3"/>
+      </g>`).join('')}
+      <path d="${cloth}" fill="${color}" stroke="${thread}" stroke-width="3"/>
+      <circle cx="0" cy="94" r="${r}" fill="${base}" stroke="${thread}" stroke-width="2"/>
+      <path d="${mark}" transform="translate(${-.8*r} ${94-.8*r}) scale(${1.6*r/512})" fill="${thread}"/>
+      <path d="${cloth}" fill="url(#regalia-folds)"/>
+      ${[-1,1].map(m=>`<g transform="scale(${m} 1)">
+        <path d="M7 56Q40 49 57 72L54 88L28 79Z" fill="url(#regalia-metal)" stroke="url(#regalia-brass)" stroke-width="3"/>
+        <path d="M21 60L35 72L54 79" stroke="#dabc80" fill="none"/>
+        <circle cx="29" cy="68" r="6" fill="url(#regalia-brass)"/>
+      </g>`).join('')}
+    </g>
+  </svg>`;
+}

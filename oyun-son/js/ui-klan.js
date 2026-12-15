@@ -10,7 +10,7 @@ import { CLAN_LEVELS, CLAN_MAX_LEVEL, CLAN_DONATE, CLAN_XP, NISAN, RANKS, RANK_K
   BANNER_PAIRS, CAPE_COLORS, EMBLEMS, EMBLEM_KEYS, CAPE_STEPS, capeStep, capeOf, HQ_FAC, HQ_KEYS, HQ_MAX, hqLvl, hqCost, hqTime } from '../shared/clan.js';
 import { ri } from './icons.js';
 import { SAFE_PLUS } from '../shared/items.js';
-import { bannerSvg, emblemSvg, capeSvg } from './banner.js';
+import { bannerSvg, emblemSvg, capeSvg, regaliaSvg } from './banner.js';
 import { icmArma } from './ic-mekan.js';
 import { hisarTab, HISAR_BAN } from './ui-hisar.js';
 
@@ -284,14 +284,14 @@ function bannerTab(D) {
   const C = D.clan, edit = can(D.me.rank, 'banner'), step = capeStep(C.lvl), next = CAPE_STEPS[step + 1];
   if (!K.draft || K.draftOf !== C.id + JSON.stringify(C.banner)) { K.draft = { ...C.banner }; K.draftOf = C.id + JSON.stringify(C.banner); }
   const B = edit ? K.draft : C.banner, changed = edit && JSON.stringify(B) !== JSON.stringify(C.banner);
-  const sw = (i, on, a, inner) => `<button class="kl-sw ${on ? 'on' : ''}" data-a="${a}" data-i="${i}" ${edit ? '' : 'disabled'}>${inner}</button>`;
+  const sw = (i, on, a, inner) => `<button aria-pressed="${on}" aria-label="${a === 'klPair' ? 'Sancak renk çifti' : 'Pelerin rengi'} ${i + 1}" class="kl-sw ${on ? 'on' : ''}" data-a="${a}" data-i="${i}" ${edit ? '' : 'disabled'}>${inner}</button>`;
   // P25-c (referans 08): solda önizleme kartı + Kaydet, sağda ağır kartlar (renk çifti, amblem, pelerin rengi, pelerin boyu)
-  return `<div class="p25c-snc"><div class="p25c-sl"><div class="p25c-prev">${bannerSvg(B, 'xl')}<p><b>${EMBLEMS[B.s]}</b> sancağı</p>
-      ${capeSvg({ c: B.c, a: B.a, s: B.s, l: step }, 'lg')}<small>${CAPE_STEPS[step].name} · Klan Sv. ${C.lvl}${next ? `<br>Sv. ${next.lvl}: ${next.name}` : ''}</small></div>
+  return `<div class="p25c-snc"><div class="p25c-sl"><div class="p25c-prev">${regaliaSvg(B, step)}<p><b>${EMBLEMS[B.s]}</b> sancağı</p>
+      <small>${CAPE_STEPS[step].name} · Klan Sv. ${C.lvl}${next ? `<br>Sv. ${next.lvl}: ${next.name}` : ''}</small></div>
       ${edit ? `<button class="btn red p25c-save" data-a="klBannerSave" ${changed ? '' : 'disabled'}>Kaydet</button>` : ''}</div>
-    <div class="p25c-sr">${edit ? '' : `<div class="hint">Sancağı ve pelerin rengini yalnızca ${RANKS.reis.name} değiştirir. Klandaki herkesin karakteri bu pelerini kuşanır; sırtında sancağın arması durur.</div>`}
+    <div class="p25c-sr" data-view="sancak-secimleri">${edit ? '' : `<div class="hint">Sancağı ve pelerin rengini yalnızca ${RANKS.reis.name} değiştirir. Klandaki herkesin karakteri bu pelerini kuşanır; sırtında sancağın arması durur.</div>`}
       <div class="p25c-box"><h4>Renk çifti · zemin ve desen</h4><div class="kl-sws p25c-sws">${BANNER_PAIRS.map(([bg, fg], i) => sw(i, B.a === i, 'klPair', `<i style="background:linear-gradient(135deg,${bg} 0 50%,${fg} 50%)"></i>`)).join('')}</div></div>
-      <div class="p25c-box"><h4>Amblem · ${EMBLEM_KEYS.length} seçenek</h4><div class="kl-ems p25c-ems">${EMBLEM_KEYS.map(k => `<button class="kl-em ${B.s === k ? 'on' : ''}" data-a="klSym" data-i="${k}" title="${EMBLEMS[k]}" ${edit ? '' : 'disabled'}>${emblemSvg(k)}</button>`).join('')}</div></div>
+      <div class="p25c-box"><h4>Amblem · ${EMBLEM_KEYS.length} seçenek</h4><div class="kl-ems p25c-ems">${EMBLEM_KEYS.map(k => `<button aria-pressed="${B.s === k}" aria-label="${EMBLEMS[k]}" class="kl-em ${B.s === k ? 'on' : ''}" data-a="klSym" data-i="${k}" title="${EMBLEMS[k]}" ${edit ? '' : 'disabled'}>${emblemSvg(k)}</button>`).join('')}</div></div>
       <div class="p25c-box"><h4>Pelerin rengi</h4><div class="kl-sws p25c-sws">${CAPE_COLORS.map((c, i) => sw(i, B.c === i, 'klCape', `<i style="background:${c}"></i>`)).join('')}</div></div>
       <div class="p25c-box"><h4>Pelerin boyu · klan seviyesiyle uzar</h4><div class="p25c-steps">${CAPE_STEPS.map((s, i) => `<div class="${i === step ? 'on' : i < step ? 'past' : ''}" title="${s.name}">${capeSvg({ c: B.c, a: B.a, s: B.s, l: i }, 'sm')}<small>Sv. ${s.lvl}</small></div>`).join('')}</div></div></div></div>`;
 }
