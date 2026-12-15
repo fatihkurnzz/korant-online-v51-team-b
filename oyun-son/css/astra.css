@@ -1279,7 +1279,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --city:url(../sahneler/k03.webp);--ink:#130e0c;--edge:#b98e4c;
   display:grid!important;place-items:center!important;container:notice / size;
   isolation:isolate;box-sizing:border-box;overflow:hidden;padding:0!important;
-  color:#f5e7d2;background:linear-gradient(#0404099b,#060409bf),var(--city) center/cover!important
+  color:#f5e7d2;background:#4a494f var(--city) center/cover!important;background-blend-mode:multiply!important
  }
  html[data-faction=ocak] #game #gvlock {--city:url(../sahneler/k04.webp)}
  #game #gvlock,#game #kayit-kurtar.arrival-recovery {
@@ -1291,7 +1291,11 @@ html:not(.r4-astra) .kf-explorer {display:none}
   position:fixed;inset:0;margin:0;border:0;width:100%;height:100%;
   max-width:none;max-height:none;background:transparent!important
  }
- dialog#save-warning::backdrop {background:#03050a9c}
+ dialog#save-warning::backdrop {background:#03050ab5}
+ @supports (backdrop-filter:brightness(1)) {
+  dialog#save-warning::backdrop {background:transparent;backdrop-filter:brightness(.292)}
+  html #game:has(#hud:not([hidden]) .realm) #gvlock.gv-session {background:transparent!important;backdrop-filter:brightness(.292)}
+ }
  #game:has(#hud:not([hidden]) .realm) #gvlock.gv-session {background:#03050a9c!important}
  :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card {
   --n:max(11px,min(1.02cqw,2.25cqh));
@@ -1317,7 +1321,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
  .notice-card .notice-head {
   display:flex;align-items:center;gap:.9em;min-height:3.85em;
   padding:.35em 1em;margin:0 -1.62em .25em;border-bottom:1px solid var(--edge);
-  background:linear-gradient(#332418,#0e0908);box-shadow:inset 0 -3px 4px #0006
+  background:#ffc278 url(../img/safak-pano.webp) center/135% 230% no-repeat;background-blend-mode:multiply;box-shadow:inset 0 -3px 4px #0006
  }
  #game #gvlock .notice-head .gv-art,.notice-head .gv-art svg {
   display:grid!important;place-items:center;flex:none;width:2.4em!important;height:2.4em!important;
@@ -1346,14 +1350,14 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
  .notice-card :is(.gv-row,.notice-line,.gv-sub) {
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.32em;
-  padding:.66em;border:1px solid #936f423f;border-radius:.3em;background:#04040599
+  padding:.66em;border:1px solid #936f423f;border-radius:.3em;background:#784d3c url(../img/safak-pano.webp) center/170% 270% no-repeat;background-blend-mode:multiply
  }
  .notice-card .gv-sub {display:block}
  .notice-card :is(.kk-btn,.notice-actions,.gv-btns) {
   display:flex!important;align-items:center;flex-wrap:wrap!important;gap:.66em!important;
   margin:.6em 0 0!important;justify-content:flex-start!important
  }
- :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card button {
+ :is(#game #kayit-kurtar,#game #gvlock) .notice-card button,dialog#save-warning .notice-card button {
   box-sizing:border-box!important;min-height:44px!important;min-width:max(44px,8em)!important;
   max-width:100%!important;width:auto!important;height:auto!important;white-space:normal!important;
   padding:.73em 1.18em!important;border:1px solid #bc925c!important;border-radius:.35em!important;
@@ -1361,11 +1365,15 @@ html:not(.r4-astra) .kf-explorer {display:none}
   font:700 max(11px,var(--n))/1.15 "K11 Sans",Arial,sans-serif!important;
   box-shadow:inset 0 0 0 2px #100c0a73,0 2px 4px #0009!important;touch-action:manipulation
  }
- #game #kayit-kurtar .notice-card [data-k=tekrar],dialog#save-warning .notice-card [data-download] {
-  background:linear-gradient(#a36b21,#67410f)!important
+ #game #kayit-kurtar .notice-card button[data-k=tekrar],dialog#save-warning[open] .notice-card button[data-download] {
+  background:#73480d var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#a36b21,#67410f)) center/100% 100% no-repeat!important;text-shadow:0 1px 3px #230f03
  }
  #game #kayit-kurtar .notice-card [data-k=yedek] {background:linear-gradient(#32578a,#142a49)!important}
  #game :is(#kayit-kurtar,#gvlock) .notice-card button.red {background:linear-gradient(#912b22,#4e100d)!important}
+ .notice-card button[data-k=yeni] {border-color:#c37254!important}
+ #game #kayit-kurtar .notice-card .kk-not {
+  border-inline-start:3px solid #e78a56;padding:.55em .8em!important;background:#431d13;color:#ffe4ad!important
+ }
  .notice-card button:focus-visible {outline:2px solid #ffda89;outline-offset:2px}
  .notice-card button:active {filter:brightness(1.24)}
  .notice-card .notice-line b {text-align:right;overflow-wrap:anywhere}
@@ -1401,7 +1409,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   background:none!important;box-shadow:none!important;border:0!important;padding:0!important;
   color:#f2e8d6!important;text-shadow:0 1px 2px #000!important
  }
- #game #gvlock .notice-card .gv-in .gv-sub {background:#090705!important;color:#ffedcb!important}
+ #game #gvlock .notice-card .gv-in .gv-sub {background:#65462e url(../img/safak-pano.webp) center/140% 220% no-repeat!important;background-blend-mode:multiply!important;color:#ffedcb!important}
  #game #gvlock .notice-card .gv-in .gv-btns {background:none!important;box-shadow:none!important}
  :is(#game #gvlock,#game #kayit-kurtar) .notice-card button.btn::before,
  :is(#game #gvlock,#game #kayit-kurtar) .notice-card button.btn::after {content:none!important;display:none!important}
