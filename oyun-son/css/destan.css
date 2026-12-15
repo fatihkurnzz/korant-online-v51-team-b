@@ -6,11 +6,11 @@
   position:absolute!important;inset:0!important;display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;place-items:center!important;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
   width:100%!important;height:100%!important;transform:none!important;zoom:1!important;
-  background:#171a1c!important
+  background:transparent!important
  }
  #game #win.full[data-scr=destan]>.scrim {
   position:absolute!important;inset:0!important;
-  background:linear-gradient(#302c2466,#130e0999),url(../sahneler/savas_vahran_ovasi.webp) center/cover!important
+  background:transparent!important;backdrop-filter:none!important
  }
  #game #win[data-scr=destan] :is(.frame,.wbody,:where(#page),.dsx) {
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
@@ -22,12 +22,13 @@
  }
  #game #win.full[data-scr=destan]>.frame {
   grid-template-rows:max(44px,calc(.082 * var(--lh))) minmax(0,1fr)!important;
-  width:clamp(85%,98% - (var(--lh) - 440px) * 1.06,98%)!important;
-  height:clamp(88%,98% - (var(--lh) - 440px) * .50,98%)!important;
+  width:clamp(85%,98% - (var(--lh) - 440px) * 1.06,94%)!important;
+  height:clamp(88%,98% - (var(--lh) - 440px) * .50,94%)!important;
   background:#2e251f var(--r-ana_cerceve_v13_9slice,none) center/100% 100% no-repeat!important;
   border:2px ridge #b2905a!important;border-radius:7px!important;box-shadow:0 8px 24px #030205d6!important;
   font:500 var(--epic-font)/1.25 "Source Serif 4",Georgia,serif!important;color:#f3dfbf!important;z-index:2!important
  }
+ #game #win.full[data-scr=destan] .frame>header h2 {text-align:left!important}
  /* Başlık, kaynaklar ve kapatma alanı Maelis ve Halvor ile ortak. */
  #game #win:is([data-scr=destan],[data-scr=maelis],[data-scr=halvor],[data-scr=dukkan]) :is(.frame,header,.wbody,#page,.dsx-it,.ds-btns button)::before,
  #game #win:is([data-scr=destan],[data-scr=maelis],[data-scr=halvor],[data-scr=dukkan]) :is(.frame,header,.wbody,#page,.dsx-it,.ds-btns button)::after {content:none!important}

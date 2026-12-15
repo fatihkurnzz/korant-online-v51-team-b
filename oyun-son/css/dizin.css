@@ -7,7 +7,7 @@
   --line:max(44px,calc(.081 * var(--lh)));
   position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
   transform:none!important;zoom:1!important;max-width:none!important;max-height:none!important;
-  width:100%!important;height:100%!important;overflow:hidden!important;background:#0203097a!important;
+  width:100%!important;height:100%!important;overflow:hidden!important;background:transparent!important;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important
  }
  #game #win.full:is([data-scr=book],:has(.relics)) :is(.frame,.wbody,#page) {
@@ -20,7 +20,7 @@
  #game #win.full:is([data-scr=book],:has(.relics)) .frame:not(#page) {
   width:92%!important;height:91%!important;align-self:center!important;z-index:2!important;
   border:3px ridge var(--edge)!important;border-radius:6px!important;box-shadow:0 6px 30px #000c,inset 0 0 0 3px #09090e!important;
-  background:linear-gradient(140deg,#171820f3,#0d0d11f5),var(--a-ui_halk_panel_center_tile_512) center/440px!important;
+  background:var(--a-tas) var(--a-derin)!important;
   color:#f8ebd7!important;font:500 var(--text)/1.32 "K11 Sans",Arial,sans-serif!important
  }
  #game #win.full:is([data-scr=book],:has(.relics)) #page {
@@ -30,14 +30,14 @@
  #game #win.full:is([data-scr=book],:has(.relics)) :is(.frame,.wbody,header,h2,#page,.tabs,button,.rh,.rh-page,.rh-nav,.cxtypes,.icards,h3)::after {content:none!important}
  #game #win.full:is([data-scr=book],:has(.relics)) :is(.wres,.wemb,.kp-hi,.tico) {display:none!important}
  #game #win.full:is([data-scr=book],:has(.relics)) .frame>header {
-  display:flex!important;align-items:center!important;justify-content:center!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
   position:relative!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;
   min-height:0!important;height:auto!important;background:linear-gradient(#252432,#090a12)!important;border:0!important;border-bottom:1px solid var(--edge)!important
  }
  #game #win.full:is([data-scr=book],:has(.relics)) .frame>header h2 {
-  position:static!important;display:block!important;background:none!important;padding:0!important;margin:0!important;
+  position:static!important;display:block!important;background:none!important;padding:0 48px 0 1em!important;margin:0!important;
   transform:none!important;text-transform:uppercase!important;letter-spacing:.08em!important;height:auto!important;
-  min-height:0!important;text-align:center!important;color:var(--gilt)!important;font:700 calc(1.5 * var(--text))/1.1 "Source Serif 4",Georgia,serif!important
+  min-height:0!important;text-align:left!important;color:var(--gilt)!important;font:700 calc(1.5 * var(--text))/1.1 "Source Serif 4",Georgia,serif!important
  }
  #game #win.full:is([data-scr=book],:has(.relics)) .frame>header .x {position:absolute!important;inset:0 0 auto auto!important;transform:none!important;margin:0!important;width:var(--line)!important;height:var(--line)!important}
  #game #win.full:is([data-scr=book],:has(.relics)) .wbody>.tabs {
@@ -157,23 +157,23 @@
   --size:clamp(12px,min(.0135 * var(--lw),.032 * var(--lh)),25px);
   display:grid!important;place-items:center!important;position:absolute!important;inset:0!important;
   width:auto!important;height:auto!important;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
-  background:#04060bba!important;transform:none!important;zoom:1!important
+  background:transparent!important;transform:none!important;zoom:1!important
  }
  #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards) {
   position:relative!important;display:grid!important;grid-template:auto minmax(0,1fr)/minmax(0,1fr)!important;
   inset:auto!important;transform:none!important;translate:none!important;zoom:1!important;
-  width:clamp(min(100%,630px),72%,1480px)!important;height:89%!important;
+  width:clamp(min(92%,630px),72%,1480px)!important;height:89%!important;
   max-height:none!important;max-width:none!important;min-height:0!important;overflow:hidden!important;
   padding:0!important;margin:0!important;box-shadow:0 9px 40px #000b,inset 0 0 0 2px #0c0908!important;
   border:3px ridge #caa061!important;border-radius:6px!important;
-  background:linear-gradient(116deg,#191929,#0c0e18)!important;color:#fbeedc!important;
+  background:var(--a-tas) var(--a-derin)!important;color:#fbeedc!important;
   font:500 var(--size)/1.32 "K11 Sans",Arial,sans-serif!important
  }
  #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)>h2 {
-  display:grid!important;place-items:center!important;position:static!important;
+  display:grid!important;place-items:center start!important;position:static!important;
   transform:none!important;height:auto!important;min-height:44px!important;width:100%!important;
-  padding:.4em 48px!important;margin:0!important;background:#090c16!important;
-  border-bottom:1px solid #c19958!important;text-align:center!important;
+  padding:.4em 48px .4em 1em!important;margin:0!important;background:#090c16!important;
+  border-bottom:1px solid #c19958!important;text-align:left!important;
   font:700 calc(1.28 * var(--size))/1.14 "Source Serif 4",Georgia,serif!important;color:#ffdc90!important
  }
  #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards)>.mx {position:absolute!important;inset:0 0 auto auto!important;transform:none!important;width:44px!important;height:44px!important;margin:0!important;z-index:4!important}
@@ -185,7 +185,7 @@
  #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards) :is(.row,.phead,.node,.kol-or) {
   display:flex!important;align-items:center!important;gap:.8em!important;min-height:0!important;height:auto!important;
   max-height:none!important;padding:.6em!important;border-radius:5px!important;margin:0 0 .5em!important;
-  border:1px solid #856438!important;background:linear-gradient(110deg,#222539,#101422)!important
+  border:1px solid #856438!important;background:var(--a-kart) var(--a-derin)!important
  }
  #game #modal .box:is(.cxbox,.beast-detail) :is(.phead>div,.grow,.node>span:not(.sico)) {min-width:0!important;flex:1!important}
  #game #modal .box:is(.cxbox,.beast-detail) .phead>:first-child {
@@ -245,7 +245,17 @@
  #game #win.full #page .relics .kol-odul-t {min-width:0!important;display:block!important}
  #game #win.full #page .relics .kol-odul-t :is(b,small) {display:block!important;font:inherit!important;color:var(--gilt)!important;white-space:normal!important}
  #game #win.full #page .relics .kol-odul .btn {flex:none!important;background:linear-gradient(#97611e,#56320f)!important}
- #game #modal .relic-rewards .kol-ol {display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-height:none!important;overflow:visible!important}
+ #game #modal .box.relic-rewards>.in.kol-om {
+  display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:.4em;
+  overflow:hidden!important;padding:.5em 1em!important
+ }
+ #game #modal .box.relic-rewards .kol-om>:is(p,.mbtns) {margin:0!important;padding:0!important}
+ #game #modal .box.relic-rewards .kol-om .mbtns button {background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important}
+ #game #modal .relic-rewards .kol-ol {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:max-content;gap:.4em;min-height:0;max-height:none!important;
+  overflow:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin
+ }
+ #game #modal .box.relic-rewards .kol-or {min-height:44px!important;padding:.45em .65em!important}
  #game #modal .relic-rewards .kol-or-t {flex:1!important}
  #game #modal .relic-rewards .kol-or .chips {flex:2!important;display:flex!important;flex-wrap:wrap!important}
  @media (max-height:520px) and (orientation:landscape),(max-width:520px) and (orientation:portrait) {
