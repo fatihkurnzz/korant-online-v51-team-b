@@ -324,7 +324,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 #hud .realm nav i>.r-glyph {
  display:block;width:min(100cqw,126.82927cqh);aspect-ratio:104/82;
  background:var(--atlas) var(--cell) var(--nav-row)/600% 400% no-repeat;
- border-radius:21%;transition:filter .15s
+ transition:filter .15s
 }
 #hud .realm nav button:active i>.r-glyph {filter:brightness(1.14)}
 #hud .realm .r-wallet i {
@@ -374,15 +374,23 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  }
  #hud .realm[data-irk=ocak] nav button {font-size:.873cqw}
  #hud .realm[data-irk=ocak] nav button>span {transform:translateY(-.099cqw) scaleY(1.11);color:#e7ded4}
- #hud .realm[data-irk=ocak] nav {isolation:isolate}
- #hud .realm[data-irk=ocak] nav::before {
-  content:"";position:absolute;inset:25% 9.2% 0;z-index:-1;pointer-events:none;
-  background:linear-gradient(transparent,#210b057a)
- }
 }
 @container realm (width < 1910px) {
- #hud .realm nav i>.r-glyph {width:min(86cqw,114cqh);border-radius:35%}
+ #hud .realm nav i>.r-glyph {width:min(86cqw,114cqh)}
 }
+
+/* Atlasın koyu hücre kenarlarını değil, simgenin siluetini taşı. */
+#hud .realm nav .r-glyph {clip-path:polygon(26% 28%,49% 1%,55% 1%,73% 26%,76% 80%,64% 97%,40% 97%,23% 77%)}
+#hud .realm nav .k11h-nav-canta .r-glyph {clip-path:polygon(18% 41%,24% 5%,74% 4%,88% 82%,64% 97%,18% 89%,11% 71%)}
+#hud .realm nav .k11h-nav-ansiklopedi .r-glyph {clip-path:polygon(11% 8%,87% 8%,91% 87%,52% 94%,9% 88%)}
+#hud .realm nav .k11h-nav-gorev .r-glyph {clip-path:polygon(7% 72%,73% 1%,92% 12%,88% 38%,63% 51%,72% 72%,68% 88%,47% 73%,27% 99%,12% 92%)}
+#hud .realm nav .k11h-nav-klan .r-glyph {clip-path:polygon(5% 5%,94% 5%,82% 33%,78% 65%,94% 95%,59% 84%,50% 99%,27% 81%,6% 96%,22% 65%,18% 26%)}
+#hud .realm nav .k11h-nav-kervan .r-glyph {clip-path:polygon(9% 53%,12% 14%,66% 14%,70% 35%,83% 35%,97% 81%,85% 100%,8% 100%)}
+#hud .realm[data-irk=ocak] nav .k11h-nav-gorev .r-glyph {clip-path:polygon(15% 72%,25% 13%,82% 10%,85% 27%,73% 37%,68% 94%,12% 85%)}
+#hud .realm[data-irk=ocak] nav .k11h-nav-kervan .r-glyph {clip-path:polygon(9% 81%,16% 47%,36% 29%,36% 12%,63% 17%,88% 10%,92% 89%,29% 96%)}
+#hud .realm .r-wallet .r-value i {clip-path:circle(42%)}
+#hud .realm .r-wallet .r-shortcut[data-a=mail] i {clip-path:inset(13% 0)}
+#hud .realm .r-wallet .r-shortcut[data-a=achs] i {clip-path:polygon(2% 6%,97% 6%,92% 49%,60% 71%,72% 98%,27% 98%,37% 70%,8% 46%)}
 
 /* 03/04 yaldız şeritleri, yazı ve tıklama alanından bağımsızdır. */
 #hud .realm :is(.r-crown,.r-rim) {
@@ -417,6 +425,9 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 }
 #hud .realm .k11h-savas:active b {opacity:0}
 #hud .realm .k11h-savas span {position:relative}
+/* Kabartmayı birleşim taşlarıyla sınırla. Ana çerçevenin metalleri görünür kalır. */
+#hud .realm .r-city :is(.r-crown,.r-rim) {mask-image:linear-gradient(90deg,transparent 14%,black 18% 85%,transparent 89%)}
+#hud .realm .k11h-savas :is(.r-crown,.r-rim) {mask-image:linear-gradient(90deg,transparent 46%,black 49% 59%,transparent 64%)}
 /* Işığın üst dökümden mineye geçişi. */
 #hud .realm .k11h-savas .r-glaze {
  position:absolute;pointer-events:none;inset:23% 21% 40% 24%;
@@ -433,13 +444,6 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 
 /* Mine ve yazı ölçekleri iki isimliğin kendi oyma boşluğunu izler. */
 @container realm (width >= 1910px) and (height > 580px) {
- #hud .realm .r-city::before {
-  content:"";position:absolute;inset:25% 18.5% 33% 18%;pointer-events:none;
-  background:linear-gradient(90deg,transparent,#172537 12%,#19283a 56%,#142234 90%,transparent)
- }
- #hud .realm[data-irk=ocak] .r-city::before {
-  inset:27% 16.5% 31% 17%;background:linear-gradient(90deg,transparent,#3b0a0c 16%,#570c12 53%,#36090a 88%,transparent)
- }
  #hud .realm .r-city button>span {text-shadow:0 .07cqw .11cqw black;filter:drop-shadow(0 0 .04cqw #1b0c04);color:#dbc499;transform:translate(-0.220588cqw,-0.312500cqw) scale(0.9500,1.0000);-webkit-text-stroke:0.013235cqw}
  #hud .realm[data-irk=ocak] .r-city button>span {color:#edc584;transform:translate(0.036765cqw,-0.073529cqw) scale(0.9340,1.0600);-webkit-text-stroke:0.008824cqw}
  #hud .realm .r-city em {font-size:.58cqw;right:2.1%;top:7%}
@@ -458,11 +462,18 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  #hud .realm .r-wallet .r-value i {margin-right:.04cqw}
  #hud .realm[data-irk=ocak] .r-wallet {padding:.52cqw .74cqw 0 .83cqw;grid-template-columns:205fr 200fr 154fr}
  #hud .realm[data-irk=ocak] .r-wallet .r-value {padding-bottom:0;padding-top:.09cqw;font:500 .771cqw/1 var(--letter);letter-spacing:normal;color:#e5dcc9}
+ /* Alt sıradaki üç yuvayı ortak oyma şeridin üzerinde hizala. */
+ #hud .realm .r-wallet::before {
+  content:"";position:absolute;inset:54% 8% 7%;pointer-events:none;
+  background:var(--r-liste_satiri_v10_9slice) center/115% 180% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 3% 97%,transparent)
+ }
  #hud .realm .r-wallet .r-shortcut {
   position:absolute;top:58.6%;height:29%;gap:.326cqw;padding:0;
-  font:400 .778cqw/1 var(--letter);color:#ddcfb2;background:linear-gradient(#263744,#101921);
+  font:400 .778cqw/1 var(--letter);color:#ddcfb2;
+  background:var(--r-liste_satiri_v10_9slice) center/115% 149% no-repeat;
   border:.1cqw solid #42505c;border-radius:.07cqw;
-  box-shadow:0 0 0 .1cqw #080a0e,0 0 0 .21cqw #12171c,inset 0 0 .18cqw #090a0b
+  box-shadow:0 0 0 .09cqw #080a0e,inset 0 .06cqw .11cqw #a8c2dc40
  }
  #hud .realm[data-irk=ocak] .r-wallet .r-shortcut {
   height:30.7%;border:0;top:58%;isolation:isolate;box-shadow:none;
@@ -471,19 +482,14 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  }
  #hud .realm[data-irk=ocak] .r-wallet .r-shortcut::before {
   content:"";position:absolute;inset:.08cqw;clip-path:inherit;z-index:-1;
-  background:linear-gradient(#322a23,#17130f);box-shadow:inset 0 0 0 .09cqw #120e0b,inset 0 0 0 .16cqw #453d31,inset 0 0 .27cqw #000
+  background:var(--r-liste_satiri_v10_9slice) center/115% 150% no-repeat;
+  box-shadow:inset 0 0 0 .09cqw #120e0b,inset 0 0 0 .16cqw #453d31,inset 0 0 .27cqw #000
  }
  #hud .realm .r-wallet .r-shortcut i {width:1.47cqw;height:1.47cqw}
  #hud .realm .r-wallet .r-shortcut[data-a=mail] {left:12.2%;width:21.35%}
  #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:35.86%;width:27.35%}
  #hud .realm .r-wallet .r-shortcut[data-a=settings] {left:65.65%;width:22%}
  #hud .realm .r-wallet .r-shortcut em {font-size:max(11px,.5cqw);top:0;right:0;min-width:1.2em;line-height:1.12;border-radius:50%;background:#812318;color:#fff5d4;box-shadow:0 0 0 1px #ca9955}
- #hud .realm .r-wallet::before {
-  content:"";position:absolute;inset:55% 8% 8%;background:linear-gradient(90deg,transparent,#10171e 3% 97%,transparent);pointer-events:none
- }
- #hud .realm[data-irk=ocak] .r-wallet::before {
-  background:linear-gradient(90deg,transparent,#171310 3% 97%,transparent)
- }
  #hud .realm .r-wallet .r-shortcut span {transform:translateY(.01cqw)}
  #hud .realm .r-wallet .r-shortcut em {top:-.14cqw;right:-.04cqw;pointer-events:none}
  #hud .realm[data-irk=ocak] .r-wallet .r-shortcut em {top:.09cqw;right:.22cqw}
@@ -527,10 +533,10 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  @container chat (width >= 560px) {
   html.k11 #game #chatbar .cb-msgs {
    background:linear-gradient(90deg,#0505049c,#05040357 65%,transparent)!important;
-   padding-top:1.1%!important;inset-inline:3% 6%!important
+   padding-top:1.1%!important;inset-inline:2.85% 6%!important
   }
   html.k11 #game #chatbar .cb-msgs>.cl {
-   font:400 3.76cqw/1.22 "K11 Sans",Arial,sans-serif!important;
+   font:400 3.78cqw/1.21 Arial,sans-serif!important;
    -webkit-text-stroke:0!important;
    min-height:0!important;height:auto!important;
    color:#fffaf2!important;text-shadow:0 1px 2px #000!important
@@ -554,7 +560,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  box-shadow:0 2px 2px #020204a1,inset 0 2px 4px #0006
 }
 #hud .realm[data-irk=ocak] .r-identity::before {
- inset:14.2% 12.4% 67.5% 31.9%;clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%,4% 50%);
+ inset:14.2% 11.5% 65.4% 29.6%;clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%,4% 50%);
  background:linear-gradient(180deg,#af9570,#431312 8%,transparent 42%,#300708 93%,#927864),
    linear-gradient(90deg,#281213,#64201c 32%,#2c0d0d 98%);
  border:0
@@ -594,7 +600,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
   content:"";position:absolute;inset:0;pointer-events:none;
   background:var(--r-karakter_karti) center/100% 100% no-repeat;clip-path:inset(0 67% 16% 0)
  }
- #hud .realm[data-irk=ocak] .r-identity::after {height:125%;clip-path:inset(0 68% 36% 0)}
+ #hud .realm[data-irk=ocak] .r-identity::after {height:125%;clip-path:ellipse(16.9% 33.8% at 17.7% 37.5%)}
  #hud .realm .r-identity .r-face {box-shadow:none;left:3.55%;top:8.25%;height:73%;width:27.25%;border-radius:0}
  #hud .realm[data-irk=ocak] .r-identity .r-face {left:5.5%;top:14%;width:24.7%;height:62%;border-radius:50%}
  #hud .realm[data-irk=sancak] .r-identity .r-face.warrior-f img.v15por {transform-origin:63% 5%}
@@ -609,7 +615,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  }
  #hud .realm .r-exp {left:10.55%;top:86.2%;width:85.5%;height:5.8%}
  #hud .realm[data-irk=ocak] .r-exp {left:43.5%;top:71.13%;height:4.3%;width:50.6%}
- #hud .realm[data-irk=ocak] .r-profile .r-identity strong {top:16.9%;font-size:1.16cqw}
+ #hud .realm[data-irk=ocak] .r-profile .r-identity strong {top:17.6%;font-size:1.16cqw}
 }
 @container realm (max-width:1909px) or (max-height:580px) {
  #hud .realm .r-identity::before {display:none}
