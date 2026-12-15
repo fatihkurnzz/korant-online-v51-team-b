@@ -166,19 +166,19 @@ function ciz() {
     layer.dataset.scene = n;
     layer.innerHTML = `
     ${showWolf ? `<img class="p26o-kurt${r4Url('vahran:izci') ? ' grove-scout' : ''}" src="${patikaKurdu()}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
-    ${yashkaUrl() ? `<img class="p26o-yashka${r4Url('vahran:yashka') ? ' grove-sage' : ''}" src="${yashkaUrl()}" alt="" draggable="false">` : ''}
+    ${n === 3 ? `<figure class="grove-trophy"><img src="${r4Url('yaratik:kul_kurdu') || url('kurt_bekleme')}" alt="" draggable="false"><figcaption>Kül Kurdu · Yenildi</figcaption></figure>` : yashkaUrl() ? `<img class="p26o-yashka${r4Url('vahran:yashka') ? ' grove-sage' : ''}" src="${yashkaUrl()}" alt="" draggable="false">` : ''}
     <div class="grove-dialog"></div>`;
   }
   layer.querySelector('.grove-dialog').innerHTML = `
     <header class="grove-head">
       ${satir && O.i > 0 && !O.onay ? '<button data-o="prev">‹ Geri</button>' : ''}
-      <strong>Öğretici · ${esc(ORMAN.name)}</strong>
+      <strong>Öğretici · ${n === 3 ? 'İlk ganimet ve yemin' : esc(ORMAN.name)}</strong>
       <span>Adım ${step}/${TUT_STEPS.length}</span>
       <button class="grove-skip" data-o="skip" ${O.onay ? 'disabled' : ''} aria-label="Öğreticiyi atla">Atla ›</button>
     </header>
-    ${n === 3 ? ganimet() : ''}
     <div class="p26o-dlg" aria-live="polite">
-      <div class="p26o-ad"><b>${KIM.ad}</b><span> · ${KIM.unvan}</span></div>
+      ${n === 3 ? ganimet() : ''}
+      <div class="p26o-ad">${n === 3 && yashkaUrl() ? `<img src="${yashkaUrl()}" alt="" draggable="false">` : ''}<b>${KIM.ad}</b><span> · ${KIM.unvan}</span></div>
       ${dlg}
     </div>`;
 }
@@ -188,7 +188,7 @@ function ganimet() {
   const ch = [ak ? `<span class="p26o-gch">${ri('akce')}<b>+${fmt(ak)}</b><small>Akçe</small></span>` : '',
     p && (S.lvl | 0) > p.lvl ? `<span class="p26o-gch"><b>Sv. ${S.lvl | 0}</b><small>Seviye atladın</small></span>` : '',
     ...yeni.map(it => `<span class="p26o-gch">${ico(it)}<small>${esc(itemBase(it.b)?.name || 'Eşya')}</small></span>`)].join('');
-  return `<div class="p26o-gan"><small>İlk ganimet</small><b>Kül Kurdu yenildi</b>${ch ? `<div class="p26o-gl">${ch}</div>` : '<p>Ganimetin çantana girdi.</p>'}</div>`;
+  return `<div class="p26o-gan"><small>İlk ganimet</small>${ch ? `<div class="p26o-gl">${ch}</div>` : '<p>Ganimetin çantana girdi.</p>'}</div>`;
 }
 async function tikla(e) {
   const b = e.target.closest('[data-o]'), o = b?.dataset.o;
