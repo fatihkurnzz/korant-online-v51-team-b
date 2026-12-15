@@ -221,16 +221,15 @@
 @layer astra {
  @container dial (width >= 1220px) and (height >= 760px) {
   #game #win[data-scr=ayarlar]>.frame:has(.ae-read) {
-   overflow:visible!important;top:9.94cqh!important;bottom:17.72cqh!important;padding-bottom:1cqh!important;
+   padding-bottom:1.6cqh!important;
    grid-template-rows:8.56cqh minmax(0,1fr)!important
   }
   #game #win[data-scr=ayarlar] .ae-read {padding:2.86cqh 1.85cqw;margin:0 1.88cqw 1.8cqh;gap:0}
   #game #win[data-scr=ayarlar] .ae-read .row {min-height:6.85cqh!important}
   #game #win[data-scr=ayarlar] .ae-sample {
-   position:absolute;inset:auto 8.9% -13.36cqh;min-height:9.78cqh;margin:0;
+   min-height:9.78cqh;margin:1.4cqh 1.88cqw;
    padding:.5cqh 1.1cqw;pointer-events:none
   }
-  #game #win[data-scr=ayarlar]>.frame:has(.ae-read) #page {position:static!important}
  }
 }
 
@@ -374,5 +373,27 @@
   #game #win[data-scr=ayarlar] .ay-ses .row {padding-block:4px!important}
   #game #win[data-scr=ayarlar] .ay-ses .aysl {gap:4px}
   #game #win[data-scr=ayarlar] .aypage .ayopts.two .ayopt {padding:6px!important;gap:3px!important}
+ }
+}
+
+@layer astra {
+ /* İki seçenek geniş ekranda yan yana, kısa ekranda doğal akışta kalır. */
+ #game #win[data-scr=ayarlar] .aypage.ay-dil {
+  max-width:68em;margin-inline:auto!important;text-align:center;
+  padding:clamp(3px,1.8cqh,22px) 1.2cqw!important
+ }
+ #game #win[data-scr=ayarlar] .ay-dil .ayopts.two .ayopt.lg {
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  min-height:clamp(72px,24cqh,280px)!important;
+  background-position:center!important
+ }
+ #game #win[data-scr=ayarlar] .ay-dil .ayopt.lg b {
+  color:var(--accent)!important;font:700 clamp(15px,1.75cqw,34px)/1.12 var(--letter)!important
+ }
+ #game #win[data-scr=ayarlar] .ay-dil .ayopt.lg small {font-size:var(--help)!important}
+ #game #win[data-scr=ayarlar] .ay-dil .hint {margin-block:2cqh!important;padding:1.4cqh 1em!important}
+ #game #win[data-scr=ayarlar] .ay-dil p.mut {
+  max-width:58em;margin:.6em auto!important;text-wrap:balance;
+  line-height:1.32!important;font-size:max(12px,1.05cqw)!important
  }
 }
