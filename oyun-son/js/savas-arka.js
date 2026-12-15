@@ -154,6 +154,15 @@ function tex(n, onLoad) {
   if (n === 'orman' || isSah(n)) { // P26 K4 / P29: tek resim; gölgelendirici ikişer üst üste resim bekler (en/boy 1824x862): kaplayacak gibi iki yarıya çiz
     const dz = n !== 'orman', ky = dz ? (Object.values(BGS).find(b => b[0] === n)?.[3] ?? SAH_KIRP) : 0.6;
     Promise.resolve(dz ? sahUrl(n) : OZEL_BG.yukle?.()).then(url => new Promise((ok, no) => { if (!url) return no(); const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = url; })).then(im => {
+      if (!dz) {
+        // Koru tek katmanlı. Doğal dokuyu ikinci kez kesmeden ekran oranına uyarla.
+        t.image = im;
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = THREE.MirroredRepeatWrapping;
+        t.needsUpdate = true;
+        t.userData.wait.splice(0).forEach(cb => cb(t));
+        return;
+      }
       const c = document.createElement('canvas'), W = 1824, H = 862; c.width = W; c.height = H * 2;
       const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k, x = (W - w) / 2, y = (H - h) * ky;
       // P31-G3: ky > 1 iken resim yukarı kayar; altta kalan boşluk resmin alt kenarına göre aynalanmış zeminle dolar
@@ -175,7 +184,13 @@ function tex(n, onLoad) {
 export function preloadBg(kind, seed, mode, faction) { const id = pickBg(kind, seed, mode, faction); tex(BGS[id][0], () => { }); } // 23 Kas: mod/halk
 
 const VERT = `varying vec3 vW;
-void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+void main(){ vec4 w = modelMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * viewMatrix * w;
+  #ifdef GROVE
+    vW = gl_Position.xyw;
+  #else
+    vW = w.xyz;
+  #endif
+}`;
 // Ton eşleme tersi: sahne ACES ile ton eşlenir (engine3d); resim ekranda kendi renginde görünsün diye boya önce ACES'in
 // tersinden geçirilir (ışıma eşiğinin altında tutulur: resim parlamaz).
 const FRAG = `uniform sampler2D map; uniform mat4 pView; uniform mat4 pProj; uniform vec2 sc; uniform float half_, ready, expo; uniform vec3 base;
@@ -193,10 +208,17 @@ vec3 invAces(vec3 y){
   return max(inverse(I) * v, 0.0) * 0.6 / expo;
 }
 void main(){
-  vec4 p = pProj * pView * vec4(vW, 1.0);
-  vec2 n = p.xy / max(p.w, 1e-4);
+  #ifdef GROVE
+    // Tek düzlemli Vahran görünümü konuşma ile aynı kadrajı korur.
+    vec2 n = vW.xy / max(vW.z, 1e-4);
+  #else
+    vec4 p = pProj * pView * vec4(vW, 1.0);
+    vec2 n = p.xy / max(p.w, 1e-4);
+  #endif
   vec2 uv = vec2(0.5 + 0.5 * n.x * sc.x, clamp(0.5 + 0.5 * n.y * sc.y, 0.002, 0.998));
-  uv.y = uv.y * 0.5 + (half_ > 0.5 ? 0.0 : 0.5);
+  #ifndef GROVE
+    uv.y = uv.y * 0.5 + (half_ > 0.5 ? 0.0 : 0.5);
+  #endif
   vec3 col = mix(base, texture2D(map, uv).rgb, ready);
   #ifdef NOBET
     // Mabet ve kristal aynı projektöre bağlıdır. Kamera döndüğünde kaide yerinde kalır.
@@ -222,7 +244,7 @@ export function buildBackdrop(group, id) {
     half_: { value: B[1] }, ready: { value: 0 }, expo: { value: 1 }, base: { value: base },
   };
   const watch = id === 'nobet';
-  const mat = new THREE.ShaderMaterial({ defines: watch ? { NOBET: 1 } : {}, uniforms: U, vertexShader: VERT, fragmentShader: FRAG, fog: false, depthWrite: true });
+  const mat = new THREE.ShaderMaterial({ defines: watch ? { NOBET: 1 } : id === 'orman' ? { GROVE: 1 } : {}, uniforms: U, vertexShader: VERT, fragmentShader: FRAG, fog: false, depthWrite: true });
   mat.userData.U = U; mats.add(mat); mat.addEventListener('dispose', () => mats.delete(mat));
   if (watch) {
     const crystal = new THREE.TextureLoader().load(r4Url(kristal));
@@ -231,7 +253,7 @@ export function buildBackdrop(group, id) {
     U.glow = { value: 0 };
     mat.addEventListener('dispose', () => crystal.dispose());
   }
-  const IMG_A = 1824 / 862;
+  const IMG_A = id === 'orman' ? 16 / 9 : 1824 / 862;
   const geoms = [];
   const root = new THREE.Group();
   // Projektörün en/boy oranı canlı kameranınkidir (ekran dönünce/değişince resim yine ekranı kaplar: kenarlar kırpılır)

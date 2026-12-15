@@ -16,7 +16,9 @@ import { ASTRA } from './astra-dizin.js';
 const yeni = new Set(ASTRA.v.map(([k])=>k));
 for (const d of Object.values(R4.p)) d.v = d.v.filter(([k])=>!yeni.has(k));
 R4.p.astra = ASTRA;
-const istegeBagli = { ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
+// R027 · Sahnede büyük gösterilen Yashka ve izci için kırpılmamış REV04 kaynakları.
+const vahran = {"u": "img/r4/vahran.bin?v=9f0787c5cb", "n": 668314, "h": "9f0787c5cb5726505eaf5d69a7323dfd5c4863504254f53ce6bf1d41cc143e0b", "v": [["vahran:vadi", 0, 509666], ["vahran:yashka", 509666, 80180], ["vahran:izci", 589846, 78468]]};
+const istegeBagli = { vahran, ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
 Object.assign(R4.p, istegeBagli);
 // Kit, ayrı bir kaynak sınıfı. Aynı boyut, bütünlük ve geri alma kuralları.
 R4.p.kit = {

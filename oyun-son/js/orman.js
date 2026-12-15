@@ -21,9 +21,9 @@ import { ACT, hud, hooks, esc, toast, run, closeWin, closeModal, ico, fmt } from
 import { ri } from './icons.js';
 import { TUT_STEPS, tutActive } from '../shared/meta.js';
 import { itemBase } from '../shared/items.js';
-import { r4Url } from './rev04.js';
+import { r4Url, r4Hazir } from './rev04.js';
 import { YARATIK, ozelPaket } from './yaratik2d.js';
-import { OZEL_BG, sahUrl } from './savas-arka.js';
+import { OZEL_BG } from './savas-arka.js';
 
 // İzci tarafa göre (eski metinlerde geçer; ui-kalicilik.js ORMAN.name kullanır)
 export const ORMAN = { name: 'Kemikli Koru', get scout() { return S?.faction === 'sancak' ? 'İzci Corin' : 'İzci Thrak'; } };
@@ -53,25 +53,27 @@ let PK = null, PKP = null;
 const paketYukle = () => (PKP ||= import('./p26-orman-png.js').then(m => (PK = m.default)).catch(() => { PKP = null; return null; }));
 const url = k => (PK?.[k] ? 'data:image/webp;base64,' + PK[k] : '');
 // SON (B-23): Şaman Yashka her yerde tek kimlik — Kragmir'in yaşlı ork kadın şamanı (gorsel-png 'yashka', diyalog/çarşı ile aynı).
-let YG = null; const yashkaYukle = () => gorselYukle().then(m => (YG = m)).catch(() => null);
-const yashkaUrl = () => YG?.url('yashka') || '';
+let YG = null;
+const yashkaUrl = () => r4Url('vahran:yashka') || YG?.url('yashka') || '';
+const yashkaYukle = async () => {
+  if (!await r4Hazir('vahran:yashka')) YG = await gorselYukle().catch(() => null);
+  return resimHazir(yashkaUrl());
+};
+// R027'de patikadaki zırhlı izci ve dövüşteki Kül Kurdu ayrı pozlardır.
+const patikaKurdu = () => r4Url('vahran:izci') || r4Url('yaratik:kul_kurdu') || url('kurt_bekleme');
 const resimHazir = src => new Promise(ok => { if (!src) return ok(); const im = new Image(); im.onload = im.onerror = () => ok(); im.src = src; if (im.decode) im.decode().then(ok, ok); });
 
 // ---------- Öğretici savaşının görünümü (Kül Kurdu, orman arka planı) ----------
 const OZ = { on: false, eski: null, mo: null };
 // İlk savaşa geçerken ışık ve zemin sabit kalır. Bağlantı koparsa yerel orman kullanılır.
-let zemin;
-function koruZemini() {
-  if (!zemin) {
-    const src = sahUrl('sah:savas_vahran_ovasi');
-    const im = new Image();
-    im.src = src;
-    zemin = im.decode().then(() => src).catch(() => {
-      zemin = null;
-      return paketYukle().then(() => url('bg'));
-    });
+async function koruZemini() {
+  const src = await r4Hazir('vahran:vadi');
+  if (src) {
+    await resimHazir(src);
+    return src;
   }
-  return zemin;
+  await paketYukle();
+  return url('bg');
 }
 OZEL_BG.yukle = koruZemini;
 // Görünen ad: savaş ve VS ekranındaki "Küçük Bandikut" metinleri yalnız istemcide "Kül Kurdu" olur (shared ad değişmez)
@@ -125,7 +127,7 @@ function kur() {
   }
   if (!O.on) { O.on = true; O.i = 0; O.onay = false; O.sig = ''; }
   if (TUT_STEPS[S.tut.s] === 'story') O.w0 = wins();
-  Promise.all([koruZemini(), yashkaYukle().then(() => resimHazir(yashkaUrl())), paketYukle()]).then(([bg]) => {
+  Promise.all([koruZemini(), yashkaYukle(), r4Hazir('vahran:izci').then(resimHazir), paketYukle()]).then(([bg]) => {
     if (!O.on || !O.el) return;
     if (!O.el.classList.contains('yukleniyor')) return ciz(); // savaştan dönüş: sahne hazır
     O.el.classList.remove('yukleniyor'); O.sig = '';
@@ -146,18 +148,25 @@ function ciz() {
   const dlg = O.onay
     ? `<div class="p26o-onay"><p>Atlarsan öğretici bir daha açılmaz; bitirme hediyesi yine de çantana eklenir.</p><div class="p26o-onb"><button class="btn sm" data-o="skipYes">Evet, atla</button><button class="btn sm green" data-o="skipNo">Devam et</button></div></div>`
     : `<p class="p26o-txt">${esc(metin)}</p>${satir ? `<small class="p26o-say">${O.i + 1} / ${satir.length}</small>` : ''}<button class="p26o-ileri" data-o="next" ${O.mesgul ? 'disabled' : ''}><span>${ileri}</span><i aria-hidden="true">›</i></button>`;
-  const showWolf = n === 2 || (n === 1 && O.i >= 2);
+  const showWolf = n === 1 || n === 2;
   const step = S.tut.s + 1;
-  O.el.querySelector('.p26o-ic').innerHTML = `
+  const layer = O.el.querySelector('.p26o-ic');
+  // Replik ilerlerken karakteri söküp giriş animasyonunu yeniden başlatma.
+  if (layer.dataset.scene !== String(n)) {
+    layer.dataset.scene = n;
+    layer.innerHTML = `
+    ${showWolf ? `<img class="p26o-kurt${r4Url('vahran:izci') ? ' grove-scout' : ''}" src="${patikaKurdu()}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
+    ${yashkaUrl() ? `<img class="p26o-yashka${r4Url('vahran:yashka') ? ' grove-sage' : ''}" src="${yashkaUrl()}" alt="" draggable="false">` : ''}
+    <div class="grove-dialog"></div>`;
+  }
+  layer.querySelector('.grove-dialog').innerHTML = `
     <header class="grove-head">
       ${satir && O.i > 0 && !O.onay ? '<button data-o="prev">‹ Geri</button>' : ''}
-      <strong>Öğretici · ${ORMAN.name}</strong>
+      <strong>Öğretici · Vahran Ormanı</strong>
       <span>Adım ${step}/${TUT_STEPS.length}</span>
       <button class="grove-skip" data-o="skip" ${O.onay ? 'disabled' : ''} aria-label="Öğreticiyi atla">Atla ›</button>
     </header>
-    ${showWolf ? `<img class="p26o-kurt" src="${r4Url('yaratik:kul_kurdu') || url('kurt_bekleme')}" alt="${KURT_AD}" draggable="false"><b class="p26o-kurtad">${KURT_AD}</b>` : ''}
     ${n === 3 ? ganimet() : ''}
-    ${yashkaUrl() ? `<img class="p26o-yashka" src="${yashkaUrl()}" alt="" draggable="false">` : ''}
     <div class="p26o-dlg" aria-live="polite">
       <div class="p26o-ad"><b>${KIM.ad}</b><span> · ${KIM.unvan}</span></div>
       ${dlg}

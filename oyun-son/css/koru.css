@@ -203,3 +203,93 @@
   #game #p26orman .p26o-ic .p26o-ileri {min-height:7.3cqh!important}
  }
 }
+
+/* Vahran'da figürlerin tabanı diyalog çerçevesini izler. */
+@layer astra {
+ #game #p26orman .p26o-ic {
+  --opening:calc(100cqh - var(--grove-end) - var(--grove-bar) - var(--sat,0px));
+  --sage-size:min(46cqw,calc(var(--opening) * 1.17967));
+  --wolf-size:min(29cqw,calc(var(--opening) * .63521))
+ }
+ #game #p26orman .p26o-ic .grove-sage {
+  inset:calc(var(--grove-bar) + var(--sat,0px) + var(--opening)*.1579) auto auto calc(27.1875% - var(--sage-size)*.5)!important;
+  width:var(--sage-size)!important;height:var(--sage-size)!important;
+  animation:none!important;filter:drop-shadow(0 .3cqh .45cqh #140c0560)!important
+ }
+ #game #p26orman .p26o-ic .grove-scout {
+  inset:auto auto calc(var(--grove-end) - var(--wolf-size)*.0600) calc(74.0625% - var(--wolf-size)*.5)!important;
+  width:var(--wolf-size)!important;height:var(--wolf-size)!important;
+  filter:drop-shadow(0 .24cqh .4cqh #100a0855)!important
+ }
+ #game #p26orman .grove-head {
+  background:#161620 var(--r-tooltip_cerceve_v10_9slice,none) center/140% 195% no-repeat;
+  border-block:2px ridge #c69b50
+ }
+ #game #p26orman .p26o-ic .p26o-dlg {
+  background:#c6b5b3 var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#1e1d25,#0c0d12)) center/137% 171% no-repeat!important;
+  background-blend-mode:multiply!important
+ }
+ #game #p26orman .p26o-ic .p26o-dlg :is(.p26o-ileri,[data-o=skipNo]) {
+  background:#996731 var(--r-buton_kusan_altin_v9_9slice,none) center/106% 132% no-repeat!important;
+  text-shadow:0 1px 1px #110801,0 0 4px #100703!important
+ }
+ #game #p26orman .grove-head button {
+  background:#111419 var(--r-buton_ikincil_v9_9slice,none) center/112% 132% no-repeat!important
+ }
+ #game #p26orman .grove-light {background:none}
+ #game #p26orman .grove-light i {top:62%;left:49%}
+ #game #p26orman .grove-light i+i {left:39%}
+ @container (min-height:560px) and (min-width:980px) {
+  #game #p26orman .p26o-ic {--grove-font:clamp(14px,1.2cqw,30px)}
+  #game #p26orman .p26o-ic .p26o-dlg {border-radius:1cqh!important;padding:2.7cqh 2cqw!important;inset-inline:calc(6.19% + var(--sal,0px)) calc(6.19% + var(--sar,0px))!important}
+  #game #p26orman .p26o-ic .p26o-ad b {font-size:1.17em}
+  #game #p26orman .p26o-ic .p26o-txt {font-size:.91em!important;line-height:1.36!important}
+ }
+ @container (height < 445px) {
+  #game #p26orman .grove-head button {padding-inline:.6em!important;min-width:55px!important}
+  #game #p26orman .grove-head strong {font-size:1.04em}
+ }
+}
+
+@layer astra {
+ #game #battleUI.grove-fight #bvig {background:none!important}
+ #game #battleUI.grove-fight #bvig::after {content:none!important}
+}
+
+@layer astra {
+ @container lesson (min-width:980px) and (min-height:560px) {
+  #game #battleUI.grove-fight :is(#ystat,#btgt:not([hidden])) {
+   top:calc(var(--sat,0px) + 1.65cqh)!important;height:10.55cqh!important;
+   border:2px ridge #bc9b62!important;border-radius:.55cqh!important;
+   background:#141524 var(--r-liste_satiri_v10_9slice,none) center/117% 201% no-repeat!important;
+   box-shadow:inset 0 0 0 2px #06070b,0 .2cqh .5cqh #090701!important
+  }
+  #game #battleUI.grove-fight #ystat {left:calc(var(--sal,0px) + 1.1875cqw)!important;width:28.125cqw!important}
+  #game #battleUI.grove-fight #ystat::before,
+  #game #battleUI.grove-fight #ystat::after {content:none!important}
+  #game #battleUI.grove-fight #ystat .ybars {left:22%!important;width:74%!important;height:88%!important;top:5%!important}
+  #game #battleUI.grove-fight #ystat .yb {width:100%!important;border:1px solid #7e6748!important;border-radius:1px!important;overflow:hidden!important;background:#14100d!important}
+  #game #battleUI.grove-fight #ystat .yb.hp i {background:linear-gradient(#508947,#28582f)!important}
+  #game #battleUI.grove-fight #ystat .yb.mp i {background:linear-gradient(#346fb2,#153f79)!important}
+  #game #battleUI.grove-fight #ystat .yport {
+   position:absolute!important;inset:50% auto auto 1.6%!important;transform:translateY(-50%)!important;
+   width:8.55cqh!important;height:8.55cqh!important
+  }
+  #game #battleUI.grove-fight #btgt:not([hidden]) {right:calc(var(--sar,0px) + 6.125cqw)!important;width:27.625cqw!important;padding-inline:1cqw .6cqw!important}
+  #game #battleUI.grove-fight #btgt .bt-port {width:8.6cqh!important;height:8.6cqh!important;border-radius:5%!important}
+  #game #battleUI.grove-fight #btgt .bt-bar {height:2.25cqh!important}
+  #game #battleUI.grove-fight #bwave {
+   top:calc(var(--sat,0px) + 2.25cqh)!important;width:22.5cqw!important;height:max(40px,4.7cqh)!important;
+   background:#101322 var(--r-tooltip_cerceve_v10_9slice,none) center/136% 190% no-repeat!important;
+   border-radius:5em!important;border:2px ridge #b59657!important
+  }
+  #game #battleUI.grove-fight #bwave .bw-big {font-size:max(13px,1.13cqw)!important}
+  #game #battleUI.grove-fight #skills {
+   height:10cqh!important;bottom:calc(var(--sab,0px) + 1.55cqh)!important;
+   background:#121424 var(--r-tooltip_cerceve_v10_9slice,none) center/140% 149% no-repeat!important;
+   padding:1.3cqh .75cqw!important
+  }
+  #game #battleUI.grove-fight #skills .skill {height:100%!important;font-size:max(11px,1.02cqw)!important}
+  #game #battleUI.grove-fight #skills .skill.basic {background:#73552a var(--r-buton_kusan_altin_v9_9slice,none) center/106% 125% no-repeat!important}
+ }
+}
