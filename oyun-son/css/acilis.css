@@ -11,10 +11,10 @@
   width:clamp(168px,18.8cqw,540px)!important;height:max(44px,6.36cqh)!important;
   min-height:44px!important;flex:none!important;margin:0!important;padding:0 1em!important;
   border:2px ridge #edc269!important;border-radius:5px!important;box-shadow:inset 0 0 0 1px #69411b,inset 0 .1em .25em #fff4bb60,0 0 0 2px #2c1d10!important;
-  background:linear-gradient(#ebba61,#d99735 43%,#b87b22 53%,#d99b33)!important;
+  background:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#ebba61,#d99735 43%,#b87b22 53%,#d99b33)) center/112% 148% no-repeat #c88c33!important;
   font:700 clamp(14px,min(1.75cqw,3.3cqh),42px)/1.08 "Source Serif 4",Georgia,serif!important;
   text-transform:uppercase;letter-spacing:.055em;text-shadow:0 1px 1px #ffe783ad!important;
-  color:#251507!important;cursor:pointer;pointer-events:auto!important;
+  color:#1e1206!important;cursor:pointer;pointer-events:auto!important;
   filter:drop-shadow(0 3px 5px #060202);transition:filter .15s ease-out
  }
  html #loading.dawn .dawn-controls button>span {position:static!important;transform:none!important;font:inherit!important;letter-spacing:inherit!important}
@@ -32,22 +32,23 @@
  background:radial-gradient(ellipse 7% 20% at 81% 40%,#ff6b1629,transparent),radial-gradient(ellipse 7% 13% at 21% 48%,#fff3be25,transparent)
 }
 #loading.dawn .dawn-atmosphere::after {
- content:"";position:absolute;inset:75% 0 0;background:linear-gradient(transparent,#0906098c 84%,#090609b0);
+ content:"";position:absolute;inset:84% 6% 1%;background:url(../img/safak-pano.webp) center/100% 100% no-repeat;
+ filter:brightness(.88) drop-shadow(0 -6px 8px #0c0709aa);
 }
 #loading.dawn .dawn-atmosphere {inset:0;overflow:hidden}
 #loading.dawn .dawn-atmosphere i {display:none}
 #loading.dawn .dawn-controls {
  inset:auto var(--sar,0px) max(6px,calc(3.1cqh + var(--sab,0px))) var(--sal,0px);
- display:flex;flex-direction:column;align-items:center;justify-content:end;gap:max(6px,1.9cqh);
+ display:flex;flex-direction:column;align-items:center;justify-content:end;gap:max(5px,1.05cqh);
  font:500 clamp(11px,min(1.18cqw,2.48cqh),32px)/1.15 "K11 Sans",Arial,sans-serif;
  text-align:center;color:#ffebbe;text-shadow:0 1px 3px #000;pointer-events:auto
 }
 .dawn .arrival-progress {
  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:.54em;
  width:clamp(256px,41.5cqw,105cqh);height:max(21px,3.75cqh);border:1px solid #b9995b;border-radius:4px;
- background:linear-gradient(#66553a,#191817 24%,#070607 76%,#877252);
+ background:var(--r-ilerleme_bari_cerceve_v10_9slice,linear-gradient(#66553a,#191817 24%,#070607 76%,#877252)) center/128% 286% no-repeat #141116;
  box-shadow:0 0 0 2px #0b0807,0 3px 7px #000,0 0 1.2em #e3894444;
- font:inherit;text-shadow:0 1px 1px #1e0800,1px 0 2px #170601,-1px 0 2px #231001
+ font:inherit;color:#fffbea;text-shadow:0 1px 2px #150c00,1px 0 2px #170601,-1px 0 2px #231001
 }
 .dawn .arrival-progress b {order:-1;font-variant-numeric:tabular-nums}
 .dawn .arrival-progress b::after {content:" —"}
@@ -84,7 +85,8 @@
  @keyframes dawn-drift {0%,100%{opacity:0}15%{opacity:.94}62%{opacity:.54;transform:translate(2cqw,-17cqh)}100%{transform:translate(-1cqw,-39cqh) scale(.55)}}
 }
 @container dawn (height < 460px){
- #loading.dawn .dawn-controls {bottom:max(5px,var(--sab,0px))}
+ #loading.dawn .dawn-atmosphere::after {inset:auto 2% 2px;height:max(81px,18cqh)}
+ #loading.dawn .dawn-controls {bottom:max(7px,var(--sab,0px))}
  .dawn .arrival-progress {width:52cqw}
 }
 @container dawn (aspect-ratio > 5/2) {
