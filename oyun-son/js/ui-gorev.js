@@ -20,11 +20,11 @@ export function questBoard(o) {
   const ready = total > 0 && o.allDone && !o.allGot;
   const card = q => {
     const n = o.prog(q), ok = o.done(q.id), can = n >= q.need && !ok, st = ok ? 'done' : can ? 'ready' : '';
-    return `<div class="period-row ${st}" data-quest="${esc(q.id)}">
-      <span class="period-count" style="--filled:${progress(n,q.need)}%">${n}/${q.need}</span>
+    return `<div class="period-row ${st}" data-quest="${esc(q.id)}" role="group" aria-label="${esc(q.name)}">
+      <span class="period-count" style="--filled:${progress(n,q.need)}%" role="progressbar" aria-label="${esc(q.name)}" aria-valuemin="0" aria-valuemax="${q.need}" aria-valuenow="${Math.min(q.need,Math.max(0,n))}">${n}/${q.need}</span>
       <div class="period-label"><b>${esc(q.name)}</b>${o.exempt?.(q) ? '<small class="mut">Bu dönem bonusu için gerekli değil</small>' : ''}</div>
       <div class="period-reward">${lootChip(q.reward)}</div>
-      <div class="period-action">${ok ? '<span class="period-got">Alındı</span>' : can ? `<button class="btn green" data-a="${o.claim}" data-id="${q.id}">Ödülü al</button>` : o.go && !o.noGo?.(q) ? `<button class="btn blue" data-a="${o.go}" data-id="${q.id}">Git</button>` : `<span class="period-wait">${q.need - n} kaldı</span>`}</div>
+      <div class="period-action">${ok ? '<span class="period-got">Alındı</span>' : can ? `<button class="btn green" aria-label="${esc(q.name)} · Ödülü al" data-a="${o.claim}" data-id="${q.id}">Ödülü al</button>` : o.go && !o.noGo?.(q) ? `<button class="btn blue" aria-label="${esc(q.name)} · Git" data-a="${o.go}" data-id="${q.id}">Git</button>` : `<span class="period-wait">${q.need - n} kaldı</span>`}</div>
       </div>`;
   };
   return `<div class="period-board">

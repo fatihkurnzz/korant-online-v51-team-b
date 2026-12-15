@@ -63,12 +63,24 @@ function open(d) {
   if (d?.id && MQ_BY[d.id]) V.sel = d.id; else if (tab === 'main') V.sel = mqNext(S)?.id || null;
   old(tab === 'main' ? { tab: 'daily' } : { tab });
   const cfg = cur(); if (!cfg) return;
-  const render = cfg.render; 
+  const render = cfg.render;
   cfg.tab = tab;
   cfg.onTab = t => { if (t === 'main') requestAnimationFrame(() => revealQuest()); };
   cfg.render = t => { nav(); return t === 'main' ? mainHtml() : `<div class="social-room log-page log-${t}">${band(t)}${render(t)}</div>`; };
   redrawNow();
-  requestAnimationFrame(() => revealQuest());
+  requestAnimationFrame(() => {
+    if (cur() !== cfg || cfg.tab !== tab) return;
+    if (tab === 'main') return revealQuest();
+    if (!d?.quest) return;
+    // Aynı görev kimliği farklı dönemlerde bulunabilir. Yalnız açılmış listede ara.
+    const row = Array.from(document.querySelectorAll('#page .period-row[data-quest]'))
+      .find(el => el.dataset.quest === d.quest);
+    if (!row) return;
+    row.setAttribute('aria-current', 'true');
+    row.tabIndex = -1;
+    row.focus({ preventScroll: true });
+    row.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+  });
 }
 // Seçilen görev zaten görünüyorsa dokunulan satır yerinde kalır.
 function revealQuest(top = 0) {

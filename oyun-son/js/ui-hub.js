@@ -485,18 +485,19 @@ ACT.questLog = () => {
 };
 ACT.logReturn = () => ACT.quests({ tab: cur()?.fromTab || 'main' });
 function questLogHtml() {
-  const sec = (t, sub, rows) => rows.length ? `<section class="log-section"><h3>${t}<small>${sub}</small></h3>${rows.join('')}</section>` : '';
-  const row = (a, tab, id, name, cur, need, done, ask = '') => `<button class="log-row ${done ? 'done' : cur >= need ? 'rdy' : ''}" data-a="${a}" data-tab="${tab}" data-id="${id}"><b>${esc(name)}${ask ? `<small>${esc(ask)}</small>` : ''}</b><span class="log-progress"><i style="width:${Math.min(100, 100 * cur / need)}%"></i></span><em>${done ? 'Alındı' : cur >= need ? 'Ödül hazır' : `${fmt(cur)}/${fmt(need)}`}</em></button>`;
+  const sec = (key, t, sub, rows) => `<section class="log-section" data-list-scroll="journal-${key}" aria-label="${t}">
+    <h3>${t}<small>${sub}</small></h3>${rows.join('') || '<p class="log-empty">Bu bölümde açık görev yok.</p>'}</section>`;
+  const row = (a, tab, id, name, cur, need, done, ask = '') => `<button class="log-row ${done ? 'done' : cur >= need ? 'rdy' : ''}" data-a="${a}" data-tab="${tab}" data-id="${id}"><b>${esc(name)}${ask ? `<small>${esc(ask)}</small>` : ''}</b><span class="log-progress" aria-hidden="true"><i style="width:${Math.min(100, 100 * cur / need)}%"></i></span><em>${done ? 'Alındı' : cur >= need ? 'Ödül hazır' : `${fmt(cur)}/${fmt(need)}`}</em></button>`;
   const n = mqNextMain(S);
   const wd = S.weekly?.done || {}, md = S.monthly?.done || {};
   return `<div class="social-room log-index">${[
-    sec('Ana görev', 'Hikâye sırasıyla', n ? [row('mqTrack', 'main', n.id, n.ad, mqProg(S, n), n.need, false, n.acik)] : []),
-    sec('Günlük', '00:00’da yenilenir', QUESTS.map(q => row('qlOpen', 'daily', q.id, q.name, questProgress(S, q), q.need, !!S.daily.qdone?.[q.id]))),
-    sec('Haftalık', 'Pazartesi yenilenir', WEEKLY.filter(q => q.id !== 'daily').map(q => row('qlOpen', 'weekly', q.id, q.name, weeklyProgress(S, q), q.need, !!wd[q.id]))),
-    sec('Aylık', 'Ayın 1’inde yenilenir', MONTHLY.filter(q => q.id !== 'daily').map(q => row('qlOpen', 'monthly', q.id, q.name, monthlyProgress(S, q), q.need, !!md[q.id]))),
+    sec('main', 'Ana görev', 'Hikâye sırasıyla', n ? [row('mqTrack', 'main', n.id, n.ad, mqProg(S, n), n.need, false, n.acik)] : []),
+    sec('daily', 'Günlük', '00:00’da yenilenir', QUESTS.map(q => row('qlOpen', 'daily', q.id, q.name, questProgress(S, q), q.need, !!S.daily.qdone?.[q.id]))),
+    sec('weekly', 'Haftalık', 'Pazartesi yenilenir', WEEKLY.filter(q => q.id !== 'daily').map(q => row('qlOpen', 'weekly', q.id, q.name, weeklyProgress(S, q), q.need, !!wd[q.id]))),
+    sec('monthly', 'Aylık', 'Ayın 1’inde yenilenir', MONTHLY.filter(q => q.id !== 'daily').map(q => row('qlOpen', 'monthly', q.id, q.name, monthlyProgress(S, q), q.need, !!md[q.id]))),
   ].join('')}</div>`;
 }
-ACT.qlOpen = d => ACT.quests({ tab: d.tab });
+ACT.qlOpen = d => ACT.quests({ tab: d.tab, quest: d.id });
 // Mini harita başlığı ve koordinatı (görsel: "Kragmir – Demirçukur (349, 611)"); koordinat yere göre sabit
 const MAP_NAME = { ocak: 'Kragmir – Demirçukur', sancak: 'Elentha – Işık Meydanı' };
 const mapTitle = () => PLACE.cur === 'carsi' ? 'Yemin Pazarı – Ortaçarşı' : PLACE.cur === 'klan' ? `Klan Toprağı – ${S.clanTag?.n || 'Karargâh'}` : MAP_NAME[S.faction] || capitalOf(S.faction);
