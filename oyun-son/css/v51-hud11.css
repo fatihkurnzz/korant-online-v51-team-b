@@ -169,11 +169,12 @@ html.k11[data-sehir2="1"]:is([data-hub2d="sancak"], [data-hub2d="ocak"]) #game #
 #modal .k11-liste { display: grid; gap: 8px; }
 #modal .k11-liste .k11-lb { min-height: 48px; width: 100%; font-size: 15px; }
 
-/* ---- sahne: onaylı v11 başkent resmi olduğu gibi görünür. Gün tonu (p33-ton, çarpma), kenar gölgesi ve üst/alt karartma bu iki
-   sahnede kapalıdır (referans resim zaten alacakaranlık boyalı; karartma referanstan ~%25 koyu gösteriyordu). Çarşı ve klan değişmedi. ---- */
-html.k11[data-sehir2="1"]:is([data-hub2d="sancak"], [data-hub2d="ocak"]) #hub2d::after,
-html.k11[data-sehir2="1"]:is([data-hub2d="sancak"], [data-hub2d="ocak"]) #hub2d .s2-box.s2-foto::after { content: none !important; display: none !important; }
+/* Başkent ve pazarın resimlerinde kenar gölgesi zaten var.
+   Pazarda gün döngüsü sürer, ikinci kez karartma uygulanmaz. */
+html.k11[data-sehir2="1"]:is([data-hub2d="sancak"], [data-hub2d="ocak"], [data-hub2d="carsi"]) #hub2d::after,
+html.k11[data-sehir2="1"]:is([data-hub2d="sancak"], [data-hub2d="ocak"], [data-hub2d="carsi"]) #hub2d .s2-box.s2-foto::after { content: none !important; display: none !important; }
 html.k11[data-sehir2="1"]:is([data-hub2d="sancak"], [data-hub2d="ocak"]) .p33-ton { display: none !important; }
+html.k11[data-sehir2="1"][data-hub2d="carsi"] .p33-ton { opacity: .14; }
 
 /* EN: "Power" Türkçe "Güç"ten uzun → sayıya değmesin */
 html.k11[lang="en"][data-faction] .k11hud .k11t.k11-gucl { --sx: .7; }
