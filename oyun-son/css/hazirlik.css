@@ -54,16 +54,24 @@
   display:grid;grid-template-columns:minmax(0,1fr) 15.2cqw minmax(0,1fr);padding:5.55cqh 4.75cqw 3.67cqh;min-height:0
  }
  #game #win .duel-card {
-  display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;gap:.5em;
+  display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:1.15em;
   min-height:0;min-width:0;padding:2.9cqh 1cqw;text-align:center;align-items:center;
   background:radial-gradient(ellipse at 50% 62%,#172031f5,#111521fc 74%);box-shadow:var(--relief),inset 0 0 1.1em #0504099e;
   border:var(--line) solid #caae71;border-radius:var(--corner)
  }
  #game #win .duel-card.enemy {background:radial-gradient(ellipse at 50% 62%,#32191ffe,#201219fb 74%);border-color:#bf4d42}
  html[data-faction=ocak] #game #win .duel-card.player {background:radial-gradient(ellipse at 50% 62%,#341e20,#21151c 78%)}
- #game #win .duel-art {position:relative;align-self:stretch;display:grid;place-items:center;container:duelArt / size}
+ #game #win .duel-card {position:relative;isolation:isolate}
+ #game #win .duel-card::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.4;
+  border-radius:inherit;background:radial-gradient(ellipse 40% 5% at 50% 76%,#8f75364d,#0000),
+   linear-gradient(115deg,transparent 20%,#ffda8409 40%,transparent 60%);
+  border:1px solid transparent;border-image:var(--v16-vs-taraf-paneli,none) 78 54 60 54 / 2.1cqh 1.1cqw 1.9cqh 1.1cqw stretch
+ }
+ #game #win .duel-card.enemy::before {border-image-source:var(--v16-vs-dusman-paneli,none)}
+ #game #win .duel-art {position:relative;align-self:stretch;display:grid;place-items:center;container:duelArt / size;contain:paint;overflow:clip}
  #game #win .duel-art figure {
-  position:relative;overflow:clip;width:min(96cqw,calc(98cqh * var(--sw) / var(--sh)));aspect-ratio:var(--sw) / var(--sh);margin:0;
+  position:relative;overflow:clip;width:min(96cqw,calc(94cqh * var(--sw) / var(--sh)));aspect-ratio:var(--sw) / var(--sh);margin:0;
   filter:drop-shadow(0 6px 5px #0009);pointer-events:none
  }
  #game #win .duel-art figure :is(img,canvas.hero-tone) {
@@ -80,6 +88,11 @@
   max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;
   transform:none!important;translate:none!important;filter:drop-shadow(0 6px 5px #000b)!important
  }
+ #game #win .duel-id {
+  display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.28em .74em;
+  min-width:0;text-shadow:0 1px 3px #000
+ }
+ #game #win .duel-id .duel-meta {color:#ecdbb8}
  #game #win .duel-name {color:#ffdc96;font:700 var(--large)/1.1 var(--serif);text-transform:uppercase}
  #game #win .enemy .duel-name {color:#ffad98}
  #game #win .duel-meta {font:500 var(--text)/1.1 Arial,sans-serif}
@@ -89,11 +102,20 @@
  #game #win .duel-card .vs2-st>* {font:inherit!important;color:#f6e3be!important}
  #game #win .duel-card .vs2-st b {font-weight:700!important;margin-right:.4em!important}
  #game #win .duel-mid {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3cqh;overflow:auto}
- #game #win .duel-mid>b {font:700 4cqw/1.15 var(--serif)!important;color:#ffe0a7!important;text-shadow:0 0 6px #6b3200,0 3px 6px black}
+ #game #win .duel-mid>b {
+  display:grid;place-items:center;min-width:1.9em;
+  background:radial-gradient(ellipse,#0f090bd1,transparent 72%);font:700 4cqw/1.15 var(--serif)!important;color:#ffe0a7!important;text-shadow:0 0 6px #6b3200,0 3px 6px black}
  #game #win .duel-mid button[aria-pressed=true],#game #win .duel-mid button[data-a=sweep],#game #win .duel-actions button[aria-expanded=true] {background:linear-gradient(#b17c33,#603914)!important}
- #game #win .duel-actions {display:flex;justify-content:center;gap:1cqw;min-width:0;flex-wrap:wrap;padding:0 1cqw 1.66cqh}
+ #game #win .duel-actions {display:flex;justify-content:center;gap:1cqw;min-width:0;flex-wrap:wrap;padding:0 1cqw 5.55cqh}
  #game #win .stage-brief .duel-actions>button {min-width:12cqw!important;min-height:max(44px,8cqh)!important}
  #game #win .stage-brief .duel-actions :is([data-a=vsStart],[data-a=marchStart]) {background:linear-gradient(#b42c20,#590a0a)!important;min-width:22cqw!important;text-transform:uppercase!important;font-family:var(--serif)!important}
+ #game #win .stage-brief .duel-actions>button[data-a=havKos]:enabled {
+  min-width:22cqw!important;color:#fff3c8!important;background:linear-gradient(#b79140,#81511a)!important;
+  border-color:#f0c377!important
+ }
+ #game #win .stage-brief .duel-actions>button[data-a=vsStart] {border-color:#eac273!important}
+ #game #win .stage-brief .duel-actions>button:enabled:active {filter:brightness(1.25)}
+ #game #win .duel-mid [data-a=sweep] {min-width:72%!important;white-space:nowrap!important}
  #game #win .duel-actions :is(i,small) {font-size:var(--small)!important;line-height:1.1!important;display:block;color:inherit!important}
  #game #win .duel-actions .hv-not {min-width:0;max-width:36cqw;align-self:center;white-space:normal;font:500 var(--small)/1.2 Arial,sans-serif}
  #game #win .duel-actions .hv-atla {font-size:var(--small)!important}
@@ -108,6 +130,7 @@
  #game #win .duel-facts .gnm-l {display:flex!important;flex-wrap:wrap!important}
  #game #win .duel-facts button {min-height:44px!important;min-width:44px!important}
  @container brief (height < 560px) or (width < 900px) {
+  #game #win .stage-brief .duel-actions {padding-bottom:1.6cqh}
   #game #win .duel {padding:1.6cqh 1.2cqw;grid-template-columns:minmax(0,1fr) 15cqw minmax(0,1fr)}
   #game #win .duel-card {padding:1.2cqh .8cqw;gap:.22em}
   #game #win .duel-meta .elcs {display:inline-flex!important;gap:.35em!important;flex-wrap:wrap;justify-content:center;margin:0 0 0 .5em!important;vertical-align:middle}

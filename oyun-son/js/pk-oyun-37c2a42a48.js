@@ -618,9 +618,10 @@ void main(){
     <h3 style="margin-top:10px">Sancak Savaşı <span class="mut">· 3 raunt, tek kahramanla</span></h3>
     <div class="row">${Aa("banner","red")}<div class="grow"><b>Karakterinle sancağını savun</b><br><span class="mut">3 yapay müttefik ve karşı taraf. Kazandığın her raunt şan ve sefer puanı verir. Müttefikleri ve rakipleri bu sürümde yapay zekâ oynar.</span><div class="chips">${N6("banner").map(i=>`<span class="chip">${i}</span>`).join("")}<span class="chip">Bugün ${H6("banner")}/5</span></div></div>${pd("banner",!Ye("banner")&&H6("banner")<5,"Seç")}</div>`}function j9(e){J8(),ns("portre"),bl("kit"),Et={auto:AE()&&!["arena","live","banner","anit"].includes(e.args?.mode),...e},ea({title:e.title,back:"vsBack",scr:"vs",render:vZ})}function gZ(e){if(!$ue())return"";let a="",t=null;try{e.args?.stage&&(t=Vt(e.args.stage,e.args.tier||0),a=t?.env||"")}catch{}let n=CU(a,e.args?.mode||"",p.faction,t?{zone:t.zone,boss:t.kind==="boss"}:null);return ow(n).then(s=>{s&&document.querySelectorAll(`.vs2-bg[data-bg="${n}"]`).forEach(r=>{r.style.backgroundImage=`url(${s})`,r.classList.add("on"),r.parentElement?.style.setProperty("--vs2-yer",`url(${new URL(s,location.href).href})`)})}),`<div class="vs2-bg" data-bg="${n}"></div>`}function Mue(e){if(!p.char)return K9(e,!0);let a=p.char.race||p.faction,t=p.char.cls||e.cls,n=(p.char.look?.gender??p.char.gender)==="f"?"f":"m";return D6(a,t,n)||K9(e,!0)}function D6(e,a,t,n=!0){let s=An(e,a,t);if(!s)return"";let[r,i,o,l]=yl(e,a,t)||[0,0,512,768];return n&&e===p.faction&&p.char&&requestAnimationFrame(()=>{let c=document.querySelector("#win .duel-card.player figure img");c?.getAttribute("src")===s&&E6(c,e,a,t,p.char.look||p.char)}),`<figure style="--sw:${o-r};--sh:${l-i};--x:${-100*r/512}%;--y:${-100*i/768}%">
     <img src="${s}" draggable="false" alt="${$(Pe[a].name)}">
-  </figure>`}function xue({c:e,left:a,me:t,pw:n,foe:s,fpw:r,hv:i,can:o,gnm:l,meName:c,meSub:d,foeName:u,foeSub:m}){let f=e.args?.mode==="arena"?p.arena.opp[e.args.opp]:null,h=f&&D6(...Dh(f,s),!1),k=e.args?.mode==="worm"&&p.tut&&!p.tut.end&&at[p.tut.s]==="worm",b=e.args?.mode==="well",y=(M,x,A,S,B,L)=>`<article class="duel-card ${M}">
+  </figure>`}function xue({c:e,left:a,me:t,pw:n,foe:s,fpw:r,hv:i,can:o,gnm:l,meName:c,meSub:d,foeName:u,foeSub:m}){let f=e.args?.mode==="arena"?p.arena.opp[e.args.opp]:null,h=f&&D6(...Dh(f,s),!1),k=e.args?.mode==="worm"&&p.tut&&!p.tut.end&&at[p.tut.s]==="worm",b=e.args?.mode==="well",y=(M,x,A,S,B,L)=>`<article class="duel-card ${M}" aria-label="${M==="player"?"Karakterin":"Rakip"}">
     <div class="duel-art">${x}</div>
-    <b class="duel-name">${A}</b><span class="duel-meta">${S}</span>${EB(B,L)}
+    <div class="duel-id"><b class="duel-name">${A}</b><span class="duel-meta">${S}</span></div>
+    ${EB(B,L)}
   </article>`,w=`<div class="duel-facts">
     <section><h3>Savaş koşulları</h3>${(e.rules||[]).map(M=>`<p>${M}</p>`).join("")}
       ${e.desc?`<p>${e.desc}</p>`:""}${e.extra||""}${lB(a,e.waves)}</section>
@@ -637,15 +638,15 @@ void main(){
         ${k?'<span class="duel-task">Nessa’yı kurtar</span>':""}
         ${b&&wp(p.lvl,2,e.args.route[2]).deep?'<span class="hunt-risk" role="status">9–10. dalga<br>Zırh delme<br>Aynı ödül</span>':""}
         ${k?`<small>${e.auto?"Otomatik":"Elle savaş"}</small>`:`<button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${e.auto}">Oto${e.auto?" ✓":""}</button>`}
-        ${e.sweep?'<button data-a="sweep" data-n="5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">×10</button>':""}
+        ${e.sweep?'<button data-a="sweep" data-n="5" aria-label="Seri savaş ×5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">Seri ×10</button>':""}
       </div>
       ${b?Aue(e.args.route):y("enemy",h||K9(s),f?$(f.name):u,f?`${m} · ${E(f.rating)} puan`:m+hZ(s),s,r)}
     </div>`}
     <footer class="duel-actions">
-      ${k?"":`<button data-a="vsForm">Karakter</button>
-      <button data-a="stageDetails" aria-expanded="${!!e.details}">${e.details?"Savaş hazırlığı":"Ayrıntılar"}</button>`}
+      ${k?"":'<button data-a="vsForm">Karakter</button>'}
       <button class="btn vs2-b1" data-a="vsStart" ${o?"":"disabled"}>${e.startLabel||"Savaşa başla"}${e.energy?` ${Y("energy")} ${e.energy}`:""}</button>
       ${i?.serit||""}${i?.btn||""}
+      ${k?"":`<button data-a="stageDetails" aria-expanded="${!!e.details}">${e.details?"Savaş hazırlığı":"Ayrıntılar"}</button>`}
     </footer>
   </div>`}function vZ(){let e=Et,a=pZ(),t=a[0],n=a.reduce((y,w)=>y+Cn(w),0),s=e.waves?e.waves.flat():[],r=s.length?kZ(s):null,i=e.waves?Math.max(...e.waves.map(y=>y.reduce((w,M)=>w+Cn(M),0))):0,o=J.vsHav?.(e)||null,l=e.can!==!1&&!o?.kilit,c=!e.left,d=e.loot?H9(e.loot,"vs2-gnm"):"",u=c?$(p.name):$(t?.name||"Senin tarafın"),m=t?[t.lvl?`Sv. ${t.lvl}`:"",ae[t.faction||p.faction]?.name,t.cls?Pe[t.cls]?.name:""].filter(Boolean).join(" · "):"",f=c&&!!e.waves,h=a.length>1?`<div class="vs2-ek">${a.slice(1).map(y=>A6(y)).join("")}</div>`:"",k=r?$(r.name):e.foe||"Düşman",b=r?[r.lvl?`Sv. ${r.lvl}`:"",wue(r)].filter(Boolean).join(" · "):"";return(e.args?.stage||["worm","arena","well"].includes(e.args?.mode))&&c&&t&&(r||e.args?.mode==="well")?xue({c:e,left:a,me:t,pw:n,foe:r,fpw:i,hv:o,can:l,gnm:d,meName:u,meSub:m,foeName:k,foeSub:b}):`<div class="vs vs2">${gZ(e)}<div class="vside a"><div class="vs2-pl"><span><b>${u}</b><small>${m}</small></span></div><div class="vs2-gv">${K9(t,c)}${h}</div><div class="vs2-yan">${EB(t,n)}${c&&!f?'<button class="vs2-kr" data-a="vsForm">Karakter</button>':""}</div></div>
     <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${e.rules?`<div class="vrules">${e.rules.map(y=>`<div>${y}</div>`).join("")}</div>`:""}${e.desc?`<p class="vs2-not">${e.desc}</p>`:""}${lB(a,e.waves)}<div class="vs2-mod">${e.sweep?'<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>':""}<button class="btn vs2-b2 ${Et.auto?"on":""}" data-a="vsAuto" aria-pressed="${Et.auto}">Oto${Et.auto?" ✓":""}</button></div></div>

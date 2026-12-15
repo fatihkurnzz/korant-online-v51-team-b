@@ -261,9 +261,10 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
   const art = rival && duelFigure(...rivalKey(rival, foe), false);
   const rescue = c.args?.mode === 'worm' && S.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'worm';
   const hunt = c.args?.mode === 'well';
-  const side = (who,art,name,meta,u,score) => `<article class="duel-card ${who}">
+  const side = (who,art,name,meta,u,score) => `<article class="duel-card ${who}" aria-label="${who === 'player' ? 'Karakterin' : 'Rakip'}">
     <div class="duel-art">${art}</div>
-    <b class="duel-name">${name}</b><span class="duel-meta">${meta}</span>${vsStat(u, score)}
+    <div class="duel-id"><b class="duel-name">${name}</b><span class="duel-meta">${meta}</span></div>
+    ${vsStat(u, score)}
   </article>`;
   const detail = `<div class="duel-facts">
     <section><h3>Savaş koşulları</h3>${(c.rules || []).map(t=>`<p>${t}</p>`).join('')}
@@ -282,16 +283,16 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
         ${rescue ? '<span class="duel-task">Nessa’yı kurtar</span>' : ''}
         ${hunt && avciPreviewV3(S.lvl,2,c.args.route[2]).deep ? '<span class="hunt-risk" role="status">9–10. dalga<br>Zırh delme<br>Aynı ödül</span>' : ''}
         ${rescue ? `<small>${c.auto ? 'Otomatik' : 'Elle savaş'}</small>` : `<button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${c.auto}">Oto${c.auto ? ' ✓' : ''}</button>`}
-        ${c.sweep ? '<button data-a="sweep" data-n="5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">×10</button>' : ''}
+        ${c.sweep ? '<button data-a="sweep" data-n="5" aria-label="Seri savaş ×5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">Seri ×10</button>' : ''}
       </div>
       ${hunt ? avciChoices(c.args.route) : side('enemy',art || vsArt(foe),rival ? esc(rival.name) : foeName,
         rival ? `${foeSub} · ${fmt(rival.rating)} puan` : foeSub + elChips(foe),foe,fpw)}
     </div>`}
     <footer class="duel-actions">
-      ${rescue ? '' : `<button data-a="vsForm">Karakter</button>
-      <button data-a="stageDetails" aria-expanded="${!!c.details}">${c.details ? 'Savaş hazırlığı' : 'Ayrıntılar'}</button>`}
+      ${rescue ? '' : '<button data-a="vsForm">Karakter</button>'}
       <button class="btn vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Savaşa başla'}${c.energy ? ` ${ri('energy')} ${c.energy}` : ''}</button>
       ${hv?.serit || ''}${hv?.btn || ''}
+      ${rescue ? '' : `<button data-a="stageDetails" aria-expanded="${!!c.details}">${c.details ? 'Savaş hazırlığı' : 'Ayrıntılar'}</button>`}
     </footer>
   </div>`;
 }
