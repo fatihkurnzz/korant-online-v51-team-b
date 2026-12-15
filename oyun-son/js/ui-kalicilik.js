@@ -645,10 +645,10 @@ function guide() {
     const f = S.tut.f || {}, potsLeft = (S.pots?.hp | 0) + (S.pots?.mp | 0), done = !!(f.pot || f.bar || !potsLeft), next = `1-${Math.min(TUT_HUNT, S.stats.wins + 1)}`; // f.bar: çubuk savaşı kazanıldı (B10: can hiç düşmediyse iksir şartı aranmaz)
     if (inBattle) {
       const kilit = BT.low && !BT.pot && !f.pot && potsLeft; // iksir kilidi yalnız can/mana düşükken (combat.js potLock)
-      if (BT.auto && !BT.sk && !f.sk) return { text: 'Çubuğu kullanmak için <b>Otomatik</b> düğmesini kapat.', target: '#bauto', strip: 'battle' };
       if (kilit) return { text: vis(q1(POTB)) ? `Saldırmak veya çıkmak için <b>önce iksir iç</b>. Turun bitmez. Her türden en çok ${POT.cap} tane içebilirsin.` : 'Canın azaldı: sıran gelince önce sağdaki <b>iksirlerden</b> birine dokun: iksir içmeden saldıramazsın.', target: vis(q1(POTB)) ? POTB : undefined, strip: 'battle' };
+      if (BT.auto && !BT.sk && !f.sk) return { text: 'Savaş otomatik sürüyor. Kendin oynamak için <b>Otomatik</b>’e dokun.', target: '#bauto', strip: 'battle' };
       // P28 doğrulama: düşük seviyede hiç açık yetenek yuvası yoksa (#skills .skill.act yok) "yeteneğe dokun" istenemez; temel saldırıya yönlendir
-      if (!BT.sk && !f.sk && !q1('#skills .skill.act')) return { text: 'Yeteneklerin seviye atladıkça açılır. Şimdi <b>temel saldırıyı</b> seç.', target: vis(q1('#skills .skill.basic:not([disabled])')) ? '#skills .skill.basic:not([disabled])' : undefined, strip: 'battle' };
+      if (!BT.sk && !f.sk && !q1('#skills .skill.act')) return { text: 'İlk yuvadan <b>temel saldırıyı</b> seç. Yeni yetenekler seviye atladıkça açılır.', target: vis(q1('#skills .skill.basic:not([disabled])')) ? '#skills .skill.basic:not([disabled])' : undefined, strip: 'battle' };
       if (!BT.sk && !f.sk) return { text: vis(q1(SK)) ? '<b>Yetenek</b> seçip hedefine dokun. Şifa için kendini seç. Mavi sayı mana bedelidir. Mana her tur yenilenir.' : 'Sıranı bekle; sonra bir <b>yetenek</b> yuvasına dokun.', target: vis(q1(SK)) ? SK : undefined, strip: 'battle' };
       return { text: BT.pot || f.pot || !potsLeft ? 'Harika! Şimdi savaşı bitir.' : 'Harika! Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.', strip: 'battle' }; // B10: yuva açılma cümlesi bir önceki ve sonraki balonda zaten var; üçüncü kez tekrarlanmaz
     }
@@ -668,17 +668,17 @@ function guide() {
     : hubOr('.lrail .travel', '<b>Yemin Pazarı</b>’na geç: soldaki düğmeye dokun.', 'Ana ekrana dön ve Yemin Pazarı’na geç.'));
   if (step === 'hunt') {
     const w = S.stats.wins, next = `1-${Math.min(TUT_HUNT, w + 1)}`;
-    if (inBattle) return { text: `Kes onları! Zafer ${w}/${TUT_HUNT}. Her savaş akçe ve deneyim getirir.`, target: '#skills', strip: 'battle' };
-    if (w >= TUT_HUNT) return { text: `Eline ısındın: ${TUT_HUNT} zafer, cebinde akçe. Seviye de atladın.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
+    if (inBattle) return { text: `<b>Av · ${w}/${TUT_HUNT} zafer</b><br>Bu savaşı kazan ve Yemin Pazarı’na doğru yola çık.`, strip: 'battle' };
+    if (w >= TUT_HUNT) return { text: `<b>${TUT_HUNT} zafer!</b> Kazandığın akçelerle ilk silahını alabilirsin.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: `Güzel! Zafer ${w}/${TUT_HUNT}. Sıradaki yaratıklara geçelim.`, strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Hazırsan savaşı başlat.', target: '[data-a="vsStart"]' };
     if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
     if (inCarsi && !q1('.k11h-savas, .s2-savas')) return toCarsi();
     return toGate(`Birkaç yaratık daha kes (${w}/${TUT_HUNT}): sağ alttaki `, `Birkaç yaratık daha kes (${w}/${TUT_HUNT}): ortadaki <b>Kapı</b>’ya dokun.`, 'Ana üsse dön ve Kapı’ya dokun.');
   }
-  if (step === 'carsi') return { text: 'Seni şimdi iki ırkın buluştuğu tarafsız pazar kasabası <b>Yemin Pazarı</b>’na bırakıyorum. Tüccarlar, gezginler ve yardım bekleyenler orada.', btn: 'Yemin Pazarı’na git', top: true };
+  if (step === 'carsi') return { text: 'İki halkın tüccarları <b>Yemin Pazarı</b>’nda buluşur. Orada Halvor’u bulalım.', btn: 'Yemin Pazarı’na git', top: true };
   if (step === 'merchant') {
-    if (S.tut.f?.buy) return { text: 'İlk alışverişin tamam! Kestiğin yaratıkların akçesi işe yaradı.', btn: 'Devam', top: true };
+    if (S.tut.f?.buy) return { text: 'İlk silahın çantanda. Şimdi onu kuşanalım.', btn: 'Devam', top: true };
     if (title === 'Tüccar Halvor' || vis(q1('#page [data-a="npcBuy"]'))) return { text: 'İlk akçenle sınıfına uygun yeni bir silah al.', target: '#page [data-a="npcBuy"]:not([disabled])' };
     if (!inCarsi) return toCarsi();
     return hubOr(pick('.blabel[data-id="merchant"]', '.blabel[data-id="tuccar"]'), 'Tezgâhın başında duran <b>Tüccar Halvor</b>’a dokun.', 'Pencereyi kapat ve Tüccar Halvor’a dokun.');
@@ -713,7 +713,7 @@ function guide() {
     return hubOr('.blabel[data-id="child"]', 'Biri sana sesleniyor! Koşarak gelen <b>Küçük Bran</b>’ya dokun.', 'Pencereyi kapat: Küçük Bran sana sesleniyor.');
   }
   if (step === 'worm') {
-    if (inBattle) return { text: '<b>Dev Solucan</b>’ı yen! Zayıflığı ateş; yarı canında yeniden fırlar.', target: '#skills', strip: 'battle' };
+    if (inBattle) return { text: '<b>Dev Solucan</b> ateşe karşı zayıf. Canı yarıya indiğinde yeniden fırlar.', strip: 'battle' };
     if (result) return S.tut.f?.worm ? { text: 'Solucan yere serildi!', strip: 'modal' } : { text: 'Solucan seni geri püskürttü. Yeniden dene!', strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Ateş kullan. Yarı canında yeniden fırlar! Ödül: 600 akçe ve bileği taşları.', target: '[data-a="vsStart"]' };
     if (goWorm) return goWorm;
@@ -722,20 +722,20 @@ function guide() {
   }
   if (step === 'rescue') {
     if (!inCarsi) return toCarsi();
-    return withBtn(hubOr('.blabel[data-id="child"]', `Bran ve Nessa sana teşekkür ediyor; Bran’a dokunup konuşabilirsin. <b>Sıradaki görevin:</b> SAVAŞ düğmesinden Sefer’e çıkıp ${Z1} bölgesinde yaratık kesmeye devam et. Önce yeteneklerine bir bakalım.`, 'Bran ve Nessa sana teşekkür ediyor.'), 'Devam');
+    return withBtn(hubOr('.blabel[data-id="child"]', `Nessa güvende. <b>Bran</b>’a dokunup kardeşlerle konuşabilir veya yeteneklerini incelemeye geçebilirsin.`, 'Bran ve Nessa sana teşekkür ediyor.'), 'Devam');
   }
   if (step === 'skills') {
-    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Karakterin savaşa temel saldırı ve en çok <b>${LOADOUT_ACTIVES} aktif</b> yetenekle girer; açılan pasiflerin hepsi her zaman etkindir. Sınıfının temel yetenekleri ${temelSeviyeler()} seviyede açılır. ${SKILL_POINTS_FROM_LEVEL}. seviyeden sonra gelen puanları ağaçlara dağıtır, güçlü yetenekleri yuvalara koyarsın.`, btn: 'Devam', top: true };
+    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Temel saldırının yanına <b>${LOADOUT_ACTIVES} aktif yetenek</b> koyabilirsin. Açılan pasifler hep etkindir.<br>İlk yeteneklerin ${temelSeviyeler()} seviyede açılır. ${SKILL_POINTS_FROM_LEVEL}. seviyeden sonra puanlarını yetenek ağaçlarına dağıt.`, btn: 'Devam', top: true };
     if (title === 'Karakter') return { text: 'Şimdi <b>Yetenek</b> sekmesine dokun.', target: '.tabs [data-id="skill"]' };
     return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklere bakalım: <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
   }
   if (step === 'anvil') return { ...hubOr('.blabel[data-id="anvil"]', `<b>Örs</b> ${UNLOCK.anvil}. seviyede açılır. Eşyana artı basarsın: eşyan asla yanmaz; yüksek artılarda başarısızlık bir artı düşürebilir.`, `Örs ${UNLOCK.anvil}. seviyede açılır: eşyana artı basarsın, eşya asla yanmaz.`), btn: 'Devam' };
   if (step === 'quests') {
     if (S.tut.f?.q) return { text: 'Görevler her gün 00:00’da, haftalık görevler pazartesi yenilenir. Menüdeki Takvim de her gün bir ödül verir.', btn: 'Devam', top: true };
-    if (title === 'Görevler') return vis(q1('#page [data-a="gift"]')) ? { text: 'Günlük giriş ödülünü al.', target: '#page [data-a="gift"]' } : { text: 'Günlük sekmesine geç.', target: '.tabs [data-id="daily"]' };
-    return hubOr('.k11h-nav-gorev, .s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün giriş ödülü seni bekliyor.', 'Ana üste Görevler’i aç ve giriş ödülünü al.');
+    if (title === 'Görevler') return vis(q1('#page [data-a="gift"]')) ? { text: 'Günlük ödülünü al.', target: '#page [data-a="gift"]' } : { text: 'Günlük sekmesine geç.', target: '.tabs [data-id="daily"]' };
+    return hubOr('.k11h-nav-gorev, .s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün ödülü seni bekliyor.', 'Görevler’i aç ve günlük ödülünü al.');
   }
-  return withBtn(hubOr('#chatbar', 'Burası <b>sohbet</b>: genel kanala yaz, klan kur, oyunculara özel mesaj at. Artık hazırsın.', 'Ana üsteki sohbet şeridinden diğer oyunculara yazabilirsin. Artık hazırsın.'), 'Bitir');
+  return withBtn(hubOr('#chatbar', 'Buradan <b>sohbet</b> kanallarını açabilir, klan sohbetini ve özel mesajlarını görebilirsin.', 'Ana üsteki sohbet şeridinden diğer oyunculara yazabilirsin. Artık hazırsın.'), 'Bitir');
 }
 // ---- Anlatıcı paneli: harf harf yazılır, dokununca tamamlanır ----
 // Görünen metin (.ttxt) sözlük katmanınca çevrilir ve yerini tutar (kutu yazılırken büyüyüp kaymaz); üstündeki
@@ -783,7 +783,17 @@ function tutTick() {
     }
     return;
   }
-  if (TU.card) return setCard('card:done', `<div class="tscrim"></div><div class="tcard tdone"><h2>Tebrikler</h2><div class="tin"><p><b>Tebrikler, öğreticiyi tamamladın.</b></p><p>${capitalOf(S.faction)} ve Yemin Pazarı artık senin. Hediyen çantanda:</p><div class="chips">${TU.card.loot.map(lootChip).join('')}</div><p class="tnext"><b>Sıradaki görevin:</b> SAVAŞ düğmesinden Sefer’e çıkıp ${Z1} bölgesinin aşamalarını geç ve Boss’una ulaş. Görevler ekranı her gün yeni ödüller verir.</p><div class="tb"><button class="btn red" data-t="close">Maceraya devam</button></div></div></div>`);
+  if (TU.card) return setCard('card:done', `<div class="tscrim"></div>
+    <section class="tcard tdone" aria-labelledby="tut-finish">
+      <div class="tfinish-head"><small>${esc(capitalOf(S.faction))} · ${TUT_STEPS.length} / ${TUT_STEPS.length}</small>
+        <h2 id="tut-finish">Öğreticiyi tamamladın</h2></div>
+      <div class="tin">
+        <div class="tprize"><b>Çantana eklenen ödüller</b><div class="chips">${TU.card.loot.map(lootChip).join('')}</div></div>
+        <div class="tjourney"><b>Sıradaki sefer · ${esc(Z1)}</b><p>Savaş menüsünden Sefer’i aç. Aşamaları geçip bölgenin son düşmanına ulaş.</p>
+          <p>Her gün Görevler’e uğrayarak yeni ödüller alabilirsin.</p></div>
+      </div>
+      <div class="tb"><button class="btn red" data-t="close">Maceraya devam</button></div>
+    </section>`);
   // Rehber: anlatıcı paneli + hedefin çevresi delikli karartma, parlak çerçeve, nabız halkası ve hedefe dönük ok.
   // "Başla"dan sonra atla düğmesi yoktur (kullanıcı kararı).
   skel();
@@ -840,6 +850,14 @@ function place() {
     const room = Math.min(W * .27, (hero?.x ?? W) - x - 6);
     const mw = Math.round(Math.max(114, Math.min(345, room))) + 'px';
     if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
+  } else if (g.strip && el?.dataset.a === 'kxEquip' && F) {
+    // Kart başlığı ve eşyanın nitelikleri açık kalsın.
+    const card = rbox('#modal .kxcard'), margin = card ? Math.max(card.x, W - card.x - card.w) : 0;
+    const width = margin >= 162 ? Math.min(margin - 2 * pad, 310) : Math.min(W - 2 * pad, 380);
+    const mw = Math.floor(width) + 'px';
+    if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
+    x = margin >= 162 ? (card.x >= margin ? (margin - bw) / 2 : W - (margin + bw) / 2) : (W - bw) / 2;
+    y = F.y - bh - 10;
   } else if (g.strip) { // açık pencere (savaş sonucu): altında yer varsa altına, yoksa üstüne; ikisi de yoksa en üste
     if (bub.style.maxWidth) bub.style.maxWidth = '';
     const A = rbox('#modal .box'), below = A ? H - (A.y + A.h) : 0;
