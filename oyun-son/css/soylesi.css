@@ -96,7 +96,22 @@
   #game #modal .dlgbox .dlg .dlg-por {top:1%!important;width:35%!important}
  }
 }
-html.k11[data-hub2d=carsi] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
- background:linear-gradient(#201f2a,#0b090e)!important;border:1px solid #c6a05d!important;border-radius:50px!important;
- box-shadow:0 2px 5px #000b,inset 0 1px #ffe2a02e!important;font-weight:600!important
+/* Yemin Pazarı · Aynı sahnede altı durak. Konum ve dokunma alanı hub2d'de. */
+@layer korant {
+ html.k11.r4-astra[data-hub2d=carsi] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {
+  position:relative;display:inline-flex;align-items:center;gap:.45em;
+  background:var(--a-kart) var(--a-derin)!important;
+  font:600 clamp(12px,calc(var(--lw)*.0145),26px)/1.15 "Source Serif 4",Georgia,serif!important;
+  letter-spacing:.01em;color:#ffedc7!important;white-space:nowrap;
+  padding:.28em .78em!important;border:1px solid #a78249!important;border-radius:.9em!important;
+  box-shadow:0 2px 5px #090503bb,inset 0 0 0 1px #100c0b!important;
+  text-shadow:0 1px 2px #000
+ }
+ html.k11.r4-astra[data-hub2d=carsi] #blabels .s2y .s2n::before {
+  content:"";width:.38em;height:.38em;transform:rotate(45deg);
+  background:linear-gradient(135deg,#fff0ac,#b2712f);box-shadow:0 0 4px #ecae4866
+ }
+ html.k11.r4-astra[data-hub2d=carsi] #game #hud #blabels .blabel.s2.s2y:is(:focus-visible,:active) .s2n {
+  border-color:#ffda83!important;box-shadow:0 0 0 2px #251805,0 0 9px #ffc967!important
+ }
 }

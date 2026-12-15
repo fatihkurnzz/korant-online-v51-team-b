@@ -7,12 +7,7 @@
  #game:has(#modal:not([hidden])>.route-select) :is(#hud,#hud *,#chatbar,#chatbar *) {
   pointer-events:none!important;interactivity:inert
  }
- #game #modal:has(>.route-select) {background:#03040a96!important;backdrop-filter:none!important}
- /* Başkentlerin kendine özgü ışığı menü ve bilgi paneliyle aynı yöntemle kısılır. */
- @supports (backdrop-filter:brightness(1)) {
-  #game #modal:has(>.route-select:not(.route-cz)) {background:transparent!important;backdrop-filter:brightness(.42)!important}
- }
- #game #modal:has(>.route-cz) {background:linear-gradient(#0a060681,#0b0607d1),url(../sahneler/savas_pvp_arena.webp) center/cover!important}
+ #game #modal:has(>.route-select) {background:transparent!important;backdrop-filter:none!important}
  #game #modal>.box.route-select {
   --gap:clamp(5px,1.6vmin,24px);--line:#b28948;--f:clamp(11px,2vmin,28px);--act:max(44px,6vmin);
   --plaque:var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#101421,#080a10));
