@@ -9,7 +9,7 @@
   --trim:inset 0 0 0 2px #17171c,inset 0 0 0 3px #443d32,0 2px 4px #010105
  }
  html[data-faction=ocak] #game #win[data-scr=sohbet]:not([hidden]) {--face:#281f27;--base:#171218;--metal:#ae7445}
- #game #win[data-scr=sohbet]>.scrim {background:#080d13ae!important;backdrop-filter:blur(4px)!important}
+ #game #win[data-scr=sohbet]>.scrim {background:#080d138f!important;backdrop-filter:blur(4px)!important}
  #game #win[data-scr=sohbet]>.frame {
   position:absolute!important;inset:max(11.5cqh,var(--sat,0px)) max(8cqw,var(--sar,0px)) max(2.2cqh,var(--sab,0px)) max(8cqw,var(--sal,0px))!important;
   display:grid!important;grid-template-rows:max(44px,8.444cqh) minmax(0,1fr)!important;
@@ -64,13 +64,15 @@
  #game #win .channel-book .chpin {font-size:var(--help)!important}
  #game #win .channel-book #chpin:empty {display:none}
  #game #win .channel-book #chpin {max-height:34%;overflow:auto}
- #game #win .channel-book #chlist {padding:1.2cqw!important;border:1px solid #62717c!important;border-radius:var(--round);background:#02050954!important;box-shadow:inset 0 0 1.3em #0006;gap:1.8cqh!important;overflow:auto!important;scrollbar-color:#8a9184 #13191f}
+ #game #win .channel-book #chlist {padding:1.2cqw!important;border:1px solid #62717c!important;border-radius:var(--round);background:linear-gradient(#0c131bd9,#131f28ce),var(--a-ui_halk_panel_center_tile_512,none) center/cover #10111a!important;box-shadow:inset 0 0 1.3em #0006;gap:1.8cqh!important;overflow:auto!important;scrollbar-color:#8a9184 #13191f}
  #game #win .channel-book #chlist>:is(.mut,.hint) {margin:auto;text-align:center;max-width:34em;line-height:1.45!important;color:#efddbc!important;font-size:var(--txt)!important;text-wrap:balance}
  #game #win .channel-book #chlist>:is(.mut,.hint)::before {content:"";display:block;margin:0 auto .6em;width:2.6em;height:2.6em;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f141c' stroke='%23927a55'/%3E%3Ccircle cx='32' cy='32' r='26' fill='%23222b34' stroke='%23564532'/%3E%3Cpath fill='%23dcb470' d='M32 18c-10 0-18 6-18 13 0 5 4 9 9 11l-3 7 11-5h1c10 0 18-6 18-13s-8-13-18-13Z'/%3E%3Cg fill='%23322c20'%3E%3Ccircle cx='24' cy='31' r='2.2'/%3E%3Ccircle cx='32' cy='31' r='2.2'/%3E%3Ccircle cx='40' cy='31' r='2.2'/%3E%3C/g%3E%3C/svg%3E")}
  #game #win .channel-book .cm {align-items:center;gap:1cqw;background:none!important;border:0!important;padding:0!important;font:inherit!important}
  #game #win .channel-book .cm.me {background:linear-gradient(90deg,#eec57110,transparent)!important}
- #game #win .channel-book .cm .cbody {display:block!important;flex:1;overflow-wrap:anywhere}
- #game #win .channel-book .cm .ch-copy {display:block;font:inherit!important;color:#f8f9fb!important;white-space:pre-wrap}
+ #game #win .channel-book .cm .cbody {display:block!important;flex:1;min-width:0;overflow-wrap:anywhere;font:500 var(--txt)/1.18 Arial,sans-serif!important}
+ #game #win .channel-book .cm .cn {padding:0 .16em!important;color:#f4e6cd!important;font-weight:700!important}
+ #game #win .channel-book .cm .cmore {color:#f4dcab!important;border-radius:4px;background:#0d101963!important}
+ #game #win .channel-book .cm .ch-copy {display:block;margin-top:min(0px,calc(.64em - 18px));font:inherit!important;color:#f8f9fb!important;white-space:pre-wrap}
  #game #win .channel-book .ch-tag {color:#ffdc88}
  #game #win .channel-book[data-channel=f] .ch-tag {color:#b6de95}
  #game #win .channel-book[data-channel=c] .ch-tag {color:#73c7ff}

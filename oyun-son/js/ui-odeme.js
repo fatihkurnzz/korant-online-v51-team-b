@@ -257,7 +257,9 @@ function friendsHtml(D, tab) {
   const on = D.friends.filter(x => x.online).length;
   return `<p class="mut fr-top">Arkadaşların: <b>${D.friends.length}/${D.max}</b> · Şu an çevrimiçi: <b>${on}</b>${D.in.length ? ` · <button class="flink" data-a="tab" data-id="req">${D.in.length} yeni istek</button>` : ''}</p>
     ${D.friends.map(x => `<div class="row frow"><span class="fface">${faceImg(x, 'xs')}<i class="fdot ${x.online ? 'on' : ''}" title="${x.online ? 'Çevrimiçi' : 'Çevrimdışı'}"></i></span>${whoRich(x, `${x.lvl ? `Sv. ${x.lvl} · ` : ''}${x.il ? `${ilvTag(x.il)} · ` : ''}${x.online ? 'Çevrimiçi' : `Son görülme: ${agoText(x.seen)}`}`)}
-      <button class="btn sm red" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button><button class="btn sm" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
+      <button class="btn sm red" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button>
+      <button class="btn sm" data-a="pcard" data-id="${esc(x.id)}">Profil</button>
+      <button class="btn sm" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
       || '<div class="fr-empty k-card"><i class="fr-med" aria-hidden="true"></i><b>Henüz arkadaşın yok.</b><p>Sohbette, sıralamada ya da Taş Yemini\'nde bir oyuncunun adına dokun; açılan karttan “Arkadaş ekle” seç.</p></div>'}`;
 }
 let FR = null;
@@ -275,26 +277,26 @@ ACT.frDecline = async d => { if (await run('friend.decline', { id: d.id })) afte
 ACT.frCancel = async d => { if (await run('friend.cancel', { id: d.id })) after(d, 'İstek geri çekildi.'); };
 ACT.frRemove = async d => { const ok = await run('friend.remove', { id: d.id }); if (!d.card || !ok) closeModal(); if (ok) after(d, 'Arkadaş listenden çıkarıldı.'); };
 ACT.frRemoveAsk = d => !d?.name ? undefined : showModal(`<h2>Arkadaşlıktan çıkar</h2><div class="in"><p><b>${esc(d.name)}</b> arkadaş listenden çıkarılsın mı? Onun listesinden de silinirsin.</p>
-  <div class="mbtns"><button class="btn red tehlike" data-a="frRemove" data-id="${esc(d.id)}" ${d.card ? 'data-card="1"' : ''}>Çıkar</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
+  <div class="mbtns"><button class="btn red tehlike" data-a="frRemove" data-id="${esc(d.id)}" ${d.card ? 'data-card="1"' : ''}>Çıkar</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'contact-prompt');
 
 // ====================================================================================================================
 // Engel ve şikâyet
 // ====================================================================================================================
 ACT.blockAsk = d => !d?.name ? undefined : showModal(`<h2>Oyuncuyu engelle</h2><div class="in"><p><b>${esc(d.name)}</b> engellensin mi?</p><p class="mut">Sohbet mesajlarını ve özel mesajlarını görmezsin; sana özel mesaj ve arkadaşlık isteği gönderemez. Arkadaşsanız arkadaşlık biter. Engeli Menü → Arkadaşlar → Engellenenler'den kaldırabilirsin.</p>
-  <div class="mbtns"><button class="btn red tehlike" data-a="block" data-id="${esc(d.id)}">Engelle</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
+  <div class="mbtns"><button class="btn red tehlike" data-a="block" data-id="${esc(d.id)}">Engelle</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'contact-prompt');
 ACT.block = async d => { closeModal(); if (await run('social.block', { id: d.id })) { toast('Oyuncu engellendi. Mesajları artık görünmeyecek.'); if (cur() === FR) reload(); } };
 ACT.unblock = async d => { if (await run('social.unblock', { id: d.id })) after(d, 'Engel kaldırıldı.'); };
 
 // Sohbet satırındaki "⋯": mesaj için şikâyet, gönderen için engel ve kart
 ACT.msgMenu = d => !d?.name ? undefined : showModal(`<h2>${esc(d.name)}</h2><div class="in"><p class="mquote">“${esc(d.text || '')}”</p>
   <div class="mgrid"><button class="btn" data-a="quoteMsg" data-name="${esc(d.name)}" data-text="${esc(d.text || '')}">Alıntı yap</button><button class="btn red" data-a="reportAsk" data-id="${esc(d.id)}" data-name="${esc(d.name)}" data-msg="${esc(d.msg)}" data-ch="${esc(d.ch)}" data-to="${esc(d.to || '')}" data-text="${esc(d.text || '')}">Mesajı şikâyet et</button>
-    <button class="btn" data-a="blockAsk" data-id="${esc(d.id)}" data-name="${esc(d.name)}">Engelle</button><button class="btn" data-a="pcard" data-id="${esc(d.id)}">Kartını aç</button></div></div>`);
+    <button class="btn" data-a="blockAsk" data-id="${esc(d.id)}" data-name="${esc(d.name)}">Engelle</button><button class="btn" data-a="pcard" data-id="${esc(d.id)}">Kartını aç</button></div></div>`, 'contact-prompt');
 // Alıntı (19 Kas): mesajın kısaltılmış hâli yazı kutusunun başına eklenir; sohbet penceresi açıksa onun kutusuna, değilse alt sohbet çubuğuna
 ACT.quoteMsg = d => {
   closeModal();
   const el = document.getElementById('chtext') || document.getElementById('cbtext'); if (!el) return;
   const t = String(d.text || '').replace(/\s+/g, ' ').trim(), q = `» ${d.name}: “${t.length > 40 ? t.slice(0, 39) + '…' : t}” `;
-  el.value = (q + el.value).slice(0, +el.maxLength > 0 ? +el.maxLength : 200); el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch { /* bazı kutularda yok */ }
+  el.value = (q + el.value).slice(0, +el.maxLength > 0 ? +el.maxLength : 200); el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); el.scrollLeft = el.scrollWidth; } catch { /* bazı kutularda yok */ }
 };
 const REP = { id: null, name: '', msg: null, ch: null, to: null, text: '', reason: null };
 function reportBox() {

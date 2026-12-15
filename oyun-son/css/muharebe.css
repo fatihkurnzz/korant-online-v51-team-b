@@ -186,14 +186,14 @@
   width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;
   display:flex!important;align-items:center!important;justify-content:safe center!important;
   padding:0 0 0 min(15%,max(0px,calc(var(--lw) - var(--bank) - var(--slot) * 8 - var(--joint) * 9 - 4 * var(--edge) - var(--sal,0px) - var(--sar,0px))))!important;
-  margin:0!important;transform:none!important;background:none!important;box-shadow:none!important;
+  margin:0!important;transform:none!important;border:0!important;background:none!important;box-shadow:none!important;
   box-sizing:border-box!important;pointer-events:none!important
  }
  #game #battleUI:not(.grove-fight) #skills .yrow {
   position:relative!important;inset:auto!important;display:flex!important;flex-flow:row nowrap!important;
   gap:var(--joint)!important;padding:var(--joint)!important;max-width:100%!important;
   overflow-x:auto!important;overscroll-behavior:contain;scrollbar-width:none;
-  width:max-content!important;height:auto!important;margin:0!important;transform:none!important;pointer-events:auto;
+  flex:0 0 auto!important;min-width:0!important;width:max-content!important;height:auto!important;margin:0!important;transform:none!important;pointer-events:auto;
   border:1px solid #ac8045!important;border-radius:7px!important;box-sizing:border-box!important;
   background:linear-gradient(180deg,#352318c9,#0b090af5),var(--a-ui_halk_panel_center_tile_512,none) center/cover!important;
   box-shadow:inset 0 0 0 2px #190f09,0 2px 4px #0b0403!important
@@ -212,12 +212,12 @@
  }
  #game #battleUI:not(.grove-fight) #bctl2 {
   inset:auto calc(var(--sar,0px) + var(--edge)) calc(var(--baseline) + var(--joint)) auto!important;
-  display:flex!important;flex-flow:row-reverse nowrap!important;gap:var(--joint)!important;
+  display:flex!important;direction:ltr!important;flex-flow:row-reverse nowrap!important;gap:var(--joint)!important;
   width:auto!important;min-width:0!important;margin:0!important;padding:0!important;height:var(--dial)!important;
   transform:none!important
  }
  #game #battleUI:not(.grove-fight) #bctl2 .rb:not([hidden]) {
-  position:relative!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;
+  order:0!important;position:relative!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;
   width:var(--dial)!important;height:var(--dial)!important;max-width:none!important;max-height:none!important;
   font-size:max(11px,calc(.17 * var(--dial)))!important;line-height:1.03!important
  }

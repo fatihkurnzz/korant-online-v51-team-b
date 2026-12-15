@@ -171,9 +171,16 @@ function paint(stick) {
   fitRows(el);
 }
 // B3 t4: liste yüksekliği tam satıra yuvarlanır; sonda dururken en üst satır duyurunun altında yarım kalmaz (her ekran ölçüsünde)
-function fitRows(el = $('#chlist')) {
+function fitRows(el = $('#chlist'), resizing = false) {
   if (!el || cur() !== CH.cfg) return;
-  const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  // Yön değişiminden önce son mesajı gören oyuncuyu son satırda tut.
+  const atEnd = resizing && el.dataset.bottom ? el.dataset.bottom === '1' : el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+  if (!el.dataset.bottom) {
+    el.dataset.bottom = atEnd ? '1' : '0';
+    el.addEventListener('scroll', () => {
+      el.dataset.bottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40 ? '1' : '0';
+    }, { passive: true });
+  }
   el.style.flex = el.style.height = el.style.marginTop = '';
   const rows = [...el.children]; if (rows.length < 2) return;
   const cs = getComputedStyle(el), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), gap = parseFloat(cs.rowGap) || 0, avail = el.clientHeight;
@@ -184,7 +191,7 @@ function fitRows(el = $('#chlist')) {
   el.style.flex = 'none'; el.style.height = (cs.boxSizing === 'border-box' ? used + edge : used - pad) + 'px'; el.style.marginTop = (avail - used) + 'px';
   if (atEnd) el.scrollTop = el.scrollHeight;
 }
-addEventListener('resize', () => requestAnimationFrame(() => fitRows()));
+addEventListener('resize', () => requestAnimationFrame(() => fitRows($('#chlist'), true)));
 ACT.chSend = async () => {
   const el = $('#chtext'); if (!el) return;
   const text = el.value.trim(); if (!text) return;
