@@ -487,3 +487,39 @@
 @media(prefers-reduced-motion:no-preference) {
  #p26perde .passage-meter i {transition:width .12s ease-out}
 }
+
+/* Öykünün ilerleyişi ve savaş dalgası, gerçek evreyi izler. */
+@layer astra {
+ #game #p26orman .p26o-ic .p26o-say {
+  display:flex!important;align-items:center;gap:.7em;font-variant-numeric:tabular-nums;white-space:nowrap
+ }
+ #game #p26orman .p26o-ic .p26o-say::after {
+  content:"";width:clamp(38px,8cqw,164px);height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#b77936,#ffe2a1 var(--okunan),#42382b var(--okunan));box-shadow:0 1px #080506
+ }
+ #game #battleUI.grove-fight #bwave.lesson-wave .bw-big {
+  display:flex!important;align-items:center;justify-content:center;gap:.45em;white-space:nowrap!important;
+  font:700 clamp(11px,1.14cqw,25px)/1 "Source Serif 4",Georgia,serif!important
+ }
+ #game #battleUI.grove-fight #bwave.lesson-wave .bw-big .lesson-count {
+  display:inline!important;font:inherit!important;font-variant-numeric:tabular-nums!important;
+  color:#ffebbc!important;border-left:1px solid #aa8651!important;padding-left:.45em!important
+ }
+ #game #battleUI.grove-fight #bctl2 .rb[aria-pressed=true]:not([hidden]) {
+  border-color:#e0c476!important;color:#fff6cd!important;
+  background:linear-gradient(#527b48,#215035 51%,#14301f 52%,#24432a)!important;
+  box-shadow:inset 0 0 0 1px #112215,inset 0 -3px #91d18c,0 0 5px #151308a6!important
+ }
+ #game #battleUI.grove-fight #bctl2 .rb:focus-visible {outline:2px solid #ffedb0!important;outline-offset:-3px!important}
+ @container lesson (min-width:980px) and (min-height:560px) {
+  #game #battleUI.grove-fight #bwave.lesson-wave .lesson-count::before {content:"Dalga ";color:#e6c787}
+  #game #battleUI.grove-fight #bctl2 #bauto:not([hidden]) {
+   display:flex!important;align-items:center!important;justify-content:center!important;gap:.55em!important
+  }
+  #game #battleUI.grove-fight #bctl2 #bauto[aria-pressed=true]::before {
+   content:""!important;display:block!important;position:static!important;flex:none;
+   width:.68em!important;height:.36em!important;transform:rotate(-45deg)!important;
+   background:none!important;border:solid #deffcd!important;border-width:0 0 2px 2px!important
+  }
+ }
+}

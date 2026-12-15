@@ -607,7 +607,10 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   const setTitle = (w = battle.wave) => { // B3 T9 (B): dalga sayacı afişle aynı anda (yalnız gösterim)
     $('#btitle').textContent = title;
     const n = setup.waves.length;
-    $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : (groveLesson || kurtarma) ? 'Öğretici' : mode === 'arena' ? 'Meydan' : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
+    const wave = $('#bwave');
+    wave.classList.toggle('lesson-wave', groveLesson && !kurtarma);
+    wave.setAttribute('aria-live', 'polite');
+    wave.innerHTML = `<b class="bw-big">${groveLesson && !kurtarma ? `Öğretici <span class="lesson-count">${w + 1}/${n}</span>` : n > 1 ? `Dalga ${w + 1} / ${n}` : kurtarma ? 'Öğretici' : mode === 'arena' ? 'Meydan' : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
   };
   // Sıra şeridi: sıradaki birimler (sıra çubuğu benzetimi; hız değişikliği yok sayılır, yalnızca gösterim)
   const PORT = new Map();
@@ -1154,9 +1157,25 @@ function prim(on, label) { const b = document.getElementById('bprim'); if (!b) r
 document.getElementById('bprim')?.addEventListener('click', () => ui.primary?.());
 function renderButtons() {
   if (ui.fast === false && ui.speed > 1) { ui.speed = baseSpeed(); clock.scale = ui.speed; } // 22 Kas (kullanıcı): hız OTO kapalıyken de 1x→2x→3x→1x döner
-  $('#bauto').hidden = !OTO.ok(); { const b = $('#bapot'); if (b) { b.hidden = !OTO.ok() || !ui.hasPot; b.classList.toggle('on', potPref()); b.title = potPref() ? 'Oto İksir açık: OTO can %40, mana %15 altına inince iksir içer' : 'Oto İksir kapalı: OTO iksir harcamaz'; } } $('#bauto').classList.toggle('on', ui.auto); $('#bspeed').textContent = `${ui.speed}x`; $('#bspeed').classList.toggle('off', ui.fast === false);
+  const autoButton = $('#bauto');
+  autoButton.hidden = !OTO.ok();
+  autoButton.classList.toggle('on', ui.auto);
+  autoButton.setAttribute('aria-pressed', String(!!ui.auto));
+  const pot = $('#bapot');
+  if (pot) {
+    const enabled = potPref();
+    pot.hidden = !OTO.ok() || !ui.hasPot;
+    pot.classList.toggle('on', enabled);
+    pot.setAttribute('aria-pressed', String(!!enabled));
+    pot.title = enabled ? 'Oto İksir açık: OTO can %40, mana %15 altına inince iksir içer' : 'Oto İksir kapalı: OTO iksir harcamaz';
+  }
+  const speed = $('#bspeed');
+  speed.title = ui.fast === false ? 'Bu savaşta hız sabit' : 'Savaş hızı';
+  speed.setAttribute('aria-label', `Savaş hızı ${ui.speed}x`);
+  speed.textContent = `${ui.speed}x`;
+  speed.classList.toggle('off', ui.fast === false);
 }
-$('#bauto').onclick = () => { if (potLock()) return lockMsg(); if (!OTO.ok()) return; document.querySelector('.oto-tip')?.remove(); ui.auto = !ui.auto; BT.auto = ui.auto; PREF.set('dd_oto', ui.auto ? '1' : '0'); if (ui.auto && [2, 3].includes(+PREF.get('dd_speed')) && ui.fast !== false) { ui.speed = +PREF.get('dd_speed'); clock.scale = ui.speed; } renderButtons(); if (ui.auto) ui.autoPick?.(); };
+$('#bauto').onclick = () => { if (potLock()) return lockMsg(); if (!OTO.ok()) return; document.querySelector('.oto-tip')?.remove(); $('#bauto').classList.remove('tut-pulse'); ui.auto = !ui.auto; BT.auto = ui.auto; PREF.set('dd_oto', ui.auto ? '1' : '0'); if (ui.auto && [2, 3].includes(+PREF.get('dd_speed')) && ui.fast !== false) { ui.speed = +PREF.get('dd_speed'); clock.scale = ui.speed; } renderButtons(); if (ui.auto) ui.autoPick?.(); };
 $('#bapot').onclick = () => { const on = !potPref(); PREF.set('dd_autopot', on ? '1' : '0'); if (ui.battle) ui.battle.noAutoPot = !on; const w = $('#bwho'); if (w) w.innerHTML = `<b>Oto İksir ${on ? 'açık' : 'kapalı'}</b> · <span>${on ? 'Can %40, mana %15 altına inince OTO iksir içer.' : 'OTO iksir harcamaz; istersen kendin içebilirsin.'}</span>`; renderButtons(); };
 $('#bspeed').onclick = () => { if (ui.fast === false) { const w = $('#bwho'); if (w) w.innerHTML = '<b>Hızlandırma</b> · <span>2x ve 3x yalnız PvE ve tek oyunculu savaşta kullanılır.</span>'; return; } ui.speed = ui.speed < 1 ? 1 : ui.speed === 1 ? 2 : ui.speed === 2 ? 3 : (A11Y.speed < 1 ? A11Y.speed : 1); clock.scale = ui.speed; PREF.set('dd_speed', String(ui.speed)); renderButtons(); };
 $('#bexit').onclick = () => (potLock() ? lockMsg() : ui.onExit?.());

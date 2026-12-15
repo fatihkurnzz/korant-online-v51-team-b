@@ -78,8 +78,12 @@ async function koruZemini() {
 OZEL_BG.yukle = koruZemini;
 // Görünen ad: savaş ve VS ekranındaki "Küçük Bandikut" metinleri yalnız istemcide "Kül Kurdu" olur (shared ad değişmez)
 function adDegistir(kok) {
+  if (kok.nodeType === Node.TEXT_NODE) {
+    if (kok.data.includes(MOB_AD)) kok.data = kok.data.replaceAll(MOB_AD, KURT_AD);
+    return;
+  }
   const w = document.createTreeWalker(kok, NodeFilter.SHOW_TEXT);
-  for (let n; (n = w.nextNode());) if (n.data.includes(MOB_AD)) n.data = n.data.split(MOB_AD).join(KURT_AD);
+  for (let n; (n = w.nextNode());) adDegistir(n);
 }
 function ozelAc() {
   if (OZ.on) return;
@@ -92,7 +96,13 @@ function ozelAc() {
   }), [MOB]);
   OZEL_BG.id = 'orman';
   adDegistir(document.body);
-  OZ.mo = new MutationObserver(L => { for (const r of L) adDegistir(r.target.nodeType === 3 ? r.target.parentNode || document.body : r.target); });
+  // Can ve sıra güncellemelerinde yalnız yeni ya da değişen metinleri tara.
+  OZ.mo = new MutationObserver(records => {
+    for (const r of records) {
+      if (r.type === 'characterData') adDegistir(r.target);
+      else for (const node of r.addedNodes) adDegistir(node);
+    }
+  });
   OZ.mo.observe(document.body, { subtree: true, childList: true, characterData: true });
 }
 function ozelKapa() {
@@ -147,7 +157,7 @@ function ciz() {
   const metin = satir ? satir[O.i] : 'Kül kokusu taşıyan avcı patikada. Kül Kurdu seni bekliyor.';
   const dlg = O.onay
     ? `<div class="p26o-onay"><p>Atlarsan öğretici bir daha açılmaz; bitirme hediyesi yine de çantana eklenir.</p><div class="p26o-onb"><button class="btn sm" data-o="skipYes">Evet, atla</button><button class="btn sm green" data-o="skipNo">Devam et</button></div></div>`
-    : `<p class="p26o-txt">${esc(metin)}</p>${satir ? `<small class="p26o-say">${O.i + 1} / ${satir.length}</small>` : ''}<button class="p26o-ileri" data-o="next" ${O.mesgul ? 'disabled' : ''}><span>${ileri}</span><i aria-hidden="true">›</i></button>`;
+    : `<p class="p26o-txt">${esc(metin)}</p>${satir ? `<small class="p26o-say" style="--okunan:${100 * (O.i + 1) / satir.length}%">${O.i + 1} / ${satir.length}</small>` : ''}<button class="p26o-ileri" data-o="next" ${O.mesgul ? 'disabled' : ''}><span>${ileri}</span><i aria-hidden="true">›</i></button>`;
   const showWolf = n === 1 || n === 2;
   const step = S.tut.s + 1;
   const layer = O.el.querySelector('.p26o-ic');
