@@ -154,11 +154,11 @@
   --gold:#b49150;
   position:absolute!important;inset:0!important;z-index:100!important;display:grid!important;
   grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;box-sizing:border-box;
-  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px);background:#08070920;
+  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px);background:transparent;
   color:#eee3cd;font:500 var(--body)/1.22 "Source Sans 3",Arial,sans-serif
  }
- /* Döküm açıkken arkadaki gerçek sonuç okunaklılığını geri plana çeker. */
- #game #modal:has(>.battle-sheet)>.p25r[inert] {filter:brightness(.49)!important}
+ /* Ödül kartının konumunu sakla. Döküm aynı avluda açılır. */
+ #game #modal:has(>.battle-sheet)>.p25r[inert] {opacity:0!important;pointer-events:none!important}
  html.r4-sonuc #game #modal:has(>.stage-summary):not([hidden]) {
   isolation:isolate;background:#17141a!important;backdrop-filter:none!important
  }
@@ -169,7 +169,6 @@
   pointer-events:none!important;background:var(--zafer-avlu) center/cover no-repeat!important
  }
  html.r4-sonuc #game #modal:has(>.stage-summary.yenilgi)::before {filter:grayscale(.92) brightness(.64)!important}
- html.r4-sonuc #game #modal:has(>.stage-summary):has(>.battle-sheet)::before {filter:brightness(.61) saturate(.68)!important}
  #game #modal .battle-sheet .battle-paper {
   display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);box-sizing:border-box;position:relative;isolation:isolate;
   width:min(96%,max(720px,calc(.725 * var(--sheet-w))));height:min(95%,max(315px,calc(.712 * var(--sheet-h))));
@@ -185,12 +184,22 @@
   content:"";position:absolute;inset:2px;pointer-events:none;z-index:-1;border-radius:inherit;
   background:var(--a-ui_halk_panel_center_tile_512,none) center/cover no-repeat;filter:contrast(.66) saturate(.74) brightness(.42)
  }
+ #game #modal .battle-paper .report-head {
+  display:flex;align-items:center;justify-content:space-between;min-height:44px;
+  border-bottom:1px solid #ac8d57;gap:var(--gap)
+ }
+ #game #modal .battle-paper .report-close {
+  width:clamp(44px,6vmin,70px)!important;aspect-ratio:1;height:auto!important;flex:none;
+  background:var(--a-ui_halk_icon_btn_close) center/89% no-repeat!important;
+  border:0!important;box-shadow:none!important;padding:0!important
+ }
+ #game #modal .report-close:focus-visible {outline:2px solid #ffe095;outline-offset:-3px}
  #game #modal .battle-paper #reportHeading {
   margin:0!important;inset:auto!important;transform:none!important;display:block!important;
   background:none!important;border:0!important;box-shadow:none!important;position:static!important;
   padding:0!important;width:auto!important;height:auto!important;min-height:0!important;
   color:#ffe1a2!important;font:700 1.47em/1.12 "Source Serif 4",Georgia,serif!important;
-  text-transform:uppercase;letter-spacing:.015em;text-align:center!important;text-shadow:0 2px 4px #000
+  text-transform:uppercase;letter-spacing:.015em;text-align:left!important;text-shadow:0 2px 4px #000
  }
  #game #modal #reportHeading::before,#game #modal #reportHeading::after {content:none!important}
  #game #modal .battle-scroll:not([hidden]) {

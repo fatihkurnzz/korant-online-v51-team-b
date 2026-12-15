@@ -95,12 +95,17 @@ ACT.repLog = () => {
   result.inert = true;
   modal.insertAdjacentHTML('beforeend', `<div class="battle-sheet" role="dialog" aria-modal="true" aria-labelledby="reportHeading">
     <div class="battle-paper">
-      <h2 id="reportHeading">Savaş Dökümü — Ayrıntılı İstatistik</h2>
+      <div class="report-head"><h2 id="reportHeading">Savaş Dökümü</h2>
+        <button class="report-close" data-a="repBack" aria-label="Dökümü kapat"></button></div>
       <div id="repUnits" class="battle-scroll dokum" tabindex="0" role="region" aria-label="Birim istatistikleri">${battlefieldLedger(rep, view)}</div>
       <div id="repTurns" class="battle-scroll dokum" tabindex="0" role="region" aria-label="Savaş kaydı" hidden><p>${esc(title)}</p></div>
       <div class="battle-actions"><button data-a="repView" aria-controls="repTurns" aria-expanded="false">Ayrıntılı kayıt</button><button data-a="repBack">Kapat</button></div>
     </div></div>`);
-  modal.querySelector('.battle-sheet [data-a=repBack]').focus({ preventScroll: true });
+  const sheet = modal.querySelector('.battle-sheet');
+  sheet.addEventListener('click', e => {
+    if (e.target === sheet) ACT.repBack();
+  });
+  sheet.querySelector('.report-close').focus({ preventScroll: true });
 };
 ACT.repView = () => {
   const sheet = modal.querySelector('.battle-sheet');
@@ -115,7 +120,7 @@ ACT.repView = () => {
   detail.hidden = !summary.hidden;
   toggle.setAttribute('aria-expanded', String(summary.hidden));
   toggle.textContent = summary.hidden ? 'Birimlere dön' : 'Ayrıntılı kayıt';
-  sheet.querySelector('#reportHeading').textContent = summary.hidden ? 'Savaş dökümü — Tur kaydı' : 'Savaş Dökümü — Ayrıntılı İstatistik';
+  sheet.querySelector('#reportHeading').textContent = summary.hidden ? 'Savaş dökümü — Tur kaydı' : 'Savaş Dökümü';
 };
 ACT.repBack = () => {
   const sheet = modal.querySelector('.battle-sheet');
@@ -124,7 +129,12 @@ ACT.repBack = () => {
   const result = modal.querySelector('.p25r');
   if (result) {
     result.inert = false;
-    result.querySelector('[data-a=repLog]')?.focus({ preventScroll: true });
+    const trigger = result.querySelector('[data-a=repLog]');
+    requestAnimationFrame(() => {
+      if (trigger?.isConnected && !result.inert && document.activeElement === document.body) {
+        trigger.focus({ preventScroll: true });
+      }
+    });
   }
 };
 
