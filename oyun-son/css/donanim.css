@@ -137,11 +137,25 @@
  background:radial-gradient(ellipse at center,#0b0b0dde 16%,#554732 53%,#937e55 56%,#161616 58%,#6c5e47 62%,#201e19 65%,transparent 70%);
  filter:drop-shadow(0 5px 5px #000b)
 }
-.wardrobe .ward-sprite {
- position:absolute;bottom:9%;left:50%;transform:translateX(-50%);
- width:min(98cqw,calc(88cqh * var(--w) / var(--h)));aspect-ratio:var(--w) / var(--h);pointer-events:none
+.wardrobe .ward-scene figure[data-sprite-key] {
+ position:absolute;bottom:9%;left:50%;transform:translateX(-50%);--figure-width:98cqw;--figure-height:88cqh
 }
-.wardrobe .ward-sprite img {position:absolute;max-width:none;max-height:none;filter:drop-shadow(0 4px 4px #050402c4)}
+@layer astra {
+ /* Figür ve görüntü ayrı boyutlanır. 512 × 768 tuval hiçbir oranda esnemez. */
+ #game :is(.ward-scene,.ledger-stage) figure[data-sprite-key] {
+  display:block;margin:0!important;overflow:clip;pointer-events:none;
+  width:min(var(--figure-width),calc(var(--figure-height) * var(--sw) / var(--sh)))!important;
+  height:min(var(--figure-height),calc(var(--figure-width) * var(--sh) / var(--sw)))!important;
+  max-width:none!important;max-height:none!important;filter:drop-shadow(0 4px 4px #050402aa)
+ }
+ #game figure[data-sprite-key] img {
+  position:absolute!important;inset:0 auto auto 0!important;max-width:none!important;max-height:none!important;
+  width:calc(51200% / var(--sw))!important;height:auto!important;aspect-ratio:2/3;object-fit:contain!important;
+  translate:var(--sx) var(--sy);transform:none!important
+ }
+ #game figure[data-sprite-key] img:not([src]),#game figure[data-sprite-key] img[src]+span {display:none!important}
+ #game figure[data-sprite-key] span {display:grid;place-items:center;height:100%;text-align:center;color:#ffda93;overflow-wrap:anywhere}
+}
 .wardrobe .ward-scene>span {position:absolute;inset:auto 2% 1% auto;background:#0a0908cb;border:1px solid #786347;border-radius:4px;color:#f5daa2;padding:.14em .42em;font-size:max(11px,.81em)}
 .wardrobe .ward-stats {grid-area:3/2;border:1px solid #5e4f3a;border-radius:5px}
 .wardrobe .ward-stats .ward-summary {position:sticky;top:0;z-index:1;background:var(--a-kart,#231f1b);font-size:max(11px,.95em);flex-wrap:wrap}
@@ -206,7 +220,8 @@
  .wardrobe .ward-stats .ward-summary {padding-block:4px}
  .wardrobe .ward-summary,.wardrobe .ward-id {min-height:20px;gap:4px;padding-block:2px}
  #page .wardrobe .ward-foot {gap:2px;padding-inline:0}
- #page .wardrobe .ward-foot button {padding-inline:.52em}
+ #page .wardrobe .ward-foot button {padding-inline:.52em;flex:none;white-space:nowrap}
+ #page .wardrobe .ward-foot>span {min-width:0;flex-wrap:wrap;line-height:1.12;text-align:center;overflow-wrap:anywhere}
  #page .wardrobe .ward-foot button .ri {display:none!important}
  #page .wardrobe .ward-filters>* {padding-inline:.36em}
 }
@@ -215,6 +230,8 @@
  #page .wardrobe .ward-filters {gap:1px}
  #page .wardrobe .ward-filters>* {padding-inline:.14em}
  #page .wardrobe .ward-foot button {padding-inline:4px}
+ #page .wardrobe .ward-foot {font-size:11px}
+ #page .wardrobe .ward-foot>span .ri {width:12px;height:12px}
 }
 @layer astra {
  html body #game #win.full:has(.wardrobe) {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
@@ -247,42 +264,46 @@
  html #game #modal:has(>.kxcard):not([hidden]) {
   container:inspect / size;position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
   padding:0!important;zoom:1!important;width:100%!important;height:100%!important;overflow:hidden!important;
-  background:#02050bd4!important;backdrop-filter:blur(2px)!important
+  background:#02050b9e!important;backdrop-filter:blur(3px)!important
  }
  html #game #modal>.box.kxcard {
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;
-  width:min(96cqw,max(540px,49cqw))!important;height:min(96cqh,max(440px,74cqh))!important;
-  min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;
-  display:block!important;padding:max(7px,1.08cqw)!important;overflow:hidden!important;zoom:1!important;
-  border:3px ridge #bd9c5e!important;border-radius:7px!important;background:linear-gradient(#1c2435ed,#090e16f7),var(--a-ui_halk_panel_center_tile_512)!important;
+  width:min(96cqw,max(540px,49cqw))!important;height:auto!important;
+  min-height:0!important;min-width:0!important;max-height:96cqh!important;max-width:none!important;
+  display:flex!important;flex-direction:column!important;padding:max(7px,1.08cqw)!important;overflow:hidden!important;zoom:1!important;
+  border:3px ridge #bd9c5e!important;border-radius:7px!important;background:linear-gradient(#1c24354d,#090e169e),#121623 var(--r-tooltip_cerceve_v10_9slice,none) center/105% 125% no-repeat!important;
   box-shadow:inset 0 0 0 3px #0c0b09,inset 0 0 0 4px #795733,0 0 1.5em #0008!important;
   font:500 max(12px,1.1cqw)/1.28 Roboto,Arial,sans-serif!important;color:#f7e2be!important
  }
- html[data-faction=ocak] #game #modal>.box.kxcard {background:linear-gradient(#311a1ce8,#140b11f7),var(--a-ui_halk_panel_center_tile_512)!important}
+ html[data-faction=ocak] #game #modal>.box.kxcard {background:linear-gradient(#4e1a1c77,#140b1188),#21141a var(--r-tooltip_cerceve_v10_9slice,none) center/105% 125% no-repeat!important}
  html #game #modal>.box.kxcard::before,html #game #modal>.box.kxcard::after {content:none!important}
  html #game #modal>.box.kxcard>.mx {
   position:absolute!important;inset:4px 4px auto auto!important;width:max(44px,3.6cqw)!important;height:max(44px,3.6cqw)!important;
   margin:0!important;z-index:4!important;transform:none!important;translate:none!important
  }
  html #game #modal .kx-card,html #game #modal .kx-card .ivinfo {
-  width:100%!important;height:100%!important;min-height:0!important;display:grid!important;overflow:hidden!important;
+  width:100%!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+  flex:1 1 auto!important;overflow:hidden!important;gap:1cqh!important;
   padding:0!important;margin:0!important;background:none!important;border:none!important;box-shadow:none!important
  }
- html #game #modal .kx-card {grid-template-rows:minmax(0,1fr)!important}
- html #game #modal .kx-card .ivinfo {grid-template-rows:minmax(0,1fr) auto!important;gap:1cqh!important}
  html #game #modal .kx-card .ivbody {
   min-height:0!important;max-height:none!important;height:auto!important;overflow:auto!important;padding:0 6px 5px!important;
   scrollbar-color:#af8b53 #121115;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y
  }
  html #game #modal .kx-card .ivhead {
-  position:sticky!important;top:0;z-index:2;background:linear-gradient(#131923,#131923fa)!important;
+  position:sticky!important;top:0;z-index:2;background:#131923 var(--r-liste_satiri_v10_9slice,none) center/130% 200% no-repeat!important;
   display:flex!important;align-items:center;gap:1em;text-align:left;padding:5px max(44px,3.65cqw) 5px 5px!important;
   min-height:50px!important;border-bottom:1px solid #a5874d!important
  }
  html #game #modal .kx-card .ivhead>.ico {flex:none;width:max(44px,min(6.5cqw,14cqh))!important;height:max(44px,min(6.5cqw,14cqh))!important}
  html #game #modal .kx-card .ivhead .grow {flex:1;min-width:0;overflow-wrap:anywhere}
  html #game #modal .kx-card .ivbody :is(.mut,.chip,small,.ivmeta) {font-size:max(11px,.92cqw)!important}
+ html #game #modal .kx-card .ivhead .gn {font:700 max(15px,1.42cqw)/1.24 Georgia,serif!important;color:#ffdea1}
+ html #game #modal .kx-card .ivmeta {display:flex;flex-wrap:wrap;gap:.4em;margin:.72em 0}
+ html #game #modal .kx-card .ivmeta .chip {padding:.35em .6em;border-radius:5px}
+ html #game #modal .kx-card .esx {font-size:max(12px,1cqw);line-height:1.32}
  html #game #modal .kx-card .ivacts {
+  flex:none!important;
   display:flex!important;align-items:stretch!important;justify-content:center!important;
   margin:0!important;gap:max(3px,.64cqw)!important;min-height:44px!important;
   padding:.65cqh 0 0!important;flex-wrap:nowrap!important;border-top:1px solid #806334!important
@@ -292,7 +313,7 @@
   min-height:44px!important;min-width:44px!important;height:auto!important;padding:4px 6px!important;
   white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.17!important;
   font:600 max(11px,1.07cqw)/1.16 Roboto,Arial,sans-serif!important;letter-spacing:0!important;
-  background:linear-gradient(#343a47,#131924)!important;border:1px solid #a48651!important;border-radius:5px!important;
+  background:#171c28 var(--r-sekme_pasif_v12_9slice,none) center/100% 100% no-repeat!important;border:1px solid #a48651!important;border-radius:5px!important;
   color:#ffefd6!important;box-shadow:inset 0 0 0 2px #0c0d13!important;margin:0!important
  }
  html #game #modal .kx-card .ivacts button[data-a=kxEquip] {background:linear-gradient(#327448,#113424)!important}
@@ -342,6 +363,17 @@
  html body #game #win.full #page :is(.wardrobe,.satchel) .ivg>.ivc {content-visibility:auto}
 }
 @layer astra {
+ /* Çanta ve donanımda boş yuvaların çerçevesi eşya simgelerinden daha düşük kontrastlıdır. */
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivg>span.ivc.nil {
+  background:#13161e var(--r-liste_satiri_v10_9slice,none) center/128% 172% no-repeat!important;
+  border:1px solid #695942!important;box-shadow:inset 0 1px 5px #000a!important;border-radius:4px!important
+ }
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivg>span.ivc.nil::before,
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivg>span.ivc.nil::after {content:none!important}
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivg>button.ivc {
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--grade) 34%,transparent),transparent 85%),
+   #131720 var(--r-liste_satiri_v10_9slice,none) center/128% 175% no-repeat!important
+ }
  /* Aynı eşya tüm ızgaralarda aynı nadirlik rengini taşır. */
  html body #game #win.full #page :is(.wardrobe,.satchel,.salvage,.trade-house,.smith) .ivg>button.ivc:not(.sel) {
   box-shadow:inset 0 0 0 1px #20150c,inset 0 0 0 2px var(--grade),inset 0 -6px 9px #020102ad!important

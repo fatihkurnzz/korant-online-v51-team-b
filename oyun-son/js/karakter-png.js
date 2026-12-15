@@ -4,7 +4,7 @@ import { KUTU } from './astra-dizin.js';
 // _tasarim/araclar/karakter-gom.py hâlâ eski tek dosya biçimini yazar — çalıştırılırsa veri karakter-png-veri.js'e taşınmalı).
 // BOX: görünür alfa sınırı [x0, y0, x1, y1] (512×768 tuvalde) — ayak hizası y1.
 import { KAR } from './ikili-dizin.js';
-import { r4Url, r4Yukle, r4Var } from './rev04.js'; // REV04: 12 kahraman tam boyu + büstü, 20 yüz (img/r4/kahraman.bin)
+import { r4Url, r4Yukle, r4Var, r4Hazir } from './rev04.js'; // REV04: 12 kahraman tam boyu + büstü, 20 yüz (img/r4/kahraman.bin)
 export const BOX = {"sancak.mage.m":[22,254,491,745],"sancak.mage.f":[22,222,491,745],"sancak.priest.m":[21,181,491,745],"sancak.priest.f":[23,151,491,745],"sancak.warrior.m":[93,241,419,738],"sancak.warrior.f":[60,145,452,737],"sancak.rogue.m":[21,166,491,745],"sancak.rogue.f":[21,134,489,745],"ocak.mage.m":[5,215,508,763],"ocak.mage.f":[6,5,506,764],"ocak.priest.m":[4,206,507,763],"ocak.priest.f":[5,180,508,763],"ocak.warrior.m":[26,125,486,738],"ocak.warrior.f":[114,238,398,738],"ocak.rogue.m":[4,211,507,764],"ocak.rogue.f":[4,195,508,763]};
 // REV04 (tools/rev04/kanon_karakter.py çıktısı): yeni tam boyların 512×768 tuvaldeki görünür kutusu. B savaşçıları için ASTRA ölçüleri önceliklidir.
 // sprBox yalnız yeni görsel ETKİNKEN bu kutuyu verir (paket inmemiş / ?r4_kahraman=0 / geri alınmış → eski BOX).
@@ -56,3 +56,24 @@ export const sprBox = (race, cls, g) => { const k = sprKey(race, cls, g); return
 export const yuzUrl = (race, g, face) => url(`yuz.${r_(race)}.${g_(g)}.${Math.max(0, Math.min(4, face | 0))}`);
 /** Yüklü anahtarlar (veri gelene dek boş; yüklenince doldurulur). */
 export const KEYS = Object.keys(KAR);
+
+// Aynı kahramanı Profil ve Karakter'de, şeffaf kenarlar hariç aynı oranla çerçevele.
+// Profil açılırken paket gecikirse eski gövdeyi veya başka halkın resmini gösterme.
+export function tamBoyFigur(race, cls, gender, label) {
+  const k = sprKey(race, cls, gender);
+  const key = 'kahraman:' + k;
+  const src = r4Url(key);
+  const [x,y,right,bottom] = BOX4[k] || [0,0,512,768];
+  const style = `--sw:${right-x};--sh:${bottom-y};--sx:${-100*x/512}%;--sy:${-100*y/768}%`;
+  if (!src) queueMicrotask(async () => {
+    const views = document.querySelectorAll(`figure[data-sprite-key="${k}"]`);
+    if (!views.length) return;
+    const url = await r4Hazir(key).catch(() => '');
+    for (const view of views) {
+      if (!view.isConnected) continue;
+      if (url && url === r4Url(key)) view.querySelector('img').src = url;
+      else view.querySelector('[role=status]').textContent = 'Görsel yüklenemedi';
+    }
+  });
+  return `<figure data-sprite-key="${k}" style="${style}"><img${src ? ` src="${src}"` : ''} alt="${label}" draggable="false" decoding="async"><span role="status">Görsel yükleniyor…</span></figure>`;
+}

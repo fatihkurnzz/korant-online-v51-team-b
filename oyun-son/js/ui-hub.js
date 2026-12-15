@@ -28,7 +28,7 @@ import { CLASSES, GAME, FACTIONS, CLASS_KEYS, UNLOCK, ENERGY, QUESTS, PREMIUM, x
 import { partyUnits, partyPower, statPointsFree, skillPointsFree, itemLevel, equippedIds, ownerOf, itemOf } from '../shared/hero.js';
 import { itemBase, SLOT_KEYS, SLOTS, itemName, gradeOf, GRADES } from '../shared/items.js';
 import { partyIds, clsOf, mainId } from '../shared/roster.js';
-import { sprUrl, sprBox } from './karakter-png.js'; // B3: profilde boyalı tam boy portre
+import { tamBoyFigur } from './karakter-png.js'; // B3: profilde boyalı tam boy portre
 import { mineStock, mineRate, questProgress, stageOpen } from '../shared/calc.js';
 import { ZONES, MOBS, zoneStages } from '../shared/zones.js';
 import { svg, ri } from './icons.js';
@@ -838,6 +838,7 @@ ACT.profilePage = (_, button) => {
   const second = button.getAttribute('aria-pressed') !== 'true';
   panel.querySelectorAll('.ledger-kit').forEach((row,i) => { row.hidden = i !== Number(second); });
   button.setAttribute('aria-pressed', String(second));
+  button.setAttribute('aria-label', second ? 'Önceki yuvalar' : 'Diğer yuvalar');
   button.querySelector('b').textContent = second ? '2 / 2' : '1 / 2';
 };
 function realmProfile() {
@@ -850,9 +851,6 @@ function realmProfile() {
   const tools = devUI() ? `<div class="pp-dev"><div class="pp-dh"><b>TEST ARAÇLARI · ${LOCAL ? 'DENEME SÜRÜMÜ' : 'TEST SUNUCUSU'}</b><small>Mağaza derlemesinde gizlenir</small></div><div class="mbtns"><button class="btn sm" data-a="devEnergy">Enerji doldur</button><button class="btn sm" data-a="devLevel">Seviye +5</button><button class="btn sm" data-a="devGive">Kaynak ver</button><button class="btn sm" data-a="devGear">Eşya ver</button><button class="btn sm" data-a="devUnlock">Tüm aşamaları aç</button>${LOCAL ? '<button class="btn sm red tehlike" data-a="devReset">Kaydı sıfırla</button>' : ''}</div></div>` : '';
   const hid = mainId(S), cls = clsOf(S, hid), eq = S.heroes[hid]?.eq || {};
   const race = S.char?.race || S.faction, gender = (S.char?.look?.gender ?? S.char?.gender) === 'f' ? 'f' : 'm';
-  const por = sprUrl(race, cls, gender);
-  const [x,y,x2,y2] = sprBox(race, cls, gender) || [0,0,512,768];
-  const bounds = `--sw:${x2-x};--sh:${y2-y};--x:${-100*x/512}%;--y:${-100*y/768}%`;
   const held = ACH.reduce((a,A) => a + achHeld(S, A.id), 0);
   const all = ACH.reduce((a,A) => a + A.tiers.length, 0);
   const slot = key => {
@@ -860,7 +858,7 @@ function realmProfile() {
     if (!it) return `<div>${slotIco(key)}<span>${SLOTS[key]}</span></div>`;
     const name = esc(itemName(it)), grade = GRADES[gradeOf(it.b, it.g)];
     return `<button data-a="profileItem" title="${name}" aria-label="${SLOTS[key]} · ${name}" aria-pressed="false"
-      style="--grade:${grade.color}">${ico(it)}<span>${SLOTS[key]}</span></button>`;
+      style="--grade:${grade.color}">${ico(it)}<span>${SLOTS[key]}${it.p > 0 ? ` <b>+${it.p}</b>` : ''}</span></button>`;
   };
   showModal(`<header>
       <button data-a="closeModal"><i aria-hidden="true">‹</i><span>Geri</span></button>
@@ -871,7 +869,7 @@ function realmProfile() {
     <section>
       <aside>
         <div class="ledger-stage">
-          <figure style="${bounds}"><img src="${por}" alt="${esc(CLASSES[cls].name)}" draggable="false"></figure>
+          ${tamBoyFigur(race, cls, gender, esc(CLASSES[cls].name))}
           <button data-a="avatarPick" title="Fotoğrafı değiştir" aria-label="Fotoğrafı değiştir">${avatarImg('lg')}<i>✎</i></button>
         </div>
         <button data-a="titlePick" title="Unvan seç"><b translate="no">${esc(S.name)}</b> · <span>${S.ach?.title ? esc(achTitle(S.ach.title)) : esc(CLASSES[cls].name)}</span> ▾</button>

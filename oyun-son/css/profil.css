@@ -10,6 +10,8 @@
  html #game #modal>.ledger>.mx,html #game #modal>.ledger :is(button,h2,h3)::before,
  html #game #modal>.ledger :is(button,h2,h3)::after {display:none!important;content:none!important}
  html #game #modal>.box.ledger {
+  --ledger-panel:#11131e var(--r-tooltip_cerceve_v10_9slice,none) center/180% 205% no-repeat;
+  --ledger-cell:#191c2a var(--r-liste_satiri_v10_9slice,none) center/166% 250% no-repeat;
   --gold:#fada90;--edge:#b89655;--face:#1c202e;--shade:#141723;--light:#9abfff1a;
   --sigil:var(--v16-arma-sancak);--serif:"Source Serif 4",Georgia,serif;
   --bar:max(46px,7.4cqh);--help:max(11px,.89cqw);--txt:max(12px,1.02cqw);--label:max(13px,1.21cqw);
@@ -32,7 +34,7 @@
   padding:2px .48em!important;min-width:44px!important;min-height:44px!important;margin:0!important;
   cursor:pointer;touch-action:manipulation;white-space:normal!important;text-shadow:0 1px 3px #030305!important;
   font:600 var(--txt)/1.1 Roboto,Arial,sans-serif!important;color:inherit!important;
-  background:var(--a-kart,var(--shade))!important;
+  background:var(--ledger-cell)!important;
   border:var(--line) solid var(--edge)!important;border-radius:var(--curve)!important;box-shadow:var(--rim)!important
  }
  html #game #modal>.ledger button:is(:focus-visible,:active) {outline:2px solid #ffe7a3;outline-offset:-3px;filter:brightness(1.33)}
@@ -51,25 +53,20 @@
  html #game #modal>.ledger header button i {font:600 1.45em/1 serif}
  html #game #modal>.ledger header button svg {width:1.4em;height:1.4em;fill:var(--gold)}
  html #game #modal>.ledger section {
-  min-height:0;min-width:0;display:grid;grid-template-columns:31.52% minmax(0,1fr);gap:2.5cqw;
+  min-height:0;min-width:0;display:grid;grid-template-columns:31.68% minmax(0,1fr);gap:2.42cqw;
   margin:3.04cqh max(4.75cqw,var(--sar,0px)) max(4cqh,var(--sab,0px)) max(4.75cqw,var(--sal,0px));
-  padding:3.2cqh 2.65cqw 3.2cqh 1.84cqw;border:var(--line) solid var(--edge);border-radius:max(7px,.9cqw);
-  box-shadow:var(--rim),0 8px 30px #0008;background:var(--a-panel,#10111a)
+  padding:3.32cqh 2.65cqw 3.08cqh 1.78cqw;border:var(--line) solid var(--edge);border-radius:max(7px,.9cqw);
+  box-shadow:var(--rim),0 8px 30px #0008;background:var(--ledger-panel)
  }
  html #game #modal>.ledger aside {
   display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;min-height:0;min-width:0;
   padding:.85cqh .7cqw 3.6cqh;height:87%;box-sizing:border-box;
-  background:radial-gradient(ellipse at center 45%,var(--light),transparent 60%),var(--a-tas,var(--face));
+  background:radial-gradient(ellipse at center 45%,var(--light),transparent 60%),var(--ledger-cell);
   border:var(--line) solid var(--edge);border-radius:var(--curve);box-shadow:var(--rim)
  }
  html #game #modal>.ledger .ledger-stage {container:portrait / size;position:relative;display:grid;place-items:center;min-height:0}
- html #game #modal>.ledger figure {
-  position:relative;overflow:clip;width:min(92cqw,calc(94cqh * var(--sw) / var(--sh)));aspect-ratio:var(--sw) / var(--sh);margin:0;
-  filter:drop-shadow(0 4px 4px #05040988);pointer-events:none
- }
- html #game #modal>.ledger figure img {
-  position:absolute;inset:0 auto auto 0;width:calc(51200% / var(--sw));height:calc(76800% / var(--sh));max-width:none;max-height:none;
-  translate:var(--x) var(--y);object-fit:fill
+ html #game #modal>.ledger figure[data-sprite-key] {
+  position:relative;--figure-width:92cqw;--figure-height:94cqh
  }
  html #game #modal>.ledger aside button[data-a=avatarPick] {
   position:absolute;left:1%;bottom:1%;width:max(44px,18cqw);height:max(44px,18cqw);padding:2px!important;overflow:hidden;border-radius:50%!important
@@ -86,25 +83,27 @@
  html #game #modal>.ledger .ledger-xp b {position:relative}
  html #game #modal>.ledger article {display:grid;grid-template-rows:minmax(0,1fr) max(44px,6.8cqh);gap:3.16cqh;min-height:0;min-width:0}
  html #game #modal>.ledger .ledger-flow {min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#bc9b5b #10111b;padding:1px}
- html #game #modal>.ledger .ledger-heading {display:flex;align-items:center;gap:1.12cqw;margin-bottom:.57cqh;font-size:var(--help)}
+ html #game #modal>.ledger .ledger-heading {display:flex;align-items:center;gap:1.12cqw;margin-bottom:.68cqh;font-size:var(--help)}
  html #game #modal>.ledger .ledger-heading h3 {margin-right:auto!important}
  html #game #modal>.ledger .ledger-heading button {color:var(--gold)!important;display:flex;align-items:center;justify-content:center;gap:.5em;min-width:5em!important}
- html #game #modal>.ledger .ledger-kit:not([hidden]) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,max(44px,8.78cqh));gap:1.45cqh .86cqw}
+ html #game #modal>.ledger .ledger-kit:not([hidden]) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,max(44px,8.66cqh));gap:1.54cqh .86cqw}
  html #game #modal>.ledger .ledger-kit[hidden] {display:none!important}
  html #game #modal>.ledger :is(.ledger-kit,.ledger-stats)>div,html #game #modal>.ledger .ledger-info {
-  background:var(--a-kart,var(--shade));border:var(--line) solid var(--edge);border-radius:var(--curve);box-shadow:var(--rim)
+  background:var(--ledger-cell);border:var(--line) solid var(--edge);border-radius:var(--curve);box-shadow:var(--rim)
  }
  html #game #modal>.ledger .ledger-kit>:is(div,button) {
   display:flex;gap:.46em;align-items:center;justify-content:center;
   padding:.3em;font-size:var(--txt);font-weight:600;overflow-wrap:anywhere;text-align:center
  }
  html #game #modal>.ledger .ledger-kit .ico {width:max(27px,min(3.3cqw,6.8cqh))!important;height:auto!important;aspect-ratio:1;flex:none}
- html #game #modal>.ledger .ledger-kit .ico.empty {filter:grayscale(.4);opacity:.66}
- html #game #modal>.ledger .ledger-kit .ico.it em {font-size:var(--help)!important}
- html #game #modal>.ledger .ledger-flow>h3 {margin:4cqh 0 1.6cqh!important}
+ html #game #modal>.ledger .ledger-kit .ico.empty {filter:grayscale(.72);opacity:.5}
+ html #game #modal>.ledger .ledger-kit button span b {color:var(--gold);white-space:nowrap}
+ html #game #modal>.ledger .ledger-kit>div {color:#ccc3b6}
+ html #game #modal>.ledger .ledger-kit .ico.it em {display:none!important}
+ html #game #modal>.ledger .ledger-flow>h3 {margin:4.33cqh 0 1.6cqh!important}
  html #game #modal>.ledger .ledger-stats {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7cqw}
  html #game #modal>.ledger .ledger-stats>* {
-  min-height:max(60px,13.8cqh)!important;display:flex;flex-direction:column;align-items:center;
+  min-height:max(60px,13.92cqh)!important;display:flex;flex-direction:column;align-items:center;
   justify-content:space-evenly;padding:3px!important;text-align:center;overflow-wrap:anywhere
  }
  html #game #modal>.ledger .ledger-stats strong {color:var(--gold);font:700 max(15px,1.55cqw)/1.1 var(--serif)}
@@ -117,8 +116,14 @@
  html #game #modal>.ledger .ledger-info>div:first-of-type {font-size:var(--txt);color:#fff3d9}
  html #game #modal>.ledger footer {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3cqw}
  html #game #modal>.ledger footer button {text-transform:uppercase;overflow-wrap:anywhere}
- html #game #modal>.ledger footer button:first-child {background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;border-color:#ffdc78!important}
- html #game #modal>.ledger footer button:nth-child(2) {background:var(--r-buton_birincil_v9_9slice) center/100% 100% no-repeat!important;border-color:#9abeff!important}
+ html #game #modal>.ledger footer button:first-child {background:linear-gradient(#c3832033,#9a591388),#976317 var(--r-buton_kusan_altin_v9_9slice,none) center/125% 195% no-repeat!important;border-color:#ffdc78!important}
+ html #game #modal>.ledger footer button:nth-child(2) {background:linear-gradient(#1b31557a,#13192b7a),#191e2e var(--r-buton_birincil_v9_9slice,none) center/127% 195% no-repeat!important;border-color:#9abeff!important}
+ @container passport (min-height:696px) and (min-width:1001px) {
+  html #game #modal>.ledger .ledger-kit {margin-right:1cqw}
+  html #game #modal>.ledger .ledger-kit .ico.empty {display:none!important}
+  html #game #modal>.ledger .ledger-stats small {font-size:max(13px,.98cqw)}
+  html #game #modal>.ledger .ledger-info {font-size:max(13px,.96cqw)}
+ }
  @container passport (max-height:695px) or (max-width:1000px) {
   html #game #modal>.ledger section {
    margin:1cqh max(1cqw,var(--sar,0px)) max(1cqh,var(--sab,0px)) max(1cqw,var(--sal,0px));
@@ -161,17 +166,17 @@
  html #game #modal>.ledger .ledger-stage::before,
  html #game #modal>.ledger .ledger-stage::after {content:"";position:absolute;pointer-events:none;z-index:-1}
  html #game #modal>.ledger .ledger-stage::before {
-  inset:4% 4% 14%;background:var(--sigil) center/contain no-repeat;opacity:.14;filter:saturate(.68)
+  inset:4% 4% 14%;background:var(--sigil) center/contain no-repeat;opacity:.09;filter:saturate(.68)
  }
  html #game #modal>.ledger .ledger-stage::after {
   inset:auto 9% 0;height:9%;background:radial-gradient(ellipse,#060407 10%,#100d1082 46%,transparent 70%)
  }
  html #game #modal>.ledger .ledger-stats>div {
-  background:linear-gradient(180deg,var(--light),transparent 58%),var(--a-kart,var(--shade))
+  background:linear-gradient(180deg,var(--light),transparent 58%),var(--ledger-cell)
  }
  html #game #modal>.ledger .ledger-kit>button[data-a=profileItem] {
   padding:2px!important;font-size:var(--help)!important;border-color:var(--grade)!important;
-  background:linear-gradient(105deg,var(--light),transparent 80%),var(--a-kart,var(--shade))!important
+  background:linear-gradient(105deg,var(--light),transparent 80%),var(--ledger-cell)!important
  }
  html #game #modal>.ledger .ledger-kit>button[aria-pressed=true] {outline:2px solid #ffe094;outline-offset:-3px}
  html #game #modal>.ledger .ledger-item:not([hidden]) {
