@@ -90,3 +90,60 @@
  #game #modal .stage-summary .mbtns .on {background-image:var(--a-ui_halk_btn_primary_normal)!important}
  #game #modal .stage-summary .mbtns button:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
 }
+
+/* Avlu, gerçek sefer sonucunun arkasında. Başlık ve ödül listesi ayrı katmanlarda. */
+@layer astra {
+ html.r4-sonuc #game #modal:has(> .stage-summary.zafer):not([hidden]) {
+  background:var(--zafer-avlu) center/cover no-repeat #2a211b!important;backdrop-filter:none!important
+ }
+ #game #modal .box.stage-summary.zafer {
+  --txt:clamp(11px,min(.015 * var(--w),.029 * var(--h)),26px);
+  --rim:clamp(7px,calc(.016 * var(--h)),27px);
+  margin:calc(.15 * var(--h)) 0 0!important;
+  height:clamp(264px,calc(.738 * var(--h)),84%)!important;max-height:84%!important;
+  width:min(97%,max(510px,min(.61 * var(--w),1.29 * var(--h))))!important;
+  padding:0 calc(1.2 * var(--rim)) var(--rim)!important;
+  background:linear-gradient(#190f0744,#08060a38),var(--a-ui_halk_panel_center_tile_512) center/cover!important
+ }
+ html.r4-sonuc #game #modal .stage-summary.zafer .p25r-arma {
+  display:block!important;visibility:visible!important;opacity:1!important;
+  background:var(--zafer-arma) center/contain no-repeat!important;
+  height:calc(.195 * var(--h))!important;top:calc(-.158 * var(--h))!important;
+  filter:drop-shadow(0 2px 4px #080403)!important
+ }
+ html.r4-sonuc #game #modal .stage-summary.zafer .p25r-t {
+  font-size:clamp(23px,calc(.087 * var(--h)),100px)!important;
+  letter-spacing:.04em!important;line-height:1.24!important;isolation:isolate!important;
+  background:none!important;color:#ffd67c!important;-webkit-text-fill-color:currentColor!important;
+  text-shadow:0 -1px #fff2c1,0 2px 0 #714119,0 4px 5px #080505!important;
+  margin-top:calc(-.02 * var(--h))!important;overflow:visible!important
+ }
+ html.r4-sonuc #game #modal .stage-summary.zafer .p25r-t::before {
+  content:""!important;position:absolute!important;inset:-12% -10% -10%!important;
+  background:var(--zafer-taht) center/100% 100% no-repeat!important;pointer-events:none!important;z-index:-1!important
+ }
+ #game #modal .stage-summary.zafer .p25r-yil {position:relative!important;gap:.36em!important;margin-top:calc(-.012 * var(--h))!important}
+ #game #modal .stage-summary.zafer .p25r-yil i {width:calc(.067 * var(--h))!important;height:calc(.067 * var(--h))!important}
+ #game #modal .stage-summary.zafer .p25r-alt {font-size:max(11px,.8em)!important;line-height:1.12!important;color:#f2deb8!important}
+ #game #modal .stage-summary.zafer .p25r-card em {font-size:max(11px,.8em)!important}
+ #game #modal .stage-summary.zafer .p25r-card.es {background:radial-gradient(ellipse at center,#33221851,#100c0931),var(--a-ui_halk_panel_center_tile_512) center/cover!important}
+ #game #modal .stage-summary.zafer .p25r-ek p {font-size:max(11px,.82em)!important}
+
+ /* Sol üst bildirimle öğretici aynı anda görünebilir. */
+ #game:has(#modal:not([hidden]) .stage-summary.zafer) #tut .tbub.strip {
+  top:calc(var(--sat,0px) + 3px)!important;left:auto!important;right:calc(var(--sar,0px) + 6px)!important;
+  max-width:calc(.7 * var(--lw) - 8px)!important;padding:3px 8px!important;
+  min-height:0!important;gap:4px!important;margin:0!important;transform:none!important;
+  box-sizing:border-box!important
+ }
+ #game:has(#modal:not([hidden]) .stage-summary.zafer) #tut .tbub.strip :is(.ttype,.ttxt) {
+  font:600 clamp(11px,calc(.022 * var(--lh)),20px)/1.17 "K11 Sans",sans-serif!important
+ }
+ #game:has(#modal:not([hidden]) .stage-summary.zafer) #tut .tbub.strip .tpor {
+  width:clamp(22px,calc(.07 * var(--lh)),44px)!important;height:auto!important;aspect-ratio:1!important
+ }
+ body:has(#modal:not([hidden]) .stage-summary.zafer) .p33-serit {
+  top:calc(var(--sat,0px) + 4px)!important;left:calc(var(--sal,0px) + 4px)!important;
+  padding:3px 6px!important;min-width:0!important;max-width:min(26vw,225px)!important;box-sizing:border-box!important
+ }
+}

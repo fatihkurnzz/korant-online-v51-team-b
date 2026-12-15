@@ -1,16 +1,22 @@
 // Aynı yükleyici ve geri alma yolu. Halk değişimi CSS seçicisinden okunur.
 import { r4Url, r4Yukle, r4Anahtarlar } from './rev04.js';
 
-let formStil;
-export async function formYukle() {
-  if (formStil || !await r4Yukle('form') || formStil) return;
-  const style = document.createElement('style');
-  style.textContent = 'html.r4-form{' + r4Anahtarlar('form').map(k =>
-    '--form-' + k.split(':')[1] + ':url("' + r4Url(k) + '")').join(';') + '}';
-  document.head.append(style);
-  formStil = style;
-  window.addEventListener('dd-r4-geri', () => { style.remove(); formStil = null; }, {once:true});
+// İsteğe bağlı arayüz parçaları. Ekran açılışı indirmeyi beklemez.
+function stilPaketi(paket, onek) {
+  let stil;
+  return async () => {
+    if (stil || !await r4Yukle(paket) || stil) return;
+    const vars = r4Anahtarlar(paket).map(k =>
+      '--' + onek + '-' + k.split(':')[1] + ':url("' + r4Url(k) + '")');
+    const el = document.createElement('style');
+    el.textContent = 'html.r4-' + paket + '{' + vars.join(';') + '}';
+    document.head.append(el);
+    stil = el;
+    window.addEventListener('dd-r4-geri', () => { el.remove(); stil = null; }, {once:true});
+  };
 }
+export const formYukle = stilPaketi('form', 'form');
+export const zaferYukle = stilPaketi('sonuc', 'zafer');
 
 export async function astraBaslat() {
   const [ready, kit] = await Promise.all([r4Yukle('astra'), r4Yukle('kit')]);

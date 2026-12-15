@@ -18,7 +18,9 @@ for (const d of Object.values(R4.p)) d.v = d.v.filter(([k])=>!yeni.has(k));
 R4.p.astra = ASTRA;
 // R027 · Sahnede büyük gösterilen Yashka ve izci için kırpılmamış REV04 kaynakları.
 const vahran = {"u": "img/r4/vahran.bin?v=9f0787c5cb", "n": 668314, "h": "9f0787c5cb5726505eaf5d69a7323dfd5c4863504254f53ce6bf1d41cc143e0b", "v": [["vahran:vadi", 0, 509666], ["vahran:yashka", 509666, 80180], ["vahran:izci", 589846, 78468]]};
-const istegeBagli = { vahran, ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
+// Sefer zaferi · REV04 avlu ve P35 kanatlı arma ile başlık plakası.
+const sonuc = {"u": "img/r4/sonuc.bin?v=36859db642", "n": 527454, "h": "36859db642d7dd79a8114503b107a202feda8d9655cf571448018b9d409e27d7", "v": [["sonuc:avlu", 0, 438562], ["sonuc:arma", 438562, 71840], ["sonuc:taht", 510402, 17052]]};
+const istegeBagli = { sonuc, vahran, ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
 Object.assign(R4.p, istegeBagli);
 // Kit, ayrı bir kaynak sınıfı. Aynı boyut, bütünlük ve geri alma kuralları.
 R4.p.kit = {

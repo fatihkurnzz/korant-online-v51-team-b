@@ -175,6 +175,15 @@ function focusOn(list, k, dyaw, dpitch, dur, state, zoomCap) {
   if (!K.on) return;
   const P = []; for (const a of list) pts(a, P, false);
   if (!P.length) return;
+  // Koru'da düzlemdeki iki figür aynı derinlikte. Genel grup kadrajı hamle
+  // sırasında ayakları yeteneklerin altına itiyor. Zemin çizgisini sabit tutup
+  // yalnız optik eksende, alt güvenlik payı kadar yaklaş.
+  if (K.safe?.grove && state === 'FOCUS_ATTACK') {
+    const { pos, look } = K.idle;
+    const advance = pos.clone().lerp(look, .004);
+    go(advance, look, dur, state);
+    return;
+  }
   const r = fit(P, VIEW.yaw + dyaw, VIEW.pitch + dpitch, K.safe || measureSafe(), D_MIN * 0.8);
   const I = K.idle, pos = I.pos.clone().lerp(r.pos, k), look = I.look.clone().lerp(r.look, k);
   // yakınlaşma sınırı: odak içeriğinin ortasına uzaklık, tabandakinin (1 - zoomCap) katından az, tabandakinden çok olmaz
