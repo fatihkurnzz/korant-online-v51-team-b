@@ -156,9 +156,22 @@ function gateEvents() {
   return `${hooks.baskinCard?.(D.baskin) || ''}${hooks.yeminCard?.() || ''}<h3 style="margin-top:10px">Büyük Sefer <span class="mut">· haftalık taraf savaşı</span></h3>${bar}
     <p class="mut">Kazandığın her savaş tarafına puan yazar (bu hafta katkın: <b>${w ? fmt(w.mine) : 0}</b>). Haftayı kazanan taraf ${warBonusLine} düşürür.
     ${w?.winner ? `Geçen haftanın galibi: <b style="color:${FACTIONS[w.winner].color}">${FACTIONS[w.winner].name}</b>.` : ''} ${w?.buff ? '<b class="up">Drop bonusun etkin.</b>' : ''}</p>
-    <h3 style="margin-top:10px">Akın <span class="mut">· 4 saatte bir, 1 saat açık</span></h3>
-    <div class="row">${med('akin', 'red')}<div class="grow"><b>12 dalgada en çok yaratığı kes</b><br><span class="mut">Skorun tabloya yazılır; şan ve taş verir.</span><div class="chips"><span class="chip">${a?.open ? 'Açık' : 'Kapalı'}</span><span class="chip">Bugün ${a?.used || 0}/3</span></div></div>${enter('akin', !!a?.open && (a.used || 0) < 3 && !locked('arena'), 'Katıl')}</div>
-    ${a ? `<div class="board">${a.top.map((r, i) => `<div class="${r.me ? 'me' : ''}"><span>${i + 1}.</span><b style="color:${FACTIONS[r.faction].color}">${esc(r.name)}</b><span>${fmt(r.score)}</span></div>`).join('')}</div>` : ''}
+    <section class="raid-score" aria-labelledby="raid-title">
+      <h3 id="raid-title">Akın · Dalga Skor Yarışı</h3>
+      <p>4 saatte bir, 1 saat açık · ${RULES.akin.waves} dalgada en çok yaratığı kes</p>
+      <div class="raid-records" role="list" aria-label="Akın sıralaması">
+        ${a?.top?.length ? a.top.map((r, i) => `<div role="listitem" class="${r.me ? 'mine' : ''}">
+          <span>${i + 1}.</span><b style="color:${FACTIONS[r.faction].color}">${esc(r.name)}</b>
+          <strong>${fmt(r.score)} puan</strong>
+        </div>`).join('') : '<p>Henüz puan yok.</p>'}
+      </div>
+      <p>Skorun tabloya yazılır. Şan ve taş kazanırsın.</p>
+      <div class="raid-join">
+        <span>${a?.open ? 'Açık' : 'Kapalı'} · Bugün ${a?.used || 0}/3</span>
+        ${enter('akin', !!a?.open && (a.used || 0) < 3 && !locked('arena'), 'Katıl')}
+        ${locked('arena') ? `<span>${lockNote('arena')}</span>` : ''}
+      </div>
+    </section>
     <h3 style="margin-top:10px">Hisar Kuşatması <span class="mut">· haftalık klan yarışı</span></h3>
     <div class="row">${med('siege', 'red')}<div class="grow"><b>Hisar muhafızlarına saldır</b><br><span class="mut">4 dalga savunucu. Puanın klanının kuşatma skoruna yazılır.</span><div class="chips">${lockChip('siege').map(c => `<span class="chip">${c}</span>`).join('')}${hisarOpen(Date.now()) != null ? `<span class="chip up">Kuşatma penceresi ${S.weekly.hisar || 0}/${HISAR.tries}</span>` : `<span class="chip">Bu hafta ${S.weekly.siege || 0}/3</span>`}${S.clan ? '' : '<span class="chip">Klan gerekli</span>'}</div></div>${enter('siege', !locked('siege') && !!S.clan && (hisarOpen(Date.now()) != null ? (S.weekly.hisar || 0) < HISAR.tries : (S.weekly.siege || 0) < 3), 'Saldır')}</div>
     ${sg?.top.length ? `<div class="board">${sg.top.map((r, i) => `<div class="${r.mine ? 'me' : ''}"><span>${i + 1}.</span><b style="color:${FACTIONS[r.faction].color}">${esc(r.name)}</b><span>${fmt(r.score)}</span></div>`).join('')}</div>` : '<p class="mut">Bu hafta henüz kuşatma puanı yok.</p>'}`;

@@ -285,3 +285,38 @@
   #game #win[data-scr=sefer]:has(.road-view) .wbody {grid-template-columns:23.5% minmax(0,1fr)!important;padding-top:6.5cqh!important}
  }
 }
+
+/* Akın · tablo, hak sayacı ve giriş aynı etkinlik panelinde. */
+@layer astra {
+ #game #win[data-scr=sefer] #page .raid-score {
+  display:grid;gap:clamp(5px,1.4cqh,18px);text-align:center;
+  width:min(100%,max(72%,640px));margin:1.2em auto;box-sizing:border-box;
+  padding:clamp(8px,2.5cqh,32px) 3%;border:2px ridge #bd9462;border-radius:.45em;
+  background:linear-gradient(#18151d8c,#110d17cf),var(--a-ui_halk_panel_center_tile_512,none) center/cover #171322;
+  color:#f6e7ce;font:500 var(--txt)/1.24 Arial,sans-serif;box-shadow:inset 0 0 0 3px #100c0e,0 4px 14px #0008
+ }
+ #game #win[data-scr=sefer] #page .raid-score h3 {
+  text-transform:uppercase;letter-spacing:.035em;color:#ffdc8a!important;
+  font:700 max(15px,1.65cqw)/1.12 "Source Serif 4",Georgia,serif!important;margin:0!important
+ }
+ #game #win #page .raid-score p {margin:0!important;color:#d5c9bc;font:inherit!important}
+ #game #win #page .raid-records {display:grid;gap:.37em;font-variant-numeric:tabular-nums}
+ #game #win #page .raid-records>div {
+  display:grid;align-items:center;grid-template-columns:2.2em minmax(0,1fr) auto;
+  min-height:2.7em;gap:.58em;text-align:left;padding:.35em .88em;
+  background:#151722 var(--r-liste_satiri_v10_9slice,none) center/111% 235% no-repeat;
+  border:1px solid #b28d53;border-radius:.36em;box-shadow:inset 0 0 0 2px #0e0d13
+ }
+ #game #win #page .raid-records>div.mine {outline:2px solid #ffdd81;outline-offset:-3px}
+ #game #win #page .raid-records b {overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
+ #game #win #page .raid-records span {text-align:center;color:#efc576}
+ #game #win #page .raid-records strong {color:#aee5a3}
+ #game #win #page .raid-join {display:flex;flex-wrap:wrap;gap:1em;align-items:center;justify-content:center;color:#ffe199}
+ #game #win #page .raid-join button {
+  min-height:44px!important;min-width:9em!important;height:auto!important;
+  padding:.72em 1em!important;border:2px ridge #bb8549!important;box-shadow:inset 0 0 0 2px #330e11!important;
+  color:#fff4d9!important;background:linear-gradient(#ac3021,#5a0e13)!important;
+  font:700 var(--txt)/1.1 "Source Serif 4",Georgia,serif!important
+ }
+ #game #win #page .raid-join button:disabled {filter:grayscale(.85)!important;opacity:.74!important}
+}
