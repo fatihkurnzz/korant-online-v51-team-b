@@ -1,19 +1,37 @@
 /* R009 · Yer, sefer ve Meydan seçenekleri */
 @layer astra {
- #game #modal:has(>.route-select) {background:#02030a96!important;backdrop-filter:none!important}
+ /* Konum seçilirken şehir arayüzü görünür kalır. Arka planda eylem başlatılamaz. */
+ #game:has(#win[hidden]):has(#modal:not([hidden])>.route-select:not(.route-cz)) :is(#hud>.realm,#hud>#blabels,#chatbar:not([hidden])) {
+  visibility:visible!important
+ }
+ #game:has(#modal:not([hidden])>.route-select) :is(#hud,#hud *,#chatbar,#chatbar *) {
+  pointer-events:none!important;interactivity:inert
+ }
+ #game #modal:has(>.route-select) {background:#03040a96!important;backdrop-filter:none!important}
+ /* Başkentlerin kendine özgü ışığı menü ve bilgi paneliyle aynı yöntemle kısılır. */
+ @supports (backdrop-filter:brightness(1)) {
+  #game #modal:has(>.route-select:not(.route-cz)) {background:transparent!important;backdrop-filter:brightness(.42)!important}
+ }
  #game #modal:has(>.route-cz) {background:linear-gradient(#0a060681,#0b0607d1),url(../sahneler/savas_pvp_arena.webp) center/cover!important}
  #game #modal>.box.route-select {
   --gap:clamp(5px,1.6vmin,24px);--line:#b28948;--f:clamp(11px,2vmin,28px);--act:max(44px,6vmin);
-  width:clamp(min(94vw,740px),61.5vw,1410px)!important;height:clamp(min(94dvh,290px),60dvh,860px)!important;
+  --plaque:var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#101421,#080a10));
+  --tile:var(--r-liste_satiri_v10_9slice,linear-gradient(#181c30,#10111a));
+  --steel:var(--r-buton_ikincil_v9_9slice,linear-gradient(#21283a,#141722));
+  --amber:var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#b9862f,#704116));
+  --ember:var(--r-buton_parcala_v9_9slice,linear-gradient(#8a2920,#4d1010));
+  --accent:#96bcee;--halo:#587abe22;
+  width:clamp(min(94vw,740px),61.5vw,1840px)!important;height:clamp(min(94dvh,290px),60dvh,1030px)!important;
   min-width:0!important;max-width:96vw!important;max-height:min(95dvh,calc(var(--lh) - 14px))!important;min-height:0!important;zoom:1!important;box-sizing:border-box!important;transform:none!important;translate:none!important;align-self:center!important;justify-self:center!important;margin:0!important;
   display:grid!important;grid-template:minmax(44px,auto) minmax(0,1fr) var(--act)/minmax(0,1fr)!important;
   justify-items:center!important;align-items:stretch!important;gap:var(--gap)!important;
-  padding:var(--gap) calc(1.6 * var(--gap))!important;background:linear-gradient(#101421f7,#080a10fd)!important;
+  padding:var(--gap) calc(1.6 * var(--gap))!important;background:#0f111b var(--plaque) center/185% 215% no-repeat!important;
   border:2px solid var(--line)!important;border-radius:7px!important;box-shadow:0 8px 26px #000a,inset 0 0 0 2px #191713,inset 0 0 0 3px #96703480!important;
   font:500 var(--f)/1.23 "Source Serif 4",Georgia,serif!important;overflow:hidden!important;color:#ffedc5
  }
+ html[data-faction=ocak] #game #modal>.box.route-select {--accent:#f7ad80;--halo:#cb542525}
  #game #modal>.box.route-select.k4sv {width:clamp(min(94vw,870px),75vw,1800px)!important;height:clamp(min(96dvh,360px),74dvh,1100px)!important}
- #game #modal>.box.route-select.route-cz {background:linear-gradient(#2a1010f5,#100809fc)!important;border-color:#ab6348!important}
+ #game #modal>.box.route-select.route-cz {background:linear-gradient(#320c0c40,#1907065c),#211019 var(--plaque) center/160% 205% no-repeat!important;border-color:#ab6348!important}
  #game #modal>.box.route-select:is(.route-cz,.route-gate) {width:clamp(min(94vw,800px),70vw,1720px)!important}
  #game #modal>.route-select::before,#game #modal>.route-select::after,#game #modal>.route-select>h2::before,#game #modal>.route-select>h2::after {content:none!important}
  #game #modal>.box.route-select>h2 {
@@ -44,7 +62,7 @@
   position:relative!important;isolation:isolate;display:flex!important;align-items:center!important;justify-content:space-evenly!important;
   flex-direction:column!important;gap:var(--gap)!important;overflow:hidden!important;
   width:100%!important;height:auto!important;min-width:0!important;margin:0!important;padding:var(--gap)!important;
-  border:1px solid var(--line)!important;border-radius:6px!important;background:linear-gradient(#181c30,#10111a)!important;
+  border:1px solid var(--line)!important;border-radius:6px!important;background:#171b28 var(--tile) center/136% 185% no-repeat!important;
   font:inherit!important;text-align:center;box-shadow:inset 0 0 0 2px #07080d,inset 0 0 0 3px #65502d!important;
   color:#f8e6bb!important;opacity:1!important;filter:none!important;text-shadow:0 1px 4px #000
  }
@@ -52,10 +70,16 @@
   content:"";position:absolute!important;inset:0!important;z-index:-1!important;width:auto!important;height:auto!important;
   background:var(--scene,none) center/cover no-repeat;opacity:.26!important;pointer-events:none
  }
- #game #modal>.route-select.portalm .route-card::before {opacity:.125!important}
- #game #modal>.route-select [data-pt=capital] {--scene:url(../sahneler/baskent_elentha_v11.webp)}
+ #game #modal>.route-select.portalm .route-card::before {opacity:.075!important}
+ #game #modal>.route-select .route-card:not([aria-current]):disabled::before {filter:grayscale(.88)}
+ #game #modal>.route-select :is(.route-card,.k4-kart) {overflow-wrap:anywhere;white-space:normal!important}
+ #game #modal>.route-select button:focus-visible {outline:2px solid var(--accent)!important;outline-offset:-5px!important}
+ #game #modal>.route-select :is(.route-card:not([aria-current]):disabled,.k4-kart.off) :is(b,em,.k4-gir) {color:#d0c9bd!important}
+ #game #modal>.route-select .route-card[aria-current]>em {color:var(--accent)!important;border-color:var(--accent)!important}
+ #game #modal>.route-select button[aria-current] {box-shadow:inset 0 0 0 2px #07080d,inset 0 0 0 3px #a48350,inset 0 0 2.5em var(--halo)!important}
+ #game #modal>.route-select [data-pt=capital] {--scene:url(../sahneler/k03.webp)}
  #game #modal>.route-select [data-pt=klan] {--scene:url(../sahneler/klan_obasi_elentha.webp)}
- html[data-faction=ocak] #game #modal>.route-select [data-pt=capital] {--scene:url(../sahneler/baskent_kragmir_v11.webp)}
+ html[data-faction=ocak] #game #modal>.route-select [data-pt=capital] {--scene:url(../sahneler/k04.webp)}
  html[data-faction=ocak] #game #modal>.route-select [data-pt=klan] {--scene:url(../sahneler/klan_obasi_kragmir.webp)}
  #game #modal>.route-select [data-pt=carsi] {--scene:url(../sahneler/yemin_pazari.webp)}
  #game #modal>.route-select .k4-zindan .k4-res {background:url(../sahneler/zindan_dipsiz_kuyu.webp) center/cover!important}
@@ -68,13 +92,13 @@
   height:auto!important;min-height:var(--act)!important;min-width:44px!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   margin:0!important;padding:.25em!important;border:1px solid var(--line)!important;border-radius:5px!important;
-  background:linear-gradient(#21283a,#141722)!important;color:#fff0cd!important;
+  background:#191c2a var(--steel) center/135% 188% no-repeat!important;color:#fff0cd!important;
   font:700 1em/1.1 "Source Serif 4",Georgia,serif!important;box-shadow:inset 0 0 0 2px #16100d66!important;text-shadow:0 1px 2px #000
  }
  #game #modal>.box.route-select>.route-close {width:27%!important;min-width:95px!important;justify-self:center!important}
  #game #modal>.box.route-select .k4-alt>.k4-ek {width:100%!important;max-width:none!important}
- #game #modal>.route-select .route-card:enabled>em,#game #modal>.route-select .k4-kart:not(.off) .k4-gir {background:linear-gradient(#b9862f,#704116)!important}
- #game #modal>.route-select.route-cz .route-card:enabled>em {background:linear-gradient(#8a2920,#4d1010)!important}
+ #game #modal>.route-select .route-card:enabled>em,#game #modal>.route-select .k4-kart:not(.off) .k4-gir {background:#89521f var(--amber) center/133% 183% no-repeat!important}
+ #game #modal>.route-select.route-cz .route-card:enabled>em {background:#751d13 var(--ember) center/132% 180% no-repeat!important}
  #game #modal>.route-select button:enabled:active {filter:brightness(1.24)!important}
  #game #modal>.route-select button[aria-current] {border-color:#ffdc90!important}
  #game #modal>.route-select.k4sv>.in {display:grid!important;grid-template-rows:1fr auto;gap:var(--gap)!important}
@@ -86,17 +110,42 @@
   display:grid!important;gap:.5em;align-content:center;min-height:0!important;white-space:normal!important;font:inherit!important
  }
  #game #modal>.route-select .k4-alt {display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:var(--gap)!important;margin:0!important;padding:0!important}
+ #game #modal>.route-select .k4-ek:disabled {opacity:1!important;color:#c5bdad!important;gap:.5em;flex-wrap:wrap}
+ #game #modal>.route-select .k4-lvl {font:600 max(11px,.93em)/1.1 Roboto,Arial,sans-serif;white-space:nowrap;color:#f4ce8a}
  #game #modal>.route-select .k4-gir svg {width:1.6em;height:1.6em}
  #game #modal>.route-select :is(.k4-rz,.k4-kilit) {position:static!important;display:flex!important;max-width:100%;font-size:1em!important}
+ @media(max-height:530px), (orientation:portrait) and (max-width:530px) {
+  /* Dört tezgâh da tek dokunuşla, kaydırmadan erişilebilir. */
+  #game #modal>.altsecim .route-grid:has(>:nth-child(3)) {grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:minmax(0,1fr)}
+  #game #modal>.altsecim .route-card {padding-inline:.45em!important}
+ }
  @media(max-height:400px) {
   #game #modal>.box.route-select {--gap:4px}
   #game #modal>.box.route-select .k4-bas {gap:.2em}
  }
- @media(max-width:500px) {
-  #game #modal>.box.route-select {height:90dvh!important}
-  #game #modal>.route-select .route-grid {grid-template-columns:1fr!important}
-  #game #modal>.route-select .k4-izgara {grid-template-columns:repeat(2,1fr)!important}
+ @media(min-width:1000px) and (min-height:640px) {
+  #game #modal>.box.route-select.portalm {height:59.5dvh!important;padding:2.95vmin 2.38vw!important;gap:4.4vmin!important}
+  #game #modal>.route-select.portalm .route-card {padding:2.85vmin 1.5vw!important;justify-content:space-between!important}
+  #game #modal>.route-select.portalm .route-card :is(b,small) {margin:0!important}
+  #game #modal>.route-select.portalm .route-card>em {min-height:6.5vmin!important}
  }
+ @media(max-width:500px) and (orientation:portrait) {
+  html:not(.rot) #game #modal>.box.route-select {height:90dvh!important}
+  html:not(.rot) #game #modal>.route-select .route-grid {grid-template-columns:1fr!important}
+  html:not(.rot) #game #modal>.route-select .k4-izgara {grid-template-columns:repeat(2,1fr)!important}
+ }
+ /* Döndürülmüş telefonun mantıksal genişliği fiziksel ekran yüksekliğidir. */
+ html.rot #game #modal>.box.route-select {
+  width:calc(var(--lw) * .92)!important;max-width:calc(var(--lw) * .96)!important;
+  height:calc(var(--lh) * .9)!important;max-height:calc(var(--lh) * .96)!important
+ }
+ @media(prefers-reduced-motion:no-preference) {
+  #game #modal>.route-select button {transition:filter .12s ease-out,border-color .12s ease-out}
+ }
+ @media(hover:hover) {
+  #game #modal>.route-select button:enabled:hover {border-color:#ffe1a0!important;filter:brightness(1.14)!important}
+ }
+
 }
 
 /* Aynı kart, kapı ve tezgâhlar arasında geri dönen oyuncunun yönünü korur. */
@@ -110,6 +159,6 @@
  html[data-faction=ocak] #game #modal>.route-select [data-a=altKlanTab] {--scene:url(../sahneler/klan_obasi_kragmir.webp)}
  #game #modal>.altsecim.route-select [data-id=hisar] {--scene:url(../sahneler/banner_karakaya_hisari.webp)}
  #game #modal>.altsecim.route-select [data-id=av] {--scene:url(../sahneler/savas_oba_avi_arena.webp)}
- #game #modal>.route-select.route-cz .route-card {background:linear-gradient(#2b1717,#160c10)!important;border-color:#985230!important}
+ #game #modal>.route-select.route-cz .route-card {background:linear-gradient(#3a161945,#1809074a),#221113 var(--tile) center/134% 175% no-repeat!important;border-color:#985230!important}
  #game #modal>.route-select:is(.altsecim,.route-cz) .route-card {text-shadow:0 1px 3px #000,0 0 6px #000!important}
 }

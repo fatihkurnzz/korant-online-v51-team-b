@@ -2,10 +2,10 @@
 // Kural yok: bütün kararlar shared/kesif.js + kesifops.js'te (sunucu/yerel kip aynı kod); burası yalnız görünüm ve istek.
 // Görseller tembel iner: kit (img/v51k/kit.bin: 7 yüzey + ikon atlası) ilgili ekran ilk açılınca; panoramalar yalnız seçilen bölgede.
 import { S, now } from './api.js';
-import { ACT, hooks, fmt, esc, run, toast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, xpGain, lootBox } from './ui-core.js';
+import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, xpGain, lootBox } from './ui-core.js';
 import { sprUrl } from './karakter-png.js';
 import { ri, svg } from './icons.js';
-import { PREMIUM, WAR_BONUS } from '../shared/content.js';
+import { PREMIUM, WAR_BONUS, UNLOCK } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
 import { tavernBuff } from '../shared/han.js';
 import { zaferBuffActive, ZAFER } from '../shared/zafer.js';
@@ -46,17 +46,28 @@ const tikBasla = () => { if (!tik) { sonDurum = durum(); tik = setInterval(tikle
 
 // ---------- Savaş menüsü: 1×4 (Sefer / Keşif / Zindan / Meydan) ----------
 ACT.savas = () => {
+  clearToast();
   kitYukle(); tikBasla();
   const cz = locked('arena'), ka = kAktif(), kb = kBitti();
   const kilit = ka ? `<em class="k4-kilit">${ik('kesif_kilitli_savas', 22)}<span>Keşiftesin</span></em>` : '';
-  const kart = (a, k, ad, alt, rozet = '', off = false, not = '') => `<button class="k4-kart k4-${k}${off ? ' off' : ''}" data-a="${a}"${off ? ' aria-disabled="true"' : ''}><span class="k4-res"></span><span class="k4-bas"><b>${ad}</b><small>${alt}</small></span>${rozet}${not}<span class="k4-gir">${off ? svg('lock') : 'Giriş'}</span></button>`;
+  const kart = (a, k, ad, alt, rozet = '', off = false, not = '') => `<button class="k4-kart k4-${k}${off ? ' off' : ''}" data-a="${a}"${off ? ' disabled aria-disabled="true"' : ''}><span class="k4-res"></span><span class="k4-bas"><b>${ad}</b><small>${alt}</small></span>${rozet}${not}<span class="k4-gir">${off ? svg('lock') : 'Giriş'}</span></button>`;
   const kRozet = ka ? `<em class="k4-rz">${ik('kesif_aktif', 20)}<span data-ks>${sure(S.kesif.end - now())}</span></em>` : kb ? `<em class="k4-rz hazir">${ik('kesif_tamamlandi_bildirim', 20)}<span>Ödül hazır</span></em>` : '';
+  const kisaYol = (action, title, gate) => {
+    const kapali = gate && locked(gate);
+    const attr = kapali ? ` disabled title="${lockNote(gate)}"` : '';
+    const seviye = kapali ? `<span class="k4-lvl">Sv. ${UNLOCK[gate]}</span>` : '';
+    return `<button class="btn k4-ek" data-a="${action}"${attr}>${title}${seviye}</button>`;
+  };
   showModal(`<h2>Savaş seçimi · Tüm kipler</h2><div class="in"><div class="k4-izgara">${[
     kart('svGo', 'sefer', 'Sefer', 'Bölge Savaşları', '', false, kilit),
     kart('kesif', 'kesif', 'Keşif', 'Pasif Sefer', kRozet),
     kart('svZindan', 'zindan', 'Zindan', 'Zindan Akını', '', false, kilit),
     kart('svCz', 'meydan', 'Meydan', cz ? lockNote('arena') : 'PvP Düello', '', cz, cz ? '' : kilit),
-  ].join('')}</div><div class="k4-alt"><button class="btn k4-ek" data-a="svDivan"${cz ? ' disabled' : ''}>Şan Divanı</button><button class="btn k4-ek" data-a="svCzPk">CZ - PK</button><button class="btn k4-ek" data-a="svEtkinlik">Etkinlikler</button></div></div><button class="route-close" data-a="closeModal">Kapat</button>`, `k4sv route-select k4-${halk()}`);
+  ].join('')}</div><div class="k4-alt">
+    ${kisaYol('svDivan', 'Şan Divanı', 'hall')}
+    ${kisaYol('svCzPk', 'CZ - PK', 'arena')}
+    ${kisaYol('svEtkinlik', 'Etkinlikler')}
+  </div></div><button class="route-close" data-a="closeModal">Kapat</button>`, `k4sv route-select k4-${halk()}`);
 };
 ACT.svZindan = () => { closeModal(); ACT.gate({ tab: 'dungeons' }); };
 ACT.svEtkinlik = () => { closeModal(); ACT.gate({ tab: 'events' }); };

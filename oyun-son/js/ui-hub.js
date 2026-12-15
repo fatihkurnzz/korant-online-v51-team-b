@@ -12,7 +12,7 @@ import { rankIdx, rankName, nextRank, sanTotal } from '../shared/rutbe.js';
 import { playFragman } from './ui-fragman.js';
 import { S, now, DEV, devUI, LOCAL, resetLocal, onState } from './api.js';
 import { NUFUS_LINE, FULL_TEXT, blessed } from '../shared/nufus.js'; // nüfus dengesi: Bereket rozeti, dolu ırk kartı
-import { ACT, $, hud, cur, openWin, lockNote, chatbar, esc, fmt, toast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, rewardBand, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
+import { ACT, $, hud, cur, openWin, lockNote, chatbar, esc, fmt, toast, clearToast, run, showModal, closeModal, confirmBox, closeWin, hooks, heroImg, mobImg, avatarImg, faceImg, ico, slotIco, myTier, DEF_W, energyNow, rewardBand, locked, me, titleChip, bonusBox, tName, rkBadge, lootToast } from './ui-core.js';
 import { camRig, project, setShift, setHfov, THREE, RENDER } from './engine3d.js';
 import { show2d, pos2d, hub2dOn, active2d, onHit, onHitOk, sehir2Aktif, S2, S2_BG, k11On } from './hub2d.js'; // 20 Kas Aşama 3: 2B başkent
 import { gfx, TIER_NAMES } from './gfx.js';
@@ -134,9 +134,12 @@ ACT.travel = () => { portalFlash(); PLACE.cur = PLACE.cur === 'carsi' ? 'capital
 // R009 · Gidilecek yerin kilidi ve konumu tek seçim kartında gösterilir.
 const routeCard = (action, title, desc, enter, attrs = '', disabled = false) =>
   `<button class="route-card" data-a="${action}" ${attrs} ${disabled ? 'disabled' : ''}><b>${title}</b><small>${desc}</small><em>${enter}</em></button>`;
-const routePanel = (title, cards, cls) => showModal(`<h2>${title}</h2>
-  <div class="in"><div class="route-grid">${cards.join('')}</div></div>
-  <button data-a="closeModal" class="route-close">Kapat</button>`, 'gatemenu route-select ' + cls);
+const routePanel = (title, cards, cls) => {
+  clearToast();
+  showModal(`<h2>${title}</h2>
+    <div class="in"><div class="route-grid">${cards.join('')}</div></div>
+    <button data-a="closeModal" class="route-close">Kapat</button>`, 'gatemenu route-select ' + cls);
+};
 ACT.gateMenu = () => {
   const here = PLACE.cur, cz = locked('arena');
   const opt = (a, ic, t, sub, off) => routeCard(a, t, sub, off ? 'Kilitli' : 'Aç', `data-art="${ic}"`, off);
