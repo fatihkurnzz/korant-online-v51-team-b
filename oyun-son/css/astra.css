@@ -1620,7 +1620,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #game #modal:has(>.box [data-a=closeModal])::before,
  html.r4-astra #game #modal:has(>.box [data-a=closeModal])::after {content:none!important}
  /* Boyutlar yatay oyun alanına göre hesaplanır. Klavye kendi sınırını uygular. */
- html.r4-astra:not(.vkb):not(.kb) #game #win:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas))>.frame {
+ html.r4-astra:not(.vkb):not(.kb) #game #win:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas,.stalls))>.frame {
   max-width:96%!important;max-height:96%!important
  }
  html.r4-astra:not(.vkb):not(.kb) #game #modal>.box:has([data-a=closeModal]):not(.ledger,.realm-menu) {
