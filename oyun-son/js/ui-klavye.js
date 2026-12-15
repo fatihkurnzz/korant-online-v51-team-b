@@ -65,7 +65,10 @@ function draw() {
   }
   K.box.className = K.num ? 'vk-num' : '';
   K.box.dataset.layout = K.num ? 'num' : K.page;
-  K.box.querySelector('.vk-title').textContent = K.num ? 'Sayı düzeni' : K.page === 'abc' ? 'Türkçe Q' : K.page === 'sym2' ? 'Diğer işaretler' : 'Rakam ve işaretler';
+  K.box.classList.toggle('vk-chat', el.id === 'cbtext');
+  const title = K.num ? 'Sayı düzeni' : K.page === 'abc' ? 'Türkçe Q' : K.page === 'sym2' ? 'Diğer işaretler' : 'Rakam ve işaretler';
+  K.box.querySelector('.vk-title').textContent = title;
+  K.box.querySelector('.vk-mode').textContent = title;
   K.box.querySelector('.vk-rows').innerHTML = rows.map(r => `<div class="vk-r">${r}</div>`).join('');
   preview();
 }
@@ -74,7 +77,13 @@ function preview() { // klavyenin üst şeridi: alanın etiketi ve yazılan meti
   const lab = K.box.querySelector('.vk-lab'), txt = K.box.querySelector('.vk-txt');
   lab.textContent = el.getAttribute('aria-label') || el.closest('label')?.querySelector('b')?.textContent || el.placeholder || 'Metin girişi';
   const v = el.type === 'password' ? '•'.repeat(el.value.length) : el.value;
-  txt.textContent = [...v].slice(-80).join('');
+  const count = K.box.querySelector('.vk-count'), max = el.maxLength;
+  count.hidden = !(max > 0);
+  if (!count.hidden) {
+    count.textContent = v.length + ' / ' + max;
+    count.classList.toggle('full', v.length >= max);
+  }
+  txt.textContent = [...v].slice(-80).join('').replace(/\n/g, ' ↵ ');
   txt.scrollLeft = txt.scrollWidth;
   txt.classList.toggle('bos', !v);
   if (el instanceof HTMLInputElement) { try { el.scrollLeft = el.scrollWidth; } catch { /* yok */ } } else el.scrollTop = el.scrollHeight;
@@ -86,7 +95,13 @@ function fire(el, type, extra) {
 function insert(c) {
   const el = target(); if (!el) return close();
   const v = el.value, max = el.maxLength > 0 ? el.maxLength : Infinity;
-  if (v.length + c.length > max) return;
+  if (v.length + c.length > max) {
+    const count = K.box.querySelector('.vk-count');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      count.animate?.([{ backgroundColor: '#913921' }, { backgroundColor: 'transparent' }], 320);
+    }
+    return;
+  }
   if (el.type === 'number' && !/[0-9.,-]/.test(c)) return;
   el.value = v + (el.type === 'number' && c === ',' ? '.' : c);
   fire(el, 'input', { inputType: 'insertText', data: c });
@@ -116,7 +131,13 @@ function build() {
   b.id = 'vk';
   b.setAttribute('role', 'group');
   b.setAttribute('aria-label', 'Ekran klavyesi');
-  b.innerHTML = '<div class="vk-top"><strong class="vk-title"></strong><span class="vk-lab"></span><span class="vk-txt" translate="no"></span></div><div class="vk-rows"></div>';
+  b.innerHTML = `<div class="vk-top">
+    <strong class="vk-title"></strong>
+    <div class="vk-entry"><span class="vk-lab"></span><strong class="vk-mode" aria-hidden="true"></strong>
+      <span class="vk-txt" translate="no"></span><span class="vk-count" translate="no" hidden></span>
+    </div>
+    ${fn('x', 'Klavyeyi kapat ×', 'vk-close', true)}
+  </div><div class="vk-rows"></div>`;
   (document.getElementById('game') || document.body).appendChild(b);
   K.box = b;
 }

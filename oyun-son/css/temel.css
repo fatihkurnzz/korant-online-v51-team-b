@@ -1117,6 +1117,43 @@ html.a-nofl .bk-crack, html.a-nofl .bk-eye, html.a-nofl .bk-ember circle { anima
   #vk .vk-r .vk-k {flex-basis:42px}
   #vk .vk-lab {max-width:22%}
 }
+#vk .vk-entry {display:flex;align-items:center;gap:1.2%;flex:1;min-width:0}
+#vk .vk-mode,#vk .vk-close,#vk .vk-count[hidden] {display:none}
+#vk .vk-count {
+  color:#dfcb9f;font:600 clamp(12px,calc(var(--vkh)*.23),18px)/1 Roboto,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;white-space:nowrap;padding:.27em .45em;border-radius:3px
+}
+#vk .vk-count.full {color:#ffd495;box-shadow:inset 0 0 0 1px #a16939}
+#vk .vk-txt {text-overflow:clip}
+#vk .vk-txt.bos {box-shadow:inset 0 1px 4px #000,0 0 0 1px #b68e464d}
+#vk .vk-k[data-v]:active {color:#fff5d8}
+@media (min-height:641px) and (min-width:1000px) {
+  #vk {
+    --vkh:clamp(48px,calc(var(--lh)*.067),90px);
+    --vkg:clamp(5px,calc(var(--lh)*.009),13px);
+    padding-inline:max(1.7%,var(--sal,0px),var(--sar,0px));padding-bottom:max(1.2%,var(--sab,0px));
+    background:linear-gradient(#101622ed,#090c14fa),url(../img/safak-pano.webp) center/cover
+  }
+  #vk .vk-top {overflow:visible;padding:0 .45%;height:clamp(44px,calc(var(--lh)*.059),78px)}
+  #vk .vk-title::before {content:"◆  Korant  ·  ";color:#d8ac58}
+  #vk .vk-close {display:grid;flex:none;height:100%;padding:0 .96em;background:linear-gradient(#242633,#101421);font:600 max(14px,calc(var(--vkh)*.25))/1 Roboto,Arial,sans-serif;color:#fff1db}
+  #vk:not(.vk-num) .vk-x {display:none}
+  #vk .vk-r .vk-k[data-v] {font-family:Roboto,Arial,sans-serif;font-size:clamp(18px,calc(var(--vkh)*.32),32px)}
+  #vk .vk-ok {background:linear-gradient(#e4b651,#b18128 38%,#8c5e13 93%,#b38939)}
+  #vk .vk-sp {flex-grow:6}
+  #vk.vk-chat .vk-top {justify-content:space-between}
+  #vk.vk-chat .vk-entry {
+    position:absolute;bottom:calc(var(--lh)*.735);left:50%;transform:translateX(-50%);width:min(77%,1720px);
+    display:grid;grid-template-columns:minmax(0,auto) 1fr auto;gap:calc(var(--vkh)*.16) 1em;
+    padding:calc(var(--vkh)*.37) 1.8%;border:2px ridge #b99950;border-radius:9px;
+    box-shadow:inset 0 0 0 3px #0d1018,0 3px 15px #000b;
+    background:linear-gradient(#0e1423ec,#070b14ed),url(../img/safak-pano.webp) center/cover
+  }
+  #vk.vk-chat .vk-lab {max-width:none;text-transform:uppercase}
+  #vk.vk-chat .vk-mode {display:block;text-transform:uppercase}
+  #vk.vk-chat .vk-mode::before {content:"—  "}
+  #vk.vk-chat .vk-txt {grid-row:2;grid-column:1/-1;font-size:clamp(17px,calc(var(--vkh)*.34),30px);padding:.63em 1em;border-color:#bc9546}
+}
 /* hedef kutu: odakta gibi görünür (gerçek odak yok; sistem klavyesi açılmasın diye) */
 .vk-hedef { border-color:#e7c75a !important; box-shadow:0 0 0 2px #e7c75a99 !important; }
 /* klavye açıkken içerik klavyenin üstünde kalsın (--vkb: klavye yüksekliği) */
