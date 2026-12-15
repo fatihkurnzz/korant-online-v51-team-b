@@ -252,7 +252,6 @@
   #game #win.full #page .relics .kol-odul-t b,#game #win.full #page .relics .kol-odul-t small span:not(:first-child) {display:none!important}
   #game #win.full #page .relics .relic-log button {padding:.25em!important}
   #game #win.full #page .relics .relic-log>button[data-k] {column-gap:.25em!important}
-  #game #win.full #page .relics .relic-log button[data-k]>b {font-size:11px!important}
  }
 }
 @layer astra {
@@ -529,6 +528,21 @@
 
 /* R024 · Başarımlar, unvanlar ve koleksiyon aynı çerçevede. */
 @layer astra {
+ /* Boyut değişiminde başlık, kart ve sayaçlar aynı karede yeniden ölçülür.
+    Döndürülmüş telefonda da uzun ve kısa kenar oyunla aynı yöndedir. */
+ #game #win.full:has(#page .relics):not([hidden]) {
+  --text:clamp(11px,min(1.25vmax,2.6vmin),28px);
+  --gap:clamp(4px,1.2vmin,20px);--line:max(44px,8.1vmin)
+ }
+ #game #win.full #page .relics .relic-log>button[data-k] {
+  height:auto!important;grid-template-rows:auto auto!important;
+  font-size:var(--text)!important;line-height:1.14!important;
+  transition:filter .12s!important
+ }
+ #game #win.full #page .relics .relic-log>button[data-k]>:is(span,b) {
+  font-size:var(--text)!important;line-height:1.14!important;
+  transition:none!important
+ }
  #game #win.full:has(#page .relics) .frame:not(#page) {
   width:100%!important;height:100%!important;border:0!important;
   --shelf:var(--a-ui_halk_panel_center_tile_512) center/cover no-repeat;
