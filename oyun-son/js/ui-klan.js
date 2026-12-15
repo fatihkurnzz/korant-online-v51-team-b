@@ -212,7 +212,7 @@ ACT.klNotice = () => {
     <label><b>Klan içi duyuru</b><small>Yalnızca üyeler görür</small><textarea id="klnote" maxlength="400" rows="8" placeholder="Üyelere duyuru">${esc(C.notice)}</textarea></label>
     <label><b>Tanıtım</b><small>Herkese açık: sıralamadaki klan sayfasında görünür</small><textarea id="klpromo" maxlength="400" rows="8" placeholder="Klanını tanıt">${esc(C.promo || '')}</textarea></label>
     <label class="kl-minp"><b>Başvuru için en düşük güç</b><input type="number" id="klmin" min="0" max="99999999" value="${C.minPower || 0}" inputmode="numeric"></label>
-    <div class="mbtns"><button class="btn red" data-a="klNoticeSave">Kaydet</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'kl-wide');
+    </div><div class="mbtns"><button class="btn red" data-a="klNoticeSave">Kaydet</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`, 'kl-wide diyar-dialog diyar-notice');
 };
 ACT.klNoticeSave = async () => { if (await run('clan.settings', { notice: $('#klnote').value, promo: $('#klpromo').value, minPower: Math.max(0, Math.floor(+$('#klmin').value || 0)) })) { closeModal(); reload(); } };
 
@@ -240,7 +240,7 @@ ACT.klMember = d => {
     <div class="mbtns">${opts.map(k => `<button class="btn sm" data-a="klRank" data-id="${esc(m.id)}" data-rank="${k}">${RANKS[k].name} yap</button>`).join('')}
       ${can(me, 'kick') ? `<button class="btn sm red tehlike" data-a="klKick" data-id="${esc(m.id)}" data-name="${esc(m.name)}">Klandan çıkar</button>` : ''}
       ${can(me, 'transfer') && !m.bot ? `<button class="btn sm blue" data-a="klTransfer" data-id="${esc(m.id)}" data-name="${esc(m.name)}">Reisliği devret</button>` : ''}</div>
-    </div>`);
+    </div>`, 'diyar-dialog diyar-member');
 };
 // Üye kimliği: gerçek oyuncu sayı, yapay üye metin olarak gönderilir (sunucu ikisini de doğrular)
 const mid = id => (/^\d+$/.test(id) ? +id : id);

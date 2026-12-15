@@ -185,7 +185,7 @@
   max-height:none!important;padding:.6em!important;border-radius:5px!important;margin:0 0 .5em!important;
   border:1px solid #856438!important;background:linear-gradient(110deg,#222539,#101422)!important
  }
- #game #modal .box:is(.cxbox,.beast-detail) :is(.phead>div,.grow,.node>span) {min-width:0!important;flex:1!important}
+ #game #modal .box:is(.cxbox,.beast-detail) :is(.phead>div,.grow,.node>span:not(.sico)) {min-width:0!important;flex:1!important}
  #game #modal .box:is(.cxbox,.beast-detail) .phead>:first-child {
   height:calc(var(--size)*7)!important;width:calc(var(--size)*7)!important;object-fit:contain!important;flex:none!important
  }
@@ -323,5 +323,58 @@
  @media (min-width:960px) and (min-height:550px) {
   #game #win.full[data-scr=book] .frame:not(#page):has(.book-inventory) {width:74%!important;height:83%!important}
   #game #win.full[data-scr=book] #page .book-rail .cxtypes button {flex-basis:max(54px,calc(10% - var(--gap)))!important}
+ }
+}
+
+/* Yaratık ve eşya kaydında içerik kayarken işlem şeridi görünür kalır. */
+@layer astra {
+ #game #modal .box:is(.beast-detail,.cxbox) {
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  width:min(96%,clamp(670px,66%,1440px))!important;height:clamp(min(96%,400px),73%,1050px)!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox)>.in {
+  display:grid!important;grid-template-columns:1.12fr 1fr!important;gap:var(--size)!important;
+  overflow:hidden!important;padding:.65em!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section {
+  min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+  padding-right:.3em;scrollbar-width:thin;scrollbar-color:#c59853 #11121a;overflow-wrap:anywhere
+ }
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section>.sec {
+  color:#efc77d!important;letter-spacing:.03em;margin:.75em 0 .45em!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section>.sec:first-child {margin-top:0!important}
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section .phead {
+  flex-wrap:wrap!important;justify-content:center!important;
+  background:radial-gradient(ellipse at 20% 0%,#302e39,#131520)!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section .phead>div:not(:first-child) {flex:1 1 15em!important}
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section .phead p {margin:0 0 .4em!important}
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section :is(.tag,.mut) {color:#dfceae!important}
+ #game #modal .box.beast-detail .book-overview .node>.sico {
+  flex:none!important;display:grid!important;place-items:center!important;
+  width:2.8em!important;height:2.8em!important;box-sizing:border-box!important;overflow:hidden!important;
+  border-radius:6px!important;border:1px solid #a5834d!important
+ }
+ #game #modal .box.beast-detail .book-overview .node>.sico :is(img,svg) {
+  width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section .tag {flex-shrink:0!important}
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section .cxwho {display:flex;justify-content:center;gap:.6em}
+ #game #modal .box:is(.beast-detail,.cxbox)>.mbtns {
+  margin:0!important;padding:.36em!important;display:flex!important;justify-content:center!important;
+  gap:1em!important;border-top:1px solid #846431;background:#0d0e16!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn {
+  flex:none!important;width:min(44%,16em)!important;height:auto!important;min-height:44px!important;
+  font:600 1em/1.1 "K11 Sans",sans-serif!important;color:#fff1d1!important;
+  background:linear-gradient(#2e3648,#111421)!important;border:2px ridge #be9657!important;border-radius:5px!important;
+  box-shadow:inset 0 0 0 2px #0c0909!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn.red {background:linear-gradient(#b47f35,#774618)!important}
+ #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn:active {filter:brightness(1.3)}
+ @media (max-height:480px) and (orientation:landscape),(max-width:480px) and (orientation:portrait) {
+  #game #modal .box:is(.beast-detail,.cxbox) .in>section .phead>:first-child {height:4em!important;width:4em!important}
+  #game #modal .box:is(.beast-detail,.cxbox) .in>section .row {flex-wrap:wrap!important;gap:.35em!important}
  }
 }

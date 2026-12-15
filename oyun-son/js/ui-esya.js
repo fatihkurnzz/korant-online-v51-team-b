@@ -201,16 +201,16 @@ ACT.mob = async d => {
   const M = MOBS[d.id], r = await run('codex.get', { mob: d.id });
   if (!r) return;
   const st = mobStages(d.id), el = mobElements(d.id), res = mobRes(d.id, 99);
-  showModal(`<h2>${esc(M.name)}</h2><div class="in" style="text-align:left">
-    <div class="phead">${mobImg(d.id, true, 'full')}<div><p><b>${mobKind(M)}</b> · ${fmt(r.kills)} kesim</p>
+  showModal(`<h2>Ansiklopedi · ${esc(M.name)}</h2><div class="in" style="text-align:left">
+    <section class="book-overview"><div class="phead">${mobImg(d.id, true, 'full')}<div><p><b>${mobKind(M)}</b> · ${fmt(r.kills)} kesim</p>
     <p>Saldırı türü: <b>${coefName(mobClass(d.id))}</b>${el.length ? ` · elementleri: <b>${el.map(e => ELEMENT[e]).join(', ')}</b>` : ''}</p>
     <p>Zayıflığı: <b>${ELEMENT[M.weak] || 'yok'}</b> <span class="mut">(+%${RULES.weak} hasar alır)</span></p>
     <p>Dirençleri <span class="mut">(Sv. ${MOB_RES_LEVEL}+)</span>: ${Object.keys(res).length ? RES_KEYS.filter(k => res[k]).map(k => `<span class="cf">${STAT_LABEL[resKey(k)]} ${fmtPct(res[k])}</span>`).join(' ') : '<b>yok</b>'}</p>
     ${st.length ? `<p><b>Aşama:</b> ${st.map(s => s.replace('-', '.')).join(', ')}</p>` : ''}</div></div>
     <p class="sec"><b>Yetenekleri</b></p>${M.skills.map(s => `<div class="node">${sico(SKILLS[s])}<span><b>${SKILLS[s].name}</b>${describe(SKILLS[s])}</span></div>`).join('')}
-    <p class="sec" style="margin-top:8px"><b>Ganimet</b> <span class="mut">kesim başına</span></p>${r.rows.map(x => `<div class="row">${dropIco(x.key)}<div class="grow"><b>${esc(dropLabel(x.key))}</b><br><span class="mut">${x.got} kez düşürdün</span></div><span class="tag rate">${fmtRate(x.rate)}<small>${oneIn(x.rate)}</small></span></div>`).join('')}
+    </section><section class="book-sources"><p class="sec" style="margin-top:8px"><b>Ganimet</b> <span class="mut">kesim başına</span></p>${r.rows.map(x => `<div class="row">${dropIco(x.key)}<div class="grow"><b>${esc(dropLabel(x.key))}</b><br><span class="mut">${x.got} kez düşürdün</span></div><span class="tag rate">${fmtRate(x.rate)}<small>${oneIn(x.rate)}</small></span></div>`).join('')}
     ${r.elite?.length ? `<p class="sec" style="margin-top:8px"><b>Azılı hâli</b> <span class="mut">kesim başına</span></p><div class="chips elc">${r.elite.map(x => `<span class="chip">${esc(dropLabel(x.key))} <b>${fmtRate(x.rate)}</b></span>`).join('')}</div>` : ''}
-    <div class="mbtns">${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Git</button>` : ''}</div></div>`, 'beast-detail');
+    </section></div><div class="mbtns">${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Aşamaya git</button>` : ''}<button class="btn" data-a="closeModal">Kapat</button></div>`, 'beast-detail');
 };
 ACT.goStage = d => { closeModal(); ACT.gate({ tab: 'zones', zone: d.id.split('-')[0] }); };
 
@@ -269,14 +269,14 @@ ACT.cxItem = async d => {
   const it = { b, g, p: minPlus(b) }, st = itemStats(it), top = itemStats({ ...it, p: maxPlusOf(it) }); // takı dışı eşya +1'den başlar
   const who = B.cls ? B.cls.map(c => CLASSES[c].name).join(', ') : 'Herkes', kind = B.kind === 'armor' ? `${SLOTS[B.type]} zırhı${B.set ? ` · ${B.set} seti` : ''}` : (WEAPONS[B.type] || JEWELS[B.type]).name;
   showModal(`<h2 class="gn g${g}">${esc(B.name)}</h2><div class="in" style="text-align:left">
-    <div class="phead cxhead">${ico(it, 'xl')}<div><p>${rarTag(g)} <b>${kind}</b>${handText(B)}</p><p>Gereken seviye: <b>${B.req}</b> · Kuşanan: <b>${who}</b></p>
+    <section class="book-overview"><div class="phead cxhead">${ico(it, 'xl')}<div><p>${rarTag(g)} <b>${kind}</b>${handText(B)}</p><p>Gereken seviye: <b>${B.req}</b> · Kuşanan: <b>${who}</b></p>
       <p>${statText(st, it)}</p>${coefChips(st)}<p class="mut">+${maxPlusOf(it)} hâli: ${statText(top)} · Bileği taşı: ${STONES[stoneGrade(it)].name}</p></div>
       ${B.cls && B.kind !== 'jewel' ? `<span class="cxwho">${B.cls.map(c => heroImg(c, false, 'sm', S.faction, DEF_W[c])).join('')}</span>` : ''}</div>
-    <p class="sec"><b>Nereden düşer</b> <span class="mut">oranlar sunucunun drop tablosundan</span></p>
+    </section><section class="book-sources"><p class="sec"><b>Eşya kaynakları</b> <span class="mut">· düşme oranları</span></p>
     ${r.rows.map(x => sourceRow(x, B)).join('')}
     <div class="row">${resTile('akce', 'sm')}<div class="grow"><b>Yemin Pazarı</b><br><span class="mut">Başka oyuncuların ilanlarından satın alınabilir. Tüccar ayrı bir tezgâhtır.</span></div></div>
     <p class="mut">Yaratık oranları kesim başınadır. Premium üyelik ve Üstün Irk bonusu kademe eşyası oranını artırır.</p>
-    </div>`, 'cxbox');
+    </section></div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'cxbox');
 };
 
 // B3 son5 (Çanta, P35 Bağımsız Çanta): "Seçili Eşya" gövdesi (.ivbody; ui-envanter.js itemCard) tam satıra yuvarlanır — Sohbet fitRows /

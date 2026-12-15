@@ -211,9 +211,53 @@
 }
 @layer astra {
  /* Dar telefonda seçenekler ayrı kayar, geri dönüş her zaman erişilebilir. */
- html #game #modal>.diyar-dialog:is(.diyar-exchange,.diyar-portraits)>.mbtns {
+ html #game #modal>.diyar-dialog:is(.diyar-exchange,.diyar-portraits,.diyar-path,.diyar-notice)>.mbtns {
   flex:none!important;align-self:stretch;width:auto!important;
   padding:calc(var(--gap) * .6) var(--gap)!important;margin:0!important;
   background:linear-gradient(#211b16,#120f10)!important
  }
+}
+
+@layer astra {
+ html #game #modal>.box.diyar-dialog:is(.diyar-notice,.diyar-path) {--dw:clamp(700px,calc(.685 * var(--lw)),1340px)}
+ html #game #modal>.diyar-notice .kl-notes {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)!important
+ }
+ html #game #modal>.diyar-notice .kl-notes label,
+ html #game #modal>.diyar-path :is(.ykv>div,.ypp) {
+  display:grid;min-width:0;gap:.3em;padding:.8em;border:1px solid #92733e;border-radius:5px;
+  background:linear-gradient(110deg,var(--tint),#17151b);color:var(--ink)
+ }
+ html #game #modal>.diyar-notice .kl-notes label {grid-template-rows:auto minmax(2.8em,auto) 1fr;align-items:start}
+ html #game #modal>.diyar-notice .kl-notes label.kl-minp {
+  grid-column:1/-1;grid-template: auto / minmax(0,1fr) minmax(8em,32%);align-items:center
+ }
+ html #game #modal>.diyar-notice .kl-notes :is(textarea,input) {
+  width:100%!important;box-sizing:border-box!important;min-height:44px!important;min-width:0!important;
+  background:#0e0d14!important;border:1px solid #795c3d!important;color:#fff3db!important;
+  border-radius:4px!important;resize:none!important;padding:.5em!important;font:inherit!important
+ }
+ html #game #modal>.diyar-notice .kl-notes textarea {height:clamp(5em,calc(.21 * var(--lh)),14em)!important}
+ html #game #modal>.diyar-notice .kl-notes :is(textarea,input):focus {outline:2px solid #f2c878}
+ html #game #modal>.diyar-notice .kl-notes small,
+ html #game #modal>.diyar-path .ykv small {color:#e2cba5!important;font-size:.96em!important}
+ html #game #modal>.diyar-path .ypk {display:flex;justify-content:center;align-items:center;gap:.7em}
+ html #game #modal>.diyar-path .ypp {
+  flex:auto;display:flex!important;justify-content:center!important;align-items:center!important;gap:1em!important;
+  background:linear-gradient(125deg,#222334,#111016)!important;color:#f7ddaa!important;
+  border:1px solid #9f7e43!important;text-shadow:0 1px #08070b!important
+ }
+ html #game #modal>.diyar-path .ypp b {color:inherit!important;font-size:1.2em!important}
+ html #game #modal>.diyar-path .ypp .sico {width:3em!important;height:3em!important}
+ html #game #modal>.diyar-path .ypp .sico img {height:100%!important;width:100%!important;object-fit:contain}
+ html #game #modal>.diyar-path .ykv>div {border:1px solid #8d6d43!important;background:linear-gradient(#241e1d,#141320)!important}
+ html #game #modal>.diyar-path .ypp.to {border-color:#f4bd5a!important;color:#ffdb96!important;background:linear-gradient(110deg,#443019,#211812)!important}
+ html #game #modal>.diyar-path .in>p.path-role {text-align:center!important;color:#ebcd8f!important;margin-top:.7em!important}
+ html #game #modal>.diyar-path .ykv {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+ html #game #modal>.diyar-path .ykv>div {display:block;text-align:center}
+ html #game #modal>.diyar-path .ykv small {display:block;margin-bottom:.25em}
+ html #game #modal>.diyar-member .mbtns {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html #game #modal>.diyar-member .mbtns>.tehlike:last-child:nth-child(odd) {grid-column:1/-1}
+ html #game #modal>.diyar-member .mbtns>.tehlike {background:linear-gradient(#8a3524,#4b1311)!important}
+ html #game #modal>.diyar-dialog .mbtns>.btn:active {filter:brightness(1.3)}
 }
