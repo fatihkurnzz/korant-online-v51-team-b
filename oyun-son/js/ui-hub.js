@@ -774,8 +774,8 @@ function cityDrawer(more) {
       ${drawerIcon(tab || action)}
       <span>${label}</span>${notice ? '<i class="drawer-gem" role="img" aria-label="Yeni"></i>' : ''}
     </button>`;
-  showModal(`<header><h2>${more ? 'Diğer' : 'Menü Çekmecesi'} <span>(${links.length} kısayol)</span></h2></header>
-    <nav aria-label="${more ? 'Diğer kısayollar' : 'Ana kısayollar'}">${links.map(link).join('')}</nav>
+  showModal(`<header><h2>${more ? 'Diğer' : 'Menü'}</h2></header>
+    <nav aria-label="${more ? 'Diğer kısayollar' : 'Ana kısayollar'} · ${links.length}">${links.map(link).join('')}</nav>
     <footer>
       <button type="button" data-a="${more ? 'drawer' : 'drawerMore'}">
         <span>${more ? 'Kısayollar' : 'Diğer'}</span><i aria-hidden="true">${more ? '‹' : '›'}</i>
@@ -894,10 +894,10 @@ function realmProfile() {
       style="--grade:${grade.color}">${ico(it)}<span>${SLOTS[key]}${it.p > 0 ? ` <b>+${it.p}</b>` : ''}</span></button>`;
   };
   showModal(`<header>
-      <button data-a="closeModal"><i aria-hidden="true">‹</i><span>Geri</span></button>
       <i></i><h2><span>Profilim</span> <b translate="no">${esc(S.name)}</b></h2>
       <span><span>Sv.</span> ${S.lvl}</span><span>${en.e}/${ENERGY.max} <span>Enerji</span></span>
       <button data-a="settings" aria-label="Ayarlar">${PF_GEAR}</button>
+      <button class="x" data-a="closeModal" aria-label="Kapat">×</button>
     </header>
     <section>
       <aside>

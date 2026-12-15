@@ -1,0 +1,367 @@
+{
+  "nb3_a_warrior_0_chest": [
+    "E01_02_a_warrior_0_chest.png",
+    "b7f9aa7304a001dbbc848e1d425cc26b19c4575e8b3760d9372615531e6472c3",
+    "ad97ff1e0d54c851e5295bb2ff346228bb2fb0e66c306ba5f817aeff25906682"
+  ],
+  "nb3_a_warrior_0_gloves": [
+    "E01_04_a_warrior_0_gloves.png",
+    "556ba93d36cabbf82b434a7c3648a18036ce4cce8b06ea23a9bfa6e88f0b7021",
+    "bae3b3afd055c147b279a8dc356918fe94cb69fbb4a9384ceeb653038f993161"
+  ],
+  "nb3_a_warrior_0_helm": [
+    "E01_01_a_warrior_0_helm.png",
+    "3e6beadb40e6f72c3d390d646f7f8e82371bb76f2737a82cf9a2d961624031bf",
+    "17f939405ca6b76a679da27ce1dd9c9e46220763e758444b8e8f5a4469d9b06b"
+  ],
+  "nb3_a_warrior_0_legs": [
+    "E01_03_a_warrior_0_legs.png",
+    "0e38c19a2d6996f851d0916fbc2d2aa15548b7bd51e2e039120bb6e9a74c0e6f",
+    "6a9bfd634cefd0a44feb92a85e6ec2f315c2f901eb84d15fb4070eb0862e98ab"
+  ],
+  "nb3_a_warrior_1_boots": [
+    "E01_09_a_warrior_1_boots.png",
+    "a9e813eb9138ee92077b9dd48df7ed9a19c4380a0ca7aaa9b995b38e2b2814a6",
+    "b5b360a25b2ce9fe509ce9373971543e43c92fccb7f0a831a293e25307a54381"
+  ],
+  "nb3_a_warrior_1_chest": [
+    "E01_06_a_warrior_1_chest.png",
+    "411f5283ed8e51be552cbc76efd69d1c7bffa79dd002e5b4c18972f48f29cf3e",
+    "8793bbbc47e9eae74aadb7217ef29cf82b81feb0fd927dec03541ec438fe5d7e"
+  ],
+  "nb3_a_warrior_1_gloves": [
+    "E01_08_a_warrior_1_gloves.png",
+    "c3f82dd6f2f1873039c9de62cca4009d7176d98d8cd174bb7bc4ead9f54090a0",
+    "29af2031a8bbf7764b9a53151a462a7304ae849109bed74a6a3fda15725875cf"
+  ],
+  "nb3_a_warrior_1_helm": [
+    "E01_05_a_warrior_1_helm.png",
+    "d0439499ae50ca40688b79e6fe989f226f748be087cc8a2596f3ed3e29d58aa0",
+    "89b0015833f81dc8f13c81965c4986a7b25ba9a90fe3e28529efb4ddb3b0d3c4"
+  ],
+  "nb3_a_warrior_1_legs": [
+    "E01_07_a_warrior_1_legs.png",
+    "4da2378c3118c96bfe5b4a69a838eda9aeb9191a50ba03c54fb67dee64140cb0",
+    "3830096e8e9991a8ab3135775fdf9045e8dd1a5c39f7f220d86a10467bcf28b3"
+  ],
+  "nb3_beard_1": [
+    "H02_01_beard_1.png",
+    "1dec64b088f46d46e6005b616b79732cb82a6c13bead9e5d32fac7084e2a174d",
+    "26dfcbbdae9902a188b2782511ce3ddcdd7e6883edf109dbe8c933cbe8b0de12"
+  ],
+  "nb3_beard_2": [
+    "H02_02_beard_2.png",
+    "767dcc14509fada4d6795c911b0f147f7e40da61bdcabcf8bb42ab643c80a1db",
+    "e5f87cd7e7685ac03f6456932d50f3c4a9a93555025e4eb623744d32831a817f"
+  ],
+  "nb3_beard_3": [
+    "H02_03_beard_3.png",
+    "655e36788852a5ca99b493e09806ec391b82eed7b061642ac68296076c0cae24",
+    "edf0382678b5a973f5c05693d0adc8e1e65f29b386ec94659d2ad14173820520"
+  ],
+  "nb3_beard_4": [
+    "H02_04_beard_4.png",
+    "c40ffccff61302df705636a3ddb078e6a6488d6969b1a37f2cf9aa55cd28b825",
+    "be6faef55700f7d54cb2aa3c13fb92f59ecd810a0f04623f74e4cf8e01f11630"
+  ],
+  "nb3_beard_5": [
+    "H02_05_beard_5.png",
+    "0e77e97e2871912c7eb99af1b07c9c597c8d91adf68f5276f459a6a8bceaf277",
+    "dc9ec62720fde9e5931dfc83a02157b3d0875011ecd322416c2282ae34ab9154"
+  ],
+  "nb3_beard_6": [
+    "H02_06_beard_6.png",
+    "2fd606fe6142b226f2f9e68e207749ec3e5ab8482b1e677a088426935739253c",
+    "8007f4cc829ee523b56553a0501df8c4a97dead2459aa2f932bcd24e68da0c47"
+  ],
+  "nb3_bos_belt": [
+    "U01_11_bos_belt.png",
+    "9e277e353967ead7635072319635d464621184c078d2ddd09f0d6474c67c9920",
+    "93a671a35c84dab65c79fd6be1e557020fbb803c37a67eef9364b06eb2aeff95"
+  ],
+  "nb3_bos_boots": [
+    "U01_07_bos_boots.png",
+    "b72739e38b3942a64d8f67eb4a82130661869ad3058c7628f78431ac3a796feb",
+    "095f7e5d6e5c9ebc837f55024323fe0c8d1fdefea7b4b89229fea070a2c13be9"
+  ],
+  "nb3_bos_chest": [
+    "U01_04_bos_chest.png",
+    "ba62f6a0f4c03133f481b5d2795c0c36652ad40533bbf154c499f14c4c9dcce1",
+    "f9c048d029634a0299e9e28ba80d19e3056a895a368b8aad18981efe4778fc17"
+  ],
+  "nb3_bos_ear": [
+    "U01_08_bos_ear.png",
+    "ca203bb55d7f08dd0dd552e6b15d1bbf385b307bdfa12ac8da4042cfcf83148c",
+    "4fd2e1caf997a907211e88a8b3fe352ab630bce5408b26e3a1d541f0ea78ac7f"
+  ],
+  "nb3_bos_gloves": [
+    "U01_06_bos_gloves.png",
+    "1261a3764da2f7ad77b632d1b2050fc81c4965f89e5e3a4412eada40e85c81cd",
+    "35e69bbf808031c13784df983afaef8341a333666a5a97a552c280ec164e21b9"
+  ],
+  "nb3_bos_hand_main": [
+    "U01_01_bos_hand_main.png",
+    "bda1aa26d4eef4b9584a110abef6c0531060801cf110e27a2274535b088adb7a",
+    "e529aefa7343e11cd8a24fc3461acca9a2b9376b84111407891ba3cec504bfdc"
+  ],
+  "nb3_bos_hand_off": [
+    "U01_02_bos_hand_off.png",
+    "ab874bb71ab257b30fa21d795bd3d87d4229ddd61029c8ce46ab581c96f222e8",
+    "78d3f06c6a68144593731e08f66afbff0dc56cfa1fc21358d9f7e6f858b5f655"
+  ],
+  "nb3_bos_helm": [
+    "U01_03_bos_helm.png",
+    "bc6b0f48a0901a139b34bf0a59f0901e6c6649f91e208bad24e2a7fad2118b75",
+    "9e0f7f80fcc9febb31af0907fbfeea4a4741ddb5e5f4d102244a190b8425b3d2"
+  ],
+  "nb3_bos_legs": [
+    "U01_05_bos_legs.png",
+    "1b25bbc364dfc15271008ca3a5b5dcedecf2755ec45747f5879c08c9495cdf2b",
+    "ea08b10138c4edc0ad017c2c7ee97d34f63e5acdfbf7e8dc49b4c991faf637da"
+  ],
+  "nb3_bos_neck": [
+    "U01_09_bos_neck.png",
+    "56eb18ccd511dead9c4105fc870cc8e099ebddfe7d709a766bb39776db6ce160",
+    "59f7fcde93ff301e097f034b441030ea54846da4d11c1ec7655aab7efc1d0a0b"
+  ],
+  "nb3_bos_ring": [
+    "U01_10_bos_ring.png",
+    "2501789a266df6547f42776983fc34b125c54017f032a39b76ed440e7dce784d",
+    "fda94f177c74b65080b44b39e233ec43afe384649c8d386758457b339a963c98"
+  ],
+  "nb3_date": [
+    "U02_03_date.png",
+    "302f3f422da08fb51c3ecfe3be43ca3b6e1d311871dda6fde022e06228d50f45",
+    "bd6b3d865e2c3e07b352f9185c4c91c9b4ac3564a94e60650c32a91e3c3ef424"
+  ],
+  "nb3_empty_mail": [
+    "U03_13_empty_mail.png",
+    "370c1df92fc0bbba4042ecd8348c4bf243b1818f6cc8a25b6ac23f73ac2ddf25",
+    "95728a02e9cd8b0084720a35a1f449cd6c14ee175c06051dcc5eee42a7a074b9"
+  ],
+  "nb3_empty_market": [
+    "U03_16_empty_market.png",
+    "cdffe0c11c5d72acfd333be58864e9ad89c697f608a96e8f36ed557828357d6b",
+    "828c3a106a6e1a38ca8da5a9f194cf1bba593053483632bab8a4d8d014a75a04"
+  ],
+  "nb3_empty_quest": [
+    "U03_15_empty_quest.png",
+    "2114ff0084537e0ee292e680363337d91472a4ac244ec1b36922081c807a7707",
+    "80ca86d890d4ca9e91729fdc5ea2b53f57bb483c4366dd971e4bb08a170b8fc4"
+  ],
+  "nb3_empty_social": [
+    "U03_14_empty_social.png",
+    "2d8a851c00a8b9f2ec5ffdbd87543dfcecabd6a3b32b2386dff5422f81b078a2",
+    "d981a5cf533b9ff5f071cfb5fa0e1924e89c3f5814111678c67432ba62886f21"
+  ],
+  "nb3_gift_1": [
+    "U03_01_gift_1.png",
+    "37d55039ec2059d1e22032f86cb9e408b6810a0bd425cd42b1f8e757e69cd9a2",
+    "b6bd49963dc30b98ffe7c74c7ada63cb327c711ae80d7ad338870ea5131cfe9b"
+  ],
+  "nb3_gift_2": [
+    "U03_02_gift_2.png",
+    "571a742bd5965c4035a5b2b16427a639b5e13cd5eb941ad8f3e6a05b134cace6",
+    "c1885c1932a03c801bfe12a2c95b04fda72b62c6242ee3c1230ae37a4a858fb2"
+  ],
+  "nb3_gift_3": [
+    "U03_03_gift_3.png",
+    "3f8e83367d35675d01a1ef9e76ad9fc28dd89a2b79b1d89731235c3453873cf7",
+    "9c7685d46d0ab64971f367fec1729b131508c12ea60d5ddc1b7483e5939b55fe"
+  ],
+  "nb3_gift_4": [
+    "U03_04_gift_4.png",
+    "5110ce7fc8f910a715ced1320098e4e1f7db5fe6191e644a03e2b26767318675",
+    "7199da3279c792e6d608f42b6bce9cad27cb35e702c2ea94e46f9d1c708f75a9"
+  ],
+  "nb3_gift_5": [
+    "U03_05_gift_5.png",
+    "6dd621f0b26e7417456fe0617623377fe9460f9d88516586ff4e41be5fbe031d",
+    "3e18b59ce2b16e476924e8eb26b26298640b612252772888c866c85c55eb8b00"
+  ],
+  "nb3_gift_6": [
+    "U03_06_gift_6.png",
+    "04564abe2cd32985e52c22b4560270e6d4518c1b4ff4bdbe2c3cc1159f4b0ad9",
+    "b6d555fc4791909b5300fe631997fb4b79a711e26a48d2896ee32d29fadb3427"
+  ],
+  "nb3_gift_7": [
+    "U03_07_gift_7.png",
+    "d071c4da42d34dbb1d766a3ece0a5737d96b94ce8d0ad8650c5ab77f30521b17",
+    "d05ce705222591551cd521b2f3bc72bd3943d15be26ec3e2cd4eaf5d91578847"
+  ],
+  "nb3_gift_taken": [
+    "U03_08_gift_taken.png",
+    "990f6cfc1ae6cd692523d42f9767c7ceeb73a57a2898de2081e77c847e56f7c1",
+    "6a41c197226e4b0b7347648843c0399117000b0764ce0f94e9884ba1131c587f"
+  ],
+  "nb3_hair_1": [
+    "H01_01_hair_1.png",
+    "d2c4d39e90bcdb112cc03b9c5b8c08db27bc5077818dbed4a5c1d97b60429baa",
+    "ba4456d2c8be2e58ffcdb4f8fe19768c75ce1b98486b14277955a9892bdd2752"
+  ],
+  "nb3_hair_2": [
+    "H01_02_hair_2.png",
+    "aa701aa1684ff51e28ae749f6e74c9c7a9685f5545b24f906ddea90e9dec3e49",
+    "b4f931f5c4310dfe197c37253985c3ac112913f7d2c229b5d37fe9069b603707"
+  ],
+  "nb3_hair_3": [
+    "H01_03_hair_3.png",
+    "a716b822faf09e13ccffa5e660f8d02ffcc7bef903b33b61e760e323cbffa683",
+    "ac9f0f7a9abd3636408aaf9dc6388d2247ae368e7947b8b6eb797cb93f1a6870"
+  ],
+  "nb3_hair_4": [
+    "H01_04_hair_4.png",
+    "f560f4af3a1a0ed7b47e0c80dfe5b740a9bcbfc854dd31c6738feaf5c8a48563",
+    "77d41b61b488be477c2b280479f2805ea5a7172e769c53225fbfdd683ec672e9"
+  ],
+  "nb3_hair_5": [
+    "H01_05_hair_5.png",
+    "ce82b06e41266ba69ed23cc1c79d374860cebc1a8ac6e897f504095287c56faa",
+    "72873743c7b19714a236cfa35f74ac14b9302d789b41a0ffd80f5768cf897f08"
+  ],
+  "nb3_hair_6": [
+    "H01_06_hair_6.png",
+    "296a5025b19a5b920b2ed49cc23ce2f448f6f321b44f2e7b46139a1d5154a7c4",
+    "0aaef47b7dc67900fcc9ae63ec79ad7ad52334466be274d2538e5bb001e64a64"
+  ],
+  "nb3_hair_7": [
+    "H01_07_hair_7.png",
+    "b424d64cba2ecc8141e235d40fc19f552b0d758d95a4a9db2aed453f4ead8be2",
+    "17fcc0e78d87f8510a72b446ce340496a59397bd188381b89f5e8568c0c2467c"
+  ],
+  "nb3_hair_8": [
+    "H01_08_hair_8.png",
+    "8aac4c1299d51d9b8bb8c255dc2d27c65ad417aeed38a93dc596d57f58c9d17d",
+    "6cd3981728c97f9afc05a2cf3381a67194136ff0fb2cd37c5b14fe43805756a4"
+  ],
+  "nb3_hair_9": [
+    "H01_09_hair_9.png",
+    "712bd8e201f7edb55f12ae8fbfda57847c1465f27708fc364ba59b5e8fa55e41",
+    "5486ea9cf98b9927813657f98114cf0adb73ddce57cfad012f203f8289eae1c3"
+  ],
+  "nb3_j_belt_0": [
+    "E01_15_j_belt_0.png",
+    "c1b7ec2b9c32c7dab52c14008cc8045dc09dd562d4be88c1a4c4ecfba6d93f2c",
+    "d6159dbaf976b0ffa60c1b73398b7563f42792e544ba6c639855e0fb89017e97"
+  ],
+  "nb3_j_ear_0": [
+    "E01_12_j_ear_0.png",
+    "9d5fccd1db0d7c7f3f350929b547fab050262430f1213154857c1bfb04eb6940",
+    "137fa2975702c15ce6fbaf45010fb4aeeeed4905af13c4e5225715869e8d51df"
+  ],
+  "nb3_j_neck_0": [
+    "E01_13_j_neck_0.png",
+    "c60c2f76c4ef3cb42e228a839837004d5f7cdf8beda9174927fb42a2a431ff10",
+    "e59e680d3be5d63501af78cbdd65da10939f0f975d5f2e35a4e0437f44ee7e4b"
+  ],
+  "nb3_j_ring_0": [
+    "E01_14_j_ring_0.png",
+    "875334c275ee4b17341738175bf098ebda8f8952144e2e0ae347d27a203861d7",
+    "a010fec4bc5ff121f9171ee1000b16274853e60a7035694ebb165903195ba35a"
+  ],
+  "nb3_kragmir_maelis_oda": [
+    "K01_01_kragmir_maelis_oda.png",
+    "bf97d28579420f374e10ceef4f6cae41940d931b01f4e3b4fe475f427c99ed1d",
+    "c0a5bbfa53344f5d599ed667de502c60379a402c751385a2b4e0deda96eb16ff"
+  ],
+  "nb3_kragmir_maelis_tezgah": [
+    "K01_02_kragmir_maelis_tezgah.png",
+    "b310a96638c0e9594168ce53c33eee5b6db42e2a02d9a9bab15d240b082d01cd",
+    "b578f75089bedc343757606036f13ba25efe5e69c41f4a6a32a34f255de2ca03"
+  ],
+  "nb3_list": [
+    "U02_05_list.png",
+    "ce1e2a438a51167353743347b0146b293c7e469d70f43741814cd52179a1d5e2",
+    "e8c3178cd90f39fe6127490c635353b545886dc274b87e783430f8063db73e30"
+  ],
+  "nb3_menu_friends": [
+    "U01_14_menu_friends.png",
+    "47f7d82efa77e17a185da20c4097bebe9df3759806319d745218284743694315",
+    "80f38eeec9461f69dbabe8490b01f77c9466c62d3175276b60f9383afc6478d4"
+  ],
+  "nb3_menu_guide": [
+    "U01_16_menu_guide.png",
+    "481096190fdb258917ca15685f2866d787249ea9a35d0b8506320990a63819ea",
+    "fa18ad3681c8269fa20a05572c9dbcedd72f6129a1316d634bb9c0111f4703fc"
+  ],
+  "nb3_menu_help": [
+    "U01_15_menu_help.png",
+    "463eb0d2447c57aede33bfded3c192c764362fdab4b9444e3ee873eec15bde70",
+    "006d1d0e272dff3982078fd299da81aeb0b35261db487814404833fdeb3a1780"
+  ],
+  "nb3_menu_rank": [
+    "U01_13_menu_rank.png",
+    "cf22b118a8eaa8634fa9ab6c5558de8217ca70b3ef4db3992f3e5a965b88c7ca",
+    "4284ba2ae6fca232a4e7d1f7efc462cf8b5fc55810ee81daee8f35d849ba3229"
+  ],
+  "nb3_menu_selected": [
+    "U02_02_menu_selected.png",
+    "e6b6c03c7e5191a3a2bf9151e5dc2043358a6e757ae41af621c33670eca06dde",
+    "9c6392c4e7ad0fed1884e063c9731bc3b722d90076c15e68a4d9962f9f84e076"
+  ],
+  "nb3_menu_talent": [
+    "U01_12_menu_talent.png",
+    "52ba59b44806109a0d6d0342378e1669e24767140347941f4719ea90ffca7a1c",
+    "21cae3bafbea28e4eb5446c9347ba60be58115e8a26755b58e032a5c713cb80d"
+  ],
+  "nb3_menu_tile": [
+    "U02_01_menu_tile.png",
+    "65d4a9b68a40ad41dc55a4e611d57a1c87ddb5e3f403303651f2340c4702d446",
+    "3421e25f78365f3e7510ca3eebc54dea877d68056b20c08b6444b51e7f925866"
+  ],
+  "nb3_new": [
+    "U03_10_new.png",
+    "b919c9e78851500b28a6dbd6e8e4cb2dd9794b8cecdb1695e7a8ff44dac1aef6",
+    "7359755af3dbb75272ff6ddc0f29b7b79259471afa4a998188509df3d7f33871"
+  ],
+  "nb3_news": [
+    "U03_11_news.png",
+    "c2dfac43ddeaa4000968bb34030fda5de85144ced0b19b58cbc7468b466cf445",
+    "da31a47529e2281977896713158b45e00d910ea7d2db02a7a58cc576622f1cbb"
+  ],
+  "nb3_read": [
+    "U03_12_read.png",
+    "7ec3c49ade1d75109250091a8a1592847589de5b66db177e441f50a5d36c8ca1",
+    "5a9374ee46a3a708db9844d4c717328d875574f837f9eb3dba258b1220f4081f"
+  ],
+  "nb3_ready": [
+    "U02_08_ready.png",
+    "ec01c708cead897eb2277a81d1139205e08d4a7f89ddddd910e38f465dd785b4",
+    "04eaa62b28b9258e9d6b2802c15552d4c1537151133be36b9fd550aa4b60175e"
+  ],
+  "nb3_streak": [
+    "U03_09_streak.png",
+    "cbf03aa7b3193d46dc4adfcb04efea90386b254adbceaed285bd234dce3fd3cc",
+    "854cbf8e9d32160d611695d097f0aa7726d0a40809953cf74a300206f5297c20"
+  ],
+  "nb3_task": [
+    "U02_07_task.png",
+    "2be58fc0deaaaac4782f43973d627e5aec69ab25a4e3493d12c8aa1745200983",
+    "d350acf636f9ad13d233978033e6f5812bc7cbc9954400cfb098a29e5b6e1cf5"
+  ],
+  "nb3_today": [
+    "U02_04_today.png",
+    "eaa3695a58928e3d3f463356548c80d0e72d364bd8fd6dc2c3f3e4f4d4eb6e6d",
+    "47a50498bac5b5c69db6fb772acf97420917d7672f9426b416b8bc623c737b88"
+  ],
+  "nb3_unread": [
+    "U02_06_unread.png",
+    "875eadbfec6ee0971c8f041e53759bbf956113bc3e0044873da7771db2e687a0",
+    "1f0dc784d805efdc01834dadd89975c93d7df53b25c472291e4e528e63692635"
+  ],
+  "nb3_w_axe1_0": [
+    "E01_16_w_axe1_0.png",
+    "1f3e5981b7c2cfdf544e4d01bcce0a0da2aad93fc4a1c115da74c4ae09063532",
+    "ac3180a48003b905e290f6f74ae904040dd4022cfac5a0cd23e5ecf737c88b1b"
+  ],
+  "nb3_w_dagger_0": [
+    "E01_10_w_dagger_0.png",
+    "9ec3cc4aacfd5640f754214ad992dcf176c864fb1842f1dd01ffb60985647ece",
+    "0a89b41d2c74b7661d79b92b0dec6778729f47661d7fed2a791ed8ae656bcb4a"
+  ],
+  "nb3_w_sword_0": [
+    "E01_11_w_sword_0.png",
+    "2b01326b763465388f3074dfe3ce79043c8b886ce193c4e129eadcb4e666ac22",
+    "ae968fa587bb19eeb33c70eeaf5336add996f82ec27a7bbebc98d06d2e69c0cb"
+  ]
+}

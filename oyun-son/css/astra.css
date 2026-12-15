@@ -1452,13 +1452,6 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra body #game #win.win.full:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas)) {
   background:transparent!important
  }
- html.r4-astra body #game #win.win.full:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas))>.scrim {
-  background:linear-gradient(180deg,#090b1294,#08091166 48%,#05070cab)!important;
-  backdrop-filter:none!important
- }
- html.r4-astra body #game #battleUI[hidden] ~ #win[hidden] ~ #modal:not([hidden]):not(:has(.route-select)) {
-  background-image:none!important;background-color:#04061192!important
- }
 }
 
 /* Pencere parçaları tek katmanda. Ekrana özel kurallar içeriği ve konumu yönetir. */
@@ -1467,39 +1460,62 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --ko-metal:#c9a364;
   --ko-light:#ffe7ae;
   --ko-font:"Source Serif 4",Georgia,serif;
-  --ko-banner:var(--a-ui_halk_title_banner_9slice);
   --ko-rim:inset 0 0 0 1px #120e0a,inset 0 0 0 2px #c39c6066,inset 0 0 18px #0009;
   --ko-top:linear-gradient(90deg,#08090dcc,var(--a-ana) 48%,#08090dcc),
            var(--a-ui_halk_panel_center_tile_512) center/320px
  }
- html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x {
+ html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x {
   --ko-icon:var(--a-ui_halk_icon_btn_close);
   width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
   flex:none!important;padding:0!important;
   background:var(--ko-icon) center/86% 86% no-repeat!important;
   box-shadow:none!important;border:none!important;outline-offset:-2px;
-  color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 2px 2px #000c)!important
+  color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 2px 2px #000c)!important
  }
- html.r4-astra #game #win>.frame>header>button.x.bk {--ko-icon:var(--a-ui_halk_icon_btn_back)}
- html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x:is(:active,:focus-visible) {
+ html.r4-astra #game :is(#win>.frame,#modal>.ledger)>header>button.x.bk {--ko-icon:var(--a-ui_halk_icon_btn_back)}
+ html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x:is(:active,:focus-visible) {
   filter:brightness(1.25) drop-shadow(0 0 4px #e9b75d)!important
  }
- html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x::before, html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x::after {content:none!important}
- html.r4-astra #game #win>.frame>header {
+ html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x::before, html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x::after {content:none!important}
+ html.r4-astra #game :is(#win>.frame,#modal>.ledger,#modal>.realm-menu)>header {
   background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;border-image:none!important
  }
  html.r4-astra #game :is(#win>.frame>header,#modal>.box)>h2,
- html.r4-astra #game #modal .badge-top>b {
-  border-image:none!important;background:var(--ko-banner) center/100% 100% no-repeat!important;
+ html.r4-astra #game #modal :is(.badge-top>b,.realm-menu>header>h2,.ledger>header>h2) {
+  border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;
+  text-align:left!important;justify-content:flex-start!important;justify-items:start!important;
+  padding-inline:clamp(10px,1.3vw,24px) 46px!important;
   font-family:var(--ko-font)!important;font-weight:700!important;letter-spacing:.025em!important;
-  color:var(--ko-light)!important;text-align:center!important;text-shadow:0 2px 2px #000,0 0 5px #080402!important;
+  color:#f2d497!important;text-shadow:0 1px 2px #070402!important;
   text-transform:uppercase!important
  }
  html.r4-astra #game #win>.frame>header>h2 {
   height:100%!important;min-height:0!important;box-shadow:none!important;
-  padding-block:0!important;padding-inline:1.55em!important;overflow:visible!important
+  padding:0!important;margin:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  position:absolute!important;inset:0 auto auto 14px!important;transform:none!important;translate:none!important;
+  display:flex!important;align-items:center!important;width:fit-content!important;max-width:55%!important;
+  white-space:nowrap!important
  }
- html.r4-astra #game #win[data-scr=canta]>.frame>header>h2 {transform:none!important;width:min(32cqw,17em)!important}
+ html.r4-astra #game #win>.frame>header {position:relative!important}
+ html.r4-astra #game #win>.frame>header:has(.bk)>h2 {left:50px!important}
+ html.r4-astra #game #win>.frame>header>.wemb,
+ html.r4-astra #game #win>.frame>header>h2::before,
+ html.r4-astra #game #win>.frame>header>h2::after {display:none!important}
+ html.r4-astra #game #win>.frame>header>.wres {margin-left:auto!important}
+ html.r4-astra #game :is(#win>.frame,#modal>.ledger,#modal>.realm-menu)>header,
+ html.r4-astra #game #modal>.box>h2 {border-bottom:1px solid #ad88558c!important}
+ @container armoury (width < 1050px) or (height < 690px) {
+  html.r4-astra #game #win:has(.wardrobe) .wbody>nav.tabs {left:auto!important;right:48px!important;width:46%!important}
+ }
+ @container armoury (width < 950px) or (height < 548px) {
+  html.r4-astra #game #win:has(.talents,.specialization) .wbody>nav.tabs {left:auto!important;right:48px!important;width:46%!important}
+  html.r4-astra #game #win:has(.talents,.specialization) header>.wres {display:none!important}
+ }
+ @container armoury (width < 1050px) or (height < 690px) {
+  html.r4-astra #game #win:has(.wardrobe,.talents,.specialization)>.frame>header>h2 {
+   max-width:calc(54% - 102px)!important;font-size:clamp(12px,1.8cqw,18px)!important;white-space:normal!important;line-height:1.06!important
+  }
+ }
  html.r4-astra #game #win[data-scr=canta]>.frame>header>h2::after,
  html.r4-astra #game #win:has(.wardrobe)>.scrim::after {content:none!important}
  html.r4-astra #game #win:has(.wardrobe)>.frame {align-self:center!important;margin-block:0!important}
@@ -1517,14 +1533,14 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --ko-outline:0 0 0 1px #140f09,0 0 0 2px var(--ko-metal),0 8px 26px #000c
  }
  html.r4-astra #game #win:not(.icm-var,.g1-mk-var)>.frame:has(.wardrobe,.talents,.specialization,.satchel),
- html.r4-astra #game #modal>.box:has(>h2) {
+ html.r4-astra #game #modal>.box:is(:has(>h2),.ledger,.realm-menu,.badge-picker) {
   box-shadow:var(--ko-rim),var(--ko-outline)!important;border-color:var(--ko-metal)!important
  }
 }
 @layer korant {
  html.r4-astra #game #modal .badge-top {
   background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;
-  align-content:stretch;padding-inline:44px
+  align-content:stretch;padding-inline:12px 48px;justify-content:start!important;justify-items:start!important
  }
  html.r4-astra #game #modal .badge-top>b {
   width:min(100%,17em)!important;height:100%!important;display:grid!important;place-items:center
@@ -1545,4 +1561,76 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #game #win :is(nav.tabs,.social-room>.sub)>button :is(span,b,small,em) {-webkit-text-fill-color:currentColor!important}
  html.r4-astra #game #win .social-room>.sub>button::before {content:none!important}
  html.r4-astra #game #win .frame>header:has(.pz-tt) h2 {width:min(40%,17em)!important}
+}
+
+@layer korant {
+ html.r4-astra #game #modal .realm-menu>header {
+  margin-inline:calc(-1 * var(--gutter));margin-bottom:3px;padding-inline:0 44px!important;justify-items:start!important
+ }
+ html.r4-astra #game #modal .realm-menu>header>h2 {
+  display:grid!important;align-items:center;width:100%!important;height:100%!important
+ }
+ html.r4-astra #game #modal .realm-menu footer>button {
+  background:var(--a-ui_halk_btn_secondary_muted) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;font-family:var(--ko-font)!important
+ }
+ html.r4-astra #game #modal .ledger>header>h2 {
+  height:100%!important;display:flex!important;align-items:center;justify-content:center;
+  flex:0 1 auto;min-width:0;gap:.32em;white-space:nowrap!important;padding-inline:0!important
+ }
+ html.r4-astra #game #modal .ledger>header>button.x {
+  position:static!important;transform:none!important;translate:none!important;margin:0!important;align-self:center!important
+ }
+ html.r4-astra #game #modal .ledger>header>h2 b {
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;min-width:0
+ }
+ html.r4-astra #game #modal .ledger>header>h2 span {flex:none}
+ html.r4-astra #game #modal .ledger>header [data-a=settings] {
+  background:var(--a-ui_halk_icon_btn_settings) center/86% 86% no-repeat!important;
+  border:0!important;box-shadow:none!important;width:44px!important;height:44px!important;flex:none
+ }
+ html.r4-astra #game #modal .ledger>header [data-a=settings] svg {display:none!important}
+ /* Sahne açık kalır. Yalnız pencerenin kenarı gölge verir. */
+ html.r4-astra #game #modal:has(>.box [data-a=closeModal]),
+ html.r4-astra #game #win:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas))>.scrim {
+  background:transparent!important;backdrop-filter:none!important;box-shadow:none!important
+ }
+ html.r4-astra #game #modal:has(>.box [data-a=closeModal])::before,
+ html.r4-astra #game #modal:has(>.box [data-a=closeModal])::after {content:none!important}
+ /* Boyutlar yatay oyun alanına göre hesaplanır. Klavye kendi sınırını uygular. */
+ html.r4-astra:not(.vkb):not(.kb) #game #win:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas))>.frame {
+  max-width:96%!important;max-height:96%!important
+ }
+ html.r4-astra:not(.vkb):not(.kb) #game #modal>.box:has([data-a=closeModal]):not(.ledger,.realm-menu) {
+  max-width:96%!important;max-height:96%!important
+ }
+ html.r4-astra #game #modal>.box.ledger {
+  --px:clamp(14px,4.75cqw,120px);--py:clamp(6px,2.6cqh,48px);
+  inset:var(--py) var(--px)!important;
+  width:calc(100% - 2 * var(--px))!important;height:calc(100% - 2 * var(--py))!important;
+  background:var(--ledger-panel)!important
+ }
+ html.r4-astra #game #modal>.ledger section {margin:0!important;border:0!important;box-shadow:none!important}
+ @container passport (max-width:759px) {
+  html.r4-astra #game #modal>.box.ledger {--px:2.5cqw;--py:1.5cqh}
+ }
+}
+@layer korant {
+ html.r4-astra #game #modal>.route-select>h2 {
+
+  font:700 clamp(14px,2.1vw,30px)/1.12 var(--ko-font)!important
+ }
+ html.r4-astra #game #modal :is(.ledger footer>button,.route-select .k4-gir,.route-select .k4-ek,.route-select .route-close,.route-select .route-card>em) {
+  --ko-control:var(--a-ui_halk_btn_secondary_muted);
+  background:var(--ko-control) center/100% 100% no-repeat!important;
+  color:var(--ko-light)!important;-webkit-text-fill-color:currentColor!important;
+  box-shadow:none!important;border:0!important;border-image:none!important;
+  font-family:var(--ko-font)!important;text-shadow:0 1px 3px black!important
+ }
+ html.r4-astra #game #modal :is(.ledger footer>[data-a=pfGo],.route-select button:enabled>.k4-gir,.route-select button:enabled.route-card>em) {
+  --ko-control:var(--a-ui_halk_btn_primary_normal)
+ }
+ html.r4-astra #game #modal .route-select :is(button:disabled>.k4-gir,button:disabled.route-card>em,.k4-ek:disabled) {
+  --ko-control:var(--a-ui_halk_btn_disabled);color:#e2d4bb!important
+ }
 }

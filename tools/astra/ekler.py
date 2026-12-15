@@ -1,6 +1,8 @@
 """Kullanıcının doğrulanmış PNG teslimini kit.bin içinde güncelle.
 python tools/astra/ekler.py E01*.zip H01*.zip H02*.zip K01*.zip U0*.zip
-Önceden paketlenmiş parçaları değiştirmeden bırakır. Kaynak ZIP'leri yayına girmez.
+Yeni teslimde nb3.json kaydına özgün isim, oyun anahtarı ve SHA256 ekle.
+Önceki teslimin kaynağı ve paket özeti eşleşiyorsa ZIP tekrar gerekmez.
+--verify seçeneği ile verilen kaynakların dönüşümünü yazmadan denetle. Kaynak ZIP'leri yayına girmez.
 """
 from hashlib import sha256
 from pathlib import Path
@@ -51,7 +53,7 @@ def write_kit(entries):
         os.replace(tmp, path)
 
 
-def update(paths):
+def update(paths, *, verify=False):
     entries = read_kit()
     original = dict(entries)
     seen = set()
@@ -73,14 +75,38 @@ def update(paths):
                     ['convert', 'png:-', '-resize', f'{limit}x{limit}>', '-strip',
                      '-quality', '87', '-define', 'webp:method=5', 'webp:-'],
                     check=True, input=data, stdout=subprocess.PIPE).stdout
-    if seen != {key for key, _ in spec.values()} or not seen:
+    record = base / 'gemini.json'
+    prior = json.loads(record.read_text()) if record.exists() else {}
+    keys = {key for key, _ in spec.values()}
+    if len(keys) != len(spec) or any(not key.startswith('nb3_') for key in keys):
+        raise ValueError('Tekil Gemini kimlikleri gerekli')
+    if not seen:
         raise ValueError('Teslim eksik')
+    for name, (key, sha) in spec.items():
+        if key in seen:
+            continue
+        if key not in original or prior.get(key) != [name, sha, digest(original[key])]:
+            raise ValueError('Eksik veya değişen kaynak: ' + name)
     if entries != original:
+        if verify:
+            raise ValueError('Teslim ile paket farklı')
         write_kit(entries)
     if entries != read_kit():
         raise ValueError('Yazma denetimi')
+    # Ölçümde yalnız doğrulanan kaynak ve yayın türevi birlikte sayılır.
+    provenance = {key: [name, sha, digest(entries[key])] for name, (key, sha) in spec.items()}
+    encoded = json.dumps(provenance, ensure_ascii=False, sort_keys=True, indent=2) + '\n'
+    if verify:
+        if not record.exists() or record.read_text() != encoded:
+            raise ValueError('Gemini kaynak kaydı güncel değil')
+        return
+    if not record.exists() or record.read_text() != encoded:
+        tmp = record.with_suffix('.json.tmp')
+        tmp.write_text(encoded)
+        os.replace(tmp, record)
     print(len(seen), 'ek,', sum(len(entries[k]) for k in seen), 'bayt,', len(entries), 'parça')
 
 
 if __name__ == '__main__':
-    update(sys.argv[1:])
+    verify = sys.argv[1:2] == ['--verify']
+    update(sys.argv[2:] if verify else sys.argv[1:], verify=verify)

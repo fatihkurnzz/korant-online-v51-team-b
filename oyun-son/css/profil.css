@@ -17,7 +17,7 @@
   --bar:max(46px,7.4cqh);--help:max(11px,.89cqw);--txt:max(12px,1.02cqw);--label:max(13px,1.21cqw);
   --line:clamp(1px,.125cqw,3px);--curve:max(5px,.58cqw);
   --rim:inset 0 0 0 2px #0a0a10,inset 0 0 0 3px #443e34,0 2px 4px #040408;
-  position:absolute!important;inset:0!important;display:grid!important;grid-template-rows:var(--bar) minmax(0,1fr);
+  position:absolute!important;inset:0!important;display:grid!important;grid-template:var(--bar) minmax(0,1fr) / minmax(0,1fr);
   width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;min-width:0!important;min-height:0!important;
   background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;
   zoom:1!important;transform:none!important;translate:none!important;overflow:hidden!important;
@@ -64,7 +64,7 @@
   background:radial-gradient(ellipse at center 45%,var(--light),transparent 60%),var(--ledger-cell);
   border:var(--line) solid var(--edge);border-radius:var(--curve);box-shadow:var(--rim)
  }
- html #game #modal>.ledger .ledger-stage {container:portrait / size;position:relative;display:grid;place-items:center;min-height:0}
+ html #game #modal>.ledger .ledger-stage {container:portrait / size;position:relative;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;min-height:0;min-width:0}
  html #game #modal>.ledger figure[data-sprite-key] {
   position:relative;--figure-width:92cqw;--figure-height:94cqh
  }
