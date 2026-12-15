@@ -501,3 +501,58 @@
   #game #win.full[data-scr=arkadas] #page .frow .btn {padding:0 .3em!important}
  }
 }
+
+/* Liste pencerelerinin ortak metal ve mine yüzeyleri. Yükleme sırasında da
+   sekme ve başlıklar aynı genişlikte kalır. */
+@layer astra {
+ html.r4-astra #game #win.full:is([data-scr=arkadas],[data-scr=posta],:has(.standings)) {
+  --list-panel:var(--r-ana_cerceve_v13_9slice) center/161% 202% no-repeat;
+  --list-edge:#9d814e;
+  --list-blue:#accdf2;
+  --list-veil:linear-gradient(106deg,#1a29433b,transparent 58%,#05091233)
+ }
+ html.r4-astra[data-faction=ocak] #game #win.full:is([data-scr=arkadas],[data-scr=posta],:has(.standings)) {
+  --list-edge:#b88756;--list-blue:#ffd0ad;
+  --list-veil:linear-gradient(106deg,#63241b40,transparent 62%,#0f080933)
+ }
+ html.r4-astra #game #win.full:is([data-scr=arkadas],[data-scr=posta],:has(.standings)) .frame>header {
+  background:var(--list-veil),#17151b var(--list-panel)!important;
+  border-bottom:1px solid var(--list-edge)!important
+ }
+ html.r4-astra #game #win.full:is([data-scr=arkadas],[data-scr=posta],:has(.standings)) .wbody>.tabs button {
+  border:1px solid var(--list-edge)!important;border-radius:4px!important;
+  background:#151720 var(--r-liste_satiri_v10_9slice) center/112% 174% no-repeat!important;
+  color:#efdfc6!important;text-shadow:0 1px 2px #04050a!important;
+  box-shadow:inset 0 1px #ffe6a425,inset 0 -2px #07090c99!important;
+  scroll-margin:3px
+ }
+ html.r4-astra #game #win.full:is([data-scr=arkadas],[data-scr=posta],:has(.standings)) .wbody>.tabs button.on {
+  background:linear-gradient(#bd802510,#6730077a),#955e13 var(--r-buton_kusan_altin_v9_9slice) center/120% 151% no-repeat!important;
+  border-color:#f3c363!important;color:#fff8e0!important;
+  box-shadow:inset 0 -3px #ffda85,inset 0 1px #fff7ba85,0 1px 5px #03040690!important
+ }
+ html.r4-astra #game #win.full .wbody>.tabs button:focus-visible {
+  outline:2px solid #fff0b5!important;outline-offset:-4px!important
+ }
+ html.r4-astra #game #win.full #page :is(.friends-room,.league-list,.mlx-list) {
+  scrollbar-width:thin;scrollbar-color:var(--list-edge) transparent;scroll-padding-block:.5em
+ }
+ html.r4-astra #game #win.full #page :is(.friends-room .frow,.league-list .league-row,.mlx-list .pst-row) {
+  background:var(--list-veil),#151721 var(--r-liste_satiri_v10_9slice) center/112% 182% no-repeat!important;
+  background-blend-mode:normal!important;
+  border-color:var(--list-edge)!important;
+  box-shadow:inset 0 1px #ffe9bd17,inset 0 -2px #0005,0 2px 4px #0005!important
+ }
+ html.r4-astra #game #win.full #page .league-row:nth-child(-n+3) .league-pos {
+  font-weight:700;color:#ffdf8a;text-shadow:0 0 .45em #ffa61b66
+ }
+ html.r4-astra #game #win.full #page .league-row:nth-child(2) .league-pos {color:#e7ecff}
+ html.r4-astra #game #win.full #page .league-row:nth-child(3) .league-pos {color:#e4aa80}
+ html.r4-astra #game #win.full #page :is(.league-row[data-mine=true],.mlx-list .pst-row.on) {
+  border-color:#f4c66c!important;
+  box-shadow:inset 4px 0 #f4c66c,inset 0 0 1.5em #c88c283b!important
+ }
+ html.r4-astra #game #win.full #page :is(.friends-room .fwho,.league-list .league-row,.mlx-list .pst-row):focus-visible {
+  outline:2px solid var(--list-blue)!important;outline-offset:-3px!important
+ }
+}

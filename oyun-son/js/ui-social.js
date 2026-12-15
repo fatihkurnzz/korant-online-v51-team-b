@@ -311,7 +311,7 @@ ACT.rank = d => openWin({ title: 'Sıralama', tab: d?.tab || 'players', tabs: [{
     const note = players ? `Birinci oyuncu ${TITLES.champ.name} unvanını taşır.` : 'Klan gücü, üyelerin güçleri toplamıdır.';
     return `<section class="standings" data-table="${t}">
       ${rankBar()}
-      <div class="league-list" aria-label="${players ? 'Oyuncu' : 'Klan'} sıralaması">${rankRows(D.top, players)}</div>
+      <div class="league-list" data-list-scroll="rank-${t}-${R.per}-${R.fac}" aria-label="${players ? 'Oyuncu' : 'Klan'} sıralaması">${rankRows(D.top, players)}</div>
       <small class="league-note">${R.per === 'now' ? note : `${PERIODS[R.per]} kazançlar UTC saatine göre sıralanır.`}</small>
     </section>`;
   } });

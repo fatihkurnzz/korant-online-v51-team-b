@@ -351,10 +351,28 @@ export function syncTabs() {
     });
   }
 }
+// Dokunmatik dışındaki girişlerde ok tuşları yalnız odağı taşır.
+// Enter ve boşluk mevcut düğmeyi çalıştırır, veri sorgusu başlatmak odağa bağlı değildir.
+function moveTabFocus(event) {
+  const nav = event.currentTarget;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const keys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'];
+  if (!keys.includes(event.key)) return;
+  const tabs = Array.from(nav.children).filter(el => !el.disabled && el.getClientRects().length);
+  const at = tabs.indexOf(event.target);
+  if (at < 0 || tabs.length < 2) return;
+  const last = tabs.length - 1;
+  const step = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? last : (at + step + tabs.length) % tabs.length;
+  event.preventDefault();
+  tabs[next].focus({ preventScroll: true });
+  tabs[next].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant', container: 'nearest' });
+}
 function watchTabs() {
   tabResize?.disconnect();
   const nav = win.querySelector('.wbody>nav.tabs');
   if (!nav) return;
+  nav.addEventListener('keydown', moveTabFocus);
   syncTabs();
   if (typeof ResizeObserver !== 'undefined') {
     tabResize ??= new ResizeObserver(entries => {
@@ -405,6 +423,17 @@ const BLD_WALLET = {
   'Klan': () => [['nisan', S.nisan || 0, 'Oba Nişanı']],
   'Kapı': () => [['seal', S.seals, 'Mühür Taşı']],
 };
+// Liste konumları yalnız açık pencerenin ömrü boyunca saklanır.
+// Eski DOM kendi anahtarını taşır. Yükleniyor görünümü konumu sıfırlamaz.
+const listPositions = new WeakMap();
+function rememberLists(page) {
+  let positions = listPositions.get(page);
+  if (!positions) listPositions.set(page, positions = new Map());
+  for (const el of page.querySelectorAll('[data-list-scroll]')) {
+    if (el.clientHeight) positions.set(el.dataset.listScroll, el.scrollTop);
+  }
+  return positions;
+}
 export function redraw() {
   if (!W || win.hidden) return hooks.hud();
   const page = $('#page'), y = page.scrollTop;
@@ -420,7 +449,12 @@ export function redraw() {
   const questY = page.querySelector('.period-list')?.scrollTop;
   // Canlı Oba Avı yenilenirken ve satın alırken açık sütunun konumunu koru.
   const clanScroll = new Map([...page.querySelectorAll('.clan-pane, .p25c-sr[data-view]')].map(el => [el.dataset.view, el.scrollTop]));
+  const positions = rememberLists(page);
   page.innerHTML = W.render(W.tab);
+  for (const el of page.querySelectorAll('[data-list-scroll]')) {
+    const y = positions.get(el.dataset.listScroll);
+    if (y) el.scrollTop = y;
+  }
   // Ödül alındıktan sonra liste başına atlama. Sekme geçişleri drawWin ile ayrıdır.
   if (questY) page.querySelector('.period-list')?.scrollTo(0, questY);
   if (clanScroll.size) for (const el of page.querySelectorAll('.clan-pane, .p25c-sr[data-view]')) el.scrollTop = clanScroll.get(el.dataset.view) || 0;

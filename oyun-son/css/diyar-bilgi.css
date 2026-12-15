@@ -380,3 +380,60 @@
  html #game #modal>.diyar-confirm .item-receipt>strong {font:700 1.22em/1.25 "Source Serif 4",Georgia,serif;color:#fff1d6}
  html #game #modal>.diyar-confirm .item-receipt>span:last-child {display:flex;align-items:center;gap:.36em;color:#ffda8c;font-weight:700}
 }
+
+/* Bilgi, seçim ve onay pencerelerindeki ortak yüzeyler. */
+@layer astra {
+ html.r4-astra #game #modal>.box.diyar-dialog {
+  background:linear-gradient(#06091238,#05060b61),var(--a-derin) var(--a-panel)!important;
+  border:1px solid #c39d5e!important;
+  box-shadow:0 .55em 2em #020208c9,inset 0 0 0 2px #06080e,inset 0 0 0 3px #e3bf792e!important
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog>h2 {
+  background:var(--seal) left .7em center/1.84em auto no-repeat,linear-gradient(90deg,#08090a42,transparent 50%,#05070e4d),var(--tint) var(--a-kart)!important;
+  box-shadow:inset 0 1px #ffe5ad41,0 2px 6px #0007;
+  text-shadow:0 1px 3px #000!important
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog>.mx {
+  background:var(--a-ui_halk_icon_btn_close) center/85% 85% no-repeat!important;
+  border:0!important;box-shadow:none!important;font-size:0!important
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog>.in {
+  scrollbar-color:#b99454 transparent;scroll-padding-block:var(--gap);
+  overscroll-behavior:contain
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog>.mbtns {
+  flex:none!important;
+  background:linear-gradient(#0003,#0007),var(--a-derin) var(--a-panel)!important;
+  border-top:1px solid #98723d99!important
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog .mbtns>.btn {
+  background:#181922 var(--r-liste_satiri_v10_9slice) center/115% 165% no-repeat!important;
+  border:1px solid #a68046!important;
+  box-shadow:inset 0 1px #edc88638,inset 0 -2px #07080b85!important
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog .mbtns>.btn:is(.green,[data-a=yes]):enabled {
+  background:linear-gradient(#552b0347,#30130680),#97661e var(--r-buton_kusan_altin_v9_9slice) center/118% 158% no-repeat!important;
+  border-color:#edbb60!important;color:#fff7df!important
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog .mbtns>.btn.red:enabled {
+  background:linear-gradient(#891a1a70,#60090980),#57160d var(--r-liste_satiri_v10_9slice) center/115% 155% no-repeat!important;
+  color:#ffe4ce!important;border-color:#d28b61!important
+ }
+ html.r4-astra #game #modal>.box.diyar-dialog .mbtns>.btn:disabled {
+  opacity:.7!important;color:#cac2b6!important;
+  background:#201f1f var(--r-buton_devre_disi_v12_9slice) center/110% 142% no-repeat!important
+ }
+}
+
+/* Basma sırasında da 44 px dokunma alanını koru. */
+@layer astra {
+ html #game #win .wbody>nav.tabs>button,
+ html #game #modal>.diyar-dialog :is(.mx,.mbtns>.btn,.avopt) {
+  scale:none!important
+ }
+ html #game #win .wbody>nav.tabs>button:enabled:active,
+ html #game #modal>.diyar-dialog :is(.mx,.mbtns>.btn,.avopt):enabled:active {
+  filter:brightness(1.28)!important
+ }
+ html #game #modal>.diyar-dialog .mbtns>.btn:enabled:active {transform:none!important}
+}

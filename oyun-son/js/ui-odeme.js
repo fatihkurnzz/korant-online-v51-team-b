@@ -280,7 +280,7 @@ let FR = null;
 const frTab = k => `<span class="tico p25b-ic" style="--ic:var(--p25b-${k})" aria-hidden="true"></span>`;
 /** Arkadaşlar penceresi (Arkadaşlar / İstekler / Engellenenler). d.tab: açılacak sekme. */
 ACT.friends = d => { p25bImg(); return openWin(FR = { title: 'Arkadaşlar', scr: 'arkadas', tab: d?.tab || 'list', tabs: [{ id: 'list', label: 'Arkadaşlar', small: 'Son görülme', pre: frTab('ic_arkadas') }, { id: 'req', label: 'İstekler', small: 'Gelen ve giden', pre: frTab('ic_istek') }, { id: 'blocked', label: 'Engellenenler', small: 'Engel listesi', pre: frTab('ic_engel') }],
-  load: () => run('friend.list'), render: t => { const D = cur().data; return D ? `<section class="social-room friends-room">${friendsHtml(D, t)}</section>` : loading; } }); };
+  load: () => run('friend.list'), render: t => { const D = cur().data; return D ? `<section class="social-room friends-room" data-list-scroll="friends-${t}">${friendsHtml(D, t)}</section>` : loading; } }); };
 ACT.friendsMenu = () => { closeModal(); ACT.friends(); };
 // İşlemden sonra: arkadaş penceresi açıksa yenilenir; oyuncu kartından geldiyse kart yeniden açılır
 const after = (d, msg) => { if (msg) toast(msg); if (cur() === FR) reload(); if (d.card && !modal.hidden) ACT.pcard({ id: d.id }); }; // kart bu arada kapatıldıysa yeniden açılmaz
