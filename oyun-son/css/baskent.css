@@ -63,12 +63,14 @@
   }
   html.k11 #chatbar .cb-tabs button.on {color:#fffaf0!important;text-decoration:none}
   html.k11 #chatbar .cb-msgs {padding-top:1%!important;text-align:left!important}
-  html.k11 #chatbar .cb-msgs:has(.mut) {justify-content:start!important}
+  html.k11 #chatbar .cb-msgs {justify-content:start!important}
+  html.k11 #chatbar .cb-channel {color:#dac9ae!important}
+  html.k11 #game #chatbar .cb-msgs .cl b {font-weight:500!important;color:#f2e4cc!important}
   html.k11 #chatbar .cb-msgs .cl {text-align:left!important}
-  html.k11 #chatbar .cb-msgs>* {text-align:left!important;font:400 max(11px,3.55cqw)/1.24 Arial,sans-serif!important}
+  html.k11 #game #chatbar .cb-msgs>* {text-align:left!important;font:400 max(11px,3.57cqw)/1.22 Arial,sans-serif!important}
   html.k11 #chatbar .cb-in {bottom:2.4%!important}
   html.k11 #chatbar #cbtext {box-shadow:none!important;border:none!important}
-  html.k11 #chatbar .cb-msgs .mut {font-weight:400!important;color:#e6ddc8!important}
+  html.k11 #game #chatbar .cb-msgs .mut {font-weight:400!important;color:#e6ddc8!important}
   html.k11 #chatbar .cb-in {background:transparent!important;flex-direction:row-reverse}
   html.k11 #chatbar #cbtext {background:transparent!important;padding:0 2%!important}
   html.k11 #chatbar #cbtext::placeholder {color:#a19888!important;font-weight:400!important}
@@ -77,13 +79,23 @@
   html.k11 #chatbar button.cb-min {background:transparent!important}
  }
  html.k11 #chatbar :focus-visible {outline:2px solid #ffdc91!important;outline-offset:-3px}
+ /* Yalnızca tam satırlar. En yeni mesaj her genişlikte görünür. */
+ @container chat (width < 560px) {
+  html.k11 #chatbar .cb-msgs>.cl:nth-last-child(n+5) {display:none!important}
+ }
+ @container chat (width < 448px) {
+  html.k11 #chatbar .cb-msgs>.cl:nth-last-child(n+4) {display:none!important}
+ }
+ @container chat (width < 365px) {
+  html.k11 #chatbar .cb-msgs>.cl:nth-last-child(n+3) {display:none!important}
+ }
  @container chat (width < 340px) {
   html.k11 #chatbar .cb-in {display:none!important}
   html.k11 #chatbar .cb-msgs {
    inset:44px 44px 0 2px!important;padding:0 5px!important;
    background:var(--r-girdi_kutusu_v11_9slice) center/100% 100% no-repeat!important;justify-content:center!important
   }
-  html.k11 #chatbar .cb-msgs>:not(:last-child) {display:none!important}
+  html.k11 #chatbar .cb-msgs>.cl .cb-channel, html.k11 #chatbar .cb-msgs>:not(:last-child) {display:none!important}
   html.k11 #chatbar .cb-msgs>.mut {white-space:normal!important;line-height:1.14!important;text-align:center!important;text-wrap:balance}
   html.k11 #chatbar button.cb-min {inset:auto 0 0 auto!important;background:var(--a-ui_halk_icon_btn_close) center/75% no-repeat,var(--a-ui_halk_slot_empty) center/cover no-repeat!important}
   html.k11 #chatbar .cb-tabs {width:100%!important;left:0!important;background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important}
@@ -148,7 +160,7 @@
 #hud .realm .r-exp::before {content:"EXP";position:absolute;top:50%;right:101%;translate:0 -50%;font:500 max(11px,3.5cqw)/1 var(--letter);color:#f2d6aa}
 #hud .realm .r-exp i {display:block;height:100%;background:var(--a-bar_fill_xp_pure_480x26) left/100cqw 100% no-repeat;filter:drop-shadow(1px 0 3px #ffc03d)}
 #hud .realm[data-irk=ocak] .r-face {top:11.2%;left:4.9%;width:26.3%;height:51.8%;border-radius:50%;background:radial-gradient(#782523,#1b0a09)}
-#hud .realm[data-irk=ocak] .r-face img.v15por {transform:scale(1.95)}
+#hud .realm[data-irk=ocak] .r-face img.v15por {transform:scale(1.69);transform-origin:44% 4%}
 #hud .realm[data-irk=ocak] .r-identity strong {top:13.2%;font-size:max(13px,1.13cqw)}
 #hud .realm[data-irk=ocak] .r-level {left:9.5%;top:65%;width:17%;color:#f4e4c2;text-align:center;font-size:max(11px,.97cqw)}
 #hud .realm[data-irk=ocak] .r-power {top:30%;font-size:max(11px,.98cqw)}
@@ -426,30 +438,37 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
 /* Değişken uzunluktaki miktar simgeleri kaydırmasın. */
 @container realm (width >= 1910px) and (height > 580px) {
  #hud .realm .r-wallet {
-  gap:0;padding:0 .74cqw .12cqw .96cqw;grid-template-columns:1.01fr 1.035fr .75fr
+  gap:0;padding:0 .74cqw .12cqw 1.02cqw;grid-template-columns:200fr 205fr 153fr
  }
  #hud .realm .r-wallet .r-value {
-  justify-content:start;padding-top:.32cqw;font:500 .797cqw/1 var(--letter);
-  gap:.14cqw;color:#f3efe3
+  justify-content:start;padding-top:.39cqw;font:400 .802cqw/1 Arial,sans-serif;
+  gap:.07cqw;color:#f3efe3
  }
  #hud .realm .r-wallet .r-value i {width:1.47cqw;height:1.47cqw}
- #hud .realm[data-irk=ocak] .r-wallet {padding:.56cqw .74cqw 0 .88cqw}
+ #hud .realm .r-wallet .r-value b {margin-left:.095cqw}
+ #hud .realm .r-wallet .r-value i {margin-right:.09cqw}
+ #hud .realm[data-irk=ocak] .r-wallet {padding:.52cqw .74cqw 0 .87cqw;grid-template-columns:208fr 201fr 149fr}
  #hud .realm[data-irk=ocak] .r-wallet .r-value {padding-bottom:.05cqw;padding-top:.01cqw;color:#e5dcc9}
  #hud .realm .r-wallet .r-shortcut {
-  position:absolute;top:58.5%;height:28%;gap:.285cqw;padding:0;
-  font:500 .82cqw/1 var(--letter);color:#ddcfb2;
+  position:absolute;top:58.5%;height:29%;gap:.326cqw;padding:0;
+  font:400 .81cqw/1 Arial,sans-serif;color:#ddcfb2;background:linear-gradient(#263744,#101921);
   border:.1cqw solid #42505c;border-radius:.07cqw;
   box-shadow:0 0 0 .1cqw #080a0e,0 0 0 .21cqw #12171c,inset 0 0 .18cqw #090a0b
  }
  #hud .realm[data-irk=ocak] .r-wallet .r-shortcut {
-  height:30.7%;border-radius:.22cqw;top:58%;border-color:#504637;box-shadow:0 0 0 .1cqw #110d09,0 0 0 .17cqw #665842,inset 0 0 .25cqw #000;
-  font-size:.792cqw;gap:.26cqw;background:linear-gradient(#302a21,#17130f)
+  height:30.7%;border:0;top:58%;isolation:isolate;box-shadow:none;
+  clip-path:polygon(0 15%,6% 0,94% 0,100% 15%,100% 85%,94% 100%,6% 100%,0 85%);
+  font-size:.807cqw;gap:.306cqw;background:linear-gradient(#79684c,#403727)
+ }
+ #hud .realm[data-irk=ocak] .r-wallet .r-shortcut::before {
+  content:"";position:absolute;inset:.08cqw;clip-path:inherit;z-index:-1;
+  background:linear-gradient(#322a23,#17130f);box-shadow:inset 0 0 0 .09cqw #120e0b,inset 0 0 0 .16cqw #453d31,inset 0 0 .27cqw #000
  }
  #hud .realm .r-wallet .r-shortcut i {width:1.47cqw;height:1.47cqw}
  #hud .realm .r-wallet .r-shortcut[data-a=mail] {left:12.2%;width:21.35%}
- #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:36%;width:27.35%}
- #hud .realm .r-wallet .r-shortcut[data-a=settings] {left:66.3%;width:22%}
- #hud .realm .r-wallet .r-shortcut em {font-size:max(11px,.59cqw);top:-16%;right:-1%}
+ #hud .realm .r-wallet .r-shortcut[data-a=achs] {left:35.86%;width:27.35%}
+ #hud .realm .r-wallet .r-shortcut[data-a=settings] {left:65.65%;width:22%}
+ #hud .realm .r-wallet .r-shortcut em {font-size:max(11px,.48cqw);top:0;right:0;min-width:1.2em;line-height:1.05}
  #hud .realm .r-wallet::before {
   content:"";position:absolute;inset:55% 8% 8%;background:linear-gradient(90deg,transparent,#10171e 3% 97%,transparent);pointer-events:none
  }

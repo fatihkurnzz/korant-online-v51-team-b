@@ -40,7 +40,8 @@ ACT.chatMini = () => { const on = !bar.classList.contains('mini'); setMini(on); 
 // 22 Kas (kullanıcı): şeritteki Genel/Irk/Klan/Özel sekmeleri ekranı büyütmeden şeritteki mesajları o kanala çevirir
 let barTab = 'g';
 const BAR_PH = { g: 'Genel sohbete yaz…', f: 'Irkına yaz…', c: 'Klanına yaz…', p: 'Özel mesaj için dokun…' };
-const cl = m => `<div class="cl"><b style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${esc(m.name)}:</b> ${esc(m.text)}</div>`;
+const channelLabel = { g: 'Genel', f: 'Irk', c: 'Klan', p: 'Özel' };
+const cl = m => `<div class="cl"><span class="cb-channel">[${channelLabel[barTab]}]</span> <b style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${esc(m.name)}:</b> ${esc(m.text)}</div>`;
 ACT.cbTab = d => {
   barTab = ['g', 'f', 'c', 'p'].includes(d.tab) ? d.tab : 'g'; barKey = '';
   bar.querySelectorAll('.cb-tabs button').forEach(b => {
@@ -60,12 +61,12 @@ async function peekTab(tab) {
   if (tab === 'p') {
     const r = await run('chat.convs').catch(() => null); if (!r || barTab !== 'p') return;
     const key = 'p' + JSON.stringify(r.convs.map(c => [c.id, c.last, c.unread])); if (key === barKey) return; barKey = key;
-    box.innerHTML = r.convs.slice(0, 3).map(c => `<div class="cl"><b style="color:${FACTIONS[c.faction]?.color || '#ccc'}">${esc(c.name)}:</b> ${esc(c.last || '')}</div>`).join('') || '<div class="mut">Özel mesajın yok.</div>';
+    box.innerHTML = r.convs.slice(0, 5).map(c => `<div class="cl"><span class="cb-channel">[Özel]</span> <b style="color:${FACTIONS[c.faction]?.color || '#ccc'}">${esc(c.name)}:</b> ${esc(c.last || '')}</div>`).join('') || '<div class="mut">Özel mesajın yok.</div>';
     return;
   }
   const r = await run('chat.list', { ch: tab }).catch(() => null); if (!r || barTab !== tab) return;
-  const key = tab + r.msgs.map(m => m.id).join(); if (key === barKey) return; barKey = key;
-  box.innerHTML = r.msgs.slice(-3).map(cl).join('') || '<div class="mut">Henüz mesaj yok. İlk sen yaz.</div>';
+  const key = tab + ':' + r.msgs.map(m => m.id).join(); if (key === barKey) return; barKey = key;
+  box.innerHTML = r.msgs.slice(-5).map(cl).join('') || '<div class="mut">Henüz mesaj yok. İlk sen yaz.</div>';
 }
 async function peek() {
   if (bar.hidden || !win.hidden || document.hidden) return;
@@ -74,10 +75,10 @@ async function peek() {
   if (!r || barTab !== 'g') return;
   hooks.chatMute?.(r.mute || null, 'bar'); // susturma bildirimi (ui-guvenlik.js)
   if (r.title !== me.title || (r.req || 0) !== (me.req || 0)) { me.title = r.title; me.req = r.req || 0; hooks.hud(); } // unvan ya da bekleyen arkadaşlık isteği değişti: kart çerçevesi ve Menü rozeti yenilenir
-  const key = r.msgs.map(m => m.id).join() + r.unread;
+  const key = 'g:' + r.msgs.map(m => m.id).join() + ':' + r.unread;
   if (key !== barKey) {
     barKey = key;
-    bar.querySelector('.cb-msgs').innerHTML = r.msgs.slice(-3).map(cl).join('') || '<div class="mut">Henüz mesaj yok. İlk sen yaz.</div>';
+    bar.querySelector('.cb-msgs').innerHTML = r.msgs.slice(-5).map(cl).join('') || '<div class="mut">Henüz mesaj yok. İlk sen yaz.</div>';
     const u = $('#cbunread'); u.hidden = !r.unread; u.textContent = r.unread;
   }
 }
