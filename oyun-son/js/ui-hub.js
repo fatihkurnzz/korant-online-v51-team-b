@@ -815,10 +815,44 @@ ACT.gatePvp = () => { closeModal(); ACT.gate({ tab: 'pvp' }); };
 ACT.chatMenu = () => { closeModal(); ACT.chatOpen(); };
 ACT.premiumMenu = () => { closeModal(); ACT.premium(); };
 // Promosyon kodu: hesap başına bir kez; ödül hemen verilir (shared/promo.js)
-ACT.promoMenu = () => showModal(`<h2>Promosyon kodu</h2>${rewardBand()}<div class="in redeem"><div class="royal-letter" aria-hidden="true"><i></i></div><p class="mut">Etkinliklerde ve duyurularda paylaşılan kodu yaz. Her kod hesap başına bir kez kullanılır.</p>
-  <div class="crow"><input type="text" id="promo" maxlength="32" placeholder="Kodu giriniz" aria-label="Promosyon kodu" autocomplete="off" data-enter="promoDo" style="text-transform:uppercase"></div>
-  <div class="mbtns"><button class="btn green" data-a="promoDo">Kodu Kullan</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'bounty');
-ACT.promoDo = async () => { const code = ($('#promo')?.value || '').trim(); if (!code) return toast('Önce kodu yaz.'); const r = await run('promo.redeem', { code }); if (r) { closeModal(); lootToast(r.loot); toast('Kod kullanıldı, ödülün çantanda.'); } };
+ACT.promoMenu = () => {
+  showModal(`<h2>Promosyon kodu</h2>${rewardBand()}<div class="in redeem">
+    <div class="royal-letter" aria-hidden="true"><i></i></div>
+    <p id="promoHint" class="mut" role="status">Her kodu hesabında bir kez kullanabilirsin.</p>
+    <div class="crow"><input type="text" id="promo" maxlength="32" placeholder="Kodu buraya yaz" aria-label="Promosyon kodu" aria-describedby="promoHint" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="go" data-enter="promoDo"></div>
+    <div class="mbtns"><button class="btn green" data-a="promoDo">Kodu Kullan</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'bounty');
+  const input = $('#promo'), hint = $('#promoHint'), initial = hint.textContent;
+  input.addEventListener('input', () => {
+    if (!input.hasAttribute('aria-invalid')) return;
+    input.removeAttribute('aria-invalid');
+    hint.textContent = initial;
+  });
+};
+ACT.promoDo = async () => {
+  const input = $('#promo');
+  if (!input || input.readOnly) return;
+  const code = input.value.trim();
+  if (!code) {
+    input.setAttribute('aria-invalid', 'true');
+    $('#promoHint').textContent = 'Önce promosyon kodunu yaz.';
+    input.focus();
+    return;
+  }
+  const submit = input.closest('.redeem').querySelector('[data-a=promoDo]');
+  input.readOnly = submit.disabled = true;
+  submit.textContent = 'Kontrol ediliyor…';
+  try {
+    const r = await run('promo.redeem', { code });
+    if (r) {
+      if (input.isConnected) closeModal();
+      lootToast(r.loot);
+      toast('Kod kullanıldı, ödülün çantanda.');
+    }
+  } finally {
+    input.readOnly = submit.disabled = false;
+    submit.textContent = 'Kodu Kullan';
+  }
+};
 // Profil: kahraman kartı. Üstte avatar, ad, ırk, seviye, güç ve deneyim; sağ üstte ayarlar simgesi;
 // ortada üyelik / klan / ırk bonusu şeridi; altta istatistik kutuları ve eylemler.
 const PF_GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>';

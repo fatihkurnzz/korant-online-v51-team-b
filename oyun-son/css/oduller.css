@@ -14,7 +14,10 @@
   background:radial-gradient(ellipse at 50% 32%,#526d7e12,#02061236 70%,#02030755),var(--a-panel) var(--a-derin)!important;
   font:500 var(--unit)/1.2 "Source Serif 4",Georgia,serif!important;color:#f1d196!important
  }
- #game #modal>.box.bounty:has(.redeem) {background:radial-gradient(ellipse at 50% 40%,#a676351e,#05060e32 63%,#02040755),var(--a-tas) var(--a-derin)!important}
+ #game #modal>.box.bounty:has(.redeem) {
+  width:clamp(min(92%,538px),64%,1160px)!important;
+  height:clamp(min(92%,302px),76%,760px)!important;
+  background:radial-gradient(ellipse at 50% 40%,#a676351e,#05060e32 63%,#02040755),var(--a-tas) var(--a-derin)!important}
  #game #modal>.box.bounty::before,#game #modal>.box.bounty::after,
  #game #modal>.box.bounty :is(h2,.in,.onx-c,.onx-loot,.onx-foot,.crow)::before,
  #game #modal>.box.bounty :is(h2,.in,.onx-c,.onx-loot,.onx-foot,.crow)::after {content:none!important;display:none!important}
@@ -121,10 +124,10 @@
 @layer astra {
  #game #modal>.box.bounty>.redeem {
   grid-template:minmax(4em,2fr) auto auto auto/minmax(0,1fr)!important;justify-items:center!important;
-  align-content:center!important;padding-block:5vmin 8vmin!important;gap:2.6vmin!important
+  align-content:center!important;padding-block:2vmin 4vmin!important;gap:2.6vmin!important
  }
  #game #modal .bounty .royal-letter {
-  width:82%;height:100%;position:relative;display:grid;place-items:center;isolation:isolate;
+  width:84%;height:100%;position:relative;display:grid;place-items:center;isolation:isolate;
   background:radial-gradient(ellipse at center,#e9982633,transparent 65%)
  }
  #game #modal .bounty .royal-letter::before {
@@ -143,18 +146,20 @@
  #game #modal .bounty .redeem p.mut {
   width:82%!important;max-width:82%!important;justify-self:center!important;text-wrap:balance;color:#e8d3af!important;font:500 1em/1.26 "Source Serif 4",Georgia,serif!important;text-align:center;margin:0!important
  }
- #game #modal .bounty .redeem .crow {width:56%;display:block!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
+ #game #modal .bounty .redeem .crow {width:72%;display:block!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important}
  #game #modal .bounty .redeem #promo {
   width:100%!important;height:max(44px,8.5vmin)!important;max-height:none!important;border:2px ridge #ac804c!important;
   border-radius:6px!important;box-shadow:0 0 0 3px #20160f,0 0 0 5px #795433,inset 0 0 16px #05090e!important;
   background:#131c24!important;color:#ffebbc!important;text-align:center!important;font:600 max(16px,1.24em)/1.2 "K11 Sans",sans-serif!important;
   padding:0 .8em!important;caret-color:#ffd077
  }
+ #game #modal .bounty .redeem:has([aria-invalid=true]) #promoHint {color:#ffba9a!important}
+ #game #modal .bounty .redeem #promo[aria-invalid=true] {border-color:#ff976a!important}
  #game #modal .bounty .redeem #promo:focus {outline:2px solid #ffdb88!important;outline-offset:3px}
- #game #modal .bounty .redeem .mbtns {display:flex!important;gap:1.2em!important;width:56%;margin:0!important;justify-content:center}
+ #game #modal .bounty .redeem .mbtns {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1em!important;width:72%;margin:0!important;justify-content:center}
  #game #modal .bounty .redeem .mbtns .btn {
   height:max(44px,9vmin)!important;min-width:44px!important;padding:0 .6em!important;margin:0!important;
-  border:0!important;box-shadow:none!important;width:40%!important;background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;width:100%!important;background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
   font:700 1.1em/1.1 "Source Serif 4",Georgia,serif!important;color:#fff2ce!important
  }
  #game #modal .bounty .redeem .mbtns .btn.green {

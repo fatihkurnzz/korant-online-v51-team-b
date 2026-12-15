@@ -43,13 +43,28 @@
  #game #win #page .almanac .kd :is(.ri,.rib) {width:1.8em!important;height:1.8em!important;min-width:0!important;min-height:0!important;flex:none!important;margin:0!important}
  #game #win #page .almanac .kd :is(img,svg) {object-fit:contain;width:100%!important;height:100%!important}
  #game #win #page .almanac .gift-set i {font:600 max(11px,.74em)/1 "K11 Sans",sans-serif;color:#f4c770}
- #game #win #page .almanac :is(.day-claim,.gift-status,.ev-row button) {
+ #game #win #page .almanac :is(.day-claim,.ev-row button) {
   display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
   width:72%;padding:0 .5em;margin:0;border:1px solid var(--line)!important;border-radius:4px!important;
   background:var(--r-buton_ikincil_v9_9slice) center/123% 154% no-repeat var(--a-derin)!important;box-shadow:inset 0 0 0 2px #0a0b1280!important;
   font:700 var(--type)/1.1 "Source Serif 4",Georgia,serif!important;color:#ffe8c0!important
  }
- #game #win #page .almanac .gift-status {min-height:1.95em}
+ #game #win #page .almanac .gift-status {
+  display:flex;align-items:center;justify-content:center;gap:.32em;min-height:1.95em;
+  font:600 var(--type)/1.15 "K11 Sans",sans-serif;font-variant-numeric:tabular-nums;
+  color:#d6c5ab;text-shadow:0 1px 2px #090709;text-align:center
+ }
+ #game #win #page .almanac .gift-day.got .gift-status {color:var(--mint)}
+ #game #win #page .almanac .gift-day.got .gift-status::before {content:"✓"}
+ #game #win #page .almanac .gift-day:not(.now,.got) .gift-status::before {
+  content:"";width:.5em;height:.5em;border:1px solid #c5a46e;transform:rotate(45deg);margin-right:.3em
+ }
+ #game #win #page .almanac .gift-day.finale [data-a=calInfo] {gap:.5em}
+ @media (min-height:541px) and (min-width:961px) {
+  #game #win #page .almanac .gift-week .kd {font-size:1.13em}
+  #game #win #page .almanac .gift-day [data-a=calInfo] {gap:.55em}
+  #game #win #page .almanac .gift-day.finale::before {width:clamp(54px,11vmin,130px)}
+ }
  #game #win #page .almanac .finale :is(.gift-status,.day-claim) {width:30%}
  #game #win #page .almanac .day-claim:enabled {background:var(--r-buton_kusan_altin_v9_9slice) center/108% 133% no-repeat #794617!important;text-shadow:0 1px 3px #311806;border-color:#ffca69!important;color:white!important}
  #game #win #page .almanac :is(.got .gift-status,.ev-row.on button:enabled) {background:linear-gradient(#175536d1,#0a3827de),var(--metal)!important;color:#d4f2cc!important;border-color:#557858!important}

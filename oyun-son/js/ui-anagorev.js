@@ -36,10 +36,10 @@ function node(n) {
 function detail() {
   const n = MQ_BY[V.sel] || mqNext(S) || MQ.at(-1), st = mqState(S, n), pr = mqProg(S, n), ch = MQ_CHAPTERS[n.ch - 1];
   const pre = n.pre.filter(x => !mqDone(S)[x]).map(id =>
-    `<button class="mq-before" data-a="mqSel" data-id="${id}" aria-label="${esc(MQ_BY[id].ad)} görevini göster">${esc(MQ_BY[id].ad)} <span aria-hidden="true">›</span></button>`);
+    `<button class="mq-before" data-a="mqSel" data-id="${id}" aria-label="Önce tamamla, ${esc(MQ_BY[id].ad)} görevini göster"><b><small>Önce tamamla</small>${esc(MQ_BY[id].ad)}</b> <span aria-hidden="true">›</span></button>`);
   const act = st === 'done' ? '<span class="mq-got">Alındı</span>' : st === 'ready' ? `<button class="btn green" data-a="mqClaim" data-id="${n.id}">Ödülü al</button>`
-    : st === 'locked' ? `<div class="mq-need"><small>Önce tamamla</small>${pre.join('')}</div>` : '';
-  return `<aside class="log-detail ${st}" data-mission="${n.id}" aria-label="Görev ayrıntıları" tabindex="0"><small class="mq-ch">${n.ch}. Bölüm · ${esc(ch.name)}</small><h3>${esc(n.ad)}</h3><b class="log-state">${({done: 'Alındı', locked: 'Kilitli', open: 'Aktif', ready: 'Ödül hazır'})[st]}</b><p>${esc(n.acik)}</p>
+    : st === 'locked' ? `<div class="mq-need">${pre.join('')}</div>` : '';
+  return `<aside class="log-detail ${st}" data-mission="${n.id}" aria-label="Görev ayrıntıları" tabindex="0"><small class="mq-ch">${n.ch}. Bölüm · ${esc(ch.name)}</small><div class="mq-heading"><h3>${esc(n.ad)}</h3><b class="log-state">${({done: 'Alındı', locked: 'Kilitli', open: 'Aktif', ready: 'Ödül hazır'})[st]}</b></div><p>${esc(n.acik)}</p>
     <div class="mq-pr"><progress aria-label="Görev ilerlemesi" max="${n.need}" value="${pr}"></progress><b>${pr}/${n.need}</b></div>
     <div class="mq-rw"><small>Ödül</small>${n.reward.map(lootChip).join(' ')}</div>
     <div class="mq-btns">${st === 'locked' || st === 'done' ? '' : `<button class="btn blue" data-a="mqGo" data-id="${n.id}" ${mqCanGo(S,n) ? '' : 'disabled'}>Göreve git</button>${!mqCanGo(S,n) && st !== 'ready' ? `<small>${S.lvl < mqMinLevel(n) ? mqMinLevel(n) + '. seviyede açılır' : 'Önceki Destan bölümü gerekli'}</small>` : ''}`}${act}</div></aside>`;
