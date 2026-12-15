@@ -186,17 +186,36 @@ const LOG = {
 function clanSeal(D) {
   const C = D.clan, max = C.lvl >= CLAN_MAX_LEVEL;
   const power = C.members.reduce((a, m) => a + m.power, 0);
-  return `<div class="kl-head">${bannerSvg(C.banner, 'lg')}<div class="grow">
-      <h3 class="kl-name"><span style="color:${FACTIONS[C.faction].color}">${esc(C.name)}</span> <span class="chip kl-lv">Seviye ${C.lvl}</span> ${rankChip(D.me.rank)}</h3>
-      <div class="pbar"><i style="width:${max ? 100 : Math.min(100, 100 * C.xp / C.need)}%"></i></div>
-      <p class="mut">${max ? `En yüksek seviye · ${fmt(C.xp)} klan deneyimi` : `Klan deneyimi <b>${fmt(C.xp)}/${fmt(C.need)}</b> · ${C.lvl + 1}. seviye: ${perksOf(C.lvl + 1).join(', ')}`}</p>
-      <div class="kv kl-kv"><div><small>Üye</small>${C.members.length}/${C.cap}</div><div><small>Klan gücü</small>${fmt(power)}</div><div><small>${NISAN.name}</small>${fmt(S.nisan || 0)}</div></div></div></div>`;
+  const stat = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  return `<aside class="kl-head" aria-label="Klan bilgisi">
+      <div class="kl-arms">${bannerSvg(C.banner, 'lg')}</div>
+      <h3 class="kl-name" translate="no">${esc(C.name)}</h3>
+      <div class="kl-titles"><span>Seviye ${C.lvl}</span>${rankChip(D.me.rank)}</div>
+      <progress class="kl-xp" aria-label="Klan seviyesi" max="${max ? 1 : C.need}" value="${max ? 1 : C.xp}"></progress>
+      <dl class="kl-stats">
+        ${stat('Klan deneyimi', max ? fmt(C.xp) : `${fmt(C.xp)} / ${fmt(C.need)}`)}
+        ${stat('Üye', `${C.members.length} / ${C.cap}`)}
+        ${stat('Klan gücü', fmt(power))}
+        ${stat(NISAN.name, fmt(S.nisan || 0))}
+        ${stat('Akçen', fmt(S.akce))}
+      </dl>
+      <p class="mut">${max ? 'En yüksek seviye' : `${C.lvl + 1}. seviye · ${perksOf(C.lvl + 1).join(', ')}`}</p>
+    </aside>`;
+}
+function donationPanel(C) {
+  const don = S.daily.cdon || 0, cap = donateCap(S.lvl);
+  return `<section class="kl-gift" aria-label="Klan kasasına bağış">
+    <div class="kl-balance"><div><h3>Klan kasası</h3><strong>${fmt(C.hq.tre)} Akçe</strong></div>
+      <div><span>Günlük bağışın</span><b>${fmt(don)} / ${fmt(cap)}</b>
+        <progress value="${don}" max="${cap}" aria-label="Bugünkü bağışın"></progress></div></div>
+    <h3 class="kl-register">Akçe bağışla</h3><div class="kl-don">${donBtns(cap - don)}</div>
+    <small>Her ${CLAN_XP.donatePer} akçe 1 klan deneyimi, her ${NISAN.donatePer} akçe 1 ${NISAN.name} kazandırır.</small>
+  </section>`;
 }
 function general(D) {
-  const C = D.clan, don = S.daily.cdon || 0, left = donateCap(S.lvl) - don;
-  return `<div class="row">${resTile('akce')}<div class="grow"><b>Klan kasasına bağış</b> <span class="chip cnt">Bugün ${fmt(don)}/${fmt(donateCap(S.lvl))}</span><br><span class="mut">Her ${CLAN_XP.donatePer} akçe 1 klan deneyimi, her ${NISAN.donatePer} akçe 1 ${NISAN.name} kazandırır.</span>
-      <div class="kl-don">${CLAN_DONATE.steps.map(n => `<button class="btn sm" data-a="klDonate" data-n="${n}" ${n <= left && S.akce >= n ? '' : 'disabled'}>${ri('akce')} ${fmt(n)}</button>`).join('')}</div></div></div>
-    <div class="row">${med('quest')}<div class="grow"><b>Klan içi duyuru</b><br><span class="kl-txt ${C.notice ? '' : 'mut'}"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</span><br><b>Tanıtım</b> <span class="mut">(herkese açık · en az güç: ${fmt(C.minPower || 0)})</span><br><span class="kl-txt ${C.promo ? '' : 'mut'}"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(C.promo) : 'Tanıtım yok.'}</span></div>${can(D.me.rank, 'notice') ? '<button class="btn sm" data-a="klNotice">Düzenle</button>' : ''}</div>
+  const C = D.clan;
+  return `${donationPanel(C)}
+    <div class="row kl-announcement"><div class="grow"><b>Klan içi duyuru</b><br><span class="kl-txt ${C.notice ? '' : 'mut'}"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</span><br><b>Tanıtım</b> <span class="mut">(herkese açık · en az güç: ${fmt(C.minPower || 0)})</span><br><span class="kl-txt ${C.promo ? '' : 'mut'}"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(C.promo) : 'Tanıtım yok.'}</span></div>${can(D.me.rank, 'notice') ? '<button class="btn sm" data-a="klNotice">Düzenle</button>' : ''}</div>
     <h3>Bağış sıralaması <span class="mut">· yalnızca klan içinde görünür</span></h3><div class="board kl-mem">${[...C.members].filter(m => m.don > 0).sort((a, b) => b.don - a.don).slice(0, 10).map((m, i) => `<div class="${m.me ? 'me' : ''}"><span>${i + 1}.</span><b>${esc(m.name)}</b><span>${ri('akce')}${fmt(m.don)}</span></div>`).join('') || '<p class="mut">Henüz bağış yok.</p>'}</div>
     <h3>Seviye ayrıcalıkları</h3><div class="board kl-lvls">${CLAN_LEVELS.map((_, i) => `<div class="${i + 1 === C.lvl ? 'me' : i + 1 < C.lvl ? 'kl-past' : ''}"><span>Sv. ${i + 1}</span><b>${perksOf(i + 1).join(' · ')}</b></div>`).join('')}</div>
     <h3>Klan günlüğü</h3><div class="board kl-log">${C.log.map(l => `<div><b>${(LOG[l.t] || (() => ''))(l)}</b><span>${when(l.at)}</span></div>`).join('') || '<p class="mut">Henüz kayıt yok.</p>'}</div>`;
@@ -212,7 +231,7 @@ ACT.klNotice = () => {
     <label><b>Klan içi duyuru</b><small>Yalnızca üyeler görür</small><textarea id="klnote" maxlength="400" rows="8" placeholder="Üyelere duyuru">${esc(C.notice)}</textarea></label>
     <label><b>Tanıtım</b><small>Herkese açık: sıralamadaki klan sayfasında görünür</small><textarea id="klpromo" maxlength="400" rows="8" placeholder="Klanını tanıt">${esc(C.promo || '')}</textarea></label>
     <label class="kl-minp"><b>Başvuru için en düşük güç</b><input type="number" id="klmin" min="0" max="99999999" value="${C.minPower || 0}" inputmode="numeric"></label>
-    </div><div class="mbtns"><button class="btn red" data-a="klNoticeSave">Kaydet</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`, 'kl-wide diyar-dialog diyar-notice');
+    </div><div class="mbtns"><button class="btn" data-a="klNoticeSave">Kaydet</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`, 'kl-wide diyar-dialog diyar-notice');
 };
 ACT.klNoticeSave = async () => { if (await run('clan.settings', { notice: $('#klnote').value, promo: $('#klpromo').value, minPower: Math.max(0, Math.floor(+$('#klmin').value || 0)) })) { closeModal(); reload(); } };
 
@@ -221,10 +240,20 @@ function members(D) {
   const C = D.clan, me = D.me.rank, mine = RANKS[me].order;
   const list = [...C.members].sort((a, b) => RANKS[b.rank].order - RANKS[a.rank].order || b.power - a.power);
   const manage = m => !m.me && RANKS[m.rank].order < mine && (can(me, 'kick') || can(me, 'rank'));
+  const actions = list.some(manage);
   return `${C.apps.length ? `<h3>Başvurular <span class="mut">· ${C.apps.length}</span></h3>${C.apps.map(a => `<div class="row">${med('party', 'sm')}<div class="grow"><b>${esc(a.name)}</b><br><span class="mut">Sv. ${a.lvl} · güç ${fmt(a.power)}</span></div><button class="btn sm green" data-a="klAccept" data-id="${esc(a.id)}">Onayla</button><button class="btn sm" data-a="klReject" data-id="${esc(a.id)}">Reddet</button></div>`).join('')}` : ''}
-    <h3>Üyeler <span class="mut">· ${C.members.length}/${C.cap}</span></h3>
+    <h3 class="kl-register">Üye listesi ve bağış</h3>
+    <div class="kl-roster" role="table" aria-label="Üyeler ve toplam bağışları">
+      <div role="row" class="kl-columns"><span role="columnheader">Rütbe</span><span role="columnheader">Üye adı</span><span role="columnheader">Akçe bağışı</span>${actions ? '<span role="columnheader">İşlem</span>' : ''}</div>
+      ${list.map(m => `<div role="row" class="kl-person${m.me ? ' me' : ''}">
+        <span role="cell">${rankChip(m.rank)}</span>
+        <div role="cell">${m.bot && !String(m.id).startsWith('bot:') ? tName(m.name, m.ti, m.rk) : `<button class="kl-link" data-a="pcard" data-id="${esc(m.id)}">${tName(m.name, m.ti, m.rk)}</button>`}
+          <small>Sv. ${m.lvl} · ${fmt(m.power)} güç</small></div>
+        <div role="cell"><b>${fmt(m.don)}</b><small>Giriş · ${ago(m.seen)}</small></div>
+        ${manage(m) ? `<div role="cell"><button class="btn sm" data-a="klMember" data-id="${esc(m.id)}" aria-label="${esc(m.name)} için yönetim">Yönet</button></div>` : actions ? '<div role="cell"></div>' : ''}
+      </div>`).join('')}
+    </div>
     <div class="row kl-open"><div class="grow"><b>Üye alımı:</b> ${C.open ? 'herkese açık (isteyen doğrudan katılır)' : 'başvuruyla (yetkili onaylar ya da davet eder)'}</div>${can(me, 'notice') ? `<button class="btn sm" data-a="klOpen" data-open="${C.open ? 0 : 1}">${C.open ? 'Başvuruya çevir' : 'Herkese aç'}</button>` : ''}</div>
-    <div class="board kl-mem">${list.map(m => `<div class="${m.me ? 'me' : ''}">${rankChip(m.rank)}<b>${m.bot && !String(m.id).startsWith('bot:') ? tName(m.name, m.ti, m.rk) : `<button class="kl-link" data-a="pcard" data-id="${esc(m.id)}">${tName(m.name, m.ti, m.rk)}</button>`}</b><span class="kl-mi">Sv. ${m.lvl} · ${fmt(m.power)} güç · ${ri('akce')}${fmt(m.don)} · ${ago(m.seen)}</span>${manage(m) ? `<button class="btn sm" data-a="klMember" data-id="${esc(m.id)}">Yönet</button>` : ''}</div>`).join('')}</div>
     <p class="mut">Satırdaki akçe, üyenin bugüne dek yaptığı toplam bağıştır. Reis ${SUCCESSION_DAYS} gün hiç giriş yapmazsa reislik en yüksek rütbeli etkin üyeye kendiliğinden geçer.</p>
     <h3>Yetkiler</h3><div class="board kl-perm">${Object.entries(PERMS).map(([k, P]) => `<div class="${can(me, k) ? 'me' : ''}"><b>${P.name}</b><span>${minRank(k)}${P.min < 3 ? ' ve üstü' : ''}</span></div>`).join('')}</div>
     <p class="mut">Çıkarma ve rütbe verme yalnızca kendinden düşük rütbedeki üyelere uygulanır. En çok ${RANKS.yardimci.max} ${RANKS.yardimci.name}, ${RANKS.kidemli.max} ${RANKS.kidemli.name} olabilir.</p>
@@ -236,10 +265,20 @@ ACT.klOpen = async d => { if (await run('clan.settings', { open: d.open === '1' 
 ACT.klMember = d => {
   const D = cur().data, m = D?.clan.members.find(x => String(x.id) === d.id); if (!m) return;
   const me = D.me.rank, opts = can(me, 'rank') ? RANK_KEYS.filter(k => k !== 'reis' && k !== m.rank && RANKS[k].order < RANKS[me].order) : [];
-  showModal(`<h2>${tName(m.name, m.ti, m.rk)}</h2><div class="in"><p>${rankChip(m.rank)} Sv. ${m.lvl} · ${fmt(m.power)} güç${m.il ? ` · ${ilvTag(m.il)}` : ''}</p><p class="mut">Klana katılış: ${ago(m.joined)} · son giriş: ${ago(m.seen)} · toplam bağış: ${fmt(m.don)} akçe</p>
+  const C = D.clan;
+  showModal(`<h2>Klan üye kartı ve duyuru</h2><div class="in kl-management">
+    <section><h3>${tName(m.name, m.ti, m.rk)}</h3><p>${rankChip(m.rank)} Sv. ${m.lvl} · ${fmt(m.power)} güç${m.il ? ` · ${ilvTag(m.il)}` : ''}</p><p class="mut">Klana katılış: ${ago(m.joined)} · son giriş: ${ago(m.seen)} · toplam bağış: ${fmt(m.don)} akçe</p>
     <div class="mbtns">${opts.map(k => `<button class="btn sm" data-a="klRank" data-id="${esc(m.id)}" data-rank="${k}">${RANKS[k].name} yap</button>`).join('')}
       ${can(me, 'kick') ? `<button class="btn sm red tehlike" data-a="klKick" data-id="${esc(m.id)}" data-name="${esc(m.name)}">Klandan çıkar</button>` : ''}
       ${can(me, 'transfer') && !m.bot ? `<button class="btn sm blue" data-a="klTransfer" data-id="${esc(m.id)}" data-name="${esc(m.name)}">Reisliği devret</button>` : ''}</div>
+    </section>
+    <section><h3>Klan içi duyuru</h3>
+      <p class="kl-txt"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</p>
+      <h3>Tanıtım</h3>
+      <p class="kl-txt"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(C.promo) : 'Tanıtım yok.'}</p>
+      <p class="mut">En düşük güç · ${fmt(C.minPower || 0)}</p>
+      ${can(me, 'notice') ? '<div class="mbtns"><button class="btn" data-a="klNotice">Duyuruyu düzenle</button></div>' : ''}
+    </section>
     </div>`, 'diyar-dialog diyar-member');
 };
 // Üye kimliği: gerçek oyuncu sayı, yapay üye metin olarak gönderilir (sunucu ikisini de doğrular)
@@ -397,7 +436,7 @@ const FAC_IMG = { talim: 'f_talim', demirhane: 'f_demirhane', ambar: 'f_ambar', 
 /** Klan penceresi üst banner'ı: `bg` arka görsel HTML'i, `npc` portre anahtarı (ocak|sancak|kahya), `body` sağdaki başlık bloğu. */
 const p25Ban = (cls, bg, npc, body) => `<div class="p25c-ban ${cls}">${bg}${npc ? `<span class="p25c-npc" data-npc="${npc}" aria-hidden="true"></span>` : ''}<div class="p25c-bt">${body}</div></div>`;
 const p25Bar = (pct, txt) => `<div class="p25c-bar"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i><span>${txt}</span></div>`;
-const donBtns = (left, label = '') => CLAN_DONATE.steps.map(n => `<button class="btn sm p25c-dn" data-a="klDonate" data-n="${n}" ${n <= left && S.akce >= n ? '' : 'disabled'}>${ri('akce')} ${fmt(n)}${label}</button>`).join('');
+const donBtns = left => CLAN_DONATE.steps.map(n => `<button class="btn sm p25c-dn" aria-label="${fmt(n)} akçe bağışla" data-a="klDonate" data-n="${n}" ${n <= left && S.akce >= n ? '' : 'disabled'}>${ri('akce')} ${fmt(n)}</button>`).join('');
 function hq(D) {
   const C = D.clan, H = C.hq, don = S.daily.cdon || 0, cap = donateCap(S.lvl), left = cap - don, max = C.lvl >= CLAN_MAX_LEVEL;
   const maxL = Math.max(1, ...C.members.map(m => m.don || 0));
@@ -421,13 +460,12 @@ function hq(D) {
 // Klan Hazinesi sekmesi (P25-c, referans 05): kasa bakiyesi, günlük bağış, bağış düğmeleri, hazine akışı ve en çok bağış yapanlar.
 // Yalnızca clan.view verisi: klan kasasında yakut ve haftalık gelir dökümü tutulmadığı için gösterilmez.
 function treasury(D) {
-  const C = D.clan, H = C.hq, don = S.daily.cdon || 0, cap = donateCap(S.lvl), left = cap - don;
+  const C = D.clan, H = C.hq, don = S.daily.cdon || 0;
   const top = [...C.members].filter(m => m.don > 0).sort((a, b) => b.don - a.don).slice(0, 5), tax = C.log.find(l => l.t === 'tax');
-  return `${p25Ban('p25c-kasa', '<span class="p25c-art" aria-hidden="true"></span>', 'kahya', `<b class="p25c-name">Klan Kasası</b><span class="p25c-big">${ri('akce')} ${fmt(H.tre)} Akçe</span>${p25Bar(100 * don / cap, `Günlük bağışın: ${fmt(don)} / ${fmt(cap)}`)}`)}
-    <div class="p25c-don p25c-don3">${donBtns(left, ' Akçe Bağışla')}</div>
+  return `${donationPanel(C)}
     <div class="p25c-two"><div class="p25c-box"><h4>Hazine akışı</h4><p><span>Toplam bağış</span><b>+${fmt(H.tot)} akçe</b></p><p><span>Son hisar vergisi</span><b>${tax ? `+${fmt(tax.n)} akçe · ${when(tax.at)}` : '—'}</b></p><p><span>Bugünkü bağışın</span><b>${fmt(don)} akçe</b></p></div>
       <div class="p25c-box"><h4>En çok bağış yapanlar</h4>${top.map((m, i) => `<p class="${m.me ? 'me' : ''}"><span>${i + 1}. ${esc(m.name)}</span><b>${fmt(m.don)}</b></p>`).join('') || '<p class="mut">Henüz bağış yok.</p>'}</div></div>
-    <p class="mut">Üyelerin bağışı kasaya girer; Karargâh tesisleri buradan ödenir. Her ${CLAN_XP.donatePer} akçe 1 klan deneyimi, her ${NISAN.donatePer} akçe 1 ${NISAN.name} kazandırır. Günlük bağış sınırı seviyenle büyür. Hisar sahibi ya da müttefiki olunca vergi payı da kasaya geçer.</p>`;
+    <p class="mut">Karargâh tesisleri klan kasasından ödenir. Günlük bağış sınırı seviyenle büyür. Hisar sahibi ya da müttefiki olunca vergi payı da kasaya geçer.</p>`;
 }
 ACT.klFac = d => {
   const D = cur().data, id = d.id, F = HQ_FAC[id]; if (!F || !D) return;

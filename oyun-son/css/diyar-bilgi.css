@@ -231,7 +231,7 @@
 }
 
 @layer astra {
- html #game #modal>.box.diyar-dialog:is(.diyar-notice,.diyar-path) {--dw:clamp(700px,calc(.685 * var(--lw)),1340px)}
+ html #game #modal>.box.diyar-dialog.diyar-path {--dw:clamp(700px,calc(.685 * var(--lw)),1340px)}
  html #game #modal>.diyar-notice .kl-notes {
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)!important
  }
@@ -268,9 +268,6 @@
  html #game #modal>.diyar-path .ykv {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
  html #game #modal>.diyar-path .ykv>div {display:block;text-align:center}
  html #game #modal>.diyar-path .ykv small {display:block;margin-bottom:.25em}
- html #game #modal>.diyar-member .mbtns {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
- html #game #modal>.diyar-member .mbtns>.tehlike:last-child:nth-child(odd) {grid-column:1/-1}
- html #game #modal>.diyar-member .mbtns>.tehlike {background:linear-gradient(#8a3524,#4b1311)!important}
  html #game #modal>.diyar-dialog .mbtns>.btn:active {filter:brightness(1.3)}
 }
 
@@ -493,4 +490,54 @@
  html.short #game #modal>.diyar-portraits .av-panel h3 {font-size:1em;padding:.4em .1em}
  html.short #game #modal>.diyar-portraits .av-frame {padding:.25em .4em!important;gap:.38em}
  html.short #game #modal>.diyar-portraits .av-frame>span {width:2.6em;height:2.6em}
+}
+
+@layer astra {
+ html #game #modal>.box.diyar-dialog:is(.diyar-member,.diyar-notice) {
+  --dw:clamp(650px,calc(.684 * var(--lw)),1340px);
+  font-size:clamp(13px,min(calc(.0215 * var(--lh)),calc(.014 * var(--lw))),26px)!important;
+  background:#11131c var(--a-ui_halk_panel_center_tile_512) center/cover!important
+ }
+ @supports (backdrop-filter:brightness(1)) {
+  html #game #modal:has(>.diyar-dialog:is(.diyar-member,.diyar-notice)) {
+   backdrop-filter:brightness(.32)!important;background:transparent!important
+  }
+ }
+ html #game #modal>.box.diyar-dialog:is(.diyar-member,.diyar-notice)>h2 {
+  justify-content:center!important;text-align:center!important;font-size:1.23em!important
+ }
+ html #game #modal>.diyar-member .kl-management {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)
+ }
+ html #game #modal>.diyar-member .kl-management section,html #game #modal>.diyar-notice .kl-notes label {
+  min-width:0;padding:calc(1.15 * var(--gap));overflow-wrap:anywhere;
+  border:1px solid var(--edge);border-radius:4px;
+  background:var(--tint) var(--r-tooltip_cerceve_v10_9slice) center/108% 116% no-repeat
+ }
+ html #game #modal>.diyar-member .kl-management h3 {font:700 1.15em/1.25 "Source Serif 4",serif;color:#f8d190;margin:.22em auto .45em}
+ html #game #modal>.diyar-member .kl-management :is(section,p) {text-align:center}
+ html #game #modal>.diyar-member .kl-management p {margin:.3em auto .8em;line-height:1.35}
+ html #game #modal>.diyar-member .kl-management .kl-txt {white-space:pre-wrap;overflow-wrap:anywhere}
+ html #game #modal>.diyar-member .kl-management .mbtns {
+  display:grid!important;grid-template-columns:1fr;gap:.4em;background:none!important;padding:.5em 0 0!important
+ }
+ html #game #modal>.diyar-member .kl-management .mbtns>.btn,
+ html #game #modal>.diyar-notice .mbtns>.btn {
+  box-shadow:none!important;padding:.6em!important;
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important
+ }
+ html #game #modal>.box:is(.diyar-member,.diyar-notice) .mbtns>.btn:is([data-a=klRank],[data-a=klNoticeSave],[data-a=klNotice]) {
+  background-image:var(--r-buton_kusan_altin_v9_9slice)!important;color:white!important;text-shadow:0 1px 3px black!important
+ }
+ html #game #modal>.box.diyar-member .mbtns>.btn.tehlike {background:linear-gradient(#943520,#521513)!important}
+ html #game #modal>.box.diyar-notice .kl-notes :is(textarea,input) {
+  background:#10131c var(--r-girdi_kutusu_v11_9slice) center/118% 146% no-repeat!important
+ }
+ @media (max-height:380px),(orientation:portrait) and (max-width:380px) {
+  html #game #modal>.box.diyar-dialog:is(.diyar-member,.diyar-notice) {--gap:5px;font-size:12px!important}
+  html #game #modal>.diyar-member .kl-management .mbtns {margin:.25em 0 0!important;padding:.25em 0 0!important}
+  html #game #modal>.diyar-member .kl-management p {margin:.2em 0 .3em}
+  html #game #modal>.diyar-notice .kl-notes label:not(.kl-minp) {grid-template-rows:auto auto 1fr}
+  html #game #modal>.diyar-notice .kl-notes textarea {height:calc(.154 * var(--lh))!important}
+ }
 }

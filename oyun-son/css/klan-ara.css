@@ -171,21 +171,11 @@
   box-shadow:inset 0 0 0 3px #070b10, inset 0 0 0 4px #9273448c,0 3px 10px #0007!important;
   border:1px solid var(--alloy)!important;border-radius:5px!important;overflow-wrap:anywhere
  }
- #game #win .clan-desk .kl-head {
-  text-align:center!important;padding:calc(2 * var(--pad))!important;
-  background:radial-gradient(ellipse at center 32%,#bd934338,transparent 62%),var(--slab)!important
- }
- #game #win .clan-desk .kl-head::before,#game #win .clan-desk .kl-head::after {content:none!important}
- #game #win .clan-desk .kl-head>:first-child {width:auto!important;height:calc(.33 * var(--lh))!important;max-width:85%!important;max-height:none!important;display:block!important;margin:0 auto var(--pad)!important;filter:drop-shadow(0 6px 5px #0008)}
- #game #win .clan-desk .kl-head .kl-name {display:flex!important;justify-content:center!important;gap:.4em;flex-wrap:wrap;align-items:center}
- #game #win .clan-desk .kl-head .kl-name>span:first-child {width:100%;color:var(--ink)!important;font-size:1.35em}
- #game #win .clan-desk .kl-kv {display:grid!important;grid-template-columns:1fr!important;gap:0!important}
- #game #win .clan-desk .kl-kv>div {display:flex;align-items:center;justify-content:space-between;border:0!important;border-bottom:1px solid #ac8e564d!important;background:none!important;padding:.36em!important}
  #game #win .clan-desk :is(.row,.card,.p25c-fac,.p25c-boss,.p25c-ch,.p25c-df,.p25c-don,.p25c-box,.board) {
   border:1px solid var(--rim)!important;border-radius:4px!important;background:var(--slab)!important;
   padding:var(--pad)!important;margin:0 0 var(--pad)!important;box-shadow:inset 0 1px #ebc9911a,0 2px 4px #0005!important
  }
- #game #win .clan-desk :is(.mut,.chip,.hint,em,small,.p25c-bd,.p25c-dt,.kl-link,.kl-kv>div,.board>div,.row,.card,.btn,.p25c-ch>b,.p25c-box p) {
+ #game #win .clan-desk :is(.mut,.chip,.hint,em,small,.p25c-bd,.p25c-dt,.kl-link,.board>div,.row,.card,.btn,.p25c-ch>b,.p25c-box p) {
   line-height:1.25!important;font-size:max(11px,calc(.8 * var(--letter)))!important
  }
  #game #win .clan-desk :is(.mut,.p25c-bd,em,small) {color:#d6cec0!important}
@@ -223,7 +213,6 @@
  }
  #game #win .clan-desk [data-view=av] {grid-column:2!important;position:static!important}
  #game #win .clan-desk button[data-a=klQuest] {width:auto!important;padding-inline:8px!important;overflow:hidden!important}
- #game #win .clan-desk .kl-kv>div {flex-direction:row!important}
  #game #win .clan-desk [data-a=klQuest] {
   border:1px solid #b8935e!important;background:linear-gradient(#28744c,#13402b)!important;color:#fff3cb!important;
   border-radius:4px!important;box-shadow:inset 0 0 0 2px #0a161c!important
@@ -247,7 +236,6 @@
   #game #win .clan-desk {margin:var(--pad) 1%!important}
   #game #win .clan-desk .kl-shop {grid-template-columns:repeat(2,minmax(0,1fr))!important}
   #game #win .clan-desk .p25c-two {grid-template-columns:minmax(0,1fr)!important}
-  #game #win .clan-desk .kl-head>:first-child {height:calc(.22 * var(--lh))!important}
   #game #win .clan-desk .clan-pane {padding:6px!important}
  }
  @media(max-width:720px) and (orientation:landscape) {
@@ -371,5 +359,134 @@
  }
  html #game #win .clan-pane[data-view=av] .p25c-bb .btn:disabled {
   background:linear-gradient(#27262a,#17161a)!important;color:#d0c2b3!important;opacity:.87!important
+ }
+}
+
+/* R051 · Arma, bağış ve üye sicili. İki halk aynı ölçüleri, kendi dokularını kullanır. */
+@layer astra {
+ #game #win.full[data-scr=klan]:has(.kl-head) .frame>header {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important
+ }
+ #game #win.full[data-scr=klan]:has(.kl-head) .frame>header h2 {
+  border:0!important;border-image:none!important;background:none!important;font:700 max(16px,calc(1.37 * var(--letter)))/1.1 Cinzel,serif!important;
+  letter-spacing:.025em!important;color:#ffe3ac!important;text-shadow:0 2px 3px black
+ }
+ #game #win.full[data-scr=klan]:has(.kl-head) .tabs button {
+  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
+  border:none!important;box-shadow:none!important;color:#ffe2ad!important
+ }
+ #game #win.full[data-scr=klan]:has(.kl-head) .tabs button.on {
+  background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;color:white!important;
+  text-shadow:0 1px 3px #341b04!important;filter:drop-shadow(0 1px 4px #ebae4866)
+ }
+ #game #win .clan-desk:has(.kl-head) {
+  --book-face:var(--a-ui_halk_panel_center_tile_512) center/cover no-repeat;
+  --book-paper:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat;
+  --book-line:1px solid #bc9e694d;--entry:max(12px,calc(.97 * var(--letter)));
+  font:500 var(--entry)/1.25 "K11 Sans",Arial,sans-serif!important;font-variant-numeric:tabular-nums;
+  grid-template-columns:34% minmax(0,1fr)!important
+ }
+ #game #win .clan-desk:has(.kl-head) :is(.kl-head,.clan-pane) {
+  background:var(--paper) var(--book-face)!important;
+  border-image:var(--a-ui_halk_panel_window_9slice) 72 64 64 64 / calc(1.9 * var(--pad)) stretch!important;
+  padding:calc(2 * var(--pad))!important;box-shadow:0 4px 12px #0008!important
+ }
+ #game #win .clan-desk .kl-head {text-align:center!important;scrollbar-gutter:stable both-edges}
+ #game #win .clan-desk .kl-head::before,#game #win .clan-desk .kl-head::after {content:none!important}
+ #game #win .clan-desk .kl-arms {
+  display:grid;place-items:center;height:calc(.255 * var(--lh));margin:auto;
+  background:var(--r-basarim_rozet_cerceve_v12) center/contain no-repeat;
+  filter:drop-shadow(0 5px 5px #000a)
+ }
+ #game #win .clan-desk .kl-arms svg.bnr {
+  width:auto!important;height:calc(.148 * var(--lh))!important;max-height:none!important;max-width:none!important;
+  border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;filter:none!important
+ }
+ #game #win .clan-desk .kl-head h3.kl-name {
+  display:block!important;justify-content:center!important;margin:.3em 0 .18em!important;font:700 1.27em/1.12 Cinzel,serif!important;color:#ffe2a7!important;
+  padding:0!important;text-align:center!important;letter-spacing:.02em!important
+ }
+ #game #win .clan-desk .kl-titles {display:flex;align-items:center;justify-content:center;gap:.8em}
+ #game #win .clan-desk .kl-stats {margin:0 0 .55em;text-align:left}
+ #game #win .clan-desk .kl-stats div {
+  display:flex;align-items:baseline;justify-content:space-between;gap:.3em;flex-wrap:wrap;
+  padding:.32em .4em;border-bottom:var(--book-line)
+ }
+ #game #win .clan-desk .kl-head .kl-xp {margin-top:.4em;width:96%}
+ #game #win .clan-desk .kl-stats dt {color:var(--ink)}
+ #game #win .clan-desk .kl-stats dd {margin:0 0 0 auto;color:#fffaf1}
+ #game #win .clan-desk .kl-head p {margin:.25em auto}
+ #game #win .clan-desk .kl-register {
+  text-align:center!important;margin:0 0 var(--pad)!important;padding:.32em!important;
+  background:var(--book-paper)!important;letter-spacing:.035em;text-transform:uppercase
+ }
+ #game #win .clan-desk .kl-roster {margin-bottom:var(--pad)}
+ #game #win .clan-desk .kl-roster [role=row] {
+  display:grid;grid-template-columns:minmax(0,22fr) minmax(0,41fr) minmax(0,33fr);
+  gap:.35em;text-align:left;align-items:center;padding:.32em .75em;margin-bottom:.24em;
+  background:var(--book-paper);color:#fff6e3
+ }
+ #game #win .clan-desk .kl-roster:has([data-a=klMember]) [role=row] {
+  grid-template-columns:minmax(0,22fr) minmax(0,41fr) minmax(0,33fr) max(60px,4.7em)
+ }
+ #game #win .clan-desk .kl-roster .kl-person.me {background:linear-gradient(90deg,#c4832747,#bd852722),var(--book-paper);box-shadow:inset 3px 0 #e1ad57}
+ #game #win .clan-desk .kl-roster .kl-columns span:nth-child(4) {text-align:center}
+ #game #win .clan-desk .kl-roster .kl-columns {color:var(--ink);background:#0003;border:var(--book-line)}
+ #game #win .clan-desk .kl-roster [role=row]>:nth-child(3) {text-align:right}
+ #game #win .clan-desk .kl-roster small {display:block;font-weight:400;line-height:1.12!important}
+ #game #win .clan-desk .kl-roster .kl-link {
+  font:inherit!important;max-width:100%;text-align:left;padding:0!important;color:#ffe6b4!important;
+  overflow-wrap:anywhere;line-height:1.2!important;text-decoration:underline;text-decoration-color:#bca37188
+ }
+ #game #win .clan-desk .kl-roster .btn {
+  display:grid!important;place-items:center;min-width:0!important;width:100%!important;
+  font:600 max(11px,calc(.78 * var(--letter)))/1.1 "K11 Sans",Arial,sans-serif!important;
+  white-space:nowrap!important;text-transform:none!important;letter-spacing:0!important;
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border:0!important;border-image:none!important;padding:0!important;margin:0!important
+ }
+ #game #win .clan-desk:has(.kl-head) .btn::before,
+ #game #win .clan-desk:has(.kl-head) .btn::after {display:none!important;content:none!important}
+ #game #win .clan-desk:has(.kl-head) :is(.kl-announcement,.kl-open) {
+  display:flex;align-items:center;gap:.6em;flex-wrap:wrap
+ }
+ #game #win .clan-desk:has(.kl-head) :is(.kl-announcement,.kl-open) .grow {min-width:0;flex:1 1 10em}
+ #game #win .clan-desk:has(.kl-head) :is(.row,.mbtns) .btn {
+  font:600 max(12px,calc(.85 * var(--letter)))/1.15 "K11 Sans",Arial,sans-serif!important;
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border:0!important;border-image:none!important;padding:.4em 1.1em!important;text-transform:none!important
+ }
+ #game #win .clan-desk:has(.kl-head) .mbtns .btn.tehlike {
+  background:linear-gradient(#8a3524,#4b1311)!important;border:1px solid #ae7457!important
+ }
+ #game #win .clan-desk .kl-roster .kl-rk {white-space:normal!important;display:inline-block!important;max-width:100%;padding:.1em .3em!important}
+ #game #win .clan-desk .kl-gift {margin-bottom:var(--pad);text-align:center}
+ #game #win .clan-desk .kl-balance {
+  display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:var(--pad);
+  align-items:center;background:var(--book-paper);padding:1.5% 4%;margin-bottom:var(--pad)
+ }
+ #game #win .clan-desk .kl-balance::before {
+  content:"";display:block;width:calc(.123 * var(--lh));aspect-ratio:1;
+  background:var(--v13-odul-sandigi-kapali,var(--r-ikon_akce_v11)) center/contain no-repeat
+ }
+ #game #win .clan-desk .kl-balance h3 {margin:0 0 .15em!important}
+ #game #win .clan-desk .kl-balance strong {font-size:1.23em;color:#ffd785}
+ #game #win .clan-desk .kl-balance b {display:block;margin:.2em auto}
+ #game #win .clan-desk :is(.kl-balance progress,.kl-xp) {display:block;width:92%;height:.48em;accent-color:#d7a446;margin:auto}
+ #game #win .clan-desk .kl-gift .kl-don {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 .5em!important}
+ #game #win .clan-desk .kl-gift .kl-don button {
+  background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;border:0!important;
+  font-size:var(--entry)!important;padding:.25em!important;text-shadow:0 1px 3px #371b05!important
+ }
+ #game #win .clan-desk .kl-gift .kl-don button:disabled {background-image:var(--r-sekme_pasif_v12_9slice)!important}
+ #game #win .clan-desk:has(.kl-head) :is(.row,.board,.p25c-box) {background:var(--paper) var(--book-face)!important}
+ #game #win .clan-desk:has(.kl-head) button:focus-visible {outline:2px solid #ffdf87!important;outline-offset:-3px}
+ @media (max-height:420px),(orientation:portrait) and (max-width:420px) {
+  #game #win .clan-desk .kl-arms {height:calc(.18 * var(--lh))}
+  #game #win .clan-desk .kl-arms svg.bnr {height:calc(.103 * var(--lh))!important}
+  #game #win .clan-desk .kl-stats div {padding:.21em .15em}
+  #game #win .clan-desk .kl-stats {font-size:11px}
+  #game #win .clan-desk .kl-roster .kl-rk {font-size:10.5px!important}
+  #game #win .clan-desk .kl-roster [role=row] {padding:.18em .5em}
  }
 }
