@@ -78,7 +78,7 @@
  #game #win .honours .racevs .race {border-color:var(--fc)!important;display:grid!important;gap:.48em!important;align-content:center}
  #game #win .honours .racevs .rcrown {position:static!important;transform:none!important;display:block!important}
  #game #win .honours .racevs .race[data-side] {
-  position:relative!important;isolation:isolate;grid-template-columns:22% minmax(0,1fr)!important;
+  position:relative!important;isolation:isolate;grid-template-columns:max(44px,22%) minmax(0,1fr)!important;
   background:var(--tint),#14161c var(--r-tooltip_cerceve_v10_9slice) center/108% 116% no-repeat!important;
   row-gap:.22em!important;column-gap:.6em!important
  }

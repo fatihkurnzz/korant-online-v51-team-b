@@ -623,9 +623,7 @@ ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if 
     setTimeout(() => mailBadges(D), 0);
     if (tab !== 'rep' && tab !== 'yaz') return inbox(D);
     if (tab === 'rep') repSeen(D);
-    // Diğer sekmelerde zarf yığını arka planda kalır. Metin ve eylemler yalnız gelen kutusunda.
-    const stack = D.mail.length ? `<aside class="mail-stack" aria-hidden="true" inert>${D.mail.slice(0, 4).map(() => '<i></i>').join('')}</aside>` : '';
-    return stack + (tab === 'rep' ? `<section class="social-room report-room">${reportsTab(D)}</section>` : `<section class="social-room write-room">${writeTab()}</section>`);
+    return tab === 'rep' ? `<section class="social-room report-room">${reportsTab(D)}</section>` : `<section class="social-room write-room">${writeTab()}</section>`;
   } }); };
 function inbox(D) {
   if (!D.mail.length) return '<section class="social-room mail-empty"><i aria-hidden="true"></i><b>Postan boş.</b><p>Pazarda satılan eşyalarının akçesi buraya düşer.</p></section>';

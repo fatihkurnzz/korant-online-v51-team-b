@@ -10,7 +10,6 @@
   --trim:inset 0 0 0 2px #17171c,inset 0 0 0 3px #443d32,0 2px 4px #010105
  }
  html[data-faction=ocak] #game #win[data-scr=ayarlar]:not([hidden]) {--face:#281f27;--base:#171218;--metal:#ae7445}
- #game #win[data-scr=ayarlar]>.scrim {background:#080a117d!important;backdrop-filter:none!important}
  #game #win[data-scr=ayarlar]>.frame {
   position:absolute!important;inset:max(9.11cqh,var(--sat,0px)) max(8.75cqw,var(--sar,0px)) max(8.333cqh,var(--sab,0px)) max(8.75cqw,var(--sal,0px))!important;
   display:grid!important;grid-template-rows:max(44px,8.444cqh) minmax(0,1fr)!important;
@@ -106,23 +105,6 @@
  }
 }
 @layer astra {
- #game #win[data-scr=ayarlar]>.scrim {background:linear-gradient(105deg,#11131bfa,#0e111ae6 65%,#0d1019fb)!important}
- #game #win[data-scr=ayarlar] .dial-context {
-  display:flex;align-items:center;gap:1.35cqw;padding:0 2cqw;width:100%;height:9.11cqh;
-  box-shadow:0 4px 8px #0006;pointer-events:none;opacity:.58;
-  background:linear-gradient(120deg,#22232e,#0c0e12);border-bottom:2px solid #876945;
-  font:500 1.52cqw/1.1 Roboto,sans-serif;color:#ebd9b2
- }
- #game #win[data-scr=ayarlar] .dial-context>b {font:700 3.2cqw/.85 var(--letter);text-transform:uppercase;color:#e3c184;text-align:center;letter-spacing:.04em}
- #game #win[data-scr=ayarlar] .dial-context small {display:block;font-size:.36em;letter-spacing:.32em}
- #game #win[data-scr=ayarlar] .dial-context>strong {margin-right:auto;text-transform:uppercase}
- #game #win[data-scr=ayarlar] .dial-context>span {border:1px solid #655544;border-radius:2em;padding:.22em .55em;display:flex;gap:.26em;align-items:center}
- #game #win[data-scr=ayarlar] .dial-context i {width:1.45em;aspect-ratio:1;background:var(--crest) center/contain no-repeat}
- #game #win[data-scr=ayarlar] .dial-context aside {
-  position:absolute;top:17%;left:1.7%;display:grid;gap:5.3cqh;color:#e4cd98
- }
- #game #win[data-scr=ayarlar] .dial-context aside span {display:flex;align-items:center;gap:1.1cqw}
- #game #win[data-scr=ayarlar] .dial-context aside svg {width:2.9cqw;fill:currentColor}
  #game #win[data-scr=ayarlar] .aypage .row,#game #win[data-scr=ayarlar] .aypage .pa-opt,#game #win[data-scr=ayarlar] .aypage .b3-onz,#game #win[data-scr=ayarlar] .b3-onz .b3-onz-cip span {
   border-image:none!important;clip-path:none!important
  }
@@ -145,7 +127,6 @@
  #game #win[data-scr=ayarlar] .aypage input[type=range] {min-height:44px!important}
  #game #win[data-scr=ayarlar] .dial-options:has(.b3-gfx) .row {margin-top:1.6cqh!important}
  @container dial (height < 620px) or (width < 950px) {
-  #game #win[data-scr=ayarlar] .dial-context {display:none}
   #game #win[data-scr=ayarlar] .aypage .ntgrid {grid-template-columns:1fr!important}
   #game #win[data-scr=ayarlar] .aypage .row>.med {display:none!important}
   #game #win[data-scr=ayarlar] .dial-actions button:last-child {margin:0!important}
@@ -185,9 +166,6 @@
   #game #win[data-scr=ayarlar] .dial-options .grow>.mut {margin-top:1.42cqh!important;max-width:54cqw}
   #game #win[data-scr=ayarlar] .dial-options .grow {padding-left:.16cqw}
   #game #win[data-scr=ayarlar] .dial-options .aytog {width:10.7cqw!important;box-shadow:0 2px 5px #0008!important}
-  #game #win[data-scr=ayarlar] .dial-context>b {font-size:3.1cqw!important}
-  #game #win[data-scr=ayarlar] .dial-context>span {font-size:1.55cqw}
-  #game #win[data-scr=ayarlar] .dial-context .ri {font-size:2.4cqw!important}
  }
 }
 /* Geniş ekranlarda yan raylar, çerçeve ve satırların ortak hizası */
@@ -204,19 +182,8 @@
   #game #win[data-scr=ayarlar] .dial-actions {gap:1.4375cqw;grid-template-columns:297fr 267fr 257fr 343fr}
   #game #win[data-scr=ayarlar] .dial-options .row {padding-inline:1.6cqw 1.52cqw!important}
   #game #win[data-scr=ayarlar] .dial-options .aytog {width:10.72cqw!important}
-  #game #win[data-scr=ayarlar] .dial-context {background:linear-gradient(104deg,#15161b,#0d1216);gap:1.55cqw}
-  #game #win[data-scr=ayarlar] .dial-context>strong {font-size:2.2cqw}
-  #game #win[data-scr=ayarlar] .dial-context>span {font:500 1.75cqw/1.2 Arial;color:#d5b787}
-  #game #win[data-scr=ayarlar] .dial-context aside {top:17.5%;left:2.3%;font-size:2.12cqw;gap:5.1cqh}
-  #game #win[data-scr=ayarlar] .dial-context aside svg {width:3.25cqw;height:3.25cqw}
-  #game #win[data-scr=ayarlar]>.scrim {background:linear-gradient(105deg,#13181afc,#151b1dfc)!important}
   #game #win[data-scr=ayarlar] .dial-options .row .grow>.mut {font-size:max(12px,.96cqw)!important}
   #game #win[data-scr=ayarlar] .dial-options .row {--fill:linear-gradient(#1d202c,#12131c)}
-  #game #win[data-scr=ayarlar] .dial-context::after {
-   content:"";display:block;position:absolute;inset:16.35% 2.05% 4.6% auto;width:10%;
-   background:repeating-linear-gradient(#87643f 0 .23cqh,#2c3034 .23cqh,#1d2329 7.9cqh,#87643f 7.9cqh 8.11cqh,transparent 8.11cqh 10.18cqh);
-   border-right:1px solid #857149;opacity:.74
-  }
  }
 }
 @layer astra {
@@ -301,17 +268,9 @@
  #game #win[data-scr=ayarlar] {
   --dial-plate:var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#151722,#10121a))
  }
- #game #win[data-scr=ayarlar]>.scrim {
-  background:#d8e4da var(--dial-plate) center/204% 232% no-repeat!important;
-  background-blend-mode:multiply!important
- }
  #game #win[data-scr=ayarlar]>.frame {
   background:#e2c5ad var(--dial-plate) center/210% 149% no-repeat!important;
   background-blend-mode:multiply!important
- }
- #game #win[data-scr=ayarlar] .dial-context {
-  background:#0a0500 var(--dial-plate) center/153% 174% no-repeat;
-  background-blend-mode:screen
  }
  #game #win[data-scr=ayarlar] .aypage .dial-options .row,
  #game #win[data-scr=ayarlar] .aypage>.row {
@@ -343,14 +302,6 @@
   #game #win[data-scr=ayarlar] .aypage .aytog[aria-pressed=true] {border-color:#80d8a2!important}
  }
  @container dial (height >= 620px) and (width >= 950px) {
-  #game #win[data-scr=ayarlar] .dial-context {gap:1.75cqw;padding-inline:2.1cqw}
-  #game #win[data-scr=ayarlar] .dial-context>b {font-size:2.85cqw!important;letter-spacing:0}
-  #game #win[data-scr=ayarlar] .dial-context>strong {padding-left:2.05cqw}
-  #game #win[data-scr=ayarlar] .dial-context>span {font-size:1.94cqw;padding:.12em .32em;gap:.25em;min-width:14.1cqw;justify-content:center}
-  #game #win[data-scr=ayarlar] .dial-context>span i.ri {font-size:1.86cqw!important}
-  #game #win[data-scr=ayarlar] .dial-context aside {font-size:2.1cqw;top:17.55%;left:2.1%;gap:4.99cqh}
-  #game #win[data-scr=ayarlar] .dial-context aside svg {width:2.82cqw}
-  #game #win[data-scr=ayarlar] .dial-context aside span {gap:1.28cqw;line-height:1.16}
   #game #win[data-scr=ayarlar]>.frame {
    --round:.5cqw;--metal:#bb9a54;
    --pin:radial-gradient(circle,#f9de97 18%,#b08941 29%,#392817 47%,#0000 54%);

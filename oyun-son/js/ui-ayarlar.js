@@ -2,14 +2,14 @@
 // Kural içermez. Grafik kademesi gfx.js'ten, ses audio.js'ten, bildirim kategorileri kalıcılık paketinden (notif.set)
 // sürülür; burası yalnızca düğmeleri ve kaydırıcıları çizer. Dil: i18n.js (cihazda dd_lang, hesapta settings.lang).
 import { S, act, onState, LOCAL, DEV, now } from './api.js';
-import { ACT, $, win, modal, hud, fmt, energyNow, openWin, redraw, cur, run, toast, med, esc, closeModal, showModal, confirmBox, avatarImg, hooks } from './ui-core.js';
-import { FACTIONS, ENERGY } from '../shared/content.js';
+import { ACT, $, win, modal, hud, openWin, redraw, cur, run, toast, med, esc, closeModal, showModal, confirmBox, avatarImg, hooks } from './ui-core.js';
+import { FACTIONS } from '../shared/content.js';
 import { NOTIF_CATS, notifCatOn } from '../shared/meta.js';
 import { SETTING_LANGS } from '../shared/settings.js';
 import { TIER_KEYS, TIER_NAMES, TIER_NOTES, TIERS, getGfx, setGfx } from './gfx.js';
 import { BUSES, BUS_KEYS, getAudio, setVolume, mute, isMuted, play, hasSound, onAudio, playFile, stopFile, filesOn } from './audio.js';
 import { NPC, NPC_METIN } from './ses-v51-harita.js';
-import { svg, ri } from './icons.js';
+import { svg } from './icons.js';
 import { replayFragman } from './ui-fragman.js';
 import { ICON_AUTHORS } from './item-icons.js';
 import { SKILL_ICON_AUTHORS } from './skill-icons.js';
@@ -220,17 +220,6 @@ export function p25aImg() {
 }
 setTimeout(p25aImg, 1200);
 
-function contextBar() {
-  const bg = win.querySelector('.scrim');
-  if (cur() !== AY || !bg) return;
-  bg.innerHTML = `<div class="dial-context" aria-hidden="true">
-    <b translate="no">Korant<small>Online</small></b><strong>Ayarlar</strong>
-    <span>${ri('akce')} ${fmt(S.akce)} <span>Akçe</span></span>
-    <span>${ri('gem')} ${fmt(S.yakut)} <span>Yakut</span></span>
-    <span>${ri('energy')} ${energyNow().e}/${ENERGY.max} <span>Enerji</span></span>
-    <aside>${AY.tabs.map(t => `<span>${ICON[t.id]}<span>${t.label}</span></span>`).join('')}</aside>
-  </div>`;
-}
 const PAGES = { gfx: pageGfx, ses: pageSes, erisim: pageErisim, dil: pageDil, notif: pageNotif, acc: pageAcc };
 const TITLES = {
   gfx: 'Ayarlar — Grafik ve önizleme', ses: 'Ayarlar — Ses kanalları',
@@ -254,7 +243,6 @@ const AY = {
       if (cur() !== AY || AY.tab !== tab) return;
       syncSes();
       syncTabs();
-      contextBar();
       const title = win.querySelector('header h2');
       if (title) title.textContent = t(TITLES[tab] || 'Ayarlar');
       if (keep && !focus.isConnected && document.activeElement === document.body) {
