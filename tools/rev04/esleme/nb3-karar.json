@@ -1,0 +1,39 @@
+{
+  "kaynak": "Gemini NB3 · REV04",
+  "arsivler": {
+    "a95e5c6d608ff4e6c01de3d1021a68607c7f2145878f414a6bbb9418f01d192b": "Korant_V51_NB3_Tum_475_Opt_Part1_of_4.zip",
+    "ff1f886989a0ef2a0aa1393ad9d8fca1dc484249a86d6d9ade6d09b1fcafa379": "Korant_V51_NB3_Tum_475_Opt_Part2_of_4.zip",
+    "3b2b5a3989c396e9aaab52dcb71ec66163a34ea22169e5a31a1769fd061ee4fa": "Korant_V51_NB3_Tum_475_Opt_Part3_of_4.zip",
+    "134f21b6243da93937f9bab50cfd41f425fa32e1f8cb42fd5d89b3bf62650744": "Korant_V51_NB3_Tum_475_Opt_Part4_of_4.zip"
+  },
+  "kararlar": {
+    "E01 H01 H02 K01 U01 U02 U03": "73 görselin alfa ile ağırlıklandırılmış renkleri ve alfa kanalları aynı. İlk yayın türevini koru.",
+    "E02-E24": "Yalnız tam eşya kimliği. Varyantı ayrı doğrula.",
+    "R01": "Aşağıdaki altı kimlikte yeni simge öncelikli. Aynı öğeyi iki kez sayma.",
+    "U04": "Ortak etkileşim durumları. Etiketler gerçek metin olmalı.",
+    "M01": "Yalnız görsel referans. Ekranı veya çizilmiş kontrolleri arka plan olarak kullanma.",
+    "H03": "Karakter ve poz uyumu doğrulandığında kullan. Boş katman görünür katkı sağlamaz."
+  },
+  "oncelikli": [
+    "a:warrior:2:helm",
+    "a:warrior:3:chest",
+    "a:warrior:3:helm",
+    "a:warrior:5:chest",
+    "a:warrior:5:helm",
+    "u:fplate_w_helm"
+  ],
+  "korunan": {
+    "u:kurtcekici": "W041",
+    "u:bozkurtcekici": "W042",
+    "w:staff:0": "W046"
+  },
+  "saydam": [
+    "H03_03_sancak_rogue_m.png",
+    "H03_06_sancak_mage_f.png",
+    "H03_09_ocak_warrior_m.png",
+    "H03_11_ocak_rogue_m.png",
+    "H03_13_ocak_mage_m.png",
+    "H03_14_ocak_mage_f.png"
+  ],
+  "kaynak_sayisi": 475
+}

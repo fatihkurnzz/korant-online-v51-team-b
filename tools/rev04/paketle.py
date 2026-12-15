@@ -185,6 +185,21 @@ def uret():
             boyut = list(Image.open(io.BytesIO(y)).size)
         paketler.setdefault(e['paket'], []).append((e, y, boyut))
     cik = OYUN / 'img/r4'
+    # Ana kaynakların yeniden derlenmesi bağımsız Gemini seçkisini ezmesin.
+    if MANIFEST.exists():
+        extras = [r for r in json.loads(MANIFEST.read_bytes())['parcalar']
+                  if r['kaynak'].startswith('Gemini/NB3/')]
+        if extras:
+            data = (cik / 'esya.bin').read_bytes()
+            keys = {r['k'] for r in extras}
+            if len(keys) != len(extras) or any(r['paket'] != 'esya' for r in extras):
+                dur('NB3 dizini geçersiz')
+            paketler['esya'] = [t for t in paketler['esya'] if t[0]['k'] not in keys]
+            for r in extras:
+                chunk = data[r['ofset']:r['ofset'] + r['uzunluk']]
+                if sha(chunk) != r['yayin_sha256']:
+                    dur('NB3 simgesi doğrulanamadı: ' + r['k'])
+                paketler['esya'].append((dict(r, sha256=r['kaynak_sha256']), chunk, r['boyut']))
     # Bütün tamponlar, bütçeler ve metadata hazır olmadan geçerli çıktılara dokunma.
     ciktilar, rapor = {}, []
     dizin, man, toplam = {}, [], 0
@@ -217,11 +232,9 @@ def uret():
     h = denetle(ciktilar)
     if h:
         dur('yazma öncesi denetim: ' + '; '.join(h))
-    eskiler = [f for f in cik.glob('*.bin') if f not in ciktilar]
+    # Bu klasörde diğer derleyicilerin paketleri de var. Yalnız kendi çıktılarını yaz.
     # Geçici dosyaları hazırladıktan sonraki çok dosyalı değiştirme, I/O/süreç kesintisinde atomik değildir.
     ciktilari_yaz(ciktilar)
-    for f in eskiler:
-        f.unlink(missing_ok=True)
     for satir in rapor:
         print(satir)
     print(f'toplam {len(man)} parça, {len(dizin)} paket, {toplam} bayt, sürüm {surum}')

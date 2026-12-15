@@ -4,7 +4,7 @@
 import { itemBase } from '../shared/items.js';
 import { OWN_GLYPHS, OWN_ICONS, VARIANT_MARKS } from './svg-veri.js'; // eski item-icons-ozgun.js (DOSYA_SINIRI.md); // esya2: yeni silah türlerinin özgün simgeleri; esya3: varyant süsleri
 import { MAP as PNG_MAP, esyaUrl } from './esya-png.js'; // GPT Paket 2 raster eşya simgeleri
-import { r4Url, r4Yukle } from './rev04.js'; // REV04 eşya ikonları (img/r4/esya.bin)
+import { r4Url, r4Yukle, r4Var } from './rev04.js'; // REV04 eşya ikonları (img/r4/esya.bin)
 export const ITEM_ICON_AUTHORS = ["Lorc","Delapouite","Skoll","Carl Olsen","DarkZaitzev","Lucas"];
 // Oyundaki bütün game-icons.net ikonlarının (yetenek + eşya + arayüz) yazarları: "Emeği geçenler" penceresi için
 export const ICON_AUTHORS = ["Lorc","Delapouite","Skoll","Carl Olsen","DarkZaitzev","Lucas","Felbrigg","HeavenlyDog","Sbed","SeregaCthtuf"];
@@ -350,25 +350,36 @@ const variantNo = b => { const P = String(b).split(':'), v = P[P[0] === 'a' ? 4 
 const pngKey = b => { const P = String(b).split(':'); return P[0] === 'a' ? P.slice(0, 4).join(':') : P.slice(0, 3).join(':'); };
 const PNG_IDX = {}; for (const k in PNG_MAP) { const P = k.split(':'), t = P[0] === 'a' ? `a:${P[1]}:${P[3]}` : `${P[0]}:${P[1]}`; (PNG_IDX[t] ||= []).push([+P[2], PNG_MAP[k]]); }
 const nearPng = (t, c) => { const L = PNG_IDX[t]; if (!L) return null; let best = L[0]; for (const x of L) if (Math.abs(x[0] - c) < Math.abs(best[0] - c)) best = x; return best[1]; };
-// Yeni boyalı simgeler (esya2-silah/taki/zirh.js, 128 px WebP, 702 kimlik): ilk açılışı geciktirmemek için dinamik import ile,
-// ilk simge isteğinde yüklenir (P26 O15); yüklenince 'dd-esya2' olayı pencereyi yeniden çizdirir. Yüklenene dek eski mantık çalışır.
-// Arama sırası: tam kimlik (varyant dahil) → varyantsız kimlik → eski esya-png mantığı → eski yedekler.
+// Görünen eşyanın bağlı olduğu paketi yalnız ilk istekte bekle.
+// Gecikme sırasında benzer bir eşyanın eski simgesini gösterme.
+const pendingIcons = new Set();
+function equipmentReady(pack) {
+  if (pendingIcons.has(pack)) return;
+  pendingIcons.add(pack);
+  r4Yukle(pack).then(() => {
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event('dd-esya2'));
+  });
+}
+const kitKey = b => 'kit:nb3_' + String(b).replaceAll(':', '_');
 const NEW = {}, NEW_URL = {};
 let NEWP = null; // P26 O15: paketler ilk simge isteğinde iner (açılışta değil)
 export const newPngKey = b => { b = String(b); if (NEW[b]) return b; if (!NEWP) loadNewPng(); const k = pngKey(b); return NEW[k] ? k : null; };
 export const newPngUrl = b => {
   // Kullanıcı teslimi yalnızca bire bir eşleşen tabanlar içindir.
-  const art = r4Url('kit:nb3_' + String(b).replaceAll(':', '_'));
-  if (art) return art;
-  const r4 = r4Url('esya:' + b); if (r4) return r4; // REV04: yalnız TAM kimlik (varyant tabanın yeni grafiğini almaz); paket hazır değilse eski
+  const kit = kitKey(b);
+  const key = r4Var(kit) ? kit : 'esya:' + b;
+  if (r4Var(key)) {
+    const url = r4Url(key);
+    if (!url) equipmentReady(key === kit ? 'kit' : 'esya');
+    return url;
+  }
   const k = newPngKey(b); if (!k) return null; if (NEW_URL[k]) return NEW_URL[k];
   const s = NEW[k];
   try { const t = atob(s), a = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) a[i] = t.charCodeAt(i); return (NEW_URL[k] = URL.createObjectURL(new Blob([a], { type: 'image/webp' }))); }
   catch { return (NEW_URL[k] = 'data:image/webp;base64,' + s); }
 };
 // Dosya sınırı (docs/fable/DOSYA_SINIRI.md): üç paket hep birlikte istendiğinden tek modülde (js/esya2.js = silah + takı + zırh, aynı baytlar)
-export const loadNewPng = () => NEWP ||= Promise.all([import('./esya2.js').then(m => { Object.assign(NEW, m.default); return true; }, () => false),
-  r4Yukle('esya')]) // REV04 eşya paketi eski simgelerle birlikte iner; hazır olunca aynı olayla yeniden çizilir
+export const loadNewPng = () => NEWP ||= Promise.all([import('./esya2.js').then(m => { Object.assign(NEW, m.default); return true; }, () => false)])
   .then(r => { if (typeof window !== 'undefined' && r.some(Boolean)) window.dispatchEvent(new Event('dd-esya2')); return r; });
 // P26 O15: eskiden sayfa yüklenince 1,2 sn sonra iniyordu (4,6 MB, açılışta); artık ilk itemIcon/newPngKey çağrısında (Çanta, Karakter, Örs…).
 export const itemPng = b => {
@@ -385,6 +396,7 @@ export const itemPng = b => {
 export const itemIcon = b => {
   const nu = newPngUrl(b);
   if (nu) return `<img class="gi g3d gpng" src="${nu}" alt="" draggable="false">`;
+  if (r4Var('esya:' + b) || r4Var(kitKey(b))) return '<span class="gi gpng" aria-hidden="true"></span>';
   const pn = itemPng(b), pu = pn && esyaUrl(pn);
   if (pu) return `<img class="gi g3d gpng" src="${pu}" alt="" draggable="false">`;
   const glb = itemBase(b)?.glb; // hazır 3B modeli olan eşya: modelden çizilmiş görsel (img/items3d, models.js GLB_ITEM)

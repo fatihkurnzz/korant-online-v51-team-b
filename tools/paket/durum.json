@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "f0a3012bfd57871b2c9410f86b3f7f687d36f4b1140a96ef617bb865d2d124ae",
+ "kaynak_karmasi": "fd6279e8aefd6fd5fc49fb3dbb18e8acdd348b50c48cbe816e5e64fef17ad166",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -523,13 +523,13 @@
   "css/pk-stil-8ef2c68c15.css": "8ef2c68c15660efac0d5f78df597dd64a36a314c825942abf86ad294e464a4e1",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-e11d0aa02d.js": "e11d0aa02d07375f5def2cc688391bb0364d1b0be953c531a1a61886e9588453",
-  "js/pk-oyun-40ce25ddb9.js": "40ce25ddb9d4da4adf745972fab2929ca3a5cecdebfc588788488e959a434ecf",
-  "index.html": "87a2e56b95f327c919b8b75ca1d4b86dfd45d74d0e9d57f12924451a3c91230a"
+  "js/pk-giris-17941c1f8e.js": "17941c1f8e8c785d2625dd14035b506fefdf21b20dd39ba32f49a108be114324",
+  "js/pk-oyun-0619b43a42.js": "0619b43a427ad25a94dfb5d2b1adbde187044ac62c243092666e5e0e78dd8a5e",
+  "index.html": "3390cfab162aaf33c82d3f921f89c2f5f4ba9e848a34598bbf0e3ff2e364d4c4"
  },
  "paketler": {
-  "giris": "js/pk-giris-e11d0aa02d.js",
-  "oyun": "js/pk-oyun-40ce25ddb9.js",
+  "giris": "js/pk-giris-17941c1f8e.js",
+  "oyun": "js/pk-oyun-0619b43a42.js",
   "stil": "css/pk-stil-8ef2c68c15.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -572,7 +572,7 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-e11d0aa02d.js": [
+  "js/pk-giris-17941c1f8e.js": [
    "js/ahir-dizin.js",
    "js/astra-dizin.js",
    "js/astra.js",
@@ -593,7 +593,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-40ce25ddb9.js": [
+  "js/pk-oyun-0619b43a42.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -974,7 +974,7 @@
   "js/p26-orman-png.js": "7258db40b5",
   "js/p26-savas-png.js": "29a7b5abea",
   "js/p34-katman-png.js": "d6180c2bad",
-  "js/rev04-dizin.js": "a0b328ee75",
+  "js/rev04-dizin.js": "715f6c175b",
   "js/savas-arka-png.js": "857e5fa02b",
   "js/svg-veri.js": "6f00cfaf31",
   "js/v51-hud11-ocak.js": "45397e8c09",
@@ -1348,7 +1348,7 @@
   ],
   [
    "js/item-icons.js",
-   129895
+   130144
   ],
   [
    "vendor/three/addons.js",
@@ -1364,7 +1364,7 @@
   ],
   [
    "js/ui-kalicilik.js",
-   60022
+   60028
   ],
   [
    "js/ui-town.js",
