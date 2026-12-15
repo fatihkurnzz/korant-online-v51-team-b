@@ -212,11 +212,16 @@ const elChips = u => { if (u.cls) return ''; const w = u.weak && EL_TXT[u.weak] 
 // Sağ taraf: yaratıklar türe göre gruplanır; kahraman birimleri tek tek gösterilir (aynı sınıftan iki kahraman olabilir)
 // 23 Kas (M4 maketi, olcu-vs.md): sol tam boy kahraman, orta VS arması + koşul kartı, sağ ana düşman çizimi, altta dalga kartları ve eylem şeridi
 const vsMain = units => units.reduce((m, u) => !m ? u : (u.boss && !m.boss) || (u.captain && !m.boss && !m.captain) || ((!!u.boss === !!m.boss && !!u.captain === !!m.captain) && power(u) > power(m)) ? u : m, null);
-// V15-03: VS kahraman kartında göğüs üstü portre (etkin halkın portre paketi; sınıf + cinsiyet). Kragmir'de iki portre bilerek yok
-// (portre-buyucu-erkek, portre-sifaci-kadin): v15Url '' döner → eski tam boy çizim kalır.
+// Tam boy çizim ve portre aynı görünümü kullanır. Eski kayıtlarda look alanı bulunmayabilir.
+const vsGender = c => (c.look?.gender ?? c.gender) === 'f' ? 'f' : 'm';
 const V15_SINIF = { warrior: 'savasci', rogue: 'suikastci', mage: 'buyucu', priest: 'sifaci' };
-const vsPortre = () => { const c = S.char, k = c && V15_SINIF[c.cls]; return k ? heroBust(S.faction,c.cls,c.gender) || v15Url(`portre-${k}-${c.gender === 'f' ? 'kadin' : 'erkek'}`) : ''; };
-const vsArt = (u, mine) => { if (!u) return ''; if (mine && S.char) { const pv = vsPortre(); if (pv) return `<span class="vs2-img v15p"><img src="${pv}" alt="" draggable="false"></span>`; const t3 = t3Mi(S.char.cls || u.cls, S.lvl, S.char.gender, S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .vs2')) redraw(); }); if (t3) return `<img class="vs2-img hero2b p26-t3" src="${t3}" alt="" draggable="false">`; const s = sprUrl(S.char.race || S.faction, S.char.cls, S.char.gender); if (s) return `<img class="vs2-img hero2b" src="${s}" alt="" draggable="false">`; }
+function vsPortre() {
+  const c = S.char, key = c && V15_SINIF[c.cls];
+  if (!key) return '';
+  const gender = vsGender(c);
+  return heroBust(c.race || S.faction, c.cls, gender) || v15Url(`portre-${key}-${gender === 'f' ? 'kadin' : 'erkek'}`);
+}
+const vsArt = (u, mine) => { if (!u) return ''; if (mine && S.char) { const pv = vsPortre(); if (pv) return `<span class="vs2-img v15p"><img src="${pv}" alt="" draggable="false"></span>`; const t3 = t3Mi(S.char.cls || u.cls, S.lvl, vsGender(S.char), S.faction) && t3Resim(S.faction, () => { if (document.querySelector('#win .vs2')) redraw(); }); if (t3) return `<img class="vs2-img hero2b p26-t3" src="${t3}" alt="" draggable="false">`; const s = sprUrl(S.char.race || S.faction, S.char.cls, vsGender(S.char)); if (s) return `<img class="vs2-img hero2b" src="${s}" alt="" draggable="false">`; }
   return u.cls ? heroImg(u.cls, true, 'vs2-img', u.faction || S.faction, u.wm || DEF_W[u.cls], u.cape || null, u.v || 0) : mobImg(u.mob, true, 'vs2-img'); };
 const rankTxt = u => u.boss ? 'Boss' : u.captain ? 'Dalga Lideri' : u.elite ? 'Azılı' : u.cls ? (CLASSES[u.cls]?.name || '') : 'Yaratık';
 const waveCard = (w, i) => { const g = {}; w.forEach((u, j) => { const k = u.cls ? 'h' + j : u.mob + (u.captain && u.elite ? ':avci-c' : u.elite ? ':e' : ''); (g[k] || (g[k] = { u, n: 0 })).n++; }); const m = vsMain(w), lead = m.boss || m.captain;
@@ -239,7 +244,7 @@ function vsBg(c) {
 function stageFigure(me) {
   if (!S.char) return vsArt(me, true);
   const race = S.char.race || S.faction, cls = S.char.cls || me.cls;
-  const sex = (S.char.look?.gender ?? S.char.gender) === 'f' ? 'f' : 'm';
+  const sex = vsGender(S.char);
   return duelFigure(race, cls, sex) || vsArt(me, true);
 }
 export function duelFigure(race, cls, sex, player = true) {
@@ -263,17 +268,23 @@ ACT.stageDetails = () => {
 };
 function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foeSub}) {
   const rival = c.args?.mode === 'arena' ? S.arena.opp[c.args.opp] : null;
-  const art = rival && duelFigure(...rivalKey(rival, foe), false);
+  const art = !c.details && rival && duelFigure(...rivalKey(rival, foe), false);
   const rescue = c.args?.mode === 'worm' && S.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'worm';
   const side = (who,art,name,meta,u,score) => `<article class="duel-card ${who}" aria-label="${who === 'player' ? 'Karakterin' : 'Rakip'}">
     <div class="duel-art">${art}</div>
     <div class="duel-id"><b class="duel-name">${name}</b><span class="duel-meta">${meta}</span></div>
     ${vsStat(u, score)}
   </article>`;
-  const detail = `<div class="duel-facts">
-    <section><h3>Savaş koşulları</h3>${(c.rules || []).map(t=>`<p>${t}</p>`).join('')}
+  const portrait = c.details && vsPortre();
+  const detail = c.details && `<div class="duel-facts">
+    <section aria-label="Savaş koşulları" tabindex="0">
+      <div class="duel-profile">
+        ${portrait ? `<img src="${portrait}" alt="" draggable="false">` : ''}
+        <div><b>${meName}</b><span>${meSub}</span></div>
+      </div>
+      <h3>Savaş koşulları</h3>${(c.rules || []).map(t=>`<p>${t}</p>`).join('')}
       ${c.desc ? `<p>${c.desc}</p>` : ''}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
-    <section><h3>Dalgalar</h3>${c.waves.map(waveCard).join('')}${gnm}</section>
+    <section aria-label="Dalgalar" tabindex="0"><h3>Dalgalar</h3>${c.waves.map(waveCard).join('')}${gnm}</section>
   </div>`;
   return `<div class="stage-brief${rescue ? ' rescue-brief' : ''}">${vsBg(c)}
     <header class="duel-top">

@@ -269,3 +269,23 @@
   #game #win .hunt-step button .trail-art {max-height:40px!important}
  }
 }
+
+/* Savaş koşulları açıkken de kahramanın kimliği ve halkı görünür. */
+@layer astra {
+ #game #win .duel-facts section:focus-visible {outline:2px solid var(--gold);outline-offset:-4px}
+ #game #win .duel-profile {
+  display:flex;align-items:center;gap:.85em;margin-bottom:.9em;padding:.42em;
+  border:1px solid #9f8052;border-radius:.28em;box-shadow:inset 0 0 0 2px #080b10;
+  background:linear-gradient(100deg,#273b53bb,#0a101be8),var(--r-ui_elentha_panel_window_9slice,none) center/170% 220%
+ }
+ html[data-faction=ocak] #game #win .duel-profile {
+  background:linear-gradient(100deg,#542826ab,#190c0deb),var(--r-ui_kragmir_panel_window_9slice,none) center/170% 220%
+ }
+ #game #win .duel-profile img {
+  width:clamp(44px,9cqh,144px);aspect-ratio:1;height:auto;object-fit:cover;flex:none;border:1px solid var(--brass);
+  border-radius:7%;box-shadow:0 0 0 2px #0c0906,0 2px 6px #07060a
+ }
+ #game #win .duel-profile div {min-width:0;overflow-wrap:anywhere}
+ #game #win .duel-profile b {display:block;font:700 var(--large)/1.1 var(--serif);color:#ffe3a8}
+ #game #win .duel-profile span {display:block;margin-top:.22em;font-size:var(--small);color:#eee0cc}
+}
