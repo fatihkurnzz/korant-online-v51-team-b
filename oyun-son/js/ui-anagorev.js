@@ -10,6 +10,18 @@ import { dailyBonusReady, weeklyReady, monthlyReady } from '../shared/meta.js';
 import { MQ, MQ_CHAPTERS, MQ_BY, mqState, mqProg, mqDone, mqReady, mqNext, mqCanGo, mqMinLevel } from '../shared/anagorev.js';
 
 const ICON = { destan: 'quest', gate: 'battle', party: 'party', anvil: 'forge', mine: 'mine', quests: 'quest', market: 'market', wheel: 'gift', hall: 'crown', meydan: 'arena', clan: 'clan', partyPath: 'trophy', dungeons: 'dungeon' };
+// Görev türü için ortak atlas. Aynı yere giden farklı hedeflerde eylemin simgesi öne çıkar.
+const TASK_ART = {
+  gate: 'simge-savas', party: 'simge-karakter', anvil: 'icon_stone2_usta_bilegi',
+  mine: 'icon_crystal', quests: 'simge-gorevler', market: 'simge-kervan',
+  wheel: 'icon_charm_ugur_muskasi', hall: 'icon_berat', meydan: 'icon_arena_meydan',
+  clan: 'simge-klan', partyPath: 'simge-basarim', dungeons: 'simge-zindan', destan: 'simge-ana-gorev',
+  m02: 'simge-canta', m04: 'icon_key_anahtar', m06: 'icon_ember_tav_kozu',
+  m08: 'icon_stone1', m09: 'simge-diyar-haritasi', m11: 'simge-baskin', m12: 'simge-basarim',
+  m19: 'icon_well_avci_seferi', m22: 'icon_key_anahtar', m27: 'icon_stone2_usta_bilegi',
+  m32: 'icon_key_anahtar', m36: 'simge-baskin', m39: 'icon_key_anahtar', m49: 'icon_key_anahtar',
+  m51: 'icon_sandik_odul', m59: 'simge-diyar-haritasi', m62: 'icon_sandik_odul'
+};
 const GO = {
   gate: n => ACT.gate({ tab: 'zones', zone: ({m04:1,m12:1,m24:2,m25:2,m28:2,m33:3,m36:3,m40:3,m41:3,m45:4,m48:4,m50:4,m52:4,m56:4})[n?.id] }), destan: () => ACT.destan(), dungeons: () => ACT.gate({ tab: 'dungeons' }), party: () => ACT.party(), anvil: () => ACT.anvil(), mine: () => ACT.mine(),
   quests: () => ACT.quests({ tab: 'daily' }), market: () => ACT.market(), wheel: () => ACT.wheel(), hall: () => ACT.hall(), meydan: () => ACT.meydan({ tab: 'fight' }),
@@ -26,11 +38,12 @@ const band = id => `<div class="log-band"><b>${BAND[id][0]}</b><span>${BAND[id][
 // Bölümler hikâye sırasındadır. Gerçek önkoşullar görev ayrıntısında gösterilir.
 function node(n) {
   const st = mqState(S, n), selected = V.sel === n.id;
+  const art = TASK_ART[n.id] || TASK_ART[n.go] || 'simge-ana-gorev';
   const icon = svg(ICON[n.go] || 'quest');
   const status = { done: 'Alındı', ready: 'Ödül hazır', locked: 'Kilitli', open: 'Açık' };
   return `<button class="log-node ${st}" data-a="mqSel" data-id="${n.id}"
     aria-pressed="${selected}" aria-label="${esc(n.ad)} · ${status[st]}">
-    <span>${icon}${st === 'ready' ? '<i>Al</i>' : st === 'done' ? '<i>✓</i>' : st === 'locked' ? '<i>' + svg('lock') + '</i>' : ''}</span>
+    <span aria-hidden="true" style="--mission:var(--a-${art}_256)">${icon}${st === 'ready' ? '<i>Al</i>' : st === 'done' ? '<i>✓</i>' : st === 'locked' ? '<i>' + svg('lock') + '</i>' : ''}</span>
     <b>${esc(n.ad)}</b></button>`;
 }
 function detail() {
