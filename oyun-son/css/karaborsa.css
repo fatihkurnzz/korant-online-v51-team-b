@@ -6,7 +6,7 @@
   --pad:clamp(3px,calc(.011 * var(--lh)),14px)
  }
  #game #win.full[data-scr=karaborsa]:has(.smug):not(.icm-kapali)>.frame {
-  background:linear-gradient(90deg,#0c0b1008,#0c080c11 29%,#100d14b0 67%)!important
+  background:transparent!important
  }
  #game #win.full[data-scr=karaborsa]:has(.smug):not(.icm-kapali) .wbody {
   grid-template-rows:minmax(0,1fr)!important
@@ -18,11 +18,13 @@
  #game #win.full[data-scr=karaborsa]:not(.icm-kapali) .icm-soz {
   position:absolute!important;inset:auto auto 4% 1%!important;width:calc(98% - var(--smug-w))!important;
   min-width:0!important;max-width:none!important;white-space:normal!important;transform:none!important;
+  background:var(--a-kart) var(--a-derin)!important;
   font:600 var(--letter)/1.2 "Source Serif 4",Georgia,serif!important;text-align:center!important
  }
  #game #win.full[data-scr=karaborsa] .smug {
   display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:var(--pad);justify-self:end;
   width:var(--smug-w);height:100%;min-height:0;min-width:0;padding:var(--pad) calc(1.4 * var(--pad));
+  --raf-golge:linear-gradient(#11111a08,#03040a15);
   background:var(--a-tas) var(--a-derin);border-inline:1px solid #946b40;
   color:#fbead4;font:500 var(--letter)/1.15 "K11 Sans",Arial,sans-serif
  }
