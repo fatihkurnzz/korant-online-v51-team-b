@@ -310,9 +310,9 @@ ACT.rank = d => openWin({ title: 'Sıralama', tab: d?.tab || 'players', tabs: [{
     const players = t === 'players';
     const note = players ? `Birinci oyuncu ${TITLES.champ.name} unvanını taşır.` : 'Klan gücü, üyelerin güçleri toplamıdır.';
     return `<section class="standings" data-table="${t}">
-      ${rankBar()}
       <div class="league-list" data-list-scroll="rank-${t}-${R.per}-${R.fac}" aria-label="${players ? 'Oyuncu' : 'Klan'} sıralaması">${rankRows(D.top, players)}</div>
-      <small class="league-note">${R.per === 'now' ? note : `${PERIODS[R.per]} kazançlar UTC saatine göre sıralanır.`}</small>
+      <div class="league-footer">${rankBar()}
+      <small class="league-note">${R.per === 'now' ? note : `${PERIODS[R.per]} kazançlar UTC saatine göre sıralanır.`}</small></div>
     </section>`;
   } });
 ACT.rkPer = d => { R.per = d.id; reload(); };

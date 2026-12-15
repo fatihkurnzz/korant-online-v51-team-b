@@ -9,11 +9,12 @@
   width:min(96%,calc(48em + 28vw))!important
  }
  #game #win .standings:not(.honours) {
-  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--pad);
-  padding:var(--pad) 0 0;min-width:0;min-height:0;width:94%;margin:auto;
+  display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--pad);
+  padding:var(--pad) 0;min-width:0;min-height:0;width:85%;margin:auto;
   height:100%;align-self:stretch;font:500 var(--letter)/1.2 "K11 Sans",Arial,sans-serif;
  }
- #game #win .league-tools {display:flex;justify-content:center;gap:1.4em;align-items:center}
+ #game #win .league-footer {display:flex;align-items:center;justify-content:space-between;gap:var(--pad)}
+ #game #win .league-tools {display:flex;justify-content:center;gap:clamp(6px,1.25em,24px);align-items:center}
  #game #win .league-switch {display:flex;gap:2px;align-items:stretch}
  #game #win .league-switch button,#game #win .league-row {
   position:relative!important;inset:auto!important;transform:none!important;
@@ -28,13 +29,13 @@
   border-color:#f4ce76!important;background:linear-gradient(#93642b,#57340f)!important;color:#fff!important
  }
  #game #win .league-list {
-  display:flex;flex-direction:column;gap:.55em;overscroll-behavior:contain;touch-action:pan-y;
-  padding:var(--pad) 2%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a38652 #131729;
-  min-height:0;min-width:0;border:1px solid var(--rank-edge);background:#0a0d16dc;border-radius:6px
+  display:flex;flex-direction:column;gap:calc(.016 * var(--lh));overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;
+  padding:calc(.031 * var(--lh)) 2.4%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a38652 #131729;
+  min-height:0;min-width:0;border:1px solid var(--rank-edge);background:#0a0d16 var(--r-tooltip_cerceve_v10_9slice,none) center/146% 173% no-repeat;border-radius:8px
  }
  #game #win .league-list .league-row {
   display:grid!important;grid-template-columns:3em 2.9em minmax(0,1fr) 23% 26%;align-items:center;
-  width:100%!important;min-height:max(48px,calc(.104 * var(--lh)))!important;flex:none!important;
+  width:100%!important;min-height:max(48px,calc(.097 * var(--lh)))!important;flex:0 0 calc((100% - .08 * var(--lh)) / 6)!important;
   text-align:left!important;white-space:normal!important;border-color:#695938!important;
   background:linear-gradient(110deg,#181a27,#1b1c27 59%,#11182a)!important
  }
@@ -42,14 +43,21 @@
  #game #win .league-row[data-mine=true] {box-shadow:inset 4px 0 #f5d184, inset 0 0 1.2em #c88c2833!important}
  #game #win .league-row:active {filter:brightness(1.35)}
  #game #win .league-row:focus-visible,#game #win .league-switch button:focus-visible {outline:2px solid #ffe6a1;outline-offset:-3px}
- #game #win .league-row strong {color:var(--rank-title);text-align:right;padding-right:.3em}
- #game #win .league-medal {display:grid;place-items:center;position:relative;width:2.36em;height:2.36em}
+ #game #win .league-row strong {color:var(--rank-title);text-align:right;padding-right:.3em;font-variant-numeric:tabular-nums}
+ #game #win .league-medal {display:grid;place-items:center;position:relative;width:2.36em;height:2.36em;align-self:center}
  #game #win .league-medal :is(.pt,.avf,svg:not(.avb svg)) {width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
  #game #win .league-identity {display:grid;gap:.2em;min-width:0;overflow-wrap:anywhere;padding-right:.5em}
  #game #win .league-row b {font:700 1.1em/1.18 "Source Serif 4",Georgia,serif}
  #game #win .league-row .league-identity small {font:500 max(11px,.9em)/1.22 "K11 Sans",Arial,sans-serif!important;color:#d1c5b6!important}
- #game #win .league-note {font:inherit;color:#cabfa7;justify-self:center;padding-bottom:.32em}
+ #game #win .league-note {font:500 max(11px,.85em)/1.25 "K11 Sans",Arial,sans-serif;color:#e6d9bd;text-align:right;text-wrap:balance}
  #game #win .league-empty {margin:auto;text-align:center;color:#f3ddb0}
+ @media (max-height:660px) and (orientation:landscape),(max-width:660px) and (orientation:portrait) {
+  #game #win .standings:not(.honours) {width:94%}
+  #game #win .league-switch button {padding:.3em .64em!important}
+  #game #win .league-tools {gap:6px}
+  #game #win .league-footer {flex-wrap:wrap;justify-content:center;gap:3px 1em}
+  #game #win .league-note {text-align:center}
+ }
  @media (max-height:440px) and (orientation:landscape),(max-width:440px) and (orientation:portrait) {
   #game #win .standings:not(.honours) {width:98%;gap:2px;padding-top:2px}
   #game #win .league-list {padding:3px;gap:3px}
