@@ -2,18 +2,18 @@
 @layer astra {
  #game #win:is([data-scr=halvor],[data-scr=dukkan]) .hv-shop {
   display:grid;position:relative;grid-template:minmax(0,1fr)/minmax(0,1fr) 65%;gap:1%;
-  padding:1%;isolation:isolate;background:linear-gradient(90deg,#291c1329,#151315aa),url(../sahneler/yemin_pazari.webp) center/cover
+  padding:1%;isolation:isolate;background:linear-gradient(90deg,#291c1315,#15131557),url(../sahneler/yemin_pazari.webp) center/cover
  }
  #game .hv-owner {position:relative;min-width:0}
- #game .hv-owner img {position:absolute;width:100%;height:100%;object-position:center 65%;object-fit:contain;filter:drop-shadow(0 6px 8px #160e0b);transform:scale(1.22)}
+ #game .hv-owner img {position:absolute;width:100%;height:100%;inset:0;object-position:center top;object-fit:contain;transform-origin:50% 0;filter:drop-shadow(0 6px 8px #160e0b);transform:scale(1.13)}
  #game .hv-dialog {
   position:absolute;inset:auto 1% 1%;max-height:31%;overflow:auto;scrollbar-width:thin;
-  text-align:center;color:#ffedcd;background:#10131cef;border:1px solid #b1915a;
+  text-align:center;color:#ffedcd;background:var(--a-kart) #10131c;border:1px solid #b1915a;
   font:600 1em/1.2 "Source Serif 4",Georgia,serif;padding:.65em;text-shadow:0 1px #000
  }
  #game .hv-counter {
   z-index:1;display:grid;gap:var(--ap-gap);grid-template:auto minmax(0,1fr)/minmax(0,1fr);
-  padding:calc(1.4 * var(--ap-gap));background:linear-gradient(#25222bf5,#080d15f7);border:2px ridge #b88b4b;
+  padding:calc(1.4 * var(--ap-gap));background:var(--a-tas) var(--a-derin);border:2px ridge #b88b4b;
   box-shadow:inset 0 0 0 2px #110e0f,inset 0 0 0 3px #b79a576b,0 .2em .9em #120a09ad
  }
  #game .hv-tabs {display:grid;grid-template-columns:1.45fr 1fr;gap:var(--ap-gap)}
@@ -47,7 +47,7 @@
  #game .hv-detail {
   display:grid;grid-template:minmax(0,1fr) repeat(4,auto)/minmax(0,1fr);min-width:0;min-height:0;
   justify-items:stretch;align-items:center;gap:var(--ap-gap);text-align:center;padding:calc(1.4 * var(--ap-gap));
-  border:1px solid #bd9356;background:radial-gradient(ellipse at top,#3e3540,#131720 65%)
+  border:1px solid #bd9356;background:var(--a-kart) #131720
  }
  #game .hv-sell {
   display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:var(--ap-gap);
@@ -80,7 +80,7 @@
   #game #win:is([data-scr=halvor],[data-scr=dukkan]) .hv-inspect .hv-summary:not(.ivc) {
    display:flex;flex-direction:column;width:100%;height:100%
   }
-  #game .hv-owner img {transform:scale(1.42)}
+  #game .hv-owner img {transform:scale(1.21)}
  }
 }
 

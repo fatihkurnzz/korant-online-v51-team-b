@@ -93,7 +93,7 @@
   --raf-doku:var(--r-ui_kragmir_panel_window_9slice,none);
   --raf-isik:#c2694a38;--raf-secenek:#3c211e
  }
- #game #win.full[data-scr=maelis] .ap-counter {
+ #game #win.full :is(.ap-counter,.hv-counter,.smug,.stalls) {
   --raf-golge:linear-gradient(#171a2120,#0a0c1238);
   --raf-secili:linear-gradient(#39250e4a,#160f093d)
  }
@@ -161,7 +161,7 @@
  #game #win.full[data-scr=dukkan] #page .stalls {
   --stall-surface:var(--r-tooltip_cerceve_v10_9slice,none);
   --warm:#f2d083;--edge:#ba9958;
-  background:linear-gradient(#080a10cf,#06070acf),url(../sahneler/yemin_pazari.webp) center/cover
+  background:linear-gradient(#080a1030,#06070a49),url(../sahneler/yemin_pazari.webp) center/cover
  }
  html[data-faction=ocak] #game #win.full[data-scr=dukkan] #page .stalls {
   --edge:#c49254;--warm:#ffcb8a
