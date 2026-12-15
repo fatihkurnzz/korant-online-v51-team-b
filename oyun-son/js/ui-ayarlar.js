@@ -94,6 +94,10 @@ ACT.ayPreview = () => {
   if (el) el.scrollTop = 0;
 };
 ACT.ayCharacters = () => { ACT.closeWin(); ACT.charSwitchMenu(); };
+function motionNote() {
+  if (sysCalm()) return lang() === 'tr' ? 'Cihaz hareketi zaten azaltıyor. Bu düğme oyun tercihini kaydeder.' : 'Your device already reduces motion. This switch saves your in-game preference.';
+  return 'Geçişleri, parlamaları ve döngülü süslemeleri durdurur.';
+}
 function pageGfx() {
   const g = getGfx(), T = TIERS[g.tier], less = motionLess();
   // P25-a: referans 01_ayarlar — yalnız gerçek kademe kartları (Otomatik + 4 kademe), 3+2 dengeli ızgara (css/p25-a.css .pa-gfx)
@@ -107,7 +111,7 @@ function pageGfx() {
   const quality = `<div class="row"><div class="grow"><b>Grafik kalitesi</b><br><span class="mut"><span>${TIER_NAMES[g.tier]}</span> · ×${String(T.dpr).replace('.', ',')}</span></div>
     <button class="btn aytog" data-a="ayPreview"><span>${g.choice === 'auto' ? 'Otomatik' : TIER_NAMES[g.tier]}</span> ›</button></div>`;
   const list = `${quality}
-    <div class="row">${med('timer', less ? 'green' : '')}<div class="grow"><b>Hareketi azalt</b><br><span class="mut">Geçişleri, parlamaları ve döngülü süslemeleri durdurur.${sysCalm() ? ' Cihazının kendi ayarı zaten açık.' : ''}</span></div>${sw(less, 'ayMotion')}</div>
+    <div class="row">${med('timer', less ? 'green' : '')}<div class="grow"><b>Hareketi azalt</b><br><span class="mut">${motionNote()}</span></div>${sw(less, 'ayMotion')}</div>
     <div class="row">${med('buff', AYAR.canli ? 'green' : '')}<div class="grow"><b>Çevre animasyonları</b><br><span class="mut">${lang() === 'tr' ? 'Köz, ışık parçacıkları ve uzak kuşlar.' : 'Haritalarda süzülen kor ve ışık zerreleri, Işınlanma Kapısı parçacıkları, uzak kuşlar. Gün evresi rengi her zaman görünür.'}</span></div>${sw(AYAR.canli, 'ayP33', 'data-k="canli"' + (AYAR.pil ? ' disabled' : ''))}</div>
     <div class="row"><div class="grow"><b>Savaş hasar sayıları</b><br><span class="mut">${lang() === 'tr' ? 'Hasarı hedefin üzerinde gösterir.' : 'Vuruşlarda alınan hasarı hedefin üzerinde gösterir.'}</span></div>${sw(damageVisible(), 'ayNumbers')}</div>`;
   const advanced = `<div class="b3-gfx"><div class="pa-gfx">${opt('auto', 'Otomatik', `Cihazına göre seçilir; oyun takılırsa bir kademe iner. Şu an: ${TIER_NAMES[g.tier]}.`)}${TIER_KEYS.map(k => opt(k, TIER_NAMES[k], TIER_NOTES[k])).join('')}</div>${onz}</div>
@@ -220,7 +224,7 @@ export function p25aImg() {
 }
 setTimeout(p25aImg, 1200);
 
-const PAGES = { gfx: pageGfx, ses: pageSes, erisim: pageErisim, dil: pageDil, notif: pageNotif, acc: pageAcc };
+const PAGES = { gfx: pageGfx, ses: pageSes, erisim: () => pageErisim(motionLess(), motionNote(), sw(motionLess(), 'ayMotion')), dil: pageDil, notif: pageNotif, acc: pageAcc };
 const TITLES = {
   gfx: 'Ayarlar — Grafik ve önizleme', ses: 'Ayarlar — Ses kanalları',
   erisim: 'Ayarlar — Erişilebilirlik', dil: 'Ayarlar — Dil',

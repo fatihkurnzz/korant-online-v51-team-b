@@ -23,12 +23,13 @@ ACT.aeMore = () => {
   }
 };
 
-export function pageErisim() {
+export function pageErisim(less, motionNote, motionControl) {
   const pct = Math.round(A.scale * 100), more = !!cur()?.aeMore;
   return `<div class="ae">
     <section class="ae-read">
     ${row('news', 'Sesli ipuçları için altyazı', 'Sesli ipuçlarını yazıyla göster.', sw(A.captions, 'captions'), A.captions)}
     ${row('book', 'Yazı boyutu', 'Küçük metinleri büyüt.', seg('text', [['n', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']]), A.text !== 'n')}
+    ${row('timer', 'Hareketi azalt', motionNote, motionControl, less)}
     ${row('star', 'Yüksek kontrast', 'Yazıları ve kenarları belirginleştir.', sw(A.hc, 'hc'), A.hc)}
     ${row('gem', 'Renk körü modu', 'Nadirlik için desen, etkiler için ▲ ve ▼ kullan.', sw(A.cb, 'cb'), A.cb)}
     </section>
