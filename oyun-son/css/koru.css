@@ -724,6 +724,7 @@
   padding:0!important;border:0!important;box-shadow:none!important
  }
  html.r4-astra #tut .tdone .tfinish-close:active {filter:brightness(1.28)}
+ html.r4-astra #tut .tdone>.tb>button:focus-visible,
  html.r4-astra #tut .tdone .tfinish-close:focus-visible {outline:2px solid #ffdd91;outline-offset:-2px}
  html.r4-astra #tut .tdone .tfinish-head h2 {
   border:none!important;background:none!important;box-shadow:none!important;color:var(--ko-light,#ffe7ae)!important

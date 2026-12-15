@@ -132,6 +132,6 @@
 @layer korant {
  #game #win.full:is([data-scr=bildirim],[data-scr=kesif]) .frame>header .wres.wtag .wctx {
   white-space:nowrap!important;width:max-content!important;max-width:none!important;
-  flex:none!important;line-height:1.15!important;font-size:clamp(10px,1.4vw,16px)!important
+  flex:none!important;line-height:1.15!important;font-size:clamp(11px,1.4vw,16px)!important
  }
 }

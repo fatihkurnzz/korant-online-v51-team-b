@@ -931,7 +931,22 @@ function skel() {
   typeStop(); TU.mode = 'guide'; TU.typed = ''; TU.sig = '';
   layer.innerHTML = `<div class="tblk"></div><div class="tblk"></div><div class="tblk"></div><div class="tblk"></div><div class="tdim"></div><div class="thole" hidden></div><div class="tpulse" hidden></div><div class="tring" hidden></div><div class="tarrow" hidden><i>${ARROW}</i></div><div class="tbub"></div>`;
 }
-function setCard(sig, html) { if (TU.sig === sig) return; typeStop(); TU.mode = 'card'; TU.sig = sig; layer.innerHTML = html; }
+function setCard(sig, html) {
+  if (TU.sig === sig) return;
+  typeStop();
+  TU.mode = 'card';
+  TU.sig = sig;
+  layer.innerHTML = html;
+  const finish = layer.querySelector('.tdone');
+  if (!finish) return;
+  const next = finish.querySelector('[data-t=close]'), close = finish.querySelector('.tfinish-close');
+  next.focus({ preventScroll:true });
+  finish.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    (document.activeElement === next ? close : next).focus({ preventScroll:true });
+  });
+}
 function tutTick() {
   const story = !!S && tutActive(S) && TUT_STEPS[S.tut.s] === 'story' && !TU.card;
   // P26 K4: açılış hikâyesi ve ilk savaşın ganimeti 2B orman sahnesinde (orman.js) anlatılır; sahne en üstteyken katman gizli
@@ -947,7 +962,7 @@ function tutTick() {
     return;
   }
   if (TU.card) return setCard('card:done', `<div class="tscrim" data-t="dismiss" aria-hidden="true"></div>
-    <section class="tcard tdone" aria-labelledby="tut-finish">
+    <section class="tcard tdone" role="dialog" aria-modal="true" aria-labelledby="tut-finish">
       <div class="tfinish-head"><button type="button" class="tfinish-close" data-t="dismiss" aria-label="Kapat"></button><small>İlk adımlar · ${TUT_STEPS.length} / ${TUT_STEPS.length}</small>
         <h2 id="tut-finish">Öğreticiyi tamamladın</h2></div>
       <div class="tin">
@@ -1091,7 +1106,13 @@ layer.addEventListener('click', async e => {
   if (TU.busy) return;
   const t = b.dataset.t;
   if (t === 'next' && TU.mode === 'guide' && typing()) return typeStop(); // ilk dokunuş yazıyı tamamlar
-  if (t === 'close' || (t === 'dismiss' && TU.card)) { TU.card = null; tutTick(); return askAfterTutorial(); }
+  if (t === 'close' || (t === 'dismiss' && TU.card)) {
+    const focused = layer.contains(document.activeElement);
+    TU.card = null;
+    tutTick();
+    if (focused) document.querySelector('.realm [data-a=savas]')?.focus({ preventScroll:true });
+    return askAfterTutorial();
+  }
   TU.busy = true; if (b.tagName === 'BUTTON') b.disabled = true;
   try {
     if (t === 'rescue') { await act('tut.next', { s: S.tut.s + 1 }); ACT.goCarsi?.(); }

@@ -606,6 +606,8 @@ document.addEventListener('pointerdown', e => {
 
 // ---- Geri tuşu / Esc: açık modalı ya da pencereyi kapatır (kapatma düğmesine ulaşılamasa da çıkış yolu olsun) ----
 function goBack() {
+  const finish = document.querySelector('#tut:not([hidden]) .tdone .tfinish-close');
+  if (finish) { finish.click(); return true; }
   if (!modal.hidden && modal.querySelector('.battle-sheet')) { ACT.repBack(); return true; }
   if (!modal.hidden) { if (!modal.querySelector('[data-a="closeModal"]')) return false; closeModal(); return true; }
   if (!win.hidden) { if (W?.back) ACT[W.back]?.(); else closeWin(); return true; }
