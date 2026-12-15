@@ -732,12 +732,12 @@ function cityDrawer(more) {
     ['supportMenu', 'Destek', null, supportBadge().tickets],
     ['avantaj', 'Avantajlar'], ['onlineOpen', 'Çevrimiçi Ödül'], ['promoMenu', 'Promosyon Kodu'],
     ['realmWeather', 'Hava Durumu'], ['diyarMap', 'Diyar Haritası'], ['rehber', 'Rehber'],
-    ['server', 'Sunucu bilgileri'], ['fullscreen', 'Tam Ekran'],
+    ['server', 'Sunucu bilgileri'], ['fullscreen', 'Tam Ekran'], ['k11Kume', 'Sohbet kanalı'],
     ...(SERIES_ACIK ? [['seriesOpen', 'Mini Dizi', null, seriesNewCount(S)]] : [])
   ];
   const links = (more ? extra : main).filter(([key]) => typeof ACT[key] === 'function');
   const link = ([action,label,tab,notice]) =>
-    `<button type="button" data-a="${action}"${tab ? ` data-tab="${tab}"` : ''} data-dismiss-modal>
+    `<button type="button" data-a="${action}"${action === 'k11Kume' ? ' data-k="sekme"' : ''}${tab ? ` data-tab="${tab}"` : ''} data-dismiss-modal>
       <span>${label}</span>${notice ? '<i class="drawer-gem" aria-hidden="true"></i>' : ''}
     </button>`;
   showModal(`<header><h2>${more ? 'Diğer' : 'Menü Çekmecesi'} <span>(${links.length} kısayol)</span></h2></header>

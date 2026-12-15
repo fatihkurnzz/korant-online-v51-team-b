@@ -206,12 +206,13 @@ ACT.pcard = async d => {
   const r = await run('player.card', { id: d.id }); if (!r) return;
   const c = r.card, F = FACTIONS[c.faction];
   if (c.me && c.title !== me.title) { me.title = c.title; hooks.hud(); }
-  showModal(`<h2>${esc(c.name)}</h2><div class="in pc">
+  showModal(`<h2>Oyuncu kartı</h2><div class="in pc">
     <div class="pc-head" style="--fc:${F.color}">${rankFace(c, 'lg', d.id)}<div><p class="pc-name" style="color:${F.color}">${tName(c.name, c.ti, c.rk)}</p><p>${F.name} · Seviye ${c.lvl}</p>
       <p>Klan: <b>${bannerSvg(c.banner, 'xs')}${c.clan ? esc(c.clan) : '—'}</b></p>
       <div class="pc-tags">${titleChip(c.title)}${c.tier ? `<span class="chip up">${PREMIUM[c.tier].name} Premium</span>` : ''}${c.fr ? `<span class="chip">${FRAMES[c.fr] || ''}</span>` : ''}</div></div></div>
     <div class="pc-kv"><div><small>Güç</small>${fmt(c.power)}</div><div><small>Eşya seviyesi</small>${c.il != null ? fmt(c.il) : '—'}</div><div><small>Meydan puanı</small>${c.rating != null ? c.rating : '—'}</div><div><small>Lig</small>${c.rating != null ? leagueOf(c.rating).name : '—'}</div></div>
-    <div class="mbtns">${c.me ? '' : `<button class="btn red" data-a="pm" data-id="${esc(c.id)}" data-name="${esc(c.name)}">${ri('mail', '#fff')} Özel mesaj</button><button class="btn" data-a="mailTo" data-id="${esc(c.id)}" data-name="${esc(c.name)}">Posta yaz</button>`}${!c.me && !c.clan && S.clan && c.faction === S.faction && /^\d+$/.test(c.id) && can(S.clanTag?.r, 'invite') ? `<button class="btn green" data-a="klInvite" data-id="${esc(c.id)}">Klana davet et</button>` : ''}</div>${hooks.card?.(c) || ''}</div>`);
+    <div class="mbtns">${c.me ? '' : `<button class="btn red" data-a="pm" data-id="${esc(c.id)}" data-name="${esc(c.name)}">${ri('mail', '#fff')} Özel mesaj</button><button class="btn" data-a="mailTo" data-id="${esc(c.id)}" data-name="${esc(c.name)}">Posta yaz</button>`}${!c.me && !c.clan && S.clan && c.faction === S.faction && /^\d+$/.test(c.id) && can(S.clanTag?.r, 'invite') ? `<button class="btn green" data-a="klInvite" data-id="${esc(c.id)}">Klana davet et</button>` : ''}</div>${hooks.card?.(c) || ''}</div>
+    <div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'diyar-dialog diyar-player');
 };
 ACT.pm = d => { closeModal(); ACT.chatOpen({ to: d.id, name: d.name }); };
 
