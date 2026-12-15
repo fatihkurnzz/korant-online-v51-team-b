@@ -111,8 +111,9 @@ const blds = () => (PLACE.cur === 'carsi' ? [...(hub2dOn() ? CARSI2 : CARSI), ..
 // Etiketin ekran noktası: 2B başkentte resim koordinatından, 3B'de sahne izdüşümünden
 const posOf = id => active2d() ? pos2d(id) : (anchors[id] ? project(anchors[id]) : null);
 // REV04 alt seçim penceresi (Kapı penceresinin kalıbı): [başlık, [[ad, eylem, açıklama, veri?, kilit notu?]]]
-const altSecim = (baslik, sec) => showModal(`<h2>${esc(baslik)}</h2><div class="in"><div class="mbtns" style="flex-direction:column;align-items:stretch">${sec.map(([t, a, sub, veri, kilit]) =>
-  `<button class="btn ${kilit ? '' : 'red'}" data-a="${a}"${veri ? ` data-id="${veri}"` : ''}${kilit ? ' disabled' : ''} style="display:flex;align-items:center;gap:10px;justify-content:flex-start;min-height:44px"><span style="text-align:left"><b>${esc(t)}</b><br><small>${esc(kilit || sub)}</small></span></button>`).join('')}</div></div>`, 'gatemenu altsecim');
+const altSecim = (baslik, sec) => routePanel(esc(baslik),
+  sec.map(([t, a, sub, veri, kilit]) => routeCard(a, esc(t), esc(kilit || sub),
+    kilit ? 'Kilitli' : 'Aç', veri ? `data-id="${esc(veri)}"` : '', !!kilit)), 'altsecim');
 const altAc = a => { closeModal(); ACT[a]?.(); };
 ACT.tezgahMenu = () => altSecim('Tezgâhlar', [['Silah ve Kalkan', 'altTcWeapons', 'Silah Ustası Demirhan'], ['Zırh', 'altTcArmors', 'Zırhçı Korhan'], ['Takı', 'altTcJewels', 'Mücevherci Selin'], ['Sarf ve Malzeme', 'altTcMats', 'İksir, erzak ve malzeme']]);
 ACT.altTcWeapons = () => altAc('tcWeapons'); ACT.altTcArmors = () => altAc('tcArmors'); ACT.altTcJewels = () => altAc('tcJewels'); ACT.altTcMats = () => altAc('tcMats');

@@ -20,25 +20,27 @@ function body() {
   const mvps = (W.mvps || []).slice(0, 3);
   return `<div class="kz-cols">
     <section class="kz-sol">
-      ${H ? `<img class="kz-bayrak" ${gp(H.bayrak)} alt="${H.ad} sancağı" width="512" height="512" decoding="async">` : ''}
-      <h3 class="kz-galip">${H ? `${H.ad} Galip` : 'Berabere'}</h3>
-      <small class="kz-tarih">Son halk savaşı · ${esc(W.warDate || '')}</small>
+      <div class="kz-victor">
+        <img class="kz-bayrak" ${gp(HALK.sancak.bayrak)} alt="" width="80" height="80">
+        <div><h3 class="kz-galip">${H ? `${H.ad} Galip` : 'Berabere'}</h3>
+          <small class="kz-tarih">Son halk savaşı · ${esc(W.warDate || '')}</small></div>
+        <img class="kz-bayrak" ${gp(HALK.ocak.bayrak)} alt="" width="80" height="80">
+      </div>
       <div class="kz-skor" role="img" aria-label="Elentha ${fmt(s)} – Kragmir ${fmt(o)}">
-        <div class="kz-ad"><b class="el">Elentha</b><b class="kr">Kragmir</b></div>
         <div class="kz-bar"><i class="el" style="width:${p.toFixed(1)}%"></i><i class="kr"></i></div>
-        <div class="kz-ad"><span>${fmt(s)}</span><span>${fmt(o)}</span></div>
+        <div class="kz-ad"><b>Elentha · ${fmt(s)}</b><b>Kragmir · ${fmt(o)}</b></div>
       </div>
     </section>
     <section class="kz-sag">
       <h4>Savaşın İlk 3 Kahramanı</h4>
       <ol class="kz-mvp">${mvps.length ? mvps.map((m, i) => `<li class="${m.faction === 'ocak' ? 'kr' : 'el'}"><em>${i + 1}</em><b>${esc(m.name)}</b><span>${HALK[m.faction]?.ad || ''} · Sv. ${m.level}</span><i>${fmt(m.points)}</i></li>`).join('') : '<li class="bos">Kahraman kaydı yok</li>'}</ol>
-      <div class="kz-odul${Z.claimedToday ? ' alindi' : ''}">
+    </section>
+    <section class="kz-odul${Z.claimedToday ? ' alindi' : ''}">
         <img ${gp('img/p28/anit_zafer_sandigi.webp')} alt="" width="256" height="256" decoding="async">
         <div class="kz-ot"><b>${R.name}</b><small>${odulMetni(Z.won)}</small></div>
         ${Z.claimedToday
           ? `<button class="kb-btn" disabled>Bugünkü Ödül Alındı<small class="kz-sayac">${ssdd(msToReset(now()))}</small></button>`
           : `<button class="kb-btn gold" data-a="zaferAl">Ödülü Al</button>`}
-      </div>
     </section>
   </div>`;
 }

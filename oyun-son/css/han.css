@@ -135,3 +135,86 @@
   #game #p28bina.korant-modal-tavern .kh-hanci {right:107%!important;width:calc(var(--lw) - var(--inn-panel) - 12%)!important}
  }
 }
+
+/* Zafer Anıtı · canlı puan şeridi, derece kürsüsü ve günlük sandık */
+@layer astra {
+ #game #p28bina.korant-modal-monument {
+  --vunit:clamp(11px,min(100dvmax * .014,100dvmin * .026),28px);
+  --vgap:clamp(3px,100dvmin * .011,16px);
+  --vside:max(var(--sal,0px),var(--sar,0px),min(100dvmax * .12,(100dvmax - 780px) / 2),var(--vgap));
+  --vend:max(var(--sat,0px),var(--sab,0px),min(100dvmin * .09,(100dvmin - 410px) / 2),var(--vgap));
+  padding:calc(var(--vend) + var(--vgap)) calc(var(--vside) + 1.7 * var(--vgap))!important;
+  font:500 var(--vunit)/1.21 "Source Serif 4",Georgia,serif!important;color:#fff0cc!important}
+ #game #p28bina.korant-modal-monument>.kb-pan {
+  position:absolute!important;inset:var(--vend) var(--vside)!important;width:auto!important;height:auto!important;
+  background:linear-gradient(#0b101ad9,#0a0806ef),var(--a-ui_halk_panel_center_tile_512) center/300px!important;
+  border:solid transparent var(--vgap)!important;
+  border-image:var(--a-ui_halk_panel_window_9slice) 72 64 64 64 / calc(2 * var(--vgap)) stretch!important
+ }
+ #game #p28bina.korant-modal-monument>.kb-top {min-height:44px!important;padding:0!important;justify-content:center!important}
+ #game #p28bina.korant-modal-monument .kb-h {margin:0 auto!important;font:700 1.56em/1.2 Georgia,serif!important;color:#ffda8a!important}
+ #game #p28bina.korant-modal-monument :is(.kb-x,.icm-goz) {min-height:44px!important;min-width:44px!important;box-sizing:border-box!important}
+ #game #p28bina.korant-modal-monument .kb-x::after {content:none!important}
+ #game #p28bina.korant-modal-monument>.kb-body {overflow:auto!important;padding:var(--vgap)!important;min-height:0!important;flex:1!important}
+ #game #p28bina.korant-modal-monument .kz-cols {
+  display:grid!important;grid-template: auto minmax(133px,1fr)/minmax(0,1.72fr) minmax(0,1fr)!important;
+  gap:var(--vgap)!important;font:inherit!important;min-height:100%!important}
+ #game #p28bina.korant-modal-monument .kz-cols>section {
+  background:linear-gradient(115deg,#131722d1,#0a0809bd)!important;border:1px solid #92673b!important;border-radius:3px!important;
+  box-shadow:inset 0 0 0 2px #030505,0 0 0 1px #090504!important;padding:var(--vgap)!important;gap:var(--vgap)!important;min-width:0!important}
+ #game #p28bina.korant-modal-monument .kz-cols>.kz-sol {
+  grid-column:1/-1!important;background:linear-gradient(108deg,#102950ce,#10101685 47%,#45120ebf)!important}
+ #game #p28bina.korant-modal-monument .kz-victor {display:flex!important;align-items:center!important;justify-content:center!important;gap:1em!important;width:100%!important}
+ #game #p28bina.korant-modal-monument .kz-victor img {width:3.4em!important;height:3.4em!important;object-fit:contain!important;filter:drop-shadow(0 2px 3px #000)!important}
+ #game #p28bina.korant-modal-monument .kz-galip {font:700 1.9em/1.12 Georgia,serif!important;text-transform:uppercase!important;color:#ffe39b!important;text-shadow:0 2px 4px #000,0 0 .6em #ec812a80!important;margin:0!important}
+ #game #p28bina.korant-modal-monument .kz-tarih {font-size:.96em!important;color:#e1c89f!important}
+ #game #p28bina.korant-modal-monument .kz-skor {
+  position:relative!important;isolation:isolate!important;margin:0!important;display:block!important;font-size:1.08em!important;border:2px ridge #c49352!important;
+  font-variant-numeric:tabular-nums!important;text-shadow:0 1px 3px #000,0 0 4px #000!important}
+ #game #p28bina.korant-modal-monument .kz-bar {position:absolute!important;inset:0!important;z-index:-1!important;height:100%!important;border:0!important;border-radius:0!important}
+ #game #p28bina.korant-modal-monument .kz-bar i.el {background:linear-gradient(#416d9d,#154180 55%,#0a2544)!important;box-shadow:2px 0 6px #ffe0ac!important}
+ #game #p28bina.korant-modal-monument .kz-bar i.kr {background:linear-gradient(#ad5235,#73291a 55%,#411514)!important}
+ #game #p28bina.korant-modal-monument .kz-ad {padding:.35em 1.4%!important;color:#fff0ce!important;gap:8px!important}
+ #game #p28bina.korant-modal-monument .kz-sag h4 {font:700 1.16em/1.17 Georgia,serif!important;color:#ffe1a0!important;margin:0!important;text-align:center!important}
+ #game #p28bina.korant-modal-monument .kz-mvp {flex:1!important;grid-auto-rows:1fr!important;gap:var(--vgap)!important}
+ #game #p28bina.korant-modal-monument .kz-mvp li {
+  --metal:#ffc751;font-size:1em!important;padding:.34em 2%!important;gap:.48em!important;grid-template-columns:2.4em minmax(0,1fr) auto auto!important;
+  background:linear-gradient(104deg,#51372080,#2119129e),var(--a-ui_halk_panel_center_tile_512) center/240px!important;
+  box-shadow:inset 0 0 0 1px var(--metal),inset 0 0 .8em #050403!important;border-radius:2px!important;overflow-wrap:anywhere!important}
+ #game #p28bina.korant-modal-monument .kz-mvp li:nth-child(2) {--metal:#d2dbea}
+ #game #p28bina.korant-modal-monument .kz-mvp li:nth-child(3) {--metal:#e09b65}
+ #game #p28bina.korant-modal-monument .kz-mvp em {
+  border-radius:50%!important;border:3px double var(--metal)!important;display:grid!important;place-items:center!important;aspect-ratio:1!important;color:#301805!important;
+  background:radial-gradient(circle at 38% 24%,#fff5bd,var(--metal) 42%,#4c2f10)!important;box-shadow:0 2px 4px #000!important}
+ #game #p28bina.korant-modal-monument .kz-mvp span {font-size:.96em!important;color:#deceb5!important}
+ #game #p28bina.korant-modal-monument .kz-mvp i {color:var(--metal)!important}
+ #game #p28bina.korant-modal-monument .kz-odul {
+  display:grid!important;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)!important;margin:0!important;text-align:center!important;
+  background:radial-gradient(ellipse at 50% 26%,#ad70254f,transparent 60%),#100f14!important}
+ #game #p28bina.korant-modal-monument .kz-odul img {height:100%!important;width:100%!important;min-height:0!important;max-height:calc(.27 * 100dvmin)!important;object-fit:contain!important;filter:drop-shadow(0 0 .6em #ff9a2244)!important}
+ #game #p28bina.korant-modal-monument .kz-ot b {font-size:1.16em!important}
+ #game #p28bina.korant-modal-monument .kz-ot small {font-size:1em!important;color:#ffebbd!important}
+ #game #p28bina.korant-modal-monument .kz-odul .kb-btn {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:.35em!important;
+  min-width:0!important;width:100%!important;min-height:44px!important;height:auto!important;padding:.4em!important;
+  font:700 1.06em/1.12 Georgia,serif!important;border:1px solid #dbab61!important;
+  white-space:normal!important;background:linear-gradient(#ac6928,#6c320e)!important;color:#ffedc0!important
+ }
+ #game #p28bina.korant-modal-monument .kz-odul .kb-btn:disabled {opacity:1!important;background:#24232a!important}
+ #game #p28bina.korant-modal-monument .kz-sayac {font:inherit!important}
+}
+
+@layer astra {
+ @media (max-height:360px),(max-width:360px) {
+  #game #p28bina.korant-modal-monument .kz-cols>.kz-odul {
+   grid-template:auto auto / minmax(0,1fr) minmax(0,2.6fr)!important
+  }
+  #game #p28bina.korant-modal-monument .kz-odul img {height:3.8em!important}
+  #game #p28bina.korant-modal-monument .kz-odul .kb-btn {grid-column:1/-1}
+  #game #p28bina.korant-modal-monument .kz-ot b {font-size:1em!important}
+  #game #p28bina.korant-modal-monument .kz-mvp li {padding:.15em 2%!important}
+  #game #p28bina.korant-modal-monument .kz-victor img {height:2.6em!important}
+  #game #p28bina.korant-modal-monument .kz-ad {padding:.2em 1.4%!important}
+  #game #p28bina.korant-modal-monument .kz-galip {font-size:1.46em!important}
+ }
+}

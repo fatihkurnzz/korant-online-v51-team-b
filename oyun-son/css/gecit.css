@@ -98,3 +98,18 @@
   #game #modal>.route-select .k4-izgara {grid-template-columns:repeat(2,1fr)!important}
  }
 }
+
+/* Aynı kart, kapı ve tezgâhlar arasında geri dönen oyuncunun yönünü korur. */
+@layer astra {
+ #game #modal>.altsecim .route-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #game #modal>.route-select [data-a=czArena] {--scene:url(../sahneler/savas_pvp_arena.webp)}
+ #game #modal>.route-select [data-a=czHall] {--scene:url(../sahneler/zafer_aniti.webp)}
+ #game #modal>.route-select :is([data-a=czMarket],[data-a=altPazar]) {--scene:url(../sahneler/yemin_pazari.webp)}
+ #game #modal>.route-select [data-a=altBalik] {--scene:url(../sahneler/sahne_balik_tutma.webp)}
+ #game #modal>.route-select [data-a=altKlanTab] {--scene:url(../sahneler/klan_obasi_elentha.webp)}
+ html[data-faction=ocak] #game #modal>.route-select [data-a=altKlanTab] {--scene:url(../sahneler/klan_obasi_kragmir.webp)}
+ #game #modal>.altsecim.route-select [data-id=hisar] {--scene:url(../sahneler/banner_karakaya_hisari.webp)}
+ #game #modal>.altsecim.route-select [data-id=av] {--scene:url(../sahneler/savas_oba_avi_arena.webp)}
+ #game #modal>.route-select.route-cz .route-card {background:linear-gradient(#2b1717,#160c10)!important;border-color:#985230!important}
+ #game #modal>.route-select:is(.altsecim,.route-cz) .route-card {text-shadow:0 1px 3px #000,0 0 6px #000!important}
+}

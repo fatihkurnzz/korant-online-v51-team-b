@@ -11,7 +11,7 @@
   #game #win #page #bkCard > .bk-scene > .bk-clock {top:auto!important;right:auto!important;left:4px!important;bottom:2px!important;padding:2px 4px!important}
  }
  #game #win.full[data-scr=raid]:not(.icm-kapali) .frame:has(#page) {
-  background:linear-gradient(#090b17a6,#090a13b5),url(../sahneler/savas_boss_magarasi.webp) center/cover!important
+  background:linear-gradient(95deg,#160605ab,transparent 90%),url(../sahneler/savas_kul_gecidi.webp) center/cover!important
  }
  #game #win.full[data-scr=raid]:not(.icm-kapali) .wbody:has(#page) {grid-template-rows:minmax(0,1fr)!important}
  #game #win.full[data-scr=raid] .frame:has(.raid-stage)>header .x.bk {margin:0!important}
@@ -20,13 +20,13 @@
   --sp:clamp(4px,1.8vmin,24px);--edge:#b28740;
   background:none!important;box-shadow:none;border:0;padding:0;width:90%!important;
   margin:3.3vmin auto 5.7vmin;display:grid;gap:var(--sp) 2%;
-  grid-template:max(54px,11.6vmin) minmax(0,1fr) / minmax(0,46fr) minmax(0,52fr);
+  grid-template:max(54px,11.6vmin) minmax(0,1fr) / minmax(0,52fr) minmax(0,46fr);
   font:500 clamp(12px,1.21vw,28px)/1.2 "Source Serif 4",Georgia,serif;
   text-shadow:0 1px 2px #000;overflow:hidden
  }
  #game #win #page .raid-stage>div {
   box-sizing:border-box;border:1px solid var(--edge);border-radius:6px;min-height:0;
-  background:linear-gradient(#141824,#0c101d);box-shadow:inset 0 0 0 2px #060609,0 2px 7px #0009
+  background:linear-gradient(#25150fe3,#0c0909ed);box-shadow:inset 0 0 0 2px #060609,0 2px 7px #0009
  }
  #game #win #page .raid-pool {grid-column:1/-1;display:grid;align-content:center;padding:0 2%;gap:.4em}
  #game #win #page .raid-pool>div:first-child {display:flex;align-items:center;justify-content:space-between;gap:.5em;color:#e5c477}
@@ -37,11 +37,11 @@
  }
  #game #win #page .raid-meter i {position:absolute;inset:0 auto 0 0;background:linear-gradient(#ee562b,#941911);z-index:-1}
  #game #win #page .raid-stage .raid-foe {
-  border-color:#b85135;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:.5em;
-  padding:var(--sp);text-align:center;background:radial-gradient(ellipse at 50% 68%,#371d1d,#10131d 68%)
+  grid-area:2/2;border:0;box-shadow:none;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:.5em;
+  padding:var(--sp);text-align:center;background:linear-gradient(transparent 46%,#140703e8);text-shadow:0 2px 3px #120201,0 0 5px #000
  }
  #game #win #page .raid-foe>img {height:100%;width:100%;object-fit:contain;min-height:0;filter:drop-shadow(0 6px 6px #0009)}
- #game #win #page .raid-foe>b {font-weight:700;text-transform:uppercase;font-size:1.25em;color:#f19267}
+ #game #win #page .raid-foe>b {font-weight:700;text-transform:uppercase;font-size:1.25em;color:#ffcf8a}
  #game #win #page .raid-foe .bk-share {display:flex;height:4px;margin:0 auto .25em;overflow:hidden;width:86%}
  #game #win #page .raid-foe .bk-share i {display:block}
  #game #win #page .raid-rewards {padding:var(--sp) 4%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--sp)}
@@ -61,7 +61,7 @@
  }
  #game #win #page .raid-rewards button:disabled {filter:saturate(.42);cursor:default}
  @media(max-height:500px),(max-width:820px) {
-  #game #win.full #page .social-room.raid-stage {--sp:1.25vmin;width:96%!important;margin:1.3vmin auto;grid-template-columns:minmax(0,35fr) minmax(0,63fr)}
+  #game #win.full #page .social-room.raid-stage {--sp:1.25vmin;width:96%!important;margin:1.3vmin auto;grid-template-columns:minmax(0,63fr) minmax(0,35fr)}
   #game #win #page .raid-list>div {gap:.14em;padding:.28em 3%}
   #game #win #page .raid-list span {font-size:11px}
   #game #win #page .raid-rewards {padding:var(--sp) 2%}
