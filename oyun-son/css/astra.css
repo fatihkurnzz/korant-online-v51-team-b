@@ -1289,7 +1289,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --city:url(../sahneler/k03.webp);--ink:#130e0c;--edge:#b98e4c;
   display:grid!important;place-items:center!important;container:notice / size;
   isolation:isolate;box-sizing:border-box;overflow:hidden;padding:0!important;
-  color:#f5e7d2;background:#4a494f var(--city) center/cover!important;background-blend-mode:multiply!important
+  color:#f5e7d2;background:#635f64 var(--city) center/cover!important;background-blend-mode:multiply!important
  }
  html[data-faction=ocak] #game #gvlock {--city:url(../sahneler/k04.webp)}
  #game #gvlock,#game #kayit-kurtar.arrival-recovery {
@@ -1303,8 +1303,8 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
  dialog#save-warning::backdrop {background:#03050ab5}
  @supports (backdrop-filter:brightness(1)) {
-  dialog#save-warning::backdrop {background:transparent;backdrop-filter:brightness(.292)}
-  html #game:has(#hud:not([hidden]) .realm) #gvlock.gv-session {background:transparent!important;backdrop-filter:brightness(.292)}
+  dialog#save-warning::backdrop {background:transparent;backdrop-filter:brightness(.38)}
+  html #game:has(#hud:not([hidden]) .realm) #gvlock.gv-session {background:transparent!important;backdrop-filter:brightness(.38)}
  }
  #game:has(#hud:not([hidden]) .realm) #gvlock.gv-session {background:#03050a9c!important}
  :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card {
@@ -1325,9 +1325,9 @@ html:not(.r4-astra) .kf-explorer {display:none}
  .notice-card::before {
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:url(../img/safak-pano.webp) center/116% 163% no-repeat;
-  filter:sepia(.72) brightness(.74)
+  filter:sepia(.65) brightness(.69)
  }
- #game #kayit-kurtar .notice-card::before {filter:saturate(1.4) brightness(.76)}
+ #game #kayit-kurtar .notice-card::before {filter:saturate(1.4) brightness(.68);opacity:.33}
  .notice-card .notice-head {
   display:flex;align-items:center;gap:.9em;min-height:3.85em;
   padding:.35em 1em;margin:0 -1.62em .25em;border-bottom:1px solid var(--edge);
@@ -1337,10 +1337,18 @@ html:not(.r4-astra) .kf-explorer {display:none}
   display:grid!important;place-items:center;flex:none;width:2.4em!important;height:2.4em!important;
   box-shadow:none!important;border:none!important;background:none!important;animation:none!important
  }
- .notice-head:not(:has(.gv-art))::before {
-  content:"";width:1.45em;height:1.45em;flex:none;rotate:45deg;
-  background:linear-gradient(135deg,#5e3c1a,#efc275 50%,#643f16);
-  box-shadow:0 0 0 2px #160e08,inset 0 0 0 .22em #c1914c,inset 0 0 0 .37em #3d2615
+ .notice-card .notice-mark {
+  display:block;width:2.28em;height:2.28em;flex:none;color:#f8d180;filter:drop-shadow(0 2px 2px #090603)
+ }
+ #game #kayit-kurtar .notice-card .notice-line {
+  background-color:#455d81;border-color:#688bb442;color:#f5ead6
+ }
+ #game #kayit-kurtar .notice-card .notice-head {
+  background-color:#bda572;box-shadow:inset 0 -3px 4px #0007
+ }
+ #game #kayit-kurtar .notice-card .notice-line b {color:#ffe3ae}
+ #game #kayit-kurtar .notice-card .kk-confirm [data-k=yeni] {
+  border-color:#ffae75!important;box-shadow:inset 0 0 0 2px #4d1b14,0 0 0 1px #df7a45!important
  }
  :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-head h2 {
   flex:1;min-width:0;width:auto!important;margin:0!important;text-align:left!important;
@@ -1393,6 +1401,13 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
  @container notice (height >= 570px) and (width >= 840px) {
   #game #kayit-kurtar .notice-card {min-height:clamp(340px,28.75cqw,54cqh)!important}
+  #game #kayit-kurtar .notice-card .notice-head {min-height:3.72em}
+  #game #kayit-kurtar .notice-card .notice-line {padding-block:.53em}
+  #game #kayit-kurtar .notice-card .kk-btn {margin-top:0!important}
+  :is(#game #kayit-kurtar,dialog#save-warning) .notice-card .notice-note {align-self:end}
+  :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card .notice-head>span {
+   padding:.38em .78em;border-color:#bb925abf
+  }
   :is(#game #kayit-kurtar,dialog#save-warning) .notice-card:has(.notice-actions) {min-height:clamp(310px,26.9cqw,53cqh)!important}
   #game #gvlock.gv-session .notice-card {min-height:clamp(274px,22.2cqw,46cqh)!important}
   #game #gvlock.gv-session .notice-card .gv-in {gap:1.1em!important}
