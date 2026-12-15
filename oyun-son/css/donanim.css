@@ -2,14 +2,14 @@
 @layer astra {
  html body #game #win.full:has(.wardrobe) {
   --metal:#8f754e;--ember:#efc477;--blue:#1b3859;--veil:#11151af4;--silk:#ebdbc2;
-  --shrine:var(--a-secim-halk);--crest:var(--v16-arma-sancak);
+  --vista:url(../sahneler/k03.webp);--shrine:var(--a-secim-halk);--crest:var(--v16-arma-sancak);
   --frame-stroke:inset 0 0 0 2px #110f0e,inset 0 0 0 3px #65544288,0 3px 8px #03020299
  }
  html[data-faction=ocak] body #game #win.full:has(.wardrobe) {
-  --blue:#5c2117;--ember:#ffbc77;--metal:#ac7753;--veil:#191213f5;--crest:var(--v16-arma-ocak)
+  --vista:url(../sahneler/k04.webp);--blue:#5c2117;--ember:#ffbc77;--metal:#ac7753;--veil:#191213f5;--crest:var(--v16-arma-ocak)
  }
  html body #game #win.full:has(.wardrobe)>.scrim {
-  background:linear-gradient(180deg,#0d131a67,#05060857 70%,#03030593),var(--shrine) center 48%/cover no-repeat!important;
+  background:linear-gradient(180deg,#090a1133,#07090c20 70%,#07070d45),var(--vista) center 48%/cover no-repeat!important;
   backdrop-filter:none!important
  }
  html body #game #win.full:has(.wardrobe)>.scrim::after {
@@ -56,11 +56,11 @@
  html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button {
   font:600 max(12px,1.05cqw)/1.1 "K11 Sans",Arial,sans-serif!important;
   color:var(--silk)!important;border:2px ridge var(--metal)!important;box-shadow:var(--frame-stroke)!important;
-  background:linear-gradient(#27272b,#0f1013)!important;border-radius:6px!important;gap:.25em!important;
+  background:var(--a-kart,var(--veil))!important;border-radius:6px!important;gap:.25em!important;
   height:min(12.6cqh,7.14cqw)!important;clip-path:none!important
  }
  html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button.on {
-  background:linear-gradient(160deg,var(--blue),#0d1217)!important;border-color:var(--ember)!important;color:#ffe1a0!important
+  background:var(--r-buton_birincil_v9_9slice) center/100% 100% no-repeat!important;border-color:var(--ember)!important;color:#ffe1a0!important
  }
  html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button::before,
  html body #game #win.full:has(.wardrobe) .wbody>nav.tabs>button::after {content:none!important}
@@ -106,7 +106,7 @@
 }
 .wardrobe :is(.ward-left,.ward-items) {
  position:relative;display:grid;gap:max(3px,.52cqh);min-width:0;min-height:0;
- background:linear-gradient(#141516c7,#090a0ce8),var(--a-ui_halk_panel_center_tile_512) center/512px;
+ background:var(--a-panel,var(--veil));
  border:2px ridge var(--metal);box-shadow:var(--frame-stroke);padding:.45cqw;border-radius:4px;overflow:hidden
 }
 .wardrobe .ward-left {
@@ -116,7 +116,7 @@
 .wardrobe .ward-items {grid-template-rows:auto auto minmax(0,1fr) auto}
 .wardrobe :is(.ward-summary,.ward-id,.ward-foot) {
  display:flex;align-items:center;justify-content:space-between;gap:.5em;min-width:0;
- color:#f1cd8a;border-block:1px solid #7b6748;background:linear-gradient(#2b2921aa,#171717b3);padding:.76cqh .7cqw
+ color:#f1cd8a;border-block:1px solid #7b6748;background:var(--a-kart,#171717);padding:.76cqh .7cqw
 }
 .wardrobe .ward-id {grid-column:1/-1;justify-content:center;white-space:nowrap;font-size:max(11px,1.17cqw)}
 .wardrobe .ward-id b {text-overflow:ellipsis;overflow:hidden;color:#ffe6ae}
@@ -130,7 +130,7 @@
 .wardrobe .gear-column button {flex:none}
 .wardrobe .ward-scene {
  container:mirror / size;position:relative;isolation:isolate;overflow:hidden;grid-area:2/2;
- background:radial-gradient(ellipse at 50% 45%,#d0b0742e,transparent 72%),linear-gradient(#0a0c10a6,#141216da),var(--shrine) center bottom/cover no-repeat
+ background:radial-gradient(ellipse at 50% 45%,#d0b0742e,transparent 72%),linear-gradient(#080d1625,#0e0a1035),var(--shrine) center bottom/cover no-repeat
 }
 .wardrobe .ward-plinth {
  position:absolute;inset:auto 8% 1%;height:17%;border-radius:50%;
@@ -144,7 +144,7 @@
 .wardrobe .ward-sprite img {position:absolute;max-width:none;max-height:none;filter:drop-shadow(0 4px 4px #050402c4)}
 .wardrobe .ward-scene>span {position:absolute;inset:auto 2% 1% auto;background:#0a0908cb;border:1px solid #786347;border-radius:4px;color:#f5daa2;padding:.14em .42em;font-size:max(11px,.81em)}
 .wardrobe .ward-stats {grid-area:3/2;border:1px solid #5e4f3a;border-radius:5px}
-.wardrobe .ward-stats .ward-summary {position:sticky;top:0;z-index:1;background:#231f1b;font-size:max(11px,.95em);flex-wrap:wrap}
+.wardrobe .ward-stats .ward-summary {position:sticky;top:0;z-index:1;background:var(--a-kart,#231f1b);font-size:max(11px,.95em);flex-wrap:wrap}
 .wardrobe .ward-columns {display:grid;grid-template-columns:1fr 1fr;padding:.7cqh .45cqw;gap:.65cqw}
 .wardrobe :is(.ward-stat,.ward-value) {display:flex;align-items:center;gap:.25em;min-height:1.64em}
 .wardrobe :is(.ward-stat,.ward-value)>b {color:#ffe9bf;margin-left:auto}
@@ -172,7 +172,7 @@
    width:calc(100cqw - max(4px,var(--sar,0px)) - max(4px,var(--sal,0px)))!important;
    height:calc(100cqh - max(4px,var(--sat,0px)) - max(4px,var(--sab,0px)))!important;
    align-self:center!important;justify-self:center!important;margin:0!important;
-   padding:0 3px 3px!important;grid-template-rows:44px minmax(0,1fr)!important;background:var(--veil)!important
+   padding:0 3px 3px!important;grid-template-rows:44px minmax(0,1fr)!important;background:var(--a-panel,var(--veil))!important
   }
   html body #game #win.full:has(.wardrobe)>.frame::before {left:0!important}
   html body #game #win.full:has(.wardrobe)>.scrim::after {content:none!important}
@@ -326,7 +326,7 @@
  content:"";position:absolute;inset:4% 3% 13%;background:var(--crest) center/contain no-repeat;
  opacity:.12;pointer-events:none;z-index:-1
 }
-.wardrobe .ward-stats .ward-summary {background:linear-gradient(90deg,#463425,#1f1a16 65%,#30261b);box-shadow:0 1px #a7824b66}
+.wardrobe .ward-stats .ward-summary {background:var(--a-kart,#1f1a16);box-shadow:0 1px #a7824b66}
 .wardrobe .ward-stat.main>b {color:#ffda81}
 .wardrobe .ward-value:nth-child(even),.wardrobe .ward-stat:nth-child(even) {background:#c79b5210}
 #page .wardrobe .ward-filters>.on {box-shadow:inset 0 -2px #e7bd70,inset 0 0 6px #f4b4404a;text-shadow:0 1px 2px #211608}

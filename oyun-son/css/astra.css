@@ -2,6 +2,11 @@
 html.r4-astra {
   --a-ana:#10233c; --a-derin:#091323; --a-vurgu:#89caef; --a-altin:#ffdc95;
   --a-yazi:#fff2d1; --a-soluk:#d6c6a7;
+  /* İç yüzeyde çerçevenin dokusu, dış kenarlarda gerçek dilimli süsleme. */
+  --a-panel:var(--r-ana_cerceve_v13_9slice) center/184% 230% no-repeat;
+  --a-kart:var(--r-liste_satiri_v10_9slice) center/108% 120% no-repeat;
+  --a-satir:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px stretch;
+  --a-tas:var(--a-ui_halk_panel_center_tile_512) center/cover no-repeat;
 }
 html.r4-astra[data-faction=ocak] {
   --a-ana:#381619; --a-derin:#1a0d10; --a-vurgu:#ffad77;
@@ -1209,8 +1214,6 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --ward-edge:#806742;--ward-shade:#111418;--ward-highlight:#e2bd71
  }
  html[data-faction=ocak] body #game #win.full:has(.wardrobe,.talents,.specialization) {--ward-edge:#995c3c;--ward-shade:#190e0b;--ward-highlight:#ffc586}
- html body #game #win.full:has(.wardrobe,.talents,.specialization)>.scrim {background:linear-gradient(#03070bbf,#10151a80),url(../sahneler/k03.webp) center/cover!important}
- html[data-faction=ocak] body #game #win.full:has(.wardrobe,.talents,.specialization)>.scrim {background:linear-gradient(#0f0503ac,#16080888),url(../sahneler/k04.webp) center/cover!important}
  html body #game #win.full:has(.wardrobe,.talents,.specialization)>.frame {
   zoom:1!important;position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
   display:grid!important;grid-template-rows:max(44px,7.7cqh) minmax(0,1fr)!important;
