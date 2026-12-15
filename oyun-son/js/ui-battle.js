@@ -3,7 +3,7 @@ import { heroBust, rivalKey, zaferYukle } from './astra.js';
 // Kapı (bölgeler, zindanlar, etkinlikler, meydan), savaş öncesi "VS" ekranı, savaşı başlatma ve sonuç.
 import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
-import { capitalOf } from '../shared/content.js';
+import { capitalOf, CLAN } from '../shared/content.js';
 import { S, act } from './api.js';
 import { ACT, hud, esc, fmt, energyNow, xpGain, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
 import { runBattle, otoPref, savasOnYukle, savasHazirla } from './combat.js';
@@ -200,7 +200,12 @@ const vsLeft = () => VS.left || partyUnits(S);
 function openVs(cfg) { savasOnYukle(); v15Yukle('portre'); v16Yukle('kit'); VS = { auto: otoPref() && !['arena', 'live', 'banner', 'anit'].includes(cfg.args?.mode), ...cfg }; openWin({ title: cfg.title, back: 'vsBack', scr: 'vs', render: renderVs }); } // 20 Kas: son OTO tercihi hatırlanır (PvP'de kapalı başlar)
 // Öğretici: Dev Solucan'a karşı (ui-ogretici.js çocuğun diyaloğundan açar)
 ACT.wormGo = () => openVs({ title: 'Dev Solucan', foe: 'Dev Solucan <span class="mut">· Nessa’yı yuttu</span>', waves: soloWaves([[mobUnit('devsolucan', Math.max(2, S.lvl))]], 'worm'), args: { mode: 'worm' }, rules: ['Ateş onu yakar (zayıflığı)', 'Yarı canında topraktan yeniden fırlar', 'Zafer: Nessa kurtulur, 600 akçe ve bileği taşları'] });
-ACT.vsBack = () => (['arena', 'live', 'banner'].includes(VS?.args?.mode) ? ACT.meydan({ tab: 'fight' }) : ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone }));
+ACT.vsBack = () => {
+  const mode = VS?.args?.mode;
+  if (mode === 'clanboss') return ACT.clan({ tab: 'av' });
+  if (['arena', 'live', 'banner'].includes(mode)) return ACT.meydan({ tab: 'fight' });
+  ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone });
+};
 // 20 Kas: VS ekranında yaratığın zayıf (▲, +%RULES.weak hasar alır) ve dirençli (▼) elementleri; yalnız yaratıklarda (PvE)
 const EL_TXT = { fire: 'Ateş', ice: 'Buz', bolt: 'Yıldırım' };
 const elChips = u => { if (u.cls) return ''; const w = u.weak && EL_TXT[u.weak] ? `<i class="elc w el-${u.weak}" title="Zayıflığı: ${EL_TXT[u.weak]} (+%${RULES.weak} hasar alır)">▲ ${EL_TXT[u.weak]}</i>` : '', r = Object.keys(EL_TXT).filter(k => (u.res?.[k] || 0) > 0 && k !== u.weak).map(k => `<i class="elc r el-${k}" title="${EL_TXT[k]} direnci %${Math.round(u.res[k] * 100)}">▼ ${EL_TXT[k]}</i>`).join(''); return w || r ? `<span class="elcs">${w}${r}</span>` : ''; };
@@ -284,7 +289,7 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
         ${c.sweep ? '<button data-a="sweep" data-n="5" aria-label="Seri savaş ×5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">Seri ×10</button>' : ''}
       </div>
       ${side('enemy',art || vsArt(foe),rival ? esc(rival.name) : foeName,
-        rival ? `${foeSub} · ${fmt(rival.rating)} puan` : foeSub + elChips(foe),foe,fpw)}
+        rival ? `${foeSub} · ${fmt(rival.rating)} puan` : c.args?.mode === 'clanboss' ? c.rules[0] : foeSub + elChips(foe),foe,fpw)}
     </div>`}
     <footer class="duel-actions">
       ${rescue ? '' : '<button data-a="vsForm">Karakter</button>'}
@@ -305,7 +310,7 @@ function renderVs() {
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
   if (mine && ['well', 'akin'].includes(c.args?.mode)) return waveBriefing(c, left, can, gnm, meName, pw);
-  if ((c.args?.stage || ['worm', 'arena'].includes(c.args?.mode)) && mine && me && foe) {
+  if ((c.args?.stage || ['worm', 'arena', 'clanboss'].includes(c.args?.mode)) && mine && me && foe) {
     return stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foeSub});
   }
   return `<div class="vs vs2">${vsBg(c)}<div class="vside a"><div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span></div><div class="vs2-gv">${vsArt(me, mine)}${others}</div><div class="vs2-yan">${vsStat(me, pw)}${mine && !krAlt ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div></div>
@@ -380,7 +385,7 @@ const MODE_VS = {
   akin: () => ({ title: 'Akın', rules: [`${RULES.akin.waves} dalga, ${RULES.akin.turnCap} tur`, `Kesilen her yaratık ${RULES.akin.perKill} puan`, `${RULES.akin.stoneAt}+ puan: İnce taş`, `${RULES.akin.emberAt}+ puan: +1 Tav Közü`], unknown: 'Kalabalık ama zayıf yaratıklar.' }),
   siege: () => ({ title: 'Hisar Kuşatması', rules: [`${RULES.siege.waves} dalga muhafız`, `Dalga başına ${RULES.siege.perWave} puan`, `Zafer: +${RULES.siege.win} puan`], unknown: 'Hisar muhafızları (kahraman sınıfları).' }),
   banner: () => ({ title: 'Sancak Savaşı', rules: ['3 raunt = 3 kontrol noktası', 'Her nokta en fazla 80 hamle; sürede ortalama kalan can oranı belirler', 'Rauntlar arası taraf yenilenir', '2 nokta: zafer'], unknown: `${FACTIONS[S.faction === 'ocak' ? 'sancak' : 'ocak'].name} savaşçıları.` }),
-  clanboss: () => { const H = HUNT_DIFF[huntDiffOf(S, now())]; return { title: `Oba Avı · Tepegöz${H === HUNT_DIFF[0] ? '' : ` (${H.name})`}`, waves: [[{ mob: 'tepegoz', name: 'Tepegöz', lvl: S.lvl }]], rules: ['60 tur boyunca hasar ver', `Hasarın %${H.credit}'i klana yazılır`, 'Günde 1 hak'], back: 'clan' }; },
+  clanboss: () => { const H = HUNT_DIFF[huntDiffOf(S, now())]; return { title: `Oba Avı · Tepegöz${H === HUNT_DIFF[0] ? '' : ` (${H.name})`}`, waves: [[{ mob: 'tepegoz', name: 'Tepegöz', lvl: S.lvl }]], rules: [`${CLAN.bossTurns} tur boyunca hasar ver`, `Hasarın %${H.credit}'i klana yazılır`, 'Günde 1 hak'], back: 'clan' }; },
 };
 // Bunlar seçilebilir havuzlar. Gerçek düşmanlar sefer başlayınca belirlenir.
 const avciAralik = ['1–3', '4–5', '6–10'];
@@ -561,7 +566,7 @@ export function showResult(b, r, args, auto) {
     ${r.levels ? levelUpNote(S.lvl - r.levels, S.lvl, `+${r.levels * ENERGY.levelUpBonus} enerji, +${r.levels * 3} nitelik puanı`) : ''}
     ${!r.win && m === 'stage' ? '<p class="mut">Karakterini güçlendirip tekrar dene: Örs’te bas, nitelik ve yetenek puanlarını dağıt, İksir ve Parşömen dükkânından iksir al.</p>' : ''}
     ${r.win && m === 'stage' && r.stars < 3 ? `<p class="mut">${r.stars < 2 ? 'Canın %25\'in üstündeyken bitirirsen 2 yıldız.' : 'Canın %50\'nin üstündeyken bitirirsen 3 yıldız ve seri savaş açılır.'}</p>` : ''}</div>
-    ${summary ? '</div>' : ''}<div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${vurgu === 'next' ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${summary ? 'stage-summary ' : ''}${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
+    ${summary ? '</div>' : ''}<div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${vurgu === 'next' ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', m === 'clanboss' ? 'Oba Avı' : 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${summary ? 'stage-summary ' : ''}${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
   // Sonuç penceresi arenada açılır: kapatılırsa (✕, dışarı dokunma, geri tuşu) oyuncu düğmesiz bir sahnede kalırdı. Kapatma
   // düğmesi ana üsse döner; dışarı dokunma ve geri tuşu pencereyi kapatmaz (core: closeModal düğmesi olmayan modal kapanmaz).
   const x = document.querySelector('#modal .mx[data-a="closeModal"]');

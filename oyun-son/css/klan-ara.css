@@ -332,3 +332,44 @@
   #game #win .clan-desk .siege-view .p25c-bt {padding:.92em .2em .25em!important}
  }
 }
+
+@layer astra {
+ html #game #win .clan-desk .clan-pane[data-view=av] {
+  display:grid!important;grid-template:min-content minmax(0,1fr) min-content / minmax(0,1fr)!important;
+  overflow:hidden!important;background:linear-gradient(#12121cec,#0b0b11f7)!important
+ }
+ html #game #win .clan-pane[data-view=av] .p25c-boss {
+  display:block!important;text-align:center;border:0!important;background:none!important;
+  padding:.4em!important;margin:0!important;min-height:0!important
+ }
+ html #game #win .clan-pane[data-view=av] .p25c-bh {
+  display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap;font-size:.88em
+ }
+ html #game #win .clan-pane[data-view=av] .hunt-meter {
+  margin-top:.35em;position:relative;isolation:isolate;overflow:hidden;border:1px solid #947347;border-radius:4px;
+  padding:.22em;color:#fff2cf;background:#130c11;font-size:max(11px,.9em);text-shadow:1px 1px 3px black
+ }
+ html #game #win .clan-pane[data-view=av] .hunt-meter .pbar {
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;z-index:-1;
+  transform:none!important;box-sizing:border-box!important;padding:0!important;
+  background:#160f12!important;border:none!important;overflow:hidden
+ }
+ html #game #win .clan-pane[data-view=av] .pbar i {display:block;height:100%;background:linear-gradient(#ac392b,#631210)!important}
+ html #game #win .clan-pane[data-view=av] .hunt-ledger {
+  min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+  scrollbar-width:thin;scrollbar-color:#b6945c #0e0f15;padding:.18em
+ }
+ html #game #win .clan-pane[data-view=av] .p25c-ch.got {border-color:#536575!important;background:#0a141e!important}
+ html #game #win .clan-pane[data-view=av] .p25c-ch.open {border-color:#5cae81!important;background:#0f2724!important}
+ html #game #win .clan-pane[data-view=av] .hunt-claim {
+  padding:.4em .3em .1em;border-top:1px solid #735c3b;text-align:center;color:#fcda97;font-size:max(11px,.91em)
+ }
+ html #game #win .clan-pane[data-view=av] .p25c-bb {margin:.24em 0 0!important;gap:var(--pad)}
+ html #game #win .clan-pane[data-view=av] .p25c-bb .btn {
+  height:auto!important;min-height:44px!important;white-space:normal!important;
+  font-size:max(12px,.96em)!important;min-width:0!important;width:100%!important
+ }
+ html #game #win .clan-pane[data-view=av] .p25c-bb .btn:disabled {
+  background:linear-gradient(#27262a,#17161a)!important;color:#d0c2b3!important;opacity:.87!important
+ }
+}

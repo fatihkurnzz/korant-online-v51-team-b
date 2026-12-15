@@ -315,9 +315,14 @@ function huntTab(D) {
   }).join('');
   const rankRow = (m, i) => { const R = m.dmg > 0 ? huntRankReward(i + 1, dealers.length) : null; return `<div class="${m.me ? 'me' : ''}"><span>${m.dmg > 0 ? `${i + 1}.` : '—'}</span><b>${esc(m.name)}</b><span class="kl-rw">${R ? [...R.give, { t: 'nisan', n: R.nisan }].map(lootChip).join('') : ''}</span><span>${m.dmg > 0 ? fmt(m.dmg) : 'saldırmadı'}</span></div>`; };
   const L = D.hunt.last;
-  return `<div class="p25c-boss"><div class="grow"><div class="p25c-bh"><b>Oba Avı: Tepegöz</b><span class="chip">${H.name} · Bugün ${D.bossUsed}/1</span></div>
-      <span class="p25c-bd">Klanın bugünkü toplam hasarı: <b>${fmt(C.dmg)}</b> · açılan sandık ${D.tier}/${CLAN.tiers.length}</span><div class="pbar"><i style="width:${Math.min(100, 100 * C.dmg / top)}%"></i></div></div>
-      <div class="p25c-bb"><button class="btn sm ${canClaim ? 'green' : ''}" data-a="clanClaim" ${canClaim ? '' : 'disabled'}>Sandık</button><button class="btn red" data-a="mode" data-m="clanboss" ${D.bossUsed < 1 ? '' : 'disabled'}>Saldır</button></div></div>
+  const next = CLAN.tiers[D.tier];
+  const progress = next ? `Sonraki sandığa ${fmt(Math.max(0, next - C.dmg))} hasar` : 'Tüm sandıklar açıldı';
+  return `<div class="p25c-boss">
+      <div class="p25c-bh"><b>Oba Avı · Tepegöz</b><span>${H.name} · Bugün ${D.bossUsed}/1</span></div>
+      <div class="hunt-meter"><div class="pbar"><i style="width:${Math.min(100, 100 * C.dmg / top)}%"></i></div>
+        <span>Klan hasarı ${fmt(C.dmg)} · ${D.tier}/${CLAN.tiers.length} sandık</span></div>
+    </div>
+    <div class="hunt-ledger" tabindex="0" aria-label="Av sandıkları ve hasar sıralaması">
     <div class="p25c-chs">${chests}</div>
     ${blocked ? '<p class="mut"><b>Klana bugün katıldın:</b> sandık için bugün ava hasar yazmalısın ya da yarını beklemelisin.</p>' : ''}
     <h3 class="p25c-h">Av kademesi</h3><div class="p25c-dfs">${diffRow}</div>
@@ -326,7 +331,14 @@ function huntTab(D) {
     <div class="board kl-hrank p25c-scroll">${C.members.map(rankRow).join('')}</div>
     <p class="mut">Sıralama ödülü, o gün hasar yazan üye sayısına bağlıdır (en üst basamaklar için en az 5 saldıran). Ödül gün dönümünde klanda olan üyelere gider.</p>
     ${L ? `<h3>Önceki av</h3><div class="board">${L.top.slice(0, 5).map((m, i) => `<div class="${String(m.id) === String(mine?.id) ? 'me' : ''}"><span>${i + 1}.</span><b>${esc(m.name)}</b><span>${fmt(m.dmg)}</span></div>`).join('')}</div><p class="mut">Toplam ${fmt(L.dmg)} hasar · ${L.tier}/${CLAN.tiers.length} sandık.</p>` : ''}
-    <div class="row">${med('siege', 'red')}<div class="grow"><b>Hisar Kuşatması</b> <span class="chip cnt">Bu hafta ${D.siegeUsed}/3</span><br><span class="mut">Klanın kuşatma puanı: <b>${fmt(C.siege)}</b></span></div><button class="btn" data-a="gate" data-tab="events">Etkinlikler</button></div>`;
+    <div class="row">${med('siege', 'red')}<div class="grow"><b>Hisar Kuşatması</b> <span class="chip cnt">Bu hafta ${D.siegeUsed}/3</span><br><span class="mut">Klanın kuşatma puanı: <b>${fmt(C.siege)}</b></span></div><button class="btn" data-a="gate" data-tab="events">Etkinlikler</button></div>
+    </div>
+    <div class="hunt-claim"><span>${progress}</span>
+      <div class="p25c-bb">
+        <button class="btn sm ${canClaim ? 'green' : ''}" data-a="clanClaim" ${canClaim ? '' : 'disabled'}>Sandık al</button>
+        <button class="btn red" data-a="mode" data-m="clanboss" ${D.bossUsed < 1 ? '' : 'disabled'}>${D.bossUsed < 1 ? 'Oba avına saldır' : 'Bugün avlandın'}</button>
+      </div>
+    </div>`;
 }
 // Oyuncu kartındaki "Klana davet et" (ui-social.js)
 ACT.klInvite = async d => { const r = await run('clan.invite', { id: d.id }); if (r) { closeModal(); toast(`${r.name} klana davet edildi.`); } };
