@@ -56,7 +56,7 @@ const body = (m, map, rv, sv, wv) => {
     return `<tr><td>${esc(z.name)}</td><td>${owner ? `<b style="--fc:${owner.color}">${owner.name}</b>` : 'Tarafsız'}</td>
       <td>${owner ? zoneBonusText(z.id) : '—'}</td></tr>`;
   }).join('');
-  return `<header class="diyar-title">${serverEmblem('diyar-icon')}<h2>Sunucu Bilgileri</h2>
+  return `<header class="diyar-title"><i class="diyar-icon" aria-hidden="true"></i><strong class="diyar-heading" role="heading" aria-level="2">Sunucu Bilgileri</strong>
     <span>${LOCAL ? 'Yerel kayıt' : esc(SERVER.name)} · ${clockOf(t)} <small>${esc(SERVER.tz)}</small></span></header>
     <div class="diyar-summary"><section><h3>Diyar özeti</h3>${summary}</section>
     <section><h3>Bölgeler &amp; hâkim halk</h3>${lands ? `<table><thead><tr><th>Bölge</th><th>Hâkim halk</th><th>Etkin bonus</th></tr></thead>
@@ -82,7 +82,7 @@ ACT.srvMore = () => {
 };
 
 ACT.server = async () => {
-  showModal(`<h2>Sunucu Bilgileri</h2><div class="in"><p class="mut">Sunucu bilgileri yükleniyor…</p></div>`, 'wide');
+  showModal(`<strong class="diyar-heading" role="heading" aria-level="2">Sunucu Bilgileri</strong><div class="in"><p class="mut">Sunucu bilgileri yükleniyor…</p></div>`, 'wide');
   const pending = modal.firstElementChild;
   const g = n => run(n).catch(() => null);
   const [m, map, rv, sv] = await Promise.all([g('monument.view'), g('realm.map'), S ? g('realm.view') : null, g('season.view')]);
