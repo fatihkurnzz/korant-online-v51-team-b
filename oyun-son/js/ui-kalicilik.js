@@ -27,7 +27,9 @@ OTO.ok = () => (S?.lvl | 0) >= OTO.lvl; // OTO.lvl (combat.js) şu an 1: OTO her
 const OTO_INTRO = 'dd_oto_intro';
 function otoIntro() {
   try { if (localStorage.getItem(OTO_INTRO)) return; } catch { return; }
-  if (!OTO.ok() || (S.tut && !S.tut.end) || !$('#battleUI').hidden || !$('#modal').hidden || !$('#win').hidden) return;
+  // Son ödül geldiğinde kayıt bitmiş görünür ama kutlama kartı hâlâ açıktır.
+  if (!OTO.ok() || (S.tut && !S.tut.end) || !layer.hidden || TU.busy || askingAfterTutorial) return;
+  if (!$('#battleUI').hidden || !$('#modal').hidden || !$('#win').hidden) return;
   try { localStorage.setItem(OTO_INTRO, '1'); } catch { }
   showModal(`<h2>OTO savaş</h2><p>Savaşta sağ alttaki <b>Otomatik</b> düğmesine dokunursan kahramanın yetenekleri ve iksirleri senin yerine kullanır.</p><p>Savaşa girmeden önceki ekranda <b>Oto: açık</b> seçersen savaş baştan otomatik başlar. İstediğin an Otomatik’e yeniden dokunup kontrolü geri alırsın.</p><div class="mbtns"><button class="btn green" data-a="closeModal">Anladım</button></div>`, 'oto-intro diyar-dialog');
 }
@@ -571,11 +573,17 @@ ACT.devTest = async () => {
   toast('Deneme bildirimi gönderildi.');
 };
 // Öğretici bittikten (ya da atlandıktan) sonra, daha önce sorulmadıysa bir kez sorulur
+let askingAfterTutorial = false;
 async function askAfterTutorial() {
-  if (!S || S.notif.dev !== null || !DV.supported()) return false;
-  if (await DV.refresh() === 'denied') return false;
-  ACT.devAsk();
-  return true;
+  if (!S || S.notif.dev !== null || !DV.supported() || askingAfterTutorial) return false;
+  askingAfterTutorial = true;
+  try {
+    if (await DV.refresh() === 'denied') return false;
+    ACT.devAsk();
+    return true;
+  } finally {
+    askingAfterTutorial = false;
+  }
 }
 
 // ---------- Öğretici ----------

@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "56afc22d7049c5e6f0ecfeb110b9ea14ec30185b263f6717b38f78d9bd8983d8",
+ "kaynak_karmasi": "b809bd79133f451e9648fd45d1465eefc048bf5d5f46a1d266292fac6bf0f82e",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -524,12 +524,12 @@
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-4874c5e1b7.js": "4874c5e1b73b4f5011ffeda057caf3d40e376778e944cecaa21fc64ddc46eebb",
-  "js/pk-oyun-7510031e3a.js": "7510031e3a1f629ea90c48e755b78b4f49ca05e7ae0f50922c866c7a1d83de84",
-  "index.html": "405e8172d6889d1dd8e6b820a08e22f0493a5cc0b1a6300828af3557f533d9b9"
+  "js/pk-oyun-5731421e5d.js": "5731421e5d410ed8c3f608343bd562ea12feaddd249feb998209c4b804ece1fd",
+  "index.html": "7c76a0b14ef553d38e8db51c393b95b7a48482ee94d7a71816b890b1b1a203a0"
  },
  "paketler": {
   "giris": "js/pk-giris-4874c5e1b7.js",
-  "oyun": "js/pk-oyun-7510031e3a.js",
+  "oyun": "js/pk-oyun-5731421e5d.js",
   "stil": "css/pk-stil-404bdc88be.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -593,7 +593,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-7510031e3a.js": [
+  "js/pk-oyun-5731421e5d.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -1368,7 +1368,7 @@
   ],
   [
    "js/ui-kalicilik.js",
-   58556
+   58635
   ],
   [
    "js/ui-hub.js",
@@ -1400,7 +1400,7 @@
   ],
   [
    "js/ui-klan.js",
-   36713
+   36716
   ],
   [
    "js/ui-dunya.js",
