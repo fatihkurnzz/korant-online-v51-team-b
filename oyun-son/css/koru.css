@@ -362,9 +362,9 @@
   }
   #game #battleUI.grove-fight #bwave .bw-big {font-size:max(13px,1.13cqw)!important}
   #game #battleUI.grove-fight #skills {
-   height:10cqh!important;bottom:calc(var(--sab,0px) + 1.55cqh)!important;
+   height:max(62px,10cqh)!important;bottom:calc(var(--sab,0px) + 1.55cqh)!important;
    background:#121424 var(--r-tooltip_cerceve_v10_9slice,none) center/140% 149% no-repeat!important;
-   padding:1.3cqh .75cqw!important
+   padding:min(1.23cqh,calc((max(62px,10cqh) - 48px) / 2)) .75cqw!important
   }
   #game #battleUI.grove-fight #skills .skill {height:100%!important;font-size:max(11px,1.02cqw)!important}
   #game #battleUI.grove-fight #skills .skill.basic {background:#73552a var(--r-buton_kusan_altin_v9_9slice,none) center/106% 125% no-repeat!important}
@@ -400,6 +400,17 @@
   #game #battleUI.grove-fight #skills .skill.pot.hp {background:linear-gradient(#9c3029,#65120f)!important}
   #game #battleUI.grove-fight #skills .skill.pot.mp {background:linear-gradient(#254985,#133067)!important}
   #game #battleUI.grove-fight #skills .skill.empty small {color:#c1b28f!important;visibility:visible!important}
+  #game #battleUI.grove-fight #skills .skill.lock:disabled {
+   background:linear-gradient(#243556,#17284b 48%,#121e36 52%,#182c50)!important;
+   opacity:1!important;border-color:#938062!important
+  }
+  #game #battleUI.grove-fight #skills .skill.lock .lv {
+   color:#d8c39c!important;font-size:max(11px,.86cqw)!important;font-weight:500!important
+  }
+  #game #battleUI.grove-fight #skills .skill.lock .lv::before {
+   content:"";display:inline-block;margin-right:.38em;vertical-align:-.05em;width:.82em;height:.9em;
+   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='14' viewBox='0 0 12 14'%3E%3Cpath d='M3 6V4a3 3 0 0 1 6 0v2' stroke='%23dbc491' stroke-width='1.6' fill='none'/%3E%3Crect x='1' y='6' width='10' height='7' rx='1' fill='%23dbc491'/%3E%3C/svg%3E") center/contain no-repeat
+  }
   #game #battleUI.grove-fight #bctl2 {
    width:10.9cqw!important;right:calc(var(--sar,0px) + .9cqw)!important;
    height:max(90px,10cqh)!important;bottom:calc(var(--sab,0px) + 1.55cqh)!important;
