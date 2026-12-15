@@ -1,4 +1,4 @@
-import { heroBust } from './astra.js';
+import { heroBust, rivalKey } from './astra.js';
 import { r4Url as astraUrl, r4Hazir } from './rev04.js';
 // Meydan (CZ - PK binası): Raid tarzı arena merkezi. Sol menü: Savaş · Savunma · Meydan Marketi · Şan Dükkânı.
 // Kural yok: rakip listesi, savaş, satın alma ve bonuslar sunucuya sorulur (arena.list, battle.start, arena.shop, hall.up).
@@ -13,13 +13,6 @@ import { RULES } from '../shared/rules.js';
 import { svg, ri, riBuyuk } from './icons.js';
 import { seasonHead, oppTags } from './ui-pvp.js';
 
-// Cinsiyet kaydı olmayan rakiplerde sıralamadaki sabit kimlik seçimini kullan.
-function rivalKey(o) {
-  const u = o.units?.[0], cls = u?.cls || o.cls;
-  let seed = 7;
-  for (const ch of String(o.id ?? o.name ?? '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  return [o.faction, cls, u?.gender || u?.look?.gender || o.gender || ((seed >> 3) & 1 ? 'm' : 'f')];
-}
 const heroKey = u => 'kahraman:' + [S.faction, u.cls, S.char?.look?.gender || S.char?.gender || 'm'].join('.');
 async function loadMeydan(tab) {
   if (tab === 'feud') return run('feud.list');

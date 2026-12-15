@@ -715,7 +715,7 @@ function guide() {
   if (step === 'worm') {
     if (inBattle) return { text: '<b>Dev Solucan</b>’ı yen! Zayıflığı ateş; yarı canında yeniden fırlar.', target: '#skills', strip: 'battle' };
     if (result) return S.tut.f?.worm ? { text: 'Solucan yere serildi!', strip: 'modal' } : { text: 'Solucan seni geri püskürttü. Yeniden dene!', strip: 'modal' };
-    if (vis(q1('[data-a="vsStart"]'))) return { text: 'Nessa’yı kurtarmak için savaşı başlat.', target: '[data-a="vsStart"]' };
+    if (vis(q1('[data-a="vsStart"]'))) return { text: 'Ateş kullan. Yarı canında yeniden fırlar! Ödül: 600 akçe ve bileği taşları.', target: '[data-a="vsStart"]' };
     if (goWorm) return goWorm;
     if (!inCarsi) return toCarsi();
     return hubOr('.blabel[data-id="child"]', 'Bran seni bekliyor: ona dokun ve göreve çık.', 'Pencereyi kapat ve Bran’a dokun.');

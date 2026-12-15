@@ -87,3 +87,11 @@ export function heroBust(faction, cls, gender) {
   const retouch = faction === 'ocak' && key && kitUrl('portre_kragmir_'+key+'_768');
   return retouch || r4Url('kahraman:bust.'+faction+'.'+cls+'.'+gender);
 }
+
+// Cinsiyet kaydı olmayan rakiplerde sıralamadaki sabit kimlik seçimini kullan.
+export function rivalKey(o, u = o.units?.[0]) {
+  const cls = u?.cls || o.cls;
+  let seed = 7;
+  for (const ch of String(o.id ?? o.name ?? '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  return [o.faction, cls, u?.gender || u?.look?.gender || o.gender || ((seed >> 3) & 1 ? 'm' : 'f')];
+}

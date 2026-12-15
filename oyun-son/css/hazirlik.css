@@ -122,3 +122,78 @@
   #game #win .duel-facts section {padding:.65em}
  }
 }
+
+@layer astra {
+ #game #win .duel-task {
+  color:#ffe0a7;text-align:center;text-wrap:balance;font:700 var(--text)/1.25 var(--serif);
+  padding:.5em .25em;border-block:1px solid #b99555;
+  background:linear-gradient(90deg,transparent,#160e0ced 15% 85%,transparent)
+ }
+ #game #win .duel-card .duel-name {overflow-wrap:anywhere}
+}
+
+@layer astra {
+ #game #win .rescue-brief .duel-actions {
+  justify-content:flex-end;align-items:center;min-height:max(74px,14cqh);padding:6px 5cqw
+ }
+ #game #win .rescue-brief .duel-actions button {width:32cqw}
+ #game #win .rescue-brief .duel-mid small {
+  color:#ffeace;background:#160f10db;text-align:center;font:600 var(--small)/1.25 var(--serif);padding:.45em
+ }
+ #game:has(#win:not([hidden]) .rescue-brief) #tut .tbub:not(.strip) {
+  inset:auto auto max(6px,var(--sab,0px)) max(4%,var(--sal,0px))!important;
+  width:55%!important;max-width:55%!important;min-width:0!important;
+  margin:0!important;box-sizing:border-box!important;padding:6px 10px!important;gap:5px!important;transition:none!important
+ }
+ #game:has(#win:not([hidden]) .rescue-brief) #tut :is(.tprog,.tarrow) {display:none!important}
+ #game:has(#win:not([hidden]) .rescue-brief) #tut .thole {box-shadow:0 0 0 200vmax #100c1515!important}
+ #game:has(#win:not([hidden]) .rescue-brief) #tut .tpor {
+  width:clamp(32px,calc(.097 * var(--lh)),84px)!important;aspect-ratio:1;height:auto!important
+ }
+ #game:has(#win:not([hidden]) .rescue-brief) #tut :is(.ttxt,.ttype,.tname) {
+  font-size:clamp(11px,calc(.021 * var(--lh)),22px)!important;line-height:1.12!important
+ }
+ #game #win .hunt-brief .duel {grid-template-columns:minmax(0,36fr) 13cqw minmax(0,48fr)}
+ #game #win .hunt-trails {
+  background:radial-gradient(ellipse at 50% 62%,#32191ff5,#201219fc 74%);
+  border:var(--line) solid #b56643;border-radius:var(--corner);box-shadow:var(--relief);
+  display:grid;grid-template-rows:auto repeat(3,minmax(44px,1fr));min-height:0;
+  gap:1cqh;padding:1.6cqh .9cqw;overflow:auto;align-items:stretch
+ }
+ #game #win .hunt-trails h3 {font:700 var(--large)/1.1 var(--serif);margin:0;color:#ffdfac;text-align:center}
+ #game #win .hunt-step {display:grid;grid-template-columns:14% repeat(2,minmax(0,1fr));gap:1%;align-items:center}
+ #game #win .hunt-step>b {font:700 var(--text)/1.3 var(--serif);color:#ffdda0;text-align:center}
+ #game #win .hunt-step small {display:block;font:500 var(--small)/1.2 Arial}
+ #game #win .hunt-step button {
+  position:relative;display:grid!important;align-items:center!important;grid-template-columns:39% 61%;
+  width:100%!important;height:100%!important;min-width:44px!important;min-height:44px!important;
+  padding:2px!important;border:1px solid #a68357!important;border-radius:5px!important;
+  background:linear-gradient(#28212a,#100e17)!important;color:#f6dfbc!important;text-align:center;
+  font:500 var(--small)/1.15 Arial!important;white-space:normal!important;overflow-wrap:anywhere
+ }
+ #game #win .hunt-step button[aria-pressed=true] {
+  background:radial-gradient(ellipse at 25% 55%,#785330,#382116)!important;
+  border-color:#ffdc86!important;box-shadow:inset 0 0 0 1px #c79552,0 0 7px #dc862655!important
+ }
+ #game #win .hunt-step button b {display:block;font:700 var(--text)/1.2 var(--serif);color:#ffde89}
+ #game #win .hunt-step button .trail-art {
+  position:absolute!important;inset:5% auto auto 1%!important;width:37%!important;height:90%!important;
+  padding:0!important;object-fit:contain!important;border:0!important;background:none!important;box-shadow:none!important
+ }
+ #game #win .hunt-step button span {grid-column:2}
+ @container brief (width < 850px) or (height < 400px) {
+  #game #win .hunt-brief .duel {grid-template-columns:minmax(0,36fr) 11cqw minmax(0,55fr)}
+  #game #win .hunt-step button img.trail-art {display:none!important}
+  #game #win .hunt-step button span {grid-column:1/-1}
+ }
+}
+
+@layer astra {
+ #game #win .hunt-step button.derin {border-color:#d86545!important}
+ #game #win .hunt-step button.derin[aria-pressed=true] {background:linear-gradient(#8b3926,#47151a)!important}
+ #game #win .hunt-step button.derin strong {color:#ffc8a2;font-weight:700}
+ #game #win .hunt-risk {
+  background:#2b0f10eb;color:#ffdbab;text-align:center;border-block:1px solid #ed9160;
+  padding:.45em .18em;font:600 var(--small)/1.22 "Source Serif 4",Georgia,serif
+ }
+}

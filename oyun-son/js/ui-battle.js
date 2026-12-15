@@ -1,5 +1,5 @@
 import { paintLook } from './kahraman-renk.js';
-import { heroBust, zaferYukle } from './astra.js';
+import { heroBust, rivalKey, zaferYukle } from './astra.js';
 // Kapı (bölgeler, zindanlar, etkinlikler, meydan), savaş öncesi "VS" ekranı, savaşı başlatma ve sonuç.
 import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
@@ -33,7 +33,8 @@ import { KULE, kuleRewards, isBossFloor, adsizName } from '../shared/kule.js'; /
 import { YEMIN, yeminLevel } from '../shared/yemin.js'; // Taş Yemini (20 Kas)
 import { FRAMES } from '../shared/rankper.js';
 import { RULES } from '../shared/rules.js';
-import { avciPreview, avciResultKind } from '../shared/avci.js'; // ekranda yazan ödül, bedel ve puanlar sunucuyla aynı tablodan okunur
+import { TUT_STEPS } from '../shared/meta.js';
+import { avciPreviewV3, avciResultKind } from '../shared/avci.js'; // ekranda yazan ödül, bedel ve puanlar sunucuyla aynı tablodan okunur
 import { warBonusLine } from '../shared/content.js';
 
 const GV = { zone: 1, tab: 'zones', detail: false };
@@ -223,11 +224,11 @@ function stageFigure(me) {
   const sex = (S.char.look?.gender ?? S.char.gender) === 'f' ? 'f' : 'm';
   return duelFigure(race, cls, sex) || vsArt(me, true);
 }
-export function duelFigure(race, cls, sex) {
+export function duelFigure(race, cls, sex, player = true) {
   const src = sprUrl(race, cls, sex);
   if (!src) return '';
   const [x,y,r,b] = sprBox(race, cls, sex) || [0,0,512,768];
-  if (race === S.faction && S.char) {
+  if (player && race === S.faction && S.char) {
     requestAnimationFrame(() => {
       const im = document.querySelector('#win .duel-card.player figure img');
       if (im?.getAttribute('src') === src) paintLook(im, race, cls, sex, S.char.look || S.char);
@@ -238,11 +239,15 @@ export function duelFigure(race, cls, sex) {
   </figure>`;
 }
 ACT.stageDetails = () => {
-  if (!VS?.args?.stage) return;
+  if (!VS?.waves?.length && VS?.args?.mode !== 'well') return;
   VS.details = !VS.details;
   redraw();
 };
 function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foeSub}) {
+  const rival = c.args?.mode === 'arena' ? S.arena.opp[c.args.opp] : null;
+  const art = rival && duelFigure(...rivalKey(rival, foe), false);
+  const rescue = c.args?.mode === 'worm' && S.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'worm';
+  const hunt = c.args?.mode === 'well';
   const side = (who,art,name,meta,u,score) => `<article class="duel-card ${who}">
     <div class="duel-art">${art}</div>
     <b class="duel-name">${name}</b><span class="duel-meta">${meta}</span>${vsStat(u, score)}
@@ -250,26 +255,29 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
   const detail = `<div class="duel-facts">
     <section><h3>Savaş koşulları</h3>${(c.rules || []).map(t=>`<p>${t}</p>`).join('')}
       ${c.desc ? `<p>${c.desc}</p>` : ''}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
-    <section><h3>Dalgalar</h3>${c.waves.map(waveCard).join('')}${gnm}</section>
+    <section><h3>Dalgalar</h3>${hunt ? avciDetails(c) : c.waves.map(waveCard).join('')}${gnm}</section>
   </div>`;
-  return `<div class="stage-brief">${vsBg(c)}
+  return `<div class="stage-brief${rescue ? ' rescue-brief' : hunt ? ' hunt-brief' : ''}">${vsBg(c)}
     <header class="duel-top">
-      <button data-a="vsBack">‹ <span>Geri</span></button>
+      ${rescue ? '<span>Öğretici</span>' : '<button data-a="vsBack">‹ <span>Geri</span></button>'}
       <h2><span>Savaş hazırlığı</span> · <span>${esc(c.title)}</span></h2>
       <span>${ri('energy')} ${energyNow().e}/${ENERGY.max}</span>
     </header>
     ${c.details ? detail : `<div class="duel">
       ${side('player',stageFigure(me),meName,meSub,me,pw)}
       <div class="duel-mid"><b translate="no">VS</b>
-        <button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${c.auto}">Oto${c.auto ? ' ✓' : ''}</button>
+        ${rescue ? '<span class="duel-task">Nessa’yı kurtar</span>' : ''}
+        ${hunt && avciPreviewV3(S.lvl,2,c.args.route[2]).deep ? '<span class="hunt-risk" role="status">9–10. dalga<br>Zırh delme<br>Aynı ödül</span>' : ''}
+        ${rescue ? `<small>${c.auto ? 'Otomatik' : 'Elle savaş'}</small>` : `<button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${c.auto}">Oto${c.auto ? ' ✓' : ''}</button>`}
         ${c.sweep ? '<button data-a="sweep" data-n="5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">×10</button>' : ''}
       </div>
-      ${side('enemy',vsArt(foe),foeName,foeSub+elChips(foe),foe,fpw)}
+      ${hunt ? avciChoices(c.args.route) : side('enemy',art || vsArt(foe),rival ? esc(rival.name) : foeName,
+        rival ? `${foeSub} · ${fmt(rival.rating)} puan` : foeSub + elChips(foe),foe,fpw)}
     </div>`}
     <footer class="duel-actions">
-      <button data-a="vsForm">Karakter</button>
-      <button data-a="stageDetails" aria-expanded="${!!c.details}">${c.details ? 'Savaş hazırlığı' : 'Ayrıntılar'}</button>
-      <button class="btn vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Savaşa başla'} ${ri('energy')} ${c.energy}</button>
+      ${rescue ? '' : `<button data-a="vsForm">Karakter</button>
+      <button data-a="stageDetails" aria-expanded="${!!c.details}">${c.details ? 'Savaş hazırlığı' : 'Ayrıntılar'}</button>`}
+      <button class="btn vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Savaşa başla'}${c.energy ? ` ${ri('energy')} ${c.energy}` : ''}</button>
       ${hv?.serit || ''}${hv?.btn || ''}
     </footer>
   </div>`;
@@ -284,12 +292,12 @@ function renderVs() {
   const krAlt = mine && !!c.waves; // B3 Tur 14 (yalnız yerleşim): Karakter düğmesi portrenin üstünden alt satıra, Başla'nın yanına (44 px)
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
-  if (c.args?.stage && mine && me && foe) {
+  if ((c.args?.stage || ['worm', 'arena', 'well'].includes(c.args?.mode)) && mine && me && (foe || c.args?.mode === 'well')) {
     return stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foeSub});
   }
   return `<div class="vs vs2">${vsBg(c)}<div class="vside a"><div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span></div><div class="vs2-gv">${vsArt(me, mine)}${others}</div><div class="vs2-yan">${vsStat(me, pw)}${mine && !krAlt ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div></div>
     <div class="vmid"><b class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></b>${c.rules ? `<div class="vrules">${c.rules.map(r => `<div>${r}</div>`).join('')}</div>` : ''}${c.desc ? `<p class="vs2-not">${c.desc}</p>` : ''}${vsCoefs(left, c.waves)}<div class="vs2-mod">${c.sweep ? `<button class="btn vs2-b2" data-a="sweep" data-n="5">Seri ×5</button><button class="btn vs2-b2" data-a="sweep" data-n="10">×10</button>` : ''}<button class="btn vs2-b2 ${VS.auto ? 'on' : ''}" data-a="vsAuto" aria-pressed="${VS.auto}">Oto${VS.auto ? ' ✓' : ''}</button></div></div>
-    <div class="vside b${c.args?.mode === 'well' ? ' avci' : ''}"><div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span></div><div class="vs2-gv">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}</div>${c.args?.mode === 'well' ? avciChoices(c.args.route) : ''}<div class="vs2-yan">${vsStat(foe, fpw)}</div></div></div>
+    <div class="vside b"><div class="vs2-pl"><span><b>${foeName}</b><small>${foeSub}${foe ? elChips(foe) : ''}</small></span></div><div class="vs2-gv">${foe ? vsArt(foe) : `<div class="hint vs2-bilinmez">${c.unknown || 'Düşmanlar savaş başlayınca belli olur.'}</div>`}</div><div class="vs2-yan">${vsStat(foe, fpw)}</div></div></div>
     ${c.extra || (gnm && c.waves) ? `<div class="vs2-extra${gnm && c.waves ? ' gnm' : ''}">${c.extra || ''}${c.waves ? gnm : ''}</div>` : ''}${hv?.serit || ''}
     <div class="vbtns vs2-alt">${c.waves ? `<span class="vs2-dl">${c.waves.length > 1 ? 'Dalgalar' : 'Düşman'}</span><div class="vs2-wvs">${c.waves.map(waveCard).join('')}</div>` : gnm ? gnm.replace('gnm-serit vs2-gnm', 'gnm-serit vs2-gnm alt') : '<span class="sp"></span>'}
       ${krAlt ? '<button class="btn vs2-kr vs2-kr2" data-a="vsForm">Karakter</button>' : ''}<button class="btn red big vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Başla'}${c.energy ? ` ${ri('energy', '#fff')} ${c.energy}` : ''}</button>${hv?.btn || ''}</div>`;
@@ -361,9 +369,29 @@ const MODE_VS = {
   banner: () => ({ title: 'Sancak Savaşı', rules: ['3 raunt = 3 kontrol noktası', 'Her nokta en fazla 80 hamle; sürede ortalama kalan can oranı belirler', 'Rauntlar arası taraf yenilenir', '2 nokta: zafer'], unknown: `${FACTIONS[S.faction === 'ocak' ? 'sancak' : 'ocak'].name} savaşçıları.` }),
   clanboss: () => { const H = HUNT_DIFF[huntDiffOf(S, now())]; return { title: `Oba Avı · Tepegöz${H === HUNT_DIFF[0] ? '' : ` (${H.name})`}`, waves: [[{ mob: 'tepegoz', name: 'Tepegöz', lvl: S.lvl }]], rules: ['60 tur boyunca hasar ver', `Hasarın %${H.credit}'i klana yazılır`, 'Günde 1 hak'], back: 'clan' }; },
 };
+// Bunlar seçilebilir havuzlar. Gerçek düşmanlar sefer başlayınca belirlenir.
+const avciAralik = ['1–3', '4–5', '6–10'];
 function avciChoices(route) {
-  const ranges=['1–3','4–5','6–10'];
-  return `<div class="hint avci-rota" style="text-align:left"><b>Av rotası</b>${ranges.map((r,i)=>`<div><b>${r}. dalgalar</b> ${[0,1].map(j=>{const list=avciPreview(S.lvl,i,j);return `<button class="btn sm ${route[i]===j?'on':''}" aria-pressed="${route[i]===j}" data-a="avciRoute" data-phase="${i}" data-branch="${j}" title="${esc(list.map(x=>x.name).join(', '))}">İz ${j+1}: ${esc(list.slice(0,2).map(x=>x.name).join(', '))}${list.length>2?` +${list.length-2}`:''}${route[i]===j?' ✓':''}</button>`;}).join(' ')}</div>`).join('')}<small>Seçilen havuzdan karşılaşmalar kurulur. Son dalgada seçilen av izinden bir Av Kaptanı çıkar; ödül bütçesi değişmez. Usta seferi kapalı.</small></div>`;
+  return `<section class="hunt-trails"><h3>Av rotası</h3>${avciAralik.map((r,i) =>
+    `<div class="hunt-step"><b>${r}<small>Dalga</small></b>${[0,1].map(j => {
+      const info = avciPreviewV3(S.lvl, i, j), list = info.mobs, pick = route[i] === j;
+      // Aynı havuz birden çok evrede kullanılabilir. İki örneği daima kendi havuzundan göster.
+      const k = list.length ? (i * 2) % list.length : 0;
+      const examples = list.slice(k).concat(list.slice(0,k)).slice(0,2);
+      const names = esc(list.map(x => x.name).join(', '));
+      return `<button class="${info.tier}" data-a="avciRoute" data-phase="${i}" data-branch="${j}" aria-pressed="${pick}"
+        aria-label="${r}. dalga, İz ${j + 1}, ${info.label}: ${names}" title="${info.label} · ${names}">
+        ${list.length ? mobImg(examples[0].id, true, 'trail-art') : ''}
+        <span><b>İz ${j+1}${pick ? ' ✓' : ''}</b>${info.deep ? `<strong>${info.badge}</strong>` : esc(examples.map(x=>x.name).join(', ')) + (list.length>2 ? ' +' + (list.length-2) : '')}</span>
+      </button>`;
+    }).join('')}</div>`).join('')}</section>`;
+}
+function avciDetails(c) {
+  return `<p>${c.unknown}</p>${avciAralik.map((r,i) => {
+    const j = c.args.route[i], info = avciPreviewV3(S.lvl,i,j);
+    return `<p><b>${r}. dalga · İz ${j+1} · ${info.label}</b><br>${esc(info.mobs.map(x=>x.name).join(', '))}</p>
+      ${i === 2 ? `<p>${info.rewardNote}</p>` : ''}`;
+  }).join('')}<p>Seçilen havuzdan karşılaşmalar kurulur. Son dalgada seçilen av izinden bir Av Kaptanı çıkar.</p>`;
 }
 ACT.avciRoute = d => { if(VS?.args?.mode!=='well')return;const i=+d.phase,j=+d.branch;if(![0,1,2].includes(i)||![0,1].includes(j))return;VS.args.route[i]=j;redraw(); };
 // O-9 (G2): zindan kipi VS ekranında da "Olası Ganimet" şeridi (codex.dungeon; anahtar ui-zindan.js zGanimet ile aynı → önbellek ortak).
