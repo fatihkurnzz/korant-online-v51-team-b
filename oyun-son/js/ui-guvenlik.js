@@ -25,6 +25,8 @@ function mount() {
   root = document.createElement('div');
   root.id = 'gvlock';
   root.setAttribute('role', 'alertdialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-labelledby', 'gv-title');
   (document.getElementById('game') || document.body).appendChild(root);
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-gv]');
@@ -63,7 +65,10 @@ function body(L) {
 function draw(L) {
   const B = body(L), el = mount();
   el.className = `gv-${L.kind}${L.perm ? ' gv-perm' : ''}`;
-  el.innerHTML = `<div class="gv-panel"><div class="gv-art">${B.art}</div><div class="gv-main"><h2>${B.title}</h2><div class="gv-in">${B.html}</div></div></div>`;
+  const status = L.kind === 'session' ? 'Oturum kilidi' : L.kind === 'stale' ? 'Yeni sürüm' : 'Erişim kapalı';
+  el.innerHTML = `<div class="gv-panel notice-card">
+    <div class="notice-head"><div class="gv-art">${B.art}</div><h2 id="gv-title">${B.title}</h2><span>${status}</span></div>
+    <div class="gv-in">${B.html}</div></div>`;
 }
 const note = t => { const n = document.getElementById('gvnote'); if (n) n.textContent = t; };
 // Yasak sürüyor mu: süre dolunca, dakikada bir (yönetici erken kaldırmış olabilir) ve düğmeyle sorulur

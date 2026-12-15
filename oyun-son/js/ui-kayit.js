@@ -15,11 +15,12 @@ export function kayitKarti() {
     let onay = 0, not = '';
     const ciz = () => {
       const guvende = S.anahtar !== K_WORLD;
-      el.innerHTML = `<div class="kk-kutu">
-        <h2 id="kk-bas">Kayıt okunamadı</h2>
+      el.innerHTML = `<div class="kk-kutu notice-card">
+        <div class="notice-head"><h2 id="kk-bas">Kayıt kurtarma</h2><span>Kayıt okunamadı</span></div>
         <p>${NEDEN[S.neden] || NEDEN.bozuk}</p>
         <p class="kk-alt">${guvende ? 'Eski verin silinmedi; ayrı bir yedek olarak bu cihazda saklandı.' : 'Cihazda yer olmadığı için ayrı yedek alınamadı; eski verin hâlâ asıl kayıtta duruyor. Önce dışa aktar.'}</p>
-        ${not ? `<p class="kk-not">${not}</p>` : ''}
+        <div class="notice-line"><span>Son yedek</span><b>${S.yedek ? 'Yüklenebilir' : 'Bulunamadı'}</b></div>
+        ${not ? `<p class="kk-not" role="status">${not}</p>` : ''}
         <div class="kk-btn">
           <button type="button" class="btn" data-k="tekrar">Yeniden dene</button>
           ${S.yedek ? '<button type="button" class="btn" data-k="yedek">Son yedekten yükle</button>' : ''}
@@ -57,5 +58,29 @@ export function kayitKarti() {
 let uyarildi = false;
 window.addEventListener('dd-kayit-yazilamadi', () => {
   if (uyarildi) return; uyarildi = true;
-  import('./ui-core.js').then(C => C.toast('Kayıt yazılamadı: cihazda yer kalmadı. İlerlemen kaybolmasın diye tarayıcıda yer aç.')).catch(() => {});
+  // Yalnız son başarılı kaydı indir. Bellekteki son hamlenin kaydedildiğini varsayma.
+  const dlg = document.createElement('dialog');
+  dlg.id = 'save-warning';
+  dlg.setAttribute('aria-labelledby', 'save-title');
+  dlg.innerHTML = `<div class="notice-card">
+    <div class="notice-head"><h2 id="save-title">Kayıt yazılamadı</h2><span>Depolama dolu</span></div>
+    <p>Bu cihazda yer aç. Son değişikliklerin kaydedilmemiş olabilir. Tarayıcının site verilerini silersen yerel kaydını kaybedebilirsin.</p>
+    <div class="notice-line"><span>Kayıt yeri</span><b>Bu cihaz</b></div>
+    <div class="notice-actions">
+     ${kayitHam(K_WORLD) ? '<button type="button" data-download>Son kaydı indir</button>' : ''}
+     <button type="button" data-close>Anladım</button>
+    </div>
+    <p role="status">Yer açana kadar oyunu kapatma.</p>
+  </div>`;
+  dlg.querySelector('[data-close]').onclick = () => dlg.close();
+  const download = dlg.querySelector('[data-download]');
+  if (download) download.onclick = () => {
+    const data = kayitHam(K_WORLD);
+    dlg.querySelector('[role=status]').textContent = data && indir('korant-kayit.json', data)
+      ? 'Son başarılı kaydın indirilmesi istendi. Kaydedilemeyen değişiklikler dosyada bulunmaz.'
+      : 'İndirme başlatılamadı. Oyunu kapatmadan cihazda yer aç.';
+  };
+  dlg.onclose = () => dlg.remove();
+  document.body.appendChild(dlg);
+  dlg.showModal();
 });

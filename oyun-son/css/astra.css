@@ -1272,3 +1272,105 @@ html:not(.r4-astra) .kf-explorer {display:none}
   html body #game #win.full:has(.wardrobe,.talents,.specialization)>.frame>header h2 {max-width:26%!important;font-size:max(14px,1.6cqw)!important;top:50%!important;padding:0 .7em!important}
  }
 }
+
+/* Y01 • Kayıt ve oturum durumu. Düğmeler ve metinler gerçek durumdan gelir. */
+@layer astra {
+ #game #gvlock,#game #kayit-kurtar.arrival-recovery,dialog#save-warning[open] {
+  --city:url(../sahneler/k03.webp);--ink:#130e0c;--edge:#b98e4c;
+  display:grid!important;place-items:center!important;container:notice / size;
+  isolation:isolate;box-sizing:border-box;overflow:hidden;padding:0!important;
+  color:#f5e7d2;background:linear-gradient(#040409a6,#060409b5),var(--city) center/cover!important
+ }
+ html[data-faction=ocak] #game #gvlock {--city:url(../sahneler/k04.webp)}
+ #game #gvlock,#game #kayit-kurtar.arrival-recovery {
+  position:absolute!important;inset:0!important;z-index:2147483647!important
+ }
+ #game #kayit-kurtar.arrival-recovery {--ink:#0f1422}
+ #game :is(#kayit-kurtar,#gvlock)::before,#game #gvlock::after {content:none!important}
+ dialog#save-warning[open] {
+  position:fixed;inset:0;margin:0;border:0;width:100%;height:100%;
+  max-width:none;max-height:none;background:transparent!important
+ }
+ dialog#save-warning::backdrop {background:#03050ab0}
+ :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card {
+  --n:max(11px,min(1.02cqw,2.25cqh));
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start!important;
+  position:relative;box-sizing:border-box;min-height:0!important;height:auto!important;
+  width:min(93cqw,max(508px,47.5cqw))!important;max-width:calc(100cqw - var(--sal,0px) - var(--sar,0px) - 12px)!important;
+  max-height:calc(100cqh - var(--sat,0px) - var(--sab,0px) - 18px)!important;
+  overflow:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;
+  gap:.72em!important;padding:0 1.68em 1.26em!important;border:2px ridge var(--edge)!important;
+  border-radius:.52em!important;background:linear-gradient(120deg,#ffffff06,#0002),var(--ink)!important;
+  box-shadow:0 0 0 3px #100b08,0 1em 3em #000b,inset 0 0 0 3px #2c1c13!important;
+  text-align:left!important;font:400 var(--n)/1.4 "K11 Sans",Arial,sans-serif!important;
+  color:#f2e8d6;letter-spacing:normal!important;animation:none!important;transform:none!important
+ }
+ .notice-card .notice-head {
+  display:flex;align-items:center;gap:.9em;min-height:3.85em;
+  padding:.35em 1em;margin:0 -1.62em .25em;border-bottom:1px solid var(--edge);
+  background:linear-gradient(#332418,#0e0908);box-shadow:inset 0 -3px 4px #0006
+ }
+ #game #gvlock .notice-head .gv-art,.notice-head .gv-art svg {
+  display:grid!important;place-items:center;flex:none;width:2.4em!important;height:2.4em!important;
+  box-shadow:none!important;border:none!important;background:none!important;animation:none!important
+ }
+ .notice-head:not(:has(.gv-art))::before {
+  content:"";width:1.45em;height:1.45em;flex:none;rotate:45deg;
+  background:linear-gradient(135deg,#5e3c1a,#efc275 50%,#643f16);
+  box-shadow:0 0 0 2px #160e08,inset 0 0 0 .22em #c1914c,inset 0 0 0 .37em #3d2615
+ }
+ :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-head h2 {
+  flex:1;min-width:0;width:auto!important;margin:0!important;text-align:left!important;
+  color:#ffe09b!important;letter-spacing:.015em;text-transform:uppercase;
+  font:700 1.38em/1.07 "Source Serif 4",Georgia,serif!important
+ }
+ .notice-head>span {
+  padding:.22em .62em;max-width:31%;border:1px solid #bb925a;border-radius:.24em;
+  text-align:center;background:#67221c;color:#ffe2ac;font-weight:600;font-size:max(11px,.81em)
+ }
+ #gvlock.gv-session .notice-head>span {background:#55350e}
+ #gvlock.gv-stale .notice-head>span {background:#1e4427}
+ #game #gvlock .gv-in {display:grid;gap:.8em;overflow:visible!important;max-height:none!important;font:inherit!important}
+ :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card p {
+  text-align:left!important;margin:0!important;color:inherit!important;
+  font:inherit!important;overflow-wrap:anywhere;letter-spacing:normal!important
+ }
+ .notice-card :is(.gv-row,.notice-line,.gv-sub) {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.32em;
+  padding:.66em;border:1px solid #936f423f;border-radius:.3em;background:#04040599
+ }
+ .notice-card .gv-sub {display:block}
+ .notice-card :is(.kk-btn,.notice-actions,.gv-btns) {
+  display:flex!important;align-items:center;flex-wrap:wrap!important;gap:.66em!important;
+  margin:.6em 0 0!important;justify-content:flex-start!important
+ }
+ :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card button {
+  box-sizing:border-box!important;min-height:44px!important;min-width:max(44px,8em)!important;
+  max-width:100%!important;width:auto!important;height:auto!important;white-space:normal!important;
+  padding:.73em 1.18em!important;border:1px solid #bc925c!important;border-radius:.35em!important;
+  background:linear-gradient(#393531,#181614)!important;color:#fff2db!important;
+  font:700 max(11px,var(--n))/1.15 "K11 Sans",Arial,sans-serif!important;
+  box-shadow:inset 0 0 0 2px #100c0a73,0 2px 4px #0009!important;touch-action:manipulation
+ }
+ #game #kayit-kurtar .notice-card [data-k=tekrar],dialog#save-warning .notice-card [data-download] {
+  background:linear-gradient(#a36b21,#67410f)!important
+ }
+ #game #kayit-kurtar .notice-card [data-k=yedek] {background:linear-gradient(#32578a,#142a49)!important}
+ #game :is(#kayit-kurtar,#gvlock) .notice-card button.red {background:linear-gradient(#912b22,#4e100d)!important}
+ .notice-card button:focus-visible {outline:2px solid #ffda89;outline-offset:2px}
+ .notice-card button:active {filter:brightness(1.24)}
+ @container notice (height < 430px) {
+  :is(#game #kayit-kurtar,#game #gvlock,dialog#save-warning) .notice-card {gap:.48em!important;padding-bottom:.8em!important}
+  .notice-card .notice-head {min-height:2.7em}
+ }
+}
+@layer astra {
+ #game #gvlock .notice-card .gv-in {
+  background:none!important;box-shadow:none!important;border:0!important;padding:0!important;
+  color:#f2e8d6!important;text-shadow:0 1px 2px #000!important
+ }
+ #game #gvlock .notice-card .gv-in .gv-sub {background:#090705!important;color:#ffedcb!important}
+ #game #gvlock .notice-card .gv-in .gv-btns {background:none!important;box-shadow:none!important}
+ :is(#game #gvlock,#game #kayit-kurtar) .notice-card button.btn::before,
+ :is(#game #gvlock,#game #kayit-kurtar) .notice-card button.btn::after {content:none!important;display:none!important}
+}
