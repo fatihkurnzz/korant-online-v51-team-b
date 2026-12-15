@@ -93,9 +93,6 @@
 
 /* Avlu, gerçek sefer sonucunun arkasında. Başlık ve ödül listesi ayrı katmanlarda. */
 @layer astra {
- html.r4-sonuc #game #modal:has(> .stage-summary.zafer):not([hidden]) {
-  background:var(--zafer-avlu) center/cover no-repeat #2a211b!important;backdrop-filter:none!important
- }
  #game #modal .box.stage-summary.zafer {
   --txt:clamp(11px,min(.015 * var(--w),.029 * var(--h)),26px);
   --rim:clamp(7px,calc(.016 * var(--h)),27px);
@@ -157,9 +154,20 @@
   --gold:#b49150;
   position:absolute!important;inset:0!important;z-index:100!important;display:grid!important;
   grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;box-sizing:border-box;
-  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px);background:#0807098c;
+  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px);background:#08070920;
   color:#eee3cd;font:500 var(--body)/1.22 "Source Sans 3",Arial,sans-serif
  }
+ /* Döküm açıkken arkadaki gerçek sonuç okunaklılığını geri plana çeker. */
+ #game #modal:has(>.battle-sheet)>.p25r[inert] {filter:brightness(.49)!important}
+ html.r4-sonuc #game #modal:has(>.stage-summary):not([hidden]) {
+  isolation:isolate;background:#17141a!important;backdrop-filter:none!important
+ }
+ html.r4-sonuc #game #modal:has(>.stage-summary):not([hidden])::before {
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;background:var(--zafer-avlu) center/cover no-repeat!important
+ }
+ html.r4-sonuc #game #modal:has(>.stage-summary.yenilgi)::before {filter:grayscale(.92) brightness(.64)!important}
+ html.r4-sonuc #game #modal:has(>.stage-summary):has(>.battle-sheet)::before {filter:brightness(.44) saturate(.68)!important}
  #game #modal .battle-sheet .battle-paper {
   display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);box-sizing:border-box;position:relative;isolation:isolate;
   width:min(96%,max(720px,calc(.725 * var(--sheet-w))));height:min(95%,max(315px,calc(.712 * var(--sheet-h))));
