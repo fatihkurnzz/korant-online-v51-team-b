@@ -97,3 +97,19 @@
   #game #win.full #page .bulletin .pa-empty .pa-eart {width:40px!important;height:40px!important}
  }
 }
+
+@layer astra {
+ html.r4-kit #game #win.full #page .bulletin :is(.pa-news,.pa-nrow,.row) {
+  border-image:var(--r-nb3_list) 12.5% 6.25% fill / 8px stretch!important
+ }
+ html.r4-kit #game #win.full #page .bulletin :is(.pa-news,.pa-nrow).new {
+  border-image-source:var(--r-nb3_unread)!important
+ }
+ html.r4-kit #game #win.full #page .bulletin .pa-news:not(.pa-feed) .pa-nmd {
+  background:var(--r-nb3_news) center/contain no-repeat!important
+ }
+ html.r4-kit #game #win.full #page .bulletin .pa-news:not(.pa-feed) .pa-nmd>* {display:none}
+ html.r4-kit #game #win.full #page .bulletin .pa-band .pa-env {background-image:var(--r-nb3_read)!important}
+ html.r4-kit #game #win.full #page .bulletin:has(.pa-nrow.new) .pa-env {background-image:var(--r-nb3_new)!important}
+ html.r4-kit #game #win.full #page .bulletin .pa-empty .pa-eart {background-image:var(--r-nb3_empty_mail)!important}
+}

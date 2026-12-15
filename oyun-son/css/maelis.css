@@ -105,3 +105,17 @@
   #game .ap-item b {font-size:1em}
  }
 }
+
+/* Kragmir'in iki katmanı aynı kamera koordinatını kullanır. Tezgâh oyuncu kontrollerinin gerisindedir. */
+@layer astra {
+ html.r4-kit[data-faction=ocak] #game #win .ap-shop::before,
+ html.r4-kit[data-faction=ocak] #game #win .ap-shop::after {
+  content:"";position:absolute;inset:0;translate:none;transform:none;filter:none;clip-path:none;
+  width:100%;height:100%;aspect-ratio:auto;pointer-events:none;
+  background:var(--r-nb3_kragmir_maelis_oda) 18% bottom/cover no-repeat
+ }
+ html.r4-kit[data-faction=ocak] #game #win .ap-shop::after {
+  z-index:1;background-image:var(--r-nb3_kragmir_maelis_tezgah)
+ }
+ html.r4-kit[data-faction=ocak] #game #win .ap-counter {position:relative;z-index:2}
+}

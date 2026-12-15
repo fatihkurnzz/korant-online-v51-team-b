@@ -1022,7 +1022,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #win .kf-explorer::before {
   content:'';position:absolute;inset:84% 16% 0;background:radial-gradient(ellipse,#110e08cc,transparent 70%)
  }
- html.r4-astra #win .kf-explorer img {
+ html.r4-astra #win .kf-explorer :is(img,canvas.hero-tone) {
   position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
   filter:drop-shadow(1px 4px 5px #1e120dbb)
  }
@@ -1442,3 +1442,5 @@ html:not(.r4-astra) .kf-explorer {display:none}
  :is(#game #gvlock,#game #kayit-kurtar) .notice-card button.btn::before,
  :is(#game #gvlock,#game #kayit-kurtar) .notice-card button.btn::after {content:none!important;display:none!important}
 }
+
+#game #page :is(.kf-explorer,.b3-onz-sahne):has(>.hero-tone)>img[data-preview] {display:none!important}

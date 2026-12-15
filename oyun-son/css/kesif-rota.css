@@ -20,7 +20,7 @@
   position:relative!important;inset:auto!important;grid-area:1/1;align-self:end;justify-self:start;
   height:35%;width:28%;margin:0 0 5% 4%;z-index:1;pointer-events:none
  }
- #game #win.full[data-scr=kesif] #page .kf-explorer img {filter:drop-shadow(0 3px 4px #160a09)}
+ #game #win.full[data-scr=kesif] #page .kf-explorer :is(img,canvas.hero-tone) {filter:drop-shadow(0 3px 4px #160a09)}
  #game #win.full[data-scr=kesif] #page .kf-explorer::before {inset:80% 4% -6%;background:radial-gradient(ellipse,#251607,transparent 70%)}
  #game #win.full[data-scr=kesif] #page .kf-panel {
   position:relative!important;inset:auto!important;grid-area:1/2!important;

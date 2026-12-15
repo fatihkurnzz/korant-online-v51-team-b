@@ -9,6 +9,7 @@ import { ACT, $, hud, win, esc, fmt, energyNow, toast, run, showModal, closeModa
 import { FACTIONS, ENERGY, FACTION_BONUS, WAR_BONUS, PREMIUM, bonusLines } from '../shared/content.js';
 import { ZONES } from '../shared/zones.js';
 import { stageOpen } from '../shared/calc.js';
+import { PV } from './ui-pvp.js';
 const zAsh = id => !stageOpen(S, `${id}-1`, 0); // 20 Kas (Kül, oynanışta): oyuncunun henüz açmadığı bölge haritada küllü durur
 import {
   KINGDOM, GRANT, DECREE, TERR, WEATHER, PHASES, phaseOf, clockOf, weatherAt, forecast, zoneBonusText, zoneBonusFor, zoneOwnerFor, HOUR, DAY,
@@ -114,6 +115,7 @@ function activeBonuses() {
   return out;
 }
 ACT.worldInfo = () => {
+  const onMap = !win.hidden && win.querySelector(".atlas");
   const t = now(), w = weatherAt(t), p = phaseOf(t), F = forecast(t), today = Math.floor((t + 3 * HOUR) / DAY);
   const row = b => `<div class="wrow ${b.tone}"><i class="${v15At(b.v15)}">${b.icon}</i><div><b>${b.src}</b><span>${b.text}</span></div></div>`;
   const slot = f => `<div class="wslot ${f.now ? 'now' : ''} ${f.k}"><time>${hm(f.from)}–${hm(f.to)}</time><i class="${v15At('hava-' + v15Wx(f.k, f.from))}">${WX_ICON[f.k]}</i><b>${WEATHER[f.k].name}</b><span>${WEATHER[f.k].short}</span></div>`;
@@ -124,7 +126,7 @@ ACT.worldInfo = () => {
     <div><h3>Hava tahmini <span class="mut">· herkes için aynı</span></h3>
       <div class="wfcs"><div class="wfc"><em>Bugün</em>${day(today).map(slot).join('')}</div><div class="wfc"><em>Yarın</em>${day(today + 1).map(slot).join('')}</div></div><small class="wfc-more" hidden></small>
       <p class="mut">Saat sunucu saatidir (UTC+3). Hava altı saatte bir değişir; bonusları sunucu uygular.</p></div></div>
-    <div class="mbtns"><button class="btn" data-a="diyarMap">Diyar Haritası</button><button class="btn" data-a="otag">${KINGDOM.court}</button></div></div>`, 'wx atlas-weather');
+    <div class="mbtns"><button class="btn" data-a="${onMap ? 'closeModal' : 'diyarMap'}">${onMap ? 'Haritaya dön' : 'Diyar Haritası'}</button><button class="btn" data-a="otag">${KINGDOM.court}</button></div></div>`, 'wx atlas-weather');
   wbonFit();
   wfcFit();
 };
@@ -319,23 +321,28 @@ let DIYAR_IMG = null;
 const DIYAR_URL = 'sahneler/diyar_haritasi.webp';
 // KOR-SAH-049, 2336×1752. Soldan ve üstten işaret merkezi, dokunma alanı ve yazılı şeridin genişliği.
 const ZPIN = {
-  1: [1412, 690, 452, 424, 404],
-  2: [1837, 431, 516, 440, 340],
-  3: [931, 993, 584, 490, 512],
-  4: [656, 424, 576, 470, 352],
+  1: [1412, 690, 404, 404],
+  2: [1837, 431, 430, 340],
+  3: [931, 993, 532, 512],
+  4: [656, 424, 576, 352],
 };
+// Kapı ile aynı kademeyi denetle. Kilitli işaret başka bir güzergâhı açmamalı.
+function mapTarget(z) {
+  return 'data-tab="zones" data-zone="' + z.id + '" ' + (stageOpen(S, z.id + '-1', PV.tier)
+    ? 'data-a="gate"' : 'disabled title="Bu bölgede seçili kademe henüz açılmadı"');
+}
 function mapImg(zs) {
   const W = 2336, H = 1752;
   const buttons = zs.map(z => {
     const pin = ZPIN[z.id];
     if (!pin) return '';
-    const [x,y,w,h,ribbon] = pin;
+    const [x,y,w,ribbon] = pin;
     const owner = z.owner ? fname(z.owner) : 'Sahipsiz';
     const sigil = SIGN_SVG[z.owner]?.(0,0);
     const label = esc(z.name);
     return `<button class="mpin-g${z.owner === S.faction ? ' mine' : ''}${zAsh(z.id) ? ' ash' : ''}" type="button"
-      data-a="gate" data-tab="zones" data-zone="${z.id}" aria-label="${label} · ${esc(owner)}"
-      style="--px:${100*x/W}%;--py:${100*y/H}%;--pw:${100*w/W}%;--ph:${100*h/H}%;--ribbon:${100*ribbon/W}cqw;--owner:${fcol(z.owner)}">
+      ${mapTarget(z)} aria-label="${label} · ${esc(owner)}"
+      style="--px:${100*x/W}%;--py:${100*y/H}%;--pw:${100*w/W}%;--ribbon:${100*ribbon/W}cqw;--owner:${fcol(z.owner)}">
       <svg viewBox="-14 -14 28 28" aria-hidden="true">${sigil || '<circle r="4" fill="#fff0b5"/>'}</svg>
       <span class="mlab">${label}</span></button>`;
   }).join('');
@@ -367,12 +374,12 @@ function mapHtml(M) {
   if (!M) return loading;
   const own = M.zones.filter(z => z.owner === S.faction).length;
   const zone = z => {
-    const mine = z.owner === S.faction, locked = zAsh(z.id);
+    const mine = z.owner === S.faction, locked = !stageOpen(S, z.id + '-1', PV.tier);
     return `<button type="button" class="atlas-zone${mine ? ' mine' : ''}" style="--owner:${fcol(z.owner)}"
-      data-a="gate" data-tab="zones" data-zone="${z.id}">
+      ${mapTarget(z)}>
       <b>${esc(z.name)}</b><span class="atlas-bonus">${zoneBonusText(z.id)}</span>
       <span class="atlas-owner">${z.owner ? fname(z.owner) : 'Sahipsiz'}</span>
-      ${locked ? '<span class="atlas-lock" title="Küllü · henüz açmadın" aria-label="Küllü · henüz açmadın">'+svg('lock')+'</span>' : ''}
+      ${locked ? '<span class="atlas-lock" aria-label="Seçili kademe kilitli">'+svg('lock')+'</span>' : ''}
     </button>`;
   };
   return `<section class="atlas">

@@ -126,3 +126,15 @@
   html #game #modal .realm-menu footer {gap:1.19cqw}
  }
 }
+
+/* Ortak plakaların köşeleri, genişlik değiştiğinde de aynı oranda kalır. */
+@layer astra {
+ html.r4-kit #game #modal .realm-menu nav button {
+  --plaka:var(--r-nb3_menu_tile);
+  border-image:var(--plaka) 12.5% 6.25% fill / clamp(6px,1.8cqh,18px) stretch!important;
+  box-shadow:0 2px 4px #0008!important
+ }
+ html.r4-kit #game #modal .realm-menu nav button:is(:focus-visible,:active,:has(.dot)) {
+  --plaka:var(--r-nb3_menu_selected)
+ }
+}

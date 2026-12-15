@@ -566,3 +566,11 @@
   outline:2px solid var(--list-blue)!important;outline-offset:-3px!important
  }
 }
+
+@layer astra {
+ html.r4-kit #game #win.full #page .mail-empty i {background-image:var(--r-nb3_empty_mail)}
+ html.r4-kit #game #win.full #page .social-room .fr-empty::before {
+  content:"";display:block;width:100%;height:clamp(35px,11vmin,105px);
+  background:var(--r-nb3_empty_social) center/contain no-repeat
+ }
+}

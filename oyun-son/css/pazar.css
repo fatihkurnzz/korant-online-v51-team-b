@@ -150,3 +150,10 @@
  }
  html #game #win #page .trade-house .listing-detail [data-a=marketSell] {background:linear-gradient(#815226,#42240f)!important}
 }
+
+@layer astra {
+ html.r4-kit #game #win #page .trade-house .pz-empty::before {
+  content:"";display:block;height:clamp(42px,13vmin,115px);margin-bottom:.6em;
+  background:var(--r-nb3_empty_market) center/contain no-repeat
+ }
+}

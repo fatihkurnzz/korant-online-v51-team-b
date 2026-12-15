@@ -269,7 +269,7 @@ function cal7Html() {
     const state = i < n ? 'Alındı' : i === n ? `${clockText(nextDayAt(t) - t)} sonra` : 'Bekliyor';
     const label = `${i + 1}. Gün${last ? ' · Büyük Ödül' : ''}`;
     const detail = drops.map(dropFull).join(', ');
-    return `<article class="gift-day ${i < n ? 'got' : active ? 'now' : ''}${last ? ' finale' : ''}">
+    return `<article style="--gift:var(--r-nb3_gift_${i < n ? 'taken' : i + 1})" class="gift-day ${i < n ? 'got' : active ? 'now' : ''}${last ? ' finale' : ''}">
       <button data-a="calInfo" data-k="n7" data-i="${i}" aria-pressed="false" aria-label="${esc(label + ' · ' + detail + ' · ' + (active ? 'Alınabilir' : state))}">
         <b>${label}</b><span class="gift-set">${drops.map(d => dropMini(d, last)).join('')}</span>
       </button>

@@ -357,6 +357,9 @@ const NEW = {}, NEW_URL = {};
 let NEWP = null; // P26 O15: paketler ilk simge isteğinde iner (açılışta değil)
 export const newPngKey = b => { b = String(b); if (NEW[b]) return b; if (!NEWP) loadNewPng(); const k = pngKey(b); return NEW[k] ? k : null; };
 export const newPngUrl = b => {
+  // Kullanıcı teslimi yalnızca bire bir eşleşen tabanlar içindir.
+  const art = r4Url('kit:nb3_' + String(b).replaceAll(':', '_'));
+  if (art) return art;
   const r4 = r4Url('esya:' + b); if (r4) return r4; // REV04: yalnız TAM kimlik (varyant tabanın yeni grafiğini almaz); paket hazır değilse eski
   const k = newPngKey(b); if (!k) return null; if (NEW_URL[k]) return NEW_URL[k];
   const s = NEW[k];

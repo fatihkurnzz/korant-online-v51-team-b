@@ -59,19 +59,23 @@ export const KEYS = Object.keys(KAR);
 
 // Aynı kahramanı Profil ve Karakter'de, şeffaf kenarlar hariç aynı oranla çerçevele.
 // Profil açılırken paket gecikirse eski gövdeyi veya başka halkın resmini gösterme.
-export function tamBoyFigur(race, cls, gender, label) {
+export function tamBoyFigur(race, cls, gender, label, paint) {
   const k = sprKey(race, cls, gender);
   const key = 'kahraman:' + k;
   const src = r4Url(key);
   const [x,y,right,bottom] = BOX4[k] || [0,0,512,768];
   const style = `--sw:${right-x};--sh:${bottom-y};--sx:${-100*x/512}%;--sy:${-100*y/768}%`;
-  if (!src) queueMicrotask(async () => {
+  if (!src || paint) queueMicrotask(async () => {
     const views = document.querySelectorAll(`figure[data-sprite-key="${k}"]`);
     if (!views.length) return;
-    const url = await r4Hazir(key).catch(() => '');
+    const url = src || await r4Hazir(key).catch(() => '');
     for (const view of views) {
       if (!view.isConnected) continue;
-      if (url && url === r4Url(key)) view.querySelector('img').src = url;
+      if (url && url === r4Url(key)) {
+        const im = view.querySelector('img');
+        if (im.getAttribute('src') !== url) im.src = url;
+        paint?.(im);
+      }
       else view.querySelector('[role=status]').textContent = 'Görsel yüklenemedi';
     }
   });

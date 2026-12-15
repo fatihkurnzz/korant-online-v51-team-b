@@ -3,7 +3,7 @@
 import { S } from './api.js';
 import { ACT, esc, fmt, pct, toast, doAct, redraw, showModal, closeModal, ico, slotIco } from './ui-core.js';
 import { ri } from './icons.js';
-import { tamBoyFigur } from './karakter-png.js';
+import { dressedFigure } from './kahraman-renk.js';
 import { invGrid, itemCard, sortItems, cmpWith, confirmItemRemoval, selectInventoryCell } from './ui-envanter.js';
 import { CLASSES, STATS, STAT_KEYS, BAG_LIMIT, FACTIONS } from '../shared/content.js';
 import { SLOTS, itemBase, itemName, sellPrice, dustYield, GRADES, gradeOf } from '../shared/items.js';
@@ -33,7 +33,7 @@ export function kxView(hid) {
   const F = FACTIONS[S.faction] || {}, P = pathOf(h), free = statPointsFree(S, hid), T = statTotals(S, hid), eq = equippedIds(S);
   const head = `<div class="ward-id"><span>Seviye ${S.lvl}</span><span>${esc(C.name)}</span><b translate="no">${esc(S.name)}</b></div>`;
   const gender = S.char?.look?.gender ?? S.char?.gender;
-  const body = tamBoyFigur(S.char?.race || S.faction, cls, gender, esc(C.name));
+  const body = dressedFigure(S.char?.race || S.faction, cls, gender, esc(C.name), S.char?.look || S.char);
   const trees = treeOf(cls).map(t => `<span class="${P && PATHS[P]?.tree === t.key ? 'on' : ''}">${esc(t.name)}</span>`).join('');
   const hero = `<div class="ward-stage">
     <div class="gear-column">${SL.map(s => slotBtn(h,s)).join('')}</div>

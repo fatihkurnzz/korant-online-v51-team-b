@@ -148,7 +148,8 @@
   height:min(var(--figure-height),calc(var(--figure-width) * var(--sh) / var(--sw)))!important;
   max-width:none!important;max-height:none!important;filter:drop-shadow(0 4px 4px #050402aa)
  }
- #game figure[data-sprite-key] img {
+ #game figure[data-sprite-key]:has(canvas.hero-tone) img {visibility:hidden}
+ #game figure[data-sprite-key] :is(img,canvas.hero-tone) {
   position:absolute!important;inset:0 auto auto 0!important;max-width:none!important;max-height:none!important;
   width:calc(51200% / var(--sw))!important;height:auto!important;aspect-ratio:2/3;object-fit:contain!important;
   translate:var(--sx) var(--sy);transform:none!important
@@ -396,5 +397,12 @@
  }
  html body #game #win.full #page .ivg>button.ivc:focus-visible {
   outline:2px solid #fff9d2!important;outline-offset:-4px
+ }
+}
+
+@layer astra {
+ html.r4-kit #game #win .ico.empty:has(.socket-art) {opacity:1!important;filter:none!important}
+ html.r4-kit #game #win .ico.empty .socket-art {
+  width:90%!important;height:90%!important;object-fit:contain;filter:brightness(1.48) drop-shadow(0 1px 1px #000)!important;opacity:.86!important
  }
 }

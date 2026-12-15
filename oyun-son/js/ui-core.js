@@ -1,6 +1,7 @@
 // Arayüz çekirdeği: ortak yardımcılar, tıklama yönlendirme, pencere ve modal sistemi, eşya/portre parçaları.
 // Arayüz kural hesaplamaz: gösterim için shared/ tablolarını okur, her değişikliği api.act ile sunucuya sorar.
 import { heroBust } from './astra.js';
+import { r4Url } from './rev04.js';
 import { rankName } from '../shared/rutbe.js';
 import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js (DOSYA_SINIRI.md)
 import { S, act, now } from './api.js';
@@ -125,9 +126,12 @@ export const lockNote = key => `Seviye ${UNLOCK[key]} olunca açılır.`;
 export const SLOT_ICON = { wr: 'sword', wl: 'shield', helm: 'helm', chest: 'chest', legs: 'legs', gloves: 'gloves', boots: 'boots', ear1: 'ear', ear2: 'ear', neck: 'neck', ring1: 'ring', ring2: 'ring', belt: 'belt' };
 // Eşya karesi: ikon tabana göre (item-icons.js), çerçeve ve zemin kaliteye göre; eşsizde parıltı, +7 ve +9'da hale (index.html)
 export const ico = (it, cls = '') => { const B = itemBase(it.b); it = { ...it, g: gradeOf(it.b, it.g) }; return `<span class="ico it g${it.g} ${cls}${it.r ? ' rf' : ''}${B.unique ? ' uq' : ''}${plusCls(it.p)}"><span class="ig">${itemIcon(it.b) || svg(B.icon)}</span>${it.p ? `<em>+${it.p}</em>` : ''}</span>`; };
-// Boş yuva ikonu: o yuvaya takılan en sade eşyanın silüeti
-const SLOT_BASE = { wr: 'w:sword:0', wl: 'w:shield:3', helm: 'a:warrior:0:helm', chest: 'a:warrior:4:chest', legs: 'a:rogue:0:legs', gloves: 'a:mage:0:gloves', boots: 'a:rogue:0:boots', ear1: 'j:ear:0', ear2: 'j:ear:0', neck: 'j:neck:0', ring1: 'j:ring:0', ring2: 'j:ring:0', belt: 'j:belt:0' };
-export const slotIco = s => `<span class="ico empty">${itemIcon(SLOT_BASE[s]) || svg(SLOT_ICON[s])}</span>`;
+// İki küpe ve iki yüzük için aynı boş yuva resmi kullanılır.
+export function slotIco(s) {
+  const key = s === 'wr' ? 'hand_main' : s === 'wl' ? 'hand_off' : s.replace(/[12]$/, '');
+  const url = r4Url('kit:nb3_bos_' + key);
+  return `<span class="ico empty">${url ? `<img class="gi socket-art" alt="" draggable="false" src="${url}">` : svg(SLOT_ICON[s])}</span>`;
+}
 // Satır başı ikonları: yuvarlak madalyon (bina, mod, görev) ve kaynak karesi (taş, toz, muska…)
 export const med = (kind, cls = '', badge = '') => `<span class="med ${cls}">${svg(kind)}${badge === '' ? '' : `<em>${badge}</em>`}</span>`; // badge: köşe sayısı (ör. verilen nitelik puanı)
 export const resTile = (kind, cls = '') => `<span class="ico rs ${cls}" style="--gc:${RES_COLOR[kind] || '#e7c75a'}">${svg(kind)}</span>`;

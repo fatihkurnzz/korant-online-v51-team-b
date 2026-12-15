@@ -1,7 +1,8 @@
 // 512 × 768 sınıf çizimleri. Gözler ve renk bölgeleri başın çevresindeki
 // yerel koordinatlarda. Saydamlığı ve boyalı ışık-gölge ayrımını koru.
+import { r4Url } from './rev04.js';
 import { lookDefault } from '../shared/gorunus.js';
-import { sprKey, sprYeni } from './karakter-png.js';
+import { sprKey, sprUrl, sprYeni, tamBoyFigur } from './karakter-png.js';
 
 const ox = 180, oy = 32;
 const areas = {
@@ -57,6 +58,70 @@ const clamp = t => Math.max(0,Math.min(1,t));
 function shade(tone, light, mid) {
   return light<mid ? tone*light/mid : tone+(255-tone)*(light-mid)/(255-mid);
 }
+// 128 birimlik saç ekleri göz çizgisinden, sakallar ağız merkezinden hizalanır.
+// Her satırda merkez, yükseklik, genişlik ve düşey ölçek var.
+const strands = [
+  null, [65,90,103,.99], [64,89,106,1.04], [58,66,150,1.03],
+  [50,66,160,1.06], [60,67,175,1.02], [62,72,164,1.04],
+  [64,74,164,1.04], [57,66,173,1.04], [62,76,131,1.07]
+];
+const facial = [
+  null, [64,65,95,1], [64,65,95,1], [64,62,94,1],
+  [64,49,69,1], [64,61,95,1], [64,24,82,1]
+];
+const layers = new Map();
+function layer(type, id) {
+  if (!id) return null;
+  const source = r4Url('kit:nb3_' + type + '_' + id);
+  if (!source) return null;
+  if (!layers.has(source)) {
+    const pic = new Image();
+    pic.src = source;
+    layers.set(source, pic.decode().then(() => pic).catch(() => null));
+  }
+  return layers.get(source);
+}
+if (typeof window !== 'undefined') window.addEventListener('dd-r4-geri', () => layers.clear());
+
+function addLayer(ctx, image, anchor, x, y, scale, color) {
+  if (!image || !anchor) return;
+  const [cx,cy,size,stretch] = anchor;
+  const w = scale * size, h = w * stretch;
+  const tmp = document.createElement('canvas');
+  tmp.width = Math.round(w * 1.5);
+  tmp.height = Math.round(h * 1.5);
+  const c = tmp.getContext('2d');
+  if (!c) return;
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(image,0,0,tmp.width,tmp.height);
+  const pixels = c.getImageData(0,0,tmp.width,tmp.height), p = pixels.data;
+  for (let i=0; i<p.length; i+=4) {
+    if (!p[i+3]) continue;
+    const light = .27*p[i]+.62*p[i+1]+.11*p[i+2];
+    for (let channel=0;channel<3;channel++) p[i+channel] = shade(color[channel],light,85);
+  }
+  c.putImageData(pixels,0,0);
+  ctx.drawImage(tmp,x-w*cx/128,y-h*cy/128,w,h);
+}
+
+// Keşif ve ayarlar küçük önizlemelerde de kayıttaki renk ve ekleri izler.
+export function playerPreview(player, place) {
+  const char = player?.char;
+  if (!char) return '';
+  const race = char.race || player.faction, gender = char.look?.gender ?? char.gender;
+  const src = sprUrl(race, char.cls, gender);
+  if (!src) return '';
+  queueMicrotask(() => {
+    const im = document.querySelector('#page [data-preview="' + place + '"]');
+    if (im?.getAttribute('src') === src) paintLook(im,race,char.cls,gender,char.look || char);
+  });
+  return `<img data-preview="${place}" src="${src}" alt="" draggable="false">`;
+}
+
+export function dressedFigure(race, cls, gender, label, look) {
+  return tamBoyFigur(race, cls, gender, label, look && (im => paintLook(im,race,cls,gender,look)));
+}
+
 const pending = new WeakMap();
 export function paintLook(im, race, cls, gender, look) {
   const token = {};
@@ -66,61 +131,103 @@ export function paintLook(im, race, cls, gender, look) {
   const base = lookDefault(race,cls,gender);
   const dye = k => look?.[k] !== base[k] && rgb(look?.[k]);
   const hair = dye('hairColor'), skin = dye('skin'), eyes = dye('eyeColor');
-  if (!(hair || skin || eyes) || !sprYeni(race,cls,gender)) return;
+  if (!sprYeni(race,cls,gender)) return;
+  // İki suikastçının kapüşonu saçın üstünde kalır.
+  const cut = cls === 'rogue' && gender === 'm' ? 0 : look?.hair || 0;
+  const chin = gender === 'm' ? look?.beard || 0 : 0;
+  const top = layer('hair',cut), bottom = layer('beard',chin);
+  if (!(hair || skin || eyes || top || bottom)) return;
+  const tone = rgb(look?.hairColor) || rgb(base.hairColor);
   const [points,locks,face] = areas[sprKey(race,cls,gender)];
-  const paint = () => {
-    if (pending.get(im) !== token || !host.isConnected || im.naturalWidth !== 512 || im.naturalHeight !== 768) return;
+  const paint = async () => {
+    const [locksImage,beardImage] = await Promise.all([top,bottom]);
+    if (pending.get(im) !== token || !sprYeni(race,cls,gender) || !host.isConnected || im.naturalWidth !== 512 || im.naturalHeight !== 768) return;
     const out = document.createElement('canvas');
     out.className = 'hero-tone';
     out.width = 512; out.height = 768;
     const ctx = out.getContext('2d',{willReadFrequently:true});
     if (!ctx) return;
-    ctx.save(); ctx.translate(ox,oy);
-    // Yumuşak geçiş yalnızca boya sınırına uygulanır. Kaynak resim filtrelenmez.
-    ctx.filter = 'blur(2.2px)';
-    if (skin && face) { ctx.fillStyle = '#0f0'; ctx.fill(new Path2D(face)); }
-    if (hair || skin) { ctx.fillStyle = '#f00'; ctx.fill(new Path2D(locks)); }
-    ctx.filter = 'blur(.6px)';
-    if (eyes || skin) for (let i=0;i<4;i+=2) {
-      ctx.fillStyle='#00f'; ctx.beginPath();
-      ctx.ellipse(points[i],points[i+1],3.3,1.95,0,0,Math.PI*2); ctx.fill();
+    const orc = race === 'ocak';
+    if (!skin && !eyes && !hair) {
+      ctx.drawImage(im,0,0);
+    } else {
+      ctx.save(); ctx.translate(ox,oy);
+      // Yumuşak geçiş yalnızca boya sınırına uygulanır. Kaynak resim filtrelenmez.
+      ctx.filter = 'blur(2.2px)';
+      if (skin && face) { ctx.fillStyle = '#0f0'; ctx.fill(new Path2D(face)); }
+      if (hair || skin) { ctx.fillStyle = '#f00'; ctx.fill(new Path2D(locks)); }
+      ctx.filter = 'blur(.6px)';
+      if (eyes || skin) for (let i=0;i<4;i+=2) {
+        ctx.fillStyle='#00f'; ctx.beginPath();
+        ctx.ellipse(points[i],points[i+1],3.3,1.95,0,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+      const st = ctx.getImageData(0,0,512,768).data;
+      ctx.clearRect(0,0,512,768); ctx.drawImage(im,0,0);
+      const pixels = ctx.getImageData(0,0,512,768), p = pixels.data;
+      const brow = cls==='rogue' && gender==='m' || orc && cls==='warrior' && gender==='m';
+      const hairMid = cls==='mage' && gender==='f' && !orc ? 168 : 132;
+      for (let i=0;i<p.length;i+=4) {
+        if (!p[i+3]) continue;
+        const r=p[i], g=p[i+1], b=p[i+2], light = .27*r+.62*g+.11*b;
+        const alpha = st[i+3]/255;
+        const hairZone = st[i]*alpha/255, eyeZone = st[i+2]*alpha/255;
+        let skinZone = st[i+1]*alpha/255;
+        if (orc) {
+          // Zeytin tonlarını sarı metalden ayır.
+          skinZone = clamp((g-.84*r)/18)*clamp((r-b-4)/20)*clamp((g-b-6)/26)*(1-hairZone-eyeZone);
+        } else {
+          skinZone *= clamp((r-b-4)/27)*clamp((light-17)/36);
+        }
+        // Kapüşon altında ve kazınmış saçta görünen kaşlara hafif renk ver.
+        const h = hair ? hairZone*(brow ? .32 : .72)*clamp((light-7)/37) : 0;
+        const e = eyes ? eyeZone*.65 : 0;
+        const s = skin ? skinZone*.93 : 0;
+        if (!(s+h+e)) continue;
+        const weight = clamp((254-light)/45);
+        for(let c=0;c<3;c++) {
+          const source = p[i+c];
+          p[i+c]+=weight*((h ? h*(shade(hair[c],light,hairMid)-source) : 0)
+            +(s ? s*(shade(skin[c],light,orc ? 134 : 177)-source) : 0)
+            +(e ? e*(shade(eyes[c],light,121)-source) : 0));
+        }
+      }
+      ctx.putImageData(pixels,0,0);
+    }
+    const [x,y,u,v] = points, mx = ox+(x+u)/2, my = oy+(y+v)/2;
+    const scale = Math.min(1.1,Math.max(.89,(u-x)/24));
+    ctx.save();
+    ctx.translate(mx,my);
+    ctx.rotate(Math.atan2(v-y,u-x));
+    if (locksImage) {
+      // Göz çevresinden geçen uzun tutamları alın ve şakaklarla sınırla.
+      ctx.save();
+      const brow = 20*scale;
+      ctx.beginPath();
+      ctx.rect(-120,-115,240,230);
+      ctx.roundRect(-brow,-6,brow*2,43,11);
+      ctx.clip('evenodd');
+      addLayer(ctx,locksImage,strands[cut],0,0,scale,tone);
+      ctx.restore();
+    }
+    if (beardImage) {
+      const mouth = orc ? (cls==='warrior' ? 30 : 24) : 25;
+      ctx.save();
+      if (orc) {
+        ctx.beginPath();
+        ctx.rect(-110,-50,220,185);
+        ctx.ellipse(0,mouth,cls==='warrior'?17:13,cls==='warrior'?9:5,0,0,Math.PI*2);
+        ctx.clip('evenodd');
+      }
+      addLayer(ctx,beardImage,facial[chin],0,mouth,scale,tone);
+      ctx.restore();
     }
     ctx.restore();
-    const st = ctx.getImageData(0,0,512,768).data;
-    ctx.clearRect(0,0,512,768); ctx.drawImage(im,0,0);
-    const pixels = ctx.getImageData(0,0,512,768), p = pixels.data;
-    const orc = race === 'ocak';
-    const brow = cls==='rogue' && gender==='m' || orc && cls==='warrior' && gender==='m';
-    const hairMid = cls==='mage' && gender==='f' && !orc ? 168 : 132;
-    for (let i=0;i<p.length;i+=4) {
-      if (!p[i+3]) continue;
-      const r=p[i], g=p[i+1], b=p[i+2], light = .27*r+.62*g+.11*b;
-      const alpha = st[i+3]/255;
-      const hairZone = st[i]*alpha/255, eyeZone = st[i+2]*alpha/255;
-      let skinZone = st[i+1]*alpha/255;
-      if (orc) {
-        // Zeytin tonlarını sarı metalden ayır.
-        skinZone = clamp((g-.84*r)/18)*clamp((r-b-4)/20)*clamp((g-b-6)/26)*(1-hairZone-eyeZone);
-      } else {
-        skinZone *= clamp((r-b-4)/27)*clamp((light-17)/36);
-      }
-      // Kapüşon altında ve kazınmış saçta görünen kaşlara hafif renk ver.
-      const h = hair ? hairZone*(brow ? .32 : .72)*clamp((light-7)/37) : 0;
-      const e = eyes ? eyeZone*.65 : 0;
-      const s = skin ? skinZone*.93 : 0;
-      if (!(s+h+e)) continue;
-      const weight = clamp((254-light)/45);
-      for(let c=0;c<3;c++) {
-        const source = p[i+c];
-        p[i+c]+=weight*((h ? h*(shade(hair[c],light,hairMid)-source) : 0)
-          +(s ? s*(shade(skin[c],light,orc ? 134 : 177)-source) : 0)
-          +(e ? e*(shade(eyes[c],light,121)-source) : 0));
-      }
-    }
-    ctx.putImageData(pixels,0,0);
+    out.dataset.hair = String(locksImage ? cut : 0);
+    out.dataset.beard = String(beardImage ? chin : 0);
     host.appendChild(out);
   };
-  if (im.complete) paint();
+  if (im.complete && im.naturalWidth) paint();
   else im.addEventListener('load',paint,{once:true});
 }
 

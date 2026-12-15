@@ -107,3 +107,28 @@
   #game #win #page .almanac .ev-row .ev-when {width:20%;min-width:5.6em}
  }
 }
+
+@layer astra {
+ html.r4-kit #game #win #page .almanac :is(.gift-day,.month-day,.ev-day) {
+  border-image:var(--r-nb3_date) 12.5% 6.25% fill / clamp(5px,1.6vmin,16px) stretch!important
+ }
+ html.r4-kit #game #win #page .almanac :is(.now,.today,[aria-pressed=true],.gift-day:has([aria-pressed=true])) {
+  border-image-source:var(--r-nb3_today)!important
+ }
+ html.r4-kit #game #win #page .almanac .gift-day.finale::before {background-image:var(--gift)}
+ html.r4-kit #game #win #page .almanac .gift-day:not(.finale) [data-a=calInfo]>b::before {
+  content:"";display:inline-block;vertical-align:middle;width:1.68em;height:1.34em;
+  margin-right:.4em;background:var(--gift) center/contain no-repeat
+ }
+ html.r4-kit #game #win #page .almanac .ev-row {
+  border-image:var(--r-nb3_list) 12.5% 6.25% fill / 9px stretch!important
+ }
+ html.r4-kit #game #win #page .almanac .ev-row.on {border-image-source:var(--r-nb3_ready)!important}
+ html.r4-kit #game #win #page .almanac .today-gift::before {
+  content:"";width:2em;height:2em;background:var(--r-nb3_streak) center/contain no-repeat
+ }
+ @media(max-height:380px),(max-width:750px){
+  html.r4-kit #game #win #page .almanac .today-gift::before {display:none}
+  html.r4-kit #game #win #page .almanac .gift-day:not(.finale) [data-a=calInfo]>b::before {height:1.1em;width:1.3em}
+ }
+}

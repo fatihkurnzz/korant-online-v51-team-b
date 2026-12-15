@@ -1,4 +1,5 @@
 import { paintLook, inspectButton, toggleInspect, inspectHero } from './kahraman-renk.js';
+import { r4Url } from './rev04.js';
 import { formYukle } from './astra.js';
 // Tek oluşturma formu. Halk, sahneyi ve izinli karakter görünümünü belirler.
 // Tam boy sınıf resmidir. Kullanıcı kararı gereği yüz seçimi yok. Kayıt için oyunun varsayılanı korunur.
@@ -175,6 +176,7 @@ function onClick(e) {
       L[d.k] = options[(Math.max(0, i) + Number(d.d) + options.length) % options.length];
       const row = b.parentElement;
       row.querySelector('.birth-seal').outerHTML = styleSeal(d.k);
+      paintLook(V.box.querySelector('#vzhero img'), CR.race, CR.cls, CR.gender, L);
       row.querySelector('b').textContent = (d.k === 'hair' ? hairName : beardName)(L[d.k]);
       row.querySelector('small').textContent = (options.indexOf(L[d.k]) + 1) + '/' + options.length;
       return;
@@ -259,6 +261,8 @@ const locks = {
   ]
 };
 function styleSeal(key) {
+  const src = r4Url('kit:nb3_' + key + '_' + CR.look[key]);
+  if (src) return `<img class="birth-seal" src="${src}" aria-hidden="true" alt="" draggable="false">`;
   const d = locks[key][CR.look[key]];
   return `<svg class="birth-seal" aria-hidden="true" viewBox="0 0 42 42">
     <defs><linearGradient id="strand-${key}" x1="0" y1="0" x2=".3" y2="1">

@@ -61,8 +61,13 @@
  #game #win .atlas-sheet img {display:block;width:100%;height:100%;pointer-events:none}
  #game #win .atlas-sheet button.mpin-g {
   position:absolute!important;left:var(--px)!important;top:var(--py)!important;
-  translate:-50% -50%;width:var(--pw)!important;height:var(--ph)!important;background:none!important;
+  translate:-50% -50%;width:max(var(--pw),91px)!important;height:clamp(46px,10cqw,140px)!important;background:none!important;
   border:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important
+ }
+ #game #win .atlas-sheet button.mpin-g[data-zone="3"] {min-width:134px!important}
+ @container sheet (width < 460px) {
+  #game #win .atlas-sheet button.mpin-g {height:44px!important}
+  #game #win .atlas-sheet button.mpin-g[data-zone="2"] {top:calc(var(--py) - 6px)!important}
  }
  #game #win .atlas-sheet .mpin-g>* {position:absolute;left:50%;translate:-50% -50%;pointer-events:none}
  #game #win .atlas-sheet .mpin-g svg {
@@ -206,4 +211,23 @@
   #game #win .atlas .atlas-zone {gap:1px;padding:1px 5px!important}
   #game #win .atlas-zone .atlas-owner {padding:.08em .3em}
  }
+}
+
+@layer astra {
+ html.r4-kit #game #win .atlas-side,html.r4-kit #game #modal .box:is(.atlas-weather,.atlas-score) {
+  background:linear-gradient(130deg,#0c0d17cb,#0b0a10e0),var(--a-panel) var(--a-derin)!important
+ }
+ html.r4-kit #game #win .atlas .atlas-zone {
+  background:linear-gradient(105deg,#121521ac,#11101945),var(--a-kart) var(--a-derin)!important;
+  box-shadow:inset 3px 0 var(--owner),inset 0 0 0 2px #0c0e14,0 0 5px #000!important
+ }
+ #game #win .atlas :is(.atlas-zone,.mpin-g):disabled {
+  cursor:default!important;opacity:1!important;filter:none!important
+ }
+ #game #win .atlas-sheet .mpin-g:disabled .mlab {color:#e0d7ca;background:#201c1c}
+ #game #win .atlas-sheet .mpin-g:disabled .mlab::before {
+  content:"";width:.58em;height:.5em;display:inline-block;vertical-align:middle;margin-right:.38em;
+  background:currentColor;border-radius:1px;box-shadow:0 -.23em 0 -.105em #201c1c,0 -.32em 0 -.07em currentColor
+ }
+ #game #win .atlas-sheet .mpin-g:enabled:is(:focus-visible,:active) svg {outline:2px solid #fff2ae;outline-offset:3px}
 }

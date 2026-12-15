@@ -225,3 +225,15 @@
   #game #win.full #page .period-row {grid-template-columns:35fr 12fr 33fr 17fr}
  }
 }
+
+@layer astra {
+ html.r4-kit #game #win.full #page .log-row {
+  border-image:var(--r-nb3_task) 12.5% 6.25% fill / 8px stretch!important;
+  padding-inline:max(10px,1em)
+ }
+ html.r4-kit #game #win.full #page .log-row.rdy {border-image-source:var(--r-nb3_ready)!important}
+ html.r4-kit #game #win.full #page .log-empty::before {
+  content:"";display:inline-block;vertical-align:middle;margin-right:.5em;width:2.6em;height:2.6em;
+  background:var(--r-nb3_empty_quest) center/contain no-repeat
+ }
+}

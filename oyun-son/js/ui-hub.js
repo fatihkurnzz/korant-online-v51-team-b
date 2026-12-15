@@ -28,7 +28,7 @@ import { CLASSES, GAME, FACTIONS, CLASS_KEYS, UNLOCK, ENERGY, QUESTS, PREMIUM, x
 import { partyUnits, partyPower, statPointsFree, skillPointsFree, itemLevel, equippedIds, ownerOf, itemOf } from '../shared/hero.js';
 import { itemBase, SLOT_KEYS, SLOTS, itemName, gradeOf, GRADES } from '../shared/items.js';
 import { partyIds, clsOf, mainId } from '../shared/roster.js';
-import { tamBoyFigur } from './karakter-png.js'; // B3: profilde boyalı tam boy portre
+import { dressedFigure } from './kahraman-renk.js'; // B3: profilde boyalı tam boy portre
 import { mineStock, mineRate, questProgress, stageOpen } from '../shared/calc.js';
 import { ZONES, MOBS, zoneStages } from '../shared/zones.js';
 import { svg, ri } from './icons.js';
@@ -744,7 +744,11 @@ const drawerSigns = {
   friendsMenu: 'M16 11a5 5 0 1 0-10 0 5 5 0 0 0 10 0ZM2 27c0-12 18-12 18 0ZM21 7a4 4 0 0 1 0 8m0 4q8 0 8 8h-5',
   realmWeather: 'M8 26a5 5 0 1 1 1-10 7 7 0 0 1 14 1 4.5 4.5 0 1 1 1 9ZM5 12a6 6 0 0 1 10-5M10 2v2M2 6l2 2M19 3l-1 2'
 };
+const drawerKit = {skill:'talent',rankMenu:'rank',friendsMenu:'friends',supportMenu:'help',rehber:'guide'};
 function drawerIcon(key) {
+  if (drawerKit[key] && document.documentElement.classList.contains('r4-kit')) {
+    return `<i class="drawer-icon" aria-hidden="true" style="--art:var(--r-nb3_menu_${drawerKit[key]})"></i>`;
+  }
   const shape = drawerSigns[key];
   return shape ? `<i class="drawer-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${shape}"/></svg></i>`
     : `<i class="drawer-icon" aria-hidden="true" style="--art:var(--a-${drawerArt[key]})"></i>`;
@@ -898,7 +902,7 @@ function realmProfile() {
     <section>
       <aside>
         <div class="ledger-stage">
-          ${tamBoyFigur(race, cls, gender, esc(CLASSES[cls].name))}
+          ${dressedFigure(race, cls, gender, esc(CLASSES[cls].name), S.char?.look || S.char)}
           <button data-a="avatarPick" title="Fotoğrafı değiştir" aria-label="Fotoğrafı değiştir">${avatarImg('lg')}<i>✎</i></button>
         </div>
         <button data-a="titlePick" title="Unvan seç"><b translate="no">${esc(S.name)}</b> · <span>${S.ach?.title ? esc(achTitle(S.ach.title)) : esc(CLASSES[cls].name)}</span> ▾</button>

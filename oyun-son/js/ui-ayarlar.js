@@ -14,7 +14,7 @@ import { replayFragman } from './ui-fragman.js';
 import { ICON_AUTHORS } from './item-icons.js';
 import { SKILL_ICON_AUTHORS } from './skill-icons.js';
 import { pageErisim } from './ui-erisim.js';
-import { sprUrl } from './karakter-png.js'; // B3: Canlı Önizleme panelindeki 2B karakter
+import { playerPreview } from './kahraman-renk.js'; // B3: Canlı Önizleme panelindeki 2B karakter
 import { AYAR, ayarla } from './p33-canli.js'; // P33: çevre animasyonları, efekt yoğunluğu, kare hızı, pil tasarrufu
 import { LANGS, LANG_KEYS, lang, setLang, savedLang, onLang, t, fmtDate, protectName, errText } from './i18n.js';
 // Dil düğmelerindeki bayraklar (emoji bayraklar her cihazda görünmediği için çizim): Türkçe → Türkiye, English → Birleşik Krallık
@@ -100,9 +100,9 @@ function pageGfx() {
   const opt = (id, name, note) => `<button class="pa-opt ${g.choice === id ? 'on' : ''}" data-a="aySetGfx" data-t="${id}" aria-pressed="${g.choice === id}"><b>${g.choice === id ? '<i class="pa-ok" aria-hidden="true">✓</i>' : ''}${name}</b><i class="pa-hr" aria-hidden="true"></i><small>${note}</small></button>`;
   // B3: Canlı Önizleme paneli (P35 Ayarlar · Grafik): etkin kademenin gerçek bütçesi (gfx.js TIERS) + oyuncunun 2B karakteri, halkının taht salonunda.
   // Yalnız görünüm; kademe seçimi ve bütçeler değişmez. Önizlemedeki gölge/ışıma/keskinlik farkı CSS'tedir (css/b3-g4.css .b3-onz).
-  const hero = S?.char && sprUrl(S.char.race || S.faction, S.char.cls, S.char.look?.gender ?? S.char.gender);
+  const hero = playerPreview(S, 'settings');
   const onz = `<aside class="b3-onz t-${g.tier}${T.post ? ' isik' : ''}${T.shadow ? ' golge' : ''}" aria-label="Canlı önizleme"><h4>Canlı Önizleme · ${TIER_NAMES[g.tier]}</h4>
-    <div class="b3-onz-sahne" style="background-image:url(interiors/${S?.faction === 'ocak' ? 'kragmir' : 'elentha'}/taht-salonu/bg.webp)">${hero ? `<i class="b3-onz-golge"></i><img src="${hero}" alt="" draggable="false">` : ''}</div>
+    <div class="b3-onz-sahne" style="background-image:url(interiors/${S?.faction === 'ocak' ? 'kragmir' : 'elentha'}/taht-salonu/bg.webp)">${hero ? `<i class="b3-onz-golge"></i>${hero}` : ''}</div>
     <div class="b3-onz-cip"><span>Çözünürlük: ×${String(T.dpr).replace('.', ',')}</span><span>Gölge: ${T.shadow ? `${T.shadow} px` : 'Zemin lekesi'}</span><span>Işıma: ${T.post ? 'Açık' : 'Kapalı'}</span><span>Efektler: ${['Kapalı', 'Sade', 'Yoğun'][T.fx] || 'Sade'}</span></div></aside>`;
   const quality = `<div class="row"><div class="grow"><b>Grafik kalitesi</b><br><span class="mut"><span>${TIER_NAMES[g.tier]}</span> · ×${String(T.dpr).replace('.', ',')}</span></div>
     <button class="btn aytog" data-a="ayPreview"><span>${g.choice === 'auto' ? 'Otomatik' : TIER_NAMES[g.tier]}</span> ›</button></div>`;
