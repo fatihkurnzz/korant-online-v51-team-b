@@ -45,7 +45,7 @@ export function kxView(hid) {
     st.fire ? row('Alev Hasarı', fmt(st.fire)) : '', st.bolt ? row('Yıldırım Hasarı', fmt(st.bolt)) : '', row('Savunma', fmt(st.def)), row('Kritik Oran', pct(st.crit)), st.critDmg ? row('Kritik Hasar', pct(st.critDmg)) : ''].join('');
   const attrs = STAT_KEYS.map(k => `<div class="ward-stat ${C.main === k ? 'main' : ''}" title="${esc(STATS[k].desc)}"><span>${STATS[k].name} <small>${RQ[k]}</small></span><b>${T[k]}</b><button class="ward-add" data-a="sp" data-k="${k}" data-n="1" ${free >= 1 ? '' : 'disabled'} aria-label="${STATS[k].name} +1">+</button></div>`).join('');
   const stats = `<section class="ward-stats">
-    <div class="ward-summary"><b>Nitelikler</b><span>Dağıtılabilir Puan: ${free}</span></div>
+    <div class="ward-summary" tabindex="-1"><b>Nitelikler</b><span role="status">Dağıtılabilir Puan: ${free}</span></div>
     <div class="ward-columns"><div>${attrs}<button data-a="statReset">${ri('list')}Sıfırla</button></div>
     <div class="ward-numbers"><div class="ward-value"><span>Savaş Gücü</span><b>${fmt(power(st))}</b></div>${base}</div></div>
     <div class="ward-path"><b>${esc(F.name || '')} · ${esc(C.name)}${P && PATHS[P] ? ' · '+esc(PATHS[P].role) : ''}</b>${trees}</div>

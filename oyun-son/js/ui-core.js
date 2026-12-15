@@ -158,17 +158,17 @@ const WALLET = { dust: ['toz', 'Örs Tozu'], charm: ['charm', 'Uğur Muskası'],
 export const lootKind = l => l.t === 'stone' ? `stone${l.g}` : l.t === 'shard' ? `shard_${l.k}` : WALLET[l.t]?.[0] || 'gift';
 export const dropIco = key => itemBase(key) ? ico({ b: key, g: itemBase(key).unique ? 2 : 0, p: 0 }, 'sm') : resTile(key === 'dust' ? 'toz' : key, 'sm');
 export const dropText = l => l.t === 'item' ? itemBase(l.b).name : l.t === 'stone' ? `${l.n}× ${STONES[l.g].name}` : l.t === 'shard' ? `${l.n}× ${SHARDS[l.k]}` : `${fmt(l.n)} ${WALLET[l.t]?.[1] || l.t}`;
-export function lootHtml(loot) {
+export function lootHtml(loot, icon = ri) {
   return loot.map(l => {
     if (l.t === 'item') return `<div class="g${l.g} li">${ico({ b: l.b, g: l.g, p: 0 }, 'sm')}<span class="gn g${l.g}">${esc(itemBase(l.b).name)}</span>${l.dusted ? `<span class="mut">→ ${l.dusted} toz</span>` : ''}</div>`;
-    if (l.t === 'stone') return `<div>${ri(lootKind(l))} ${STONES[l.g].name} ×${l.n}</div>`;
-    if (l.t === 'shard') return `<div>${ri(lootKind(l))} ${SHARDS[l.k]} ×${l.n}</div>`;
-    return `<div>${ri(lootKind(l))} ${WALLET[l.t]?.[1] || l.t} ×${fmt(l.n)}</div>`;
+    if (l.t === 'stone') return `<div>${icon(lootKind(l))} ${STONES[l.g].name} ×${l.n}</div>`;
+    if (l.t === 'shard') return `<div>${icon(lootKind(l))} ${SHARDS[l.k]} ×${l.n}</div>`;
+    return `<div>${icon(lootKind(l))} ${WALLET[l.t]?.[1] || l.t} ×${fmt(l.n)}</div>`;
   }).join('');
 }
 // Ödül çipi: ikon + dropText (görev ödülü, posta içeriği)
 export const lootChip = l => `<span class="chip rw${l.t === 'item' ? ` gn g${gradeOf(l.b, l.g)}` : ''}">${l.t === 'item' ? ico({ b: l.b, g: l.g, p: l.p || 0 }, 'xs') : ri(lootKind(l))}${dropText(l)}</span>`; // eşya: küçük eşya karesi (kaplama)
-export const lootBox = loot => loot?.length ? `<div class="loot">${lootHtml(loot)}</div>` : '';
+export const lootBox = (loot, icon) => loot?.length ? `<div class="loot">${lootHtml(loot, icon)}</div>` : '';
 export const lootToast = loot => { if (loot?.length) toast('+ ' + loot.map(dropText).join(', ')); };
 
 // ---- 2B portreler (3B modelden üretilir; bkz. portraits.js) ----
@@ -457,6 +457,7 @@ export function redraw() {
   const clanScroll = new Map([...page.querySelectorAll('.clan-pane, .p25c-sr[data-view]')].map(el => [el.dataset.view, el.scrollTop]));
   const positions = rememberLists(page);
   const focused = document.activeElement;
+  const statKey = page.contains(focused) && focused.matches('.ward-add:focus-visible') ? focused.dataset.k : null;
   const listKey = focused?.matches('[data-page-list] > button:focus-visible') && page.contains(focused)
     ? { action: focused.dataset.a, id: focused.dataset.id } : null;
   page.innerHTML = W.render(W.tab);
@@ -474,6 +475,12 @@ export function redraw() {
   if (ward && page.querySelector('.ward-left')) ACT.wardPanel();
   const stats = page.querySelector('.ward-stats'), filters = page.querySelector('.ward-filters');
   if (stats) stats.scrollTop = statScroll;
+  if (stats && statKey) {
+    const add = [...stats.querySelectorAll('.ward-add')].find(b => b.dataset.k === statKey);
+    // Son puandan sonra sıfırlama düğmesine odak taşıma.
+    if (add && !add.disabled) add.focus({ preventScroll:true });
+    else stats.querySelector('.ward-summary')?.focus({ preventScroll:true });
+  }
   if (filters) {
     filters.scrollLeft = oldFilter;
     const current = page.querySelector('.ward-grid');

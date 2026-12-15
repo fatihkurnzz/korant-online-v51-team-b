@@ -524,7 +524,7 @@ export function p25dArma() {
 setTimeout(p25dArma, 6000); // savaş bitmeden hazır olsun (küçük paket, ~30 KB)
 // V15-02 (G2): Zafer ödül kalkanlarında büyük ödül simgesi (icons.js riBuyuk; ikon-akce, ikon-xp-kalkani, bileği taşları, muska, toz …).
 // Görsel hazır değilse '' döner ve eski satır içi simge kalır (yer tutucu yok). Tek kaynak ödülü büyük simge + aynı metin (dropText);
-// eşya ya da birden çok ödül eski liste (lootBox) ile gösterilir.
+// birden çok ödül aynı görsellerle, satır boyutunda gösterilir.
 const rb = k => (ribUrl(k) ? riBuyuk(k) : '');
 const tekOdul = loot => { if (loot?.length !== 1 || loot[0].t === 'item') return ''; const b = rb(lootKind(loot[0])); return b ? `<div class="loot p25r-rb"><div>${b}<span>${esc(dropText(loot[0]))}</span></div></div>` : ''; };
 // Kazanç yüzdesi önceki seviyeye göre hesaplanır. Çubuk, ödül sonrası güncel seviyeyi gösterir.
@@ -576,7 +576,7 @@ export function showResult(b, r, args, auto) {
   const worm = m === 'worm', summary = !!stage || worm || ['arena', 'well', 'depth', 'kule', 'clanboss', 'siege', 'baskin'].includes(m);
   const items = worm ? (r.loot || []).filter(d => d.t !== 'akce') : r.loot;
   const coins = (r.akce || 0) + (worm ? (r.loot || []).reduce((n, d) => d.t === 'akce' ? n + d.n : n, 0) : 0);
-  const loot = tekOdul(items) || lootBox(items);
+  const loot = tekOdul(items) || lootBox(items, kind => rb(kind) || ri(kind));
   const awards = summary && !loot
     ? `<div class="result-empty">${stage && r.win ? 'Bu sefer eşya düşmedi' : 'Ek ganimet yok'}</div>`
     : `<div class="p25r-card es"><small>${summary ? 'Ganimet' : 'Eşya'}</small>${loot || '<b class="p25r-none">—</b>'}</div>`;

@@ -184,7 +184,7 @@
 }
 #page .wardrobe .ward-foot .ward-bag {color:#ffdf9b;border-color:var(--ember)}
 #page .wardrobe :is(.ward-foot button,.ward-toggle,.ward-filters button):active {filter:brightness(1.22)}
-#page .wardrobe :is(.ward-foot button,.ward-toggle,.ward-filters button):focus-visible {outline:2px solid #ffe2a5;outline-offset:-3px}
+#page .wardrobe :is(.ward-foot button,.ward-toggle,.ward-filters button,.ward-add,.ward-summary):focus-visible {outline:2px solid #ffe2a5;outline-offset:-3px}
 #page .wardrobe .ward-foot>* {display:flex;align-items:center;justify-content:center;gap:.26em}
 #page .wardrobe .ward-foot .ri {width:1.3em;height:1.3em;display:inline-flex!important}
 #page .wardrobe .warn {color:#ff9271}

@@ -301,6 +301,9 @@
  #game #modal .stage-summary .p25r-card.es .loot {
   width:100%;font:500 max(11px,.84em)/1.16 "K11 Sans",Arial,sans-serif!important
  }
+ #game #modal .stage-summary .p25r-card.es .loot:not(.p25r-rb) .rib {
+  --rib:clamp(26px,7vmin,54px);flex:none;vertical-align:middle
+ }
  #game #modal .stage-summary .p25r-card.es .loot>div {min-width:0;max-width:100%;overflow-wrap:anywhere}
  @media (min-height:560px) and (min-width:940px) {
   #game #modal .stage-summary .p25r-card.es .loot:not(:has(>div:nth-child(5)))>div {
