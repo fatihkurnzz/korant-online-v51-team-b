@@ -23,8 +23,11 @@ const gName = g => (g.t === 'akce' ? `${fmt(g.n)} akçe` : g.t === 'yakut' ? `${
 // P29: üst afiş düz dosya (sahneler/banner_kristal_nobeti.webp; pencere açılınca iner). Eski SVG çizim kalktı; img olduğu için duzen.css'in
 // html.sahneli :has(> svg.nb-art) kuralı (eski --sc-kristal-nobeti) artık eşleşmez.
 // V15-09 (G2): V15 kristal afişi (pve paketi; ACT.nobet açılırken istenir), yoksa eski düz dosya.
+const shrine = () => r4Url('ui:scene_kristal_nobeti_kristalsiz_1920x1080') && r4Url('ui:obj_kristal_nobeti_crystal_512')
+  ? '<div class="a-nobet" aria-hidden="true"><i></i></div>' : '';
 const art = () => {
-  if (r4Url('ui:obj_kristal_nobeti_crystal_512')) return '<div class="a-nobet" aria-hidden="true"><i></i></div>';
+  const scene = shrine();
+  if (scene) return scene;
   const u = v15Url('kristal-nobeti-afis'); return `<img class="p29-ban nb-ban${u ? ' v15a' : ''}" src="${u || 'sahneler/banner_kristal_nobeti.webp'}" alt="" decoding="async" draggable="false">`; };
 
 // R039 · Sönmüş Mabet. Zaman ve katılma durumu daima nobet.view yanıtından gelir.
@@ -43,7 +46,9 @@ function watchDesk(D, details) {
   const label = locked ? `Seviye ${D.min} gerekli` : reg ? (D.joined ? 'Kaydı bırak' : `Nöbete kayıt ol · ${fmt(fee)} Akçe`) : `Sıradaki nöbet · ${clock(D.start)}`;
   const note = locked ? `Her ${every} dakikada bir` : reg ? `${D.regN} nöbetçi · ${D.joined ? 'Kayıtlısın' : 'Kayıt açık'}` : 'Kayıt açılıyor';
   return `<section class="social-room watch-desk">
-    <img class="watch-guide" alt="" draggable="false" src="${portrait}">
+    <div class="watch-stage" aria-hidden="true">${shrine()}
+      <img class="watch-guide" alt="" draggable="false" src="${portrait}">
+    </div>
     <div class="watch-heading"><b>${title}</b><small>${esc(npc)} · ${waves} dalga / ${runMin} dakika · Lav Yürek</small></div>
     ${cur().watchDetails ? `<div class="watch-notes" id="watch-content" tabindex="0" aria-label="Kurallar ve ödüller">${details}</div>` : `<div class="watch-sheet" id="watch-content" tabindex="0" aria-label="Kayıt bilgileri">${lines}</div>`}
     <div class="watch-info"><button data-a="nbDetails" aria-controls="watch-content">${cur().watchDetails ? '‹ Kayıt bilgileri' : 'Kurallar ve ödüller ›'}</button>
@@ -63,7 +68,7 @@ ACT.nbDetails = () => {
 function html(D) {
   if (!D) return '<p class="mut">Yükleniyor…</p>';
   const quote = "“Kristal söndüğü gün Tarikat geri döner. İki ırk da olsa, nöbeti birlikte tutacaksınız.”";
-  const b = NOBET.brackets, intro = `<div class="nb-head">${art()}<div class="nb-hd"><small>${esc(NOBET.npc)} · ${esc(NOBET.place)}</small><b>${esc(NOBET.name)}</b>
+  const b = NOBET.brackets, intro = () => `<div class="nb-head">${art()}<div class="nb-hd"><small>${esc(NOBET.npc)} · ${esc(NOBET.place)}</small><b>${esc(NOBET.name)}</b>
     <p>${quote}</p></div></div>`;
   const rules = `<div class="nb-rules"><span><b>Her ${NOBET.every} dakikada bir</b></span><span><b>${b.low.name}</b> · <b>${b.high.name}</b> ayrı nöbet</span>
     <span>Ücret <b>${fmt(NOBET.fee)} akçe</b></span><span>${NOBET.runMin} dk · ${NOBET.waves} dalga</span><span>Irkınla otomatik parti · her partide bir ${esc(CLASSES.priest?.name || 'Rahip')}</span><span>Parti hedefi: <b>dalgaların %${Math.round(NOBET.share * 100)}'u</b></span></div>`;
@@ -86,7 +91,7 @@ function html(D) {
   const hak = D.weekMax ? `<p class="mut nb-foot nb-hak">Tam sandık (Köz, Yakut, taş, mühür) haftada en çok ${D.weekMax} kez alınır; sonraki zaferlerde sandıktan yalnız akçe çıkar. Bu hafta kalan hak: ${D.weekLeft}/${D.weekMax}</p>` : '';
   const info = `${chests}<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p>${hak}`;
   if (desk) return watchDesk(D, `<p class="watch-quote">${quote}</p>${rules}${info}`);
-  return `<div class="nb">${intro}${body}${parties}${rules}${top}${info}</div>`;
+  return `<div class="nb">${intro()}${body}${parties}${rules}${top}${info}</div>`;
 }
 
 // V15-02 (G2): sandık ödüllerinde büyük ödül simgesi (V15 açık ve kit inmişse; Tav Közü / Mühür Taşı riBuyuk kod simgesiyle aynı boyda)

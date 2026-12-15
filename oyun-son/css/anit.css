@@ -17,12 +17,12 @@
   --gold:#e7bd74;--font:"Source Serif 4",Georgia,serif;--stroke:#a47a46;
   color:#fbe9c5;font:500 clamp(11px,min(1.23cqw,2.55cqh),27px)/1.2 "K11 Sans",Arial,sans-serif;
   display:grid;grid-template-rows:max(44px,14cqh) minmax(0,1fr) max(96px,21.5cqh);text-shadow:0 2px 4px #000;
-  isolation:isolate;background:linear-gradient(#080b1594,transparent 42%,#0908119c)
+  isolation:isolate
  }
  #game #modal .march button {
   min-width:44px!important;min-height:44px!important;width:auto!important;height:auto!important;
   margin:0!important;padding:.46em .94em!important;position:relative!important;inset:auto!important;transform:none!important;
-  background:linear-gradient(#25242d,#111118)!important;border:1px solid #cca764!important;border-radius:.34em!important;
+  background:#151922 var(--r-buton_ikincil_v9_9slice) center/110% 127% no-repeat!important;border:1px solid #cca764!important;border-radius:.34em!important;
   font:600 1em/1.12 var(--font)!important;color:#ffedc7!important;cursor:pointer;text-shadow:0 2px 2px #1a1107;
   box-shadow:inset 0 0 0 2px #0b0b0c,inset 0 0 0 3px #ac885a8c,0 2px 4px #000a!important
  }
@@ -30,7 +30,7 @@
  #game #modal .march button:active {filter:brightness(1.32)}
  #game #modal .march-heading {
   display:grid;grid-template-columns:25% 50% 25%;align-items:center;padding:0 2.1cqw;
-  background:linear-gradient(#131923bb,transparent);font-family:var(--font);color:var(--gold)
+  background:transparent;font-family:var(--font);color:var(--gold)
  }
  #game .march-heading>b {justify-self:start;align-self:center;font-size:min(2.85cqw,5.3cqh);text-align:center;text-transform:uppercase;line-height:.95;letter-spacing:.04em}
  #game .march-heading small {display:block;letter-spacing:.32em;font-size:clamp(11px,1.1cqw,2.35cqh);line-height:1.1}
@@ -38,24 +38,25 @@
   position:relative;text-align:center;text-transform:uppercase;font-size:clamp(17px,3.18cqw,6.1cqh);
   color:#f6da9d;text-shadow:0 .05em #5f4022,0 .1em 4px black
  }
+ #game .march-heading strong::before {content:"";position:absolute;z-index:-1;inset:-.4em 0;background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat;opacity:.93}
  #game .march-heading strong::after {content:"";position:absolute;inset:auto 4% -.3em;height:2px;background:linear-gradient(90deg,transparent,#ecbc66,transparent)}
  #game .march-heading button {justify-self:end}
  #game .march-field {position:relative;display:grid;grid-template-columns:22% 1fr 22%;align-items:center;padding:0 4cqw}
  #game .march-flag {
-  --cloth:#132842;position:relative;width:100%;height:94%;margin:auto;filter:drop-shadow(0 .5em .5em #090711a0)
+  --cloth:#132842;position:relative;width:100%;height:100%;margin:auto;filter:drop-shadow(0 .5em .5em #090711a0)
  }
  #game .march-flag.ocak {--cloth:#431515}
- #game .march-flag img {position:absolute;inset:0;width:100%;height:85%;object-fit:contain}
+ #game .march-flag img {position:absolute;inset:0;width:100%;height:92%;object-fit:contain}
  #game .march-flag>div {
   position:absolute;inset:auto 4% 3%;display:grid;justify-items:center;
-  background:linear-gradient(#0b0b0ec9,var(--cloth));border:1px solid #b18b50;padding:.29em .5em;
+  background:var(--cloth) var(--r-tooltip_cerceve_v10_9slice) center/110% 130% no-repeat;border:1px solid #b18b50;padding:.29em .5em;
   color:#f6d599;text-transform:uppercase;font:700 max(11px,min(1.8cqw,4.2cqh))/1.1 var(--font)
  }
  #game .march-flag.home>div {border-color:#ffe2a3;box-shadow:inset 0 0 .8em #ffd57152,0 0 .6em #fad9946e}
  #game .march-flag span {font-size:max(11px,.67em)}
  #game .march-versus {
   display:grid;grid-template-columns:1fr 23% 1fr;place-items:center;text-align:center;
-  height:24%;background:linear-gradient(90deg,transparent,#122235e8 15%,#19171e 50%,#3b1b19dd 85%,transparent);
+  height:24%;background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat;
   border-block:1px solid #d2af71;font-size:1.16em
  }
  #game .march-seal {
@@ -65,7 +66,7 @@
  }
  #game .march-versus div:last-child {grid-column:3}
  #game .march-versus b {display:block;font:700 1.35em var(--font);color:#ffe39b}
- #game .march-level {position:absolute;top:76%;justify-self:center;background:#101119de;border:1px solid #b8965d;border-radius:2em;padding:.45em 1.3em;font-weight:bold}
+ #game .march-level {position:absolute;top:76%;justify-self:center;background:#101119 var(--r-tooltip_cerceve_v10_9slice) center/115% 140% no-repeat;border:1px solid #b8965d;border-radius:2em;padding:.45em 1.3em;font-weight:bold}
  #game .march-bottom {display:grid;grid-template-columns:32% 1fr 32%;align-items:center;gap:2cqw;padding:0 2cqw 2cqh}
  #game .march-note,#game .march-prize {
   display:grid;gap:.38em;background:#101625 var(--r-tooltip_cerceve_v10_9slice) center/111% 130% no-repeat;padding:.6em 1em;

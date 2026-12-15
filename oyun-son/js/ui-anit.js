@@ -3,7 +3,7 @@
 import { ri } from './icons.js';
 import { r4Url } from './rev04.js';
 import { S } from './api.js';
-import { ACT, esc, fmt, showModal, closeModal, openWin, closeWin } from './ui-core.js';
+import { ACT, esc, fmt, showModal, clearToast, closeModal, openWin, closeWin } from './ui-core.js';
 import { ANIT, bracketOf } from '../shared/anit.js';
 import { NOBET } from '../shared/nobet.js';
 import { FACTIONS, CLASSES } from '../shared/content.js';
@@ -12,6 +12,7 @@ import { duelFigure, startBattle } from './ui-battle.js';
 
 // 23 Kas (C8): görsel roman diyaloğu, G4 Yashka portresi; iki yol son sayfanın düğmeleri
 ACT.yashka = async () => { const { diyalog } = await import('./ui-diyalog.js');
+  clearToast(); // Pazar geçişi bildirimi ilk repliği örtmesin.
   diyalog({ kim: 'yashka', ad: 'Şaman Yashka', unvan: 'Kemik okuyucu', halk: S?.faction === 'ocak' ? 'ocak' : 'sancak',
     satirlar: ['Kemiklerim iki yol gösteriyor, yiğit. Hangisine yürürsün?',
       `${NOBET.name}: partilerle dalgalara karşı nöbet. ${ANIT.name}: iki ırkın partisi Sınır Anıtı'nda karşılaşır (Sv. ${ANIT.minLevel}+).`],

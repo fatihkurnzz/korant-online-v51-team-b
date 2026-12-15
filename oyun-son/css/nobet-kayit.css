@@ -1,7 +1,7 @@
 /* R039 · Şaman Yashka ve Sönmüş Mabet */
 @layer astra {
  #game #win.full:not(.icm-kapali) .frame:has(#page .watch-desk) {
-  background:linear-gradient(90deg,#0c12244a,#11101bc9 72%),var(--a-scene_kristal_nobeti_kristalsiz_1920x1080) 25% center/cover!important
+  background:#0d131e!important
  }
  #game #win.full:has(.watch-desk):not(.icm-kapali) .wbody {grid-template-rows:minmax(0,1fr)!important}
  #game #win.full #page .social-room.watch-desk {
@@ -14,10 +14,21 @@
   color:#f2e3c8;text-shadow:0 1px 2px #000
  }
  #game #win.full .frame:has(#page .watch-desk)>header h2 {font-size:clamp(13px,1.7vw,32px)!important}
- #game #win #page .watch-guide {
-  position:absolute;top:19%;left:5%;width:30%;height:67%;object-fit:contain;object-position:center bottom;
-  filter:drop-shadow(3px 6px 7px #000b);pointer-events:none
+ /* Kaide, kristalsiz fonun %50 / %58 noktasında. Sahne ve taş birlikte kırpılır. */
+ #game #win #page .watch-stage {
+  position:absolute;inset:0 65% 0 0;pointer-events:none;overflow:hidden;isolation:isolate;
+  background:#101b2a var(--a-scene_kristal_nobeti_kristalsiz_1920x1080) center/cover
  }
+ #game #win #page .watch-stage:has(.a-nobet) {background:none}
+ #game #win #page .watch-stage .a-nobet {right:auto;left:66%;translate:-50% 0}
+ #game #win #page .watch-stage::after {
+  content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 84%,#0d131e),linear-gradient(transparent 79%,#0d131eb0)
+ }
+ #game #win #page .watch-guide {
+  position:absolute;bottom:3%;left:0;width:58%;height:77%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(3px 6px 7px #000b);z-index:1
+ }
+ #game #win #page .watch-stage:not(:has(.a-nobet)) .watch-guide {width:100%}
  #game #win #page .watch-heading {text-align:center;display:grid;gap:.5em;padding:1.55vmin 0 2.7vmin}
  #game #win #page .watch-heading b {text-transform:uppercase;font-size:1.65em;color:#efce85}
  #game #win #page .watch-heading small {color:#92c6ef;font-size:1em}
@@ -59,7 +70,7 @@
  #game #win #page .watch-notes .nb-foot {font:inherit;color:#e1d7c6;margin:.45em 0}
  @media (max-height:500px),(max-width:850px) {
   #game #win.full #page .social-room.watch-desk {margin:1.5vmin 1.5% 1.5vmin auto;width:69%!important;padding:1.5vmin 2%;gap:.45vmin}
-  #game #win #page .watch-guide {left:0;width:29%}
+  #game #win #page .watch-stage {right:70.5%}
   #game #win #page .watch-heading {gap:.25em;padding:.25em 0}
   #game #win #page .watch-heading b {font-size:1.25em}
   #game #win #page .watch-sheet {gap:1vmin;grid-auto-rows:minmax(22%,auto)}
