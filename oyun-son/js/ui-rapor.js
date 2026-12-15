@@ -96,9 +96,9 @@ ACT.repLog = () => {
   modal.insertAdjacentHTML('beforeend', `<div class="battle-sheet" role="dialog" aria-modal="true" aria-labelledby="reportHeading">
     <div class="battle-paper">
       <h2 id="reportHeading">Savaş Dökümü — Ayrıntılı İstatistik</h2>
-      <div class="battle-scroll dokum" tabindex="0" role="region" aria-label="Birim istatistikleri">${battlefieldLedger(rep, view)}</div>
-      <div class="battle-scroll dokum" tabindex="0" role="region" aria-label="Savaş kaydı" hidden><p>${esc(title)}</p></div>
-      <div class="battle-actions"><button data-a="repView" aria-expanded="false">Ayrıntılı kayıt</button><button data-a="repBack">Kapat</button></div>
+      <div id="repUnits" class="battle-scroll dokum" tabindex="0" role="region" aria-label="Birim istatistikleri">${battlefieldLedger(rep, view)}</div>
+      <div id="repTurns" class="battle-scroll dokum" tabindex="0" role="region" aria-label="Savaş kaydı" hidden><p>${esc(title)}</p></div>
+      <div class="battle-actions"><button data-a="repView" aria-controls="repTurns" aria-expanded="false">Ayrıntılı kayıt</button><button data-a="repBack">Kapat</button></div>
     </div></div>`);
   modal.querySelector('.battle-sheet [data-a=repBack]').focus({ preventScroll: true });
 };
@@ -115,6 +115,7 @@ ACT.repView = () => {
   detail.hidden = !summary.hidden;
   toggle.setAttribute('aria-expanded', String(summary.hidden));
   toggle.textContent = summary.hidden ? 'Birimlere dön' : 'Ayrıntılı kayıt';
+  sheet.querySelector('#reportHeading').textContent = summary.hidden ? 'Savaş dökümü — Tur kaydı' : 'Savaş Dökümü — Ayrıntılı İstatistik';
 };
 ACT.repBack = () => {
   const sheet = modal.querySelector('.battle-sheet');
