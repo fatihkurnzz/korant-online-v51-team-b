@@ -576,8 +576,8 @@ export async function doAct(type, payload) { const r = await run(type, payload);
 export const loading = '<p class="mut" style="text-align:center;padding:20px">Yükleniyor…</p>';
 
 // ---- Çerçevenin dışına dokunmak açık pencereyi kapatır ----
-// Modal: kutunun dışındaki karartmaya dokununca (kapatma düğmesi olan modallarda; zorunlu seçim ekranları kapanmaz).
-// Pencere: karartma (scrim) zaten closeWin'e bağlı; ek olarak çerçevenin dışında kalan her dokunuş (HUD üstü dahil) yakalanır.
+// Modal: kutunun dışındaki alana dokununca (kapatma düğmesi olan modallarda; zorunlu seçim ekranları kapanmaz).
+// Pencere: dış alan (scrim) zaten closeWin'e bağlı; ek olarak çerçevenin dışında kalan her dokunuş (HUD üstü dahil) yakalanır.
 modal.addEventListener('click', e => { if (e.target === modal && modal.querySelector('[data-a="closeModal"]')) closeModal(); });
 document.addEventListener('pointerdown', e => {
   if (win.hidden || !modal.hidden) return;
@@ -585,9 +585,22 @@ document.addEventListener('pointerdown', e => {
   if (!f || f.contains(e.target) || chatbar?.contains(e.target) || e.target.closest?.('#toast,#battleUI,.ddi,#tut')) return; // #tut: öğretici paneli ve karartması pencereyi kapatmaz
   if (W?.keep) return; // pencere kendisi dışarı dokunmayı kullanıyorsa
   e.preventDefault(); e.stopPropagation();
-  const once = ev => { ev.stopPropagation(); ev.preventDefault(); };
-  document.addEventListener('click', once, { capture: true, once: true }); // aynı dokunuş arkadaki düğmeye geçmesin
-  setTimeout(() => document.removeEventListener('click', once, { capture: true }), 400);
+  // Bazı tarayıcılar gizlenen hedef için click üretmez. Yeni bir basış
+  // geldiğinde önceki dokunuşun koruması o basışı yutmamalı.
+  const release = () => {
+    document.removeEventListener('click', block, true);
+    document.removeEventListener('pointerdown', release, true);
+    clearTimeout(timer);
+  };
+  const block = ev => {
+    release();
+    if (ev.detail === 0) return;
+    ev.stopPropagation();
+    ev.preventDefault();
+  };
+  const timer = setTimeout(release, 400);
+  document.addEventListener('click', block, true);
+  document.addEventListener('pointerdown', release, true);
   closeWin();
 }, true);
 
