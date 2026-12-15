@@ -484,7 +484,7 @@ export function showResult(b, r, args, auto) {
   const won = avciResult ? avciResult === 'zafer' : r.win || m === 'clanboss' || m === 'baskin';
   // Dev Solucan akçesi doğrudan ganimette gelir. Ödül bir kez,
   // akçe kartında gösterilir. Savaş kaydı ve dökümü olduğu gibi kalır.
-  const worm = m === 'worm', summary = !!stage || worm;
+  const worm = m === 'worm', summary = !!stage || worm || ['arena', 'well', 'depth', 'kule', 'clanboss', 'siege', 'baskin'].includes(m);
   const items = worm ? (r.loot || []).filter(d => d.t !== 'akce') : r.loot;
   const coins = (r.akce || 0) + (worm ? (r.loot || []).reduce((n, d) => d.t === 'akce' ? n + d.n : n, 0) : 0);
   const loot = tekOdul(items) || lootBox(items);
@@ -495,8 +495,8 @@ export function showResult(b, r, args, auto) {
   p25dArma();
   if (summary && won) zaferYukle();
   const puan = r.rating !== undefined ? `<div class="p25r-puan"><span>Puan: <b class="${r.rating >= 0 ? 'up' : 'down'}">${r.rating >= 0 ? '+' : ''}${r.rating}</b> → ${m === 'live' ? S.arena.live : S.arena.rating}${dimResult(r)}</span></div>` : '';
-  const sub = `${esc(r.title || b.title)}${r.stars ? ` · ${r.stars} Yıldızla Tamamlandı` : won ? ' · Savaş tamamlandı' : ' · Bu savaş burada sona erdi'}`;
-  const yil = summary && won ? `<div class="p25r-yil" aria-label="${r.stars || 0}/3 yıldız">${[1, 2, 3].map(k => `<i class="${(r.stars || 0) >= k ? 'on' : ''}">${P25_STAR}</i>`).join('')}</div>` : '';
+  const sub = `${esc(r.title || b.title)}${stage && r.stars ? ` · ${r.stars} Yıldızla Tamamlandı` : won ? ' · Savaş tamamlandı' : ' · Bu savaş burada sona erdi'}`;
+  const yil = (stage || worm) && won ? `<div class="p25r-yil" aria-label="${r.stars || 0}/3 yıldız">${[1, 2, 3].map(k => `<i class="${(r.stars || 0) >= k ? 'on' : ''}">${P25_STAR}</i>`).join('')}</div>` : '';
   const vurgu = r.win && next && stageOpen(S, next.id, tier) ? 'next' : 'hub'; // tek vurgulu düğme: Devam varsa o, yoksa ana üs
   const B = (a, t) => `<button class="p25b k-btn2${a === vurgu ? ' k-btn1 on' : ''}" data-a="${a}">${t}</button>`;
   showModal(`<div class="p25r-ust"><i class="p25r-arma" aria-hidden="true"></i><div class="p25r-t" role="heading" aria-level="2">${title}</div>${yil}<p class="p25r-alt">${sub}</p></div>

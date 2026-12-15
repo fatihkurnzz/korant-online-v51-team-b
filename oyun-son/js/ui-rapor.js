@@ -2,7 +2,7 @@
 // (son savaşlar + meydanda savunmana yapılan saldırılar). Rapor sunucudan gelir (battle.finish → report,
 // report.list / report.get); bu modül yalnızca gösterir. Metin shared/report.js'te üretilir.
 import { S, now } from './api.js';
-import { ACT, modal, esc, fmt, run, showModal, closeModal, openWin, redraw, cur, heroImg, mobImg, DEF_W, loading, toast, resTile } from './ui-core.js';
+import { ACT, modal, esc, fmt, run, openWin, redraw, cur, heroImg, mobImg, DEF_W, loading, toast, resTile } from './ui-core.js';
 import { ri } from './icons.js';
 import { taxRates, saleTax, saleNet, listFee } from '../shared/sinks.js';
 import { describe, sideStats, moveName, REPORT_KEEP, DEF_KEEP, REPORT_DAYS, F_CRIT } from '../shared/report.js';
@@ -59,7 +59,7 @@ const dokum = (rep, view) => `${digest(rep, view)}${LEGEND}<div class="rcols"><d
   <details class="dk-log"><summary>Ayrıntılı kayıt (tur tur)</summary><div class="rlog inwin">${logHtml(rep, view)}</div></details>`;
 
 // ---------- Sonuç ekranı ----------
-let LAST = null, PREV = null;
+let LAST = null;
 // showResult (ui-battle.js) çağırır: partinin çubuklu özeti ve kayıt düğmesi (sonuç kutusunun sağ sütunu)
 export function reportAside(r) {
   const rep = r?.report;
@@ -72,23 +72,59 @@ export const reportStrip = r => { const rep = r?.report; if (!rep?.units?.length
 // Sonuç kutusunun düğme sırasına eklenen kayıt düğmesi
 export const reportBtn = r => (r?.report?.units?.length ? '<button class="btn" data-a="repLog">Savaş dökümü</button>' : '');
 export const reportClass = r => (r?.report?.units?.length ? ' rbox' : '');
+// Her birim ayrı satırdır. Hasar kalkan sonrası rapor değeridir, emileni tekrar çıkarma.
+function battlefieldLedger(rep, view) {
+  const unit = u => {
+    const job = CLASSES[u.c]?.name;
+    const details = [job, u.w > 1 ? `${u.w}. dalga` : ''].filter(Boolean);
+    return `<tr><th scope="row">${u.s !== view ? '<span class="foe-mark">Rakip</span> ' : ''}${esc(u.name)}${details.length ? ` <small>(${esc(details.join(' · '))})</small>` : ''}</th>
+      ${['d', 't', 'h', 'a'].map(k => `<td>${u[k] == null ? '—' : fmt(u[k])}</td>`).join('')}</tr>`;
+  };
+  const allies = sideStats(rep, view, view).rows;
+  const foes = sideStats(rep, view === 'A' ? 'B' : 'A', view).rows;
+  return `<table class="battle-totals"><thead><tr><th scope="col">Birim / Sınıf</th><th scope="col">Verilen Hasar</th><th scope="col">Alınan Hasar</th><th scope="col">İyileştirme</th><th scope="col">Emilen Kalkan</th></tr></thead>
+    <tbody>${allies.map(unit).join('')}</tbody>
+    ${foes.length ? `<tbody class="rivals" aria-label="Rakipler">${foes.map(unit).join('')}</tbody>` : ''}</table>`;
+}
+
 ACT.repLog = () => {
-  if (!LAST) return;
-  const fromResult = !!modal.querySelector('.p25r');
-  PREV = { html: modal.innerHTML, scroll: modal.querySelector('.rewards')?.scrollTop || 0 };
-  showModal(`<h2>Savaş Dökümü</h2><div class="in dokum"><p class="mut">${esc(LAST.title)}</p>${dokum(LAST.rep, LAST.view)}<div class="mbtns"><button class="btn" data-a="repBack">Geri</button></div></div>`, 'rbox');
-  // Sonuçtan açılan dökümü kapatınca oyuncu boş savaş alanında kalmasın.
-  if (fromResult) {
-    const close = modal.querySelector('.mx');
-    if (close) { close.dataset.a = 'repBack'; close.setAttribute('aria-label', 'Sonuca dön'); }
+  const result = modal.querySelector('.p25r');
+  if (!LAST || !result || modal.querySelector('.battle-sheet')) return;
+  const { rep, view, title } = LAST;
+  // Ödül listesinin konumunu ve sonuç düğmelerini aynı DOM üzerinde koru.
+  result.inert = true;
+  modal.insertAdjacentHTML('beforeend', `<div class="battle-sheet" role="dialog" aria-modal="true" aria-labelledby="reportHeading">
+    <div class="battle-paper">
+      <h2 id="reportHeading">Savaş Dökümü — Ayrıntılı İstatistik</h2>
+      <div class="battle-scroll dokum" tabindex="0" role="region" aria-label="Birim istatistikleri">${battlefieldLedger(rep, view)}</div>
+      <div class="battle-scroll dokum" tabindex="0" role="region" aria-label="Savaş kaydı" hidden><p>${esc(title)}</p></div>
+      <div class="battle-actions"><button data-a="repView" aria-expanded="false">Ayrıntılı kayıt</button><button data-a="repBack">Kapat</button></div>
+    </div></div>`);
+  modal.querySelector('.battle-sheet [data-a=repBack]').focus({ preventScroll: true });
+};
+ACT.repView = () => {
+  const sheet = modal.querySelector('.battle-sheet');
+  if (!sheet || !LAST) return;
+  const [summary, detail] = sheet.querySelectorAll('.battle-scroll');
+  const toggle = sheet.querySelector('[data-a=repView]');
+  if (!detail.querySelector('.dk-log')) {
+    detail.insertAdjacentHTML('beforeend', dokum(LAST.rep, LAST.view));
+    detail.querySelector('.dk-log').open = true;
   }
+  summary.hidden = !summary.hidden;
+  detail.hidden = !summary.hidden;
+  toggle.setAttribute('aria-expanded', String(summary.hidden));
+  toggle.textContent = summary.hidden ? 'Birimlere dön' : 'Ayrıntılı kayıt';
 };
 ACT.repBack = () => {
-  if (!PREV) return;
-  modal.innerHTML = PREV.html;
-  const rewards = modal.querySelector('.rewards');
-  if (rewards) rewards.scrollTop = PREV.scroll;
-  PREV = null;
+  const sheet = modal.querySelector('.battle-sheet');
+  if (!sheet) return;
+  sheet.remove();
+  const result = modal.querySelector('.p25r');
+  if (result) {
+    result.inert = false;
+    result.querySelector('[data-a=repLog]')?.focus({ preventScroll: true });
+  }
 };
 
 // ---------- Savaş Raporları penceresi (profil ve bildirimden açılır) ----------
