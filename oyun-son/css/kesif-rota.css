@@ -7,13 +7,13 @@
   width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;
   align-items:stretch!important;justify-content:stretch!important;gap:0!important;isolation:isolate;
   font:500 var(--unit)/1.2 "Source Serif 4",Georgia,serif!important;padding:1.8vmin 1.6vw!important;
-  background:radial-gradient(ellipse,#372619,#110e0d)!important;border:none!important;box-shadow:none!important;
+  background:var(--a-tas) var(--a-derin)!important;border:none!important;box-shadow:none!important;
   overflow:hidden!important;margin:0!important
  }
  #game #win.full[data-scr=kesif] #page .kf-bg {
   position:relative!important;inset:auto!important;grid-area:1/1;min-width:0;
   background:#322016 url(../sahneler/diyar_haritasi.webp) center/100% 100% no-repeat!important;
-  filter:sepia(.52) brightness(1.1);border-radius:4px;
+  filter:sepia(.24) brightness(1.04);border-radius:4px;
   box-shadow:inset 0 0 3vmin #2718017d,0 3px 12px #000b
  }
  #game #win.full[data-scr=kesif] #page .kf-explorer {
@@ -28,7 +28,7 @@
   width:auto!important;max-width:none!important;min-width:0!important;
   height:100%!important;max-height:none!important;min-height:0!important;
   margin:0!important;padding:calc(1.5 * var(--g)) 5%!important;gap:var(--g)!important;
-  background:linear-gradient(#1e1e2515,#0e10142b),var(--a-tas) var(--a-derin)!important;
+  background:var(--a-tas) var(--a-derin)!important;
   border:2px solid #99733f!important;border-radius:6px;box-shadow:inset 0 0 0 2px #130e0b,inset 0 0 0 3px #91714888!important;
   text-align:center;color:#f0dfc1;font:inherit!important;overflow:auto!important;overscroll-behavior:contain
  }

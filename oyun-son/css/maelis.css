@@ -25,16 +25,7 @@
   position:relative;display:grid;grid-template:minmax(0,1fr)/43% minmax(0,1fr);isolation:isolate;container-type:size;
   padding:1.5%;gap:1%;height:100%;width:100%;overflow:hidden
  }
- #game .ap-shop::before,html.v15-mekan #game .ap-shop::after {
-  content:"";position:absolute;top:50%;left:50%;translate:-50% -50%;width:max(100cqw,216.667cqh);
-  aspect-ratio:2340/1080;z-index:-1;transform:scaleX(-1);pointer-events:none;
-  background:linear-gradient(90deg,#140f0fee,#100d0c40 54%,#1d151438),var(--v15-maelis-dukkan-arkaplan,url(../interiors/elentha/han/bg.webp)) center/cover
- }
- /* Ön kenar aynı sahne koordinatlarında Maelis'in önünden geçer. */
- html.v15-mekan #game .ap-shop::after {
-  z-index:1;clip-path:polygon(47% 74.1%,53.4% 70.8%,72.6% 71.1%,80.3% 71.3%,80.6% 66.9%,84.4% 66.9%,84.8% 72.4%,100% 73.6%,100% 100%,47% 100%)
- }
- html[data-faction=ocak] #game .ap-shop::before,html.v15-mekan[data-faction=ocak] #game .ap-shop::after {filter:sepia(.32) brightness(.78);background-color:#402422}
+ #game .ap-shop {background:var(--a-tas) var(--ap-dark)}
  #game .ap-artist {position:relative;min-height:0}
  #game .ap-artist img {
   position:absolute;inset:0;width:100%;height:121%;object-fit:contain;object-position:center 55%;transform:translateY(-3%);
@@ -54,7 +45,7 @@
  #game .ap-guide p {margin:0 0 .7em;padding:0 .8em;text-align:left;line-height:1.28}
  #game .ap-counter {
   position:relative;z-index:2;min-height:0;display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);gap:var(--ap-gap);
-  border:2px ridge #ba9255;border-radius:.55em;padding:calc(1.45 * var(--ap-gap));background:linear-gradient(130deg,var(--ap-dark),#090709f7);
+  border:2px ridge #ba9255;border-radius:.55em;padding:calc(1.45 * var(--ap-gap));background:var(--a-tas) var(--ap-dark);
   box-shadow:inset 0 0 0 3px #0c0708,inset 0 0 0 4px #97643689,0 .35em 1em #090502aa
  }
  #game .ap-shelf {display:grid;min-height:0;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:var(--ap-gap)}
@@ -106,16 +97,20 @@
  }
 }
 
-/* Kragmir'in iki katmanı aynı kamera koordinatını kullanır. Tezgâh oyuncu kontrollerinin gerisindedir. */
+/* İki halkta da oda ve tezgâh aynı kamera koordinatını kullanır. Tezgâh oyuncu kontrollerinin gerisindedir. */
 @layer astra {
- html.r4-kit[data-faction=ocak] #game #win .ap-shop::before,
- html.r4-kit[data-faction=ocak] #game #win .ap-shop::after {
-  content:"";position:absolute;inset:0;translate:none;transform:none;filter:none;clip-path:none;
+ html.r4-kit #game #win .ap-shop::before,
+ html.r4-kit #game #win .ap-shop::after {
+  content:"";position:absolute;inset:0;z-index:-1;
   width:100%;height:100%;aspect-ratio:auto;pointer-events:none;
   background:var(--r-nb3_kragmir_maelis_oda) 18% bottom/cover no-repeat
  }
- html.r4-kit[data-faction=ocak] #game #win .ap-shop::after {
+ html.r4-kit #game #win .ap-shop::after {
   z-index:1;background-image:var(--r-nb3_kragmir_maelis_tezgah)
  }
- html.r4-kit[data-faction=ocak] #game #win .ap-counter {position:relative;z-index:2}
+ html.r4-kit[data-faction=sancak] #game #win .ap-shop::before {
+  background-image:radial-gradient(ellipse at 10% 12%,#ffcf8038,transparent 42%),var(--r-nb3_kragmir_maelis_oda);
+  filter:sepia(.33) brightness(1.18)
+ }
+ html.r4-kit[data-faction=sancak] #game #win .ap-shop::after {filter:sepia(.23) brightness(1.1)}
 }

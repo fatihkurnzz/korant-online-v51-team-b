@@ -27,7 +27,7 @@
  #game #modal :is(.atlas-weather,.atlas-score):is(.box,button)::after {display:none!important;content:none!important}
  #game #win #page .atlas {
   display:grid;grid-template-columns:minmax(0,1fr) max(29.8cqw,206px);grid-template-rows:max(44px,6.9cqh) minmax(0,1fr);
-  background:radial-gradient(ellipse at 20% 34%,#59432e,transparent 56%),var(--dark);
+  background:radial-gradient(ellipse at 20% 34%,#59432e46,transparent 56%),var(--a-tas) var(--dark);
   color:var(--ink);font:500 var(--size)/1.2 Roboto,Arial,sans-serif;text-shadow:0 2px 3px black;min-height:0
  }
  #game #win .atlas-bar {
@@ -89,7 +89,7 @@
  #game #win .atlas-sheet .mpin-g:is(:hover,:focus-visible,:active) .mlab {border-color:#ffdc78;color:white;background:#523514}
  @container realmBook (width < 880px) {#game #win .atlas-bar small {display:none}}
  #game #win .atlas-side {
-  background:linear-gradient(var(--dark),#080910);min-height:0;display:grid;
+  background:linear-gradient(#0e0c142b,#08091038),var(--a-tas) var(--dark);min-height:0;display:grid;
   grid-template-rows:max(44px,8.8cqh) minmax(0,1fr) max(44px,6.66cqh);gap:2.2cqh;
   padding:1.3cqw;margin:2.6cqh 1.45cqw 3.7cqh 0;border:var(--border) solid var(--metal);box-shadow:var(--trim);border-radius:var(--radius)
  }

@@ -93,15 +93,19 @@
   --raf-doku:var(--r-ui_kragmir_panel_window_9slice,none);
   --raf-isik:#c2694a38;--raf-secenek:#3c211e
  }
+ #game #win.full[data-scr=maelis] .ap-counter {
+  --raf-golge:linear-gradient(#171a2120,#0a0c1238);
+  --raf-secili:linear-gradient(#39250e4a,#160f093d)
+ }
  #game #win.full .wbody #page button:is(.ap-item,[data-a=hvSec],.stall-item,.smug-card) {
   background:linear-gradient(120deg,var(--raf-isik),transparent 54%),
-    linear-gradient(#171a21a6,#0a0c12b5),#b5aa97 var(--raf-doku) center/185% 226% no-repeat!important;
+    var(--raf-golge,linear-gradient(#171a21a6,#0a0c12b5)),#b5aa97 var(--raf-doku) center/185% 226% no-repeat!important;
   box-shadow:inset 0 0 0 2px #0c0b0d,inset 0 0 0 3px #dea96033,inset 0 0 1em #0008,0 2px 3px #0007!important;
   font-variant-numeric:tabular-nums
  }
  #game #win.full .wbody #page button:is(.ap-item,[data-a=hvSec],.stall-item)[aria-pressed=true] {
   background:radial-gradient(ellipse at 50% 0,#c2853859,transparent 78%),
-   linear-gradient(#39250ec9,#160f09ab),var(--raf-secenek) var(--raf-doku) center/175% 220% no-repeat!important;
+   var(--raf-secili,linear-gradient(#39250ec9,#160f09ab)),var(--raf-secenek) var(--raf-doku) center/175% 220% no-repeat!important;
   border:1px solid #ffdc90!important;
   box-shadow:inset 0 0 0 2px #442917,inset 0 0 0 3px #ffc7688c,inset 0 0 1em #ca7a2933,0 0 .22em #e7ad4740!important
  }

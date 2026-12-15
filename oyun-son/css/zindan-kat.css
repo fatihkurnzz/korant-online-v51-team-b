@@ -19,7 +19,7 @@
   --size:clamp(12px,min(1.38cqw,2.65cqh),30px);--edge:clamp(1px,.16cqw,4px);
   --well:inset 0 0 0 2px #130e0b,inset 0 0 0 3px #86643f,0 5px 12px #080302bc;
   display:grid;grid-template-rows:max(46px,11cqh) minmax(0,1fr);overflow:hidden;
-  background:linear-gradient(90deg,#08070a36,#170d1021,#0c080aba),var(--scene) center/cover;
+  background:linear-gradient(90deg,#08070a08,#170d1004,#0c080a30),var(--scene) center/cover;
   text-shadow:0 2px 2px #000;font:500 var(--size)/1.23 "K11 Sans",Arial,sans-serif;color:var(--vellum)
  }
  #game #win .vault button {
@@ -32,7 +32,7 @@
  }
  #game #win .vault button:focus-visible {outline:2px solid #ffda6d!important;outline-offset:-4px}
  #game #win .vault button:enabled:active {filter:brightness(1.35)}
- #game #win .vault .vault-head {display:flex;align-items:center;gap:1.4cqw;padding:0 2cqw;background:linear-gradient(#0d0907ef,#13090592);border-bottom:1px solid #b29967}
+ #game #win .vault .vault-head {display:flex;align-items:center;gap:1.4cqw;padding:0 2cqw;background:var(--a-tas) var(--a-derin);border-bottom:1px solid #b29967}
  #game #win .vault-head h2 {
   color:#ffdc96!important;position:static!important;transform:none!important;padding:0!important;margin:0!important;
   text-transform:uppercase!important;white-space:nowrap!important;
@@ -61,7 +61,7 @@
  #game #win .vault-kule .vault-floor {min-height:8cqh!important}
  #game #win .vault-panel {
   display:grid;grid-template-rows:minmax(0,1fr) auto;gap:2cqh;min-height:0;min-width:0;padding:3.4cqh 2cqw;
-  background:linear-gradient(150deg,#3e362e24,#1c171432),var(--a-tas) var(--a-derin);
+  background:var(--a-tas) var(--a-derin);
   box-shadow:var(--well),inset 0 0 1em #090607;outline:1px solid #392613;border:var(--edge) ridge #ceac79;border-radius:1cqw
  }
  #game #win .vault-info {
