@@ -1,6 +1,6 @@
 /* Y03 · Diyar özeti ve R050 · Klan tanıtımı */
 @layer astra {
- #game #modal:has(.diyar) {background:rgba(0,0,0,.72)!important;backdrop-filter:none!important}
+ #game #modal:has(.diyar) {background:rgba(0,0,0,.64)!important;backdrop-filter:none!important}
  #game #modal .box:has(>.diyar),#game #modal .box:has(>.cp) {
   zoom:1!important;scale:1!important;--g:clamp(6px,1.45vmin,24px);--gold:#ecc375;
   width:clamp(min(94vw,720px),58.75vw,1440px)!important;height:clamp(min(94dvh,418px),60.5dvh,840px)!important;
@@ -22,6 +22,14 @@
  }
  #game #modal .box:has(>.diyar,.cp)>.mx::after {transform:rotate(-45deg)!important}
  #game #modal .box:has(>.diyar,.cp)>.mx {font-size:0!important;text-indent:0!important}
+ /* Kullanılabilir yatay alan telefonun fiziksel yönünden bağımsızdır. */
+ #game #modal .box:has(>.diyar) {
+  width:clamp(min(calc(.94 * var(--lw)),720px),calc(.5875 * var(--lw)),1440px)!important;
+  height:clamp(min(calc(.94 * var(--lh)),418px),calc(.605 * var(--lh)),840px)!important;
+  max-width:calc(.96 * var(--lw) - var(--sal,0px) - var(--sar,0px))!important;
+  max-height:calc(.96 * var(--lh) - var(--sat,0px) - var(--sab,0px))!important;
+  background:linear-gradient(#36231194,#120e0a77 16%),url(../img/safak-pano.webp) center/110% 160% #16110f!important
+ }
  #game #modal .box>.in.diyar {
   padding:0!important;position:relative!important;flex:1!important;width:100%!important;
   display:grid!important;grid-template-rows:max(44px,7.75vmin) minmax(0,1fr) max(48px,8vmin)!important;
@@ -32,12 +40,15 @@
  #game #modal .diyar-title {border-bottom:1px solid #826226;padding-right:calc(52px + var(--g))}
  #game #modal .diyar-title .diyar-icon {width:3.8vmin;min-width:22px}
  #game #modal .diyar-title h2 {font:700 clamp(15px,2.8vmin,41px)/1 Cinzel,Georgia,serif!important;margin:0!important;padding:0!important;color:var(--gold)!important;background:none!important;text-align:left!important;max-width:9em;border:0!important}
+ #game #modal .diyar-title h2 {text-wrap:balance;max-width:7em}
+ #game #modal .diyar-title>span {line-height:1.2;min-width:0;overflow-wrap:anywhere}
+ #game #modal .diyar-title small {font-size:max(11px,.94em)}
  #game #modal .diyar-title h2::before,#game #modal .diyar-title h2::after {content:none!important}
  #game #modal .diyar-title span {color:#d9c5aa;font-size:1.03em}
  #game #modal .diyar-summary:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
  #game #modal .diyar-summary[hidden],#game #modal .diyar-extra[hidden] {display:none!important}
  #game #modal .diyar-summary,#game #modal .diyar-extra {min-height:0;overflow:auto;padding:calc(var(--g)*1.55) calc(var(--g)*2) 0;overscroll-behavior:contain}
- #game #modal .diyar-summary section {padding:var(--g);background:#1d1712;border:1px solid #584323;border-radius:6px;min-width:0}
+ #game #modal .diyar-summary section {padding:var(--g);background:linear-gradient(#221a1399,#221a13b3),url(../img/safak-pano.webp) center/130% 154% #1d1712;border:1px solid #584323;border-radius:6px;min-width:0}
  #game #modal .diyar-summary h3,#game #modal .cp h3 {font:700 1.13em/1.25 Cinzel,Georgia,serif!important;margin:0 0 .6em!important;color:var(--gold)!important;text-align:left!important}
  #game #modal .diyar-summary .srv-row {display:grid!important;grid-template-columns:43% 1fr;gap:.5em;padding:.68em .5em!important;line-height:1.22!important;font-size:inherit!important;color:#ecdccb!important}
  #game #modal .diyar-summary .srv-row b {text-align:left!important;color:#fff0d9!important;overflow-wrap:anywhere}
@@ -78,7 +89,7 @@
   #game #modal .diyar-summary :is(td,th):last-child {width:35%}
  }
  @media(max-width:520px) {
-  #game #modal .diyar-summary:not([hidden]) {grid-template-columns:1fr}
+  html:not(.rot) #game #modal .diyar-summary:not([hidden]) {grid-template-columns:1fr}
   #game #modal .box>.cp {grid-template-columns:1fr;grid-template-rows:auto auto auto;overflow:auto!important}
   #game #modal .cp-note,#game #modal .cp-list {overflow:visible}
  }

@@ -18,7 +18,7 @@ export function kayitKarti() {
       el.innerHTML = `<div class="kk-kutu notice-card">
         <div class="notice-head"><h2 id="kk-bas">Kayıt kurtarma</h2><span>Kayıt okunamadı</span></div>
         <p>${NEDEN[S.neden] || NEDEN.bozuk}</p>
-        <p class="kk-alt">${guvende ? 'Eski verin silinmedi; ayrı bir yedek olarak bu cihazda saklandı.' : 'Cihazda yer olmadığı için ayrı yedek alınamadı; eski verin hâlâ asıl kayıtta duruyor. Önce dışa aktar.'}</p>
+        <div class="notice-line"><span>Eski kayıt</span><b>${guvende ? 'Bu cihazda ayrı bir kopyası var' : 'Asıl yerinde duruyor'}</b></div>
         <div class="notice-line"><span>Son yedek</span><b>${S.yedek ? 'Yüklenebilir' : 'Bulunamadı'}</b></div>
         ${not ? `<p class="kk-not" role="status">${not}</p>` : ''}
         <div class="kk-btn">
@@ -26,7 +26,9 @@ export function kayitKarti() {
           ${S.yedek ? '<button type="button" class="btn" data-k="yedek">Son yedekten yükle</button>' : ''}
           <button type="button" class="btn" data-k="aktar">Kaydı dışa aktar</button>
           <button type="button" class="btn red tehlike" data-k="yeni">${onay ? (guvende ? 'Eminim, yeni başla' : 'Yedeksiz, yine de yeni başla') : 'Yeni başla'}</button>
-        </div></div>`;
+        </div>
+        <p class="notice-note">${guvende ? 'Yeni başla seçeneği boş bir kayıt açar. Önce mevcut kaydı dışa aktarabilirsin.' : 'Yedek için yer kalmadı. Yeni bir oyuna başlamadan önce kaydını dışa aktar.'}</p>
+      </div>`;
       el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => sec(b.dataset.k)));
       el.querySelector('[data-k="tekrar"]')?.focus();
     };
@@ -62,15 +64,17 @@ window.addEventListener('dd-kayit-yazilamadi', () => {
   const dlg = document.createElement('dialog');
   dlg.id = 'save-warning';
   dlg.setAttribute('aria-labelledby', 'save-title');
+  const canDownload = !!kayitHam(K_WORLD);
   dlg.innerHTML = `<div class="notice-card">
     <div class="notice-head"><h2 id="save-title">Kayıt yazılamadı</h2><span>Depolama dolu</span></div>
-    <p>Bu cihazda yer aç. Son değişikliklerin kaydedilmemiş olabilir. Tarayıcının site verilerini silersen yerel kaydını kaybedebilirsin.</p>
+    <p>Son değişikliklerin kaydedilmemiş olabilir. Oyunu açık tut ve cihazında yer aç.</p>
     <div class="notice-line"><span>Kayıt yeri</span><b>Bu cihaz</b></div>
+    <div class="notice-line"><span>Son kayıt</span><b>${canDownload ? 'İndirilebilir' : 'Bulunamadı'}</b></div>
     <div class="notice-actions">
-     ${kayitHam(K_WORLD) ? '<button type="button" data-download>Son kaydı indir</button>' : ''}
+     ${canDownload ? '<button type="button" data-download>Son kaydı indir</button>' : ''}
      <button type="button" data-close>Anladım</button>
     </div>
-    <p role="status">Yer açana kadar oyunu kapatma.</p>
+    <p class="notice-note" role="status">Tarayıcının site verilerini silersen yerel kaydını kaybedebilirsin.</p>
   </div>`;
   dlg.querySelector('[data-close]').onclick = () => dlg.close();
   const download = dlg.querySelector('[data-download]');
