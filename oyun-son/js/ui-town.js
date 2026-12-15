@@ -333,6 +333,12 @@ function pazarPage() {
 
 // ---- Tüccar ----
 const nextDay = () => (dayKey(now()) + 1) * 86400000 - 3 * 3600000;
+// Dükkânlarda miktar metni ve doluluk aynı canlı değerden gelir.
+const shelfStock = (label, remaining, max) => {
+  const amount = max > 0 ? Math.max(0, Math.min(100, remaining * 100 / max)) : 0;
+  return `<small class="shelf-stock" style="--stock:${amount}%">${esc(label)}</small>`;
+};
+const shelfPrice = amount => `<span class="shelf-price">${fmt(amount)} Akçe</span>`;
 // R017 · Malzeme stoğu ve satışlar aynı dükkânın iki ayrı sekmesidir.
 function halvorPage(SH, C) {
   const satis = TV.sub === 'sell', src = kisiUrl('npc:halvor') || 'img/ik/gorsel/halvor.webp';
@@ -347,9 +353,12 @@ function halvorPage(SH, C) {
   const goods = () => {
     const item = SH.mats.find(x => x.id === TV.goods) || SH.mats[0];
     const n = stok(item), reason = !n ? 'Bugün tükendi' : S.akce < item.price ? 'Akçe yetersiz' : '';
-    const list = SH.mats.map(x => `<button data-a="hvSec" data-id="${x.id}" aria-pressed="${x === item}">
+    const list = SH.mats.map(x => {
+      const left = stok(x);
+      return `<button data-a="hvSec" data-id="${x.id}" aria-pressed="${x === item}">
         <span class="hv-art">${sanat(x)}</span><b>${esc(x.name)}</b>
-        <span>${fmt(x.price)} Akçe</span><span>Stok ${stok(x)}/${x.max}</span></button>`).join('');
+        ${shelfPrice(x.price)}${shelfStock('Stok ' + left + '/' + x.max, left, x.max)}</button>`;
+    }).join('');
     return `<div class="hv-wares"><div class="hv-shelf">${list}</div>
       <div class="hv-detail" aria-live="polite"><span class="hv-art">${sanat(item)}</span>
         <b>${esc(item.name)}</b><span>${esc(item.desc)}</span>
@@ -440,7 +449,7 @@ function stallPage(SH, C) {
   const price = x => Number.isFinite(x.price) ? fmt(x.price) + ' Akçe' : '—';
   const cards = products.map(x => `<button class="stall-item" data-a="stallInspect" data-id="${esc(String(x.id))}" aria-pressed="${x === choice}">
     <span class="stall-art">${ico(x.item,'lg')}</span><span><b>${esc(itemName(x.item))}</b>
-    <small>${esc(jewels ? x.name : x.left ? 'Standart' : 'Tükendi')} · ${price(x)}</small></span></button>`).join('');
+    <small>${esc(jewels ? x.name : x.left ? 'Standart' : 'Tükendi')} · <span class="shelf-price">${price(x)}</span></small></span></button>`).join('');
   const note = jewels ? 'Takı ilanları oyunculara aittir. Pazar kuralları geçerlidir.' :
     spec ? 'Zırh rafı her gün değişir. Yenilenmeye ' + clockText(nextDay() - now()) + ' var.' : 'Her üründen günde ' + NPC_DAILY + ' tane alınabilir.';
   let details = '';
@@ -522,7 +531,7 @@ function iksirPage23() {
     const icon = x.k ? (u ? `<img src="${u}" alt="">` : potSvg(x.k)) : (u ? ikMuhur(x, u) : scrollSvg(x.icon));
     return `<button class="ap-item" data-a="ikSec" data-key="${x.key}" aria-pressed="${sel === x}">
       <span class="ap-art">${icon}</span><b>${esc(x.name)}</b>
-      <span>${fmt(x.price)} Akçe</span><small>${x.stock}</small></button>`;
+      ${shelfPrice(x.price)}${x.lock ? `<small>${esc(x.stock)}</small>` : shelfStock(x.stock, x.k ? x.have : x.left, x.k ? POT.max : x.max)}</button>`;
   }).join('');
   const counts = POT_PACKS.map(n => `<button data-a="ikAdet" data-n="${n}" aria-pressed="${quantity === n}">×${n}</button>`).join('');
   const src = r4Url('npc:maelis') || 'img/ik/gorsel/maelis.webp';
