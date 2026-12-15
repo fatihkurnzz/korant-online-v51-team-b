@@ -115,8 +115,32 @@ function kesifCiz() {
   const explorer = hero ? `<div class="kf-explorer" aria-hidden="true">${hero}</div>` : '';
   return `<div class="kf social-room kf-${halk()}" data-phase="${!k ? 'idle' : t < k.end ? 'active' : 'complete'}"><div class="kf-bg" role="img" aria-label="Vahran Diyar Haritası"></div>${explorer}<div class="kf-panel">${panel}</div></div>`;
 }
-ACT.kesifSure = d => { if (!d || !Object.hasOwn(KESIF.durs, d.d)) return; if (KESIF.durs[d.d].prem && myTier() <= 0) return toast('24 saatlik keşif Premium üyelere açıktır.'); KV.dur = d.d; redraw(); };
-ACT.kesifCik = async () => { const r = await run('kesif.start', { dur: KV.dur }); if (r) { sonDurum = durum(); redraw(); } };
+let starting = false;
+ACT.kesifSure = d => {
+  if (starting || !d || !Object.hasOwn(KESIF.durs, d.d)) return;
+  if (KESIF.durs[d.d].prem && myTier() <= 0) return toast('24 saatlik keşif Premium üyelere açıktır.');
+  if (KV.dur === d.d) return;
+  const focused = document.activeElement?.matches('.kf-sure');
+  KV.dur = d.d;
+  redraw();
+  if (focused) document.querySelector('.kf-sure[aria-pressed=true]')?.focus({ preventScroll:true });
+};
+ACT.kesifCik = async () => {
+  if (starting) return;
+  const button = document.querySelector('.kf-git');
+  starting = true;
+  button?.setAttribute('aria-busy', 'true');
+  try {
+    if (await run('kesif.start', { dur: KV.dur })) {
+      sonDurum = durum();
+      if (cur()?.scr === 'kesif') redraw();
+      else hooks.hud?.();
+    }
+  } finally {
+    starting = false;
+    button?.removeAttribute('aria-busy');
+  }
+};
 ACT.kesifDon = () => confirmBox('Erken Dön', 'Keşiften şimdi dönersen <b>hiç ödül alamazsın</b>. Dönmek istiyor musun?', async () => { const r = await run('kesif.cancel'); if (r) { toast('Keşiften döndün. Ödül verilmedi.'); sonDurum = durum(); yenile(); } }, 'Erken Dön');
 ACT.kesifAl = async () => {
   const id = S.kesif?.id, lv = S.lvl, r = await run('kesif.claim', { id }); if (!r) return;

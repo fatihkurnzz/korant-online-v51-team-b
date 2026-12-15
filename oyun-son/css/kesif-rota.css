@@ -32,6 +32,8 @@
   border:2px solid #99733f!important;border-radius:6px;box-shadow:inset 0 0 0 2px #130e0b,inset 0 0 0 3px #91714888!important;
   text-align:center;color:#f0dfc1;font:inherit!important;overflow:auto!important;overscroll-behavior:contain
  }
+ #game #win.full[data-scr=kesif] #page .kf-panel button:focus-visible {outline:2px solid #ffe69c!important;outline-offset:-4px}
+ #game #win.full[data-scr=kesif] #page .kf-git[aria-busy=true] {cursor:wait;filter:brightness(.75)}
  #game #win.full[data-scr=kesif] #page .kf-sureler {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:var(--g)!important}
  #game #win.full[data-scr=kesif] #page :is(.kf-sure,.kf-git,.kf-don) {
   display:flex!important;align-items:center!important;justify-content:center!important;flex-flow:row nowrap!important;

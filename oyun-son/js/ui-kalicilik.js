@@ -57,7 +57,12 @@ const SLID = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8v2H3zm1
 const tico = html => `<span class="tico">${html}</span>`;
 const KIND_ICON = { energy: 'energy', mine: 'mine', sale: 'market', mail: 'mail', arena: 'arena', clan: 'clan', week: 'quest', daily: 'quest', ach: 'trophy', friend: 'party', card: 'gem', ruler: 'crown', ferman: 'chat', grant: 'akce', terr: 'zones', upkeep: 'forge', kesif: 'zones' };
 const kindSvg = k => (k === 'cal' ? CALI : svg(KIND_ICON[k] || 'mail'));
-const CAT_ICON = { energy: 'energy', stock: 'mine', market: 'market', arena: 'arena', clan: 'clan', reset: 'quest', ach: 'trophy', realm: 'crown', social: 'party', kesif: 'zones', event: 'timer' };
+const CAT_ICON = {
+  energy: 'ikon-enerji', stock: 'maden-kazma-ikon', market: 'simge-kervan', arena: 'icon_arena_meydan',
+  clan: 'simge-klan', reset: 'simge-takvim', ach: 'simge-basarim', realm: 'icon_banner_sancak_savasi',
+  social: 'simge-posta', kesif: 'simge-diyar-haritasi', event: 'simge-etkinlik'
+};
+const notifIcon = key => `<i class="nt-emblem" aria-hidden="true" style="--nt-art:var(--a-${CAT_ICON[key] || 'simge-bildirim'}_256)"></i>`;
 const ago = t => { const s = Math.max(0, now() - t) / 1000; return s < 90 ? 'şimdi' : s < 3600 ? `${Math.floor(s / 60)} dk önce` : s < 86400 ? `${Math.floor(s / 3600)} sa önce` : `${Math.floor(s / 86400)} gün önce`; };
 const untilText = ms => (ms >= 86400000 ? `${Math.floor(ms / 86400000)} gün ${Math.floor(ms % 86400000 / 3600000)} sa` : clockText(ms));
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
@@ -170,10 +175,10 @@ function notifSettings() {
     : p === 'denied' ? '<span class="mut">Bildirim izni cihazda kapatılmış. Açmak için cihaz ayarlarından Korant Online’a bildirim izni ver.</span>'
       : on ? '<span class="mut">Açık. Zamanı gelen bildirimler bu cihazda gösterilir.</span>' : '<span class="mut">Kapalı. Açarsan önce ne göndereceğimizi anlatır, sonra cihazdan izin isteriz.</span>';
   return `<div class="hint">Kapalı kategori bildirim göndermez ve zil sayacına eklenmez; kayıtları listede sessiz olarak kalır. Ayarlar hesabında saklanır.</div>
-    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${med(CAT_ICON[k] || 'quest', notifCatOn(N, k) ? 'green' : '')}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div>${tgl(notifCatOn(N, k), 'notifCat', `data-k="${k}"`, c.name)}</div>`).join('')}</div>
+    <div class="ntgrid">${Object.entries(NOTIF_CATS).map(([k, c]) => `<div class="row">${notifIcon(k)}<div class="grow"><b>${c.name}</b><br><span class="mut">${c.note}</span></div>${tgl(notifCatOn(N, k), 'notifCat', `data-k="${k}"`, c.name)}</div>`).join('')}</div>
     <h3>Cihaz bildirimleri</h3>
-    <div class="row">${med('timer', on ? 'green' : '')}<div class="grow"><b>${DV.native ? 'Oyun kapalıyken bildir' : 'Oyunda değilken bildir'}</b><br>${dev}</div>${!DV.supported() || p === 'denied' ? '' : on ? `<button class="btn sm" data-a="devTest">Dene</button>${tgl(true, 'devOff', '', 'Cihaz bildirimleri')}` : tgl(false, 'devAsk', '', 'Cihaz bildirimleri')}</div>
-    <div class="row">${med('timer', quiet ? 'green' : '')}<div class="grow"><b>Sessiz saat</b><br><span class="mut">${hh(NOTIF_QUIET.from)} – ${hh(NOTIF_QUIET.to)} arasında cihaz bildirimi gelmez; o saatlere düşen bildirim ${hh(NOTIF_QUIET.to)}’de gösterilir.</span></div>${tgl(quiet, 'notifQuiet', '', 'Sessiz saat')}</div>
+    <div class="row">${notifIcon('device')}<div class="grow"><b>${DV.native ? 'Oyun kapalıyken bildir' : 'Oyunda değilken bildir'}</b><br>${dev}</div>${!DV.supported() || p === 'denied' ? '' : on ? `<button class="btn sm" data-a="devTest">Dene</button>${tgl(true, 'devOff', '', 'Cihaz bildirimleri')}` : tgl(false, 'devAsk', '', 'Cihaz bildirimleri')}</div>
+    <div class="row">${notifIcon('quiet')}<div class="grow"><b>Sessiz saat</b><br><span class="mut">${hh(NOTIF_QUIET.from)} – ${hh(NOTIF_QUIET.to)} arasında cihaz bildirimi gelmez; o saatlere düşen bildirim ${hh(NOTIF_QUIET.to)}’de gösterilir.</span></div>${tgl(quiet, 'notifQuiet', '', 'Sessiz saat')}</div>
     <p class="mut">Bir günde en çok ${NOTIF_DEVICE_DAY_MAX} cihaz bildirimi kurulur; fazlası gönderilmez. Keşif tamamlanınca da haber verilir; her kategoriyi yukarıdan ayrı ayrı kapatabilirsin.</p>
     <p class="mut">Cihaz bildirimleri sunucudan gönderilmez; oyunun bildiği zamanlar (enerjinin dolması, maden deposu, Bakım, Keşif, günlük ve haftalık yenilenme) bu cihazda kurulur. ${DV.native ? 'Uygulama kapalıyken de gelir.' : 'Tarayıcıda yalnızca oyun arka planda açık dururken gelir; Android uygulaması (APK) kapalıyken de gönderir.'}</p>
     ${devUI() ? '<div class="hint"><b>Test araçları</b><div class="mbtns"><button class="btn sm" data-a="devTut">Öğreticiyi yeniden başlat</button></div></div>' : ''}`;
