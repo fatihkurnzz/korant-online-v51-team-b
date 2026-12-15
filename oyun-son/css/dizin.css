@@ -78,7 +78,7 @@
  #game #win[data-scr=book] #page .rh-nav button span {font:inherit!important;white-space:normal!important}
  #game #win[data-scr=book] #page :is(.rh-page,.book-entry) {
   display:block!important;box-sizing:border-box!important;padding:var(--gap) calc(1.6 * var(--gap))!important;
-  background:linear-gradient(115deg,#22232e,#0b0c13)!important;border:1px solid var(--edge)!important;border-radius:5px!important
+  background:#161621 var(--r-tooltip_cerceve_v10_9slice,none) center/140% 164% no-repeat!important;border:1px solid var(--edge)!important;border-radius:5px!important
  }
  #game #win[data-scr=book] #page :is(.rh-page,.book-entry) :is(p,td,th,.hint) {
   font:500 var(--text)/1.45 "K11 Sans",Arial,sans-serif!important;color:#efe7dc!important;
@@ -133,10 +133,10 @@
  #game #win[data-scr=book] #page .icards .icard {
   display:grid!important;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)!important;gap:2px!important;
   width:100%!important;height:max(110px,calc(var(--lh)*.30))!important;
-  background:radial-gradient(ellipse at center,#26364c,#0b101c 85%)!important;text-align:center!important
+  background:#121928 var(--r-odul_sandik_karti_v11_9slice,none) center/110% 120% no-repeat!important;text-align:center!important
  }
  #game #win[data-scr=book] #page .icards .icard.g2 {
-  background:radial-gradient(ellipse at center,#724424,#32202a 54%,#150d12)!important;
+  background:#381e14 var(--r-diyalog_paneli_v10_9slice,none) center/110% 125% no-repeat!important;
   border:2px ridge #d5a050!important;box-shadow:inset 0 0 0 2px #362114,inset 0 0 24px #12080d!important
  }
  #game #win[data-scr=book] #page .icards .icard.g2 .gn {color:#ffdc89!important}
@@ -351,6 +351,13 @@
  #game #modal .box:is(.beast-detail,.cxbox) .in>section .phead>div:not(:first-child) {flex:1 1 15em!important}
  #game #modal .box:is(.beast-detail,.cxbox) .in>section .phead p {margin:0 0 .4em!important}
  #game #modal .box:is(.beast-detail,.cxbox) .in>section :is(.tag,.mut) {color:#dfceae!important}
+ #game #modal .box.beast-detail .book-overview .node,
+ #game #modal .box.beast-detail .book-overview .node>span:not(.sico) :is(b,small) {
+  font:inherit!important;font-size:var(--size)!important;line-height:1.34!important
+ }
+ #game #modal .box.beast-detail .book-overview .node>span:not(.sico) b {
+  display:block!important;color:#ffdb91!important;font-weight:700!important
+ }
  #game #modal .box.beast-detail .book-overview .node>.sico {
   flex:none!important;display:grid!important;place-items:center!important;
   width:2.8em!important;height:2.8em!important;box-sizing:border-box!important;overflow:hidden!important;
@@ -368,13 +375,60 @@
  #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn {
   flex:none!important;width:min(44%,16em)!important;height:auto!important;min-height:44px!important;
   font:600 1em/1.1 "K11 Sans",sans-serif!important;color:#fff1d1!important;
-  background:linear-gradient(#2e3648,#111421)!important;border:2px ridge #be9657!important;border-radius:5px!important;
+  background:#161622 var(--r-buton_ikincil_v9_9slice,none) center/110% 145% no-repeat!important;border:2px ridge #be9657!important;border-radius:5px!important;
   box-shadow:inset 0 0 0 2px #0c0909!important
  }
- #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn.red {background:linear-gradient(#b47f35,#774618)!important}
+ #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn.red {background:#785021 var(--r-buton_kusan_altin_v9_9slice,none) center/112% 148% no-repeat!important}
  #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn:active {filter:brightness(1.3)}
  @media (max-height:480px) and (orientation:landscape),(max-width:480px) and (orientation:portrait) {
   #game #modal .box:is(.beast-detail,.cxbox) .in>section .phead>:first-child {height:4em!important;width:4em!important}
   #game #modal .box:is(.beast-detail,.cxbox) .in>section .row {flex-wrap:wrap!important;gap:.35em!important}
+ }
+}
+
+/* Vahran, rehber ve yaratık dizini. Odak ve seçim birbirinden bağımsız. */
+@layer astra {
+ #game #win.full #page [data-page-list] {
+  scroll-padding-block:3px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b1925e #17151b
+ }
+ #game #win.full #page [data-page-list]>button:focus-visible {
+  outline:2px solid #fff0af!important;outline-offset:-4px!important
+ }
+ #game #win.full[data-scr=book] .frame:not(#page) {
+  background:#15151c var(--r-ana_cerceve_v13_9slice,none) center/120% 136% no-repeat!important
+ }
+ #game #win.full[data-scr=book] .frame>header,
+ #game #modal .box:is(.beast-detail,.cxbox)>:is(h2,.mbtns) {
+  background:#19191e var(--r-diyalog_paneli_v10_9slice,none) center/124% 164% no-repeat!important
+ }
+ #game #win.full[data-scr=book] .wbody>.tabs {
+  width:clamp(min(100%,700px),76%,100%)!important;margin-inline:auto!important;
+  align-items:center!important
+ }
+ #game #win.full[data-scr=book] .wbody>.tabs button,
+ #game #win.full[data-scr=book] #page :is(.book-zones,.cxtypes) button,
+ #game #win.full[data-scr=book] #page [data-page-list]>button {
+  background:#171820 var(--r-liste_satiri_v10_9slice,none) center/108% 152% no-repeat!important;
+  border:1px solid #715635!important;color:#f2e8d2!important;min-height:44px!important
+ }
+ #game #win.full[data-scr=book] .wbody>.tabs button.on,
+ #game #win.full[data-scr=book] #page :is(.book-zones,.cxtypes) button[aria-pressed=true],
+ #game #win.full[data-scr=book] #page [data-page-list]>button[aria-pressed=true] {
+  background:linear-gradient(90deg,#37221490,#492a1540),#805122 var(--r-buton_kusan_altin_v9_9slice,none) center/112% 130% no-repeat!important;
+  border-color:#ffda89!important;color:#fff5db!important;text-shadow:0 1px 2px #211107!important
+ }
+ #game #win.full[data-scr=book] #page [data-page-list]>button[hidden] {display:none!important}
+ #game #modal:has(>.box:is(.beast-detail,.cxbox)) {
+  background:#05071058!important;backdrop-filter:blur(3px) brightness(.54)
+ }
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section :is(.node,.phead,.row) {
+  background:#161826 var(--r-tooltip_cerceve_v10_9slice,none) center/130% 163% no-repeat!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox)>.in {
+  background:#141620 var(--r-tooltip_cerceve_v10_9slice,none) center/135% 160% no-repeat!important
+ }
+ #game #modal .box:is(.beast-detail,.cxbox) .in>section {
+  padding:.56em!important;border:1px solid #866b45;border-radius:.35em;
+  background:#161823 var(--r-liste_satiri_v10_9slice,none) center/118% 190% no-repeat
  }
 }

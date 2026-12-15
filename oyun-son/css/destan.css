@@ -6,7 +6,11 @@
   position:absolute!important;inset:0!important;display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr)!important;place-items:center!important;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
   width:100%!important;height:100%!important;transform:none!important;zoom:1!important;
-  background:linear-gradient(#1f202143,#100d0db3),url(../sahneler/savas_vahran_ovasi.webp) center/cover!important
+  background:#171a1c!important
+ }
+ #game #win.full[data-scr=destan]>.scrim {
+  position:absolute!important;inset:0!important;
+  background:linear-gradient(#302c2466,#130e0999),url(../sahneler/savas_vahran_ovasi.webp) center/cover!important
  }
  #game #win[data-scr=destan] :is(.frame,.wbody,:where(#page),.dsx) {
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
@@ -20,7 +24,7 @@
   grid-template-rows:max(44px,calc(.082 * var(--lh))) minmax(0,1fr)!important;
   width:clamp(85%,98% - (var(--lh) - 440px) * 1.06,98%)!important;
   height:clamp(88%,98% - (var(--lh) - 440px) * .50,98%)!important;
-  background:linear-gradient(110deg,#211b19fa,#0a0b10fa)!important;
+  background:#2e251f var(--r-ana_cerceve_v13_9slice,none) center/100% 100% no-repeat!important;
   border:2px ridge #b2905a!important;border-radius:7px!important;box-shadow:0 8px 24px #030205d6!important;
   font:500 var(--epic-font)/1.25 "Source Serif 4",Georgia,serif!important;color:#f3dfbf!important;z-index:2!important
  }
@@ -53,22 +57,36 @@
  }
  #game #win:is([data-scr=destan],[data-scr=maelis],[data-scr=halvor],[data-scr=dukkan]) .frame>header .x {grid-column:3;z-index:5!important;opacity:1!important}
  #game #win:is([data-scr=destan],[data-scr=maelis],[data-scr=halvor],[data-scr=dukkan]) header button {position:relative!important;inset:auto!important;min-width:44px!important;min-height:44px!important;transform:none!important}
+ #game #win.full[data-scr=destan] .frame>header {
+  background:#33261b var(--r-diyalog_paneli_v10_9slice,none) center/126% 218% no-repeat!important
+ }
+ #game #win.full[data-scr=destan] .frame>header h2 {
+  background:#291e18 var(--r-diyalog_paneli_v10_9slice,none) center/116% 185% no-repeat!important;
+  border:1px solid #997647!important;box-shadow:inset 0 0 0 2px #231712,0 2px 5px #090505a8!important;
+  border-radius:5px!important;
+  min-height:max(44px,calc(.095 * var(--lh)))!important;padding:.25em 2.3em!important;
+  justify-self:center!important;font-size:1.24em!important
+ }
  #game #win[data-scr=destan] #page>.dsx {
   grid-template-columns:minmax(178px,34%) minmax(0,1fr)!important;gap:var(--epic-gap)!important;padding:var(--epic-gap)!important
  }
- #game #win[data-scr=destan] .dsx-l {padding:var(--epic-gap)!important;background:#0f0e0ed9!important;border:1px solid #765b37!important}
+ #game #win[data-scr=destan] .dsx-l {padding:var(--epic-gap)!important;background:#251d16 var(--r-diyalog_paneli_v10_9slice,none) center/129% 148% no-repeat!important;border:1px solid #765b37!important}
  #game #win[data-scr=destan] .ds-head {display:grid!important;height:auto!important;gap:2px;text-align:center;margin:0 0 var(--epic-gap)!important}
  #game #win[data-scr=destan] .ds-head :is(b,.mut) {font:inherit!important;color:#f2d092!important}
- #game #win[data-scr=destan] .dsx-list {height:auto!important;flex:1!important;min-height:0!important;gap:var(--epic-gap)!important;scrollbar-width:thin;touch-action:pan-y}
+ #game #win[data-scr=destan] .dsx-list {
+  height:auto!important;flex:1!important;min-height:0!important;gap:clamp(2px,calc(.005 * var(--lh)),8px)!important;
+  mask:none!important;padding:0 2px!important;scrollbar-width:thin;touch-action:pan-y
+ }
+ #game #win[data-scr=destan] .dsx-list::after {content:none!important}
  #game #win[data-scr=destan] .dsx-it {
   display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;
   flex:1 0 44px!important;min-height:44px!important;gap:.36em!important;padding:.2em .5em!important;
   margin:0!important;border:1px solid #74614b!important;border-radius:4px!important;
-  background:linear-gradient(#272625,#151414)!important;
+  background:#262324 var(--r-liste_satiri_v10_9slice,none) center/100% 110% no-repeat!important;
   color:#f8e9cb!important;font:inherit!important;text-shadow:0 1px 2px black!important
  }
  #game #win[data-scr=destan] .dsx-it.on {
-  border-color:#ffe29d!important;background:linear-gradient(#815526,#41270ecc)!important;
+  border-color:#ffe29d!important;background:linear-gradient(95deg,#4a291bb5,#341b0e61),#7e5525 var(--r-buton_kusan_altin_v9_9slice,none) center/108% 116% no-repeat!important;
   box-shadow:inset 0 0 0 2px #39200c,inset 0 0 12px #ebae53aa!important
  }
  #game #win[data-scr=destan] .dsx-it :is(b,i,em) {
@@ -76,21 +94,27 @@
   overflow:visible!important;mask:none!important;background:none!important;letter-spacing:0!important
  }
  #game #win[data-scr=destan] .dsx-it b {text-align:left!important;color:inherit!important}
- #game #win[data-scr=destan] .dsx-it em {font:500 max(11px,.83em)/1.2 "K11 Sans",Arial,sans-serif!important;color:#efce8e!important}
+ #game #win[data-scr=destan] .dsx-it em {font:500 max(11px,.83em)/1.2 "K11 Sans",Arial,sans-serif!important;color:#efce8e!important;border:1px solid #826843!important;border-radius:2em;padding:.22em .5em!important}
  #game #win[data-scr=destan] .dsx-it.lock em {color:#c1b9ad!important}
  #game #win[data-scr=destan] .dsx-r {
   display:grid!important;grid-template-rows:minmax(90px,1fr) auto!important;overflow:auto!important;
   gap:var(--epic-gap)!important;padding:var(--epic-gap)!important;scrollbar-width:thin;touch-action:pan-y;
-  border:1px solid #715736!important;background:#101014!important
+  border:1px solid #715736!important;background:#101014 var(--r-tooltip_cerceve_v10_9slice,none) center/144% 166% no-repeat!important
  }
  #game #win[data-scr=destan] .dsx-art {
   margin:0!important;border:1px solid var(--epic-metal)!important;min-height:90px!important;
   width:100%!important;height:100%!important;position:relative!important
  }
+ #game #win[data-scr=destan] .dsx-art::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  border:1px solid #a58155;border-image:var(--r-ana_cerceve_v13_9slice,none) 87 / clamp(7px,calc(.02 * var(--lh)),24px) stretch
+ }
+ #game #win[data-scr=destan] .dsx-art img:not([src]),#game #win[data-scr=destan] .dsx-art img[hidden] {display:none!important}
  #game #win[data-scr=destan] .dsx-art img {object-fit:cover!important;object-position:50% 46%!important;filter:none!important}
  #game #win[data-scr=destan] .dsx-art figcaption {
-  display:flex!important;align-items:baseline!important;justify-content:space-between;gap:1em;
-  background:linear-gradient(transparent,#050407e8)!important;padding:2em .65em .45em!important
+  display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between;gap:1em;
+  background:linear-gradient(transparent,#050407e8 60%)!important;
+  z-index:1!important;inset:auto 0 0!important;padding:1.5em 1em .65em!important;text-shadow:0 1px 2px black!important
  }
  #game #win[data-scr=destan] .dsx-art figcaption :is(small,b) {font:600 1em/1.1 "Source Serif 4",Georgia,serif!important;letter-spacing:0!important}
  #game #win[data-scr=destan] .dsx-info {
@@ -122,7 +146,7 @@
  #game #win[data-scr=destan] .dsx-play {font:500 1em/1.3 "K11 Sans",Arial,sans-serif!important;color:#f4dfba!important}
  #game #win[data-scr=destan] .dsx-odul {
   padding:.25em .55em!important;border:1px solid #7c5e39!important;border-radius:5px;
-  background:linear-gradient(90deg,#1a1410,#35271e,#1a1410)!important;justify-content:center!important;gap:.55em!important
+  background:#37291c var(--r-diyalog_paneli_v10_9slice,none) center/104% 135% no-repeat!important;justify-content:center!important;gap:.55em!important
  }
  #game #win[data-scr=destan] .dsx-odul>b,#game #win[data-scr=destan] .dsx-info .chip {font:inherit!important;letter-spacing:0!important;text-align:center!important}
  #game #win[data-scr=destan] .dsx-ft {gap:var(--epic-gap)!important;flex-wrap:wrap!important}
@@ -130,11 +154,29 @@
  #game #win[data-scr=destan] .ds-btns button {
   display:flex!important;align-items:center!important;justify-content:center!important;
   min-height:44px!important;min-width:55px!important;padding:.4em .65em!important;
-  background:linear-gradient(#573920,#251916)!important;border:1px solid #b18a4b!important;
+  background:#35291e var(--r-buton_ikincil_v9_9slice,none) center/100% 100% no-repeat!important;border:1px solid #b18a4b!important;
   color:#ffecce!important;font:700 1em/1.1 "Source Serif 4",Georgia,serif!important;
   text-transform:uppercase!important;border-radius:4px!important
  }
- #game #win[data-scr=destan] .ds-btns button[data-a=destanPlay] {background:linear-gradient(#a02714,#530d07)!important;border-color:#ffd191!important}
+ #game #win[data-scr=destan] .ds-btns button[data-a=destanPlay] {background:#75190e var(--r-buton_parcala_v9_9slice,none) center/100% 100% no-repeat!important;border-color:#ffd191!important}
+ #game #win[data-scr=destan] .dsx-excerpt {display:none}
+ @media (min-height:540px) and (min-width:870px), (min-width:540px) and (min-height:870px) {
+  #game #win[data-scr=destan] .dsx-excerpt {
+   display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+   font:italic 600 1em/1.22 "Source Serif 4",Georgia,serif;color:#efc987;margin:0
+  }
+  #game #win[data-scr=destan] .dsx-odul {display:grid!important;justify-items:center!important;gap:.25em!important}
+  #game #win[data-scr=destan] .dsx-odul .dsx-rt {flex-direction:column!important;gap:.1em!important;padding:.08em .6em!important}
+  #game #win[data-scr=destan] .dsx-odul .dsx-rt .rib {--rib:clamp(28px,calc(.055 * var(--lh)),54px)!important}
+  #game #win[data-scr=destan] .dsx-it b {font-weight:650!important;font-size:1.08em!important}
+  #game #win[data-scr=destan] .dsx-art figcaption {padding:2em 1.25em .7em!important}
+  #game #win.full[data-scr=destan] .frame>header h2 {grid-column:1 / -1;grid-row:1;max-width:56%}
+  #game #win.full[data-scr=destan] .frame>header :is(.wres,.x) {grid-row:1}
+  #game #win[data-scr=destan] .ds-btns button {min-width:6.5em!important}
+ }
+ @media (max-width:740px) and (orientation:landscape),(max-height:740px) and (orientation:portrait) {
+  #game #win.full[data-scr=destan] .frame>header h2 {padding:.25em 1em!important;font-size:1.08em!important}
+ }
  #game #win[data-scr=destan] .ds-btns button:disabled {opacity:.58}
  #game #win[data-scr=destan] .dsx button:focus-visible {outline:2px solid #fee5a3;outline-offset:-3px}
 }

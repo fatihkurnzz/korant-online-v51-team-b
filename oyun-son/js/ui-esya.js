@@ -161,7 +161,7 @@ function cxMobs() {
   const entry = id => `<button class="book-name" data-a="cxRead" data-id="${id}" aria-pressed="${id === mobs[0]}">${mobImg(id)}<span>${esc(MOBS[id].name)}</span></button>`;
   return `<div class="book-beasts"><nav class="book-zones" aria-label="Bölge">${ZONES.map(z => `<button data-a="cxZone" data-z="${z.id}" aria-pressed="${z.id === CX.zone}">${ri('zone'+z.id)}${esc(z.name)}</button>`).join('')}</nav>
     <div class="book-index"><input id="cx-search" type="search" placeholder="Yaratık ara…" aria-label="Bölgede yaratık ara" autocomplete="off">
-      <div class="book-list">${mobs.map(entry).join('')}</div></div>
+      <div class="book-list" data-page-list>${mobs.map(entry).join('')}</div></div>
     <article class="book-entry" aria-live="polite">${beastPage(mobs[0])}</article></div>`;
 }
 function beastPage(id) {

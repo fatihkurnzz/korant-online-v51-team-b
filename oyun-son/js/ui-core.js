@@ -354,7 +354,8 @@ export function syncTabs() {
 // Dokunmatik dışındaki girişlerde ok tuşları yalnız odağı taşır.
 // Enter ve boşluk mevcut düğmeyi çalıştırır, veri sorgusu başlatmak odağa bağlı değildir.
 function moveTabFocus(event) {
-  const nav = event.currentTarget;
+  const nav = event.target.parentElement;
+  if (nav !== event.currentTarget && !nav?.hasAttribute('data-page-list')) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const keys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'];
   if (!keys.includes(event.key)) return;
@@ -409,6 +410,7 @@ function drawWin() {
   win.className = derliMi(W) ? 'win full derli' : 'win full'; // 22 Kas (kullanıcı): bütün pencerelerde sekmeler solda (eski 'top' seçeneği yok sayılır)
   win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame"><header>${W.back ? `<button class="x bk" data-a="${W.back}" aria-label="Geri">‹</button>` : ''}${embOf(W.title)}<h2>${W.displayTitle ? esc(W.displayTitle) : W.title}</h2><div class="wres"></div><button class="x" data-a="closeWin" aria-label="Kapat">✕</button></header>
     <div class="wbody">${W.tabs ? `<nav class="tabs" aria-label="${esc(plainTitle(W.title))}"></nav>` : ''}<section class="page" id="page"></section></div></div>`;
+  win.querySelector('#page').addEventListener('keydown', moveTabFocus);
   watchTabs();
   hooks.icmWin?.(win, W); // P30: iç mekân sahnesi (js/ic-mekan.js); mekânı olmayan pencerede hiçbir şey yapmaz
   window.__KORANT_YAPIT?.pencere?.(win, plainTitle(W.title)); // Yapıt derlemesi (tools/yapit): yerel kip notu; ana yayında tanımsız → hiçbir şey yapmaz
@@ -450,7 +452,14 @@ export function redraw() {
   // Canlı Oba Avı yenilenirken ve satın alırken açık sütunun konumunu koru.
   const clanScroll = new Map([...page.querySelectorAll('.clan-pane, .p25c-sr[data-view]')].map(el => [el.dataset.view, el.scrollTop]));
   const positions = rememberLists(page);
+  const focused = document.activeElement;
+  const listKey = focused?.matches('[data-page-list] > button:focus-visible') && page.contains(focused)
+    ? { action: focused.dataset.a, id: focused.dataset.id } : null;
   page.innerHTML = W.render(W.tab);
+  if (listKey) {
+    const buttons = page.querySelectorAll('[data-page-list] > button');
+    Array.from(buttons).find(b => b.dataset.a === listKey.action && b.dataset.id === listKey.id)?.focus({ preventScroll: true });
+  }
   for (const el of page.querySelectorAll('[data-list-scroll]')) {
     const y = positions.get(el.dataset.listScroll);
     if (y) el.scrollTop = y;

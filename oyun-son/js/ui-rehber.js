@@ -308,7 +308,7 @@ let sel = 'baslarken';
 const html = s => `<h3 class="rh-h">${svg(s.icon)}<span>${s.title}</span></h3><p class="rh-intro">${s.intro}</p>${s.items().map(x => (x[0] === '#' ? `<h4 class="rh-sub">${x.slice(2)}</h4>` : x[0] === '<' ? x : `<p class="rh-li">${x}</p>`)).join('')}${s.tip ? `<div class="hint rh-tip"><b>İpucu.</b> ${s.tip}</div>` : ''}${s.go ? `<div class="mbtns rh-go"><button class="btn green" data-a="rhGo" data-id="${s.id}">${s.go.label} ›</button></div>` : ''}`;
 export function renderRehber() {
   const s = SECTIONS.find(x => x.id === sel) || SECTIONS[0];
-  return `<div class="rh"><nav class="rh-nav" aria-label="Rehber bölümleri">${SECTIONS.map(x => `<button data-a="rhSel" data-id="${x.id}" class="${x.id === s.id ? 'on' : ''}"><i>${svg(x.icon)}</i><span>${x.title}</span></button>`).join('')}</nav><article class="rh-page">${html(s)}</article></div>`;
+  return `<div class="rh"><nav class="rh-nav" data-page-list aria-label="Rehber bölümleri">${SECTIONS.map(x => `<button data-a="rhSel" aria-pressed="${x.id === s.id}" data-id="${x.id}" class="${x.id === s.id ? 'on' : ''}"><i>${svg(x.icon)}</i><span>${x.title}</span></button>`).join('')}</nav><article class="rh-page">${html(s)}</article></div>`;
 }
 ACT.rhSel = d => {
   const y = document.querySelector('#page .rh-nav')?.scrollTop || 0;
