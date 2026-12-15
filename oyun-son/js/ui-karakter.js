@@ -1,3 +1,4 @@
+import { paintLook } from './kahraman-renk.js';
 import { heroBust } from './astra.js';
 // Hesap ve karakter yerleri (sürüm 13): karakter seçme ekranı. Oluşturma ekranı ui-olustur.js'tedir (ACT.charCreate).
 // Kurallar shared/account.js (char.list / char.create / char.select / char.nameFree); istemci api.js act('char.*').
@@ -43,6 +44,7 @@ function stage(c, first) {
   if (im.getAttribute('src') !== src) {
     im.classList.remove('swap'); im.src = src || ''; void im.offsetWidth; im.classList.add('swap');
   }
+  paintLook(im, c.race, c.cls, gOf(c), c.look);
   placeHero(c);
   if (first) box.querySelector('.roster-slot.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }

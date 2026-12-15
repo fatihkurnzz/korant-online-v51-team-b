@@ -1,3 +1,4 @@
+import { paintLook } from './kahraman-renk.js';
 import { heroBust } from './astra.js';
 // Kapı (bölgeler, zindanlar, etkinlikler, meydan), savaş öncesi "VS" ekranı, savaşı başlatma ve sonuç.
 import { p24Img, p24ImgSync } from './ui-kaplama.js';
@@ -226,6 +227,12 @@ export function duelFigure(race, cls, sex) {
   const src = sprUrl(race, cls, sex);
   if (!src) return '';
   const [x,y,r,b] = sprBox(race, cls, sex) || [0,0,512,768];
+  if (race === S.faction && S.char) {
+    requestAnimationFrame(() => {
+      const im = document.querySelector('#win .duel-card.player figure img');
+      if (im?.getAttribute('src') === src) paintLook(im, race, cls, sex, S.char.look || S.char);
+    });
+  }
   return `<figure style="--sw:${r-x};--sh:${b-y};--x:${-100*x/512}%;--y:${-100*y/768}%">
     <img src="${src}" draggable="false" alt="${esc(CLASSES[cls].name)}">
   </figure>`;

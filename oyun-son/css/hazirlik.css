@@ -66,7 +66,7 @@
   position:relative;overflow:clip;width:min(96cqw,calc(98cqh * var(--sw) / var(--sh)));aspect-ratio:var(--sw) / var(--sh);margin:0;
   filter:drop-shadow(0 6px 5px #0009);pointer-events:none
  }
- #game #win .duel-art figure img {
+ #game #win .duel-art figure :is(img,canvas.hero-tone) {
   position:absolute;inset:0 auto auto 0;
   /* Tam tuval alfa kutusundan daha geniş. Genel resim sınırı burada figürü ezer. */
   width:calc(51200% / var(--sw))!important;height:auto!important;

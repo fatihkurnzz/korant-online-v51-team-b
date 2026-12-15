@@ -1,3 +1,4 @@
+import { paintLook, eyePoint } from './kahraman-renk.js';
 import { formYukle } from './astra.js';
 // 05 ve R004 aynı gerçek karakter taslağını düzenler. İki halkın düzeni farklıdır.
 // Tam boy sınıf resmidir. Kullanıcı kararı gereği yüz seçimi yok. Kayıt için oyunun varsayılanı korunur.
@@ -60,7 +61,12 @@ function open() {
   const b = V.box = document.createElement('div');
   b.id = 'olz'; b.className = 'birth'; b.dataset.page = 'colors';
   const n = (ACC?.chars || []).length;
-  b.innerHTML = `<div id="vzhero" class="birth-figure" aria-hidden="true"><img alt="" draggable="false"></div>
+  b.innerHTML = `<div class="birth-window" aria-hidden="true"><div id="vzhero" class="birth-figure"><img alt="" draggable="false"></div></div>
+    <button data-o="inspect" aria-label="Yakından bak" aria-pressed="false">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="13" cy="13" r="9"/><path d="M20 20L28 28M9 13H17"/><path d="M13 9V17"/>
+      </svg>
+    </button>
     <header>
       <button class="birth-return" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
       <span class="birth-slots" title="${LOCAL ? 'Karakterler bu cihazda saklanır.' : ''}"><span>Karakterler</span> ${n}/${ACC?.max || CHAR.slots}</span>
@@ -130,6 +136,13 @@ function onClick(e) {
   hooks.sfx?.('tap', 'olz'); wake();
   const d = b.dataset, L = CR.look;
   switch (d.o) {
+    case 'inspect': {
+      const large = V.box.classList.toggle('birth-zoom');
+      b.setAttribute('aria-pressed', String(large));
+      b.setAttribute('aria-label', large ? 'Tam boy göster' : 'Yakından bak');
+      placeHero();
+      return;
+    }
     case 'page': {
       V.box.dataset.page = d.v;
       for (const tab of b.parentElement.children) tab.setAttribute('aria-pressed',String(tab === b));
@@ -146,6 +159,7 @@ function onClick(e) {
       for (const swatch of b.parentElement.children) swatch.setAttribute('aria-checked', String(swatch === b));
       b.closest('.birth-palette').querySelector('output').textContent = colorName(d.v);
       showColor(b);
+      paintLook(V.box.querySelector("#vzhero img"), CR.race, CR.cls, CR.gender, L);
       return;
     }
     case 'race': if (NF?.closed === d.v) return toast(FULL_TEXT); if (CR.race === d.v) return; CR.race = d.v; Object.assign(CR, SIDE_DEF[d.v]); CR.look.hair = lookDefault(CR.race, CR.cls, CR.gender).hair; applyFactionNames(CR.race); fitLook(false); redraw(); return;
@@ -272,6 +286,7 @@ function hero() {
   setMood(CR.race); stageRace(CR.race, true); B.dataset.race = CR.race; B.dataset.cls = CR.cls; B.dataset.g = CR.gender;
   const im = B.querySelector('#vzhero img'), u = sprUrl(CR.race, CR.cls, CR.gender);
   if (im && im.getAttribute('src') !== u) { im.classList.remove('swap'); void im.offsetWidth; im.src = u || ''; im.classList.add('swap'); }
+  paintLook(im, CR.race, CR.cls, CR.gender, CR.look);
   placeHero(); wake();
 }
 // Ayak hizası: görünür alt sınır (BOX y1) ortak ayak çizgisine; görünür yükseklik eşit; genişlik orta alana sığar.
@@ -288,6 +303,19 @@ function placeHero() {
   const room = right.offsetLeft - left.offsetLeft - left.offsetWidth;
   const s = Math.min(Math.max(1, foot - top) / (bx[3] - bx[1]), Math.max(1, room - 8) / (bx[2] - bx[0]));
   const cx = right.offsetLeft - room / 2;
+  const frame = h.parentElement, inspect = B.querySelector('[data-o=inspect]');
+  const edge = B.querySelector('header').offsetHeight + 4;
+  inspect.style.top = edge + 'px';
+  inspect.style.right = W - right.offsetLeft + 2 + 'px';
+  if (B.classList.contains('birth-zoom')) {
+    const [x,y] = eyePoint(CR.race, CR.cls, CR.gender);
+    const height = Math.max(1, foot - edge);
+    const scale = Math.max(s, Math.min(room / 165, height / 191));
+    frame.style.cssText = `left:${cx-room/2}px;top:${edge}px;width:${room}px;height:${height}px`;
+    h.style.cssText = `--axis:50%;width:${512*scale}px;height:${768*scale}px;left:${room/2-x*scale}px;top:${height*.392-y*scale}px`;
+    return;
+  }
+  frame.removeAttribute('style');
   h.style.cssText = `--ground:${bx[3] / 768 * 100}%;--axis:${(bx[0]+bx[2])/1024*100}%;width:${512 * s}px;height:${768 * s}px;left:${cx - ((bx[0] + bx[2]) / 2) * s}px;top:${foot - bx[3] * s}px`;
 }
 
