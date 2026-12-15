@@ -45,19 +45,26 @@ function watchDesk(D, details) {
   return `<section class="social-room watch-desk">
     <img class="watch-guide" alt="" draggable="false" src="${portrait}">
     <div class="watch-heading"><b>${title}</b><small>${esc(npc)} · ${waves} dalga / ${runMin} dakika · Lav Yürek</small></div>
-    ${cur().watchDetails ? `<div class="watch-notes nb">${details}</div>` : `<div class="watch-sheet">${lines}</div>`}
-    <div class="watch-info"><button data-a="nbDetails">${cur().watchDetails ? '‹ Kayıt bilgileri' : 'Kurallar ve ödüller ›'}</button>
+    ${cur().watchDetails ? `<div class="watch-notes" id="watch-content" tabindex="0" aria-label="Kurallar ve ödüller">${details}</div>` : `<div class="watch-sheet" id="watch-content" tabindex="0" aria-label="Kayıt bilgileri">${lines}</div>`}
+    <div class="watch-info"><button data-a="nbDetails" aria-controls="watch-content">${cur().watchDetails ? '‹ Kayıt bilgileri' : 'Kurallar ve ödüller ›'}</button>
     ${reg ? '<span>Kayıtlıyken başka savaşa giremezsin.</span>' : ''}</div>
     <div class="watch-foot"><button ${reg ? 'data-a="' + (D.joined ? 'nbLeave' : 'nbJoin') + '"' : 'disabled'}>${label}</button>
     <div>${note}${locked ? '' : ` <time data-watch="${end}">${mmss(end - now())}</time>`}</div></div>
   </section>`;
 }
-ACT.nbDetails = () => { const w = cur(); if (w?.title === NOBET.name) { w.watchDetails = !w.watchDetails; redraw(); } };
+ACT.nbDetails = () => {
+  const w = cur();
+  if (w?.title !== NOBET.name) return;
+  w.watchDetails = !w.watchDetails;
+  redraw();
+  document.querySelector('#page .watch-info button')?.focus({ preventScroll: true });
+};
 
 function html(D) {
   if (!D) return '<p class="mut">Yükleniyor…</p>';
+  const quote = "“Kristal söndüğü gün Tarikat geri döner. İki ırk da olsa, nöbeti birlikte tutacaksınız.”";
   const b = NOBET.brackets, intro = `<div class="nb-head">${art()}<div class="nb-hd"><small>${esc(NOBET.npc)} · ${esc(NOBET.place)}</small><b>${esc(NOBET.name)}</b>
-    <p>“Kristal söndüğü gün Tarikat geri döner. İki ırk da olsa, nöbeti birlikte tutacaksınız.”</p></div></div>`;
+    <p>${quote}</p></div></div>`;
   const rules = `<div class="nb-rules"><span><b>Her ${NOBET.every} dakikada bir</b></span><span><b>${b.low.name}</b> · <b>${b.high.name}</b> ayrı nöbet</span>
     <span>Ücret <b>${fmt(NOBET.fee)} akçe</b></span><span>${NOBET.runMin} dk · ${NOBET.waves} dalga</span><span>Irkınla otomatik parti · her partide bir ${esc(CLASSES.priest?.name || 'Rahip')}</span><span>Parti hedefi: <b>dalgaların %${Math.round(NOBET.share * 100)}'u</b></span></div>`;
   const desk = !D.br || D.phase === 'wait' || D.phase === 'reg';
@@ -78,7 +85,7 @@ function html(D) {
   // Haftalık tam sandık hakkı (shared/nobet.js weeklyChests): tavandan sonra sandık yalnız akçe verir
   const hak = D.weekMax ? `<p class="mut nb-foot nb-hak">Tam sandık (Köz, Yakut, taş, mühür) haftada en çok ${D.weekMax} kez alınır; sonraki zaferlerde sandıktan yalnız akçe çıkar. Bu hafta kalan hak: ${D.weekLeft}/${D.weekMax}</p>` : '';
   const info = `${chests}<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p>${hak}`;
-  if (desk) return watchDesk(D, `${intro}${rules}${info}`);
+  if (desk) return watchDesk(D, `<p class="watch-quote">${quote}</p>${rules}${info}`);
   return `<div class="nb">${intro}${body}${parties}${rules}${top}${info}</div>`;
 }
 

@@ -17,10 +17,11 @@
  #game #modal .dlgbox .dlg[data-npc=edran] {--hall:url(../interiors/elentha/taht-salonu/bg.webp)}
  #game #modal .dlgbox .dlg[data-npc=volgar] {--hall:url(../interiors/kragmir/taht-salonu/bg.webp)}
  #game #modal .dlgbox .dlg:is([data-npc=edran],[data-npc=volgar]) {
-  background:linear-gradient(160deg,#100e1738 30%,#090612ba 84%),var(--hall) center/cover!important
+  /* Sağda tahta oturan ikinci hükümdar kadrajın dışında kalır. */
+  background:var(--hall) left 35%/188% auto no-repeat,#100e17!important
  }
  #game #modal .dlgbox .dlg:is([data-npc=yashka],[data-npc=halvor],[data-npc=bran]) {
-  background:linear-gradient(165deg,#16131d0a 23%,#08060fa3 83%),url(../sahneler/yemin_pazari.webp) center/cover!important
+  background:url(../sahneler/yemin_pazari.webp) center/cover!important
  }
  #game #modal .dlgbox .dlg :is(.dlg-por,.dlg-serit,.dlg-ad,.dlg-txt,.dlg-btns,.dlg-say,.dlg-b) {
   display:block!important;position:static!important;inset:auto!important;
@@ -46,7 +47,7 @@
   position:absolute!important;inset:auto calc(5% + var(--sar,0px)) var(--floor) calc(5% + var(--sal,0px))!important;
   height:var(--lap)!important;display:grid!important;grid-template:auto minmax(0,1fr) auto/1fr auto!important;z-index:3!important;
   gap:calc(var(--pad)*.46) var(--pad)!important;padding:var(--pad) calc(var(--pad)*1.7)!important;
-  background:linear-gradient(120deg,#161621fb,#090a10fa),var(--a-ui_halk_panel_center_tile_512) center/380px!important;
+  background:#101019 var(--r-tooltip_cerceve_v10_9slice) center/104% 120% no-repeat!important;
   border:1px solid var(--brass)!important;border-radius:5px!important;
   box-shadow:0 5px 22px #000c,inset 0 0 0 3px #08090f,inset 0 0 0 4px #74562369!important
  }
@@ -61,16 +62,33 @@
  #game #modal .dlgbox .dlg .dlg-btns .dlg-b {
   display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;
   min-width:44px!important;min-height:44px!important;flex:0 1 22%!important;
-  padding:.25em .6em!important;background:linear-gradient(#24613f,#10321e)!important;border:1px solid #77bd86!important;
+  padding:.25em .6em!important;background:#143322 var(--r-liste_satiri_v10_9slice) center/115% 162% no-repeat!important;
+  background-blend-mode:luminosity!important;border:1px solid #77bd86!important;
   border-radius:5px!important;box-shadow:inset 0 0 0 2px #0004,inset 0 2px 2px #fff4!important;
   font-weight:700!important;line-height:1.12!important;text-transform:uppercase!important;text-shadow:0 1px 3px #000!important
  }
- #game #modal .dlgbox .dlg .dlg-btns .dlg-b.ana {order:-1;background:linear-gradient(#b68330,#714619)!important;border-color:#ffdc86!important}
- #game #modal .dlgbox .dlg .dlg-btns .dlg-b.dlg-exit {
-  margin-left:auto!important;flex-basis:18%!important;background:linear-gradient(#292e43,#141723)!important;border-color:var(--brass)!important
+ #game #modal .dlgbox .dlg .dlg-btns .dlg-b.ana {background:#805122 var(--r-buton_kusan_altin_v9_9slice) center/111% 133% no-repeat!important;background-blend-mode:normal!important;border-color:#ffdc86!important}
+ #game #modal .dlgbox .dlg .dlg-btns .dlg-b.dlg-exit,
+ #game #modal .dlgbox .dlg:is([data-npc=edran],[data-npc=volgar]) .dlg-btns [data-a=closeModal].dlg-b {
+  margin-left:auto!important;order:2!important;flex-basis:18%!important;
+  background:#181a23 var(--r-buton_ikincil_v9_9slice) center/111% 136% no-repeat!important;background-blend-mode:normal!important;border-color:var(--brass)!important
  }
+ #game #modal .dlgbox .dlg .dlg-btns .dlg-b[data-a=gateDestan] {
+  background:#805122 var(--r-buton_kusan_altin_v9_9slice) center/111% 133% no-repeat!important;
+  border-color:#ffce74!important;background-blend-mode:normal!important
+ }
+ #game #modal .dlgbox .dlg .dlg-btns .dlg-b.dlg-prev {
+  flex:0 0 max(44px,calc(.068 * var(--lh)))!important;padding:0!important;order:-2!important;
+  background:#151520 var(--r-buton_ikincil_v9_9slice) center/129% 135% no-repeat!important;
+  background-blend-mode:normal!important;border-color:var(--brass)!important;
+  font:700 max(26px,1.45em)/1 Georgia,serif!important
+ }
+ #game #modal .dlgbox .dlg .dlg-txt:focus-visible {outline:1px solid #e7ca84;outline-offset:1px}
  #game #modal .dlgbox .dlg .dlg-btns .dlg-b:active {filter:brightness(1.35)}
  #game #modal .dlgbox .dlg .dlg-btns .dlg-b:focus-visible {outline:2px solid white!important}
+ #game #modal .dlgbox .dlg:is([data-npc=edran],[data-npc=volgar]) .dlg-por {left:2%!important;top:12%!important}
+ #game #modal .dlgbox .dlg[data-npc=yashka] .dlg-por {top:16%!important;left:5%!important}
+ #game #modal .dlgbox .dlg .dlg-txt {scrollbar-width:thin;scrollbar-color:#ab9054 #141522}
  #game #modal .box.dlgbox>.mx::after {content:none!important}
  #game #modal .box.dlgbox>.mx {z-index:6!important;min-width:44px!important;min-height:44px!important}
  @media (max-height:480px) and (orientation:landscape),(max-width:480px) and (orientation:portrait) {

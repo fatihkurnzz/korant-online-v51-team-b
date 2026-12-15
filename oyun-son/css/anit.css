@@ -8,7 +8,7 @@
   position:relative!important;inset:auto!important;display:grid!important;place-items:stretch!important;
   min-width:0!important;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;
   padding:0!important;border:0!important;margin:0!important;transform:none!important;translate:none!important;
-  background:linear-gradient(#090f196b,#1c25303d 58%,#17141783),url(../sahneler/savas_pvp_arena.webp) center/cover!important;
+  background:url(../sahneler/savas_pvp_arena.webp) center/cover!important;
   overflow:hidden!important;container:march / size!important;zoom:1!important
  }
  #game #modal .anit-box>.mx,#game #modal .anit-box::before,#game #modal .anit-box::after,
@@ -17,7 +17,7 @@
   --gold:#e7bd74;--font:"Source Serif 4",Georgia,serif;--stroke:#a47a46;
   color:#fbe9c5;font:500 clamp(11px,min(1.23cqw,2.55cqh),27px)/1.2 "K11 Sans",Arial,sans-serif;
   display:grid;grid-template-rows:max(44px,14cqh) minmax(0,1fr) max(96px,21.5cqh);text-shadow:0 2px 4px #000;
-  isolation:isolate;background:radial-gradient(ellipse at 51% 4%,#edd49a33,transparent 45%)
+  isolation:isolate;background:linear-gradient(#080b1594,transparent 42%,#0908119c)
  }
  #game #modal .march button {
   min-width:44px!important;min-height:44px!important;width:auto!important;height:auto!important;
@@ -41,35 +41,34 @@
  #game .march-heading strong::after {content:"";position:absolute;inset:auto 4% -.3em;height:2px;background:linear-gradient(90deg,transparent,#ecbc66,transparent)}
  #game .march-heading button {justify-self:end}
  #game .march-field {position:relative;display:grid;grid-template-columns:22% 1fr 22%;align-items:center;padding:0 4cqw}
- #game .march-flag {--cloth:#16375b;--icon:var(--v16-arma-sancak);position:relative;width:93%;height:84%;margin:auto;filter:drop-shadow(0 .5em .5em #090711a0)}
- #game .march-flag.ocak {--cloth:#7c1619;--icon:var(--v16-arma-ocak)}
- #game .march-flag::before {
-  content:"";position:absolute;z-index:1;inset:8% -2% auto;height:max(4px,.6cqw);border-block:1px solid #241908;
-  background:linear-gradient(#624016,#ecc980,#67432c);clip-path:polygon(0 50%,6% 0,94% 0,100% 50%,94% 100%,6% 100%)
+ #game .march-flag {
+  --cloth:#132842;position:relative;width:100%;height:94%;margin:auto;filter:drop-shadow(0 .5em .5em #090711a0)
  }
+ #game .march-flag.ocak {--cloth:#431515}
+ #game .march-flag img {position:absolute;inset:0;width:100%;height:85%;object-fit:contain}
  #game .march-flag>div {
-  position:absolute;inset:2% 9% 0;display:flex;align-items:center;flex-direction:column;gap:.18em;
-  background:repeating-linear-gradient(92deg,#06061157 2%,transparent 14%,#ffcf9313 20%,transparent 24%),
-   linear-gradient(transparent 43%,#0009),var(--cloth);
-  clip-path:polygon(0 0,12% 0,12% 7%,44% 7%,44% 0,56% 0,56% 7%,88% 7%,88% 0,100% 0,100% 76%,50% 100%,0 76%);
-  color:#f6d599;text-transform:uppercase;font:700 max(11px,min(1.9cqw,4.6cqh))/1.06 var(--font);
-  box-shadow:inset 0 0 0 3px #654221,inset 0 0 0 5px #ae8656,inset 0 .9em 1.4em #150b06a3
+  position:absolute;inset:auto 4% 3%;display:grid;justify-items:center;
+  background:linear-gradient(#0b0b0ec9,var(--cloth));border:1px solid #b18b50;padding:.29em .5em;
+  color:#f6d599;text-transform:uppercase;font:700 max(11px,min(1.8cqw,4.2cqh))/1.1 var(--font)
  }
- #game .march-flag.home>div {box-shadow:inset 0 0 0 2px #402d1a,inset 0 0 0 4px #ffe2a3,inset 0 0 1em #ffd57167}
- #game .march-flag i {margin-top:12%;width:73%;height:42%;flex:none;background:var(--icon) center/contain no-repeat;filter:drop-shadow(0 .12em .15em #000)}
+ #game .march-flag.home>div {border-color:#ffe2a3;box-shadow:inset 0 0 .8em #ffd57152,0 0 .6em #fad9946e}
  #game .march-flag span {font-size:max(11px,.67em)}
  #game .march-versus {
   display:grid;grid-template-columns:1fr 23% 1fr;place-items:center;text-align:center;
   height:24%;background:linear-gradient(90deg,transparent,#122235e8 15%,#19171e 50%,#3b1b19dd 85%,transparent);
   border-block:1px solid #d2af71;font-size:1.16em
  }
- #game .march-versus img {position:absolute;width:min(16cqw,30cqh);height:auto;filter:drop-shadow(0 .25em .4em #090711)}
+ #game .march-seal {
+  position:absolute;display:grid;place-items:center;width:min(14cqw,26cqh);aspect-ratio:1;
+  background:var(--v13-savas-vs-madalyon,radial-gradient(#0c111a 50%,#ae8959 53%,transparent 56%)) center/contain no-repeat;
+  color:#ffde97;font:700 min(3.8cqw,7cqh)/1 var(--font);filter:drop-shadow(0 .25em .4em #090711)
+ }
  #game .march-versus div:last-child {grid-column:3}
  #game .march-versus b {display:block;font:700 1.35em var(--font);color:#ffe39b}
  #game .march-level {position:absolute;top:76%;justify-self:center;background:#101119de;border:1px solid #b8965d;border-radius:2em;padding:.45em 1.3em;font-weight:bold}
  #game .march-bottom {display:grid;grid-template-columns:32% 1fr 32%;align-items:center;gap:2cqw;padding:0 2cqw 2cqh}
  #game .march-note,#game .march-prize {
-  display:grid;gap:.38em;background:linear-gradient(110deg,#13161ce8,#0a090cde);padding:.6em 1em;
+  display:grid;gap:.38em;background:#101625 var(--r-tooltip_cerceve_v10_9slice) center/111% 130% no-repeat;padding:.6em 1em;
   border-block:1px solid #ac8c5a;box-shadow:0 .2em .6em #130a0a9e
  }
  #game .march-note>b,#game .march-prize b {color:var(--gold);font:700 1.12em var(--font)}
@@ -78,7 +77,7 @@
  #game .march-prize span {display:flex;align-items:center;gap:.24em}
  #game .march-prize small {font-size:max(11px,.94em);color:#fcda9e}
  #game #modal .march .march-go {
-  background:linear-gradient(#c18a39,#734017 55%,#955623)!important;min-height:max(44px,9cqh)!important;
+  background:#784118 var(--r-buton_kusan_altin_v9_9slice) center/110% 134% no-repeat!important;min-height:max(44px,9cqh)!important;
   border:2px ridge #e7be7b!important;font-size:max(12px,1.61cqw)!important;text-transform:uppercase
  }
  #game #modal .march .march-go:disabled {filter:saturate(.28);cursor:default}
@@ -92,13 +91,11 @@
  #game .march-sheet button {justify-self:center}
  @container march (height < 680px) or (width < 1150px) {
   #game .march-note span {display:none}
-  #game .march-flag i {margin-top:13%;height:37%}
   #game .march-sheet {inset:4%;padding:1em}
   #game .march-prize,#game .march-note {padding:.36em .5em}
  }
  @container march (width < 760px) {
   #game .march-bottom {padding-inline:1%;grid-template-columns:23% 1fr 39%;gap:1%}
-  #game .march-flag i {height:32%;margin-top:16%}
   #game .march-flag>div {font-size:11px}
   #game .march-versus {height:32%;font-size:11px}
   #game .march-level {padding:.28em .7em}

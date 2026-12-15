@@ -1,7 +1,7 @@
 // Anıt Savaşı (shared/anit.js): Yemin Pazarı'nda Şaman Yashka'nın penceresinden girilir (Kristal Nöbeti ile aynı NPC).
 // Yashka'ya dokununca seçim: Kristal Nöbeti ya da Anıt Savaşı. Savaş ekranındaki puan/anıt şeridi combat.js'tedir.
 import { ri } from './icons.js';
-import { v16Yukle } from './p35-v16.js';
+import { r4Url } from './rev04.js';
 import { S } from './api.js';
 import { ACT, esc, fmt, showModal, closeModal, openWin, closeWin } from './ui-core.js';
 import { ANIT, bracketOf } from '../shared/anit.js';
@@ -20,9 +20,12 @@ ACT.yashkaNobet = () => { closeModal(); ACT.nobet(); };
 ACT.anit = () => {
   const br = bracketOf(S.lvl), left = Math.max(0, ANIT.daily - (S.daily?.anit || 0));
   const lock = S.lvl < ANIT.minLevel;
-  v16Yukle('ortak');
-  const flag = (id, group) => `<div class="march-flag ${id} ${id === S.faction ? 'home' : ''}">
-    <div><i aria-hidden="true"></i><b>${esc(FACTIONS[id].name)}</b><span>${group}</span></div></div>`;
+  const flag = (id, group) => {
+    const src = r4Url(id === 'ocak' ? 'ui:prop_banner_kragmir_512' : 'ui:prop_banner_elentha_512');
+    return `<div class="march-flag ${id} ${id === S.faction ? 'home' : ''}">
+      ${src ? `<img src="${src}" alt="" draggable="false">` : ''}
+      <div><b>${esc(FACTIONS[id].name)}</b><span>${group}</span></div></div>`;
+  };
   const reward = (caption, r) => `<div><b>${caption}</b><span>${ri('san')} ${r.san} Şan</span><span>${ri('akce')} ${fmt(S.lvl * r.akcePer)} Akçe</span></div>`;
   const caption = lock ? `Sv. ${ANIT.minLevel} gerekli` : left ? 'Anıt Savaşı’na gir' : 'Günlük hak bitti';
   showModal(`<section class="march" aria-label="${ANIT.name}">
@@ -31,7 +34,7 @@ ACT.anit = () => {
     <div class="march-field">
       ${flag('sancak','Ordusu')}
       <div class="march-versus"><div><span>Günlük hak</span><b>${left} / ${ANIT.daily}</b></div>
-        <img src="img/p27/vs_amblem.webp" alt="VS" draggable="false">
+        <strong class="march-seal" translate="no">VS</strong>
         <div><span>${ANIT.mon}</span><b>${ANIT.side} × ${ANIT.side}</b></div></div>
       ${flag('ocak','Lejyonu')}
       <div class="march-level">${ANIT.rounds} raunt · ${br ? 'Sv. '+br.min+'–'+br.max : 'Sv. '+ANIT.minLevel+'+'}</div>

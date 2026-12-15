@@ -23,19 +23,37 @@ function ciz(ilk) {
   const s = D.s; if (!s) return;
   const n = s.satirlar.length, son = D.i >= n - 1, r4 = kisiUrl('npc:' + s.kim), por = r4 || P?.url(s.kim); // REV04 portresi etkinse göz/ağız kareleri (eski portreye hizalı) çalışmaz
   const metin = s.html ? s.satirlar[D.i] : esc(s.satirlar[D.i]);
+  const masal = ['edran', 'volgar', 'yashka'].includes(s.kim);
+  const geri = masal && D.i ? '<button class="btn dlg-b dlg-prev" data-a="dlgPrev" aria-label="Önceki replik">‹</button>' : '';
   const dug = son
     ? (s.son.length ? s.son : [{ t: 'Tamam', a: 'closeModal', ana: true }]).map(b => `<button class="btn dlg-b ${b.ana ? 'ana' : ''}" data-a="${b.a}"${b.d ? Object.entries(b.d).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('') : ''}>${esc(b.t)}</button>`).join('')
     : '<button class="btn dlg-b ana" data-a="dlgNext">İleri <i aria-hidden="true">›</i></button>';
-  const body = `<div class="dlg" data-npc="${esc(s.kim || '')}" data-h="${s.halk === 'ocak' ? 'ocak' : 'sancak'}">
-    <div class="dlg-por${r4 ? ' r4n' : ''}">${por ? `<img src="${por}" alt="${esc(s.ad)}" draggable="false">` : s.svg}</div>
-    <section class="dlg-serit" aria-label="Konuşma">
-    <div class="dlg-ad"><b>${esc(s.ad)}</b>${s.unvan ? `<small>${esc(s.unvan)}</small>` : ''}</div>
-    <p class="dlg-txt" aria-live="polite" data-a="dlgNext">${metin}</p>
-    ${n > 1 ? `<span class="dlg-say">${D.i + 1} / ${n}</span>` : ''}
-    <div class="dlg-btns">${dug}${s.kim === 'yashka' && s.son.some(b => b.a === 'anit') ? '<button class="btn dlg-b dlg-exit" data-a="dlgClose">Ayrıl</button>' : ''}</div>
-    </section></div>`;
-  if (ilk) showModal(body, 'dlgbox');
-  else { const box = document.querySelector('#modal .box.dlgbox'); if (!box) return showModal(body, 'dlgbox'); box.querySelector('.dlg').outerHTML = body; }
+  const cikis = s.kim === 'yashka' && s.son.some(b => b.a === 'anit') ? '<button class="btn dlg-b dlg-exit" data-a="dlgClose">Ayrıl</button>' : '';
+  const adim = `${D.i + 1} / ${n}`, eylemler = geri + dug + cikis;
+  const dlg = !ilk && document.querySelector('#modal .box.dlgbox .dlg');
+  if (dlg && dlg.dataset.npc === s.kim) {
+    // Canlı metin bölgesi ve portre yerinde kalır. Yeni replik her zaman baştan okunur.
+    const yazi = dlg.querySelector('.dlg-txt'), sayac = dlg.querySelector('.dlg-say'), tuslar = dlg.querySelector('.dlg-btns');
+    const odak = tuslar.contains(document.activeElement) && document.activeElement.dataset.a;
+    yazi.innerHTML = metin;
+    yazi.scrollTop = 0;
+    if (sayac) sayac.textContent = adim;
+    tuslar.innerHTML = eylemler;
+    if (odak) {
+      const hedef = odak === 'dlgPrev' ? '.dlg-prev' : '[data-a=dlgNext]';
+      (tuslar.querySelector(hedef) || yazi).focus({ preventScroll: true });
+    }
+  } else {
+    const body = `<div class="dlg" data-npc="${esc(s.kim || '')}" data-h="${s.halk === 'ocak' ? 'ocak' : 'sancak'}">
+      <div class="dlg-por${r4 ? ' r4n' : ''}">${por ? `<img src="${por}" alt="${esc(s.ad)}" draggable="false">` : s.svg}</div>
+      <section class="dlg-serit" aria-label="Konuşma">
+        <div class="dlg-ad"><b>${esc(s.ad)}</b>${s.unvan ? `<small>${esc(s.unvan)}</small>` : ''}</div>
+        <p class="dlg-txt" aria-live="polite" aria-atomic="true" tabindex="-1" data-a="dlgNext">${metin}</p>
+        ${n > 1 ? `<span class="dlg-say">${adim}</span>` : ''}
+        <div class="dlg-btns">${eylemler}</div>
+      </section></div>`;
+    showModal(body, 'dlgbox');
+  }
   if (r4) durdur(); else if (por) canlan(s.kim, por, String(s.satirlar[D.i] || '').replace(/<[^>]+>/g, '').length);
 }
 
@@ -72,5 +90,6 @@ async function canlan(kim, por, uzunluk) {
     const adim = () => { if (!goster(s[i][0])) return; const d = s[i][1]; i++; if (i < s.length) Z.g = setTimeout(adim, d); else kirp(); }; adim(); }, 2500 + Math.random() * 3500); };
   if (U['goz-kapali']) kirp();
 }
+ACT.dlgPrev = () => { if (D.s && D.i > 0) { D.i--; ciz(false); } };
 ACT.dlgNext = () => { if (!D.s) return; if (D.i < D.s.satirlar.length - 1) { D.i++; ciz(false); } };
 ACT.dlgClose = () => { D.s = null; durdur(); closeModal(); };
