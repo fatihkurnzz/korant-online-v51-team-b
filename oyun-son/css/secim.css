@@ -15,6 +15,10 @@
 #tksel.roster button:focus-visible {outline:2px solid #fff4b4;outline-offset:-3px}
 #tksel.roster button:active {filter:brightness(1.24)}
 #tksel.roster button:disabled {cursor:progress;filter:saturate(.5)}
+.roster-window {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#tksel.roster .look-zoom {top:max(45px,8.7cqh);left:max(1.5cqw,var(--sal,0px))}
+#tksel.roster.roster-zoom .roster-window {mask-image:linear-gradient(#000 75%,transparent)}
+#tksel.roster.roster-zoom .roster-figure::before {display:none}
 .roster-figure {position:absolute;pointer-events:none;z-index:-1}
 .roster-figure img {display:block;position:relative;width:100%;height:100%;filter:drop-shadow(1px 4px 3px #03030bb8)}
 .roster-figure::after,.roster-figure::before {content:"";position:absolute;left:var(--axis);translate:-50% -50%;pointer-events:none;z-index:-1}

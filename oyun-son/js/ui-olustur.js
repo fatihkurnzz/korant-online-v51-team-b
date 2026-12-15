@@ -1,4 +1,4 @@
-import { paintLook, eyePoint } from './kahraman-renk.js';
+import { paintLook, inspectButton, toggleInspect, inspectHero } from './kahraman-renk.js';
 import { formYukle } from './astra.js';
 // 05 ve R004 aynı gerçek karakter taslağını düzenler. İki halkın düzeni farklıdır.
 // Tam boy sınıf resmidir. Kullanıcı kararı gereği yüz seçimi yok. Kayıt için oyunun varsayılanı korunur.
@@ -62,11 +62,7 @@ function open() {
   b.id = 'olz'; b.className = 'birth'; b.dataset.page = 'colors';
   const n = (ACC?.chars || []).length;
   b.innerHTML = `<div class="birth-window" aria-hidden="true"><div id="vzhero" class="birth-figure"><img alt="" draggable="false"></div></div>
-    <button data-o="inspect" aria-label="Yakından bak" aria-pressed="false">
-      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <circle cx="13" cy="13" r="9"/><path d="M20 20L28 28M9 13H17"/><path d="M13 9V17"/>
-      </svg>
-    </button>
+    ${inspectButton('data-o="inspect"')}
     <header>
       <button class="birth-return" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
       <span class="birth-slots" title="${LOCAL ? 'Karakterler bu cihazda saklanır.' : ''}"><span>Karakterler</span> ${n}/${ACC?.max || CHAR.slots}</span>
@@ -78,6 +74,7 @@ function open() {
       <div class="birth-scroll">
         <div id="olzl" role="radiogroup" aria-label="Halk"></div>
         <h3 class="birth-class-title" aria-live="polite">Sınıf Seç</h3><div class="birth-classes" role="radiogroup" aria-label="Sınıf"></div>
+        <div class="birth-role" aria-live="polite"></div>
         <h3>Cinsiyet</h3><div class="birth-gender" role="radiogroup" aria-label="Cinsiyet"></div>
       </div>
     </section>
@@ -137,9 +134,7 @@ function onClick(e) {
   const d = b.dataset, L = CR.look;
   switch (d.o) {
     case 'inspect': {
-      const large = V.box.classList.toggle('birth-zoom');
-      b.setAttribute('aria-pressed', String(large));
-      b.setAttribute('aria-label', large ? 'Tam boy göster' : 'Yakından bak');
+      V.box.classList.toggle('birth-zoom', toggleInspect(b));
       placeHero();
       return;
     }
@@ -284,6 +279,7 @@ function options() {
 function hero() {
   const B = V.box; if (!B) return;
   B.querySelector('.birth-class-title').textContent = CLASSES[CR.cls].name;
+  B.querySelector('.birth-role').textContent = CLASSES[CR.cls].role;
   setMood(CR.race); stageRace(CR.race, true); B.dataset.race = CR.race; B.dataset.cls = CR.cls; B.dataset.g = CR.gender;
   const im = B.querySelector('#vzhero img'), u = sprUrl(CR.race, CR.cls, CR.gender);
   if (im && im.getAttribute('src') !== u) { im.classList.remove('swap'); void im.offsetWidth; im.src = u || ''; im.classList.add('swap'); }
@@ -309,11 +305,7 @@ function placeHero() {
   inspect.style.top = edge + 'px';
   inspect.style.right = W - right.offsetLeft + 2 + 'px';
   if (B.classList.contains('birth-zoom')) {
-    const [x,y] = eyePoint(CR.race, CR.cls, CR.gender);
-    const height = Math.max(1, foot - edge);
-    const scale = Math.max(s, Math.min(room / 165, height / 191));
-    frame.style.cssText = `left:${cx-room/2}px;top:${edge}px;width:${room}px;height:${height}px`;
-    h.style.cssText = `--axis:50%;width:${512*scale}px;height:${768*scale}px;left:${room/2-x*scale}px;top:${height*.392-y*scale}px`;
+    inspectHero(h, CR.race, CR.cls, CR.gender, cx-room/2, edge, room, Math.max(1, foot-edge), s);
     return;
   }
   frame.removeAttribute('style');

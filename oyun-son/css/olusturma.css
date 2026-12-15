@@ -51,7 +51,16 @@
 #olzl,.birth-gender,.birth-classes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7cqw}
 #olzl {padding:0 1.95cqw}
 .birth-gender {padding:0 .75cqw}
-.birth-pages {display:none}
+.birth-pages,.birth-role {display:none}
+@container birth (min-width:970px) and (min-height:540px) {
+ #olz.birth[data-race=sancak] .birth-role {
+  display:block;text-align:center;color:#ead4a9;text-wrap:balance;
+  font:500 max(11px,1cqw)/1.15 "Source Serif 4",Georgia,serif;
+  padding:.4cqh .22cqw;background:linear-gradient(90deg,transparent,#78532940,transparent)
+ }
+ #olz.birth[data-race=sancak] .birth-nation .birth-scroll {gap:.65cqh}
+}
+
 .birth-classes {grid-template-columns:repeat(4,minmax(44px,1fr));gap:.3cqw}
 #olz.birth :is([data-o=race],[data-o=cls],[data-o=gender]) {
  display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -146,7 +155,7 @@
 #olz.birth[data-race=ocak] .birth-appearance {right:max(2.15cqw,var(--sar,0px))}
 #olz.birth[data-race=ocak] h2 {height:max(25px,6.2cqh);padding-top:.55cqh}
 #olz.birth[data-race=ocak] :is(#olzl,.birth-gender) {padding:0}
-#olz.birth[data-race=ocak] :is(.birth-banner::before,.birth-emblem,.birth-classes+h3,[data-o=cls] i,[aria-checked=true]:not([data-o=color])::after) {display:none}
+#olz.birth[data-race=ocak] :is(.birth-banner::before,.birth-emblem,.birth-role+h3,[data-o=cls] i,[aria-checked=true]:not([data-o=color])::after) {display:none}
 #olz.birth[data-race=ocak] :is([data-o=race],[data-o=gender]) {
  background:linear-gradient(#2e3341,#13131d);border:2px ridge #b18a4b;border-radius:4px;text-transform:none;height:max(44px,6.05cqh);min-height:44px;padding:0
 }
@@ -347,17 +356,17 @@
 #olz.birth .birth-window {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #olz.birth.birth-zoom .birth-window {mask-image:linear-gradient(#000 72%,transparent)}
 #olz.birth.birth-zoom .birth-figure::before {display:none}
-#olz.birth [data-o=inspect] {
+:is(#olz.birth,#tksel.roster) .look-zoom {
  position:absolute;display:grid;place-items:center;isolation:isolate;z-index:1;
- width:clamp(44px,4.4cqw,72px);aspect-ratio:1;color:#ffe7b4
+ width:clamp(44px,4.4cqw,72px);aspect-ratio:1;color:#ffe7b4;background:transparent
 }
-#olz.birth [data-o=inspect]::before {
+:is(#olz.birth,#tksel.roster) .look-zoom::before {
  content:"";position:absolute;inset:10%;border:1px solid #ca9d59;border-radius:50%;z-index:-1;
  background:radial-gradient(circle at 52% 32%,#43352c,#120e0a);box-shadow:inset 0 0 0 2px #1d120c,inset 0 0 0 3px #765534,0 1px 4px #000
 }
-#olz.birth [data-o=inspect] svg {width:44%;height:44%;pointer-events:none}
-#olz.birth.birth-zoom [data-o=inspect] svg path:last-child {display:none}
-#olz.birth.birth-zoom [data-o=inspect]::before {border-color:#ffe4ab;box-shadow:0 0 9px #f4a735ba,inset 0 0 0 2px #1b1006}
+:is(#olz.birth,#tksel.roster) .look-zoom svg {width:44%;height:44%;pointer-events:none}
+:is(#olz.birth,#tksel.roster) .look-zoom[aria-pressed=true] svg path:last-child {display:none}
+:is(#olz.birth,#tksel.roster) .look-zoom[aria-pressed=true]::before {border-color:#ffe4ab;box-shadow:0 0 9px #f4a735ba,inset 0 0 0 2px #1b1006}
 :is(.birth-figure,.roster-figure,.duel-art figure):has(>.hero-tone)>img {visibility:hidden}
 :is(.birth-figure,.roster-figure)>.hero-tone {
  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
@@ -375,9 +384,9 @@
 #olz.birth [data-o=color][aria-checked=true]::after {bottom:6%}
 @container birth (width >= 980px) and (height >= 560px) {
  #olz.birth[data-race=sancak] #olzl {padding:0 1.5cqw;gap:1cqw}
- #olz.birth[data-race=sancak] .birth-banner .birth-emblem {height:76%;width:100%;background-size:auto 112%}
+ #olz.birth[data-race=sancak] .birth-banner .birth-emblem {height:76%;width:100%;background-size:auto 102%}
  #olz.birth[data-race=sancak] .birth-banner b {z-index:1}
- #olz.birth[data-race=sancak] .birth-classes {gap:.45cqw}
+ #olz.birth[data-race=sancak] .birth-classes {gap:.35cqw;grid-template-columns:1fr 1.22fr 1fr 1fr}
  #olz.birth[data-race=sancak] [data-o=cls] {gap:7%}
  #olz.birth[data-race=sancak] [data-o=cls] i {width:78%;height:48%}
  #olz.birth[data-race=sancak] [data-o=cls][aria-checked=false] i {filter:drop-shadow(0 2px 2px #160a04) saturate(.8)}

@@ -123,3 +123,24 @@ export function paintLook(im, race, cls, gender, look) {
   if (im.complete) paint();
   else im.addEventListener('load',paint,{once:true});
 }
+
+// Oluşturma ve seçim, aynı çizimi ve aynı göz hizasını kullanır.
+export function inspectButton(action) {
+  return `<button class="look-zoom" ${action} aria-label="Yakından bak" aria-pressed="false">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="13" cy="13" r="9"/><path d="M20 20L28 28M9 13H17"/><path d="M13 9V17"/>
+      </svg>
+    </button>`;
+}
+export function toggleInspect(button) {
+  const active = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(active));
+  button.setAttribute('aria-label', active ? 'Tam boy göster' : 'Yakından bak');
+  return active;
+}
+export function inspectHero(h, race, cls, gender, left, top, width, height, minScale) {
+  const [x,y] = eyePoint(race, cls, gender);
+  const scale = Math.max(minScale, Math.min(width / 165, height / 191));
+  h.parentElement.style.cssText = `left:${left}px;top:${top}px;width:${width}px;height:${height}px`;
+  h.style.cssText = `--axis:50%;width:${512*scale}px;height:${768*scale}px;left:${width/2-x*scale}px;top:${height*.392-y*scale}px`;
+}

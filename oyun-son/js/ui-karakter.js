@@ -1,4 +1,4 @@
-import { paintLook } from './kahraman-renk.js';
+import { paintLook, inspectButton, toggleInspect, inspectHero } from './kahraman-renk.js';
 import { heroBust } from './astra.js';
 // Hesap ve karakter yerleri (sürüm 13): karakter seçme ekranı. Oluşturma ekranı ui-olustur.js'tedir (ACT.charCreate).
 // Kurallar shared/account.js (char.list / char.create / char.select / char.nameFree); istemci api.js act('char.*').
@@ -58,6 +58,14 @@ function placeHero(c = cards().find(x => x.id === SEL)) {
   const foot = Math.min(h * .84, (box.querySelector('p')?.offsetTop ?? h) - 4);
   const top = Math.max(box.querySelector('header').offsetHeight + 6, h * .157);
   const s = Math.min((foot - top) / (bx[3] - bx[1]), 1.92 * (right - cx) / (bx[2] - bx[0]));
+  const clip = figure.parentElement;
+  if (box.classList.contains('roster-zoom')) {
+    const edge = box.querySelector('header').offsetHeight;
+    const base = box.querySelector('p')?.offsetTop ?? h;
+    inspectHero(figure, c.race, c.cls, gOf(c), 0, edge, right, Math.max(1,base-edge), s);
+    return;
+  }
+  clip.removeAttribute('style');
   figure.style.cssText = `--foot:${100*bx[3]/768}%;--axis:${100*(bx[0]+bx[2])/1024}%;width:${512 * s}px;height:${768 * s}px;left:${cx - (bx[0] + bx[2]) * s / 2}px;top:${foot - bx[3] * s}px`;
 }
 let offView = null;
@@ -99,7 +107,8 @@ function drawSel() {
     ACT[b.dataset.a]?.(b.dataset, b);
   });
   const list = cards(), slots = Array.from({ length: max() }, (_, i) => list[i] || null);
-  view.innerHTML = `<div id="kshero" class="roster-figure" aria-hidden="true"><img alt="" draggable="false"></div>
+  view.innerHTML = `<div class="roster-window" aria-hidden="true"><div id="kshero" class="roster-figure"><img alt="" draggable="false"></div></div>
+    ${inspectButton('data-a="tkInspect"')}
     <header>
       <i aria-hidden="true"></i><h1>Karakter seçimi</h1>
       <div class="roster-count"><span>${LOCAL ? 'Yerel kayıt' : 'Karakterler'}</span> <b>${list.length} / ${max()}</b>
@@ -116,6 +125,11 @@ function drawSel() {
   if (game) game.insertBefore(view, document.getElementById('win')); else document.body.appendChild(view);
   offView = onView(() => requestAnimationFrame(() => { if (box === view) placeHero(); }));
 }
+ACT.tkInspect = () => {
+  if (!box || box.inert) return;
+  box.classList.toggle('roster-zoom', toggleInspect(box.querySelector('.look-zoom')));
+  placeHero();
+};
 ACT.tkPick = d => {
   if (SEL === d.id || !box || box.inert) return;
   const c = cards().find(x => x.id === d.id);
