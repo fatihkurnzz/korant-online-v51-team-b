@@ -187,7 +187,7 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
     const open = stageOpen(S, s.id, T), st = SS[s.id] || 0, p = R[i];
     if (st) son = i + 1; if (open) hedef = i;
     const boss = s.kind === 'boss', yarin = boss && open && !bossAvailable(S, s.id, T);
-    return `<button class="sf-d ${s.kind}${open ? '' : ' lock'}${st ? ' gecti' : ''}" style="left:${p[0]}%;top:${p[1]}%" data-a="stage" data-id="${s.id}" data-t="${T}" aria-label="${s.n}. ${esc(s.name)}"><b>${open ? s.n : svg('lock')}</b>${open ? (yarin ? '<em class="sf-y">Yarın</em>' : st ? stars(st) : '') : ''}${s.kind !== 'mob' ? `<i class="sf-tur">${boss ? 'Boss' : 'Kapı'}</i>` : ''}</button>`;
+    return `<button class="sf-d ${s.kind}${open ? '' : ' lock'}${st ? ' gecti' : ''}" style="left:${p[0]}%;top:${p[1]}%" data-a="stage" data-id="${s.id}" data-t="${T}" aria-label="${s.n}. ${esc(s.name)}${!open ? ' · Kilitli' : yarin ? ' · Yarın' : st ? ' · ' + st + ' yıldız' : ''}"><b>${open ? s.n : svg('lock')}</b>${open ? (yarin ? '<em class="sf-y">Yarın</em>' : st ? stars(st) : '') : ''}${s.kind !== 'mob' ? `<i class="sf-tur">${boss ? 'Boss' : 'Kapı'}</i>` : ''}</button>`;
   }).join('');
   const gecen = son > 1 ? R.slice(0, son).map((p, i) => `${i ? 'L' : 'M'}${(p[0] * SF_EN / 100).toFixed(0)} ${(p[1] * SF_BOY / 100).toFixed(0)}`).join(' ') : '';
   const anahtar = `${Z.id}:${T}:${hedef}`;
@@ -195,7 +195,13 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
   // Pencere açılış geçişinde ölçü henüz oturmamış olabilir: oyuncu elle kaydırana dek odak yinelenir.
   const odakla = () => {
     const g = document.querySelector('#win .sf-gor'), d = g?.querySelectorAll('.sf-d')[hedef]; if (!g || !d || sfOdak !== anahtar) return;
-    g.querySelector('.sf-d.simdi')?.classList.remove('simdi'); d.classList.add('simdi');
+    const previous = g.querySelector('.sf-d.simdi');
+    if (previous && previous !== d) {
+      previous.classList.remove('simdi');
+      previous.removeAttribute('aria-current');
+    }
+    d.classList.add('simdi');
+    d.setAttribute('aria-current','step');
     if (sfElle) { g.scrollLeft = sfX; g.scrollTop = sfY; } // aynı bölge yeniden çizilince oyuncunun kaydırması korunur
     else { g.scrollLeft = d.offsetLeft - g.clientWidth / 2; g.scrollTop = d.offsetTop - g.clientHeight / 2; }
     if (!g.dataset.b) { g.dataset.b = '1';
@@ -220,7 +226,7 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
     <div class="route-actions">
       <button class="btn sm sf-diyar" data-a="routeOverview">‹ Bölgeler</button>
       <button class="route-focus" data-a="routeFocus" aria-label="Geçerli aşamayı göster">${svg('zones')} <span>${current.n}/${stages.length}</span></button>
-      <button class="route-prepare" data-a="stage" data-id="${current.id}" data-t="${T}">Savaş öncesi</button>
+      <button class="route-prepare" data-a="stage" data-id="${current.id}" data-t="${T}" aria-label="Savaş öncesi · ${esc(Z.name)} · ${current.n}. ${esc(current.name)}">Savaş öncesi</button>
     </div></div>`;
 };
 ACT.routeFocus = () => {

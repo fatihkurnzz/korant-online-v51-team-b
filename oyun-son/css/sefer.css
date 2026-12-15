@@ -320,3 +320,18 @@
  }
  #game #win #page .raid-join button:disabled {filter:grayscale(.85)!important;opacity:.74!important}
 }
+
+@layer astra {
+ #game #win[data-scr=sefer] .road-pin small {font-size:max(11px,1.48cqw)}
+ html.r4-kit #game #win[data-scr=sefer] .road-view .road-pin {
+  border-image:var(--r-nb3_task) 12.5% 6.25% fill / clamp(6px,1.1cqw,14px) stretch!important
+ }
+ html.r4-kit #game #win[data-scr=sefer] .road-view .road-pin[aria-current=location] {
+  border-image-source:var(--r-nb3_ready)!important
+ }
+ #game #win[data-scr=sefer] :is(.road-view,.route-actions,.zsec) button:focus-visible {
+  outline:2px solid #fff2ba!important;outline-offset:-3px
+ }
+ #game #win[data-scr=sefer] .sf-d[aria-current=step] {isolation:isolate}
+ #game #win[data-scr=sefer] #page .zsec .zsec-k[aria-pressed=true] b {color:#ffe0a2!important}
+}

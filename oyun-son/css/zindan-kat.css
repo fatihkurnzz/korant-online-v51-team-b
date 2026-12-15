@@ -155,3 +155,45 @@
  #game #win .vault .gnm-k > .ico :is(img,svg) {width:92%!important;height:92%!important;object-fit:contain!important}
  #game #win .vault .gnm-k > .gnm-ad {flex:none!important;padding-bottom:.1em!important}
 }
+
+/* Kat levhaları ve durum çipleri. Arka planda her zindanın korunan resmi kalır. */
+@layer astra {
+ html.r4-astra #game #win .vault-head h2 {display:flex;align-items:center;gap:.52em}
+ html.r4-astra #game #win .vault-head h2::before {
+  content:""!important;position:static!important;display:block!important;flex:none;
+  width:clamp(24px,4.8cqh,52px);aspect-ratio:1;height:auto!important;
+  background:var(--crest) center/contain no-repeat!important;filter:drop-shadow(0 2px 2px black)
+ }
+ #game .vault-depth {--crest:var(--a-maden-kazma-ikon_256)}
+ #game .vault-kule {--crest:var(--a-simge-zindan_256)}
+ #game .vault-rift {--crest:var(--a-obj_kristal_nobeti_crystal_512)}
+ #game #win .vault-kule .vault-stage {
+  background:radial-gradient(ellipse at 24% 92%,#da51122e,transparent 50%),linear-gradient(90deg,#6e240d2d,transparent)
+ }
+ #game #win .vault .vault-floors {gap:clamp(2px,1cqh,12px);padding:1.1cqh 0}
+ #game #win .vault-kule .vault-floors {align-content:safe end;gap:clamp(3px,2.25cqh,28px);padding-bottom:2cqh}
+ html.r4-kit #game #win .vault .vault-floor {
+  position:relative;border-image:var(--r-nb3_date) 12.5% 6.25% fill / clamp(7px,1.75cqh,18px) stretch!important;
+  text-shadow:0 2px 2px #100909
+ }
+ html.r4-kit #game #win .vault .vault-floor.passed {color:#9fe0ad}
+ html.r4-kit #game #win .vault .vault-floor.boss {
+  border-image-source:var(--r-nb3_unread)!important;color:#ffa680
+ }
+ html.r4-kit #game #win .vault .vault-floor.here {
+  border-image-source:var(--r-nb3_today)!important;color:#ffe2a1!important
+ }
+ #game #win .vault .vault-boss {
+  color:#ffd294;font-weight:700;padding:.44em;background:linear-gradient(90deg,transparent,#721f11c9,transparent)
+ }
+ #game #win .vault .vault-numbers .vault-lock {display:inline-flex;align-items:center;gap:.35em;border-color:#b67845;color:#ffdb9b}
+ #game #win .vault .vault-lock .ri {width:1.1em!important;height:1.1em!important}
+ #game #win .vault .vault-info {scroll-padding-block:.35em}
+ #game #win .vault :is(button,.vault-info):focus-visible {outline:2px solid #ffe8b8!important;outline-offset:-3px}
+ #game #win .vault .vault-info h3 {color:#ffe2a0;font:700 clamp(15px,1.93cqw,34px)/1.12 var(--display)}
+ #game #win .vault .gnm-ad {font-size:clamp(11px,calc(.79 * var(--size)),21px)!important}
+ @container vault (width < 680px) {
+  html.r4-astra #game #win .vault-head h2::before {display:none!important}
+  #game #win .vault .vault-floor {padding:.2em .48em!important}
+ }
+}

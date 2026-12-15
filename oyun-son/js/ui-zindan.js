@@ -62,9 +62,10 @@ const DAYS = ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'];
 const riftTrack = () => { const wd = weekDay(now()); return `<div class="zt days">${DAYS.map((d, i) => `<i class="${i >= 5 ? 'on' : ''} ${i === wd ? 'cur' : ''}"><b>${d}</b></i>`).join('')}</div>`; };
 
 function card(id, name, desc, scene, track, chips, btn, lockKey) {
-  const lk = lockKey && locked(lockKey);
-  return { id, name, desc, track, chips, btn, lk: !!lk || (id === 'kule' && S.lvl < KULE.unlock), sub: lk ? `Sv. ${UNLOCK[lockKey]}` : chips[0] || '',
-    get html() { return `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${UNLOCK[lockKey]}</span>` : ''}<b class="zname">${name}</b>${id === ZSEL ? zGanimet(id) : ''}</div>
+  const level = id === 'kule' ? KULE.unlock : UNLOCK[lockKey];
+  const lk = id === 'kule' ? S.lvl < level : !!lockKey && locked(lockKey);
+  return { id, name, desc, track, chips, btn, lk, level, sub: lk ? `Sv. ${level}` : chips[0] || '',
+    get html() { return `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${level}</span>` : ''}<b class="zname">${name}</b>${id === ZSEL ? zGanimet(id) : ''}</div>
     <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${btn}</div></div></div>`; }
   };
 }
@@ -89,7 +90,7 @@ function dungeonList() {
       [dDone ? `Dönem tamam ${CLIMB.floors}/${CLIMB.floors}` : `Sıradaki kat ${S.depth + 1}/${CLIMB.floors}`, `${CLIMB.energy} enerji`, `Sıfırlanma ${left(seasonEndAt(now()) - now())}`],
       `${enter('depth', !locked('depth') && !dDone, 'İn')}${canSweep ? '<button class="btn sm blue" data-a="depthSweep">Seri iniş</button>' : ''}<button class="btn sm" data-a="depthFloors">Katlar</button>`, 'depth'),
     card('kule', 'Kül Kulesi', `Her ${KULE.bossEvery} katta bir Adsız. Katlar sıfırlanmaz.`, '', '',
-      [...(S.lvl < KULE.unlock ? [`Kilitli · Sv. ${KULE.unlock}`] : []), `Sıradaki kat ${kf}`, `${KULE.energy} enerji`, ...(isBossFloor(kf) ? [adsizName(kf)] : [])],
+      [`Sıradaki kat ${kf}`, `${KULE.energy} enerji`, ...(isBossFloor(kf) ? [adsizName(kf)] : [])],
       enter('kule', S.lvl >= KULE.unlock, 'Tırman')),
     card('rift', 'Gök Yarığı', 'Etkinlik günleri · Cumartesi ve pazar', SCENE.rift, riftTrack(),
       [weekend ? 'Açık' : DEV ? 'Yerelde açık' : 'Hafta sonu açılır', `Bugün ${used('rift')}/${RULES.rift.daily}`, `${RULES.rift.waves} dalga`],
@@ -107,8 +108,8 @@ hooks.dungeons = () => {
   // büyük ayrıntı kartı (geniş sahne, açıklama, ilerleme yolu, durum çipleri, Gir düğmesi). Kart içerikleri aynı (card()).
   if (!Z.some(z => z.id === ZSEL)) ZSEL = Z[0].id;
   const sec = Z.find(z => z.id === ZSEL);
-  return `${modBanner()}<div class="hint">Zindanlar enerji yerine günlük hak ya da anahtar ister. Düşmanlar seviyene göre kurulur. Yolu ilerlettikçe ödüller büyür.</div>
-  <div class="zsec" role="tablist">${Z.map(z => `<button type="button" role="tab" class="zsec-k z-${z.id}${z.lk ? ' lock' : ''}${z.id === ZSEL ? ' on' : ''}" aria-selected="${z.id === ZSEL}" data-a="zSec" data-id="${z.id}">${zkart(z.id)}<b>${z.name}</b><small>${z.lk ? `${ri('lock')} ` : ''}${z.sub}</small></button>`).join('')}</div>
+  return `${modBanner()}<div class="hint">Zindan seçerek giriş koşullarını ve olası ganimeti incele.</div>
+  <div class="zsec" role="group" aria-label="Zindan seçimi">${Z.map(z => `<button type="button" class="zsec-k z-${z.id}${z.lk ? ' lock' : ''}${z.id === ZSEL ? ' on' : ''}" aria-pressed="${z.id === ZSEL}" data-a="zSec" data-id="${z.id}">${zkart(z.id)}<b>${z.name}</b><small>${z.lk ? `${ri('lock')} ` : ''}${z.sub}</small></button>`).join('')}</div>
   <div class="zgrid ztek">${sec.html}</div>`;
 };
 let ZSEL = 'well';
@@ -132,7 +133,7 @@ function floorPath(id) {
   return Array.from({length:5}, (_,i) => {
     const f = start + i, boss = f % step === 0, here = f === next;
     const text = `Kat ${f}${boss ? ' · Boss' : ''}${f <= past ? ' ✓' : ''}`;
-    const style = `class="vault-floor${here ? ' here' : ''}${boss ? ' boss' : ''}"${here ? ' aria-current="step"' : ''}`;
+    const style = `class="vault-floor${f <= past ? ' passed' : ''}${here ? ' here' : ''}${boss ? ' boss' : ''}"${here ? ' aria-current="step"' : ''}`;
     return mine ? `<button ${style} data-a="depthFloors" data-f="${f}">${text}</button>` : `<span ${style}>${text}</span>`;
   }).join('');
 }
@@ -140,9 +141,11 @@ function vaultPage(id) {
   const z = dungeonList().find(x => x.id === id);
   const rift = id === 'rift', tower = id === 'kule', f = (S.kule || 0) + 1;
   const dragon = rift && r4Url('yaratik:blue_dragon');
+  const mineLabel = tower ? 'Kül Kulesi katları' : 'Yeraltı Ocağı katları';
   const art = rift ? `<div class="vault-dragon">${dragon ? `<img src="${dragon}" alt="">` : ''}<b>Gök Yarığı · ${RULES.rift.waves} dalga</b></div>` :
-    `<div class="vault-floors">${floorPath(id)}</div>`;
-  const subtitle = rift ? 'Gök Yarığı kuralları' : tower && isBossFloor(f) ? esc(adsizName(f)) : esc(z.chips[0]);
+    `<div class="vault-floors" role="group" aria-label="${mineLabel}">${floorPath(id)}</div>`;
+  const subtitle = rift ? 'Gök Yarığı kuralları' : esc(z.chips[0]);
+  const boss = tower && isBossFloor(f);
   const facts = rift ? `<div class="vault-week">${z.track}</div>` : '';
   const nextBoss = tower ? Math.ceil(f / KULE.bossEvery) * KULE.bossEvery : 0;
   return `<section class="vault vault-${id}">
@@ -150,11 +153,11 @@ function vaultPage(id) {
       <h2>${esc(z.name)}</h2>${rewardBand()}</div>
     <div class="vault-stage">${art}
       <div class="vault-panel">
-        <section class="vault-info">
+        <section class="vault-info" tabindex="0" aria-label="${esc(z.name)} · Giriş koşulları ve ödüller">
           <h3>${subtitle}</h3>
-          <div class="vault-numbers">${z.lk && !tower ? `<span>Kilitli · Sv. ${UNLOCK[id]}</span>` : ''}${z.chips.filter((c,i) => (rift || i > 0) && c !== subtitle).map(c => `<span>${esc(c)}</span>`).join('')}</div>
+          <div class="vault-numbers">${z.lk ? `<span class="vault-lock">${ri('lock')} Kilitli · Sv. ${z.level}</span>` : ''}${z.chips.filter((c,i) => (rift || i > 0) && !(boss && c === adsizName(f))).map(c => `<span>${esc(c)}</span>`).join('')}</div>
           ${facts}<p>${esc(z.desc)}</p>
-          ${tower && !isBossFloor(f) ? `<p>Kat ${nextBoss} · ${esc(adsizName(nextBoss))}</p>` : ''}
+          ${tower ? `<p class="vault-boss">${boss ? 'Boss katı' : 'Kat ' + nextBoss} · ${esc(adsizName(nextBoss))}</p>` : ''}
           ${rift ? `<p>Zaferde ${RULES.rift.shards.join('–')} Kader Çarkı parçası</p>` : ''}
           ${zGanimet(id)}
         </section>

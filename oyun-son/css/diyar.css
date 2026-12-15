@@ -67,6 +67,8 @@
  #game #win .atlas-sheet button.mpin-g[data-zone="3"] {min-width:134px!important}
  @container sheet (width < 460px) {
   #game #win .atlas-sheet button.mpin-g {height:44px!important}
+  #game #win .atlas-sheet button.mpin-g svg {top:calc(50% - 9px)}
+  #game #win .atlas-sheet button.mpin-g .mlab {top:calc(50% + 11px)}
   #game #win .atlas-sheet button.mpin-g[data-zone="2"] {top:calc(var(--py) - 6px)!important}
  }
  #game #win .atlas-sheet .mpin-g>* {position:absolute;left:50%;translate:-50% -50%;pointer-events:none}
