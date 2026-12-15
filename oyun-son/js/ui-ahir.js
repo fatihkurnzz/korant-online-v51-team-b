@@ -57,8 +57,14 @@ export function binaKapat() {
 export const binaAcik = () => (ov ? [...ov.classList].find(c => c.startsWith('korant-modal-')) || null : null);
 ACT.binaKapat = binaKapat;
 // Esc ve geri: katman açıksa yalnız onu kapatır (alttaki pencere/modal açık kalır)
-window.addEventListener('keydown', e => { if (ov && e.key === 'Escape') { e.stopImmediatePropagation(); binaKapat(); } }, true);
-window.addEventListener('popstate', e => { if (ov) { e.stopImmediatePropagation(); binaKapat(); } }, true);
+function binaGeri(e) {
+  if (!ov) return;
+  e.stopImmediatePropagation();
+  if (ov.querySelector('.kh-onay')) ov.querySelector('[data-a=hanVazgec]')?.click();
+  else binaKapat();
+}
+window.addEventListener('keydown', e => { if (e.key === 'Escape') binaGeri(e); }, true);
+window.addEventListener('popstate', binaGeri, true);
 
 /** Üst bar kaynak kapsülü. */
 export const kbRes = (kind, label, val) => `<span class="kb-res" title="${label}">${ri(kind)}<b>${val}</b></span>`;
@@ -75,8 +81,9 @@ function statsHtml(id, lv, owned) {
   const ust = mine().map(([key]) => statsAt(key, MAX_LV));
   return `<ul class="ka-st">${STAT.map(([k, n, f]) => {
     const max = Math.max(1, ...ust.map(v => v[k]));
+    const after = nx && nx[k] > cur[k] ? `<u class="ka-sonra" style="width:${100 * nx[k] / max}%"></u>` : '';
     return `<li><span>${n}</span><b>${f(cur[k])}</b>${nx && nx[k] !== cur[k] ? `<i>→ ${f(nx[k])}</i>` : ''}
-      <span class="ka-olcek" title="Halkın en yüksek yoldaş bonusu: ${f(max)}"><u style="width:${100 * cur[k] / max}%"></u></span></li>`;
+      <span class="ka-olcek" title="Halkın en yüksek yoldaş bonusu: ${f(max)}">${after}<u style="width:${100 * cur[k] / max}%"></u></span></li>`;
   }).join('')}</ul>`;
 }
 function detHtml(id) {
@@ -120,7 +127,7 @@ function vitHtml(id) {
   const C = COMPANIONS[id];
   return `<div class="ka-vit" aria-hidden="true"><img ${gp(C.img)} alt="" width="512" height="512" decoding="async"></div>`;
 }
-const ahirBody = () => { const sid = secId(); return `<div class="ka-list"><strong class="ka-title">Yoldaşlar</strong>${mine().map(e => rowHtml(e, e[0] === sid)).join('')}</div>${detHtml(sid)}${vitHtml(sid)}`; };
+const ahirBody = () => { const sid = secId(); return `<div class="ka-list"><strong class="ka-title">${S.faction === 'ocak' ? 'Kragmir' : 'Elentha'} Yoldaşları</strong>${mine().map(e => rowHtml(e, e[0] === sid)).join('')}</div>${detHtml(sid)}${vitHtml(sid)}`; };
 ACT.ahirSec = d => { ahirSec = d.id; ahirRedraw(); };
 // vitrin kaydırılan gövdenin dışında, katmanın kökünde durur (sahne alanında; gövdenin kırpmasından etkilenmez)
 const vitTasi = () => { if (!ov) return; ov.querySelector(':scope > .ka-vit')?.remove(); const v = ov.querySelector('.kb-body .ka-vit'); if (v) ov.appendChild(v); };

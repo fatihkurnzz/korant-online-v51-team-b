@@ -74,18 +74,21 @@
   font:700 1.06em/1.1 "Source Serif 4",Georgia,serif!important;color:var(--stall-gold)!important
  }
  #game #p28bina.korant-modal-stable .kb-body>.ka-det {
-  grid-template:auto auto/minmax(0,1fr)!important;align-self:center!important;align-content:safe center!important;gap:var(--inn-line)!important
+  grid-template:minmax(0,1fr) auto/minmax(0,1fr)!important;align-self:center!important;align-content:safe center!important;gap:var(--inn-line)!important
  }
  #game #p28bina.korant-modal-stable .ka-det>:is(.ka-dtx,.ka-bt) {
   display:grid!important;grid-area:auto!important;grid-column:1!important;grid-template-columns:minmax(0,1fr)!important;
   place-self:stretch!important;width:100%!important;gap:.55em!important
+ }
+ #game #p28bina.korant-modal-stable .ka-det>.ka-dtx {
+  grid-template-rows:none!important;grid-auto-rows:max-content!important;min-height:0!important;overflow-y:auto!important;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y
  }
  #game #p28bina.korant-modal-stable .ka-dtx>:is(.ka-sk,.ka-st,h3,small,.ka-xp) {
   grid-area:auto!important;grid-column:1!important;place-self:stretch!important;width:100%!important;min-width:0!important
  }
  #game #p28bina.korant-modal-stable .ka-det .ka-dtx :is(h3,small) {text-align:center!important}
  #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st {
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:.4em!important;list-style:none!important
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:max-content!important;gap:.4em!important;list-style:none!important
  }
  #game #p28bina.korant-modal-stable .ka-det .ka-st li {
   display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;
@@ -99,7 +102,9 @@
   grid-column:1/-1!important;display:block!important;width:100%!important;height:clamp(6px,.68em,14px)!important;
   border:1px solid #9a7847!important;border-radius:5px!important;overflow:hidden!important;background:#08070b!important
  }
- #game #p28bina.korant-modal-stable .ka-olcek u {display:block;height:100%;background:linear-gradient(#ffaf4a,#ab451b)}
+ #game #p28bina.korant-modal-stable .ka-olcek {position:relative}
+ #game #p28bina.korant-modal-stable .ka-olcek u.ka-sonra {background:#c9f189!important}
+ #game #p28bina.korant-modal-stable .ka-olcek u {position:absolute;inset:0 auto 0 0;display:block;height:100%;background:linear-gradient(#ffaf4a,#ab451b)}
  html[data-faction=sancak] #game #p28bina.korant-modal-stable .ka-olcek u {background:linear-gradient(#78caed,#255994)}
  #game #p28bina.korant-modal-stable .ka-det .ka-bt {display:grid!important;gap:var(--inn-gap)!important}
  #game #p28bina.korant-modal-stable .ka-det .kb-btn {
@@ -137,19 +142,22 @@
   }
   #game #p28bina.korant-modal-stable .kb-body>:is(.ka-list,.ka-det) {
    height:100%!important;align-content:space-evenly!important;gap:calc(.016 * var(--lh))!important;
-   background:#130e10f7!important;border-radius:.7em!important
+   background:linear-gradient(135deg,var(--stall-tone),#0c0909ec),var(--a-ui_halk_panel_center_tile_512) center/340px!important;border-radius:.45em!important
   }
-  #game #p28bina.korant-modal-stable .kb-body>.ka-list {grid-template-rows:auto repeat(3,minmax(0,1fr))!important}
+  #game #p28bina.korant-modal-stable .kb-body>.ka-list {grid-template-rows:auto repeat(3,minmax(0,1fr))!important;align-self:start!important;height:89%!important}
   #game #p28bina.korant-modal-stable .ka-list .ka-row {height:100%!important;grid-template-columns:29% minmax(0,1fr)!important}
-  #game #p28bina.korant-modal-stable .ka-det .ka-dtx {gap:calc(.017 * var(--lh))!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx {gap:calc(.017 * var(--lh))!important;align-content:space-evenly!important}
   #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st {gap:calc(.023 * var(--lh))!important}
   #game #p28bina.korant-modal-stable .ka-det .kb-btn {min-height:max(44px,calc(.06 * var(--lh)))!important}
   #game #p28bina.korant-modal-stable:not(.icm-kapali)>.ka-vit {inset:15% 26.5% 14%!important}
  }
- @media (max-height:390px) {
+ @media (max-height:390px) and (orientation:landscape),(max-width:390px) and (orientation:portrait) {
   #game #p28bina.korant-modal-stable .ka-det .ka-dtx,
   #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st {gap:3px!important}
   #game #p28bina.korant-modal-stable .ka-det .ka-st li .ka-olcek {height:5px!important}
   #game #p28bina.korant-modal-stable .ka-det .ka-st li {row-gap:1px!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx {scrollbar-color:#e0b46c #19110b;padding-right:2px!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st li span {min-width:0!important}
+  #game #p28bina.korant-modal-stable .ka-det .ka-dtx .ka-st li .ka-olcek {height:3px!important;border:0!important}
  }
 }

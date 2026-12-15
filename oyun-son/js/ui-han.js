@@ -30,12 +30,36 @@ function drinkHtml([id, D]) {
 function confirmHtml() {
   const b = tavernBuff(S, now());
   if (!pending || !b) return '';
-  return `<div class="kh-onay" role="alertdialog" aria-label="Etki değişimi"><span>${esc(DRINKS[b.id].name)} etkisi silinip ${esc(DRINKS[pending].name)} etkisi başlayacak.<strong>${fmt(DRINKS[pending].cost)} Akçe</strong></span><button class="kb-btn gold" data-a="hanOnay">Onayla</button><button class="kb-btn" data-a="hanVazgec">Vazgeç</button></div>`;
+  const old = DRINKS[b.id], next = DRINKS[pending], renew = pending === b.id;
+  return `<div class="kh-onay" role="alertdialog" aria-modal="true" aria-labelledby="kh-baslik" aria-describedby="kh-degisim">
+    <section><h3 id="kh-baslik">${renew ? 'Han etkisini yenile' : 'Han etkisini değiştir'}</h3>
+      <div id="kh-degisim">
+        <p><b>Mevcut</b> · ${esc(old.name)} · ${buffLeft(b)}</p>
+        <p><b>Yeni</b> · ${esc(next.name)} · ${esc(next.desc)}</p>
+        <small>Mevcut süre ve savaş hakkı silinir. Yeni etki ${next.minutes} dk veya ${next.battles} savaş sürer.</small>
+      </div>
+      <button class="kb-btn gold" data-a="hanOnay">Onayla · ${fmt(next.cost)} Akçe</button>
+      <button class="kb-btn" data-a="hanVazgec">Vazgeç</button>
+    </section>
+  </div>`;
 }
-const hanHead = () => `<h2 class="kb-h">Han</h2><div class="kb-rs">${kbRes('akce', 'Akçe', fmt(S.akce))}${kbRes('energy', 'Enerji', `${energyNow().e}/${ENERGY.max}`)}</div>`;
-const hanBody = () => `<div class="kh-hanci"><img ${gp('img/p28/han_hanci.webp')} alt="Hancı" width="64" height="64" decoding="async"><p>${HANCI}</p></div>
-  ${confirmHtml()}<div class="kh-grid"${pending && tavernBuff(S, now()) ? ' inert' : ''}>${Object.entries(DRINKS).map(drinkHtml).join('')}</div>`;
-const hanRedraw = () => { if (binaAcik() === 'korant-modal-tavern') binaCiz(hanHead(), hanBody()); };
+const hanHead = () => `<h2 class="kb-h">${S.faction === 'ocak' ? 'Kragmir Hanı' : 'Han'}</h2><div class="kb-rs">${kbRes('akce', 'Akçe', fmt(S.akce))}${kbRes('energy', 'Enerji', `${energyNow().e}/${ENERGY.max}`)}</div>`;
+function hanBody() {
+  const b = tavernBuff(S, now());
+  return `<div class="kh-hanci"><p>${HANCI}</p></div>
+    <div class="kh-grid">${Object.entries(DRINKS).map(drinkHtml).join('')}</div>
+    ${b ? `<div class="kh-aktif" role="status"><strong>Etkin · ${esc(DRINKS[b.id].name)}</strong><span>${esc(DRINKS[b.id].desc)} · ${buffLeft(b)}</span></div>` : ''}`;
+}
+function hanRedraw() {
+  if (binaAcik() !== 'korant-modal-tavern') return;
+  const root = document.getElementById('p28bina');
+  root.querySelector('.kh-onay')?.remove();
+  binaCiz(hanHead(), hanBody());
+  const dialog = confirmHtml();
+  // Onay, kaydırılabilen kartlardan bağımsız ve döndürülen oyun alanının içinde.
+  for (const el of root.children) el.inert = !!dialog;
+  if (dialog) root.insertAdjacentHTML('beforeend', dialog);
+}
 
 async function drink(id, confirm) {
   const r = await run('han.drink', confirm ? { id, confirm: true } : { id });
@@ -66,7 +90,13 @@ ACT.hanIc = d => {
   }
   drink(id, false);
 };
-ACT.hanOnay = () => { if (pending) drink(pending, true); };
+ACT.hanOnay = () => {
+  if (!pending) return;
+  const id = pending;
+  pending = null;
+  document.querySelectorAll('#p28bina .kh-onay button').forEach(el => { el.disabled = true; });
+  drink(id, true);
+};
 ACT.hanVazgec = () => {
   const chosen = pending;
   pending = null;

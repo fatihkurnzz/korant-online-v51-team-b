@@ -86,17 +86,49 @@
   font:700 var(--inn-font)/1.1 "Source Serif 4",Georgia,serif!important;letter-spacing:0!important;border:0!important;white-space:normal!important
  }
  #game #p28bina.korant-modal-tavern .kb-btn:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
- #game #p28bina.korant-modal-tavern .kh-onay {
-  position:absolute!important;inset:0!important;margin:0!important;display:grid!important;grid-template-columns:1fr 1fr!important;
-  align-content:center!important;gap:.8em!important;background:#150d0afa!important;z-index:4!important;
-  padding:6%!important;box-sizing:border-box!important;text-align:center!important;font:600 var(--inn-font)/1.4 "Source Serif 4",Georgia,serif!important
+ #game #p28bina.korant-modal-tavern .kh-aktif {
+  display:grid;gap:.16em;margin-top:var(--inn-gap);padding:.56em;text-align:center;
+  font:600 var(--inn-font)/1.2 "Source Serif 4",Georgia,serif;color:#c4edaa;
+  border:1px solid #977242;background:linear-gradient(90deg,#100b07,#1c2716,#100b07)
  }
- #game #p28bina.korant-modal-tavern .kh-onay strong {display:block;color:#f2ce88;margin-top:.5em}
- #game #p28bina.korant-modal-tavern .kh-onay span {grid-column:1/-1;font:inherit!important}
+ #game #p28bina.korant-modal-tavern .kh-aktif strong {color:#f8d793}
+ #game #p28bina.korant-modal-tavern .kh-onay {
+  position:absolute!important;inset:0!important;z-index:40!important;display:grid!important;place-items:center!important;
+  margin:0!important;border:0!important;max-width:none!important;max-height:none!important;width:auto!important;height:auto!important;
+  background:#060407b8!important;box-sizing:border-box!important;transform:none!important;
+  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
+  font:600 max(13px,var(--inn-font))/1.32 "Source Serif 4",Georgia,serif!important
+ }
+ #game #p28bina.korant-modal-tavern .kh-onay section {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;
+  padding:1.1em 1.3em;box-sizing:border-box;width:min(94%,max(390px,calc(.465 * var(--lw))));
+  max-height:94%;overflow:auto;touch-action:pan-y;text-align:center;color:#ecd5b5;
+  border:1px solid #bd985d;border-radius:.4em;box-shadow:0 .5em 2em #000c,inset 0 0 0 3px #160f09,inset 0 0 0 4px #745734;
+  background:linear-gradient(#2c1c13d6,#0c0808fa),var(--a-ui_halk_panel_center_tile_512) center/290px
+ }
+ #game #p28bina.korant-modal-tavern .kh-onay :is(h3,#kh-degisim) {grid-column:1/-1;margin:0}
+ #game #p28bina.korant-modal-tavern .kh-onay h3 {font:700 1.28em/1.15 Georgia,serif;text-transform:uppercase;color:#ffdc95;letter-spacing:.04em}
+ #game #p28bina.korant-modal-tavern .kh-onay p {margin:0 0 .4em;color:#ffaaa0;font:inherit}
+ #game #p28bina.korant-modal-tavern .kh-onay p+p {color:#bbef9c}
+ #game #p28bina.korant-modal-tavern .kh-onay small {font:500 .94em/1.2 "K11 Sans",sans-serif}
  #game #p28bina.korant-modal-tavern .kh-onay .gold {background-image:var(--a-ui_halk_btn_primary_normal)!important}
+ #game #p28bina.korant-modal-tavern .kh-onay .kb-btn {font-size:inherit!important;padding:.72em!important}
+ #game #p28bina.korant-modal-tavern .kh-onay .kb-btn:focus-visible {outline:2px solid #ffdc95;outline-offset:1px}
+ html[data-faction=ocak] #game #p28bina.korant-modal-tavern .kh-card:not(.on) {background:radial-gradient(#3a2118,#170b0c 84%)!important}
+ @media (min-height:540px) and (min-width:960px) {
+  html[data-faction=sancak] #game #p28bina:is(.korant-modal-tavern,.korant-modal-stable) .kb-h {
+   position:absolute;left:50%;transform:translateX(-50%);margin:0!important;font-size:calc(var(--inn-font) * 1.87)!important;
+   text-shadow:0 .08em .08em #000,0 0 .5em #ad701f88
+  }
+  #game #p28bina:is(.korant-modal-tavern,.korant-modal-stable) .kb-rs {margin-left:auto!important}
+  #game #p28bina.korant-modal-tavern .kh-hanci {right:calc(var(--lw) - var(--inn-side) - .22 * var(--lw) - var(--inn-line))!important;width:calc(.19 * var(--lw))!important;top:6%!important}
+  html[data-faction=sancak] #game #p28bina.korant-modal-tavern .kh-hanci {background:linear-gradient(120deg,#dac199,#f2e3c6,#c2a379)!important;border:3px double #55381c!important}
+  html[data-faction=sancak] #game #p28bina.korant-modal-tavern .kh-hanci p {color:#34200f!important;text-shadow:none!important}
+ }
  @media(max-height:500px) and (orientation:landscape), (max-width:500px) and (orientation:portrait) {
   #game #p28bina.korant-modal-tavern {--inn-panel:max(355px,calc(.52 * var(--lw)))}
-  #game #p28bina.korant-modal-tavern:not(.icm-kapali) .g5-hanci {height:68%!important}
+  #game #p28bina.korant-modal-tavern:not(.icm-kapali) .g5-hanci {height:63%!important}
+  #game #p28bina.korant-modal-tavern .kh-aktif {display:none}
   #game #p28bina.korant-modal-tavern .kh-card {grid-template:auto auto/23% minmax(0,1fr)!important;padding:4px!important;gap:1px!important}
   #game #p28bina.korant-modal-tavern .kh-ic {width:100%!important;max-width:none!important}
   #game #p28bina.korant-modal-tavern .kh-card .kb-btn {grid-column:1/-1}
