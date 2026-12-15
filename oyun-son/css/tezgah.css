@@ -144,3 +144,127 @@
   #game #win.full #page .shelf-stock::after {content:none}
  }
 }
+
+/* Yemin Pazarı · R018. Ortak raf, gerçek stok ve bağımsız inceleme alanı. */
+@layer astra {
+ #game #win.full[data-scr=dukkan]>.frame>header {
+  background:#0b0e17 var(--r-tooltip_cerceve_v10_9slice,none) center/165% 184% no-repeat!important;
+  border-bottom:1px solid #b39355!important
+ }
+ #game #win.full[data-scr=dukkan]>.frame>header h2 {
+  text-align:left!important;justify-content:flex-start!important;letter-spacing:.024em!important
+ }
+ #game #win.full[data-scr=dukkan] #page .stalls {
+  --stall-surface:var(--r-tooltip_cerceve_v10_9slice,none);
+  --warm:#f2d083;--edge:#ba9958;
+  background:linear-gradient(#080a10cf,#06070acf),url(../sahneler/yemin_pazari.webp) center/cover
+ }
+ html[data-faction=ocak] #game #win.full[data-scr=dukkan] #page .stalls {
+  --edge:#c49254;--warm:#ffcb8a
+ }
+ #game #win.full #page .stalls :is(.stall-shelf,.stall-side) {
+  background:#171a24 var(--stall-surface) center/155% 162% no-repeat;
+  border:1px solid var(--edge);box-shadow:inset 0 0 0 2px #131116,inset 0 0 0 3px #a3834d36
+ }
+ #game #win.full #page .stalls :is(.stall-tabs,.stall-filter) button {
+  background:#969da7 var(--r-buton_ikincil_v9_9slice,none) center/129% 185% no-repeat!important;
+  background-blend-mode:multiply!important;color:#ffefd9!important;scale:none!important
+ }
+ #game #win.full #page .stalls :is(.stall-tabs,.stall-filter) button[aria-pressed=true] {
+  background:#e8d9a8 var(--r-buton_kusan_altin_v9_9slice,none) center/126% 160% no-repeat!important;
+  background-blend-mode:multiply!important;color:#fff8dd!important
+ }
+ #game #win.full .wbody #page .stall-grid :is(.stall-item,.stall-vacant) {
+  color:#e2dcca;background:#07080d var(--stall-surface) center/191% 190% no-repeat!important;
+  background-blend-mode:screen!important;border:1px solid #ac8745!important;border-radius:.52em;
+  box-shadow:inset 0 0 0 2px #070911,inset 0 0 0 3px #af884124!important;
+  scale:none!important;scroll-margin-block:3px
+ }
+ #game #win.full .wbody #page .stall-grid button.stall-item[aria-pressed=true] {
+  background:linear-gradient(110deg,#96612623,transparent 63%),#151926 var(--stall-surface) center/191% 190% no-repeat!important;
+  background-blend-mode:normal!important;
+  border-color:#ffd673!important;box-shadow:inset 0 0 0 2px #947441,inset 0 0 18px #d8a45332!important
+ }
+ #game .stall-grid>p {grid-column:1/-1;align-self:center;text-align:center}
+ #game .stall-vacant {display:flex;flex-direction:column;justify-content:center;padding:1em;opacity:.73}
+ #game .stall-vacant b {font-family:var(--serif);color:#d0c9c2}
+ #game .stall-item small {overflow-wrap:anywhere}
+ #game .stall-side {min-width:0}
+ #game .stall-description .stall-greeting {font:italic 1em/1.35 var(--serif);color:var(--warm);text-wrap:balance}
+ #game .stall-description .stall-greeting:empty {display:none}
+ #game #win.full #page :is(.ap-shelf,.ap-count,.hv-tabs,.hv-shelf) button {
+  scale:none!important
+ }
+ #game #win.full #page :is(.ap-shelf,.ap-count,.hv-tabs,.hv-shelf) button:focus-visible {
+  outline:2px solid #ffeb96!important;outline-offset:-4px!important
+ }
+ #game #win.full #page :is(.ap-shelf,.ap-count,.hv-tabs,.hv-shelf) button[aria-pressed=true] {
+  background:radial-gradient(ellipse at 50% 0,#c58b3247,transparent 76%),
+    linear-gradient(#302216bf,#140e09a8),var(--raf-secenek) var(--raf-doku) center/175% 210% no-repeat!important;
+  border-color:#ffd685!important;box-shadow:inset 0 0 0 2px #88591f,inset 0 0 1.1em #cd8c3230!important
+ }
+ #game #win.full #page :is(.ap-count,.hv-tabs) button:not([aria-pressed=true]) {
+  background:#946c4b var(--r-buton_ikincil_v9_9slice,none) center/145% 183%!important;
+  background-blend-mode:multiply!important
+ }
+ #game #win.full #page :is(.ap-info,.hv-detail,.hv-dialog) {
+  background:#191920 var(--r-tooltip_cerceve_v10_9slice,none) center/151% 182% no-repeat;
+  border-radius:.28em;box-shadow:inset 0 0 0 1px #b3995b66
+ }
+ #game #win.full #page .ap-info {padding-inline:.45em;text-wrap:balance}
+ #game #win.full #page .ap-guide summary:focus-visible {outline:2px solid #ffe59c;outline-offset:-3px}
+ @media (min-width:960px) and (min-height:600px) {
+  #game #win.full #page .hv-detail .hv-art {width:72%;justify-self:center}
+  #game #win.full #page .ap-art {width:84%;height:94%}
+  #game #win.full #page .ap-info {padding-block:.55em}
+ }
+ #game #win.full #page .stalls .stall-pay {
+  border-color:#e6bb68!important;scale:none!important;text-transform:uppercase;overflow-wrap:anywhere
+ }
+ #game #win.full #page .stalls .stall-pay:disabled {
+  background:#362f28 var(--r-buton_devre_disi_v12_9slice,none) center/130% 180%!important;color:#ebdabe!important
+ }
+ @container stalls (width >= 960px) and (height >= 520px) {
+  #game .stalls {
+   grid-template-rows:max(44px,6.06cqh) minmax(0,1fr);padding:2cqh 4.69cqw 5.33cqh;
+   --gap:1.24cqw;--gutter:1.8cqw;gap:2.55cqh
+  }
+  #game .stall-main {gap:1.88cqw;grid-template-columns:minmax(0,1fr) 33%}
+  #game .stalls .stall-shelf {
+   grid-template-columns:minmax(0,1fr) auto;grid-template-rows:max(44px,5.3cqh) minmax(0,1fr);
+   gap:1.6cqh .66cqw;padding:1.92cqh 1.82cqw 6.9cqh
+  }
+  #game .stalls .stall-shelf.single {grid-template-columns:minmax(0,1fr)}
+  #game .stall-shelf .stall-owner {gap:.65em}
+  #game .stall-shelf .stall-face {width:max(36px,4.6cqh)}
+  #game .stall-shelf .stall-owner b {font-size:1em}
+  #game #win.full #page .stalls .stall-filter button {font:600 max(11px,.84em)/1.12 "K11 Sans",Arial,sans-serif!important;padding:.24em .52em!important}
+  #game .stalls .stall-grid {
+   grid-column:1/-1;grid-auto-rows:minmax(max(80px,calc((100% - 5.6cqh)/3)),auto);
+   gap:2.8cqh 1.24cqw;padding:1px
+  }
+  #game #win.full .wbody #page .stalls .stall-grid .stall-item {
+   grid-template-columns:minmax(0,1fr) min(21%,9cqh);padding:1.2cqh 1.41cqw!important;gap:.35em
+  }
+  #game .stall-item .stall-art {grid-area:1/2;width:100%;justify-self:end}
+  #game .stall-item>span:last-child {grid-area:1/1}
+  #game .stalls .stall-grid small {margin-top:1.45em;font-size:max(12px,.88em)}
+  #game .stall-item b,#game .stall-vacant b {font-size:1.07em}
+  #game .stall-vacant {padding-inline:1.41cqw}
+  #game .stalls .stall-side {padding:4.65cqh 2.44cqw;gap:2.2cqh}
+  #game .stall-description {justify-content:safe flex-start;gap:1.65cqh}
+  #game .stall-description .stall-art {width:min(27%,11cqh)}
+  #game .stall-description .stall-line {order:-1;padding-top:.65em}
+  #game .stall-description small {max-width:25em}
+  #game #win.full #page .stall-side .stall-pay {min-height:8.4cqh!important}
+ }
+ @container stalls (width < 960px) or (height < 520px) {
+  #game .stall-grid .stall-vacant {display:none}
+  #game .stall-shelf .stall-face {width:26px}
+  #game .stall-shelf .stall-owner {gap:.48em}
+  #game .stall-grid .stall-item small {line-height:1.22}
+  #game .stall-grid .stall-item .shelf-price {display:block}
+  #game .stall-description {justify-content:safe flex-start}
+  #game .stall-description .stall-line {order:-1}
+ }
+}

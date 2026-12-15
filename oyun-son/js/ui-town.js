@@ -139,7 +139,7 @@ ACT.mineTrade = async d => { const r = await doAct('mine.trade', { k: d.k, n: +d
 // Sürüm 13: Yemin Pazarı'nda iki ayrı yer ve iki ayrı pencere. Pazar: oyuncudan oyuncuya ilanlar (market.list / sell / mine / cancel / buy).
 // Tüccar: NPC dükkânı (npc.buy / npc.sell; shared/npc.js). İksirler başkentteki İksir ve Parşömen dükkânına taşındı (aşağıda).
 const MV = { sub: 'buy', kind: 'all', rar: 'all', cls: 'all', sort: 'new', q: '', sel: null, bsel: null, pg: 0 };
-const TV = { sub: 'weapons', shop: 'halvor', inspect: null, cls: 'all', pick: new Set(), last: null, soz: null };
+const TV = { sub: 'weapons', shop: 'halvor', inspect: new Map(), cls: 'all', pick: new Set(), last: null, soz: null };
 // P33 (GPT NPC replikleri): tezgâh → GPT eylem adı; satış/alış SONUCUNDAN sonra NPC satırı (TR'de; Kragmir tüccarına Halvor satırı kopyalanmaz)
 const SOZ_TEZGAH = { halvor: 'merchant', silah: 'c_silah', zirh: 'c_zirh', taki: 'c_taki' };
 const tezgahSoz = ok => { TV.soz = soz(SOZ_TEZGAH[TV.shop], ok ? 'basari' : 'basarisizlik', TV.shop === 'halvor' ? S.faction : 'ortak'); };
@@ -192,12 +192,12 @@ ACT.market = d => {
 ACT.pazar = () => ACT.market({ tab: 'pazar' });
 // Tüccar penceresi: Silahlar · Zırhlar · Erzak · Tüccara sat. Öğreticideki ilk alım Tüccar Halvor penceresinde (ui-ogretici.js)
 function openShop(k, sub) {
-  TV.shop = k; TV.soz = null; TV.inspect = null; TV.pick.clear(); TV.last = null; TV.greet = k === 'halvor' && S.faction === 'ocak' ? soz('merchant', 'selamlama', S.faction) : null; const c = SHOPS[k]; TV.sub = sub && c.tabs.some(t => t[0] === sub) ? sub : c.tabs[0][0];
+  TV.shop = k; TV.soz = null; TV.inspect.clear(); TV.pick.clear(); TV.last = null; TV.greet = k === 'halvor' && S.faction === 'ocak' ? soz('merchant', 'selamlama', S.faction) : null; const c = SHOPS[k]; TV.sub = sub && c.tabs.some(t => t[0] === sub) ? sub : c.tabs[0][0];
   if (k === 'taki') { MV.kind = 'jewel'; MV.rar = 'all'; MV.cls = 'all'; MV.q = ''; }
   if (c.face.startsWith('npc_')) p24Img(c.face).then(u => { if (u && TV.shop === k && cur()?.title === shopTitle(k)) redraw(); });
   if (k !== 'halvor') p25bImg();
   if (k === 'halvor') TV.goods = null;
-  openWin({ title: shopTitle(k), displayTitle: k === 'halvor' ? c.name : 'Yemin Pazarı · Silah, Zırh ve Takı', scr: k === 'halvor' ? 'halvor' : 'dukkan', load: async () => k === 'taki' && TV.sub === 'jewels' && !locked('market') ? run('market.list') : null, render: tuccarPage });
+  openWin({ title: shopTitle(k), displayTitle: k === 'halvor' ? c.name : 'Yemin Pazarı — Silah, Zırh ve Takı', scr: k === 'halvor' ? 'halvor' : 'dukkan', load: async () => k === 'taki' && TV.sub === 'jewels' && !locked('market') ? run('market.list') : null, render: tuccarPage });
 }
 // Tüccar Halvor: yalnız Erzak / Örs Malzemeleri / Genel satış. Öğreticideki ilk alım Halvor penceresinde (ui-ogretici.js)
 ACT.tuccar = () => {
@@ -359,7 +359,7 @@ function halvorPage(SH, C) {
         <span class="hv-art">${sanat(x)}</span><b>${esc(x.name)}</b>
         ${shelfPrice(x.price)}${shelfStock('Stok ' + left + '/' + x.max, left, x.max)}</button>`;
     }).join('');
-    return `<div class="hv-wares"><div class="hv-shelf">${list}</div>
+    return `<div class="hv-wares"><div class="hv-shelf" role="group" aria-label="Tezgâhtaki malzemeler">${list}</div>
       <div class="hv-detail" aria-live="polite"><span class="hv-art">${sanat(item)}</span>
         <b>${esc(item.name)}</b><span>${esc(item.desc)}</span>
         <span>Günlük stok ${n}/${item.max}</span>
@@ -373,7 +373,17 @@ ACT.hvBilgi = d => {
   const it = shopSellable().find(x => x.id === +d.id);
   if (it) showModal(`<h2>Eşya ayrıntıları</h2><div class="in">${itemCard(it)}</div>`);
 };
-ACT.hvSec = d => { TV.goods = d.id; redraw(); };
+// Raf değiştiğinde yerinde kalan seçeneğe klavye odağını geri ver.
+function redrawShelf() {
+  const active = document.activeElement;
+  const keep = active?.matches('#page button[data-a]:focus-visible');
+  redraw();
+  if (!keep || active.isConnected || document.activeElement !== document.body) return;
+  const button = [...document.querySelectorAll('#page button[data-a]:enabled')].find(el =>
+    ['a', 'id', 'k', 'key', 'n'].every(attr => el.dataset[attr] === active.dataset[attr]));
+  button?.focus({ preventScroll:true });
+}
+ACT.hvSec = d => { TV.goods = d.id; redrawShelf(); };
 function merchantSale() {
   const items = shopSellable(), ids = new Set(items.map(x => x.id));
   for (const id of TV.pick) if (!ids.has(id)) TV.pick.delete(id);
@@ -417,39 +427,42 @@ function updateMerchant() {
 const stalls = ['silah','zirh','taki'];
 ACT.stallOpen = d => { if (stalls.includes(d.k)) { if (d.k === TV.shop && TV.sub !== "sell") return; openShop(d.k); } };
 ACT.stallInspect = d => {
-  const y = $('#win .stall-grid')?.scrollTop || 0;
-  TV.inspect = d.id;
-  redraw();
   const grid = $('#win .stall-grid');
-  if (grid) {
-    grid.scrollTop = y;
-    grid.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
-  }
+  if (!grid) return;
+  const choice = [...grid.querySelectorAll('.stall-item')].find(el => el.dataset.id === d.id);
+  if (!choice || choice.getAttribute('aria-pressed') === 'true') return;
+  TV.inspect.set(grid.dataset.listScroll, d.id);
+  redrawShelf();
 };
 function stallPage(SH, C) {
   const shop = TV.shop, selling = TV.sub === 'sell', jewels = shop === 'taki';
   const spec = shop === 'zirh', denied = jewels && locked('market');
   const tabs = stalls.map(k => `<button data-a="stallOpen" data-k="${k}" aria-pressed="${k === shop && !selling}">${esc(SHOPS[k].name)}</button>`).join('');
-  const banner = `<div class="stall-tabs">${tabs}<button data-a="tcSub" data-k="sell" aria-pressed="${selling}">Tüccara sat</button></div>`;
+  const banner = `<div class="stall-tabs" role="group" aria-label="Tezgâhlar">${tabs}<button data-a="tcSub" data-k="sell" aria-pressed="${selling}">Tüccara sat</button></div>`;
   const heading = `<div class="stall-owner"><div class="stall-face">${shopFace(C)}</div>
-    <div><b>${esc(C.name)}</b><span>${esc(TV.soz || (selling ? C.sellSay : C.say))}</span></div></div>`;
+    <div><b>${esc(C.name)}</b>${selling ? `<span>${esc(TV.soz || C.sellSay)}</span>` : ''}</div></div>`;
   if (selling) return `<section class="stalls">${banner}<div class="stall-sell hv-counter">${heading}${merchantSale()}</div></section>`;
   const list = cur()?.data?.listings;
   const products = jewels ? (denied || !list ? [] : pzRows(list).map(x => ({ ...x, left:1 }))) :
     (spec ? SH.armors.filter(x => TV.cls === 'all' || x.cls === TV.cls) :
     SH.weapons.filter(x => (itemBase(x.b).kind === 'shield') === (TV.sub === 'shields')))
       .map(x => ({ ...x, item:{ b:x.b, g:0, p:0 }, left:npcLeft(S,x.id) }));
-  const choice = products.find(x => String(x.id) === TV.inspect) || products[0];
-  const rail = (keys, act, value) => `<div class="stall-filter">${keys.map(([id,label]) =>
+  // Seçim ve kaydırma aynı rafı izler. Listeden kalkan bir ilan satın alınamaz.
+  const position = ['stall', shop, TV.sub, spec ? TV.cls : 'all'].join('-');
+  const selected = TV.inspect.get(position);
+  const choice = products.find(x => String(x.id) === selected) || products[0];
+  const rail = (keys, act, value) => `<div class="stall-filter" role="group" aria-label="Raf filtreleri">${keys.map(([id,label]) =>
     `<button data-a="${act}" data-k="${id}" aria-pressed="${id===value}">${esc(label)}</button>`).join('')}</div>`;
   const filters = jewels ? '' : spec ? rail([['all','Hepsi'],...CLASS_KEYS.map(k => [k,CLASSES[k].name])],'tcCls',TV.cls)
     : rail(C.tabs.filter(([k]) => k !== 'sell'),'tcSub',TV.sub);
   const empty = denied ? `Takı tezgâhı seviye ${UNLOCK.market} olunca açılır.` :
     jewels ? (list ? 'Takı ilanı yok.' : 'İlanlar yükleniyor…') : spec ? 'Bu sınıfın rafı bugün boş.' : 'Bu rafta eşya yok.';
   const price = x => Number.isFinite(x.price) ? fmt(x.price) + ' Akçe' : '—';
-  const cards = products.map(x => `<button class="stall-item" data-a="stallInspect" data-id="${esc(String(x.id))}" aria-pressed="${x === choice}">
+  const cards = products.map(x => `<button class="stall-item" aria-controls="stall-info" data-a="stallInspect" data-id="${esc(String(x.id))}" aria-pressed="${x === choice}">
     <span class="stall-art">${ico(x.item,'lg')}</span><span><b>${esc(itemName(x.item))}</b>
     <small>${esc(jewels ? x.name : x.left ? 'Standart' : 'Tükendi')} · <span class="shelf-price">${price(x)}</span></small></span></button>`).join('');
+  const vacancies = products.length > 0 ? Array.from({ length: Math.max(0, 6 - products.length) },
+    () => '<div class="stall-vacant" aria-hidden="true"><b>Boş tezgâh yuvası</b><small>Ürün yok</small></div>').join('') : '';
   const note = jewels ? 'Takı ilanları oyunculara aittir. Pazar kuralları geçerlidir.' :
     spec ? 'Zırh rafı her gün değişir. Yenilenmeye ' + clockText(nextDay() - now()) + ' var.' : 'Her üründen günde ' + NPC_DAILY + ' tane alınabilir.';
   let details = '';
@@ -460,21 +473,22 @@ function stallPage(SH, C) {
     const tags = jewels ? pzBadges(item) : [base.cls?.map(c => CLASSES[c].name).join(' · '),base.set,'Stok ' + left].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
     details = `<div class="stall-description"><span class="stall-art">${ico(item,'lg')}</span>
       <div class="stall-line">${itemLine(item)}</div><div class="stall-tags">${tags}</div>
-      ${jewels ? '<span>' + esc(choice.name) + '</span>' : ''}<small>${note}</small></div>
+      ${jewels ? '<span>' + esc(choice.name) + '</span>' : ''}<small>${note}</small>
+      <span class="stall-greeting">${esc(TV.soz || C.say)}</span></div>
       <button class="stall-pay" data-a="${action}" data-id="${esc(String(choice.id))}" ${reason ? 'disabled' : ''}>
        ${reason || 'Satın al'} · ${price(choice)}</button>`;
   }
   return `<section class="stalls">${banner}
     <div class="stall-main"><section class="stall-shelf${filters ? '' : ' single'}">${heading}${filters}
-      <div class="stall-grid" tabindex="0" aria-label="${esc(C.title)}">${cards || '<p>' + empty + '</p>'}</div>
-    </section><aside class="stall-side" aria-live="polite"><b>Seçili eşya bilgisi</b>${details || '<p>' + note + '</p>'}</aside></div></section>`;
+      <div class="stall-grid" data-list-scroll="${position}" role="group" tabindex="0" aria-label="${esc(C.title)}">${cards || '<p>' + empty + '</p>'}${vacancies}</div>
+    </section><aside class="stall-side" id="stall-info" aria-live="polite"><b>Seçili eşya bilgisi</b>${details || '<p>' + note + '</p>'}</aside></div></section>`;
 }
 function tuccarPage() {
   const SH = merchantShelves(S, now()), C = shopOf();
   return TV.shop === 'halvor' ? halvorPage(SH, C) : stallPage(SH, C);
 }
-ACT.tcSub = d => { TV.inspect = null; TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { const w = cur(); if (w) w.data = null; redraw(); reload(); } else redraw(); };
-ACT.tcCls = d => { TV.inspect = null; TV.cls = d.k; redraw(); };
+ACT.tcSub = d => { TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { const w = cur(); if (w) w.data = null; redrawShelf(); reload(); } else redrawShelf(); };
+ACT.tcCls = d => { TV.cls = d.k; redrawShelf(); };
 ACT.tcBuy = async d => { const r = await run('npc.buy', { id: d.id }); tezgahSoz(!!r); if (!r) return redraw(); toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`); redraw(); };
 ACT.tcPot = async d => { const r = await run('npc.pot', { k: d.k, n: +d.n }); if (!r) return; toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); redraw(); };
 ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; updateMerchant(); };
@@ -539,8 +553,8 @@ function iksirPage23() {
   return `<div class="ap-shop">
     <div class="ap-artist"><img src="${src}" alt="${esc(NPC.apothecary.name)}"></div>
     <div class="ap-counter">
-      <div class="ap-shelf">${shelf}</div>
-      <div class="ap-info" aria-live="polite"><b>${esc(sel.name)}</b> · ${esc(sel.info)}</div>
+      <div class="ap-shelf" role="group" aria-label="İksir ve parşömenler">${shelf}</div>
+      <div class="ap-info" aria-live="polite"><b>${esc(sel.name)}${quantity > 1 ? ' × ' + quantity : ''}</b> · ${esc(sel.info)}</div>
       <div class="ap-order">
         ${sel.k ? `<div class="ap-count" role="group" aria-label="Adet">${counts}</div>` : '<span>Alındığında hemen açılır.</span>'}
         <button class="ap-buy" ${sale} ${reason ? 'disabled' : ''}>${reason || (sel.k ? 'Satın al' : 'Al ve aç') + ' · ' + fmt(price) + ' Akçe'}</button>
@@ -552,8 +566,8 @@ function iksirPage23() {
       <p>Parşömenler anında açılır. Günlük stok 00.00’da yenilenir. Fiyatlar seviyenle artar.</p>
     </div></details></div>`;
 }
-ACT.ikSec = d => { IV.key = d.key; IV.n = 1; redraw(); };
-ACT.ikAdet = d => { if (POT_PACKS.includes(+d.n)) { IV.n = +d.n; redraw(); } };
+ACT.ikSec = d => { IV.key = d.key; IV.n = 1; redrawShelf(); };
+ACT.ikAdet = d => { if (POT_PACKS.includes(+d.n)) { IV.n = +d.n; redrawShelf(); } };
 function iksirPage(t) {
   if (t === 'scrolls') return `${ikHead(t)}<div class="pz-grid ik-grid">${npcScrolls(S).map(x => { const ok = !x.lock && x.left > 0 && S.akce >= x.price;
     return `<div class="pz-card g0 potcard ik-card ${x.lock ? 'dim' : ''}"><div class="pz-top"><span class="potico">${scrollSvg(x.icon)}</span><div class="pz-nm"><b>${x.name}</b><br><span class="mut">${x.desc}</span></div></div>
