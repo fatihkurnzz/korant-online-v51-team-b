@@ -21,20 +21,20 @@
  html[data-faction=ocak] #game #modal .box.badge-picker {--edge:#793825;--surface:#201315;--trim:#ce9450}
  #game #modal .badge-picker::before,#game #modal .badge-picker::after,
  #game #modal .badge-picker :is(h2,button)::before,#game #modal .badge-picker :is(h2,button)::after,
- #game #modal .badge-picker :is([hidden],.mx) {display:none!important}
+ #game #modal .badge-picker [hidden] {display:none!important}
  #game #modal .badge-top {display:grid;align-content:center;justify-items:center;gap:.27em}
  #game #modal .badge-top b {
   display:block!important;position:static!important;inset:auto!important;translate:none!important;transform:none!important;
   height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;
   color:#ffde94!important;text-transform:uppercase;font:700 max(15px,1.68cqw)/1.08 var(--type)!important
  }
- #game #modal .badge-top span {font-size:max(11px,.93cqw);color:#e5c9a1}
+ #game #modal .badge-controls span {align-self:center;font-size:max(11px,.93cqw);color:#e5c9a1}
  #game #modal .badge-roll,#game #modal .badge-bonus {
   overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:#b58949 #0b090a;
   scroll-padding-block:4px;padding:4px
  }
  #game #modal .badge-roll {display:grid;grid-auto-rows:minmax(max(55px,calc(25% - 1.275cqh)),auto);gap:1.7cqh}
- #game #modal .badge-picker button {
+ #game #modal .badge-picker button:not(.mx) {
   position:relative!important;inset:auto!important;transform:none!important;min-height:44px!important;
   height:auto!important;min-width:0!important;padding:.38em 1.18em!important;margin:0!important;
   border:2px ridge var(--trim)!important;border-radius:6px!important;

@@ -1,3 +1,4 @@
+@layer korant, astra;
 /* Görsel kabuk. Yerleşim ve veri eylemleri pencere sahibinde kalır. */
 html.r4-astra {
   --a-ana:#10233c; --a-derin:#091323; --a-vurgu:#89caef; --a-altin:#ffdc95;
@@ -1458,4 +1459,90 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra body #game #battleUI[hidden] ~ #win[hidden] ~ #modal:not([hidden]):not(:has(.route-select)) {
   background-image:none!important;background-color:#04061192!important
  }
+}
+
+/* Pencere parçaları tek katmanda. Ekrana özel kurallar içeriği ve konumu yönetir. */
+@layer korant {
+ html.r4-astra #game {
+  --ko-metal:#c9a364;
+  --ko-light:#ffe7ae;
+  --ko-font:"Source Serif 4",Georgia,serif;
+  --ko-banner:var(--a-ui_halk_title_banner_9slice);
+  --ko-rim:inset 0 0 0 1px #120e0a,inset 0 0 0 2px #c39c6066,inset 0 0 18px #0009;
+  --ko-top:linear-gradient(90deg,#08090dcc,var(--a-ana) 48%,#08090dcc),
+           var(--a-ui_halk_panel_center_tile_512) center/320px
+ }
+ html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x {
+  --ko-icon:var(--a-ui_halk_icon_btn_close);
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  flex:none!important;padding:0!important;
+  background:var(--ko-icon) center/86% 86% no-repeat!important;
+  box-shadow:none!important;border:none!important;outline-offset:-2px;
+  color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 2px 2px #000c)!important
+ }
+ html.r4-astra #game #win>.frame>header>button.x.bk {--ko-icon:var(--a-ui_halk_icon_btn_back)}
+ html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x:is(:active,:focus-visible) {
+  filter:brightness(1.25) drop-shadow(0 0 4px #e9b75d)!important
+ }
+ html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x::before, html.r4-astra #game :is(#win>.frame>header,#modal>.box)>button.x::after {content:none!important}
+ html.r4-astra #game #win>.frame>header {
+  background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;border-image:none!important
+ }
+ html.r4-astra #game :is(#win>.frame>header,#modal>.box)>h2,
+ html.r4-astra #game #modal .badge-top>b {
+  border-image:none!important;background:var(--ko-banner) center/100% 100% no-repeat!important;
+  font-family:var(--ko-font)!important;font-weight:700!important;letter-spacing:.025em!important;
+  color:var(--ko-light)!important;text-align:center!important;text-shadow:0 2px 2px #000,0 0 5px #080402!important;
+  text-transform:uppercase!important
+ }
+ html.r4-astra #game #win>.frame>header>h2 {
+  height:100%!important;min-height:0!important;box-shadow:none!important;
+  padding-block:0!important;padding-inline:1.55em!important;overflow:visible!important
+ }
+ html.r4-astra #game #win[data-scr=canta]>.frame>header>h2 {transform:none!important;width:min(32cqw,17em)!important}
+ html.r4-astra #game #win[data-scr=canta]>.frame>header>h2::after,
+ html.r4-astra #game #win:has(.wardrobe)>.scrim::after {content:none!important}
+ html.r4-astra #game #win:has(.wardrobe)>.frame {align-self:center!important;margin-block:0!important}
+ html.r4-astra #game #win :is(nav.tabs,.trade-house>.pz-sub,.social-room>.sub)>button {
+  --ko-tab:var(--a-ui_halk_tab_inactive);
+  background:var(--ko-tab) center/100% 100% no-repeat!important;
+  border:0!important;border-image:none!important;box-shadow:none!important;clip-path:none!important;
+  -webkit-text-fill-color:currentColor!important;
+  font-family:var(--ko-font)!important;color:#e1d3bc!important;text-shadow:0 1px 3px #000!important
+ }
+ html.r4-astra #game #win :is(nav.tabs,.trade-house>.pz-sub,.social-room>.sub)>button:is(.on,[aria-pressed=true]) {
+  --ko-tab:var(--a-ui_halk_tab_active);color:var(--ko-light)!important
+ }
+ html.r4-astra #game :is(#win>.frame,#modal>.box) {
+  --ko-outline:0 0 0 1px #140f09,0 0 0 2px var(--ko-metal),0 8px 26px #000c
+ }
+ html.r4-astra #game #win:not(.icm-var,.g1-mk-var)>.frame:has(.wardrobe,.talents,.specialization,.satchel),
+ html.r4-astra #game #modal>.box:has(>h2) {
+  box-shadow:var(--ko-rim),var(--ko-outline)!important;border-color:var(--ko-metal)!important
+ }
+}
+@layer korant {
+ html.r4-astra #game #modal .badge-top {
+  background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;
+  align-content:stretch;padding-inline:44px
+ }
+ html.r4-astra #game #modal .badge-top>b {
+  width:min(100%,17em)!important;height:100%!important;display:grid!important;place-items:center
+ }
+ html.r4-astra #game #modal .badge-picker>.mx {
+  display:block!important;position:absolute!important;inset:4px 5px auto auto!important;
+  margin:0!important;transform:none!important;translate:none!important;z-index:4
+ }
+ html.r4-astra #game #modal .badge-controls button,
+ html.r4-astra #game #win .satchel [data-a=bagGo]:enabled {
+  background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
+  border:0!important;color:var(--ko-light)!important;
+  font-family:var(--ko-font)!important;text-shadow:0 1px 2px black!important
+ }
+}
+
+@layer korant {
+ html.r4-astra #game #win :is(nav.tabs,.social-room>.sub)>button :is(span,b,small,em) {-webkit-text-fill-color:currentColor!important}
+ html.r4-astra #game #win .social-room>.sub>button::before {content:none!important}
+ html.r4-astra #game #win .frame>header:has(.pz-tt) h2 {width:min(40%,17em)!important}
 }

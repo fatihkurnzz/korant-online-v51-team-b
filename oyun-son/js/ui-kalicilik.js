@@ -522,15 +522,14 @@ ACT.titlePicker = () => {
       <strong>${active ? 'Kaldır' : held ? 'Kuşan' : 'Kilitli'}</strong></button>`;
   }).join('');
   const summary = current && achOf(current) ? achOf(current).title : rows.some(row => row.held) ? 'Unvan seçilmedi' : 'İlk kademede unvan açılır';
-  showModal(`<div class="badge-top"><b role="heading" aria-level="2">Unvan Seçimi</b><span role="status">${esc(summary)}</span></div>
+  showModal(`<div class="badge-top"><b role="heading" aria-level="2">Unvan Seçimi</b></div>
     <div class="badge-roll" aria-label="Unvanlar" tabindex="0">${titles}</div>
     <div class="badge-bonus" hidden><h3>Kalıcı bonuslar</h3>
       ${Object.keys(ACH_STAT).map(k => `<p class="badge-score"><b>${esc(ACH_STAT[k])}</b><span>${bonus.steps[k]} kademe</span><strong>+${stepPct(Math.min(ACH_CAP_STEPS, bonus.steps[k]))}</strong></p>`).join('')}
       <p>Her başarım kademesi ilgili niteliğe +${stepPct(1)} ekler. Her nitelik için sınır +${stepPct(ACH_CAP_STEPS)}.</p>
       <p>Bonuslar unvan seçimine bağlı olmadan tüm ekibine uygulanır. Seçtiğin unvan profilinde, oyuncu kartında, sohbette ve sıralamada görünür.</p>
     </div>
-    <div class="badge-controls"><button data-a="badgeBonus" aria-expanded="false">Bonuslar</button>
-      <button data-a="closeModal">Kapat</button></div>`, 'badge-picker');
+    <div class="badge-controls"><span role="status">${esc(summary)}</span><button data-a="badgeBonus" aria-expanded="false">Bonuslar</button></div>`, 'badge-picker');
 };
 ACT.badgeBonus = () => {
   const box = modal.querySelector('.badge-picker');
