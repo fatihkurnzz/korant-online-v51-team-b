@@ -18,15 +18,16 @@
  #game #win.full[data-scr=duello] #page .arena-room {
   display:block!important;width:100%!important;height:100%!important;margin:0!important;
   padding:1.6vmin 2%!important;font-size:clamp(11px,2.1vmin,26px);
-  background:#0b0e18fa;--size:clamp(11px,2.1vmin,26px);--gap:clamp(4px,1.15vmin,18px);
-  --btn:max(44px,7.2vmin);--tone:linear-gradient(#242536,#171a28)
+  background:linear-gradient(#100e12b0,#100e12cc),var(--a-ui_halk_panel_center_tile_512,none) center/320px;--size:clamp(11px,2.1vmin,26px);--gap:clamp(4px,1.15vmin,18px);
+  --btn:max(44px,7.2vmin);--tone:linear-gradient(#251d155e,#100e129e),var(--a-ui_halk_panel_center_tile_512,none) center/280px
  }
  #game #win.full[data-scr=duello] :is(.arena-btn,.arena-jump) {
   display:flex;justify-content:center;align-items:center;flex-direction:column;min-width:48px;min-height:var(--btn);padding:.15em .8em;
-  background:linear-gradient(#ad7930,#774416);box-shadow:inset 0 0 0 2px #301b09a6,inset 0 0 0 3px #f2ce815e;
+  background:var(--r-sekme_pasif_v12_9slice,none) center/100% 100% no-repeat,#332417;box-shadow:inset 0 0 0 2px #301b09a6,inset 0 0 0 3px #f2ce815e;
   border:1px solid #ce9543;border-radius:5px;text-shadow:0 1px #14100b;color:#fff5dc;text-decoration:none;
   font:700 1em/1.15 Georgia,serif;cursor:pointer
  }
+ #game #win.full[data-scr=duello] .arena-room button:focus-visible {outline:2px solid #ffe4a1!important;outline-offset:-4px}
  #game #win.full[data-scr=duello] .arena-btn:active {filter:brightness(1.25)}
  #game #win.full[data-scr=duello] .arena-btn:disabled {background:#292730;color:#c6bdad;cursor:default;box-shadow:none;border-color:#847353}
  #game #win.full[data-scr=duello] .arena-room h3 {color:#f8cb73;text-align:center;font:700 1.23em/1.3 Cinzel,Georgia,serif;margin:.25em 0 .6em}
@@ -37,26 +38,27 @@
  #game #win.full[data-scr=duello] .arena-tools small {font-size:max(10px,.8em);font-weight:400}
  #game #win.full[data-scr=duello] .rival-grid {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);
-  margin:var(--gap) 0;min-height:calc(100% - var(--btn) - 1em - var(--gap))
+  margin:var(--gap) 0;min-height:calc(100% - 2 * var(--btn) - 1em - 2 * var(--gap))
  }
  #game #win.full[data-scr=duello] .rival {
-  min-width:0;display:grid;grid-template-rows:minmax(21vmin,1fr) auto auto;
-  background:linear-gradient(115deg,#211a14,#110e0c);border:1px solid var(--alloy);box-shadow:inset 0 0 0 2px #100c08,inset 0 0 0 3px #826444;
+  min-width:0;display:grid;grid-template-rows:minmax(18vmin,1fr) auto auto;
+  background:var(--tone);border:1px solid var(--alloy);box-shadow:inset 0 0 0 2px #100c08,inset 0 0 0 3px #826444;
   padding:max(4px,.85vmin);border-radius:5px;text-align:center
  }
  #game #win.full[data-scr=duello] .rival-art {overflow:hidden;position:relative;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--fc) 55%,#301b0c),#0e0c0b);border-bottom:1px solid #b79865}
- #game #win.full[data-scr=duello] .rival-art>img {position:absolute!important;inset:0!important;object-fit:cover!important;object-position:50% 28%;height:100%!important;width:100%!important;max-width:none!important}
+ #game #win.full[data-scr=duello] .rival-art>img {position:absolute!important;inset:0!important;object-fit:contain!important;object-position:center top;height:100%!important;width:100%!important;max-width:none!important}
  #game #win.full[data-scr=duello] .rival-art>span {position:absolute;top:0;right:.4em;font-size:max(.83em,10px);padding:.28em .45em .35em;background:color-mix(in srgb,var(--fc) 67%,black);border:1px solid #d0b075;border-radius:0 0 5px 5px}
  #game #win.full[data-scr=duello] .rival-art strong {position:absolute;inset:auto 0 0;color:#ffdf98;text-shadow:0 1px 3px #000;font-size:1.23em;background:linear-gradient(transparent,#080706ed 46%);padding:1.15em .1em .25em}
  #game #win.full[data-scr=duello] .rival-info {display:grid;gap:.2em;justify-items:center;padding:.55em 0;line-height:1.15}
  #game #win.full[data-scr=duello] .rival-info b {font-size:1.16em;color:#fff4cd}
  #game #win.full[data-scr=duello] .rival-info .chips {justify-content:center;max-width:100%;flex-wrap:wrap}
  #game #win.full[data-scr=duello] .rival-info .chip {white-space:normal!important;font-size:max(10px,.8em)!important}
- #game #win.full[data-scr=duello] .rival .arena-btn:not(:disabled) {background:linear-gradient(#893d23,#491809);font:700 1em/1.1 Cinzel,Georgia,serif;padding:.1em}
+ #game #win.full[data-scr=duello] .rival .arena-btn:not(:disabled) {background:var(--r-buton_kusan_altin_v9_9slice,none) center/100% 100% no-repeat,#733720;text-shadow:0 1px 3px #000;font:700 1em/1.1 Cinzel,Georgia,serif;padding:.1em}
  #game #win.full[data-scr=duello] :is(.arena-extras,.guard-actions) {justify-content:center;margin:var(--gap) 0}
  #game #win.full[data-scr=duello] .arena-jump,#game #win.full[data-scr=duello] .guard-actions .arena-btn:last-child {background:linear-gradient(#253651,#131e33);border-color:#7392c0}
  #game #win.full[data-scr=duello] .guard-sheet {display:grid;grid-template-columns:37% 60%;align-items:center;gap:2%;margin:0 4% 2%}
- #game #win.full[data-scr=duello] .guard-sheet>img {display:block;width:100%!important;height:54vmin!important;object-fit:contain;filter:drop-shadow(0 6px 7px #000b)}
+ #game #win.full[data-scr=duello] .guard-sheet {container-type:inline-size}
+ #game #win.full[data-scr=duello] .guard-sheet figure {position:relative;justify-self:center;--figure-width:36cqw;--figure-height:48vmin}
  #game #win.full[data-scr=duello] :is(.guard-sheet section,.revenge-row,.prize-row,.honour-row) {background:var(--tone);border:1px solid #b99045;border-radius:6px;padding:1.35em}
  #game #win.full[data-scr=duello] .guard-sheet h4 {font:700 1.2em/1.25 Cinzel,Georgia,serif;color:#ffd980;margin:0}
  #game #win.full[data-scr=duello] .guard-sheet section p {color:#cfcbcf}
@@ -130,23 +132,5 @@
  #game #win.full[data-scr=duello] .arena-extras .arena-btn {min-width:54px}
  @media(max-width:740px) {
   #game #win .league-room .sz-top {grid-template-columns:minmax(0,1fr)!important}
- }
-}
-@layer astra {
- @media(min-width:900px) and (min-height:520px) {
-  #game #win.full[data-scr=duello]:not(.icm-kapali) .frame:has(.arena-fight) {
-   padding:8vmin 8.7vw 1.8vmin!important;grid-template-rows:10vmin minmax(0,1fr)!important
-  }
-  #game #win.full[data-scr=duello] .frame:has(.arena-fight)>header {
-   background:linear-gradient(#36291a,#18120f)!important;border:1px solid #ad8651!important;border-radius:6px!important
-  }
-  #game #win.full[data-scr=duello] .frame:has(.arena-fight)>header h2 {justify-content:center!important;font-size:1.58em!important}
-  #game #win.full[data-scr=duello]:not(.icm-kapali) .wbody:has(#page .arena-fight) {
-   grid-template-columns:24% minmax(0,1fr)!important;padding:2.4vmin 1.4vw!important;gap:2%!important;
-   background:#0d0a08d1!important;border:1px solid #b69059!important
-  }
-  #game #win.full[data-scr=duello] .wbody:has(.arena-fight) .tabs {grid-template-rows:repeat(5,minmax(0,1fr))!important;background:#17100c!important}
-  #game #win.full[data-scr=duello] .wbody:has(.arena-fight) .tabs button:not(.on) {background:linear-gradient(#35291f,#1c1510)!important}
-  #game #win.full[data-scr=duello] .wbody:has(.arena-fight) .tabs button small {display:block!important;font:400 .86em Georgia,serif!important;color:#e7cba3!important}
  }
 }

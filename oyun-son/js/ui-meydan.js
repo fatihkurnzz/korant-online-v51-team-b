@@ -1,10 +1,11 @@
 import { heroBust, rivalKey } from './astra.js';
-import { r4Url as astraUrl, r4Hazir } from './rev04.js';
+import { dressedFigure } from './kahraman-renk.js';
+import { r4Hazir } from './rev04.js';
 // Meydan (CZ - PK binası): Raid tarzı arena merkezi. Sol menü: Savaş · Savunma · Meydan Marketi · Şan Dükkânı.
 // Kural yok: rakip listesi, savaş, satın alma ve bonuslar sunucuya sorulur (arena.list, battle.start, arena.shop, hall.up).
 // Kapı'daki eski Meydan sekmesi kaldırıldı; Meydan'a giden bütün yollar (bildirim, takvim, sonuç ekranı) buraya yönlenir.
 import { S, now, DEV } from './api.js';
-import { ACT, hooks, esc, fmt, run, openWin, redraw, cur, loading, locked, lockNote, unitImg, heroArt, med, lootKind, lootToast, toast, doAct, myPerks, tName } from './ui-core.js';
+import { ACT, hooks, esc, fmt, run, openWin, redraw, cur, loading, locked, lockNote, unitImg, med, lootKind, lootToast, toast, myPerks, tName } from './ui-core.js';
 import { CLASSES, ARENA, ARENA_SHOP, HALL, LEAGUES, FACTIONS, UNLOCK, hourOf } from '../shared/content.js';
 import { leagueIndex, ARENA_PTS, RACE_DAY } from '../shared/pvp.js';
 import { partyUnits, partyPower, power } from '../shared/hero.js';
@@ -13,10 +14,8 @@ import { RULES } from '../shared/rules.js';
 import { svg, ri, riBuyuk } from './icons.js';
 import { seasonHead, oppTags } from './ui-pvp.js';
 
-const heroKey = u => 'kahraman:' + [S.faction, u.cls, S.char?.look?.gender || S.char?.gender || 'm'].join('.');
 async function loadMeydan(tab) {
   if (tab === 'feud') return run('feud.list');
-  if (tab === 'def') await Promise.all(partyUnits(S).map(u => r4Hazir(heroKey(u))));
   if (tab !== 'fight') return null;
   const data = await run('arena.list');
   if (data) await prepareRivals();
@@ -24,6 +23,29 @@ async function loadMeydan(tab) {
 }
 const prepareRivals = () => Promise.all(S.arena.opp.map(o => r4Hazir('kahraman:bust.' + rivalKey(o).join('.'))));
 const MZ = { tab: 'fight' };
+// Liste yenilenirken eski sıradaki rakibi seçme. Geç gelen yanıt başka sekmeyi açamaz.
+async function meydanAction(tab, type, payload, done) {
+  const view = cur();
+  if (view?.scr !== 'duello' || view.tab !== tab || view.pending) return;
+  const seq = view._loadSeq;
+  const active = () => cur() === view && view.tab === tab && view._loadSeq === seq;
+  const focus = document.activeElement?.matches('.arena-room button:focus-visible') && document.activeElement.dataset;
+  view.pending = tab;
+  redraw();
+  try {
+    const result = await run(type, payload);
+    if (result && active()) await done(result, view);
+  } finally {
+    delete view.pending;
+    if (cur() === view) {
+      redraw();
+      if (focus && active() && document.activeElement === document.body) {
+        const buttons = document.querySelectorAll('.arena-room button:enabled');
+        Array.from(buttons).find(b => b.dataset.a === focus.a && b.dataset.id === focus.id)?.focus({ preventScroll: true });
+      }
+    }
+  }
+}
 const used = k => S.daily[k] || 0;
 const ticketsLeft = () => ARENA.tickets + (S.daily.arenaBonus || 0) + myPerks().tickets - used('arena');
 const ticketsMax = () => ARENA.tickets + (S.daily.arenaBonus || 0) + myPerks().tickets;
@@ -63,13 +85,13 @@ function fightPage() {
       <div class="rival-info">Sv. ${o.lvl} · ${o.rating} puan
         <b>Güç ${fmt(o.power)}</b>
         <span>+${RULES.arena.san[0]} ${ri('san')} · +${ARENA_PTS.win} puan</span>${oppTags(o)}</div>
-      <button class="arena-btn" data-a="arenaVs" data-i="${i}" ${left > 0 ? '' : 'disabled'}>Mücadele et</button>
+      <button class="arena-btn" data-a="arenaVs" data-i="${i}" ${left > 0 && !cur().pending ? '' : 'disabled'}>Mücadele et</button>
     </article>`;
   }).join('') || '<p>Rakip kalmadı. Listeyi yenile.</p>';
   return `<div class="arena-tools">
     <b>${LEAGUES[l].name} · ${A.rating} puan</b>
     <span>Hak ${left}/${max}</span>
-    <button class="arena-btn" data-a="mzRefresh">${free ? 'Rakipleri yenile' : `Yenile · ${ARENA.refreshCost} akçe<small data-mzcd="${A.oppAt + ARENA.refreshMs}">Ücretsiz: ${mmss(A.oppAt + ARENA.refreshMs - now())}</small>`}</button>
+    <button class="arena-btn" data-a="mzRefresh" ${cur().pending ? 'disabled aria-busy="true"' : ''}>${free ? 'Rakipleri yenile' : `Yenile · ${ARENA.refreshCost} akçe<small data-mzcd="${A.oppAt + ARENA.refreshMs}">Ücretsiz: ${mmss(A.oppAt + ARENA.refreshMs - now())}</small>`}</button>
   </div>
   <div class="rival-grid">${opp}</div>
   <div class="arena-extras">
@@ -97,7 +119,10 @@ function raceBar(R, defGain) {
     <div class="mz-rfoot"><span>Üstün ırk ${RACE_DAY.top} kat ödül alır (${RACE_DAY.top}:${RACE_DAY.low})</span><span>${R.n ? `Bugün ${R.n} savaşın var; ödül yarın postada` : 'Ödül için bugün en az 1 Meydan savaşı yap'}</span><span class="mut">${yw}</span></div></div>`;
 }
 ACT.arenaEvents = () => document.getElementById("arena-events")?.scrollIntoView({ block: "start" });
-ACT.mzRefresh = async () => { const r = await run('arena.list', { refresh: true }); if (r && cur()?.scr === 'duello' && cur().tab === 'fight') { cur().data = r; redraw(); await prepareRivals(); if (cur()?.data === r) redraw(); } };
+ACT.mzRefresh = () => meydanAction('fight', 'arena.list', { refresh: true }, async (r, view) => {
+  view.data = r;
+  await prepareRivals();
+});
 // Ücretsiz yenileme sayacı (pencere açıkken)
 setInterval(() => { const el = document.querySelector('[data-mzcd]'); if (!el) return; const ms = +el.dataset.mzcd - now(); if (ms <= 0) redraw(); else el.textContent = `Ücretsiz: ${mmss(ms)}`; }, 1000);
 
@@ -110,11 +135,11 @@ function feudPage() {
       <span class="fd-ic">${f.ok ? ri('trophy') : ri('sword')}</span>
       <div class="grow"><b>${tName(f.name, f.ti, f.rk)}</b><small>${f.src === 'def' ? 'Savunmanı düşürdü' : 'Seni meydanda yendi'}${f.n > 1 ? ` · ${f.n} kez` : ''} · ${ago(f.at)}${f.lvl ? ` · Sv. ${f.lvl}` : ''}${f.rating != null ? ` · ${f.rating} puan` : ''}</small></div>
       ${f.ok ? '<span class="chip yw">Öç alındı</span>' : ''}
-      <button class="arena-btn" data-a="feudGo" data-id="${esc(f.id)}" ${!f.gone && left > 0 ? '' : 'disabled'}>${f.gone ? 'Kaydı yok' : 'Rövanş'}</button></div>`).join('');
+      <button class="arena-btn" data-a="feudGo" data-id="${esc(f.id)}" ${!f.gone && left > 0 && !cur().pending ? '' : 'disabled'}>${f.gone ? 'Kaydı yok' : 'Rövanş'}</button></div>`).join('');
   return `<div class="revenge-head">${ri('sword')}<div><b>Kan Davası</b><small>${D.feud.length ? 'Son ' + D.feud.length + ' rakip. ' : ''}Rövanş bir meydan hakkı harcar; yenersen öç alınmış sayılır.</small></div><b class="mz-tkn">${left} hak</b></div>
     <div class="revenge-list">${rows || '<p class="mut" style="text-align:center;padding:18px">Henüz kimse seni yenmedi. Meydan’da kaybettiğin ya da savunmanı düşüren rakipler burada birikir.</p>'}</div>`;
 }
-ACT.feudGo = async d => { const r = await run('feud.revenge', { id: d.id }); if (r) ACT.arenaVs({ i: 0 }); };
+ACT.feudGo = d => meydanAction('feud', 'feud.revenge', { id: d.id }, () => ACT.arenaVs({ i: 0 }));
 
 // ---------- Savunma ----------
 function defPage() {
@@ -122,9 +147,9 @@ function defPage() {
   const stat = (label, value) => `<div><span>${label}</span><b>${fmt(value)}</b></div>`;
   return `<h3>Meydan savunma kahramanı</h3>
     ${ids.map((id, i) => {
-      const u = units[i], src = astraUrl(heroKey(u));
+      const u = units[i], look = S.char?.look || S.char;
       return `<div class="guard-sheet">
-        ${src ? `<img src="${src}" alt="${esc(CLASSES[u.cls].name)}">` : heroArt(id, 'guard-backup')}
+        ${dressedFigure(S.char?.race || S.faction, u.cls, look?.gender ?? S.char?.gender, esc(CLASSES[u.cls].name), look)}
         <section><h4>${esc(S.heroes[id].name || S.name)} · Sv. ${S.lvl} ${CLASSES[u.cls].name}</h4>
         <p>Savunmada karakterin otomatik dövüşür.</p>
         ${stat('Savunma gücü', ids.length === 1 ? pw : power(u))}
@@ -140,12 +165,14 @@ ACT.mzBackDef = () => ACT.meydan({ tab: 'def' });
 // ---------- Meydan Marketi (Şan ile, günlük sınırlı) ----------
 function shopPage() {
   return `<div class="arena-wallet">${ri('san')} <b>${fmt(S.san)}</b> şan <span class="mut">· Şan meydan zaferlerinden, sezon ödüllerinden ve seferden gelir. Ürünler her gün yenilenir.</span></div>
-    <div class="prize-grid">${ARENA_SHOP.map(x => { const n = used('ashop_' + x.id), ok = S.san >= x.cost && n < x.max; return `<div class="prize-row ${n >= x.max ? 'sold' : ''}">
+    <div class="prize-grid">${ARENA_SHOP.map(x => { const n = used('ashop_' + x.id), ok = !cur().pending && S.san >= x.cost && n < x.max; return `<div class="prize-row ${n >= x.max ? 'sold' : ''}">
       <span class="prize-symbol">${riBuyuk(x.give ? lootKind(x.give) : 'ticket')}</span>
       <div><b class="prize-name">${x.name}</b><small>${x.desc}</small><span>Bugün ${n}/${x.max}</span></div>
       <button class="arena-btn" data-a="mzBuy" data-id="${x.id}" ${ok ? '' : 'disabled'}>${fmt(x.cost)} Şan</button></div>`; }).join('')}</div>`;
 }
-ACT.mzBuy = async d => { const r = await doAct('arena.shop', { id: d.id }); if (r) { if (r.loot?.length) lootToast(r.loot); else toast('+2 meydan hakkı'); } };
+ACT.mzBuy = d => meydanAction('shop', 'arena.shop', { id: d.id }, r => {
+  if (r.loot?.length) lootToast(r.loot); else toast('+2 meydan hakkı');
+});
 
 // ---------- Şan Dükkânı (eski Şan Divanı: kalıcı parti bonusu) ----------
 function sanPage() {

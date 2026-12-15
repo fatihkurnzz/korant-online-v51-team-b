@@ -142,7 +142,7 @@
 }
 @layer astra {
  /* Figür ve görüntü ayrı boyutlanır. 512 × 768 tuval hiçbir oranda esnemez. */
- #game :is(.ward-scene,.ledger-stage) figure[data-sprite-key] {
+ #game :is(.ward-scene,.ledger-stage,.guard-sheet) figure[data-sprite-key] {
   display:block;margin:0!important;overflow:clip;pointer-events:none;
   width:min(var(--figure-width),calc(var(--figure-height) * var(--sw) / var(--sh)))!important;
   height:min(var(--figure-height),calc(var(--figure-width) * var(--sh) / var(--sw)))!important;

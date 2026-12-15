@@ -388,7 +388,7 @@ function halvorPage(SH, C) {
       <div class="hv-detail" aria-live="polite"><span class="hv-art">${sanat(item)}</span>
         <b>${esc(item.name)}</b><span>${esc(item.desc)}</span>
         <span>Günlük stok ${n}/${item.max}</span>
-        <button data-a="tcBuy" data-id="${item.id}" ${reason ? 'disabled' : ''}>${reason || 'Satın al · ' + fmt(item.price) + ' Akçe'}</button>
+        <button data-a="tcBuy" data-id="${item.id}" ${reason || cur()?.buying ? 'disabled' : ''}>${reason || 'Satın al · ' + fmt(item.price) + ' Akçe'}</button>
       </div></div>`;
   };
   return `<div class="hv-shop"><div class="hv-owner"><img src="${src}" alt="${esc(C.name)}">${say}</div>
@@ -500,7 +500,7 @@ function stallPage(SH, C) {
       <div class="stall-line">${itemLine(item)}</div><div class="stall-tags">${tags}</div>
       ${jewels ? '<span>' + esc(choice.name) + '</span>' : ''}<small>${note}</small>
       <span class="stall-greeting">${esc(TV.soz || C.say)}</span></div>
-      <button class="stall-pay" data-a="${action}" data-id="${esc(String(choice.id))}" ${reason ? 'disabled' : ''}>
+      <button class="stall-pay" data-a="${action}" data-id="${esc(String(choice.id))}" ${reason || cur()?.buying ? 'disabled' : ''}>
        ${reason || 'Satın al'} · ${price(choice)}</button>`;
   }
   return `<section class="stalls">${banner}
@@ -514,7 +514,28 @@ function tuccarPage() {
 }
 ACT.tcSub = d => { TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { const w = cur(); if (w) w.data = null; redrawShelf(); reload(); } else redrawShelf(); };
 ACT.tcCls = d => { TV.cls = d.k; redrawShelf(); };
-ACT.tcBuy = async d => { const r = await run('npc.buy', { id: d.id }); tezgahSoz(!!r); if (!r) return redraw(); toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`); redraw(); };
+ACT.tcBuy = async d => {
+  const view = cur();
+  if (!view || view.buying) return;
+  const focus = $('#page [data-a=tcBuy]:focus-visible')?.dataset.id;
+  view.buying = true;
+  for (const btn of document.querySelectorAll('#page [data-a=tcBuy]')) btn.disabled = true;
+  try {
+    const r = await run('npc.buy', { id: d.id });
+    if (cur() !== view) return;
+    tezgahSoz(!!r);
+    if (r) toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`);
+  } finally {
+    delete view.buying;
+    if (cur() === view) {
+      redraw();
+      if (focus && document.activeElement === document.body) {
+        const buttons = document.querySelectorAll('#page [data-a=tcBuy]:enabled, #page .stall-item[aria-pressed=true]');
+        Array.from(buttons).reverse().find(btn => btn.dataset.id === focus)?.focus({ preventScroll: true });
+      }
+    }
+  }
+};
 ACT.tcPot = async d => { const r = await run('npc.pot', { k: d.k, n: +d.n }); if (!r) return; toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); redraw(); };
 ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; updateMerchant(); };
 ACT.tcPickG = d => { const g = +d.g; TV.pick = new Set(g < 0 ? [] : shopSellable().filter(x => x.g <= g && !x.p && !x.r).map(x => x.id)); updateMerchant(); };
