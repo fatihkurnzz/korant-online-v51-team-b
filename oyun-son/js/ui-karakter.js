@@ -79,11 +79,11 @@ function card(c) {
   const cls = CLASSES[c.cls], title = c.cls === 'priest' ? PRIEST_NAME[c.race] : cls?.name;
   const portrait = heroBust(c.race, c.cls, gOf(c)) || yuzUrl(c.race, gOf(c), c.look?.face);
   return `<button class="roster-slot ${c.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(c.id)}"
-      data-race="${c.race}" aria-pressed="${c.id === SEL}">
+      data-race="${c.race}" data-class="${c.cls}" data-g="${gOf(c)}" aria-pressed="${c.id === SEL}">
     <span class="roster-portrait" aria-hidden="true"><img src="${portrait || ''}" alt="" draggable="false"></span>
     <span class="roster-details">
       <b translate="no">${esc(c.name)}</b>
-      <small><span>Sv.</span> ${c.lvl} <span>${esc(title || '')}</span> · ${FACTIONS[c.race]?.name || ''} · <span>${RACE[c.race] || ''}</span></small>
+      <small><span class="roster-level">Sv. ${c.lvl}</span> <span>${esc(title || '')}</span> · ${FACTIONS[c.race]?.name || ''} · <span>${RACE[c.race] || ''}</span></small>
       ${c.clan ? `<small translate="no">${esc(c.clan)}</small>` : ''}
       <small class="roster-role">${esc(cls?.role || '')}</small>
     </span></button>`;
@@ -102,7 +102,7 @@ function drawSel() {
   view.innerHTML = `<div id="kshero" class="roster-figure" aria-hidden="true"><img alt="" draggable="false"></div>
     <header>
       <i aria-hidden="true"></i><h1>Karakter seçimi</h1>
-      <div class="roster-count"><span>Karakterler</span> <b>${list.length} / ${max()}</b>
+      <div class="roster-count"><span>${LOCAL ? 'Yerel kayıt' : 'Karakterler'}</span> <b>${list.length} / ${max()}</b>
         <i aria-hidden="true">${slots.map(c => c ? '<em class="set"></em>' : '<em></em>').join('')}</i>
       </div>
     </header>

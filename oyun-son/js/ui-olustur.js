@@ -77,7 +77,7 @@ function open() {
       <h2>Halk Seç</h2>
       <div class="birth-scroll">
         <div id="olzl" role="radiogroup" aria-label="Halk"></div>
-        <h3>Sınıf Seç</h3><div class="birth-classes" role="radiogroup" aria-label="Sınıf"></div>
+        <h3 class="birth-class-title" aria-live="polite">Sınıf Seç</h3><div class="birth-classes" role="radiogroup" aria-label="Sınıf"></div>
         <h3>Cinsiyet</h3><div class="birth-gender" role="radiogroup" aria-label="Cinsiyet"></div>
       </div>
     </section>
@@ -283,6 +283,7 @@ function options() {
 // ---------- Orta: 2B tam boy ----------
 function hero() {
   const B = V.box; if (!B) return;
+  B.querySelector('.birth-class-title').textContent = CLASSES[CR.cls].name;
   setMood(CR.race); stageRace(CR.race, true); B.dataset.race = CR.race; B.dataset.cls = CR.cls; B.dataset.g = CR.gender;
   const im = B.querySelector('#vzhero img'), u = sprUrl(CR.race, CR.cls, CR.gender);
   if (im && im.getAttribute('src') !== u) { im.classList.remove('swap'); void im.offsetWidth; im.src = u || ''; im.classList.add('swap'); }

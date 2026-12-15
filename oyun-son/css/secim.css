@@ -107,3 +107,27 @@
  @keyframes roster-light {from{opacity:.3;filter:brightness(1.3)}}
  @keyframes roster-spark {from{scale:1.65;filter:brightness(1.8)}}
 }
+
+/* Yuva halkı seçilen sahneden bağımsızdır. */
+#tksel.roster .roster-slot[data-race=sancak] {--tint:#203756;--edge:#93bad9}
+#tksel.roster .roster-slot[data-race=ocak] {--tint:#53241b;--edge:#ed9d68}
+#tksel.roster .roster-slot.on {
+ background:linear-gradient(103deg,var(--tint),#12141cef 83%),url(../img/safak-pano.webp) center/115% 150%;
+ border-color:#ffda85;box-shadow:inset 0 0 0 2px #6a4925,inset 0 0 .8cqw #090604,0 0 .48cqw #d59d463b
+}
+#tksel.roster .roster-slot.on::after {width:.48em;height:.48em;border:1px solid #4a2d15;background:#ffdf85;box-shadow:0 0 0 1px #dba454,0 0 .55em #cd832d}
+#tksel.roster .roster-slot .roster-portrait {
+ background:radial-gradient(ellipse at 50% 25%,var(--tint),#090a0e);border:2px ridge #cda561;
+ box-shadow:0 1px 4px #000c,inset 0 0 .65cqw #0009
+}
+#tksel.roster .roster-slot[data-class=warrior] img {scale:1.22;transform-origin:50% 12%}
+#tksel.roster .roster-level {font-weight:700;color:var(--edge);white-space:nowrap}
+#tksel.roster .roster-add {background:radial-gradient(ellipse,#1d1a1d,#0d0e16);border-color:#766045}
+#tksel.roster .roster-add b>span:first-child {color:#ebbd71;text-shadow:0 0 7px #ffad4c80}
+#tksel.roster h2::before,#tksel.roster h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ac8a50)}
+#tksel.roster h2::after {scale:-1 1}
+#tksel.roster #tkenter {background:linear-gradient(#e2b968,#ab7427 18%,#97621f 53%,#794513 55%,#ac7529);text-shadow:0 1px 2px #402007}
+@container roster (height >= 540px) {
+ #tksel.roster section {padding-bottom:3.5cqh}
+ #tksel.roster .roster-slot small {font-size:max(12px,1.05cqw)}
+}

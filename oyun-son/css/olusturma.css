@@ -415,3 +415,27 @@
   #olz.birth[data-race=ocak] #olzdice.roll::before {animation:birth-toss .34s ease-out}
  }
 }
+
+/* Seçili sınıf adı ve renkler, dokunma alanlarına dokunmadan öne çıkar. */
+#olz.birth .birth-class-title {color:#ffdf96;letter-spacing:.07em;text-shadow:0 1px 2px #090504,0 0 .7em #ad712d8c}
+#olz.birth[data-race=ocak] .birth-class-title {color:#ffcd88}
+#olz.birth .birth-palette [data-o=color]::before {
+ background:radial-gradient(ellipse at 35% 17%,#fff9e368,transparent 38%),radial-gradient(circle at 50% 44%,transparent 42%,#13090470 78%),var(--tone);
+ border-color:#bf9866;box-shadow:0 0 0 1px #110b08,0 1px 1px 1px #ceaa6959,inset 0 2px 4px #0007
+}
+#olz.birth .birth-palette [data-o=color][aria-checked=true]::before {
+ outline:2px solid #ffe3a2;outline-offset:2px;box-shadow:0 0 0 2px #22130a,0 0 11px 2px #ebad4b78
+}
+#olz.birth .birth-cut b {color:#ffe3a5}
+#olz.birth[data-race=sancak] [data-o=cls][aria-checked=true] i {filter:drop-shadow(0 0 4px #ffab40) brightness(1.22)}
+#olz.birth[data-race=ocak] [data-o=cls][aria-checked=true] {background:linear-gradient(110deg,#612b16,#341313 58%,#201117);border-color:#f6c16e}
+@container birth (width >= 900px) and (height >= 540px) {
+ #olz.birth .birth-palette>div:first-child {font-size:max(12px,1.14cqw)}
+ #olz.birth .birth-palette output {font-size:max(11px,1cqw)}
+ #olz.birth[data-race=sancak] .birth-palette + .birth-palette {border-top:1px solid #9e754438;padding-top:.65cqh}
+ #olz.birth[data-race=sancak] .birth-cycle {box-shadow:inset 0 0 .65cqw #100c08,0 1px #c3a06742}
+}
+@media(prefers-reduced-motion:no-preference) {
+ #olz.birth [data-o=cls][aria-checked=true] i {animation:seal-choose .26s ease-out}
+ @keyframes seal-choose {from{scale:.86;opacity:.55}to{scale:1;opacity:1}}
+}
