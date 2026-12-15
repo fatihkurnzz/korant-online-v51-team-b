@@ -212,3 +212,54 @@
   #game #win.full #page .social-room .pst-write [data-a=mailSend] {width:36.75%!important;height:7.22vmin!important;font-size:1em!important;border:2px solid #ffdb82!important;background:linear-gradient(#98651a,#794710)!important;box-shadow:inset 0 0 0 3px #744217,inset 0 0 0 4px #bc8736,0 2px 8px #0009!important}
  }
 }
+
+/* R058. Kâğıt ve zarf altlığı aynı yazı masasının iki yüzü. */
+@layer astra {
+ #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page .write-room) {
+  --mail-cloth:var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#151725,#10131b));
+  --mail-field:var(--r-liste_satiri_v10_9slice,linear-gradient(#1b202b,#141720));
+  background:#d5b6b6 var(--mail-cloth) center/142% 156% no-repeat!important;
+  background-blend-mode:multiply!important
+ }
+ #game #win.full[data-scr=posta] .wbody:has(#page .write-room)>.tabs,
+ #game #win.full #page .social-room.write-room {
+  background:#e8d6d6 var(--mail-cloth) center/166% 196% no-repeat!important;
+  background-blend-mode:multiply!important
+ }
+ #game #win.full #page .social-room.write-room .pst-write :is(select,textarea) {
+  background:#10131c var(--mail-field) center/147% 244% no-repeat!important;
+  color-scheme:dark
+ }
+ #game #win.full #page .social-room.write-room .pst-write textarea::placeholder {color:#c1b498!important;opacity:1}
+ #game #win.full #page .social-room.write-room .pst-write [data-a=mailSend] {
+  background:#aa793a var(--r-buton_kusan_altin_v9_9slice,none) center/107% 125% no-repeat!important;
+  text-shadow:0 1px 1px #130d05,0 0 4px #170c03,0 0 6px #110c00!important;
+  color:#fff3d3!important;text-transform:uppercase!important;letter-spacing:.035em
+ }
+ #game #win.full:has(.write-room) .frame>header,
+ #game #win.full:has(.write-room) .frame>header .wres {background:transparent!important}
+ #game #win.full #page .social-room.write-room .pst-write [data-a=mailSend]:active {filter:brightness(1.24)}
+ #game #win.full #page .write-room .pst-write :is(label small,.mut,#mwCount) {font-size:max(11px,.85em)!important}
+ @media (min-height:541px) and (min-width:961px) {
+  #game #win.full #page .social-room.write-room .pst-write :is(label,p.mut) {
+   background:#76697b var(--mail-field) center/180% 287% no-repeat!important;
+   background-blend-mode:multiply!important
+  }
+  #game #win.full #page .social-room.write-room .pst-write label :is(select,textarea) {background:transparent!important}
+ }
+}
+@layer astra {
+ @media (max-width:960px),(max-height:540px) {
+  #game #win.full[data-scr=posta] .frame:has(.social-room)>header h2 {
+   inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;translate:none!important;
+   height:1.25em!important;min-height:0!important;line-height:1.12!important;margin:0!important;padding:0!important
+  }
+  #game #win.full[data-scr=posta] .wbody:has(.write-room)>.tabs button {
+   background:#191b26 var(--r-buton_ikincil_v9_9slice,none) center/108% 133% no-repeat!important
+  }
+  #game #win.full[data-scr=posta] .wbody:has(.write-room)>.tabs button.on {
+   background:#976323 var(--r-buton_kusan_altin_v9_9slice,none) center/105% 128% no-repeat!important;
+   text-shadow:0 1px 1px #1c1004,0 0 4px #1b0c00!important
+  }
+ }
+}
