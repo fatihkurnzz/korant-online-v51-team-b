@@ -157,30 +157,13 @@
   #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page .social-room) {
    grid-template-rows:clamp(48px,7vh,94px) minmax(0,1fr)!important
   }
-  #game #win.full[data-scr=posta] .frame:has(#page .social-room:is(.report-room,.write-room)) {
-   border-image:none!important;box-shadow:inset 0 0 0 2px #433721,inset 0 0 0 5px #0b0a0b,inset 0 0 0 6px #28241e!important
-  }
-  #game #win.full[data-scr=posta] .frame:has(#page :is(.report-room,.write-room))>header h2 {color:#ab9267!important}
+  /* Sekme değişiminde posta masasının başlığı, sekmeleri ve dış çerçevesi sabit. */
   #game #win.full[data-scr=posta] .wbody:has(#page .social-room) {grid-template-rows:12.987% minmax(0,1fr)!important}
-  #game #win.full[data-scr=posta] .wbody:has(#page :is(.report-room,.write-room))>.tabs {
-   width:67.5%!important;background:linear-gradient(#191b26,#12141d)!important;border:2px solid #c69a4a!important;border-bottom:none!important;
-   padding:0 3%!important;border-radius:7px 7px 0 0!important;box-shadow:0 -6px 12px #0008!important;gap:1em!important
-  }
-  #game #win.full[data-scr=posta] .wbody:has(#page :is(.report-room,.write-room))>.tabs button {
-   font-size:.88em!important;color:#dac39e!important;background:transparent!important;border:none!important;box-shadow:none!important
-  }
-  #game #win.full[data-scr=posta] .wbody:has(#page :is(.report-room,.write-room))>.tabs button.on {
-   color:#ffd37b!important;text-shadow:0 1px 2px #000!important;text-transform:uppercase;
-   box-shadow:inset 0 -2px #bd9658!important
-  }
-  #game #win.full[data-scr=posta] .wbody:has(#page :is(.report-room,.write-room))>.tabs button:hover {background:#b38c3922!important}
-  #game #win.full #page .social-room:is(.write-room,.report-room) {
-   position:relative;width:67.5%;height:auto;margin:0 auto 14.333vmin;padding:1.111vmin 3% 4vmin;
-   background:linear-gradient(#13151d,#0d0f15);border:2px solid #c69a4a;border-top:none;border-radius:0 0 7px 7px;
-   box-shadow:0 8px 12px #0009
+  #game #win.full[data-scr=posta] #page .social-room:is(.write-room,.report-room) {
+   width:80%;margin:var(--space) auto 2.5vmin;padding:2vmin 2.5%;
   }
   #game #win.full #page .social-room .pst-write {
-   display:grid!important;grid-template-rows:repeat(3,max(44px,9.667vmin)) 1fr!important;gap:2.555vmin!important;
+   display:grid!important;grid-template-rows:max(48px,7vmin) minmax(6em,1fr) auto max(48px,7.22vmin)!important;gap:1.7vmin!important;
    align-content:start;align-items:stretch;min-height:100%;padding:0!important
   }
   #game #win.full #page .social-room .pst-write :is(label,p.mut) {
@@ -308,12 +291,12 @@
  }
 }
 @layer astra {
- #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page :is(.mlx-2,.mail-empty)) {
+ #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page :is(.mlx-2,.mail-empty,.write-room,.report-room)) {
   --mail-desk:var(--r-ui_elentha_panel_window_9slice,var(--mail-cloth));
   background:#a0a6a0 var(--mail-desk) center/221% 274% no-repeat!important;
   background-blend-mode:multiply!important
  }
- html[data-faction=ocak] #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page :is(.mlx-2,.mail-empty)) {
+ html[data-faction=ocak] #game #win.full[data-scr=posta]:not(.icm-kapali) .frame:has(#page :is(.mlx-2,.mail-empty,.write-room,.report-room)) {
   --mail-desk:var(--r-ui_kragmir_panel_window_9slice,var(--mail-cloth));background-color:#aaa19a!important
  }
  #game #win.full #page .social-room .pst-row.on {background-color:#ab8155!important}
@@ -325,7 +308,7 @@
   min-height:max(44px,8vmin);display:grid;place-items:center;font-size:max(12px,.88em)!important
  }
  @media (min-width:961px) and (min-height:541px) {
-  #game #win.full[data-scr=posta] .frame:has(.mlx-2)>header h2 {font-size:2.48em!important}
+  #game #win.full[data-scr=posta] .frame:has(.social-room)>header h2 {font-size:2.48em!important}
   #game #win.full #page .social-room .mlx-att .chips {font-size:1.16em!important}
   #game #win.full #page .social-room .mlx-paper p {font-size:1.03em!important}
  }
