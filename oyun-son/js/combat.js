@@ -397,7 +397,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   const duello = groveLesson && tumBirim.filter(u => u.side === 'A').length === 1 &&
     tumBirim.every(u => u.side === 'A' || u.mob === 'small_bandicoot') && (setup.waves || []).every(w => w.length === 1);
   const spot = duello ? u => {
-    const yan = u.side === 'A' ? -3.32 : 3.32;
+    const yan = u.side === 'A' ? -3.40 : 3.40;
     return { x: Math.sin(KAM.VIEW.yaw) * yan, z: -Math.cos(KAM.VIEW.yaw) * yan };
   } : formation ? watchSpot : defaultSpot;
   const kurtOlcek = duello ? 0.84 : 1;

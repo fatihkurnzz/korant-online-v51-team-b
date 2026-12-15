@@ -202,7 +202,13 @@ export class Birim2D {
     if (this.r4 && U && U.phases?.length && (this.fazN | 0) !== Math.min(U.phase | 0, U.phases.length)) { this.fazN = Math.min(U.phase | 0, U.phases.length); this.tonId = null; } // gerçek motor evresi (zones.js/bestiary.js phases)
     if (U && !this.evre2 && this.d?.bekleme2 && (U.phase > 0 || U.enrage > 0 || U.hp <= U.maxHp / 2)) { this.evre2 = true; this.set(this.poz); }
     // Kameraya dön (yalnız dikey eksende): düzlem her zaman ekrana paralel durur
-    const ry = Math.atan2(camera.position.x - this.root.position.x, camera.position.z - this.root.position.z);
+    // Koru'daki tekli izci çizimini yana doğru genişletmeden göster.
+    // Gölge zeminde kalır, yalnızca karakter düzlemi kameraya paraleldir.
+    const scout = this.spec.ad === 'p26orman';
+    const axis = camera.matrixWorld.elements;
+    const ry = scout ? Math.atan2(axis[8], axis[10]) :
+      Math.atan2(camera.position.x - this.root.position.x, camera.position.z - this.root.position.z);
+    if (scout) this.mesh.rotation.x = -Math.asin(Math.max(-1, Math.min(1, axis[9])));
     this.bb.rotation.y = ry - this.root.rotation.y;
     if (this.tonId !== ZEMIN.aktif) { // P31-G3: zemin değişince ortam tonu (renk çarpanı) ve gölge koyuluğu yenilenir
       this.tonId = ZEMIN.aktif; const Z = zeminTon(); this.golgeK = Z.golge;
@@ -215,7 +221,7 @@ export class Birim2D {
       this.golge.material.opacity = (this.golgeK ?? 0.55) * this.golgeC * this.mat.opacity * (1 - h);
       this.golge.scale.x = this.golgeEn * (1 - h * 0.5); }
     const F = this.fazN | 0, nefes = this.dead ? 0 : Math.sin(t * (2.2 + 0.55 * F) + this.phase), g = this.gerim; // evre: nefes hızlanır ve derinleşir
-    this.mesh.scale.y = (1 + nefes * (0.009 + 0.005 * F)) * (1 - g * 0.6); this.mesh.scale.x = this.yon * (1 - nefes * 0.004) * (1 + g);
+    this.mesh.scale.y = (1 + nefes * (scout ? 0.0035 : 0.009 + 0.005 * F)) * (1 - g * 0.6); this.mesh.scale.x = this.yon * (1 - nefes * 0.004) * (1 + g);
     this.mesh.position.set(this.lunge * this.ileri * 0.35, this.hop, 0);
     this.mesh.rotation.z = this.tilt * this.egim;
     if (this.flash > 0) {

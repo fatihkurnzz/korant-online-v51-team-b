@@ -54,17 +54,10 @@ function measureSafe() {
     if (w) { const wr = gbr(w); if (wr.height > 0 && wr.top > H * 0.5) lim = Math.min(lim, wr.top - 4); }
     bot = Math.min(lim, r.top - 2); } }
   { const r = box('#bctl2'); if (r && r.top > H * 0.5) botR = Math.min(H * 0.91, r.top - 2); else botR = bot; }
-  // Yalnız Koru düellosu. Üstte ilk tur açıklaması için pay bırak,
-  // ikiliyi hareket çubuğunun üstündeki taş platforma yerleştir.
-  if (document.querySelector('#overlay .grove-unit')) {
-    top = Math.max(top, H * 0.253);
-    const skill = box('#skills'), info = box('#bwho');
-    if (skill && skill.top > H * .5) bot = Math.min(H * .85, skill.top - 5, info && info.top > H * .5 ? info.top - 3 : H);
-    botR = bot;
-  }
+  const grove = !!document.querySelector('#overlay .grove-unit');
   const nd = y => 1 - 2 * y / H;
   const edge = document.querySelector('#overlay .watch-rank') ? .84 : .94;
-  return { xl: -edge, xr: edge, yt: nd(top + 3), yb: nd(bot - 2), ybR: nd(Math.max(bot, botR) - 2), W, H };
+  return { grove, xl: -edge, xr: edge, yt: nd(top + 3), yb: nd(bot - 2), ybR: nd(Math.max(bot, botR) - 2), W, H };
 }
 
 // Kamera tabanı (r sağ, u yukarı, f ileri) yaw/pitch'ten
@@ -116,11 +109,31 @@ function pts(a, out, home = true) {
 const alive = () => [...K.actors.values()].filter(a => !a.gone && a.unit?.alive !== false);
 const sigOf = () => alive().map(a => a.unit.id).join(',');
 
+// Koru'da iki 2B aktörü sabit derinlikte aynı taş zemine oturt.
+// Dar cihazda üst kartlar ve işlem çubuğu arasında kalan alana göre küçült.
+// Vuruş ve yetenek kameraları hareketli aktörleri izlemeye devam eder.
+function idleFrame(points) {
+  const safe = K.safe;
+  const normal = fit(points, VIEW.yaw, VIEW.pitch, safe);
+  if (!safe.grove) return normal;
+  const { f, r, u } = basis(VIEW.yaw, VIEW.pitch);
+  const focal = safe.H / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
+  const floor = Math.min(.829, (1 - safe.yb) / 2 - .008);
+  const room = floor - (1 - safe.yt) / 2;
+  if (room < .32) return normal;
+  const scale = Math.min(safe.H * .1076, safe.W / 15, safe.H * room / 5.64);
+  const depth = focal / scale;
+  const look = new THREE.Vector3(0, .1, 0)
+    .addScaledVector(r, -.323)
+    .addScaledVector(u, (floor - .5) * safe.H / scale);
+  const pos = look.clone().addScaledVector(f, -depth);
+  return { pos, look, d: depth };
+}
 function computeIdle() {
   K.safe = measureSafe();
   const P = []; for (const a of alive()) pts(a, P);
   if (!P.length) return K.idle;
-  const r = fit(P, VIEW.yaw, VIEW.pitch, K.safe);
+  const r = idleFrame(P);
   K.idle = r; K.sig = sigOf();
   return r;
 }
@@ -134,7 +147,7 @@ export function begin(actors, predicted) {
   K.safe = measureSafe();
   const P = predicted?.length ? predicted : [];
   for (const a of actors.values()) pts(a, P);
-  const r = P.length ? fit(P, VIEW.yaw, VIEW.pitch, K.safe) : { pos: new THREE.Vector3(13, 4, 3), look: new THREE.Vector3(0, 1.3, 0), d: 14 };
+  const r = P.length ? idleFrame(P) : { pos: new THREE.Vector3(13, 4, 3), look: new THREE.Vector3(0, 1.3, 0), d: 14 };
   K.idle = r;
   // açılış: biraz yukarıdan ve en çok %12 uzaktan süzülür
   const { f } = basis(VIEW.yaw, VIEW.pitch + 0.12);

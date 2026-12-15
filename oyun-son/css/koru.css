@@ -310,13 +310,34 @@
 @layer astra {
  @container lesson (min-width:980px) and (min-height:560px) {
   #game #battleUI.grove-fight:not(.bossf) #bctl {left:auto!important;right:calc(var(--sar,0px) + 1.2cqw)!important;top:2cqh!important}
-  #game #battleUI.grove-fight #bwho:not(:empty) {bottom:calc(var(--sab,0px) + 11.9cqh)!important}
-  #game #battleUI.grove-fight #skills .skill:not(.basic) {
+  #game #battleUI.grove-fight #bwho:not(:empty) {top:calc(var(--sat,0px) + 7.8cqh)!important;bottom:auto!important;max-width:33cqw!important;font-size:clamp(12px,1.03cqw,24px)!important;line-height:1.18!important}
+  #game #battleUI.grove-fight #skills .skill:not(.basic,.pot) {
    background:linear-gradient(#243859,#162647 60%,#17253e)!important;
    box-shadow:inset 0 0 0 2px #0c1830!important;border:1px solid #cdad74!important;border-radius:7px!important
   }
   #game #battleUI.grove-fight #skills .skill:disabled {opacity:.78!important}
   #game #battleUI.grove-fight #skills .skill.sel {box-shadow:inset 0 0 0 3px #d4a542,0 0 6px #e9ad43!important}
+  #game #battleUI.grove-fight #bwave {left:50%!important}
+  #game #battleUI.grove-fight #skills {right:calc(var(--sar,0px) + 12cqw)!important}
+  #game #battleUI.grove-fight #skills .yrow {grid-template-columns:repeat(6,minmax(0,1fr)) repeat(2,minmax(0,.60fr))!important}
+  #game #battleUI.grove-fight #skills .skill.pot.hp {background:linear-gradient(#9c3029,#65120f)!important}
+  #game #battleUI.grove-fight #skills .skill.pot.mp {background:linear-gradient(#254985,#133067)!important}
+  #game #battleUI.grove-fight #skills .skill.empty small {color:#c1b28f!important;visibility:visible!important}
+  #game #battleUI.grove-fight #bctl2 {
+   width:10.9cqw!important;right:calc(var(--sar,0px) + .9cqw)!important;
+   height:max(90px,10cqh)!important;bottom:calc(var(--sab,0px) + 1.55cqh)!important;
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(44px,1fr))!important;
+   gap:2px!important
+  }
+  #game #battleUI.grove-fight #bctl2 .rb:not([hidden]) {
+   width:100%!important;height:100%!important;border-radius:5px!important;border:1px solid #b99253!important;
+   color:#ffebc7!important;font:600 clamp(11px,.9cqw,22px)/1.05 "K11 Sans",sans-serif!important;
+   background:linear-gradient(#1e2030,#090b14)!important;box-shadow:inset 0 0 0 1px #080b10!important
+  }
+  #game #battleUI.grove-fight #bctl2 .rb.on {color:white!important;background:linear-gradient(#4a7644,#16381c)!important}
+  #game #battleUI.grove-fight #bctl2 .rb::before, #game #battleUI.grove-fight #bctl2 .rb::after {content:none!important}
+  #game #battleUI.grove-fight #bctl2 #bauto {grid-area:1/1/2/3!important}
+  #game #battleUI.grove-fight #bctl2:not(:has(#bapot:not([hidden]))) #bspeed {grid-column:1/-1!important}
   #game #battleUI.grove-fight #skills .skill small {font-size:max(12px,1.02cqw)!important;color:#fbecd3!important}
  }
 }
