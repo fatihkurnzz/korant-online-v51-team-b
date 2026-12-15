@@ -14,10 +14,9 @@ import { itemBase } from '../shared/items.js';
 import { priceText } from '../shared/pay.js';
 import { STORE_CUR } from '../shared/config/storePrices.js';
 import { REPORT_REASONS, REPORT_NOTE_MAX } from '../shared/reasons.js';
-import { svg, ri } from './icons.js';
+import { ri } from './icons.js';
 import { p25bImg } from './ui-town.js'; // P25-b: arkadaş sekme simgeleri ve boş durum madalyonu
 import { nativeKind, storeReady, storePrices, storeBuy, storeFinish } from './pay-native.js';
-import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görseller tek modülde (DOSYA_SINIRI.md)
 
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -48,7 +47,7 @@ const priceOf = (D, P) => (isStore(provOf(D)) && Y.prices[P.storeId]) || priceTe
 
 function banner(D) {
   const prov = provOf(D), nk = nativeKind();
-  if (LOCAL) return `<div class="hint ynote"><b>Mağaza yakında açılıyor.</b> Bu sürümde gerçek parayla satın alma yok. Yakut görevlerden, meydandan ve ilk geçişlerden kazanılır.</div>`;
+  if (LOCAL) return `<div class="hint ynote"><b>Yerel oyun</b> · Gerçek parayla satın alma kapalı. Yakutu görevlerden, meydandan ve ilk geçişlerden kazanabilirsin.</div>`;
   if (!prov) return `<div class="hint ynote"><b>Satın alma şu an kapalı.</b> ${nk ? 'Bu pakette mağaza satın alması henüz açılmadı.' : 'Bu sunucuda ödeme yöntemi henüz açılmadı.'} Yakut görevlerden, meydandan ve ilk geçişlerden kazanılmaya devam eder.</div>`;
   if (prov.kind === 'test') return `<div class="hint ynote"><b>Test sunucusu:</b> satın alma para alınmadan anında tamamlanır (yalnızca geliştirme içindir).</div>`;
   if (prov.kind === 'web') return `<div class="hint ynote">Ödeme, güvenli ödeme sayfasında kartla yapılır; tamamlanınca oyuna dönersin ve yakut hesabına yazılır. Makbuz postana gelir.</div>`;
@@ -56,49 +55,105 @@ function banner(D) {
   return `<div class="hint ynote">Ödeme ${prov.kind === 'android' ? 'Google Play' : 'App Store'} üzerinden yapılır; geçerli fiyatı mağaza gösterir. Yakut, satın alma doğrulanınca hesabına yazılır.</div>`;
 }
 const curSwitch = () => ''; // para birimi seçimi yok: fiyatlar yalnızca TL (storePrices.js)
-const buyBtn = (D, P, label) => `<button class="btn red ybuy" data-a="payBuy" data-sku="${esc(P.sku)}" ${canBuy(D) && !Y.busy ? '' : 'disabled'}>${LOCAL ? 'Yakında' : Y.busy === P.sku ? 'Bekle…' : label || esc(priceOf(D, P))}</button>`;
+const buyBtn = (D, P, label) => `<button class="btn red ybuy" data-a="payBuy" data-sku="${esc(P.sku)}" ${canBuy(D) && !Y.busy ? '' : 'disabled'}>${LOCAL ? esc(priceOf(D, P)) : Y.busy === P.sku ? 'Bekle…' : label || esc(priceOf(D, P))}</button>`;
 
-// P27 3.2: paket görselleri (saydam, ucuzdan pahalıya; game/img/p27). Ürün kimliği → görsel; eşleşmeyen pakette eski vektör elmas kalır.
+// İki vitrinde de aynı ürün, aynı çizim ve aynı katalog fiyatı.
+// Kap ve metal aksam vektör, taşlar onaylı REV04 yakutudur.
+// Katalogdaki kalıcı görsel kimlikleri yalnızca çizim türünü belirler.
 const YAKUT_IMG = { yakut100: 'yakut_1_avuc', yakut320: 'yakut_2_kese', yakut600: 'yakut_3_sandik', yakut1300: 'yakut_4_kupu', yakut2800: 'yakut_5_hazine', yakut7500: 'yakut_6_hakan' };
-const packArt = (P, i) => YAKUT_IMG[P.sku] ? `<img class="yp-art" ${gp(`img/p27/${YAKUT_IMG[P.sku]}.webp`)} alt="" draggable="false" loading="lazy">` : `<i class="ygem s${Math.min(5, i)}">${svg('gem')}</i>`;
+function packArt(P) {
+  const kind = YAKUT_IMG[P.sku]?.split('_')[2] || 'avuc';
+  const metal = kind === 'sandik' ? ['#393942','#e9e7d9','#737786','#222536'] : ['#88481b','#ffea98','#ca852f','#583011'];
+  const gold = 'url(#kvr-' + kind + ')';
+  const paint = 'url(#kvr-leather-' + kind + ')';
+  const open = kind === 'hazine' || kind === 'hakan';
+  const body = kind === 'kese' ? `
+    <path fill="${gold}" d="M35 35 20 15l17 4 9-9 14 9 17-4-15 22Q98 79 50 86 3 82 35 35Z"/>
+    <path fill="none" stroke="#693514" stroke-width="3" d="M40 39Q23 61 34 74M57 39Q79 68 62 79M31 32Q50 38 68 32M32 37Q49 43 68 37"/>
+    <path stroke="#ffe6a5" fill="none" stroke-width="2" d="M32 33Q46 39 67 33M56 37Q78 41 64 58"/> `
+    : kind === 'kupu' ? `
+    <path stroke="${gold}" stroke-width="5" fill="none" d="M33 32Q-2 23 22 58L39 70M66 32Q101 23 78 58L63 70"/>
+    <path fill="${paint}" d="M28 18H72L66 30Q95 48 61 78L64 84H36L39 78Q5 48 34 30Z"/>
+    <path stroke="${gold}" fill="none" stroke-width="5" d="M28 20H72M33 30H67M23 42Q50 52 77 42M29 64Q50 74 71 64M34 82H66"/>
+    <path fill="${gold}" d="M49 35 65 54 49 72 34 54Z"/>`
+    : kind === 'avuc' ? '' : `
+    <path fill="${paint}" d="M10 45V30Q10 12 27 12H73Q90 12 90 30V45Z" transform="${open ? 'translate(0 -8)' : ''}"/>
+    <path fill="${paint}" d="M10 44H90V79L50 85 10 79Z"/>
+    <path fill="${gold}" d="M8 39H92V47H8ZM9 73L50 79 91 73V81L50 87 9 81ZM13 46H20V77H13ZM80 46H87V77H80Z"/>
+    <path stroke="${gold}" stroke-width="6" fill="none" d="M17 39V30Q17 17 31 14M83 39V30Q83 17 69 14M50 13V40"/>
+    <path fill="${gold}" d="M36 43 50 36 64 43 60 60 50 67 40 60Z"/>
+    <path fill="#230e11" d="M47 58 49 51A4 4 0 1 1 51 51L53 58Z"/>
+    ${kind === 'hakan' ? `<path fill="${gold}" d="M23 4 39 16 50 1 62 16 78 4 71 24H30Z"/>` : ''}`;
+  const count = { avuc:3, kese:3, sandik:1, kupu:3, hazine:5, hakan:7 }[kind];
+  const vector = body && `<svg viewBox="0 0 100 92" fill="none" stroke="#351513" stroke-width="1.5" stroke-linejoin="round">
+    <defs><linearGradient id="kvr-${kind}" x2="85%" y2="85%">${metal.map((v,i) => `<stop offset="${i/3}" stop-color="${v}"/>`).join('')}</linearGradient>
+    <linearGradient id="kvr-leather-${kind}" x2="0%" y2="100%"><stop stop-color="#f3906e"/><stop offset=".24" stop-color="#9e2419"/><stop offset=".62" stop-color="#5a161d"/><stop offset="1" stop-color="#281521"/></linearGradient></defs>${body}</svg>`;
+  return `<span aria-hidden="true" class="yp-art ruby-pile ${kind}">${vector}${'<i></i>'.repeat(count)}</span>`;
+}
+const rubySeal = '<span class="ruby-seal" aria-hidden="true"><i></i></span>';
+function rubyPacks(D) {
+  const packs = D.products.filter(p => p.kind === 'yakut');
+  return `<div class="ypacks">${packs.map(P => `<div class="ypack${P.bonus ? ' yfirst' : ''}">
+    ${packArt(P)}<b class="yname">${esc(P.name)}</b>
+    <span class="yamt">${fmt(P.total)} yakut</span>
+    ${P.bonus ? `<span class="yrib">İlk alım +${fmt(P.bonus)}</span>` : ''}
+    ${buyBtn(D, P)}
+  </div>`).join('')}</div>`;
+}
 const shopRoom = (tab, content) => `<section class="social-room market-hall" data-counter="${tab}">${content}</section>`;
 function packsHtml(D) {
-  const packs = D.products.filter(P => P.kind === 'yakut');
   return `${banner(D)}${curSwitch(D)}
     ${D.products.filter(P => P.kind === 'card').map(P => `<button class="ruby-route" data-a="tab" data-id="card">
-      <img ${gp('img/p27/yakut_karti_arma.webp')} alt=""><strong>${esc(P.name)}</strong>
+      ${rubySeal}<strong>${esc(P.name)} · ${esc(priceOf(D, P))}</strong>
       <span>${P.days} gün · Her gün ${fmt(P.daily)} yakut</span><b>Kartı incele ›</b></button>`).join('')}
-    <div class="ypacks yp27">${packs.map((P, i) => `<div class="ypack yp27c${P.bonus ? ' yfirst' : ''}">
-      ${P.bonus ? `<span class="yrib">İlk alım: +${fmt(P.bonus)}</span>` : ''}
-      ${packArt(P, i)}
-      <b class="yname">${esc(P.name)}</b>
-      <span class="yamt">${fmt(P.total)} <small>yakut</small></span>
-      <span class="mut ysub">${P.bonus ? `${fmt(P.yakut)} + ${fmt(P.bonus)} bonus` : `${fmt(P.yakut)} yakut`}</span>
-      ${buyBtn(D, P)}</div>`).join('')}</div>
+    ${rubyPacks(D)}
     <p class="mut">İlk alım bonusu her paket için bir kez geçerlidir. İade edilen satın almanın yakutu hesaptan geri alınır.</p>`;
 }
 function cardHtml(D) {
   const P = D.products.find(x => x.kind === 'card'), C = D.card;
   if (!P) return '<div class="hint">Yakut Kartı şu an satışta değil.</div>';
   const full = C.days + P.days > C.max;
-  return `${banner(D)}${curSwitch(D)}
-    <div class="yc27"><div class="yc27-arma"><img ${gp('img/p27/yakut_karti_arma.webp')} alt="" draggable="false" loading="lazy"><span class="yc27-gun">${P.days} GÜN</span></div>
-      <div class="yc27-sag"><h3>${esc(P.name)}</h3>
-        <div class="yc27-perks"><div><small>Hemen</small><b>${fmt(P.yakut)} Yakut</b></div><div><small>Her Gün</small><b>${fmt(P.daily)} Yakut</b></div><div><small>${P.days} Günde Toplam</small><b>${fmt(P.sum)} Yakut</b></div></div></div>
-      <div class="yc27-bar"><p>${C.active ? `<b class="up">Kartın etkin:</b> ${C.days} gün kaldı.` : 'Şu an etkin kartın yok.'} ${C.active ? (C.claimed ? 'Bugünkü yakut alındı; yarın yeniden gel.' : `Bugünkü <b>${fmt(P.daily)} yakut</b> seni bekliyor.`) : ''}</p>
-        <div class="mbtns">${C.active ? `<button class="btn green" data-a="payCard" ${C.claimed ? 'disabled' : ''}>${C.claimed ? 'Bugün alındı' : `Bugünkü ${fmt(P.daily)} yakutu al`}</button>` : ''}
-          ${full ? `<button class="btn" disabled>En çok ${C.max} gün</button>` : buyBtn(D, P, `${C.active ? `Uzat (+${P.days} gün)` : 'Satın al'} · ${esc(priceOf(D, P))}`)}</div></div></div>
-    <p class="mut">Günlük yakut, kart sürerken her gün bir kez bu ekrandan alınır; alınmayan günün yakutu yanar. Kart yeniden alınırsa süre uzar (en çok ${C.max} gün ileriye). Kart kendiliğinden yenilenmez, tek seferlik ödemedir.</p>`;
+  const durum = C.active ? `Etkin · ${C.days} gün kaldı` : 'Etkin kartın yok';
+  const daily = C.active ? (C.claimed ? 'Bugünkü yakut alındı. Yarın yeniden gel.' : 'Bugünkü yakutun hazır.') : 'Kart etkinken günlük yakutunu buradan alabilirsin.';
+  return `${banner(D)}
+    <article class="ruby-contract">
+      <header>${rubySeal}<div><h3>${esc(P.name)} · ${P.days} gün</h3>
+        <strong class="${C.active ? 'up' : ''}">${durum}</strong></div></header>
+      <dl>${[['Hemen', P.yakut], ['Her gün', P.daily], ['Toplam', P.sum]].map(([label, value]) =>
+        `<div><dt>${label}</dt><dd>${fmt(value)} <span>yakut</span></dd></div>`).join('')}</dl>
+      <div class="ruby-actions">
+        <p>${daily}</p>
+        ${C.active ? `<button class="btn green" data-a="payCard" ${C.claimed ? 'disabled' : ''}>${C.claimed ? 'Bugün alındı' : `Bugünkü ${fmt(P.daily)} yakutu al`}</button>` : ''}
+        ${full ? `<button class="btn" disabled>En çok ${C.max} gün</button>` : buyBtn(D, P, `${C.active ? `Uzat (+${P.days} gün)` : 'Satın al'} · ${esc(priceOf(D, P))}`)}
+      </div>
+    </article>
+    <div class="ruby-terms">
+      <h3>Kart koşulları</h3>
+      <p>Günlük yakut günde bir kez alınır. Almadığın günün hakkı sonraki güne devretmez.</p>
+      <p>Kart otomatik yenilenmez. Yeniden satın alırsan süresi en fazla ${C.max} güne kadar uzar.</p>
+      <button class="btn" data-a="tab" data-id="hist">Satın alma geçmişi ›</button>
+    </div>`;
 }
 const STATUS = { paid: ['Ödendi', 'up'], refunded: ['İade edildi', ''], chargeback: ['Ödeme itirazı', ''] };
 function histHtml(D) {
-  if (!D.orders.length) return `<div class="hint">Henüz satın alman yok. Her satın almanın makbuzu ayrıca postana gönderilir.</div>`;
-  return `<p class="mut">Son satın almaların. Makbuzlar ayrıca postana gönderilir; destek için sipariş numarasını ilet.</p>
-    <div class="board yhist">${D.orders.map(o => { const st = STATUS[o.status] || [o.status, '']; return `<div><span>${dateText(o.at)}</span><b>${esc(o.name)} <small class="mut">No ${esc(o.id.toUpperCase())}</small></b><span>${o.status === 'paid' ? `+${fmt(o.yakut)} yakut` : `−${fmt(o.taken)} yakut`} · ${esc(o.price)}</span><span class="chip ${st[1]}">${st[0]}</span></div>`; }).join('')}</div>`;
+  if (D.failed) return '<div class="ruby-empty" role="status"><h3>Geçmiş yüklenemedi</h3><button class="btn" data-a="payRetry">Yeniden dene</button></div>';
+  if (!D.orders.length) return `<div class="ruby-empty">
+    ${rubySeal}<h3>Satın alma geçmişi</h3><strong>Henüz satın alman yok.</strong>
+    <p>${LOCAL ? 'Yerel oyunda gerçek parayla satın alma kapalı.' : 'Satın aldığın paketleri ve ödeme durumlarını burada görebilirsin.'}</p>
+    <button class="btn" data-a="tab" data-id="packs">Yakut paketlerini incele</button></div>`;
+  return `<h3>Satın alma geçmişi</h3>
+    <p class="mut">Makbuzlar ayrıca postana gönderilir. Destek için sipariş numarasını ilet.</p>
+    <ol class="ruby-orders">${D.orders.map(o => {
+      const [label, cls] = STATUS[o.status] || [o.status, ''];
+      const change = o.status === 'paid' ? '+' + fmt(o.yakut) : o.taken ? '−' + fmt(o.taken) : '';
+      return `<li><time>${dateText(o.at)}</time><div><b>${esc(o.name)}</b><small>No ${esc(o.id.toUpperCase())}</small></div>
+        <div>${esc(o.price)}${change ? `<small>${change} yakut</small>` : ''}</div><strong class="${cls}">${esc(label)}</strong></li>`;
+    }).join('')}</ol>`;
 }
+ACT.payRetry = () => { if (cur() === Y.cfg && cur().tab === 'hist') reload(); };
 
 async function loadPay(tab) {
-  if (tab === 'hist') return (await run('pay.history')) || { orders: [] };
+  if (tab === 'hist') return (await run('pay.history')) || { failed: true };
   const D = await run('pay.view');
   if (!D) return null;
   Y.D = D;
@@ -209,18 +264,16 @@ function shopYakut() {
     <p class="mut">Gümüş ve Platin Premium yalnızca gerçek parayla alınır; “Gerçek para” sayfasına bak.</p>`;
 }
 function shopMoney(D) {
-  const packs = D.products.filter(P => P.kind === 'yakut'), prem = D.products.filter(P => P.kind === 'premium'), tier = D.tier || 0;
+  const prem = D.products.filter(P => P.kind === 'premium'), tier = D.tier || 0;
+  const card = D.products.find(p => p.kind === 'card');
   return `${banner(D)}${curSwitch(D)}
     <h3>Yakut paketleri</h3>
-    <div class="kv-grid money">${packs.map((P, i) => `<div class="kv-card${P.bonus ? ' first' : ''}">
-      ${P.bonus ? `<span class="kv-badge hot">İlk alım x${P.total / P.yakut} değer</span>` : ''}${packArt(P, i)}
-      <b class="kv-name">${esc(P.name)}</b><span class="yamt">${fmt(P.total)} <small>yakut</small></span>
-      <span class="mut ysub">${P.bonus ? `${fmt(P.yakut)} + ${fmt(P.bonus)} bonus` : `${fmt(P.yakut)} yakut`}</span>${buyBtn(D, P)}</div>`).join('')}</div>
+    ${rubyPacks(D)}
     <h3>Premium üyelik</h3>
     <div class="kv-grid two">${prem.map(P => { const T = PREMIUM[P.ptier]; return `<div class="kv-card kv-prem t${T.id}"><span class="kv-badge hot">Yalnızca gerçek para</span>${`<span class="kv-ico">${med('crown', 'gold')}</span>`}<b class="kv-name">${esc(P.name)}</b><ul class="kv-perks">${perkList(T)}</ul>
       ${tier > T.id ? '<button class="btn" disabled>Üst kademedesin</button>' : buyBtn(D, P, `${esc(priceOf(D, P))} / 30 gün`)}${tier === T.id ? '<span class="mut kv-desc">Etkin üyeliğin süresini uzatır.</span>' : ''}</div>`; }).join('')}</div>
     <h3>Yakut Kartı ve geçmiş</h3>
-    <div class="row">${resTile('gem')}<div class="grow"><b>Yakut Kartı</b><br><span class="mut">30 gün boyunca her gün yakut.</span></div><button class="btn" data-a="yakutAl" data-tab="card">Kart</button><button class="btn" data-a="yakutAl" data-tab="hist">Geçmiş</button></div>`;
+    <div class="ruby-links">${rubySeal}<div class="grow"><b>Yakut Kartı</b><br><span class="mut">${card ? `${card.days} gün · Her gün ${fmt(card.daily)} yakut` : 'Satışta değil'}</span></div><button class="btn" data-a="yakutAl" data-tab="card">Kart</button><button class="btn" data-a="yakutAl" data-tab="hist">Geçmiş</button></div>`;
 }
 ACT.shop = d => {
   Y.shop = { title: 'Kervan', top: true, tab: d?.tab === 'money' || d?.tab === 'copy' ? 'money' : 'yakut', tabs: [{ id: 'yakut', label: 'Yakut ile', small: 'Günlük erzak', icon: 'gem' }, { id: 'premium', label: 'Premium Üyelik', openAction: 'premium' }, { id: 'money', label: 'Gerçek para', small: 'Paket ve üyelik', icon: 'cart' }],
