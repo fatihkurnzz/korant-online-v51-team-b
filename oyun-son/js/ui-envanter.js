@@ -50,18 +50,32 @@ const BAG_SRT = [['deger', 'Değer'], ['sv', 'Seviye'], ['yeni', 'Yeni']];
 const bagSort = list => BAGV.srt === 'yeni' ? [...list].sort((a, b) => b.id - a.id) : BAGV.srt === 'sv' ? [...list].sort((a, b) => (itemBase(b.b).tier - itemBase(a.b).tier) || (b.g - a.g) || (b.p - a.p)) : sortItems(list);
 const BAG_F = [['all', 'Hepsi', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel'], ['free', 'Boşta', 'list'], ['eq', 'Kuşanılı', 'party']];
 const passes = (x, f, eq) => f === 'all' || (f === 'free' ? !eq.has(x.id) : f === 'eq' ? eq.has(x.id) : (itemBase(x.b).kind === f || (f === 'weapon' && itemBase(x.b).kind === 'shield')));
-function bagHtml() {
-  const eq = equippedIds(S), list = bagSort(S.items.filter(x => passes(x, BAGV.f, eq)));
-  if (!list.some(x => x.id === BAGV.sel)) BAGV.sel = list[0]?.id ?? null;
+// Aynı ızgarada seçim değiştiğinde dokunulan yuva ve kaydırma konumu korunur.
+export function selectInventoryCell(grid, id) {
+  const cell = grid?.querySelector(`.ivc[data-id="${id}"]`);
+  if (!cell) return;
+  const old = grid.querySelector('.ivc.sel');
+  if (old === cell) return;
+  old?.classList.remove('sel');
+  old?.setAttribute('aria-pressed', 'false');
+  cell.classList.add('sel');
+  cell.setAttribute('aria-pressed', 'true');
+}
+
+function bagDetail(eq) {
   const it = S.items.find(x => x.id === BAGV.sel), free = it && !eq.has(it.id);
   const acts = it ? `<button class="btn sm green" data-a="bagGo" data-to="party">Kuşan</button><button class="btn sm" data-a="bagGo" data-to="anvil">Örs'te bas</button>${free ? `${it.nt ? '' : '<button class="btn sm" data-a="bagGo" data-to="market">Pazara koy</button>'}<button class="btn sm" data-a="bagOne" data-op="dismantle">Parçala</button><button class="btn sm red" data-a="bagOne" data-op="sell">Sat</button>` : ''}` : '';
-  const full = S.items.length >= BAG_LIMIT;
-  const detail = it ? itemCard(it, acts, cmpWith(it)) : `
+  return it ? itemCard(it, acts, cmpWith(it)) : `
     <div class="ivinfo bag-summary">
       <i aria-hidden="true"></i>
       <strong>${S.items.length} / ${BAG_LIMIT}</strong>
       <div>${BAG_F.slice(1,4).map(([key,name]) => `<span>${name} <b>${S.items.filter(x => passes(x,key,eq)).length}</b></span>`).join('')}</div>
     </div>`;
+}
+function bagHtml() {
+  const eq = equippedIds(S), list = bagSort(S.items.filter(x => passes(x, BAGV.f, eq)));
+  if (!list.some(x => x.id === BAGV.sel)) BAGV.sel = list[0]?.id ?? null;
+  const full = S.items.length >= BAG_LIMIT;
   const coin = (icon, name, amount) => `<span>${ri(icon)}<span>${name}</span><b>${fmt(amount)}</b></span>`;
   const filters = BAG_F.map(([k, n]) => `<button type="button" data-a="bagF" aria-pressed="${BAGV.f === k}" data-id="${k}">${n}</button>`).join('');
   const items = invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0,
@@ -78,7 +92,7 @@ function bagHtml() {
         <button data-a="breakWin">Toplu sat / parçala</button>
       </div>
     </div>
-    <div class="ivside" aria-live="polite">${detail}</div>
+    <div class="ivside" aria-live="polite">${bagDetail(eq)}</div>
   </div>`;
 }
 // Eşya seçiminde kaydırılan alan ızgaradır. Yeni filtre her zaman en baştan açılır.
@@ -96,7 +110,13 @@ function redrawBag(reset = false) {
 ACT.bag = () => openWin({ title: 'Çanta', scr: 'canta', render: bagHtml });
 ACT.bagF = d => { BAGV.f = d.id; redrawBag(true); };
 ACT.bagSrt = () => { const i = BAG_SRT.findIndex(x => x[0] === BAGV.srt); BAGV.srt = BAG_SRT[(i + 1) % BAG_SRT.length][0]; redrawBag(); };
-ACT.bagPick = d => { BAGV.sel = +d.id; redrawBag(); };
+ACT.bagPick = d => {
+  BAGV.sel = +d.id;
+  const side = $('#page .satchel .ivside');
+  if (!side) return;
+  selectInventoryCell($('#page .bag-scroll'), BAGV.sel);
+  side.innerHTML = bagDetail(equippedIds(S));
+};
 // Eşyayı ilgili ekranda seçili açar
 ACT.bagGo = d => {
   const id = BAGV.sel; if (id == null) return;
@@ -106,9 +126,16 @@ ACT.bagGo = d => {
 };
 ACT.bagOne = d => {
   const it = S.items.find(x => x.id === BAGV.sel); if (!it) return;
-  const sell = d.op === 'sell', gain = sell ? `${fmt(sellPrice(it))} akçe` : `${fmt(dustYield(it))} Örs Tozu`;
-  confirmBox(sell ? 'Eşyayı sat' : 'Eşyayı parçala', `${esc(itemName(it))} ${sell ? 'satılsın' : 'parçalansın'} mı? Karşılığı: ${gain}.`, async () => {
-    const r = await doAct(sell ? 'item.sell' : 'item.dismantle', { ids: [it.id] });
-    if (r) { toast(sell ? `+${fmt(r.akce)} akçe` : `+${fmt(r.toz)} Örs Tozu`); BAGV.sel = null; ACT.bag(); }
-  }, sell ? 'Sat' : 'Parçala');
+  confirmItemRemoval(it, d.op, () => { BAGV.sel = null; ACT.bag(); });
 };
+
+// İki eşya görünümünde de simge ve karşılık aynı kaynaktan gelir.
+export function confirmItemRemoval(it, op, refresh) {
+  const sell = op === 'sell', amount = sell ? sellPrice(it) : dustYield(it);
+  const receipt = `<span class="item-receipt">${ico(it)}<strong>${esc(itemName(it))}</strong>
+    <span>${ri(sell ? 'akce' : 'toz')} +${fmt(amount)} ${sell ? 'akçe' : 'Örs Tozu'}</span></span>`;
+  confirmBox(sell ? 'Eşyayı sat' : 'Eşyayı parçala', `${receipt}Bu eşya ${sell ? 'satılsın' : 'parçalansın'} mı? Bu işlem geri alınamaz.`, async () => {
+    const r = await doAct(sell ? 'item.sell' : 'item.dismantle', { ids: [it.id] });
+    if (r) { toast(sell ? `+${fmt(r.akce)} akçe` : `+${fmt(r.toz)} Örs Tozu`); refresh(); }
+  }, sell ? 'Sat' : 'Parçala');
+}

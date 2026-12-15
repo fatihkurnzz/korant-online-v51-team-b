@@ -262,7 +262,8 @@ ACT.closeModal = closeModal;
 let confirmYes = null;
 export function confirmBox(title, text, yes, label = 'Evet') {
   confirmYes = yes;
-  showModal(`<h2>${title}</h2><div class="in"><p>${text}</p><div class="mbtns"><button class="btn red" data-a="yes">${label}</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`, 'diyar-dialog diyar-confirm');
+  showModal(`<h2>${title}</h2><div class="in"><p>${text}</p></div>
+    <div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button><button class="btn red" data-a="yes">${label}</button></div>`, 'diyar-dialog diyar-confirm');
 }
 ACT.yes = () => { const f = confirmYes; confirmYes = null; closeModal(); f?.(); };
 

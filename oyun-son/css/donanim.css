@@ -330,3 +330,14 @@
 .wardrobe .ward-stat.main>b {color:#ffda81}
 .wardrobe .ward-value:nth-child(even),.wardrobe .ward-stat:nth-child(even) {background:#c79b5210}
 #page .wardrobe .ward-filters>.on {box-shadow:inset 0 -2px #e7bd70,inset 0 0 6px #f4b4404a;text-shadow:0 1px 2px #211608}
+
+@layer astra {
+ /* Kaydırılan yuvalar alt eylem çubuğunun dokunma alanını kapatmasın. */
+ html body #game #win.full #page :is(.wardrobe .ward-grid,.satchel .bag-scroll) {
+  position:relative!important;min-height:0!important;overflow:auto!important;contain:layout paint;isolation:isolate
+ }
+ html body #game #win.full #page :is(.wardrobe .ward-foot,.satchel .bag-tools) {
+  position:relative!important;z-index:1
+ }
+ html body #game #win.full #page :is(.wardrobe,.satchel) .ivg>.ivc {content-visibility:auto}
+}

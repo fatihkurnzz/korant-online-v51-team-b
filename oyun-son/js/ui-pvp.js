@@ -32,9 +32,14 @@ const dateText = ms => { const d = new Date(ms + 3 * HOUR); return `${d.getUTCDa
 // ======================= Çanta dolu =======================
 // Sunucu 'bag-full' ile reddettiğinde düz bildirim yerine yer açma kısayollarını gösteren kutu çıkar (ui-core: run → hooks.err)
 export function bagFullBox() {
-  showModal(`<h2>Çanta dolu</h2><div class="in"><p><b>Çantanda yer yok: ${S.items.length}/${BAG_LIMIT} eşya.</b> Önce eşya sat ya da parçala.</p>
-    <p class="mut">Çanta doluyken eşya düşüren savaşlara (bölgeler, Yeraltı Ocağı, Mühürlü Oda) girilmez; eşyalı ödüller toplanmaz. Posta ekleri postada bekler, kaybolmaz.</p>
-    <div class="mbtns"><button class="btn red tehlike" data-a="bagBreak">${ri('toz', '#fff')} Parçala ya da sat</button>${locked('market') ? '' : `<button class="btn" data-a="bagMarket">${ri('market')} Pazarda ilana koy</button>`}</div></div>`, 'pv-bag');
+  showModal(`<h2>Çanta dolu (${S.items.length} / ${BAG_LIMIT})</h2>
+    <div class="in">
+      <p><b>Yer açmak için eşya sat ya da parçala.</b></p>
+      <p>Çantanda yer açana kadar eşya veren savaşlara giremez, eşyalı ödülleri alamazsın. Posta eklerin seni bekler.</p>
+      ${locked('market') ? '' : `<button class="bag-listing" data-a="bagMarket">${ri('market')} Pazarda ilana koy</button>`}
+    </div>
+    <div class="mbtns"><button class="btn green" data-a="bagBreak">${locked('anvil') ? 'Çantayı aç' : 'Parçala veya sat'}</button>
+      <button class="btn" data-a="closeModal">Kapat</button></div>`, 'diyar-dialog pv-bag');
 }
 hooks.err = e => { if (e?.code !== 'bag-full') return false; bagFullBox(); return true; };
 ACT.bagBreak = () => { closeModal(); locked('anvil') ? ACT.party() : ACT.breakWin(); };

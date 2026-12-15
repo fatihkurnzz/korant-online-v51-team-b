@@ -1,11 +1,11 @@
 // Karakter, nitelikler ve çanta. Küçük ekranda nitelikler ve ekipman aynı alanı paylaşır.
 // 2B kahramanın iki yanındaki yuvalar çantayı süzer. Kayıt ve eşya eylemleri ortaktır.
 import { S } from './api.js';
-import { ACT, esc, fmt, pct, toast, confirmBox, doAct, redraw, showModal, closeModal, ico, slotIco, heroView } from './ui-core.js';
+import { ACT, esc, fmt, pct, toast, doAct, redraw, showModal, closeModal, ico, slotIco, heroView } from './ui-core.js';
 import { ri } from './icons.js';
 import { sprUrl, sprBox } from './karakter-png.js'; // 2B tam boy (C6)
 import { B2D, t3Mi, t3Resim } from './yaratik2d.js'; // P26 G1: Sv.45+ Savaşçı yüksek kademe görünümü
-import { invGrid, itemCard, sortItems, cmpWith } from './ui-envanter.js';
+import { invGrid, itemCard, sortItems, cmpWith, confirmItemRemoval, selectInventoryCell } from './ui-envanter.js';
 import { CLASSES, STATS, STAT_KEYS, BAG_LIMIT, FACTIONS } from '../shared/content.js';
 import { SLOTS, itemBase, itemName, sellPrice, dustYield, GRADES, gradeOf } from '../shared/items.js';
 import { heroStats, power, statPointsFree, equippedIds, ownerOf, itemOf, heroItemLevel, statTotals, partyUnits, treeOf } from '../shared/hero.js';
@@ -99,17 +99,19 @@ ACT.wardItem = d => {
   ACT.party({ tab: 'eq', back: 'bag' });
   ACT.kxPick(d);
 };
-ACT.kxPick = d => { KV.sel = +d.id; const it = S.items.find(x => x.id === KV.sel); if (it) showModal(`<div class="kx-card">${cardFor(it)}</div>`, 'kxcard'); redraw(); };
+ACT.kxPick = d => {
+  const it = S.items.find(x => x.id === +d.id);
+  if (!it) return;
+  KV.sel = it.id;
+  selectInventoryCell(document.querySelector('#page .ward-grid'), KV.sel);
+  showModal(`<div class="kx-card">${cardFor(it)}</div>`, 'kxcard');
+};
 ACT.kxEquip = async d => { closeModal(); const r = await doAct('item.equip', { hero: mainId(S), id: +d.id, ...(KV.slot && fits(S.items.find(x => x.id === +d.id), KV.slot, clsOf(S, mainId(S))) ? { slot: KV.slot } : {}) }); if (r) { KV.slot = null; toast('Kuşanıldı.'); } };
 ACT.kxUnequip = async d => { closeModal(); if (await doAct('item.unequip', { hero: mainId(S), slot: d.s })) toast('Çıkarıldı.'); };
 ACT.kxUp = d => { closeModal(); ACT.anvil({ tab: 'up' }); ACT.pickUp?.({ id: +d.id }); };
 ACT.kxSell = d => {
   const it = S.items.find(x => x.id === +d.id); if (!it) return;
-  const sell = d.op === 'sell', gain = sell ? `${fmt(sellPrice(it))} akçe` : `${fmt(dustYield(it))} Örs Tozu`;
-  confirmBox(sell ? 'Eşyayı sat' : 'Eşyayı parçala', `${esc(itemName(it))} ${sell ? 'satılsın' : 'parçalansın'} mı? Karşılığı: ${gain}.`, async () => {
-    const r = await doAct(sell ? 'item.sell' : 'item.dismantle', { ids: [it.id] });
-    if (r) { toast(sell ? `+${fmt(r.akce)} akçe` : `+${fmt(r.toz)} Örs Tozu`); KV.sel = null; sync(); }
-  }, sell ? 'Sat' : 'Parçala');
+  confirmItemRemoval(it, d.op, () => { KV.sel = null; sync(); });
 };
 // Nadirlik renkleri (items.js GRADES) kart ve çerçevelerde kullanılır; ayrıca dışarı açılmaz.
 export const kxGradeColor = it => GRADES[gradeOf(it.b, it.g)]?.color;
