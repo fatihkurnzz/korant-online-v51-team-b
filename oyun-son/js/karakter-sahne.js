@@ -1,4 +1,40 @@
 import { r4Url as astraUrl } from './rev04.js';
+import { sprKey } from './karakter-png.js';
+
+// Canlı oluşturma ve seçim ekranlarının ortak 2B sahnesi.
+const sceneKey = race => 'sahne:secim-' + (race === 'ocak' ? 'kragmir' : 'elentha');
+export function karakterZemini(race, form) {
+  return (form && astraUrl(race === 'ocak' ? 'form:K01' : 'form:E01')) || astraUrl(sceneKey(race));
+}
+
+// Yalnız doğrulanmış paket adreslerini göster. Geç yükleme veya bozuk dosya
+// eski bir karakter tablosunu ya da başka bir halkın sahnesini açmamalı.
+export function secimResmi(el, src) {
+  if (src && el.getAttribute('src') === src) return;
+  const unavailable = () => {
+    el.onerror = null;
+    el.removeAttribute('src');
+    el.hidden = true;
+  };
+  if (!src) return unavailable();
+  el.onerror = unavailable;
+  el.hidden = false;
+  el.src = src;
+}
+export function secimZemini(view, race) {
+  secimResmi(view.querySelector('.roster-scene'), karakterZemini(race, view.id === 'olz'));
+}
+export function secimFiguru(im, race, cls, gender) {
+  const src = astraUrl('kahraman:' + sprKey(race, cls, gender));
+  if (src && im.getAttribute('src') !== src) {
+    im.classList.remove('swap');
+    void im.offsetWidth;
+    im.classList.add('swap');
+  }
+  secimResmi(im, src);
+}
+
+// Eski 3B görünümün API'si korunur. İki karakter ekranı bu yolu başlatmaz.
 // Karakter ekranlarının sahnesi (sürüm 13): seçme (ui-karakter.js) ve oluşturma (ui-olustur.js) ekranları aynı küçük dioramayı
 // kullanır. Kasaba ortamı kurulmaz (ağır): açık olan ortam gizlenir, yerine ırka özgü hafif bir sahne kurulur:
 //   · boyalı arka plan: koddan çizilen bir tuval (İnsan — şafakta taş kale, sancaklar, sis; Ork — kor ışığında savaş otağı,

@@ -1,12 +1,12 @@
 /* R003 • Kayıtlı karakterler. Oyun sahnesinin üstünde canlı yuvalar. */
 #tksel.roster {
  position:absolute;isolation:isolate;inset:0;z-index:9;container:roster / size;overflow:hidden;
- --active:var(--r-sekme_aktif_v9_9slice);--warm:#e9c57c;--foil:#f8db9f;--iris:#21324a;--flare:#8dceff2e;--paper:#f3e9d6;
+ --foil:#edd4a2;--iris:#202633;--slate:#12151c;--flare:#8dceff2e;--paper:#f3e9d6;
  --story:"Source Serif 4",Georgia,serif;--crest:var(--v16-arma-sancak);
  font:500 14px/1.15 Roboto,sans-serif;color:var(--paper);text-shadow:0 1px 2px #000;
  background:linear-gradient(90deg,#05071725,transparent 33%,#0907151f 55%,#09071354)
 }
-#tksel.roster[data-race=ocak] {--active:var(--r-sekme_aktif_v12_9slice);--iris:#451919;--flare:#ff633320;--crest:var(--v16-arma-ocak)}
+#tksel.roster[data-race=ocak] {--iris:#302022;--slate:#1a1415;--flare:#ff633320;--crest:var(--v16-arma-ocak)}
 #tksel.roster * {box-sizing:border-box}
 #tksel.roster button {
  position:relative;cursor:pointer;min-height:44px;min-width:44px;font:inherit;text-shadow:inherit;color:inherit;
@@ -16,7 +16,7 @@
 #tksel.roster button:active {filter:brightness(1.24)}
 #tksel.roster button:disabled {cursor:progress;filter:saturate(.5)}
 .roster-window {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-#tksel.roster .roster-scene {
+:is(#tksel.roster,#olz.birth) .roster-scene {
  position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 100%;
  pointer-events:none;user-select:none
 }
@@ -25,7 +25,7 @@
 }
 #tksel.roster header .look-zoom::before {
  inset:12% 1%;border-radius:max(4px,.5cqw);
- background:#10131c var(--r-buton_ikincil_v9_9slice,none) center/100% 100% no-repeat;
+ background:linear-gradient(#2e2c2b,#14151a);outline:1px solid #8a7658;
  border:0;box-shadow:none
 }
 #tksel.roster header .look-zoom[aria-pressed=true]::before {
@@ -48,7 +48,7 @@
 #tksel.roster header {
  position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:.94cqw;height:max(46px,7.65cqh);
  padding-inline:max(1.1cqw,var(--sal,0px)) max(1.15cqw,var(--sar,0px));border-block:1px solid #b28338;
- background:#100e16 var(--r-liste_satiri_v10_9slice,none) center/115% 155% no-repeat;
+ background:linear-gradient(90deg,var(--slate),var(--iris) 18%,#0c0d12 80%);
  box-shadow:inset 0 0 0 2px #08070b,0 2px 5px #09070a
 }
 #tksel.roster header>i {width:max(28px,3.4cqw);height:92%;background:var(--crest) center/contain no-repeat}
@@ -60,31 +60,32 @@
  background:#0b0c14;border-radius:2em;font:600 max(11px,1.05cqw)/1.05 var(--story)
 }
 .roster-count i {display:flex;gap:.45em;margin-inline:.35em 0}
-.roster-count em {display:block;rotate:45deg;width:.52em;height:.52em;border:1px solid #cb9f5a}
-.roster-count .set {background:#f6cd7e;box-shadow:0 0 .45em #e49a35a8}
+.roster-count em {display:block;rotate:45deg;width:.52em;height:.52em;border:1px solid #ae956d}
+.roster-count .set {background:#d3bb8d}
 #tksel.roster section {
  position:absolute;top:12.15cqh;bottom:16.85cqh;right:max(2.75cqw,var(--sar,0px));width:28.5cqw;
- background:#11131f var(--r-ana_cerceve_v13_9slice,none) center/110% 110% no-repeat;
- border:2px ridge #d4ad68;border-radius:max(6px,.9cqw);box-shadow:inset 0 0 0 3px #0d0d15,0 3px 12px #000a;
+ background:linear-gradient(155deg,var(--slate),#0c0d12 80%);
+ border:1px solid #9b825b;border-radius:max(6px,.55cqw);box-shadow:inset 0 0 0 3px #09090c, inset 0 0 0 4px #8a795538,0 4px 16px #000b;
  display:flex;flex-direction:column;padding:0 1.25cqw 4.5cqh
 }
-#tksel.roster h2 {background:linear-gradient(90deg,transparent,#09090ee8 9% 91%,transparent) center/100% 67% no-repeat;display:flex;justify-content:center;align-items:center;gap:.4em;min-height:8.94cqh;font-size:max(12px,1.43cqw);white-space:nowrap}
+#tksel.roster h2 {display:flex;justify-content:center;align-items:center;gap:.4em;min-height:8.94cqh;font-size:max(12px,1.43cqw);white-space:nowrap}
 #tksel.roster nav {
  flex:1;display:grid;grid-auto-rows:minmax(62px,1fr);min-height:0;gap:2.28cqh;overflow:auto;overscroll-behavior:contain;
  scrollbar-color:#be8c47 #0b1018;scrollbar-width:thin;padding:1px
 }
 #tksel.roster .roster-slot {
  display:flex;align-items:center;gap:1.15cqw;min-width:0;padding:.66cqh 1cqw;text-align:left;
- background:#171922 var(--r-liste_satiri_v10_9slice,none) center/110% 128% no-repeat;border-radius:max(4px,.48cqw);border:1px solid #947543;
- box-shadow:inset 0 0 0 2px #100e15;overflow-wrap:anywhere
+ background:var(--slate);border-radius:max(4px,.35cqw);border:1px solid #655949;
+ box-shadow:inset 0 1px 0 #fff1;overflow-wrap:anywhere
 }
 #tksel.roster .roster-slot.on {
- border-color:#fce197;background:linear-gradient(95deg,var(--iris),#202331 82%);
- box-shadow:inset 0 0 0 2px #715330,inset 0 0 11px #020208
+ background:linear-gradient(105deg,var(--iris),var(--slate));
+ border-color:#c6a66d;
+ box-shadow:inset clamp(2px,.21cqw,4px) 0 #f4d599, inset 0 1px #ffedbb16
 }
 #tksel.roster .roster-slot.on::after {
- content:"";position:absolute;top:8%;right:2.5%;width:.55em;height:.55em;
- transform:rotate(45deg);background:#fff3c6;box-shadow:0 0 .56em #ffb22f
+ content:"";position:absolute;top:11%;right:4%;width:clamp(7px,.72cqw,14px);height:clamp(4px,.35cqw,7px);
+ transform:rotate(-45deg);border:solid #e8ce9b;border-width:0 0 2px 2px
 }
 .roster-portrait {
  flex:none;display:block;width:min(5.92cqw,11.5cqh);aspect-ratio:1;border:1px solid #b79156;border-radius:8%;
@@ -101,8 +102,8 @@
 #tksel.roster #tkenter {
  position:absolute;right:max(2.75cqw,var(--sar,0px));bottom:max(5.8cqh,var(--sab,0px));
  width:28.5cqw;min-height:max(44px,8.05cqh);padding:.3em .6em;
- border:2px ridge #ffdb81;border-radius:max(4px,.55cqw);box-shadow:inset 0 0 0 2px #754718,0 2px 5px #060309;
- background:linear-gradient(#c69339,#9a661d);font:700 max(13px,min(1.44cqw,3.4cqh))/1.15 Roboto,sans-serif;
+ border:1px solid #d7b078;border-radius:max(4px,.4cqw);box-shadow:inset 0 0 0 2px #5d371a,0 2px 5px #060309;
+ background:linear-gradient(#a97031,#78421e);font:700 max(13px,min(1.44cqw,3.4cqh))/1.15 Roboto,sans-serif;
  text-transform:uppercase;letter-spacing:.025em;overflow-wrap:anywhere;color:#fff5d7
 }
 #tksel.roster p {
@@ -139,23 +140,18 @@
 /* Yuva halkı seçilen sahneden bağımsızdır. */
 #tksel.roster .roster-slot[data-race=sancak] {--tint:#203756;--edge:#93bad9}
 #tksel.roster .roster-slot[data-race=ocak] {--tint:#53241b;--edge:#ed9d68}
-#tksel.roster .roster-slot.on {
- background:linear-gradient(100deg,#09081078,#0d0b1561),var(--active,none) center/120% 167% no-repeat;
- border-color:#ffda85;box-shadow:inset 0 0 0 2px #6a4925,inset 0 0 .8cqw #090604,0 0 .48cqw #d59d463b
-}
-#tksel.roster .roster-slot.on::after {width:clamp(5px,.52cqw,12px);height:clamp(5px,.52cqw,12px);border:1px solid #4a2d15;background:#ffdf85;box-shadow:0 0 0 1px #dba454,0 0 .55em #cd832d}
 #tksel.roster .roster-slot .roster-portrait {
- background:radial-gradient(ellipse at 50% 25%,var(--tint),#090a0e);border:2px ridge #cda561;
+ background:radial-gradient(ellipse at 50% 25%,var(--tint),#090a0e);border:1px solid #a58c69;
  box-shadow:0 1px 4px #000c,inset 0 0 .65cqw #0009
 }
 #tksel.roster .roster-slot[data-class=warrior] img {scale:1.22;transform-origin:50% 12%}
 #tksel.roster .roster-level {font-weight:700;color:var(--edge);white-space:nowrap}
-#tksel.roster .roster-add {background:#10101a var(--r-girdi_kutusu_v11_9slice,none) center/106% 122% no-repeat;border-color:#766045}
-#tksel.roster .roster-add b>span:first-child {color:#ebbd71;text-shadow:0 0 7px #ffad4c80}
+#tksel.roster .roster-add {background:#0b0d12;border-color:#564e42;box-shadow:inset 0 0 .55cqw #0004}
+#tksel.roster .roster-add b>span:first-child {color:#d7bd85;text-shadow:none}
 #tksel.roster h2::before,#tksel.roster h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ac8a50)}
 #tksel.roster h2::after {scale:-1 1}
 #tksel.roster #tkenter i {font-style:normal}
-#tksel.roster #tkenter {background:#96641f var(--r-buton_kusan_altin_v9_9slice,none) center/102% 118% no-repeat;text-shadow:0 1px 2px #402007}
+#tksel.roster #tkenter {text-shadow:0 1px 2px #402007}
 @container roster (height >= 540px) {
  #tksel.roster section {padding-bottom:3.5cqh}
  #tksel.roster .roster-slot small {font-size:max(11px,1.05cqw)}
@@ -186,3 +182,15 @@
  #tksel.roster #tkenter i {display:none}
  #tksel.roster #tkenter :is(span,b) {font-size:12px;line-height:1.12;letter-spacing:.02em}
 }
+
+:is(#tksel.roster,#olz.birth) .roster-scene[hidden],
+:is(#tksel.roster,#olz.birth) .figure-status,
+:is(#kshero,#vzhero)>img[hidden] {display:none}
+:is(#tksel.roster,#olz.birth):has(>.roster-scene[hidden]) {
+ background:radial-gradient(ellipse at center,#514339,#100f16 72%)
+}
+:is(#tksel.roster,#olz.birth):has(:is(#kshero,#vzhero)>img[hidden]) .figure-status {
+ display:block;position:absolute;top:46%;left:50%;translate:-50% -50%;
+ max-width:25cqw;text-align:center;font-size:clamp(11px,1.2cqw,18px);color:#ead6b5
+}
+#tksel.roster .roster-portrait {display:grid;place-items:center;font:600 1.4em var(--story)}

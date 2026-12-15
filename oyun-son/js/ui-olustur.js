@@ -10,7 +10,7 @@ import { CHAR, validCharName } from '../shared/roster.js';
 import { FULL_TEXT, NUFUS_LINE } from '../shared/nufus.js';
 import { lookOptions, lookDefault, hairName, beardName, colorName } from '../shared/gorunus.js';
 import { rollNames } from './ad-zar.js';
-import { stageRace, wake } from './karakter-sahne.js';
+import { secimZemini, secimFiguru } from './karakter-sahne.js';
 import { setShift, setHfov } from './engine3d.js';
 import { clearScene, setUpdater } from './world.js';
 import { hideBattleUI } from './combat.js';
@@ -22,7 +22,7 @@ import { svg } from './icons.js';
 import { v15Yukle } from './p35-v15.js'; // B3 G4 V15: oluşturma paneli (olustur paketi; halk = seçili taraf, setMood → data-faction)
 import { v16Yukle } from './p35-v16.js'; // Aşama II V16: halk armaları, kaide, zar (ortak paketi)
 import { LANG_KEYS, lang } from './i18n.js';
-import { sprUrl, sprBox } from './karakter-png.js';
+import { sprBox } from './karakter-png.js';
 
 const setMood = f => { const r = document.documentElement; if (f) r.dataset.faction = f; else delete r.dataset.faction; };
 const SIDE = { sancak: ['Elentha', 'İnsan Krallığı'], ocak: ['Kragmir', 'Ork İmparatorluğu'] };
@@ -61,7 +61,9 @@ function open() {
   const b = V.box = document.createElement('div');
   b.id = 'olz'; b.className = 'birth'; b.dataset.page = 'colors';
   const n = (ACC?.chars || []).length;
-  b.innerHTML = `<div class="birth-window" aria-hidden="true"><div id="vzhero" class="birth-figure"><img alt="" draggable="false"></div></div>
+  b.innerHTML = `<img class="roster-scene" alt="" draggable="false" hidden>
+    <span class="figure-status" role="status">Karakter görseli yüklenemedi.</span>
+    <div class="birth-window" aria-hidden="true"><div id="vzhero" class="birth-figure"><img alt="" draggable="false"></div></div>
     ${inspectButton('data-o="inspect"')}
     <header>
       <button class="birth-return" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
@@ -100,7 +102,7 @@ function open() {
   inp.addEventListener('input', () => { CR.name = inp.value; checkName(); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ACT.olzCreate(); } });
   redraw(); checkName();
-  formYukle().then(() => { if (V.box === b && b.isConnected) { stageRace(CR.race, true); placeHero(); } });
+  formYukle().then(() => { if (V.box === b && b.isConnected) { secimZemini(b, CR.race); placeHero(); } });
   V.offView = onView(() => requestAnimationFrame(() => {
     if (V.box !== b) return;
     placeName(); placeHero();
@@ -130,7 +132,7 @@ function placeName() {
 
 function onClick(e) {
   const b = e.target.closest('[data-o]'); if (V.busy || !b || !V.box?.contains(b) || b.disabled) return;
-  hooks.sfx?.('tap', 'olz'); wake();
+  hooks.sfx?.('tap', 'olz');
   const d = b.dataset, L = CR.look;
   switch (d.o) {
     case 'inspect': {
@@ -280,11 +282,11 @@ function hero() {
   const B = V.box; if (!B) return;
   B.querySelector('.birth-class-title').textContent = CLASSES[CR.cls].name;
   B.querySelector('.birth-role').textContent = CLASSES[CR.cls].role;
-  setMood(CR.race); stageRace(CR.race, true); B.dataset.race = CR.race; B.dataset.cls = CR.cls; B.dataset.g = CR.gender;
-  const im = B.querySelector('#vzhero img'), u = sprUrl(CR.race, CR.cls, CR.gender);
-  if (im && im.getAttribute('src') !== u) { im.classList.remove('swap'); void im.offsetWidth; im.src = u || ''; im.classList.add('swap'); }
+  setMood(CR.race); secimZemini(B, CR.race); B.dataset.race = CR.race; B.dataset.cls = CR.cls; B.dataset.g = CR.gender;
+  const im = B.querySelector('#vzhero img');
+  secimFiguru(im, CR.race, CR.cls, CR.gender);
   paintLook(im, CR.race, CR.cls, CR.gender, CR.look);
-  placeHero(); wake();
+  placeHero();
 }
 // Ayak hizası: görünür alt sınır (BOX y1) ortak ayak çizgisine; görünür yükseklik eşit; genişlik orta alana sığar.
 // Ölçüler kabın mantıksal boyutundan (döndürülmüş kipte de offset*), oranlar referans tuvalinden (1536×864).

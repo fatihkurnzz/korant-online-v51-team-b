@@ -100,3 +100,9 @@
 @container dawn (aspect-ratio > 5/2) {
  #loading.dawn .dawn-land {object-fit:contain;background:#130f0d}
 }
+
+#loading.dawn .dawn-title {
+ top:29%;left:50%;translate:-50% -50%;white-space:nowrap;
+ font:700 6cqw/1 "Source Serif 4",Georgia,serif;letter-spacing:.04em;
+ color:#f7d397;text-shadow:0 2px 1px #40250f,0 5px 15px #000
+}

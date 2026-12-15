@@ -1,6 +1,6 @@
 import { eyePoint, paintLook, inspectButton, toggleInspect, inspectHero } from './kahraman-renk.js';
 import { heroBust } from './astra.js';
-import { r4Url } from './rev04.js';
+import { secimZemini, secimFiguru } from './karakter-sahne.js';
 // Hesap ve karakter yerleri (sürüm 13): karakter seçme ekranı. Oluşturma ekranı ui-olustur.js'tedir (ACT.charCreate).
 // Kurallar shared/account.js (char.list / char.create / char.select / char.nameFree); istemci api.js act('char.*').
 // Karakter silme oyundan kaldırıldı (sürüm 13): ne düğmesi ne kuralı vardır.
@@ -21,8 +21,7 @@ import { hideChatBar } from './ui-social.js';
 import { playFragman } from './ui-fragman.js';
 import { showHub } from './ui-hub.js';
 import { setLookSource } from './gorunus.js';
-import { stageRace, stageHero, stageClose } from './karakter-sahne.js';
-import { sprUrl, sprBox, yuzUrl } from './karakter-png.js';
+import { sprBox } from './karakter-png.js';
 import { onView } from './orient.js';
 import { v16Yukle } from './p35-v16.js';
 
@@ -35,38 +34,14 @@ let box = null; // seçme ekranının kabı
 const cards = () => ACC?.chars || [];
 const max = () => ACC?.max || CHAR.slots;
 const gOf = c => (c.look?.gender ?? c.gender) === 'f' ? 'f' : 'm';
-// Hazır 2B dekor için her kart dokunuşunda 3B dekor kurma.
-// Yedek sahne yalnız resim alınamazsa gerekir.
-function backdrop(race) {
-  const el = box.querySelector('.roster-scene');
-  const src = r4Url('sahne:secim-' + (race === 'ocak' ? 'kragmir' : 'elentha'));
-  if (src && el.getAttribute('src') === src) return;
-  function fallback() {
-    if (!box?.contains(el) || box.dataset.race !== race) return;
-    el.hidden = true;
-    el.onerror = null;
-    el.removeAttribute('src');
-    stageRace(race); stageHero(null);
-  }
-  if (!src) return fallback();
-  stageClose();
-  el.onerror = fallback;
-  el.hidden = false;
-  el.src = src;
-}
-function refreshBackdrop(event) {
-  if (box && (event.type === 'dd-r4-geri' || event.detail?.paket === 'astra')) backdrop(box.dataset.race);
-}
 function stage(c, first) {
   if (first) { hud.hidden = true; closeWin(true); closeModal(); hideTown(); hideChatBar(); hideBattleUI(); clearScene(); }
   setShift(0, 0.02); setHfov(46); setMood(c.race); setUpdater(null);
   box.dataset.race = c.race;
-  backdrop(c.race);
+  secimZemini(box, c.race);
   box.querySelector('#tkenter b').textContent = c.name;
-  const im = box.querySelector('#kshero img'), src = sprUrl(c.race, c.cls, gOf(c));
-  if (im.getAttribute('src') !== src) {
-    im.classList.remove('swap'); im.src = src || ''; void im.offsetWidth; im.classList.add('swap');
-  }
+  const im = box.querySelector('#kshero img');
+  secimFiguru(im, c.race, c.cls, gOf(c));
   paintLook(im, c.race, c.cls, gOf(c), c.look);
   placeHero(c);
   if (first) box.querySelector('.roster-slot.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -95,8 +70,6 @@ function placeHero(c = cards().find(x => x.id === SEL)) {
 let offView = null;
 export const closeSel = () => {
   offView?.(); offView = null;
-  window.removeEventListener('dd-r4', refreshBackdrop);
-  window.removeEventListener('dd-r4-geri', refreshBackdrop);
   box?.remove(); box = null;
 };
 
@@ -114,10 +87,10 @@ function card(c, index) {
   if (!c) return `<button class="roster-slot roster-add" data-a="charCreate" aria-label="${index + 1}. yuvada karakter oluştur">
     <b><span aria-hidden="true">＋</span> <span>Boş karakter yuvası</span></b><small>Yeni karakter oluştur</small></button>`;
   const cls = CLASSES[c.cls], title = c.cls === 'priest' ? PRIEST_NAME[c.race] : cls?.name;
-  const portrait = heroBust(c.race, c.cls, gOf(c)) || yuzUrl(c.race, gOf(c), c.look?.face);
+  const portrait = heroBust(c.race, c.cls, gOf(c));
   return `<button class="roster-slot ${c.id === SEL ? 'on' : ''}" data-a="tkPick" data-id="${esc(c.id)}"
       data-race="${c.race}" data-class="${c.cls}" data-g="${gOf(c)}" aria-pressed="${c.id === SEL}">
-    <span class="roster-portrait" aria-hidden="true"><img src="${portrait || ''}" alt="" draggable="false"></span>
+    <span class="roster-portrait" aria-hidden="true">${portrait ? `<img src="${portrait}" alt="" draggable="false">` : esc(c.name.slice(0,1))}</span>
     <span class="roster-details">
       <b translate="no">${esc(c.name)}</b>
       <small><span class="roster-level">Sv. ${c.lvl}</span> <span>${esc(title || '')}</span> · ${FACTIONS[c.race]?.name || ''}<span class="roster-origin"> · ${RACE[c.race] || ''}</span></small>
@@ -138,6 +111,7 @@ function drawSel() {
   const list = cards(), slots = Array.from({ length: max() }, (_, i) => list[i] || null);
   view.innerHTML = `<img class="roster-scene" alt="" draggable="false" hidden>
     <div class="roster-window" aria-hidden="true"><div id="kshero" class="roster-figure"><img alt="" draggable="false"></div></div>
+    <span class="figure-status" role="status">Karakter görseli yüklenemedi.</span>
     <header>
       ${inspectButton('data-a="tkInspect"')}
       <i aria-hidden="true"></i><h1>Karakter seçimi</h1>
@@ -153,8 +127,6 @@ function drawSel() {
     ${LOCAL ? '<p>Karakterler bu cihazda saklanır.</p>' : ''}`;
   const game = document.getElementById('game');
   if (game) game.insertBefore(view, document.getElementById('win')); else document.body.appendChild(view);
-  window.addEventListener('dd-r4', refreshBackdrop);
-  window.addEventListener('dd-r4-geri', refreshBackdrop);
   offView = onView(() => requestAnimationFrame(() => { if (box === view) placeHero(); }));
 }
 ACT.tkInspect = () => {
@@ -181,7 +153,7 @@ ACT.tkEnter = async () => {
   box.inert = true; b.disabled = true;
   const r = await run('char.select', { id: SEL });
   if (!r || !S) { if (box) box.inert = false; b.disabled = false; return; }
-  closeSel(); stageClose(); setUpdater(null);
+  closeSel(); setUpdater(null);
   if (S.battle) { const r = await run('battle.abandon', { id: S.battle.id }); if (r) toast('Yarım kalan savaş kapatıldı.'); }
   const fresh = !S.tut?.end && !(S.stats?.battles > 0); // yeni karakter: fragman, sonra başkent
   const go = () => {

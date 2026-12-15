@@ -114,10 +114,15 @@ function yuklenemedi(e) {
   say('Dil dosyaları yükleniyor', 8);
   await initI18n().catch(() => {}); // kayıtlı dil (dd_lang); İngilizce sözlük yalnızca seçiliyse indirilir
   say('Oyun dosyaları yükleniyor', 14);
-  // R001 ana sahnesi bağımsız yüklenir. Kaynak açılamazsa yerel yedek görseli kullan.
+  // Ana çizim yüklenemezse eski afişe dönmeden yerel başlığı koru.
   const art = L?.querySelector('.dawn-land');
   if (art) {
-    const fallback = () => { art.src = 'img/korant-acilis.jpg'; };
+    const fallback = () => {
+      art.hidden = true;
+      const title = document.createElement('strong');
+      title.className = 'dawn-title'; title.textContent = art.alt;
+      art.after(title);
+    };
     if (art.complete && !art.naturalWidth) fallback();
     else art.addEventListener('error',fallback,{once:true});
   }
@@ -129,7 +134,7 @@ function yuklenemedi(e) {
   // Ret aynı turda bu zincire ve aşağıdaki hata işleyicisine bağlanır; hata düğmeye basılınca gösterilir.
   const oyunP = Promise.all([astraP, ilkEkranBosaldi(L)]).then(oyunYukle);
   // 2. tur: 2. aşama indiyse ve oyuncu henüz "Oyuna gir"e basmadıysa, karakter ekranının görselleri (karakter stili, seçili karakterin
-  // çizimi/yüzleri, sahne zemini; son açılışın ipucuyla) boşta önden iner. Ekranın geri kalanı (Kül ve Demir kabuğu, portreler, diğer
+  // çizimi ve yuva portreleri, sahne zemini; son açılışın ipucuyla) boşta önden iner. Ekranın geri kalanı (Kül ve Demir kabuğu, portreler, diğer
   // ekran görselleri) karakter ekranından sonra.
   let basildi = false;
   oyunP.then(M => bosta(() => { if (!basildi) { karakterCss(); M.karakterEkraniOnYukle?.(null); } }), () => {});
