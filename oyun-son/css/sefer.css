@@ -9,13 +9,13 @@
   --trim:inset 0 0 0 2px #17171c,inset 0 0 0 3px #443d32,0 2px 4px #010105
  }
  html[data-faction=ocak] #game #win[data-scr=sefer]:not([hidden]) {--face:#281f27;--base:#171218;--metal:#ae7445}
- #game #win[data-scr=sefer]>.scrim {background:linear-gradient(#04071080,#07070a9c),url(../img/p27/card_sefer.webp) center/cover no-repeat!important;backdrop-filter:none!important}
+ #game #win[data-scr=sefer]>.scrim {background:transparent!important;backdrop-filter:none!important}
  #game #win[data-scr=sefer]>.frame {
-  position:absolute!important;inset:max(9.8cqh,var(--sat,0px)) max(8.25cqw,var(--sar,0px)) max(5.1cqh,var(--sab,0px)) max(8.25cqw,var(--sal,0px))!important;
+  position:absolute!important;inset:max(7.45cqh,var(--sat,0px)) max(8.25cqw,var(--sar,0px)) max(7.45cqh,var(--sab,0px)) max(8.25cqw,var(--sal,0px))!important;
   display:grid!important;grid-template-rows:max(44px,8.1cqh) minmax(0,1fr)!important;
   width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
   margin:0!important;padding:0 var(--pad) 2.5cqh!important;transform:none!important;translate:none!important;overflow:visible!important;zoom:1!important;
-  background:linear-gradient(125deg,#261d18c7,#120b09cc),var(--a-ui_halk_panel_center_tile_512)!important;color:var(--ink)!important;
+  background:linear-gradient(125deg,#261d1824,#120b0942),var(--a-tas) var(--a-derin)!important;color:var(--ink)!important;
   border:var(--line) solid var(--metal2)!important;border-radius:var(--round)!important;box-shadow:var(--trim),0 10px 48px #020206cf!important;
   font:500 var(--txt)/1.22 Roboto,Arial,sans-serif!important;text-shadow:0 1px 3px #000
  }
@@ -36,9 +36,9 @@
  #game #win[data-scr=sefer]>.frame>header h2 {
   display:grid!important;place-items:center!important;position:relative!important;
   width:35cqw!important;height:130%!important;color:var(--accent)!important;overflow:visible!important;
-  background:var(--r-baslik_kemer_v13_9slice) center/100% 100% no-repeat!important;
-  font:700 max(18px,3cqw)/1 var(--letter)!important;text-transform:uppercase;letter-spacing:.05em;
-  padding-bottom:0!important;transform:translateY(-13%)!important
+  background:none!important;
+  font:700 clamp(16px,2cqw,30px)/1 var(--letter)!important;text-transform:uppercase;letter-spacing:.05em;
+  padding-bottom:0!important;transform:none!important
  }
  #game #win[data-scr=sefer] header .x {position:absolute!important;inset:50% .25% auto auto!important;transform:none!important;translate:0 -50%!important;width:max(44px,5cqw)!important;height:max(44px,5cqw)!important;font-size:18px!important;background:var(--a-ui_halk_icon_btn_close) center/75% no-repeat!important;color:transparent!important}
  #game #win[data-scr=sefer] .wbody {display:grid!important;grid-template-columns:23.5% minmax(0,1fr)!important;padding-top:4.2cqh!important;overflow:hidden!important}
@@ -116,7 +116,7 @@
  #game #win[data-scr=sefer] .route-actions svg {width:1.3em;height:1.3em;fill:currentColor}
  #game #win[data-scr=sefer] :focus-visible {outline:2px solid #ffe7a7!important;outline-offset:-3px}
  @container campaign (width < 1100px) or (height < 665px) {
-  #game #win[data-scr=sefer]>.frame {inset:max(3px,var(--sat,0px)) max(5px,var(--sar,0px)) max(3px,var(--sab,0px)) max(5px,var(--sal,0px))!important;padding:0 .9cqw 1cqh!important}
+  #game #win[data-scr=sefer]>.frame {inset:max(2.4cqh,var(--sat,0px)) max(3.2cqw,var(--sar,0px)) max(2.4cqh,var(--sab,0px)) max(3.2cqw,var(--sal,0px))!important;padding:0 .9cqw 1cqh!important}
   #game #win[data-scr=sefer]>.frame>header h2 {height:100%!important;transform:none!important}
   #game #win[data-scr=sefer] .wbody {grid-template-columns:19% minmax(0,1fr)!important;padding-top:1.6cqh!important}
   #game #win[data-scr=sefer] nav.tabs {gap:.9cqh!important;padding-right:.5cqw!important}
@@ -281,7 +281,7 @@
  #game #win[data-scr=sefer] :is(.road-atlas,.sfr)>.pv-tiers button.on {color:#fff3d2!important;border-color:#ffcd70!important;background:linear-gradient(#955725,#432411)!important}
  #game #win[data-scr=sefer] .pv-tiers button small {font:500 max(10px,1cqw)/1.1 Arial!important;color:inherit!important}
  @container campaign (width >= 900px) and (height >= 524px) {
-  #game #win[data-scr=sefer]:has(.road-view)>.frame {inset:max(9.8cqh,var(--sat,0px)) max(8.25cqw,var(--sar,0px)) max(5.1cqh,var(--sab,0px)) max(8.25cqw,var(--sal,0px))!important;padding:0 1.7cqw 2.5cqh!important}
+  #game #win[data-scr=sefer]:has(.road-view)>.frame {inset:max(7.45cqh,var(--sat,0px)) max(8.25cqw,var(--sar,0px)) max(7.45cqh,var(--sab,0px)) max(8.25cqw,var(--sal,0px))!important;padding:0 1.7cqw 2.5cqh!important}
   #game #win[data-scr=sefer]:has(.road-view) .wbody {grid-template-columns:23.5% minmax(0,1fr)!important;padding-top:6.5cqh!important}
  }
 }

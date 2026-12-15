@@ -28,7 +28,7 @@
   width:auto!important;max-width:none!important;min-width:0!important;
   height:100%!important;max-height:none!important;min-height:0!important;
   margin:0!important;padding:calc(1.5 * var(--g)) 5%!important;gap:var(--g)!important;
-  background:linear-gradient(#1e1e25e8,#0e1014ef),var(--a-ui_halk_panel_center_tile_512) center/350px!important;
+  background:linear-gradient(#1e1e2515,#0e10142b),var(--a-tas) var(--a-derin)!important;
   border:2px solid #99733f!important;border-radius:6px;box-shadow:inset 0 0 0 2px #130e0b,inset 0 0 0 3px #91714888!important;
   text-align:center;color:#f0dfc1;font:inherit!important;overflow:auto!important;overscroll-behavior:contain
  }
@@ -61,12 +61,12 @@
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-saat b {font-size:1.4em!important}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-cubuk {height:max(10px,1.5vmin)!important;border:1px solid #93763c!important;border-radius:4px;background:#0c1016!important;overflow:hidden}
  #game #win.full[data-scr=kesif] #page .kf-cubuk>i {display:block;height:100%;background:linear-gradient(#72c5ed,#29618e)!important}
- #game #modal:has(>.trip-loot) {background:#000a!important}
+ #game #modal:has(>.trip-loot) {background:transparent!important}
  #game #modal>.box.trip-loot {
   zoom:1!important;width:clamp(min(92vw,500px),56vw,1120px)!important;
   min-height:min(62dvh,590px)!important;max-height:94dvh!important;display:flex!important;flex-direction:column;justify-content:center;
   border:1px solid #659849!important;border-radius:7px!important;padding:4vmin 3vw!important;
-  background:linear-gradient(#161f21,#101117)!important;text-align:center
+  background:var(--a-panel) var(--a-derin)!important;text-align:center
  }
  #game #modal>.box.trip-loot h2 {color:#9ee37c!important;font:700 clamp(15px,2.7vmin,36px)/1.2 Cinzel,serif!important;text-align:center!important;margin:0!important;padding:0 26px!important}
  #game #modal>.box.trip-loot .in {display:grid!important;align-content:space-evenly;flex:1;text-align:center}

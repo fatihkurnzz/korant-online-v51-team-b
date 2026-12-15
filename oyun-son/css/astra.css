@@ -1714,3 +1714,27 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #game #modal .diyar-confirm .mbtns>button.btn[data-a=closeModal]:enabled:active,
  html.r4-astra #game #modal button.btn[data-a=kxUnequip]:enabled:active {--nb-face:var(--r-nb3_control_sub_down)}
 }
+
+/* Dünya haritası, keşif ve zindanda ortak dokunma yüzeyleri. */
+@layer korant {
+ html.r4-kit #game :is(.atlas-bar button,.atlas .atlas-weather-open,.atlas-weather .mbtns button,.atlas-score .mbtns button,.kf-panel .kf-sure,.kf-panel .kf-git,.kf-panel .kf-don,.vault-actions button,.vault-head [data-a=vaultBack],.trip-loot .btn) {
+  --face-map:var(--r-nb3_control_sub);
+  background:none!important;
+  border:0!important;border-image:var(--face-map) 32 64 fill / 14% 8% stretch!important;
+  box-shadow:none!important;color:var(--ko-light)!important;
+  font-family:var(--ko-font)!important;text-shadow:0 1px 2px #030306,0 0 4px #000!important
+ }
+ html.r4-kit #game :is(.atlas .atlas-weather-open,.kf-panel .kf-git,.vault-actions [data-a=mode],.trip-loot .btn) {
+  --face-map:var(--r-nb3_control_primary)
+ }
+ html.r4-kit #game .kf-panel .kf-sure.on {
+  --face-map:var(--r-nb3_control_tab_on);
+  box-shadow:inset 0 -3px var(--ko-metal)!important
+ }
+ html.r4-kit #game :is(.kf-panel .kf-don,.vault-kule .vault-actions [data-a=mode]) {
+  --face-map:var(--r-nb3_control_danger)
+ }
+ html.r4-kit #game :is(.kf-panel .kf-sure.kil,.vault-actions [data-a=mode]:disabled) {
+  --face-map:var(--r-buton_devre_disi_v12_9slice);color:#cec2b2!important
+ }
+}

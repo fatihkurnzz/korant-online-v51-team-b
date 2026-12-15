@@ -32,7 +32,7 @@
  }
  #game #win .atlas-bar {
   display:flex;align-items:center;gap:1cqw;padding:0 .8cqw;grid-column:1/-1;min-width:0;
-  background:linear-gradient(#12121cda,#080911ee),var(--a-ui_halk_panel_center_tile_512);
+  background:linear-gradient(#12121c2e,#08091146),var(--a-tas) var(--a-derin);
   border-bottom:2px ridge var(--metal);box-shadow:var(--trim)
  }
  #game #win .atlas-bar strong {
@@ -45,7 +45,7 @@
   position:relative!important;inset:auto!important;min-width:44px!important;min-height:44px!important;transform:none!important;
   white-space:normal!important;margin:0!important;letter-spacing:normal!important;cursor:pointer!important;
   font:600 var(--size)/1.15 Roboto,Arial,sans-serif!important;padding:.33em .95em!important;
-  color:var(--ink)!important;background:linear-gradient(var(--paper),var(--dark))!important;
+  color:var(--ink)!important;background:var(--a-kart) var(--a-derin)!important;
   border:var(--border) solid var(--metal)!important;border-radius:var(--radius)!important;box-shadow:var(--trim)!important
  }
  #game #win .atlas button:active,#game #modal .atlas-weather .mbtns button:active {filter:brightness(1.46)}
@@ -128,7 +128,7 @@
  }
 }
 @layer astra {
- #game #modal:not([hidden]):has(.atlas-weather,.atlas-score) {place-items:center!important;background:#04060bb0!important;backdrop-filter:none!important}
+ #game #modal:not([hidden]):has(.atlas-weather,.atlas-score) {place-items:center!important;background:transparent!important;backdrop-filter:none!important}
  #game #modal .box:is(.atlas-weather,.atlas-score) {
   position:relative!important;inset:auto!important;display:grid!important;grid-template-rows:max(44px,10.1cqh) minmax(0,1fr)!important;
   width:80.125cqw!important;height:79.45cqh!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;
@@ -159,7 +159,7 @@
  #game #modal .atlas-weather .wxg>div,#game #modal .atlas-score article {
   display:flex!important;flex-direction:column;gap:.6em!important;box-shadow:var(--trim)!important;
   border:var(--border) solid var(--metal)!important;border-radius:var(--radius)!important;
-  background:linear-gradient(var(--paper),var(--dark))!important;padding:1.55cqw!important
+  background:var(--a-kart) var(--a-derin)!important;padding:1.55cqw!important
  }
  #game #modal .atlas-score .atlas-report {display:block!important;overflow:auto!important;scrollbar-width:thin}
  #game #modal .atlas-report article>b {color:var(--honey);font:700 1.13em var(--serif)}
@@ -176,11 +176,11 @@
  #game #modal .atlas-weather :is(.whead span,.wrow span,.wslot time,.wslot span,.mut,.wbon-more,.wfc-more) {font:400 var(--hint)/1.19 Roboto,Arial,sans-serif!important;white-space:normal!important;color:#eddfca!important}
  #game #modal .atlas-weather .wslot {
   grid-template-columns:6.7em 1.8em minmax(0,1fr)!important;align-items:center!important;
-  border:1px solid var(--metal)!important;background:linear-gradient(var(--paper),var(--dark))!important;
+  border:1px solid var(--metal)!important;background:var(--a-kart) var(--a-derin)!important;
   box-shadow:var(--trim)!important;padding:.52em .7em!important;gap:.2em .6em!important;margin:.35em 0!important
  }
  #game #modal .atlas-weather .wslot>span {grid-column:1/-1;display:block!important;height:auto!important;line-height:1.2!important;overflow:visible!important}
- #game #modal .atlas-weather .wslot.now {border-color:#f7ce6d!important;background:linear-gradient(#59441d,#2c2114)!important}
+ #game #modal .atlas-weather .wslot.now {border-color:#f7ce6d!important;background:var(--r-nb3_today) center/100% 100% no-repeat var(--a-derin)!important}
  #game #modal .atlas-weather .mbtns {display:flex!important;align-items:center;justify-content:center;gap:2.5cqw!important;flex:none!important;margin:0!important;padding:0!important}
  #game #modal .atlas-weather .mbtns button {width:27%!important;flex:none!important;min-height:max(44px,6.25cqh)!important}
  @container realmBook (height < 700px) or (width < 1040px) {
@@ -217,10 +217,10 @@
 
 @layer astra {
  html.r4-kit #game #win .atlas-side,html.r4-kit #game #modal .box:is(.atlas-weather,.atlas-score) {
-  background:linear-gradient(130deg,#0c0d17cb,#0b0a10e0),var(--a-panel) var(--a-derin)!important
+  background:linear-gradient(130deg,#0c0d1714,#0b0a102b),var(--a-panel) var(--a-derin)!important
  }
  html.r4-kit #game #win .atlas .atlas-zone {
-  background:linear-gradient(105deg,#121521ac,#11101945),var(--a-kart) var(--a-derin)!important;
+  background:linear-gradient(105deg,#12152124,#11101917),var(--a-kart) var(--a-derin)!important;
   box-shadow:inset 3px 0 var(--owner),inset 0 0 0 2px #0c0e14,0 0 5px #000!important
  }
  #game #win .atlas :is(.atlas-zone,.mpin-g):disabled {
