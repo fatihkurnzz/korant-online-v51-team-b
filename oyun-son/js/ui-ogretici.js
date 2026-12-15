@@ -9,7 +9,7 @@ import { NPC, merchantStock } from '../shared/npc.js';
 import { itemBase, minPlus } from '../shared/items.js';
 import { clsOf } from '../shared/roster.js';
 import { ri } from './icons.js';
-import { r4Url } from './rev04.js';
+import { r4Url, r4Hazir } from './rev04.js';
 import { npcBas, sahneUrl } from './sahne.js';
 
 const step = () => (S?.tut && !S.tut.end ? TUT_STEPS[S.tut.s] : null);
@@ -81,9 +81,48 @@ export const RESCUE_SVG = `<svg viewBox="0 0 400 230" class="resc-art" aria-hidd
 // Öğretici katmanı (ui-kalicilik.js) solucan yenilince bu kartı gösterir
 // P34-09 (GPT): Bran ve Nessa'nın boyalı G4 portreleri (gorsel-png.js) hazırsa SVG illüstrasyonun yerine ikisi yan yana; değilse eski SVG.
 const rescueArt = () => { const b = r4Url('npc:bran') || sahneUrl('bran'), n = r4Url('npc:nessa') || sahneUrl('nessa'); return b && n ? `<div class="resc-por" aria-hidden="true"><img src="${b}" alt="" draggable="false"><img src="${n}" alt="" draggable="false"></div>` : RESCUE_SVG; };
-export const rescueCard = () => `<div class="tscrim"></div><div class="tcard resc"><h2>${NPC.sibling} kurtuldu!</h2><div class="tin">${rescueArt()}
-  <p>Dev Solucan son kez kıvranıp yere serildi. Yarılan karnından önce minik bir el, sonra sırılsıklam ama gülümseyen ${NPC.sibling} çıktı. ${NPC.child.name} sazlığın içinden koşarak kardeşine sarıldı.</p>
-  <div class="tb"><button class="btn red" data-t="rescue">Onları Yemin Pazarı’na götür</button></div></div></div>`;
+// R027 • Özet yalnız solucan yenildikten sonra açılır. Ödülleri sonuç penceresi gösterir.
+export function rescueCard() {
+  const i = S.tut.s + 1;
+  return `<section class="rescue-journal" aria-labelledby="rescue-title">
+    <div class="rescue-road" aria-hidden="true"></div>
+    <header><h2 id="rescue-title">Öğretici — Dev Solucan ve Kurtarma</h2><span>Adım ${i} / ${TUT_STEPS.length}</span></header>
+    <section class="rescue-log">
+      <h3>Öğretici günlüğü • Kurtarma</h3>
+      <ol>
+        <li><b>1. ${esc(NPC.merchant.name)}</b><span>Sınıfına uygun ilk silahı alıp kuşandın.</span></li>
+        <li><b>2. Dev Solucan Karşılaşması</b><span>Mağara ağzındaki Dev Solucan’ı yendin.</span></li>
+        <li><b>3. ${esc(NPC.sibling)} ve ${esc(NPC.child.name)} kavuştu!</b><span>İki kardeşi Yemin Pazarı’na götür.</span></li>
+      </ol>
+      <button type="button" data-t="rescue">Yemin Pazarı’na devam et</button>
+    </section>
+    <section class="rescue-scene" aria-label="Kurtarma anı">
+      <details>
+        <summary><img alt="" draggable="false"><span>Dev Solucan • Öyküyü oku</span></summary>
+        <div class="rescue-story">${rescueArt()}<p>Dev Solucan son kez kıvranıp yere serildi. Yarılan karnından önce minik bir el, sonra sırılsıklam ama gülümseyen ${NPC.sibling} çıktı. ${NPC.child.name} sazlığın içinden koşarak kardeşine sarıldı.</p></div>
+      </details>
+    </section>
+  </section>`;
+}
+export function rescueImages(layer) {
+  const journal = layer.querySelector('.rescue-journal');
+  if (!journal) return;
+  const details = journal.querySelector('details'), art = journal.querySelector('summary img');
+  const label = journal.querySelector('summary span');
+  details.addEventListener('toggle', () => {
+    label.textContent = details.open ? 'Dev Solucan’a dön' : 'Dev Solucan • Öyküyü oku';
+  });
+  r4Hazir('vahran:vadi').then(url => {
+    if (url && journal.isConnected) journal.querySelector('.rescue-road').style.backgroundImage = 'url("' + url + '")';
+  });
+  r4Hazir('yaratik:devsolucan').then(url => {
+    if (!journal.isConnected) return;
+    const fallback = () => { details.open = true; journal.classList.add('rescue-static'); };
+    if (!url) return fallback();
+    art.onerror = fallback;
+    art.src = url;
+  });
+}
 hooks.childHere = childHere;
 // Çocuğun meydanda olup olmadığı değişince (öğretici adımı) Yemin Pazarı yeniden kurulur: Bran gelir ya da kardeşiyle gider
 let wasChild = null;

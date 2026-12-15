@@ -6,7 +6,7 @@ import { periodBonusReady, periodExempt, dailyBonusReady } from '../shared/meta.
 // takvimleri, haftalık görevler, başarımlar ve unvanlar, öğretici ve cihaz bildirimleri.
 // Kural hesaplamaz: içerik ve saf hesaplar shared/meta.js'ten okunur, her değişiklik sunucuya sorulur.
 import { npcYuz } from './sahne.js'; // 23 Kas: anlatıcı yüz portresi (G4)
-import { rescueCard } from './ui-ogretici.js';
+import { rescueCard, rescueImages } from './ui-ogretici.js';
 import { placeNow } from './ui-hub.js';
 import { ormanOn, ormanSahne } from './orman.js'; // P26 K4: açılış ormanı 2B; hikâye ve ilk savaş ormanda geçer
 import { capitalOf, SKILL_POINTS_FROM_LEVEL } from '../shared/content.js';
@@ -776,7 +776,13 @@ function tutTick() {
   if (!on) { if (!layer.hidden) { typeStop(); layer.hidden = true; layer.innerHTML = ''; TU.sig = ''; TU.mode = ''; TU.g = null; } return; }
   layer.hidden = false;
   // Kart: kurtarma illüstrasyonu ve bitiş kutlaması (ortada, arkası karartılmış)
-  if (TUT_STEPS[S.tut.s] === 'worm' && S.tut.f?.worm && onHub()) return setCard('card:rescue', rescueCard()); // Dev Solucan yenildi
+  if (TUT_STEPS[S.tut.s] === 'worm' && S.tut.f?.worm && onHub()) {
+    if (TU.sig !== 'card:rescue') {
+      setCard('card:rescue', rescueCard());
+      rescueImages(layer);
+    }
+    return;
+  }
   if (TU.card) return setCard('card:done', `<div class="tscrim"></div><div class="tcard tdone"><h2>Tebrikler</h2><div class="tin"><p><b>Tebrikler, öğreticiyi tamamladın.</b></p><p>${capitalOf(S.faction)} ve Yemin Pazarı artık senin. Hediyen çantanda:</p><div class="chips">${TU.card.loot.map(lootChip).join('')}</div><p class="tnext"><b>Sıradaki görevin:</b> SAVAŞ düğmesinden Sefer’e çıkıp ${Z1} bölgesinin aşamalarını geç ve Boss’una ulaş. Görevler ekranı her gün yeni ödüller verir.</p><div class="tb"><button class="btn red" data-t="close">Maceraya devam</button></div></div></div>`);
   // Rehber: anlatıcı paneli + hedefin çevresi delikli karartma, parlak çerçeve, nabız halkası ve hedefe dönük ok.
   // "Başla"dan sonra atla düğmesi yoktur (kullanıcı kararı).
