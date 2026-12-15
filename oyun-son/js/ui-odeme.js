@@ -247,19 +247,32 @@ const whoRich = (x, sub) => `<button class="fwho" data-a="pcard" data-id="${esc(
 function friendsHtml(D, tab) {
   if (tab === 'req') {
     const row = (x, btns) => `<div class="row frow">${who(x, `${FACTIONS[x.faction]?.name || ''} · ${agoText(x.at)}`)}${btns}</div>`;
-    return `<h3>Gelen istekler (${D.in.length})</h3>${D.in.map(x => row(x, `<button class="btn sm green" data-a="frAccept" data-id="${esc(x.id)}">Kabul et</button><button class="btn sm" data-a="frDecline" data-id="${esc(x.id)}">Reddet</button>`)).join('') || '<p class="mut">Yanıt bekleyen istek yok.</p>'}
-      <h3 style="margin-top:10px">Gönderdiklerin (${D.out.length}/${D.pending})</h3>${D.out.map(x => row(x, `<button class="btn sm" data-a="frCancel" data-id="${esc(x.id)}">Geri çek</button>`)).join('') || '<p class="mut">Gönderilmiş isteğin yok.</p>'}`;
+    const incoming = D.in.map(x => row(x, `
+      <button class="btn sm green" data-a="frAccept" data-id="${esc(x.id)}">Kabul et</button>
+      <button class="btn sm" data-a="frDecline" data-id="${esc(x.id)}">Reddet</button>`)).join('');
+    const sent = D.out.map(x => row(x, `
+      <button class="btn sm" data-a="frCancel" data-id="${esc(x.id)}">Geri çek</button>`)).join('');
+    return `<div class="fr-requests">
+      <section><h3>Gelen istekler <b>${D.in.length}</b></h3>
+        ${incoming || '<p class="fr-quiet">Yanıt bekleyen istek yok.</p>'}</section>
+      <section><h3>Gönderdiklerin <b>${D.out.length}/${D.pending}</b></h3>
+        ${sent || '<p class="fr-quiet">Gönderilmiş isteğin yok.</p>'}</section>
+    </div>`;
   }
   if (tab === 'blocked') {
-    return `<div class="hint">Engellediğin oyuncunun sohbet mesajlarını ve özel mesajlarını görmezsin; sana özel mesaj ve arkadaşlık isteği gönderemez. Engellemek için oyuncunun kartını aç.</div>
-      ${D.blocked.map(x => `<div class="row frow"><span class="fwho"><b>${esc(x.name)}</b></span><button class="btn sm" data-a="unblock" data-id="${esc(x.id)}">Engeli kaldır</button></div>`).join('') || '<p class="mut">Engellediğin oyuncu yok.</p>'}`;
+    return `<section class="fr-blocked">
+      <h3>Engellenen oyuncular <b>${D.blocked.length}</b></h3>
+      <p class="hint">Engellediğin oyuncuların mesajlarını görmezsin. Sana özel mesaj veya arkadaşlık isteği gönderemezler.</p>
+      ${D.blocked.map(x => `<div class="row frow"><span class="fwho"><b>${esc(x.name)}</b></span><button class="btn sm" data-a="unblock" data-id="${esc(x.id)}">Engeli kaldır</button></div>`).join('')
+        || '<p class="fr-quiet">Engellediğin oyuncu yok. Bir oyuncuyu engellemek için profilini aç.</p>'}
+    </section>`;
   }
   const on = D.friends.filter(x => x.online).length;
-  return `<p class="mut fr-top">Arkadaşların: <b>${D.friends.length}/${D.max}</b> · Şu an çevrimiçi: <b>${on}</b>${D.in.length ? ` · <button class="flink" data-a="tab" data-id="req">${D.in.length} yeni istek</button>` : ''}</p>
+  return `<p class="mut fr-top"><span>Arkadaşlar <b>${D.friends.length}/${D.max}</b></span><span>Çevrimiçi <b>${on}</b></span>${D.in.length ? `<button class="flink" data-a="tab" data-id="req">${D.in.length} yeni istek</button>` : ''}</p>
     ${D.friends.map(x => `<div class="row frow"><span class="fface">${faceImg(x, 'xs')}<i class="fdot ${x.online ? 'on' : ''}" title="${x.online ? 'Çevrimiçi' : 'Çevrimdışı'}"></i></span>${whoRich(x, `${x.lvl ? `Sv. ${x.lvl} · ` : ''}${x.il ? `${ilvTag(x.il)} · ` : ''}${x.online ? 'Çevrimiçi' : `Son görülme: ${agoText(x.seen)}`}`)}
-      <button class="btn sm red" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button>
-      <button class="btn sm" data-a="pcard" data-id="${esc(x.id)}">Profil</button>
-      <button class="btn sm" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
+      <button class="btn sm" aria-label="${esc(x.name)} · Mesaj" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button>
+      <button class="btn sm" aria-label="${esc(x.name)} · Profil" data-a="pcard" data-id="${esc(x.id)}">Profil</button>
+      <button class="btn sm" aria-label="${esc(x.name)} · Arkadaşlıktan çıkar" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
       || '<div class="fr-empty k-card"><i class="fr-med" aria-hidden="true"></i><b>Henüz arkadaşın yok.</b><p>Sohbette, sıralamada ya da Taş Yemini\'nde bir oyuncunun adına dokun; açılan karttan “Arkadaş ekle” seç.</p></div>'}`;
 }
 let FR = null;

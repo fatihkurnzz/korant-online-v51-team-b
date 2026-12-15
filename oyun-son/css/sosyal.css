@@ -345,13 +345,44 @@
 
 /* R057 · Gerçek listede uzun adlara ve ikincil bilgiye ayrı satır. */
 @layer astra {
- #game #win.full[data-scr=arkadas] #page .friends-room:has(.frow) {
-  padding:1.7vmin 1.9%;background:linear-gradient(#0d0f198c,#080a11ad),var(--a-ui_halk_panel_center_tile_512) center/cover;
+ #game #win.full[data-scr=arkadas]:not(.icm-kapali) .frame:has(#page .friends-room) {
+  background:#aa938b url(../img/safak-pano.webp) center/122% 158% no-repeat!important;background-blend-mode:multiply!important
+ }
+ #game #win.full[data-scr=arkadas] .wbody:has(.friends-room)>.tabs button {
+  background:#171822 var(--r-buton_ikincil_v9_9slice,none) center/108% 122% no-repeat!important;
+  color:#eee4cc!important;border:1px solid #8a7043!important
+ }
+ #game #win.full[data-scr=arkadas] .wbody:has(.friends-room)>.tabs button.on {
+  background:#a56f20 var(--r-buton_kusan_altin_v9_9slice,none) center/107% 124% no-repeat!important;
+  border-color:#fad47d!important;color:#fff6dc!important;text-shadow:0 1px 3px #301200!important
+ }
+ #game #win.full[data-scr=arkadas] #page .friends-room .fr-top {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.1em 1.35em;
+  background:none!important;line-height:1.25!important;padding:.12em 0!important;font-variant-numeric:tabular-nums
+ }
+ #game #win.full[data-scr=arkadas] #page .fr-top span {white-space:nowrap}
+ #game #win.full[data-scr=arkadas] #page .fr-top b {color:#ffd788;margin-inline-start:.3em}
+ #game #win.full[data-scr=arkadas] #page .fr-top span+span b {color:#89e6a5}
+ #game #win.full[data-scr=arkadas] #page .friends-room .frow button.btn[data-a=pm] {
+  background:#244884 var(--r-liste_satiri_v10_9slice,none) center/150% 290% no-repeat!important;
+  background-blend-mode:soft-light!important;border-color:#86a2c8!important;color:#e3efff!important
+ }
+ #game #win.full[data-scr=arkadas] #page .friends-room .frow button.btn[data-a=pcard] {
+  background:#252231 var(--r-buton_ikincil_v9_9slice,none) center/112% 124% no-repeat!important
+ }
+ #game #win.full #page .social-room button:focus-visible,#game #modal .contact-prompt button:focus-visible {
+  outline:2px solid #ffda79!important;outline-offset:-3px
+ }
+ #game #win.full #page .social-room button:enabled:active {filter:brightness(1.3)}
+ #game #win.full[data-scr=arkadas] #page .friends-room {
+  padding:1.7vmin 1.9%;background:#b7abb9 var(--r-tooltip_cerceve_v10_9slice,none) center/142% 168% no-repeat;
+  background-blend-mode:multiply;scroll-padding-block:var(--space);
   width:87%;border:1px solid #ad8956;border-radius:8px
  }
  #game #win.full[data-scr=arkadas] #page .friends-room .frow {
   display:flex!important;gap:var(--space)!important;align-items:center!important;min-height:clamp(56px,12vmin,154px)!important;
-  padding:.4em .8em!important;background:#1b1e2a var(--r-liste_satiri_v10_9slice,none) center/109% 210% no-repeat!important;
+  padding:.4em .8em!important;background:#d5c8d6 var(--r-liste_satiri_v10_9slice,linear-gradient(#242938,#191f2d)) center/130% 325% no-repeat!important;
+  background-blend-mode:multiply!important;
   border:1px solid #9f8052!important;box-shadow:inset 0 0 0 2px #0c0b10!important;overflow:visible!important
  }
  #game #win.full[data-scr=arkadas] #page .frow .fwho {
@@ -364,12 +395,51 @@
   margin:0!important;text-align:left!important;white-space:normal!important;max-width:100%
  }
  #game #win.full[data-scr=arkadas] #page .frow [data-a=frRemoveAsk] {
-  background:linear-gradient(#692b25,#361616)!important;color:#ffdfbf!important
+  background:#bd6754 var(--r-buton_ikincil_v9_9slice,linear-gradient(#813427,#441615)) center/115% 128% no-repeat!important;background-blend-mode:multiply!important;color:#ffdfbf!important;border-color:#b37653!important
  }
  #game #win.full[data-scr=arkadas] #page .frow .btn {flex:0 0 max(72px,14.4%)!important;margin:0!important}
  #game #win.full[data-scr=arkadas] #page .frow .fface {position:relative;flex:none}
  #game #win.full[data-scr=arkadas] #page .frow .fdot {border:1px solid #160f0a;box-shadow:0 0 0 2px #d5b263}
  #game #win.full[data-scr=arkadas] #page .frow .fdot.on {background:#67d689;box-shadow:0 0 7px #41bf7a}
+ #game #win.full[data-scr=arkadas] #page .friends-room {
+  container:friends / inline-size
+ }
+ #game #win.full #page .friends-room .fr-requests {
+  display:grid;gap:var(--space);grid-template-columns:repeat(2,minmax(0,1fr));min-height:100%
+ }
+ #game #win.full #page .friends-room :is(.fr-requests>section,.fr-blocked) {
+  box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space);min-width:0;
+  padding:var(--space);border:1px solid #7e6544;border-radius:6px;
+  background:#c2bec4 var(--r-liste_satiri_v10_9slice,none) center/120% 192% no-repeat;background-blend-mode:multiply
+ }
+ #game #win.full #page .friends-room .fr-blocked {min-height:100%}
+ #game #win.full #page .friends-room h3 {
+  display:flex;align-items:center;justify-content:space-between;gap:.6em;margin:0!important;
+  border:0!important;border-bottom:1px solid #926d3e!important;padding:.3em .5em!important;
+  color:var(--ink)!important;text-shadow:0 1px 3px #000!important;background:none!important;
+  font:700 max(13px,1.12em)/1.2 "Source Serif 4",Georgia,serif!important
+ }
+ #game #win.full #page .friends-room h3 b {font-variant-numeric:tabular-nums;color:#fff0c6}
+ #game #win.full #page .friends-room .fr-quiet {
+  flex:1;display:grid;align-content:center;justify-items:center;gap:.66em;color:#e9d9bd;
+  text-align:center;max-width:28em;margin:.4em auto;text-wrap:balance;font-size:max(12px,1em)
+ }
+ #game #win.full #page .friends-room .fr-quiet::before {
+  content:"";width:clamp(38px,14vmin,142px);aspect-ratio:1;background:var(--v15-menu-arkadaslar,none) center/contain no-repeat;
+  filter:drop-shadow(0 3px 7px #0009)
+ }
+ #game #win.full #page .fr-requests>section+section .fr-quiet::before {background-image:var(--v16-posta-muhur-zarf)}
+ #game #win.full #page .fr-blocked .fr-quiet::before {background-image:var(--v15-hud-kalkan)}
+ #game #win.full #page .fr-blocked .hint {
+  max-width:50em;text-align:center;padding:.5em!important;background:none!important;border:0!important
+ }
+ #game #win.full[data-scr=arkadas] #page .friends-room :is(.fr-requests,.fr-blocked) .frow .btn {
+  flex:0 0 auto!important;min-width:max(68px,5.6em)!important;padding:.3em .55em!important
+ }
+ @container friends (width < 710px) {
+  #game #win.full #page .friends-room .fr-requests:has(.frow) {grid-template-columns:minmax(0,1fr);min-height:0}
+  #game #win.full #page .friends-room .fr-quiet::before {width:clamp(32px,10cqw,56px)}
+ }
  #game #modal:not([hidden]):has(> .box.contact-prompt) {
   display:grid!important;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center!important;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;background:#070609ad!important
@@ -381,7 +451,8 @@
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
   margin:0!important;min-height:0!important;max-height:94%!important;height:auto!important;
   min-width:0!important;max-width:none!important;padding:var(--space)!important;box-sizing:border-box;
-  background:linear-gradient(#151927bf,#0f1018ee),var(--a-ui_halk_panel_center_tile_512) center/cover!important;
+  background:#cac4ce var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#151927,#0f1018)) center/123% 157% no-repeat!important;
+  background-blend-mode:multiply!important;
   border:2px ridge var(--gold)!important;box-shadow:inset 0 0 0 3px #131016,0 6px 18px #04050a!important;
   border-radius:6px!important;font:500 var(--body)/1.36 "Source Serif 4",Georgia,serif;color:#f7e7c7;
   overflow:hidden!important
