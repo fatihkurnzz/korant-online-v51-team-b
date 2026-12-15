@@ -627,9 +627,13 @@
   border-image:var(--a-ui_halk_panel_window_9slice) 72 64 64 64 / calc(1.75 * var(--space)) stretch!important;
   font:500 var(--base)/1.27 "Source Serif 4",Georgia,serif!important;text-shadow:0 2px 3px #000
  }
- html.r4-astra #tut .tdone .tfinish-head {text-align:center!important;flex:none;color:#f4d093;display:grid;justify-items:center;gap:.15em}
+ html.r4-astra #tut .tdone .tfinish-head {
+  position:relative;flex:none;display:grid;align-content:center;justify-items:start;
+  gap:.15em;min-height:44px;padding:0 50px .4em .45em;text-align:left!important;
+  color:var(--clr);border-bottom:1px solid #bf986062
+ }
  html.r4-astra #tut .tdone .tfinish-head small {font-size:.95em;letter-spacing:.07em}
- html.r4-astra #tut .tdone .tfinish-head h2 {font:700 1.6em/1.16 Georgia,serif!important;text-transform:uppercase;letter-spacing:.02em!important;margin:.15em 0 0!important;padding:0!important;height:auto!important;text-align:center!important}
+ html.r4-astra #tut .tdone .tfinish-head h2 {font:700 1.42em/1.16 var(--ko-font,Georgia,serif)!important;text-transform:uppercase;letter-spacing:.02em!important;margin:0!important;padding:0!important;height:auto!important;text-align:left!important}
  html.r4-astra #tut .tcard.tdone .tin {
   flex:1 1 auto;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);
   min-height:0;max-height:none!important;overflow:auto!important;padding:0!important;font:inherit!important;text-align:left
@@ -702,4 +706,47 @@
   transition:none!important;animation:none!important
  }
  html.motion-less #tut .tpulse {display:none!important}
+}
+
+@layer korant {
+ /* Rehber odağı yalnız hedefin kenarında kalır. */
+ html.r4-astra #tut :is(.tdim,.tscrim) {
+  background:transparent!important;backdrop-filter:none!important
+ }
+ html.r4-astra #tut .thole {box-shadow:none!important}
+ html.r4-astra #tut .tring {
+  outline:2px solid #281704;outline-offset:0;
+  box-shadow:0 0 0 3px #ffda8077,0 0 12px #efa531a6,inset 0 0 4px #ffcd67!important
+ }
+ html.r4-astra #tut .tdone .tfinish-close {
+  position:absolute!important;right:0;top:0;width:44px;height:44px;
+  background:var(--a-ui_halk_icon_btn_close) center/86% 86% no-repeat!important;
+  padding:0!important;border:0!important;box-shadow:none!important
+ }
+ html.r4-astra #tut .tdone .tfinish-close:active {filter:brightness(1.28)}
+ html.r4-astra #tut .tdone .tfinish-close:focus-visible {outline:2px solid #ffdd91;outline-offset:-2px}
+ html.r4-astra #tut .tdone .tfinish-head h2 {
+  border:none!important;background:none!important;box-shadow:none!important;color:var(--ko-light,#ffe7ae)!important
+ }
+ html.r4-astra #tut .tdone .chip {
+  background:#151217 var(--r-liste_satiri_v10_9slice) center/145% 190% no-repeat!important;
+  border:1px solid #957248!important;border-image:none!important;border-radius:4px!important;
+  box-shadow:inset 0 0 4px #0009!important;color:#ffe9c3!important
+ }
+ html.r4-astra #tut .tdone>.tb>button,
+ html.r4-astra #tut .tbub .tgo {
+  font-family:var(--ko-font,Georgia,serif)!important;border-image:none!important;
+  background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
+  color:var(--ko-light,#ffe7ae)!important;text-shadow:0 1px 3px #090509!important
+ }
+ html.r4-astra #tut :is(.tdone>.tb>button,.tbub .tgo):active {
+  background-image:var(--a-ui_halk_btn_primary_pressed)!important
+ }
+ html.r4-astra #tut .tbub .tpor {
+  background-color:var(--a-derin)!important;
+  box-shadow:0 0 0 1px #120d0a,0 0 0 2px var(--ko-metal,#c9a364),0 2px 8px #050308b3!important
+ }
+ html.r4-astra #tut .tdone .tin>div {
+  background:linear-gradient(#11121bb0,#0b0b10bb),var(--a-ui_halk_panel_center_tile_512) center/260px
+ }
 }

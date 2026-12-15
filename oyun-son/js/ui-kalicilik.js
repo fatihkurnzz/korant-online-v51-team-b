@@ -927,9 +927,9 @@ function tutTick() {
     }
     return;
   }
-  if (TU.card) return setCard('card:done', `<div class="tscrim"></div>
+  if (TU.card) return setCard('card:done', `<div class="tscrim" data-t="dismiss" aria-hidden="true"></div>
     <section class="tcard tdone" aria-labelledby="tut-finish">
-      <div class="tfinish-head"><small>${esc(capitalOf(S.faction))} · ${TUT_STEPS.length} / ${TUT_STEPS.length}</small>
+      <div class="tfinish-head"><button type="button" class="tfinish-close" data-t="dismiss" aria-label="Kapat"></button><small>${esc(capitalOf(S.faction))} · ${TUT_STEPS.length} / ${TUT_STEPS.length}</small>
         <h2 id="tut-finish">Öğreticiyi tamamladın</h2></div>
       <div class="tin">
         <div class="tprize"><b>Çantana eklenen ödüller</b><div class="chips">${TU.card.loot.map(lootChip).join('')}</div></div>
@@ -938,7 +938,7 @@ function tutTick() {
       </div>
       <div class="tb"><button class="btn red" data-t="close">Maceraya devam</button></div>
     </section>`);
-  // Rehber: anlatıcı paneli + hedefin çevresi delikli karartma, parlak çerçeve, nabız halkası ve hedefe dönük ok.
+  // Rehber: anlatıcı paneli + hedef çevresinde yerel vurgu, parlak çerçeve, nabız halkası ve hedefe dönük ok.
   // "Başla"dan sonra atla düğmesi yoktur (kullanıcı kararı).
   skel();
   let g = guide();
@@ -1057,7 +1057,7 @@ layer.addEventListener('click', async e => {
   if (TU.busy) return;
   const t = b.dataset.t;
   if (t === 'next' && TU.mode === 'guide' && typing()) return typeStop(); // ilk dokunuş yazıyı tamamlar
-  if (t === 'close') { TU.card = null; tutTick(); return askAfterTutorial(); }
+  if (t === 'close' || (t === 'dismiss' && TU.card)) { TU.card = null; tutTick(); return askAfterTutorial(); }
   TU.busy = true; if (b.tagName === 'BUTTON') b.disabled = true;
   try {
     if (t === 'rescue') { await act('tut.next', { s: S.tut.s + 1 }); ACT.goCarsi?.(); }
