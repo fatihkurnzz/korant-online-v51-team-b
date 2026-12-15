@@ -1,14 +1,14 @@
-/* 07–08 • Taht salonu, dallar ve seçili beceri. */
+/* 07–08 • Yetenek dalları ve seçili beceri. */
 @layer astra {
  html body #game #win.full:has(.talents,.specialization) {
-  --hall:url(../interiors/elentha/taht-salonu/bg.webp);--patina:#24211e;--trim:#aa8558;
+  --patina:#24211e;--trim:#aa8558;
   --inlay:inset 0 0 0 2px #0b0806,inset 0 0 0 3px #ac875760,inset 0 0 15px #000a
  }
  html[data-faction=ocak] body #game #win.full:has(.talents,.specialization) {
-  --hall:url(../interiors/kragmir/taht-salonu/bg.webp);--patina:#281916;--trim:#bc774c
+  --patina:#281916;--trim:#bc774c
  }
  html body #game #win.full:has(.talents,.specialization)>.scrim {
-  background:linear-gradient(#18120e28,#0c080435),var(--hall) center/cover!important;backdrop-filter:none!important
+  background:linear-gradient(#18120e28,#0c080435)!important;backdrop-filter:none!important
  }
  html body #game #win.full:has(.talents,.specialization)>.frame {
   background:var(--a-panel,var(--patina))!important;

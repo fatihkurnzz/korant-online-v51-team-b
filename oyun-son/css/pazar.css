@@ -2,7 +2,7 @@
 @layer astra {
  #game #win.full:not(.icm-kapali) .frame:has(#page .trade-house.social-room) {
   grid-template-rows:max(44px,13vmin) minmax(0,1fr)!important;
-  background:linear-gradient(#070b13aa,#100e14bd),url('../sahneler/yemin_pazari.webp') center/cover!important
+  background:linear-gradient(#070b13aa,#100e14bd)!important
  }
  #game #win.full:has(.trade-house):not(.icm-kapali) .wbody {grid-template-rows:minmax(0,1fr)!important}
  #game #win.full .frame:has(#page .trade-house)>header {background:none!important;border:none!important}
@@ -155,5 +155,36 @@
  html.r4-kit #game #win #page .trade-house .pz-empty::before {
   content:"";display:block;height:clamp(42px,13vmin,115px);margin-bottom:.6em;
   background:var(--r-nb3_empty_market) center/contain no-repeat
+ }
+}
+
+@layer astra {
+ html.r4-kit #game #win #page .trade-house > .pz-sub button {
+  justify-content:center!important;text-align:center!important;
+  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;text-shadow:0 2px 3px #100903;
+  font:700 clamp(13px,1.56vw,24px)/1.1 var(--display)!important
+ }
+ html.r4-kit #game #win #page .trade-house > .pz-sub button.on {
+  background-image:var(--r-buton_kusan_altin_v9_9slice)!important;color:#ffedbe!important
+ }
+ html.r4-kit #game #win #page .trade-house .pz-tr[aria-pressed=true] {
+  background:linear-gradient(105deg,#714824,#422612 60%,#301b10)!important;
+  box-shadow:inset 0 0 0 2px #361604,inset 0 0 12px #ffb348a1!important;
+  border-color:#ffd88a!important
+ }
+ html.r4-kit #game #win #page .trade-house :is(.pz-empty button,[data-a=marketBuy],[data-a=marketSell]) {
+  background:var(--r-buton_birincil_v9_9slice) center/100% 100% no-repeat!important;
+  color:#fff0c6!important;min-height:44px!important;text-shadow:0 1px 2px black;
+  border:none!important;padding-inline:.75em!important
+ }
+ html.r4-kit #game #win #page .trade-house [data-a=marketBuy]:disabled {
+  background-image:var(--r-buton_devre_disi_v12_9slice)!important;color:#ddd1bd!important
+ }
+ #game #win #page .trade-house .pz-empty {grid-row:1/-1;margin:auto;text-align:center}
+ #game #win #page .trade-house .pz-empty button {display:block;margin:.45em auto 0}
+ #game #win #page .trade-house :focus-visible {outline:2px solid #ffe2a2!important;outline-offset:-3px}
+ @media(max-height:460px) {
+  html.r4-kit #game #win #page .trade-house #pzlist .pz-empty::before {display:none}
  }
 }

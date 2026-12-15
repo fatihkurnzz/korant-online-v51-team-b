@@ -1444,3 +1444,18 @@ html:not(.r4-astra) .kf-explorer {display:none}
 }
 
 #game #page :is(.kf-explorer,.b3-onz-sahne):has(>.hero-tone)>img[data-preview] {display:none!important}
+
+/* Açılır pencerelerin altında o anki sahne çalışmaya devam eder.
+   Gerçek iç mekânlar, harita ve oyun sahneleri kendi çizimlerini korur. */
+@layer astra {
+ html.r4-astra body #game #win.win.full:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas)) {
+  background:transparent!important
+ }
+ html.r4-astra body #game #win.win.full:not(.icm-var,.g1-mk-var,[data-scr=sefer],[data-scr=kesif],[data-scr=vault],[data-scr=destan]):not(:has(.smith,.stage-brief,.atlas))>.scrim {
+  background:linear-gradient(180deg,#090b1294,#08091166 48%,#05070cab)!important;
+  backdrop-filter:none!important
+ }
+ html.r4-astra body #game #battleUI[hidden] ~ #win[hidden] ~ #modal:not([hidden]):not(:has(.route-select)) {
+  background-image:none!important;background-color:#04061192!important
+ }
+}

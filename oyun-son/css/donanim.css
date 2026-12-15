@@ -2,14 +2,14 @@
 @layer astra {
  html body #game #win.full:has(.wardrobe) {
   --metal:#8f754e;--ember:#efc477;--blue:#1b3859;--veil:#11151af4;--silk:#ebdbc2;
-  --vista:url(../sahneler/k03.webp);--shrine:var(--a-secim-halk);--crest:var(--v16-arma-sancak);
+  --shrine:var(--a-secim-halk);--crest:var(--v16-arma-sancak);
   --frame-stroke:inset 0 0 0 2px #110f0e,inset 0 0 0 3px #65544288,0 3px 8px #03020299
  }
  html[data-faction=ocak] body #game #win.full:has(.wardrobe) {
-  --vista:url(../sahneler/k04.webp);--blue:#5c2117;--ember:#ffbc77;--metal:#ac7753;--veil:#191213f5;--crest:var(--v16-arma-ocak)
+  --blue:#5c2117;--ember:#ffbc77;--metal:#ac7753;--veil:#191213f5;--crest:var(--v16-arma-ocak)
  }
  html body #game #win.full:has(.wardrobe)>.scrim {
-  background:linear-gradient(180deg,#090a1133,#07090c20 70%,#07070d45),var(--vista) center 48%/cover no-repeat!important;
+  background:linear-gradient(180deg,#090a1133,#07090c20 70%,#07070d45)!important;
   backdrop-filter:none!important
  }
  html body #game #win.full:has(.wardrobe)>.scrim::after {
@@ -404,5 +404,15 @@
  html.r4-kit #game #win .ico.empty:has(.socket-art) {opacity:1!important;filter:none!important}
  html.r4-kit #game #win .ico.empty .socket-art {
   width:90%!important;height:90%!important;object-fit:contain;filter:brightness(1.48) drop-shadow(0 1px 1px #000)!important;opacity:.86!important
+ }
+}
+
+@layer astra {
+ @container armoury (min-width:760px) and (min-height:380px) and ((width < 950px) or (height < 548px)) {
+  html.r4-astra body #game #win.full:has(.wardrobe,.talents,.specialization)>.frame {
+   width:calc(100cqw - max(3.5cqw,var(--sal,0px)) - max(3.5cqw,var(--sar,0px)))!important;
+   height:calc(100cqh - max(2.4cqh,var(--sat,0px)) - max(2.4cqh,var(--sab,0px)))!important;
+   margin:0!important;align-self:center!important;justify-self:center!important
+  }
  }
 }

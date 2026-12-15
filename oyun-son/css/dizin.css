@@ -299,10 +299,8 @@
 }
 /* Geniş ekranda K18 arşiv çerçevesinin çevresindeki taş salon görünür. */
 @layer astra {
- #game #win.full[data-scr=book]:has(.book-inventory) {--hall:url(../interiors/elentha/klan-karargahi/bg.webp)}
- html[data-faction=ocak] #game #win.full[data-scr=book]:has(.book-inventory) {--hall:url(../interiors/kragmir/klan-karargahi/bg.webp)}
  #game #win.full[data-scr=book]:has(.book-inventory)>.scrim {
-  position:absolute!important;inset:0!important;background:var(--hall) center/cover!important;filter:brightness(.61) saturate(.75)
+  position:absolute!important;inset:0!important;background:#08090b77!important
  }
  #game #win.full[data-scr=book] #page .icards button.icard.g2::after {
   content:""!important;position:absolute!important;inset:3px!important;pointer-events:none;

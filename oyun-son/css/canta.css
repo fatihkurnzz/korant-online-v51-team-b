@@ -9,7 +9,7 @@
   --paper:var(--a-tas,#162133)
  }
  html[data-faction=ocak] #game #win.full[data-scr=canta]:not([hidden]) {--velvet:#341c1d;--low:#160f15;--brass:#a36d46;--paper:var(--a-tas,#201719)}
- #game #win.full[data-scr=canta]>.scrim {background:var(--a-panel,#06070a)!important;backdrop-filter:none}
+ #game #win.full[data-scr=canta]>.scrim {background:#07090c77!important;backdrop-filter:none}
  #game #win.full[data-scr=canta]>.frame {
   display:grid!important;grid-template-rows:max(44px,7.7cqh) minmax(0,1fr)!important;
   width:96.6cqw!important;height:92.75cqh!important;max-height:none!important;max-width:none!important;
