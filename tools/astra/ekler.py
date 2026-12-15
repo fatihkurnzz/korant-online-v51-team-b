@@ -57,11 +57,14 @@ def update(paths, *, verify=False):
     entries = read_kit()
     original = dict(entries)
     seen = set()
+    # Son teslimde doğrulanan eşdeğer 73 kaynak ilk arşivlerin izini korur.
+    final = json.loads((base.parent / 'rev04/esleme/nb3-karar.json').read_text())['arsivler']
     for path in paths:
+        is_final = digest(Path(path).read_bytes()) in final
         with zipfile.ZipFile(path) as archive:
             for member in archive.infolist():
                 name = Path(member.filename).name
-                if name not in spec:
+                if name not in spec or (is_final and not name.startswith('U04_')):
                     continue
                 key, sha = spec[name]
                 if member.file_size > 64 * 1024**2 or key in seen:
@@ -70,7 +73,7 @@ def update(paths, *, verify=False):
                 if digest(data) != sha:
                     raise ValueError(name)
                 seen.add(key)
-                limit = {'K01': 2560, 'U02': 768, 'H01': 384, 'H02': 384}.get(name[:3], 320)
+                limit = {'K01': 2560, 'U02': 768, 'U04': 768, 'H01': 384, 'H02': 384}.get(name[:3], 320)
                 entries[key] = subprocess.run(
                     ['convert', 'png:-', '-resize', f'{limit}x{limit}>', '-strip',
                      '-quality', '87', '-define', 'webp:method=5', 'webp:-'],

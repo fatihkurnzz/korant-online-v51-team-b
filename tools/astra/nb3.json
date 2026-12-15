@@ -290,5 +290,37 @@
  "U03_16_empty_market.png": [
   "nb3_empty_market",
   "cdffe0c11c5d72acfd333be58864e9ad89c697f608a96e8f36ed557828357d6b"
+ ],
+ "U04_01_primary.png": [
+  "nb3_control_primary",
+  "278be21d58bd2de847e923bc4be3559c8e17bf4b6a30fbdec738e2cb62c4bc32"
+ ],
+ "U04_02_primary_down.png": [
+  "nb3_control_primary_down",
+  "1c9f73a71e5debb37f34c939dd632c70806d4e48d76a3aca56697a23d47ff438"
+ ],
+ "U04_03_sub.png": [
+  "nb3_control_sub",
+  "b276bd1771daa0320341446e519ac8a4bc5e47f939b6a82c0b22f07f96b113b0"
+ ],
+ "U04_04_sub_down.png": [
+  "nb3_control_sub_down",
+  "2228c17dcce5cca164ded1645570b36773603696270721d90fa8de311af2bd86"
+ ],
+ "U04_05_tab.png": [
+  "nb3_control_tab",
+  "4fa76df95e96899c4084810c7919f089d8cb8ac579c3db00bea12d500bca4759"
+ ],
+ "U04_06_tab_on.png": [
+  "nb3_control_tab_on",
+  "6d178594f77c6122be910e60241f8bdec1d08a9332487f15b8036a757f5f09c0"
+ ],
+ "U04_07_accept.png": [
+  "nb3_control_accept",
+  "3961c5628497364df4aea9490ceb2f144b7b3d09fafd5a0142482736ddb9af90"
+ ],
+ "U04_08_danger.png": [
+  "nb3_control_danger",
+  "c4284176aa6bf24123ff86e1890c8061dc75d50c6e4ef249816bd55d8ab0af50"
  ]
 }
