@@ -76,11 +76,18 @@ export const KOLCU = {
   'ocak.priest.f': [2.120,0.0182,2,1.971,0.069,0.465],
 };
 /** Kahraman çözümünün (cozum) REV04 çizim verisi { url, o, id, kah } ya da null (t3 / paket inmemiş / ?r4_kahraman=0 / geri alınmış). */
-export function r4KahSpec(s) { const o = s && s.hero && s.kim && KOLCU[s.kim], url = o && r4Url('kahraman:' + s.kim); return url ? { url, o, id: s.kim, kah: 1 } : null; }
+export function r4KahSpec(s) {
+  if (!s?.hero) return null;
+  const guest = s.konuk && r4Url(s.konuk);
+  // P031 kare tuval. Şifacı sınıfının pozları bu çizimin yerine geçmemeli.
+  if (guest) return { url: guest, o: [2.12, 25 / 768, 2, 1.98, 0, .47], id: s.konuk, kah: 1, konuk: true };
+  const o = s.kim && KOLCU[s.kim], url = o && r4Url('kahraman:' + s.kim);
+  return url ? { url, o, id: s.kim, kah: 1 } : null;
+}
 /** Savaş kararı (kahraman): REV04 kapsamındaki kahraman çözümlerinin HEPSİNİN sprite'ı hazırsa true; biri eksikse hepsi eski poz setiyle
  *  oynar. `cozumler`: cozum() sonuçları (combat.js gerçek görünüş modeliyle üretir; yaratıklar sayılmaz). */
 export function r4KahSavas(cozumler) { let n = 0; for (const s of cozumler) { if (!s || !s.hero || !s.kim || !KOLCU[s.kim]) continue; if (!r4KahSpec(s)) return false; n++; } return n > 0; }
-const r4KO = o => ({ w: o[0] * 512 / 768, h: o[0], taban: o[1], bas: Math.max(2.25, o[3] + 0.22), gogus: o[3] * 0.73 });
+const r4KO = (o, kare) => ({ w: kare ? o[0] : o[0] * 512 / 768, h: o[0], taban: o[1], bas: Math.max(2.25, o[3] + 0.22), gogus: o[3] * 0.73 });
 let halkaGeo = null;
 const yerDuzlemi = () => (halkaGeo ||= new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2));
 const VDOKU = new Map();
@@ -98,7 +105,7 @@ export function cozum(u) {
     // Perde ve sahne aynı oyuncu görünümünü çözer. Rakipleri charLookFor ayırır.
     const L = charLookFor(u.model?.hero ? u : { ...u, model: { hero: true } }), g = L?.gender || u.gender || cinsTahmin(u);
     const kim = !L && u.ai && KIMLIK_SAVAS[u.name]; // YASHKA: adı bilinen hikâye yoldaşının kendi çizimi (yoksa yedek: halkın kadın Şifacı'sı)
-    if (kim && kim.sinif === s) return { ad: kim.ad, anahtar: kim.anahtar, yedek: kim.yedek, hero: true, sinif: s, kim: kim.r4 }; // REV04: özel çizimi gelene dek yedeğin (halkın kadın Şifacı'sı) yeni tam boyu
+    if (kim && kim.sinif === s) return { ad: kim.ad, anahtar: kim.anahtar, yedek: kim.yedek, hero: true, sinif: s, kim: kim.r4, konuk: kim.konuk };
     const id = `${f}.${u.cls}.${g === 'f' ? 'f' : 'm'}`;
     if (t3Mi(u.cls, u.lvl, g, f)) return { ad: 'p26', anahtar: `t3-${f}`, hero: true, sinif: s, t3: true, kim: id };
     return { ad: f, anahtar: `${s}-${g === 'f' ? 'kadin' : 'erkek'}`, hero: true, sinif: s, kim: id }; // kim: REV04 kimliği (KOLCU)
@@ -111,10 +118,9 @@ export function cozum(u) {
 // Yashka/Lira'yı erkek, Volgar/Edran'ı kadın çiziyordu. Anahtar: adın son sözcüğü (unvan önekleri: Şaman, Prenses, Kral…).
 const KANON_CINS = { Yashka: 'f', Lira: 'f', Nessa: 'f', Thrak: 'm', Volgar: 'm', Demirdiş: 'm', Edran: 'm', Bran: 'm', Ugrath: 'm', Marven: 'm' };
 // YASHKA (q_yashka, 2 Ara 2026): Şaman Yashka = Kragmir'in YAŞLI ORK KADIN şamanı (docs/fable/YASHKA_GORSEL_SARTNAME.md).
-// Destan VII yoldaşı ('Şaman Yashka', priest, ocak) önce kendi çizimini (b2d-ocak.js 'yashka-saman', 7 poz, tools/yashka-gom.mjs gömer)
-// arar; o anahtar pakette yoksa (YENİ ÇİZİM BEKLİYOR) halkın kadın Şifacı çizimiyle çizilir. Erkek çizime hiçbir yolda düşmez.
+// Destan VII yoldaşında önce P031. REV04 kapalıyken b2d-ocak kadın şaman yedekleri korunur.
 // test/icerik/yashka_kimlik.mjs bu tabloyu denetler.
-export const KIMLIK_SAVAS = { 'Şaman Yashka': { ad: 'ocak', anahtar: 'yashka-saman', yedek: 'sifaci-kadin', sinif: 'sifaci', r4: 'ocak.priest.f' } };
+export const KIMLIK_SAVAS = { 'Şaman Yashka': { ad: 'ocak', anahtar: 'yashka-saman', yedek: 'sifaci-kadin', sinif: 'sifaci', r4: 'ocak.priest.f', konuk: 'vahran:yashka' } };
 function cinsTahmin(u) { const ad = String(u.name || ''), k = KANON_CINS[ad.split(/\s+/).pop()] || KANON_CINS[ad.split(/\s+/)[1]]; if (k) return k; let h = 7; for (const c of String(u.name || u.id || '')) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 3) & 1 ? 'f' : 'm'; }
 
 // Kahraman tuvali 1086x1448, karakter ~1250 px, ayak alttan 64 px. Yaratık tuvali 1024x1024, ayak alttan 48 px.
@@ -155,7 +161,7 @@ export class Birim2D {
     this.spec = spec; this.hero = spec.hero;
     const T = spec.hero ? OLCU.hero : spec.boss ? OLCU.boss : OLCU.mob;
     const R = this.r4 = spec.r4 || null, RK = R && R.kah ? R : null; // REV04 sprite'ı (combat.js savaş kararıyla verir); RK: kahraman
-    const O = this.O = RK ? r4KO(R.o) : R ? r4O(T, R.o, spec.boss) :
+    const O = this.O = RK ? r4KO(R.o, RK.konuk) : R ? r4O(T, R.o, spec.boss) :
       spec.ad === 'p26orman' ? { ...T, bas: 2.46, gogus: 1.27 } : T;
     this.scale = look.scale || 1; this.fx = look.fx || (spec.hero ? 0 : 0); this.phase = Math.random() * 6;
     this.weaponKind = spec.hero ? SILAH[spec.sinif] : 'club'; this.deathN = 0; this.poseSeq = 0; this.darbe = null; this.dead = false; this.flash = 0;
@@ -185,7 +191,7 @@ export class Birim2D {
     this.tint = new THREE.Color(spec.tint ?? 0xffffff).multiplyScalar(0.96); this.tonId = null;
     this.poz = 'bekleme'; this.lunge = 0; this.tilt = 0; this.hop = 0;
     if (R) { this.d = { bekleme: R.url, r4: 1 }; this.set('bekleme');
-      if (RK) this.pozlariYukle(RK.id);
+      if (RK && !RK.konuk) this.pozlariYukle(RK.id);
       to(this.mat, { opacity: 1 }, 0.25); return; }
     paket(spec.ad, spec.anahtar).catch(() => null).then(P => (P?.[spec.anahtar] || !spec.yedek) ? P : paket(spec.ad, spec.yedek).catch(() => null)).then(P => { const k = P?.[spec.anahtar] ? spec.anahtar : spec.yedek, d = k && P?.[k]; if (!d) return; if (k !== spec.anahtar) this.spec = { ...spec, anahtar: k }; this.d = d; this.set(this.poz, true); if (!this.dead) to(this.mat, { opacity: 1 }, 0.25); });
   }

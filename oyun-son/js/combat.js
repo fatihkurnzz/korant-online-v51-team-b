@@ -351,11 +351,12 @@ export async function savasHazirla(units = [], args = null, env = '', halk = '')
 export async function savasR4Hazirla(units = []) {
   const ids = [...new Set(units.filter(u => u && !u.cls && !u.mon).map(u => r4Mob(u.mob)).filter(Boolean))];
   // REV04 kahraman: sahadaki kahramanların tam boyu (img/r4/kahraman.bin; çoğunlukla karakter ekranından bellekte)
-  const kah = [...new Set(units.filter(u => u && u.cls && !u.mon).map(u => b2dOf(u)).filter(s => s && s.hero && R4_KOLCU[s.kim]).map(s => 'kahraman:' + s.kim))];
+  const oyuncular = units.filter(u => u && u.cls && !u.mon).map(u => b2dOf(u)).filter(s => s?.hero && R4_KOLCU[s.kim]);
+  const kah = [...new Set(oyuncular.map(s => s.konuk || 'kahraman:' + s.kim))];
   if (!ids.length && !kah.length) return false;
   const coz = url => { if (!url) return null; const im = new Image(); im.src = url; return im.decode().catch(() => {}); };
   const is = Promise.all([ids.length ? r4Yukle('vfx') : null, ...ids.map(k => r4Hazir(k).then(coz)), ...kah.map(k => r4Hazir(k).then(url => {
-    if (url) pozHazirla(k.slice('kahraman:'.length));
+    if (url && k.startsWith('kahraman:')) pozHazirla(k.slice('kahraman:'.length));
     return coz(url);
   }))]);
   await Promise.race([is, new Promise(r => setTimeout(r, 6000))]).catch(() => {});

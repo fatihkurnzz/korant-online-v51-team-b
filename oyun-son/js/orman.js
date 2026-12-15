@@ -12,7 +12,7 @@
 // sahne içeriği çizilmez (kısa koyu bekleme). ?tut=0 ormanı kapatır. Ayarlar → Hesap "Öğreticiyi yeniden başlat" ormana döner.
 import './ui-hub.js'; // sıra: ana üssün hooks.hud'u bu modülden önce bağlanmış olmalı (aşağıda sarılır)
 import { RENDER } from './engine3d.js';
-import { gorselYukle } from './sahne.js'; // SON (B-23): Yashka portresi Yemin Pazarı diyaloğuyla aynı G4 görseli
+import { yashkaGorseli } from './sahne.js';
 import { clearScene } from './world.js';
 import { hideBattleUI, BT } from './combat.js';
 import { hideChatBar } from './ui-social.js';
@@ -52,11 +52,11 @@ const SAHNE3 = f => [
 let PK = null, PKP = null;
 const paketYukle = () => (PKP ||= import('./p26-orman-png.js').then(m => (PK = m.default)).catch(() => { PKP = null; return null; }));
 const url = k => (PK?.[k] ? 'data:image/webp;base64,' + PK[k] : '');
-// SON (B-23): Şaman Yashka her yerde tek kimlik — Kragmir'in yaşlı ork kadın şamanı (gorsel-png 'yashka', diyalog/çarşı ile aynı).
+// SON (B-23): Şaman Yashka her yerde tek kimlik — Kragmir'in yaşlı ork kadın şamanı (P031, pazar ve Destan VII ile aynı).
 let YG = null;
-const yashkaUrl = () => r4Url('vahran:yashka') || YG?.url('yashka') || '';
+const yashkaUrl = () => YG?.url('yashka') || '';
 const yashkaYukle = async () => {
-  if (!await r4Hazir('vahran:yashka')) YG = await gorselYukle().catch(() => null);
+  YG = await yashkaGorseli().catch(() => null);
   return resimHazir(yashkaUrl());
 };
 // R027'de patikadaki zırhlı izci ve dövüşteki Kül Kurdu ayrı pozlardır.

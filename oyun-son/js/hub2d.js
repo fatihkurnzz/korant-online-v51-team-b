@@ -4,6 +4,7 @@
 // Yerleşim: sahne ekranı KAPLAR (cover); taşan eksende parmakla kaydırılır. Dokunma dikdörtgenle değil binanın kendi şekliyle.
 // Canlılık: tek tuvalde titreyen ışıklar (meşale/kristal) + süzülen zerreler (Kragmir kor, Elentha/çarşı ışık tozu).
 // Düşük grafik kademesinde ya da "hareketi azalt" açıkken tuval çizilmez. Tercih: localStorage dd_hub2d = '0' eski 3B kasabayı açar.
+import { yashkaGorseli } from './sahne.js';
 import { view, toLocal, toLocalDelta } from './orient.js';
 import { SAHNE, HIT_SCALE } from './hub2d-grafik5-veri.js'; // eski hub2d-data.js (DOSYA_SINIRI.md)
 import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js
@@ -379,11 +380,29 @@ async function s2Kur(yer) {
 }
 // YASHKA (q_yashka, 2 Ara 2026): Yemin Pazarı fotoğrafında Şaman Yashka'nın AYRI figürü (yaşlı ork kadın). Fotoğrafta o kişi boyalı değil;
 // figür fotoğrafın üstünde ayrı katmandır (fotoğraf değişmez). Konum fotoğraf yüzdesiyle: x = ayak merkezi, y = ayak tabanı, h = boy
-// (fotoğraf yüksekliğinin yüzdesi; ön plandaki boyalı kişilerle aynı ölçek). Görsel önceliği: onaylı yeni pazar figürü
-// ('npc-yashka-pazar', tools/yashka-gom.mjs gömer) → onaylı çarşı figürü 'npc-yashka' (ARA ÇÖZÜM). Erkek figür hiçbir yolda kullanılmaz.
+// (fotoğraf yüksekliğinin yüzdesi). Öncelik ormanla ortak P031 figüründe. Aşağıdaki eski paket
+// anahtarları yalnız ortak çizim ve G4 alınamadığında kullanılır.
 // Etiket (S2_YER.carsi.yashka) figürün başının üstündedir. Figür dokunma almaz (eylem etiketten); test/icerik/yashka_kimlik.mjs denetler.
 export const S2_CARSI_FIGUR = { yashka: { anahtar: ['npc-yashka-pazar', 'npc-yashka'], x: 54.1, y: 67.8, h: 9.6 } };
-function s2Figur(box) {
+async function s2Figur(box) {
+  const media = await yashkaGorseli().catch(() => null);
+  if (s2box !== box || !box.isConnected || box.querySelector('.s2-npc')) return;
+  const src = media?.url('yashka');
+  if (src) {
+    const F = S2_CARSI_FIGUR.yashka;
+    const npc = document.createElement('div');
+    npc.className = 's2-npc'; npc.dataset.id = 'yashka';
+    npc.setAttribute('aria-hidden', 'true');
+    // P031 ayak hizası 743 / 768. Etiketi ve özgün sahne koordinatını koru.
+    npc.style.cssText = `left:${F.x}%;top:${F.y}%;--fh:${F.h};transform:translate(-50%,-96.75%)`;
+    const img = new Image();
+    img.className = 'a'; img.alt = ''; img.draggable = false; img.src = src;
+    const shadow = document.createElement('i'); shadow.className = 't'; shadow.style.top = '96.75%';
+    npc.append(shadow, img);
+    box.insertBefore(npc, box.querySelector(':scope > .p33-ton, :scope > .p33-zerre'));
+    return;
+  }
+  // Yalnız her iki kadın şaman kaynağı da erişilemiyorsa eski yerel yedeği çöz.
   (NBL ||= import('./p23-npc-png.js').then(m => (NB = m.default)).catch(() => null)).then(() => {
     if (!NB || s2box !== box || !box.isConnected || box.querySelector('.s2-npc')) return;
     const h = [];

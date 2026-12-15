@@ -4,7 +4,7 @@
 //    2. tur: yayında ikili dosyalar (aşağıda); sahneler kök öğeye --sc-<anahtar> olarak yazılır, html.sahneli eklenir.
 //    Yetenek simgesi ailesi inene dek skillIcon siluet çizer.
 // Sahne anahtarları: koru-sancak, koru-ocak, maden, dipsiz-kuyu, yeralti-ocagi, balik-tut, kristal-nobeti, dunya-baskini, minidizi-01…10
-import { r4Url, r4Yukle, r4Var } from './rev04.js'; // REV04 `kisi` paketi: NPC portreleri, yoldaşlar, uzmanlık rozetleri (img/r4/kisi.bin)
+import { r4Url, r4Yukle, r4Var, r4Hazir } from './rev04.js'; // REV04 `kisi` paketi: NPC portreleri, yoldaşlar, uzmanlık rozetleri (img/r4/kisi.bin)
 import { GORSEL } from './ikili-dizin.js'; // 2. tur: G4–G6 ikili dosyalarının dizini (paketle.mjs üretir)
 const root = document.documentElement;
 // 2. tur (docs/fable/PERFORMANS.md): gorsel-png.js (≈4,3 MB base64) yayında ikili dosyalardır (paketle.mjs; baytlar AYNI, dizin
@@ -23,8 +23,13 @@ const M = {
   /** Görsel şimdi gösterilebilir mi (yetenek simgesi ailesi inmediyse indirmeyi başlatır ve false döner). */
   has: k => !!GD[k] || (!!GZ[k] && (!!BLOB[k] || (aileYukle(GZ[k][0]), false))),
   /** Adres (yoksa ya da ailesi inmediyse null; inmediyse indirmeyi başlatır). */
-  url: k => (GD[k] ? tam(GD[k]) : BLOB[k] || (GZ[k] ? (aileYukle(GZ[k][0]), null) : null)),
+  url: k => (k === 'yashka' && r4Url('vahran:yashka')) || (GD[k] ? tam(GD[k]) : BLOB[k] || (GZ[k] ? (aileYukle(GZ[k][0]), null) : null)),
 };
+// Orman ve pazar aynı P031 çizimini kullanır. Tüm kişi ve simge paketlerini
+// yalnız yeni kaynak kapalıysa burada başlat. M.url her çağrıda canlı adresi çözer.
+export async function yashkaGorseli() {
+  return await r4Hazir('vahran:yashka') ? M : gorselYukle();
+}
 /** Verilen yetenek simgelerinin ailelerini indirir (ör. VS ekranı açılırken kahramanın yetenekleri). */
 export const simgeOnYukle = ids => Promise.all([...new Set((ids || []).map(k => GZ[k]?.[0]).filter(Boolean))].map(aileYukle));
 let L = null;
