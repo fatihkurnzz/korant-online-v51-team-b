@@ -95,7 +95,22 @@
  border-bottom:1px solid var(--tint,var(--trim));font:700 max(12px,1.17cqw)/1.1 "Source Serif 4",serif;
  margin:0;padding:.43em .2em;text-align:center;color:#ffe3ad
 }
-.talent-name {font-size:1.06em;flex-wrap:wrap}
+.talent-name {position:relative;font-size:1.06em;flex-wrap:wrap}
+.talent-name::after {
+ content:"";position:absolute;inset:auto auto -1px 0;height:3px;width:var(--progress);
+ background:linear-gradient(90deg,var(--tint),#fff6cc);box-shadow:0 0 6px var(--tint)
+}
+.talent-tree:has(.talent-node[aria-pressed=true]) {
+ border-color:var(--tint);box-shadow:var(--inlay),inset 0 0 18px var(--deep)
+}
+.talent-tree:has(.talent-node[aria-pressed=true]) .talent-name {
+ background:radial-gradient(ellipse at 50% 125%,var(--deep),#120e0bcf 90%);color:#fff2cc
+}
+#page .talents .talent-ls[aria-current=true] {
+ background-image:var(--r-yuva_secili_altin_v10);outline:1px solid #ffe392;box-shadow:0 0 7px #edb64099
+}
+#page .talents .talent-node.learned em {color:#f9ffd9;border-color:#adc980;background:#1b2c1b}
+#page .talents :is(.talent-node,.talent-base):focus-visible {outline:2px solid #fff6d6;outline-offset:-2px}
 .talent-name span {color:var(--tint);font:600 .96em/1 "K11 Sans",sans-serif}
 .talent-name b {display:flex;align-items:center;gap:.42em}
 .talent-name b::before {content:"";width:1.6em;height:1.6em;background:var(--mark) center/contain no-repeat}

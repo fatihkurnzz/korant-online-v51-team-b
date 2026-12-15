@@ -6,7 +6,7 @@ import { S } from './api.js';
 import { svg } from './icons.js';
 import { QUESTS } from '../shared/content.js';
 import { questProgress } from '../shared/calc.js';
-import { weeklyReady, monthlyReady } from '../shared/meta.js';
+import { dailyBonusReady, weeklyReady, monthlyReady } from '../shared/meta.js';
 import { MQ, MQ_CHAPTERS, MQ_BY, mqState, mqProg, mqDone, mqReady, mqNext, mqCanGo, mqMinLevel } from '../shared/anagorev.js';
 
 const ICON = { destan: 'quest', gate: 'battle', party: 'party', anvil: 'forge', mine: 'mine', quests: 'quest', market: 'market', wheel: 'gift', hall: 'crown', meydan: 'arena', clan: 'clan', partyPath: 'trophy', dungeons: 'dungeon' };
@@ -20,8 +20,8 @@ const BAND = { main: ['Ana Görevler', 'Oyunu öğren, yolda ilerle, her adımda
 const V = { sel: null };
 
 const tabsOf = counts => TABS.map(([id, label, small, ic]) => { const n = counts[id] || 0;
-  return { id, label, small: n ? `${n} ödül hazır` : small, pre: `<span class="tico">${svg(ic)}</span>${n ? `<b class="qx-bd">${n}</b>` : ''}` }; });
-const band = id => `<div class="log-band"><b>${BAND[id][0]}</b><span>${BAND[id][1]}</span><button data-a="questLog">Görev Defteri</button></div>`;
+  return { id, label, small: n ? `${n} ödül hazır` : small, pre: `<span class="tico">${svg(ic)}</span>${n ? `<b class="qx-bd">${n}</b>` : ''}` }; }).concat({ id: 'book', label: 'Görev Defteri', openAction: 'questLog', icon: 'quest' });
+const band = id => `<div class="log-band"><b>${BAND[id][0]}</b><span>${BAND[id][1]}</span></div>`;
 
 // Bölümler hikâye sırasındadır. Gerçek önkoşullar görev ayrıntısında gösterilir.
 function node(n) {
@@ -57,7 +57,7 @@ function mainHtml() {
 }
 
 let old = null;
-const counts = () => ({ main: mqReady(S), daily: QUESTS.filter(q => questProgress(S, q) >= q.need && !S.daily.qdone[q.id]).length + (S.daily.gift ? 0 : 1), weekly: weeklyReady(S), monthly: monthlyReady(S) });
+const counts = () => ({ main: mqReady(S), daily: QUESTS.filter(q => questProgress(S, q) >= q.need && !S.daily.qdone[q.id]).length + (S.daily.gift ? 0 : 1) + (dailyBonusReady(S) ? 1 : 0), weekly: weeklyReady(S), monthly: monthlyReady(S) });
 function open(d) {
   const tab = TABS.some(t => t[0] === d?.tab) ? d.tab : 'main';
   if (d?.id && MQ_BY[d.id]) V.sel = d.id; else if (tab === 'main') V.sel = mqNext(S)?.id || null;

@@ -8,7 +8,7 @@ import { ri } from './icons.js';
 import { equippedIds, ownerOf } from '../shared/hero.js';
 import { clsOf, ownIds, mainId } from '../shared/roster.js';
 import { subSection, setSection, gridBadges, cmpLine } from './esya-parts.js';
-import { itemBase, itemName, dustYield, sellPrice } from '../shared/items.js';
+import { itemBase, itemName, dustYield, sellPrice, gradeOf, GRADES } from '../shared/items.js';
 import { CLASSES, BAG_LIMIT } from '../shared/content.js';
 
 // Eşyayı en değerliden en sadeye sıralar (kuşanılı olanlar önce)
@@ -19,7 +19,7 @@ const heroName = id => S.heroes[id]?.name || CLASSES[clsOf(S, id)]?.name || id;
 // fill: ızgarayı bu kadar yuvaya boş kutularla tamamla (çanta sığası) · note: yuvanın altına küçük yazı (ör. toz değeri)
 export function invGrid(items, { act, sel = null, fill = 0, note = null, empty = 'Burada eşya yok.' } = {}) {
   const eq = equippedIds(S), isSel = id => (sel instanceof Set ? sel.has(id) : sel === id);
-  const cells = items.map(x => `<button class="ivc ${isSel(x.id) ? 'sel' : ''} ${eq.has(x.id) ? 'eq' : ''}" data-a="${act}" aria-pressed="${isSel(x.id)}" data-id="${x.id}" title="${esc(itemName(x))}" aria-label="${esc(itemName(x))}">${ico(x)}${eq.has(x.id) ? '<i class="ivq" title="Kuşanılı">E</i>' : ''}${gridBadges(x)}${note ? `<small>${note(x)}</small>` : ''}</button>`);
+  const cells = items.map(x => `<button class="ivc ${isSel(x.id) ? 'sel' : ''} ${eq.has(x.id) ? 'eq' : ''}" style="--grade:${GRADES[gradeOf(x.b,x.g)].color}" data-a="${act}" aria-pressed="${isSel(x.id)}" data-id="${x.id}" title="${esc(itemName(x))}" aria-label="${esc(itemName(x))}${eq.has(x.id) ? ', kuşanılı' : ''}">${ico(x)}${eq.has(x.id) ? '<i class="ivq" title="Kuşanılı">E</i>' : ''}${gridBadges(x)}${note ? `<small>${note(x)}</small>` : ''}</button>`);
   for (let i = items.length; i < fill; i++) cells.push('<span class="ivc nil"></span>');
   return cells.length ? `<div class="ivg">${cells.join('')}</div>` : `<p class="mut">${empty}</p>`;
 }

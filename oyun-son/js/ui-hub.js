@@ -26,7 +26,7 @@ import { ilvTag } from './esya-parts.js';
 import { showChatBar, hideChatBar } from './ui-social.js';
 import { CLASSES, GAME, FACTIONS, CLASS_KEYS, UNLOCK, ENERGY, QUESTS, PREMIUM, xpNeed, BAG_LIMIT, FACTION_BONUS, WAR_BONUS, bonusLines, warBonusLine } from '../shared/content.js';
 import { partyUnits, partyPower, statPointsFree, skillPointsFree, itemLevel, equippedIds, ownerOf, itemOf } from '../shared/hero.js';
-import { itemBase, SLOT_KEYS, SLOTS, itemName } from '../shared/items.js';
+import { itemBase, SLOT_KEYS, SLOTS, itemName, gradeOf, GRADES } from '../shared/items.js';
 import { partyIds, clsOf, mainId } from '../shared/roster.js';
 import { sprUrl, sprBox } from './karakter-png.js'; // B3: profilde boyalı tam boy portre
 import { mineStock, mineRate, questProgress, stageOpen } from '../shared/calc.js';
@@ -819,8 +819,22 @@ ACT.profile = () => {
 // R005 • Oyuncunun canlı kaydı. Dev araçları yine yalnız devUI ile açılır.
 const profileOld = ACT.profile;
 ACT.profile = () => P23() ? realmProfile() : profileOld();
+// Dokunmatik ekranda da gerçek eşya adını ve yükseltmesini oku.
+function showProfileItem(panel, button) {
+  const old = panel.querySelector('[data-a="profileItem"][aria-pressed=true]');
+  old?.setAttribute('aria-pressed','false');
+  const info = panel.querySelector('.ledger-item');
+  info.hidden = !button || old === button;
+  info.textContent = info.hidden ? '' : button.title;
+  if (!info.hidden) {
+    button.setAttribute('aria-pressed','true');
+    info.style.setProperty('--grade',button.style.getPropertyValue('--grade'));
+  }
+}
+ACT.profileItem = (_, button) => showProfileItem(button.closest('.ledger'), button);
 ACT.profilePage = (_, button) => {
   const panel = button.closest('.ledger');
+  showProfileItem(panel);
   const second = button.getAttribute('aria-pressed') !== 'true';
   panel.querySelectorAll('.ledger-kit').forEach((row,i) => { row.hidden = i !== Number(second); });
   button.setAttribute('aria-pressed', String(second));
@@ -843,8 +857,10 @@ function realmProfile() {
   const all = ACH.reduce((a,A) => a + A.tiers.length, 0);
   const slot = key => {
     const it = eq[key] != null ? itemOf(S, eq[key]) : null;
-    return `<div title="${esc(it ? itemName(it) : SLOTS[key])}">${it ? ico(it) : slotIco(key)}
-      <span>${SLOTS[key]}</span></div>`;
+    if (!it) return `<div>${slotIco(key)}<span>${SLOTS[key]}</span></div>`;
+    const name = esc(itemName(it)), grade = GRADES[gradeOf(it.b, it.g)];
+    return `<button data-a="profileItem" title="${name}" aria-label="${SLOTS[key]} · ${name}" aria-pressed="false"
+      style="--grade:${grade.color}">${ico(it)}<span>${SLOTS[key]}</span></button>`;
   };
   showModal(`<header>
       <button data-a="closeModal"><i aria-hidden="true">‹</i><span>Geri</span></button>
@@ -869,6 +885,7 @@ function realmProfile() {
           </div>
           <div class="ledger-kit">${SLOT_KEYS.slice(0,8).map(slot).join('')}</div>
           <div class="ledger-kit" hidden>${SLOT_KEYS.slice(8).map(slot).join('')}</div>
+          <div class="ledger-item" role="status" hidden></div>
           <h3>Kariyer</h3>
           <div class="ledger-stats">
             ${tile('Savaş Gücü',fmt(partyPower(S)))}${tile('Zafer',fmt(st.wins))}

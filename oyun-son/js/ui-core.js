@@ -408,9 +408,12 @@ export function redraw() {
   const grid = page.querySelector('.ward-grid');
   const gridY = grid?.scrollTop, filterKey = () => page.querySelector('.ward-filters .on')?.textContent;
   const oldKey = filterKey();
+  const questY = page.querySelector('.period-list')?.scrollTop;
   // Canlı Oba Avı yenilenirken ve satın alırken açık sütunun konumunu koru.
   const clanScroll = new Map([...page.querySelectorAll('.clan-pane, .p25c-sr[data-view]')].map(el => [el.dataset.view, el.scrollTop]));
   page.innerHTML = W.render(W.tab);
+  // Ödül alındıktan sonra liste başına atlama. Sekme geçişleri drawWin ile ayrıdır.
+  if (questY) page.querySelector('.period-list')?.scrollTo(0, questY);
   if (clanScroll.size) for (const el of page.querySelectorAll('.clan-pane, .p25c-sr[data-view]')) el.scrollTop = clanScroll.get(el.dataset.view) || 0;
   if (ward && page.querySelector('.ward-left')) ACT.wardPanel();
   const stats = page.querySelector('.ward-stats'), filters = page.querySelector('.ward-filters');

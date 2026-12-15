@@ -94,7 +94,7 @@
  html #game #modal>.ledger :is(.ledger-kit,.ledger-stats)>div,html #game #modal>.ledger .ledger-info {
   background:linear-gradient(140deg,var(--face),var(--shade));border:var(--line) solid var(--edge);border-radius:var(--curve);box-shadow:var(--rim)
  }
- html #game #modal>.ledger .ledger-kit>div {
+ html #game #modal>.ledger .ledger-kit>:is(div,button) {
   display:flex;gap:.46em;align-items:center;justify-content:center;
   padding:.3em;font-size:var(--txt);font-weight:600;overflow-wrap:anywhere;text-align:center
  }
@@ -129,7 +129,7 @@
   html #game #modal>.ledger article {gap:1.5cqh}
   html #game #modal>.ledger .ledger-flow>h3 {margin:2cqh 0 1cqh!important}
   html #game #modal>.ledger .ledger-info {margin-top:2cqh;padding:1em}
-  html #game #modal>.ledger .ledger-kit>div {gap:.3em;font-size:var(--help)}
+  html #game #modal>.ledger .ledger-kit>:is(div,button) {gap:.3em;font-size:var(--help)}
   html #game #modal>.ledger .ledger-stage button[data-a=avatarPick] {bottom:0;left:0}
   html #game #modal>.ledger header h2 b::before {content:"· "}
   html #game #modal>.ledger .ledger-flow {padding-right:4px}
@@ -147,7 +147,6 @@
   html #game #modal>.ledger .ledger-stats {margin-top:1.6cqh}
   html #game #modal>.ledger .ledger-stats>* {min-height:54px!important}
   html #game #modal>.ledger .ledger-stats small {letter-spacing:-.2px;line-height:1.06}
-  html #game #modal>.ledger .ledger-kit:not([hidden]) {grid-template-rows:repeat(2,40px)}
   html #game #modal>.ledger .ledger-info {margin-top:4cqh}
  }
  @media(prefers-reduced-motion:no-preference) {
@@ -170,5 +169,13 @@
  html #game #modal>.ledger .ledger-stats>div {
   background:linear-gradient(180deg,var(--light),transparent 58%),linear-gradient(140deg,var(--face),var(--shade))
  }
- html #game #modal>.ledger .ledger-kit>div:has(img) {border-color:#ba9b69;background:linear-gradient(100deg,var(--light),var(--shade) 74%)}
+ html #game #modal>.ledger .ledger-kit>button[data-a=profileItem] {
+  padding:2px!important;font-size:var(--help)!important;border-color:var(--grade)!important;
+  background:linear-gradient(105deg,var(--light),var(--shade) 80%)!important
+ }
+ html #game #modal>.ledger .ledger-kit>button[aria-pressed=true] {outline:2px solid #ffe094;outline-offset:-3px}
+ html #game #modal>.ledger .ledger-item:not([hidden]) {
+  font-size:var(--txt);color:#fff2d6;background:linear-gradient(90deg,var(--shade),var(--face),var(--shade));
+  border-inline:3px solid var(--grade);text-align:center;padding:.4em;margin-top:.4em;overflow-wrap:anywhere
+ }
 }

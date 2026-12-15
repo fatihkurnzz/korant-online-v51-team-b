@@ -1,6 +1,6 @@
 /* R025 · Görev defteri, bölüm ağacı ve dönem ödülleri */
 @layer astra {
- #game #win.full:has(.log-page) .wbody>.tabs {grid-template-columns:repeat(4,minmax(0,1fr))!important;width:78%!important}
+ #game #win.full:has(.log-page) .wbody>.tabs {grid-template-columns:repeat(5,minmax(0,1fr))!important;width:90%!important}
  #game #win.full:has(.log-page) .wbody>.tabs button {gap:.32em!important}
  #game #win.full:has(.log-page) .wbody>.tabs .qx-bd {font:700 .92em Georgia,serif!important;background:#a24427!important;border-radius:50%;padding:.1em .35em;color:white!important}
  #game #win.full[data-scr=taskLog]:not(.icm-kapali) .wbody:has(#page) {grid-template-rows:minmax(0,1fr)!important}
@@ -15,7 +15,7 @@
  }
  #game #win.full #page .log-band {display:flex;align-items:center;gap:1em;color:#e7d0a9}
  #game #win.full #page .log-band>b {font:700 1.1em Cinzel,serif;color:#fad282}
- #game #win.full #page .log-band button,#game #win.full #page .period-chest {
+ #game #win.full #page .period-chest {
   display:flex;gap:.4em;align-items:center;justify-content:center;min-height:var(--act);margin-left:auto;
   font:700 1em Georgia,serif;color:#fbe5b9;border:var(--edge);border-radius:5px;background:linear-gradient(#2a3546,#141d2a);padding:0 1.3em
  }
@@ -35,7 +35,7 @@
  }
  #game #win.full #page .log-chapter:nth-child(3n+2) h4 {background:linear-gradient(#622927,#2a1218)}
  #game #win.full #page .log-chapter:nth-child(3n) h4 {background:linear-gradient(#384534,#171d16)}
- #game #win.full #page .log-chapter h4 small {font-size:max(10px,.85em);color:#f1e7cd}
+ #game #win.full #page .log-chapter h4 small {font-size:max(11px,.85em);color:#f1e7cd}
  #game #win.full #page .log-chapter h4 strong {font-size:.9em;color:#e6d9b7}
  #game #win.full #page .log-node {
   position:relative;min-width:44px;min-height:44px;display:grid;justify-items:center;gap:.4em;background:none;border:0;
@@ -47,7 +47,7 @@
   box-shadow:0 0 0 2px #24170f,0 0 0 3px #7d6440,inset 0 0 0 2px #30200c
  }
  #game #win.full #page .log-node svg {width:65%;height:65%;fill:currentColor}
- #game #win.full #page .log-node b {font-size:max(10px,.91em);min-height:2.2em;text-shadow:1px 1px 3px #000}
+ #game #win.full #page .log-node b {font-size:max(11px,.91em);min-height:2.2em;text-shadow:1px 1px 3px #000}
  #game #win.full #page .log-node i {display:grid;place-items:center;position:absolute;bottom:-.2em;right:-.35em;min-width:1.6em;height:1.6em;background:#202532;border:1px solid #b89a62;border-radius:50%;font:700 .86em Georgia,serif;color:#ffdb94}
  #game #win.full #page .log-node.locked {color:#d4c8b6}
  #game #win.full #page .log-node.locked>span {background:radial-gradient(#60616d,#191e29)}
@@ -84,10 +84,30 @@
  #game #win.full #page .period-row.ready .btn,#game #win.full #page .period-chest:not(:disabled) {background:linear-gradient(#2c8552,#174732)!important;border-color:#83cd9c!important}
  #game #win.full #page .period-row.done {color:#c6c4b7;border-color:#4b614d}
  #game #win.full #page .period-summary {display:grid;grid-template-columns:1.3fr minmax(0,1fr) 20%;gap:1%;align-items:center;border:var(--edge);border-radius:6px;background:linear-gradient(#302417,#100c08);padding:var(--g) 1.5%;color:#ffda86}
- #game #win.full #page .period-summary>div:first-child>span {display:block;color:#f1dcc0;font-size:max(10px,.85em)}
+ #game #win.full #page .period-summary>div:first-child>span {display:block;color:#f1dcc0;font-size:max(11px,.85em)}
  #game #win.full #page .period-prizes {display:flex;align-items:center;justify-content:end;flex-wrap:wrap;gap:.5em;font-size:max(11px,.95em)}
  #game #win.full #page .period-chest {background:linear-gradient(#bd7f27,#754516);color:#fff3c7;width:100%;padding:0 .3em}
- #game #win.full #page .period-chest svg {width:2em;max-height:2em}
+ #game #win.full #page .period-art {
+  flex:none;width:2.35em;aspect-ratio:1;filter:drop-shadow(0 2px 2px #100802a0);
+  background:var(--v13-odul-sandigi-kapali,var(--p25b-onl_altin)) center/contain no-repeat
+ }
+ #game #win.full #page .period-art.opened {background-image:var(--v13-odul-sandigi-acik,var(--p25b-onl_altin))}
+ html[data-faction=ocak] #game #win.full #page .period-art:not(.opened) {background-image:var(--v15-odul-sandigi-kademe4,var(--v13-odul-sandigi-kapali))}
+ html[data-faction=ocak] #game #win.full #page .period-art.opened {background-image:var(--v15-odul-sandigi-acik,var(--v13-odul-sandigi-acik))}
+ #game #win.full #page .period-art.opened {filter:saturate(.52)}
+ #game #win.full #page .period-row:not(.gift) .period-count {
+  font-variant-numeric:tabular-nums;display:block;min-width:0;overflow-wrap:anywhere
+ }
+ #game #win.full #page .period-row:not(.gift) .period-count::after,
+ #game #win.full #page .period-summary>div:first-child::after {
+  content:"";display:block;width:88%;height:3px;margin-top:.3em;border-radius:2px;
+  background:linear-gradient(to right,currentColor var(--filled),#06070a var(--filled));box-shadow:0 1px #fce3a82e
+ }
+ #game #win.full #page .period-row.done .period-count,#game #win.full #page .period-got {color:#accbb5}
+ #game #win.full #page .period-row.ready {box-shadow:inset 0 0 0 1px #1a372c,inset 3px 0 #91e8aa}
+ #game #win.full #page .period-summary.ready {border-color:#e6b668;box-shadow:inset 0 0 12px #f4ba4c36}
+ #game #win.full #page .period-board .period-label small {font-size:max(11px,.9em)}
+ #game #win.full #page .period-board button:focus-visible {outline:2px solid #ffeaab;outline-offset:-3px}
  #game #win.full #page .log-index.social-room {grid-template:repeat(2,minmax(0,1fr))/1fr 1fr;gap:var(--g)}
  #game #win.full #page .log-section {background:#10151e;border:var(--edge);border-radius:5px;padding:0 var(--g)}
  #game #win.full #page .log-section h3 {position:sticky;top:0;z-index:1;background:#171f2d;color:#ffda8a;margin:0;padding:.5em}
@@ -103,12 +123,13 @@
   #game #win.full #page .log-layout {grid-template-columns:1.8fr 1fr;gap:1%}
   #game #win.full #page .log-detail {padding:8px;gap:.32em}
   #game #win.full #page .log-detail h3 {font-size:1.12em!important}
-  #game #win.full #page .log-band {font-size:11px;gap:.5em}
-  #game #win.full #page .log-band span {display:none}
-  #game #win.full #page .log-band button {min-height:44px}
+  #game #win.full:has(.log-page) .wbody>.tabs {width:97%!important}
+  #game #win.full:has(.log-page) .wbody>.tabs button {white-space:normal!important;padding-inline:2px!important}
+  #game #win.full #page .social-room.log-page {grid-template-rows:minmax(0,1fr)}
+  #game #win.full #page .log-band {display:none}
   #game #win.full #page .period-summary {padding:2px 1%}
   #game #win.full #page .period-prizes {gap:.3em}
-  #game #win.full #page .period-chest svg {max-width:1.55em}
+  #game #win.full #page .period-art {width:1.95em}
   #game #win.full #page .period-count .med {display:none}
   #game #win.full #page .log-section h3 {font-size:1em}
  }
@@ -127,7 +148,7 @@
  #game #win.full #page .period-chest:disabled {background:linear-gradient(#70552d,#382b18);color:#f3dbb0;opacity:1;cursor:default}
  #game #win.full #page .period-action .btn.blue {background:linear-gradient(#383638,#201e22)!important}
  #game #win.full #page .log-section h3 {display:flex;flex-wrap:wrap;gap:.25em .75em;align-items:baseline;text-transform:none!important;font:700 1.1em Georgia,serif!important}
- #game #win.full #page .log-section h3 small {margin:0;font:400 max(10px,.85em) Georgia,serif!important}
+ #game #win.full #page .log-section h3 small {margin:0;font:400 max(11px,.85em) Georgia,serif!important}
  @media (min-height:620px) {
   #game #win.full #page .log-detail {font-size:1.13em;gap:1.1em}
   #game #win.full #page .log-detail h3 {font-size:1.48em!important}

@@ -68,11 +68,11 @@ function treeCol(t, ctx) {
   const buttons = list.map((skill,i) => {
     const [x,y] = wide.coordinates[i], [u,v] = narrow.coordinates[i];
     return `<button class="talent-node${lit(i) ? ' learned' : ''}${ctx.own && ctx.h.act.includes(skill.id) ? ' slotted' : ''}"
-      data-a="ytSel" data-id="${skill.id}" aria-pressed="${skill.id === YV.sel}" aria-label="${esc(skill.name)}" title="${esc(skill.name)}"
+      data-a="ytSel" data-id="${skill.id}" aria-pressed="${skill.id === YV.sel}" aria-label="${esc(skill.name)}, ${skill.req} puan${ctx.own && ctx.h.act.includes(skill.id) ? ', düzende' : ''}" title="${esc(skill.name)}"
       style="--x:${x}%;--y:${y}%;--u:${u}%;--v:${v}%">${ico(skill)}<em>${skill.req}</em></button>`;
   }).join('');
   return `<section class="talent-tree" data-tree="${t.key}" data-school="${panoOf(ctx.cls,t.key)}">
-    <div class="talent-name"><b>${esc(t.name)}</b>${ctx.own ? `<span>${pts} / ${TREE_MAX}</span>` : ''}</div>
+    <div class="talent-name" style="--progress:${100 * pts / TREE_MAX}%"><b>${esc(t.name)}</b>${ctx.own ? `<span>${pts} / ${TREE_MAX}</span>` : ''}</div>
     <div class="talent-scroll"><div class="talent-graph" style="--rows:${wide.rows};--narrow:${narrow.rows}">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${wide.edges}</svg>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${narrow.edges}</svg>${buttons}
@@ -99,13 +99,19 @@ function detail(ctx) {
     <div class="talent-kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="talent-desc">${esc(describe(S2))}</p>${btn}${ptRow}</div>`;
 }
 
-export function ytView(hid) {
+function talentContext(hid) {
   const myCls = clsOf(S, hid), cls = YV.cls && CLASSES[YV.cls] ? YV.cls : myCls, own = cls === myCls, h = S.heroes[hid];
   const ctx = { cls, own, h, open: own ? unlockedSkills(S, hid) : [], free: own ? skillPointsFree(S, hid) : 0, trees: own ? specTrees(cls, S.lvl >= PATH.level ? pathOf(h) : null) : treeOf(cls).map(t => t.key) };
+  return { myCls, ...ctx };
+}
+
+export function ytView(hid) {
+  const ctx = talentContext(hid);
+  const {myCls,cls,own,h} = ctx;
   if (!SKILLS[YV.sel] || (SKILLS[YV.sel].cls && SKILLS[YV.sel].cls !== cls)) YV.sel = (own && h.act[0]) || treeSkills(treeOf(cls)[0].key)[0]?.id || null;
   const classes = Object.keys(CLASSES).map(k => `<button data-a="ytCls" data-id="${k}" aria-pressed="${k === cls}"><b>${esc(CLASSES[k].name)}</b><span>${k === myCls ? `Sv. ${S.lvl}` : 'Önizleme'}</span></button>`).join('');
   const basics = classSkills(cls).filter(s => s.lvl && !s.hidden).map(s => `<button class="talent-base${own && ctx.open.includes(s.id) ? ' learned' : ''}" data-a="ytSel" data-id="${s.id}" aria-label="${esc(s.name)}" aria-pressed="${s.id === YV.sel}" title="${esc(s.name)} · Sv. ${s.lvl}">${ico(s)}<em>${s.lvl}</em></button>`).join('');
-  const slot = id => { const s = SKILLS[id]; return `<span class="talent-ls ${s ? '' : 'nil'}" title="${s ? esc(s.name) : 'Boş'}">${s ? ico(s) : ''}</span>`; };
+  const slot = id => { const s = SKILLS[id]; return `<span data-skill="${s?.id || ''}" aria-current="${!!s && s.id === YV.sel}" class="talent-ls ${s ? '' : 'nil'}" title="${s ? esc(s.name) : 'Boş'}">${s ? ico(s) : ''}</span>`; };
   const bar = own ? `<div class="talent-bar"><span class="talent-pts">${ri('star')}Yetenek Puanı: <b class="${ctx.free ? 'on' : ''}">${ctx.free}</b></span>
       <span class="talent-load"><small>Savaş düzeni</small>${slot(BASIC[cls])}${Array.from({ length: LOADOUT_ACTIVES }, (_, i) => slot(h.act[i])).join('')}</span>
       <button class="talent-bb ${h.mact ? '' : 'on'}" data-a="ytAuto" data-hid="${hid}" title="${h.mact ? 'Düzeni önerilene göre kur; yeni yetenekler açıldıkça kendiliğinden yenilenir' : 'Düzen kendiliğinden yenileniyor; bir yeteneği elle eklersen ya da çıkarırsan durur'}">${ri('buff')}${h.mact ? 'Önerilen düzen' : 'Otomatik düzen'}</button><button class="talent-bb" data-a="skv" data-id="path">${ri('star')}Uzmanlık yolu</button><button class="talent-bb" data-a="skillReset">${ri('list')}Sıfırla</button></div>`
@@ -114,7 +120,7 @@ export function ytView(hid) {
   const [ct, st] = own && ctx.trees.length > 1 ? ctx.trees : [], weakSpec = st && (h.tree[st] || 0) < Math.min(TREE_MAX, (h.tree[ct] || 0)) && (h.tree[st] || 0) < 40;
   const note = own && S.lvl < SKILL_POINTS_FROM_LEVEL ? `<div class="talent-note">${ri('lock')} Ağaçlara puan ${SKILL_POINTS_FROM_LEVEL}. seviyede başlar.</div>`
     : weakSpec ? `<div class="talent-note">${ri('star')} Öneri: puanları önce ${esc(TREES[st]?.name || st)} ağacına ver; uzmanlığının vuran yetenekleri orada açılır.</div>` : '';
-  return `<div class="talents" data-cls="${cls}">
+  return `<div class="talents" data-hid="${esc(hid)}" data-cls="${cls}">
     <div class="talent-tools">${classes}<div class="talent-basics">${basics}</div></div>
     <div class="talent-center">${note}<div class="talent-branches">${treeOf(cls).slice().sort((a,b) => {
       const order = ['savunma','saldiri','savas-ruhu'];
@@ -124,15 +130,16 @@ export function ytView(hid) {
   </div>`;
 }
 ACT.ytAuto = async d => { const r = await doAct('loadout.auto', { hero: d.hid }); if (r) toast('Savaş düzeni önerilene göre kuruldu.'); };
-ACT.ytSel = d => {
-  const root = document.querySelector('.talents');
-  if (!root) return;
-  const scroll = ['.talent-scroll','.talent-tools','.talent-branches','.talent-basics','.talent-bar'];
-  const saved = scroll.map(q => [...root.querySelectorAll(q)].map(el => [el.scrollLeft,el.scrollTop]));
+// Düğümleri yerinde tut. Bir ayrıntı seçimi kaydırmayı ve odağı değiştirmemeli.
+ACT.ytSel = (d, button) => {
+  const root = button.closest('.talents'), hid = root?.dataset.hid;
+  if (!S.heroes[hid] || !SKILLS[d.id] || d.id === YV.sel) return;
+  const ctx = talentContext(hid);
+  if (ctx.cls !== root.dataset.cls) return redraw();
   YV.sel = d.id;
-  redraw();
-  scroll.forEach((q,i) => document.querySelectorAll('.talents '+q).forEach((el,j) => {
-    if (saved[i][j]) el.scrollTo(...saved[i][j]);
-  }));
+  root.querySelector('[data-a="ytSel"][aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', 'true');
+  for (const slot of root.querySelectorAll('.talent-ls')) slot.setAttribute('aria-current', String(slot.dataset.skill === d.id));
+  root.querySelector('.talent-detail').outerHTML = detail(ctx);
 };
 ACT.ytCls = d => { YV.cls = d.id; YV.sel = null; redraw(); };

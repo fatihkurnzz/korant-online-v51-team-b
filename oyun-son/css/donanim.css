@@ -341,3 +341,16 @@
  }
  html body #game #win.full #page :is(.wardrobe,.satchel) .ivg>.ivc {content-visibility:auto}
 }
+@layer astra {
+ /* Aynı eşya tüm ızgaralarda aynı nadirlik rengini taşır. */
+ html body #game #win.full #page :is(.wardrobe,.satchel,.salvage,.trade-house,.smith) .ivg>button.ivc:not(.sel) {
+  box-shadow:inset 0 0 0 1px #20150c,inset 0 0 0 2px var(--grade),inset 0 -6px 9px #020102ad!important
+ }
+ html body #game #win.full #page .ivg>button.ivc.sel {
+  outline:2px solid #ffdf83!important;outline-offset:-2px;
+  box-shadow:inset 0 0 0 3px #71491d,inset 0 0 14px #ffd78480,0 0 5px #e9ad4980!important
+ }
+ html body #game #win.full #page .ivg>button.ivc:focus-visible {
+  outline:2px solid #fff9d2!important;outline-offset:-4px
+ }
+}
