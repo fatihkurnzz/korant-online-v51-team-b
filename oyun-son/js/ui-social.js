@@ -29,8 +29,8 @@ const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" aria-
 // ---------- Ana üsteki sohbet şeridi: son mesajlar + yazma kutusu; dokununca tam ekran ----------
 const bar = $('#chatbar');
 let barTimer = null, barKey = '';
-bar.innerHTML = `<div class="cb-tabs">${[['g', 'Genel'], ['f', 'Irk'], ['c', 'Klan'], ['p', 'Özel']].map(([t, n]) => `<button data-a="cbTab" data-tab="${t}" aria-pressed="${t === 'g'}" class="${t === 'g' ? 'on' : ''}">${n}</button>`).join('')}</div><div class="cb-msgs" data-a="cbFull"><div class="mut">Sohbet yükleniyor…</div></div>
-  <div class="cb-in"><input type="text" id="cbtext" maxlength="${CHAT.max}" placeholder="Genel sohbete yaz…" autocomplete="off" data-enter="cbSend"><button class="cb-b cb-emo" data-a="emoOpen" data-for="cbtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="cb-b" data-a="cbSend" title="Gönder" aria-label="Gönder">${svg('send')}</button></div>
+bar.innerHTML = `<div class="cb-tabs">${[['g', 'Genel'], ['f', 'Irk'], ['c', 'Klan'], ['p', 'Özel']].map(([t, n]) => `<button data-a="cbTab" data-tab="${t}" aria-pressed="${t === 'g'}" class="${t === 'g' ? 'on' : ''}">${n}</button>`).join('')}</div><div class="cb-msgs" data-a="cbFull" role="button" tabindex="0" aria-label="Genel sohbeti aç"><div class="mut">Sohbet yükleniyor…</div></div>
+  <div class="cb-in"><input type="text" id="cbtext" aria-label="Genel sohbete yaz" maxlength="${CHAT.max}" placeholder="Genel sohbete yaz…" autocomplete="off" data-enter="cbSend"><button class="cb-b cb-emo" data-a="emoOpen" data-for="cbtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="cb-b" data-a="cbSend" title="Gönder" aria-label="Gönder">${svg('send')}</button></div>
   <button class="cb-b cb-exp cb-min" aria-expanded="true" data-a="chatMini" title="Sohbeti küçült" aria-label="Sohbeti küçült"><b class="cb-x">✕</b><b class="cb-p">+</b><span class="badge" id="cbunread" hidden></span></button>`;
 // 19 Kas (kullanıcı): büyütme simgesi yerine kapatma işareti; basınca sohbet görev izleyicisi gibi tek satıra küçülür (dd_chatmini)
 const MINI_KEY = 'dd_chatmini';
@@ -41,7 +41,14 @@ ACT.chatMini = () => { const on = !bar.classList.contains('mini'); setMini(on); 
 let barTab = 'g';
 const BAR_PH = { g: 'Genel sohbete yaz…', f: 'Irkına yaz…', c: 'Klanına yaz…', p: 'Özel mesaj için dokun…' };
 const channelLabel = { g: 'Genel', f: 'Irk', c: 'Klan', p: 'Özel' };
-const cl = m => `<div class="cl"><span class="cb-channel">[${channelLabel[barTab]}]</span> <b style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${esc(m.name)}:</b> ${esc(m.text)}</div>`;
+const channelBox = bar.querySelector('.cb-msgs');
+channelBox.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+    e.preventDefault();
+    channelBox.click();
+  }
+});
+const cl = m => `<div class="cl" data-channel="${barTab}"><span class="cb-channel">[${channelLabel[barTab]}]</span> <b style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${esc(m.name)}:</b> ${esc(m.text)}</div>`;
 ACT.cbTab = d => {
   barTab = ['g', 'f', 'c', 'p'].includes(d.tab) ? d.tab : 'g'; barKey = '';
   bar.querySelectorAll('.cb-tabs button').forEach(b => {
@@ -49,7 +56,9 @@ ACT.cbTab = d => {
     b.classList.toggle('on',active);
     b.setAttribute('aria-pressed',String(active));
   });
-  const i = $('#cbtext'); if (i) i.placeholder = BAR_PH[barTab];
+  const i = $('#cbtext');
+  if (i) { i.placeholder = BAR_PH[barTab]; i.setAttribute('aria-label', BAR_PH[barTab].replace('…', '')); }
+  channelBox.setAttribute('aria-label', channelLabel[barTab] + ' sohbeti aç');
   if (bar.classList.contains('mini')) setMini(false);
   bar.querySelector('.cb-msgs').innerHTML = '<div class="mut">Yükleniyor…</div>';
   peek();
@@ -61,7 +70,8 @@ async function peekTab(tab) {
   if (tab === 'p') {
     const r = await run('chat.convs').catch(() => null); if (!r || barTab !== 'p') return;
     const key = 'p' + JSON.stringify(r.convs.map(c => [c.id, c.last, c.unread])); if (key === barKey) return; barKey = key;
-    box.innerHTML = r.convs.slice(0, 5).map(c => `<div class="cl"><span class="cb-channel">[Özel]</span> <b style="color:${FACTIONS[c.faction]?.color || '#ccc'}">${esc(c.name)}:</b> ${esc(c.last || '')}</div>`).join('') || '<div class="mut">Özel mesajın yok.</div>';
+    // Sunucu en yeniyi önce yollar. Şerit daraldıkça son satır kalır.
+    box.innerHTML = r.convs.slice(0, 5).reverse().map(c => `<div class="cl" data-channel="p"><span class="cb-channel">[Özel]</span> <b style="color:${FACTIONS[c.faction]?.color || '#ccc'}">${esc(c.name)}:</b> ${esc(c.last || '')}</div>`).join('') || '<div class="mut">Özel mesajın yok.</div>';
     return;
   }
   const r = await run('chat.list', { ch: tab }).catch(() => null); if (!r || barTab !== tab) return;

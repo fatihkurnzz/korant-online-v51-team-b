@@ -64,11 +64,19 @@
   html.k11 #chatbar .cb-tabs button.on {color:#fffaf0!important;text-decoration:none}
   html.k11 #chatbar .cb-msgs {padding-top:1%!important;text-align:left!important}
   html.k11 #chatbar .cb-msgs {justify-content:start!important}
-  html.k11 #chatbar .cb-channel {color:#dac9ae!important}
+  html.k11 #chatbar .cb-channel {color:#fff5dc!important}
+  html.k11 #chatbar .cl[data-channel=f] .cb-channel {color:#9fd8ff!important}
+  html.k11 #chatbar .cl[data-channel=c] .cb-channel {color:#a8dfa1!important}
+  html.k11 #chatbar .cl[data-channel=p] .cb-channel {color:#dcbaff!important}
   html.k11 #game #chatbar .cb-msgs .cl b {font-weight:500!important;color:#f2e4cc!important}
   html.k11 #chatbar .cb-msgs .cl {text-align:left!important}
   html.k11 #game #chatbar .cb-msgs>* {text-align:left!important;font:400 max(11px,3.57cqw)/1.22 Arial,sans-serif!important}
-  html.k11 #chatbar .cb-in {bottom:2.4%!important}
+  html.k11 #chatbar .cb-in {bottom:1.6%!important}
+  html.k11 #game #chatbar .cb-tabs button[aria-pressed=true] {
+   color:#fff7e5!important;
+   background:linear-gradient(180deg,#e5c58418,transparent 60%,#f0c47d14)!important;
+   box-shadow:inset 0 2px #d1b88077!important
+  }
   html.k11 #chatbar #cbtext {box-shadow:none!important;border:none!important}
   html.k11 #game #chatbar .cb-msgs .mut {font-weight:400!important;color:#e6ddc8!important}
   html.k11 #chatbar .cb-in {background:transparent!important;flex-direction:row-reverse}
@@ -511,16 +519,22 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
   font:inherit!important;letter-spacing:inherit!important;text-shadow:inherit!important
  }
  html.k11 #game #chatbar .cb-msgs>.cl b {font-weight:600!important;color:#f4e5ca!important}
+ html.k11 #game #chatbar .cb-msgs:focus-visible {outline:2px solid #edce88!important;outline-offset:-2px!important}
  @container chat (width >= 560px) {
   html.k11 #game #chatbar .cb-msgs {
-   background:linear-gradient(90deg,#0303046b,transparent)!important;
-   padding-top:1.1%!important
+   background:linear-gradient(90deg,#03030475,#04030355 65%,transparent)!important;
+   padding-top:1.1%!important;inset-inline:3% 6%!important
   }
   html.k11 #game #chatbar .cb-msgs>.cl {
    font:400 3.76cqw/1.22 Arial,sans-serif!important;
+   -webkit-text-stroke:0!important;
+   min-height:0!important;height:auto!important;
    color:#fffaf2!important;text-shadow:0 1px 2px #000!important
   }
   html.k11 #game #chatbar .cb-msgs>.cl b {font-weight:500!important;color:inherit!important}
+  html.k11 #game #chatbar .cb-msgs>.cl :is(b,.cb-channel) {-webkit-text-stroke:0!important}
+  html.k11 #game #chatbar .cb-tabs button {background-color:transparent!important}
+  html.k11 #game #chatbar #cbtext {font:400 3.34cqw/1.14 Arial,sans-serif!important}
   html.k11 #game #chatbar #cbtext:focus-visible {outline:1px solid #e6c075!important;outline-offset:-3px!important}
  }
 }
