@@ -521,6 +521,7 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
    color:#fffaf2!important;text-shadow:0 1px 2px #000!important
   }
   html.k11 #game #chatbar .cb-msgs>.cl b {font-weight:500!important;color:inherit!important}
+  html.k11 #game #chatbar #cbtext:focus-visible {outline:1px solid #e6c075!important;outline-offset:-3px!important}
  }
 }
 
@@ -564,7 +565,18 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  width:min(12%,.53cqw);background:linear-gradient(90deg,transparent,#fff2ae);box-shadow:.12cqw 0 .36cqw #ffdb7f
 }
 @container realm (width >= 1910px) and (height > 580px) {
+ /* Portre kulakları çerçeve dışına taşmasın. Öndeki metal halka gerçek HUD çizimidir. */
+ #hud .realm .r-identity::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--r-karakter_karti) center/100% 100% no-repeat;clip-path:inset(0 67% 16% 0)
+ }
+ #hud .realm[data-irk=ocak] .r-identity::after {height:125%;clip-path:inset(0 68% 36% 0)}
+ #hud .realm .r-identity .r-face {box-shadow:none;left:3.55%;top:8.25%;height:73%;width:27.25%;border-radius:0}
+ #hud .realm[data-irk=ocak] .r-identity .r-face {left:5.5%;top:14%;width:24.7%;height:62%;border-radius:50%}
+ #hud .realm[data-irk=sancak] .r-identity .r-face.warrior-f img.v15por {transform-origin:66% 8%}
  #hud .realm .r-identity strong {top:10.4%;font-size:1.29cqw;max-width:41%}
+ #hud .realm .r-exp {left:10.55%;top:86.2%;width:85.5%;height:5.8%}
+ #hud .realm[data-irk=ocak] .r-exp {left:43.5%;top:71.13%;height:4.3%;width:50.6%}
  #hud .realm[data-irk=ocak] .r-profile .r-identity strong {top:16.9%;font-size:1.16cqw}
 }
 @container realm (max-width:1909px) or (max-height:580px) {
