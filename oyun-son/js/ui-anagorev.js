@@ -35,11 +35,12 @@ function node(n) {
 }
 function detail() {
   const n = MQ_BY[V.sel] || mqNext(S) || MQ.at(-1), st = mqState(S, n), pr = mqProg(S, n), ch = MQ_CHAPTERS[n.ch - 1];
-  const pre = n.pre.filter(x => !mqDone(S)[x]).map(x => MQ_BY[x].ad);
+  const pre = n.pre.filter(x => !mqDone(S)[x]).map(id =>
+    `<button class="mq-before" data-a="mqSel" data-id="${id}" aria-label="${esc(MQ_BY[id].ad)} görevini göster">${esc(MQ_BY[id].ad)} <span aria-hidden="true">›</span></button>`);
   const act = st === 'done' ? '<span class="mq-got">Alındı</span>' : st === 'ready' ? `<button class="btn green" data-a="mqClaim" data-id="${n.id}">Ödülü al</button>`
-    : st === 'locked' ? `<span class="mq-need">Önce: ${pre.map(esc).join(', ')}</span>` : '';
-  return `<aside class="log-detail ${st}"><small class="mq-ch">${n.ch}. Bölüm · ${esc(ch.name)}</small><h3>${esc(n.ad)}</h3><b class="log-state">${({done: 'Alındı', locked: 'Kilitli', open: 'Aktif', ready: 'Ödül hazır'})[st]}</b><p>${esc(n.acik)}</p>
-    <div class="mq-pr"><div class="pbar"><i style="width:${100 * pr / n.need}%"></i></div><b>${pr}/${n.need}</b></div>
+    : st === 'locked' ? `<div class="mq-need"><small>Önce tamamla</small>${pre.join('')}</div>` : '';
+  return `<aside class="log-detail ${st}" data-mission="${n.id}" aria-label="Görev ayrıntıları" tabindex="0"><small class="mq-ch">${n.ch}. Bölüm · ${esc(ch.name)}</small><h3>${esc(n.ad)}</h3><b class="log-state">${({done: 'Alındı', locked: 'Kilitli', open: 'Aktif', ready: 'Ödül hazır'})[st]}</b><p>${esc(n.acik)}</p>
+    <div class="mq-pr"><progress aria-label="Görev ilerlemesi" max="${n.need}" value="${pr}"></progress><b>${pr}/${n.need}</b></div>
     <div class="mq-rw"><small>Ödül</small>${n.reward.map(lootChip).join(' ')}</div>
     <div class="mq-btns">${st === 'locked' || st === 'done' ? '' : `<button class="btn blue" data-a="mqGo" data-id="${n.id}" ${mqCanGo(S,n) ? '' : 'disabled'}>Göreve git</button>${!mqCanGo(S,n) && st !== 'ready' ? `<small>${S.lvl < mqMinLevel(n) ? mqMinLevel(n) + '. seviyede açılır' : 'Önceki Destan bölümü gerekli'}</small>` : ''}`}${act}</div></aside>`;
 }
@@ -102,7 +103,22 @@ const redrawNow = () => { const cfg = cur(); const pg = document.querySelector('
 
 old = ACT.quests;
 ACT.quests = open;
-ACT.mqSel = d => { V.sel = d.id; refreshQuest(); };
+// Seçim değişince 64 düğümü yeniden yaratma. Ödül alındığında durumlar ayrıca yenilenir.
+ACT.mqSel = d => {
+  const pane = document.querySelector('#page .log-story');
+  const n = MQ_BY[d.id];
+  if (!pane || !n) return;
+  const target = pane.querySelector(`.log-node[data-id="${n.id}"]`);
+  if (!target) return;
+  if (V.sel !== n.id) {
+    V.sel = n.id;
+    pane.querySelector('.log-node[aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
+    target.setAttribute('aria-pressed', 'true');
+    pane.querySelector('.log-detail').outerHTML = detail();
+  }
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block:'nearest', inline:'nearest' });
+};
 ACT.mqClaim = async d => {
   const r = await doAct('mq.claim', { id: d.id });
   if (r) { lootToast(r.loot); V.sel = mqNext(S)?.id || d.id; refreshQuest(); }

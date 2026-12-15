@@ -1,6 +1,6 @@
 import { paintLook, inspectButton, toggleInspect, inspectHero } from './kahraman-renk.js';
 import { formYukle } from './astra.js';
-// 05 ve R004 aynı gerçek karakter taslağını düzenler. İki halkın düzeni farklıdır.
+// Tek oluşturma formu. Halk, sahneyi ve izinli karakter görünümünü belirler.
 // Tam boy sınıf resmidir. Kullanıcı kararı gereği yüz seçimi yok. Kayıt için oyunun varsayılanı korunur.
 import './sahne.js'; // 23 Kas: G8 logo/amblem hemen, G4–G6 görselleri arkada (CSS değişkenleri)
 import { ACC, act, LOCAL, nufusInfo } from './api.js';
@@ -19,7 +19,6 @@ import { hideChatBar } from './ui-social.js';
 import { onView } from './orient.js';
 import { charCreated, closeSel } from './ui-karakter.js';
 import { svg } from './icons.js';
-import { v15Yukle } from './p35-v15.js'; // B3 G4 V15: oluşturma paneli (olustur paketi; halk = seçili taraf, setMood → data-faction)
 import { v16Yukle } from './p35-v16.js'; // Aşama II V16: halk armaları, kaide, zar (ortak paketi)
 import { LANG_KEYS, lang } from './i18n.js';
 import { sprBox } from './karakter-png.js';
@@ -57,7 +56,7 @@ ACT.charCreate = () => {
 };
 let nameCheck = null;
 function open() {
-  close(); v15Yukle('olustur'); v16Yukle('ortak');
+  close(); v16Yukle('ortak');
   const b = V.box = document.createElement('div');
   b.id = 'olz'; b.className = 'birth'; b.dataset.page = 'colors';
   const n = (ACC?.chars || []).length;
@@ -66,9 +65,8 @@ function open() {
     <div class="birth-window" aria-hidden="true"><div id="vzhero" class="birth-figure"><img alt="" draggable="false"></div></div>
     ${inspectButton('data-o="inspect"')}
     <header>
-      <button class="birth-return" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
       <span class="birth-slots" title="${LOCAL ? 'Karakterler bu cihazda saklanır.' : ''}"><span>Karakterler</span> ${n}/${ACC?.max || CHAR.slots}</span>
-      <h1><span>Karakter Oluştur</span><span class="birth-realm">Kragmir</span></h1>
+      <h1>Karakter Oluştur</h1>
       <div class="birth-lang" translate="no">${LANG_KEYS.map(k => `<button data-o="lang" data-l="${k}" aria-pressed="${lang() === k}" lang="${k}">${k.toUpperCase()}</button>`).join('')}</div>
     </header>
     <section class="birth-nation" aria-label="Halk ve sınıf">
@@ -86,26 +84,27 @@ function open() {
         <button data-o="page" data-v="colors" aria-pressed="true">Renkler</button>
         <button data-o="page" data-v="styles" aria-pressed="false">Stil</button>
       </div>
-      <div class="birth-scroll"><div class="birth-options"></div><div class="birth-inscription"></div></div>
+      <div class="birth-scroll"><div class="birth-options"></div></div>
     </section>
     <button class="birth-back" data-o="back"><span aria-hidden="true">‹</span> <span>Geri</span></button>
     <div class="birth-name">
       <input type="text" enterkeyhint="done" id="olzname" maxlength="${CHAR.name.max}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Karakter Adı (${CHAR.name.min}–${CHAR.name.max})" aria-label="Karakter adı" aria-describedby="olzmsg" value="${esc(CR.name)}" data-enter="olzCreate">
-      <button data-o="dice" id="olzdice" aria-label="Rastgele ad" title="Rastgele ad"><span>Rastgele ad</span></button>
+      <button data-o="dice" id="olzdice" aria-label="Rastgele ad" title="Rastgele ad"></button>
       <span id="olzmsg" aria-live="polite"></span>
     </div>
-    <button data-o="create" id="olzgo"><span class="birth-long">Karakter Oluştur</span><span>Oluştur</span></button>`;
+    <button data-o="create" id="olzgo">Oluştur</button>`;
   const g = document.getElementById('game'); // #game içinde: modal ve bildirim bu katmanın üstünde kalır
   if (g) g.insertBefore(b, document.getElementById('win')); else document.body.appendChild(b);
   b.addEventListener('click', onClick);
+  b.addEventListener('keydown', onChoiceKey);
   const inp = $('#olzname');
   inp.addEventListener('input', () => { CR.name = inp.value; checkName(); });
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ACT.olzCreate(); } });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && !e.repeat) { e.preventDefault(); ACT.olzCreate(); } });
   redraw(); checkName();
   formYukle().then(() => { if (V.box === b && b.isConnected) { secimZemini(b, CR.race); placeHero(); } });
   V.offView = onView(() => requestAnimationFrame(() => {
     if (V.box !== b) return;
-    placeName(); placeHero();
+    placeHero();
     b.querySelectorAll('[data-o=color][aria-checked=true]').forEach(showColor);
   }));
   requestAnimationFrame(() => { if (V.box === b) { b.classList.add('in'); placeHero(); } });
@@ -115,19 +114,27 @@ function close() {
   if (V.box) { V.box.remove(); V.box = null; }
 }
 const redraw = () => {
-  hero(); drawL(); drawClasses(); options();
-  placeName(); placeHero();
+  drawL(); drawClasses(); options(); hero();
   for (const body of V.box.querySelectorAll('.birth-scroll')) body.scrollTop = 0;
 };
-function placeName() {
-  const name = V.box.querySelector('.birth-name');
-  const compact = V.box.offsetHeight < 540 || V.box.offsetWidth < 900;
-  V.box.classList.toggle('birth-compact',compact);
-  const slot = CR.race === 'ocak' && !compact ? V.box.querySelector('.birth-inscription') : V.box;
-  if (slot === name.parentNode) return;
-  const field = name.querySelector('input'), focused = document.activeElement === field;
-  if (typeof slot.moveBefore === "function") slot.moveBefore(name, null);
-  else { slot.appendChild(name); if (focused) field.focus({ preventScroll: true }); }
+// Tuşla seçim de dokunuşun kullandığı denetimden geçer. Halk değişince düğmeler yenilenir.
+function onChoiceKey(e) {
+  const radio = e.target.closest('[role=radio]');
+  if (!radio || e.altKey || e.ctrlKey || e.metaKey || V.busy) return;
+  const group = radio.closest('[role=radiogroup]');
+  const items = [...group.querySelectorAll('[role=radio]:not(.lock):enabled')];
+  if (!items.length) return;
+  const index = items.indexOf(radio), last = items.length - 1;
+  const target = { Home:0, End:last, ArrowLeft:index - 1, ArrowUp:index - 1,
+    ArrowRight:index + 1, ArrowDown:index + 1 }[e.key];
+  if (!Number.isInteger(target)) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const next = items[(target + items.length) % items.length];
+  next.click();
+  const button = next.isConnected ? next : V.box?.querySelector('#olzl [aria-checked=true]');
+  button?.focus({ preventScroll:true });
+  button?.scrollIntoView({ block:'nearest', inline:'nearest' });
 }
 
 function onClick(e) {
@@ -189,7 +196,9 @@ function goBack() {
 const nfTag = k => (NF?.closed === k ? `<small class="birth-note">${svg('lock')} ${FULL_TEXT}</small>` : NF?.minor === k ? `<small class="birth-note">Bereket ${NUFUS_LINE}</small>` : '');
 function drawL() {
   const el = $('#olzl'); if (!el) return;
+  const focused = el.contains(document.activeElement);
   el.innerHTML = ['sancak', 'ocak'].map(k => `<button class="birth-banner ${CR.race === k ? 'on' : ''}${NF?.closed === k ? ' lock' : ''}" data-o="race" data-v="${k}" role="radio" aria-checked="${CR.race === k}" title="${SIDE[k][1]}"><i class="birth-emblem" aria-hidden="true"></i><b>${SIDE[k][0]}</b>${nfTag(k)}</button>`).join('');
+  if (focused) el.querySelector('[aria-checked=true]')?.focus({ preventScroll:true });
 }
 // Dört sınıf, küçük ekranda da ayrı siluetlerle okunur. SVG boyası her simgeye özeldir.
 function classSeal(key) {
@@ -203,10 +212,10 @@ function classSeal(key) {
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${gild}" x2="80%" y2="96%"><stop stop-color="#ffd98c"/><stop offset=".38" stop-color="#fff6ce"/><stop offset=".52" stop-color="#b67b3c"/><stop offset=".76" stop-color="#edc57a"/><stop offset="1" stop-color="#5c301a"/></linearGradient></defs><g fill="url(#${gild})" stroke="#ffe0a0" stroke-width=".55" stroke-linejoin="round">${icon[key]}</g></svg>`;
 }
 function drawClasses() {
-  const b = V.box, keys = CR.race === 'ocak' ? ['warrior', 'rogue', 'priest', 'mage'] : CLS_ORDER;
-  b.querySelector('.birth-classes').innerHTML = keys.filter(k => CLASS_KEYS.includes(k)).map(k =>
+  const b = V.box;
+  b.querySelector('.birth-classes').innerHTML = CLS_ORDER.filter(k => CLASS_KEYS.includes(k)).map(k =>
     `<button data-o="cls" data-v="${k}" role="radio" aria-checked="${CR.cls === k}" title="${esc(CLASSES[k].role || '')}">
-      <i aria-hidden="true">${classSeal(k)}</i><span>${esc(CLASSES[k].name)}</span><small>${esc(CLASSES[k].role)}</small></button>`).join('');
+      <i aria-hidden="true">${classSeal(k)}</i><span>${esc(CLASSES[k].name)}</span></button>`).join('');
   b.querySelector('.birth-gender').innerHTML = [['m','Erkek'],['f','Kadın']].map(([k, title]) =>
     `<button data-o="gender" data-v="${k}" role="radio" aria-checked="${CR.gender === k}">${title}</button>`).join('');
 }
@@ -271,7 +280,7 @@ function options() {
       `<button data-o="color" data-k="${key}" data-v="${value}" role="radio" style="--tone:${value}" aria-checked="${value === look[key]}" aria-label="${esc(colorName(value))}" title="${esc(colorName(value))}"></button>`).join('')}</div></div>`;
   const hair = cycle('hair','Saç Stili',hairName) + (CR.gender === 'm' ? cycle('beard','Sakal',beardName) : '');
   const colors = palette('hairColor','Saç Rengi') + palette('eyeColor','Göz Rengi');
-  view.innerHTML = CR.race === 'ocak' ? palette('skin','Deri Rengi') + colors + hair : hair + colors + palette('skin','Ten Rengi');
+  view.innerHTML = hair + colors + palette('skin','Ten Rengi');
   for (const list of view.querySelectorAll('[role=radiogroup]')) {
     list.addEventListener('scroll', () => showRail(list), { passive: true });
   }
@@ -294,10 +303,10 @@ function placeHero() {
   const B = V.box, h = B?.querySelector('#vzhero'); if (!h || !B.offsetWidth) return;
   const W = B.offsetWidth, H = B.offsetHeight, bx = sprBox(CR.race, CR.cls, CR.gender) || [0, 0, 512, 768];
 
-  const orc = CR.race === 'ocak';
+  const compact = H < 540 || W < 900;
   const footer = B.querySelector('#olzgo');
-  const foot = Math.min(footer.offsetTop - (B.classList.contains('birth-compact') ? 19 : 8), H * (orc ? .846 : .855));
-  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * (orc ? .139 : .195));
+  const foot = Math.min(footer.offsetTop - (compact ? 19 : 8), H * .855);
+  const top = Math.max(B.querySelector('header').offsetHeight + 4, H * .195);
   const left = B.querySelector('.birth-nation'), right = B.querySelector('.birth-appearance');
   const room = right.offsetLeft - left.offsetLeft - left.offsetWidth;
   const s = Math.min(Math.max(1, foot - top) / (bx[3] - bx[1]), Math.max(1, room - 8) / (bx[2] - bx[0]));
@@ -315,13 +324,13 @@ function placeHero() {
 }
 
 // ---------- Ad ----------
-function checkName() {
+function checkName(showEmpty = false) {
   const msg = $('#olzmsg'), go = $('#olzgo'); if (!msg) return;
   const n = CR.name.trim(), taken = (ACC?.chars || []).map(c => c.name);
   V.nameIssue = nameCheck ? nameCheck(n, taken) : (n ? (validCharName(n) ? null : `Ad ${CHAR.name.min}-${CHAR.name.max} harf ya da rakam olmalı, harfle başlamalı.`) : 'Ad zorunlu.');
-  msg.className = (V.nameIssue ? (n ? 'bad' : '') : 'ok');
-  msg.textContent = V.nameIssue ? (n ? V.nameIssue : `${CHAR.name.min}-${CHAR.name.max} harf ya da rakam`) : `Ad uygun (${n.length}/${CHAR.name.max})`;
-  $('#olzname')?.setAttribute('aria-invalid', String(!!(n && V.nameIssue)));
+  msg.className = (V.nameIssue ? (n || showEmpty ? 'bad' : '') : 'ok');
+  msg.textContent = V.nameIssue ? (n || showEmpty ? V.nameIssue : `${CHAR.name.min}-${CHAR.name.max} harf ya da rakam`) : `Ad uygun (${n.length}/${CHAR.name.max})`;
+  $('#olzname')?.setAttribute('aria-invalid', String(!!((n || showEmpty) && V.nameIssue)));
   if (go) go.classList.toggle('dim', !!V.nameIssue);
 }
 
@@ -333,7 +342,7 @@ async function rollDice() {
   if (V.rolling) return;
   const draft = V.box, { race, gender, name } = CR;
   V.rolling = true;
-  const btn = $('#olzdice'); btn?.classList.remove('roll'); void btn?.offsetWidth; btn?.classList.add('roll');
+  const btn = $('#olzdice'); btn?.setAttribute('aria-busy', 'true'); btn?.classList.remove('roll'); void btn?.offsetWidth; btn?.classList.add('roll');
   try {
     const taken = (ACC?.chars || []).map(c => c.name);
     let pick = null;
@@ -344,20 +353,27 @@ async function rollDice() {
       try { const r = await act('char.nameFree', { names: cand }); if (Array.isArray(r?.free)) free = r.free; } catch { }
       pick = free[0] || null;
     }
-    if (!pick || V.box !== draft || V.busy || race !== CR.race || gender !== CR.gender || name !== CR.name) return;
+    if (V.box !== draft || V.busy || race !== CR.race || gender !== CR.gender || name !== CR.name) return;
+    if (!pick) return toast('Uygun bir ad bulunamadı. Yeniden zar atabilirsin.');
     CR.name = pick;
     const inp = $('#olzname'); if (inp) { inp.value = pick; inp.classList.remove('olz-flash'); void inp.offsetWidth; inp.classList.add('olz-flash'); }
     checkName();
-  } finally { V.rolling = false; }
+  } finally { btn?.removeAttribute('aria-busy'); V.rolling = false; }
 }
 
 // ---------- Kayıt ----------
 // Oluştur: denetimden geçerse doğrudan kaydedilir (onay penceresi yok); karakter seçme ekranı yeni karakter seçili açılır.
 ACT.olzCreate = async () => {
   if (!V.box || V.busy) return;
-  checkName();
+  checkName(true);
   if (NF?.closed === CR.race) return toast(FULL_TEXT);
-  if (V.nameIssue) { toast(V.nameIssue); $('#olzname')?.focus(); return; }
+  if (V.nameIssue) {
+    toast(V.nameIssue);
+    const input = $('#olzname');
+    input?.focus({ preventScroll:true });
+    input?.scrollIntoView({ block:'nearest', inline:'nearest' });
+    return;
+  }
   const L = CR.look, name = CR.name.trim(), go = $('#olzgo');
   V.busy = true; V.box.inert = true; if (go) go.disabled = true;
   try {
@@ -366,7 +382,7 @@ ACT.olzCreate = async () => {
     CR.name = ''; close(true); charCreated(r.id);
   } catch (e) {
     toast(hooks.errText?.(e) ?? e.message);
-    if (e.code === 'name-taken') { const m = $('#olzmsg'); if (m) { m.className = 'bad'; m.textContent = 'Bu ad alınmış.'; } V.nameIssue = 'Bu ad alınmış.'; }
+    if (e.code === 'name-taken') { const m = $('#olzmsg'); if (m) { m.className = 'bad'; m.textContent = 'Bu ad alınmış.'; } V.nameIssue = 'Bu ad alınmış.'; $('#olzname')?.setAttribute('aria-invalid', 'true'); go?.classList.add('dim'); }
     if (e.code === 'faction-full') { NF = { ...(NF || {}), closed: CR.race }; drawL(); }
   } finally { V.busy = false; if (V.box) V.box.inert = false; if (go) go.disabled = false; }
 };

@@ -26,7 +26,7 @@
  #game #win.full #page .log-layout {display:grid;grid-template-columns:2fr 1fr;min-height:0;gap:2%;overflow:hidden}
  #game #win.full #page :is(.log-chapters,.log-detail,.period-list,.log-section) {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a77f3f #11141a;min-height:0;min-width:0}
  #game #win.full #page .log-chapters {
-  border:1px solid #67502e;border-radius:6px;background:linear-gradient(#0814208a,#0d171fba),url(../sahneler/savas_vahran_ovasi.webp) center/cover
+  border:1px solid #67502e;border-radius:6px;background:var(--a-derin) var(--a-panel);scroll-padding-block:.45em
  }
  #game #win.full #page .log-chapter {
   display:grid;grid-template-columns:1.22fr repeat(4,minmax(0,1fr));position:relative;align-items:center;
@@ -50,6 +50,18 @@
   border-radius:50%;background:radial-gradient(#6f4e2a,#291a0f 60%,#1d1112 70%);border:2px solid #b69557;
   box-shadow:0 0 0 2px #24170f,0 0 0 3px #7d6440,inset 0 0 0 2px #30200c
  }
+ #game #win.full #page .log-chapter:nth-child(odd) {background:#0002}
+ #game #win.full #page .log-chapter:has([aria-pressed=true]) {
+  background:var(--a-kart);box-shadow:inset 3px 0 #eab856
+ }
+ #game #win.full #page .log-node>span::before {
+  content:"";position:absolute;inset:-12%;pointer-events:none;
+  background:var(--r-basarim_rozet_cerceve_v12) center/contain no-repeat
+ }
+ #game #win.full #page .log-node>span>svg {position:relative;filter:drop-shadow(0 1px 2px #080509)}
+ #game #win.full #page .log-node[aria-pressed=true] b {color:#ffde92}
+ #game #win.full #page .log-node:focus-visible,
+ #game #win.full #page .mq-before:focus-visible {outline:2px solid #ffe5a9;outline-offset:-2px}
  #game #win.full #page .log-node svg {width:65%;height:65%;fill:currentColor}
  #game #win.full #page .log-node b {font-size:max(11px,.91em);min-height:2.2em;text-shadow:1px 1px 3px #000}
  #game #win.full #page .log-node i {display:grid;place-items:center;position:absolute;bottom:-.2em;right:-.35em;min-width:1.6em;height:1.6em;background:#202532;border:1px solid #b89a62;border-radius:50%;font:700 .86em Georgia,serif;color:#ffdb94}
@@ -59,12 +71,34 @@
  #game #win.full #page .log-node.ready>span {background:radial-gradient(#d38421,#511907)}
  #game #win.full #page .log-node[aria-pressed=true]>span {box-shadow:0 0 0 2px #fff1b6,0 0 1.4em #fcc54f;background:radial-gradient(#75449d,#28163c);color:#fff}
  #game #win.full #page .log-detail {
-  border:2px solid #a0824c;border-radius:8px;background:linear-gradient(#412d218c,#20120f99),var(--a-ui_halk_panel_center_tile_512) center/280px;
+  border:2px solid #a0824c;border-radius:8px;background:var(--a-derin) var(--a-tas);
   box-shadow:inset 0 0 0 3px #170e08,inset 0 0 0 4px #816343;padding:2vmin 7%;display:flex;flex-direction:column;justify-content:safe center;gap:.7em;text-align:center
  }
  #game #win.full #page .log-detail>* {margin:0!important;flex-shrink:0}
  #game #win.full #page .log-detail h3 {font:700 1.42em/1.16 Georgia,serif!important;color:#ffe1a2!important}
  #game #win.full #page .log-detail .mq-ch {color:#ecce94;font-size:.97em}
+ #game #win.full #page .log-detail .mq-pr {
+  display:grid!important;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:.6em;
+  font-variant-numeric:tabular-nums;color:#ffe0a2;white-space:nowrap
+ }
+ #game #win.full #page .log-detail progress {
+  appearance:none;width:100%;min-width:0;height:max(7px,.62em);border:1px solid #926d39;
+  background:#0f0d0b;border-radius:6px;overflow:hidden
+ }
+ #game #win.full #page .log-detail progress::-webkit-progress-bar {background:#0f0d0b}
+ #game #win.full #page .log-detail progress::-webkit-progress-value {background:linear-gradient(#ffda81,#c97826)}
+ #game #win.full #page .log-detail progress::-moz-progress-bar {background:#e9a342}
+ #game #win.full #page .log-detail .mq-need {display:grid;gap:.38em;min-width:0;font-size:inherit;color:#edcf95}
+ #game #win.full #page .log-detail .mq-need small {font-size:max(11px,.9em)}
+ #game #win.full #page .log-detail .mq-pr b {white-space:nowrap!important;font-size:max(11px,.95em)!important;color:#ffda92!important}
+ #game #win.full #page .log-detail .mq-before {
+  display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:.75em;
+  text-align:left;white-space:normal;padding:.5em .85em;overflow-wrap:anywhere;cursor:pointer;
+  font:600 1em/1.2 Roboto,Arial,sans-serif!important;color:#ffe2ac!important;border:1px solid #bd975e!important;
+  background:var(--a-derin) var(--a-kart)!important;border-radius:5px
+ }
+ #game #win.full #page .log-detail .mq-before:active {filter:brightness(1.38)}
+ #game #win.full #page .log-detail .mq-before span {font:700 1.42em/1 Georgia,serif}
  #game #win.full #page .log-detail .mq-rw {display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;align-items:center;border:1px solid #916e41;border-radius:5px;padding:.8em;background:#21150c}
  #game #win.full #page .log-detail .mq-rw small {width:100%;font-size:1em;color:#efd793}
  #game #win.full #page .log-detail .mq-btns {display:grid!important;grid-template-columns:1fr!important;gap:.5em}
@@ -183,6 +217,10 @@
  }
  @media (max-height:480px) {
   #game #win.full #page .log-detail .mq-rw {padding:.35em}
+  #game #win.full #page .log-detail.locked {gap:2px;padding:5px 7px}
+  #game #win.full #page .log-detail.locked .mq-rw {gap:2px;padding:2px}
+  #game #win.full #page .log-detail.locked .mq-need {gap:2px}
+  #game #win.full #page .log-detail.locked .mq-before {padding:.3em .64em!important}
   #game #win.full #page .log-detail .mq-rw small {width:auto}
   #game #win.full #page .period-row {grid-template-columns:35fr 12fr 33fr 17fr}
  }
