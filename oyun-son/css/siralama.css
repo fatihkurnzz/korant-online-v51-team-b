@@ -4,6 +4,12 @@
   background:radial-gradient(ellipse at 50% 20%,#182238,#0a0d16 75%)!important;
   --rank-edge:#a7864a;--rank-title:#ffd78c
  }
+ #game #win.full:has(.standings) .frame>header {
+  overflow:hidden!important;border-image:none!important
+ }
+ #game #win.full:has(.standings) .frame>header h2 {
+  border-image:none!important;overflow:hidden!important;max-height:100%!important
+ }
  #game #win.full:has(.standings) .wbody>.tabs {
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   width:min(96%,calc(48em + 28vw))!important
@@ -16,7 +22,7 @@
  #game #win .league-footer {display:flex;align-items:center;justify-content:space-between;gap:var(--pad)}
  #game #win .league-tools {display:flex;justify-content:center;gap:clamp(6px,1.25em,24px);align-items:center}
  #game #win .league-switch {display:flex;gap:2px;align-items:stretch}
- #game #win .league-switch button,#game #win .league-row {
+ #game #win .league-switch button,#game #win .league-jump,#game #win .league-row {
   position:relative!important;inset:auto!important;transform:none!important;
   padding:.45em 1em!important;height:auto!important;min-height:44px!important;min-width:44px!important;
   font:inherit!important;letter-spacing:normal!important;line-height:1.2!important;color:#f9eacb!important;
@@ -50,11 +56,21 @@
  #game #win .league-row b {font:700 1.1em/1.18 "Source Serif 4",Georgia,serif}
  #game #win .league-row .league-identity small {font:500 max(11px,.9em)/1.22 "K11 Sans",Arial,sans-serif!important;color:#d1c5b6!important}
  #game #win .league-note {font:500 max(11px,.85em)/1.25 "K11 Sans",Arial,sans-serif;color:#e6d9bd;text-align:right;text-wrap:balance}
+ #game #win .league-tools .league-jump {
+  flex:none;white-space:nowrap;color:#ffe2a3!important;
+  background:#28212a var(--r-buton_ikincil_v9_9slice) center/112% 132% no-repeat!important
+ }
+ #game #win .league-tools .league-jump:focus-visible {outline:2px solid #ffe4ae;outline-offset:-4px}
+ #game #win .league-tools .league-jump:active {filter:brightness(1.35)}
+ #game #win.full .league-list .league-row[data-mine=true]:focus {
+  outline:2px solid #ffe39e!important;outline-offset:-3px
+ }
  #game #win .league-empty {margin:auto;text-align:center;color:#f3ddb0}
  @media (max-height:660px) and (orientation:landscape),(max-width:660px) and (orientation:portrait) {
   #game #win .standings:not(.honours) {width:94%}
   #game #win .league-switch button {padding:.3em .64em!important}
-  #game #win .league-tools {gap:6px}
+  #game #win .league-tools {gap:6px;flex-wrap:wrap}
+  #game #win .league-tools .league-jump {padding:.3em .6em!important}
   #game #win .league-footer {flex-wrap:wrap;justify-content:center;gap:3px 1em}
   #game #win .league-note {text-align:center}
  }

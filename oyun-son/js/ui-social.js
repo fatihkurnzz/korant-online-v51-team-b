@@ -254,10 +254,14 @@ ACT.pm = d => { closeModal(); ACT.chatOpen({ to: d.id, name: d.name }); };
 // D: war.view sonucu (now, last, winner, holder, buffUntil, mine, buff)
 function raceHtml(D) {
   const O = FACTIONS.ocak, G = FACTIONS.sancak, total = Math.max(1, D.now.ocak + D.now.sancak), lead = D.now.ocak === D.now.sancak ? null : D.now.ocak > D.now.sancak ? 'ocak' : 'sancak';
-  const side = (k, F) => `<div class="race ${lead === k ? 'lead' : ''}" style="--fc:${F.color}">${D.holder === k ? `<span class="rcrown">${titleChip('champ', WAR_BONUS.name)}</span>` : ''}<h3>${F.name}</h3><b>${fmt(D.now[k])}</b><small>puan${S.faction === k ? ' · senin tarafın' : ''}</small>
+  const flag = k => {
+    const src = r4Url(k === 'ocak' ? 'ui:prop_banner_kragmir_512' : 'ui:prop_banner_elentha_512');
+    return src ? `<img class="race-banner" src="${src}" alt="" draggable="false">` : '';
+  };
+  const side = (k, F) => `<div class="race ${lead === k ? 'lead' : ''}" data-side="${k}" style="--fc:${F.color}">${flag(k)}${D.holder === k ? `<span class="rcrown">${titleChip('champ', WAR_BONUS.name)}</span>` : ''}<h3>${F.name}</h3><b>${fmt(D.now[k])}</b><small>puan${S.faction === k ? ' · senin tarafın' : ''}</small>
     ${bonusBox(k)}</div>`;
   const ms = D.buffUntil - now(), left = ms >= 86400000 ? `${Math.floor(ms / 86400000)} gün ${Math.floor(ms % 86400000 / 3600000)} sa` : clockText(ms);
-  return `<div class="racevs">${side('ocak', O)}<div class="p27-vsa"><img src="img/p27/vs_amblem.webp" alt="VS" draggable="false"></div>${side('sancak', G)}</div>
+  return `<div class="racevs">${side('ocak', O)}<div class="race-lead"><b>${lead ? fmt(Math.abs(D.now.ocak - D.now.sancak)) : 'Eşit'}</b>${lead ? '<small>puan farkı</small>' : ''}</div>${side('sancak', G)}</div>
     <div class="warbar"><i style="width:${100 * D.now.ocak / total}%;background:${O.color}"></i><i style="width:${100 * D.now.sancak / total}%;background:${G.color}"></i></div>
     <p>${D.mine != null ? `Bu haftaki katkın: <b>${fmt(D.mine)}</b> puan. ` : ''}${D.winner ? `Geçen haftanın galibi: <b style="color:${FACTIONS[D.winner].color}">${FACTIONS[D.winner].name}</b> (${fmt(D.last[D.winner])} – ${fmt(D.last[D.winner === 'ocak' ? 'sancak' : 'ocak'])}).` : 'Geçen hafta berabere bitti.'} ${D.buff ? '<b class="up">Galibiyet bonusun etkin.</b>' : ''}</p>
     ${hooks.race?.(D) || ''}
@@ -271,12 +275,13 @@ function raceHtml(D) {
 const R = { per: 'now', fac: false };
 const rkLoot = l => l.map(x => x.t === 'yakut' ? `${x.n} Yakut` : x.t === 'stone' ? `${x.n} Bileği Taşı` : `${x.n} ${x.t}`).join(', ');
 const giveText = give => give.map(x => x.t === 'yakut' ? `${x.n} Yakut` : x.t === 'stone' ? `${x.n} ${['Kaba', 'İnce', 'Usta'][x.g] || ''} Bileği Taşı` : `${x.n}`).join(' + ');
-function rankBar() {
+function rankBar(index, players) {
   const segment = (action, entries, selected, label) => `<div class="league-switch" role="group" aria-label="${label}">${entries.map(([key, name]) =>
     `<button data-a="${action}" data-id="${key}" aria-pressed="${key === selected}">${name}</button>`).join('')}</div>`;
   return `<div class="league-tools">
     ${segment('rkPer', [['now', 'Genel'], ...Object.entries(PERIODS)], R.per, 'Dönem')}
     ${segment('rkFac', [['0', 'Tümü'], ['1', 'Irkım']], R.fac ? '1' : '0', 'Halk')}
+    ${index >= 0 ? `<button class="league-jump" data-a="rkFind" aria-label="${players ? 'Sırama' : 'Klanıma'} git, sıra ${index + 1}">${players ? 'Sıram' : 'Klanım'} #${index + 1}</button>` : ''}
   </div>`;
 }
 function rankRows(list, players) {
@@ -311,10 +316,16 @@ ACT.rank = d => openWin({ title: 'Sıralama', tab: d?.tab || 'players', tabs: [{
     const note = players ? `Birinci oyuncu ${TITLES.champ.name} unvanını taşır.` : 'Klan gücü, üyelerin güçleri toplamıdır.';
     return `<section class="standings" data-table="${t}">
       <div class="league-list" data-list-scroll="rank-${t}-${R.per}-${R.fac}" aria-label="${players ? 'Oyuncu' : 'Klan'} sıralaması">${rankRows(D.top, players)}</div>
-      <div class="league-footer">${rankBar()}
+      <div class="league-footer">${rankBar(D.top.findIndex(x => players ? x.me : x.mine), players)}
       <small class="league-note">${R.per === 'now' ? note : `${PERIODS[R.per]} kazançlar UTC saatine göre sıralanır.`}</small></div>
     </section>`;
   } });
+ACT.rkFind = () => {
+  const own = win.querySelector('.league-row[data-mine="true"]');
+  if (!own) return;
+  own.focus({ preventScroll: true });
+  own.scrollIntoView({ block: 'center', inline: 'nearest' });
+};
 ACT.rkPer = d => { R.per = d.id; reload(); };
 ACT.rkFac = d => { R.fac = d.id === '1'; reload(); };
 ACT.rkClaim = async () => {

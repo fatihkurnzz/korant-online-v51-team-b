@@ -132,11 +132,13 @@
  #game #win[data-scr=book] #page .icards {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:var(--gap)!important}
  #game #win[data-scr=book] #page .icards .icard {
   display:grid!important;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)!important;gap:2px!important;
-  width:100%!important;height:max(110px,calc(var(--lh)*.30))!important;
+  width:100%!important;height:max(134px,calc(var(--lh)*.306))!important;
   background:#121928 var(--r-odul_sandik_karti_v11_9slice,none) center/110% 120% no-repeat!important;text-align:center!important
  }
  #game #win[data-scr=book] #page .icards .icard.g2 {
-  background:#381e14 var(--r-diyalog_paneli_v10_9slice,none) center/110% 125% no-repeat!important;
+  --aura:207,155,79;
+  background:radial-gradient(ellipse 50% 53%,rgba(var(--aura),.4),transparent),
+   #381e14 var(--r-diyalog_paneli_v10_9slice,none) center/110% 125% no-repeat!important;
   border:2px ridge #d5a050!important;box-shadow:inset 0 0 0 2px #362114,inset 0 0 24px #12080d!important
  }
  #game #win[data-scr=book] #page .icards .icard.g2 .gn {color:#ffdc89!important}
@@ -309,7 +311,7 @@
  #game #win.full[data-scr=book]:has(.book-inventory) {--hall:url(../interiors/elentha/klan-karargahi/bg.webp)}
  html[data-faction=ocak] #game #win.full[data-scr=book]:has(.book-inventory) {--hall:url(../interiors/kragmir/klan-karargahi/bg.webp)}
  #game #win.full[data-scr=book]:has(.book-inventory)>.scrim {
-  position:absolute!important;inset:0!important;background:linear-gradient(#05061289,#08081174),var(--hall) center/cover!important
+  position:absolute!important;inset:0!important;background:var(--hall) center/cover!important;filter:brightness(.61) saturate(.75)
  }
  #game #win.full[data-scr=book] #page .icards button.icard.g2::after {
   content:""!important;position:absolute!important;inset:3px!important;pointer-events:none;
@@ -319,10 +321,59 @@
    linear-gradient(315deg,#ddb56f 0 21%,transparent 22% 34%,#b8894880 35% 42%,transparent 43%) bottom right;
   background-size:1.1em 1.1em;background-repeat:no-repeat;border:1px solid #e9bd6940
  }
- #game #win.full[data-scr=book] #page .icards .icard .ig img {filter:drop-shadow(1px 2px 4px #000) brightness(1.13)}
+ #game #win.full[data-scr=book] #page .icards .icard small b {
+  display:block;color:#ffecbd;font-weight:600;font-variant-numeric:tabular-nums
+ }
+ #game #win.full[data-scr=book] #page .icard[data-b="u:hanguk"] {--aura:178,101,243}
+ #game #win.full[data-scr=book] #page .icard[data-b="u:kuldilimi"] {--aura:255,132,40}
+ #game #win.full[data-scr=book] #page .icard[data-b="u:gecitbekcisi"] {--aura:96,207,253}
+ #game #win.full[data-scr=book] #page .icard.g2 .ig img {
+  filter:drop-shadow(0 2px 2px #050409) brightness(1.35) drop-shadow(0 0 .36em rgb(var(--aura)))
+ }
+ #game #win.full[data-scr=book] #page .icards .icard:hover {border-color:#ffdf87!important}
+ #game #win.full[data-scr=book] #page .icard.g2 .gn {font-weight:700!important}
+ #game #win.full[data-scr=book] #page .icard.g2 .gn::before {content:none!important}
+ #game #win.full[data-scr=book] #page .book-shelf {padding:0 var(--gap) var(--gap)!important}
+ #game #win.full[data-scr=book] #page .book-count {
+  color:#e4d4b7!important;background:#1d1a1b var(--r-liste_satiri_v10_9slice) center/110% 135%;
+  text-align:left;padding-inline:1em;border-radius:4px
+ }
+ #game #win.full[data-scr=book] #page .cxh {
+  margin:0!important;min-height:2.15em;font:700 1.12em/1.25 "Source Serif 4",Georgia,serif!important;
+  color:#efd29c!important;letter-spacing:.04em;text-transform:uppercase
+ }
+ #game #win.full[data-scr=book] #page .cxh .rar {
+  font:inherit!important;color:inherit!important;background:none!important;padding:0!important;border:0!important
+ }
+ #game #win.full[data-scr=book]:has(.book-inventory) .frame:not(#page) {
+  background:#15151c var(--r-ana_cerceve_v13_9slice,none) center/142% 164% no-repeat!important;
+  border-image:var(--r-ana_cerceve_v13_9slice) 87 / clamp(7px,calc(.017 * var(--lh)),22px)!important
+ }
+ #game #win.full[data-scr=book]:has(.book-inventory) .frame>header {overflow:hidden!important}
+ #game #win.full[data-scr=book]:has(.book-inventory) .frame>header h2 {
+  margin:0!important;align-self:center!important;border-image:none!important;line-height:1.15!important
+ }
+ #game #win.full[data-scr=book]:has(.book-inventory) .wbody>.tabs {width:98%!important}
+ #game #win.full[data-scr=book]:has(.book-inventory) .wbody>.tabs button {
+  background:#241f1b var(--r-sekme_pasif_v12_9slice) center/102% 108% no-repeat!important
+ }
+ #game #win.full[data-scr=book]:has(.book-inventory) .wbody>.tabs button.on {
+  background:#6a472a var(--r-buton_kusan_altin_v9_9slice) center/106% 127% no-repeat!important;
+  box-shadow:inset 0 1px 3px #ffdf99!important
+ }
+ #game #win.full[data-scr=book] #page .book-rail .cxtypes button {
+  background:#302117 var(--r-oyma_yuva_slot_v9) center/123% 124% no-repeat!important;
+  padding:3px 1px!important;grid-template-rows:minmax(0,1fr) auto!important
+ }
+ #game #win.full[data-scr=book] #page .book-rail .cxtypes button.on {
+  border:2px solid #fcd56b!important;box-shadow:inset 0 0 .7em #efa337!important
+ }
+ @media (max-width:680px) and (orientation:landscape),(max-height:680px) and (orientation:portrait) {
+  #game #win.full[data-scr=book] #page .book-shelf .icards {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ }
  @media (min-width:960px) and (min-height:550px) {
-  #game #win.full[data-scr=book] .frame:not(#page):has(.book-inventory) {width:74%!important;height:83%!important}
-  #game #win.full[data-scr=book] #page .book-rail .cxtypes button {flex-basis:max(54px,calc(10% - var(--gap)))!important}
+  #game #win.full[data-scr=book] .frame:not(#page):has(.book-inventory) {width:74%!important;height:84%!important;top:5%!important;--text:clamp(12px,min(var(--lw)*.0118,var(--lh)*.022),28px);--line:calc(var(--lh)*.084)}
+  #game #win.full[data-scr=book] #page .book-rail .cxtypes button {flex-basis:max(54px,calc(10% - var(--gap)))!important;height:calc(.145 * var(--lh))!important}
  }
 }
 
@@ -367,7 +418,6 @@
   width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important
  }
  #game #modal .box:is(.beast-detail,.cxbox) .in>section .tag {flex-shrink:0!important}
- #game #modal .box:is(.beast-detail,.cxbox) .in>section .cxwho {display:flex;justify-content:center;gap:.6em}
  #game #modal .box:is(.beast-detail,.cxbox)>.mbtns {
   margin:0!important;padding:.36em!important;display:flex!important;justify-content:center!important;
   gap:1em!important;border-top:1px solid #846431;background:#0d0e16!important
@@ -430,5 +480,57 @@
  #game #modal .box:is(.beast-detail,.cxbox) .in>section {
   padding:.56em!important;border:1px solid #866b45;border-radius:.35em;
   background:#161823 var(--r-liste_satiri_v10_9slice,none) center/118% 190% no-repeat
+ }
+
+ @supports not (backdrop-filter:brightness(.5)) {
+  #game #modal:not([hidden]):has(>.box.book-sheet) {background:#03051190!important}
+ }
+ /* R029. Ayrıntı için açılan levha, VS katsayı penceresinden bağımsızdır. */
+ @supports (backdrop-filter:brightness(.5)) {
+  #game #modal:not([hidden]):has(>.box.book-sheet) {background:transparent!important;backdrop-filter:brightness(.43) blur(1.2px)}
+ }
+ #game #modal .box.book-sheet {
+  border:2px ridge #cda35f!important;border-radius:.6em!important;
+  background:#141521 var(--r-tooltip_cerceve_v10_9slice) center/105% 111% no-repeat!important
+ }
+ #game #modal .box.book-sheet>h2 {
+  display:flex!important;justify-content:center;align-items:center;gap:.45em;flex-wrap:wrap;
+  background:none!important;border:0!important;color:#ffe0a4!important
+ }
+ #game #modal .box.book-sheet>h2 span {color:#d2b17e;font-size:.86em}
+ #game #modal .box.book-sheet>h2 span::after {content:" —"}
+ #game #modal .box.book-sheet>.in {background:none!important;padding:0 .88em!important;gap:.7em!important}
+ #game #modal .box.book-sheet .in>section {padding:.55em!important;border-color:#b28a4e}
+ #game #modal .box.book-sheet .in>section:focus-visible {outline:2px solid #ebc979;outline-offset:-2px}
+ #game #modal .box.book-sheet .in>section.book-overview {background:none;border-color:transparent}
+ #game #modal .box.book-sheet .in>section :is(.phead,.node,.row) {
+  background:none!important;border:none!important;border-radius:0!important;
+  padding:.35em 0!important;margin:0!important
+ }
+ #game #modal .box.book-sheet .in>section .row+.row {border-top:1px solid #ac925552!important}
+ #game #modal .box.book-sheet .in>section .row .rate {color:#a6dcff!important;font-variant-numeric:tabular-nums}
+ #game #modal .box.book-sheet .in>section .phead {align-content:start!important;gap:.4em!important}
+ #game #modal .box.book-sheet .in>section .phead>:first-child {width:4.6em!important;height:4.6em!important}
+ #game #modal .box.book-sheet .book-wearers {
+  display:flex;justify-content:center;flex-wrap:wrap;gap:.55em;margin-top:.55em
+ }
+ #game #modal .box.book-sheet .book-wearers span {
+  display:flex;align-items:center;gap:.6em;padding:.2em .7em .2em .24em;
+  background:var(--r-liste_satiri_v10_9slice) center/112% 140%;border:1px solid #9b7948;
+  color:#f0d5a3;border-radius:4px;font-weight:600
+ }
+ #game #modal .box.book-sheet .in>section .phead.cxhead>div:not(:first-child) {flex-basis:12em!important}
+ #game #modal .box.book-sheet .in>section .phead.cxhead {column-gap:.85em!important}
+ #game #modal .box.book-sheet .book-wearers img {
+  width:3em!important;height:3em!important;object-fit:cover;border:1px solid #bf9c5f
+ }
+ #game #modal .box.book-sheet .in>section.book-overview>.cxhead {align-items:center!important}
+ #game #modal .box.book-sheet .in>section.book-overview>.cxhead>:first-child {width:6.2em!important;height:6.2em!important}
+ #game #modal .box.book-sheet>.mbtns {background:none!important;border-top:0;padding:.55em!important}
+ @media (min-width:960px) and (min-height:550px) {
+  #game #modal .box.book-sheet {
+   width:clamp(670px,60%,1440px)!important;height:clamp(397px,65%,1050px)!important;
+   --size:clamp(13px,min(.0116 * var(--lw),.022 * var(--lh)),25px)
+  }
  }
 }

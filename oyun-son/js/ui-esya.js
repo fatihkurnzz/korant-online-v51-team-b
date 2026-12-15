@@ -2,8 +2,11 @@
 // Ansiklopedi (kilitsiz yaratık listesi + bütün eşyaların kataloğu). Kural hesaplamaz: olasılıklar shared/items.js
 // içindeki upOdds'tan (sunucunun kullandığı tablo), drop oranları sunucudan (codex.get, codex.item) gelir.
 import { S, now } from './api.js';
+import { heroBust } from './astra.js';
 import { fogNow } from '../shared/realm.js';
-import { ACT, hooks, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, DEF_W, heroImg, handText } from './ui-core.js';
+import { NOBET } from '../shared/nobet.js';
+import { BASKIN } from '../shared/baskin.js';
+import { ACT, hooks, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, handText } from './ui-core.js';
 import { plusCls } from './kaplama-parts.js';
 import { sico } from './ui-party.js';
 import { fmtRate, oneIn, coefName, subSection, setSection } from './esya-parts.js';
@@ -12,7 +15,7 @@ import { invGrid, selectInventoryCell } from './ui-envanter.js';
 import { CLASSES, CLASS_KEYS } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
 import { G_UNIQUE, STONES, TIERS, WEAPONS, JEWELS, ARMOR_SLOTS, SLOTS, RES_KEYS, STAT_LABEL, MAX_PLUS, maxPlusOf, SAFE_PLUS, UP_CHANCE, UP_STONES, EMBER_MULT,
-  itemBase, itemStats, itemName, upOdds, upFee, stoneGrade, fmtStat, fmtPct, isCoef, resKey, allBases, minPlus } from '../shared/items.js';
+  itemBase, mainStats, itemStats, itemName, upOdds, upFee, stoneGrade, fmtStat, fmtPct, isCoef, resKey, allBases, minPlus } from '../shared/items.js';
 import { ZONES, MOBS, zoneMobs, codexMobs, mobStages, mobClass, mobElements, mobRes, MOB_RES_LEVEL } from '../shared/zones.js';
 import { equippedIds, itemOf, ownerOf } from '../shared/hero.js';
 import { ri } from './icons.js';
@@ -154,7 +157,13 @@ function entries(type) {
   return BY_TYPE[type] || [];
 }
 const ENTRY_COUNT = () => allBases().reduce((a, b) => a + (itemBase(b).unique ? 1 : 2), 0);
-const mobKind = M => M.boss ? (M.event ? 'Klan avı yaratığı' : 'Günlük Boss') : M.captain ? 'Kapı kaptanı' : 'Yaratık';
+function mobKind(id) {
+  if (id === NOBET.boss || id === NOBET.guard) return `${NOBET.name} · ${NOBET.place} ${id === NOBET.boss ? 'bossu' : 'muhafızı'}`;
+  if (id === BASKIN.boss) return 'Dünya Baskını';
+  if (id === 'tepegoz') return 'Oba Avı';
+  const mob = MOBS[id];
+  return mob.event ? 'Etkinlik yaratığı' : mob.boss ? 'Günlük Boss' : mob.captain ? 'Kapı kaptanı' : 'Yaratık';
+}
 ACT.codex = d => openWin({ title: 'Ansiklopedi', scr: 'book', top: true, tab: d?.tab || 'mobs', tabs: [{ id: 'mobs', label: 'Yaratıklar', small: `${codexMobs().length} yaratık`, icon: 'boss' }, { id: 'items', label: 'Eşyalar', small: `${ENTRY_COUNT()} eşya kaydı`, icon: 'gear' }], render: t => t === 'items' ? cxItems() : cxMobs() });
 function cxMobs() {
   const mobs = [...zoneMobs(CX.zone), ...Object.keys(MOBS).filter(id => MOBS[id].event && !MOBS[id].tut && MOBS[id].zone === CX.zone)];
@@ -168,7 +177,7 @@ function beastPage(id) {
   if (!id) return '<p>Bu bölgede eşleşen yaratık yok.</p>';
   const M = MOBS[id], stages = mobStages(id), c = S.codex[id];
   return `<div class="book-record">
-    <h3>${esc(M.name)}</h3><p>${mobKind(M)} · ${c?.k ? fmt(c.k)+' kesim' : 'henüz kesilmedi'}</p>
+    <h3>${esc(M.name)}</h3><p>${mobKind(id)} · ${c?.k ? fmt(c.k)+' kesim' : 'henüz kesilmedi'}</p>
     <p>Saldırı türü <b>${coefName(mobClass(id))}</b></p>
     <p>Zayıflık <b>${ELEMENT[M.weak] || 'Yok'}</b></p>
     ${stages.length ? `<p>Aşama <b>${stages.map(s => s.replace('-', '.')).join(', ')}</b></p>` : ''}
@@ -206,30 +215,41 @@ document.addEventListener('input', e => {
   readBeast(root, match || root.querySelector('.book-name:not([hidden])'));
 });
 ACT.cxZone = d => { CX.zone = +d.z; redraw(); $('#page').scrollTop = 0; };
+// İki görünüm de başlığını ve eylemlerini sabit tutar. Kaynakların kendi kaydırma alanı vardır.
+function bookTitle(name) {
+  return `<h2><span>Ansiklopedi</span> ${esc(name)}</h2>`;
+}
 ACT.mob = async d => {
   const M = MOBS[d.id], r = await run('codex.get', { mob: d.id });
   if (!r) return;
   const st = mobStages(d.id), el = mobElements(d.id), res = mobRes(d.id, 99);
-  showModal(`<h2>Ansiklopedi · ${esc(M.name)}</h2><div class="in" style="text-align:left">
-    <section class="book-overview"><div class="phead">${mobImg(d.id, true, 'full')}<div><p><b>${mobKind(M)}</b> · ${fmt(r.kills)} kesim</p>
+  showModal(`${bookTitle(M.name)}<div class="in" style="text-align:left">
+    <section class="book-overview" tabindex="0" aria-label="Özellikler"><div class="phead">${mobImg(d.id, true, 'full')}<div><p><b>${mobKind(d.id)}</b> · ${fmt(r.kills)} kesim</p>
     <p>Saldırı türü: <b>${coefName(mobClass(d.id))}</b>${el.length ? ` · elementleri: <b>${el.map(e => ELEMENT[e]).join(', ')}</b>` : ''}</p>
     <p>Zayıflığı: <b>${ELEMENT[M.weak] || 'yok'}</b> <span class="mut">(+%${RULES.weak} hasar alır)</span></p>
     <p>Dirençleri <span class="mut">(Sv. ${MOB_RES_LEVEL}+)</span>: ${Object.keys(res).length ? RES_KEYS.filter(k => res[k]).map(k => `<span class="cf">${STAT_LABEL[resKey(k)]} ${fmtPct(res[k])}</span>`).join(' ') : '<b>yok</b>'}</p>
     ${st.length ? `<p><b>Aşama:</b> ${st.map(s => s.replace('-', '.')).join(', ')}</p>` : ''}</div></div>
     <p class="sec"><b>Yetenekleri</b></p>${M.skills.map(s => `<div class="node">${sico(SKILLS[s])}<span><b>${SKILLS[s].name}</b>${describe(SKILLS[s])}</span></div>`).join('')}
-    </section><section class="book-sources"><p class="sec" style="margin-top:8px"><b>Ganimet</b> <span class="mut">kesim başına</span></p>${r.rows.map(x => `<div class="row">${dropIco(x.key)}<div class="grow"><b>${esc(dropLabel(x.key))}</b><br><span class="mut">${x.got} kez düşürdün</span></div><span class="tag rate">${fmtRate(x.rate)}<small>${oneIn(x.rate)}</small></span></div>`).join('')}
+    </section><section class="book-sources" tabindex="0" aria-label="Kaynaklar"><p class="sec" style="margin-top:8px"><b>Ganimet</b> <span class="mut">kesim başına</span></p>${r.rows.map(x => `<div class="row">${dropIco(x.key)}<div class="grow"><b>${esc(dropLabel(x.key))}</b><br><span class="mut">${x.got} kez düşürdün</span></div><span class="tag rate">${fmtRate(x.rate)}<small>${oneIn(x.rate)}</small></span></div>`).join('')}
     ${r.elite?.length ? `<p class="sec" style="margin-top:8px"><b>Azılı hâli</b> <span class="mut">kesim başına</span></p><div class="chips elc">${r.elite.map(x => `<span class="chip">${esc(dropLabel(x.key))} <b>${fmtRate(x.rate)}</b></span>`).join('')}</div>` : ''}
-    </section></div><div class="mbtns">${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Aşamaya git</button>` : ''}<button class="btn" data-a="closeModal">Kapat</button></div>`, 'beast-detail');
+    </section></div><div class="mbtns">${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Aşamaya git</button>` : ''}<button class="btn" data-a="closeModal">Kapat</button></div>`, 'beast-detail book-sheet');
 };
 ACT.goStage = d => { closeModal(); ACT.gate({ tab: 'zones', zone: d.id.split('-')[0] }); };
 
+// Özet, güçlendirme ekranıyla aynı taban değerini gösterir. Rastgele yan nitelik eklenmez.
+function cardStat(b, g) {
+  const it = { b, g, p: minPlus(b) }, stats = mainStats(it);
+  const key = Object.keys(stats).find(k => !isCoef(k) && STAT_LABEL[k] && stats[k]);
+  return key ? statText({ [key]: stats[key] }, it) : '';
+}
 function cxItems() {
   const T = TYPES.find(t => t.k === CX.type) || TYPES[0], rows = entries(T.k).filter(([b]) => !T.armor || CX.cls === 'all' || itemBase(b).cls[0] === CX.cls);
   const card = ([b, g]) => {
-    const B = itemBase(b);
+    const B = itemBase(b), stat = cardStat(b, g);
+    const type = T.armor ? CLASSES[B.cls[0]].name : B.kind === 'weapon' ? (B.hands === 2 ? 'Çift el' : 'Tek el') : T.name;
     return `<button class="icard g${g}" data-a="cxItem" data-b="${b}" data-g="${g}">
       <span class="gn g${g}">${esc(B.name)}</span>${ico({ b, g, p: 0 })}
-      <small>Sv. ${B.req}${B.kind === 'armor' ? ' · ' + CLASSES[B.cls[0]].name : ''}</small></button>`;
+      <small><span>${type} · Sv. ${B.req}</span>${stat ? `<b>${stat}</b>` : ''}</small></button>`;
   };
   const group = g => {
     const list = rows.filter(r => r[1] === g);
@@ -272,20 +292,29 @@ function sourceRow(x, B) {
   if (x.t === 'npc') return `<div class="row">${resTile('akce', 'sm')}<div class="grow"><b>Zırhçı Korhan</b><br><span class="mut">Yemin Pazarı’ndaki zırh tezgâhında her zaman satılır; yaratıklardan düşmez.</span></div><span class="tag rate">${fmt(x.price)}<small>akçe</small></span></div>`;
   return '';
 }
+function wearerBadges(B) {
+  if (!B.cls || B.kind === 'jewel') return '';
+  const gender = (S.char?.look?.gender ?? S.char?.gender) === 'f' ? 'f' : 'm';
+  return `<div class="book-wearers">${B.cls.map(cls => {
+    const src = heroBust(S.faction, cls, gender);
+    return `<span>${src ? `<img src="${src}" alt="" draggable="false">` : ''}${CLASSES[cls].name}</span>`;
+  }).join('')}</div>`;
+}
 ACT.cxItem = async d => {
   const b = d.b, g = +d.g, B = itemBase(b), r = await run('codex.item', { b, g });
   if (!B || !r) return;
   const it = { b, g, p: minPlus(b) }, st = itemStats(it), top = itemStats({ ...it, p: maxPlusOf(it) }); // takı dışı eşya +1'den başlar
+  const badges = wearerBadges(B);
   const who = B.cls ? B.cls.map(c => CLASSES[c].name).join(', ') : 'Herkes', kind = B.kind === 'armor' ? `${SLOTS[B.type]} zırhı${B.set ? ` · ${B.set} seti` : ''}` : (WEAPONS[B.type] || JEWELS[B.type]).name;
-  showModal(`<h2 class="gn g${g}">${esc(B.name)}</h2><div class="in" style="text-align:left">
-    <section class="book-overview"><div class="phead cxhead">${ico(it, 'xl')}<div><p>${rarTag(g)} <b>${kind}</b>${handText(B)}</p><p>Gereken seviye: <b>${B.req}</b> · Kuşanan: <b>${who}</b></p>
+  showModal(`${bookTitle(B.name)}<div class="in" style="text-align:left">
+    <section class="book-overview" tabindex="0" aria-label="Özellikler"><div class="phead cxhead">${ico(it, 'xl')}<div><p>${rarTag(g)} <b>${kind}</b>${handText(B)}</p><p>Gereken seviye: <b>${B.req}</b>${badges ? '' : ` · Kuşanan: <b>${who}</b>`}</p>
       <p>${statText(st, it)}</p>${coefChips(st)}<p class="mut">+${maxPlusOf(it)} hâli: ${statText(top)} · Bileği taşı: ${STONES[stoneGrade(it)].name}</p></div>
-      ${B.cls && B.kind !== 'jewel' ? `<span class="cxwho">${B.cls.map(c => heroImg(c, false, 'sm', S.faction, DEF_W[c])).join('')}</span>` : ''}</div>
-    </section><section class="book-sources"><p class="sec"><b>Eşya kaynakları</b> <span class="mut">· düşme oranları</span></p>
+      </div>${badges}
+    </section><section class="book-sources" tabindex="0" aria-label="Kaynaklar"><p class="sec"><b>Eşya kaynakları</b> <span class="mut">· düşme oranları</span></p>
     ${r.rows.map(x => sourceRow(x, B)).join('')}
     <div class="row">${resTile('akce', 'sm')}<div class="grow"><b>Yemin Pazarı</b><br><span class="mut">Başka oyuncuların ilanlarından satın alınabilir. Tüccar ayrı bir tezgâhtır.</span></div></div>
     <p class="mut">Yaratık oranları kesim başınadır. Premium üyelik ve Üstün Irk bonusu kademe eşyası oranını artırır.</p>
-    </section></div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'cxbox');
+    </section></div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'cxbox book-sheet');
 };
 
 // B3 son5 (Çanta, P35 Bağımsız Çanta): "Seçili Eşya" gövdesi (.ivbody; ui-envanter.js itemCard) tam satıra yuvarlanır — Sohbet fitRows /
