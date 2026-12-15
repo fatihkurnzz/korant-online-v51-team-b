@@ -573,7 +573,7 @@ const K11_KUME = {
   sekme: () => [['g', 'Genel'], ['f', 'Irk'], ['c', 'Klan'], ['p', 'Özel']].map(([t, n]) => ['k11Sekme', n, t]),
 };
 ACT.k11Kume = d => { const L = K11_KUME[d.k]?.(); if (!L) return;
-  showModal(`<h2>${d.k === 'sekme' ? 'Sohbet kanalı' : d.k === 'kart' ? 'Arkadaşlar ve avantajlar' : 'Kısayollar'}</h2><div class="in"><div class="k11-liste">${L.map(([a, t, id]) => `<button class="btn k11-lb" data-a="${a}"${id ? ` data-tab="${id}"` : ''}>${t}</button>`).join('')}</div></div>`, 'k11m'); };
+  showModal(`<h2>${d.k === 'sekme' ? 'Sohbet kanalı' : d.k === 'kart' ? 'Arkadaşlar ve avantajlar' : 'Kısayollar'}</h2><div class="in"><div class="k11-liste">${L.map(([a, t, id]) => `<button class="btn k11-lb" data-a="${a}"${id ? ` data-tab="${id}"` : ''}>${t}</button>`).join('')}</div></div>`, 'k11m diyar-dialog'); };
 ACT.k11Sekme = d => { closeModal(); ACT.cbTab?.(d); };
 /** Küme kutuları: üyelerden biri 44 pikselden darsa küme kutusu açılır, üyeler dokunma almaz (tek hedef); değilse tersine. */
 function k11Olc() {
@@ -890,12 +890,14 @@ ACT.pfGo = d => { if (!['party', 'achs', 'clan'].includes(d?.to)) return; closeM
 // Grafik ayarı (ACT.gfx): ui-isik.js, kademeler gfx.js
 // Profil fotoğrafı: kendi kahramanların ve ansiklopedide keşfettiğin yaratıklar arasından seçilir
 ACT.avatarPick = () => {
-  const opt = (id, img) => `<button class="avopt ${S.avatar === id ? 'on' : ''}" data-a="avatarSet" data-id="${id}">${img}</button>`;
+  const active = S.avatar || `h:${clsOf(S)}`;
+  const opt = (id, img, name) => `<button class="avopt ${active === id ? 'on' : ''}" data-a="avatarSet" data-id="${id}" aria-pressed="${active === id}">
+    <span class="av-art" aria-hidden="true">${img}</span><span class="av-name">${esc(name)}</span></button>`;
   const mobs = Object.keys(S.codex).filter(m => MOBS[m]);
   showModal(`<h2>Profil fotoğrafı</h2><div class="in"><p class="mut">Karakterini ya da ansiklopedide keşfettiğin bir yaratığı seç.</p>
-    <div class="avgrid">${[clsOf(S)].map(c => opt(`h:${c}`, faceImg({ own: true, av: `h:${c}`, faction: S.faction }, 'lg'))).join('')}${mobs.map(m => opt(`m:${m}`, mobImg(m))).join('')}</div>
+    <div class="avgrid">${[clsOf(S)].map(c => opt(`h:${c}`, faceImg({ own: true, av: `h:${c}`, faction: S.faction }, 'lg'), CLASSES[c].name)).join('')}${mobs.map(m => opt(`m:${m}`, mobImg(m), MOBS[m].name)).join('')}</div>
     ${mobs.length ? '' : '<p class="mut">Yaratık keşfettikçe burada yeni seçenekler açılır.</p>'}
-    <div class="mbtns"><button class="btn" data-a="profile">Geri</button></div></div>`);
+    </div><div class="mbtns"><button class="btn" data-a="profile">Geri</button></div>`, 'diyar-dialog diyar-portraits');
 };
 ACT.avatarSet = async d => { if (await run('profile.avatar', { id: d.id })) { renderHud(); ACT.profile(); } };
 ACT.devEnergy = async () => { if (await run('dev.energy')) { renderHud(); } };

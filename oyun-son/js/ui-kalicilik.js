@@ -29,7 +29,7 @@ function otoIntro() {
   try { if (localStorage.getItem(OTO_INTRO)) return; } catch { return; }
   if (!OTO.ok() || (S.tut && !S.tut.end) || !$('#battleUI').hidden || !$('#modal').hidden || !$('#win').hidden) return;
   try { localStorage.setItem(OTO_INTRO, '1'); } catch { }
-  showModal(`<h2>OTO savaş</h2><p>Savaşta sağ alttaki <b>Otomatik</b> düğmesine dokunursan kahramanın yetenekleri ve iksirleri senin yerine kullanır.</p><p>Savaşa girmeden önceki ekranda <b>Oto: açık</b> seçersen savaş baştan otomatik başlar. İstediğin an Otomatik’e yeniden dokunup kontrolü geri alırsın.</p><div class="mbtns"><button class="btn green" data-a="closeModal">Anladım</button></div>`, 'oto-intro');
+  showModal(`<h2>OTO savaş</h2><p>Savaşta sağ alttaki <b>Otomatik</b> düğmesine dokunursan kahramanın yetenekleri ve iksirleri senin yerine kullanır.</p><p>Savaşa girmeden önceki ekranda <b>Oto: açık</b> seçersen savaş baştan otomatik başlar. İstediğin an Otomatik’e yeniden dokunup kontrolü geri alırsın.</p><div class="mbtns"><button class="btn green" data-a="closeModal">Anladım</button></div>`, 'oto-intro diyar-dialog');
 }
 setInterval(() => { if (S && !hud.hidden) otoIntro(); }, 1500);
 TUTLOCK.hold = () => !!(S?.tut && !S.tut.end && ['battle', 'bar'].includes(TUT_STEPS[S.tut.s])); // K2: ilk iki öğretici savaşında OTO kapalı başlar
@@ -553,7 +553,7 @@ ACT.devAsk = () => {
     <p>Oyunda değilken haber verelim mi?</p>
     <ul><li>${ri('energy')} Enerjin tamamen dolunca</li><li>${ri('ore')} Maden deposu dolunca</li><li>${ri('gift')} Günlük görevler ve takvim ödülü yenilenince</li><li>${ri('timer')} Keşif tamamlanınca</li><li>${ri('trophy')} Haftalık görevler yenilenince</li></ul>
     <p class="mut">Bildirimler bu cihazda kurulur; sunucudan gönderilmez. Günde en çok ${NOTIF_DEVICE_DAY_MAX} bildirim gelir, gece sessiz saat uygulanır. İstediğin kategoriyi Bildirimler → Ayarlar’dan kapatabilirsin.${DV.native ? '' : ' Tarayıcıda bildirim yalnızca oyun arka planda açık dururken gelir.'}</p>
-    <div class="mbtns"><button class="btn green" data-a="devYes">İzin ver</button><button class="btn" data-a="devNo">Şimdi değil</button></div></div>`);
+    <div class="mbtns"><button class="btn green" data-a="devYes">İzin ver</button><button class="btn" data-a="devNo">Şimdi değil</button></div></div>`, 'diyar-dialog');
 };
 const backToSettings = () => { if (cur()?.title === 'Bildirimler') redraw(); };
 ACT.devYes = async () => {

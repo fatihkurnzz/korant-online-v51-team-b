@@ -342,14 +342,14 @@ export function ganimetIste(anahtar, op, args, bitti) {
   return null;
 }
 ACT.vsAuto = () => { VS.auto = !VS.auto; try { localStorage.setItem('dd_oto', VS.auto ? '1' : '0'); } catch { } redraw(); };
-ACT.vsCoef = () => showModal(`<h2>Saldırı Türleri</h2><div class="in" style="text-align:left">${vsCoefTable(vsLeft(), VS.waves)}</div>`, 'cxbox');
+ACT.vsCoef = () => showModal(`<h2>Saldırı Türleri</h2><div class="in" style="text-align:left">${vsCoefTable(vsLeft(), VS.waves)}</div>`, 'cxbox diyar-dialog diyar-coef');
 ACT.vsStart = () => startBattle(VS.args, VS.auto);
 // Karakter ekranı (eşya, yetenek, nitelik); geri düğmesi bu ekrana döner
 ACT.vsForm = () => ACT.party({ back: 'vsReturn' });
 ACT.vsReturn = () => { if (VS) openWin({ title: VS.title, back: 'vsBack', scr: 'vs', render: renderVs }); else ACT.hub(); };
 ACT.sweep = async d => {
   const lv = S.lvl, r = await run('battle.sweep', { stage: VS.args.stage, tier: VS.args.tier || 0, n: +d.n }); if (!r) return;
-  showModal(`<h2>Seri Savaş</h2><div class="in"><p><b>${r.runs} savaş · ${r.wins} zafer</b></p><p>${ri('xp')} ${xpGain(r.xp, lv)} · ${ri('akce')} +${fmt(r.akce)} akçe</p>${r.levels ? levelUpNote(lv, S.lvl) : ''}${r.bagFull ? '<p class="warn">Çanta doldu: kalan savaşlar yapılmadı.</p>' : ''}${lootBox(r.loot) || '<p class="mut">Eşya düşmedi.</p>'}<div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`);
+  showModal(`<h2>Seri Savaş</h2><div class="in"><p><b>${r.runs} savaş · ${r.wins} zafer</b></p><p>${ri('xp')} ${xpGain(r.xp, lv)} · ${ri('akce')} +${fmt(r.akce)} akçe</p>${r.levels ? levelUpNote(lv, S.lvl) : ''}${r.bagFull ? '<p class="warn">Çanta doldu: kalan savaşlar yapılmadı.</p>' : ''}${lootBox(r.loot) || '<p class="mut">Eşya düşmedi.</p>'}<div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`, 'diyar-dialog diyar-sweep');
   redraw();
 };
 
@@ -366,7 +366,7 @@ function openStageVs(id, tier = 0) {
 ACT.exchange = d => {
   if (!d || !MOBS[d.boss]) return;
   const M = MOBS[d.boss];
-  showModal(`<h2>İz Takası</h2><div class="in"><p>${BOSS_PITY} iz karşılığında birini seç:</p>${M.uniques.map(b => { const it = { b, g: 2, p: 0 }; return `<button class="ibtn" data-a="exchangeDo" data-boss="${d.boss}" data-b="${b}">${ico(it)}<span>${itemLine(it)}</span></button>`; }).join('')}<div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
+  showModal(`<h2>İz Takası</h2><div class="in"><p>${BOSS_PITY} iz karşılığında birini seç:</p>${M.uniques.map(b => { const it = { b, g: 2, p: 0 }; return `<button class="ibtn" data-a="exchangeDo" data-boss="${d.boss}" data-b="${b}">${ico(it)}<span>${itemLine(it)}</span></button>`; }).join('')}</div><div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button></div>`, 'diyar-dialog diyar-exchange');
 };
 ACT.exchangeDo = async d => { const r = await run('boss.exchange', { boss: d.boss, b: d.b }); if (r) { closeModal(); toast(`${itemBase(d.b).name} çantana eklendi.`); redraw(); } };
 
