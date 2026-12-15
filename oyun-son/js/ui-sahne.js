@@ -127,13 +127,24 @@ function p23Mine(fill, faction) {
   if (!MS.raf && MB) MS.raf = requestAnimationFrame(mTick);
   return `<div class="mn-stage mn-p23" data-h="${h}" aria-hidden="true"><img class="p23m-bg" alt="" draggable="false"><img class="p23m-rock" alt="" draggable="false"><img class="p23m-shm" alt="" draggable="false"><img class="p23m-cart" alt="" draggable="false"><img class="p23m-man" alt="" draggable="false"><i class="p23m-spark"></i><b class="p23m-fly"></b></div>`;
 }
+function finishMineWalk() {
+  const end = MS.onEnd;
+  MS.phase = 'kaz'; MS.t0 = 0; MS.collecting = false;
+  MS.onUnload = MS.onEnd = MS.isCurrent = null;
+  end?.();
+}
 function mTick(t) {
   MS.raf = 0;
   const el = document.querySelector('.mn-p23');
+  if (MS.collecting && (!el || !MB || !MS.isCurrent())) finishMineWalk();
   if (!el || !MB) return; // pencere kapandı; sonraki mineScene çağrısı döngüyü yeniden başlatır
   MS.raf = requestAnimationFrame(mTick);
   if (document.hidden) return;
   const h = el.dataset.h, q = c => el.querySelector(c), man = q('.p23m-man'), calm = calmMn();
+  if (calm && MS.collecting) {
+    if (!MS.unloaded) MS.onUnload?.();
+    finishMineWalk();
+  }
   const shown = MS.collecting && !MS.unloaded ? MS.fillHold : MS.fillNow, full = shown >= 0.999;
   if (!MS.t0) MS.t0 = t;
   if (!el._bg) { el._bg = 1; setImg(q('.p23m-bg'), 'maden-' + h); }
@@ -147,7 +158,7 @@ function mTick(t) {
   else if (MS.phase === 'bekle') { st = 'bekle'; x = KAZ_X; fi = Math.floor(T / 250) % 4; }
   else if (MS.phase === 'git') { st = 'yuru'; fi = Math.floor(T / 100) % 6; x = KAZ_X + (BOS_X - KAZ_X) * Math.min(1, T / 1100); if (T >= 1100) { MS.phase = 'bosalt'; MS.t0 = t; } }
   else if (MS.phase === 'bosalt') { st = 'bosalt'; x = BOS_X; fi = Math.min(4, Math.floor(T / 140)); if (fi >= 2 && !MS.unloaded) { MS.unloaded = true; MS.onUnload?.(); } if (T >= 5 * 140 + 200) { MS.phase = 'don'; MS.t0 = t; } }
-  else if (MS.phase === 'don') { st = 'yuru'; flip = true; fi = Math.floor(T / 100) % 6; x = BOS_X + (KAZ_X - BOS_X) * Math.min(1, T / 1100); if (T >= 1100) { MS.phase = 'kaz'; MS.t0 = t; MS.collecting = false; MS.onEnd?.(); } }
+  else if (MS.phase === 'don') { st = 'yuru'; flip = true; fi = Math.floor(T / 100) % 6; x = BOS_X + (KAZ_X - BOS_X) * Math.min(1, T / 1100); if (T >= 1100) { finishMineWalk(); } }
   else { // kaz döngüsü
     fi = Math.floor(T / 125) % 6; if (fi === 3 && MS.lastF !== 3) { MS.hits++; MS.sparkT = t; } MS.lastF = fi;
   }
@@ -164,10 +175,13 @@ function mTick(t) {
 }
 /** Topla animasyonu: madenci arabaya yürür, boşaltır, kayaya döner. Boşaltma anında onUnload çağrılır (sunucuya toplama isteği);
  *  dönüş bitince çözülür. Animasyon yoksa (kareler inmedi / düşük grafik / hareketi azalt) hemen onUnload çağırıp çözülür. */
-export function p23MineCollect(onUnload) {
-  if (!p23On() || calmMn() || !MB || !document.querySelector('.mn-p23')) { onUnload(); return Promise.resolve(); }
-  if (MS.collecting && performance.now() - MS.cs < 6000) return Promise.resolve(); // 6 sn'den eski takılmış durumu sıfırla
-  return new Promise(res => { MS.cs = performance.now(); MS.collecting = true; MS.unloaded = false; MS.fillHold = MS.fillNow; MS.phase = 'git'; MS.t0 = performance.now();
+export function p23MineCollect(onUnload, isCurrent) {
+  if (MS.collecting) {
+    if (MS.isCurrent()) return Promise.resolve();
+    finishMineWalk();
+  }
+  if (!p23On() || calmMn() || !MB || !document.querySelector('.mn-p23')) return Promise.resolve(onUnload());
+  return new Promise(res => { MS.isCurrent = isCurrent; MS.collecting = true; MS.unloaded = false; MS.fillHold = MS.fillNow; MS.phase = 'git'; MS.t0 = performance.now();
     MS.onUnload = onUnload; MS.onEnd = res; if (!MS.raf) MS.raf = requestAnimationFrame(mTick); });
 }
 /** Boşaltmada uçan "+N cevher" yazısı (güncel sahne öğesinde). */

@@ -129,8 +129,16 @@ ACT.mine = () => openWin({ title: 'Maden', scr: 'maden', fitInterior: true, rend
 } });
 const p23On = () => document.documentElement.classList.contains('p23');
 ACT.mineCollect = async () => { // P23 K6: madenci arabaya yürür, boşaltır; boşaltma anında toplama isteği gider
-  const topla = async () => { const r = await doAct('mine.collect'); if (r) { toast(`+${fmt(r.ore)} cevher`); if (p23On()) p23MineFly(`+${fmt(r.ore)}`); } };
-  if (p23On()) await p23MineCollect(topla); else await topla(); };
+  const view = cur(), active = () => cur() === view;
+  const topla = async () => {
+    const r = await run('mine.collect');
+    if (!r || !active()) return;
+    redraw();
+    toast(`+${fmt(r.ore)} cevher`);
+    if (p23On()) p23MineFly(`+${fmt(r.ore)}`);
+  };
+  if (p23On()) await p23MineCollect(topla, active); else await topla();
+};
 ACT.mineUp = () => doAct('mine.upgrade');
 ACT.mineTrade = async d => { const r = await doAct('mine.trade', { k: d.k, n: +d.n }); if (r) lootToast(r.loot); };
 

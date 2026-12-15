@@ -59,7 +59,7 @@
   position:relative;display:flex;align-items:center;justify-content:space-evenly;gap:var(--pad);
   padding:var(--pad);border:1px solid #aa8754;border-radius:.36em;min-height:0;min-width:0;
   box-shadow:inset 0 0 0 2px #0d0c10,inset 0 0 0 3px #a6885233;
-  background:linear-gradient(115deg,var(--pit-ink),#272329)
+  background:linear-gradient(115deg,color-mix(in srgb,var(--pit-ink) 60%,transparent),#100c0b94),var(--a-ui_halk_panel_center_tile_512,none) center/280px,var(--pit-ink)
  }
  #game .ore-work section>div,#game .ore-deal>div:not(.ore-count) {
   display:grid;gap:.3em;flex:1;min-width:0;text-align:center
@@ -88,11 +88,17 @@
   height:auto!important;width:auto!important;max-width:46%;border:1px solid #ddb26f!important;border-radius:.28em!important;
   font:700 1em/1.1 "Source Serif 4",Georgia,serif!important;letter-spacing:normal!important;
   white-space:normal!important;text-align:center!important;color:#fff1cc!important;
-  background:linear-gradient(#99642d,#4b2916)!important;box-shadow:inset 0 0 0 2px #211408!important;
+  background:var(--r-sekme_pasif_v12_9slice,none) center/100% 100% no-repeat,#261e16!important;
+  border-color:#936d3d!important;text-shadow:0 1px 3px #000,0 0 4px #000;box-shadow:0 2px 4px #0008!important;
   touch-action:manipulation
  }
+ #game #win[data-scr=maden] .ore-board button[data-a=mineCollect]:enabled {
+  background:var(--r-buton_kusan_altin_v9_9slice,none) center/100% 100% no-repeat,#884415!important;
+  border-color:#ffce78!important
+ }
+ #game #win[data-scr=maden] .ore-board button:focus-visible {outline:2px solid #ffdf98!important;outline-offset:-4px}
  #game #win[data-scr=maden] .ore-count button {max-width:none;flex:1}
- #game #win[data-scr=maden] .ore-board button:disabled {filter:none!important;color:#cfbfa6!important;background:#302b2b!important;opacity:1!important;border-color:#7a694a!important}
+ #game #win[data-scr=maden] .ore-board button:disabled {filter:saturate(.32)!important;color:#b4a993!important;opacity:1!important;border-color:#7a694a!important}
  #game #win[data-scr=maden] .ore-board button:enabled:active {filter:brightness(1.3)}
  @media (max-height:520px),(max-width:900px),(orientation:portrait) {
   #game #win.full[data-scr=maden] .ore-board {padding:2px var(--pad);gap:2px}
