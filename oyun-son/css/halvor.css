@@ -124,7 +124,6 @@
   width:36.5%!important;max-width:36.5%!important;min-width:0!important;
   margin:0!important;box-sizing:border-box!important;padding:6px 8px!important;gap:6px!important;transition:none!important
  }
- #game:has(#win:not([hidden]) .lesson-stall) #tut .thole {box-shadow:0 0 0 200vmax #0804101c!important}
  #game:has(#win:not([hidden]) .lesson-stall) #tut .tarrow {visibility:hidden!important}
  #game:has(#win:not([hidden]) .lesson-stall) #tut .tpor {
   width:clamp(36px,calc(.105 * var(--lh)),100px)!important;height:auto!important;aspect-ratio:1

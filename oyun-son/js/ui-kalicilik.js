@@ -1015,7 +1015,7 @@ function place() {
   let x, y;
   const rbox = s => { const e = q1(s); return vis(e) ? lrect(e) : null; };
   // Metin yeni genişliğe aktıktan sonra ölç. Önceki karenin boyuyla yerleştirme.
-  let width = '', margin = 0, card;
+  let width = '', margin = 0, card, arrowRoom = true;
   const equipment = g.strip && el?.dataset.a === 'kxEquip' && F;
   if (g.strip === 'battle') {
     // Yatay ve döndürülmüş görünüm aynı mantıksal ölçülerle hesaplanır.
@@ -1045,14 +1045,28 @@ function place() {
       const opts = [[cl(cx - bw / 2, pad, W - bw - pad), F.y + F.h + gap], [cl(cx - bw / 2, pad, W - bw - pad), F.y - bh - gap],
         [F.x + F.w + gap, cl(cy - bh / 2, pad, H - bh - pad)], [F.x - bw - gap, cl(cy - bh / 2, pad, H - bh - pad)]];
       if (g.side === 'left') opts.unshift(opts.pop()); // P26 N3: önce hedefin solu (VS'de düşman kartı üstte-sağda kalır)
-      const fit = opts.find(([a, b]) => a >= pad && b >= pad && a + bw <= W - pad && b + bh <= H - pad);
-      const WB = rbox('#win:not([hidden]) .page'); [x, y] = fit || [cx > W / 2 ? pad : W - bw - pad, cy > H / 2 ? (WB && WB.y > pad ? WB.y + 4 : pad) : H - bh - pad];
+      const inside = ([a, b]) => a >= pad && b >= pad && a + bw <= W - pad && b + bh <= H - pad;
+      let fit = opts.find(inside);
+      if (!fit) {
+        // Dar alanda oku kaldırıp hedefe yaklaş. En son, hedefle en az kesişen köşeyi seç.
+        arrowRoom = false;
+        const right = W - bw - pad, bottom = H - bh - pad;
+        const edge = opts.map(([a,b]) => [cl(a, pad, right), cl(b, pad, bottom)]);
+        const overlap = ([a,b]) => Math.max(0, Math.min(a + bw, F.x + F.w) - Math.max(a, F.x)) *
+          Math.max(0, Math.min(b + bh, F.y + F.h) - Math.max(b, F.y));
+        fit = edge.find(pos => !overlap(pos));
+        if (!fit) {
+          const corners = [[pad,pad],[right,pad],[pad,bottom],[right,bottom]];
+          fit = corners.reduce((best,pos) => overlap(pos) < overlap(best) ? pos : best);
+        }
+      }
+      [x, y] = fit;
     } else { x = (W - bw) / 2; const WB = rbox('#win:not([hidden]) .page'); y = !F && g.btn ? (H - bh) / 2 - 16 : WB && WB.y > pad ? WB.y + 4 : pad; } // pencere açıkken başlığı örtme (23 Kas) // bilgi adımı ortada; hedefsiz yön tarifi üstte
   }
   x = Math.max(pad, Math.min(W - bw - pad, x)); y = Math.max(pad, Math.min(H - bh - pad, y));
   css(bub, `left:${Math.round(x)}px;top:${Math.round(y)}px${bub.style.maxWidth ? `;max-width:${bub.style.maxWidth}` : ''}${bub.style.left ? '' : ';transition:none'}`); // ilk yerleşim kaymadan
   // Ok: kutudan hedefe doğru, çerçevenin hemen dışında durur ve hedefi gösterir
-  if (F && !g.strip) {
+  if (F && !g.strip && arrowRoom) {
     const cx = F.x + F.w / 2, cy = F.y + F.h / 2, dx = x + bw / 2 - cx, dy = y + bh / 2 - cy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
     const t = Math.min(Math.abs(ux) > 1e-3 ? (F.w / 2 + 4) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? (F.h / 2 + 4) / Math.abs(uy) : 1e9);
     const ax = cx + ux * (t + 19), ay = cy + uy * (t + 19), ang = Math.atan2(-uy, -ux) * 180 / Math.PI;
