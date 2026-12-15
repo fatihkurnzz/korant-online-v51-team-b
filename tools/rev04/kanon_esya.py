@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # esleme/ekipman.json (ajan analizi + entegratör hükmü) → kanon/esya.json. 128 px türevler bayt aynı kullanılır.
-# Kararlar: tam set önizlemeleri yuvaya basılmaz (girmez). UYUMSUZ 13 Savaşçı parçasından haç motifli 6'sı aynı çizimin haçsız
-# (güneş motifli) Şifacı eşiyle karşılanır; A001/A002 Savaşçı (keten/kumaş — sınıf uyumsuz) 9 parça eski grafikte kalır.
+# Ana kanondaki geçici karşılıkların önüne yayında NB3 R01 ve E01 geçer.
 import json
 from pathlib import Path
 D = Path(__file__).resolve().parent
@@ -30,5 +29,11 @@ for x in d:
     cik.append({'k': 'esya:' + i, 'paket': 'esya', 'kaynak': k['kaynak128'].replace('<KOK>/', ''),
                 'sha256': k['sha256_128'], 'kod': x['kod'], 'hukum': x['hukum'], 'not': n})
 (D / 'kanon/esya.json').write_text(json.dumps(cik, ensure_ascii=False, indent=0) + '\n', 'utf8')
+# Kitte kullanılan E01 parçalarını eski grafik ihtiyacı olarak listeleme.
+nb3 = json.loads((D.parent / 'astra/nb3.json').read_text('utf8'))
+kit = json.loads((D.parents[1] / 'oyun-son/js/kit-dizin.js').read_text('utf8').split(' = ', 1)[1].strip().rstrip(';'))
+mevcut = {x[0] for x in kit['parts']}
+e01 = {v[0] for ad, v in nb3.items() if ad.startswith('E01_')} & mevcut
+eski = [x for x in eski if 'nb3_' + x['oyun_kimligi'].replace(':', '_') not in e01]
 (D / 'esleme/esya_eski_kalan.json').write_text(json.dumps(eski, ensure_ascii=False, indent=1) + '\n', 'utf8')
 print(len(cik), 'kanon satırı;', len(eski), 'UYUMSUZ eski grafikte')

@@ -240,6 +240,22 @@ def uret():
     print(f'toplam {len(man)} parça, {len(dizin)} paket, {toplam} bayt, sürüm {surum}')
 
 
+def ek_paketler():
+    """Ayrı üreticilerin yayın kayıtlarını doğrudan oyun dizinlerinden oku."""
+    def oku(ad, ayir=' = '):
+        metin = (OYUN / 'js' / (ad + '.js')).read_text('utf8')
+        return json.JSONDecoder().raw_decode(metin.split(ayir, 1)[1].lstrip())[0]
+
+    for ad in ('ahir', 'astra', 'iskele'):
+        yield ad, oku(ad + '-dizin')
+    for ad in ('destan', 'sunum'):
+        yield from oku(ad + '-dizin').items()
+    for ad in ('vahran', 'sonuc'):
+        yield ad, oku('rev04', 'const ' + ad + ' = ')
+    kit = oku('kit-dizin')
+    yield 'kit', {'h': kit['h'], 'n': sum(x[2] for x in kit['parts'])}
+
+
 def denetle(hazir=None):
     """Hazır tamponlar ya da depodaki paketler manifest/dizinle tutarlı mı (kaynak gerekmez)."""
     var = (lambda f: f.is_file()) if hazir is None else (lambda f: f in hazir)
@@ -265,8 +281,19 @@ def denetle(hazir=None):
         if p not in R4['p'] or R4['p'][p]['h'] != d['sha256'] or R4['p'][p]['n'] != d['bayt']:
             hata.append(f'dizin kaydı uyuşmuyor: {p}')
     paket_yollari = (OYUN / 'img/r4').glob('*.bin') if hazir is None else (f for f in hazir if f.parent == OYUN / 'img/r4' and f.suffix == '.bin')
+    bilinen = set(m['paketler'])
+    if hazir is None:
+        for ad, kayit in ek_paketler():
+            yol = f'img/r4/{ad}.bin'
+            if ad in bilinen or kayit.get('u', yol).split('?')[0] != yol:
+                hata.append(f'ek dizin yolu uyuşmuyor: {ad}')
+                continue
+            bilinen.add(ad)
+            dosya = OYUN / yol
+            if not dosya.is_file() or dosya.stat().st_size != kayit['n'] or sha(dosya.read_bytes()) != kayit['h']:
+                hata.append(f'ek paket eksik veya karması/boyu uyuşmuyor: {ad}')
     for f in paket_yollari:
-        if f.stem not in m['paketler']:
+        if f.stem not in bilinen:
             hata.append(f'manifestte olmayan paket: {f.name}')
     gor = set()
     dizin_v = {p: {k: (o, n) for k, o, n in d['v']} for p, d in R4['p'].items()}
