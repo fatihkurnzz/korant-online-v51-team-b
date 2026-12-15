@@ -20,7 +20,7 @@ import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWi
 import { dailyQuestsHtml } from './ui-town.js';
 import { questBoard } from './ui-gorev.js';
 import './ui-hub.js'; // sıra: Profil penceresi (ACT.profile) bu modülden önce tanımlanmış olmalı
-import { view } from './orient.js';
+import { view, onView } from './orient.js';
 import { BT, TUTLOCK, OTO } from './combat.js';
 OTO.ok = () => (S?.lvl | 0) >= OTO.lvl; // OTO.lvl (combat.js) şu an 1: OTO her seviyede açık (22 Kas); eski not "10. seviyede açılır" geçersiz
 // 10. seviyeye girince ana ekranda bir kez OTO tanıtımı (pop-up)
@@ -587,12 +587,23 @@ const TUT_OFF = new URLSearchParams(location.search).get('tut') === '0';
 const layer = document.createElement('div');
 layer.id = 'tut'; layer.hidden = true;
 document.getElementById('game').appendChild(layer);
-const TU = { sig: '', busy: false, card: null, mode: '', g: null, el: null, typed: '', tyT: 0, scrolled: '', st: 0, lr: '' };
+const TU = { sig: '', busy: false, card: null, mode: '', g: null, el: null, typed: '', tyT: 0, scrolled: false, layout: '', st: 0, lr: '' };
 // Görünür ilk eşleşme (sehir2'de eski .dock gizli, yerine .s2-dock düğmeleri görünür); yoksa ilk eşleşme
 const q1 = s => { const l = document.querySelectorAll(s); for (const e of l) if (e.getClientRects().length) return e; return l[0] || null; };
 const vis = el => !!el && el.getClientRects().length > 0;
 // Hedef kaydırılan bir kabın (ör. Parti'nin sağ sütunu) kenarından taşıyorsa ekranda olsa da dokunuş kaba düşer: önce görünür alana kaydırılır
-const clipped = el => { const r = el.getBoundingClientRect(); for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { if (!/(auto|scroll|hidden)/.test(getComputedStyle(a).overflowY)) continue; const b = a.getBoundingClientRect(); if (r.top < b.top - 1 || r.bottom > b.bottom + 1) return true; } return false; };
+// Ekran döndüğünde yatay ve dikey kaydırıcılar fiziksel eksen değiştirir.
+function clipped(el) {
+  const r = el.getBoundingClientRect();
+  for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+    const style = getComputedStyle(a);
+    if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
+    const b = a.getBoundingClientRect();
+    if (style.overflowX !== 'visible' && (r.left < b.left - 1 || r.right > b.right + 1)) return true;
+    if (style.overflowY !== 'visible' && (r.top < b.top - 1 || r.bottom > b.bottom + 1)) return true;
+  }
+  return false;
+}
 const lrect = el => { const r = el.getBoundingClientRect(); return view.rot ? { x: r.top, y: window.innerWidth - r.right, w: r.height, h: r.width } : { x: r.left, y: r.top, w: r.width, h: r.height }; };
 const Z1 = ZONES[0].name;
 // Anlatıcılar (özgün, sadeleştirilmiş çizimler): Elentha'da örgülü saçlı izci Prenses Lira, Kragmir'de savaş boyalı, kemik takılı kadın şaman
@@ -610,7 +621,7 @@ const guideTitles = {
 };
 function guideProgress(step, total) {
   const title = guideTitles[TUT_STEPS[step - 1]] || 'Öğretici';
-  return `<div class="tstage" role="progressbar" aria-label="${title}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}">
+  return `<div class="tstage" role="progressbar" aria-label="${title}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}" aria-valuetext="Adım ${step} / ${total}">
     <span>${title}</span><i aria-hidden="true" style="--steps:${total}"><b style="width:${100 * step / total}%"></b></i>
   </div>`;
 }
@@ -753,25 +764,33 @@ function guide() {
 // ---- Anlatıcı paneli: harf harf yazılır, dokununca tamamlanır ----
 // Görünen metin (.ttxt) sözlük katmanınca çevrilir ve yerini tutar (kutu yazılırken büyüyüp kaymaz); üstündeki
 // kopya (.ttype, translate="no") harf harf doldurulur, bitince kaldırılır.
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const typeStop = () => { clearInterval(TU.tyT); TU.tyT = 0; const p = layer.querySelector('.ttxt'); if (p) p.style.visibility = ''; layer.querySelector('.ttype')?.remove(); };
+const gentleMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = () => gentleMotion.matches || document.documentElement.classList.contains('motion-less');
+const typeStop = () => { clearInterval(TU.tyT); TU.tyT = 0; const p = layer.querySelector('.ttxt'); if (p) p.style.opacity = ''; layer.querySelector('.ttype')?.remove(); };
 const typing = () => !!TU.tyT || !!layer.querySelector('.ttype');
 function typeStart(key) {
   const p = layer.querySelector('.ttxt');
   if (!p) return;
   if (key === TU.typed || reduced() || document.documentElement.classList.contains('gfx-low')) { TU.typed = key; return; }
-  TU.typed = key; clearInterval(TU.tyT); p.style.visibility = 'hidden';
+  TU.typed = key; clearInterval(TU.tyT); p.style.opacity = '0';
   TU.tyT = setTimeout(() => { // sözlük katmanı metni çevirsin, sonra kopyala
-    if (!p.isConnected) return;
-    const c = p.cloneNode(true); c.className = 'ttype'; c.setAttribute('translate', 'no'); c.style.visibility = 'visible';
+    if (!p.isConnected || reduced()) return typeStop();
+    const c = p.cloneNode(true); c.removeAttribute('role'); c.className = 'ttype'; c.setAttribute('aria-hidden', 'true'); c.setAttribute('translate', 'no'); c.style.opacity = '';
     const nodes = [], w = document.createTreeWalker(c, 4); for (let n; (n = w.nextNode());) { nodes.push([n, n.data]); n.data = ''; }
     p.after(c);
-    let i = 0, k = 0; const total = nodes.reduce((a, [, s]) => a + s.length, 0);
+    // Sadece yeni harfleri yaz. Tamamlanan metin düğümlerine yeniden dokunma.
+    let index = 0, offset = 0;
     TU.tyT = setInterval(() => {
-      k += 2;
-      if (k >= total) return typeStop();
-      for (; i < nodes.length; i++) { const [n, s] = nodes[i], before = nodes.slice(0, i).reduce((a, [, t]) => a + t.length, 0); if (k < before + s.length) { n.data = s.slice(0, k - before); break; } n.data = s; }
-      i = 0;
+      if (reduced() || !p.isConnected) return typeStop();
+      for (let left = 2; left && index < nodes.length;) {
+        const [node, text] = nodes[index];
+        const count = Math.min(left, text.length - offset);
+        offset += count;
+        left -= count;
+        node.data = text.slice(0, offset);
+        if (offset === text.length) { index++; offset = 0; }
+      }
+      if (index === nodes.length) typeStop();
     }, 24);
   }, 30);
 }
@@ -787,7 +806,7 @@ function tutTick() {
   // P26 K4: açılış hikâyesi ve ilk savaşın ganimeti 2B orman sahnesinde (orman.js) anlatılır; sahne en üstteyken katman gizli
   const on = !!S && !TUT_OFF && !document.getElementById('loading') && (tutActive(S) || !!TU.card) && !story && !ormanSahne();
   if (!on) { if (!layer.hidden) { typeStop(); layer.hidden = true; layer.innerHTML = ''; TU.sig = ''; TU.mode = ''; TU.g = null; } return; }
-  layer.hidden = false;
+  if (layer.hidden) layer.hidden = false;
   // Kart: kurtarma illüstrasyonu ve bitiş kutlaması (ortada, arkası karartılmış)
   if (TUT_STEPS[S.tut.s] === 'worm' && S.tut.f?.worm && onHub()) {
     if (TU.sig !== 'card:rescue') {
@@ -814,17 +833,17 @@ function tutTick() {
   // Bilgi adımı (Devam) açık bir pencerenin (ör. tüccarın sözü) üstüne binmez: pencere kapanana dek şerit olarak bekler
   if (g.btn && !g.strip && vis(q1('#modal .box'))) g = { text: `${g.text} <small class="twait">Pencereyi kapatınca devam edelim.</small>`, strip: 'modal' };
   TU.g = g;
-  const sig = `${S.tut.s}|${g.text}|${g.btn || ''}|${g.strip || ''}`;
+  const sig = `${S.tut.s}|${g.text}|${g.btn || ''}|${g.strip || ''}|${g.target || ''}`;
   if (sig !== TU.sig) {
-    TU.sig = sig; TU.el = null; TU.scrolled = '';
+    TU.sig = sig; TU.el = null; TU.scrolled = false;
     const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length, step = S.tut.s + 1; // P26 K4: ormanda rehber Şaman Yashka
     bub.style.removeProperty('max-width');
     bub.className = `tbub ${g.strip ? 'strip' : ''} ${g.strip === 'battle' ? 'grove-tip' : ''}`;
-    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small></span></div>${guideProgress(step, total)}<div class="tline"><p class="ttxt">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
+    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small></span></div>${guideProgress(step, total)}<div class="tline"><p class="ttxt" role="status" aria-atomic="true">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
     bub.classList.remove('tin-anim'); void bub.offsetWidth; bub.classList.add('tin-anim');
     typeStart(`${S.tut.s}|${g.text}`);
   }
-  const go = layer.querySelector('[data-t="next"]'); if (go) go.disabled = TU.busy;
+  const go = layer.querySelector('[data-t="next"]'); if (go && go.disabled !== TU.busy) go.disabled = TU.busy;
   place();
 }
 // Yerleşim her karede güncellenir (boyut değişimi, kaydırma, kamera): halka hedefin üstünde; kutu hedefin altında,
@@ -832,7 +851,7 @@ function tutTick() {
 function place() {
   const g = TU.g, bub = layer.querySelector('.tbub');
   if (TU.mode !== 'guide' || !g || !bub) return;
-  if (g.target && !(TU.el && TU.el.isConnected && TU.el.matches(g.target) && vis(TU.el))) { TU.el = q1(g.target); TU.st = 0; TU.lr = ''; }
+  if (g.target && !(TU.el && TU.el.isConnected && TU.el.matches(g.target) && vis(TU.el))) { TU.el = q1(g.target); TU.st = 0; TU.lr = ''; TU.scrolled = false; }
   const el = g.target ? TU.el : null;
   const W = view.w, H = view.h, pad = 6;
   let R = vis(el) ? lrect(el) : null;
@@ -841,7 +860,14 @@ function place() {
   if (measuring) { const k = `${Math.round(R.x)},${Math.round(R.y)},${Math.round(R.w)}`; TU.st = k === TU.lr ? TU.st + 1 : 0; TU.lr = k; if (TU.st < 3) R = null; }
   // Yeni hedef hareket ederken anlatıcıyı önce ekranın tepesine, sonra hedefe taşıma.
   bub.classList.toggle('t-measuring', !!measuring && !R && !g.strip);
-  if (R && (R.x < 0 || R.y < 0 || R.x + R.w > W || R.y + R.h > H || clipped(el)) && TU.scrolled !== TU.sig) { TU.scrolled = TU.sig; el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); R = lrect(el); } // ekran dışındaki hedef görünür alana getirilir
+  // Aynı adımda ekranın yönü veya ölçüsü değişirse hedefi yeniden görünür kıl.
+  const layout = `${W}/${H}/${view.rot}`;
+  if (TU.layout !== layout) { TU.layout = layout; TU.scrolled = false; }
+  if (R && !TU.scrolled && (R.x < 0 || R.y < 0 || R.x + R.w > W || R.y + R.h > H || clipped(el))) {
+    TU.scrolled = true;
+    el.scrollIntoView({ block:'nearest', inline:'nearest', behavior:'instant' });
+    R = lrect(el);
+  }
   if (R && !(R.x < W && R.y < H && R.x + R.w > 0 && R.y + R.h > 0 && R.w > 0)) R = null;
   const css = (e, v) => { if (e._css !== v || !e.style.cssText) { e._css = v; e.style.cssText = v; } }; // tarayıcının cssText'i yazılan metinden farklı biçimlenir: son yazılanla karşılaştır (her karede yeniden yazma)
   const [hole, ring, pulse, arrow, dim] = ['.thole', '.tring', '.tpulse', '.tarrow', '.tdim'].map(s => layer.querySelector(s));
@@ -854,7 +880,10 @@ function place() {
   else for (let i = 0; i < 4; i++) setB(i, 0, 0, 0, 0);
   dim.classList.toggle('on', !g.strip && !F && !!g.btn);
   const rad = F ? Math.min(18, Math.max(8, Math.min(F.w, F.h) / 2)) : 0, box = F ? `left:${F.x}px;top:${F.y}px;width:${F.w}px;height:${F.h}px;border-radius:${rad}px` : '';
-  hole.hidden = !F || !!g.strip; ring.hidden = pulse.hidden = !F;
+  const hideHole = !F || !!g.strip;
+  if (hole.hidden !== hideHole) hole.hidden = hideHole;
+  if (ring.hidden !== !F) ring.hidden = !F;
+  if (pulse.hidden !== !F) pulse.hidden = !F;
   if (F) { css(hole, box); css(ring, box); css(pulse, box); }
   let x, y;
   const rbox = s => { const e = q1(s); return vis(e) ? lrect(e) : null; };
@@ -900,11 +929,14 @@ function place() {
     const cx = F.x + F.w / 2, cy = F.y + F.h / 2, dx = x + bw / 2 - cx, dy = y + bh / 2 - cy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
     const t = Math.min(Math.abs(ux) > 1e-3 ? (F.w / 2 + 4) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? (F.h / 2 + 4) / Math.abs(uy) : 1e9);
     const ax = cx + ux * (t + 19), ay = cy + uy * (t + 19), ang = Math.atan2(-uy, -ux) * 180 / Math.PI;
-    arrow.hidden = false; css(arrow, `left:${Math.round(ax)}px;top:${Math.round(ay)}px;transform:translate(-50%,-50%) rotate(${Math.round(ang)}deg)`);
-  } else arrow.hidden = true;
+    if (arrow.hidden) arrow.hidden = false;
+    css(arrow, `left:${Math.round(ax)}px;top:${Math.round(ay)}px;transform:translate(-50%,-50%) rotate(${Math.round(ang)}deg)`);
+  } else if (!arrow.hidden) arrow.hidden = true;
 }
 let rafOn = false;
 let placeAt = 0; // yerleşim ~30 kare/sn yeter (3B sahne de ana üste 30 kare/sn çizilir)
+// Boyut değişiminde sıradaki kareyi 30 Hz zamanlayıcısına takılmadan ölç.
+onView(() => { placeAt = 0; });
 const loop = t => { if (layer.hidden || TU.mode !== 'guide') { rafOn = false; return; } if (!(t - placeAt < 30)) { placeAt = t; place(); } requestAnimationFrame(loop); };
 const kick = () => { if (!rafOn && !layer.hidden && TU.mode === 'guide') { rafOn = true; requestAnimationFrame(loop); } };
 layer.addEventListener('click', async e => {

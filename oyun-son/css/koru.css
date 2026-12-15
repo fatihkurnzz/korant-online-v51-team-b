@@ -676,3 +676,30 @@
  html.r4-astra #tut .tbub:not(.strip) .tprog {min-width:5.4em}
  html.r4-astra #tut .tbub:not(.strip) .ttxt {overflow-wrap:anywhere}
 }
+
+/* Küçük rehberde okuma alanı sabit kalır, geçişler oyuncunun hareket ayarını izler. */
+@layer astra {
+ html.r4-astra #tut .tbub:not(.strip) {
+  background:linear-gradient(120deg,color-mix(in srgb,var(--a-ana) 86%,transparent),var(--a-derin)),
+    var(--a-ui_halk_panel_center_tile_512) center/240px!important
+ }
+ html.r4-astra #tut .tbub:not(.strip) .tprog small {
+  display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums!important;
+  color:#ffe9b4!important
+ }
+ html.r4-astra #tut .tbub .tline :is(.ttxt,.ttype) {overflow-wrap:anywhere;text-wrap:pretty}
+ html.r4-astra #tut .tbub .tstage i {
+  background:#15161d;box-shadow:0 0 0 1px #08090b,0 0 0 2px #b08e514a
+ }
+ html.r4-astra #tut .tbub:not(.strip) .tstage {padding-bottom:2px}
+ html.r4-astra #tut .tbub .tgo:focus-visible {
+  outline:2px solid #fff1ae!important;outline-offset:-4px!important
+ }
+ html.r4-astra #tut .tbub .tgo:active {transform:none!important;scale:1!important}
+ /* Çerçeve ve ok, dokunulabilir açıklıkla aynı karede taşınır. */
+ html #tut :is(.tblk,.thole,.tring,.tarrow,.tpulse) {transition:none!important}
+ html.motion-less #tut :is(.tpulse,.tring,.tarrow i,.tgo i,.tbub) {
+  transition:none!important;animation:none!important
+ }
+ html.motion-less #tut .tpulse {display:none!important}
+}
