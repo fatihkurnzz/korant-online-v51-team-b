@@ -498,3 +498,79 @@ html.k11[data-faction=ocak] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n {ba
  #hud .realm[data-irk=sancak] .r-prem {top:26%;height:28%}
  #hud .realm[data-irk=sancak] .r-prem span {height:65%}
 }
+
+/* Gönderen ve mesaj aynı satır ölçüsünü izler. Dar alanda tek satır
+   okunur, tam metne dokunarak ulaşılır. */
+@layer astra {
+ html.k11 #game #chatbar .cb-msgs>.cl {
+  width:100%!important;align-self:stretch!important;text-align:left!important;
+  padding-inline:0!important;letter-spacing:normal!important
+ }
+ html.k11 #game #chatbar .cb-msgs>.cl :is(b,.cb-channel) {
+  font:inherit!important;letter-spacing:inherit!important;text-shadow:inherit!important
+ }
+ html.k11 #game #chatbar .cb-msgs>.cl b {font-weight:600!important;color:#f4e5ca!important}
+ @container chat (width >= 560px) {
+  html.k11 #game #chatbar .cb-msgs {
+   background:linear-gradient(90deg,#0303046b,transparent)!important;
+   padding-top:1.1%!important
+  }
+  html.k11 #game #chatbar .cb-msgs>.cl {
+   font:400 3.76cqw/1.22 "K11 Sans",Arial,sans-serif!important;
+   color:#fffaf2!important;text-shadow:0 1px 2px #000!important
+  }
+  html.k11 #game #chatbar .cb-msgs>.cl b {font-weight:500!important;color:inherit!important}
+ }
+}
+
+/* Oyuncu bilgisi değişirken sabit kalan başlık şeridi ve metal çerçeve. */
+#hud .realm .r-identity::before {
+ content:"";position:absolute;pointer-events:none;
+ inset:7% 4% 69% 34%;border-block:1px solid #cab8916b;
+ background:linear-gradient(90deg,#0b1318,#11212c 45%,#0b1319 95%,transparent);
+ box-shadow:0 2px 2px #020204a1,inset 0 2px 4px #0006
+}
+#hud .realm[data-irk=ocak] .r-identity::before {
+ inset:14.2% 12.4% 67.5% 31.9%;clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%,4% 50%);
+ background:linear-gradient(180deg,#af9570,#431312 8%,transparent 42%,#300708 93%,#927864),
+   linear-gradient(90deg,#281213,#64201c 32%,#2c0d0d 98%);
+ border:0
+}
+#hud .realm .r-face {box-shadow:0 0 0 1px #937444,0 0 0 2px #0c0c11}
+#hud .realm .r-face::after {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ box-shadow:inset 0 0 .62cqw #060607b5; border-radius:inherit
+}
+#hud .realm .r-tools button {
+ border-color:#998565;background:linear-gradient(#50606d,#263544 16%,transparent 62%,#03080e80),var(--slot);
+ box-shadow:inset 0 0 0 .1cqw #080604,inset 0 .14cqw .06cqw #cab7908a,inset 0 -.08cqw .32cqw #000,0 .1cqw .14cqw #000
+}
+#hud .realm[data-irk=ocak] .r-tools button:first-child {
+ background:linear-gradient(#7e6c57,#392f29 19%,#1f1b17)
+}
+#hud .realm .r-tools button+button {
+ background:linear-gradient(transparent 49%,#2a160760 52%,transparent 90%),radial-gradient(ellipse at bottom,#b77c35,#3a2416 75%,#614934)
+}
+#hud .realm .r-tools button {display:grid;place-items:center}
+#hud .realm .r-tools button:active {filter:brightness(1.28)}
+#hud .realm .r-tools i {translate:0 9%}
+#hud .realm .r-exp i {
+ background:linear-gradient(180deg,#844408,#f9cc70 30%,#ffdf85 51%,#b9802c 85%,#79411e);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%,min(3px,3%) 50%);
+ box-shadow:0 0 .22cqw #ffbc5661;border-radius:.12cqw
+}
+#hud .realm .r-exp:not([aria-valuenow="0"]) i::after {
+ width:min(12%,.53cqw);background:linear-gradient(90deg,transparent,#fff2ae);box-shadow:.12cqw 0 .36cqw #ffdb7f
+}
+@container realm (width >= 1910px) and (height > 580px) {
+ #hud .realm .r-identity strong {top:10.4%;font-size:1.29cqw;max-width:41%}
+ #hud .realm[data-irk=ocak] .r-profile .r-identity strong {top:16.9%;font-size:1.16cqw}
+}
+@container realm (max-width:1909px) or (max-height:580px) {
+ #hud .realm .r-identity::before {display:none}
+}
+/* B portrelerinde yüzlerin çizim içindeki merkezleri ve omuz hizaları farklı. */
+#hud .realm[data-irk=sancak] .r-face.warrior-f img.v15por {transform:scale(2.04);transform-origin:86% 10%}
+#hud .realm[data-irk=sancak] .r-face.warrior-m img.v15por {transform:scale(1.84);transform-origin:47% 10%}
+#hud .realm[data-irk=ocak] .r-face.warrior-f img.v15por {transform:scale(2.15);transform-origin:84% 0}
+#hud .realm[data-irk=ocak] .r-face.warrior-m img.v15por {transform:scale(1.77);transform-origin:64% 5%}

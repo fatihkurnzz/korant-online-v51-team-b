@@ -606,6 +606,7 @@ function k11Sohbet() {
   }
 }
 function k11Html(pts, qr) {
+  const face = S.char?.cls === 'warrior' ? ((S.char.look?.gender ?? S.char.gender) === 'f' ? 'warrior-f' : 'warrior-m') : '';
   const t = myTier(), need = xpNeed(S.lvl), xp = need > 0 ? Math.max(0, Math.min(100, 100 * S.xp / need)) : 0, f = S.faction === 'ocak' ? 'ocak' : 'sancak';
   const wk = weeklyReady(S) + monthlyReady(S), en = energyNow();
   const nav = [['party', 'karakter', 'Karakter', pts || ''], ['bag', 'canta', 'Çanta', S.items.length >= BAG_LIMIT ? '!' : ''], ['codex', 'ansiklopedi', 'Ansiklopedi', ''], ['quests', 'gorev', 'Görevler', qr + wk || ''], ['clan', 'klan', 'Klan', ''], ['shop', 'kervan', 'Kervan', '']];
@@ -620,7 +621,7 @@ function k11Html(pts, qr) {
   const utilities = [['mail','Posta'], ['achs','Başarımlar'], ['settings','Ayarlar']];
   const profile = `<div class="r-profile" data-region="karakter_karti">
     <button data-a="profile" class="r-identity k11h-pf" aria-label="${esc(S.name)} · Seviye ${S.lvl}">
-      <span class="r-face">${v15PortreImg() || avatarImg('ava')}</span>
+      <span class="r-face ${face}">${v15PortreImg() || avatarImg('ava')}</span>
       <strong translate="no">${esc(S.name)}</strong>
       <span class="r-level"><span>Sv.</span>${S.lvl}</span>
       <span class="r-power"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m2 2 5 1 18 19 3-2 1 2-3 3 4 4-2 2-4-4-3 3-2-2 3-3L3 7Zm28 0-1 5-8 9-4-4L25 3ZM4 20l3 2 5-5 3 3-5 5 3 3-2 2-3-3-4 4-2-2 4-4-3-3Z"/></svg> <span>Güç</span> ${fmt(partyPower(S))}</span>
