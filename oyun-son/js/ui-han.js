@@ -32,7 +32,9 @@ function confirmHtml() {
   if (!pending || !b) return '';
   const old = DRINKS[b.id], next = DRINKS[pending], renew = pending === b.id;
   return `<div class="kh-onay" role="alertdialog" aria-modal="true" aria-labelledby="kh-baslik" aria-describedby="kh-degisim">
-    <section><h3 id="kh-baslik">${renew ? 'Han etkisini yenile' : 'Han etkisini değiştir'}</h3>
+    <section>
+      <button type="button" class="kh-close" data-a="hanVazgec" aria-label="Kapat">✕</button>
+      <h3 id="kh-baslik">${renew ? 'Han etkisini yenile' : 'Han etkisini değiştir'}</h3>
       <div id="kh-degisim">
         <p><b>Mevcut</b> · ${esc(old.name)} · ${buffLeft(b)}</p>
         <p><b>Yeni</b> · ${esc(next.name)} · ${esc(next.desc)}</p>
@@ -58,7 +60,15 @@ function hanRedraw() {
   const dialog = confirmHtml();
   // Onay, kaydırılabilen kartlardan bağımsız ve döndürülen oyun alanının içinde.
   for (const el of root.children) el.inert = !!dialog;
-  if (dialog) root.insertAdjacentHTML('beforeend', dialog);
+  if (dialog) {
+    root.insertAdjacentHTML('beforeend', dialog);
+    const panel = root.querySelector('.kh-onay');
+    panel.addEventListener('click', e => {
+      if (e.target !== panel || !pending) return;
+      e.stopPropagation();
+      ACT.hanVazgec();
+    });
+  }
 }
 
 async function drink(id, confirm) {
@@ -85,7 +95,7 @@ ACT.hanIc = d => {
   if (id !== 'corba' && b) {
     pending = id;
     hanRedraw();
-    document.querySelector('#p28bina [data-a=hanVazgec]')?.focus({ preventScroll: true });
+    document.querySelector('#p28bina .kb-btn[data-a=hanVazgec]')?.focus({ preventScroll: true });
     return;
   }
   drink(id, false);
