@@ -48,6 +48,15 @@ function toastBottom() {
   if (bt && bt.height) return vh - bt.top + TOAST.gap;
   const box = (!modal.hidden && vis(modal.querySelector('.box, .frame') || modal.firstElementChild)) || (!win.hidden && vis(win.querySelector('.frame') || win.firstElementChild));
   if (box && box.height) return Math.max(TOAST.gap, vh - box.bottom + TOAST.gap);
+  // Dar başkentte sohbet, alt menüden daha yüksek. Yatay ve döndürülmüş
+  // yerleşimlerde geri bildirimi ikisinin de üstünde tut.
+  if (!hud.hidden) {
+    const rail = vis(hud.querySelector('.realm [data-region="alt_kisayol_bari"]'));
+    if (rail?.height) {
+      const chat = vis($('#chatbar:not([hidden])'));
+      return vh - Math.min(rail.top, chat?.top ?? rail.top) + TOAST.gap;
+    }
+  }
   const dock = !hud.hidden && [...hud.querySelectorAll('.s2-dock, .dock')].map(vis).find(r => r && r.height);
   if (dock) return vh - dock.top + TOAST.gap;
   return Math.round(vh * TOAST.freePct);

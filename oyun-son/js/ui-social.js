@@ -39,6 +39,11 @@ try { setMini(localStorage.getItem(MINI_KEY) === '1'); } catch {}
 ACT.chatMini = () => { const on = !bar.classList.contains('mini'); setMini(on); try { localStorage.setItem(MINI_KEY, on ? '1' : '0'); } catch {} };
 // 22 Kas (kullanıcı): şeritteki Genel/Irk/Klan/Özel sekmeleri ekranı büyütmeden şeritteki mesajları o kanala çevirir
 let barTab = 'g';
+// Taslaklar yalnız görünür sohbet şeridinin ömrü boyunca bu kanalda kalır.
+let drafts = new Map();
+const chatInput = bar.querySelector('#cbtext');
+const chatDraftKey = tab => tab === 'c' ? 'c:' + (S?.clan || '') : tab;
+
 const BAR_PH = { g: 'Genel sohbete yaz…', f: 'Irkına yaz…', c: 'Klanına yaz…', p: 'Özel mesaj için dokun…' };
 const channelLabel = { g: 'Genel', f: 'Irk', c: 'Klan', p: 'Özel' };
 const channelBox = bar.querySelector('.cb-msgs');
@@ -50,7 +55,13 @@ channelBox.addEventListener('keydown', e => {
 });
 const cl = m => `<div class="cl" data-channel="${barTab}"><span class="cb-channel">[${channelLabel[barTab]}]</span> <b style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${esc(m.name)}:</b> ${esc(m.text)}</div>`;
 ACT.cbTab = d => {
-  barTab = ['g', 'f', 'c', 'p'].includes(d.tab) ? d.tab : 'g'; barKey = '';
+  const next = ['g', 'f', 'c', 'p'].includes(d.tab) ? d.tab : 'g';
+  if (next !== barTab) {
+    drafts.set(chatDraftKey(barTab), chatInput.value);
+    chatInput.value = drafts.get(chatDraftKey(next)) || '';
+    barTab = next;
+  }
+  barKey = '';
   bar.querySelectorAll('.cb-tabs button').forEach(b => {
     const active = b.dataset.tab === barTab;
     b.classList.toggle('on',active);
@@ -93,12 +104,25 @@ async function peek() {
   }
 }
 export function showChatBar() { bar.hidden = false; clearInterval(barTimer); barTimer = setInterval(peek, 5000); peek(); }
-export function hideChatBar() { bar.hidden = true; clearInterval(barTimer); }
+export function hideChatBar() {
+  bar.hidden = true;
+  clearInterval(barTimer);
+  chatInput.value = '';
+  drafts = new Map();
+}
 ACT.cbSend = async () => {
   const el = $('#cbtext'), text = el.value.trim();
   if (!text || barTab === 'p' || (barTab === 'c' && !S.clan)) return ACT.chatOpen({ tab: barTab });
+  const session = drafts, key = chatDraftKey(barTab), submitted = el.value;
   const r = await run('chat.send', { ch: barTab, text });
-  if (r) { el.value = ''; barKey = ''; if (r.sent === false) toast(r.muted.message); peek(); }
+  if (!r || session !== drafts) return;
+  if (r.sent === false) toast(r.muted.message);
+  else {
+    if (key === chatDraftKey(barTab) && el.value === submitted) el.value = '';
+    if (drafts.get(key) === submitted) drafts.delete(key);
+  }
+  barKey = '';
+  peek();
 };
 
 // ---------- Emoji paneli (şerit ve tam ekran sohbet) ----------
