@@ -73,6 +73,8 @@ function installKit() {
   const groups = {sancak:[],ocak:[],ortak:[]};
   for (const token of r4Anahtarlar('kit')) {
     const key = token.slice(4), url = r4Url(token);
+    // VS rakip kartı her iki halkta da bordo. Oyuncunun kartı kendi halkına ait.
+    if (key === 'kragmir_liste_satiri_v10_9slice') groups.ortak.push('--r-duel_opponent:url("' + url + '")');
     const side = key.startsWith('elentha_')?'sancak':key.startsWith('kragmir_')?'ocak':'ortak';
     groups[side].push('--r-'+key.replace(/^(elentha|kragmir)_/,'')+':url("'+url+'")');
   }

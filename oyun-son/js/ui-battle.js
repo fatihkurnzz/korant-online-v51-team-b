@@ -357,7 +357,14 @@ export function ganimetIste(anahtar, op, args, bitti) {
   }
   return null;
 }
-ACT.vsAuto = () => { VS.auto = !VS.auto; try { localStorage.setItem('dd_oto', VS.auto ? '1' : '0'); } catch { } redraw(); };
+ACT.vsAuto = (_, button) => {
+  VS.auto = !VS.auto;
+  try { localStorage.setItem('dd_oto', VS.auto ? '1' : '0'); } catch { }
+  // Hazırlıkta bu seçim yalnız düğmeyi değiştirir. Tam boy görselleri baştan yükleme.
+  if (!button?.closest('.stage-brief')) return redraw();
+  button.setAttribute('aria-pressed', String(VS.auto));
+  button.textContent = VS.auto ? 'Oto ✓' : 'Oto';
+};
 ACT.vsCoef = () => showModal(`<h2>Saldırı Türleri</h2><div class="in" style="text-align:left">${vsCoefTable(vsLeft(), VS.waves)}</div>`, 'cxbox diyar-dialog diyar-coef');
 ACT.vsStart = () => startBattle(VS.args, VS.auto);
 // Karakter ekranı (eşya, yetenek, nitelik); geri düğmesi bu ekrana döner
