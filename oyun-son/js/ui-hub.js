@@ -634,7 +634,7 @@ function k11Html(pts, qr) {
     <div class="r-exp" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Deneyim" aria-valuenow="${Math.round(xp)}"><i style="width:${xp}%"></i></div>
   </div>`;
   const resources = `<div class="r-wallet" data-region="kaynak_grubu">
-    ${links.map(([a,label,key,value],i) => `<button data-a="${a}" class="r-value r-${key}"><i aria-hidden="true" style="--cell:${i * 20}%"><span class="r-glyph"></span></i><span>${label}</span><b class="${key==='enerji'?'s2-enr':''}">${value}</b></button>`).join('')}
+    ${links.map(([a,label,key,value],i) => `<button data-a="${a}" class="r-value r-${key}${String(value).length > (key === 'yakut' ? 3 : 9) ? ' r-long' : ''}"><i aria-hidden="true" style="--cell:${i * 20}%"><span class="r-glyph"></span></i><span>${label}</span><b class="${key==='enerji'?'s2-enr':''}">${value}</b></button>`).join('')}
     ${utilities.map(([a,label],i) => `<button data-a="${a}" class="r-shortcut ${a==='mail'?'k11h-posta':''}"><i aria-hidden="true" style="--cell:${(i + 3) * 20}%"><span class="r-glyph"></span></i><span>${label}</span>${a==='mail'?'<em id="k11posta" hidden>!</em>':''}</button>`).join('')}
   </div>`;
   const quick = nav.map(([a,k,ad,n],i)=>`<button class="k11h-nav-${k}" data-a="${a}">

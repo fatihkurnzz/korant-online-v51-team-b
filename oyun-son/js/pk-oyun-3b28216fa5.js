@@ -1133,7 +1133,7 @@ void main(){
     </div>
     <div class="r-exp" role="meter" aria-valuemin="0" aria-valuemax="100" aria-label="Deneyim" aria-valuenow="${Math.round(r)}"><i style="width:${r}%"></i></div>
   </div>`,y=`<div class="r-wallet" data-region="kaynak_grubu">
-    ${h.map(([x,A,S,B],L)=>`<button data-a="${x}" class="r-value r-${S}"><i aria-hidden="true" style="--cell:${L*20}%"><span class="r-glyph"></span></i><span>${A}</span><b class="${S==="enerji"?"s2-enr":""}">${B}</b></button>`).join("")}
+    ${h.map(([x,A,S,B],L)=>`<button data-a="${x}" class="r-value r-${S}${String(B).length>(S==="yakut"?3:9)?" r-long":""}"><i aria-hidden="true" style="--cell:${L*20}%"><span class="r-glyph"></span></i><span>${A}</span><b class="${S==="enerji"?"s2-enr":""}">${B}</b></button>`).join("")}
     ${k.map(([x,A],S)=>`<button data-a="${x}" class="r-shortcut ${x==="mail"?"k11h-posta":""}"><i aria-hidden="true" style="--cell:${(S+3)*20}%"><span class="r-glyph"></span></i><span>${A}</span>${x==="mail"?'<em id="k11posta" hidden>!</em>':""}</button>`).join("")}
   </div>`,w=c.map(([x,A,S,B],L)=>`<button class="k11h-nav-${A}" data-a="${x}">
     <i aria-hidden="true" style="--cell:${L*20}%"><span class="r-glyph"></span></i>
