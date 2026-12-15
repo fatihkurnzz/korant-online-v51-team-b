@@ -6,9 +6,9 @@
   const R = window.DD_R4, sinif = { r4: 0, eski: 0, tuval: 0, yok: 0 }, kat = {}, eskiOrnek = {};
   const adres = s => { const m = /url\(["']?([^"')]+)["']?\)/.exec(s || ''); return m ? m[1] : ''; };
   const gorsel = e => {
+    const s = getComputedStyle(e); if (+s.opacity === 0 || s.visibility === 'hidden') return null;
     if (e.tagName === 'CANVAS') return ['tuval', ''];
     if (e.tagName === 'IMG') { const u = e.currentSrc || e.src; return u ? ['img', u] : null; }
-    const s = getComputedStyle(e); if (+s.opacity === 0 || s.visibility === 'hidden') return null;
     const u = adres(s.backgroundImage) || adres(s.borderImageSource) || adres(s.maskImage || s.webkitMaskImage);
     return u ? ['bg', u] : null;
   };
@@ -26,5 +26,5 @@
     if (!bulundu) sinif.yok++;
   }
   const t = sinif.r4 + sinif.eski;
-  return { ...sinif, kapsama: t ? +(sinif.r4 / t).toFixed(4) : null, kategori: kat, eskiIlk: Object.entries(eskiOrnek).sort((a, b) => b[1] - a[1]).slice(0, 6), r4: R ? { geri: R.durum().geri, hazir: R.durum().hazir } : null };
+  return { ...sinif, kapsama: t ? sinif.r4 / t : null, kategori: kat, eskiIlk: Object.entries(eskiOrnek).sort((a, b) => b[1] - a[1]).slice(0, 6), durum: R ? { geri: R.durum().geri, hazir: R.durum().hazir } : null };
 })()
