@@ -319,3 +319,30 @@
  }
  html #game #modal>.message-sheet .mgrid [data-a=pcard] {grid-area:1/2}
 }
+
+/* Otağ · tutar ve alıcı, onay düğmelerinden bağımsız kayar. */
+@layer astra {
+ html #game #modal>.diyar-dialog.court-confirm .court-recipient {
+  display:grid;gap:.22em;margin-bottom:.72em;padding:.75em 1em;
+  background:linear-gradient(90deg,var(--tint),#171316b5),var(--a-ui_halk_panel_center_tile_512) center/240px;
+  border:1px solid #966f3c;border-left:4px solid #dcac5e;border-radius:3px;
+  text-align:left;overflow-wrap:anywhere
+ }
+ html #game #modal>.court-confirm .court-recipient strong {font:700 1.38em/1.15 Georgia,serif;color:#ffe4aa}
+ html #game #modal>.court-confirm :is(.court-recipient,.court-amount) small {
+  display:block;font:500 max(11px,.92em)/1.25 "K11 Sans",Arial,sans-serif!important;color:#edd0a0!important
+ }
+ html #game #modal>.court-confirm .court-amount {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,42%);align-items:center;gap:1em;margin:0 0 .7em
+ }
+ html #game #modal>.court-confirm .court-amount label {cursor:pointer;font:700 1em/1.4 "K11 Sans",Arial,sans-serif}
+ html #game #modal>.court-confirm .court-amount input {
+  display:block!important;width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;
+  box-sizing:border-box;border:1px solid #bb934f!important;border-radius:4px!important;
+  padding:.5em .7em!important;text-align:right!important;letter-spacing:.04em;font:700 max(16px,1.1em)/1.15 "K11 Sans",Arial,sans-serif!important;
+  color:#ffdea1!important;background:#0e0c0e!important;font-variant-numeric:tabular-nums
+ }
+ html #game #modal>.court-confirm .court-amount input:focus {outline:2px solid #ffda85;outline-offset:1px}
+ html #game #modal>.diyar-dialog.court-confirm>.mbtns {margin:0!important;padding:var(--gap)!important;flex:none!important}
+ html #game #modal>.diyar-dialog.court-confirm>.mbtns button {flex:1 1 0;min-width:0!important}
+}

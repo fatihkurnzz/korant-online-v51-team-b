@@ -207,7 +207,7 @@ function rulerHtml(v) {
     : `<div class="hint"><b>Taht boş.</b> Geçen hafta kimse seçilmedi. Bu haftanın seçimini kazanan, pazartesi 00:00'da ${KINGDOM.title} olur.</div>`;
   const cand = c => `<div class="row cand ${c.me ? 'me' : ''}">${faceImg({ av: c.av, faction: v.faction }, 'sm')}<div class="grow"><b>${esc(c.name)}</b> <span class="mut">Sv. ${c.lvl}${c.me ? ' · sen' : ''}</span>${p23On() ? ` <span class="chip p23-oy">${fmt(c.votes)} oy</span>` : ''}${c.slogan ? `<br><span class="cslo">“${esc(String(c.id).startsWith('bot:') ? tr(c.slogan) : c.slogan)}”</span>` : ''}
       <div class="pbar"><i style="width:${Math.round(100 * c.votes / top)}%"></i></div></div><span class="tag">${fmt(c.votes)}<small>oy</small></span>
-      ${E.voted === c.id ? '<span class="chip up">Oyun</span>' : `<button class="btn sm red" data-a="rVote" data-id="${esc(c.id)}" data-name="${esc(c.name)}" ${E.voteBlock ? 'disabled' : ''}>Oy ver</button>`}</div>`;
+      ${E.voted === c.id ? '<span class="chip up">Oy verdin</span>' : `<button class="btn sm red" data-a="rVote" data-id="${esc(c.id)}" data-name="${esc(c.name)}" ${E.voteBlock ? 'disabled' : ''}>Oy ver</button>`}</div>`;
   return `<section class="court-seat">${head}</section><section class="court-choices">
     <h3>Gelecek haftanın seçimi <span class="mut">· sandık ${left(v.endsAt - now())} sonra kapanır · ${fmt(E.total)} oy</span></h3>
     ${E.cands.map(cand).join('') || '<p class="mut">Henüz aday yok. İlk aday sen ol.</p>'}
@@ -217,8 +217,11 @@ function rulerHtml(v) {
       <button class="btn green" data-a="rRun" ${E.runBlock ? 'disabled' : ''}>Aday ol</button></div>
     <div class="hint"><b>Kurallar:</b> aday olmak için seviye ${KINGDOM.candLvl}, elde ${fmt(KINGDOM.candSan)} Şan ve ${KINGDOM.candAgeDays} günlük hesap; oy vermek için seviye ${KINGDOM.voteLvl} ve ${KINGDOM.voteAgeDays} günlük hesap gerekir. Oylar pazartesi 00:00'da (UTC+3) sayılır; eşitlikte önce aday olan kazanır.</div></section>`;
 }
-ACT.rVote = d => !d?.name ? undefined : showModal(`<h2>Oy ver</h2><div class="in"><p>Oyunu <b>${esc(d.name)}</b> için kullanmak üzeresin.</p><p class="mut">Haftada tek oy kullanılır ve oy değiştirilemez.</p>
-  <div class="mbtns"><button class="btn red" data-a="rVoteGo" data-id="${esc(d.id)}">Oyumu ver</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
+ACT.rVote = d => !d?.name ? undefined : showModal(`<h2>Başbuğ seçimi</h2>
+  <div class="in"><div class="court-recipient"><small>Oy vereceğin aday</small><strong>${esc(d.name)}</strong></div>
+  <p>Haftada bir kez oy verebilirsin. Onayladıktan sonra oyunu değiştiremezsin.</p></div>
+  <div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button>
+  <button class="btn green" data-a="rVoteGo" data-id="${esc(d.id)}">Oyumu ver</button></div>`, 'diyar-dialog court-confirm');
 ACT.rVoteGo = async d => { closeModal(); if (await run('realm.vote', { id: d.id })) { toast('Oyun sayıldı.'); reload(); } };
 ACT.rRun = async () => {
   const slogan = ($('#rslogan')?.value || '').trim();
@@ -266,10 +269,15 @@ ACT.rDecree = async () => {
 ACT.rGrant = d => {
   if (!d?.name) return; // P26 G3: parametresiz çağrı
   const max = Math.max(0, +d.max || 0);
-  showModal(`<h2>${GRANT.name} ver</h2><div class="in"><p><b>${esc(d.name)}</b> adlı ırkdaşına ${KINGDOM.treasury}'nden akçe ver.</p>
-    <div class="crow"><input type="text" id="gamt" inputmode="numeric" maxlength="9" value="${max}" autocomplete="off" data-enter="rGrantGo" data-id="${esc(d.id)}"><span class="mut">akçe${max ? ` · en çok ${fmt(max)}` : ''}</span></div>
-    <p class="mut">Tutar hazineden düşer, alıcının postasına gider ve deftere yazılır. Geri alınamaz.</p>
-    <div class="mbtns"><button class="btn green" data-a="rGrantGo" data-id="${esc(d.id)}">Ver</button><button class="btn" data-a="closeModal">Vazgeç</button></div></div>`);
+  showModal(`<h2>${GRANT.name} ver</h2>
+    <div class="in"><div class="court-recipient"><small>${KINGDOM.treasury} · Alıcı</small><strong>${esc(d.name)}</strong></div>
+    <div class="court-amount">
+      <label for="gamt">Tutar (akçe)${max ? `<small id="grantMax">En çok ${fmt(max)}</small>` : ''}</label>
+      <input type="text" id="gamt" inputmode="numeric" maxlength="9" value="${max}" autocomplete="off" data-enter="rGrantGo" data-id="${esc(d.id)}">
+    </div>
+    <p>Tutar hazineden düşer, alıcının postasına gider ve deftere yazılır. İşlem geri alınamaz.</p></div>
+    <div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button>
+      <button class="btn green" data-a="rGrantGo" data-id="${esc(d.id)}">Ulufe ver</button></div>`, 'diyar-dialog court-confirm');
 };
 ACT.rGrantGo = async d => {
   const n = Number(($('#gamt')?.value || '').replace(/[^\d]/g, ''));
