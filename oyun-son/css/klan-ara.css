@@ -1,18 +1,8 @@
 /* R050 · Klan araması, başvurular ve kuruluş masası */
 @layer astra {
  #game #win.full[data-scr=klanara]:not(.icm-kapali) .frame:has(#page .guild-desk) {
-  grid-template-rows:max(44px,13vmin) minmax(0,1fr)!important;
+  grid-template-rows:clamp(44px,7vmin,94px) minmax(0,1fr)!important;
   background:radial-gradient(ellipse at 48% 55%,#273333,#171e24 57%,#0c1016)!important
- }
- #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header {background:none!important;border:0!important}
- #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header h2 {
-  position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
-  font-size:clamp(14px,2.75vw,52px)!important;text-align:center!important;
-  text-shadow:0 2px 2px #000,0 0 11px #d095443d!important
- }
- #game #win.full[data-scr=klanara] .frame:has(#page .guild-desk)>header::before {
-  content:''!important;position:absolute!important;left:2%;width:16%;height:85%;display:block!important;
-  background:var(--sv-logo,var(--logo-korant,none)) center/contain no-repeat!important
  }
  #game #win.full[data-scr=klanara]:not(.icm-kapali) .wbody:has(#page .guild-desk) {
   grid-template-rows:max(44px,10vmin) minmax(0,1fr)!important

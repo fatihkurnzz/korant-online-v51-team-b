@@ -485,6 +485,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra #win .clan-entry {
   display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;
   width:clamp(164px,32cqw,380px);padding:3cqh 2cqw;gap:2cqh;text-align:center;
+  box-sizing:border-box;grid-template-columns:minmax(0,1fr);
   color:var(--a-yazi);background:var(--a-ui_halk_panel_center_tile_512) center/300px;
   border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / clamp(8px,1.8cqw,18px);
   border-right:1px solid #be976f99;box-shadow:3px 0 6px #0007
@@ -497,7 +498,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   background:none!important;padding:0!important;margin:0!important;color:var(--a-altin)!important;
   font:700 clamp(15px,min(4cqw,10cqh),38px)/1.1 Cinzel,serif!important
  }
- html.r4-astra #win .clan-lock {font:500 clamp(11px,1.65cqw,20px)/1.25 "K11 Sans",Arial,sans-serif}
+ html.r4-astra #win .clan-lock {white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;font:500 clamp(11px,1.65cqw,20px)/1.25 "K11 Sans",Arial,sans-serif}
  html.r4-astra #win .clan-level {
   display:flex;align-items:center;justify-content:center;gap:.5em;
   font:600 clamp(12px,1.8cqw,22px)/1.25 Georgia,serif;color:var(--a-altin)
@@ -1502,6 +1503,12 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #game #win>.frame>header>h2::before,
  html.r4-astra #game #win>.frame>header>h2::after {display:none!important}
  html.r4-astra #game #win>.frame>header>.wres {margin-left:auto!important}
+ html.r4-astra #game #win:not(.icm-var,.g1-mk-var)>.frame>header>.wres.wtag {
+  width:fit-content!important;flex:0 1 auto!important;max-width:35%!important;justify-content:end!important
+ }
+ html.r4-astra #game #win:not(.icm-var,.g1-mk-var)>.frame>header>h2 {
+  font-size:clamp(14px,1.85vw,30px)!important;line-height:1.12!important
+ }
  html.r4-astra #game :is(#win>.frame,#modal>.ledger,#modal>.realm-menu)>header,
  html.r4-astra #game #modal>.box>h2 {border-bottom:1px solid #ad88558c!important}
  @container armoury (width < 1050px) or (height < 690px) {

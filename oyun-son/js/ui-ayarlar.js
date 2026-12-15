@@ -234,7 +234,7 @@ function contextBar() {
 const PAGES = { gfx: pageGfx, ses: pageSes, erisim: pageErisim, dil: pageDil, notif: pageNotif, acc: pageAcc };
 const TITLES = {
   gfx: 'Ayarlar — Grafik ve önizleme', ses: 'Ayarlar — Ses kanalları',
-  erisim: 'Erişilebilirlik — Altyazı ve okunaklılık', dil: 'Ayarlar — Dil',
+  erisim: 'Ayarlar — Erişilebilirlik', dil: 'Ayarlar — Dil',
   notif: 'Ayarlar — Bildirimler', acc: LOCAL ? 'Ayarlar — Yerel kayıt' : 'Ayarlar — Hesap',
 };
 const AY = {
