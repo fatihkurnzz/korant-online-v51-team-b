@@ -176,83 +176,96 @@
  #game:has(#win:not([hidden]) .rescue-brief) #tut :is(.ttxt,.ttype,.tname) {
   font-size:clamp(11px,calc(.021 * var(--lh)),22px)!important;line-height:1.12!important
  }
- #game #win .hunt-brief .duel {grid-template-columns:minmax(0,36fr) 13cqw minmax(0,48fr)}
- #game #win .hunt-trails {
-  background:radial-gradient(ellipse at 50% 62%,#32191ff5,#201219fc 74%);
-  border:var(--line) solid #b56643;border-radius:var(--corner);box-shadow:var(--relief);
-  display:grid;grid-template-rows:auto repeat(3,minmax(44px,1fr));min-height:0;
-  gap:1cqh;padding:1.6cqh .9cqw;overflow:auto;align-items:stretch
+}
+
+@layer astra {
+ #game #win #page .wave-brief {
+  --rim:#c29655;--night:#0c0c12ed;--s:clamp(4px,1.1cqh,16px);
+  background:linear-gradient(#070a12ac,#100e1591),url(../sahneler/savas_kul_gecidi.webp) center/cover
  }
- #game #win .hunt-trails h3 {font:700 var(--large)/1.1 var(--serif);margin:0;color:#ffdfac;text-align:center}
- #game #win .hunt-step {display:grid;grid-template-columns:14% repeat(2,minmax(0,1fr));gap:1%;align-items:center}
- #game #win .hunt-step>b {font:700 var(--text)/1.3 var(--serif);color:#ffdda0;text-align:center}
- #game #win .hunt-step small {display:block;font:500 var(--small)/1.2 Arial}
+ #game #win #page .wave-brief.hunt-brief {
+  background:radial-gradient(ellipse at 50% 28%,#13141350,#070e18a8 58%,#070910f7 98%),
+   url(../sahneler/diyar_haritasi.webp) 53% 96%/max(105%,426cqh) auto no-repeat #131011
+ }
+ #game #win .wave-brief .duel-actions {padding:var(--s) 1cqw;background:linear-gradient(transparent,#04040aee)}
+ #game #win .wave-brief .duel-actions button[aria-pressed=true] {background:linear-gradient(#305974,#0b233b)!important}
+ #game #win .wave-brief .duel-actions>button[data-a=vsStart] {background:linear-gradient(#af7730,#573412)!important}
+ #game #win .wave-brief.score-brief .duel-actions>button[data-a=vsStart] {background:linear-gradient(#a42b21,#540805)!important}
+ #game #win .wave-brief :is(.hunt-step,.wave-race) {
+  background:linear-gradient(#1a1518ed,#080a10f7),var(--a-ui_halk_panel_center_tile_512);
+  border:var(--line) solid var(--rim);border-radius:var(--corner);box-shadow:var(--relief);
+  padding:var(--s);box-sizing:border-box;min-width:0;min-height:0
+ }
+ #game #win .wave-brief :is(.hunt-step,.wave-race) h3::before,
+ #game #win .wave-brief :is(.hunt-step,.wave-race) h3::after {content:none!important;display:none!important}
+ #game #win .wave-brief :is(.hunt-step,.wave-race) h3 {
+  font:700 var(--large)/1.12 var(--serif)!important;color:#ffda9d;text-align:center;margin:0!important;padding:0!important;min-height:0!important;height:auto!important
+ }
+ #game #win .hunt-trails {
+  display:grid;grid-template-rows:minmax(0,1fr) auto minmax(120px,31cqh);
+  min-height:0;gap:var(--s);padding:0 4cqw;align-items:stretch
+ }
+ #game #win .hunt-path {position:relative;min-height:0}
+ #game #win .hunt-path svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ #game #win .hunt-path polyline {
+  fill:none;stroke:#ffd078;stroke-linejoin:round;stroke-width:max(2px,.2cqw);
+  filter:drop-shadow(0 1px 2px #250c04) drop-shadow(0 0 .34cqw #ff922e)
+ }
+ #game #win .hunt-path i {
+  position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+  width:clamp(23px,3.1cqw,64px);aspect-ratio:1;border-radius:50%;border:max(2px,.17cqw) solid #ffe7a4;
+  background:radial-gradient(#945918,#48261b);color:white;font:700 var(--large)/1 var(--serif);
+  box-shadow:0 0 0 2px #301b0f,0 0 1cqw #ffae3f,0 2px .6cqw #000
+ }
+ #game #win .hunt-path i.focus {color:#efffff;background:#085663;border-color:#a2ebfe;box-shadow:0 0 .9cqw #22deff}
+ #game #win .hunt-path i.deep {background:#7f1f11;border-color:#ffbe83;box-shadow:0 0 1.1cqw #ff3d22}
+ #game #win .hunt-trails .hunt-risk {
+  justify-self:center;text-align:center;padding:.32em 1em;margin:0;color:#ffdfa4;
+  font:600 var(--text)/1.2 var(--serif);background:#0e0d11df;border-block:1px solid #ac874a
+ }
+ #game #win .hunt-legs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw}
+ #game #win .hunt-step {display:grid;grid-template: auto minmax(0,1fr) / repeat(2,minmax(0,1fr));gap:var(--s)}
+ #game #win .hunt-step h3 {grid-column:1/-1}
  #game #win .hunt-step button {
-  position:relative;display:grid!important;align-items:center!important;grid-template-columns:39% 61%;
-  width:100%!important;height:100%!important;min-width:44px!important;min-height:44px!important;
-  padding:2px!important;border:1px solid #a68357!important;border-radius:5px!important;
-  background:linear-gradient(#28212a,#100e17)!important;color:#f6dfbc!important;text-align:center;
-  font:500 var(--small)/1.15 Arial!important;white-space:normal!important;overflow-wrap:anywhere
+  display:grid!important;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;
+  min-height:44px!important;min-width:0!important;height:100%!important;width:100%!important;
+  background:radial-gradient(ellipse at top,#364155,#0c111d 89%)!important;box-shadow:inset 0 0 .5cqw #060606!important;
+  border:1px solid #75634c!important;border-radius:4px!important;padding:.25em!important;margin:0!important;
+  color:#f9eeda!important;white-space:normal!important;font:500 var(--small)/1.14 Arial,sans-serif!important
  }
  #game #win .hunt-step button[aria-pressed=true] {
-  background:radial-gradient(ellipse at 25% 55%,#785330,#382116)!important;
-  border-color:#ffdc86!important;box-shadow:inset 0 0 0 1px #c79552,0 0 7px #dc862655!important
+  background:radial-gradient(ellipse at top,#995522,#27160e 90%)!important;
+  border-color:#ffcf6e!important;box-shadow:inset 0 0 .75cqw #e99e3369,0 0 .42cqw #e7b4635a!important
  }
- #game #win .hunt-step button b {display:block;font:700 var(--text)/1.2 var(--serif);color:#ffde89}
- #game #win .hunt-step button .trail-art {
-  position:absolute!important;inset:5% auto auto 1%!important;width:37%!important;height:90%!important;
-  padding:0!important;object-fit:contain!important;border:0!important;background:none!important;box-shadow:none!important
- }
- #game #win .hunt-step button span {grid-column:2}
- @container brief (width < 850px) or (height < 400px) {
-  #game #win .hunt-brief .duel {grid-template-columns:minmax(0,36fr) 11cqw minmax(0,55fr)}
-  #game #win .hunt-step button img.trail-art {display:none!important}
-  #game #win .hunt-step button span {grid-column:1/-1}
- }
-}
-
-@layer astra {
- #game #win .hunt-step button.derin {border-color:#d86545!important}
  #game #win .hunt-step button.derin[aria-pressed=true] {background:linear-gradient(#8b3926,#47151a)!important}
- #game #win .hunt-step button.derin strong {color:#ffc8a2;font-weight:700}
- #game #win .hunt-risk {
-  background:#2b0f10eb;color:#ffdbab;text-align:center;border-block:1px solid #ed9160;
-  padding:.45em .18em;font:600 var(--small)/1.22 "Source Serif 4",Georgia,serif
+ #game #win .hunt-step button .trail-art {
+  height:100%!important;width:100%!important;min-height:0!important;object-fit:contain!important;
+  max-height:100%!important;filter:drop-shadow(0 2px 2px #000)
  }
-}
-
-/* R037. Üç tercih on dalgaya yayılır. Eşikler rota seçimleriyle aynı sıradadır. */
-@layer astra {
- #game #win .hunt-brief .hunt-trails {
-  background:linear-gradient(#111820b8,#0c1117e3),var(--a-ui_halk_panel_center_tile_512,none) center/cover #171520;
-  border-color:#a28b61
+ #game #win .hunt-step button b {display:block;color:#ffdfa7;font:700 var(--text)/1.2 var(--serif)}
+ #game #win .hunt-step button small {display:block;font:inherit}
+ #game #win .wave-brief .wave-race {
+  place-self:center;width:min(80%,129cqh);height:86%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+  padding:2.5cqh 3cqw;gap:1.65cqh;text-align:center
  }
- #game #win .hunt-trails .hunt-path {
-  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.9cqw;
-  padding-inline:.5cqw;color:#f3da9e;font-size:var(--text)
+ #game #win .wave-race p {font:inherit;margin:0}
+ #game #win .wave-race ol {
+  display:grid;grid-auto-rows:max(2.4em,calc((100% - 4 * var(--s)) / 5));gap:var(--s);align-content:start;padding:0;margin:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y}
+ #game #win .wave-race li {
+  display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;align-items:center;gap:.8em;
+  padding:0 1em;text-align:left;background:linear-gradient(120deg,#2a2129,#15161f);border:1px solid #775737;
+  border-radius:4px;font:600 var(--text)/1.24 var(--serif);margin:0;color:#ffe5ad
  }
- #game #win .hunt-trails .hunt-path>span {display:flex;align-items:center}
- #game #win .hunt-path i {
-  flex:1;display:grid;place-items:center;position:relative;font:700 max(11px,1.1cqw)/1 Arial,sans-serif;
-  color:#ffedae;font-style:normal;isolation:isolate;text-shadow:0 1px 2px #000
- }
- #game #win .hunt-path i::before {
-  content:"";grid-area:1/1;position:absolute;z-index:-1;width:1.4em;height:1.4em;
-  background:radial-gradient(#7b521e,#271c10);border:1px solid #e1b563;border-radius:50%;box-shadow:0 0 .38em #f9a63566
- }
- #game #win .hunt-path i::after {
-  content:"";position:absolute;width:100%;height:2px;left:50%;top:50%;background:#e7b551;z-index:-2
- }
- #game #win .hunt-path i:last-child::after {content:none}
- #game #win .hunt-path i:nth-child(3),#game #win .hunt-path i:nth-child(5) {margin-right:.42em}
- #game #win .hunt-path i:nth-child(3)::after,#game #win .hunt-path i:nth-child(5)::after {width:calc(100% + .42em)}
- #game #win .hunt-path i.deep::before {border-color:#fa9a6a;background:#6f2518}
- #game #win .hunt-path i.focus::before {background:#125161;border-color:#90f5ff;box-shadow:0 0 .52em #5be2ff}
- #game #win .hunt-step button:not([aria-pressed=true]) {
-  background:linear-gradient(#0b192686,#101118a6),var(--r-liste_satiri_v10_9slice,none) center/140% 280% no-repeat #101118!important
- }
- @container brief (width < 690px) {
-  #game #win .hunt-trails .hunt-path {grid-template-columns:1fr;min-height:20px}
-  #game #win .hunt-path .path-label {display:none}
+ #game #win .wave-race li b {overflow-wrap:anywhere}
+ #game #win .wave-race li.mine {border-color:#ffe58b;background:#433114}
+ #game #win .wave-race li strong {color:#a3da90;text-align:right}
+ @container brief (height < 415px) or (width < 730px) {
+  #game #win .wave-brief .wave-race {width:94%;height:96%;gap:1cqh}
+  #game #win .wave-race ol {grid-auto-rows:max(2.2em,calc((100% - 2 * var(--s)) / 3))}
+  #game #win .hunt-trails {padding:0 1.1cqw;grid-template-rows:minmax(0,1fr) auto 116px}
+  #game #win .hunt-step {grid-template:auto repeat(2,minmax(44px,1fr))/minmax(0,1fr);padding:2px;gap:2px}
+  #game #win .hunt-step h3 {font-size:13px!important}
+  #game #win .hunt-step button {grid-template:1fr/25% minmax(0,1fr);gap:3px;padding:1px!important}
+  #game #win .hunt-step button .trail-art {max-height:40px!important}
  }
 }

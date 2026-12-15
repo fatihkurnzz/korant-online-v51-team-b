@@ -252,7 +252,7 @@ export function duelFigure(race, cls, sex, player = true) {
   </figure>`;
 }
 ACT.stageDetails = () => {
-  if (!VS?.waves?.length && VS?.args?.mode !== 'well') return;
+  if (!VS?.waves?.length && !['well','akin'].includes(VS?.args?.mode)) return;
   VS.details = !VS.details;
   redraw();
 };
@@ -260,7 +260,6 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
   const rival = c.args?.mode === 'arena' ? S.arena.opp[c.args.opp] : null;
   const art = rival && duelFigure(...rivalKey(rival, foe), false);
   const rescue = c.args?.mode === 'worm' && S.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'worm';
-  const hunt = c.args?.mode === 'well';
   const side = (who,art,name,meta,u,score) => `<article class="duel-card ${who}" aria-label="${who === 'player' ? 'Karakterin' : 'Rakip'}">
     <div class="duel-art">${art}</div>
     <div class="duel-id"><b class="duel-name">${name}</b><span class="duel-meta">${meta}</span></div>
@@ -269,9 +268,9 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
   const detail = `<div class="duel-facts">
     <section><h3>Savaş koşulları</h3>${(c.rules || []).map(t=>`<p>${t}</p>`).join('')}
       ${c.desc ? `<p>${c.desc}</p>` : ''}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
-    <section><h3>Dalgalar</h3>${hunt ? avciDetails(c) : c.waves.map(waveCard).join('')}${gnm}</section>
+    <section><h3>Dalgalar</h3>${c.waves.map(waveCard).join('')}${gnm}</section>
   </div>`;
-  return `<div class="stage-brief${rescue ? ' rescue-brief' : hunt ? ' hunt-brief' : ''}">${vsBg(c)}
+  return `<div class="stage-brief${rescue ? ' rescue-brief' : ''}">${vsBg(c)}
     <header class="duel-top">
       ${rescue ? '<span>Öğretici</span>' : '<button data-a="vsBack">‹ <span>Geri</span></button>'}
       <h2><span>Savaş hazırlığı</span> · <span>${esc(c.title)}</span></h2>
@@ -281,11 +280,10 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
       ${side('player',stageFigure(me),meName,meSub,me,pw)}
       <div class="duel-mid"><b translate="no">VS</b>
         ${rescue ? '<span class="duel-task">Nessa’yı kurtar</span>' : ''}
-        ${hunt && avciPreviewV3(S.lvl,2,c.args.route[2]).deep ? '<span class="hunt-risk" role="status">9–10. dalga<br>Zırh delme<br>Aynı ödül</span>' : ''}
         ${rescue ? `<small>${c.auto ? 'Otomatik' : 'Elle savaş'}</small>` : `<button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${c.auto}">Oto${c.auto ? ' ✓' : ''}</button>`}
         ${c.sweep ? '<button data-a="sweep" data-n="5" aria-label="Seri savaş ×5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">Seri ×10</button>' : ''}
       </div>
-      ${hunt ? avciChoices(c.args.route) : side('enemy',art || vsArt(foe),rival ? esc(rival.name) : foeName,
+      ${side('enemy',art || vsArt(foe),rival ? esc(rival.name) : foeName,
         rival ? `${foeSub} · ${fmt(rival.rating)} puan` : foeSub + elChips(foe),foe,fpw)}
     </div>`}
     <footer class="duel-actions">
@@ -306,7 +304,8 @@ function renderVs() {
   const krAlt = mine && !!c.waves; // B3 Tur 14 (yalnız yerleşim): Karakter düğmesi portrenin üstünden alt satıra, Başla'nın yanına (44 px)
   const others = left.length > 1 ? `<div class="vs2-ek">${left.slice(1).map(u => unitImg(u)).join('')}</div>` : '';
   const foeName = foe ? esc(foe.name) : (c.foe || 'Düşman'), foeSub = foe ? [foe.lvl ? `Sv. ${foe.lvl}` : '', rankTxt(foe)].filter(Boolean).join(' · ') : '';
-  if ((c.args?.stage || ['worm', 'arena', 'well'].includes(c.args?.mode)) && mine && me && (foe || c.args?.mode === 'well')) {
+  if (mine && ['well', 'akin'].includes(c.args?.mode)) return waveBriefing(c, left, can, gnm, meName, pw);
+  if ((c.args?.stage || ['worm', 'arena'].includes(c.args?.mode)) && mine && me && foe) {
     return stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foeSub});
   }
   return `<div class="vs vs2">${vsBg(c)}<div class="vside a"><div class="vs2-pl"><span><b>${meName}</b><small>${meSub}</small></span></div><div class="vs2-gv">${vsArt(me, mine)}${others}</div><div class="vs2-yan">${vsStat(me, pw)}${mine && !krAlt ? '<button class="vs2-kr" data-a="vsForm">Karakter</button>' : ''}</div></div>
@@ -385,26 +384,56 @@ const MODE_VS = {
 };
 // Bunlar seçilebilir havuzlar. Gerçek düşmanlar sefer başlayınca belirlenir.
 const avciAralik = ['1–3', '4–5', '6–10'];
+// R037. Hazırlık sırasında oyuncu yalnız izleri seçer. Dalga ve ödül çözümü savaşta yapılır.
+function waveBriefing(c, left, can, gnm, meName, pw) {
+  const hunt = c.args.mode === 'well', caption = hunt ? 'Avcı Seferi' : 'Akın · Skor Yarışı';
+  const detail = c.details && `<div class="duel-facts">
+    <section><h3>${meName} · Güç ${fmt(pw)}</h3>${vsStat(left[0], pw)}
+      ${c.rules.map(t => `<p>${t}</p>`).join('')}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
+    <section><h3>Dalgalar</h3>${hunt ? avciDetails(c) : `<p>${c.unknown}</p>`}${gnm}</section></div>`;
+  return `<div class="stage-brief wave-brief ${hunt ? 'hunt-brief' : 'score-brief'}">
+    <header class="duel-top"><button data-a="vsBack">‹ Geri</button><h2>${caption}</h2>
+      <span>${ri('energy')} ${energyNow().e}/${ENERGY.max}</span></header>
+    ${detail || (hunt ? avciChoices(c.args.route) : akinRanks(c.akin))}
+    <footer class="duel-actions">
+      <button data-a="vsForm">Karakter</button>
+      <button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${c.auto}">Oto${c.auto ? ' ✓' : ''}</button>
+      <button data-a="stageDetails" aria-expanded="${!!c.details}">${c.details ? 'Hazırlık' : 'Ayrıntılar'}</button>
+      <button class="btn vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${hunt ? 'Sefere çık' : 'Akına başla'}</button>
+    </footer></div>`;
+}
+function akinRanks(a) {
+  const top = a?.top || [];
+  return `<section class="wave-race"><h3>Dalga Skor Yarışı</h3>
+    <p>${RULES.akin.waves} dalga · ${RULES.akin.turnCap} tur · Her yaratık ${RULES.akin.perKill} puan</p>
+    <ol tabindex="0" aria-label="Akın sıralaması">${top.map((entry, i) =>
+      `<li class="${entry.me ? 'mine' : ''}"><b>${i+1}. ${esc(entry.name)}</b>
+       <span>${esc(FACTIONS[entry.faction].name)}</span><strong>${fmt(entry.score)} puan</strong></li>`).join('') || '<li>Henüz puan yok.</li>'}</ol>
+    <p>${a ? `Bugün ${a.used}/3 · ` : ''}${RULES.akin.stoneAt} puanda İnce Taş · ${RULES.akin.emberAt} puanda Tav Közü</p></section>`;
+}
 function avciChoices(route) {
   const deep = avciPreviewV3(S.lvl, 2, route[2]).deep;
-  const track = Array.from({ length: RULES.well.waves }, (_, i) => {
+  const points = Array.from({ length: RULES.well.waves }, (_, i) => {
     const phase = i < 3 ? 0 : i < 5 ? 1 : 2;
-    const tone = deep && i >= 8 ? 'deep' : route[phase] === 1 ? 'focus' : '';
-    return `<i class="${tone}">${i + 1}</i>`;
-  }).join('');
-  return `<section class="hunt-trails" aria-label="Av rotası"><h3 class="hunt-path"><span class="path-label">Av rotası</span><span aria-hidden="true">${track}</span></h3>${avciAralik.map((r,i) =>
-    `<div class="hunt-step"><b>${r}<small>Dalga</small></b>${[0,1].map(j => {
+    const y = [54,34,55,64,42,61,38,51,28,39][i] ?? 50;
+    return {x: 5 + 90*i/(RULES.well.waves-1), y: route[phase] ? 100-y : y,
+      tone: deep && i >= 8 ? 'deep' : route[phase] ? 'focus' : ''};
+  });
+  const track = points.map(({x,y,tone},i) => `<i class="${tone}" style="left:${x}%;top:${y}%">${i+1}</i>`).join('');
+  return `<section class="hunt-trails" aria-label="Av rotası">
+    <div class="hunt-path" aria-label="${RULES.well.waves} dalga">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="${points.map(p => p.x+','+p.y).join(' ')}" vector-effect="non-scaling-stroke"/></svg>${track}
+    </div>
+    <p class="hunt-risk" role="status">${deep ? '9–10. dalga · Zırh delme · Aynı ödül' : `Her dalgada ${RULES.well.stonePerWave} bileği taşı · Son dalgada Av Kaptanı`}</p>
+    <div class="hunt-legs">${avciAralik.map((r,i) => `<section class="hunt-step"><h3>${r}. dalga</h3>${[0,1].map(j => {
       const info = avciPreviewV3(S.lvl, i, j), list = info.mobs, pick = route[i] === j;
-      // Aynı havuz birden çok evrede kullanılabilir. İki örneği daima kendi havuzundan göster.
-      const k = list.length ? (i * 2) % list.length : 0;
-      const examples = list.slice(k).concat(list.slice(0,k)).slice(0,2);
-      const names = esc(list.map(x => x.name).join(', '));
+      const sample = list[(i * 2) % list.length], names = esc(list.map(x => x.name).join(', '));
       return `<button class="${info.tier}" data-a="avciRoute" data-phase="${i}" data-branch="${j}" aria-pressed="${pick}"
-        aria-label="${r}. dalga, İz ${j + 1}, ${info.label}: ${names}" title="${info.label} · ${names}">
-        ${list.length ? mobImg(examples[0].id, true, 'trail-art') : ''}
-        <span><b>İz ${j+1}${pick ? ' ✓' : ''}</b>${info.deep ? `<strong>${info.badge}</strong>` : esc(examples.map(x=>x.name).join(', ')) + (list.length>2 ? ' +' + (list.length-2) : '')}</span>
-      </button>`;
-    }).join('')}</div>`).join('')}</section>`;
+        aria-label="${r}. dalga, İz ${j+1}, ${info.label}: ${names}" title="${info.label} · ${names}">
+        ${sample ? mobImg(sample.id, true, 'trail-art') : ''}
+        <span><b>İz ${j+1}${pick ? ' ✓' : ''}</b><small>${info.deep ? info.badge : esc(sample?.name || info.label)}</small></span></button>`;
+    }).join('')}</section>`).join('')}</div></section>`;
 }
 function avciDetails(c) {
   return `<p>${c.unknown}</p>${avciAralik.map((r,i) => {
@@ -418,7 +447,12 @@ ACT.avciRoute = d => { if(VS?.args?.mode!=='well')return;const i=+d.phase,j=+d.b
 const ZG_MOD = new Set(['depth', 'kule', 'well', 'rift', 'seal']);
 const modGanimet = m => { if (!ZG_MOD.has(m)) return {}; const gk = `z:${m}:${m === 'depth' ? S.depth || 0 : m === 'kule' ? S.kule || 0 : ''}:${S.lvl}`;
   return { gnm: gk, loot: ganimetIste(gk, 'codex.dungeon', { mode: m }, l => { if (VS?.gnm !== gk) return; VS.loot = l; if (cur()?.scr === 'vs') redraw(); }) }; };
-ACT.mode = d => { const c = MODE_VS[d.m](); openVs({ extra: modVsNote(d.m), ...c, ...modGanimet(d.m), args: { mode: d.m, ...(d.m==='well'?{route:[0,0,0]}:{}) } }); if (c.back) VS.backTo = c.back; };
+ACT.mode = d => {
+  const c = MODE_VS[d.m]();
+  if (d.m === 'akin') c.akin = cur()?.data?.akin;
+  openVs({ extra: modVsNote(d.m), ...c, ...modGanimet(d.m), args: { mode: d.m, ...(d.m==='well'?{route:[0,0,0]}:{}) } });
+  if (c.back) VS.backTo = c.back;
+};
 ACT.arenaVs = d => { const o = S.arena.opp[+d.i]; openVs({ title: `Meydan · ${o.name}`, foe: `${esc(o.name)} <span class="mut">· ${o.rating} puan</span>`, waves: [soloUnits(o.units)], args: { mode: 'arena', opp: +d.i }, rules: ['Rakibi yapay zekâ oynar', `${ARENA.turnCap} tur tamamlandığında kazanan yoksa beraberlik`, `Zafer: +${RULES.arena.san[0]} şan · +${ARENA_PTS.win} puan`, ...oppRule(o)] }); };
 ACT.liveFind = async () => { const r = await run('live.find'); if (!r) return; const o = S.arena.liveOpp; openVs({ title: `Canlı Meydan · ${o.name}`, foe: `${esc(o.name)} <span class="mut">· ${o.rating} puan</span>`, waves: [soloUnits(o.units)], args: { mode: 'live' }, rules: [`Hamle süresi ${RULES.live.timer} sn`, 'Süre dolarsa yapay zekâ oynar', `${ARENA.turnCap} tur tamamlandığında kazanan yoksa beraberlik`, `Zafer: +${RULES.live.san[0]} şan · +${ARENA_PTS.win} puan`] }); };
 
