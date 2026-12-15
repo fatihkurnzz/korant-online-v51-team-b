@@ -5,7 +5,7 @@ import { tr as trText, locale, errText } from './i18n.js';
 import { S, now, devUI, LOCAL, act } from './api.js';
 import { soz } from './npc-soz.js';
 import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js (DOSYA_SINIRI.md)
-import { MERCHANT_SVG } from './ui-ogretici.js';
+import { MERCHANT_SVG, buyAtStall } from './ui-ogretici.js';
 import { npcBas, kisiUrl } from './sahne.js';
 import { TUT_STEPS } from '../shared/meta.js';
 import { merchantShelves, NPC, NPC_DAILY, npcLeft, POT_PACKS, npcPots, npcScrolls } from '../shared/npc.js';
@@ -514,28 +514,7 @@ function tuccarPage() {
 }
 ACT.tcSub = d => { TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { const w = cur(); if (w) w.data = null; redrawShelf(); reload(); } else redrawShelf(); };
 ACT.tcCls = d => { TV.cls = d.k; redrawShelf(); };
-ACT.tcBuy = async d => {
-  const view = cur();
-  if (!view || view.buying) return;
-  const focus = $('#page [data-a=tcBuy]:focus-visible')?.dataset.id;
-  view.buying = true;
-  for (const btn of document.querySelectorAll('#page [data-a=tcBuy]')) btn.disabled = true;
-  try {
-    const r = await run('npc.buy', { id: d.id });
-    if (cur() !== view) return;
-    tezgahSoz(!!r);
-    if (r) toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`);
-  } finally {
-    delete view.buying;
-    if (cur() === view) {
-      redraw();
-      if (focus && document.activeElement === document.body) {
-        const buttons = document.querySelectorAll('#page [data-a=tcBuy]:enabled, #page .stall-item[aria-pressed=true]');
-        Array.from(buttons).reverse().find(btn => btn.dataset.id === focus)?.focus({ preventScroll: true });
-      }
-    }
-  }
-};
+ACT.tcBuy = d => buyAtStall(d, tezgahSoz);
 ACT.tcPot = async d => { const r = await run('npc.pot', { k: d.k, n: +d.n }); if (!r) return; toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); redraw(); };
 ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; updateMerchant(); };
 ACT.tcPickG = d => { const g = +d.g; TV.pick = new Set(g < 0 ? [] : shopSellable().filter(x => x.g <= g && !x.p && !x.r).map(x => x.id)); updateMerchant(); };

@@ -91,7 +91,7 @@
   width:100%!important;height:100%!important;inset:0!important;max-width:none!important;max-height:none!important;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
   margin:0!important;transform:none!important;box-sizing:border-box!important;
-  background:linear-gradient(#0d0c1390,#09080c70),url(../sahneler/yemin_pazari.webp) center/cover!important
+  background:linear-gradient(#140f0a5c,#0a090bbf),var(--a-ui_halk_panel_center_tile_512) center/320px!important
  }
  #game #win[data-scr=ilk-tezgah] :is(.wbody,#page) {
   display:block!important;height:100%!important;width:100%!important;min-height:0!important;
@@ -143,10 +143,11 @@
  #game .lesson-ware button {
   display:flex!important;align-items:center;justify-content:center;gap:.55em;cursor:pointer;
   min-height:44px!important;width:100%;margin-top:.6em;padding:.58em .7em;
-  background:linear-gradient(#b28335,#885c21);color:#fff9ea;text-shadow:0 2px 3px #060305;
+  background:var(--r-buton_kusan_altin_v9_9slice,none) center/100% 100% no-repeat,#885c21;color:#fff9ea;text-shadow:0 2px 3px #060305;
   box-shadow:inset 0 0 0 2px #492f0e;border:2px solid #ffcf75;border-radius:.33em;
   font:700 1em/1.16 "K11 Sans",sans-serif;text-transform:uppercase
  }
+ #game .lesson-ware button:focus-visible {outline:2px solid #ffebac;outline-offset:-5px}
  #game .lesson-ware button:disabled {filter:saturate(.15);cursor:default}
  #game .lesson-ware button:enabled:active {filter:brightness(1.26)}
  @media(max-height:490px),(max-width:490px) {

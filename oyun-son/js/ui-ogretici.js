@@ -2,7 +2,7 @@
 // yuttu), solucanın karnından çıkan Nessa'nın illüstrasyonu. Kural yok: satış npc.buy, savaş 'worm' modu, adımlar tut.next.
 // Çizimler özgün SVG'dir. Stiller css/v9.css (.npc-*, .resc-*).
 import { S, act, onState } from './api.js';
-import { ACT, hud, esc, fmt, toast, run, showModal, closeModal, openWin, redraw, ico, itemLine, hooks } from './ui-core.js';
+import { ACT, $, cur, modal, hud, esc, fmt, toast, run, showModal, closeModal, openWin, redraw, ico, itemLine, hooks } from './ui-core.js';
 import { CLASSES } from '../shared/content.js';
 import { TUT_STEPS } from '../shared/meta.js';
 import { NPC, merchantStock } from '../shared/npc.js';
@@ -22,8 +22,10 @@ export const CHILD_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect widt
 // 23 Kas (C8): görsel roman diyaloğu (ui-diyalog.js). kim = G4 portre anahtarı; P34-09: Bran da G4 portreli (kim 'bran'); portre inmemişse yedek SVG.
 // son: [{ t, a, ana }] — eski düğme HTML'i yerine. Satırlarda <b> olabildiği için html: true.
 const say = async (svg, name, lines, son, kim = '', unvan = '') => {
+  const view = cur(), box = modal.firstElementChild;
   const { diyalog } = await import('./ui-diyalog.js');
-  diyalog({ kim, ad: name, unvan, halk: S?.faction === 'ocak' ? 'ocak' : 'sancak', satirlar: lines, son, svg, html: true });
+  if (view !== cur() || box !== modal.firstElementChild) return;
+  return diyalog({ kim, ad: name, unvan, halk: S?.faction === 'ocak' ? 'ocak' : 'sancak', satirlar: lines, son, svg, html: true });
 };
 
 // ---- Tüccar ----
@@ -34,7 +36,7 @@ ACT.npcMerchant = () => openWin({ title: NPC.merchant.name, scr: 'ilk-tezgah', d
     const it = { b: x.b, g: 0, p: minPlus(x.b) }, enough = S.akce >= x.price;
     return `<div class="lesson-ware">
       <div class="lesson-item">${ico(it)}<div>${itemLine(it)}</div></div>
-      <button type="button" data-a="npcBuy" data-id="${x.id}" ${enough ? '' : 'disabled'}>
+      <button type="button" data-a="npcBuy" data-id="${x.id}" ${enough && !cur()?.buying ? '' : 'disabled'}>
         ${enough ? 'Satın al' : 'Akçe yetersiz'} ${ri('akce')} ${fmt(x.price)}
       </button>
     </div>`;
@@ -51,13 +53,35 @@ ACT.npcMerchant = () => openWin({ title: NPC.merchant.name, scr: 'ilk-tezgah', d
     </figure>
   </div>`;
 } });
-ACT.npcBuy = async d => {
-  const r = await run('npc.buy', { id: d.id });
-  if (!r) return;
-  toast(`${itemBase(r.b).name} çantana girdi.`);
-  if (step() === 'merchant') { ACT.closeWin?.(); setTimeout(() => say(MERCHANT_SVG, NPC.merchant.name, ['Hayırlı olsun! Şimdi onu kahramanına kuşan; çantada duran silah kimseyi korumaz.'], [{ t: 'Tamam', a: 'closeModal', ana: true }], 'halvor', 'Yemin Pazarı tüccarı'), 150); }
-  else redraw();
-};
+export async function buyAtStall(d, onResult) {
+  const view = cur();
+  if (!view || view.buying) return;
+  const focus = $('#page :is([data-a=tcBuy],[data-a=npcBuy]):focus-visible')?.dataset.id;
+  view.buying = true;
+  for (const btn of document.querySelectorAll('#page :is([data-a=tcBuy],[data-a=npcBuy])')) btn.disabled = true;
+  try {
+    const r = await run('npc.buy', { id: d.id });
+    if (cur() !== view) return;
+    onResult?.(!!r);
+    if (r) toast(r.mat ? 'Satın alındı.' : `${itemBase(r.b).name} çantana girdi.`);
+    if (r && !onResult && step() === 'merchant') {
+      ACT.closeWin?.();
+      if (!cur() && modal.hidden) await say(MERCHANT_SVG, NPC.merchant.name,
+        ['Hayırlı olsun! Şimdi onu kahramanına kuşan. Çantada duran silah kimseyi korumaz.'],
+        [{ t: 'Tamam', a: 'closeModal', ana: true }], 'halvor', 'Yemin Pazarı tüccarı');
+    }
+  } finally {
+    delete view.buying;
+    if (cur() === view) {
+      redraw();
+      if (focus && document.activeElement === document.body) {
+        const buttons = document.querySelectorAll('#page :is([data-a=tcBuy],[data-a=npcBuy]):enabled, #page .stall-item[aria-pressed=true]');
+        Array.from(buttons).reverse().find(btn => btn.dataset.id === focus)?.focus({ preventScroll: true });
+      }
+    }
+  }
+}
+ACT.npcBuy = d => buyAtStall(d);
 
 // ---- Küçük Bran ve Dev Solucan ----
 ACT.npcChild = () => {

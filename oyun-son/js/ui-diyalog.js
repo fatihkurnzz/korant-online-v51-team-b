@@ -2,7 +2,7 @@
 // Solda belden yukarı boyalı portre (ekranın %40'ı), altta tam genişlik metin şeridi, ad levhası, "İleri" düğmesi.
 // Satırlar sayfa sayfa gösterilir; son sayfada çağıranın düğmeleri (data-a) çıkar. #modal içinde açılır: bildirim kuyruğu
 // (ui-duyuru.js) ve hayalet tıklama koruması pencerelerle aynı çalışır. Kural içermez; yalnız sunum.
-import { ACT, showModal, closeModal } from './ui-core.js';
+import { ACT, cur, modal, showModal, closeModal } from './ui-core.js';
 
 import { gorselYukle, npcYuz, kisiYukle, kisiUrl } from './sahne.js'; // G4 portreleri gorsel-png.js içinde
 export { npcYuz };
@@ -10,12 +10,15 @@ let P = null;
 const npcPng = () => gorselYukle().then(m => (P = m));
 
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const D = { s: null, i: 0 };
+const D = { s: null, i: 0, seq: 0 };
 
 // kim: gorsel-png NPC anahtarı (lira, corin, maelis, halvor, thrak, yashka, edran, volgar) · ad, unvan: levha · halk: 'sancak' | 'ocak'
 // satirlar: dizi (HTML değil, düz metin; <b> gerekirse html: true) · son: [{ t: 'Destan', a: 'gateDestan', ana: true }] · svg: portre yoksa yedek çizim
 export async function diyalog({ kim, ad, unvan = '', halk = 'sancak', satirlar = [], son = [], svg = '', html = false }) {
-  await Promise.all([npcPng(), kisiYukle()]); // REV04 NPC portresi (varsa) ilk karede hazır olsun
+  const seq = ++D.seq, view = cur(), box = modal.firstElementChild;
+  await kisiYukle();
+  if (!kisiUrl('npc:' + kim)) await npcPng();
+  if (seq !== D.seq || view !== cur() || box !== modal.firstElementChild) return;
   D.s = { kim, ad, unvan, halk, satirlar: satirlar.length ? satirlar : [''], son, svg, html }; D.i = 0;
   ciz(true);
 }
@@ -92,4 +95,4 @@ async function canlan(kim, por, uzunluk) {
 }
 ACT.dlgPrev = () => { if (D.s && D.i > 0) { D.i--; ciz(false); } };
 ACT.dlgNext = () => { if (!D.s) return; if (D.i < D.s.satirlar.length - 1) { D.i++; ciz(false); } };
-ACT.dlgClose = () => { D.s = null; durdur(); closeModal(); };
+ACT.dlgClose = () => { D.seq++; D.s = null; durdur(); closeModal(); };
