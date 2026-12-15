@@ -83,3 +83,82 @@
   #game .hv-owner img {transform:scale(1.42)}
  }
 }
+
+/* Öğretici · Halvor'un oyuncunun sınıfı için ayırdığı tek ürün. */
+@layer astra {
+ #game #win[data-scr=ilk-tezgah] .frame {
+  display:grid!important;grid-template-rows:max(44px,8%) minmax(0,1fr)!important;
+  width:100%!important;height:100%!important;inset:0!important;max-width:none!important;max-height:none!important;
+  padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
+  margin:0!important;transform:none!important;box-sizing:border-box!important;
+  background:linear-gradient(#0d0c1390,#09080c70),url(../sahneler/yemin_pazari.webp) center/cover!important
+ }
+ #game #win[data-scr=ilk-tezgah] :is(.wbody,#page) {
+  display:block!important;height:100%!important;width:100%!important;min-height:0!important;
+  position:relative!important;inset:auto!important;margin:0!important;padding:0!important;
+  background:none!important;border:0!important;overflow:hidden!important
+ }
+ /* Kılavuz yalnız ürün düğmesine dokunmaya izin verirken kapatma simgesi etkin görünmesin. */
+ #game:has(#tut:not([hidden]) .thole:not([hidden])) #win[data-scr=ilk-tezgah]:has([data-a=npcBuy]:enabled) header .x {
+  visibility:hidden!important
+ }
+ #game .lesson-stall {
+  isolation:isolate;display:grid;grid-template-columns:1.25fr 1fr;height:100%;
+  padding:calc(.04 * var(--lh)) 3.75%;gap:2.65%;
+  font:500 clamp(12px,min(.014 * var(--lw),.031 * var(--lh)),30px)/1.3 "K11 Sans",sans-serif;color:#eee8da
+ }
+ #game .lesson-stall :is(figure,.lesson-offer) {
+  margin:0;position:relative;isolation:isolate;min-width:0;min-height:0;
+  border:2px solid #bc9958;border-radius:.58em;background:linear-gradient(#0b101bb0,#11101999),var(--a-ui_halk_panel_center_tile_512) center/175% 175%;
+  box-shadow:0 2px 6px #09070699,inset 0 0 0 3px #09080d
+ }
+ #game .lesson-stall figure {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.35em;align-items:center;padding:.8em}
+ #game .lesson-stall figure :is(img,svg) {height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 4px 8px #000b)}
+ #game .lesson-stall :is(figcaption,h3) {font:700 1.1em/1.15 "Source Serif 4",Georgia,serif;color:#ffdb8b;text-transform:uppercase}
+ #game .lesson-stall figcaption {text-align:center;font-size:max(11px,.9em)}
+ #game .lesson-stall:has([data-a=npcBuy]:enabled) figure {
+  padding-bottom:clamp(76px,calc(.19 * var(--lh)),160px)
+ }
+ #game:has(#win:not([hidden]) .lesson-stall [data-a=npcBuy]:enabled) #tut .tbub:not(.strip) {
+  inset:auto max(5.4%,var(--sar,0px)) max(6.1%,var(--sab,0px)) auto!important;
+  width:36.5%!important;max-width:36.5%!important;min-width:0!important;
+  margin:0!important;box-sizing:border-box!important;padding:6px 8px!important;gap:6px!important;transition:none!important
+ }
+ #game:has(#win:not([hidden]) .lesson-stall) #tut .thole {box-shadow:0 0 0 200vmax #0804101c!important}
+ #game:has(#win:not([hidden]) .lesson-stall) #tut .tarrow {visibility:hidden!important}
+ #game:has(#win:not([hidden]) .lesson-stall) #tut .tpor {
+  width:clamp(36px,calc(.105 * var(--lh)),100px)!important;height:auto!important;aspect-ratio:1
+ }
+ #game:has(#win:not([hidden]) .lesson-stall) #tut :is(.ttxt,.ttype,.tname) {
+  font-size:clamp(11px,calc(.024 * var(--lh)),22px)!important;line-height:1.15!important
+ }
+ #game .lesson-offer {
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;align-content:space-evenly;
+  padding:clamp(7px,3%,42px);gap:.52em;overflow:auto;touch-action:pan-y
+ }
+ #game .lesson-offer :is(h3,p) {margin:0}
+ #game .lesson-offer :is(p,.lesson-ware) {grid-column:1/-1}
+ #game .lesson-item {display:flex;align-items:center;gap:1em;border:1px solid #be995a;border-radius:.36em;background:#1a1f2e;padding:.8em}
+ #game .lesson-item .ico {width:max(44px,3.9em)!important;height:max(44px,3.9em)!important}
+ #game .lesson-offer .lesson-hint {font-size:max(11px,.92em);color:#d2c7ac}
+ #game .lesson-ware button {
+  display:flex!important;align-items:center;justify-content:center;gap:.55em;cursor:pointer;
+  min-height:44px!important;width:100%;margin-top:.6em;padding:.58em .7em;
+  background:linear-gradient(#b28335,#885c21);color:#fff9ea;text-shadow:0 2px 3px #060305;
+  box-shadow:inset 0 0 0 2px #492f0e;border:2px solid #ffcf75;border-radius:.33em;
+  font:700 1em/1.16 "K11 Sans",sans-serif;text-transform:uppercase
+ }
+ #game .lesson-ware button:disabled {filter:saturate(.15);cursor:default}
+ #game .lesson-ware button:enabled:active {filter:brightness(1.26)}
+ @media(max-height:490px),(max-width:490px) {
+  #game .lesson-stall {padding:1% 3.75%;font-size:12px}
+  #game .lesson-offer {padding:5px;gap:3px}
+  #game .lesson-offer h3 {padding:0!important;line-height:1.4!important;min-height:0!important}
+  #game .lesson-item {padding:4px;gap:5px}
+  #game .lesson-ware button {margin-top:5px;padding:4px}
+  #game .lesson-stall :is(p,small) {font-size:11px!important;line-height:1.14!important}
+  #game .lesson-stall figure {gap:3px;padding:6px}
+  #game:has(#win:not([hidden]) .lesson-stall) #tut :is(.tpor,.tprog) {display:none!important}
+  #game:has(#win:not([hidden]) .lesson-stall) #tut .tbub:not(.strip) {bottom:max(4%,var(--sab,0px))!important}
+ }
+}

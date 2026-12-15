@@ -454,27 +454,32 @@ export function showResult(b, r, args, auto) {
   // Ana üs düğmesi oyuncunun en son bulunduğu yere döner (başkent / Yemin Pazarı / klan toprağı; açılış ormanında Kemikli Koru).
   const home = hooks.ormanOn?.() ? 'Kemikli Koru’ya dön' : (hooks.placeName?.() || capitalOf(S.faction));
   const won = avciResult ? avciResult === 'zafer' : r.win || m === 'clanboss' || m === 'baskin';
-  const loot = tekOdul(r.loot) || lootBox(r.loot);
+  // Dev Solucan akçesi doğrudan ganimette gelir. Ödül bir kez,
+  // akçe kartında gösterilir. Savaş kaydı ve dökümü olduğu gibi kalır.
+  const worm = m === 'worm', summary = !!stage || worm;
+  const items = worm ? (r.loot || []).filter(d => d.t !== 'akce') : r.loot;
+  const coins = (r.akce || 0) + (worm ? (r.loot || []).reduce((n, d) => d.t === 'akce' ? n + d.n : n, 0) : 0);
+  const loot = tekOdul(items) || lootBox(items);
   // P25-d (24 Kas, referans docs/referans/p25-ek-ekranlar/09–10): kendi çerçeveli sonuç ekranı — üstte arma (zafer: kanatlı
   // altın, yenilgi: mat gümüş-demir; p25-d-png.js), büyük başlık, yıldızlar, üç metal ödül kartı, PvP puan şeridi, düğmeler.
   // Sınıf "p25bres" eski .bres/.rz2 kurallarını ve P24 kabuğunu ([class*="bres"] hariç tutulur) devre dışı bırakır; görünüm css/p25-d.css.
   reportAside(r); // yalnız "Savaş dökümü" (repLog) için raporu hazırlar; yan sütun bu ekranda gösterilmez
   p25dArma();
-  if (stage && won) zaferYukle();
+  if (summary && won) zaferYukle();
   const puan = r.rating !== undefined ? `<div class="p25r-puan"><span>Puan: <b class="${r.rating >= 0 ? 'up' : 'down'}">${r.rating >= 0 ? '+' : ''}${r.rating}</b> → ${m === 'live' ? S.arena.live : S.arena.rating}${dimResult(r)}</span></div>` : '';
   const sub = `${esc(r.title || b.title)}${r.stars ? ` · ${r.stars} Yıldızla Tamamlandı` : won ? ' · Savaş tamamlandı' : ' · Bu savaş burada sona erdi'}`;
-  const yil = m === 'stage' && won ? `<div class="p25r-yil" aria-label="${r.stars || 0}/3 yıldız">${[1, 2, 3].map(k => `<i class="${(r.stars || 0) >= k ? 'on' : ''}">${P25_STAR}</i>`).join('')}</div>` : '';
+  const yil = summary && won ? `<div class="p25r-yil" aria-label="${r.stars || 0}/3 yıldız">${[1, 2, 3].map(k => `<i class="${(r.stars || 0) >= k ? 'on' : ''}">${P25_STAR}</i>`).join('')}</div>` : '';
   const vurgu = r.win && next && stageOpen(S, next.id, tier) ? 'next' : 'hub'; // tek vurgulu düğme: Devam varsa o, yoksa ana üs
   const B = (a, t) => `<button class="p25b k-btn2${a === vurgu ? ' k-btn1 on' : ''}" data-a="${a}">${t}</button>`;
   showModal(`<div class="p25r-ust"><i class="p25r-arma" aria-hidden="true"></i><div class="p25r-t" role="heading" aria-level="2">${title}</div>${yil}<p class="p25r-alt">${sub}</p></div>
-    <div class="p25r-in">${stage ? '<div class="rewards" aria-label="Sefer ödülleri" role="region" tabindex="0">' : ''}
-    <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(r.akce || 0)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}</div><div class="p25r-card es"><small>Eşya</small>${loot || `<b class="p25r-none">${r.win && m === 'stage' ? 'Bu sefer düşmedi' : '—'}</b>`}</div></div>
+    <div class="p25r-in">${summary ? '<div class="rewards" aria-label="Sefer ödülleri" role="region" tabindex="0">' : ''}
+    <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(coins)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}</div><div class="p25r-card es"><small>Eşya</small>${loot || `<b class="p25r-none">${r.win && m === 'stage' ? 'Bu sefer düşmedi' : '—'}</b>`}</div></div>
     ${puan}
     <div class="p25r-ek">${extra.map(x => `<p>${x}</p>`).join('')}
     ${r.levels ? levelUpNote(S.lvl - r.levels, S.lvl, `+${r.levels * ENERGY.levelUpBonus} enerji, +${r.levels * 3} nitelik puanı`) : ''}
     ${!r.win && m === 'stage' ? '<p class="mut">Karakterini güçlendirip tekrar dene: Örs’te bas, nitelik ve yetenek puanlarını dağıt, İksir ve Parşömen dükkânından iksir al.</p>' : ''}
     ${r.win && m === 'stage' && r.stars < 3 ? `<p class="mut">${r.stars < 2 ? 'Canın %25\'in üstündeyken bitirirsen 2 yıldız.' : 'Canın %50\'nin üstündeyken bitirirsen 3 yıldız ve seri savaş açılır.'}</p>` : ''}</div>
-    ${stage ? '</div>' : ''}<div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${vurgu === 'next' ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${stage ? 'stage-summary ' : ''}${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
+    ${summary ? '</div>' : ''}<div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${vurgu === 'next' ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${summary ? 'stage-summary ' : ''}${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
   // Sonuç penceresi arenada açılır: kapatılırsa (✕, dışarı dokunma, geri tuşu) oyuncu düğmesiz bir sahnede kalırdı. Kapatma
   // düğmesi ana üsse döner; dışarı dokunma ve geri tuşu pencereyi kapatmaz (core: closeModal düğmesi olmayan modal kapanmaz).
   const x = document.querySelector('#modal .mx[data-a="closeModal"]');

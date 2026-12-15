@@ -27,11 +27,29 @@ const say = async (svg, name, lines, son, kim = '', unvan = '') => {
 };
 
 // ---- Tüccar ----
-ACT.npcMerchant = () => openWin({ title: NPC.merchant.name, render: () => {
+ACT.npcMerchant = () => openWin({ title: NPC.merchant.name, scr: 'ilk-tezgah', derli: false, render: () => {
   const first = step() === 'merchant' && !S.tut.f.buy;
-  const rows = merchantStock(S).filter(x => x.cls === clsOf(S)).map(x => { const B = itemBase(x.b), it = { b: x.b, g: 0, p: minPlus(x.b) }; return `<div class="row npc-ware">${ico(it)}<div class="grow">${itemLine(it)}<br><span class="mut">${CLASSES[x.cls].name} için</span></div><button class="btn ${S.akce >= x.price ? 'green' : ''}" data-a="npcBuy" data-id="${x.id}" ${S.akce >= x.price ? '' : 'disabled'}>${ri('akce')} ${fmt(x.price)}</button></div>`; }).join('');
-  return `<div class="npc-head"><div class="npc-por sm">${npcBas('halvor', MERCHANT_SVG)}</div><div><b>${NPC.merchant.name}</b><p>${first ? 'Hoş geldin yolcu! Kestiğin yaratıklardan akçe topladın, değil mi? İlk silahını benden al; sınıfına uygun olanı ayırdım.' : 'Yemin Pazarı’nın en dürüst tezgâhı! Kademene göre sağlam silahlar.'}</p></div></div>${rows}
-    <p class="mut">Tüccar Standart silah satar. Daha iyisi Kapı’nın ardındaki yaratıklardan ve Boss’lardan düşer.</p>`;
+  const portrait = r4Url('npc:halvor') || sahneUrl('halvor');
+  const rows = merchantStock(S).filter(x => x.cls === clsOf(S)).map(x => {
+    const it = { b: x.b, g: 0, p: minPlus(x.b) }, enough = S.akce >= x.price;
+    return `<div class="lesson-ware">
+      <div class="lesson-item">${ico(it)}<div>${itemLine(it)}</div></div>
+      <button type="button" data-a="npcBuy" data-id="${x.id}" ${enough ? '' : 'disabled'}>
+        ${enough ? 'Satın al' : 'Akçe yetersiz'} ${ri('akce')} ${fmt(x.price)}
+      </button>
+    </div>`;
+  }).join('');
+  return `<div class="lesson-stall">
+    <section class="lesson-offer">
+      <h3>${esc(CLASSES[clsOf(S)].name)} · ${first ? 'İlk silahın' : 'Silahlar'}</h3>
+      <p>${first ? 'Satın al, sonra çantandan kuşan.' : 'Yemin Pazarı’nın en dürüst tezgâhı! Kademene göre sağlam silahlar.'}</p>
+      ${rows}
+      <p class="lesson-hint">Daha iyisi Kapı’nın ardındaki yaratıklardan düşer.</p>
+    </section>
+    <figure>${portrait ? `<img src="${portrait}" alt="" draggable="false">` : npcBas('halvor', MERCHANT_SVG)}
+      <figcaption>${esc(NPC.merchant.name)} · Yemin Pazarı</figcaption>
+    </figure>
+  </div>`;
 } });
 ACT.npcBuy = async d => {
   const r = await run('npc.buy', { id: d.id });

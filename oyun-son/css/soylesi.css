@@ -19,7 +19,7 @@
  #game #modal .dlgbox .dlg:is([data-npc=edran],[data-npc=volgar]) {
   background:linear-gradient(160deg,#100e1738 30%,#090612ba 84%),var(--hall) center/cover!important
  }
- #game #modal .dlgbox .dlg[data-npc=yashka] {
+ #game #modal .dlgbox .dlg:is([data-npc=yashka],[data-npc=halvor],[data-npc=bran]) {
   background:linear-gradient(165deg,#16131d0a 23%,#08060fa3 83%),url(../sahneler/yemin_pazari.webp) center/cover!important
  }
  #game #modal .dlgbox .dlg :is(.dlg-por,.dlg-serit,.dlg-ad,.dlg-txt,.dlg-btns,.dlg-say,.dlg-b) {
