@@ -10,10 +10,10 @@
   --type:"Source Serif 4",Georgia,serif;
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
   display:grid!important;grid-template-rows:13% minmax(0,1fr) 13%;gap:2.1cqh;
-  width:min(96cqw,max(620px,57.5cqw))!important;height:min(94cqh,max(386px,75cqh))!important;
+  width:min(96cqw,max(620px,57.5cqw))!important;height:min(94cqh,max(386px,67cqh))!important;
   max-width:none!important;max-height:none!important;min-height:0!important;min-width:0!important;
   margin:0!important;padding:1.45cqh 2.8cqw 2.15cqh!important;zoom:1!important;
-  background:linear-gradient(145deg,#111420f7,#080910fe),var(--a-ui_halk_panel_center_tile_512)!important;
+  background:var(--a-derin) var(--a-tas)!important;
   box-shadow:inset 0 0 0 2px #100b08,inset 0 0 0 3px var(--edge),0 0 0 2px #160e07,0 9px 24px #000c!important;
   border:2px ridge var(--trim)!important;border-radius:6px!important;overflow:hidden!important;
   font:500 max(12px,1.1cqw)/1.2 Roboto,sans-serif!important;color:var(--pale)!important
@@ -38,23 +38,30 @@
   position:relative!important;inset:auto!important;transform:none!important;min-height:44px!important;
   height:auto!important;min-width:0!important;padding:.38em 1.18em!important;margin:0!important;
   border:2px ridge var(--trim)!important;border-radius:6px!important;
-  background:linear-gradient(130deg,#171d29,var(--surface))!important;
+  background:var(--surface) var(--a-kart)!important;
   box-shadow:inset 0 0 0 2px #100c0c,inset 0 0 0 3px var(--edge),0 2px 3px #000!important;
   cursor:pointer;white-space:normal!important;font:inherit!important;touch-action:manipulation
  }
  #game #modal .badge-roll .badge-choice {
-  width:100%!important;display:grid!important;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 19%;
+  width:100%!important;display:grid!important;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 21%;
   gap:1em;text-align:left;color:#f5e2bc!important
  }
  #game #modal .badge-choice b {font:700 max(12px,1.17cqw)/1.16 var(--type);color:#ffda8e;text-transform:uppercase}
  #game #modal .badge-choice span {color:#e9dfd2;overflow-wrap:anywhere;font-size:max(11px,1.075cqw)}
  #game #modal .badge-choice strong {
   display:grid;place-items:center;min-height:max(32px,5.65cqh);color:#fff1d3;
-  background:linear-gradient(#ba8631,#634018);border:2px ridge #ebc373;border-radius:5px;
+  background:#634018 var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat;border:2px ridge #ebc373;border-radius:5px;
   text-transform:uppercase;font:700 max(11px,1.04cqw)/1.16 var(--type)
  }
  #game #modal .badge-choice.sealed strong {background:#141622;border-color:#786248;color:#cfbb98}
- #game #modal .badge-choice.worn {border-color:#ffe0a0!important}
+ #game #modal .badge-choice.worn {border-color:#ffe0a0!important;box-shadow:inset 3px 0 #ffe0a0,inset 0 0 12px #ffdb762e,0 1px 4px #000!important}
+ #game #modal .badge-choice .badge-progress {display:grid;gap:.35em}
+ #game #modal .badge-choice progress {
+  appearance:none;border:0;background:#08090c;width:100%;height:max(3px,.4cqh);border-radius:4px;overflow:hidden
+ }
+ #game #modal .badge-choice progress::-webkit-progress-bar {background:#08090c}
+ #game #modal .badge-choice progress::-webkit-progress-value {background:linear-gradient(90deg,#996936,#ffdc92)}
+ #game #modal .badge-choice progress::-moz-progress-bar {background:#ebc373}
  #game #modal .badge-choice.worn strong {background:linear-gradient(#387042,#133920);border-color:#8ec18b}
  #game #modal .badge-choice.worn span {color:#a3ec99}
  #game #modal .badge-controls {display:flex;justify-content:center;gap:1.6cqw;align-items:stretch}

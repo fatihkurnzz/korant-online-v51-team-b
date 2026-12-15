@@ -74,7 +74,7 @@ export function syncInventoryChecks(grid, selected) {
 
 function bagDetail(eq) {
   const it = S.items.find(x => x.id === BAGV.sel), free = it && !eq.has(it.id);
-  const acts = it ? `<button class="btn sm green" data-a="bagGo" data-to="party">Kuşan</button><button class="btn sm" data-a="bagGo" data-to="anvil">Örs'te bas</button>${free ? `${it.nt ? '' : '<button class="btn sm" data-a="bagGo" data-to="market">Pazara koy</button>'}<button class="btn sm" data-a="bagOne" data-op="dismantle">Parçala</button><button class="btn sm red" data-a="bagOne" data-op="sell">Sat</button>` : ''}` : '';
+  const acts = it ? `<button class="btn sm green" data-a="bagGo" data-to="party">${free ? 'Kuşan' : 'Ekipmanı gör'}</button><button class="btn sm" data-a="bagGo" data-to="anvil">Örs'te bas</button>${free ? `${it.nt ? '' : '<button class="btn sm" data-a="bagGo" data-to="market">Pazara koy</button>'}<button class="btn sm" data-a="bagOne" data-op="dismantle">Parçala</button><button class="btn sm red" data-a="bagOne" data-op="sell">Sat</button>` : ''}` : '';
   return it ? itemCard(it, acts, cmpWith(it)) : `
     <div class="ivinfo bag-summary">
       <i aria-hidden="true"></i>

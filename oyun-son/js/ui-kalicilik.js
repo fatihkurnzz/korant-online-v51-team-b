@@ -443,17 +443,18 @@ function titlesHtml() {
 // R023. Karakter sekmesi açık kalır. Kazanılmış kademeler unvan değiştirilince sıfırlanmaz.
 ACT.titlePicker = () => {
   const current = S.ach.title, bonus = achBonus(S);
-  const rows = ACH.map(A => ({ A, held: achHeld(S, A.id) }));
+  const rows = ACH.map(achProgress);
   const rank = ({ A, held }) => A.id === current ? 0 : held ? 1 : 2;
-  rows.sort((a,b) => rank(a) - rank(b));
-  const titles = rows.map(({ A, held }) => {
+  rows.sort((a,b) => rank(a) - rank(b) || (a.held ? 0 : b.order - a.order));
+  const titles = rows.map(({ A, held, value, goal }) => {
     const active = A.id === current;
-    const goal = A.text(A.tiers[0]);
+    const hint = A.text(goal);
     const progress = (A.title === A.name ? ACH_STAT[A.stat] : A.name) + " · " + held + "/" + A.tiers.length;
     return `<button class="badge-choice ${active ? 'worn' : held ? 'earned' : 'sealed'}"
       data-a="${held ? 'titleSet' : 'titleLock'}" data-id="${active ? '' : A.id}"
       ${held ? 'aria-pressed="' + active + '"' : ''}>
-      <b>${esc(A.title)}</b><span>${held ? esc(progress) : esc(goal)}</span>
+      <b>${esc(A.title)}</b><span class="badge-progress">${held ? esc(progress) : esc(hint)}
+        ${held ? '' : `<progress aria-label="${esc(A.title)}" value="${value}" max="${goal}"></progress>`}</span>
       <strong>${active ? 'Kaldır' : held ? 'Kuşan' : 'Kilitli'}</strong></button>`;
   }).join('');
   const summary = current && achOf(current) ? achOf(current).title : rows.some(row => row.held) ? 'Unvan seçilmedi' : 'İlk kademede unvan açılır';
@@ -496,7 +497,12 @@ ACT.titleGoal = d => {
   row.focus({ preventScroll: true });
   row.scrollIntoView({ block: 'center', inline: 'nearest' });
 };
-ACT.titleLock = d => { const A = achOf(d.id); if (A) toast(`${A.title}: ${A.text(A.tiers[0])}.`); };
+ACT.titleLock = d => {
+  const A = achOf(d.id);
+  if (!A) return;
+  const { value, goal } = achProgress(A);
+  toast(`${A.title} · ${A.text(goal)} (${fmt(value)}/${fmt(goal)})`);
+};
 
 // Profil penceresi (ui-hub.js): seçili unvan ve Unvan düğmesi eklenir
 const baseProfile = ACT.profile;
