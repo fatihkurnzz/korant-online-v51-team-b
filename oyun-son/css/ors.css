@@ -91,9 +91,16 @@
   width:min(9cqw,15cqh);aspect-ratio:1;top:calc(50% - .85em);left:50%;translate:-50% -50%;
   pointer-events:none;z-index:-1
  }
+ html.r4-astra .smith-hearth .ri-charm {--mat:var(--a-icon_charm_ugur_muskasi_256)}
+ html.r4-astra .smith-hearth .ri-ember {--mat:var(--a-icon_ember_tav_kozu_256)}
+ html.r4-astra .smith-hearth .ri-stone0 {--mat:var(--a-icon_stone0_kaba_bilegi_256)}
+ html.r4-astra .smith-hearth .ri-stone1 {--mat:var(--a-icon_stone1_256)}
+ html.r4-astra .smith-hearth .ri-stone2 {--mat:var(--a-icon_stone2_usta_bilegi_256)}
+ html.r4-astra #game #win .smith-hearth :is(.ri-ember,.ri-charm,.ri-stone0,.ri-stone1,.ri-stone2) {background:var(--mat) center/contain no-repeat!important;padding:0!important}
+ html.r4-astra #game #win .smith-hearth :is(.ri-ember,.ri-charm,.ri-stone0,.ri-stone1,.ri-stone2)>:is(img,svg) {display:none!important}
  .smith-stone span {z-index:1}
  .smith-target::before {content:"";position:absolute;inset:5%;pointer-events:none;background:radial-gradient(#ffaa4838,transparent 67%)}
- .smith-stone span {background:#1a110bea;padding:.25em .5em;line-height:1.18;max-width:100%}
+ .smith-stone span:not(.ri) {background:#1a110bea;padding:.25em .5em;line-height:1.18;max-width:100%}
  html body #game #win #anv .smith-target>.ico,html body #game #win #anv .smith-stone>.ri {
   display:grid!important;place-items:center!important;position:relative!important;margin:0!important;
   width:min(9cqw,16cqh)!important;height:min(9cqw,16cqh)!important;
@@ -161,6 +168,9 @@
 @keyframes steel-heat {to {filter:brightness(1.75) drop-shadow(0 0 10px #fead49)}}
 @keyframes steel-glow {from {opacity:0} to {opacity:.9}}
 @media (prefers-reduced-motion:no-preference) {
+ html:not(.a-nofl) .smith .o-ok .smith-target::before {
+  background:radial-gradient(ellipse,#fff3bbab,#ffb02555 42%,transparent 70%);animation:steel-glow .32s ease-out 2 alternate;opacity:0
+ }
  .smith .forging .smith-target {animation:steel-heat .4s ease-in-out 6 alternate}
  .smith .forging .smith-hearth::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 58%,#ffb025af,transparent 60%);animation:steel-glow .8s ease-in-out 3 alternate}
 }
@@ -194,7 +204,6 @@
  html body #game #win #page .smith .ivg>.ivc {box-sizing:border-box!important;outline-offset:-2px!important}
  html body #game #win #page .smith .ivg>.ivc>.ico {width:88%!important;height:88%!important}
  @container smithy (width >= 940px) and (height >= 530px) {
-  html body #game #win:has(.smith)>.frame>header h2 {position:absolute!important;left:50%!important;translate:-50% 0!important;width:40%!important}
   html body #game #win:has(.smith)>.frame>header .wres {max-width:30%!important}
   html body #game #win:has(.smith)>.frame>header .wres .wx {padding:.14em .2em!important}
  }

@@ -6,7 +6,7 @@ import { heroBust } from './astra.js';
 import { fogNow } from '../shared/realm.js';
 import { NOBET } from '../shared/nobet.js';
 import { BASKIN } from '../shared/baskin.js';
-import { ACT, hooks, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, handText } from './ui-core.js';
+import { ACT, hooks, cur, $, esc, fmt, pct, run, showModal, closeModal, openWin, redraw, mobImg, ico, rarTag, coefChips, statText, dropLabel, dropIco, ELEMENT, resTile, handText } from './ui-core.js';
 import { plusCls } from './kaplama-parts.js';
 import { sico } from './ui-party.js';
 import { fmtRate, oneIn, coefName, subSection, setSection } from './esya-parts.js';
@@ -23,7 +23,7 @@ import { RULES } from '../shared/rules.js';
 import { lang } from './i18n.js';
 
 // ======================= Örs: Bas =======================
-const UP = { id: null, charm: false, ember: false, busy: false, last: null };
+const UP = { id: null, charm: false, ember: false, busy: null, last: null };
 export const resetUp = () => { UP.last = null; };
 const sorted = () => { const eq = equippedIds(S); return [...S.items].sort((a, b) => (eq.has(b.id) - eq.has(a.id)) || (b.g - a.g) || (itemBase(b.b).tier - itemBase(a.b).tier) || (b.p - a.p)); };
 // Türkçe ekler yalnız TR'de uygulanır; EN'de yalın sayı (+6, +5) döner (O1)
@@ -78,9 +78,9 @@ function forgePanel(items, it) {
     const altOk = !max && S.stones[g] < need && items.some(x => x.id !== it.id && upCalc(x).ok);
     const riskTxt = altOk
       ? 'Bu kademe için gereken taş elinde yok; sağdaki listeden elindeki taşla basılabilen bir eşya seçebilirsin.'
-      : !risky ? 'Başarısız olursa yalnızca taş ve akçe gider.' : f.charm ? 'Uğur Muskası harcanır; başarısız olursa eşya aynı kalır.' : `+${SAFE_PLUS + 1} ve üstünde başarısız deneme bir artı düşürür. Eşya asla yok olmaz.`;
+      : okPct === 1 ? 'Bu seviyede başarı kesin.' : !risky ? 'Başarısız olursa yalnızca taş ve akçe gider.' : f.charm ? 'Uğur Muskası harcanır; başarısız olursa eşya aynı kalır.' : `+${SAFE_PLUS + 1} ve üstünde başarısız deneme bir artı düşürür. Eşya asla yok olmaz.`;
     const percent = Math.round(okPct * 1000) / 10;
-    panel = `<div class="anvil ors ${L ? 'o-' + L.out : ''}" id="anv">
+    panel = `<div aria-busy="${!!UP.busy}" class="anvil ors ${UP.busy ? 'forging' : L ? 'o-' + L.out : ''}" id="anv">
       <div class="smith-hearth">
         <div class="smith-target">${ico(it,'lg')}</div>
         ${max ? '' : `<div class="smith-stone">${ri('stone'+g)}<span><b>${need}×</b> ${STONES[g].name}</span></div>
@@ -91,7 +91,7 @@ function forgePanel(items, it) {
       <div class="smith-notes" aria-live="polite">
         ${max ? '' : `${gains ? `<div class="smith-gains">${gains}</div>` : ''}
           <div class="smith-odds" role="meter" aria-label="Başarı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"
-            style="--odds:${percent}%"><span>Başarı</span> ${percent}%</div>
+            style="--odds:${percent}%"><span>Başarı</span> %${String(percent).replace('.', ',')}</div>
           <div class="ors-cost"><span>${ri('stone'+g)} ${need}× <span class="${S.stones[g] >= need ? 'mut' : 'warn'}">(elinde ${S.stones[g]})</span></span>
             <span>${ri('akce')} ${fmt(fee)} <span class="${S.akce >= fee ? 'mut' : 'warn'}">akçe</span></span></div>`}
         ${L ? `<div class="ares ${L.out}">${ri(OUT_ICON[L.out])}<b>${OUT[L.out](L)}</b></div>` : max ? '' : `<div class="arisk">${riskTxt}</div>`}
@@ -107,8 +107,10 @@ function forgePanel(items, it) {
 function previewForge() {
   const panel = $('#page .smith .ors-l');
   if (!panel) return redrawForge();
+  const active = panel.contains(document.activeElement) && document.activeElement.dataset;
   selectInventoryCell($('#page .smith-items'), UP.id);
   panel.innerHTML = forgePanel(sorted(), itemOf(S, UP.id));
+  if (active?.a) panel.querySelector(`[data-a="${active.a}"]${active.k ? `[data-k="${active.k}"]` : ''}`)?.focus({ preventScroll: true });
 }
 // İptal: seçili sarf malzemelerini ve son sonucu temizler
 ACT.upClear = () => { if (UP.busy) return; UP.charm = false; UP.ember = false; UP.last = null; previewForge(); };
@@ -124,21 +126,30 @@ function redrawForge() {
   redraw();
   document.querySelector('.smith-items')?.scrollTo(0,top);
 }
-ACT.pickUp = d => { if (UP.busy) return; UP.id = +d.id; UP.last = null; previewForge(); };
+ACT.pickUp = d => { if (UP.busy && UP.busy === cur()) return; UP.id = +d.id; UP.last = null; previewForge(); };
 ACT.upOpt = d => { if (UP.busy) return; UP[d.k] = !UP[d.k]; UP.last = null; previewForge(); };
 const TENSION_MS = 2400; // Örs animasyonu ve ses aynı süreyi paylaşır.
 ACT.upgrade = async () => {
   if (UP.busy) return;
   const it = itemOf(S, UP.id); if (!it) return;
-  const f = flags(it);
-  UP.busy = true; UP.last = null;
+  const f = flags(it), id = it.id, view = cur();
+  if (!view || !upCalc(it).ok) return;
+  UP.busy = view; UP.last = null;
   const el = $('#anv');
-  if (el) { el.className = 'anvil ors forging'; el.querySelectorAll('button').forEach(b => { b.disabled = true; }); const res = el.querySelector('.ares'); if (res) res.style.visibility = 'hidden'; }
-  const [r] = await Promise.all([run('anvil.upgrade', { id: UP.id, charm: f.charm, ember: f.ember }), new Promise(res => setTimeout(res, TENSION_MS))]);
-  UP.busy = false; UP.last = r;
+  if (el) { el.setAttribute('aria-busy', 'true'); el.className = 'anvil ors forging'; el.querySelectorAll('button').forEach(b => { b.disabled = true; }); const res = el.querySelector('.ares'); if (res) res.style.visibility = 'hidden'; }
+  let r;
+  try {
+    [r] = await Promise.all([run('anvil.upgrade', { id, charm: f.charm, ember: f.ember }), new Promise(res => setTimeout(res, TENSION_MS))]);
+  } finally {
+    UP.busy = null;
+    // Yeni açılan örsün kontrollerini serbest bırak, eski sonucu başka pencereye taşıma.
+    if (cur() !== view && $('#page .smith')) redrawForge();
+  }
+  if (cur() !== view || UP.id !== id) return;
+  UP.last = r;
   if (S.charms < 1) UP.charm = false;
   if (!(S.embers > 0)) UP.ember = false;
-  if (r) { hooks.anvilResult?.(r); const fl = document.createElement('div'); fl.className = 'flash af-' + r.out; document.body.appendChild(fl); setTimeout(() => fl.remove(), r.out === 'break' ? 900 : 550); }
+  if (r) hooks.anvilResult?.(r);
   redrawForge();
 };
 
