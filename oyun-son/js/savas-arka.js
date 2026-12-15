@@ -96,6 +96,7 @@ export const MODE_BG = {
  */
 export function pickBg(kind, seed = 0, mode = '', faction = '', ctx = ARKA_BAGLAM) {
   if (OZEL_BG.id && BGS[OZEL_BG.id]) return OZEL_BG.id; // P26 K4: öğretici savaşı kendi ormanında
+  if (mode === 'worm' && OZEL_BG.yukle) return 'orman'; // Kurtarma düellosu ve karşılaşma ekranı aynı vadide.
   if (mode === 'nobet' && r4Url(mabet) && r4Url(kristal)) return 'nobet';
   if (PVP_MODES.has(mode)) return PVP_BG;
   if (ZINDAN_MODES.has(mode)) return ZINDAN_BG[mode];

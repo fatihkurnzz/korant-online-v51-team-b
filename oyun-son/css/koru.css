@@ -423,3 +423,22 @@
   #tut .rescue-scene summary {padding:1cqh 1cqw}
  }
 }
+
+@layer astra {
+ #game #battleUI.rescue-fight #btgt .rescue-phase {
+  position:absolute;top:100%;right:12%;padding:.22em 1em .35em;
+  border:1px solid #caa767;border-radius:0 0 10px 10px;
+  background:linear-gradient(#341719,#170f14);color:#ffdfa2;
+  font:700 clamp(11px,1.1cqw,19px)/1.15 "Source Serif 4",Georgia,serif;
+  white-space:nowrap;box-shadow:0 2px 4px #170b09a8
+ }
+}
+
+@layer astra {
+ #game #battleUI.rescue-fight #btgt .bt-bar u {
+  position:absolute;top:0;bottom:0;width:2px;background:#f7d48f;box-shadow:0 0 2px #21120a
+ }
+ @container lesson (max-width:749px) or (max-height:339px) {
+  #game #battleUI.grove-fight #bwho:not(:empty) {bottom:calc(var(--sab,0px) + 65px)!important}
+ }
+}

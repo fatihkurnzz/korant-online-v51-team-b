@@ -394,13 +394,15 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   const formation = mode === 'nobet' || mode === 'anit';
   // Öğreticide iki tekli rakibin ayakları aynı derinlikte kalır. Alan daralınca
   // güvenli kadrajı hâlâ kamera belirler. Diğer dizilişlerin yerlerine dokunma.
-  const duello = groveLesson && tumBirim.filter(u => u.side === 'A').length === 1 &&
-    tumBirim.every(u => u.side === 'A' || u.mob === 'small_bandicoot') && (setup.waves || []).every(w => w.length === 1);
+  const kurtarma = mode === 'worm';
+  const duello = (groveLesson || kurtarma) && tumBirim.filter(u => u.side === 'A').length === 1 &&
+    tumBirim.every(u => u.side === 'A' || u.mob === (kurtarma ? 'devsolucan' : 'small_bandicoot')) && (setup.waves || []).every(w => w.length === 1);
+  const tekBoss = kurtarma && duello;
   const spot = duello ? u => {
     const yan = u.side === 'A' ? -3.40 : 3.40;
     return { x: Math.sin(KAM.VIEW.yaw) * yan, z: -Math.cos(KAM.VIEW.yaw) * yan };
   } : formation ? watchSpot : defaultSpot;
-  const kurtOlcek = duello ? 0.84 : 1;
+  const dersOlcek = duello ? 0.84 : 1;
   function place(u, n, idx = u.slot, hasBoss = false) {
     const big = u.boss && u.side !== 'A'; // boss sağ arkada durur (referans): iri gövdesi kadraja sığar, öndeki birimleri örtmez
     const mon = !!u.mon; // Anıt Savaşı: Sınır Anıtı sahanın sağında, iki hattın arasında
@@ -415,7 +417,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     if (!mon) lk.look = { ...lk.look, scale: (lk.look.scale || 1) * (u.cls ? SCALE_HERO * olc : SCALE_MOB * molc) };
     if (big) lk.look.scale = Math.min(lk.look.scale, 1.9 * olc);
     const b2 = mon ? null : b2dOf({ ...u, model: lk.model });
-    if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * kurtOlcek * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
+    if (b2) { lk.b2d = { ...b2, canli: u, r4: b2.hero ? (R4K ? r4KahSpec(b2) : null) : R4S ? r4Spec(u) : null }; if (!b2.hero) lk.look.scale = 0.8 * SCALE_MOB * molc * dersOlcek * (u.elite ? 1.2 : 1) * (big ? DD_SAVAS_GORUNUM.bossOlcek : 1); } // O-5/O-6: 2B yaratık ve boss ölçeği DD_SAVAS_GORUNUM ile tutarlı
     const a = spawn({ ...u, ...lk }, x, z, face);
     a.ring.geometry.dispose();
     a.ring.geometry = new THREE.PlaneGeometry(1.76,1.76).rotateX(-Math.PI / 2);
@@ -459,7 +461,7 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
       const b2 = !u.mon && b2dOf({ ...u, model: {} });
       let k, h;
       if (b2 && !b2.hero) {
-        k = 0.8 * SCALE_MOB * molc * kurtOlcek * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
+        k = 0.8 * SCALE_MOB * molc * dersOlcek * (u.elite ? 1.2 : 1) * (u.boss ? DD_SAVAS_GORUNUM.bossOlcek : 1);
         h = ((R4S && r4Bas(u)) || (u.boss ? 4.2 * 0.88 : 1.2)) * k + (w0Boss ? 0.34 * Math.max(0.8, k * 0.55) : 0.16 * Math.max(0.8, k * 0.40));
       } else {
         const M = MOBS[u.mob]?.look || {};
@@ -554,12 +556,13 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   Object.assign(ui, { auto, choose: null, active: null, onExit, legal: [] });
   if (ui.fast && [2, 3].includes(+PREF.get('dd_speed'))) ui.speed = +PREF.get('dd_speed'); // hatırlanan hız (PvE; 22 Kas: OTO'dan bağımsız)
   clock.scale = ui.speed;
-  battleUI.classList.toggle('grove-fight', groveLesson);
+  battleUI.classList.toggle('grove-fight', groveLesson || duello);
+  battleUI.classList.toggle('rescue-fight', tekBoss);
   battleUI.hidden = false;
   const setTitle = (w = battle.wave) => { // B3 T9 (B): dalga sayacı afişle aynı anda (yalnız gösterim)
     $('#btitle').textContent = title;
     const n = setup.waves.length;
-    $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : groveLesson ? 'Öğretici' : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
+    $('#bwave').innerHTML = `<b class="bw-big">${n > 1 ? `Dalga ${w + 1} / ${n}` : (groveLesson || kurtarma) ? 'Öğretici' : 'Savaş'}</b><small>${n > 1 ? 'Dalga' : 'Savaş'}</small><span>${Array.from({ length: n }, (_, i) => `<i class="${i < w ? 'done' : i === w ? 'on' : ''}"></i>`).join('')}</span><b>${w + 1}/${n}</b>`;
   };
   // Sıra şeridi: sıradaki birimler (sıra çubuğu benzetimi; hız değişikliği yok sayılır, yalnızca gösterim)
   const PORT = new Map();
@@ -642,7 +645,8 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
   let bossK = '';
   const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
   function syncBoss(foes) {
-    const bo = foes.find(a => a.unit.boss);
+    // Tekli kurtarmada evre ve yüzdeyi rakip kartına bağla. Orta alan oyuncuya kalır.
+    const bo = !tekBoss && foes.find(a => a.unit.boss);
     battleUI.classList.toggle('bossf', !!bo);
     if (!bo) { if (!bossEl.hidden) { bossEl.hidden = true; bossK = ''; } return; }
     const u = bo.unit, p = Math.max(0, Math.min(100, 100 * Math.max(0, bo.shown) / u.maxHp)), ph = u.phase || 0, n = u.phases?.length || 0;
@@ -666,12 +670,16 @@ export function runBattle({ setup, env, title, groveLesson = false, auto = false
     // O-7 (B3 isteği): ekranda canlı düşman kalmadığında (dalga arası) son hedef çerçevesi gizlenmez; can 0 ile yeni dalganın ilk hedefi gelene dek kalır
     const t = foes.find(a => a.unit.boss) || act || foes.find(a => a.unit.id === tgtId) || foes[0] || (tgtId != null && actors.get(tgtId)) || null;
     tgtId = t ? t.unit.id : null;
-    const tk = t ? `${t.unit.id}:${Math.round(Math.max(0, t.shown))}:${PORT.get(t.unit.id) ? 1 : 0}` : ''; if (t && !PORT.get(t.unit.id)) portOf(t.unit); // portre henüz çizilmediyse sonra yeniden dene
+    const tk = t ? `${t.unit.id}:${t.unit.phase || 0}:${Math.round(Math.max(0, t.shown))}:${PORT.get(t.unit.id) ? 1 : 0}` : ''; if (t && !PORT.get(t.unit.id)) portOf(t.unit); // portre henüz çizilmediyse sonra yeniden dene
     if (tk === tgtK) return; tgtK = tk;
     if (!t) { tgtEl.hidden = true; return; }
     const u = t.unit, p = Math.max(0, Math.min(100, 100 * Math.max(0, t.shown) / u.maxHp));
     tgtEl.hidden = false; tgtEl.className = u.boss ? 'boss' : '';
-    tgtEl.innerHTML = `<div class="bt-info"><b>${escH(u.name)}</b><div class="bt-bar"><s style="width:${p}%"></s><i style="width:${p}%"></i><em>${sayiB(Math.round(Math.max(0, t.shown)))} / ${sayiB(u.maxHp)}</em></div><small>Sv. ${u.lvl}${u.boss ? ' · Boss' : ''}</small></div><div class="bt-port">${portOf(u)}</div>`;
+    const faz = u.phase || 0, adet = u.phases?.length || 0;
+    const detay = tekBoss && u.boss
+      ? `<span class="rescue-phase">${adet ? 'Evre ' + (ROMAN[faz] || faz + 1) + ' / ' + (ROMAN[adet] || adet + 1) : 'Boss'} · %${Math.ceil(p)}</span>` : '';
+    const esikler = detay ? (u.phases || []).map(x => `<u style="left:${(x.at * 100).toFixed(2)}%"></u>`).join('') : '';
+    tgtEl.innerHTML = `<div class="bt-info"><b>${escH(u.name)}</b><div class="bt-bar"><s style="width:${p}%"></s><i style="width:${p}%"></i>${esikler}<em>${sayiB(Math.round(Math.max(0, t.shown)))} / ${sayiB(u.maxHp)}</em></div><small>Sv. ${u.lvl}${u.boss ? ' · Boss' : ''}</small></div><div class="bt-port">${portOf(u)}</div>${detay}`;
   }
   // usable: sıra oyuncudaysa kullanılabilir yeteneklerin listesi; değilse null (çubuk görünür ama kapalı)
   function drawBar(usable) {
