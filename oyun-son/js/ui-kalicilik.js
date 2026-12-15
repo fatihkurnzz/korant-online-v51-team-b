@@ -601,6 +601,19 @@ const NARR = {
   ocak: { k: 'yashka', name: 'Şaman Yashka', svg: '<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#3a0f10"/><path d="M5 48c2-12 10-16 19-16s17 4 19 16z" fill="#3a3436"/><path d="M8 36l4-5 2 6M40 36l-4-5-2 6" fill="#e8dcc0"/><path d="M12 20c0-9 5-15 12-15s12 6 12 15c0 4-2 10-4 13H16c-2-3-4-9-4-13z" fill="#1c1416"/><ellipse cx="24" cy="23" rx="8.5" ry="10" fill="#6f8f58"/><path d="M15 21l-4-6M33 21l4-6" stroke="#e8dcc0" stroke-width="2.4" stroke-linecap="round"/><path d="M16.5 22h5M26.5 22h5" stroke="#c0281c" stroke-width="2.6"/><circle cx="19" cy="22.5" r="1.1" fill="#ffd45a"/><circle cx="29" cy="22.5" r="1.1" fill="#ffd45a"/><path d="M20 30l1 3 1.5-3M26 30l1.5 3 1-3" fill="#f4ecd8"/><path d="M18 27h12" stroke="#e8dcc0" stroke-width="1.6" stroke-dasharray="2 2"/><path d="M12 12l-3-6M36 12l3-6" stroke="#e8dcc0" stroke-width="3" stroke-linecap="round"/></svg>' },
 };
 const nPor = n => { const u = npcYuz(n.k); return u ? `<img class="npc-yuz" src="${u}" alt="" draggable="false">` : n.svg; }; // 23 Kas: GPT G4 boyalı yüz (yüklenmediyse eski çizim)
+// Gerçek öğretici durumu hem ana panelde hem savaş şeridinde aynı göstergeyi sürer.
+const guideTitles = {
+  story: 'Ormanda uyanış', battle: 'Kül Kurdu', bar: 'Savaş çubuğu', hunt: 'İlk av',
+  carsi: 'Yemin Pazarı', merchant: 'Tüccar Halvor', equip: 'İlk silah',
+  child: 'Küçük Bran', worm: 'Dev Solucan', rescue: 'Kurtarma',
+  skills: 'Yetenekler', quests: 'Görevler', chat: 'Sohbet'
+};
+function guideProgress(step, total) {
+  const title = guideTitles[TUT_STEPS[step - 1]] || 'Öğretici';
+  return `<div class="tstage" role="progressbar" aria-label="${title}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${step}">
+    <span>${title}</span><i aria-hidden="true" style="--steps:${total}"><b style="width:${100 * step / total}%"></b></i>
+  </div>`;
+}
 const onHub = () => !hud.hidden && $('#win').hidden && $('#modal').hidden;
 // Ana üsteki hedef bir pencerenin arkasında kalıyorsa önce pencerenin kapatma düğmesi gösterilir
 const CLOSE_WIN = '#win header [data-a="closeWin"]';
@@ -807,7 +820,7 @@ function tutTick() {
     const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length, step = S.tut.s + 1; // P26 K4: ormanda rehber Şaman Yashka
     bub.style.removeProperty('max-width');
     bub.className = `tbub ${g.strip ? 'strip' : ''} ${g.strip === 'battle' ? 'grove-tip' : ''}`;
-    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small><i><b style="width:${Math.round(step / total * 100)}%"></b></i></span></div><div class="tline"><p class="ttxt">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
+    bub.innerHTML = `<div class="tpor">${nPor(n)}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small></span></div>${guideProgress(step, total)}<div class="tline"><p class="ttxt">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
     bub.classList.remove('tin-anim'); void bub.offsetWidth; bub.classList.add('tin-anim');
     typeStart(`${S.tut.s}|${g.text}`);
   }
@@ -824,7 +837,10 @@ function place() {
   const W = view.w, H = view.h, pad = 6;
   let R = vis(el) ? lrect(el) : null;
   // yeni hedef ancak yeri birkaç kare oturunca gösterilir (3B etiketler ilk karede köşede durur, çerçeve oradan uçmasın)
-  if (R && TU.st < 3) { const k = `${Math.round(R.x)},${Math.round(R.y)},${Math.round(R.w)}`; TU.st = k === TU.lr ? TU.st + 1 : 0; TU.lr = k; if (TU.st < 3) R = null; }
+  const measuring = R && TU.st < 3;
+  if (measuring) { const k = `${Math.round(R.x)},${Math.round(R.y)},${Math.round(R.w)}`; TU.st = k === TU.lr ? TU.st + 1 : 0; TU.lr = k; if (TU.st < 3) R = null; }
+  // Yeni hedef hareket ederken anlatıcıyı önce ekranın tepesine, sonra hedefe taşıma.
+  bub.classList.toggle('t-measuring', !!measuring && !R && !g.strip);
   if (R && (R.x < 0 || R.y < 0 || R.x + R.w > W || R.y + R.h > H || clipped(el)) && TU.scrolled !== TU.sig) { TU.scrolled = TU.sig; el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); R = lrect(el); } // ekran dışındaki hedef görünür alana getirilir
   if (R && !(R.x < W && R.y < H && R.x + R.w > 0 && R.y + R.h > 0 && R.w > 0)) R = null;
   const css = (e, v) => { if (e._css !== v || !e.style.cssText) { e._css = v; e.style.cssText = v; } }; // tarayıcının cssText'i yazılan metinden farklı biçimlenir: son yazılanla karşılaştır (her karede yeniden yazma)
@@ -841,30 +857,33 @@ function place() {
   hole.hidden = !F || !!g.strip; ring.hidden = pulse.hidden = !F;
   if (F) { css(hole, box); css(ring, box); css(pulse, box); }
   let x, y;
-  const bw = bub.offsetWidth, bh = bub.offsetHeight, rbox = s => { const e = q1(s); return vis(e) ? lrect(e) : null; };
+  const rbox = s => { const e = q1(s); return vis(e) ? lrect(e) : null; };
+  // Metin yeni genişliğe aktıktan sonra ölç. Önceki karenin boyuyla yerleştirme.
+  let width = '', margin = 0, card;
+  const equipment = g.strip && el?.dataset.a === 'kxEquip' && F;
   if (g.strip === 'battle') {
     // Yatay ve döndürülmüş görünüm aynı mantıksal ölçülerle hesaplanır.
-    const card = rbox('#ystat'), hero = rbox('#overlay .hud.A');
+    const hero = rbox('#overlay .hud.A');
+    card = rbox('#ystat');
     x = Math.max(pad, card?.x || 0);
     y = card ? card.y + card.h + 6 : H * .22;
     const room = Math.min(W * .27, (hero?.x ?? W) - x - 6);
-    const mw = Math.round(Math.max(114, Math.min(345, room))) + 'px';
-    if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
-  } else if (g.strip && el?.dataset.a === 'kxEquip' && F) {
-    // Kart başlığı ve eşyanın nitelikleri açık kalsın.
-    const card = rbox('#modal .kxcard'), margin = card ? Math.max(card.x, W - card.x - card.w) : 0;
-    const width = margin >= 162 ? Math.min(margin - 2 * pad, 310) : Math.min(W - 2 * pad, 380);
-    const mw = Math.floor(width) + 'px';
-    if (bub.style.maxWidth !== mw) bub.style.maxWidth = mw;
+    width = Math.round(Math.max(114, Math.min(345, room))) + 'px';
+  } else if (equipment) {
+    card = rbox('#modal .kxcard');
+    margin = card ? Math.max(card.x, W - card.x - card.w) : 0;
+    width = Math.floor(margin >= 162 ? Math.min(margin - 2 * pad, 310) : Math.min(W - 2 * pad, 380)) + 'px';
+  }
+  if (bub.style.maxWidth !== width) bub.style.maxWidth = width;
+  const bw = bub.offsetWidth, bh = bub.offsetHeight;
+  if (equipment) {
     x = margin >= 162 ? (card.x >= margin ? (margin - bw) / 2 : W - (margin + bw) / 2) : (W - bw) / 2;
     y = F.y - bh - 10;
-  } else if (g.strip) { // açık pencere (savaş sonucu): altında yer varsa altına, yoksa üstüne; ikisi de yoksa en üste
-    if (bub.style.maxWidth) bub.style.maxWidth = '';
+  } else if (g.strip && g.strip !== 'battle') { // açık pencere (savaş sonucu): altında yer varsa altına, yoksa üstüne; ikisi de yoksa en üste
     const A = rbox('#modal .box'), below = A ? H - (A.y + A.h) : 0;
     x = (W - bw) / 2;
     y = A && below >= bh + 4 ? A.y + A.h + (below - bh) / 2 : A && A.y >= bh + 4 ? (A.y - bh) / 2 : pad;
-  } else {
-    if (bub.style.maxWidth) bub.style.maxWidth = '';
+  } else if (!g.strip) {
     if (F && !g.top) { // sırayla: altında, üstünde, sağında, solunda; hedefi örtmeyen ilk yer
       const gap = 42, cx = F.x + F.w / 2, cy = F.y + F.h / 2, cl = (v, a, b) => Math.max(a, Math.min(b, v));
       const opts = [[cl(cx - bw / 2, pad, W - bw - pad), F.y + F.h + gap], [cl(cx - bw / 2, pad, W - bw - pad), F.y - bh - gap],

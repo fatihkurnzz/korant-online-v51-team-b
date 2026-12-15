@@ -633,7 +633,35 @@
  html.r4-astra #tut .tdone .chips .chip {font:inherit!important;min-width:0;white-space:normal!important;max-width:100%;overflow-wrap:anywhere}
  html.r4-astra #tut .tdone>.tb {display:flex;justify-content:center;flex:none;margin:0}
  html.r4-astra #tut .tdone>.tb button {width:54%;min-height:max(44px,2.7em)!important;font:700 1.06em/1.2 Georgia,serif!important}
- html.r4-astra #tut .tbub:not(.strip) .tprog i {width:100%!important}
+ html.r4-astra #tut .tbub.t-measuring {visibility:hidden!important;pointer-events:none!important}
+ html.r4-astra #tut .tbub:not(.strip) {transition:none!important}
+ @media (prefers-reduced-motion:reduce) {
+  html.r4-astra #tut .tbub.tin-anim {animation:none!important}
+ }
+ html.r4-astra #tut .tbub .tstage {
+  display:grid;grid-template-columns:auto minmax(55px,1fr);gap:.65em;align-items:center;
+  margin:0 0 .45em;pointer-events:none;font:600 clamp(11px,calc(var(--lw)*.013),17px)/1.18 "Source Serif 4",Georgia,serif;
+  color:#ffe3ab;text-shadow:0 1px 2px #09060b
+ }
+ html.r4-astra #tut .tbub .tstage i {
+  position:relative;display:block;height:6px;border-radius:2px;background:#302e35;
+  box-shadow:0 0 0 1px #080a10,0 1px 0 1px #b6884559;overflow:hidden;container-type:inline-size
+ }
+ html.r4-astra #tut .tbub .tstage b {
+  display:block;height:100%;background:var(--a-bar_fill_xp_pure_480x26,linear-gradient(#ffe5a4,#c97b17)) left/100cqw 100% no-repeat
+ }
+ html.r4-astra #tut .tbub .tstage i::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent calc(100% - 1px),#100d0a 0) left/ calc(100% / var(--steps)) 100%
+ }
+ html.r4-astra #tut .tbub.strip .tstage {
+  position:absolute;inset:auto 12px 1px;display:block;margin:0
+ }
+ html.r4-astra #tut .tbub.strip .tstage span {display:none}
+ html.r4-astra #tut .tbub.strip .tstage i {height:3px}
+ html.r4-astra #tut .tbub:not(.strip) .thead {flex-wrap:wrap;gap:3px 8px}
+ html.r4-astra #tut .tbub:not(.strip) .tname {padding-inline:0!important}
+ html.r4-astra #tut .tbub:not(.strip) .tprog small {letter-spacing:normal}
  html.r4-astra #tut .tbub:not(.strip) .tprog {min-width:5.4em}
  html.r4-astra #tut .tbub:not(.strip) .ttxt {overflow-wrap:anywhere}
 }

@@ -302,8 +302,6 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra #tut .tbub .tpor img {width:100%;height:100%;object-fit:cover;display:block}
  html.r4-astra #tut .tname {font-size:clamp(11px,calc(var(--lw)*.0135),18px)!important;color:var(--a-altin)!important;clip-path:none!important;background:none!important;letter-spacing:.035em!important;padding-left:0!important}
  html.r4-astra #tut .tprog small {font:500 max(11px,calc(var(--lw)*.012))/1.1 "K11 Sans",sans-serif!important;color:#f1d296!important}
- html.r4-astra #tut .tprog i {background:#080a10!important;container-type:inline-size;height:5px!important}
- html.r4-astra #tut .tprog b {background:var(--a-bar_fill_xp_pure_480x26) left/100cqw 100% no-repeat!important}
  html.r4-astra #tut button[data-t] {min-width:44px!important;min-height:44px!important}
  html.r4-astra #tut :is(.tbub,.tcard) button[data-t] {
   background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important;
