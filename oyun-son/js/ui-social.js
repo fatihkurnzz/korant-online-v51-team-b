@@ -283,10 +283,11 @@ ACT.pm = d => { closeModal(); ACT.chatOpen({ to: d.id, name: d.name }); };
 
 // ---------- Irk üstünlüğü (Sıralama ve Taş Yemini aynı görünümü kullanır): haftalık durum, kalıcı taraf bonusları, galip bonusu ----------
 // D: war.view sonucu (now, last, winner, holder, buffUntil, mine, buff)
+const factionBanner = k => r4Url(k === 'ocak' ? 'ui:prop_banner_kragmir_512' : 'ui:prop_banner_elentha_512');
 function raceHtml(D) {
   const O = FACTIONS.ocak, G = FACTIONS.sancak, total = Math.max(1, D.now.ocak + D.now.sancak), lead = D.now.ocak === D.now.sancak ? null : D.now.ocak > D.now.sancak ? 'ocak' : 'sancak';
   const flag = k => {
-    const src = r4Url(k === 'ocak' ? 'ui:prop_banner_kragmir_512' : 'ui:prop_banner_elentha_512');
+    const src = factionBanner(k);
     return src ? `<img class="race-banner" src="${src}" alt="" draggable="false">` : '';
   };
   const side = (k, F) => `<div class="race ${lead === k ? 'lead' : ''}" data-side="${k}" style="--fc:${F.color}">${flag(k)}${D.holder === k ? `<span class="rcrown">${titleChip('champ', WAR_BONUS.name)}</span>` : ''}<h3>${F.name}</h3><b>${fmt(D.now[k])}</b><small>puan${S.faction === k ? ' · senin tarafın' : ''}</small>
@@ -412,7 +413,8 @@ function champHtml(c) {
 function topClanHtml(c) {
   if (!c) return `<div class="hint"><b>Henüz klan yok.</b> En güçlü klan burada anılır; klanlar seviye 20'de açılır.</div>`;
   const F = FACTIONS[c.faction];
-  return `<div class="mon"><div class="honour-crest" style="--fc:${F.color}"><img src="img/p27/lider_klan_sancak.webp" alt="" draggable="false"><small>${TITLES.clan.name}</small></div>
+  const banner = factionBanner(c.faction);
+  return `<div class="mon"><div class="honour-crest" style="--fc:${F.color}">${banner ? `<img src="${banner}" alt="" draggable="false">` : ''}<small>${TITLES.clan.name}</small></div>
     <div class="minfo"><h3><span style="color:${F.color}">${esc(c.name)}</span> ${titleChip('clan')}${c.mine ? ' <span class="chip up">Senin klanın</span>' : ''}</h3>
       <div class="kv"><div><small>Taraf</small><span style="color:${F.color}">${F.name}</span></div><div><small>Lider</small>${c.leader ? esc(c.leader) : '—'}</div><div><small>Üye</small>${c.members}/${c.max}</div><div><small>Klan seviyesi</small>${c.lvl}</div><div><small>Klan gücü</small>${fmt(c.power)}</div></div>
       <p class="mut">Klan gücü en yüksek klanın bütün üyeleri ${TITLES.clan.name} unvanını ve çerçevesini taşır. Unvan en geç 10 dakikada bir güncellenir.</p>

@@ -185,4 +185,17 @@
  html.r4-astra #game #win.full .honours:not(.standings) .mbtns button.red {
   background-image:var(--r-buton_kusan_altin_v9_9slice)!important
  }
+ html.r4-astra #game #win.full .honours .mon :is(.minfo,.honour-crest),
+ html.r4-astra #game #win.full .honours .rtwo .rcol {
+  background:radial-gradient(ellipse at 50% 15%,#b7823026,transparent 78%),#15171d var(--r-tooltip_cerceve_v10_9slice) center/108% 116% no-repeat!important
+ }
+ html.r4-astra #game #win.full .honours .rtwo .p23-taht {
+  width:clamp(82px,calc(.27 * var(--lh)),245px);height:clamp(90px,calc(.30 * var(--lh)),270px)
+ }
+ html.r4-astra #game #win.full .honours .rtwo .p23-taht .oface {
+  position:absolute!important;inset:30% auto auto 50%!important;transform:translateX(-50%)!important
+ }
+ html.r4-astra #game #win.full .honours .mon .kv>div {
+  background:var(--r-liste_satiri_v10_9slice) center/112% 225% no-repeat!important
+ }
 }
