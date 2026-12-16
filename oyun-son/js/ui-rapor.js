@@ -82,7 +82,7 @@ function battlefieldLedger(rep, view) {
   };
   const allies = sideStats(rep, view, view).rows;
   const foes = sideStats(rep, view === 'A' ? 'B' : 'A', view).rows;
-  return `<table class="battle-totals"><thead><tr><th scope="col">Birim / Sınıf</th><th scope="col">Verilen Hasar</th><th scope="col">Alınan Hasar</th><th scope="col">İyileştirme</th><th scope="col">Emilen Kalkan</th></tr></thead>
+  return `<table class="battle-totals" aria-label="Birimlere göre savaş istatistikleri"><thead><tr><th scope="col">Birim / Sınıf</th><th scope="col">Verilen Hasar</th><th scope="col">Alınan Hasar</th><th scope="col">İyileştirme</th><th scope="col">Emilen Kalkan</th></tr></thead>
     <tbody>${allies.map(unit).join('')}</tbody>
     ${foes.length ? `<tbody class="rivals" aria-label="Rakipler">${foes.map(unit).join('')}</tbody>` : ''}</table>`;
 }
@@ -95,7 +95,7 @@ ACT.repLog = () => {
   result.inert = true;
   modal.insertAdjacentHTML('beforeend', `<div class="battle-sheet" role="dialog" aria-modal="true" aria-labelledby="reportHeading">
     <div class="battle-paper">
-      <div class="report-head"><h2 id="reportHeading">Savaş Dökümü</h2>
+      <div class="report-head"><h2 id="reportHeading" aria-live="polite">Savaş Dökümü</h2>
         <button class="report-close" data-a="repBack" aria-label="Dökümü kapat"></button></div>
       <div id="repUnits" class="battle-scroll dokum" tabindex="0" role="region" aria-label="Birim istatistikleri">${battlefieldLedger(rep, view)}</div>
       <div id="repTurns" class="battle-scroll dokum" tabindex="0" role="region" aria-label="Savaş kaydı" hidden><p>${esc(title)}</p></div>

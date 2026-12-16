@@ -175,7 +175,7 @@
  #game #modal .battle-sheet .battle-paper {
   display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);box-sizing:border-box;position:relative;isolation:isolate;
   width:min(96%,max(720px,calc(.725 * var(--sheet-w))));height:min(95%,max(315px,calc(.712 * var(--sheet-h))));
-  gap:var(--gap);padding:calc(1.8 * var(--gap)) min(3%,calc(.036 * var(--sheet-h))) var(--gap);
+  gap:var(--gap);padding:var(--gap) min(3%,calc(.036 * var(--sheet-h))) var(--gap);
   border:2px solid var(--gold);border-radius:calc(.8 * var(--gap));
   background:radial-gradient(circle at 6px 6px,#f4d386 1px,#825622 2px,transparent 3px),
     radial-gradient(circle at calc(100% - 6px) 6px,#f4d386 1px,#825622 2px,transparent 3px),
@@ -192,7 +192,7 @@
   border-bottom:1px solid #ac8d57;gap:var(--gap)
  }
  #game #modal .battle-paper .report-close {
-  width:clamp(44px,6vmin,70px)!important;aspect-ratio:1;height:auto!important;flex:none;
+  width:clamp(44px,5vmin,70px)!important;aspect-ratio:1;height:auto!important;flex:none;
   background:var(--a-ui_halk_icon_btn_close) center/89% no-repeat!important;
   border:0!important;box-shadow:none!important;padding:0!important
  }
@@ -222,6 +222,8 @@
   background:#15161e;box-shadow:0 -6px #15161e,0 5px 6px #11121a;text-shadow:0 1px #000
  }
  #game #modal .battle-totals thead th:first-child {width:37.5%}
+ #game #modal .battle-totals :is(td,th):not(:first-child) {text-align:center}
+ #game #modal .battle-scroll:focus-visible {outline:2px solid #f4cc72;outline-offset:-2px}
  #game #modal .battle-totals tbody tr {background:linear-gradient(#171d2a1a,#10131e4d),var(--r-liste_satiri_v10_9slice,none) center/109% 270% no-repeat,#191b25}
  #game #modal .battle-totals tbody :is(th,td) {
   height:clamp(34px,calc(.0855 * var(--sheet-h)),140px);
@@ -246,10 +248,10 @@
  #game #modal .battle-actions button {
   position:relative!important;display:grid!important;place-items:center;min-height:max(44px,calc(.06 * var(--sheet-h)))!important;
   min-width:110px;width:22%;padding:.3em .6em;cursor:pointer;color:#fff5dd;font:700 1em/1.13 "Source Sans 3",Arial,sans-serif;
-  border:2px solid var(--gold);border-radius:.38em;background:linear-gradient(#343945,#171921);
-  box-shadow:inset 0 0 0 2px #11131b,0 2px 5px #0009;text-transform:uppercase
+  border:2px solid var(--gold);border-radius:.38em;background:#1d222e var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat;
+  box-shadow:inset 0 0 0 2px #11131b,0 2px 5px #0009;text-shadow:0 1px 3px #000;text-transform:none
  }
- #game #modal .battle-actions button[aria-expanded=true] {background:linear-gradient(#86471b,#412715)}
+ #game #modal .battle-actions button[aria-expanded=true] {background:#583314 var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat}
  #game #modal .battle-actions button:active {filter:brightness(1.38)}
  #game #modal .battle-scroll .dk-tiles {
   display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr))!important;
@@ -272,9 +274,9 @@
  @media (min-height:496px) and (min-width:741px) {
   #game #modal .battle-actions {display:grid;grid-template-columns:1fr max(126px,22%) 1fr}
   #game #modal .battle-actions button {width:100%}
-  #game #modal .battle-actions button[aria-expanded=false] {
+  #game #modal .battle-actions button[data-a=repView] {
    justify-self:start;width:auto;min-width:44px;margin-left:0;border-color:#927648;
-   color:#edcf95;background:linear-gradient(#292630,#14141c);box-shadow:inset 0 0 0 2px #100d10
+   color:#ffe4ac;box-shadow:inset 0 0 0 2px #100d10
   }
  }
  @media (max-height:495px),(max-width:740px) {
@@ -283,7 +285,7 @@
   #game #modal .battle-totals :is(th,td) {padding-inline:.32em}
   #game #modal .battle-totals thead th:first-child {width:30%}
   #game #modal .battle-totals thead th {height:30px}
-  #game #modal .battle-actions button {min-width:132px}
+  #game #modal .battle-actions button {min-width:min(132px,46%);width:42%}
  }
 }
 
