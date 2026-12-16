@@ -82,7 +82,9 @@
   width:clamp(312px,44cqw,850px);gap:clamp(4px,1.35cqh,17px);
   padding:clamp(10px,2.6cqh,32px) clamp(12px,1.6cqw,32px)!important;
   border:2px ridge #b88a54!important;border-radius:5px;
-  background:linear-gradient(105deg,#1c10066b,#080608a8),var(--r-nb4_deri) center/236px,var(--a-derin)!important;
+  background:var(--ko-corner) left top/auto clamp(24px,5cqh,50px) no-repeat,
+   var(--r-nb4_pirinc) center bottom/200px 5px repeat-x,
+   linear-gradient(105deg,#1c100627,#08060842),var(--r-nb4_deri) center/260px,var(--a-derin)!important;
   box-shadow:0 6px 18px #0009,inset 0 0 0 3px #110e0b,inset 0 0 0 4px #ab884783,inset 0 0 24px #000b!important;
   filter:none;font:600 clamp(13px,2.35cqh,27px)/1.25 var(--ko-font);
   color:#f9e8c7;text-shadow:0 1px 2px #000
@@ -91,21 +93,26 @@
   display:flex;align-items:center;width:100%;gap:.5em;letter-spacing:.04em;
   font-size:clamp(16px,3.55cqh,39px)!important
  }
- .kf-bas::before,.kf-bas::after {content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#d2ae6a);box-shadow:0 1px #0006}
+ .kf-panel .kf-bas::before,.kf-panel .kf-bas::after {content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#d2ae6a);box-shadow:0 1px #0006}
  .kf-bas::after {transform:scaleX(-1)}
  #game #win.full[data-scr=kesif] #page .kf-uyari svg {fill:currentColor;color:#edcb8d}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-sureler {gap:clamp(3px,.45cqw,10px)!important}
  #game #win.full[data-scr=kesif] #page .kf-sure {min-height:clamp(56px,12cqh,140px);font-size:inherit}
  #game #win.full[data-scr=kesif] #page .kf-sure b {font-size:1.38em}
- #game #win.full[data-scr=kesif] #page .kf-sure :is(small,em) {font-size:.85em;font-style:normal}
+ #game #win.full[data-scr=kesif] #page .kf-sure :is(small,em) {font-size:max(11px,.9em);font-style:normal}
  html.r4-kit #game #page .kf-panel .kf-sure.on {box-shadow:inset 0 0 0 2px #eabb6b,inset 0 0 17px #eb932644,0 0 8px #d58a2538!important;color:#ffe09a!important}
- #game #win.full[data-scr=kesif] #page .kf-sec {font-size:1em;color:#eed19b}
+ #game #win.full[data-scr=kesif] #page .kf-sure[aria-pressed=true] {
+  background:var(--r-nb3_control_tab_on) center/100% 100% no-repeat!important;
+  text-shadow:0 1px 3px #140900
+ }
+ #game #win.full[data-scr=kesif] #page .kf-saat b {font-variant-numeric:tabular-nums}
+ #game #win.full[data-scr=kesif] #page .kf-sec {font-size:1em;color:#ffe2ad}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-oduller {
   font-size:1.14em;gap:1.25em;width:100%;padding:.28em 0;
   background:linear-gradient(90deg,transparent,#09060599 22% 78%,transparent);
   border-block:1px solid #b381454d
  }
- #game #win.full[data-scr=kesif] #page .kf-panel .kf-uyari {background:none!important;color:#ead9bc!important;font-size:.94em;padding:0}
+ #game #win.full[data-scr=kesif] #page .kf-panel .kf-uyari {background:none!important;color:#ead9bc!important;font:500 max(11px,.95em)/1.28 var(--ko-body);padding:0}
  html.r4-kit #game #win.full[data-scr=kesif] #page .kf-panel :is(.kf-git,.kf-don) {
   width:62%;height:clamp(44px,9cqh,112px);font-size:1.2em!important
  }

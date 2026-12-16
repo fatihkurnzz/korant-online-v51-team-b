@@ -528,7 +528,7 @@ const serverTag = () => serverClock(); // görünür sunucu adı kaldırıldı (
 const plainTitle = t => String(t ?? '').replace(/<[^>]*>/g, '').trim();
 const pad2 = n => String(n).padStart(2, '0');
 /** Sunucu saati (SERVER.tz = UTC+3) "SS:DD". */
-const serverClock = () => { const d = new Date(now() + 3 * 3600000); return `Sunucu Saati ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`; };
+const serverClock = () => { const d = new Date(now() + 3 * 3600000); return `Oyun Saati ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`; };
 const dayLeft = ms => (ms >= 86400000 ? `${Math.floor(ms / 86400000)}g ${Math.floor(ms % 86400000 / 3600000)}s` : `${Math.floor(ms / 3600000)}s ${Math.floor(ms % 3600000 / 60000)}dk`);
 const TAGS = {
   server: serverTag,

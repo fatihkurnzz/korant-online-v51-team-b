@@ -3360,7 +3360,7 @@ export const EN_UI = {
   "{0} Kilitli": "{0} Locked",
   // P27 (24 Kas): Yakut Kartı (ui-odeme.js cardHtml), bağlam şeridi saat etiketi (ui-core.js TAGS.clock)
   'Her Gün': 'Daily',
-  'Sunucu Saati {0}:{1}': 'Server Time {0}:{1}',
+  'Oyun Saati {0}:{1}': 'Game Time {0}:{1}',
   // P28 (25 Kas): Ahır, Han, Zafer Anıtı (ui-ahir.js, ui-han.js, ui-zafer.js)
   'Ahır': 'Stable',
   'ZAFER ANITI': 'VICTORY MONUMENT',
