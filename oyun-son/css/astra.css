@@ -1476,6 +1476,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --ko-metal:#c9a364;
   --ko-light:#ffe7ae;
   --ko-font:"Source Serif 4",Georgia,serif;
+  --ko-body:"K11 Sans",Arial,sans-serif;
   --ko-rim:inset 0 0 0 1px #120e0a,inset 0 0 0 2px #c39c6066,inset 0 0 18px #0009;
   --ko-corner:var(--r-nb4_elentha_kitap);
   --ko-top:var(--ko-corner) left top / auto min(65%,32px) no-repeat,

@@ -106,7 +106,7 @@
  }
  #game #modal>.route-select .k4-alt {display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:var(--gap)!important;margin:0!important;padding:0!important}
  #game #modal>.route-select .k4-ek:disabled {opacity:1!important;color:#c5bdad!important;gap:.5em;flex-wrap:wrap}
- #game #modal>.route-select .k4-lvl {font:600 max(11px,.93em)/1.1 Roboto,Arial,sans-serif;white-space:nowrap;color:#f4ce8a}
+ #game #modal>.route-select .k4-lvl {font:600 max(11px,.93em)/1.1 var(--ko-body,"K11 Sans",Arial,sans-serif);white-space:nowrap;color:#f4ce8a}
  #game #modal>.route-select .k4-gir svg {width:1.6em;height:1.6em}
  #game #modal>.route-select :is(.k4-rz,.k4-kilit) {position:static!important;display:flex!important;max-width:100%;font-size:1em!important}
  @media(max-height:530px), (orientation:portrait) and (max-width:530px) {

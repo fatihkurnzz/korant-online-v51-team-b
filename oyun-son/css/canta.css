@@ -17,7 +17,7 @@
   border:3px ridge var(--brass)!important;box-shadow:var(--iron),inset 0 0 1.7em #000!important;
   background:var(--a-panel,var(--low))!important;border-radius:5px!important;
   position:relative!important;inset:auto!important;min-height:0!important;min-width:0!important;overflow:visible!important;
-  color:#f5e6d1!important;font:500 var(--text)/1.23 Roboto,Arial,sans-serif!important
+  color:#f5e6d1!important;font:500 var(--text)/1.23 var(--ko-body,"K11 Sans",Arial,sans-serif)!important
  }
  #game #win.full[data-scr=canta]>.frame::before,#game #win.full[data-scr=canta]>.frame::after,#game #win.full[data-scr=canta]>.frame>header .wres,#game #win.full[data-scr=canta]>.frame>header .wemb,#game #win.full[data-scr=canta]>.frame>header h2::before,
  #game #win.full[data-scr=canta]>.frame>.wbody::before,#game #win.full[data-scr=canta]>.frame>.wbody::after,#game #win.full[data-scr=canta] #page::before,#game #win.full[data-scr=canta] #page::after {content:none!important;display:none!important}
@@ -53,7 +53,7 @@
  #game #win.full[data-scr=canta] .wbody,#game #win.full[data-scr=canta] #page {display:block!important;width:100%!important;height:100%!important}
  #game #win.full[data-scr=canta] #page .satchel {
   display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);grid-template-rows:max(30px,9.45cqh) minmax(0,1fr);
-  gap:0 1.55cqw;min-height:0;height:100%;width:100%;font:500 var(--text)/1.2 Roboto,Arial,sans-serif;color:#f7e4bd
+  gap:0 1.55cqw;min-height:0;height:100%;width:100%;font:500 var(--text)/1.2 var(--ko-body,"K11 Sans",Arial,sans-serif);color:#f7e4bd
  }
  #game #win.full[data-scr=canta] .bag-purse {grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:1.1cqw;font-size:max(11px,1.46cqw)}
  #game #win.full[data-scr=canta] .bag-purse>span,#game #win.full[data-scr=canta] .bag-tools>b {display:flex;align-items:center;gap:.36em;border-radius:6px;background:#05080c80;color:#eadbc1;padding:.3em .48em;white-space:nowrap}
@@ -69,7 +69,7 @@
   border:1px solid var(--brass)!important;box-shadow:inset 0 0 0 2px #08090ba3!important;border-radius:4px!important;
   margin:0!important;padding:2px .5em!important;white-space:normal!important;
   background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;color:#fff0d5!important;
-  font:600 var(--label)/1.12 Roboto,Arial,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;text-shadow:0 1px 2px black
+  font:600 var(--label)/1.12 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;letter-spacing:normal!important;text-transform:none!important;text-shadow:0 1px 2px black
  }
  #game #win.full[data-scr=canta] #page button:not(.ivc)::before,#game #win.full[data-scr=canta] #page button:not(.ivc)::after {content:none!important;display:none!important}
  #game #win.full[data-scr=canta] #page button[aria-pressed=true]:not(.ivc) {background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;border-color:#f6ce74!important}

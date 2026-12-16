@@ -21,7 +21,7 @@
   width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;min-width:0!important;min-height:0!important;
   background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;
   zoom:1!important;transform:none!important;translate:none!important;overflow:hidden!important;
-  font:500 var(--txt)/1.24 Roboto,Arial,sans-serif!important;text-align:left!important;color:#ffefd7!important;text-shadow:0 1px 3px #000
+  font:500 var(--txt)/1.24 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;text-align:left!important;color:#ffefd7!important;text-shadow:0 1px 3px #000
  }
  html[data-faction=ocak] #game #modal>.box.ledger {--sigil:var(--v16-arma-ocak);--light:#f44a241f;--face:#271c24;--shade:#1a131b}
  html #game #modal>.ledger :is(h2,h3) {
@@ -33,7 +33,7 @@
  html #game #modal>.ledger button:not(.btn) {
   padding:2px .48em!important;min-width:44px!important;min-height:44px!important;margin:0!important;
   cursor:pointer;touch-action:manipulation;white-space:normal!important;text-shadow:0 1px 3px #030305!important;
-  font:600 var(--txt)/1.1 Roboto,Arial,sans-serif!important;color:inherit!important;
+  font:600 var(--txt)/1.1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;color:inherit!important;
   background:var(--ledger-cell)!important;
   border:var(--line) solid var(--edge)!important;border-radius:var(--curve)!important;box-shadow:var(--rim)!important
  }
@@ -107,7 +107,7 @@
   justify-content:space-evenly;padding:3px!important;text-align:center;overflow-wrap:anywhere
  }
  html #game #modal>.ledger .ledger-stats strong {color:var(--gold);font:700 max(15px,1.55cqw)/1.1 var(--serif)}
- html #game #modal>.ledger .ledger-stats small {font:500 var(--help)/1.17 Roboto,Arial,sans-serif}
+ html #game #modal>.ledger .ledger-stats small {font:500 var(--help)/1.17 var(--ko-body,"K11 Sans",Arial,sans-serif)}
  html #game #modal>.ledger .ledger-info {
   display:grid;gap:.47em;min-height:17.8cqh;margin-top:3.65cqh;padding:1.5cqh 1.5cqw;
   font-size:var(--help);overflow-wrap:anywhere;color:#dddae0;align-content:space-evenly
