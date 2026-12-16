@@ -192,12 +192,12 @@
   background:radial-gradient(ellipse at 50% 28%,#13141350,#070e18a8 58%,#070910f7 98%),
    url(../sahneler/diyar_haritasi.webp) 53% 96%/max(105%,426cqh) auto no-repeat #131011
  }
- #game #win .wave-brief .duel-actions {padding:var(--s) 1cqw;background:linear-gradient(transparent,#04040aee)}
+ #game #win .wave-brief .duel-actions {padding:var(--s) 1cqw;background:var(--a-ui_halk_panel_center_tile_512);border-top:1px solid var(--brass)}
  #game #win .wave-brief .duel-actions button[aria-pressed=true] {background:linear-gradient(#305974,#0b233b)!important}
- #game #win .wave-brief .duel-actions>button[data-a=vsStart] {background:linear-gradient(#af7730,#573412)!important}
- #game #win .wave-brief.score-brief .duel-actions>button[data-a=vsStart] {background:linear-gradient(#a42b21,#540805)!important}
+ #game #win .wave-brief .duel-actions>button[data-a=vsStart] {background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100%!important}
+ #game #win .wave-brief.score-brief .duel-actions>button[data-a=vsStart] {background:var(--r-buton_parcala_v9_9slice) center/100% 100%!important}
  #game #win .wave-brief :is(.hunt-step,.wave-race) {
-  background:linear-gradient(#1a1518ed,#080a10f7),var(--a-ui_halk_panel_center_tile_512);
+  background:var(--a-ui_halk_panel_center_tile_512) center/26rem auto #10121c;
   border:var(--line) solid var(--rim);border-radius:var(--corner);box-shadow:var(--relief);
   padding:var(--s);box-sizing:border-box;min-width:0;min-height:0
  }
@@ -243,15 +243,15 @@
  #game #win .hunt-step button {
   display:grid!important;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;
   min-height:44px!important;min-width:0!important;height:100%!important;width:100%!important;
-  background:radial-gradient(ellipse at top,#364155,#0c111d 89%)!important;box-shadow:inset 0 0 .5cqw #060606!important;
+  background:var(--r-liste_satiri_v10_9slice) center/120% 150%!important;box-shadow:inset 0 0 .5cqw #060606!important;
   border:1px solid #75634c!important;border-radius:4px!important;padding:.25em!important;margin:0!important;
   color:#f9eeda!important;white-space:normal!important;font:500 var(--small)/1.14 Arial,sans-serif!important
  }
  #game #win .hunt-step button[aria-pressed=true] {
-  background:radial-gradient(ellipse at top,#995522,#27160e 90%)!important;
+  background:var(--r-buton_kusan_altin_v9_9slice) center/114% 126%!important;
   border-color:#ffcf6e!important;box-shadow:inset 0 0 .75cqw #e99e3369,0 0 .42cqw #e7b4635a!important
  }
- #game #win .hunt-step button.derin[aria-pressed=true] {background:linear-gradient(#8b3926,#47151a)!important}
+ #game #win .hunt-step button.derin[aria-pressed=true] {background:var(--r-buton_parcala_v9_9slice) center/114% 126%!important}
  #game #win .hunt-step button .trail-art {
   height:100%!important;width:100%!important;min-height:0!important;object-fit:contain!important;
   max-height:100%!important;filter:drop-shadow(0 2px 2px #000)
@@ -259,15 +259,27 @@
  #game #win .hunt-step button b {display:block;color:#ffdfa7;font:700 var(--text)/1.2 var(--serif)}
  #game #win .hunt-step button small {display:block;font:inherit}
  #game #win .wave-brief .wave-race {
-  place-self:center;width:min(80%,129cqh);height:86%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+  place-self:center;width:min(92%,178cqh);height:94%;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1.65fr) minmax(0,1fr);
   padding:2.5cqh 3cqw;gap:1.65cqh;text-align:center
  }
  #game #win .wave-race p {font:inherit;margin:0}
+ #game #win .wave-race aside {
+  grid-area:1/2/-1/3;display:grid;grid-template-rows:auto 1fr 1fr;gap:var(--s);padding-left:2cqw;
+  border-left:1px solid var(--brass);min-width:0
+ }
+ #game #win .wave-race aside div {
+  display:grid;align-content:center;gap:.3em;border:1px solid #83613e;border-radius:var(--corner);
+  background:var(--r-liste_satiri_v10_9slice) center/105% 117%;text-shadow:0 1px 3px #000
+ }
+ #game #win .wave-race aside b {color:#ffdc90;font:700 var(--large)/1.2 var(--serif)}
+ #game #win .wave-race li:first-child {border-color:#cf9c55}
+ #game #win .wave-brief .duel-top {background:var(--r-liste_satiri_v10_9slice) center/110% 152%!important}
+ #game #win .hunt-step button span {text-shadow:0 1px 3px black,0 0 4px black}
  #game #win .wave-race ol {
   display:grid;grid-auto-rows:max(2.4em,calc((100% - 4 * var(--s)) / 5));gap:var(--s);align-content:start;padding:0;margin:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y}
  #game #win .wave-race li {
   display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 1fr;align-items:center;gap:.8em;
-  padding:0 1em;text-align:left;background:linear-gradient(120deg,#2a2129,#15161f);border:1px solid #775737;
+  padding:0 1em;text-align:left;background:var(--r-liste_satiri_v10_9slice) center/108% 142%;border:1px solid #775737;
   border-radius:4px;font:600 var(--text)/1.24 var(--serif);margin:0;color:#ffe5ad
  }
  #game #win .wave-race li b {overflow-wrap:anywhere}

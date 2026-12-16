@@ -501,12 +501,15 @@ function waveBriefing(c, left, can, gnm, meName, pw) {
 }
 function akinRanks(a) {
   const top = a?.top || [];
-  return `<section class="wave-race"><h3>Dalga Skor Yarışı</h3>
+  return `<section class="wave-race"><h3>Akın Puan Sıralaması</h3>
     <p>${RULES.akin.waves} dalga · ${RULES.akin.turnCap} tur · Her yaratık ${RULES.akin.perKill} puan</p>
     <ol tabindex="0" aria-label="Akın sıralaması">${top.map((entry, i) =>
       `<li class="${entry.me ? 'mine' : ''}"><b>${i+1}. ${esc(entry.name)}</b>
        <span>${esc(FACTIONS[entry.faction].name)}</span><strong>${fmt(entry.score)} puan</strong></li>`).join('') || '<li>Henüz puan yok.</li>'}</ol>
-    <p>${raidPrizes()}</p></section>`;
+    <aside><h3>Puan Eşiği Ödülleri</h3>
+      <div><b>${RULES.akin.stoneAt}+ puan</b>İnce Taş</div>
+      <div><b>${RULES.akin.emberAt}+ puan</b>+1 Tav Közü</div>
+    </aside></section>`;
 }
 function avciChoices(route) {
   const deep = avciPreviewV3(S.lvl, 2, route[2]).deep;
