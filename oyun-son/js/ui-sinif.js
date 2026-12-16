@@ -136,3 +136,31 @@ ACT.pathGo = async d => {
   toast(r.fee > 0 ? `${r.name} yoluna geçildi (−${fmt(r.fee)} akçe).` : `${r.name} yolu seçildi.`);
   redraw();
 };
+
+// Rehber tüm sınıfları gösterir. Yalnız kahramanın yolu mevcut onaya geçebilir.
+function guideDetail(k) {
+  const hid = mainId(S), hero = S.heroes[hid], path = PATHS[k];
+  const mine = pathOf(hero), own = path.cls === clsOf(S, hid);
+  const note = !own ? CLASSES[path.cls].name + ' önizlemesi' : mine === k ? 'Etkin yol'
+    : S.lvl < PATH.level ? 'Seviye ' + PATH.level + ' gerekli' : '';
+  const action = note ? '<button class="btn" data-a="closeModal">Geri</button>'
+    : `<button class="btn green" data-a="pathPick" data-k="${k}">${mine ? 'Yol değiştir' : 'Yolu seç'}</button>`;
+  return `<div aria-live="polite"><b>${esc(note || (mine ? feeText(pathFee(S.lvl, hero)) : 'İlk seçim bedelsiz'))}</b> · ${esc(path.desc)}</div>${action}`;
+}
+ACT.pathGuide = () => {
+  const hid = mainId(S), cls = clsOf(S, hid);
+  const selected = pathOf(S.heroes[hid]) || pathsOf(cls)[0];
+  const rows = Object.keys(CLASSES).map(id => `<section class="guide-row">
+    <b>${esc(CLASSES[id].name)}</b>${pathsOf(id).map(k =>
+      `<button data-a="guidePath" data-k="${k}" aria-pressed="${k === selected}">${yrozet(k)}
+        <span>${esc(PATHS[k].name)}<small>${esc(PATHS[k].role)}</small></span></button>`).join('')}
+  </section>`).join('');
+  showModal(`<h2>Uzmanlık yolları</h2><div class="in">${rows}</div>
+    <div class="mbtns guide-action">${guideDetail(selected)}</div>`, 'diyar-dialog diyar-path path-guide');
+};
+ACT.guidePath = (d, button) => {
+  const guide = button?.closest('.path-guide');
+  if (!guide || !Object.hasOwn(PATHS, d.k)) return;
+  for (const el of guide.querySelectorAll('[data-a=guidePath]')) el.setAttribute('aria-pressed', String(el === button));
+  guide.querySelector('.guide-action').innerHTML = guideDetail(d.k);
+};

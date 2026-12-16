@@ -100,6 +100,7 @@ function partySkill(hid) {
     <div class="paths-nav">
       <button data-a="skv" data-id="tree">${ri('skills')}Ağaçlar${free ? ` (${free})` : ''}</button>
       <b>${esc(CLASSES[cls].name)} · Sv. ${S.lvl}</b>
+      <button data-a="pathGuide" aria-haspopup="dialog">Tüm yollar</button>
       <div class="paths-load" aria-label="Savaş düzeni">${slots}</div>
     </div>
     ${pathPanel(hid)}
