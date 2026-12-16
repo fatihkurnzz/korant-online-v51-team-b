@@ -39,12 +39,22 @@
   position:absolute!important;inset:auto calc(5% + var(--sar,0px)) var(--floor) calc(5% + var(--sal,0px))!important;
   height:var(--lap)!important;display:grid!important;grid-template:auto minmax(0,1fr) auto/1fr auto!important;z-index:3!important;
   gap:calc(var(--pad)*.46) var(--pad)!important;padding:var(--pad) calc(var(--pad)*1.7)!important;
-  background:#19130e var(--r-nb4_deri,var(--r-tooltip_cerceve_v10_9slice)) center/320px!important;
+  background:#19130e url(../img/ortak/D02-deri.png) center/512px!important;
   border:1px solid var(--brass)!important;border-radius:5px!important;
-  border-image:var(--r-ana_cerceve_v13_9slice) 48 / 11px stretch!important;
+  border-image:url(../img/ortak/D01-cerceve.png) 64 96 / 13px 19px stretch!important;
   box-shadow:0 5px 22px #000c,inset 0 0 0 3px #08090f,inset 0 0 0 4px #74562369!important
  }
- #game #modal .dlgbox .dlg .dlg-ad {display:flex!important;align-items:baseline!important;gap:1em!important}
+ #game #modal .dlgbox .dlg .dlg-ad {
+  --crest:url(../img/ortak/D04-elentha.png);
+  display:flex!important;align-items:center!important;gap:.65em!important;
+  width:fit-content!important;max-width:100%!important;box-sizing:border-box;
+  padding:.25em 1.15em .25em 2.35em!important;
+  background:var(--crest) .5em center/1.6em 1.6em no-repeat,url(../img/ortak/D03-ad.png) center/100% 100% no-repeat!important
+ }
+ #game #modal .dlgbox .dlg[data-h=ocak] .dlg-ad {--crest:url(../img/ortak/D05-kragmir.png)}
+ #game #modal .dlgbox .dlg .dlg-txt {
+  background:url(../img/ortak/D06-ayrac.png) center bottom/100% 5px no-repeat!important;padding-bottom:5px!important
+ }
  #game #modal .dlgbox .dlg .dlg-ad b {
   color:#ffd78e!important;font:700 1.25em/1.12 "Source Serif 4",Georgia,serif!important;text-transform:uppercase
  }
@@ -114,5 +124,16 @@
  }
  html.k11.r4-astra[data-hub2d=carsi] #game #hud #blabels .blabel.s2.s2y:is(:focus-visible,:active) .s2n {
   border-color:#ffda83!important;box-shadow:0 0 0 2px #251805,0 0 9px #ffc967!important
+ }
+}
+
+@layer korant {
+ /* Diyalog sahnesi, açılır pencere için ayrılan dış paydan etkilenmez. */
+ html.r4-astra #game #modal:not([hidden]):has(>.box.dlgbox),
+ html.r4-astra #game #modal>.box.dlgbox,
+ html.r4-astra #game #modal>.box.dlgbox>.dlg {
+  inset:0!important;width:100%!important;height:100%!important;box-sizing:border-box!important;
+  max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;
+  translate:none!important;scale:none!important;transform:none!important;animation:none!important
  }
 }
