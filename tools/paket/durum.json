@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "d0aaaa5c325719bd6736acb2eabbdbf44b62ec6a044fc66242734deac8098d30",
+ "kaynak_karmasi": "c6820539af80129d1eb4a6d22903f56b9f26957de993d57f4ced2baa86084b7a",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -47,6 +47,7 @@
   "css/maden.css",
   "css/maelis.css",
   "css/muharebe.css",
+  "css/muhur-oda.css",
   "css/nobet-kayit.css",
   "css/oduller.css",
   "css/olusturma.css",
@@ -164,6 +165,7 @@
   "js/kit-dizin.js",
   "js/main.js",
   "js/models.js",
+  "js/muhur-oda.js",
   "js/npc-kare-png.js",
   "js/npc-ses.js",
   "js/npc-soz.js",
@@ -333,6 +335,7 @@
   "shared/meydan-denge.js",
   "shared/minidizi.js",
   "shared/modes.js",
+  "shared/muhur.js",
   "shared/nobet.js",
   "shared/npc.js",
   "shared/nufus.js",
@@ -524,17 +527,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-135c523510.css": "135c52351048e5011280e23c7d05884ab65cc88e46f3ab1497ef1d0d5ccb99d1",
+  "css/pk-stil-acd4a6a271.css": "acd4a6a2716b776e1925ad76de7ee9cdf1851114658df67bfd34e4dcf8c8ffce",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-ccd236c6b7.js": "ccd236c6b7cb5b73fe03bda2324b6895c73ac7f611164dd64daa3634917f4620",
-  "js/pk-oyun-31248349aa.js": "31248349aa6beb002424a65bdcbd198aa878483e87732de3a7c6e6fabfdf51a4",
-  "index.html": "485baf47d06d11641b0cf42de8d2efcab47e7787f1e2e64ac8ba88bd447a14a2"
+  "js/pk-oyun-3a70f69426.js": "3a70f69426a910890f5444ec3ee99c3b7b5ae1b80395d311c386b032f183d5b9",
+  "index.html": "31196a95edd69d6f3dabde6aea910ed7a2411a4a6f1ee009f312c8af10a0d1b0"
  },
  "paketler": {
   "giris": "js/pk-giris-ccd236c6b7.js",
-  "oyun": "js/pk-oyun-31248349aa.js",
-  "stil": "css/pk-stil-135c523510.css",
+  "oyun": "js/pk-oyun-3a70f69426.js",
+  "stil": "css/pk-stil-acd4a6a271.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -602,7 +605,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-31248349aa.js": [
+  "js/pk-oyun-3a70f69426.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -635,6 +638,7 @@
    "js/karakter-png.js",
    "js/karakter-sahne.js",
    "js/models.js",
+   "js/muhur-oda.js",
    "js/npc-ses.js",
    "js/npc-soz.js",
    "js/orman.js",
@@ -769,6 +773,7 @@
    "shared/meydan-denge.js",
    "shared/minidizi.js",
    "shared/modes.js",
+   "shared/muhur.js",
    "shared/nobet.js",
    "shared/npc.js",
    "shared/nufus.js",
@@ -801,7 +806,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-135c523510.css": [
+  "css/pk-stil-acd4a6a271.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -877,6 +882,7 @@
    "css/diyar.css",
    "css/sefer.css",
    "css/zindan-kat.css",
+   "css/muhur-oda.css",
    "css/hazirlik.css",
    "css/muharebe.css",
    "css/sonuc.css",
@@ -1056,6 +1062,7 @@
   "css/maden.css",
   "css/maelis.css",
   "css/muharebe.css",
+  "css/muhur-oda.css",
   "css/nobet-kayit.css",
   "css/oduller.css",
   "css/olusturma.css",
@@ -1168,6 +1175,7 @@
   "js/kit-dizin.js",
   "js/main.js",
   "js/models.js",
+  "js/muhur-oda.js",
   "js/npc-ses.js",
   "js/npc-soz.js",
   "js/orient.js",
@@ -1316,6 +1324,7 @@
   "shared/meydan-denge.js",
   "shared/minidizi.js",
   "shared/modes.js",
+  "shared/muhur.js",
   "shared/nobet.js",
   "shared/npc.js",
   "shared/nufus.js",
@@ -1371,7 +1380,7 @@
   ],
   [
    "js/ui-kalicilik.js",
-   61830
+   61857
   ],
   [
    "js/ui-town.js",
@@ -1382,12 +1391,12 @@
    56036
   ],
   [
-   "js/ui-battle.js",
-   49380
+   "shared/battle.js",
+   49830
   ],
   [
-   "shared/battle.js",
-   48727
+   "js/ui-battle.js",
+   49580
   ],
   [
    "js/combat.js",
@@ -1419,7 +1428,7 @@
   ],
   [
    "js/ui-core.js",
-   28387
+   28481
   ],
   [
    "shared/meta.js",
@@ -1447,7 +1456,7 @@
   ],
   [
    "shared/modes.js",
-   23511
+   23590
   ]
  ],
  "css": {

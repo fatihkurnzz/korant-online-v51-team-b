@@ -645,6 +645,8 @@ function goBack() {
   if (finish) { finish.click(); return true; }
   if (!modal.hidden && modal.querySelector('.battle-sheet')) { ACT.repBack(); return true; }
   if (!modal.hidden) return dismissModal();
+  const leave = document.querySelector('#rune-room .leave');
+  if (leave) { leave.click(); return true; }
   if (!win.hidden) { if (W?.back) ACT[W.back]?.(); else closeWin(); return true; }
   return false;
 }

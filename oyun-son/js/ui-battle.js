@@ -6,7 +6,8 @@ import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
 import { farmRuns } from '../shared/modes.js';
 import { capitalOf, CLAN, dayKey } from '../shared/content.js';
-import { S, act } from './api.js';
+import { runeBattle } from './muhur-oda.js';
+import { S, act, LOCAL } from './api.js';
 import { ACT, hud, esc, fmt, energyNow, xpGain, pctTxt, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
 import { runBattle, otoPref, savasOnYukle, savasHazirla } from './combat.js';
 import { vsArkaId, vsArkaUrl, arkaAsama } from './savas-arka.js'; // 23 Kas (P23 K11.2): VS arka planı
@@ -474,7 +475,7 @@ const MODE_VS = {
   yemin: () => ({ title: 'Taş Yemini', foe: 'Küllerin Tarikatı', rules: ['İki halktan dört kahraman aynı grupta (yoldaşları yapay zekâ oynar)', `${YEMIN.waves} dalga, son dalgada Yemin Bozan`, 'Haftada bir zafer; kaybedersen aynı hafta yeniden denersin'], unknown: `Tarikat yaratıkları · Sv. ${yeminLevel(S)}`, left: null, back: null }),
   kule: () => { const f = (S.kule || 0) + 1, B = isBossFloor(f); return { title: `Kül Kulesi · ${f}. kat`, rules: [B ? `${adsizName(f)} bekliyor` : '2 dalga Tarikat yaratığı', `Kat kat sertleşir (can +%${Math.round(KULE.hpStep * 100)}/kat)`, 'Kat ödülü yalnız ilk geçişte'], unknown: `Küllerin Tarikatı · Sv. ${KULE.unlock}`, extra: `<div class="hint"><b>${f}. kat ödülü:</b> ${kuleRewards(f).map(d => d.t === 'akce' ? `${fmt(d.n)} akçe` : d.t === 'stone' ? `${d.n} taş` : d.t === 'yakut' ? `${d.n} yakut` : 'Nadir eşya').join(' · ')}</div>` }; },
   rift: () => ({ title: 'Gök Yarığı', rules: [`${RULES.rift.waves} dalga`, `Zafer: ${RULES.rift.shards[0]}-${RULES.rift.shards[1]} parça`, 'Parçalar Kader Çarkı’nda kırılır'], unknown: `Sv. ${S.lvl} yaratıklar.` }),
-  seal: () => ({ title: 'Mühürlü Oda', rules: ['1 Mühür Taşı harcar', 'Rastgele bir boss', `Eşsiz şansı ${RULES.seal.unique} kat`], unknown: 'Hangi Boss’un çıkacağı kapı açılınca belli olur.' }),
+  seal: () => ({ ...(LOCAL ? { auto:false, startLabel:'Taşları eşleştir' } : {}), title: 'Mühürlü Oda', rules: ['1 Mühür Taşı harcar', 'Rastgele bir boss', `Eşsiz şansı ${RULES.seal.unique} kat`], unknown: LOCAL ? 'Komşu taşları değiştir. Dörtlü tüm hattı, beşli aynı renkteki taşları kırar.' : 'Hangi Boss’un çıkacağı kapı açılınca belli olur.' }),
   akin: () => ({ title: 'Akın', rules: [`${RULES.akin.waves} dalga, ${RULES.akin.turnCap} tur`, `Kesilen her yaratık ${RULES.akin.perKill} puan`, `${RULES.akin.stoneAt}+ puan: İnce taş`, `${RULES.akin.emberAt}+ puan: +1 Tav Közü`], unknown: 'Kalabalık ama zayıf yaratıklar.' }),
   siege: () => ({ title: 'Hisar Kuşatması', rules: [`${RULES.siege.waves} dalga muhafız`, `Dalga başına ${RULES.siege.perWave} puan`, `Zafer: +${RULES.siege.win} puan`], unknown: 'Hisar muhafızları (kahraman sınıfları).' }),
   banner: () => ({ title: 'Sancak Savaşı', rules: ['3 raunt = 3 kontrol noktası', 'Her nokta en fazla 80 hamle; sürede ortalama kalan can oranı belirler', 'Rauntlar arası taraf yenilenir', '2 nokta: zafer'], unknown: `${FACTIONS[S.faction === 'ocak' ? 'sancak' : 'ocak'].name} savaşçıları.` }),
@@ -568,11 +569,13 @@ export async function startBattle(args, auto = false) { savasOnYukle(); globalTh
   if (!r) return;
   const b = r.battle;
   try { arkaAsama((!args.mode || args.mode === 'stage') && args.stage ? stageDef(args.stage, args.tier || 0) : null); } catch { arkaAsama(null); } // P28: bölge zemini
-  await savasHazirla([...(b.party || []), ...(b.waves || []).flat()], args, b.env, S.faction); // P26 N1: koyu perde + çizimlerin ön-yüklemesi (en çok 2,5 sn)
+  const runes = b.mode === 'seal' && b.opts.runes === 1;
+  if (!runes) await savasHazirla([...(b.party || []), ...(b.waves || []).flat()], args, b.env, S.faction); // P26 N1: koyu perde + çizimlerin ön-yüklemesi (en çok 2,5 sn)
   closeWin(true); closeModal(); hud.hidden = true; hideTown(); hideChatBar(); // 22 Kas (kullanıcı): savaşta sohbet yok
-  runBattle({
+  const play = runes ? runeBattle : runBattle;
+  return play({
     groveLesson: !!args.tut,
-    setup: { party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}) }, env: b.env, mode: args.mode || 'stage', faction: S.faction, title: b.title, auto, timer: (b.opts.timer || 0) * (A11Y.slowTimer ? 2 : 1), fast: !FAST_OFF.has(args.mode),
+    setup: { runes: runes ? 1 : 0, party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}) }, env: b.env, mode: args.mode || 'stage', faction: S.faction, title: b.title, auto, timer: (b.opts.timer || 0) * (A11Y.slowTimer ? 2 : 1), fast: !FAST_OFF.has(args.mode),
     // Sunucu otoriteli savaş (b.kor): her hamle battle.act ile kaydedilir; ağ koparsa birkaç kez yeniden denenir (aynı hamle aynı nonce'u alır)
     step: b.kor ? async (i, c) => { for (let k = 0; k < 5; k++) { try { return (await act('battle.act', { id: b.id, i, c })).nz; } catch (e) { if (e.code !== 'network') { toast(e.message); return null; } if (k === 1) toast('Bağlantı zayıf, hamle yeniden gönderiliyor…'); await new Promise(r2 => setTimeout(r2, 900 + 700 * k)); } } return null; } : null,
     onDone: async (won, actions, kopuk) => {
@@ -587,7 +590,7 @@ export async function startBattle(args, auto = false) { savasOnYukle(); globalTh
       if (!res) return ACT.hub();
       showResult(b, res, args, auto);
     },
-    onExit: () => confirmBox('Savaştan çekil', args.mode === 'arena' || args.mode === 'live' ? 'Puanlı düelloda çekilmek yenilgi sayılır.' : 'Harcanan enerji ve haklar geri gelmez.', async () => { if (await run('battle.abandon', { id: b.id })) ACT.hub(); }, 'Çekil'),
+    onExit: () => confirmBox('Savaştan çekil', args.mode === 'arena' || args.mode === 'live' ? 'Puanlı düelloda çekilmek yenilgi sayılır.' : 'Harcanan enerji ve haklar geri gelmez.', async () => { if (await run('battle.abandon', { id: b.id })) { document.getElementById('rune-room')?.remove(); ACT.hub(); } }, 'Çekil'),
   });
 }
 // P25-d: savaş sonu armaları (tools/p25-d-paketle.py → p25-d-png.js) tembel yüklenir, CSS değişkeni olarak yazılır.
