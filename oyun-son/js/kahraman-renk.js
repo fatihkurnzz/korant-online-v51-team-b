@@ -70,9 +70,17 @@ const facial = [
   [64,49,69,1], [64,61,95,1], [64,24,82,1]
 ];
 const layers = new Map();
+const repairs = {
+  'ocak.mage.f': [217,158],
+  'ocak.mage.m': [249,155],
+  'ocak.warrior.f': [263,94],
+  'sancak.mage.f': [287,162]
+};
 function layer(type, id) {
-  if (!id) return null;
-  const source = r4Url('kit:nb3_' + type + '_' + id);
+  return id ? kitLayer('nb3_' + type + '_' + id) : null;
+}
+function kitLayer(key) {
+  const source = r4Url('kit:' + key);
   if (!source) return null;
   if (!layers.has(source)) {
     const pic = new Image();
@@ -136,11 +144,13 @@ export function paintLook(im, race, cls, gender, look) {
   const cut = cls === 'rogue' && gender === 'm' ? 0 : look?.hair || 0;
   const chin = gender === 'm' ? look?.beard || 0 : 0;
   const top = layer('hair',cut), bottom = layer('beard',chin);
-  if (!(hair || skin || eyes || top || bottom)) return;
+  const id = sprKey(race,cls,gender), patch = repairs[id];
+  const repair = patch && kitLayer('nb4_' + id.replaceAll('.', '_'));
+  if (!(hair || skin || eyes || top || bottom || repair)) return;
   const tone = rgb(look?.hairColor) || rgb(base.hairColor);
-  const [points,locks,face] = areas[sprKey(race,cls,gender)];
+  const [points,locks,face] = areas[id];
   const paint = async () => {
-    const [locksImage,beardImage] = await Promise.all([top,bottom]);
+    const [locksImage,beardImage,retouch] = await Promise.all([top,bottom,repair]);
     if (pending.get(im) !== token || !sprYeni(race,cls,gender) || !host.isConnected || im.naturalWidth !== 512 || im.naturalHeight !== 768) return;
     const out = document.createElement('canvas');
     out.className = 'hero-tone';
@@ -148,8 +158,17 @@ export function paintLook(im, race, cls, gender, look) {
     const ctx = out.getContext('2d',{willReadFrequently:true});
     if (!ctx) return;
     const orc = race === 'ocak';
-    if (!skin && !eyes && !hair) {
+    // Yeni çene ve örgüler de oyuncunun renk seçimlerini izler.
+    const drawBase = () => {
       ctx.drawImage(im,0,0);
+      if (retouch) {
+        ctx.clearRect(...patch,retouch.width,retouch.height);
+        ctx.drawImage(retouch,...patch);
+        out.dataset.retouch = id;
+      }
+    };
+    if (!skin && !eyes && !hair) {
+      drawBase();
     } else {
       ctx.save(); ctx.translate(ox,oy);
       // Yumuşak geçiş yalnızca boya sınırına uygulanır. Kaynak resim filtrelenmez.
@@ -163,15 +182,19 @@ export function paintLook(im, race, cls, gender, look) {
       }
       ctx.restore();
       const st = ctx.getImageData(0,0,512,768).data;
-      ctx.clearRect(0,0,512,768); ctx.drawImage(im,0,0);
+      ctx.clearRect(0,0,512,768); drawBase();
       const pixels = ctx.getImageData(0,0,512,768), p = pixels.data;
       const brow = cls==='rogue' && gender==='m' || orc && cls==='warrior' && gender==='m';
       const hairMid = cls==='mage' && gender==='f' && !orc ? 168 : 132;
+      const shaved = retouch && id === 'ocak.mage.m';
       for (let i=0;i<p.length;i+=4) {
         if (!p[i+3]) continue;
         const r=p[i], g=p[i+1], b=p[i+2], light = .27*r+.62*g+.11*b;
         const alpha = st[i+3]/255;
-        const hairZone = st[i]*alpha/255, eyeZone = st[i+2]*alpha/255;
+        // Eski örgü maskesi yeni çıplak çeneyi saç rengine boyamamalı.
+        const chinArea = shaved && i >= 162*512*4 && i < 251*512*4
+          && (i/4)%512 >= 258 && (i/4)%512 < 301;
+        const hairZone = chinArea ? 0 : st[i]*alpha/255, eyeZone = st[i+2]*alpha/255;
         let skinZone = st[i+1]*alpha/255;
         if (orc) {
           // Zeytin tonlarını sarı metalden ayır.

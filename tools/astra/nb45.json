@@ -24,6 +24,21 @@
     "62dec56184c7210116790e71757c9c984d7ae370c7861776402a403b4c654058",
     "5dfcd1f93bb589ee00f57604c451dd04d2ea8d30ba5ab409818b9ec7c3c73160"
   ],
+  "nb4_ocak_mage_f": [
+    "B02/ocak_mage_f.png",
+    "c5c1257bc6fd961f771e890fcc13f61980f87b4728cceb954f3625b5abd2fe32",
+    "f633b3af9b738fbfe526a08ec04fb4f314af6021991c0fe7c4c6da7a823146ce"
+  ],
+  "nb4_ocak_mage_m": [
+    "B02/ocak_mage_m.png",
+    "9cd15990d2b1ea6f53ed74d36aed6a5263955dcfb7c3feeaa3b6f69ee42b1c51",
+    "fc62a7572232a6bfe4050bdaaf7fd2c9752c292dfbb5eeccf28bf79b0cb251fe"
+  ],
+  "nb4_ocak_warrior_f": [
+    "B02/ocak_warrior_f.png",
+    "d74f0e1248a030ee8cf67bc393040dcb7c10f1ff79c8ef87046209ec4eb58544",
+    "fc727498b326ce218390d208d605fb118576109dfdc22c26e4b3d959f88b8e96"
+  ],
   "nb4_odeme_bos": [
     "E01/odeme_bos.png",
     "4511dc63846a7f31517db09db5785692dab71c0fb3396eca6f4d11fba456a10c",
@@ -38,6 +53,11 @@
     "A01/pirinc.png",
     "c35faf42c0935b97d86e5adec4447809adb09f2b5909edd2460e658296a7322d",
     "f158dc6b2996e1e1dfaf8564e6e0466001ed575197aa99ab1421e1e59ac0e384"
+  ],
+  "nb4_sancak_mage_f": [
+    "B02/sancak_mage_f.png",
+    "023bcd75244e8fcefa52e51221d3767d270872c7e4d080b05c61e1d38862274b",
+    "11bbbc3bba84f276be6bca1461e7b64399e47f96078afc0123c2c0cceba09e61"
   ],
   "nb4_ses": [
     "G02/ses.png",

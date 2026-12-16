@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "64b082c4ef7d307cc488025add0cebb4b1b0aedf7f11d8e0f10b204540aa6a2e",
+ "kaynak_karmasi": "fef609e67dd660e749e3521dcf759f92fa98009914f98328f691b13fc71fb436",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -520,17 +520,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-aa922265f5.css": "aa922265f5a4766951fbe73618290ec1e13d4d4b0e46dd45657bb876a0056543",
+  "css/pk-stil-c93e5fea87.css": "c93e5fea878b6135039d420b4d9e328a09c19cfce4eea74b3bb152696012ef40",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-220ba6cc79.js": "220ba6cc79f84b26a107ebd21c7271559ee71606166280490642274c058c41e8",
-  "js/pk-oyun-7a2771e5d6.js": "7a2771e5d600483eb418561dd92cd5f51cabdd14837d865f4c6f513d395e10f1",
-  "index.html": "37376cb3c528f307e344a33aad928cf4b8ed547c1f026bacf360a635b74c7552"
+  "js/pk-giris-62ec88233e.js": "62ec88233e95278208c31f61414fd0b038b71b1e88c8c4f69d9843d48cb08f54",
+  "js/pk-oyun-0571553cd3.js": "0571553cd3994cdd168bac570127c365063428a7431930ef5abb9c22c2f8c26c",
+  "index.html": "ab7e75eb9c172a96c766024ab14b65ea15ec208fd6f7f65e40c408f8945790ee"
  },
  "paketler": {
-  "giris": "js/pk-giris-220ba6cc79.js",
-  "oyun": "js/pk-oyun-7a2771e5d6.js",
-  "stil": "css/pk-stil-aa922265f5.css",
+  "giris": "js/pk-giris-62ec88233e.js",
+  "oyun": "js/pk-oyun-0571553cd3.js",
+  "stil": "css/pk-stil-c93e5fea87.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -572,7 +572,7 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-220ba6cc79.js": [
+  "js/pk-giris-62ec88233e.js": [
    "js/ahir-dizin.js",
    "js/astra-dizin.js",
    "js/astra.js",
@@ -593,7 +593,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-7a2771e5d6.js": [
+  "js/pk-oyun-0571553cd3.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -793,7 +793,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-aa922265f5.css": [
+  "css/pk-stil-c93e5fea87.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -1364,7 +1364,7 @@
   ],
   [
    "js/ui-kalicilik.js",
-   61805
+   61808
   ],
   [
    "js/ui-town.js",
