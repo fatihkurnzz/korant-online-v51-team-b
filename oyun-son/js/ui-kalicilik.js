@@ -23,7 +23,7 @@ import './ui-hub.js'; // sıra: Profil penceresi (ACT.profile) bu modülden önc
 import { view, onView } from './orient.js';
 import { BT, TUTLOCK, OTO } from './combat.js';
 OTO.ok = () => (S?.lvl | 0) >= OTO.lvl; // OTO.lvl (combat.js) şu an 1: OTO her seviyede açık (22 Kas); eski not "10. seviyede açılır" geçersiz
-// 10. seviyeye girince ana ekranda bir kez OTO tanıtımı (pop-up)
+// Öğreticinin ve ödül kartının ardından bir kez gösterilir.
 const OTO_INTRO = 'dd_oto_intro';
 function otoIntro() {
   try { if (localStorage.getItem(OTO_INTRO)) return; } catch { return; }
@@ -31,7 +31,10 @@ function otoIntro() {
   if (!OTO.ok() || (S.tut && !S.tut.end) || !layer.hidden || TU.busy || askingAfterTutorial) return;
   if (!$('#battleUI').hidden || !$('#modal').hidden || !$('#win').hidden) return;
   try { localStorage.setItem(OTO_INTRO, '1'); } catch { }
-  showModal(`<h2>OTO savaş</h2><p>Savaşta sağ alttaki <b>Otomatik</b> düğmesine dokunursan kahramanın yetenekleri ve iksirleri senin yerine kullanır.</p><p>Savaşa girmeden önceki ekranda <b>Oto: açık</b> seçersen savaş baştan otomatik başlar. İstediğin an Otomatik’e yeniden dokunup kontrolü geri alırsın.</p><div class="mbtns"><button class="btn green" data-a="closeModal">Anladım</button></div>`, 'oto-intro diyar-dialog');
+  showModal(`<h2>Otomatik savaş</h2><div class="in">
+    <p><b>Hazırlık ekranında</b> <b>Oto ✓</b> seçiliyse savaş otomatik başlar.</p>
+    <p><b>Savaş sırasında</b> kahramanın yetenekleri ve iksirleri kullanır. Kontrolü almak veya geri vermek için <b>Otomatik</b> düğmesine dokun.</p>
+    </div><div class="mbtns"><button class="btn green" data-a="closeModal">Anladım</button></div>`, 'oto-intro diyar-dialog');
 }
 setInterval(() => { if (S && !hud.hidden) otoIntro(); }, 1500);
 TUTLOCK.hold = () => !!(S?.tut && !S.tut.end && ['battle', 'bar'].includes(TUT_STEPS[S.tut.s])); // K2: ilk iki öğretici savaşında OTO kapalı başlar
@@ -664,11 +667,11 @@ try { CAPN?.addListener?.(LN, 'localNotificationActionPerformed', e => jump(e?.n
 // İzin, önce oyunun içinde anlatılır; cihazın izin penceresi yalnızca oyuncu "İzin ver" derse açılır
 ACT.devAsk = () => {
   if (!DV.supported()) return toast('Bu cihaz bildirim gösteremiyor.');
-  showModal(`<h2>Bildirimler</h2><div class="in kask">
+  showModal(`<h2>Cihaz bildirimleri</h2><div class="in kask">
     <p>Oyunda değilken haber verelim mi?</p>
     <ul><li>${ri('energy')} Enerjin tamamen dolunca</li><li>${ri('ore')} Maden deposu dolunca</li><li>${ri('gift')} Günlük görevler ve takvim ödülü yenilenince</li><li>${ri('timer')} Keşif tamamlanınca</li><li>${ri('trophy')} Haftalık görevler yenilenince</li></ul>
     <p class="mut">Bildirimler bu cihazda kurulur; sunucudan gönderilmez. Günde en çok ${NOTIF_DEVICE_DAY_MAX} bildirim gelir, gece sessiz saat uygulanır. İstediğin kategoriyi Bildirimler → Ayarlar’dan kapatabilirsin.${DV.native ? '' : ' Tarayıcıda bildirim yalnızca oyun arka planda açık dururken gelir.'}</p>
-    <div class="mbtns"><button class="btn green" data-a="devYes">İzin ver</button><button class="btn" data-a="devNo">Şimdi değil</button></div></div>`, 'diyar-dialog');
+    </div><div class="mbtns"><button class="btn" data-a="devNo">Şimdi değil</button><button class="btn green" data-a="devYes">İzin ver</button></div>`, 'diyar-dialog device-ask');
 };
 const backToSettings = () => { if (cur()?.title === 'Bildirimler') redraw(); };
 ACT.devYes = async () => {

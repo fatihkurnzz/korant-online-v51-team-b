@@ -97,9 +97,9 @@ ACT.modInfo = () => {
   const cur2 = modNow(now()).id, w0 = nextWeekAt(now());
   // sıradaki haftalar: bu haftadan başlayarak tablo sırası
   const order = Array.from({ length: 6 }, (_, i) => modNow(now() + i * 7 * DAY));
-  showModal(`<h2>Zindan düzenleri</h2><div class="in" style="text-align:left"><p class="mut">Her pazartesi 00:00’da sıradaki düzen başlar; ${MOD_MODES.map(m => MODE_NAME[m]).join(', ')} yaratıklarına uygulanır. Karşılık yalnızca zaferde verilir.</p>
-    ${order.map((M, i) => `<div class="row ${M.id === cur2 ? 'hit' : ''}"><span class="tag">${i ? dateText(w0 + (i - 1) * 7 * DAY) : 'Şimdi'}</span><div class="grow"><b>${M.name}</b><br><span class="mut">${modLines(M).join(' · ')}.</span><br><span class="up pv-gain">${modGain(M).join(' · ')}</span></div></div>`).join('')}
-    </div>`, 'pv-wide');
+  showModal(`<h2>Zindan düzenleri</h2><div class="in" tabindex="0" aria-label="Altı haftalık düzenler"><p class="mut">Her pazartesi 00:00’da sıradaki düzen başlar; ${MOD_MODES.map(m => MODE_NAME[m]).join(', ')} yaratıklarına uygulanır. Karşılık yalnızca zaferde verilir.</p>
+    ${order.map((M, i) => `<div class="rotation ${M.id === cur2 ? 'hit' : ''}"><span class="tag">${i ? dateText(w0 + (i - 1) * 7 * DAY) : 'Şimdi'}</span><div class="grow"><b>${M.name}</b><br><span class="mut">${modLines(M).join(' · ')}.</span><br><span class="up pv-gain">${modGain(M).join(' · ')}</span></div></div>`).join('')}
+    </div>`, 'diyar-dialog dungeon-weeks');
 };
 // Savaş öncesi ekranında (zindan modları) ve sonuçta gösterilen satırlar
 export const modVsNote = mode => { if (!MOD_MODES.includes(mode)) return ''; const M = modNow(now()); return `<div class="hint pv-modv"><b>Haftanın düzeni · ${M.name}:</b> ${modLines(M).join(' · ')}. <span class="up">${modGain(M).join(' · ')}</span></div>`; };

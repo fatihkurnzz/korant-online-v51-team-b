@@ -69,7 +69,7 @@
  }
  #game #win.full #page .bulletin[data-bulletin=set] .row {
   margin:0!important;gap:.7em!important;padding:.32em .7em!important;min-width:0;
-  background:linear-gradient(100deg,#382c21aa,#11131be0 28%,#17151ae6)!important;
+  background:linear-gradient(105deg,#51402c21,#0b0f1c26),var(--r-liste_satiri_v10_9slice) center/107% 146% #171722!important;
   border:1px solid #89693f!important;box-shadow:inset 0 0 0 2px #0e0d12!important
  }
  #game #win.full #page .bulletin[data-bulletin=set] .row .mut {
