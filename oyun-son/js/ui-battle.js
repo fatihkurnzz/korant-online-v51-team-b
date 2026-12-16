@@ -57,6 +57,15 @@ ACT.gate = d => {
   // Etkinliklere Takvim ve Rehber üzerinden girilir. Savaş kartları ayrı sayfalardır.
   const heading = { zones: 'Sefer', dungeons: 'Zindan', events: 'Etkinlikler' };
   openWin({ title: 'Kapı', displayTitle: () => heading[GV.tab], scr: 'sefer', tab: GV.tab,
+    section: () => {
+      if (GV.tab !== 'zones' || !GV.detail) return { title: heading[GV.tab] };
+      const Z = ZONES[GV.zone-1], list = zoneStages(Z.id,PV.tier), stars = starsOf(S,PV.tier);
+      const group = GV.group == null ? null : list[GV.group*5];
+      const title = Z.name + (group ? ' · ' + group.name : '');
+      const earned = list.reduce((sum,s)=>sum+(stars[s.id]||0),0);
+      return { title, back: group ? 'routeReturn' : 'routeOverview',
+        progress: (PV.tier ? STAGE_TIERS[PV.tier].name + ' · ' : '') + earned + '/' + list.length*3 + ' ★' };
+    },
     render: renderGate, load: loadGate });
 };
 async function loadGate(tab) {
@@ -94,10 +103,7 @@ function routeDetail(Z, stages, T, SS) {
   const current = stages.filter(open).at(-1) || stages[0];
   const group = GV.group;
   const batch = group == null ? [] : stages.slice(group * 5, group * 5 + 5);
-  const heading = `<div class="banner-head"><button class="sf-diyar" data-a="${batch.length ? 'routeReturn' : 'routeOverview'}">‹ ${batch.length ? 'Sancaklar' : 'Bölgeler'}</button>
-    <b>${esc(Z.name)}${batch.length ? ' · ' + esc(batch[0].name) : ''}</b>
-    <span>${T ? STAGE_TIERS[T].name + ' · ' : ''}${stages.reduce((sum,s)=>sum+(SS[s.id]||0),0)}/${stages.length*3} ★</span></div>`;
-  const wrap = html => `<div class="campaign" data-land="${Z.id}">${heading}${html}</div>`;
+  const wrap = html => `<div class="campaign" data-land="${Z.id}">${html}</div>`;
   if (!batch.length) {
     const flags = stages.filter((_,i)=>i%5===0).map((s,i)=>{
       const last = stages[i*5+4], locked = !open(s);

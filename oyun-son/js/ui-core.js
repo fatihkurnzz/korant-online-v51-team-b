@@ -476,6 +476,33 @@ export function redraw() {
   const listKey = focused?.matches('[data-page-list] > button:focus-visible') && page.contains(focused)
     ? { action: focused.dataset.a, id: focused.dataset.id } : null;
   page.innerHTML = W.render(W.tab);
+  // İç sayfalar kendi ikinci başlık şeridini çizmeden pencerenin gezinmesini günceller.
+  if (W.section) {
+    const { title, back, progress } = W.section();
+    const header = win.querySelector('.frame > header'), h2 = header.querySelector('h2');
+    h2.textContent = title;
+    W.back = back;
+    let arrow = header.querySelector('.x.bk');
+    if (back) {
+      if (!arrow) {
+        arrow = document.createElement('button');
+        arrow.className = 'x bk';
+        arrow.setAttribute('aria-label', 'Geri');
+        arrow.textContent = '‹';
+        header.prepend(arrow);
+      }
+      arrow.dataset.a = back;
+    } else arrow?.remove();
+    let count = header.querySelector('.section-progress');
+    if (progress) {
+      if (!count) {
+        count = document.createElement('span');
+        count.className = 'section-progress';
+        h2.after(count);
+      }
+      count.textContent = progress;
+    } else count?.remove();
+  }
   if (listKey) {
     const buttons = page.querySelectorAll('[data-page-list] > button');
     Array.from(buttons).find(b => b.dataset.a === listKey.action && b.dataset.id === listKey.id)?.focus({ preventScroll: true });

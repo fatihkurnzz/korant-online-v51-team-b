@@ -30,8 +30,7 @@
  }
  #game #win #page .watch-stage:not(:has(.a-nobet)) .watch-guide {width:100%}
  #game #win #page .watch-heading {text-align:center;display:grid;gap:.5em;padding:1.55vmin 0 2.7vmin}
- #game #win #page .watch-heading b {text-transform:uppercase;font:700 1.38em/1.08 "Source Serif 4",serif!important;color:#efce85}
- #game #win #page .watch-heading small {color:#92c6ef;font-size:1em}
+ #game #win #page .watch-heading small {color:#92c6ef;font-size:1.1em}
  #game #win #page .watch-sheet {display:grid;align-content:start;grid-auto-rows:minmax(min(9.6vmin,21%),auto);gap:1.75vmin;min-height:0;overflow:auto}
  #game #win #page .watch-rule,#game #win #page .watch-foot>* {
   background:#151c27 var(--r-liste_satiri_v10_9slice) center/108% 130% no-repeat;border:1px solid #956f32;border-radius:5px;
@@ -78,7 +77,6 @@
   #game #win.full #page .social-room.watch-desk {margin:1.5vmin 1.5% 1.5vmin auto;width:69%!important;padding:1.5vmin 2%;gap:.45vmin}
   #game #win #page .watch-stage {right:70.5%}
   #game #win #page .watch-heading {gap:.25em;padding:.25em 0}
-  #game #win #page .watch-heading b {font-size:1.19em!important}
   #game #win #page .watch-sheet {gap:1vmin;grid-auto-rows:minmax(22%,auto)}
   #game #win #page .watch-rule,#game #win #page .watch-foot>* {padding:.2em .55em;gap:.45em}
   #game #win #page .watch-info {gap:.3em}

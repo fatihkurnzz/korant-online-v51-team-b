@@ -780,8 +780,8 @@ const toGate = (pre, text, away) => (vis(q1(SV_GO)) ? { text: '<b>Sefer</b>’i 
 function guideToCampaign(id = '1-1') {
   const banner = '.standard[data-g="' + Math.floor((Number(id.split('-')[1])-1)/5) + '"]:not(:disabled)';
   if (vis(q1(banner))) return { text: 'Yaratık sancağına dokun.', target: banner };
-  if (vis(q1('.campaign-book'))) return { text: 'Sancaklara dön.', target: '.sf-diyar' };
-  if (vis(q1('.sf-diyar'))) return { text: 'Bölgelere dön.', target: '.sf-diyar' };
+  if (vis(q1('.campaign-book'))) return { text: 'Sancaklara dön.', target: '#win header .bk' };
+  if (vis(q1('.standards')) && vis(q1('#win header .bk'))) return { text: 'Bölgelere dön.', target: '#win header .bk' };
   if (vis(q1('.road-pin[aria-current="location"]'))) return { text: 'Bölgeyi aç.', target: '.road-pin[aria-current="location"]' };
   return { text: 'Bu pencereyi kapatıp Savaş’tan Sefer’i seç.', target: '#win header [data-a="closeWin"]' };
 }

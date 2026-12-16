@@ -50,7 +50,7 @@ function watchDesk(D, details, rewards) {
     <div class="watch-stage" aria-hidden="true">${shrine()}
       <img class="watch-guide" alt="" draggable="false" src="${portrait}">
     </div>
-    <div class="watch-heading"><b>${title}</b><small>${esc(npc)} · ${waves} dalga / ${runMin} dakika · Lav Yürek</small></div>
+    <div class="watch-heading"><small>${esc(npc)} · ${waves} dalga / ${runMin} dakika · Lav Yürek</small></div>
     ${page ? `<div class="watch-notes" id="watch-content" tabindex="0" aria-label="${title}">${page === 'rewards' ? rewards : details}</div>` : `<div class="watch-sheet" id="watch-content" tabindex="0" aria-label="Kayıt bilgileri">${lines}</div>`}
     <div class="watch-info"><button data-a="nbDetails" aria-controls="watch-content">${page ? '‹ Kayıt bilgileri' : 'Nöbet kuralları ›'}</button>
     ${reg ? '<span>Kayıtlıyken başka savaşa giremezsin.</span>' : ''}
@@ -104,7 +104,10 @@ function html(D) {
 const rbVar = () => document.documentElement.classList.contains('v15') && !!ribUrl('akce');
 let tick = null;
 ACT.nobet = () => { v15Yukle('pve');
-  openWin({ title: NOBET.name, displayTitle: NOBET.name + " · " + NOBET.place, load: () => run('nobet.view'), render: () => html(cur()?.data) });
+  openWin({ title: NOBET.name, displayTitle: NOBET.name, section: () => {
+    const page = cur().watchDetails;
+    return { title: NOBET.name + ' · ' + (page === 'rewards' ? 'Sandık içerikleri' : page ? 'Nöbet kuralları' : NOBET.place) };
+  }, load: () => run('nobet.view'), render: () => html(cur()?.data) });
   const w = cur();
   let next = now() + 5000;
   clearInterval(tick);
