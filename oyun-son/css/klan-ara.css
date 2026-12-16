@@ -510,3 +510,44 @@
  html #game #win .clan-desk .kl-stats {font-size:max(12px,1em)}
  html #game #win .clan-desk .kl-gift .kl-don button {min-height:44px!important}
 }
+
+/* Görev ve dükkân aynı defterin iki sayfası. Karargâh ve av kendi sahnesini korur. */
+@layer korant {
+ html #game #win .clan-desk,html #game #win .guild-desk {
+  --guild-leaf:var(--a-ui_halk_panel_center_tile_512) center/cover no-repeat;
+  --guild-row:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat;
+  --guild-gold:var(--r-buton_kusan_altin_v9_9slice);
+  --guild-button:var(--r-buton_ikincil_v9_9slice)
+ }
+ html #game #win .clan-desk .clan-pane:is([data-view=gorev],[data-view=dukkan],[data-view=hisar],[data-view=sancak],[data-view=av]),
+ html #game #win #page .guild-search {
+  background:var(--paper) var(--guild-leaf)!important;
+  border:clamp(5px,1.6vmin,16px) solid transparent!important;
+  border-image:var(--a-ui_halk_panel_window_9slice) 72 64 64 64 / 1 stretch!important;
+  padding:clamp(3px,1vmin,12px)!important;min-width:0;box-sizing:border-box
+ }
+ html #game #win #page .guild-search {gap:var(--g)}
+ html #game #win .clan-desk .clan-pane:is([data-view=gorev],[data-view=dukkan],[data-view=hisar]) :is(.row,.card),
+ html #game #win .clan-desk :is(.p25c-fac,.p25c-don) {
+  background:var(--paper) var(--guild-row)!important;
+  color:#f6e5c6!important;border:1px solid #9d7e485c!important;
+  padding:max(.52em,var(--pad))!important
+ }
+ html #game #win .clan-desk .clan-pane[data-view=hq] {
+  background:var(--paper) var(--guild-leaf)!important;
+  padding:var(--pad)!important
+ }
+ html #game #win .clan-desk .clan-pane:is([data-view=hq],[data-view=gorev],[data-view=dukkan]) button.btn {
+  --guild-face:var(--guild-button);
+  background:var(--guild-face) center/100% 100% no-repeat!important;
+  border:0!important;border-image:none!important;text-shadow:0 1px 3px #100a04!important;
+  color:#fff3dc!important;min-height:44px!important;white-space:normal!important;
+  padding:.35em 1em!important;font:600 max(12px,var(--letter))/1.15 "K11 Sans",Arial,sans-serif!important
+ }
+ html #game #win .clan-desk .clan-pane:is([data-view=hq],[data-view=gorev],[data-view=dukkan]) button.btn:is(.green,[data-a=klDonate]):enabled {
+  --guild-face:var(--guild-gold)
+ }
+ html #game #win .clan-desk .clan-pane:is([data-view=hq],[data-view=gorev],[data-view=dukkan]) button.btn:disabled {
+  --guild-face:var(--a-ui_halk_btn_disabled)
+ }
+}
