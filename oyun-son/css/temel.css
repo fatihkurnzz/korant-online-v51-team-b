@@ -1138,9 +1138,9 @@ html.a-nofl .bk-crack, html.a-nofl .bk-eye, html.a-nofl .bk-ember circle { anima
     background:linear-gradient(#101622ed,#090c14fa),url(../img/safak-pano.webp) center/cover
   }
   #vk .vk-top {overflow:visible;padding:0 .45%;height:clamp(44px,calc(var(--lh)*.059),78px)}
-  #vk .vk-title::before {content:"◆  Korant  ·  ";color:#d8ac58}
+  #vk .vk-title {color:#ffe1a0;text-shadow:0 1px 3px #080504}
   #vk .vk-close {display:grid;flex:none;height:100%;padding:0 .96em;background:linear-gradient(#242633,#101421);font:600 max(14px,calc(var(--vkh)*.25))/1 Roboto,Arial,sans-serif;color:#fff1db}
-  #vk:not(.vk-num) .vk-x {display:none}
+  #vk:not(.vk-num) .vk-x,#vk.vk-num .vk-close {display:none}
   #vk .vk-r .vk-k[data-v] {font-family:Roboto,Arial,sans-serif;font-size:clamp(18px,calc(var(--vkh)*.32),32px)}
   #vk .vk-ok {background:linear-gradient(#e4b651,#b18128 38%,#8c5e13 93%,#b38939)}
   #vk .vk-sp {flex-grow:6}
@@ -1160,15 +1160,16 @@ html.a-nofl .bk-crack, html.a-nofl .bk-eye, html.a-nofl .bk-ember circle { anima
 /* Y02 · Harf, sayı ve simge düzenlerinin ortak yüzeyleri.
    Kit yüklenmeden önce temel stiller kalır. Tuş geometrisi değişmez. */
 html.r4-astra #vk {
-  --vk-zemin:var(--r-liste_satiri_v10_9slice) center/250% 390% no-repeat;
+  --vk-zemin:var(--a-tas,var(--r-liste_satiri_v10_9slice) center/250% 390% no-repeat);
   --vk-tus:linear-gradient(#2b3a5b61,#14203545 50%,#070f204d),var(--r-liste_satiri_v10_9slice) center/450% 460% no-repeat;
   --vk-islev:var(--r-buton_ikincil_v9_9slice) center/128% 155% no-repeat;
   --vk-altin:var(--r-buton_kusan_altin_v9_9slice) center/123% 144% no-repeat;
-  background:linear-gradient(#090f1d73,#0307149c),#0d1018 var(--vk-zemin);
+  background:linear-gradient(#0b080558,#07050897),#0d1018 var(--vk-zemin);
+  border-top:2px ridge #ba935b;box-shadow:inset 0 2px 0 #130c07,0 -4px 12px #06040770;
 }
 html.r4-astra #vk .vk-k {
   background:var(--vk-tus);background-color:#171d2d;
-  border-color:#6f604b;
+  border-color:#91734d;
   box-shadow:inset 0 1px 0 #ffefc52b,inset 0 -2px #0008,0 1px 2px #000b;
 }
 html.r4-astra #vk .vk-f:not(.vk-sp) {
@@ -1190,7 +1191,7 @@ html.r4-astra #vk .vk-txt {
 }
 @media (min-height:641px) and (min-width:1000px) {
   html.r4-astra #vk.vk-chat .vk-entry {
-    background:#101827 var(--r-diyalog_paneli_v10_9slice) center/184% 245% no-repeat;
+    background:linear-gradient(108deg,#22120766,#090607b5),#18110c var(--r-nb4_deri) center/248px;
   }
 }
 /* hedef kutu: odakta gibi görünür (gerçek odak yok; sistem klavyesi açılmasın diye) */
