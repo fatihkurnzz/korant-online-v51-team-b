@@ -75,12 +75,12 @@
  #game #win .honours .racevs .race {border-color:var(--fc)!important;display:grid!important;gap:.48em!important;align-content:center}
  #game #win .honours .racevs .rcrown {position:static!important;transform:none!important;display:block!important}
  #game #win .honours .racevs .race[data-side] {
-  position:relative!important;isolation:isolate;grid-template-columns:max(44px,22%) minmax(0,1fr)!important;
+  position:relative!important;isolation:isolate;grid-template-columns:max(48px,28%) minmax(0,1fr)!important;
   background:var(--tint),#14161c var(--r-tooltip_cerceve_v10_9slice) center/108% 116% no-repeat!important;
   row-gap:.22em!important;column-gap:.6em!important
  }
- #game #win .honours .racevs [data-side=ocak] {--tint:linear-gradient(115deg,#b7362247,transparent 75%)}
- #game #win .honours .racevs [data-side=sancak] {--tint:linear-gradient(115deg,#2569c247,transparent 75%)}
+ #game #win .honours .racevs [data-side=ocak] {--tint:linear-gradient(115deg,#b7362230,transparent 72%)}
+ #game #win .honours .racevs [data-side=sancak] {--tint:linear-gradient(115deg,#2569c230,transparent 72%)}
  #game #win .honours .racevs .race[data-side]>* {grid-column:2;min-width:0}
  #game #win .honours .racevs .race[data-side] h3 {grid-row:2}
  #game #win .honours .racevs .race[data-side]>b {grid-row:3}
@@ -100,11 +100,16 @@
  #game #win .honours .racevs .race[data-side].lead {box-shadow:inset 0 0 0 2px #cb9c59,inset 0 0 1.2em #cc8d3030!important}
  #game #win .honours .racevs .race-lead {
   display:grid;align-content:center;justify-items:center;min-width:0;text-align:center;
-  font-variant-numeric:tabular-nums;color:#fee6af;overflow-wrap:anywhere
+  font-variant-numeric:tabular-nums;color:#fee6af;overflow-wrap:anywhere;
+  align-self:center;gap:.25em;padding:.85em .12em;
+  background:#17131a var(--r-tooltip_cerceve_v10_9slice) center/108% 116% no-repeat;
+  border-block:1px solid #a78859;text-shadow:0 1px 2px #080706
  }
  #game #win .honours .race-lead b {font:700 1.45em/1.2 "Source Serif 4",Georgia,serif}
  #game #win .honours .race-lead small {font:inherit;color:#dfcaa3}
- #game #win .honours .racevs+.warbar {height:max(6px,.62em);margin:.55em auto .8em;border:1px solid #a78859;display:flex}
+ #game #win .honours .racevs+.warbar {height:max(10px,.7em);margin:.55em auto .8em;border:1px solid #a78859;display:flex;overflow:hidden}
+ #game #win .honours .racevs+.warbar i {box-shadow:inset 0 2px 0 #ffffff33,inset 0 -2px 0 #170f164d}
+ #game #win .honours .racevs+.warbar i+i {box-shadow:inset 1px 0 #ffdd94,inset 0 2px 0 #ffffff33,inset 0 -2px 0 #170f164d}
  #game #win .honours .racevs .fbon {display:block!important;padding:.5em!important}
  #game #win .honours .racevs .fbon>* {white-space:normal!important;font:inherit!important;overflow-wrap:anywhere!important}
 }

@@ -9,7 +9,7 @@ import { svg, ri } from './icons.js';
 import { ilvTag } from './esya-parts.js';
 import { bannerSvg } from './banner.js';
 import { can, RANKS } from '../shared/clan.js';
-import { PERIODS, FRAMES, RANK_REWARDS } from '../shared/rankper.js';
+import { PERIODS, FRAMES } from '../shared/rankper.js';
 const hhmm = t => { const m = Math.floor((t + 3 * 3600000) / 60000); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; // sunucu saati (UTC+3; shared/realm.js clockOf ile aynı): üstteki saat ve etkinlik saatleriyle tutarlı
 // Sohbet satırı: gönderenin profil fotoğrafı (çerçevesiyle), adı, klan sancağı, unvan simgesi ve mesaj. Fotoğraf ya da ad kartı açar.
 const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" aria-label="${esc(m.name)}" data-a="pcard" data-id="${esc(m.from)}">${rankFace(m, 'xs', m.from)}</button><div class="cbody"><strong class="ch-tag">[<span>${TABS.find(t => t.id === CH.tab).label}</span>]</strong> <button class="cn" data-a="pcard" data-id="${esc(m.from)}" style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${tName(m.name, m.ti, m.rk)}</button>${bannerSvg(m.banner, 'xs')}${titleIcon(m.title)}<span class="ch-copy">${esc(m.text)}</span></div><time>${hhmm(m.at)}</time>${m.me ? '' : `<button class="cmore" data-a="msgMenu" data-id="${esc(m.from)}" data-name="${esc(m.name)}" data-msg="${esc(m.id)}" data-ch="${CH.tab}" data-to="${esc(CH.to || '')}" data-text="${esc(m.text)}" title="Mesaj işlemleri" aria-label="${esc(m.name)} · Mesaj işlemleri">⋯</button>`}</div>`;
@@ -282,8 +282,8 @@ function raceHtml(D) {
   const side = (k, F) => `<div class="race ${lead === k ? 'lead' : ''}" data-side="${k}" style="--fc:${F.color}">${flag(k)}${D.holder === k ? `<span class="rcrown">${titleChip('champ', WAR_BONUS.name)}</span>` : ''}<h3>${F.name}</h3><b>${fmt(D.now[k])}</b><small>puan${S.faction === k ? ' · senin tarafın' : ''}</small>
     ${bonusBox(k)}</div>`;
   const ms = D.buffUntil - now(), left = ms >= 86400000 ? `${Math.floor(ms / 86400000)} gün ${Math.floor(ms % 86400000 / 3600000)} sa` : clockText(ms);
-  return `<div class="racevs">${side('ocak', O)}<div class="race-lead"><b>${lead ? fmt(Math.abs(D.now.ocak - D.now.sancak)) : 'Eşit'}</b>${lead ? '<small>puan farkı</small>' : ''}</div>${side('sancak', G)}</div>
-    <div class="warbar"><i style="width:${100 * D.now.ocak / total}%;background:${O.color}"></i><i style="width:${100 * D.now.sancak / total}%;background:${G.color}"></i></div>
+  return `<div class="racevs">${side('ocak', O)}<div class="race-lead" role="status"><b>${lead ? fmt(Math.abs(D.now.ocak - D.now.sancak)) : 'Eşit'}</b>${lead ? '<small>puan farkı</small>' : ''}</div>${side('sancak', G)}</div>
+    <div class="warbar" aria-hidden="true"><i style="width:${100 * D.now.ocak / total}%;background:${O.color}"></i><i style="width:${100 * D.now.sancak / total}%;background:${G.color}"></i></div>
     <p>${D.mine != null ? `Bu haftaki katkın: <b>${fmt(D.mine)}</b> puan. ` : ''}${D.winner ? `Geçen haftanın galibi: <b style="color:${FACTIONS[D.winner].color}">${FACTIONS[D.winner].name}</b> (${fmt(D.last[D.winner])} – ${fmt(D.last[D.winner === 'ocak' ? 'sancak' : 'ocak'])}).` : 'Geçen hafta berabere bitti.'} ${D.buff ? '<b class="up">Galibiyet bonusun etkin.</b>' : ''}</p>
     ${hooks.race?.(D) || ''}
     <div class="hint"><b>${WAR_BONUS.name} bonusu:</b> haftayı kazanan taraf, hafta başından itibaren ${warBonusLine} düşürür. ${D.holder ? `Şu an <b style="color:${FACTIONS[D.holder].color}">${FACTIONS[D.holder].name}</b> tarafında (${left} kaldı).` : D.winner ? 'Bu haftaki süresi doldu; şu an kimsede değil.' : 'Şu an kimsede değil.'}
@@ -294,8 +294,6 @@ function raceHtml(D) {
 // ---------- Sıralama: oyuncular, klanlar, ırk üstünlüğü ----------
 // R.per: 'now' (genel: Meydan puanı / klan gücü) | 'd' | 'w' | 'm' (dönem kazancı, UTC) · R.fac: yalnızca kendi ırkım
 const R = { per: 'now', fac: false };
-const rkLoot = l => l.map(x => x.t === 'yakut' ? `${x.n} Yakut` : x.t === 'stone' ? `${x.n} Bileği Taşı` : `${x.n} ${x.t}`).join(', ');
-const giveText = give => give.map(x => x.t === 'yakut' ? `${x.n} Yakut` : x.t === 'stone' ? `${x.n} ${['Kaba', 'İnce', 'Usta'][x.g] || ''} Bileği Taşı` : `${x.n}`).join(' + ');
 function rankBar(index, players) {
   const segment = (action, entries, selected, label) => `<div class="league-switch" role="group" aria-label="${label}">${entries.map(([key, name]) =>
     `<button data-a="${action}" data-id="${key}" aria-pressed="${key === selected}">${name}</button>`).join('')}</div>`;
@@ -351,16 +349,6 @@ ACT.rkFind = () => {
 };
 ACT.rkPer = d => { R.per = d.id; reload(); };
 ACT.rkFac = d => { R.fac = d.id === '1'; reload(); };
-ACT.rkClaim = async () => {
-  const r = await run('rank.claim'); if (!r) return;
-  toast(`Sıralama ödülü: ${rkLoot(r.loot)}`);
-  const fr = r.claims.filter(c => c.frame).map(c => FRAMES[c.frame]);
-  if (fr.length) toast(`Yeni çerçeve: ${fr.join(', ')}. Profilden takabilirsin.`);
-  reload();
-};
-ACT.rkRewards = () => showModal(`<h2>Sıralama ödülleri</h2><div class="in"><p class="mut">Dönem bitince (gün, pazartesi, ayın 1'i; UTC) önceki dönemin sıralamasına göre sandıktan alınır. Klan sıralaması ödülünü klanın bütün üyeleri alır. Her sıralamanın birincisi ayrıca bir profil çerçevesi kazanır.</p>
-  <div class="board rk-rw">${Object.entries(RANK_REWARDS).map(([per, bands]) => `<div class="rk-rwh"><b>${PERIODS[per]}</b></div>${bands.map((b, i) => `<div><span>${i === 0 ? '1.' : `${bands[i - 1].to + 1}-${b.to}.`}</span><b>${giveText(b.give)}</b></div>`).join('')}`).join('')}</div>
-  <p class="mut">Çerçeveler: ${Object.values(FRAMES).join(', ')}.</p></div>`);
 // Profilin iki giriş noktası da aynı seçimleri ve kazanılmış çerçeveleri gösterir.
 ACT.frameSel = () => ACT.avatarPick();
 ACT.frameSet = async d => { if (await run('rank.frame', { id: d.id || null })) { hooks.hud(); ACT.frameSel(); } };
