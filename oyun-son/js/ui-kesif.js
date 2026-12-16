@@ -33,12 +33,18 @@ const kAktif = () => kesifActive(S, now()), kBitti = () => kesifDone(S, now());
 // ---------- Canlı sayaç: açık ekrandaki [data-ks] / [data-hc] metinleri saniyede bir güncellenir; durum değişince yeniden çizilir ----------
 let tik = 0, sonDurum = '';
 const durum = () => `${S?.kesif ? (kBitti() ? 'b' : 'a') : '-'}${S && havCd(S, now()) > 0 ? 'c' : '-'}`;
+// Gösterge ile çubuk aynı sunucu zamanından ilerler.
+const kesifOrani = (k, t) => Math.min(1, Math.max(0, (t - k.start) / Math.max(1, k.end - k.start)));
 function tikle() {
   if (!S) return;
   const t = now();
   for (const e of document.querySelectorAll('[data-ks]')) e.textContent = sure((S.kesif?.end || 0) - t);
   for (const e of document.querySelectorAll('[data-hc]')) e.textContent = sure(havCd(S, t));
-  for (const e of document.querySelectorAll('.kf-cubuk > [data-kp]')) if (S.kesif) e.style.width = `${Math.min(100, Math.max(0, 100 * (t - S.kesif.start) / (S.kesif.end - S.kesif.start))).toFixed(2)}%`;
+  if (S.kesif) {
+    const oran = kesifOrani(S.kesif, t);
+    for (const e of document.querySelectorAll('.kf-cubuk > [data-kp]')) e.style.width = (100 * oran).toFixed(2) + '%';
+    for (const e of document.querySelectorAll('.kf-ibre')) e.style.transform = 'rotate(' + oran + 'turn)';
+  }
   if (S.daily && S.daily.day !== dayKey(t) && document.querySelector('.duel-actions [data-daily-cap]')) redraw();
   const d = durum();
   if (d !== sonDurum) { sonDurum = d; if (HV.info && d[1] === '-' && HV.info.why === 'hav-cd') havBilgi(true); yenile(); }
@@ -82,8 +88,8 @@ function kesifCiz() {
   if (k && t < k.end) {
     panel = `<h3 class="kf-bas">Keşifte</h3>
       <p class="kf-sec">Seçilen Süre: <b>${durMetin(k.dur)}</b>${k.mult > 1 ? ` · <span class="kf-2x">${ik('kesif_premium_2x', 18)} Premium 2×</span>` : ''}</p>
-      <div class="kf-saat">${ik('kesif_aktif', 30)}<b data-ks>${sure(k.end - t)}</b></div>
-      <div class="kf-cubuk"><i data-kp style="width:${(100 * (t - k.start) / (k.end - k.start)).toFixed(2)}%"></i></div>
+      <div class="kf-saat"><span class="kf-kadran" aria-hidden="true"><i class="kf-ibre" style="transform:rotate(${kesifOrani(k,t)}turn)"></i></span><b data-ks>${sure(k.end - t)}</b></div>
+      <div class="kf-cubuk"><i data-kp style="width:${(100 * kesifOrani(k,t)).toFixed(2)}%"></i></div>
       <p class="kf-odul">${ri('akce')} +${fmt(k.akce)} · ${ri('xp')} ${kesifXp(k.xp)}</p>
       <p class="kf-uyari kilit">${ik('kesif_kilitli_savas', 22)}<span>${KESIF.lockMsg} Erken dönersen ödül alamazsın.</span></p>
       <button class="btn kf-don" data-a="kesifDon">${ik('kesif_erken_donus', 20)}Erken Dön</button>`;
