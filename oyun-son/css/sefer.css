@@ -489,20 +489,20 @@
 
 @layer korant {
  /* Tam ekran çerçeve yatayda %0,9 içeride. Dokunma alanı daima görünür kalsın. */
- html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-atlas,.zsec)>.frame>header {
+ html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.zsec)>.frame>header {
   margin-inline:calc(-.9cqw + 1px)!important;
  }
  html.r4-astra #game #win.full[data-scr=sefer]:has(.campaign)>.frame>header h2 {
   white-space:normal!important;line-height:1.08!important;max-width:calc(50cqw - 52px)!important;
   font-size:clamp(12px,1.85cqw,32px)!important;letter-spacing:.01em!important
  }
- /* Harita şeride bitişir. Panel ve liste ekranlarının kendi iç paylarını koru. */
- html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-view)>.frame,
- html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-view)>.frame .wbody,
- html.r4-astra.nb6-ready #game #win.full[data-scr=sefer] #page:has(.road-view) {
+ /* Harita ve bölge sahneleri şeride bitişir. Panel ve liste ekranlarının kendi iç paylarını koru. */
+ html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-atlas)>.frame,
+ html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-atlas)>.frame .wbody,
+ html.r4-astra.nb6-ready #game #win.full[data-scr=sefer] #page:has(.road-atlas) {
   padding:0!important;gap:0!important
  }
- html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-view)>.frame>header {margin-inline:0!important}
+ html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-atlas)>.frame>header {margin-inline:0!important}
  html.r4-astra #game #win.full[data-scr=sefer]>.frame>header>button.x {
   top:max(22px,50%)!important;
  }
