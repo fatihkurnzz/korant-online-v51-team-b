@@ -314,10 +314,13 @@
   color:#f2e5c2!important;padding:.5em .8em!important
  }
  html #game #modal>.diyar-alliance [data-a=hsSend]:disabled {background:#312923!important;color:#dcc37d!important}
- html #game #modal>.diyar-tier .in>.warn,html #game #modal>.diyar-tier .in>.up {
-  padding:.42em .7em!important;border-inline-start:3px solid #edac62;background:#39201b;font-weight:700
- }
- html #game #modal>.diyar-tier .in>.up {border-color:#a3cc78;background:#16261a}
+ #game .tier-ledger {display:grid;grid-template-columns:1fr 1fr;gap:.7em;margin-bottom:.7em}
+ #game .tier-ledger section {background:#130d0b99;border:1px solid #916c43;padding:.5em .7em}
+ #game .tier-ledger h3 {color:#ffdb95;font:700 1.08em var(--letter);margin:0 0 .3em}
+ #game .tier-ledger dl {margin:0}
+ #game .tier-ledger dl>div {display:flex;justify-content:space-between;gap:.35em;border-top:1px solid #c8a06738;padding:.2em 0}
+ #game .tier-ledger dd {margin:0;color:#ffdd98;font-weight:600;font-variant-numeric:tabular-nums}
+
  html #game #modal>.message-sheet .mquote {
   padding:.84em;border-left:3px solid #b8925a;background:#101019;text-align:left!important;
   overflow-wrap:anywhere;white-space:pre-wrap;max-height:calc(.29 * var(--lh));overflow:auto;touch-action:pan-y

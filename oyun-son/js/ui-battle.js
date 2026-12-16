@@ -29,7 +29,7 @@ import { v16Yukle } from './p35-v16.js'; // Aşama II V16: VS taraf/düşman pan
 import { sprUrl, sprBox } from './karakter-png.js'; // 2B tam boy (VS sol paneli)
 import { t3Mi, t3Resim } from './yaratik2d.js'; // P26 G1: Sv.45+ Savaşçı yüksek kademe görünümü
 import { vsCoefs, vsCoefTable, ilvTag } from './esya-parts.js';
-import { PV, tierBar, tierNote, bagNote, modBanner, modVsNote, modResultLine, depthRow, depthVs, seasonHead, oppTags, oppRule, dimResult, levelUpNote } from './ui-pvp.js'; // sezon, zorluk kademeleri, zindan düzeni
+import { PV, restoreTier, tierBar, bagNote, modBanner, modVsNote, modResultLine, depthRow, depthVs, seasonHead, oppTags, oppRule, dimResult, levelUpNote } from './ui-pvp.js'; // sezon, zorluk kademeleri, zindan düzeni
 import { STAGE_TIERS, starsOf, CLIMB, ARENA_PTS } from '../shared/pvp.js';
 import { reportAside, reportClass, reportBtn, reportStrip } from './ui-rapor.js';
 import { KULE, kuleRewards, isBossFloor, adsizName } from '../shared/kule.js'; // Kül Kulesi (20 Kas)
@@ -51,6 +51,7 @@ ACT.gate = d => {
   gecitYukle(); savasOnYukle(); v15Yukle('pve');
   // Sefer kısayoluna dönüş, son ziyaret edilen zindan veya etkinlik sekmesini taşımamalı.
   GV.tab = d?.tab || 'zones';
+  if (GV.tab === 'zones') restoreTier();
   GV.detail = !!d?.zone;
   GV.group = d?.group ?? null; GV.pick = d?.pick ?? null;
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
@@ -92,8 +93,8 @@ function routeOverview(Z, stages, T, stars) {
     </svg>
     ${pins}
     <div class="road-go">
-      ${focus ? `<button data-a="stage" data-id="${focus.id}" data-t="${T}" aria-label="Savaş öncesi · ${esc(Z.name)} · ${focus.n}. ${esc(focus.name)}">Savaşa gir <small>· ${focus.n}</small></button>` : ''}
-      <button data-a="diyarMap" data-from="zones">Diyar Haritası</button>
+      ${tierBar()}
+      ${focus ? `<button data-a="stage" data-id="${focus.id}" data-t="${T}" aria-label="Savaş öncesi · ${esc(Z.name)} · ${focus.n}. ${esc(focus.name)}">Savaş</button>` : ''}
     </div>
   </div>`;
 }
@@ -146,7 +147,7 @@ function gateZones() {
   const T = PV.tier, SS = starsOf(S, T);
   if (!zoneOpen(GV.zone)) GV.zone = Math.max(1, ...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
   const Z = ZONES[GV.zone - 1], stages = zoneStages(Z.id, T);
-  return `<div class="road-atlas">${GV.detail ? routeDetail(Z,stages,T,SS) : tierBar()+bagNote()+(T ? tierNote(T) : '')+routeOverview(Z,stages,T,SS)}</div>`;
+  return `<div class="road-atlas">${GV.detail ? routeDetail(Z,stages,T,SS) : bagNote()+routeOverview(Z,stages,T,SS)}</div>`;
 }
 ACT.zone = d => {
   const id = +d.z;

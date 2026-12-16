@@ -9,7 +9,7 @@ import { ZONES, STAGES_PER_ZONE } from '../shared/zones.js';
 import { SKILLS } from '../shared/skills.js';
 import { itemLevel } from '../shared/hero.js';
 import { STONES } from '../shared/items.js';
-import { tierOpen, stageOpen } from '../shared/calc.js';
+import { tierOpen } from '../shared/calc.js';
 import { nextWeekAt } from '../shared/meta.js';
 import {
   MATCH, ilBand, SEASON, seasonOf, seasonNo, seasonEndAt, seasonWeek, softWeek, softSeason, leagueIndex, ARENA_PTS, LEAGUE_REWARD, RANK_REWARD, SEASON_TITLES, seasonGive, markTitles,
@@ -53,35 +53,71 @@ export const bagNote = () => {
 // ======================= Zorluk kademeleri =======================
 const tierStars = t => { let a = 0; const st = starsOf(S, t); for (const k in st) a += st[k] || 0; return a; };
 const lastStage = `${ZONES.length}-${STAGES_PER_ZONE}`;
-// Kademenin oyuncuya gösterilen özeti: sayılar kuralların okuduğu tablodan gelir. Kısa hâli çip satırıdır, uzun hâli kutuda açılır.
+// Kademenin oyuncuya gösterilen özeti: sayılar kuralların okuduğu tablodan gelir.
 const mul = v => '×' + tr(v).replace(/,0$/, '');
-export function tierNote(t) {
-  const T = STAGE_TIERS[t];
-  if (!t) return '';
-  const D = T.drop;
-  return `<div class="chips pv-tnote"><span class="chip down">Direnç +${pc(T.res)}</span><span class="chip down">Delme ${pc(T.pen)}</span><span class="chip up">Eşya ${mul(D.gear)}</span><span class="chip up">Nadir ${pc(D.rare[0])}</span><span class="chip up">Eşsiz ${mul(D.unique)}</span><span class="chip up">İz ${mul(D.marks)}</span><button class="chip pv-more" data-a="tierInfo" data-t="${t}">Ayrıntı ›</button></div>`;
-}
 ACT.tierInfo = d => {
+  ACT.tierClose();
   const T = STAGE_TIERS[+d.t]; if (!T?.drop) return;
-  const D = T.drop;
-  showModal(`<h2>${T.name} kademe</h2><div class="in" style="text-align:left">
-    <p>Aynı 100 aşama, aynı dizilimle; ama bütün yaratıklar <b>Sv. ${T.lvl}</b> ve bölgeden bölgeye sertleşir.</p>
-    <p class="warn">Zorluk</p><p>Her yaratık kendi silah türüne ve zayıf olmadığı elementlere <b>+${pc(T.res)}</b> dirençlidir, vuruşları savunmanın <b>${pc(T.pen)}</b>’sini deler. Zayıf olduğu elemente direnç eklenmez: doğru elementle vurmak daha da önemlidir.</p>
-    <p class="up"><b>Karşılığı</b></p><p>Eşya düşme oranı <b>${mul(D.gear)}</b>; sıradan yaratıktan düşen eşyanın <b>${pc(D.rare[0])}</b>’i, azılıdan düşenin <b>${pc(D.rare[1])}</b>’i Nadir. İnce taş <b>${mul(D.stone1)}</b>, Usta taş <b>${mul(D.stone2)}</b>, Tav Közü <b>${mul(D.ember)}</b>, eşsiz şansı <b>${mul(D.unique)}</b>, Boss izi <b>${mul(D.marks)}</b>, kesim akçesi <b>${mul(T.akce)}</b>. İlk geçiş: kapı ${T.first.gate}, boss ${T.first.boss} yakut.</p>
-    <p class="mut">Yaratık aşaması ${T.energy.mob}, kapı ${T.energy.gate} enerji; Boss’lar enerjisizdir. Yıldızlar, seri savaş ve günlük Boss hakkı bu kademeye özeldir. Bir sonraki kademe, bu kademede ${ZONES.at(-1).name} son Boss’u geçilince açılır.</p>
+  const D = T.drop, next = STAGE_TIERS[T.id + 1];
+  const rows = pairs => pairs.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
+  showModal(`<h2>${T.name} · Sv. ${T.lvl}</h2><div class="in">
+    <div class="tier-ledger">
+      <section><h3>Yaratıklar</h3><dl>${rows([
+        ['Direnç', '+' + pc(T.res)], ['Savunma delme', pc(T.pen)],
+        ['Yaratık', T.energy.mob + ' enerji'], ['Kapı', T.energy.gate + ' enerji'], ['Boss', 'Enerjisiz'],
+        ['İlk kapı zaferi', T.first.gate + ' yakut'], ['İlk Boss zaferi', T.first.boss + ' yakut']
+      ])}</dl></section>
+      <section><h3>Ganimet</h3><dl>${rows([
+        ['Eşya düşme şansı', mul(D.gear)], ['Kesim akçesi', mul(T.akce)],
+        ['İnce taş', mul(D.stone1)], ['Usta taş', mul(D.stone2)], ['Tav Közü', mul(D.ember)],
+        ['Eşsiz şansı', mul(D.unique)], ['Boss izi', mul(D.marks)]
+      ])}</dl></section>
+    </div>
+    <p>Düşen eşyaların Nadir olma şansı sıradan yaratıklarda <b>${pc(D.rare[0])}</b>, azılılarda <b>${pc(D.rare[1])}</b>.</p>
+    <p>Yaratıklar kendi silah türlerine ve zayıf olmadıkları elementlere direnç kazanır. Aynı ${ZONES.length * STAGES_PER_ZONE} aşamada her bölge bir öncekinden zordur.</p>
+    <p>Yıldızlar, seri savaş ve günlük Boss hakkı her kademede ayrıdır. ${next ? `${next.name} için 65. seviyeye ulaş ve bu kademede ${ZONES.at(-1).name} bölgesinin son Boss’unu yen.` : 'En yüksek kademedesin.'}</p>
     </div>`, 'pv-wide diyar-dialog diyar-tier');
 };
-export function tierBar() {
-  // üst kademeler son bölgeye gelene kadar hiç gösterilmez (yeni oyuncunun bölge ekranı sade kalsın)
-  if (!tierOpen(S, 1) && !PV.tier && !stageOpen(S, `${ZONES.length}-1`)) return '';
-  // B3: son bölge açıldıktan sonra kademeler kilitli de olsa üç çip olarak görünür (kilit şartı çipin altında; dokununca ACT.tier açıklamayı gösterir)
-  return `<div class="pv-tiers">${STAGE_TIERS.map(T => { const open = tierOpen(S, T.id); return `<button data-a="tier" data-t="${T.id}" class="t${T.id} ${T.id === PV.tier ? 'on' : ''} ${open ? '' : 'lock'}">${open ? '' : ri('lock')}<b>${T.name}</b><small>${open ? `${tierStars(T.id)}/${ZONES.length * STAGES_PER_ZONE * 3} ★` : `${STAGE_TIERS[T.id - 1].name} + Sv.65`}</small></button>`; }).join('')}</div>`;
+const tierKey = () => 'dd_sefer_kademe_' + S.faction + '_' + (S.createdAt || S.name);
+const tierName = t => t ? STAGE_TIERS[t].name : 'Normal';
+const tierMemory = new Map();
+export function restoreTier() {
+  const key = tierKey();
+  let t = tierMemory.get(key);
+  if (t == null) {
+    try { t = Number(localStorage.getItem(key)); } catch { t = 0; }
+  }
+  PV.tier = Number.isInteger(t) && STAGE_TIERS[t] && tierOpen(S, t) ? t : 0;
 }
+export function tierBar() {
+  const t = PV.tier;
+  return `<details class="road-tiers">
+    <summary aria-label="Zorluk · ${tierName(t)}">${tierName(t)}</summary>
+    <button class="tier-away" data-a="tierClose" aria-label="Zorluk seçimini kapat" tabindex="-1"></button>
+    <div class="tier-options">
+      ${STAGE_TIERS.filter(T => T.id !== t).map(T => {
+        const open = tierOpen(S, T.id);
+        return `<button data-a="tier" data-t="${T.id}" class="${open ? '' : 'lock'}">
+          ${tierName(T.id)}<small>${open ? tierStars(T.id) + '/' + ZONES.length * STAGES_PER_ZONE * 3 + ' ★' : ri('lock')}</small>
+        </button>`;
+      }).join('')}
+      ${t ? `<button data-a="tierInfo" data-t="${t}">${tierName(t)} · Ayrıntı</button>` : ''}
+    </div>
+  </details>`;
+}
+ACT.tierClose = () => {
+  const picker = $('.road-tiers[open]');
+  if (picker) { picker.open = false; picker.querySelector('summary').focus({preventScroll:true}); }
+};
 ACT.tier = d => {
   const t = +d.t;
   if (!STAGE_TIERS[t]) return;
-  if (!tierOpen(S, t)) return toast(`${STAGE_TIERS[t].name} kademe, ${STAGE_TIERS[t - 1].name} kademede ${ZONES.at(-1).name} son Boss’u (${lastStage}) ve 65. seviye şartlarıyla açılır.`);
-  PV.tier = t; redraw();
+  ACT.tierClose();
+  if (!tierOpen(S, t)) return toast(`${tierName(t)} için 65. seviyeye ulaş ve ${tierName(t - 1)} zorlukta ${ZONES.at(-1).name} son Boss’unu (${lastStage}) yen.`);
+  PV.tier = t;
+  tierMemory.set(tierKey(), t);
+  try { localStorage.setItem(tierKey(), String(t)); } catch { /* Oturum boyunca bellekte tut. */ }
+  redraw();
 };
 
 // ======================= Haftalık zindan düzeni =======================

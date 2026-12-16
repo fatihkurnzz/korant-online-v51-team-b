@@ -254,7 +254,6 @@
  #game .road-pin[aria-current] i {background-image:url(../img/muhur/S14-bayrak.png),var(--landmark);background-position:70% 45%,center bottom;background-size:auto 70%,contain;filter:drop-shadow(0 0 5px #ffce65)}
  #game .road-pin>span {width:100%;padding:.43em 0;background:url(../img/muhur/S15-isim.png) center/100% 100% no-repeat}
  #game .road-pin small {background:#100903d9;padding:.2em .6em;border-radius:0 0 .5em .5em}
- #game #win[data-scr=sefer] .road-go {width:25%!important;right:1%!important;bottom:2%!important}
  #game #win[data-scr=sefer] .sf-gor {background:#17120b!important}
  #game .sf-gor[data-land="1"] {--route:url(../img/muhur/S06.webp)}
  #game .sf-gor[data-land="2"] {--route:url(../img/muhur/S07.webp)}
