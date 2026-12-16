@@ -330,6 +330,25 @@
   background:radial-gradient(ellipse 36% 5% at 50% 96%,#020101bc,transparent)
  }
  #game #win .stage-brief .duel-card::before {opacity:.26}
+ #game #win .stage-brief .duel-actions button.hv-iki>span {
+  display:flex;flex-flow:row wrap!important;align-items:center;justify-content:center;gap:.12em .45em
+ }
+ #game #win .stage-brief .duel-actions button.hv-iki :is(i,small) {
+  line-height:1.1!important;margin:0!important;white-space:normal!important;max-width:none!important
+ }
+ #game #win .stage-brief .duel-actions button.hv-iki small {
+  font-size:var(--small)!important;color:#fff2cb;text-shadow:0 1px 3px #120905,0 0 4px #120905
+ }
+ #game #win .stage-brief .duel-actions button.hv-iki:enabled>span {flex-wrap:nowrap!important}
+ @container brief (max-width:899px) or (max-height:559px) {
+  #game #win .stage-brief .duel-actions button.hv-iki:enabled small {font-size:0!important}
+  #game #win .stage-brief .duel-actions button.hv-iki:enabled small::after {
+   content:"✓";display:grid;place-items:center;border:1px solid #ffe099;border-radius:50%;
+   color:#fff4ce;background:#392215;width:1.3em;height:1.3em;font:700 12px/1 Arial
+  }
+  #game #win .stage-brief .duel-actions button.hv-iki {padding:.15em .95em!important;max-width:29cqw!important}
+  #game #win .stage-brief .duel-card .vs2-st {padding-top:.28em;border-top:1px solid #dfb47030}
+ }
  #game #win .stage-brief .duel-mid>b {
   color:#ffdf9c;text-shadow:0 2px 2px #150c08,0 0 .6em #aa6e31
  }
