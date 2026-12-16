@@ -232,3 +232,43 @@
   background:var(--ledger)!important;border:1px solid #cfab686b!important;padding:.85em!important
  }
 }
+
+@layer astra {
+ #game #win .court .tre-grants .tre-balance>i {min-height:3.6em}
+ #game #win .court .tre-grants .tre-book {align-self:center}
+ #game #win .court .tre-grants .tre-book dl {margin-top:.45em}
+ html #game #modal>.diyar-dialog.court-confirm:has(#gamt) .court-recipient {
+  padding-inline-start:5.6em;
+  background:var(--r-odul_sandigi_acik_v12,var(--a-icon_sandik_odul_256)) .65em center/4.2em auto no-repeat,
+   radial-gradient(ellipse at left,#ad763833,transparent 65%),var(--ko-dialog);
+  border:1px solid #966f3c;
+  border-image:var(--ko-dialog-frame) / 7px 10px stretch
+ }
+ html #game #modal>.court-confirm .court-amount input {
+  font-variant-numeric:tabular-nums
+ }
+}
+
+@layer korant {
+ html.r4-astra #game #modal>.box.court-confirm>.mbtns>button.btn:is([data-a=rGrantGo],[data-a=rVoteGo]) {
+  --ko-button:var(--r-nb3_control_primary)
+ }
+ html.r4-astra #game #modal>.box.court-confirm>.mbtns>button.btn:is([data-a=rGrantGo],[data-a=rVoteGo]):enabled:active {
+  --ko-button:var(--r-nb3_control_primary_down)
+ }
+ html.r4-astra #game #modal>.box.court-confirm>.in {
+  padding-inline:max(16px,calc(var(--gap)*1.65))!important
+ }
+ html.r4-astra #game #win.full .court .fer-sheet #rdecree {
+  background:#fff5d2a8!important;color:#3d210f!important;caret-color:#532915!important;
+  font:500 max(13px,1em)/1.35 "K11 Sans",Arial,sans-serif!important;
+  text-shadow:none!important;box-shadow:inset 0 1px 5px #66380538!important;
+  border:1px dashed #916237!important
+ }
+ html.r4-astra #game #win.full .court .fer-sheet #rdecree::placeholder {
+  color:#684627!important;opacity:1
+ }
+ html.r4-astra #game #win.full .court .fer-sheet :is(.fer-sub,.fer-sig small) {
+  color:#59331c!important;text-shadow:none!important
+ }
+}

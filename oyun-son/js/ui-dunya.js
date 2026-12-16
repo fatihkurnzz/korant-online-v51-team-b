@@ -248,13 +248,17 @@ ACT.rRun = async () => {
   if (await run('realm.run', { slogan })) { toast(`Adaylığın açıklandı. Depozito: ${fmt(KINGDOM.deposit)} akçe.`); reload(); }
 };
 
+function treasuryBalance(v) {
+  return `<div class="tre-balance"><small>${KINGDOM.treasury} · ${fname(v.faction)}</small>
+    <i aria-hidden="true"></i><strong>${ri('akce')}${fmt(v.treasury.gold)}</strong>
+  </div>`;
+}
+
 function treasuryHtml(D) {
   const T = D.v.treasury, pctW = T.weeklyCap ? Math.round(100 * T.given / T.weeklyCap) : 0;
   const entry = (label, amount) => `<div><dt>${label}</dt><dd>${fmt(amount)}</dd></div>`;
   return `<section class="tre-purse">
-    <div class="tre-balance"><small>${KINGDOM.treasury} · ${fname(D.v.faction)}</small>
-      <i aria-hidden="true"></i><strong>${ri('akce')}${fmt(T.gold)}</strong>
-    </div>
+    ${treasuryBalance(D.v)}
     <div class="tre-book">
       <h3>Haftalık dağıtım <span>%${pctW}</span></h3>
       <progress value="${Math.min(T.given,T.weeklyCap)}" max="${T.weeklyCap || 1}" aria-label="Haftalık dağıtım"></progress>
@@ -278,7 +282,16 @@ function grantHtml(D) {
     return `<div class="row">${faceImg({ av: x.av, faction: v.faction }, 'sm')}<div class="grow"><b>${esc(x.name)}</b> <span class="mut">Sv. ${x.lvl} · ${ago(x.at)}</span><br><span class="mut">Bu hafta aldığı: ${fmt(x.got)} / ${fmt(D.ros.cap)}${!x.ok ? ` · seviyesi düşük (en az ${GRANT.minLvl})` : cool ? ` · ${left(x.waitUntil - t)} sonra yeniden` : ''}</span></div>
       <button class="btn sm green" data-a="rGrant" data-id="${esc(x.id)}" data-name="${esc(x.name)}" data-max="${room}" ${ok ? '' : 'disabled'}>Ulufe ver</button></div>`;
   }).join('') : '<p class="mut">Son günlerde görülen başka ırkdaş yok. Oyuncu kartından da ulufe verebilirsin.</p>') : loading;
-  return `<div class="kv"><div><small>Hazine</small>${fmt(T.gold)}</div><div><small>Bu hafta kalan pay</small>${fmt(T.left)}</div><div><small>Şu an tek ulufe en çok</small>${fmt(T.grantMax)}</div></div>
+  return `<section class="tre-purse tre-grants">
+    ${treasuryBalance(v)}
+    <div class="tre-book">
+      <h3>Ulufe payı</h3>
+      <dl><div><dt>Bu hafta kalan pay</dt><dd>${fmt(T.left)}</dd></div>
+        <div><dt>Tek ulufe en çok</dt><dd>${fmt(T.grantMax)}</dd></div>
+        <div><dt>Alıcı başına haftalık</dt><dd>${fmt(T.recipientCap)}</dd></div>
+      </dl>
+    </div>
+  </section>
     <div class="fer-scroll" style="--fc:${FACTIONS[v.faction]?.color || '#9a3412'}"><div class="fer-rod"></div>
       <div class="fer-sheet"><div class="fer-head"><span class="fer-sign"></span><b>${DECREE.name}</b><span class="fer-sign"></span></div>
         <p class="fer-sub">Irk sohbetinin üstüne sabitlenir; bütün ırkdaşların görür.</p>
@@ -301,16 +314,20 @@ ACT.rGrant = d => {
   showModal(`<h2>${GRANT.name} ver</h2>
     <div class="in"><div class="court-recipient"><small>${KINGDOM.treasury} · Alıcı</small><strong>${esc(d.name)}</strong></div>
     <div class="court-amount">
-      <label for="gamt">Tutar (akçe)${max ? `<small id="grantMax">En çok ${fmt(max)}</small>` : ''}</label>
-      <input type="text" id="gamt" inputmode="numeric" maxlength="9" value="${max}" autocomplete="off" data-enter="rGrantGo" data-id="${esc(d.id)}">
+      <label for="gamt">Tutar (akçe)<small id="grantMax">En az ${fmt(GRANT.min)}${max ? ` · En çok ${fmt(max)}` : ''}</small></label>
+      <input type="text" id="gamt" inputmode="numeric" aria-describedby="grantMax" data-limit="${max}" maxlength="9" value="${max || ''}" autocomplete="off" data-enter="rGrantGo" data-id="${esc(d.id)}">
     </div>
     <p>Tutar hazineden düşer, alıcının postasına gider ve deftere yazılır. İşlem geri alınamaz.</p></div>
     <div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button>
       <button class="btn green" data-a="rGrantGo" data-id="${esc(d.id)}">Ulufe ver</button></div>`, 'diyar-dialog court-confirm');
 };
 ACT.rGrantGo = async d => {
-  const n = Number(($('#gamt')?.value || '').replace(/[^\d]/g, ''));
-  if (!Number.isInteger(n) || n < 1) return toast('Geçerli bir tutar gir.');
+  const field = $('#gamt'), amount = field?.value.trim() || '';
+  if (!field || field.dataset.id !== String(d?.id)) return;
+  const n = Number(amount), limit = Number(field.dataset.limit);
+  if (!/^\d+$/.test(amount)) return toast('Geçerli bir tutar gir.');
+  if (n < GRANT.min) return toast(`En az ${fmt(GRANT.min)} akçe girebilirsin.`);
+  if (limit > 0 && n > limit) return toast(`En çok ${fmt(limit)} akçe girebilirsin.`);
   const r = await run('realm.grant', { to: d.id, n });
   if (r) { closeModal(); toast(`${r.to}: ${fmt(r.n)} akçe ulufe verildi.`); if (cur()?.title?.startsWith(KINGDOM.court)) reload(); }
 };
