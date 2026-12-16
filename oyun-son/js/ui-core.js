@@ -416,7 +416,8 @@ const DERLI = ['Posta', 'Arkadaşlar', 'Bildirimler', 'Duyurular', 'Takvim', 'S�
 const derliMi = w => (typeof w.derli === 'boolean' ? w.derli : (t => DERLI.some(k => t === k || t.startsWith(k + ' ')))(plainTitle(w.title)));
 function drawWin() {
   // Aynı pencere açıksa kabuğu yıkma: yalnız sekme çubuğunu yerinde güncelle (titreme olmasın)
-  const key = W.title + '|' + (W.back || '') + '|' + (W.tabs ? 1 : 0) + (W.scr || '');
+  const heading = typeof W.displayTitle === 'function' ? W.displayTitle() : W.displayTitle;
+  const key = W.title + (typeof W.displayTitle === 'function' ? '|' + heading : '') + '|' + (W.back || '') + '|' + (W.tabs ? 1 : 0) + (W.scr || '');
   if (!win.hidden && win._key === key && win.querySelector('#page')) {
     // Aynı iç mekân kabuğunda yeni pencere ayarları da sahne düğmelerini korumalı.
     if (win.classList.contains("icm-var")) W.keep = true;
@@ -426,7 +427,7 @@ function drawWin() {
   win._key = key;
   win.dataset.scr = W.scr || SCR[W.title] || 'genel'; // Aşama 5: ekran kimliği (css/v24-asama5.css büyük pencere ve tema)
   win.className = derliMi(W) ? 'win full derli' : 'win full'; // 22 Kas (kullanıcı): bütün pencerelerde sekmeler solda (eski 'top' seçeneği yok sayılır)
-  win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame"><header>${W.back ? `<button class="x bk" data-a="${W.back}" aria-label="Geri">‹</button>` : ''}${embOf(W.title)}<h2>${W.displayTitle ? esc(W.displayTitle) : W.title}</h2><div class="wres"></div><button class="x" data-a="closeWin" aria-label="Kapat">✕</button></header>
+  win.innerHTML = `<div class="scrim" data-a="closeWin"></div><div class="frame"><header>${W.back ? `<button class="x bk" data-a="${W.back}" aria-label="Geri">‹</button>` : ''}${embOf(W.title)}<h2>${heading ? esc(heading) : W.title}</h2><div class="wres"></div><button class="x" data-a="closeWin" aria-label="Kapat">✕</button></header>
     <div class="wbody">${W.tabs ? `<nav class="tabs" aria-label="${esc(plainTitle(W.title))}"></nav>` : ''}<section class="page" id="page"></section></div></div>`;
   win.querySelector('#page').addEventListener('keydown', moveTabFocus);
   watchTabs();

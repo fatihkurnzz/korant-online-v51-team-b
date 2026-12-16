@@ -1,3 +1,4 @@
+import { gecitYukle } from './astra.js';
 import { paintLook } from './kahraman-renk.js';
 import { heroBust, rivalKey, zaferYukle } from './astra.js';
 // Kapı (bölgeler, zindanlar, etkinlikler, meydan), savaş öncesi "VS" ekranı, savaşı başlatma ve sonuç.
@@ -45,12 +46,13 @@ const raidCost = a => `0 enerji · Bugün ${a?.used ?? used('akin')}/3`;
 const zoneOpen = z => stageOpen(S, `${z}-1`, PV.tier); // PV.tier: seçili zorluk kademesi (ui-pvp.js)
 
 // ---------- Kapı ----------
-ACT.gate = d => { savasOnYukle(); v15Yukle('pve');
+ACT.gate = d => {
+  gecitYukle(); savasOnYukle(); v15Yukle('pve');
   // Sefer kısayoluna dönüş, son ziyaret edilen zindan veya etkinlik sekmesini taşımamalı.
   GV.tab = d?.tab || 'zones';
   GV.detail = !!d?.zone;
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
-  openWin({ title: 'Kapı', displayTitle: 'PvE', scr: 'sefer', tab: GV.tab, tabs: [{ id: 'zones', label: 'Bölgeler', small: 'Sefer', icon: 'zones' }, { id: 'dungeons', label: 'Zindanlar', small: 'Günlük', icon: 'dungeon' }, { id: 'events', label: 'Etkinlikler', small: 'Sefer, akın', icon: 'events' }],
+  openWin({ title: 'Kapı', displayTitle: () => ({ zones: 'Sefer', dungeons: 'Zindan', events: 'Etkinlikler' }[GV.tab] || 'Sefer'), scr: 'sefer', tab: GV.tab, tabs: [{ id: 'zones', label: 'Bölgeler', small: 'Sefer', icon: 'zones' }, { id: 'dungeons', label: 'Zindanlar', small: 'Günlük', icon: 'dungeon' }, { id: 'events', label: 'Etkinlikler', small: 'Sefer, akın', icon: 'events' }],
     render: renderGate, load: loadGate, onTab: t => { GV.tab = t; } });
 };
 async function loadGate(tab) {

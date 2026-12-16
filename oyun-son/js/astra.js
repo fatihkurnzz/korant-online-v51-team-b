@@ -15,6 +15,8 @@ function stilPaketi(paket, onek) {
     window.addEventListener('dd-r4-geri', () => { el.remove(); stil = null; }, {once:true});
   };
 }
+// NB6 ve Vahran aynı isteğe bağlı pakette. Eski anahtarlar da kullanılabilir.
+export const gecitYukle = stilPaketi('vahran', 'rota');
 export const formYukle = stilPaketi('form', 'form');
 export const zaferYukle = stilPaketi('sonuc', 'zafer');
 

@@ -1,3 +1,4 @@
+import { gecitYukle } from './astra.js';
 import { heroBust, bustFormat, rivalKey } from './astra.js';
 import { dressedFigure } from './kahraman-renk.js';
 import { r4Hazir, r4Url } from './rev04.js';
@@ -53,6 +54,7 @@ const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math
 const LG_COL = ['#b07a4a', '#c9d2dc', '#f2c24a', '#e0563c'];
 
 ACT.meydan = d => {
+  gecitYukle();
   if (locked('arena')) return toast(`Meydan: ${lockNote('arena')}`);
   MZ.tab = d?.tab || MZ.tab;
   openWin({ title: 'Meydan', scr: 'duello', tab: MZ.tab, onTab: t => { MZ.tab = t; },

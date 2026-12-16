@@ -1,6 +1,7 @@
 // FABLE nihai uygulama (09.12.2026): Savaş menüsü (1×4), Keşif, Sefer haritası, Hızlı Av ve HUD Avantajlar paneli.
 // Kural yok: bütün kararlar shared/kesif.js + kesifops.js'te (sunucu/yerel kip aynı kod); burası yalnız görünüm ve istek.
 // Görseller tembel iner: kit (img/v51k/kit.bin: 7 yüzey + ikon atlası) ilgili ekran ilk açılınca; panoramalar yalnız seçilen bölgede.
+import { gecitYukle } from './astra.js';
 import { S, now } from './api.js';
 import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, energyNow, xpGain, lootBox } from './ui-core.js';
 import { r4Hazir } from './rev04.js';
@@ -47,6 +48,7 @@ const tikBasla = () => { if (!tik) { sonDurum = durum(); tik = setInterval(tikle
 
 // ---------- Savaş menüsü: 1×4 (Sefer / Keşif / Zindan / Meydan) ----------
 ACT.savas = () => {
+  gecitYukle();
   clearToast();
   kitYukle(); tikBasla();
   const cz = locked('arena'), ka = kAktif(), kb = kBitti();

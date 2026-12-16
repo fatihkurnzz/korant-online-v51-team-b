@@ -201,3 +201,62 @@
   color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important
  }
 }
+
+/* NB6 — yalnız mekânlarda tam sahne. Keşif kendi halkının kampını kullanır. */
+@layer korant {
+ html.r4-astra.r4-vahran #game #modal>.box.route-select.k4sv {
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  min-width:100%!important;min-height:100%!important;position:absolute!important;inset:0!important;margin:0!important;padding:2.5vmin 4% 6vmin!important;border:0!important;border-radius:0!important;
+  background:#30271f var(--rota-nb6_s01) center/cover!important;box-shadow:none!important;
+  grid-template-rows:max(44px,11vmin) minmax(0,1fr)!important;gap:6vmin!important
+ }
+ html.r4-astra.r4-vahran #game #modal>.box.route-select.k4sv>h2 {
+  justify-self:start!important;width:max-content!important;padding:0 1em!important;
+  background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important
+ }
+ html.r4-astra.r4-vahran #game #modal>.box.route-select.k4sv>.mx {right:3%!important;top:2vmin!important}
+ html.r4-astra.r4-vahran #game #modal>.box.k4sv .k4-izgara {height:100%!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.55vw!important}
+ html.r4-astra.r4-vahran #game #modal>.box.k4sv .k4-sefer .k4-res {background:var(--rota-nb6_k01) center/cover!important}
+ html.r4-astra.r4-vahran #game #modal>.box.k4sv .k4-zindan .k4-res {background:var(--rota-nb6_k02) center/cover!important}
+ html.r4-astra.r4-vahran #game #modal>.box.k4sv .k4-meydan .k4-res {background:var(--rota-nb6_k03) center/cover!important}
+ html.r4-astra.r4-vahran #game #modal>.box.k4sv .k4-kart {border:1px solid #cda765!important;box-shadow:0 4px 12px #100904ad!important}
+ html.r4-astra.r4-vahran #game #modal>.box.k4sv .k4-res::after {background:linear-gradient(transparent 48%,#0e0905ee 94%)!important}
+ html.r4-astra.r4-vahran #game #modal>.box.k4sv .k4-bas b {font-size:clamp(15px,4vmin,32px)!important}
+ html.r4-astra.r4-vahran #game #win.full[data-scr=sefer]:has(.road-atlas,.zsec)>.frame,
+ html.r4-astra.r4-vahran #game #win.full[data-scr=duello]:not(.icm-kapali)>.frame:has(.arena-room) {
+  inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;translate:none!important;transform:none!important;
+  margin:0!important;background:#231b14 var(--nb6-view) center/cover!important
+ }
+ html.r4-astra.r4-vahran #game #win[data-scr=sefer]:has(.road-atlas) {--nb6-view:var(--rota-nb6_s02)}
+ html.r4-astra.r4-vahran #game #win[data-scr=sefer]:has(.zsec) {--nb6-view:var(--rota-nb6_s03)}
+ html.r4-astra.r4-vahran #game #win[data-scr=duello] {--nb6-view:var(--rota-nb6_s04)}
+ html.r4-astra.r4-vahran #game #win.full[data-scr=duello] #page .arena-room {background:transparent!important}
+ html.r4-astra.r4-vahran #game #win.full[data-scr=duello]:has(.arena-room) :is(.wbody,#page) {background:transparent!important}
+ html.r4-astra.r4-vahran #game #win[data-scr=sefer] .road-view {background:transparent!important;box-shadow:none!important;border-radius:0!important}
+ html.r4-astra.r4-vahran #game #win[data-scr=sefer] .road-view :is(.road-land,.road-trace,.road-keep) {display:none!important}
+ html.r4-astra.r4-vahran #game #win[data-scr=sefer] .road-view .road-pin {
+  left:1%!important;top:calc(var(--row)*25% + 1%)!important;transform:none!important;width:34%!important;height:23%!important
+ }
+ html.r4-vahran .road-z1 {--row:0}
+ html.r4-vahran .road-z2 {--row:1}
+ html.r4-vahran .road-z3 {--row:2}
+ html.r4-vahran .road-z4 {--row:3}
+
+ html.r4-astra.r4-vahran #game #modal:has(>.box.k4sv) {padding:0!important;overflow:hidden!important}
+ html.r4-astra.r4-vahran #game #win.full[data-scr=sefer] #page .zgrid.ztek>.zcard {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;gap:3vmin!important
+ }
+ html.r4-astra.r4-vahran #game #win.full[data-scr=sefer] #page .zgrid.ztek>.zcard>.zbody {
+  background:linear-gradient(#241a13ed,#110c09f7)!important;
+  border:1px solid #96724e!important;box-shadow:inset 0 0 0 2px #100c09!important;
+  padding:1.6vmin!important
+ }
+ html.r4-astra.r4-vahran #game #win.full[data-scr=sefer] #page .zgrid.ztek>.zcard>.zscene {
+  background:transparent!important;border:0!important;box-shadow:none!important
+ }
+ html.r4-astra.r4-vahran #game #win.full[data-scr=sefer] #page .zgrid.ztek .zscene>:is(svg,img.p31-zs) {display:none!important}
+ html.r4-astra.r4-vahran #game #win.full[data-scr=sefer] #page .zgrid.ztek .zscene .zname {background:#140e0bc9!important;padding:.4em!important}
+ html.r4-astra.r4-vahran #game #win.full[data-scr=duello]:has(.arena-room) .wbody {padding-top:clamp(6px,6vmin,62px)!important}
+}
