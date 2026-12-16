@@ -556,3 +556,21 @@
   html #game #modal>.diyar-notice .kl-notes textarea {height:calc(.154 * var(--lh))!important}
  }
 }
+
+@layer korant {
+ html #game #modal>.box.series-result {
+  display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;
+  background:var(--a-ui_halk_panel_center_tile_512) center/340px!important
+ }
+ html #game #modal>.series-result .series-tally,html #game #modal>.series-result .series-gains {
+  display:flex;flex-wrap:wrap;gap:.55em 1em;align-items:center;justify-content:center;
+  text-align:center;padding:.65em;color:#f2e3c0
+ }
+ html #game #modal>.series-result .series-tally {
+  background:#0c090880;border-block:1px solid #a2804d;color:#ffdc92
+ }
+ html #game #modal>.series-result .series-tally strong {color:#cce693;font-size:1.1em}
+ html #game #modal>.series-result .series-gains span {white-space:nowrap}
+ html #game #modal>.series-result>.mbtns {justify-content:center!important;padding:.4em!important;margin:0!important}
+ html #game #modal>.series-result .in {min-height:0!important;overflow:auto!important}
+}

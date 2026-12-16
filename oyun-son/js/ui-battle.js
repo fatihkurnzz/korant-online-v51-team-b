@@ -373,14 +373,35 @@ ACT.vsAuto = (_, button) => {
   button.textContent = VS.auto ? 'Oto ✓' : 'Oto';
 };
 ACT.vsCoef = () => showModal(`<h2>Saldırı Türleri</h2><div class="in" style="text-align:left">${vsCoefTable(vsLeft(), VS.waves)}</div>`, 'cxbox diyar-dialog diyar-coef');
-ACT.vsStart = () => startBattle(VS.args, VS.auto);
+ACT.vsStart = () => { if (!VS.sweeping) return startBattle(VS.args, VS.auto); };
 // Karakter ekranı (eşya, yetenek, nitelik); geri düğmesi bu ekrana döner
 ACT.vsForm = () => ACT.party({ back: 'vsReturn' });
 ACT.vsReturn = () => { if (VS) openWin({ title: VS.title, back: 'vsBack', scr: 'vs', render: renderVs }); else ACT.hub(); };
 ACT.sweep = async d => {
-  const lv = S.lvl, r = await run('battle.sweep', { stage: VS.args.stage, tier: VS.args.tier || 0, n: +d.n }); if (!r) return;
-  showModal(`<h2>Seri Savaş</h2><div class="in"><p><b>${r.runs} savaş · ${r.wins} zafer</b></p><p>${ri('xp')} ${xpGain(r.xp, lv)} · ${ri('akce')} +${fmt(r.akce)} akçe</p>${r.levels ? levelUpNote(lv, S.lvl) : ''}${r.bagFull ? '<p class="warn">Çanta doldu: kalan savaşlar yapılmadı.</p>' : ''}${lootBox(r.loot) || '<p class="mut">Eşya düşmedi.</p>'}<div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`, 'diyar-dialog diyar-sweep');
-  redraw();
+  const c = VS, view = cur(), count = Number(d.n);
+  if (!c?.sweep || c.sweeping || view?.scr !== 'vs' || ![5, 10].includes(count)) return;
+  const lv = S.lvl;
+  c.sweeping = true;
+  const buttons = document.querySelectorAll('#win [data-a=sweep], #win [data-a=vsStart]');
+  for (const button of buttons) button.disabled = true;
+  try {
+    const r = await run('battle.sweep', { stage: c.args.stage, tier: c.args.tier || 0, n: count });
+    if (!r || VS !== c || cur() !== view) return;
+    const reason = r.dailyCap ? 'Günlük sefer hakkın bitti.' : r.bagFull ? 'Çantan doldu.' :
+      r.runs < count ? 'Kalan savaşlar için enerjin yetmedi.' : '';
+    showModal(`<h2>Seri Savaş</h2><div class="in">
+      <div class="series-tally"><b>${esc(c.title)}</b><strong>${r.wins} zafer · ${r.runs - r.wins} yenilgi</strong>
+        <span>${r.runs}/${count} savaş</span></div>
+      ${reason ? `<p class="warn">${reason}</p>` : ''}
+      <div class="series-gains"><span>${ri('xp')} ${xpGain(r.xp, lv)}</span><span>${ri('akce')} +${fmt(r.akce)} akçe</span>
+        <span>${ri('energy')} Kalan enerji ${fmt(energyNow().e)}</span></div>
+      ${r.levels ? levelUpNote(lv, S.lvl) : ''}
+      ${lootBox(r.loot) || '<p class="mut">Bu seride eşya düşmedi.</p>'}
+    </div><div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div>`, 'diyar-dialog diyar-sweep series-result');
+  } finally {
+    c.sweeping = false;
+    if (VS === c && cur() === view) redraw();
+  }
 };
 
 function openStageVs(id, tier = 0) {
