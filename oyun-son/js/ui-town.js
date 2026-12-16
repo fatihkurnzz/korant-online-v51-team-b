@@ -25,7 +25,7 @@ import { invGrid, itemCard, selectInventoryCell, syncInventoryChecks } from './u
 import { anvilUp, resetUp } from './ui-esya.js';
 import { mineScene, p23MineCollect, p23MineFly } from './ui-sahne.js';
 import { icmMaden } from './ic-mekan.js';
-import { questBoard } from './ui-gorev.js'; // Maden ve Kader Çarkı sahneleri // Örs'ün "Bas" sayfası ve Ansiklopedi orada
+import { questBoard, collectQuestReward } from './ui-gorev.js'; // Maden ve Kader Çarkı sahneleri // Örs'ün "Bas" sayfası ve Ansiklopedi orada
 import { taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js';
 import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, WHEEL_FREE, freeSpinLeft, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
@@ -880,11 +880,11 @@ const QUEST_GO = {
   kesif: () => ACT.kesif(),
 };
 ACT.questGo = d => QUEST_GO[d.id]?.();
-ACT.gift = async () => { const r = await doAct('daily.gift'); if (r) lootToast(r.loot); };
-ACT.questClaim = async d => { const r = await doAct('quest.claim', { id: d.id }); if (r) lootToast(r.loot); };
+ACT.gift = async (d, button) => { const r = await collectQuestReward('daily.gift', undefined, button); if (r) lootToast(r.loot); };
+ACT.questClaim = async (d, button) => { const r = await collectQuestReward('quest.claim', d.id, button); if (r) lootToast(r.loot); };
 // Toplu ödül: Hızlı Av tokeni aynı bildirimde yazılır ("+ 15 Yakut, 1× Hızlı Av Tokeni"); tavandaysa ödülün ardından ayrıca söylenir.
-ACT.questBonus = async () => {
-  const r = await doAct('quest.bonus'); if (!r) return;
+ACT.questBonus = async (d, button) => {
+  const r = await collectQuestReward('quest.bonus', undefined, button); if (!r) return;
   toast('+ ' + [...(r.loot || []).map(dropText), ...(r.avTok ? [`${r.avTok}× Hızlı Av Tokeni`] : [])].join(', '));
   if (r.avTokCap) setTimeout(() => toast(`Hızlı Av Tokeni tavanda (${HIZLI_AV_JETON.tavan}): yenisi verilmedi.`), 1700);
 };

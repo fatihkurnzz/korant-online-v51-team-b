@@ -1,7 +1,7 @@
 // Görev panosu: Günlük, Haftalık ve Aylık görevlerin ortak görünümü (ui-town.js dailyQuestsHtml, ui-kalicilik.js).
 // Sayılar ve eşikler görev tablosundan gelir. Rozet ve sandık yalnız görünümü değiştirir.
 // Kural hesaplamaz; ilerleme ve ödüller çağıranın verdiği tablolardan okunur. Stiller css/gorevler.css.
-import { lootChip, esc } from './ui-core.js';
+import { lootChip, esc, cur, doAct } from './ui-core.js';
 
 // Halk kiti hazır değilken de sandığın durumu ve yazısı okunur.
 const chest = open => `<span class="period-art${open ? ' opened' : ''}" aria-hidden="true"></span>`;
@@ -20,7 +20,7 @@ export function questBoard(o) {
   const ready = total > 0 && o.allDone && !o.allGot;
   const card = q => {
     const n = o.prog(q), ok = o.done(q.id), can = n >= q.need && !ok, st = ok ? 'done' : can ? 'ready' : '';
-    return `<div class="period-row ${st}" data-quest="${esc(q.id)}" role="group" aria-label="${esc(q.name)}">
+    return `<div class="period-row ${st}" data-quest="${esc(q.id)}" role="group" aria-label="${esc(q.name)}${ok ? ' · Alındı' : ''}">
       <span class="period-count" style="--filled:${progress(n,q.need)}%" role="progressbar" aria-label="${esc(q.name)}" aria-valuemin="0" aria-valuemax="${q.need}" aria-valuenow="${Math.min(q.need,Math.max(0,n))}">${n}/${q.need}</span>
       <div class="period-label"><b>${esc(q.name)}</b>${o.exempt?.(q) ? '<small class="mut">Bu dönem bonusu için gerekli değil</small>' : ''}</div>
       <div class="period-reward">${lootChip(q.reward)}</div>
@@ -36,4 +36,33 @@ export function questBoard(o) {
       <button class="period-chest" aria-label="${esc(o.bonusName)} · ${finished}/${total}${ready ? ' · Sandığı aç' : o.allGot ? ' · Alındı' : ''}" data-a="${o.bonusAct}" ${ready ? '' : 'disabled'} title="${esc(o.bonusName)}">
         ${chest(o.allGot)}${o.allGot ? 'Alındı' : ready ? 'Sandığı aç' : `${finished}/${total}`}</button>
     </div></div>`;
+}
+
+// Aynı ödül beklerken ikinci istek gönderme. Başka sekmeye geçilirse odağı geri çekme.
+const pendingRewards = new Set();
+export async function collectQuestReward(type, id, button) {
+  const key = JSON.stringify([type, id]);
+  if (pendingRewards.has(key)) return;
+  const view = cur(), tab = view?.tab;
+  const row = button?.closest('.period-row, .period-summary');
+  const keep = row && button.matches(':focus-visible');
+  const current = row?.hasAttribute('aria-current');
+  pendingRewards.add(key);
+  button?.setAttribute('aria-busy', 'true');
+  try {
+    const result = await doAct(type, id == null ? undefined : { id });
+    if (result && row && view === cur() && tab === view?.tab) {
+      const next = row.matches('.period-summary') ? document.querySelector('#page .period-summary')
+        : [...document.querySelectorAll('#page .period-row')].find(el => el.dataset.quest === row.dataset.quest);
+      if (current) next?.setAttribute('aria-current', 'true');
+      if (next && keep && document.activeElement === document.body) {
+        next.tabIndex = -1;
+        next.focus({ preventScroll: true });
+      }
+    }
+    return result;
+  } finally {
+    button?.removeAttribute('aria-busy');
+    pendingRewards.delete(key);
+  }
 }

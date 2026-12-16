@@ -18,7 +18,7 @@ const temelSeviyeler = () => { const L = baseActives(clsOf(S)).map(x => x.lvl); 
 import { S, act, now, devUI, onState } from './api.js';
 import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWin, redraw, cur, closeWin, heroImg, mobImg, ico, lootChip, lootToast, lootKind, dropText, med, loading, clockText, achTag, hooks, locked } from './ui-core.js';
 import { dailyQuestsHtml } from './ui-town.js';
-import { questBoard } from './ui-gorev.js';
+import { questBoard, collectQuestReward } from './ui-gorev.js';
 import './ui-hub.js'; // sıra: Profil penceresi (ACT.profile) bu modülden önce tanımlanmış olmalı
 import { view, onView } from './orient.js';
 import { BT, TUTLOCK, OTO } from './combat.js';
@@ -352,10 +352,10 @@ function monthlyHtml() {
   return questBoard({ list: MONTHLY, prog: q => monthlyProgress(S, q), done: id => !!done[id], claim: 'monthlyClaim', go: 'questGo', noGo: q => q.id === 'daily', icon: q => QUEST_ICON[q.id] || 'quest',
     exempt: q => periodExempt(S, 'monthly', q), allDone: periodBonusReady(S, 'monthly'), allGot: !!done.all, bonusAct: 'monthlyBonus', bonus: MONTHLY_ALL, bonusName: 'Bu dönem gerekli görevleri bitir', timer: `Ayın 1'i · ${untilText(nextMonthAt(now(), S) - now())}` });
 }
-ACT.monthlyClaim = async d => { const r = await run('monthly.claim', { id: d.id }); if (r) { lootToast(r.loot); redraw(); } };
-ACT.monthlyBonus = async () => { const r = await run('monthly.bonus'); if (r) { lootToast(r.loot); redraw(); } };
-ACT.weeklyClaim = async d => { const r = await run('weekly.claim', { id: d.id }); if (r) { lootToast(r.loot); redraw(); } };
-ACT.weeklyBonus = async () => { const r = await run('weekly.bonus'); if (r) { lootToast(r.loot); redraw(); } };
+ACT.monthlyClaim = async (d, button) => { const r = await collectQuestReward('monthly.claim', d.id, button); if (r) lootToast(r.loot); };
+ACT.monthlyBonus = async (d, button) => { const r = await collectQuestReward('monthly.bonus', undefined, button); if (r) lootToast(r.loot); };
+ACT.weeklyClaim = async (d, button) => { const r = await collectQuestReward('weekly.claim', d.id, button); if (r) lootToast(r.loot); };
+ACT.weeklyBonus = async (d, button) => { const r = await collectQuestReward('weekly.bonus', undefined, button); if (r) lootToast(r.loot); };
 
 // ---------- Başarımlar ve unvanlar ----------
 const AC = { cat: 'all' };

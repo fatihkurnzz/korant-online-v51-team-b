@@ -252,3 +252,21 @@
   background:var(--r-nb3_empty_quest) center/contain no-repeat
  }
 }
+@layer astra {
+ #game #win.full #page .period-board :is(.period-row,.period-summary):focus-visible {
+  outline:2px solid #ffe2a1;outline-offset:-3px
+ }
+ #game #win.full #page .period-row.ready .period-action button {
+  background:linear-gradient(#1b7040c2,#0b492bbd),#1a583b var(--r-buton_ikincil_v9_9slice,none) center/100% 100% no-repeat!important;
+  color:#eeffea!important;text-shadow:0 1px 2px #05190a
+ }
+ #game #win.full #page .period-board .period-row.done {
+  background:linear-gradient(100deg,#184032aa,#13282070),var(--a-kart) var(--a-derin);
+  box-shadow:inset 3px 0 #72ad86
+ }
+ #game #win.full #page .period-got {display:inline-flex;align-items:center;gap:.35em;font-weight:700}
+ #game #win.full #page .period-got::before {
+  content:"";width:.68em;height:.34em;transform:rotate(-45deg);border:solid #9ada99;border-width:0 0 2px 2px;margin-bottom:.18em
+ }
+ #game #win.full #page .period-board button[aria-busy=true] {filter:saturate(.5);cursor:progress}
+}
