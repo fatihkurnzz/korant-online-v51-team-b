@@ -195,7 +195,7 @@ function renderOtag(tab) {
   const page = tab === 'treasury' ? treasuryHtml(D) : tab === 'grant' ? grantHtml(D) : rulerHtml(D.v);
   return `<section class="court" data-chapter="${esc(tab)}">${page}</section>`;
 }
-const ledgerRows = list => (list.length ? `<div class="board led">${list.map(e => `<div><span>${ago(e.at)}</span><b>${esc(e.toName)}</b><span>${ri('akce')} <b>${fmt(e.n)}</b> · ${esc(e.byName)}</span></div>`).join('')}</div>` : '<p class="mut">Henüz ulufe verilmedi.</p>');
+const ledgerRows = list => (list.length ? `<div class="board led">${list.map(e => `<div><span>${ago(e.at)}</span><b>${esc(e.toName)}</b><span>${ri('akce')} <b>${fmt(e.n)}</b> · ${esc(e.byName)}</span></div>`).join('')}</div>` : '<p class="tre-empty">Henüz ulufe verilmedi.</p>');
 
 // P23 K7: GPT A6 tahtı (halka göre). Görseller js/p23-taht-png.js'ten tembel inip kök öğeye --p23-taht-<halk>(-golge) olarak yazılır (html.p23-tahtli).
 const p23On = () => document.documentElement.classList.contains('p23');
@@ -271,17 +271,8 @@ function treasuryHtml(D) {
       <b>Nasıl dağıtılır?</b> Yalnızca ${KINGDOM.title} dağıtır: tek ulufe o anki hazinenin binde ${GRANT.perGrantPm}'ünü, haftalık toplam hafta başındaki hazinenin %${GRANT.weeklyPct}'sini, bir oyuncunun haftalık payı %${GRANT.recipientPct}'ini geçemez.</div>
     <h3>Ulufe defteri <span class="mut">· ırkın bütün üyelerine açık, son ${GRANT.ledger} kayıt</span></h3>${D.led ? ledgerRows(D.led.list) : loading}`;
 }
-function grantHtml(D) {
-  const v = D.v, T = v.treasury;
-  const rules = `<div class="hint"><b>${GRANT.name} kuralları:</b> alıcı aynı ırktan, en az ${GRANT.minLvl}. seviye ve ${GRANT.minAgeDays} günlük başka bir hesap olmalı; en az ${fmt(GRANT.min)} akçe verilir. İki ulufe arasında ${Math.round(GRANT.gapMs / 1000)} saniye, aynı alıcıya ${Math.round(GRANT.recipientGapMs / HOUR)} saat beklenir. Her ulufe deftere yazılır ve ırk sohbetine sabitlenir.</div>`;
-  if (!v.isRuler) return `<div class="hint"><b>Ulufeyi yalnızca ${KINGDOM.title} dağıtır.</b> ${v.ruler ? `Bu haftanın ${KINGDOM.title}ı: <b>${esc(v.ruler.name)}</b>.` : 'Bu hafta taht boş.'} Dağıtılan her akçeyi Hazine sekmesindeki defterde görebilirsin.</div>${rules}
-    <h3>Son ulufeler</h3>${ledgerRows(v.ledger)}`;
-  const t = now(), wait = v.decree.nextAt > t, canDecree = v.decree.left > 0 && !wait;
-  const rost = D.ros ? (D.ros.list.length ? D.ros.list.map(x => {
-    const room = Math.max(0, Math.min(T.grantMax, D.ros.cap - x.got)), cool = x.waitUntil > t, ok = x.ok && !cool && room >= GRANT.min;
-    return `<div class="row">${faceImg({ av: x.av, faction: v.faction }, 'sm')}<div class="grow"><b>${esc(x.name)}</b> <span class="mut">Sv. ${x.lvl} · ${ago(x.at)}</span><br><span class="mut">Bu hafta aldığı: ${fmt(x.got)} / ${fmt(D.ros.cap)}${!x.ok ? ` · seviyesi düşük (en az ${GRANT.minLvl})` : cool ? ` · ${left(x.waitUntil - t)} sonra yeniden` : ''}</span></div>
-      <button class="btn sm green" data-a="rGrant" data-id="${esc(x.id)}" data-name="${esc(x.name)}" data-max="${room}" ${ok ? '' : 'disabled'}>Ulufe ver</button></div>`;
-  }).join('') : '<p class="mut">Son günlerde görülen başka ırkdaş yok. Oyuncu kartından da ulufe verebilirsin.</p>') : loading;
+function grantSummary(v) {
+  const T = v.treasury;
   return `<section class="tre-purse tre-grants">
     ${treasuryBalance(v)}
     <div class="tre-book">
@@ -291,7 +282,22 @@ function grantHtml(D) {
         <div><dt>Alıcı başına haftalık</dt><dd>${fmt(T.recipientCap)}</dd></div>
       </dl>
     </div>
-  </section>
+  </section>`;
+}
+
+function grantHtml(D) {
+  const v = D.v, T = v.treasury;
+  const rules = `<div class="hint"><b>${GRANT.name} kuralları:</b> alıcı aynı ırktan, en az ${GRANT.minLvl}. seviye ve ${GRANT.minAgeDays} günlük başka bir hesap olmalı; en az ${fmt(GRANT.min)} akçe verilir. İki ulufe arasında ${Math.round(GRANT.gapMs / 1000)} saniye, aynı alıcıya ${Math.round(GRANT.recipientGapMs / HOUR)} saat beklenir. Her ulufe deftere yazılır ve ırk sohbetine sabitlenir.</div>`;
+  if (!v.isRuler) return `<div class="hint"><b>Ulufeyi yalnızca ${KINGDOM.title} dağıtır.</b> ${v.ruler ? `Bu haftanın ${KINGDOM.title}ı: <b>${esc(v.ruler.name)}</b>.` : 'Bu hafta taht boş.'} Dağıtılan her akçeyi Hazine sekmesindeki defterde görebilirsin.</div>${rules}
+    ${grantSummary(v)}
+    <h3>Son ulufeler</h3>${ledgerRows(v.ledger)}`;
+  const t = now(), wait = v.decree.nextAt > t, canDecree = v.decree.left > 0 && !wait;
+  const rost = D.ros ? (D.ros.list.length ? D.ros.list.map(x => {
+    const room = Math.max(0, Math.min(T.grantMax, D.ros.cap - x.got)), cool = x.waitUntil > t, ok = x.ok && !cool && room >= GRANT.min;
+    return `<div class="row">${faceImg({ av: x.av, faction: v.faction }, 'sm')}<div class="grow"><b>${esc(x.name)}</b> <span class="mut">Sv. ${x.lvl} · ${ago(x.at)}</span><br><span class="mut">Bu hafta aldığı: ${fmt(x.got)} / ${fmt(D.ros.cap)}${!x.ok ? ` · seviyesi düşük (en az ${GRANT.minLvl})` : cool ? ` · ${left(x.waitUntil - t)} sonra yeniden` : ''}</span></div>
+      <button class="btn sm green" data-a="rGrant" data-id="${esc(x.id)}" data-name="${esc(x.name)}" data-max="${room}" ${ok ? '' : 'disabled'}>Ulufe ver</button></div>`;
+  }).join('') : '<p class="mut">Son günlerde görülen başka ırkdaş yok. Oyuncu kartından da ulufe verebilirsin.</p>') : loading;
+  return `${grantSummary(v)}
     <div class="fer-scroll" style="--fc:${FACTIONS[v.faction]?.color || '#9a3412'}"><div class="fer-rod"></div>
       <div class="fer-sheet"><div class="fer-head"><span class="fer-sign"></span><b>${DECREE.name}</b><span class="fer-sign"></span></div>
         <p class="fer-sub">Irk sohbetinin üstüne sabitlenir; bütün ırkdaşların görür.</p>

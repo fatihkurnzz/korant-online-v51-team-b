@@ -158,10 +158,18 @@ ACT.tkEnter = async () => {
   const fresh = !S.tut?.end && !(S.stats?.battles > 0); // yeni karakter: fragman, sonra başkent
   const go = () => {
     showHub();
-    if (hooks.ormanOn?.()) return; // İlk karşılamayı ormanda Yashka yapar.
+    if (hooks.ormanOn?.() || (S.tut && !S.tut.end)) return; // Karşılama görevini aktif rehber üstlenir.
     const msg = `Hoş geldin ${S.name}. ${capitalOf(S.faction)} seni bekliyor.`;
     let n = 0;
-    const tw = () => (document.querySelector('.dlg, #modal:not([hidden]) .dlgbox') && n++ < 40 ? setTimeout(tw, 750) : toast(msg));
+    const character = S.char?.id;
+    const tw = () => {
+      if (!S || S.char?.id !== character || box || (S.tut && !S.tut.end)) return;
+      if (document.querySelector('.dlg, #modal:not([hidden]) .dlgbox')) {
+        if (++n < 40) setTimeout(tw, 750);
+        return;
+      }
+      toast(msg);
+    };
     setTimeout(tw, 300);
   }; // P33 (bulgu A5): öğretici/NPC diyaloğu açıkken karşılama yazısı onun üstüne binmez, kapanınca gelir
   if (fresh) playFragman(go); else go();
