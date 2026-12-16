@@ -294,7 +294,7 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
         <div><b>${meName}</b><span>${meSub}</span></div>
       </div>
       <h3>Savaş koşulları</h3>${(c.rules || []).map(t=>`<p>${t}</p>`).join('')}
-      ${c.desc ? `<p>${c.desc}</p>` : ''}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
+      ${c.desc ? `<p>${c.desc}</p>` : ''}${c.extra || ''}${vsCoefs(left, c.waves, true)}</section>
     <section aria-label="Dalgalar" tabindex="0"><h3>Dalgalar</h3>${c.waves.map(waveCard).join('')}${gnm}</section>
   </div>`;
   return `<div class="stage-brief${rescue ? ' rescue-brief' : ''}">${vsBg(c)}
@@ -376,7 +376,7 @@ ACT.vsAuto = (_, button) => {
   button.setAttribute('aria-pressed', String(VS.auto));
   button.textContent = VS.auto ? 'Oto ✓' : 'Oto';
 };
-ACT.vsCoef = () => showModal(`<h2>Saldırı Türleri</h2><div class="in" style="text-align:left">${vsCoefTable(vsLeft(), VS.waves)}</div>`, 'cxbox diyar-dialog diyar-coef');
+ACT.vsCoef = () => showModal(`<h2>Saldırı Türleri</h2><div class="in" style="text-align:left">${vsCoefTable(vsLeft(), VS.waves)}</div>`, 'diyar-dialog diyar-coef');
 ACT.vsStart = () => { if (!VS.sweeping) return startBattle(VS.args, VS.auto); };
 // Karakter ekranı (eşya, yetenek, nitelik); geri düğmesi bu ekrana döner
 ACT.vsForm = () => ACT.party({ back: 'vsReturn' });
@@ -486,7 +486,7 @@ function waveBriefing(c, left, can, gnm, meName, pw) {
     : `<span>4 saatte bir · 1 saat açık</span><span>${raidCost(c.akin)}</span>`;
   const detail = c.details && `<div class="duel-facts">
     <section><h3>${meName} · Güç ${fmt(pw)}</h3>${vsStat(left[0], pw)}
-      ${c.rules.map(t => `<p>${t}</p>`).join('')}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
+      ${c.rules.map(t => `<p>${t}</p>`).join('')}${c.extra || ''}${vsCoefs(left, c.waves, true)}</section>
     <section><h3>Dalgalar</h3>${hunt ? avciDetails(c) : `<p>${c.unknown}</p>`}${gnm}</section></div>`;
   return `<div class="stage-brief wave-brief ${hunt ? 'hunt-brief' : 'score-brief'}">
     <header class="duel-top"><button data-a="vsBack">‹ Geri</button><h2>${caption}</h2>

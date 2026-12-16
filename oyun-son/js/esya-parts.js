@@ -37,22 +37,23 @@ const byKey = (a, b) => RES_KEYS.indexOf(a) - RES_KEYS.indexOf(b);
 const kindsOf = units => { const s = new Set(); for (const u of units) { const a = attackKinds(u); if (a.wt) s.add(a.wt); a.el.forEach(e => s.add(e)); } return [...s].sort(byKey); };
 const tone = k => (ELEMENTS[k] ? 'el ' + k : '');
 // Hesap: düşmanın saldırı türlerine karşı partinin katsayıları (def), partinin saldırı türlerine karşı düşmanın en yüksek
-// direnci (foe), partinin savunma delmesi (pens). Gösterilecek hiçbir katsayı yoksa null.
+// direnci (foe), partinin savunma delmesi (pens). Katsayı olmasa bile ayrıntı tablosu saldırı türlerini gösterir.
 function vsData(left, waves) {
-  if (!waves || !left.length) return null;
+  if (!waves?.length || !left.length) return null;
   const foes = waves.flat();
   const def = kindsOf(foes).map(k => ({ k, v: left.map(h => h.res?.[k] || 0) }));
   const foe = kindsOf(left).map(k => ({ k, v: Math.max(0, ...foes.map(u => u.res?.[k] || 0)) }));
   const pens = left.map(h => h.pen || 0);
-  if (!def.some(d => Math.max(...d.v) > 0) && !foe.some(d => d.v > 0) && Math.max(...pens) <= 0) return null;
-  return { foes, def, foe, pens };
+  const active = def.some(d => d.v.some(v => v > 0)) || foe.some(d => d.v > 0) || pens.some(v => v > 0);
+  return { foes, def, foe, pens, active };
 }
 // VS ekranının ortasındaki kısa özet (en çok MAX çip; tamamı dokununca açılan tabloda). left: oyuncunun birimleri ·
 // waves: düşman dalgaları (bilinmiyorsa null). Gösterilecek bir katsayı yoksa boş döner.
 const MAX = 3;
-export function vsCoefs(left, waves) {
+export function vsCoefs(left, waves, details = false) {
   const D = vsData(left, waves);
   if (!D) return '';
+  if (!D.active) return details ? '<button type="button" class="btn coef-link" data-a="vsCoef">Saldırı türleri ›</button>' : '';
   const chip = (k, txt, t) => `<span class="vc ${tone(k)} ${t}"><i>${coefName(k)}</i>${txt}</span>`, more = n => (n > 0 ? `<span class="vc more">+${n}</span>` : '');
   const def = [...D.def].sort((a, b) => Math.max(...b.v) - Math.max(...a.v)), foe = D.foe.filter(d => d.v > 0).sort((a, b) => b.v - a.v), pen = Math.max(...D.pens) > 0;
   return `<button class="vcoef" data-a="vsCoef" title="Saldırı türleri ve katsayılar">
@@ -66,13 +67,13 @@ export function vsCoefTable(left, waves) {
   if (!D) return '<p class="mut">Bu savaşta devreye giren bir katsayı yok.</p>';
   const cell = v => (v > 0 ? `<td class="on">${fmtPct(v)}</td>` : '<td>—</td>'), tag = k => `<span class="vc ${tone(k)}"><i>${coefName(k)}</i></span>`;
   const sum = h => D.def.length ? Math.max(...D.def.filter(d => !ELEMENTS[d.k]).map(d => h.res?.[d.k] || 0), 0) + Math.max(...D.def.filter(d => ELEMENTS[d.k]).map(d => h.res?.[d.k] || 0), 0) : 0;
-  return `<p class="sec"><b>Düşmanın saldırıları</b> <span class="mut">senin savunman</span></p>
-    <table class="cft"><tr><th>Saldırı türü</th>${left.map(h => `<th>${h.name}</th>`).join('')}</tr>
+  return `${D.active ? '' : '<p class="mut">Bu savaşta etkin direnç veya savunma delme yok.</p>'}<p class="sec"><b>Düşmanın saldırıları</b> <span class="mut">senin savunman</span></p>
+    <table class="cft"><tr><th>Saldırı türü</th>${left.map(h => `<th>${escH(h.name)}</th>`).join('')}</tr>
     ${D.def.map(d => `<tr><th>${tag(d.k)}</th>${d.v.map(cell).join('')}</tr>`).join('')}</table>
     <p class="sec"><b>Senin saldırıların</b> <span class="mut">düşmanın direnci</span></p>
     <table class="cft"><tr><th>Kahraman</th><th>Saldırı türü</th><th>Savunma delme</th><th>Düşman direnci</th></tr>
     ${left.map(h => { const a = attackKinds(h), ks = [a.wt, ...a.el].filter(Boolean), rs = ks.map(k => [k, Math.max(0, ...D.foes.map(u => u.res?.[k] || 0))]).filter(x => x[1] > 0);
-      return `<tr><th>${h.name}</th><td class="l">${ks.map(tag).join(' ')}</td>${cell(h.pen || 0)}<td class="l ${rs.length ? 'bad' : ''}">${rs.map(([k, v]) => `${coefName(k)} ${fmtPct(v)}`).join(', ') || '—'}</td></tr>`; }).join('')}</table>
+      return `<tr><th>${escH(h.name)}</th><td class="l">${ks.map(tag).join(' ')}</td>${cell(h.pen || 0)}<td class="l ${rs.length ? 'bad' : ''}">${rs.map(([k, v]) => `${coefName(k)} ${fmtPct(v)}`).join(', ') || '—'}</td></tr>`; }).join('')}</table>
     <p class="mut">Silah türüne karşı savunma ile element direnci toplanır; toplam azaltma en çok ${fmtPct(COEF.resCap)} olur${left.some(h => sum(h) > COEF.resCap) ? ' (bu savaşta sınıra ulaşan kahramanın var)' : ''}. Savunma delme hedefin savunmasının o kadarını yok sayar (en çok ${fmtPct(COEF.penCap)}).</p>`;
 }
 
