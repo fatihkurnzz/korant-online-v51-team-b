@@ -139,10 +139,10 @@ function feudPage() {
   const left = ticketsLeft();
   const rows = D.feud.map(f => `<div class="revenge-row ${f.ok ? 'ok' : ''}" style="--fc:${FACTIONS[f.faction]?.color || '#999'}">
       <span class="fd-ic">${f.ok ? ri('trophy') : ri('sword')}</span>
-      <div class="grow"><b>${tName(f.name, f.ti, f.rk)}</b><small>${f.src === 'def' ? 'Savunmanı düşürdü' : 'Seni meydanda yendi'}${f.n > 1 ? ` · ${f.n} kez` : ''} · ${ago(f.at)}${f.lvl ? ` · Sv. ${f.lvl}` : ''}${f.rating != null ? ` · ${f.rating} puan` : ''}</small></div>
+      <div class="grow"><b>${tName(f.name, f.ti, f.rk)}</b><small>${f.src === 'def' ? 'Savunmanı düşürdü' : 'Seni Meydan’da yendi'}${f.n > 1 ? ` · ${f.n} kez` : ''} · ${ago(f.at)}${f.lvl ? ` · Sv. ${f.lvl}` : ''}${f.rating != null ? ` · ${f.rating} puan` : ''}</small></div>
       ${f.ok ? '<span class="chip yw">Öç alındı</span>' : ''}
       <button class="arena-btn" data-a="feudGo" data-id="${esc(f.id)}" ${!f.gone && left > 0 && !cur().pending ? '' : 'disabled'}>${f.gone ? 'Kaydı yok' : 'Rövanş'}</button></div>`).join('');
-  return `<div class="revenge-head">${ri('sword')}<div><b>Kan Davası</b><small>${D.feud.length ? 'Son ' + D.feud.length + ' rakip. ' : ''}Her rövanş bir Meydan hakkı kullanır.</small></div><b class="mz-tkn">${left} hak</b></div>
+  return `<div class="revenge-head">${ri('sword')}<div><b>Kan Davası</b><small>${D.feud.length ? 'Son ' + D.feud.length + ' rakip. ' : ''}Her rövanş bir Meydan hakkı kullanır.</small></div><b class="mz-tkn">${left}/${ticketsMax()} Hak</b></div>
     <div class="revenge-list">${rows || `<div class="revenge-empty">
       ${leagueCrest(leagueIndex(S.arena.rating))}
       <div><h3>Rövanş bekleyen rakip yok</h3><p>Seni Meydan’da yenen veya savunmanı aşan oyuncular burada görünür.</p></div>

@@ -167,6 +167,10 @@
 }
 
 @layer korant {
+ #game #win.full[data-scr=duello] .guard-actions .arena-btn {min-width:31%;font-weight:700}
+ #game #win.full[data-scr=duello] .guard-actions .arena-btn:first-child {
+  color:#fff5da;background:linear-gradient(#46200988,#351405af),var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat
+ }
  #game #win.full[data-scr=duello] .revenge-head .mz-tkn {margin-inline-start:auto;white-space:nowrap}
  #game #win.full[data-scr=duello] .revenge-empty {
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1em;
