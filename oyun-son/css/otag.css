@@ -244,6 +244,13 @@
   border:1px solid #966f3c;
   border-image:var(--ko-dialog-frame) / 7px 10px stretch
  }
+ html #game #modal>.diyar-dialog.court-confirm:not(:has(#gamt)) .court-recipient {
+  padding-inline-start:5.6em;border:1px solid #966f3c;
+  border-image:var(--ko-dialog-frame) / 7px 10px stretch;
+  background:var(--regalia) .85em center/3.7em auto no-repeat,var(--ko-dialog)
+ }
+ html[data-faction=sancak] #game .court-confirm {--regalia:url(../img/ortak/E-D08.png)}
+ html[data-faction=ocak] #game .court-confirm {--regalia:url(../img/ortak/K-D08.png)}
  html #game #modal>.court-confirm .court-amount input {
   font-variant-numeric:tabular-nums
  }

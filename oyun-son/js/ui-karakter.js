@@ -168,7 +168,7 @@ ACT.tkEnter = async () => {
         if (++n < 40) setTimeout(tw, 750);
         return;
       }
-      toast(msg);
+      toast(msg, true);
     };
     setTimeout(tw, 300);
   }; // P33 (bulgu A5): öğretici/NPC diyaloğu açıkken karşılama yazısı onun üstüne binmez, kapanınca gelir

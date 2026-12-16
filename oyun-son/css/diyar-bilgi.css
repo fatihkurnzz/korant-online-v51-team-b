@@ -336,7 +336,7 @@
   border:1px solid #966f3c;border-left:4px solid #dcac5e;border-radius:3px;
   text-align:left;overflow-wrap:anywhere
  }
- html #game #modal>.court-confirm .court-recipient strong {font:700 1.38em/1.15 Georgia,serif;color:#ffe4aa}
+ html #game #modal>.court-confirm .court-recipient strong {font:700 1.38em/1.24 var(--ko-font);color:#ffe4aa}
  html #game #modal>.court-confirm :is(.court-recipient,.court-amount) small {
   display:block;font:500 max(11px,.92em)/1.25 "K11 Sans",Arial,sans-serif!important;color:#edd0a0!important
  }
@@ -362,7 +362,19 @@
  html #game #modal>.diyar-dialog:is(.pv-bag,.diyar-confirm)>.mbtns>.btn {
   flex:1;min-width:0!important;overflow-wrap:anywhere
  }
- html #game #modal>.diyar-dialog.pv-bag>.in {text-align:center}
+ html #game #modal>.diyar-dialog.pv-bag>.in {
+  text-align:center;text-wrap:pretty;font:500 clamp(12px,3.25vmin,24px)/1.38 var(--ko-body)
+ }
+ html #game #modal>.diyar-dialog.pv-bag>.in>p:first-child {
+  display:flex;align-items:center;justify-content:center;gap:.75em;
+  padding:.28em .7em;margin-block:0 .6em;
+  background:var(--ko-dialog);border-image:var(--ko-dialog-frame) / 7px 10px stretch;
+  color:#ffe1a2;font:700 1.12em/1.26 var(--ko-font)
+ }
+ html #game #modal>.diyar-dialog.pv-bag>.in>p:first-child::before {
+  content:"";flex:none;width:2.6em;height:2.6em;
+  background:var(--a-simge-canta_256) center/contain no-repeat
+ }
  html #game #modal>.diyar-dialog.pv-bag .bag-listing {
   min-height:44px;padding:0 1em;color:#ffe4a3;font:600 1em/1.3 var(--ko-body,"K11 Sans",Arial,sans-serif);
   background:transparent;border:0;border-bottom:1px solid #a67e43;display:inline-flex;align-items:center;gap:.5em
@@ -756,5 +768,33 @@
   html #game #modal>.diyar-portraits .av-panel:has(.avopt:only-child) .mut {
    margin:0!important;text-wrap:pretty;overflow-wrap:anywhere
   }
+ }
+}
+
+@layer korant {
+ /* Uzun başlıklarda süs, metin ile kapatma düğmesi arasında kalır. */
+ html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm) {
+  --ko-top:var(--ko-corner) right 55px center / auto 55% no-repeat,
+           var(--h-u01) center/100% 100% no-repeat,#120f0e;
+  --action-face:url(../img/ortak/E-A01.png);
+  --action-down:url(../img/ortak/E-A02.png);
+  --cancel-face:url(../img/ortak/E-A03.png);
+  --cancel-down:url(../img/ortak/E-A04.png)
+ }
+ html.r4-astra[data-faction=ocak] #game #modal>.box:is(.pv-bag,.court-confirm) {
+  --action-face:url(../img/ortak/K-A01.png);
+  --action-down:url(../img/ortak/K-A02.png);
+  --cancel-face:url(../img/ortak/K-A03.png);
+  --cancel-down:url(../img/ortak/K-A04.png)
+ }
+ html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm)>.mbtns>button.btn[data-a] {
+  background:none!important;box-shadow:none!important;
+  border-image:var(--cancel-face) 32 100 fill / 17% min(22px,14%) stretch!important
+ }
+ html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm)>.mbtns>button.btn:is([data-a=bagBreak],[data-a=rVoteGo],[data-a=rGrantGo]) {
+  border-image-source:var(--action-face)!important
+ }
+ html #game #modal>.box:is(.pv-bag,.court-confirm)>.mbtns>button:active {
+  --action-face:var(--action-down);--cancel-face:var(--cancel-down)
  }
 }

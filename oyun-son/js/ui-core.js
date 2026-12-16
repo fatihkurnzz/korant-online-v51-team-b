@@ -67,11 +67,12 @@ function toastBottom() {
  * Ekranın alt ortasında tek satır, TOAST.ms sonra kalkar. Eski #toast'a metin uyumluluk için yazılır (gözlemciler) ama gösterilmez.
  * @param {string} msg gösterilecek kısa metin
  */
-export function toast(msg) {
+export function toast(msg, welcome = false) {
   hooks.sfx?.('toast');
   const t = $('#toast'); if (t) t.textContent = msg;
   let el = document.getElementById('toastAlt');
   if (!el) { el = document.createElement('div'); el.id = 'toastAlt'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); (t?.parentNode || document.body).insertBefore(el, t ? t.nextSibling : null); }
+  el.classList.toggle('welcome', welcome === true);
   el.textContent = msg; el.style.bottom = `${toastBottom()}px`; el.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), TOAST.ms);
 }
