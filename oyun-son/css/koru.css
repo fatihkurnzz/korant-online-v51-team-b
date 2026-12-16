@@ -790,3 +790,36 @@
   top:calc(var(--sat,0px) + 7.7%)!important;bottom:auto!important
  }
 }
+
+@layer korant {
+ /* Adım kimliği sıra değişse de anlatım çerçevesini doğru akışta tutar. */
+ html.r4-astra #tut[data-city-guide] {
+  --guide-frame:url(../img/ortak/E-T01.png);
+  --guide-arrow:url(../img/ortak/E-T02.png);
+  --guide-focus:url(../img/ortak/E-T03.png);
+  --guide-step:url(../img/ortak/E-T04.png);
+ }
+ html.r4-astra[data-faction=ocak] #tut[data-city-guide] {
+   --guide-frame:url(../img/ortak/K-T01.png);
+   --guide-arrow:url(../img/ortak/K-T02.png);
+   --guide-focus:url(../img/ortak/K-T03.png);
+   --guide-step:url(../img/ortak/K-T04.png)
+  }
+ html.r4-astra #tut[data-city-guide] .tbub {border-image:var(--guide-frame) 60 64 / 12px 13px stretch!important}
+ html.r4-astra #tut[data-city-guide] .tbub.strip {border-image-width:8px 11px!important}
+ html.r4-astra #tut[data-city-guide] .tbub:not(.strip) .tprog small {
+   border-image:var(--guide-step) 40 56 fill / 6px 11px stretch!important;
+   padding:.44em 1.1em!important;text-align:center
+  }
+ html.r4-astra #tut[data-city-guide] .tring {
+   border-image:var(--guide-focus) 40 / 9px stretch!important;
+   border-radius:3px;outline:1px solid #12151a;
+   box-shadow:0 0 7px #ffdb8794!important
+  }
+ html.r4-astra #tut[data-city-guide] .tarrow i::before {
+   content:"";display:block;width:100%;height:100%;transform:rotate(-90deg);
+   background:var(--guide-arrow) center/contain no-repeat;
+   filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 2px #ffe9a5)
+  }
+ html.r4-astra #tut[data-city-guide] .tarrow svg {display:none!important}
+}

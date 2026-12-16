@@ -1007,6 +1007,7 @@ function tutTick() {
     TU.sig = sig; TU.el = null; TU.scrolled = false;
     const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length, step = S.tut.s + 1; // P26 K4: ormanda rehber Şaman Yashka
     bub.style.removeProperty('max-width');
+    layer.toggleAttribute('data-city-guide', ['carsi','merchant','equip','child','rescue','skills','quests','chat'].includes(TUT_STEPS[step - 1]));
     bub.className = `tbub ${g.loadout ? 'show-loadout' : ''} ${g.strip ? 'strip' : ''} ${g.strip === 'battle' ? 'grove-tip' : ''}`;
     bub.innerHTML = `<div class="tpor">${n.name[0]}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small></span></div>${guideProgress(step, total)}<div class="tline"><p class="ttxt" role="status" aria-atomic="true">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
     anlaticiYuzu(bub.querySelector('.tpor'), n);
