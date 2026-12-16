@@ -157,7 +157,15 @@
   line-height:1.12!important;text-align:center!important;text-shadow:0 1px 3px black,0 0 4px #000
  }
  #game #win[data-scr=sefer] #page .zsec-k small {color:#e0d9c9!important;font-size:max(11px,1cqw)!important}
- #game #win[data-scr=sefer] #page .zgrid.ztek {display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
+ /* Seçimden kalan alan karta gider. Kısa ekranda içerik küçülmeden sayfa kayar. */
+ #game #win[data-scr=sefer] #page:has(>.zsec) {display:flex!important;flex-direction:column!important}
+ #game #win[data-scr=sefer] #page:has(>.zsec)>* {flex-shrink:0!important}
+ #game #win[data-scr=sefer] #page .zgrid.ztek {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;flex:1 0 auto!important;
+  height:auto!important;min-height:min-content!important;overflow:visible!important
+ }
+ #game #win[data-scr=sefer] #page .zgrid.ztek>.zcard {align-self:stretch!important}
+ #game #win[data-scr=sefer] #page .zgrid.ztek .zbody {justify-content:space-evenly!important}
  #game #win[data-scr=sefer] #page .zgrid .zcard {
   position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;
   gap:1.15em!important;padding:1em!important;min-height:max(185px,34cqh)!important;height:auto!important;
