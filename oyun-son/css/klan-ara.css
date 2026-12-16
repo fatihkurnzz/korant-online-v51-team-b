@@ -884,7 +884,7 @@
   --clan-gilt:#ffdfa1
  }
  html.r4-astra #game #win .clan-desk .clan-pane[data-view=av] {
-  background:var(--a-metal)!important;font:500 clamp(12px,2.25vmin,22px)/1.22 "Source Serif 4",Georgia,serif!important
+  background:var(--a-metal)!important;font:500 clamp(12px,2.25vmin,22px)/1.25 var(--ko-body)!important
  }
  html.r4-astra #game #win .clan-desk .clan-pane[data-view=av] .p25c-boss {
   background:var(--guild-row)!important;padding:.6em .9em!important

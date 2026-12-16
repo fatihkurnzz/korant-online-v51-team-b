@@ -321,7 +321,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #tut :is(.tbub,.tcard) button[data-t]:active {background-image:var(--a-ui_halk_btn_primary_pressed)!important}
  html.r4-astra #tut .tcard {padding:10px 14px!important;max-height:calc(var(--lh) - 20px)!important;overflow:auto}
- html.r4-astra #tut .tcard h2 {font:700 clamp(17px,calc(var(--lw)*.026),32px) Cinzel,serif!important;color:var(--a-altin)!important;background:none!important;text-align:center}
+ html.r4-astra #tut .tcard h2 {font:700 clamp(17px,calc(var(--lw)*.026),32px) var(--ko-font)!important;color:var(--a-altin)!important;background:none!important;text-align:center}
  html.r4-astra #tut .tcard .tin {color:var(--a-yazi)!important;font-size:clamp(12px,calc(var(--lw)*.016),19px)!important}
  html.r4-astra #tut .tcard .resc-por {display:flex;justify-content:center;height:min(28vh,190px);background:radial-gradient(closest-side,#ffd07242,transparent)}
  html.r4-astra #tut .tcard .resc-por img {width:auto!important;height:100%!important;max-width:48%!important;object-fit:contain!important}
@@ -515,7 +515,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #win .clan-entry h3 {
   background:none!important;padding:0!important;margin:0!important;color:var(--a-altin)!important;
-  font:700 clamp(15px,min(4cqw,10cqh),38px)/1.1 Cinzel,serif!important
+  font:700 clamp(15px,min(4cqw,10cqh),38px)/1.1 var(--ko-font)!important
  }
  html.r4-astra #win .clan-lock {white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere;font:500 clamp(11px,1.65cqw,20px)/1.25 "K11 Sans",Arial,sans-serif}
  html.r4-astra #win .clan-level {
@@ -1432,6 +1432,8 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   --ko-metal:#c9a364;
   --ko-light:#ffe7ae;
   --ko-font:"Source Serif 4",Georgia,serif;
+  --ko-reading:clamp(14px,min(calc(var(--lw)*.0175),calc(var(--lh)*.037)),36px);
+  --ko-leading:1.38;
   --ko-body:"K11 Sans",Arial,sans-serif;
   --ko-rim:inset 0 0 0 1px #120e0a,inset 0 0 0 2px #c39c6066,
            inset 0 3px 1px #ffdc9324,inset 0 -4px 5px #08040288,inset 0 0 18px #0009;
@@ -1953,5 +1955,14 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #game #win #page input:is(#cx-search,#guildQuery,#pzq):focus {
   background-image:url(../img/ortak/C02.png)!important
+ }
+}
+
+@layer korant {
+ html.r4-astra #game :is(#win,#modal) :is(input:not([type=range]),textarea,select) {
+  font-family:var(--ko-body)!important;letter-spacing:normal;font-variant-numeric:tabular-nums
+ }
+ html.r4-astra #game :is(.dlg-say,.p26o-say,.section-progress,.league-row strong,.tre-book dd,.kl-balance strong) {
+  font-variant-numeric:tabular-nums lining-nums
  }
 }

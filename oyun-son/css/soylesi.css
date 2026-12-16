@@ -78,7 +78,9 @@
   color:#ffd78e!important;font:700 1.25em/1.12 "Source Serif 4",Georgia,serif!important;text-transform:uppercase
  }
  #game #modal .dlgbox .dlg .dlg-ad small {color:#ead5ae!important;font:600 .92em/1.15 "K11 Sans",sans-serif!important}
- #game #modal .dlgbox .dlg .dlg-txt {grid-area:2/1/3/3!important;overflow:auto!important;overscroll-behavior:contain;align-self:stretch!important;touch-action:pan-y}
+ #game #modal .dlgbox .dlg .dlg-txt {grid-area:2/1/3/3!important;overflow:auto!important;
+  font:500 var(--ko-reading)/var(--ko-leading) var(--ko-body)!important;
+  text-wrap:pretty;overflow-wrap:anywhere;color:#f4f1e8!important;overscroll-behavior:contain;align-self:stretch!important;touch-action:pan-y}
  #game #modal .dlgbox .dlg .dlg-say {grid-area:1/2!important;align-self:center;font-variant-numeric:tabular-nums;
   color:#fff1cf!important;padding:.12em .68em;border-inline:1px solid var(--dialog-line);
   background:linear-gradient(100deg,var(--dialog-light),var(--dialog-ink));border-radius:3px}
