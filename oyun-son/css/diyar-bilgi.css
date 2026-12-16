@@ -773,7 +773,7 @@
 
 @layer korant {
  /* Uzun başlıklarda süs, metin ile kapatma düğmesi arasında kalır. */
- html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm) {
+ html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm,.diyar-member,.diyar-notice) {
   --ko-top:var(--ko-corner) right 55px center / auto 55% no-repeat,
            var(--h-u01) center/100% 100% no-repeat,#120f0e;
   --action-face:url(../img/ortak/E-A01.png);
@@ -781,20 +781,20 @@
   --cancel-face:url(../img/ortak/E-A03.png);
   --cancel-down:url(../img/ortak/E-A04.png)
  }
- html.r4-astra[data-faction=ocak] #game #modal>.box:is(.pv-bag,.court-confirm) {
+ html.r4-astra[data-faction=ocak] #game #modal>.box:is(.pv-bag,.court-confirm,.diyar-member,.diyar-notice) {
   --action-face:url(../img/ortak/K-A01.png);
   --action-down:url(../img/ortak/K-A02.png);
   --cancel-face:url(../img/ortak/K-A03.png);
   --cancel-down:url(../img/ortak/K-A04.png)
  }
- html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm)>.mbtns>button.btn[data-a] {
+ html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm,.diyar-member,.diyar-notice) .mbtns>button.btn[data-a]:not(.tehlike) {
   background:none!important;box-shadow:none!important;
   border-image:var(--cancel-face) 32 100 fill / 17% min(22px,14%) stretch!important
  }
- html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm)>.mbtns>button.btn:is([data-a=bagBreak],[data-a=rVoteGo],[data-a=rGrantGo]) {
+ html.r4-astra #game #modal>.box:is(.pv-bag,.court-confirm,.diyar-member,.diyar-notice) .mbtns>button.btn[data-a]:is([data-a=bagBreak],[data-a=rVoteGo],[data-a=rGrantGo],[data-a=klNotice],[data-a=klNoticeSave]) {
   border-image-source:var(--action-face)!important
  }
- html #game #modal>.box:is(.pv-bag,.court-confirm)>.mbtns>button:active {
+ html #game #modal>.box:is(.pv-bag,.court-confirm,.diyar-member,.diyar-notice) .mbtns>button:active {
   --action-face:var(--action-down);--cancel-face:var(--cancel-down)
  }
 }

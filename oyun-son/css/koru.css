@@ -814,12 +814,12 @@
  html.r4-astra #tut[data-city-guide] .tring {
    border-image:var(--guide-focus) 40 / 9px stretch!important;
    border-radius:3px;outline:1px solid #12151a;
-   box-shadow:0 0 7px #ffdb8794!important
+   box-shadow:0 0 0 2px #ffdb87aa,0 0 8px #ffbd50ad!important
   }
  html.r4-astra #tut[data-city-guide] .tarrow i::before {
    content:"";display:block;width:100%;height:100%;transform:rotate(-90deg);
    background:var(--guide-arrow) center/contain no-repeat;
-   filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 2px #ffe9a5)
+   filter:brightness(1.5) drop-shadow(0 0 1px #fff4bd) drop-shadow(0 1px 2px #090708) drop-shadow(0 0 3px #090708)
   }
  html.r4-astra #tut[data-city-guide] .tarrow svg {display:none!important}
 }
