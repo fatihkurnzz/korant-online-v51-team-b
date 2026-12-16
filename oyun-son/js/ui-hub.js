@@ -124,10 +124,22 @@ ACT.klanTab = d => { const b = KLAN.find(x => x.id === (d?.id || LAST_BLD)); ACT
 let LAST_BLD = null;
 ACT.goKlan = () => { if (!S.clan) return ACT.clanhq(); if (PLACE.cur === 'klan') return showHub(); portalFlash(); PLACE.cur = 'klan'; document.documentElement.dataset.place = 'klan'; showHub(); toast(`Klan toprağı: ${S.clanTag?.n || 'klanının'} binaları.`); };
 export const placeNow = () => PLACE.cur;
-ACT.goCarsi = () => { if (PLACE.cur !== 'carsi') ACT.travel(); else showHub(); };
+ACT.goCarsi = (options) => {
+  if (PLACE.cur === 'carsi') return showHub();
+  ACT.travel(options);
+};
 // Geçiş: kısa bir geçit parıltısı (yalnızca görünüm; v13-hub.css .tp-flash)
 const portalFlash = () => { const g = document.getElementById('game') || document.body, el = document.createElement('div'); el.className = 'tp-flash'; el.setAttribute('aria-hidden', 'true'); g.appendChild(el); setTimeout(() => el.remove(), 900); };
-ACT.travel = () => { portalFlash(); PLACE.cur = PLACE.cur === 'carsi' ? 'capital' : 'carsi'; document.documentElement.dataset.place = PLACE.cur; showHub(); toast(PLACE.cur === 'carsi' ? 'Yemin Pazarı: iki ırkın buluştuğu tarafsız pazar kasabası.' : `${CAPITAL[S.faction] || GAME.hub}: ırkının başkenti.`); };
+ACT.travel = (options) => {
+  if (options?.guided === true) clearToast();
+  portalFlash();
+  PLACE.cur = PLACE.cur === 'carsi' ? 'capital' : 'carsi';
+  document.documentElement.dataset.place = PLACE.cur;
+  showHub();
+  // Öğretici pazarı tanıttı. İkinci mesaj Halvor yönlendirmesini örtmesin.
+  if (options?.guided === true) return;
+  toast(PLACE.cur === 'carsi' ? 'Yemin Pazarı: iki ırkın buluştuğu tarafsız pazar kasabası.' : `${CAPITAL[S.faction] || GAME.hub}: ırkının başkenti.`);
+};
 // Kapı (VAHRAN): her yerde ortadaki geçit; nereye gidileceği seçilir. CZ - PK'ya da buradan girilir (ayrı binası yok).
 // Öğretici sürerken doğrudan sefere açılır (öğretici ipuçları 'Kapı'ya dokun' der).
 // R009 · Gidilecek yerin kilidi ve konumu tek seçim kartında gösterilir.

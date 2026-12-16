@@ -774,3 +774,10 @@
   background:#191410 url(../img/ortak/U15-kart.png) center/100% 100% no-repeat
  }
 }
+
+/* Halvor yönlendirmesi alt bölgeyi kullanır. Diğer bildirimler yönlendirmeyi örtmesin. */
+@layer astra {
+ #game:has(#tut:not([hidden]) .tbub .tstage[aria-valuenow="6"]) #toastAlt {
+  top:calc(var(--sat,0px) + 7.7%)!important;bottom:auto!important
+ }
+}

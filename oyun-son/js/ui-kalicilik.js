@@ -1160,7 +1160,7 @@ layer.addEventListener('click', async e => {
   }
   TU.busy = true; if (b.tagName === 'BUTTON') b.disabled = true;
   try {
-    if (t === 'rescue') { await act('tut.next', { s: S.tut.s + 1 }); ACT.goCarsi?.(); }
+    if (t === 'rescue') { await act('tut.next', { s: S.tut.s + 1 }); ACT.goCarsi?.({ guided: true }); }
     else if (t === 'next') await tutNextStep();
   } catch (err) { toast(err.message); }
   TU.busy = false; tutTick();
@@ -1169,7 +1169,7 @@ layer.addEventListener('click', async e => {
 async function tutNextStep() {
   const from = TUT_STEPS[S.tut.s];
   const r = await act('tut.next', { s: S.tut.s + 1 });
-  if (from === 'carsi') ACT.goCarsi?.(); // öğretici seni Yemin Pazarı'na bırakır
+  if (from === 'carsi') ACT.goCarsi?.({ guided: true }); // öğretici seni Yemin Pazarı'na bırakır
   if (r.done) TU.card = { loot: r.loot };
   else if (r.loot.length) toast(`Hediye: ${r.loot.map(dropText).join(', ')} çantana eklendi.`);
   if (cur()) redraw();
