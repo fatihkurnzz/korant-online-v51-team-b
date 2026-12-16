@@ -148,9 +148,10 @@ function guideDetail(k) {
   const mine = pathOf(hero), own = path.cls === clsOf(S, hid);
   const note = !own ? CLASSES[path.cls].name + ' önizlemesi' : mine === k ? 'Etkin yol'
     : S.lvl < PATH.level ? 'Seviye ' + PATH.level + ' gerekli' : '';
+  const price = mine ? feeText(pathFee(S.lvl, hero)) : 'İlk seçim bedelsiz';
   const action = note ? '<button class="btn" data-a="closeModal">Geri</button>'
     : `<button class="btn green" data-a="pathPick" data-guide="1" data-k="${k}">${mine ? 'Yol değiştir' : 'Yolu seç'}</button>`;
-  return `<div aria-live="polite"><b>${esc(note || (mine ? feeText(pathFee(S.lvl, hero)) : 'İlk seçim bedelsiz'))}</b> · ${esc(path.desc)}</div>${action}`;
+  return `<div aria-live="polite"><b>${esc(path.name)} · ${esc(note || price)}</b> · ${esc(path.desc)}</div>${action}`;
 }
 ACT.pathGuide = (d = {}) => {
   const hid = mainId(S), cls = clsOf(S, hid);
@@ -163,7 +164,9 @@ ACT.pathGuide = (d = {}) => {
   </section>`).join('');
   showModal(`<h2>Uzmanlık yolları</h2><div class="in">${rows}</div>
     <div class="mbtns guide-action">${guideDetail(selected)}</div>`, 'diyar-dialog diyar-path path-guide');
-  if (d.k) document.querySelector('.path-guide [aria-pressed="true"]')?.focus({ preventScroll: true });
+  const choice = document.querySelector('.path-guide [aria-pressed="true"]');
+  choice?.focus({ preventScroll: true });
+  choice?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 };
 ACT.guidePath = (d, button) => {
   const guide = button?.closest('.path-guide');

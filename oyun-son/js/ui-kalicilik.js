@@ -46,7 +46,7 @@ import { ZONES } from '../shared/zones.js';
 import { upkeepOf } from '../shared/sinks.js';
 import {
   WEEKLY, WEEKLY_ALL, weeklyProgress, weeklyReady, MONTHLY, MONTHLY_ALL, monthlyProgress, monthlyReady, nextMonthAt, CAL7, CAL28, monthDay, monthGot, monthEndAt, cal7Ready, cal28Ready, calReady, nextDayAt, nextWeekAt,
-  TUT_HUNT, ACH, ACH_CATS, ACH_STAT, ACH_CAP_STEPS, achValue, achHeld, achBonus, achOf, stepPct, TUT_STEPS, TUT_ITEM, TUT_GIFT, tutActive, tutItemHeld,
+  TUT_HUNT, ACH, ACH_CATS, ACH_STAT, ACH_CAP_STEPS, achValue, achHeld, achBonus, achOf, achTitle, stepPct, TUT_STEPS, TUT_ITEM, TUT_GIFT, tutActive, tutItemHeld,
   NOTIF_CATS, NOTIF_KIND, hypeLine, energyFullAt, mineFullAt, notifCatOn, notifQuietOn, shapeDevicePlan, NOTIF_QUIET, NOTIF_DEVICE_DAY_MAX,
 } from '../shared/meta.js';
 
@@ -518,7 +518,7 @@ ACT.titlePicker = () => {
   const titles = rows.map(({ A, held, value, goal }) => {
     const active = A.id === current;
     const hint = A.text(goal);
-    const progress = (A.title === A.name ? ACH_STAT[A.stat] : A.name) + " · " + held + "/" + A.tiers.length;
+    const progress = `${ACH_STAT[A.stat]} · ${held}/${A.tiers.length} kademe`;
     return `<button class="badge-choice ${active ? 'worn' : held ? 'earned' : 'sealed'}"
       data-a="${held ? 'titleSet' : 'titleLock'}" data-id="${active ? '' : A.id}"
       ${held ? 'aria-pressed="' + active + '"' : ''}>
@@ -526,15 +526,16 @@ ACT.titlePicker = () => {
         ${held ? '' : `<progress aria-label="${esc(A.title)}" value="${value}" max="${goal}"></progress>`}</span>
       <strong>${active ? 'Kaldır' : held ? 'Kuşan' : 'Kilitli'}</strong></button>`;
   }).join('');
-  const summary = current && achOf(current) ? achOf(current).title : rows.some(row => row.held) ? 'Unvan seçilmedi' : 'İlk kademede unvan açılır';
+  const equipped = achTitle(current);
+  const summary = equipped ? `Etkin · ${equipped}` : rows.some(row => row.held) ? 'Unvan seçilmedi' : 'İlk kademede unvan açılır';
   showModal(`<div class="badge-top"><b role="heading" aria-level="2">Unvan Seçimi</b></div>
-    <div class="badge-roll" aria-label="Unvanlar" tabindex="0">${titles}</div>
-    <div class="badge-bonus" hidden><h3>Kalıcı bonuslar</h3>
+    <div class="badge-roll" aria-label="Unvanlar" role="region" tabindex="0">${titles}</div>
+    <div class="badge-bonus" id="badge-bonus" tabindex="0" hidden><h3>Kalıcı bonuslar</h3>
       ${Object.keys(ACH_STAT).map(k => `<p class="badge-score"><b>${esc(ACH_STAT[k])}</b><span>${bonus.steps[k]} kademe</span><strong>+${stepPct(Math.min(ACH_CAP_STEPS, bonus.steps[k]))}</strong></p>`).join('')}
       <p>Her başarım kademesi ilgili niteliğe +${stepPct(1)} ekler. Her nitelik için sınır +${stepPct(ACH_CAP_STEPS)}.</p>
       <p>Bonuslar unvan seçimine bağlı olmadan tüm ekibine uygulanır. Seçtiğin unvan profilinde, oyuncu kartında, sohbette ve sıralamada görünür.</p>
     </div>
-    <div class="badge-controls"><span role="status">${esc(summary)}</span><button data-a="badgeBonus" aria-expanded="false">Bonuslar</button></div>`, 'badge-picker');
+    <div class="badge-controls"><span role="status">${esc(summary)}</span><button data-a="badgeBonus" aria-controls="badge-bonus" aria-expanded="false">Bonuslar</button></div>`, 'badge-picker');
 };
 ACT.badgeBonus = () => {
   const box = modal.querySelector('.badge-picker');
@@ -551,7 +552,10 @@ ACT.titleSet = async d => {
   if (!r) return;
   toast(r.title ? `Unvanın: ${achOf(r.title).title}` : 'Unvan kaldırıldı.');
   redraw();
-  if (box?.isConnected) ACT.titlePicker();
+  if (box?.isConnected) {
+    ACT.titlePicker();
+    modal.querySelector('.badge-choice.worn, .badge-choice.earned')?.focus({ preventScroll: true });
+  }
 };
 // Yalnız Başarımlar penceresindeki kilitli kartlar hedef satırına gider. Karakter seçicisi ayrı kalır.
 ACT.titleGoal = d => {

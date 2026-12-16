@@ -3,14 +3,14 @@
  #game #modal:not([hidden]):has(.badge-picker) {
   position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
-  container:titles / size!important;background:#0403098a!important;backdrop-filter:none!important
+  container:titles / size!important;background:transparent!important;backdrop-filter:none!important
  }
  #game #modal .box.badge-picker {
   --trim:#b99152;--edge:#59402b;--pale:#f7dfab;--surface:#10131d;
   --type:"Source Serif 4",Georgia,serif;
   position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
   display:grid!important;grid-template-rows:13% minmax(0,1fr) 13%;gap:2.1cqh;
-  width:min(96cqw,max(620px,57.5cqw))!important;height:min(94cqh,max(386px,67cqh))!important;
+  width:min(96cqw,max(620px,57.5cqw))!important;height:min(92cqh,max(350px,67cqh))!important;
   max-width:none!important;max-height:none!important;min-height:0!important;min-width:0!important;
   margin:0!important;padding:1.45cqh 2.8cqw 2.15cqh!important;zoom:1!important;
   background:var(--a-derin) var(--a-tas)!important;
@@ -28,7 +28,7 @@
   height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;
   color:#ffde94!important;text-transform:uppercase;font:700 max(15px,1.68cqw)/1.08 var(--type)!important
  }
- #game #modal .badge-controls span {align-self:center;font-size:max(11px,.93cqw);color:#e5c9a1}
+ #game #modal .badge-controls span {align-self:center;overflow-wrap:anywhere;font-family:var(--type);font-weight:700;font-size:max(11px,.93cqw);color:#e5c9a1}
  #game #modal .badge-roll,#game #modal .badge-bonus {
   overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:#b58949 #0b090a;
   scroll-padding-block:4px;padding:4px
@@ -64,7 +64,8 @@
  #game #modal .badge-choice progress::-moz-progress-bar {background:#ebc373}
  #game #modal .badge-choice.worn strong {background:linear-gradient(#387042,#133920);border-color:#8ec18b}
  #game #modal .badge-choice.worn span {color:#a3ec99}
- #game #modal .badge-controls {display:flex;justify-content:center;gap:1.6cqw;align-items:stretch}
+ #game #modal .badge-choice.earned span {color:#eed5a3}
+ #game #modal .badge-controls {display:flex;justify-content:space-between;padding-inline:4px;gap:1.6cqw;align-items:stretch}
  #game #modal .badge-controls button {
   width:max(112px,14cqw)!important;color:#ffeab2!important;
   font:700 max(12px,1.1cqw)/1.14 var(--type)!important;text-transform:uppercase
@@ -74,11 +75,14 @@
  #game #modal .badge-bonus .badge-score {display:grid;grid-template-columns:1.5fr 1fr .6fr;gap:.5em;padding:.48em .8em;border:1px solid var(--edge);background:var(--surface)}
  #game #modal .badge-score strong {color:#bade91;text-align:right}
  #game #modal .badge-picker button:active {filter:brightness(1.35)}
- #game #modal .badge-picker button:focus-visible {outline:2px solid #ffee9c!important;outline-offset:-3px}
+ #game #modal .badge-picker :is(button,.badge-bonus,.badge-roll):focus-visible {outline:2px solid #ffee9c!important;outline-offset:-3px}
  @container titles (height < 560px) {
-  #game #modal .box.badge-picker {grid-template-rows:40px minmax(0,1fr) 44px;gap:3px;padding:5px 1.75cqw 8px!important}
+  #game #modal .box.badge-picker {grid-template-rows:44px minmax(0,1fr) 44px;gap:3px;padding:5px 1.75cqw 8px!important}
   #game #modal .badge-top {display:flex;gap:1em;align-items:center;justify-content:center}
-  #game #modal .badge-roll {gap:5px;grid-auto-rows:minmax(max(46px,calc(25% - 3.75px)),auto)}
+  #game #modal .badge-roll {gap:5px;grid-auto-rows:minmax(max(44px,calc(25% - 3.75px)),auto)}
   #game #modal .badge-roll .badge-choice {gap:.5em;padding:.25em .8em!important}
+ }
+ @container titles (height < 340px) {
+  #game #modal .badge-roll {grid-auto-rows:minmax(max(44px,calc((100% - 10px)/3)),auto)}
  }
 }
