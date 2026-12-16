@@ -1167,6 +1167,12 @@ html.r4-astra #vk {
   background:linear-gradient(#0b080558,#07050897),#0d1018 var(--vk-zemin);
   border-top:2px ridge #ba935b;box-shadow:inset 0 2px 0 #130c07,0 -4px 12px #06040770;
 }
+html.r4-astra #vk .vk-top {
+  background:linear-gradient(105deg,#170d0680,#100a0799),#19110d var(--r-nb4_deri) center/242px;
+  box-shadow:inset 0 -1px #b38c57,inset 0 1px #d9af7945;
+  color:#ffe1a0;text-shadow:0 1px 3px #080504;
+}
+html.r4-astra #vk .vk-lab {color:#f5dbab}
 html.r4-astra #vk .vk-k {
   background:var(--vk-tus);background-color:#171d2d;
   border-color:#91734d;
