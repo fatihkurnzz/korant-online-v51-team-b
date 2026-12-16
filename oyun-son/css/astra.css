@@ -1668,8 +1668,9 @@ html:not(.r4-astra) .kf-explorer {display:none}
  }
 }
 @layer korant {
- html.r4-astra #game #modal>.route-select>h2 {
-
+ html.r4-astra #game #modal>.box.route-select>h2 {
+  background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;
+  text-align:left!important;justify-content:flex-start!important;
   font:700 clamp(14px,2.1vw,30px)/1.12 var(--ko-font)!important
  }
  html.r4-astra #game #modal :is(.ledger footer>button,.route-select .k4-gir,.route-select .k4-ek,.route-select .route-close,.route-select .route-card>em) {
@@ -1812,7 +1813,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #game :is(#modal>.box>.mbtns,#modal>.message-sheet .message-tools section)>button.btn:is(.tehlike,.danger,.red) {
   --ko-button:var(--r-buton_parcala_v9_9slice)
  }
- html.r4-astra #game #modal>.box:not(.dlgbox,.bres)>h2:first-of-type {
+ html.r4-astra #game #modal>.box:not(.dlgbox,.bres,.route-select)>h2:first-of-type {
   background:var(--ko-separator)!important;
   font-size:clamp(15px,1.85vw,30px)!important;line-height:1.16!important
  }
