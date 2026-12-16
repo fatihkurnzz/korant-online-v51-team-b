@@ -1411,6 +1411,8 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 /* Pencere parçaları tek katmanda. Ekrana özel kurallar içeriği ve konumu yönetir. */
 @layer korant {
  html.r4-astra #game {
+  --ko-dialog:#19130e url(../img/ortak/D02-deri.png) center/512px;
+  --ko-dialog-frame:url(../img/ortak/D01-cerceve.png) 64 96;
   --ko-metal:#c9a364;
   --ko-light:#ffe7ae;
   --ko-font:"Source Serif 4",Georgia,serif;

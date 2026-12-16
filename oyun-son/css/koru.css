@@ -11,7 +11,7 @@
   position:absolute;inset:0 0 auto;z-index:4;
   padding:var(--sat,0px) max(1.5cqw,var(--sar,0px)) 0 max(1.5cqw,var(--sal,0px));
   display:flex;gap:1.5cqw;align-items:center;min-height:var(--grove-bar);
-  background:linear-gradient(#1d1d2a,#0b0b10);border-bottom:1px solid #a5814b;
+  background:var(--ko-top);box-shadow:var(--ko-rim);
   color:#f6e5bf;font:600 var(--grove-font)/1.1 "Source Serif 4",Georgia,serif
  }
  #game #p26orman .grove-head strong {font-size:1.15em;text-transform:uppercase;color:var(--grove-gold)}
@@ -299,20 +299,21 @@
   width:var(--wolf-size)!important;height:var(--wolf-size)!important;
   filter:drop-shadow(0 .24cqh .4cqh #100a0855)!important
  }
- #game #p26orman .grove-head {
-  background:#161620 var(--r-tooltip_cerceve_v10_9slice,none) center/140% 195% no-repeat;
-  border-block:2px ridge #c69b50
- }
  #game #p26orman .p26o-ic .p26o-dlg {
-  background:#c6b5b3 var(--r-tooltip_cerceve_v10_9slice,linear-gradient(#1e1d25,#0c0d12)) center/137% 171% no-repeat!important;
-  background-blend-mode:multiply!important
+  background:var(--ko-dialog)!important;
+  border-image:var(--ko-dialog-frame) / min(13px,var(--grove-pad)) min(19px,calc(1.4 * var(--grove-pad))) stretch!important
  }
  #game #p26orman .p26o-ic .p26o-dlg :is(.p26o-ileri,[data-o=skipNo]) {
-  background:#996731 var(--r-buton_kusan_altin_v9_9slice,none) center/106% 132% no-repeat!important;
+  background:url(../img/ortak/U17-ana.png) center/100% 100% no-repeat!important;
   text-shadow:0 1px 1px #110801,0 0 4px #100703!important
  }
  #game #p26orman .grove-head button {
-  background:#111419 var(--r-buton_ikincil_v9_9slice,none) center/112% 132% no-repeat!important
+  background:url(../img/ortak/U19-ikincil.png) center/100% 100% no-repeat!important
+ }
+ #game #p26orman .grove-head [data-o=prev] {
+  background:var(--a-ui_halk_icon_btn_back) center/38px 38px no-repeat!important;
+  border:none!important;box-shadow:none!important;min-width:44px!important;
+  color:transparent!important;text-shadow:none!important;font-size:0!important
  }
  #game #p26orman .grove-light {background:none}
  #game #p26orman .grove-light i {top:62%;left:49%}
@@ -618,6 +619,12 @@
 
 /* Rehberin son durağı. İki halkın ödül kayıtları aynı düzende gösterilir. */
 @layer astra {
+ html.r4-astra #tut .tbub:not(.grove-tip) {
+  background:var(--ko-dialog)!important;
+  border-image:var(--ko-dialog-frame) / 9px 13px stretch!important;
+  text-shadow:0 1px 2px #100904
+ }
+ html.r4-astra #tut .tbub.strip:not(.grove-tip) {border-image-width:6px 9px!important}
  html.r4-astra #tut .tcard.tdone {
   --space:clamp(5px,1.6dvmin,24px);
   --base:clamp(12px,min(1.64dvmax,3.3dvmin),26px);
@@ -626,8 +633,8 @@
   width:min(90dvmax,145dvmin,1310px)!important;max-width:calc(100% - 24px)!important;height:auto!important;max-height:calc(100% - 16px)!important;
   box-sizing:border-box!important;display:flex!important;flex-direction:column;gap:var(--space);
   padding:calc(2.15 * var(--space))!important;overflow:hidden!important;pointer-events:auto!important;
-  background:linear-gradient(105deg,#141119ca,#0a0c14e8),var(--a-ui_halk_panel_center_tile_512) center/300px!important;
-  border-image:var(--a-ui_halk_panel_window_9slice) 72 64 64 64 / calc(1.75 * var(--space)) stretch!important;
+  background:var(--ko-dialog)!important;
+  border-image:var(--ko-dialog-frame) / calc(1.5 * var(--space)) calc(2 * var(--space)) stretch!important;
   font:500 var(--base)/1.27 "Source Serif 4",Georgia,serif!important;text-shadow:0 2px 3px #000
  }
  html.r4-astra #tut .tdone .tfinish-head {
@@ -702,10 +709,6 @@
 
 /* Küçük rehberde okuma alanı sabit kalır, geçişler oyuncunun hareket ayarını izler. */
 @layer astra {
- html.r4-astra #tut .tbub:not(.strip) {
-  background:linear-gradient(120deg,color-mix(in srgb,var(--a-ana) 86%,transparent),var(--a-derin)),
-    var(--a-ui_halk_panel_center_tile_512) center/240px!important
- }
  html.r4-astra #tut .tbub:not(.strip) .tprog small {
   display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums!important;
   color:#ffe9b4!important
@@ -768,6 +771,6 @@
   box-shadow:0 0 0 1px #120d0a,0 0 0 2px var(--ko-metal,#c9a364),0 2px 8px #050308b3!important
  }
  html.r4-astra #tut .tdone .tin>div {
-  background:linear-gradient(#11121bb0,#0b0b10bb),var(--a-ui_halk_panel_center_tile_512) center/260px
+  background:#191410 url(../img/ortak/U15-kart.png) center/100% 100% no-repeat
  }
 }

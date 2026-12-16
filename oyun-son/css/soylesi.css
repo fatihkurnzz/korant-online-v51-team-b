@@ -39,9 +39,9 @@
   position:absolute!important;inset:auto calc(5% + var(--sar,0px)) var(--floor) calc(5% + var(--sal,0px))!important;
   height:var(--lap)!important;display:grid!important;grid-template:auto minmax(0,1fr) auto/1fr auto!important;z-index:3!important;
   gap:calc(var(--pad)*.46) var(--pad)!important;padding:var(--pad) calc(var(--pad)*1.7)!important;
-  background:#19130e url(../img/ortak/D02-deri.png) center/512px!important;
+  background:var(--ko-dialog)!important;
   border:1px solid var(--brass)!important;border-radius:5px!important;
-  border-image:url(../img/ortak/D01-cerceve.png) 64 96 / 13px 19px stretch!important;
+  border-image:var(--ko-dialog-frame) / 13px 19px stretch!important;
   box-shadow:0 5px 22px #000c,inset 0 0 0 3px #08090f,inset 0 0 0 4px #74562369!important
  }
  #game #modal .dlgbox .dlg .dlg-ad {
