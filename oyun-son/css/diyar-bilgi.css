@@ -300,12 +300,6 @@
   padding:.5em .25em!important;text-align:center;border:1px solid #765330;font-weight:600;overflow-wrap:anywhere
  }
  html #game #modal>.diyar-player .pc-kv small {font-size:.91em!important;color:#d9b884!important}
- html #game #modal>.diyar-player .pc .mbtns {
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  margin-top:.55em!important;padding:0!important;border:0!important
- }
- html #game #modal>.diyar-player .pc .mbtns:empty {display:none!important}
- html #game #modal>.diyar-player .pc .mbtns :is(.chip,.btn:last-child:nth-child(odd)) {grid-column:1/-1}
  html #game #modal>.diyar-player .pc .mbtns>.btn {width:100%!important;display:flex;align-items:center;justify-content:center;gap:.5em}
  html #game #modal>.diyar-alliance .hs-list {display:grid;gap:.55em;max-height:none!important;overflow:visible!important}
  html #game #modal>.diyar-alliance .hs-list .row {
@@ -573,4 +567,65 @@
  html #game #modal>.series-result .series-gains span {white-space:nowrap}
  html #game #modal>.series-result>.mbtns {justify-content:center!important;padding:.4em!important;margin:0!important}
  html #game #modal>.series-result .in {min-height:0!important;overflow:auto!important}
+}
+
+@layer astra {
+ /* Oyuncu kartı. Kısa ekranda kimlik ve işlemler yan yana kalır. */
+ html #game #modal>.box.diyar-player>.pc {
+  display:grid!important;grid-template-columns:minmax(0,1fr);gap:var(--gap);
+  align-items:safe center
+ }
+ html #game #modal>.diyar-player .pc-summary {min-width:0}
+ html #game #modal>.diyar-player .pc-actions:not(:has(button)) {display:none}
+ html #game #modal>.diyar-player .pc-actions {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);min-width:0
+ }
+ html #game #modal>.diyar-player .pc-actions .mbtns {display:contents!important}
+ html #game #modal>.diyar-player .pc-actions .mbtns>.btn {
+  min-width:0!important;padding:.32em .48em!important;overflow-wrap:anywhere
+ }
+ html #game #modal>.diyar-player .pc-state {
+  margin-inline-start:1em;font:600 .75em/1.2 var(--ko-font);color:#ead2a1;text-transform:none
+ }
+ html #game #modal>.diyar-player .pc-actions:not(:has([data-a=klInvite])):has(.psoc>.btn:nth-child(3)) [data-a=reportAsk],
+ html #game #modal>.diyar-player .pc-actions:has([data-a=klInvite]):not(:has(.psoc>.btn:nth-child(3))) [data-a=reportAsk] {grid-column:1/-1}
+ html #game #modal>.diyar-player .pc-actions .mbtns>:is([data-a=frAdd],[data-a=frAccept],[data-a=frCancel]) {order:-1}
+ html #game #modal>.diyar-player .pc-actions .mbtns>[data-a=pm] {order:-2}
+ html #game #modal>.diyar-player .pc-head .pc-clan {color:#dfc69e}
+ html #game #modal>.diyar-player .pc-head> :is(.pt,.avf) {
+  flex:none;width:clamp(62px,calc(.18 * var(--lh)),136px)!important;
+  height:clamp(62px,calc(.18 * var(--lh)),136px)!important;object-fit:contain
+ }
+ /* Dikey portre, çerçevenin otomatik satırını büyütmemeli. */
+ html #game #modal>.diyar-player .pc-head>.avf,
+ html #game #win .league-medal>.avf,
+ html #game #win .fr-profile .fface>.avf {
+  grid-template:minmax(0,1fr)/minmax(0,1fr)!important
+ }
+ html #game #modal>.diyar-player .pc-head>.avf>.pt,
+ html #game #win .league-medal>.avf>.pt,
+ html #game #win .fr-profile .fface>.avf>.pt {
+  min-height:0!important;min-width:0!important;
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  margin:0!important;object-fit:cover!important;object-position:center top
+ }
+ html #game #modal>.diyar-player .pc-head>.avf:has(.avb) {margin-top:14px}
+ html #game #modal>.diyar-player .pc-kv {margin:var(--gap) 0 0!important}
+ @media (max-height:540px),(orientation:portrait) {
+  html #game #modal>.box.diyar-player>.pc:has(.pc-actions button) {
+   grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:4px 7px!important
+  }
+  html #game #modal>.diyar-player>.pc .pc-head {padding:.25em .5em;gap:.7em;line-height:1.16}
+  html #game #modal>.diyar-player .pc-kv {
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important;margin-top:4px!important
+  }
+  html #game #modal>.diyar-player .pc-kv>div {padding:2px!important;gap:.08em;line-height:1.13}
+  html #game #modal>.diyar-player .pc-actions {gap:5px}
+ }
+ @media (max-height:360px) {
+  html #game #modal>.diyar-player .pc-kv>div {
+   display:flex;align-items:center;justify-content:space-between;gap:3px;padding:4px!important
+  }
+  html #game #modal>.diyar-player .pc-kv small {font-size:11px!important}
+ }
 }

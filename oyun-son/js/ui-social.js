@@ -2,7 +2,7 @@
 // sıralama (oyuncular, klanlar, ırk üstünlüğü) ve Taş Yemini (şampiyon, lider klan, üstün ırk).
 import { S, now } from './api.js';
 import { r4Url } from './rev04.js';
-import { ACT, $, win, reload, esc, fmt, toast, run, showModal, closeModal, openWin, cur, heroImg, mobImg, loading, DEF_W, hooks, me, faceImg, titleIcon, titleChip, bonusBox, clockText, achTag, titleSvg, tName } from './ui-core.js';
+import { ACT, $, win, reload, esc, fmt, toast, run, showModal, closeModal, openWin, cur, heroImg, mobImg, loading, DEF_W, hooks, me, rankFace, rankGender, titleIcon, titleChip, bonusBox, clockText, achTag, titleSvg, tName } from './ui-core.js';
 import { FACTIONS, CLASSES, PREMIUM, CHAT, TITLES, WAR_BONUS, leagueOf, warBonusLine } from '../shared/content.js';
 import { MOBS } from '../shared/zones.js';
 import { svg, ri } from './icons.js';
@@ -10,18 +10,6 @@ import { ilvTag } from './esya-parts.js';
 import { bannerSvg } from './banner.js';
 import { can, RANKS } from '../shared/clan.js';
 import { PERIODS, FRAMES, RANK_REWARDS } from '../shared/rankper.js';
-// Sıralamada ve açılan kartta aynı kişi aynı portreyi taşır. Sunucuda
-// cinsiyet yoksa önceki sabit kimlik seçimini kullan. Yaratık avatarı korunur.
-function rankGender(x, id = x.id) {
-  let seed = 7;
-  for (const ch of String(id ?? x.name ?? '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const gender = x.me ? S.char?.look?.gender ?? S.char?.gender : x.gender;
-  return gender ?? ((seed >> 3) & 1 ? 'm' : 'f');
-}
-function rankFace(x, size, id) {
-  return faceImg(x, size, rankGender(x, id));
-}
-
 const hhmm = t => { const m = Math.floor((t + 3 * 3600000) / 60000); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; // sunucu saati (UTC+3; shared/realm.js clockOf ile aynı): üstteki saat ve etkinlik saatleriyle tutarlı
 // Sohbet satırı: gönderenin profil fotoğrafı (çerçevesiyle), adı, klan sancağı, unvan simgesi ve mesaj. Fotoğraf ya da ad kartı açar.
 const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" aria-label="${esc(m.name)}" data-a="pcard" data-id="${esc(m.from)}">${rankFace(m, 'xs', m.from)}</button><div class="cbody"><strong class="ch-tag">[<span>${TABS.find(t => t.id === CH.tab).label}</span>]</strong> <button class="cn" data-a="pcard" data-id="${esc(m.from)}" style="color:${FACTIONS[m.faction]?.color || '#ccc'}">${tName(m.name, m.ti, m.rk)}</button>${bannerSvg(m.banner, 'xs')}${titleIcon(m.title)}<span class="ch-copy">${esc(m.text)}</span></div><time>${hhmm(m.at)}</time>${m.me ? '' : `<button class="cmore" data-a="msgMenu" data-id="${esc(m.from)}" data-name="${esc(m.name)}" data-msg="${esc(m.id)}" data-ch="${CH.tab}" data-to="${esc(CH.to || '')}" data-text="${esc(m.text)}" title="Mesaj işlemleri" aria-label="${esc(m.name)} · Mesaj işlemleri">⋯</button>`}</div>`;
@@ -271,12 +259,13 @@ ACT.pcard = async d => {
   const r = await run('player.card', { id: d.id }); if (!r) return;
   const c = r.card, F = FACTIONS[c.faction];
   if (c.me && c.title !== me.title) { me.title = c.title; hooks.hud(); }
-  showModal(`<h2>Oyuncu kartı</h2><div class="in pc">
-    <div class="pc-head" style="--fc:${F.color}">${rankFace(c, 'lg', d.id)}<div><p class="pc-name" style="color:${F.color}">${tName(c.name, c.ti, c.rk)}</p><p>${F.name} · Seviye ${c.lvl}</p>
-      <p>Klan: <b>${bannerSvg(c.banner, 'xs')}${c.clan ? esc(c.clan) : '—'}</b></p>
+  const relation = c.rel?.friend ? 'Arkadaşın' : c.rel?.out ? 'İstek gönderildi' : c.rel?.blocked ? 'Engellendi' : '';
+  showModal(`<h2>Oyuncu kartı${relation ? `<small class="pc-state">${relation}</small>` : ''}</h2><div class="in pc">
+    <div class="pc-summary"><div class="pc-head" style="--fc:${F.color}">${rankFace(c, 'lg', d.id)}<div><p class="pc-name" style="color:${F.color}">${tName(c.name, c.ti, c.rk)}</p><p>${F.name} · Seviye ${c.lvl}</p>
+      <p class="pc-clan">${c.clan ? bannerSvg(c.banner, 'xs') + esc(c.clan) : 'Klansız'}</p>
       <div class="pc-tags">${titleChip(c.title)}${c.tier ? `<span class="chip up">${PREMIUM[c.tier].name} Premium</span>` : ''}${c.fr ? `<span class="chip">${FRAMES[c.fr] || ''}</span>` : ''}</div></div></div>
     <div class="pc-kv"><div><small>Güç</small>${fmt(c.power)}</div><div><small>Eşya seviyesi</small>${c.il != null ? fmt(c.il) : '—'}</div><div><small>Meydan puanı</small>${c.rating != null ? c.rating : '—'}</div><div><small>Lig</small>${c.rating != null ? leagueOf(c.rating).name : '—'}</div></div>
-    <div class="mbtns">${c.me ? '' : `<button class="btn red" data-a="pm" data-id="${esc(c.id)}" data-name="${esc(c.name)}">${ri('mail', '#fff')} Özel mesaj</button><button class="btn" data-a="mailTo" data-id="${esc(c.id)}" data-name="${esc(c.name)}">Posta yaz</button>`}${!c.me && !c.clan && S.clan && c.faction === S.faction && /^\d+$/.test(c.id) && can(S.clanTag?.r, 'invite') ? `<button class="btn green" data-a="klInvite" data-id="${esc(c.id)}">Klana davet et</button>` : ''}</div>${hooks.card?.(c) || ''}</div>
+    </div><div class="pc-actions"><div class="mbtns">${c.me ? '' : `<button class="btn red" data-a="pm" data-id="${esc(c.id)}" data-name="${esc(c.name)}">${ri('mail', '#fff')} Özel mesaj</button><button class="btn" data-a="mailTo" data-id="${esc(c.id)}" data-name="${esc(c.name)}">Posta yaz</button>`}${!c.me && !c.clan && S.clan && c.faction === S.faction && /^\d+$/.test(c.id) && can(S.clanTag?.r, 'invite') ? `<button class="btn green" data-a="klInvite" data-id="${esc(c.id)}">Klana davet et</button>` : ''}</div>${hooks.card?.(c) || ''}</div></div>
     <div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'diyar-dialog diyar-player');
 };
 ACT.pm = d => { closeModal(); ACT.chatOpen({ to: d.id, name: d.name }); };

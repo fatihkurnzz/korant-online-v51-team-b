@@ -236,6 +236,18 @@ function rkShape(i) {
 }
 export const rkBadge = rk => { const i = Math.max(0, Math.min(8, rk | 0)); return `<i class="rkb" title="${rankName(i)}" style="--rc:${RK_COL[i]}"><svg viewBox="0 0 16 16">${rkShape(i)}</svg></i>`; };
 export const tName = (name, id, rk) => `${rk != null ? rkBadge(rk) : ''}${tPre(id)}${esc(name)}`;
+// Sıralamada ve açılan kartta aynı kişi aynı portreyi taşır. Sunucuda
+// cinsiyet yoksa önceki sabit kimlik seçimini kullan. Yaratık avatarı korunur.
+export function rankGender(x, id = x.id) {
+  let seed = 7;
+  for (const ch of String(id ?? x.name ?? '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const gender = x.me ? S.char?.look?.gender ?? S.char?.gender : x.gender;
+  return gender ?? ((seed >> 3) & 1 ? 'm' : 'f');
+}
+export function rankFace(x, size, id) {
+  return faceImg(x, size, rankGender(x, id));
+}
+
 // who: { av: 'h:sınıf' | 'm:yaratık', faction, tier, title, wm? } · size: 'xs' | 'sm' | '' | 'lg' | 'ava'
 export function faceImg(who, size = 'sm', gender) {
   const [k, v] = (who.av || 'h:warrior').split(':'), c = CLASSES[v] ? v : 'warrior';

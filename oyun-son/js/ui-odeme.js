@@ -4,7 +4,7 @@
 //  - Web: sunucunun açtığı ödeme sayfasına gidilir; dönüşte (?pay=<sipariş>) sipariş onaylanır
 //  - DEV: "test" sağlayıcısı para almadan tamamlar · Çevrimdışı deneme: satın alma yoktur, ekran bunu açıklar
 import { S, now, DEV, LOCAL, payCall, onState } from './api.js';
-import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWin, cur, redraw, reload, loading, hooks, lootToast, faceImg, achTag, tName, doAct, resTile, lootKind, med, ico, myTier } from './ui-core.js';
+import { ACT, $, hud, modal, esc, fmt, toast, run, showModal, closeModal, openWin, cur, redraw, reload, loading, hooks, lootToast, rankFace, achTag, tName, doAct, resTile, lootKind, med, ico, myTier } from './ui-core.js';
 import { ilvTag } from './esya-parts.js';
 import { bannerSvg } from './banner.js';
 import { FACTIONS, SHOP, PREMIUM } from '../shared/content.js';
@@ -296,7 +296,7 @@ function agoText(at) {
 }
 const who = (x, sub) => `<button class="fwho" data-a="pcard" data-id="${esc(x.id)}"><b style="color:${fcolor(x.faction)}">${esc(x.name)}</b><span class="mut">${sub}</span></button>`;
 // Arkadaş satırı: ad yanında klan sancağı ve başarım unvanı (son görülme belgesiyle yayınlanır)
-const whoRich = (x, sub) => `<button class="fwho fr-profile" title="Profilini aç" data-a="pcard" data-id="${esc(x.id)}"><span class="fface">${faceImg(x, 'xs')}<i class="fdot ${x.online ? 'on' : ''}" title="${x.online ? 'Çevrimiçi' : 'Çevrimdışı'}"></i></span><b style="color:${fcolor(x.faction)}">${tName(x.name, x.ti, x.rk)}${bannerSvg(x.banner, 'xs')}</b><span class="mut">${sub}</span></button>`;
+const whoRich = (x, sub) => `<button class="fwho fr-profile" title="Profilini aç" data-a="pcard" data-id="${esc(x.id)}"><span class="fface">${rankFace(x, 'xs')}<i class="fdot ${x.online ? 'on' : ''}" title="${x.online ? 'Çevrimiçi' : 'Çevrimdışı'}"></i></span><b style="color:${fcolor(x.faction)}">${tName(x.name, x.ti, x.rk)}${bannerSvg(x.banner, 'xs')}</b><span class="mut">${sub}</span></button>`;
 function friendsHtml(D, tab) {
   if (tab === 'req') {
     const row = (x, btns) => `<div class="row frow">${who(x, `${FACTIONS[x.faction]?.name || ''} · ${agoText(x.at)}`)}${btns}</div>`;
@@ -415,5 +415,5 @@ hooks.card = c => {
   const fr = R.blocked ? '' : R.friend ? `<button class="btn sm" data-a="frRemoveAsk" ${id}>Arkadaşlıktan çıkar</button>`
     : R.in ? `<button class="btn sm green" data-a="frAccept" ${id}>İsteği kabul et</button>`
       : R.out ? `<button class="btn sm" data-a="frCancel" ${id}>İsteği geri çek</button>` : `<button class="btn sm green" data-a="frAdd" ${id}>Arkadaş ekle</button>`;
-  return `<div class="mbtns psoc">${R.friend ? '<span class="chip up">Arkadaşın</span>' : R.out ? '<span class="chip">İstek gönderildi</span>' : ''}${fr}${R.blocked ? `<button class="btn sm" data-a="unblock" ${id}>Engeli kaldır</button>` : `<button class="btn sm" data-a="blockAsk" ${id}>Engelle</button>`}<button class="btn sm" data-a="reportAsk" ${id}>Şikâyet et</button></div>`;
+  return `<div class="mbtns psoc">${fr}${R.blocked ? `<button class="btn sm" data-a="unblock" ${id}>Engeli kaldır</button>` : `<button class="btn sm" data-a="blockAsk" ${id}>Engelle</button>`}<button class="btn sm" data-a="reportAsk" ${id}>Şikâyet et</button></div>`;
 };
