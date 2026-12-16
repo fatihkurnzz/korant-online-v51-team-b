@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "c525e7ef96d8e50877feffd64ddef373d534e30ddf4c170ef86bc275fb95fc42",
+ "kaynak_karmasi": "b2473550e399b31f384100f1cc5a61723233007d69dc139e1b61d8f9860365e6",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -520,17 +520,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-b68a9ed3ee.css": "b68a9ed3eea44cd78d4a7d5b65c0bf27686723e3f9ec0c3bd16726d4b7b94416",
+  "css/pk-stil-889704193c.css": "889704193c596759556bd53086d73720468712f73ab3c60dd47528d1bf78cc05",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-4bdfaa0afb.js": "4bdfaa0afbbf35d3312139c9107925b7fa713082c6a5ede1a3fbd124a00fb091",
-  "js/pk-oyun-83e203614d.js": "83e203614d57d9ac4dd9c15d3ff6a7b693ea983de0f7d63b29cd8131f7cbbe34",
-  "index.html": "71503714c2d9a057fbc12c22a5931f2810e0a9be4ec88dc340b0ea7015dfb14b"
+  "js/pk-oyun-b79a7a43e5.js": "b79a7a43e5f9cce39f650f41c04347a7f66936825f49ddd110e36477aa082abd",
+  "index.html": "8f3636b10f1a72c4a12258203e272c987482fd08005ee0ff505f28e9a93fdc31"
  },
  "paketler": {
   "giris": "js/pk-giris-4bdfaa0afb.js",
-  "oyun": "js/pk-oyun-83e203614d.js",
-  "stil": "css/pk-stil-b68a9ed3ee.css",
+  "oyun": "js/pk-oyun-b79a7a43e5.js",
+  "stil": "css/pk-stil-889704193c.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -593,7 +593,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-83e203614d.js": [
+  "js/pk-oyun-b79a7a43e5.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -793,7 +793,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-b68a9ed3ee.css": [
+  "css/pk-stil-889704193c.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",
@@ -1400,7 +1400,7 @@
   ],
   [
    "js/ui-klan.js",
-   39483
+   40188
   ],
   [
    "js/ui-dunya.js",

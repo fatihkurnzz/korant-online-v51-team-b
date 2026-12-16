@@ -98,6 +98,10 @@ async function loadHome(tab) {
 const searchKey = text => text.trim().normalize('NFC').toLocaleLowerCase('tr');
 document.addEventListener('input', e => {
   const input = e.target;
+  if (input.closest?.('.kl-notes')) {
+    updateNoticeForm(input.closest('.diyar-notice'));
+    return;
+  }
   if (!input.closest?.('.guild-desk')) return;
   if (input.id === 'cname') {
     cur().clanName = input.value;
@@ -270,13 +274,28 @@ ACT.klDonate = async d => {
   const r = await run('clan.donate', { n: +d.n }); if (!r) return;
   toast(`+${fmt(r.xp)} klan deneyimi, +${fmt(r.nisan)} ${NISAN.name}${r.up ? ` · Klan ${r.lvl}. seviyeye yükseldi!` : ''}`); reload();
 };
+function updateNoticeForm(box) {
+  let valid = box.querySelector('#klmin').validity.valid;
+  for (const field of box.querySelectorAll('textarea')) {
+    const lines = field.value.split('\n').filter(line => line.trim()).length;
+    const overflow = lines > 6;
+    const count = field.closest('label').querySelector('.note-count');
+    count.textContent = overflow ? 'En fazla 6 satır' : `${field.value.length} / ${field.maxLength}`;
+    field.setAttribute('aria-invalid', String(overflow));
+    valid = valid && !overflow;
+  }
+  box.querySelector('[data-a=klNoticeSave]').disabled = !valid;
+}
 ACT.klNotice = () => {
   const C = cur().data?.clan; if (!C) return;
+  const editor = (id, title, hint, value) => `<label><b>${title}<span class="note-count"></span></b>
+    <small>${hint} · 6 satır</small><textarea id="${id}" maxlength="400" rows="6" placeholder="${title}">${esc(value || '')}</textarea></label>`;
   showModal(`<h2>Duyuru ve tanıtım</h2><div class="in kl-notes">
-    <label><b>Klan içi duyuru</b><small>Yalnızca üyeler görür</small><textarea id="klnote" maxlength="400" rows="8" placeholder="Üyelere duyuru">${esc(C.notice)}</textarea></label>
-    <label><b>Tanıtım</b><small>Herkese açık: sıralamadaki klan sayfasında görünür</small><textarea id="klpromo" maxlength="400" rows="8" placeholder="Klanını tanıt">${esc(C.promo || '')}</textarea></label>
+    ${editor('klnote', 'Klan içi duyuru', 'Yalnızca üyeler', C.notice)}
+    ${editor('klpromo', 'Tanıtım', 'Herkese açık', C.promo)}
     <label class="kl-minp"><b>Başvuru için en düşük güç</b><input type="number" id="klmin" min="0" max="99999999" value="${C.minPower || 0}" inputmode="numeric"></label>
-    </div><div class="mbtns"><button class="btn" data-a="klNoticeSave">Kaydet</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`, 'kl-wide diyar-dialog diyar-notice');
+    </div><div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button><button class="btn" data-a="klNoticeSave">Kaydet</button></div>`, 'kl-wide diyar-dialog diyar-notice');
+  updateNoticeForm($('#klnote').closest('.diyar-notice'));
 };
 ACT.klNoticeSave = async () => { if (await run('clan.settings', { notice: $('#klnote').value, promo: $('#klpromo').value, minPower: Math.max(0, Math.floor(+$('#klmin').value || 0)) })) { closeModal(); reload(); } };
 
@@ -285,7 +304,7 @@ function members(D) {
   const C = D.clan, me = D.me.rank, mine = RANKS[me].order;
   const list = [...C.members].sort((a, b) => RANKS[b.rank].order - RANKS[a.rank].order || b.power - a.power);
   const manage = m => !m.me && RANKS[m.rank].order < mine && (can(me, 'kick') || can(me, 'rank'));
-  const actions = list.some(manage);
+  const actions = list.some(m => m.me || manage(m));
   return `${C.apps.length ? `<h3>Başvurular <span class="mut">· ${C.apps.length}</span></h3>${C.apps.map(a => `<div class="row">${clanIcon('member')}<div class="grow"><b>${esc(a.name)}</b><br><span class="mut">Sv. ${a.lvl} · güç ${fmt(a.power)}</span></div><button class="btn sm green" data-a="klAccept" data-id="${esc(a.id)}">Onayla</button><button class="btn sm" data-a="klReject" data-id="${esc(a.id)}">Reddet</button></div>`).join('')}` : ''}
     <h3 class="kl-register">Üye listesi ve bağış</h3>
     <div class="kl-roster" role="table" aria-label="Üyeler ve toplam bağışları">
@@ -295,7 +314,7 @@ function members(D) {
         <div role="cell">${m.bot && !String(m.id).startsWith('bot:') ? tName(m.name, m.ti, m.rk) : `<button class="kl-link" data-a="pcard" data-id="${esc(m.id)}">${tName(m.name, m.ti, m.rk)}</button>`}
           <small>Sv. ${m.lvl} · ${fmt(m.power)} güç</small></div>
         <div role="cell"><b>${fmt(m.don)}</b><small>Giriş · ${ago(m.seen)}</small></div>
-        ${manage(m) ? `<div role="cell"><button class="btn sm" data-a="klMember" data-id="${esc(m.id)}" aria-label="${esc(m.name)} için yönetim">Yönet</button></div>` : actions ? '<div role="cell"></div>' : ''}
+        ${m.me ? '<div role="cell"><button class="btn sm" data-a="klSelf" aria-label="Klan üye kartım">Kartım</button></div>' : manage(m) ? `<div role="cell"><button class="btn sm" data-a="klMember" data-id="${esc(m.id)}" aria-label="${esc(m.name)} için yönetim">Yönet</button></div>` : actions ? '<div role="cell"></div>' : ''}
       </div>`).join('')}
     </div>
     <div class="row kl-open"><div class="grow"><b>Üye alımı:</b> ${C.open ? 'herkese açık (isteyen doğrudan katılır)' : 'başvuruyla (yetkili onaylar ya da davet eder)'}</div>${can(me, 'notice') ? `<button class="btn sm" data-a="klOpen" data-open="${C.open ? 0 : 1}">${C.open ? 'Başvuruya çevir' : 'Herkese aç'}</button>` : ''}</div>
@@ -307,15 +326,20 @@ function members(D) {
 ACT.klAccept = async d => { const r = await run('clan.accept', { id: d.id }); if (r) { toast(r.gone ? 'Bu oyuncu başka bir klana katılmış; başvuru silindi.' : 'Başvuru onaylandı.'); reload(); } };
 ACT.klReject = async d => { if (await run('clan.reject', { id: d.id })) reload(); };
 ACT.klOpen = async d => { if (await run('clan.settings', { open: d.open === '1' })) reload(); };
+ACT.klSelf = () => {
+  const member = cur().data?.clan?.members.find(m => m.me);
+  if (member) ACT.klMember({ id: String(member.id) });
+};
 ACT.klMember = d => {
   const D = cur().data, m = D?.clan.members.find(x => String(x.id) === d.id); if (!m) return;
-  const me = D.me.rank, opts = can(me, 'rank') ? RANK_KEYS.filter(k => k !== 'reis' && k !== m.rank && RANKS[k].order < RANKS[me].order) : [];
+  const me = D.me.rank, manage = !m.me && RANKS[m.rank].order < RANKS[me].order;
+  const opts = manage && can(me, 'rank') ? RANK_KEYS.filter(k => k !== 'reis' && k !== m.rank && RANKS[k].order < RANKS[me].order) : [];
   const C = D.clan;
   showModal(`<h2>Klan üye kartı ve duyuru</h2><div class="in kl-management">
     <section><h3>${tName(m.name, m.ti, m.rk)}</h3><p>${rankChip(m.rank)} Sv. ${m.lvl} · ${fmt(m.power)} güç${m.il ? ` · ${ilvTag(m.il)}` : ''}</p><p class="mut">Klana katılış: ${ago(m.joined)} · son giriş: ${ago(m.seen)} · toplam bağış: ${fmt(m.don)} akçe</p>
-    <div class="mbtns">${opts.map(k => `<button class="btn sm" data-a="klRank" data-id="${esc(m.id)}" data-rank="${k}">${RANKS[k].name} yap</button>`).join('')}
+    ${manage ? `<div class="mbtns">${opts.map(k => `<button class="btn sm" data-a="klRank" data-id="${esc(m.id)}" data-rank="${k}">${RANKS[k].name} yap</button>`).join('')}
       ${can(me, 'kick') ? `<button class="btn sm red tehlike" data-a="klKick" data-id="${esc(m.id)}" data-name="${esc(m.name)}">Klandan çıkar</button>` : ''}
-      ${can(me, 'transfer') && !m.bot ? `<button class="btn sm blue" data-a="klTransfer" data-id="${esc(m.id)}" data-name="${esc(m.name)}">Reisliği devret</button>` : ''}</div>
+      ${can(me, 'transfer') && !m.bot ? `<button class="btn sm blue" data-a="klTransfer" data-id="${esc(m.id)}" data-name="${esc(m.name)}">Reisliği devret</button>` : ''}</div>` : ''}
     </section>
     <section><h3>Klan içi duyuru</h3>
       <p class="kl-txt"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</p>

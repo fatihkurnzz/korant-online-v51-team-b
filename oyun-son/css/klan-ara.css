@@ -425,7 +425,7 @@
   gap:.35em;text-align:left;align-items:center;padding:.32em .75em;margin-bottom:.24em;
   background:var(--book-paper);color:#fff6e3
  }
- #game #win .clan-desk .kl-roster:has([data-a=klMember]) [role=row] {
+ #game #win .clan-desk .kl-roster:has([data-a=klMember],[data-a=klSelf]) [role=row] {
   grid-template-columns:minmax(0,22fr) minmax(0,41fr) minmax(0,33fr) max(60px,4.7em)
  }
  #game #win .clan-desk .kl-roster .kl-person.me {background:linear-gradient(90deg,#c4832747,#bd852722),var(--book-paper);box-shadow:inset 3px 0 #e1ad57}
@@ -438,7 +438,7 @@
   overflow-wrap:anywhere;line-height:1.2!important;text-decoration:underline;text-decoration-color:#bca37188
  }
  #game #win .clan-desk .kl-roster .btn {
-  display:grid!important;place-items:center;min-width:0!important;width:100%!important;
+  min-height:44px!important;display:grid!important;place-items:center;min-width:0!important;width:100%!important;
   font:600 max(11px,calc(.78 * var(--letter)))/1.1 "K11 Sans",Arial,sans-serif!important;
   white-space:nowrap!important;text-transform:none!important;letter-spacing:0!important;
   background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;

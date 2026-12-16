@@ -670,3 +670,22 @@
  #game #modal .dungeon-weeks .rotation .pv-gain {color:#b9e599}
  #game #modal .dungeon-weeks .rotation b,#game #modal .oto-intro .in b {color:#ffdb91}
 }
+
+@layer astra {
+ html #game #modal>.diyar-notice .kl-notes label>b {
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3em;color:#ffe1a3
+ }
+ html #game #modal>.diyar-notice .note-count {font:500 .92em/1.2 Arial,sans-serif;color:#e3d6be;font-variant-numeric:tabular-nums}
+ html #game #modal>.diyar-notice label:has([aria-invalid=true]) .note-count {color:#ffab96}
+ html #game #modal>.diyar-notice .kl-notes :is(textarea[aria-invalid=true],input:invalid) {outline:2px solid #fa8769!important}
+ html #game #modal>.diyar-notice .mbtns>.btn:disabled {opacity:.65;filter:grayscale(1)}
+}
+@layer astra {
+ html #game #modal>.diyar-member .kl-management section:first-child .mbtns {
+  grid-template-columns:repeat(2,minmax(0,1fr))
+ }
+ html #game #modal>.diyar-member .kl-management section:first-child .mbtns>.btn {
+  width:100%!important;min-width:0!important;padding:.25em!important
+ }
+ html #game #modal>.diyar-member .kl-management .mbtns>.btn:is([data-a=klTransfer],[data-a=klKick]) {grid-column:1/-1}
+}
