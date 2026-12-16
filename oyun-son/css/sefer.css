@@ -89,11 +89,13 @@
  #game #win[data-scr=sefer] .zonerow button:disabled {opacity:1!important;filter:none!important;color:#c4b9aa!important;background:#141215!important;border-color:#635442!important}
  #game #win[data-scr=sefer] .sf-kap {min-height:144px!important;flex:1 0 144px!important;flex-direction:column!important;gap:1cqh!important}
  #game #win[data-scr=sefer] .sf-gor {
+  background-position:center 48%!important;background-size:cover!important;background-repeat:no-repeat!important;
   flex:1 1 0!important;min-height:90px!important;min-width:0!important;overflow:auto!important;
   border:2px ridge #b29254!important;border-radius:var(--round)!important;box-shadow:0 0 0 2px #090706!important;
   scrollbar-width:thin;scrollbar-color:#97723c #151313;touch-action:pan-x pan-y
  }
  #game #win[data-scr=sefer] .sf-tuval {
+  background:linear-gradient(#100e1835,#100b0421 50%,#130a0a5e)!important;
   width:max(1540px,126cqw,158cqh)!important;height:auto!important;aspect-ratio:3061/1312;
   box-shadow:inset 0 0 3em #150802
  }
@@ -231,10 +233,15 @@
  #game .road-land,#game .road-land i,#game .road-trace {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
  #game .road-land {filter:sepia(.19) saturate(.88) brightness(.78)}
  #game .road-land i {background:center/cover no-repeat}
- #game .road-land i:nth-child(1) {background-image:url(../sahneler/savas_vahran_ovasi.webp);mask-image:radial-gradient(ellipse 48% 69% at 2% 92%,black 58%,transparent)}
- #game .road-land i:nth-child(2) {background-image:url(../sahneler/savas_kul_gecidi.webp);mask-image:radial-gradient(ellipse 50% 72% at 29% 19%,black 36%,transparent)}
- #game .road-land i:nth-child(3) {background-image:url(../sahneler/savas_kizil_bahar.webp);mask-image:radial-gradient(ellipse 48% 72% at 78% 11%,black 26%,transparent)}
- #game .road-land i:nth-child(4) {background-image:url(../sahneler/savas_sisli_cukur.webp);mask-image:radial-gradient(ellipse 48% 56% at 54% 85%,black 39%,transparent)}
+ #game .road-land i:nth-child(1) {background-image:url(../sahneler/savas_vahran_ovasi.webp)}
+ #game #win .sf-gor[data-land="1"] {background-image:var(--vadi,url(../sahneler/savas_vahran_ovasi.webp))!important}
+ #game .road-land i:nth-child(1) {mask-image:radial-gradient(ellipse 48% 69% at 2% 92%,black 58%,transparent)}
+ #game .road-land i:nth-child(2), #game #win .sf-gor[data-land="2"] {background-image:url(../sahneler/savas_kul_gecidi.webp)!important}
+ #game .road-land i:nth-child(2) {mask-image:radial-gradient(ellipse 50% 72% at 29% 19%,black 36%,transparent)}
+ #game .road-land i:nth-child(3), #game #win .sf-gor[data-land="3"] {background-image:url(../sahneler/savas_kizil_bahar.webp)!important}
+ #game .road-land i:nth-child(3) {mask-image:radial-gradient(ellipse 48% 72% at 78% 11%,black 26%,transparent)}
+ #game .road-land i:nth-child(4), #game #win .sf-gor[data-land="4"] {background-image:url(../sahneler/savas_sisli_cukur.webp)!important}
+ #game .road-land i:nth-child(4) {mask-image:radial-gradient(ellipse 48% 56% at 54% 85%,black 39%,transparent)}
  #game .road-land::after {content:"";position:absolute;inset:0;box-shadow:inset 0 0 6cqw 1cqw #150d07,inset 0 0 10px 3px #080607}
  #game .road-trace {fill:none;stroke:#ffd077;stroke-linecap:round;stroke-dasharray:.1 17;stroke-width:6;filter:drop-shadow(0 0 2px #ff8d1a) drop-shadow(1px 2px 2px #090403)}
  #game .road-keep {position:absolute;left:76%;top:7%;width:21%;height:38%;background:var(--v15-asama-rozeti-boss-kizil) center/contain no-repeat;filter:drop-shadow(0 0 10px #f45116)}

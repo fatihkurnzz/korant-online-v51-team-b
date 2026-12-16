@@ -4,6 +4,7 @@
 import { S, now } from './api.js';
 import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, xpGain, lootBox } from './ui-core.js';
 import { playerPreview } from './kahraman-renk.js';
+import { r4Hazir } from './rev04.js';
 import { ri, svg } from './icons.js';
 import { PREMIUM, WAR_BONUS, UNLOCK } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
@@ -193,7 +194,7 @@ ACT.havKos = async () => {
 ACT.havAtla = async d => { const r = await run('quick.skip', { via: d?.v === 'prem' ? 'prem' : 'tok' }); if (!r) return; toast(r.via === 'prem' ? 'Premium hakkı kullanıldı: bekleme kalktı.' : 'Token kullanıldı: bekleme kalktı.'); HV.info = null; sonDurum = durum(); redraw(); havBilgi(true); };
 
 // ---------- Sefer haritası (Kapı → Bölgeler): panorama + çalışma anında çizilen düğümler ----------
-// Koordinatlar: panoramanın yüzdesi (kırpılmamış 3061×1312); aşama sırası = düğüm sırası. Kimlik/zorluk/ilerleme shared/zones.js'ten.
+// Koordinatlar: kayan rota tuvalinin yüzdesi (3061×1312), bölge manzarası sabit; aşama sırası = düğüm sırası. Kimlik/zorluk/ilerleme shared/zones.js'ten.
 const ROTA = [
   [[6,88],[9.2,82.6],[12.3,77.1],[16.1,74.8],[19.9,73.4],[23.5,69.8],[27,65.5],[30.6,63.8],[34.5,65.7],[38.3,67.7],[41.8,64.3],[45.2,59.7],[48.7,55.5],[52.4,52.7],[56.2,50.1],[60,51.8],[63.9,53.5],[67.7,56],[71.4,58.8],[75.1,57.9],[78.7,54.3],[82.5,53],[86.5,53],[90.2,50.7],[94,48]],
   [[5,77],[11,71],[17.1,65],[23.3,61.3],[29.7,61.3],[34.7,71.1],[40.2,76.9],[46.3,71.3],[50.9,60.3],[52.6,45.6],[50.1,32.6],[53.6,30],[58,36.1],[58,51.4],[59.8,65.7],[63.1,78.8],[67.6,90],[71.5,79.8],[76.2,70],[82.3,64.3],[86.6,52.8],[86.1,39.8],[82.3,28],[76.3,24],[70,28]],
@@ -219,6 +220,11 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
   // Pencere açılış geçişinde ölçü henüz oturmamış olabilir: oyuncu elle kaydırana dek odak yinelenir.
   const odakla = () => {
     const g = document.querySelector('#win .sf-gor'), d = g?.querySelectorAll('.sf-d')[hedef]; if (!g || !d || sfOdak !== anahtar) return;
+    if (g.dataset.land === '1' && !g.style.getPropertyValue('--vadi')) {
+      r4Hazir('vahran:vadi').then(url => {
+        if (url && g.isConnected && g.dataset.land === '1') g.style.setProperty('--vadi', 'url("' + url + '")');
+      });
+    }
     const previous = g.querySelector('.sf-d.simdi');
     if (previous && previous !== d) {
       previous.classList.remove('simdi');
@@ -246,7 +252,7 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
   requestAnimationFrame(odakla); setTimeout(odakla, 260);
   // Mevcut bölgenin son açık düğümü. Aynı stage eylemi hazırlık ekranına gider.
   const current = stages[hedef];
-  return `<div class="sf-kap"><div class="sf-gor"><div class="sf-tuval" style="background-image:url(img/v51k/sefer_${Z.id}.webp)"><svg class="sf-yol" viewBox="0 0 ${SF_EN} ${SF_BOY}" preserveAspectRatio="none" aria-hidden="true"><path class="sf-y0" d="${yol}"/>${gecen ? `<path class="sf-y1" d="${gecen}"/>` : ''}</svg>${dugum}</div></div>
+  return `<div class="sf-kap"><div class="sf-gor" data-land="${Z.id}"><div class="sf-tuval"><svg class="sf-yol" viewBox="0 0 ${SF_EN} ${SF_BOY}" preserveAspectRatio="none" aria-hidden="true"><path class="sf-y0" d="${yol}"/>${gecen ? `<path class="sf-y1" d="${gecen}"/>` : ''}</svg>${dugum}</div></div>
     <div class="route-actions">
       <button class="btn sm sf-diyar" data-a="routeOverview">‹ Bölgeler</button>
       <button class="route-focus" data-a="routeFocus" aria-label="Geçerli aşamayı göster">${svg('zones')} <span>${current.n}/${stages.length}</span></button>
