@@ -2,7 +2,7 @@
 // Kural yok: bütün kararlar shared/kesif.js + kesifops.js'te (sunucu/yerel kip aynı kod); burası yalnız görünüm ve istek.
 // Görseller tembel iner: kit (img/v51k/kit.bin: 7 yüzey + ikon atlası) ilgili ekran ilk açılınca; panoramalar yalnız seçilen bölgede.
 import { S, now } from './api.js';
-import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, xpGain, lootBox } from './ui-core.js';
+import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, energyNow, xpGain, lootBox } from './ui-core.js';
 import { playerPreview } from './kahraman-renk.js';
 import { r4Hazir } from './rev04.js';
 import { ri, svg } from './icons.js';
@@ -189,7 +189,17 @@ ACT.havKos = async () => {
   HV.info = null; sonDurum = durum();
   if (!r) return havBilgi(true);
   hooks.sfx?.(r.win ? 'win' : 'lose');
-  showModal(`<h2>Hızlı Av</h2><div class="in"><p><b class="${r.win ? 'up' : 'down'}">${r.win ? 'Zafer' : 'Yenilgi'}</b> · ${esc(r.title || '')}</p>${r.win ? `<p>${stars(r.stars)}</p><p>${ri('xp')} ${xpGain(r.xp, lv)} · ${ri('akce')} +${fmt(r.akce)} akçe</p>${r.levels ? `<p class="up">Seviye atladın: ${lv} → ${S.lvl}</p>` : ''}${r.loot?.length ? lootBox(r.loot) : '<p class="mut">Eşya düşmedi.</p>'}<p class="mut">Sefer savaşı ve Hızlı Av ${Math.round(HAV.cdMs / 60000)} dakika bekler.</p>` : '<p class="mut">Av kaybedildi: enerji harcandı, ödül yok. Bekleme başlamadı.</p>'}<div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`, 'diyar-dialog diyar-sweep');
+  showModal(`<h2>Hızlı Av</h2><div class="in">
+    <div class="series-tally"><b>${esc(r.title || '')}</b>
+      ${r.win ? `<strong>Zafer</strong><span>${stars(r.stars)}</span>` : '<b class="down">Yenilgi</b>'}</div>
+    <div class="series-gains">
+      ${r.win ? `<span>${ri('xp')} ${xpGain(r.xp, lv)}</span><span>${ri('akce')} +${fmt(r.akce)} akçe</span>` : ''}
+      <span>${ri('energy')} Kalan enerji ${fmt(energyNow().e)}</span></div>
+    ${r.win ? `${r.levels ? `<p class="up">Seviye atladın: ${lv} → ${S.lvl}</p>` : ''}
+      ${r.loot?.length ? lootBox(r.loot) : '<p class="mut">Eşya düşmedi.</p>'}
+      <p class="mut">Sefer savaşı ve Hızlı Av için bekleme süresi ${Math.round(HAV.cdMs / 60000)} dakika.</p>`
+      : '<p class="mut">Av kaybedildi. Enerji harcandı, ödül yok. Bekleme başlamadı.</p>'}
+    </div><div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div>`, 'diyar-dialog diyar-sweep series-result');
   redraw(); havBilgi(true);
 };
 ACT.havAtla = async d => { const r = await run('quick.skip', { via: d?.v === 'prem' ? 'prem' : 'tok' }); if (!r) return; toast(r.via === 'prem' ? 'Premium hakkı kullanıldı: bekleme kalktı.' : 'Token kullanıldı: bekleme kalktı.'); HV.info = null; sonDurum = durum(); redraw(); havBilgi(true); };
