@@ -397,3 +397,27 @@
   line-height:1.32!important;font-size:max(12px,1.05cqw)!important
  }
 }
+
+/* Yatay telefonda örnek altyazı, ayarları aşağı kaydırmadan okunabilsin. */
+@layer korant {
+ #game #win[data-scr=ayarlar] .ay-erisim .ae-sample {
+  background:#0c0b0c var(--dial-plate) center/174% 190% no-repeat;
+  background-blend-mode:multiply;border-color:var(--metal);color:#ffefce
+ }
+ #game #win[data-scr=ayarlar] .ay-erisim .ae-sample[data-ae-contrast=true] {
+  background:#000;color:white;border-color:#fff
+ }
+ #game #win[data-scr=ayarlar] .ay-erisim .ae-read .row+.row {border-top:1px solid #cfad6e3d!important}
+ #game #win[data-scr=ayarlar] .ay-erisim .ae-more {
+  background:var(--a-ui_halk_btn_secondary_muted) center/100% 100% no-repeat!important;
+  color:var(--ko-light)!important;padding:.55em 2em!important;
+  font:600 max(12px,1.12cqw)/1.25 var(--ko-font)!important
+ }
+ @container dial (height < 600px) {
+  #game #win[data-scr=ayarlar] .ay-erisim .ae {display:flex;flex-direction:column}
+  #game #win[data-scr=ayarlar] .ay-erisim .ae>* {flex:none}
+  #game #win[data-scr=ayarlar] .ay-erisim .ae-sample {
+   order:-1;margin:0 3px 1cqh;padding:.48em .7em;gap:.18em .65em;min-height:36px
+  }
+ }
+}

@@ -97,6 +97,10 @@ export function pathPanel(hid) {
 ACT.pathRow = d => {
   const panel = document.querySelector('.specialization');
   const top = panel?.scrollTop || 0;
+  // İki kart aynı basamağı seçer. Klavye odağı yalnızca kaynak kartta kalır.
+  const active = document.activeElement;
+  const focusKey = panel?.contains(active) && active.matches('.paths-row:focus-visible')
+    ? active.closest('.paths-rows')?.dataset.key : null;
   const scroll = [...document.querySelectorAll('.paths-rows')].map(el=>el.scrollLeft);
   YV.row = +d.i || 0;
   redraw();
@@ -105,6 +109,7 @@ ACT.pathRow = d => {
     el.scrollLeft = scroll[i] || 0;
     const selected = el.querySelector('[aria-pressed=true]');
     if (!selected) return;
+    if (focusKey === el.dataset.key) selected.focus({ preventScroll: true });
     const left = selected.offsetLeft, right = left + selected.offsetWidth;
     if (el.scrollLeft > left) el.scrollLeft = left;
     else if (right > el.scrollLeft + el.clientWidth) el.scrollLeft = right - el.clientWidth;
