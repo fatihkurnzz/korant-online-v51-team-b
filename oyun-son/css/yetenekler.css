@@ -259,7 +259,7 @@
 }
 
 @layer astra {
- html #game #modal>.box.diyar-dialog.path-guide {--dw:clamp(660px,calc(.73 * var(--lw)),1360px)}
+ html #game #modal>.box.diyar-dialog.diyar-path.path-guide {--dw:clamp(660px,calc(.73 * var(--lw)),1360px)}
  #game #modal .path-guide .guide-row {
   display:grid;grid-template-columns:21% 1fr 1fr;align-items:center;gap:.55em;
   padding:clamp(3px,.8vh,12px) .72em;border:1px solid var(--edge);border-radius:5px;
@@ -297,6 +297,15 @@
  }
 }
 @layer astra {
+ @media (min-height:540px) and (min-width:900px) {
+  html #game #modal>.box.diyar-dialog.path-guide {
+   font-size:clamp(14px,min(1.16vw,2.1vh),28px)!important;
+   --gap:clamp(10px,1.9vh,26px)
+  }
+  #game #modal .path-guide .guide-row {padding:1.4vh 1.1em;gap:1em}
+  #game #modal .guide-row button {padding:.45em 1em}
+  html #game #modal>.diyar-dialog.path-guide>.guide-action {padding:1.4vh 1.2em!important}
+ }
  @media (max-height:360px) {
   html #game #modal>.box.diyar-dialog.path-guide>h2 {display:flex!important;align-items:center!important;box-sizing:border-box!important;min-height:44px!important;height:44px!important;padding-block:0!important;margin:0!important}
   html #game #modal>.box.diyar-dialog.path-guide>.guide-action {box-sizing:border-box!important;min-height:44px!important;height:44px!important;border:0!important}
