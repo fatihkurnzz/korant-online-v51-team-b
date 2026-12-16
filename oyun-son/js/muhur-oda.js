@@ -3,8 +3,7 @@ import { N, match, options } from '../shared/muhur.js';
 import { unitImg, esc, hooks } from './ui-core.js';
 
 const names=['Vuruş','Mana','Şifa','Kalkan','Yetenek'];
-const glyphs=['M12 1 4 13l8 10 8-10z','M17 2a10 10 0 1 0 5 14A10 10 0 0 1 17 2Z','M3 19Q0 4 21 2Q22 21 6 21L17 8Z','M2 4 12 1 22 4Q22 18 12 23Q2 18 2 4Z','M12 0 15 8 24 12 15 15 12 24 9 15 0 12 9 8Z'];
-const gem=k=>`<i class="stone s${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${glyphs[k]}"/></svg></i>`;
+const gem=k=>`<i class="stone s${k}" aria-hidden="true"></i>`;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 export async function runeBattle({setup,auto,step,onDone,onExit}) {
