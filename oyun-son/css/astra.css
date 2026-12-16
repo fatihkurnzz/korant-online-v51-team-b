@@ -1729,8 +1729,14 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #game #win[data-scr=ayarlar] #page .aypage :is(.dial-options>.row,.ntgrid>.row,.ayacc),
  html.r4-astra #game #win[data-scr=ayarlar] #page .aypage>.row {
-  background:linear-gradient(105deg,#35281bcc,#151315eb 65%,#271d16de),var(--r-nb4_deri) center/210px!important;
+  background:linear-gradient(107deg,var(--defter-ust),transparent 34%,#08080c44 76%),var(--r-nb4_deri) center/210px,#161318!important;
+  background-blend-mode:normal!important;
   border-color:#aa875494!important;box-shadow:var(--defter-golge)!important
+ }
+ /* Grafik seçenekleri daha geniş yüzeyler. Koyu şerit sağdaki anahtarları ayırır. */
+ html.r4-astra #game #win[data-scr=ayarlar] #page .aypage.ay-gfx .dial-options>.row {
+  background:linear-gradient(105deg,#35281bcc,#151315eb 65%,#271d16de),var(--r-nb4_deri) center/210px!important;
+  background-blend-mode:screen!important
  }
  html.r4-astra #game #win[data-scr=ayarlar] #page .aypage .grow>.mut,
  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room :is(.fr-empty p,.fr-quiet,.fr-top) {
