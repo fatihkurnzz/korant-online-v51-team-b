@@ -721,3 +721,25 @@
   outline:2px solid #ffe1a0!important;outline-offset:-3px
  }
 }
+
+/* Aynı metal kenar, eyleme göre farklı yüzey. Profil ve arma seçimi kendi dokusunu korur. */
+@layer korant {
+ html.r4-kit #game #win #page :is(.guild-sign [data-a=clanCreate],.guild-row>.btn,.clan-desk .clan-pane:is([data-view=hq],[data-view=gorev],[data-view=dukkan],[data-view=av]) button.btn) {
+  background:none!important;box-shadow:none!important;border:0!important;
+  border-image:var(--guild-metal,var(--r-nb3_control_sub)) 32 64 fill / 14% 8% stretch!important;
+  font-family:var(--ko-font)!important;color:var(--ko-light)!important;
+  text-shadow:0 1px 2px #130903,0 0 4px #000!important
+ }
+ html.r4-kit #game #win #page :is(.guild-sign,.guild-row,.clan-desk) button:is([data-a=clanCreate],[data-a=clanJoin],[data-a=clanApply],[data-a=klDonate],[data-a=klQuest],[data-a=klBuy]):enabled {
+  --guild-metal:var(--r-nb3_control_primary)
+ }
+ html.r4-kit #game #win #page :is(.guild-row,.clan-desk) button:is([data-a=clanUnapply],[data-a=clanDecline],.red):enabled {
+  --guild-metal:var(--r-nb3_control_danger)
+ }
+ html.r4-kit #game #win #page :is(.guild-sign,.guild-row,.clan-desk) button:disabled {
+  --guild-metal:var(--r-buton_devre_disi_v12_9slice)
+ }
+ html.r4-kit #game #win #page :is(.guild-sign button,.guild-row>.btn,.clan-desk .clan-pane button.btn):enabled:active {
+  filter:brightness(1.17)!important
+ }
+}

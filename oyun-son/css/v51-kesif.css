@@ -2,6 +2,7 @@
    Kit görselleri --k-* değişkenlerinden (img/v51k/kit.bin; ilgili ekran açılınca iner). Mevcut HUD ve diğer ekranlara dokunmaz. */
 .k-ik { display:inline-block; flex:none; background-image:var(--k-atlas, none); background-repeat:no-repeat; vertical-align:middle; }
 
+html[data-faction] #modal .box.k4sv .k4-kesif .k4-res { background-position:22% center; }
 /* ---------- Savaş menüsü: yan yana dört dikey kart ---------- */
 html[data-faction] #modal .box.k4sv { width:min(96vw, 860px); max-width:none; }
 html[data-faction].rot #modal .box.k4sv { width:min(96vh, 860px); }
@@ -15,8 +16,8 @@ html[data-faction] #modal .box.k4sv .k4-res::after { content:""; position:absolu
 html[data-faction] #modal .box.k4sv .k4-sefer .k4-res { background-image:url(../img/p27/card_sefer.webp); }
 html[data-faction] #modal .box.k4sv .k4-meydan .k4-res { background-image:url(../img/p27/card_meydan.webp); }
 html[data-faction] #modal .box.k4sv .k4-zindan .k4-res { background-image:url(../sahneler/zindan_gok_yarigi.webp); }
-html[data-faction="sancak"] #modal .box.k4sv .k4-kesif .k4-res { background-image:url(../img/v51k/kesif_sancak.webp); background-position:22% center; }
-html[data-faction="ocak"] #modal .box.k4sv .k4-kesif .k4-res { background-image:url(../img/v51k/kesif_ocak.webp); background-position:22% center; }
+html[data-faction="sancak"] #modal .box.k4sv .k4-kesif .k4-res, #win[data-scr="kesif"] .kf-sancak .kf-bg { background-image:url(../img/v51k/kesif_sancak.webp); }
+html[data-faction="ocak"] #modal .box.k4sv .k4-kesif .k4-res, #win[data-scr="kesif"] .kf-ocak .kf-bg { background-image:url(../img/v51k/kesif_ocak.webp); }
 html[data-faction] #modal .box.k4sv .k4-kart::after { content:""; position:absolute; inset:0; pointer-events:none; border-style:solid; border-width:18px 16px; border-image:var(--k-giris-kart, none) 110 96 / 20px 17px stretch; }
 html[data-faction] #modal .box.k4sv .k4-bas { position:relative; z-index:1; display:flex; flex-direction:column; gap:2px; padding:12px 6px 0; }
 html[data-faction] #modal .box.k4sv .k4-bas b { font:700 17px/1.1 Cinzel, Georgia, serif; letter-spacing:.04em; text-transform:uppercase; color:#ffe3a6; text-shadow:0 1px 2px #000, 0 0 8px #000; }

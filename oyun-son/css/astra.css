@@ -975,7 +975,6 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra #modal .k4sv .k4-res::after {content:none!important}
  html.r4-astra #modal .k4sv .k4-sefer .k4-res {background-image:url(../sahneler/savas_kul_gecidi.webp)!important}
  html.r4-astra #modal .k4sv .k4-meydan .k4-res {background-image:url(../sahneler/savas_pvp_arena.webp)!important}
- html.r4-astra #modal .k4sv .k4-kesif .k4-res {background:url(../sahneler/savas_vahran_ovasi.webp) center/cover!important}
  html.r4-astra #modal .k4sv .k4-bas {
   margin:5px 5px 0!important;padding:6px 4px!important;
   background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important
@@ -1021,55 +1020,6 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra #modal>.box.k4sv .k4-alt {flex-wrap:nowrap!important}
  html.r4-astra #modal>.box.k4sv .k4-alt button {min-width:44px!important;flex:1 1 0;max-width:216px!important;padding:0 5px!important}
  html.r4-astra #modal>.box.onl .onx-loot {font-size:clamp(11px,calc(var(--lw)*.014),16px)!important}
-}
-
-/* Keşif kartındaki Vahran yoluna oyuncunun kendi karakteriyle girilir. */
-html:not(.r4-astra) .kf-explorer {display:none}
-@layer astra {
- html.r4-astra #win[data-scr=kesif]>.scrim {
-  background:transparent!important;backdrop-filter:none!important
- }
- html.r4-astra #win[data-scr=kesif] #page {padding:0!important;overflow:hidden!important}
- html.r4-astra #win[data-scr=kesif] #page::after {content:none!important}
- html.r4-astra #win .kf {min-height:0!important;container:trail / size}
- html.r4-astra #win .kf-bg {background:url(../sahneler/savas_vahran_ovasi.webp) center 62%/cover no-repeat!important}
- html.r4-astra #win .kf-explorer {
-  display:block;position:absolute;inset:6% 60% 2% 0;pointer-events:none
- }
- html.r4-astra #win .kf-explorer::before {
-  content:'';position:absolute;inset:84% 16% 0;background:radial-gradient(ellipse,#110e08cc,transparent 70%)
- }
- html.r4-astra #win .kf-explorer :is(img,canvas.hero-tone) {
-  position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
-  filter:drop-shadow(1px 4px 5px #1e120dbb)
- }
- html.r4-astra #win .kf-panel {
-  width:clamp(314px,56%,640px)!important;max-width:94%;max-height:96%!important;
-  border:0!important;border-image:var(--a-ui_halk_card_frame_9slice) 44 fill / 12px!important;
-  padding:14px!important;overflow:auto!important;overscroll-behavior:contain;gap:5px!important;
-  justify-content:safe center!important;scrollbar-width:thin;filter:drop-shadow(0 2px 5px #0009)!important
- }
- html.r4-astra #win .kf-panel>* {flex-shrink:0!important}
- html.r4-astra #win .kf-sureler {grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(66px,1.3fr)!important}
- html.r4-astra #win .kf-sure {
-  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
-  border:0!important;min-height:58px!important;color:var(--a-yazi)!important
- }
- html.r4-astra #win .kf-sure.on {background-image:var(--r-buton_kusan_altin_v9_9slice)!important;color:white!important;text-shadow:0 1px 2px #000}
- html.r4-astra #win .kf-sure.kil {background-image:var(--r-buton_devre_disi_v12_9slice)!important}
- html.r4-astra #win .kf-panel :is(.kf-git,.kf-don) {
-  background:var(--r-buton_birincil_v9_9slice) center/100% 100% no-repeat!important;
-  color:var(--a-yazi)!important;min-height:44px!important;padding:4px 18px!important;border:none!important
- }
- html.r4-astra #win .kf-panel :is(.kf-git,.kf-don)::before {content:none!important}
- html.r4-astra #win .kf-saat .k-ik {background:var(--a-bildirim-kesif-ikon_256) center/contain no-repeat!important}
- html.r4-astra #win .kf-saat.bitti .k-ik {background-image:var(--a-ui-icon-completed-seal_256)!important}
- @container trail (height < 280px) {
-  html.r4-astra #win .kf-panel {gap:2px!important;padding-block:9px!important}
-  html.r4-astra #win .kf-panel .kf-bas {font-size:15px!important}
-  html.r4-astra #win .kf-sure {min-height:50px!important}
-  html.r4-astra #win .kf-uyari {font-size:11px!important}
- }
 }
 
 /* Karakter alt sekmeleri ve Ansiklopedi. Ağaç bağlantılarının koordinatını
@@ -1460,7 +1410,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
  :is(#game #gvlock,#game #kayit-kurtar) .notice-card button.btn::after {content:none!important;display:none!important}
 }
 
-#game #page :is(.kf-explorer,.b3-onz-sahne):has(>.hero-tone)>img[data-preview] {display:none!important}
+#game #page .b3-onz-sahne:has(>.hero-tone)>img[data-preview] {display:none!important}
 
 /* Açılır pencerelerin altında o anki sahne çalışmaya devam eder.
    Gerçek iç mekânlar, harita ve oyun sahneleri kendi çizimlerini korur. */

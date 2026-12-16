@@ -1,58 +1,28 @@
-/* R040 · Vahran'da keşif */
+/* Kamp ve süre paneli v51-kesif.css ile ortak. */
 @layer astra {
- #game #win.full[data-scr=kesif]:not(.icm-kapali) .wbody:has(#page) {grid-template-rows:minmax(0,1fr)!important}
- #game #win.full[data-scr=kesif] #page .kf.social-room {
-  --unit:clamp(11px,2.14vmin,29px);--g:clamp(4px,1.1vmin,16px);
-  display:grid!important;grid-template-columns:58fr 42fr;grid-template-rows:minmax(0,1fr);
-  width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;
-  align-items:stretch!important;justify-content:stretch!important;gap:0!important;isolation:isolate;
-  font:500 var(--unit)/1.2 "Source Serif 4",Georgia,serif!important;padding:1.8vmin 1.6vw!important;
-  background:var(--a-tas) var(--a-derin)!important;border:none!important;box-shadow:none!important;
-  overflow:hidden!important;margin:0!important
+ #game #win.full[data-scr=kesif]>.scrim {background:transparent!important;backdrop-filter:none!important}
+ #game #win.full[data-scr=kesif] #page {padding:0!important;overflow:hidden!important}
+ #game #win.full[data-scr=kesif] #page::after {content:none!important}
+ #game #win.full[data-scr=kesif] .wbody:has(#page) {grid-template-rows:minmax(0,1fr)!important}
+ #game #win.full[data-scr=kesif] .kf {min-height:0;container:trail / size}
+ #game #win.full[data-scr=kesif] .kf-panel {
+  width:clamp(318px,48%,620px);max-width:95%;max-height:96%!important;overflow:auto!important;overscroll-behavior:contain;
+  scrollbar-width:thin;justify-content:safe center;gap:5px
  }
- #game #win.full[data-scr=kesif] #page .kf-bg {
-  position:relative!important;inset:auto!important;grid-area:1/1;min-width:0;
-  background:#322016 url(../sahneler/diyar_haritasi.webp) center/100% 100% no-repeat!important;
-  filter:sepia(.24) brightness(1.04);border-radius:4px;
-  box-shadow:inset 0 0 3vmin #2718017d,0 3px 12px #000b
- }
- #game #win.full[data-scr=kesif] #page .kf-explorer {
-  position:relative!important;inset:auto!important;grid-area:1/1;align-self:end;justify-self:start;
-  height:35%;width:28%;margin:0 0 5% 4%;z-index:1;pointer-events:none
- }
- #game #win.full[data-scr=kesif] #page .kf-explorer :is(img,canvas.hero-tone) {filter:drop-shadow(0 3px 4px #160a09)}
- #game #win.full[data-scr=kesif] #page .kf-explorer::before {inset:80% 4% -6%;background:radial-gradient(ellipse,#251607,transparent 70%)}
- #game #win.full[data-scr=kesif] #page .kf-panel {
-  position:relative!important;inset:auto!important;grid-area:1/2!important;
-  align-self:stretch!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  width:auto!important;max-width:none!important;min-width:0!important;
-  height:100%!important;max-height:none!important;min-height:0!important;
-  margin:0!important;padding:calc(1.5 * var(--g)) 5%!important;gap:var(--g)!important;
-  background:var(--a-tas) var(--a-derin)!important;
-  border:2px solid #99733f!important;border-radius:6px;box-shadow:inset 0 0 0 2px #130e0b,inset 0 0 0 3px #91714888!important;
-  text-align:center;color:#f0dfc1;font:inherit!important;overflow:auto!important;overscroll-behavior:contain
+ #game #win.full[data-scr=kesif] .kf-panel>* {flex-shrink:0}
+ #game #win.full[data-scr=kesif] .kf-sure {min-height:54px}
+ #game #win.full[data-scr=kesif] .kf-panel :is(.kf-git,.kf-don) {min-height:44px!important;min-width:148px!important}
+ #game #win.full[data-scr=kesif] .kf-panel :is(h3,p) {margin:0!important}
+ #game #win.full[data-scr=kesif] .kf-panel .kf-sureler {grid-template-columns:repeat(4,minmax(44px,1fr)) minmax(64px,1.3fr)!important;gap:3px!important}
+ @container trail (height < 300px) {
+  #game #win.full[data-scr=kesif] .kf-panel {gap:2px!important;padding-block:0!important;border-block-width:9px!important}
+  #game #win.full[data-scr=kesif] .kf-bas {font-size:15px!important}
+  #game #win.full[data-scr=kesif] .kf-sure {min-height:48px!important}
+  #game #win.full[data-scr=kesif] .kf-uyari {font-size:11px!important;padding:2px!important}
  }
  #game #win.full[data-scr=kesif] #page .kf-panel button:focus-visible {outline:2px solid #ffe69c!important;outline-offset:-4px}
  #game #win.full[data-scr=kesif] #page .kf-git[aria-busy=true] {cursor:wait;filter:brightness(.75)}
- #game #win.full[data-scr=kesif] #page .kf-sureler {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:var(--g)!important}
- #game #win.full[data-scr=kesif] #page :is(.kf-sure,.kf-git,.kf-don) {
-  display:flex!important;align-items:center!important;justify-content:center!important;flex-flow:row nowrap!important;
-  margin:0!important;min-width:44px!important;width:100%!important;gap:.28em!important;
-  height:auto!important;min-height:max(44px,6.6vmin)!important;padding:0 .15em!important;
-  font:700 1.18em/1.1 Georgia,serif!important;color:#fff6e5!important;border:1px solid #a27b42!important;
-  box-shadow:inset 0 0 0 2px #1915109e,inset 0 0 0 3px #fff2cb1c!important;
-  background:linear-gradient(#2c3946,#122133)!important;border-radius:5px!important;text-shadow:0 1px 3px #000
- }
- #game #win.full[data-scr=kesif] #page .kf-sure :is(b,small,em) {font:inherit!important;line-height:inherit!important}
- #game #win.full[data-scr=kesif] #page .kf-sure em {color:#f7c35b!important;font-size:.9em!important}
- #game #win.full[data-scr=kesif] #page .kf-sure.on {background:linear-gradient(#846031,#352311)!important;box-shadow:inset 0 0 0 2px #d5b16b,0 0 9px #ffb61d5e!important}
- #game #win.full[data-scr=kesif] #page .kf-panel .kf-git {background:linear-gradient(#d29132,#734210)!important;border-color:#fac763!important;font-family:Cinzel,Georgia,serif!important}
- #game #win.full[data-scr=kesif] #page .kf-git:disabled {filter:grayscale(.8);opacity:.65}
- #game #win.full[data-scr=kesif] #page .kf-panel .kf-don {background:linear-gradient(#802f1f,#451411)!important}
- #game #win.full[data-scr=kesif] #page .kf-panel :is(p,h3) {margin:0!important;font:inherit!important;line-height:1.2!important}
- #game #win.full[data-scr=kesif] #page .kf-panel .kf-bas {color:#ffdf8b;font:700 1.34em/1.2 Cinzel,Georgia,serif!important}
- #game #win.full[data-scr=kesif] #page .kf-panel .kf-sec {color:#f0d397!important}
- #game #win.full[data-scr=kesif] #page .kf-panel .kf-oduller {display:flex!important;justify-content:space-evenly!important;align-items:center!important;gap:.3em!important}
+ #game #win.full[data-scr=kesif] #page .kf-panel .kf-oduller {gap:10px;flex-wrap:wrap}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-oduller>span {
   display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:center!important;
   min-width:0!important;padding:0!important;border:0!important;background:none!important;gap:.3em!important;font:inherit!important
@@ -74,19 +44,4 @@
  #game #modal>.box.trip-loot .in {display:grid!important;align-content:space-evenly;flex:1;text-align:center}
  #game #modal>.box.trip-loot p {font:600 clamp(12px,2.4vmin,27px)/1.3 Georgia,serif!important;margin:.4em 0;color:#f1d190}
  #game #modal>.box.trip-loot .btn {min-width:35%!important;min-height:44px!important;font:700 clamp(14px,2.4vmin,26px) Georgia,serif!important;color:#fff4db!important;background:linear-gradient(#af7b29,#7f4f17)!important;border:1px solid #dbaa44!important;border-radius:4px}
- @media(max-height:535px) {
-  #game #win.full[data-scr=kesif] #page .kf-sureler {grid-template-columns:1fr 1fr!important}
-  #game #win.full[data-scr=kesif] #page .kf-sure.pr {grid-column:1/-1}
-  #game #win.full[data-scr=kesif] #page .kf-panel {padding:5px 3%!important;gap:3px!important}
-  #game #win.full[data-scr=kesif] #page .kf-panel .kf-uyari {padding:.1em}
-  #game #win.full[data-scr=kesif] #page .kf.social-room {padding:.4vmin 1vw!important}
-  #game #win.full[data-scr=kesif] #page .kf[data-phase=idle] .kf-panel {gap:2px!important;padding:3px 2%!important}
-  #game #win.full[data-scr=kesif] #page .kf-panel .kf-sureler {gap:3px!important}
- }
- @media(max-width:520px) {
-  #game #win.full[data-scr=kesif] #page .kf.social-room {grid-template-columns:1fr;grid-template-rows:32% minmax(0,1fr)}
-  #game #win.full[data-scr=kesif] #page .kf-panel {grid-area:2/1!important}
-  #game #win.full[data-scr=kesif] #page .kf-sureler {grid-template-columns:1fr 1fr!important}
-  #game #win.full[data-scr=kesif] #page .kf-sure.pr {grid-column:1/-1}
- }
 }

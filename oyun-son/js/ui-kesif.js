@@ -3,7 +3,6 @@
 // Görseller tembel iner: kit (img/v51k/kit.bin: 7 yüzey + ikon atlası) ilgili ekran ilk açılınca; panoramalar yalnız seçilen bölgede.
 import { S, now } from './api.js';
 import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, energyNow, xpGain, lootBox } from './ui-core.js';
-import { playerPreview } from './kahraman-renk.js';
 import { r4Hazir } from './rev04.js';
 import { ri, svg } from './icons.js';
 import { PREMIUM, WAR_BONUS, UNLOCK, dayKey } from '../shared/content.js';
@@ -106,16 +105,14 @@ function kesifCiz() {
   } else {
     if (KESIF.durs[KV.dur].prem && !prem) KV.dur = 'k4';
     const od = kesifReward(S, KV.dur, prem ? KESIF.premMult : 1);
-    panel = `
+    panel = `<h3 class="kf-bas">Keşif Modu</h3>
       <div class="kf-sureler">${KESIF_KEYS.map(d => { const kil = KESIF.durs[d].prem && !prem; return `<button class="kf-sure${d === KV.dur ? ' on' : ''}${kil ? ' kil' : ''}${KESIF.durs[d].prem ? ' pr' : ''}" data-a="kesifSure" data-d="${d}" aria-disabled="${kil}" aria-pressed="${d === KV.dur}"><b>${DUR_AD[d][0]}</b><small>${DUR_AD[d][1]}</small>${KESIF.durs[d].prem ? '<em>Premium</em>' : ''}</button>`; }).join('')}</div>
       <p class="kf-sec">Tahmini Ödüller${prem ? ` · <span class="kf-2x">${ik('kesif_premium_2x', 18)} Premium 2×</span>` : ''}</p>
       <div class="kf-oduller"><span>${ri('akce')}<b>+${fmt(od.akce)}</b><small>Akçe</small></span><span>${ri('xp')}<b>${kesifXp(od.xp)}</b></span></div>
       <p class="kf-uyari">${svg('lock')}<span>Keşif sırasında savaşamazsın. Enerji harcanmaz.</span></p>
       <button class="btn red big kf-git" data-a="kesifCik"${S.battle ? ' disabled' : ''}>Keşfe Çık</button>`;
   }
-  const hero = playerPreview(S, 'explorer');
-  const explorer = hero ? `<div class="kf-explorer" aria-hidden="true">${hero}</div>` : '';
-  return `<div class="kf social-room kf-${halk()}" data-phase="${!k ? 'idle' : t < k.end ? 'active' : 'complete'}"><div class="kf-bg" role="img" aria-label="Vahran Diyar Haritası"></div>${explorer}<div class="kf-panel">${panel}</div></div>`;
+  return `<div class="kf kf-${halk()}" data-phase="${!k ? 'idle' : t < k.end ? 'active' : 'complete'}"><div class="kf-bg" aria-hidden="true"></div><div class="kf-panel">${panel}</div></div>`;
 }
 let starting = false;
 ACT.kesifSure = d => {
