@@ -475,3 +475,17 @@
   font-variant-numeric:tabular-nums;text-shadow:0 2px 2px #100900
  }
 }
+
+@layer korant {
+ /* Tam ekran çerçeve yatayda %0,9 içeride. Dokunma alanı daima görünür kalsın. */
+ html.r4-astra.nb6-ready #game #win.full[data-scr=sefer]:has(.road-atlas,.zsec)>.frame>header {
+  margin-inline:calc(-.9cqw + 1px)!important;
+ }
+ html.r4-astra #game #win.full[data-scr=sefer]:has(.campaign)>.frame>header h2 {
+  white-space:normal!important;line-height:1.08!important;max-width:calc(50cqw - 52px)!important;
+  font-size:clamp(12px,1.85cqw,32px)!important;letter-spacing:.01em!important
+ }
+ html.r4-astra #game #win.full[data-scr=sefer]>.frame>header>button.x {
+  top:max(22px,50%)!important;
+ }
+}
