@@ -763,7 +763,7 @@ function guideProgress(step, total) {
 const onHub = () => !hud.hidden && $('#win').hidden && $('#modal').hidden;
 // Ana üsteki hedef bir pencerenin arkasında kalıyorsa önce pencerenin kapatma düğmesi gösterilir
 const CLOSE_WIN = '#win header [data-a="closeWin"]';
-const hubOr = (sel, text, away) => (onHub() && vis(q1(sel)) ? { text, target: sel } : $('#modal').hidden && !$('#win').hidden && vis(q1(CLOSE_WIN)) ? { text: away, target: CLOSE_WIN } : { text: away });
+const hubOr = (sel, text, away) => (onHub() && vis(q1(sel)) ? { text, target: sel } : $('#modal').hidden && !$('#win').hidden && vis(q1(CLOSE_WIN)) ? { text: 'Sağ üstteki <b>×</b> düğmesiyle pencereyi kapat.', target: CLOSE_WIN } : { text: away });
 const withBtn = (g, btn) => (g.target === CLOSE_WIN ? g : { ...g, btn }); // pencere kapanınca Devam/Bitir gelir
 // P28: sehir2 başkentinde Kapı/Meydan etiketi yok; savaşa sağ alttaki SAVAŞ düğmesi (.s2-savas) → Sefer götürür. Savaş seçim
 // modalı açıkken Sefer kartı gösterilir. Eski HUD/3B başkentte (?sehir=0) Kapı etiketi yedek kalır.
@@ -800,7 +800,7 @@ function guide() {
     if (title === 'Kapı') return vis(q1('[data-a="stage"][data-id="1-1"]')) ? { text: 'İlk aşamaya dokun.', target: '[data-a="stage"][data-id="1-1"]' } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
     return toGate('Savaşa çıkmak için sağ alttaki ', 'Savaşa Kapı’dan çıkılır. Ortadaki <b>Kapı</b>’ya dokun.', 'Savaşa Kapı’dan çıkılır: ana üsse dön ve Kapı’ya dokun.');
   }
-  if (step === 'bar') { // savaş çubuğu: 6 yetenek yuvası, mana, iksirler; bir savaşta yetenek ve iksir kullanılır
+  if (step === 'bar') { // savaş çubuğu: temel saldırı, aktif yetenekler ve iksirler; bir savaşta yetenek ve iksir kullanılır
     const f = S.tut.f || {}, potsLeft = (S.pots?.hp | 0) + (S.pots?.mp | 0), done = !!(f.pot || f.bar || !potsLeft), next = `1-${Math.min(TUT_HUNT, S.stats.wins + 1)}`; // f.bar: çubuk savaşı kazanıldı (B10: can hiç düşmediyse iksir şartı aranmaz)
     if (inBattle) {
       const kilit = BT.low && !BT.pot && !f.pot && potsLeft; // iksir kilidi yalnız can/mana düşükken (combat.js potLock)
@@ -811,11 +811,12 @@ function guide() {
       if (!BT.sk && !f.sk) return { text: vis(q1(SK)) ? '<b>Yetenek</b> seçip hedefine dokun. Şifa için kendini seç. Mavi sayı mana bedelidir. Mana her tur yenilenir.' : 'Sıranı bekle; sonra bir <b>yetenek</b> yuvasına dokun.', target: vis(q1(SK)) ? SK : undefined, strip: 'battle' };
       return { text: BT.pot || f.pot || !potsLeft ? 'Harika! Şimdi savaşı bitir.' : 'Harika! Canın azalırsa sağdaki iksire dokun; şimdi savaşı bitir.', strip: 'battle' }; // B10: yuva açılma cümlesi bir önceki ve sonraki balonda zaten var; üçüncü kez tekrarlanmaz
     }
-    if (done) return { text: `Savaş çubuğunu öğrendin: <b>6 yetenek yuvası</b> seviye atladıkça dolar, iksirleri <b>dükkânlardan</b> alırsın.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
+    if (done) return { text: `Seviye atladıkça yeni <b>yetenekler</b> açılır. İksirleri <b>dükkânlardan</b> alabilirsin.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: 'Sıradaki savaşta alttaki <b>savaş çubuğunu</b> birlikte kullanalım: yeteneklerini dene, canın azalınca <b>iksir</b> iç.', strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Bu savaşta alttaki çubuğu kendin kullan: <b>canın azalınca iksir iç</b>. Hazırsan başlat.', target: '[data-a="vsStart"]' };
     if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
-    return toGate('Savaşta altta bir <b>savaş çubuğu</b> var: temel saldırı, 6 yetenek yuvası, Can ve Mana iksiri. Denemek için sağ alttaki ', 'Savaşta altta bir <b>savaş çubuğu</b> var: temel saldırı, 6 yetenek yuvası, Can ve Mana iksiri. Denemek için <b>Kapı</b>’ya dokun.', 'Ana üsse dön ve Kapı’ya dokun: savaş çubuğunu deneyelim.');
+    const bar = `<b>Savaş çubuğunda</b> temel saldırı, ${LOADOUT_ACTIVES} aktif yetenek yuvası ve iki iksir var. `;
+    return toGate(bar + 'Denemek için sağ alttaki ', bar + 'Denemek için <b>Kapı</b>’ya dokun.', 'Ana üsse dön ve Kapı’ya dokun.');
   }
   // Hedefler çalışırken aranır (sürüm 13: ana üste Yemin Pazarı'na Kapı'nın yanındaki Çarşı geçidi götürür; eski kayıtta sol sütun düğmesi)
   const pick = (...sels) => sels.find(x => vis(q1(x))) || sels[0];
@@ -885,8 +886,8 @@ function guide() {
   }
   if (step === 'skills') {
     if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Temel saldırının yanına <b>${LOADOUT_ACTIVES} aktif yetenek</b> koyabilirsin. Açılan pasifler hep etkindir.<br>İlk yeteneklerin ${temelSeviyeler()} seviyede açılır. ${SKILL_POINTS_FROM_LEVEL}. seviyeden sonra puanlarını yetenek ağaçlarına dağıt.`, btn: 'Devam', top: true };
-    if (title === 'Karakter') return { text: 'Şimdi <b>Yetenek</b> sekmesine dokun.', target: '.tabs [data-id="skill"]' };
-    return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklere bakalım: <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
+    if (title === 'Karakter') return { text: 'Üstteki <b>Yetenek</b> sekmesine dokun.', target: '.tabs [data-id="skill"]' };
+    return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklerini görmek için <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
   }
   if (step === 'anvil') return { ...hubOr('.blabel[data-id="anvil"]', `<b>Örs</b> ${UNLOCK.anvil}. seviyede açılır. Eşyana artı basarsın: eşyan asla yanmaz; yüksek artılarda başarısızlık bir artı düşürebilir.`, `Örs ${UNLOCK.anvil}. seviyede açılır: eşyana artı basarsın, eşya asla yanmaz.`), btn: 'Devam' };
   if (step === 'quests') {
@@ -894,7 +895,11 @@ function guide() {
     if (title === 'Görevler') return vis(q1('#page [data-a="gift"]')) ? { text: 'Günlük ödülünü al.', target: '#page [data-a="gift"]' } : { text: 'Günlük sekmesine geç.', target: '.tabs [data-id="daily"]' };
     return hubOr('.k11h-nav-gorev, .s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün ödülü seni bekliyor.', 'Görevler’i aç ve günlük ödülünü al.');
   }
-  return withBtn(hubOr('#chatbar', 'Buradan <b>sohbet</b> kanallarını açabilir, klan sohbetini ve özel mesajlarını görebilirsin.', 'Ana ekrandaki sohbet şeridinden diğer oyunculara yazabilirsin. Artık hazırsın.'), 'Bitir');
+  const mini = q1('#chatbar')?.classList.contains('mini');
+  const chatTip = mini ? '<b>+</b> düğmesiyle sohbet şeridini genişletebilirsin.' :
+    'Mesajlara dokunarak <b>sohbeti</b> açabilirsin. Üstteki sekmelerden kanal seçebilirsin.';
+  const chatTarget = mini ? '#chatbar [data-a="chatMini"]' : '#chatbar [data-a="cbFull"]';
+  return withBtn(hubOr(chatTarget, chatTip, '<b>Menü</b> üzerinden sohbete ve özel mesajlarına ulaşabilirsin.'), 'Bitir');
 }
 // ---- Anlatıcı paneli: harf harf yazılır, dokununca tamamlanır ----
 // Görünen metin (.ttxt) sözlük katmanınca çevrilir ve yerini tutar (kutu yazılırken büyüyüp kaymaz); üstündeki
@@ -1026,7 +1031,11 @@ function place() {
   const [hole, ring, pulse, arrow, dim] = ['.thole', '.tring', '.tpulse', '.tarrow', '.tdim'].map(s => layer.querySelector(s));
   const blk = layer.querySelectorAll('.tblk');
   const setB = (i, l, t, w, h) => css(blk[i], w > 0 && h > 0 ? `left:${l}px;top:${t}px;width:${w}px;height:${h}px` : 'display:none');
-  const m = 5, F = R && { x: R.x - m, y: R.y - m, w: R.w + 2 * m, h: R.h + 2 * m };
+  const m = 5, F = R && { x: Math.max(0, R.x - m), y: Math.max(0, R.y - m) };
+  if (F) {
+    F.w = Math.min(W, R.x + R.w + m) - F.x;
+    F.h = Math.min(H, R.y + R.h + m) - F.y;
+  }
   // Dokunma engeli: hedefin etrafı dolu, hedef açık; hedefsiz bilgi adımında her yer kapalı; şeritte serbest.
   if (!g.strip && F) { const x0 = Math.max(0, F.x), y0 = Math.max(0, F.y), x1 = Math.min(W, F.x + F.w), y1 = Math.min(H, F.y + F.h); setB(0, 0, 0, W, y0); setB(1, 0, y1, W, H - y1); setB(2, 0, y0, x0, y1 - y0); setB(3, x1, y0, W - x1, y1 - y0); }
   else if (!g.strip && g.btn) { setB(0, 0, 0, W, H); for (let i = 1; i < 4; i++) setB(i, 0, 0, 0, 0); }
@@ -1102,9 +1111,15 @@ function place() {
   css(bub, `left:${Math.round(x)}px;top:${Math.round(y)}px${bub.style.maxWidth ? `;max-width:${bub.style.maxWidth}` : ''}${bub.style.left ? '' : ';transition:none'}`); // ilk yerleşim kaymadan
   // Ok: kutudan hedefe doğru, çerçevenin hemen dışında durur ve hedefi gösterir
   if (F && !g.strip && arrowRoom) {
-    const cx = F.x + F.w / 2, cy = F.y + F.h / 2, dx = x + bw / 2 - cx, dy = y + bh / 2 - cy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-    const t = Math.min(Math.abs(ux) > 1e-3 ? (F.w / 2 + 4) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? (F.h / 2 + 4) / Math.abs(uy) : 1e9);
-    const ax = cx + ux * (t + 19), ay = cy + uy * (t + 19), ang = Math.atan2(-uy, -ux) * 180 / Math.PI;
+    // Oku iki kutu arasındaki boşluğa yerleştir. Kenardaki X ve sekmelerde
+    // çapraz ok başka bir düğmeye işaret ediyormuş gibi görünmesin.
+    const right = F.x + F.w, bottom = F.y + F.h;
+    let ax = F.x + F.w / 2, ay = F.y + F.h / 2, ang;
+    if (y >= bottom + 42) { ay = bottom + 19; ang = -90; }
+    else if (y + bh <= F.y - 42) { ay = F.y - 19; ang = 90; }
+    else if (x >= right + 42) { ax = right + 19; ang = 180; }
+    else if (x + bw <= F.x - 42) { ax = F.x - 19; ang = 0; }
+    else { if (!arrow.hidden) arrow.hidden = true; return; }
     // Kenardaki hedeflerde kesik bir ok yerine halkayı tek başına bırak.
     const inset = 29; // 30 px karenin yarım köşegeni ve 7 px salınım.
     if (Math.min(ax, ay, W - ax, H - ay) < inset) { if (!arrow.hidden) arrow.hidden = true; return; }
