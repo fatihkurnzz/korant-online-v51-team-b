@@ -655,7 +655,13 @@ export function showResult(b, r, args, auto) {
   reportAside(r); // yalnız "Savaş dökümü" (repLog) için raporu hazırlar; yan sütun bu ekranda gösterilmez
   p25dArma();
   if (summary) zaferYukle();
-  const puan = r.rating !== undefined ? `<div class="p25r-puan"><span>Puan: <b class="${r.rating >= 0 ? 'up' : 'down'}">${r.rating >= 0 ? '+' : ''}${r.rating}</b> → ${m === 'live' ? S.arena.live : S.arena.rating}${dimResult(r)}</span></div>` : '';
+  const ranked = m === 'arena' && Number.isFinite(r.rating);
+  const delta = r.rating > 0 ? '+' + r.rating : String(r.rating);
+  const cards = ranked
+    ? `<div class="p25r-card rating-change"><small>Puan değişimi</small><b class="${r.rating < 0 ? 'loss' : r.rating > 0 ? 'gain' : ''}">${delta}</b></div>
+       <div class="p25r-card"><small>Meydan puanı</small><b class="rating-total">${fmt(S.arena.rating)}</b></div>`
+    : `<div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(coins)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}${summary && r.xp ? levelMeter() : ''}</div>`;
+  const puan = !ranked && r.rating !== undefined ? `<div class="p25r-puan"><span>Puan: <b class="${r.rating >= 0 ? 'up' : 'down'}">${r.rating >= 0 ? '+' : ''}${r.rating}</b> → ${m === 'live' ? S.arena.live : S.arena.rating}${dimResult(r)}</span></div>` : '';
   const sub = `${esc(r.title || b.title)}${stage && r.stars ? ` · ${r.stars} Yıldızla Tamamlandı` : won ? ' · Savaş tamamlandı' : ' · Bu savaş burada sona erdi'}`;
   const yil = (stage || worm) && won ? `<div class="p25r-yil" aria-label="${r.stars || 0}/3 yıldız">${[1, 2, 3].map(k => `<i class="${(r.stars || 0) >= k ? 'on' : ''}">${P25_STAR}</i>`).join('')}</div>` : '';
   const canContinue = r.win && next && stageOpen(S, next.id, tier);
@@ -663,8 +669,8 @@ export function showResult(b, r, args, auto) {
   const vurgu = canContinue && !forest ? 'next' : 'hub';
   const B = (a, t) => `<button class="p25b k-btn2${a === vurgu ? ' k-btn1 on' : ''}" data-a="${a}">${t}</button>`;
   showModal(`<div class="p25r-ust"><i class="p25r-arma" aria-hidden="true"></i><div class="p25r-t" role="heading" aria-level="2">${title}</div>${yil}<p class="p25r-alt">${sub}</p></div>
-    <div class="p25r-in">${summary ? '<div class="rewards" aria-label="Sefer ödülleri" role="region" tabindex="0">' : ''}
-    <div class="p25r-cards"><div class="p25r-card ak"><small>Akçe</small><b>${rb('akce') || ri('akce')} +${fmt(coins)}</b>${r.first ? '<em>İlk geçiş ödülü dahil</em>' : ''}</div><div class="p25r-card xp"><small>Deneyim</small><b>${r.xp ? `${rb('xp') || '<i class="p25r-tp">XP</i>'}${xpGain(r.xp, S.lvl - (r.levels || 0))}` : '—'}</b>${r.premium ? `<em>${PREMIUM[r.premium].name} Premium +%${Math.round(PREMIUM[r.premium].xp * 100)}</em>` : ''}${summary && r.xp ? levelMeter() : ''}</div>${awards}</div>
+    <div class="p25r-in">${summary ? `<div class="rewards" aria-label="${ranked ? 'Meydan sonucu ve ödüller' : 'Sefer ödülleri'}" role="region" tabindex="0">` : ''}
+    <div class="p25r-cards">${cards}${awards}</div>
     ${puan}
     <div class="p25r-ek">${extra.map(x => `<p>${x}</p>`).join('')}
     ${r.levels ? levelUpNote(S.lvl - r.levels, S.lvl, `+${r.levels * ENERGY.levelUpBonus} enerji, +${r.levels * 3} nitelik puanı`) : ''}

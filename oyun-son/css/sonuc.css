@@ -64,6 +64,10 @@
  }
  #game #modal .stage-summary .p25r-card small {font:600 var(--txt)/1.15 "Source Serif 4",Georgia,serif!important;text-transform:uppercase;letter-spacing:.02em!important}
  #game #modal .stage-summary .p25r-card>b {flex-direction:row!important;gap:.25em!important;margin:0!important;font:700 calc(1.25 * var(--txt))/1.1 Georgia,serif!important;color:#ffdc85!important}
+ #game #modal .stage-summary:has(.rating-change)>.mx {right:0!important}
+ #game #modal .stage-summary .rating-change>b.gain {color:#aff0ac!important}
+ #game #modal .stage-summary .rating-change>b.loss {color:#ffb9a1!important}
+ #game #modal .stage-summary :is(.rating-change>b,.rating-total) {font-variant-numeric:tabular-nums!important}
  #game #modal .stage-summary .p25r-card>b :is(img,.ri,.rib) {height:calc(.061 * var(--h))!important;width:calc(.061 * var(--h))!important;object-fit:contain}
  #game #modal .stage-summary .p25r-card em {max-width:100%!important;display:block!important;flex-basis:100%;font:inherit!important}
  #game #modal .stage-summary .p25r-card.es {
