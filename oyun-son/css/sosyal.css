@@ -652,3 +652,38 @@
   }
  }
 }
+
+/* Mesaj ve kişi işlemlerinde aynı dış çerçeve, eyleme göre farklı mühür. */
+@layer korant {
+ html.r4-astra #game #modal>.box.contact-prompt {
+  --space:clamp(6px,1.4vmin,18px);
+  background:var(--a-tas),var(--a-derin)!important;
+  background-blend-mode:normal!important;
+  box-shadow:var(--ko-rim),var(--ko-outline)!important
+ }
+ html.r4-astra #game #modal>.box.contact-prompt:not(.message-sheet) {
+  zoom:1!important;--body:clamp(14px,2.65vmin,25px)
+ }
+ html.r4-astra #game #modal>.box.contact-prompt:not(.message-sheet) h2 {
+  text-align:left!important;justify-content:start!important;
+  padding:0 50px 0 .6em!important;
+  font-family:var(--ko-font)!important
+ }
+ html.r4-astra #game #modal>.box.contact-prompt:not(.message-sheet) .in {
+  background:linear-gradient(#0d0a085c,#120e0ac2),var(--r-nb4_deri) center/236px!important;
+  padding:var(--space)!important;box-shadow:inset 0 1px 8px #0009
+ }
+ html.r4-astra #game #modal>.box.contact-prompt .in>p:not(.mquote) {
+  text-align:left!important;margin:.32em .38em .85em!important;line-height:1.38!important
+ }
+ html.r4-astra #game #modal>.box.contact-prompt .in>p b {color:#ffdc95}
+ html.r4-kit #game #modal>.box.contact-prompt .in .mbtns .btn {
+  --prompt-face:var(--r-nb3_control_sub);
+  border:0!important;border-image:var(--prompt-face) 32 64 fill / 16% 8% stretch!important;
+  background:none!important;box-shadow:none!important;
+  font:700 1em/1.2 var(--ko-font)!important;text-shadow:0 1px 3px #090706!important
+ }
+ html.r4-kit #game #modal>.box.contact-prompt .in .mbtns .btn.tehlike {
+  --prompt-face:var(--r-nb3_control_danger)
+ }
+}
