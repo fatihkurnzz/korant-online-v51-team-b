@@ -210,6 +210,15 @@
   display:grid;grid-template-rows:minmax(0,1fr) auto minmax(120px,31cqh);
   min-height:0;gap:var(--s);padding:0 4cqw;align-items:stretch
  }
+ #game #win .wave-state {
+  display:flex;align-items:center;gap:1em;white-space:nowrap;
+  font:600 var(--text)/1.22 var(--serif);font-variant-numeric:tabular-nums;color:#f7e1b7
+ }
+ #game #win .wave-state span+span {color:#ffda8e;border-left:1px solid var(--brass);padding-left:1em}
+ @container brief (width < 690px) {
+  #game #win .wave-state {display:grid;gap:0;text-align:right}
+  #game #win .wave-state span+span {border:0;padding:0}
+ }
  #game #win .hunt-path {position:relative;min-height:0}
  #game #win .hunt-path svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
  #game #win .hunt-path polyline {

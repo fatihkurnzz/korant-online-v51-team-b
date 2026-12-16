@@ -40,6 +40,8 @@ import { warBonusLine } from '../shared/content.js';
 
 const GV = { zone: 1, tab: 'zones', detail: false };
 const used = k => S.daily[k] || 0;
+const raidPrizes = () => `${RULES.akin.stoneAt}+ puan · İnce Taş　 ${RULES.akin.emberAt}+ puan · +1 Tav Közü`;
+const raidCost = a => `0 enerji · Bugün ${a?.used ?? used('akin')}/3`;
 const zoneOpen = z => stageOpen(S, `${z}-1`, PV.tier); // PV.tier: seçili zorluk kademesi (ui-pvp.js)
 
 // ---------- Kapı ----------
@@ -169,13 +171,13 @@ function gateEvents() {
       <p>4 saatte bir, 1 saat açık · ${RULES.akin.waves} dalgada en çok yaratığı kes</p>
       <div class="raid-records" role="list" aria-label="Akın sıralaması">
         ${a?.top?.length ? a.top.map((r, i) => `<div role="listitem" class="${r.me ? 'mine' : ''}">
-          <span>${i + 1}.</span><b style="color:${FACTIONS[r.faction].color}">${esc(r.name)}</b>
+          <span>${i + 1}.</span><b>${esc(r.name)}</b><small>${esc(FACTIONS[r.faction].name)}</small>
           <strong>${fmt(r.score)} puan</strong>
         </div>`).join('') : '<p>Henüz puan yok.</p>'}
       </div>
-      <p>Skorun tabloya yazılır. Şan ve taş kazanırsın.</p>
+      <p class="raid-prizes">${raidPrizes()}</p>
       <div class="raid-join">
-        <span>${a?.open ? 'Açık' : 'Kapalı'} · Bugün ${a?.used || 0}/3</span>
+        <span>${a?.open ? 'Açık' : 'Kapalı'} · ${raidCost(a)}</span>
         ${enter('akin', !!a?.open && (a.used || 0) < 3 && !locked('arena'), 'Katıl')}
         ${locked('arena') ? `<span>${lockNote('arena')}</span>` : ''}
       </div>
@@ -478,14 +480,17 @@ const MODE_VS = {
 const avciAralik = ['1–3', '4–5', '6–10'];
 // R037. Hazırlık sırasında oyuncu yalnız izleri seçer. Dalga ve ödül çözümü savaşta yapılır.
 function waveBriefing(c, left, can, gnm, meName, pw) {
-  const hunt = c.args.mode === 'well', caption = hunt ? 'Avcı Seferi' : 'Akın · Skor Yarışı';
+  const hunt = c.args.mode === 'well', caption = hunt ? 'Avcı Seferi' : 'Akın';
+  const state = hunt
+    ? `<span>Bugün ${used('well')}/${RULES.well.daily} hak</span><span>En iyi ${S.wellBest || 0}/${RULES.well.waves} dalga</span>`
+    : `<span>4 saatte bir · 1 saat açık</span><span>${raidCost(c.akin)}</span>`;
   const detail = c.details && `<div class="duel-facts">
     <section><h3>${meName} · Güç ${fmt(pw)}</h3>${vsStat(left[0], pw)}
       ${c.rules.map(t => `<p>${t}</p>`).join('')}${c.extra || ''}${vsCoefs(left,c.waves)}</section>
     <section><h3>Dalgalar</h3>${hunt ? avciDetails(c) : `<p>${c.unknown}</p>`}${gnm}</section></div>`;
   return `<div class="stage-brief wave-brief ${hunt ? 'hunt-brief' : 'score-brief'}">
     <header class="duel-top"><button data-a="vsBack">‹ Geri</button><h2>${caption}</h2>
-      <span>${ri('energy')} ${energyNow().e}/${ENERGY.max}</span></header>
+      <div class="wave-state">${state}</div></header>
     ${detail || (hunt ? avciChoices(c.args.route) : akinRanks(c.akin))}
     <footer class="duel-actions">
       <button data-a="vsForm">Karakter</button>
@@ -501,7 +506,7 @@ function akinRanks(a) {
     <ol tabindex="0" aria-label="Akın sıralaması">${top.map((entry, i) =>
       `<li class="${entry.me ? 'mine' : ''}"><b>${i+1}. ${esc(entry.name)}</b>
        <span>${esc(FACTIONS[entry.faction].name)}</span><strong>${fmt(entry.score)} puan</strong></li>`).join('') || '<li>Henüz puan yok.</li>'}</ol>
-    <p>${a ? `Bugün ${a.used}/3 · ` : ''}${RULES.akin.stoneAt} puanda İnce Taş · ${RULES.akin.emberAt} puanda Tav Közü</p></section>`;
+    <p>${raidPrizes()}</p></section>`;
 }
 function avciChoices(route) {
   const deep = avciPreviewV3(S.lvl, 2, route[2]).deep;
@@ -517,7 +522,7 @@ function avciChoices(route) {
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <polyline points="${points.map(p => p.x+','+p.y).join(' ')}" vector-effect="non-scaling-stroke"/></svg>${track}
     </div>
-    <p class="hunt-risk" role="status">${deep ? '9–10. dalga · Zırh delme · Aynı ödül' : `Her dalgada ${RULES.well.stonePerWave} bileği taşı · Son dalgada Av Kaptanı`}</p>
+    <p class="hunt-risk" role="status">Dalga başına ${RULES.well.stonePerWave} Bileği Taşı · ${deep ? '9–10. dalgada zırh delme' : 'Son dalgada Av Kaptanı'}</p>
     <div class="hunt-legs">${avciAralik.map((r,i) => `<section class="hunt-step"><h3>${r}. dalga</h3>${[0,1].map(j => {
       const info = avciPreviewV3(S.lvl, i, j), list = info.mobs, pick = route[i] === j;
       const sample = list[(i * 2) % list.length], names = esc(list.map(x => x.name).join(', '));
