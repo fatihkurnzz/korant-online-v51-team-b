@@ -575,7 +575,8 @@ export function showResult(b, r, args, auto) {
   ].filter(Boolean);
   // 20 Kas (Aşama 4): sonuç ekranı — büyük başlık, amblem, ödül kartları (akçe · TP · eşya), tek satır savaş dökümü; düğmeler ve işlevleri aynı.
   // Ana üs düğmesi oyuncunun en son bulunduğu yere döner (başkent / Yemin Pazarı / klan toprağı; açılış ormanında Kemikli Koru).
-  const home = hooks.ormanOn?.() ? 'Kemikli Koru’ya dön' : (hooks.placeName?.() || capitalOf(S.faction));
+  const forest = hooks.ormanOn?.();
+  const home = forest ? 'Kemikli Koru’ya dön' : (hooks.placeName?.() || capitalOf(S.faction));
   const won = avciResult ? avciResult === 'zafer' : r.win || m === 'clanboss' || m === 'baskin';
   // Dev Solucan akçesi doğrudan ganimette gelir. Ödül bir kez,
   // akçe kartında gösterilir. Savaş kaydı ve dökümü olduğu gibi kalır.
@@ -595,7 +596,9 @@ export function showResult(b, r, args, auto) {
   const puan = r.rating !== undefined ? `<div class="p25r-puan"><span>Puan: <b class="${r.rating >= 0 ? 'up' : 'down'}">${r.rating >= 0 ? '+' : ''}${r.rating}</b> → ${m === 'live' ? S.arena.live : S.arena.rating}${dimResult(r)}</span></div>` : '';
   const sub = `${esc(r.title || b.title)}${stage && r.stars ? ` · ${r.stars} Yıldızla Tamamlandı` : won ? ' · Savaş tamamlandı' : ' · Bu savaş burada sona erdi'}`;
   const yil = (stage || worm) && won ? `<div class="p25r-yil" aria-label="${r.stars || 0}/3 yıldız">${[1, 2, 3].map(k => `<i class="${(r.stars || 0) >= k ? 'on' : ''}">${P25_STAR}</i>`).join('')}</div>` : '';
-  const vurgu = r.win && next && stageOpen(S, next.id, tier) ? 'next' : 'hub'; // tek vurgulu düğme: Devam varsa o, yoksa ana üs
+  const canContinue = r.win && next && stageOpen(S, next.id, tier);
+  // İlk zaferde öğreticinin yönlendirdiği dönüşü vurgula. Devam seçeneği korunur.
+  const vurgu = canContinue && !forest ? 'next' : 'hub';
   const B = (a, t) => `<button class="p25b k-btn2${a === vurgu ? ' k-btn1 on' : ''}" data-a="${a}">${t}</button>`;
   showModal(`<div class="p25r-ust"><i class="p25r-arma" aria-hidden="true"></i><div class="p25r-t" role="heading" aria-level="2">${title}</div>${yil}<p class="p25r-alt">${sub}</p></div>
     <div class="p25r-in">${summary ? '<div class="rewards" aria-label="Sefer ödülleri" role="region" tabindex="0">' : ''}
@@ -605,7 +608,7 @@ export function showResult(b, r, args, auto) {
     ${r.levels ? levelUpNote(S.lvl - r.levels, S.lvl, `+${r.levels * ENERGY.levelUpBonus} enerji, +${r.levels * 3} nitelik puanı`) : ''}
     ${!r.win && m === 'stage' ? '<p class="mut">Karakterini güçlendirip tekrar dene: Örs’te bas, nitelik ve yetenek puanlarını dağıt, İksir ve Parşömen dükkânından iksir al.</p>' : ''}
     ${r.win && m === 'stage' && r.stars < 3 ? `<p class="mut">${r.stars < 2 ? 'Canın %25\'in üstündeyken bitirirsen 2 yıldız.' : 'Canın %50\'nin üstündeyken bitirirsen 3 yıldız ve seri savaş açılır.'}</p>` : ''}</div>
-    ${summary ? '</div>' : ''}<div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${vurgu === 'next' ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', m === 'clanboss' ? 'Oba Avı' : 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${summary ? 'stage-summary ' : ''}${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
+    ${summary ? '</div>' : ''}<div class="mbtns">${again ? B('again', m === 'depth' || m === 'kule' ? 'Sonraki kat' : m === 'nobet' ? 'Sonraki dalga' : 'Tekrar') : ''}${canContinue ? B('next', 'Devam') : ''}${m === 'arena' || m === 'live' || m === 'banner' ? B('backPvp', 'Meydan') : ''}${m === 'clanboss' || m === 'siege' ? B('backClan', m === 'clanboss' ? 'Oba Avı' : 'Klan') : ''}${reportBtn(r) ? B('repLog', 'Savaş dökümü') : ''}${B('hub', home)}</div></div>`, `p25bres p25r ${forest ? 'grove-result ' : ''}${summary ? 'stage-summary ' : ''}${won ? 'zafer' : 'yenilgi'}${avciResult === 'kismi' ? ' avci-kismi' : ''}`);
   // Sonuçtan ayrılırken X, Geri ve dış dokunuş aynı üs dönüşünü kullanır.
   const x = document.querySelector('#modal .mx[data-a="closeModal"]');
   if (x) x.dataset.a = 'hub';

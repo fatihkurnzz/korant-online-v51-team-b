@@ -789,7 +789,7 @@ function guide() {
       return { text: '<b>3. tur · Bitiriş</b>: Kül Kurdu’nu yere ser!', target: '#skills', strip: 'battle' };
     }
     if (inBattle) return vis(q1(SK)) ? { text: 'Alttaki <b>savaş çubuğu</b>: solda temel saldırı, yanında yetenek yuvaların. Bir yeteneğe dokun, sonra bir düşmana.', target: SK, strip: 'battle' } : { text: 'Sıra sendeyken alttaki çubuktan bir yetenek seç, sonra bir düşmana dokun.', target: '#skills', strip: 'battle' };
-    if (S.stats.wins >= 1 && forest && result) return { text: 'İlk zafer! Ganimetin çantana girdi. <b>Kemikli Koru’ya dön</b>: Yashka seni bekliyor.', strip: 'modal' }; // Sahne 3 ormanda (adımı orman.js ilerletir)
+    if (S.stats.wins >= 1 && forest && result) return { text: 'Yashka seni bekliyor. <b>Kemikli Koru’ya dön.</b>', strip: 'modal' }; // Sahne 3 ormanda (adımı orman.js ilerletir)
     if (S.stats.wins >= 1 && !forest) return { text: result ? 'İlk zafer! Savaşın ganimeti (akçe ve düşen eşyalar) çantana girer; deneyim seviyeni yükseltir.' : 'İlk zaferini kazandın. Savaşlardan akçe, deneyim ve eşya kazanırsın; ganimet çantana girer.', btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: 'Bu kez olmadı. Yeniden dene; zorlanırsan önce iksir iç.', strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Solda sen, sağda düşmanlar. Hazırsan savaşı başlat.', target: '[data-a="vsStart"]', side: 'left' }; // N3: balon düşman kartını örtmez (düğmenin solunda, dalga satırında)
