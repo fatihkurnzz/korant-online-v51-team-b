@@ -1,6 +1,7 @@
 // Klan Karargâhı: klansız oyuncunun ekranı (klan arama, davetler, kurma) ve klan evi
 // (Genel, Üyeler, Görevler, Dükkân, Sancak, Oba Avı). Kural hesaplamaz: tablolar shared/clan.js'ten okunur,
 // her işlem sunucuya sorulur (clan.*), ekrandaki sayılar clan.view yanıtından ve oyuncu kaydından gelir.
+import { validName } from '../shared/state.js';
 import { S, now } from './api.js';
 import { world } from './world.js';
 import { ACT, $, hud, win, modal, esc, fmt, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, cur, mobImg, lootToast, lootChip, lootKind, locked, lockNote, loading, resTile, achTag, tName, clockText } from './ui-core.js';
@@ -97,7 +98,11 @@ const searchKey = text => text.trim().normalize('NFC').toLocaleLowerCase('tr');
 document.addEventListener('input', e => {
   const input = e.target;
   if (!input.closest?.('.guild-desk')) return;
-  if (input.id === 'cname') { cur().clanName = input.value; return; }
+  if (input.id === 'cname') {
+    cur().clanName = input.value;
+    input.closest('.guild-sign').querySelector('button').disabled = S.akce < CLAN.cost || !validName(input.value);
+    return;
+  }
   if (input.id !== 'guildQuery') return;
   const desk = cur();
   desk.queries.set(desk.tab, input.value);
@@ -145,12 +150,29 @@ function lobby(tab) {
       <b>Klan kur · ${fmt(CLAN.cost)} Akçe</b>
       <input type="text" id="cname" maxlength="16" aria-label="Klan adı" placeholder="Klan adı (3–16 karakter)" autocomplete="off" data-enter="clanCreate" value="${esc(cur().clanName || '')}">
       <i class="clan-standard" aria-hidden="true"></i>
-      <span>${FACTIONS[S.faction].name} · En az Sv. ${UNLOCK.clan}</span>
-      <button data-a="clanCreate">Klan kur</button>
+      <span>${FACTIONS[S.faction].name} · ${S.akce < CLAN.cost ? `${fmt(CLAN.cost - S.akce)} akçe eksik` : `${fmt(S.akce)} akçe`}</span>
+      <button data-a="clanCreate" ${S.akce < CLAN.cost || !validName(cur().clanName) ? 'disabled' : ''}>Klan kur</button>
     </div>
   </section>`;
 }
-ACT.clanCreate = async () => { if (await run('clan.create', { name: $('#cname').value })) { toast('Klan kuruldu. Reis sensin.'); ACT.clan({ tab: 'genel' }); } };
+ACT.clanCreate = () => {
+  const field = $('#cname'), desk = cur();
+  if (!field || !modal.hidden || desk?.scr !== 'klanara' || desk.creating) return;
+  const name = field.value.trim();
+  if (!validName(name)) return toast('Klan adı 3–16 karakter olmalı ve harf ya da rakamla başlamalı.');
+  if (S.akce < CLAN.cost) return toast(`Klan kurmak için ${fmt(CLAN.cost - S.akce)} akçe eksik.`);
+  field.blur();
+  confirmBox('Klan kur', `<b>${esc(name)}</b> klanını kurmak için ${fmt(CLAN.cost)} akçe harcayacaksın.<br>Kalan bakiyen <b>${fmt(S.akce - CLAN.cost)} akçe</b> olacak.`, async () => {
+    if (cur() !== desk || desk.creating) return;
+    desk.creating = true;
+    try {
+      if (await run('clan.create', { name })) {
+        toast('Klan kuruldu. Reis sensin.');
+        if (cur() === desk) ACT.clan({ tab: 'genel' });
+      }
+    } finally { desk.creating = false; }
+  }, 'Klan kur');
+};
 ACT.clanJoin = async d => { if (await run('clan.join', { id: d.id })) { toast(`${S.clanName} klanına katıldın.`); ACT.clan({ tab: 'genel' }); } else reload(); };
 ACT.clanApply = async d => { const r = await run('clan.apply', { id: d.id }); if (r) { toast(r.joined ? 'Başvurun onaylanmış.' : 'Başvurun gönderildi.'); S.clan ? ACT.clan() : reload(); } };
 ACT.clanUnapply = async d => { if (await run('clan.unapply', { id: d.id })) reload(); };

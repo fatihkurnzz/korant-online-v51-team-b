@@ -497,3 +497,16 @@
   outline:2px solid #ffd892!important;outline-offset:-3px
  }
 }
+
+/* Defterin altın kenarını kaydırılan metin ve düğmelerden ayır. */
+@layer korant {
+ html #game #win .clan-desk:has(.kl-head) :is(.kl-head,.clan-pane) {
+  --guild-edge:clamp(7px,2.2vmin,20px);
+  border-width:var(--guild-edge)!important;
+  border-image-width:1!important;
+  padding:clamp(4px,1.25vmin,14px)!important;
+  scroll-padding-block:.5em
+ }
+ html #game #win .clan-desk .kl-stats {font-size:max(12px,1em)}
+ html #game #win .clan-desk .kl-gift .kl-don button {min-height:44px!important}
+}
