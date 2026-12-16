@@ -464,14 +464,11 @@
  }
  html #game #modal>.diyar-portraits .av-panel h3 {
   position:sticky;top:0;z-index:2;padding:.52em .2em;margin:0 0 var(--gap)!important;
-  background:#211810 var(--r-nb3_control_sub) center/100% 100% no-repeat;color:#ffe3aa;text-shadow:0 1px 3px #000;text-transform:uppercase;text-align:center;
+  background:#12151c var(--h-u09) center/100% 100% no-repeat;color:#ffe3aa;text-shadow:0 1px 3px #000;text-transform:uppercase;text-align:center;
   border-bottom:1px solid #9e804c88;font:700 1.13em/1.2 "Source Serif 4",Georgia,serif
  }
  html #game #modal>.diyar-portraits .av-panel .avgrid {
   grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--gap)
- }
- html #game #modal>.diyar-portraits .av-panel .avgrid>.avopt {
-  background:radial-gradient(ellipse at center,#78542831,transparent 75%),var(--tint) var(--r-liste_satiri_v10_9slice,none) center/130% 137% no-repeat!important
  }
  html #game #modal>.diyar-portraits .av-panel .avopt.on {
   border-color:#ffe3a0!important;box-shadow:inset 0 0 0 2px #aa8243,inset 0 0 20px #c4823963!important
@@ -483,11 +480,30 @@
  }
  html #game #modal>.diyar-portraits .av-panel:first-child>* {flex:none}
  html #game #modal>.diyar-portraits .av-panel .avgrid {margin-block:auto!important}
+ html #game #modal>.diyar-portraits .av-panel .avgrid:has(>.avopt:nth-child(2):last-child) {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important
+ }
+ html #game #modal>.diyar-portraits .av-panel .av-art {
+  grid-template:minmax(0,1fr)/minmax(0,1fr);min-width:0;overflow:hidden
+ }
+ html #game #modal>.diyar-portraits .av-panel .av-art img.pt {
+  min-width:0!important;max-width:100%!important;max-height:100%!important;
+  background:none!important;border:none!important;box-shadow:none!important;object-position:center bottom
+ }
+ html #game #modal>.diyar-portraits .av-panel .av-name {
+  display:block;font:600 clamp(12px,2.15vmin,26px)/1.28 var(--ko-font);text-wrap:balance
+ }
+ html #game #modal>.diyar-portraits .av-panel .avgrid>.avopt {
+  background:radial-gradient(ellipse at 50% 40%,var(--tint),transparent 72%),var(--ko-dialog)!important
+ }
+ html #game #modal>.diyar-portraits .av-panel .avgrid>.avopt.on {
+  border-image:var(--h-u23) 64 / 10px stretch!important
+ }
  html #game #modal>.diyar-portraits .av-panel .av-art {height:clamp(58px,calc(.15 * var(--lh)),180px)}
  html #game #modal>.diyar-portraits .av-panel .avopt:only-child {
-  max-width:min(85%,calc(.37 * var(--lh)))!important
+  max-width:min(85%,clamp(90px,calc(.48 * var(--lh) - 65px),390px))!important
  }
- html #game #modal>.diyar-portraits .avopt:only-child .av-art {height:clamp(70px,calc(.28 * var(--lh)),320px)}
+ html #game #modal>.diyar-portraits .avopt:only-child .av-art {height:clamp(52px,calc(.48 * var(--lh) - 98px),350px)}
  html #game #modal>.diyar-portraits .av-panel .mut {
   text-align:center;color:#e6d2b5!important;margin:var(--gap) auto .25em;line-height:1.35;
   font-size:clamp(12px,calc(.019 * var(--lh)),22px)!important;text-wrap:balance
@@ -506,7 +522,7 @@
  html #game #modal>.diyar-portraits .av-frame b {overflow-wrap:anywhere}
  html #game #modal>.diyar-portraits .av-frame small {color:#f9da91;font-size:.93em!important}
  html #game #modal>.diyar-portraits .av-frame.locked {border-color:#5e574f!important;color:#cabfad!important}
- html #game #modal>.diyar-portraits .av-frame.locked span {filter:saturate(.25)}
+ html #game #modal>.diyar-portraits .av-frame.locked>span {filter:saturate(.55)}
  html #game #modal>.diyar-portraits .av-frame.locked small {color:#d3b5a7}
  html #game #modal>.diyar-portraits .av-frame[aria-pressed=true] {
   color:#ffe6a2!important;border-color:#f5bf60!important;box-shadow:inset 0 0 14px #d587324d!important
@@ -726,5 +742,19 @@
  html.r4-kit #game #modal>.box.diyar-dialog.diyar-coef .cft tr:first-child th,
  html.r4-kit #game #modal>.box.diyar-dialog .item-receipt {
   background:var(--a-metal,var(--a-derin,#10151e))!important
+ }
+}
+
+@layer astra {
+ @media (max-height:365px), (orientation:portrait) and (max-width:365px) {
+  html #game #modal>.diyar-portraits .av-panel:first-child:has(.avopt:only-child) {
+   display:grid;grid-template-columns:44% minmax(0,1fr);
+   grid-template-rows:auto minmax(min-content,1fr);align-items:center;column-gap:5px
+  }
+  html #game #modal>.diyar-portraits .av-panel:first-child h3 {grid-column:1/-1}
+  html #game #modal>.diyar-portraits .av-panel .avopt:only-child {max-width:100%!important}
+  html #game #modal>.diyar-portraits .av-panel:has(.avopt:only-child) .mut {
+   margin:0!important;text-wrap:pretty;overflow-wrap:anywhere
+  }
  }
 }

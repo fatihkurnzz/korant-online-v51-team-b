@@ -39,3 +39,14 @@ html[data-sehir2][data-faction] #game #hud #blabels .blabel.s2.s2y:not(.me) .s2n
 #annbar.dar .ann2.hat .ann2-tag { display:none; }
 #annbar .ann2.hat .ann2-txt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #annbar.dar .ann2.hat .ann2-txt { font-size:11px; letter-spacing:0; }
+
+/* Bildirim oyun katmanının üzerindedir. Alttaki kontroller dokunmayı almaya devam eder. */
+html.r4-astra #game:not(:has(#battleUI:not([hidden]))) #toastAlt {
+  max-width:min(calc(var(--lw,100vw) * .76),48em);
+  padding:.52em 1.62em;
+  border:0;border-radius:0;background:none;
+  border-image:url(../img/ortak/N04.png) 40 112 fill / .7em 1.5em stretch;
+  color:#fff2ce;font:500 clamp(12px,3.15vmin,24px)/1.32 "K11 Sans",Arial,sans-serif;
+  white-space:normal;text-wrap:pretty;overflow-wrap:anywhere;
+  text-shadow:0 1px 2px #000;filter:drop-shadow(0 2px 3px #000a)
+}
