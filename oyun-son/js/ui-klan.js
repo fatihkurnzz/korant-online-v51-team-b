@@ -12,7 +12,7 @@ import { CLAN_LEVELS, CLAN_MAX_LEVEL, CLAN_DONATE, CLAN_XP, NISAN, RANKS, RANK_K
   BANNER_PAIRS, CAPE_COLORS, EMBLEMS, EMBLEM_KEYS, CAPE_STEPS, capeStep, capeOf, HQ_FAC, HQ_KEYS, HQ_MAX, hqLvl, hqCost, hqTime } from '../shared/clan.js';
 import { ri } from './icons.js';
 import { SAFE_PLUS } from '../shared/items.js';
-import { bannerSvg, emblemSvg, capeSvg, regaliaSvg } from './banner.js';
+import { clanIntro, bannerSvg, emblemSvg, capeSvg, regaliaSvg } from './banner.js';
 import { icmArma } from './ic-mekan.js';
 import { hisarTab, HISAR_BAN } from './ui-hisar.js';
 
@@ -263,7 +263,7 @@ function donationPanel(C) {
 function general(D) {
   const C = D.clan;
   return `${donationPanel(C)}
-    <div class="row kl-announcement"><div class="grow"><b>Klan içi duyuru</b><br><span class="kl-txt ${C.notice ? '' : 'mut'}"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</span><br><b>Tanıtım</b> <span class="mut">(herkese açık · en az güç: ${fmt(C.minPower || 0)})</span><br><span class="kl-txt ${C.promo ? '' : 'mut'}"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(C.promo) : 'Tanıtım yok.'}</span></div>${can(D.me.rank, 'notice') ? '<button class="btn sm" data-a="klNotice">Düzenle</button>' : ''}</div>
+    <div class="row kl-announcement"><div class="grow"><b>Klan içi duyuru</b><br><span class="kl-txt ${C.notice ? '' : 'mut'}"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</span><br><b>Tanıtım</b> <span class="mut">(herkese açık · en az güç: ${fmt(C.minPower || 0)})</span><br><span class="kl-txt ${C.promo ? '' : 'mut'}"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(clanIntro(C)) : 'Tanıtım yok.'}</span></div>${can(D.me.rank, 'notice') ? '<button class="btn sm" data-a="klNotice">Düzenle</button>' : ''}</div>
     <h3>Bağış sıralaması <span class="mut">· yalnızca klan içinde görünür</span></h3><div class="board kl-mem">${[...C.members].filter(m => m.don > 0).sort((a, b) => b.don - a.don).slice(0, 10).map((m, i) => `<div class="${m.me ? 'me' : ''}"><span>${i + 1}.</span><b>${esc(m.name)}</b><span>${ri('akce')}${fmt(m.don)}</span></div>`).join('') || '<p class="mut">Henüz bağış yok.</p>'}</div>
     <h3>Seviye ayrıcalıkları</h3><div class="board kl-lvls">${CLAN_LEVELS.map((_, i) => `<div class="${i + 1 === C.lvl ? 'me' : i + 1 < C.lvl ? 'kl-past' : ''}"><span>Sv. ${i + 1}</span><b>${perksOf(i + 1).join(' · ')}</b></div>`).join('')}</div>
     <h3>Klan günlüğü</h3><div class="board kl-log">${C.log.map(l => `<div><b>${(LOG[l.t] || (() => ''))(l)}</b><span>${when(l.at)}</span></div>`).join('') || '<p class="mut">Henüz kayıt yok.</p>'}</div>`;
@@ -343,7 +343,7 @@ ACT.klMember = d => {
     <section><h3>Klan içi duyuru</h3>
       <p class="kl-txt"${C.notice ? ' translate="no"' : ''}>${C.notice ? esc(C.notice) : 'Duyuru yok.'}</p>
       <h3>Tanıtım</h3>
-      <p class="kl-txt"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(C.promo) : 'Tanıtım yok.'}</p>
+      <p class="kl-txt"${C.promo ? ' translate="no"' : ''}>${C.promo ? esc(clanIntro(C)) : 'Tanıtım yok.'}</p>
       <p class="mut">En düşük güç · ${fmt(C.minPower || 0)}</p>
       ${can(me, 'notice') ? '<div class="mbtns"><button class="btn" data-a="klNotice">Duyuruyu düzenle</button></div>' : ''}
     </section>

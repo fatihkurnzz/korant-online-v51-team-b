@@ -111,3 +111,11 @@ export function regaliaSvg(b, step) {
     </g>
   </svg>`;
 }
+
+// Önceki yerel kayıtların hazır tanıtımı. Oyuncu metnini ve kayıt verisini değiştirme.
+export function clanIntro(clan) {
+  if (clan.id === 'bot-ocak-2' && clan.promo === 'Ocağın en sıcak yeri. Yalnızca güçlüler: Başbuğ seçiminde tek ses.') {
+    return 'Ocağın en sıcak yeri. Yalnızca güçlüler: Kral seçiminde tek ses.';
+  }
+  return clan.promo;
+}

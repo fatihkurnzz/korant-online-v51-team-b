@@ -743,3 +743,71 @@
   filter:brightness(1.17)!important
  }
 }
+
+/* Klan defteri ve tanıtımda aynı cilt, canlı sancak ve üye kayıtları. */
+@layer korant {
+ html.r4-astra #game #win #page .guild-desk,
+ html.r4-astra #game #modal>.kl-wide:has(>.cp) {
+  --binding:var(--r-nb4_deri) center/350px #211611;
+  --rule:1px solid #be935568;
+  --ink:#f7deb0;
+ }
+ html.r4-astra #game #win #page .guild-desk :is(.guild-list,.guild-guide,.guild-sign),
+ html.r4-astra #game #modal>.kl-wide .cp-list {
+  background:linear-gradient(#160e0859,#120a0680),var(--binding)!important;
+  box-shadow:inset 0 0 1.6em #080400ad
+ }
+ html.r4-astra #game #win #page .guild-desk .guild-sign {
+  background:radial-gradient(ellipse,#86613038,transparent 72%),var(--binding)!important
+ }
+ html.r4-astra #game #win #page .guild-profile>span>b {color:var(--ink);font-size:1.06em}
+ html.r4-astra #game #win #page .guild-profile .mut {font-size:max(11px,.89em)!important;line-height:1.28}
+ html.r4-astra #game #modal>.kl-wide:has(>.cp) {
+  font:500 clamp(12px,2.34vmin,23px)/1.28 "Source Serif 4",Georgia,serif!important
+ }
+ html.r4-astra #game #modal>.kl-wide .cp-note {
+  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--halk) 24%,transparent),transparent 70%),var(--binding)!important;
+  box-shadow:inset 0 0 1.6em #080400ad
+ }
+ html.r4-astra #game #modal>.kl-wide .cp :is(.cp-note,.cp-list) {
+  color:#f4e5cd;padding:clamp(7px,1.6vmin,22px);scrollbar-color:#9c7841 #130c08
+ }
+ html.r4-astra #game #modal>.kl-wide .cp-note .phead {
+  justify-content:center;align-items:center;margin:0 0 .7em!important;padding-bottom:.6em;
+  border-bottom:var(--rule);text-align:center!important
+ }
+ html.r4-astra #game #modal>.kl-wide .cp-standard {
+  flex:none;display:grid;place-items:center;width:clamp(54px,16vmin,170px);aspect-ratio:1;
+  background:var(--r-nb7_sancak_aski) center top/100% auto no-repeat;
+  filter:drop-shadow(0 3px 3px #0009)
+ }
+ html.r4-astra #game #modal>.kl-wide .cp-standard .bnr {
+  width:65%!important;height:auto!important;max-height:none!important;margin-top:13%
+ }
+ html.r4-astra #game #modal>.kl-wide .cp h3 {
+  display:flex;align-items:center;gap:.65em;color:var(--ink)!important;
+  font:700 1.12em/1.25 "Source Serif 4",Georgia,serif!important;letter-spacing:.025em
+ }
+ html.r4-astra #game #modal>.kl-wide .cp h3::after {content:"";flex:1;border-top:var(--rule)}
+ html.r4-astra #game #modal>.kl-wide .cp-list .kl-mem>div {
+  font:500 1em/1.25 "Source Serif 4",Georgia,serif!important;
+  min-height:2.75em;padding:.55em .85em!important;font-variant-numeric:tabular-nums!important
+ }
+ html.r4-astra #game #modal>.kl-wide .cp-list .kl-mem>div b {color:var(--ink)!important}
+ html.r4-astra #game #modal>.kl-wide .cp-act .btn {
+  background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important;border:none!important;
+  text-shadow:0 1px 2px #150a03
+ }
+ html.r4-astra #game #modal>.kl-wide .cp-act .btn:disabled {
+  background-image:var(--a-ui_halk_btn_disabled)!important
+ }
+}
+
+@layer korant {
+ /* İkinci başlık, tanıtım kartının arkasında yarım görünmesin. */
+ html #game:has(#modal:not([hidden])>.kl-wide>.cp) #win[data-scr=klanara]>.frame {visibility:hidden}
+ html.r4-astra #game #modal>.kl-wide .cp-note .phead>div:last-child {min-width:0;text-align:center}
+ html.r4-astra #game #modal>.kl-wide .cp-list .kl-mem>div>span {text-align:end;overflow-wrap:anywhere}
+ html.r4-astra #game #modal>.kl-wide .cp-note .phead p {margin:.18em 0!important}
+ html.r4-astra #game #modal>.kl-wide .cp-note .phead {align-items:center!important}
+}
