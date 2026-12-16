@@ -154,23 +154,26 @@
  html[data-faction=ocak] #game #modal>.route-select [data-a=altKlanTab] {--scene:url(../sahneler/klan_obasi_kragmir.webp)}
  #game #modal>.altsecim.route-select [data-id=hisar] {--scene:url(../sahneler/banner_karakaya_hisari.webp)}
  #game #modal>.altsecim.route-select [data-id=av] {--scene:url(../sahneler/savas_oba_avi_arena.webp)}
- #game #modal>.route-select.route-cz .route-card {
+ #game #modal>.route-select:is(.route-cz,.route-gate) .route-card {
   background:var(--a-ui_halk_panel_center_tile_512) center/300px!important;
   border-color:var(--line)!important
  }
+ #game #modal>.route-gate [data-art=battle] {--scene:var(--a-simge-savas_256)}
+ #game #modal>.route-gate [data-art=book] {--scene:var(--a-simge-ana-gorev_256)}
+ #game #modal>.route-gate [data-art=arena] {--scene:var(--a-icon_arena_meydan_256)}
  #game #modal>.route-cz [data-a=czArena] {--scene:var(--r-nb3_menu_rank)}
  #game #modal>.route-cz [data-a=czHall] {--scene:var(--r-nb3_menu_talent)}
  #game #modal>.route-cz [data-a=czMarket] {--scene:var(--r-nb3_empty_market)}
- #game #modal>.route-select.route-cz .route-card::before {
+ #game #modal>.route-select:is(.route-cz,.route-gate) .route-card::before {
   position:static!important;flex:1 1 0;min-height:26px;width:100%!important;
   max-height:clamp(48px,14vmin,142px);background-size:contain;opacity:1!important;z-index:0!important
  }
- #game #modal>.route-select.route-cz .route-card:disabled::before {filter:grayscale(.7);opacity:.65!important}
+ #game #modal>.route-select:is(.route-cz,.route-gate) .route-card:disabled::before {filter:grayscale(.7);opacity:.65!important}
  @media (max-height:360px) {
-  #game #modal>.route-select.route-cz .route-card {gap:3px!important}
+  #game #modal>.route-select:is(.route-cz,.route-gate) .route-card {gap:3px!important}
  }
 
- #game #modal>.route-select:is(.altsecim,.route-cz) .route-card {text-shadow:0 1px 3px #000,0 0 6px #000!important}
+ #game #modal>.route-select:is(.altsecim,.route-cz,.route-gate) .route-card {text-shadow:0 1px 3px #000,0 0 6px #000!important}
 }
 
 @layer korant {
