@@ -18,7 +18,7 @@
   padding:0!important;background:none!important;overflow:hidden!important;border:0!important;box-shadow:none!important
  }
  #game #win.full #page .log-band {display:flex;align-items:center;gap:1em;color:#e7d0a9}
- #game #win.full #page .log-band>b {font:700 1.1em Cinzel,serif;color:#fad282}
+ #game #win.full #page .log-band>b {font:700 1.1em var(--ko-font,Georgia,serif);color:#fad282}
  #game #win.full #page .period-chest {
   display:flex;gap:.4em;align-items:center;justify-content:center;min-height:var(--act);margin-left:auto;
   font:700 1em Georgia,serif;color:#fbe5b9;border:var(--edge);border-radius:5px;background:linear-gradient(#2a3546,#141d2a);padding:0 1.3em
@@ -76,7 +76,7 @@
  #game #win.full #page .log-node.locked>span {background:radial-gradient(#60616d,#191e29)}
  #game #win.full #page .log-node.done>span {background:radial-gradient(#377451,#172517);border-color:#91d6a6}
  #game #win.full #page .log-node.ready>span {background:radial-gradient(#d38421,#511907)}
- #game #win.full #page .log-node[aria-pressed=true]>span {box-shadow:0 0 0 2px #fff1b6,0 0 1.4em #fcc54f;background:radial-gradient(#75449d,#28163c);color:#fff}
+ #game #win.full #page .log-node[aria-pressed=true]>span {box-shadow:0 0 0 2px #fff1b6,0 0 1.4em #fcc54f;background:radial-gradient(#806335,var(--a-ana,#302217));color:#fff}
  #game #win.full #page .log-detail {
   border:2px solid #a0824c;border-radius:8px;background:var(--a-derin) var(--a-tas);
   box-shadow:inset 0 0 0 3px #170e08,inset 0 0 0 4px #816343;padding:2vmin 7%;display:flex;flex-direction:column;justify-content:safe center;gap:.7em;text-align:center
@@ -84,7 +84,7 @@
  #game #win.full #page .log-detail>* {margin:0!important;flex-shrink:0}
  #game #win.full #page .log-detail .mq-heading {display:grid;gap:inherit;justify-items:center}
  #game #win.full #page .log-detail .mq-heading h3 {margin:0!important}
- #game #win.full #page .log-detail h3 {font:700 1.42em/1.16 Georgia,serif!important;color:#ffe1a2!important}
+ #game #win.full #page .log-detail h3 {font:700 1.42em/1.16 var(--ko-font,Georgia,serif)!important;color:#ffe1a2!important}
  #game #win.full #page .log-detail .mq-ch {color:#ecce94;font-size:.97em}
  #game #win.full #page .log-detail .mq-pr {
   display:grid!important;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:.6em;
@@ -269,4 +269,29 @@
   content:"";width:.68em;height:.34em;transform:rotate(-45deg);border:solid #9ada99;border-width:0 0 2px 2px;margin-bottom:.18em
  }
  #game #win.full #page .period-board button[aria-busy=true] {filter:saturate(.5);cursor:progress}
+}
+
+/* Ana hikâye ve dönem listeleri aynı durum işaretlerini kullanır. */
+@layer korant {
+ html.r4-kit #game #win.full #page :is(.log-detail,.period-row,.log-row) {
+  --quest-mark:var(--r-nb4_gorev_aktif)
+ }
+ html.r4-kit #game #win.full #page :is(.log-detail.ready,.period-row.ready,.log-row.rdy) {
+  --quest-mark:var(--r-nb4_gorev_hazir)
+ }
+ html.r4-kit #game #win.full #page :is(.log-detail.done,.period-row.done,.log-row.done) {
+  --quest-mark:var(--r-nb4_gorev_alindi)
+ }
+ html.r4-kit #game #win.full #page .log-detail.locked {--quest-mark:var(--r-nb4_kilit_yol)}
+ html.r4-kit #game #win.full #page :is(.log-state,.period-label,.log-row>b) {
+  background:var(--quest-mark) left center/1.48em 1.48em no-repeat!important;
+  padding-inline-start:1.85em;line-height:1.5
+ }
+ html.r4-kit #game #win.full #page .log-detail.ready .log-state {color:#ffe09b}
+ html.r4-kit #game #win.full #page .period-label {font-family:var(--ko-font)}
+ @media (max-height:380px),(max-width:680px) {
+  html.r4-kit #game #win.full #page :is(.log-state,.period-label,.log-row>b) {
+   background-size:1.12em 1.12em!important;padding-inline-start:1.4em;line-height:1.17
+  }
+ }
 }

@@ -196,8 +196,8 @@
 }
 @layer korant {
  html.r4-kit #game #win #page .market-hall .ruby-empty .ruby-seal {
-  background:var(--r-nb4_odeme_bos) center/contain no-repeat;
-  border:none;box-shadow:none;transform:none
+  background:var(--r-nb4_odeme_bos) center/contain no-repeat!important;
+  border:none!important;box-shadow:none!important;transform:none!important
  }
- html.r4-kit #game #win #page .market-hall .ruby-empty .ruby-seal i {display:none}
+ html.r4-kit #game #win #page .market-hall .ruby-empty .ruby-seal i {display:none!important}
 }

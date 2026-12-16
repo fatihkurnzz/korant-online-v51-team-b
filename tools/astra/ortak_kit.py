@@ -18,7 +18,7 @@ def run(paths, verify):
     entries = read_kit()
     record = base / 'nb45.json'
     proof = json.loads(record.read_text())
-    if len(proof) != 54 or 'nb5_afacan' in proof:
+    if len(proof) != 58 or 'nb5_afacan' in proof:
         raise ValueError('NB4/5 kapsamı')
     # Kullanıcı tercihi. Eski kiti güncellerken de kaldır.
     if verify and 'nb5_afacan' in entries:
@@ -45,7 +45,7 @@ def update(archive, proof, entries, seen, verify):
             continue
         seen.add(key)
         prefix = 'nb5_' if name.startswith('I01/') else 'nb4_'
-        limit = {'I01': '112x112>', 'G02': '128x128>', 'E01': '256x256>'}.get(name[:3], '512x512>')
+        limit = {'I01': '112x112>', 'G02': '128x128>', 'E01': '256x256>', 'D02': '144x144>'}.get(name[:3], '512x512>')
         if digest(data) != source or key != prefix + Path(name).stem:
             raise ValueError(name)
         options = (['-crop', CROPS[key], '+repage', '-define', 'webp:lossless=true']

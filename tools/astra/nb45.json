@@ -14,10 +14,30 @@
     "befcabd5d0229ffdc1e27281d90ec5d4d68f383ad484100d598b8a44489c8607",
     "f3abe96615430ed4283217d0ea264a36e0adb07ab5f70197e1b107178eeb7a71"
   ],
+  "nb4_gorev_aktif": [
+    "D02/gorev_aktif.png",
+    "151f6c0aacc2bdd684aa106049b679109c157fb411c3ec40733adacb4ac9225f",
+    "4adfe590dcdbcabd9c9feea9e2aaa167dd87a3d32b8ac1d99441fef88633b507"
+  ],
+  "nb4_gorev_alindi": [
+    "D02/gorev_alindi.png",
+    "e9bb6708ddb85c5a2c023b8ac23abb5e8587149e6496ed68cffec48b36408984",
+    "90d5f4266faa57e27c5cfc806029fc02795f205ef426d5211ab8101e05efadf9"
+  ],
+  "nb4_gorev_hazir": [
+    "D02/gorev_hazir.png",
+    "ec80553f2a90bc88c9656c0a12aacdeb860a2abb3459ac615a47b17d090f3483",
+    "973986f51adf4c8ba07acd8fcd75eabed551727e80732c4881e122fa0365c24d"
+  ],
   "nb4_hareket": [
     "G02/hareket.png",
     "2038bfe362b215aa0c49a7353e694ad1d810de990cd3fa4006e3e9d43b27f5e8",
     "946149e96e5bba772d8c094878b9e6ed48f9490cdb006207582cf8100d807346"
+  ],
+  "nb4_kilit_yol": [
+    "D02/kilit_yol.png",
+    "533b7893e61f5647d5d234ef0232edcb143b089736594a4f7ae8384eced2ad27",
+    "91ae659baf828e3a03335eb86ee15f382b58f037f66aba80d060c8e800df7d34"
   ],
   "nb4_kragmir_kitap": [
     "A02/kragmir_kitap.png",

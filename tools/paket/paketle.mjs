@@ -81,7 +81,9 @@ const disYol = (hedefRel, cikisDizinRel) => { // paketten (js/ dizini) dış dos
 };
 // Paketlenmeyen (ayrı dosya kalan) modüller: hesaplanan aileler; içe aktarması olmayan (yaprak) üçüncü taraf kitaplıklar (vendor/:
 // sürümler arası önbellekte kalsın); içe aktarması olmayan, > 20 KB ve çoğu dize olan saf VERİ modülleri (base64 görsel paketleri).
-const disMi = r => { if (!/\.js$/.test(r)) return false; if (aileMi(r)) return true; const b = modulBilgi(r);
+// Kit dizini yalnızca konum ve sağlama toplamı taşır. Ham görsel verisi
+// kit.bin içinde kalır. Dizin büyüdüğünde ayrı bir istek oluşturma.
+const disMi = r => { if (r === 'js/kit-dizin.js') return false; if (!/\.js$/.test(r)) return false; if (aileMi(r)) return true; const b = modulBilgi(r);
   return b.yaprak && (r.startsWith('vendor/') || (b.boy > BUYUK_VERI && b.dizeOran > 0.5)); };
 
 /** esbuild eklentisi. s1: 1. aşamaya girmiş modüller (2. aşamada yeniden paketlenmez, 1. aşama paketinin dışa aktarımından bağlanır). */
