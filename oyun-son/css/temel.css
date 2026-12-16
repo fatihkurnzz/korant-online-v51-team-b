@@ -1161,14 +1161,14 @@ html.a-nofl .bk-crack, html.a-nofl .bk-eye, html.a-nofl .bk-ember circle { anima
    Kit yüklenmeden önce temel stiller kalır. Tuş geometrisi değişmez. */
 html.r4-astra #vk {
   --vk-zemin:var(--a-tas,var(--r-liste_satiri_v10_9slice) center/250% 390% no-repeat);
-  --vk-tus:linear-gradient(#2b3a5b61,#14203545 50%,#070f204d),var(--r-liste_satiri_v10_9slice) center/450% 460% no-repeat;
+  --vk-tus:linear-gradient(#2b3a5b18,#1420350a 50%,#070f2025),var(--r-liste_satiri_v10_9slice) center/450% 460% no-repeat;
   --vk-islev:var(--r-buton_ikincil_v9_9slice) center/128% 155% no-repeat;
   --vk-altin:var(--r-buton_kusan_altin_v9_9slice) center/123% 144% no-repeat;
   background:linear-gradient(#0b080558,#07050897),#0d1018 var(--vk-zemin);
   border-top:2px ridge #ba935b;box-shadow:inset 0 2px 0 #130c07,0 -4px 12px #06040770;
 }
 html.r4-astra #vk .vk-top {
-  background:linear-gradient(105deg,#170d0680,#100a0799),#19110d var(--r-nb4_deri) center/242px;
+  background:linear-gradient(105deg,#170d0644,#100a0766),#19110d var(--r-nb4_deri) center/242px;
   box-shadow:inset 0 -1px #b38c57,inset 0 1px #d9af7945;
   color:#ffe1a0;text-shadow:0 1px 3px #080504;
 }
@@ -1179,7 +1179,7 @@ html.r4-astra #vk .vk-k {
   box-shadow:inset 0 1px 0 #ffefc52b,inset 0 -2px #0008,0 1px 2px #000b;
 }
 html.r4-astra #vk .vk-f:not(.vk-sp) {
-  background:linear-gradient(#a7672236,#481d0b45),#252328 var(--vk-islev);
+  background:linear-gradient(#a767221b,#481d0b29),#252328 var(--vk-islev);
   color:#ffe2a8;
 }
 html.r4-astra #vk .vk-sp {border-color:#b49963}
