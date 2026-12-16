@@ -142,7 +142,18 @@ ACT.kesifDon = () => confirmBox('Erken Dön', 'Keşiften şimdi dönersen <b>hi�
 ACT.kesifAl = async () => {
   const id = S.kesif?.id, lv = S.lvl, r = await run('kesif.claim', { id }); if (!r) return;
   sonDurum = durum();
-  showModal(`<h2>Keşif tamamlandı · Keşif ödülü</h2><div class="in"><p><b>${durMetin(r.dur)}</b>${r.mult > 1 ? ' · Premium 2×' : ''}</p><p>${ri('xp')} ${kesifXp(r.xp, lv)} · ${ri('akce')} +${fmt(r.akce)} akçe</p>${r.levels ? `<p class="up">Seviye atladın: ${lv} → ${S.lvl}</p>` : ''}<div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div></div>`, 'trip-loot');
+  showModal(`<h2>Keşif tamamlandı</h2><div class="in">
+    <div class="trip-haul">
+      <span class="trip-chest" aria-hidden="true"></span>
+      <div class="trip-gains">
+        <strong>${durMetin(r.dur)}${r.mult > 1 ? ' · Premium 2×' : ''}</strong>
+        <span>${ri('xp')} ${kesifXp(r.xp, lv)}</span>
+        <span>${ri('akce')} +${fmt(r.akce)} akçe</span>
+        ${r.levels ? `<b class="up">Seviye atladın · ${lv} → ${S.lvl}</b>` : ''}
+      </div>
+    </div>
+    <div class="mbtns"><button class="btn" data-a="closeModal">Tamam</button></div>
+  </div>`, 'diyar-dialog trip-loot');
   redraw();
 };
 // Keşif kilidi: istemci de savaş girişlerinde aynı metni gösterir (asıl ret sunucudadır: startBattle / coop.join)

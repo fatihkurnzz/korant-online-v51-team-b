@@ -370,3 +370,46 @@
   background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important
  }
 }
+
+/* Korunan bölge sahnesi kartların arasında kalır. İki tarafın isim ve
+   nitelik alanları aynı pirinç çıtayı ve deri dokusunu paylaşır. */
+@layer astra {
+ html.r4-kit #game #win .stage-brief .duel-card {
+  --cast:#699bdc25;
+  background:radial-gradient(ellipse at 50% 39%,var(--cast),transparent 66%),var(--a-tas),var(--a-derin);
+  box-shadow:var(--relief),inset 0 0 1.33em #030307cf,0 4px 11px #0604078c
+ }
+ html.r4-kit[data-faction=ocak] #game #win .stage-brief .duel-card.player {--cast:#ef9e5129}
+ html.r4-kit #game #win .stage-brief .duel-card.enemy {
+  --cast:#cf58362d;
+  background:radial-gradient(ellipse at 50% 39%,var(--cast),transparent 72%),
+    var(--r-duel_opponent,var(--r-nb4_deri)) center/108% 122% no-repeat,#301a18
+ }
+ html.r4-kit #game #win .stage-brief .duel-card::before {
+  inset:auto 0 0;height:35%;opacity:1;border:none;
+  background:linear-gradient(transparent,#130e0d55),var(--r-nb4_deri) center/240px;
+  mask-image:linear-gradient(transparent,#000 34%)
+ }
+ html.r4-kit #game #win .stage-brief .duel-art {
+  background:radial-gradient(ellipse 37% 5% at 50% 96%,#020101cc,transparent),
+    var(--r-nb4_ayrac) center bottom/min(94%,460px) clamp(6px,1.3cqh,14px) no-repeat
+ }
+ html.r4-kit #game #win .stage-brief .duel-card .vs2-st {column-gap:.35em!important}
+}
+
+@layer astra {
+ /* Geniş görünümde kontrol şeridi ile kartlar tek bir düzen oluşturur. */
+ @container brief (min-width:900px) and (min-height:560px) {
+  html.r4-kit #game #win .stage-brief:not(.wave-brief) .duel {
+   padding:2.5cqh 2.5cqw;grid-template-columns:minmax(0,1fr) clamp(144px,14cqw,230px) minmax(0,1fr)
+  }
+  html.r4-kit #game #win .stage-brief:not(.wave-brief) .duel-actions {
+   padding:1.6cqh 1cqw max(1.6cqh,var(--sab,0px));
+   background:var(--r-nb4_pirinc) center top/256px 5px repeat-x,
+     linear-gradient(#05040422,#05040455),var(--r-nb4_deri) center/240px;
+   box-shadow:0 -2px 10px #0c070566
+  }
+  html.r4-kit #game #win .stage-brief:not(.wave-brief) .duel-name {font-size:1.7cqw}
+  html.r4-kit #game #win .stage-brief:not(.wave-brief) .duel-card .vs2-st {font-size:1.1cqw!important}
+ }
+}

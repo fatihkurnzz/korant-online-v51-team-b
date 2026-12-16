@@ -33,15 +33,45 @@
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-saat b {font-size:1.4em!important}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-cubuk {height:max(10px,1.5vmin)!important;border:1px solid #93763c!important;border-radius:4px;background:#0c1016!important;overflow:hidden}
  #game #win.full[data-scr=kesif] #page .kf-cubuk>i {display:block;height:100%;background:linear-gradient(#72c5ed,#29618e)!important}
- #game #modal:has(>.trip-loot) {background:transparent!important}
- #game #modal>.box.trip-loot {
-  zoom:1!important;width:clamp(min(92vw,500px),56vw,1120px)!important;
-  min-height:min(62dvh,590px)!important;max-height:94dvh!important;display:flex!important;flex-direction:column;justify-content:center;
-  border:1px solid #659849!important;border-radius:7px!important;padding:4vmin 3vw!important;
-  background:var(--a-panel) var(--a-derin)!important;text-align:center
+}
+
+/* Keşif dönüşü, diğer Diyar pencereleriyle aynı başlık ve çıkışı kullanır. */
+@layer korant {
+ #game:has(#modal:not([hidden])>.trip-loot) #win[data-scr=kesif] header>button[data-a=closeWin] {visibility:hidden!important}
+ html.r4-kit #game #modal>.box.diyar-dialog.trip-loot {
+  --dw:clamp(440px,calc(.46 * var(--lw)),760px);
+  background:var(--a-tas),var(--a-derin)!important;
+  min-height:0!important;padding:0!important
  }
- #game #modal>.box.trip-loot h2 {color:#9ee37c!important;font:700 clamp(15px,2.7vmin,36px)/1.2 Cinzel,serif!important;text-align:center!important;margin:0!important;padding:0 26px!important}
- #game #modal>.box.trip-loot .in {display:grid!important;align-content:space-evenly;flex:1;text-align:center}
- #game #modal>.box.trip-loot p {font:600 clamp(12px,2.4vmin,27px)/1.3 Georgia,serif!important;margin:.4em 0;color:#f1d190}
- #game #modal>.box.trip-loot .btn {min-width:35%!important;min-height:44px!important;font:700 clamp(14px,2.4vmin,26px) Georgia,serif!important;color:#fff4db!important;background:linear-gradient(#af7b29,#7f4f17)!important;border:1px solid #dbaa44!important;border-radius:4px}
+ html.r4-kit #game #modal>.box.trip-loot>.in {
+  background:linear-gradient(110deg,#08060822,#08060855),var(--r-nb4_deri) center/240px!important;
+  padding:var(--gap) calc(2 * var(--gap))!important;
+  border:0!important;box-shadow:inset 0 0 18px #0009!important
+ }
+ .trip-loot .trip-haul {
+  display:grid;grid-template-columns:40% minmax(0,1fr);align-items:center;
+  gap:4%;padding-block:var(--gap);text-align:left
+ }
+ .trip-loot .trip-chest {
+  height:clamp(78px,calc(.21 * var(--lh)),200px);
+  background:var(--r-odul_sandigi_acik_v12) center/contain no-repeat,
+   radial-gradient(ellipse,#ffa92945,transparent 70%);
+  filter:drop-shadow(0 4px 3px #090504ba)
+ }
+ .trip-loot .trip-gains {
+  display:grid;gap:.38em;font:600 clamp(14px,calc(.021 * var(--lh)),26px)/1.25 var(--ko-body,Arial,sans-serif);
+  text-shadow:0 1px 2px #000;color:#ffe5a9
+ }
+ .trip-loot .trip-gains strong {
+  font:700 1.12em/1.25 "Source Serif 4",Georgia,serif;color:#fff0cf;
+  padding-bottom:.3em;border-bottom:1px solid #c6a05b70
+ }
+ .trip-loot .trip-gains span {display:flex;align-items:center;gap:.5em}
+ .trip-loot .trip-gains .up {color:#b4df99}
+ html.r4-kit #game #modal>.box.trip-loot .mbtns {
+  margin:0!important;justify-content:center!important;background:transparent!important
+ }
+ html.r4-kit #game #modal>.box.trip-loot .mbtns .btn {
+  min-width:40%!important;background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important
+ }
 }
