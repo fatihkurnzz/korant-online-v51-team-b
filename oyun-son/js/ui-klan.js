@@ -360,7 +360,9 @@ ACT.clanLeave = () => confirmBox('Klandan ayrıl', 'Pelerinin ve bugünkü Oba A
 // ---------- Görevler: günlük ve haftalık ortak hedefler ----------
 const clanArt = {
   don: 'ikon-akce', siege: 'icon_banner_sancak_savasi', wins: 'simge-savas',
-  hunts: 'simge-baskin', dmg: 'icon_akin', member: 'simge-karakter', energy: 'ikon-enerji'
+  hunts: 'simge-baskin', dmg: 'icon_akin', member: 'simge-karakter', energy: 'ikon-enerji',
+  stone0: 'icon_stone0_kaba_bilegi', stone1: 'icon_stone1', stone2: 'icon_stone2_usta_bilegi',
+  charm: 'icon_charm_ugur_muskasi', seal: 'ui-icon-completed-seal'
 };
 const clanIcon = key => `<i class="clan-art" style="--guild-art:var(--a-${clanArt[key] || 'simge-klan'}_256)" aria-hidden="true"></i>`;
 function quests(D) {
@@ -384,10 +386,15 @@ function shop(D) {
   const C = D.clan, bought = S.weekly.cshop || {};
   return `<div class="row">${resTile('nisan')}<div class="grow"><b>${NISAN.name}: ${fmt(S.nisan || 0)}</b><br><span class="mut">Bağış (${NISAN.donatePer} akçe = 1), Oba Avı saldırısı (+${NISAN.hunt}), kuşatma saldırısı (+${NISAN.siege}), klan görevleri ve av sıralaması kazandırır. Sınırlar haftalıktır.</span></div></div>
     <div class="cards kl-shop">${CLAN_SHOP.map(it => {
-      const n = bought[it.id] || 0, lock = C.lvl < it.lvl, ok = !lock && n < it.max && (S.nisan || 0) >= it.cost;
-      return `<div class="card ${lock ? 'soon' : ''}">${it.give.t === 'energy' ? clanIcon('energy') : resTile(lootKind(it.give))}<b>${it.name}</b><span class="mut">${it.id === 'muska' ? MUSKA_DESC : it.desc || '&nbsp;'}</span>
-        <span class="chip cnt">${lock ? `${ri('lock')} Klan Sv. ${it.lvl}` : `Bu hafta ${n}/${it.max}`}</span>
-        <button class="btn sm ${ok ? 'green' : ''}" data-a="klBuy" data-id="${it.id}" ${ok ? '' : 'disabled'}>Satın Al ${ri('nisan')} ${it.cost}</button></div>`;
+      const n = bought[it.id] || 0, lock = C.lvl < it.lvl, missing = it.cost - (S.nisan || 0);
+      const ok = !lock && n < it.max && missing <= 0;
+      const state = lock ? `Klan Sv. ${it.lvl} gerekli` : n >= it.max ? 'Haftalık sınır doldu' : missing > 0 ? `${fmt(missing)} nişan eksik` : 'Satın al';
+      const art = it.give.t === 'stone' ? lootKind(it.give) : it.give.t;
+      const desc = it.id === 'muska' ? MUSKA_DESC : it.desc;
+      return `<div class="card ${lock ? 'soon' : ''}">${clanArt[art] ? clanIcon(art) : resTile(lootKind(it.give))}<b>${it.name}</b>${desc ? `<span class="mut">${desc}</span>` : ''}
+        <div class="kl-cost"><span class="kl-price">${ri('nisan')} ${it.cost} nişan</span>
+        <span class="chip cnt">Bu hafta ${n}/${it.max}</span></div>
+        <button class="btn sm ${ok ? 'green' : ''}" data-a="klBuy" data-id="${it.id}" aria-label="${esc(it.name)} · ${it.cost} nişan · ${state}" ${ok ? '' : 'disabled'}>${lock ? ri('lock') : ''}${state}</button></div>`;
     }).join('')}</div>`;
 }
 ACT.klBuy = async d => { const r = await run('clan.buy', { id: d.id }); if (r) { lootToast(r.loot); redraw(); } };
