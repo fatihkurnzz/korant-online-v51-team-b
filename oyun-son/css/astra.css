@@ -1443,6 +1443,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   box-shadow:none!important;border:none!important;outline-offset:-2px;
   color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 2px 2px #000c)!important
  }
+ html.r4-astra #game #modal>.box.pier51>button.x.mx,
  html.r4-astra #game :is(#win>.frame,#modal>.ledger)>header>button.x.bk {--ko-icon:var(--a-ui_halk_icon_btn_back)}
  html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x:is(:active,:focus-visible) {
   filter:brightness(1.25) drop-shadow(0 0 4px #e9b75d)!important

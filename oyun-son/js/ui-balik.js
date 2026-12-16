@@ -59,7 +59,7 @@ function defter() {
       <span>${n ? n + ' yakalama · En ağır ' : ''}${agirlik} kg${adet ? ' · Kovada ' + adet : ''}</span></li>`;
   }).join('');
   const sonuc = r ? `${FISH_RAR[FISH[r.id].r].name} · ${String(r.kg).replace('.', ',')} kg · ${fishPrice(r.id)} Akçe${r.rec ? ' · Yeni rekor!' : ''}` : 'Keşfedilen türler · ' + Object.keys(FISH).filter(k => f.n[k]).length + ' / ' + Object.keys(FISH).length;
-  return `<header><b>${r ? 'Balık yakalandı · ' + esc(FISH[r.id].name) : 'Balık Defteri'}</b>
+  return `<header><b>${r ? 'Balık yakalandı · ' + esc(FISH[r.id].name) : 'Yakalanan türler'}</b>
     <span>${sonuc}</span></header><ol>${satirlar}</ol>
     <footer><button class="pier-go" data-a="${r && fishLeft(S, now()) ? 'balikTekrar' : 'balik'}">${r && fishLeft(S, now()) ? 'Tekrar olta at' : 'Göle dön'}</button>
     <button class="pier-sell" data-a="balikSat" ${val ? '' : 'disabled'}>${val ? 'Balıkları sat · +' + fmt(val) : 'Kova boş'}</button></footer>`;
@@ -70,7 +70,7 @@ function draw() {
   if (!box) return;
   const kitap = G.st === 'book', durgun = ['idle', 'res', 'book'].includes(G.st);
   box.dataset.state = G.st;
-  box.querySelector('.pier-title').textContent = kitap ? (G.res?.ok ? 'Balık Defteri ve Yakalama Sonucu' : 'Balık Defteri') : 'Balık İskelesi · Yemin Pazarı';
+  box.querySelector('.pier-title').textContent = kitap ? 'Balık Defteri' : 'Balık İskelesi';
   box.querySelector('.pier-tools').innerHTML = durgun ? '<span class="pier-energy">0 Enerji</span>' + oltaDurumu() +
     (kitap ? '' : '<button class="pier-book" data-a="balikDefter"><i aria-hidden="true"></i>Balık Defteri</button>') : '';
   box.querySelector('.pier-panel').innerHTML = kitap ? defter() : kontrol();
