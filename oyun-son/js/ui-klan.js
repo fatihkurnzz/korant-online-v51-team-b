@@ -115,9 +115,18 @@ document.addEventListener('input', e => {
     if (!entry.hidden) count++;
   }
   list.querySelector('.guild-none').hidden = !!count;
+  list.querySelector('output').textContent = fmt(count) + ' sonuç';
+  list.querySelector('[data-a="guildClear"]').hidden = !input.value;
+  list.querySelector('.guild-list').scrollTop = 0;
   const invitations = list.querySelector('.guild-invites');
   if (invitations) invitations.hidden = !invitations.querySelector('[data-guild]:not([hidden])');
 });
+ACT.guildClear = () => {
+  const input = $('#page .guild-search #guildQuery');
+  if (!input) return;
+  input.value = '';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+};
 const lobbyTabs = data => [
   { id: 'find', label: 'Klan bul' }, { id: 'make', label: 'Klan kur' },
   { id: 'apply', label: 'Başvurularım', dot: !!data?.invites?.length }
@@ -141,12 +150,17 @@ function lobby(tab) {
     `<div title="${esc(HQ_FAC[id].desc)}"><i style="--facility:var(--p25c-${FAC_IMG[id] || 'ic_hq'})" aria-hidden="true">${ri('lock')}</i>
     <b>${esc(HQ_FAC[id].name)}</b><small>${esc(HQ_FAC[id].desc)}</small></div>`).join('')}</div>` : '';
   const invitations = D.invites.length ? `<h3>Davetler</h3>${D.invites.map(c => row(c, `<button class="btn sm green" data-a="clanJoin" data-id="${esc(c.id)}" ${c.members < c.max ? '' : 'disabled'}>Katıl</button><button class="btn sm" data-a="clanDecline" data-id="${esc(c.id)}">Reddet</button>`, ` · davet eden: ${esc(c.by)}`)).join('')}` : '';
+  const count = list.filter(matches).length + (tab === 'apply' ? D.invites.filter(matches).length : 0);
   const search = `<div class="guild-search">
+    <div class="guild-filter">
     <input id="guildQuery" value="${esc(query)}" aria-label="Klan ara" type="search" placeholder="Klan ara…" autocomplete="off">
+    <output for="guildQuery" aria-live="polite">${fmt(count)} sonuç</output>
+    <button type="button" data-a="guildClear" aria-label="Aramayı temizle" ${query ? '' : 'hidden'}>Temizle</button>
+    </div>
     <div class="guild-list">
       ${tab === 'apply' && invitations ? `<div class="guild-invites"${D.invites.some(matches) ? '' : ' hidden'}>${invitations}</div>` : ''}
       ${list.map(c => row(c, join(c))).join('')}
-      <p class="guild-none" role="status" ${list.some(matches) || (tab === 'apply' && D.invites.some(matches)) ? 'hidden' : ''}>${tab === 'apply' ? 'Eşleşen başvurun veya davetin yok.' : 'Bu adla eşleşen klan yok.'}</p>
+      <p class="guild-none" role="status" ${count ? 'hidden' : ''}>${tab === 'apply' ? 'Eşleşen başvurun veya davetin yok.' : 'Bu adla eşleşen klan yok.'}</p>
     </div></div>`;
   return `<section class="social-room guild-desk">
     ${tab === 'make' ? `<div class="guild-guide">${explanation}</div>` : search}

@@ -34,6 +34,15 @@
   color:#ffeeca!important;background:#10151a!important;border:1px solid #706249!important;
   padding:0 .7em!important;border-radius:4px!important;font:inherit!important
  }
+ #game #win #page .guild-filter {
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:var(--g);
+  background:#10151a;border-radius:4px;box-shadow:inset 0 0 0 1px #786344
+ }
+ #game #win #page .guild-filter output {font-size:max(12px,.92em);color:#e1c496;white-space:nowrap;padding-inline:.25em}
+ #game #win #page .guild-filter input[type=search]::-webkit-search-cancel-button {display:none}
+ #game #win #page .guild-desk .guild-filter button:not([hidden]) {
+  max-width:none!important;padding-inline:.9em!important;background-image:var(--a-ui_halk_btn_secondary_muted)!important
+ }
  #game #win #page .guild-desk input:focus {outline:2px solid #f7c051;outline-offset:-3px}
  #game #win #page .guild-desk button {
   flex:0 0 auto!important;min-height:44px!important;min-width:44px!important;width:auto!important;max-width:28%;
