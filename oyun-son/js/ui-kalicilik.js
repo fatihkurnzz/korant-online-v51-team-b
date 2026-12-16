@@ -777,7 +777,10 @@ const toGate = (pre, text, away) => (vis(q1(SV_GO)) ? { text: '<b>Sefer</b>’i 
   : hubOr('.blabel[data-id="gate"]', text, away));
 // Bulunulan adım ve ekrana göre gösterilecek ipucu: { text, target?, btn?, top?, strip? }
 // strip: ince şerit — 'battle' savaşta altta (düğmelerle yetenekler arasında), 'modal' açık pencerenin dışında
-function guideToCampaign() {
+function guideToCampaign(id = '1-1') {
+  const banner = '.standard[data-g="' + Math.floor((Number(id.split('-')[1])-1)/5) + '"]:not(:disabled)';
+  if (vis(q1(banner))) return { text: 'Yaratık sancağına dokun.', target: banner };
+  if (vis(q1('.campaign-book'))) return { text: 'Sancaklara dön.', target: '.sf-diyar' };
   if (vis(q1('.sf-diyar'))) return { text: 'Bölgelere dön.', target: '.sf-diyar' };
   if (vis(q1('.road-pin[aria-current="location"]'))) return { text: 'Bölgeyi aç.', target: '.road-pin[aria-current="location"]' };
   return { text: 'Bu pencereyi kapatıp Savaş’tan Sefer’i seç.', target: '#win header [data-a="closeWin"]' };
@@ -822,7 +825,7 @@ function guide() {
     if (done) return { text: `Seviye atladıkça yeni <b>yetenekler</b> açılır. İksirleri <b>dükkânlardan</b> alabilirsin.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: 'Sıradaki savaşta alttaki <b>savaş çubuğunu</b> birlikte kullanalım: yeteneklerini dene, canın azalınca <b>iksir</b> iç.', strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Bu savaşta alttaki çubuğu kendin kullan: <b>canın azalınca iksir iç</b>. Hazırsan başlat.', target: '[data-a="vsStart"]' };
-    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : guideToCampaign();
+    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : guideToCampaign(next);
     const bar = `<b>Savaş çubuğunda</b> temel saldırı, ${LOADOUT_ACTIVES} aktif yetenek yuvası ve iki iksir var. `;
     return toGate(bar + 'Denemek için sağ alttaki ', bar + 'Denemek için <b>Kapı</b>’ya dokun.', 'Ana üsse dön ve Kapı’ya dokun.');
   }
@@ -840,7 +843,7 @@ function guide() {
     if (w >= TUT_HUNT) return { text: `<b>${TUT_HUNT} zafer!</b> Kazandığın akçelerle ilk silahını alabilirsin.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: `Güzel! Zafer ${w}/${TUT_HUNT}. Sıradaki yaratıklara geçelim.`, strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Hazırsan savaşı başlat.', target: '[data-a="vsStart"]' };
-    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : guideToCampaign();
+    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : guideToCampaign(next);
     if (inCarsi && !q1('.k11h-savas, .s2-savas')) return toCarsi();
     return toGate(`Birkaç yaratık daha kes (${w}/${TUT_HUNT}): sağ alttaki `, `Birkaç yaratık daha kes (${w}/${TUT_HUNT}): ortadaki <b>Kapı</b>’ya dokun.`, 'Ana üsse dön ve Kapı’ya dokun.');
   }

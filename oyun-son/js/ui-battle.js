@@ -52,6 +52,7 @@ ACT.gate = d => {
   // Sefer kısayoluna dönüş, son ziyaret edilen zindan veya etkinlik sekmesini taşımamalı.
   GV.tab = d?.tab || 'zones';
   GV.detail = !!d?.zone;
+  GV.group = d?.group ?? null; GV.pick = d?.pick ?? null;
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
   // Etkinliklere Takvim ve Rehber üzerinden girilir. Savaş kartları ayrı sayfalardır.
   const heading = { zones: 'Sefer', dungeons: 'Zindan', events: 'Etkinlikler' };
@@ -59,19 +60,13 @@ ACT.gate = d => {
     render: renderGate, load: loadGate });
 };
 async function loadGate(tab) {
-  if (tab === 'zones') await new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = GATE_MAP; }); // P28: bölge sayfası arka planı (yeni dünya haritası; Kapı açılınca iner)
+  if (tab === 'zones') await new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = GV.detail ? 'img/muhur/S0' + (5 + GV.zone) + '.webp' : 'img/muhur/S01-diyar.webp'; });
   if (tab === 'pvp') return locked('arena') ? {} : { arena: await run('arena.list') };
   if (tab === 'events') return { war: await run('war.view'), akin: await run('akin.view'), siege: await run('siege.top'), baskin: await run('baskin.view') }; // baskin: Dünya Baskını (ui-baskin.js)
   return {};
 }
 function renderGate(tab) { return tab === 'zones' ? gateZones() : tab === 'dungeons' ? (hooks.dungeons ? hooks.dungeons() : gateDungeons()) : tab === 'events' ? gateEvents() : gatePvp(); }
 
-// P29: Kapı bölge haritası = sahneler/diyar_haritasi.webp; bölge → yatay odak (%; p24 G3 kuralı resmi 260% büyütür; odak = (x − 0,192) / 0,615,
-// x = bölge yazısının resimdeki yatay oranı): 1 Vahran Ovası orta-doğu yeşil (x 0,63), 2 Kül Geçidi doğu volkanik (0,78),
-// 3 Kızıl Bahar güney-orta kızıl ağaçlık (0,46), 4 Sisli Çukur kuzeybatı karlı (0,32)
-const GATE_MAP = 'sahneler/diyar_haritasi.webp', GATE_MX = { 1: 71, 2: 96, 3: 44, 4: 21 };
-// 11 / R031. Bölge işaretleri mevcut 25 aşamalı panoramayı açar.
-// Doğrudan savaş kısayolu da aynı aşamanın hazırlık ekranına gider.
 function routeOverview(Z, stages, T, stars) {
   const focus = stages.slice().reverse().find(s => stageOpen(S, s.id, T));
   const pins = ZONES.map(z => {
@@ -93,56 +88,65 @@ function routeOverview(Z, stages, T, stars) {
     </div>
   </div>`;
 }
+// Her bölge beş sancak. Gösterilen rakipler, enerji ve haklar savaş verisinden gelir.
+function routeDetail(Z, stages, T, SS) {
+  const open = s => stageOpen(S, s.id, T);
+  const current = stages.filter(open).at(-1) || stages[0];
+  const group = GV.group;
+  const batch = group == null ? [] : stages.slice(group * 5, group * 5 + 5);
+  const heading = `<div class="banner-head"><button class="sf-diyar" data-a="${batch.length ? 'routeReturn' : 'routeOverview'}">‹ ${batch.length ? 'Sancaklar' : 'Bölgeler'}</button>
+    <b>${esc(Z.name)}${batch.length ? ' · ' + esc(batch[0].name) : ''}</b>
+    <span>${T ? STAGE_TIERS[T].name + ' · ' : ''}${stages.reduce((sum,s)=>sum+(SS[s.id]||0),0)}/${stages.length*3} ★</span></div>`;
+  const wrap = html => `<div class="campaign" data-land="${Z.id}">${heading}${html}</div>`;
+  if (!batch.length) {
+    const flags = stages.filter((_,i)=>i%5===0).map((s,i)=>{
+      const last = stages[i*5+4], locked = !open(s);
+      const active = current.n>=s.n && current.n<=last.n;
+      return `<button class="standard" data-a="routeGroup" data-g="${i}" ${active ? 'aria-current="step"' : ''} ${locked ? 'disabled' : ''}>
+        <span class="pennant">${mobImg(s.mob,true,'beast')}</span>
+        <b>${esc(s.name)}</b><small>${locked ? ri('lock') : ''}${s.n}–${last.n}</small></button>`;
+    }).join('');
+    return wrap(`<div class="standards">${flags}</div>`);
+  }
+  const selected = batch.find(s=>s.id===GV.pick) || batch.find(s=>s.id===current.id) || batch[0];
+  const key = 's:'+selected.id+':'+T;
+  const loot = ganimetIste(key,'codex.stage',{stage:selected.id,tier:T},items=>{
+    const target=document.querySelector('#win .campaign-loot');
+    if (target?.dataset.key===key) target.innerHTML=ganimetSerit(items);
+  });
+  const rows = batch.map(s=>{
+    const locked = !open(s), tomorrow = s.kind==='boss' && !locked && !bossAvailable(S,s.id,T);
+    const enemies = [...new Set(soloWaves(s.waves,'stage').flat().map(u=>u.mob))];
+    return `<div class="campaign-row" data-kind="${s.kind}">
+      <button class="campaign-select" data-a="routePick" data-id="${s.id}" aria-pressed="${s.id===selected.id}">
+        <span><b>${s.n}. ${esc(s.name)}</b><small>Sv. ${s.lvl}　${stars(SS[s.id]||0)}</small></span>
+        <span class="campaign-mobs">${enemies.map(id=>mobImg(id,false,'foe')).join('')}</span>
+      </button>
+      <button class="campaign-fight" aria-label="${s.n}. ${esc(s.name)} · ${locked ? 'Kilitli' : tomorrow ? 'Yarın' : 'Savaş öncesi · ' + s.energy + ' enerji'}" data-a="stage" data-id="${s.id}" data-t="${T}" ${s.id===current.id ? 'aria-current="step"' : ''} ${locked || tomorrow ? 'disabled' : ''}>${locked ? ri('lock')+' Kilitli' : tomorrow ? 'Yarın' : 'Hazırla '+ri('energy')+s.energy}</button>
+    </div>`;
+  }).join('');
+  return wrap(`<div class="campaign-book"><aside><b>${selected.n}. ${esc(selected.name)}</b>
+    ${mobImg(selected.gate||selected.mob,true,'beast')}<div class="campaign-loot" data-key="${key}">${ganimetSerit(loot)}</div>
+    </aside><div class="campaign-rows">${rows}</div></div>`);
+}
+ACT.routeGroup = d => {
+  const i=Number(d.g), start=zoneStages(GV.zone,PV.tier)[5*i];
+  if (!Number.isInteger(i) || !start || !stageOpen(S,start.id,PV.tier)) return;
+  GV.group=i; GV.pick=null; redraw();
+};
+ACT.routeReturn = () => { GV.group=null; GV.pick=null; redraw(); };
+ACT.routePick = d => { GV.pick=d.id; redraw(); };
 function gateZones() {
   const T = PV.tier, SS = starsOf(S, T);
-  if (!zoneOpen(GV.zone)) GV.zone = Math.max(1, ...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id)); // kademe değişince açık olan en ileri bölge
-  const Z = ZONES[GV.zone - 1], stages = zoneStages(Z.id, T), total = stages.reduce((a, s) => a + (SS[s.id] || 0), 0);
-  if (!GV.detail && hooks.seferMap) {
-    return `<div class="road-atlas">${tierBar()}${bagNote()}${T ? tierNote(T) : ''}${routeOverview(Z, stages, T, SS)}</div>`;
-  }
-  const tiles = stages.map(s => {
-    const open = stageOpen(S, s.id, T), st = SS[s.id] || 0;
-    return `<button class="st ${s.kind} ${s.gate ? 'pic' : ''} ${open ? '' : 'lock'}" data-a="stage" data-id="${s.id}" data-t="${T}">${s.gate ? mobImg(s.gate, false, 'tile') : ''}<b>${s.n}</b>${open ? (s.kind === 'boss' && !bossAvailable(S, s.id, T) ? '<span>YARIN</span>' : stars(st)) : `<span class="ri">${svg('lock')}</span>`}</button>`;
-  }).join('');
-  // Bölgeler en üstte, tek satırda; seçili bölgenin manzarası sayfanın arka planı olur (index.html: .zbg)
-  const harita = hooks.seferMap?.({ Z, T, stages, SS }) || ''; // Sefer haritası (ui-kesif.js): panorama + düğümler; yoksa eski ızgara
-  if (!harita) requestAnimationFrame(stgSigdir); // B3 tur 5: çizimden sonra ızgara tam satıra (667)
-  const mapBg = new URL(GATE_MAP, location.href).href; // P28: seçili bölgenin coğrafyası ortada (GATE_MX); mutlak adres (değişken css/ altından çözülmesin)
-  return `<div class="zbg z${Z.id}${harita ? ' sfr' : ''}"${mapBg ? ` style="--p24map:url(${mapBg});--p24mx:${GATE_MX[Z.id] ?? 50}%"` : ''}><div class="sub zonerow">${ZONES.map(z => `<button data-a="zone" data-z="${z.id}" class="${z.id === GV.zone ? 'on' : ''}" ${zoneOpen(z.id) ? '' : 'disabled'}>${ri(zoneOpen(z.id) ? 'zone' + z.id : 'lock')}<span>${z.name}</span>${zoneOpen(z.id) ? `<em class="zr-yil">${zoneStages(z.id, T).reduce((n, x) => n + (SS[x.id] || 0), 0)}/${stages.length * 3} ★</em>` : ''}</button>`).join('')}</div>${tierBar()}${bagNote()}
-    ${harita ? (T ? tierNote(T) : '') : `<h3>${Z.name}${T ? ` (${STAGE_TIERS[T].name})` : ''} <span class="mut">· Sv. ${T ? STAGE_TIERS[T].lvl : `${Z.lv[0]}-${Z.lv[1]}`} · ${total}/${stages.length * 3} ★</span></h3>${T ? tierNote(T) : `<p class="mut">${Z.desc}</p>`}${hooks.zoneInfo?.(Z.id) || ''}`}
-    ${harita || `<div class="stg wide">${tiles}</div><span class="stg-ipucu" hidden aria-hidden="true"></span><p class="mut">Bir aşamaya dokun. 5, 10, 15, 20 ve 25 kapı aşamasıdır; taçlı olanlar günlük boss'tur (eşsiz eşya ve iz verir).</p>`}</div>`;
+  if (!zoneOpen(GV.zone)) GV.zone = Math.max(1, ...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
+  const Z = ZONES[GV.zone - 1], stages = zoneStages(Z.id, T);
+  return `<div class="road-atlas">${GV.detail ? routeDetail(Z,stages,T,SS) : tierBar()+bagNote()+(T ? tierNote(T) : '')+routeOverview(Z,stages,T,SS)}</div>`;
 }
-// B3 tur 5 (G2): 667×375'te aşama ızgarası (.stg.wide) satır satır kaydırılır; uzun bölge açıklaması (ör. Sisli Çukur, 3 satır) ızgarayı
-// aşağı itince ikinci satır pencerenin altında yarım kalıyordu → ızgara yüksekliği sayfada kalan alana TAM satır olarak yuvarlanır (en az 1).
-// B3 T9 (B): 667'de ızgara kalan alanı TAM kullanır: sığan satır sayısı (en az 44 px) bulunur, satırlar alanı dolduracak kadar uzar (altta boş
-// panel kalmaz); sığmayan aşamalar için ızgaranın altında "▾ 19–25" ipucu (kaydırınca güncellenir; en alttayken "▴ 1–9").
-function stgSigdir() {
-  const g = document.querySelector('#win .zbg > .stg.wide'), pg = document.getElementById('page');
-  if (!g || !pg) return;
-  const ip = g.parentElement.querySelector('.stg-ipucu');
-  for (const k of ['max-height', 'background-size', '--stg-sat']) g.style.removeProperty(k);
-  if (ip) ip.hidden = true;
-  if (!document.documentElement.classList.contains('narrow') || getComputedStyle(g).overflowY !== 'auto') return;
-  const tl = [...g.children]; if (!tl.length) return;
-  const satir = new Set(tl.map(t => t.offsetTop)).size, ara = parseFloat(getComputedStyle(g).rowGap) || 0;
-  const kalan = Math.floor(pg.getBoundingClientRect().bottom - g.getBoundingClientRect().top - 2);
-  const n = Math.max(1, Math.min(satir, Math.floor((kalan + ara) / (44 + ara))));
-  const sat = Math.max(44, Math.min(60, Math.floor((kalan - (n - 1) * ara) / n))), h = n * sat + (n - 1) * ara;
-  g.style.setProperty('--stg-sat', sat + 'px');
-  g.style.setProperty('max-height', h + 'px', 'important');
-  if (g.scrollHeight > h + 2) g.style.setProperty('background-size', `6px ${Math.max(18, Math.round(h * h / g.scrollHeight))}px, 6px 100%`, 'important');
-  if (!ip) return;
-  const no = t => t.querySelector('b')?.textContent || '';
-  const guncelle = () => { const r = g.getBoundingClientRect(), alt = tl.filter(t => t.getBoundingClientRect().top >= r.bottom - 6), ust = tl.filter(t => t.getBoundingClientRect().bottom <= r.top + 6);
-    const L = alt.length ? alt : ust; ip.hidden = !L.length; if (L.length) ip.textContent = `${alt.length ? '▾' : '▴'} ${no(L[0])}–${no(L[L.length - 1])}`; };
-  guncelle(); g.onscroll = guncelle;
-}
-addEventListener('resize', () => requestAnimationFrame(stgSigdir));
 ACT.zone = d => {
   const id = +d.z;
   if (!ZONES.some(z => z.id === id) || !zoneOpen(id)) return;
   GV.zone = id;
-  GV.detail = true;
+  GV.detail = true; GV.group = null; GV.pick = null;
   redraw();
 };
 ACT.routeOverview = () => { GV.detail = false; redraw(); };
@@ -216,7 +220,7 @@ ACT.vsBack = () => {
   const mode = VS?.args?.mode;
   if (mode === 'clanboss') return ACT.clan({ tab: 'av' });
   if (['arena', 'live', 'banner'].includes(mode)) return ACT.meydan({ tab: 'fight' });
-  ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone });
+  ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone, group: GV.group, pick: VS?.args?.stage || GV.pick });
 };
 // 20 Kas: VS ekranında yaratığın zayıf (▲, +%RULES.weak hasar alır) ve dirençli (▼) elementleri; yalnız yaratıklarda (PvE)
 const EL_TXT = { fire: 'Ateş', ice: 'Buz', bolt: 'Yıldırım' };
@@ -361,13 +365,19 @@ export function ganimetSerit(loot, cls = '') {
   return `<div class="gnm-serit ${cls}" role="group" aria-label="Olası Ganimet"><b class="gnm-bas">Olası Ganimet</b><div class="gnm-l">${k.map(x => `<span class="gnm-k${x.g >= 0 ? ` g${x.g}` : ''}">${x.i}<span class="gnm-ad${x.g >= 0 ? ` gn g${x.g}` : ''}">${esc(x.ad)}</span></span>`).join('')}</div></div>`;
 }
 // Önbellek: anahtar → loot (önizleme oyuncu kaydını değiştirmez; aşama/kat tablosu oturum içinde sabit). Hata önbelleğe girmez.
-const GNM = new Map(), GNM_BEK = new Set();
+const GNM = new Map(), GNM_BEK = new Map();
 export function ganimetIste(anahtar, op, args, bitti) {
   if (GNM.has(anahtar)) return GNM.get(anahtar);
   if (!GNM_BEK.has(anahtar)) {
-    GNM_BEK.add(anahtar);
-    act(op, args).then(r => { if (Array.isArray(r?.loot)) { GNM.set(anahtar, r.loot); bitti?.(r.loot); } }).catch(() => { }).finally(() => GNM_BEK.delete(anahtar)); // sessiz: hata/çevrimdışı → şerit yok
+    const pending = act(op, args).then(r => {
+      if (!Array.isArray(r?.loot)) return null;
+      GNM.set(anahtar, r.loot);
+      return r.loot;
+    }).catch(() => null).finally(() => GNM_BEK.delete(anahtar));
+    GNM_BEK.set(anahtar, pending);
   }
+  // Sancak ve hazırlık aynı isteği paylaşırken her iki görünüm de sonucu alır.
+  if (bitti) GNM_BEK.get(anahtar).then(items => { if (items) bitti(items); });
   return null;
 }
 ACT.vsAuto = (_, button) => {

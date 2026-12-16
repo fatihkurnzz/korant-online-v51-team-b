@@ -401,3 +401,70 @@
   html.r4-astra #game #win.full[data-scr=sefer] #page .zgrid.ztek .zbtns>button {flex:1 1 76px!important}
  }
 }
+
+/* Bölge ve beşli aşama grupları */
+@layer astra {
+ #game #win[data-scr=sefer] .campaign {
+  --land:url(../img/muhur/S06.webp);--bronze:#d6ae69;
+  height:100%;min-height:274px;display:grid;grid-template-rows:44px minmax(0,1fr);
+  background:linear-gradient(#0c080777,transparent 40%,#0d0906a8),var(--land) center/cover;
+  color:#ffedc9;font:600 clamp(12px,1.58cqw,27px)/1.12 "Source Serif 4",serif;text-shadow:0 1px 3px #000;
+  box-shadow:inset 0 0 15px #100705;isolation:isolate
+ }
+ #game #win .campaign[data-land="2"] {--land:url(../img/muhur/S07.webp)}
+ #game #win .campaign[data-land="3"] {--land:url(../img/muhur/S08.webp)}
+ #game #win .campaign[data-land="4"] {--land:url(../img/muhur/S09.webp)}
+ #game #win[data-scr=sefer] .campaign button {
+  appearance:none;background:none;border:0;border-radius:0;color:inherit;font:inherit!important;text-shadow:inherit;
+  box-shadow:none;min-width:0;min-height:44px;cursor:pointer;position:relative;margin:0;padding:0
+ }
+ #game #win .campaign button:disabled {cursor:default;opacity:1}
+ #game #win .campaign button:focus-visible {outline:2px solid #ffda7a;outline-offset:-3px}
+ #game #win .campaign button:enabled:active {filter:brightness(1.35)}
+ #game #win .banner-head {display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;text-align:center;background:linear-gradient(#110e0cfa,#191209bb);border-bottom:1px solid #b6955c}
+ #game #win .banner-head b {font-size:1.23em;color:#ffd889}
+ #game #win[data-scr=sefer] .banner-head .sf-diyar {border-image:var(--r-nb3_control_sub) 32 64 fill / 16% 9%;width:100%;max-width:15em}
+ #game #win .standards {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 1%;min-height:0}
+ #game #win[data-scr=sefer] .standard {
+  height:83%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;justify-items:center;align-items:end;
+  transform:translateY(7%);gap:.18em
+ }
+ #game #win[data-scr=sefer] .standard:nth-child(even) {transform:translateY(-7%)}
+ #game #win .pennant {width:100%;height:100%;position:relative;min-height:0;
+  background:url(../img/muhur/F03-kaide.png) center bottom/80% 19% no-repeat}
+ #game #win .pennant::before,#game #win .pennant::after {content:"";position:absolute;inset:0 0 8%;background:center/contain no-repeat}
+ #game #win .pennant::before {background-image:url(../img/muhur/F01-sancak.png),url(../img/muhur/F02-astar.png)}
+ #game #win .standard[aria-current] .pennant::after {background-image:url(../img/muhur/F04-odak.png);filter:drop-shadow(0 0 4px #ffba45)}
+ #game #win .standard:disabled .pennant::after {background-image:url(../img/muhur/F05-kilit.png)}
+ #game #win .campaign img.beast {width:100%!important;height:100%!important;min-height:0;object-fit:contain!important;box-shadow:none!important;background:none!important;border:none!important;border-radius:0!important;filter:drop-shadow(0 3px 3px #000b)}
+ #game #win .pennant img.beast {position:absolute;inset:9% 21% auto;width:58%!important;height:64%!important}
+ #game #win .standard:disabled img.beast {filter:brightness(.62) saturate(.61)}
+ #game #win .standard b {padding:.35em .5em;width:100%;background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat}
+ #game #win .standard[aria-current] b {color:#ffdc81}
+ #game #win .standard small {background:#150e0bde;padding:.18em .72em;color:#ffe6ab;display:flex;align-items:center;gap:.2em;font-size:.94em}
+ #game #win .campaign-book {min-height:0;display:grid;grid-template-columns:27% 1fr;gap:1%;padding:.65%;background:#09060466}
+ #game #win .campaign-book aside {display:grid;grid-template-rows:15% minmax(0,1fr) auto;align-items:center;min-height:0;text-align:center;background:url(../img/muhur/F06-ganimet.png) center/100% 100% no-repeat;padding:2% 8% 7%}
+ #game #win .campaign-book aside>b {color:#ffdc92}
+ #game #win .campaign-rows {display:grid;grid-template-rows:repeat(5,minmax(44px,1fr));min-height:0;overflow-y:auto}
+ #game #win .campaign-row {display:grid;grid-template-columns:minmax(0,1fr) 25%;padding:0 2%;background:url(../img/muhur/F07-asama.png) center/100% 100% no-repeat}
+ #game #win .campaign-row:has([aria-pressed=true]) {background-image:url(../img/muhur/F08-secim.png),url(../img/muhur/F07-asama.png)}
+ #game #win .campaign-select {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:.3em}
+ #game #win .campaign-select small {display:flex;align-items:center;gap:.35em;font-size:.9em;color:#f1cf85}
+ #game #win .campaign-mobs {display:flex;align-items:center;justify-content:end;padding-right:3%;min-width:0}
+ #game #win .campaign-mobs .foe {width:min(5.1cqw,8.3cqh)!important;height:min(5.1cqw,8.3cqh)!important;border:1px solid #a78447!important;object-fit:cover;border-radius:3px}
+ #game #win .campaign-row:not([data-kind=mob]) .campaign-mobs::before {content:"";width:3.5cqw;height:3.5cqw;background:url(../img/muhur/F09-kapi.png) center/contain no-repeat}
+ #game #win .campaign-row[data-kind=boss] .campaign-mobs::before {background-image:url(../img/muhur/F10-hukum.png)}
+ #game #win[data-scr=sefer] .campaign-fight {display:flex;align-items:center;justify-content:center;gap:.22em;background:var(--r-nb3_control_primary) center/100% 92% no-repeat!important;color:#fff1c7!important}
+ #game #win[data-scr=sefer] .campaign-fight:disabled {background:none!important;color:#c5b69f!important}
+ #game #win .campaign :is(.campaign-fight,.standard) .ri {width:1.1em!important;height:1.1em!important}
+ #game #win .campaign-loot .gnm-serit {display:grid!important;grid-template-columns:minmax(0,1fr);gap:.32em!important;height:auto!important;background:none!important;border:0!important;padding:0!important}
+ #game #win .campaign-loot .gnm-bas {font:inherit!important;color:#e8c381;white-space:nowrap!important;text-align:center!important;width:100%!important}
+ #game #win .campaign-loot .gnm-l {display:flex;justify-content:center;gap:2%}
+ #game #win .campaign-loot .gnm-k {display:grid;justify-items:center;min-width:0;width:23%;padding:0}
+ #game #win .campaign-loot .gnm-k>:first-child {width:min(4cqw,7cqh)!important;height:min(4cqw,7cqh)!important}
+ #game #win .campaign-loot .gnm-ad {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ @container campaign (height > 560px) {
+  #game #win[data-scr=sefer] .campaign {grid-template-rows:8cqh minmax(0,1fr)}
+  #game #win[data-scr=sefer] .banner-head .sf-diyar {height:100%}
+ }
+}
