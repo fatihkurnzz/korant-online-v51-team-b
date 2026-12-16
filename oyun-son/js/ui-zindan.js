@@ -65,8 +65,8 @@ function card(id, name, desc, scene, track, chips, btn, lockKey) {
   const level = id === 'kule' ? KULE.unlock : UNLOCK[lockKey];
   const lk = id === 'kule' ? S.lvl < level : !!lockKey && locked(lockKey);
   return { id, name, desc, track, chips, btn, lk, level, sub: lk ? `Sv. ${level}` : chips[0] || '',
-    get html() { return `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}${lk ? `<span class="zlock">${ri('lock')} Sv. ${level}</span>` : ''}<b class="zname">${name}</b>${id === ZSEL ? zGanimet(id) : ''}</div>
-    <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${btn}</div></div></div>`; }
+    get html() { return `<div class="zcard z-${id} ${lk ? 'lock' : ''}"><div class="zscene">${scene}${zimg(id)}<b class="zname">${name}</b>${id === ZSEL ? zGanimet(id) : ''}</div>
+    <div class="zbody"><p class="mut">${desc}</p>${track}<div class="chips">${chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><div class="zbtns">${lk ? `<span class="z-require">${ri('lock')} ${level}. seviyede açılır</span>` : ''}${btn}</div></div></div>`; }
   };
 }
 // O-9: seçili zindanın olası ganimeti, sahne resminin altında (sunucu codex.dungeon; kat verilmez → sunucu sıradaki katı alır). Anahtar sonucu değiştiren
@@ -77,7 +77,7 @@ function zGanimet(id) {
   const k = `z:${id}:${id === 'depth' ? S.depth || 0 : id === 'kule' ? S.kule || 0 : ''}:${S.lvl}`;
   return ganimetSerit(ganimetIste(k, 'codex.dungeon', { mode: id }, () => { if (ZSEL === id && document.querySelector('#win .zsec, #win .vault')) redraw(); }), 'z-gnm');
 }
-const enter = (m, ok, label = 'Gir') => `<button class="btn red" data-a="mode" data-m="${m}" ${ok ? '' : 'disabled'}>${label}</button>`;
+const enter = (m, ok, label = 'Gir') => `<button class="btn${ok ? ' red' : ''}" data-a="mode" data-m="${m}" ${ok ? '' : 'disabled'}>${label}</button>`;
 
 function dungeonList() {
   const kf = (S.kule || 0) + 1; // Kül Kulesi: sıradaki kat
@@ -108,9 +108,9 @@ hooks.dungeons = () => {
   // büyük ayrıntı kartı (geniş sahne, açıklama, ilerleme yolu, durum çipleri, Gir düğmesi). Kart içerikleri aynı (card()).
   if (!Z.some(z => z.id === ZSEL)) ZSEL = Z[0].id;
   const sec = Z.find(z => z.id === ZSEL);
-  return `${modBanner()}<div class="hint">Zindan seçerek giriş koşullarını ve olası ganimeti incele.</div>
+  return `${modBanner()}
   <div class="zsec" role="group" aria-label="Zindan seçimi">${Z.map(z => `<button type="button" class="zsec-k z-${z.id}${z.lk ? ' lock' : ''}${z.id === ZSEL ? ' on' : ''}" aria-pressed="${z.id === ZSEL}" data-a="zSec" data-id="${z.id}">${zkart(z.id)}<b>${z.name}</b><small>${z.lk ? `${ri('lock')} ` : ''}${z.sub}</small></button>`).join('')}</div>
-  <div class="zgrid ztek">${sec.html}</div>`;
+  <div class="zgrid ztek" role="region" aria-label="${esc(sec.name)} · Giriş koşulları ve ganimet">${sec.html}</div>`;
 };
 let ZSEL = 'well';
 // R032–034. Ayrıntı sayfası ve küçük kart aynı hak, kilit, ödül ve giriş düğmelerini kullanır.
