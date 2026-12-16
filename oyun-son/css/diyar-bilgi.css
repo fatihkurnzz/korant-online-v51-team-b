@@ -120,7 +120,7 @@
   max-width:none!important;height:auto!important;
   max-height:calc(.9 * var(--lh) - var(--sat,0px) - var(--sab,0px))!important;
   color:var(--ink)!important;text-shadow:0 1px #060508;text-align:left;
-  font:400 clamp(13px,calc(.016 * var(--lh)),22px)/1.4 Roboto,Arial,sans-serif!important;
+  font:400 clamp(13px,calc(.016 * var(--lh)),22px)/1.4 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;
   overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ac8448 #100e12;
   border:2px ridge #c9a157!important;border-radius:8px!important;gap:0!important;
   padding:0!important;background:linear-gradient(#100f12c2,#0c0b0ded),url(../img/safak-pano.webp) center/cover #151116!important;
@@ -145,7 +145,7 @@
   display:grid!important;place-items:center!important;position:absolute!important;inset:2px 4px auto auto!important;
   z-index:5!important;width:44px!important;height:44px!important;padding:0!important;margin:0!important;
   border:1px solid #bf9857!important;border-radius:5px!important;background:linear-gradient(#67281d,#31100c)!important;
-  font:600 17px/1 Arial,sans-serif!important;color:#ffedce!important;text-indent:0!important
+  font:600 17px/1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;color:#ffedce!important;text-indent:0!important
  }
  html #game #modal>.diyar-dialog>.in {
   box-sizing:border-box!important;min-height:0!important;flex:1 1 auto!important;max-height:none!important;
@@ -165,7 +165,7 @@
  html #game #modal>.diyar-dialog :is(.mbtns,.k11-liste)>.btn {
   height:auto!important;min-height:44px!important;min-width:min(7em,42%)!important;
   padding:.55em 1.1em!important;border-radius:5px!important;white-space:normal!important;
-  border:1px solid #a68046!important;color:#fff3d6!important;font:600 1em/1.2 Roboto,Arial,sans-serif!important;
+  border:1px solid #a68046!important;color:#fff3d6!important;font:600 1em/1.2 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;
   background:linear-gradient(var(--tint),#101115)!important;box-shadow:inset 0 0 0 2px #0909099e!important
  }
  html #game #modal>.diyar-dialog .mbtns>.btn:is(.green,[data-a=yes]) {
@@ -184,7 +184,7 @@
   padding:.46em!important;border:1px solid var(--edge)!important;border-radius:5px!important;
   background:radial-gradient(ellipse at 50% 30%,var(--tint),#10121c)!important;
   box-shadow:inset 0 0 0 2px #080808!important;color:#ecdcbc!important;
-  font:500 max(12px,.9em)/1.22 Roboto,Arial,sans-serif!important
+  font:500 max(12px,.9em)/1.22 var(--ko-body,"K11 Sans",Arial,sans-serif)!important
  }
  html #game #modal>.diyar-dialog .avgrid>.avopt.on {
   border-color:#ffdf82!important;color:#ffe5a1!important;box-shadow:inset 0 0 0 2px #84622d,inset 0 0 12px #c482394f!important
@@ -362,7 +362,7 @@
  }
  html #game #modal>.diyar-dialog.pv-bag>.in {text-align:center}
  html #game #modal>.diyar-dialog.pv-bag .bag-listing {
-  min-height:44px;padding:0 1em;color:#ffe4a3;font:600 1em/1.3 Roboto,Arial,sans-serif;
+  min-height:44px;padding:0 1em;color:#ffe4a3;font:600 1em/1.3 var(--ko-body,"K11 Sans",Arial,sans-serif);
   background:transparent;border:0;border-bottom:1px solid #a67e43;display:inline-flex;align-items:center;gap:.5em
  }
  html #game #modal>.diyar-dialog.diyar-confirm .item-receipt {
@@ -482,7 +482,7 @@
   padding:.55em .85em!important;margin:0!important;text-align:left;white-space:normal!important;
   background:#141923 var(--r-liste_satiri_v10_9slice,none) center/118% 132% no-repeat!important;
   color:#f4e5cf!important;border:1px solid #ae905e!important;border-radius:5px!important;
-  font:500 1em/1.15 Roboto,Arial,sans-serif!important;transform:none!important;scale:none!important
+  font:500 1em/1.15 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;transform:none!important;scale:none!important
  }
  html #game #modal>.diyar-portraits .av-frame>span {display:grid;place-items:center;width:3.3em;height:3.3em}
  html #game #modal>.diyar-portraits .av-frame>span :is(.avf,img) {width:100%!important;height:100%!important;object-fit:contain!important}
@@ -675,7 +675,7 @@
  html #game #modal>.diyar-notice .kl-notes label>b {
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.3em;color:#ffe1a3
  }
- html #game #modal>.diyar-notice .note-count {font:500 .92em/1.2 Arial,sans-serif;color:#e3d6be;font-variant-numeric:tabular-nums}
+ html #game #modal>.diyar-notice .note-count {font:500 .92em/1.2 var(--ko-body,"K11 Sans",Arial,sans-serif);color:#e3d6be;font-variant-numeric:tabular-nums}
  html #game #modal>.diyar-notice label:has([aria-invalid=true]) .note-count {color:#ffab96}
  html #game #modal>.diyar-notice .kl-notes :is(textarea[aria-invalid=true],input:invalid) {outline:2px solid #fa8769!important}
  html #game #modal>.diyar-notice .mbtns>.btn:disabled {opacity:.65;filter:grayscale(1)}

@@ -17,7 +17,7 @@
   margin:0!important;padding:0 var(--pad) 2.5cqh!important;transform:none!important;translate:none!important;overflow:visible!important;zoom:1!important;
   background:linear-gradient(125deg,#261d1824,#120b0942),var(--a-tas) var(--a-derin)!important;color:var(--ink)!important;
   border:var(--line) solid var(--metal2)!important;border-radius:var(--round)!important;box-shadow:var(--trim),0 10px 48px #020206cf!important;
-  font:500 var(--txt)/1.22 Roboto,Arial,sans-serif!important;text-shadow:0 1px 3px #000
+  font:500 var(--txt)/1.22 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;text-shadow:0 1px 3px #000
  }
  #game #win[data-scr=sefer] :is(.frame,header,h2,.tabs,.wbody,.page,button)::before,
  #game #win[data-scr=sefer] :is(.frame,header,h2,.tabs,.wbody,.page,button)::after,
@@ -48,7 +48,7 @@
   padding:0!important;margin:0!important;transform:none!important;translate:none!important;
   min-height:44px!important;width:100%!important;height:max(44px,8.6cqh)!important;
   color:#ecd09c!important;background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
-  font:600 max(13px,1.66cqw)/1 Roboto,Arial,sans-serif!important;border:none!important;box-shadow:none!important
+  font:600 max(13px,1.66cqw)/1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;border:none!important;box-shadow:none!important
  }
  #game #win[data-scr=sefer] nav.tabs>button.on {color:white!important;background-image:var(--r-buton_kusan_altin_v9_9slice)!important;filter:drop-shadow(0 0 4px #ecae45a6)}
  #game #win[data-scr=sefer] .tabs button>span:last-child {font:inherit!important;color:inherit!important;text-transform:none!important;overflow:visible!important;white-space:normal!important}
@@ -56,11 +56,11 @@
  #game #win[data-scr=sefer] header .wres {
   display:flex!important;position:absolute!important;inset:0 max(5.9cqw,46px) auto auto!important;
   align-items:center;justify-content:flex-end;gap:.9em;height:100%!important;max-width:29%!important;
-  font:600 var(--hint, max(12px,1.1cqw))/1.2 Arial!important
+  font:600 var(--hint, max(12px,1.1cqw))/1.2 var(--ko-body,"K11 Sans",Arial,sans-serif)!important
  }
  #game #win[data-scr=sefer] header .wres>span {color:#ffe6bb!important;white-space:nowrap}
  #game #win[data-scr=sefer] nav.tabs>button {height:max(48px,11.9cqh)!important;font-family:var(--letter)!important}
- #game #win[data-scr=sefer] .tabs button small {display:block!important;margin:.18em auto 0!important;color:#e7d9c0!important;font:400 max(11px,1.08cqw)/1.1 Arial!important}
+ #game #win[data-scr=sefer] .tabs button small {display:block!important;margin:.18em auto 0!important;color:#e7d9c0!important;font:400 max(11px,1.08cqw)/1.1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important}
  #game #win[data-scr=sefer] #page:has(.sf-kap) {scrollbar-width:thin;padding-block:0!important}
  #game #win[data-scr=sefer] .zbg.sfr {
   display:flex!important;flex-flow:column!important;align-items:stretch!important;gap:.75cqh!important;
@@ -78,7 +78,7 @@
   min-height:44px!important;min-width:44px!important;width:auto!important;height:auto!important;justify-content:center!important;align-items:center!important;
   padding:.36em .4em!important;gap:.4em!important;flex-wrap:wrap;margin:0!important;border:1px ridge var(--metal)!important;
   box-shadow:var(--trim)!important;background:linear-gradient(#392c23,#17120f)!important;border-radius:var(--round)!important;
-  font:600 max(12px,1.04cqw)/1.15 Roboto,Arial,sans-serif!important;color:#fae9c2!important;text-transform:none!important;white-space:normal!important
+  font:600 max(12px,1.04cqw)/1.15 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;color:#fae9c2!important;text-transform:none!important;white-space:normal!important
  }
  #game #win[data-scr=sefer] .zonerow button span {
   position:static!important;margin:0!important;display:block!important;line-height:1.08!important;font-size:inherit!important;white-space:normal!important;
@@ -134,7 +134,7 @@
  #game #win[data-scr=sefer] #page #bkCard .bk-info {
   position:static!important;inset:auto!important;transform:none!important;margin:.7em 0!important;
   width:auto!important;min-height:0!important;max-height:none!important;height:auto!important;
-  display:block!important;font:500 var(--help)/1.3 Roboto,Arial,sans-serif!important;
+  display:block!important;font:500 var(--help)/1.3 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;
   border:1px solid #92774e!important;box-shadow:none!important;padding:.6em .8em!important;
   background:var(--a-kart) var(--a-derin)!important;color:#e6d9c4!important;overflow:visible!important
  }
@@ -176,18 +176,18 @@
   overflow:visible!important;position:static!important;min-width:0!important;min-height:0!important;
   height:auto!important;padding:0!important;margin:0!important;background:none!important;transform:none!important;box-shadow:none!important
  }
- #game #win[data-scr=sefer] #page .zcard .zbody>p.mut {position:static!important;display:block!important;font:500 var(--txt)/1.28 Arial!important;white-space:normal!important;color:#f1e3c5!important;overflow:visible!important}
+ #game #win[data-scr=sefer] #page .zcard .zbody>p.mut {position:static!important;display:block!important;font:500 var(--txt)/1.28 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;white-space:normal!important;color:#f1e3c5!important;overflow:visible!important}
  #game #win[data-scr=sefer] #page .zcard .zbody :is(.zbtns,.chips) {position:static!important;display:flex!important;flex-wrap:wrap!important;align-items:center;gap:4px!important;justify-content:center!important;width:auto!important}
  #game #win[data-scr=sefer] #page .zcard .zbody .zbtns button {min-height:44px!important;min-width:44px!important;height:auto!important;flex:1 1 6em!important}
  #game #win[data-scr=sefer] #page .zcard .zbody .chip {font-size:var(--help)!important}
  #game #win[data-scr=sefer] #page:has(#bkCard) :is(.bk-tiers>div,.row) {background-color:#201b1bec!important;border:1px solid #977348!important;border-radius:var(--round)!important}
  #game #win[data-scr=sefer] #page:has(#bkCard) .row {padding:.68em!important;gap:1em;min-height:58px!important}
  #game #win[data-scr=sefer] #page:has(#bkCard) h3 {font:700 max(14px,1.44cqw)/1.18 var(--letter)!important;color:#efd29d!important}
- #game #win[data-scr=sefer] #page:has(#bkCard) .row .mut {font:500 var(--help)/1.24 Arial!important;white-space:normal!important}
+ #game #win[data-scr=sefer] #page:has(#bkCard) .row .mut {font:500 var(--help)/1.24 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;white-space:normal!important}
  @container campaign (width < 940px) {
   #game #win[data-scr=sefer] #page .zgrid .zcard {gap:6px!important;padding:5px!important}
   #game #win[data-scr=sefer] #page .zgrid .zcard .zname {font-size:13px!important;max-width:65%!important}
-  #game #win[data-scr=sefer] #page .zsec .zsec-k {font:600 11px/1.1 Roboto,Arial,sans-serif!important}
+  #game #win[data-scr=sefer] #page .zsec .zsec-k {font:600 11px/1.1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important}
  }
 }
 @layer astra {
@@ -265,7 +265,7 @@
   overflow:visible!important;cursor:pointer
  }
  #game #win[data-scr=sefer] .road-view .road-pin {position:absolute!important;transform:translate(-50%,-50%)!important;flex-direction:column!important}
- #game .road-pin small {display:flex;gap:.3em;align-items:center;font:500 max(11px,1.48cqw)/1 Arial,sans-serif;color:#f6cf86}
+ #game .road-pin small {display:flex;gap:.3em;align-items:center;font:500 max(11px,1.48cqw)/1 var(--ko-body,"K11 Sans",Arial,sans-serif);color:#f6cf86}
  #game .road-pin .ri {width:1em!important;height:1em!important}
  #game #win[data-scr=sefer] .road-view .road-pin:disabled {cursor:default;opacity:1!important;filter:saturate(.38)!important}
  #game #win[data-scr=sefer] .road-view .road-pin[aria-current] {border-color:#fff3b6!important;box-shadow:0 0 10px 2px #ff9a20,inset 0 0 9px #af5e10!important}
@@ -291,7 +291,7 @@
   color:#e5d2b7!important;background:linear-gradient(#36281e,#191313)!important;opacity:1!important;clip-path:none!important
  }
  #game #win[data-scr=sefer] :is(.road-atlas,.sfr)>.pv-tiers button.on {color:#fff3d2!important;border-color:#ffcd70!important;background:linear-gradient(#955725,#432411)!important}
- #game #win[data-scr=sefer] .pv-tiers button small {font:500 max(10px,1cqw)/1.1 Arial!important;color:inherit!important}
+ #game #win[data-scr=sefer] .pv-tiers button small {font:500 max(10px,1cqw)/1.1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;color:inherit!important}
  @container campaign (width >= 900px) and (height >= 524px) {
   #game #win[data-scr=sefer]:has(.road-view)>.frame {inset:max(7.45cqh,var(--sat,0px)) max(8.25cqw,var(--sar,0px)) max(7.45cqh,var(--sab,0px)) max(8.25cqw,var(--sal,0px))!important;padding:0 1.7cqw 2.5cqh!important}
   #game #win[data-scr=sefer]:has(.road-view) .wbody {grid-template-columns:23.5% minmax(0,1fr)!important;padding-top:6.5cqh!important}
@@ -305,7 +305,7 @@
   width:min(100%,max(72%,640px));margin:1.2em auto;box-sizing:border-box;
   padding:clamp(8px,2.5cqh,32px) 3%;border:2px ridge #bd9462;border-radius:.45em;
   background:linear-gradient(#18151d8c,#110d17cf),var(--a-ui_halk_panel_center_tile_512,none) center/cover #171322;
-  color:#f6e7ce;font:500 var(--txt)/1.24 Arial,sans-serif;box-shadow:inset 0 0 0 3px #100c0e,0 4px 14px #0008
+  color:#f6e7ce;font:500 var(--txt)/1.24 var(--ko-body,"K11 Sans",Arial,sans-serif);box-shadow:inset 0 0 0 3px #100c0e,0 4px 14px #0008
  }
  #game #win[data-scr=sefer] #page .raid-score h3 {
   text-transform:uppercase;letter-spacing:.035em;color:#ffdc8a!important;

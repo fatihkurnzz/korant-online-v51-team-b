@@ -136,7 +136,7 @@
  }
  #game #win .vault .vault-week .days i {
   display:grid!important;position:static!important;width:2.1em!important;height:1.85em!important;
-  font:500 var(--size)/1 Arial!important;opacity:1!important;background:#131d29!important;border:1px solid #735940!important
+  font:500 var(--size)/1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;opacity:1!important;background:#131d29!important;border:1px solid #735940!important
  }
  #game #win .vault .vault-week .days i.on {background:#154670!important;border-color:#8494b2!important}
  #game #win .vault .vault-week .days i.cur {border-color:#ffce78!important}

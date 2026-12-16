@@ -1502,6 +1502,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   filter:brightness(1.25) drop-shadow(0 0 4px #e9b75d)!important
  }
  html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x::before, html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x::after {content:none!important}
+ html.r4-astra #game #win :is(.atlas-bar,.vault-head),
  html.r4-astra #game :is(#win>.frame,#modal>.ledger,#modal>.realm-menu)>header {
   background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;border-image:none!important
  }
@@ -1729,6 +1730,19 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #game #win[data-scr=ayarlar] footer.dial-actions button:enabled:active {filter:brightness(1.16)!important}
  html.r4-astra #game #win[data-scr=arkadas] .friends-room .fr-find:enabled:active,
  html.r4-astra #game #modal button.btn[data-a=kxUnequip]:enabled:active {--nb-face:var(--r-nb3_control_sub_down)}
+}
+
+/* Harita ve zindan, kendi gezinme başlığını kullanırken de aynı malzemeyi taşır. */
+@layer korant {
+ html.r4-astra #game #win :is(.atlas-bar strong,.vault-head h2) {
+  font-family:var(--ko-font)!important;color:var(--ko-light)!important;
+  text-shadow:0 1px 2px #050304,0 0 5px #100800!important
+ }
+ html.r4-kit #game #win :is(.z-require,.vault-lock) .ri-lock {
+  display:inline-block!important;width:1.35em!important;height:1.35em!important;
+  background:var(--r-nb4_kilit_yol) center/contain no-repeat!important
+ }
+ html.r4-kit #game #win :is(.z-require,.vault-lock) .ri-lock svg {display:none!important}
 }
 
 /* Dünya haritası, keşif ve zindanda ortak dokunma yüzeyleri. */
