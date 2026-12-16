@@ -90,17 +90,18 @@ function fightPage() {
       <div class="rival-info">Sv. ${o.lvl} · ${o.rating} puan
         <b>Güç ${fmt(o.power)}</b>
         <span>+${RULES.arena.san[0]} ${ri('san')} · +${ARENA_PTS.win} puan</span>${oppTags(o)}</div>
-      <button class="arena-btn" data-a="arenaVs" data-i="${i}" ${left > 0 && !cur().pending ? '' : 'disabled'}>Mücadele et</button>
+      <button class="arena-btn" data-a="arenaVs" data-i="${i}" aria-label="${esc(o.name)} ile mücadele et" ${left > 0 && !cur().pending ? '' : 'disabled'}>Mücadele et</button>
     </article>`;
   }).join('') || '<p>Rakip kalmadı. Listeyi yenile.</p>';
   return `<div class="arena-tools">
     <b>${LEAGUES[l].name} · ${A.rating} puan</b>
+    <span class="arena-power">Gücün <b>${fmt(partyPower(S))}</b></span>
     <span>Hak ${left}/${max}</span>
     <button class="arena-btn" data-a="mzRefresh" ${cur().pending ? 'disabled aria-busy="true"' : ''}>${free ? 'Rakipleri yenile' : `Yenile · ${ARENA.refreshCost} akçe<small data-mzcd="${A.oppAt + ARENA.refreshMs}">Ücretsiz: ${mmss(A.oppAt + ARENA.refreshMs - now())}</small>`}</button>
   </div>
   <div class="rival-grid">${opp}</div>
   <div class="arena-extras">
-    <button class="arena-btn" data-a="season">Sezon</button><button class="arena-btn" data-a="rank">Sıralama</button>
+    <button class="arena-btn" data-a="season">Sezon</button><button class="arena-btn" data-a="rank" data-back="czpk">Sıralama</button>
     <button data-a="arenaEvents" class="arena-jump">Diğer karşılaşmalar ↓</button>
   </div>
   <div id="arena-events" class="mz-head">${leagueCrest(l)}
