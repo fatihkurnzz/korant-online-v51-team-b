@@ -1592,7 +1592,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra:not(.kb):not(.vkb) #game #win:not(.icm-var,.g1-mk-var):has(.standings,.social-room,.friends-room,.honours)>.frame {
   position:absolute!important;inset:0!important;margin:auto!important;translate:none!important;transform:none!important;
   width:96%!important;height:94%!important;min-width:0!important;min-height:0!important;
-  background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/400px!important;
+  background:linear-gradient(100deg,#06050926,transparent 50%,#06050933),var(--a-tas),var(--a-derin)!important;
   background-blend-mode:normal!important;box-shadow:var(--ko-rim),var(--ko-outline)!important;
   border:1px solid var(--ko-metal)!important;border-radius:5px!important
  }
@@ -1745,7 +1745,8 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room:has(.fr-empty) {
   display:flex!important;flex-direction:column;align-items:center;
-  background:radial-gradient(ellipse at center,#ac875422,transparent 72%),var(--a-ui_halk_panel_center_tile_512) center/360px!important
+  background:linear-gradient(#100d0a26,#07060852),var(--r-nb4_deri) center/238px,var(--a-derin)!important;
+  background-blend-mode:normal!important
  }
  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-top {
   flex:none;width:92%;margin-block:0 .3em!important;font-variant-numeric:tabular-nums

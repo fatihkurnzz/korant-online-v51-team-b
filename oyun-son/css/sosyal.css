@@ -596,3 +596,59 @@
   html.r4-astra #game #modal>.box.message-sheet .in {padding-bottom:0!important}
  }
 }
+
+/* Sosyal pencerelerde taş çerçeve, deri sayfa ve pirinç ayraç. */
+@layer korant {
+ html.r4-kit #game #win.full[data-scr=posta] #page .social-room .mlx-paper,
+ html.r4-kit #game #win.full[data-scr=posta] #page .social-room:is(.write-room,.report-room,.mail-empty) {
+  background:var(--ko-separator),linear-gradient(120deg,#140e0820,#0c090844),
+    var(--r-nb4_deri) center/244px,#171211!important;
+  background-blend-mode:normal!important;border-color:#ae8953!important;
+  box-shadow:inset 0 0 0 2px #100d0b,inset 0 0 22px #0008,0 4px 8px #08050970!important
+ }
+ html.r4-kit #game #win.full[data-scr=posta] #page .social-room :is(.mlx-ph b,.pst-ekler,.pst-write label) {
+  color:#ffe1a2!important;font-family:"Source Serif 4",Georgia,serif!important;letter-spacing:.035em
+ }
+ html.r4-kit #game #win.full[data-scr=posta] #page .social-room .mlx-att .chips .chip:not(.gn) {
+  background:var(--a-kart),var(--a-derin)!important;
+  box-shadow:inset 0 1px #ffd89829,0 2px 5px #0604028c!important;
+  text-wrap:balance;overflow-wrap:anywhere
+ }
+ html.r4-kit #game #win.full #page .league-list .league-row:nth-child(-n+3) .league-pos {
+  display:grid;place-items:center;justify-self:center;
+  width:2.2em;height:2.2em;border:1px solid currentColor;border-radius:50%;
+  font:700 1em/1 "Source Serif 4",Georgia,serif;
+  background:radial-gradient(#ffffff0c,#0004),var(--r-nb4_deri) center/140px;
+  box-shadow:inset 0 0 0 2px #150f0a,0 2px 3px #03010480
+ }
+ html.r4-kit #game #win.full #page .league-list .league-row:nth-child(2) {border-color:#9eafc7!important}
+ html.r4-kit #game #win.full #page .league-list .league-row:nth-child(3) {border-color:#ae7951!important}
+ html.r4-kit #game #win.full[data-scr=arkadas] #page .friends-room .fr-empty.k-card {
+  background:var(--a-tas),var(--a-derin)!important;background-blend-mode:normal!important;
+  color:#ffdda1!important
+ }
+ html.r4-kit #game #win[data-scr=sohbet] .channel-book #chlist>:is(.mut,.hint):only-child {
+  display:grid;justify-items:center;align-content:center;
+  min-height:min(90%,28cqh);width:min(95%,28em);box-sizing:border-box;
+  padding:.5em 1em 1em;
+  background:var(--ko-separator);
+  font-family:"Source Serif 4",Georgia,serif!important;color:#ffe2a4!important
+ }
+ html.r4-kit #game #win[data-scr=sohbet] .channel-book #chlist>:is(.mut,.hint):only-child::before {
+  width:clamp(42px,13cqh,126px);height:clamp(42px,13cqh,126px);
+  filter:drop-shadow(0 3px 4px #060402)
+ }
+ @media (min-width:961px) and (min-height:541px) {
+  html.r4-kit #game #win.full[data-scr=posta] #page .social-room .mlx-att .chips .chip:not(.gn) {
+   box-sizing:border-box!important;flex:0 1 9em!important;width:9em!important;max-width:30%!important;
+   min-width:6em!important;height:auto!important;padding:.5em!important;gap:.35em!important;
+   font-size:clamp(13px,1.82vmin,22px)!important;line-height:1.23!important;white-space:normal!important
+  }
+  html.r4-kit #game #win.full[data-scr=posta] #page .social-room .mlx-paper p {
+   line-height:1.5!important;font-size:clamp(15px,2.15vmin,25px)!important
+  }
+  html.r4-kit #game #win.full[data-scr=arkadas] #page .friends-room .fr-empty.k-card :is(p,.fr-find) {
+   font-size:clamp(14px,1.95vmin,24px)!important
+  }
+ }
+}
