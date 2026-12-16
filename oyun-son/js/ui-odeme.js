@@ -354,9 +354,34 @@ ACT.block = async d => { closeModal(); if (await run('social.block', { id: d.id 
 ACT.unblock = async d => { if (await run('social.unblock', { id: d.id })) after(d, 'Engel kaldırıldı.'); };
 
 // Sohbet satırındaki "⋯": mesaj için şikâyet, gönderen için engel ve kart
-ACT.msgMenu = d => !d?.name ? undefined : showModal(`<h2>Mesaj · ${esc(d.name)}</h2><div class="in"><p class="mquote">“${esc(d.text || '')}”</p>
-  <div class="mgrid"><button class="btn" data-a="quoteMsg" data-name="${esc(d.name)}" data-text="${esc(d.text || '')}">Alıntı yap</button><button class="btn red tehlike" data-a="reportAsk" data-id="${esc(d.id)}" data-name="${esc(d.name)}" data-msg="${esc(d.msg)}" data-ch="${esc(d.ch)}" data-to="${esc(d.to || '')}" data-text="${esc(d.text || '')}">Mesajı şikâyet et</button>
-    <button class="btn tehlike" data-a="blockAsk" data-id="${esc(d.id)}" data-name="${esc(d.name)}">Engelle</button><button class="btn" data-a="pcard" data-id="${esc(d.id)}">Kartını aç</button></div></div>`, 'contact-prompt message-sheet');
+ACT.msgMenu = d => {
+  if (!d?.name) return;
+  const sender = `data-id="${esc(d.id)}" data-name="${esc(d.name)}"`;
+  const text = esc(d.text || '');
+  showModal(`<h2>Mesaj · ${esc(d.name)}</h2><div class="in">
+    <p class="mquote" tabindex="0">“${text}”</p>
+    <div class="message-tools">
+      <section aria-label="Mesaj işlemleri" class="mgrid">
+        <button class="btn" data-a="pcard" ${sender}>Kartını aç</button>
+        <button class="btn" data-a="pm" ${sender}>Özel mesaj yaz</button>
+        <button class="btn red tehlike" data-a="reportAsk" ${sender} data-msg="${esc(d.msg)}" data-ch="${esc(d.ch)}" data-to="${esc(d.to || '')}" data-text="${text}">Mesajı şikâyet et</button>
+        <button class="btn tehlike" data-a="blockAsk" ${sender}>Engelle</button>
+      </section>
+      <section class="message-reply" aria-label="Yanıt taslağı">
+        <button class="btn" data-a="quoteMsg" ${sender} data-text="${text}">Alıntı yap</button>
+        <b>Hızlı yanıt</b>
+        <div>${['👍','👏','🙂','⚔️'].map(e => `<button class="btn" data-a="draftReply" data-e="${e}" aria-label="Taslağa ekle ${e}">${e}</button>`).join('')}</div>
+        <small>Yanıtın taslağa eklenir.</small>
+      </section>
+    </div></div>`, 'contact-prompt message-sheet');
+};
+ACT.draftReply = d => {
+  const input = document.getElementById('chtext') || document.getElementById('cbtext');
+  if (!input || !d.e) return;
+  closeModal();
+  ACT.emoPick({ for: input.id, e: d.e });
+  input.focus();
+};
 // Alıntı (19 Kas): mesajın kısaltılmış hâli yazı kutusunun başına eklenir; sohbet penceresi açıksa onun kutusuna, değilse alt sohbet çubuğuna
 ACT.quoteMsg = d => {
   closeModal();

@@ -543,3 +543,51 @@
   }
  }
 }
+
+@layer korant {
+ html.r4-astra #game #modal>.box.message-sheet {
+  width:min(94%,max(540px,min(.74 * var(--lw),1.76 * var(--lh))))!important;
+  --body:clamp(13px,2.5vmin,24px);--space:clamp(4px,1.3vmin,17px);
+  background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/400px!important;
+  background-blend-mode:normal!important;box-shadow:var(--ko-rim),var(--ko-outline)!important
+ }
+ html.r4-astra #game #modal>.box.message-sheet h2 {
+  padding:0 48px 0 .65em!important;text-align:left!important;justify-content:start!important
+ }
+ html.r4-astra #game #modal>.box.message-sheet .in {padding:0 var(--space) var(--space)!important}
+ html.r4-astra #game #modal>.box.message-sheet .mquote {
+  padding:.52em .86em!important;margin:0 0 var(--space)!important;max-height:calc(.14 * var(--lh))!important;
+  background:#10121beb;box-sizing:border-box
+ }
+ #game #modal>.message-sheet .message-tools {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space)
+ }
+ html.r4-astra #game #modal>.box.message-sheet .message-tools section {
+  display:grid;grid-template-columns:minmax(0,1fr)!important;gap:var(--space)!important;
+  border:1px solid #af8a4f;box-sizing:border-box;align-items:center;
+  background:#151725 var(--r-tooltip_cerceve_v10_9slice) center/110% 119% no-repeat;
+  padding:var(--space)!important;text-align:center
+ }
+ #game #modal>.message-sheet .message-reply>div {display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+ #game #modal>.message-sheet .message-reply b {color:#efc47d}
+ #game #modal>.message-sheet .message-reply small {font-size:max(11px,.84em)}
+ html.r4-astra #game #modal>.message-sheet .message-tools button.btn {
+  padding:.5em .25em!important;background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border:0!important;box-shadow:none!important;text-shadow:0 1px 3px #000!important
+ }
+ html.r4-astra #game #modal>.message-sheet .message-tools button.tehlike {
+  background-image:var(--r-buton_parcala_v9_9slice)!important
+ }
+ html.r4-astra #game #modal>.message-sheet .message-tools button[data-a=draftReply] {
+  background:#10121b!important;border:1px solid #725634!important;
+  font-size:max(18px,1em)!important;padding:0!important
+ }
+}
+@layer korant {
+ @media (max-height:360px) {
+  html.r4-astra #game #modal>.box.message-sheet {--space:3px!important;gap:1px!important;padding:4px!important}
+  html.r4-astra #game #modal>.box.message-sheet .message-tools section {gap:2px!important;padding:2px!important}
+  html.r4-astra #game #modal>.box.message-sheet .mquote {padding:.18em .58em!important;max-height:29px!important}
+  html.r4-astra #game #modal>.box.message-sheet .in {padding-bottom:0!important}
+ }
+}

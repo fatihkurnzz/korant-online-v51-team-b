@@ -329,7 +329,7 @@
   padding:.84em;border-left:3px solid #b8925a;background:#101019;text-align:left!important;
   overflow-wrap:anywhere;white-space:pre-wrap;max-height:calc(.29 * var(--lh));overflow:auto;touch-action:pan-y
  }
- html #game #modal>.message-sheet .mgrid [data-a=pcard] {grid-area:1/2}
+
 }
 
 /* Otağ · tutar ve alıcı, onay düğmelerinden bağımsız kayar. */
