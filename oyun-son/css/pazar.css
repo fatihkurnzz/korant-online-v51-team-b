@@ -201,3 +201,40 @@
   html #game #win #page .trade-house .pz-secili .pz-sal {padding-top:4px!important}
  }
 }
+
+@layer astra {
+ /* Ayrıntıları kaydırırken seçim, fiyat ve işlem düğmesi sabit kalır. */
+ #game #win #page .trade-house .pz-more[hidden],
+ #game #win #page .trade-house .pz-secili:has(.pz-more:not([hidden]))>h3 {display:none!important}
+ #game #win #page .trade-house .pz-more:not([hidden]) {
+  display:flex!important;align-items:center;justify-content:center;gap:.6em;
+  flex:none;width:100%!important;height:max(44px,5vmin)!important;padding:0!important;
+  border:none!important;background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  color:#ffe0a1!important;font:700 clamp(12px,1.4vw,22px)/1.1 var(--display)!important
+ }
+ @media (max-height:375px) {
+  #game #win #page .trade-house .pz-secili:has(.pz-more:not([hidden])) {
+   display:grid!important;grid-template:minmax(0,1fr) auto / minmax(0,1fr) 44px!important
+  }
+  #game #win #page .trade-house .pz-secili .pz-more:not([hidden]) {
+   grid-area:1/2;align-self:center;font-size:0!important;background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important
+  }
+  #game #win #page .trade-house .pz-secili .pz-more::after {font-size:16px}
+  #game #win #page .trade-house .pz-secili:has(.pz-more:not([hidden])) .pz-sbody {grid-area:1/1}
+  #game #win #page .trade-house .pz-secili .pz-sal {grid-column:1/-1}
+ }
+ #game #win #page .trade-house .pz-more::after {
+  content:"";width:.5em;height:.5em;border:solid #ffdc90;border-width:0 2px 2px 0;transform:translateY(-20%) rotate(45deg)
+ }
+ #game #win #page .trade-house .pz-more[data-dir=up]::after {transform:translateY(20%) rotate(225deg)}
+ #game #win #page .trade-house .pz-sbody {margin-bottom:0!important;mask-image:none!important;transition:none!important}
+ #game #win #page .trade-house .pz-secili .pz-sal {padding-top:0!important}
+ #game #win #page .trade-house .pz-secili .pz-sal [data-a=marketBuy] {
+  height:max(44px,6vmin)!important;width:100%!important;max-width:none!important;flex:1 1 auto;
+  font-size:clamp(12px,1.35vw,22px)!important
+ }
+ #game #win #page .trade-house .pz-secili .pz-sal .price {
+  background:none!important;border:none!important;padding:0 .32em!important;
+  font-size:clamp(12px,1.35vw,22px)!important;color:#ffda8d
+ }
+}

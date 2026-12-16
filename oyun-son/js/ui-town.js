@@ -307,7 +307,7 @@ function pzStatRows(it) {
 function pzSecili(l) {
   if (!l) return '<aside class="pz-secili nil"><h3>Seçili Eşya</h3><p class="mut">Bir ilana dokun: eşyanın bilgileri burada açılır.</p></aside>';
   const it = l.item, B = itemBase(it.b), g = gradeOf(it.b, it.g), reason = buyBlock(l);
-  return `<aside class="pz-secili g${g}"><h3>Seçili Eşya</h3><div class="pz-sbody" tabindex="0" role="region" aria-label="İlan ayrıntıları"><div class="pz-sh">${ico(it, 'lg')}<div class="grow"><span class="gn g${g}">${esc(itemName(it))}</span><span class="pz-srar">${rarTag(g)} <span class="mut">Sv. ${B.req}</span></span></div></div>
+  return `<aside class="pz-secili g${g}"><h3>Seçili Eşya</h3><button class="pz-more" data-a="pzMore" aria-controls="pz-detail" hidden>Seçili Eşya</button><div id="pz-detail" class="pz-sbody" tabindex="0" role="region" aria-label="İlan ayrıntıları"><div class="pz-sh">${ico(it, 'lg')}<div class="grow"><span class="gn g${g}">${esc(itemName(it))}</span><span class="pz-srar">${rarTag(g)} <span class="mut">Sv. ${B.req}</span></span></div></div>
     <div class="pz-ss">${pzStatRows(it)}</div>${subCount(it) ? subSection(it) : ''}${B.set || it.r ? `<div class="pz-bd">${B.set ? `<span class="pz-b pz-st">Set: ${esc(B.set)}</span>` : ''}${it.r ? '<span class="pz-b pz-rf">Su verilmiş</span>' : ''}</div>` : ''}
     <p class="pz-ssat">Satıcı: <b>${esc(l.name)}${l.mine ? ' (sen)' : ''}</b> · <span class="mut">Kalan: ${clockText(l.exp - now())}</span></p><p class="pz-stx mut">Bugünkü işlem ${used('tx')}/${MARKET.dailyTx}</p></div>
     <div class="pz-sal"><b class="price">${ri('akce')} ${Number.isFinite(l.price) ? fmt(l.price) : '—'} <small>Akçe</small></b><button class="btn green" data-a="marketBuy" data-id="${esc(String(l.id))}" ${reason ? 'disabled' : ''}>${reason || 'Satın al'}</button></div></aside>`;
@@ -315,32 +315,60 @@ function pzSecili(l) {
 function pzTablo(all) {
   const rows = pzRows(all), per = pzPer(), pn = Math.max(1, Math.ceil(rows.length / per)); MV.pg = Math.min(MV.pg, pn - 1);
   const pg = rows.slice(MV.pg * per, MV.pg * per + per); if (!pg.some(l => l.id === MV.bsel)) MV.bsel = pg[0]?.id ?? null;
-  const sel = pg.find(l => l.id === MV.bsel); requestAnimationFrame(() => requestAnimationFrame(() => { pzFit(); pzTasma(); pzOlc(); }));
+  const sel = pg.find(l => l.id === MV.bsel); requestAnimationFrame(pzWatch);
   const body = pg.length ? pg.map(l => { const g = gradeOf(l.item.b, l.item.g); return `<button class="pz-tr g${g}${l.id === MV.bsel ? ' on' : ''}${l.mine ? ' dim' : ''}" data-a="pzSec" aria-pressed="${l.id === MV.bsel}" data-id="${l.id}"><span class="pz-te">${ico(l.item)}<span class="gn g${g}">${esc(itemName(l.item))}</span></span><span class="pz-tv">${itemBase(l.item.b).req}</span><span class="pz-ts">${esc(l.name)}${l.mine ? ' (sen)' : ''}</span><b class="pz-tf price">${Number.isFinite(l.price) ? fmt(l.price) : '—'} ${ri('akce')}</b></button>`; }).join('') : `<div class="mut pz-empty" role="status">${all.length
     ? 'Bu süzgeçte ilan yok. <button class="btn" data-a="pzClear">Filtreleri temizle</button>'
     : 'Henüz açık ilan yok.'}</div>`;
   const pager = `<button data-a="pzSayfa" data-pg="${MV.pg - 1}" ${MV.pg > 0 ? '' : 'disabled'} aria-label="Önceki sayfa">‹</button><span class="pz-sno"><b>${MV.pg + 1} / ${pn}</b><small>${rows.length} ilan</small></span><button data-a="pzSayfa" data-pg="${MV.pg + 1}" ${MV.pg < pn - 1 ? '' : 'disabled'} aria-label="Sonraki sayfa">›</button>`;
   return { pager, html: `<div class="pz-liste" style="--pz-per:${per}"><div class="pz-th"><span>Eşya</span><span>Sv.</span><span>Satıcı</span><span>Fiyat</span></div><div id="pzlist" class="pz-tbody">${body}</div></div>${pzSecili(sel)}` };
 }
-// Seçili Eşya gövdesi taşıyorsa altta kaydırma işareti (sona inince kalkar)
+// Pencere geçişi ve yön değişimi tamamlanınca kalan alanı yeniden ölç.
+const pzMeasure = () => { pzOlc(); pzFit(); pzTasma(); };
+const pzSize = window.ResizeObserver ? new ResizeObserver(pzMeasure) : null;
+function pzWatch() {
+  if (!pzSize) return pzMeasure();
+  pzSize.disconnect();
+  const panel = document.querySelector('#win .pz-secili');
+  if (panel) pzSize.observe(panel);
+}
 // B3 T9: Seçili Eşya gövdesi taşıyorsa sığan son TAM satırın altında kesilir (yarım stat satırı ve ▾ ile çakışma kalmaz; Çanta ivFit ile aynı yol)
 const PZ_SATIR = '.pz-sh, .pz-sr, .sbx > :not(h4), .pz-bd, .pz-ssat, .pz-stx'; // kutu başlığı tek başına son satır olmaz
 function pzFit() {
   const b = document.querySelector('#win .pz-sbody'); if (!b) return;
   if (b.classList.contains('pzfit')) { b.classList.remove('pzfit'); b.style.removeProperty('height'); }
-  const H = b.clientHeight; if (!H || b.scrollHeight <= H + 1) return;
+  const more = b.parentElement.querySelector('.pz-more');
+  more.hidden = true;
+  const full = b.clientHeight;
+  if (b.scrollHeight <= full + 1) return;
+  more.hidden = false;
+  const H = b.clientHeight;
   const rect = b.getBoundingClientRect(), rotated = document.documentElement.classList.contains('rot'); let best = 0;
   for (const e of b.querySelectorAll(PZ_SATIR)) { const r = e.getBoundingClientRect(); if (!r.height) continue; const alt = (rotated ? rect.right - r.left : r.bottom - rect.top) + b.scrollTop - b.clientTop; if (alt <= H + 0.5 && alt > best) best = alt; }
   if (best < 24) return;
   b.classList.add('pzfit'); b.style.height = `${Math.round(best)}px`;
 }
-const pzTasma = () => { const b = document.querySelector('#win .pz-sbody'); if (b) b.classList.toggle('tasar', b.scrollTop + b.clientHeight < b.scrollHeight - 4); };
+const pzTasma = () => {
+  const b = document.querySelector('#win .pz-sbody');
+  const more = b?.parentElement.querySelector('.pz-more');
+  if (!more || more.hidden) return;
+  const end = b.scrollTop + b.clientHeight >= b.scrollHeight - 1;
+  const direction = end ? 'up' : 'down';
+  if (more.dataset.dir === direction) return;
+  more.dataset.dir = direction;
+  more.setAttribute('aria-label', end ? 'Eşya bilgilerinin başına dön' : 'Eşya bilgilerinin devamını göster');
+};
+ACT.pzMore = () => {
+  const b = document.querySelector('#win .pz-sbody');
+  if (!b) return;
+  b.scrollTop = b.scrollTop + b.clientHeight >= b.scrollHeight - 1 ? 0 : b.scrollTop + Math.max(1, b.clientHeight - 16);
+  pzTasma();
+};
 document.addEventListener('scroll', e => { if (e.target?.classList?.contains('pz-sbody')) pzTasma(); }, true);
 function pzTabloYenile() { const el = document.getElementById('pztablo'), sy = document.getElementById('pzsayfa'), L = cur()?.data?.listings; if (!el || !L) return; const T = pzTablo(L); el.innerHTML = T.html; if (sy) sy.innerHTML = T.pager; }
 // B3 T4 entegrasyon: satır sayısı ekran yüksekliğine bağlı; pencere açıkken boyut değişince (döndürme, kabul çekiminin 880 → 667 küçültmesi) tablo yeniden kurulur (yarım satır kalmaz)
 addEventListener('resize', () => requestAnimationFrame(() => {
   if (!document.querySelector('#win #pzlist.pz-tbody')) return;
-  pzOlc(); pzFit(); pzTasma();
+  pzMeasure();
 }));
 function pzListHtml(all) {
   const rows = pzRows(all);
