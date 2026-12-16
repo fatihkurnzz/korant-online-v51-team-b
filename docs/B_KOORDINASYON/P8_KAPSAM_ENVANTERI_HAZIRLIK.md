@@ -179,7 +179,7 @@ Kapsam: Gerçek durum, okunurluk, çakışma, TR/EN, olay tutarlılığı.
 | P8-X04 | İçerik ve ses | test/icerik/*, test/dil/en_kaynak.mjs, test/birim/*, test/tarayici/v51_ses_yaratik.js, ses_grafik.js, ses_dongu.js; AV-115/KAP-32 | P7 bekler |
 | P8-X05 | Görsel ve etkileşim | 108/108 her biri ≥90, zorunlu ret 0; 44px, P35 özgün, TR/EN, iki halk, 880×406/667×375/412×915; 17 doğru durum, 21 tarihsel çekim, varlık izlenebilirliği | P7 bekler |
 | P8-X06 | Performans ve gerçek oynanabilirlik | P7-A iki halk; B4 üçer ayrı medyan ≤30/≤10 sn, CDP 4× CPU, ağ profili; B5 iki halk tam E2E ve 7/7 sandbox | P7 bekler |
-| P8-X07 | Paket/teslim | paket_taze, dosya_siniri, importlar, stil eşdeğerliği, gerçek yayın kümesi ≤511, ZIP ≤30.000.000, kaynak/bundle/manifest, özel Yapıt erişimi | P7 bekler |
+| P8-X07 | Paket/teslim | paket_taze, dosya_siniri, importlar, stil eşdeğerliği, gerçek yayın kümesinin sayımı, ZIP ≤30.000.000, kaynak/bundle/manifest, özel Yapıt erişimi | P7 bekler |
 | P8-X08 | Ürün kapsamı/karar izlenebilirliği | REV04 §13, K1–K4, önceki karar ve gerçek ürün kaynakları; kapsam dışı fiziksel cihaz/gerçek ödeme/oyuncu listesi; mevcut lisans kayıtları | P7 bekler |
 
 ## Bağımsız atama — yalnız P7'de kesinleştirilir

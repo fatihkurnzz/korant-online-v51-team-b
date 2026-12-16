@@ -31,9 +31,9 @@ Motor sürümü: `oyun-son/shared/battle.js` `ENGINE_V = 90`. Eski kayıt ve tek
 (`test/uyum/replay_kayit.mjs`: V11/V19/V82/V90 motorlarıyla kaydedilmiş 1024 savaş, git gerekmez; git geçmişi varsa ek olarak
 `test/uyum/replay_uyum.mjs`). Gerçek ödeme yoktur: `/api/pay/*` her zaman `pay-off` döner.
 
-Yayın dosya sınırı: barındırma bir yayında en çok 511 dosya kabul eder. Yayın kümesi = `oyun-son/` − `_tasarim/` − paketlere girmiş
+Ana yayında dosya sayısı yalnızca raporlanır. Özel Yapıt için platform kısıtları ayrı uygulanır. Yayın kümesi = `oyun-son/` − `_tasarim/` − paketlere girmiş
 kaynaklar (`tools/paket/durum.json` `kaynak_yalniz`); liste `node tools/paket/yayin.mjs liste`, kopya `node tools/paket/yayin.mjs kopya <hedef>`.
-Şu an 274 dosya. `test/statik/dosya_siniri.mjs` sayıyı, eksik başvuruları ve paket bütünlüğünü denetler (`docs/fable/DOSYA_SINIRI.md`).
+`test/statik/dosya_siniri.mjs` sayıyı bildirir, eksik başvuruları ve paket bütünlüğünü denetler (`docs/fable/DOSYA_SINIRI.md`).
 Açılış performansı, paketler ve ölçüm: `docs/fable/PERFORMANS.md`.
 Tarayıcı testleri `PORT` ortam değişkenine bağlanır (varsayılan 8765; o kapıda bu ağacı sunan bir sunucu varsa yenisi açılmaz).
 

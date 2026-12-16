@@ -1,19 +1,18 @@
-// Dosya sınırı kalıcı testi (docs/fable/DOSYA_SINIRI.md). Barındırma hedefi bir yayında en çok 511 dosya kabul eder.
-//   1) oyun-son/ altında yayımlanan dosya sayısı (_tasarim hariç) ≤ SINIR (varsayılan 511)
+// Ana yayın başvuruları ve paket bütünlüğü (docs/fable/DOSYA_SINIRI.md).
+//   1) yayın dosyası sayısını yalnız bilgi olarak raporla
 //   2) çalışma zamanı başvuru tarayıcısı (referans.mjs): var olmayan dosyaya giden başvuru yok (bilinçli istisnalar aşağıda, gerekçeli)
 //   3) paketlerin bütünlüğü: her paket üyesi çözülebilir ve doğru biçimde (WebP/PNG/glTF/GLB imzası); arşiv varsa baytlar özgünle aynı
-// Kullanım: node test/statik/dosya_siniri.mjs [oyun-son]   (çıkış 0 = geçti). SINIR=… ile sınır değiştirilebilir.
+// Kullanım: node test/statik/dosya_siniri.mjs [oyun-son]   (çıkış 0 = geçti).
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 import { tara } from './referans.mjs';
-const KOK = path.resolve(process.argv[2] || 'oyun-son'), SINIR = +(process.env.SINIR || 511);
+const KOK = path.resolve(process.argv[2] || 'oyun-son');
 // Bilinçli eksikler: dosyası henüz teslim edilmemiş isteğe bağlı içerik; oyun yokluğunu ele alır.
 const ISTISNA = [
   { re: /^video\/bolum-\*\.mp4$/, neden: 'Mini Dizi videoları henüz yok; ui-minidizi.js video yüklenemezse "Bu bölüm yakında" yer tutucusunu gösterir (shared/minidizi.js SERIES)' },
 ];
 const hata = [], bilgi = {};
 const r = tara(KOK);
-bilgi.yayin_dosya = r.dosyalar.length; bilgi.sinir = SINIR;
-if (r.dosyalar.length > SINIR) hata.push(`yayımlanan dosya sayısı ${r.dosyalar.length} > ${SINIR}`);
+bilgi.yayin_dosya = r.dosyalar.length;
 const say = {}; for (const v of Object.values(r.sinif)) say[v] = (say[v] || 0) + 1; bilgi.sinif = say;
 bilgi.basvurusuz = Object.entries(r.sinif).filter(([, v]) => v === 'yok').map(([f]) => f); // bilgi: lisans metni gibi çalışma zamanında okunmayanlar
 const istisna = [];
