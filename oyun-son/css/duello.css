@@ -55,7 +55,7 @@
  #game #win.full[data-scr=duello] .rival-info b {font-size:1.16em;color:#fff4cd}
  #game #win.full[data-scr=duello] .rival-info .chips {justify-content:center;max-width:100%;flex-wrap:wrap}
  #game #win.full[data-scr=duello] .rival-info .chip {white-space:normal!important;font-size:max(10px,.8em)!important}
- #game #win.full[data-scr=duello] .rival .arena-btn:not(:disabled) {background:var(--r-buton_kusan_altin_v9_9slice,none) center/100% 100% no-repeat,#733720;text-shadow:0 1px 3px #000;font:700 1em/1.1 Cinzel,Georgia,serif;padding:.1em}
+ #game #win.full[data-scr=duello] .rival .arena-btn:not(:disabled) {color:#fff6d7;background:linear-gradient(90deg,#30140460,#3c1908c9 23% 77%,#30140460),var(--r-buton_kusan_altin_v9_9slice,none) center/100% 100% no-repeat,#733720;text-shadow:0 1px 3px #000;font:700 1em/1.1 Cinzel,Georgia,serif;padding:.1em}
  #game #win.full[data-scr=duello] :is(.arena-extras,.guard-actions) {justify-content:center;margin:var(--gap) 0}
  #game #win.full[data-scr=duello] .arena-jump,#game #win.full[data-scr=duello] .guard-actions .arena-btn:last-child {background:linear-gradient(#253651,#131e33);border-color:#7392c0}
  #game #win.full[data-scr=duello] .guard-sheet {display:grid;grid-template-columns:37% 60%;align-items:center;gap:2%;margin:0 4% 2%}
@@ -135,5 +135,24 @@
  #game #win.full[data-scr=duello] .arena-extras .arena-btn {min-width:54px}
  @media(max-width:740px) {
   #game #win .league-room .sz-top {grid-template-columns:minmax(0,1fr)!important}
+ }
+}
+
+@layer korant {
+ #game #win .duel-mode small.duel-reason {color:#f3cc88;margin-top:.3em}
+ #game #win .league-room .season-archive {
+  display:flex;align-items:center;gap:1.25em;padding:1.5em 1.3em;margin:1em auto;
+  border:1px solid #977443;background:var(--a-derin) var(--a-kart);color:#efdfc6;
+  box-shadow:inset 0 0 0 2px #18120e,inset 0 0 1.3em #0009
+ }
+ #game #win .season-archive h3 {margin:0;color:#f7d697}
+ #game #win .season-archive p {margin:.5em 0 0;line-height:1.4}
+ #game #win .season-archive .arena-btn {
+  flex:none;min-height:44px;padding:.5em 1.6em;color:#ffe4ac;font-weight:700;
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat
+ }
+ @media (max-width:690px) {
+  #game #win .league-room .season-archive {display:grid;grid-template-columns:auto 1fr;gap:.65em;padding:.85em}
+  #game #win .season-archive .arena-btn {grid-column:1/-1;justify-self:center}
  }
 }

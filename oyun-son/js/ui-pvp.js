@@ -207,7 +207,7 @@ function seasonNow() {
 }
 function seasonRewards() {
   const l = leagueIndex(S.arena.rating), ranks = RANK_REWARD.map((R, i) => ({ R, from: i ? RANK_REWARD[i - 1].max + 1 : 1 }));
-  return `<div class="hint">Ödül, sezon bitince <b>postayla</b> gelir; sezon içinde en az <b>${SEASON.minGames} dövüş</b> gerekir. Lig ödülü sezonu kapattığın puana, sıra ödülü ilk ${SEASON.topN} içindeki yerine göre verilir; ikisi toplanır. Parçalar Kader Çarkı’nda kırılır.</div>
+  return `<div class="hint">Ödül, sezon bitince <b>postayla</b> gelir. Sezon içinde en az <b>${SEASON.minGames} dövüş</b> gerekir. Lig ödülü sezonu kapattığın puana, sıra ödülü ilk ${SEASON.topN} içindeki yerine göre verilir; ikisi toplanır. Parçalar Kader Çarkı’nda kırılır.</div>
     <h3>Lig ödülleri</h3>${LEAGUES.map((L, i) => `<div class="row ${i === l ? 'hit' : ''}">${leagueBadge(i, true)}<div class="grow"><span class="mut">${L.min ? `${L.min} puan ve üstü` : `${LEAGUES[1].min} puanın altı`}${i === l ? ' · şu anki ligin' : ''}</span><div class="chips">${seasonGive(i, 0).map(lootChip).join('')}${LEAGUE_REWARD[i].title ? `<span class="chip rw pv-tt">Unvan ve çerçeve: ${SEASON_TITLES[LEAGUE_REWARD[i].title]}</span>` : ''}</div></div></div>`).join('')}
     <h3>Sıra ödülleri <span class="mut">· lig ödülüne eklenir</span></h3>${ranks.map(({ R, from }) => `<div class="row"><span class="tag">${from === R.max ? `${from}.` : `${from}–${R.max}.`}</span><div class="grow"><div class="chips">${[{ t: 'yakut', n: R.yakut }, ...['kor', 'ayaz', 'simsek'].map(k => ({ t: 'shard', k, n: R.shard }))].map(lootChip).join('')}${R.title ? `<span class="chip rw pv-tt">Unvan ve çerçeve: ${SEASON_TITLES[R.title]}</span>` : ''}</div></div></div>`).join('')}
     <p class="mut">Unvan ve çerçeve bir sonraki sezon boyunca kullanılır.</p>`;
@@ -215,7 +215,12 @@ function seasonRewards() {
 function seasonHist() {
   const H = S.arena.hist || [];
   return `${titleRows()}${H.length ? H.map(h => `<div class="row ${h.paid ? '' : 'dim'}">${leagueBadge(h.lg, true)}<div class="grow"><b>Sezon ${seasonNo(h.sn)}</b> <span class="mut">· ${h.r} puan · ${h.rank ? `${h.rank}. sıra` : 'sıralama dışı'} · ${h.w} galibiyet / ${h.l} yenilgi</span>
-      <div class="chips">${h.paid ? seasonGive(h.lg, h.rank).map(lootChip).join('') : `<span class="chip">Ödülsüz: ${SEASON.minGames} dövüşten az</span>`}</div></div><span class="chip ${h.paid ? 'up' : ''}">${h.paid ? 'Postalandı' : '—'}</span></div>`).join('') : '<p class="mut">Henüz kapanmış bir sezonun yok. Sezon bitince ligin, sıran ve ödülün burada listelenir.</p>'}
+      <div class="chips">${h.paid ? seasonGive(h.lg, h.rank).map(lootChip).join('') : `<span class="chip">Ödülsüz: ${SEASON.minGames} dövüşten az</span>`}</div></div><span class="chip ${h.paid ? 'up' : ''}">${h.paid ? 'Postalandı' : '—'}</span></div>`).join('') : `<div class="season-archive">
+        ${leagueBadge(leagueIndex(S.arena.rating), false)}
+        <div><h3>Sezon ${seasonNo(seasonOf(now()))} · ${fmt(S.arena.rating)} puan</h3>
+        <p>Henüz tamamladığın bir sezon yok. Sezon bittiğinde ligini, sıralamanı ve ödülünü burada görebilirsin.</p></div>
+        <button class="arena-btn" data-a="tab" data-id="rew">Ödülleri gör</button>
+      </div>`}
     <p class="mut">Son ${SEASON.histMax} sezon saklanır.</p>`;
 }
 

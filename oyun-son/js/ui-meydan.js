@@ -69,7 +69,10 @@ function leagueCrest(l) {
 hooks.arenaLive = () => {
   const h = hourOf(now()), liveOpen = h === 13 || h === 21 || DEV;
   const left = ticketsLeft();
-  return `<div class="duel-mode"><span>${med('timer', 'blue')}</span><div class="grow"><b>Canlı Meydan</b><small>13:00 ve 21:00 · hamle süresi ${RULES.live.timer} sn · +${RULES.live.san[0]} şan</small><span class="chip">${S.arena.live ?? 1000} puan</span>${locked('live') ? ` <span class="chip">Sv. ${UNLOCK.live}</span>` : ''}</div><button class="btn red" data-a="liveFind" ${!locked('live') && liveOpen && left > 0 ? '' : 'disabled'}>Rakip ara</button></div>`;
+  const reason = locked('live') ? `Canlı karşılaşmalar ${UNLOCK.live}. seviyede açılır.`
+    : !liveOpen ? 'Rakip arama yalnızca etkinlik saatlerinde açılır.'
+    : left <= 0 ? 'Meydan hakkın kalmadı.' : '';
+  return `<div class="duel-mode"><span>${med('timer', 'blue')}</span><div class="grow"><b>Canlı Meydan</b><small>13:00 ve 21:00 · hamle süresi ${RULES.live.timer} sn · +${RULES.live.san[0]} şan</small><span class="chip">${S.arena.live ?? 1000} puan</span>${reason ? ` <small class="duel-reason">${reason}</small>` : ''}</div><button class="btn red" data-a="liveFind" ${!locked('live') && liveOpen && left > 0 ? '' : 'disabled'}>Rakip ara</button></div>`;
 };
 function fightPage() {
   const D = cur().data; if (!D) return loading;
