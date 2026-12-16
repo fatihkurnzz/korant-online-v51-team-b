@@ -696,7 +696,7 @@
   background-blend-mode:normal!important;box-shadow:var(--ko-rim),var(--ko-outline)!important;
   width:min(91%,clamp(540px,calc(.82 * var(--lw)),calc(1.38 * var(--lh) + 164px)))!important;
   font-size:clamp(12px,min(calc(.014 * var(--lw)),calc(.026 * var(--lh))),36px)!important;
-  height:min(90%,max(320px,min(calc(.83 * var(--lh)),calc(20em + 106px))))!important
+  height:min(90%,max(320px,min(calc(.83 * var(--lh)),calc(22em + 106px))))!important
  }
  html.r4-kit #game #modal .realm-info .diyar-title {
   background:linear-gradient(90deg,#1009037a,#0b070654),var(--a-tas),var(--a-derin)!important;
@@ -729,4 +729,27 @@
  }
  .realm-info .srv-card.f-sancak {--crest-tint:#103571ab}
  .realm-info .srv-card.f-ocak {--crest-tint:#681510ad}
+}
+
+/* Kanal, katsayı ve satış pencerelerinde ortak taş gövde ve deri başlık. */
+@layer korant {
+ html.r4-kit #game #modal>.box.diyar-dialog:is(.k11m,.diyar-coef,:has(.item-receipt)) {
+  background:var(--a-tas),var(--a-derin)!important;
+  border:1px solid #ac8450!important;
+  box-shadow:inset 0 0 0 2px #140e09,inset 0 0 0 3px #bd975355,0 6px 20px #060402a8!important
+ }
+ html.r4-kit #game #modal>.box.diyar-dialog:is(.k11m,.diyar-coef,:has(.item-receipt))>h2 {
+  background:linear-gradient(110deg,#23150870,#0f0806a3),var(--r-nb4_deri) center/245px!important;
+  color:#ffe2a7!important;letter-spacing:.035em!important
+ }
+ html.r4-kit #game #modal>.box.diyar-dialog.k11m .k11-liste>.btn,
+ html.r4-kit #game #modal>.box.diyar-dialog:has(.item-receipt) .mbtns>[data-a=closeModal] {
+  border:0!important;border-image:var(--r-nb3_control_sub) 32 64 fill / 16% 8% stretch!important;
+  background:none!important;box-shadow:none!important;color:#ffebc3!important;
+  font:700 1.06em/1.14 var(--ko-font)!important;text-shadow:0 1px 3px #080502!important
+ }
+ html.r4-kit #game #modal>.box.diyar-dialog.diyar-coef .cft tr:first-child th,
+ html.r4-kit #game #modal>.box.diyar-dialog .item-receipt {
+  background:linear-gradient(115deg,#160d0680,#070606a3),var(--r-nb4_deri) center/245px!important
+ }
 }
