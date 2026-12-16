@@ -5,7 +5,7 @@
  }
  #game #win.full:has(.watch-desk):not(.icm-kapali) .wbody {grid-template-rows:minmax(0,1fr)!important}
  #game #win.full #page .social-room.watch-desk {
-  --w:clamp(11px,min(1.08vw,2.13vmin),24px);
+  --w:clamp(11px,min(1.19vw,2.24vmin),24px);
   margin:2vmin 2.5% 5.7vmin auto;width:62.5%!important;padding:2.5vmin 2.6%;
   font:600 var(--w)/1.25 "Source Serif 4",Georgia,serif;
   background:#101625 var(--r-tooltip_cerceve_v10_9slice) center/106% 120% no-repeat;
@@ -40,6 +40,9 @@
  }
  #game #win #page .watch-rule {justify-content:space-between}
  #game #win #page .watch-rule strong {text-transform:uppercase;color:#e3c078;flex:none}
+ #game #win #page .watch-blue {color:#99d6ff}
+ #game #win #page .watch-green {color:#9be3b5}
+ #game #win #page .watch-desk :focus-visible {outline:2px solid #efcd83;outline-offset:-3px}
  #game #win #page .watch-rule span {text-align:right}
  #game #win #page .watch-foot {display:grid;grid-template-columns:1.17fr 1fr;gap:3%}
  #game #win #page .watch-foot>* {justify-content:center;min-height:max(44px,8vmin);text-align:center}
@@ -50,7 +53,7 @@
  #game #win #page .watch-foot button:disabled {opacity:.84;filter:saturate(.46);cursor:default}
  #game #win #page .watch-foot time {font-size:1.26em;color:#b0e3ff;font-variant-numeric:tabular-nums}
  #game #win #page .watch-info {display:flex;align-items:center;justify-content:space-between;gap:1em;color:#e0c8a7}
- #game #win #page .watch-info button {flex:none;background:none;border:0;text-decoration:underline;text-underline-offset:.24em}
+ #game #win #page .watch-info button {flex:none;padding:.35em .95em;background:linear-gradient(#273749,#111927);border:1px solid #957746;border-radius:4px;box-shadow:inset 0 0 0 2px #080e17}
  #game #win #page .watch-desk :focus-visible {outline:2px solid #ffdb83;outline-offset:-2px}
  #game #win #page .watch-desk button:active:not(:disabled) {filter:brightness(1.32)}
  #game #win #page .watch-notes {
@@ -62,11 +65,14 @@
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em;margin-bottom:.6em
  }
  #game #win #page .watch-notes .nb-rules span {font:inherit;background:#2832468c;padding:.28em .6em;color:#eee4d5}
- #game #win #page .watch-notes .nb-ch>div {padding:.6em .8em;min-width:0;gap:.32em}
+ #game #win #page .watch-notes .nb-ch>div {padding:.6em .8em;min-width:0;gap:.32em;display:grid!important;grid-auto-rows:max-content;align-content:start!important}
+ #game #win #page .watch-notes .nb-ch .blue {background:linear-gradient(140deg,#1c3049,#0f1825);border:1px solid #5488b8;color:#aedbff}
+ #game #win #page .watch-notes .nb-ch .green {background:linear-gradient(140deg,#183530,#0b1b19);border:1px solid #558e73;color:#acf0ca}
  #game #win #page .watch-notes .nb-ch b {font:700 1.12em "Source Serif 4",serif}
  #game #win #page .watch-notes .nb-ch small {font:inherit;color:#d4def0}
  #game #win #page .watch-notes .nb-od {display:grid;gap:.22em;font-size:1em}
- #game #win #page .watch-notes .nb-od i {display:flex;align-items:center;gap:.3em;white-space:normal}
+ #game #win #page .watch-notes .nb-od i {display:flex;align-items:center;gap:.45em;white-space:normal;color:#fff0d6;font-style:normal}
+ #game #win #page .watch-notes .nb-od i>:first-child {width:clamp(21px,4.5vmin,40px)!important;height:clamp(21px,4.5vmin,40px)!important;flex:none}
  #game #win #page .watch-notes .nb-foot {font:inherit;color:#e1d7c6;margin:.45em 0}
  @media (max-height:500px),(max-width:850px) {
   #game #win.full #page .social-room.watch-desk {margin:1.5vmin 1.5% 1.5vmin auto;width:69%!important;padding:1.5vmin 2%;gap:.45vmin}
@@ -75,6 +81,8 @@
   #game #win #page .watch-heading b {font-size:1.25em}
   #game #win #page .watch-sheet {gap:1vmin;grid-auto-rows:minmax(22%,auto)}
   #game #win #page .watch-rule,#game #win #page .watch-foot>* {padding:.2em .55em;gap:.45em}
-  #game #win #page .watch-info span {text-align:right}
+  #game #win #page .watch-info {gap:.3em}
+  #game #win #page .watch-info button {padding:.25em .45em}
+  #game #win #page .watch-info span {text-align:center}
  }
 }

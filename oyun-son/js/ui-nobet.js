@@ -31,17 +31,18 @@ const art = () => {
   const u = v15Url('kristal-nobeti-afis'); return `<img class="p29-ban nb-ban${u ? ' v15a' : ''}" src="${u || 'sahneler/banner_kristal_nobeti.webp'}" alt="" decoding="async" draggable="false">`; };
 
 // R039 · Sönmüş Mabet. Zaman ve katılma durumu daima nobet.view yanıtından gelir.
-function watchDesk(D, details) {
+function watchDesk(D, details, rewards) {
+  const page = cur().watchDetails;
   const { brackets: b, fee, npc, runMin, waves, every } = NOBET;
-  const reg = D.phase === 'reg', end = reg ? D.start : D.regAt, locked = !D.br;
+  const locked = !D.br, reg = !locked && D.phase === 'reg', end = reg ? D.start : D.regAt;
   const row = (name, val) => `<div class="watch-rule"><strong>${name}</strong><span>${val}</span></div>`;
-  const title = cur().watchDetails ? 'Kurallar ve ödüller' : 'Kül Kristali savunması — Kayıt';
+  const title = page === 'rewards' ? 'Sandık içerikleri' : page ? 'Nöbet kuralları' : 'Kül Kristali savunması — Kayıt';
   const portrait = r4Url('npc:yashka') || 'img/ik/gorsel/yashka.webp';
   const lines = [
     row('Katılım ücreti', fmt(fee) + ' Akçe (iade edilmez)'),
     row('Seviye grupları', b.low.name + '　·　' + b.high.name),
     row('Takım rolleri', Object.values(CLASSES).map(c => esc(c.name)).join(' · ')),
-    row('Başarı ödülleri', NOBET.chests.blue.name + '　·　' + NOBET.chests.green.name)
+    row('Başarı ödülleri', `<b class="watch-blue">${NOBET.chests.blue.name}</b>　·　<b class="watch-green">${NOBET.chests.green.name}</b>`)
   ].join('');
   const label = locked ? `Seviye ${D.min} gerekli` : reg ? (D.joined ? 'Kaydı bırak' : `Nöbete kayıt ol · ${fmt(fee)} Akçe`) : `Sıradaki nöbet · ${clock(D.start)}`;
   const note = locked ? `Her ${every} dakikada bir` : reg ? `${D.regN} nöbetçi · ${D.joined ? 'Kayıtlısın' : 'Kayıt açık'}` : 'Kayıt açılıyor';
@@ -50,20 +51,25 @@ function watchDesk(D, details) {
       <img class="watch-guide" alt="" draggable="false" src="${portrait}">
     </div>
     <div class="watch-heading"><b>${title}</b><small>${esc(npc)} · ${waves} dalga / ${runMin} dakika · Lav Yürek</small></div>
-    ${cur().watchDetails ? `<div class="watch-notes" id="watch-content" tabindex="0" aria-label="Kurallar ve ödüller">${details}</div>` : `<div class="watch-sheet" id="watch-content" tabindex="0" aria-label="Kayıt bilgileri">${lines}</div>`}
-    <div class="watch-info"><button data-a="nbDetails" aria-controls="watch-content">${cur().watchDetails ? '‹ Kayıt bilgileri' : 'Kurallar ve ödüller ›'}</button>
-    ${reg ? '<span>Kayıtlıyken başka savaşa giremezsin.</span>' : ''}</div>
+    ${page ? `<div class="watch-notes" id="watch-content" tabindex="0" aria-label="${title}">${page === 'rewards' ? rewards : details}</div>` : `<div class="watch-sheet" id="watch-content" tabindex="0" aria-label="Kayıt bilgileri">${lines}</div>`}
+    <div class="watch-info"><button data-a="nbDetails" aria-controls="watch-content">${page ? '‹ Kayıt bilgileri' : 'Nöbet kuralları ›'}</button>
+    ${reg ? '<span>Kayıtlıyken başka savaşa giremezsin.</span>' : ''}
+    <button data-a="nbRewards" aria-controls="watch-content">${page === 'rewards' ? 'Nöbet kuralları ›' : 'Sandık içerikleri ›'}</button></div>
     <div class="watch-foot"><button ${reg ? 'data-a="' + (D.joined ? 'nbLeave' : 'nbJoin') + '"' : 'disabled'}>${label}</button>
     <div>${note}${locked ? '' : ` <time data-watch="${end}">${mmss(end - now())}</time>`}</div></div>
   </section>`;
 }
-ACT.nbDetails = () => {
+function watchPage(button) {
   const w = cur();
   if (w?.title !== NOBET.name) return;
-  w.watchDetails = !w.watchDetails;
+  w.watchDetails = button === 'nbRewards'
+    ? (w.watchDetails === 'rewards' ? 'rules' : 'rewards')
+    : (w.watchDetails ? null : 'rules');
   redraw();
-  document.querySelector('#page .watch-info button')?.focus({ preventScroll: true });
-};
+  document.querySelector(`#page .watch-info [data-a="${button}"]`)?.focus({ preventScroll: true });
+}
+ACT.nbDetails = () => watchPage('nbDetails');
+ACT.nbRewards = () => watchPage('nbRewards');
 
 function html(D) {
   if (!D) return '<p class="mut">Yükleniyor…</p>';
@@ -89,9 +95,9 @@ function html(D) {
   const chests = `<div class="nb-ch">${['blue', 'green'].map(k => `<div class="${k}"><b>${NOBET.chests[k].name}</b><small>${k === 'blue' ? 'Parti hasarında üst yarı' : 'Parti hasarında alt yarı'}</small><span class="nb-od">${NOBET.chests[k].give.map(x => `<i${rbVar() ? ' class="nb-rb"' : ''}>${rbVar() ? riBuyuk(lootKind(x)) : ri(lootKind(x))}${gName(x)}</i>`).join('')}</span></div>`).join('')}</div>`; // B3: ödül başına mevcut kaynak simgesi
   // Haftalık tam sandık hakkı (shared/nobet.js weeklyChests): tavandan sonra sandık yalnız akçe verir
   const hak = D.weekMax ? `<p class="mut nb-foot nb-hak">Tam sandık (Köz, Yakut, taş, mühür) haftada en çok ${D.weekMax} kez alınır; sonraki zaferlerde sandıktan yalnız akçe çıkar. Bu hafta kalan hak: ${D.weekLeft}/${D.weekMax}</p>` : '';
-  const info = `${chests}<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p>${hak}`;
-  if (desk) return watchDesk(D, `<p class="watch-quote">${quote}</p>${rules}${info}`);
-  return `<div class="nb">${intro()}${body}${parties}${rules}${top}${info}</div>`;
+  const outcome = `<p class="mut nb-foot">Kazanmak için ayakta kalan bütün partilerin payı bitmeli ve Lav Yürek kesilmeli. Bir parti, üyeleri toplam ${NOBET.partyFail} savaş kaybedince düşer. Sandık ayakta kalan partilere verilir: parti hasarında üst yarı Mavi, alt yarı Yeşil.</p>${hak}`;
+  if (desk) return watchDesk(D, `<p class="watch-quote">${quote}</p>${rules}${outcome}`, chests + outcome);
+  return `<div class="nb">${intro()}${body}${parties}${rules}${top}${chests}${outcome}</div>`;
 }
 
 // V15-02 (G2): sandık ödüllerinde büyük ödül simgesi (V15 açık ve kit inmişse; Tav Közü / Mühür Taşı riBuyuk kod simgesiyle aynı boyda)
@@ -111,7 +117,7 @@ ACT.nobet = () => { v15Yukle('pve');
       if (left <= 0) {
         const action = document.querySelector('#page .watch-foot button');
         if (action) action.disabled = true;
-        if (w.watchDetails) { w.watchDetails = false; next = t; }
+        w.watchDetails = false; next = t;
       }
     }
     if (w.watchDetails || t < next || (w.data && !w.data.br)) return;
