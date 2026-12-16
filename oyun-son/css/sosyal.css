@@ -517,3 +517,29 @@
   }
  }
 }
+
+@layer korant {
+ html.r4-kit #game #win.full #page .friends-room .fr-empty .fr-find {
+  min-height:44px;padding:.4em 1.6em;margin:.35em auto 0;display:block;
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat;
+  color:#ffe1a2;font-weight:700;text-shadow:0 1px 2px #100700
+ }
+ @media (max-height:430px) {
+  html.r4-kit #game #win.full #page .friends-room .fr-empty {margin-block:0;padding:.4em!important}
+  html.r4-kit #game #win.full #page .friends-room .fr-empty p {margin:.15em 0}
+ }
+}
+@layer korant {
+ @media (max-height:365px) and (orientation:landscape) {
+  html.r4-kit #game #win.full #page .friends-room .fr-empty.k-card {
+   display:grid!important;grid-template-columns:16% 1fr;align-items:center;
+   padding:12px 6% 12px 4%!important;row-gap:3px;min-height:0!important
+  }
+  html.r4-kit #game #win.full #page .friends-room .fr-empty.k-card::before {
+   grid-row:1/4;height:60px;margin:0
+  }
+  html.r4-kit #game #win.full #page .friends-room .fr-empty.k-card > :is(b,p,.fr-find) {
+   grid-column:2;margin-block:0!important
+  }
+ }
+}

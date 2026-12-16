@@ -326,7 +326,7 @@ function friendsHtml(D, tab) {
       <button class="btn sm" aria-label="${esc(x.name)} · Mesaj" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button>
       <button class="btn sm" aria-label="${esc(x.name)} · Profil" data-a="pcard" data-id="${esc(x.id)}">Profil</button>
       <button class="btn sm" aria-label="${esc(x.name)} · Arkadaşlıktan çıkar" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
-      || '<div class="fr-empty k-card"><i class="fr-med" aria-hidden="true"></i><b>Henüz arkadaşın yok.</b><p>Sohbette, sıralamada ya da Taş Yemini\'nde bir oyuncunun adına dokun; açılan karttan “Arkadaş ekle” seç.</p></div>'}`;
+      || '<div class="fr-empty k-card"><i class="fr-med" aria-hidden="true"></i><b>Henüz arkadaşın yok.</b><p>Bir oyuncunun profilini açıp “Arkadaş ekle”ye dokun.</p><button class="btn fr-find" data-a="rank" data-back="friends">Oyuncu sıralamasını aç</button></div>'}`;
 }
 let FR = null;
 // P25-b: sekme simgesi (kabartmalı altın; p25-b-png.js anahtarı)

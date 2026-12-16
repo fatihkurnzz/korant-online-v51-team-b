@@ -333,7 +333,7 @@ function rankRows(list, players) {
     </button>`;
   }).join('');
 }
-ACT.rank = d => openWin({ title: 'Sıralama', tab: d?.tab || 'players', tabs: [{ id: 'players', label: 'Oyuncular', small: 'Meydan puanı' }, { id: 'clans', label: 'Klanlar', small: 'Klan gücü' }, { id: 'race', label: 'Irk Üstünlüğü', small: 'Haftalık sefer' }],
+ACT.rank = d => openWin({ title: 'Sıralama', back: d?.back === 'friends' ? 'friends' : null, tab: d?.tab || 'players', tabs: [{ id: 'players', label: 'Oyuncular', small: 'Meydan puanı' }, { id: 'clans', label: 'Klanlar', small: 'Klan gücü' }, { id: 'race', label: 'Irk Üstünlüğü', small: 'Haftalık sefer' }],
   load: async t => {
     if (t === 'race') return run('war.view');
     const kind = t === 'players' ? 'p' : 'c', r = await (R.per === 'now' ? run(kind === 'p' ? 'rank.top' : 'clan.top', { fac: R.fac }) : run('rank.period', { kind, per: R.per, fac: R.fac }));
