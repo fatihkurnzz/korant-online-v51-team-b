@@ -17,7 +17,7 @@
   margin:1.2vmin auto 3vmin;width:76%!important;padding:1.5vmin 1.2%;
   font:500 var(--type)/1.2 "Source Serif 4",Georgia,serif;color:#f0deba;
   border:2px solid #8a7048;box-shadow:inset 0 0 0 3px #100e0d,inset 0 0 0 4px #ad8b526e,0 0 25px #000;
-  background:linear-gradient(#211b18fa,#12100ffb)
+  background:var(--a-ui_halk_panel_center_tile_512) center/cover
  }
  #game #win.full #page .trade-house:has(.pz-tablo) {
   display:grid;grid-template: auto auto minmax(0,1fr) / minmax(0,1fr);gap:var(--s);overflow:hidden
@@ -56,7 +56,7 @@
  #game #win #page .trade-house :is(.pz-liste,.pz-secili) {
   display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;overflow:hidden!important;
   border:1px solid #755c3b!important;border-radius:3px!important;padding:var(--s)!important;margin:0!important;gap:var(--s)!important;
-  background:linear-gradient(#281f18,#191411)!important;color:#e5d7c6!important
+  background:var(--a-ui_halk_panel_center_tile_512) center/360px!important;color:#e5d7c6!important
  }
  #game #win #page .trade-house #pzlist.pz-tbody {
   display:grid!important;grid-template-rows:repeat(var(--pz-per,4),minmax(0,1fr))!important;
@@ -68,7 +68,7 @@
  }
  #game #win #page .trade-house .pz-tr {
   width:100%!important;height:auto!important;max-height:none!important;overflow:hidden!important;
-  background:linear-gradient(115deg,#342820,#161413)!important;border:1px solid #574332!important;border-radius:4px!important
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;border:1px solid #574332!important;border-radius:4px!important
  }
  #game #win #page .trade-house .pz-tr.on {
   background:linear-gradient(110deg,#603c16,#37200d)!important;border-color:#ffd88a!important;box-shadow:inset 0 0 6px #cd87375e!important
@@ -169,7 +169,7 @@
   background-image:var(--r-buton_kusan_altin_v9_9slice)!important;color:#ffedbe!important
  }
  html.r4-kit #game #win #page .trade-house .pz-tr[aria-pressed=true] {
-  background:linear-gradient(105deg,#714824,#422612 60%,#301b10)!important;
+  background:linear-gradient(105deg,#a9651a66,#60391944),var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
   box-shadow:inset 0 0 0 2px #361604,inset 0 0 12px #ffb348a1!important;
   border-color:#ffd88a!important
  }
@@ -179,12 +179,30 @@
   border:none!important;padding-inline:.75em!important
  }
  html.r4-kit #game #win #page .trade-house [data-a=marketBuy]:disabled {
-  background-image:var(--r-buton_devre_disi_v12_9slice)!important;color:#ddd1bd!important
+  background-image:var(--r-buton_devre_disi_v12_9slice)!important;color:#ddd1bd!important;
+  white-space:normal!important;line-height:1.05!important;padding-inline:.32em!important;overflow-wrap:anywhere
  }
  #game #win #page .trade-house .pz-empty {grid-row:1/-1;margin:auto;text-align:center}
  #game #win #page .trade-house .pz-empty button {display:block;margin:.45em auto 0}
  #game #win #page .trade-house :focus-visible {outline:2px solid #ffe2a2!important;outline-offset:-3px}
  @media(max-height:460px) {
   html.r4-kit #game #win #page .trade-house #pzlist .pz-empty::before {display:none}
+ }
+}
+
+@layer korant {
+ html #game #win #page .trade-house .pz-secili .pz-sbody {
+  touch-action:pan-y;overscroll-behavior:contain;scrollbar-color:#ceab69 #151318
+ }
+ html #game #win #page .trade-house .pz-secili .pz-stx {
+  font-size:max(11px,.95em)!important;padding:.35em 0!important;color:#e3c995!important
+ }
+ @media (max-height:440px),(max-width:680px) {
+  html #game #win #page .trade-house .pz-secili .pz-sh>.ico {
+   width:36px!important;height:36px!important;min-width:36px!important
+  }
+  html #game #win #page .trade-house .pz-secili .pz-sh .grow {min-width:0!important;overflow-wrap:anywhere}
+  html #game #win #page .trade-house .pz-secili .pz-sh .gn {font-size:12px!important}
+  html #game #win #page .trade-house .pz-secili .pz-sal {padding-top:4px!important}
  }
 }

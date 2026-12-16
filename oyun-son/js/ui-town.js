@@ -221,7 +221,7 @@ ACT.tuccarSub = k => { if (tutorialBuy()) return ACT.tuccar(); if (k === 'weapon
 ACT.marketKindOpen = k => { MV.kind = k; MV.sub = 'buy'; ACT.market({}); };
 ACT.marketSub = d => { MV.sub = d.k; const w = cur(); w.data = null; redraw(); reload(); };
 ACT.pzClear = () => {
-  Object.assign(MV, { kind: 'all', rar: 'all', cls: 'all', q: '', pg: 0, bsel: null });
+  Object.assign(MV, { kind: 'all', rar: 'all', cls: 'all', sort: 'new', q: '', pg: 0, bsel: null });
   redraw();
 };
 ACT.marketKind = d => { MV.kind = d.k; MV.pg = 0; redraw(); };
@@ -242,7 +242,35 @@ ACT.pzSet = d => { const el = $('#mprice'); if (el) { el.value = d.v; el.dispatc
 ACT.marketSell = async () => { const el = $('#mprice'), price = Math.floor(+el.value.replace(/\D/g, '')), mn = +el.dataset.min, mx = +el.dataset.max;
   if (!(price >= mn && price <= mx)) { el.value = Math.min(mx, Math.max(mn, price || mn)); el.dispatchEvent(new Event('input', { bubbles: true })); return toast(`Fiyat ${fmt(mn)} – ${fmt(mx)} akçe bandında olmalı.`); }
   const r = await run('market.sell', { id: MV.sel, price }); if (r) { MV.sel = null; toast(`İlan açıldı (ücret ${r.fee} akçe).`); redraw(); } };
-ACT.marketBuy = async d => { const r = await run('market.buy', { id: d.id }); if (r) toast(`${itemName(r.item)} satın alındı.`); reload(); };
+function buyBlock(l) {
+  if (l.mine) return 'Kendi ilanın';
+  if (!Number.isFinite(l.price) || l.exp <= now()) return 'İlan kapalı';
+  if (S.items.length >= BAG_LIMIT) return 'Çanta dolu';
+  if (used('tx') >= MARKET.dailyTx) return 'Günlük sınır';
+  return S.akce < l.price ? 'Akçe yetersiz' : '';
+}
+ACT.marketBuy = d => {
+  const view = cur(), offer = view?.data?.listings?.find(l => String(l.id) === d.id);
+  if (!offer || view.buying) return;
+  const reason = buyBlock(offer);
+  if (reason) { toast(reason); return reload(); }
+  const price = offer.price;
+  confirmBox('Pazar · Satın al', `<b>${esc(itemName(offer.item))}</b><br>Satıcı · ${esc(offer.name)}<br>
+    Fiyat · ${fmt(price)} akçe<br>Kalan bakiye · ${fmt(S.akce - price)} akçe`, async () => {
+    if (cur() !== view || view.buying) return;
+    const current = view.data?.listings?.find(l => l.id === offer.id);
+    if (!current || current.price !== price || buyBlock(current)) {
+      toast('İlanı ve bakiyeni yeniden kontrol et.');
+      return reload();
+    }
+    view.buying = true;
+    try {
+      const r = await run('market.buy', { id: offer.id });
+      if (r) toast(`${itemName(r.item)} satın alındı.`);
+      if (cur() === view) await reload();
+    } finally { view.buying = false; }
+  }, 'Satın al');
+};
 ACT.marketCancel = async d => { if (await run('market.cancel', { id: d.id })) reload(); };
 // Fiyat kutusu bandın dışına çıkamaz: odak kaybında en yakın sınıra çekilir (sunucu ayrıca doğrular: guard.js priceBounds)
 document.addEventListener('change', e => { const el = e.target; if (el?.id !== 'mprice' || !el.dataset.max) return; const v = Math.floor(+el.value.replace(/\D/g, '')), mn = +el.dataset.min, mx = +el.dataset.max; const c = Math.min(mx, Math.max(mn, v || mn)); if (c !== v) { el.value = c; el.dispatchEvent(new Event('input', { bubbles: true })); toast(`Fiyat bandı: ${fmt(mn)} – ${fmt(mx)} akçe.`); } });
@@ -278,11 +306,11 @@ function pzStatRows(it) {
 }
 function pzSecili(l) {
   if (!l) return '<aside class="pz-secili nil"><h3>Seçili Eşya</h3><p class="mut">Bir ilana dokun: eşyanın bilgileri burada açılır.</p></aside>';
-  const it = l.item, B = itemBase(it.b), g = gradeOf(it.b, it.g), ok = !l.mine && S.akce >= l.price;
-  return `<aside class="pz-secili g${g}"><h3>Seçili Eşya</h3><div class="pz-sbody"><div class="pz-sh">${ico(it, 'lg')}<div class="grow"><span class="gn g${g}">${esc(itemName(it))}</span><span class="pz-srar">${rarTag(g)} <span class="mut">Sv. ${B.req}</span></span></div></div>
+  const it = l.item, B = itemBase(it.b), g = gradeOf(it.b, it.g), reason = buyBlock(l);
+  return `<aside class="pz-secili g${g}"><h3>Seçili Eşya</h3><div class="pz-sbody" tabindex="0" role="region" aria-label="İlan ayrıntıları"><div class="pz-sh">${ico(it, 'lg')}<div class="grow"><span class="gn g${g}">${esc(itemName(it))}</span><span class="pz-srar">${rarTag(g)} <span class="mut">Sv. ${B.req}</span></span></div></div>
     <div class="pz-ss">${pzStatRows(it)}</div>${subCount(it) ? subSection(it) : ''}${B.set || it.r ? `<div class="pz-bd">${B.set ? `<span class="pz-b pz-st">Set: ${esc(B.set)}</span>` : ''}${it.r ? '<span class="pz-b pz-rf">Su verilmiş</span>' : ''}</div>` : ''}
-    <p class="pz-ssat">Satıcı: <b>${esc(l.name)}${l.mine ? ' (sen)' : ''}</b> · <span class="mut">Kalan: ${clockText(l.exp - now())}</span></p></div>
-    <div class="pz-sal"><b class="price">${ri('akce')} ${Number.isFinite(l.price) ? fmt(l.price) : '—'} <small>Akçe</small></b><button class="btn green" data-a="marketBuy" data-id="${l.id}" ${ok ? '' : 'disabled'}>Satın al</button></div><p class="pz-stx mut">Bugünkü işlem ${used('tx')}/${MARKET.dailyTx}</p></aside>`;
+    <p class="pz-ssat">Satıcı: <b>${esc(l.name)}${l.mine ? ' (sen)' : ''}</b> · <span class="mut">Kalan: ${clockText(l.exp - now())}</span></p><p class="pz-stx mut">Bugünkü işlem ${used('tx')}/${MARKET.dailyTx}</p></div>
+    <div class="pz-sal"><b class="price">${ri('akce')} ${Number.isFinite(l.price) ? fmt(l.price) : '—'} <small>Akçe</small></b><button class="btn green" data-a="marketBuy" data-id="${esc(String(l.id))}" ${reason ? 'disabled' : ''}>${reason || 'Satın al'}</button></div></aside>`;
 }
 function pzTablo(all) {
   const rows = pzRows(all), per = pzPer(), pn = Math.max(1, Math.ceil(rows.length / per)); MV.pg = Math.min(MV.pg, pn - 1);
@@ -296,7 +324,7 @@ function pzTablo(all) {
 }
 // Seçili Eşya gövdesi taşıyorsa altta kaydırma işareti (sona inince kalkar)
 // B3 T9: Seçili Eşya gövdesi taşıyorsa sığan son TAM satırın altında kesilir (yarım stat satırı ve ▾ ile çakışma kalmaz; Çanta ivFit ile aynı yol)
-const PZ_SATIR = '.pz-sh, .pz-sr, .sbx > :not(h4), .pz-bd, .pz-ssat'; // kutu başlığı tek başına son satır olmaz
+const PZ_SATIR = '.pz-sh, .pz-sr, .sbx > :not(h4), .pz-bd, .pz-ssat, .pz-stx'; // kutu başlığı tek başına son satır olmaz
 function pzFit() {
   const b = document.querySelector('#win .pz-sbody'); if (!b) return;
   if (b.classList.contains('pzfit')) { b.classList.remove('pzfit'); b.style.removeProperty('height'); }
@@ -350,8 +378,8 @@ function pazarPage() {
   }
   if (!D) return subs + loading;
   if (MV.sub === 'mine') return `${subs}<div class="hint">Yuva: ${D.used}/${D.slots}. Süresi dolan eşya çantana döner; satılanların akçesi <b>Posta</b>'ya düşer.</div>${D.listings.length ? `<div class="pz-grid">${D.listings.map(l => `<div class="pz-card g${gradeOf(l.item.b, l.item.g)}"><div class="pz-top">${ico(l.item, 'lg')}<div class="pz-nm">${itemLine(l.item)}</div></div><div class="pz-bd">${pzBadges(l.item)}</div><div class="pz-bot"><span class="mut">Kalan: ${clockText(l.exp - now())}</span><b class="price">${ri('akce')} ${fmt(l.price)}</b><button class="btn sm" data-a="marketCancel" data-id="${l.id}">Geri çek</button></div></div>`).join('')}</div>` : '<div class="pz-empty" role="status">Açık ilanın yok. <button class="btn" data-a="marketSub" data-k="sell">İlan aç</button></div>'}`;
-  const KIND = [['all', 'Tümü', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel']], RAR = [['all', 'Her nadirlik'], ['0', 'Standart'], ['1', 'Nadir'], ['2', 'Eşsiz']], T = pzTablo(D.listings);
-  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSel(MV.kind, KIND, 'marketKind', 'Eşya türü')}${pzSel(MV.rar, RAR, 'marketRar', 'Nadirlik')}${pzSel(MV.cls, [['all', 'Her sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls', 'Sınıf')}<div class="pz-sayfa" id="pzsayfa" aria-label="Sayfa">${T.pager}</div>
+  const KIND = [['all', 'Tümü', 'bag'], ['weapon', 'Silah', 'atk'], ['armor', 'Zırh', 'armor'], ['jewel', 'Takı', 'jewel']], RAR = [['all', 'Nadirlik'], ['0', 'Standart'], ['1', 'Nadir'], ['2', 'Eşsiz']], T = pzTablo(D.listings);
+  return `${subs}<div class="pz-filters">${pzSub(MV.kind, KIND, 'marketKind')}${pzSel(MV.kind, KIND, 'marketKind', 'Eşya türü')}${pzSel(MV.rar, RAR, 'marketRar', 'Nadirlik')}${pzSel(MV.cls, [['all', 'Sınıf'], ...CLASS_KEYS.map(c => [c, CLASSES[c].name])], 'marketCls', 'Sınıf')}<div class="pz-sayfa" id="pzsayfa" aria-label="Sayfa">${T.pager}</div>
     <div class="pz-find"><input type="search" id="pzq" aria-label="Eşya ara" placeholder="Eşya ara…" value="${esc(MV.q)}" autocomplete="off">${pzSel(MV.sort, [['new', 'Yeni'], ['lo', 'Fiyat ↑'], ['hi', 'Fiyat ↓']], 'marketSort', 'Sıralama')}</div></div>
     <div id="pztablo" class="pz-tablo">${T.html}</div>`;
 }
@@ -493,7 +521,7 @@ function stallPage(SH, C) {
   let details = '';
   if (choice) {
     const {item, left, mine} = choice, base = itemBase(item.b);
-    const reason = mine ? 'Kendi ilanın' : !left ? 'Stok tükendi' : !Number.isFinite(choice.price) ? 'Satışa kapalı' : S.akce < choice.price ? 'Akçe yetersiz' : '';
+    const reason = jewels ? buyBlock(choice) : mine ? 'Kendi ilanın' : !left ? 'Stok tükendi' : !Number.isFinite(choice.price) ? 'Satışa kapalı' : S.akce < choice.price ? 'Akçe yetersiz' : '';
     const action = jewels ? 'marketBuy' : tutorialBuy() && CLASSES[choice.id] ? 'npcBuy' : 'tcBuy';
     const tags = jewels ? pzBadges(item) : [base.cls?.map(c => CLASSES[c].name).join(' · '),base.set,'Stok ' + left].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
     details = `<div class="stall-description"><span class="stall-art">${ico(item,'lg')}</span>
