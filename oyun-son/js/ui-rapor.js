@@ -142,7 +142,7 @@ ACT.repBack = () => {
 const RV = { doc: null, sub: 'mine' };
 const ago = at => { const m = Math.max(0, Math.floor((now() - at) / 60000)); return m < 1 ? 'az önce' : m < 60 ? `${m} dk önce` : m < 1440 ? `${Math.floor(m / 60)} sa önce` : `${Math.floor(m / 1440)} gün önce`; };
 // Eski giriş noktası (profil, bildirim): Posta penceresinin Raporlar sekmesine açılır
-ACT.reports = d => ACT.mail({ tab: 'rep', sub: d?.tab === 'def' ? 'def' : 'mine' });
+ACT.reports = d => ACT.mail({ tab: 'rep', back: d?.back, sub: d?.tab === 'def' ? 'def' : 'mine' });
 ACT.repOpen = async d => { const r = await run('report.get', { id: d.id }); if (r) { RV.doc = r; redraw(); const pg = document.querySelector('#page'); if (pg) pg.scrollTop = 0; } };
 ACT.repList = () => { RV.doc = null; redraw(); };
 ACT.repSub = d => { RV.sub = d.k === 'def' ? 'def' : 'mine'; RV.doc = null; redraw(); };

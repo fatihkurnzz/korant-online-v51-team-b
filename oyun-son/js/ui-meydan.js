@@ -11,7 +11,7 @@ import { leagueIndex, ARENA_PTS, RACE_DAY } from '../shared/pvp.js';
 import { partyUnits, partyPower, power } from '../shared/hero.js';
 import { partyIds } from '../shared/roster.js';
 import { RULES } from '../shared/rules.js';
-import { svg, ri, riBuyuk } from './icons.js';
+import { ri, riBuyuk } from './icons.js';
 import { seasonHead, oppTags } from './ui-pvp.js';
 
 async function loadMeydan(tab) {
@@ -64,7 +64,7 @@ ACT.meydan = d => {
 
 // ---------- Savaş ----------
 function leagueCrest(l) {
-  return `<div class="mz-crest l${l}" style="--lc:${LG_COL[l]}"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v24c0 18-12 28-28 34C16 64 4 54 4 36V12z" fill="var(--lc)" stroke="#1a0f06" stroke-width="3"/><path d="M32 10 52 17v19c0 13-8 21-20 26-12-5-20-13-20-26V17z" fill="#0004"/><g fill="#fff8">${svg('crown').replace(/<\/?svg[^>]*>/g, '')}</g></svg><b>${LEAGUES[l].name}</b></div>`;
+  return `<div class="mz-crest l${l}" style="--lc:${LG_COL[l]}"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v24c0 18-12 28-28 34C16 64 4 54 4 36V12z" fill="var(--lc)" stroke="#1a0f06" stroke-width="3"/><path d="M32 10 52 17v19c0 13-8 21-20 26-12-5-20-13-20-26V17z" fill="#0004"/><path d="m16 25 9 7 7-13 7 13 9-7-4 17H20zM21 45h22v4H21z" fill="#ffe6a9" stroke="#492815" stroke-width="1.4"/><path d="m32 30 3 5-3 4-3-4z" fill="#743022"/></svg><b>${LEAGUES[l].name}</b></div>`;
 }
 hooks.arenaLive = () => {
   const h = hourOf(now()), liveOpen = h === 13 || h === 21 || DEV;
@@ -142,8 +142,12 @@ function feudPage() {
       <div class="grow"><b>${tName(f.name, f.ti, f.rk)}</b><small>${f.src === 'def' ? 'Savunmanı düşürdü' : 'Seni meydanda yendi'}${f.n > 1 ? ` · ${f.n} kez` : ''} · ${ago(f.at)}${f.lvl ? ` · Sv. ${f.lvl}` : ''}${f.rating != null ? ` · ${f.rating} puan` : ''}</small></div>
       ${f.ok ? '<span class="chip yw">Öç alındı</span>' : ''}
       <button class="arena-btn" data-a="feudGo" data-id="${esc(f.id)}" ${!f.gone && left > 0 && !cur().pending ? '' : 'disabled'}>${f.gone ? 'Kaydı yok' : 'Rövanş'}</button></div>`).join('');
-  return `<div class="revenge-head">${ri('sword')}<div><b>Kan Davası</b><small>${D.feud.length ? 'Son ' + D.feud.length + ' rakip. ' : ''}Rövanş bir meydan hakkı harcar; yenersen öç alınmış sayılır.</small></div><b class="mz-tkn">${left} hak</b></div>
-    <div class="revenge-list">${rows || '<p class="mut" style="text-align:center;padding:18px">Henüz kimse seni yenmedi. Meydan’da kaybettiğin ya da savunmanı düşüren rakipler burada birikir.</p>'}</div>`;
+  return `<div class="revenge-head">${ri('sword')}<div><b>Kan Davası</b><small>${D.feud.length ? 'Son ' + D.feud.length + ' rakip. ' : ''}Her rövanş bir Meydan hakkı kullanır.</small></div><b class="mz-tkn">${left} hak</b></div>
+    <div class="revenge-list">${rows || `<div class="revenge-empty">
+      ${leagueCrest(leagueIndex(S.arena.rating))}
+      <div><h3>Rövanş bekleyen rakip yok</h3><p>Seni Meydan’da yenen veya savunmanı aşan oyuncular burada görünür.</p></div>
+      <button class="arena-btn" data-a="tab" data-id="fight">Rakip seç</button>
+    </div>`}</div>`;
 }
 ACT.feudGo = d => meydanAction('feud', 'feud.revenge', { id: d.id }, () => ACT.arenaVs({ i: 0 }));
 
@@ -162,8 +166,8 @@ function defPage() {
         ${stat('Can', u.maxHp)}${stat('Saldırı', u.atk)}${stat('Büyü', u.mag)}${stat('Savunma', u.def)}
         </section></div>`;
     }).join('')}
-    <div class="guard-actions"><button class="arena-btn" data-a="party" data-back="mzBackDef">Karakteri düzenle</button>
-    <button class="arena-btn" data-a="reports" data-tab="def">Savunma kayıtları</button></div>
+    <div class="guard-actions"><button class="arena-btn" data-a="party" data-tab="eq" data-back="mzBackDef">Karakteri düzenle</button>
+    <button class="arena-btn" data-a="reports" data-tab="def" data-back="mzBackDef">Savunma kayıtları</button></div>
     <p class="guard-tip">Hız ve direnç, teke tek mücadelede avantaj sağlar.</p>`;
 }
 ACT.mzBackDef = () => ACT.meydan({ tab: 'def' });

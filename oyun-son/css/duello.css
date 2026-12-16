@@ -165,3 +165,19 @@
   #game #win .season-archive .arena-btn {grid-column:1/-1;justify-self:center}
  }
 }
+
+@layer korant {
+ #game #win.full[data-scr=duello] .revenge-head .mz-tkn {margin-inline-start:auto;white-space:nowrap}
+ #game #win.full[data-scr=duello] .revenge-empty {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1em;
+  background:var(--tone);border:1px solid var(--alloy);box-shadow:inset 0 0 0 2px #120d09,inset 0 0 2em #0009;
+  text-align:center;padding:1.6em 1.2em;color:#f2e0c6
+ }
+ #game #win.full[data-scr=duello] .revenge-empty .mz-crest {width:5em;position:relative}
+ #game #win.full[data-scr=duello] .revenge-empty p {margin:0}
+ #game #win.full[data-scr=duello] .revenge-empty .arena-btn {min-width:8em}
+ @media (max-width:680px) {
+  #game #win.full[data-scr=duello] .revenge-empty {gap:.6em;padding:.85em;grid-template-columns:auto minmax(0,1fr)}
+  #game #win.full[data-scr=duello] .revenge-empty .arena-btn {grid-column:1/-1;justify-self:center}
+ }
+}
