@@ -82,7 +82,7 @@
  #game #win .honours .racevs [data-side=ocak] {--tint:linear-gradient(115deg,#b7362230,transparent 72%)}
  #game #win .honours .racevs [data-side=sancak] {--tint:linear-gradient(115deg,#2569c230,transparent 72%)}
  #game #win .honours .racevs .race[data-side]>* {grid-column:2;min-width:0}
- #game #win .honours .racevs .race[data-side] h3 {grid-row:2}
+ #game #win .honours .racevs .race[data-side] h3 {grid-row:2;line-height:1.38!important}
  #game #win .honours .racevs .race[data-side]>b {grid-row:3}
  #game #win .honours .racevs .race[data-side]>small {grid-row:4}
  #game #win .honours .racevs .race[data-side] .race-banner {
@@ -94,7 +94,7 @@
   grid-column:1/-1;margin-top:.3em!important;background:#14151c var(--r-liste_satiri_v10_9slice) center/116% 150% no-repeat!important
  }
  #game #win .honours .racevs .race[data-side]>b {
-  font:700 clamp(19px,calc(var(--lh)*.047),50px)/1 "Source Serif 4",Georgia,serif!important;
+  font:700 clamp(19px,calc(var(--lh)*.047),50px)/1.38 "Source Serif 4",Georgia,serif!important;
   color:#ffe8b5!important;font-variant-numeric:tabular-nums!important
  }
  #game #win .honours .racevs .race[data-side].lead {box-shadow:inset 0 0 0 2px #cb9c59,inset 0 0 1.2em #cc8d3030!important}

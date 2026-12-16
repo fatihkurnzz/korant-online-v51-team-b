@@ -665,7 +665,7 @@
   background:var(--r-nb4_ogretici_iz) center/contain no-repeat
  }
  html.r4-astra #tut .tdone .tfinish-head small {font-size:.95em;letter-spacing:.07em}
- html.r4-astra #tut .tdone .tfinish-head h2 {font:700 1.42em/1.16 var(--ko-font,Georgia,serif)!important;text-transform:uppercase;letter-spacing:.02em!important;margin:0!important;padding:0!important;height:auto!important;text-align:left!important}
+ html.r4-astra #tut .tdone .tfinish-head h2 {font:700 1.42em/1.36 var(--ko-font,Georgia,serif)!important;text-transform:uppercase;letter-spacing:.02em!important;margin:0!important;padding:0!important;height:auto!important;text-align:left!important}
  html.r4-astra #tut .tcard.tdone .tin {
   flex:1 1 auto;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);
   min-height:0;max-height:none!important;overflow:auto!important;padding:0!important;font:inherit!important;text-align:left
