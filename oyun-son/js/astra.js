@@ -15,8 +15,8 @@ function stilPaketi(paket, onek) {
     window.addEventListener('dd-r4-geri', () => { el.remove(); stil = null; }, {once:true});
   };
 }
-// NB6 ve Vahran aynı isteğe bağlı pakette. Eski anahtarlar da kullanılabilir.
-const rotaStili = stilPaketi('vahran', 'rota');
+// Savaş menüsü yalnızca NB6 görsellerini ister.
+const rotaStili = stilPaketi('nb6', 'rota');
 export async function gecitYukle() {
   const html = document.documentElement;
   if (html.classList.contains('nb6-ready')) return;

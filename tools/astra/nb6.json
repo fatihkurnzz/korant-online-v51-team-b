@@ -1,43 +1,43 @@
 {
   "vahran:nb6_s01": {
     "file": "S01_Savas.webp",
-    "offset": 668314,
+    "offset": 0,
     "size": 781292,
     "sha256": "f68845d9764e982a3a2a1ba8c17daf7a5099a1fa49ceb0a5176257b8aeee26ba"
   },
   "vahran:nb6_s02": {
     "file": "S02_Sefer.webp",
-    "offset": 1449606,
+    "offset": 781292,
     "size": 662786,
     "sha256": "900582ad1cc3b001b7407658673cc14dd0145329d620f4b9420dd034bac3b83b"
   },
   "vahran:nb6_s03": {
     "file": "S03_Zindan.webp",
-    "offset": 2112392,
+    "offset": 1444078,
     "size": 753388,
     "sha256": "0a16f4bcb6a4a8b40004caa7ef3986a3d52ceae9f0ebf1e2f9b3ec879419162d"
   },
   "vahran:nb6_s04": {
     "file": "S04_Meydan.webp",
-    "offset": 2865780,
+    "offset": 2197466,
     "size": 883654,
     "sha256": "c104815e9cb1bba52b52caab62db7c11bfb8a13b712bdec1f81f39246bfd73ce"
   },
   "vahran:nb6_k01": {
     "file": "K01_Sefer.webp",
-    "offset": 3749434,
+    "offset": 3081120,
     "size": 357108,
     "sha256": "c68ffafc308b51104fbf227707140918b234864ea894d3096ad73c911df0ebe2"
   },
   "vahran:nb6_k02": {
     "file": "K02_Zindan.webp",
-    "offset": 4106542,
+    "offset": 3438228,
     "size": 372274,
     "sha256": "d5d7c10233c88e6587620b4a464c558796dec51b9f1370b96a3ac42a327e634b"
   },
   "vahran:nb6_k03": {
     "file": "K03_Meydan.webp",
-    "offset": 4478816,
+    "offset": 3810502,
     "size": 398140,
     "sha256": "cad5304c8df53626b4f1768eb56dac4d3b3bf5a6ff27a211384a8cb121acad7f"
   }

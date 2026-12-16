@@ -250,7 +250,7 @@ def ek_paketler():
         yield ad, oku(ad + '-dizin')
     for ad in ('destan', 'sunum'):
         yield from oku(ad + '-dizin').items()
-    for ad in ('vahran', 'sonuc'):
+    for ad in ('vahran', 'nb6', 'sonuc'):
         yield ad, oku('rev04', 'const ' + ad + ' = ')
     kit = oku('kit-dizin')
     yield 'kit', {'h': kit['h'], 'n': sum(x[2] for x in kit['parts'])}
@@ -292,6 +292,15 @@ def denetle(hazir=None):
             dosya = OYUN / yol
             if not dosya.is_file() or dosya.stat().st_size != kayit['n'] or sha(dosya.read_bytes()) != kayit['h']:
                 hata.append(f'ek paket eksik veya karması/boyu uyuşmuyor: {ad}')
+            elif ad == 'nb6':
+                kaynak = json.loads((DEPO / 'tools/astra/nb6.json').read_text('utf8'))
+                veri = dosya.read_bytes()
+                if sorted(kayit['v']) != sorted([k, x['offset'], x['size']] for k, x in kaynak.items()):
+                    hata.append('NB6 parça dizini uyuşmuyor')
+                for k, x in kaynak.items():
+                    o = x['offset']
+                    if sha(veri[o:o + x['size']]) != x['sha256']:
+                        hata.append(f'NB6 görsel karması uyuşmuyor: {k}')
     for f in paket_yollari:
         if f.stem not in bilinen:
             hata.append(f'manifestte olmayan paket: {f.name}')

@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "f344d58218645599872c175444a19da827fb91b3d0ec5fbcdb04e84dcf15e03b",
+ "kaynak_karmasi": "9f377071db65458cb89162a42d33aa31b4bbdb0d09791b11c375b561cd01f111",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -523,13 +523,13 @@
   "css/pk-stil-c58191b8d6.css": "c58191b8d6174e7bdb3831e4b825207927d0b013214393f86daf7b1ba2b1afb0",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
-  "js/pk-giris-a4a5fb3674.js": "a4a5fb36740722a7e5b97be66136493b6d90a1e33976829cbacd65c09f754ab0",
-  "js/pk-oyun-f3a45b1a8e.js": "f3a45b1a8ecc45cb1f3dc65fafa5174d062925468815eb1bda90c8c4f14f2f79",
-  "index.html": "0b0290699b11fd053ba7c7d1acbc584ff8167102aa5bda9fc5136b48af9a7ad2"
+  "js/pk-giris-ccd236c6b7.js": "ccd236c6b7cb5b73fe03bda2324b6895c73ac7f611164dd64daa3634917f4620",
+  "js/pk-oyun-e6f9034790.js": "e6f9034790e70d256e66886f1fafa10db84ba76d648f079930dc6d090dd89124",
+  "index.html": "25167a3ea07378c741a9dcff96eb229b2f6723619869370355ba4d0f4b6652bb"
  },
  "paketler": {
-  "giris": "js/pk-giris-a4a5fb3674.js",
-  "oyun": "js/pk-oyun-f3a45b1a8e.js",
+  "giris": "js/pk-giris-ccd236c6b7.js",
+  "oyun": "js/pk-oyun-e6f9034790.js",
   "stil": "css/pk-stil-c58191b8d6.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -572,7 +572,7 @@
   }
  },
  "paket_girdileri": {
-  "js/pk-giris-a4a5fb3674.js": [
+  "js/pk-giris-ccd236c6b7.js": [
    "js/ahir-dizin.js",
    "js/astra-dizin.js",
    "js/astra.js",
@@ -593,7 +593,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-f3a45b1a8e.js": [
+  "js/pk-oyun-e6f9034790.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",

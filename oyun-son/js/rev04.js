@@ -16,11 +16,13 @@ import { ASTRA } from './astra-dizin.js';
 const yeni = new Set(ASTRA.v.map(([k])=>k));
 for (const d of Object.values(R4.p)) d.v = d.v.filter(([k])=>!yeni.has(k));
 R4.p.astra = ASTRA;
-// NB6 · Savaş girişleri ve mekânlar. R027 · Sahnede büyük gösterilen Yashka ve izci için kırpılmamış REV04 kaynakları.
-const vahran = {"u": "img/r4/vahran.bin?v=0a628a4925", "n": 4876956, "h": "0a628a4925567ffde524b8022ba10dd6c9ba1a09770825ac62d2c9c09811dba9", "v": [["vahran:vadi", 0, 509666], ["vahran:yashka", 509666, 80180], ["vahran:izci", 589846, 78468], ["vahran:nb6_s01", 668314, 781292], ["vahran:nb6_s02", 1449606, 662786], ["vahran:nb6_s03", 2112392, 753388], ["vahran:nb6_s04", 2865780, 883654], ["vahran:nb6_k01", 3749434, 357108], ["vahran:nb6_k02", 4106542, 372274], ["vahran:nb6_k03", 4478816, 398140]]};
+// R027 · Sahnede büyük gösterilen Yashka ve izci için kırpılmamış REV04 kaynakları.
+const vahran = {"u": "img/r4/vahran.bin?v=9f0787c5cb", "n": 668314, "h": "9f0787c5cb5726505eaf5d69a7323dfd5c4863504254f53ce6bf1d41cc143e0b", "v": [["vahran:vadi", 0, 509666], ["vahran:yashka", 509666, 80180], ["vahran:izci", 589846, 78468]]};
+// NB6 ayrı yüklenir. Mevcut görsel anahtarları korunur.
+const nb6 = {"u": "img/r4/nb6.bin?v=9628501548", "n": 4208642, "h": "962850154835e3e2928423674be7a2a0cb1dfe1bb3dfba706f341ae887ee4454", "v": [["vahran:nb6_s01", 0, 781292], ["vahran:nb6_s02", 781292, 662786], ["vahran:nb6_s03", 1444078, 753388], ["vahran:nb6_s04", 2197466, 883654], ["vahran:nb6_k01", 3081120, 357108], ["vahran:nb6_k02", 3438228, 372274], ["vahran:nb6_k03", 3810502, 398140]]};
 // Sefer zaferi · REV04 avlu ve P35 kanatlı arma ile başlık plakası.
 const sonuc = {"u": "img/r4/sonuc.bin?v=36859db642", "n": 527454, "h": "36859db642d7dd79a8114503b107a202feda8d9655cf571448018b9d409e27d7", "v": [["sonuc:avlu", 0, 438562], ["sonuc:arma", 438562, 71840], ["sonuc:taht", 510402, 17052]]};
-const istegeBagli = { sonuc, vahran, ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
+const istegeBagli = { sonuc, vahran, nb6, ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
 Object.assign(R4.p, istegeBagli);
 // Kit, ayrı bir kaynak sınıfı. Aynı boyut, bütünlük ve geri alma kuralları.
 R4.p.kit = {
