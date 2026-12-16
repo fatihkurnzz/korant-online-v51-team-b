@@ -243,3 +243,23 @@
   font-size:clamp(12px,1.35vw,22px)!important;color:#ffda8d
  }
 }
+
+@layer korant {
+ html.r4-kit #game #win #page .trade-house .pz-tr[aria-pressed=true] {
+  background:var(--ko-dialog)!important;border-color:#f4c779!important;
+  box-shadow:inset 3px 0 #ffda8a,inset 0 0 10px #e2b56442!important
+ }
+ html.r4-kit #game #win #page .trade-house :is(.pz-empty button,[data-a=marketBuy],[data-a=marketSell]) {
+  background:none!important;box-shadow:none!important;
+  border-image:var(--shop-action) 32 100 fill / 17% min(20px,13%) stretch!important
+ }
+ html #game #win #page .trade-house :is([data-a=marketBuy],[data-a=marketSell]):disabled {
+  --shop-action:var(--shop-off)
+ }
+ html #game #win #page .trade-house :is(.pz-empty button,[data-a=marketBuy],[data-a=marketSell]):enabled:active {
+  --shop-action:var(--shop-down)
+ }
+ html.r4-kit #game #win #page .trade-house .listing-detail {
+  background:var(--ko-dialog)!important
+ }
+}

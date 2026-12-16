@@ -46,7 +46,7 @@
  #game #win #page .destiny-card {
   display:flex;flex-direction:column;justify-content:safe center;gap:1vmin;
   padding:3vmin 2.2vw;max-height:97%;width:100%;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b7904b transparent;
-  background:linear-gradient(#1c2026ed,#11151bea),var(--a-ui_halk_panel_center_tile_512,none) center/28em;
+  background:var(--ko-dialog);
   border:2px solid #a88751;border-image:var(--r-ana_cerceve_v13_9slice) var(--rim-cut) / 2.5vmin stretch;
   box-shadow:0 0 24px #020308aa,inset 0 0 18px #0009;color:#f6e6c9;text-align:center;overscroll-behavior:contain
  }
@@ -97,4 +97,19 @@
   @keyframes whirl {from {--destiny-angle:0deg} to {--destiny-angle:720deg}}
   @keyframes settle {from {--destiny-angle:0deg} to {--destiny-angle:var(--landing)}}
  }
+}
+@layer korant {
+ #game #win #page .destiny .destiny-card button {
+  --face:var(--shop-secondary);
+  border-image:var(--face) 32 100 fill / 17% min(18px,13%) stretch!important;
+  background:none!important;box-shadow:none!important;text-shadow:0 1px 2px #050812
+ }
+ #game #win #page .destiny-card button:enabled:active {--face:var(--shop-pressed)}
+ #game #win #page .destiny-card button:is([data-a=spin],[data-a=wheelBack],[aria-pressed=true]):enabled {
+  --face:var(--shop-action)
+ }
+ #game #win #page .destiny-card button:is([data-a=spin],[data-a=wheelBack],[aria-pressed=true]):enabled:active {
+  --face:var(--shop-down)
+ }
+ #game #win #page .destiny-card button:disabled {--face:var(--shop-off)}
 }

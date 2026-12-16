@@ -59,14 +59,18 @@
  #game #win #page .market-hall .kv-perks {font:500 max(12px,.87em)/1.3 "K11 Sans",sans-serif!important;margin:0 0 1em!important}
  #game #win #page .market-hall .ybuy {justify-self:stretch!important;max-width:none!important}
  #game #win #page .market-hall .tier-action {display:grid!important;gap:.35em!important;grid-template-columns:minmax(0,1fr)!important}
- #game #win .market-hall {
+ #game #win :is(.market-hall,.trade-house,.destiny) {
   --shop-action:url(../img/ortak/E-A01.png);
   --shop-down:url(../img/ortak/E-A02.png);
+  --shop-secondary:url(../img/ortak/E-A03.png);
+  --shop-pressed:url(../img/ortak/E-A04.png);
   --shop-off:url(../img/ortak/E-A05.png)
  }
- html[data-faction=ocak] #game #win .market-hall {
+ html[data-faction=ocak] #game #win :is(.market-hall,.trade-house,.destiny) {
   --shop-action:url(../img/ortak/K-A01.png);
   --shop-down:url(../img/ortak/K-A02.png);
+  --shop-secondary:url(../img/ortak/K-A03.png);
+  --shop-pressed:url(../img/ortak/K-A04.png);
   --shop-off:url(../img/ortak/K-A05.png)
  }
  #game #win.full #page .social-room.market-hall .btn {
