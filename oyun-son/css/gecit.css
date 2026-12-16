@@ -157,3 +157,23 @@
  #game #modal>.route-select.route-cz .route-card {background:linear-gradient(#3a161945,#1809074a),#221113 var(--tile) center/134% 175% no-repeat!important;border-color:#985230!important}
  #game #modal>.route-select:is(.altsecim,.route-cz) .route-card {text-shadow:0 1px 3px #000,0 0 6px #000!important}
 }
+
+@layer korant {
+ html.r4-astra #game #modal>.box.portalm {
+  --pt-pad:clamp(8px,1.8vmin,22px);
+  padding:0 var(--pt-pad) var(--pt-pad)!important;
+  grid-template-rows:max(48px,7vmin) minmax(0,1fr) var(--act)!important;
+  gap:clamp(5px,1.5vmin,18px)!important
+ }
+ html.r4-astra #game #modal>.box.portalm>h2 {
+  width:calc(100% + 2 * var(--pt-pad))!important;max-width:none!important;
+  justify-content:flex-start!important;text-align:left!important;
+  background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;
+  padding-inline:calc(var(--pt-pad) + .35em) max(54px,7vmin)!important
+ }
+ html.r4-astra #game #modal>.box.portalm>.mx {
+  top:max(2px,1vmin)!important;right:5px!important;
+  background:var(--a-ui_halk_icon_btn_close) center/86% 86% no-repeat!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important
+ }
+}

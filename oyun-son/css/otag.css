@@ -62,7 +62,7 @@
  #game #win .court[data-chapter=ruler] {display:grid;grid-template:minmax(0,1fr)/36% minmax(0,1fr);gap:calc(var(--pad)*1.6);overflow:hidden}
  #game #win .court>:is(.court-seat,.court-choices),#game #win .court:not([data-chapter=ruler]) {
   min-height:0;overflow:auto;padding:var(--pad);border:1px solid var(--alloy);border-radius:6px;
-  background:linear-gradient(#0d0f1666,#0b0d1399),var(--a-ui_halk_panel_center_tile_512) center/380px var(--paper);
+  background:linear-gradient(#0d0f1628,#0b0d1345),var(--a-ui_halk_panel_center_tile_512) center/380px var(--paper);
   box-shadow:inset 0 0 0 2px #0e0a08,inset 0 0 0 3px #94704166;scrollbar-width:thin;scrollbar-color:var(--alloy) transparent
  }
  #game #win .court :is(p,span.mut,div.mut,.hint,.cslo,.grow,.tag,.kv>div,small) {
@@ -130,13 +130,13 @@
   flex:none!important;position:relative!important;inset:auto!important;translate:none!important
  }
  html.r4-kit #game #win.full .court .court-seat {
-  background:radial-gradient(ellipse at 50% 36%,#81582d28,transparent 62%),var(--r-tooltip_cerceve_v10_9slice,none) center/122% 132% var(--paper)
+  box-shadow:var(--ko-rim)
  }
  html.r4-kit #game #win.full .court .p23-taht:has(.court-hero) {
   height:clamp(108px,calc(.48 * var(--lh)),760px)!important
  }
  html.r4-kit #game #win.full .court .row {
-  background:linear-gradient(100deg,#07080835,#140e0950),var(--a-kart) var(--paper)!important
+  background:linear-gradient(100deg,#07080814,#140e0928),var(--a-kart) var(--paper)!important
  }
  html.r4-kit #game #win.full .court .row button {
   background:none!important;border:0!important;
@@ -145,4 +145,27 @@
  }
  html.r4-kit #game #win.full .court .row button:enabled {border-image-source:var(--r-nb3_control_primary)!important}
  html.r4-kit #game #win.full .court .row button:disabled {filter:saturate(.45);opacity:.78}
+}
+
+/* Boş makamı halkın sancağı simgeler. Seçilmiş oyuncunun portresi ön planda kalır. */
+@layer korant {
+ html.r4-astra #game #win.full:has(.court)>.frame>header {
+  --ko-top:linear-gradient(90deg,#08090d52,color-mix(in srgb,var(--a-ana) 55%,transparent) 48%,#08090d52),var(--a-ui_halk_panel_center_tile_512) center/320px
+ }
+ html.r4-astra #game #win.full .court .row.cand>.pt {
+  width:clamp(32px,4.2vw,72px)!important;height:auto!important;aspect-ratio:1;flex:none;object-fit:contain;
+  background:radial-gradient(#6c512b,#0c0c11 77%);border:1px solid var(--alloy);border-radius:6%
+ }
+ html.r4-astra #game #win.full .court .court-seat {
+  background:radial-gradient(ellipse at 50% 33%,#ba87412e,transparent 63%),linear-gradient(#07090c1a,#09081040),var(--a-ui_halk_panel_center_tile_512) center/400px var(--paper)!important
+ }
+ html.r4-astra #game #win.full .court .p23-taht :is(.th-art,.th-golge) {display:none!important}
+ html.r4-astra #game #win.full .court .p23-taht.bos {
+  height:clamp(110px,calc(.5 * var(--lh)),740px)!important;
+  background:var(--a-prop_banner_halk_512) center/contain no-repeat!important;
+  filter:drop-shadow(0 6px 6px #08030199)
+ }
+ html.r4-astra #game #win.full .court .p23-taht.dolu {
+  background:radial-gradient(ellipse 38% 7% at 50% 96%,#040303ba,transparent)!important
+ }
 }

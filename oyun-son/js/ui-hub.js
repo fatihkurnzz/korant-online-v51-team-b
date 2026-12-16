@@ -161,7 +161,7 @@ ACT.portalMenu = () => {
     return routeCard(action, title, desc, current ? 'Mevcut konum' : locked ? 'Kilitli' : 'Işınlan',
       `data-pt="${id}"${current ? ' aria-current="location"' : ''}`, current || locked);
   };
-  routePanel('Işınlanma Kapısı · Hedef', [
+  routePanel('Işınlanma Kapısı', [
     location('capital', 'gateCapital', esc(CAPITAL[S.faction] || GAME.hub), SEHIR2 && hub2dOn() ? 'Örs, Kral, Han ve Ahır' : 'Örs, Kral ve Kapı'),
     location('carsi', 'gateCarsi', 'Yemin Pazarı', 'Silah, zırh, takı ve erzak tezgâhları'),
     location('klan', 'gateKlan', 'Klan Obası', S.clan ? esc(S.clanTag?.n || 'Klanının otağı') : 'Bir klana katılınca açılır', !S.clan)
