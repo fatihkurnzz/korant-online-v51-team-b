@@ -902,9 +902,9 @@ void main(){
   <g class="resc-stars" fill="#fff6c8">${[[150,80],[170,62],[110,70],[92,96],[184,90]].map(([e,a])=>`<path d="M${e} ${a-6} l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z"/>`).join("")}</g>
 </svg>`,E8e=()=>{let e=be("npc:bran")||c$("bran"),a=be("npc:nessa")||c$("nessa");return e&&a?`<div class="resc-por" aria-hidden="true"><img src="${e}" alt="" draggable="false"><img src="${a}" alt="" draggable="false"></div>`:L8e};function UX(){return`<section class="rescue-journal" aria-labelledby="rescue-title">
     <div class="rescue-road" aria-hidden="true"></div>
-    <header><h2 id="rescue-title">Öğretici — Dev Solucan ve Kurtarma</h2><span>Adım ${p.tut.s+1} / ${W0.length}</span></header>
+    <header><h2 id="rescue-title">Kurtarma günlüğü</h2><span>Adım ${p.tut.s+1} / ${W0.length}</span></header>
     <section class="rescue-log">
-      <h3>Öğretici günlüğü • Kurtarma</h3>
+      <h3>Yemin Pazarı yolunda</h3>
       <ol>
         <li><b>1. ${$(Un.merchant.name)}</b><span>Sınıfına uygun ilk silahı alıp kuşandın.</span></li>
         <li><b>2. Dev Solucan Karşılaşması</b><span>Mağara ağzındaki Dev Solucan’ı yendin.</span></li>

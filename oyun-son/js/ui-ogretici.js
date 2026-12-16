@@ -128,9 +128,9 @@ export function rescueCard() {
   const i = S.tut.s + 1;
   return `<section class="rescue-journal" aria-labelledby="rescue-title">
     <div class="rescue-road" aria-hidden="true"></div>
-    <header><h2 id="rescue-title">Öğretici — Dev Solucan ve Kurtarma</h2><span>Adım ${i} / ${TUT_STEPS.length}</span></header>
+    <header><h2 id="rescue-title">Kurtarma günlüğü</h2><span>Adım ${i} / ${TUT_STEPS.length}</span></header>
     <section class="rescue-log">
-      <h3>Öğretici günlüğü • Kurtarma</h3>
+      <h3>Yemin Pazarı yolunda</h3>
       <ol>
         <li><b>1. ${esc(NPC.merchant.name)}</b><span>Sınıfına uygun ilk silahı alıp kuşandın.</span></li>
         <li><b>2. Dev Solucan Karşılaşması</b><span>Mağara ağzındaki Dev Solucan’ı yendin.</span></li>
