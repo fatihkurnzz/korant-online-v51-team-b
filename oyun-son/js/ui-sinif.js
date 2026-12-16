@@ -54,7 +54,7 @@ function card(hid, k, mine, open) {
     : `<button class="choice" data-a="pathPick" data-k="${k}">${mine ? `Bu yola geç · ${feeText(fee)}` : 'Bu yolu seç'}</button>`;
   return `<div class="paths-card ${k === mine ? 'mine' : ''}">
     <div class="paths-ch">${yrozet(k)}<div class="paths-text"><b>${P.name}</b><span class="paths-chip">${P.role}</span><br><span class="mut">${P.desc}</span></div></div>
-    <div class="paths-uses"><span class="paths-chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="paths-chip">${u}</span>`).join('')}</div>
+    <div class="paths-uses"><span class="paths-chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]}</span>${P.uses.map(u => `<span class="paths-chip">${u}</span>`).join('')}</div>
     <div class="paths-rows" data-key="${k}">${list.map((s, i) => `<button class="paths-row ${i === YV.row ? 'on' : ''} ${s.type === 'passive' ? 'pas' : ''}" data-a="pathRow" data-i="${i}" aria-pressed="${i === YV.row}" aria-label="${esc(s.name)}">${yico(s)}<span><b>${s.name}</b><small>${noteOf(s, cls)}</small></span></button>`).join('')}</div>
     <div class="paths-det" aria-live="polite">${sel
       ? `<b>${sel.name}</b> <span class="mut">${noteOf(sel, cls)}</span><br>${describe(sel)}`
@@ -75,12 +75,12 @@ function tree(hid, k) {
   const P = PATHS[k], h = S.heroes[hid], cls = P.cls, open = unlockedSkills(S, hid), list = pathSkills(k), fee = pathFee(S.lvl, h);
   const node = S2 => {
     const ok = open.includes(S2.id), on = h.act.includes(S2.id) || h.ppas === S2.id;
-    return `<div class="paths-step ${ok ? 'ok' : 'lock'} ${on ? 'on' : ''} ${S2.type === 'passive' ? 'pas' : ''} ${S2.pm ? 'pm' : ''}"><span class="paths-lv">${S2.pm ? 'Usta' : `${(S2.req ?? S2.plv)} puan`}</span>
-      <button class="paths-node ${ok ? '' : 'lock'} ${on ? 'on' : ''}" data-a="skill" data-id="${S2.id}">${yico(S2)}<span><b>${S2.name}</b>${describe(S2)}</span><small>${on ? 'Düzende' : ok ? 'Açık' : `${ri('lock')}${needOf(S2, cls)}`}</small></button></div>`;
+    return `<div class="paths-step ${ok ? 'ok' : 'lock'} ${on ? 'on' : ''} ${S2.type === 'passive' ? 'pas' : ''} ${S2.pm ? 'pm' : ''}">
+      <button class="paths-node ${ok ? '' : 'lock'} ${on ? 'on' : ''}" data-a="skill" data-id="${S2.id}">${yico(S2)}<span><b>${S2.name}</b>${describe(S2)}</span><small>${on ? 'Düzende' : ok ? 'Açık' : `${ri('lock')} ${needOf(S2, cls)}`}</small></button></div>`;
   };
   const act = list.filter(s => s.type === 'active'), pas = list.filter(s => s.type === 'passive'), nOpen = list.filter(s => open.includes(s.id)).length;
   return `<div class="paths-head">${yrozet(k)}<div class="paths-text"><b>${P.name}</b><span class="paths-chip">${P.role}</span><span class="paths-chip cnt">${nOpen}/${list.length} açık</span><span class="paths-chip">${TREES[P.tree].name} ağacı: ${specPoints(h)} puan</span><br><span class="mut">${P.desc}</span>
-      <div class="paths-uses"><span class="paths-chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]} silahı</span>${P.uses.map(u => `<span class="paths-chip">${u}</span>`).join('')}</div></div>
+      <div class="paths-uses"><span class="paths-chip yw">${ri('gear')}${WEAPON_CLASS[P.weapon]}</span>${P.uses.map(u => `<span class="paths-chip">${u}</span>`).join('')}</div></div>
       <button class="change" data-a="pathChange">Yol değiştir<small>${feeText(fee)}</small></button></div>
     <div class="paths-wrap"><div class="paths-tree"><div class="paths-col"><h4>Aktif yetenekler <span>düzende ${LOADOUT_ACTIVES} aktif yuva</span></h4>${act.map(node).join('')}</div>
       <div class="paths-col"><h4>Pasifler <span>açılınca hep etkin</span></h4>${pas.map(node).join('')}</div></div></div>`;
@@ -125,7 +125,7 @@ ACT.pathPick = d => {
   const name = esc(h.name || CLASSES[P.cls].name);
   showModal(`<h2>${mine ? 'Yol değiştir' : 'Yol seç'}</h2><div class="in ypick">
     <div class="ypk">${mine ? `<span class="ypp">${yrozet(mine)}<b>${PATHS[mine].name}</b></span><i>→</i>` : ''}<span class="ypp to">${yrozet(d.k)}<b>${P.name}</b></span></div>
-    <p class="path-role"><b>${P.role}</b> · ${WEAPON_CLASS[P.weapon]} silahı</p><p><b>${name}</b> ${mine ? `${PATHS[mine].name} yolundan ${P.name} yoluna geçecek.` : `${P.name} yoluna girecek.`}</p>
+    <p class="path-role"><b>${P.role}</b> · ${WEAPON_CLASS[P.weapon]}</p><p><b>${name}</b> ${mine ? `${PATHS[mine].name} yolundan ${P.name} yoluna geçecek.` : `${P.name} yoluna girecek.`}</p>
     <div class="kv ykv"><div><small>Bedel</small>${fee > 0 ? `${ri('akce')}${fmt(fee)} akçe` : 'Bedelsiz'}</div><div><small>Akçen</small>${ri('akce')}${fmt(S.akce)}</div><div><small>Sonraki değişiklik</small>${next > 0 ? `${fmt(next)} akçe` : 'Bedelsiz'}</div></div>
     <p class="mut">${mine ? `${PATHS[mine].name} yetenekleri düzenden çıkar ve kapanır, ${PATHS[mine].name} ağacına verdiğin puanlar geri döner; ${P.name} yeteneklerinden seviyesi gelenler açılır.` : 'Yolun yetenekleri seviyeyle açılır.'} Ortak ağacın, nitelik puanların ve eşyaların aynen kalır.</p>
     ${poor ? '<p class="bad">Yeterli akçen yok.</p>' : ''}

@@ -236,12 +236,16 @@
 .paths-foot {margin-top:auto;text-align:center}
 .paths-col h4 {margin:0}
 .paths-col h4 span {font:500 .84em "K11 Sans",sans-serif}
-.paths-lv {flex:0 0 14%;text-align:center;color:#e3bd84}
+#page .specialization .paths-head .change {padding:.35em 1em;min-width:8em}
+#page .specialization .paths-head .change small {display:block;color:#ffd998;margin-top:.15em}
+.paths-head .paths-uses {justify-content:center;margin-top:.3em}
+.paths-col h4 span {display:inline-block;margin-left:.6em;color:#d9ccba}
 #page .specialization .paths-node {flex:1;text-align:left;border:1px solid #755a36;background:var(--a-derin) var(--a-kart);padding:.76em}
 #page .specialization .paths-node.on {border-color:#ffdc8f;box-shadow:inset 0 0 1em #ae792066}
 #page .specialization .paths-node .sico {flex:0 0 15%;height:auto}
 #page .specialization .paths-node b {display:block}
-#page .specialization .paths-node small {flex:0 0 23%}
+#page .specialization .paths-node small {flex:0 0 23%;text-align:center;color:#ecd19c}
+#page .specialization .paths-node small :is(img,svg) {display:block;margin:0 auto .24em}
 @container armoury (height < 520px) {
  .paths-card,.paths-col {padding:5px;gap:3px}
  .paths-head,.paths-tip,.paths-det {padding:4px}

@@ -58,7 +58,11 @@ function renderParty(tab) {
   const hid = HID();
   if (!S.heroes[hid]) return '<p class="mut">Karakter bulunamadı.</p>';
   if (SUBS.includes(tab)) PV.sub = tab;
-  if (PV.sub === 'skill') return (PV.sk[hid] || (pathPending(hid) ? 'path' : 'tree')) === 'tree' ? ytView(hid) : partySkill(hid);
+  if (PV.sub === 'skill') {
+    // İlk seçim pathPending değerini değiştirir. Açık yolu seçimden sonra da göster.
+    if (!PV.sk[hid] && pathPending(hid)) PV.sk[hid] = 'path';
+    return PV.sk[hid] === 'path' ? partySkill(hid) : ytView(hid);
+  }
   return kxView(hid); // eski görünüm (doll + partyEq/partyStat) yedek olarak duruyor
 }
 // Zırh seti bonusları (items.js): giyilen parça sayısı, açık ve kapalı eşikler
