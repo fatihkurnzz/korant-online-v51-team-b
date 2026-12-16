@@ -92,11 +92,11 @@ function pageGfx() {
   const g = getGfx(), T = TIERS[g.tier], less = motionLess();
   // P25-a: referans 01_ayarlar — yalnız gerçek kademe kartları (Otomatik + 4 kademe), 3+2 dengeli ızgara (css/p25-a.css .pa-gfx)
   const opt = (id, name, note) => `<button class="pa-opt ${g.choice === id ? 'on' : ''}" data-a="aySetGfx" data-t="${id}" aria-pressed="${g.choice === id}"><b>${g.choice === id ? '<i class="pa-ok" aria-hidden="true">✓</i>' : ''}${name}</b><i class="pa-hr" aria-hidden="true"></i><small>${note}</small></button>`;
-  // B3: Canlı Önizleme paneli (P35 Ayarlar · Grafik): etkin kademenin gerçek bütçesi (gfx.js TIERS) + oyuncunun 2B karakteri, halkının taht salonunda.
+  // B3: Canlı Önizleme paneli (P35 Ayarlar · Grafik): etkin kademenin gerçek bütçesi (gfx.js TIERS) + oyuncunun 2B karakteri, halkının başkentinde.
   // Yalnız görünüm; kademe seçimi ve bütçeler değişmez. Önizlemedeki gölge/ışıma/keskinlik farkı CSS'tedir (css/b3-g4.css .b3-onz).
   const hero = playerPreview(S, 'settings');
   const onz = `<aside class="b3-onz t-${g.tier}${T.post ? ' isik' : ''}${T.shadow ? ' golge' : ''}" aria-label="Canlı önizleme"><h4>Canlı Önizleme · ${TIER_NAMES[g.tier]}</h4>
-    <div class="b3-onz-sahne" style="background-image:url(interiors/${S?.faction === 'ocak' ? 'kragmir' : 'elentha'}/taht-salonu/bg.webp)">${hero ? `<i class="b3-onz-golge"></i>${hero}` : ''}</div>
+    <div class="b3-onz-sahne" style="background-image:url(sahneler/${S?.faction === 'ocak' ? 'k04' : 'k03'}.webp)">${hero ? `<i class="b3-onz-golge"></i>${hero}` : ''}</div>
     <div class="b3-onz-cip"><span>Çözünürlük: ×${String(T.dpr).replace('.', ',')}</span><span>Gölge: ${T.shadow ? `${T.shadow} px` : 'Zemin lekesi'}</span><span>Işıma: ${T.post ? 'Açık' : 'Kapalı'}</span><span>Efektler: ${['Kapalı', 'Sade', 'Yoğun'][T.fx] || 'Sade'}</span></div></aside>`;
   const quality = `<div class="row"><div class="grow"><b>Grafik kalitesi</b><br><span class="mut"><span>${TIER_NAMES[g.tier]}</span> · ×${String(T.dpr).replace('.', ',')}</span></div>
     <button class="btn aytog" data-a="ayPreview"><span>${g.choice === 'auto' ? 'Otomatik' : TIER_NAMES[g.tier]}</span> ›</button></div>`;

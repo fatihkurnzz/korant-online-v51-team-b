@@ -107,11 +107,6 @@
  #game #win .court .row button {min-width:24%!important;background:linear-gradient(#30456d,#192b49)!important;border:1px solid #719edf!important;border-radius:5px!important;color:white!important;padding:.4em!important;letter-spacing:0!important}
  #game #win .court .row button::after,#game #win .court .row button::before {content:none!important}
  #game #win .court button:disabled {opacity:.72!important;filter:saturate(.35)!important}
- #game #win .court .tre {display:grid!important;grid-template-columns:1fr!important;gap:.45em!important}
- #game #win .court .tre .tgold {display:flex!important;align-items:center!important;justify-content:center!important;gap:.6em!important}
- #game #win .court .tre .kv {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.55em!important}
- #game #win .court .tre .kv>div {display:grid!important;gap:.55em!important;background:var(--paper)!important;border:1px solid #886c41!important;min-height:3em!important;padding:.5em!important;color:#ffd98d!important}
- #game #win .court .tre .kv small {color:#e1dace!important}
  @media (max-height:480px) and (orientation:landscape),(max-width:480px) and (orientation:portrait) {
   #game #win.full:has(.court,.honours,.standings,.social-room,.clan-desk) .wbody>.tabs {width:94%!important}
   #game #win .court {margin:var(--pad) 1%}
@@ -178,17 +173,38 @@
   background:linear-gradient(#49311a,#20140c)!important;color:#ffdc91!important;
   border:1px solid var(--alloy)!important;padding:.12em .5em!important;text-shadow:0 1px 2px #000
  }
- html.r4-astra #game #win.full .court .tre .kv {
-  background:var(--ledger)!important;gap:0!important;border:1px solid var(--alloy);
-  box-shadow:inset 0 0 0 2px #090706,0 3px 6px #0009
+ #game #win .court .tre-purse {
+  display:grid;grid-template-columns:38% 1fr;align-items:stretch;gap:var(--pad);
+  background:var(--ledger);border:1px solid #997042;box-shadow:inset 0 0 1.2em #090402
  }
- html.r4-astra #game #win.full .court .tre .kv>div {
-  background:none!important;border:none!important;border-radius:0!important;
-  gap:.25em!important;padding:.55em!important;font-weight:700!important;
-  font-size:calc(1.15 * var(--letter))!important;font-variant-numeric:tabular-nums;
-  box-shadow:inset 0 -1px #bc99523d,inset -1px 0 #bc99523d!important
+ #game #win .court .tre-balance {
+  display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;
+  padding:.8em .25em;gap:.35em;border-right:1px solid #b88c5066;
+  background:radial-gradient(ellipse,#d78c2b42,transparent 70%),var(--a-tas)
  }
- html.r4-astra #game #win.full .court .tre .kv small {color:#eadcc3!important}
+ #game #win .court .tre-balance small {color:#ffe2a6!important;text-align:center;font-weight:700!important}
+ #game #win .court .tre-balance>i {
+  width:100%;height:100%;min-height:5.4em;
+  background:var(--r-odul_sandigi_acik_v12,var(--a-icon_sandik_odul_256)) center/contain no-repeat;
+  filter:drop-shadow(0 .4em .3em #090301)
+ }
+ #game #win .court .tre-balance strong {
+  display:flex;align-items:center;gap:.28em;color:#ffda83;font:700 1.65em/1 "Source Serif 4",Georgia,serif;
+  text-shadow:0 2px 3px #000;font-variant-numeric:tabular-nums
+ }
+ #game #win .court .tre-balance strong .ri {width:1em;height:1em}
+ #game #win .court .tre-book {padding:.8em 1.25em .7em .8em}
+ #game #win .court .tre-book h3 {display:flex;justify-content:space-between;align-items:center;margin:0!important;color:#ffdda1}
+ #game #win .court .tre-book progress {display:block;width:100%;height:.7em;margin:.45em 0 .6em;border:1px solid #8f703e;appearance:none;background:#100c09}
+ #game #win .court .tre-book progress::-webkit-progress-bar {background:#100c09}
+ #game #win .court .tre-book progress::-webkit-progress-value {background:linear-gradient(#ffe593,#b2681b)}
+ #game #win .court .tre-book progress::-moz-progress-bar {background:#e5ae52}
+ #game #win .court .tre-book dl {margin:0}
+ #game #win .court :is(.tre-book dl,.tre-history)>div {display:flex;align-items:baseline;gap:.6em;padding:.24em 0}
+ #game #win .court .tre-book dt {display:flex;align-items:baseline;flex:1;gap:.7em;color:#f0e1c9}
+ #game #win .court .tre-book dt::after {content:"";flex:1;border-bottom:1px dotted #b08c5e91}
+ #game #win .court :is(.tre-book,.tre-history) dd {margin:0;font-weight:700;color:#ffde91;font-variant-numeric:tabular-nums}
+ #game #win .court .tre-history {display:flex;justify-content:space-around;gap:.4em;margin:.4em 0;flex-wrap:wrap}
  html.r4-astra #game #win.full .court:not([data-chapter=ruler])>.hint {
   background:var(--ledger)!important;padding:.85em 1.15em!important;color:#efe2cc!important;
   border:1px solid #ac885754!important;border-inline-start:3px solid var(--alloy)!important;

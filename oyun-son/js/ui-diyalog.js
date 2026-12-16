@@ -55,7 +55,13 @@ function ciz(ilk) {
         ${n > 1 ? `<span class="dlg-say">${adim}</span>` : ''}
         <div class="dlg-btns">${eylemler}</div>
       </section></div>`;
+    // Konuşma sahnesi, haritadaki etiketleri veya ikinci bir NPC'yi taşımadan aynı resmi kullanır.
+    const scene = document.querySelector('#hub2d .s2-foto .s2-bg');
     showModal(body, 'dlgbox');
+    const panel = modal.querySelector('.dlgbox .dlg');
+    if (panel && scene?.currentSrc && scene.getClientRects().length) {
+      panel.style.setProperty('--dialog-scene', 'url(' + JSON.stringify(scene.currentSrc) + ')');
+    }
   }
   if (r4) durdur(); else if (por) canlan(s.kim, por, String(s.satirlar[D.i] || '').replace(/<[^>]+>/g, '').length);
 }

@@ -1446,6 +1446,7 @@ export const EN_UI = {
   'Tek ulufe en çok': 'Max single stipend',
   'Alıcı başına haftalık': 'Weekly per recipient',
   'Bugüne dek giren': 'Total income to date',
+  'Haftalık dağıtım': 'Weekly payout',
   'Haftalık dağıtım: {0} / {1} akçe (%{2}).': 'Weekly payout: {0} / {1} Akçe ({2}%).',
   'Hazine nasıl dolar?': 'How does the treasury fill?',
   'Pazarda satılan her eşyanın satış vergisi ve ilan ücreti yanmaz; satıcının ırk hazinesine girer. Oyların %{0}\'unu alamayan adayların depozitosu da hazineye kalır.': 'The sales tax and listing fee of every item sold at the Market are not burned; they go to the seller\'s faction treasury. Deposits of candidates who fail to get {0}% of the votes also stay in the treasury.',

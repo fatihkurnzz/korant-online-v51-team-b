@@ -252,10 +252,19 @@ ACT.rRun = async () => {
 
 function treasuryHtml(D) {
   const T = D.v.treasury, pctW = T.weeklyCap ? Math.round(100 * T.given / T.weeklyCap) : 0;
-  return `<div class="tre"><div class="tgold">${ri('akce')}<b>${fmt(T.gold)}</b><small>${KINGDOM.treasury} · ${fname(D.v.faction)}</small></div>
-      <div class="kv"><div><small>Hafta başında</small>${fmt(T.base)}</div><div><small>Bu hafta dağıtılan</small>${fmt(T.given)}</div><div><small>Haftalık sınır (%${GRANT.weeklyPct})</small>${fmt(T.weeklyCap)}</div>
-        <div><small>Tek ulufe en çok</small>${fmt(T.grantMax)}</div><div><small>Alıcı başına haftalık</small>${fmt(T.recipientCap)}</div><div><small>Bugüne dek giren</small>${fmt(T.tin)}</div></div></div>
-    <div class="pbar"><i style="width:${Math.min(100, pctW)}%"></i></div><p class="mut">Haftalık dağıtım: ${fmt(T.given)} / ${fmt(T.weeklyCap)} akçe (%${pctW}).</p>
+  const entry = (label, amount) => `<div><dt>${label}</dt><dd>${fmt(amount)}</dd></div>`;
+  return `<section class="tre-purse">
+    <div class="tre-balance"><small>${KINGDOM.treasury} · ${fname(D.v.faction)}</small>
+      <i aria-hidden="true"></i><strong>${ri('akce')}${fmt(T.gold)}</strong>
+    </div>
+    <div class="tre-book">
+      <h3>Haftalık dağıtım <span>%${pctW}</span></h3>
+      <progress value="${Math.min(T.given,T.weeklyCap)}" max="${T.weeklyCap || 1}" aria-label="Haftalık dağıtım"></progress>
+      <dl>${entry('Bu hafta dağıtılan',T.given)}${entry(`Haftalık sınır (%${GRANT.weeklyPct})`,T.weeklyCap)}
+        ${entry('Tek ulufe en çok',T.grantMax)}${entry('Alıcı başına haftalık',T.recipientCap)}</dl>
+    </div>
+   </section>
+   <dl class="tre-history">${entry('Hafta başında',T.base)}${entry('Bugüne dek giren',T.tin)}</dl>
     <div class="hint"><b>Hazine nasıl dolar?</b> Pazarda satılan her eşyanın satış vergisi ve ilan ücreti yanmaz; satıcının ırk hazinesine girer. Oyların %${KINGDOM.refundPct}'unu alamayan adayların depozitosu da hazineye kalır.
       <b>Nasıl dağıtılır?</b> Yalnızca ${KINGDOM.title} dağıtır: tek ulufe o anki hazinenin binde ${GRANT.perGrantPm}'ünü, haftalık toplam hafta başındaki hazinenin %${GRANT.weeklyPct}'sini, bir oyuncunun haftalık payı %${GRANT.recipientPct}'ini geçemez.</div>
     <h3>Ulufe defteri <span class="mut">· ırkın bütün üyelerine açık, son ${GRANT.ledger} kayıt</span></h3>${D.led ? ledgerRows(D.led.list) : loading}`;
