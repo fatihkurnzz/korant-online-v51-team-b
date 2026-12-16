@@ -2012,7 +2012,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra #game #modal>.ledger {--title-plate:url(../img/ortak/E-P02.png)}
  html.r4-astra[data-faction=ocak] #game #modal>.ledger {--title-plate:url(../img/ortak/K-P02.png)}
  html.r4-astra #game #tut .tdone .tin .tprize {
-  background:var(--reward-base) center bottom/100% auto no-repeat,linear-gradient(#131823aa,#0b1019)!important;
+  background:var(--reward-base) center bottom/100% auto no-repeat,var(--h-u15) center/100% 100% no-repeat,#0b1019!important;
   padding-bottom:max(1.8em,14%)!important
  }
  html.r4-astra #game #tut .tdone>.tb button[data-t=close] {font-family:var(--ko-font)!important}
