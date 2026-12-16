@@ -314,3 +314,48 @@
   html.r4-astra.nb6-ready #game #win.full[data-scr=duello] .rival-art {min-height:50px}
  }
 }
+
+@layer astra {
+ #game #modal>.altsecim [data-a=altTcWeapons] {--scene:url(../img/ortak/M01.png)}
+ #game #modal>.altsecim [data-a=altTcArmors] {--scene:url(../img/ortak/M02.png)}
+ #game #modal>.altsecim [data-a=altTcJewels] {--scene:url(../img/ortak/M03.png)}
+ #game #modal>.altsecim [data-a=altTcMats] {--scene:url(../img/ortak/M04.png)}
+ html[data-faction=sancak] #game #modal>.altsecim.route-select [data-a=altKlanTab][data-id=hq] {--scene:url(../img/ortak/E01.png)}
+ html[data-faction=sancak] #game #modal>.altsecim.route-select [data-a=altKlanTab][data-id=genel] {--scene:url(../img/ortak/E02.png)}
+ html[data-faction=ocak] #game #modal>.altsecim.route-select [data-a=altKlanTab][data-id=hq] {--scene:url(../img/ortak/K01.png)}
+ html[data-faction=ocak] #game #modal>.altsecim.route-select [data-a=altKlanTab][data-id=genel] {--scene:url(../img/ortak/K02.png)}
+ #game #modal>.altsecim.route-select .route-card:is([data-id=hq],[data-id=genel]) {
+  padding-inline:43% 4%!important;
+  background:radial-gradient(ellipse at 18% 50%,#ae895f35,transparent 52%),var(--ko-dialog)!important
+ }
+ #game #modal>.altsecim.route-select .route-card:is([data-a^=altTc],[data-id=hq],[data-id=genel])::before {
+  inset:4% 57% 4% 1%!important;background-size:contain;opacity:1!important;filter:drop-shadow(0 3px 3px #0009)
+ }
+}
+@layer astra {
+ #game #modal>.altsecim.route-select .route-grid:has([data-a^=altTc]) {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important
+ }
+ #game #modal>.altsecim.route-select .route-card[data-a^=altTc] {
+  padding-inline:5%!important;gap:clamp(3px,1vmin,12px)!important;
+  background:radial-gradient(ellipse at 50% 26%,#ae895f3d,transparent 55%),var(--ko-dialog)!important
+ }
+ #game #modal>.altsecim.route-select .route-card[data-a^=altTc]::before {
+  position:static!important;width:100%!important;flex:1 1 0;min-height:32px;max-height:26vmin
+ }
+ #game #modal>.altsecim.route-select .route-card[data-a^=altTc] small {
+  min-height:2.46em;text-wrap:balance
+ }
+}
+@layer astra {
+ #game #modal>.box.route-select.altsecim {--f:clamp(12px,3.1vmin,26px)}
+ #game #modal>.box.route-select.altsecim .route-card>b {
+  font:700 1.16em/1.22 var(--ko-font)!important;text-wrap:balance
+ }
+ #game #modal>.box.route-select.altsecim .route-card small {
+  font:500 1em/1.28 var(--ko-body)!important;color:#e9e2d5!important
+ }
+ #game #modal>.box.route-select.altsecim .route-card>em {
+  font:700 1.08em/1.25 var(--ko-font)!important
+ }
+}

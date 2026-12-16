@@ -313,8 +313,8 @@
   border-image:url(../img/ortak/K-D01.png) 64 96 / min(13px,var(--grove-pad)) min(19px,calc(1.4 * var(--grove-pad))) stretch!important
  }
  #game #p26orman .p26o-ic .p26o-dlg :is(.p26o-ileri,[data-o=skipNo]) {
-  background:linear-gradient(100deg,#51122488,#821f35aa 55%,#40152077),url(../img/ortak/U19-ikincil.png) center/100% 100% no-repeat!important;
-  border-color:#c79874!important;
+  background:url(../img/ortak/K-A01.png) center/100% 100% no-repeat!important;
+  border-color:transparent!important;box-shadow:none!important;
   text-shadow:0 1px 1px #110801,0 0 4px #100703!important
  }
  #game #p26orman .grove-head button {
