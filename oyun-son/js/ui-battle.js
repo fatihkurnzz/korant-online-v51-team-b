@@ -51,9 +51,21 @@ ACT.gate = d => {
   // Sefer kısayoluna dönüş, son ziyaret edilen zindan veya etkinlik sekmesini taşımamalı.
   GV.tab = d?.tab || 'zones';
   GV.detail = !!d?.zone;
+  if (GV.tab === 'events') GV.returnTo = d?.returnTo || { tab: 'zones' };
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
-  openWin({ title: 'Kapı', displayTitle: () => ({ zones: 'Sefer', dungeons: 'Zindan', events: 'Etkinlikler' }[GV.tab] || 'Sefer'), scr: 'sefer', tab: GV.tab, tabs: [{ id: 'zones', label: 'Bölgeler', small: 'Sefer', icon: 'zones' }, { id: 'dungeons', label: 'Zindanlar', small: 'Günlük', icon: 'dungeon' }, { id: 'events', label: 'Etkinlikler', small: 'Sefer, akın', icon: 'events' }],
-    render: renderGate, load: loadGate, onTab: t => { GV.tab = t; } });
+  // Savaş kartları kendi sahnesini açar. Etkinlikler geldiği sahneye döner.
+  const heading = { zones: 'Sefer', dungeons: 'Zindan', events: 'Etkinlikler' };
+  const target = GV.tab === 'events' ? GV.returnTo.tab : 'events';
+  const link = { id: target, label: heading[target], openAction: 'gateLink' };
+  openWin({ title: 'Kapı', displayTitle: () => heading[GV.tab], scr: 'sefer', tab: GV.tab,
+    tabs: [link], render: renderGate, load: loadGate });
+};
+ACT.gateLink = d => {
+  if (d.id === 'events') {
+    ACT.gate({ tab: 'events', returnTo: { tab: GV.tab, zone: GV.detail ? GV.zone : undefined } });
+  } else if (GV.tab === 'events' && d.id === GV.returnTo.tab) {
+    ACT.gate(GV.returnTo);
+  }
 };
 async function loadGate(tab) {
   if (tab === 'zones') await new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = GATE_MAP; }); // P28: bölge sayfası arka planı (yeni dünya haritası; Kapı açılınca iner)
@@ -216,7 +228,7 @@ ACT.vsBack = () => {
   const mode = VS?.args?.mode;
   if (mode === 'clanboss') return ACT.clan({ tab: 'av' });
   if (['arena', 'live', 'banner'].includes(mode)) return ACT.meydan({ tab: 'fight' });
-  ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone });
+  ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone, returnTo: GV.returnTo });
 };
 // 20 Kas: VS ekranında yaratığın zayıf (▲, +%RULES.weak hasar alır) ve dirençli (▼) elementleri; yalnız yaratıklarda (PvE)
 const EL_TXT = { fire: 'Ateş', ice: 'Buz', bolt: 'Yıldırım' };

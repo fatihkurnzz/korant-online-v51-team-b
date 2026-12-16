@@ -777,6 +777,12 @@ const toGate = (pre, text, away) => (vis(q1(SV_GO)) ? { text: '<b>Sefer</b>’i 
   : hubOr('.blabel[data-id="gate"]', text, away));
 // Bulunulan adım ve ekrana göre gösterilecek ipucu: { text, target?, btn?, top?, strip? }
 // strip: ince şerit — 'battle' savaşta altta (düğmelerle yetenekler arasında), 'modal' açık pencerenin dışında
+function guideToCampaign() {
+  if (vis(q1('.sf-diyar'))) return { text: 'Bölgelere dön.', target: '.sf-diyar' };
+  if (vis(q1('[data-a="gateLink"][data-id="zones"]'))) return { text: 'Sefer’e dön.', target: '[data-a="gateLink"][data-id="zones"]' };
+  if (vis(q1('.road-pin[aria-current="location"]'))) return { text: 'Bölgeyi aç.', target: '.road-pin[aria-current="location"]' };
+  return { text: 'Bu pencereyi kapatıp Savaş’tan Sefer’i seç.', target: '#win header [data-a="closeWin"]' };
+}
 function guide() {
   const step = TUT_STEPS[S.tut.s], title = cur()?.title, inBattle = !$('#battleUI').hidden, result = vis(q1('#modal [data-a="hub"]'));
   // Savaş çubuğundaki ilk kullanılabilir yetenek ve iksir (sıra oyuncuda değilken düğmeler kapalıdır, hedef görünmez)
@@ -800,7 +806,7 @@ function guide() {
     if (S.stats.wins >= 1 && !forest) return { text: result ? 'İlk zafer! Savaşın ganimeti (akçe ve düşen eşyalar) çantana girer; deneyim seviyeni yükseltir.' : 'İlk zaferini kazandın. Savaşlardan akçe, deneyim ve eşya kazanırsın; ganimet çantana girer.', btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: 'Bu kez olmadı. Yeniden dene; zorlanırsan önce iksir iç.', strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Solda sen, sağda düşmanlar. Hazırsan savaşı başlat.', target: '[data-a="vsStart"]', side: 'left' }; // N3: balon düşman kartını örtmez (düğmenin solunda, dalga satırında)
-    if (title === 'Kapı') return vis(q1('[data-a="stage"][data-id="1-1"]')) ? { text: 'İlk aşamaya dokun.', target: '[data-a="stage"][data-id="1-1"]' } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
+    if (title === 'Kapı') return vis(q1('[data-a="stage"][data-id="1-1"]')) ? { text: 'İlk aşamaya dokun.', target: '[data-a="stage"][data-id="1-1"]' } : guideToCampaign();
     return toGate('Savaşa çıkmak için sağ alttaki ', 'Savaşa Kapı’dan çıkılır. Ortadaki <b>Kapı</b>’ya dokun.', 'Savaşa Kapı’dan çıkılır: ana üsse dön ve Kapı’ya dokun.');
   }
   if (step === 'bar') { // savaş çubuğu: temel saldırı, aktif yetenekler ve iksirler; bir savaşta yetenek ve iksir kullanılır
@@ -817,7 +823,7 @@ function guide() {
     if (done) return { text: `Seviye atladıkça yeni <b>yetenekler</b> açılır. İksirleri <b>dükkânlardan</b> alabilirsin.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: 'Sıradaki savaşta alttaki <b>savaş çubuğunu</b> birlikte kullanalım: yeteneklerini dene, canın azalınca <b>iksir</b> iç.', strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Bu savaşta alttaki çubuğu kendin kullan: <b>canın azalınca iksir iç</b>. Hazırsan başlat.', target: '[data-a="vsStart"]' };
-    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
+    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : guideToCampaign();
     const bar = `<b>Savaş çubuğunda</b> temel saldırı, ${LOADOUT_ACTIVES} aktif yetenek yuvası ve iki iksir var. `;
     return toGate(bar + 'Denemek için sağ alttaki ', bar + 'Denemek için <b>Kapı</b>’ya dokun.', 'Ana üsse dön ve Kapı’ya dokun.');
   }
@@ -835,7 +841,7 @@ function guide() {
     if (w >= TUT_HUNT) return { text: `<b>${TUT_HUNT} zafer!</b> Kazandığın akçelerle ilk silahını alabilirsin.`, btn: 'Devam', ...(result ? { strip: 'modal' } : { top: true }) };
     if (result) return { text: `Güzel! Zafer ${w}/${TUT_HUNT}. Sıradaki yaratıklara geçelim.`, strip: 'modal' };
     if (vis(q1('[data-a="vsStart"]'))) return { text: 'Hazırsan savaşı başlat.', target: '[data-a="vsStart"]' };
-    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : { text: 'Bölgeler sekmesine geç.', target: '.tabs [data-id="zones"]' };
+    if (title === 'Kapı') return vis(q1(`[data-a="stage"][data-id="${next}"]`)) ? { text: `Sıradaki aşamaya (${next.replace('-', '.')}) dokun.`, target: `[data-a="stage"][data-id="${next}"]` } : guideToCampaign();
     if (inCarsi && !q1('.k11h-savas, .s2-savas')) return toCarsi();
     return toGate(`Birkaç yaratık daha kes (${w}/${TUT_HUNT}): sağ alttaki `, `Birkaç yaratık daha kes (${w}/${TUT_HUNT}): ortadaki <b>Kapı</b>’ya dokun.`, 'Ana üsse dön ve Kapı’ya dokun.');
   }

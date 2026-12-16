@@ -142,7 +142,7 @@ ACT.gateMenu = () => {
   const here = PLACE.cur, cz = locked('arena');
   const opt = (a, ic, t, sub, off) => routeCard(a, t, sub, off ? 'Kilitli' : 'Aç', `data-art="${ic}"`, off);
   routePanel('Kapı · Savaş seçimi', [
-    opt('gateGo', 'battle', 'Sefer', 'Bölgeler ve zindanlar'),
+    opt('gateGo', 'battle', 'Sefer', 'Bölge Savaşları'),
     opt('gateDestan', 'book', 'Destan', 'Tarihin Külleri: sekiz bölüm'),
     ...(hub2dOn() ? [] : [ // 2B haritalarda yer değiştirme ışınlanma kapısındadır (sur kapısı yalnız savaşa açılır)
     here !== 'capital' ? opt('gateCapital', 'gate', esc(CAPITAL[S.faction] || GAME.hub), 'Irkının başkenti') : '',
@@ -459,20 +459,8 @@ function questBox() {
 // görev izleyici sohbet kutusunun hemen üstünde durur: sohbetin yüksekliği CSS'e --chath olarak verilir
 try { new ResizeObserver(() => document.documentElement.style.setProperty('--chath', `${chatbar.offsetHeight || 92}px`)).observe(chatbar); } catch {}
 ACT.qboxToggle = () => { qOpen = !qOpen; try { localStorage.setItem('dd_qtrk', qOpen ? '1' : '0'); } catch {} renderHud(); };
-// Savaş düğmesi: savaş kapılarını tek pencerede toplar
-// P27 3.1: her kart tam boy sahne (img/p27/card_<k>.webp, css/p27-savas.css); kilitli kartta kilit rozeti
-/** Savaş seçim modalını açar: Sefer, Hızlı Av, Meydan, Şan Divanı (Meydan/Şan Divanı arena kilidine bağlı). */
-ACT.savas = () => {
-  const cz = locked('arena');
-  const opt = (a, k, t, sub, off) => `<button class="sv-opt sv-${k} ${off ? 'off' : ''}" data-a="${a}" ${off ? 'disabled' : ''}><span><b>${t}</b><small>${sub}</small></span>${off ? `<em class="sv-kilit" aria-label="Kilitli">${svg('lock')}</em>` : ''}</button>`;
-  showModal(`<h2>Savaş</h2><div class="in"><div class="sv-grid">${[
-    opt('svGo', 'sefer', 'Sefer', 'Bölgeler, bosslar ve zindanlar'),
-    opt('svQuick', 'hizli_av', 'Hızlı Av', 'Açık en yüksek bölümde tek savaş'),
-    opt('svCz', 'meydan', 'Meydan', cz ? lockNote('arena') : 'Oyunculara karşı (PvP)', cz),
-    opt('svDivan', 'san_divani', 'Şan Divanı', cz ? lockNote('arena') : 'CZ - PK ve rütbe', cz),
-  ].join('')}</div></div>`, 'p27sv');
-};
-ACT.svGo = () => { closeModal(); ACT.gateGo(); };
+// Dört kartlı savaş ekranının tek sahibi ui-kesif.js.
+ACT.svGo = ACT.gateGo;
 ACT.svQuick = () => { closeModal(); ACT.quick(); };
 ACT.svCz = () => { closeModal(); ACT.gate({ tab: 'pvp' }); };
 ACT.svDivan = () => { closeModal(); ACT.czHall ? ACT.czHall() : ACT.czpk(); };
