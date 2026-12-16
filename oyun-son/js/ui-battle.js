@@ -14,11 +14,11 @@ import { HISAR } from '../shared/content.js';
 import { hideTown } from './town.js';
 import { hideChatBar, showChatBar } from './ui-social.js';
 import { ZONES, MOBS, zoneStages, stageDef, mobUnit } from '../shared/zones.js';
-import { CLASSES, CLASS_KEYS, ENERGY, UNLOCK, ARENA, BOSS_PITY, FACTIONS, GAME, PREMIUM, xpNeed, leagueOf, weekDay, hourOf } from '../shared/content.js';
+import { CLASSES, CLASS_KEYS, ENERGY, UNLOCK, ARENA, BOSS_PITY, BAG_LIMIT, FACTIONS, GAME, PREMIUM, xpNeed, leagueOf, weekDay, hourOf } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
 import { partyUnits, heroUnit, partyPower, power, soloUnits } from '../shared/hero.js';
 import { soloWaves } from '../shared/solo.js'; // tek kahramana göre budanmış ve ölçeklenmiş dalgalar (savaşta sunucu aynısını kurar)
-import { itemBase } from '../shared/items.js';
+import { itemBase, G_UNIQUE } from '../shared/items.js';
 import { HUNT_DIFF, huntDiffOf } from '../shared/clan.js';
 import { now, DEV } from './api.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
@@ -416,12 +416,51 @@ function openStageVs(id, tier = 0) {
     gnm: gk, loot: gl,
     extra: boss ? `<div class="hint">${SS[id] ? `Günlük hak: <b class="${ready ? 'up' : 'down'}">${ready ? '1/1' : '0/1 — 00:00’da yenilenir'}</b>` : 'İlk geçişe kadar serbestçe denenir; sonra günde 1 hak.'} · ${ri('mark')} İz: <b>${marks}/${BOSS_PITY}</b> ${marks >= BOSS_PITY ? `<button class="btn sm green" data-a="exchange" data-boss="${d.gate}">Eşsizle takas et</button>` : ''}<br>Eşsizler: ${(MOBS[d.gate]?.uniques || []).map(u => `<b class="gn g2">${itemBase(u).name}</b>`).join(', ')}</div>` : '' });
 }
+// Önizleme harcama yapamaz. Aşama ekranında seçim ve onay ayrı dokunuşlardır.
 ACT.exchange = d => {
-  if (!d || !MOBS[d.boss]) return;
-  const M = MOBS[d.boss];
-  showModal(`<h2>İz Takası</h2><div class="in"><p>${BOSS_PITY} iz karşılığında birini seç:</p>${M.uniques.map(b => { const it = { b, g: 2, p: 0 }; return `<button class="ibtn" data-a="exchangeDo" data-boss="${d.boss}" data-b="${b}">${ico(it)}<span>${itemLine(it)}</span></button>`; }).join('')}</div><div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button></div>`, 'diyar-dialog diyar-exchange');
+  const boss = d?.boss, M = MOBS[boss];
+  if (!M?.boss || !M.uniques?.length) return;
+  const preview = d.preview === '1', marks = S.marks[boss] || 0;
+  const reason = preview ? (marks < BOSS_PITY ? `${BOSS_PITY - marks} iz eksik` : 'Takas için aşamayı aç')
+    : marks < BOSS_PITY ? 'İz yetersiz' : S.items.length >= BAG_LIMIT ? 'Çanta dolu' : '';
+  const choices = M.uniques.map(b => {
+    const it = { b, g: G_UNIQUE, p: 0 };
+    return `<button class="ibtn" data-a="exchangePick" data-b="${esc(b)}" aria-pressed="false">${ico(it)}<span>${itemLine(it)}</span></button>`;
+  }).join('');
+  showModal(`<h2>İz Takası${preview ? ' · Önizleme' : ''}</h2>
+    <div class="in"><p class="exchange-stock"><b>${esc(M.name)}</b><span>${ri('mark')} ${fmt(marks)} / ${BOSS_PITY} iz</span></p>${choices}</div>
+    <div class="mbtns"><span role="status">Eşsiz eşya seç${reason ? ' · ' + reason : ''}</span>
+    <button class="btn" ${preview ? `data-a="mob" data-id="${esc(boss)}"` : 'data-a="closeModal"'}>${preview ? 'Geri' : 'Vazgeç'}</button>
+    ${preview ? '' : `<button class="btn green" data-a="exchangeDo" data-boss="${esc(boss)}" disabled>Takas et · ${BOSS_PITY} iz</button>`}</div>`, 'diyar-dialog diyar-exchange');
+  document.querySelector('#modal .diyar-exchange').dataset.reason = reason;
 };
-ACT.exchangeDo = async d => { const r = await run('boss.exchange', { boss: d.boss, b: d.b }); if (r) { closeModal(); toast(`${itemBase(d.b).name} çantana eklendi.`); redraw(); } };
+ACT.exchangePick = (d, button) => {
+  const box = button?.closest('.diyar-exchange');
+  if (!box || box.dataset.busy) return;
+  for (const e of box.querySelectorAll('[data-a=exchangePick]')) e.setAttribute('aria-pressed', String(e === button));
+  const reason = box.dataset.reason;
+  box.querySelector('[role=status]').textContent = itemBase(d.b).name + (reason ? ' · ' + reason : '');
+  const confirm = box.querySelector('[data-a=exchangeDo]');
+  if (confirm) confirm.disabled = !!reason;
+};
+ACT.exchangeDo = async (d, button) => {
+  const box = button?.closest('.diyar-exchange');
+  const b = box?.querySelector('[data-a=exchangePick][aria-pressed=true]')?.dataset.b;
+  if (!b || box.dataset.busy || box.dataset.reason || !MOBS[d.boss]?.uniques?.includes(b)) return;
+  box.dataset.busy = '1';
+  button.disabled = true;
+  try {
+    const r = await run('boss.exchange', { boss: d.boss, b });
+    if (!r) return;
+    if (box.isConnected) closeModal();
+    toast(`${itemBase(b).name} çantana eklendi.`);
+    redraw();
+  } finally {
+    delete box.dataset.busy;
+    button.disabled = false;
+  }
+};
+
 
 const MODE_VS = {
   well: () => ({ title: 'Avcı Seferi', rules: [`${RULES.well.waves} dalga`, `Dalga başına ${RULES.well.stonePerWave} bileği taşı`, 'Kaybetsen de geçtiğin dalgalar sayılır'], unknown: `Seviyene göre karışık yaratıklar (Sv. ${Math.max(1, S.lvl - 3)}-${Math.min(65, S.lvl + 6)}).` }),

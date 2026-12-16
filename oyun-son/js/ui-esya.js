@@ -178,11 +178,12 @@ function mobKind(id) {
 ACT.codex = d => openWin({ title: 'Ansiklopedi', scr: 'book', top: true, tab: d?.tab || 'mobs', tabs: [{ id: 'mobs', label: 'Yaratıklar', small: `${codexMobs().length} yaratık`, icon: 'boss' }, { id: 'items', label: 'Eşyalar', small: `${ENTRY_COUNT()} eşya kaydı`, icon: 'gear' }], render: t => t === 'items' ? cxItems() : cxMobs() });
 function cxMobs() {
   const mobs = [...zoneMobs(CX.zone), ...Object.keys(MOBS).filter(id => MOBS[id].event && !MOBS[id].tut && MOBS[id].zone === CX.zone)];
-  const entry = id => `<button class="book-name" data-a="cxRead" data-id="${id}" aria-pressed="${id === mobs[0]}">${mobImg(id)}<span>${esc(MOBS[id].name)}</span></button>`;
+  const selected = mobs.includes(cur().beast) ? cur().beast : mobs[0];
+  const entry = id => `<button class="book-name" data-a="cxRead" data-id="${id}" aria-pressed="${id === selected}">${mobImg(id)}<span>${esc(MOBS[id].name)}</span></button>`;
   return `<div class="book-beasts"><nav class="book-zones" aria-label="Bölge">${ZONES.map(z => `<button data-a="cxZone" data-z="${z.id}" aria-pressed="${z.id === CX.zone}">${ri('zone'+z.id)}${esc(z.name)}</button>`).join('')}</nav>
     <div class="book-index"><input id="cx-search" type="search" placeholder="Yaratık ara…" aria-label="Bölgede yaratık ara" autocomplete="off">
       <div class="book-list" data-page-list>${mobs.map(entry).join('')}</div></div>
-    <article class="book-entry" aria-live="polite">${beastPage(mobs[0])}</article></div>`;
+    <article class="book-entry" aria-live="polite">${beastPage(selected)}</article></div>`;
 }
 function beastPage(id) {
   if (!id) return '<p>Bu bölgede eşleşen yaratık yok.</p>';
@@ -199,6 +200,7 @@ function readBeast(root, row) {
   if (row && row === active) return;
   active?.setAttribute('aria-pressed', 'false');
   row?.setAttribute('aria-pressed', 'true');
+  cur().beast = row?.dataset.id;
   const page = root.querySelector('.book-entry');
   page.innerHTML = beastPage(row?.dataset.id);
   page.scrollTop = 0;
@@ -225,7 +227,7 @@ document.addEventListener('input', e => {
   root.querySelector('.book-list').scrollTop = 0;
   readBeast(root, match || root.querySelector('.book-name:not([hidden])'));
 });
-ACT.cxZone = d => { CX.zone = +d.z; redraw(); $('#page').scrollTop = 0; };
+ACT.cxZone = d => { CX.zone = +d.z; cur().beast = null; redraw(); $('#page').scrollTop = 0; };
 // İki görünüm de başlığını ve eylemlerini sabit tutar. Kaynakların kendi kaydırma alanı vardır.
 function bookTitle(name) {
   return `<h2><span>Ansiklopedi</span> ${esc(name)}</h2>`;
@@ -243,7 +245,7 @@ ACT.mob = async d => {
     <p class="sec"><b>Yetenekleri</b></p>${M.skills.map(s => `<div class="node">${sico(SKILLS[s])}<span><b>${SKILLS[s].name}</b>${describe(SKILLS[s])}</span></div>`).join('')}
     </section><section class="book-sources" tabindex="0" aria-label="Kaynaklar"><p class="sec" style="margin-top:8px"><b>Ganimet</b> <span class="mut">kesim başına</span></p>${r.rows.map(x => `<div class="row">${dropIco(x.key)}<div class="grow"><b>${esc(dropLabel(x.key))}</b><br><span class="mut">${x.got} kez düşürdün</span></div><span class="tag rate">${fmtRate(x.rate)}<small>${oneIn(x.rate)}</small></span></div>`).join('')}
     ${r.elite?.length ? `<p class="sec" style="margin-top:8px"><b>Azılı hâli</b> <span class="mut">kesim başına</span></p><div class="chips elc">${r.elite.map(x => `<span class="chip">${esc(dropLabel(x.key))} <b>${fmtRate(x.rate)}</b></span>`).join('')}</div>` : ''}
-    </section></div><div class="mbtns">${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Aşamaya git</button>` : ''}<button class="btn" data-a="closeModal">Kapat</button></div>`, 'beast-detail book-sheet');
+    </section></div><div class="mbtns">${M.boss && M.uniques?.length ? `<button class="btn" data-a="exchange" data-boss="${esc(d.id)}" data-preview="1">İz Takası</button>` : ''}${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Aşamaya git</button>` : ''}<button class="btn" data-a="closeModal">Kapat</button></div>`, 'beast-detail book-sheet');
 };
 ACT.goStage = d => { closeModal(); ACT.gate({ tab: 'zones', zone: d.id.split('-')[0] }); };
 

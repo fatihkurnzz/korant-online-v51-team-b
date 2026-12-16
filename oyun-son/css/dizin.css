@@ -427,6 +427,7 @@
   background:#161622 var(--r-buton_ikincil_v9_9slice,none) center/110% 145% no-repeat!important;border:2px ridge #be9657!important;border-radius:5px!important;
   box-shadow:inset 0 0 0 2px #0c0909!important
  }
+ #game #modal .box.beast-detail>.mbtns:has(.btn:nth-child(3)) .btn {width:min(30%,16em)!important;padding-inline:.25em!important}
  #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn.red {background:#785021 var(--r-buton_kusan_altin_v9_9slice,none) center/112% 148% no-repeat!important}
  #game #modal .box:is(.beast-detail,.cxbox)>.mbtns .btn:active {filter:brightness(1.3)}
  @media (max-height:480px) and (orientation:landscape),(max-width:480px) and (orientation:portrait) {

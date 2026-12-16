@@ -629,3 +629,20 @@
   html #game #modal>.diyar-player .pc-kv small {font-size:11px!important}
  }
 }
+@layer astra {
+ html #game #modal>.diyar-exchange .exchange-stock {
+  display:flex;align-items:center;justify-content:space-between;gap:.5em;margin:0!important
+ }
+ html #game #modal>.diyar-exchange .exchange-stock span {display:flex;align-items:center;gap:.4em;color:#ffe1a2}
+ html #game #modal>.diyar-exchange .ibtn[aria-pressed=true] {
+  border-color:#ffda83!important;box-shadow:inset 0 0 0 2px #a27130,inset 0 0 20px #cc86192a!important;
+  background:#362612 var(--a-kart)!important
+ }
+ html #game #modal>.diyar-exchange .ibtn:focus-visible {outline:2px solid #ffe5a8;outline-offset:2px}
+ html #game #modal>.diyar-exchange>.mbtns [role=status] {
+  min-width:0;flex:1;align-self:center;color:#f6d594;overflow-wrap:anywhere;font:600 1em/1.22 var(--ko-font)
+ }
+ html #game #modal>.box.diyar-exchange>.mbtns .btn {
+  flex:0 0 auto!important;width:auto!important;min-width:6em!important;padding-inline:.65em!important
+ }
+}
