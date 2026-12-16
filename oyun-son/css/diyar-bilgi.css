@@ -688,3 +688,44 @@
  }
  html #game #modal>.diyar-member .kl-management .mbtns>.btn:is([data-a=klTransfer],[data-a=klKick]) {grid-column:1/-1}
 }
+
+/* Yerel diyar kaydı. Özet ve ayrıntılar aynı başlık altında kaydırılır. */
+@layer korant {
+ html.r4-kit #game #modal>.box.realm-info:has(>.diyar) {
+  background:linear-gradient(115deg,#160d0680,#070606a3),var(--r-nb4_deri) center/245px!important;
+  background-blend-mode:normal!important;box-shadow:var(--ko-rim),var(--ko-outline)!important;
+  width:min(91%,clamp(540px,calc(.82 * var(--lw)),1460px))!important;
+  height:min(90%,clamp(320px,calc(.83 * var(--lh)),940px))!important
+ }
+ html.r4-kit #game #modal .realm-info .diyar-title {
+  background:linear-gradient(90deg,#1009037a,#0b070654),var(--a-tas),var(--a-derin)!important;
+  background-blend-mode:normal!important;padding-right:max(50px,9vmin)!important
+ }
+ html.r4-kit #game #modal .realm-info .diyar-title .diyar-heading {
+  max-width:none!important;font-family:var(--ko-font)!important;line-height:1.14!important
+ }
+ #game #modal .realm-info .diyar-title>span {margin-inline-start:auto!important;text-align:right!important}
+ #game #modal .realm-info .diyar-summary:not([hidden]) {grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)!important}
+ #game #modal .realm-info .diyar-summary section {
+  background:var(--a-tas),var(--a-derin)!important;background-blend-mode:normal!important;
+  padding:calc(1.35 * var(--g))!important;box-shadow:inset 0 0 14px #0906079c!important;border:1px solid #97794c!important
+ }
+ #game #modal .realm-info .diyar-summary .srv-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;padding:.4em .3em!important}
+ #game #modal .realm-info .diyar-summary .srv-row span {text-align:left!important}
+ #game #modal .realm-info .diyar-summary :is(th,td) {padding:.36em .28em!important}
+ #game #modal .realm-info .diyar-summary th {
+  background:linear-gradient(#22120554,#10080466),var(--r-nb4_deri) center/180px!important;background-blend-mode:normal!important
+ }
+ #game #modal .realm-info .diyar-foot {justify-content:center!important}
+ #game #modal .realm-info .diyar-foot button {
+  border-image:var(--r-nb3_control_sub) 32 64 fill / 16% 8% stretch!important;
+  padding:.45em 1.5em!important;color:#ffe2ae!important;text-align:center!important;
+  font:700 1.05em/1.18 var(--ko-font)!important;text-shadow:0 1px 3px #080502!important
+ }
+ #game #modal .realm-info .diyar-extra .srv-card {
+  background:linear-gradient(110deg,var(--crest-tint),#100c0985),var(--a-tas),var(--a-derin)!important;
+  border:1px solid #a17d44!important;box-shadow:inset 0 0 18px #0103088c!important
+ }
+ .realm-info .srv-card.f-sancak {--crest-tint:#103571ab}
+ .realm-info .srv-card.f-ocak {--crest-tint:#681510ad}
+}
