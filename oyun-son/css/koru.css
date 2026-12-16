@@ -823,3 +823,19 @@
   }
  html.r4-astra #tut[data-city-guide] .tarrow svg {display:none!important}
 }
+
+@layer korant {
+ /* Yetenek dersi ayrıntı sütununda kalır. Ağacın tamamı ve yuvalar görünür. */
+ html.r4-astra #game:has(> #tut[data-city-guide]:not([hidden]) .show-loadout) #page .talent-detail > * {visibility:hidden}
+ html.r4-astra #game:has(> #tut[data-city-guide]:not([hidden]) .show-loadout) #page .talent-detail {background:var(--ko-dialog)!important}
+ html.r4-astra #game:has(> #tut[data-city-guide]:not([hidden]) .show-loadout) #page .talent-load {order:-1!important}
+ html.r4-astra #game #tut[data-city-guide] .tbub.show-loadout {
+  width:100%;padding:10px 12px!important;align-items:center
+ }
+ html.r4-astra #game #tut[data-city-guide] .show-loadout .tpor {display:none}
+ html.r4-astra #game #tut[data-city-guide] .show-loadout .tb {justify-content:center!important}
+ html.r4-astra #game #tut[data-city-guide] .show-loadout :is(.ttxt,.ttype) {line-height:1.25!important}
+ @media (max-width:760px), (max-height:355px) {
+  html.r4-astra #game #tut[data-city-guide] .show-loadout .tname {display:none}
+ }
+}

@@ -896,7 +896,7 @@ function guide() {
     return withBtn(hubOr('.blabel[data-id="child"]', `Nessa güvende. <b>Bran</b>’a dokunup kardeşlerle konuşabilir veya yeteneklerini incelemeye geçebilirsin.`, 'Bran ve Nessa sana teşekkür ediyor.'), 'Devam');
   }
   if (step === 'skills') {
-    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Temel saldırının yanına <b>${LOADOUT_ACTIVES} aktif yetenek</b> koyabilirsin. Pasifler hep etkindir.<br>Yeteneklerin ${temelSeviyeler()} seviyelerde açılır. <b>${SKILL_POINTS_FROM_LEVEL}. seviyeden itibaren</b> puanlarını dağıtabilirsin.`, btn: 'Devam', top: true, loadout: true };
+    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Temel saldırıya <b>${LOADOUT_ACTIVES} aktif yetenek</b> ekle. Pasifler hep etkindir.<br>Yetenekler ${temelSeviyeler()} seviyelerde açılır. <b>${SKILL_POINTS_FROM_LEVEL}. seviyede</b> puan dağıtmaya başla.`, btn: 'Devam', top: true, loadout: true };
     if (title === 'Karakter') return { text: 'Üstteki <b>Yetenek</b> sekmesine dokun.', target: '.tabs [data-id="skill"]' };
     return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklerini görmek için <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
   }
@@ -1066,6 +1066,7 @@ function place() {
   let width = '', margin = 0, card, arrowRoom = true;
   const equipment = g.strip && el?.dataset.a === 'kxEquip' && F;
   const stall = el?.dataset.a === 'npcBuy' && el.closest('.lesson-stall')?.querySelector('figure');
+  const skillPanel = g.loadout && rbox('#page .talent-detail');
   const panel = stall && vis(stall) ? lrect(stall) : null;
   if (g.strip === 'battle') {
     // Yatay ve döndürülmüş görünüm aynı mantıksal ölçülerle hesaplanır.
@@ -1080,10 +1081,14 @@ function place() {
     margin = card ? Math.max(card.x, W - card.x - card.w) : 0;
     width = Math.floor(margin >= 162 ? Math.min(margin - 2 * pad, 310) : Math.min(W - 2 * pad, 380)) + 'px';
   }
+  if (skillPanel) width = Math.floor(skillPanel.w) + 'px';
   if (panel) width = Math.floor(panel.w - 2 * pad) + 'px';
   if (bub.style.maxWidth !== width) bub.style.maxWidth = width;
   const bw = bub.offsetWidth, bh = bub.offsetHeight;
-  if (panel) {
+  if (skillPanel) {
+    x = skillPanel.x + (skillPanel.w - bw) / 2;
+    y = skillPanel.y + (skillPanel.h - bh) / 2;
+  } else if (panel) {
     const reserve = (bh + 3 * pad) + 'px';
     if (stall.style.getPropertyValue('--guide-space') !== reserve) stall.style.setProperty('--guide-space', reserve);
     x = panel.x + (panel.w - bw) / 2;
