@@ -20,7 +20,10 @@
  html #loading.dawn .dawn-controls button>span {position:static!important;transform:none!important;font:inherit!important;letter-spacing:inherit!important}
  html #loading.dawn .dawn-controls button::before,html #loading.dawn .dawn-controls button::after {content:none!important}
  html #loading.dawn .dawn-controls button:focus-visible {outline:2px solid #fff7af;outline-offset:-2px}
- html #loading.dawn .dawn-controls button:active:not(:disabled) {filter:brightness(1.22);scale:.97}
+ html #loading.dawn .dawn-controls button:active:not(:disabled) {filter:brightness(1.22)}
+ @media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-less) #loading.dawn .dawn-controls button:active:not(:disabled) {scale:.97}
+ }
  html #loading.dawn .dawn-controls button[disabled] {filter:saturate(.6);cursor:progress}
  html #loading.dawn:is(.basla,.ready) .arrival-progress[aria-valuenow="100"],
  html #loading.dawn [hidden],html #loading.dawn:is(.basla,.ready) .ld-ipucu,
@@ -46,7 +49,7 @@
 #loading.dawn .dawn-atmosphere {inset:0;overflow:hidden}
 #loading.dawn .dawn-atmosphere i {display:none}
 #loading.dawn .dawn-controls {
- inset:auto 0 var(--dawn-base);
+ inset:auto 0 var(--dawn-base);padding-inline:max(var(--sal,0px),var(--sar,0px),8px);box-sizing:border-box;
  display:flex;flex-direction:column;align-items:center;justify-content:end;gap:max(5px,1.05cqh);
  font:500 clamp(11px,min(1.18cqw,2.48cqh),32px)/1.15 "K11 Sans",Arial,sans-serif;
  text-align:center;color:#ffebbe;text-shadow:0 1px 3px #000;pointer-events:auto
@@ -78,15 +81,15 @@
 #loading.dawn .ld-err {font:inherit!important;letter-spacing:normal!important;color:#ffdcbd;max-height:32cqh}
 @media(prefers-reduced-motion:no-preference){
  html:not(.gfx-low) .dawn .dawn-track i {transition:width .3s ease-out}
- html:not(.gfx-low) .dawn .dawn-atmosphere::before {animation:dawn-ring 3.6s ease-in-out infinite alternate}
- html:not(.gfx-low) .dawn .dawn-atmosphere i {
+ html:not(.gfx-low,.motion-less) .dawn .dawn-atmosphere::before {animation:dawn-ring 3.6s ease-in-out infinite alternate}
+ html:not(.gfx-low,.motion-less) .dawn .dawn-atmosphere i {
   --light:#ffe6b0;position:absolute;display:block;top:76%;left:var(--x);width:max(2px,.24cqw);aspect-ratio:1;border-radius:50%;
   background:var(--light);box-shadow:0 0 5px var(--light);animation:dawn-drift var(--time) linear var(--wait) infinite
  }
  .dawn .dawn-atmosphere i:nth-child(1){--x:8%;--wait:-2s;--time:8s}
  .dawn .dawn-atmosphere i:nth-child(2){--x:26%;--wait:-5s;--time:9s}
  .dawn .dawn-atmosphere i:nth-child(3){--x:19%;--wait:-1s;--time:6s}
- html:not(.gfx-low) .dawn .dawn-atmosphere i:nth-child(n+4){--light:#ff9239}
+ html:not(.gfx-low,.motion-less) .dawn .dawn-atmosphere i:nth-child(n+4){--light:#ff9239}
  .dawn .dawn-atmosphere i:nth-child(4){--x:77%;--wait:-3s;--time:4s}
  .dawn .dawn-atmosphere i:nth-child(5){--x:87%;--wait:-4s;--time:5s}
  .dawn .dawn-atmosphere i:nth-child(6){--x:93%;--wait:-1s;--time:3.5s}

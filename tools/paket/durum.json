@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "98ed34d477a65e464c9a8fec415af54e02952fb0e88ddf07763aae14e48e3d16",
+ "kaynak_karmasi": "3a7c0238c17ee409c62f257b18ad12b891cd6d876e498c9e59b00627625d9e1e",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -520,17 +520,17 @@
   "js/b2d-ocak-y.js": "b3b7c1b3cb32154524d43b7913b678f882720e7efdfcf0ba02dcba3c73a11b7c",
   "js/v51-hud21-sancak.js": "e93472a838bca4f5748d37717dcfb5c868fd95527faea50ff7e8c0aa07801acb",
   "js/v51-hud21-ocak.js": "100f2d809c18e5133e75f0b65d5ce8316d2e042e129cc05b6d3e63899f12c10f",
-  "css/pk-stil-bb048c0ce7.css": "bb048c0ce7a2485e8f0bfb7b0044e2c1699234669c0be476c3115116056dafae",
+  "css/pk-stil-69f3211288.css": "69f32112888ab6853d84fd29912321c423a736e836c953388cde0bcbaf626155",
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-a4a5fb3674.js": "a4a5fb36740722a7e5b97be66136493b6d90a1e33976829cbacd65c09f754ab0",
   "js/pk-oyun-2fd6f501a2.js": "2fd6f501a21393307f723817245afaa805c5daf564bd3ad364e07826006ffdd2",
-  "index.html": "81824f8f6f89df10ddb76caadc8de8f3660b4a93f8b9e9a81d0745c408e701ea"
+  "index.html": "2ce4e24fb612dfe243ce981c6420e53b449989697c0ed9a10b9b060492879427"
  },
  "paketler": {
   "giris": "js/pk-giris-a4a5fb3674.js",
   "oyun": "js/pk-oyun-2fd6f501a2.js",
-  "stil": "css/pk-stil-bb048c0ce7.css",
+  "stil": "css/pk-stil-69f3211288.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
  },
@@ -793,7 +793,7 @@
    "shared/zones.js",
    "vendor/three/addons.js"
   ],
-  "css/pk-stil-bb048c0ce7.css": [
+  "css/pk-stil-69f3211288.css": [
    "kaynak.html",
    "css/fonts.css",
    "css/temel.css",

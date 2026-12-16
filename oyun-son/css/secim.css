@@ -11,7 +11,7 @@
  position:absolute;isolation:isolate;inset:0;z-index:9;container:roster / size;overflow:hidden;
  --foil:#edd4a2;--iris:#202633;--slate:#12151c;--flare:#8dceff2e;--paper:#f3e9d6;
  --story:"Source Serif 4",Georgia,serif;--crest:var(--v16-arma-sancak);
- font:500 14px/1.15 Roboto,sans-serif;color:var(--paper);text-shadow:0 1px 2px #000;
+ font:500 14px/1.15 "K11 Sans",Arial,sans-serif;color:var(--paper);text-shadow:0 1px 2px #000;
  background:linear-gradient(90deg,#05071725,transparent 33%,#0907151f 55%,#09071354)
 }
 #tksel.roster[data-race=ocak] {--iris:#302022;--slate:#1a1415;--flare:#ff633320;--crest:var(--v16-arma-ocak)}
@@ -72,7 +72,8 @@
 .roster-count .set {background:#d3bb8d}
 #tksel.roster section {
  position:absolute;top:12.15cqh;bottom:16.85cqh;right:max(2.75cqw,var(--sar,0px));width:28.5cqw;
- background:linear-gradient(155deg,var(--slate),#0c0d12 80%);
+ background:var(--r-nb4_pirinc,none) center top/208px 6px repeat-x,
+  linear-gradient(155deg,#29211bc9,#0c0b0de8 80%),var(--r-nb4_deri,none) center/240px,var(--slate);
  border:1px solid #9b825b;border-radius:max(6px,.55cqw);box-shadow:inset 0 0 0 3px #09090c, inset 0 0 0 4px #8a795538,0 4px 16px #000b;
  display:flex;flex-direction:column;padding:0 1.25cqw 4.5cqh
 }
@@ -83,13 +84,15 @@
 }
 #tksel.roster .roster-slot {
  display:flex;align-items:center;gap:1.15cqw;min-width:0;padding:.66cqh 1cqw;text-align:left;
- background:var(--slate);border-radius:max(4px,.35cqw);border:1px solid #655949;
+ background:linear-gradient(110deg,#201b17b0,#0d0b0ec9),var(--r-nb4_deri,none) center/190px,var(--slate);
+ border-radius:max(4px,.35cqw);border:1px solid #655949;
  box-shadow:inset 0 1px 0 #fff1;overflow-wrap:anywhere
 }
 #tksel.roster .roster-slot.on {
- background:linear-gradient(105deg,var(--iris),var(--slate));
+ background:radial-gradient(ellipse at 25% 0%,#dda85636,transparent 78%),
+  linear-gradient(105deg,var(--tint),#18100cb5),var(--r-nb4_deri,none) center/190px,var(--iris);
  border-color:#c6a66d;
- box-shadow:inset clamp(2px,.21cqw,4px) 0 #f4d599, inset 0 1px #ffedbb16
+ box-shadow:inset clamp(2px,.21cqw,4px) 0 #f4d599, inset 0 1px #ffedbb47,inset 0 0 0 3px #0b070577,inset 0 0 0 4px #bd975035
 }
 #tksel.roster .roster-slot.on::after {
  content:"";position:absolute;top:11%;right:4%;width:clamp(7px,.72cqw,14px);height:clamp(4px,.35cqw,7px);
@@ -103,7 +106,7 @@
 .roster-details {display:grid;min-width:0;gap:.65cqh}
 #tksel.roster .roster-slot b {font:700 max(13px,1.5cqw)/1.12 var(--story);color:#f8e3bc}
 #tksel.roster .roster-slot:is(.on,.roster-add) b {color:var(--foil)}
-#tksel.roster .roster-slot small {font:500 max(11px,.99cqw)/1.16 Roboto,sans-serif;color:#e6ddce}
+#tksel.roster .roster-slot small {font:500 max(11px,.99cqw)/1.16 "K11 Sans",Arial,sans-serif;color:#e6ddce}
 #tksel.roster .roster-slot small.roster-role {color:#cbbda8}
 #tksel.roster .roster-add {flex-direction:column;justify-content:center;text-align:center;gap:1.5cqh}
 #tksel.roster .roster-add b {font-size:max(13px,1.39cqw)}
@@ -111,7 +114,7 @@
  position:absolute;right:max(2.75cqw,var(--sar,0px));bottom:max(5.8cqh,var(--sab,0px));
  width:28.5cqw;min-height:max(44px,8.05cqh);padding:.3em .6em;
  border:1px solid #d7b078;border-radius:max(4px,.4cqw);box-shadow:inset 0 0 0 2px #5d371a,0 2px 5px #060309;
- background:#764318 var(--reg-gold);font:700 max(13px,min(1.44cqw,3.4cqh))/1.15 Roboto,sans-serif;
+ background:#764318 var(--reg-gold);font:700 max(13px,min(1.44cqw,3.4cqh))/1.15 "K11 Sans",Arial,sans-serif;
  text-transform:uppercase;letter-spacing:.025em;overflow-wrap:anywhere;color:#fff5d7
 }
 #tksel.roster p {
@@ -154,7 +157,7 @@
 }
 #tksel.roster .roster-slot[data-class=warrior] img {scale:1.22;transform-origin:50% 12%}
 #tksel.roster .roster-level {font-weight:700;color:var(--edge);white-space:nowrap}
-#tksel.roster .roster-add {background:#0b0d12;border-color:#564e42;box-shadow:inset 0 0 .55cqw #0004}
+#tksel.roster .roster-add {background:radial-gradient(ellipse,#3c2b1c65,transparent 72%),#0e0c0bb8;border-color:#806543;box-shadow:inset 0 0 .55cqw #0004}
 #tksel.roster .roster-add b>span:first-child {color:#d7bd85;text-shadow:none}
 #tksel.roster h2::before,#tksel.roster h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ac8a50)}
 #tksel.roster h2::after {scale:-1 1}

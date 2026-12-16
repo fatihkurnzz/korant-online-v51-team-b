@@ -553,7 +553,9 @@
  gap:.98cqh;padding:1.6cqh 4.3cqw;color:#f3dbad;text-align:center;
  border:max(1px,.12cqw) solid #ac8e51;border-radius:1.6cqh;
  box-shadow:0 .3cqh 1cqh #000b,inset 0 0 0 2px #100f16;
- background:linear-gradient(120deg,#171723f7,#0c0a0ff7);
+ background:var(--r-nb4_pirinc,none) top center/208px 6px repeat-x,
+  radial-gradient(ellipse at 50% 0%,#cc893124,transparent 68%),
+  linear-gradient(120deg,#211914d9,#0c0a0fef),var(--r-nb4_deri,none) center/240px,#171412;
  font:500 max(11px,.97cqw)/1.22 "K11 Sans",Arial,sans-serif
 }
 #p26perde .passage>b {
@@ -563,14 +565,14 @@
 #p26perde .passage small {font:inherit;max-width:100%;color:#f4e3c6;text-wrap:balance}
 #p26perde .passage-meter {
  display:flex;align-items:center;justify-content:center;gap:.45em;
- position:relative;isolation:isolate;width:100%;height:max(20px,3.85cqh);
+ position:relative;isolation:isolate;width:100%;height:max(24px,3.85cqh);
  color:#fff4d2;text-shadow:0 1px 2px #000,0 0 3px #000;
  box-shadow:inset 0 1px 4px #000;border:1px solid #bb9859;
  border-radius:.6cqh;overflow:hidden;background:#100f13;font-weight:600
 }
 #p26perde .passage-meter i {
  position:absolute;inset:0 auto 0 0;width:25%;z-index:-1;
- background:linear-gradient(#ddb758,#bd8e37 78%,#94611a);border-right:2px solid #ffdd86
+ background:linear-gradient(#ffdc81,#c58a31 32%,#8a4d1d 62%,#d68c34);border-right:2px solid #ffdd86;box-shadow:0 0 .65em #faa9448a
 }
 #p26perde .passage-meter[aria-valuenow="2"] i {width:50%}
 #p26perde .passage-meter[aria-valuenow="3"] i {width:75%}
