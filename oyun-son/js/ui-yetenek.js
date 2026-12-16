@@ -88,7 +88,7 @@ function detail(ctx) {
   const pts = ctx.own && S2.tree ? (ctx.h.tree[S2.tree] || 0) : 0, mp = S2.type === 'active' ? mpCost(mpBase(S2), S.lvl) : 0;
   const need = S2.tree ? `${T ? esc(T.name) + ' ağacına' : 'Ağaca'} ${S2.req} puan${ctx.own ? ` (şu an ${pts})` : ''}` : S2.lvl ? `${S2.lvl}. seviye` : S2.mreq != null ? 'Kullanım dışı' : '—';
   const rows = [['Tür', S2.type === 'passive' ? 'Pasif' : S2.type === 'basic' ? 'Temel saldırı' : 'Aktif'], ...(S2.target && S2.type !== 'passive' ? [['Hedef', TGT[S2.target] || S2.target]] : []), ...(mp ? [['Mana Bedeli', mp]] : []), ...(S2.cd ? [['Bekleme Süresi', `${S2.cd} tur`]] : []), ['Açılış', need]];
-  const btn = !ctx.own ? '<p class="mut talent-prev">Önizleme: bu sınıfın yetenekleri.</p>'
+  const btn = !ctx.own ? `<p class="mut talent-prev">${esc(CLASSES[ctx.cls].name)} · Önizleme</p>`
     : S2.type === 'passive' ? `<p class="mut">${on ? 'Açık pasifler her zaman etkindir; düzene alınmaz.' : 'Açılınca kendiliğinden etkin olur.'}</p>`
     : on ? `<button class="talent-btn ${inL ? '' : 'go'}" data-a="skill" data-id="${S2.id}">${inL ? 'Düzenden çıkar' : 'Savaş düzenine ekle'}</button>` : `<div class="talent-req">${ri('lock')} Kilitli · ${need}</div>`;
   // B3 Tur 16 (yalnız yerleşim): ağaca puan düğmeleri (+1/+5) seçili yeteneğin ağacı açıksa onun, değilse uzmanlık ağacının satırında
@@ -142,4 +142,13 @@ ACT.ytSel = (d, button) => {
   for (const slot of root.querySelectorAll('.talent-ls')) slot.setAttribute('aria-current', String(slot.dataset.skill === d.id));
   root.querySelector('.talent-detail').outerHTML = detail(ctx);
 };
-ACT.ytCls = d => { YV.cls = d.id; YV.sel = null; redraw(); };
+ACT.ytCls = (d, button) => {
+  if (!Object.hasOwn(CLASSES, d.id) || button?.getAttribute('aria-pressed') === 'true') return;
+  const keyboard = button?.matches(':focus-visible');
+  YV.cls = d.id;
+  YV.sel = null;
+  redraw();
+  const selected = document.querySelector('.talent-tools > button[aria-pressed=true]');
+  if (keyboard) selected?.focus({ preventScroll:true });
+  selected?.scrollIntoView({ block:'nearest', inline:'nearest' });
+};

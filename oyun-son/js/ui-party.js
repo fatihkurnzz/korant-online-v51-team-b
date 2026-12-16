@@ -15,7 +15,7 @@ import { pathPanel, pathSlot, pathPending, pathLockNote } from './ui-sinif.js'; 
 
 import { PATH, PATHS, pathOf, pathsOf, specTrees } from '../shared/paths.js';
 import { kxView } from './ui-kahraman.js';
-import { ytView } from './ui-yetenek.js'; // 19 Kas gece: yetenek ağacı görünümü (üç dal, bağlı düğümler, sağda bilgi) // 19 Kas gece: Karakter görünümü (yuvalar + 3B + özellikler + envanter)
+import { ytView, YV } from './ui-yetenek.js'; // 19 Kas gece: yetenek ağacı görünümü (üç dal, bağlı düğümler, sağda bilgi) // 19 Kas gece: Karakter görünümü (yuvalar + 3B + özellikler + envanter)
 const PV = { sub: 'eq', slot: null, sk: {} }; // sub: açık bölüm · sk: yetenek görünümü ('tree' ağaçlar · 'path' uzmanlık yolu)
 export const HID = () => mainId(S); // karakterin tek kahramanı
 const nameOf = () => S.name;
@@ -24,6 +24,8 @@ const subTabs = hid => { const sp = statPointsFree(S, hid), kp = skillPointsFree
   return [{ id: 'eq', label: 'Karakter', small: 'Ekipman, nitelik, envanter', icon: 'party', dot: sp > 0 }, { id: 'skill', label: `Yetenek${kp ? ` (${kp})` : ''}`, small: pathPending(hid) ? 'Yol seçilmedi' : 'Ağaç ve yol', icon: 'skills', dot: kp > 0 }, { id: 'unvan', openAction: 'titlePicker', label: 'Unvan', small: 'Başarım unvanları', icon: 'crown' }]; }; // Aşama 5: Unvan sekmesi (ui-kalicilik.js titlesHtml) // 19 Kas gece: Nitelik bölümü Karakter görünümüne katıldı (sekme 'stat' de Karakter'i açar) };
 // d.tab: açılacak bölüm (eq · skill · stat · mst); verilmezse en son bakılan · d.back: geri düğmesinin işlemi
 ACT.party = d => {
+  // Önizleme açık pencereye aittir. Yeni pencerede kendi düzenini göster.
+  if (YV.cls) { YV.cls = null; YV.sel = null; }
   const tab = d?.tab === 'mst' ? 'eq' : SUBS.includes(d?.tab) ? d.tab : SUBS.includes(PV.sub) ? PV.sub : 'eq';
   PV.sub = tab;
   openWin({ title: 'Karakter', tab: tab === 'stat' ? 'eq' : tab, tabs: subTabs(HID()), tabsFn: () => subTabs(HID()), back: (typeof d?.back === 'string' && d.back) || undefined, render: renderParty, onTab: t => { PV.slot = null; PV.sub = t; winTitle(t); } });
