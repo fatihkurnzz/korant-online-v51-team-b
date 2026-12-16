@@ -51,21 +51,11 @@ ACT.gate = d => {
   // Sefer kısayoluna dönüş, son ziyaret edilen zindan veya etkinlik sekmesini taşımamalı.
   GV.tab = d?.tab || 'zones';
   GV.detail = !!d?.zone;
-  if (GV.tab === 'events') GV.returnTo = d?.returnTo || { tab: 'zones' };
   if (d?.zone) GV.zone = +d.zone; else if (!d?.tab) GV.zone = Math.max(...ZONES.filter(z => zoneOpen(z.id)).map(z => z.id));
-  // Savaş kartları kendi sahnesini açar. Etkinlikler geldiği sahneye döner.
+  // Etkinliklere Takvim ve Rehber üzerinden girilir. Savaş kartları ayrı sayfalardır.
   const heading = { zones: 'Sefer', dungeons: 'Zindan', events: 'Etkinlikler' };
-  const target = GV.tab === 'events' ? GV.returnTo.tab : 'events';
-  const link = { id: target, label: heading[target], openAction: 'gateLink' };
   openWin({ title: 'Kapı', displayTitle: () => heading[GV.tab], scr: 'sefer', tab: GV.tab,
-    tabs: [link], render: renderGate, load: loadGate });
-};
-ACT.gateLink = d => {
-  if (d.id === 'events') {
-    ACT.gate({ tab: 'events', returnTo: { tab: GV.tab, zone: GV.detail ? GV.zone : undefined } });
-  } else if (GV.tab === 'events' && d.id === GV.returnTo.tab) {
-    ACT.gate(GV.returnTo);
-  }
+    render: renderGate, load: loadGate });
 };
 async function loadGate(tab) {
   if (tab === 'zones') await new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = GATE_MAP; }); // P28: bölge sayfası arka planı (yeni dünya haritası; Kapı açılınca iner)
@@ -228,7 +218,7 @@ ACT.vsBack = () => {
   const mode = VS?.args?.mode;
   if (mode === 'clanboss') return ACT.clan({ tab: 'av' });
   if (['arena', 'live', 'banner'].includes(mode)) return ACT.meydan({ tab: 'fight' });
-  ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone, returnTo: GV.returnTo });
+  ACT.gate({ tab: GV.tab === 'pvp' ? 'zones' : GV.tab, zone: GV.zone });
 };
 // 20 Kas: VS ekranında yaratığın zayıf (▲, +%RULES.weak hasar alır) ve dirençli (▼) elementleri; yalnız yaratıklarda (PvE)
 const EL_TXT = { fire: 'Ateş', ice: 'Buz', bolt: 'Yıldırım' };

@@ -1920,7 +1920,6 @@ export const EN_UI = {
   'Solda sen, sağda düşmanlar. Hazırsan savaşı başlat.': 'You on the left, enemies on the right. Start the battle when you\'re ready.',
   'İlk aşamaya dokun.': 'Tap the first stage.',
   'Bölgelere dön.': 'Return to the zones.',
-  'Sefer’e dön.': 'Return to the campaign.',
   'Bölgeyi aç.': 'Open the zone.',
   'Bu pencereyi kapatıp Savaş’tan Sefer’i seç.': 'Close this window and select Campaign under Battle.',
   'Savaşa Kapı’dan çıkılır. Ortadaki': 'You head to battle through the Gate. Tap the',

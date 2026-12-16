@@ -234,7 +234,7 @@ export const SECTIONS = [
       '# Şan Dükkânı ve Market', `Şan Dükkânı’nda Can, Saldırı ve Savunma için kalıcı Bonus alınır (her seviye karaktere +%${HALL.pct * 100}, en çok ${HALL.max} seviye). Meydan Marketi günlük sınırlı ürünler satar: ${ARENA_SHOP.map(s => s.name).filter((n, i, a) => a.indexOf(n) === i).join(', ')}.`],
     tip: 'Meydan’da savunmanı yapay zekâ oynar; savunma için eşyalarını ve yeteneklerini sağlam tut.' },
 
-  { id: 'zindan', icon: 'portal', title: 'Zindanlar ve Etkinlikler', go: { act: 'gateEvents', label: 'Kapı: Etkinlikler' },
+  { id: 'zindan', icon: 'portal', title: 'Zindanlar ve Etkinlikler', go: { act: 'gateEvents', label: 'Etkinlikler' },
     intro: 'Bölge aşamalarından sonra gelen zindanlar kaynak ve eşya kazandırır; çoğunun günlük hakkı ya da zamanı vardır.',
     items: () => ['# Bölgeler', tbl(['Bölge', 'Seviye'], ZONES.map(z => [z.name, `${z.lv[0]}–${z.lv[1]}`])),
       `Her bölgede 25 aşama vardır; bölge son Boss’uyla biter. Tur kademeleri: ${STAGE_TIERS.map(t => t.name).join(', ')}; sonraki tur önceki turun son Boss’u geçilince açılır ve daha zorlu ama daha çok ödüllüdür. Günlük Boss’lar ilk geçişten sonra günde bir kez ödül verir.`,

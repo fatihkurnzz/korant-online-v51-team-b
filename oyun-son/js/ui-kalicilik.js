@@ -779,7 +779,6 @@ const toGate = (pre, text, away) => (vis(q1(SV_GO)) ? { text: '<b>Sefer</b>’i 
 // strip: ince şerit — 'battle' savaşta altta (düğmelerle yetenekler arasında), 'modal' açık pencerenin dışında
 function guideToCampaign() {
   if (vis(q1('.sf-diyar'))) return { text: 'Bölgelere dön.', target: '.sf-diyar' };
-  if (vis(q1('[data-a="gateLink"][data-id="zones"]'))) return { text: 'Sefer’e dön.', target: '[data-a="gateLink"][data-id="zones"]' };
   if (vis(q1('.road-pin[aria-current="location"]'))) return { text: 'Bölgeyi aç.', target: '.road-pin[aria-current="location"]' };
   return { text: 'Bu pencereyi kapatıp Savaş’tan Sefer’i seç.', target: '#win header [data-a="closeWin"]' };
 }

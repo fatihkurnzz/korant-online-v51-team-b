@@ -19,10 +19,10 @@
   border:var(--line) solid var(--metal2)!important;border-radius:var(--round)!important;box-shadow:var(--trim),0 10px 48px #020206cf!important;
   font:500 var(--txt)/1.22 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;text-shadow:0 1px 3px #000
  }
- #game #win[data-scr=sefer] :is(.frame,header,h2,.tabs,.wbody,.page,button)::before,
- #game #win[data-scr=sefer] :is(.frame,header,h2,.tabs,.wbody,.page,button)::after,
- #game #win[data-scr=sefer] header>:not(h2,.x,.wres),#game #win[data-scr=sefer] .tabs button>:not(span:last-child),#game #win[data-scr=sefer] .tabs button>i {display:none!important;content:none!important}
- #game #win[data-scr=sefer]>.frame>header,#game #win[data-scr=sefer]>.frame>header h2,#game #win[data-scr=sefer] .wbody,#game #win[data-scr=sefer] nav.tabs,#game #win[data-scr=sefer] #page {
+ #game #win[data-scr=sefer] :is(.frame,header,h2,.wbody,.page,button)::before,
+ #game #win[data-scr=sefer] :is(.frame,header,h2,.wbody,.page,button)::after,
+ #game #win[data-scr=sefer] header>:not(h2,.x,.wres) {display:none!important;content:none!important}
+ #game #win[data-scr=sefer]>.frame>header,#game #win[data-scr=sefer]>.frame>header h2,#game #win[data-scr=sefer] .wbody,#game #win[data-scr=sefer] #page {
   position:relative!important;inset:auto!important;float:none!important;transform:none!important;translate:none!important;zoom:1!important;
   background:none!important;border:none!important;box-shadow:none!important;border-radius:0!important;clip-path:none!important;
   margin:0!important;padding:0!important;min-height:0!important;min-width:0!important;width:auto!important;height:auto!important;
@@ -41,14 +41,6 @@
   padding-bottom:0!important;transform:none!important
  }
  #game #win[data-scr=sefer] header .x {position:absolute!important;inset:50% .25% auto auto!important;transform:none!important;translate:0 -50%!important;width:max(44px,5cqw)!important;height:max(44px,5cqw)!important;font-size:18px!important;background:var(--a-ui_halk_icon_btn_close) center/75% no-repeat!important;color:transparent!important}
- #game #win[data-scr=sefer] nav.tabs>button {
-  display:grid!important;place-items:center!important;flex:none!important;position:static!important;
-  padding:0!important;margin:0!important;transform:none!important;translate:none!important;
-  min-height:44px!important;width:100%!important;height:max(44px,8.6cqh)!important;
-  color:#ecd09c!important;background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important;
-  font:600 max(13px,1.66cqw)/1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;border:none!important;box-shadow:none!important
- }
- #game #win[data-scr=sefer] .tabs button>span:last-child {font:inherit!important;color:inherit!important;text-transform:none!important;overflow:visible!important;white-space:normal!important}
  #game #win[data-scr=sefer] #page {display:block!important;padding-left:1.4cqw!important;overflow:auto!important}
  #game #win[data-scr=sefer] header .wres {
   display:flex!important;position:absolute!important;inset:0 max(5.9cqw,46px) auto auto!important;
@@ -374,28 +366,12 @@
  }
 }
 
-/* Etkinlik bağlantısı başlıkta kalır. Sahnenin yanında ikinci savaş menüsü yok. */
+/* Savaş kartından doğrudan girilen sahne tüm içerik alanını kullanır. */
 @layer korant {
  html.r4-astra #game #win.full[data-scr=sefer]>.frame .wbody {
   display:grid!important;position:static!important;grid-template-columns:minmax(0,1fr)!important;overflow:hidden!important;
   grid-template-rows:minmax(0,1fr)!important;padding-top:1.6cqh!important
  }
- html.r4-astra #game #win.full[data-scr=sefer]>.frame .wbody>nav.tabs {
-  display:flex!important;flex-direction:column!important;position:absolute!important;inset:0 auto auto 36%!important;
-  z-index:4!important;padding:0!important;overflow:visible!important;border:none!important;
-  width:clamp(100px,19%,240px)!important;height:max(44px,8.1cqh)!important;
-  background:none!important;align-items:center!important;justify-content:center!important
- }
- html.r4-astra #game #win.full[data-scr=sefer]>.frame nav.tabs>button[data-a=gateLink] {
-  display:grid!important;place-items:center!important;height:100%!important;min-height:44px!important;
-  background:var(--r-nb3_control_sub) center/100% min(85%,54px) no-repeat!important;
-  color:#ffe3a6!important;font:700 clamp(13px,1.48cqw,24px)/1 var(--ko-font)!important
- }
- html.r4-astra #game #win.full[data-scr=sefer] nav.tabs>button[data-a=gateLink]:focus-visible {
-  outline:2px solid #ffe0a0!important;outline-offset:-3px
- }
-}
-@layer korant {
  html.r4-astra #game #win.full[data-scr=sefer] #page #bkCard .bk-eylem .zbtns .btn {
   font:700 clamp(12px,1.25cqw,19px)/1.1 var(--ko-font)!important;
   padding-inline:.35em!important;letter-spacing:.015em!important
