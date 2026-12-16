@@ -107,7 +107,7 @@
   flex:0 0 max(44px,calc(.068 * var(--lh)))!important;padding:0!important;order:-2!important;
   background:#151520 var(--r-buton_ikincil_v9_9slice) center/129% 135% no-repeat!important;
   background-blend-mode:normal!important;border-color:var(--brass)!important;
-  font:700 max(26px,1.45em)/1 Georgia,serif!important
+  font:700 clamp(26px,1.45em,30px)/1 Georgia,serif!important
  }
  html.r4-kit #game #modal .dlgbox .dlg .dlg-btns button.dlg-b[data-a] {
   border:0!important;background:none!important;box-shadow:none!important;
