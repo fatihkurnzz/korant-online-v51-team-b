@@ -551,3 +551,35 @@
   --guild-face:var(--a-ui_halk_btn_disabled)
  }
 }
+
+@layer korant {
+ html #game #win #page .guild-desk .guild-row button.guild-profile {
+  display:flex!important;align-items:center;gap:var(--g);flex:1 1 0!important;min-width:0!important;max-width:none!important;
+  height:auto!important;padding:0!important;text-align:left!important;white-space:normal!important;
+  color:#ffe3ac!important;background:none!important;border:0!important;box-shadow:none!important;
+  font:inherit!important;text-transform:none!important
+ }
+ html #game #win #page .guild-profile>span {min-width:0;overflow-wrap:anywhere;line-height:1.3}
+ html #game #win #page .guild-profile .mut {color:#e1d4bb!important;font:500 max(11px,.92em)/1.3 "K11 Sans",sans-serif!important}
+ html #game #win #page .guild-profile:active>span {color:#fff}
+ html #game #win #page .guild-desk .guild-row:not([hidden]) {
+  background:var(--guild-row)!important;border-color:#9c804e!important
+ }
+ html #game #win #page .guild-desk .guild-row>.btn:enabled {
+  background:var(--guild-gold) center/100% 100% no-repeat!important;white-space:normal!important;height:auto!important;overflow-wrap:anywhere
+ }
+ html #game #modal:not([hidden]):has(>.kl-wide>.cp) {background:transparent!important;backdrop-filter:none!important}
+ html #game #modal>.box.kl-wide:has(>.cp) {
+  background:var(--a-ui_halk_panel_center_tile_512) center/340px!important;
+  grid-template-rows:auto minmax(0,1fr)!important
+ }
+ html #game #modal>.box.kl-wide:has(>.cp)>h2 {
+  text-align:left!important;padding:.6em 54px .6em 1em!important;min-height:44px;
+  overflow-wrap:anywhere;color:#ffda92!important;font:700 clamp(14px,3.1vmin,27px)/1.2 var(--ko-font)!important
+ }
+ html #game #modal>.kl-wide .cp-list .kl-mem>div {
+  background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat!important;
+  flex-wrap:wrap;overflow-wrap:anywhere
+ }
+ html #game #modal>.kl-wide .cp-act button {min-height:44px!important}
+}

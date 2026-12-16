@@ -364,7 +364,8 @@ ACT.frameSel = () => ACT.avatarPick();
 ACT.frameSet = async d => { if (await run('rank.frame', { id: d.id || null })) { hooks.hud(); ACT.frameSel(); } };
 // Klan sayfası (sıralamadan): sancak, üyeler, tanıtım, seviye; klansız bakan başvurabilir
 ACT.clanPage = async d => {
-  const r = await run('clan.page', { id: d.id }); if (!r) return;
+  const view = cur();
+  const r = await run('clan.page', { id: d.id }); if (!r || cur() !== view) return;
   const c = r.clan, F = FACTIONS[c.faction], ok = r.me.power >= c.minPower;
   const act = !r.me.clanless || !r.me.same || c.mine ? '' : c.members.length >= c.max ? '<button class="btn" disabled>Dolu</button>'
     : r.me.applied ? '<button class="btn" disabled>Başvurdun</button>'
@@ -375,10 +376,16 @@ ACT.clanPage = async d => {
     </div><div class="cp-list"><h3>Üyeler</h3><div class="board kl-mem">${c.members.map(m => `<div><b>${esc(m.name)}</b><span>${RANKS[m.rank].name} · Sv. ${m.lvl} · ${fmt(m.power)} güç</span></div>`).join('')}</div>
     </div><div class="mbtns cp-act">${act ? `<span class="cp-req ${ok ? '' : 'low'}">Gereken güç: <b>${fmt(c.minPower)}</b>${ok ? '' : ` (sende ${fmt(r.me.power)})`}</span>` : ''}${act}</div></div>`, 'kl-wide');
 };
-ACT.cpGo = async d => {
-  const r = await run(d.open === '1' ? 'clan.join' : 'clan.apply', { id: d.id }); if (!r && d.open === '1') return;
-  closeModal(); toast(d.open === '1' ? 'Klana katıldın.' : 'Başvurun gönderildi.');
-  if (d.open === '1') ACT.clan({ tab: 'genel' });
+ACT.cpGo = async (d, button) => {
+  if (button.disabled) return;
+  button.disabled = true;
+  const joining = d.open === '1';
+  const r = await run(joining ? 'clan.join' : 'clan.apply', { id: d.id });
+  if (!r) { button.disabled = false; return; }
+  if (button.isConnected) closeModal();
+  toast(joining ? 'Klana katıldın.' : r.joined ? 'Başvurun onaylanmış.' : 'Başvurun gönderildi.');
+  if (S.clan) ACT.clan({ tab: 'genel' });
+  else if (cur()?.scr === 'klanara') reload();
 };
 
 // ---------- Taş Yemini: şampiyon (meydan birincisi), lider klan (en güçlü klan), üstün ırk (haftalık sefer) ----------

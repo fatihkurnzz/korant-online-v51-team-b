@@ -1,3 +1,4 @@
+import { partyPower } from '../shared/hero.js';
 // Klan Karargâhı: klansız oyuncunun ekranı (klan arama, davetler, kurma) ve klan evi
 // (Genel, Üyeler, Görevler, Dükkân, Sancak, Oba Avı). Kural hesaplamaz: tablolar shared/clan.js'ten okunur,
 // her işlem sunucuya sorulur (clan.*), ekrandaki sayılar clan.view yanıtından ve oyuncu kaydından gelir.
@@ -127,8 +128,11 @@ function lobby(tab) {
   if (!D) return loading;
   const query = cur().queries.get(tab) || '', key = searchKey(query);
   const matches = c => searchKey(c.name).includes(key);
-  const row = (c, btn, note = '') => `<div class="guild-row"${matches(c) ? '' : ' hidden'} data-guild="${esc(c.name)}">${bannerSvg(c.banner, 'md')}<div class="grow"><b>${esc(c.name)}</b> <span class="chip">Sv. ${c.lvl}</span><br><span class="mut">${c.members}/${c.max} üye · ${c.open ? 'herkese açık' : 'başvuruyla'}${c.minPower ? ` · en az ${fmt(c.minPower)} güç` : ''}${note}</span></div>${btn}</div>`;
+  const row = (c, btn, note = '') => `<div class="guild-row"${matches(c) ? '' : ' hidden'} data-guild="${esc(c.name)}"><button type="button" class="guild-profile grow" data-a="clanPage" data-id="${esc(c.id)}" title="Klanı incele">${bannerSvg(c.banner, 'md')}<span><b>${esc(c.name)} ›</b> <span class="chip">Sv. ${c.lvl}</span><br><span class="mut">${c.members}/${c.max} üye · ${c.open ? 'herkese açık' : 'başvuruyla'}${c.minPower ? ` · en az ${fmt(c.minPower)} güç` : ''}${note}</span></span></button>${btn}</div>`;
+  const power = partyPower(S);
   const join = c => c.members >= c.max ? '<button class="btn sm" disabled>Dolu</button>'
+    : !c.applied && power < c.minPower && !D.invites.some(inv => inv.id === c.id)
+      ? `<button class="btn sm" data-a="clanPage" data-id="${esc(c.id)}">İncele</button>`
     : c.open ? `<button class="btn sm green" data-a="clanJoin" data-id="${esc(c.id)}">Katıl</button>`
     : c.applied ? `<button class="btn sm" data-a="clanUnapply" data-id="${esc(c.id)}">Başvuruyu geri çek</button>`
     : `<button class="btn sm" data-a="clanApply" data-id="${esc(c.id)}">Başvur</button>`;
