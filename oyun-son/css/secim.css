@@ -82,14 +82,16 @@
  flex:1;display:grid;grid-auto-rows:minmax(62px,1fr);min-height:0;gap:2.28cqh;overflow:auto;overscroll-behavior:contain;
  scrollbar-color:#be8c47 #0b1018;scrollbar-width:thin;padding:1px
 }
+#tksel.roster .roster-slot[data-race=sancak] {--slot-trim:url(../img/ortak/E-P01.png)}
+#tksel.roster .roster-slot[data-race=ocak] {--slot-trim:url(../img/ortak/K-P01.png)}
 #tksel.roster .roster-slot {
  display:flex;align-items:center;gap:1.15cqw;min-width:0;padding:.66cqh 1cqw;text-align:left;
- background:linear-gradient(110deg,#0c13203d,#0d0b0ec9),var(--reg-row),var(--slate);
+ background:var(--slot-trim,none) left center/100% 100% no-repeat,linear-gradient(110deg,#0c13203d,#0d0b0ec9),var(--reg-row),var(--slate);
  border-radius:max(4px,.35cqw);border:1px solid #655949;
  box-shadow:inset 0 1px 0 #fff1;overflow-wrap:anywhere
 }
 #tksel.roster .roster-slot.on {
- background:radial-gradient(ellipse at 25% 0%,#dda85636,transparent 78%),
+ background:var(--slot-trim,none) left center/100% 100% no-repeat,radial-gradient(ellipse at 25% 0%,#dda85636,transparent 78%),
   linear-gradient(105deg,var(--tint),#0e101859),var(--reg-row),var(--iris);
  border-color:#c6a66d;
  box-shadow:inset clamp(2px,.21cqw,4px) 0 #f4d599, inset 0 1px #ffedbb47,inset 0 0 0 3px #0b070577,inset 0 0 0 4px #bd975035

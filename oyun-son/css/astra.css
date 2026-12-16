@@ -1970,7 +1970,8 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 @layer korant {
  /* Sekme kilidi ve kurtarma günlüğü oyuncunun halkını korur. */
  html.r4-astra #game #gvlock.gv-session .notice-card,
- html.r4-astra #game #tut .rescue-journal {
+ html.r4-astra #game #tut :is(.rescue-journal,.tdone) {
+  --reward-base:url(../img/ortak/E-P06.png);
   --resume:url(../img/ortak/E-A01.png);--resume-down:url(../img/ortak/E-A02.png);
  }
  html.r4-astra #game #gvlock.gv-session .notice-card {
@@ -1979,7 +1980,8 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   box-shadow:var(--ko-rim),var(--ko-outline)!important;align-content:center
  }
  html.r4-astra[data-faction=ocak] #game #gvlock.gv-session .notice-card,
- html.r4-astra[data-faction=ocak] #game #tut .rescue-journal {
+ html.r4-astra[data-faction=ocak] #game #tut :is(.rescue-journal,.tdone) {
+  --reward-base:url(../img/ortak/K-P06.png);
   --resume:url(../img/ortak/K-A01.png);--resume-down:url(../img/ortak/K-A02.png)
  }
  html.r4-astra #game #gvlock.gv-session .notice-card::before {content:none!important}
@@ -2003,10 +2005,23 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   background:var(--ko-dialog)!important;box-shadow:var(--ko-rim),var(--ko-outline)!important;border-color:var(--ko-metal)!important
  }
  html.r4-astra #game #tut .rescue-journal>section::before {content:none!important}
+ html.r4-astra #game #modal>.ledger aside button[data-a=titlePick] {
+  background:var(--title-plate) center/100% 100% no-repeat!important;
+  padding-inline:8%!important;min-height:44px;line-height:1.2!important
+ }
+ html.r4-astra #game #modal>.ledger {--title-plate:url(../img/ortak/E-P02.png)}
+ html.r4-astra[data-faction=ocak] #game #modal>.ledger {--title-plate:url(../img/ortak/K-P02.png)}
+ html.r4-astra #game #tut .tdone .tin .tprize {
+  background:var(--reward-base) center bottom/100% auto no-repeat,linear-gradient(#131823aa,#0b1019)!important;
+  padding-bottom:max(1.8em,14%)!important
+ }
+ html.r4-astra #game #tut .tdone>.tb button[data-t=close] {font-family:var(--ko-font)!important}
+ html.r4-astra #game #tut .tdone>.tb button[data-t=close],
  html.r4-astra #game #tut .rescue-log button[data-t=rescue] {
   border-image:var(--resume) 32 100 fill / 17% min(24px,13%) stretch!important;
   color:var(--ko-light)!important;background:none!important;box-shadow:none!important
  }
+ html.r4-astra #game #tut .tdone>.tb button[data-t=close]:active,
  html.r4-astra #game #tut .rescue-log button[data-t=rescue]:active,
  html.r4-astra #game #gvlock.gv-session button[data-gv=reload]:active {--resume:var(--resume-down)}
  html.r4-astra #game #gvlock.gv-session button[data-gv=reload]:focus-visible {outline:2px solid var(--ko-light);outline-offset:1px}
