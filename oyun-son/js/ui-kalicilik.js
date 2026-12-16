@@ -903,7 +903,7 @@ function typeStart(key) {
   const p = layer.querySelector('.ttxt');
   if (!p) return;
   if (key === TU.typed || reduced() || document.documentElement.classList.contains('gfx-low')) { TU.typed = key; return; }
-  TU.typed = key; clearInterval(TU.tyT); p.style.opacity = '0';
+  TU.typed = key; p.style.opacity = '0';
   TU.tyT = setTimeout(() => { // sözlük katmanı metni çevirsin, sonra kopyala
     if (!p.isConnected || reduced()) return typeStop();
     const c = p.cloneNode(true); c.removeAttribute('role'); c.className = 'ttype'; c.setAttribute('aria-hidden', 'true'); c.setAttribute('translate', 'no'); c.style.opacity = '';
@@ -981,6 +981,8 @@ function tutTick() {
   TU.g = g;
   const sig = `${S.tut.s}|${g.text}|${g.btn || ''}|${g.strip || ''}|${g.target || ''}`;
   if (sig !== TU.sig) {
+    // Eski zamanlayıcı, yeni paneldeki ilk dokunuşu yutmasın.
+    typeStop();
     TU.sig = sig; TU.el = null; TU.scrolled = false;
     const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length, step = S.tut.s + 1; // P26 K4: ormanda rehber Şaman Yashka
     bub.style.removeProperty('max-width');
@@ -1004,9 +1006,9 @@ function place() {
   let R = vis(el) ? lrect(el) : null;
   // yeni hedef ancak yeri birkaç kare oturunca gösterilir (3B etiketler ilk karede köşede durur, çerçeve oradan uçmasın)
   const measuring = R && TU.st < 3;
-  if (measuring) { const k = `${Math.round(R.x)},${Math.round(R.y)},${Math.round(R.w)}`; TU.st = k === TU.lr ? TU.st + 1 : 0; TU.lr = k; if (TU.st < 3) R = null; }
+  if (measuring) { const k = `${Math.round(R.x)},${Math.round(R.y)},${Math.round(R.w)},${Math.round(R.h)}`; TU.st = k === TU.lr ? TU.st + 1 : 0; TU.lr = k; if (TU.st < 3) R = null; }
   // Yeni hedef hareket ederken anlatıcıyı önce ekranın tepesine, sonra hedefe taşıma.
-  bub.classList.toggle('t-measuring', !!measuring && !R && !g.strip);
+  bub.classList.toggle('t-measuring', !!measuring && !R && (!g.strip || el?.dataset.a === 'kxEquip'));
   // Aynı adımda ekranın yönü veya ölçüsü değişirse hedefi yeniden görünür kıl.
   const layout = `${W}/${H}/${view.rot}`;
   if (TU.layout !== layout) { TU.layout = layout; TU.scrolled = false; }
@@ -1090,6 +1092,9 @@ function place() {
     const cx = F.x + F.w / 2, cy = F.y + F.h / 2, dx = x + bw / 2 - cx, dy = y + bh / 2 - cy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
     const t = Math.min(Math.abs(ux) > 1e-3 ? (F.w / 2 + 4) / Math.abs(ux) : 1e9, Math.abs(uy) > 1e-3 ? (F.h / 2 + 4) / Math.abs(uy) : 1e9);
     const ax = cx + ux * (t + 19), ay = cy + uy * (t + 19), ang = Math.atan2(-uy, -ux) * 180 / Math.PI;
+    // Kenardaki hedeflerde kesik bir ok yerine halkayı tek başına bırak.
+    const inset = 29; // 30 px karenin yarım köşegeni ve 7 px salınım.
+    if (Math.min(ax, ay, W - ax, H - ay) < inset) { if (!arrow.hidden) arrow.hidden = true; return; }
     if (arrow.hidden) arrow.hidden = false;
     css(arrow, `left:${Math.round(ax)}px;top:${Math.round(ay)}px;transform:translate(-50%,-50%) rotate(${Math.round(ang)}deg)`);
   } else if (!arrow.hidden) arrow.hidden = true;

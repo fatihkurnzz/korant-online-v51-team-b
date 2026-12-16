@@ -650,7 +650,7 @@
  html.r4-astra #tut .tdone>.tb {display:flex;justify-content:center;flex:none;margin:0}
  html.r4-astra #tut .tdone>.tb button {width:54%;min-height:max(44px,2.7em)!important;font:700 1.06em/1.2 Georgia,serif!important}
  html.r4-astra #tut .tbub.t-measuring {visibility:hidden!important;pointer-events:none!important}
- html.r4-astra #tut .tbub:not(.strip) {transition:none!important}
+ html.r4-astra #tut .tbub {transition:none!important}
  @media (prefers-reduced-motion:reduce) {
   html.r4-astra #tut .tbub.tin-anim {animation:none!important}
  }
