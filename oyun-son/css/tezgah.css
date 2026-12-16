@@ -34,8 +34,9 @@
   border:2px ridge var(--edge);border-radius:.66em;background:var(--dark);
   box-shadow:inset 0 0 0 2px #110d0c,inset 0 0 0 3px #80653f85,0 4px 12px #000a
  }
- #game .stall-shelf {grid-template-rows:auto auto minmax(0,1fr)}
- #game .stall-shelf.single,#game .stall-sell {grid-template-rows:auto minmax(0,1fr)}
+ #game .stall-shelf {grid-template-rows:auto minmax(0,1fr)}
+ #game .stall-shelf.single {grid-template-rows:minmax(0,1fr)}
+ #game .stall-sell {grid-template-rows:auto minmax(0,1fr)}
  #game .stall-owner {display:flex;gap:1em;align-items:center;min-width:0}
  #game .stall-owner b,#game .stall-side>b {color:var(--warm);font:700 1.17em/1.17 var(--serif);text-transform:uppercase}
  #game .stall-owner span {display:block;margin-top:.2em}
@@ -67,10 +68,10 @@
   #game .stall-face {width:33px}
   #game .stall-grid {grid-auto-rows:minmax(62px,auto)}
   #game .stall-item .stall-art {max-width:48px;justify-self:center;width:100%}
-  #game #win .stalls .stall-grid .stall-item {gap:4px;padding:4px!important}
+  #game #win .stalls .stall-grid .stall-item {gap:6px;padding:6px 9px!important}
   #game #win .stalls .stall-filter button {padding:2px!important}
   #game .stall-owner b,#game .stall-side>b {font-size:1em}
-  #game .stall-description .stall-art {width:42px}
+  #game .stall-description .stall-art {width:min(36%,16cqh)}
   #game .stall-description {line-height:1.2}
   #game #win .stalls .stall-description .gn {font-size:1.1em!important}
  }
@@ -159,35 +160,39 @@
   text-align:left!important;justify-content:flex-start!important;letter-spacing:.024em!important
  }
  #game #win.full[data-scr=dukkan] #page .stalls {
-  --stall-surface:var(--r-tooltip_cerceve_v10_9slice,none);
-  --warm:#f2d083;--edge:#ba9958;
-  background:linear-gradient(#080a10cf,#06070acf),var(--r-map_yemin_pazari,url(../sahneler/yemin_pazari.webp)) center/cover
+  --warm:#f6d99a;--edge:#ba9958;
+  background:linear-gradient(#23181268,#100c0aba),var(--r-map_yemin_pazari,url(../sahneler/yemin_pazari.webp)) center/cover
  }
  html[data-faction=ocak] #game #win.full[data-scr=dukkan] #page .stalls {
   --edge:#c49254;--warm:#ffcb8a
  }
  #game #win.full #page .stalls :is(.stall-shelf,.stall-side) {
-  background:#171a24 var(--stall-surface) center/155% 162% no-repeat;
-  border:1px solid var(--edge);box-shadow:inset 0 0 0 2px #131116,inset 0 0 0 3px #a3834d36
+  background:#191614;
+  border-image:url(../img/ortak/U15-kart.png) 48 fill / clamp(7px,1.55cqh,17px) stretch;
+  box-shadow:0 .28em .68em #090704a6
  }
  #game #win.full #page .stalls :is(.stall-tabs,.stall-filter) button {
-  background:#969da7 var(--r-buton_ikincil_v9_9slice,none) center/129% 185% no-repeat!important;
-  background-blend-mode:multiply!important;color:#ffefd9!important;scale:none!important
+  background:url(../img/ortak/U09-sekme.png) center/100% 100% no-repeat!important;
+  border:none!important;color:#ffefd9!important;scale:none!important
  }
  #game #win.full #page .stalls :is(.stall-tabs,.stall-filter) button[aria-pressed=true] {
-  background:#e8d9a8 var(--r-buton_kusan_altin_v9_9slice,none) center/126% 160% no-repeat!important;
-  background-blend-mode:multiply!important;color:#fff8dd!important
+  background-image:url(../img/ortak/U10-sekme-secili.png)!important;color:#fff1bb!important
  }
  #game #win.full .wbody #page .stall-grid :is(.stall-item,.stall-vacant) {
-  color:#e2dcca;background:#07080d var(--stall-surface) center/191% 190% no-repeat!important;
-  background-blend-mode:screen!important;border:1px solid #ac8745!important;border-radius:.52em;
-  box-shadow:inset 0 0 0 2px #070911,inset 0 0 0 3px #af884124!important;
+  color:#e2dcca;background:#171410!important;
+  border:1px solid transparent!important;border-radius:.32em;
+  border-image:url(../img/ortak/U15-kart.png) 48 fill / clamp(5px,1.25cqh,12px) stretch!important;
+  box-shadow:0 2px 4px #09070491!important;
   scale:none!important;scroll-margin-block:3px
  }
  #game #win.full .wbody #page .stall-grid button.stall-item[aria-pressed=true] {
-  background:linear-gradient(110deg,#96612623,transparent 63%),#151926 var(--stall-surface) center/191% 190% no-repeat!important;
-  background-blend-mode:normal!important;
-  border-color:#ffd673!important;box-shadow:inset 0 0 0 2px #947441,inset 0 0 18px #d8a45332!important
+  background:radial-gradient(ellipse at top,#9c602e66,transparent 85%),url(../img/ortak/U14-satir-secili.png) center/100% 100% no-repeat!important;
+  border-image:none!important;border-color:#ffda86!important;
+  box-shadow:inset 0 0 12px #ec9b2440,0 0 6px #fbbe4938!important
+ }
+ #game .stall-description .stall-art {filter:drop-shadow(0 3px 5px #0009)}
+ #game #win.full .wbody #page button.smug-card {
+  border-image:url(../img/ortak/U15-kart.png) 48 fill / clamp(5px,1.35cqh,13px) stretch!important
  }
  #game .stall-grid>p {grid-column:1/-1;align-self:center;text-align:center}
  #game .stall-vacant {display:flex;flex-direction:column;justify-content:center;padding:1em;opacity:.73}
@@ -235,37 +240,31 @@
   }
   #game .stall-main {gap:1.88cqw;grid-template-columns:minmax(0,1fr) 33%}
   #game .stalls .stall-shelf {
-   grid-template-columns:minmax(0,1fr) auto;grid-template-rows:max(44px,5.3cqh) minmax(0,1fr);
-   gap:1.6cqh .66cqw;padding:1.92cqh 1.82cqw 6.9cqh
+   grid-template-rows:max(44px,5.3cqh) minmax(0,1fr);
+   gap:1.6cqh .66cqw;padding:1.92cqh 1.82cqw
   }
-  #game .stalls .stall-shelf.single {grid-template-columns:minmax(0,1fr)}
-  #game .stall-shelf .stall-owner {gap:.65em}
-  #game .stall-shelf .stall-face {width:max(36px,4.6cqh)}
-  #game .stall-shelf .stall-owner b {font-size:1em}
   #game #win.full #page .stalls .stall-filter button {font:600 max(11px,.84em)/1.12 "K11 Sans",Arial,sans-serif!important;padding:.24em .52em!important}
   #game .stalls .stall-grid {
    grid-column:1/-1;grid-auto-rows:minmax(max(80px,calc((100% - 5.6cqh)/3)),auto);
    gap:2.8cqh 1.24cqw;padding:1px
   }
   #game #win.full .wbody #page .stalls .stall-grid .stall-item {
-   grid-template-columns:minmax(0,1fr) min(21%,9cqh);padding:1.2cqh 1.41cqw!important;gap:.35em
+   grid-template-columns:minmax(0,1fr) min(26%,11cqh);padding:1.2cqh 1.41cqw!important;gap:.35em
   }
   #game .stall-item .stall-art {grid-area:1/2;width:100%;justify-self:end}
   #game .stall-item>span:last-child {grid-area:1/1}
-  #game .stalls .stall-grid small {margin-top:1.45em;font-size:max(12px,.88em)}
+  #game .stalls .stall-grid small {margin-top:.78em;font-size:max(12px,.88em)}
   #game .stall-item b,#game .stall-vacant b {font-size:1.07em}
   #game .stall-vacant {padding-inline:1.41cqw}
   #game .stalls .stall-side {padding:4.65cqh 2.44cqw;gap:2.2cqh}
   #game .stall-description {justify-content:safe flex-start;gap:1.65cqh}
-  #game .stall-description .stall-art {width:min(27%,11cqh)}
+  #game .stall-description .stall-art {width:min(40%,16cqh)}
   #game .stall-description .stall-line {order:-1;padding-top:.65em}
   #game .stall-description small {max-width:25em}
   #game #win.full #page .stall-side .stall-pay {min-height:8.4cqh!important}
  }
  @container stalls (width < 960px) or (height < 520px) {
   #game .stall-grid .stall-vacant {display:none}
-  #game .stall-shelf .stall-face {width:26px}
-  #game .stall-shelf .stall-owner {gap:.48em}
   #game .stall-grid .stall-item small {line-height:1.22}
   #game .stall-grid .stall-item .shelf-price {display:block}
   #game .stall-description {justify-content:safe flex-start}

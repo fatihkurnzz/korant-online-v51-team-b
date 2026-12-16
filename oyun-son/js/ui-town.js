@@ -203,7 +203,7 @@ function openShop(k, sub) {
   if (c.face.startsWith('npc_')) p24Img(c.face).then(u => { if (u && TV.shop === k && cur()?.title === shopTitle(k)) redraw(); });
   if (k !== 'halvor') p25bImg();
   if (k === 'halvor') TV.goods = null;
-  openWin({ title: shopTitle(k), displayTitle: k === 'halvor' ? c.name : 'Yemin Pazarı — Silah, Zırh ve Takı', scr: k === 'halvor' ? 'halvor' : 'dukkan', load: async () => k === 'taki' && TV.sub === 'jewels' && !locked('market') ? run('market.list') : null, render: tuccarPage });
+  openWin({ title: shopTitle(k), displayTitle: k === 'halvor' ? c.name : 'Yemin Pazarı', scr: k === 'halvor' ? 'halvor' : 'dukkan', load: async () => k === 'taki' && TV.sub === 'jewels' && !locked('market') ? run('market.list') : null, render: tuccarPage });
 }
 // Tüccar Halvor: yalnız Erzak / Örs Malzemeleri / Genel satış. Öğreticideki ilk alım Halvor penceresinde (ui-ogretici.js)
 ACT.tuccar = () => {
@@ -521,9 +521,11 @@ function stallPage(SH, C) {
   const spec = shop === 'zirh', denied = jewels && locked('market');
   const tabs = stalls.map(k => `<button data-a="stallOpen" data-k="${k}" aria-pressed="${k === shop && !selling}">${esc(SHOPS[k].name)}</button>`).join('');
   const banner = `<div class="stall-tabs" role="group" aria-label="Tezgâhlar">${tabs}<button data-a="tcSub" data-k="sell" aria-pressed="${selling}">Tüccara sat</button></div>`;
-  const heading = `<div class="stall-owner"><div class="stall-face">${shopFace(C)}</div>
-    <div><b>${esc(C.name)}</b>${selling ? `<span>${esc(TV.soz || C.sellSay)}</span>` : ''}</div></div>`;
-  if (selling) return `<section class="stalls">${banner}<div class="stall-sell hv-counter">${heading}${merchantSale()}</div></section>`;
+  if (selling) {
+    const heading = `<div class="stall-owner"><div class="stall-face">${shopFace(C)}</div>
+    <div><b>${esc(C.name)}</b><span>${esc(TV.soz || C.sellSay)}</span></div></div>`;
+    return `<section class="stalls">${banner}<div class="stall-sell hv-counter">${heading}${merchantSale()}</div></section>`;
+  }
   const list = cur()?.data?.listings;
   const products = jewels ? (denied || !list ? [] : pzRows(list).map(x => ({ ...x, left:1 }))) :
     (spec ? SH.armors.filter(x => TV.cls === 'all' || x.cls === TV.cls) :
@@ -561,7 +563,7 @@ function stallPage(SH, C) {
        ${reason || 'Satın al'} · ${price(choice)}</button>`;
   }
   return `<section class="stalls">${banner}
-    <div class="stall-main"><section class="stall-shelf${filters ? '' : ' single'}">${heading}${filters}
+    <div class="stall-main"><section class="stall-shelf${filters ? '' : ' single'}" aria-label="${esc(C.name)}">${filters}
       <div class="stall-grid" data-list-scroll="${position}" role="group" tabindex="0" aria-label="${esc(C.title)}">${cards || '<p>' + empty + '</p>'}${vacancies}</div>
     </section><aside class="stall-side" id="stall-info" aria-live="polite"><b>Seçili eşya bilgisi</b>${details || '<p>' + note + '</p>'}</aside></div></section>`;
 }
