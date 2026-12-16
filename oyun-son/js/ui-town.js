@@ -515,7 +515,27 @@ function tuccarPage() {
 ACT.tcSub = d => { TV.sub = d.k; if (TV.shop === 'taki' && d.k === 'jewels') { const w = cur(); if (w) w.data = null; redrawShelf(); reload(); } else redrawShelf(); };
 ACT.tcCls = d => { TV.cls = d.k; redrawShelf(); };
 ACT.tcBuy = d => buyAtStall(d, tezgahSoz);
-ACT.tcPot = async d => { const r = await run('npc.pot', { k: d.k, n: +d.n }); if (!r) return; toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); redraw(); };
+async function maelisSale(type, payload, announce) {
+  const view = cur();
+  if (!view || view.buying) return;
+  const button = document.querySelector('#page :is([data-a=tcPot],[data-a=ikScroll]):focus-visible');
+  view.buying = true;
+  for (const el of document.querySelectorAll('#page :is([data-a=tcPot],[data-a=ikScroll])')) el.disabled = true;
+  try {
+    const result = await run(type, payload);
+    if (result && cur() === view) announce(result);
+  } finally {
+    delete view.buying;
+    if (cur() === view) {
+      redrawShelf();
+      if (button && document.activeElement === document.body) {
+        const target = document.querySelector('#page .ap-buy:enabled') || document.querySelector('#page .ap-item[aria-pressed=true]');
+        target?.focus({ preventScroll:true });
+      }
+    }
+  }
+}
+ACT.tcPot = d => maelisSale('npc.pot', { k: d.k, n: +d.n }, r => { toast(`${POT[r.k].name} ×${r.n} alındı (elinde ${r.have}).`); });
 ACT.tcPick = d => { const id = +d.id; TV.pick.has(id) ? TV.pick.delete(id) : TV.pick.add(id); TV.last = id; updateMerchant(); };
 ACT.tcPickG = d => { const g = +d.g; TV.pick = new Set(g < 0 ? [] : shopSellable().filter(x => x.g <= g && !x.p && !x.r).map(x => x.id)); updateMerchant(); };
 ACT.tcSell = async () => { const r = await run('npc.sell', { ids: [...TV.pick] }); tezgahSoz(!!r); if (!r) redraw(); if (r) { TV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
@@ -582,7 +602,7 @@ function iksirPage23() {
       <div class="ap-info" aria-live="polite"><b>${esc(sel.name)}${quantity > 1 ? ' × ' + quantity : ''}</b> · ${esc(sel.info)}</div>
       <div class="ap-order">
         ${sel.k ? `<div class="ap-count" role="group" aria-label="Adet">${counts}</div>` : '<span>Alındığında hemen açılır.</span>'}
-        <button class="ap-buy" ${sale} ${reason ? 'disabled' : ''}>${reason || (sel.k ? 'Satın al' : 'Al ve aç') + ' · ' + fmt(price) + ' Akçe'}</button>
+        <button class="ap-buy" ${sale} ${reason || cur()?.buying ? 'disabled' : ''}>${reason || (sel.k ? 'Satın al' : 'Al ve aç') + ' · ' + fmt(price) + ' Akçe'}</button>
       </div>
     </div>
     <details class="ap-guide"><summary>Maelis · Kullanım</summary><div>
@@ -612,7 +632,7 @@ ACT.iksir = d => { if (d?.tab) IV.tab = d.tab === 'scrolls' ? 'scrolls' : 'pots'
     return;
   }
   openWin({ title: IK_TITLE, tab: IV.tab, tabs: [{ id: 'pots', label: 'İksirler', small: 'Can · Mana', pre: POT_TAB }, { id: 'scrolls', label: 'Parşömenler', small: 'Enerji · Meydan', pre: SCROLL_TAB }], onTab: t => { IV.tab = t; }, render: iksirPage }); };
-ACT.ikScroll = async d => { const r = await run('npc.scroll', { id: d.id }); if (!r) return; const x = npcScrolls(S).find(s => s.id === r.id); toast(`${x ? x.name : 'Parşömen'} açıldı${r.loot?.length ? '' : ': bugün +1 meydan hakkı'}.`); if (r.loot?.length) lootToast(r.loot); redraw(); };
+ACT.ikScroll = d => maelisSale('npc.scroll', { id: d.id }, r => { const x = npcScrolls(S).find(s => s.id === r.id); toast(`${x ? x.name : 'Parşömen'} açıldı${r.loot?.length ? '' : ': bugün +1 meydan hakkı'}.`); if (r.loot?.length) lootToast(r.loot); });
 
 const MAILTAB = { sys: 'Gelen', rep: 'Raporlar' };
 // Sekme rozetleri: sistem postası (alınmamış/silinmemiş) ve okunmamış savaş raporları. Veri yüklenince sekme yazıları güncellenir.
