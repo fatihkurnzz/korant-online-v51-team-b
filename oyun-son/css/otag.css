@@ -263,11 +263,22 @@
  html.r4-astra #game #modal>.box.court-confirm>.mbtns>button.btn:is([data-a=rGrantGo],[data-a=rVoteGo]):enabled:active {
   --ko-button:var(--r-nb3_control_primary_down)
  }
+ html.r4-astra #game #modal>.box.court-confirm>.mbtns {
+  background:var(--h-u13) center/100% 100% no-repeat!important
+ }
  html.r4-astra #game #modal>.box.court-confirm>.in {
-  padding-inline:max(16px,calc(var(--gap)*1.65))!important
+  padding-inline:max(16px,calc(var(--gap)*1.65))!important;
+  background:var(--h-u15) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #game #win.full .court .fer-sheet {
+  background:#edd9af var(--r-parsomen_sayfa_v10_9slice) center/100% 100% no-repeat!important;
+  padding:clamp(16px,2.5%,28px) 6%!important
+ }
+ html.r4-astra #game #win.full .court .fer-sheet .fer-meta .chip {
+  background:#382417db!important;color:#ffedc4!important;text-shadow:none!important
  }
  html.r4-astra #game #win.full .court .fer-sheet #rdecree {
-  background:#fff5d2a8!important;color:#3d210f!important;caret-color:#532915!important;
+  background:#fff5d23d!important;color:#3d210f!important;caret-color:#532915!important;
   font:500 max(13px,1em)/1.35 "K11 Sans",Arial,sans-serif!important;
   text-shadow:none!important;box-shadow:inset 0 1px 5px #66380538!important;
   border:1px dashed #916237!important
