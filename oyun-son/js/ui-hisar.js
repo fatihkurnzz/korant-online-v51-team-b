@@ -1,8 +1,9 @@
 // Klan penceresinin Hisar sekmesi: Hisar Kuşatması (haftalık), vergi dağılımı, Irklar Arası Vergi Havuzu, İttifak ve
 // İttifak Yardımı. Kural hesaplamaz: sayılar hisar.view yanıtından (hisarops.js), sabitler shared/content.js HISAR.
 import { S, now } from './api.js';
-import { ACT, esc, fmt, toast, run, showModal, closeModal, confirmBox, reload, cur, med, clockText } from './ui-core.js';
-import { FACTIONS, HISAR } from '../shared/content.js';
+import { ACT, esc, fmt, toast, run, showModal, closeModal, confirmBox, reload, redraw, cur, med, clockText } from './ui-core.js';
+import { FACTIONS, HISAR, weekKey } from '../shared/content.js';
+import { hisarWin } from '../shared/hisar.js';
 import { ri } from './icons.js';
 import { bannerSvg } from './banner.js';
 // P29: Karakaya Hisarı afişi düz dosya (iki halk aynı; p24 ban_hisar_* kalktı)
@@ -31,20 +32,24 @@ const table = (rows, empty) => (rows?.length ? `<div class="board hs-board">${ro
 export function hisarTab(D) {
   const H = D.hs;
   if (!H) return `<p class="mut">Hisar bilgisi alınamadı.</p>`;
-  const O = H.owner, w = H.win, t = now(), settling = !w.open && t >= w.end && t < w.resolveAt;
-  // P25-c (referans 07): tam genişlik banner — hisar görseli arkada, ad / sahip / sonraki kuşatma sağda
+  const O = H.owner, w = H.win, t = now();
+  // nextHisar kapanışta gelecek haftaya geçer. Sonuç için bu haftanın süresini kullan.
+  const current = hisarWin(weekKey(t));
+  const settling = !w.open && t >= current.end && t < current.resolveAt;
+  const date = H.last && new Date(hisarWin(H.last.week).start + 3 * 3600000)
+    .toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const head = `<div class="p25c-ban p25c-hs">${castle(H.f, O)}<div class="p25c-bt"><b class="p25c-name">${esc(H.name)}</b>
       <div class="p25c-sub">${O ? `${bn(O.banner)}<span>Sahibi: <b>${esc(O.name)}</b>${O.mine ? ' <span class="chip up">Senin klanın</span>' : O.ally ? ' <span class="chip">Müttefikin</span>' : ''}</span>` : '<span class="mut">Hisar sahipsiz: vergi Irk Hazinesi’ne gider.</span>'}</div>
       <div class="p25c-when">${w.open ? `<span class="chip hs-live">Kuşatma sürüyor</span> Bitişe <b data-hsend="${w.end}">${clockText(w.end - t)}</b>`
-        : settling ? `<span class="chip">Sonuç hesaplanıyor</span> <b data-hsend="${w.resolveAt}">${clockText(w.resolveAt - t)}</b>`
+        : settling ? `<span class="chip">Sonuç hesaplanıyor</span> <b data-hsend="${current.resolveAt}">${clockText(current.resolveAt - t)}</b>`
         : `Sonraki kuşatma: <b>${slot}</b> · <b data-hsend="${w.start}">${clockText(w.start - t)}</b>`}</div>
     ${w.open ? `<button class="btn red" data-a="mode" data-m="siege" ${H.tries.used < H.tries.max ? '' : 'disabled'}>Kuşat · ${H.tries.used}/${H.tries.max}</button>` : ''}</div></div>`;
-  const board = H.live ? `<div class="p25c-box"><h4>Kuşatma puanları · canlı</h4>${table(H.live, 'Henüz puan yazan klan yok.')}<p class="mut">Klanın: <b>${fmt(H.myScore)}</b> · katkın: <b>${fmt(H.myPart)}</b></p></div>`
-    : `<div class="p25c-box"><h4>Son kuşatma${H.last ? ` · ${H.last.week}. hafta` : ''}</h4>${table(H.last?.top, 'Henüz sonuçlanmış kuşatma yok.')}</div>`;
+  const board = H.live ? `<div class="p25c-box"><h4>Kuşatma puanları · ${settling ? 'geçici' : 'canlı'}</h4>${table(H.live, 'Henüz puan yazan klan yok.')}<p class="mut">Klanın: <b>${fmt(H.myScore)}</b> · katkın: <b>${fmt(H.myPart)}</b></p></div>`
+    : `<div class="p25c-box"><h4>Son kuşatma${H.last ? ` · ${date}` : ''}</h4>${table(H.last?.top, 'Henüz sonuçlanmış kuşatma yok.')}</div>`;
   const inc = H.inc || { own: 0, ally: 0, pool: 0 };
-  const part = (cls, icon, title, who, n) => `<div class="p25c-tx ${cls}"><b>1/3 · ${title}</b><small>${who}</small><em>${ri('akce')} ${fmt(n)}</em></div>`;
+  const part = (cls, title, who, n) => `<div class="p25c-tx ${cls}"><b>1/3 · ${title}</b><small>${who}</small><em>${ri('akce')} ${fmt(n)}</em></div>`;
   const split = `<h3 class="p25c-h">Vergi dağılımı · bu hafta</h3>
-    <div class="p25c-txs">${part('own', 'gate', 'Hisar sahibi', O ? esc(O.name) : 'sahipsiz', inc.own)}${part('ally', 'clan', 'İttifak ortakları', O ? (H.ownerAllies ? `${H.ownerAllies} klan, eşit` : 'ortak yok: sahibe') : '—', inc.ally)}${part('pool', 'chest', 'Irklar arası havuz', 'Büyük Sefer galibine', inc.pool)}</div>`;
+    <div class="p25c-txs">${part('own', 'Hisar sahibi', O ? esc(O.name) : 'sahipsiz', inc.own)}${part('ally', 'İttifak ortakları', O ? (H.ownerAllies ? `${H.ownerAllies} klan, eşit` : 'ortak yok: sahibe') : '—', inc.ally)}${part('pool', 'Irklar arası havuz', 'Büyük Sefer galibine', inc.pool)}</div>`;
   const splitNote = `<p class="mut">Irkın pazar vergisi ve ilan ücretleri hisarın sahibi varsa üçe bölünür: klan payları klan hazinesine geçer (klan ekranı açılınca), yuvarlama küsuratı havuza gider. Hisar sahipsizken vergi eskisi gibi Irk Hazinesi’ne akar.</p>`;
   const L = H.pool.last;
   const pool = `<div class="row hs-pool">${med('chest')}<div class="grow"><b>Irklar Arası Vergi Havuzu: ${ri('akce')} ${fmt(H.pool.now)} akçe</b><br>
@@ -67,10 +72,22 @@ export function hisarTab(D) {
   const rules = `<p class="mut">Hisar Kuşatması her hafta ${slot} (UTC+3) arasında yapılır. Bu pencerede Hisar Kuşatması savaşları ayrı ${HISAR.tries} hak verir ve puanı klanının hisar puanına yazılır; pencere bitince en yüksek puanlı klan bir sonraki kuşatmaya kadar hisarın sahibi olur.</p>`;
   const sum = `<div class="p25c-box"><h4>İttifak ve yardım</h4>${A.inv.length ? `<p class="p25c-c"><b translate="no">${esc(A.inv[0].name)}</b> ittifak teklif etti${A.inv.length > 1 ? ` (+${A.inv.length - 1})` : ''}</p>` : ''}
     <p class="p25c-c">${A.id ? `İttifak: ${A.clans.length} klan` : 'Klanın bir ittifakta değil'}</p><p class="p25c-c">Yardım: Bugünkü ödül ${H.helpToday}/${H.helpMax}</p>${J ? `<p class="p25c-c">Klanının işi: <b data-hsend="${J.end}">${clockText(J.end - t)}</b></p>` : ''}</div>`;
-  return `<div class="siege-view">${head}${board}</div>
-    ${split}<div class="p25c-two">${pool}${sum}</div>${ally}${help}${splitNote}${rules}`;
+  const sections = [['siege', 'Kuşatma'], ['tax', 'Vergi ve havuz'], ['ally', 'İttifak ve yardım']];
+  const active = cur()?.hisarSection || 'siege';
+  const nav = sections.map(([key, label]) => `<button data-a="hsSection" data-id="${key}" aria-pressed="${active === key}">${label}</button>`).join('');
+  const detail = active === 'tax' ? split + pool + splitNote : active === 'ally' ? ally + help :
+    `<div class="siege-view">${head}${board}</div>
+     <div class="p25c-two">${pool}${sum}</div>${rules}`;
+  return `<div class="hs-sections" role="group" aria-label="Hisar bölümleri">${nav}</div>
+    <div class="hs-detail" data-list-scroll="hisar-${active}" tabindex="0">${detail}</div>`;
 }
-
+ACT.hsSection = ({ id }) => {
+  const w = cur();
+  if (w?.tab !== 'hisar' || !['siege', 'tax', 'ally'].includes(id) || (w.hisarSection || 'siege') === id) return;
+  w.hisarSection = id;
+  redraw();
+  document.querySelector(`#win [data-a="hsSection"][data-id="${id}"]`)?.focus({ preventScroll: true });
+};
 ACT.hsInvite = async () => {
   const r = await run('ally.list'); if (!r) return;
   showModal(`<h2>İttifak teklifi</h2><div class="in"><p>Aynı halktan, ittifakı olmayan klanlar</p><div class="hs-list">${r.clans.map(c => `<div class="row">${bn(c.banner)}<div class="grow"><b>${esc(c.name)}</b><br><span class="mut">Sv. ${c.lvl} · ${c.members} üye</span></div><button class="btn sm green" data-a="hsSend" data-id="${esc(c.id)}" ${c.sent ? 'disabled' : ''}>${c.sent ? 'Gönderildi' : 'Teklif et'}</button></div>`).join('') || '<p class="mut">Uygun klan yok.</p>'}</div></div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'kl-wide diyar-dialog diyar-alliance');
