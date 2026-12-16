@@ -18,7 +18,7 @@ def run(paths, verify):
     entries = read_kit()
     record = base / 'nb45.json'
     proof = json.loads(record.read_text())
-    if len(proof) != 58 or 'nb5_afacan' in proof:
+    if len(proof) != 60 or 'nb5_afacan' in proof:
         raise ValueError('NB4/5 kapsamı')
     # Kullanıcı tercihi. Eski kiti güncellerken de kaldır.
     if verify and 'nb5_afacan' in entries:

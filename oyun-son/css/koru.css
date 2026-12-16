@@ -633,6 +633,19 @@
   gap:.15em;min-height:44px;padding:0 50px .4em .45em;text-align:left!important;
   color:var(--clr);border-bottom:1px solid #bf986062
  }
+ html.r4-astra.r4-kit #tut .tdone .tfinish-head {
+  padding-left:3.85em;
+  background:var(--r-nb4_ogretici_son) .24em 40%/3.12em 3.12em no-repeat,
+   radial-gradient(ellipse at left,#95632826,transparent 72%)
+ }
+ html.r4-astra.r4-kit #tut .tbub .tpor:has(img) {
+  overflow:visible;border-color:transparent;box-shadow:0 2px 5px #000a
+ }
+ html.r4-astra.r4-kit #tut .tbub .tpor img {border-radius:50%}
+ html.r4-astra.r4-kit #tut .tbub .tpor:has(img)::after {
+  content:"";position:absolute;inset:-16%;pointer-events:none;
+  background:var(--r-nb4_ogretici_iz) center/contain no-repeat
+ }
  html.r4-astra #tut .tdone .tfinish-head small {font-size:.95em;letter-spacing:.07em}
  html.r4-astra #tut .tdone .tfinish-head h2 {font:700 1.42em/1.16 var(--ko-font,Georgia,serif)!important;text-transform:uppercase;letter-spacing:.02em!important;margin:0!important;padding:0!important;height:auto!important;text-align:left!important}
  html.r4-astra #tut .tcard.tdone .tin {
@@ -644,7 +657,10 @@
   border-radius:4px;padding:calc(1.4 * var(--space));display:grid;align-content:center;gap:var(--space);min-width:0
  }
  html.r4-astra #tut .tdone .tin b {color:var(--clr);font-size:1.08em}
- html.r4-astra #tut .tdone .tjourney p {margin:0;color:#edddc6;font:inherit}
+ html.r4-astra #tut .tdone .tjourney p {
+  margin:0;color:#edddc6;font:500 1em/1.36 "K11 Sans",sans-serif;text-wrap:pretty
+ }
+ html.r4-astra #tut .tdone .tjourney p+p {color:#e4ceaa}
  html.r4-astra #tut .tdone .chips {display:flex;flex-wrap:wrap;gap:.45em;margin:0}
  html.r4-astra #tut .tdone .chips .chip {font:inherit!important;min-width:0;white-space:normal!important;max-width:100%;overflow-wrap:anywhere}
  html.r4-astra #tut .tdone>.tb {display:flex;justify-content:center;flex:none;margin:0}
