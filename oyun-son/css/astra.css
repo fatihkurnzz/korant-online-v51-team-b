@@ -1966,3 +1966,32 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   font-variant-numeric:tabular-nums lining-nums
  }
 }
+
+@layer korant {
+ /* Sekme kilidi, kayıtlı karakterin halkını korur. */
+ html.r4-astra #game #gvlock.gv-session .notice-card {
+  --resume:url(../img/ortak/E-A01.png);--resume-down:url(../img/ortak/E-A02.png);
+  --n:clamp(12px,min(1.6cqw,3.25cqh),25px);
+  background:var(--ko-dialog)!important;border:1px solid var(--ko-metal)!important;
+  box-shadow:var(--ko-rim),var(--ko-outline)!important;align-content:center
+ }
+ html.r4-astra[data-faction=ocak] #game #gvlock.gv-session .notice-card {
+  --resume:url(../img/ortak/K-A01.png);--resume-down:url(../img/ortak/K-A02.png)
+ }
+ html.r4-astra #game #gvlock.gv-session .notice-card::before {content:none!important}
+ html.r4-astra #game #gvlock.gv-session .notice-head {
+  background:var(--h-u01) center/100% 100% no-repeat!important;box-shadow:var(--ko-rim)
+ }
+ html.r4-astra #game #gvlock.gv-session .notice-head>span {display:none}
+ html.r4-astra #game #gvlock.gv-session .gv-in .gv-sub {
+  background:#060b1380!important;border:1px solid #b28d525e;color:#e4dbcb!important
+ }
+ html.r4-astra #game #gvlock.gv-session .gv-btns {justify-content:center!important}
+ html.r4-astra #game #gvlock.gv-session .notice-card .gv-in .gv-foot {text-align:center!important}
+ html.r4-astra #game #gvlock.gv-session .notice-card button[data-gv=reload] {
+  background:none!important;border-image:var(--resume) 32 100 fill / 17% min(24px,13%) stretch!important;
+  font:700 1.08em/1.2 var(--ko-font)!important;color:var(--ko-light)!important;min-width:13em!important
+ }
+ html.r4-astra #game #gvlock.gv-session button[data-gv=reload]:active {--resume:var(--resume-down)}
+ html.r4-astra #game #gvlock.gv-session button[data-gv=reload]:focus-visible {outline:2px solid var(--ko-light);outline-offset:1px}
+}

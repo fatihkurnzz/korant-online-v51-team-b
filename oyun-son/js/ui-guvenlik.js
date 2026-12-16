@@ -40,10 +40,10 @@ const row = (k, v, cls = '') => `<div class="gv-row ${cls}"><span>${k}</span><b>
 function body(L) {
   // V51 F-021: yerel (cihazda kayıtlı) oyunda devralan başka bir SEKMEdir; metin buna göre
   if (L.kind === 'session' && LOCAL) return { art: ART.session, title: 'Oyun başka bir sekmede açıldı', html: `
-    <p>Bu oyun az önce aynı tarayıcıda başka bir sekmede açıldı. Kayıt bozulmasın diye bu sekme artık yazmıyor.</p>
-    <p class="gv-sub">İlerlemen bu cihazda kayıtlı; kayıp yok. Bu ekranda yarım kalmış bir savaş varsa sonucu sayılmaz.</p>
+    <p>Kaydını korumak için oyun bu sekmede duraklatıldı.</p>
+    <p class="gv-sub">İlerlemen bu cihazda kayıtlı. Yarım kalan savaşın sonucu kayda geçmez.</p>
     <div class="gv-btns"><button class="btn red" data-gv="reload">Buradan devam et</button></div>
-    <p class="gv-foot">Burada devam edersen diğer sekmedeki oyun durur.</p>` };
+    <p class="gv-foot">Buradan devam edersen diğer sekmedeki oyun duraklatılır.</p>` };
   if (L.kind === 'session') return { art: ART.session, title: 'Hesabın başka bir cihazda açıldı', html: `
     <p>Bu hesap az önce başka bir cihazda ya da sekmede açıldı. Aynı anda yalnızca bir yerde oynanabilir.</p>
     <p class="gv-sub">İlerlemen sunucuda kayıtlı. Bu ekranda yarım kalmış bir savaş varsa sonucu sayılmaz.</p>
@@ -104,6 +104,7 @@ onLock(L => {
   document.documentElement.classList.add('gv-locked');
   try { renderer.setAnimationLoop(null); } catch { }
   document.activeElement?.blur?.();
+  if (LOCAL && L.kind === 'session') root.querySelector('[data-gv="reload"]')?.focus({ preventScroll:true });
   if (L.kind === 'ban') { nextAt = now() + (L.perm ? 300000 : 60000); timer = setInterval(tick, 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); }); }
 });
 
