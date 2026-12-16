@@ -546,7 +546,7 @@
 
 @layer korant {
  html.r4-astra #game #modal>.box.message-sheet {
-  width:min(94%,max(540px,min(.74 * var(--lw),1.76 * var(--lh))))!important;
+  zoom:1!important;width:min(94%,max(540px,min(.72 * var(--lw),1.58 * var(--lh))))!important;
   --body:clamp(13px,2.5vmin,24px);--space:clamp(4px,1.3vmin,17px);
   background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/400px!important;
   background-blend-mode:normal!important;box-shadow:var(--ko-rim),var(--ko-outline)!important
