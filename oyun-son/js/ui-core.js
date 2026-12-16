@@ -268,7 +268,7 @@ export function avatarImg(cls = 'ava') {
   return faceImg({ own: true, av: S.avatar || `h:${clsOf(S)}`, faction: S.faction, tier: myTier(), title: me.title, ti: S.ach?.title || null, fr: S.rk?.sel || null, wm: CLASSES[c] ? (c === clsOf(S) ? weaponModel(S, mainId(S)) : DEF_W[c]) : null }, cls);
 }
 // Savaş birimi (kahraman ya da yaratık) için küçük portre
-export const unitImg = (u, cls = 'sm') => u.cls ? heroImg(u.cls, false, cls, u.faction || S.faction, u.wm || DEF_W[u.cls], u.cape || null, u.v || 0) : mobImg(u.mob, false, cls);
+export const unitImg = (u, cls = 'sm', full = false) => u.cls ? heroImg(u.cls, full, cls, u.faction || S.faction, u.wm || DEF_W[u.cls], u.cape || null, u.v || 0) : mobImg(u.mob, full, cls);
 
 // ---------- Modal ----------
 let modalOpenedAt = 0;

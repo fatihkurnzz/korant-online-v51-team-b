@@ -74,21 +74,18 @@ const GATE_MAP = 'sahneler/diyar_haritasi.webp', GATE_MX = { 1: 71, 2: 96, 3: 44
 // Doğrudan savaş kısayolu da aynı aşamanın hazırlık ekranına gider.
 function routeOverview(Z, stages, T, stars) {
   const focus = stages.slice().reverse().find(s => stageOpen(S, s.id, T));
-  const boss = stages[stages.length - 1]?.gate;
   const pins = ZONES.map(z => {
     const open = zoneOpen(z.id), route = zoneStages(z.id, T);
     const earned = route.reduce((n, x) => n + (stars[x.id] || 0), 0);
     const info = open ? `${earned}/${route.length * 3} ★` : 'Kilitli';
     return `<button type="button" class="road-pin road-z${z.id}" data-a="zone" data-z="${z.id}" ${open ? '' : 'disabled'} ${z.id === Z.id ? 'aria-current="location"' : ''}>
-      <span>${esc(z.name)}</span><small>${open ? '' : ri('lock')}${info}</small>
+      <i aria-hidden="true"></i><span>${esc(z.name)}</span><small>${open ? '' : ri('lock')}${info}</small>
     </button>`;
   }).join('');
   return `<div class="road-view">
-    <div class="road-land" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <svg class="road-trace" aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="none">
-      <path d="M142 385 Q228 390 255 305 T300 221 Q359 119 478 139 T635 125 Q754 135 786 221 C723 232 751 275 636 318 S590 479 468 439 Q465 307 395 305 T300 221"/>
+      <path d="M150 396 C268 380 232 213 360 198 S480 322 600 354 S744 171 830 174"/>
     </svg>
-    <i class="road-keep" aria-hidden="true">${boss ? mobImg(boss, false, 'road-foe') : ''}</i>
     ${pins}
     <div class="road-go">
       ${focus ? `<button data-a="stage" data-id="${focus.id}" data-t="${T}" aria-label="Savaş öncesi · ${esc(Z.name)} · ${focus.n}. ${esc(focus.name)}">Savaşa gir <small>· ${focus.n}</small></button>` : ''}

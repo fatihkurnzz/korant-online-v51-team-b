@@ -5,30 +5,52 @@
  color:#ffedc3;text-align:center;text-shadow:0 2px 3px #100704;pointer-events:auto
 }
 #game #rune-room aside {
- display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;min-width:0;
- height:98cqh;gap:1cqh;padding-inline:1cqw;font:600 clamp(12px,min(3.6cqh,1.8cqw),26px)/1.15 "K11 Sans",sans-serif
+ position:relative;display:grid;grid-template-rows:1fr 12cqh 16cqh;align-items:center;min-width:0;
+ height:100cqh;font:600 clamp(11px,min(3.35cqh,1.65cqw),26px)/1.15 "K11 Sans",sans-serif
 }
-#game #rune-room :is(.team,.enemy) {display:grid;justify-items:center;gap:.65cqh;width:100%;min-height:0}
-#game #rune-room .rune-face {
- width:min(22cqh,14cqw)!important;height:min(22cqh,14cqw)!important;object-fit:contain!important;
- border-radius:50%!important;border:2px solid #c49957;background:#140e0c;box-shadow:0 0 0 3px #201612,0 3px 14px #100906
+#game #rune-room aside::before {
+ content:"";position:absolute;inset:0;pointer-events:none;background:url(../img/muhur/M02-kemer.png) left top/100% 100% no-repeat
 }
-#game #rune-room h2 {font:700 clamp(14px,min(4.5cqh,2.5cqw),34px)/1.1 "Source Serif 4",serif;margin:0}
+#game #rune-room aside:last-child::before {transform:scaleX(-1)}
+#game #rune-room :is(.team,.enemy) {display:flex;flex-direction:column-reverse;align-items:center;height:100%;min-height:0}
+#game #rune-room .enemy {grid-row:1/3}
+#game #rune-room .figure {
+ width:100%;flex:1;min-height:0;position:relative;background:url(../img/muhur/M01-kaide.png) center bottom/95% 29% no-repeat
+}
+#game #rune-room .figure .rune-face {
+ position:absolute!important;inset:0 6% 14%!important;width:88%!important;height:86%!important;
+ background:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important;
+ max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 6px 5px #080402)
+}
+#game #rune-room .vitals {
+ background:url(../img/muhur/M03-gosterge.png) center/100% 100% no-repeat;display:grid;
+ grid-template-rows:47% 24% 20%;width:98%;height:19cqh;align-items:center;justify-items:center;
+ margin-top:1cqh;position:relative;font:700 clamp(12px,min(4cqh,1.9cqw),28px)/1 "Source Serif 4",serif
+}
+#game #rune-room .vitals b {max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game #rune-room .vitals span {grid-area:2/1;z-index:1;font:700 max(10px,2.7cqh)/1 sans-serif;text-shadow:0 1px 2px #000,1px 0 2px #000}
+#game #rune-room .vitals progress {width:84%;height:63%;border:0}
+#game #rune-room .vitals progress:first-of-type {grid-area:2/1}
 #game #rune-room progress {appearance:none;height:max(6px,2cqh);width:90%;border:1px solid #b49462;background:#150e0e;border-radius:9px;overflow:hidden}
 #game #rune-room progress::-webkit-progress-bar {background:#150e0e}
 #game #rune-room progress::-webkit-progress-value {background:linear-gradient(#ff8266,#b32816 55%,#791707)}
 #game #rune-room progress[aria-label=Mana]::-webkit-progress-value {background:linear-gradient(#96edff,#2272d7 55%,#123f7b)}
-#game #rune-room .key {display:grid;grid-template-columns:1fr 1fr;gap:1cqh 1cqw;text-align:left;font-size:.96em}
-#game #rune-room .key span {display:flex;gap:.4em;align-items:center}
-#game #rune-room .key .stone {width:5cqh;height:5cqh}
-#game #rune-room output {display:block;min-height:4.4em;text-wrap:balance;max-width:23em;line-height:1.25}
-#game #rune-room .tools {display:flex;gap:4px;width:100%;justify-content:center}
+#game #rune-room .key {display:grid;grid-template-columns:repeat(3,1fr) 1.23fr 1.32fr;padding:0 1%;position:relative;background:linear-gradient(transparent,#0a0608cc);align-self:stretch}
+#game #rune-room .key span {display:grid;justify-items:center;align-content:center;font-size:clamp(9px,1.19cqw,20px)}
+#game #rune-room .key .stone {width:4cqw;height:8cqh}
+#game #rune-room output {position:relative;text-wrap:balance;line-height:1.16;background:#11090699;padding:.2em}
+#game #rune-room .tools {display:flex;position:relative;justify-content:center;background:url(../img/muhur/M04-serit.png) center/100% 100% no-repeat;align-self:stretch}
 #game #rune-room button {
  all:unset!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;
  color:inherit!important;cursor:pointer!important;touch-action:manipulation!important
 }
-#game #rune-room aside button {background:#191416 var(--r-nb3_control_sub) center/100% 100% no-repeat!important;
- min-width:44px!important;min-height:44px!important;padding-inline:1.7cqw!important;text-shadow:0 1px 3px #000!important}
+#game #rune-room aside button {
+ flex:1!important;min-height:44px!important;padding-top:4cqh!important;text-shadow:0 1px 3px #000!important;
+ background:var(--icon) center 29%/auto 36% no-repeat!important
+}
+#game #rune-room .hint {--icon:url(../img/muhur/M05-ipucu.png)}
+#game #rune-room .auto {--icon:url(../img/muhur/M06-oto.png)}
+#game #rune-room aside button.leave {background:none!important;padding:0!important;color:#ffcbad!important}
 #game #rune-room button::before,#game #rune-room button::after {content:none!important}
 #game #rune-room .slab {
  width:min(96cqh,54cqw);aspect-ratio:1;display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr);
@@ -56,7 +78,7 @@
  #game #rune-room .enemy .rune-face {animation:rune-breathe 2.7s ease-in-out infinite alternate}
 }
 @keyframes rune-glow {to{transform:scale(.84);filter:brightness(1.65)}}
-@keyframes rune-breathe {to{transform:translateY(-.6cqh);box-shadow:0 0 18px #ee7b39}}
+@keyframes rune-breathe {to{transform:translateY(-.6cqh);}}
 
 #game #rune-room :is(.team,.enemy) {position:relative}
 #game #rune-room :is(.loss,.gain) {

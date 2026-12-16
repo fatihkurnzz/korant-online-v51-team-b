@@ -236,16 +236,44 @@
  html.r4-astra.nb6-ready #game #win[data-scr=duello] {--nb6-view:var(--rota-nb6_s04)}
  html.r4-astra.nb6-ready #game #win.full[data-scr=duello] #page .arena-room {background:transparent!important}
  html.r4-astra.nb6-ready #game #win.full[data-scr=duello]:has(.arena-room) :is(.wbody,#page) {background:transparent!important}
- html.r4-astra.nb6-ready #game #win[data-scr=sefer] .road-view {background:transparent!important;box-shadow:none!important;border-radius:0!important}
- html.r4-astra.nb6-ready #game #win[data-scr=sefer] .road-view :is(.road-land,.road-trace,.road-keep) {display:none!important}
- html.r4-astra.nb6-ready #game #win[data-scr=sefer] .road-view .road-pin {
-  left:1%!important;top:calc(var(--row)*25% + 1%)!important;transform:none!important;width:34%!important;height:23%!important
- }
- html.nb6-ready .road-z1 {--row:0}
- html.nb6-ready .road-z2 {--row:1}
- html.nb6-ready .road-z3 {--row:2}
- html.nb6-ready .road-z4 {--row:3}
 
+ html.r4-astra #game #win[data-scr=sefer] .road-view {
+  background:linear-gradient(#160d041c,transparent 60%,#150a0766),url(../img/muhur/S01-diyar.webp) center/100% 100% no-repeat!important;
+  box-shadow:inset 0 0 14px #160903!important;border-radius:0!important
+ }
+ html.r4-astra #game #win[data-scr=sefer] .road-view .road-pin {
+  width:23%!important;height:42%!important;top:var(--y)!important;left:var(--x)!important;
+  border:0!important;border-image:none!important;box-shadow:none!important;background:none!important;
+  gap:0!important;padding:0!important;font-size:clamp(11px,1.85cqw,4.8cqh)!important
+ }
+ #game .road-z1 {--x:15%;--y:66%;--landmark:url(../img/muhur/S02.png)}
+ #game .road-z2 {--x:36%;--y:33%;--landmark:url(../img/muhur/S03.png)}
+ #game .road-z3 {--x:57%;--y:52%;--landmark:url(../img/muhur/S04.png)}
+ #game .road-z4 {--x:83%;--y:29%;--landmark:url(../img/muhur/S05.png)}
+ #game .road-pin i {width:100%;flex:1;min-height:0;background:var(--landmark) center bottom/contain no-repeat;filter:drop-shadow(0 3px 3px #100802)}
+ #game .road-pin[aria-current] i {background-image:url(../img/muhur/S14-bayrak.png),var(--landmark);background-position:70% 45%,center bottom;background-size:auto 70%,contain;filter:drop-shadow(0 0 5px #ffce65)}
+ #game .road-pin>span {width:100%;padding:.43em 0;background:url(../img/muhur/S15-isim.png) center/100% 100% no-repeat}
+ #game .road-pin small {background:#100903d9;padding:.2em .6em;border-radius:0 0 .5em .5em}
+ #game #win[data-scr=sefer] .road-go {width:25%!important;right:1%!important;bottom:2%!important}
+ #game #win[data-scr=sefer] .sf-gor {background:#17120b!important}
+ #game .sf-gor[data-land="1"] {--route:url(../img/muhur/S06.webp)}
+ #game .sf-gor[data-land="2"] {--route:url(../img/muhur/S07.webp)}
+ #game .sf-gor[data-land="3"] {--route:url(../img/muhur/S08.webp)}
+ #game .sf-gor[data-land="4"] {--route:url(../img/muhur/S09.webp)}
+ html.r4-astra #game #win[data-scr=sefer] .sf-tuval {
+  width:max(1600px,158cqw,400cqh)!important;aspect-ratio:4/1!important;
+  background:linear-gradient(#0e091020,#14080535),var(--route) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #game #win[data-scr=sefer] .sf-d {
+  background:var(--marker,url(../img/muhur/S10-normal.png)) center/contain no-repeat,radial-gradient(#170d07 42%,transparent 45%)!important;
+  border:0!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px #100803);color:#ffe1a7!important
+ }
+ #game .sf-d.gate {--marker:url(../img/muhur/S11-kapi.png)}
+ #game .sf-d.boss {--marker:url(../img/muhur/S12-son.png)}
+ html.r4-astra #game #win[data-scr=sefer] .sf-d.simdi {
+  background:url(../img/muhur/S13-hedef.png) center/contain no-repeat,var(--marker,url(../img/muhur/S10-normal.png)) center/85% no-repeat,radial-gradient(#90400f 36%,transparent 39%)!important;
+  filter:drop-shadow(0 0 5px #ffac31)!important;outline:1px solid #ffdc7b;outline-offset:2px
+ }
  html.r4-astra:is(.nb6-ready,.nb6-loading) #game #modal:has(>.box.k4sv) {padding:0!important;overflow:hidden!important}
  html.r4-astra.nb6-ready #game #win.full[data-scr=sefer] #page .zgrid.ztek>.zcard {
   background:transparent!important;border:0!important;box-shadow:none!important;

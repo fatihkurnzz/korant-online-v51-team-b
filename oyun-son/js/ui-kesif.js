@@ -4,7 +4,6 @@
 import { gecitYukle } from './astra.js';
 import { S, now } from './api.js';
 import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, energyNow, xpGain, lootBox } from './ui-core.js';
-import { r4Hazir } from './rev04.js';
 import { ri, svg } from './icons.js';
 import { PREMIUM, WAR_BONUS, dayKey } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
@@ -211,14 +210,17 @@ ACT.havKos = async () => {
 ACT.havAtla = async d => { const r = await run('quick.skip', { via: d?.v === 'prem' ? 'prem' : 'tok' }); if (!r) return; toast(r.via === 'prem' ? 'Premium hakkı kullanıldı: bekleme kalktı.' : 'Token kullanıldı: bekleme kalktı.'); HV.info = null; sonDurum = durum(); redraw(); havBilgi(true); };
 
 // ---------- Sefer haritası (Kapı → Bölgeler): panorama + çalışma anında çizilen düğümler ----------
-// Koordinatlar: kayan rota tuvalinin yüzdesi (3061×1312), bölge manzarası sabit; aşama sırası = düğüm sırası. Kimlik/zorluk/ilerleme shared/zones.js'ten.
+// Her panorama boyunca 25 durak. Beşli etapların arasındaki yol kesintisiz ilerler.
+const SF_EN = 4096, SF_BOY = 1024;
 const ROTA = [
-  [[6,88],[9.2,82.6],[12.3,77.1],[16.1,74.8],[19.9,73.4],[23.5,69.8],[27,65.5],[30.6,63.8],[34.5,65.7],[38.3,67.7],[41.8,64.3],[45.2,59.7],[48.7,55.5],[52.4,52.7],[56.2,50.1],[60,51.8],[63.9,53.5],[67.7,56],[71.4,58.8],[75.1,57.9],[78.7,54.3],[82.5,53],[86.5,53],[90.2,50.7],[94,48]],
-  [[5,77],[11,71],[17.1,65],[23.3,61.3],[29.7,61.3],[34.7,71.1],[40.2,76.9],[46.3,71.3],[50.9,60.3],[52.6,45.6],[50.1,32.6],[53.6,30],[58,36.1],[58,51.4],[59.8,65.7],[63.1,78.8],[67.6,90],[71.5,79.8],[76.2,70],[82.3,64.3],[86.6,52.8],[86.1,39.8],[82.3,28],[76.3,24],[70,28]],
-  [[5,23],[9.1,26.3],[11.6,34],[14.4,41.5],[18,46.8],[22.1,50.3],[26.3,52.7],[30.6,54],[34.9,54.7],[39.1,53.1],[43.3,50.7],[47.3,46.7],[49.7,53.4],[52.6,59.6],[56.9,61.2],[61,60],[65,56],[69,52],[73,48.5],[77.2,46.4],[80.3,41.5],[81.2,31.8],[84.9,26.5],[88.7,22],[93,22]],
-  [[5,24],[9.8,30.7],[7.3,41.9],[11.8,47],[15.9,55.4],[20.9,60.9],[26.3,63.6],[31.8,61.7],[36.5,55.6],[40.8,47.2],[46,43.6],[51.3,46.4],[55.8,38.4],[60.2,30.4],[65.2,33.2],[70.4,38.4],[75.6,38.8],[80.7,36.6],[84.6,46],[88.3,55.7],[88.2,66],[85,76.8],[80.1,82.9],[74.5,81],[69,79]],
-];
-const SF_EN = 3061, SF_BOY = 1312;
+  [68,55,64,40,52,33,43],
+  [56,72,41,59,36,48,26],
+  [65,42,58,35,52,68,54],
+  [45,66,48,71,56,34,43]
+].map(heights => Array.from({length:25}, (_, i) => {
+  const segment=Math.min(5,Math.floor(i/4)), t=(1-Math.cos(Math.PI*(i-4*segment)/4))/2;
+  return [5+i*3.75, heights[segment]*(1-t)+heights[segment+1]*t];
+}));
 let sfOdak = '', sfX = 0, sfY = 0, sfElle = false;
 // ui-battle.js gateZones buradan sorar: aşama ızgarasının yerine harita (aynı data-a="stage" düğmeleri)
 hooks.seferMap = ({ Z, T, stages, SS }) => {
@@ -237,11 +239,6 @@ hooks.seferMap = ({ Z, T, stages, SS }) => {
   // Pencere açılış geçişinde ölçü henüz oturmamış olabilir: oyuncu elle kaydırana dek odak yinelenir.
   const odakla = () => {
     const g = document.querySelector('#win .sf-gor'), d = g?.querySelectorAll('.sf-d')[hedef]; if (!g || !d || sfOdak !== anahtar) return;
-    if (g.dataset.land === '1' && !g.style.getPropertyValue('--vadi')) {
-      r4Hazir('vahran:vadi').then(url => {
-        if (url && g.isConnected && g.dataset.land === '1') g.style.setProperty('--vadi', 'url("' + url + '")');
-      });
-    }
     const previous = g.querySelector('.sf-d.simdi');
     if (previous && previous !== d) {
       previous.classList.remove('simdi');

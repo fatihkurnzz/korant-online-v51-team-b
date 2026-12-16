@@ -2,6 +2,14 @@ import { Battle } from '../shared/battle.js';
 import { N, match, options } from '../shared/muhur.js';
 import { unitImg, esc, hooks } from './ui-core.js';
 
+import { S } from './api.js';
+import { sprUrl } from './karakter-png.js';
+
+function figure(u, mine) {
+  const src=mine && u.cls && sprUrl(S.faction,u.cls,S.char?.look?.gender ?? S.char?.gender ?? 'm');
+  return src ? `<img class="rune-face" src="${esc(src)}" alt="" draggable="false">` : unitImg(u,'rune-face',true);
+}
+
 const names=['Vuruş','Mana','Şifa','Kalkan','Yetenek'];
 const gem=k=>`<i class="stone s${k}" aria-hidden="true"></i>`;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -12,11 +20,11 @@ export async function runeBattle({setup,auto,step,onDone,onExit}) {
   const room=document.createElement('section');
   room.id='rune-room';
   room.setAttribute('aria-label','Mühürlü Oda');
-  room.innerHTML=`<aside><button class="leave">‹ Çekil</button><div class="team"></div>
-    <div class="key">${names.map((n,k)=>`<span>${gem(k)}${n}</span>`).join('')}</div></aside>
+  room.innerHTML=`<aside><div class="team"></div>
+    <output aria-live="polite"></output><div class="key">${names.map((n,k)=>`<span>${gem(k)}${n}</span>`).join('')}</div></aside>
     <div class="slab" role="group" aria-label="Mühür taşları"></div>
-    <aside><h2>Mühürlü Oda</h2><div class="enemy"></div>
-    <output aria-live="polite"></output><div class="tools"><button class="hint">İpucu</button><button class="auto">Oto</button></div></aside>`;
+    <aside><div class="enemy"></div>
+    <div class="tools"><button class="hint">İpucu</button><button class="auto">Oto</button><button class="leave">Çekil</button></div></aside>`;
   document.getElementById('modal').before(room);
   const get=q=>room.querySelector(q), board=get('.slab'), message=get('output');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,9 +58,9 @@ export async function runeBattle({setup,auto,step,onDone,onExit}) {
       const hp=total('hp'),max=total('maxHp');
       const delta=hp-(previous.get(side)??hp);
       previous.set(side,hp);
-      get(target).innerHTML=`${unitImg(u,'rune-face')}<b>${esc(u.name)}</b>
+      get(target).innerHTML=`<div class="figure">${figure(u,side==='A')}</div><div class="vitals"><b>${esc(u.name)}</b>
         <progress aria-label="Toplam can" value="${hp}" max="${max}"></progress>
-        <span>${hp} / ${max}</span>${side==='A'&&u.maxMp?`<progress aria-label="Mana" value="${u.mp}" max="${u.maxMp}"></progress>`:''}`;
+        <span>${hp} / ${max}</span>${side==='A'&&u.maxMp?`<progress aria-label="Mana" value="${u.mp}" max="${u.maxMp}"></progress>`:''}</div>`;
       if(delta){
         const label=document.createElement('strong');
         label.textContent=(delta>0?'+':'')+delta;
