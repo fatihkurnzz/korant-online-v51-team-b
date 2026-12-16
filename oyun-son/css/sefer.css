@@ -342,3 +342,18 @@
  #game #win[data-scr=sefer] .sf-d[aria-current=step] {isolation:isolate}
  #game #win[data-scr=sefer] #page .zsec .zsec-k[aria-pressed=true] b {color:#ffe0a2!important}
 }
+
+/* Aşamalar ve alt eylemler aynı halkın plaka takımını kullanır. */
+@layer korant {
+ html.r4-kit #game #win[data-scr=sefer] #page:has(.sf-kap) :is(.route-actions,.zonerow) button {
+  background:none!important;border:0!important;box-shadow:none!important;
+  border-image:var(--r-nb3_control_sub) 32 64 fill / 16% 9% stretch!important;
+  text-shadow:0 1px 2px #080604!important;font-family:var(--ko-font)!important
+ }
+ html.r4-kit #game #win[data-scr=sefer] #page:has(.sf-kap) .zonerow button.on,
+ html.r4-kit #game #win[data-scr=sefer] #page .route-actions .route-prepare {
+  border-image-source:var(--r-nb3_control_primary)!important;color:#ffedbd!important;
+  box-shadow:inset 0 0 0 1px #e4b364,0 0 5px #d88d3159!important;filter:sepia(.6) saturate(1.55) brightness(1.19)!important
+ }
+ html.r4-kit #game #win[data-scr=sefer] #page .route-actions button:active {filter:brightness(1.38)}
+}
