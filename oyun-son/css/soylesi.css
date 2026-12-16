@@ -21,7 +21,7 @@
   background:var(--hall) left 35%/188% auto no-repeat,#100e17!important
  }
  #game #modal .dlgbox .dlg:is([data-npc=yashka],[data-npc=halvor],[data-npc=bran]) {
-  background:url(../sahneler/yemin_pazari.webp) center/cover!important
+  background:var(--r-map_yemin_pazari,url(../sahneler/yemin_pazari.webp)) center/cover!important
  }
  #game #modal .dlgbox .dlg :is(.dlg-por,.dlg-serit,.dlg-ad,.dlg-txt,.dlg-btns,.dlg-say,.dlg-b) {
   display:block!important;position:static!important;inset:auto!important;

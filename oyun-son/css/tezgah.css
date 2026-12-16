@@ -6,7 +6,7 @@
   --gap:clamp(4px,1.05cqw,28px);--gutter:clamp(5px,1.65cqw,42px);
   display:grid;grid-template: max(44px,6.7cqh) minmax(0,1fr)/minmax(0,1fr);
   padding:2.6cqh 4.65cqw 4.1cqh;gap:2.65cqh;min-height:0;overflow:hidden;
-  background:linear-gradient(#09081094,#070811dc),url(../sahneler/yemin_pazari.webp) center/cover;
+  background:linear-gradient(#09081094,#070811dc),var(--r-map_yemin_pazari,url(../sahneler/yemin_pazari.webp)) center/cover;
   font:500 max(11px,min(1.18cqw,2.7cqh))/1.18 "K11 Sans",Arial,sans-serif;color:#ebdfc0
  }
  html[data-faction=ocak] #game .stalls {--dark:#1a0e13f5;--paper:#2e1e22;--edge:#be8650}
@@ -161,7 +161,7 @@
  #game #win.full[data-scr=dukkan] #page .stalls {
   --stall-surface:var(--r-tooltip_cerceve_v10_9slice,none);
   --warm:#f2d083;--edge:#ba9958;
-  background:linear-gradient(#080a10cf,#06070acf),url(../sahneler/yemin_pazari.webp) center/cover
+  background:linear-gradient(#080a10cf,#06070acf),var(--r-map_yemin_pazari,url(../sahneler/yemin_pazari.webp)) center/cover
  }
  html[data-faction=ocak] #game #win.full[data-scr=dukkan] #page .stalls {
   --edge:#c49254;--warm:#ffcb8a

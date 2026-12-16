@@ -73,10 +73,10 @@
  #game #modal>.route-select .route-card[aria-current]>em {color:var(--accent)!important;border-color:var(--accent)!important}
  #game #modal>.route-select button[aria-current] {box-shadow:inset 0 0 0 2px #07080d,inset 0 0 0 3px #a48350,inset 0 0 2.5em var(--halo)!important}
  #game #modal>.route-select [data-pt=capital] {--scene:url(../sahneler/k03.webp)}
- #game #modal>.route-select [data-pt=klan] {--scene:url(../sahneler/klan_obasi_elentha.webp)}
+ #game #modal>.route-select [data-pt=klan] {--scene:var(--r-map_elentha_klan_obasi,url(../sahneler/klan_obasi_elentha.webp))}
  html[data-faction=ocak] #game #modal>.route-select [data-pt=capital] {--scene:url(../sahneler/k04.webp)}
- html[data-faction=ocak] #game #modal>.route-select [data-pt=klan] {--scene:url(../sahneler/klan_obasi_kragmir.webp)}
- #game #modal>.route-select [data-pt=carsi] {--scene:url(../sahneler/yemin_pazari.webp)}
+ html[data-faction=ocak] #game #modal>.route-select [data-pt=klan] {--scene:var(--r-map_kragmir_klan_obasi,url(../sahneler/klan_obasi_kragmir.webp))}
+ #game #modal>.route-select [data-pt=carsi] {--scene:var(--r-map_yemin_pazari,url(../sahneler/yemin_pazari.webp))}
  #game #modal>.route-select .k4-zindan .k4-res {background:url(../sahneler/zindan_dipsiz_kuyu.webp) center/cover!important}
  #game #modal>.route-select .route-card>b,#game #modal>.route-select .k4-bas b {color:#ffdc93!important;font:700 1.1em/1.12 Cinzel,Georgia,serif!important}
  #game #modal>.route-select .route-card small,#game #modal>.route-select .k4-bas small {display:block!important;color:#fff1d7!important;font:500 1em/1.23 "Source Serif 4",Georgia,serif!important;white-space:normal!important}
@@ -148,10 +148,10 @@
  #game #modal>.altsecim .route-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
 
 
- #game #modal>.route-select [data-a=altPazar] {--scene:url(../sahneler/yemin_pazari.webp)}
+ #game #modal>.route-select [data-a=altPazar] {--scene:var(--r-map_yemin_pazari,url(../sahneler/yemin_pazari.webp))}
  #game #modal>.route-select [data-a=altBalik] {--scene:url(../sahneler/sahne_balik_tutma.webp)}
- #game #modal>.route-select [data-a=altKlanTab] {--scene:url(../sahneler/klan_obasi_elentha.webp)}
- html[data-faction=ocak] #game #modal>.route-select [data-a=altKlanTab] {--scene:url(../sahneler/klan_obasi_kragmir.webp)}
+ #game #modal>.route-select [data-a=altKlanTab] {--scene:var(--r-map_elentha_klan_obasi,url(../sahneler/klan_obasi_elentha.webp))}
+ html[data-faction=ocak] #game #modal>.route-select [data-a=altKlanTab] {--scene:var(--r-map_kragmir_klan_obasi,url(../sahneler/klan_obasi_kragmir.webp))}
  #game #modal>.altsecim.route-select [data-id=hisar] {--scene:url(../sahneler/banner_karakaya_hisari.webp)}
  #game #modal>.altsecim.route-select [data-id=av] {--scene:url(../sahneler/savas_oba_avi_arena.webp)}
  #game #modal>.route-select:is(.route-cz,.route-gate) .route-card {

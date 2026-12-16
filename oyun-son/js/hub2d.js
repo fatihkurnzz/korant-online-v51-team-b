@@ -5,6 +5,7 @@
 // Canlılık: tek tuvalde titreyen ışıklar (meşale/kristal) + süzülen zerreler (Kragmir kor, Elentha/çarşı ışık tozu).
 // Düşük grafik kademesinde ya da "hareketi azalt" açıkken tuval çizilmez. Tercih: localStorage dd_hub2d = '0' eski 3B kasabayı açar.
 import { yashkaGorseli } from './sahne.js';
+import { r4Url, r4Hazir } from './rev04.js';
 import { view, toLocal, toLocalDelta } from './orient.js';
 import { SAHNE, HIT_SCALE } from './hub2d-grafik5-veri.js'; // eski hub2d-data.js (DOSYA_SINIRI.md)
 import { url as g5url } from './hub2d-grafik5-veri.js'; // eski grafik5-png.js
@@ -261,9 +262,10 @@ function s2Pos(id) {
   if (cur.startsWith('klan') && k11On()) {
     // 8 levhayı her iki obanın gerçek yapılarına bağla. Kısa ekranda sohbet ve üst kartlara dokunmasın.
     const small = view.h < 430 || view.w < 850;
+    const narrow = view.w < 700;
     const anchors = {
-      portal:[50,28], k_sancak:[small ? 28 : 31,30], k_hq:[50,44],
-      k_hazine:[17,43], k_dukkan:[32,56], k_gorev:[64,58], k_av:[84,53], gate:[26,69]
+      portal:[narrow ? 46 : 41,23], k_sancak:[narrow ? 33 : 22,32], k_hq:[narrow ? 55 : 54,44],
+      k_hazine:[narrow ? 14 : 16,47], k_dukkan:[34,57], k_gorev:[53,61], k_av:[80,52], gate:[35,73]
     };
     const at = anchors[id];
     if (at) {
@@ -271,7 +273,8 @@ function s2Pos(id) {
       let y = s2R.y + s2R.h * at[1] / 100;
       if (small) {
         const mid = Math.max(133, view.h * .45);
-        if (id === 'portal' || id === 'k_sancak') y = mid - 48;
+        // Profilin altına taşmaması için dar ekranda sancak hazine ve karargâh arasına geçer.
+        if (id === 'portal' || id === 'k_sancak') y = narrow && id === 'k_sancak' ? mid : mid - 48;
         if (id === 'k_hq' || id === 'k_hazine') y = mid;
         if (id === 'k_dukkan' || id === 'k_gorev') y = mid + 48;
         if (id === 'gate') return { x: Math.max(220, x), y: Math.min(mid + 96, view.h - 76) };
@@ -284,8 +287,8 @@ function s2Pos(id) {
     // İki dar sırada da levhalar için 44 px ayır. Portaldan aşağısı figürler ve yol.
     const mobile = view.w < 850 || view.h < 420;
     const place = {
-      portal:[51.6,30], karaborsa:[74,39], c_silah:[79,61],
-      yashka:[54.1,54], merchant:[25,58], pazar:[mobile ? 27 : 34,40], child:[40,68]
+      portal:[50,27], karaborsa:[76,36], c_silah:[82,61],
+      yashka:[38,54], merchant:[19,58], pazar:[mobile ? 24 : 30,40], child:[36,68]
     }[id];
     if (place) {
       let y = s2R.y + s2R.h * place[1] / 100;
@@ -332,7 +335,8 @@ function s2Layout() {
     document.documentElement.style.setProperty('--s2k', Math.max(.78, Math.min(1.25, Math.min(w / 1000, h / 480))).toFixed(3));
     return;
   }
-  const bw = Math.min(w, h * S2_ASP / (1 - S2_KIRP)), bh = bw / S2_ASP; // genişliğe sığdır, ama dikey kırpma S2_KIRP'i aşmasın (P27: 20:9/21:9'da aşırı yakınlaşma yok)
+  const ratio = cur === 'carsi' || cur.startsWith('klan') ? 16/9 : S2_ASP;
+  const bw = Math.min(w, h * ratio / (1 - S2_KIRP)), bh = bw / ratio; // genişliğe sığdır, ama dikey kırpma S2_KIRP'i aşmasın (P27: 20:9/21:9'da aşırı yakınlaşma yok)
   s2R = { x: (w - bw) / 2, y: bh >= h ? (h - bh) * S2_ODAK : (h - bh) * .5, w: bw, h: bh }; // taşma payı center 44%; yan boşluğu .s2-fill bulanık kopyayla dolar
   if (s2box) { const st = s2box.style; st.left = s2R.x + 'px'; st.top = s2R.y + 'px'; st.width = bw + 'px'; st.height = bh + 'px'; st.setProperty('--u', bw / 100 + 'px'); }
   document.documentElement.style.setProperty('--s2k', Math.max(.78, Math.min(1.25, Math.min(w / 1000, h / 480))).toFixed(3));
@@ -353,15 +357,21 @@ async function s2Kur(yer) {
   const root = document.documentElement;
   root.dataset.hub2d = klan ? 'klan' : yer; root.dataset.sehir2 = '1';
   layer.innerHTML = ''; s2box = null; s2cv = null;
-  // Parıltılar yalnız başkentte, sahnenin yerel koordinatlarında hareket eder.
-  const src = klan ? S2_KLAN_BG[f] || S2_KLAN_BG.ocak : alt ? S2_CARSI_BG : s2k11 ? f === 'ocak' ? 'sahneler/k04.webp' : 'sahneler/k03.webp' : S2_BG[f] || S2_BG.ocak;
+  // EK7. Paket kapalıysa özgün P29 sahnesi ve katmanları korunur.
+  const key = klan ? (f === 'ocak' ? 'map_kragmir_klan_obasi' : 'map_elentha_klan_obasi') : 'map_yemin_pazari';
+  const map = alt && (r4Url('kit:'+key) || await r4Hazir('kit:'+key));
+  if (cur !== yer || !s2) return;
+  const src = map || (klan ? S2_KLAN_BG[f] || S2_KLAN_BG.ocak : alt ? S2_CARSI_BG : s2k11 ? f === 'ocak' ? 'sahneler/k04.webp' : 'sahneler/k03.webp' : S2_BG[f] || S2_BG.ocak);
   layer.innerHTML = `<div class="s2-box s2-foto"><img class="s2-bg" src="${src}" alt="" draggable="false" decoding="async"></div>`;
-  if (s2k11) layer.insertAdjacentHTML('afterbegin', '<img class="r-bleed" src="'+src+'" alt="">');
+  if (s2k11 || map) layer.insertAdjacentHTML('afterbegin', '<img class="r-bleed" src="'+src+'" alt="">');
   s2box = layer.querySelector('.s2-box'); s2Layout();
   if (alt && !klan) s2Figur(s2box);
-  if (s2k11) {
-    const fire = f === 'ocak';
-    const lights = fire ? [[50,53,10],[50,80.5,12],[36,34,6],[64,34,6],[14,40,4],[87,32,3]]
+  if (s2k11 || map) {
+    const fire = f === 'ocak' && !(!klan && map);
+    const lights = map ? (klan
+      ? [[fire?39:41,23,8],[68,28,9],[14,44,4],[78,52,4],[51,49,5]]
+      : [[48,54,6],[51,44,6],[76,70,5],[83,59,4],[73,22,5]])
+      : fire ? [[50,53,10],[50,80.5,12],[36,34,6],[64,34,6],[14,40,4],[87,32,3]]
                         : [[50,48,10],[50,76,11],[46.5,35,3],[53.5,35,3],[26,40,5],[13,68,3]];
     const fx = document.createElement('div');
     fx.className = 'realm-fx '+f; fx.setAttribute('aria-hidden','true');
@@ -383,7 +393,7 @@ async function s2Kur(yer) {
 // (fotoğraf yüksekliğinin yüzdesi). Öncelik ormanla ortak P031 figüründe. Aşağıdaki eski paket
 // anahtarları yalnız ortak çizim ve G4 alınamadığında kullanılır.
 // Etiket (S2_YER.carsi.yashka) figürün başının üstündedir. Figür dokunma almaz (eylem etiketten); test/icerik/yashka_kimlik.mjs denetler.
-export const S2_CARSI_FIGUR = { yashka: { anahtar: ['npc-yashka-pazar', 'npc-yashka'], x: 54.1, y: 67.8, h: 9.6 } };
+export const S2_CARSI_FIGUR = { yashka: { anahtar: ['npc-yashka-pazar', 'npc-yashka'], x: 38, y: 69, h: 9.6 } };
 async function s2Figur(box) {
   const media = await yashkaGorseli().catch(() => null);
   if (s2box !== box || !box.isConnected || box.querySelector('.s2-npc')) return;
