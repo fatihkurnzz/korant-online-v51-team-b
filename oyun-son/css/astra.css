@@ -1636,7 +1636,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   }
  }
  /* Dış alan dört kenardan erişilebilir. İçeriğin kendi kaydırması korunur. */
- html.r4-astra:not(.kb):not(.vkb) #game #win:not(.icm-var,.g1-mk-var):has(.standings,.social-room,.friends-room)>.frame {
+ html.r4-astra:not(.kb):not(.vkb) #game #win:not(.icm-var,.g1-mk-var):has(.standings,.social-room,.friends-room,.honours)>.frame {
   position:absolute!important;inset:0!important;margin:auto!important;translate:none!important;transform:none!important;
   width:96%!important;height:94%!important;min-width:0!important;min-height:0!important;
   background:var(--a-derin) var(--a-ui_halk_panel_center_tile_512) center/400px!important;
@@ -1644,7 +1644,7 @@ html:not(.r4-astra) .kf-explorer {display:none}
   border:1px solid var(--ko-metal)!important;border-radius:5px!important
  }
  @media (min-width:961px) and (min-height:541px) {
-  html.r4-astra:not(.kb):not(.vkb) #game #win:not(.icm-var,.g1-mk-var):has(.standings,.social-room,.friends-room)>.frame {
+  html.r4-astra:not(.kb):not(.vkb) #game #win:not(.icm-var,.g1-mk-var):has(.standings,.social-room,.friends-room,.honours)>.frame {
    width:86%!important;height:88%!important
   }
  }
