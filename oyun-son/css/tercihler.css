@@ -17,7 +17,7 @@
   margin:0!important;padding:0 var(--pad) 5.889cqh!important;transform:none!important;translate:none!important;overflow:hidden!important;zoom:1!important;
   background:linear-gradient(166deg,#151721fc,#0d0e15fd 69%)!important;color:var(--ink)!important;
   border:var(--line) solid var(--metal2)!important;border-radius:var(--round)!important;box-shadow:var(--trim),0 10px 48px #020206cf!important;
-  font:500 var(--txt)/1.22 Roboto,Arial,sans-serif!important;text-shadow:0 1px 3px #000
+  font:500 var(--txt)/1.22 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;text-shadow:0 1px 3px #000
  }
  #game #win[data-scr=ayarlar] :is(.frame,header,h2,.tabs,.wbody,.page,.row,.aypage,button)::before,
  #game #win[data-scr=ayarlar] :is(.frame,header,h2,.tabs,.wbody,.page,.row,.aypage,button)::after,
@@ -46,7 +46,7 @@
   border:var(--line) solid var(--metal)!important;border-radius:var(--round)!important;
   background:linear-gradient(var(--face),var(--base))!important;color:var(--ink)!important;
   box-shadow:var(--trim)!important;text-shadow:0 1px 2px #000!important;letter-spacing:0!important;
-  font:600 var(--txt)/1.13 Roboto,Arial,sans-serif!important
+  font:600 var(--txt)/1.13 var(--ko-body,"K11 Sans",Arial,sans-serif)!important
  }
  #game #win[data-scr=ayarlar] button {
   min-height:44px!important;min-width:44px!important;max-height:none!important;max-width:none!important;
@@ -57,7 +57,7 @@
  #game #win[data-scr=ayarlar] button:is(:focus-visible,:active) {outline:2px solid #fff1b6!important;outline-offset:-3px;filter:brightness(1.25)}
  #game #win[data-scr=ayarlar] header button.x {
   position:absolute!important;inset:0 calc(var(--pad) * -.86) auto auto!important;height:100%!important;width:max(44px,4.2cqw)!important;
-  color:var(--accent)!important;background:none!important;border:none!important;box-shadow:none!important;font:700 max(17px,1.6cqw)/1 Arial!important
+  color:var(--accent)!important;background:none!important;border:none!important;box-shadow:none!important;font:700 max(17px,1.6cqw)/1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important
  }
  #game #win[data-scr=ayarlar] .tabs button,#game #win[data-scr=ayarlar] .dial-actions button {
   width:auto!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
@@ -74,7 +74,7 @@
  #game #win[data-scr=ayarlar] .ay-gfx .row {margin:0!important}
  #game #win[data-scr=ayarlar] .aypage .grow {flex:1 1 0!important;min-width:0!important;overflow-wrap:anywhere}
  #game #win[data-scr=ayarlar] .aypage .grow>b {font-size:max(13px,1.16cqw)!important;color:var(--accent)!important;line-height:1.2}
- #game #win[data-scr=ayarlar] .aypage :is(.mut,small) {font:400 var(--help)/1.2 Roboto,Arial,sans-serif!important;color:#e2dacb!important}
+ #game #win[data-scr=ayarlar] .aypage :is(.mut,small) {font:400 var(--help)/1.2 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;color:#e2dacb!important}
  #game #win[data-scr=ayarlar] .aypage .grow>.mut {display:inline-block;margin-top:.7cqh!important}
  #game #win[data-scr=ayarlar] .aypage button.aytog {
   flex:none;width:max(94px,10.65cqw)!important;height:max(44px,4.8cqh)!important;
@@ -205,7 +205,7 @@
   background:#050609;border:2px ridge #c19c55;box-shadow:var(--trim);margin:1.8cqh 5cqw 2cqh;
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.65em;
   padding:1em;color:#fae8c7;min-height:9.8cqh;
-  font:600 max(12px,1.17cqw)/1.32 Roboto,Arial,sans-serif;text-align:center;text-wrap:balance
+  font:600 max(12px,1.17cqw)/1.32 var(--ko-body,"K11 Sans",Arial,sans-serif);text-align:center;text-wrap:balance
  }
  #game #win[data-scr=ayarlar] .ae-sample b {color:#e1ba72}
  #game #win[data-scr=ayarlar] .ae-sample[data-scale=l] span {font-size:1.15em}
@@ -247,7 +247,7 @@
   #game #win[data-scr=ayarlar]>.frame:has(.ae-read) .wbody {gap:3.78cqh!important}
   #game #win[data-scr=ayarlar] .ae-read .row .grow>br {display:none}
   #game #win[data-scr=ayarlar] .ae-read .row .grow>.mut {
-   display:inline!important;font:500 var(--txt)/1.2 Roboto,Arial,sans-serif!important;margin-left:.7em!important;color:#eee1ca!important
+   display:inline!important;font:500 var(--txt)/1.2 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;margin-left:.7em!important;color:#eee1ca!important
   }
   #game #win[data-scr=ayarlar] .ae-read .row .grow>b {color:#f6e7ca!important}
   #game #win[data-scr=ayarlar] .ae-read .row .grow>b::before {content:'•';margin-right:.55em;color:#ffd48d}

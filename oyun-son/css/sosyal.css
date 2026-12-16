@@ -404,7 +404,7 @@
  #game #modal .contact-prompt .mx {
   position:absolute!important;inset:var(--space) var(--space) auto auto!important;margin:0!important;
   width:44px!important;height:44px!important;transform:none!important;color:var(--gold)!important;
-  display:grid!important;place-items:center;padding:0!important;font:600 22px/1 Arial,sans-serif!important;
+  display:grid!important;place-items:center;padding:0!important;font:600 22px/1 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;
   text-indent:0!important;clip-path:none!important;z-index:2;
   background:#12111a!important;border:1px solid #947047!important;border-radius:6px!important
  }
