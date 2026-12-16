@@ -296,7 +296,7 @@ function agoText(at) {
 }
 const who = (x, sub) => `<button class="fwho" data-a="pcard" data-id="${esc(x.id)}"><b style="color:${fcolor(x.faction)}">${esc(x.name)}</b><span class="mut">${sub}</span></button>`;
 // Arkadaş satırı: ad yanında klan sancağı ve başarım unvanı (son görülme belgesiyle yayınlanır)
-const whoRich = (x, sub) => `<button class="fwho" data-a="pcard" data-id="${esc(x.id)}"><b style="color:${fcolor(x.faction)}">${tName(x.name, x.ti, x.rk)}${bannerSvg(x.banner, 'xs')}</b><span class="mut">${sub}</span></button>`;
+const whoRich = (x, sub) => `<button class="fwho fr-profile" title="Profilini aç" data-a="pcard" data-id="${esc(x.id)}"><span class="fface">${faceImg(x, 'xs')}<i class="fdot ${x.online ? 'on' : ''}" title="${x.online ? 'Çevrimiçi' : 'Çevrimdışı'}"></i></span><b style="color:${fcolor(x.faction)}">${tName(x.name, x.ti, x.rk)}${bannerSvg(x.banner, 'xs')}</b><span class="mut">${sub}</span></button>`;
 function friendsHtml(D, tab) {
   if (tab === 'req') {
     const row = (x, btns) => `<div class="row frow">${who(x, `${FACTIONS[x.faction]?.name || ''} · ${agoText(x.at)}`)}${btns}</div>`;
@@ -322,9 +322,8 @@ function friendsHtml(D, tab) {
   }
   const on = D.friends.filter(x => x.online).length;
   return `<p class="mut fr-top"><span>Arkadaşlar <b>${D.friends.length}/${D.max}</b></span><span>Çevrimiçi <b>${on}</b></span>${D.in.length ? `<button class="flink" data-a="tab" data-id="req">${D.in.length} yeni istek</button>` : ''}</p>
-    ${D.friends.map(x => `<div class="row frow"><span class="fface">${faceImg(x, 'xs')}<i class="fdot ${x.online ? 'on' : ''}" title="${x.online ? 'Çevrimiçi' : 'Çevrimdışı'}"></i></span>${whoRich(x, `${x.lvl ? `Sv. ${x.lvl} · ` : ''}${x.il ? `${ilvTag(x.il)} · ` : ''}${x.online ? 'Çevrimiçi' : `Son görülme: ${agoText(x.seen)}`}`)}
+    ${D.friends.map(x => `<div class="row frow">${whoRich(x, `${x.lvl ? `Sv. ${x.lvl} · ` : ''}${FACTIONS[x.faction]?.name ? esc(FACTIONS[x.faction].name) + ' · ' : ''}${x.il ? `${ilvTag(x.il)} · ` : ''}${x.online ? 'Çevrimiçi' : `Son görülme: ${agoText(x.seen)}`}`)}
       <button class="btn sm" aria-label="${esc(x.name)} · Mesaj" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button>
-      <button class="btn sm" aria-label="${esc(x.name)} · Profil" data-a="pcard" data-id="${esc(x.id)}">Profil</button>
       <button class="btn sm" aria-label="${esc(x.name)} · Arkadaşlıktan çıkar" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
       || '<div class="fr-empty k-card"><i class="fr-med" aria-hidden="true"></i><b>Henüz arkadaşın yok.</b><p>Bir oyuncunun profilini açıp “Arkadaş ekle”ye dokun.</p><button class="btn fr-find" data-a="rank" data-back="friends">Oyuncu sıralamasını aç</button></div>'}`;
 }
