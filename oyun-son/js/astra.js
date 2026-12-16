@@ -16,7 +16,21 @@ function stilPaketi(paket, onek) {
   };
 }
 // NB6 ve Vahran aynı isteğe bağlı pakette. Eski anahtarlar da kullanılabilir.
-export const gecitYukle = stilPaketi('vahran', 'rota');
+const rotaStili = stilPaketi('vahran', 'rota');
+export async function gecitYukle() {
+  const html = document.documentElement;
+  if (html.classList.contains('nb6-ready')) return;
+  html.classList.add('nb6-loading');
+  try {
+    await rotaStili();
+    if (r4Url('vahran:nb6_s01') && !html.classList.contains('nb6-ready')) {
+      html.classList.add('nb6-ready');
+      window.addEventListener('dd-r4-geri', () => html.classList.remove('nb6-ready'), {once:true});
+    }
+  } finally {
+    html.classList.remove('nb6-loading');
+  }
+}
 export const formYukle = stilPaketi('form', 'form');
 export const zaferYukle = stilPaketi('sonuc', 'zafer');
 
