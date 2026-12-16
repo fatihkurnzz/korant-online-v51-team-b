@@ -91,7 +91,7 @@
   width:100%!important;height:100%!important;inset:0!important;max-width:none!important;max-height:none!important;
   padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
   margin:0!important;transform:none!important;box-sizing:border-box!important;
-  background:linear-gradient(#140f0a5c,#0a090bbf),var(--a-ui_halk_panel_center_tile_512) center/320px!important
+  background:var(--a-ui_halk_panel_center_tile_512) center/360px!important
  }
  #game #win[data-scr=ilk-tezgah] :is(.wbody,#page) {
   display:block!important;height:100%!important;width:100%!important;min-height:0!important;
@@ -109,7 +109,7 @@
  }
  #game .lesson-stall :is(figure,.lesson-offer) {
   margin:0;position:relative;isolation:isolate;min-width:0;min-height:0;
-  border:2px solid #bc9958;border-radius:.58em;background:linear-gradient(#0b101bb0,#11101999),var(--a-ui_halk_panel_center_tile_512) center/175% 175%;
+  border:2px solid #bc9958;border-radius:.58em;background:var(--a-ui_halk_panel_center_tile_512) center/cover;
   box-shadow:0 2px 6px #09070699,inset 0 0 0 3px #09080d
  }
  #game .lesson-stall figure {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:.35em;align-items:center;padding:.8em}
@@ -117,12 +117,11 @@
  #game .lesson-stall :is(figcaption,h3) {font:700 1.1em/1.15 "Source Serif 4",Georgia,serif;color:#ffdb8b;text-transform:uppercase}
  #game .lesson-stall figcaption {text-align:center;font-size:max(11px,.9em)}
  #game .lesson-stall:has([data-a=npcBuy]:enabled) figure {
-  padding-bottom:clamp(76px,calc(.19 * var(--lh)),160px)
+  padding-bottom:var(--guide-space,clamp(76px,calc(.19 * var(--lh)),160px))
  }
  #game:has(#win:not([hidden]) .lesson-stall [data-a=npcBuy]:enabled) #tut .tbub:not(.strip) {
-  inset:auto max(5.4%,var(--sar,0px)) max(6.1%,var(--sab,0px)) auto!important;
-  width:36.5%!important;max-width:36.5%!important;min-width:0!important;
-  margin:0!important;box-sizing:border-box!important;padding:6px 8px!important;gap:6px!important;transition:none!important
+  width:100%!important;min-width:0!important;right:auto!important;bottom:auto!important;
+  margin:0!important;box-sizing:border-box!important;padding:10px 12px 13px!important;gap:4px!important;transition:none!important
  }
  #game:has(#win:not([hidden]) .lesson-stall) #tut .tarrow {visibility:hidden!important}
  #game:has(#win:not([hidden]) .lesson-stall) #tut .tpor {
@@ -137,7 +136,7 @@
  }
  #game .lesson-offer :is(h3,p) {margin:0}
  #game .lesson-offer :is(p,.lesson-ware) {grid-column:1/-1}
- #game .lesson-item {display:flex;align-items:center;gap:1em;border:1px solid #be995a;border-radius:.36em;background:#1a1f2e;padding:.8em}
+ #game .lesson-item {display:flex;align-items:center;gap:1em;border:1px solid #be995a;border-radius:.36em;background:var(--r-liste_satiri_v10_9slice) center/100% 100% no-repeat,#1a1f2e;padding:.8em}
  #game .lesson-item .ico {width:max(44px,3.9em)!important;height:max(44px,3.9em)!important}
  #game .lesson-offer .lesson-hint {font-size:max(11px,.92em);color:#d2c7ac}
  #game .lesson-ware button {
@@ -159,6 +158,5 @@
   #game .lesson-stall :is(p,small) {font-size:11px!important;line-height:1.14!important}
   #game .lesson-stall figure {gap:3px;padding:6px}
   #game:has(#win:not([hidden]) .lesson-stall) #tut :is(.tpor,.tprog) {display:none!important}
-  #game:has(#win:not([hidden]) .lesson-stall) #tut .tbub:not(.strip) {bottom:max(4%,var(--sab,0px))!important}
  }
 }

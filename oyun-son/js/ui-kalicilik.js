@@ -1043,6 +1043,8 @@ function place() {
   // Metin yeni genişliğe aktıktan sonra ölç. Önceki karenin boyuyla yerleştirme.
   let width = '', margin = 0, card, arrowRoom = true;
   const equipment = g.strip && el?.dataset.a === 'kxEquip' && F;
+  const stall = el?.dataset.a === 'npcBuy' && el.closest('.lesson-stall')?.querySelector('figure');
+  const panel = stall && vis(stall) ? lrect(stall) : null;
   if (g.strip === 'battle') {
     // Yatay ve döndürülmüş görünüm aynı mantıksal ölçülerle hesaplanır.
     const hero = rbox('#overlay .hud.A');
@@ -1056,9 +1058,16 @@ function place() {
     margin = card ? Math.max(card.x, W - card.x - card.w) : 0;
     width = Math.floor(margin >= 162 ? Math.min(margin - 2 * pad, 310) : Math.min(W - 2 * pad, 380)) + 'px';
   }
+  if (panel) width = Math.floor(panel.w - 2 * pad) + 'px';
   if (bub.style.maxWidth !== width) bub.style.maxWidth = width;
   const bw = bub.offsetWidth, bh = bub.offsetHeight;
-  if (equipment) {
+  if (panel) {
+    const reserve = (bh + 3 * pad) + 'px';
+    if (stall.style.getPropertyValue('--guide-space') !== reserve) stall.style.setProperty('--guide-space', reserve);
+    x = panel.x + (panel.w - bw) / 2;
+    y = panel.y + panel.h - bh - pad;
+    arrowRoom = false;
+  } else if (equipment) {
     x = margin >= 162 ? (card.x >= margin ? (margin - bw) / 2 : W - (margin + bw) / 2) : (W - bw) / 2;
     y = F.y - bh - 10;
   } else if (g.strip && g.strip !== 'battle') { // açık pencere (savaş sonucu): altında yer varsa altına, yoksa üstüne; ikisi de yoksa en üste
