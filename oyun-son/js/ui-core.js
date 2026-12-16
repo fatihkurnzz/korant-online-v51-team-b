@@ -406,6 +406,8 @@ function drawWin() {
   // Aynı pencere açıksa kabuğu yıkma: yalnız sekme çubuğunu yerinde güncelle (titreme olmasın)
   const key = W.title + '|' + (W.back || '') + '|' + (W.tabs ? 1 : 0) + (W.scr || '');
   if (!win.hidden && win._key === key && win.querySelector('#page')) {
+    // Aynı iç mekân kabuğunda yeni pencere ayarları da sahne düğmelerini korumalı.
+    if (win.classList.contains("icm-var")) W.keep = true;
     if (!W.tabsFn) syncTabs();
     return redraw();
   }

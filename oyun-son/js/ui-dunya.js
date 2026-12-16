@@ -167,8 +167,30 @@ async function loadOtag(tab) {
   OT.amRuler = v.isRuler;
   return { v, led: tab === 'treasury' ? await run('realm.ledger') : null, ros: tab === 'grant' && v.isRuler ? await run('realm.roster') : null };
 }
-ACT.otag = d => { closeModal(); openWin({ title: `${KINGDOM.court} · ${fname(S.faction)}`, tab: d?.tab || 'ruler', fitInterior: true, tabs: TABS(), load: loadOtag, render: renderOtag }); };
-ACT.diyarMap = () => ACT.otag({ tab: 'map' });
+// Dönüş hedefi yalnız açık pencereye aittir. Başka bir harita açılışına taşınmaz.
+ACT.otag = d => {
+  closeModal();
+  const tab = d?.tab || 'ruler';
+  const court = {
+    title: `${KINGDOM.court} · ${fname(S.faction)}`, tab, fitInterior: true,
+    tabs: TABS(), load: loadOtag, render: renderOtag,
+    back: tab === 'map' && d?.from === 'zones' ? 'atlasToZones' : undefined,
+    onTab(next) {
+      if (next !== 'map') {
+        court.courtTab = next;
+        court.back = undefined;
+      } else if (court.courtTab) court.back = 'atlasToCourt';
+    },
+    courtTab: tab === 'map' ? null : tab
+  };
+  openWin(court);
+};
+ACT.atlasToCourt = () => {
+  const court = cur();
+  if (court?.tab === 'map' && court.courtTab) ACT.tab({ id: court.courtTab });
+};
+ACT.atlasToZones = () => ACT.gate({ tab: 'zones' });
+ACT.diyarMap = d => ACT.otag({ tab: 'map', from: d?.from });
 ACT.otagMenu = () => ACT.otag();
 function renderOtag(tab) {
   const D = cur().data;
@@ -384,7 +406,7 @@ function mapHtml(M) {
   };
   return `<section class="atlas">
     <div class="atlas-bar">
-      <button data-a="closeWin">‹ <span>Geri</span></button>
+      <button data-a="${cur().back || 'closeWin'}" aria-label="${cur().back === 'atlasToZones' ? 'Bölgelere dön' : cur().back ? 'Otağa dön' : 'Haritayı kapat'}">‹ <span>Geri</span></button>
       <button data-a="otag">${KINGDOM.court}</button>
       <strong>Diyar Haritası <small>(${M.zones.length} bölge)</small></strong>
       <span>${ri('akce')} ${fmt(S.akce)}</span>

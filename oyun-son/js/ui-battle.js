@@ -84,7 +84,7 @@ function routeOverview(Z, stages, T, stars) {
     ${pins}
     <div class="road-go">
       ${focus ? `<button data-a="stage" data-id="${focus.id}" data-t="${T}" aria-label="Savaş öncesi · ${esc(Z.name)} · ${focus.n}. ${esc(focus.name)}">Savaşa gir <small>· ${focus.n}</small></button>` : ''}
-      <button data-a="diyarMap">Diyar Haritası</button>
+      <button data-a="diyarMap" data-from="zones">Diyar Haritası</button>
     </div>
   </div>`;
 }
@@ -133,7 +133,13 @@ function stgSigdir() {
   guncelle(); g.onscroll = guncelle;
 }
 addEventListener('resize', () => requestAnimationFrame(stgSigdir));
-ACT.zone = d => { GV.zone = +d.z; GV.detail = true; redraw(); };
+ACT.zone = d => {
+  const id = +d.z;
+  if (!ZONES.some(z => z.id === id) || !zoneOpen(id)) return;
+  GV.zone = id;
+  GV.detail = true;
+  redraw();
+};
 ACT.routeOverview = () => { GV.detail = false; redraw(); };
 ACT.stage = d => { if (!d || !d.id) return; const t = +d.t || 0; if (!stageOpen(S, d.id, t)) return toast(t > 0 && S.lvl < 65 && !S.p35TierLegacy?.[t-1] ? 'Üst kademe 65. seviyede açılır.' : 'Kilitli: önce bir önceki aşama geçilmeli.'); openStageVs(d.id, t); };
 
