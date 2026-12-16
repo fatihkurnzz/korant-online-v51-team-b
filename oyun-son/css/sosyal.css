@@ -594,6 +594,9 @@
   html.r4-astra #game #modal>.box.message-sheet .message-tools section {gap:2px!important;padding:2px!important}
   html.r4-astra #game #modal>.box.message-sheet .mquote {padding:.18em .58em!important;max-height:29px!important}
   html.r4-astra #game #modal>.box.message-sheet .in {padding-bottom:0!important}
+  html.r4-astra #game #modal>.box.message-sheet .message-tools section button.btn {
+   min-height:44px!important;height:44px!important;padding-block:0!important
+  }
  }
 }
 

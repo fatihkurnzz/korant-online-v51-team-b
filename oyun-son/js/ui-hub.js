@@ -960,7 +960,7 @@ ACT.avatarPick = () => {
   const frame = id => {
     const equipped = selected === id, locked = id && !own.includes(id);
     const label = id ? FRAMES[id] : 'Çerçevesiz';
-    const badge = equipped ? 'Seçili' : locked ? 'Kilitli' : 'Kullan';
+    const badge = equipped ? 'Seçili' : !locked ? 'Kullan' : id === 'ty' ? 'Kilitli' : 'Arşiv';
     const content = `<span aria-hidden="true">${faceImg({ own: true, av: active, faction: S.faction, fr: id }, 'ava')}</span>
       <b>${label}</b><small>${badge}</small>`;
     return locked ? `<div class="av-frame locked">${content}</div>`
@@ -975,7 +975,7 @@ ACT.avatarPick = () => {
     </section>
     <section class="av-panel"><h3>Profil çerçeveleri</h3>
       <div class="av-frames">${ordered.map(frame).join('')}</div>
-      <p class="mut">Çerçeveler sıralama birinciliğinden veya Taş Yemini zaferinden kazanılır.</p>
+      <p class="mut">Önceden kazandığın çerçeveleri kullanabilirsin. Arşivdekiler artık dağıtılmıyor.</p>
     </section>
     </div><div class="mbtns"><button class="btn" data-a="profile">Profile dön</button></div>`, 'diyar-dialog diyar-portraits');
 };

@@ -1909,8 +1909,13 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   font-family:var(--ko-font);color:var(--ko-light);text-shadow:0 1px 3px #100907
  }
  html.r4-astra #game #modal>.box.message-sheet .mquote {
-  border-inline-start:3px solid var(--ko-metal);
-  background:linear-gradient(90deg,#69472754,transparent),#0f0d0ced
+  --quote-strip:url(../img/ortak/E-P04.png);
+  background:var(--quote-strip) center/100% 100% no-repeat,#0f121a!important;
+  padding-inline:clamp(16px,5%,48px) 1em!important;
+  border:0!important;line-height:1.32;overflow-wrap:anywhere
+ }
+ html.r4-astra[data-faction=ocak] #game #modal>.box.message-sheet .mquote {
+  --quote-strip:url(../img/ortak/K-P04.png)
  }
 }
 
