@@ -254,7 +254,7 @@ function donationPanel(C) {
   const don = S.daily.cdon || 0, cap = donateCap(S.lvl);
   return `<section class="kl-gift" aria-label="Klan kasasına bağış">
     <div class="kl-balance"><div><h3>Klan kasası</h3><strong>${fmt(C.hq.tre)} Akçe</strong></div>
-      <div><span>Günlük bağışın</span><b>${fmt(don)} / ${fmt(cap)}</b>
+      <div><span>Bugünkü bağışın</span><b>${fmt(don)} / ${fmt(cap)}</b>
         <progress value="${don}" max="${cap}" aria-label="Bugünkü bağışın"></progress></div></div>
     <h3 class="kl-register">Akçe bağışla</h3><div class="kl-don">${donBtns(cap - don)}</div>
     <small>Her ${CLAN_XP.donatePer} akçe 1 klan deneyimi, her ${NISAN.donatePer} akçe 1 ${NISAN.name} kazandırır.</small>
@@ -528,7 +528,7 @@ const p25Ban = (cls, bg, npc, body) => `<div class="p25c-ban ${cls}">${bg}${npc 
 const p25Bar = (pct, txt) => `<div class="p25c-bar"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i><span>${txt}</span></div>`;
 const donBtns = left => CLAN_DONATE.steps.map(n => `<button class="btn sm p25c-dn" aria-label="${fmt(n)} akçe bağışla" data-a="klDonate" data-n="${n}" ${n <= left && S.akce >= n ? '' : 'disabled'}>${ri('akce')} ${fmt(n)}</button>`).join('');
 function hq(D) {
-  const C = D.clan, H = C.hq, don = S.daily.cdon || 0, cap = donateCap(S.lvl), left = cap - don, max = C.lvl >= CLAN_MAX_LEVEL;
+  const C = D.clan, H = C.hq, max = C.lvl >= CLAN_MAX_LEVEL;
   const maxL = Math.max(1, ...C.members.map(m => m.don || 0));
   const card = id => {
     const F = HQ_FAC[id], l = hqLvl(H.fac, id), top = l >= HQ_MAX, capped = l >= H.cap, to = l + 1, cost = top ? 0 : hqCost(id, to);
@@ -540,8 +540,8 @@ function hq(D) {
     return `<div class="p25c-fac ${l ? 'on' : ''}" title="${F.desc}"><span class="p25c-fi" data-ic="${FAC_IMG[id] || 'ic_hq'}" aria-hidden="true"></span><div class="grow"><b>${F.name}</b><small>Sv. ${l}/${HQ_MAX}${top ? '' : ` · Sonraki ${facBonus(id, to)}`}</small>${line}</div>${btn}</div>`;
   };
   const logs = C.log.filter(l => ['don', 'fac', 'facs', 'lvl', 'join', 'create', 'tax'].includes(l.t)).slice(0, 8);
-  return `${p25Ban('p25c-hq', hqScene(C), C.faction, `<b class="p25c-name" style="--fc:${FACTIONS[C.faction].color}">${esc(C.name)}</b><span class="p25c-sub">Karargâh Sv. ${C.lvl}/${CLAN_MAX_LEVEL}</span>${p25Bar(max ? 100 : 100 * C.xp / C.need, max ? 'En yüksek seviye' : `${fmt(C.xp)}/${fmt(C.need)}`)}`)}
-    <div class="p25c-don"><span class="p25c-dt">Klan hazinesi: <b>${fmt(H.tre)}</b> akçe · Bugün ${fmt(don)}/${fmt(cap)}</span><span class="p25c-dbs">${donBtns(left)}</span></div>
+  return `<div class="kl-command">${p25Ban('p25c-hq', hqScene(C), null, `<b class="p25c-name" style="--fc:${FACTIONS[C.faction].color}">${esc(C.name)}</b><span class="p25c-sub">Karargâh Sv. ${C.lvl}/${CLAN_MAX_LEVEL}</span>${p25Bar(max ? 100 : 100 * C.xp / C.need, max ? 'En yüksek seviye' : `${fmt(C.xp)}/${fmt(C.need)}`)}`)}
+    ${donationPanel(C)}</div>
     <h3 class="p25c-h">Tesisler</h3><div class="p25c-facs">${HQ_KEYS.map(card).join('')}</div>
     <p class="mut">${max ? 'Karargâh en yüksek seviyede.' : 'Bir sonraki klan seviyesi tesis ve üye sınırını büyütür.'} Tesisler en çok <b>Sv. ${H.cap}</b> olabilir; ${H.can ? 'yükseltmeyi sen yapabilirsin' : `yükseltmeyi ${minRank('hq')} ve üstü yapar`}. Talim Meydanı yaratıklara karşı savaşta (aşama, zindan, av) karakterinin saldırı ve büyü gücünü, Demirhane Örs akçe maliyetini, Ambar maden üretimini, Gözcü Kulesi Meydan savunma kaydındaki can ve savunmayı, Sancak Salonu üye sınırını (şimdi ${C.cap}) etkiler. Bonuslar girişte ve klan ekranı açılınca tazelenir.</p>
     <h3>Katkı sıralaması <span class="mut">· toplam bağış</span></h3><div class="board kl-mem hq-rank">${[...C.members].filter(m => m.don > 0).sort((a, b) => b.don - a.don).slice(0, 10).map((m, i) => `<div class="${m.me ? 'me' : ''}"><span>${i + 1}.</span><b>${esc(m.name)}</b><span class="hq-bar"><i style="width:${Math.max(4, 100 * m.don / maxL)}%"></i></span><span>${ri('akce')} ${fmt(m.don)}</span></div>`).join('') || '<p class="mut">Henüz bağış yok. İlk bağışı sen yap.</p>'}</div>
@@ -550,10 +550,10 @@ function hq(D) {
 // Klan Hazinesi sekmesi (P25-c, referans 05): kasa bakiyesi, günlük bağış, bağış düğmeleri, hazine akışı ve en çok bağış yapanlar.
 // Yalnızca clan.view verisi: klan kasasında yakut ve haftalık gelir dökümü tutulmadığı için gösterilmez.
 function treasury(D) {
-  const C = D.clan, H = C.hq, don = S.daily.cdon || 0;
+  const C = D.clan, H = C.hq;
   const top = [...C.members].filter(m => m.don > 0).sort((a, b) => b.don - a.don).slice(0, 5), tax = C.log.find(l => l.t === 'tax');
   return `${donationPanel(C)}
-    <div class="p25c-two"><div class="p25c-box"><h4>Hazine akışı</h4><p><span>Toplam bağış</span><b>+${fmt(H.tot)} akçe</b></p><p><span>Son hisar vergisi</span><b>${tax ? `+${fmt(tax.n)} akçe · ${when(tax.at)}` : '—'}</b></p><p><span>Bugünkü bağışın</span><b>${fmt(don)} akçe</b></p></div>
+    <div class="p25c-two"><div class="p25c-box"><h4>Hazine akışı</h4><p><span>Toplam bağış</span><b>+${fmt(H.tot)} akçe</b></p><p><span>Son hisar vergisi</span><b>${tax ? `+${fmt(tax.n)} akçe · ${when(tax.at)}` : '—'}</b></p></div>
       <div class="p25c-box"><h4>En çok bağış yapanlar</h4>${top.map((m, i) => `<p class="${m.me ? 'me' : ''}"><span>${i + 1}. ${esc(m.name)}</span><b>${fmt(m.don)}</b></p>`).join('') || '<p class="mut">Henüz bağış yok.</p>'}</div></div>
     <p class="mut">Karargâh tesisleri klan kasasından ödenir. Günlük bağış sınırı seviyenle büyür. Hisar sahibi ya da müttefiki olunca vergi payı da kasaya geçer.</p>`;
 }

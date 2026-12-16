@@ -811,3 +811,70 @@
  html.r4-astra #game #modal>.kl-wide .cp-note .phead p {margin:.18em 0!important}
  html.r4-astra #game #modal>.kl-wide .cp-note .phead {align-items:center!important}
 }
+
+@layer korant {
+ html.r4-astra #game #win .clan-desk:is([data-current=hq],:has(.kl-head)) {
+  --ledger-leather:var(--r-nb4_deri) center/360px #21150e;
+  --ledger-rule:1px solid #b990575c;
+  --entry:clamp(12px,2.28vmin,23px);
+  font:500 var(--entry)/1.3 "Source Serif 4",Georgia,serif!important;font-variant-numeric:tabular-nums!important
+ }
+ html.r4-astra #game #win .clan-desk .kl-head {
+  background:linear-gradient(160deg,#09111c25,#0b08064a),var(--ledger-leather)!important;
+  box-shadow:inset 0 0 2em #0f0705!important
+ }
+ html.r4-astra #game #win .clan-desk .kl-gift {
+  background:var(--ledger-leather);box-shadow:inset 0 0 1.6em #100805aa;
+  padding:.6em .8em;border:1px solid #a68050;border-radius:3px;color:#f3dfbd
+ }
+ html.r4-astra #game #win .clan-desk .kl-balance {
+  background:radial-gradient(ellipse at 12% 55%,#c77f3033,transparent 60%);
+  grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);padding:.18em .25em .5em;
+  border-bottom:var(--ledger-rule)
+ }
+ html.r4-astra #game #win .clan-desk .kl-balance::before {
+  width:clamp(45px,14vmin,150px);background:var(--r-odul_sandigi_acik_v12) center/contain no-repeat;
+  filter:drop-shadow(0 3px 4px #0009)
+ }
+ html.r4-astra #game #win .clan-desk .kl-balance>div:last-child {border-left:var(--ledger-rule);padding-left:.6em}
+ html.r4-astra #game #win .clan-desk .kl-balance strong {font:700 1.35em/1.1 "Source Serif 4",Georgia,serif;color:#ffdc89;text-shadow:0 2px 3px #000}
+ html.r4-astra #game #win .clan-desk .kl-gift .kl-register {
+  text-transform:none;background:none!important;padding:0!important;font-size:1em!important;color:#f2d395!important
+ }
+ html.r4-astra #game #win .clan-desk .kl-gift small {font-size:max(11px,.88em);line-height:1.25}
+ html.r4-astra #game #win .clan-desk .kl-gift .kl-don button {min-height:44px!important;padding:.3em!important}
+ html.r4-astra #game #win .clan-desk .kl-roster .kl-person {
+  min-height:3.9em;border-bottom:var(--ledger-rule);padding:.46em .8em
+ }
+ html.r4-astra #game #win .clan-desk .kl-roster .kl-columns {background:var(--ledger-leather);color:#ffe2a1;padding:.65em .8em}
+ html.r4-astra #game #win .clan-desk .kl-roster small {color:#ead6b8;font-size:max(11px,.9em)!important}
+ html.r4-astra #game #win .clan-desk .clan-pane[data-view=hazine] .p25c-box {
+  background:var(--ledger-leather)!important;padding:.85em!important;border:1px solid #957143!important
+ }
+ html.r4-astra #game #win .clan-desk .clan-pane[data-view=hazine] .p25c-box p {
+  padding:.4em 0;border-bottom:var(--ledger-rule);font-size:1em!important;flex-wrap:wrap
+ }
+}
+
+@layer korant {
+ html.r4-astra #game #win .clan-desk .kl-command {
+  display:grid!important;grid-template-columns:minmax(0,33fr) minmax(0,67fr)!important;gap:var(--pad)!important;
+  margin-bottom:var(--pad)!important
+ }
+ html.r4-astra #game #win .kl-command :is(.kl-gift,.p25c-hq) {min-width:0!important;margin:0!important}
+ html.r4-astra #game #win .kl-command .p25c-hq {
+  border:1px solid #b48a5a!important;border-radius:2px!important;align-items:end!important;min-height:0!important
+ }
+ html.r4-astra #game #win .kl-command .p25c-hq .hq-art {
+  width:100%!important;background-position:center!important;background-size:cover!important
+ }
+ html.r4-astra #game #win .kl-command .p25c-hq::after {background:linear-gradient(transparent 18%,#080506a6 50%,#0c0908f7)!important}
+ html.r4-astra #game #win .kl-command .p25c-bt {
+  width:100%!important;padding:.6em .5em!important;box-sizing:border-box!important;min-width:0!important;overflow-wrap:anywhere!important
+ }
+ html.r4-astra #game #win .kl-command .p25c-name {font-size:1.17em!important;white-space:normal!important;line-height:1.2!important}
+ html.r4-astra #game #win .kl-command .p25c-sub {font-size:max(11px,.87em)!important}
+ html.r4-astra #game #win .kl-command .p25c-bar {max-width:96%!important;height:max(17px,1.18em)!important}
+ html.r4-astra #game #win .kl-command .p25c-bar span {font-size:max(11px,.82em)!important;line-height:1.2!important}
+ html.r4-astra #game #win .clan-desk .kl-roster .kl-rk {font-size:max(11px,.92em)!important}
+}
