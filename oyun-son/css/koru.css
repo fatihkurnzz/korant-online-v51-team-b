@@ -72,7 +72,7 @@
  #game #p26orman[data-s="3"] .grove-trophy {
   margin:0;box-sizing:border-box;position:absolute;z-index:2;background-blend-mode:normal!important;
   height:auto!important;min-height:0!important;border:2px solid #ac874b!important;border-radius:6px;
-  background:#101017 linear-gradient(140deg,#49342930,#35263820),var(--r-tooltip_cerceve_v10_9slice,none) center/125% 140% no-repeat!important;
+  background:linear-gradient(140deg,#49342930,#35263820),#101017 var(--r-tooltip_cerceve_v10_9slice,none) center/125% 140% no-repeat!important;
   border-image:var(--r-tooltip_cerceve_v10_9slice,none) 52 / clamp(7px,1.75cqh,17px) / 2px stretch!important;
   box-shadow:0 .5cqh 1.6cqh #000a,inset 0 0 0 2px #0a0807!important
  }
@@ -96,7 +96,7 @@
  }
  #game #p26orman[data-s="3"] .p26o-ic .p26o-dlg :is(.p26o-txt,.p26o-gan,.p26o-onay) {
   min-height:0!important;box-sizing:border-box;padding:var(--grove-pad)!important;border:1px solid #93713e!important;
-  border-radius:6px;background:#181923 linear-gradient(110deg,#77758a29,#63607824),var(--r-tooltip_cerceve_v10_9slice,none) center/135% 160% no-repeat!important;box-shadow:inset 0 0 0 2px #0c0d14!important;
+  border-radius:6px;background:linear-gradient(110deg,#77758a29,#63607824),#181923 var(--r-tooltip_cerceve_v10_9slice,none) center/135% 160% no-repeat!important;box-shadow:inset 0 0 0 2px #0c0d14!important;
   scrollbar-width:thin;scrollbar-color:#ba944e #14141a
  }
  #game #p26orman[data-s="3"] .p26o-ic .p26o-dlg .p26o-txt {grid-area:3/1/4/3;border-color:#408656!important;align-content:safe center}
