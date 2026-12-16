@@ -454,7 +454,7 @@ ACT.collectionRewards = () => {
   const satir = R => { const got = collectionRewardGot(S, R.id), n = Math.min(c[R.track], R.need), can = !got && c[R.track] >= R.need;
     return `<div class="kol-or ${got ? 'done' : can ? 'ready' : ''}"><span class="kol-or-t"><b>${KOL_AD(R.track, R.need)}</b><small>${n}/${R.need}</small></span><span class="chips">${R.give.map(lootChip).join('')}</span>${got ? '<span class="chip kol-or-ok">Alındı</span>' : can ? `<button class="btn green" data-a="collectionClaim" data-id="${R.id}">Ödülü al</button>` : `<span class="chip kol-or-ok">${R.need - n} kaldı</span>`}</div>`; };
   showModal(`<h2>Koleksiyon ödülleri</h2><div class="in kol-om"><p class="mut">Her ödül bir kez alınır. Sayılar bugüne dek topladığın eşya çeşitlerinden okunur; eşiği önceden geçtiysen ödülün seni bekler. Ödüller güç ya da deneyim vermez.</p>
-    <div class="kol-ol">${COLLECTION_REWARDS.map(satir).join('')}</div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div></div>`, 'relic-rewards');
+    <div class="kol-ol">${COLLECTION_REWARDS.map(satir).join('')}</div></div>`, 'relic-rewards');
 };
 ACT.collectionClaim = async d => { const r = await run('collection.claim', { id: d.id }); if (r) { lootToast(r.loot); redraw(); ACT.collectionRewards(); } };
 function refreshRelics() {

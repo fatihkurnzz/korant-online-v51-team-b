@@ -981,14 +981,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #modal .k4sv .k4-bas b {font-size:clamp(12px,calc(var(--lw)*.019),22px)!important}
  html.r4-astra #modal .k4sv .k4-bas small {font-size:11px!important}
- html.r4-astra #modal .k4sv :is(.k4-ek,.k4-gir) {
-  min-height:44px!important;box-shadow:none!important;border:none!important;
-  font-size:clamp(12px,calc(var(--lw)*.016),18px)!important;text-shadow:0 1px 2px #000!important;
-  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;color:var(--a-yazi)!important
- }
- html.r4-astra #modal .k4sv .k4-gir {margin:0 8px 6px!important;background-image:var(--r-buton_kusan_altin_v9_9slice)!important}
- html.r4-astra #modal .k4sv .k4-ek::before {content:none!important}
- html.r4-astra #modal .k4sv :is(.off .k4-gir,.k4-ek:disabled) {background-image:var(--r-buton_devre_disi_v12_9slice)!important}
+
 }
 @layer astra {
  html.r4-astra #modal>.box.k4sv {
@@ -1017,8 +1010,6 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #modal>.box.k4sv>h2::before,html.r4-astra #modal>.box.k4sv>h2::after {content:none!important}
  html.r4-astra #modal>.box.onl>.mctx {font-size:11px!important;pointer-events:none}
- html.r4-astra #modal>.box.k4sv .k4-alt {flex-wrap:nowrap!important}
- html.r4-astra #modal>.box.k4sv .k4-alt button {min-width:44px!important;flex:1 1 0;max-width:216px!important;padding:0 5px!important}
  html.r4-astra #modal>.box.onl .onx-loot {font-size:clamp(11px,calc(var(--lw)*.014),16px)!important}
 }
 
@@ -1625,17 +1616,17 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   text-align:left!important;justify-content:flex-start!important;
   font:700 clamp(14px,2.1vw,30px)/1.12 var(--ko-font)!important
  }
- html.r4-astra #game #modal :is(.ledger footer>button,.route-select .k4-gir,.route-select .k4-ek,.route-select .route-close,.route-select .route-card>em) {
+ html.r4-astra #game #modal :is(.ledger footer>button,.route-select .route-card>em) {
   --ko-control:var(--a-ui_halk_btn_secondary_muted);
   background:var(--ko-control) center/100% 100% no-repeat!important;
   color:var(--ko-light)!important;-webkit-text-fill-color:currentColor!important;
   box-shadow:none!important;border:0!important;border-image:none!important;
   font-family:var(--ko-font)!important;text-shadow:0 1px 3px black!important
  }
- html.r4-astra #game #modal :is(.ledger footer>[data-a=pfGo],.route-select button:enabled>.k4-gir,.route-select button:enabled.route-card>em) {
+ html.r4-astra #game #modal :is(.ledger footer>[data-a=pfGo],.route-select button:enabled.route-card>em) {
   --ko-control:var(--a-ui_halk_btn_primary_normal)
  }
- html.r4-astra #game #modal .route-select :is(button:disabled>.k4-gir,button:disabled.route-card>em,.k4-ek:disabled) {
+ html.r4-astra #game #modal .route-select button:disabled.route-card>em {
   --ko-control:var(--a-ui_halk_btn_disabled);color:#e2d4bb!important
  }
 }

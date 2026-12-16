@@ -137,8 +137,7 @@ const routeCard = (action, title, desc, enter, attrs = '', disabled = false) =>
 const routePanel = (title, cards, cls) => {
   clearToast();
   showModal(`<h2>${title}</h2>
-    <div class="in"><div class="route-grid">${cards.join('')}</div></div>
-    <button data-a="closeModal" class="route-close">Kapat</button>`, 'gatemenu route-select ' + cls);
+    <div class="in"><div class="route-grid">${cards.join('')}</div></div>`, 'gatemenu route-select ' + cls);
 };
 ACT.gateMenu = () => {
   const here = PLACE.cur, cz = locked('arena');
@@ -806,7 +805,7 @@ ACT.mnHisar = () => {
   if (S.clan) return ACT.clanHisar ? ACT.clanHisar() : ACT.clan({ tab: 'hisar' });
   showModal(`<h2>Hisar ve İttifak</h2><div class="in"><p>Hisar kuşatması ve ittifak <b>klan</b> sistemidir; katılmak için bir klana üye olmalısın.</p>
     <ul class="mn-hs"><li>Kuşatma haftada bir yapılır; hisarı alan klan ırk vergisinin üçte birini alır.</li><li>Üçte biri hisar sahibinin ittifak ortaklarına, üçte biri ırklar arası vergi havuzuna gider.</li><li>İttifaktaki klanlar birbirinin süreli işlerini hızlandırabilir (en çok üçte birine kadar).</li></ul>
-    <div class="mbtns"><button class="btn green" data-a="clan">${locked('clan') ? 'Klan (kilitli)' : 'Klan bul / kur'}</button><button class="btn" data-a="closeModal">Kapat</button></div></div>`);
+    <div class="mbtns"><button class="btn green" data-a="clan">${locked('clan') ? 'Klan (kilitli)' : 'Klan bul / kur'}</button></div></div>`);
 };
 
 ACT.gateZones = () => { closeModal(); ACT.gate({ tab: 'zones' }); };

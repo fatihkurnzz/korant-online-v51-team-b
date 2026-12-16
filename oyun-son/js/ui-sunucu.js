@@ -67,7 +67,7 @@ const body = (m, map, rv, sv, wv) => {
     <div class="srv-sec"><h3>Sunucu kuralları</h3><ul class="srv-rules">${SERVER.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div class="mbtns"><button class="btn" data-a="supportMenu">Sorun / Teknik Destek</button><button class="btn" data-a="otagMenu">Otağ</button></div></div>
     <footer class="diyar-foot"><button data-a="srvMore" aria-expanded="false">Halklar, takvim ve kurallar ›</button>
-    <button data-a="closeModal">Kapat</button></footer>`;
+    </footer>`;
 };
 
 ACT.srvMore = () => {

@@ -5,7 +5,7 @@ import { S, now } from './api.js';
 import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, closeModal, confirmBox, redraw, cur, locked, lockNote, stars, myTier, energyNow, xpGain, lootBox } from './ui-core.js';
 import { r4Hazir } from './rev04.js';
 import { ri, svg } from './icons.js';
-import { PREMIUM, WAR_BONUS, UNLOCK, dayKey } from '../shared/content.js';
+import { PREMIUM, WAR_BONUS, dayKey } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
 import { tavernBuff } from '../shared/han.js';
 import { zaferBuffActive, ZAFER } from '../shared/zafer.js';
@@ -51,24 +51,14 @@ ACT.savas = () => {
   kitYukle(); tikBasla();
   const cz = locked('arena'), ka = kAktif(), kb = kBitti();
   const kilit = ka ? `<em class="k4-kilit">${ik('kesif_kilitli_savas', 22)}<span>Keşiftesin</span></em>` : '';
-  const kart = (a, k, ad, alt, rozet = '', off = false, not = '') => `<button class="k4-kart k4-${k}${off ? ' off' : ''}" data-a="${a}"${off ? ' disabled aria-disabled="true"' : ''}><span class="k4-res"></span><span class="k4-bas"><b>${ad}</b><small>${alt}</small></span>${rozet}${not}<span class="k4-gir">${off ? svg('lock') : 'Giriş'}</span></button>`;
+  const kart = (a, k, ad, alt, rozet = '', off = false, not = '') => `<button class="k4-kart k4-${k}${off ? ' off' : ''}" data-a="${a}"${off ? ' disabled aria-disabled="true"' : ''}><span class="k4-res"></span><span class="k4-bas"><b>${ad}</b><small>${alt}</small></span>${rozet}${not}${off ? `<span class="k4-lock" aria-hidden="true">${svg('lock')}</span>` : ''}</button>`;
   const kRozet = ka ? `<em class="k4-rz">${ik('kesif_aktif', 20)}<span data-ks>${sure(S.kesif.end - now())}</span></em>` : kb ? `<em class="k4-rz hazir">${ik('kesif_tamamlandi_bildirim', 20)}<span>Ödül hazır</span></em>` : '';
-  const kisaYol = (action, title, gate) => {
-    const kapali = gate && locked(gate);
-    const attr = kapali ? ` disabled title="${lockNote(gate)}"` : '';
-    const seviye = kapali ? `<span class="k4-lvl">Sv. ${UNLOCK[gate]}</span>` : '';
-    return `<button class="btn k4-ek" data-a="${action}"${attr}>${title}${seviye}</button>`;
-  };
-  showModal(`<h2>Savaş seçimi · Tüm kipler</h2><div class="in"><div class="k4-izgara">${[
+  showModal(`<h2>Savaş</h2><div class="in"><div class="k4-izgara">${[
     kart('svGo', 'sefer', 'Sefer', 'Bölge Savaşları', '', false, kilit),
-    kart('kesif', 'kesif', 'Keşif', 'Pasif Sefer', kRozet),
-    kart('svZindan', 'zindan', 'Zindan', 'Zindan Akını', '', false, kilit),
+    kart('kesif', 'kesif', 'Keşif', 'Süreli keşif', kRozet),
+    kart('svZindan', 'zindan', 'Zindan', 'Katlar ve akınlar', '', false, kilit),
     kart('svCz', 'meydan', 'Meydan', cz ? lockNote('arena') : 'PvP Düello', '', cz, cz ? '' : kilit),
-  ].join('')}</div><div class="k4-alt">
-    ${kisaYol('svDivan', 'Şan Divanı', 'hall')}
-    ${kisaYol('svCzPk', 'CZ - PK', 'arena')}
-    ${kisaYol('svEtkinlik', 'Etkinlikler')}
-  </div></div><button class="route-close" data-a="closeModal">Kapat</button>`, `k4sv route-select k4-${halk()}`);
+  ].join('')}</div></div>`, `k4sv route-select k4-${halk()}`);
 };
 ACT.svZindan = () => { closeModal(); ACT.gate({ tab: 'dungeons' }); };
 ACT.svEtkinlik = () => { closeModal(); ACT.gate({ tab: 'events' }); };
@@ -297,5 +287,5 @@ ACT.avantaj = () => {
   s(ik(kBitti() ? 'kesif_tamamlandi_bildirim' : kAktif() ? 'kesif_aktif' : 'kesif_pusulasi', 34), 'Keşif', kAktif() ? `Keşifte · kalan <span data-ks>${sure(S.kesif.end - t)}</span>` : kBitti() ? 'Tamamlandı: ödül seni bekliyor' : 'Hazır: keşfe çıkabilirsin', 'kesif');
   const cd = havCd(S, t);
   s(ik('hizli_av_tokeni', 34), 'Hızlı Av', `${cd > 0 ? `Bekleme <span data-hc>${sure(cd)}</span>` : 'Bekleme yok'} · Token: ${S.avTok || 0}${T ? ` · Premium: ${havFreeLeft(S, T)}/${HAV.premFree}` : ''}`);
-  showModal(`<h2>Aktif Avantajlar</h2><div class="in"><div class="kav-l">${sat.join('')}</div><div class="mbtns"><button class="btn" data-a="server">Sunucu bilgileri</button><button class="btn" data-a="closeModal">Kapat</button></div></div>`, 'kav');
+  showModal(`<h2>Aktif Avantajlar</h2><div class="in"><div class="kav-l">${sat.join('')}</div><div class="mbtns"><button class="btn" data-a="server">Sunucu bilgileri</button></div></div>`, 'kav');
 };

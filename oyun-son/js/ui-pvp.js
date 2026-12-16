@@ -38,8 +38,7 @@ export function bagFullBox() {
       <p>Çantanda yer açana kadar eşya veren savaşlara giremez, eşyalı ödülleri alamazsın. Posta eklerin seni bekler.</p>
       ${locked('market') ? '' : `<button class="bag-listing" data-a="bagMarket">${ri('market')} Pazarda ilana koy</button>`}
     </div>
-    <div class="mbtns"><button class="btn green" data-a="bagBreak">${locked('anvil') ? 'Çantayı aç' : 'Parçala veya sat'}</button>
-      <button class="btn" data-a="closeModal">Kapat</button></div>`, 'diyar-dialog pv-bag');
+    <div class="mbtns"><button class="btn green" data-a="bagBreak">${locked('anvil') ? 'Çantayı aç' : 'Parçala veya sat'}</button></div>`, 'diyar-dialog pv-bag');
 }
 hooks.err = e => { if (e?.code !== 'bag-full') return false; bagFullBox(); return true; };
 ACT.bagBreak = () => { closeModal(); locked('anvil') ? ACT.party() : ACT.breakWin(); };
@@ -70,7 +69,7 @@ ACT.tierInfo = d => {
     <p class="warn">Zorluk</p><p>Her yaratık kendi silah türüne ve zayıf olmadığı elementlere <b>+${pc(T.res)}</b> dirençlidir, vuruşları savunmanın <b>${pc(T.pen)}</b>’sini deler. Zayıf olduğu elemente direnç eklenmez: doğru elementle vurmak daha da önemlidir.</p>
     <p class="up"><b>Karşılığı</b></p><p>Eşya düşme oranı <b>${mul(D.gear)}</b>; sıradan yaratıktan düşen eşyanın <b>${pc(D.rare[0])}</b>’i, azılıdan düşenin <b>${pc(D.rare[1])}</b>’i Nadir. İnce taş <b>${mul(D.stone1)}</b>, Usta taş <b>${mul(D.stone2)}</b>, Tav Közü <b>${mul(D.ember)}</b>, eşsiz şansı <b>${mul(D.unique)}</b>, Boss izi <b>${mul(D.marks)}</b>, kesim akçesi <b>${mul(T.akce)}</b>. İlk geçiş: kapı ${T.first.gate}, boss ${T.first.boss} yakut.</p>
     <p class="mut">Yaratık aşaması ${T.energy.mob}, kapı ${T.energy.gate} enerji; Boss’lar enerjisizdir. Yıldızlar, seri savaş ve günlük Boss hakkı bu kademeye özeldir. Bir sonraki kademe, bu kademede ${ZONES.at(-1).name} son Boss’u geçilince açılır.</p>
-    </div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'pv-wide diyar-dialog diyar-tier');
+    </div>`, 'pv-wide diyar-dialog diyar-tier');
 };
 export function tierBar() {
   // üst kademeler son bölgeye gelene kadar hiç gösterilmez (yeni oyuncunun bölge ekranı sade kalsın)

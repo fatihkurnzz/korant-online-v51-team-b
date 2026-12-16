@@ -1,4 +1,4 @@
-/* R006 • 12 kısayol ve ikincil komutlar. Karartmaya dokunmak çekmeceyi kapatır. */
+/* R006 • 12 kısayol ve ikincil komutlar. Dışarıya dokunmak çekmeceyi kapatır. */
 @layer astra {
  /* Arkadaki şehir yalnız dekor olarak görünür. Girdi çekmecede kalır. */
  #game:has(#modal:not([hidden])>.realm-menu) :is(#hud>.realm,#hud>#blabels,#chatbar:not([hidden])) {
@@ -10,10 +10,7 @@
  html #game #modal:not([hidden]):has(>.realm-menu) {
   container:drawer / size;position:absolute!important;inset:0!important;
   width:100%!important;height:100%!important;display:block!important;padding:0!important;
-  background:#08090e73!important;overflow:hidden!important
- }
- @supports (backdrop-filter:brightness(1)) {
-  html #game #modal:not([hidden]):has(>.realm-menu) {background:transparent!important;backdrop-filter:brightness(.56)!important}
+  background:transparent!important;backdrop-filter:none!important;overflow:hidden!important
  }
  html #game #modal:has(>.realm-menu)::before,html #game #modal:has(>.realm-menu)::after,
  html #game #modal .realm-menu::before,html #game #modal .realm-menu::after,

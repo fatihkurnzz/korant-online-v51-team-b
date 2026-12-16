@@ -245,7 +245,7 @@ ACT.mob = async d => {
     <p class="sec"><b>Yetenekleri</b></p>${M.skills.map(s => `<div class="node">${sico(SKILLS[s])}<span><b>${SKILLS[s].name}</b>${describe(SKILLS[s])}</span></div>`).join('')}
     </section><section class="book-sources" tabindex="0" aria-label="Kaynaklar"><p class="sec" style="margin-top:8px"><b>Ganimet</b> <span class="mut">kesim başına</span></p>${r.rows.map(x => `<div class="row">${dropIco(x.key)}<div class="grow"><b>${esc(dropLabel(x.key))}</b><br><span class="mut">${x.got} kez düşürdün</span></div><span class="tag rate">${fmtRate(x.rate)}<small>${oneIn(x.rate)}</small></span></div>`).join('')}
     ${r.elite?.length ? `<p class="sec" style="margin-top:8px"><b>Azılı hâli</b> <span class="mut">kesim başına</span></p><div class="chips elc">${r.elite.map(x => `<span class="chip">${esc(dropLabel(x.key))} <b>${fmtRate(x.rate)}</b></span>`).join('')}</div>` : ''}
-    </section></div><div class="mbtns">${M.boss && M.uniques?.length ? `<button class="btn" data-a="exchange" data-boss="${esc(d.id)}" data-preview="1">İz Takası</button>` : ''}${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Aşamaya git</button>` : ''}<button class="btn" data-a="closeModal">Kapat</button></div>`, 'beast-detail book-sheet');
+    </section></div><div class="mbtns">${M.boss && M.uniques?.length ? `<button class="btn" data-a="exchange" data-boss="${esc(d.id)}" data-preview="1">İz Takası</button>` : ''}${st[0] ? `<button class="btn red" data-a="goStage" data-id="${st[0]}">Aşamaya git</button>` : ''}</div>`, 'beast-detail book-sheet');
 };
 ACT.goStage = d => { closeModal(); ACT.gate({ tab: 'zones', zone: d.id.split('-')[0] }); };
 
@@ -327,7 +327,7 @@ ACT.cxItem = async d => {
     ${r.rows.map(x => sourceRow(x, B)).join('')}
     <div class="row">${resTile('akce', 'sm')}<div class="grow"><b>Yemin Pazarı</b><br><span class="mut">Başka oyuncuların ilanlarından satın alınabilir. Tüccar ayrı bir tezgâhtır.</span></div></div>
     <p class="mut">Yaratık oranları kesim başınadır. Premium üyelik ve Üstün Irk bonusu kademe eşyası oranını artırır.</p>
-    </section></div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'cxbox book-sheet');
+    </section></div>`, 'cxbox book-sheet');
 };
 
 // B3 son5 (Çanta, P35 Bağımsız Çanta): "Seçili Eşya" gövdesi (.ivbody; ui-envanter.js itemCard) tam satıra yuvarlanır — Sohbet fitRows /

@@ -68,7 +68,6 @@
  #game #modal .diyar-summary td b {display:inline-block;background:color-mix(in srgb,var(--fc) 45%,#090909);border:1px solid var(--fc);padding:.2em .55em;border-radius:4px}
  #game #modal .diyar-foot {justify-content:space-between}
  #game #modal .diyar-foot button {font:600 1.06em Georgia,serif;color:#ecd6ba;background:none;border:0;min-height:44px;padding:0;text-align:left}
- #game #modal .diyar-foot button[data-a=closeModal] {border-radius:6px;border:1px solid #ffda7d;box-shadow:inset 0 0 0 2px #885317;background:#8e5112 var(--r-buton_kusan_altin_v9_9slice,linear-gradient(#df9d25,#8e5112)) center/100% 100% no-repeat;color:#fffae7;text-shadow:0 1px 3px #280f02;padding:0 1.55em}
  #game #modal .diyar-foot button:active {filter:brightness(1.28)}
  #game #modal .box:has(>.cp) {background:linear-gradient(125deg,#171d22,#11191c 53%,#081213)!important;width:max(72vw,min(790px,95vw))!important;height:82dvh!important;display:grid!important;grid-template-rows:max(46px,8vmin) 1fr}
  #game #modal .box:has(>.cp)>h2 {padding:0 54px!important;margin:0!important;text-align:center!important;align-self:center}
@@ -275,8 +274,6 @@
  html #game #modal>.box.diyar-dialog:is(.diyar-tier,.diyar-player,.diyar-alliance) {
   --dw:clamp(620px,calc(.54 * var(--lw)),1080px)
  }
- html #game #modal>.diyar-dialog:is(.diyar-player,.diyar-alliance)>.mbtns {justify-content:center!important}
- html #game #modal>.diyar-dialog:is(.diyar-player,.diyar-alliance)>.mbtns .btn {width:33%!important}
  html #game #modal>.diyar-player>.pc .pc-head {
   display:flex!important;align-items:center!important;gap:1.2em;padding:1em;
   background:linear-gradient(110deg,var(--tint),#100f13);border-left:3px solid var(--fc)

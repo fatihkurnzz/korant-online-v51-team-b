@@ -101,6 +101,7 @@ function fightPage() {
   </div>
   <div class="rival-grid">${opp}</div>
   <div class="arena-extras">
+    <button class="arena-btn" data-a="svCzPk">CZ - PK</button>
     <button class="arena-btn" data-a="season">Sezon</button><button class="arena-btn" data-a="rank" data-back="czpk">Sıralama</button>
     <button data-a="arenaEvents" class="arena-jump">Diğer karşılaşmalar ↓</button>
   </div>

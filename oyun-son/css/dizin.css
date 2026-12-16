@@ -157,7 +157,7 @@
   --size:clamp(12px,min(.0135 * var(--lw),.032 * var(--lh)),25px);
   display:grid!important;place-items:center!important;position:absolute!important;inset:0!important;
   width:auto!important;height:auto!important;padding:var(--sat,0px) var(--sar,0px) var(--sab,0px) var(--sal,0px)!important;
-  background:transparent!important;transform:none!important;zoom:1!important
+  background:transparent!important;backdrop-filter:none!important;transform:none!important;zoom:1!important
  }
  #game #modal .box:is(.cxbox,.beast-detail,.relic-rewards) {
   position:relative!important;display:grid!important;grid-template:auto minmax(0,1fr)/minmax(0,1fr)!important;
@@ -246,11 +246,10 @@
  #game #win.full #page .relics .kol-odul-t :is(b,small) {display:block!important;font:inherit!important;color:var(--gilt)!important;white-space:normal!important}
  #game #win.full #page .relics .kol-odul .btn {flex:none!important;background:linear-gradient(#97611e,#56320f)!important}
  #game #modal .box.relic-rewards>.in.kol-om {
-  display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:.4em;
+  display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:.4em;
   overflow:hidden!important;padding:.5em 1em!important
  }
- #game #modal .box.relic-rewards .kol-om>:is(p,.mbtns) {margin:0!important;padding:0!important}
- #game #modal .box.relic-rewards .kol-om .mbtns button {background:var(--a-ui_halk_btn_primary_normal) center/100% 100% no-repeat!important}
+ #game #modal .box.relic-rewards .kol-om>p {margin:0!important;padding:0!important}
  #game #modal .relic-rewards .kol-ol {
   display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:max-content;gap:.4em;min-height:0;max-height:none!important;
   overflow:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin
@@ -468,9 +467,6 @@
   border-color:#ffda89!important;color:#fff5db!important;text-shadow:0 1px 2px #211107!important
  }
  #game #win.full[data-scr=book] #page [data-page-list]>button[hidden] {display:none!important}
- #game #modal:has(>.box:is(.beast-detail,.cxbox)) {
-  background:#05071058!important;backdrop-filter:blur(3px) brightness(.54)
- }
  #game #modal .box:is(.beast-detail,.cxbox) .in>section :is(.node,.phead,.row) {
   background:#161826 var(--r-tooltip_cerceve_v10_9slice,none) center/130% 163% no-repeat!important
  }
@@ -482,13 +478,7 @@
   background:#161823 var(--r-liste_satiri_v10_9slice,none) center/118% 190% no-repeat
  }
 
- @supports not (backdrop-filter:brightness(.5)) {
-  #game #modal:not([hidden]):has(>.box.book-sheet) {background:#03051190!important}
- }
  /* R029. Ayrıntı için açılan levha, VS katsayı penceresinden bağımsızdır. */
- @supports (backdrop-filter:brightness(.5)) {
-  #game #modal:not([hidden]):has(>.box.book-sheet) {background:transparent!important;backdrop-filter:brightness(.43) blur(1.2px)}
- }
  #game #modal .box.book-sheet {
   border:2px ridge #cda35f!important;border-radius:.6em!important;
   background:#141521 var(--r-tooltip_cerceve_v10_9slice) center/105% 111% no-repeat!important
@@ -526,6 +516,7 @@
  }
  #game #modal .box.book-sheet .in>section.book-overview>.cxhead {align-items:center!important}
  #game #modal .box.book-sheet .in>section.book-overview>.cxhead>:first-child {width:6.2em!important;height:6.2em!important}
+ #game #modal .box.book-sheet>.mbtns:empty {display:none!important}
  #game #modal .box.book-sheet>.mbtns {background:none!important;border-top:0;padding:.55em!important}
  @media (min-width:960px) and (min-height:550px) {
   #game #modal .box.book-sheet {

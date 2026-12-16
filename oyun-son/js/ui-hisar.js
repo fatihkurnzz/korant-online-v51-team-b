@@ -90,7 +90,7 @@ ACT.hsSection = ({ id }) => {
 };
 ACT.hsInvite = async () => {
   const r = await run('ally.list'); if (!r) return;
-  showModal(`<h2>İttifak teklifi</h2><div class="in"><p>Aynı halktan, ittifakı olmayan klanlar</p><div class="hs-list">${r.clans.map(c => `<div class="row">${bn(c.banner)}<div class="grow"><b>${esc(c.name)}</b><br><span class="mut">Sv. ${c.lvl} · ${c.members} üye</span></div><button class="btn sm green" data-a="hsSend" data-id="${esc(c.id)}" ${c.sent ? 'disabled' : ''}>${c.sent ? 'Gönderildi' : 'Teklif et'}</button></div>`).join('') || '<p class="mut">Uygun klan yok.</p>'}</div></div><div class="mbtns"><button class="btn" data-a="closeModal">Kapat</button></div>`, 'kl-wide diyar-dialog diyar-alliance');
+  showModal(`<h2>İttifak teklifi</h2><div class="in"><p>Aynı halktan, ittifakı olmayan klanlar</p><div class="hs-list">${r.clans.map(c => `<div class="row">${bn(c.banner)}<div class="grow"><b>${esc(c.name)}</b><br><span class="mut">Sv. ${c.lvl} · ${c.members} üye</span></div><button class="btn sm green" data-a="hsSend" data-id="${esc(c.id)}" ${c.sent ? 'disabled' : ''}>${c.sent ? 'Gönderildi' : 'Teklif et'}</button></div>`).join('') || '<p class="mut">Uygun klan yok.</p>'}</div></div>`, 'kl-wide diyar-dialog diyar-alliance');
 };
 ACT.hsSend = async d => { const r = await run('ally.invite', { id: d.id }); if (r) { closeModal(); toast(r.accepted ? `${r.name} ittifaka katıldı.` : `${r.name} klanına teklif gönderildi.`); reload(); } };
 ACT.hsAccept = async d => { const r = await run('ally.accept', { id: d.id }); if (r) { toast(`${r.name} ile ittifak kuruldu.`); reload(); } };

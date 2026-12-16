@@ -56,7 +56,7 @@
  #game #win.full[data-scr=duello] .rival-info .chips {justify-content:center;max-width:100%;flex-wrap:wrap}
  #game #win.full[data-scr=duello] .rival-info .chip {white-space:normal!important;font-size:max(10px,.8em)!important}
  #game #win.full[data-scr=duello] .rival .arena-btn:not(:disabled) {color:#fff6d7;background:var(--r-nb3_control_danger,var(--r-buton_parcala_v9_9slice)) center/108% 120% no-repeat #62181a;text-shadow:0 1px 3px #000;font:700 1em/1.1 Cinzel,Georgia,serif;padding:.1em}
- #game #win.full[data-scr=duello] :is(.arena-extras,.guard-actions) {justify-content:center;margin:var(--gap) 0}
+ #game #win.full[data-scr=duello] :is(.arena-extras,.guard-actions) {flex-wrap:wrap;justify-content:center;margin:var(--gap) 0}
  #game #win.full[data-scr=duello] .arena-jump,#game #win.full[data-scr=duello] .guard-actions .arena-btn:last-child {background:linear-gradient(#253651,#131e33);border-color:#7392c0}
  #game #win.full[data-scr=duello] .guard-sheet {display:grid;grid-template-columns:37% 60%;align-items:center;gap:2%;margin:0 4% 2%}
  #game #win.full[data-scr=duello] .guard-sheet {container-type:inline-size}

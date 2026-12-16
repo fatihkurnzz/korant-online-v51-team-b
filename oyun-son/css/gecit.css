@@ -18,7 +18,7 @@
   --accent:#96bcee;--halo:#587abe22;
   width:clamp(min(94vw,740px),61.5vw,1840px)!important;height:clamp(min(94dvh,290px),60dvh,1030px)!important;
   min-width:0!important;max-width:96vw!important;max-height:min(95dvh,calc(var(--lh) - 14px))!important;min-height:0!important;zoom:1!important;box-sizing:border-box!important;transform:none!important;translate:none!important;align-self:center!important;justify-self:center!important;margin:0!important;
-  display:grid!important;grid-template:minmax(44px,auto) minmax(0,1fr) var(--act)/minmax(0,1fr)!important;
+  display:grid!important;grid-template:minmax(44px,auto) minmax(0,1fr)/minmax(0,1fr)!important;
   justify-items:center!important;align-items:stretch!important;gap:var(--gap)!important;
   padding:var(--gap) calc(1.6 * var(--gap))!important;background:#0f111b var(--plaque) center/185% 215% no-repeat!important;
   border:2px solid var(--line)!important;border-radius:7px!important;box-shadow:0 8px 26px #000a,inset 0 0 0 2px #191713,inset 0 0 0 3px #96703480!important;
@@ -69,7 +69,7 @@
  #game #modal>.route-select .route-card:not([aria-current]):disabled::before {filter:grayscale(.88)}
  #game #modal>.route-select :is(.route-card,.k4-kart) {overflow-wrap:anywhere;white-space:normal!important}
  #game #modal>.route-select button:focus-visible {outline:2px solid var(--accent)!important;outline-offset:-5px!important}
- #game #modal>.route-select :is(.route-card:not([aria-current]):disabled,.k4-kart.off) :is(b,em,.k4-gir) {color:#d0c9bd!important}
+ #game #modal>.route-select :is(.route-card:not([aria-current]):disabled,.k4-kart.off) :is(b,em) {color:#d0c9bd!important}
  #game #modal>.route-select .route-card[aria-current]>em {color:var(--accent)!important;border-color:var(--accent)!important}
  #game #modal>.route-select button[aria-current] {box-shadow:inset 0 0 0 2px #07080d,inset 0 0 0 3px #a48350,inset 0 0 2.5em var(--halo)!important}
  #game #modal>.route-select [data-pt=capital] {--scene:url(../sahneler/k03.webp)}
@@ -82,7 +82,7 @@
  #game #modal>.route-select .route-card small,#game #modal>.route-select .k4-bas small {display:block!important;color:#fff1d7!important;font:500 1em/1.23 "Source Serif 4",Georgia,serif!important;white-space:normal!important}
  #game #modal>.route-select .route-card small {margin-bottom:auto;overflow-wrap:anywhere}
  #game #modal>.route-select .route-card b {margin-top:auto}
- #game #modal>.route-select :is(.route-close,.route-card>em,.k4-gir,.k4-ek) {
+ #game #modal>.route-select .route-card>em {
   position:relative!important;inset:auto!important;transform:none!important;width:100%!important;
   height:auto!important;min-height:var(--act)!important;min-width:44px!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
@@ -90,24 +90,30 @@
   background:#191c2a var(--steel) center/135% 188% no-repeat!important;color:#fff0cd!important;
   font:700 1em/1.1 "Source Serif 4",Georgia,serif!important;box-shadow:inset 0 0 0 2px #16100d66!important;text-shadow:0 1px 2px #000
  }
- #game #modal>.box.route-select>.route-close {width:27%!important;min-width:95px!important;justify-self:center!important}
- #game #modal>.box.route-select .k4-alt>.k4-ek {width:100%!important;max-width:none!important}
- #game #modal>.route-select .route-card:enabled>em,#game #modal>.route-select .k4-kart:not(.off) .k4-gir {background:#89521f var(--amber) center/133% 183% no-repeat!important}
+ #game #modal>.route-select .route-card:enabled>em {background:#89521f var(--amber) center/133% 183% no-repeat!important}
  #game #modal>.route-select.route-cz .route-card:enabled>em {background:#751d13 var(--ember) center/132% 180% no-repeat!important}
  #game #modal>.route-select button:enabled:active {filter:brightness(1.24)!important}
  #game #modal>.route-select button[aria-current] {border-color:#ffdc90!important}
- #game #modal>.route-select.k4sv>.in {display:grid!important;grid-template-rows:1fr auto;gap:var(--gap)!important}
+ #game #modal>.route-select.k4sv>.in {display:grid!important;grid-template-rows:minmax(0,1fr);gap:var(--gap)!important}
  #game #modal>.route-select .k4-izgara {grid-template-columns:repeat(4,minmax(0,1fr))!important;min-height:0!important}
- #game #modal>.route-select .k4-kart {justify-content:flex-end!important}
+ #game #modal>.route-select .k4-kart {justify-content:flex-end!important;text-shadow:0 1px 3px #000,0 0 6px #000}
+ #game #modal>.route-select .k4-kart .k4-res {opacity:1!important}
+ #game #modal>.route-select .k4-kart::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(transparent 32%,#08080722 52%,#080807ba 83%,#080807e0);
+  box-shadow:inset 0 0 0 2px #150e05,inset 0 0 0 3px #c49a58a3
+ }
+ #game #modal>.route-select .k4-kart.off .k4-res {filter:grayscale(.65) brightness(.6)}
+ #game #modal>.route-select .k4-kart.off>.k4-lock {
+  position:absolute;top:8%;width:2.6em;height:2.6em;display:grid;place-items:center;
+  background:var(--r-nb4_kilit_yol,none) center/contain no-repeat;filter:drop-shadow(0 2px 3px #000)
+ }
+ html.r4-kit #game #modal>.route-select .k4-lock>* {display:none}
  #game #modal>.route-select .k4-kart::after {content:none!important}
  #game #modal>.route-select .k4-bas {
-  position:relative!important;inset:auto!important;margin:auto 0!important;padding:0!important;background:none!important;
+  position:relative!important;inset:auto!important;margin:0 0 .65em!important;padding:0!important;background:none!important;
   display:grid!important;gap:.5em;align-content:center;min-height:0!important;white-space:normal!important;font:inherit!important
  }
- #game #modal>.route-select .k4-alt {display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:var(--gap)!important;margin:0!important;padding:0!important}
- #game #modal>.route-select .k4-ek:disabled {opacity:1!important;color:#c5bdad!important;gap:.5em;flex-wrap:wrap}
- #game #modal>.route-select .k4-lvl {font:600 max(11px,.93em)/1.1 var(--ko-body,"K11 Sans",Arial,sans-serif);white-space:nowrap;color:#f4ce8a}
- #game #modal>.route-select .k4-gir svg {width:1.6em;height:1.6em}
  #game #modal>.route-select :is(.k4-rz,.k4-kilit) {position:static!important;display:flex!important;max-width:100%;font-size:1em!important}
  @media(max-height:530px), (orientation:portrait) and (max-width:530px) {
   /* Dört tezgâh da tek dokunuşla, kaydırmadan erişilebilir. */
@@ -180,7 +186,7 @@
  html.r4-astra #game #modal>.box:is(.portalm,.route-cz) {
   --pt-pad:clamp(8px,1.8vmin,22px);
   padding:0 var(--pt-pad) var(--pt-pad)!important;
-  grid-template-rows:max(48px,7vmin) minmax(0,1fr) var(--act)!important;
+  grid-template-rows:max(48px,7vmin) minmax(0,1fr)!important;
   gap:clamp(5px,1.5vmin,18px)!important
  }
  html.r4-astra #game #modal>.box:is(.portalm,.route-cz)>h2 {
