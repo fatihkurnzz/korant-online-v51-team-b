@@ -13,7 +13,7 @@ import { duelFigure, startBattle } from './ui-battle.js';
 // 23 Kas (C8): görsel roman diyaloğu, G4 Yashka portresi; iki yol son sayfanın düğmeleri
 ACT.yashka = async () => { const { diyalog } = await import('./ui-diyalog.js');
   clearToast(); // Pazar geçişi bildirimi ilk repliği örtmesin.
-  diyalog({ kim: 'yashka', ad: 'Şaman Yashka', unvan: 'Kemik okuyucu', halk: S?.faction === 'ocak' ? 'ocak' : 'sancak',
+  diyalog({ kim: 'yashka', ad: 'Şaman Yashka', unvan: 'Kemik okuyucu', halk: 'ocak',
     satirlar: ['Kemiklerim iki yol gösteriyor, yiğit. Hangisine yürürsün?',
       `${NOBET.name}: partilerle dalgalara karşı nöbet. ${ANIT.name}: iki ırkın partisi Sınır Anıtı'nda karşılaşır (Sv. ${ANIT.minLevel}+).`],
     son: [{ t: NOBET.name, a: 'yashkaNobet' }, { t: ANIT.name, a: 'anit', ana: true }] }); };

@@ -93,10 +93,10 @@
  #game #win.full #page .bulletin .row .tgl.on i {order:2;background:#96e5b0!important}
  #game #win.full #page .bulletin .row .tgl i {
   display:block!important;flex:none;aspect-ratio:1;border:none!important;box-shadow:none!important;
-  background:var(--a-ui_halk_checkbox_empty) center/contain no-repeat!important
+  background:url(../img/ortak/C03.png) center/contain no-repeat!important
  }
  #game #win.full #page .bulletin .row .tgl.on i {
-  background:var(--a-ui_halk_checkbox_checked) center/contain no-repeat!important
+  background:url(../img/ortak/C04.png) center/contain no-repeat!important
  }
  #game #win.full #page .bulletin .row .tgl::before {content:none!important}
  #game #win.full #page .bulletin .row .tgl::after {

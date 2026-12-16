@@ -140,14 +140,14 @@
   background:var(--pier-panel) var(--r-tooltip_cerceve_v10_9slice,none) center/105% 109% no-repeat
  }
  #game .pier51[data-state=book] .pier-panel {
-  border-image:url(../img/ortak/U15-kart.png) 48 fill / clamp(7px,1.8vh,16px) stretch
+  border-image:var(--h-u15) 48 fill / clamp(7px,1.8vh,16px) stretch
  }
  #game .pier51 .pier-panel li {
-  background:#251b13 url(../img/ortak/U13-satir.png) center/100% 100% no-repeat;
+  background:#251b13 var(--h-u13) center/100% 100% no-repeat;
   padding-inline:max(6%,.85em);border:none
  }
  #game .pier51 .pier-panel li.caught {
-  background-image:url(../img/ortak/U14-satir-secili.png);
+  background-image:var(--h-u14);
   box-shadow:inset 0 0 0 1px var(--rare)
  }
  #game .pier51 .pier-panel li.caught strong {color:var(--rare)}

@@ -51,7 +51,11 @@
  }
  #game #p26orman .p26o-ic .p26o-ad {grid-area:1/1/2/3}
  #game #p26orman .p26o-ic .p26o-ad b {font:700 1.12em "Source Serif 4",Georgia,serif;color:var(--grove-gold)}
- #game #p26orman .p26o-ic .p26o-ad span {color:#a2d7e5}
+ #game #p26orman .p26o-ic .p26o-ad span {color:#d3ddeb}
+ #game #p26orman:not([data-s="3"]) .p26o-ic .p26o-dlg .p26o-ad {
+  padding-left:1.8em!important;
+  background:url(../img/ortak/D05-kragmir.png) left center/1.55em 1.55em no-repeat!important
+ }
  #game #p26orman .p26o-ic .p26o-txt {grid-area:2/1/3/3;overflow:auto;touch-action:pan-y}
  #game #p26orman .p26o-ic .p26o-say {grid-area:3/1;align-self:center}
  #game #p26orman .p26o-ic .p26o-ileri {grid-area:3/2;justify-self:end}
@@ -300,11 +304,12 @@
   filter:drop-shadow(0 .24cqh .4cqh #100a0855)!important
  }
  #game #p26orman .p26o-ic .p26o-dlg {
-  background:var(--ko-dialog)!important;
-  border-image:var(--ko-dialog-frame) / min(13px,var(--grove-pad)) min(19px,calc(1.4 * var(--grove-pad))) stretch!important
+  background:var(--ko-yashka)!important;
+  border-image:url(../img/ortak/K-D01.png) 64 96 / min(13px,var(--grove-pad)) min(19px,calc(1.4 * var(--grove-pad))) stretch!important
  }
  #game #p26orman .p26o-ic .p26o-dlg :is(.p26o-ileri,[data-o=skipNo]) {
-  background:url(../img/ortak/U17-ana.png) center/100% 100% no-repeat!important;
+  background:linear-gradient(100deg,#51122488,#821f35aa 55%,#40152077),url(../img/ortak/U19-ikincil.png) center/100% 100% no-repeat!important;
+  border-color:#c79874!important;
   text-shadow:0 1px 1px #110801,0 0 4px #100703!important
  }
  #game #p26orman .grove-head button {

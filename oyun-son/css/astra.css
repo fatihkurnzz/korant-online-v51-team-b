@@ -1415,8 +1415,20 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 /* Pencere parçaları tek katmanda. Ekrana özel kurallar içeriği ve konumu yönetir. */
 @layer korant {
  html.r4-astra #game {
-  --ko-dialog:#19130e url(../img/ortak/D02-deri.png) center/512px;
-  --ko-dialog-frame:url(../img/ortak/D01-cerceve.png) 64 96;
+  --h-u01:url(../img/ortak/E-U01.png);
+  --h-u04:url(../img/ortak/E-U04.png);
+  --h-u09:url(../img/ortak/E-U09.png);
+  --h-u10:url(../img/ortak/E-U10.png);
+  --h-u11:url(../img/ortak/E-U11.png);
+  --h-u12:url(../img/ortak/E-U12.png);
+  --h-u13:url(../img/ortak/E-U13.png);
+  --h-u14:url(../img/ortak/E-U14.png);
+  --h-u15:url(../img/ortak/E-U15.png);
+  --h-u23:url(../img/ortak/E-U23.png);
+  --h-u24:url(../img/ortak/E-U24.png);
+  --ko-dialog:url(../img/ortak/E-D02.png) center/512px #121823;
+  --ko-dialog-frame:url(../img/ortak/E-D01.png) 64 96;
+  --ko-yashka:url(../img/ortak/K-D02.png) center/512px #15151c;
   --ko-metal:#c9a364;
   --ko-light:#ffe7ae;
   --ko-font:"Source Serif 4",Georgia,serif;
@@ -1425,10 +1437,10 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
            inset 0 3px 1px #ffdc9324,inset 0 -4px 5px #08040288,inset 0 0 18px #0009;
   --ko-corner:url(../img/ortak/U02-elentha.png);
   --ko-top:var(--ko-corner) 43% center / auto 58% no-repeat,
-           url(../img/ortak/U01-serit.png) center / 100% 100% no-repeat,#120f0e;
+           var(--h-u01) center / 100% 100% no-repeat,#120f0e;
   --ko-separator:url(../img/ortak/U16-bolucu.png) center bottom / min(95%,550px) 12px no-repeat;
-  --r-nb3_control_tab:url(../img/ortak/U09-sekme.png);
-  --r-nb3_control_tab_on:url(../img/ortak/U10-sekme-secili.png);
+  --r-nb3_control_tab:var(--h-u09);
+  --r-nb3_control_tab_on:var(--h-u10);
   --r-nb3_control_primary:url(../img/ortak/U17-ana.png);
   --r-nb3_control_primary_down:url(../img/ortak/U18-ana-basili.png);
   --r-nb3_control_sub:url(../img/ortak/U19-ikincil.png);
@@ -1439,6 +1451,19 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   --a-ui_halk_icon_btn_back:url(../img/ortak/U07-geri.png)
  }
  html.r4-astra[data-faction=ocak] #game {
+  --h-u01:url(../img/ortak/K-U01.png);
+  --h-u04:url(../img/ortak/K-U04.png);
+  --h-u09:url(../img/ortak/K-U09.png);
+  --h-u10:url(../img/ortak/K-U10.png);
+  --h-u11:url(../img/ortak/K-U11.png);
+  --h-u12:url(../img/ortak/K-U12.png);
+  --h-u13:url(../img/ortak/K-U13.png);
+  --h-u14:url(../img/ortak/K-U14.png);
+  --h-u15:url(../img/ortak/K-U15.png);
+  --h-u23:url(../img/ortak/K-U23.png);
+  --h-u24:url(../img/ortak/K-U24.png);
+  --ko-dialog:url(../img/ortak/K-D02.png) center/512px #121823;
+  --ko-dialog-frame:url(../img/ortak/K-D01.png) 64 96;
   --ko-corner:url(../img/ortak/U03-kragmir.png)
  }
  html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x {
@@ -1660,10 +1685,10 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   text-shadow:0 1px 2px #030306,0 0 4px #000!important;
  }
  html.r4-astra #game #win.full:not(.icm-var) .wbody>nav.tabs>button[data-id] {
-  --nb-face:url(../img/ortak/U11-yan.png)
+  --nb-face:var(--h-u11)
  }
  html.r4-astra #game #win.full:not(.icm-var) .wbody>nav.tabs>button[data-id][aria-pressed=true] {
-  --nb-face:url(../img/ortak/U12-yan-secili.png);
+  --nb-face:var(--h-u12);
   color:var(--ko-light)!important;
   box-shadow:inset 0 -3px var(--ko-metal)!important
  }
@@ -1890,13 +1915,13 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 
 @layer korant {
  html.r4-astra #game #win.full:not(.icm-var):is([data-scr=ayarlar],[data-scr=canta]) .wbody>nav.tabs>button[data-id] {
-  --nb-face:url(../img/ortak/U09-sekme.png)
+  --nb-face:var(--h-u09)
  }
  html.r4-astra #game #win.full:not(.icm-var):is([data-scr=ayarlar],[data-scr=canta]) .wbody>nav.tabs>button[data-id][aria-pressed=true] {
-  --nb-face:url(../img/ortak/U10-sekme-secili.png)
+  --nb-face:var(--h-u10)
  }
  html.r4-astra #game #win.full>.frame>header>h2 {
-  background:url(../img/ortak/U04-baslik.png) left center/100% 78% no-repeat!important;
+  background:var(--h-u04) left center/100% 78% no-repeat!important;
   padding-inline:.65em!important;box-sizing:border-box!important
  }
  html.r4-astra #game #win.full>.frame>header>.wres>span {
@@ -1906,18 +1931,27 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   background:url(../img/ortak/U06-ilerleme.png) center/100% 100% no-repeat;padding:.35em .7em;box-sizing:border-box
  }
  html.r4-astra #game #win.full[data-scr=ayarlar] #page .aypage .dial-options>.row {
-  background:url(../img/ortak/U13-satir.png) center/100% 100% no-repeat!important
+  background:var(--h-u13) center/100% 100% no-repeat!important
  }
  html.r4-astra #game #win.full[data-scr=ayarlar] #page .aypage .dial-options>.row:focus-within {
-  background-image:url(../img/ortak/U14-satir-secili.png)!important
+  background-image:var(--h-u14)!important
  }
  html.r4-astra #game #modal>.box.diyar-dialog:not(.diyar-confirm) {
-  border-image:url(../img/ortak/U23-pencere.png) 64 / 16px stretch!important
+  border-image:var(--h-u23) 64 / 16px stretch!important
  }
  html.r4-astra #game #modal>.box.diyar-dialog.diyar-confirm {
-  border-image:url(../img/ortak/U24-bilgi.png) 48 fill / 12px stretch!important
+  border-image:var(--h-u24) 48 fill / 12px stretch!important
  }
  html.r4-astra #game #modal>.box.diyar-dialog.diyar-tier .tier-ledger section {
-  border-image:url(../img/ortak/U15-kart.png) 48 fill / 10px stretch
+  border-image:var(--h-u15) 48 fill / 10px stretch
+ }
+}
+
+@layer korant {
+ html.r4-astra #game #win #page input:is(#cx-search,#guildQuery,#pzq) {
+  background:url(../img/ortak/C01.png) center/100% 100% no-repeat!important
+ }
+ html.r4-astra #game #win #page input:is(#cx-search,#guildQuery,#pzq):focus {
+  background-image:url(../img/ortak/C02.png)!important
  }
 }

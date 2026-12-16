@@ -902,7 +902,10 @@
  }
  html.r4-astra #game #win .clan-desk .kl-shop .card b {color:var(--clan-gilt)!important}
  html.r4-astra #game #win .clan-desk .p25c-prev>small {font-size:max(11px,.93em)!important;line-height:1.22}
- html.r4-astra #game #win .clan-desk .kl-atelier .p25c-box {background:var(--a-metal)!important}
+ html.r4-astra #game #win .clan-desk .clan-pane[data-view=sancak] :is(.kl-atelier,.p25c-prev,.p25c-box) {
+  background:var(--guild-leaf) var(--a-oyuk)!important;
+  box-shadow:inset 0 0 .6em #06091280!important
+ }
  html.r4-astra #game #modal>.box.diyar-dialog:is(.diyar-member,.diyar-notice)>h2 {
   text-align:left!important;justify-content:flex-start!important;padding-inline:1em 48px!important
  }

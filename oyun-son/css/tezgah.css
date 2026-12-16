@@ -168,31 +168,31 @@
  }
  #game #win.full #page .stalls :is(.stall-shelf,.stall-side) {
   background:#191614;
-  border-image:url(../img/ortak/U15-kart.png) 48 fill / clamp(7px,1.55cqh,17px) stretch;
+  border-image:var(--h-u15) 48 fill / clamp(7px,1.55cqh,17px) stretch;
   box-shadow:0 .28em .68em #090704a6
  }
  #game #win.full #page .stalls :is(.stall-tabs,.stall-filter) button {
-  background:url(../img/ortak/U09-sekme.png) center/100% 100% no-repeat!important;
+  background:var(--h-u09) center/100% 100% no-repeat!important;
   border:none!important;color:#ffefd9!important;scale:none!important
  }
  #game #win.full #page .stalls :is(.stall-tabs,.stall-filter) button[aria-pressed=true] {
-  background-image:url(../img/ortak/U10-sekme-secili.png)!important;color:#fff1bb!important
+  background-image:var(--h-u10)!important;color:#fff1bb!important
  }
  #game #win.full .wbody #page .stall-grid :is(.stall-item,.stall-vacant) {
   color:#e2dcca;background:#171410!important;
   border:1px solid transparent!important;border-radius:.32em;
-  border-image:url(../img/ortak/U15-kart.png) 48 fill / clamp(5px,1.25cqh,12px) stretch!important;
+  border-image:var(--h-u15) 48 fill / clamp(5px,1.25cqh,12px) stretch!important;
   box-shadow:0 2px 4px #09070491!important;
   scale:none!important;scroll-margin-block:3px
  }
  #game #win.full .wbody #page .stall-grid button.stall-item[aria-pressed=true] {
-  background:radial-gradient(ellipse at top,#9c602e66,transparent 85%),url(../img/ortak/U14-satir-secili.png) center/100% 100% no-repeat!important;
+  background:radial-gradient(ellipse at top,#9c602e66,transparent 85%),var(--h-u14) center/100% 100% no-repeat!important;
   border-image:none!important;border-color:#ffda86!important;
   box-shadow:inset 0 0 12px #ec9b2440,0 0 6px #fbbe4938!important
  }
  #game .stall-description .stall-art {filter:drop-shadow(0 3px 5px #0009)}
  #game #win.full .wbody #page button.smug-card {
-  border-image:url(../img/ortak/U15-kart.png) 48 fill / clamp(5px,1.35cqh,13px) stretch!important
+  border-image:var(--h-u15) 48 fill / clamp(5px,1.35cqh,13px) stretch!important
  }
  #game .stall-grid>p {grid-column:1/-1;align-self:center;text-align:center}
  #game .stall-vacant {display:flex;flex-direction:column;justify-content:center;padding:1em;opacity:.73}
