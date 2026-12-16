@@ -301,7 +301,7 @@ function rankBar(index, players) {
     `<button data-a="${action}" data-id="${key}" aria-pressed="${key === selected}">${name}</button>`).join('')}</div>`;
   return `<div class="league-tools">
     ${segment('rkPer', [['now', 'Genel'], ...Object.entries(PERIODS)], R.per, 'Dönem')}
-    ${segment('rkFac', [['0', 'Tümü'], ['1', 'Irkım']], R.fac ? '1' : '0', 'Halk')}
+    ${segment('rkFac', [['0', 'Tümü'], ['1', 'Halkım']], R.fac ? '1' : '0', 'Halk')}
     ${index >= 0 ? `<button class="league-jump" data-a="rkFind" aria-label="${players ? 'Sırama' : 'Klanıma'} git, sıra ${index + 1}">${players ? 'Sıram' : 'Klanım'} #${index + 1}</button>` : ''}
   </div>`;
 }
@@ -326,8 +326,10 @@ function rankRows(list, players) {
 ACT.rank = d => openWin({ title: 'Sıralama', back: ['friends', 'czpk'].includes(d?.back) ? d.back : null, tab: d?.tab || 'players', tabs: [{ id: 'players', label: 'Oyuncular', small: 'Meydan puanı' }, { id: 'clans', label: 'Klanlar', small: 'Klan gücü' }, { id: 'race', label: 'Irk Üstünlüğü', small: 'Haftalık sefer' }],
   load: async t => {
     if (t === 'race') return run('war.view');
-    const kind = t === 'players' ? 'p' : 'c', r = await (R.per === 'now' ? run(kind === 'p' ? 'rank.top' : 'clan.top', { fac: R.fac }) : run('rank.period', { kind, per: R.per, fac: R.fac }));
-    return r && { ...r, info: await run('rank.info') };
+    const kind = t === 'players' ? 'p' : 'c';
+    return R.per === 'now'
+      ? run(kind === 'p' ? 'rank.top' : 'clan.top', { fac: R.fac })
+      : run('rank.period', { kind, per: R.per, fac: R.fac });
   },
   render: t => {
     const D = cur().data;

@@ -27,24 +27,31 @@
   padding:.45em 1em!important;height:auto!important;min-height:44px!important;min-width:44px!important;
   font:inherit!important;letter-spacing:normal!important;line-height:1.2!important;color:#f9eacb!important;
   border:1px solid #725d38!important;border-radius:4px!important;margin:0!important;
-  background:linear-gradient(#1f2230,#101420)!important;text-shadow:0 1px 2px #000!important
+  background:#101420 var(--r-buton_ikincil_v9_9slice) center/117% 134% no-repeat!important;text-shadow:0 1px 2px #000!important
  }
  #game #win .standings :is(.league-switch button,.league-row)::before,
  #game #win .standings :is(.league-switch button,.league-row)::after {content:none!important}
  #game #win .league-switch button[aria-pressed=true] {
-  border-color:#f4ce76!important;background:linear-gradient(#93642b,#57340f)!important;color:#fff!important
+  border-color:#f4ce76!important;background:#57340f var(--r-buton_kusan_altin_v9_9slice) center/117% 134% no-repeat!important;color:#fff!important
  }
  #game #win .league-list {
-  display:flex;flex-direction:column;gap:calc(.016 * var(--lh));overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;
-  padding:calc(.031 * var(--lh)) 2.4%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a38652 #131729;
+  display:flex;flex-direction:column;container:league / size;--row-gap:clamp(3px,1vmin,12px);gap:var(--row-gap);overflow-anchor:none;overscroll-behavior:contain;touch-action:pan-y;
+  padding:clamp(4px,1.8vmin,24px) 2.4%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a38652 #131729;
   min-height:0;min-width:0;border:1px solid var(--rank-edge);background:#0a0d16 var(--r-tooltip_cerceve_v10_9slice,none) center/146% 173% no-repeat;border-radius:8px
  }
  #game #win .league-list .league-row {
   display:grid!important;grid-template-columns:3em 2.9em minmax(0,1fr) 23% 26%;align-items:center;
-  width:100%!important;min-height:max(48px,calc(.097 * var(--lh)))!important;flex:0 0 calc((100% - .08 * var(--lh)) / 6)!important;
+  width:100%!important;min-height:48px!important;
+  flex:0 0 calc((100% + var(--row-gap)) / var(--rows,1) - var(--row-gap))!important;
   text-align:left!important;white-space:normal!important;border-color:#695938!important;
   background:linear-gradient(110deg,#181a27,#1b1c27 59%,#11182a)!important
  }
+ /* Kullanılabilir alan, araç ve sekme çubuklarının gerçek yüksekliğini dışarıda bırakır. */
+ @container league (min-height:108px) { .league-row {--rows:2} }
+ @container league (min-height:164px) { .league-row {--rows:3} }
+ @container league (min-height:232px) { .league-row {--rows:4} }
+ @container league (min-height:321px) { .league-row {--rows:5} }
+ @container league (min-height:452px) { .league-row {--rows:6} }
  #game #win .league-row:nth-child(-n+3) {border-color:#c99b49!important;color:var(--rank-title)!important}
  #game #win .league-row[data-mine=true] {box-shadow:inset 4px 0 #f5d184, inset 0 0 1.2em #c88c2833!important}
  #game #win .league-row:active {filter:brightness(1.35)}
@@ -76,7 +83,7 @@
  }
  @media (max-height:440px) and (orientation:landscape),(max-width:440px) and (orientation:portrait) {
   #game #win .standings:not(.honours) {width:98%;gap:2px;padding-top:2px}
-  #game #win .league-list {padding:3px;gap:3px}
+  #game #win .league-list {padding:3px;--row-gap:3px}
   #game #win .league-list .league-row {padding:.35em .7em!important;grid-template-columns:2.55em 3em minmax(0,1fr) 17% 22%}
  }
 }
