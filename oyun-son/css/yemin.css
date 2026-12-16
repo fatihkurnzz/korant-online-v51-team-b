@@ -204,3 +204,50 @@
   background:var(--r-liste_satiri_v10_9slice) center/112% 225% no-repeat!important
  }
 }
+
+/* Haftalık üstünlük. Bölge adları ve sahipleri ufak rozetlere sıkışmasın. */
+@layer korant {
+ html.r4-kit #game #win .honours:has(.racevs) {
+  container:dominions / inline-size;
+  font-family:var(--ko-font)!important;
+  background:linear-gradient(105deg,#09080766,#100c096b),var(--r-nb4_deri) center/245px!important
+ }
+ #game #win .honours .racevs .race[data-side] {
+  background:var(--tint),var(--a-tas),var(--a-derin)!important;
+  border:1px solid #846c4a!important;
+  box-shadow:inset 0 0 1.5em #0009,0 2px 4px #0007!important
+ }
+ #game #win .honours .racevs .race[data-side=ocak] {--tint:linear-gradient(115deg,#7e1c0e91,#250e09a8)}
+ #game #win .honours .racevs .race[data-side=sancak] {--tint:linear-gradient(115deg,#133e7694,#081526b0)}
+ #game #win .honours .racevs .race[data-side].lead {box-shadow:inset 0 0 0 2px #cb9c59,inset 0 0 1.2em #cc8d3030!important}
+ #game #win .honours .racevs .race-lead {
+  background:var(--r-nb3_control_sub) center/100% 100% no-repeat!important;border:none
+ }
+ #game #win .honours .racevs .race-lead b {font:700 1.5em/1.15 var(--ko-font)!important}
+ #game #win .honours .racevs~:is(p,.hint) {
+  padding:.48em .7em!important;line-height:1.35!important;
+  background:linear-gradient(90deg,#0a080784,#140e0a47),var(--r-nb4_deri) center/200px!important;
+  border:0!important;border-block:1px solid #a4825370!important
+ }
+ html.r4-kit #game #win .honours .zstrip {
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;
+  gap:.4em!important;margin:.5em auto!important;padding:0!important
+ }
+ #game #win .honours .zstrip>b {grid-column:1/-2;align-self:center;font:700 1.16em/1.2 var(--ko-font)!important}
+ #game #win .honours .zstrip button {
+  grid-area:1/4;min-width:0!important;background:var(--r-nb3_control_primary) center/100% 100% no-repeat!important;
+  border:none!important;font:700 1em/1.1 var(--ko-font)!important
+ }
+ html.r4-kit #game #win .honours .zstrip .zc {
+  display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:.12em .4em;
+  white-space:normal!important;font:600 1em/1.2 var(--ko-font)!important;
+  background:var(--r-liste_satiri_v10_9slice) center/116% 150% no-repeat!important;
+  padding:.48em!important;border:1px solid #92794e75!important;border-left:3px solid var(--fc)!important
+ }
+ #game #win .honours .zstrip .zc em {grid-column:2;font:inherit!important;filter:none!important;color:color-mix(in srgb,var(--fc) 42%,#fff8e7)!important}
+ #game #win .honours .zstrip .zc .ri {grid-row:span 2;width:1.6em;height:1.6em}
+ @container dominions (width < 680px) {
+  html.r4-kit #game #win .honours .zstrip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #game #win .honours .zstrip button {grid-area:1/2;justify-self:end;width:80%}
+ }
+}

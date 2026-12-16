@@ -4,7 +4,7 @@
  #game #win.full[data-scr=kesif] #page {padding:0!important;overflow:hidden!important}
  #game #win.full[data-scr=kesif] #page::after {content:none!important}
  #game #win.full[data-scr=kesif] .wbody:has(#page) {grid-template-rows:minmax(0,1fr)!important}
- #game #win.full[data-scr=kesif] .kf {min-height:0;container:trail / size}
+ #game #win.full[data-scr=kesif] .kf {min-height:0!important;container:trail / size}
  #game #win.full[data-scr=kesif] .kf-panel {
   width:clamp(318px,48%,620px);max-width:95%;max-height:96%!important;overflow:auto!important;overscroll-behavior:contain;
   scrollbar-width:thin;justify-content:safe center;gap:5px
@@ -28,7 +28,6 @@
   min-width:0!important;padding:0!important;border:0!important;background:none!important;gap:.3em!important;font:inherit!important
  }
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-oduller :is(b,small) {font:inherit!important}
- #game #win.full[data-scr=kesif] #page .kf-panel .kf-uyari {color:#ffb190!important;background:#63231960;padding:.4em;border-radius:4px}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-saat {padding:.55em;background:linear-gradient(90deg,transparent,#224362,transparent);color:#ffe8b6}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-saat b {font-size:1.4em!important}
  #game #win.full[data-scr=kesif] #page .kf-panel .kf-cubuk {height:max(10px,1.5vmin)!important;border:1px solid #93763c!important;border-radius:4px;background:#0c1016!important;overflow:hidden}
@@ -73,5 +72,50 @@
  }
  html.r4-kit #game #modal>.box.trip-loot .mbtns .btn {
   min-width:40%!important;background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important
+ }
+}
+
+/* Kampın odak noktasını açık bırakan deri seyir defteri. */
+@layer korant {
+ #game:has(#modal:not([hidden])>.trip-loot) #win[data-scr=kesif] .kf-panel {visibility:hidden}
+ html.r4-kit #game #win.full[data-scr=kesif] #page .kf-panel {
+  width:clamp(312px,44cqw,850px);gap:clamp(4px,1.35cqh,17px);
+  padding:clamp(10px,2.6cqh,32px) clamp(12px,1.6cqw,32px)!important;
+  border:2px ridge #b88a54!important;border-radius:5px;
+  background:linear-gradient(105deg,#1c10066b,#080608a8),var(--r-nb4_deri) center/236px,var(--a-derin)!important;
+  box-shadow:0 6px 18px #0009,inset 0 0 0 3px #110e0b,inset 0 0 0 4px #ab884783,inset 0 0 24px #000b!important;
+  filter:none;font:600 clamp(13px,2.35cqh,27px)/1.25 var(--ko-font);
+  color:#f9e8c7;text-shadow:0 1px 2px #000
+ }
+ #game #win.full[data-scr=kesif] #page .kf-bas {
+  display:flex;align-items:center;width:100%;gap:.5em;letter-spacing:.04em;
+  font-size:clamp(16px,3.55cqh,39px)!important
+ }
+ .kf-bas::before,.kf-bas::after {content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#d2ae6a);box-shadow:0 1px #0006}
+ .kf-bas::after {transform:scaleX(-1)}
+ #game #win.full[data-scr=kesif] #page .kf-uyari svg {fill:currentColor;color:#edcb8d}
+ #game #win.full[data-scr=kesif] #page .kf-panel .kf-sureler {gap:clamp(3px,.45cqw,10px)!important}
+ #game #win.full[data-scr=kesif] #page .kf-sure {min-height:clamp(56px,12cqh,140px);font-size:inherit}
+ #game #win.full[data-scr=kesif] #page .kf-sure b {font-size:1.38em}
+ #game #win.full[data-scr=kesif] #page .kf-sure :is(small,em) {font-size:.85em;font-style:normal}
+ html.r4-kit #game #page .kf-panel .kf-sure.on {box-shadow:inset 0 0 0 2px #eabb6b,inset 0 0 17px #eb932644,0 0 8px #d58a2538!important;color:#ffe09a!important}
+ #game #win.full[data-scr=kesif] #page .kf-sec {font-size:1em;color:#eed19b}
+ #game #win.full[data-scr=kesif] #page .kf-panel .kf-oduller {
+  font-size:1.14em;gap:1.25em;width:100%;padding:.28em 0;
+  background:linear-gradient(90deg,transparent,#09060599 22% 78%,transparent);
+  border-block:1px solid #b381454d
+ }
+ #game #win.full[data-scr=kesif] #page .kf-panel .kf-uyari {background:none!important;color:#ead9bc!important;font-size:.94em;padding:0}
+ html.r4-kit #game #win.full[data-scr=kesif] #page .kf-panel :is(.kf-git,.kf-don) {
+  width:62%;height:clamp(44px,9cqh,112px);font-size:1.2em!important
+ }
+ html.r4-kit #game #win.full[data-scr=kesif] #page .kf-panel .kf-git {
+  border-image:none!important;background:var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat!important
+ }
+ @container trail (height < 315px) {
+  html.r4-kit #game #win.full[data-scr=kesif] #page .kf-panel {gap:2px;padding:7px 10px!important;font-size:12px}
+  #game #win.full[data-scr=kesif] #page .kf-panel .kf-oduller {padding:0}
+  html.r4-kit #game #win.full[data-scr=kesif] #page .kf-panel .kf-saat {padding:0!important}
+  html.r4-kit #game #page .kf-kadran {width:30px}
  }
 }
