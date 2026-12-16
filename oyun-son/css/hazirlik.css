@@ -294,3 +294,33 @@
  #game #win .duel-profile b {display:block;font:700 var(--large)/1.1 var(--serif);color:#ffe3a8}
  #game #win .duel-profile span {display:block;margin-top:.22em;font-size:var(--small);color:#eee0cc}
 }
+
+/* İki kart aynı satırları paylaşır. Uzun rakip adında portreler birlikte küçülür. */
+@layer astra {
+ #game #win .stage-brief .duel-id {
+  display:grid;grid-template-columns:minmax(0,1fr);align-self:start;gap:.32em
+ }
+ @supports (grid-template-rows:subgrid) {
+  #game #win .stage-brief .duel {grid-template-rows:minmax(0,1fr) auto auto}
+  #game #win .stage-brief .duel>* {grid-row:1/-1}
+  #game #win .stage-brief .duel-card {grid-template-rows:subgrid}
+ }
+ #game #win .stage-brief .duel-art {
+  background:radial-gradient(ellipse 36% 5% at 50% 96%,#020101bc,transparent)
+ }
+ #game #win .stage-brief .duel-card::before {opacity:.26}
+ #game #win .stage-brief .duel-mid>b {
+  color:#ffdf9c;text-shadow:0 2px 2px #150c08,0 0 .6em #aa6e31
+ }
+ #game #win .stage-brief:not(.wave-brief) .duel-actions>button {
+  box-shadow:0 2px 4px #000b!important;border:none!important;
+  text-shadow:0 1px 3px #080608,0 0 5px #080608!important
+ }
+ @container brief (min-width:900px) and (min-height:560px) {
+  #game #win .stage-brief .duel-card {padding:2.9cqh 1cqw 5cqh;gap:.64em}
+  #game #win .stage-brief .duel-mid {padding-top:3cqh}
+  #game #win .stage-brief .duel-mid button {min-height:max(44px,5.8cqh)!important}
+  #game #win .stage-brief .duel-name {letter-spacing:.035em}
+  #game #win .stage-brief .vs2-bg {filter:brightness(.51) saturate(.72) sepia(.26)!important}
+ }
+}
