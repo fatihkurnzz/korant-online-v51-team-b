@@ -75,7 +75,7 @@
  #game #win .vault-actions {display:flex;gap:1cqw;flex-wrap:wrap}
  #game #win .vault-actions button {flex:auto;min-height:max(44px,8cqh)!important}
  #game #win .vault-actions [data-a=mode] {order:2;flex-grow:3;font-size:1.24em!important;font-variant:small-caps!important;background:linear-gradient(#ddb353,#8b490e)!important;border-color:#ffdf99!important}
- #game #win .vault-kule .vault-actions [data-a=mode] {background:linear-gradient(#ab3215,#5a0c08)!important}
+ #game #win .vault-kule .vault-actions [data-a=mode] {background:var(--r-buton_parcala_v9_9slice) center/100% 100% no-repeat!important}
  #game #win .vault-actions [data-a=mode]:disabled {filter:saturate(.13)!important;opacity:.84!important;cursor:default}
  #game #win .vault .gnm-serit {
   position:static!important;display:grid!important;gap:.44em!important;min-height:0!important;
@@ -167,8 +167,23 @@
  #game .vault-depth {--crest:var(--a-maden-kazma-ikon_256)}
  #game .vault-kule {--crest:var(--a-simge-zindan_256)}
  #game .vault-rift {--crest:var(--a-obj_kristal_nobeti_crystal_512)}
- #game #win .vault-kule .vault-stage {
-  background:radial-gradient(ellipse at 24% 92%,#da51122e,transparent 50%),linear-gradient(90deg,#6e240d2d,transparent)
+ /* Kule aydınlatması sahnede mevcut. Plakalar arasındaki bağlantı pirinç raylar. */
+ #game #win .vault-kule {background:var(--scene) center/cover}
+ #game #win .vault-kule .vault-panel {
+  background:var(--ko-corner) left top/auto min(12%,60px) no-repeat,
+   var(--r-nb4_pirinc) center bottom/220px 6px repeat-x,var(--a-tas) var(--a-derin)
+ }
+ #game #win .vault-kule .vault-info .vault-boss {
+  background:var(--r-nb3_unread) center/100% 100% no-repeat;
+  color:#ffe2a0;font-family:var(--display);text-shadow:0 1px 3px #130600
+ }
+ #game #win .vault-kule .vault-info .gnm-serit {
+  background:var(--r-nb4_deri) center/240px #120d09!important;
+  box-shadow:var(--ko-rim)
+ }
+ #game #win .vault-kule .vault-info .vault-numbers>span {
+  background:var(--r-nb3_control_sub) center/100% 100% no-repeat;
+  border:none;padding:.42em .75em
  }
  #game #win .vault .vault-floors {gap:clamp(2px,1cqh,12px);padding:1.1cqh 0}
  #game #win .vault-kule .vault-floors {
@@ -176,7 +191,7 @@
   background:linear-gradient(90deg,transparent 33%,#140c09 33.3%,#c59055 33.6%,#160d08 34%,transparent 34.2% 65.8%,#160d08 66%,#c59055 66.4%,#140c09 66.7%,transparent 67%)
  }
  #game #win .vault-kule .vault-floors .vault-floor {
-  min-width:54%!important;min-height:max(44px,10cqh)!important
+  min-width:54%!important;min-height:max(44px,10cqh)!important;cursor:default
  }
  #game #win .vault-kule .vault-floors .vault-floor.here {min-width:61%!important}
  html.r4-kit #game #win .vault .vault-floor {

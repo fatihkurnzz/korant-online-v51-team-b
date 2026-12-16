@@ -461,7 +461,7 @@
  }
  html #game #modal>.diyar-portraits .av-panel h3 {
   position:sticky;top:0;z-index:2;padding:.52em .2em;margin:0 0 var(--gap)!important;
-  background:#111520;color:#f9d995;text-transform:uppercase;text-align:center;
+  background:#211810 var(--r-nb3_control_sub) center/100% 100% no-repeat;color:#ffe3aa;text-shadow:0 1px 3px #000;text-transform:uppercase;text-align:center;
   border-bottom:1px solid #9e804c88;font:700 1.13em/1.2 "Source Serif 4",Georgia,serif
  }
  html #game #modal>.diyar-portraits .av-panel .avgrid {
@@ -474,6 +474,21 @@
   border-color:#ffe3a0!important;box-shadow:inset 0 0 0 2px #aa8243,inset 0 0 20px #c4823963!important
  }
  html #game #modal>.diyar-portraits .av-panel .avopt.on .av-name::before {content:"✓ "}
+ html #game #modal>.diyar-portraits .av-panel:first-child {
+  display:flex;flex-direction:column;background:#18130f var(--r-nb4_deri) center/260px;
+  box-shadow:inset 0 0 2em #040201b0
+ }
+ html #game #modal>.diyar-portraits .av-panel:first-child>* {flex:none}
+ html #game #modal>.diyar-portraits .av-panel .avgrid {margin-block:auto!important}
+ html #game #modal>.diyar-portraits .av-panel .av-art {height:clamp(58px,calc(.15 * var(--lh)),180px)}
+ html #game #modal>.diyar-portraits .av-panel .avopt:only-child {
+  max-width:min(85%,calc(.37 * var(--lh)))!important
+ }
+ html #game #modal>.diyar-portraits .avopt:only-child .av-art {height:clamp(70px,calc(.28 * var(--lh)),320px)}
+ html #game #modal>.diyar-portraits .av-panel .mut {
+  text-align:center;color:#e6d2b5!important;margin:var(--gap) auto .25em;line-height:1.35;
+  font-size:clamp(12px,calc(.019 * var(--lh)),22px)!important;text-wrap:balance
+ }
  html #game #modal>.diyar-portraits .av-frames {display:grid;gap:max(5px,var(--gap));grid-template-columns:minmax(0,1fr)}
  html #game #modal>.diyar-portraits .av-frame {
   display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.72em;
