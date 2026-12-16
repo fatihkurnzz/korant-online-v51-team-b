@@ -30,7 +30,6 @@ import './ui-rehber.js'; // Rehber (ansiklopedi bölümleri)
 import './ui-anagorev.js'; // ana görev ağacı
 import './ui-minidizi.js'; // Mini Dizi: 10 bölüm, ödül, menü rozeti
 import './ui-balik.js'; // Yemin Pazarı göleti: balık tutma
-import './ui-sunucu.js'; // sunucu (Ares) bilgi paneli
 import './ui-karaborsa.js';
 import './ui-nobet.js';
 import './ui-yemin.js'; // Taş Yemini ortak baskını (20 Kas)

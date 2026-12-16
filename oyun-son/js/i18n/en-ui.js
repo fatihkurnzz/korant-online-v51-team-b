@@ -607,7 +607,7 @@ export const EN_UI = {
   '# Silah türleri': '# Weapon types', '# Takı türleri': '# Jewelry types', 'Tür': 'Type', 'Sınıf': 'Class', 'Çift': 'Two', 'Tek': 'One',
   'Kademe sırasıyla adlar': 'Names by tier',
   'Eşya adları özgün İngilizce adlarıyla kullanılır; statları kademe ve türden gelir. Arbalet 5., Jamadar 2. kademeden başlar.': 'Item names are used in their original English form; stats come from tier and type. Crossbows start at tier 5, jamadars at tier 2.',
-  // ---- Sürüm 11 (baskin): Dünya Baskını (ui-baskin.js, ui-rehber.js, ui-sunucu.js) ----
+  // ---- Sürüm 11 (baskin): Dünya Baskını (ui-baskin.js, ui-rehber.js) ----
   'Dünya Baskını': 'World Raid',
   'Dünya Baskını · Küllerin Tarikatı': 'World Raid · Order of Ashes',
   'Kül Ağası Karadun': 'Ash Lord Karadun',
@@ -646,7 +646,7 @@ export const EN_UI = {
   '# Karşı ırk': '# Opposing race', 'Meydan’da yalnızca karşı ırktan rakiplerle dövüşürsün: rakip listesi, Canlı Meydan, Kan Davası ve yapay rakipler hep öbür ırktandır.': 'In the Arena you only fight the opposing race: the opponent list, Live Arena, Blood Feud and AI opponents are always from the other race.',
   'Her saldırı zaferi +{0} Meydan puanı verir; karakterin savunmada sana saldıranı püskürtürse +{1} puan alırsın (Meydan’ı açınca işlenir). Yenilgide puan düşmez; aynı rakibi tekrar yenmek de tam puan verir. Galibiyet {2} Şan, yenilgi {3} Şan verir; günün ilk galibiyeti {4} Yakut verir. Canlı Meydan’da Şan {5}/{6}’dir.': 'Each attack win gives +{0} Arena points; if your defense hero repels an attacker you get +{1} points (applied when you open the Arena). Points never drop on a loss; beating the same opponent again also gives full points. A win gives {2} Glory, a loss {3} Glory; the first win of the day gives {4} Yakut. In the Live Arena Glory is {5}/{6}.',
   '# Günün Üstün Irkı': '# Race of the Day', 'Her gün iki ırkın Meydan’da kazandığı puanlar toplanır; gün bitince fazla olan ırk Günün Üstün Irkı olur. O gün en az bir Meydan savaşı yapan herkese ertesi gün postayla katılım ödülü gelir: üstün ırk {0} kat ({1} Yakut, {2} Şan), diğer ırk {3} kat; beraberlikte iki ırk {4} kat alır.': 'Each day the Arena points won by both races are added up; when the day ends, the race with more becomes the Race of the Day. Everyone who fought at least one Arena battle that day gets a participation reward by mail the next day: the leading race {0}x ({1} Yakut, {2} Glory), the other race {3}x; on a tie both races get {4}x.',
-  // ---- Sürüm 11 (nufus): nüfus dengesi — Bereket, dolu ırk (shared/nufus.js, ui-hub, ui-sunucu, ui-rehber) ----
+  // ---- Sürüm 11 (nufus): nüfus dengesi — Bereket, dolu ırk (shared/nufus.js, ui-hub, ui-rehber) ----
   'Bereket {0}': 'Bounty {0}',
   'Bu ırk şu an dolu — denge sağlanınca açılır.': 'This race is full for now — it reopens once the balance is restored.',
   'Irkın sunucuda azınlıkta: nüfus Bereketi': 'Your race is the minority on this server: population Bounty',
@@ -1696,9 +1696,7 @@ export const EN_UI = {
   'Arkadaşlar{0}': 'Friends{0}',
   'Premium üyelik': 'Premium membership',
   'Profil ve hesap': 'Profile and account',
-  'Sunucu: Ares': 'Server: Ares',
   'Sunucu': 'Server',
-  'Sunucu bilgileri yükleniyor…': 'Loading server info…',
   'Korant Online sunucusu · {0}': 'Korant Online server · {0}',
   'Yerel deneme kipi': 'Local demo mode',
   'Sunucu saati {0}': 'Server time {0}',
@@ -4924,8 +4922,6 @@ export const EN_EXTRA = {
   'Uygun ✓': 'Eligible ✓',
   'denetleniyor…': 'checking…',
   'Aktif Avantajlar': 'Active Bonuses',
-  'Sunucu bilgileri': 'Server info',
-  'Sunucu Bilgileri': 'Server Info',
   // Hızlı Av tokeni kaynağı (content.js HIZLI_AV_JETON) + Rehber "Keşif ve Hızlı Av" bölümü (NI-3 V6/V7, 10.12.2026)
   '+{0} Hızlı Av Tokeni': '+{0} Quick Hunt Token', // çoğul biçim yok: bildirimdeki "+ 15 Yakut, 1× Hızlı Av Tokeni" da bu kalıba uyar (sayı okunamaz → çoğul seçilirdi)
   '{0}× Hızlı Av Tokeni': '{0}× Quick Hunt Token',
@@ -4950,7 +4946,7 @@ export const EN_EXTRA = {
   'Bekleme yokken token ya da Premium hakkı harcanmaz.': 'When there is no cooldown, no token or Premium use is spent.',
   'Günlük görevlerin hepsini bitirip toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.': 'Don\'t forget to finish all daily quests and claim the bonus reward: Quick Hunt Tokens come only from there.',
   // V51 HUD v11 (ui-hub.js k11Html, ui-cevrimici.js): bu dizgeler yanlışlıkla EN_CODES (sunucu hata kodları) içindeydi ve sözlüğe girmiyordu
-  'Kontrol…': 'Checking…', 'SAVAŞ': 'BATTLE', 'AL': 'CLAIM', 'Kısayollar': 'Shortcuts', 'Menü Çekmecesi': 'Menu', 'Sohbet kanalı': 'Chat channel', 'Sohbet kanalı seç': 'Choose chat channel',
+  'Kontrol…': 'Checking…', 'SAVAŞ': 'BATTLE', 'AL': 'CLAIM', 'Kısayollar': 'Shortcuts', 'Menü Çekmecesi': 'Menu', 'Sohbet kanalı seç': 'Choose chat channel',
   'Arkadaşlar ve avantajlar': 'Friends and bonuses', 'Haberler ve güncellemeler': 'News and updates', 'Bölgeler ve hâkimiyet': 'Regions and control',
   'Posta, başarımlar ve ayarlar': 'Mail, achievements and settings',
   'Bu kanalın deneme sesi kayıtlı ses dosyaları açıkken çalar.': 'This channel\'s test sound plays only when recorded audio files are enabled.',

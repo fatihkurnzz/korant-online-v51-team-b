@@ -161,7 +161,7 @@
   margin:var(--gap) 0 0!important;padding:var(--gap) 0 0!important;gap:var(--gap)!important;
   border-top:1px solid #8160387a;background:#131113
  }
- html #game #modal>.diyar-dialog :is(.mbtns,.k11-liste)>.btn {
+ html #game #modal>.diyar-dialog .mbtns>.btn {
   height:auto!important;min-height:44px!important;min-width:min(7em,42%)!important;
   padding:.55em 1.1em!important;border-radius:5px!important;white-space:normal!important;
   border:1px solid #a68046!important;color:#fff3d6!important;font:600 1em/1.2 var(--ko-body,"K11 Sans",Arial,sans-serif)!important;
@@ -400,7 +400,7 @@
   background:linear-gradient(#0003,#0007),var(--a-derin) var(--a-panel)!important;
   border-top:1px solid #98723d99!important
  }
- html.r4-astra #game #modal>.box.diyar-dialog :is(.k11-liste,.mbtns)>.btn {
+ html.r4-astra #game #modal>.box.diyar-dialog .mbtns>.btn {
   background:#181922 var(--r-liste_satiri_v10_9slice) center/115% 165% no-repeat!important;
   border:1px solid #a68046!important;
   box-shadow:inset 0 1px #edc88638,inset 0 -2px #07080b85!important
@@ -689,60 +689,17 @@
  html #game #modal>.diyar-member .kl-management .mbtns>.btn:is([data-a=klTransfer],[data-a=klKick]) {grid-column:1/-1}
 }
 
-/* Yerel diyar kaydı. Özet ve ayrıntılar aynı başlık altında kaydırılır. */
+/* Katsayı ve satış pencerelerinde ortak taş gövde ve deri başlık. */
 @layer korant {
- html.r4-kit #game #modal>.box.realm-info:has(>.diyar) {
-  background:linear-gradient(115deg,#160d0680,#070606a3),var(--r-nb4_deri) center/245px!important;
-  background-blend-mode:normal!important;box-shadow:var(--ko-rim),var(--ko-outline)!important;
-  width:min(91%,clamp(540px,calc(.82 * var(--lw)),calc(1.38 * var(--lh) + 164px)))!important;
-  font-size:clamp(12px,min(calc(.014 * var(--lw)),calc(.026 * var(--lh))),36px)!important;
-  height:min(90%,max(320px,min(calc(.83 * var(--lh)),calc(22em + 106px))))!important
- }
- html.r4-kit #game #modal .realm-info .diyar-title {
-  background:linear-gradient(90deg,#1009037a,#0b070654),var(--a-tas),var(--a-derin)!important;
-  background-blend-mode:normal!important;padding-right:max(50px,9vmin)!important
- }
- html.r4-kit #game #modal .realm-info .diyar-title .diyar-heading {
-  max-width:none!important;font-family:var(--ko-font)!important;line-height:1.14!important
- }
- #game #modal .realm-info .diyar-title>span {margin-inline-start:auto!important;text-align:right!important}
- #game #modal .realm-info .diyar-summary:not([hidden]) {grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)!important}
- #game #modal .realm-info .diyar-summary section {
-  background:var(--a-tas),var(--a-derin)!important;background-blend-mode:normal!important;
-  padding:calc(1.35 * var(--g))!important;box-shadow:inset 0 0 14px #0906079c!important;border:1px solid #97794c!important
- }
- #game #modal .realm-info .diyar-summary .srv-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;padding:.4em .3em!important}
- #game #modal .realm-info .diyar-summary .srv-row span {text-align:left!important}
- #game #modal .realm-info .diyar-summary :is(th,td) {padding:.36em .28em!important}
- #game #modal .realm-info .diyar-summary th {
-  background:linear-gradient(#22120554,#10080466),var(--r-nb4_deri) center/180px!important;background-blend-mode:normal!important
- }
- #game #modal .realm-info .diyar-foot {justify-content:center!important}
- #game #modal .realm-info .diyar-foot button {
-  border-image:var(--r-nb3_control_sub) 32 64 fill / 16% 8% stretch!important;
-  padding:.45em 1.5em!important;color:#ffe2ae!important;text-align:center!important;
-  font:700 1.05em/1.18 var(--ko-font)!important;text-shadow:0 1px 3px #080502!important
- }
- #game #modal .realm-info .diyar-extra .srv-card {
-  background:linear-gradient(110deg,var(--crest-tint),#100c0985),var(--a-tas),var(--a-derin)!important;
-  border:1px solid #a17d44!important;box-shadow:inset 0 0 18px #0103088c!important
- }
- .realm-info .srv-card.f-sancak {--crest-tint:#103571ab}
- .realm-info .srv-card.f-ocak {--crest-tint:#681510ad}
-}
-
-/* Kanal, katsayı ve satış pencerelerinde ortak taş gövde ve deri başlık. */
-@layer korant {
- html.r4-kit #game #modal>.box.diyar-dialog:is(.k11m,.diyar-coef,:has(.item-receipt)) {
+ html.r4-kit #game #modal>.box.diyar-dialog:is(.diyar-coef,:has(.item-receipt)) {
   background:var(--a-tas),var(--a-derin)!important;
   border:1px solid #ac8450!important;
   box-shadow:inset 0 0 0 2px #140e09,inset 0 0 0 3px #bd975355,0 6px 20px #060402a8!important
  }
- html.r4-kit #game #modal>.box.diyar-dialog:is(.k11m,.diyar-coef,:has(.item-receipt))>h2 {
+ html.r4-kit #game #modal>.box.diyar-dialog:is(.diyar-coef,:has(.item-receipt))>h2 {
   background:linear-gradient(110deg,#23150870,#0f0806a3),var(--r-nb4_deri) center/245px!important;
   color:#ffe2a7!important;letter-spacing:.035em!important
  }
- html.r4-kit #game #modal>.box.diyar-dialog.k11m .k11-liste>.btn,
  html.r4-kit #game #modal>.box.diyar-dialog:has(.item-receipt) .mbtns>[data-a=closeModal] {
   border:0!important;border-image:var(--r-nb3_control_sub) 32 64 fill / 16% 8% stretch!important;
   background:none!important;box-shadow:none!important;color:#ffebc3!important;

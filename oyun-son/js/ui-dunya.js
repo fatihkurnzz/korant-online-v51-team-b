@@ -17,8 +17,6 @@ import {
 import { svg, ri } from './icons.js';
 import { tr } from './i18n.js'; // B3 en6: yapay adayın sözü sistem metnidir (shared/realmops.js BOT_SLOGANS) → seçili dile çevrilir; oyuncu sözü .cslo ile çevrilmez (i18n.js SKIP_SEL)
 import { p24Img } from './ui-kaplama.js';
-import { serverEmblem } from './ui-sunucu.js';
-import { SERVER } from '../shared/content.js';
 import { world, ensureEnv } from './world.js';
 import { todKey, relightTown } from './daylight.js';
 import { upkeepOf } from '../shared/sinks.js'; // Bakım (rapor paketi)
@@ -65,7 +63,7 @@ function place() {
   if (el.offsetWidth > b - a) el.classList.add('slim');
   const w = el.offsetWidth;
   const cx = Math.round(Math.max(a + w / 2, Math.min(b - w / 2, hud.clientWidth / 2)));
-  el.style.left = `${cx}px`; const sv = hud.querySelector('.wsrv'); if (sv) { sv.style.left = `${cx}px`; sv.style.top = `${el.offsetTop + el.offsetHeight + 6}px`; } // Sunucu etiketi saatin tam ortasında, biraz altında
+  el.style.left = `${cx}px`;
   const tc = hud.querySelector('.wterr'), row = hud.querySelector('.premrow');
   if (tc && row) { if (tc.parentElement !== row) row.appendChild(tc); tc.hidden = false; tc.style.left = tc.style.top = ''; return; } // Otağ simgesi Premium ve Erişilebilirlik'in yanında
   if (tc) { // yanına sığmıyorsa (dar telefon ekranı) saatin altına iner: gizlenmez, ana ekrandan tek dokunuşla açılır
@@ -76,7 +74,7 @@ function place() {
 }
 function dress() {
   if (!S || hud.hidden || !hud.querySelector('.dock') || hud.querySelector('.wclock')) return;
-  hud.insertAdjacentHTML('beforeend', `<button class="wclock" data-a="worldInfo" title="Saat, hava ve etkin bonuslar">${chipHtml()}</button><button class="wterr" data-a="diyarMap" title="${esc(terrTitle())}">${terrChip()}</button><button class="wsrv" data-a="server" title="Sunucu bilgileri">${serverEmblem()}<span>Sunucu: ${SERVER.name}</span></button>`); // 19 Kas: hava durumunun altında sunucu simgesi
+  hud.insertAdjacentHTML('beforeend', `<button class="wclock" data-a="worldInfo" title="Saat, hava ve etkin bonuslar">${chipHtml()}</button><button class="wterr" data-a="diyarMap" title="${esc(terrTitle())}">${terrChip()}</button>`);
   place();
 }
 new MutationObserver(dress).observe(hud, { childList: true, attributes: true, attributeFilter: ['hidden'] });

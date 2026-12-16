@@ -306,5 +306,5 @@ ACT.avantaj = () => {
   s(ik(kBitti() ? 'kesif_tamamlandi_bildirim' : kAktif() ? 'kesif_aktif' : 'kesif_pusulasi', 34), 'Keşif', kAktif() ? `Keşifte · kalan <span data-ks>${sure(S.kesif.end - t)}</span>` : kBitti() ? 'Tamamlandı: ödül seni bekliyor' : 'Hazır: keşfe çıkabilirsin', 'kesif');
   const cd = havCd(S, t);
   s(ik('hizli_av_tokeni', 34), 'Hızlı Av', `${cd > 0 ? `Bekleme <span data-hc>${sure(cd)}</span>` : 'Bekleme yok'} · Token: ${S.avTok || 0}${T ? ` · Premium: ${havFreeLeft(S, T)}/${HAV.premFree}` : ''}`);
-  showModal(`<h2>Aktif Avantajlar</h2><div class="in"><div class="kav-l">${sat.join('')}</div><div class="mbtns"><button class="btn" data-a="server">Sunucu bilgileri</button></div></div>`, 'kav');
+  showModal(`<h2>Aktif Avantajlar</h2><div class="in"><div class="kav-l">${sat.join('')}</div></div>`, 'kav');
 };
