@@ -418,24 +418,24 @@ function huntTab(D) {
   const C = D.clan, H = HUNT_DIFF[D.hunt.diff] || HUNT_DIFF[0], claimed = S.daily.clanChest || 0, mine = C.members.find(m => m.me);
   const blocked = D.me.fresh && !(mine?.dmg > 0), canClaim = D.tier > claimed && !blocked, top = CLAN.tiers.at(-1);
   const dealers = C.members.filter(m => m.dmg > 0);
-  // P25-c (referans 06): kademe kartında sandık görseli; kilitli kademe gri sandık + kilit
-  const chests = CLAN.tiers.map((t, i) => `<div class="p25c-ch ${i < claimed ? 'got' : i < D.tier ? 'open' : 'lock'}"><span class="p25c-sd" aria-hidden="true">${i < D.tier ? '' : ri('lock')}</span><b>${i + 1}/${CLAN.tiers.length} · ${fmt(t)}</b><span class="p25c-cr">${HUNT_CHESTS[i].map(lootChip).join('')}</span><em>· ${i < claimed ? 'Alındı' : i < D.tier ? 'Açıldı' : 'Kilitli'}</em></div>`).join('');
+  // Durum renk dışında metinle de okunur.
+  const chests = CLAN.tiers.map((t, i) => `<div class="p25c-ch ${i === D.tier ? 'next ' : ''}${i < claimed ? 'got' : i < D.tier ? 'open' : 'lock'}"><span class="p25c-sd" aria-hidden="true">${i < D.tier ? '' : ri('lock')}</span><b>${fmt(t)} hasar</b><span class="p25c-cr">${HUNT_CHESTS[i].map(lootChip).join('')}</span><em>${i < claimed ? 'Alındı' : i < D.tier ? 'Açıldı' : i === D.tier ? 'Sıradaki' : 'Kilitli'}</em></div>`).join('');
   const startable = can(D.me.rank, 'hunt') && !D.hunt.diff && C.dmg === 0;
   const diffRow = HUNT_DIFF.map((h, i) => {
     const on = i === D.hunt.diff, lock = C.lvl < h.lvl;
-    return `<div class="p25c-df ${on ? 'on' : ''} ${lock ? 'lock' : ''}" title="${i ? `Tepegöz: can ×${String(h.hp).replace('.', ',')}, saldırı ×${String(h.atk).replace('.', ',')}` : 'Tepegöz olağan gücünde'}"><b>${h.name}</b><small>(Hasarın %${h.credit})</small>
+    return `<div class="p25c-df ${on ? 'on' : ''} ${lock ? 'lock' : ''}" title="${i ? `Tepegöz: can ×${String(h.hp).replace('.', ',')}, saldırı ×${String(h.atk).replace('.', ',')}` : 'Tepegöz olağan gücünde'}"><b>${h.name}</b><small>Klana yazılan hasar <b>%${h.credit}</b></small>
       ${on ? `<em>Bugünkü av${D.hunt.by ? ` · başlatan: ${esc(D.hunt.by)}` : ''}</em>` : lock ? `<em>${ri('lock')} Klan Sv. ${h.lvl}</em>` : i && startable ? `<button class="btn sm red" data-a="klHunt" data-d="${i}">Başlat</button>` : i ? `<em>${D.hunt.diff || C.dmg > 0 ? 'Bugün av başladı' : `${minRank('hunt')} ve üstü başlatır`}</em>` : ''}</div>`;
   }).join('');
   const rankRow = (m, i) => { const R = m.dmg > 0 ? huntRankReward(i + 1, dealers.length) : null; return `<div class="${m.me ? 'me' : ''}"><span>${m.dmg > 0 ? `${i + 1}.` : '—'}</span><b>${esc(m.name)}</b><span class="kl-rw">${R ? [...R.give, { t: 'nisan', n: R.nisan }].map(lootChip).join('') : ''}</span><span>${m.dmg > 0 ? fmt(m.dmg) : 'saldırmadı'}</span></div>`; };
   const L = D.hunt.last;
   const next = CLAN.tiers[D.tier];
-  const progress = next ? `Sonraki sandığa ${fmt(Math.max(0, next - C.dmg))} hasar` : 'Tüm sandıklar açıldı';
+  const progress = next ? `Sonraki sandığa ${fmt(Math.max(0, next - C.dmg))} hasar kaldı` : 'Tüm sandıklar açıldı';
   return `<div class="p25c-boss">
       <div class="p25c-bh"><b>Oba Avı · Tepegöz</b><span>${H.name} · Bugün ${D.bossUsed}/1</span></div>
-      <div class="hunt-meter"><div class="pbar"><i style="width:${Math.min(100, 100 * C.dmg / top)}%"></i></div>
+      <div class="hunt-meter" role="progressbar" aria-label="Klan hasarı" aria-valuemax="${top}" aria-valuenow="${Math.min(top, C.dmg)}" aria-valuetext="${fmt(C.dmg)} hasar · ${progress}"><div class="pbar"><i style="width:${Math.min(100, 100 * C.dmg / top)}%"></i></div>
         <span>Klan hasarı ${fmt(C.dmg)} · ${D.tier}/${CLAN.tiers.length} sandık</span></div>
     </div>
-    <div class="hunt-ledger" tabindex="0" aria-label="Av sandıkları ve hasar sıralaması">
+    <div class="hunt-ledger" data-list-scroll="clan-hunt" tabindex="0" aria-label="Av sandıkları ve hasar sıralaması">
     <div class="p25c-chs">${chests}</div>
     ${blocked ? '<p class="mut"><b>Klana bugün katıldın:</b> sandık için bugün ava hasar yazmalısın ya da yarını beklemelisin.</p>' : ''}
     <h3 class="p25c-h">Av kademesi</h3><div class="p25c-dfs">${diffRow}</div>
