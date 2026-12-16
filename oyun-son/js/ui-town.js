@@ -158,8 +158,6 @@ export function p25bImg() {
   const st = document.createElement('style'); st.id = 'p25b-img'; document.head.appendChild(st);
   import('./p25-b-png.js').then(m => { st.textContent = `:root{${Object.entries(m.default).map(([k, v]) => `--p25b-${k}:url("data:image/webp;base64,${v}")`).join(';')}}`; }).catch(() => st.remove());
 }
-// P25-b: sekme simgesi (kabartmalı altın; p25-b-png.js anahtarı)
-const p25Tab = k => `<span class="tico p25b-ic" style="--ic:var(--p25b-${k})" aria-hidden="true"></span>`;
 const SHOPS = {
   halvor: { title: NPC.merchant.name, name: NPC.merchant.name, face: 'halvor', tabs: [['mats', 'Erzak ve Örs Malzemeleri', 'toz'], ['sell', 'Genel satış', 'akce']], say: 'Yemin Pazarı’nın en dürüst tezgâhı! Erzak, Örs malzemesi; raflar her gün yenilenir.', sellSay: 'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.' },
   silah: { title: 'Silah ve Kalkan', name: 'Silah Ustası Demirhan', face: 'npc_silahci', tabs: [['weapons', 'Silahlar', 'atk'], ['shields', 'Kalkanlar', 'armor'], ['sell', 'Tüccara sat', 'akce']], say: 'Çeliğin hakkını veren savaşçıya en keskin bıçaklar burada.', sellSay: 'Fazla silahını getir, peşin akçeyle alırım.' },
@@ -701,7 +699,7 @@ function mailBadges(D) {
   hooks.k11PostaN?.(sys); // HUD v11 posta noktası (ui-hub.js)
   for (const [id, n] of [['sys', sys], ['rep', rep]]) { const sp = nav.querySelector(`[data-id="${id}"] > span:not(.tico)`); if (sp) sp.innerHTML = `${MAILTAB[id]}<small${n ? ' class="mail-count"' : ''}>${n ? `${n} ${id === 'rep' ? 'yeni' : 'posta'}` : id === 'rep' ? 'Savaş kayıtları' : 'Sistem postaları'}</small>`; }
 }
-ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if (d?.tab !== 'yaz') MAILV.to = null; let first = true; p25bImg(); openWin({ title: 'Posta', scr: 'posta', back: d?.back === 'mzBackDef' ? d.back : null, top: true, tab: d?.tab === 'rep' || d?.tab === 'yaz' ? d.tab : 'sys', tabs: [{ id: 'sys', label: 'Gelen', small: 'Postaların', pre: p25Tab('ic_gelen') }, { id: 'yaz', label: 'Posta Yaz', small: 'Oyuncu, klan, ulus', pre: p25Tab('ic_yaz') }, { id: 'rep', label: 'Raporlar', small: 'Savaş kayıtları', pre: p25Tab('ic_rapor') }],
+ACT.mail = d => { repReset(null, true); MAILV.open = null; MAILV.who = null; if (d?.tab !== 'yaz') MAILV.to = null; let first = true; openWin({ title: 'Posta', scr: 'posta', back: d?.back === 'mzBackDef' ? d.back : null, top: true, tab: d?.tab === 'rep' || d?.tab === 'yaz' ? d.tab : 'sys', tabs: [{ id: 'sys', label: 'Gelen', small: 'Postaların' }, { id: 'yaz', label: 'Posta Yaz', small: 'Oyuncu, klan, ulus' }, { id: 'rep', label: 'Raporlar', small: 'Savaş kayıtları' }],
   onTab: () => repReset(null),
   load: async () => { if (first) { first = false; repReset(d?.sub); } const [m, r] = await Promise.all([run('mail.list'), run('report.list')]); if (!m) return null; return { mail: m.mail, rseen: m.rseen, rep: r || { mine: [], def: [] } }; },
   render: tab => {

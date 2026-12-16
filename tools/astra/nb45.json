@@ -14,15 +14,55 @@
     "befcabd5d0229ffdc1e27281d90ec5d4d68f383ad484100d598b8a44489c8607",
     "f3abe96615430ed4283217d0ea264a36e0adb07ab5f70197e1b107178eeb7a71"
   ],
+  "nb4_hareket": [
+    "G02/hareket.png",
+    "2038bfe362b215aa0c49a7353e694ad1d810de990cd3fa4006e3e9d43b27f5e8",
+    "946149e96e5bba772d8c094878b9e6ed48f9490cdb006207582cf8100d807346"
+  ],
   "nb4_kragmir_kitap": [
     "A02/kragmir_kitap.png",
     "62dec56184c7210116790e71757c9c984d7ae370c7861776402a403b4c654058",
     "5dfcd1f93bb589ee00f57604c451dd04d2ea8d30ba5ab409818b9ec7c3c73160"
   ],
+  "nb4_odeme_bos": [
+    "E01/odeme_bos.png",
+    "4511dc63846a7f31517db09db5785692dab71c0fb3396eca6f4d11fba456a10c",
+    "74b07131faee5027e74239f6ff3e341384c85c501a426be69ad26f5bfb3df08d"
+  ],
+  "nb4_okunurluk": [
+    "G02/okunurluk.png",
+    "003dc003f851b5cee795a7c8e1d6aa2d19e1ca708a13cec485b1022214859006",
+    "5832dbefebe8d1305bde54c303547dbbb3fa95bb0b93584f50e0de016ab4f942"
+  ],
   "nb4_pirinc": [
     "A01/pirinc.png",
     "c35faf42c0935b97d86e5adec4447809adb09f2b5909edd2460e658296a7322d",
     "f158dc6b2996e1e1dfaf8564e6e0466001ed575197aa99ab1421e1e59ac0e384"
+  ],
+  "nb4_ses": [
+    "G02/ses.png",
+    "8bce2d5114e189d08a40846ed138f5fbd6db27df6a43165513e91b7c06f7f7c6",
+    "86b72a0fd96bac62c9a2953a2a425d8764f5face650c6117b3d98b8f219d99c1"
+  ],
+  "nb4_sira_yok": [
+    "E01/sira_yok.png",
+    "1c14c721aab35f566c7da51bcffb99164d27f428151fd5f82f94904eb4a2ce06",
+    "6e7e2067153cd2d55f16d9d4e677f29c2598613982b44a7528966d2c88e08084"
+  ],
+  "nb4_uyari": [
+    "G02/uyari.png",
+    "eebd687ac6b4d06c1fe549997ab3ac5baeb44bcaf48af3366eb2959e57165845",
+    "900fbe0badb254367f761a6a2d26112ac6d2d29c10d8f453d1665c0ea3ee2074"
+  ],
+  "nb4_uye_davet": [
+    "E01/uye_davet.png",
+    "122ecd114c64f33272bd47ae5fa29ab8e9b43a5e1620dfdd2ba5c81d265cc082",
+    "4c56948e1d1c381cfdd6ec6cf7df308ab5aa9698947766f156f8898e295b0dea"
+  ],
+  "nb4_yerel": [
+    "G02/yerel.png",
+    "db3a02ac70a22e1db98c5e17651d8bc81f197036cb0ee76bb982dbc68a50dbeb",
+    "8d2e449679f64c301f254e45b45035e9cd4d6ba030cb03ce9a75e502657b05d8"
   ],
   "nb5_alkis": [
     "I01/alkis.png",

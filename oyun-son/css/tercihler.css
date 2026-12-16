@@ -435,3 +435,44 @@
   }
  }
 }
+
+/* Ayar satırları. Metin ve düğme durumu her zaman görünür kalır. */
+@layer korant {
+ html.r4-astra.r4-kit #game #win[data-scr=ayarlar] .dial-mark {
+  display:block;flex:none;width:clamp(26px,2.7cqw,56px);aspect-ratio:1;
+  background:var(--mark,var(--r-nb4_uyari)) center/contain no-repeat;
+  filter:drop-shadow(0 2px 2px #040305);pointer-events:none
+ }
+ .dial-mark[data-mark=ses] {--mark:var(--r-nb4_ses)}
+ .dial-mark[data-mark=ui] {--mark:var(--r-nb4_hareket)}
+ .dial-mark[data-mark=battle] {--mark:var(--a-simge-savas_256)}
+ .dial-mark[data-mark=amb] {--mark:var(--a-simge-diyar-haritasi_256)}
+ .dial-mark[data-mark=music] {--mark:var(--a-simge-etkinlik_256)}
+ .dial-mark[data-mark=voice] {--mark:var(--a-simge-duyuru_256)}
+ .dial-mark[data-mark=energy] {--mark:var(--a-ikon-enerji_256)}
+ .dial-mark[data-mark=stock] {--mark:var(--a-maden-kazma-ikon_256)}
+ .dial-mark[data-mark=market] {--mark:var(--a-simge-kervan_256)}
+ .dial-mark[data-mark=arena] {--mark:var(--a-icon_arena_meydan_256)}
+ .dial-mark[data-mark=clan] {--mark:var(--a-simge-klan_256)}
+ .dial-mark[data-mark=reset] {--mark:var(--a-simge-takvim_256)}
+ .dial-mark[data-mark=ach] {--mark:var(--a-simge-basarim_256)}
+ .dial-mark[data-mark=social] {--mark:var(--r-nb3_menu_friends)}
+ .dial-mark[data-mark=kesif] {--mark:var(--a-bildirim-kesif-ikon_256)}
+ .dial-mark[data-mark=event] {--mark:var(--a-simge-etkinlik_256)}
+ .dial-mark[data-mark=realm] {--mark:var(--r-nb5_tac)}
+ .dial-mark[data-mark=key] {--mark:var(--a-icon_key_anahtar_256)}
+ .dial-mark[data-mark=profil] {--mark:var(--a-simge-karakter_256)}
+ .dial-mark[data-mark=fragman] {--mark:var(--a-simge-mini-dizi_256)}
+ .dial-mark[data-mark=emek] {--mark:var(--r-nb3_news)}
+ .dial-mark[data-mark=yerel] {--mark:var(--r-nb4_yerel)}
+ @container dial (width < 760px) {
+  html.r4-astra.r4-kit #game #win[data-scr=ayarlar] .dial-mark {display:none}
+ }
+ html.r4-kit #game #win[data-scr=ayarlar] .ae-sample b {
+  background:var(--r-nb4_okunurluk) left center/1.35em 1.35em no-repeat;
+  padding-left:1.7em
+ }
+ html.r4-astra #game #win[data-scr=ayarlar] .aypage .row .grow>b {
+  font-family:var(--ko-font)!important;font-weight:700!important
+ }
+}

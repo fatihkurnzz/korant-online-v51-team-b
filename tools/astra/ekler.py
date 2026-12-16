@@ -46,7 +46,7 @@ def write_kit(entries):
             raise ValueError(key)
         parts.append([key, len(buf), len(data), digest(data)])
         buf.extend(data)
-    meta = prefix + json.dumps(dict(h=digest(buf), parts=parts)) + ';\n'
+    meta = prefix + json.dumps(dict(h=digest(buf), parts=parts), separators=(',', ':')) + ';\n'
     for path, data in [(binary, buf), (index, meta.encode())]:
         tmp = path.with_suffix('.tmp')
         tmp.write_bytes(data)

@@ -15,7 +15,6 @@ import { priceText } from '../shared/pay.js';
 import { STORE_CUR } from '../shared/config/storePrices.js';
 import { REPORT_REASONS, REPORT_NOTE_MAX } from '../shared/reasons.js';
 import { ri } from './icons.js';
-import { p25bImg } from './ui-town.js'; // P25-b: arkadaş sekme simgeleri ve boş durum madalyonu
 import { nativeKind, storeReady, storePrices, storeBuy, storeFinish } from './pay-native.js';
 
 const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
@@ -325,13 +324,11 @@ function friendsHtml(D, tab) {
     ${D.friends.map(x => `<div class="row frow">${whoRich(x, `${x.lvl ? `Sv. ${x.lvl} · ` : ''}${FACTIONS[x.faction]?.name ? esc(FACTIONS[x.faction].name) + ' · ' : ''}${x.il ? `${ilvTag(x.il)} · ` : ''}${x.online ? 'Çevrimiçi' : `Son görülme: ${agoText(x.seen)}`}`)}
       <button class="btn sm" aria-label="${esc(x.name)} · Mesaj" data-a="pm" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Mesaj</button>
       <button class="btn sm" aria-label="${esc(x.name)} · Arkadaşlıktan çıkar" data-a="frRemoveAsk" data-id="${esc(x.id)}" data-name="${esc(x.name)}">Çıkar</button></div>`).join('')
-      || '<div class="fr-empty k-card"><i class="fr-med" aria-hidden="true"></i><b>Henüz arkadaşın yok.</b><p>Bir oyuncunun profilini açıp “Arkadaş ekle”ye dokun.</p><button class="btn fr-find" data-a="rank" data-back="friends">Oyuncu sıralamasını aç</button></div>'}`;
+      || '<div class="fr-empty k-card"><b>Henüz arkadaşın yok.</b><p>Bir oyuncunun profilini açıp “Arkadaş ekle”ye dokun.</p><button class="btn fr-find" data-a="rank" data-back="friends">Oyuncu sıralamasını aç</button></div>'}`;
 }
 let FR = null;
-// P25-b: sekme simgesi (kabartmalı altın; p25-b-png.js anahtarı)
-const frTab = k => `<span class="tico p25b-ic" style="--ic:var(--p25b-${k})" aria-hidden="true"></span>`;
 /** Arkadaşlar penceresi (Arkadaşlar / İstekler / Engellenenler). d.tab: açılacak sekme. */
-ACT.friends = d => { p25bImg(); return openWin(FR = { title: 'Arkadaşlar', scr: 'arkadas', tab: d?.tab || 'list', tabs: [{ id: 'list', label: 'Arkadaşlar', small: 'Son görülme', pre: frTab('ic_arkadas') }, { id: 'req', label: 'İstekler', small: 'Gelen ve giden', pre: frTab('ic_istek') }, { id: 'blocked', label: 'Engellenenler', small: 'Engel listesi', pre: frTab('ic_engel') }],
+ACT.friends = d => { return openWin(FR = { title: 'Arkadaşlar', scr: 'arkadas', tab: d?.tab || 'list', tabs: [{ id: 'list', label: 'Arkadaşlar', small: 'Son görülme' }, { id: 'req', label: 'İstekler', small: 'Gelen ve giden' }, { id: 'blocked', label: 'Engellenenler', small: 'Engel listesi' }],
   load: () => run('friend.list'), render: t => { const D = cur().data; return D ? `<section class="social-room friends-room" data-list-scroll="friends-${t}">${friendsHtml(D, t)}</section>` : loading; } }); };
 ACT.friendsMenu = () => { closeModal(); ACT.friends(); };
 // İşlemden sonra: arkadaş penceresi açıksa yenilenir; oyuncu kartından geldiyse kart yeniden açılır

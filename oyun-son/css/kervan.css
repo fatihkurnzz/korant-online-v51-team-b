@@ -194,3 +194,10 @@
   #game #win #page .market-hall .kv-grid.two .kv-card {width:100%!important}
  }
 }
+@layer korant {
+ html.r4-kit #game #win #page .market-hall .ruby-empty .ruby-seal {
+  background:var(--r-nb4_odeme_bos) center/contain no-repeat;
+  border:none;box-shadow:none
+ }
+ html.r4-kit #game #win #page .market-hall .ruby-empty .ruby-seal i {display:none}
+}

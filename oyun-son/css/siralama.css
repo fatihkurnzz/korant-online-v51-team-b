@@ -87,3 +87,9 @@
   #game #win .league-list .league-row {padding:.35em .7em!important;grid-template-columns:2.55em 3em minmax(0,1fr) 17% 22%}
  }
 }
+@layer korant {
+ html.r4-kit #game #win .league-empty {
+  padding-top:clamp(48px,12vmin,112px);
+  background:var(--r-nb4_sira_yok) top center/auto clamp(42px,11vmin,104px) no-repeat
+ }
+}

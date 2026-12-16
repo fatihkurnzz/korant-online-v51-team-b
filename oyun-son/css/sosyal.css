@@ -359,11 +359,11 @@
   text-align:center;max-width:28em;margin:.4em auto;text-wrap:balance;font-size:max(12px,1em)
  }
  #game #win.full #page .friends-room .fr-quiet::before {
-  content:"";width:clamp(38px,14vmin,142px);aspect-ratio:1;background:var(--v15-menu-arkadaslar,none) center/contain no-repeat;
+  content:"";width:clamp(38px,14vmin,142px);aspect-ratio:1;background:var(--r-nb4_uye_davet,none) center/contain no-repeat;
   filter:drop-shadow(0 3px 7px #0009)
  }
- #game #win.full #page .fr-requests>section+section .fr-quiet::before {background-image:var(--v16-posta-muhur-zarf)}
- #game #win.full #page .fr-blocked .fr-quiet::before {background-image:var(--v15-hud-kalkan)}
+ #game #win.full #page .fr-requests>section+section .fr-quiet::before {background-image:var(--r-nb3_empty_mail)}
+ #game #win.full #page .fr-blocked .fr-quiet::before {background-image:var(--r-nb5_kalkan)}
  #game #win.full #page .fr-blocked .hint {
   max-width:50em;text-align:center;padding:.5em!important;background:none!important;border:0!important
  }
