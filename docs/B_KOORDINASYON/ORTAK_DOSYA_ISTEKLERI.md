@@ -29,7 +29,7 @@ Sahiplik: **Fable 2 (B2)** = `oyun-son/shared/**`, `js/combat.js`, `js/world.js`
 | B-1 | Opus 5.5 Medium'un B2 yetki atfı | İŞLENDİ — integration `92381c1` PROTOKOL §5; `team-b/batu-devam` dalında korunur. |
 
 ## Entegrasyon notu
-`pk-*`, `index.html` ve paket manifestleri taşınmaz; nihai paket birleşik kaynaklardan `node tools/paket/paketle.mjs` ile yeniden üretilir. Yayın sınırı 511 dosya (bugün 492).
+`pk-*`, `index.html` ve paket manifestleri taşınmaz; nihai paket birleşik kaynaklardan `node tools/paket/paketle.mjs` ile yeniden üretilir. Ana yayın dosya sayısı serbest (bugün 492).
 
 ## B3 Tur 3–4 kaynaklı yeni istekler (Batu, 06.12.2026)
 

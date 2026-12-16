@@ -17,9 +17,9 @@ n=0; bad=0; while IFS= read -r f; do n=$((n+1)); cp "$f" "$TMP/x.mjs"; node --ch
 # 2) Göreli import çözümü
 node --experimental-vm-modules "$KOK/test/statik/importlar.mjs" "$OYUN" >"$LOG/import.txt" 2>&1 && sonuc "Göreli importlar" GECTI || sonuc "Göreli importlar" KALDI
 
-# 2b) Dosya sınırı: yayımlanan dosya ≤ 511, eksik başvuru yok, paket bütünlüğü (docs/fable/DOSYA_SINIRI.md)
+# 2b) Yayın dosyaları: eksik başvuru yok, paket bütünlüğü (docs/fable/DOSYA_SINIRI.md)
 #     Yayın kümesi = oyun-son − _tasarim − paketlere girmiş kaynaklar (tools/paket/durum.json kaynak_yalniz; docs/fable/PERFORMANS.md)
-node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 && sonuc "Dosya sınırı ($(node -e "console.log(require('$LOG/dosya_siniri.json').yayin_dosya)")/511 yayın) + başvurular" GECTI || sonuc "Dosya sınırı + başvurular" KALDI
+node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 && sonuc "Paket bütünlüğü ($(node -e "console.log(require('$LOG/dosya_siniri.json').yayin_dosya)") dosya) + başvurular" GECTI || sonuc "Paket bütünlüğü + başvurular" KALDI
 
 # 2c) Paket tazeliği: yayındaki paketler (js/pk-*, css/pk-*, index.html) kaynaklardan üretilmiş son hâl mi (kaynak karması ↔ paket karması)
 node "$KOK/test/statik/paket_taze.mjs" "$OYUN" >"$LOG/paket_taze.json" 2>&1 && sonuc "Paket tazeliği (kaynak ↔ paket karması)" GECTI || sonuc "Paket tazeliği (BAYAT: node tools/paket/paketle.mjs)" KALDI

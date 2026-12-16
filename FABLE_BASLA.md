@@ -1,3 +1,5 @@
+> **16.12.2026 • Kullanıcı kararı** — Ana oyun ve standart yayın için dosya sayısı serbesttir. Bu karar eski talimatlarda ve Fable V3’te geçen ana yayın sınırını kaldırır. Astra dosya kotası için içerik azaltmaz veya yer açmaz. Fable yalnız özel Claude Yapıt çıktısını platform koşullarına uyarlar. Kaynak ve paket eşliği, başvurular, bütünlük, performans ve arşiv boyutu kontrolleri korunur.
+
 > **08.12.2026 — GÜNCEL FABLE DEVİR GİRİŞİ:** Batu'ya ulaşılamıyor. Tek entegratör olarak devralan Fable önce [FABLE_DEVIR_BASLA.md](docs/B_KOORDINASYON/FABLE_DEVIR_BASLA.md) dosyasını okur. Güncel REV04 §11–16, onaylı harita ve özgün 108 P35 referansı Git üzerinden erişilebilir. Eski aşağıdaki kararlar tarihsel; çelişkide güncel devir kaydı üstündür. Kullanıcı yeni ayrı pilot veya ara onay istemez. Opus sınırlı R28/R29 görevinde kalır.
 
 # FABLE BAŞLANGIÇ KAYDI — KORANT ONLINE V51 (B EKİBİ)
@@ -106,7 +108,7 @@
 4. **NI-3 (Rehber metni):** `oyun-son/js/ui-rehber.js` (~satır 204) ve `oyun-son/js/i18n/en-ui.js` içine K15 çift fren cümlesi birleşimde eklenecek.
 5. **Paket tazeliği (`pk-*`):** `ca728f7` ve `33982bf` dallarında `pk-*` üretilmedi; birleşimde `tools/paket/paketle.mjs` ile yeniden üretilecek.
 6. **H-4 (Yapıt araçları — başlanmadı):** `tools/yapit/uzanti_uyarla.py` (`MANIFEST_SHA256.json` `kimlik`/`toplam` kaybı) ve `tools/yapit/dogrula.mjs` (`.m4a` araması + N1 satır 151 `1500000 ms` zaman aşımı).
-7. **B3 ses / animasyon ve arayüz açıkları:** `oyun-son/js/ui-ses.js:150` → `oyun-son/js/audio.js:325-329` (`bt.victory` `+400 ms` çıkış kuyruğu), Opus'a atanmış B3 ses/animasyon olay bağlantıları (ele alınmadı), `oyun-son/js/orient.js:149-151` (`412x915` 350 ms global tıklama susturucusu), `sancak 667x375` dar Örs hizalaması, **`502/511` yayın dosya sınırı** (yalnız `9` boş yuva — V13/V14 öncesi kullanılmayan eski `img/p35/b3/` varlıkları temizlenmeli) ve B3 görsel kabul (`85/90`, AÇIK).
+7. **B3 ses / animasyon ve arayüz açıkları:** `oyun-son/js/ui-ses.js:150` → `oyun-son/js/audio.js:325-329` (`bt.victory` `+400 ms` çıkış kuyruğu), Opus'a atanmış B3 ses/animasyon olay bağlantıları (ele alınmadı), `oyun-son/js/orient.js:149-151` (`412x915` 350 ms global tıklama susturucusu), `sancak 667x375` dar Örs hizalaması, yayın dosyalarının bütünlüğü ve B3 görsel kabul (`85/90`, AÇIK).
 
 ### Eksik / Erişilemeyen Dosyalar (Engel Kaydı)
 - **Gizli B2 Holdout Tohumları:** Normal devir paketinde yoktur (yalnız taahhüt `ba30599b305a12cf0ae3d0684b7b380aab5a43b8f57ecfb99b758b735ce71f75`, `02835df`). Güvenilir tohum ayrılığı sağlanamazsa bağımsız holdout kapısı **`BLOCKED`** kalır.

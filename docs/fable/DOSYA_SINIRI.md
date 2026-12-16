@@ -1,4 +1,6 @@
-# Dosya sınırı (yayında en çok 511 dosya) ve git'siz replay uyumu — Fable, 2026-11-30, dal `fable/dosya`
+> **16.12.2026 • Kullanıcı kararı** — Ana oyun ve standart yayın için dosya sayısı serbesttir. Bu karar eski talimatlarda ve Fable V3’te geçen ana yayın sınırını kaldırır. Astra dosya kotası için içerik azaltmaz veya yer açmaz. Fable yalnız özel Claude Yapıt çıktısını platform koşullarına uyarlar. Kaynak ve paket eşliği, başvurular, bütünlük, performans ve arşiv boyutu kontrolleri korunur.
+
+# Yayın dosyaları ve git'siz replay uyumu — Fable, 2026-11-30, dal `fable/dosya`
 
 > **06.12.2026 — Kaynak ağacı temizliği:** Yayın dışında kalan `oyun-son/_tasarim/arsiv/` dizinindeki 117 özgün kaynak (13.921.850 bayt) kullanıcı kararıyla güncel integration ağacından kaldırılmıştır. Tam ve değişmemiş kaynaklar önceki Git commit'i [`b1ef931c6a2a5205c40c0eefb364db82f78a5a57`](https://github.com/fatihkurnzz/korant-online-v51-team-b/tree/b1ef931c6a2a5205c40c0eefb364db82f78a5a57/oyun-son/_tasarim/arsiv) içinde, arşiv ağaç SHA'sı `17629e66ef0bb8e508a6a8ec56edf14be2a80d2a` ile erişilebilir; geçmiş yeniden yazılmaz. `tools/dosya/{esya2_birlestir,gorsel_paketle,model_paketle,vendor_paketle,veri_birlestir}.mjs` için, özgün bayt eşitliği denetimi ve eksiksiz kaynak teslimi için gerekirse ayrı, geçici çalışma ağacında depo kökünden `git archive b1ef931c6a2a5205c40c0eefb364db82f78a5a57 oyun-son/_tasarim/arsiv | tar -xf -` ile özgünleri geri getir. Önce `git rev-parse b1ef931c6a2a5205c40c0eefb364db82f78a5a57:oyun-son/_tasarim/arsiv` değerinin `17629e66ef0bb8e508a6a8ec56edf14be2a80d2a` olduğunu kontrol et. Restore edilmiş kaynakları yeniden commit etme veya yayına alma. Aday kaynak SHA'sı ve tarihsel arşiv SHA'sı ayrı manifestte kayıtlı olmalı; `test/statik/dosya_siniri.mjs` arşivsiz koşulduğunda özgün bayt eşitliği doğrulanmış sayılmaz. Final kaynak ZIP'i/Git bundle için gerekli özgünler ve erişilebilir geçmiş korunur. Mevcut `fonts/OFL.txt` ve `vendor/three/addons.js` içindeki tam lisanslar korunmuştur.
 
@@ -97,7 +99,7 @@ Tam taşınan dosya listesi (117): `git show --stat <commit> -M -- oyun-son` ya 
 ## Kalıcı test
 
 `test/statik/dosya_siniri.mjs` (→ `test/calistir.sh` adım 2b, her koşuda):
-1. yayımlanan dosya ≤ 511 (`SINIR=` ile değiştirilebilir);
+1. ana yayın dosya sayısı bilgi amaçlı raporlanır;
 2. `referans.mjs` ile **eksik başvuru yok** — tek bilinçli istisna `shared/minidizi.js → video/bolum-*.mp4` (videolar teslim edilmedi; `ui-minidizi.js` "Bu bölüm yakında" yer tutucusu gösterir);
 3. paket bütünlüğü: 61 paket üyesi (29 görsel, 14 GLB, 18 glTF) imzası doğru; arşiv varsa **79 bayt/gövde eşitliği** (29 görsel, 14 GLB, 18 doku, 18 glTF gövdesi);
 4. hesaplanan yol aileleri veri tablolarından tek tek: b2d paketleri, V51 müzik/ortam (.ogg+.m4a), eski müzik (.ogg+.mp3), ses kümeleri, iç mekânlar, şehir sahneleri, 3B eşya simgeleri/modelleri, başlangıç silahları, yakut paketleri, ahır/han görselleri.

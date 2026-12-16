@@ -1,3 +1,5 @@
+> **16.12.2026** — Bu belgede ana oyun için geçen dosya sayısı kısıtları kaldırıldı. Önceki sayımlar tarihsel kayıttır. Yalnız özel Yapıt çıktısında platform koşullarını uygula. [Güncel karar](GUNCEL_REFERANS.md)
+
 # B3 devam kaydı — Batu (P5 sonrası tek B entegratörü) — 07.12.2026
 
 > **07.12.2026 — SON DEVİR (güncel; aşağıdaki bölümler tarihsel checkpoint'tir, aktif görev emri değildir — `BATU_SON_DEVIR_HAZIRLIK.md` §6, yönetim SHA `003f0b879b0f361fc1c2f9aac03bd3053f493914`):**

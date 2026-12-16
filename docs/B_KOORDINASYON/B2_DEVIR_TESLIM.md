@@ -1,3 +1,5 @@
+> **16.12.2026** — Bu belgede ana oyun için geçen dosya sayısı kısıtları kaldırıldı. Önceki sayımlar tarihsel kayıttır. Yalnız özel Yapıt çıktısında platform koşullarını uygula. [Güncel karar](GUNCEL_REFERANS.md)
+
 # B2 DEVİR TESLİM — Fable 2 (yalnız B2 geliştirmesi)
 
 Kayıt: 06.12.2026, kullanıcı talimatı "İki Fable paralel geliştirme nihai yetkisi". Bu belge kısa tutulur; ayrıntı bağlantılardadır (hepsi başlangıç SHA'sına sabit).

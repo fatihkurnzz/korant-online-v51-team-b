@@ -1,3 +1,5 @@
+> **16.12.2026 • Kullanıcı kararı** — Ana oyun ve standart yayın için dosya sayısı serbesttir. Bu karar eski talimatlarda ve Fable V3’te geçen ana yayın sınırını kaldırır. Astra dosya kotası için içerik azaltmaz veya yer açmaz. Fable yalnız özel Claude Yapıt çıktısını platform koşullarına uyarlar. Kaynak ve paket eşliği, başvurular, bütünlük, performans ve arşiv boyutu kontrolleri korunur.
+
 # V51 B ekibi — güncel tek referans ve öncelik (B16; 10.12.2026)
 
 Bu dosya yalnız **hangi belgenin güncel olduğunu** gösterir; yeni karar, eşik veya yetki üretmez. Çelişkide aşağıdaki sıra geçerlidir;
@@ -24,6 +26,6 @@ daha eski bütün belge, rol ve checkpoint kayıtları **tarihsel**tir (silinmez
 - **Gizli holdout:** geliştiriciye hiçbir aşamada verilmez; güvenilir tohum ayrılığı yoksa ilgili kapı `BLOCKED` kalır.
 
 ## Sabit sınırlar (değişmedi)
-Kamusal yayın / harcama / gerçek ödeme yok; yayın ≤ 511 dosya; Yapıt ZIP ≤ 30.000.000 bayt; B4 ≤ 30 sn soğuk / ≤ 10 sn sıcak
+Kamusal yayın / harcama / gerçek ödeme yok; yayın dosya sayısı serbest; Yapıt ZIP ≤ 30.000.000 bayt; B4 ≤ 30 sn soğuk / ≤ 10 sn sıcak
 (sıkıştırmalı yerel prova gerçek dağıtım ölçümünün yerine geçmez); her ekran ≥ 90/100, ana HUD ve her HUD bileşeni ≥ %90 SSIM; 11 px / 44 px;
 TR/EN, iki halk, 880×406 · 667×375 · 412×915. Korunan özgün varlıklar (intro, tema, 42 sahne, OFL, Neon V4 ham kanıtı) değişmez.

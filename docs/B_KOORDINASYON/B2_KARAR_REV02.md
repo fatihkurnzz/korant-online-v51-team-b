@@ -1,3 +1,5 @@
+> **16.12.2026** — Bu belgede ana oyun için geçen dosya sayısı kısıtları kaldırıldı. Önceki sayımlar tarihsel kayıttır. Yalnız özel Yapıt çıktısında platform koşullarını uygula. [Güncel karar](GUNCEL_REFERANS.md)
+
 # KORANT ONLINE V51 — NİHAİ B2 TEKNİK KARARLARI VE ÇALIŞMA SIRASI
 
 **Karar sürümü:** REV02 — 5 Aralık 2026  

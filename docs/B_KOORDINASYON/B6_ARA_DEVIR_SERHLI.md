@@ -1,3 +1,5 @@
+> **16.12.2026** — Bu belgede ana oyun için geçen dosya sayısı kısıtları kaldırıldı. Önceki sayımlar tarihsel kayıttır. Yalnız özel Yapıt çıktısında platform koşullarını uygula. [Güncel karar](GUNCEL_REFERANS.md)
+
 # Korant Online V51 — B Takımı ŞERHLİ B6-Ara Devir Belgesi
 
 > **Fable başlangıcı:** Önce [FABLE_DEVIR_BASLA.md](FABLE_DEVIR_BASLA.md) ve bu belgenin son §13 ekini oku. Eski bölüm ve hedefler tarihsel kayıttır; güncel talimat üstün gelir.

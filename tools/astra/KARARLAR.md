@@ -2,6 +2,7 @@
 
 Güncel kullanıcı kararları, önceki görsellerdeki çelişen öğelerin önündedir.
 
+- 16.12.2026 • Ana oyunun yayın dosyası sayısı serbesttir. Dosya kotası için varlık silme, kalite düşürme veya paket birleştirme. Özel Yapıt uyarlamasını Fable ayrı yürütür.
 - Yerel kayıtla devam edilir. Giriş, şifre ve hesap açma ekranları gösterilmez. Çevrimiçi işlevler ertelendi. Sunucu ve eski kayıtlar korunur.
 - Türkçe tasarla ve test et. Mevcut dil desteğini koru. Tüm ekranlarda %63 referans ve %37 tasarım özgürlüğü geçerlidir. İyi çalışan parçaları koru. Değişiklikleri okunabilirlik, dokunma rahatlığı, sahneyle uyum ve ortak menü diline göre seç. Özgün katkıyı SSIM farkından hesaplama.
 - Karakter oluşturmada her iki halk, tüm sınıflar ve cinsiyetler için yüz seçimi kaldırıldı. Yüz galerisi, yüz tipi ve ileri/geri yüz okları geri getirilmez. Yeni karakterde mevcut oyunun sınıfa, halka ve cinsiyete göre belirlediği varsayılan yüz kullanılır. Saç, sakal ve renkler kullanılabilir. Önceden kaydedilmiş görünüşlere ve diğer ekranlardaki portrelere dokunulmaz.

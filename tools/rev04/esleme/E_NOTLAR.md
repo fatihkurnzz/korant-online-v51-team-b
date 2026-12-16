@@ -135,7 +135,7 @@ EK7'de KARŞILIĞI OLMAYAN mevcut slotlar (kaynak yok): Karaborsa ×2 (yalnız T
 16. **Destan P077:** Elentha tarafındaki taçlı figür KADIN; Kral Edran erkek → metinle denetlenmeden kullanma.
     Parti A Bölüm 4 yalnız Elentha bakışı (Edran + Lira); Kragmir oyuncusu için karşılık yok.
 17. **KAPANIS belgelerindeki "30 MB sınırı kaldırılmıştır"** iddiası 00_BASLA §2'ye göre uygulanmaz;
-    ayrıca yayın sürümü ≤511 dosya sınırı sürer → yeni BGS anahtarı/yeni sahne = yeni dosya.
+    yeni BGS anahtarı ve sahne için ayrı dosya kullanılabilir.
 18. **Çalışma türevi:** kaynaklar 1920×1080…3061×1312; oyun slotları 1376×768 / 1584×672 / 1600×738.
     Özgün kaynak baytı değişmez; türevler ayrı üretilir, manifestte iki sha tutulur.
 19. **Mevcut varlık gözlemi (REV04 dışı):** `img/ik/gorsel/koru-ocak.webp`teki oturan izci yeşil tenli

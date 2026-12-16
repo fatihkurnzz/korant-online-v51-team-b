@@ -1,3 +1,5 @@
+> **16.12.2026** — Bu belgede ana oyun için geçen dosya sayısı kısıtları kaldırıldı. Önceki sayımlar tarihsel kayıttır. Yalnız özel Yapıt çıktısında platform koşullarını uygula. [Güncel karar](GUNCEL_REFERANS.md)
+
 # B2 — tek karar kaydı (kullanıcı kararı gereken üç kapı)
 
 05.12.2026 · Fable · Bu kayıt onay isteği değildir; kapılar karar gelene dek AÇIK/BLOCKED kalır, diğer izinli işler sürer.

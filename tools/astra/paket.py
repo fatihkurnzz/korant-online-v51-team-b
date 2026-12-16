@@ -6,7 +6,6 @@ out.mkdir(exist_ok=True)
 files={str(p.relative_to(game)):p for p in sorted(game.rglob('*')) if p.is_file()}
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 manifest={n:sha(p) for n,p in files.items()}
-assert len(files)<=511
 assert all(v==sha(Path('oyun-son')/n) for n,v in manifest.items())
 print('Yayın',len(files))
 src=Path(__file__).parent

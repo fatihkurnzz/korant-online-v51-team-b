@@ -177,5 +177,5 @@ Yeni pakette kahraman başına **tek duruş** var; 7 pozluk set yok. 00_BASLA §
 - Kanonik JSON'un `corin → garnizon komutanı`, `volgar → başbuğ`, `edran → kral`, `maelis → elentha_maelis` eşlemeleri dosya düzeyinde doğru, kimlik düzeyinde değil; dosya eşleşmesi semantik PASS sayılmamalı.
 - `npc_ortak_demirci_ors` ile `npc_silahci` neredeyse aynı adam; ikisi ayrı ekranda kullanılırsa karışır.
 - TABAN/01_PILOT_80_V4 paftaları (P026–P030, P031–P035, P061–P065) 2720×1530 opak tanıtım levhasıdır (kaideli, yazılı); bağımsız grafik olarak kullanılamaz, yalnız niyet referansı.
-- Yayın dosya sınırı (≤511): `img/ik/kar` 36, `img/ik/gorsel` NPC 20 dosya zaten sayımda; yeni NPC rolleri ayrı dosya olursa sayı artar — paket (.bin) biçimi tercih edilmeli.
+- Yayın envanteri — `img/ik/kar` 36, `img/ik/gorsel` NPC 20 dosya zaten sayımda; yeni NPC rolleri için dosya biçimini performans ve kaliteye göre seç.
 - Kanonik JSON "30 MB sınırı kaldırılmıştır" der; 00_BASLA §2 bunu geçersiz sayar.
