@@ -204,6 +204,7 @@ function cssIsle(ogeler) {
 // başına tek .bin (görseller art arda; dizin ofset/uzunluk) — çalışma zamanında Blob dilimi → blob: URL.
 // Dizin (anahtar → adres?v=karma) js/ikili-dizin.js'e yazılır (üretilmiş; pk-oyun paketine girer).
 const IKILI = [
+  { kaynak: 'js/savas-arka-png.js', ad: 'SAVAS_ZEMIN', tur: 'dosya', dizin: 'savas' },
   { kaynak: 'js/karakter-png-veri.js', ad: 'KAR', tur: 'dosya', dizin: 'kar' },
   { kaynak: 'js/portre-png.js', ad: 'PORTRE', tur: 'dosya', dizin: 'portre' },
   { kaynak: 'js/kd-png.js', ad: 'KD', tur: 'paket', grup: k => (/-ocak$/.test(k) ? 'ocak' : /-sancak$/.test(k) ? 'sancak' : 'ortak') },
@@ -234,7 +235,7 @@ function ikiliUret() {
     if (dosyalar.length) {
       const adlar = new Set();
       for (const [k, b64] of dosyalar) { const b = Buffer.from(b64, 'base64'); if (!imza(b) || b.toString('base64') !== b64) hata(`${T.kaynak}: ${k} WebP değil ya da base64 bozuk`);
-        const ad = k.replace(/[^A-Za-z0-9._-]/g, '_'); if (adlar.has(ad)) hata(`${T.kaynak}: dosya adı çakışması ${ad}`); adlar.add(ad);
+        const ad = String(k).replace(/[^A-Za-z0-9._-]/g, '_'); if (adlar.has(ad)) hata(`${T.kaynak}: dosya adı çakışması ${ad}`); adlar.add(ad);
         const r = `${IKILI_DIZIN}/${T.dizin}/${ad}.webp`; cikti[r] = hazirla(r, b); Dd[k] = `${r}?v=${kisa(b)}`; rapor[T.ad].bayt += b.length; }
     }
     if (paketler.length) {

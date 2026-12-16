@@ -5,6 +5,7 @@
 // görünür, kamera yaklaşınca ya da döndüğünde zemin ve ufuk gerçek derinlikte kayar (düz bir kâğıt gibi kaymaz).
 // Işıklar resmin ışığına göre ayarlıdır (LIGHT); karakterin gölgesi görünmez bir gölge düzlemine düşer.
 import { r4Url } from './rev04.js';
+import { SAVAS_ZEMIN } from './ikili-dizin.js';
 import { THREE, camera, renderer } from './engine3d.js';
 
 /** P29: tuval (1824x862, resim genişliğe oturur: 1376x768 → 1824x1018) dikey kırpma oranı; 0 üst … 1 alt (P31-G3: 1'den büyük = resim daha yukarı, alt boşluk aynalı zemin). */
@@ -173,12 +174,12 @@ function tex(n, onLoad) {
     }).catch(() => cache.delete(n));
     return t;
   }
-  // resimler js/savas-arka-png.js'e gömülü (yayın dosya sınırı); ilk savaşta bir kez indirilir, Blob URL'den çözülür
-  import('./savas-arka-png.js').then(M => URL.createObjectURL(new Blob([Uint8Array.from(atob(M.PNG[n]), c => c.charCodeAt(0))], { type: 'image/webp' }))).then(url => new THREE.ImageLoader().load(url, im => {
+  // VS ile aynı sürümlü WebP adresi. Tarayıcı yalnız seçili çifti indirir.
+  new THREE.ImageLoader().load(SAVAS_ZEMIN[n], im => {
     t.image = im; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     t.wrapS = THREE.MirroredRepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true;
     t.userData.wait.splice(0).forEach(f => f(t));
-  }, undefined, () => { cache.delete(n); })).catch(() => cache.delete(n));
+  }, undefined, () => { cache.delete(n); });
   return t;
 }
 // Önden yükle (ör. VS ekranı açılınca): savaş başladığında resim hazır olsun
@@ -295,10 +296,7 @@ export function buildBackdrop(group, id) {
   tex(B[0], t => { if (!mats.has(mat)) return; U.map.value = t; const t0 = performance.now(); const f = () => { if (!mats.has(mat)) return; U.ready.value = Math.min(1, (performance.now() - t0) / 350); if (U.ready.value < 1) requestAnimationFrame(f); }; f(); });
   return root;
 }
-// C14 (23 Kas): resim paketi (~4 MB) açılışta değil, savaşa gidilirken (Kapı / VS ekranı, combat.js savasOnYukle) boşta
-// önden indirilir. Savaş doğrudan başlarsa tex() kendisi indirir; arka plan hazır olunca yumuşakça belirir.
-// P28: savaşların çoğu artık düz dosya zemin kullanır; 4 MB eski paket Kapı'da önden İNDİRİLMEZ (yalnız eski zemine düşen
-// savaş başlarken tex() indirir). İmza korunur (combat.js savasOnYukle çağırır).
+// Arka plan yalnızca eşleşme belli olunca yüklenir.
 export const arkaOnYukle = () => Promise.resolve(null);
 
 // 23 Kas (P23 K11.2): VS ekranının arka planı = savaşın yapılacağı yerin boyalı resmi (pickBg ile aynı seçim). Yarım resmi keser,
@@ -311,15 +309,22 @@ export function vsArkaUrl(id) {
   if (isSah(BGS[id]?.[0])) return Promise.resolve(sahUrl(BGS[id][0])); // P29: düz dosya, kesilmez
   if (VSBG.has(id)) return VSBG.get(id);
   const [n, yari] = BGS[id] || [];
-  const p = !n ? Promise.resolve(null) : import('./savas-arka-png.js').then(M => new Promise(ok => {
+  if (!SAVAS_ZEMIN[n]) return Promise.resolve(null);
+  const p = new Promise(ok => {
     const im = new Image();
     im.onload = () => {
-      const w = im.naturalWidth, h = im.naturalHeight / 2, c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').drawImage(im, 0, yari ? h : 0, w, h, 0, 0, w, h);
-      c.toBlob(b => ok(b ? URL.createObjectURL(b) : null), 'image/jpeg', 0.8);
+      try {
+        const w = im.naturalWidth, h = im.naturalHeight / 2, c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, yari ? h : 0, w, h, 0, 0, w, h);
+        c.toBlob(b => ok(b ? URL.createObjectURL(b) : null), 'image/png');
+      } catch { ok(null); }
     };
     im.onerror = () => ok(null);
-    im.src = URL.createObjectURL(new Blob([Uint8Array.from(atob(M.PNG[n]), ch => ch.charCodeAt(0))], { type: 'image/webp' }));
-  })).catch(() => null);
+    im.src = SAVAS_ZEMIN[n];
+  }).then(url => {
+    if (!url) VSBG.delete(id);
+    return url;
+  });
   VSBG.set(id, p); return p;
 }
