@@ -18,7 +18,7 @@ const line = m => `<div class="cm ${m.me ? 'me' : ''}"><button class="cav" aria-
 const bar = $('#chatbar');
 let barTimer = null, barKey = '';
 bar.innerHTML = `<div class="cb-tabs">${[['g', 'Genel'], ['f', 'Irk'], ['c', 'Klan'], ['p', 'Özel']].map(([t, n]) => `<button data-a="cbTab" data-tab="${t}" aria-pressed="${t === 'g'}" class="${t === 'g' ? 'on' : ''}">${n}</button>`).join('')}</div><div class="cb-msgs" data-a="cbFull" role="button" tabindex="0" aria-label="Genel sohbeti aç"><div class="mut">Sohbet yükleniyor…</div></div>
-  <div class="cb-in"><input type="text" id="cbtext" aria-label="Genel sohbete yaz" maxlength="${CHAT.max}" placeholder="Genel sohbete yaz…" autocomplete="off" data-enter="cbSend"><button class="cb-b cb-emo" data-a="emoOpen" data-for="cbtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="cb-b" data-a="cbSend" title="Gönder" aria-label="Gönder">${svg('send')}</button></div>
+  <div class="cb-in"><input type="text" id="cbtext" aria-label="Genel sohbete yaz" maxlength="${CHAT.max}" placeholder="Genel sohbete yaz…" autocomplete="off" data-enter="cbSend"><button class="cb-b cb-emo" data-a="emoOpen" data-e="😊" data-for="cbtext" title="Emoji" aria-label="Emoji ekle"><span class="chat-glyph" aria-hidden="true">😊</span></button><button class="cb-b" data-a="cbSend" title="Gönder" aria-label="Gönder">${svg('send')}</button></div>
   <button class="cb-b cb-exp cb-min" aria-expanded="true" data-a="chatMini" title="Sohbeti küçült" aria-label="Sohbeti küçült"><b class="cb-x">✕</b><b class="cb-p">+</b><span class="badge" id="cbunread" hidden></span></button>`;
 // 19 Kas (kullanıcı): büyütme simgesi yerine kapatma işareti; basınca sohbet görev izleyicisi gibi tek satıra küçülür (dd_chatmini)
 const MINI_KEY = 'dd_chatmini';
@@ -140,15 +140,15 @@ ACT.cbSend = async () => {
 
 // ---------- Emoji paneli (şerit ve tam ekran sohbet) ----------
 // Panel, düğmenin bulunduğu yazı satırının içine konur: telefon dik tutulup ekran döndürüldüğünde de yeri doğru kalır.
-const EMOJI = ['😀', '😂', '🤣', '😍', '😎', '🤔', '😢', '😡', '😱', '😴', '👍', '👎', '👏', '🙏', '💪', '🤝', '🔥', '⚔️', '🛡️', '🏹', '🪓', '🗡️', '🧙', '💀', '👑', '💎', '🪙', '🎁', '🏆', '⭐', '❤️', '💔', '😈', '🐺', '🐉', '🍺'];
+const EMOJI = ['😀', '😂', '🤣', '😍', '😎', '🤔', '😢', '😡', '😱', '😴', '👍', '👎', '👏', '🙏', '💪', '🤝', '🔥', '⚔️', '🛡️', '🏹', '🪓', '🗡️', '🧙', '💀', '👑', '💎', '🪙', '🎁', '🏆', '⭐', '❤️', '💔', '🐺', '🐉', '🍺'];
 const closeEmo = () => document.querySelectorAll('.emopick').forEach(e => e.remove());
 ACT.emoOpen = (d, el) => {
   const row = (el || document.querySelector(`[data-a="emoOpen"][data-for="${d.for}"]`))?.closest('.cb-in, .chin');
   if (!row) return;
   const open = row.querySelector('.emopick'); closeEmo(); if (open) return; // ikinci dokunuş kapatır
   const box = document.createElement('div');
-  box.className = 'emopick'; box.setAttribute('role', 'listbox');
-  box.innerHTML = EMOJI.map(e => `<button type="button" data-a="emoPick" data-for="${d.for}" data-e="${e}" aria-label="${e}">${e}</button>`).join('');
+  box.className = 'emopick'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Emoji seçimi');
+  box.innerHTML = EMOJI.map(e => `<button type="button" data-a="emoPick" data-for="${d.for}" data-e="${e}" aria-label="${e}"><span class="chat-glyph" aria-hidden="true">${e}</span></button>`).join('');
   row.appendChild(box);
 };
 ACT.emoPick = d => {
@@ -187,7 +187,7 @@ function chatShell() {
   const label = CH.tab === 'p' ? 'Özel mesaj yaz…' : BAR_PH[CH.tab];
   const head = CH.tab === 'p' && CH.to ? `<div class="sub"><button data-a="chBack">‹ Konuşmalar</button><b>${esc(CH.toName)}</b></div>` : '';
   return `<div class="chat channel-book" data-channel="${CH.tab}">${head}<div id="chpin">${pinHtml()}</div><div class="chlist" id="chlist" role="log" aria-label="Sohbet">${listHtml()}</div>
-    ${canWrite() ? `<div class="chin"><input type="text" id="chtext" data-draft="${esc(key)}" value="${esc(drafts.get(key) || '')}" maxlength="${CHAT.max}" aria-label="${esc(label.replace('…', ''))}" placeholder="${esc(label)}" autocomplete="off" data-enter="chSend"><button class="btn sm emo" data-a="emoOpen" data-for="chtext" title="Emoji" aria-label="Emoji ekle">😊</button><button class="btn red" data-a="chSend">Gönder</button></div>` : ''}</div>`;
+    ${canWrite() ? `<div class="chin"><input type="text" id="chtext" data-draft="${esc(key)}" value="${esc(drafts.get(key) || '')}" maxlength="${CHAT.max}" aria-label="${esc(label.replace('…', ''))}" placeholder="${esc(label)}" autocomplete="off" data-enter="chSend"><button class="btn sm emo" data-a="emoOpen" data-e="😊" data-for="chtext" title="Emoji" aria-label="Emoji ekle"><span class="chat-glyph" aria-hidden="true">😊</span></button><button class="btn red" data-a="chSend">Gönder</button></div>` : ''}</div>`;
 }
 function listHtml() {
   if (CH.tab === 'c' && !S.clan) return '<div class="hint">Bir klanda değilsin. Klan sohbeti için önce bir klana katıl ya da klan kur.</div>';

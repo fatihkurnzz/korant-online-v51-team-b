@@ -369,7 +369,7 @@ ACT.msgMenu = d => {
       <section class="message-reply" aria-label="Yanıt taslağı">
         <button class="btn" data-a="quoteMsg" ${sender} data-text="${text}">Alıntı yap</button>
         <b>Hızlı yanıt</b>
-        <div>${['👍','👏','🙂','⚔️'].map(e => `<button class="btn" data-a="draftReply" data-e="${e}" aria-label="Taslağa ekle ${e}">${e}</button>`).join('')}</div>
+        <div>${['👍','👏','🙂','⚔️'].map(e => `<button class="btn" data-a="draftReply" data-e="${e}" aria-label="Taslağa ekle ${e}"><span class="chat-glyph" aria-hidden="true">${e}</span></button>`).join('')}</div>
         <small>Yanıtın taslağa eklenir.</small>
       </section>
     </div></div>`, 'contact-prompt message-sheet');

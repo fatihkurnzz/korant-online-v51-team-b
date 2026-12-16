@@ -1,0 +1,212 @@
+{
+  "nb4_ayrac": [
+    "A01/ayrac.png",
+    "48cd4041b126bea5901111eff8a064829861124251b925fe1f7a37ffb2493b78",
+    "d15de968b93c8aa47c637c6b9b4b22c035f51b00b5a96e0f5501ceb2d7f96cf3"
+  ],
+  "nb4_deri": [
+    "A01/deri.png",
+    "85d1a8315266947d2292fbd466b13deddbaedd218ecc498449c68962b820da80",
+    "4cb7451ef65ea7f9dc91ed4d4875fbef5b1bdb287ce08480df2aabf86f3f2acc"
+  ],
+  "nb4_elentha_kitap": [
+    "A02/elentha_kitap.png",
+    "befcabd5d0229ffdc1e27281d90ec5d4d68f383ad484100d598b8a44489c8607",
+    "f3abe96615430ed4283217d0ea264a36e0adb07ab5f70197e1b107178eeb7a71"
+  ],
+  "nb4_kragmir_kitap": [
+    "A02/kragmir_kitap.png",
+    "62dec56184c7210116790e71757c9c984d7ae370c7861776402a403b4c654058",
+    "5dfcd1f93bb589ee00f57604c451dd04d2ea8d30ba5ab409818b9ec7c3c73160"
+  ],
+  "nb4_pirinc": [
+    "A01/pirinc.png",
+    "c35faf42c0935b97d86e5adec4447809adb09f2b5909edd2460e658296a7322d",
+    "f158dc6b2996e1e1dfaf8564e6e0466001ed575197aa99ab1421e1e59ac0e384"
+  ],
+  "nb5_alkis": [
+    "I01/alkis.png",
+    "b4fcf0758327a7955df4cc05bade749578a73fa0e29c4ffd0436442f316c94fc",
+    "3e1b9e0f3740d5de3674375059a0e1d753c3b70eac0f22eaddefdcfcd5263b60"
+  ],
+  "nb5_armagan": [
+    "I01/armagan.png",
+    "06def3989a92aa4159415e557e7af9455f318ab440a61e528eab409f04ca760e",
+    "32eb9661a3b62ece8868c90e6f7adc6f7a27a9c341a123b85836671d6cf4e3d8"
+  ],
+  "nb5_ates": [
+    "I01/ates.png",
+    "1fa29ac2b29383ecd9bf2736d47f19afb4cce2585cba10f5fb9fa505ce4cff70",
+    "ae342550491bb2606483f5841ffc3fa7b179c19cf41410a5fbbb8f830b089d30"
+  ],
+  "nb5_balta": [
+    "I01/balta.png",
+    "c3c23fc4b0449026c423a03caf5c082f0c52df72ead1d9f3026e471674fda027",
+    "9fc25e2b5e1583661e56f1af31465e3c10f143a27497eeed553abf770fb93bd6"
+  ],
+  "nb5_buyucu": [
+    "I01/buyucu.png",
+    "eb3cf560b06cf7dce504ffdebd8cafea4cc397111d4bde30681125edcbeae25a",
+    "fd0c29f1c298e3ae827a1a8825c9293802e37db51bcdaea8b85a57c5f729ee9d"
+  ],
+  "nb5_dehset": [
+    "I01/dehset.png",
+    "5aadaae41ce8ccb19789a06d4b04d4ddf9ae60e5908ad9851b95885761d58c36",
+    "4b7f2fa6a97722e8c58a01bacf226e103f70a9d34fd45dd0308775471889c331"
+  ],
+  "nb5_dilek": [
+    "I01/dilek.png",
+    "9bdfa2adeec37c8c6fa9c2846ff2894c2a9737d529edbf89dc7bd9fc52e68c65",
+    "a5284698ac92cbcbee95ca9d1109b5ff32f502cc3d2854c16f27f1ae5bed3583"
+  ],
+  "nb5_dostluk": [
+    "I01/dostluk.png",
+    "be93778995d9998bdf7adea0c8a45760cdcbdd7f97332227384a2336f9a525e9",
+    "0598a5a2d69cb6d00612f1a88cca96b095a36b1a449cf73da0ce20bfdc6eaf94"
+  ],
+  "nb5_duello": [
+    "I01/duello.png",
+    "2035b8b8facee5e43b893a3810b600e07eff3583f405ea29daee2b8643a77548",
+    "e1d3711f8aea0ea9ac40dda1674e2f27e4258a923bc627c793ff80f79aa51586"
+  ],
+  "nb5_dusunceli": [
+    "I01/dusunceli.png",
+    "58d9738931a8a2661c1cd66ffbc397c9a74794ac26d02ae813e918e03443bb3e",
+    "e85307d9bc8ac411699666c79cefe7bc4673db522cd33bbd22501664e0c9446b"
+  ],
+  "nb5_ejder": [
+    "I01/ejder.png",
+    "7bfb4908c76291d96a655c485834ccecd1f3e4c2d8ae2c0874b397d8736b64e6",
+    "6a1a5ac746c723c3016e37f1746b1d86d14e9adb3624349fb328799e7f7f3acc"
+  ],
+  "nb5_guc": [
+    "I01/guc.png",
+    "fd4920c67e6f076c821bdcc12dfebcb1aefaf54be84d77c20c801c6709a9ef1c",
+    "34c3c87ce0f6642da7331bba2b05227adde82f1c3b9d46fdd3fb6fef0fadeed4"
+  ],
+  "nb5_gulen": [
+    "I01/gulen.png",
+    "fffb1bb7ab091f3569c06967670a0d83b767e8e5c2f2cf8864b4014b2cb21977",
+    "d800e35ed1ef731eccb7f8a6b2601ef418146f466d0a37e0a5abd635d94099d1"
+  ],
+  "nb5_hancer": [
+    "I01/hancer.png",
+    "e3207efff2a381acf97daffaa3c214b8d89aa264d59cff72290ad91dc8f4ed4e",
+    "faf3336ed5803b7e71a592a102b960f96e1fb9c76c8344bbd5137226cb1b477f"
+  ],
+  "nb5_havali": [
+    "I01/havali.png",
+    "35c501e0c1c25327e65a9fbc6876e3d13b0df0c019f3666a12df1da6e2155ba9",
+    "2d55b0fb6f62c6624c3621ded379553d8661d5123d09e721b2d807433a501a12"
+  ],
+  "nb5_hayran": [
+    "I01/hayran.png",
+    "bc6f390ae43cb3a5711f2e71b136eda1117e961f4be4c84647dabe355d82af4d",
+    "c181c3f41a7e99dabe893a97484533ab61285689f50fdf8d918f44e340f46ccc"
+  ],
+  "nb5_kahkaha": [
+    "I01/kahkaha.png",
+    "4cc00c8c77fc955726bad885f542342f071df3a11837989bc837e8a4f1cfeaa7",
+    "2872a83dfe1ce9d83d975885133937aa4483a11a501241bf031df19a6a5bae59"
+  ],
+  "nb5_kalkan": [
+    "I01/kalkan.png",
+    "f6172cc37b5aa9f105e3b94b0a699acba1b108c190a3750f96cab569a74a8e00",
+    "59358ed1a6e5b094ec52faef919ec82d32e1f66d54e3370593480aaee562cc98"
+  ],
+  "nb5_kalp": [
+    "I01/kalp.png",
+    "4828e885b2dd560f3813b4df4adf603c3484e92ad4711536afd41619fc7f23b8",
+    "d2e080c20799b9da2fdb6a0d4ddbcee1a928442fa73f7d8881bd52441f1409da"
+  ],
+  "nb5_kirik_kalp": [
+    "I01/kirik_kalp.png",
+    "bab682afefc248265c052e714c54f0241c0d0fa790bea4abebf06f0c740b636c",
+    "45c348ceec1591828dc1b721410fa5c7d625534b34ac39c5e3705e6fff0ecc76"
+  ],
+  "nb5_kizgin": [
+    "I01/kizgin.png",
+    "fbd936ca4a912d0df7d43242d1fd50a9dab1a0547bfad8eaab5ad5550b62471d",
+    "b76b54393d6d19513b9bd52160bce67e30797e0ecd78636bd8c593173dd32e82"
+  ],
+  "nb5_kristal": [
+    "I01/kristal.png",
+    "96e0a56bc6f7a834d0df6b9daf75ec2483f1997c5ed58b433d68cdfd209940c6",
+    "f1c3097c0086ce1c5db4b1f31ee99d6dc6c10e3ff97fe211fd63cc7ec6096d33"
+  ],
+  "nb5_kupa": [
+    "I01/kupa.png",
+    "90298999c28e5c94ae14a067e1fe5567ec1abf156b6e576c9d4c30cd7aa0b21e",
+    "63867c120fa7dcda2e17ef73c65f89d433721f15e9d2b005eba266478b82f4fe"
+  ],
+  "nb5_kurt": [
+    "I01/kurt.png",
+    "cb449b250c6287fd1f1c9fd47edf1b17bd1037cf3fe076220544f81efd1a683d",
+    "0c5d68f6c65609324b96954c83866c2764aa0cec42f0a9ea1d0b5be2ad51c0ee"
+  ],
+  "nb5_kurukafa": [
+    "I01/kurukafa.png",
+    "c6868a9a6be23f0d8d5b13d2d47c06082aec204d91d61c1ddbe24e9c2f0a8062",
+    "6cbcdae118690db5655724316b07cf4f4da4b492ab9ced3a8104e26edf6a417c"
+  ],
+  "nb5_masrapa": [
+    "I01/masrapa.png",
+    "0f13a20c97a41ea6838ea6eacb9b121a617e5b5cba92a386759a76956c618b53",
+    "dd2acdfa2a3e8696e5e8515e786ba9a05eb017f30b795f9043e13b6f47edd356"
+  ],
+  "nb5_neseli_gozyasi": [
+    "I01/neseli_gozyasi.png",
+    "cb67d5c180e7d81390ce5aff220c07c1f770502ac8e3c0b41199aedd37ca01ca",
+    "b000ed13b75bb4896d973f5a5403ecb32fe258ba55ce8a7105b068aae4cde8eb"
+  ],
+  "nb5_okcu": [
+    "I01/okcu.png",
+    "a2ecffbec839420da0eae8f6b548b8f3ed70b5813025eb1352967b27ae78c72f",
+    "ca7dcdc15bc55fea4976a47663a1e51c33282dc890f5e09cc57caee69592472b"
+  ],
+  "nb5_onay": [
+    "I01/onay.png",
+    "e2e5db3d9691e715e53ce4b2059e27de72a8091dfedf06251e356070fd11081a",
+    "45313a1e0211725c694d0434c7ab7c026617333b3167b0a92bb036edb1370187"
+  ],
+  "nb5_ret": [
+    "I01/ret.png",
+    "6d851edf040f69d1227104a6a06d799b41c80aaf887221e4eb31e5fd84d27fa8",
+    "83198610b9c71a5fbf12ca7fa09ab39d6424bd4dc4e917b3afdd5d161257b4f2"
+  ],
+  "nb5_sicak_gulus": [
+    "I01/sicak_gulus.png",
+    "aae454e56d75b9ecf2d8f9a74b722200d0502468ff3f9e41333fcfeefc7dd32b",
+    "7a9db9bcc263b7498bf3b9d2a5e6cbd2048e3abb3eab71311eb9018a9322f9e4"
+  ],
+  "nb5_sikke": [
+    "I01/sikke.png",
+    "9c703bf96ca5d70cfc69f9df8fbcb0397c189096dfae0dee6fd6d372a3a809de",
+    "74a157fe32cf3264297044b648270885f70aec4f594ae78e627c26b28c3da078"
+  ],
+  "nb5_tac": [
+    "I01/tac.png",
+    "f2a46b7aa14a1bb4450ebc8b6fbacc9cc39c1e594d6712be145c9847b45eaad8",
+    "ab803a86c2214cdf65683bfd9db83c88c800f96cae89a664216dfdb70edc1ced"
+  ],
+  "nb5_tebessum": [
+    "I01/tebessum.png",
+    "130b583ba5cd90acbb0411f336b5147254053a8a46193904b3aab1c6fa327f4d",
+    "73e3c6fcf2d136573448d928044f38dccb3c9e82bbc033328877b167e7f2903c"
+  ],
+  "nb5_uykulu": [
+    "I01/uykulu.png",
+    "e9ea0f8c791d7f9f912da555ec9892f2d5996df0037d3b872067e1815b67f5ad",
+    "3ac200caace109499a7ad3059dedc59bd4036e139020f733b91bda6a5b24c6cd"
+  ],
+  "nb5_uzgun": [
+    "I01/uzgun.png",
+    "bd1bfdee6edfdec8517cb324cccf27e17a9063c101df998b2d95f720038fcbc3",
+    "71634465cff85c30b335f72f0622a29f8f2ae0335c3c25a8a62f38c1908ba1d5"
+  ],
+  "nb5_yildiz": [
+    "I01/yildiz.png",
+    "4b47cafdd6f8dfa48a9b5fcc35e800a9010829e6a9f03213e4268fbfc04ea43c",
+    "2b1ac6390eb46b7bd44d255b3d52361bd217ab1b6f7e2540a7d17f39ba3021c1"
+  ]
+}

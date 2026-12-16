@@ -1477,8 +1477,16 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --ko-light:#ffe7ae;
   --ko-font:"Source Serif 4",Georgia,serif;
   --ko-rim:inset 0 0 0 1px #120e0a,inset 0 0 0 2px #c39c6066,inset 0 0 18px #0009;
-  --ko-top:linear-gradient(90deg,#08090dcc,var(--a-ana) 48%,#08090dcc),
-           var(--a-ui_halk_panel_center_tile_512) center/320px
+  --ko-corner:var(--r-nb4_elentha_kitap);
+  --ko-top:var(--ko-corner) left top / auto min(65%,32px) no-repeat,
+           var(--r-nb4_pirinc) left bottom / 208px 6px repeat-x,
+           linear-gradient(180deg,#ffe3ac14,transparent 32%,#0004),
+           linear-gradient(90deg,var(--a-ana),#08090d66 72%,var(--a-derin)),
+           var(--r-nb4_deri) center/256px repeat;
+  --ko-separator:var(--r-nb4_ayrac) center bottom / min(95%,550px) 12px no-repeat
+ }
+ html.r4-astra[data-faction=ocak] #game {
+  --ko-corner:var(--r-nb4_kragmir_kitap)
  }
  html.r4-astra #game :is(#win>.frame>header,#modal>.box,#modal>.ledger>header)>button.x {
   --ko-icon:var(--a-ui_halk_icon_btn_close);
@@ -1508,12 +1516,13 @@ html:not(.r4-astra) .kf-explorer {display:none}
  html.r4-astra #game #win>.frame>header>h2 {
   height:100%!important;min-height:0!important;box-shadow:none!important;
   padding:0!important;margin:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
-  position:absolute!important;inset:0 auto auto 14px!important;transform:none!important;translate:none!important;
+  position:absolute!important;inset:0 auto auto clamp(18px,2vw,32px)!important;transform:none!important;translate:none!important;
   display:flex!important;align-items:center!important;width:fit-content!important;max-width:55%!important;
   white-space:nowrap!important
  }
  html.r4-astra #game #win>.frame>header {position:relative!important}
  html.r4-astra #game #win>.frame>header:has(.bk)>h2 {left:50px!important}
+ html.r4-astra #game #win>.frame>header>h2>.kp-hi,
  html.r4-astra #game #win>.frame>header>.wemb,
  html.r4-astra #game #win>.frame>header>h2::before,
  html.r4-astra #game #win>.frame>header>h2::after {display:none!important}
@@ -1786,5 +1795,29 @@ html:not(.r4-astra) .kf-explorer {display:none}
   html.r4-astra:not(.motion-less) #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) :is(.fr-find,.aytog,.tgl,nav.tabs button):enabled:active {
    translate:0 1px;filter:brightness(1.16)
   }
+ }
+}
+
+@layer korant {
+ /* Birincil eylem ve geri dönüş görünümleri. Simgeli ve özel durumlu düğmeler ayrıdır. */
+ html.r4-astra #game :is(#modal>.box>.mbtns,#modal>.message-sheet .message-tools section,#win .chin)>button.btn:not(.emo,[data-e],:has(img,svg)) {
+  --ko-button:var(--r-buton_ikincil_v9_9slice);
+  background:var(--ko-button) center/100% 100% no-repeat!important;
+  color:var(--ko-light)!important;text-shadow:0 1px 2px #090503!important;
+  border-color:transparent!important;border-image:none!important;
+  font-family:var(--ko-font)!important;font-weight:700!important
+ }
+ html.r4-astra #game :is(#modal>.box>.mbtns,#win .chin)>button.btn:is(.gold,.primary,.red,[data-a=chSend]) {
+  --ko-button:var(--r-buton_kusan_altin_v9_9slice)
+ }
+ html.r4-astra #game :is(#modal>.box>.mbtns,#modal>.message-sheet .message-tools section)>button.btn:is(.tehlike,.danger,.red) {
+  --ko-button:var(--r-buton_parcala_v9_9slice)
+ }
+ html.r4-astra #game #modal>.box:not(.dlgbox,.bres)>h2:first-of-type {
+  background:var(--ko-separator)!important;
+  font-size:clamp(15px,1.85vw,30px)!important;line-height:1.16!important
+ }
+ html.r4-astra #game :is(#win,#modal) :is(.mbtns,.chin,.message-tools,nav.tabs)>button:enabled:active {
+  filter:brightness(1.16)!important
  }
 }

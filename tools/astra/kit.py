@@ -11,5 +11,5 @@ for name, p in sorted(files.items()):
     entries[key] = p.read_bytes()
 # Temel kiti yenilerken ayrıca sağlanan kullanıcı katmanlarını koru.
 if binary.exists() or index.exists():
-    entries.update({k: v for k, v in read_kit().items() if k.startswith('nb3_')})
+    entries.update({k: v for k, v in read_kit().items() if k.startswith(('nb3_', 'nb4_', 'nb5_'))})
 write_kit(entries)
