@@ -172,7 +172,7 @@
 
 @layer astra {
  html.r4-astra #game #win.full .court {
-  --ledger:linear-gradient(105deg,#170e08ce,#120f10eb),var(--a-ui_halk_panel_center_tile_512) center/340px;
+  --ledger:var(--r-nb4_deri,var(--a-ui_halk_panel_center_tile_512)) center/340px #19130f;
  }
  html.r4-astra #game #win.full .court .tchip.ruler {
   background:linear-gradient(#49311a,#20140c)!important;color:#ffdc91!important;
@@ -184,7 +184,8 @@
  }
  html.r4-astra #game #win.full .court .tre .kv>div {
   background:none!important;border:none!important;border-radius:0!important;
-  gap:.2em!important;padding:.56em!important;font-weight:700!important;
+  gap:.25em!important;padding:.55em!important;font-weight:700!important;
+  font-size:calc(1.15 * var(--letter))!important;font-variant-numeric:tabular-nums;
   box-shadow:inset 0 -1px #bc99523d,inset -1px 0 #bc99523d!important
  }
  html.r4-astra #game #win.full .court .tre .kv small {color:#eadcc3!important}
@@ -204,6 +205,13 @@
  html.r4-astra #game #win.full .court:not([data-chapter=ruler])>h3::after {
   content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--alloy),transparent)
  }
+ html.r4-astra #game #win.full .court[data-chapter=treasury]>.mut {
+  color:#ffebc4!important;text-align:center;font-variant-numeric:tabular-nums
+ }
+ html.r4-astra #game #win.full .court .led>div>:is(b,span) {
+  min-width:0;overflow-wrap:anywhere;white-space:normal!important
+ }
+ html.r4-astra #game #win.full .court .led>div>span:last-child {color:#ffdf94!important}
  html.r4-astra #game #win.full .court .led>div {
   background:var(--ledger)!important;border:1px solid #cfab686b!important;padding:.85em!important
  }

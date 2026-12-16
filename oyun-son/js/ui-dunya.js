@@ -220,11 +220,11 @@ function courtPortrait(v) {
 function rulerHtml(v) {
   const E = v.election, top = Math.max(1, ...E.cands.map(c => c.votes)), R = v.ruler;
   const head = p23On() ? (R ? `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction, courtPortrait(v))}
-      <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}u. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
+      <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}ı. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
       <p class="mut">${KINGDOM.title}, ${KINGDOM.treasury}'nden ırkdaşlarına ulufe dağıtır ve ırk sohbetine ferman yazar. Görevi pazartesi 00:00'da biter.</p></div></div>`
     : `<div class="okart p23-okart" style="--fc:${fcol(v.faction)}">${tahtHtml(v.faction)}<div><h3>Taht boş</h3><p>Pazartesi 00:00'da seçilen oturur.</p><p class="mut">Geçen hafta kimse seçilmedi.</p></div></div>`)
     : R ? `<div class="okart" style="--fc:${fcol(v.faction)}">${courtPortrait(v)}
-      <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}u. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
+      <div><h3>${esc(R.name)} ${titleChip('ruler')}${v.isRuler ? ' <span class="chip up">Bu sensin</span>' : ''}</h3><p>${fname(v.faction)} ırkının bu haftaki ${KINGDOM.title}ı. Seçimi <b>${fmt(R.votes)}</b> oyla kazandı (toplam ${fmt(R.total)} oy).</p>
       <p class="mut">${KINGDOM.title}, ${KINGDOM.treasury}'nden ırkdaşlarına ulufe dağıtır ve ırk sohbetine ferman yazar. Görevi pazartesi 00:00'da biter.</p></div></div>`
     : `<div class="hint"><b>Taht boş.</b> Geçen hafta kimse seçilmedi. Bu haftanın seçimini kazanan, pazartesi 00:00'da ${KINGDOM.title} olur.</div>`;
   const cand = c => `<div class="row cand ${c.me ? 'me' : ''}">${faceImg({ av: c.av, faction: v.faction, own: c.me }, 'sm', String(c.id).startsWith('bot:') ? 'm' : c.gender)}<div class="grow"><b>${esc(c.name)}</b> <span class="mut">Sv. ${c.lvl}${c.me ? ' · sen' : ''}</span>${p23On() ? ` <span class="chip p23-oy">${fmt(c.votes)} oy</span>` : ''}${c.slogan ? `<br><span class="cslo">“${esc(String(c.id).startsWith('bot:') ? tr(c.slogan) : c.slogan)}”</span>` : ''}
@@ -239,7 +239,7 @@ function rulerHtml(v) {
       <button class="btn green" data-a="rRun" ${E.runBlock ? 'disabled' : ''}>Aday ol</button></div>
     <div class="hint"><b>Kurallar:</b> aday olmak için seviye ${KINGDOM.candLvl}, elde ${fmt(KINGDOM.candSan)} Şan ve ${KINGDOM.candAgeDays} günlük hesap; oy vermek için seviye ${KINGDOM.voteLvl} ve ${KINGDOM.voteAgeDays} günlük hesap gerekir. Oylar pazartesi 00:00'da (UTC+3) sayılır; eşitlikte önce aday olan kazanır.</div></section>`;
 }
-ACT.rVote = d => !d?.name ? undefined : showModal(`<h2>Başbuğ seçimi</h2>
+ACT.rVote = d => !d?.name ? undefined : showModal(`<h2>Kral seçimi</h2>
   <div class="in"><div class="court-recipient"><small>Oy vereceğin aday</small><strong>${esc(d.name)}</strong></div>
   <p>Haftada bir kez oy verebilirsin. Onayladıktan sonra oyunu değiştiremezsin.</p></div>
   <div class="mbtns"><button class="btn" data-a="closeModal">Vazgeç</button>
@@ -263,7 +263,7 @@ function treasuryHtml(D) {
 function grantHtml(D) {
   const v = D.v, T = v.treasury;
   const rules = `<div class="hint"><b>${GRANT.name} kuralları:</b> alıcı aynı ırktan, en az ${GRANT.minLvl}. seviye ve ${GRANT.minAgeDays} günlük başka bir hesap olmalı; en az ${fmt(GRANT.min)} akçe verilir. İki ulufe arasında ${Math.round(GRANT.gapMs / 1000)} saniye, aynı alıcıya ${Math.round(GRANT.recipientGapMs / HOUR)} saat beklenir. Her ulufe deftere yazılır ve ırk sohbetine sabitlenir.</div>`;
-  if (!v.isRuler) return `<div class="hint"><b>Ulufeyi yalnızca ${KINGDOM.title} dağıtır.</b> ${v.ruler ? `Bu haftanın ${KINGDOM.title}u: <b>${esc(v.ruler.name)}</b>.` : 'Bu hafta taht boş.'} Dağıtılan her akçeyi Hazine sekmesindeki defterde görebilirsin.</div>${rules}
+  if (!v.isRuler) return `<div class="hint"><b>Ulufeyi yalnızca ${KINGDOM.title} dağıtır.</b> ${v.ruler ? `Bu haftanın ${KINGDOM.title}ı: <b>${esc(v.ruler.name)}</b>.` : 'Bu hafta taht boş.'} Dağıtılan her akçeyi Hazine sekmesindeki defterde görebilirsin.</div>${rules}
     <h3>Son ulufeler</h3>${ledgerRows(v.ledger)}`;
   const t = now(), wait = v.decree.nextAt > t, canDecree = v.decree.left > 0 && !wait;
   const rost = D.ros ? (D.ros.list.length ? D.ros.list.map(x => {
@@ -459,7 +459,7 @@ hooks.rulers = D => {
     if (p23On()) return `<div class="rcol" style="--fc:${F.color}"><h3>${F.name}</h3>${r ? `${tahtHtml(f, `<button class="oface" data-a="pcard" data-id="${esc(r.id)}">${faceImg({ ...r, title: 'ruler' }, 'lg')}</button>`)}<b>${esc(r.name)}</b>${titleChip('ruler')}<small>Sv. ${r.lvl} · ${fmt(r.votes)}/${fmt(r.total)} oy</small>` : `${tahtHtml(f)}<b>Taht boş</b><small>pazartesi 00:00'da seçilen oturur</small>`}</div>`;
     return `<div class="rcol" style="--fc:${F.color}"><h3>${F.name}</h3>${r ? `<button class="oface" data-a="pcard" data-id="${esc(r.id)}">${faceImg({ ...r, title: 'ruler' }, 'lg')}</button><b>${esc(r.name)}</b>${titleChip('ruler')}<small>Sv. ${r.lvl} · ${fmt(r.votes)}/${fmt(r.total)} oy</small>` : `<div class="rempty">${svg('crown')}</div><b>Taht boş</b><small>Geçen hafta kimse seçilmedi</small>`}</div>`; };
   return `<div class="rtwo">${one('ocak')}${one('sancak')}</div>
-    <p class="mut">Her ırk, haftada bir ${KINGDOM.title}unu seçer. ${KINGDOM.title} ırkın hazinesinden ulufe dağıtır, ferman yazar ve unvanıyla çerçevesini bir hafta taşır.</p>
+    <p class="mut">Her ırk, haftada bir ${KINGDOM.title}ını seçer. ${KINGDOM.title} ırkın hazinesinden ulufe dağıtır, ferman yazar ve unvanıyla çerçevesini bir hafta taşır.</p>
     <div class="mbtns"><button class="btn red" data-a="otag">${KINGDOM.court}'a git</button><button class="btn" data-a="diyarMap">Diyar Haritası</button></div>`;
 };
 // Irk sohbetinin sabit çubuğu (ui-social.js çağırır): son ulufe ya da ferman
@@ -476,5 +476,5 @@ if (typeof MutationObserver !== 'undefined') new MutationObserver(() => {
   const box = DEV && document.querySelector('#modal [data-a="devUnlock"]')?.parentElement;
   if (box && !box.querySelector('[data-a="devRuler"]')) box.insertAdjacentHTML('beforeend', `<button class="btn sm" data-a="devRuler">${KINGDOM.title} yap</button>`);
 }).observe(document.getElementById('modal'), { childList: true });
-ACT.devRuler = async () => { if (await run('dev.ruler')) { OT.amRuler = true; closeModal(); toast(`Irkının ${KINGDOM.title}u oldun; hazineye deneme akçesi kondu.`); } };
+ACT.devRuler = async () => { if (await run('dev.ruler')) { OT.amRuler = true; closeModal(); toast(`Irkının ${KINGDOM.title}ı oldun; hazineye deneme akçesi kondu.`); } };
 void win;

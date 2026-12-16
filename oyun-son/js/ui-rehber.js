@@ -272,10 +272,10 @@ export const SECTIONS = [
       'Bekleme yokken token ya da Premium hakkı harcanmaz.'],
     tip: `Günlük görevlerden ${QUEST_BONUS_NEED} tanesinin ödülünü alıp toplu ödülü almayı unutma: Hızlı Av Tokeni yalnız oradan gelir.` },
 
-  { id: 'otag', icon: 'crown', title: 'Otağ, Başbuğ ve Bölge', go: { act: 'otagMenu', label: 'Otağ' },
-    intro: `${KINGDOM.court}, ırkının yönetim yeridir. Her ırkın bir ${KINGDOM.title}’ı vardır; ${KINGDOM.treasury}’ni o yönetir.`,
-    items: () => ['# Başbuğ', `Adaylık için en az ${KINGDOM.candLvl}. seviye, ${KINGDOM.candSan} Şan ve ${KINGDOM.candAgeDays} günlük hesap gerekir; ${tr(KINGDOM.deposit)} akçe teminat yatırılır. Oy vermek için ${KINGDOM.voteLvl}. seviye ve ${KINGDOM.voteAgeDays} günlük hesap yeter. Başbuğ haftalıktır.`,
-      '# Ulufe ve Ferman', `Başbuğ hazineden ${GRANT.name} dağıtabilir: tek ulufe hazinenin binde ${GRANT.perGrantPm}’ünü, bir haftadaki toplam %${GRANT.weeklyPct}’ini geçemez. Ferman, ırk sohbetine sabitlenen en çok ${DECREE.max} karakterlik duyurudur (günde en çok ${DECREE.perDay}).`,
+  { id: 'otag', icon: 'crown', title: 'Otağ, Kral ve Bölge', go: { act: 'otagMenu', label: 'Otağ' },
+    intro: `${KINGDOM.court}, ırkının yönetim yeridir. Her ırkın bir ${KINGDOM.title}ı vardır; ${KINGDOM.treasury}’ni o yönetir.`,
+    items: () => ['# Kral', `Adaylık için en az ${KINGDOM.candLvl}. seviye, ${KINGDOM.candSan} Şan ve ${KINGDOM.candAgeDays} günlük hesap gerekir; ${tr(KINGDOM.deposit)} akçe teminat yatırılır. Oy vermek için ${KINGDOM.voteLvl}. seviye ve ${KINGDOM.voteAgeDays} günlük hesap yeter. Kral haftalıktır.`,
+      '# Ulufe ve Ferman', `Kral hazineden ${GRANT.name} dağıtabilir: tek ulufe hazinenin binde ${GRANT.perGrantPm}’ünü, bir haftadaki toplam %${GRANT.weeklyPct}’ini geçemez. Ferman, ırk sohbetine sabitlenen en çok ${DECREE.max} karakterlik duyurudur (günde en çok ${DECREE.perDay}).`,
       '# Bölge hâkimiyeti', `Dört bölge her hafta, orada kazanılan zaferlere göre el değiştirir (yaratık aşaması ${TERR.pts.mob}, kapı ${TERR.pts.gate}, günlük boss ${TERR.pts.boss} puan; puan ırkın etkin oyuncu sayısına bölünür, büyük ırk sırf kalabalık diye kazanmaz). Hâkim ırk o bölgede %${TERR.bonusPct} Bonus alır: Vahran Ovası ve Kızıl Bahar Meydanı’nda akçe, Kül Geçidi ve Sisli Çukur’da eşya düşme oranı.`],
     tip: 'Diyar Haritası, bölgelerin kimde olduğunu ve hafta sonuna kalan süreyi gösterir.' },
 

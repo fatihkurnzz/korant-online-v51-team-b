@@ -23,7 +23,7 @@ const HEAD = [
   ['kuşan', 'armor'], ['ekipman', 'armor'], ['eşya', 'bag'], ['çanta', 'bag'], ['yetenek', 'skills'], ['nitelik', 'stats'],
   ['kadro', 'party'], ['kahraman', 'party'], ['yedek', 'party'], ['dizilim', 'list'], ['parti', 'party'],
   ['zindan', 'dungeon'], ['dipsiz kuyu', 'well'], ['yeraltı', 'depth'], ['katlar', 'depth'], ['gök yarığı', 'rift'], ['mühür', 'sealroom'], ['kader çark', 'wheel'], ['çark', 'wheel'],
-  ['şan divan', 'hall'], ['divan', 'hall'], ['başbuğ', 'crown'], ['seçim', 'crown'], ['aday', 'crown'], ['ferman', 'quest'], ['hazine', 'akce'], ['ulufe', 'akce'], ['defter', 'list'],
+  ['şan divan', 'hall'], ['divan', 'hall'], ['kral', 'crown'], ['seçim', 'crown'], ['aday', 'crown'], ['ferman', 'quest'], ['hazine', 'akce'], ['ulufe', 'akce'], ['defter', 'list'],
   ['diyar', 'zones'], ['bölge', 'zones'], ['harita', 'zones'], ['hâkim', 'banner'], ['üstün ırk', 'crown'], ['ırk', 'events'], ['taraf', 'events'],
   ['hava', 'timer'], ['saat', 'timer'], ['etkin bonus', 'star'], ['bonus', 'star'], ['ayrıcalık', 'star'],
   ['savaş rapor', 'list'], ['son savaş', 'battle'], ['savunma kayıt', 'shield'], ['tur tur', 'list'], ['rapor', 'list'], ['hasar', 'atk'], ['şifa', 'hp'],

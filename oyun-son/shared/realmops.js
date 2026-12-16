@@ -228,7 +228,7 @@ export async function terrBrief(ctx) { const own = (await terrMeta(ctx)).doc.own
 export async function realmFeed(ctx, p) {
   if (!isFaction(p.faction)) return [];
   const out = [], W = weekKey(ctx.now), me = String(ctx.pid), R = (await open(ctx, 'realm', p.faction)).doc, T = p.terr;
-  if (R && R.week === W && R.ruler) out.push({ id: `ruler:${W}:${R.ruler.id}`, k: 'ruler', at: R.ruler.at, text: R.ruler.id === me ? `Irkın seni bu haftanın ${KINGDOM.title}u seçti. ${KINGDOM.court}'da hazine seni bekliyor.` : `${R.ruler.name}, bu haftanın ${KINGDOM.title}u seçildi.` });
+  if (R && R.week === W && R.ruler) out.push({ id: `ruler:${W}:${R.ruler.id}`, k: 'ruler', at: R.ruler.at, text: R.ruler.id === me ? `Irkın seni bu haftanın ${KINGDOM.title}ı seçti. ${KINGDOM.court}'da hazine seni bekliyor.` : `${R.ruler.name}, bu haftanın ${KINGDOM.title}ı seçildi.` });
   if (R?.ann && R.ann.k === 'ann' && R.ann.by !== p.name) out.push({ id: `ferman:${R.ann.at}`, k: 'ferman', at: R.ann.at, text: `${R.ann.by}: ${String(R.ann.text).slice(0, 100)}` });
   if (T?.own && T.own.week === W && p.createdAt < weekStartAt(W)) {
     const mine = ZONES.filter((z, i) => T.own.z[i] === p.faction).map(z => z.name);
@@ -240,7 +240,7 @@ export async function realmFeed(ctx, p) {
 // ---------- Oyuncu işlemleri ----------
 const DAYS = n => n * DAY;
 const aged = (ctx, p, days) => !!ctx.dev || ctx.now - p.createdAt >= DAYS(days); // test sunucusunda hesap yaşı aranmaz (pazar kapısıyla aynı)
-function mustRule(ctx, R) { if (!R.ruler || R.ruler.id !== String(ctx.pid)) fail('not-ruler', `Bunu yalnızca ırkının ${KINGDOM.title}u yapabilir.`); }
+function mustRule(ctx, R) { if (!R.ruler || R.ruler.id !== String(ctx.pid)) fail('not-ruler', `Bunu yalnızca ırkının ${KINGDOM.title}ı yapabilir.`); }
 // Bu oyuncu neden oy veremez / aday olamaz (null: engel yok). Arayüz aynı metni gösterir.
 const voteBlock = (ctx, p) => (p.lvl < KINGDOM.voteLvl ? `Oy vermek için seviye ${KINGDOM.voteLvl} gerekli.` : !aged(ctx, p, KINGDOM.voteAgeDays) ? `Oy vermek için hesabın en az ${KINGDOM.voteAgeDays} günlük olmalı.` : null);
 const runBlock = (ctx, p) => (p.lvl < KINGDOM.candLvl ? `Adaylık için seviye ${KINGDOM.candLvl} gerekli.` : !aged(ctx, p, KINGDOM.candAgeDays) ? `Adaylık için hesabın en az ${KINGDOM.candAgeDays} günlük olmalı.`

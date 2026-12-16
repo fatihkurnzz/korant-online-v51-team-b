@@ -243,7 +243,7 @@ function eventList(t) {
     { id: 'war', icon: 'banner', name: 'Büyük Sefer', desc: 'Kazandığın her savaş tarafına puan yazar; kazanan taraf 3 gün fazla eşya düşürür.', open: true, at: wk, every: 'Haftalık', go: () => ACT.gate({ tab: 'events' }) },
     { id: 'siege', icon: 'siege', name: 'Hisar Kuşatması', desc: 'Klanınla muhafızlara saldır; haftalık klan sıralaması.', open: true, at: wk, every: 'Haftalık · klan', go: () => ACT.gate({ tab: 'events' }), lock: 'siege' },
     { id: 'terr', icon: 'zones', name: 'Bölge hâkimiyeti', desc: 'Bölgelerde kazandığın zaferler ırkına puan yazar; hafta sonunda bölgeler el değiştirir.', open: true, at: wk, every: 'Haftalık', go: () => ACT.diyarMap() },
-    { id: 'ruler', icon: 'crown', name: 'Başbuğ seçimi', desc: 'Irkının yeni önderi seçilir; ulufe ve ferman onun elindedir.', open: true, at: wk, every: 'Haftalık', go: () => ACT.otag() },
+    { id: 'ruler', icon: 'crown', name: 'Kral seçimi', desc: 'Irkının yeni önderi seçilir; ulufe ve ferman onun elindedir.', open: true, at: wk, every: 'Haftalık', go: () => ACT.otag() },
     { id: 'season', icon: 'arena', name: 'Meydan sezonu', desc: 'Sezon sonunda ligine göre ödül ve unvan alırsın.', open: true, at: seasonEndAt(t), every: `${28} günde bir`, go: () => ACT.gate({ tab: 'pvp' }), lock: 'arena' },
     { id: 'daily', icon: 'quest', name: 'Günlük görevler', desc: 'Günlük görevler ve giriş ödülü yenilenir.', open: true, at: dayEnd, every: 'Her gün 00:00', go: () => ACT.quests() },
     { id: 'weekly', icon: 'quest', name: 'Haftalık görevler', desc: 'Haftalık görevler yenilenir.', open: true, at: wk, every: 'Pazartesi 00:00', go: () => ACT.quests({ tab: 'weekly' }) },
@@ -261,7 +261,7 @@ const eventEmblem = {
 function eventsHtml() {
   const t = now(), L = eventList(t), wd = weekDay(t);
   L.forEach(e => { EVGO[e.id] = e.go; });
-  const strip = DAYN.map((n, i) => { const mark = [i >= 5 ? '<i class="ev-dot rift" title="Gök Yarığı"></i>' : '', i === 0 ? '<i class="ev-dot week" title="Haftalık yenilenme, Başbuğ ve bölgeler"></i>' : '', '<i class="ev-dot akin" title="Akın: 4 saatte bir"></i>'].join('');
+  const strip = DAYN.map((n, i) => { const mark = [i >= 5 ? '<i class="ev-dot rift" title="Gök Yarığı"></i>' : '', i === 0 ? '<i class="ev-dot week" title="Haftalık yenilenme, Kral ve bölgeler"></i>' : '', '<i class="ev-dot akin" title="Akın: 4 saatte bir"></i>'].join('');
     return `<div class="ev-day ${i === wd ? 'today' : ''}"${i === wd ? ' aria-current="date"' : ''}><b>${n}</b><span>${mark}</span></div>`; }).join('');
   const rows = L.map(e => { const lk = e.lock && locked(e.lock);
     return `<div class="ev-row ${e.open && !lk ? 'on' : ''} ${lk ? 'lock' : ''}"><span class="ev-emblem" aria-hidden="true" style="--art:var(--a-${eventEmblem[e.id]}_256)">${svg(e.icon)}</span><div class="grow"><b>${e.name}</b> <span class="chip">${e.every}</span><br><span class="mut">${e.desc}</span></div>

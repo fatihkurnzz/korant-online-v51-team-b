@@ -22,7 +22,7 @@ import { fmtDate, fmtTime } from './i18n.js';
 // Sunucu duyurusu türleri (shared/duyuru.js announce k)
 const ANN_KIND = {
   plus: { tag: 'Basma', icon: 'anvil', c: '#ff9a3a' }, unique: { tag: 'Eşsiz', icon: 'gem', c: '#ffcf4a' },
-  terr: { tag: 'Bölge', icon: 'clan', c: '#6fd18a' }, ruler: { tag: 'Başbuğ', icon: 'crown', c: '#ffd76a' },
+  terr: { tag: 'Bölge', icon: 'clan', c: '#6fd18a' }, ruler: { tag: 'Kral', icon: 'crown', c: '#ffd76a' },
   event: { tag: 'Etkinlik', icon: 'timer', c: '#6ec8ff' }, bot: { tag: 'Diyar', icon: 'star', c: '#c9b8ff' },
 };
 const annKind = k => ANN_KIND[k] || ANN_KIND.bot;
@@ -252,7 +252,7 @@ function newsCards(d) {
 function feedCards(d) {
   if (!d) return loading;
   const list = [...(d.list || [])].sort((a, b) => b.at - a.at);
-  if (!list.length) return paEmpty('parsomen', 'Diyar sakin', 'Büyük basmalar, eşsiz eşyalar, bölge hâkimiyeti ve Başbuğ seçimleri burada görünür.');
+  if (!list.length) return paEmpty('parsomen', 'Diyar sakin', 'Büyük basmalar, eşsiz eşyalar, bölge hâkimiyeti ve Kral seçimleri burada görünür.');
   const card = a => { const K = annKind(a.k), col = a.f && FACTIONS[a.f] ? FACTIONS[a.f].color : null;
     return `<div class="pa-news pa-feed">${paMed('', K.icon)}<div class="pa-nwb"><h3><em class="pa-tag">${a.plus ? `+${a.plus} basma` : K.tag}</em>${col ? `<span class="pa-fc"><i class="ann2-f" style="--fc:${col}"></i>${esc(FACTIONS[a.f].name)}</span>` : ''}</h3><p>${esc(a.text)}</p><span class="pa-nm"><time>${ago(a.at)}</time></span></div></div>`; };
   return groupBy(list, a => dayLabel(a.at)).map(([k, xs]) => paGrp(k, xs.length, xs.map(card).join(''))).join('') + '<p class="mut pa-foot">Diyar akışı son sunucu duyurularını gösterir.</p>';
