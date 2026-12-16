@@ -888,7 +888,7 @@ function guide() {
     return withBtn(hubOr('.blabel[data-id="child"]', `Nessa güvende. <b>Bran</b>’a dokunup kardeşlerle konuşabilir veya yeteneklerini incelemeye geçebilirsin.`, 'Bran ve Nessa sana teşekkür ediyor.'), 'Devam');
   }
   if (step === 'skills') {
-    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Temel saldırının yanına <b>${LOADOUT_ACTIVES} aktif yetenek</b> koyabilirsin. Açılan pasifler hep etkindir.<br>İlk yeteneklerin ${temelSeviyeler()} seviyede açılır. ${SKILL_POINTS_FROM_LEVEL}. seviyeden sonra puanlarını yetenek ağaçlarına dağıt.`, btn: 'Devam', top: true };
+    if (title === 'Karakter' && vis(q1('.tabs [data-id="skill"].on'))) return { text: `Temel saldırının yanına <b>${LOADOUT_ACTIVES} aktif yetenek</b> koyabilirsin. Pasifler hep etkindir.<br>Yeteneklerin ${temelSeviyeler()} seviyelerde açılır. <b>${SKILL_POINTS_FROM_LEVEL}. seviyeden itibaren</b> puanlarını dağıtabilirsin.`, btn: 'Devam', top: true, loadout: true };
     if (title === 'Karakter') return { text: 'Üstteki <b>Yetenek</b> sekmesine dokun.', target: '.tabs [data-id="skill"]' };
     return hubOr('.k11h-nav-karakter, .s2-dock [data-a="party"], .dock [data-a="party"]', 'Yeteneklerini görmek için <b>Karakter</b>’i aç.', 'Yetenekler Karakter ekranındadır.');
   }
@@ -898,9 +898,10 @@ function guide() {
     if (title === 'Görevler') return vis(q1('#page [data-a="gift"]')) ? { text: 'Günlük ödülünü al.', target: '#page [data-a="gift"]' } : { text: 'Günlük sekmesine geç.', target: '.tabs [data-id="daily"]' };
     return hubOr('.k11h-nav-gorev, .s2-dock [data-a="quests"], .dock [data-a="quests"]', '<b>Görevler</b>’i aç: bugünün ödülü seni bekliyor.', 'Görevler’i aç ve günlük ödülünü al.');
   }
+  if (title === 'Sohbet' && vis(q1(CLOSE_WIN))) return { text: 'Her sekme ayrı bir sohbet kanalıdır. Öğreticiyi bitirmek için önce <b>×</b> ile sohbeti kapat.', target: CLOSE_WIN };
   const mini = q1('#chatbar')?.classList.contains('mini');
   const chatTip = mini ? '<b>+</b> düğmesiyle sohbet şeridini genişletebilirsin.' :
-    'Mesajlara dokunarak <b>sohbeti</b> açabilirsin. Üstteki sekmelerden kanal seçebilirsin.';
+    'Mesajlara dokunarak <b>sohbeti</b> açabilirsin. Hazırsan <b>Bitir</b> düğmesine dokun.';
   const chatTarget = mini ? '#chatbar [data-a="chatMini"]' : '#chatbar [data-a="cbFull"]';
   return withBtn(hubOr(chatTarget, chatTip, '<b>Menü</b> üzerinden sohbete ve özel mesajlarına ulaşabilirsin.'), 'Bitir');
 }
@@ -998,7 +999,7 @@ function tutTick() {
     TU.sig = sig; TU.el = null; TU.scrolled = false;
     const n = ormanOn() ? NARR.ocak : NARR[S.faction] || NARR.sancak, bub = layer.querySelector('.tbub'), total = TUT_STEPS.length, step = S.tut.s + 1; // P26 K4: ormanda rehber Şaman Yashka
     bub.style.removeProperty('max-width');
-    bub.className = `tbub ${g.strip ? 'strip' : ''} ${g.strip === 'battle' ? 'grove-tip' : ''}`;
+    bub.className = `tbub ${g.loadout ? 'show-loadout' : ''} ${g.strip ? 'strip' : ''} ${g.strip === 'battle' ? 'grove-tip' : ''}`;
     bub.innerHTML = `<div class="tpor">${n.name[0]}</div><div class="tbody"><div class="thead"><b class="tname">${n.name}</b><span class="tprog"><small>Adım ${step}/${total}</small></span></div>${guideProgress(step, total)}<div class="tline"><p class="ttxt" role="status" aria-atomic="true">${g.text}</p></div>${g.btn ? `<div class="tb"><button class="tgo" data-t="next"><span>${g.btn}</span><i aria-hidden="true">›</i></button></div>` : ''}</div>`;
     anlaticiYuzu(bub.querySelector('.tpor'), n);
     bub.classList.remove('tin-anim'); void bub.offsetWidth; bub.classList.add('tin-anim');

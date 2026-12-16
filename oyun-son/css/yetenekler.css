@@ -165,6 +165,8 @@
 @container armoury (width < 810px) or (height < 490px) {
  #page .talents {grid-template-columns:minmax(0,1fr) max(165px,30%);gap:3px}
  .talent-bar .talent-load {order:1}
+ /* Ders sırasında altı yuvayı kaydırmadan göster. */
+ #game:has(> #tut:not([hidden]) .show-loadout) #page .talent-bar .talent-load {order:0}
  .talent-focus {display:flex;gap:.45em;align-items:center;text-align:left}
  .talent-focus .talent-icon {flex:none;margin:0}
  .talent-focus b {font-size:1.08em}
