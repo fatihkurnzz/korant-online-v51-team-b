@@ -694,8 +694,9 @@
  html.r4-kit #game #modal>.box.realm-info:has(>.diyar) {
   background:linear-gradient(115deg,#160d0680,#070606a3),var(--r-nb4_deri) center/245px!important;
   background-blend-mode:normal!important;box-shadow:var(--ko-rim),var(--ko-outline)!important;
-  width:min(91%,clamp(540px,calc(.82 * var(--lw)),1460px))!important;
-  height:min(90%,clamp(320px,calc(.83 * var(--lh)),940px))!important
+  width:min(91%,clamp(540px,calc(.82 * var(--lw)),calc(1.38 * var(--lh) + 164px)))!important;
+  font-size:clamp(12px,min(calc(.014 * var(--lw)),calc(.026 * var(--lh))),36px)!important;
+  height:min(90%,max(320px,min(calc(.83 * var(--lh)),calc(20em + 106px))))!important
  }
  html.r4-kit #game #modal .realm-info .diyar-title {
   background:linear-gradient(90deg,#1009037a,#0b070654),var(--a-tas),var(--a-derin)!important;
