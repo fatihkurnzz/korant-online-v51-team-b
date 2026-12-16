@@ -878,3 +878,46 @@
  html.r4-astra #game #win .kl-command .p25c-bar span {font-size:max(11px,.82em)!important;line-height:1.2!important}
  html.r4-astra #game #win .clan-desk .kl-roster .kl-rk {font-size:max(11px,.92em)!important}
 }
+
+@layer korant {
+ html.r4-astra #game #win .clan-desk:is([data-current=av],[data-current=sancak],[data-current=dukkan],[data-current=gorev],[data-current=hisar]),
+ html.r4-astra #game #modal>.box:is(.diyar-member,.diyar-notice) {
+  --clan-binding:var(--r-nb4_deri) center/350px #21150e;
+  --clan-rim:1px solid #ae8653;
+  --clan-gilt:#ffdfa1
+ }
+ html.r4-astra #game #win .clan-desk .clan-pane[data-view=av] {
+  background:var(--clan-binding)!important;font:500 clamp(12px,2.25vmin,22px)/1.22 "Source Serif 4",Georgia,serif!important
+ }
+ html.r4-astra #game #win .clan-desk .clan-pane[data-view=av] .p25c-boss {
+  background:var(--guild-row)!important;padding:.6em .9em!important
+ }
+ html.r4-astra #game #win .clan-pane[data-view=av] .p25c-bh {font-size:max(12px,1em);color:var(--clan-gilt)}
+ html.r4-astra #game #win .clan-pane[data-view=av] .p25c-ch.open {
+  background:linear-gradient(90deg,#1b5c3d8a,#13241936),var(--guild-row)!important
+ }
+ html.r4-astra #game #win .clan-pane[data-view=av] .p25c-ch.next {
+  background:linear-gradient(90deg,#ac732936,transparent),var(--guild-row)!important
+ }
+ html.r4-astra #game #win .clan-desk :is(.kl-atelier,.p25c-prev,.kl-shop .card,.siege-view .hs-detail) {
+  background:radial-gradient(ellipse at 50% 22%,#b77a2833,transparent 68%),var(--clan-binding)!important;
+  box-shadow:inset 0 0 1.5em #110602a8!important
+ }
+ html.r4-astra #game #win .clan-desk .kl-shop .card b {color:var(--clan-gilt)!important}
+ html.r4-astra #game #win .clan-desk .p25c-prev>small {font-size:max(11px,.93em)!important;line-height:1.22}
+ html.r4-astra #game #win .clan-desk .kl-atelier .p25c-box {background:var(--clan-binding)!important}
+ html.r4-astra #game #modal>.box.diyar-dialog:is(.diyar-member,.diyar-notice)>h2 {
+  text-align:left!important;justify-content:flex-start!important;padding-inline:1em 48px!important
+ }
+ html.r4-astra #game #modal>.box .kl-management section,
+ html.r4-astra #game #modal>.box .kl-notes label {
+  background:var(--clan-binding)!important;border:var(--clan-rim)!important;
+  color:#f6e6c7;box-shadow:inset 0 0 1.2em #10060099
+ }
+ html.r4-astra #game #modal>.box .kl-management h3 {color:var(--clan-gilt);padding-bottom:.28em;border-bottom:1px solid #96754c88}
+ html.r4-astra #game #modal>.box .kl-notes :is(input,textarea) {
+  background:#19120e!important;color:#fff2d6!important;border:1px solid #be935c!important;
+  box-shadow:inset 0 2px 5px #0008!important;caret-color:#ffdb78
+ }
+ html.r4-astra #game #modal>.box .kl-notes :is(input,textarea)::placeholder {color:#cbbba2;opacity:1}
+}
