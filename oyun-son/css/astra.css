@@ -1779,7 +1779,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   --ko-button:var(--r-buton_parcala_v9_9slice)
  }
  html.r4-astra #game #modal>.box:not(.dlgbox,.bres,.route-select)>h2:first-of-type {
-  background:var(--ko-separator)!important;
+  background:var(--ko-top)!important;box-shadow:var(--ko-rim)!important;
   font-size:clamp(15px,1.85vw,30px)!important;line-height:1.16!important
  }
  html.r4-astra #game :is(#win,#modal) :is(.mbtns,.chin,.message-tools,nav.tabs)>button:enabled:active {

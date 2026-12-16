@@ -11,7 +11,7 @@
  html #game #modal>.ledger :is(button,h2,h3)::after {display:none!important;content:none!important}
  html #game #modal>.box.ledger {
   --ledger-panel:#11131e var(--r-tooltip_cerceve_v10_9slice,none) center/180% 205% no-repeat;
-  --ledger-cell:#191c2a var(--r-liste_satiri_v10_9slice,none) center/166% 250% no-repeat;
+  --ledger-cell:linear-gradient(150deg,var(--light),#0b090d55 92%),var(--r-nb4_deri,none) center/205px,var(--shade);
   --gold:#fada90;--edge:#b89655;--face:#1c202e;--shade:#141723;--light:#9abfff1a;
   --sigil:var(--v16-arma-sancak);--serif:"Source Serif 4",Georgia,serif;
   --bar:max(46px,7.4cqh);--help:max(11px,.89cqw);--txt:max(12px,1.02cqw);--label:max(13px,1.21cqw);
@@ -61,7 +61,7 @@
  html #game #modal>.ledger aside {
   display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;min-height:0;min-width:0;
   padding:.85cqh .7cqw 3.6cqh;height:87%;box-sizing:border-box;
-  background:radial-gradient(ellipse at center 45%,var(--light),transparent 60%),var(--ledger-cell);
+  background:radial-gradient(ellipse at center 45%,var(--light),transparent 60%),var(--r-liste_satiri_v10_9slice,none) center/166% 250% no-repeat,var(--shade);
   border:var(--line) solid var(--edge);border-radius:var(--curve);box-shadow:var(--rim)
  }
  html #game #modal>.ledger .ledger-stage {container:portrait / size;position:relative;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;min-height:0;min-width:0}
@@ -96,9 +96,11 @@
   padding:.3em;font-size:var(--txt);font-weight:600;overflow-wrap:anywhere;text-align:center
  }
  html #game #modal>.ledger .ledger-kit .ico {width:max(27px,min(3.3cqw,6.8cqh))!important;height:auto!important;aspect-ratio:1;flex:none}
- html #game #modal>.ledger .ledger-kit .ico.empty {filter:grayscale(.72);opacity:.5}
+ html #game #modal>.ledger .ledger-kit .ico.empty {filter:brightness(1.32) drop-shadow(0 1px 1px #000);opacity:.85}
  html #game #modal>.ledger .ledger-kit button span b {color:var(--gold);white-space:nowrap}
- html #game #modal>.ledger .ledger-kit>div {color:#ccc3b6}
+ html #game #modal>.ledger .ledger-kit>div {color:#e0d3bb;border-color:#897049}
+ html #game #modal>.ledger .ledger-kit .socket-art {width:90%!important;height:90%!important;object-fit:contain}
+ html #game #modal>.ledger .ledger-stats>div strong {letter-spacing:.02em;text-shadow:0 1px 3px #000}
  html #game #modal>.ledger .ledger-kit .ico.it em {display:none!important}
  html #game #modal>.ledger .ledger-flow>h3 {margin:4.33cqh 0 1.6cqh!important}
  html #game #modal>.ledger .ledger-stats {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7cqw}
@@ -120,7 +122,6 @@
  html #game #modal>.ledger footer button:nth-child(2) {background:linear-gradient(#1b31557a,#13192b7a),#191e2e var(--r-buton_birincil_v9_9slice,none) center/127% 195% no-repeat!important;border-color:#9abeff!important}
  @container passport (min-height:696px) and (min-width:1001px) {
   html #game #modal>.ledger .ledger-kit {margin-right:1cqw}
-  html #game #modal>.ledger .ledger-kit .ico.empty {display:none!important}
   html #game #modal>.ledger .ledger-stats small {font-size:max(13px,.98cqw)}
   html #game #modal>.ledger .ledger-info {font-size:max(13px,.96cqw)}
  }
