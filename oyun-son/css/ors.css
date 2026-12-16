@@ -15,7 +15,7 @@
   width:min(88cqw,168cqh)!important;height:86cqh!important;max-width:none!important;max-height:none!important;
   transform:none!important;translate:none!important;zoom:1!important;margin:2.4cqh 0 0!important;padding:0 1.75cqw 1.7cqh!important;
   border:3px ridge var(--brass)!important;border-radius:5px!important;box-shadow:var(--cut),0 6px 18px #000b!important;
-  background:linear-gradient(#2c201595,#15100ee0),var(--a-ui_halk_panel_center_tile_512) center/450px,var(--iron)!important;
+  background:var(--ko-dialog)!important;
   overflow:visible!important;font:500 var(--type)/1.22 "K11 Sans",sans-serif!important
  }
  html body #game #win:has(.smith)>.frame::before,html body #game #win:has(.smith)>.frame::after,
@@ -54,7 +54,7 @@
  html body #game #win:has(.smith) #anv::before,html body #game #win:has(.smith) #anv::after {content:none!important}
  #game #win #page .smith {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.4cqw;height:100%;min-height:0}
  html body #game #win #page .smith :is(.ors-l,.smith-bag) {
-  box-shadow:var(--cut)!important;background:linear-gradient(#190f0766,#0e09099e),var(--a-ui_halk_panel_center_tile_512) center/360px,var(--iron)!important;border:2px ridge var(--brass)!important;
+  box-shadow:var(--cut)!important;background:var(--a-ui_halk_panel_center_tile_512) center/360px,var(--iron)!important;border:2px ridge var(--brass)!important;
   border-radius:5px;min-height:0;min-width:0;overflow:hidden
  }
  .smith-bag {display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:.35em}
@@ -81,7 +81,7 @@
  html body #game #win #page .smith .ico em {font-size:var(--type)!important;inset:0 0 auto auto!important}
  .smith-hearth {
   grid-area:1/1;position:relative;display:grid;min-height:0;grid-template: minmax(0,1fr) max(44px,11cqh) / 28% 44% 28%;place-items:center;
-  background:radial-gradient(ellipse,#ff913a22,transparent 50%,#100a06ab),linear-gradient(transparent 48%,#180e06e8),url(../interiors/yemin-pazari/ors/bg.webp) center/cover no-repeat;
+  background:linear-gradient(transparent 72%,#180e0655),url(../interiors/yemin-pazari/ors/bg.webp) center/cover no-repeat;
   border-bottom:1px solid var(--brass);isolation:isolate
  }
  .smith-target,.smith-stone {position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;align-content:center}
@@ -111,7 +111,7 @@
   position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
   flex-direction:column!important;grid-column:1!important;grid-row:2!important;width:94%!important;height:100%!important;
   min-width:44px!important;min-height:44px!important;max-height:none!important;max-width:none!important;
-  background:linear-gradient(#241b13ab,#0c0907)!important;border:1px ridge var(--brass)!important;border-radius:5px!important;
+  background:var(--ko-dialog)!important;border:1px ridge var(--brass)!important;border-radius:5px!important;
   box-shadow:inset 0 0 8px #000!important;font:inherit!important;padding:0!important;margin:0!important;
   white-space:normal!important;color:var(--light)!important;transform:none!important;gap:1px!important
  }
@@ -121,15 +121,16 @@
  html body #game #win #anv .smith-hearth .boost .ri {width:max(20px,6cqh)!important;height:max(20px,6cqh)!important}
  html body #game #win #anv .smith-hearth .boost small {position:absolute!important;inset:2px 4px auto auto!important;color:#ffdc9a!important;font:inherit!important}
  html body #game #win #page .smith #anv .ors-line {
-  grid-column:2;grid-row:2;display:grid!important;align-content:center;justify-items:center;gap:2px!important;overflow:auto!important
+  grid-column:2;grid-row:2;display:grid!important;align-content:center;justify-items:center;gap:2px!important;overflow:auto!important;
+  width:96%!important;height:100%!important;background:var(--ko-dialog)!important;border:1px solid var(--brass)!important;border-radius:4px
  }
  .smith .ors-line b {font:700 max(15px,2.23cqw)/1 "Source Serif 4",serif;color:#ffce70}
- .smith-notes {grid-area:2/1;display:grid;justify-items:center;align-content:start;padding:.55em;gap:.4em;background:linear-gradient(#21160da1,#131112db),var(--a-ui_halk_panel_center_tile_512) center/360px;max-height:33cqh;overflow:auto;min-height:0}
+ .smith-notes {grid-area:2/1;display:grid;justify-items:center;align-content:start;padding:.55em;gap:.4em;background:var(--ko-dialog);max-height:33cqh;overflow:auto;min-height:0}
  .smith-gains,.smith-odds,html body #game #win #page .smith #anv .ors-cost {display:flex!important;align-items:center!important;justify-content:center!important;gap:1em!important}
  .smith-gains b {color:#8ce9ee}
  .smith-odds {
   width:76%;padding:.25em 0;border:2px ridge var(--brass);border-radius:1em;font-weight:700;text-shadow:0 1px 2px black;
-  background:linear-gradient(#f2e69744,transparent 65%),linear-gradient(90deg,#334725,#8d9e39 var(--odds),#1a100e var(--odds))
+  background:var(--a-bar_fill_xp_pure_480x26) left center/var(--odds) 100% no-repeat,#15121b
  }
  html body #game #win #page .smith #anv .arisk {color:#ffcd9e!important}
  html body #game #win #page .smith #anv .ares {color:#ffeb8f!important}
@@ -217,4 +218,36 @@
  #game #modal .odds .od.drop {background:linear-gradient(#5c2e19,#2c1006)!important;--g:#c78359}
  #game #modal .odds .od :is(b,small,em) {font:500 max(11px,1em)/1.19 "K11 Sans",sans-serif!important;color:inherit!important;opacity:1!important}
  #game #modal .odds .od b {font-weight:700!important;font-size:1.2em!important}
+}
+
+@layer korant {
+ #game #win :is(.smith,.ore-board) {
+  --craft-main:url(../img/ortak/E-A01.png);
+  --craft-alt:url(../img/ortak/E-A03.png);
+  --craft-down:url(../img/ortak/E-A02.png);
+  --craft-pressed:url(../img/ortak/E-A04.png);
+  --craft-off:url(../img/ortak/E-A05.png)
+ }
+ html[data-faction=ocak] #game #win :is(.smith,.ore-board) {
+  --craft-main:url(../img/ortak/K-A01.png);
+  --craft-alt:url(../img/ortak/K-A03.png);
+  --craft-down:url(../img/ortak/K-A02.png);
+  --craft-pressed:url(../img/ortak/K-A04.png);
+  --craft-off:url(../img/ortak/K-A05.png)
+ }
+ html #game #win #page :is(.smith .ors-btns,.ore-board) button.btn,
+ html #game #win #page .ore-board button {
+  background:none!important;box-shadow:none!important;border-color:transparent!important;
+  border-image:var(--craft-alt) 32 100 fill / 17% min(18px,13%) stretch!important;
+  filter:none!important;text-shadow:0 1px 2px #000!important
+ }
+ html #game #win #page :is(.smith .ors-btns,.ore-board) button:is([data-a=upgrade],[data-a=mineCollect]):enabled {
+  border-image-source:var(--craft-main)!important
+ }
+ html #game #win #page :is(.smith .ors-btns,.ore-board) button:enabled:active {
+  --craft-main:var(--craft-down);--craft-alt:var(--craft-pressed)
+ }
+ html #game #win #page :is(.smith .ors-btns,.ore-board) button:disabled {
+  --craft-alt:var(--craft-off);opacity:.86!important
+ }
 }

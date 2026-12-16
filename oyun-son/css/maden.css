@@ -10,7 +10,7 @@
  #game #win.full[data-scr=maden]:has(.ore-board):not(.icm-kapali)>.frame:has(#page) {
   align-self:end!important;height:var(--pit-h)!important;
   grid-template-rows:var(--pit-head) minmax(0,1fr)!important;
-  background:linear-gradient(110deg,#211910,#15141a 60%,#241b16)!important;border-top:2px ridge #967240!important
+  background:var(--ko-dialog)!important;border-top:2px ridge #967240!important
  }
  #game #win.full[data-scr=maden]:has(.ore-board):not(.icm-kapali) .wbody {
   grid-template-rows:minmax(0,1fr)!important
@@ -50,7 +50,7 @@
  #game #win.full[data-scr=maden] .ore-board {
   padding:var(--pad) 4%;display:grid;grid-template:minmax(0,1.12fr) auto minmax(0,1fr)/minmax(0,1fr);
   gap:var(--pad);color:#f4e5c9;font:500 var(--letter)/1.12 "K11 Sans",Arial,sans-serif;
-  background:linear-gradient(115deg,#090c11cc,#201e21b0),var(--a-ui_halk_panel_center_tile_512,none) center/240px
+  background:var(--ko-dialog)
  }
  #game .ore-work,#game .ore-deals {display:grid;gap:var(--pad);grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr))}
  #game .ore-deals {grid-template-columns:1.35fr 1fr 1fr}
@@ -59,7 +59,7 @@
   position:relative;display:flex;align-items:center;justify-content:space-evenly;gap:var(--pad);
   padding:var(--pad);border:1px solid #aa8754;border-radius:.36em;min-height:0;min-width:0;
   box-shadow:inset 0 0 0 2px #0d0c10,inset 0 0 0 3px #a6885233;
-  background:linear-gradient(115deg,color-mix(in srgb,var(--pit-ink) 60%,transparent),#100c0b94),var(--a-ui_halk_panel_center_tile_512,none) center/280px,var(--pit-ink)
+  background:var(--a-ui_halk_panel_center_tile_512) center/280px,var(--pit-ink)
  }
  #game .ore-work section>div,#game .ore-deal>div:not(.ore-count) {
   display:grid;gap:.3em;flex:1;min-width:0;text-align:center
