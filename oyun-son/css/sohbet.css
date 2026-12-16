@@ -147,3 +147,48 @@
  [data-e="🙂"] {--ifade:var(--r-nb5_tebessum)}
  [data-e="😊"] {--ifade:var(--r-nb5_sicak_gulus)}
 }
+
+/* Yazarken son iletileri klavyeye bitiştir. Sistem klavyesinde gerçek giriş
+   alanı kalır, döndürülmüş telefonda klavyenin yazı satırı onun yerini alır. */
+@layer korant {
+ html.vkb {--chat-bottom:var(--vkb);--chat-top:0px}
+ html.kb:not(.vkb) {--chat-bottom:var(--kb);--chat-top:var(--vvt,0px)}
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef)) {
+  --reading:calc(var(--lh) - var(--chat-bottom) - var(--chat-top));
+  --txt:clamp(13px,1.6cqw,20px);
+  --help:clamp(11px,1.25cqw,17px)
+ }
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef))>.frame {
+  inset:auto max(2%,var(--sar,0px)) var(--chat-bottom) max(2%,var(--sal,0px))!important;
+  height:min(94%,calc(var(--reading) - 4px))!important;min-height:0!important;
+  display:block!important;padding:4px!important;overflow:hidden!important;
+  animation:none!important;transform:none!important;border-bottom:0!important
+ }
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef)) :is(.frame>header,.wbody>.tabs,#chpin,.channel-book>.sub) {display:none!important}
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef)) :is(.wbody,#page,.channel-book) {width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;gap:2px!important}
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef)) :is(.wbody,#page) {display:block!important}
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef)) #chlist {flex:1 1 0!important;min-height:0!important;margin:0!important;height:auto!important;padding:3px 7px!important;overflow-y:auto!important}
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef)) #chlist>:is(.mut,.hint):only-child::before {display:none!important}
+ html:is(.kb,.vkb) #game #win[data-scr=sohbet]:has(#chtext:is(:focus,.vk-hedef)) .chin {flex:none!important}
+ html.vkb #game #win[data-scr=sohbet] .channel-book .chin:has(#chtext.vk-hedef) {display:none!important}
+ html:is(.kb,.vkb).k11 #game #chatbar:not([hidden]):has(#cbtext:is(:focus,.vk-hedef)) {
+  inset:auto auto var(--chat-bottom) max(2%,var(--sal,0px))!important;
+  width:min(96%,780px)!important;height:min(calc(var(--lh) - var(--chat-top) - var(--chat-bottom) - 4px),var(--chat-lines,134px))!important;
+  background:linear-gradient(#0e0906a6,#0b0704cc),var(--a-tas),#161211!important;
+  border:1px solid #ae8752!important;z-index:2147481999!important;
+ }
+ html:is(.kb,.vkb).k11 #game #chatbar:not([hidden]):has(#cbtext:is(:focus,.vk-hedef)) :is(.cb-tabs,.cb-min) {display:none!important}
+ html:is(.kb,.vkb).k11 #game #chatbar:not([hidden]):has(#cbtext:is(:focus,.vk-hedef)) .cb-msgs {
+   inset:3px 6px var(--chat-input,46px)!important;width:auto!important;height:auto!important;
+   padding:0 4px!important;justify-content:flex-end!important;gap:2px!important;
+   font:500 clamp(13px,1.45vw,18px)/1.25 "K11 Sans",Arial,sans-serif!important
+  }
+ html:is(.kb,.vkb).k11 #game #chatbar:not([hidden]):has(#cbtext:is(:focus,.vk-hedef)) .cb-msgs>.cl {font:inherit!important;line-height:1.25!important;flex-shrink:0!important}
+ html:is(.kb,.vkb).k11 #game #chatbar:not([hidden]):has(#cbtext:is(:focus,.vk-hedef)) .cb-msgs>.cl:nth-last-child(n+4) {display:none!important}
+ html:is(.kb,.vkb).k11 #game #chatbar:not([hidden]):has(#cbtext:is(:focus,.vk-hedef)) .cb-in {display:flex!important;inset:auto 0 0!important}
+ html:is(.kb,.vkb).k11 #game #chatbar:not([hidden]):has(#cbtext:is(:focus,.vk-hedef)) #cbtext {font:500 16px/1.2 "K11 Sans",Arial,sans-serif!important}
+ html.vkb.k11 #game #chatbar:has(#cbtext.vk-hedef) {
+  --chat-input:4px;--chat-lines:76px;
+ }
+ html.vkb.k11 #game #chatbar:has(#cbtext.vk-hedef) .cb-in:has(#cbtext.vk-hedef) {display:none!important}
+}

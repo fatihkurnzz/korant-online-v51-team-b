@@ -38,6 +38,10 @@ function ciktilariYaz(dosyalar) {
   const geciciler = [];
   try {
     for (const [hedef, b] of dosyalar) {
+      // Aynı içeriği yeniden yazmak özellikle grafik paketlerinde gereksiz geçici alan tüketir.
+      const onceki = fs.lstatSync(hedef, { throwIfNoEntry: false });
+      if (onceki?.isFile() && onceki.size === Buffer.byteLength(b) &&
+          fs.readFileSync(hedef).equals(Buffer.isBuffer(b) ? b : Buffer.from(b))) continue;
       fs.mkdirSync(path.dirname(hedef), { recursive: true });
       const gec = path.join(path.dirname(hedef), `.${path.basename(hedef)}.tmp-${process.pid}-${geciciler.length}`);
       const fd = fs.openSync(gec, 'wx'); geciciler.push([gec, hedef]);

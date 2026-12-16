@@ -211,7 +211,15 @@ async function pull() {
   CH.msgs = r.msgs;
   if (tab === 'g' && 'ann' in r) hooks.annPin(r.ann);
   if (tab === 'f') { const was = JSON.stringify(CH.pin); CH.pin = r.pin ?? null; const el = $('#chpin'); if (el && was !== JSON.stringify(CH.pin)) el.innerHTML = pinHtml(); }
-  if (changed) paint(true);
+  if (changed) {
+    paint(true);
+    // Defter kapanınca şerit ilk yenilemeyi beklemeden son iletileri gösterir.
+    // Özel kanalda şerit tek konuşmayı değil, alıcı listesini gösterir.
+    if (cur() === CH.cfg && tab === barTab && tab !== 'p' && !bar.hidden) {
+      barKey = '';
+      channelBox.innerHTML = r.msgs.slice(-5).map(cl).join('') || '<div class="mut">Henüz mesaj yok. İlk sen yaz.</div>';
+    }
+  }
 }
 function paint(stick) {
   const el = $('#chlist'); if (!el || cur() !== CH.cfg) return;
@@ -226,6 +234,13 @@ function fitRows(el = $('#chlist'), resizing = false) {
   // Yön değişiminden önce son mesajı gören oyuncuyu son satırda tut.
   const atEnd = resizing ? el.dataset.bottom !== '0' : el.scrollHeight - el.scrollTop - el.clientHeight < 40;
   if (!el.dataset.bottom) {
+    // Klavye yüksekliği değiştiğinde liste yeniden boyutlanır. Geçmişe bakan oyuncuyu aşağı çekme.
+    if (typeof ResizeObserver !== 'undefined') {
+      const chatSize = new ResizeObserver(() => {
+        if (el.isConnected && el.dataset.bottom === '1') el.scrollTop = el.scrollHeight;
+      });
+      chatSize.observe(el);
+    }
     el.dataset.bottom = atEnd ? '1' : '0';
     el.addEventListener('scroll', () => {
       el.dataset.bottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40 ? '1' : '0';
