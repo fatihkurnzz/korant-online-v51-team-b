@@ -120,7 +120,7 @@ ACT.pathBack = () => { YV.change = null; redraw(); };
 // Seçim / değişiklik onayı: bedel ve sonraki değişikliğin bedeli aynı işlevden (pathFee) gösterilir
 ACT.pathPick = d => {
   const hid = mainId(S), h = S.heroes[hid], P = PATHS[d.k], mine = pathOf(h);
-  if (!P || P.cls !== clsOf(S, hid)) return;
+  if (!P || P.cls !== clsOf(S, hid) || mine === d.k || S.lvl < PATH.level) return;
   const fee = mine ? pathFee(S.lvl, h) : 0, next = pathFee(S.lvl, { pn: (h.pn || 0) + 1 }), poor = S.akce < fee;
   const name = esc(h.name || CLASSES[P.cls].name);
   showModal(`<h2>${mine ? 'Yol değiştir' : 'Yol seç'}</h2><div class="in ypick">
@@ -129,7 +129,7 @@ ACT.pathPick = d => {
     <div class="kv ykv"><div><small>Bedel</small>${fee > 0 ? `${ri('akce')}${fmt(fee)} akçe` : 'Bedelsiz'}</div><div><small>Akçen</small>${ri('akce')}${fmt(S.akce)}</div><div><small>Sonraki değişiklik</small>${next > 0 ? `${fmt(next)} akçe` : 'Bedelsiz'}</div></div>
     <p class="mut">${mine ? `${PATHS[mine].name} yetenekleri düzenden çıkar ve kapanır, ${PATHS[mine].name} ağacına verdiğin puanlar geri döner; ${P.name} yeteneklerinden seviyesi gelenler açılır.` : 'Yolun yetenekleri seviyeyle açılır.'} Ortak ağacın, nitelik puanların ve eşyaların aynen kalır.</p>
     ${poor ? '<p class="bad">Yeterli akçen yok.</p>' : ''}
-    </div><div class="mbtns"><button class="btn green" data-a="pathGo" data-k="${d.k}" ${poor ? 'disabled' : ''}>${mine ? `Yolu değiştir (${feeText(fee)})` : 'Yolu seç'}</button><button class="btn" data-a="closeModal">Vazgeç</button></div>`, 'ybox diyar-dialog diyar-path');
+    </div><div class="mbtns"><button class="btn green" data-a="pathGo" data-k="${d.k}" ${poor ? 'disabled' : ''}>${mine ? `Yolu değiştir (${feeText(fee)})` : 'Yolu seç'}</button><button class="btn" ${d.guide ? `data-a="pathGuide" data-k="${d.k}"` : 'data-a="closeModal"'}>Vazgeç</button></div>`, 'ybox diyar-dialog diyar-path');
 };
 ACT.pathGo = async d => {
   const hid = mainId(S);
@@ -149,19 +149,21 @@ function guideDetail(k) {
   const note = !own ? CLASSES[path.cls].name + ' önizlemesi' : mine === k ? 'Etkin yol'
     : S.lvl < PATH.level ? 'Seviye ' + PATH.level + ' gerekli' : '';
   const action = note ? '<button class="btn" data-a="closeModal">Geri</button>'
-    : `<button class="btn green" data-a="pathPick" data-k="${k}">${mine ? 'Yol değiştir' : 'Yolu seç'}</button>`;
+    : `<button class="btn green" data-a="pathPick" data-guide="1" data-k="${k}">${mine ? 'Yol değiştir' : 'Yolu seç'}</button>`;
   return `<div aria-live="polite"><b>${esc(note || (mine ? feeText(pathFee(S.lvl, hero)) : 'İlk seçim bedelsiz'))}</b> · ${esc(path.desc)}</div>${action}`;
 }
-ACT.pathGuide = () => {
+ACT.pathGuide = (d = {}) => {
   const hid = mainId(S), cls = clsOf(S, hid);
-  const selected = pathOf(S.heroes[hid]) || pathsOf(cls)[0];
+  const active = pathOf(S.heroes[hid]);
+  const selected = Object.hasOwn(PATHS, d.k) ? d.k : active || pathsOf(cls)[0];
   const rows = Object.keys(CLASSES).map(id => `<section class="guide-row">
     <b>${esc(CLASSES[id].name)}</b>${pathsOf(id).map(k =>
-      `<button data-a="guidePath" data-k="${k}" aria-pressed="${k === selected}">${yrozet(k)}
-        <span>${esc(PATHS[k].name)}<small>${esc(PATHS[k].role)}</small></span></button>`).join('')}
+      `<button data-a="guidePath" data-k="${k}" aria-current="${k === active}" aria-pressed="${k === selected}">${yrozet(k)}
+        <span>${esc(PATHS[k].name)}<small>${k === active ? 'Etkin · ' : ''}${esc(PATHS[k].role)}</small></span></button>`).join('')}
   </section>`).join('');
   showModal(`<h2>Uzmanlık yolları</h2><div class="in">${rows}</div>
     <div class="mbtns guide-action">${guideDetail(selected)}</div>`, 'diyar-dialog diyar-path path-guide');
+  if (d.k) document.querySelector('.path-guide [aria-pressed="true"]')?.focus({ preventScroll: true });
 };
 ACT.guidePath = (d, button) => {
   const guide = button?.closest('.path-guide');

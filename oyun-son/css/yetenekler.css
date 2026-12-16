@@ -319,3 +319,17 @@
   #game #modal .guide-row+.guide-row {margin-top:1px}
  }
 }
+
+@layer korant {
+ html #game #modal .path-guide .guide-row button {
+  padding-inline:clamp(7px,1.9vmin,22px)!important;gap:.6em!important;
+  font:600 clamp(12px,3.1vmin,24px)/1.1 "Source Serif 4",Georgia,serif!important;
+  text-align:left!important;text-decoration:none!important
+ }
+ html #game #modal .path-guide .guide-row button small {
+  color:#d6c7ab;font:500 max(11px,.88em)/1.1 "K11 Sans",Arial,sans-serif;
+  text-decoration:none!important
+ }
+ html #game #modal .path-guide .guide-row button[aria-current=true] small {color:#bce6a3}
+ html #game #modal .path-guide .guide-row button[aria-pressed=true] small {color:#ffedcc}
+}
