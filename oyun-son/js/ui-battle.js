@@ -3,7 +3,8 @@ import { heroBust, rivalKey, zaferYukle } from './astra.js';
 // Kapı (bölgeler, zindanlar, etkinlikler, meydan), savaş öncesi "VS" ekranı, savaşı başlatma ve sonuç.
 import { p24Img, p24ImgSync } from './ui-kaplama.js';
 import { A as A11Y } from './a11y.js';
-import { capitalOf, CLAN } from '../shared/content.js';
+import { farmRuns } from '../shared/modes.js';
+import { capitalOf, CLAN, dayKey } from '../shared/content.js';
 import { S, act } from './api.js';
 import { ACT, hud, esc, fmt, energyNow, xpGain, pctTxt, pct, stars, toast, run, showModal, closeModal, confirmBox, openWin, redraw, closeWin, reload, cur, mobImg, heroImg, unitImg, DEF_W, lootBox, locked, lockNote, loading, ico, itemLine, myPerks, med, hooks, dropIco, dropLabel, resTile, lootKind, dropText } from './ui-core.js';
 import { runBattle, otoPref, savasOnYukle, savasHazirla } from './combat.js';
@@ -277,6 +278,7 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
   const rival = c.args?.mode === 'arena' ? S.arena.opp[c.args.opp] : null;
   const art = !c.details && rival && duelFigure(...rivalKey(rival, foe), false);
   const rescue = c.args?.mode === 'worm' && S.tut && !S.tut.end && TUT_STEPS[S.tut.s] === 'worm';
+  const capped = c.args?.stage && S.daily?.day === dayKey(now()) && farmRuns(S) >= ENERGY.dailyBattleCap;
   const side = (who,art,name,meta,u,score) => `<article class="duel-card ${who}" aria-label="${who === 'player' ? 'Karakterin' : 'Rakip'}">
     <div class="duel-art">${art}</div>
     <div class="duel-id"><b class="duel-name">${name}</b><span class="duel-meta">${meta}</span></div>
@@ -304,15 +306,15 @@ function stageBriefing({c,left,me,pw,foe,fpw,hv,can,gnm,meName,meSub,foeName,foe
       <div class="duel-mid"><b translate="no">VS</b>
         ${rescue ? '<span class="duel-task">Nessa’yı kurtar</span>' : ''}
         ${rescue ? `<small>${c.auto ? 'Otomatik' : 'Elle savaş'}</small>` : `<button data-a="vsAuto" aria-label="Otomatik savaş" aria-pressed="${c.auto}">Oto${c.auto ? ' ✓' : ''}</button>`}
-        ${c.sweep ? '<button data-a="sweep" data-n="5" aria-label="Seri savaş ×5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">Seri ×10</button>' : ''}
+        ${c.sweep && !capped ? '<button data-a="sweep" data-n="5" aria-label="Seri savaş ×5">Seri ×5</button><button data-a="sweep" data-n="10" aria-label="Seri savaş ×10">Seri ×10</button>' : ''}
       </div>
       ${side('enemy',art || vsArt(foe),rival ? esc(rival.name) : foeName,
         rival ? `${foeSub} · ${fmt(rival.rating)} puan` : c.args?.mode === 'clanboss' ? c.rules[0] : foeSub + elChips(foe),foe,fpw)}
     </div>`}
     <footer class="duel-actions">
       ${rescue ? '' : '<button data-a="vsForm">Karakter</button>'}
-      <button class="btn vs2-b1" data-a="vsStart" ${can ? '' : 'disabled'}>${c.startLabel || 'Savaşa başla'}${c.energy ? ` ${ri('energy')} ${c.energy}` : ''}</button>
-      ${hv?.serit || ''}${hv?.btn || ''}
+      <button class="btn vs2-b1" data-a="vsStart" ${capped ? 'disabled data-daily-cap' : can ? '' : 'disabled'}>${capped ? 'Günlük sefer hakkı bitti' : c.startLabel || 'Savaşa başla'}${!capped && c.energy ? ` ${ri('energy')} ${c.energy}` : ''}</button>
+      ${capped ? '' : (hv?.serit || '') + (hv?.btn || '')}
       ${rescue ? '' : `<button data-a="stageDetails" aria-expanded="${!!c.details}">${c.details ? 'Savaş hazırlığı' : 'Ayrıntılar'}</button>`}
     </footer>
   </div>`;

@@ -6,7 +6,7 @@ import { ACT, hooks, fmt, esc, run, toast, clearToast, openWin, showModal, close
 import { playerPreview } from './kahraman-renk.js';
 import { r4Hazir } from './rev04.js';
 import { ri, svg } from './icons.js';
-import { PREMIUM, WAR_BONUS, UNLOCK } from '../shared/content.js';
+import { PREMIUM, WAR_BONUS, UNLOCK, dayKey } from '../shared/content.js';
 import { stageOpen, bossAvailable } from '../shared/calc.js';
 import { tavernBuff } from '../shared/han.js';
 import { zaferBuffActive, ZAFER } from '../shared/zafer.js';
@@ -39,6 +39,7 @@ function tikle() {
   for (const e of document.querySelectorAll('[data-ks]')) e.textContent = sure((S.kesif?.end || 0) - t);
   for (const e of document.querySelectorAll('[data-hc]')) e.textContent = sure(havCd(S, t));
   for (const e of document.querySelectorAll('.kf-cubuk > [data-kp]')) if (S.kesif) e.style.width = `${Math.min(100, Math.max(0, 100 * (t - S.kesif.start) / (S.kesif.end - S.kesif.start))).toFixed(2)}%`;
+  if (S.daily && S.daily.day !== dayKey(t) && document.querySelector('.duel-actions [data-daily-cap]')) redraw();
   const d = durum();
   if (d !== sonDurum) { sonDurum = d; if (HV.info && d[1] === '-' && HV.info.why === 'hav-cd') havBilgi(true); yenile(); }
 }

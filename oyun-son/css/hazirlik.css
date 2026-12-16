@@ -324,3 +324,9 @@
   #game #win .stage-brief .vs2-bg {filter:brightness(.51) saturate(.72) sepia(.26)!important}
  }
 }
+@layer astra {
+ #game #win .stage-brief .duel-actions>button[data-daily-cap] {
+  padding-inline:1.65em!important;text-transform:none!important;opacity:1!important;
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important
+ }
+}
