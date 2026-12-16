@@ -602,7 +602,7 @@
  html.r4-kit #game #win.full[data-scr=posta] #page .social-room .mlx-paper,
  html.r4-kit #game #win.full[data-scr=posta] #page .social-room:is(.write-room,.report-room,.mail-empty) {
   background:var(--ko-separator),linear-gradient(120deg,#140e0820,#0c090844),
-    var(--r-nb4_deri) center/244px,#171211!important;
+    var(--a-metal,var(--a-derin,#10151e))!important;
   background-blend-mode:normal!important;border-color:#ae8953!important;
   box-shadow:inset 0 0 0 2px #100d0b,inset 0 0 22px #0008,0 4px 8px #08050970!important
  }
@@ -618,7 +618,7 @@
   display:grid;place-items:center;justify-self:center;
   width:2.2em;height:2.2em;border:1px solid currentColor;border-radius:50%;
   font:700 1em/1 "Source Serif 4",Georgia,serif;
-  background:radial-gradient(#ffffff0c,#0004),var(--r-nb4_deri) center/140px;
+  background:var(--a-metal,var(--a-derin,#10151e));
   box-shadow:inset 0 0 0 2px #150f0a,0 2px 3px #03010480
  }
  html.r4-kit #game #win.full #page .league-list .league-row:nth-child(2) {border-color:#9eafc7!important}
@@ -670,7 +670,7 @@
   font-family:var(--ko-font)!important
  }
  html.r4-astra #game #modal>.box.contact-prompt:not(.message-sheet) .in {
-  background:linear-gradient(#0d0a085c,#120e0ac2),var(--r-nb4_deri) center/236px!important;
+  background:var(--a-metal,var(--a-derin,#10151e))!important;
   padding:var(--space)!important;box-shadow:inset 0 1px 8px #0009
  }
  html.r4-astra #game #modal>.box.contact-prompt .in>p:not(.mquote) {

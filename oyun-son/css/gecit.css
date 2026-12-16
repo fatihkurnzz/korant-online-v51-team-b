@@ -281,7 +281,7 @@
  html.r4-astra.nb6-ready #game #win.full[data-scr=sefer] #page .zgrid.ztek>.zcard>.zbody {
   background:var(--ko-corner) left top/auto min(14%,46px) no-repeat,
    var(--r-nb4_pirinc) center bottom/205px 5px repeat-x,
-   linear-gradient(125deg,#2c190b22,#0b070741),var(--r-nb4_deri) center/260px,var(--a-derin)!important;
+   var(--a-metal,var(--a-derin,#10151e))!important;
   border:1px solid #96724e!important;box-shadow:inset 0 0 0 2px #100c09!important;
   padding:1.6vmin!important
  }

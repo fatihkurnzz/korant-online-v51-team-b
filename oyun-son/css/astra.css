@@ -7,9 +7,13 @@ html.r4-astra {
   --a-panel:var(--r-ana_cerceve_v13_9slice) center/184% 230% no-repeat;
   --a-kart:var(--r-liste_satiri_v10_9slice) center/108% 120% no-repeat;
   --a-satir:var(--r-liste_satiri_v10_9slice) 20 36 fill / 6px 10px stretch;
+  --a-metal:linear-gradient(128deg,#56749022,transparent 43%,#050b1759),var(--a-ui_halk_panel_center_tile_512) center/320px #0c1b2e;
+  --a-oyuk:#0b1521;
   --a-tas:var(--a-ui_halk_panel_center_tile_512) center/cover no-repeat;
 }
 html.r4-astra[data-faction=ocak] {
+  --a-metal:linear-gradient(128deg,#81142a40,#0e172450 43%,#100d1a69),var(--a-ui_halk_panel_center_tile_512) center/320px #1a171c;
+  --a-oyuk:#181419;
   --a-ana:#381619; --a-derin:#1a0d10; --a-vurgu:#ffad77;
 }
 html.r4-astra :is(#win,#modal) {
@@ -1291,7 +1295,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  .notice-card .notice-head {
   display:flex;align-items:center;gap:.9em;min-height:3.85em;
   padding:.35em 1em;margin:0 -1.62em .25em;border-bottom:1px solid var(--edge);
-  background:linear-gradient(108deg,#27150977,#0d0806b8),var(--r-nb4_deri,url(../img/safak-pano.webp)) center/240px;box-shadow:inset 0 -3px 4px #0006
+  background:var(--a-metal,var(--a-derin,#10151e));box-shadow:inset 0 -3px 4px #0006
  }
  #game #gvlock .notice-head .gv-art,.notice-head .gv-art svg {
   display:grid!important;place-items:center;flex:none;width:2.4em!important;height:2.4em!important;
@@ -1721,13 +1725,13 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
 /* Tercih ve dostluk defterleri — ortak baskı, aydınlık üst kenar ve halk patinası. */
 @layer korant {
  html.r4-astra #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) {
-  --defter-ust:#e3c28a38;
+  --defter-ust:#b5d5ef33;
   --defter-golge:inset 0 1px var(--defter-ust),inset 0 -2px 4px #09050277,0 1px 2px #0007;
   --defter-baslik:#ffe1a2;
   --defter-metin:#f1e5d0
  }
  html.r4-astra[data-faction=ocak] #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) {
-  --defter-ust:#ed985347;--defter-baslik:#ffd1a0
+  --defter-ust:#f7786540;--defter-baslik:#ffd1a0
  }
  html.r4-astra #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) #page :is(.aypage .grow>b,.fr-empty>b,.fr-top b,.fr-requests h3,.fr-blocked h3) {
   color:var(--defter-baslik)!important;text-shadow:0 1px 2px #080504!important;
@@ -1735,14 +1739,14 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #game #win[data-scr=ayarlar] #page .aypage :is(.dial-options>.row,.ntgrid>.row,.ayacc),
  html.r4-astra #game #win[data-scr=ayarlar] #page .aypage>.row {
-  background:linear-gradient(107deg,var(--defter-ust),transparent 34%,#08080c44 76%),var(--r-nb4_deri) center/210px,#161318!important;
+  background:linear-gradient(107deg,var(--defter-ust),transparent 34%,#08080c44 76%),var(--a-kart),var(--a-derin)!important;
   background-blend-mode:normal!important;
   border-color:#aa875494!important;box-shadow:var(--defter-golge)!important
  }
  /* Grafik seçenekleri daha geniş yüzeyler. Koyu şerit sağdaki anahtarları ayırır. */
  html.r4-astra #game #win[data-scr=ayarlar] #page .aypage.ay-gfx .dial-options>.row {
-  background:linear-gradient(105deg,#35281bcc,#151315eb 65%,#271d16de),var(--r-nb4_deri) center/210px!important;
-  background-blend-mode:screen!important
+  background:var(--a-kart),var(--a-derin)!important;
+  background-blend-mode:normal!important
  }
  html.r4-astra #game #win[data-scr=ayarlar] #page .aypage .grow>.mut,
  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room :is(.fr-empty p,.fr-quiet,.fr-top) {
@@ -1751,7 +1755,7 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  }
  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room:has(.fr-empty) {
   display:flex!important;flex-direction:column;align-items:center;
-  background:linear-gradient(#100d0a26,#07060852),var(--r-nb4_deri) center/238px,var(--a-derin)!important;
+  background:var(--a-metal)!important;
   background-blend-mode:normal!important
  }
  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-top {
@@ -1852,8 +1856,8 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
  html.r4-astra #game #modal>.ledger .ledger-stage [data-a=avatarPick] i {z-index:1}
 
  html.r4-astra #game #win[data-scr=ayarlar] .aypage button:is(.aytog,.tgl) {
-  --enamel:#382e22;
-  background:linear-gradient(180deg,#fff2d411,transparent 43%,#0005),linear-gradient(90deg,#100d0acf,var(--enamel),#100d0acf),var(--r-nb4_deri) center/180px!important;
+  --enamel:var(--a-oyuk);
+  background:linear-gradient(180deg,#fff2d411,transparent 43%,#0005),linear-gradient(90deg,#080c1266,var(--enamel),#080c1266),var(--a-metal,var(--a-derin,#10151e))!important;
   background-blend-mode:normal!important;border:1px solid #bd9b64!important;
   box-shadow:inset 0 0 0 2px #100c08,inset 0 0 0 3px #a5855255,0 2px 4px #0007!important;
   font-family:var(--ko-font)!important;color:var(--ko-light)!important
@@ -1862,11 +1866,11 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   --enamel:#215339;color:#c3f6c4!important;border-color:#89bb87!important
  }
  html.r4-astra #game :is(.league-step,.duel-mode,#modal>.box.message-sheet .message-tools section) {
-  background:linear-gradient(105deg,#281e17c7,#111013ed),var(--r-nb4_deri) center/240px;
+  background:var(--a-metal,var(--a-derin,#10151e));
   border-color:#ae8a54;box-shadow:var(--ko-rim)
  }
  html.r4-astra #game #win .league-step.current {
-  background:linear-gradient(98deg,#8049139e,#1c130ac4),var(--r-nb4_deri) center/208px;
+  background:linear-gradient(98deg,#d99a372e,transparent),var(--a-metal,var(--a-derin,#10151e));
   border-color:#f2c976
  }
  html.r4-astra #game #win .league-step.current b::before {

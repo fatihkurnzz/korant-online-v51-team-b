@@ -1168,7 +1168,7 @@ html.r4-astra #vk {
   border-top:2px ridge #ba935b;box-shadow:inset 0 2px 0 #130c07,0 -4px 12px #06040770;
 }
 html.r4-astra #vk .vk-top {
-  background:linear-gradient(105deg,#170d0644,#100a0766),#19110d var(--r-nb4_deri) center/242px;
+  background:var(--a-metal,var(--a-derin,#10151e));
   box-shadow:inset 0 -1px #b38c57,inset 0 1px #d9af7945;
   color:#ffe1a0;text-shadow:0 1px 3px #080504;
 }

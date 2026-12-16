@@ -167,7 +167,7 @@
 
 @layer astra {
  html.r4-astra #game #win.full .court {
-  --ledger:var(--r-nb4_deri,var(--a-ui_halk_panel_center_tile_512)) center/340px #19130f;
+  --ledger:var(--a-metal);
  }
  html.r4-astra #game #win.full .court .tchip.ruler {
   background:linear-gradient(#49311a,#20140c)!important;color:#ffdc91!important;

@@ -189,13 +189,13 @@
 /* Meydanın açık avlusu ile sezon kayıtlarının ortak malzemeleri. */
 @layer korant {
  html.r4-kit #game #win.full:is([data-scr=duello],[data-scr=arenaSeason]) {
-  --arena-hide:linear-gradient(115deg,#261b126b,#0a0807ab),var(--r-nb4_deri) center/245px;
+  --arena-panel:var(--a-metal,var(--a-derin,#10151e));
   --arena-stone:var(--a-tas),var(--a-derin);
   --arena-line:1px solid #947144
  }
  html.r4-kit #game #win.full[data-scr=duello] .wbody>.tabs,
  html.r4-kit #game #win.full[data-scr=arenaSeason] #page .league-room {
-  background:var(--arena-hide)!important;
+  background:var(--arena-panel)!important;
   box-shadow:inset 0 0 0 2px #150f0a,inset 0 0 0 3px #c497515c,inset 0 0 1.6em #000a!important
  }
  html.r4-kit #game #win.full[data-scr=arenaSeason]>.frame:has(.league-room) {
@@ -207,7 +207,7 @@
  }
  html.r4-kit #game #win.full[data-scr=duello] #page .arena-room :is(.arena-wallet,.revenge-head,.guard-tip),
  html.r4-kit #game #win.full[data-scr=duello] #page .arena-def>h3 {
-  background:var(--arena-hide)!important;
+  background:var(--arena-panel)!important;
   border-block:var(--arena-line)!important;
   padding:.48em .75em;margin:.22em 0 .55em;color:#ffe6b2
  }
@@ -223,12 +223,12 @@
   box-shadow:inset 0 0 0 2px #130e0b,inset 0 0 16px #08050399,0 2px 5px #05040380!important
  }
  #game #win.full[data-scr=duello] .arena-room .arena-tools {
-  background:var(--arena-hide)!important;padding-inline-start:.65em
+  background:var(--arena-panel)!important;padding-inline-start:.65em
  }
  #game #win.full[data-scr=duello] .arena-room .rival-info {padding:.27em 0;gap:.1em}
  #game #win.full[data-scr=duello] .arena-room .rival-info b {color:#ffda8d}
  #game #win.full[data-scr=duello] .arena-room .rival-art {
-  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--fc) 45%,transparent),#0a080680),var(--r-nb4_deri) center/225px;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--fc) 45%,transparent),#0a080680),var(--a-metal,#10151e);
   box-shadow:inset 0 0 1em #0009
  }
  html.r4-kit #game #win.full:is([data-scr=duello],[data-scr=arenaSeason]) .arena-btn {

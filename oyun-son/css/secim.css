@@ -73,7 +73,7 @@
 #tksel.roster section {
  position:absolute;top:12.15cqh;bottom:16.85cqh;right:max(2.75cqw,var(--sar,0px));width:28.5cqw;
  background:var(--r-nb4_pirinc,none) center top/208px 6px repeat-x,
-  linear-gradient(155deg,#29211bc9,#0c0b0de8 80%),var(--r-nb4_deri,none) center/240px,var(--slate);
+  linear-gradient(155deg,#1a273855,#0c0b0de8 80%),var(--reg-row),var(--slate);
  border:1px solid #9b825b;border-radius:max(6px,.55cqw);box-shadow:inset 0 0 0 3px #09090c, inset 0 0 0 4px #8a795538,0 4px 16px #000b;
  display:flex;flex-direction:column;padding:0 1.25cqw 4.5cqh
 }
@@ -84,13 +84,13 @@
 }
 #tksel.roster .roster-slot {
  display:flex;align-items:center;gap:1.15cqw;min-width:0;padding:.66cqh 1cqw;text-align:left;
- background:linear-gradient(110deg,#201b17b0,#0d0b0ec9),var(--r-nb4_deri,none) center/190px,var(--slate);
+ background:linear-gradient(110deg,#0c13203d,#0d0b0ec9),var(--reg-row),var(--slate);
  border-radius:max(4px,.35cqw);border:1px solid #655949;
  box-shadow:inset 0 1px 0 #fff1;overflow-wrap:anywhere
 }
 #tksel.roster .roster-slot.on {
  background:radial-gradient(ellipse at 25% 0%,#dda85636,transparent 78%),
-  linear-gradient(105deg,var(--tint),#18100cb5),var(--r-nb4_deri,none) center/190px,var(--iris);
+  linear-gradient(105deg,var(--tint),#0e101859),var(--reg-row),var(--iris);
  border-color:#c6a66d;
  box-shadow:inset clamp(2px,.21cqw,4px) 0 #f4d599, inset 0 1px #ffedbb47,inset 0 0 0 3px #0b070577,inset 0 0 0 4px #bd975035
 }

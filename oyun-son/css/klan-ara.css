@@ -748,17 +748,16 @@
 @layer korant {
  html.r4-astra #game #win #page .guild-desk,
  html.r4-astra #game #modal>.kl-wide:has(>.cp) {
-  --binding:var(--r-nb4_deri) center/350px #211611;
   --rule:1px solid #be935568;
   --ink:#f7deb0;
  }
  html.r4-astra #game #win #page .guild-desk :is(.guild-list,.guild-guide,.guild-sign),
  html.r4-astra #game #modal>.kl-wide .cp-list {
-  background:linear-gradient(#160e0859,#120a0680),var(--binding)!important;
+  background:linear-gradient(#080d1559,#06091180),var(--a-metal)!important;
   box-shadow:inset 0 0 1.6em #080400ad
  }
  html.r4-astra #game #win #page .guild-desk .guild-sign {
-  background:radial-gradient(ellipse,#86613038,transparent 72%),var(--binding)!important
+  background:radial-gradient(ellipse,color-mix(in srgb,var(--a-vurgu) 12%,transparent),transparent 72%),var(--a-metal)!important
  }
  html.r4-astra #game #win #page .guild-profile>span>b {color:var(--ink);font-size:1.06em}
  html.r4-astra #game #win #page .guild-profile .mut {font-size:max(11px,.89em)!important;line-height:1.28}
@@ -766,7 +765,7 @@
   font:500 clamp(12px,2.34vmin,23px)/1.28 "Source Serif 4",Georgia,serif!important
  }
  html.r4-astra #game #modal>.kl-wide .cp-note {
-  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--halk) 24%,transparent),transparent 70%),var(--binding)!important;
+  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--halk) 24%,transparent),transparent 70%),var(--a-metal)!important;
   box-shadow:inset 0 0 1.6em #080400ad
  }
  html.r4-astra #game #modal>.kl-wide .cp :is(.cp-note,.cp-list) {
@@ -814,17 +813,16 @@
 
 @layer korant {
  html.r4-astra #game #win .clan-desk:is([data-current=hq],:has(.kl-head)) {
-  --ledger-leather:var(--r-nb4_deri) center/360px #21150e;
   --ledger-rule:1px solid #b990575c;
   --entry:clamp(12px,2.28vmin,23px);
   font:500 var(--entry)/1.3 "Source Serif 4",Georgia,serif!important;font-variant-numeric:tabular-nums!important
  }
  html.r4-astra #game #win .clan-desk .kl-head {
-  background:linear-gradient(160deg,#09111c25,#0b08064a),var(--ledger-leather)!important;
+  background:linear-gradient(160deg,#09111c25,#0b08064a),var(--a-metal)!important;
   box-shadow:inset 0 0 2em #0f0705!important
  }
  html.r4-astra #game #win .clan-desk .kl-gift {
-  background:var(--ledger-leather);box-shadow:inset 0 0 1.6em #100805aa;
+  background:var(--a-metal);box-shadow:inset 0 0 1.6em #100805aa;
   padding:.6em .8em;border:1px solid #a68050;border-radius:3px;color:#f3dfbd
  }
  html.r4-astra #game #win .clan-desk .kl-balance {
@@ -846,10 +844,10 @@
  html.r4-astra #game #win .clan-desk .kl-roster .kl-person {
   min-height:3.9em;border-bottom:var(--ledger-rule);padding:.46em .8em
  }
- html.r4-astra #game #win .clan-desk .kl-roster .kl-columns {background:var(--ledger-leather);color:#ffe2a1;padding:.65em .8em}
+ html.r4-astra #game #win .clan-desk .kl-roster .kl-columns {background:var(--a-metal);color:#ffe2a1;padding:.65em .8em}
  html.r4-astra #game #win .clan-desk .kl-roster small {color:#ead6b8;font-size:max(11px,.9em)!important}
  html.r4-astra #game #win .clan-desk .clan-pane[data-view=hazine] .p25c-box {
-  background:var(--ledger-leather)!important;padding:.85em!important;border:1px solid #957143!important
+  background:var(--a-metal)!important;padding:.85em!important;border:1px solid #957143!important
  }
  html.r4-astra #game #win .clan-desk .clan-pane[data-view=hazine] .p25c-box p {
   padding:.4em 0;border-bottom:var(--ledger-rule);font-size:1em!important;flex-wrap:wrap
@@ -882,12 +880,11 @@
 @layer korant {
  html.r4-astra #game #win .clan-desk:is([data-current=av],[data-current=sancak],[data-current=dukkan],[data-current=gorev],[data-current=hisar]),
  html.r4-astra #game #modal>.box:is(.diyar-member,.diyar-notice) {
-  --clan-binding:var(--r-nb4_deri) center/350px #21150e;
   --clan-rim:1px solid #ae8653;
   --clan-gilt:#ffdfa1
  }
  html.r4-astra #game #win .clan-desk .clan-pane[data-view=av] {
-  background:var(--clan-binding)!important;font:500 clamp(12px,2.25vmin,22px)/1.22 "Source Serif 4",Georgia,serif!important
+  background:var(--a-metal)!important;font:500 clamp(12px,2.25vmin,22px)/1.22 "Source Serif 4",Georgia,serif!important
  }
  html.r4-astra #game #win .clan-desk .clan-pane[data-view=av] .p25c-boss {
   background:var(--guild-row)!important;padding:.6em .9em!important
@@ -900,23 +897,23 @@
   background:linear-gradient(90deg,#ac732936,transparent),var(--guild-row)!important
  }
  html.r4-astra #game #win .clan-desk :is(.kl-atelier,.p25c-prev,.kl-shop .card,.siege-view .hs-detail) {
-  background:radial-gradient(ellipse at 50% 22%,#b77a2833,transparent 68%),var(--clan-binding)!important;
+  background:radial-gradient(ellipse at 50% 22%,color-mix(in srgb,var(--a-vurgu) 10%,transparent),transparent 68%),var(--a-metal)!important;
   box-shadow:inset 0 0 1.5em #110602a8!important
  }
  html.r4-astra #game #win .clan-desk .kl-shop .card b {color:var(--clan-gilt)!important}
  html.r4-astra #game #win .clan-desk .p25c-prev>small {font-size:max(11px,.93em)!important;line-height:1.22}
- html.r4-astra #game #win .clan-desk .kl-atelier .p25c-box {background:var(--clan-binding)!important}
+ html.r4-astra #game #win .clan-desk .kl-atelier .p25c-box {background:var(--a-metal)!important}
  html.r4-astra #game #modal>.box.diyar-dialog:is(.diyar-member,.diyar-notice)>h2 {
   text-align:left!important;justify-content:flex-start!important;padding-inline:1em 48px!important
  }
  html.r4-astra #game #modal>.box .kl-management section,
  html.r4-astra #game #modal>.box .kl-notes label {
-  background:var(--clan-binding)!important;border:var(--clan-rim)!important;
+  background:var(--a-metal)!important;border:var(--clan-rim)!important;
   color:#f6e6c7;box-shadow:inset 0 0 1.2em #10060099
  }
  html.r4-astra #game #modal>.box .kl-management h3 {color:var(--clan-gilt);padding-bottom:.28em;border-bottom:1px solid #96754c88}
  html.r4-astra #game #modal>.box .kl-notes :is(input,textarea) {
-  background:#19120e!important;color:#fff2d6!important;border:1px solid #be935c!important;
+  background:var(--a-oyuk)!important;color:#fff2d6!important;border:1px solid #be935c!important;
   box-shadow:inset 0 2px 5px #0008!important;caret-color:#ffdb78
  }
  html.r4-astra #game #modal>.box .kl-notes :is(input,textarea)::placeholder {color:#cbbba2;opacity:1}

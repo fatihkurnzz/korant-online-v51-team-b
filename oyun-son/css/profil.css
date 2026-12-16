@@ -11,7 +11,7 @@
  html #game #modal>.ledger :is(button,h2,h3)::after {display:none!important;content:none!important}
  html #game #modal>.box.ledger {
   --ledger-panel:#11131e var(--r-tooltip_cerceve_v10_9slice,none) center/180% 205% no-repeat;
-  --ledger-cell:linear-gradient(150deg,var(--light),#0b090d55 92%),var(--r-nb4_deri,none) center/205px,var(--shade);
+  --ledger-cell:linear-gradient(150deg,var(--light),#0b090d55 92%),var(--a-metal,var(--a-derin,#10151e));
   --gold:#fada90;--edge:#b89655;--face:#1c202e;--shade:#141723;--light:#9abfff1a;
   --sigil:var(--v16-arma-sancak);--serif:"Source Serif 4",Georgia,serif;
   --bar:max(46px,7.4cqh);--help:max(11px,.89cqw);--txt:max(12px,1.02cqw);--label:max(13px,1.21cqw);

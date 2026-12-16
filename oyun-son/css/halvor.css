@@ -111,7 +111,7 @@
  #game .lesson-stall :is(figure,.lesson-offer) {
   margin:0;position:relative;isolation:isolate;min-width:0;min-height:0;
   border:1px solid #ab844e;border-radius:.34em;
-  background:var(--r-nb4_deri,var(--a-ui_halk_panel_center_tile_512)) center/320px repeat;
+  background:var(--a-metal,#10151e);
   box-shadow:0 2px 6px #09070699,inset 0 0 0 3px #09080d
  }
  #game .lesson-stall figure {

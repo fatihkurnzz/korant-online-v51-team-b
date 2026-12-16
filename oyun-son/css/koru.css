@@ -556,7 +556,7 @@
  box-shadow:0 .3cqh 1cqh #000b,inset 0 0 0 2px #100f16;
  background:var(--r-nb4_pirinc,none) top center/208px 6px repeat-x,
   radial-gradient(ellipse at 50% 0%,#cc893124,transparent 68%),
-  linear-gradient(120deg,#211914d9,#0c0a0fef),var(--r-nb4_deri,none) center/240px,#171412;
+  var(--a-metal,#10151e);
  font:500 max(11px,.97cqw)/1.22 "K11 Sans",Arial,sans-serif
 }
 #p26perde .passage>b {

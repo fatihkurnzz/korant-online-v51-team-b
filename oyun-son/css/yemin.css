@@ -210,7 +210,7 @@
  html.r4-kit #game #win .honours:has(.racevs) {
   container:dominions / inline-size;
   font-family:var(--ko-font)!important;
-  background:linear-gradient(105deg,#09080766,#100c096b),var(--r-nb4_deri) center/245px!important
+  background:var(--a-metal,var(--a-derin,#10151e))!important
  }
  #game #win .honours .racevs .race[data-side] {
   background:var(--tint),var(--a-tas),var(--a-derin)!important;
@@ -226,7 +226,7 @@
  #game #win .honours .racevs .race-lead b {font:700 1.5em/1.15 var(--ko-font)!important}
  #game #win .honours .racevs~:is(p,.hint) {
   padding:.48em .7em!important;line-height:1.35!important;
-  background:linear-gradient(90deg,#0a080784,#140e0a47),var(--r-nb4_deri) center/200px!important;
+  background:var(--a-metal,var(--a-derin,#10151e))!important;
   border:0!important;border-block:1px solid #a4825370!important
  }
  html.r4-kit #game #win .honours .zstrip {
