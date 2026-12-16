@@ -335,3 +335,37 @@
  html #game #modal .path-guide .guide-row button[aria-current=true] small {color:#bce6a3}
  html #game #modal .path-guide .guide-row button[aria-pressed=true] small {color:#ffedcc}
 }
+
+/* Seçili yeteneği okurken düzen ve puan işlemleri erişilebilir kalır. */
+#page .talent-detail[data-skill] {
+ display:flex;flex-direction:column;gap:4px;overflow:hidden;
+ padding:clamp(4px,.6cqw,12px);font-size:clamp(12px,1.14cqw,23px)
+}
+#page .talent-reading {
+ flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:var(--trim) #120d08;touch-action:pan-y
+}
+#page .talent-reading:focus-visible {outline:2px solid #ffd585;outline-offset:-3px}
+#page .talent-actions {
+ flex:none;border-top:1px solid var(--trim);padding-top:3px;
+ background:linear-gradient(#100c0866,#0b09065c)
+}
+#page .talent-actions :is(.talent-btn,.talent-pv,.talent-req,p) {margin:0}
+#page .talent-actions .talent-pv {gap:4px;justify-content:flex-end}
+#page .talent-actions .talent-pv span {flex:1;min-width:0;color:#ffdc99}
+#page .talent-actions .talent-pv small {color:#efdfc4;font-variant-numeric:tabular-nums}
+#page .talent-actions .talent-pv button {flex:none;min-width:44px}
+#page .talent-actions .talent-btn+.talent-pv {margin-top:3px}
+#page .talent-actions .talent-req {line-height:1.22;padding:.35em}
+#page .talent-kv>div {padding:.19em .34em;align-items:baseline}
+#page .talent-kv>div+div {border-top:1px solid #d5a46726}
+#page .talent-kv span {color:#e1c59b}
+#page .talent-kv b {font-variant-numeric:tabular-nums}
+#page .talent-reading .talent-desc {margin:.35em 0 0;padding:.48em;color:#f6e8d0}
+@container armoury (height < 490px) {
+ #page .talent-reading h4 {display:none}
+ #page .talent-reading .talent-focus {padding:0 0 .35em}
+ #page .talent-reading .talent-icon {width:44px;height:44px}
+ #page .talent-reading .talent-focus b {font-size:14px}
+ #page .talent-reading .talent-kv>div {padding:.12em .25em}
+}

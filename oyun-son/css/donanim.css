@@ -416,3 +416,13 @@
   }
  }
 }
+
+@layer korant {
+ @container armoury (width < 950px) or (height < 548px) {
+  html.r4-astra body #game #win.full:has(.wardrobe,.talents,.specialization) .wbody>nav.tabs>button {
+   flex:1 0 60px!important;display:grid!important;place-content:center!important;
+   font:700 clamp(12px,1.44cqw,18px)/1.13 "Source Serif 4",Georgia,serif!important
+  }
+  html.r4-astra body #game #win.full:has(.wardrobe,.talents,.specialization) .wbody>nav.tabs>button>:is(.tico,i,svg,img) {display:none!important}
+ }
+}

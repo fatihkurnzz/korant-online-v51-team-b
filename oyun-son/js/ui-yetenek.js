@@ -95,8 +95,11 @@ function detail(ctx) {
   const pt = ctx.own ? (S2.tree && ctx.trees.includes(S2.tree) ? S2.tree : ctx.trees[ctx.trees.length - 1]) : null, PT = pt ? treeOf(ctx.cls).find(t => t.key === pt) : null;
   const ptp = pt ? (ctx.h.tree[pt] || 0) : 0, ptCan = pt && ctx.free > 0 && ptp < TREE_MAX, pbd = n => `<button data-a="tp" data-t="${pt}" data-n="${n}" ${ptCan && ctx.free >= n ? '' : 'disabled'}>+${n}</button>`;
   const ptRow = PT ? `<div class="talent-pv"><span><b>${esc(PT.name)}</b><small>${ptp}/${TREE_MAX}</small></span>${pbd(1)}${pbd(5)}</div>` : '';
-  return `<div class="talent-detail" data-skill="${S2.id}"><h4>Yetenek detayı</h4><div class="talent-focus">${ico(S2)}<div><b>${esc(S2.name)}</b><small>${on ? (inL ? 'Düzende' : 'Açık') : ctx.own ? 'Kilitli' : ''}</small></div></div>
-    <div class="talent-kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="talent-desc">${esc(describe(S2))}</p>${btn}${ptRow}</div>`;
+  return `<div class="talent-detail" data-skill="${S2.id}">
+    <div class="talent-reading" tabindex="0" role="region" aria-label="Yetenek detayı">
+    <h4>Yetenek detayı</h4><div class="talent-focus">${ico(S2)}<div><b>${esc(S2.name)}</b><small>${on ? (inL ? 'Düzende' : 'Açık') : ctx.own ? 'Kilitli' : ''}</small></div></div>
+    <div class="talent-kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="talent-desc">${esc(describe(S2))}</p></div>
+    <div class="talent-actions">${btn}${ptRow}</div></div>`;
 }
 
 function talentContext(hid) {

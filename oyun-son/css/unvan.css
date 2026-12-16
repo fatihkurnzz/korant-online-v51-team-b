@@ -46,8 +46,8 @@
   width:100%!important;display:grid!important;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 21%;
   gap:1em;text-align:left;color:#f5e2bc!important
  }
- #game #modal .badge-choice b {font:700 max(12px,1.17cqw)/1.16 var(--type);color:#ffda8e;text-transform:uppercase}
- #game #modal .badge-choice span {color:#e9dfd2;overflow-wrap:anywhere;font-size:max(11px,1.075cqw)}
+ #game #modal .badge-choice b {font:700 max(13px,1.17cqw)/1.16 var(--type);color:#ffda8e;text-transform:uppercase}
+ #game #modal .badge-choice span {color:#e9dfd2;overflow-wrap:anywhere;font-size:max(12px,1.075cqw)}
  #game #modal .badge-choice strong {
   display:grid;place-items:center;min-height:max(32px,5.65cqh);color:#fff1d3;
   background:#634018 var(--r-buton_kusan_altin_v9_9slice) center/100% 100% no-repeat;border:2px ridge #ebc373;border-radius:5px;
@@ -57,11 +57,11 @@
  #game #modal .badge-choice.worn {border-color:#ffe0a0!important;box-shadow:inset 3px 0 #ffe0a0,inset 0 0 12px #ffdb762e,0 1px 4px #000!important}
  #game #modal .badge-choice .badge-progress {display:grid;gap:.35em}
  #game #modal .badge-choice progress {
-  appearance:none;border:0;background:#08090c;width:100%;height:max(3px,.4cqh);border-radius:4px;overflow:hidden
+  appearance:none;border:0;background:#08090c;width:100%;height:max(5px,.5cqh);border-radius:4px;overflow:hidden
  }
  #game #modal .badge-choice progress::-webkit-progress-bar {background:#08090c}
  #game #modal .badge-choice progress::-webkit-progress-value {background:linear-gradient(90deg,#996936,#ffdc92)}
- #game #modal .badge-choice progress::-moz-progress-bar {background:#ebc373}
+ #game #modal .badge-choice progress::-moz-progress-bar {background:linear-gradient(90deg,#b47a38,#ffdf93)}
  #game #modal .badge-choice.worn strong {background:linear-gradient(#387042,#133920);border-color:#8ec18b}
  #game #modal .badge-choice.worn span {color:#a3ec99}
  #game #modal .badge-choice.earned span {color:#eed5a3}
