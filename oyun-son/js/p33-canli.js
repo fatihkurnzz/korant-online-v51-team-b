@@ -184,18 +184,42 @@ function seritSiradaki() {
   if (tur === 'seviye') fxOynat(d, 'seviye', { boyut: 150 }); else if (tur === 'sandik') fxOynat(d, 'cark', { boyut: 130 });
   seritTimer = setTimeout(() => { d.remove(); if (seritEl === d) seritEl = null; seritTimer = null; seritAktif = false; seritSiradaki(); }, 2400);
 }
-// B3 T8 ortak: dar ekranda (667×375) açık pencere ekranı kaplar; alt bant şeridi pencere içeriğinin (VS, Kristal Nöbeti alt satırı) üstüne
-// biniyordu → dar ekranda açık pencere varken şerit bekler, pencere kapanınca gösterilir (kaybolmaz). Geniş ekran ve savaş düzeni aynı.
-const darPencere = () => root.classList.contains('narrow') && !document.querySelector('.p25bres') && document.getElementById('battleUI')?.hidden !== false && !!document.querySelector('#win:not([hidden])');
+// Ödül şeridi dokunulabilir içeriği örtmesin. Yatay ve döndürülmüş
+// yerleşimde açık pencerenin altındaki gerçek boşluğu kullan.
+function darPencere() {
+  if (document.querySelector('.p25bres') || document.getElementById('battleUI')?.hidden === false) return false;
+  // Açılış animasyonu sırasında küçültülmüş çerçeve boşluk yanılsaması yaratır.
+  if (document.querySelector('#win:not([hidden]) .almanac, #win:not([hidden]) .bulletin, #modal:not([hidden]) > .box')) return true;
+  const rot = root.classList.contains('rot');
+  const inset = parseFloat(getComputedStyle(root).getPropertyValue('--sab')) || 0;
+  for (const panel of document.querySelectorAll('#win:not([hidden]) > .frame')) {
+    const r = panel.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    if (root.classList.contains('narrow') || (rot ? r.left : innerHeight - r.bottom) < 52 + inset) return true;
+  }
+  return false;
+}
 {
-  const w = document.getElementById('win');
   const denetle = () => {
-    if (!w || w.hidden) { seritSiradaki(); return; }
+    if (!seritAktif && !seritKuyruk.length) return;
+    if (!darPencere()) { seritSiradaki(); return; }
     const d = seritEl;
-    if (d && seritAktif && d._v && darPencere() && !d.matches('.savas-altta, .savas-ici')) { clearTimeout(seritTimer); seritTimer = null; seritKuyruk.unshift(d._v); d.remove(); seritEl = null; seritAktif = false; }
+    if (!d?._v || d.matches('.savas-altta, .savas-ici')) return;
+    clearTimeout(seritTimer);
+    seritTimer = null;
+    seritKuyruk.unshift(d._v);
+    d.remove();
+    seritEl = null;
+    seritAktif = false;
   };
-  if (w) new MutationObserver(denetle).observe(w, { attributes: true, attributeFilter: ['hidden'] });
-  new MutationObserver(denetle).observe(root, { attributes: true, attributeFilter: ['class'] }); // dar ⇄ geniş geçişi (orient.js 'narrow')
+  const takip = new MutationObserver(denetle);
+  const page = document.getElementById('page');
+  if (page) takip.observe(page, { childList: true });
+  for (const panel of document.querySelectorAll('#win,#modal')) {
+    takip.observe(panel, { attributes: true, attributeFilter: ['hidden', 'data-scr'], childList: true });
+  }
+  takip.observe(root, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', denetle);
 }
 function serit(ust, alt, tur) { // seviye / başarım şeridi: sırayla 2,4 sn, birbirini ve işlem sonucunu örtmez (savaş sonuç: sol üst köşe Y2; açık pencere: alt bant Y3)
   seritKuyruk.push({ ust, alt, tur });
