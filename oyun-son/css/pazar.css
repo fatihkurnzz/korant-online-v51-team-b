@@ -11,7 +11,7 @@
   margin:1vmin auto;width:96%!important;padding:1.5vmin 1.2%;
   font:500 var(--type)/1.2 "Source Serif 4",Georgia,serif;color:#f0deba;
   border:2px solid #8a7048;box-shadow:inset 0 0 0 3px #100e0d,inset 0 0 0 4px #ad8b526e,0 0 25px #000;
-  background:linear-gradient(#09080794,#100e0bad),var(--a-ui_halk_panel_center_tile_512) center/cover
+  background:linear-gradient(#09080742,#100e0b64),var(--a-ui_halk_panel_center_tile_512) center/cover
  }
  #game #win.full #page .trade-house:has(.pz-tablo) {
   display:grid;grid-template: auto auto minmax(0,1fr) / minmax(0,1fr);gap:var(--s);overflow:hidden
@@ -28,7 +28,7 @@
  #game #win #page .trade-house :is(.pz-sub button,.pz-sayfa button,select,input) {
   height:max(44px,5.8vmin)!important;max-width:100%!important;transform:none!important;
   padding:0 .45em!important;color:#f6e2c5!important;border:1px solid #785831!important;border-radius:4px!important;
-  background:linear-gradient(#302821,#1a1614)!important;box-shadow:inset 0 0 0 2px #0e0a0999!important
+  background:#171310 var(--r-girdi_kutusu_v11_9slice) center/114% 126% no-repeat!important;box-shadow:inset 0 0 0 2px #0e0a0999!important
  }
  #game #win #page .trade-house select {background-color:#201916!important;color-scheme:dark}
  #game #win #page .trade-house>.pz-sub button {flex:0 1 25%!important}
@@ -37,6 +37,11 @@
  #game #win #page .trade-house .pz-filters {
   display:grid!important;grid-template-columns:3.2fr 1.42fr 1.38fr 2.8fr minmax(131px,1.8fr)!important
  }
+ #game #win #page .trade-house .pz-sayfa button {
+  background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important;
+  border:0!important;font-size:clamp(18px,2vw,30px)!important;box-shadow:none!important
+ }
+ #game #win #page .trade-house .pz-filters input::placeholder {color:#d6c9b3;opacity:1}
  #game #win #page .trade-house .pz-sayfa {order:5!important;gap:0!important}
  #game #win #page .trade-house .pz-sno {min-width:40px!important;display:grid;text-align:center;font-size:max(11px,.76em)}
  #game #win #page .trade-house .pz-sno small {font-size:inherit}
