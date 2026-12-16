@@ -1738,3 +1738,53 @@ html:not(.r4-astra) .kf-explorer {display:none}
   --face-map:var(--r-buton_devre_disi_v12_9slice);color:#cec2b2!important
  }
 }
+
+/* Tercih ve dostluk defterleri — ortak baskı, aydınlık üst kenar ve halk patinası. */
+@layer korant {
+ html.r4-astra #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) {
+  --defter-ust:#e3c28a38;
+  --defter-golge:inset 0 1px var(--defter-ust),inset 0 -2px 4px #09050277,0 1px 2px #0007;
+  --defter-baslik:#ffe1a2;
+  --defter-metin:#f1e5d0
+ }
+ html.r4-astra[data-faction=ocak] #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) {
+  --defter-ust:#ed985347;--defter-baslik:#ffd1a0
+ }
+ html.r4-astra #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) #page :is(.aypage .grow>b,.fr-empty>b,.fr-top b,.fr-requests h3,.fr-blocked h3) {
+  color:var(--defter-baslik)!important;text-shadow:0 1px 2px #080504!important;
+  font-family:"Source Serif 4",Georgia,serif!important;font-weight:700!important
+ }
+ html.r4-astra #game #win[data-scr=ayarlar] #page .aypage :is(.dial-options>.row,.ntgrid>.row,.ayacc),
+ html.r4-astra #game #win[data-scr=ayarlar] #page .aypage>.row {
+  border-color:#aa875494!important;box-shadow:var(--defter-golge)!important
+ }
+ html.r4-astra #game #win[data-scr=ayarlar] #page .aypage .grow>.mut,
+ html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room :is(.fr-empty p,.fr-quiet,.fr-top) {
+  color:var(--defter-metin)!important;font-size:clamp(12px,2.05vmin,22px)!important;
+  line-height:1.28!important
+ }
+ html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room:has(.fr-empty) {
+  display:flex!important;flex-direction:column;align-items:center;
+  background:radial-gradient(ellipse at center,#ac875422,transparent 72%),var(--a-ui_halk_panel_center_tile_512) center/360px!important
+ }
+ html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-top {
+  flex:none;width:92%;margin-block:0 .3em!important;font-variant-numeric:tabular-nums
+ }
+ html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-empty.k-card {
+  flex:none;margin-block:auto!important;font-size:clamp(13px,2.25vmin,26px)!important;
+  box-shadow:0 5px 13px #07040199!important
+ }
+ html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-empty.k-card::before {
+  filter:drop-shadow(0 2px 3px #120a06)
+ }
+ @media (min-height:540px) {
+  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-empty.k-card::before {
+   height:min(18vmin,210px)
+  }
+ }
+ @media (prefers-reduced-motion:no-preference) {
+  html.r4-astra:not(.motion-less) #game #win:is([data-scr=ayarlar],[data-scr=arkadas]) :is(.fr-find,.aytog,.tgl,nav.tabs button):enabled:active {
+   translate:0 1px;filter:brightness(1.16)
+  }
+ }
+}

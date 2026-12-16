@@ -421,3 +421,17 @@
   }
  }
 }
+
+/* Kısa yatay cihazda üç tam satır ve kaydırma izi. Önizleme bağımsızdır. */
+@layer korant {
+ @container dial (290px <= height < 355px) {
+  html.r4-astra #game #win[data-scr=ayarlar] #page .ay-gfx .dial-options:not(:has(.b3-gfx)) {
+   height:100%!important;box-sizing:border-box;grid-auto-rows:calc((100% - 4px)/3)!important;
+   gap:2px!important;scroll-snap-type:y proximity;scrollbar-gutter:stable;
+   padding-inline-end:4px!important
+  }
+  html.r4-astra #game #win[data-scr=ayarlar] #page .ay-gfx .dial-options:not(:has(.b3-gfx))>.row {
+   scroll-snap-align:start;box-shadow:inset 0 0 0 1px #916f42,var(--defter-golge)!important
+  }
+ }
+}
