@@ -169,3 +169,42 @@
   background:radial-gradient(ellipse 38% 7% at 50% 96%,#040303ba,transparent)!important
  }
 }
+
+@layer astra {
+ html.r4-astra #game #win.full .court {
+  --ledger:linear-gradient(105deg,#170e08ce,#120f10eb),var(--a-ui_halk_panel_center_tile_512) center/340px;
+ }
+ html.r4-astra #game #win.full .court .tchip.ruler {
+  background:linear-gradient(#49311a,#20140c)!important;color:#ffdc91!important;
+  border:1px solid var(--alloy)!important;padding:.12em .5em!important;text-shadow:0 1px 2px #000
+ }
+ html.r4-astra #game #win.full .court .tre .kv {
+  background:var(--ledger)!important;gap:0!important;border:1px solid var(--alloy);
+  box-shadow:inset 0 0 0 2px #090706,0 3px 6px #0009
+ }
+ html.r4-astra #game #win.full .court .tre .kv>div {
+  background:none!important;border:none!important;border-radius:0!important;
+  gap:.2em!important;padding:.56em!important;font-weight:700!important;
+  box-shadow:inset 0 -1px #bc99523d,inset -1px 0 #bc99523d!important
+ }
+ html.r4-astra #game #win.full .court .tre .kv small {color:#eadcc3!important}
+ html.r4-astra #game #win.full .court:not([data-chapter=ruler])>.hint {
+  background:var(--ledger)!important;padding:.85em 1.15em!important;color:#efe2cc!important;
+  border:1px solid #ac885754!important;border-inline-start:3px solid var(--alloy)!important;
+  line-height:1.4!important
+ }
+ html.r4-astra #game #win.full .court>.hint b {color:#ffd995!important}
+ html.r4-astra #game #win.full .court[data-chapter=grant]>.hint:first-child {
+  min-height:5.5em;padding-inline-start:6em!important;align-content:center;
+  background:var(--a-prop_banner_halk_512) left .45em center/4.8em 94% no-repeat,var(--ledger)!important
+ }
+ html.r4-astra #game #win.full .court:not([data-chapter=ruler])>h3 {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.4em;color:#ffde9f!important;margin:.8em 0 .5em!important
+ }
+ html.r4-astra #game #win.full .court:not([data-chapter=ruler])>h3::after {
+  content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--alloy),transparent)
+ }
+ html.r4-astra #game #win.full .court .led>div {
+  background:var(--ledger)!important;border:1px solid #cfab686b!important;padding:.85em!important
+ }
+}
