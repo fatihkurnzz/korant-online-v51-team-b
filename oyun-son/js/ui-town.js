@@ -291,7 +291,7 @@ const pzPer = () => PZN || (innerHeight < 390 ? 3 : innerHeight < 470 ? 4 : 6);
 const pzOlc = () => {
   const body = document.querySelector('#win #pzlist.pz-tbody');
   if (!body?.clientHeight) return;
-  const rowHeight = Math.max(46, Math.min(innerHeight, innerWidth) * .127);
+  const rowHeight = Math.max(46, Math.min(innerHeight, innerWidth) * .109);
   const count = Math.max(1, Math.min(6, Math.floor((body.clientHeight - 2) / rowHeight)));
   if (count === pzPer()) return;
   // Ekran döndüğünde ayrıntı ve satın alma düğmesi aynı ilanda kalmalı.
@@ -329,8 +329,8 @@ function pzFit() {
   const b = document.querySelector('#win .pz-sbody'); if (!b) return;
   if (b.classList.contains('pzfit')) { b.classList.remove('pzfit'); b.style.removeProperty('height'); }
   const H = b.clientHeight; if (!H || b.scrollHeight <= H + 1) return;
-  const t0 = b.getBoundingClientRect().top + b.clientTop - b.scrollTop; let best = 0;
-  for (const e of b.querySelectorAll(PZ_SATIR)) { const r = e.getBoundingClientRect(); if (!r.height) continue; const alt = r.bottom - t0; if (alt <= H + 0.5 && alt > best) best = alt; }
+  const rect = b.getBoundingClientRect(), rotated = document.documentElement.classList.contains('rot'); let best = 0;
+  for (const e of b.querySelectorAll(PZ_SATIR)) { const r = e.getBoundingClientRect(); if (!r.height) continue; const alt = (rotated ? rect.right - r.left : r.bottom - rect.top) + b.scrollTop - b.clientTop; if (alt <= H + 0.5 && alt > best) best = alt; }
   if (best < 24) return;
   b.classList.add('pzfit'); b.style.height = `${Math.round(best)}px`;
 }
@@ -338,7 +338,10 @@ const pzTasma = () => { const b = document.querySelector('#win .pz-sbody'); if (
 document.addEventListener('scroll', e => { if (e.target?.classList?.contains('pz-sbody')) pzTasma(); }, true);
 function pzTabloYenile() { const el = document.getElementById('pztablo'), sy = document.getElementById('pzsayfa'), L = cur()?.data?.listings; if (!el || !L) return; const T = pzTablo(L); el.innerHTML = T.html; if (sy) sy.innerHTML = T.pager; }
 // B3 T4 entegrasyon: satır sayısı ekran yüksekliğine bağlı; pencere açıkken boyut değişince (döndürme, kabul çekiminin 880 → 667 küçültmesi) tablo yeniden kurulur (yarım satır kalmaz)
-addEventListener('resize', () => requestAnimationFrame(pzOlc));
+addEventListener('resize', () => requestAnimationFrame(() => {
+  if (!document.querySelector('#win #pzlist.pz-tbody')) return;
+  pzOlc(); pzFit(); pzTasma();
+}));
 function pzListHtml(all) {
   const rows = pzRows(all);
   if (!rows.length) return '<p class="mut pz-empty">Bu süzgeçte ilan yok.</p>';
