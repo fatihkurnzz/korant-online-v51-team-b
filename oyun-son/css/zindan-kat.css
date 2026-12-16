@@ -58,7 +58,7 @@
   background:var(--r-nb3_today) center/100% 100% no-repeat var(--a-derin)!important;box-shadow:var(--well),0 0 1em #f89223,inset 0 0 .4em #edaa38!important
  }
  #game #win .vault-kule .vault-floors {background:none;align-content:end;gap:2.5cqh;padding-bottom:2cqh}
- #game #win .vault-kule .vault-floor {min-height:8cqh!important}
+ #game #win .vault-kule .vault-floor {min-height:max(44px,8cqh)!important}
  #game #win .vault-panel {
   display:grid;grid-template-rows:minmax(0,1fr) auto;gap:2cqh;min-height:0;min-width:0;padding:3.4cqh 2cqw;
   background:var(--a-tas) var(--a-derin);
@@ -171,7 +171,14 @@
   background:radial-gradient(ellipse at 24% 92%,#da51122e,transparent 50%),linear-gradient(90deg,#6e240d2d,transparent)
  }
  #game #win .vault .vault-floors {gap:clamp(2px,1cqh,12px);padding:1.1cqh 0}
- #game #win .vault-kule .vault-floors {align-content:safe end;gap:clamp(3px,2.25cqh,28px);padding-bottom:2cqh}
+ #game #win .vault-kule .vault-floors {
+  align-content:safe center;gap:clamp(3px,2cqh,26px);
+  background:linear-gradient(90deg,transparent 33%,#140c09 33.3%,#c59055 33.6%,#160d08 34%,transparent 34.2% 65.8%,#160d08 66%,#c59055 66.4%,#140c09 66.7%,transparent 67%)
+ }
+ #game #win .vault-kule .vault-floors .vault-floor {
+  min-width:54%!important;min-height:max(44px,10cqh)!important
+ }
+ #game #win .vault-kule .vault-floors .vault-floor.here {min-width:61%!important}
  html.r4-kit #game #win .vault .vault-floor {
   position:relative;border-image:var(--r-nb3_date) 12.5% 6.25% fill / clamp(7px,1.75cqh,18px) stretch!important;
   text-shadow:0 2px 2px #100909
