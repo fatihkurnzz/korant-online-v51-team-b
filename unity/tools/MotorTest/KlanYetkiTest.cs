@@ -276,5 +276,47 @@ static class KlanYetkiTest
         Bekle(Ac(1,ucuncu).Any(x=>Ad(x).Contains("Yardımcı") && (string)x["etiket"]=="Dolu" && Komut(x)==""),"Rütbe kotası");
         Yap(1,JsonSerializer.Serialize(new{type="clan.rank",id=ucuncu.Substring(6),rank="yardimci"}),"rank-full");
         Console.WriteLine("Klan · "+halk+" · 3 gün sınırı, yapay üye, devir yasağı ve yardımcı kotası geçti");
+
+        // Sandık eşiğini klanın kendi yapay üyeleri geçsin. Oyuncu hasarını gerçek av yazar.
+        foreach(int gun in new[]{0,1})
+        {
+            m.DepoYukle(acikKlan);
+            zaman.Simdi=1800000000000L+gun*86400000L+9*3600000L;
+            for(int i=0;i<6;i++) Ac(1,"k_av");
+            Yap(2,Onay(Ac(2,"klan").Single(x=>Ad(x).Contains("Ay Işığı") && Komut(x).Contains("clan.join"))));
+            var av=Ac(2,"k_av");
+            const string al="{\"type\":\"clan.claim\"}";
+            Bekle(Var(av,"1. sandık") && Var(av,"4. sandık"),"Av sandık listesi");
+            if(gun==1)
+            {
+                Bekle(Var(av,"bugün hasar") && av.Any(x=>(string)x["etiket"]=="Hasar ver") &&
+                    av.All(x=>Komut(x)!=al),"Eşiğe ulaşmış sandıkta yeni üye kilidi");
+                Yap(2,al,"too-new");
+                Yap(2,Onay(av.Single(x=>Komut(x).Contains("clanboss"))));
+                var b=m.SavasOku(2);
+                var motor=SavasMotoru.Olustur(mod,b.Kurulum);
+                var adim=motor.Baslat();
+                for(int i=0;adim.Bitti==null && i<200;i++)
+                {
+                    var sec=motor.OtoSecim();
+                    var yanit=Yap(2,m.Hamle(b.Id,i,sec.BeceriId,sec.HedefId));
+                    adim=motor.Ilerle(sec.BeceriId,sec.HedefId,m.Nonce(yanit.ToJsonString()));
+                }
+                Bekle(adim.Bitti!=null,"Tepegöz savaşı");
+                var rapor=Yap(2,JsonSerializer.Serialize(new{type="battle.finish",id=b.Id,actions=Array.Empty<int>()}));
+                Bekle((long)rapor["damage"]>0,"Av hasarı");
+                Yukle();
+                av=Ac(2,"k_av");
+                Bekle(!Var(av,"bugün hasar") && av.All(x=>!Komut(x).Contains("clanboss")),"Av hakkı ve katkı");
+            }
+            var sandik=Yap(2,Komut(Islem(av,"clan.claim")));
+            int alinan=(int)sandik["tier"];
+            Bekle(alinan>0 && sandik["loot"].AsArray().Count>0,"Sandık ve ganimet");
+            Yukle();
+            av=Ac(2,"k_av");
+            Bekle(av.Count(x=>(string)x["etiket"]=="Alındı")==alinan && av.All(x=>Komut(x)!=al),"Sandık kayıt dönüşü");
+            Yap(2,al,"not-done");
+        }
+        Console.WriteLine("Oba Avı · "+halk+" · kuruluş günü, yeni üye, hasar, sandık ve ikinci ödeme engeli geçti");
     }
 }

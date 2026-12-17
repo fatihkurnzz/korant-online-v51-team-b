@@ -3,7 +3,7 @@ namespace Korant.Motor
     public sealed partial class DunyaMotoru
     {
         const string ToplulukKaynagi = @"
-import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap } from './clan.js';
+import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap,HUNT_CHESTS } from './clan.js';
 import { CLAN,ARENA,ARENA_SHOP,HALL,HISAR,leagueOf,weekKey } from './content.js';
 import { perks } from './state.js';
 import { GUARD,vsUsed } from './guard.js';
@@ -366,12 +366,20 @@ function topluluk(p,key,now,row,link,data) {
           kilit||'Al',kilit?null:{type:'clan.quest',id:x.id});
       }
       return 'Klan görevleri';
-    case 'k_av':
+    case 'k_av': {
       row('Oba Avı',data.bossUsed?'Hak bitti':'Savaş',data.bossUsed?null:{type:'battle.start',mode:'clanboss'},'','Günlük av hakkı kullanılsın mı?');
+      const {tier,claimed}=data, kilit=data.me.fresh && !(c.members.find(m=>m.me)?.dmg>0);
+      const kalan=CLAN.tiers[tier];
+      row('Klan hasarı · '+c.dmg+' · '+tier+'/'+CLAN.tiers.length+' sandık',
+        tier>claimed && !kilit?'Sandık al':'',tier>claimed && !kilit?{type:'clan.claim'}:null);
+      if(kilit) row('Yeni üyesin. Sandık için bugün hasar ver veya yarını bekle.');
       kusatma(p,c,now,row);
       link('Hisar takvimi ve sıralama','hisar');
-      if(data.tier>data.claimed) row('Av sandığı','Al',{type:'clan.claim'});
+      row(kalan?'Sonraki sandığa '+(kalan-c.dmg)+' hasar kaldı.':'Tüm sandıklar açıldı.');
+      CLAN.tiers.forEach((esik,i)=>row((i+1)+'. sandık · '+esik+' hasar · '+odulMetni(HUNT_CHESTS[i]),
+        i<claimed?'Alındı':i>=tier?'Kilitli':kilit?'Hasar ver':'Hazır'));
       return 'Oba Avı ve Hisar';
+    }
     case 'k_sancak':
       row(c.name+' · '+c.members.length+'/'+c.cap+' üye');
       if(c.notice) link('Klan duyurusunu oku','k_duyuru');

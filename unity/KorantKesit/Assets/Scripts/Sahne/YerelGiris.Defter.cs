@@ -275,7 +275,8 @@ namespace Korant.Sahne
                     "canli"=>"Canlı Meydan saati ve haklar güncellendi.",
                     "arena"=>"Liste bedelini ve haklarını kontrol et.",
                     "k_tesis"=>"Tesis bilgileri güncellendi.",
-                    "hisar" or "k_av"=>"Kuşatma bilgileri güncellendi.",
+                    "hisar"=>"Kuşatma bilgileri güncellendi.",
+                    "k_av"=>"Av ve kuşatma hakları güncellendi.",
                     _=>"Dönem yenilendi. Güncel haklarını kontrol et."
                 };
             else if(!kapandi && dunya.Guncel(once))
@@ -476,7 +477,8 @@ namespace Korant.Sahne
             {
                 if(tur.StartsWith("clan.",StringComparison.Ordinal) &&
                     r.Kod is "no-perm" or "no-member" or "no-clan" or "no-apply" or "no-invite" or "clan-full" or "rank-full"
-                        or "hq-busy" or "hq-cap" or "no-treasury" or "clan-closed" or "clan-open" or "low-power")
+                        or "hq-busy" or "hq-cap" or "no-treasury" or "clan-closed" or "clan-open" or "low-power"
+                        or "too-new" or "not-done")
                 {
                     if(await Getir(bolum,false,sayfa)) bildirim.text=r.Mesaj;
                     return;
@@ -592,6 +594,7 @@ namespace Korant.Sahne
             else if(tur=="clan.invite") bildirim.text="Klan daveti gönderildi.";
             else if(tur=="clan.rank") bildirim.text="Üyenin rütbesi değişti.";
             else if(tur=="clan.hqup") bildirim.text="Tesis yükseltmesi başladı.";
+            else if(tur=="clan.claim") bildirim.text="Oba Avı sandık ödüllerini aldın.";
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
             else if(tur=="arena.shop")
             {
