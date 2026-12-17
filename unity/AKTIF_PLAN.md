@@ -136,7 +136,9 @@ Klan kartı üye listesini, tanıtımı ve başvuru eşiğini gösterir. Duyuru 
 
 Karargâh tesislerinde hazine, maliyet, süre, mevcut etki ve sonraki seviye görünür. `--klan-yetki` iki halkta aynı 20.000 Akçelik kayıttan beş ayrı ilk yükseltme başlatır. Yetkisiz işlem, yetersiz hazine, ikinci ödeme ve seviye sınırını denetler. Kontrollü saatte 599.999 ve 600.000 ms anlarını karşılaştırır. Demirhane tamamlandığında üyenin Büyük Örs önizlemesi ile işlemde kesilen Akçe eşleşmelidir. Uygulamanın arka plandan dönüşü ve sayaç yenilemesi cihazda açık.
 
-Oba Avı ekranı dört sandığın hasar eşiğini, ödülünü ve alma durumunu gösterir. `--klan-yetki` iki halkta kuruluş gününde sandık almayı, ertesi gün katılan oyuncunun hasar vermeden ödül alamamasını ve Tepegöz savaşından sonra hakkın açılmasını sınar. Kayıt yeniden açıldığında aynı sandık ikinci kez alınamaz. Av kademesi seçimi ve hasar sıralaması açık.
+Oba Avı ekranı dört sandığın hasar eşiğini, ödülünü ve alma durumunu gösterir. `--klan-yetki` iki halkta kuruluş gününde sandık almayı, ertesi gün katılan oyuncunun hasar vermeden ödül alamamasını ve Tepegöz savaşından sonra hakkın açılmasını sınar. Kayıt yeniden açıldığında aynı sandık ikinci kez alınamaz.
+
+Topluluk ekranındaki kademe bağlantısı yapay üyeler hasar vermeden önce seçim yapılabilmesi için `ping` sonrası yerel klan kaydını okur. Yetki ve seviye denetimi `clan.hunt` komutunda kalır. Oba Avı ve Hisar ekranından bugünkü sıralama, tahmini ödüller, önceki avın ilk beşi ve posta açılır. İki halkta üç kademede savaş, ilk hasar kilidi, 1–8 katılımcı, gün değişimi ve tek seferlik posta `--klan-yetki` kapsamındadır. Klan seviyeleri yalnız test kopyasında hazırlanır. Cihazda gün değişiminde açık onayın kapanmasını ve sayfa dönüşünü denetle.
 
 ### I27 · Komut kapsamı
 
@@ -144,6 +146,7 @@ Oba Avı ekranı dört sandığın hasar eşiğini, ödülünü ve alma durumunu
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `klHunt` | Topluluk veya Oba Avı → Av kademesi | İlk hasardan önce seçim ve gün değişimi |
 | `clanClaim` | Oba Avı ve Hisar → Sandık al | Cihazda gün değişimi ve ödül görünümü |
 | `klFac` | Karargâh → Karargâh tesisleri | Cihazda onay, süre dolumu ve arka plandan dönüş |
 | `clanApply`, `clanUnapply`, `clanJoin`, `clanDecline`, `klInvite` | Klan bul ve oyuncu kartı | Süresi geçen davet ve kayıt dönüşü |

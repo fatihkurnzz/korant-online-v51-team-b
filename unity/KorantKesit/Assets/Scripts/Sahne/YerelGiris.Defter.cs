@@ -277,6 +277,7 @@ namespace Korant.Sahne
                     "k_tesis"=>"Tesis bilgileri güncellendi.",
                     "hisar"=>"Kuşatma bilgileri güncellendi.",
                     "k_av"=>"Av ve kuşatma hakları güncellendi.",
+                    "k_avSec" or "k_avSira" or "k_avSon"=>"Yeni av günü başladı.",
                     _=>"Dönem yenilendi. Güncel haklarını kontrol et."
                 };
             else if(!kapandi && dunya.Guncel(once))
@@ -478,7 +479,7 @@ namespace Korant.Sahne
                 if(tur.StartsWith("clan.",StringComparison.Ordinal) &&
                     r.Kod is "no-perm" or "no-member" or "no-clan" or "no-apply" or "no-invite" or "clan-full" or "rank-full"
                         or "hq-busy" or "hq-cap" or "no-treasury" or "clan-closed" or "clan-open" or "low-power"
-                        or "too-new" or "not-done")
+                        or "too-new" or "not-done" or "hunt-started" or "locked")
                 {
                     if(await Getir(bolum,false,sayfa)) bildirim.text=r.Mesaj;
                     return;
@@ -595,6 +596,7 @@ namespace Korant.Sahne
             else if(tur=="clan.rank") bildirim.text="Üyenin rütbesi değişti.";
             else if(tur=="clan.hqup") bildirim.text="Tesis yükseltmesi başladı.";
             else if(tur=="clan.claim") bildirim.text="Oba Avı sandık ödüllerini aldın.";
+            else if(tur=="clan.hunt") bildirim.text="Bugünkü av kademesi seçildi.";
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
             else if(tur=="arena.shop")
             {

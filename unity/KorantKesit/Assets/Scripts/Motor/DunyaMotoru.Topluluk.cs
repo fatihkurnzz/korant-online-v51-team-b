@@ -3,8 +3,8 @@ namespace Korant.Motor
     public sealed partial class DunyaMotoru
     {
         const string ToplulukKaynagi = @"
-import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap,HUNT_CHESTS } from './clan.js';
-import { CLAN,ARENA,ARENA_SHOP,HALL,HISAR,leagueOf,weekKey } from './content.js';
+import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap,HUNT_CHESTS,HUNT_DIFF,huntRankReward } from './clan.js';
+import { CLAN,ARENA,ARENA_SHOP,HALL,HISAR,leagueOf,weekKey,dayKey } from './content.js';
 import { perks } from './state.js';
 import { GUARD,vsUsed } from './guard.js';
 import { hisarOpen,nextHisar,hisarWin } from './hisar.js';
@@ -197,15 +197,69 @@ function hisarTablosu(data,now,row) {
   return data.name;
 }
 
+// clan.view yapay üyelere av hasarı yazabilir. İlk seçimde ping ile eşitlenen
+// kayıt okunur. Yetki, seviye ve ilk hasar kontrolünü clan.hunt tekrar yapar.
+function avKademesi(p,now,row,link) {
+  const kayit=p.clan && store.docs.get('clan')?.get(String(p.clan));
+  const d=kayit && JSON.parse(kayit.json);
+  if(!d || !p.clanTag || d.day!==dayKey(now)){
+    link('Klan durumunu yenile','klan');
+    return 'Av kademesi';
+  }
+  const secim=d.hunt?.diff||0, yetki=can(p.clanTag.r,'hunt');
+  row(HUNT_DIFF[secim].name+(d.hunt?.by?' · Başlatan '+d.hunt.by:'')+' · '+d.dmg+' hasar');
+  row(secim || d.dmg?'Av başladı. Yarın yeniden seçebilirsin.':
+    'Kıdemli ve üstü ilk hasardan önce bir kez seçim yapabilir.');
+  const kat=n=>String(n).replace('.',',');
+  HUNT_DIFF.forEach((h,i)=>{
+    const engel=i===secim?'Bugünkü av':secim || d.dmg?'Kilitli':d.lvl<h.lvl?'Klan Sv. '+h.lvl:!yetki?'Yetki yok':'';
+    const etki='Can ×'+kat(h.hp)+' · Saldırı ×'+kat(h.atk)+' · Katkı %'+h.credit;
+    row(h.name+' · '+etki,engel||'Başlat',engel?null:{type:'clan.hunt',diff:i},'',
+      engel?'':h.name+' başlasın mı?\n'+etki+'\nBugünkü seçim değiştirilemez.');
+  });
+  link('Oba Avı ve Hisar','k_av');
+  return 'Av kademesi';
+}
+
+function avSirasi(data,row,link,onceki) {
+  // clan.view ve gün sonu ödemesi aynı hasar sırasını kullanır. Eşitlikte sırayı koru.
+  const uyeler=data.clan.members, vuran=uyeler.filter(m=>m.dmg>0);
+  const ben=uyeler.find(m=>m.me), son=data.hunt.last;
+  if(onceki){
+    if(son){
+      row('Önceki av · '+son.dmg+' hasar · '+son.tier+' sandık');
+      son.top.slice(0,5).forEach((m,i)=>row((i+1)+'. '+m.name+' · '+m.dmg+' hasar',
+        ben && String(m.id)===String(ben.id)?'Sen':''));
+    } else row('Önceki av kaydı yok.');
+    link('Ödül postası','posta');
+    return 'Önceki av';
+  }
+  row('Bugün · '+vuran.length+' katılımcı · '+data.clan.dmg+' hasar');
+  const yer=vuran.indexOf(ben)+1;
+  if(ben) row(yer?'Sıran '+yer+' · '+ben.dmg+' hasar':'Bugün henüz hasar vermedin.');
+  if(son) link('Önceki av · İlk beş','k_avSon');
+  link('Sıralama ödülleri · Posta','posta');
+  row('Ödül katılıma göre değişir. Gün sonunda klanda kalmalısın.');
+  if(!vuran.length) row('Henüz hasar veren yok.');
+  vuran.forEach((m,i)=>{
+    const r=huntRankReward(i+1,vuran.length);
+    row((i+1)+'. '+m.name+' · '+m.dmg+' hasar',m.me?'Sen':'');
+    if(r) row(r.nisan+' nişan · '+odulMetni(r.give),(i+1)+'. ödülü');
+  });
+  return 'Av sıralaması';
+}
+
 function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){
     case 'sosyal':
       link('Posta','posta');link('Arkadaşlar','arkadas');link('Sohbet','kanal');
       link(p.clan?'Klanım':'Klan bul',p.clan?'k_hq':'klan');
+      if(p.clan && can(p.clanTag?.r,'hunt')) link('Oba Avı · İlk hasardan önce kademe seç','k_avSec');
       if(!p.clan&&p.lvl>=UNLOCK.clan) row('Klan kur · '+CLAN.cost+' Akçe','Ad seç',null,'yaz:klan',CLAN.cost+' Akçe karşılığında klan kurulsun mu?');
       link('Oyuncu sıralaması','siralama');
       return 'Topluluk';
+    case 'k_avSec': return avKademesi(p,now,row,link);
     case 'posta':
       for(const x of data.mail){
         const alma=x.item||x.give.length>0;
@@ -367,12 +421,16 @@ function topluluk(p,key,now,row,link,data) {
       }
       return 'Klan görevleri';
     case 'k_av': {
-      row('Oba Avı',data.bossUsed?'Hak bitti':'Savaş',data.bossUsed?null:{type:'battle.start',mode:'clanboss'},'','Günlük av hakkı kullanılsın mı?');
+      const av=HUNT_DIFF[data.hunt.diff];
+      row('Oba Avı · '+av.name,data.bossUsed?'Hak bitti':'Savaş',data.bossUsed?null:{type:'battle.start',mode:'clanboss'},'',
+        av.name+' · Tepegöz için günlük av hakkı kullanılsın mı?');
       const {tier,claimed}=data, kilit=data.me.fresh && !(c.members.find(m=>m.me)?.dmg>0);
       const kalan=CLAN.tiers[tier];
       row('Klan hasarı · '+c.dmg+' · '+tier+'/'+CLAN.tiers.length+' sandık',
         tier>claimed && !kilit?'Sandık al':'',tier>claimed && !kilit?{type:'clan.claim'}:null);
       if(kilit) row('Yeni üyesin. Sandık için bugün hasar ver veya yarını bekle.');
+      link('Av kademesi · Klan katkısı %'+av.credit,'k_avSec');
+      link('Bugünkü hasar sıralaması ve önceki av','k_avSira');
       kusatma(p,c,now,row);
       link('Hisar takvimi ve sıralama','hisar');
       row(kalan?'Sonraki sandığa '+(kalan-c.dmg)+' hasar kaldı.':'Tüm sandıklar açıldı.');
@@ -380,6 +438,7 @@ function topluluk(p,key,now,row,link,data) {
         i<claimed?'Alındı':i>=tier?'Kilitli':kilit?'Hasar ver':'Hazır'));
       return 'Oba Avı ve Hisar';
     }
+    case 'k_avSira': case 'k_avSon': return avSirasi(data,row,link,k==='k_avSon');
     case 'k_sancak':
       row(c.name+' · '+c.members.length+'/'+c.cap+' üye');
       if(c.notice) link('Klan duyurusunu oku','k_duyuru');

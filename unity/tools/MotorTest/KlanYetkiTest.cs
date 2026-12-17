@@ -71,10 +71,14 @@ static class KlanYetkiTest
         JsonArray Ac(int id,string k)
         {
             string yol=Ping(id,k);
-            var veri=Yap(id,ToplulukSorgusu.Oku(yol));
-            var menu=m.Menu(m.OyuncuJson(id),yol,zaman.Simdi,veri.ToJsonString());
+            var sorgu=ToplulukSorgusu.Oku(yol);
+            var veri=sorgu==null?null:Yap(id,sorgu);
+            var menu=m.Menu(m.OyuncuJson(id),yol,zaman.Simdi,veri?.ToJsonString()??"{}");
             Bekle(!menu.Contains("undefined") && !menu.Contains("NaN"),yol+" eksik alan");
-            return JsonNode.Parse(menu)["rows"].AsArray();
+            var pano=JsonNode.Parse(menu);
+            if(yol is "k_avSec" or "k_avSira" or "k_avSon")
+                Bekle((long)pano["yenile"]==(zaman.Simdi+10800000)/86400000*86400000+75600000,"Av gün sınırı");
+            return pano["rows"].AsArray();
         }
         string Al(int id,string k,string tip,string rutbe=null)=>Onay(Islem(Ac(id,k),tip,rutbe));
         string Rutbe(int id,int hedef,string ad)=>Al(id,"k_uye:"+hedef,"clan.rank",ad);
@@ -277,6 +281,24 @@ static class KlanYetkiTest
         Yap(1,JsonSerializer.Serialize(new{type="clan.rank",id=ucuncu.Substring(6),rank="yardimci"}),"rank-full");
         Console.WriteLine("Klan · "+halk+" · 3 gün sınırı, yapay üye, devir yasağı ve yardımcı kotası geçti");
 
+        long Avlan(JsonArray av,int kademe,int id=2)
+        {
+            Yap(id,Onay(av.Single(x=>Komut(x).Contains("clanboss"))));
+            Bekle((int)Durum(id)["battle"]["opts"]["diff"]==kademe,"Savaşa taşınan av kademesi");
+            var b=m.SavasOku(id);
+            var motor=SavasMotoru.Olustur(mod,b.Kurulum);
+            var adim=motor.Baslat();
+            for(int i=0;adim.Bitti==null && i<200;i++)
+            {
+                var sec=motor.OtoSecim();
+                var yanit=Yap(id,m.Hamle(b.Id,i,sec.BeceriId,sec.HedefId));
+                adim=motor.Ilerle(sec.BeceriId,sec.HedefId,m.Nonce(yanit.ToJsonString()));
+            }
+            Bekle(adim.Bitti!=null,"Tepegöz savaşı");
+            var rapor=Yap(id,JsonSerializer.Serialize(new{type="battle.finish",id=b.Id,actions=Array.Empty<int>()}));
+            Bekle((long)rapor["damage"]>0,"Av hasarı");
+            return (long)rapor["damage"];
+        }
         // Sandık eşiğini klanın kendi yapay üyeleri geçsin. Oyuncu hasarını gerçek av yazar.
         foreach(int gun in new[]{0,1})
         {
@@ -292,19 +314,7 @@ static class KlanYetkiTest
                 Bekle(Var(av,"bugün hasar") && av.Any(x=>(string)x["etiket"]=="Hasar ver") &&
                     av.All(x=>Komut(x)!=al),"Eşiğe ulaşmış sandıkta yeni üye kilidi");
                 Yap(2,al,"too-new");
-                Yap(2,Onay(av.Single(x=>Komut(x).Contains("clanboss"))));
-                var b=m.SavasOku(2);
-                var motor=SavasMotoru.Olustur(mod,b.Kurulum);
-                var adim=motor.Baslat();
-                for(int i=0;adim.Bitti==null && i<200;i++)
-                {
-                    var sec=motor.OtoSecim();
-                    var yanit=Yap(2,m.Hamle(b.Id,i,sec.BeceriId,sec.HedefId));
-                    adim=motor.Ilerle(sec.BeceriId,sec.HedefId,m.Nonce(yanit.ToJsonString()));
-                }
-                Bekle(adim.Bitti!=null,"Tepegöz savaşı");
-                var rapor=Yap(2,JsonSerializer.Serialize(new{type="battle.finish",id=b.Id,actions=Array.Empty<int>()}));
-                Bekle((long)rapor["damage"]>0,"Av hasarı");
+                Avlan(av,0);
                 Yukle();
                 av=Ac(2,"k_av");
                 Bekle(!Var(av,"bugün hasar") && av.All(x=>!Komut(x).Contains("clanboss")),"Av hakkı ve katkı");
@@ -318,5 +328,100 @@ static class KlanYetkiTest
             Yap(2,al,"not-done");
         }
         Console.WriteLine("Oba Avı · "+halk+" · kuruluş günü, yeni üye, hasar, sandık ve ikinci ödeme engeli geçti");
+
+        // Yalnız klan seviyesi hazırlanır. Hasar, rütbe, sıralama ve posta ortak motorla ilerler.
+        zaman.Botlar=false;
+        zaman.Simdi=an;
+        m.DepoYukle(acikKlan);
+        Yap(2,Al(2,"klan","clan.join"));
+        var ikiUye=m.DepoJson();
+        void Seviye(int n)
+        {
+            var d=JsonNode.Parse(ikiUye);
+            var belge=d["docs"].AsArray().Single(x=>(string)x[0]=="clan")[1].AsArray().Single(x=>(string)x["id"]==klan);
+            var kayit=JsonNode.Parse((string)belge["json"]);
+            kayit["lvl"]=n;
+            belge["json"]=kayit.ToJsonString();
+            m.DepoYukle(d.ToJsonString());
+            zaman.Simdi=an;
+        }
+        string AvSec(int id,int zorluk)=>Onay(Ac(id,"k_avSec").Single(x=>Komut(x)!="" && (int)JsonNode.Parse(Komut(x))["diff"]==zorluk));
+        Seviye(3);
+        Bekle(Ac(1,"k_avSec").All(x=>Komut(x)==""),"Av seviye sınırı");
+        Yap(1,"{\"type\":\"clan.hunt\",\"diff\":1}","locked");
+        Seviye(4);
+        Bekle(Ac(1,"k_avSec").Count(x=>Komut(x)!="")==1,"Azgın Av eşiği");
+        var azgin=AvSec(1,1);
+        Yap(2,azgin,"no-perm");
+        Yap(1,Rutbe(1,2,"kidemli"));
+        Bekle(Yol(Ac(2,"sosyal"),"k_avSec"),"Kıdemli hızlı yolu");
+        Yap(2,AvSec(2,1));
+        Yap(1,azgin,"hunt-started");
+        Yukle();
+        Bekle(Var(Ac(1,"k_avSec"),"Başlatan Doruk"),"Başlatan ve kayıt");
+        var ilkAv=Ac(2,"k_av");
+        Bekle(Yol(ilkAv,"k_avSira") && Yol(ilkAv,"k_avSec") && Var(ilkAv,"Azgın Av"),"Av yolları");
+        long hasar=Avlan(ilkAv,1);
+        var sira=Ac(2,"k_avSira");
+        Bekle(Var(sira,"1. Doruk · "+hasar+" hasar") && Var(sira,"10 nişan") && Yol(sira,"posta"),"Tek katılımcı ödülü");
+        bool AvPostasi(JsonNode x)=>Ad(x).Contains("Oba Avı sıralaması");
+        long gece=(zaman.Simdi+10800000)/86400000*86400000+75600000;
+        zaman.Simdi=gece-12201;
+        Bekle(!Ac(2,"posta").Any(AvPostasi) && zaman.Simdi==gece-1,"Erken sıralama postası");
+        zaman.Simdi=gece;
+        Bekle(m.Gonder(2,"{\"type\":\"ping\"}",zaman).Tamam,"Gün dönüşü");
+        Yukle();
+        sira=Ac(2,"k_avSira");
+        Bekle(Var(sira,"Bugün · 0 katılımcı") && Yol(sira,"k_avSon"),"Av gün değişimi");
+        var oncekiAv=Ac(2,"k_avSon");
+        Bekle(Var(oncekiAv,"Önceki av · "+hasar) && Var(oncekiAv,"1. Doruk"),"Önceki av");
+        Bekle(Var(Ac(1,"k_av"),"Olağan Av") && !Ac(1,"posta").Any(AvPostasi),"Günlük kademe ve katılmayan üye");
+        var mektup=Komut(Ac(2,"posta").Single(AvPostasi));
+        int nisan=(int)Durum(2)["nisan"];
+        Yap(2,mektup);
+        Yukle();
+        Yap(2,mektup,"no-mail");
+        Bekle((int)Durum(2)["nisan"]==nisan+10 && !Ac(2,"posta").Any(AvPostasi),"Ödül bir kez");
+        Seviye(8);
+        zaman.Botlar=true;
+        Bekle(Yol(Ac(1,"sosyal"),"k_avSec") && !Yol(Ac(2,"sosyal"),"k_avSec"),"Yapay üyeler açıkken ilk seçim");
+        var kudurmus=AvSec(1,2);
+        Yap(1,kudurmus);
+        Yukle();
+        Avlan(Ac(2,"k_av"),2);
+        // Reis her sorguda bir yapay üye daha alır. 5 ve 8 saldıran sınırlarında ödül değişir.
+        for(int kisi=2;kisi<=7;kisi++)
+        {
+            sira=Ac(1,"k_avSira");
+            Bekle(Var(sira,"Bugün · "+kisi+" katılımcı"),"Hasar sırası "+kisi);
+            Bekle(sira.Count(x=>Ad(x).StartsWith("10 nişan ·"))==(kisi<5?kisi:kisi-3),"Katılım ödülü "+kisi);
+            Bekle(sira.Count(x=>Ad(x).StartsWith("60 nişan ·"))==(kisi<5?0:1) &&
+                sira.Count(x=>Ad(x).StartsWith("40 nişan ·"))==(kisi<5?0:2),"Kürsü ödülü "+kisi);
+        }
+        Avlan(Ac(1,"k_av"),2,1);
+        sira=Ac(2,"k_avSira");
+        Bekle(Var(sira,"Bugün · 8 katılımcı") && sira.Count(x=>Ad(x).StartsWith("25 nişan ·"))==5,"Sekiz kişi");
+        int Tahmin(string ad)
+        {
+            int i=Array.FindIndex(sira.ToArray(),x=>Ad(x).Contains(". "+ad+" ·"));
+            Bekle(i>=0,"Katılımcı "+ad);
+            return int.Parse(Ad(sira[i+1]).Split(' ')[0]);
+        }
+        var tutar=new[]{Tahmin(adlar[0]),Tahmin(adlar[1])};
+        zaman.Simdi=gece;
+        Yukle();
+        foreach(int id in new[]{1,2})
+        {
+            var posta=Ac(id,"posta").Single(AvPostasi);
+            int once=(int)Durum(id)["nisan"];
+            Yap(id,Komut(posta));
+            Bekle((int)Durum(id)["nisan"]==once+tutar[id-1],"Tahmin ile posta eşleşmesi");
+        }
+        Bekle(Ac(2,"k_avSon").Count(x=>Ad(x).Contains(". ") && Ad(x).EndsWith(" hasar"))==5,"Önceki av ilk beş");
+        Seviye(8);
+        Ac(1,"k_av");
+        Bekle(Ac(1,"k_avSec").All(x=>Komut(x)==""),"İlk hasar kilidi");
+        Yap(1,kudurmus,"hunt-started");
+        Console.WriteLine("Av sırası · "+halk+" · 3 kademe, yetki, ilk hasar, 1–8 katılımcı, gece sınırı, önceki av ve tek posta geçti");
     }
 }

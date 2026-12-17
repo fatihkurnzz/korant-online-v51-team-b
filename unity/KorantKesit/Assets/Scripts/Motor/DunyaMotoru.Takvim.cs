@@ -76,6 +76,7 @@ function yenilemeAni(key,now,p) {
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);
     case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
+    case 'k_avSec': case 'k_avSira': case 'k_avSon':
     case 'k_gorev': case 'k_hazine': case 'meydanMarket': return nextDayAt(now);
     default: return 0;
   }
