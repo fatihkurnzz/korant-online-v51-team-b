@@ -215,6 +215,8 @@ namespace Korant.Sahne
                 await PayeOku();
                 if(kapandi || !dunya.Guncel(once)) return false;
             }
+            if(k=="canli")
+                ek=PlayerPrefs.GetInt(YerelSavas.UzunSureAnahtari,0)==1?"{\"uzun\":true}":"{}";
             if(k=="sefer")
                 ek="{\"kademe\":"+PlayerPrefs.GetInt(ZorlukAnahtari(),0).ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
             long istek=ekran;
@@ -261,6 +263,7 @@ namespace Korant.Sahne
                     "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",
                     "akin" or "akinSira"=>"Akın saati ve sıralaması güncellendi.",
+                    "canli"=>"Canlı Meydan saati ve haklar güncellendi.",
                     "arena"=>"Liste bedelini ve haklarını kontrol et.",
                     "hisar" or "k_av"=>"Kuşatma bilgileri güncellendi.",
                     _=>"Dönem yenilendi. Güncel haklarını kontrol et."
@@ -395,6 +398,14 @@ namespace Korant.Sahne
                 await Baslat(ortak);
                 return;
             }
+            if(s.hedef=="canliSure" && bolum=="canli")
+            {
+                string anahtar=YerelSavas.UzunSureAnahtari;
+                PlayerPrefs.SetInt(anahtar,PlayerPrefs.GetInt(anahtar,0)==1?0:1);
+                PlayerPrefs.Save();
+                await Getir(bolum);
+                return;
+            }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }
             if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
             if(s.hedef=="kapat") { KapatDefter(); return; }
@@ -470,6 +481,7 @@ namespace Korant.Sahne
             if(tur is "item.equip" or "item.unequip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
             else if(tur=="item.sell") ses.Oynat("ui.sale");
             else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
+            if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
             if(s.komut.Contains("\"fish.cast\"")) { At(r.SonucJson); return; }
             if(s.komut.Contains("\"battle.start\""))
             {

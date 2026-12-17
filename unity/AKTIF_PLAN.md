@@ -124,6 +124,12 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### Canlı Meydan
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --meydan` iki halkla 13.00 ve 21.00 TSİ eşleşmelerini, 29/30 seviye sınırını, ortak Meydan hakkını, rakip kısıtlarını, ayrı puanları ve ilk hamleden dönüşü sınar. Yerel eşleşme mevcut oyun motorunu kullanır. Yeni bir çevrimiçi hizmet kurulmaz.
+
+Unity ve cihazda Canlı Meydan ekranında süreyi 15 saniyeden 30 saniyeye uzat. Hamle beklerken sürenin azaldığını, süre dolduğunda tek bir otomatik seçim yapıldığını, sonraki turda elle oynanabildiğini ve arka plandan dönüşte hamlenin tekrarlanmadığını doğrula. Normal Meydan ve parti sayacını ayrıca denetle.
+
 ### Dünya Baskını
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --baskin` iki halkın aynı geçici kayıtta Karaduman’a saldırmasını, yarıda dönüşü, ortak hasarı, Köz payını, gün ve hafta geçişini, iki ödül postasını ve yinelenen teslimin reddini sınar. Başlangıç havuzu ilk barajın bir puan altındadır. Ekipman ve başlangıç Köz bakiyesi sentetiktir. Savaş, hak, sıralama ve ödül işlemleri ortak oyun kaynaklarından gelir.

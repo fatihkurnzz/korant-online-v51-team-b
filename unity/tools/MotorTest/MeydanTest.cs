@@ -85,8 +85,22 @@ static class MeydanTest
             int i=0;
             while(r.Bitti==null && i<310)
             {
+                if(kip=="live")
+                {
+                    bool uzun=i%2!=0;
+                    int sn=b.HamleSuresi(uzun);
+                    var sayac=new CanliHamleSaati();
+                    Bekle(sn==(uzun?30:15) && !sayac.Doldu(saat.Simdi),"Canlı hamle süresi");
+                    sayac.Ac(saat.Simdi,sn);
+                    Bekle(sayac.Kalan(saat.Simdi)==sn,"İlk saniye");
+                    saat.Simdi+=sn*1000;
+                    Bekle(!sayac.Doldu(saat.Simdi-1) && sayac.Kalan(saat.Simdi-1)==1 &&
+                        sayac.Doldu(saat.Simdi) && sayac.Kalan(saat.Simdi)==0,"Otomatik hamle sınırı");
+                    sayac.Kapat();
+                    Bekle(!sayac.Etkin && !sayac.Doldu(saat.Simdi+1000),"İkinci hamleyi tetikleme");
+                }
+                else saat.Simdi+=1000;
                 var h=savas.OtoSecim();
-                saat.Simdi+=1000;
                 var hamle=Yap(m.Hamle(b.Id,i++,h.BeceriId,h.HedefId));
                 r=savas.Ilerle(h.BeceriId,h.HedefId,m.Nonce(hamle.SonucJson));
                 Oku(r);
@@ -94,6 +108,7 @@ static class MeydanTest
                 m=DunyaMotoru.Olustur(mod,m.DepoJson());
                 var k=m.SavasOku(1);
                 Bekle(k.Id==b.Id && k.Kurulum==b.Kurulum && k.Gecmis.Count==1,"Başlamış savaş "+kip);
+                Bekle(k.HamleSaniyesi==b.HamleSaniyesi && k.HamleSaniyesi==(kip=="live"?15:0),"Hamle süresi kaydı");
                 var ilk=k.Gecmis[0];
                 savas=SavasMotoru.Olustur(mod,k.Kurulum);
                 savas.Baslat();
@@ -116,6 +131,14 @@ static class MeydanTest
                 var ad=noktalar.Select((x,j)=>(j+1)+". "+(x=="A"?"Zafer":x=="B"?"Yenilgi":"Berabere"));
                 Bekle((string)kart["ayrinti"]==string.Join(" · ",ad) && (string)kart["puan"]=="Sancak · "+puan+"/3 nokta"
                     && (bool)kart["berabere"]==(r.Bitti=="D"),"Üç raunt kartı");
+            }
+            else if(kip=="live")
+            {
+                var son=Durum();
+                int puan=(int)s["rating"];
+                Bekle((string)kart["puan"]=="Canlı · "+(puan>0?"+":"")+puan+" puan · Toplam "+(1000+puan) &&
+                    (bool)kart["berabere"]==(r.Bitti=="D") && ((int?)son["arena"]["live"]??1000)==1000+puan,"Canlı puan");
+                if(r.Bitti!="D") Bekle((int)s["loot"].AsArray().Single(x=>(string)x["t"]=="san")["n"]==(r.Bitti=="A"?45:12),"Canlı Şan");
             }
             else Bekle(((string)kart["puan"]).StartsWith(kip=="arena"?"Meydan · ":"Hisar · "+s["score"]+" ") &&
                 (bool)kart["berabere"]==(r.Bitti=="D"),"Sonuç kartı "+kip);
@@ -215,6 +238,58 @@ static class MeydanTest
         saat.Simdi=oncekiSaat;
         saat.Tohum=oncekiTohum;
 
+        const long ogle=1800007200000, aksam=ogle+8*3600000;
+        const string ara="{\"type\":\"live.find\"}", canli="{\"type\":\"battle.start\",\"mode\":\"live\"}";
+        JsonNode Sureli(bool uzun=false)=>JsonNode.Parse(m.Menu(m.OyuncuJson(1),"canli",saat.Simdi,uzun?"{\"uzun\":true}":"{}"));
+        Bekle((string)Satir(ilkListe,"Canlı Meydan")["hedef"]=="canli","Canlı Meydan yolu");
+        Kur(p=>p["lvl"]=29);
+        saat.Simdi=ogle;
+        Bekle((string)Sureli()["rows"][0]["etiket"]=="Sv. 30 gerekli","Canlı kilit");
+        Red(ara,"locked");
+        Kur(p=>{p["lvl"]=30;p["daily"]["arena"]=9;});
+        var sonHak=m.DepoJson();
+        foreach(long an in new[]{ogle,aksam})
+        {
+            m.DepoYukle(sonHak);
+            saat.Simdi=an-1;
+            var kapali=Sureli();
+            Bekle(Komut(kapali["rows"][0])=="" && (long)kapali["yenile"]==an,"Açılış öncesi");
+            Red(ara,"closed");
+            saat.Simdi=an;
+            Red(canli,"no-opponent");
+            var pano=Sureli();
+            Bekle((long)pano["yenile"]==an+3600000 && Komut(pano["rows"][0])==ara,"Canlı saat aralığı");
+            Yap(ara);
+            var aday=Durum()["arena"]["liveOpp"];
+            var hazir=m.DepoJson();
+            Bekle(aday!=null && (string)aday["faction"]!=halk && (int)Durum()["daily"]["arena"]==9,"Ücretsiz eşleşme");
+            Bekle(Giris(Sureli()["rows"][1])==canli && ((string)Sureli(true)["rows"][1]["uyari"]).Contains("30 sn") &&
+                (string)Sureli()["rows"][2]["hedef"]=="canliSure","Kurallar ve süre uzatma");
+            Kur(p=>p["arena"]["liveOpp"]["faction"]=halk);
+            Bekle(Komut(Sureli()["rows"][1])=="","Aynı halk");
+            Red(canli,"same-race");
+            m.DepoYukle(hazir);
+            Kur(p=>p["daily"]["vs"]=new JsonObject{[aday["id"].ToString()]=3});
+            Bekle((string)Sureli()["rows"][1]["etiket"]=="Rakip sınırı","Rakip kısıtı");
+            Red(canli,"same-opponent");
+            m.DepoYukle(hazir);
+            Kur(p=>p["daily"]["arena"]=10);
+            Red(ara,"no-ticket");
+            Red(canli,"no-ticket");
+            m.DepoYukle(hazir);
+            saat.Simdi=an+3600000;
+            Bekle(Komut(Sureli()["rows"][1])=="","Süresi dolan eşleşme");
+            Red(canli,"closed");
+            saat.Simdi--;
+            Yap(canli);
+            Bekle(Durum()["arena"]["liveOpp"]==null && (int)Durum()["daily"]["arena"]==10,"Tek hakla başlama");
+            Oyna("live");
+            Bekle((int)Durum()["arena"]["rating"]==(int)sonuc["rating"]+(int)giris["arena"]["rating"] &&
+                (int)Durum()["daily"]["arena"]==10,"Meydan puanı korunur, hak paylaşılır");
+        }
+        m.DepoYukle(tabanSancak);
+        saat.Simdi=oncekiSaat;
+        saat.Tohum=oncekiTohum;
         // Aynı haftanın serbest saldırıları ve Cumartesi kuşatması ayrı sayaçlardır.
         const string kusatma="{\"type\":\"battle.start\",\"mode\":\"siege\"}";
         Kur(p=>p["lvl"]=40);

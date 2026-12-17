@@ -8,14 +8,42 @@ import { CLAN,ARENA,HISAR,leagueOf,weekKey } from './content.js';
 import { perks } from './state.js';
 import { GUARD,vsUsed } from './guard.js';
 import { hisarOpen,nextHisar,hisarWin } from './hisar.js';
-import { sameRace } from './pvp.js';
+import { sameRace,ARENA_PTS } from './pvp.js';
 import { RODS,FISH,fishOf,fishLeft,fishPrice } from './balik.js';
 function ucretsizMeydan(p) {
   return p.arena.opp.length ? p.arena.oppAt+ARENA.refreshMs : 0;
 }
+function meydanHakki(p,now) {
+  return Math.max(0,ARENA.tickets+(p.daily.arenaBonus||0)+perks(p,now).tickets-used(p,'arena'));
+}
+function canliMeydan(p,now,row,data) {
+  const h=hourOf(now), acik=h===13||h===21, hak=meydanHakki(p,now), o=p.arena.liveOpp;
+  const sure=RULES.live.timer*(data.uzun?2:1), kesif=kesifActive(p,now), nobet=nobetLocked(p,now);
+  const premium=p.premium?.until, gece=nextDayAt(now), saat=3600000;
+  const pencere=gece-24*saat+(acik?h+1:h<13?13:h<21?21:37)*saat;
+  let yenile=Math.min(gece,pencere);
+  if(premium>now) yenile=Math.min(yenile,premium);
+  if(kesif) yenile=Math.min(yenile,p.kesif.end);
+  if(nobet) yenile=Math.min(yenile,slotAt(p.nobet.br,p.nobet.start,now).end);
+  const engel=p.lvl<UNLOCK.live?'Sv. '+UNLOCK.live+' gerekli':p.battle?'Savaş sürüyor':
+    nobet?'Nöbet sürüyor':kesif?'Keşif sürüyor':!acik?'Kapalı':!hak?'Hak bitti':'';
+  const ad='Canlı puan '+(p.arena.live??1000)+' · Meydan hakkı '+hak;
+  row(ad,engel||(o?'Yeni rakip ara':'Rakip ara'),engel?null:{type:'live.find'});
+  if(o) {
+    const ret=engel||(!FACTIONS[o.faction]?'Yeni rakip ara':sameRace(o.faction,p.faction)?'Aynı halk':
+      o.id!=null&&vsUsed(p,o.id)>=GUARD.arenaSameOpp?'Rakip sınırı':'');
+    row(o.name+' · '+(FACTIONS[o.faction]?.name||'Halk bilinmiyor')+' · Sv. '+o.lvl+' · '+o.rating+' puan',ret||'Düello',ret?null:{type:'battle.start',mode:'live'},'',
+      o.name+' · '+sure+' sn/hamle · 1 Meydan hakkı kullanılsın mı?');
+  }
+  row('Hamle süresi '+sure+' sn · Süre dolunca otomatik hamle',data.uzun?'Normal süre':'Süreyi uzat',null,'canliSure');
+  row('Her gün 13.00–14.00 ve 21.00–22.00 TSİ · Yerel eşleşme');
+  row(ARENA.turnCap+' turda kazanan çıkmazsa beraberlik · Hız 1×');
+  row('Zafer +'+ARENA_PTS.win+' puan ve '+RULES.live.san[0]+' Şan · Yenilgi '+RULES.live.san[1]+' Şan');
+  return {baslik:'Canlı Meydan',yenile,sayac:yenile===pencere?(acik?'Kapanışa':'Açılışa'):'Yenilenme'};
+}
 function meydan(p,now,row,data) {
   const a=p.arena;
-  const hak=Math.max(0,ARENA.tickets+(p.daily.arenaBonus||0)+perks(p,now).tickets-used(p,'arena'));
+  const hak=meydanHakki(p,now);
   row(leagueOf(a.rating).name+' · '+a.rating+' puan · '+hak+' hak'+(data.defGain?' · Savunma +'+data.defGain:''));
   for(const [opp,x] of data.opp.entries()){
     const o=a.opp[opp];
@@ -31,6 +59,7 @@ function meydan(p,now,row,data) {
     p.akce<bedel?null:{type:'arena.list',refresh:true},'',
     bedel?'Listeyi şimdi yenilemek için '+bedel+' Akçe harcansın mı?':'Rakip listesi ücretsiz yenilensin mi?');
   row('Sancak Savaşı · 3 kontrol noktası','Karşılaşma',null,'banner');
+  row('Canlı Meydan · Süreli düello','Aç',null,'canli');
   return 'Meydan';
 }
 

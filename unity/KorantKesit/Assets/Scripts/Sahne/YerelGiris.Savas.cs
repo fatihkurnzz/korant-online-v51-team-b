@@ -52,7 +52,7 @@ namespace Korant.Sahne
                 SavasSonucu sonuc=null;
                 ses.SavasaGec();
                 ses.Ortam(null);
-                ses.Muzik(baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
+                ses.Muzik(kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;
                 yon.YerelSonuc=s=>sonuc=s;
@@ -129,6 +129,7 @@ namespace Korant.Sahne
                     gecmis.Push(("baskin",0));
                     await Getir("baskinSonuc",true,0,baskinSonucu);
                 }
+                else if(kayit.Kip=="live") await Getir("canli",true);
                 else if(halkSavasi || kayit.Kip=="akin") await Getir(kayit.Kip,true);
             }
             if(!kapandi && oyuncu==pid && hata!=null)

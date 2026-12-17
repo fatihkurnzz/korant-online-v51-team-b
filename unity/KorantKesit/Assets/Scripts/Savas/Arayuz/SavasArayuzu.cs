@@ -74,6 +74,8 @@ namespace Korant.Savas.Arayuz
         readonly string[] _yuvaBeceri = new string[6];
         readonly int[] _yuvaSecenek = new int[6];
         KurulumMetaIcerigi _meta;
+        readonly CanliHamleSaati _canliSaat=new CanliHamleSaati();
+        static long GercekAn => (long)(Time.realtimeSinceStartupAsDouble*1000);
         BeceriSecimIstegi _istek;
         readonly Dictionary<int,(int can,int mana)> _iksirler=new Dictionary<int,(int,int)>();
         Action<OyuncuSecimi> _geriCagri;
@@ -409,6 +411,11 @@ namespace Korant.Savas.Arayuz
                 Gonder(null); // Güncel oyuncuyu göster, sonra seçimi motora bırak.
                 return;
             }
+            if (_yerelKayit?.Kip=="live")
+            {
+                bool uzun=PlayerPrefs.GetInt(YerelSavas.UzunSureAnahtari,0)==1;
+                _canliSaat.Ac(GercekAn,_yerelKayit.HamleSuresi(uzun));
+            }
             int varsayilan = VarsayilanYuva(istek);
             YuvaSec(varsayilan);
             _beceriCubugu?.Etkilesim(true);
@@ -487,6 +494,12 @@ namespace Korant.Savas.Arayuz
 
         void Update()
         {
+            if(_canliSaat.Etkin)
+            {
+                long an=GercekAn;
+                if(_canliSaat.Doldu(an)) Gonder(null);
+                else _kontrol?.HamleSayaci(_canliSaat.Kalan(an));
+            }
             if(_yerelKayit?.Oda!=null && _kontrol!=null)
                 _kontrol.HamleSayaci(DonemSaati.Saniye(_yerelKayit.HamleSonu,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
             if (!_sonucBekliyor) return;
@@ -836,6 +849,8 @@ namespace Korant.Savas.Arayuz
         void Gonder(OyuncuSecimi secim)
         {
             var geri = _geriCagri;
+            if (geri==null) return;
+            if (_canliSaat.Doldu(GercekAn)) secim=null;
             if (secim != null && !secim.BeceriId.StartsWith("@", StringComparison.Ordinal)) _sonKullanilan = secim.BeceriId;
             SecimiKapat();
             geri?.Invoke(secim);
@@ -843,6 +858,11 @@ namespace Korant.Savas.Arayuz
 
         void SecimiKapat()
         {
+            if (_canliSaat.Etkin)
+            {
+                _canliSaat.Kapat();
+                _kontrol?.HamleSayaci(-1);
+            }
             _istek = null;
             _geriCagri = null;
             _seciliYuva = -1;

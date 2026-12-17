@@ -40,12 +40,12 @@ namespace Korant.Savas.Arayuz
 
         long _sonSaniye=-1;
 
-        // Ortak savaşın sabit hız alanında kalan hamle süresi gösterilir.
+        // Ortak savaş ve süreli düello aynı sabit hız alanını kullanır.
         public void HamleSayaci(long saniye)
         {
             if(_hizP==null || saniye==_sonSaniye) return;
             _sonSaniye=saniye;
-            _hizP.Yaz(saniye+" sn");
+            _hizP.Yaz(saniye<0?"1×":saniye+" sn");
         }
 
         public void Ayarla(bool otomatik, bool otoIksir, int hiz, bool hizIzinli)

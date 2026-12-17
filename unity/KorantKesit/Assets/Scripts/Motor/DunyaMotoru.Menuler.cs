@@ -145,6 +145,7 @@ function panel(p,key,now,data) {
   if(key==='savasOdulu') {
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
+    if(data.mode==='live') puan='Canlı · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+(p.arena.live??1000);
     if(data.mode==='nobet' && data.nobet) puan='Nöbet · '+data.nobet.w+' dalga · '+data.nobet.d+' hasar';
     if(data.mode==='anit' && data.anit) {
       const a=data.anit;
@@ -376,6 +377,9 @@ function panel(p,key,now,data) {
     default:
       if(key==='nobet') {
         etkinlik=kristalNobeti(p,now,data,row);
+        baslik=etkinlik.baslik;
+      } else if(key==='canli') {
+        etkinlik=canliMeydan(p,now,row,data);
         baslik=etkinlik.baslik;
       } else if(key==='baskin'||key==='baskinSira'||key==='baskinOdul') {
         etkinlik=baskinPanosu(p,key,now,data,row,link);
