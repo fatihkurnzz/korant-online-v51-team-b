@@ -17,6 +17,22 @@ namespace Korant.Sahne
         Text yaziIslemi;
         readonly KlanArama klanArama=new KlanArama();
 
+        readonly PazarArama pazarArama=new PazarArama();
+
+        async Task PazarSuz(string yol,string metin=null)
+        {
+            if(bolum!="ilan" || string.IsNullOrEmpty(pazarArama.Veri.liste)) return;
+            if(DonemBitti(Simdi)) { await DonemYenile(); return; }
+            int no=pazarArama.Veri.suzgec?sayfa:0;
+            pazarArama.Sec(yol,metin);
+            long istek=ekran;
+            var json=await dunya.Menu(istek,kayitDurumu,"ilan",Simdi,JsonUtility.ToJson(pazarArama.Veri));
+            if(kapandi || !dunya.Guncel(istek) || bolum!="ilan" || !defter.activeSelf) return;
+            icerik=JsonUtility.FromJson<Sayfa>(json);
+            sayfa=pazarArama.Sayfa(icerik.rows.Length,listeAdedi,no,i=>icerik.rows[i].hedef);
+            Doldur();
+        }
+
         async Task KlanSuz(string arama)
         {
             if(bolum!="klan" || string.IsNullOrEmpty(klanArama.Liste)) return;
@@ -96,7 +112,8 @@ namespace Korant.Sahne
             GizleSatir();
             alanTuru=s;
             yaz.SetActive(true);
-            yaziIslemi.text=s=="yaz:klanAra"?"Ara":"Devam";
+            bool arama=s=="yaz:klanAra" || s=="yaz:pazarAra";
+            yaziIslemi.text=arama?"Ara":"Devam";
             girdi.text="";
             bool fiyat=s.StartsWith("fiyat:");
             if(fiyat) bildirim.text="Fiyat aralığı · "+secim.uyari;
@@ -104,15 +121,16 @@ namespace Korant.Sahne
             girdi.contentType=fiyat||guc?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
             girdi.lineType=cokSatir?InputField.LineType.MultiLineNewline:InputField.LineType.SingleLine;
             girdi.characterLimit=cokSatir?400:guc?8:fiyat?10:s=="yaz:klan"?16:140;
-            if(s=="yaz:klanAra") girdi.characterLimit=32;
-            if(cokSatir || guc || s=="yaz:klanAra") girdi.text=secim.uyari??"";
-            konu.text=s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
+            if(arama) girdi.characterLimit=32;
+            if(cokSatir || guc || arama) girdi.text=secim.uyari??"";
+            konu.text=s=="yaz:pazarAra"?"Eşya adı ara":s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
             // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
             odakBekliyor=true;
         }
         async Task YaziyiIsle()
         {
             string s=girdi.text.Trim();
+            if(alanTuru=="yaz:pazarAra") { await PazarSuz(alanTuru,s); return; }
             if(alanTuru=="yaz:klanAra") { await KlanSuz(s); return; }
             if(s.Length==0 && !ToplulukSorgusu.KlanMetni(alanTuru)) return;
             var x=new Secenek();

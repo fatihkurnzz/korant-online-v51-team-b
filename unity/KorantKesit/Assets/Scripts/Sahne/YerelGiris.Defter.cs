@@ -153,6 +153,7 @@ namespace Korant.Sahne
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             klanArama.Kapat();
+            pazarArama.Kapat();
             if(defter.activeSelf)
             {
                 ses.Ziyaret.Cik(YerelSes.An);
@@ -177,6 +178,7 @@ namespace Korant.Sahne
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             if(ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
+            if(bolum=="ilan" && pazarArama.AltSayfa) { Calistir(()=>PazarSuz("pazar:liste")); return; }
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
                 var once=gecmis.Peek();
@@ -236,6 +238,12 @@ namespace Korant.Sahne
                 ek=JsonUtility.ToJson(klanArama.Veri());
             }
             else if(!k.StartsWith("klanKart:",StringComparison.Ordinal)) klanArama.Kapat();
+            if(k=="ilan")
+            {
+                pazarArama.Yenile(ek);
+                ek=JsonUtility.ToJson(pazarArama.Veri);
+            }
+            else pazarArama.Kapat();
             long istek=ekran;
             var json=await dunya.Menu(istek,kayitDurumu,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
@@ -244,6 +252,7 @@ namespace Korant.Sahne
             if((k=="canta" || k=="anvil") && (bolum=="canta" || bolum=="anvil"))
                 no=Canta.EsyaSayfasi(icerik.rows.Length,no,seciliEsya,i=>icerik.rows[i].esyaId);
             else seciliEsya=0;
+            if(k=="ilan") no=pazarArama.Sayfa(icerik.rows.Length,listeAdedi,no,i=>icerik.rows[i].hedef);
             bolum=k;
             ZorlukSakla(k);
             sayfa=no;
@@ -258,16 +267,19 @@ namespace Korant.Sahne
             Doldur();
             return true;
         }
-        bool DonemBitti(long an) => icerik!=null && icerik.yenile>0 && an>=icerik.yenile;
+        long IlanSonu => bolum=="ilan" && pazarArama.Veri.ayrinti && icerik?.rows?.Length>0 ? icerik.rows[0].son : 0;
+        bool DonemBitti(long an) => (icerik!=null && icerik.yenile>0 && an>=icerik.yenile) ||
+            (IlanSonu>0 && an>=IlanSonu);
 
         void DonemSayaci(long an)
         {
-            if(ayrinti!=null) return;
-            long sn=DonemSaati.Saniye(icerik.yenile,an);
+            if(ayrinti!=null || yaz.activeSelf) return;
+            long bitis=IlanSonu;
+            long sn=DonemSaati.Saniye(bitis>0?bitis:icerik.yenile,an);
             if(sn==gosterilenSaniye) return;
             gosterilenSaniye=sn;
             if(bolum=="sandik") SandikSuresi(an);
-            konu.text=donemBasligi+" · "+icerik.sayac+" "+DonemSaati.Kalan(sn);
+            konu.text=donemBasligi+" · "+(bitis>0?"Kalan":icerik.sayac)+" "+DonemSaati.Kalan(sn);
         }
 
         async Task DonemYenile()
@@ -407,6 +419,12 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
+            if(bolum=="ilan" && s.hedef?.StartsWith("pazar:",StringComparison.Ordinal)==true)
+            {
+                if(s.son>0 && Simdi>=s.son) { await DonemYenile(); return; }
+                await PazarSuz(s.hedef);
+                return;
+            }
             if(s.hedef=="klanTemizle" || s.hedef=="klanGorunum")
             {
                 await KlanSuz(s.hedef=="klanTemizle"?"":null);

@@ -35,7 +35,7 @@ function klanTesisleri(c,now,row,link) {
   return {baslik:'Karargâh tesisleri',yenile:u?.end>now?u.end:0,sayac:'Yapım'};
 }
 
-function klanAramaAdi(s) {
+function turkceAramaAdi(s) {
   // ICU olmadan Normalize ayrı işaretleri koruyabilir. Yalnız arama anahtarını birleştir.
   return s.trim().normalize('NFC').toLocaleLowerCase('tr')
     .replace(/c\u0327/g,'ç').replace(/s\u0327/g,'ş').replace(/g\u0306/g,'ğ')
@@ -49,11 +49,11 @@ function klanBul(p,d,row,link) {
   }
   const ara=d.ara||'', ozel=!!d.basvuru;
   if(d.liste) d=JSON.parse(d.liste);
-  const q=klanAramaAdi(ara), uyuyor=x=>klanAramaAdi(x.name).includes(q);
+  const q=turkceAramaAdi(ara), uyuyor=x=>turkceAramaAdi(x.name).includes(q);
   const adlar=new Map([...d.clans,...d.invites].map(x=>[x.id,x.name]));
   const bekleyen=id=>adlar.get(id)||'Klan #'+id;
   const gelen=d.invites.filter(uyuyor);
-  const basvurular=d.apps.filter(id=>klanAramaAdi(bekleyen(id)).includes(q));
+  const basvurular=d.apps.filter(id=>turkceAramaAdi(bekleyen(id)).includes(q));
   const klanlar=d.clans.filter(x=>(!ozel || x.applied) && uyuyor(x));
   const sayi=new Set([...klanlar.map(x=>x.id),...gelen.map(x=>x.id),...basvurular]).size;
   row((q?ara:'Klan adı')+' · '+sayi+' sonuç','Ara',null,'yaz:klanAra',ara);

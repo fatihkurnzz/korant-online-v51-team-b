@@ -154,6 +154,8 @@ Karargâhtan bağış sıralaması, seviye ayrıcalıkları ve klan günlüğü 
 
 `dotnet run --project unity/tools/MotorTest -c Release -- --pazar` iki halkı sırayla satıcı yapar. Başlangıç çantası ve bakiyeleri geçici kayıtta hazırlanır, yapay alıcılar kapalıdır. Üç günlük açılış, bağlı ve kuşanılmış eşyalar, fiyat alt ve üst sınırları, ilan ücreti, geri çekme, günlük hak, posta ve ikinci ödeme engeli sınanır. 48 saatin dolmasına 1 ms kala ilan açıktır. Tam çantada iade, boşluk açıldıktan sonra tek kez tamamlanır.
 
+Oyuncu ilanları son liste yanıtı üzerinde Türkçe ad, tür, nadirlik ve sınıfla süzülür. Silahlar kalkanları da kapsar. Sıralama yeni ilan, düşük ve yüksek fiyat seçeneklerini sunar. İncele, ilandaki eşyanın kendi niteliklerini, gereksinimlerini, satıcısını ve kalan süreyi gösterir. Geri dönüş ve sıralama ilan kimliğini izler. Süresi geçen veya listeden çıkan bir ilanın onayı başka eşyaya taşınmaz. `--pazar` aynı ad ve fiyattaki iki örneği farklı nitelik tohumlarıyla denetler. Cihazda arama klavyesi, geri tuşu, sayaç ve ekran dönüşü açık.
+
 Eski +3 takı bugünkü +2 tavanını aşınca ortak kural sonlu ilan fiyatı üretmeyebilir. Bu durumda Bilgi satırı nedeni açıklar. Eşyanın artısı ve nitelik tohumu değişmez. Son kural tesliminde fiyat aralığını yeniden denetle. Cihazda fiyat girişi, geri dönüş ve süre dolumunda onay deneyi açık.
 
 ### I27 · Komut kapsamı

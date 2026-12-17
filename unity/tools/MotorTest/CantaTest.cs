@@ -153,7 +153,16 @@ static class CantaTest
         });
         var ilan=JsonNode.Parse(motor.Menu(p.ToJsonString(),"ilan",ortam.Simdi,ilanlar))["rows"].AsArray();
         string[] korunan={"Meşe Asa","Kahraman Asası","Bozkurt Çekici","Yaban Kurt Çekici"};
-        Kontrol(ilan.Count==korunan.Length && ilan.Select((s,i)=>
+        var satirlar=ilan.Where(x=>((string)x["hedef"]).StartsWith("pazar:sec:")).ToArray();
+        var ayrintilar=satirlar.Select(x=>{
+            var arama=new PazarArama();
+            arama.Yenile(ilanlar);
+            arama.Sec((string)x["hedef"]);
+            var veri=System.Text.Json.JsonSerializer.Serialize(arama.Veri,new System.Text.Json.JsonSerializerOptions{IncludeFields=true});
+            return JsonNode.Parse(motor.Menu(p.ToJsonString(),"ilan",ortam.Simdi,veri))["rows"][0];
+        }).ToArray();
+        Kontrol(ayrintilar.Length==korunan.Length && ayrintilar.Select((s,i)=>
+            (string)satirlar[i]["ad"]==(string)s["ad"] && (string)satirlar[i]["komut"]=="" &&
             (string)s["ad"]==korunan[i]+" +1 · "+tutar[i]+" Akçe" &&
             ((string)s["uyari"]).StartsWith((string)s["ad"]+" · ",StringComparison.Ordinal) &&
             ((string)s["uyari"]).EndsWith("\nSatıcı · Doruk\nKalan "+(500000-tutar[i])+" Akçe. Satın alınsın mı?",StringComparison.Ordinal) &&

@@ -44,6 +44,63 @@ function pazarTeklif(p,now,{id,price}) {
     '\nVergi sonrası '+net+' Akçe postana gelir. İlan açılsın mı?'};
 }
 
+function pazarIlanlari(p,d,now,row) {
+  const ilanlar=(d.liste?JSON.parse(d.liste):d).listings;
+  const q=turkceAramaAdi(d.ara||''), tur=d.tur, nadir=d.nadir, sinif=d.sinif;
+  const acik=ilanlar.filter(x=>x.exp>now);
+  const sonuc=acik.filter(x=>{
+    const it=x.item, b=itemBase(it.b);
+    return (!tur || tur===b.kind || (tur==='weapon' && b.kind==='shield')) &&
+      (!nadir || gradeOf(it.b,it.g)===Number(nadir)) &&
+      (!sinif || !b.cls || b.cls.includes(sinif)) &&
+      (!q || turkceAramaAdi(pazarAd(it)).includes(q));
+  }).sort((a,b)=>d.sira==='lo'?a.price-b.price:d.sira==='hi'?b.price-a.price:b.exp-a.exp);
+  const sayi=sonuc.length+'/'+acik.length;
+  const sinifAdi=c=>c==='priest'?PRIEST_NAME[p.faction]:CLASSES[c].name;
+  if(d.suzgec) {
+    function sec(ad,k,secimler) {
+      const i=Math.max(0,secimler.findIndex(a=>a[0]===(d[k]||'')));
+      row(ad+' · '+secimler[i][1],'Değiştir',null,'pazar:'+k+':'+secimler[(i+1)%secimler.length][0]);
+    }
+    row(sayi+' ilan','Göster',null,'pazar:liste');
+    sec('Tür','tur',[['','Tümü'],['weapon','Silah ve kalkan'],['armor','Zırh'],['jewel','Takı']]);
+    sec('Nadirlik','nadir',[['','Tümü'],...[0,1,2].map(g=>[String(g),GRADES[g].name])]);
+    sec('Sınıf','sinif',[['','Tümü'],...CLASS_KEYS.map(c=>[c,sinifAdi(c)])]);
+    sec('Sıralama','sira',[['','En yeni'],['lo','En ucuz'],['hi','En pahalı']]);
+    row(d.ara||'Eşya adı','Ara',null,'yaz:pazarAra',d.ara||'');
+    row('Tüm süzgeçleri kaldır','Sıfırla',null,'pazar:sifirla');
+    return 'Süzgeçler · '+sayi;
+  }
+  if(d.ayrinti) {
+    const x=sonuc.find(a=>String(a.id)===d.secili);
+    if(!x || x.exp<=now) {
+      row('İlan artık görünmüyor.','Liste',null,'pazar:liste');
+      return 'İlan kapandı';
+    }
+    const it=x.item, b=itemBase(it.b);
+    pazarIslem(p,now,x,row);
+    row(pazarNitelik(it)+' · Sv. '+b.req,'Liste',null,'pazar:liste');
+    row('Satıcı · '+(x.mine?'Sen':x.name||'Oyuncu'));
+    row(b.cls?b.cls.map(sinifAdi).join(' / '):'Tüm sınıflar');
+    if(b.hands===2) row('Çift el');
+    const toplam=statTotals(p,mainId(p));
+    for(const [k,n] of Object.entries(rqOf(it)||{})) if(n)
+      row('Gerekli '+STATS[k].name+' · '+n+' (sende '+(toplam[k]||0)+')');
+    for(const [k,n] of Object.entries(itemStats(it))) if(n)
+      row((STATS[k]?.name||STAT_LABEL[k]||k)+' · '+fmtStat(k,n));
+    return 'İlan ayrıntısı';
+  }
+  row(sayi+' ilan · '+(d.ara||'Eşya adı'),'Ara',null,'yaz:pazarAra',d.ara||'');
+  row('Tür, nadirlik, sınıf ve sıralama','Süz',null,'pazar:suz');
+  for(const x of sonuc) {
+    const ad=pazarAd(x.item)+' · '+x.price+' Akçe';
+    row(ad,String(x.id)===d.secili?'Seçili':'İncele',null,'pazar:sec:'+x.id,'',Math.ceil(x.exp));
+  }
+  if(!acik.length) row('Henüz ilan yok.','Yenile',null,'ilan');
+  else if(!sonuc.length) row('Aramana uyan ilan yok.','Sıfırla',null,'pazar:sifirla');
+  return 'Pazar · '+pazarKalan(p)+' işlem kaldı';
+}
+
 function pazarMenusu(p,k,now,data,row,link) {
   if(k==='pazar') {
     const acilis=pazarAcilis(p);
@@ -69,25 +126,26 @@ function pazarMenusu(p,k,now,data,row,link) {
     if(!adet) row('Satılabilir eşya yok. Bağlı ve kuşanılmış eşyalar listelenmez.');
     return 'Satışa çıkar';
   }
-  const benim=k==='benim', dolu=p.items.length>=BAG_LIMIT;
-  if(benim){
-    const engel=data.used>=data.slots?'Yuva dolu':!pazarKalan(p)?'Hak bitti':'';
-    row('İlan yuvası · '+data.used+'/'+data.slots,engel||'Eşya seç',null,engel?'':'sat');
-    link('Satış bedelini al · Posta','posta');
-    if(dolu) link('Çantada yer aç','canta');
-  }
-  for(const x of data.listings){
-    const ad=pazarAd(x.item)+' · '+x.price+' Akçe';
-    const engel=dolu?'Çanta dolu':x.exp<=now?'Süre doldu':x.mine?'':
-      !isTradable(x.item)||!inBand(x.item,x.price)?'Kapalı':!pazarKalan(p)?'Hak bitti':p.akce<x.price?'Akçe eksik':'';
-    const soru=x.mine?'İlan geri çekilsin mi? İlan ücreti iade edilmez.':
-      'Satıcı · '+(x.name||'Oyuncu')+'\nKalan '+(p.akce-x.price)+' Akçe. Satın alınsın mı?';
-    row(ad,engel||(x.mine?'Geri çek':'Satın al'),engel?null:{type:x.mine?'market.cancel':'market.buy',id:x.id},
-      '',engel?'':ad+' · '+pazarNitelik(x.item)+'\n'+soru,x.exp);
-  }
-  if(!data.listings.length) row(benim?'Etkin ilanın yok.':'Henüz ilan yok.');
-  return benim?'İlanlarım':'Pazar · '+pazarKalan(p)+' işlem kaldı';
+  if(k==='ilan') return pazarIlanlari(p,data,now,row);
+  const engel=data.used>=data.slots?'Yuva dolu':!pazarKalan(p)?'Hak bitti':'';
+  row('İlan yuvası · '+data.used+'/'+data.slots,engel||'Eşya seç',null,engel?'':'sat');
+  link('Satış bedelini al · Posta','posta');
+  if(p.items.length>=BAG_LIMIT) link('Çantada yer aç','canta');
+  for(const x of data.listings) pazarIslem(p,now,x,row);
+  if(!data.listings.length) row('Etkin ilanın yok.');
+  return 'İlanlarım';
+}
+
+function pazarIslem(p,now,x,row) {
+  const dolu=p.items.length>=BAG_LIMIT;
+  const ad=pazarAd(x.item)+' · '+x.price+' Akçe';
+  const engel=dolu?'Çanta dolu':x.exp<=now?'Süre doldu':x.mine?'':
+    !isTradable(x.item)||!inBand(x.item,x.price)?'Kapalı':!pazarKalan(p)?'Hak bitti':p.akce<x.price?'Akçe eksik':'';
+  const soru=x.mine?'İlan geri çekilsin mi? İlan ücreti iade edilmez.':
+    'Satıcı · '+(x.name||'Oyuncu')+'\nKalan '+(p.akce-x.price)+' Akçe. Satın alınsın mı?';
+  row(ad,engel||(x.mine?'Geri çek':'Satın al'),engel?null:{type:x.mine?'market.cancel':'market.buy',id:x.id},
+    '',engel?'':ad+' · '+pazarNitelik(x.item)+'\n'+soru,Math.ceil(x.exp));
 }
 ";
-    }
+  }
 }

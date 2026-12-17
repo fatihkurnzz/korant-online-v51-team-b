@@ -21,6 +21,55 @@ namespace Korant.Motor
         }
     }
 
+    // Süzme, sıralama ve inceleme yalnız son market.list yanıtında çalışır.
+    public sealed class PazarArama
+    {
+        [Serializable] public class Sorgu
+        {
+            public string liste,ara="",tur="",nadir="",sinif="",sira="",secili="";
+            public bool suzgec,ayrinti;
+        }
+        public Sorgu Veri {get;private set;}=new Sorgu();
+        public bool AltSayfa=>Veri.suzgec || Veri.ayrinti;
+        public void Kapat()=>Veri=new Sorgu();
+        public void Yenile(string liste)
+        {
+            Veri.liste=liste;
+            Veri.suzgec=Veri.ayrinti=false;
+        }
+        public void Sec(string yol,string metin=null)
+        {
+            switch(yol)
+            {
+                case "pazar:liste": Veri.suzgec=Veri.ayrinti=false; return;
+                case "pazar:suz": Veri.suzgec=true; Veri.ayrinti=false; return;
+                case "pazar:sifirla": Veri=new Sorgu{liste=Veri.liste,secili=Veri.secili}; return;
+                case "yaz:pazarAra": Veri.ara=(metin??"").Trim(); Veri.suzgec=false; return;
+            }
+            string[] parca=yol.Split(new[]{':'},3);
+            if(parca.Length!=3 || parca[0]!="pazar") throw new ArgumentException("Geçersiz pazar seçimi.");
+            switch(parca[1])
+            {
+                case "sec": Veri.secili=parca[2]; Veri.ayrinti=true; Veri.suzgec=false; break;
+                case "tur": Veri.tur=parca[2]; break;
+                case "nadir": Veri.nadir=parca[2]; break;
+                case "sinif": Veri.sinif=parca[2]; break;
+                case "sira": Veri.sira=parca[2]; break;
+                default: throw new ArgumentException("Geçersiz pazar süzgeci.");
+            }
+        }
+        public int Sayfa(int adet,int kapasite,int onceki,Func<int,string> hedef)
+        {
+            if(AltSayfa) return onceki;
+            if(!string.IsNullOrEmpty(Veri.secili))
+            {
+                for(int i=0;i<adet;i++) if(hedef(i)=="pazar:sec:"+Veri.secili) return i/kapasite;
+                Veri.secili="";
+            }
+            return 0;
+        }
+    }
+
     public static class ToplulukSorgusu
     {
         static bool Karakter(string id) => Regex.IsMatch(id,@"\A[0-9]{1,15}\z");

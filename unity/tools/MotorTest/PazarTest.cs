@@ -19,6 +19,111 @@ static class PazarTest
         foreach(string halk in new[]{"sancak","ocak"}) Dene(mod,halk);
     }
 
+    static readonly JsonSerializerOptions Alanlar=new JsonSerializerOptions{IncludeFields=true};
+    static JsonArray Ilanlar(DunyaMotoru m,int id,long an,PazarArama arama)
+    {
+        string json=m.Menu(m.OyuncuJson(id),"ilan",an,JsonSerializer.Serialize(arama.Veri,Alanlar));
+        Bekle(!json.Contains("undefined") && !json.Contains("NaN"),"İlan verisi");
+        return JsonNode.Parse(json)["rows"].AsArray();
+    }
+
+    static void Suzgec(DunyaMotoru m,long an)
+    {
+        var once=m.DepoJson();
+        object Ilan(string id,string b,int g,int x,int price,int s)=>new {
+            id,item=new{b,g,p=1,x},price,name="Doruk",mine=false,exp=an+s
+        };
+        var listings=new[]{
+            Ilan("a","w:sword:0",1,222,150,7000),Ilan("b","w:sword:0",1,4444444,150,6000),
+            Ilan("c","w:shield:0",0,1,90,5000),Ilan("d","a:warrior:0:helm",0,1,120,4000),
+            Ilan("e","j:ear:0",0,1,500,3000),Ilan("f","w:staff:0",0,1,100,2000),
+            Ilan("g","u:kurtcekici",0,1,7200,1000)
+        };
+        var arama=new PazarArama();
+        arama.Yenile(JsonSerializer.Serialize(new{listings}));
+        JsonArray Oku()=>Ilanlar(m,1,an,arama);
+        string Hedef(JsonNode x)=>(string)x["hedef"];
+        void Sira(string beklenen)
+        {
+            var ids=string.Concat(Oku().Select(Hedef).Where(h=>h.StartsWith("pazar:sec:")).Select(h=>h.Split(':')[2]));
+            Bekle(ids==beklenen,"İlan sırası "+ids+" beklenti "+beklenen);
+        }
+        void Sec(string hedef)
+        {
+            Bekle(Yol(Oku(),hedef),"Eksik süzgeç "+hedef);
+            arama.Sec(hedef);
+        }
+        Sira("abcdefg");
+        Sec("pazar:sec:a");
+        var ilk=Oku();
+        Sec("pazar:liste");
+        Sec("pazar:sec:b");
+        var ikinci=Oku();
+        Bekle(Ad(ilk[0])==Ad(ikinci[0]) && !ilk.Select(Ad).SequenceEqual(ikinci.Select(Ad)),"Tohuma özel nitelikler");
+        Bekle((string)JsonNode.Parse(Komut(ikinci[0]))["id"]=="b" && (long)ikinci[0]["son"]==an+6000,"İkinci örnek");
+        Bekle(Ilanlar(m,1,an+6000,arama).All(x=>Komut(x)==""),"Tam süre sonunda işlem yok");
+        Sec("pazar:liste");
+        Sec("pazar:suz");
+        Sec("pazar:sira:lo");
+        Sec("pazar:liste");
+        Sira("cfdabeg");
+        var sirali=Oku();
+        foreach(int kapasite in new[]{4,5})
+        {
+            int no=arama.Sayfa(sirali.Count,kapasite,0,i=>Hedef(sirali[i]));
+            Bekle(no==6/kapasite && Hedef(sirali[6])=="pazar:sec:b" && (string)sirali[6]["etiket"]=="Seçili","Seçim sayfası");
+        }
+        Sec("pazar:sec:b");
+        Bekle(Komut(Oku()[0])==Komut(ikinci[0]),"Sıralama komutu değiştirdi");
+        Sec("pazar:liste");
+        Sec("pazar:suz");
+        Sec("pazar:sira:hi");
+        Sec("pazar:liste");
+        Sira("geabdfc");
+        Sec("pazar:suz");
+        Sec("pazar:tur:weapon");
+        Sec("pazar:liste");
+        Sira("gabfc");
+        Sec("pazar:suz");
+        Sec("pazar:nadir:0");
+        Sec("pazar:liste");
+        Sira("fc");
+        Sec("pazar:suz");
+        Sec("pazar:nadir:1");
+        Sec("pazar:sinif:warrior");
+        Sec("pazar:liste");
+        Sira("ab");
+        arama.Sec("yaz:pazarAra","  KISA KILIC\u0327 +1 ");
+        Sira("ab");
+        arama.Sec("yaz:pazarAra","KİLİÇ");
+        Sira("");
+        Sec("pazar:sifirla");
+        Sec("pazar:suz");
+        Sec("pazar:tur:weapon");
+        Sec("pazar:tur:armor");
+        Sec("pazar:liste");
+        Sira("d");
+        Sec("pazar:suz");
+        Sec("pazar:tur:jewel");
+        Sec("pazar:sinif:warrior");
+        Sec("pazar:liste");
+        Sira("e");
+        Sec("pazar:suz");
+        Sec("pazar:sifirla");
+        Sec("pazar:suz");
+        Sec("pazar:nadir:0");
+        Sec("pazar:nadir:1");
+        Sec("pazar:nadir:2");
+        Sec("pazar:liste");
+        Sira("g");
+        arama.Yenile(JsonSerializer.Serialize(new{listings=listings.Skip(2)}));
+        var kalan=Oku();
+        Bekle(arama.Sayfa(kalan.Count,4,1,i=>Hedef(kalan[i]))==0 && arama.Veri.secili=="","Kapanan ilan başka örneğe taşınmadı");
+        arama.Kapat();
+        Bekle(arama.Veri.liste==null && arama.Veri.nadir=="" && m.DepoJson()==once,"Pencere ve kayıt ayrımı");
+        Console.WriteLine("Pazar · Türkçe arama, tür, sınıf, nadirlik, üç sıralama, iki tohum, seçim, süre ve kayıt geçti");
+    }
+
     static void Dene(Dictionary<string,string> mod,string halk)
     {
         var m=DunyaMotoru.Olustur(mod);
@@ -118,6 +223,7 @@ static class PazarTest
         var sonuc=Yap(1,onay.Al());
         Bekle(onay.Al()==null && Para(1)==998 && (int)sonuc["fee"]==2 && Adet(1)==0,"Tek ücret ve çantadan düşme");
         var ilanli=m.DepoJson();
+        Suzgec(m,saat.Simdi);
         var benim=Ac(1,"benim").Single(x=>Komut(x)?.Contains("market.cancel")==true);
         long son=(long)benim["son"];
         Bekle(son==saat.Simdi+48*3600000L,"48 saat geçerlilik");
@@ -126,15 +232,27 @@ static class PazarTest
         Bekle(Para(1)==998 && Adet(1)==1,"Geri çekme ve tek eşya");
         m.DepoYukle(ilanli);
         Yukle();
-        var satir=Ac(2,"ilan").Single();
+        JsonNode TekIlan()
+        {
+            var arama=new PazarArama();
+            arama.Yenile(Yap(2,ToplulukSorgusu.Oku("ilan")).ToJsonString());
+            JsonArray Oku()=>Ilanlar(m,2,saat.Simdi,arama);
+            var sec=Oku().Single(x=>((string)x["hedef"]).StartsWith("pazar:sec:"));
+            Bekle(Komut(sec)=="" && (long)sec["son"]==son,"İncelemeden doğrudan satın alma yok");
+            arama.Sec((string)sec["hedef"]);
+            var islem=Oku()[0];
+            Bekle((long)islem["son"]==son && Ad(sec)==Ad(islem),"İlan süresi ve kimliği");
+            return islem;
+        }
+        var satir=TekIlan();
         string al=Komut(satir);
         Bekle(((string)satir["uyari"]).Contains("Satıcı · Elara") && ((string)satir["uyari"]).Contains("849 Akçe"),"Alıcı önizlemesi");
         Yap(1,al,"own-listing");
         Kur(2,p=>p["akce"]=150);
-        Bekle(Komut(Ac(2,"ilan").Single())=="","Alıcı bakiye engeli");
+        Bekle(Komut(TekIlan())=="","Alıcı bakiye engeli");
         m.DepoYukle(ilanli);
         Doldur(2);
-        Bekle(Komut(Ac(2,"ilan").Single())=="","Tam çantada alım engeli");
+        Bekle(Komut(TekIlan())=="","Tam çantada alım engeli");
         Yap(2,al,"bag-full");
         m.DepoYukle(ilanli);
         Yap(2,al);
@@ -149,7 +267,7 @@ static class PazarTest
         Bekle(Para(1)==998+net && Ad(Ac(1,"benim")[0]).Contains("0/8"),"Tahsilat ve yuva");
         m.DepoYukle(ilanli);
         saat.Simdi=son-1;
-        Bekle(Komut(Ac(2,"ilan").Single())==al && Adet(1)==0,"Son milisaniye");
+        Bekle(Komut(TekIlan())==al && Adet(1)==0,"Son milisaniye");
         saat.Simdi=son;
         Yap(2,al,"no-listing");
         Ac(1,"benim");
