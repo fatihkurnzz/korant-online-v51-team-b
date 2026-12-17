@@ -10,7 +10,7 @@ import { premTier } from './state.js';
 import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
 import { YEMIN } from './yemin.js';
-import { MQ,mqState,mqProg } from './anagorev.js';
+import { MQ,MQ_BY,MQ_CHAPTERS,mqState,mqProg,mqNext,mqReady,mqCanGo,mqMinLevel } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle } from './destan.js';
 import { ACH,achHeld,achTitle } from './meta.js';
 import { FRAMES,frameOf } from './rankper.js';
@@ -74,6 +74,89 @@ function diyarHaritasi(p,key,now,data,row,link) {
   link('Bölge hâkimiyeti','diyarDurum');
   link('Nüfus ve Bereket','diyarNufus');
   return {...sayfa,baslik:'Diyar Haritası · '+STAGE_TIERS[tier].name,bolgeler};
+}
+
+// Bölüm sırası yalnız görünüm içindir. Ön koşullar ve teslim hakkı ortak görev ağacındadır.
+function anaHedef(p,n) {
+  if(!mqCanGo(p,n)) return '';
+  if(n.go==='gate') {
+    const z={m04:1,m12:1,m24:2,m25:2,m28:2,m33:3,m36:3,m40:3,m41:3,m45:4,m48:4,m50:4,m52:4,m56:4}[n.id];
+    return z && CALC.stageOpen(p,stageId(z,1))?'asama:0:'+z:'sefer';
+  }
+  if(n.id==='m02'||n.id==='m06') return 'canta';
+  return {party:'karakter',anvil:'anvil',mine:'mine',quests:'quests',market:'pazar',wheel:'wheel',
+    hall:'sanDukkan',meydan:'arena',clan:'klan',partyPath:'uzman',dungeons:'zindan',destan:'destan'}[n.go]||'';
+}
+
+function anaTakip(p,row) {
+  const n=mqNext(p);
+  if(!n) {row('Tüm ana görevlerin ödülleri alındı.');return;}
+  const durum=mqState(p,n);
+  const git=durum==='open'?anaHedef(p,n):'';
+  row('Sıradaki · '+n.ad+' · '+mqProg(p,n)+'/'+n.need,durum==='ready'?'Ödül hazır':git?'Göreve git':'İncele',
+      null,git||'anaAdim:'+n.id);
+}
+
+function anaGorevler(p,key,row,link) {
+  const durum=n=>mqState(p,n);
+  const adim=n=>'anaAdim:'+n.id;
+  const bolum=c=>c.id+'. '+c.name;
+  const adimSatiri=n=>{
+    const st=durum(n);
+    const ilerleme=st==='done'||st==='locked'?'':' · '+mqProg(p,n)+'/'+n.need;
+    row(n.ad+ilerleme,{done:'Alındı',locked:'Kilitli',open:'İncele',ready:'Ödül hazır'}[st],null,adim(n));
+  };
+  if(key==='ana') {
+    const alinan=MQ.filter(n=>durum(n)==='done').length;
+    const sirada=mqNext(p),hazir=mqReady(p);
+    if(sirada) row('Sıradaki · '+sirada.ad,'İncele',null,adim(sirada));
+    else row('Bütün görevleri tamamladın.');
+    row('Teslime hazır · '+hazir+' görev',hazir?'Göster':'Yok',null,hazir?'anaHazir':'');
+    for(const c of MQ_CHAPTERS) {
+      const liste=MQ.filter(n=>n.ch===c.id);
+      const say=st=>liste.filter(n=>durum(n)===st).length;
+      const kalan=say('ready');
+      row(bolum(c)+' · '+say('done')+'/'+liste.length,kalan?kalan+' hazır':'Aç',null,'anaBolum:'+c.id);
+    }
+    return 'Ana görevler · '+alinan+'/'+MQ.length;
+  }
+  if(key==='anaHazir') {
+    const liste=MQ.filter(n=>durum(n)==='ready');
+    for(const n of liste) adimSatiri(n);
+    if(!liste.length) row('Bekleyen ödülün yok.');
+    return 'Hazır ödüller · '+liste.length;
+  }
+  const c=MQ_CHAPTERS.find(x=>key==='anaBolum:'+x.id);
+  if(c) {
+    row(c.desc);
+    for(const n of MQ) if(n.ch===c.id) adimSatiri(n);
+    return bolum(c);
+  }
+  const n=MQ.find(x=>key===adim(x));
+  if(!n) return 'Geçersiz görev';
+  const st=durum(n), gruplar={sefer:'Ana yol',rehber:'Rehber',istege_bagli:'İsteğe bağlı',destan_baglantisi:'Destan'};
+  const ch=MQ_CHAPTERS.find(x=>x.id===n.ch);
+  const odul=odulMetni(blessDrops(p,n.reward));
+  row(bolum(ch)+' · '+gruplar[n.group],st==='done'?'Alındı':st==='locked'?'Kilitli':mqProg(p,n)+'/'+n.need);
+  if(n.id==='m03') {
+    row('2. seviyeden itibaren bir nitelik puanı dağıt.');
+    row('10. seviyede açılan yetenek ağacına puan vermek de sayılır.');
+  } else if(n.id==='m06') row('Çantadan 5 eşya parçala ya da sat.');
+  else row(n.acik.replace('Kapı → Zindanlar','Zindanlar'));
+  row(st==='done'?'Ödül alındı · '+odulMetni(n.reward)+' (temel)':('Ödül · '+odul),st==='ready'?'Ödülü al':'',st==='ready'?{type:'mq.claim',id:n.id}:null);
+  if(st==='done') {
+    const sonra=mqNext(p);
+    if(sonra) row('Sıradaki · '+sonra.ad,'İncele',null,adim(sonra));
+    else row('Tüm görevlerin ödülleri alındı.');
+  } else if(st==='locked') {
+    for(const id of n.pre) if(durum(MQ_BY[id])!=='done') link('Önce · '+MQ_BY[id].ad,'anaAdim:'+id);
+  } else {
+    const hedef=anaHedef(p,n);
+    if(hedef) row('Görev hedefine git','Git',null,hedef);
+    else if(p.lvl<mqMinLevel(n)) row('Görev hedefi '+mqMinLevel(n)+'. seviyede açılır.');
+    else if(n.go==='destan') row('Önceki Destan bölümlerini bitir.');
+  }
+  return n.ad;
 }
 
 function diyar(p,key,now,row,link,data) {
@@ -198,16 +281,12 @@ function diyar(p,key,now,row,link,data) {
       return c.name+' · '+(b.length+1)+' / '+c.puzzle.length;
     }
     case 'gunluk':
-      link('Ana görevler','ana');link('Günlük görevler','quests');link('Haftalık görevler','weekly');
+      anaTakip(p,row);
+      link('Ana görevler · '+mqReady(p)+' ödül hazır','ana');link('Günlük görevler','quests');link('Haftalık görevler','weekly');
       link('Aylık görevler','monthly');link('Giriş takvimi','takvim');link('Oyun süresi sandıkları','sandik');link('Başarımlar ve unvanlar','unvan');link('Topluluk','sosyal');
       return 'Görev Defteri';
-    case 'ana':
-      for(const n of MQ){
-        const st=mqState(p,n);
-        if(st==='locked'||st==='done') continue;
-        row(n.ad+' · '+n.acik+' · '+mqProg(p,n)+'/'+n.need,st==='ready'?'Al':'Sürüyor',st==='ready'?{type:'mq.claim',id:n.id}:null);
-      }
-      return 'Ana görevler';
+    case 'ana': case 'anaHazir': case 'anaAdim': case 'anaBolum':
+      return anaGorevler(p,key,row,link);
     case 'quests': return donemGorevleri(p,'daily',row);
     case 'weekly':case 'monthly': return donemGorevleri(p,k,row);
     case 'sandik': return sureSandiklari(p,now,row);

@@ -774,7 +774,7 @@ namespace Korant.Sahne
             else if(tur=="market.buy") bildirim.text="Eşya çantana eklendi.";
             else if(tur=="market.cancel") bildirim.text="İlan geri çekildi. Eşya çantana döndü.";
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
-            else if(tur is "arena.shop" or "wheel.spin" or "daily.gift" or "quest.claim" or "quest.bonus"
+            else if(tur is "arena.shop" or "wheel.spin" or "daily.gift" or "mq.claim" or "quest.claim" or "quest.bonus"
                 or "weekly.claim" or "weekly.bonus" or "monthly.claim" or "monthly.bonus")
             {
                 var metin=await dunya.Menu(ekran,kayitDurumu,tur=="arena.shop"?"savasOdulu":"donemOdulu",an,r.SonucJson);

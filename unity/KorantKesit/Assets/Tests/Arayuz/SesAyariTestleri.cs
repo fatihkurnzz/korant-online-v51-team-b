@@ -61,6 +61,8 @@ namespace Korant.Arayuz.Testler
         [TestCase("anvil","anvil.upgrade","demirci")]
         [TestCase("han","han.drink","han_sahibi")]
         [TestCase("yol","battle.start","muhafiz")]
+        [TestCase("anaAdim:m01","mq.claim","gorev_veren")]
+        [TestCase("anaHazir","mq.claim","gorev_veren")]
         [TestCase("quests","quest.claim","gorev_veren")]
         [TestCase("quests","daily.gift","gorev_veren")]
         [TestCase("quests","quest.bonus","gorev_veren")]

@@ -206,12 +206,19 @@ Sefer, günlük jeton satırı ve Keşif üzerinden Hızlı Av açılır. Beklem
 
 `--hizli-av` iki halkın geçici kayıtlarında erken dönüş, bitiş sınırı, tekrar teslim, üyeliğin bitmesi, yüksek seviyede gerçek motor savaşı, ortak bekleme, jeton ve enerji yenilenmesini sınar. Unity ve Android'de onay açıkken arka plandan dönme, süre dolumunda dokunma, sonuç sesi ve düşük donanımda uygunluk sorgusunun gecikmesi açık.
 
+### I23 · Ana görev ağacı
+
+Görev Defteri ortak kuralların seçtiği sıradaki hedefe götürür. Ana görevler 16 bölüme ayrılır. Ödülü hazır görevler ayrı listelenir. Görev ayrıntısında bölüm, tür, ilerleme, ödül ve bitmemiş ön koşullar yer alır. Kilitli bir göreve dokunarak eksik adımlara ulaşılabilir. Ödülü alınan görev de listede kalır. Ayrıntıda temel ödül, teslim anında ise motorun gerçekten verdiği miktar görünür.
+
+`--ana-gorev` iki halk için geçici kayıtlarda 64 göreve erişimi, ön koşulları, hedefleri ve tek teslimi sınar. Adsız için altı koşul tek tek eksiltilir. Test girdileri 64 görevin tümünün oynanarak bitirildiği anlamına gelmez. Cihazda bölümler arası geri dönüş, kaydırma, ödül sonrası sıra ve ses ayrıca sınanacak.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |
 | `kesif`, `kesifSure`, `kesifCik`, `kesifDon`, `kesifAl` | Keşif → Süre ve öngörü → Dönüş veya teslim | Üyelik ve süre sınırı |
 | `havKos`, `havAtla` | Hızlı Av → Aşama onayı, sonuç veya bekleme | Jeton, günlük hak ve arka plan geçişi |
 | `quests`, `questGo`, `gift`, `questClaim`, `questBonus`, `weeklyClaim`, `weeklyBonus`, `monthlyClaim`, `monthlyBonus` | Görev panoları → Git veya Al | Görevden dönüş, dönem devri ve bildirim |

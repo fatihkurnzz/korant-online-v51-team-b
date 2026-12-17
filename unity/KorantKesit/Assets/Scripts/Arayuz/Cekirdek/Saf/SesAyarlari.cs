@@ -88,6 +88,7 @@ namespace Korant.Arayuz
                 case "anvil": return "demirci";
                 case "han": return "han_sahibi";
                 case "gate": case "yol": case "sefer": case "bolge": case "asama": case "zindan": return "muhafiz";
+                case "gunluk": case "ana": case "anaAdim": case "anaBolum": case "anaHazir":
                 case "quests": case "weekly": case "monthly": return "gorev_veren";
                 case "k_hq": case "k_hazine": case "k_gorev": case "k_av": case "k_sancak":
                 case "k_dukkan": case "uyeler": return "klan_yetkilisi";
@@ -123,7 +124,7 @@ namespace Korant.Arayuz
                 "shop.buy" or "npc.buy" or "npc.pot" or "npc.scroll" or "npc.sell" or "item.sell"=>"tuccar",
                 "anvil.upgrade"=>"demirci",
                 "han.drink"=>"han_sahibi",
-                "daily.gift" or "quest.claim" or "weekly.claim" or "monthly.claim" or "quest.bonus" or "weekly.bonus" or "monthly.bonus"=>"gorev_veren",
+                "mq.claim" or "daily.gift" or "quest.claim" or "weekly.claim" or "monthly.claim" or "quest.bonus" or "weekly.bonus" or "monthly.bonus"=>"gorev_veren",
                 "clan.donate" or "clan.claim" or "clan.quest"=>"klan_yetkilisi",
                 "battle.start"=>"muhafiz",
                 _=>null

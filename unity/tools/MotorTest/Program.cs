@@ -67,6 +67,7 @@ static class Program
         if (Array.IndexOf(args, "--klan") >= 0) { KlanTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--klan-yetki") >= 0) { KlanYetkiTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--hizli-av") >= 0) { HizliAvTest.Sina(moduller); return 0; }
+        if (Array.IndexOf(args, "--ana-gorev") >= 0) { AnaGorevTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--gorev") >= 0) { GorevTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--takvim") >= 0) { TakvimTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--sure") >= 0) { SureTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
