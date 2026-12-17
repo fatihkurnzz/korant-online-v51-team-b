@@ -17,6 +17,14 @@ namespace Korant.Sahne
             public string[] dalgalar;
         }
 
+        [Serializable] class AvciIz { public string hedef,kimlik,ad; public bool secili; }
+        [Serializable] class Avci { public AvciIz[] izler; public string[] aralik; public string hak,etki,bilgi; }
+        GameObject avciAlan,avciBasla;
+        readonly GameObject[] avciTus=new GameObject[6];
+        readonly RawImage[] avciResim=new RawImage[6];
+        readonly Text[] avciBaslik=new Text[3];
+        Text avciHak,avciBilgi;
+
         public Texture2D vsAmblem,vsDost,vsDusman;
         GameObject vsAlan;
         RawImage vsKisi,vsRakip;
@@ -91,6 +99,56 @@ namespace Korant.Sahne
                 vsTus[i]=Tus(kok,"Savaş",.01f+i*.33f,0,.32f,.25f,()=>Calistir(()=>SatirSec(satir)));
             }
             vsAlan.SetActive(false);
+
+            var av=Alan(p,"Av rotası",.043f,.223f,.914f,.59f);
+            avciAlan=av.gameObject;
+            for(int i=0;i<3;i++)
+            {
+                float x=i*.337f;
+                avciBaslik[i]=Yazi(av,"",x,.88f,.326f,.12f,22,true);
+                for(int j=0;j<2;j++)
+                {
+                    int n=i*2+j;
+                    var tus=Tus(av,"İz",x,.622f-j*.263f,.326f,.252f,()=>Calistir(()=>AvciSec(n)));
+                    avciTus[n]=tus;
+                    var yazi=tus.GetComponentInChildren<Text>().rectTransform;
+                    yazi.anchorMin=new Vector2(.258f,.055f);
+                    avciResim[n]=Resim(tus.transform,.015f,.065f,.236f,.87f);
+                }
+            }
+            avciBilgi=Yazi(av,"",.01f,.253f,.98f,.104f,19);
+            avciHak=Yazi(av,"",0,0,.326f,.25f,20,true);
+            Tus(av,"Ayrıntılar",.337f,0,.326f,.25f,()=>Calistir(()=>SatirSec(1)));
+            avciBasla=Tus(av,"Avı başlat",.674f,0,.326f,.25f,()=>Calistir(()=>SatirSec(0)));
+            avciAlan.SetActive(false);
+        }
+
+        async System.Threading.Tasks.Task AvciSec(int i)
+        {
+            if(DonemBitti(Simdi)) { await DonemYenile(); return; }
+            var iz=icerik.avci.izler[i];
+            if(!iz.secili) await Getir(iz.hedef,true);
+        }
+
+        void AvciGoster(Avci a)
+        {
+            GizleSatir();
+            avciAlan.SetActive(true);
+            for(int i=0;i<3;i++) avciBaslik[i].text=a.aralik[i]+". dalga";
+            for(int i=0;i<avciTus.Length;i++)
+            {
+                var iz=a.izler[i];
+                var t=avciTus[i];
+                t.GetComponent<RawImage>().texture=iz.secili?dugme[halk]:satir[halk];
+                var yazi=t.GetComponentInChildren<Text>();
+                yazi.text=(iz.secili?"Seçili · ":"")+iz.ad;
+                yazi.color=iz.secili?Altin:Color.white;
+                DokuAta(avciResim[i],Resources.Load<Texture2D>("KorantSefer/"+iz.kimlik));
+            }
+            avciBilgi.text=a.bilgi;
+            avciHak.text=a.hak+"\n"+a.etki;
+            avciBasla.GetComponentInChildren<Text>().text=icerik.rows[0].etiket;
+            avciBasla.GetComponent<Button>().interactable=!string.IsNullOrEmpty(icerik.rows[0].komut);
         }
 
         static void DokuAta(RawImage alan,Texture2D doku)
@@ -100,8 +158,13 @@ namespace Korant.Sahne
             if(doku) alan.GetComponent<AspectRatioFitter>().aspectRatio=(float)doku.width/doku.height;
         }
 
-        void KarsilasmaKapat()
+        void KarsilasmaKapat(bool izleriKoru=false)
         {
+            if(!izleriKoru && avciAlan && avciAlan.activeSelf)
+            {
+                avciAlan.SetActive(false);
+                foreach(var resim in avciResim) Birak(resim);
+            }
             if(!vsAlan || !vsAlan.activeSelf) return;
             vsAlan.SetActive(false);
             if(sancakAcik) Birak(vsKisi);

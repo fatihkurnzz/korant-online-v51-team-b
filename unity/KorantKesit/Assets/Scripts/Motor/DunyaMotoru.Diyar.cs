@@ -95,7 +95,8 @@ function diyar(p,key,now,row,link,al,data) {
     case 'zindan':
       if(p.lvl<UNLOCK.seal || !p.seals) row('Mühürlü Oda',p.lvl<UNLOCK.seal?'Sv. '+UNLOCK.seal:'Taş gerekli');
       else savas('Mühürlü Oda · 1 Mühür Taşı','seal',UNLOCK.seal);
-      savas('Avcı Kuyusu','well',UNLOCK.well);
+      if(p.lvl<UNLOCK.well) row('Avcı Seferi','Sv. '+UNLOCK.well);
+      else link('Avcı Seferi · Rota seç','avci:000');
       savas('Derin Ocak · Kat '+(p.depth+1)+' · '+CLIMB.energy+' enerji','depth',UNLOCK.depth);
       savas('Gök Yarığı · Hafta sonu','rift',UNLOCK.rift);
       savas('Kül Kulesi · Kat '+((p.kule||0)+1)+' · '+KULE.energy+' enerji','kule',KULE.unlock);

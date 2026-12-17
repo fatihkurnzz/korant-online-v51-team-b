@@ -16,6 +16,44 @@ import { blessAkcePct } from './nufus.js';
 import { BASKIN,baskinOfke } from './baskin.js';
 import { KOZ_MILLI_UNITS,KOZ_WHOLE_UNITS } from './katki.js';
 
+import { avciPreviewV3,avciResultKind,avciRoute } from './avci.js';
+import { modNow,modLines,modBonusLines } from './pvp.js';
+
+function avciPanosu(p,key,now,row) {
+  const kod=key.split(':')[1], w=RULES.well;
+  if(!/^avci(Bilgi)?:[01]{3}$/.test(key)||p.lvl<UNLOCK.well) return null;
+  const rota=avciRoute([...kod].map(Number)), aralik=['1–3','4–5','6–10'], mod=modNow(now);
+  if(key.startsWith('avciBilgi:')) {
+    row('Haftanın etkisi · '+mod.name);
+    for(const metin of [...modLines(mod),...modBonusLines(mod)]) row(metin);
+    for(const [i,j] of rota.entries()) {
+      const sec=avciPreviewV3(p.lvl,i,j);
+      row(aralik[i]+'. dalga · İz '+(j+1)+' · '+sec.label);
+      const adlar=sec.mobs.map(x=>x.name);
+      while(adlar.length) row(adlar.splice(0,3).join(' · '));
+    }
+    row('10. dalgada Av Kaptanı · Geçilen dalgaların ödülü korunur.');
+    row('Dalga başına '+w.stonePerWave+' Bileği Taşı · İlk 4 dalga kaba, sonraki 4 ince, son 2 usta.');
+    return null;
+  }
+  const izler=[];
+  for(let i=0;i<3;i++) for(let j=0;j<2;j++) {
+    const v=avciPreviewV3(p.lvl,i,j), r=rota.slice(), ornek=v.mobs[(i*2)%v.mobs.length];
+    r[i]=j;
+    izler.push({hedef:'avci:'+r.join(''),kimlik:ornek.id,secili:rota[i]===j,
+      ad:'İz '+(j+1)+' · '+(v.deep?v.badge:ornek.name)});
+  }
+  const kalan=Math.max(0,w.daily-used(p,'well'));
+  const engel=p.battle?'Savaş sürüyor':kesifActive(p,now)?'Keşif sürüyor':
+    nobetLocked(p,now)?'Nöbet sürüyor':kalan===0?'Hak bitti':'';
+  const hak='Hak '+kalan+'/'+w.daily+' · Rekor '+(p.wellBest||0)+'/'+w.waves;
+  const risk=rota[2]?'Derin av · 9–10. dalgada zırh delme · Ödül aynı':'Son dalgada Av Kaptanı';
+  row('Avcı Seferi',engel||'Avı başlat',engel?null:{type:'battle.start',mode:'well',route:rota},'',
+    hak+' · İzler '+rota.map(x=>x+1).join(' / ')+'\n'+risk+'\nBir hak kullanılsın mı?');
+  row('Seçili izler','Ayrıntılar',null,'avciBilgi:'+kod);
+  return {izler,aralik,hak,etki:mod.name,bilgi:'Dalga başına '+w.stonePerWave+' Bileği Taşı · '+risk};
+}
+
 function baskinPanosu(p,key,now,d,row,link) {
   const ad=MOBS[BASKIN.boss].name, hak=Math.max(0,d.tries-d.used);
   const kesif=kesifActive(p,now), nobet=nobetLocked(p,now);

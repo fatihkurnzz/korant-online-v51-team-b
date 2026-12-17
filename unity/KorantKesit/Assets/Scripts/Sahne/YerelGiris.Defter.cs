@@ -21,7 +21,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public Karsilasma vs; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public Avci avci; public Karsilasma vs; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -277,7 +277,7 @@ namespace Korant.Sahne
         void Doldur()
         {
             AyrintiKapat();
-            KarsilasmaKapat();
+            KarsilasmaKapat(icerik.avci?.izler?.Length==6);
             PortreBosalt();
             sandikSayaci=null;
             sandikHedefi=0;
@@ -318,6 +318,7 @@ namespace Korant.Sahne
             }
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
+            if(icerik.avci?.izler?.Length==6) { AvciGoster(icerik.avci); return; }
             if(icerik.vs!=null && !string.IsNullOrEmpty(icerik.vs.kimlik))
             {
                 KarsilasmaGoster(icerik.vs);

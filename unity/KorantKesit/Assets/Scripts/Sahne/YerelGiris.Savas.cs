@@ -13,7 +13,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         [Serializable] class Odul { public int stars, xp; public long akce; public bool first; }
-        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan; public bool berabere; }
+        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan; public bool berabere,kismi; }
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -52,7 +52,7 @@ namespace Korant.Sahne
                 SavasSonucu sonuc=null;
                 ses.SavasaGec();
                 ses.Ortam(null);
-                ses.Muzik(kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
+                ses.Muzik(kayit.Kip=="well"?"m06_zindan":kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;
                 yon.YerelSonuc=s=>sonuc=s;
@@ -83,7 +83,7 @@ namespace Korant.Sahne
                         string kazanan=string.IsNullOrEmpty(ganimet.kazanan)?sonuc.Kazanan:ganimet.kazanan;
                         if(baskin) baskinSonucu=r.SonucJson;
                         var bilgi=new SonucBilgisi {
-                            Baslik=baskin?"BASKIN BİTTİ":null,
+                            Baslik=baskin?"BASKIN BİTTİ":ganimet.kismi?"KISMİ TAMAMLAMA":null,
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
                             YalnizDonus=true, Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=odul.first?"İlk geçiş ödülü dahil":null,
@@ -92,7 +92,7 @@ namespace Korant.Sahne
                         };
                         bilgi.Esyalar.AddRange(ganimet.satirlar ?? Array.Empty<string>());
                         hud.SonucSaglayici=_=>bilgi;
-                        if(!baskin) ses.Oynat(SavasSesi.Sonuc(kazanan));
+                        if(!baskin && !ganimet.kismi) ses.Oynat(SavasSesi.Sonuc(kazanan));
                         hud.Bitti(sonuc);
                         bitti=true;
                     }

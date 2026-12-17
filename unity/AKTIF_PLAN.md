@@ -133,9 +133,15 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 | `mode` ile `akin`, ardından `vsStart` | Zindanlar veya Giriş takvimi → Akın → Katıl | Açılış ve kapanışta eski onay, sıralama ve sonuç sesi |
 | `mnBaskin`, `baskin`, `baskinDetail`, `baskinGo` | Zindanlar veya Giriş takvimi → Dünya Baskını → Saldır | Karaduman, katkı dökümü ve ödül postasına dokunma |
 | `liveFind`, ardından `vsStart` | Meydan → Canlı Meydan → Rakip ara → Düello | 15/30 saniye, arka plandan dönüş ve tek hamle |
-| `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Kuyusu | Üç aşamada iki yol seçimi, önizleme ve kısmi sonuç eksik |
+| `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Seferi | Altı iz düğmesi, ayrıntıdan dönüş ve kısmi sonuç kartı cihazda sınanacak |
 
 Sabit kaynakta Mini Dizi anahtarı `SERIES_ACIK=false`. Geçici V7 karşılaştırmasında bulunmayan beş `series*` adı bu kapalı özelliğe aittir. Seri savaşın `battle.sweep` yolunu ayrı tut. Fable son tesliminde etkin yolları yeniden karşılaştır.
+
+### Avcı Seferi
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --avci` iki halkta sekiz rotanın tüm dalga kurulumlarını Node ile karşılaştırır. Dört örnek savaşı ilk hamleden sonra yeniden açar. Tam ve kısmi sonuçları, taşları, kayıtları, son hakkı ve ikinci ödülün reddini sınar.
+
+Unity ve cihazda üç aşamanın her birinde iki izi değiştir. Seçilmiş izlerin renk ve metinle ayırt edildiğini, 9–10. dalga zırh delme uyarısını, haftanın etkisini, yaratık havuzlarını ve son dalga kaptanını kontrol et. Ayrıntılardan ve giriş onayından geri dönünce rota ve hakları doğrula.
 
 ### Canlı Meydan
 

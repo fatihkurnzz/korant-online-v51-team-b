@@ -43,7 +43,7 @@ function akinPanosu(p,key,now,data,row,link) {
 
 function yenilemeAni(key,now,p) {
   if(key.startsWith('asama:')) return nextDayAt(now);
-  if(key==='anit'||key==='banner'||key.startsWith('vs:')) {
+  if(key==='anit'||key==='banner'||key.startsWith('avci:')||key.startsWith('avciBilgi:')||key.startsWith('vs:')) {
     let son=nextDayAt(now);
     if(kesifActive(p,now)) son=Math.min(son,p.kesif.end);
     if(key.startsWith('vs:') && havCd(p,now)>0) son=Math.min(son,p.hav.until);

@@ -159,6 +159,11 @@ function panel(p,key,now,data) {
       return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true,
         ayrinti:data.pointResults?.map((x,i)=>(i+1)+'. '+ad[x]).join(' · ')||'Sancak Savaşı'});
     }
+    if(data.mode==='well') {
+      const tur=avciResultKind(data.cleared);
+      return JSON.stringify({satirlar:odulSatirlari(data),puan:'Avcı Seferi · '+data.cleared+'/'+RULES.well.waves+' dalga',
+        ayrinti:'Rekor '+p.wellBest+' dalga',kismi:tur==='kismi',kazanan:tur==='zafer'?'A':'B'});
+    }
     if(data.mode==='baskin' && data.raid) {
       const r=data.raid;
       return JSON.stringify({satirlar:odulSatirlari(data),puan:'Katkın '+r.d+' hasar',berabere:false,
@@ -172,7 +177,7 @@ function panel(p,key,now,data) {
     if(data.mode==='siege') puan='Hisar · '+data.score+' kuşatma puanı';
     return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
   }
-  let vs,etkinlik;
+  let vs,etkinlik,avci;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0,yuz,kenar)=>rows.push({son,ad,etiket,yuz,kenar,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
@@ -378,6 +383,9 @@ function panel(p,key,now,data) {
       if(key==='nobet') {
         etkinlik=kristalNobeti(p,now,data,row);
         baslik=etkinlik.baslik;
+      } else if(key.startsWith('avci:')||key.startsWith('avciBilgi:')) {
+        avci=avciPanosu(p,key,now,row);
+        baslik=avci?'Avcı Seferi':'Av rotası';
       } else if(key==='canli') {
         etkinlik=canliMeydan(p,now,row,data);
         baslik=etkinlik.baslik;
@@ -416,7 +424,7 @@ function panel(p,key,now,data) {
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
-  return JSON.stringify({rows,step,baslik,hud,vs,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>
