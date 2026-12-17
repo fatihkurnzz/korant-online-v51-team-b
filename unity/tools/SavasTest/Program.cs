@@ -860,6 +860,10 @@ static class Program
                 if (tur==0)
                 {
                     var istek=p.Secim;
+                    Dogru(istek.Kilitli.SequenceEqual(new[]{("Vuruş",3),("Atılma",5),("Biçme",8),("Çarpma",10)}),
+                        "T16 · yeni savaşçının kilitli becerileri ve açılış seviyeleri");
+                    Dogru(istek.Beceriler.Count==1 && istek.Beceriler[0].Temel && istek.Hedefler.Count==1,
+                        "T16 · kilitli beceri seçime girdi");
                     int j=0;
                     while (!istek.Beceriler[j].Kullanilabilir || istek.Hedefler[j].Count==0) j++;
                     m.Ilerle(new OyuncuSecimi(istek.Beceriler[j].Id,istek.Hedefler[j][0]));
@@ -883,12 +887,38 @@ static class Program
         finally { d.Kapat().GetAwaiter().GetResult(); Directory.Delete(kok,true); }
     }
 
+    static void GrupSina(Dictionary<string,string> mod, int ana)
+    {
+        // Kristal Nöbeti kurulumundaki üç ayrı sınıf. Yalnız ilk üyeye iksir verilir.
+        string kurulum=File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json"));
+        using var m=new MotorIscisi(true);
+        m.Baslat(mod,kurulum);
+        var p=Bekle(m,ana);
+        var gorulen=new HashSet<int>();
+        for(int i=0;i<10 && p.Secim!=null && gorulen.Count<3;i++)
+        {
+            var s=p.Secim;
+            int id=s.BirimId;
+            gorulen.Add(id);
+            Dogru(p.Birimler.Count(b=>b.Taraf=='A')==3,"T58 · grup büyüklüğü");
+            Dogru(s.Beceriler.Single(b=>b.Temel).Id==new[]{"w_basic","m_basic","p_basic"}[id-1] &&
+                s.Beceriler.Count==6 && s.Kilitli.Count==0,"T58 · bekleyen üyenin becerileri");
+            int adet=id==1?2:0;
+            Dogru(s.CanAdet==adet && s.ManaAdet==adet && s.IksirCan==(id==1) && s.IksirMana==(id==1),
+                "T58 · iksir diğer üyeye taşındı");
+            m.OtoIlerle();
+            p=Bekle(m,ana);
+        }
+        Dogru(gorulen.SetEquals(new[]{1,2,3}),"T58 · grup sıraları");
+    }
+
     static void IsciSina(Dictionary<string, string> otoMetinleri)
     {
         Console.WriteLine("\n[7] MotorIscisi (Task.Run + gerçek Jint) ↔ Node oto_oyna; oynatma hızı/atlama motor sonucunu değiştirmez");
         var mod = ModulleriYukle();
         int ana = Environment.CurrentManagedThreadId;
         YerelSavasSina(mod, ana);
+        GrupSina(mod, ana);
         int savas = 0, adimToplam = 0;
         double ilkMs = 0, adimMs = 0;
         var r = new Random(42);

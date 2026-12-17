@@ -384,17 +384,15 @@ namespace Korant.Savas.Arayuz
         {
             if (istek == null || geriCagri == null) return;
             _iksirler[istek.BirimId]=(istek.CanAdet,istek.ManaAdet);
-            if (_otomatik)
-            {
-                YuvalariYaz();
-                geriCagri(null); // motor seçer (OtoIlerle)
-                return;
-            }
-
             _istek = istek;
             _geriCagri = geriCagri;
             KartlariYaz(_model.OyuncuBelirle(istek.BirimId) | HudDegisiklik.Oyuncu);
             YuvalariKur(istek);
+            if (_otomatik)
+            {
+                Gonder(null); // Güncel oyuncuyu göster, sonra seçimi motora bırak.
+                return;
+            }
             int varsayilan = VarsayilanYuva(istek);
             YuvaSec(varsayilan);
             _beceriCubugu?.Etkilesim(true);
@@ -609,7 +607,7 @@ namespace Korant.Savas.Arayuz
                 yuva++;
             }
 
-            var kilitli = KilitliBecerilerSaglayici?.Invoke(istek.BirimId);
+            var kilitli = _yerelKayit != null ? istek.Kilitli : KilitliBecerilerSaglayici?.Invoke(istek.BirimId) ?? istek.Kilitli;
             for (int i = 0; kilitli != null && i < kilitli.Count && yuva < _yuvaVerisi.Length; i++, yuva++)
                 _yuvaVerisi[yuva] = new BeceriYuvaVerisi { Ad = kilitli[i].ad, Kilitli = true, KilitSeviye = kilitli[i].seviye };
             YuvalariYaz();
@@ -629,11 +627,12 @@ namespace Korant.Savas.Arayuz
                 int kalan=-1;
                 if(_iksirler.TryGetValue(birimId,out var stok)) kalan=ik.Mana?stok.mana:stok.can;
                 else if(_yerelKayit==null && _meta?.Birim(birimId) is { } m) kalan=ik.Mana?m.IksirMana:m.IksirCan;
-                bool izin = _istek == null || (ik.Mana ? _istek.IksirMana : _istek.IksirCan);
+                bool izin = _istek != null && (ik.Mana ? _istek.IksirMana : _istek.IksirCan);
                 ik.Ayarla(kalan, izin);
             }
 
-            _beceriCubugu.Secili(_seciliYuva); // boş yuvalar ızgarada yer kaplamaz → yerleşim durumlardan sonra
+            _beceriCubugu.Secili(_seciliYuva);
+            if (_istek == null) _beceriCubugu.Etkilesim(false);
         }
 
         /// <summary>Seçim isteği gelmeden (rakip sırası, demo kipi) çubuk oyuncunun meta becerileriyle dolar; tıklanmaz.</summary>

@@ -116,4 +116,12 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 ### Oto İksir ve kalan kullanım
 
-`dotnet run -c Release --project unity/tools/MotorTest -- --iksir` tek oyunculu düşük can örneğinde Oto İksir açık ve kapalı seçimini, elle içme, bekleme ve kalan stoğu sınar. Tercih, otomatik hamle seçilmeden önce savaş motoruna geçer. Elle içme iznini motor verir. Sayılar her oyuncu sırasında bekleyen birimden gelir. Yerel savaşta örnek kurulumun oyuncu ve beceri adları kullanılmaz. Gerçek cihazda iksir yuvaları, kapanıp açılma, mana eşiği, kilitli yetenekler ve gerçek grup hâlâ sınanacak.
+`dotnet run -c Release --project unity/tools/MotorTest -- --iksir` tek oyunculu düşük can örneğinde Oto İksir açık ve kapalı seçimini, elle içme, bekleme ve kalan stoğu sınar. Tercih, otomatik hamle seçilmeden önce savaş motoruna geçer. Elle içme iznini motor verir. Sayılar her oyuncu sırasında bekleyen birimden gelir. Yerel savaşta örnek kurulumun oyuncu ve beceri adları kullanılmaz. Mana için geçici savaşta 24/160 ve 23/160, boş stok ve tercih değişikliği sınanır.
+
+`dotnet run -c Release --project unity/tools/SavasTest` Kristal Nöbeti örneğindeki üç üyenin sıra, sınıf, beceri ve iksir bilgilerini ayrı denetler. Başlangıç savaşçısında kilitli beceriler yalnız gösterim içindir. Adlar `oyun-son/js/adlar-tr.js` kaynağından `node unity/tools/beceri_adlari.mjs` ile üretilir. Temel saldırı adı silaha göre gelir. Açılış seviyelerini ortak motor belirler.
+
+### Kesintiden sonra tek sonuç
+
+- `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` iki halk için ilk ve son hamleden sonra yeniden açılışı, her hamlenin kayıtlı olaylarını, sonuç yanıtı alınmadan kapanışı ve aynı sonuç tekrar gönderildiğinde kayıt eşliğini sınar. Ayrı bir kopyada son yazım geçici dosyada bırakılır. Aynı saat ve tohumla toparlanan dünya kesintisiz kayıtla karşılaştırılır.
+- `dotnet run -c Release --project unity/tools/MotorTest -- --rehber` iki halkta öğreticiden sonra menüden normal sefere girer. Onayda görülen enerji bedelini, savaşın yeniden açılmasını, ödülü, eşyaları ve ekipmanı denetler.
+- Bunlar yerel motor kontrolleridir. Unity sahnesinde 667×375 düzeni, oyuncunun kurduğu grup ve Android’de zorla kapanış ile yeniden açılış testi açık.

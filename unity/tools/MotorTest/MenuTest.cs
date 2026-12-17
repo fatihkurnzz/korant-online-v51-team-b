@@ -60,6 +60,33 @@ static class MenuTest
                 }
             throw new Exception(k+" "+ad+" "+j);
         }
+        async Task SeferdenDevam()
+        {
+            // Gerçek menü komutuyla gir, uygulama yeniden açıldığında ikinci giriş bedeli düşmesin.
+            var bolge=(await Menu("sefer")).GetProperty("rows")[0].GetProperty("hedef").GetString();
+            var asama=(await Menu(bolge)).GetProperty("rows")[0].GetProperty("hedef").GetString();
+            var satir=(await Menu(asama)).GetProperty("rows").EnumerateArray().First(x=>x.GetProperty("etiket").GetString()=="Savaş");
+            int Enerji()=>Durum().GetProperty("energy").GetInt32();
+            int enerji=Enerji();
+            await Yap(satir.GetProperty("komut").GetString());
+            int kalan=Enerji(), bedel=enerji-kalan;
+            Bekle(bedel>0 && satir.GetProperty("uyari").GetString().EndsWith(" · "+bedel+" enerji"),"Sefer giriş bedeli");
+            var kayit=await d.SavasOku(e,1);
+            await YenidenAc();
+            var devam=await d.SavasOku(e,1);
+            Bekle(Enerji()==kalan && devam.Id==kayit.Id && devam.Kurulum==kayit.Kurulum &&
+                devam.Gecmis.Count==0,"Sefere dönüş");
+            await Savas();
+            Bekle(Sonuc().GetProperty("win").GetBoolean(),"İlk normal sefer");
+            var odeme=Durum();
+            await YenidenAc();
+            var red=await d.Gonder(e,1,JsonSerializer.Serialize(new {type="battle.finish",id=kayit.Id,actions=Array.Empty<int>()}),t+=5000,77);
+            Bekle(!red.Tamam && red.Kod=="no-battle" && await d.SavasOku(e,1)==null,"Tek sefer sonucu");
+            await YenidenAc();
+            foreach(var alan in new[]{"energy","lvl","akce","yakut","xp","items","heroes","stages","stats"})
+                Bekle(Durum().GetProperty(alan).GetRawText()==odeme.GetProperty(alan).GetRawText(),"Sefer kaydı "+alan);
+            Console.WriteLine($"T17/T40 · {halk} · normal sefer, {bedel} enerji, üç yeniden açılış, tek sonuç GEÇTİ");
+        }
         async Task Savas()
         {
             var b=await d.SavasOku(e,1);
@@ -190,7 +217,7 @@ static class MenuTest
             }
             Console.WriteLine($"T37 · {halk} karakter, cüzdan, ilk bölge ve şehir bağlantıları GEÇTİ");
             Console.WriteLine($"T12 · {halk} {sinif}, 13 adım, dört yeniden açılış, Halvor, Bran, yerel sohbet ve tek ödül GEÇTİ");
-            if(sadeceRehber) return;
+            if(sadeceRehber) { await SeferdenDevam(); return; }
             foreach(string k in new[]{"nitelik","uzman","yol","sefer","bolge:0","kesif","zindan","monument","destan","bolum:1","han","ahir","karaborsa","gunluk","ana","weekly","monthly","takvim","unvan"})
             {
                 var q=await Menu(k);
@@ -214,8 +241,7 @@ static class MenuTest
             await Tik("nitelik","+1");
             await Tik("skills","Çıkar");
             await Tik("skills","Tak");
-            await Tik("asama:0:1","Savaş");
-            await Savas();
+            await SeferdenDevam();
             await Tik("kesif","Keşfe çık");
             var engel=await d.Gonder(e,1,"{\"type\":\"battle.start\",\"stage\":\"1-1\"}",t+=5000,7);
             if(engel.Tamam || engel.Kod!="kesif") throw new Exception("Keşif kilidi");

@@ -156,7 +156,8 @@ namespace Korant.Savas
                 BirimDurumu aktif=null;
                 foreach(var birim in ham) if(birim.Id==id) { aktif=birim; break; }
                 if(aktif==null) throw new InvalidOperationException("Bekleyen birim bulunamadı");
-                secim = new BeceriSecimIstegi(id, bec, hedefler, _motor.IksirIcilebilir(id, "hp"), _motor.IksirIcilebilir(id, "mp"),aktif.CanIksiri,aktif.ManaIksiri);
+                secim = new BeceriSecimIstegi(id, bec, hedefler, _motor.IksirIcilebilir(id, "hp"), _motor.IksirIcilebilir(id, "mp"),aktif.CanIksiri,aktif.ManaIksiri,
+                    bec.Count < 6 ? _motor.KilitliBeceriler(id) : null);
             }
 
             return new AdimPaketi

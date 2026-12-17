@@ -8,6 +8,7 @@ static class IksirTest
 {
     public static void Sina(Dictionary<string,string> mod,string kaynak)
     {
+        ManaSina(mod,kaynak);
         // Geçici savaşta ilk düşman turu kahramanı can eşiğinin altına indirir.
         var k=JsonNode.Parse(kaynak);
         var grup=k["party"].AsArray();
@@ -39,5 +40,43 @@ static class IksirTest
                 throw new Exception("T16 adet, sıra veya bekleme");
         }
         Console.WriteLine("T16 · düşük can, açık ve kapalı oto iksir, elle kullanım, kalan adet ve bekleme GEÇTİ");
+    }
+
+    static void ManaSina(Dictionary<string,string> mod, string kaynak)
+    {
+        var k=JsonNode.Parse(kaynak);
+        var grup=k["party"].AsArray();
+        while(grup.Count>1) grup.RemoveAt(1);
+        foreach(var dalga in k["waves"].AsArray())
+            foreach(var hedef in dalga.AsArray()) hedef["maxHp"]=5000;
+        // Aynı açık yeteneğin geçici bedeliyle 160 üzerinden 24 ve 23 mana bırak.
+        grup[0]["mpr"]=0;
+        foreach(int kalan in new[]{24,23})
+        foreach(int adet in new[]{0,2})
+        {
+            grup[0]["mpc"]["siper5"]=160-kalan;
+            grup[0]["pot"]["mp"]=adet;
+            var m=SavasMotoru.Olustur(mod,k.ToJsonString());
+            int id=m.Baslat().Bekleyen.Value;
+            var ilk=m.OtoSecim();
+            if(ilk.BeceriId!="siper5" || m.Beceriler(id).Single(s=>s.Id==ilk.BeceriId).Ad!="Bağlama")
+                throw new Exception("T16 başlangıç becerisi");
+            var adim=m.Ilerle(ilk.BeceriId,ilk.HedefId);
+            BirimDurumu Aktif()=>m.Birimler().Single(x=>x.Id==id);
+            var once=Aktif();
+            if(adim.Bekleyen!=id || once.Mp!=kalan || once.MpMax!=160 || once.Can<=once.CanMax*.4 ||
+               m.IksirIcilebilir(id,"mp")!=(adet>0))
+                throw new Exception("T16 mana örneği");
+            foreach(bool acik in new[]{true,false,true})
+                if((m.OtoSecim(acik).BeceriId=="@mp")!=(acik && kalan<24 && adet>0) || Aktif().ManaIksiri!=adet)
+                    throw new Exception("T16 mana eşiği veya stok");
+            if(adet==0) continue;
+            var ic=m.Ilerle("@mp",0);
+            var sonra=Aktif();
+            if(ic.Bekleyen!=id || sonra.Mp<=kalan || sonra.ManaIksiri!=1 ||
+               sonra.CanIksiri!=once.CanIksiri || m.IksirIcilebilir(id,"mp"))
+                throw new Exception("T16 mana tüketimi veya bekleme");
+        }
+        Console.WriteLine("T16 · %15 sınırı, altı, boş stok, elle kullanım ve otomatik tercih değişimi GEÇTİ");
     }
 }

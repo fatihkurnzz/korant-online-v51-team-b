@@ -56,7 +56,7 @@ namespace Korant.Motor
     public sealed class BeceriSecenegi
     {
         public string Id;
-        public string Ad;          // motor adı (skillName; temel saldırıda silaha göre). Türkçe görünen ad kurulum_meta.json'da.
+        public string Ad;          // Türkçe ad, temel saldırıda silaha göre.
         public double MpBedeli;
         public int Bekleme;        // kalan bekleme (tur)
         public bool Temel;
@@ -71,7 +71,7 @@ namespace Korant.Motor
         // Önyükleme modülü: Battle'ı içe aktarır, tek savaşı tutar, C#'a düz nesneler döndüren yardımcıları global KorantKopru'ya koyar.
         const string KopruKaynagi = @"
 import { Battle, BattleError, POT_IDS } from './battle.js';
-import { SKILLS, skillName } from './skills.js';
+import { SKILLS, skillName, baseActives } from './skills.js';
 import { options } from './muhur.js';
 let b = null;
 const birim = id => { const u = b.get(id); if (!u) throw new Error('birim yok: ' + id); return u; };
@@ -93,6 +93,11 @@ const K = Object.freeze({
   beceriler(id) {
     const u = birim(id), ok = new Set(b.over || !u.alive ? [] : b.usable(u));
     return u.skills.map(s => { const S = SKILLS[s.id]; return { id: s.id, temel:S.type==='basic', ad: skillName(s.id, u.wt), mp: b.costOf(u, s.id), cd: s.cd, ok: ok.has(s.id), hedef: S.target ?? '' }; });
+  },
+  kilitli(id) {
+    const u = birim(id);
+    return !u.cls || u.ai || u.side !== 'A' ? [] : baseActives(u.cls)
+      .filter(s => s.lvl > (u.lvl || 1) && !u.skills.some(k => k.id === s.id));
   },
   hedefler(id, sk) { const u = birim(id); if (!SKILLS[sk]) return []; const t = b.targetsFor(u, sk); return t.length === 1 && t[0] === 0 ? [] : t; },
   iksir(id, k) { const u = b.get(id); return !!u && b.canDrink(u, POT_IDS[k] ?? k); },
@@ -198,6 +203,19 @@ globalThis.KorantKopru = K;
             return l;
         }
 
+        public IReadOnlyList<(string ad, int seviye)> KilitliBeceriler(int birimId)
+        {
+            var a = Cagir("kilitli", JsNumber.Create(birimId)).AsArray();
+            var liste = new (string ad, int seviye)[(int)a.Length];
+            for (int i = 0; i < liste.Length; i++)
+            {
+                var o = a.Get((uint)i).AsObject();
+                liste[i] = (BeceriAdlari.Turkce(JsDonusturucu.Metin(o, "id"), JsDonusturucu.Metin(o, "name")),
+                    JsDonusturucu.Tam(o, "lvl"));
+            }
+            return liste;
+        }
+
         public IReadOnlyList<BeceriSecenegi> Beceriler(int birimId)
         {
             var a = Cagir("beceriler", JsNumber.Create(birimId)).AsArray();
@@ -206,10 +224,12 @@ globalThis.KorantKopru = K;
             for (var i = 0; i < n; i++)
             {
                 var o = a.Get((uint)i).AsObject();
+                string id = JsDonusturucu.Metin(o, "id"), ad = JsDonusturucu.Metin(o, "ad");
+                bool temel = JsDonusturucu.Mantik(o, "temel");
                 l.Add(new BeceriSecenegi
                 {
-                    Id = JsDonusturucu.Metin(o, "id"), Ad = JsDonusturucu.Metin(o, "ad"), MpBedeli = JsDonusturucu.Sayi(o, "mp"),
-                    Temel=JsDonusturucu.Mantik(o,"temel"),
+                    Id = id, Ad = temel ? ad : BeceriAdlari.Turkce(id, ad), MpBedeli = JsDonusturucu.Sayi(o, "mp"),
+                    Temel = temel,
                     Bekleme = JsDonusturucu.Tam(o, "cd"), Kullanilabilir = JsDonusturucu.Mantik(o, "ok"), HedefTuru = JsDonusturucu.Metin(o, "hedef"),
                 });
             }
