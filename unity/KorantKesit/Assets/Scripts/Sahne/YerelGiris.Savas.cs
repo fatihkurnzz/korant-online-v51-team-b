@@ -13,7 +13,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         [Serializable] class Odul { public int stars, xp; public long akce; public bool first; }
-        [Serializable] class Ganimet { public string[] satirlar; }
+        [Serializable] class Ganimet { public string[] satirlar; public string puan; public bool berabere; }
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -67,12 +67,14 @@ namespace Korant.Sahne
                         var odul=JsonUtility.FromJson<Odul>(r.SonucJson);
                         var metin=await dunya.Menu(id,r.DurumJson,"savasOdulu",Simdi,r.SonucJson);
                         if(kapandi || !dunya.Guncel(id) || !hud) return;
+                        var ganimet=JsonUtility.FromJson<Ganimet>(metin);
                         var bilgi=new SonucBilgisi {
+                            Berabere=ganimet.berabere, Ek=ganimet.puan,
                             YalnizDonus=true, Zafer=sonuc.OyuncuKazandi, Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=odul.first?"İlk geçiş ödülü dahil":null,
                             Deneyim="+"+odul.xp+" XP", SehirAdi="Geri dön", AltYazi=gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu"
                         };
-                        bilgi.Esyalar.AddRange(JsonUtility.FromJson<Ganimet>(metin).satirlar ?? Array.Empty<string>());
+                        bilgi.Esyalar.AddRange(ganimet.satirlar ?? Array.Empty<string>());
                         hud.SonucSaglayici=_=>bilgi;
                         ses.Oynat(SavasSesi.Sonuc(sonuc.Kazanan));
                         hud.Bitti(sonuc);

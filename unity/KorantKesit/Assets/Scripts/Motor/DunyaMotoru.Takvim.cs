@@ -20,6 +20,21 @@ function yenilemeAni(key,now,p) {
     return son;
   }
   switch(key) {
+    case 'arena': {
+      const bedelsiz=ucretsizMeydan(p), bitis=p.premium?.until;
+      let son=nextDayAt(now);
+      if(bedelsiz>now) son=Math.min(son,bedelsiz);
+      if(bitis>now) son=Math.min(son,bitis);
+      return son;
+    }
+    case 'hisar':
+    case 'k_av': {
+      const w=nextHisar(now);
+      const son=Math.min(nextDayAt(now),now<w.start?w.start:w.end);
+      if(key==='k_av') return son;
+      const kesin=hisarWin(weekKey(now)).resolveAt;
+      return now<kesin?Math.min(son,kesin):son;
+    }
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);
     case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':

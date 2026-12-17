@@ -4,8 +4,65 @@ namespace Korant.Motor
     {
         const string ToplulukKaynagi = @"
 import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap } from './clan.js';
-import { CLAN,ARENA } from './content.js';
+import { CLAN,ARENA,HISAR,leagueOf,weekKey } from './content.js';
+import { perks } from './state.js';
+import { GUARD,vsUsed } from './guard.js';
+import { hisarOpen,nextHisar,hisarWin } from './hisar.js';
+import { sameRace } from './pvp.js';
 import { RODS,FISH,fishOf,fishLeft,fishPrice } from './balik.js';
+function ucretsizMeydan(p) {
+  return p.arena.opp.length ? p.arena.oppAt+ARENA.refreshMs : 0;
+}
+function meydan(p,now,row,data) {
+  const a=p.arena;
+  const hak=Math.max(0,ARENA.tickets+(p.daily.arenaBonus||0)+perks(p,now).tickets-used(p,'arena'));
+  row(leagueOf(a.rating).name+' · '+a.rating+' puan · '+hak+' hak'+(data.defGain?' · Savunma +'+data.defGain:''));
+  for(const [opp,x] of data.opp.entries()){
+    const o=a.opp[opp];
+    const engel=!o||o.name!==x.name||o.rating!==x.rating||o.faction!==x.faction?'Liste değişti':
+      sameRace(o.faction,p.faction)?'Aynı halk':!hak?'Hak bitti':
+      o.id!=null&&vsUsed(p,o.id)>=GUARD.arenaSameOpp?'Rakip sınırı':'';
+    row(x.name+' · Sv. '+x.lvl+' · '+x.power+' güç · '+x.rating+' puan',
+      engel||'Savaş',engel?null:{type:'battle.start',mode:'arena',opp},'',
+      x.name+' ile savaşmak için 1 Meydan hakkı kullanılsın mı? Kalan hak '+hak+'.');
+  }
+  const bedel=now<ucretsizMeydan(p)?ARENA.refreshCost:0;
+  row('Rakipleri yenile · '+(bedel?bedel+' Akçe':'Ücretsiz'),p.akce<bedel?'Akçe yetersiz':'Yenile',
+    p.akce<bedel?null:{type:'arena.list',refresh:true},'',
+    bedel?'Listeyi şimdi yenilemek için '+bedel+' Akçe harcansın mı?':'Rakip listesi ücretsiz yenilensin mi?');
+  return 'Meydan';
+}
+
+function kusatma(p,c,now,row) {
+  // modes.siege iki farklı sayaç kullanır. Pencere değişince onay da yenilenir.
+  const acik=hisarOpen(now)!=null;
+  const hak=Math.max(0,acik?HISAR.tries-(p.weekly.hisar||0):3-(p.weekly.siege||0));
+  const tur=acik?'Hisar kuşatması':'Haftalık saldırı';
+  const engel=p.lvl<UNLOCK.siege?'Sv. '+UNLOCK.siege:!hak?'Hak bitti':'';
+  row(tur+' · '+hak+' hak',engel||'Savaş',engel?null:{type:'battle.start',mode:'siege'},'',
+    tur+' için 1 hak kullanılsın mı? Kalan hak '+hak+'.');
+  row('Hisar · '+c.siege+' klan puanı · '+RULES.siege.waves+' dalga');
+}
+
+function hisarTablosu(data,now,row) {
+  const w=data.win;
+  const gun=new Date(w.start+3*3600000);
+  const saat=t=>new Date(t+3*3600000).toISOString().slice(11,16);
+  const zaman=gun.getUTCDate()+'.'+(gun.getUTCMonth()+1)+' · '+saat(w.start)+'–'+saat(w.end)+' TSİ';
+  const haftalik=hisarWin(weekKey(now));
+  const bekle=now>=haftalik.end && now<haftalik.resolveAt;
+  row(bekle?'Kuşatma bitti · Sonuç '+saat(haftalik.resolveAt)+' TSİ':
+    (w.open?'Kuşatma sürüyor':'Sıradaki kuşatma')+' · '+zaman);
+  row('Hisar sahibi · '+(data.owner?.name||'Henüz yok'));
+  row('Kuşatma puanı '+data.myScore+' · Katkın '+data.myPart);
+  if(w.open) row('Kalan saldırı '+(data.tries.max-data.tries.used)+' · Sonuç '+saat(w.resolveAt)+' TSİ');
+  const liste=data.live||data.last?.top||[];
+  row(data.live?'Güncel sıralama':'Son kuşatma', 'Yenile',null,'hisar');
+  if(!liste.length) row('Henüz puan kaydı yok.');
+  liste.forEach((x,i)=>row((i+1)+'. '+x.name+' · '+x.score+' puan'+(x.mine?' · Klanım':'')));
+  return data.name;
+}
+
 function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){
@@ -99,12 +156,8 @@ function topluluk(p,key,now,row,link,data) {
       }
       return 'İskele';
     }
-    case 'arena':
-      for(const [opp,x] of data.opp.entries()){
-        row(x.name+' · '+x.rating+' puan','Savaş',{type:'battle.start',mode:'arena',opp},'',x.name+' · Bir meydan hakkı kullanılsın mı?');
-      }
-      row('Rakipleri yenile','Yenile',{type:'arena.list',refresh:true},'','Bekleme süresinde '+ARENA.refreshCost+' Akçe alınır.');
-      return 'Meydan · Yerel rakipler';
+    case 'hisar': return hisarTablosu(data,now,row);
+    case 'arena': return meydan(p,now,row,data);
     case 'klan':
       for(const x of data.clans){
         const ad=x.name+' · Sv. '+x.lvl+' · '+x.members+'/'+x.max;
@@ -156,7 +209,8 @@ function topluluk(p,key,now,row,link,data) {
       return 'Klan görevleri';
     case 'k_av':
       row('Oba Avı',data.bossUsed?'Hak bitti':'Savaş',data.bossUsed?null:{type:'battle.start',mode:'clanboss'},'','Günlük av hakkı kullanılsın mı?');
-      row('Hisar · '+c.siege+' puan','Savaş',{type:'battle.start',mode:'siege'},'','Hisar hakkı kullanılsın mı?');
+      kusatma(p,c,now,row);
+      link('Hisar takvimi ve sıralama','hisar');
       if(data.tier>data.claimed) row('Av sandığı','Al',{type:'clan.claim'});
       return 'Oba Avı ve Hisar';
     case 'k_sancak':

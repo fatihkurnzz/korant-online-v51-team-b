@@ -10,7 +10,7 @@ namespace Korant.Savas.Arayuz
     /// <summary>Sonuç paneli içeriği: SavasSonucu.Ozet motora özgü nesne olduğundan SavasArayuzu.SonucSaglayici doldurur.</summary>
     public sealed class SonucBilgisi
     {
-        public bool Zafer;
+        public bool Zafer, Berabere;
         public bool YalnizDonus;
         public int Yildiz = -1;
         public string AltYazi, AkceNot, Deneyim, Ek;

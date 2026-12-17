@@ -19,7 +19,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public Karsilasma vs; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet; public Secenek[] rows; }
+        [Serializable] class Sayfa { public Karsilasma vs; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[5];
@@ -161,7 +161,7 @@ namespace Korant.Sahne
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
-        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0)
+        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false)
         {
             long sorguAni=kaynakAni>0?kaynakAni:Simdi;
             if(!tazele)
@@ -175,7 +175,8 @@ namespace Korant.Sahne
             string komut;
             try { komut=Sefer.Sorgu(k)??ToplulukSorgusu.Oku(k); }
             catch(ArgumentException hata) { bildirim.text=hata.Message; return false; }
-            if(komut!=null)
+            // Ücretli yenileme zaten güncel rakipleri ve savunma puanını döndürür.
+            if(komut!=null && !(k=="arena" && rakiplerHazir))
             {
                 sorguAni=Simdi;
                 var veri=await dunya.Gonder(ekran,oyuncu,komut,sorguAni,Tohum);
@@ -220,7 +221,7 @@ namespace Korant.Sahne
             if(sn==gosterilenSaniye) return;
             gosterilenSaniye=sn;
             if(bolum=="sandik") SandikSuresi(an);
-            konu.text=donemBasligi+" · Yenilenme "+DonemSaati.Kalan(sn);
+            konu.text=donemBasligi+" · "+icerik.sayac+" "+DonemSaati.Kalan(sn);
         }
 
         async Task DonemYenile()
@@ -229,7 +230,11 @@ namespace Korant.Sahne
             bekleyen.Vazgec();
             long once=ekran;
             if(await Getir(bolum,ToplulukSorgusu.Oku(bolum)!=null,sayfa))
-                bildirim.text="Dönem yenilendi. Güncel haklarını kontrol et.";
+                bildirim.text=bolum switch {
+                    "arena"=>"Liste bedelini ve haklarını kontrol et.",
+                    "hisar" or "k_av"=>"Kuşatma bilgileri güncellendi.",
+                    _=>"Dönem yenilendi. Güncel haklarını kontrol et."
+                };
             else if(!kapandi && dunya.Guncel(once))
             {
                 durum.text=bildirim.text;
@@ -413,6 +418,11 @@ namespace Korant.Sahne
             {
                 gecmis.Clear();
                 await Getir("kutlama",true,0,r.SonucJson);
+                return;
+            }
+            if(tur=="arena.list")
+            {
+                await Getir("arena",true,0,r.SonucJson,an,rakiplerHazir:true);
                 return;
             }
             if(tur=="battle.sweep")

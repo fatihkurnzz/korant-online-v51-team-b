@@ -151,7 +151,7 @@ namespace Korant.Savas.Arayuz
             YerlesimOncesi();
             YerlesimUygula(Durum);
             Hud?.OrnekMetinleri(this);
-            P("baslik")?.Yaz(s.Zafer?"ZAFER":"YENİLGİ");
+            P("baslik")?.Yaz(s.Berabere?"BERABERE":s.Zafer?"ZAFER":"YENİLGİ");
             int kart=0;
             foreach(var parca in parcalar)
                 if(parca!=null && parca.Parca=="kart_etiket")
