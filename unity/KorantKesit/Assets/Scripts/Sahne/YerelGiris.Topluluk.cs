@@ -1,0 +1,151 @@
+using System;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Korant.Sahne
+{
+    public sealed partial class YerelGiris
+    {
+        [Serializable] class KisaMesaj { public string type="chat.send",ch,text; }
+        [Serializable] class YeniKlan { public string type="clan.create",name; }
+        [Serializable] class Ilan { public string type="market.sell"; public int id,price; }
+        [Serializable] class Atis { public int wait; public float zone,speed; }
+        InputField girdi;
+        string alanTuru;
+        GameObject yaz, olta;
+        Text oltaBilgi;
+        RectTransform alanYesil, imlec;
+        Atis atis;
+        double vurus, baslama;
+        float hedefSol;
+        bool cekildi;
+
+        static string Sorgu(string k) => k switch {
+            "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
+            "arena"=>"arena.list","ilan"=>"market.list","benim"=>"market.mine",
+            "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"=>"clan.view",
+            "sohbet:g" or "sohbet:f" or "sohbet:c"=>"chat.list", _=>null
+        };
+        void Ekler(Transform p)
+        {
+            yaz=Alan(p,"Yaz",.04f,.42f,.92f,.37f).gameObject;
+            var alanGirdi=Alan(yaz.transform,"Metin girişi",0,.5f,1,.48f);
+            var bg=alanGirdi.gameObject.AddComponent<Image>();
+            bg.color=new Color(.04f,.06f,.09f);
+            girdi=alanGirdi.gameObject.AddComponent<InputField>();
+            girdi.targetGraphic=bg;
+            girdi.textComponent=Yazi(alanGirdi,"",.02f,0,.96f,1,24);
+            girdi.textComponent.alignment=TextAnchor.MiddleLeft;
+            girdi.textComponent.resizeTextForBestFit=false;
+            girdi.lineType=InputField.LineType.SingleLine;
+            Tus(yaz.transform,"Devam",.65f,.02f,.35f,.42f,()=>Calistir(YaziyiIsle));
+            yaz.SetActive(false);
+            olta=Alan(p,"Olta",.07f,.25f,.86f,.53f).gameObject;
+            oltaBilgi=Yazi(olta.transform,"",0,.66f,1,.31f,28,true);
+            var bar=Alan(olta.transform,"Misina",0,.42f,1,.16f);
+            bar.gameObject.AddComponent<Image>().color=new Color(.13f,.08f,.05f);
+            alanYesil=Alan(bar,"Hedef",0,0,1,1);
+            alanYesil.gameObject.AddComponent<Image>().color=new Color(.16f,.62f,.33f);
+            imlec=Alan(bar,"Şamandıra",0,0,.015f,1);
+            imlec.gameObject.AddComponent<Image>().color=Altin;
+            Tus(olta.transform,"Çek / Tut",.26f,0,.48f,.32f,()=>Calistir(Cek));
+            olta.SetActive(false);
+        }
+        void GizleSatir()
+        {
+            foreach(var b in satirTus) b.SetActive(false);
+            foreach(var t in satirMetin) t.text="";
+            geriTus.SetActive(false);
+            sonrakiTus.SetActive(false);
+            bildirim.text="";
+            ust.SetActive(true);
+        }
+        void YazAc(string s)
+        {
+            GizleSatir();
+            alanTuru=s;
+            yaz.SetActive(true);
+            girdi.text="";
+            bool fiyat=s.StartsWith("fiyat:");
+            girdi.contentType=fiyat?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
+            girdi.characterLimit=fiyat?10:s=="yaz:klan"?16:140;
+            konu.text=fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":"Yerel sohbet";
+            girdi.ActivateInputField();
+        }
+        async Task YaziyiIsle()
+        {
+            string s=girdi.text.Trim();
+            if(s.Length==0) return;
+            var x=new Secenek();
+            if(alanTuru=="yaz:klan")
+            {
+                x.komut=JsonUtility.ToJson(new YeniKlan{name=s});
+                x.uyari=s+" · 5.000 Akçe karşılığında klan kurulsun mu?";
+            }
+            else if(alanTuru.StartsWith("fiyat:"))
+            {
+                if(!int.TryParse(s,out int n)||n<1) { bildirim.text="Geçerli bir fiyat gir."; return; }
+                x.komut=JsonUtility.ToJson(new Ilan{id=int.Parse(alanTuru.Substring(6)),price=n});
+                x.uyari=n+" Akçe karşılığında ilan yayınlansın mı?";
+            }
+            else x.komut=JsonUtility.ToJson(new KisaMesaj{ch=alanTuru.Substring(4),text=s});
+            yaz.SetActive(false);
+            if(string.IsNullOrEmpty(x.uyari)) await Uygula(x);
+            else { bekleyen=x; uyari.text=x.uyari; onay.SetActive(true); }
+        }
+        void At(string json)
+        {
+            atis=JsonUtility.FromJson<Atis>(json);
+            vurus=Time.realtimeSinceStartupAsDouble+atis.wait/1000d;
+            hedefSol=UnityEngine.Random.Range(.12f,.88f-atis.zone);
+            cekildi=false;
+            GizleSatir();
+            ust.SetActive(false);
+            olta.SetActive(true);
+            alanYesil.gameObject.SetActive(false);
+            imlec.gameObject.SetActive(false);
+            oltaBilgi.text="Şamandırayı izle…";
+        }
+        float Konum(double an) => Mathf.PingPong((float)(an-baslama)*atis.speed,1f);
+        void OltaGuncelle()
+        {
+            if(atis==null || mesgul || kapandi) return;
+            double an=Time.realtimeSinceStartupAsDouble;
+            if(cekildi)
+            {
+                if(an-baslama>6) { Calistir(()=>Topla(false)); return; }
+                float x=Konum(an);
+                imlec.anchorMin=new Vector2(x-.007f,0);
+                imlec.anchorMax=new Vector2(x+.007f,1);
+            }
+            else if(an>vurus+1.4) Calistir(()=>Topla(false));
+            else if(an>=vurus) oltaBilgi.text="Balık vurdu! Çek!";
+        }
+        async Task Cek()
+        {
+            double an=Time.realtimeSinceStartupAsDouble;
+            if(cekildi)
+            {
+                float x=Konum(an);
+                await Topla(an-baslama<=6 && x>=hedefSol && x<=hedefSol+atis.zone);
+            }
+            else if(an<vurus || an>vurus+1.4) await Topla(false);
+            else
+            {
+                baslama=an; cekildi=true;
+                oltaBilgi.text="Yeşil alanda tut!";
+                alanYesil.anchorMin=new Vector2(hedefSol,0);
+                alanYesil.anchorMax=new Vector2(hedefSol+atis.zone,1);
+                alanYesil.gameObject.SetActive(true);
+                imlec.gameObject.SetActive(true);
+            }
+        }
+        async Task Topla(bool ok)
+        {
+            atis=null;
+            olta.SetActive(false);
+            await Uygula(new Secenek{komut="{\"type\":\"fish.reel\",\"ok\":"+(ok?"true":"false")+"}"});
+        }
+    }
+}

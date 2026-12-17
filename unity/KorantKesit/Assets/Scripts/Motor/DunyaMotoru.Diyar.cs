@@ -15,7 +15,7 @@ import { kbOffers,kbPeriod,kbEnds } from './karaborsa.js';
 import { MQ,mqState,mqProg } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle } from './destan.js';
 import { WEEKLY,MONTHLY,weeklyProgress,monthlyProgress,periodBonusReady,cal7Ready,cal28Ready,ACH,achHeld } from './meta.js';
-function diyar(p,key,now,row,link,al) {
+function diyar(p,key,now,row,link,al,data) {
   const [k,a,b]=key.split(':'), tier=Number(a), z=Number(b);
   const savas=(ad,mode,level,arg={})=>{
     if(p.lvl<level) row(ad,'Sv. '+level);
@@ -23,7 +23,7 @@ function diyar(p,key,now,row,link,al) {
   };
   switch(k){
     case 'yol':
-      link('Sefer','sefer');link('Keşif','kesif');link('Zindanlar','zindan');link('Destan','destan');
+      link('Sefer','sefer');link('Keşif','kesif');link('Zindanlar','zindan');link('Meydan','arena');
       return 'Yolculuk';
     case 'sefer':
       for(const t of STAGE_TIERS) {
@@ -134,7 +134,7 @@ function diyar(p,key,now,row,link,al) {
       return 'Karaborsa · '+p.yakut+' Yakut';
     case 'gunluk':
       link('Ana görevler','ana');link('Günlük görevler','quests');link('Haftalık görevler','weekly');
-      link('Aylık görevler','monthly');link('Giriş takvimi','takvim');link('Başarımlar ve unvanlar','unvan');
+      link('Aylık görevler','monthly');link('Giriş takvimi','takvim');link('Başarımlar ve unvanlar','unvan');link('Topluluk','sosyal');
       return 'Görev Defteri';
     case 'ana':
       for(const n of MQ){
@@ -164,7 +164,7 @@ function diyar(p,key,now,row,link,al) {
         row(x.title+' · '+n,n?aktif?'Kaldır':'Seç':'Kilitli',n?{type:'title.set',id:aktif?null:x.id}:null);
       }
       return 'Başarımlar ve unvanlar';
-    default: throw Error('Bilinmeyen pencere: '+key);
+    default: return topluluk(p,key,now,row,link,data);
   }
 }
 ";

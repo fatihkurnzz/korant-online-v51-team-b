@@ -120,7 +120,7 @@ namespace Korant.Sahne
         void YerSec(int i)
         {
             var n=rota.Noktalar[i];
-            switch(n.Id) { case "clanhq": Ac("destan"); return; case "han": case "ahir": case "monument": case "karaborsa": case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
+            switch(n.Id) { case "pazar": case "k_hq": case "k_hazine": case "k_gorev": case "k_av": case "k_sancak": case "k_dukkan": Ac(n.Id); return; case "clanhq": Ac("destan"); return; case "han": case "ahir": case "monument": case "karaborsa": case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
             bool gecit=n.Id=="portal" || n.Id=="gate";
             bool kralMi=n.Id=="king";
             pencere.SetActive(true);

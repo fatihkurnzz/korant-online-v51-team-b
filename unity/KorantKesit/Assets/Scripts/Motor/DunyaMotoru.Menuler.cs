@@ -7,13 +7,15 @@ namespace Korant.Motor
         const string MenuKaynagi = @"
 import { mainHero, mainId, clsOf } from './roster.js';
 import { SLOTS,itemBase,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf } from './items.js';
-import { unlockedSkills } from './hero.js';
+import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
+import { STATS,TREES,TREE_MAX,RESET_COST } from './content.js';
+import { statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
 import { SKILLS } from './skills.js';
 import { merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,QUESTS,BAG_LIMIT,freeSpinLeft } from './content.js';
 import { fogNow } from './realm.js';
-function panel(p,key,now) {
+function panel(p,key,now,data) {
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0)=>rows.push({son,ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
@@ -62,12 +64,45 @@ function panel(p,key,now) {
     case 'wheel':
       if(freeSpinLeft(p)) row('Günlük ücretsiz hak','Çevir',{type:'wheel.spin',k:'free'}); else row('Günlük ücretsiz hakkını kullandın.');
       break;
-    case 'skills':
-      for(const id of unlockedSkills(p,mainId(p))){
-        const s=SKILLS[id];
-        row(s.name,s.type==='basic'?'Temel':h.act.includes(id)||h.pas===id||h.ppas===id?'Takılı':'Açık');
+    case 'nitelik': {
+      const puan=statPointsFree(p,mainId(p)), deger=statTotals(p,mainId(p));
+      baslik='Nitelikler · '+puan+' puan';
+      for(const [stat,x] of Object.entries(STATS))
+        row(x.name+' · '+deger[stat],puan>0?'+1':'—',puan>0?{type:'stat.add',stat}:null,'',x.name+' +1 · '+x.desc);
+      const bedel=p.freeReset?.stat?0:RESET_COST(p.lvl);
+      row('Nitelik puanlarını geri al','Sıfırla',{type:'stat.reset'},'',bedel+' Akçe · Şartları sağlanmayan eşyalar etkisiz kalır.');
+      break;
+    }
+    case 'uzman': {
+      const puan=skillPointsFree(p,mainId(p)),yol=pathOf(h),bedel=yol?pathFee(p.lvl,h):0;
+      baslik='Uzmanlık · '+puan+' puan';
+      for(const path of pathsOf(clsOf(p))){
+        const x=PATHS[path],acik=p.lvl>=PATH.level;
+        row(x.name+' · '+x.role,!acik?'Sv. '+PATH.level:path===yol?'Etkin':'Seç',
+          acik&&path!==yol?{type:'path.choose',path}:null,'',x.desc+' · '+bedel+' Akçe'+(yol?' · Eski yolun puanları iade edilir.':''));
       }
+      if(p.lvl>=PATH.level){
+        for(const tree of specTrees(clsOf(p),yol)){
+          const n=h.tree[tree]||0;
+          row(TREES[tree].name+' · '+n+'/'+TREE_MAX,'+1',puan>0&&n<TREE_MAX?{type:'skill.add',tree}:null,'',TREES[tree].desc);
+        }
+        row('Yetenek puanlarını geri al','Sıfırla',{type:'skill.reset'},'',(p.freeReset?.skill?0:RESET_COST(p.lvl))+' Akçe · Yetenek puanları sıfırlansın mı?');
+      }
+      break;
+    }
+    case 'skills':
+      link('Nitelikler','nitelik');link('Uzmanlık yolları','uzman');
       row('Önerilen savaş düzeni','Uygula',{type:'loadout.auto'},'','Elle seçtiğin düzen önerilen becerilerle değişecek.');
+      for(const id of unlockedSkills(p,mainId(p))){
+        const s=SKILLS[id],aktif=s.type==='active',alan=s.path?'ppas':'pas';
+        if(s.type==='basic'){row(s.name,'Temel');continue;}
+        const secili=aktif?h.act.includes(id):h[alan]===id;
+        const ayar={type:'loadout.set',act:[...h.act],pas:h.pas??null,ppas:h.ppas??null};
+        if(aktif && !secili && ayar.act.length>=LOADOUT_ACTIVES){row(s.name,'Dolu');continue;}
+        if(aktif) ayar.act=secili?ayar.act.filter(x=>x!==id):[...ayar.act,id];
+        else ayar[alan]=secili?null:id;
+        row(s.name+(aktif&&secili?' · '+(h.act.indexOf(id)+2)+'. yuva':''),secili?'Çıkar':'Tak',ayar);
+      }
       break;
     case 'quests':
       if(periodBonusReady(p,'daily') && !p.daily.qdone.all) row('Günlük toplu ödül','Al',{type:'quest.bonus'});
@@ -95,12 +130,12 @@ function panel(p,key,now) {
       if(hazir && step!=='child' && step!=='carsi') row('Öğretici  ·  '+(t.s+1)+' / '+TUT_STEPS.length,step==='chat'?'Bitir':'İlerle',{type:'tut.next',s:t.s+1});
       break;
     }
-    default: baslik=diyar(p,key,now,row,link,al);
+    default: baslik=diyar(p,key,now,row,link,al,data);
   }
   return JSON.stringify({rows,step,baslik,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
-        public string Menu(string durum,string key,long now) =>
-            Cagir("menu",new Jint.Native.JsString(durum),new Jint.Native.JsString(key),Jint.Native.JsNumber.Create((double)now)).AsString();
+        public string Menu(string durum,string key,long now,string ek="{}") =>
+            Cagir("menu",new Jint.Native.JsString(durum),new Jint.Native.JsString(key),Jint.Native.JsNumber.Create((double)now),new Jint.Native.JsString(ek??"{}")).AsString();
     }
 }

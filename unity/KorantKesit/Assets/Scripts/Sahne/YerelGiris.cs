@@ -152,6 +152,7 @@ namespace Korant.Sahne
         void Update()
         {
             if (alan == null) return;
+            OltaGuncelle();
             if (guvenli != Screen.safeArea || en != Screen.width || boy != Screen.height)
             {
                 guvenli = Screen.safeArea;
@@ -160,9 +161,9 @@ namespace Korant.Sahne
                 alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
                 Fon();
             }
-            if (!mesgul && !kapandi && !ad.isFocused && Geri())
+            if (!mesgul && !kapandi && !ad.isFocused && (girdi==null || !girdi.isFocused) && Geri())
             {
-                if (oda.activeSelf) { Calistir(OdaCik); return; }
+                if (oda!=null && oda.activeSelf) { Calistir(OdaCik); return; }
                 if (form.activeSelf) Goster(false);
                 else if (diyar.activeSelf && !HaritaGeri()) Calistir(Listele);
             }

@@ -18,7 +18,7 @@ namespace Korant.Sahne
         YerelSavas odaKaydi;
         SavasMotoru muhur;
         AdimSonucu adim;
-        int secim, tur;
+        int seciliTas, tur;
         bool teslim;
 
         void MuhurKur()
@@ -74,7 +74,7 @@ namespace Korant.Sahne
         }
         void OdaCiz()
         {
-            secim=-1;
+            seciliTas=-1;
             var d=muhur.Taslar();
             for(int i=0;i<49;i++)
             {
@@ -105,8 +105,8 @@ namespace Korant.Sahne
         async Task TasSec(int n)
         {
             if(adim.Bitti!=null) return;
-            if(secim<0) { OdaCiz(); secim=n; Vurgula(n); return; }
-            int a=secim;
+            if(seciliTas<0) { OdaCiz(); seciliTas=n; Vurgula(n); return; }
+            int a=seciliTas;
             if(!muhur.Eslesir(a,n)) { OdaCiz(); odaDurum.text="Eşleşme yok. Üç taşı yan yana getir."; return; }
             int kod=a*49+n;
             uint nz=await dunya.Hamle(ekran,oyuncu,odaKaydi.Id,tur,"@rune",kod,Simdi,Tohum);

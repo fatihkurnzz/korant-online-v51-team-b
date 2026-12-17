@@ -86,7 +86,7 @@ static class MenuTest
             e=d.YeniEkran();
             await Yap("{\"type\":\"ping\"}");
             if(!durum.Contains("\"end\":\"done\"")) throw new Exception("Kayıt kaybı");
-            foreach(string k in new[]{"yol","sefer","bolge:0","kesif","zindan","monument","destan","bolum:1","han","ahir","karaborsa","gunluk","ana","weekly","monthly","takvim","unvan"})
+            foreach(string k in new[]{"nitelik","uzman","yol","sefer","bolge:0","kesif","zindan","monument","destan","bolum:1","han","ahir","karaborsa","gunluk","ana","weekly","monthly","takvim","unvan"})
             {
                 var q=await Menu(k);
                 if(q.GetProperty("rows").GetArrayLength()==0 || q.GetProperty("rows").EnumerateArray().Any(x=>x.GetProperty("ad").GetString().Contains("undefined"))) throw new Exception(k+" satır eksik");
@@ -102,6 +102,9 @@ static class MenuTest
                 }
             }
             if(toplam!=300) throw new Exception("Aşama sayısı değişti: "+toplam);
+            await Tik("nitelik","+1");
+            await Tik("skills","Çıkar");
+            await Tik("skills","Tak");
             await Tik("asama:0:1","Savaş");
             await Savas();
             await Tik("kesif","Keşfe çık");
@@ -113,6 +116,27 @@ static class MenuTest
             await Tik("kesif","Ödülü al");
             await Tik("takvim","Al");
             await Tik("takvim","Al");
+            foreach(var k in new[]{"sosyal","kanal","pazar","balik","sat"}) await Menu(k);
+            foreach(var (k,cmd) in new[]{("posta","mail.list"),("arkadas","friend.list"),("sohbet:g","chat.list"),("sohbet:f","chat.list")})
+            {
+                var r=await d.Gonder(e,1,"{\"type\":\""+cmd+"\""+(cmd=="chat.list"?",\"ch\":\""+k.Substring(7)+"\"":"")+"}",t+=5100,126);
+                if(!r.Tamam) throw new Exception(k+" "+r.Kod);
+                using var menu=JsonDocument.Parse(await d.Menu(e,r.DurumJson,k,t,r.SonucJson));
+                if(k=="posta") await Yap(menu.RootElement.GetProperty("rows").EnumerateArray().First(x=>x.GetProperty("etiket").GetString()=="Teslim al").GetProperty("komut").GetString());
+            }
+            var cast=await d.Gonder(e,1,"{\"type\":\"fish.cast\"}",t+=5000,919);
+            if(!cast.Tamam) throw new Exception(cast.Kod);
+            using var olta=JsonDocument.Parse(cast.SonucJson);
+            t+=olta.RootElement.GetProperty("wait").GetInt32()+800;
+            var reel=await d.Gonder(e,1,"{\"type\":\"fish.reel\",\"ok\":true}",t,920);
+            if(!reel.Tamam || !reel.SonucJson.Contains("\"ok\":true")) throw new Exception("Olta");
+            durum=reel.DurumJson;
+            await Tik("balik","Sat");
+            foreach(var tip in new[]{"arena.list","clan.search","market.list"}){
+                var r=await d.Gonder(e,1,"{\"type\":\""+tip+"\"}",t+=5000,127);
+                if(r.Tamam || (r.Kod!="locked" && r.Kod!="too-new")) throw new Exception(tip+" "+r.Kod);
+            }
+            Console.WriteLine("Posta, arkadaşlar, yerel sohbet, olta, satış ve erişim kilitleri GEÇTİ");
             Console.WriteLine("Sefer / 300 aşama / keşif / takvim / şehir menüleri GEÇTİ");
             await Tik("canta","Çıkar");
             await Tik("canta","Kuşan");

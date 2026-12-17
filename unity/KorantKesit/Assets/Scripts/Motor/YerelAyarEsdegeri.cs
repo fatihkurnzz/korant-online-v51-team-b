@@ -13,8 +13,7 @@
 //   - Number#toLocaleString: seçeneksiz çağrıda 'tr' ve varsayılan/'en' için ICU biçimi (en kısa ondalık gösterimden yarımı
 //     yukarı yuvarlama, en çok 3 kesir hanesi, 1 hanelik gruplama, NaN, ∞, -0). Başka dil ya da seçenek → Jint'in kendisi.
 //   - localeCompare: seçeneksiz çağrıda iki taraf da yazdırılabilir ASCII ise (0x20–0x7E) ICU kök harmanlamanın birebiri
-//     (birincil ağırlık tablosu + üçüncül küçük/büyük harf). ASCII dışı → Jint'in kendisi (kurallarda yalnız ASCII kimlikler
-//     karşılaştırılıyor: kalan risk olarak kayıtlı).
+//     Türkçe harf içeren metinlerde kök ve tr için ayrı harf, aksan ve büyük harf ağırlıkları. Diğer yazılar Jint’e gider.
 //   - structuredClone: düz veri (nesne, dizi, ilkel, Date, Map, Set, döngüsel başvuru); işlev → DataCloneError benzeri hata.
 // Saf C# (UnityEngine yok), netstandard2.1 / C# 9.
 using Jint;
@@ -51,9 +50,41 @@ namespace Korant.Motor
   { let w = 0; for (let i = 0; i < SIRA.length; i++) { const c = SIRA.charCodeAt(i), lo = c >= 97 && c <= 122, up = c >= 65 && c <= 90;
       if (up) { BIR[c] = BIR[c + 32]; UCUN[c] = 1; } else { BIR[c] = w++; UCUN[c] = 0; } } }
   const ascii = s => { for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c < 32 || c > 126) return false; } return true; };
+  // Birleşik Türkçe harfler için üç geçiş: önce tüm sözcük, sonra aksan, en son harf boyu.
+  function agirliklar(tr) {
+    const m = Object.create(null);
+    for (let i=32;i<127;i++) m[String.fromCharCode(i)]=[BIR[i]*4,0,UCUN[i]];
+    function ek(h,temel,sira,aksan) {
+      for(let i=0;i<h.length;i++) m[h[i]]=[BIR[temel.charCodeAt(0)]*4+sira,aksan,i];
+    }
+    ek('âÂ','a',0,1); ek('ûÛ','u',0,1);
+    ek('çÇ','c',tr?1:0,1); ek('ğĞ','g',tr?1:0,1);
+    ek('öÖ','o',tr?1:0,1); ek('şŞ','s',tr?1:0,1); ek('üÜ','u',tr?1:0,2);
+    if(tr) {
+      ek('ıI','i',-1,0); ek('iİ','i',0,0);
+      m.Î=[BIR[105]*4-1,1,1]; m.î=[BIR[105]*4,1,0];
+    } else {
+      ek('ı','i',1,0); ek('îÎ','i',0,1); m.İ=[BIR[105]*4,2,1];
+    }
+    return m;
+  }
+  const kokAgirlik=agirliklar(false), trAgirlik=agirliklar(true);
   koy(SP, 'localeCompare', function localeCompare(that, locales, options) {
     const a = metin(this, 'localeCompare'), b = String(that);
-    if (locales !== undefined || options !== undefined || !ascii(a) || !ascii(b)) return asilKarsi.call(a, b, locales, options);
+    const tr=typeof locales==='string' && /^tr(-tr)?$/i.test(locales);
+    if ((locales !== undefined && !tr) || options !== undefined) return asilKarsi.call(a,b,locales,options);
+    if (tr || !ascii(a) || !ascii(b)) {
+      const m=tr?trAgirlik:kokAgirlik;
+      for(const s of [a,b]) for(let i=0;i<s.length;i++) if(!m[s[i]]) return asilKarsi.call(a,b,locales,options);
+      for(let j=0;j<3;j++) {
+        for(let i=0;i<Math.min(a.length,b.length);i++){
+          const x=m[a[i]][j],y=m[b[i]][j];
+          if(x!==y) return x<y?-1:1;
+        }
+        if(a.length!==b.length) return a.length<b.length?-1:1;
+      }
+      return 0;
+    }
     const n = Math.min(a.length, b.length);
     for (let i = 0; i < n; i++) { const x = BIR[a.charCodeAt(i)], y = BIR[b.charCodeAt(i)]; if (x !== y) return x < y ? -1 : 1; }
     if (a.length !== b.length) return a.length < b.length ? -1 : 1;

@@ -53,17 +53,20 @@ namespace Korant.Sahne
             dip=Yazi(p,"",.16f,.04f,.68f,.09f,20);
             bildirim=Yazi(p,"",.16f,.128f,.68f,.095f,21);
             onay=Tus(p,"Onayla",.67f,.28f,.28f,.135f,()=>Calistir(()=>Uygula(bekleyen)));
+            Ekler(p);
             defter.SetActive(false);
         }
         void KapatDefter()
         {
+            if(atis!=null) { Calistir(()=>Topla(false)); return; }
             gecmis.Clear();
             bekleyen=null;
             defter.SetActive(false);
         }
         void DefterGeri()
         {
-            if(bekleyen!=null) { Doldur(); return; }
+            if(atis!=null) { Calistir(()=>Topla(false)); return; }
+            if(bekleyen!=null || yaz.activeSelf) { Doldur(); return; }
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
                 var once=gecmis.Peek();
@@ -79,7 +82,22 @@ namespace Korant.Sahne
                 if(!Basarili(g)) return false;
                 kayitDurumu=g.DurumJson;
             }
-            var json=await dunya.Menu(ekran,kayitDurumu,k,Simdi);
+            string ek="{}",tur=Sorgu(k);
+            if(tur!=null)
+            {
+                var komut="{\"type\":\""+tur+"\""+(tur=="chat.list"?",\"ch\":\""+k.Substring(7)+"\"":"")+"}";
+                var veri=await dunya.Gonder(ekran,oyuncu,komut,Simdi,Tohum);
+                if(kapandi) return false;
+                if(!veri.Tamam)
+                {
+                    string hata=veri.Mesaj??"Bu işlem şu anda kullanılamıyor.";
+                    if(defter.activeSelf) { Doldur(); bildirim.text=hata; } else durum.text=hata;
+                    return false;
+                }
+                kayitDurumu=veri.DurumJson;
+                ek=veri.SonucJson;
+            }
+            var json=await dunya.Menu(ekran,kayitDurumu,k,Simdi,ek);
             if(kapandi) return false;
             icerik=JsonUtility.FromJson<Sayfa>(json);
             bolum=k;
@@ -96,6 +114,7 @@ namespace Korant.Sahne
         {
             bekleyen=null;
             onay.SetActive(false);
+            yaz.SetActive(false);
             uyari.text="";
             ust.SetActive(gecmis.Count>0);
             string bas=bolum switch {
@@ -125,6 +144,7 @@ namespace Korant.Sahne
         async Task SatirSec(int i)
         {
             var s=icerik.rows[sayfa*satirTus.Length+i];
+            if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s.hedef); return; }
             if(s.hedef=="pazarYol")
             {
                 if(rota.Yer!=1) Git(1);
@@ -161,6 +181,7 @@ namespace Korant.Sahne
             if(kapandi) return;
             if(!r.Tamam) { Doldur(); bildirim.text=r.Mesaj??"İşlem yapılamadı."; return; }
             kayitDurumu=r.DurumJson;
+            if(s.komut.Contains("\"fish.cast\"")) { At(r.SonucJson); return; }
             if(s.komut.Contains("\"battle.start\""))
             {
                 defter.SetActive(false);
@@ -173,7 +194,8 @@ namespace Korant.Sahne
             var yer=rota.Yer;
             HaritaAc(p);
             if(yer!=0) Git(yer);
-            if(gecmis.Count>0 && gecmis.Peek().key=="rehber") { gecmis.Pop(); await Getir("rehber",true); }
+            if((bolum=="klan"||bolum=="sosyal") && !string.IsNullOrEmpty(p.clan)) { gecmis.Clear(); await Getir("k_hq",true); }
+            else if(gecmis.Count>0 && gecmis.Peek().key=="rehber") { gecmis.Pop(); await Getir("rehber",true); }
             else if(bolum.StartsWith("bilmece:"))
             {
                 while(gecmis.Count>0 && gecmis.Peek().key.StartsWith("bilmece:")) gecmis.Pop();
@@ -181,7 +203,8 @@ namespace Korant.Sahne
             }
             else await Getir(bolum,true,sayfa);
             if(kapandi) return;
-            if(bolum=="anvil") bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Güçlendirme başarılı.":"Güçlendirme başarısız.";
+            if(s.komut.Contains("\"fish.reel\"")) bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Balık yakaladın!":"Balık kaçtı.";
+            else if(bolum=="anvil") bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Güçlendirme başarılı.":"Güçlendirme başarısız.";
             else if(bolum=="rehber" && string.IsNullOrEmpty(icerik.step)) bildirim.text="Öğretici tamamlandı. Ödülün verildi.";
             else bildirim.text="İşlem tamamlandı.";
         }

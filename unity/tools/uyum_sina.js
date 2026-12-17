@@ -67,9 +67,12 @@ function uyumDerlemi() {
   for (let i = 0; i < 50; i++) iz.push([...Q_GRID].sort(() => rng() - 0.5).join(','));
   iz.push(String([5, 1, 4].toSorted((a, b) => b - a)), String([5, 1, 4]), (() => { try { [1, 2].sort(1); return 'atmadı'; } catch (e) { return e.name; } })());
   R.siralama = iz;
-  // Bilgi (kapsam dışı, kurallarda kullanılmıyor): ASCII dışı localeCompare
+  // Türkçe harflerle kök ve Türkçe sıralama
   const tr = 'aâbcçdefgğhıiîjklmnoöprsştuûüvyzAÂBCÇDEFGĞHIİÎJKLMNOÖPRSŞTUÛÜVYZ';
-  R.bilgi_trKarsilastir = [];
-  for (let i = 0; i < 2000; i++) { const a = rs(tr, 1 + Math.floor(rng() * 4)), b = rs(tr, 1 + Math.floor(rng() * 4)); R.bilgi_trKarsilastir.push(String(Math.sign(a.localeCompare(b)))); }
+  R.trKarsilastir = [];
+  R.trSozluk = [];
+  const kelimeler=[...tr,'İzci','Işık','Irmak','ışık','İksir','İZCİ','Örs','çay','Çelik','Cenk','Üzüm','Usta','Kül','Kule','Şaman','Şövalye'];
+  for(const x of kelimeler) for(const y of kelimeler) R.trSozluk.push(String(Math.sign(x.localeCompare(y,'tr-TR'))));
+  for (let i = 0; i < 2000; i++) { const a = rs(tr, 1 + Math.floor(rng() * 4)), b = rs(tr, 1 + Math.floor(rng() * 4)); R.trKarsilastir.push(String(Math.sign(a.localeCompare(b)))); }
   return R;
 }
