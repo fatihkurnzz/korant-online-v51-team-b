@@ -15,7 +15,7 @@ namespace Korant.Savas.Kamera
     /// </summary>
     [DefaultExecutionOrder(-100)]   // CinemachineBrain'in LateUpdate'inden önce sanal kameraları yerleştir
     [DisallowMultipleComponent]
-    public sealed class KameraYonetmeni : MonoBehaviour, IKameraYonetmeni
+    public sealed class KameraYonetmeni : MonoBehaviour, IKameraYonetmeni, IIkiliOdak
     {
         public enum Kip : byte { Yok, Genel, Odak, Zafer }
 
@@ -52,7 +52,7 @@ namespace Korant.Savas.Kamera
         const int OnPlan = 20, ArkaPlan = 10;
 
         Kip _kip;
-        BirimGorunumu _odak;
+        BirimGorunumu _odak, _hedef;
         float _enBoy = -1f;
         bool _genelHazir;
         KadrajSonucu _genel;
@@ -117,7 +117,9 @@ namespace Korant.Savas.Kamera
 #endif
         }
 
-        public void Odakla(BirimGorunumu birim)
+        public void Odakla(BirimGorunumu birim) => Odakla(birim, null);
+
+        public void Odakla(BirimGorunumu birim, BirimGorunumu hedef)
         {
             if (birim == null || !birim.Sahnede)
             {
@@ -126,6 +128,7 @@ namespace Korant.Savas.Kamera
             }
             if (!_genelHazir) GenelHesapla();
             _odak = birim;
+            _hedef = hedef != birim && hedef != null && hedef.Sahnede ? hedef : null;
             bool boss = birim.Sablon != null && (birim.Sablon.Boss || birim.Sablon.Kaptan);
             Gec(Kip.Odak, boss ? zamanlar.bossOdak : zamanlar.odak);
 #if !KORANT_CINEMACHINE
@@ -225,6 +228,7 @@ namespace Korant.Savas.Kamera
         void Gec(Kip kip, float sure)
         {
             _kip = kip;
+            if (kip != Kip.Odak) { _odak = null; _hedef = null; }
             float gercek = KameraZamanlari.Olcekle(sure, Hiz, zamanlar.enAz);
 #if KORANT_CINEMACHINE
             if (beyin != null) beyin.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.EaseInOut, gercek);
@@ -243,7 +247,12 @@ namespace Korant.Savas.Kamera
             if (_kip == Kip.Yok) return;
             if (Mathf.Abs(EnBoy - _enBoy) > 0.001f) GenelHesapla();   // döndürme / pencere boyu
             if (_kip == Kip.Zafer) _zaferT += Time.deltaTime;
-            if (_kip == Kip.Odak && (_odak == null || !_odak.Sahnede)) _kip = Kip.Genel;
+            if (_kip == Kip.Odak && (_odak == null || !_odak.Sahnede ||
+                (!ReferenceEquals(_hedef, null) && (_hedef == null || !_hedef.Sahnede))))
+            {
+                Genel(); // Sanal kamera öncelikleri de geri dönmeli.
+                return;
+            }
             Yerlestir();
         }
 
@@ -257,7 +266,13 @@ namespace Korant.Savas.Kamera
                 var a = _odak.Sablon != null && (_odak.Sablon.Boss || _odak.Sablon.Kaptan) ? bossOdak : odak;
                 int taraf = _odak.Taraf == 'A' ? -1 : _odak.Taraf == 'B' ? 1 : 0;
                 OdakHesabi.Hesapla(_genel.Konum, _genel.Bakis, V(_odak.Nokta(BaglantiNoktasi.Gogus).position), taraf, a, out var k, out var b);
-                Koy(odakKamera, k, b, _genel.Fov);
+                if (_hedef != null)
+                {
+                    var cift = OdakHesabi.Ikili(_genel, _enBoy, kadraj, a, taraf,
+                        V(_odak.transform.position), _odak.Boy, V(_hedef.transform.position), _hedef.Boy, _noktalar);
+                    Koy(odakKamera, cift.Konum, cift.Bakis, cift.Fov);
+                }
+                else Koy(odakKamera, k, b, _genel.Fov);
             }
             if (_kip == Kip.Zafer)
             {

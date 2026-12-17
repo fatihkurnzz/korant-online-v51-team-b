@@ -570,6 +570,20 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
         OdakHesabi.Hesapla(g.Konum, g.Bakis, new Vek3(3.2f, 1.1f, 0f), 1, OdakAyari.Varsayilan, out var kb, out _);
         Dogru(kb.X > g.Konum.X, "odak B (sağ) saldırana doğru kaymalı");
 
+        var tampon = new Vek3[32];
+        foreach (float oran in new[] { 4f/3f, 16f/9f, 20f/9f })
+        foreach (int yon in new[] { -1, 1 })
+        foreach (float x in new[] { 4.8f, 0f, -3.2f })
+        {
+            var cift = OdakHesabi.Ikili(g, oran, a, OdakAyari.Varsayilan, yon,
+                new Vek3(yon*x, 0f, -2f), 1.8f, new Vek3(-yon*5.6f, 0f, 2f), 3.6f, tampon);
+            Yakin(cift.Fov, g.Fov, 0.001f, "ikili odakta sabit açı");
+            Dogru(cift.NoktaSayisi > 0, "ikili kadraj boş");
+            for (int i = 0; i < cift.NoktaSayisi; i++)
+                Dogru(KadrajHesabi.GuvenliAlanda(cift.Konum, cift.Bakis, cift.Fov, oran, tampon[i], a),
+                    $"ikili kadraj dışında {oran} {yon} {x} {i}");
+        }
+
         // Zafer: t=0'da genel uzaklık, yaklaşma süresi sonunda oran
         var z = ZaferAyari.Varsayilan;
         var merkez = new Vek3(-4f, 0f, 0f);

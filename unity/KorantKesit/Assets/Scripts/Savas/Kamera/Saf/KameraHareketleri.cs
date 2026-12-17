@@ -51,6 +51,20 @@ namespace Korant.Savas.Kamera
 
     public static class OdakHesabi
     {
+        // İki gövdeyi HUD güvenli alanında tut. Hareket sırasında FOV sabit kalır.
+        public static KadrajSonucu Ikili(KadrajSonucu genel, float oran, KadrajAyari sinir,
+            OdakAyari odak, int taraf, Vek3 kaynak, float boy, Vek3 hedef, float hedefBoy, Vek3[] tampon)
+        {
+            int n = KadrajNoktalari.BirimEkle(tampon, 0, kaynak, boy, Math.Max(0.45f, boy * 0.25f));
+            n += KadrajNoktalari.BirimEkle(tampon, n, hedef, hedefBoy, Math.Max(0.45f, hedefBoy * 0.25f));
+            var merkez = Vek3.Ara(kaynak, hedef, 0.5f) + new Vek3(0f, (boy + hedefBoy) * 0.25f, 0f);
+            odak.yaklasma = 0.85f;
+            Hesapla(genel.Konum, genel.Bakis, merkez, taraf, odak, out var konum, out var bakis);
+            sinir.fovEnAz = sinir.fovEnCok = genel.Fov;
+            sinir.yanOrtala = true;
+            return KadrajHesabi.Hesapla(konum, bakis, oran, tampon, n, sinir);
+        }
+
         /// <param name="taraf">-1: A (sol), +1: B (sağ), 0: orta.</param>
         public static void Hesapla(Vek3 genelKonum, Vek3 genelBakis, Vek3 birim, int taraf, OdakAyari a, out Vek3 konum, out Vek3 bakis)
         {

@@ -1,5 +1,11 @@
 namespace Korant.Savas
 {
+    // Hedef desteği olmayan sabit kameralar tekli çağrıyı kullanmayı sürdürür.
+    public interface IIkiliOdak
+    {
+        void Odakla(BirimGorunumu kaynak, BirimGorunumu hedef);
+    }
+
     /// <summary>Kamera kancası (sinematik kamera ajanı doldurur). Boşken sahnedeki kamera sabit kalır.</summary>
     public interface IKameraYonetmeni
     {

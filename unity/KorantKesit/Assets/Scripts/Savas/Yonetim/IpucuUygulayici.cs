@@ -101,8 +101,14 @@ namespace Korant.Savas
                     var k = G(ip.Kaynak);
                     if (k != null && (degisim & GorselDegisim.Mp) != 0) Can(k);
                     if (atlandi) break;
-                    if (k != null) _kamera.Odakla(k);
-                    Efekt(ip, k, G(ip.Hedef));
+                    var hedef = G(ip.Hedef);
+                    if (k != null)
+                    {
+                        if (_kamera is IIkiliOdak ikili && hedef != null && hedef != k)
+                            ikili.Odakla(k, hedef);
+                        else _kamera.Odakla(k);
+                    }
+                    Efekt(ip, k, hedef);
                     if (ip.Olay is YoldasOlayi y) _arayuz.Bildir(new SavasBildirimi(SavasBildirimTuru.Yoldas, k, y.Ad));
                     break;
                 }
