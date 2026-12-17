@@ -1,0 +1,47 @@
+using System;
+using System.Text.RegularExpressions;
+
+namespace Korant.Motor
+{
+    public static class ToplulukSorgusu
+    {
+        static bool Karakter(string id) => Regex.IsMatch(id,@"\A[0-9]{1,15}\z");
+
+        public static (string kanal,string alici) Hedef(string yol)
+        {
+            if (yol == "g" || yol == "f" || yol == "c") return (yol,null);
+            if (yol.StartsWith("p:",StringComparison.Ordinal))
+            {
+                // Başlıktaki görünen ad komuta girmez. Alıcı yalnızca yerel karakter kimliği.
+                string id=yol.Split(':')[1];
+                if (Karakter(id)) return ("p",id);
+            }
+            throw new ArgumentException("Geçersiz sohbet kanalı.");
+        }
+
+        public static string Oku(string k)
+        {
+            if (k.StartsWith("kart:",StringComparison.Ordinal))
+            {
+                string id=k.Substring(5);
+                if (!Karakter(id) && !Regex.IsMatch(id,@"\Abot:[0-9]+:[0-9]+:[0-9]+\z"))
+                    throw new ArgumentException("Geçersiz kart kimliği.");
+                return "{\"type\":\"player.card\",\"id\":\""+id+"\"}";
+            }
+            if (k.StartsWith("sohbet:",StringComparison.Ordinal))
+            {
+                var h=Hedef(k.Substring(7));
+                string alici=h.alici==null ? "" : ",\"to\":\""+h.alici+"\"";
+                return "{\"type\":\"chat.list\",\"ch\":\""+h.kanal+"\""+alici+"}";
+            }
+            string tur=k switch {
+                "ozel"=>"chat.convs","siralama"=>"rank.top",
+                "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
+                "arena"=>"arena.list","ilan"=>"market.list","benim"=>"market.mine",
+                "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"=>"clan.view",
+                _=>null
+            };
+            return tur==null ? null : "{\"type\":\""+tur+"\"}";
+        }
+    }
+}

@@ -13,6 +13,7 @@ function topluluk(p,key,now,row,link,data) {
       link('Posta','posta');link('Arkadaşlar','arkadas');link('Sohbet','kanal');
       link(p.clan?'Klanım':'Klan bul',p.clan?'k_hq':'klan');
       if(!p.clan&&p.lvl>=UNLOCK.clan) link('Klan kur · '+CLAN.cost+' Akçe','yaz:klan');
+      link('Oyuncu sıralaması','siralama');
       return 'Topluluk';
     case 'posta':
       for(const x of data.mail){
@@ -26,17 +27,53 @@ function topluluk(p,key,now,row,link,data) {
         row(x.name+' · Arkadaşlık isteği','Kabul et',{type:'friend.accept',id:x.id});
         row(x.name,'Reddet',{type:'friend.decline',id:x.id},'',x.name+' reddedilsin mi?');
       }
-      for(const x of data.friends) row(x.name+' · '+(x.online?'Etkin':'Çevrimdışı'));
+      for(const x of data.friends) link(x.name+' · '+(String(x.id).startsWith('bot:')?'Yapay oyuncu':'Yerel karakter'),'kart:'+x.id);
+      for(const x of data.blocked) row(x.name+' · Engelli','Engeli kaldır',{type:'social.unblock',id:x.id},'',x.name+' için engel kaldırılsın mı?');
       for(const x of data.out) row(x.name+' · Bekliyor','Geri çek',{type:'friend.cancel',id:x.id},'','İstek geri çekilsin mi?');
-      if(!data.in.length&&!data.out.length&&!data.friends.length) row('Henüz arkadaş veya bekleyen istek yok.');
+      if(!data.in.length&&!data.out.length&&!data.friends.length&&!data.blocked.length) row('Henüz arkadaş veya bekleyen istek yok.');
       return 'Arkadaşlar';
+    case 'siralama':
+      data.top.forEach((x,i)=>link((i+1)+'. '+x.name+' · '+x.rating+' puan'+(x.me?' · Sen':''),'kart:'+x.id));
+      if(!data.top.length) row('Sıralama henüz boş.');
+      return 'Yerel sıralama';
+    case 'kart': {
+      const x=data.card,id=x.id,r=x.rel,bot=String(id).startsWith('bot:');
+      row((bot?'Yapay oyuncu':x.me?'Sen':'Yerel karakter')+' · Sv. '+x.lvl+' · Güç '+x.power);
+      if(x.clan) row('Klan · '+x.clan);
+      if(x.me || !r) return x.name;
+      if(r.blocked) {
+        row('Engelli','Engeli kaldır',{type:'social.unblock',id},'',x.name+' için engel kaldırılsın mı?');
+        return x.name;
+      }
+      if(!bot) link('Özel mesaj','sohbet:p:'+id+':'+x.name);
+      if(r.friend) row('Arkadaşın','Çıkar',{type:'friend.remove',id},'',x.name+' arkadaşlarından çıkarılsın mı?');
+      else if(r.out) row('İstek bekliyor','Geri çek',{type:'friend.cancel',id},'','İstek geri çekilsin mi?');
+      else if(r.in) row('Arkadaşlık isteği','Kabul et',{type:'friend.accept',id});
+      else row('Arkadaşlık isteği','Ekle',{type:'friend.add',id});
+      row('Mesaj ve istekleri kes','Engelle',{type:'social.block',id},'',x.name+' engellensin mi? Arkadaşlık ve bekleyen istekler silinir.');
+      return x.name;
+    }
     case 'kanal':
       link('Genel','sohbet:g');link('Halk','sohbet:f');if(p.clan)link('Klan','sohbet:c');
+      link('Özel mesajlar','ozel');
       return 'Yerel sohbet';
-    case 'sohbet':
-      link('Mesaj yaz','yaz:'+a);
-      for(const x of [...data.msgs].reverse()) row(x.name+' · '+x.text);
-      return 'Yerel · '+({g:'Genel',f:'Halk',c:'Klan'})[a];
+    case 'ozel':
+      link('Arkadaşlar','arkadas');
+      for(const x of data.convs) link(x.name+(x.unread?' · '+x.unread+' yeni':'')+' · '+x.last,'sohbet:p:'+x.id+':'+x.name);
+      if(!data.convs.length) row('Bir yerel karakterin kartından konuşma başlat.');
+      return 'Özel mesajlar';
+    case 'sohbet': {
+      const ozel=a==='p';
+      if(data.mute) row('Susturuldun · '+data.mute.end+' · '+data.mute.why);
+      else if(ozel && p.social?.block?.some(x=>String(x.id)===String(data.to))) row('Bu oyuncu engelli.');
+      else link('Mesaj yaz','yaz:'+a+(ozel?':'+data.to:''));
+      if(ozel) link('Oyuncu kartı','kart:'+data.to);
+      for(const x of [...data.msgs].reverse()) {
+        const metin=(x.me?'Sen':x.name)+' · '+x.text;
+        row(metin,'Oku',null,!x.me&&!ozel?'oku:kart:'+x.from:'oku:');
+      }
+      return ozel?'Özel · '+key.split(':').slice(3).join(':'):'Yerel · '+({g:'Genel',f:'Halk',c:'Klan'})[a];
+    }
     case 'pazar':
       link('Pazar','ilan');link('İlanlarım','benim');link('İskele','balik');
       return 'Pazar ve İskele';

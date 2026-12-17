@@ -1,4 +1,5 @@
 using System;
+using Korant.Motor;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,13 +8,16 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris
     {
-        [Serializable] class KisaMesaj { public string type="chat.send",ch,text; }
+        [Serializable] class KisaMesaj { public string type="chat.send",ch,text,to; }
+        [Serializable] class MesajSonucu { public bool sent; }
         [Serializable] class YeniKlan { public string type="clan.create",name; }
         [Serializable] class Ilan { public string type="market.sell"; public int id,price; }
         [Serializable] class Atis { public int wait; public float zone,speed; }
         InputField girdi;
         string alanTuru;
-        GameObject yaz, olta;
+        GameObject yaz, olta, okuma, kartAc;
+        Text mesajMetni;
+        string kartHedefi;
         Text oltaBilgi;
         RectTransform alanYesil, imlec;
         Atis atis;
@@ -21,14 +25,14 @@ namespace Korant.Sahne
         float hedefSol;
         bool cekildi;
 
-        static string Sorgu(string k) => k switch {
-            "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
-            "arena"=>"arena.list","ilan"=>"market.list","benim"=>"market.mine",
-            "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"=>"clan.view",
-            "sohbet:g" or "sohbet:f" or "sohbet:c"=>"chat.list", _=>null
-        };
         void Ekler(Transform p)
         {
+            okuma=Alan(p,"Mesaj",.055f,.18f,.89f,.63f).gameObject;
+            mesajMetni=Yazi(okuma.transform,"",0,.27f,1,.73f,28);
+            mesajMetni.alignment=TextAnchor.MiddleLeft;
+            Tus(okuma.transform,"Geri",0,0,.34f,.24f,Doldur);
+            kartAc=Tus(okuma.transform,"Oyuncu kartı",.58f,0,.42f,.24f,()=>Calistir(()=>HedefAc(kartHedefi)));
+            okuma.SetActive(false);
             yaz=Alan(p,"Yaz",.04f,.42f,.92f,.37f).gameObject;
             var alanGirdi=Alan(yaz.transform,"Metin girişi",0,.5f,1,.48f);
             var bg=alanGirdi.gameObject.AddComponent<Image>();
@@ -61,6 +65,14 @@ namespace Korant.Sahne
             bildirim.text="";
             ust.SetActive(true);
         }
+        void MesajOku(Secenek s)
+        {
+            GizleSatir();
+            mesajMetni.text=s.ad;
+            kartHedefi=s.hedef.Substring(4);
+            kartAc.SetActive(kartHedefi.Length!=0);
+            okuma.SetActive(true);
+        }
         void YazAc(string s)
         {
             GizleSatir();
@@ -70,7 +82,7 @@ namespace Korant.Sahne
             bool fiyat=s.StartsWith("fiyat:");
             girdi.contentType=fiyat?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
             girdi.characterLimit=fiyat?10:s=="yaz:klan"?16:140;
-            konu.text=fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":"Yerel sohbet";
+            konu.text=fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
             // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
             odakBekliyor=true;
         }
@@ -90,7 +102,11 @@ namespace Korant.Sahne
                 x.komut=JsonUtility.ToJson(new Ilan{id=int.Parse(alanTuru.Substring(6)),price=n});
                 x.uyari=n+" Akçe karşılığında ilan yayınlansın mı?";
             }
-            else x.komut=JsonUtility.ToJson(new KisaMesaj{ch=alanTuru.Substring(4),text=s});
+            else
+            {
+                var h=ToplulukSorgusu.Hedef(alanTuru.Substring(4));
+                x.komut=JsonUtility.ToJson(new KisaMesaj{ch=h.kanal,to=h.alici,text=s});
+            }
             yaz.SetActive(false);
             if(string.IsNullOrEmpty(x.uyari)) await Uygula(x);
             else OnayIste(x);

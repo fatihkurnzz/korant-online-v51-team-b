@@ -150,7 +150,7 @@ namespace Korant.Sahne
         void DefterGeri()
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
-            if(bekleyen.Bekliyor || yaz.activeSelf) { Doldur(); return; }
+            if(bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
                 var once=gecmis.Peek();
@@ -166,10 +166,11 @@ namespace Korant.Sahne
                 if(!Basarili(g)) return false;
                 kayitDurumu=g.DurumJson;
             }
-            string tur=Sorgu(k);
-            if(tur!=null)
+            string komut;
+            try { komut=ToplulukSorgusu.Oku(k); }
+            catch(ArgumentException hata) { bildirim.text=hata.Message; return false; }
+            if(komut!=null)
             {
-                var komut="{\"type\":\""+tur+"\""+(tur=="chat.list"?",\"ch\":\""+k.Substring(7)+"\"":"")+"}";
                 var veri=await dunya.Gonder(ekran,oyuncu,komut,Simdi,Tohum);
                 if(kapandi || !dunya.Guncel(veri)) return false;
                 if(!veri.Tamam)
@@ -211,6 +212,8 @@ namespace Korant.Sahne
             onay.SetActive(false);
             vazgec.SetActive(false);
             yaz.SetActive(false);
+            okuma.SetActive(false);
+            mesajMetni.text="";
             uyari.text="";
             ust.SetActive(gecmis.Count>0);
             string bas=bolum switch {
@@ -260,7 +263,10 @@ namespace Korant.Sahne
             {
                 int index=sayfa*satirTus.Length+i;
                 var s=index<icerik.rows.Length?icerik.rows[index]:null;
-                satirMetin[i].text=s?.ad??"";
+                string ad=s?.ad??"";
+                if(s?.hedef?.StartsWith("oku:")==true && ad.Length>32)
+                    ad=ad.Substring(0,char.IsHighSurrogate(ad[30])?30:31)+"…";
+                satirMetin[i].text=ad;
                 satirTus[i].SetActive(!string.IsNullOrEmpty(s?.etiket));
                 if(!satirTus[i].activeSelf) continue;
                 satirTus[i].GetComponentInChildren<Text>().text=s.etiket;
@@ -271,18 +277,23 @@ namespace Korant.Sahne
         {
             var s=icerik.rows[sayfa*(cantaAlan.activeSelf?YuvaSayisi:satirTus.Length)+i];
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s.hedef); return; }
+            if(s.hedef?.StartsWith("oku:")==true) { MesajOku(s); return; }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }
             if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
             if(s.hedef=="kapat") { KapatDefter(); return; }
             if(!string.IsNullOrEmpty(s.hedef))
             {
-                bool yeni=s.hedef!=bolum;
-                if(yeni) gecmis.Push((bolum,sayfa));
-                if(!await Getir(s.hedef) && yeni) gecmis.Pop();
+                await HedefAc(s.hedef);
                 return;
             }
             if(string.IsNullOrEmpty(s.uyari)) { await Uygula(s); return; }
             OnayIste(s);
+        }
+        async Task HedefAc(string hedef)
+        {
+            bool yeni=hedef!=bolum;
+            if(yeni) gecmis.Push((bolum,sayfa));
+            if(!await Getir(hedef) && yeni) gecmis.Pop();
         }
         void OnayIste(Secenek s)
         {
@@ -304,9 +315,21 @@ namespace Korant.Sahne
             }
             var r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
             if(kapandi || !dunya.Guncel(r)) return;
-            if(!r.Tamam) { Doldur(); bildirim.text=r.Mesaj??"İşlem yapılamadı."; return; }
-            kayitDurumu=r.DurumJson;
             var tur=JsonUtility.FromJson<KomutAdi>(s.komut).type;
+            if(!r.Tamam)
+            {
+                Doldur();
+                // Ret sonrası aynı kanalda düzeltmeye izin ver. Başka kanala taslak taşıma.
+                if(tur=="chat.send" && bolum.StartsWith("sohbet:"))
+                {
+                    GizleSatir();
+                    yaz.SetActive(true);
+                    konu.text=icerik.baslik;
+                }
+                bildirim.text=r.Mesaj??"İşlem yapılamadı.";
+                return;
+            }
+            kayitDurumu=r.DurumJson;
             string sonucKodu=tur=="anvil.upgrade" ? JsonUtility.FromJson<EsyaSonucu>(r.SonucJson)?.@out : null;
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
@@ -354,6 +377,9 @@ namespace Korant.Sahne
                     "safe"=>"Muska korudu", _=>"Güçlendirme başarısız"
                 })+" · +"+sonuc.from+" › +"+sonuc.plus;
             }
+            else if(tur=="chat.send")
+                bildirim.text=JsonUtility.FromJson<MesajSonucu>(r.SonucJson).sent
+                    ?"Mesaj gönderildi.":"Mesaj gönderilmedi. Susturma süresini kontrol et.";
             else bildirim.text="İşlem tamamlandı.";
         }
     }
