@@ -71,7 +71,8 @@ namespace Korant.Sahne
             girdi.contentType=fiyat?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
             girdi.characterLimit=fiyat?10:s=="yaz:klan"?16:140;
             konu.text=fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":"Yerel sohbet";
-            girdi.ActivateInputField();
+            // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
+            odakBekliyor=true;
         }
         async Task YaziyiIsle()
         {

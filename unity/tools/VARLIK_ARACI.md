@@ -93,3 +93,9 @@ Her paketin kopyasında bir bayt değiştirilir. İlk parçanın negatif ve kaym
 `dotnet run -c Release --project unity/tools/SavasTest` T15 kapsamında gerçek savaş çizelgesindeki ses seçimlerini ve atlamayı denetler. Fiziksel dinleme, müzik döngüleri, bellek, bekleme ve Android’de kesinti sonrası geri dönüş cihaz kontrolünde kalır. Karakter seçimi, oluşturma ve şehir menüsünde genel ses ile Arayüz, Savaş, Ortam, Müzik ve Seslendirme ayarlanır. Eski sessiz tercihi korunur. Değişiklikler anlık uygulanır, kapatırken ve uygulama arka plana geçerken saklanır.
 
 `dotnet test -c Release unity/tools/ArayuzTest` iki halkın 36 repliğini web haritasıyla karşılaştırır. Aynı kişinin karşılama aralığı 120, onay aralığı 8, veda aralığı 4 saniyedir. Veda, selam verilen ve 1,5 saniyeyi geçen ziyaretlerde çalar. Başarılı örs güçlendirmesi demirci onayını, yerel dükkân alımı tüccar onayını kullanır. Gerçek cihazda sessiz başlatma, konuşma sırasında müzik ve ortamın kısılması, kaydırıcılar, pencere odağı ve geçişte tek replik ayrıca sınanır.
+
+### T48/T59 · Android yazı girişi
+
+İki halkta karakter adı, yerel sohbet, klan adı ve ilan fiyatını gerçek klavyeyle dene. Ad önerisini değiştir, Türkçe harfleri düzenle. Klavye açılırken, açıkken ve kapanırken geri tuşunu ayrı ayrı dene. İlk basış metni koruyup düzenlemeyi bitirmeli. Sonraki basış açık ekranın geri işlemini yapmalı. Bitti tek başına mesaj göndermez, karakter veya klan oluşturmaz, ilan vermez. Klan ve ilan için ayrıca onay gerekir. Arka plandan dönüşte ve başka kanala geçerken metnin doğru alana ait olduğunu doğrula.
+
+880×406, 667×375, 568×320, geniş ve çentikli cihazlarda hem klavye alanının bildirilmediği hem de görünümün sistem tarafından daraltıldığı durumları kontrol et. İmleç, yazı, seçili alan ve Bitti görünmeli. Kapanışta alan eski yerine dönmeli. Donanım klavyesiyle girişte perde açılmamalı. ArayuzTest içindeki YaziGirisiTestleri yalnız koordinat, taslak ve geri kararını sınar.

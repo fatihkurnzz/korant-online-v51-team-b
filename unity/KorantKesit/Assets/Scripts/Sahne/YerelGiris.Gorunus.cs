@@ -50,7 +50,7 @@ namespace Korant.Sahne
             var onerilen=await dunya.AdOner(id,gorunus.race,gorunus.gender,ad.text,Tohum);
             if(kapandi || surum!=adSurumu || !dunya.Guncel(id) || !form.activeSelf) return;
             if(onerilen.Length==0) durum.text="Uygun ad bulunamadı. Yeniden dene.";
-            else ad.text=onerilen;
+            else { ad.text=onerilen; adYazimi.Degisti(ad.text,false); }
         }
 
         static byte[] KatmanOku(string id)

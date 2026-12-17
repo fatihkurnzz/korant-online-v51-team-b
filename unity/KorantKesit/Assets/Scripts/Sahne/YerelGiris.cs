@@ -158,7 +158,7 @@ namespace Korant.Sahne
                 DefterBoyutu();
                 Fon();
             }
-            if (!mesgul && !kapandi && !ad.isFocused && (girdi==null || !girdi.isFocused) && Geri())
+            if (!mesgul && !kapandi && Geri() && !GeriYazida())
             {
                 if(sesPaneli!=null && sesPaneli.activeSelf) { SesKapat(); return; }
                 if (oda!=null && oda.activeSelf) { Calistir(OdaCik); return; }
@@ -208,6 +208,7 @@ namespace Korant.Sahne
             if (yeni)
             {
                 ad.SetTextWithoutNotify("");
+                adYazimi.Degisti("",false);
                 gorunus=null;
                 Sekme(false);
                 KimlikSec(halk,0,halk==0?1:0);
@@ -241,6 +242,7 @@ namespace Korant.Sahne
             DiyarKur();
             MuhurKur();
             SesKur();
+            KlavyeKur();
             js = new Dictionary<string,string>();
             var bilgi = new Korant.Savas.IndirmeSonucu();
             yield return AkisYukleyici.Moduller("js/liste.json", js, bilgi);
@@ -319,6 +321,7 @@ namespace Korant.Sahne
         }
         void OnApplicationPause(bool durdu)
         {
+            if (durdu && !kapandi && ad) YazimiBitir();
             if(durdu && !kapandi && dunya!=null && !dunya.YazimiBekle(250))
                 Debug.LogWarning("Bekleyen yerel işlemin yazımı henüz doğrulanamadı.");
         }
