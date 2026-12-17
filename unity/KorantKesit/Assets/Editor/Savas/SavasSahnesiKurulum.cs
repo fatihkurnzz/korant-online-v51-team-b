@@ -40,9 +40,9 @@ namespace Korant.Savas.Araclar
             Ata(arena, "ayarlar", ayarlar);
 
             var kameraGo = new GameObject("Kamera") { tag = "MainCamera" };
-            // Dizilim: A tarafı -X, B tarafı +X, sıra derinliği Z; kamera -Z'den hafif yukarıdan bakar (16:9'da iki taraf + boss sığar).
-            kameraGo.transform.position = new Vector3(0f, 5.2f, -11.5f);
-            kameraGo.transform.LookAt(new Vector3(0f, 1.1f, 0.6f));
+            // Dizilim: A tarafı -X, B tarafı +X, sıra derinliği Z; oyuncunun arkasından yaklaşık 32° aşağı bak.
+            kameraGo.transform.position = new Vector3(-10.5f, 8.6f, -6f);
+            kameraGo.transform.LookAt(new Vector3(0f, 1.1f, 0f));
             var kamera = kameraGo.AddComponent<Camera>();
             kamera.fieldOfView = 40f;
             kamera.nearClipPlane = 0.3f;

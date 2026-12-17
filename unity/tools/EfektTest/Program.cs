@@ -466,6 +466,17 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
         var a = KadrajAyari.Varsayilan;
         var p = DoluDizilim(out int n);
         var oranlar = new (string ad, float o)[] { ("21:9", 21f / 9f), ("20:9", 20f / 9f), ("19.5:9", 19.5f / 9f), ("18:9", 2f), ("16:9", 16f / 9f), ("16:10", 1.6f), ("3:2", 1.5f), ("4:3", 4f / 3f), ("1:1", 1f), ("9:16 (dikey)", 9f / 16f) };
+        // Önceki yandan çekimin regresyonlarını da koru.
+        var arka = new Vek3(-10.5f, 8.6f, -6f);
+        var merkezBakis = new Vek3(0f, 1.1f, 0f);
+        foreach (var (ad, o) in oranlar)
+        {
+            var aci = KadrajHesabi.Hesapla(arka, merkezBakis, o, p, n, a);
+            KadrajHesabi.Eksenler(aci.Konum, aci.Bakis, out var bak, out _, out var ust);
+            Dogru(bak.X > 0.65f && bak.Y < -0.5f && ust.X > 0f, ad + " oyuncu arkasından bakış");
+            for (int i = 0; i < n; i++)
+                Dogru(KadrajHesabi.GuvenliAlanda(aci.Konum, aci.Bakis, aci.Fov, o, p[i], a), ad + " takım kadrajı " + i);
+        }
         foreach (var (ad, o) in oranlar)
         {
             var s = KadrajHesabi.Hesapla(TabanKonum, TabanBakis, o, p, n, a);
@@ -575,9 +586,10 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
         foreach (int yon in new[] { -1, 1 })
         foreach (float x in new[] { 4.8f, 0f, -3.2f })
         {
-            var cift = OdakHesabi.Ikili(g, oran, a, OdakAyari.Varsayilan, yon,
+            var takim = KadrajHesabi.Hesapla(new Vek3(-10.5f, 8.6f, -6f), new Vek3(0f, 1.1f, 0f), oran, p, n, a);
+            var cift = OdakHesabi.Ikili(takim, oran, a, OdakAyari.Varsayilan, yon,
                 new Vek3(yon*x, 0f, -2f), 1.8f, new Vek3(-yon*5.6f, 0f, 2f), 3.6f, tampon);
-            Yakin(cift.Fov, g.Fov, 0.001f, "ikili odakta sabit açı");
+            Yakin(cift.Fov, takim.Fov, 0.001f, "ikili odakta sabit açı");
             Dogru(cift.NoktaSayisi > 0, "ikili kadraj boş");
             for (int i = 0; i < cift.NoktaSayisi; i++)
                 Dogru(KadrajHesabi.GuvenliAlanda(cift.Konum, cift.Bakis, cift.Fov, oran, tampon[i], a),

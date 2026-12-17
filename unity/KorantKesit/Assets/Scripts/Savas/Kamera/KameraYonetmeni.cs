@@ -23,8 +23,8 @@ namespace Korant.Savas.Kamera
         [Tooltip("Birimler, hız ve kazanan buradan okunur.")]
         [SerializeField] private SavasYonetmeni savas;
         [Header("Taban açı (SavasSahnesiKurulum ile aynı)")]
-        [SerializeField] private Vector3 tabanKonum = new Vector3(0f, 5.2f, -11.5f);
-        [SerializeField] private Vector3 tabanBakis = new Vector3(0f, 1.1f, 0.6f);
+        [SerializeField] private Vector3 tabanKonum = new Vector3(-10.5f, 8.6f, -6f);
+        [SerializeField] private Vector3 tabanBakis = new Vector3(0f, 1.1f, 0f);
         [Tooltip("Birim yokken de kadrajda kalacak dizilim kutusunun yarı boyu (dünya merkezinde; arka sıra x = ±(3,2 + 1,6), yan ±2).")]
         [SerializeField] private Vector3 enAzKutu = new Vector3(4.8f, 1.8f, 2.2f);
         [SerializeField] private KadrajAyari kadraj = KadrajAyari.Varsayilan;
@@ -185,6 +185,8 @@ namespace Korant.Savas.Kamera
             _noktalar[n++] = V(o + new Vector3(kx, 0f, kz));
             _noktalar[n++] = V(o + new Vector3(-kx, ky, -kz));
             _noktalar[n++] = V(o + new Vector3(kx, ky, -kz));
+            _noktalar[n++] = V(o + new Vector3(-kx, ky, kz));
+            _noktalar[n++] = V(o + new Vector3(kx, ky, kz));
             if (savas != null)
             {
                 var b = savas.Birimler;
@@ -265,14 +267,17 @@ namespace Korant.Savas.Kamera
             {
                 var a = _odak.Sablon != null && (_odak.Sablon.Boss || _odak.Sablon.Kaptan) ? bossOdak : odak;
                 int taraf = _odak.Taraf == 'A' ? -1 : _odak.Taraf == 'B' ? 1 : 0;
-                OdakHesabi.Hesapla(_genel.Konum, _genel.Bakis, V(_odak.Nokta(BaglantiNoktasi.Gogus).position), taraf, a, out var k, out var b);
                 if (_hedef != null)
                 {
                     var cift = OdakHesabi.Ikili(_genel, _enBoy, kadraj, a, taraf,
                         V(_odak.transform.position), _odak.Boy, V(_hedef.transform.position), _hedef.Boy, _noktalar);
                     Koy(odakKamera, cift.Konum, cift.Bakis, cift.Fov);
                 }
-                else Koy(odakKamera, k, b, _genel.Fov);
+                else
+                {
+                    OdakHesabi.Hesapla(_genel.Konum, _genel.Bakis, V(_odak.Nokta(BaglantiNoktasi.Gogus).position), taraf, a, out var k, out var b);
+                    Koy(odakKamera, k, b, _genel.Fov);
+                }
             }
             if (_kip == Kip.Zafer)
             {
