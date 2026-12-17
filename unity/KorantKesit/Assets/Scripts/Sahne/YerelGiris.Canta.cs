@@ -16,31 +16,41 @@ namespace Korant.Sahne
         readonly Button[] yuvaTus=new Button[YuvaSayisi];
         readonly RawImage[] esyaResim=new RawImage[YuvaSayisi];
         readonly Text[] esyaDurum=new Text[YuvaSayisi];
+        void DefterBoyutu()
+        {
+            if(!zemin) return;
+            var boyut=bolum=="canta" || bolum=="anvil"
+                ? Canta.Panel(guvenli.width,guvenli.height) : (en:.70f,boy:.85f);
+            var pay=new Vector2((1-boyut.en)/2,(1-boyut.boy)/2);
+            zemin.rectTransform.anchorMin=pay;
+            zemin.rectTransform.anchorMax=Vector2.one-pay;
+        }
+
         void CantaKur(Transform p)
         {
-            var kok=Alan(p,"Donanım",.04f,.22f,.92f,.59f);
+            var kok=Alan(p,"Donanım",.04f,.22f,Canta.AlanEn,Canta.AlanBoy);
             cantaAlan=kok.gameObject;
-            cantaKahraman=Alan(kok,"Kahraman",0,.26f,.25f,.74f).gameObject.AddComponent<RawImage>();
+            cantaKahraman=Alan(kok,"Kahraman",0,.29f,.24f,.71f).gameObject.AddComponent<RawImage>();
             cantaKahraman.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
-            var portre=Alan(kok,"Önizleme",0,.26f,.25f,.74f);
+            var portre=Alan(kok,"Önizleme",0,.29f,.24f,.71f);
             cantaKahraman.transform.SetParent(portre,false);
-            esyaAd=Yazi(kok,"",.245f,.72f,.19f,.27f,23,true);
-            esyaBilgi=Yazi(kok,"",.245f,.47f,.19f,.25f,20);
-            orsTus=Tus(kok,"Örs",.245f,.25f,.19f,.21f,()=>Calistir(async ()=>{
+            esyaAd=Yazi(kok,"",.245f,.75f,.20f,.25f,26,true);
+            esyaBilgi=Yazi(kok,"",.245f,.56f,.20f,.19f,24);
+            orsTus=Tus(kok,"Örs",.245f,.29f,.19f,Canta.IslemBoy,()=>Calistir(async ()=>{
                 gecmis.Push((bolum,sayfa));
                 if(!await Getir("anvil",true,sayfa)) gecmis.Pop();
             }));
-            esyaIslem=Tus(kok,"",.035f,.018f,.37f,.21f,()=>Calistir(()=>SatirSec(seciliYuva)));
-            satTus=Tus(kok,"Sat",.15f,.018f,.125f,.21f,()=>Kaldir(true));
-            parcalaTus=Tus(kok,"Parçala",.28f,.018f,.16f,.21f,()=>Kaldir(false));
+            esyaIslem=Tus(kok,"",.035f,.018f,.37f,Canta.IslemBoy,()=>Calistir(()=>SatirSec(seciliYuva)));
+            satTus=Tus(kok,"Sat",.15f,.018f,.125f,Canta.IslemBoy,()=>Kaldir(true));
+            parcalaTus=Tus(kok,"Parçala",.28f,.018f,.16f,Canta.IslemBoy,()=>Kaldir(false));
             for(int i=0;i<YuvaSayisi;i++)
             {
                 int n=i;
-                var alanYuva=Alan(kok,"Yuva "+(i+1),.455f+i%5*.11f,.675f-i/5*.335f,.105f,.32f);
+                var alanYuva=Alan(kok,"Yuva "+(i+1),.455f+i%5*.11f,.675f-i/5*.335f,Canta.YuvaEn,Canta.YuvaBoy);
                 var kare=alanYuva.gameObject.AddComponent<AspectRatioFitter>();
                 kare.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
                 kare.aspectRatio=1;
-                var kutu=Alan(kok,"Hücre",.455f+i%5*.11f,.675f-i/5*.335f,.105f,.32f);
+                var kutu=Alan(kok,"Hücre",.455f+i%5*.11f,.675f-i/5*.335f,Canta.YuvaEn,Canta.YuvaBoy);
                 alanYuva.SetParent(kutu,false);
                 var fon=alanYuva.gameObject.AddComponent<Image>();
                 yuvaTus[i]=alanYuva.gameObject.AddComponent<Button>();
@@ -129,7 +139,7 @@ namespace Korant.Sahne
             parcalaTus.SetActive(parcala);
             var rect=(RectTransform)esyaIslem.transform;
             rect.anchorMin=new Vector2(sat||parcala?0:.035f,.018f);
-            rect.anchorMax=new Vector2(sat||parcala ? .145f : .405f,.228f);
+            rect.anchorMax=new Vector2(sat||parcala ? .145f : .405f,.018f+Canta.IslemBoy);
             esyaIslem.SetActive(s!=null);
             esyaIslem.GetComponentInChildren<Text>(true).text=s?.etiket??"";
             esyaIslem.GetComponent<Button>().interactable=!string.IsNullOrEmpty(s?.komut);

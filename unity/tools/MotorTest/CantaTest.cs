@@ -15,6 +15,17 @@ static class CantaTest
 
     public static async Task Sina(Dictionary<string,string> mod)
     {
+        foreach(var (en,boy) in new[]{(568,320),(500,300),(667,375),(880,406),(840,380),(1024,768),(2400,1080)})
+        {
+            var panel=Canta.Panel(en,boy);
+            float w=en*panel.en, h=boy*panel.boy;
+            Kontrol(panel.en<=1 && panel.boy<=1 && w*Canta.GeriEn>=44 && h*Canta.GezintiBoy>=44,
+                "Güvenli alan ve geri "+en);
+            float gridW=w*Canta.AlanEn, gridH=h*Canta.AlanBoy;
+            Kontrol(Math.Min(gridW*Canta.YuvaEn,gridH*Canta.YuvaBoy)>=44 &&
+                gridH*Canta.IslemBoy>=44 && gridW*.125f>=44,"Yuva ve işlem boyutu "+en);
+        }
+        Console.WriteLine("T34 · 7 güvenli alanda çanta ve örs içi dokunma boyutu hesabı GEÇTİ");
         var motor=DunyaMotoru.Olustur(mod);
         var ortam=new DunyaOrtami { Simdi=1800000000000, Tohum=23, Botlar=false };
         string bos=motor.DepoJson();

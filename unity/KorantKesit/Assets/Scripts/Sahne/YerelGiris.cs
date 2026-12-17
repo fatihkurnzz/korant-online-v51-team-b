@@ -159,6 +159,7 @@ namespace Korant.Sahne
                 en = Math.Max(1,Screen.width); boy = Math.Max(1,Screen.height);
                 alan.anchorMin = new Vector2(guvenli.xMin/en,guvenli.yMin/boy);
                 alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
+                DefterBoyutu();
                 Fon();
             }
             if (!mesgul && !kapandi && !ad.isFocused && (girdi==null || !girdi.isFocused) && Geri())
