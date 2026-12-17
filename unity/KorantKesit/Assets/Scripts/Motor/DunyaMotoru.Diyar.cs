@@ -43,7 +43,7 @@ function diyar(p,key,now,row,link,al,data) {
       for(const d of zoneStages(z,tier)){
         const s=starsOf(p,tier)[d.id]||0, hak=d.kind==='boss'&&s&&p.daily.boss[tierKey(d.id,tier)];
         const acik=zone.open&&CALC.stageOpen(p,d.id,tier)&&!hak;
-        row(d.n+'. '+d.name+' · '+d.energy+' enerji'+(s?' · '+s+' ★':''),hak?'Hak bitti':acik?'Savaş':'Kilitli',
+        row(d.n+'. '+d.name+' · '+d.energy+' enerji'+(s?' · '+s+' yıldız':''),hak?'Hak bitti':acik?'Savaş':'Kilitli',
           acik?{type:'battle.start',stage:d.id,tier}:null,'',d.title+' · '+d.energy+' enerji');
       }
       return zone.name+' · '+STAGE_TIERS[tier].name;

@@ -134,6 +134,27 @@ for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   for(const c of ['warrior','rogue','mage','priest']) for(const g of ['m','f'])
     yaz(h+'_'+c+'_'+g,'kahraman:'+h+'.'+c+'.'+g);
 }
+// CSS sırası üst, sağ, alt, sol. Unity sırası sol, alt, sağ, üst.
+// UV oranları, içe aktarıcı dokuyu küçültse de aynı sınırları korur.
+const stil=oku('css/astra.css').toString();
+function dilim(h,ad) {
+  const secici=h==='ocak'?'html.r4-astra[data-faction=ocak]':'html.r4-astra';
+  const kod=ad==='cerceve'?'rim':'arch';
+  const blok=stil.split(secici+' {').slice(1).map(x=>x.split('}')[0])
+    .filter(x=>x.includes('--'+kod+'-cut:'));
+  if(blok.length!==1) throw Error(secici+' '+kod+' kesim kuralı değişti');
+  const n=blok[0].split('--'+kod+'-cut:')[1].split(';')[0].trim().split(/\s+/).map(Number);
+  const [ust,sag=ust,alt=ust,sol=sag]=n;
+  const {en,boy}=liste.find(x=>x.ad===h+'_'+ad);
+  if(n.length>4 || !n.every(v=>Number.isInteger(v) && v>0) || sol+sag>=en || alt+ust>=boy)
+    throw Error(h+' '+ad+' kesim sınırları geçersiz');
+  return {x:sol/en,y:alt/boy,z:sag/en,w:ust/boy};
+}
+const kenarlar=['cerceve','kemer'].flatMap(ad=>['sancak','ocak'].map(h=>dilim(h,ad)));
+const dilimYolu=resolve(hedef,'dilimler.json');
+const dilimJson=JSON.stringify({kenarlar},null,2)+'\n';
+if(kontrol && readFileSync(dilimYolu,'utf8')!==dilimJson) throw Error('Çerçeve kesimleri değişti');
+if(!kontrol) writeFileSync(dilimYolu,dilimJson);
 for(const [i,f] of ['01-kor.png','02-ay.png','03-can.png','04-sur.png','05-yildiz.png','06-yuva.png','07-tabla.png','08-mahzen.webp'].entries()){
   const k='img/muhur/'+f; dosyalar.set(k,oku(k)); yaz(i===7?'mahzen':'tas'+i,k);
 }

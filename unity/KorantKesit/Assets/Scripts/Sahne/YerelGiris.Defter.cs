@@ -35,6 +35,7 @@ namespace Korant.Sahne
         Text uyari;
 
         public Texture2D[] cerceveler, kemerler, yolSimgeleri;
+        public Vector4[] kenarlar;
         readonly Sprite[] kabuk = new Sprite[4];
         Image dis, kemer;
         GameObject yollar;
@@ -42,19 +43,23 @@ namespace Korant.Sahne
         readonly RawImage[] yolResimleri = new RawImage[4];
         readonly string[] yolKodlari = {"sefer","kesif","zindan","arena"};
 
-        static Sprite Dilim(Texture2D d)
+        static Sprite Dilim(Texture2D d,Vector4 oran,float yanPay)
         {
-            float x=d.width*.09f, y=d.height*.19f;
+            var kesim=new Vector4(d.width*oran.x,d.height*oran.y,d.width*oran.z,d.height*oran.w);
+            if(kesim.x<=0 || kesim.y<=0 || kesim.z<=0 || kesim.w<=0 ||
+               kesim.x+kesim.z>=d.width || kesim.y+kesim.w>=d.height)
+                throw new InvalidOperationException("Geçersiz çerçeve kesimi "+d.name);
+            // Farklı kaynak yoğunluklarında çerçevenin ekrandaki yan payı aynı kalsın.
             return Sprite.Create(d,new Rect(0,0,d.width,d.height),new Vector2(.5f,.5f),
-                100,0,SpriteMeshType.FullRect,new Vector4(x,y,x,y));
+                100*kesim.x/yanPay,0,SpriteMeshType.FullRect,kesim);
         }
 
         void KabukKur(RectTransform p)
         {
             for(int i=0;i<2;i++)
             {
-                kabuk[i]=Dilim(cerceveler[i]);
-                kabuk[i+2]=Dilim(kemerler[i]);
+                kabuk[i]=Dilim(cerceveler[i],kenarlar[i],64);
+                kabuk[i+2]=Dilim(kemerler[i],kenarlar[i+2],110);
             }
             dis=Alan(p,"Çerçeve",0,0,1,1).gameObject.AddComponent<Image>();
             kemer=Alan(p,"Başlık",.018f,.831f,.964f,.148f).gameObject.AddComponent<Image>();
@@ -326,7 +331,7 @@ namespace Korant.Sahne
                 else bildirim.text=(sonuc.@out switch {
                     "ok"=>"Güçlendirme başarılı", "drop"=>"Seviye düştü",
                     "safe"=>"Muska korudu", _=>"Güçlendirme başarısız"
-                })+" · +"+sonuc.from+" → +"+sonuc.plus;
+                })+" · +"+sonuc.from+" › +"+sonuc.plus;
             }
             else if(bolum=="rehber" && string.IsNullOrEmpty(icerik.step)) bildirim.text="Öğretici tamamlandı. Ödülün verildi.";
             else bildirim.text="İşlem tamamlandı.";

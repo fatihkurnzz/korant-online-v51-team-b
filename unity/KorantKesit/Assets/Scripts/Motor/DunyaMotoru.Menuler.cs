@@ -66,7 +66,7 @@ function panel(p,key,now,data) {
       row('Maden Sv. '+seviye+'  ·  '+stock+' cevher','Topla',{type:'mine.collect'});
       if(seviye<MINE.max) row('Üretim  ·  '+CALC.mineRate(p,now)+'/saat','Yükselt',{type:'mine.upgrade'},'',MINE.upCost(seviye)+' Akçe · Sv. '+(seviye*6)+' gerekli');
       for(const [k,x] of Object.entries(MINE.trade)){
-        const ad=x.ore+' cevher → '+x.give.n+' '+(k==='akce'?'Akçe':STONES[x.give.g].name);
+        const ad=x.ore+' cevher karşılığı '+x.give.n+' '+(k==='akce'?'Akçe':STONES[x.give.g].name);
         row(ad,'Takas',{type:'mine.trade',k,n:1},'',ad);
       }
       break;

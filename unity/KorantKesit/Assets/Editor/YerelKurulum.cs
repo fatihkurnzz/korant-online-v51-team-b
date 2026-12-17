@@ -9,6 +9,7 @@ namespace Korant.SahneEditor
 {
     public static class YerelKurulum
     {
+        [Serializable] sealed class Dilimler { public Vector4[] kenarlar; }
         [Serializable] sealed class Krallar { public string[] edran, volgar; }
         public const string Yol = "Assets/Scenes/Yerel.unity";
         const string Kok = "Assets/_Korant/Karakter/";
@@ -88,6 +89,10 @@ namespace Korant.SahneEditor
             giris.olusturma = form;
             giris.dugme = tus;
             giris.satir = satir;
+            var dilimler = JsonUtility.FromJson<Dilimler>(Getir<TextAsset>(Kok+"dilimler.json").text);
+            if (dilimler?.kenarlar == null || dilimler.kenarlar.Length != 4)
+                throw new InvalidDataException("İki halk için çerçeve ve başlık kesimleri gerekli.");
+            giris.kenarlar = dilimler.kenarlar;
             giris.cerceveler = Cift("cerceve");
             giris.kemerler = Cift("kemer");
             giris.yolSimgeleri = new[]{Resim("yol_sefer"),Resim("yol_kesif"),Resim("yol_zindan"),Resim("yol_arena")};

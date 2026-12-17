@@ -64,3 +64,9 @@ node unity/tools/varlik_cikar.mjs --kuru           # hiçbir şey yazmadan ne ya
 `--paket-sina` kaynak dizinlerden 24 R4 ve iki P24 paketinin 1.852 kaydını okur. R4 tam SHA-256, P24 kaynak URL’de verilen 10 haneli SHA-256 önekiyle denetlenir. Kit parçaları ayrıca kendi SHA-256 değerlerini taşır. Bu değerler bozulmayı saptar, kaynak sahipliğini doğrulamaz.
 
 Her paketin kopyasında bir bayt değiştirilir. İlk parçanın negatif ve kaymış konumu, sıfır, taşan ve kesirli boyutu ile yanlış özeti ayrı ayrı sınanır. Hata paketi ve ilgiliyse anahtarı belirtmelidir. Bu işlem oyun dosyalarına yazmaz. Fable sürümünde paket veya kayıt sayısı değişirse önce yeni kaynakla kapsamı karşılaştır.
+
+## T06 yerel pencere
+
+`node unity/tools/karakter_sahnesi.mjs` iki halkın çerçeve ve başlık kesimlerini `oyun-son/css/astra.css` içinden okuyarak `dilimler.json` üretir. Sıra Elentha çerçeve, Kragmir çerçeve, Elentha başlık ve Kragmir başlıktır. Her kayıtta sol, alt, sağ ve üst kenarların kaynak boyutlarına oranı bulunur. `--denetle` ile denetledikten sonra editörde yerel karakter sahnesini yeniden kur. AndroidYerel bu adımı derleme öncesinde çalıştırır.
+
+`python3 unity/tools/yazi_dogrula.py` için Python 3 ve fontTools gerekir. Test, yerel kurulumun seçtiği TTF dosyalarında Türkçe harfleri ve yerel menü kaynaklarındaki sabit karakterleri arar. Dinamik metinler, gerçek glif boyutu, taşma, renk ve kenar kalitesi cihazda ayrıca kontrol edilir.
