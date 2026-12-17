@@ -23,7 +23,7 @@ async function gir(p) {
     await p.waitForSelector('#tkenter', { timeout: 30000, state: 'attached' }).then(() => p.evaluate(() => document.querySelector('#tkenter').click())).catch(() => {}); await bekle(p, 2000);
     await p.evaluate(() => [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Geç')?.click()); await bekle(p, 1500);
     await p.evaluate(() => document.querySelector('.tskip')?.click()); await bekle(p, 1000);
-    for (let i = 0; i < 5; i++) { await p.evaluate(() => { for (const x of document.querySelectorAll('button')) if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } document.querySelector('.p26o-x')?.click(); }); await bekle(p, 1500); }
+    for (let i = 0; i < 5; i++) { await p.evaluate(() => { for (const x of document.querySelectorAll('button')) if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)\s*›?$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } document.querySelector('.p26o-x')?.click(); }); await bekle(p, 1500); }
     await bekle(p, 3000);
     // geliştirici kaydı: içerikli ekranlar için kaynak ve eşya (yalnız yerel kip dev eylemleri)
     await p.evaluate(async () => { const C = await import('/js/ui-core.js'); for (const k of ['devLvl', 'devLvl', 'devLvl', 'devRes', 'devItems', 'devItems', 'devStages']) { try { await C.ACT[k]?.({}); } catch { } } }).catch(() => {}); await bekle(p, 1500);

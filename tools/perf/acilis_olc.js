@@ -24,7 +24,7 @@ async function hazirla(b) { // karakter aç, kayıt (localStorage) döndür
   await p0.fill('#olzname', 'Olcer'); await p0.evaluate(() => document.querySelector('#olzgo')?.click()); await p0.waitForTimeout(3000);
   for (let i = 0; i < 60 && !(await p0.evaluate(() => !!document.documentElement.dataset.hub2d || !!document.querySelector('.p26o-x, .tskip'))); i++) { await p0.evaluate(() => document.querySelector('#tkenter')?.click()); await p0.waitForTimeout(500); }
   await p0.waitForTimeout(3000);
-  for (let i = 0; i < 4; i++) { await p0.evaluate(() => { document.querySelector('.p26o-x, .tskip')?.click(); for (const x of document.querySelectorAll('button')) if (/^(Evet, atla|Atla|Tamam)$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } }); await p0.waitForTimeout(1200); }
+  for (let i = 0; i < 4; i++) { await p0.evaluate(() => { document.querySelector('.p26o-x, .tskip')?.click(); for (const x of document.querySelectorAll('button')) if (/^(Evet, atla|Atla|Tamam)\s*›?$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } }); await p0.waitForTimeout(1200); }
   await p0.waitForTimeout(2000);
   const d = await c0.storageState(); await c0.close(); return d;
 }

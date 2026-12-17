@@ -30,7 +30,7 @@ async function hazirla(b) {
   await p0.fill('#olzname', 'Olcer', { timeout: 120000 }); await p0.evaluate(() => document.querySelector('#olzgo')?.click()); await p0.waitForTimeout(3000);
   for (let i = 0; i < 60 && !(await p0.evaluate(() => !!document.documentElement.dataset.hub2d || !!document.querySelector('.p26o-x, .tskip'))); i++) { await p0.evaluate(() => document.querySelector('#tkenter')?.click()); await p0.waitForTimeout(500); }
   await p0.waitForTimeout(3000);
-  for (let i = 0; i < 5; i++) { await p0.evaluate(() => { document.querySelector('.p26o-x, .tskip')?.click(); for (const x of document.querySelectorAll('button')) if (/^(Evet, atla|Atla|Tamam|Geç|Öğreticiyi atla)$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } }); await p0.waitForTimeout(1200); }
+  for (let i = 0; i < 5; i++) { await p0.evaluate(() => { document.querySelector('.p26o-x, .tskip')?.click(); for (const x of document.querySelectorAll('button')) if (/^(Evet, atla|Atla|Tamam|Geç|Öğreticiyi atla)\s*›?$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } }); await p0.waitForTimeout(1200); }
   const dev = await p0.evaluate(async () => { const C = await import('/js/ui-core.js'); const r = {};
     for (const [t, a] of [['dev.level', { lvl: 30 }], ['dev.unlock'], ['dev.energy'], ['clan.create', { name: 'Olcu Obasi' }]]) { try { r[t] = !!(await C.run(t, a)); } catch (e) { r[t] = 'hata ' + e.message; } }
     return r; });

@@ -123,7 +123,9 @@ if [ "${1:-}" = tarayici ]; then
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
   # Bu test dosya deposunu (DD_FILE) doğrular: DATABASE_URL ortamda kalırsa sunucu kalıcı PG'ye bağlanır ve önceki koşunun kayıtlarına takılır.
-  env -u DATABASE_URL NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" SPORT="${SPORT:-8896}" node "$KOK/test/tarayici/sunucu_kip.js" "$LOG/sunucu_kip.json" >"$LOG/sunucu_kip.txt" 2>&1 && sonuc "Tarayıcı sunucu kipi (kayıt→PvE→Meydan, battle.act)" GECTI || sonuc "Tarayıcı sunucu kipi" KALDI
+  # V7: sunucu kipi tarayıcı turu, 14.12 kullanıcı kararıyla kaldırılan şifre/giriş ekranını (#giris) kullanıyor; çevrimiçi ürün V7'de
+  # ertelendi. Adım çalıştırılamaz: geçti SAYILMAZ (HATA=1). Sunucu kurallarının kendisi yukarıdaki sunucu+PG testlerinde koşar.
+  printf '%-44s %s\n' "Tarayıcı sunucu kipi" "ÇALIŞTIRILAMADI (giriş ekranı kaldırıldı; çevrimiçi ürün ertelendi)" | tee -a "$LOG/ozet.txt"; HATA=1
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/ses_grafik.js" "$LOG/ses_grafik.json" >"$LOG/ses_grafik.txt" 2>&1 && sonuc "Tarayıcı ses grafiği (kısma+süzgeç, 9)" GECTI || sonuc "Tarayıcı ses grafiği" KALDI
   # V51 ses denetimi: tarayıcının çözücüsüyle 22 ortam + kısa ezgi + sprite (.ogg/.m4a) ve motorun dikiş yumuşatması; müzik akışı döngü boşluğu ölçülür (kendi Range sunucusu)
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" PORT=8775 node "$KOK/test/tarayici/ses_dongu.js" "$LOG/ses_dongu.json" 4 >"$LOG/ses_dongu.txt" 2>&1 && sonuc "Tarayıcı ses döngüsü (çözme, dikiş)" GECTI || sonuc "Tarayıcı ses döngüsü" KALDI

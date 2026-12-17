@@ -39,7 +39,7 @@ const yokla = () => {
   await p.waitForSelector('#tkenter', { timeout: 30000 }); await kaydet('secim');
   for (let i = 0; i < 60 && !(await p.evaluate(() => !!document.documentElement.dataset.hub2d || !!document.querySelector('.p26o-x, .tskip'))); i++) { await p.evaluate(() => document.querySelector('#tkenter')?.click()); await p.waitForTimeout(500); }
   await p.waitForTimeout(2000);
-  for (let i = 0; i < 5; i++) { await p.evaluate(() => { document.querySelector('.p26o-x, .tskip')?.click(); for (const x of document.querySelectorAll('button')) if (/^(Evet, atla|Atla|Tamam|Geç|Öğreticiyi atla)$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } }); await p.waitForTimeout(1000); }
+  for (let i = 0; i < 5; i++) { await p.evaluate(() => { document.querySelector('.p26o-x, .tskip')?.click(); for (const x of document.querySelectorAll('button')) if (/^(Evet, atla|Atla|Tamam|Geç|Öğreticiyi atla)\s*›?$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } }); await p.waitForTimeout(1000); }
   await kaydet('baskent');
   for (const e of ADIM_EKRAN) {
     await p.evaluate(async e => { const C = await import('/js/ui-core.js'); try { await C.ACT[e]({}); } catch { } }, e);

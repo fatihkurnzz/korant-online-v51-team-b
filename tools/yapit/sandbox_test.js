@@ -65,7 +65,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
     await p.waitForTimeout(2000);
     await ev(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(1200);
     await ev(() => document.querySelector('.tskip')?.click()); await p.waitForTimeout(800);
-    for (let i = 0; i < 4; i++) { await ev(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1200); }
+    for (let i = 0; i < 4; i++) { await ev(() => { for (const b of [...document.querySelectorAll('button')].sort((x, y) => /^Evet, atla/.test(y.textContent.trim()) - /^Evet, atla/.test(x.textContent.trim()))) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)\s*›?$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1200); }
     await ev(() => { const m = document.querySelector('#modal'); if (m && !m.hidden) m.querySelector('[data-a="closeModal"]')?.click(); });
     const hub = await IL.bekle({ ad: 'başkent', kosul: () => ev(() => document.documentElement.dataset.hub2d || (document.querySelector('#hud:not([hidden])') ? 'hud' : null)), sinyaller: { etkinlik: { oku: I.etkinlik, esikSn: 30 } }, kanit: I.ekran });
     R.adim.baskent = hub.tamam ? hub.deger : hub; await p.waitForTimeout(2500);

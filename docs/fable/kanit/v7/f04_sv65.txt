@@ -36,5 +36,7 @@ boran ocak 3 65 100 6017186 3176 88408 26
 # Bronz baştan etkin (FUNDED_BRONZE=1, 500 Yakut fikstürü):
 sur sancak 1 65 100 5192086 3179 3685 36
 otaci ocak 1 65 100 6440279 3179 7370 37
-# Medyan (8 uzmanlık): Normal 39 (hedef 40±1), Bronz 35,5 (36±1; baştan etkin sur 36 otacı 37), Gümüş 32 (32±1), Platin 27 (28±1)
+# Medyan (8 uzmanlık): Normal 39, Bronz 35,5 (baştan etkin sur 36 otacı 37), Gümüş 32, Platin 27; hedefler 40/36/32/28 ±1.
+# SINIRLAR: tek tohum (SEED_OFFSET=0); politika Han içeceği kullanmaz (K-03 2–4/gün kuralı uygulanmadı/ölçülmedi);
+# uzmanlık yayılımı ±1'i aşıyor. Bu dosya Han'sız tek tohumlu geliştirici tanısıdır, F04 kabul ölçümü değildir.
 # Uzmanlık yayılımı: Normal 37–41, Bronz 34–38, Gümüş 30–33, Platin 26–30. Bronz XP katsayısı 0,13 değiştirilmedi.

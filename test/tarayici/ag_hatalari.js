@@ -30,7 +30,7 @@ const SAVASLAR = [['stage', { stage: '1-1' }], ['arena', { mode: 'arena', opp: 0
     await tk('#tkenter', 12000); await p.waitForTimeout(2000);
     await p.evaluate(() => [...document.querySelectorAll('button')].find(x => x.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(1500);
     await p.evaluate(() => document.querySelector('.tskip')?.click()); await p.waitForTimeout(1000);
-    for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const x of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
+    for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const x of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)\s*›?$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
     await p.evaluate(() => { const m = document.querySelector('#modal'); if (m && !m.hidden) m.querySelector('[data-a="closeModal"]')?.click(); });
     await p.waitForTimeout(9000); // iskeletli modeller boşta yüklenir (main.js modelleriErtele)
     adim.hub = await p.evaluate(() => document.documentElement.dataset.hub2d || (document.querySelector('#hud') ? 'hud' : null));

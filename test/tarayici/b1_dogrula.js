@@ -34,7 +34,7 @@ async function setupHero(p, race, name) {
   for (let i = 0; i < 4; i++) {
     await p.evaluate(() => {
       for (const x of document.querySelectorAll('button')) {
-        if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; }
+        if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)\s*›?$/.test(x.textContent.trim()) && x.offsetParent) { x.click(); break; }
       }
       document.querySelector('.p26o-x')?.click();
     });

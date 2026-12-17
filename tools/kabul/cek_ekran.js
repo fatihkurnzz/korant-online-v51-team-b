@@ -49,7 +49,7 @@ const var_ = ad => SIZES.every(([W, H]) => fs.existsSync(dosya(ad, W, H)));
   await cek('Ogretici_Orman');
   await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç')?.click()); await p.waitForTimeout(1500);
   await p.evaluate(() => document.querySelector('.tskip')?.click()); await p.waitForTimeout(1000);
-  for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const b of document.querySelectorAll('button')) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
+  for (let i = 0; i < 4; i++) { await p.evaluate(() => { for (const b of [...document.querySelectorAll('button')].sort((x, y) => /^Evet, atla/.test(y.textContent.trim()) - /^Evet, atla/.test(x.textContent.trim()))) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)\s*›?$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }); await p.waitForTimeout(1500); }
   await kapat(); await p.waitForTimeout(5000);
   // ---- kayıt hazırlığı (yerel deneme komutları; kurallar değişmez) ----
   rap.hazirlik = await C(`async C => { const out = []; for (const [t, a] of [['dev.level', { lvl: 53 }], ['dev.give'], ['dev.gear'], ['dev.unlock']]) out.push(t + ':' + (await C.run(t, a || {}) ? 'ok' : 'yok')); localStorage.setItem('dd_starter_' + (document.querySelector('.s2-nm')?.textContent.trim()), '1'); return out.join(' '); }`);

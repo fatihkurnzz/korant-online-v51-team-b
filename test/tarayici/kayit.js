@@ -52,7 +52,7 @@ const K = 'dd_local_world_v2';
   // karakter seçimi ikinci sekmede oturumu devralır
   await p2.evaluate(async () => { const A = await import('/js/api.js'); const a = A.accountInfo(); if (a?.chars?.[0]) await A.act('char.select', { id: a.chars[0].id }); });
   const t0 = Date.now(); let uyari = false;
-  while (Date.now() - t0 < 2000 && !uyari) { uyari = await p.evaluate(async () => { const A = await import('/js/api.js'); return !!A.locked() && !!document.querySelector('#guvenlik, .gv-kilit, [data-lock], #kilit') || (!!A.locked() && /başka bir (cihazda|sekmede)/i.test(document.body.innerText)); }); if (!uyari) await p.waitForTimeout(150); }
+  while (Date.now() - t0 < 2000 && !uyari) { uyari = await p.evaluate(async () => { const A = await import('/js/api.js'); return !!A.locked() && !!document.querySelector('#gvlock, #guvenlik, .gv-kilit, [data-lock], #kilit') || (!!A.locked() && /başka bir (cihazda|sekmede)/i.test(document.body.innerText)); }); if (!uyari) await p.waitForTimeout(150); }
   R.sekme_uyari_ms = uyari ? Date.now() - t0 : null; ok('sekme_uyari_2sn', uyari);
   R.kilitMetni = await p.evaluate(() => document.body.innerText.match(/[^\n]*başka bir[^\n]*/i)?.[0] || null);
   R.jsHata = err; const gecti = Object.entries(R).filter(([k, v]) => typeof v === 'boolean').every(([, v]) => v) && !err.length;
