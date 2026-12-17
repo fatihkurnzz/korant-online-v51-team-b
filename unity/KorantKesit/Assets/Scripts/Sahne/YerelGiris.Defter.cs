@@ -287,10 +287,11 @@ namespace Korant.Sahne
             rehberTus.SetActive(!string.IsNullOrEmpty(icerik.step));
             zemin.color=halk==0?new Color(.55f,.69f,.94f):new Color(.79f,.56f,.63f);
             Doldur();
-            if(k=="bildirimler" && icerik.okunmamis>0)
+            var okuKomutu=ToplulukSorgusu.Okundu(k,icerik.okunmamis);
+            if(okuKomutu!=null)
             {
                 // İlk açılıştaki Yeni işaretleri kalır. Liste alınırken kullanılan zamanın ötesine geçme.
-                var okundu=await dunya.Gonder(istek,oyuncu,"{\"type\":\"notif.read\"}",sorguAni,Tohum);
+                var okundu=await dunya.Gonder(istek,oyuncu,okuKomutu,sorguAni,Tohum);
                 if(kapandi || !dunya.Guncel(okundu)) return false;
                 if(okundu.Tamam) kayitDurumu=okundu.DurumJson;
                 else bildirim.text="Okundu bilgisi kaydedilemedi.";
@@ -445,8 +446,11 @@ namespace Korant.Sahne
                 int index=sayfa*listeAdedi+i;
                 var s=i<listeAdedi && index<icerik.rows.Length?icerik.rows[index]:null;
                 string ad=s?.ad??"";
-                if(s?.hedef?.StartsWith("oku:")==true && ad.Length>32)
-                    ad=ad.Substring(0,char.IsHighSurrogate(ad[30])?30:31)+"…";
+                if(s?.hedef?.StartsWith("oku:")==true)
+                {
+                    if(bolum=="haberler") ad=ad.Split('\n')[0];
+                    if(ad.Length>32) ad=ad.Substring(0,char.IsHighSurrogate(ad[30])?30:31)+"…";
+                }
                 satirMetin[i].text=ad;
                 satirTus[i].SetActive(!string.IsNullOrEmpty(s?.etiket));
                 if(!satirTus[i].activeSelf) continue;
@@ -522,6 +526,12 @@ namespace Korant.Sahne
                 PlayerPrefs.SetInt(anahtar,PlayerPrefs.GetInt(anahtar,0)==1?0:1);
                 PlayerPrefs.Save();
                 await Getir(bolum);
+                return;
+            }
+            if((bolum=="haberler" && s.hedef=="diyarAkisi") || (bolum=="diyarAkisi" && s.hedef=="haberler"))
+            {
+                // İki sekme arasında dolaşmak geri yığınını büyütmez.
+                await Getir(s.hedef);
                 return;
             }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }

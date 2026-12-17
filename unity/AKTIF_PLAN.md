@@ -250,7 +250,15 @@ Ayarlar → Bildirim bölümünde ses altyazıları başlangıçta kapalıdır. 
 
 Oku → İlgili ekrana git yalnız tanınan tür ve hedef çiftlerinde çalışır. Kervan mevcut Yakut Kartı'nın günlük hakkını ve varsa eski bakım bilgisini açar. Kart hakkı yalnız oyuncu Teslim al dediğinde verilir. Eski motor süren hakkı, V7 ise F01 kaydındaki iade tutarını gösterir. Bakım ekranı salt okunurdur. İadeyi yalnız ortak motorun kayıt göçü yapar. Ödeme akışı yoktur.
 
-`MotorTest --bildirim` 21 hedef eşlemesini, iki karakteri, eski ekranı, kayıt dosyasını yeniden açmayı, kategori sessizliğini, arkadaşlık isteğinin korunmasını ve tek teslimi sınar. Hedef eşleme denetimi ekranlara cihazda dokunma kontrolünün yerini tutmaz. Cihaz bildirimleri, sessiz saatler ve genel duyuru geçmişi açık.
+`MotorTest --bildirim` 21 hedef eşlemesini, iki karakteri, eski ekranı, kayıt dosyasını yeniden açmayı, kategori sessizliğini, arkadaşlık isteğinin korunmasını ve tek teslimi sınar. Hedef eşleme denetimi ekranlara cihazda dokunma kontrolünün yerini tutmaz. Cihaz bildirimleri ve sessiz saatler açık.
+
+### I26 · Duyurular ve Diyar akışı
+
+Şehirde Bildirimler ile Duyurular ayrı düğmelerdir. İki sayaç şehirde aynı geçici depo kopyasında 30 saniyede bir yenilenir. Etkinlik bandı iki düğmenin yerini kısa süreliğine alır. Topluluk üzerinden iki bölüme de gidilebilir. P28 gereği şehirde otomatik Diyar akışı sorgusu veya olay şeridi yoktur.
+
+Duyurular son 30 haberi gösterir. Liste görüntülendiğinde yeni haberler o karakter için liste zamanına kadar okundu sayılır. Diyar akışı doğrudan açıldığında haberlerin okunma zamanı korunur. En yeni 20 olay ortak motorun verdiği tarihe göre sıralanır. Genel sohbetteki sabit duyuru ve Halk sohbetindeki ferman veya ulufe ayrı alanlardan gelir. Gün ve saatler TSİ ile gösterilir. Uzun metinlerde kaydırma ve konum çizgisi bulunur.
+
+`MotorTest --duyuru` geçici yerel belgelerle iki karakteri, sayaçları, boş listeyi, uzun gövdeyi, son 30 ve 20 sınırlarını, ilk okuma işaretlerini ve sabit duyurunun 299999 ile 300000 ms anlarını sınar. Yönetim arayüzü ve uzaktan haber gönderimi eklenmedi. Kaydırma, odak, uzun yazı ve iki düğme için Unity ile cihaz kontrolü açık.
 
 ### I27 · Komut kapsamı
 
@@ -259,6 +267,7 @@ Oku → İlgili ekrana git yalnız tanınan tür ve hedef çiftlerinde çalış�
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
 | `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi ve ses altyazıları | Diğer seçenekler, odak ve cihaz doğrulaması |
+| `news`, `tab` (feed) | Duyurular, Diyar akışı, Genel ve Halk sabitleri | Cihazda uzun metni kaydırma ve sekmeden geri dönüş |
 | `notifs`, `notifCat`, `notifGo` | Şehir → Bildirimler, türler, okuma ve ilgili ekrana geçiş | Android, sesli uyarı ve `notifQuiet` |
 | `payCard` | Kervan ve bildirim üzerinden etkin kartın günlük hakkı | Cihazda gün devri ve kayıt devamlılığı |
 | `hatirlatDenetle` → `mnBaskin`, `clanHisar`, `meydan` | Şehirden etkinlik ekranına dokunarak geçiş | Gerçek cihazda takvim ve güvenli alan |

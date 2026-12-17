@@ -89,6 +89,14 @@ namespace Korant.Motor
             public (float x,float y,float w,float h) Hatirlatma =>
                 (Profil+.004f,1-Tus,1-Profil-Kaynak-.008f,Tus);
 
+            public (float x,float y,float w,float h) Merkez(bool haber)
+            {
+                var a=Hatirlatma;
+                float en=Math.Min(.205f,(a.w-.008f)/2);
+                float orta=a.x+a.w*.5f;
+                return (haber?orta+.004f:orta-.004f-en,a.y,en,a.h);
+            }
+
             public (float x,float y,float w,float h) Alan(int i) => i switch {
                 0 => (0,1-Ust,Profil,Ust),
                 1 => (1-Kaynak,1-Ust/2,Kaynak,Ust/2),

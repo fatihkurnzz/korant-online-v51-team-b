@@ -433,7 +433,7 @@ function panel(p,key,now,data) {
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='bakim'?'Bakım sonu':key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;
-  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,okunmamis:key==='bildirimler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,okunmamis:key==='bildirimler'||key==='haberler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

@@ -355,7 +355,7 @@ namespace Korant.Sahne
             {
                 HatirlatGizle();
                 sehirde=false;
-                merkezTus.SetActive(false);
+                MerkezGoster(false);
             }
             if (durdu && !kapandi && ad) YazimiBitir();
             if(durdu && !kapandi && dunya!=null && !dunya.YazimiBekle(250))

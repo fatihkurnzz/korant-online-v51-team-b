@@ -52,6 +52,7 @@ namespace Korant.Sahne
         string alanTuru,kurulusOnayi;
         GameObject yaz, olta, okuma, kartAc;
         Text mesajMetni;
+        ScrollRect mesajKaydir;
         string kartHedefi;
         Text oltaBilgi;
         RectTransform alanYesil, imlec;
@@ -60,8 +61,32 @@ namespace Korant.Sahne
         void Ekler(Transform p)
         {
             okuma=Alan(p,"Mesaj",.055f,.18f,.89f,.63f).gameObject;
-            mesajMetni=Yazi(okuma.transform,"",0,.27f,1,.73f,28);
-            mesajMetni.alignment=TextAnchor.MiddleLeft;
+            var gorunum=Alan(okuma.transform,"Okuma alanı",0,.27f,1,.73f);
+            gorunum.gameObject.AddComponent<Image>().color=new Color(.06f,.04f,.025f,.45f);
+            gorunum.gameObject.AddComponent<RectMask2D>();
+            mesajKaydir=gorunum.gameObject.AddComponent<ScrollRect>();
+            mesajKaydir.viewport=gorunum;
+            mesajKaydir.horizontal=false;
+            mesajKaydir.movementType=ScrollRect.MovementType.Clamped;
+            mesajKaydir.scrollSensitivity=32;
+            mesajMetni=Yazi(gorunum,"",.025f,1,.95f,0,25);
+            mesajMetni.alignment=TextAnchor.UpperLeft;
+            mesajMetni.resizeTextForBestFit=false;
+            mesajMetni.verticalOverflow=VerticalWrapMode.Overflow;
+            mesajMetni.rectTransform.pivot=new Vector2(.5f,1);
+            mesajMetni.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
+            mesajKaydir.content=mesajMetni.rectTransform;
+            // Kenar çizgisi yalnız taşan metinde görünür. Sürüklemeyi bütün okuma alanı alır.
+            var yol=Alan(okuma.transform,"Okuma konumu",.986f,.275f,.008f,.72f);
+            var cizgi=Alan(yol,"Konum",0,0,1,1).gameObject.AddComponent<Image>();
+            cizgi.color=Altin;
+            cizgi.raycastTarget=false;
+            var konum=yol.gameObject.AddComponent<Scrollbar>();
+            konum.handleRect=cizgi.rectTransform;
+            konum.direction=Scrollbar.Direction.BottomToTop;
+            konum.navigation=new Navigation{mode=Navigation.Mode.None};
+            mesajKaydir.verticalScrollbar=konum;
+            mesajKaydir.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
             Tus(okuma.transform,"Geri",0,0,.34f,.24f,Doldur);
             kartAc=Tus(okuma.transform,"Oyuncu kartı",.58f,0,.42f,.24f,()=>Calistir(()=>HedefAc(kartHedefi)));
             okuma.SetActive(false);
@@ -105,6 +130,8 @@ namespace Korant.Sahne
             kartAc.GetComponentInChildren<Text>(true).text=bolum=="bildirimler"?"İlgili ekrana git":"Oyuncu kartı";
             kartAc.SetActive(kartHedefi.Length!=0);
             okuma.SetActive(true);
+            mesajKaydir.StopMovement();
+            mesajMetni.rectTransform.anchoredPosition=Vector2.zero;
         }
         void YazAc(Secenek secim)
         {

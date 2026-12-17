@@ -123,8 +123,15 @@ namespace Korant.Motor
         public static bool Otag(string k)=>OtagSayfasi(k) ||
             (k.StartsWith("kart:",StringComparison.Ordinal) && Oku(k)!=null);
 
+        public static string Okundu(string k,int yeni) => yeni<=0?null:k switch {
+            "bildirimler"=>"{\"type\":\"notif.read\"}",
+            "haberler"=>"{\"type\":\"news.read\"}",
+            _=>null
+        };
+
         public static string Oku(string k)
         {
+            if(k=="diyarAkisi") return "{\"type\":\"ann.feed\",\"since\":0}";
             if(OtagSayfasi(k)) return "{\"type\":\"realm.view\"}";
             if(k.StartsWith("ulufe:",StringComparison.Ordinal)) throw new ArgumentException("Geçersiz ulufe alıcısı.");
             if(k.StartsWith("klanKart:",StringComparison.Ordinal))
@@ -167,7 +174,7 @@ namespace Korant.Motor
             string tur=k switch {
                 "ozel"=>"chat.convs","siralama"=>"rank.top",
                 "diyarHarita" or "diyarDurum" or "diyarNufus"=>"realm.map",
-                "bildirimler"=>"notif.list","yakutKarti"=>"pay.view", "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
+                "haberler"=>"news.list","bildirimler"=>"notif.list","yakutKarti"=>"pay.view", "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
                 "baskin" or "baskinSira" or "baskinOdul"=>"baskin.view",
                 "akin" or "akinSira"=>"akin.view",
                 "kanDavasi"=>"feud.list",

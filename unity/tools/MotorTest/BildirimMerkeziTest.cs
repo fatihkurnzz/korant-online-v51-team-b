@@ -34,7 +34,7 @@ static class BildirimMerkeziTest
         int Say(int kim)
         {
             var once=m.DepoJson();
-            int n=m.BildirimSayisi(kim,an);
+            int n=m.MerkezSayilari(kim,an).bildirim;
             Bekle(n>=0 && once==m.DepoJson(),"Sayaç depoyu değiştirdi");
             return n;
         }
@@ -150,11 +150,11 @@ static class BildirimMerkeziTest
                 {
                     long ilk=d.YeniEkran(),e=d.YeniEkran();
                     bool ret=false;
-                    try { await d.BildirimSayisi(ilk,1,an,51); }
+                    try { await d.MerkezSayilari(ilk,1,an,51); }
                     catch(InvalidOperationException) { ret=true; }
                     Bekle(ret,"Eski ekran");
-                    Bekle(await d.BildirimSayisi(e,1,an,51)==1-i,"Dosyadan okuma");
-                    Bekle(await d.BildirimSayisi(e,2,an,51)==0,"Başka karakter");
+                    Bekle((await d.MerkezSayilari(e,1,an,51)).bildirim==1-i,"Dosyadan okuma");
+                    Bekle((await d.MerkezSayilari(e,2,an,51)).bildirim==0,"Başka karakter");
                     if(i==0)
                     {
                         var liste=await d.Gonder(e,1,ToplulukSorgusu.Oku("bildirimler"),an,51);

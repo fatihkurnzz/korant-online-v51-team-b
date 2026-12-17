@@ -15,8 +15,8 @@ namespace Korant.Sahne
         bool sorguVar;
         double tekrarBak,bantSon;
         long bantEkran;
-        GameObject merkezTus;
-        Text merkezMetni;
+        GameObject merkezTus,haberTus;
+        Text merkezMetni,haberMetni;
         bool merkezSorgu,sehirde;
         long merkezEkran;
         double merkezYenile;
@@ -47,7 +47,9 @@ namespace Korant.Sahne
 
             merkezTus=Tus(harita.transform,"Bildirimler",0,0,1,1,()=>Ac("bildirimler"),null,23);
             merkezMetni=merkezTus.GetComponentInChildren<Text>(true);
-            merkezTus.SetActive(false);
+            haberTus=Tus(harita.transform,"Duyurular",0,0,1,1,()=>Ac("haberler"),null,23);
+            haberMetni=haberTus.GetComponentInChildren<Text>(true);
+            MerkezGoster(false);
             hatirlatTus=Tus(harita.transform,"Etkinlik",0,0,1,1,HatirlatAc,null,22);
             hatirlatMetni=hatirlatTus.GetComponentInChildren<Text>(true);
             hatirlatTus.SetActive(false);
@@ -137,13 +139,22 @@ namespace Korant.Sahne
                 merkezEkran=ekran;
                 merkezOyuncu=oyuncu;
                 merkezMetni.text="Bildirimler";
+                haberMetni.text="Duyurular";
                 merkezYenile=0;
                 MerkezBoyutu();
             }
-            if(merkezTus.activeSelf!=gorunur) merkezTus.SetActive(gorunur);
+            if(merkezTus.activeSelf!=gorunur) MerkezGoster(gorunur);
             sehirde=gorunur;
             if(gorunur && !merkezSorgu && an>=merkezYenile) _=MerkezSay();
         }
+
+        void MerkezGoster(bool gorunur)
+        {
+            merkezTus.SetActive(gorunur);
+            haberTus.SetActive(gorunur);
+        }
+
+        static string Rozet(string ad,int sayi)=>sayi==0?ad:ad+(sayi<0?" · ?":" · "+sayi);
 
         async Task MerkezSay()
         {
@@ -154,9 +165,10 @@ namespace Korant.Sahne
             string kayit=kayitDurumu;
             try
             {
-                int sayi=await dunya.BildirimSayisi(istek,kim,Simdi,Tohum);
+                var sayi=await dunya.MerkezSayilari(istek,kim,Simdi,Tohum);
                 if(kapandi || !dunya.Guncel(istek) || kim!=oyuncu || kayit!=kayitDurumu || !MerkezUygun()) return;
-                merkezMetni.text=sayi>0?"Bildirimler · "+sayi:sayi==0?"Bildirimler":"Bildirimler · ?";
+                merkezMetni.text=Rozet("Bildirimler",sayi.bildirim);
+                haberMetni.text=Rozet("Duyurular",sayi.haber);
             }
             catch(Exception hata)
             {
@@ -168,12 +180,16 @@ namespace Korant.Sahne
 
         void MerkezBoyutu()
         {
-            var a=new SehirHaritasi.Serit(guvenli.width,guvenli.height).Hatirlatma;
-            float yaricap=Mathf.Min(.115f,a.w*.5f);
-            float orta=a.x+a.w*.5f;
-            var r=(RectTransform)merkezTus.transform;
-            r.anchorMin=new Vector2(orta-yaricap,a.y);
-            r.anchorMax=new Vector2(orta+yaricap,a.y+a.h);
+            var serit=new SehirHaritasi.Serit(guvenli.width,guvenli.height);
+            void Yerlestir(GameObject tus,bool haber)
+            {
+                var a=serit.Merkez(haber);
+                var r=(RectTransform)tus.transform;
+                r.anchorMin=new Vector2(a.x,a.y);
+                r.anchorMax=new Vector2(a.x+a.w,a.y+a.h);
+            }
+            Yerlestir(merkezTus,false);
+            Yerlestir(haberTus,true);
         }
 
         async Task HatirlatOku()
@@ -199,7 +215,7 @@ namespace Korant.Sahne
                 bantSon=YerelSes.An+6;
                 HatirlatBoyutu();
                 hatirlatTus.transform.SetAsLastSibling();
-                merkezTus.SetActive(false);
+                MerkezGoster(false);
                 hatirlatTus.SetActive(true);
                 secim.Gosterildi(PlayerPrefs.SetString);
                 PlayerPrefs.Save();

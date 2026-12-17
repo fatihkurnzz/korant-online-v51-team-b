@@ -67,6 +67,7 @@ static class Program
         if (Array.IndexOf(args, "--klan") >= 0) { KlanTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--klan-yetki") >= 0) { KlanYetkiTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--hizli-av") >= 0) { HizliAvTest.Sina(moduller); return 0; }
+        if (Array.IndexOf(args, "--duyuru") >= 0) { DuyuruTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--bildirim") >= 0) { BildirimTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--okuma") >= 0) { OkumaTest.Sina(); return 0; }
         if (Array.IndexOf(args, "--erisim") >= 0) { ErisimTest.Sina(); return 0; }
@@ -79,6 +80,7 @@ static class Program
         if (Array.IndexOf(args, "--gorunus") >= 0) { GorunusTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         OkumaTest.Sina();
         BildirimTest.Sina(moduller);
+        DuyuruTest.Sina(moduller);
         CantaTest.Sina(Kok,moduller).GetAwaiter().GetResult();
         OrsTest.Sina(moduller);
         EsyaAyrintiTest.Sina(Kok,moduller);

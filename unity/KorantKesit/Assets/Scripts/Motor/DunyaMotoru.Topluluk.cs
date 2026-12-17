@@ -313,6 +313,22 @@ function bildirimListesi(data,now,row,link) {
   }
   return 'Bildirimler'+(data.unread?' · '+data.unread+' yeni':'');
 }
+function haberTuru(x) {
+  const s=(x.title+' '+x.body).replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
+  return /bakım|kesinti/.test(s)?'Bakım':/etkinlik|turnuva|hafta sonu/.test(s)?'Etkinlik':
+    /sürüm|güncelleme|yeni/.test(s)?'Güncelleme':/kod|hediye|ödül/.test(s)?'Hediye':'Duyuru';
+}
+function haberTarihi(an) {
+  if(!Number.isFinite(an) || an<0 || an>8640000000000000-10800000) return '';
+  const t=new Date(an+10800000).toISOString();
+  return t.slice(8,10)+'.'+t.slice(5,7)+'.'+t.slice(0,4)+' · '+t.slice(11,16)+' TSİ';
+}
+function diyarIletisi(x,sabit=false) {
+  const tur={plus:'Basma',unique:'Eşsiz',terr:'Bölge',ruler:'Kral',event:'Etkinlik',bot:'Diyar'};
+  const ad=x.plus?'+'+x.plus+' basma':Object.hasOwn(tur,x.k)?tur[x.k]:'Diyar';
+  const halk=Object.hasOwn(FACTIONS,x.f)?' · '+FACTIONS[x.f].name:'';
+  return (sabit?'Sabit · ':'')+ad+halk+' · '+x.text+'\n'+haberTarihi(x.at);
+}
 function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){
@@ -334,6 +350,21 @@ function topluluk(p,key,now,row,link,data) {
       link('Büyük Örs','anvil');
       return 'Eşya bakımı';
     }
+    case 'haberler': {
+      link('Diyar akışı','diyarAkisi');
+      if(!data.items.length) row('Henüz duyuru yok.');
+      for(const x of data.items) {
+        const ad=(x.at>data.seen?'Yeni · ':'')+x.title;
+        row(ad+'\n'+haberTuru(x)+' · '+haberTarihi(x.at)+(x.edited?' · Güncellendi':'')+'\n\n'+x.body,'Oku',null,'oku:');
+      }
+      return 'Duyurular'+(data.unread?' · '+data.unread+' yeni':'');
+    }
+    case 'diyarAkisi':
+      link('Oyun duyuruları','haberler');
+      if(!data.list.length) row('Diyar sakin. Henüz bir olay yok.');
+      for(const x of [...data.list].sort((a,b)=>b.at-a.at))
+        row(diyarIletisi(x,data.pin?.id===x.id),'Oku',null,'oku:');
+      return 'Diyar akışı';
     case 'bildirimler': return bildirimListesi(data,now,row,link);
     case 'bildirimTurleri':
       row('Sessiz bildirimler listede kalır. Yeni sayısına eklenmez.');
@@ -345,6 +376,8 @@ function topluluk(p,key,now,row,link,data) {
       return 'Bildirim türleri';
     case 'sosyal':
       link('Bildirimler','bildirimler');
+      link('Duyurular','haberler');
+      link('Diyar akışı','diyarAkisi');
       link('Otağ ve Irk Hazinesi','otag');
       link('Posta','posta');link('Arkadaşlar','arkadas');link('Sohbet','kanal');
       link(p.clan?'Klanım':'Klan bul',p.clan?'k_hq':'klan');
@@ -407,6 +440,11 @@ function topluluk(p,key,now,row,link,data) {
       return 'Özel mesajlar';
     case 'sohbet': {
       const ozel=a==='p';
+      if(a==='g' && data.ann) row(diyarIletisi(data.ann,true),'Oku',null,'oku:');
+      if(a==='f' && data.pin) {
+        const x=data.pin;
+        row('Sabit · '+(x.k==='grant'?'Ulufe':'Ferman')+(x.by?' · '+x.by:'')+'\n'+x.text+'\n'+haberTarihi(x.at),'Oku',null,'oku:');
+      }
       if(data.mute) row('Susturuldun · '+data.mute.end+' · '+data.mute.why);
       else if(ozel && p.social?.block?.some(x=>String(x.id)===String(data.to))) row('Bu oyuncu engelli.');
       else link('Mesaj yaz','yaz:'+a+(ozel?':'+data.to:''));

@@ -121,14 +121,15 @@ const K = Object.freeze({
     return JSON.stringify({secimler});
   },
   menu(json,k,now,ek) { return panel(JSON.parse(json),k,now,JSON.parse(ek)||{}); },
-  async bildirimSay(pid,env) {
+  async merkezSay(pid,env) {
     // dispatch, salt okunan işlemlerde de dönem değişimini ve ortak savaşı eşitleyebilir.
     // Arka plandaki sayaç bu yazıları asıl depoya taşımaz.
     const kopya=new MemoryStore().load(store.dump());
     try {
       const r=await dispatch(kopya,pid,{type:'notif.peek'},ortam(env));
-      return r.result.unread;
-    } catch(e) { if(e instanceof GameError) return -1; throw e; }
+      const h=await dispatch(kopya,pid,{type:'support.badge'},ortam(env));
+      return {bildirim:r.result.unread,haber:h.result.news};
+    } catch(e) { if(e instanceof GameError) return {bildirim:-1,haber:-1}; throw e; }
   },
   async gonder(pid, eylem, env) {
     try { const r = await dispatch(store, pid, JSON.parse(eylem), ortam(env)); return zarf({ ok: true, result: r.result ?? null, state: r.state }); }
@@ -198,8 +199,11 @@ globalThis.KorantDunya = K;
             return Sonuc(Bekle("hesap", ortam, new JsString(hesap ?? ""), new JsString(tur ?? ""), new JsString(argJson ?? "{}"), Ortam(ortam)));
         }
 
-        public int BildirimSayisi(int oyuncu,DunyaOrtami ortam) =>
-            (int)Bekle("bildirimSay",ortam,JsNumber.Create(oyuncu),Ortam(ortam)).AsNumber();
+        public (int bildirim,int haber) MerkezSayilari(int oyuncu,DunyaOrtami ortam)
+        {
+            var sonuc=Bekle("merkezSay",ortam,JsNumber.Create(oyuncu),Ortam(ortam)).AsObject();
+            return ((int)sonuc.Get("bildirim").AsNumber(),(int)sonuc.Get("haber").AsNumber());
+        }
 
         internal bool BosDunya() => Cagir("bosDunya").AsBoolean();
         internal string AdSorun(string ad) => Bekle("adSorun",null,new JsString(ad)).AsString();
