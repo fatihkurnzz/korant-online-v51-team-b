@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/user/korant-online-v51-team-b/test/pve/b2_h1_ledger_ozet.py", line 158, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/korant-online-v51-team-b/test/pve/b2_h1_ledger_ozet.py", line 138, in main
+    summary,_=analyze(raw,scenario,tier)
+              ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/korant-online-v51-team-b/test/pve/b2_h1_ledger_ozet.py", line 54, in analyze
+    assert not row['source']['raid_mail'] and not row['source']['nobet']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,2288 @@
+{
+  "horizons": [
+    65,
+    180,
+    365
+  ],
+  "scenarios": {
+    "low-0": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 2
+        },
+        "spend": {
+          "ember": 17,
+          "stones": 105,
+          "akce": 812480,
+          "charms": 2,
+          "level_loss": 11,
+          "attempts": 43
+        },
+        "balance": 1,
+        "personal_collected_exact": 0.371470703125,
+        "personal_banked_exact": 0.371470703125,
+        "upgrade_first_days": {
+          "7": 40
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 16,
+          "depth_attempted": 52,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 4137852,
+          "stones": [
+            1114,
+            365,
+            82
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 2
+        },
+        "spend": {
+          "ember": 58,
+          "stones": 598,
+          "akce": 4404880,
+          "charms": 2,
+          "level_loss": 62,
+          "attempts": 158
+        },
+        "balance": 0,
+        "personal_collected_exact": 1.2204306640625,
+        "personal_banked_exact": 0.2204306640625,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 77,
+          "9": 78
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 55,
+          "depth_attempted": 282,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 6735930,
+          "stones": [
+            2000,
+            801,
+            339
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 2
+        },
+        "spend": {
+          "ember": 104,
+          "stones": 1157,
+          "akce": 8565120,
+          "charms": 2,
+          "level_loss": 121,
+          "attempts": 293
+        },
+        "balance": 16,
+        "personal_collected_exact": 2.5932900390625,
+        "personal_banked_exact": 0.5932900390625,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 77,
+          "9": 78,
+          "10": 315
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 116,
+          "depth_attempted": 650,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 12448472,
+          "stones": [
+            3567,
+            1727,
+            748
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      }
+    },
+    "low-1": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 4
+        },
+        "spend": {
+          "ember": 19,
+          "stones": 113,
+          "akce": 881360,
+          "charms": 2,
+          "level_loss": 12,
+          "attempts": 46
+        },
+        "balance": 1,
+        "personal_collected_exact": 0.3932216796875,
+        "personal_banked_exact": 0.3932216796875,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 16,
+          "depth_attempted": 60,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 4687932,
+          "stones": [
+            1360,
+            395,
+            98
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 7
+        },
+        "spend": {
+          "ember": 63,
+          "stones": 552,
+          "akce": 4253120,
+          "charms": 2,
+          "level_loss": 61,
+          "attempts": 161
+        },
+        "balance": 0,
+        "personal_collected_exact": 1.3251259765625,
+        "personal_banked_exact": 0.3251259765625,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 104
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 55,
+          "depth_attempted": 292,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 8345358,
+          "stones": [
+            2491,
+            936,
+            396
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 4,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 10
+        },
+        "spend": {
+          "ember": 111,
+          "stones": 1037,
+          "akce": 8115440,
+          "charms": 2,
+          "level_loss": 116,
+          "attempts": 295
+        },
+        "balance": 21,
+        "personal_collected_exact": 2.8498251953125,
+        "personal_banked_exact": 0.8498251953125,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 104,
+          "10": 314
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 116,
+          "depth_attempted": 660,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 15859414,
+          "stones": [
+            4476,
+            2000,
+            869
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      }
+    },
+    "low-2": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 0
+        },
+        "spend": {
+          "ember": 15,
+          "stones": 139,
+          "akce": 1076640,
+          "charms": 2,
+          "level_loss": 15,
+          "attempts": 53
+        },
+        "balance": 1,
+        "personal_collected_exact": 0.3697490234375,
+        "personal_banked_exact": 0.3697490234375,
+        "upgrade_first_days": {
+          "7": 33,
+          "8": 40
+        },
+        "first_spendable_day": 18,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 17,
+          "depth_attempted": 68,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 4476166,
+          "stones": [
+            899,
+            316,
+            81
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 0
+        },
+        "spend": {
+          "ember": 56,
+          "stones": 624,
+          "akce": 4635440,
+          "charms": 2,
+          "level_loss": 66,
+          "attempts": 168
+        },
+        "balance": 0,
+        "personal_collected_exact": 1.1983193359375,
+        "personal_banked_exact": 0.1983193359375,
+        "upgrade_first_days": {
+          "7": 33,
+          "8": 40,
+          "9": 78
+        },
+        "first_spendable_day": 18,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 56,
+          "depth_attempted": 298,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 8290785,
+          "stones": [
+            1782,
+            761,
+            337
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 0
+        },
+        "spend": {
+          "ember": 102,
+          "stones": 1179,
+          "akce": 8772720,
+          "charms": 2,
+          "level_loss": 124,
+          "attempts": 303
+        },
+        "balance": 16,
+        "personal_collected_exact": 2.544947265625,
+        "personal_banked_exact": 0.544947265625,
+        "upgrade_first_days": {
+          "7": 33,
+          "8": 40,
+          "9": 78,
+          "10": 315
+        },
+        "first_spendable_day": 18,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 117,
+          "depth_attempted": 666,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 16012837,
+          "stones": [
+            3353,
+            1692,
+            769
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      }
+    },
+    "low-3": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 0,
+          "monthly": 0,
+          "akin": 18,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 4
+        },
+        "spend": {
+          "ember": 22,
+          "stones": 161,
+          "akce": 1169760,
+          "charms": 1,
+          "level_loss": 17,
+          "attempts": 59
+        },
+        "balance": 0,
+        "personal_collected_exact": 0.3976953125,
+        "personal_banked_exact": 0.3976953125,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 35,
+          "9": 36
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 18,
+          "depth_attempted": 73,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 6355240,
+          "stones": [
+            1437,
+            368,
+            76
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 4,
+          "monthly": 0,
+          "akin": 57,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 6
+        },
+        "spend": {
+          "ember": 36,
+          "stones": 329,
+          "akce": 2424720,
+          "charms": 1,
+          "level_loss": 32,
+          "attempts": 101
+        },
+        "balance": 32,
+        "personal_collected_exact": 1.3373369140625,
+        "personal_banked_exact": 0.3373369140625,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 35,
+          "9": 36,
+          "10": 107
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 57,
+          "depth_attempted": 305,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 14769363,
+          "stones": [
+            2848,
+            1234,
+            313
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 18,
+          "monthly": 0,
+          "akin": 118,
+          "depth": 0,
+          "nobet": 0,
+          "drops": 10
+        },
+        "spend": {
+          "ember": 36,
+          "stones": 329,
+          "akce": 2424720,
+          "charms": 1,
+          "level_loss": 32,
+          "attempts": 101
+        },
+        "balance": 112,
+        "personal_collected_exact": 2.9345869140625,
+        "personal_banked_exact": 0.9345869140625,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 35,
+          "9": 36,
+          "10": 107
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 0,
+          "nobet_won": 0,
+          "akin_attempted": 118,
+          "depth_attempted": 673,
+          "arena_attempted": 0
+        },
+        "available": {
+          "akce": 30771018,
+          "stones": [
+            5339,
+            2842,
+            737
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 40,
+          "attendees": 0
+        }
+      }
+    },
+    "middle-0": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 18,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 1,
+          "nobet": 6,
+          "drops": 2
+        },
+        "spend": {
+          "ember": 26,
+          "stones": 273,
+          "akce": 1201440,
+          "charms": 5,
+          "level_loss": 11,
+          "attempts": 143
+        },
+        "balance": 17,
+        "personal_collected_exact": 0.3937646484375,
+        "personal_banked_exact": 0.3937646484375,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 41,
+          "9": 43
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 2,
+          "nobet_won": 2,
+          "akin_attempted": 16,
+          "depth_attempted": 70,
+          "arena_attempted": 54
+        },
+        "available": {
+          "akce": 3789136,
+          "stones": [
+            1093,
+            380,
+            119
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 60,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 5,
+          "nobet": 30,
+          "drops": 7
+        },
+        "spend": {
+          "ember": 119,
+          "stones": 1163,
+          "akce": 5385040,
+          "charms": 18,
+          "level_loss": 59,
+          "attempts": 635
+        },
+        "balance": 39,
+        "personal_collected_exact": 1.3357587890625,
+        "personal_banked_exact": 0.3357587890625,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 41,
+          "9": 43
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 10,
+          "nobet_won": 10,
+          "akin_attempted": 55,
+          "depth_attempted": 331,
+          "arena_attempted": 284
+        },
+        "available": {
+          "akce": 5515888,
+          "stones": [
+            2122,
+            997,
+            434
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 129,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 11,
+          "nobet": 72,
+          "drops": 16
+        },
+        "spend": {
+          "ember": 134,
+          "stones": 2000,
+          "akce": 6972240,
+          "charms": 22,
+          "level_loss": 64,
+          "attempts": 1389
+        },
+        "balance": 212,
+        "personal_collected_exact": 2.920794921875,
+        "personal_banked_exact": 0.920794921875,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 41,
+          "9": 43,
+          "10": 198
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 24,
+          "nobet_won": 24,
+          "akin_attempted": 116,
+          "depth_attempted": 762,
+          "arena_attempted": 654
+        },
+        "available": {
+          "akce": 13513147,
+          "stones": [
+            3831,
+            2721,
+            977
+          ],
+          "charms": 20
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      }
+    },
+    "middle-1": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 23,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 1,
+          "nobet": 9,
+          "drops": 5
+        },
+        "spend": {
+          "ember": 28,
+          "stones": 294,
+          "akce": 1304320,
+          "charms": 5,
+          "level_loss": 13,
+          "attempts": 152
+        },
+        "balance": 26,
+        "personal_collected_exact": 0.4313720703125,
+        "personal_banked_exact": 0.4313720703125,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 41
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 3,
+          "nobet_won": 3,
+          "akin_attempted": 16,
+          "depth_attempted": 86,
+          "arena_attempted": 60
+        },
+        "available": {
+          "akce": 4487387,
+          "stones": [
+            1344,
+            423,
+            128
+          ],
+          "charms": 1
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 65,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 5,
+          "nobet": 33,
+          "drops": 13
+        },
+        "spend": {
+          "ember": 73,
+          "stones": 1017,
+          "akce": 3696000,
+          "charms": 10,
+          "level_loss": 34,
+          "attempts": 630
+        },
+        "balance": 99,
+        "personal_collected_exact": 1.4253017578125,
+        "personal_banked_exact": 0.4253017578125,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 41,
+          "10": 113
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 11,
+          "nobet_won": 11,
+          "akin_attempted": 55,
+          "depth_attempted": 337,
+          "arena_attempted": 290
+        },
+        "available": {
+          "akce": 9371504,
+          "stones": [
+            2561,
+            1308,
+            453
+          ],
+          "charms": 9
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 129,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 12,
+          "nobet": 75,
+          "drops": 26
+        },
+        "spend": {
+          "ember": 73,
+          "stones": 1764,
+          "akce": 4652160,
+          "charms": 10,
+          "level_loss": 34,
+          "attempts": 1377
+        },
+        "balance": 287,
+        "personal_collected_exact": 2.968876953125,
+        "personal_banked_exact": 0.968876953125,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 41,
+          "10": 113
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 25,
+          "nobet_won": 25,
+          "akin_attempted": 116,
+          "depth_attempted": 770,
+          "arena_attempted": 660
+        },
+        "available": {
+          "akce": 19839610,
+          "stones": [
+            4677,
+            3190,
+            999
+          ],
+          "charms": 34
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      }
+    },
+    "middle-2": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 18,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 1,
+          "nobet": 9,
+          "drops": 1
+        },
+        "spend": {
+          "ember": 31,
+          "stones": 326,
+          "akce": 1477920,
+          "charms": 7,
+          "level_loss": 14,
+          "attempts": 174
+        },
+        "balance": 14,
+        "personal_collected_exact": 0.4089873046875,
+        "personal_banked_exact": 0.4089873046875,
+        "upgrade_first_days": {
+          "7": 34,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 7,
+        "features": {
+          "nobet_attempted": 3,
+          "nobet_won": 3,
+          "akin_attempted": 17,
+          "depth_attempted": 106,
+          "arena_attempted": 70
+        },
+        "available": {
+          "akce": 4198053,
+          "stones": [
+            898,
+            374,
+            127
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 60,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 5,
+          "nobet": 33,
+          "drops": 6
+        },
+        "spend": {
+          "ember": 114,
+          "stones": 1187,
+          "akce": 5512000,
+          "charms": 19,
+          "level_loss": 61,
+          "attempts": 666
+        },
+        "balance": 46,
+        "personal_collected_exact": 1.350490234375,
+        "personal_banked_exact": 0.350490234375,
+        "upgrade_first_days": {
+          "7": 34,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 7,
+        "features": {
+          "nobet_attempted": 11,
+          "nobet_won": 11,
+          "akin_attempted": 56,
+          "depth_attempted": 368,
+          "arena_attempted": 300
+        },
+        "available": {
+          "akce": 7549857,
+          "stones": [
+            1923,
+            1023,
+            459
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 124,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 12,
+          "nobet": 75,
+          "drops": 17
+        },
+        "spend": {
+          "ember": 129,
+          "stones": 2024,
+          "akce": 7099200,
+          "charms": 23,
+          "level_loss": 66,
+          "attempts": 1420
+        },
+        "balance": 217,
+        "personal_collected_exact": 2.8932744140625,
+        "personal_banked_exact": 0.8932744140625,
+        "upgrade_first_days": {
+          "7": 34,
+          "8": 36,
+          "9": 41,
+          "10": 198
+        },
+        "first_spendable_day": 7,
+        "features": {
+          "nobet_attempted": 25,
+          "nobet_won": 25,
+          "akin_attempted": 117,
+          "depth_attempted": 795,
+          "arena_attempted": 670
+        },
+        "available": {
+          "akce": 17960108,
+          "stones": [
+            3636,
+            2750,
+            1048
+          ],
+          "charms": 21
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      }
+    },
+    "middle-3": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 18,
+          "monthly": 0,
+          "akin": 18,
+          "depth": 1,
+          "nobet": 9,
+          "drops": 5
+        },
+        "spend": {
+          "ember": 36,
+          "stones": 354,
+          "akce": 1586320,
+          "charms": 6,
+          "level_loss": 17,
+          "attempts": 195
+        },
+        "balance": 15,
+        "personal_collected_exact": 0.433201171875,
+        "personal_banked_exact": 0.433201171875,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 3,
+          "nobet_won": 3,
+          "akin_attempted": 18,
+          "depth_attempted": 119,
+          "arena_attempted": 76
+        },
+        "available": {
+          "akce": 6162142,
+          "stones": [
+            1436,
+            447,
+            147
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 60,
+          "monthly": 0,
+          "akin": 57,
+          "depth": 5,
+          "nobet": 33,
+          "drops": 12
+        },
+        "spend": {
+          "ember": 124,
+          "stones": 1246,
+          "akce": 5753680,
+          "charms": 16,
+          "level_loss": 64,
+          "attempts": 687
+        },
+        "balance": 44,
+        "personal_collected_exact": 1.35729296875,
+        "personal_banked_exact": 0.35729296875,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 11,
+          "nobet_won": 11,
+          "akin_attempted": 57,
+          "depth_attempted": 376,
+          "arena_attempted": 306
+        },
+        "available": {
+          "akce": 11286510,
+          "stones": [
+            2982,
+            1165,
+            469
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 3,
+          "raid_mail": 129,
+          "monthly": 0,
+          "akin": 118,
+          "depth": 12,
+          "nobet": 75,
+          "drops": 29
+        },
+        "spend": {
+          "ember": 164,
+          "stones": 2247,
+          "akce": 8441120,
+          "charms": 25,
+          "level_loss": 82,
+          "attempts": 1448
+        },
+        "balance": 202,
+        "personal_collected_exact": 3.0037626953125,
+        "personal_banked_exact": 0.0037626953125,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 36,
+          "9": 41,
+          "10": 227
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 25,
+          "nobet_won": 25,
+          "akin_attempted": 118,
+          "depth_attempted": 801,
+          "arena_attempted": 676
+        },
+        "available": {
+          "akce": 24224896,
+          "stones": [
+            5634,
+            2814,
+            1056
+          ],
+          "charms": 15
+        },
+        "source_policy": {
+          "population": 60,
+          "attendees": 6
+        }
+      }
+    },
+    "high-0": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 63,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 1,
+          "nobet": 6,
+          "drops": 2
+        },
+        "spend": {
+          "ember": 26,
+          "stones": 273,
+          "akce": 1201440,
+          "charms": 5,
+          "level_loss": 11,
+          "attempts": 143
+        },
+        "balance": 62,
+        "personal_collected_exact": 0.3937646484375,
+        "personal_banked_exact": 0.3937646484375,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 41,
+          "9": 43
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 2,
+          "nobet_won": 2,
+          "akin_attempted": 16,
+          "depth_attempted": 70,
+          "arena_attempted": 54
+        },
+        "available": {
+          "akce": 3861136,
+          "stones": [
+            1093,
+            380,
+            128
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 175,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 5,
+          "nobet": 30,
+          "drops": 7
+        },
+        "spend": {
+          "ember": 119,
+          "stones": 1163,
+          "akce": 5385040,
+          "charms": 18,
+          "level_loss": 59,
+          "attempts": 635
+        },
+        "balance": 154,
+        "personal_collected_exact": 1.3357587890625,
+        "personal_banked_exact": 0.3357587890625,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 41,
+          "9": 43
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 10,
+          "nobet_won": 10,
+          "akin_attempted": 55,
+          "depth_attempted": 331,
+          "arena_attempted": 284
+        },
+        "available": {
+          "akce": 5699888,
+          "stones": [
+            2122,
+            997,
+            457
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 364,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 11,
+          "nobet": 72,
+          "drops": 16
+        },
+        "spend": {
+          "ember": 134,
+          "stones": 2000,
+          "akce": 6972240,
+          "charms": 22,
+          "level_loss": 64,
+          "attempts": 1389
+        },
+        "balance": 447,
+        "personal_collected_exact": 2.920794921875,
+        "personal_banked_exact": 0.920794921875,
+        "upgrade_first_days": {
+          "7": 40,
+          "8": 41,
+          "9": 43,
+          "10": 198
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 24,
+          "nobet_won": 24,
+          "akin_attempted": 116,
+          "depth_attempted": 762,
+          "arena_attempted": 654
+        },
+        "available": {
+          "akce": 13889147,
+          "stones": [
+            3831,
+            2721,
+            1024
+          ],
+          "charms": 20
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      }
+    },
+    "high-1": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 63,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 1,
+          "nobet": 9,
+          "drops": 5
+        },
+        "spend": {
+          "ember": 28,
+          "stones": 294,
+          "akce": 1304320,
+          "charms": 5,
+          "level_loss": 13,
+          "attempts": 152
+        },
+        "balance": 66,
+        "personal_collected_exact": 0.4313720703125,
+        "personal_banked_exact": 0.4313720703125,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 41
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 3,
+          "nobet_won": 3,
+          "akin_attempted": 16,
+          "depth_attempted": 86,
+          "arena_attempted": 60
+        },
+        "available": {
+          "akce": 4551387,
+          "stones": [
+            1344,
+            423,
+            136
+          ],
+          "charms": 1
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 175,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 5,
+          "nobet": 33,
+          "drops": 13
+        },
+        "spend": {
+          "ember": 73,
+          "stones": 1017,
+          "akce": 3696000,
+          "charms": 10,
+          "level_loss": 34,
+          "attempts": 630
+        },
+        "balance": 209,
+        "personal_collected_exact": 1.4253017578125,
+        "personal_banked_exact": 0.4253017578125,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 41,
+          "10": 113
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 11,
+          "nobet_won": 11,
+          "akin_attempted": 55,
+          "depth_attempted": 337,
+          "arena_attempted": 290
+        },
+        "available": {
+          "akce": 9547504,
+          "stones": [
+            2561,
+            1308,
+            475
+          ],
+          "charms": 9
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 364,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 12,
+          "nobet": 75,
+          "drops": 26
+        },
+        "spend": {
+          "ember": 73,
+          "stones": 1764,
+          "akce": 4652160,
+          "charms": 10,
+          "level_loss": 34,
+          "attempts": 1377
+        },
+        "balance": 522,
+        "personal_collected_exact": 2.968876953125,
+        "personal_banked_exact": 0.968876953125,
+        "upgrade_first_days": {
+          "7": 39,
+          "8": 40,
+          "9": 41,
+          "10": 113
+        },
+        "first_spendable_day": 6,
+        "features": {
+          "nobet_attempted": 25,
+          "nobet_won": 25,
+          "akin_attempted": 116,
+          "depth_attempted": 770,
+          "arena_attempted": 660
+        },
+        "available": {
+          "akce": 20215610,
+          "stones": [
+            4677,
+            3190,
+            1046
+          ],
+          "charms": 34
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      }
+    },
+    "high-2": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 63,
+          "monthly": 0,
+          "akin": 16,
+          "depth": 1,
+          "nobet": 9,
+          "drops": 1
+        },
+        "spend": {
+          "ember": 31,
+          "stones": 326,
+          "akce": 1477920,
+          "charms": 7,
+          "level_loss": 14,
+          "attempts": 174
+        },
+        "balance": 59,
+        "personal_collected_exact": 0.4089873046875,
+        "personal_banked_exact": 0.4089873046875,
+        "upgrade_first_days": {
+          "7": 34,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 7,
+        "features": {
+          "nobet_attempted": 3,
+          "nobet_won": 3,
+          "akin_attempted": 17,
+          "depth_attempted": 106,
+          "arena_attempted": 70
+        },
+        "available": {
+          "akce": 4270053,
+          "stones": [
+            898,
+            374,
+            136
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 175,
+          "monthly": 0,
+          "akin": 55,
+          "depth": 5,
+          "nobet": 33,
+          "drops": 6
+        },
+        "spend": {
+          "ember": 114,
+          "stones": 1187,
+          "akce": 5512000,
+          "charms": 19,
+          "level_loss": 61,
+          "attempts": 666
+        },
+        "balance": 161,
+        "personal_collected_exact": 1.350490234375,
+        "personal_banked_exact": 0.350490234375,
+        "upgrade_first_days": {
+          "7": 34,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 7,
+        "features": {
+          "nobet_attempted": 11,
+          "nobet_won": 11,
+          "akin_attempted": 56,
+          "depth_attempted": 368,
+          "arena_attempted": 300
+        },
+        "available": {
+          "akce": 7733857,
+          "stones": [
+            1923,
+            1023,
+            482
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 2,
+          "raid_mail": 364,
+          "monthly": 0,
+          "akin": 116,
+          "depth": 12,
+          "nobet": 75,
+          "drops": 17
+        },
+        "spend": {
+          "ember": 129,
+          "stones": 2024,
+          "akce": 7099200,
+          "charms": 23,
+          "level_loss": 66,
+          "attempts": 1420
+        },
+        "balance": 457,
+        "personal_collected_exact": 2.8932744140625,
+        "personal_banked_exact": 0.8932744140625,
+        "upgrade_first_days": {
+          "7": 34,
+          "8": 36,
+          "9": 41,
+          "10": 198
+        },
+        "first_spendable_day": 7,
+        "features": {
+          "nobet_attempted": 25,
+          "nobet_won": 25,
+          "akin_attempted": 117,
+          "depth_attempted": 795,
+          "arena_attempted": 670
+        },
+        "available": {
+          "akce": 18344108,
+          "stones": [
+            3636,
+            2750,
+            1096
+          ],
+          "charms": 21
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      }
+    },
+    "high-3": {
+      "65": {
+        "sources": {
+          "personal": 0,
+          "raid_mail": 63,
+          "monthly": 0,
+          "akin": 18,
+          "depth": 1,
+          "nobet": 9,
+          "drops": 5
+        },
+        "spend": {
+          "ember": 36,
+          "stones": 354,
+          "akce": 1586320,
+          "charms": 6,
+          "level_loss": 17,
+          "attempts": 195
+        },
+        "balance": 60,
+        "personal_collected_exact": 0.433201171875,
+        "personal_banked_exact": 0.433201171875,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 3,
+          "nobet_won": 3,
+          "akin_attempted": 18,
+          "depth_attempted": 119,
+          "arena_attempted": 76
+        },
+        "available": {
+          "akce": 6234142,
+          "stones": [
+            1436,
+            447,
+            156
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "180": {
+        "sources": {
+          "personal": 1,
+          "raid_mail": 175,
+          "monthly": 0,
+          "akin": 57,
+          "depth": 5,
+          "nobet": 33,
+          "drops": 12
+        },
+        "spend": {
+          "ember": 124,
+          "stones": 1246,
+          "akce": 5753680,
+          "charms": 16,
+          "level_loss": 64,
+          "attempts": 687
+        },
+        "balance": 159,
+        "personal_collected_exact": 1.35729296875,
+        "personal_banked_exact": 0.35729296875,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 36,
+          "9": 41
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 11,
+          "nobet_won": 11,
+          "akin_attempted": 57,
+          "depth_attempted": 376,
+          "arena_attempted": 306
+        },
+        "available": {
+          "akce": 11470510,
+          "stones": [
+            2982,
+            1165,
+            492
+          ],
+          "charms": 0
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      },
+      "365": {
+        "sources": {
+          "personal": 3,
+          "raid_mail": 364,
+          "monthly": 0,
+          "akin": 118,
+          "depth": 12,
+          "nobet": 75,
+          "drops": 29
+        },
+        "spend": {
+          "ember": 164,
+          "stones": 2247,
+          "akce": 8441120,
+          "charms": 25,
+          "level_loss": 82,
+          "attempts": 1448
+        },
+        "balance": 437,
+        "personal_collected_exact": 3.0037626953125,
+        "personal_banked_exact": 0.0037626953125,
+        "upgrade_first_days": {
+          "7": 30,
+          "8": 36,
+          "9": 41,
+          "10": 227
+        },
+        "first_spendable_day": 2,
+        "features": {
+          "nobet_attempted": 25,
+          "nobet_won": 25,
+          "akin_attempted": 118,
+          "depth_attempted": 801,
+          "arena_attempted": 676
+        },
+        "available": {
+          "akce": 24600896,
+          "stones": [
+            5634,
+            2814,
+            1103
+          ],
+          "charms": 15
+        },
+        "source_policy": {
+          "population": 80,
+          "attendees": 64
+        }
+      }
+    }
+  },
+  "zero_received": {
+    "low/normal/65": {
+      "zero": 0,
+      "observed": 1
+    },
+    "low/premium/65": {
+      "zero": 0,
+      "observed": 3
+    },
+    "low/normal/180": {
+      "zero": 0,
+      "observed": 1
+    },
+    "low/premium/180": {
+      "zero": 0,
+      "observed": 3
+    },
+    "low/normal/365": {
+      "zero": 0,
+      "observed": 1
+    },
+    "low/premium/365": {
+      "zero": 0,
+      "observed": 3
+    },
+    "middle/normal/65": {
+      "zero": 0,
+      "observed": 1
+    },
+    "middle/premium/65": {
+      "zero": 0,
+      "observed": 3
+    },
+    "middle/normal/180": {
+      "zero": 0,
+      "observed": 1
+    },
+    "middle/premium/180": {
+      "zero": 0,
+      "observed": 3
+    },
+    "middle/normal/365": {
+      "zero": 0,
+      "observed": 1
+    },
+    "middle/premium/365": {
+      "zero": 0,
+      "observed": 3
+    },
+    "high/normal/65": {
+      "zero": 0,
+      "observed": 1
+    },
+    "high/premium/65": {
+      "zero": 0,
+      "observed": 3
+    },
+    "high/normal/180": {
+      "zero": 0,
+      "observed": 1
+    },
+    "high/premium/180": {
+      "zero": 0,
+      "observed": 3
+    },
+    "high/normal/365": {
+      "zero": 0,
+      "observed": 1
+    },
+    "high/premium/365": {
+      "zero": 0,
+      "observed": 3
+    }
+  },
+  "normal_route": {
+    "observed": 16,
+    "received_one_any": 16,
+    "received_one_from_akin_alone": 16,
+    "received_one_from_akin_before_any_ember_spend": 16,
+    "held_one_at_day_65": 11,
+    "gate": true,
+    "rows": [
+      {
+        "seed": 1431000001,
+        "faction": "sancak",
+        "first_any": [
+          12,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1797022800000,
+            "stage": "3-20",
+            "level": 44
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 12,
+        "drop_embers": 1,
+        "balance": 5,
+        "spendable_received": 13
+      },
+      {
+        "seed": 1433000001,
+        "faction": "ocak",
+        "first_any": [
+          1,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796072400000,
+            "stage": "1-1",
+            "level": 20
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 1,
+        "balance": 0,
+        "spendable_received": 17
+      },
+      {
+        "seed": 1435000001,
+        "faction": "sancak",
+        "first_any": [
+          8,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796677200000,
+            "stage": "2-3",
+            "level": 39
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 3,
+        "balance": 0,
+        "spendable_received": 19
+      },
+      {
+        "seed": 1437000001,
+        "faction": "ocak",
+        "first_any": [
+          1,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796072400000,
+            "stage": "1-1",
+            "level": 18
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 3,
+        "balance": 2,
+        "spendable_received": 19
+      },
+      {
+        "seed": 1439000001,
+        "faction": "sancak",
+        "first_any": [
+          18,
+          {
+            "source": "akin",
+            "count": 1,
+            "at": 1797613200000,
+            "level": 50
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 50,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 4,
+        "balance": 0,
+        "spendable_received": 20
+      },
+      {
+        "seed": 1441000001,
+        "faction": "ocak",
+        "first_any": [
+          2,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796158800000,
+            "stage": "1-20",
+            "level": 22
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 2,
+        "balance": 5,
+        "spendable_received": 18
+      },
+      {
+        "seed": 1443000001,
+        "faction": "sancak",
+        "first_any": [
+          15,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1797282000000,
+            "stage": "4-2",
+            "level": 47
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 5,
+        "balance": 4,
+        "spendable_received": 21
+      },
+      {
+        "seed": 1445000001,
+        "faction": "ocak",
+        "first_any": [
+          1,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796072400000,
+            "stage": "1-5",
+            "level": 6
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797354000000,
+          "level": 50,
+          "score": 560,
+          "day": 15,
+          "prior_ember_spend": 0
+        },
+        "attempts": 17,
+        "akin_embers": 16,
+        "drop_embers": 3,
+        "balance": 4,
+        "spendable_received": 19
+      },
+      {
+        "seed": 1447000001,
+        "faction": "sancak",
+        "first_any": [
+          14,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1797195600000,
+            "stage": "3-15",
+            "level": 46
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 1,
+        "balance": 6,
+        "spendable_received": 17
+      },
+      {
+        "seed": 1449000001,
+        "faction": "ocak",
+        "first_any": [
+          9,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796763600000,
+            "stage": "3-5",
+            "level": 39
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 4,
+        "balance": 5,
+        "spendable_received": 20
+      },
+      {
+        "seed": 1451000001,
+        "faction": "sancak",
+        "first_any": [
+          18,
+          {
+            "source": "akin",
+            "count": 1,
+            "at": 1797613200000,
+            "level": 51
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 0,
+        "balance": 0,
+        "spendable_received": 16
+      },
+      {
+        "seed": 1453000001,
+        "faction": "ocak",
+        "first_any": [
+          1,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796072400000,
+            "stage": "1-1",
+            "level": 15
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 6,
+        "balance": 2,
+        "spendable_received": 22
+      },
+      {
+        "seed": 1455000001,
+        "faction": "sancak",
+        "first_any": [
+          1,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796072400000,
+            "stage": "1-1",
+            "level": 18
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 3,
+        "balance": 0,
+        "spendable_received": 19
+      },
+      {
+        "seed": 1457000001,
+        "faction": "ocak",
+        "first_any": [
+          2,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796158800000,
+            "stage": "2-2",
+            "level": 25
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 14,
+        "balance": 9,
+        "spendable_received": 30
+      },
+      {
+        "seed": 1459000001,
+        "faction": "sancak",
+        "first_any": [
+          2,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796158800000,
+            "stage": "1-1",
+            "level": 22
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 12,
+        "balance": 6,
+        "spendable_received": 28
+      },
+      {
+        "seed": 1461000001,
+        "faction": "ocak",
+        "first_any": [
+          3,
+          {
+            "source": "drops",
+            "count": 1,
+            "at": 1796245200000,
+            "stage": "2-10",
+            "level": 28
+          }
+        ],
+        "first_akin": {
+          "source": "akin_attempt",
+          "at": 1797613200000,
+          "level": 51,
+          "score": 560,
+          "day": 18,
+          "prior_ember_spend": 0
+        },
+        "attempts": 16,
+        "akin_embers": 16,
+        "drop_embers": 2,
+        "balance": 4,
+        "spendable_received": 18
+      }
+    ]
+  },
+  "complete": true,
+  "gate3": true
+}

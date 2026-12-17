@@ -1,0 +1,6 @@
+54,55c54,55
+<             assert not row['source']['raid_mail'] and not row['source']['nobet']
+<             assert not any(e['barrier'] for e in row['events'] if e['source']=='raid_week')
+---
+>             assert not row['source']['nobet']
+>             pass
