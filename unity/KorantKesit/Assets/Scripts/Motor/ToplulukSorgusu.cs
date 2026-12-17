@@ -166,6 +166,7 @@ namespace Korant.Motor
             }
             string tur=k switch {
                 "ozel"=>"chat.convs","siralama"=>"rank.top",
+                "diyarHarita" or "diyarDurum" or "diyarNufus"=>"realm.map",
                 "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
                 "baskin" or "baskinSira" or "baskinOdul"=>"baskin.view",
                 "akin" or "akinSira"=>"akin.view",

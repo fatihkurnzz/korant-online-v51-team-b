@@ -17,6 +17,8 @@ import { MQ,mqState,mqProg } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle } from './destan.js';
 import { ACH,achHeld,achTitle } from './meta.js';
 import { FRAMES,frameOf } from './rankper.js';
+import { TERR, zoneBonusText, zoneWinner } from './realm.js';
+import { NUFUS, blessed } from './nufus.js';
 function portreBilgisi(p,now){
   const secim=p.avatar, id=typeof secim==='string'?secim.slice(2):'';
   const yaratik=secim==='m:'+id && Object.hasOwn(MOBS,id) && Object.hasOwn(p.codex||{},id) && p.codex[id];
@@ -26,6 +28,57 @@ function portreBilgisi(p,now){
     kaplama:kaplama && Object.hasOwn(FRAMES,kaplama)?kaplama:'',sezon,sezonSon:sezon?seasonEndAt(now):0,
     kademe:premTier(p,now),uyelikSon:p.premium?.until||0};
 }
+
+const seferKademesi=(p,t)=>validTier(t) && CALC.tierOpen(p,t)?t:0;
+const diyarHalki=f=>FACTIONS[f]?.name || 'Sahipsiz';
+function diyarHaritasi(p,key,now,data,row,link) {
+  const m=data.harita?JSON.parse(data.harita):data;
+  if(!m.zones || !m.endsAt) return {baslik:'Harita yüklenemedi',yenile:0};
+  const sayfa={yenile:m.endsAt,sayac:'Hafta bitimi'};
+  if(key==='diyarNufus') {
+    const n=m.nufus;
+    row('Denge ölçütü · '+(n.by==='act'?'Etkin oyuncular':'Kayıtlı oyuncular'));
+    for(const f of ['sancak','ocak']) row(diyarHalki(f)+' · '+n.reg[f]+' kayıtlı · '+n.act[f]+' etkin');
+    row(n.minor?'Bereket · '+diyarHalki(n.minor):'Halklar dengede · Bereket yok');
+    row('Bereket · Deneyim +%'+NUFUS.xp+' · Akçe +%'+NUFUS.akce);
+    row(blessed(p)?'Karakterinde Bereket etkin.':'Karakterinde Bereket etkin değil.');
+    row('Yeni kayıt · '+(n.closed?diyarHalki(n.closed)+' dolu':'İki halk da açık'));
+    row('Etkin oyuncu sayısı '+NUFUS.minTotal+' olunca denge etkin nüfusa göre hesaplanır.');
+    const guncel=(p.nufus?.at||0)+NUFUS.refreshMs;
+    if(guncel>now && guncel<m.endsAt) { sayfa.yenile=guncel; sayfa.sayac='Güncelleme'; }
+    return {...sayfa,baslik:'Nüfus ve Bereket'};
+  }
+  if(key==='diyarDurum') {
+    row('Bu hafta '+m.mine.wins+' zafer · '+(m.mine.active?'Etkin oyuncusun':TERR.activeWins+' zaferde etkin olursun'));
+    row('Etkin savaşçı · Elentha '+m.act.sancak+' · Kragmir '+m.act.ocak);
+    link('Nüfus ve Bereket','diyarNufus');
+    for(const z of m.zones) {
+      const s=z.score, lider=zoneWinner(s.ocak,s.sancak,z.owner);
+      row(z.name+' · '+diyarHalki(z.owner)+'\n'+zoneBonusText(z.id)+(z.owner===p.faction?' · Sende etkin':''));
+      row('Elentha '+s.sancak+' · Kragmir '+s.ocak+'\n'+
+        (s.sancak===s.ocak?'Eşitlik · Hâkimiyet değişmez':'Önde · '+diyarHalki(lider)));
+      if(z.last) row('Geçen hafta · Elentha '+z.last.sancak+' · Kragmir '+z.last.ocak);
+    }
+    row('Yaratık '+TERR.pts.mob+' · Kapı '+TERR.pts.gate+' · Boss '+TERR.pts.boss+' zafer puanı');
+    row('Bölge puanı = 1000 × zafer puanı / etkin savaşçı sayısı (en az '+TERR.minPop+').');
+    row('Hafta bittiğinde yüksek puanlı halk bölgeyi alır. Eşitlikte sahip değişmez.');
+    return {...sayfa,baslik:'Bölge hâkimiyeti'};
+  }
+  const tier=seferKademesi(p,data.kademe), bolgeler=[];
+  for(const z of ZONES) {
+    const kayit=m.zones.find(a=>a.id===z.id);
+    if(!kayit) continue;
+    const acik=z.open && CALC.stageOpen(p,stageId(z.id,1),tier);
+    const ad=z.name,sahip=kayit.owner||'',durum=diyarHalki(sahip),bonus=zoneBonusText(z.id);
+    const hedef=acik?'asama:'+tier+':'+z.id:'';
+    bolgeler.push({id:z.id,ad,sahip,durum,bonus,hedef});
+    row(ad+' · '+durum+'\n'+bonus,acik?'Gir':'Kilitli',null,hedef);
+  }
+  link('Bölge hâkimiyeti','diyarDurum');
+  link('Nüfus ve Bereket','diyarNufus');
+  return {...sayfa,baslik:'Diyar Haritası · '+STAGE_TIERS[tier].name,bolgeler};
+}
+
 function diyar(p,key,now,row,link,al,data) {
   const [k,a,b]=key.split(':'), tier=Number(a), z=Number(b);
   const savas=(ad,mode,level,arg={})=>{
@@ -37,7 +90,7 @@ function diyar(p,key,now,row,link,al,data) {
       link('Sefer','sefer');link('Keşif','kesif');link('Zindanlar','zindan');link('Meydan','arena');
       return 'Yolculuk';
     case 'sefer': {
-      const secili=validTier(data.kademe) && CALC.tierOpen(p,data.kademe)?data.kademe:0;
+      const secili=seferKademesi(p,data.kademe);
       for(const t of STAGE_TIERS) {
         if(CALC.tierOpen(p,t.id)) {
           const yildiz=starsOf(p,t.id);
@@ -54,6 +107,7 @@ function diyar(p,key,now,row,link,al,data) {
           row(t.name+' · '+(bitmis?'Sv. '+t.lvl+' gerekli':onceki.name+' zorluğunu tamamla'),'Kilitli');
         }
       }
+      link('Diyar Haritası · '+STAGE_TIERS[secili].name,'diyarHarita');
       return 'Sefer · '+STAGE_TIERS[secili].name;
     }
     case 'bolge':

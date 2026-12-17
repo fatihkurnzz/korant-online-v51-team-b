@@ -170,12 +170,19 @@ Kral Edran veya Kral Volgar Demirdiş ile konuşurken **Otağ ve Hazine** düğm
 
 `dotnet run --project unity/tools/MotorTest -c Release -- --otag` iki halk için geçici karakterler ve başlangıç hazinesi hazırlar. Seviye, yaş ve bakiyeler test verisidir. Adaylık, oy, tahta geçiş, depozito iadesi, ferman ve ödeme ortak motor işlemleridir. Sonucun öngörülebilmesi için seçimde yapay oyuncular kapalıdır. Yapay alıcı önizlemesi ayrı bir kayıt kopyasında sınanır. Alıcı postası diske yazılıp yeniden açılır ve aynı ödeme tekrar denenir. Bu kontrol Android kurulumu veya gerçek oyuncu kaydıyla yapılmamıştır.
 
+### I22 · Diyar Haritası
+
+Sefer ve Otağ üzerinden Vahran haritası açılır. Dört işaret ve yanlarındaki satırlar aynı aşama kilidini, karakterin açık zorluğunu ve bölge hedefini kullanır. Dar alanda metin listesine dönülür. Hâkimiyet ekranında bu haftanın puanları, geçen haftanın sonucu ve etkin bonuslar görünür. Nüfus ekranı halkların güncel dengesiyle karakterin son Bereket durumunu ayrı gösterir.
+
+`--diyar` iki halkın geçici kayıtlarıyla üç kademeyi, eski kademe hakkını, yeniden yüklemeyi, hafta sınırını, beraberliği, yedi yatay alanı ve dar listeye geçiş ölçütünü sınar. Yıldızlar, bekleyen puanlar ve dengesiz nüfus örneği test verisidir. Gerçek galibiyet, Unity çizimi ve cihaz dokunuşu henüz doğrulanmadı.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `diyarMap` | Sefer veya Otağ → Diyar Haritası → Bölge, Hâkimiyet, Nüfus ve Bereket | Cihazda işaret, geri dönüş, dar alan ve hafta değişimi |
 | `rRun`, `rVote`, `rVoteGo`, `rDecree` | Otağ → Haftalık seçim ve ferman | Cihazda metin, oy onayı ve hafta geçişi |
 | `rGrant`, `rGrantGo` | Irk Hazinesi veya oyuncu kartı → Ulufe ver → Posta | Cihazda tutar, geri tuşu ve teslim |
 | `marketSell`, `marketBuy` | Pazar ve İskele → İlanlarım veya Oyuncu ilanları | Cihazda fiyat, onay ve posta dönüşü |

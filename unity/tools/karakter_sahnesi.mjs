@@ -209,6 +209,12 @@ for(const [i,f] of ['01-kor.png','02-ay.png','03-can.png','04-sur.png','05-yildi
   const k='img/muhur/'+f; dosyalar.set(k,oku(k)); yaz(i===7?'mahzen':'tas'+i,k);
 }
 yaz('pazar','kit:map_yemin_pazari');
+// KOR-SAH-049. Dört dokunma merkezinin dayandığı kaynak boyutu değişirse ayrıca denetle.
+const harita='sahneler/diyar_haritasi.webp';
+dosyalar.set(harita,oku(harita));
+yaz('diyar_haritasi',harita);
+const haritaKaydi=liste.at(-1);
+if(haritaKaydi.en!==2336 || haritaKaydi.boy!==1752) throw Error('Vahran haritasının işaret konumlarını denetle.');
 yaz('yashka','vahran:yashka');
 yaz('izci','vahran:izci');
 yaz('diyalog','kit:diyalog_paneli_v10_9slice');

@@ -22,7 +22,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public int vurusMs; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public DiyarBolgesi[] bolgeler; public int vurusMs; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -147,6 +147,7 @@ namespace Korant.Sahne
             vazgec=Tus(p,"Vazgeç",.05f,.28f,.28f,Canta.GezintiBoy,DefterGeri);
             EsyaOnayKur(p);
             Ekler(p);
+            DiyarHaritasiKur();
             defter.SetActive(false);
         }
         void KapatDefter()
@@ -173,6 +174,8 @@ namespace Korant.Sahne
             bekleyen.Vazgec();
             bool kutlama=defter.activeSelf && bolum=="kutlama";
             defter.SetActive(false);
+            diyarPano.gameObject.SetActive(false);
+            zemin.gameObject.SetActive(true);
             if(kutlama && savasYolu.activeInHierarchy) savasYolu.GetComponent<Button>().Select();
         }
         void DefterGeri()
@@ -218,7 +221,13 @@ namespace Korant.Sahne
                 if(!veri.Tamam)
                 {
                     string hata=veri.Mesaj??"Bu işlem şu anda kullanılamıyor.";
-                    if(defter.activeSelf) { Doldur(); bildirim.text=hata; } else durum.text=hata;
+                    if(defter.activeSelf)
+                    {
+                        Doldur();
+                        if(diyarPano.gameObject.activeSelf) diyarBaslik.text=hata;
+                        else bildirim.text=hata;
+                    }
+                    else durum.text=hata;
                     return false;
                 }
                 kayitDurumu=veri.DurumJson;
@@ -232,8 +241,8 @@ namespace Korant.Sahne
             }
             if(k=="canli")
                 ek=PlayerPrefs.GetInt(YerelSavas.UzunSureAnahtari,0)==1?"{\"uzun\":true}":"{}";
-            if(k=="sefer")
-                ek="{\"kademe\":"+PlayerPrefs.GetInt(ZorlukAnahtari(),0).ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
+            if(k=="sefer" || k=="diyarHarita")
+                ek=JsonUtility.ToJson(new DiyarSorgu{kademe=PlayerPrefs.GetInt(ZorlukAnahtari(),0),harita=k=="diyarHarita"?ek:null});
             if(k=="klan")
             {
                 klanArama.Liste=ek;
@@ -281,6 +290,7 @@ namespace Korant.Sahne
             long sn=DonemSaati.Saniye(bitis>0?bitis:icerik.yenile,an);
             if(sn==gosterilenSaniye) return;
             gosterilenSaniye=sn;
+            if(bolum=="diyarHarita") diyarSure.text="Hafta bitimi · "+DonemSaati.Kalan(sn);
             if(bolum=="sandik") SandikSuresi(an);
             konu.text=donemBasligi+" · "+(bitis>0?"Kalan":icerik.sayac)+" "+DonemSaati.Kalan(sn);
         }
@@ -315,6 +325,8 @@ namespace Korant.Sahne
         }
         void Doldur()
         {
+            diyarPano.gameObject.SetActive(false);
+            zemin.gameObject.SetActive(true);
             armaAlan.SetActive(false);
             if(bolum!="k_arma") arma=null;
             AyrintiKapat();
@@ -359,6 +371,7 @@ namespace Korant.Sahne
             }
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
+            if(DiyarHaritasiGoster()) { zemin.gameObject.SetActive(false); return; }
             if(bolum=="k_arma" && icerik.arma!=null) { ArmaGoster(); return; }
             if(icerik.avci?.izler?.Length==6) { AvciGoster(icerik.avci); return; }
             if(icerik.vs!=null && !string.IsNullOrEmpty(icerik.vs.kimlik))

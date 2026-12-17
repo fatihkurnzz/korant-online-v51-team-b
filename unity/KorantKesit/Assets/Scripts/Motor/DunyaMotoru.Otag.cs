@@ -118,6 +118,7 @@ function otagMenusu(p,k,now,v,row,link) {
     link(KINGDOM.treasury+' · '+t.gold+' Akçe','hazine');
     if(v.isRuler) link('Ulufe dağıt · '+t.left+' Akçe kaldı','ulufe');
     link('Haftalık seçim · '+v.election.total+' oy','otagSecim');
+    link('Diyar Haritası','diyarHarita');
     link('Ödemeleri al · Posta','posta');
     if(v.isRuler) {
       const d=v.decree, engel=!d.left?'Hak bitti':now<d.nextAt?'Bekle':'';

@@ -382,7 +382,10 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key==='otag'||key==='otagSecim'||key==='hazine'||key==='ulufe'||key.startsWith('ulufe:')) {
+      if(key==='diyarHarita'||key==='diyarDurum'||key==='diyarNufus') {
+        etkinlik=diyarHaritasi(p,key,now,data,row,link);
+        baslik=etkinlik.baslik;
+      } else if(key==='otag'||key==='otagSecim'||key==='hazine'||key==='ulufe'||key.startsWith('ulufe:')) {
         etkinlik=otagMenusu(p,key,now,data,row,link);
         baslik=etkinlik.baslik;
       } else if(key==='k_tesis' && data.clan) {
@@ -433,7 +436,7 @@ function panel(p,key,now,data) {
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;
-  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

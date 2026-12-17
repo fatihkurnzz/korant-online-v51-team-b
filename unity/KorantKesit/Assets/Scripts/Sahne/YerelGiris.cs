@@ -158,7 +158,7 @@ namespace Korant.Sahne
                 alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
                 DefterBoyutu();
                 // Açık onaya, yazı taslağına veya ayrıntıya dokunma. Listeye dönünce yeniden ölçülür.
-                if(defter && defter.activeSelf && icerik!=null && listeAdedi!=DefterDuzeni.Adet(guvenli.height) &&
+                if(defter && defter.activeSelf && icerik!=null && (bolum=="diyarHarita" || listeAdedi!=DefterDuzeni.Adet(guvenli.height)) &&
                     !bekleyen.Bekliyor && !onay.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
                     atis==null && ayrinti==null && !cantaAlan.activeSelf && !portreAlani.activeSelf && !vsAlan.activeSelf)
                 {

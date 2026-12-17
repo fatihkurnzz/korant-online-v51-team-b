@@ -150,6 +150,7 @@ namespace Korant.SahneEditor
             giris.edran = sozler.edran;
             giris.volgar = sozler.volgar;
             giris.pazar = Resim("pazar");
+            giris.diyarHaritasi = Resim("diyar_haritasi");
             giris.yashka = Resim("yashka");
             giris.izci = Resim("izci");
             giris.panel = Resim("diyalog");
@@ -190,7 +191,13 @@ namespace Korant.SahneEditor
                 t.SetTextureSettings(ayar);
             }
             else t.textureType = TextureImporterType.Default;
-            t.mipmapEnabled = false;
+            bool harita=assetPath.EndsWith("/diyar_haritasi.png",StringComparison.Ordinal);
+            if(harita)
+            {
+                t.npotScale=TextureImporterNPOTScale.None;
+                t.filterMode=FilterMode.Trilinear;
+            }
+            t.mipmapEnabled = harita;
             t.isReadable = false;
             t.wrapMode = TextureWrapMode.Clamp;
             t.alphaIsTransparency = true;
@@ -199,7 +206,7 @@ namespace Korant.SahneEditor
             var a = t.GetPlatformTextureSettings("Android");
             a.overridden = true;
             a.maxTextureSize = 4096;
-            a.format = assetPath.EndsWith("_kur.png") || assetPath.EndsWith("_secim.png")
+            a.format = harita || assetPath.EndsWith("_kur.png") || assetPath.EndsWith("_secim.png")
                 ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4;
             t.SetPlatformTextureSettings(a);
         }
