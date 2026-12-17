@@ -59,19 +59,19 @@
  #game #win:is([data-scr=destan],[data-scr=maelis],[data-scr=halvor],[data-scr=dukkan]) .frame>header .x {grid-column:3;z-index:5!important;opacity:1!important}
  #game #win:is([data-scr=destan],[data-scr=maelis],[data-scr=halvor],[data-scr=dukkan]) header button {position:relative!important;inset:auto!important;min-width:44px!important;min-height:44px!important;transform:none!important}
  #game #win.full[data-scr=destan] .frame>header {
-  background:#33261b var(--r-diyalog_paneli_v10_9slice,none) center/126% 218% no-repeat!important
+  background:var(--ko-top)!important
  }
  #game #win.full[data-scr=destan] .frame>header h2 {
-  background:#291e18 var(--r-diyalog_paneli_v10_9slice,none) center/116% 185% no-repeat!important;
+  background:var(--h-u04) center/100% 100% no-repeat!important;
   border:1px solid #997647!important;box-shadow:inset 0 0 0 2px #231712,0 2px 5px #090505a8!important;
   border-radius:5px!important;
   min-height:max(44px,calc(.095 * var(--lh)))!important;padding:.25em 2.3em!important;
-  justify-self:center!important;font-size:1.24em!important
+  justify-self:start!important;font-size:1.24em!important
  }
  #game #win[data-scr=destan] #page>.dsx {
   grid-template-columns:minmax(178px,34%) minmax(0,1fr)!important;gap:var(--epic-gap)!important;padding:var(--epic-gap)!important
  }
- #game #win[data-scr=destan] .dsx-l {padding:var(--epic-gap)!important;background:#251d16 var(--r-diyalog_paneli_v10_9slice,none) center/129% 148% no-repeat!important;border:1px solid #765b37!important}
+ #game #win[data-scr=destan] .dsx-l {padding:var(--epic-gap)!important;background:var(--ko-dialog)!important;border:1px solid #765b37!important}
  #game #win[data-scr=destan] .ds-head {display:grid!important;height:auto!important;gap:2px;text-align:center;margin:0 0 var(--epic-gap)!important}
  #game #win[data-scr=destan] .ds-head :is(b,.mut) {font:inherit!important;color:#f2d092!important}
  #game #win[data-scr=destan] .dsx-list {
@@ -83,12 +83,12 @@
   display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;
   flex:1 0 44px!important;min-height:44px!important;gap:.36em!important;padding:.2em .5em!important;
   margin:0!important;border:1px solid #74614b!important;border-radius:4px!important;
-  background:#262324 var(--r-liste_satiri_v10_9slice,none) center/100% 110% no-repeat!important;
+  background:var(--h-u13) center/100% 100% no-repeat!important;
   color:#f8e9cb!important;font:inherit!important;text-shadow:0 1px 2px black!important
  }
  #game #win[data-scr=destan] .dsx-it.on {
-  border-color:#ffe29d!important;background:linear-gradient(95deg,#4a291bb5,#341b0e61),#7e5525 var(--r-buton_kusan_altin_v9_9slice,none) center/108% 116% no-repeat!important;
-  box-shadow:inset 0 0 0 2px #39200c,inset 0 0 12px #ebae53aa!important
+  border-color:var(--ko-light)!important;background:var(--h-u14) center/100% 100% no-repeat!important;
+  box-shadow:inset 3px 0 var(--ko-metal),inset 0 0 10px #060a1366!important
  }
  #game #win[data-scr=destan] .dsx-it :is(b,i,em) {
   width:auto!important;min-width:0!important;height:auto!important;font:inherit!important;white-space:normal!important;
@@ -100,7 +100,7 @@
  #game #win[data-scr=destan] .dsx-r {
   display:grid!important;grid-template-rows:minmax(90px,1fr) auto!important;overflow:auto!important;
   gap:var(--epic-gap)!important;padding:var(--epic-gap)!important;scrollbar-width:thin;touch-action:pan-y;
-  border:1px solid #715736!important;background:#101014 var(--r-tooltip_cerceve_v10_9slice,none) center/144% 166% no-repeat!important
+  border:1px solid #715736!important;background:var(--ko-dialog)!important
  }
  #game #win[data-scr=destan] .dsx-art {
   margin:0!important;border:1px solid var(--epic-metal)!important;min-height:90px!important;
@@ -147,7 +147,7 @@
  #game #win[data-scr=destan] .dsx-play {font:500 1em/1.3 "K11 Sans",Arial,sans-serif!important;color:#f4dfba!important}
  #game #win[data-scr=destan] .dsx-odul {
   padding:.25em .55em!important;border:1px solid #7c5e39!important;border-radius:5px;
-  background:#37291c var(--r-diyalog_paneli_v10_9slice,none) center/104% 135% no-repeat!important;justify-content:center!important;gap:.55em!important
+  background:var(--h-u15) center/100% 100% no-repeat!important;justify-content:center!important;gap:.55em!important
  }
  #game #win[data-scr=destan] .dsx-odul>b,#game #win[data-scr=destan] .dsx-info .chip {font:inherit!important;letter-spacing:0!important;text-align:center!important}
  #game #win[data-scr=destan] .dsx-ft {gap:var(--epic-gap)!important;flex-wrap:wrap!important}
@@ -155,11 +155,11 @@
  #game #win[data-scr=destan] .ds-btns button {
   display:flex!important;align-items:center!important;justify-content:center!important;
   min-height:44px!important;min-width:55px!important;padding:.4em .65em!important;
-  background:#35291e var(--r-buton_ikincil_v9_9slice,none) center/100% 100% no-repeat!important;border:1px solid #b18a4b!important;
+  background:url(../img/ortak/U19-ikincil.png) center/100% 100% no-repeat!important;border:1px solid #b18a4b!important;
   color:#ffecce!important;font:700 1em/1.1 "Source Serif 4",Georgia,serif!important;
   text-transform:uppercase!important;border-radius:4px!important
  }
- #game #win[data-scr=destan] .ds-btns button[data-a=destanPlay] {background:#75190e var(--r-buton_parcala_v9_9slice,none) center/100% 100% no-repeat!important;border-color:#ffd191!important}
+ #game #win[data-scr=destan] .ds-btns button[data-a=destanPlay] {background:url(../img/ortak/U17-ana.png) center/100% 100% no-repeat!important;border-color:#ffd191!important}
  #game #win[data-scr=destan] .dsx-excerpt {display:none}
  @media (min-height:540px) and (min-width:870px), (min-width:540px) and (min-height:870px) {
   #game #win[data-scr=destan] .dsx-excerpt {
@@ -180,4 +180,16 @@
  }
  #game #win[data-scr=destan] .ds-btns button:disabled {opacity:.58}
  #game #win[data-scr=destan] .dsx button:focus-visible {outline:2px solid #fee5a3;outline-offset:-3px}
+}
+
+@layer astra {
+ #game #win[data-scr=destan] .dsx .dsx-it :is(i,em),
+ #game #win[data-scr=destan] .dsx .ds-head .mut {
+  font-family:var(--ko-body)!important;font-variant-numeric:tabular-nums
+ }
+ #game #win[data-scr=destan] .dsx .dsx-it.on b {color:var(--ko-light)!important}
+ #game #win[data-scr=destan] .dsx .dsx-it b {font-family:var(--ko-font)!important}
+ #game #win[data-scr=destan] .ds-btns button[data-a=destanPlay]:active {
+  background-image:url(../img/ortak/U18-ana-basili.png)!important
+ }
 }
