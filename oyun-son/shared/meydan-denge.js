@@ -9,6 +9,7 @@
 // uzmanlığın hasar avantajı. Uygulama simetriktir: ilk → ikinci hasarı × exp(x/2), ikinci → ilk hasarı × exp(-x/2).
 // Seviye iki dövüşçünün seviye ortalamasıdır (yuvarlanır, 12–65 aralığına sıkıştırılır). 12 altı: düzeltme yok.
 // Tablo araçla üretilir (tools/denge/meydan_kalibre.mjs); elle düzenlenmez. Kaynak tohumları kalibrasyon kaydındadır.
+import { MEYDAN_ESKI } from './meydan-denge-eski.js';
 export const DENGE_PATHS = ['sur', 'yaran', 'agu', 'nisanci', 'otaci', 'bozan', 'alaz', 'boran'];
 export const PAIRS = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) PAIRS.push([DENGE_PATHS[i], DENGE_PATHS[j]]);
 const IDX = new Map(PAIRS.map(([a, b], k) => [a + '>' + b, k]));
@@ -142,6 +143,7 @@ export const MEYDAN_UZMAN = { lim: 0.6, xlim: 0.8, S: {
   64: [[-0.082,0.113,-0.204,-0.08,-0.013,0.08,0.118,0.079],[-0.01,0.121,-0.142,-0.034,-0.13,0.088,0.121,-0.002],[15.291,15.354,14.67,14.757,14.644,14.59,14.479,14.479],[15.877,15.74,15.184,15.314,15.138,15.07,15.189,15.189],[[-0.024,-0.017,-0.011,-0.019,0.017,0.0,-0.065,0.041,0.01,0.003,-0.035,0.042,-0.041,0.025,-0.065,-0.011,0.0,-0.087,-0.025,0.002,0.0,0.0,-0.015,0.128,0.071,0.018,0.04,0.031],[-0.017,0.043,0.0,-0.045,0.085,0.0,0.0,0.124,0.028,0.0,-0.185,-0.087,-0.155,-0.047,-0.148,0.01,0.043,0.0,-0.098,0.122,0.043,0.107,-0.015,-0.015,-0.043,0.0,0.0,0.004]]],
   65: [[-0.116,0.079,-0.106,-0.061,-0.007,0.048,0.124,0.077],[-0.016,0.079,-0.012,0.019,-0.332,0.081,0.164,0.052],[15.317,15.378,14.644,14.785,14.616,14.616,14.513,14.513],[15.902,15.764,15.142,15.341,15.094,15.094,15.221,15.221],[[-0.017,-0.043,0.0,-0.094,0.069,0.05,0.0,0.0,0.03,-0.074,-0.01,0.097,-0.03,0.0,-0.02,-0.004,-0.111,0.0,-0.058,0.0,0.025,0.006,0.095,0.033,0.031,0.028,0.039,0.0],[-0.094,0.023,0.035,-0.105,0.142,0.049,0.0,0.028,0.117,-0.035,-0.176,-0.048,-0.128,-0.052,-0.141,0.01,0.009,0.0,-0.117,0.117,0.005,0.143,0.0,0.0,-0.009,0.0,0.0,0.011]]],
 } };
+const MEYDAN_UZMAN_ILK = MEYDAN_UZMAN.S; // eski sürüm tablolarının farkı bu (dosyadaki) tabloya göredir; set* çağrıları etkilemez
 export const setMeydanUzman = t => { MEYDAN_UZMAN.S = t || {}; };
 const PI = new Map(DENGE_PATHS.map((k, i) => [k, i]));
 // v91 katsayı satırı iki biçimde olabilir:
@@ -222,10 +224,11 @@ export const MEYDAN_KURULUM = { K: {
   64: {"s":[[[-1.388,-1.683,-1.995,-1.36,-2.483,-1.596,-1.225,-1.225],[-1.366,-1.644,-1.936,-1.396,-2.375,-1.533,-1.207,-1.207],[0.167,0,0.5,0.5,0.833,0.167,0.5,0.833],[0.167,0,0.5,0.5,0.833,0.167,0.5,0.833],["sword","axe2","dagger","bow","mace","mace","staff","staff"]],[[-1.57,-2.19,-2.03,-1.54,-2.483,-2.483,-1.36,-1.36],[-1.562,-2.128,-1.987,-1.499,-2.375,-2.375,-1.24,-1.24],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]],[[-1.268,-1.383,-0.944,-0.858,-1.596,-1.596,-0.982,-0.982],[-1.294,-1.36,-0.95,-0.896,-1.533,-1.533,-0.977,-0.977],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]]],"d":[[[0,0,0,-0.04,0,0,-0.2,-0.185],[0,0,0,0,0,0,0,0]],[[-0.2,0,0,0,0,0,0,-0.109],[0,0,0,0,-0.2,0,0,0]]],"z":[[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.058,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.026,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.039,0.0,0.0,0.0,0.0,-0.022,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.106,0.0,0.0,0.017,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]]]},
   65: {"s":[[[-1.388,-1.687,-0.919,-1.369,-1.594,-1.594,-1.238,-1.238],[-1.38,-1.662,-0.928,-1.418,-1.556,-1.556,-1.233,-1.233],[0.167,0,0.333,0.5,0.5,0.167,0.5,0.833],[0.167,0,0.333,0.5,0.5,0.167,0.5,0.833],["sword","axe2","dagger","bow","mace","mace","staff","staff"]],[[-1.587,-2.194,-2.032,-1.547,-2.486,-2.486,-1.371,-1.371],[-1.587,-2.146,-2.001,-1.519,-2.403,-2.403,-1.265,-1.265],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],[0.5,0.167,0.5,0.5,0.833,0.667,0.5,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]],[[-1.277,-1.382,-0.94,-0.855,-1.594,-1.594,-0.978,-0.978],[-1.309,-1.374,-0.959,-0.905,-1.556,-1.556,-0.985,-0.985],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],[0.167,0,0.333,0.333,0.5,0.167,0,0.833],["mace2","sword2","jamadar","xbow","mace","mace","staff","staff"]]],"d":[[[0,0,-0.106,-0.051,-0.08,0,-0.2,-0.2],[0,0,-0.093,0,0,0,0,0]],[[-0.2,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]],"z":[[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.056,0.0,0.0,0.0,0.0,0.0,0.066,-0.04,0.0,0.025,-0.03,0.0,-0.04,0.0,0.0,-0.104,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.2,-0.056,0.0,-0.036,0.0,0.0,0.0,0.0,0.0,0.031,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.054,0.0,0.0,-0.016,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.033,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.018,0.0,0.0,0.0,0.0,0.0,0.0,-0.021,0.0,-0.056,0.0,0.0,0.0]],[[0.0,0.0,-0.021,0.0,0.0,0.0,-0.026,-0.021,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.094,0.0,-0.031,-0.081,0.0,-0.016,0.0,0.0,0.0,0.0,-0.139,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0.0,0.0,0.0,0.0,0.0,0.0,-0.056,0.0,0.0,0.0]]]}
 }, wq: 0.35, wc: 0.3, ww: 0, cap: 0.2 };
+const MEYDAN_KURULUM_ILK = MEYDAN_KURULUM.K;
 export function setMeydanKurulum(K) { MEYDAN_KURULUM.K = K; }
-function kurulumFreni(lv, k, t, sig, o, oq) {
-  const R = MEYDAN_KURULUM.K[lv]; if (!R || !sig || !Number.isFinite(sig[0])) return 0;
-  const tc = Math.max(0, Math.min(1, t)), M = MEYDAN_KURULUM;
+function kurulumFreni(lv, k, t, sig, o, oq, MK = MEYDAN_KURULUM) {
+  const R = MK.K[lv]; if (!R || !sig || !Number.isFinite(sig[0])) return 0;
+  const tc = Math.max(0, Math.min(1, t)), M = MK;
   // Ham değer bir imza için hesaplanır; OLAĞAN kurulumun kendi imzasındaki ham değer çıkarılır: olağan kurulum HİÇ frenlenmez
   // (imzası olağana yakın kurulumlara sızıntı olmaz; uzmanlık katsayısı olağan kurulumda kalibre edildiği için bu şarttır).
   const ham = (sq, sw, sc) => { let top = 0, pay = 0;
@@ -281,25 +284,34 @@ function kurulumFreniNorm(R, k, tc, sig, o, M, oq) {
 // Çapalar (olağan, alt, offense) k uzmanlığı için, ekipman ara değeri tc'de: [q, silah, c]
 const capalar = (R, k, tc) => [0, 1, 2].map(p => { const S = R.s[p]; return [S[0][k] + tc * (S[1][k] - S[0][k]), S[4][k], S[2][k] + tc * (S[3][k] - S[2][k])]; });
 // z2 için rakibin kurulum sınıfı: imzanın en yakın çapası (eşitlikte küçük sıra; olağanla aynı çapa → 0). Yalnız norm tablolarında, z2 varsa.
-function kurulumSinifi(lv, o, t, sig) {
-  const R = MEYDAN_KURULUM.K[lv], M = MEYDAN_KURULUM; if (!R || !R.z2 || !M.norm || !sig || !Number.isFinite(sig[0])) return -1;
+function kurulumSinifi(lv, o, t, sig, MK = MEYDAN_KURULUM) {
+  const R = MK.K[lv], M = MK; if (!R || !R.z2 || !M.norm || !sig || !Number.isFinite(sig[0])) return -1;
   const C = capalar(R, o, Math.max(0, Math.min(1, t))); let en = 0, eu = Infinity;
   for (let p = 0; p < 3; p++) { const [q, wt, c] = C[p], d = Math.abs(sig[0] - q) / M.wq + Math.abs((sig[2] || 0) - c) / M.wc + (sig[1] !== wt ? M.ww : 0); if (d < eu - 1e-12) { eu = d; en = p; } }
   return en;
 }
 
-export function duelMultSpec(a, b, lvl, ga, gb, sa, sb) {
+// V7: v91 ve v92'de başlamış düellolar o sürümün son tablosuyla oynar (tablo o sürümler boyunca motor sürümü artmadan değişmişti;
+// kayıt/tekrar birebirliği). v parametresi verilmezse ya da v ≥ 93 ise güncel tablo. Eski tablolar farktan bir kez kurulur.
+const ESKI_ONBELLEK = {};
+function eskiTablo(v) {
+  const s = v <= 91 ? 91 : 92; if (ESKI_ONBELLEK[s]) return ESKI_ONBELLEK[s];
+  const E = MEYDAN_ESKI[s], kur = (guncel, fark) => { const o = { ...guncel, ...fark }; for (const k in fark) if (fark[k] === null) delete o[k]; return o; };
+  return (ESKI_ONBELLEK[s] = { U: { ...E.U, S: kur(MEYDAN_UZMAN_ILK, E.U.S) }, K: { ...E.K, K: kur(MEYDAN_KURULUM_ILK, E.K.K) } });
+}
+export function duelMultSpec(a, b, lvl, ga, gb, sa, sb, v) {
   if (!a || !b || a === b) return 1;
-  const row = MEYDAN_UZMAN.S[Math.max(12, Math.min(65, Math.round(lvl)))]; if (!row) return 1;
+  const ES = v >= 91 && v <= 92 ? eskiTablo(v) : null, MEYDAN_UZMAN_ = ES ? ES.U : MEYDAN_UZMAN, MK = ES ? ES.K : MEYDAN_KURULUM;
+  const row = MEYDAN_UZMAN_.S[Math.max(12, Math.min(65, Math.round(lvl)))]; if (!row) return 1;
   const i = PI.get(a), j = PI.get(b); if (i === undefined || j === undefined) return 1;
-  const L = MEYDAN_UZMAN.lim, c = v => Math.max(-L, Math.min(L, v || 0));
+  const L = MEYDAN_UZMAN_.lim, c = v => Math.max(-L, Math.min(L, v || 0));
   if (typeof row[0] === 'number') return Math.exp((c(row[i]) - c(row[j])) / 2);
   const tOf = (k, g) => { const d = row[3][k] - row[2][k]; return d > 0.05 && Number.isFinite(g) ? Math.max(-0.5, Math.min(1.5, (g - row[2][k]) / d)) : 0.5; };
   const lvK = Math.max(12, Math.min(65, Math.round(lvl)));
-  const y = (k, g, sig, o, go, so) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])) + kurulumFreni(lvK, k, t, sig, o, kurulumSinifi(lvK, o, tOf(o, go), so)); };
+  const y = (k, g, sig, o, go, so) => { const t = tOf(k, g); return c(row[0][k] + t * (row[1][k] - row[0][k])) + kurulumFreni(lvK, k, t, sig, o, kurulumSinifi(lvK, o, tOf(o, go), so, MK), MK); };
   // row[4] (isteğe bağlı, 28 sayı, PAIRS sırası): SERT KARŞI-ÜSTÜNLÜK FRENİ. Yalnız kalibrasyonda skoru %30–70 dışına çıkan
   // eşleşmelerde sıfırdan farklıdır ve skoru bandın KENARINA çeker (ortasına değil): hangi uzmanlığın hangisine üstün olduğu
-  // değişmez, yalnız "neredeyse hiç kazanılamayan" eşleşme kalmaz. Sınır ±MEYDAN_UZMAN.xlim.
-  let x = 0; if (row[4]) { let k = IDX.get(a + '>' + b), sg = 1; if (k === undefined) { k = IDX.get(b + '>' + a); sg = -1; } const XL = MEYDAN_UZMAN.xlim; if (k !== undefined) { let xv; if (typeof row[4][0] === 'number') xv = row[4][k]; else { const tm = (Math.max(0, Math.min(1, tOf(i, ga))) + Math.max(0, Math.min(1, tOf(j, gb)))) / 2; xv = row[4][0][k] + tm * (row[4][1][k] - row[4][0][k]); } x = sg * Math.max(-XL, Math.min(XL, xv || 0)); } } // row[4] = [28 sayı] ya da [standart[28], nadir[28]] (ekipman kademesine göre ara değer)
+  // değişmez, yalnız "neredeyse hiç kazanılamayan" eşleşme kalmaz. Sınır ±MEYDAN_UZMAN_.xlim.
+  let x = 0; if (row[4]) { let k = IDX.get(a + '>' + b), sg = 1; if (k === undefined) { k = IDX.get(b + '>' + a); sg = -1; } const XL = MEYDAN_UZMAN_.xlim; if (k !== undefined) { let xv; if (typeof row[4][0] === 'number') xv = row[4][k]; else { const tm = (Math.max(0, Math.min(1, tOf(i, ga))) + Math.max(0, Math.min(1, tOf(j, gb)))) / 2; xv = row[4][0][k] + tm * (row[4][1][k] - row[4][0][k]); } x = sg * Math.max(-XL, Math.min(XL, xv || 0)); } } // row[4] = [28 sayı] ya da [standart[28], nadir[28]] (ekipman kademesine göre ara değer)
   return Math.exp((y(i, ga, sa, j, gb, sb) - y(j, gb, sb, i, ga, sa) + x) / 2);
 }

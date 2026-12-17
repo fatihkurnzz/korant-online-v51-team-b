@@ -1,0 +1,73 @@
+{
+ "gecti": true,
+ "guncel_motor": 94,
+ "dosya": {
+  "v91.json.gz": {
+   "etiket": "v91",
+   "motor": 91,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v92.json.gz": {
+   "etiket": "v92",
+   "motor": 92,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  },
+  "v93.json.gz": {
+   "etiket": "v93",
+   "motor": 93,
+   "kayit": 256,
+   "esit": 256,
+   "kipler": {
+    "arena": 48,
+    "stage": 48,
+    "banner": 24,
+    "anit": 40,
+    "depth": 32,
+    "kule": 8,
+    "well": 32,
+    "siege": 24
+   }
+  }
+ },
+ "kip": {
+  "arena": 144,
+  "stage": 144,
+  "banner": 72,
+  "anit": 120,
+  "depth": 96,
+  "kule": 24,
+  "well": 96,
+  "siege": 72
+ },
+ "toplam": 768,
+ "esit": 768,
+ "kayit_sha256": {
+  "v91.json.gz": "23e874f02530640dfb6583125ccf9e2ee9d70b325c553c8f3fde3ae518c72a2e",
+  "v92.json.gz": "737f54afa47a50455a2c78f0794197265f073cfe923334bf192aeb2f0093ae73",
+  "v93.json.gz": "f7b5c8b6415cbf3462cec5865bc83f33f39cd54b4678c11ab64bd3af117a1b9a"
+ },
+ "hata": [],
+ "hata_sayisi": 0
+}

@@ -73,9 +73,13 @@ $NODE "$KOK/test/dil/en_kaynak.mjs" "$OYUN" --json "$LOG/en_kaynak.json" >"$LOG/
 #     (test/uyum/kayitlar/*.json.gz) güncel motorda kendi setup.v'leriyle yeniden oynatılır; özet ve olay akışı sha256'sı aynı olmalı.
 $NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" >"$LOG/replay_kayit.json" 2>&1 && sonuc "Replay kayıtları V11/V19/V82/V90 → güncel motor" GECTI || sonuc "Replay kayıtları → güncel motor" KALDI
 # 5b2) V7 F06/F07 (OPUS SAV-03/REG-03): v91–v93 fikstürleri (f559c7da / bddae7a4 / 10be0432, N=4, 768 kayıt). Bilinen açık kusur:
-#      Meydan denge tablosu motor sürümü artırılmadan değişti (78323f9f A3, 1d6124fb A4; ENGINE_V 93 içinde) → eski arena
-#      kayıtlarının bir kısmı güncel motorda farklı oynar (Astra 27d44a44 tabanında da aynı 45 kayıt). Atlanmaz, geçti sayılmaz.
-$NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" "$KOK/test/uyum/kayitlar_v9x" >"$LOG/replay_kayit_v9x.json" 2>&1 && sonuc "Replay kayıtları V91/V92/V93 → güncel motor" GECTI || sonuc "Replay kayıtları V91/V92/V93 (bilinen arena sapması, açık)" KALDI
+#      Meydan tablosu v91–v93 boyunca motor sürümü artmadan değişmişti. V7: v91/v92 düelloları o sürümün SON tablosuyla oynar
+#      (shared/meydan-denge-eski.js; tools/denge/meydan_eski_uret.mjs), v93 güncel tabloyla. Fikstürler her sürümün son commit'inden
+#      üretilir (kaynak SHA'sı dosyada; test/uyum/kayitlar_v9x/KAYNAK.md). Sürümün ilk commit'inden üretilen ilk fikstürlerin sonucu
+#      docs/fable/kanit/v7/replay_v9x_ilk.json'da durur.
+$NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" "$KOK/test/uyum/kayitlar_v9x" >"$LOG/replay_kayit_v9x.json" 2>&1 && sonuc "Replay kayıtları V91/V92/V93 → güncel motor" GECTI || sonuc "Replay kayıtları V91/V92/V93 → güncel motor" KALDI
+if git -C "$KOK" rev-parse -q --verify 10be0432~1 >/dev/null 2>&1; then $NODE "$KOK/tools/denge/meydan_eski_uret.mjs" --denetle >"$LOG/meydan_eski.log" 2>&1 && sonuc "Eski sürüm Meydan tablosu farkı güncel" GECTI || sonuc "Eski sürüm Meydan tablosu farkı güncel" KALDI
+else printf '%-44s %s\n' "Eski sürüm Meydan tablosu farkı" "ATLANDI (git geçmişi yok)" | tee -a "$LOG/ozet.txt"; HATA=1; fi
 
 # 5c) Git geçmişindeki eski kaynaktan CANLI üretilen savaşlarla aynı karşılaştırma.
 #     V7 F06: v19 tabanı (30636784, "ortak mekanik tabani TUR38", ENGINE_V 19) HEAD'in atası değil; eski `git log --grep` araması

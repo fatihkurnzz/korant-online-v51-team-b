@@ -44,6 +44,7 @@
  "memstore.js",
  "meta.js",
  "metaops.js",
+ "meydan-denge-eski.js",
  "meydan-denge.js",
  "minidizi.js",
  "modes.js",

@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "6d6e1542fc0128da5e12f109ccdcf74e4efe3acafdc557605576eca279592348",
+ "kaynak_karmasi": "336e010a9c34c017f19be5ac591b48fc538eadd5ffb092de18c7fd84c0e698ad",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",
@@ -331,6 +331,7 @@
   "shared/memstore.js",
   "shared/meta.js",
   "shared/metaops.js",
+  "shared/meydan-denge-eski.js",
   "shared/meydan-denge.js",
   "shared/minidizi.js",
   "shared/modes.js",
@@ -530,12 +531,12 @@
   "css/pk-gorsel-a775a31da8.css": "a775a31da8e6eedef79603acfc9e618c9ab88e78242c2adb64b908a53d676c2f",
   "css/pk-karakter-87dfed2f6d.css": "87dfed2f6d5fa1780b6a16cd3b457b910e12ce05c0905da6851c55511974d81d",
   "js/pk-giris-e671392b3b.js": "e671392b3b1894448c09faecf98af5f196d57c0edc56b16f1dbc1e8aa22e77d0",
-  "js/pk-oyun-bcb878554f.js": "bcb878554f9f72e66a5cb8753886ebbab9f3ce91e7458b220ceacbbf1db74532",
-  "index.html": "fc6d95b86062822b7c2198d28b27f918fc0c5245ccfd39071245707eab2cf00d"
+  "js/pk-oyun-bf4357c8e3.js": "bf4357c8e322846bf1aa6870364c7884ed629c06ad44eabfedf67575c9e681f6",
+  "index.html": "8fc23233f0ac38c3cc992070f06e08cda4343c9918c01591790ab73a68b8ae43"
  },
  "paketler": {
   "giris": "js/pk-giris-e671392b3b.js",
-  "oyun": "js/pk-oyun-bcb878554f.js",
+  "oyun": "js/pk-oyun-bf4357c8e3.js",
   "stil": "css/pk-stil-5429dfb7f6.css",
   "gorsel": "css/pk-gorsel-a775a31da8.css",
   "karakter": "css/pk-karakter-87dfed2f6d.css"
@@ -604,7 +605,7 @@
    "js/yukleme-sira.js",
    "shared/content.js"
   ],
-  "js/pk-oyun-bcb878554f.js": [
+  "js/pk-oyun-bf4357c8e3.js": [
    "js/a11y.js",
    "js/ad-zar.js",
    "js/adlar-tr.js",
@@ -768,6 +769,7 @@
    "shared/memstore.js",
    "shared/meta.js",
    "shared/metaops.js",
+   "shared/meydan-denge-eski.js",
    "shared/meydan-denge.js",
    "shared/minidizi.js",
    "shared/modes.js",
@@ -1319,6 +1321,7 @@
   "shared/memstore.js",
   "shared/meta.js",
   "shared/metaops.js",
+  "shared/meydan-denge-eski.js",
   "shared/meydan-denge.js",
   "shared/minidizi.js",
   "shared/modes.js",
@@ -1370,7 +1373,11 @@
   ],
   [
    "shared/meydan-denge.js",
-   115012
+   115323
+  ],
+  [
+   "shared/meydan-denge-eski.js",
+   93267
   ],
   [
    "js/models.js",
@@ -1390,7 +1397,7 @@
   ],
   [
    "shared/battle.js",
-   50036
+   50043
   ],
   [
    "js/ui-battle.js",
@@ -1451,10 +1458,6 @@
   [
    "js/ikili-dizin.js",
    23812
-  ],
-  [
-   "shared/modes.js",
-   23590
   ]
  ],
  "css": {
