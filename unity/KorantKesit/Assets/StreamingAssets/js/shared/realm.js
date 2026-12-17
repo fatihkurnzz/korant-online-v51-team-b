@@ -18,7 +18,7 @@ export const weekStartAt = w => dayStart(w * 7 - 3); // weekKey → o haftanın 
 //  seçmen: en az voteLvl seviye ve voteAgeDays günlük hesap; hesap başına haftada tek oy, oy değiştirilemez
 //  depozito: kazanan ve oyların en az refundPct'ini alan adaylara geri döner; kalanı Irk Hazinesi'ne kalır
 export const KINGDOM = {
-  title: 'Başbuğ', court: 'Otağ', treasury: 'Irk Hazinesi',
+  title: 'Kral', court: 'Otağ', treasury: 'Irk Hazinesi',
   candLvl: 40, candSan: 500, candAgeDays: 7, deposit: 20000, maxCands: 12, sloganMax: 60,
   voteLvl: 20, voteAgeDays: 7, refundPct: 10,
 };

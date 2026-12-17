@@ -287,7 +287,7 @@ export const WAR_BONUS = { name: 'Üstün Irk', drop: 20, days: 3 };
 export const warBonusLine = `${WAR_BONUS.days} gün boyunca %${WAR_BONUS.drop} fazla eşya`;
 
 // Unvanlar (çerçeve önceliği: şampiyon > Başbuğ > lider klan > premium) ve Taş Yemini'nin önbellek süresi
-export const TITLES = { champ: { name: 'Şampiyon', note: 'Meydan sıralamasının birincisi' }, clan: { name: 'Lider Klan', note: 'En güçlü klanın üyesi' }, ruler: { name: 'Başbuğ', note: 'Irkının o hafta seçilmiş önderi' } };
+export const TITLES = { champ: { name: 'Şampiyon', note: 'Meydan sıralamasının birincisi' }, clan: { name: 'Lider Klan', note: 'En güçlü klanın üyesi' }, ruler: { name: 'Kral', note: 'Irkının o hafta seçilmiş önderi' } };
 export const CHAMP_REFRESH_MS = 10 * 60 * 1000;
 
 // Sunucu: adı, açılış günü (UTC+3 gece yarısı) ve kısa kurallar. Sunucu paneli (ui-sunucu.js) ve etiketler bunu okur.

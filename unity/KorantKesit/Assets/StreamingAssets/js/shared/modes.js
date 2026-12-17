@@ -406,7 +406,7 @@ export const MODES = {
       const boss = bossFor(env.rand, p.lvl), Z = ZONES[MOBS[boss].zone - 1], lvl = clamp(p.lvl, Z.lv[0], Z.lv[1]);
       const add = Z.blocks[4].mob;
       const W = withMod([[mobUnit(add, lvl, 'e'), mobUnit(boss, lvl), mobUnit(add, lvl, 'e')]], env);
-      return { ref: boss, waves: W.waves, enrageTurn: 110, title: `Mühürlü Oda · ${MOBS[boss].name}`, env: 'shrine', opts: { mod: W.mod } };
+      return { ref: boss, waves: W.waves, enrageTurn: 110, title: `Mühürlü Oda · ${MOBS[boss].name}`, env: 'shrine', opts: { mod: W.mod, ...(env.localRunes ? { runes: 1 } : {}) } };
     },
     settle(p, b, sum, env) {
       const out = base(sum, { bossDamage: sum.bossDamage });
@@ -697,4 +697,4 @@ export function startBattle(p, args, env) {
   p.battle = { id: p.nextBattle++, mode: args.mode || 'stage', ref: s.ref, seed: seedOf(env), party: (PVP.has(mode) ? x => x : x => tavernUnits(p, env.now, x))(talim(p, mode, (s.party || partyUnits(p)).map(u => (u.ai ? u : yaman(soloHero(u, mode, p.heroes?.[u.key]?.path), p.heroes?.[u.key]?.path))))), lead: PVP.has(mode) ? 0 : 1, eng: ENGINE_V, waves, enrageTurn: s.enrageTurn || 0, turnCap: s.turnCap || TURN_CAP, opts: s.opts || {}, title: s.title, env: s.env, at: env.now };
   return p.battle;
 }
-export const setupOf = b => ({ party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}), ...(b.opts.kz === 1 ? { kz: true } : {}), ...(Array.isArray(b.opts.damp) ? { damp: b.opts.damp } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)
+export const setupOf = b => ({ ...(b.mode === 'seal' && b.opts.runes === 1 ? { runes: 1 } : {}), party: b.party, waves: b.waves, seed: b.seed, enrageTurn: b.enrageTurn, turnCap: b.turnCap, restoreOnWave: !!b.opts.restoreOnWave, lead: !!b.lead, v: b.eng || 1, bdw: b.opts.bdw || null, drawOnCap: b.opts.drawOnCap === true, bannerRounds: b.opts.bannerRounds === true, ...(b.opts.race === true ? { race: true } : {}), ...(b.opts.kz === 1 ? { kz: true } : {}), ...(Array.isArray(b.opts.damp) ? { damp: b.opts.damp } : {}) }); // eng: savaşın başladığı motor sürümü (eski kayıt: 1)
