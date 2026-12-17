@@ -16,11 +16,14 @@ static class YerelSavasTest
         string[] Liste(string json)=>JsonNode.Parse(motor.Menu("{}","savasOdulu",0,json))["satirlar"].Deserialize<string[]>();
         var ekran=Liste(JsonSerializer.Serialize(new {loot=new object[]{
             new {t="stone",g=1,n=2},new {t="item",b="w:mace:2",nt=1},
-            new {t="item",dusted=7},new {t="yakut",n=5}
+            new {t="item",dusted=7},new {t="yakut",n=5},
+            new {t="item",donustu=new {g=2,tas=3,akce=480}},
+            new {t="item",donustu=new {g=0,tas=0,akce=10}}
         }}));
-        if(ekran.Length!=4 || ekran[0]!="İnce Bileği Taşı ×2" || ekran[1].StartsWith("Eşya") ||
+        if(ekran.Length!=6 || ekran[0]!="İnce Bileği Taşı ×2" || ekran[1].StartsWith("Eşya") ||
             !ekran[1].EndsWith("(Satılamaz)") || ekran[2]!="7 Toz (çanta dolu)" ||
-            ekran[3]!="Yakut ×5" || Liste("{}").Length!=0 || once!=motor.DepoJson())
+            ekran[3]!="Yakut ×5" || ekran[4]!="Çanta dolu · 480 Akçe · Usta Bileği Taşı ×3" ||
+            ekran[5]!="Çanta dolu · 10 Akçe" || Liste("{}").Length!=0 || once!=motor.DepoJson())
             throw new Exception("T39 ödül kartı");
         Console.WriteLine("T39 · " + string.Join(" · ",ekran));
         await Tur(mod,"sancak","warrior");

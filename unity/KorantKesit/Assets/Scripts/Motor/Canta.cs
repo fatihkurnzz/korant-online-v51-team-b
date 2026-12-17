@@ -41,6 +41,29 @@ namespace Korant.Motor
     }
 
     [Serializable]
+    public sealed class ParcalaTeklifi
+    {
+        public int toz,kademe,alt,ust,akce;
+        public string tasAdi;
+
+        public string Onizleme()
+        {
+            if(string.IsNullOrEmpty(tasAdi)) return toz+" Örs Tozu";
+            string aralik=alt==ust?alt.ToString():alt+" veya "+ust;
+            return akce+" Akçe · "+aralik+" "+tasAdi;
+        }
+
+        // Tek eşya komutunda yalnız o eşyanın taş kademesi ödül alabilir.
+        public string Sonuc(int gelenToz,int gelenAkce,int[] tas)
+        {
+            if(string.IsNullOrEmpty(tasAdi)) return "Parçalandı · +"+gelenToz+" Örs Tozu";
+            if(tas==null || kademe<0 || kademe>=tas.Length) return "Parçalandı. Ödüllerini çantada kontrol et.";
+            var miktar=tas[kademe];
+            return "Parçalandı · +"+gelenAkce+" Akçe"+(miktar>0?" · +"+miktar+" "+tasAdi:" · Taş çıkmadı");
+        }
+    }
+
+    [Serializable]
     public sealed class EkipmanYuvasi
     {
         public string ad,ozet,komut;

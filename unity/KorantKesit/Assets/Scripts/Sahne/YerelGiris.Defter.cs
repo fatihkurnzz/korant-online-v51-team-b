@@ -14,7 +14,8 @@ namespace Korant.Sahne
         {
             public string ikon,sat,parcala,yuz,kenar;
             public OrsTeklifi ors;
-            public int esyaId,gerek,akce,toz;
+            public int esyaId,gerek,akce;
+            public ParcalaTeklifi parcalaBedeli;
             public bool takili,kusan;
             public long son;
             public string ad,etiket,komut,hedef,uyari;
@@ -30,7 +31,7 @@ namespace Korant.Sahne
         int sayfa;
         Sayfa icerik;
         readonly TekOnay<Secenek> bekleyen=new TekOnay<Secenek>();
-        [Serializable] class EsyaSonucu { public int akce,toz,from,plus; public string @out; }
+        [Serializable] class EsyaSonucu { public int akce,toz,from,plus; public int[] tas; public string @out; }
         GameObject vazgec;
         readonly System.Collections.Generic.Stack<(string key,int no)> gecmis=new System.Collections.Generic.Stack<(string,int)>();
         RawImage zemin;
@@ -478,7 +479,7 @@ namespace Korant.Sahne
             {
                 var sonuc=JsonUtility.FromJson<EsyaSonucu>(r.SonucJson);
                 if(s.kaldirma==Kaldirma.Sat) bildirim.text="Satıldı · +"+sonuc.akce+" Akçe";
-                else if(s.kaldirma==Kaldirma.Parcala) bildirim.text="Parçalandı · +"+sonuc.toz+" Örs Tozu";
+                else if(s.kaldirma==Kaldirma.Parcala) bildirim.text=s.parcalaBedeli.Sonuc(sonuc.toz,sonuc.akce,sonuc.tas);
                 else bildirim.text=(sonuc.@out switch {
                     "ok"=>"Güçlendirme başarılı", "drop"=>"Seviye düştü",
                     "safe"=>"Muska korudu", _=>"Güçlendirme başarısız"

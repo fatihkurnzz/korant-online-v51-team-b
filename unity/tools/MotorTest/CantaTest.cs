@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Diagnostics;
 using System.Linq;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using Korant.Motor;
@@ -79,7 +80,9 @@ static class CantaTest
         var p=depo["players"][0]["state"];
         p["tut"]["end"]=ortam.Simdi;
         p["akce"]=500000;
-        p["toz"]=123;
+        bool tasli=p["f01"]!=null;
+        int stok=tasli?0:123;
+        p["toz"]=stok;
         var esyalar=p["items"].AsArray();
         void Hazirla(int adet,string[] tabanlar=null)
         {
@@ -160,21 +163,60 @@ static class CantaTest
             Kontrol(secim==(adet==0?-1:(adet-1)%15),"Son eşya "+adet);
             if(adet==120) Red("{\"type\":\"battle.start\",\"stage\":\"1-1\"}","bag-full");
         }
-        foreach(var (adet,alan,para) in new[]{(16,"sat","akce"),(1,"parcala","toz")})
+        var secenekler=new JsonSerializerOptions { IncludeFields=true };
+        foreach(var (adet,alan,g,taban,arti,kademe) in new[]{
+            (16,"sat",0,"w:sword:0",1,0),(1,"parcala",0,"w:sword:0",1,0),
+            (1,"parcala",1,"w:sword:0",1,1),(1,"parcala",0,"u:kurtcekici",1,2),
+            (1,"parcala",0,"w:sword:0",9,0)})
         {
             Hazirla(adet);
+            var it=esyalar[adet-1];
+            it["b"]=taban;it["g"]=g;it["p"]=arti;
+            motor.DepoYukle(depo.ToJsonString());
+            string once=motor.DepoJson();
             var s=Menu()[adet-1];
             string komut=(string)s[alan];
-            var r=Gonder(komut);
-            Kontrol(r.Tamam,komut+" "+r.Kod);
+            var teklif=s["parcalaBedeli"].Deserialize<ParcalaTeklifi>(secenekler);
+            var silmeOnayi=new TekOnay<string>();
+            silmeOnayi.Ac(komut);
+            silmeOnayi.Vazgec();
+            Kontrol(silmeOnayi.Al()==null && once==motor.DepoJson(),"Önizleme ve vazgeçme");
+            silmeOnayi.Ac(komut);
+            var r=Gonder(silmeOnayi.Al());
+            Kontrol(r.Tamam && silmeOnayi.Al()==null,komut+" "+r.Kod);
             var sonra=JsonNode.Parse(r.DurumJson);
+            var sonuc=JsonNode.Parse(r.SonucJson);
             var kalan=sonra["items"].AsArray();
-            Kontrol((int)JsonNode.Parse(r.SonucJson)[para]==(int)s[para] &&
-                (int)sonra[para]==(int)p[para]+(int)s[para],"Önizleme "+alan);
+            if(alan=="sat")
+                Kontrol((int)sonuc["akce"]==(int)s["akce"] && (int)sonra["akce"]==(int)p["akce"]+(int)s["akce"],"Satış önizlemesi");
+            else if(!tasli)
+            {
+                int toz=(int)sonuc["toz"];
+                Kontrol(toz==teklif.toz && (int)sonra["toz"]==stok+toz &&
+                    teklif.Onizleme()==toz+" Örs Tozu" && teklif.Sonuc(toz,0,null).EndsWith("+"+toz+" Örs Tozu"),"Toz önizlemesi");
+            }
+            else
+            {
+                int akce=(int)sonuc["akce"];
+                var tas=sonuc["tas"].Deserialize<int[]>();
+                int n=tas[kademe];
+                string ad=new[]{"Kaba","İnce","Usta"}[kademe]+" Bileği Taşı";
+                string metin=teklif.Sonuc(0,akce,tas);
+                Kontrol(teklif.kademe==kademe && teklif.tasAdi==ad && teklif.akce==akce &&
+                    akce<(int)s["akce"] && (int)sonra["akce"]==(int)p["akce"]+akce &&
+                    (int)sonra["toz"]==0 && n>=teklif.alt && n<=teklif.ust && teklif.ust-teklif.alt<=1 &&
+                    teklif.Onizleme().Contains(akce+" Akçe") && teklif.Onizleme().Contains(ad) &&
+                    !teklif.Onizleme().Contains("Toz") && metin.Contains("+"+akce+" Akçe") &&
+                    metin.EndsWith(n==0?"Taş çıkmadı":"+"+n+" "+ad),"Taş ve Akçe sonucu "+metin);
+                Kontrol(arti==9 ? teklif.alt==1 && teklif.ust==1 : teklif.ust==teklif.alt+1 &&
+                    teklif.Onizleme().Contains(teklif.alt+" veya "+teklif.ust),"Kesirli taş önizlemesi");
+                for(int i=0;i<3;i++) Kontrol((int)sonra["stones"][i]==(int)p["stones"][i]+(i==kademe?n:0),"Taş bakiyesi");
+            }
             Kontrol(kalan.Count==adet-1 && kalan.All(x=>(int)x["id"]!=adet)
                 && Canta.SonSayfa(kalan.Count)==0,"Son yuvayı kaldırma");
             Red(komut,"no-item");
         }
+        Console.WriteLine("T19/T52 · Parçala, üç nadirlik, onay, ret, bakiye · "+(tasli?"taş ve Akçe":"Örs Tozu")+" GEÇTİ");
         Hazirla(2);
         esyalar[0]["b"]="u:kurtcekici";
         esyalar[1]["b"]="u:bozkurtcekici";
@@ -198,7 +240,7 @@ static class CantaTest
         }
         Red((string)eylemler[0]["sat"],"item-equipped");
         Red((string)eylemler[0]["parcala"],"item-equipped");
-        Console.WriteLine("T19/T52 · 0/1/15/16/119/120, tam çanta, örnek, tek/çift el, satış ve toz GEÇTİ");
+        Console.WriteLine("T19/T52 · 0/1/15/16/119/120, tam çanta, örnek, tek/çift el ve satış GEÇTİ");
 
         Hazirla(2);
         esyalar[0]["r"]=1;
@@ -207,7 +249,13 @@ static class CantaTest
         var ors=Menu("anvil");
         Kontrol(ors.All(x=>x["sat"]==null && x["parcala"]==null &&
             (string)JsonNode.Parse((string)x["komut"])["type"]=="anvil.upgrade"),"Örs işlemleri");
-        Red("{\"type\":\"anvil.reforge\",\"id\":1}","reforged");
+        Red("{\"type\":\"anvil.reforge\",\"id\":1}",tasli?"removed":"reforged");
+        if(tasli)
+        {
+            Red("{\"type\":\"anvil.craft\",\"g\":0}","removed");
+            Red("{\"type\":\"upkeep.buy\",\"tier\":\"usta\"}","removed");
+            Console.WriteLine("T53 · Su Ver, Taş Üret ve Bakım reddi, depo değişmedi GEÇTİ");
+        }
         string bas=(string)ors[1]["komut"];
         Kontrol((int)JsonNode.Parse(bas)["id"]==2 &&
             ((string)ors[1]["uyari"]).Contains("#2"),"Örs seçili örneği");
@@ -251,7 +299,7 @@ static class CantaTest
                 Kontrol((int)son["akce"]==500000-(int)sonuc["fee"] &&
                     (int)son["stones"][0]==50-(int)sonuc["stones"] &&
                     (int)son["items"][1]["p"]==8 && (int)son["items"][0]["r"]==1 &&
-                    (int)son["toz"]==123,"Tek harcama, eski haklar ve başarısız güçlendirme");
+                    (int)son["toz"]==stok,"Tek harcama, eski haklar ve başarısız güçlendirme");
                 Kontrol((int)son["charms"]==1 && (int)son["embers"]==1,"Seçilmemiş destek korunmalı");
                 var menu=JsonNode.Parse(await tekrar.Menu(yeniEkran,okuma.DurumJson,"anvil",ortam.Simdi+10000));
                 var secenek=menu["rows"][1]["ors"]["denemeler"].AsArray().Single(x=>(bool)x["muska"] && (bool)x["koz"]);
@@ -287,7 +335,7 @@ static class CantaTest
                     (int)kayit["stones"][0]==50-(int)sonuc["stones"]-ikinciTas &&
                     (int)kayit["charms"]==0 && (int)kayit["embers"]==0 &&
                     (int)kayit["items"][1]["p"]==9 && (int)kayit["items"][0]["r"]==1 &&
-                    (int)kayit["toz"]==123 && menu["rows"][1]["ors"]["denemeler"].AsArray().Count==1,
+                    (int)kayit["toz"]==stok && menu["rows"][1]["ors"]["denemeler"].AsArray().Count==1,
                     "Yeniden açılışta kalan malzeme, örnek ve kazanılmış haklar");
             }
             finally { await sonAcilis.Kapat(); }

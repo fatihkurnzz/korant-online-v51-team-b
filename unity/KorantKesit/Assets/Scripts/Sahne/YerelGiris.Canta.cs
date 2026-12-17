@@ -189,9 +189,10 @@ namespace Korant.Sahne
             var s=icerik.rows[sayfa*YuvaSayisi+seciliYuva];
             string komut=sat?s.sat:s.parcala;
             if(s.esyaId!=seciliEsya || string.IsNullOrEmpty(komut)) return;
+            if(!sat && s.parcalaBedeli==null) return;
             string islem=sat?"Sat":"Parçala";
-            string bedel=sat?s.akce+" Akçe":s.toz+" Örs Tozu";
-            OnayIste(new Secenek { esyaId=s.esyaId, komut=komut, kaldirma=sat?Kaldirma.Sat:Kaldirma.Parcala,
+            string bedel=sat?s.akce+" Akçe":s.parcalaBedeli.Onizleme();
+            OnayIste(new Secenek { esyaId=s.esyaId, komut=komut, parcalaBedeli=s.parcalaBedeli, kaldirma=sat?Kaldirma.Sat:Kaldirma.Parcala,
                 uyari=s.ad+" · #"+s.esyaId+"\n"+islem+" · +"+bedel+"\nBu işlem geri alınamaz." });
         }
 

@@ -6,7 +6,8 @@ namespace Korant.Motor
         // Görünüm yalnız kayıt kopyasından üretilir. Komutlar yine world.dispatch üzerinden yürür.
         const string MenuKaynagi = @"
 import { mainHero, mainId, clsOf } from './roster.js';
-import { SLOT_KEYS,SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf,SAFE_PLUS,UP_CHANCE } from './items.js';
+import * as ESYA from './items.js';
+import { SLOT_KEYS,SLOTS,itemBase,sellPrice,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf,SAFE_PLUS,UP_CHANCE } from './items.js';
 import { itemStats,fmtStat,STAT_LABEL,rqOf,meetsRq,gradeOf,GRADES,equipPlusCap,equipSlots } from './items.js';
 import { CLASSES,PRIEST_NAME } from './content.js';
 import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
@@ -24,12 +25,23 @@ import { fogNow,slotStart,slotOf } from './realm.js';
 function esyaAdi(id) {
   return Object.hasOwn(turkceEsyaAdlari,id)?turkceEsyaAdlari[id]:itemBase(id)?.name;
 }
+// V7 F01 ve önceki kural aynı menüyü kullanır. Önizleme hiçbir rastgele sayı tüketmez.
+function parcalaTeklifi(it) {
+  if(typeof ESYA.parcalaBeklenen!=='function') return {toz:ESYA.dustYield(it)};
+  const b=ESYA.parcalaBeklenen(it);
+  return {kademe:b.g,tasAdi:STONES[b.g].name,alt:Math.floor(b.tas),ust:Math.ceil(b.tas),akce:b.akce};
+}
 function odulSatirlari(data) {
     const ad={dust:'Toz',charm:'Muska',ember:'Kor',akce:'Akçe',yakut:'Yakut',san:'Şan',
       ore:'Cevher',seal:'Mühür Taşı',energy:'Enerji',nisan:'Nişan',berat:'Yoldaş Beratı',
       mark:'Damga',shard:'Parça'};
     const satirlar=(data.loot||[]).map(x=>{
       if(x.t==='item'){
+        if(x.donustu){
+          const {g,tas,akce}=x.donustu;
+          const ek=tas>0?' · '+STONES[g].name+' ×'+tas:'';
+          return 'Çanta dolu · '+akce+' Akçe'+ek;
+        }
         if(x.dusted) return x.dusted+' Toz (çanta dolu)';
         return (esyaAdi(x.b)||'Eşya')+(x.nt?' (Satılamaz)':'');
       }
@@ -213,7 +225,7 @@ function panel(p,key,now,data) {
           secim.sat=JSON.stringify({type:'item.sell',ids:[it.id]});
           secim.parcala=JSON.stringify({type:'item.dismantle',ids:[it.id]});
           secim.akce=sellPrice(it);
-          secim.toz=dustYield(it);
+          secim.parcalaBedeli=parcalaTeklifi(it);
         }
         Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:itemBase(it.b).req||0});
       }

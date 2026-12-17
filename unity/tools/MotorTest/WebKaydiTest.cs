@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -42,6 +43,12 @@ static class WebKaydiTest
         long t=ornek.GetProperty("t").GetInt64();
         var aday=await Hazirla("\uFEFF "+raw+"\r\n",mod,t);
         int v=aday.Surum;
+        bool tasli=ornek.GetProperty("tasli").GetBoolean();
+        using var kaynak=JsonDocument.Parse(raw);
+        var eski=kaynak.RootElement.GetProperty("dump").GetProperty("players").EnumerateArray()
+            .Single(x=>x.GetProperty("id").GetInt32()==1).GetProperty("state");
+        int toz=eski.GetProperty("toz").GetInt32();
+        long ilkGiris=t+6000;
         Kontrol(aday.KarakterSayisi==(v==1?1:3) && aday.Json==ornek.GetProperty("aday").GetString(),"Geçici dünya v"+v);
         if(v==1) await YazmaHatasi(aday,mod,t);
         string yol=Path.Combine(Path.GetTempPath(),"korant-web-"+Guid.NewGuid().ToString("N"));
@@ -78,6 +85,30 @@ static class WebKaydiTest
                 Kontrol(Oku()==beklenen,$"v{v} tam dünya {i+1}");
                 using var oyuncu=JsonDocument.Parse(r.DurumJson);
                 var s=oyuncu.RootElement;
+                var ach=s.GetProperty("ach");
+                Kontrol(s.GetProperty("items").GetRawText()==eski.GetProperty("items").GetRawText() &&
+                    s.GetProperty("items")[0].GetProperty("r").GetInt32()==1 &&
+                    ach.GetProperty("c").GetProperty("reforge").GetInt32()==7 && ach.GetProperty("c").GetProperty("craft").GetInt32()==41 &&
+                    ach.GetProperty("t").GetProperty("reforge").GetInt32()==2 && ach.GetProperty("t").GetProperty("craft").GetInt32()==1 &&
+                    ach.GetProperty("title").GetString()=="reforge","Su verilmiş eşya, sayaçlar ve unvan");
+                int iade=tasli && v==1?300:0, tas=tasli?(v==1?13:1):0;
+                Kontrol(s.GetProperty("toz").GetInt32()==(tasli?0:toz) &&
+                    s.GetProperty("akce").GetInt32()==eski.GetProperty("akce").GetInt32()+iade &&
+                    s.GetProperty("stones")[0].GetInt32()==eski.GetProperty("stones")[0].GetInt32()+tas,
+                    "İki açılışta bir kez stok dönüşümü ve bakım iadesi");
+                if(tasli)
+                {
+                    var goc=s.GetProperty("f01");
+                    var bakim=goc.GetProperty("bakim");
+                    Kontrol(goc.GetProperty("at").GetInt64()==ilkGiris && goc.GetProperty("v").GetInt32()==1 &&
+                        goc.GetProperty("toz").GetInt32()==toz && goc.GetProperty("tas").GetInt32()==tas &&
+                        s.GetProperty("upkeep").ValueKind==JsonValueKind.Null &&
+                        (v==1?bakim.GetProperty("iade").GetInt32()==iade && bakim.GetProperty("kalan").GetInt64()==43200000:
+                            bakim.ValueKind==JsonValueKind.Null),"F01 işareti ve bakım");
+                }
+                else Kontrol(!s.TryGetProperty("f01",out _) && s.GetProperty("upkeep").GetRawText()==eski.GetProperty("upkeep").GetRawText(),
+                    "Önceki sürümde stok ve bakım değişmedi");
+                if(i==1) Console.WriteLine($"T10/T53 · v{v}, {toz} toz, +{tas} Kaba, +{iade} Akçe, r=1, sayaç ve unvan GEÇTİ");
                 if(v==1)
                 {
                     var hak=s.GetProperty("solo");
@@ -92,7 +123,10 @@ static class WebKaydiTest
                 d=await YerelDunya.Ac(yol,mod);
                 e=d.YeniEkran();
                 var b=await d.SavasOku(e,1);
-                Kontrol(b.Gecmis.Count==1,"Yarım savaş");
+                int surum=eski.GetProperty("battle").GetProperty("eng").GetInt32();
+                using var kurulum=JsonDocument.Parse(b.Kurulum);
+                Kontrol(b.Gecmis.Count==1 && kurulum.RootElement.GetProperty("v").GetInt32()==surum,
+                    "Yarım savaş ve kayıtlı motor sürümü");
                 var motor=SavasMotoru.Olustur(mod,b.Kurulum);
                 motor.Baslat();
                 var h=b.Gecmis[0];
@@ -109,6 +143,7 @@ static class WebKaydiTest
                 d=await YerelDunya.Ac(yol,mod);
                 e=d.YeniEkran();
                 Kontrol((await d.Gonder(e,1,bitir,t+=6000,123)).Kod=="no-battle","Aktarımdan sonra çift sonuç");
+                Console.WriteLine($"T10 · Motor {surum} ile yarım savaşa devam ve tek sonuç GEÇTİ");
             }
             Console.WriteLine($"T10 · Web v{v} · {aday.KarakterSayisi} karakter, çift aktarım, iki açılış ve Node dünya eşliği GEÇTİ");
         }
