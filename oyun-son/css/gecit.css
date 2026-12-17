@@ -65,7 +65,23 @@
   content:"";position:absolute!important;inset:0!important;z-index:-1!important;width:auto!important;height:auto!important;
   background:var(--scene,none) center/cover no-repeat;opacity:.26!important;pointer-events:none
  }
- #game #modal>.route-select.portalm .route-card::before {opacity:.075!important}
+ /* Kapı kartında hedef sahneyi göster. Metnin altında düz bir okuma alanı bırak. */
+ #game #modal>.box.route-select.portalm .route-card::before {
+  inset:3px!important;opacity:1!important;
+  background:linear-gradient(#050913b8,transparent 30%,#080c1699 44%,#080c16ed 63%,#080c169c),
+             var(--scene) center 35%/cover no-repeat!important
+ }
+ #game #modal>.box.route-select.portalm .route-card>b {
+  margin:0!important;color:#ffe6af!important;font:700 1.12em/1.15 var(--ko-font)!important;
+  text-shadow:0 1px 3px #000,0 0 7px #000;text-wrap:balance
+ }
+ #game #modal>.box.route-select.portalm .route-card>small {
+  margin:auto 0 0!important;font:500 1em/1.22 var(--ko-body)!important;
+  text-shadow:0 1px 3px #000;text-wrap:balance
+ }
+ #game #modal>.box.route-select.portalm .route-card[aria-current] {
+  border-color:#efca7c!important
+ }
  #game #modal>.route-select .route-card:not([aria-current]):disabled::before {filter:grayscale(.88)}
  #game #modal>.route-select :is(.route-card,.k4-kart) {overflow-wrap:anywhere;white-space:normal!important}
  #game #modal>.route-select button:focus-visible {outline:2px solid var(--accent)!important;outline-offset:-5px!important}
