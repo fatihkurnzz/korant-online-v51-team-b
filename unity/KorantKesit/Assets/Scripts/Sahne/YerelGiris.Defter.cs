@@ -15,7 +15,7 @@ namespace Korant.Sahne
             public string ikon,sat,parcala;
             public OrsTeklifi ors;
             public int esyaId,gerek,akce,toz;
-            public bool takili;
+            public bool takili,kusan;
             public long son;
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
@@ -116,7 +116,7 @@ namespace Korant.Sahne
             bildirim=Yazi(p,"",.16f,.128f,.68f,.095f,21);
             onay=Tus(p,"Onayla",.67f,.28f,.28f,Canta.GezintiBoy,()=>Calistir(()=>Uygula(bekleyen.Al())));
             vazgec=Tus(p,"Vazgeç",.05f,.28f,.28f,Canta.GezintiBoy,DefterGeri);
-            OrsOnayKur(p);
+            EsyaOnayKur(p);
             Ekler(p);
             defter.SetActive(false);
         }
@@ -132,7 +132,7 @@ namespace Korant.Sahne
             KarsilasmaKapat();
             AyrintiKapat();
             CantaBosalt();
-            OrsOnayKapat();
+            EsyaOnayKapat();
             seciliEsya=0;
             gecmis.Clear();
             bekleyen.Vazgec();
@@ -246,7 +246,7 @@ namespace Korant.Sahne
             kemer.sprite=kabuk[halk+2];
             yollar.SetActive(false);
             bekleyen.Vazgec();
-            OrsOnayKapat();
+            EsyaOnayKapat();
             onay.SetActive(false);
             vazgec.SetActive(false);
             yaz.SetActive(false);
@@ -342,7 +342,9 @@ namespace Korant.Sahne
                 await HedefAc(s.hedef);
                 return;
             }
-            if(bolum=="anvil" && (s.esyaId!=seciliEsya || s.ors?.Bul(false,false)==null)) return;
+            if(cantaAlan.activeSelf && (s.esyaId<=0 || s.esyaId!=seciliEsya)) return;
+            if(bolum=="canta" && s.kusan) { await KusanmaAc(s); return; }
+            if(bolum=="anvil" && s.ors?.Bul(false,false)==null) return;
             if(string.IsNullOrEmpty(s.uyari) && bolum!="anvil") { await Uygula(s); return; }
             OnayIste(s);
         }
@@ -359,6 +361,11 @@ namespace Korant.Sahne
             vazgec.SetActive(true);
             GizleSatir();
             onay.SetActive(true);
+            if(kusanma!=null)
+            {
+                TercihSec(kusanma.Onerilen);
+                return;
+            }
             if(bolum=="anvil")
             {
                 orsTeklifi=s.ors;
@@ -444,6 +451,8 @@ namespace Korant.Sahne
             else await Getir(bolum,true,sayfa,kaynakAni:an);
             if(kapandi) return;
             if(s.komut.Contains("\"fish.reel\"")) bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Balık yakaladın!":"Balık kaçtı.";
+            else if(tur=="item.equip") bildirim.text="Kuşanıldı"+(string.IsNullOrEmpty(s.etiket)?"":" · "+s.etiket);
+            else if(tur=="item.unequip") bildirim.text="Eşya çıkarıldı.";
             else if(s.esyaId>0 && !string.IsNullOrEmpty(s.uyari))
             {
                 var sonuc=JsonUtility.FromJson<EsyaSonucu>(r.SonucJson);

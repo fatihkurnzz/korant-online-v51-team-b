@@ -1,5 +1,6 @@
 using Korant.Motor;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -73,29 +74,92 @@ namespace Korant.Sahne
             cantaAlan.SetActive(false);
         }
 
+        KusanmaPlani kusanma;
         OrsTeklifi orsTeklifi;
         OrsDenemesi deneme;
-        GameObject muskaTus, kozTus;
-        Text orsOzet;
+        GameObject ilkTercih, ikinciTercih;
+        Text esyaOnayOzet;
 
-        void OrsOnayKur(Transform p)
+        void EsyaOnayKur(Transform p)
         {
-            orsOzet=Yazi(p,"",.055f,.606f,.89f,.216f,24);
-            muskaTus=Tus(p,"Uğur Muskası",.055f,.445f,.43f,Canta.GezintiBoy,
-                ()=>OrsSec(!deneme.muska,deneme.koz));
-            kozTus=Tus(p,"Tav Közü",.515f,.445f,.43f,Canta.GezintiBoy,
-                ()=>OrsSec(deneme.muska,!deneme.koz));
-            OrsOnayKapat();
+            esyaOnayOzet=Yazi(p,"",.055f,.606f,.89f,.216f,24);
+            ilkTercih=Tus(p,"İlk tercih",.055f,.445f,.43f,Canta.GezintiBoy,
+                ()=>TercihSec(0));
+            ikinciTercih=Tus(p,"İkinci tercih",.515f,.445f,.43f,Canta.GezintiBoy,
+                ()=>TercihSec(1));
+            EsyaOnayKapat();
         }
 
-        void OrsOnayKapat()
+        void EsyaOnayKapat()
         {
+            kusanma=null;
             orsTeklifi=null;
             deneme=null;
-            orsOzet.text="";
-            muskaTus.SetActive(false);
-            kozTus.SetActive(false);
+            esyaOnayOzet.text="";
+            ilkTercih.SetActive(false);
+            ikinciTercih.SetActive(false);
             onay.GetComponent<Button>().interactable=true;
+        }
+
+        async Task KusanmaAc(Secenek s)
+        {
+            long istek=ekran;
+            var ek=JsonUtility.ToJson(new EsyaIstegi {id=s.esyaId});
+            var json=await dunya.Menu(istek,kayitDurumu,"kusanma",Simdi,ek);
+            if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || !cantaAlan.activeSelf ||
+                bolum!="canta" || seciliEsya!=s.esyaId) return;
+            var plan=JsonUtility.FromJson<KusanmaPlani>(json);
+            if(plan==null || plan.id!=s.esyaId || plan.Onerilen<0 || plan.yuvalar.Length>2)
+            {
+                bildirim.text=string.IsNullOrEmpty(plan?.engel)?"Bu eşya kuşanılamıyor.":plan.engel;
+                return;
+            }
+            if(plan.dogrudan)
+            {
+                await Uygula(KusanmaKomutu(plan,0));
+                return;
+            }
+            kusanma=plan;
+            konu.text=s.ad+" · #"+s.esyaId;
+            OnayIste(s);
+        }
+
+        static Secenek KusanmaKomutu(KusanmaPlani plan,int i) =>
+            new Secenek {esyaId=plan.id,etiket=plan.yuvalar[i].ad,komut=plan.yuvalar[i].komut};
+
+        void TercihSec(int i)
+        {
+            if(kusanma==null)
+            {
+                if(deneme==null) return;
+                if(i==0) OrsSec(!deneme.muska,deneme.koz);
+                else OrsSec(deneme.muska,!deneme.koz);
+                return;
+            }
+            if(kusanma.id!=seciliEsya || i<0 || i>=kusanma.yuvalar.Length) return;
+            var y=kusanma.yuvalar[i];
+            if(kusanma.yuvalar.Length==2)
+            {
+                for(int j=0;j<2;j++)
+                {
+                    var sec=kusanma.yuvalar[j];
+                    TercihGoster(j==0?ilkTercih:ikinciTercih,
+                        sec.ad+(j==i?" · Seçili":"")+"\n"+(sec.bos?"Boş":"Dolu"),j==i,true);
+                }
+                esyaOnayOzet.text=y.ozet;
+            }
+            else uyari.text=y.ad+"\n"+y.ozet;
+            bekleyen.Ac(KusanmaKomutu(kusanma,i));
+        }
+
+        void TercihGoster(GameObject tus,string yazi,bool secili,bool uygun)
+        {
+            tus.SetActive(true);
+            tus.GetComponent<Button>().interactable=uygun;
+            var etiket=tus.GetComponentInChildren<Text>(true);
+            etiket.text=yazi;
+            etiket.color=secili?Altin:Color.white;
+            tus.GetComponent<RawImage>().texture=secili?dugme[halk]:satir[halk];
         }
 
         void OrsSec(bool muska,bool koz)
@@ -105,23 +169,18 @@ namespace Korant.Sahne
             deneme=secim;
             void Malzeme(GameObject tus,string ad,string etki,int adet,bool secili,bool uygun)
             {
-                tus.SetActive(true);
-                var buton=tus.GetComponent<Button>();
-                buton.interactable=uygun;
-                var etiket=tus.GetComponentInChildren<Text>(true);
-                etiket.text=ad+" · "+adet+"\n"+(secili?"1 adet kullanılacak":
+                string yazi=ad+" · "+adet+"\n"+(secili?"1 adet kullanılacak":
                     uygun?etki:adet==0?"Elinde yok":"Gerekmiyor");
-                etiket.color=secili?Altin:Color.white;
-                tus.GetComponent<RawImage>().texture=secili?dugme[halk]:satir[halk];
+                TercihGoster(tus,yazi,secili,uygun);
             }
-            Malzeme(muskaTus,"Uğur Muskası","Kaybı önle",orsTeklifi.muska,muska,orsTeklifi.Bul(!muska,koz)!=null);
-            Malzeme(kozTus,"Tav Közü","Şansı artır",orsTeklifi.koz,koz,orsTeklifi.Bul(muska,!koz)!=null);
-            orsOzet.text=orsTeklifi.ozet+"\n"+deneme.olasilik;
+            Malzeme(ilkTercih,"Uğur Muskası","Kaybı önle",orsTeklifi.muska,muska,orsTeklifi.Bul(!muska,koz)!=null);
+            Malzeme(ikinciTercih,"Tav Közü","Şansı artır",orsTeklifi.koz,koz,orsTeklifi.Bul(muska,!koz)!=null);
+            esyaOnayOzet.text=orsTeklifi.ozet+"\n"+deneme.olasilik;
             bildirim.text=orsTeklifi.eksik;
             bool yeterli=orsTeklifi.Onaylanabilir;
             onay.GetComponent<Button>().interactable=yeterli;
             // Seçenekleri asıl satıra yazma. Vazgeçip tekrar açıldığında sarf seçilmemiş olur.
-            bekleyen.Ac(new Secenek {esyaId=seciliEsya, uyari=orsOzet.text, komut=yeterli?deneme.komut:""});
+            bekleyen.Ac(new Secenek {esyaId=seciliEsya, uyari=esyaOnayOzet.text, komut=yeterli?deneme.komut:""});
         }
 
         void Kaldir(bool sat)

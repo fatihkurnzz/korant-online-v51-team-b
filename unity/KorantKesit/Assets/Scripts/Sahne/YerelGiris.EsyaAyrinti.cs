@@ -8,7 +8,7 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris
     {
-        [Serializable] class AyrintiIstegi { public int id; }
+        [Serializable] class EsyaIstegi { public int id; }
         [Serializable] class NitelikSatiri
         {
             public string ad,once,sonra;
@@ -68,7 +68,7 @@ namespace Korant.Sahne
             if(!cantaAlan.activeSelf || seciliYuva<0 || seciliEsya<=0) return;
             long istek=ekran;
             int id=seciliEsya;
-            var ek=JsonUtility.ToJson(new AyrintiIstegi {id=id});
+            var ek=JsonUtility.ToJson(new EsyaIstegi {id=id});
             var json=await dunya.Menu(istek,kayitDurumu,"esyaAyrinti",Simdi,ek);
             if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || id!=seciliEsya) return;
             var bilgi=JsonUtility.FromJson<EsyaAyrintisi>(json);

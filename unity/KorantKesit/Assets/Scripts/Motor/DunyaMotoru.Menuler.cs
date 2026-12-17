@@ -7,7 +7,7 @@ namespace Korant.Motor
         const string MenuKaynagi = @"
 import { mainHero, mainId, clsOf } from './roster.js';
 import { SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf,SAFE_PLUS,UP_CHANCE } from './items.js';
-import { itemStats,fmtStat,STAT_LABEL,rqOf,meetsRq,gradeOf,GRADES,equipPlusCap } from './items.js';
+import { itemStats,fmtStat,STAT_LABEL,rqOf,meetsRq,gradeOf,GRADES,equipPlusCap,equipSlots } from './items.js';
 import { CLASSES,PRIEST_NAME } from './content.js';
 import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { used } from './util.js';
@@ -59,6 +59,37 @@ function orsTeklifi(p,it,ad,now) {
   }
   return {muska,koz,eksik,ozet,denemeler};
 }
+function yuvaAdi(slot) {
+  return SLOTS[slot]+(/^(ear|ring)[12]$/.test(slot)?' '+slot.slice(-1):'');
+}
+// Ekipmanın kendisine dokunmadan seçilen yuvada hangi örneklerin çıkarılacağını göster.
+// Son karar ve bütün yetki kontrolleri game.js item.equip içinde kalır.
+function kusanmaPlani(p,id) {
+  const it=p.items.find(x=>x.id===id);
+  if(!it || !Number.isSafeInteger(id) || id<=0) return {};
+  const eq=mainHero(p).eq;
+  if(Object.values(eq).includes(id)) return {};
+  const slots=equipSlots(it,clsOf(p),p.lvl);
+  if(!slots.length || !meetsRq(it,statTotals(p,mainId(p))) || it.p>equipPlusCap(it))
+    return {id,engel:esyaAyrinti(p,id).durum};
+  const sag=p.items.find(x=>x.id===eq.wr);
+  const ikiEl=sag && itemBase(sag.b).hands===2;
+  const cift=itemBase(it.b).hands===2;
+  const secili=ikiEl && slots.includes('wr')?'wr':slots.find(s=>!eq[s])||slots[0];
+  const yuvalar=slots.map(slot=>{
+    const cikan=[slot];
+    if(cift) cikan.push('wl');
+    if(slot==='wl' && ikiEl) cikan.push('wr');
+    const degisen=cikan.filter(s=>eq[s]!=null).map(s=>{
+      const eski=p.items.find(x=>x.id===eq[s]);
+      return yuvaAdi(s)+' · '+esyaAdi(eski.b)+' +'+eski.p+' #'+eski.id;
+    });
+    return {ad:cift?'Çift el':yuvaAdi(slot),secili:slot===secili,bos:degisen.length===0,
+      ozet:degisen.length?'Çantaya dönecek\n'+degisen.join('\n'):'Boş yuva',
+      komut:JSON.stringify({type:'item.equip',id,slot})};
+  });
+  return {id,yuvalar,dogrudan:yuvalar.length===1 && yuvalar[0].bos};
+}
 // Eşya başına istek. Dolu çantada yalnız açılan örneğin niteliklerini hesapla.
 function esyaAyrinti(p,id) {
   if(!Number.isSafeInteger(id) || id<=0) return {};
@@ -92,10 +123,11 @@ function esyaAyrinti(p,id) {
     yeni&&!meetsRq(yeni,toplam)?'Güçlendirmeden sonra niteliklerin yetersiz kalacak.':
     takili?'Kuşanıldı':'Kuşanma şartları sağlandı.';
   return {id,ad:esyaAdi(it.b)+' +'+it.p, derece:GRADES[gradeOf(it.b,it.g)].name+(it.r?' · Su verilmiş':''),
-    siniflar, yuva:(b.hands===2?'Çift el':b.slots.map(s=>SLOTS[s]).join(' / '))+' · Sv. '+b.req,
+    siniflar, yuva:(b.hands===2?'Çift el':b.slots.map(yuvaAdi).join(' / '))+' · Sv. '+b.req,
     durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
 }
 function panel(p,key,now,data) {
+  if(key==='kusanma') return JSON.stringify(kusanmaPlani(p,data.id));
   if(key==='esyaAyrinti') return JSON.stringify(esyaAyrinti(p,data.id));
   if(key==='savasOdulu') {
     let puan='';
@@ -142,7 +174,7 @@ function panel(p,key,now,data) {
       const equipped=equippedIds(p);
       for(const it of [...p.items].sort((a,b)=>Number(b.id===t?.f?.buyId)-Number(a.id===t?.f?.buyId))){
         const slot=Object.keys(h.eq).find(k=>h.eq[k]===it.id);
-        const ad=esya(it)+(it.r?' · Su verilmiş':'')+(slot?'  ·  '+SLOTS[slot]:'');
+        const ad=esya(it)+(it.r?' · Su verilmiş':'')+(slot?'  ·  '+yuvaAdi(slot):'');
         if(key==='canta') row(ad,slot?'Çıkar':'Kuşan',slot?{type:'item.unequip',slot}:{type:'item.equip',id:it.id});
         else if(it.p>=maxPlusOf(it)) row(ad,'En yüksek');
         else {
@@ -151,6 +183,7 @@ function panel(p,key,now,data) {
           Object.assign(rows[rows.length-1],{ors,komut:sade.komut});
         }
         const secim=rows[rows.length-1];
+        if(key==='canta' && !slot) secim.kusan=true;
         if(key==='canta' && !equipped.has(it.id)){
           secim.sat=JSON.stringify({type:'item.sell',ids:[it.id]});
           secim.parcala=JSON.stringify({type:'item.dismantle',ids:[it.id]});

@@ -41,6 +41,23 @@ namespace Korant.Motor
     }
 
     [Serializable]
+    public sealed class EkipmanYuvasi
+    {
+        public string ad,ozet,komut;
+        public bool secili,bos;
+    }
+
+    [Serializable]
+    public sealed class KusanmaPlani
+    {
+        public int id;
+        public string engel;
+        public bool dogrudan;
+        public EkipmanYuvasi[] yuvalar;
+        public int Onerilen => yuvalar == null ? -1 : Array.FindIndex(yuvalar, y=>y.secili);
+    }
+
+    [Serializable]
     public sealed class OrsDenemesi
     {
         public bool muska, koz;
