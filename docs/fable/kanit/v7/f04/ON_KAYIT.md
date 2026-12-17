@@ -34,3 +34,12 @@ Tanım: `E(N, r, k) = H1_k + ort(first65(N, r) − first65(0, aktif))`, eşli fa
 `avci_tani` (N=32, tohum tabanı 8800000; bu belgeden önce, ödül eklenmeden ölçüldü): standart rota Nadir +5/+7'de %97–100; derin rota
 Nadir +5'te %0–100 (çoğu %44–97), Nadir +7'de %22–100, Standart +4'te %0–25. Ödül farkı yoktu (derin rota baskın biçimde kötü seçenekti).
 Karar: yalnız tam bitirişte +1 Usta taşı (günde en çok +2). Ö5 defteri bu ödülle koşulur; defter kapıları bozulursa ödül geri alınır.
+
+## EK-1 (17.12.2026, H1 ve Han sonuçları okunmadan önce)
+- **Keşif Premium çarpanı (`KESIF.premMult = 2`) bu adayda değiştirilmez.** V7 K-03 "kademeyle orantılı Keşif" ister; ancak her kademe için
+  2× mevcut üyelerin kazanılmış hakkı, "Premium 2×" etiketi ve simgesi onaylı ekran, `tools/kabul/ni3_denetim.mjs` V3 maddesi de bu değere
+  bağlıdır. Kademeye göre ayrı çarpan (ör. 1,33/1,67/2) Bronz ve Gümüş'ün mevcut hakkını düşürür: ürün kararı gerektirir, açık madde olarak
+  bildirilir. Ö2 ölçümü `k4x4` rotasında dört kademeyi ayrı gösterir; karar bu sayılarla verilebilir.
+- Tam H1 politikası Keşif ve Han kullanmaz (`KESIF_ROTA=aktif`, Han hakkı 0 ile bayt eşit). Han günlük hakkı N ≠ 2 seçilirse `han.js` içindeki
+  tek sayı değişir; H1 yeniden tam koşulmaz, 16 yörüngelik örneklemin ham kaydı aynı çıkarsa H1 sonucu son aday için geçerli sayılır.
+- K1/K2 ölçümü `xp_r23/k1k2` ile aynı komut ve açık tohumlarla (gear/zayıf N=64 varsayılan OFF, eşit bütçe `H1_EQUAL_N=8`, bootstrap 667000003) yenilenir.

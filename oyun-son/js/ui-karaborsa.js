@@ -68,7 +68,7 @@ ACT.kbBuy = d => {
   const shelf = w.data;
   confirmBox('Karaborsa', `${detail}<br>Alınsın mı?`, async () => {
     if (cur() !== w || w.data !== shelf || now() >= shelf.ends) return toast('Raf yenilendi. Yeni fiyatı kontrol et.');
-    const r = await run('karaborsa.buy', { i: o.i });
+    const r = await run('karaborsa.buy', { i: o.i, ends: shelf.ends, price: o.price });
     icmSoz(r ? 'basari' : 'basarisizlik');
     if (!r) return;
     lootToast(r.loot);

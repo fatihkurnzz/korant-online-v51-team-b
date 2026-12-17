@@ -4456,6 +4456,8 @@ export const EN_EXTRA = {
   "Küpesi": "Earring",
   "Yüzüğü": "Ring",
   "Bu rafı bu dönem zaten aldın.": "You already bought this shelf this period.",
+  "Raf yenilendi. Yeni rafı ve fiyatı kontrol et.": "The shelf has refreshed. Check the new shelf and price.",
+  "Raf yenilendi. Yeni fiyatı kontrol et.": "The shelf has refreshed. Check the new price.",
   "Kül Dilli": "The Ash-Tongued",
   "Sönmüş Ocak": "The Dead Hearth",
   "Gölge Kâtibi": "The Shadow Scribe",
