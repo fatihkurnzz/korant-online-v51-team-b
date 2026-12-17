@@ -100,7 +100,7 @@ namespace Korant.Motor
                 "sezon" or "sezonSira" or "sezonSon"=>"season.view",
                 "arena"=>"arena.list","hisar"=>"hisar.view","nobet"=>"nobet.view","ilan"=>"market.list","benim"=>"market.mine",
                 "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"
-                    or "k_yonetim" or "k_yetki" or "k_basvuru" or "k_duyuru" or "k_tanitim"=>"clan.view",
+                    or "k_yonetim" or "k_yetki" or "k_basvuru" or "k_duyuru" or "k_tanitim" or "k_tesis"=>"clan.view",
                 _=>null
             };
             return tur==null ? null : "{\"type\":\""+tur+"\"}";

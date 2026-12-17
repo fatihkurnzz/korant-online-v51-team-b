@@ -89,7 +89,7 @@ static class KlanYetkiTest
         for(int i=1;i<=3;i++)
         {
             zaman.Simdi+=60000;
-            var yeni=m.HesapIslemi("local","char.create",JsonSerializer.Serialize(new{name=adlar[i-1],race=halk,cls="warrior"}),zaman);
+            var yeni=m.HesapIslemi("local","char.create",JsonSerializer.Serialize(new{name=adlar[i-1],race=halk,cls=i==2?"mage":"warrior"}),zaman);
             Bekle(yeni.Tamam,"Karakter "+yeni.Kod);
             Yap(i,"{\"type\":\"tut.skip\"}");
         }
@@ -170,6 +170,7 @@ static class KlanYetkiTest
         Yap(2,Ayar(2,"k_duyuru","yaz:klanDuyuru",uzun));
         var satirlar=Ac(3,"k_duyuru");
         Bekle(satirlar.All(x=>Ad(x).Length<=26) && string.Concat(satirlar.Select(Ad))==uzun,"400 karakter kayıpsız okuma");
+        Bekle(Yol(Ac(3,"k_sancak"),"k_duyuru"),"Sancakta uzun duyuru bağlantısı");
         Console.WriteLine("Klan · "+halk+" · üye duyurusu, tanıtım, 400 karakter ve güç eşiği geçti");
         Bekle(Var(Ac(2,"k_yetki"),"Üye çıkarma"),"Yardımcı yetki özeti");
         Yap(2,Rutbe(2,3,"kidemli"));
@@ -210,6 +211,57 @@ static class KlanYetkiTest
         var red=m.Gonder(3,eskiDavet,zaman);
         Bekle(!red.Tamam && red.Kod=="clan-closed" && Durum(3)["clan"]==null,"Süresi biten davet");
         Bekle(Al(3,"klan","clan.apply")==basvur,"Süre sonrası başvuru");
+
+        m.DepoYukle(acikKlan);
+        Yap(2,Al(2,"klan","clan.join"));
+        Bekle(Yol(Ac(1,"k_hq"),"k_tesis") && Var(Ac(1,"k_tesis"),"Hazine · 0 Akçe"),"Tesis yolu");
+        var yetersiz=Ac(1,"k_tesis");
+        Bekle(yetersiz.Count(x=>(string)x["etiket"]=="Akçe eksik" && Komut(x)=="")==5,"Beş tesisin hazine sınırı");
+        Yap(1,"{\"type\":\"clan.hqup\",\"id\":\"demirhane\"}","no-treasury");
+        foreach(int id in new[]{1,2,1,2})
+            Yap(id,Onay(Ac(id,"k_hazine").Single(x=>Ad(x).StartsWith("5000 Akçe ·"))));
+        var kasa=m.DepoJson();
+        var an=zaman.Simdi;
+        int Ucret()
+        {
+            var satir=JsonNode.Parse(m.Menu(m.OyuncuJson(2),"anvil",zaman.Simdi))["rows"][0];
+            return int.Parse(((string)satir["ors"]["ozet"]).Split('\n')[1].Split(' ')[0]);
+        }
+        var fiyat=Ucret();
+        foreach(var (tesis,bedel) in new[]{("talim",15000),("demirhane",12000),("ambar",12000),("gozcu",15000),("sancak",20000)})
+        {
+            m.DepoYukle(kasa);
+            zaman.Simdi=an;
+            var sec=Ac(1,"k_tesis").Single(x=>Komut(x)!="" && (string)JsonNode.Parse(Komut(x))["id"]==tesis);
+            var baslat=Onay(sec);
+            Bekle(((string)sec["uyari"]).Contains(bedel+" Akçe") && Ad(sec).Contains("10 dk"),"Tutar ve süre "+tesis);
+            Bekle(Ac(2,"k_tesis").All(x=>Komut(x)==""),"Üye tesis yükseltemez");
+            Yap(2,baslat,"no-perm");
+            var sonuc=Yap(1,baslat);
+            long bitti=(long)sonuc["end"];
+            Bekle(bitti==zaman.Simdi+600000 && (int)sonuc["tre"]==20000-bedel,"Hazine ve yapım süresi");
+            Yap(1,baslat,"hq-busy");
+            Yukle();
+            zaman.Simdi=bitti-6101;
+            var veri=Yap(2,ToplulukSorgusu.Oku("k_tesis"));
+            var pano=JsonNode.Parse(m.Menu(m.OyuncuJson(2),"k_tesis",zaman.Simdi,veri.ToJsonString()));
+            Bekle(zaman.Simdi==bitti-1 && (long)pano["yenile"]==bitti && (string)pano["sayac"]=="Yapım" &&
+                (int)veri["clan"]["hq"]["tre"]==20000-bedel && Ucret()==fiyat,"Süre dolmadan bonus yok");
+            zaman.Simdi=bitti;
+            var tamam=m.Gonder(2,"{\"type\":\"ping\"}",zaman);
+            Bekle(tamam.Tamam && (int)Durum(2)["clanTag"]["f"][tesis]==1,"Üyeye zamanında yansıdı "+tesis);
+            var yeniFiyat=Ucret();
+            Bekle(tesis=="demirhane"?yeniFiyat<fiyat:yeniFiyat==fiyat,"Demirhane etkisi "+tesis+" "+fiyat+" / "+yeniFiyat);
+            if(tesis=="demirhane"){
+                var satir=JsonNode.Parse(m.Menu(m.OyuncuJson(2),"anvil",zaman.Simdi))["rows"][0];
+                int para=(int)Durum(2)["akce"];
+                Yap(2,Komut(satir));
+                Bekle((int)Durum(2)["akce"]==para-yeniFiyat,"Örs gerçek bedeli");
+            }
+            Yap(1,baslat,"hq-cap");
+            Bekle(Var(Ac(1,"k_tesis"),"Hazine · "+(20000-bedel)+" Akçe"),"Tek ödeme "+tesis);
+        }
+        Console.WriteLine($"Karargâh · {halk} · 5 tesis, 599999/600000 ms, tek hazine ödemesi ve Örs indirimi geçti");
 
         m.DepoYukle(acikKlan);
         zaman.Botlar=true;

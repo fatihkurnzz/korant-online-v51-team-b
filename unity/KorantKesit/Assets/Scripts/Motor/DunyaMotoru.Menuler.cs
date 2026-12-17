@@ -380,7 +380,10 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key==='nobet') {
+      if(key==='k_tesis' && data.clan) {
+        etkinlik=klanTesisleri(data.clan,now,row,link);
+        baslik=etkinlik.baslik;
+      } else if(key==='nobet') {
         etkinlik=kristalNobeti(p,now,data,row);
         baslik=etkinlik.baslik;
       } else if(key.startsWith('avci:')||key.startsWith('avciBilgi:')) {

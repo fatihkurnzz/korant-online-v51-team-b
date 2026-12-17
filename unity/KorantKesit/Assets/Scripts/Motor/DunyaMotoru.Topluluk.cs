@@ -314,6 +314,7 @@ function topluluk(p,key,now,row,link,data) {
     case 'k_hq':
       row(c.name+' · Sv. '+c.lvl+' · '+c.xp+' XP');
       link('Üyeler','uyeler');link('Görev panosu','k_gorev');link('Klan dükkânı','k_dukkan');link('Klan hazinesi','k_hazine');
+      link('Karargâh tesisleri','k_tesis');
       link('Klan sohbeti','sohbet:c');link('Oba Avı ve Hisar','k_av');link('Sancak Direği','k_sancak');
       link('Klan yönetimi · '+RANKS[data.me.rank].name,'k_yonetim');
       if(can(data.me.rank,'invite')) link('Başvurular · '+c.apps.length,'k_basvuru');
@@ -373,7 +374,8 @@ function topluluk(p,key,now,row,link,data) {
       return 'Oba Avı ve Hisar';
     case 'k_sancak':
       row(c.name+' · '+c.members.length+'/'+c.cap+' üye');
-      row(c.notice||'Klan duyurusu yok.');
+      if(c.notice) link('Klan duyurusunu oku','k_duyuru');
+      else row('Klan duyurusu yok.');
       return 'Sancak Direği';
     default: throw Error('Bilinmeyen pencere: '+key);
   }

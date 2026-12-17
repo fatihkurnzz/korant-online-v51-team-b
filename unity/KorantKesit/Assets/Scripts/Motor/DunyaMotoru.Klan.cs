@@ -3,7 +3,28 @@ namespace Korant.Motor
     public sealed partial class DunyaMotoru
     {
         const string KlanKaynagi = @"
-import { RANKS,RANK_KEYS,PERMS,can } from './clan.js';
+import { RANKS,RANK_KEYS,PERMS,can,HQ_FAC,HQ_KEYS,HQ_MAX,hqLvl,hqCost,hqTime } from './clan.js';
+
+function klanTesisleri(c,now,row,link) {
+  const h=c.hq, u=h.up;
+  row('Hazine · '+h.tre+' Akçe','Bağış',null,'k_hazine');
+  if(u) row(HQ_FAC[u.id].name+' · Sv. '+u.to+' yapılıyor · '+u.by);
+  if(!h.can) row('Reis veya Yardımcı yükseltme başlatabilir.');
+  for(const id of HQ_KEYS) {
+    const f=HQ_FAC[id], n=hqLvl(h.fac,id), to=n+1, tam=n>=HQ_MAX;
+    const bonus=l=>f.unit==='%'?(f.per<0?'-%':'+%')+Math.abs(f.per)*l:'+'+f.per*l+' üye';
+    const etki=f.desc+' · '+(n?bonus(n):'Yok')+(tam?'':' › '+bonus(to));
+    const bedel=tam?0:hqCost(id,to), dakika=tam?0:hqTime(to)/60000;
+    const engel=tam?'En yüksek':n>=h.cap?'Klan Sv. '+(2*to-1):!h.can?'Yetki yok':
+      u?(u.id===id?'Yapılıyor':'Sıra dolu'):h.tre<bedel?'Akçe eksik':'';
+    const ad=f.name+' · Sv. '+n;
+    row(ad+(tam?'':' · '+bedel+' Akçe · '+dakika+' dk'),engel||'Yükselt',
+      engel?null:{type:'clan.hqup',id},'',engel?'':ad+' › '+to+' · '+dakika+' dk\n'+etki+
+      '\nKlan hazinesinden '+bedel+' Akçe harcansın mı? Kalan '+(h.tre-bedel)+' Akçe.');
+    row(etki);
+  }
+  return {baslik:'Karargâh tesisleri',yenile:u?.end>now?u.end:0,sayac:'Yapım'};
+}
 
 function klanBul(p,d,row,link) {
   if(p.clan){

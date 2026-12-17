@@ -134,12 +134,15 @@ Unity ve cihazda özellikle uzun adları, son üye uyarısını, Vazgeç düğme
 
 Klan kartı üye listesini, tanıtımı ve başvuru eşiğini gösterir. Duyuru yalnızca üyeler içindir. Yönetimde her düzenleme tek alan gönderir. Boş metni onaylamak o alanı siler. `--klan-yetki` yetkisiz değişikliği, 400 karakteri, altı dolu satır sınırını, yüksek güç eşiğini ve kayıt dönüşünde alanların ayrılığını denetler. Unity klavyesinde çok satırlı girişten sayısal güç alanına, sonra da tek satırlı sohbete geçişi sına.
 
+Karargâh tesislerinde hazine, maliyet, süre, mevcut etki ve sonraki seviye görünür. `--klan-yetki` iki halkta aynı 20.000 Akçelik kayıttan beş ayrı ilk yükseltme başlatır. Yetkisiz işlem, yetersiz hazine, ikinci ödeme ve seviye sınırını denetler. Kontrollü saatte 599.999 ve 600.000 ms anlarını karşılaştırır. Demirhane tamamlandığında üyenin Büyük Örs önizlemesi ile işlemde kesilen Akçe eşleşmelidir. Uygulamanın arka plandan dönüşü ve sayaç yenilemesi cihazda açık.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `klFac` | Karargâh → Karargâh tesisleri | Cihazda onay, süre dolumu ve arka plandan dönüş |
 | `clanApply`, `clanUnapply`, `clanJoin`, `clanDecline`, `klInvite` | Klan bul ve oyuncu kartı | Süresi geçen davet ve kayıt dönüşü |
 | `clanPage`, `klNotice`, `klNoticeSave` | Klan bul → Tanıtım ve üyeler, Klan yönetimi → Duyuru, tanıtım veya en düşük güç | Klavye geçişleri ve uzun metinler |
 | `klAccept`, `klReject`, `klOpen`, `klMember`, `klRank`, `klKick`, `klTransfer`, `clanLeave` | Karargâh → Yönetim, Başvurular veya Üyeler | Yetki kaybı, işlem onayı ve eski sayfaya dönüş |
