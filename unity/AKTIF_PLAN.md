@@ -118,6 +118,10 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --oda` geçici kayıt kopyasında rünlü Mühürlü Oda ile normal savaş ayrımını ve hız kısıtını sınar. Önceki örnek yalnız tahtanın kendi hamlelerini denetliyordu. Rün işaretinin C# kayıt nesnesine aktarılması da zorunlu. Webdeki FAST_OFF listesi ve ortak savaş kuralı korundu. Kısıtlı karşılaşmada kayıtlı hız tercihini değiştirmeden 1× kullan. Yerel oyuncuda demoyu kapat. Atlamada motorun seçimini oyuncu yerine değiştirme. Gerçek Mühürlü Oda hakkıyla giriş, hareket temposu, demo sonrası manuel kontrol, ödül eşliği ve cihazda kesinti testi açık.
 
+### Genel menü ve geri dönüş
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
+
 ### Kristal Nöbeti
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --nobet` iki halkın yerel dünyasında tekli mücadeleyi, ortak odayı ve sandığı sınar. 65. seviye başlangıç karakterleri sentetiktir. Tam etkinlik senaryosunda dalgalar, Lav Yürek, katkılar ve sandık oyun komutlarıyla oluşur. Ayrı bitiş örnekleri haftalık sınırı denetler.

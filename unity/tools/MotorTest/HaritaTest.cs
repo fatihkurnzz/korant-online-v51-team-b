@@ -7,6 +7,48 @@ static class HaritaTest
     {
         if(!ok) throw new Exception("Harita erişimi veya levha yerleşimi hatalı");
     }
+    static void Sayfalar()
+    {
+        foreach(var (w,h) in new[]{(500,300),(568,320),(667,375),(840,330),(780,384),(960,723),(2200,990)})
+        {
+            var panel=Canta.Panel(w,h);
+            int adet=DefterDuzeni.Adet(h);
+            Kontrol(adet==(h<450?4:5));
+            float ust=.83f;
+            for(int i=0;i<adet;i++)
+            {
+                var a=DefterDuzeni.Satir(i,adet);
+                Kontrol(a.h*panel.boy*h>=44 && DefterDuzeni.TusEn*panel.en*w>=44 &&
+                    a.y>=.223f && a.y+a.h<=ust);
+                ust=a.y;
+            }
+        }
+        for(int h=300;h<=1200;h++)
+        {
+            int adet=DefterDuzeni.Adet(h);
+            Kontrol(DefterDuzeni.Satir(0,adet).h*Canta.Panel(500,h).boy*h>=44);
+        }
+        foreach(string k in new[]{"nobet","posta","sefer","anvil","canta","ekipman","portre"})
+        foreach(int once in new[]{4,5})
+        foreach(int uzunluk in new[]{0,1,4,5,6,8,9,15,16,120,702})
+        {
+            int n=DefterDuzeni.Kapasite(k,once);
+            int yeni=DefterDuzeni.Kapasite(k,9-once);
+            if(k=="anvil" || k=="canta") Kontrol(n==15 && n==yeni);
+            if(ProfilPortresi.Kartlar(k)) Kontrol(n==yeni && n==ProfilPortresi.Adet(k));
+            int say=0;
+            for(int s=0;s<=DefterDuzeni.SonSayfa(uzunluk,n);s++)
+            {
+                int ilk=s*n;
+                int don=DefterDuzeni.Sayfa(k,ilk,9-once);
+                Kontrol(don*yeni<=ilk && ilk<(don+1)*yeni && don<=DefterDuzeni.SonSayfa(uzunluk,yeni));
+                for(int i=0;i<n && ilk+i<uzunluk;i++) Kontrol(ilk+i==say++);
+            }
+            Kontrol(say==uzunluk);
+        }
+        Console.WriteLine("T07/T34 · 901 yükseklik, 4/5 satır, 44 px, 7 menüde sayfalama ve ilk kayda dönüş GEÇTİ");
+    }
+
     static void SehirKisayollari()
     {
         for(int halk=0;halk<2;halk++)
@@ -40,6 +82,7 @@ static class HaritaTest
 
     public static void Sina()
     {
+        Sayfalar();
         SehirKisayollari();
         int say=0;
         foreach(bool k in new[]{false,true})

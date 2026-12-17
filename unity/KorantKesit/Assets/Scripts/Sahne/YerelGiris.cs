@@ -157,6 +157,15 @@ namespace Korant.Sahne
                 alan.anchorMin = new Vector2(guvenli.xMin/en,guvenli.yMin/boy);
                 alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
                 DefterBoyutu();
+                // Açık onaya, yazı taslağına veya ayrıntıya dokunma. Listeye dönünce yeniden ölçülür.
+                if(defter && defter.activeSelf && icerik!=null && listeAdedi!=DefterDuzeni.Adet(guvenli.height) &&
+                    !bekleyen.Bekliyor && !onay.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
+                    atis==null && ayrinti==null && !cantaAlan.activeSelf && !portreAlani.activeSelf && !vsAlan.activeSelf)
+                {
+                    var ileti=bildirim.text;
+                    Doldur();
+                    bildirim.text=ileti;
+                }
                 Fon();
             }
             if (!mesgul && !kapandi && Geri() && !GeriYazida())

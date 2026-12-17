@@ -24,8 +24,8 @@ namespace Korant.Sahne
         [Serializable] class Sayfa { public Karsilasma vs; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
-        readonly GameObject[] satirTus=new GameObject[5];
-        readonly Text[] satirMetin=new Text[5];
+        readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
+        readonly Text[] satirMetin=new Text[DefterDuzeni.EnCok];
         string kayitDurumu, bolum, donemBasligi;
         long gosterilenSaniye;
         int sayfa;
@@ -33,7 +33,7 @@ namespace Korant.Sahne
         readonly TekOnay<Secenek> bekleyen=new TekOnay<Secenek>();
         [Serializable] class EsyaSonucu { public int akce,toz,from,plus; public int[] tas; public string @out; }
         GameObject vazgec;
-        readonly System.Collections.Generic.Stack<(string key,int no)> gecmis=new System.Collections.Generic.Stack<(string,int)>();
+        readonly System.Collections.Generic.Stack<(string key,int ilk)> gecmis=new System.Collections.Generic.Stack<(string,int)>();
         RawImage zemin;
         GameObject ust;
         Text uyari;
@@ -86,6 +86,30 @@ namespace Korant.Sahne
             }
         }
 
+        int listeAdedi=DefterDuzeni.EnCok;
+
+        void DonusuSakla() => gecmis.Push((bolum,sayfa*DefterDuzeni.Kapasite(bolum,listeAdedi)));
+
+        void SatirlariYerlestir()
+        {
+            int yeni=DefterDuzeni.Adet(guvenli.height);
+            if(yeni==listeAdedi) return;
+            int ilk=sayfa*DefterDuzeni.Kapasite(bolum,listeAdedi);
+            listeAdedi=yeni;
+            sayfa=DefterDuzeni.Sayfa(bolum,ilk,yeni);
+            for(int i=0;i<yeni;i++)
+            {
+                var (y,h)=DefterDuzeni.Satir(i,yeni);
+                void Tasi(RectTransform t)
+                {
+                    t.anchorMin=new Vector2(t.anchorMin.x,y);
+                    t.anchorMax=new Vector2(t.anchorMax.x,y+h);
+                }
+                Tasi(satirMetin[i].rectTransform);
+                Tasi((RectTransform)satirTus[i].transform);
+            }
+        }
+
         void DefterKur()
         {
             SehirKur(harita.transform);
@@ -108,10 +132,10 @@ namespace Korant.Sahne
             for(int j=0;j<satirTus.Length;j++)
             {
                 int n=j;
-                float y=.714f-.122f*n;
-                satirMetin[j]=Yazi(p,"",.055f,y,.61f,.115f,24);
+                var (y,h)=DefterDuzeni.Satir(n,listeAdedi);
+                satirMetin[j]=Yazi(p,"",.055f,y,.61f,h,24);
                 satirMetin[j].alignment=TextAnchor.MiddleLeft;
-                satirTus[j]=Tus(p,"İşlem",.681f,y,.268f,.115f,()=>Calistir(()=>SatirSec(n)));
+                satirTus[j]=Tus(p,"İşlem",.681f,y,DefterDuzeni.TusEn,h,()=>Calistir(()=>SatirSec(n)));
             }
             geriTus=Tus(p,"‹",.045f,.03f,.11f,Canta.GezintiBoy,()=>SayfaCevir(-1));
             sonrakiTus=Tus(p,"›",.845f,.03f,.11f,Canta.GezintiBoy,()=>SayfaCevir(1));
@@ -151,7 +175,7 @@ namespace Korant.Sahne
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
                 var once=gecmis.Peek();
-                if(await Getir(once.key,false,once.no)) { gecmis.Pop(); ust.SetActive(gecmis.Count>0); }
+                if(await Getir(once.key,false,DefterDuzeni.Sayfa(once.key,once.ilk,listeAdedi))) { gecmis.Pop(); ust.SetActive(gecmis.Count>0); }
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
@@ -254,6 +278,7 @@ namespace Korant.Sahne
             sandikSayaci=null;
             sandikHedefi=0;
             DefterBoyutu();
+            SatirlariYerlestir();
             dis.sprite=kabuk[halk];
             kemer.sprite=kabuk[halk+2];
             yollar.SetActive(false);
@@ -277,8 +302,8 @@ namespace Korant.Sahne
             if(!esyalar) CantaBosalt();
             bool kent=bolum=="sehirMenu" && SehirMenusuDoldur();
             bool profil=ProfilPortresi.Kartlar(bolum);
-            int adet=profil?ProfilPortresi.Adet(bolum):satirTus.Length;
-            int son=kent?0:esyalar?Canta.SonSayfa(icerik.rows.Length):Math.Max(0,(icerik.rows.Length-1)/adet);
+            int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
+            int son=kent?0:DefterDuzeni.SonSayfa(icerik.rows.Length,adet);
             sayfa=Mathf.Clamp(sayfa,0,son);
             konu.text=bas+(son>0?"   "+(sayfa+1)+" / "+(son+1):"");
             if(icerik.yenile>0)
@@ -327,8 +352,8 @@ namespace Korant.Sahne
             }
             for(int i=0;i<satirTus.Length;i++)
             {
-                int index=sayfa*satirTus.Length+i;
-                var s=index<icerik.rows.Length?icerik.rows[index]:null;
+                int index=sayfa*listeAdedi+i;
+                var s=i<listeAdedi && index<icerik.rows.Length?icerik.rows[index]:null;
                 string ad=s?.ad??"";
                 if(s?.hedef?.StartsWith("oku:")==true && ad.Length>32)
                     ad=ad.Substring(0,char.IsHighSurrogate(ad[30])?30:31)+"…";
@@ -348,7 +373,8 @@ namespace Korant.Sahne
         }
         async Task SatirSec(int i)
         {
-            int adet=cantaAlan.activeSelf?YuvaSayisi:portreAlani.activeSelf?ProfilPortresi.Adet(bolum):satirTus.Length;
+            int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
+            if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s); return; }
             if(s.hedef?.StartsWith("oku:")==true) { MesajOku(s); return; }
@@ -385,7 +411,7 @@ namespace Korant.Sahne
         async Task HedefAc(string hedef)
         {
             bool yeni=hedef!=bolum;
-            if(yeni) gecmis.Push((bolum,sayfa));
+            if(yeni) DonusuSakla();
             if(!await Getir(hedef) && yeni) gecmis.Pop();
         }
         void OnayIste(Secenek s)
@@ -487,7 +513,7 @@ namespace Korant.Sahne
             }
             if(tur=="battle.sweep")
             {
-                gecmis.Push((bolum,sayfa));
+                DonusuSakla();
                 if(!await Getir("seriSonuc:"+islem.n,true,0,r.SonucJson,an)) gecmis.Pop();
                 return;
             }

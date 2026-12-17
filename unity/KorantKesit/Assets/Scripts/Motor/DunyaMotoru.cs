@@ -238,7 +238,8 @@ globalThis.KorantDunya = K;
                 gecmis[i] = new KayitliHamle(a.Get(0).AsString(), checked((int)a.Get(1).AsNumber()), checked((uint)a.Get(2).AsNumber()));
             }
             var savas = new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis, o.Get("runes").AsBoolean(), o.Get("mode").AsString());
-            if(savas.Kip=="coop")
+            // Eski savaşlarda kip adı aynı olabilir. Yalnız oda belgesinin kendi komutlarını kullan.
+            if(savas.Kip=="coop" && o.Get("oda").IsString())
             {
                 savas.Oda=o.Get("oda").AsString();
                 savas.EskiOrtak=o.Get("eski").AsBoolean();

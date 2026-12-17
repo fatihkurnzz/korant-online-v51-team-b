@@ -20,8 +20,7 @@ namespace Korant.Sahne
         void DefterBoyutu()
         {
             if(!zemin) return;
-            var boyut=ProfilPortresi.Kartlar(bolum) || bolum=="canta" || bolum=="anvil" || !string.IsNullOrEmpty(icerik?.vs?.kimlik)
-                ? Canta.Panel(guvenli.width,guvenli.height) : (en:.70f,boy:.85f);
+            var boyut=Canta.Panel(guvenli.width,guvenli.height);
             var pay=new Vector2((1-boyut.en)/2,(1-boyut.boy)/2);
             zemin.rectTransform.anchorMin=pay;
             zemin.rectTransform.anchorMax=Vector2.one-pay;
@@ -39,7 +38,7 @@ namespace Korant.Sahne
             esyaBilgi=Yazi(kok,"",.245f,.56f,.20f,.19f,24);
             ayrintiTus=Tus(kok,"Ayrıntı",.01f,.29f,.22f,Canta.IslemBoy,()=>Calistir(AyrintiAc));
             orsTus=Tus(kok,"Örs",.245f,.29f,.19f,Canta.IslemBoy,()=>Calistir(async ()=>{
-                gecmis.Push((bolum,sayfa));
+                DonusuSakla();
                 if(!await Getir("anvil",true,sayfa)) gecmis.Pop();
             }));
             esyaIslem=Tus(kok,"",.035f,.018f,.37f,Canta.IslemBoy,()=>Calistir(()=>SatirSec(seciliYuva)));

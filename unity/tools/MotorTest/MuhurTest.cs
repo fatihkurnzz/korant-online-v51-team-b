@@ -143,7 +143,7 @@ static class MuhurTest
             savas["mode"]=kip;
             dunya.DepoYukle(depo.ToJsonString());
             var k=dunya.SavasOku(1);
-            if(k.Kip!=kip || k.Muhurlu) throw new Exception("Kip geçişi "+kip);
+            if(k.Kip!=kip || k.Muhurlu || k.Oda!=null || k.Bitir!=null) throw new Exception("Kip geçişi "+kip);
             foreach(int hiz in new[]{0,1,2,3,4})
                 if(k.Hiz(hiz)!=((kip=="stage"||kip=="worm") && (hiz==2||hiz==3)?hiz:1))
                     throw new Exception("Savaş hızı "+kip);
