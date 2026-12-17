@@ -101,8 +101,15 @@ static class KlanTest
             var panel=Oku(json);
             var yerel=DateTimeOffset.FromUnixTimeMilliseconds(t).ToOffset(TimeSpan.FromHours(3));
             int kac=key=="k_dukkan"?7-((int)yerel.DayOfWeek+6)%7:
-                key=="k_hazine"||key=="k_gorev"?1:0;
+                key=="k_hazine"||key=="k_gorev"||key=="k_av"?1:0;
             long beklenen=kac==0?0:new DateTimeOffset(yerel.Date.AddDays(kac),yerel.Offset).ToUnixTimeMilliseconds();
+            // Günlük Oba Avı ile cumartesi kuşatmasının ilk değişen hakkını izle.
+            if(key=="k_av" && yerel.DayOfWeek==DayOfWeek.Saturday)
+            {
+                var acilis=new DateTimeOffset(yerel.Date.AddHours(20),yerel.Offset);
+                var son=acilis.AddMinutes(30);
+                if(yerel<son) beklenen=(yerel<acilis?acilis:son).ToUnixTimeMilliseconds();
+            }
             Bekle(panel.GetProperty("yenile").GetInt64()==beklenen,key+" dönem sınırı");
             return panel.GetProperty("rows").EnumerateArray().ToArray();
         }
