@@ -104,6 +104,7 @@ function diyar(p,key,now,row,link,data) {
           row(t.name+' · '+(bitmis?'Sv. '+t.lvl+' gerekli':onceki.name+' zorluğunu tamamla'),'Kilitli');
         }
       }
+      link('Hızlı Av','hizliAv');
       link('Diyar Haritası · '+STAGE_TIERS[secili].name,'diyarHarita');
       return 'Sefer · '+STAGE_TIERS[secili].name;
     }
@@ -131,18 +132,6 @@ function diyar(p,key,now,row,link,data) {
       }
       return zone.name+' · '+STAGE_TIERS[tier].name;
     }
-    case 'kesif':
-      if(!p.kesif) {
-        for(const [dur,x] of Object.entries(KESIF.durs)){
-          const ad=(x.ms<3600000?x.ms/60000+' dakika':x.ms/3600000+' saat')+(x.prem?' · Premium':'');
-          row(ad,'Keşfe çık',{type:'kesif.start',dur},'',ad+' · Keşifteyken savaşa giremezsin.');
-        }
-      } else if(kesifDone(p,now)) row('Keşif tamamlandı','Ödülü al',{type:'kesif.claim',id:p.kesif.id});
-      else {
-        row('Kalan süre · '+Math.ceil((p.kesif.end-now)/60000)+' dakika','Yenile',null,'kesif');
-        row('Keşfi sonlandır','Erken dön',{type:'kesif.cancel'},'','Erken dönüşte ödül alamazsın. Dönülsün mü?');
-      }
-      return 'Keşif';
     case 'zindan':
       if(p.lvl<UNLOCK.seal || !p.seals) row('Mühürlü Oda',p.lvl<UNLOCK.seal?'Sv. '+UNLOCK.seal:'Taş gerekli');
       else savas('Mühürlü Oda · 1 Mühür Taşı','seal',UNLOCK.seal);

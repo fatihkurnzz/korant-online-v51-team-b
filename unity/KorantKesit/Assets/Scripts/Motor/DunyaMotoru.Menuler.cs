@@ -269,6 +269,13 @@ function panel(p,key,now,data) {
       etkinlik=dukkanMenusu(p,key,now,row,link,step);
       baslik=etkinlik.baslik;
       break;
+    case 'kesif': case 'hizliAv':
+      etkinlik=key==='kesif'?kesifPanosu(p,now,row,link):hizliAv(p,now,data,row,link);
+      baslik=etkinlik.baslik;
+      break;
+    case 'avSonucu':
+      baslik=avRaporu(p,data,row);
+      break;
     case 'wheel': case 'carkGunluk': case 'carkParca':
       baslik=carkMenusu(p,key,row,link);
       break;

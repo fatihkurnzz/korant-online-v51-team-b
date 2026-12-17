@@ -12,6 +12,7 @@ namespace Korant.Motor
 
         public static string Sorgu(string yol)
         {
+            if(yol=="hizliAv") return "{\"type\":\"quick.info\"}";
             if(!yol.StartsWith("vs:",StringComparison.Ordinal)) return null;
             var m=Regex.Match(yol,@"\Avs:([0-9]):([1-9][0-9]?-[1-9][0-9]?)\z");
             if(!m.Success) throw new ArgumentException("Geçersiz sefer.");

@@ -19,6 +19,100 @@ import { KOZ_MILLI_UNITS,KOZ_WHOLE_UNITS } from './katki.js';
 import { avciPreviewV3,avciResultKind,avciRoute } from './avci.js';
 import { modNow,modLines,modBonusLines } from './pvp.js';
 
+import { HAV,havFreeLeft } from './kesif.js';
+import { kesifReward } from './kesifops.js';
+
+function kesifPanosu(p,now,row,link) {
+  const k=p.kesif, baslik='Keşif';
+  const miktar=x=>x.akce+' Akçe · '+x.xp+' XP';
+  if(k) {
+    const bitti=kesifDone(p,now);
+    row('Aşama '+k.stage+' · Ödül ×'+k.mult+' · '+miktar(k));
+    if(bitti) row('Keşif tamamlandı','Ödülü al',{type:'kesif.claim',id:k.id});
+    else {
+      row('Keşif sürerken savaşa giremezsin.');
+      row('Keşfi sonlandır','Erken dön',{type:'kesif.cancel'},'','Erken dönüşte ödül alamazsın. Dönülsün mü?');
+    }
+    return {baslik,yenile:bitti?0:k.end,sayac:'Kalan'};
+  }
+  const uye=premTier(p,now), carpan=uye?KESIF.premMult:1, nobet=nobetLocked(p,now);
+  let yenile=0,sayac='';
+  if(uye) {yenile=p.premium.until;sayac='Üyelik sonu';}
+  if(nobet) {
+    const bitis=slotAt(p.nobet.br,p.nobet.start,now).end;
+    if(!yenile||bitis<yenile) {yenile=bitis;sayac='Nöbet';}
+  }
+  for(const [dur,x] of Object.entries(KESIF.durs)){
+    const sure=x.ms<3600000?x.ms/60000+' dakika':x.ms/3600000+' saat';
+    const kilit=p.battle?'Savaş sürüyor':nobet?'Nöbet sürüyor':x.prem&&!uye?'Premium':'';
+    if(x.prem&&!uye) {row(sure+' · Üyelere özel',kilit);continue;}
+    const odul=kesifReward(p,dur,carpan);
+    const ad=sure+' · '+miktar(odul);
+    row(ad,kilit||'Keşfe çık',kilit?null:{type:'kesif.start',dur},'',
+        kilit?'':ad+' · Keşifteyken savaşa giremezsin. Başlansın mı?');
+  }
+  row('Kısa keşiflerin saatlik verimi daha yüksek.'+(uye?' Üyelik bonusu ×'+carpan+' dahil.':''));
+  link('Hızlı Av','hizliAv');
+  return {baslik,yenile,sayac};
+}
+
+function hizliAv(p,now,bilgi,row,link) {
+  let yenile=nextDayAt(now),sayac='Yenilenme';
+  function sinir(t,ad) {
+    if(t>now && t<yenile) { yenile=t;sayac=ad; }
+  }
+  const bekle=havCd(p,now)>0, uye=premTier(p,now);
+  const kalan=havFreeLeft(p,uye),jeton=p.avTok||0;
+  sinir(p.hav?.until,'Bekleme');
+  sinir(p.premium?.until,'Üyelik sonu');
+  sinir(p.kesif?.end,'Keşif');
+  if(nobetLocked(p,now)) sinir(slotAt(p.nobet.br,p.nobet.start,now).end,'Nöbet');
+  const tanim=seferTanimi(p,'vs:0:'+bilgi.stage);
+  const d=tanim?.d;
+  const guncel=bilgi.cdUntil===(p.hav?.until||0) && bilgi.tok===jeton && bilgi.free===kalan && bilgi.prem===uye;
+  if(!guncel) row('Av bilgilerini güncelle.','Yenile',null,'hizliAv');
+  else if(p.tut && !p.tut.end) link('Önce öğreticiyi tamamla.','rehber');
+  else if(!d || d.kind!=='mob'||d.energy!==bilgi.energy) row('Uygun av bulunamadı.','Yenile',null,'hizliAv');
+  else {
+    const ad=d.id+' · '+d.name+' · '+d.energy+' enerji';
+    if(bekle) {
+      row(ad,'Beklemede');
+      row('Hızlı Av ve sefer savaşı aynı süreyi bekler.');
+      row('Hızlı Av jetonu · '+jeton,jeton?'Jeton kullan':'Jeton yok',jeton?{type:'quick.skip',via:'tok'}:null,'',
+          jeton?'Beklemeyi kaldırmak için 1 Hızlı Av jetonu kullanılsın mı?':'');
+      if(uye) row('Günlük üyelik hakkı · '+kalan+'/'+HAV.premFree,kalan?'Hakkı kullan':'Hak bitti',
+          kalan?{type:'quick.skip',via:'prem'}:null,'',kalan?'Beklemeyi kaldırmak için 1 üyelik hakkı kullanılsın mı?':'');
+    } else {
+      const uygun=bilgi.ok===true && !bilgi.why && !p.battle && !kesifActive(p,now) && !nobetLocked(p,now) && p.energy>=d.energy && !bagFull(p);
+      row(ad,uygun?'Avı başlat':'Kapalı',uygun?{type:'quick.run',stage:d.id}:null,'',
+        uygun?ad+' · Yenilgi halinde enerji iade edilmez. Av başlasın mı?':'');
+      if(uygun) row('Zaferden sonra sefer ve av için '+(HAV.cdMs/60000)+' dakika beklersin.');
+      else {
+        if(bilgi.why==='no-energy') sinir(p.energyAt+(d.energy-p.energy)*ENERGY.regenMs,'Enerji');
+        if(kesifActive(p,now)) link('Önce keşiften dönmelisin.','kesif');
+        else if(bagFull(p)) link('Çantada yer aç.','canta');
+        else row(bilgi.msg||'Şu anda ava çıkamazsın.');
+      }
+      row('Hızlı Av jetonu · '+jeton+(uye?' · Üyelik hakkı '+kalan+'/'+HAV.premFree:''));
+    }
+    if(!bekle) link('Aşama önizlemesi','vs:0:'+d.id);
+  }
+  return {baslik:'Hızlı Av',yenile,sayac};
+}
+
+function avRaporu(p,r,row) {
+  if(r.hunt!==1||typeof r.win!=='boolean'||!r.stage) return 'Hızlı Av';
+  row(r.stage+' · '+r.title,r.win?r.stars+' yıldız':'Yenilgi');
+  row('+'+r.akce+' Akçe · +'+r.xp+' XP'+(r.levels?' · +'+r.levels+' seviye':''));
+  row(p.energy+' enerji kaldı.');
+  if(r.win) {
+    row('Sefer ve av için '+(HAV.cdMs/60000)+' dakika bekleme başladı.');
+    for(const ad of odulSatirlari(r)) row(ad);
+    if(!r.loot?.length) row('Eşya düşmedi.');
+  } else row('Bekleme başlamadı.');
+  return r.win?'Hızlı Av · Zafer':'Hızlı Av · Yenilgi';
+}
+
 function avciPanosu(p,key,now,row) {
   const kod=key.split(':')[1], w=RULES.well;
   if(!/^avci(Bilgi)?:[01]{3}$/.test(key)||p.lvl<UNLOCK.well) return null;
@@ -177,7 +271,8 @@ function seferOnizle(p,key,now,data,row,link) {
   const hak=boss?(yildiz?'Günlük tek hak girişte kullanılır.':'İlk zafere kadar serbest deneme.'):
     yildiz!==3?'Seri savaş için 3 yıldız kazan.':p.lvl<UNLOCK.sweep?'Seri savaş Sv. '+UNLOCK.sweep+' ile açılır.':'';
   const bilgi=d.title+(hak?' · '+hak:'')+' · Sv. '+d.lvl+' · '+d.waves.length+' dalga · '+d.energy+' enerji';
-  row(d.name,engel||'Savaşa gir',engel?null:{type:'battle.start',stage:id,tier},'',bilgi);
+  if(engel==='Av beklemesi') row(d.name,'Av beklemesi',null,'hizliAv');
+  else row(d.name,engel||'Savaşa gir',engel?null:{type:'battle.start',stage:id,tier},'',bilgi);
   link('Karakter','karakter');
   if(!engel && !boss && yildiz===3 && p.lvl>=UNLOCK.sweep) {
     for(const n of [5,10]) row(d.name,'Seri ×'+n,{type:'battle.sweep',stage:id,tier,n},'',

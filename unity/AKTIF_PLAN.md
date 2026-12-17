@@ -198,12 +198,22 @@ Git düğmesi savaş önizlemesini veya ilgili ekranı açar. Uygun günlük Bos
 
 `--gorev` geçici kayıtlarda iki halkın görev bağlantılarını, hakları, çarkı, ödüllerin birer kez teslimini ve jeton sınırını sınar. `--takvim` takvim ve dönem geçişlerini denetler. Cihazda geri dönüş, dokunma, çark sunumu, ödül metinleri ve gün değişirken açık onayın kapanması ayrıca kontrol edilecek.
 
+### I23 / I25 · Keşif ve Hızlı Av
+
+Keşif, süre başına Akçe ve deneyim öngörüsünü ortak kuraldan okur. Başlangıçtaki üyelik çarpanı ve bitiş zamanı kayıtla birlikte korunur. Erken dönüş onay ister. Süre dolduğunda aynı keşif kimliğiyle ödül teslimi yapılır.
+
+Sefer, günlük jeton satırı ve Keşif üzerinden Hızlı Av açılır. Bekleme sırasında karşılaşma ekranından da erişilir. Uygunluk yalnız `quick.info` sorgusundan gelir. Oyuncu onayladığında gösterilen aşama kimliğiyle `quick.run` çalışır. Sonuçta yıldız, deneyim, Akçe, kalan enerji ve ganimet gösterilir. Ortak bekleme, görevden kazanılan bir jeton veya varsa günlük üyelik hakkı kullanılarak ayrı onayla kaldırılabilir. Üyelik başlatılmaz.
+
+`--hizli-av` iki halkın geçici kayıtlarında erken dönüş, bitiş sınırı, tekrar teslim, üyeliğin bitmesi, yüksek seviyede gerçek motor savaşı, ortak bekleme, jeton ve enerji yenilenmesini sınar. Unity ve Android'de onay açıkken arka plandan dönme, süre dolumunda dokunma, sonuç sesi ve düşük donanımda uygunluk sorgusunun gecikmesi açık.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `kesif`, `kesifSure`, `kesifCik`, `kesifDon`, `kesifAl` | Keşif → Süre ve öngörü → Dönüş veya teslim | Üyelik ve süre sınırı |
+| `havKos`, `havAtla` | Hızlı Av → Aşama onayı, sonuç veya bekleme | Jeton, günlük hak ve arka plan geçişi |
 | `quests`, `questGo`, `gift`, `questClaim`, `questBonus`, `weeklyClaim`, `weeklyBonus`, `monthlyClaim`, `monthlyBonus` | Görev panoları → Git veya Al | Görevden dönüş, dönem devri ve bildirim |
 | `wheel`, `wheelPool`, `wheelFreeInfo`, `spin`, `wheelBack` | Kader Çarkı → Oranlar, Çevir ve Geri | Parça onayından vazgeçme, görsel sunum ve gece yarısı |
 | `iksir`, `ikSec`, `ikAdet`, `tcPot`, `ikScroll` | Maelis → Paket veya parşömen → Onay | Dolu stok ve gece yarısı |

@@ -201,7 +201,7 @@ function donemGorevleri(p,k,row) {
       p.daily.gift?'Alındı':'Al',p.daily.gift?null:{type:'daily.gift'});
     const jeton=(p.avTok||0)+'/'+HIZLI_AV_JETON.tavan;
     const aciklama=!biten.all&&!havTokGain(p)?' · Jeton dolu, yalnız Yakut alırsın.':'';
-    row('Hızlı Av jetonu · '+jeton+aciklama);
+    row('Hızlı Av jetonu · '+jeton+aciklama,'Hızlı Av',null,'hizliAv');
     row(QUESTS.length+' görevden '+gereken+' ödül alman yeterli. Giriş ödülü sayılmaz.');
   } else if(zorunlu.length!==(hafta?WEEKLY:MONTHLY).length) {
     row('Ek görevler toplu ödül için gerekli değildir.');

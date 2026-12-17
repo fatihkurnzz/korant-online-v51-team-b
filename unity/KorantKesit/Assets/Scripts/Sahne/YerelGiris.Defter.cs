@@ -10,6 +10,7 @@ namespace Korant.Sahne
     {
         enum Kaldirma { Yok, Sat, Parcala }
         [Serializable] class KomutAdi { public string type; public int n; }
+        [Serializable] class AvSonucu { public bool win,done; public int akce,xp,levels; public string via; }
         [Serializable] class DukkanSonucu { public int n,price,have,akce,ore,left; }
         [Serializable] class MekanSonucu { public int energy,up,lv,xp,cost,price; public string active; }
         [Serializable] class BasvuruSonucu { public bool gone; }
@@ -312,6 +313,8 @@ namespace Korant.Sahne
                     "han"=>"İçecek etkisini ve çorba hakkını kontrol et.",
                     "karaborsa"=>"Raf yenilendi. Yeni ürünleri ve fiyatları kontrol et.",
                     string yol when yol=="ahir" || yol.StartsWith("ahir:",StringComparison.Ordinal)=>"Günlük besleme hakkın yenilendi.",
+                    "kesif"=>"Keşif bilgileri güncellendi.",
+                    "hizliAv"=>"Av ve bekleme bilgileri güncellendi.",
                     "wheel"=>"Günlük ücretsiz çevirme hakkın yenilendi.",
                     "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",
@@ -445,7 +448,7 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
-            if((bolum is "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" ||
+            if((bolum is "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
                 bolum.StartsWith("ahir:",StringComparison.Ordinal) || bolum.StartsWith("tezgah:",StringComparison.Ordinal)) &&
                 DonemBitti(Simdi)) { await DonemYenile(); return; }
             if(bolum=="tezgah:taki" && s.hedef=="takiIlan")
@@ -561,6 +564,11 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
+                if(tur is "quick.run" or "quick.skip" or "kesif.start" or "kesif.cancel" or "kesif.claim")
+                {
+                    if(await Getir(bolum,false,sayfa)) bildirim.text=r.Mesaj;
+                    return;
+                }
                 if(tur.StartsWith("realm.",StringComparison.Ordinal))
                 {
                     if(await Getir(r.Kod=="not-ruler"?"otag":bolum,true,sayfa)) bildirim.text=r.Mesaj;
@@ -640,6 +648,26 @@ namespace Korant.Sahne
                 if(tur=="feud.revenge" && gecmis.Count>0 && gecmis.Peek().key=="arena") gecmis.Pop();
                 if(await Getir("arena",true,0,r.SonucJson,an,rakiplerHazir:true) && tur=="feud.revenge")
                     bildirim.text="Rövanş rakibin ilk sırada. Henüz hak kullanılmadı.";
+                return;
+            }
+            if(tur=="quick.run")
+            {
+                var av=JsonUtility.FromJson<AvSonucu>(r.SonucJson);
+                ses.Oynat(Korant.Savas.SavasSesi.Sonuc(av.win?"A":"B"));
+                DonusuSakla();
+                if(!await Getir("avSonucu",true,0,r.SonucJson,an)) gecmis.Pop();
+                return;
+            }
+            if(tur is "quick.skip" or "kesif.start" or "kesif.cancel" or "kesif.claim")
+            {
+                if(!await Getir(bolum,true,0,kaynakAni:an)) return;
+                var av=JsonUtility.FromJson<AvSonucu>(r.SonucJson);
+                bildirim.text=tur switch {
+                    "quick.skip"=>av.via=="tok"?"Bekleme 1 jetonla kaldırıldı.":"Bekleme üyelik hakkıyla kaldırıldı.",
+                    "kesif.start"=>"Keşif başladı. Ödülün dönüşte hazır olacak.",
+                    "kesif.cancel"=>"Erken döndün. Ödül verilmedi.",
+                    _=>av.done?"Bu keşfin ödülünü aldın.":"+"+av.akce+" Akçe · +"+av.xp+" XP"+(av.levels>0?" · +"+av.levels+" seviye":"")
+                };
                 return;
             }
             if(tur=="battle.sweep")
