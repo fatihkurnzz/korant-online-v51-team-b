@@ -15,7 +15,8 @@ function veri(dosya,ad) {
   return JSON.parse(satir.split(';')[0]);
 }
 const kit = veri('kit','KIT');
-const paketler = [veri('astra','ASTRA'),veri('rev04','R4').p.kahraman,veri('sunum','SUNUM').form,
+const vahran = JSON.parse(oku('js/rev04.js').toString().split('const vahran = ')[1].split(';')[0]);
+const paketler = [veri('astra','ASTRA'),veri('rev04','R4').p.kahraman,veri('sunum','SUNUM').form,veri('rev04','R4').p.simge,vahran,
   {u:'img/r4/kit.bin',h:kit.h,v:kit.parts.map(([k,...d])=>['kit:'+k,...d])}];
 const dosyalar = new Map();
 const astraAnahtarlari = new Set(paketler[0].v.map(([k]) => k));
@@ -25,7 +26,7 @@ for (const p of paketler) {
   const veri = oku(yol);
   if (hash(veri)!==p.h) throw Error(yol+' SHA256');
   for (const [k,a,n,h] of p.v) {
-    if (p === paketler[1] && astraAnahtarlari.has(k)) continue; // rev04.js ile aynı öncelik
+    if (p !== paketler[0] && astraAnahtarlari.has(k)) continue; // rev04.js ile aynı öncelik
     const b = veri.subarray(a,a+n);
     if (b.length!==n || (h && h!==hash(b)) || dosyalar.has(k)) throw Error(k);
     dosyalar.set(k,b);
@@ -50,6 +51,9 @@ function yaz(ad,k) {
   liste.push({ad,k,kaynak:hash(b),png:hash(png),en:png.readUInt32BE(16),boy:png.readUInt32BE(20)});
 }
 for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
+  dosyalar.set('sehir:'+h,oku('img/kd/sehir/'+h+'/sahne.webp'));
+  yaz(h+'_sehir','sehir:'+h);
+  yaz(h+'_koru','sahne:koru-'+h);
   yaz(h+'_secim','sahne:secim-'+ad);
   yaz(h+'_kur', 'form:'+kod+'01');
   yaz(h+'_dugme','kit:'+ad+'_buton_birincil_v9_9slice');
@@ -57,6 +61,9 @@ for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   for(const c of ['warrior','rogue','mage','priest']) for(const g of ['m','f'])
     yaz(h+'_'+c+'_'+g,'kahraman:'+h+'.'+c+'.'+g);
 }
+yaz('yashka','vahran:yashka');
+yaz('izci','vahran:izci');
+yaz('diyalog','kit:diyalog_paneli_v10_9slice');
 const manifest = resolve(hedef,'liste.json');
 const json = JSON.stringify(liste,null,2)+'\n';
 if (kontrol && readFileSync(manifest,'utf8')!==json) throw Error('Karakter sahnesi değişti');

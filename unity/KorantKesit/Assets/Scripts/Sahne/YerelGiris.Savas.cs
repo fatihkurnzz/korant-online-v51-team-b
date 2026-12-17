@@ -1,0 +1,91 @@
+using System;
+using System.Threading.Tasks;
+using Korant.Motor;
+using Korant.Savas;
+using Korant.Savas.Arayuz;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+
+namespace Korant.Sahne
+{
+    public sealed partial class YerelGiris
+    {
+        [Serializable] class Odul { public int stars, xp; public long akce; }
+        async Task SavasAc(YerelSavas kayit)
+        {
+            var ev=EventSystem.current;
+            var kamera=Camera.main;
+            var tuval=alan.GetComponentInParent<Canvas>();
+            var ana=SceneManager.GetActiveScene();
+            if (ev) ev.gameObject.SetActive(false);
+            if (kamera) kamera.gameObject.SetActive(false);
+            tuval.gameObject.SetActive(false);
+            bool bitti=false;
+            string hata=null;
+            try
+            {
+#if UNITY_EDITOR
+                var yukle=UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                    Yol,new LoadSceneParameters(LoadSceneMode.Additive));
+#else
+                var yukle=SceneManager.LoadSceneAsync(Yol,LoadSceneMode.Additive);
+#endif
+                while (!yukle.isDone && !kapandi) await Task.Yield();
+                if (kapandi) return;
+                var sahne=SceneManager.GetSceneByPath(Yol);
+                if (!sahne.IsValid() || !SceneManager.SetActiveScene(sahne))
+                    throw new InvalidOperationException("Savaş yüklenemedi.");
+                var yon=FindFirstObjectByType<SavasYonetmeni>();
+                var hud=FindFirstObjectByType<SavasArayuzu>();
+                if (!yon || !hud) throw new InvalidOperationException("Savaş bileşenleri eksik.");
+                bool cik=false;
+                SavasSonucu sonuc=null;
+                yon.YerelSonuc=s=>sonuc=s;
+                hud.cikisIstendi.AddListener(()=>cik=true);
+                hud.sonucDugmesi.AddListener(_=>cik=true);
+                long id=ekran;
+                int pid=oyuncu;
+                yon.YerelBaslat(kayit,(i,k,h)=>dunya.Hamle(id,pid,kayit.Id,i,k,h,Simdi,Tohum));
+                while (!kapandi && yon && !cik && yon.Asama!=SavasAsamasi.Hata)
+                {
+                    if (!bitti && sonuc!=null)
+                    {
+                        var r=await dunya.Gonder(id,pid,"{\"type\":\"battle.finish\",\"id\":"+kayit.Id+",\"actions\":[]}",Simdi,Tohum);
+                        if (!r.Tamam) { hata=r.Mesaj ?? "Sonuç doğrulanamadı."; break; }
+                        if (kapandi || !hud) return;
+                        var odul=JsonUtility.FromJson<Odul>(r.SonucJson);
+                        hud.SonucSaglayici=s=>new SonucBilgisi {
+                            YalnizDonus=true, Zafer=s.OyuncuKazandi, Yildiz=odul.stars, Akce=odul.akce,
+                            Deneyim="+"+odul.xp+" XP", SehirAdi="Geri dön", AltYazi="Kemikli Koru"
+                        };
+                        hud.Bitti(sonuc);
+                        bitti=true;
+                    }
+                    if (Geri()) cik=true;
+                    await Task.Yield();
+                }
+                if (yon && yon.Asama==SavasAsamasi.Hata) hata="Savaş durduruldu. Kayıt korundu.";
+            }
+            finally
+            {
+                if (!kapandi)
+                {
+                    SceneManager.SetActiveScene(ana);
+                    var s=SceneManager.GetSceneByPath(Yol);
+                    if (s.IsValid() && s.isLoaded)
+                    {
+                        var bosalt=SceneManager.UnloadSceneAsync(s);
+                        while (bosalt!=null && !bosalt.isDone) await Task.Yield();
+                    }
+                    if (kamera) kamera.gameObject.SetActive(true);
+                    if (ev) ev.gameObject.SetActive(true);
+                    if (tuval) tuval.gameObject.SetActive(true);
+                }
+            }
+            if (kapandi) return;
+            await Gir(oyuncu.ToString());
+            if (hata!=null) durum.text=hata;
+        }
+    }
+}

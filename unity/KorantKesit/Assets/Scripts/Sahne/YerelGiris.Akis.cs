@@ -1,0 +1,130 @@
+using System;
+using System.Threading.Tasks;
+using Korant.Motor;
+using Korant.Savas;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+
+namespace Korant.Sahne
+{
+    public sealed partial class YerelGiris
+    {
+        [Serializable] class Egitim { public int s; public string end; }
+        [Serializable] class Istatistik { public int wins; }
+        [Serializable] class Oyuncu { public Egitim tut; public Istatistik stats; public string name; public int lvl; }
+        public Texture2D[] koru, sehir;
+        public Texture2D yashka, izci, panel;
+        Texture2D ortam;
+        GameObject diyar, konusma, rehber, kurt, ileri, savas, don;
+        Text soz, sayac;
+        int oyuncu, satirNo;
+        bool kazandi;
+        string[] metinler;
+        const string Yol = "Assets/Scenes/YerelSavas.unity";
+        static readonly string[] Giris = {
+            "Sis çöktüğünde rün taşları uyanır. Başkente varmadan önce kılıcının ağırlığını burada tartmalısın.",
+            "Kragmir'in ocakları ile Elentha'nın surları arasında eski yeminler yeniden sınanıyor.",
+            "Şu ağaçların gölgesinde kıpırdayanı duyuyor musun? Kül kokusu taşıyan bir avcı yaklaşıyor.",
+            "Silahını kavra. İlk darbeni burada indir ki başkentin kapıları sana açık kalsın."
+        };
+
+        GameObject Figür(Texture2D t,float x,float y,float w,float h)
+        {
+            var r = Alan(diyar.transform,"Koru",x,y,w,h);
+            var g = Alan(r,"Görsel",0,0,1,1).gameObject;
+            var im = g.AddComponent<RawImage>();
+            im.texture=t;
+            im.raycastTarget=false;
+            var fit=g.AddComponent<AspectRatioFitter>();
+            fit.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio=(float)t.width/t.height;
+            return r.gameObject;
+        }
+        void DiyarKur()
+        {
+            diyar=Alan(tuslar.transform,"Diyar",0,0,1,1).gameObject;
+            rehber=Figür(yashka,.09f,.26f,.32f,.64f);
+            kurt=Figür(izci,.63f,.31f,.28f,.41f);
+            konusma=Alan(diyar.transform,"Diyalog",.06f,.075f,.88f,.305f).gameObject;
+            var bg=konusma.AddComponent<RawImage>();
+            bg.texture=panel;
+            bg.color=new Color(.56f,.65f,.83f);
+            var p=konusma.transform;
+            Yazi(p,"Şaman Yashka  ·  Orman Kâhini",.035f,.68f,.76f,.23f,26,true).alignment=TextAnchor.MiddleLeft;
+            soz=Yazi(p,"",.035f,.32f,.93f,.35f,23);
+            soz.alignment=TextAnchor.UpperLeft;
+            sayac=Yazi(p,"",.035f,.055f,.16f,.23f,21);
+            ileri=Tus(p,"İleri",.76f,.05f,.21f,.28f,()=>Calistir(Ilerle));
+            savas=Tus(diyar.transform,"Savaşa gir",.70f,.08f,.26f,.12f,()=>Calistir(Baslat));
+            don=Tus(diyar.transform,"Karakterler",.02f,.86f,.20f,.115f,()=>Calistir(Listele));
+            diyar.SetActive(false);
+        }
+
+        async Task Diyar(string json)
+        {
+            ekran=dunya.YeniEkran();
+            var p=JsonUtility.FromJson<Oyuncu>(json);
+            bool orman=p.tut!=null && string.IsNullOrEmpty(p.tut.end) && p.tut.s<2;
+            kazandi=orman && p.tut.s==1 && p.stats!=null && p.stats.wins>0;
+            var acik=await dunya.SavasOku(ekran,oyuncu);
+            if (kapandi) return;
+            form.SetActive(false);
+            yuvalar.SetActive(false);
+            kisi.enabled=false;
+            ortam=orman?koru[halk]:sehir[halk];
+            Fon();
+            diyar.SetActive(true);
+            isim.text=orman?"Kemikli Koru":(halk==0?"Elentha":"Kragmir");
+            durum.text=orman?"":p.name+"  ·  Sv. "+p.lvl;
+            bool anlat=orman && acik==null && (p.tut.s==0 || kazandi);
+            konusma.SetActive(anlat);
+            rehber.SetActive(orman);
+            kurt.SetActive(orman && !kazandi);
+            savas.SetActive(acik!=null || (orman && !anlat));
+            savas.GetComponentInChildren<Text>(true).text=acik!=null?"Savaşa dön":"Savaşa gir";
+            if(anlat)
+            {
+                metinler=kazandi?new[]{
+                    "Kül Kurdu yere serildi. Postundaki kor sönmeden ilk ganimetini al; bu orman sana borcunu ödedi.",
+                    halk==1?"Ateşin sönmedi. Şimdi Kragmir'in ocaklarına in — demir seni çağırıyor.":"Yeminin sağlam. Şimdi Elentha'nın surlarına yürü — sancak seni bekliyor."
+                }:Giris;
+                satirNo=0;
+                Metin();
+            }
+        }
+        void Metin()
+        {
+            soz.text=metinler[satirNo];
+            sayac.text=(satirNo+1)+" / "+metinler.Length;
+            ileri.GetComponentInChildren<Text>().text=satirNo+1<metinler.Length?"İleri":kazandi?"Başkente git":"Savaşa gir";
+        }
+        async Task Ilerle()
+        {
+            if (satirNo+1<metinler.Length) { satirNo++; Metin(); return; }
+            bool bitis=kazandi;
+            var r=await dunya.Gonder(ekran,oyuncu,bitis?"{\"type\":\"tut.next\",\"s\":2}":"{\"type\":\"tut.next\",\"s\":1}",Simdi,Tohum);
+            if (!Basarili(r)) return;
+            await Diyar(r.DurumJson);
+            if (!bitis && !kapandi) await Baslat();
+        }
+
+        async Task Baslat()
+        {
+#if UNITY_EDITOR
+            if (!System.IO.File.Exists(Yol)) { durum.text="Önce yerel savaş sahnesini kur."; return; }
+#else
+            if (!Application.CanStreamedLevelBeLoaded(Yol)) { durum.text="Savaş sahnesi bulunamadı."; return; }
+#endif
+            var kayit=await dunya.SavasOku(ekran,oyuncu);
+            if (kayit==null)
+            {
+                var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"battle.start\",\"stage\":\"1-1\",\"tut\":1}",Simdi,Tohum);
+                if (!Basarili(r)) return;
+                kayit=await dunya.SavasOku(ekran,oyuncu);
+            }
+            if (kapandi || kayit==null) return;
+            await SavasAc(kayit);
+        }
+    }
+}

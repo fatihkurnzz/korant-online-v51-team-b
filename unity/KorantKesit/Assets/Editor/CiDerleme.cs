@@ -26,11 +26,20 @@ namespace Korant.SahneEditor
                 if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
                     EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
                 ProjeStandartlari.Uygula();
-                if (yerel) YerelKurulum.Kur();
+                if (yerel)
+                {
+                    PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+                    PlayerSettings.allowedAutorotateToPortrait = false;
+                    PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+                    PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+                    PlayerSettings.allowedAutorotateToLandscapeRight = true;
+                    YerelKurulum.Kur();
+                    YerelKurulum.SavasKur();
+                }
                 else if (!File.Exists(SahneYolu)) KesitKurulum.MenudenKur();
                 string acilis = yerel ? YerelKurulum.Yol : SahneYolu;
                 if (!File.Exists(acilis)) throw new Exception("Sahne kurulamadı: " + acilis);
-                var sahneler = yerel ? new[] { acilis } :
+                var sahneler = yerel ? new[] { acilis, YerelKurulum.Savas } :
                     EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
                 var yol = Arguman("-customBuildPath") ?? (yerel ? "Derleme/Android/KorantYerel.apk" : "Derleme/Android/KorantKesit.apk");
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(yol)));

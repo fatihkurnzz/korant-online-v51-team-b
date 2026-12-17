@@ -89,6 +89,9 @@ namespace Korant.Savas.Arayuz
         {
             Durum = s.Zafer ? "zafer" : "yenilgi";
             YerlesimUygula(Durum);
+            if (s.YalnizDonus)
+                for (int i = 0; i + 1 < _dugmeler.Length; i++)
+                    if (_dugmeler[i] != null) _dugmeler[i].gameObject.SetActive(false);
             for (int i = 0; i < _yildizlar.Count; i++) Goster(_yildizlar[i], s.Yildiz < 0 || i < s.Yildiz);
             if (s.AltYazi != null && _altYazi != null) _altYazi.Yaz(s.AltYazi);
             if (_akce != null && s.Akce >= 0)
@@ -112,7 +115,7 @@ namespace Korant.Savas.Arayuz
             for (int i = 0; i < _odulSatirlari.Count; i++)
             {
                 bool var = i < s.Esyalar.Count;
-                Goster(_odulSatirlari[i], var || s.Esyalar.Count == 0);
+                Goster(_odulSatirlari[i], var || (s.Esyalar.Count == 0 && !s.YalnizDonus));
                 if (var) _odulSatirlari[i].Yaz(s.Esyalar[i]);
             }
 

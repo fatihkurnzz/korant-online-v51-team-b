@@ -29,6 +29,10 @@ namespace Korant.Savas
         /// <summary>Kuyrukta ya da çalışmakta olan istek var.</summary>
         public bool Mesgul => Volatile.Read(ref _bekleyen) > 0;
 
+        public Func<int,string,int,Task<uint>> Kaydet;
+        public IReadOnlyList<KayitliHamle> Gecmis;
+        int _hamleNo;
+
         public bool Basladi => _motor != null;
 
         /// <summary>Motoru kurar (ilk derleme ~0,5 sn) ve ilk advance()'ı yapar.</summary>
@@ -39,6 +43,7 @@ namespace Korant.Savas
             Calistir(() =>
             {
                 _motor = SavasMotoru.Olustur(moduller, kurulumJson);
+                _hamleNo = 0;
                 return Paketle(_motor.Baslat(), null);
             });
         }
@@ -49,8 +54,8 @@ namespace Korant.Savas
             if (secim == null) throw new ArgumentNullException(nameof(secim));
             Calistir(() =>
             {
-                try { return Paketle(_motor.Ilerle(secim.BeceriId, secim.HedefId), secim); }
-                catch (SavasHatasi h) { return new AdimPaketi { AdimNo = _adim, HataKodu = h.Kod, Secilen = secim }; }
+                try { return Paketle(Oyna(secim), secim); }
+                catch (SavasHatasi h) when (Kaydet == null) { return new AdimPaketi { AdimNo = _adim, HataKodu = h.Kod, Secilen = secim }; }
             });
         }
 
@@ -62,8 +67,29 @@ namespace Korant.Savas
                 var c = _motor.OtoSecim();
                 if (c == null) throw new InvalidOperationException("OtoSecim: bekleyen birim yok");
                 var secim = new OyuncuSecimi(c.BeceriId, c.HedefId);
-                return Paketle(_motor.Ilerle(c.BeceriId, c.HedefId), secim);
+                return Paketle(Oyna(secim), secim);
             });
+        }
+
+        AdimSonucu Oyna(OyuncuSecimi secim)
+        {
+            if (Kaydet == null) return _motor.Ilerle(secim.BeceriId, secim.HedefId);
+            uint nz;
+            if (Gecmis != null && _hamleNo < Gecmis.Count)
+            {
+                var eski = Gecmis[_hamleNo];
+                if (eski.Beceri != secim.BeceriId || eski.Hedef != secim.HedefId)
+                    throw new InvalidOperationException("Kayıtlı hamle uyuşmuyor");
+                nz = eski.Nonce;
+            }
+            else
+            {
+                // Yalnız motor işçisinde bekle. Kaydedilmeden rastgele sonuç üretilmez.
+                nz = Kaydet(_hamleNo, secim.BeceriId, secim.HedefId).GetAwaiter().GetResult();
+            }
+            var r = _motor.Ilerle(secim.BeceriId, secim.HedefId, nz);
+            _hamleNo++;
+            return r;
         }
 
         /// <summary>Ana iş parçacığı: hazır sonuç varsa alır (ayırma yapmaz).</summary>

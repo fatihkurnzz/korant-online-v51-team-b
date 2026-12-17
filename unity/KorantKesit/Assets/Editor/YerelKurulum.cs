@@ -22,8 +22,28 @@ namespace Korant.SahneEditor
         [MenuItem("Korant/Yerel karakter sahnesini kur")]
         public static void Menuden()
         {
-            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) Kur();
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            Kur();
+            SavasKur();
+            EditorSceneManager.OpenScene(Yol);
         }
+        public const string Savas = "Assets/Scenes/YerelSavas.unity";
+        public static void SavasKur()
+        {
+            Korant.Savas.Araclar.SavasSahnesiKurulum.Kur();
+            if (!Korant.Savas.EfektKamera.Editor.EfektKameraKurulum.Kur() ||
+                !Korant.Savas.Arayuz.Araclar.SavasHudKurulum.Ekle())
+                throw new InvalidOperationException("Savaş kamerası veya HUD kurulamadı.");
+            var yon = UnityEngine.Object.FindFirstObjectByType<Korant.Savas.SavasYonetmeni>();
+            var so = new SerializedObject(yon);
+            so.FindProperty("otomatikBasla").boolValue = false;
+            so.FindProperty("demoKipi").boolValue = false;
+            so.FindProperty("demoTekrarSuresi").floatValue = 0;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            if (!EditorSceneManager.SaveScene(yon.gameObject.scene, Savas))
+                throw new IOException("Yerel savaş kaydedilemedi.");
+        }
+
         public static void Kur()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -48,6 +68,11 @@ namespace Korant.SahneEditor
             kamera.backgroundColor = Color.black;
             kamera.gameObject.AddComponent<AudioListener>();
             var giris = new GameObject("Korant").AddComponent<YerelGiris>();
+            giris.koru = Cift("koru");
+            giris.sehir = Cift("sehir");
+            giris.yashka = Resim("yashka");
+            giris.izci = Resim("izci");
+            giris.panel = Resim("diyalog");
             giris.figur = oyuncular;
             giris.secim = secim;
             giris.olusturma = form;

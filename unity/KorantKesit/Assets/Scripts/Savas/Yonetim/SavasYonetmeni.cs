@@ -116,6 +116,18 @@ namespace Korant.Savas
         }
 
         /// <summary>Sunucudan/menüden gelen kurulumla başlat (otomatikBasla kapalıyken). null: StreamingAssets kurulumu.</summary>
+        public Action<SavasSonucu> YerelSonuc;
+        public Korant.Motor.YerelSavas Kayit { get; private set; }
+        public Func<int,string,int,System.Threading.Tasks.Task<uint>> Kaydet { get; private set; }
+        public void YerelBaslat(Korant.Motor.YerelSavas kayit, Func<int,string,int,System.Threading.Tasks.Task<uint>> kaydet)
+        {
+            otomatikBasla = demoKipi = false;
+            demoTekrarSuresi = 0;
+            Kayit = kayit ?? throw new ArgumentNullException(nameof(kayit));
+            Kaydet = kaydet ?? throw new ArgumentNullException(nameof(kaydet));
+            Baslat(Kayit.Kurulum);
+        }
+
         public void Baslat(string kurulumJson = null)
         {
             if (Asama != SavasAsamasi.Bos && Asama != SavasAsamasi.Bitti && Asama != SavasAsamasi.Hata) return;
@@ -238,7 +250,7 @@ namespace Korant.Savas
             HizAyarla(_hiz);
 
             _iscisi?.Dispose();
-            _iscisi = new MotorIscisi(ayarlar.KatiAyristirma);
+            _iscisi = new MotorIscisi(ayarlar.KatiAyristirma) { Kaydet = this.Kaydet, Gecmis = Kayit?.Gecmis };
             _paket = null;
             _paketSonuIslendi = true;
             _surekliAtla = false;
@@ -322,10 +334,18 @@ namespace Korant.Savas
                 Asama = SavasAsamasi.Bitti;
                 _surekliAtla = false;
                 Sonuc = new SavasSonucu(p.Sonuc.Bitti, p.Ozet);
-                _arayuz.Bitti(Sonuc);
+                if (YerelSonuc != null) YerelSonuc(Sonuc);
+                else _arayuz.Bitti(Sonuc);
                 return;
             }
             if (p.Secim == null) { Hata("motor ne bitti ne de seçim bekliyor"); return; }
+            if (Kayit != null && p.AdimNo < Kayit.Gecmis.Count)
+            {
+                var h = Kayit.Gecmis[p.AdimNo];
+                Asama = SavasAsamasi.MotorBekleniyor;
+                _iscisi.Ilerle(new OyuncuSecimi(h.Beceri, h.Hedef));
+                return;
+            }
             if (demoKipi) { Asama = SavasAsamasi.MotorBekleniyor; _istek = null; _iscisi.OtoIlerle(); return; }
             SecimIste(p.Secim);
         }

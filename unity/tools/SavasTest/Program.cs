@@ -835,11 +835,60 @@ static class Program
         return p;
     }
 
+    static void YerelSavasSina(Dictionary<string,string> mod, int ana)
+    {
+        string kok = Path.Combine(Path.GetTempPath(), "savas-" + Guid.NewGuid().ToString("N"));
+        var d = YerelDunya.Ac(kok, mod).GetAwaiter().GetResult();
+        long t = 1800000000000;
+        long ekran = d.YeniEkran();
+        DunyaSonucu Gonder(string json) => d.Gonder(ekran,1,json,t+=6000,(uint)t).GetAwaiter().GetResult();
+        try
+        {
+            var y = d.Hesap(ekran,"char.create",@"{""name"":""Korhan"",""race"":""ocak"",""cls"":""warrior"",""gender"":""m""}",t,3).GetAwaiter().GetResult();
+            Dogru(y.Tamam, "Kragmir karakter");
+            Dogru(Gonder(@"{""type"":""ping""}").Tamam, "Kragmir ping");
+            Dogru(Gonder(@"{""type"":""tut.next"",""s"":1}").Tamam, "Koru hikâyesi");
+            Dogru(Gonder(@"{""type"":""battle.start"",""stage"":""1-1"",""tut"":1}").Tamam, "Koru başlangıç");
+            string ilk = null;
+            for (int tur=0; tur<2; tur++)
+            {
+                var b = d.SavasOku(ekran,1).GetAwaiter().GetResult();
+                using var m = new MotorIscisi(true) { Gecmis=b.Gecmis,
+                    Kaydet=(i,k,h)=>d.Hamle(ekran,1,b.Id,i,k,h,t+=6000,(uint)t) };
+                m.Baslat(mod,b.Kurulum);
+                var p=Bekle(m,ana);
+                if (tur==0)
+                {
+                    var istek=p.Secim;
+                    int j=0;
+                    while (!istek.Beceriler[j].Kullanilabilir || istek.Hedefler[j].Count==0) j++;
+                    m.Ilerle(new OyuncuSecimi(istek.Beceriler[j].Id,istek.Hedefler[j][0]));
+                    ilk=Bekle(m,ana).Sonuc.OlaylarJson;
+                    d.Kapat().GetAwaiter().GetResult();
+                    d=YerelDunya.Ac(kok,mod).GetAwaiter().GetResult();
+                    ekran=d.YeniEkran();
+                    continue;
+                }
+                Dogru(b.Gecmis.Count==1,"Kaydedilen seçim");
+                var h=b.Gecmis[0];
+                m.Ilerle(new OyuncuSecimi(h.Beceri,h.Hedef));
+                p=Bekle(m,ana);
+                Dogru(p.Sonuc.OlaylarJson==ilk,"Kaydedilen seçim olayları");
+                for(int j=0;j<60 && p.Sonuc.Bitti==null;j++) { m.OtoIlerle(); p=Bekle(m,ana); }
+                Dogru(p.Sonuc.Bitti=="A","Koru zaferi");
+                Dogru(Gonder("{\"type\":\"battle.finish\",\"id\":"+b.Id+",\"actions\":[]}").Tamam,"Koru ödül kaydı");
+                Dogru(Gonder(@"{""type"":""tut.next"",""s"":2}").Tamam,"Kragmir başkent geçişi");
+            }
+        }
+        finally { d.Kapat().GetAwaiter().GetResult(); Directory.Delete(kok,true); }
+    }
+
     static void IsciSina(Dictionary<string, string> otoMetinleri)
     {
         Console.WriteLine("\n[7] MotorIscisi (Task.Run + gerçek Jint) ↔ Node oto_oyna; oynatma hızı/atlama motor sonucunu değiştirmez");
         var mod = ModulleriYukle();
         int ana = Environment.CurrentManagedThreadId;
+        YerelSavasSina(mod, ana);
         int savas = 0, adimToplam = 0;
         double ilkMs = 0, adimMs = 0;
         var r = new Random(42);

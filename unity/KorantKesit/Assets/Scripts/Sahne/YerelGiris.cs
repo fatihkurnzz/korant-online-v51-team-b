@@ -11,7 +11,7 @@ using UnityEngine.UI;
 
 namespace Korant.Sahne
 {
-    public sealed class YerelGiris : MonoBehaviour
+    public sealed partial class YerelGiris : MonoBehaviour
     {
         [Serializable] public class Gorunum { public string gender; }
         [Serializable] public class Kart { public string id, name, race, cls; public int lvl; public Gorunum look; }
@@ -38,7 +38,7 @@ namespace Korant.Sahne
         bool mesgul, kapandi;
         readonly List<Action> yenile = new List<Action>();
         readonly List<GameObject> satirlar = new List<GameObject>();
-        public event Action<YerelDunya,int,string> OyuncuHazir;
+
 
         RectTransform Alan(Transform kok, string ad, float x, float y, float w, float h)
         {
@@ -88,7 +88,7 @@ namespace Korant.Sahne
 
         void Kur()
         {
-            if (EventSystem.current == null) new GameObject("Dokunma",typeof(EventSystem),typeof(StandaloneInputModule));
+            Korant.Savas.Arayuz.OlaySistemi.Garanti(null);
             var c = new GameObject("Yerel",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
             c.transform.SetParent(transform,false);
             c.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -139,6 +139,16 @@ namespace Korant.Sahne
             Update();
         }
 
+        static bool Geri()
+        {
+#if ENABLE_INPUT_SYSTEM
+            var k=UnityEngine.InputSystem.Keyboard.current;
+            return k!=null && k.escapeKey.wasPressedThisFrame;
+#else
+            return Input.GetKeyDown(KeyCode.Escape);
+#endif
+        }
+
         void Update()
         {
             if (alan == null) return;
@@ -150,12 +160,16 @@ namespace Korant.Sahne
                 alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
                 Fon();
             }
-            if (!mesgul && form.activeSelf && !ad.isFocused && Input.GetKeyDown(KeyCode.Escape)) Goster(false);
+            if (!mesgul && !kapandi && !ad.isFocused && Geri())
+            {
+                if (form.activeSelf) Goster(false);
+                else if (diyar.activeSelf) Calistir(Listele);
+            }
         }
 
         void Fon()
         {
-            var t = form.activeSelf ? olusturma[halk] : secim[halk];
+            var t = ortam != null ? ortam : form.activeSelf ? olusturma[halk] : secim[halk];
             fon.texture = t;
             float oran = (float)en*t.height/(boy*t.width);
             float w = Mathf.Min(1,oran), h = Mathf.Min(1,1/oran);
@@ -174,6 +188,8 @@ namespace Korant.Sahne
 
         void Goster(bool yeni)
         {
+            ortam = null;
+            if (diyar != null) diyar.SetActive(false);
             ekran = dunya.YeniEkran();
             form.SetActive(yeni);
             yuvalar.SetActive(!yeni);
@@ -203,6 +219,7 @@ namespace Korant.Sahne
         IEnumerator Start()
         {
             Kur();
+            DiyarKur();
             var js = new Dictionary<string,string>();
             var bilgi = new IndirmeSonucu();
             yield return AkisYukleyici.Moduller("js/liste.json", js, bilgi);
@@ -269,8 +286,8 @@ namespace Korant.Sahne
             int pid=int.Parse(id);
             var r=await dunya.Gonder(ekran,pid,"{\"type\":\"ping\"}",Simdi,Tohum);
             if (!Basarili(r)) return;
-            if (OyuncuHazir!=null) OyuncuHazir(dunya,pid,r.DurumJson);
-            else durum.text="Karakter hazır. Şehir bağlantısı henüz kurulmadı.";
+            oyuncu = pid;
+            await Diyar(r.DurumJson);
         }
         void OnDestroy()
         {
