@@ -175,7 +175,8 @@ namespace Korant.SahneEditor
     {
         void OnPreprocessTexture()
         {
-            if (!assetPath.StartsWith("Assets/_Korant/Karakter/", StringComparison.Ordinal)) return;
+            if (!assetPath.StartsWith("Assets/_Korant/Karakter/", StringComparison.Ordinal) &&
+                assetPath!="Assets/_Korant/Arma/Resources/KorantArma.png") return;
             var t = (TextureImporter)assetImporter;
             if (YerelKurulum.PencereParcasi(assetPath))
             {

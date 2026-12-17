@@ -4,6 +4,15 @@ namespace Korant.Motor
     {
         const string KlanKaynagi = @"
 import { RANKS,RANK_KEYS,PERMS,can,HQ_FAC,HQ_KEYS,HQ_MAX,hqLvl,hqCost,hqTime } from './clan.js';
+import { BANNER_PAIRS,CAPE_COLORS,EMBLEMS,EMBLEM_KEYS,CAPE_STEPS,capeStep } from './clan.js';
+
+function armaBilgisi(data) {
+  const c=data.clan, b=c.banner, l=capeStep(c.lvl), sonraki=CAPE_STEPS[l+1];
+  return {a:b.a,s:b.s,c:b.c,duzenle:can(data.me.rank,'banner'),boy:l,
+    basamak:CAPE_STEPS[l].name, sonrakiSeviye:sonraki?.lvl||0,madalya:1.6*Math.round(12+9*CAPE_STEPS[l].len),
+    anahtar:EMBLEM_KEYS,ad:EMBLEM_KEYS.map(k=>EMBLEMS[k]),zemin:BANNER_PAIRS.map(x=>x[0]),
+    iplik:BANNER_PAIRS.map(x=>x[1]),pelerin:CAPE_COLORS};
+}
 
 function klanTesisleri(c,now,row,link) {
   const h=c.hq, u=h.up;

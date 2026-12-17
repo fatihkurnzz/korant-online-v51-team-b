@@ -427,7 +427,8 @@ function panel(p,key,now,data) {
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
-  return JSON.stringify({rows,step,baslik,hud,vs,avci,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

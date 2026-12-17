@@ -140,12 +140,17 @@ Oba Avı ekranı dört sandığın hasar eşiğini, ödülünü ve alma durumunu
 
 Topluluk ekranındaki kademe bağlantısı yapay üyeler hasar vermeden önce seçim yapılabilmesi için `ping` sonrası yerel klan kaydını okur. Yetki ve seviye denetimi `clan.hunt` komutunda kalır. Oba Avı ve Hisar ekranından bugünkü sıralama, tahmini ödüller, önceki avın ilk beşi ve posta açılır. İki halkta üç kademede savaş, ilk hasar kilidi, 1–8 katılımcı, gün değişimi ve tek seferlik posta `--klan-yetki` kapsamındadır. Klan seviyeleri yalnız test kopyasında hazırlanır. Cihazda gün değişiminde açık onayın kapanmasını ve sayfa dönüşünü denetle.
 
+Sancak Direği → Sancak ve pelerin ekranında herkes mevcut tasarımı ve bir sonraki pelerin boyunu görür. Reis amblem, renk çifti ve pelerin rengini taslakta birleştirir. Geri al kayıtlı tasarıma döner. Kaydet ve Onayla tek `clan.banner` gönderir. `--klan-yetki` altı boy, taslak, ret, kayıt dönüşü, reis değişimi, üye savaş kaydındaki pelerin ve ayrılmayı sınar. Unity ve cihazda katmanları, ekran boyutu değişirken taslağı, onaydan vazgeçmeyi ve karakter geçişini kontrol et. Savaş kaydındaki veri, üç boyutlu pelerinin çizildiğini kanıtlamaz.
+
+`Assets/_Korant/Arma/Resources/KorantArma.png` hazır gelir. Ortak amblem sırası, boylar veya çizim değişince Node ve sharp 0.35.5 ile `node unity/tools/klan_arma.mjs` çalıştır. Ardından aynı komuta `--denetle` ekle. 29 katman ve 32 amblem tek dokudadır. game-icons.net amblemleri Lorc, Delapouite ve Carl Olsen tarafından CC BY 3.0 ile sunulmuştur. Kaynak ve uyarlama bilgileri oyunda Sancak Direği → Amblem kaynakları ekranındadır.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `klSym`, `klPair`, `klCape`, `klBannerSave` | Sancak Direği → Sancak ve pelerin | Cihazda renk, amblem, boy ve tek onay |
 | `klHunt` | Topluluk veya Oba Avı → Av kademesi | İlk hasardan önce seçim ve gün değişimi |
 | `clanClaim` | Oba Avı ve Hisar → Sandık al | Cihazda gün değişimi ve ödül görünümü |
 | `klFac` | Karargâh → Karargâh tesisleri | Cihazda onay, süre dolumu ve arka plandan dönüş |

@@ -423,5 +423,82 @@ static class KlanYetkiTest
         Bekle(Ac(1,"k_avSec").All(x=>Komut(x)==""),"İlk hasar kilidi");
         Yap(1,kudurmus,"hunt-started");
         Console.WriteLine("Av sırası · "+halk+" · 3 kademe, yetki, ilk hasar, 1–8 katılımcı, gece sınırı, önceki av ve tek posta geçti");
+
+        zaman.Botlar=false;
+        var alanlar=new JsonSerializerOptions {IncludeFields=true};
+        KlanArmasi Arma(int id)
+        {
+            Ping(id,"k_arma");
+            var veri=Yap(id,ToplulukSorgusu.Oku("k_arma"));
+            string menu=m.Menu(m.OyuncuJson(id),"k_arma",zaman.Simdi,veri.ToJsonString());
+            var t=JsonNode.Parse(menu)["arma"].Deserialize<ArmaVerisi>(alanlar);
+            return new KlanArmasi(t);
+        }
+        foreach(var (sv,boy) in new[]{(1,0),(2,0),(3,1),(4,1),(5,2),(6,2),(7,3),(8,3),(9,4),(10,5)})
+        {
+            Seviye(sv);
+            var t=Arma(1);
+            Bekle(t.Veri.boy==boy && t.Veri.madalya>=24 && t.Veri.madalya<=36 &&
+                (sv==10?t.Veri.sonrakiSeviye==0:t.Veri.sonrakiSeviye>sv),"Pelerin boyu "+sv);
+        }
+        Bekle(Yol(Ac(1,"k_sancak"),"k_arma") && Var(Ac(1,"k_armaKaynak"),"CC BY 3.0"),"Sancak ve atıf");
+        var uye=Arma(2);
+        Bekle(!uye.Veri.duzenle && !uye.Sec(1) && uye.Komut()==null,"Üye yalnız görüntüler");
+        var taslak=Arma(1);
+        var ilkOzet=taslak.Ozet;
+        void Degistir(KlanArmasi t)
+        {
+            for(int j=0;j<3;j++)
+            {
+                t.Ac(j);
+                int hedef=(t.Secili+t.Adet-1)%t.Adet;
+                t.Cevir(hedef/8-t.Sayfa);
+                Bekle(t.Sec(hedef%8) && t.Secili==hedef,"Taslak alanı "+j);
+            }
+        }
+        Bekle(!taslak.Degisti && taslak.Komut()==null,"Boş değişiklik");
+        var oncekiDepo=m.DepoJson();
+        for(int j=0;j<3;j++)
+        {
+            taslak.Ac(j);
+            taslak.Cevir(-20);
+            for(int i=0;i<taslak.Adet;i++)
+            {
+                if(i>0 && i%8==0) taslak.Cevir(1);
+                Bekle(taslak.Sec(i%8) && taslak.Secili==i && taslak.Ozet.Length>0,"Tüm arma seçenekleri");
+            }
+            taslak.Cevir(1);
+            Bekle(taslak.Sayfa==taslak.Son && !taslak.Sec(8) && !taslak.Sec(-1) && (j!=2 || !taslak.Sec(4)),"Sınır");
+        }
+        taslak.GeriAl();
+        Bekle(taslak.Ozet==ilkOzet && !taslak.Degisti && m.DepoJson()==oncekiDepo,"Önizleme kayda dokunmaz");
+        Degistir(taslak);
+        string gonder=JsonSerializer.Serialize(taslak.Komut(),alanlar);
+        var bekleyen=new TekOnay<string>();
+        bekleyen.Ac(gonder);
+        bekleyen.Vazgec();
+        Bekle(bekleyen.Al()==null && m.DepoJson()==oncekiDepo,"İptal");
+        Yap(2,gonder,"no-perm");
+        Yap(1,"{\"type\":\"clan.banner\",\"a\":16,\"s\":\"kurt\",\"c\":0}","bad-banner");
+        bekleyen.Ac(gonder);
+        Yap(1,bekleyen.Al());
+        Bekle(bekleyen.Al()==null,"Tek onay");
+        Yukle();
+        Bekle(Arma(1).Ozet==taslak.Ozet && Arma(2).Ozet==taslak.Ozet,"Üyenin sonraki girişinde arma");
+        var armali=m.DepoJson();
+        var avSatiri=Ac(2,"k_av").Single(x=>Komut(x).Contains("clanboss"));
+        Yap(2,Onay(avSatiri));
+        var pelerin=JsonNode.Parse(m.SavasOku(2).Kurulum)["party"][0]["cape"];
+        Bekle((int)pelerin["a"]==taslak.Cift && (string)pelerin["s"]==taslak.Komut().s &&
+            (int)pelerin["c"]==taslak.Pelerin && (int)pelerin["l"]==5,"Savaşın pelerin kaydı");
+        m.DepoYukle(armali);
+        var eski=Arma(1);
+        Degistir(eski);
+        Yap(1,Al(1,"k_uye:2","clan.transfer"));
+        Yap(1,JsonSerializer.Serialize(eski.Komut(),alanlar),"no-perm");
+        Bekle(!Arma(1).Veri.duzenle && Arma(2).Veri.duzenle && Arma(2).Ozet==taslak.Ozet,"Eski reis onayı");
+        Yap(1,Al(1,"k_yonetim","clan.leave"));
+        Bekle(Ping(1,"k_arma")=="klan" && Durum(1)["clanTag"]==null,"Ayrılınca pelerin kalkar");
+        Console.WriteLine("Sancak · "+halk+" · 32 amblem, 16 çift, 12 renk, 6 boy, iptal, devir, savaş kaydı ve ayrılma geçti");
     }
 }

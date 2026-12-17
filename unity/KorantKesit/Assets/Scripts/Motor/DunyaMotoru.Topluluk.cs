@@ -441,9 +441,18 @@ function topluluk(p,key,now,row,link,data) {
     case 'k_avSira': case 'k_avSon': return avSirasi(data,row,link,k==='k_avSon');
     case 'k_sancak':
       row(c.name+' · '+c.members.length+'/'+c.cap+' üye');
+      link('Sancak ve pelerin · '+EMBLEMS[c.banner.s],'k_arma');
       if(c.notice) link('Klan duyurusunu oku','k_duyuru');
       else row('Klan duyurusu yok.');
+      link('Amblem kaynakları','k_armaKaynak');
       return 'Sancak Direği';
+    case 'k_arma': return 'Sancak ve pelerin';
+    case 'k_armaKaynak':
+      row('Amblemler · https://game-icons.net');
+      row('Lorc, Delapouite ve Carl Olsen · CC BY 3.0');
+      row('https://creativecommons.org/licenses/by/3.0/');
+      row('Amblemler tek renkli dokuya çevrildi ve klan renkleriyle boyandı.');
+      return 'Amblem kaynakları';
     default: throw Error('Bilinmeyen pencere: '+key);
   }
 }

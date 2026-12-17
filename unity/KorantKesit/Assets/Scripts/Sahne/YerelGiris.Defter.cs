@@ -22,7 +22,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public Avci avci; public Karsilasma vs; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -125,6 +125,7 @@ namespace Korant.Sahne
             CantaKur(p);
             AyrintiKur(p);
             KarsilasmaKur(p);
+            ArmaKur(p);
             ust=Tus(p,"‹",.035f,.83f,Canta.GeriEn,Canta.GezintiBoy,DefterGeri);
             uyari=Yazi(p,"",.085f,.48f,.83f,.29f,26);
             konu=Yazi(p,"",.135f,.84f,.71f,.13f,31,true);
@@ -158,6 +159,8 @@ namespace Korant.Sahne
                 KentSesi();
             }
             KarsilasmaKapat();
+            arma=null;
+            armaAlan.SetActive(false);
             AyrintiKapat();
             PortreBosalt();
             CantaBosalt();
@@ -288,6 +291,8 @@ namespace Korant.Sahne
         }
         void Doldur()
         {
+            armaAlan.SetActive(false);
+            if(bolum!="k_arma") arma=null;
             AyrintiKapat();
             KarsilasmaKapat(icerik.avci?.izler?.Length==6);
             PortreBosalt();
@@ -330,6 +335,7 @@ namespace Korant.Sahne
             }
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
+            if(bolum=="k_arma" && icerik.arma!=null) { ArmaGoster(); return; }
             if(icerik.avci?.izler?.Length==6) { AvciGoster(icerik.avci); return; }
             if(icerik.vs!=null && !string.IsNullOrEmpty(icerik.vs.kimlik))
             {
@@ -597,6 +603,7 @@ namespace Korant.Sahne
             else if(tur=="clan.hqup") bildirim.text="Tesis yükseltmesi başladı.";
             else if(tur=="clan.claim") bildirim.text="Oba Avı sandık ödüllerini aldın.";
             else if(tur=="clan.hunt") bildirim.text="Bugünkü av kademesi seçildi.";
+            else if(tur=="clan.banner" && arma!=null) armaDurum.text="Kaydedildi · "+arma.Ozet;
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
             else if(tur=="arena.shop")
             {
