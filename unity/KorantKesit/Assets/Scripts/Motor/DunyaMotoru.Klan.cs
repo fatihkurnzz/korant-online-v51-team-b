@@ -34,7 +34,42 @@ function klanBul(p,d,row,link) {
       x.name+' klanına '+(x.open?'katılmak':'başvurmak')+' istiyor musun?');
   }
   if(!d.clans.length && !d.apps.length && !d.invites.length) row('Henüz kendi halkından bir klan yok.');
+  for(const x of d.invites) if(!d.clans.some(c=>c.id===x.id)) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
+  for(const x of d.clans) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
   return 'Klan bul';
+}
+
+function klanMetni(metin,row) {
+  if(!metin){row('Henüz metin yok.');return;}
+  for(const satir of metin.split('\n')){
+    let kalan=Array.from(satir);
+    while(kalan.length){
+      let n=26;
+      if(kalan.length>n){
+        const ara=kalan.lastIndexOf(' ',n);
+        if(ara>0) n=ara+1;
+      }
+      row(kalan.splice(0,n).join('').trimEnd());
+    }
+  }
+}
+
+function klanKarti(data,row,link) {
+  const c=data.clan, me=data.me;
+  row(FACTIONS[c.faction].name+' · Sv. '+c.lvl+' · '+c.power+' güç');
+  row('Üye '+c.members.length+'/'+c.max+' · En düşük güç '+c.minPower);
+  if(c.mine) link('Klan karargâhım','k_hq');
+  else if(me.clanless && me.same && !me.applied){
+    const engel=c.members.length>=c.max?'Dolu':me.power<c.minPower?'Güç eksik':'';
+    row(c.open?'Doğrudan katılım':'Başvuruyla katılım',engel||(c.open?'Katıl':'Başvur'),
+      engel?null:{type:c.open?'clan.join':'clan.apply',id:c.id},'',
+      c.name+' klanına '+(c.open?'katılmak':'başvurmak')+' istiyor musun?');
+  }
+  else if(me.applied) row('Başvurun bekliyor');
+  row('Klan tanıtımı');
+  klanMetni(c.promo,row);
+  for(const x of c.members) row(x.name+' · '+RANKS[x.rank].name+' · Sv. '+x.lvl+' · '+x.power+' güç');
+  return c.name;
 }
 
 function klanBasvurulari(c,rutbe,row) {
@@ -79,8 +114,9 @@ function klanYonetimi(c,rutbe,row,link) {
     yetki?{type:'clan.settings',open:!c.open}:null,'',c.name+' için '+(c.open?'başvuruyla üye alımına geçilsin mi?':'doğrudan katılım açılsın mı?'));
   row('Üye '+c.members.length+'/'+c.cap+' · En düşük güç '+c.minPower);
   if(can(rutbe,'invite')) link('Başvurular · '+c.apps.length,'k_basvuru');
-  if(c.notice) row(c.notice,'Duyuru',null,'oku:');
-  if(c.promo) row(c.promo,'Tanıtım',null,'oku:');
+  link('Klan içi duyuru · Yalnız üyeler','k_duyuru');
+  link('Klan tanıtımı · Tüm oyuncular','k_tanitim');
+  if(yetki) row('Başvuru için en düşük güç','Düzenle',null,'yaz:klanGuc',String(c.minPower));
   const uyari=rutbe!=='reis'?'':c.members.some(m=>!m.me&&!m.bot)?
     ' Reislik başka bir üyeye geçer.':' Son gerçek üyesin. Klan dağılır.';
   row('Klan üyeliğini sonlandır','Ayrıl',{type:'clan.leave'},'',c.name+' klanından ayrılmak istiyor musun?'+uyari+

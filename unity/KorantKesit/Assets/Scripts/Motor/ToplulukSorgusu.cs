@@ -7,6 +7,31 @@ namespace Korant.Motor
     {
         static bool Karakter(string id) => Regex.IsMatch(id,@"\A[0-9]{1,15}\z");
 
+        // JsonUtility yalnız seçilen alanı göndermeli. Boş metin o alanı temizler.
+        [Serializable] public class Duyuru { public string type="clan.settings",notice; }
+        [Serializable] public class Tanitim { public string type="clan.settings",promo; }
+        [Serializable] public class Guc { public string type="clan.settings"; public int minPower; }
+        public static bool KlanMetni(string yol)=>yol is "yaz:klanDuyuru" or "yaz:klanTanitim";
+        public static (object veri,string onay) KlanAyari(string yol,string metin)
+        {
+            if(yol=="yaz:klanGuc")
+            {
+                if(!Regex.IsMatch(metin,@"\A[0-9]{1,8}\z"))
+                    throw new ArgumentException("0 ile 99.999.999 arasında bir güç gir.");
+                int n=int.Parse(metin,System.Globalization.CultureInfo.InvariantCulture);
+                return (new Guc{minPower=n},"En düşük başvuru gücü "+n+" olsun mu?");
+            }
+            if(!KlanMetni(yol)) throw new ArgumentException("Geçersiz klan ayarı.");
+            metin=metin.Replace("\r\n","\n").Replace('\r','\n').Trim();
+            int satir=0;
+            foreach(var s in metin.Split('\n')) if(!string.IsNullOrWhiteSpace(s)) satir++;
+            if(satir>6 || metin.Length>400) throw new ArgumentException("En çok 400 karakter ve 6 dolu satır girebilirsin.");
+            bool ic=yol=="yaz:klanDuyuru";
+            object veri=ic ? new Duyuru{notice=metin} : new Tanitim{promo=metin};
+            string alan=ic?"Yalnız klan üyelerinin göreceği duyuru":"Tüm oyuncuların göreceği tanıtım";
+            return (veri,alan+(metin.Length==0?" silinsin mi?":" kaydedilsin mi?"));
+        }
+
         public static string KlanYolu(string k,bool uye)
         {
             if(k=="klan" && uye) return "k_hq";
@@ -28,6 +53,12 @@ namespace Korant.Motor
 
         public static string Oku(string k)
         {
+            if(k.StartsWith("klanKart:",StringComparison.Ordinal))
+            {
+                string id=k.Substring("klanKart:".Length);
+                if(!Regex.IsMatch(id,@"\A[a-z0-9-]{1,32}\z")) throw new ArgumentException("Geçersiz klan kimliği.");
+                return "{\"type\":\"clan.page\",\"id\":\""+id+"\"}";
+            }
             if(k.StartsWith("k_uye:",StringComparison.Ordinal))
             {
                 if(!Regex.IsMatch(k,@"\Ak_uye:([0-9]{1,15}|b[0-9]{1,4}|bot:[0-9]{1,10}:[0-9]{1,3}:[0-9]{1,3})\z"))
@@ -69,7 +100,7 @@ namespace Korant.Motor
                 "sezon" or "sezonSira" or "sezonSon"=>"season.view",
                 "arena"=>"arena.list","hisar"=>"hisar.view","nobet"=>"nobet.view","ilan"=>"market.list","benim"=>"market.mine",
                 "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"
-                    or "k_yonetim" or "k_yetki" or "k_basvuru"=>"clan.view",
+                    or "k_yonetim" or "k_yetki" or "k_basvuru" or "k_duyuru" or "k_tanitim"=>"clan.view",
                 _=>null
             };
             return tur==null ? null : "{\"type\":\""+tur+"\"}";

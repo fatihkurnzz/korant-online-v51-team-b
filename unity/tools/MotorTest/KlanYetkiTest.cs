@@ -34,9 +34,15 @@ static class KlanYetkiTest
 
     public static void Sina(Dictionary<string,string> mod)
     {
-        foreach(var k in new[]{"k_uye:","k_uye:1:3","k_uye:b2\"","k_uye:bot:123:4:5\n"})
+        foreach(var k in new[]{"k_uye:","k_uye:1:3","k_uye:b2\"","k_uye:bot:123:4:5\n","klanKart:a\"","klanKart:../x"})
         {
             try { ToplulukSorgusu.Oku(k); throw new Exception("Geçersiz üye yolu "+k); }
+            catch(ArgumentException) {}
+        }
+        foreach(var (yol,metin) in new[]{("yaz:klanDuyuru","1\n2\n3\n4\n5\n6\n7"),("yaz:klanTanitim",new string('a',401)),
+            ("yaz:klanGuc","-1"),("yaz:klanGuc","100000000"),("yaz:klanGuc","10.5")})
+        {
+            try { ToplulukSorgusu.KlanAyari(yol,metin); throw new Exception("Geçersiz ayar "+yol); }
             catch(ArgumentException) {}
         }
         foreach(string halk in new[]{"sancak","ocak"}) Dene(mod,halk);
@@ -72,6 +78,14 @@ static class KlanYetkiTest
         }
         string Al(int id,string k,string tip,string rutbe=null)=>Onay(Islem(Ac(id,k),tip,rutbe));
         string Rutbe(int id,int hedef,string ad)=>Al(id,"k_uye:"+hedef,"clan.rank",ad);
+        string Ayar(int id,string sayfa,string hedef,string metin)
+        {
+            var yol=Hedef(Ac(id,sayfa).Single(x=>Hedef(x)==hedef));
+            var ayar=ToplulukSorgusu.KlanAyari(yol,metin);
+            var json=JsonSerializer.Serialize(ayar.veri,new JsonSerializerOptions {IncludeFields=true});
+            Bekle(JsonNode.Parse(json).AsObject().Count==2 && ayar.onay.Length>0,"Tek alan ve açık onay");
+            return json;
+        }
         for(int i=1;i<=3;i++)
         {
             zaman.Simdi+=60000;
@@ -92,8 +106,21 @@ static class KlanYetkiTest
         string acikKlan=m.DepoJson();
         var hq=Ac(1,"k_hq");
         Bekle(Yol(hq,"k_yonetim") && Yol(hq,"k_basvuru"),"Reis yolları");
+        string kart="klanKart:"+klan;
+        Bekle(Yol(Ac(2,"klan"),kart) && Var(Ac(2,kart),"Elara"),"Klan kartı");
+        var duyuru=Ayar(1,"k_duyuru","yaz:klanDuyuru","Oba Avı\r\nİkinci satır");
+        Yap(1,duyuru);
+        Yap(1,Ayar(1,"k_tanitim","yaz:klanTanitim","Ay ışığında buluşalım"));
+        Yap(1,Ayar(1,"k_yonetim","yaz:klanGuc","99999999"));
+        Yukle();
+        var dis=Ac(2,kart);
+        Bekle(Var(dis,"Ay ışığında") && !Var(dis,"Oba Avı") && !Var(dis,"İkinci satır") &&
+            dis.All(x=>Komut(x)=="") && Var(dis,"99999999"),"Duyuru gizliliği ve asgari güç");
+        Bekle((string)Ac(1,"k_duyuru").First()["uyari"]=="Oba Avı\nİkinci satır","Mevcut metin korunur");
+        Yap(1,Ayar(1,"k_yonetim","yaz:klanGuc","0"));
         Yap(1,Al(1,"k_yonetim","clan.settings"));
         var basvur=Al(2,"klan","clan.apply");
+        Bekle(Al(2,kart,"clan.apply")==basvur,"Karttan başvuru");
         Yap(2,basvur);
         Yap(2,basvur,"applied");
         Yap(2,Al(2,"klan","clan.unapply"));
@@ -107,6 +134,9 @@ static class KlanYetkiTest
         Yap(1,kabul,"no-apply");
         Yukle();
         Bekle(Ping(2,"klan")=="k_hq" && (string)Durum(2)["clan"]==klan,"Kabul sonrası karargâh");
+        var notlar=Ac(2,"k_duyuru");
+        Bekle(Var(notlar,"Oba Avı") && !Yol(notlar,"yaz:klanDuyuru"),"Üye yalnız okur");
+        Yap(2,duyuru,"no-perm");
         Bekle(!Yol(Ac(2,"k_hq"),"k_basvuru") && Var(Ac(2,"k_basvuru"),"yetkin yok"),"Üye kısıtı");
         Bekle(Yol(Ac(1,"uyeler"),"k_uye:2") && Ac(2,"k_uye:1").All(x=>Komut(x)==""),"Reise işlem yok");
         var kidem=Rutbe(1,2,"kidemli");
@@ -134,6 +164,13 @@ static class KlanYetkiTest
             Bekle((int)Durum(id)["nisan"]==10,"Bağış nişanı");
         }
         Yap(1,Rutbe(1,2,"yardimci"));
+        Yap(2,Ayar(2,"k_tanitim","yaz:klanTanitim",""));
+        Bekle(Var(Ac(1,"k_tanitim"),"Henüz metin yok") && Var(Ac(1,"k_duyuru"),"İkinci satır"),"Yalnız tanıtım silindi");
+        string uzun=new string('W',200)+new string('ş',200);
+        Yap(2,Ayar(2,"k_duyuru","yaz:klanDuyuru",uzun));
+        var satirlar=Ac(3,"k_duyuru");
+        Bekle(satirlar.All(x=>Ad(x).Length<=26) && string.Concat(satirlar.Select(Ad))==uzun,"400 karakter kayıpsız okuma");
+        Console.WriteLine("Klan · "+halk+" · üye duyurusu, tanıtım, 400 karakter ve güç eşiği geçti");
         Bekle(Var(Ac(2,"k_yetki"),"Üye çıkarma"),"Yardımcı yetki özeti");
         Yap(2,Rutbe(2,3,"kidemli"));
         Yap(2,"{\"type\":\"clan.rank\",\"id\":3,\"rank\":\"yardimci\"}","no-perm");

@@ -306,6 +306,7 @@ function topluluk(p,key,now,row,link,data) {
     case 'meydanMarket': case 'sanDukkan': return sanAlisverisi(p,key,row);
     case 'meydanKural': return meydanKurallari(row);
     case 'klan': return klanBul(p,data,row,link);
+    case 'klanKart': return klanKarti(data,row,link);
   }
   const c=data.clan;
   if(!c) {link('Klan üyeliği gerekli. Klan bul','klan');return 'Klan Obası';}
@@ -323,6 +324,13 @@ function topluluk(p,key,now,row,link,data) {
     case 'k_uye': return klanUyeKarti(c,data.me.rank,key.slice(6),row,link);
     case 'k_basvuru': return klanBasvurulari(c,data.me.rank,row);
     case 'k_yonetim': return klanYonetimi(c,data.me.rank,row,link);
+    case 'k_duyuru': case 'k_tanitim': {
+      const ic=k==='k_duyuru', metin=(ic?c.notice:c.promo)||'';
+      if(can(data.me.rank,'notice')) row('En çok 400 karakter ve 6 satır','Düzenle',null,
+        ic?'yaz:klanDuyuru':'yaz:klanTanitim',metin);
+      klanMetni(metin,row);
+      return ic?'Duyuru · Yalnız üyeler':'Tanıtım · Tüm oyuncular';
+    }
     case 'k_yetki':
       for(const [id,izin] of Object.entries(PERMS)) row(izin.name,can(data.me.rank,id)?'Yetkin var':'Yetkin yok');
       return 'Yetkilerin · '+RANKS[data.me.rank].name;

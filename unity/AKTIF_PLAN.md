@@ -132,6 +132,8 @@ Klan yönetiminde üye alımını doğrudan katılım veya başvuru olarak deği
 
 Unity ve cihazda özellikle uzun adları, son üye uyarısını, Vazgeç düğmesini, üyelik kaybından sonra geri dönüşü ve karakter değişiminde yetkilerin yenilenmesini denetle.
 
+Klan kartı üye listesini, tanıtımı ve başvuru eşiğini gösterir. Duyuru yalnızca üyeler içindir. Yönetimde her düzenleme tek alan gönderir. Boş metni onaylamak o alanı siler. `--klan-yetki` yetkisiz değişikliği, 400 karakteri, altı dolu satır sınırını, yüksek güç eşiğini ve kayıt dönüşünde alanların ayrılığını denetler. Unity klavyesinde çok satırlı girişten sayısal güç alanına, sonra da tek satırlı sohbete geçişi sına.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
@@ -139,6 +141,7 @@ Unity ve cihazda özellikle uzun adları, son üye uyarısını, Vazgeç düğme
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
 | `clanApply`, `clanUnapply`, `clanJoin`, `clanDecline`, `klInvite` | Klan bul ve oyuncu kartı | Süresi geçen davet ve kayıt dönüşü |
+| `clanPage`, `klNotice`, `klNoticeSave` | Klan bul → Tanıtım ve üyeler, Klan yönetimi → Duyuru, tanıtım veya en düşük güç | Klavye geçişleri ve uzun metinler |
 | `klAccept`, `klReject`, `klOpen`, `klMember`, `klRank`, `klKick`, `klTransfer`, `clanLeave` | Karargâh → Yönetim, Başvurular veya Üyeler | Yetki kaybı, işlem onayı ve eski sayfaya dönüş |
 | `mode` ile `akin`, ardından `vsStart` | Zindanlar veya Giriş takvimi → Akın → Katıl | Açılış ve kapanışta eski onay, sıralama ve sonuç sesi |
 | `mnBaskin`, `baskin`, `baskinDetail`, `baskinGo` | Zindanlar veya Giriş takvimi → Dünya Baskını → Saldır | Karaduman, katkı dökümü ve ödül postasına dokunma |

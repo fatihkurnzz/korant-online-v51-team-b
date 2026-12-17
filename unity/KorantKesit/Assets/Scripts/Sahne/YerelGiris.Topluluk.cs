@@ -83,21 +83,34 @@ namespace Korant.Sahne
             yaz.SetActive(true);
             girdi.text="";
             bool fiyat=s.StartsWith("fiyat:");
-            girdi.contentType=fiyat?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
-            girdi.characterLimit=fiyat?10:s=="yaz:klan"?16:140;
-            konu.text=fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
+            bool guc=s=="yaz:klanGuc", cokSatir=ToplulukSorgusu.KlanMetni(s);
+            girdi.contentType=fiyat||guc?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
+            girdi.lineType=cokSatir?InputField.LineType.MultiLineNewline:InputField.LineType.SingleLine;
+            girdi.characterLimit=cokSatir?400:guc?8:fiyat?10:s=="yaz:klan"?16:140;
+            if(cokSatir || guc) girdi.text=secim.uyari??"";
+            konu.text=guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
             // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
             odakBekliyor=true;
         }
         async Task YaziyiIsle()
         {
             string s=girdi.text.Trim();
-            if(s.Length==0) return;
+            if(s.Length==0 && !ToplulukSorgusu.KlanMetni(alanTuru)) return;
             var x=new Secenek();
             if(alanTuru=="yaz:klan")
             {
                 x.komut=JsonUtility.ToJson(new YeniKlan{name=s});
                 x.uyari=s+" · "+kurulusOnayi;
+            }
+            else if(ToplulukSorgusu.KlanMetni(alanTuru) || alanTuru=="yaz:klanGuc")
+            {
+                try
+                {
+                    var ayar=ToplulukSorgusu.KlanAyari(alanTuru,s);
+                    x.komut=JsonUtility.ToJson(ayar.veri);
+                    x.uyari=ayar.onay;
+                }
+                catch(ArgumentException hata) { bildirim.text=hata.Message; return; }
             }
             else if(alanTuru.StartsWith("fiyat:"))
             {

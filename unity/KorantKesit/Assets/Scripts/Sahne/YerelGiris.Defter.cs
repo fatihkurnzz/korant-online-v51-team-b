@@ -498,8 +498,8 @@ namespace Korant.Sahne
             else if(tur=="item.sell") ses.Oynat("ui.sale");
             else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
             if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
-            if(s.komut.Contains("\"fish.cast\"")) { At(r.SonucJson); return; }
-            if(s.komut.Contains("\"battle.start\""))
+            if(tur=="fish.cast") { At(r.SonucJson); return; }
+            if(tur=="battle.start")
             {
                 defter.SetActive(false);
                 await Diyar(kayitDurumu);
@@ -508,7 +508,7 @@ namespace Korant.Sahne
             }
             var p=JsonUtility.FromJson<Oyuncu>(kayitDurumu);
             durum.text=p.name+"  ·  Sv. "+p.lvl;
-            bool ilerledi=bolum=="rehber" && s.komut.Contains("\"tut.next\"");
+            bool ilerledi=bolum=="rehber" && tur=="tut.next";
             int yer=ilerledi && (icerik.step=="carsi" || icerik.step=="rescue") ? 1 : rota.Yer;
             HaritaAc(p);
             Git(yer);
@@ -560,7 +560,8 @@ namespace Korant.Sahne
                 if(await Getir("uyeler",true)) bildirim.text=tur=="clan.kick"?"Üye çıkarıldı.":"Reislik devredildi.";
                 return;
             }
-            if((bolum=="klan"||bolum=="sosyal") && !string.IsNullOrEmpty(p.clan)) { gecmis.Clear(); await Getir("k_hq",true); }
+            if((bolum=="klan"||bolum=="sosyal"||bolum.StartsWith("klanKart:",StringComparison.Ordinal)) && !string.IsNullOrEmpty(p.clan))
+            { gecmis.Clear(); await Getir("k_hq",true); }
             else if(gecmis.Count>0 && gecmis.Peek().key=="rehber") { gecmis.Pop(); await Getir("rehber",true); }
             else if(bolum.StartsWith("bilmece:"))
             {
@@ -569,7 +570,7 @@ namespace Korant.Sahne
             }
             else await Getir(bolum,true,sayfa,kaynakAni:an);
             if(kapandi) return;
-            if(s.komut.Contains("\"fish.reel\"")) bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Balık yakaladın!":"Balık kaçtı.";
+            if(tur=="fish.reel") bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Balık yakaladın!":"Balık kaçtı.";
             else if(tur=="item.equip") bildirim.text="Kuşanıldı"+(string.IsNullOrEmpty(s.etiket)?"":" · "+s.etiket);
             else if(tur=="item.unequip") bildirim.text="Eşya çıkarıldı.";
             else if(s.esyaId>0 && !string.IsNullOrEmpty(s.uyari))
