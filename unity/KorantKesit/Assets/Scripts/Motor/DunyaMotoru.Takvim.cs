@@ -11,6 +11,7 @@ import { RULES } from './rules.js';
 import { blessDrops } from './nufus.js';
 
 function yenilemeAni(key,now,p) {
+  if(key.startsWith('asama:')) return nextDayAt(now);
   switch(key) {
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);

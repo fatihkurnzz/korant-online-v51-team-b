@@ -4,7 +4,7 @@ namespace Korant.Motor
     {
         const string DiyarKaynagi = @"
 import { ZONES,zoneStages,stageId,STAGES_PER_ZONE } from './zones.js';
-import { STAGE_TIERS,starsOf,tierKey,CLIMB } from './pvp.js';
+import { STAGE_TIERS,starsOf,validTier,CLIMB } from './pvp.js';
 import { KESIF,kesifDone } from './kesif.js';
 import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
@@ -28,23 +28,36 @@ function diyar(p,key,now,row,link,al,data) {
     case 'sefer':
       for(const t of STAGE_TIERS) {
         if(CALC.tierOpen(p,t.id)) link(t.name,'bolge:'+t.id);
-        else row(t.name+' · Önceki zorluğu tamamla','Kilitli');
+        else {
+          const onceki=STAGE_TIERS[t.id-1], son=stageId(ZONES[ZONES.length-1].id,STAGES_PER_ZONE);
+          const bitmis=onceki && starsOf(p,onceki.id)[son];
+          row(t.name+' · '+(bitmis?'Sv. '+t.lvl+' gerekli':onceki.name+' zorluğunu tamamla'),'Kilitli');
+        }
       }
       return 'Sefer · Zorluk';
     case 'bolge':
+      if(!validTier(tier)||key!=='bolge:'+tier) return 'Geçersiz zorluk';
       for(const x of ZONES){
         const acik=x.open && CALC.stageOpen(p,stageId(x.id,1),tier);
-        const n=Object.keys(starsOf(p,tier)).filter(s=>s.startsWith(x.id+'-')).length;
+        const yildiz=starsOf(p,tier);
+        let n=0;
+        for(let i=1;i<=STAGES_PER_ZONE;i++) if(yildiz[stageId(x.id,i)]) n++;
         row(x.name+' · '+n+'/'+STAGES_PER_ZONE,acik?'Gir':'Kilitli',null,acik?'asama:'+tier+':'+x.id:'');
       }
       return STAGE_TIERS[tier].name+' · Bölgeler';
     case 'asama': {
       const zone=ZONES.find(x=>x.id===z);
+      if(!zone?.open || !validTier(tier) || key!=='asama:'+tier+':'+z) return 'Geçersiz sefer';
+      const yildiz=starsOf(p,tier);
       for(const d of zoneStages(z,tier)){
-        const s=starsOf(p,tier)[d.id]||0, hak=d.kind==='boss'&&s&&p.daily.boss[tierKey(d.id,tier)];
-        const acik=zone.open&&CALC.stageOpen(p,d.id,tier)&&!hak;
-        row(d.n+'. '+d.name+' · '+d.energy+' enerji'+(s?' · '+s+' yıldız':''),hak?'Hak bitti':acik?'Savaş':'Kilitli',
-          acik?{type:'battle.start',stage:d.id,tier}:null,'',d.title+' · '+d.energy+' enerji');
+        const s=yildiz[d.id]||0, boss=d.kind==='boss', acik=CALC.stageOpen(p,d.id,tier);
+        const bitti=boss && !CALC.bossAvailable(p,d.id,tier);
+        const tur=boss?'Boss · ':d.kind==='gate'?'Kapı · ':'';
+        const ad=d.n+'. '+tur+d.name+' · '+d.energy+' enerji'+(s?' · '+s+' yıldız':'');
+        if(!acik || bitti) { row(ad,!acik?'Kilitli':'Hak bitti'); continue; }
+        const hak=boss?(s?' · Günlük tek hak girişte kullanılır.':' · İlk zafere kadar serbest deneme.'):'';
+        row(ad,'Savaş',{type:'battle.start',stage:d.id,tier},'',
+          d.title+' · Sv. '+d.lvl+' · '+d.waves.length+' dalga · '+d.energy+' enerji'+hak);
       }
       return zone.name+' · '+STAGE_TIERS[tier].name;
     }
