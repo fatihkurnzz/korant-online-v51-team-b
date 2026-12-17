@@ -93,7 +93,7 @@ async function tekAcilis(ctx, p, cdp, etiket) {
   const tSav = Date.now();
   await p.evaluate(async () => { const C = await import('/js/ui-core.js'); setTimeout(() => C.ACT.stage({ id: '1-1' }), 0); }).catch(e => err.push('stage ' + e.message));
   const gorunur = `const G = e => !!e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';`;
-  adim('savas_vs', tSav, await hazirBekle(new Function(gorunur + "return G(document.querySelector('#win .vs2'));"), 120000));
+  adim('savas_vs', tSav, await hazirBekle(new Function(gorunur + "return G(document.querySelector('#win .vs2, #win .stage-brief'));"), 120000));
   const tVs = Date.now();
   await p.evaluate(async () => { const C = await import('/js/ui-core.js'); setTimeout(() => C.ACT.vsStart(), 0); }).catch(e => err.push('vsStart ' + e.message));
   adim('savas_baslat', tVs, await hazirBekle(new Function(gorunur + "return G(document.querySelector('#battleUI'));"), 120000));

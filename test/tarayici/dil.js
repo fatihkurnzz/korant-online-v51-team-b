@@ -66,7 +66,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     const once = err.length;
     const r = await p.evaluate(async () => { const C = await import('/js/ui-core.js'); try { await C.ACT.stage({ id: '1-1' }); return 'ok'; } catch (x) { return 'istisna: ' + x.message; } });
     await p.waitForTimeout(1500);
-    const vs = await p.evaluate(() => !!document.querySelector('#win .vs2'));
+    const vs = await p.evaluate(() => !!document.querySelector('#win .vs2, #win .stage-brief'));
     await p.evaluate(async () => { const C = await import('/js/ui-core.js'); C.ACT.vsStart(); });
     let son = false; for (let i = 0; i < 50 && !son; i++) { await p.waitForTimeout(1000); son = await p.evaluate(() => !!document.querySelector('.p25bres')); }
     savasVs = vs;

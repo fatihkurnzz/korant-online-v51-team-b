@@ -95,7 +95,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
     await ev(() => { localStorage.setItem('dd_oto', '1'); localStorage.setItem('dd_speed', '3'); });
     const d0 = await durum();
     await C(`async C => { await C.ACT.stage({ id: '1-1' }); }`);
-    const vs = await bekleSec('#win .vs2', { ad: 'VS ekranı' }); R.savas.pve_vs = vs.tamam;
+    const vs = await bekleSec('#win .vs2, #win .stage-brief', { ad: 'VS ekranı' }); R.savas.pve_vs = vs.tamam;
     await C(`C => C.ACT.vsStart()`); await p.waitForTimeout(4000);
     const sb = await sesDurum(); await cek('06_pve_savas');
     const pv = await savasSonu('PvE 1-1'); await p.waitForTimeout(1500); const sb2 = await sesDurum();
@@ -112,7 +112,7 @@ const tam = process.env.YAPIT_KISA !== '1'; // kısa koşu: menü turu ve dil ad
     R.savas.meydan_not = await ev(() => document.querySelector('#win:not([hidden]) .yapit-not')?.innerText || null);
     await cek('08_meydan');
     await C(`async C => { await C.ACT.arenaVs({ i: 0 }); }`).catch(e => (R.savas.meydan_vs_hata = e.message));
-    const mvs = await bekleSec('#win .vs2', { ad: 'Meydan VS' }); R.savas.meydan_vs = mvs.tamam;
+    const mvs = await bekleSec('#win .vs2, #win .stage-brief', { ad: 'Meydan VS' }); R.savas.meydan_vs = mvs.tamam;
     await C(`C => C.ACT.vsStart()`); await p.waitForTimeout(4000);
     await ev(async () => { const { BT } = await import('./js/combat.js'); if (!BT.auto) document.querySelector('#bauto')?.click(); }).catch(() => {});
     await cek('09_meydan_savas');

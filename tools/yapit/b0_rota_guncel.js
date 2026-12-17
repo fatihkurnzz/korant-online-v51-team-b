@@ -96,7 +96,7 @@ if (KAN) fs.mkdirSync(KAN, { recursive: true });
     await ev(() => { try { localStorage.setItem('dd_oto', '1'); } catch { } });
     const d0 = await durum();
     await C(`async C => { await C.ACT.stage({ id: '1-1' }); }`);
-    const vs = await bekleSec('#win .vs2', { ad: 'VS ekranı' }); R.savas.vs = vs.tamam; await cek('06_vs');
+    const vs = await bekleSec('#win .vs2, #win .stage-brief', { ad: 'VS ekranı' }); R.savas.vs = vs.tamam; await cek('06_vs');
     await C(`C => C.ACT.vsStart()`); await p.waitForTimeout(5000); await cek('07_savas');
     const pv = await IL.bekle({ ad: 'savaş 1-1', kosul: () => ev(() => !!document.querySelector('.p25bres')),
       sinyaller: { kare: { oku: I.kare, esikSn: 30 }, motor_saati: { oku: () => ev(async () => +(await import('./js/engine3d.js')).clock.time.toFixed(2)), esikSn: 60 } }, kanit: I.ekran });

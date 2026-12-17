@@ -65,7 +65,7 @@ const EKRAN = only === 'yok' ? [] : only === 'hepsi' ? HEPSI : only.split(',');
     await p.evaluate(() => { localStorage.setItem('dd_oto', '1'); localStorage.setItem('dd_speed', '3'); });
     const once = err.length;
     const r = await p.evaluate(async () => { const C = await import('/js/ui-core.js'); try { await C.ACT.stage({ id: '1-1' }); return 'ok'; } catch (x) { return 'istisna: ' + x.message; } });
-    const vsB = await IL.secici(p, I, '#win .vs2', { ad: 'VS ekranı', durgunSn: 30 });
+    const vsB = await IL.secici(p, I, '#win .vs2, #win .stage-brief', { ad: 'VS ekranı', durgunSn: 30 });
     const vs = vsB.tamam;
     await p.evaluate(async () => { const C = await import('/js/ui-core.js'); C.ACT.vsStart(); });
     await p.waitForTimeout(1000); const hiz = await p.evaluate(async () => (await import('/js/engine3d.js')).clock.scale).catch(() => null); // savaşta etkin hız (dd_speed)
