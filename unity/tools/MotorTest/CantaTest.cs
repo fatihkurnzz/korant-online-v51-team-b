@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Diagnostics;
 using System.Linq;
 using System.Text.Json.Nodes;
 using System.Threading.Tasks;
@@ -13,7 +14,23 @@ static class CantaTest
         if(!uygun) throw new Exception("Çanta / "+neden);
     }
 
-    public static async Task Sina(Dictionary<string,string> mod)
+    // Gerçek katalogdan oku. Çanta ve örs aynı hatalı simgeyi döndürürse de yakala.
+    static string[] Tabanlar(string kok)
+    {
+        var baslat=new ProcessStartInfo("node") {
+            WorkingDirectory=kok, RedirectStandardOutput=true, UseShellExecute=false,
+            ArgumentList={"--input-type=module","-e",
+                "import {allBases,starterBases} from './oyun-son/shared/items.js';"+
+                "console.log(JSON.stringify([...allBases(),...starterBases()]));"}
+        };
+        using var kaynak=Process.Start(baslat);
+        string veri=kaynak.StandardOutput.ReadToEnd();
+        kaynak.WaitForExit();
+        Kontrol(kaynak.ExitCode==0,"Eşya kataloğu okunamadı");
+        return System.Text.Json.JsonSerializer.Deserialize<string[]>(veri);
+    }
+
+    public static async Task Sina(string kok,Dictionary<string,string> mod)
     {
         foreach(var (en,boy) in new[]{(568,320),(500,300),(667,375),(880,406),(840,380),(1024,768),(2400,1080)})
         {
@@ -63,11 +80,11 @@ static class CantaTest
         p["akce"]=500000;
         p["toz"]=123;
         var esyalar=p["items"].AsArray();
-        void Hazirla(int adet)
+        void Hazirla(int adet,string[] tabanlar=null)
         {
             esyalar.Clear();
             for(int i=1;i<=adet;i++)
-                esyalar.Add(new JsonObject { ["id"]=i, ["b"]="w:sword:0", ["g"]=0, ["p"]=0 });
+                esyalar.Add(new JsonObject { ["id"]=i, ["b"]=tabanlar?[i-1]??"w:sword:0", ["g"]=0, ["p"]=0 });
             p["nextItem"]=adet+1;
             motor.DepoYukle(depo.ToJsonString());
         }
@@ -84,6 +101,37 @@ static class CantaTest
             var r=Gonder(komut);
             Kontrol(!r.Tamam && r.Kod==kod && motor.DepoJson()==once,komut+" "+r.Kod);
         }
+        var katalog=Tabanlar(kok);
+        var anahtarlar=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        int sayfalar=0;
+        foreach(var grup in katalog.Chunk(120))
+        {
+            Hazirla(grup.Length,grup);
+            var canta=Menu();
+            var orste=Menu("anvil");
+            Kontrol(canta.Count==grup.Length && orste.Count==grup.Length,"Simge satır sayısı");
+            for(int sayfa=0;sayfa<=Canta.SonSayfa(grup.Length);sayfa++)
+            {
+                sayfalar++;
+                int baslangic=sayfa*Canta.Kapasite;
+                for(int i=baslangic;i<Math.Min(baslangic+Canta.Kapasite,grup.Length);i++)
+                {
+                    string ikon=grup[i].Replace(':','_');
+                    int id=(int)canta[i]["esyaId"];
+                    int yuva=Canta.Secim(orste.Count,sayfa,id,j=>(int)orste[j]["esyaId"]);
+                    var hedef=orste[baslangic+yuva];
+                    var komut=JsonNode.Parse((string)hedef["komut"]);
+                    Kontrol((string)komut["type"]=="anvil.upgrade" && (int)komut["id"]==id,
+                        "Güçlendirme hedefi "+grup[i]);
+                    Kontrol(id==i+1 && yuva==i-baslangic && (int)hedef["esyaId"]==id &&
+                        (string)canta[i]["ikon"]==ikon && (string)hedef["ikon"]==ikon &&
+                        anahtarlar.Add(ikon),"Sayfa, örnek veya simge uyuşmazlığı "+grup[i]);
+                }
+            }
+        }
+        Kontrol(anahtarlar.Count==702,"T54 tam simge kapsamı");
+        Console.WriteLine($"T19/T41/T54 · {sayfalar} sayfada {anahtarlar.Count} çanta ve örs simgesi, örnek ve seçim GEÇTİ");
+
         foreach(var (adet,son) in new[]{(0,0),(1,0),(15,0),(16,1),(119,7),(120,7)})
         {
             Hazirla(adet);
