@@ -58,6 +58,7 @@ static class Program
         if (Array.IndexOf(args, "--gorunus") >= 0) { GorunusTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         CantaTest.Sina(Kok,moduller).GetAwaiter().GetResult();
         OrsTest.Sina(moduller);
+        EsyaAyrintiTest.Sina(Kok,moduller);
         if (Array.IndexOf(args, "--canta") >= 0) return 0;
         GorunusTest.Sina(moduller).GetAwaiter().GetResult();
         HaritaTest.Sina();

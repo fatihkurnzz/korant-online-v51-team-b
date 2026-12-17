@@ -237,6 +237,11 @@ static class CantaTest
             Kontrol((string)sonuc["out"]=="drop","Beklenen başarısızlık "+yanit.SonucJson);
             File.WriteAllText(Path.Combine(klasor,"dunya0.v51.tmp"),"kesinti");
             int ikinciUcret=0, ikinciTas=0;
+            const string detay="{\"id\":2}";
+            (string ad,string deger)[] onizleme=null;
+            (string ad,string deger)[] Degerler(string json,string sutun) =>
+                JsonNode.Parse(json)["satirlar"].AsArray()
+                    .Select(x=>((string)x["ad"],(string)x[sutun])).ToArray();
             var tekrar=await YerelDunya.Ac(klasor,mod);
             try
             {
@@ -251,6 +256,9 @@ static class CantaTest
                 var menu=JsonNode.Parse(await tekrar.Menu(yeniEkran,okuma.DurumJson,"anvil",ortam.Simdi+10000));
                 var secenek=menu["rows"][1]["ors"]["denemeler"].AsArray().Single(x=>(bool)x["muska"] && (bool)x["koz"]);
                 string destekli=(string)secenek["komut"];
+                var gorunum=await tekrar.Menu(yeniEkran,okuma.DurumJson,"esyaAyrinti",ortam.Simdi+10000,detay);
+                onizleme=Degerler(gorunum,"sonra");
+                Kontrol(onizleme.Length>0 && !onizleme.SequenceEqual(Degerler(gorunum,"once")),"+9 kazanımı");
                 onay.Ac(destekli);
                 onay.Vazgec();
                 Kontrol(onay.Al()==null,"Destekli denemeden vazgeçme");
@@ -260,6 +268,8 @@ static class CantaTest
                 Kontrol(ikinci.Tamam && onay.Al()==null,"Destekli denemede çift harcama");
                 var basari=JsonNode.Parse(ikinci.SonucJson);
                 Kontrol((string)basari["out"]=="ok" && (int)basari["plus"]==9,"Köz ile başarı "+ikinci.SonucJson);
+                var gercek=await tekrar.Menu(yeniEkran,ikinci.DurumJson,"esyaAyrinti",ortam.Simdi+15000,detay);
+                Kontrol(onizleme.SequenceEqual(Degerler(gercek,"once")),"Başarı ile önizleme eşleşmesi");
                 ikinciUcret=(int)basari["fee"];
                 ikinciTas=(int)basari["stones"];
             }
@@ -270,6 +280,8 @@ static class CantaTest
                 long e=sonAcilis.YeniEkran();
                 var g=await sonAcilis.Gonder(e,1,"{\"type\":\"ping\"}",ortam.Simdi+20000,24);
                 var kayit=JsonNode.Parse(g.DurumJson);
+                var acilan=await sonAcilis.Menu(e,g.DurumJson,"esyaAyrinti",ortam.Simdi+20000,detay);
+                Kontrol(onizleme.SequenceEqual(Degerler(acilan,"once")),"Yeniden açılan +9 nitelikleri");
                 var menu=JsonNode.Parse(await sonAcilis.Menu(e,g.DurumJson,"anvil",ortam.Simdi+20000));
                 Kontrol((int)kayit["akce"]==500000-(int)sonuc["fee"]-ikinciUcret &&
                     (int)kayit["stones"][0]==50-(int)sonuc["stones"]-ikinciTas &&
@@ -281,6 +293,6 @@ static class CantaTest
             finally { await sonAcilis.Kapat(); }
         }
         finally { if(Directory.Exists(klasor)) Directory.Delete(klasor,true); }
-        Console.WriteLine("T41/T53 · r=1, ret, vazgeçme, tek onay, düşüş, muska ve közle başarı, iki kez yeniden açma GEÇTİ");
+        Console.WriteLine("T41/T53 · r=1, ret, vazgeçme, tek onay, düşüş, +9 önizlemesi, muska ve közle başarı, iki kez yeniden açma GEÇTİ");
     }
 }

@@ -1,0 +1,136 @@
+using System;
+using System.Threading.Tasks;
+using Korant.Motor;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Korant.Sahne
+{
+    public sealed partial class YerelGiris
+    {
+        [Serializable] class AyrintiIstegi { public int id; }
+        [Serializable] class NitelikSatiri
+        {
+            public string ad,once,sonra;
+            public bool eksik,sonraEksik;
+        }
+        [Serializable] class EsyaAyrintisi
+        {
+            public int id;
+            public string ad,derece,siniflar,yuva,durum,hedef;
+            public NitelikSatiri[] satirlar;
+        }
+
+        const int AyrintiSatir=Canta.AyrintiSatir;
+        GameObject ayrintiAlan,ayrintiTus;
+        RawImage ayrintiResim;
+        Text ayrintiDerece,ayrintiSinif,ayrintiYuva,ayrintiHedef;
+        readonly Text[] nitelikAdi=new Text[AyrintiSatir];
+        readonly Text[] mevcutDeger=new Text[AyrintiSatir];
+        readonly Text[] sonrakiDeger=new Text[AyrintiSatir];
+        EsyaAyrintisi ayrinti;
+        int ayrintiSayfa;
+
+        void AyrintiKur(Transform p)
+        {
+            var kok=Alan(p,"Eşya ayrıntıları",.05f,.225f,.90f,.59f);
+            ayrintiAlan=kok.gameObject;
+            var kart=Alan(kok,"Eşya kartı",0,0,.305f,1);
+            kart.gameObject.AddComponent<Image>().color=new Color(.045f,.035f,.03f,.72f);
+            var cerceve=kart.gameObject.AddComponent<Outline>();
+            cerceve.effectColor=new Color(.76f,.57f,.29f,.8f);
+            var alanResim=Alan(kart,"Simge",.1f,.46f,.8f,.50f);
+            ayrintiResim=Alan(alanResim,"Eşya",0,0,1,1).gameObject.AddComponent<RawImage>();
+            ayrintiResim.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+            ayrintiDerece=Yazi(kart,"",.04f,.31f,.92f,.15f,23,true);
+            ayrintiSinif=Yazi(kart,"",.04f,.16f,.92f,.15f,21);
+            ayrintiYuva=Yazi(kart,"",.04f,.01f,.92f,.15f,20);
+
+            Yazi(kok,"Nitelik",.34f,.85f,.32f,.14f,23,true).alignment=TextAnchor.MiddleLeft;
+            Yazi(kok,"Şimdi",.66f,.85f,.15f,.14f,22,true);
+            ayrintiHedef=Yazi(kok,"",.81f,.85f,.19f,.14f,22,true);
+            for(int i=0;i<AyrintiSatir;i++)
+            {
+                float y=.682f-i*.167f;
+                var fon=Alan(kok,"Değerler",.325f,y,.675f,.154f).gameObject.AddComponent<Image>();
+                fon.color=new Color(.04f,.035f,.03f,i%2==0?.74f:.50f);
+                fon.raycastTarget=false;
+                nitelikAdi[i]=Yazi(kok,"",.34f,y,.32f,.154f,22);
+                nitelikAdi[i].alignment=TextAnchor.MiddleLeft;
+                mevcutDeger[i]=Yazi(kok,"",.66f,y,.15f,.154f,23);
+                sonrakiDeger[i]=Yazi(kok,"",.81f,y,.19f,.154f,23);
+            }
+            ayrintiAlan.SetActive(false);
+        }
+
+        async Task AyrintiAc()
+        {
+            if(!cantaAlan.activeSelf || seciliYuva<0 || seciliEsya<=0) return;
+            long istek=ekran;
+            int id=seciliEsya;
+            var ek=JsonUtility.ToJson(new AyrintiIstegi {id=id});
+            var json=await dunya.Menu(istek,kayitDurumu,"esyaAyrinti",Simdi,ek);
+            if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || id!=seciliEsya) return;
+            var bilgi=JsonUtility.FromJson<EsyaAyrintisi>(json);
+            if(bilgi==null || bilgi.id!=id || bilgi.satirlar==null)
+            {
+                bildirim.text="Bu eşyanın ayrıntıları alınamadı.";
+                return;
+            }
+            ayrinti=bilgi;
+            ayrintiSayfa=0;
+            GizleSatir();
+            cantaAlan.SetActive(false);
+            ayrintiAlan.SetActive(true);
+            // Yuva dokusunu ödünç al. Bellekten çıkarma işlemi çantaya ait.
+            DokuAta(ayrintiResim,esyaResim[seciliYuva].texture as Texture2D);
+            konu.text=bilgi.ad+" · #"+id;
+            ayrintiDerece.text=bilgi.derece;
+            ayrintiSinif.text=bilgi.siniflar;
+            ayrintiYuva.text=bilgi.yuva;
+            ayrintiHedef.text=bilgi.hedef;
+            bildirim.text=bilgi.durum;
+            AyrintiDoldur();
+        }
+
+        void AyrintiKapat()
+        {
+            if(ayrinti==null) return;
+            ayrintiResim.texture=null;
+            ayrintiAlan.SetActive(false);
+            ayrinti=null;
+        }
+
+        void SayfaCevir(int fark)
+        {
+            if(ayrinti!=null)
+            {
+                ayrintiSayfa+=fark;
+                AyrintiDoldur();
+                return;
+            }
+            sayfa+=fark;
+            Doldur();
+        }
+
+        void AyrintiDoldur()
+        {
+            int son=Canta.SonAyrintiSayfasi(ayrinti.satirlar.Length);
+            ayrintiSayfa=Mathf.Clamp(ayrintiSayfa,0,son);
+            geriTus.SetActive(ayrintiSayfa>0);
+            sonrakiTus.SetActive(ayrintiSayfa<son);
+            dip.text=son==0?"":"Nitelikler "+(ayrintiSayfa+1)+" / "+(son+1);
+            var uyumsuz=new Color(1f,.57f,.45f);
+            for(int i=0;i<AyrintiSatir;i++)
+            {
+                int j=ayrintiSayfa*AyrintiSatir+i;
+                var s=j<ayrinti.satirlar.Length?ayrinti.satirlar[j]:null;
+                nitelikAdi[i].text=s?.ad??"";
+                mevcutDeger[i].text=s?.once??"";
+                sonrakiDeger[i].text=s?.sonra??"";
+                mevcutDeger[i].color=s?.eksik==true?uyumsuz:Color.white;
+                sonrakiDeger[i].color=s?.sonraEksik==true?uyumsuz:s?.once!=s?.sonra?Altin:Color.white;
+            }
+        }
+    }
+}

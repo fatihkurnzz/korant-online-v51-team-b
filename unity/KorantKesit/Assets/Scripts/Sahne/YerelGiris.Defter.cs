@@ -95,6 +95,7 @@ namespace Korant.Sahne
             zemin.texture=panel;
             KabukKur(p);
             CantaKur(p);
+            AyrintiKur(p);
             KarsilasmaKur(p);
             ust=Tus(p,"‹",.035f,.83f,Canta.GeriEn,Canta.GezintiBoy,DefterGeri);
             uyari=Yazi(p,"",.085f,.48f,.83f,.29f,26);
@@ -109,8 +110,8 @@ namespace Korant.Sahne
                 satirMetin[j].alignment=TextAnchor.MiddleLeft;
                 satirTus[j]=Tus(p,"İşlem",.681f,y,.268f,.115f,()=>Calistir(()=>SatirSec(n)));
             }
-            geriTus=Tus(p,"‹",.045f,.03f,.11f,Canta.GezintiBoy,()=>{sayfa--; Doldur();});
-            sonrakiTus=Tus(p,"›",.845f,.03f,.11f,Canta.GezintiBoy,()=>{sayfa++; Doldur();});
+            geriTus=Tus(p,"‹",.045f,.03f,.11f,Canta.GezintiBoy,()=>SayfaCevir(-1));
+            sonrakiTus=Tus(p,"›",.845f,.03f,.11f,Canta.GezintiBoy,()=>SayfaCevir(1));
             dip=Yazi(p,"",.16f,.04f,.68f,.09f,20);
             bildirim=Yazi(p,"",.16f,.128f,.68f,.095f,21);
             onay=Tus(p,"Onayla",.67f,.28f,.28f,Canta.GezintiBoy,()=>Calistir(()=>Uygula(bekleyen.Al())));
@@ -129,6 +130,7 @@ namespace Korant.Sahne
                 KentSesi();
             }
             KarsilasmaKapat();
+            AyrintiKapat();
             CantaBosalt();
             OrsOnayKapat();
             seciliEsya=0;
@@ -141,7 +143,7 @@ namespace Korant.Sahne
         void DefterGeri()
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
-            if(bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
+            if(ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
                 var once=gecmis.Peek();
@@ -206,6 +208,7 @@ namespace Korant.Sahne
 
         void DonemSayaci(long an)
         {
+            if(ayrinti!=null) return;
             long sn=DonemSaati.Saniye(icerik.yenile,an);
             if(sn==gosterilenSaniye) return;
             gosterilenSaniye=sn;
@@ -234,6 +237,7 @@ namespace Korant.Sahne
         }
         void Doldur()
         {
+            AyrintiKapat();
             KarsilasmaKapat();
             sandikSayaci=null;
             sandikHedefi=0;

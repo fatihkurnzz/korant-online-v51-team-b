@@ -32,10 +32,11 @@ namespace Korant.Sahne
             cantaAlan=kok.gameObject;
             cantaKahraman=Alan(kok,"Kahraman",0,.29f,.24f,.71f).gameObject.AddComponent<RawImage>();
             cantaKahraman.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
-            var portre=Alan(kok,"Önizleme",0,.29f,.24f,.71f);
+            var portre=Alan(kok,"Önizleme",0,.56f,.24f,.44f);
             cantaKahraman.transform.SetParent(portre,false);
             esyaAd=Yazi(kok,"",.245f,.75f,.20f,.25f,26,true);
             esyaBilgi=Yazi(kok,"",.245f,.56f,.20f,.19f,24);
+            ayrintiTus=Tus(kok,"Ayrıntı",.01f,.29f,.22f,Canta.IslemBoy,()=>Calistir(AyrintiAc));
             orsTus=Tus(kok,"Örs",.245f,.29f,.19f,Canta.IslemBoy,()=>Calistir(async ()=>{
                 gecmis.Push((bolum,sayfa));
                 if(!await Getir("anvil",true,sayfa)) gecmis.Pop();
@@ -185,6 +186,8 @@ namespace Korant.Sahne
             esyaBilgi.text=s==null?"":(s.takili?"Kuşanıldı":"Çantada")+(s.gerek>0?"\nGerekli Sv. "+s.gerek:"");
             bool sat=bolum=="canta" && !string.IsNullOrEmpty(s?.sat);
             bool parcala=bolum=="canta" && !string.IsNullOrEmpty(s?.parcala);
+            ayrintiTus.SetActive(s!=null);
+            ayrintiTus.GetComponentInChildren<Text>(true).text=bolum=="anvil"?"Önizle":"Ayrıntı";
             orsTus.SetActive(bolum=="canta" && s!=null);
             satTus.SetActive(sat);
             parcalaTus.SetActive(parcala);

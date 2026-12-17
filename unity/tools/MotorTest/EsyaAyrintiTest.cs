@@ -1,0 +1,84 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text.Json.Nodes;
+using Korant.Motor;
+
+static class EsyaAyrintiTest
+{
+    static void Kontrol(bool ok,string neden)
+    {
+        if(!ok) throw new Exception("Eşya ayrıntısı / "+neden);
+    }
+
+    public static void Sina(string kok,Dictionary<string,string> mod)
+    {
+        using var kaynak=Process.Start(new ProcessStartInfo("node","unity/tools/MotorTest/esya_ayrinti.mjs")
+            {WorkingDirectory=kok,RedirectStandardOutput=true,UseShellExecute=false});
+        string metin=kaynak.StandardOutput.ReadToEnd();
+        kaynak.WaitForExit();
+        Kontrol(kaynak.ExitCode==0,"Web referansı");
+        var ornekler=JsonNode.Parse(metin).AsArray();
+        var m=DunyaMotoru.Olustur(mod);
+        var ortam=new DunyaOrtami {Simdi=1800000000000,Tohum=12,Botlar=false};
+        Kontrol(m.HesapIslemi("local","char.create",
+            "{\"name\":\"Elara\",\"race\":\"sancak\",\"cls\":\"warrior\",\"gender\":\"f\"}",ortam).Tamam,"Karakter");
+        var p=JsonNode.Parse(m.Gonder(1,"{\"type\":\"ping\"}",ortam).DurumJson);
+        var ilk=m.DepoJson();
+        JsonNode Detay(int id) => JsonNode.Parse(m.Menu(p.ToJsonString(),"esyaAyrinti",ortam.Simdi,
+            new JsonObject {["id"]=id}.ToJsonString()));
+        int tavan=0, uzun=0, satirSayisi=0;
+        foreach(var ornek in ornekler)
+        {
+            var it=ornek["it"];
+            p["items"]=new JsonArray(it.DeepClone());
+            int id=(int)it["id"];
+            string b=(string)it["b"];
+            var d=Detay(id);
+            Kontrol((int)d["id"]==id && (string)d["ad"]==(string)ornek["ad"]+" +"+(int)it["p"] &&
+                (string)d["derece"]==(string)ornek["derece"]+(it["r"]==null?"":" · Su verilmiş"),b+" kimlik");
+            var satirlar=d["satirlar"].AsArray();
+            var degerler=satirlar.Where(x=>!((string)x["ad"]).StartsWith("Gerekli ")).ToArray();
+            Kontrol(satirlar.Count-degerler.Length==(int)ornek["sart"],b+" kuşanma şartları");
+            foreach(string sutun in new[]{"once","sonra"})
+            {
+                if(ornek[sutun]==null)
+                {
+                    tavan++;
+                    Kontrol((string)d["hedef"]=="En yüksek" && satirlar.All(x=>(string)x["sonra"]==""),b+" tavan");
+                    continue;
+                }
+                var beklenen=ornek[sutun].AsArray().Select(x=>((string)x[0],(string)x[1])).ToArray();
+                var gorunen=degerler.Select(x=>((string)x["ad"],(string)x[sutun])).ToArray();
+                Kontrol(gorunen.SequenceEqual(beklenen),b+" "+sutun+" "+d);
+            }
+            satirSayisi+=satirlar.Count;
+            int son=Canta.SonAyrintiSayfasi(satirlar.Count);
+            Kontrol(son*Canta.AyrintiSatir<satirlar.Count && satirlar.Count<=(son+1)*Canta.AyrintiSatir,
+                b+" boş veya eksik nitelik sayfası");
+            if(son>0) uzun++;
+        }
+        Kontrol(ornekler.Count==702 && tavan>0 && uzun>0,"Katalog kapsamı");
+        JsonObject Ornek(int id,string b,int plus)=>new JsonObject {["id"]=id,["b"]=b,["p"]=plus,["g"]=0};
+        p["items"]=new JsonArray(Ornek(52,"w:lance:0",2),Ornek(53,"w:lance:0",3),
+            Ornek(54,"a:priest:0:chest",1),Ornek(55,"j:belt:2:1",3));
+        var sart=Detay(52)["satirlar"][0];
+        Kontrol((string)sart["once"]=="186" && (string)sart["sonra"]=="188" &&
+            (bool)sart["eksik"] && (bool)sart["sonraEksik"] && (string)Detay(53)["satirlar"][0]["once"]=="188",
+            "Aynı simgedeki iki örnek ve artan Güç şartı");
+        p["lvl"]=65;
+        p["heroes"]["h0"]["pts"]["str"]=121;
+        var esik=Detay(52);
+        Kontrol(!(bool)esik["satirlar"][0]["eksik"] && (bool)esik["satirlar"][0]["sonraEksik"] &&
+            ((string)esik["durum"]).Contains("Güçlendirmeden sonra"),"Başarıyla artan şart uyarısı");
+        Kontrol((string)Detay(54)["siniflar"]=="Şifacı","Elentha sınıfı");
+        p["faction"]="ocak";
+        Kontrol((string)Detay(54)["siniflar"]=="Şaman","Kragmir sınıfı");
+        Kontrol(((string)Detay(55)["ad"]).EndsWith("+3") && (string)Detay(55)["hedef"]=="En yüksek",
+            "Eski tavan üstü eşya");
+        Kontrol(Detay(0).AsObject().Count==0 && Detay(999).AsObject().Count==0 && m.DepoJson()==ilk,
+            "Eksik eşya ve salt okunur önizleme");
+        Console.WriteLine($"T19/T41 · 702 eşya, {satirSayisi} nitelik ve şart satırı, {uzun} çok sayfalı, {tavan} tavanda, iki halk ve eski örnek GEÇTİ");
+    }
+}

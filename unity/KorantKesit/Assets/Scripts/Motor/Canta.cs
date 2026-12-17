@@ -5,6 +5,7 @@ namespace Korant.Motor
     public static class Canta
     {
         public const int Kapasite = 15;
+        public const int AyrintiSatir = 5;
         public const float AlanEn=.92f, AlanBoy=.59f, YuvaEn=.105f, YuvaBoy=.32f;
         public const float IslemBoy=.26f, GezintiBoy=.15f, GeriEn=.095f;
 
@@ -16,6 +17,7 @@ namespace Korant.Motor
             return (oran(en,500,.70f),oran(boy,302,.85f));
         }
 
+        public static int SonAyrintiSayfasi(int adet) => Math.Max(0, (adet - 1) / AyrintiSatir);
         public static int SonSayfa(int adet) => Math.Max(0, (adet - 1) / Kapasite);
 
         // Örste sayfa değişmişse çantaya dönerken seçili eşyanın yeni konumunu bul.

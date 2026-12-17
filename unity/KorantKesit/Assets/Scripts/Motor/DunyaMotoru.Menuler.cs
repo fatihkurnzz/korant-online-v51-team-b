@@ -7,6 +7,8 @@ namespace Korant.Motor
         const string MenuKaynagi = @"
 import { mainHero, mainId, clsOf } from './roster.js';
 import { SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf,SAFE_PLUS,UP_CHANCE } from './items.js';
+import { itemStats,fmtStat,STAT_LABEL,rqOf,meetsRq,gradeOf,GRADES,equipPlusCap } from './items.js';
+import { CLASSES,PRIEST_NAME } from './content.js';
 import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { used } from './util.js';
 import { MOBS,zoneMobs } from './zones.js';
@@ -57,7 +59,44 @@ function orsTeklifi(p,it,ad,now) {
   }
   return {muska,koz,eksik,ozet,denemeler};
 }
+// Eşya başına istek. Dolu çantada yalnız açılan örneğin niteliklerini hesapla.
+function esyaAyrinti(p,id) {
+  if(!Number.isSafeInteger(id) || id<=0) return {};
+  const it=p.items.find(x=>x.id===id);
+  if(!it) return {};
+  const b=itemBase(it.b);
+  if(!b) return {};
+  // Tohum, eski su verme ve nadirlik korunur. Artı tavanının üstündeki eski kayıt düşürülmez.
+  const yeni=it.p<maxPlusOf(it)?{...it,p:it.p+1}:null;
+  const once=itemStats(it), sonra=yeni?itemStats(yeni):null;
+  const toplam=statTotals(p,mainId(p)), sart=rqOf(it)||{}, gelecek=yeni?rqOf(yeni)||{}:null;
+  const satirlar=[];
+  for(const k of new Set([...Object.keys(sart),...Object.keys(gelecek||{})])) {
+    const mevcut=toplam[k]||0, a=sart[k]||0, z=gelecek?.[k]||0;
+    if(!a && !z) continue;
+    satirlar.push({ad:'Gerekli '+STATS[k].name+' (sende '+mevcut+')',
+      once:String(a),sonra:yeni?String(z):'',eksik:a>mevcut,sonraEksik:z>mevcut});
+  }
+  for(const k of new Set([...Object.keys(once),...Object.keys(sonra||{})])) {
+    const a=once[k]||0, z=sonra?.[k]||0;
+    if(!a && !z) continue;
+    satirlar.push({ad:STATS[k]?.name||STAT_LABEL[k]||k,once:fmtStat(k,a),sonra:yeni?fmtStat(k,z):''});
+  }
+  const siniflar=b.cls?b.cls.map(c=>c==='priest'?PRIEST_NAME[p.faction]:CLASSES[c].name).join(' / '):'Tüm sınıflar';
+  const takili=Object.values(mainHero(p).eq).includes(id);
+  const durum=takili&&!meetsRq(it,toplam)?'Kuşanıldı ancak nitelik şartı eksik.':
+    b.cls&&!b.cls.includes(clsOf(p))?'Sınıfın bu eşyaya uygun değil.':
+    p.lvl<b.req?'Gerekli seviye '+b.req+'.':
+    it.p>equipPlusCap(it)?'Bu seviye yeniden kuşanılamaz.':
+    !meetsRq(it,toplam)?'Kuşanmak için niteliklerin yetersiz.':
+    yeni&&!meetsRq(yeni,toplam)?'Güçlendirmeden sonra niteliklerin yetersiz kalacak.':
+    takili?'Kuşanıldı':'Kuşanma şartları sağlandı.';
+  return {id,ad:esyaAdi(it.b)+' +'+it.p, derece:GRADES[gradeOf(it.b,it.g)].name+(it.r?' · Su verilmiş':''),
+    siniflar, yuva:(b.hands===2?'Çift el':b.slots.map(s=>SLOTS[s]).join(' / '))+' · Sv. '+b.req,
+    durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
+}
 function panel(p,key,now,data) {
+  if(key==='esyaAyrinti') return JSON.stringify(esyaAyrinti(p,data.id));
   if(key==='savasOdulu') {
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
