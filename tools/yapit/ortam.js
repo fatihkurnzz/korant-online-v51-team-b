@@ -40,6 +40,123 @@
     catch (e) { DEPO[ad].bellek = false; }
   });
 
+  // ---------- 2b) CSS görsel taşıyıcıları (uret.mjs 5c) ----------
+  // Yayın sınırı (511 dosya) için küçük arayüz görselleri bayt bayt aynı biçimde birkaç taşıyıcıda art arda durur. CSS bunları
+  // var(--ykp-N) ile anar; burada taşıyıcılar indirilir, her dilim aynı MIME ile Blob URL olur ve :root'a yazılır. Görsel yeniden
+  // kodlanmaz; bir taşıyıcı inemezse yalnız onun görselleri çizilmez (oyun sürer) ve durum panelde görünür.
+  var TAS = "__YAPIT_TASIYICI__", TAS_DURUM = { toplam: 0, inen: 0, hata: [] };
+  try {
+    if (TAS && TAS.dosyalar && TAS.dosyalar.length) {
+      var tasGrup = {}; Object.keys(TAS.girdiler).forEach(function (v) { var g = TAS.girdiler[v]; (tasGrup[g[0]] = tasGrup[g[0]] || []).push([v, g]); });
+      TAS_DURUM.toplam = TAS.dosyalar.length;
+      TAS.dosyalar.forEach(function (dosya, i) {
+        fetch(dosya).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + dosya); return r.arrayBuffer(); }).then(function (ab) {
+          var st = document.documentElement.style;
+          (tasGrup[i] || []).forEach(function (x) { var g = x[1]; if (g[1] + g[2] > ab.byteLength) throw new Error('kısa taşıyıcı ' + dosya);
+            st.setProperty('--' + x[0], 'url("' + URL.createObjectURL(new Blob([new Uint8Array(ab, g[1], g[2])], { type: g[3] })) + '")'); });
+          TAS_DURUM.inen++;
+        }).catch(function (e) { TAS_DURUM.hata.push(String(e && e.message || e)); try { console.warn('[korant yapıt] taşıyıcı inmedi:', e); } catch (e2) { } });
+      });
+    }
+  } catch (e) { TAS_DURUM.hata.push(String(e && e.message || e)); }
+
+  // ---------- 2c) Kalıcı kayıt aynası (platform db, kişiye özel) ----------
+  // Tarayıcının yerel deposu bu ortamda kalıcılık güvencesi değildir (silinebilir, başka cihaza geçmez). Oyunun dünya kaydı
+  // (dd_local_world_v2) ve yedeği, izleyicinin kendi özel db alanına (data/users/<kimlik>/…; sahibi dahil kimse okuyamaz) parçalar
+  // hâlinde de yazılır. Açılışta yerel kayıt YOKSA ve bulutta varsa bulut kaydı yerel depoya konur ve sayfa bir kez yeniden yüklenir.
+  // Yerel kayıt varsa her zaman o esastır (bulut onu izler); iki kayıt birleştirilmez, bulut yerel kaydı asla ezmez.
+  var BULUT = { durum: 'bekliyor', son: 0, hata: null, geriYuklendi: false, oncekiSaklandi: false };
+  // Parça 60 000 karakter: UTF-8'de en kötü 180 KB < 256 KiB belge sınırı. Yazım A/B yuvalı: parçalar etkin olmayan yuvaya yazılır,
+  // en son tek belge olan ~meta yeni yuvayı gösterir; yarıda kalan yazım eski tam kaydı bozmaz. Açılışta yerel kayıt yoksa (bootBos)
+  // bulutta duran farklı kayıt, üzerine ilk yazımdan önce ayrı '<anahtar>~onceki' yuvasına bir kez kopyalanır: hiçbir durumda tek bulut
+  // kaydı sessizce yitmez (yavaş/başarısız okuma, bu arada yeni karakter açılması).
+  var B_ANAHTAR = ['dd_local_world_v2', 'dd_local_world_v2_yedek'], B_PARCA = 60000;
+  var bootBos = (function () { try { return !window.localStorage.getItem(B_ANAHTAR[0]); } catch (e) { return false; } })();
+  try {
+    var bulutDb = null, bulutUid = null, bulutKirli = {}, bulutT = null, bulutYaziyor = false, bulutSon = {}, bulutMeta = {}, oncekiTamam = {};
+    var fnv = function (x) { var h = 2166136261; for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + ':' + x.length; };
+    var yerelLS = (function () { try { return DEPO.localStorage.durum === 'kalici' ? window.localStorage : null; } catch (e) { return null; } })();
+    var yerelOku = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
+    var bAd = function (k) { return k.replace(/[^A-Za-z0-9_.~-]/g, '_'); };
+    var bDoc = function (ad) { return bulutDb.doc('data/users/' + bulutUid + '/' + ad); };
+    var metaGetir = function (id) { if (Object.prototype.hasOwnProperty.call(bulutMeta, id)) return Promise.resolve(bulutMeta[id]);
+      return bDoc(id + '~meta').get().then(function (m) {
+        // Önbellekten gelen "yok" yanıtı bulutta kayıt olmadığı anlamına gelmez: kabul edilmez, sonra yeniden denenir
+        if (!m.exists && m.metadata && m.metadata.fromCache) throw new Error('onbellek-yaniti');
+        return (bulutMeta[id] = m.exists ? m.data() : null); }); };
+    // Bir meta kaydının işaret ettiği tam metni okur (her parçanın karması denetlenir; eksik/karışık → null)
+    var metinOku = function (id, md) {
+      if (!md || !(md.n >= 1)) return Promise.resolve(null); var on = md.s ? id + '~' + md.s + '~' : id + '~', ps = [];
+      for (var i = 0; i < md.n; i++) ps.push(bDoc(on + i).get());
+      return Promise.all(ps).then(function (L) { var s = L.map(function (x, i) { var d = x.exists && x.data(); return d && md.h && d.h === md.h[i] && fnv(d.d) === d.h ? d.d : null; });
+        if (s.some(function (x) { return x == null; })) return null; s = s.join(''); return s.length === md.len ? s : null; });
+    };
+    var metinYaz = function (id, slot, v, metaAd) {
+      var n = Math.max(1, Math.ceil(v.length / B_PARCA)), hs = [], z = Promise.resolve(), on = id + '~' + slot + '~';
+      for (var i = 0; i < n; i++) (function (i) { var d = v.slice(i * B_PARCA, (i + 1) * B_PARCA), h = fnv(d); hs.push(h); if (bulutSon[on + i] === h) return;
+        z = z.then(function () { return bDoc(on + i).set({ i: i, h: h, d: d }); }).then(function () { bulutSon[on + i] = h; }); })(i);
+      var md = { n: n, len: v.length, at: Date.now(), h: hs, s: slot, v: 3 };
+      return z.then(function () { return bDoc(metaAd).set(md); }).then(function () { return md; });
+    };
+    // bootBos: üzerine yazmadan önce buluttaki farklı kaydı bir kez '~onceki' yuvasına sakla (okuma başarısızsa yazım da yapılmaz)
+    var oncekiSakla = function (id, k, v) {
+      if (!bootBos || oncekiTamam[id]) return Promise.resolve();
+      return metaGetir(id).then(function (md) {
+        if (!md) { oncekiTamam[id] = 1; return; }
+        return metinOku(id, md).then(function (eski) {
+          if (eski == null || eski === v) { oncekiTamam[id] = 1; return; }
+          return metinYaz(id, 'O', eski, id + '~onceki').then(function () { oncekiTamam[id] = 1; BULUT.oncekiSaklandi = true; });
+        });
+      });
+    };
+    var bulutYaz = function () {
+      if (!bulutDb || !bulutUid || bulutYaziyor) return; var ks = Object.keys(bulutKirli); if (!ks.length) return;
+      bulutYaziyor = true; bulutKirli = {};
+      var zincir = Promise.resolve();
+      ks.forEach(function (k) {
+        var v = yerelOku(k); if (v == null) return; var id = bAd(k);
+        zincir = zincir.then(function () { return oncekiSakla(id, k, v); }).then(function () { return metaGetir(id); }).then(function (md) {
+          var slot = md && md.s === 'A' ? 'B' : 'A';
+          return metinYaz(id, slot, v, id + '~meta').then(function (y) { bulutMeta[id] = y; });
+        });
+      });
+      zincir.then(function () { BULUT.durum = 'acik'; BULUT.son = Date.now(); BULUT.hata = null; }, function (e) { BULUT.hata = String(e && (e.code || e.message) || e); ks.forEach(function (k) { bulutKirli[k] = 1; }); })
+        .then(function () { bulutYaziyor = false; if (Object.keys(bulutKirli).length) bulutPlanla(); });
+    };
+    var bulutPlanla = function () { clearTimeout(bulutT); bulutT = setTimeout(bulutYaz, 15000); };
+    var asilSet = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { var r = asilSet.apply(this, arguments); try { if (this === yerelLS && B_ANAHTAR.indexOf(String(k)) >= 0) { bulutKirli[String(k)] = 1; bulutPlanla(); } } catch (e) { } return r; };
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') setTimeout(bulutYaz, 50); });
+    window.addEventListener('pagehide', function () { setTimeout(bulutYaz, 0); });
+    var bulutOku = function (k) { var id = bAd(k); return metaGetir(id).then(function (md) { return metinOku(id, md); }); };
+    var claudeBekle = function (ms) { return new Promise(function (ok) { var t0 = Date.now(); (function d() { if (window.claude && window.claude.use) return ok(window.claude); if (Date.now() - t0 > ms) return ok(null); setTimeout(d, 200); })(); }); };
+    if (yerelLS) claudeBekle(20000).then(function (c) {
+      if (!c) { BULUT.durum = 'yok'; return null; }
+      return Promise.all([c.use('db'), c.use('user')]).then(function (r) {
+        var db = r[0], us = r[1]; if (!db || !us || !us.id) { BULUT.durum = 'yok'; return null; }
+        return us.id().then(function (uid) {
+          if (!uid) { BULUT.durum = 'yok'; return null; }
+          bulutDb = db; bulutUid = String(uid);
+          var yerelVar = !bootBos || !!yerelOku(B_ANAHTAR[0]), geriDondu = false; try { geriDondu = sessionStorage.getItem('__korant_bulut_geri') === '1'; } catch (e) { }
+          if (yerelVar) { BULUT.durum = 'acik'; B_ANAHTAR.forEach(function (k) { if (yerelOku(k) != null) bulutKirli[k] = 1; }); bulutPlanla(); return null; }
+          var okuDene = function (kalan) { return bulutOku(B_ANAHTAR[0]).catch(function (e) { if (kalan > 0) return new Promise(function (ok) { setTimeout(ok, 3000); }).then(function () { return okuDene(kalan - 1); }); throw e; }); };
+          return okuDene(3).then(function (w) {
+            if (!w) { BULUT.durum = 'acik'; return null; }
+            if (geriDondu) { BULUT.durum = 'hata'; BULUT.hata = 'geri yükleme sonrası yerel kayıt yine yok'; return null; }
+            return bulutOku(B_ANAHTAR[1]).catch(function () { return null; }).then(function (y) {
+              // Oyun bu arada yeni bir dünya yazmış olabilir (karakter yoksa yazmaz); yalnız hâlâ yoksa geri koy.
+              if (yerelOku(B_ANAHTAR[0])) { BULUT.durum = 'acik'; return null; }
+              asilSet.call(window.localStorage, B_ANAHTAR[0], w); if (y) asilSet.call(window.localStorage, B_ANAHTAR[1], y);
+              BULUT.geriYuklendi = true; try { sessionStorage.setItem('__korant_bulut_geri', '1'); } catch (e) { }
+              location.reload(); return null;
+            });
+          });
+        });
+      });
+    }).catch(function (e) { BULUT.durum = 'hata'; BULUT.hata = String(e && (e.code || e.message) || e); });
+    else BULUT.durum = 'yok';
+  } catch (e) { BULUT.durum = 'hata'; BULUT.hata = String(e && e.message || e); }
+
   // Çerçevede (izleyicinin kum havuzu) kullanıcı etkileşimi olmadan yapılan odak çağrısı izin politikasınca reddedilir ve konsola hata
   // düşer (focus-without-user-activation). Oyun açılışta düğmeye odak verir; ilk dokunuştan önce bu çağrılar atlanır, sonra aynen çalışır.
   try {
@@ -54,6 +171,7 @@
       sunucuNotu: 'Yapıt ortamında sunucu desteklenmiyor: oyun bu cihazda yerel kipte çalışır, kayıt bu tarayıcıda tutulur.',
       surum: 'Sürüm', commit: 'Kaynak commit', kaynak: 'Kaynak SHA-256 (yayın kümesi)', manifest: 'MANIFEST_SHA256.json özeti', dosya: 'dosya', hesaplaniyor: 'hesaplanıyor…', okunamadi: 'okunamadı',
       depo: 'Kayıt deposu', depoKalici: 'Tarayıcının yerel deposu (yalnız bu izleyici ve bu cihaz; sunucuya gitmez).', depoBellek: 'Yerel depo bu ortamda kullanılamıyor: kayıt yalnız bu oturumun belleğinde, sayfa kapanınca kaybolur.',
+      bulut: 'Kalıcı kayıt', bulut_acik: 'Açık: kayıt Claude hesabındaki özel alanına da yazılır (yalnız sen okursun).', bulut_bekliyor: 'Bağlanıyor…', bulut_yok: 'Kullanılamıyor: kayıt yalnız bu tarayıcıda.', bulut_hata: 'Hata: kayıt yalnız bu tarayıcıda.', bulut_onceki: 'Buluttaki önceki kayıt üzerine yazılmadan ayrı yuvaya saklandı.', tasiyici: 'Arayüz görsel taşıyıcıları',
       durumlar: 'Özellik durumları', haric: 'Yapıta dahil edilemeyenler', farklar: 'Tam sunuculu oyundan teknik farklar', ozellik: 'Özellik', durum: 'Durum', not: 'Not',
       aktarPano: function (kb) { return 'Bu ortamda dosya indirme desteklenmiyor. Kayıt panoya kopyalandı (' + kb + ' KB); bir metin dosyasına yapıştırarak sakla.'; },
       aktarYok: 'Bu ortamda dosya indirme desteklenmiyor ve panoya yazma reddedildi; kayıt dışa aktarılamadı. Okunamayan kayıt bu tarayıcıda ayrı yedek olarak duruyor.' },
@@ -61,6 +179,7 @@
       sunucuNotu: 'Servers are not supported in the Artifact environment: the game runs in local mode on this device and saves in this browser.',
       surum: 'Version', commit: 'Source commit', kaynak: 'Source SHA-256 (publication set)', manifest: 'MANIFEST_SHA256.json digest', dosya: 'files', hesaplaniyor: 'computing…', okunamadi: 'unavailable',
       depo: 'Save storage', depoKalici: 'This browser\'s local storage (this viewer and device only; never sent to a server).', depoBellek: 'Local storage is unavailable here: the save lives only in this session\'s memory and is lost when the page closes.',
+      bulut: 'Persistent save', bulut_acik: 'On: the save is also written to your private area in your Claude account (only you can read it).', bulut_bekliyor: 'Connecting…', bulut_yok: 'Unavailable: the save lives only in this browser.', bulut_hata: 'Error: the save lives only in this browser.', bulut_onceki: 'The previous cloud save was kept in a separate slot before being replaced.', tasiyici: 'UI image carriers',
       durumlar: 'Feature status', haric: 'Not included in the artifact', farklar: 'Technical differences from the full server game', ozellik: 'Feature', durum: 'Status', not: 'Note',
       aktarPano: function (kb) { return 'File downloads are not supported here. The save was copied to the clipboard (' + kb + ' KB); paste it into a text file to keep it.'; },
       aktarYok: 'File downloads are not supported here and clipboard writing was refused; the save could not be exported. The unreadable save remains as a separate backup in this browser.' }
@@ -121,7 +240,9 @@
       '<dt>' + esc(t('commit')) + '</dt><dd>' + esc(K.commit_tam || K.commit || '?') + '</dd>' +
       '<dt>' + esc(t('kaynak')) + '</dt><dd>' + esc(K.kaynak_sha256 || '?') + '</dd>' +
       '<dt>' + esc(t('manifest')) + '</dt><dd id="yp-man">' + esc(t('hesaplaniyor')) + '</dd>' +
-      '<dt>' + esc(t('depo')) + '</dt><dd style="font-family:inherit;word-break:normal" class="' + (bellekte() ? 'yp-uyari' : '') + '">' + esc(bellekte() ? t('depoBellek') : t('depoKalici')) + '</dd></dl>' +
+      '<dt>' + esc(t('depo')) + '</dt><dd style="font-family:inherit;word-break:normal" class="' + (bellekte() ? 'yp-uyari' : '') + '">' + esc(bellekte() ? t('depoBellek') : t('depoKalici')) + '</dd>' +
+      '<dt>' + esc(t('bulut')) + '</dt><dd style="font-family:inherit;word-break:normal" class="' + (BULUT.durum === 'acik' ? '' : 'yp-uyari') + '">' + esc(t('bulut_' + BULUT.durum) + (BULUT.son ? ' · ' + new Date(BULUT.son).toLocaleTimeString() : '') + (BULUT.hata ? ' (' + BULUT.hata + ')' : '') + (BULUT.oncekiSaklandi ? ' · ' + t('bulut_onceki') : '')) + '</dd>' +
+      '<dt>' + esc(t('tasiyici')) + '</dt><dd style="font-family:inherit">' + esc(TAS_DURUM.inen + '/' + TAS_DURUM.toplam + (TAS_DURUM.hata.length ? ' · ' + TAS_DURUM.hata.join('; ') : '')) + '</dd></dl>' +
       '<h3>' + esc(t('durumlar')) + '</h3><table><thead><tr><th>' + esc(t('ozellik')) + '</th><th>' + esc(t('durum')) + '</th><th>' + esc(t('not')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<h3>' + esc(t('haric')) + '</h3><ul>' + haric + '</ul>' +
       '<h3>' + esc(t('farklar')) + '</h3><ul>' + farklar + '</ul></div>';
@@ -169,7 +290,7 @@
     catch (e) { return Promise.resolve(t('aktarYok')); }
   }
   window.__KORANT_YAPIT = Object.freeze({
-    ortam: 'yapit', kimlik: K, depo: DEPO, satir: satir, hakkinda: hakkinda, kapat: kapat, pencere: pencere, kayitAktar: kayitAktar,
+    ortam: 'yapit', kimlik: K, depo: DEPO, tasiyici: TAS_DURUM, bulut: BULUT, satir: satir, hakkinda: hakkinda, kapat: kapat, pencere: pencere, kayitAktar: kayitAktar,
     sunucuSatiri: function () { return '<span class="sv-st" translate="no" style="font-size:.86em;white-space:nowrap">' + esc(t('yerel')) + '</span><span class="sv-pop yok" translate="no" title="' + esc(t('sunucuYok')) + '" aria-label="' + esc(t('sunucuYok')) + '">–</span>'; },
     sunucuNotu: function () { return t('sunucuNotu'); },
     manifestOzet: manifestOzet

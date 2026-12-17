@@ -54,6 +54,8 @@ fs.mkdirSync(CIK, { recursive: true });
 
 const METIN = /\.(html|js|mjs|css|json)$/i;
 const SURUM_SORGU = /\?v=[0-9a-f]{10}(?![0-9a-f])/g;
+// Çalışma anında kurulan sürüm sorgusu (rev04 kit: 'img/r4/kit.bin?v='+KIT.h.slice(0,10)) → sorgusuz literal.
+const DINAMIK_SORGU = /\?v=(["'])\s*\+\s*[\w$.]+\.h\.slice\(\s*0\s*,\s*10\s*\)/g;
 const yaz = (r, b) => { const d = path.join(CIK, r); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.writeFileSync(d, b); };
 const say = { kopya: 0, sorgu_atilan_dosya: 0, sorgu_atilan: 0 };
 
@@ -91,8 +93,8 @@ for (const r of liste) {
   if (DISARIDA.has(r)) continue;
   let b = islenen.has(r) ? Buffer.from(islenen.get(r)) : fs.readFileSync(path.join(KOK, r));
   if (METIN.test(r)) {
-    const s = b.toString('utf8'); const n = (s.match(SURUM_SORGU) || []).length;
-    if (n) { b = Buffer.from(s.replace(SURUM_SORGU, '')); say.sorgu_atilan_dosya++; say.sorgu_atilan += n; }
+    const s = b.toString('utf8'); const n = (s.match(SURUM_SORGU) || []).length + (s.match(DINAMIK_SORGU) || []).length;
+    if (n) { b = Buffer.from(s.replace(SURUM_SORGU, '').replace(DINAMIK_SORGU, '$1')); say.sorgu_atilan_dosya++; say.sorgu_atilan += n; }
   }
   yaz(r, b); say.kopya++;
 }
@@ -132,8 +134,60 @@ if (process.env.YAPIT_UZANTI !== '0') {
     if (a !== b) { fs.writeFileSync(d, b); uz.metin++; } }
 }
 
+// 5c) CSS görsel taşıyıcıları (V7 §7; YALNIZ yapıt çıktısı): ana yayın 630+ dosyayla platformun 511 sürüm sınırını aşar. Yalnız CSS
+//     url() ile başvurulan küçük arayüz görselleri (img/ortak, img/muhur) bayt bayt aynı biçimde birkaç taşıyıcı dosyada art arda
+//     yazılır (yapit/t-<tür>-NN.<png|webp>); CSS'teki url(...) → var(--ykp-N). Ortam betiği taşıyıcıları açılışta (eşzamansız) indirir,
+//     her girdiyi aynı MIME ile Blob URL'ye çevirir ve :root'a --ykp-N:url(blob:…) yazar. Yeniden kodlama/kırpma yok; eşleme
+//     (kaynak yolu → taşıyıcı → başlangıç/boyut → sha256) ortam verisine ve kimlik.json'a yazılır, dogrula.mjs geri okuyup denetler.
+//     Başka bir metin türünde (JS/HTML) ya da url() dışında anılan dosya taşınmaz (ayrı dosya kalır). YAPIT_TASIYICI=0 kapatır.
+const TAS_DIZIN = ['img/ortak/', 'img/muhur/', 'img/p35/'], TAS_SINIR = 4 * 1048576;
+const tasiyici = { dosyalar: [], girdiler: {} };
+if (process.env.YAPIT_TASIYICI !== '0') {
+  const hepsi = []; const gez3 = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez3(r); else hepsi.push(r); } }; gez3('');
+  const metinler = hepsi.filter(r => /\.(html|js|mjs|css|json)$/.test(r) && r !== 'MANIFEST_SHA256.json' && !/^parti_\d+\.json$/.test(r));
+  const icerik = Object.fromEntries(metinler.map(r => [r, fs.readFileSync(path.join(CIK, r), 'utf8')]));
+  const URLRE = /url\(\s*(["']?)((?:\.\.\/)*)((?:img\/(?:ortak|muhur|p35))\/[^"')\s?#]+)\1\s*\)/g;
+  const adaylar = hepsi.filter(r => TAS_DIZIN.some(d => r.startsWith(d)) && /\.(png|webp)$/.test(r)).sort();
+  const cssSay = {}, topSay = {};
+  for (const [r, s] of Object.entries(icerik)) {
+    for (const a of adaylar) { let i = -1, n = 0; while ((i = s.indexOf(a, i + 1)) >= 0) n++; if (n) topSay[a] = (topSay[a] || 0) + n; }
+    if (r.endsWith('.css')) for (const m of s.matchAll(URLRE)) cssSay[m[3]] = (cssSay[m[3]] || 0) + 1;
+  }
+  const secilen = adaylar.filter(a => cssSay[a] && cssSay[a] === topSay[a]);
+  const disarida = adaylar.filter(a => !secilen.includes(a));
+  // Taşıyıcılara dağıt (tür başına, sıra belirlenimci, ~4 MiB)
+  const tur = r => r.endsWith('.png') ? 'png' : 'webp';
+  const grup = { png: [], webp: [] }; for (const r of secilen) grup[tur(r)].push(r);
+  let id = 0;
+  for (const [t, L] of Object.entries(grup)) {
+    let cur = null, no = 0;
+    for (const r of L) {
+      const b = fs.readFileSync(path.join(CIK, r));
+      if (!cur || (cur.bayt + b.length > TAS_SINIR && cur.parca.length)) { no++; cur = { dosya: `yapit/t-${t}-${String(no).padStart(2, '0')}.${t}`, parca: [], bayt: 0 }; tasiyici.dosyalar.push(cur); }
+      tasiyici.girdiler[r] = { v: 'ykp-' + (++id), t: tasiyici.dosyalar.length - 1, o: cur.bayt, n: b.length, m: t === 'png' ? 'image/png' : 'image/webp', s: sha(b) };
+      cur.parca.push(b); cur.bayt += b.length;
+    }
+  }
+  t5cKontrol(tasiyici);
+  for (const d of tasiyici.dosyalar) { yaz(d.dosya, Buffer.concat(d.parca)); delete d.parca; }
+  for (const [r, s] of Object.entries(icerik)) {
+    if (!r.endsWith('.css')) continue;
+    const y = s.replace(URLRE, (tam, q, ust, yol) => tasiyici.girdiler[yol] ? `var(--${tasiyici.girdiler[yol].v})` : tam);
+    if (y !== s) fs.writeFileSync(path.join(CIK, r), y);
+  }
+  for (const r of secilen) fs.unlinkSync(path.join(CIK, r));
+  // Artık hiçbir metin taşınan bir dosyayı adıyla anmamalı
+  for (const r of metinler) { const s = fs.readFileSync(path.join(CIK, r), 'utf8'); for (const a of secilen) if (s.includes(a)) hata(`taşınan görsel hâlâ anılıyor: ${a} (${r})`); }
+  tasiyici.ozet = { tasinan: secilen.length, tasiyici: tasiyici.dosyalar.length, ayri_kalan: disarida };
+}
+function t5cKontrol(T) { for (const [r, g] of Object.entries(T.girdiler)) if (!(g.n > 0) || g.o < 0) hata('taşıyıcı girdisi bozuk: ' + r); return true; }
+{ const ih = fs.readFileSync(path.join(CIK, 'index.html'), 'utf8'); const YER = '"__YAPIT_TASIYICI__"';
+  if (ih.split(YER).length !== 2) hata('ortam betiğinde taşıyıcı yer tutucusu yok');
+  const tv = JSON.stringify({ dosyalar: tasiyici.dosyalar.map(d => d.dosya), girdiler: Object.fromEntries(Object.values(tasiyici.girdiler).map(g => [g.v, [g.t, g.o, g.n, g.m]])) });
+  yaz('index.html', ih.replace(YER, () => tv)); }
+
 // 6) Kimlik + manifest (manifest kendisini içermez; kimlik.json yerel işaretçidir, manifestte ve yayında yok)
-yaz('kimlik.json', JSON.stringify({ ...kimlik, uretici: 'tools/yapit/uret.mjs', kaynak_kume: 'tools/paket/yayin.mjs liste (sw.js hariç)', kopru_moduller: kopru, sorgu: say, uzanti_uyarlama: uz }, null, 1) + '\n');
+yaz('kimlik.json', JSON.stringify({ ...kimlik, uretici: 'tools/yapit/uret.mjs', kaynak_kume: 'tools/paket/yayin.mjs liste (sw.js hariç)', kopru_moduller: kopru, sorgu: say, uzanti_uyarlama: uz, tasiyici: { ozet: tasiyici.ozet || null, dosyalar: tasiyici.dosyalar.map(d => ({ dosya: d.dosya, bayt: d.bayt })), girdiler: tasiyici.girdiler } }, null, 1) + '\n');
 const tum = []; const gez = d => { for (const e of fs.readdirSync(path.join(CIK, d), { withFileTypes: true })) { const r = d ? d + '/' + e.name : e.name; if (e.isDirectory()) gez(r); else tum.push(r); } };
 gez(''); tum.sort();
 const dosyalar = {}; let bayt = 0;
@@ -143,6 +197,6 @@ const manifest = { aciklama: 'Korant Online yapıt derlemesi: yol → sha256, bo
 yaz('MANIFEST_SHA256.json', JSON.stringify(manifest, null, 1) + '\n');
 const manB = fs.readFileSync(path.join(CIK, 'MANIFEST_SHA256.json'));
 const ozet = { cikti: CIK, dosya: n, bayt: bayt + manB.length, MiB: +((bayt + manB.length) / 1048576).toFixed(2), en_buyuk: Object.entries(dosyalar).sort((a, b) => b[1].boyut - a[1].boyut).slice(0, 5).map(([r, d]) => [r, +(d.boyut / 1048576).toFixed(2)]),
-  manifest_sha256: sha(manB), kimlik, kopru: kopru.length, ...say };
+  manifest_sha256: sha(manB), kimlik, kopru: kopru.length, ...say, tasiyici: tasiyici.ozet || null };
 ozet.belge = belgeGuncelle(path.join(DEPO, 'docs/fable/YAPIT_DERLEMESI.md')) ? 'docs/fable/YAPIT_DERLEMESI.md tabloları güncellendi' : 'belge işaretleri yok (atlandı)';
 console.log(JSON.stringify(ozet, null, 1));

@@ -79,6 +79,7 @@ const dis = {}, kokYol = {}; let sorgu = 0, api = 0;
 for (const r of METIN) {
   const s = fs.readFileSync(path.join(CIK, r), 'utf8');
   sorgu += (s.match(/\?v=[0-9a-f]{10}(?![0-9a-f])/g) || []).length;
+  sorgu += (s.match(/\?v=["'`]\s*\+|\?v=\$\{/g) || []).length; // çalışma anında kurulan sürüm sorgusu (uret.mjs DINAMIK_SORGU)
   for (const m of s.matchAll(KOK_YOL)) (kokYol[r] ||= []).push(s.slice(m.index, m.index + 40));
   api += (s.match(/["'`]\/api\//g) || []).length;
   for (const m of s.matchAll(/https?:\/\/[A-Za-z0-9.-]+[^\s"'`)<>]*/g)) if (!DIS_IZIN.some(re => re.test(m[0]))) (dis[r] ||= []).push(m[0].slice(0, 80));
@@ -97,7 +98,26 @@ try {
   for (const e of eksik) hata(`EKSİK başvuru: ${e.kaynak} → ${e.ref}`);
   const yayinSet = new Set(yayin); const uzAd = r => r.replace(/^(audio\/.+)\.(ogg|m4a)$/, '$1.mp3').replace(/\.bin$/, '.webp'); /* uret.mjs 5b uzantı uyarlaması */ const tasinmayan = t.dosyalar.filter(r => r !== 'sw.js' && !yayinSet.has(r) && !yayinSet.has(uzAd(r)));
   for (const r of yayin) if (/\.(m4a|bin|ogg|wasm)$/.test(r) || /^audio\/.+\.mp4$/.test(r)) hata('Yapıt sunucusunun sunmadığı / paylaşım incelemesinin kabul etmediği uzantı: ' + r);
-  for (const r of tasinmayan) hata('ana yayın dosyası yapıtta yok: ' + r);
+  // uret.mjs 5c: CSS görsel taşıyıcısına alınan dosyalar ayrı dosya olarak yoktur; her biri taşıyıcıdan geri okunup kaynakla eşlenir.
+  let KIM = {}; try { KIM = JSON.parse(fs.readFileSync(path.join(CIK, 'kimlik.json'), 'utf8')); } catch { hata('kimlik.json okunamadı'); }
+  const TG = KIM.tasiyici?.girdiler || {}, TD = KIM.tasiyici?.dosyalar || [];
+  const html2 = fs.readFileSync(path.join(CIK, 'index.html'), 'utf8');
+  const tasB = {}; let tasOk = 0;
+  for (const [r, g] of Object.entries(TG)) {
+    const td = TD[g.t]; if (!td) { hata('taşıyıcı dizini bozuk: ' + r); continue; }
+    const tb = (tasB[td.dosya] ||= (() => { try { return fs.readFileSync(path.join(CIK, td.dosya)); } catch { hata('taşıyıcı dosyası yok: ' + td.dosya); return Buffer.alloc(0); } })());
+    const dil = tb.subarray(g.o, g.o + g.n); const kay = (() => { try { return fs.readFileSync(path.join(DEPO, 'oyun-son', r)); } catch { return null; } })();
+    if (dil.length !== g.n || sha(dil) !== g.s) { hata('taşıyıcı dilimi bozuk: ' + r + ' ← ' + td.dosya); continue; }
+    if (!kay || sha(kay) !== g.s) { hata('taşıyıcı dilimi kaynakla aynı değil: ' + r); continue; }
+    if (!html2.includes('"' + g.v + '":[' + g.t + ',' + g.o + ',' + g.n + ',')) { hata('ortam betiğinde taşıyıcı girdisi yok/uyuşmuyor: ' + r); continue; }
+    tasOk++;
+  }
+  for (const td of TD) { const b = tasB[td.dosya]; if (b && b.length !== td.bayt) hata('taşıyıcı boyutu uyuşmuyor: ' + td.dosya); }
+  const cssMetin = yayin.filter(r => r.endsWith('.css')).map(r => fs.readFileSync(path.join(CIK, r), 'utf8')).join('\n');
+  const kullanilanVar = new Set([...cssMetin.matchAll(/var\(--(ykp-\d+)\)/g)].map(m => m[1])); const tanimliVar = new Set(Object.values(TG).map(g => g.v));
+  for (const v of kullanilanVar) if (!tanimliVar.has(v)) hata('CSS tanımsız taşıyıcı değişkeni anıyor: --' + v);
+  B.tasiyici = { dosya: TD.length, girdi: Object.keys(TG).length, dogrulanan: tasOk, css_degisken: kullanilanVar.size };
+  for (const r of tasinmayan) if (!TG[r]) hata('ana yayın dosyası yapıtta yok: ' + r);
   const uzSet = new Set(t.dosyalar.map(uzAd)); const ekstra = yayin.filter(r => !t.dosyalar.includes(r) && !uzSet.has(r));
   B.basvuru = { ana_yayin_dosya: t.dosyalar.length, eksik: eksik.length, bilincli_istisna: t.eksik.length - eksik.length, yapitta_olmayan_ana_yayin_dosyasi: tasinmayan, yapita_ozgu: ekstra };
   if (ekstra.some(r => !/^(js\/yk\/|yapit\/|MANIFEST_SHA256\.json$|kimlik\.json$)/.test(r))) hata('beklenmeyen yapıta özgü dosya: ' + ekstra.join(', '));
