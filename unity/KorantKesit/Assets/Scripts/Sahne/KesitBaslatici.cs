@@ -15,6 +15,7 @@ namespace Korant.Sahne
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Kur()
         {
+            if (Object.FindAnyObjectByType<YerelGiris>() != null) return;
             if (Object.FindAnyObjectByType<KesitYonetici>() != null) return;
             new GameObject("KesitYonetici").AddComponent<KesitYonetici>();
         }

@@ -17,3 +17,8 @@
 *.booproj
 *.apk
 *.aab
+
+# unity/tools/karakter_sahnesi.mjs çıktısı
+/Assets/_Korant/Karakter/
+/Assets/_Korant/Karakter.meta
+/Assets/Scenes/Yerel.unity*

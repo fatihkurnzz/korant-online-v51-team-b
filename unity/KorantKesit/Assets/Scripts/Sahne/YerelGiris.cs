@@ -1,0 +1,281 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
+using Korant.Motor;
+using Korant.Savas;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Korant.Sahne
+{
+    public sealed class YerelGiris : MonoBehaviour
+    {
+        [Serializable] public class Gorunum { public string gender; }
+        [Serializable] public class Kart { public string id, name, race, cls; public int lvl; public Gorunum look; }
+        [Serializable] public class Liste { public Kart[] chars; public int max; public string cur; }
+        [Serializable] public class Yeni { public string name, race, cls, gender; }
+        [Serializable] public class Kimlik { public string id; }
+        public Texture2D[] figur, secim, olusturma, dugme, satir;
+        public Font baslik, metin;
+        static readonly string[] Halk = { "sancak", "ocak" }, Sinif = { "warrior", "rogue", "mage", "priest" };
+        static readonly string[] Ad = { "Savaşçı", "Suikastçı", "Büyücü", "Şifacı" };
+        static readonly Color Altin = new Color(1f, .86f, .57f);
+        YerelDunya dunya;
+        long ekran;
+        RectTransform alan;
+        RawImage fon, kisi;
+        Text durum, isim;
+        InputField ad;
+        GameObject form, yuvalar;
+        CanvasGroup tuslar;
+        Liste liste;
+        int halk, sinif, cins;
+        Rect guvenli;
+        int en, boy;
+        bool mesgul, kapandi;
+        readonly List<Action> yenile = new List<Action>();
+        readonly List<GameObject> satirlar = new List<GameObject>();
+        public event Action<YerelDunya,int,string> OyuncuHazir;
+
+        RectTransform Alan(Transform kok, string ad, float x, float y, float w, float h)
+        {
+            var r = new GameObject(ad, typeof(RectTransform)).GetComponent<RectTransform>();
+            r.SetParent(kok, false);
+            r.anchorMin = new Vector2(x,y);
+            r.anchorMax = new Vector2(x+w,y+h);
+            r.offsetMin = r.offsetMax = Vector2.zero;
+            return r;
+        }
+
+        Text Yazi(Transform p, string s, float x, float y, float w, float h, int punto, bool buyuk=false)
+        {
+            var t = Alan(p,"Metin",x,y,w,h).gameObject.AddComponent<Text>();
+            t.font = buyuk ? baslik : metin;
+            t.text = s;
+            t.supportRichText = false;
+            t.fontSize = punto;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 15;
+            t.resizeTextMaxSize = punto;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.color = buyuk ? Altin : Color.white;
+            t.raycastTarget = false;
+            t.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1,-2);
+            return t;
+        }
+
+        GameObject Tus(Transform p, string s, float x,float y,float w,float h,Action islem,Func<bool> secili=null)
+        {
+            var r = Alan(p,s,x,y,w,h);
+            var im = r.gameObject.AddComponent<RawImage>();
+            var b = r.gameObject.AddComponent<Button>();
+            b.targetGraphic = im;
+            b.onClick.AddListener(() => { if (!mesgul && !kapandi) islem(); });
+            var t = Yazi(r,s,.035f,.06f,.93f,.88f,25);
+            void Guncelle()
+            {
+                bool aktif = secili == null || secili();
+                im.texture = aktif ? dugme[halk] : satir[halk];
+                t.color = aktif ? Altin : Color.white;
+            }
+            Guncelle();
+            if (p != yuvalar.transform) yenile.Add(Guncelle);
+            return r.gameObject;
+        }
+
+        void Kur()
+        {
+            if (EventSystem.current == null) new GameObject("Dokunma",typeof(EventSystem),typeof(StandaloneInputModule));
+            var c = new GameObject("Yerel",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
+            c.transform.SetParent(transform,false);
+            c.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = c.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1440,720);
+            scaler.matchWidthOrHeight = .7f;
+            fon = Alan(c.transform,"Sahne",0,0,1,1).gameObject.AddComponent<RawImage>();
+            fon.raycastTarget = false;
+            alan = Alan(c.transform,"Güvenli alan",0,0,1,1);
+            kisi = Alan(alan,"Kahraman",.265f,.145f,.47f,.74f).gameObject.AddComponent<RawImage>();
+            kisi.raycastTarget = false;
+            var oran = kisi.gameObject.AddComponent<AspectRatioFitter>();
+            oran.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            // Sığdırma yalnız kahramana ayrılmış kutunun içinde yapılır.
+            var kutu = Alan(alan,"Kaide",.265f,.145f,.47f,.74f);
+            kisi.transform.SetParent(kutu,false);
+            isim = Yazi(alan,"Korant Online",.15f,.89f,.7f,.1f,38,true);
+            durum = Yazi(alan,"Dünya yükleniyor…",.05f,.005f,.9f,.067f,22);
+            tuslar = Alan(alan,"İşlemler",0,0,1,1).gameObject.AddComponent<CanvasGroup>();
+            yuvalar = Alan(tuslar.transform,"Karakterler",0,0,1,1).gameObject;
+            form = Alan(tuslar.transform,"Oluştur",0,0,1,1).gameObject;
+            for (int i=0;i<2;i++)
+            {
+                int j=i;
+                Tus(form.transform,j==0?"Elentha":"Kragmir",.03f,.70f-.12f*j,.22f,.11f,()=>{halk=j; Ciz();},()=>halk==j);
+                Tus(form.transform,j==0?"Erkek":"Kadın",.03f,.37f-.12f*j,.22f,.11f,()=>{cins=j; Ciz();},()=>cins==j);
+            }
+            for (int i=0;i<4;i++)
+            {
+                int j=i;
+                Tus(form.transform,Ad[j],.75f,.68f-.135f*j,.22f,.12f,()=>{sinif=j; Ciz();},()=>sinif==j);
+            }
+            var gir = Alan(form.transform,"Ad",.355f,.08f,.29f,.095f);
+            var zemin = gir.gameObject.AddComponent<Image>();
+            zemin.color = new Color(.035f,.04f,.06f,.95f);
+            ad = gir.gameObject.AddComponent<InputField>();
+            ad.targetGraphic = zemin;
+            ad.textComponent = Yazi(gir,"",.04f,0,.92f,1,26);
+            ad.textComponent.resizeTextForBestFit = false;
+            ad.placeholder = Yazi(gir,"Karakter adı (3–12)",.04f,0,.92f,1,23);
+            ad.placeholder.color = Altin;
+            ad.characterLimit = 12;
+            Tus(form.transform,"Oluştur",.75f,.08f,.22f,.12f,()=>Calistir(Yarat));
+            Tus(form.transform,"Geri",.03f,.08f,.22f,.12f,()=>Goster(false));
+            form.SetActive(false);
+            kisi.enabled = false;
+            Update();
+        }
+
+        void Update()
+        {
+            if (alan == null) return;
+            if (guvenli != Screen.safeArea || en != Screen.width || boy != Screen.height)
+            {
+                guvenli = Screen.safeArea;
+                en = Math.Max(1,Screen.width); boy = Math.Max(1,Screen.height);
+                alan.anchorMin = new Vector2(guvenli.xMin/en,guvenli.yMin/boy);
+                alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
+                Fon();
+            }
+            if (!mesgul && form.activeSelf && !ad.isFocused && Input.GetKeyDown(KeyCode.Escape)) Goster(false);
+        }
+
+        void Fon()
+        {
+            var t = form.activeSelf ? olusturma[halk] : secim[halk];
+            fon.texture = t;
+            float oran = (float)en*t.height/(boy*t.width);
+            float w = Mathf.Min(1,oran), h = Mathf.Min(1,1/oran);
+            fon.uvRect = new Rect((1-w)/2,(1-h)/2,w,h);
+        }
+
+        void Ciz()
+        {
+            Fon();
+            kisi.enabled = form.activeSelf || liste.chars.Length > 0;
+            var t = figur[halk*8+sinif*2+cins];
+            kisi.texture = t;
+            kisi.GetComponent<AspectRatioFitter>().aspectRatio = (float)t.width/t.height;
+            foreach (var f in yenile) f();
+        }
+
+        void Goster(bool yeni)
+        {
+            ekran = dunya.YeniEkran();
+            form.SetActive(yeni);
+            yuvalar.SetActive(!yeni);
+            durum.text = dunya.YedektenAcildi ? "Önceki sağlam kayıt kullanılıyor." : "";
+            isim.text = yeni ? "Karakter oluştur" : "Karakter seç";
+            if (yeni) { ad.text = ""; Ciz(); return; }
+            foreach (var g in satirlar) Destroy(g);
+            satirlar.Clear();
+            var aktif = Array.Find(liste.chars,k=>k.id==liste.cur);
+            if (aktif==null && liste.chars.Length>0) aktif=liste.chars[0];
+            if (aktif!=null)
+            {
+                halk=Array.IndexOf(Halk,aktif.race);
+                sinif=Array.IndexOf(Sinif,aktif.cls);
+                cins=aktif.look.gender=="f"?1:0;
+                if (halk<0 || sinif<0) throw new InvalidDataException("Bilinmeyen kahraman");
+            }
+            Ciz();
+            int i=0;
+            foreach(var kart in liste.chars)
+                satirlar.Add(Tus(yuvalar.transform,kart.name+" · Sv. "+kart.lvl,.72f,.67f-.155f*i++,.25f,.135f,
+                    ()=>Calistir(()=>Sec(kart.id)),()=>kart==aktif));
+            if(i<liste.max) satirlar.Add(Tus(yuvalar.transform,"Yeni karakter",.72f,.67f-.155f*i,.25f,.135f,()=>Goster(true)));
+            if(aktif!=null) satirlar.Add(Tus(yuvalar.transform,"Devam",.72f,.08f,.25f,.13f,()=>Calistir(()=>Gir(aktif.id))));
+        }
+
+        IEnumerator Start()
+        {
+            Kur();
+            var js = new Dictionary<string,string>();
+            var bilgi = new IndirmeSonucu();
+            yield return AkisYukleyici.Moduller("js/liste.json", js, bilgi);
+            if (!bilgi.Tamam) { durum.text="Dünya dosyaları okunamadı."; yield break; }
+            Calistir(async () =>
+            {
+                var d = await YerelDunya.Ac(Path.Combine(Application.persistentDataPath,"KorantV51"),js);
+                if (kapandi) { await d.Kapat(); return; }
+                dunya=d;
+                ekran=dunya.YeniEkran();
+                await Listele();
+            });
+        }
+
+        static long Simdi => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        static uint Tohum => BitConverter.ToUInt32(Guid.NewGuid().ToByteArray(),0);
+
+        async void Calistir(Func<Task> islem)
+        {
+            if (mesgul || kapandi) return;
+            mesgul=true;
+            tuslar.interactable=false;
+            try { await islem(); }
+            catch (Exception e)
+            {
+                if (!kapandi)
+                {
+                    Debug.LogError("Yerel dünya: "+e.GetType().Name);
+                    durum.text="Dünya açılamadı. Kayıtları korumak için yeniden başlat.";
+                    kapandi=true;
+                    if (dunya!=null) await dunya.Kapat();
+                }
+            }
+            finally { if (!kapandi) { mesgul=false; tuslar.interactable=true; } }
+        }
+
+        bool Basarili(DunyaSonucu r)
+        {
+            if (kapandi || !dunya.Guncel(ekran)) return false;
+            if (r.Tamam) return true;
+            durum.text = r.Mesaj ?? "İşlem yapılamadı.";
+            return false;
+        }
+        async Task Listele()
+        {
+            var r=await dunya.Hesap(ekran,"char.list","{}",Simdi,Tohum);
+            if (!Basarili(r)) return;
+            liste=JsonUtility.FromJson<Liste>(r.SonucJson);
+            Goster(liste.chars.Length==0);
+        }
+        async Task Yarat()
+        {
+            var arg=new Yeni { name=ad.text.Trim(),race=Halk[halk],cls=Sinif[sinif],gender=cins==0?"m":"f" };
+            var r=await dunya.Hesap(ekran,"char.create",JsonUtility.ToJson(arg),Simdi,Tohum);
+            if (Basarili(r)) await Listele();
+        }
+        async Task Sec(string id)
+        {
+            var r=await dunya.Hesap(ekran,"char.select",JsonUtility.ToJson(new Kimlik{id=id}),Simdi,Tohum);
+            if (Basarili(r)) await Listele();
+        }
+        async Task Gir(string id)
+        {
+            int pid=int.Parse(id);
+            var r=await dunya.Gonder(ekran,pid,"{\"type\":\"ping\"}",Simdi,Tohum);
+            if (!Basarili(r)) return;
+            if (OyuncuHazir!=null) OyuncuHazir(dunya,pid,r.DurumJson);
+            else durum.text="Karakter hazır. Şehir bağlantısı henüz kurulmadı.";
+        }
+        void OnDestroy()
+        {
+            kapandi=true;
+            if (dunya!=null) _=dunya.Kapat();
+        }
+    }
+}

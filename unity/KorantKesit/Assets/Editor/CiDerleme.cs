@@ -16,18 +16,23 @@ namespace Korant.SahneEditor
     {
         const string SahneYolu = "Assets/Scenes/Kesit.unity";
 
-        public static void Android()
+        public static void Android() => Derle(false);
+        public static void AndroidYerel() => Derle(true);
+
+        static void Derle(bool yerel)
         {
             try
             {
                 if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
                     EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
                 ProjeStandartlari.Uygula();
-                if (!File.Exists(SahneYolu)) KesitKurulum.MenudenKur(); // toplu kipte kaydetme sorusu sorulmaz
-                if (!File.Exists(SahneYolu)) throw new Exception("sahne kurulamadı: " + SahneYolu);
-
-                var sahneler = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-                var yol = Arguman("-customBuildPath") ?? "Derleme/Android/KorantKesit.apk";
+                if (yerel) YerelKurulum.Kur();
+                else if (!File.Exists(SahneYolu)) KesitKurulum.MenudenKur();
+                string acilis = yerel ? YerelKurulum.Yol : SahneYolu;
+                if (!File.Exists(acilis)) throw new Exception("Sahne kurulamadı: " + acilis);
+                var sahneler = yerel ? new[] { acilis } :
+                    EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+                var yol = Arguman("-customBuildPath") ?? (yerel ? "Derleme/Android/KorantYerel.apk" : "Derleme/Android/KorantKesit.apk");
                 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(yol)));
                 var rapor = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
