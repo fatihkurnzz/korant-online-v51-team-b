@@ -1,9 +1,11 @@
 // Oyun paketlerinden karakter sahnesi için gereken küçük alt kümeyi kayıpsız açar.
-import {readFileSync, mkdirSync, writeFileSync, renameSync, existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {mkdtempSync,rmSync,readFileSync, mkdirSync, writeFileSync, renameSync, existsSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {allBases,starterBases} from '../../oyun-son/shared/items.js';
 const kok = fileURLToPath(new URL('../../', import.meta.url));
 const oyun = resolve(kok, 'oyun-son');
 const hedef = resolve(kok, 'unity/KorantKesit/Assets/_Korant/Karakter');
@@ -16,7 +18,8 @@ function veri(dosya,ad) {
 }
 const kit = veri('kit','KIT');
 const vahran = JSON.parse(oku('js/rev04.js').toString().split('const vahran = ')[1].split(';')[0]);
-const paketler = [veri('astra','ASTRA'),veri('rev04','R4').p.kahraman,veri('sunum','SUNUM').form,veri('rev04','R4').p.simge,vahran,
+const esyalar = veri('rev04','R4').p.esya;
+const paketler = [veri('astra','ASTRA'),esyalar,veri('rev04','R4').p.kahraman,veri('sunum','SUNUM').form,veri('rev04','R4').p.simge,vahran,
   {u:'img/r4/kit.bin',h:kit.h,v:kit.parts.map(([k,...d])=>['kit:'+k,...d])}];
 const dosyalar = new Map();
 const astraAnahtarlari = new Set(paketler[0].v.map(([k]) => k));
@@ -33,15 +36,77 @@ for (const p of paketler) {
   }
 }
 const liste = [];
+const manifest = resolve(hedef,'liste.json');
+const eski = new Map();
+if (!kontrol && existsSync(manifest) && !process.argv.includes('--yeniden')) {
+  try {
+    for(const parca of JSON.parse(readFileSync(manifest,'utf8'))) eski.set(parca.ad,parca);
+  } catch { eski.clear(); }
+}
+// item-icons.js ile aynı öncelik. Yalnız tam eşleşme, varyantı tabanla değiştirme.
+const adlar=new Set();
+for(const [k] of esyalar.v) {
+  const ad=k.slice(5).replaceAll(':','_');
+  if(!k.startsWith('esya:') || !/^[a-z0-9_]+$/i.test(ad) || adlar.has(ad.toLowerCase())) throw Error(k);
+  adlar.add(ad.toLowerCase());
+  const nb='kit:nb3_'+ad;
+  yaz('Resources/KorantEsya/'+ad,dosyalar.has(nb)?nb:k);
+}
+for(const [k] of kit.parts) {
+  if(!/^nb3_[awj]_/.test(k)) continue;
+  const ad=k.slice(4);
+  if(!/^[a-z0-9_]+$/i.test(ad)) throw Error(k);
+  if(!adlar.has(ad.toLowerCase())) yaz('Resources/KorantEsya/'+ad,'kit:'+k);
+}
+// W046 Meşe Asa, s:asa Kahraman Asası ile aynı kimlik değildir.
+const korunan=[
+  ['w:staff:0','W046','3726f125a51a4c20476b339372998b69c81804771828c69b03425ac463ff7981'],
+  ['u:kurtcekici','W041','38157e5d15f67d2403b997f25c90677a9f2f75077cf7caa824d145d1e1b04f1f'],
+  ['u:bozkurtcekici','W042','144610c6b5a911a4948d43fee5e9d029110434ceefd11e109f6e21f6106630fe']
+];
+const kaynaklar=oku('js/esya2.js').toString().split(/\r?\n/);
+for(const [id,kod,sha] of korunan) {
+  const satir=kaynaklar.filter(x=>x.startsWith('"'+id+'":'));
+  if(satir.length!==1) throw Error(kod+' '+id);
+  const b=Buffer.from(satir[0].split('"')[3],'base64');
+  if(hash(b)!==sha) throw Error(kod+' SHA256');
+  const k='korunan:'+kod+':'+id;
+  dosyalar.set(k,b);
+  yaz('Resources/KorantEsya/'+id.replaceAll(':','_'),k);
+}
+const tabanlar=[...allBases(),...starterBases()];
+const yollar=new Set(liste.map(x=>x.ad.toLowerCase()));
+const rev=liste.filter(x=>x.k.startsWith('esya:')).length;
+const nb=liste.filter(x=>x.k.startsWith('kit:nb3_')).length;
+if(rev!==683 || nb!==16 || yollar.size!==702 || liste.length!==702 || new Set(tabanlar).size!==702)
+  throw Error('T54 simge kapsamı '+rev+' REV04, '+nb+' NB3, '+yollar.size+' yol');
+for(const id of tabanlar)
+  if(!yollar.has('resources/korantesya/'+id.replaceAll(':','_').toLowerCase())) throw Error('Eksik simge '+id);
+console.log('T54 · 683 REV04 + 16 NB3 + W041, W042, W046 doğrulandı');
 for (const [ad,k] of Object.entries({sefer:'ui-icon-sefer',kesif:'bildirim-kesif-ikon',zindan:'simge-zindan',arena:'icon_arena_meydan'}))
   yaz('yol_'+ad,'ui:'+k+'_256');
+// Node 24'te eşzamanlı stdin soketi FFmpeg'in EOF beklemesine yol açabiliyor.
+function donustur(b) {
+  const gecici=mkdtempSync(resolve(tmpdir(),'korant-resim-'));
+  try {
+    const girdi=resolve(gecici,b.readUInt32BE(0)===0x89504e47?'kaynak.png':'kaynak.webp');
+    writeFileSync(girdi,b);
+    return execFileSync(process.env.FFMPEG || 'ffmpeg',
+      ['-nostdin','-v','error','-i',girdi,'-frames:v','1','-pix_fmt','rgba','-c:v','png','-f','image2pipe','pipe:1'],
+      {stdio:['ignore','pipe','pipe'],timeout:30000,maxBuffer:64*1024*1024});
+  } finally { rmSync(gecici,{recursive:true,force:true}); }
+}
 function yaz(ad,k) {
   const b = dosyalar.get(k);
   if (!b) throw Error('Eksik '+k);
   const f = resolve(hedef,ad+'.png');
-  const png = kontrol ? readFileSync(f) : execFileSync(process.env.FFMPEG || 'ffmpeg',
-    ['-v','error','-f',b.readUInt32BE(0)===0x89504e47?'png_pipe':'webp_pipe','-i','pipe:0','-frames:v','1','-pix_fmt','rgba','-c:v','png','-f','image2pipe','pipe:1'],
-    {input:b,maxBuffer:64*1024*1024});
+  const once=eski.get(ad);
+  const kaynak=hash(b);
+  if(once?.k===k && once.kaynak===kaynak && existsSync(f) && hash(readFileSync(f))===once.png) {
+    liste.push(once);
+    return;
+  }
+  const png = kontrol ? readFileSync(f) : donustur(b);
   if (png.readUInt32BE(0)!==0x89504e47) throw Error(ad);
   if (!kontrol) {
     mkdirSync(dirname(f),{recursive:true});
@@ -50,7 +115,7 @@ function yaz(ad,k) {
       renameSync(f+'.tmp',f);
     }
   }
-  liste.push({ad,k,kaynak:hash(b),png:hash(png),en:png.readUInt32BE(16),boy:png.readUInt32BE(20)});
+  liste.push({ad,k,kaynak,png:hash(png),en:png.readUInt32BE(16),boy:png.readUInt32BE(20)});
 }
 for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   const yol = 'sahneler/'+(h==='ocak'?'k04':'k03')+'.webp';
@@ -88,7 +153,6 @@ const metin=JSON.stringify({edran:sozler('sancak'),volgar:sozler('ocak')},null,2
 const kralYolu=resolve(hedef,'krallar.json');
 if (kontrol && readFileSync(kralYolu,'utf8')!==metin) throw Error('Kral metinleri değişti');
 if (!kontrol) writeFileSync(kralYolu,metin);
-const manifest = resolve(hedef,'liste.json');
 const json = JSON.stringify(liste,null,2)+'\n';
 if (kontrol && readFileSync(manifest,'utf8')!==json) throw Error('Karakter sahnesi değişti');
 if (!kontrol) writeFileSync(manifest,json);

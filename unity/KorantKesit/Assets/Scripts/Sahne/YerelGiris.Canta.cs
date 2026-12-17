@@ -1,0 +1,141 @@
+using Korant.Motor;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Korant.Sahne
+{
+    public sealed partial class YerelGiris
+    {
+        const int YuvaSayisi=Canta.Kapasite;
+        GameObject cantaAlan, esyaIslem, satTus, parcalaTus, orsTus;
+        Text esyaAd, esyaBilgi;
+        RawImage cantaKahraman;
+        int seciliEsya, seciliYuva;
+        readonly Dictionary<string,Texture2D> simgeler=new Dictionary<string,Texture2D>();
+        readonly Button[] yuvaTus=new Button[YuvaSayisi];
+        readonly RawImage[] esyaResim=new RawImage[YuvaSayisi];
+        readonly Text[] esyaDurum=new Text[YuvaSayisi];
+        void CantaKur(Transform p)
+        {
+            var kok=Alan(p,"Donanım",.04f,.22f,.92f,.59f);
+            cantaAlan=kok.gameObject;
+            cantaKahraman=Alan(kok,"Kahraman",0,.26f,.25f,.74f).gameObject.AddComponent<RawImage>();
+            cantaKahraman.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+            var portre=Alan(kok,"Önizleme",0,.26f,.25f,.74f);
+            cantaKahraman.transform.SetParent(portre,false);
+            esyaAd=Yazi(kok,"",.245f,.72f,.19f,.27f,23,true);
+            esyaBilgi=Yazi(kok,"",.245f,.47f,.19f,.25f,20);
+            orsTus=Tus(kok,"Örs",.245f,.25f,.19f,.21f,()=>Calistir(async ()=>{
+                gecmis.Push((bolum,sayfa));
+                if(!await Getir("anvil",true,sayfa)) gecmis.Pop();
+            }));
+            esyaIslem=Tus(kok,"",.035f,.018f,.37f,.21f,()=>Calistir(()=>SatirSec(seciliYuva)));
+            satTus=Tus(kok,"Sat",.15f,.018f,.125f,.21f,()=>Kaldir(true));
+            parcalaTus=Tus(kok,"Parçala",.28f,.018f,.16f,.21f,()=>Kaldir(false));
+            for(int i=0;i<YuvaSayisi;i++)
+            {
+                int n=i;
+                var alanYuva=Alan(kok,"Yuva "+(i+1),.455f+i%5*.11f,.675f-i/5*.335f,.105f,.32f);
+                var kare=alanYuva.gameObject.AddComponent<AspectRatioFitter>();
+                kare.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+                kare.aspectRatio=1;
+                var kutu=Alan(kok,"Hücre",.455f+i%5*.11f,.675f-i/5*.335f,.105f,.32f);
+                alanYuva.SetParent(kutu,false);
+                var fon=alanYuva.gameObject.AddComponent<Image>();
+                yuvaTus[i]=alanYuva.gameObject.AddComponent<Button>();
+                yuvaTus[i].targetGraphic=fon;
+                yuvaTus[i].onClick.AddListener(()=>{ if(!mesgul && !kapandi) EsyaSec(n); });
+                var kenar=Alan(alanYuva,"Çerçeve",0,0,1,1).gameObject.AddComponent<Image>();
+                kenar.type=Image.Type.Sliced;
+                kenar.pixelsPerUnitMultiplier=9;
+                kenar.fillCenter=false;
+                kenar.raycastTarget=false;
+                void Boya() => kenar.sprite=kabuk[halk];
+                Boya();
+                yenile.Add(Boya);
+                esyaResim[i]=Alan(alanYuva,"Eşya",.09f,.09f,.82f,.82f).gameObject.AddComponent<RawImage>();
+                esyaResim[i].raycastTarget=false;
+                esyaDurum[i]=Yazi(alanYuva,"",.07f,.07f,.86f,.85f,18,true);
+                esyaDurum[i].alignment=TextAnchor.LowerRight;
+            }
+            cantaAlan.SetActive(false);
+        }
+
+        void Kaldir(bool sat)
+        {
+            if(!cantaAlan.activeSelf || bolum!="canta" || seciliYuva<0) return;
+            var s=icerik.rows[sayfa*YuvaSayisi+seciliYuva];
+            string komut=sat?s.sat:s.parcala;
+            if(s.esyaId!=seciliEsya || string.IsNullOrEmpty(komut)) return;
+            string islem=sat?"Sat":"Parçala";
+            string bedel=sat?s.akce+" Akçe":s.toz+" Örs Tozu";
+            OnayIste(new Secenek { esyaId=s.esyaId, komut=komut, kaldirma=sat?Kaldirma.Sat:Kaldirma.Parcala,
+                uyari=s.ad+" · #"+s.esyaId+"\n"+islem+" · +"+bedel+"\nBu işlem geri alınamaz." });
+        }
+
+        void CantaBosalt()
+        {
+            cantaAlan.SetActive(false);
+            foreach(var r in esyaResim) r.texture=null;
+            foreach(var d in simgeler.Values) if(d) Resources.UnloadAsset(d);
+            simgeler.Clear();
+        }
+
+        void CantaDoldur()
+        {
+            cantaAlan.SetActive(true);
+            var t=figur[halk*8+sinif*2+cins];
+            cantaKahraman.texture=t;
+            cantaKahraman.GetComponent<AspectRatioFitter>().aspectRatio=(float)t.width/t.height;
+            int ilk=sayfa*YuvaSayisi;
+            var kullanilan=new HashSet<string>();
+            for(int i=0;i<YuvaSayisi;i++)
+            {
+                var s=ilk+i<icerik.rows.Length?icerik.rows[ilk+i]:null;
+                yuvaTus[i].interactable=s!=null;
+                Texture2D resim=null;
+                if(s!=null && !string.IsNullOrEmpty(s.ikon))
+                {
+                    kullanilan.Add(s.ikon);
+                    if(!simgeler.TryGetValue(s.ikon,out resim))
+                        simgeler[s.ikon]=resim=Resources.Load<Texture2D>("KorantEsya/"+s.ikon);
+                }
+                esyaResim[i].texture=resim;
+                esyaResim[i].enabled=resim!=null;
+                esyaDurum[i].text=s==null?"":resim==null?s.ad:s.takili?"Takılı":"";
+            }
+            foreach(var k in new List<string>(simgeler.Keys))
+                if(!kullanilan.Contains(k))
+                {
+                    if(simgeler[k]) Resources.UnloadAsset(simgeler[k]);
+                    simgeler.Remove(k);
+                }
+            EsyaSec(Canta.Secim(icerik.rows.Length,sayfa,seciliEsya,i=>icerik.rows[i].esyaId));
+        }
+
+        void EsyaSec(int n)
+        {
+            int ilk=sayfa*YuvaSayisi;
+            var s=n>=0 && ilk+n<icerik.rows.Length?icerik.rows[ilk+n]:null;
+            seciliYuva=n;
+            seciliEsya=s?.esyaId??0;
+            esyaAd.text=s==null?"Çanta boş":s.ad+" · #"+s.esyaId;
+            esyaBilgi.text=s==null?"":(s.takili?"Kuşanıldı":"Çantada")+(s.gerek>0?"\nGerekli Sv. "+s.gerek:"");
+            bool sat=bolum=="canta" && !string.IsNullOrEmpty(s?.sat);
+            bool parcala=bolum=="canta" && !string.IsNullOrEmpty(s?.parcala);
+            orsTus.SetActive(bolum=="canta" && s!=null);
+            satTus.SetActive(sat);
+            parcalaTus.SetActive(parcala);
+            var rect=(RectTransform)esyaIslem.transform;
+            rect.anchorMin=new Vector2(sat||parcala?0:.035f,.018f);
+            rect.anchorMax=new Vector2(sat||parcala ? .145f : .405f,.228f);
+            esyaIslem.SetActive(s!=null);
+            esyaIslem.GetComponentInChildren<Text>(true).text=s?.etiket??"";
+            esyaIslem.GetComponent<Button>().interactable=!string.IsNullOrEmpty(s?.komut);
+            for(int i=0;i<YuvaSayisi;i++)
+                yuvaTus[i].targetGraphic.color=s!=null && n==i?new Color(.56f,.39f,.13f):
+                    ilk+i<icerik.rows.Length && icerik.rows[ilk+i].takili?new Color(.08f,.28f,.22f):new Color(.04f,.05f,.075f);
+        }
+    }
+}

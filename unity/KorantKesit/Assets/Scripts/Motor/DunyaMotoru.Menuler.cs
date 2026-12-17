@@ -6,10 +6,10 @@ namespace Korant.Motor
         // Görünüm yalnız kayıt kopyasından üretilir. Komutlar yine world.dispatch üzerinden yürür.
         const string MenuKaynagi = @"
 import { mainHero, mainId, clsOf } from './roster.js';
-import { SLOTS,itemBase,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf } from './items.js';
+import { SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf } from './items.js';
 import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { STATS,TREES,TREE_MAX,RESET_COST } from './content.js';
-import { statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
+import { equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
 import { SKILLS } from './skills.js';
 import { merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
@@ -24,18 +24,28 @@ function panel(p,key,now,data) {
   const seviye=p.mine.lvl;
   switch(key) {
     case 'canta':
-    case 'anvil':
+    case 'anvil': {
+      const equipped=equippedIds(p);
       for(const it of [...p.items].sort((a,b)=>Number(b.id===t?.f?.buyId)-Number(a.id===t?.f?.buyId))){
         const slot=Object.keys(h.eq).find(k=>h.eq[k]===it.id);
-        const ad=esya(it)+(slot?'  ·  '+SLOTS[slot]:'');
+        const ad=esya(it)+(it.r?' · Su verilmiş':'')+(slot?'  ·  '+SLOTS[slot]:'');
         if(key==='canta') row(ad,slot?'Çıkar':'Kuşan',slot?{type:'item.unequip',slot}:{type:'item.equip',id:it.id});
         else if(it.p>=maxPlusOf(it)) row(ad,'En yüksek');
         else {
           const g=stoneGrade(it), n=UP_STONES[it.p], odds=upOdds(it,{fog:fogNow(now)});
-          row(ad,'Güçlendir',{type:'anvil.upgrade',id:it.id},'',ad+'  ·  '+upFee(it,p)+' Akçe  ·  '+n+' '+STONES[g].name+' ('+p.stones[g]+' var) · %'+Math.round(100*odds.ok)+' başarı'+(odds.drop?' · Seviye düşebilir':''));
+          row(ad,'Güçlendir',{type:'anvil.upgrade',id:it.id},'',ad+' · #'+it.id+'  ·  '+upFee(it,p)+' Akçe  ·  '+n+' '+STONES[g].name+' ('+p.stones[g]+' var) · %'+Math.round(100*odds.ok)+' başarı'+(odds.drop?' · Seviye düşebilir':''));
         }
+        const secim=rows[rows.length-1];
+        if(key==='canta' && !equipped.has(it.id)){
+          secim.sat=JSON.stringify({type:'item.sell',ids:[it.id]});
+          secim.parcala=JSON.stringify({type:'item.dismantle',ids:[it.id]});
+          secim.akce=sellPrice(it);
+          secim.toz=dustYield(it);
+        }
+        Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:itemBase(it.b).req||0});
       }
       break;
+    }
     case 'merchant':
     case 'c_silah': {
       const shelf=merchantShelves(p,now);

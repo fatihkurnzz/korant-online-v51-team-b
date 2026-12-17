@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json.Nodes;
+using System.Threading.Tasks;
+using Korant.Motor;
+
+static class CantaTest
+{
+    static void Kontrol(bool uygun,string neden)
+    {
+        if(!uygun) throw new Exception("Çanta / "+neden);
+    }
+
+    public static async Task Sina(Dictionary<string,string> mod)
+    {
+        var motor=DunyaMotoru.Olustur(mod);
+        var ortam=new DunyaOrtami { Simdi=1800000000000, Tohum=23, Botlar=false };
+        string bos=motor.DepoJson();
+        foreach(var halk in new[]{"sancak","ocak"})
+        foreach(var cins in new[]{"m","f"})
+        foreach(var sinif in new[]{"warrior","rogue","mage","priest"})
+        {
+            motor.DepoYukle(bos);
+            var girdi=new JsonObject { ["name"]="Elara",["race"]=halk,["gender"]=cins,["cls"]=sinif };
+            var ac=motor.HesapIslemi("local","char.create",girdi.ToJsonString(),ortam);
+            Kontrol(ac.Tamam,ac.Kod);
+            var gir=motor.Gonder(1,"{\"type\":\"ping\"}",ortam);
+            var karakter=JsonNode.Parse(gir.DurumJson)["char"];
+            Kontrol((string)karakter["race"]==halk && (string)karakter["gender"]==cins &&
+                (string)karakter["cls"]==sinif,"Başlangıç kimliği");
+            var ilkSatirlar=JsonNode.Parse(motor.Menu(gir.DurumJson,"canta",ortam.Simdi))["rows"].AsArray();
+            string[] beklenen=sinif switch {
+                "warrior"=>Array.Empty<string>(), "mage"=>new[]{"w_staff_0"},
+                "rogue"=>new[]{"w_dagger_0","w_dagger_0"}, _=>new[]{"w_mace_0","w_shield_0"}
+            };
+            Kontrol(ilkSatirlar.Select(x=>(string)x["ikon"]).SequenceEqual(beklenen) &&
+                ilkSatirlar.Select(x=>(int)x["esyaId"]).Distinct().Count()==ilkSatirlar.Count &&
+                ilkSatirlar.All(x=>(bool)x["takili"] && x["sat"]==null && x["parcala"]==null),
+                "Başlangıç çantası "+sinif);
+        }
+        Console.WriteLine("T19 · İki halk, dört sınıf, iki cinsiyet ve başlangıç çantası GEÇTİ");
+        motor.DepoYukle(bos);
+        var yeni=motor.HesapIslemi("local","char.create",
+            "{\"name\":\"Elara\",\"race\":\"sancak\",\"cls\":\"warrior\",\"gender\":\"m\"}",ortam);
+        Kontrol(yeni.Tamam,yeni.Kod);
+        Kontrol(motor.Gonder(1,"{\"type\":\"ping\"}",ortam).Tamam,"İlk şehir girişi");
+        var depo=JsonNode.Parse(motor.DepoJson());
+        var p=depo["players"][0]["state"];
+        p["tut"]["end"]=ortam.Simdi;
+        p["akce"]=500000;
+        p["toz"]=123;
+        var esyalar=p["items"].AsArray();
+        void Hazirla(int adet)
+        {
+            esyalar.Clear();
+            for(int i=1;i<=adet;i++)
+                esyalar.Add(new JsonObject { ["id"]=i, ["b"]="w:sword:0", ["g"]=0, ["p"]=0 });
+            p["nextItem"]=adet+1;
+            motor.DepoYukle(depo.ToJsonString());
+        }
+        JsonArray Menu(string key="canta") =>
+            JsonNode.Parse(motor.Menu(p.ToJsonString(),key,ortam.Simdi))["rows"].AsArray();
+        DunyaSonucu Gonder(string komut)
+        {
+            ortam.Simdi+=5000;
+            return motor.Gonder(1,komut,ortam);
+        }
+        void Red(string komut,string kod)
+        {
+            string once=motor.DepoJson();
+            var r=Gonder(komut);
+            Kontrol(!r.Tamam && r.Kod==kod && motor.DepoJson()==once,komut+" "+r.Kod);
+        }
+        foreach(var (adet,son) in new[]{(0,0),(1,0),(15,0),(16,1),(119,7),(120,7)})
+        {
+            Hazirla(adet);
+            var satir=Menu();
+            Kontrol(satir.Count==adet && Canta.SonSayfa(adet)==son,"Sayfa "+adet);
+            int secim=Canta.Secim(adet,son,adet,i=>(int)satir[i]["esyaId"]);
+            Kontrol(secim==(adet==0?-1:(adet-1)%15),"Son eşya "+adet);
+            if(adet==120) Red("{\"type\":\"battle.start\",\"stage\":\"1-1\"}","bag-full");
+        }
+        foreach(var (adet,alan,para) in new[]{(16,"sat","akce"),(1,"parcala","toz")})
+        {
+            Hazirla(adet);
+            var s=Menu()[adet-1];
+            string komut=(string)s[alan];
+            var r=Gonder(komut);
+            Kontrol(r.Tamam,komut+" "+r.Kod);
+            var sonra=JsonNode.Parse(r.DurumJson);
+            var kalan=sonra["items"].AsArray();
+            Kontrol((int)JsonNode.Parse(r.SonucJson)[para]==(int)s[para] &&
+                (int)sonra[para]==(int)p[para]+(int)s[para],"Önizleme "+alan);
+            Kontrol(kalan.Count==adet-1 && kalan.All(x=>(int)x["id"]!=adet)
+                && Canta.SonSayfa(kalan.Count)==0,"Son yuvayı kaldırma");
+            Red(komut,"no-item");
+        }
+        Hazirla(2);
+        esyalar[0]["b"]="u:kurtcekici";
+        esyalar[1]["b"]="u:bozkurtcekici";
+        var cekicler=Menu();
+        Kontrol((string)cekicler[0]["ikon"]=="u_kurtcekici" &&
+            (string)cekicler[1]["ikon"]=="u_bozkurtcekici","Korunan çekiçler");
+        Hazirla(3);
+        esyalar[1]["b"]="w:shield:0";
+        esyalar[2]["b"]="w:axe2:0";
+        motor.DepoYukle(depo.ToJsonString());
+        var eylemler=Menu();
+        foreach(int i in new[]{0,1,2,0})
+        {
+            var r=Gonder((string)eylemler[i]["komut"]);
+            Kontrol(r.Tamam,"Kuşan "+i+" "+r.Kod);
+            var durum=JsonNode.Parse(r.DurumJson);
+            var eq=durum["heroes"]["h0"]["eq"];
+            Kontrol((int)eq["wr"]==(i==2?3:1) && (i==1?(int)eq["wl"]==2:eq["wl"]==null),"İki el");
+            var sec=JsonNode.Parse(motor.Menu(r.DurumJson,"canta",ortam.Simdi))["rows"][i];
+            Kontrol((bool)sec["takili"] && sec["sat"]==null && sec["parcala"]==null,"Takılı eşya");
+        }
+        Red((string)eylemler[0]["sat"],"item-equipped");
+        Red((string)eylemler[0]["parcala"],"item-equipped");
+        Console.WriteLine("T19/T52 · 0/1/15/16/119/120, tam çanta, örnek, tek/çift el, satış ve toz GEÇTİ");
+
+        Hazirla(2);
+        esyalar[0]["r"]=1;
+        esyalar[1]["p"]=9;
+        motor.DepoYukle(depo.ToJsonString());
+        var ors=Menu("anvil");
+        Kontrol(ors.All(x=>x["sat"]==null && x["parcala"]==null &&
+            (string)JsonNode.Parse((string)x["komut"])["type"]=="anvil.upgrade"),"Örs işlemleri");
+        Red("{\"type\":\"anvil.reforge\",\"id\":1}","reforged");
+        string bas=(string)ors[1]["komut"];
+        Kontrol((int)JsonNode.Parse(bas)["id"]==2 &&
+            ((string)ors[1]["uyari"]).Contains("#2"),"Örs seçili örneği");
+        Red(bas,"no-stone");
+        p["stones"][0]=50;
+        motor.DepoYukle(depo.ToJsonString());
+        string ilk=motor.DepoJson();
+        var onay=new TekOnay<string>();
+        onay.Ac(bas);
+        onay.Vazgec();
+        Kontrol(onay.Al()==null && motor.DepoJson()==ilk,"Vazgeç");
+        var klasor=Path.Combine(Path.GetTempPath(),"ors-"+Guid.NewGuid().ToString("N"));
+        try
+        {
+            using(var dosya=new YerelDepo(klasor)) dosya.Yaz(ilk);
+            var d=await YerelDunya.Ac(klasor,mod);
+            var ekran=d.YeniEkran();
+            onay.Ac(bas);
+            var islem=d.Gonder(ekran,1,onay.Al(),ortam.Simdi+5000,98123);
+            Kontrol(onay.Al()==null,"Çift onay");
+            await d.Kapat();
+            var yanit=await islem;
+            Kontrol(yanit.Tamam,yanit.Kod);
+            var sonuc=JsonNode.Parse(yanit.SonucJson);
+            Kontrol((string)sonuc["out"]=="drop","Beklenen başarısızlık "+yanit.SonucJson);
+            File.WriteAllText(Path.Combine(klasor,"dunya0.v51.tmp"),"kesinti");
+            var tekrar=await YerelDunya.Ac(klasor,mod);
+            try
+            {
+                var okuma=await tekrar.Gonder(tekrar.YeniEkran(),1,"{\"type\":\"ping\"}",ortam.Simdi+10000,24);
+                var son=JsonNode.Parse(okuma.DurumJson);
+                Kontrol((int)son["akce"]==500000-(int)sonuc["fee"] &&
+                    (int)son["stones"][0]==50-(int)sonuc["stones"] &&
+                    (int)son["items"][1]["p"]==8 && (int)son["items"][0]["r"]==1 &&
+                    (int)son["toz"]==123,"Tek harcama, eski haklar ve başarısız güçlendirme");
+            }
+            finally { await tekrar.Kapat(); }
+        }
+        finally { if(Directory.Exists(klasor)) Directory.Delete(klasor,true); }
+        Console.WriteLine("T41/T53 · r=1, ret, vazgeçme, tek onay, düşüş ve yeniden açma GEÇTİ");
+    }
+}

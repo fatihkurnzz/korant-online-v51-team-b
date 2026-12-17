@@ -142,7 +142,16 @@ static class MenuTest
             }
             Console.WriteLine("Posta, arkadaşlar, yerel sohbet, olta, satış ve erişim kilitleri GEÇTİ");
             Console.WriteLine("Sefer / 300 aşama / keşif / takvim / şehir menüleri GEÇTİ");
+            var once=(await Menu("canta")).GetProperty("rows").EnumerateArray().First(x=>x.GetProperty("takili").GetBoolean());
+            var id=once.GetProperty("esyaId").GetInt32();
+            string ikon=once.GetProperty("ikon").GetString();
+            if(string.IsNullOrEmpty(ikon) || ikon.Contains(':')) throw new Exception("Çanta simgesi");
             await Tik("canta","Çıkar");
+            foreach(var menu in new[]{"canta","anvil"}) {
+                var ayni=(await Menu(menu)).GetProperty("rows").EnumerateArray().Single(x=>x.GetProperty("esyaId").GetInt32()==id);
+                if(ayni.GetProperty("takili").GetBoolean() || ayni.GetProperty("ikon").GetString()!=ikon) throw new Exception("Çanta ve örs eşleşmiyor");
+            }
+            Console.WriteLine("Çanta ve örs / simge ve donanım durumu GEÇTİ");
             await Tik("canta","Kuşan");
             await Tik("wheel","Çevir");
             await Tik("iksir","Satın al");

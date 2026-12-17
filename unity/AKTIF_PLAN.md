@@ -1,9 +1,111 @@
-# Korant V51 · Unity geçişi
+# Korant Online V51 · Unity çalışma planı
 
-Çalışma dalı `unity/v51-astra-27d44a44`. Devir belgesindeki eski faz tablosu tarihsel kayıttır. Türkçe, şifresiz yerel oyun ve kazanılmış haklar korunur.
+**Geliştirme sürüyor.** İlk grup I19 ve I05. V4 kapsamı 30 iş, 59 senaryo ve 9 risk. Tek canlı takip kaydı çalışma dizinindeki KorantTakip/Isler.csv. Devirdeki çalışma kitabı ve CSV kopyaları ilk durumun arşividir. Test edilen motor davranışı, gerçek cihaz ve bağımsız kabul ayrı izlenir.
 
-1. Her değişiklik grubunda ilgili veri, kaynak ve davranış kontrollerini çalıştır. Temiz sürümde yerel_dogrula.sh kullan. Editör, Android ARM64 IL2CPP ve cihaz sonuçlarını ayrı kaydet.
-2. Astra ve Gemini paketlerinin doğrulanmış parçalarını kullan. Halk temaları, yazılar, ortak pencereler ve dört savaş kartıyla başla. Ardından çanta ve ekipman, yetenekler, şehir ve diyaloglar, sefer ve zindanlar, sosyal ekranlar, ayarlar ve hata durumlarını görsel olarak doğrula.
-3. Geçici 3B modelleri envanterle. Karakter, ekipman, yaratık, çevre ve hareketler için eksik kaynakları ayır. Kamera, hedef, beceriler, iksirler, efektler ve sesleri mevcut oyun olaylarına bağla.
-4. Kayıt aktarımını yedek kopyalarda sına. Oyuncu akışı ile hazırlanmış test verisini ayır. Güvenli alan, klavye, geri dönüş, bellek, pil ve kare sürelerini gerçek cihazda kontrol et.
-5. Fable tesliminde ortak kurallardaki farkları karşılaştır. Normal ilerleme, kayıt uyumu ve sahne geçişlerini son sürümde denetle. Görsel kalite hedefi 90/100. Gerçek görüntü olmadan kabul verme.
+**Teknik hedef** · İki halkta yeni ve kayıtlı oyuncu, kendi görünüşü ve haklarıyla şehre girebilmeli, çantayı kullanabilmeli, öğreticiyi ve gerçek savaşı tamamlayabilmeli, ödülünü yalnız bir kez alıp uygulamayı kapattıktan sonra aynı yerden devam edebilmeli. Bu ilk doğrulama kalan ekranların kabulü yerine geçmez.
+
+## Hedef ve sınırlar
+
+Türkçe, şifresiz, yerel kayıtlı yatay mobil oyunu Astra'nın iki halk için geliştirdiği fantastik Orta Çağ sanat diliyle Unity'ye taşı. Çalışma dalı `unity/v51-astra-27d44a44`. Fable dalı ve web ürünü salt okunur karşılaştırma kaynağıdır. Ana dala yazma, açık yayın, ücretli işlem ve çevrimiçi sunucu çalışması yok. Ekonomi, hesaplar, savaş kuralları, öğretici, oyuncu hakları ve kullanıcı kararıyla kaldırılan özellikler korunur. Önceki devir tablosu tarihsel kayıttır. Bu plan iş sırasını ve kabul yöntemini belirler.
+
+**Başarı iki aşamada izlenir.** Bağımsız Unity çalışması mevcut kurallar sürümüne karşı doğrulanır. Fable teslimi sonrası değişen kurallar ve son kayıt biçimi uzlaştırılıp son uzak sürüm cihazda doğrulandığında nihai teslim yapılır. Bir aşamadaki başarı diğerinin yerine geçmez.
+
+## Kim neyi yönetiyor?
+
+| Sorumlu | Karar ve çıktı | Sınır |
+|---|---|---|
+| Astra · proje yönetimi | Öncelik, bağımlılık, zaman ve kaynak kullanımı, kapsam kaybı, risk, düzeltme ve kanıt | Kullanıcıya rutin teknik karar taşıma. Mekanik, gizlilik ve yetki sınırlarını koru. |
+| Astra · Unity geliştirme | Yerel Android oyunu, UI, veri bağlantıları, 3B, ses, kayıt aktarımı, otomasyon | Sadece Unity çalışma ağacı ve kendi dalı. Fable’ın teslimini beklemeden uyarlanabilir işleri yap. |
+| Astra · geliştirici kontrolü | Önce hata arayan kontroller, sonra doğal oyuncu turu, gerçek cihaz ve görsel kabul | Kendi kontrolünü bağımsız denetim sayma. Gizli girdilere erişme. |
+| Fable · V7 | Web oyunu, ortak kurallar, hak göçü, paketler, özel Yapıt ve üç uyum sonucu | Kendi dalında kalır. Unity C#, sahne veya Android üretimi beklenmez. |
+| Grafik kaynağı | Mevcut onaylı görseller önce gelir. Gerekirse Gemini için tek eksik listesi çıkar. | Malzeme ve modelin hakkını, iskeletini ve telefondaki sonucunu doğrulamadan kullanıma hazır sayma. |
+
+Astra rolleri aynı geliştiricinin iş adımlarıdır. Kullanıcının ikinci bir ekibi yönetmesi gerekmez. Eski Unity hazırlık arşivindeki 30 iş ve 51 senaryo korunur. Fable’a verilen V7 belgesi değişmez. Unity tarafında yalnız I01'in kesin SHA kontrolü, değişen kuralların son uyarlaması ve nihai kabul Fable teslimini bekler.
+
+## Eşzamanlı çalışma ve birleştirme
+
+- **Sınır.** Fable, kendi kopyasında `team-b/batu-devam` üzerinden çalışır. Astra, `/workspace/korant-unity` içinde kendi dalını kullanır. Unity ayrı klondadır. Çalışma alanındaki kopyalar aynı diski kullanır. Fable başka bilgisayardaysa yalnız uzak depo ortaktır. Ortak temizlik, dal değiştirme, zorla gönderim, toplu stash ve başkasının önbelleğini silme yok. Testlerde ayrı geçici dizin ve sentetik kayıt kullan. Aynı dosyaya sabit bağla bağlı kopyaya yazma.
+- **Taban.** Fable ilerledikçe hareket eden dalı oyuna otomatik çekme. Çalışma sırasında mevcut sabit web sürümünü kullan. Bir kurala bağımlı işte mevcut veriyi göster ve değişebilecek kısmı tek bağlantıda tut. Bir ilerleme bildirimini son teslim sayma.
+- **Ortak çıktılar.** 8f32a800 itibarıyla 59 değişmiş dosyanın tamamı Unity altında. Dokuz ortak JS kopyası, liste.json ve efekt eşlemesi Fable’ın V7 kapsamında da üretebileceği 11 yoldur. Bunlar olası kesişimdir. İki dalda gerçek çakışma oluştuğu anlamına gelmez. Fable'ın kendi dalındaki üretim komutları normaldir.
+- **Teslim anı.** Fable’ın bildirdiği tam SHA, 27d44a44 ile soy bağı, ürün manifesti ve üç sonuç kontrol edilir. JS güncelliği, efekt eşlemesi ve Node–Jint eşliği ayrı izlenir. Eksik sonucu aynı sürüm üzerinde yeniden üret. Araç engelini geçti sayma. Önce kendi çalışmanı kaydet. Temiz, yalıtılmış kopyada ortak tabandan iki tarafın farkını çıkar. Yalnız Unity yönünde bütünleştir. Fable dalına geri yazma.
+- **Üretim.** Kaynak çakışmasını önce anlam açısından çöz. Oyunun ortak JS kodu kural kaynağıdır. StreamingAssets/js/shared, js/liste.json ve efekt eşlemesini satır satır birleştirme. İki tarafın gerçek farkını denetle. Gerekince temiz kopyada `node unity/tools/js_esitle.mjs` ve `node unity/tools/EfektTest/efekt_eslemesi.mjs` kullan. İkisini de `--denetle` ile doğrula. Kimlikler, değişen görseller ve sürümlü tekrarları kontrol et. Yeni, beklenmedik bir çakışmada yalnız etkilenen işi ayır. Geri dönüşte son iyi Unity kaydını ve göç öncesi yedeği koru.
+- **Otomasyon.** Mevcut unity-motor iş akışı dal referansına göre ayrılır. Aynı hesabın işlem kotası veya kuyruğu ortak olabilir. Her küçük değişiklikte uzak derleme tetikleme. GitHub Android işi lisansa bağlıdır ve `CiDerleme.Android` örnek sahne yoludur. Asıl ürün doğrulaması `CiDerleme.AndroidYerel`, iki sahne ve cihaz açılışını gerektirir. Fable'ın web paketi veya GitHub'da yeşil işaret tek başına Unity kabulü değildir.
+
+## Uygulayıcı için günlük çalışma yöntemi
+
+1. Her iş grubunda dal, son kayıt, işlenmemiş dosyalar ve kullanılabilir alanı kontrol et. Açık işin satırı, ilgili kaynak farkı ve son kanıt yeterliyse geçmiş konuşmayı ve arşivleri yeniden tarama. İlk kayıt altına alınacak çalışma çanta ve örstür.
+2. Aynı anda tek değişiklik grubuna odaklan. Önce riskli koşulu, beklenen sonucu ve etkilenen menüleri belirle. Kayıt ve hak kaybı, yanlış ödül, derleme ya da temel ilerleme engeli ilk sıradadır. Ardından birçok ekranı etkileyen ortak düzen, sonra tekil ayrıntılar gelir. Uzun test çalışırken bağımsız bir inceleme yapılabilir.
+3. Önce mevcut araç ve bileşeni kullan. Gerçek sorunu en küçük kapsamda düzelt. Eski bir test yeni kaynakla çelişirse önce kuralı ve değişiklik geçmişini doğrula. Eşiği geçmek için testi veya yetkileri gevşetme. Aynı hata tekrarlanırsa neden değişmeden aynı komutu tekrar çalıştırma.
+4. Veriyi, gerçek sahneyi ve cihazı ayrı değerlendir. Etkilenen testleri çalıştır. Ortak kabuk için iki halkta birer örnek ve riskli ekranlar, tekil değişiklik için ilgili akış yeterlidir. Görsel karar gerekiyorsa gerçek kareye bak. Son kabulde tüm kapsamı kontrol et. Önceki kanıtı yalnız ilgili girdileri değişmediyse taşı.
+5. İlgili dosyaları tek değişiklik grubunda kaydet. Farkı ve izlenmeyen dosyaları incele. Normal gönderimi yalnız `HEAD:refs/heads/unity/v51-astra-27d44a44` hedefine yap. Uzak SHA’yı kontrol et. Yarım işi, kalan testi ve sonraki adımı tek kayıtla koru. Başarısız sürümde son sağlam tabanı koru. Dış paketleri, kayıtları ve kanıt arşivlerini ürün ağacına ekleme.
+6. Her grubun sonunda yalnız tamamlanan sonuç, kanıt, gerçek engel ve sıradaki işi güncelle. Durum sorulursa kısa yanıtla. Sahne sayısını, dosya sayısını, test sayısını veya eski web kabulünü oyunun bitiş yüzdesi olarak kullanma. İlk cihaz turu ve farklı karmaşıklıkta ekran örnekleri olmadan kesin süre verme.
+7. Erişim kısıtında işi aşamalara ayır. Editör yoksa olay, veri, envanter ve testleri sürdür. Rig yoksa soket, kamera ve olay sözleşmesini doğrula. Cihaz yoksa profil sonuçlarını açık bırak. Fable yoksa mevcut tabanda çalış. Ücret, açık yayın, yeni sistem veya başkasının alanına müdahale gerektiğinde sınırı aşma.
+
+## V4 aktarımı ve I19
+
+- Unity tabanı `8f32a800d9821cd3fcd15f2cbb44b5fc9017f0d2`, web atası `27d44a448225adf16a67db23b720cfaf95604191`. İlk ölçümde 32,03 GB boş alan. 874 girdi, altı yerel dosya, 662 ürün dosyası, 88 koruma, 130 başvuru, 1.852 paket parçası ve 781 sanat kaynağı doğrulandı. 255 eski web kaydı 209 görüntüyle eşleşti. Unity görsel kabulü açık.
+- `dotnet run -c Release --project unity/tools/MotorTest -- --canta` sentetik dünyada T19, T52, T53 ve T41’in eski hak bölümünü sınar. İki halk ve 16 başlangıç görünüş kimliği, 0/1/15/16/119/120 eşya, aynı taban, kalkan ve çift el, boş son sayfa, işlem önizlemesi, ret, onay iptali, tek harcama, seviye düşüşü ve kapatıp açma. Gerçek dokunma ve telefon kesintisi henüz sınanmadı.
+- Çantadan örse seçili örnekle geçilir. Kuşan, Çıkar, Sat, Parçala ve Güçlendir komutları mevcut kurallara gider. Örste başka işlem sunulmaz. Mevcut tabanda Parçala Örs Tozu verir. Fable sonrasında yeni önizleme, ödül, r=1 ve Toz göçü ile anvil.craft, anvil.reforge ve upkeep.buy reddi ayrıca sınanacak. Eski r=1 üzerinde ikinci su verme reddi tek başına T41’i kapatmaz.
+- T54 için `node unity/tools/karakter_sahnesi.mjs` ardından `--denetle`. 683 REV04, 16 NB3, W041/W042/W046 ve 702 tam anahtar. Toplam 754 sahne girdisi. Editörde doku ve gerçek ekran ayrıca incelenecek.
+- Makinede .NET 8, Node 24, Python 3.12, FFmpeg ve JDK 21 var. Unity 6000.0.47f1, lisans, Android Build Support, SDK/NDK, adb ve cihaz doğrulanamadı. Yerel motor testleri ve sözdizimi denetimi bu açıkları kapatmaz.
+- Tek savaş konseptinde kamera ekibin arkasında yüksek üç çeyrek açıdadır. Elentha erkek B savaşçısı iki elli rünlü kılıcı bekleme ve toparlanmada önde çapraz yukarı tutar. Sağ el balçağın altında, sol el kabzanın sonuna yakın, yüz açık ve uç zeminden ayrık kalır. Oluşturma, seçim, önizleme ve savaş aynı kurala bağlıdır. Tek el ve kalkanı gerçek donanım belirler. Dört beden ve 16 görünüş, 146 yaratık için 35 örnek ve 111 karşılaştırma adayı vardır. Uygun iskelet, ağ, malzeme ve hareket paylaşılır. Kimlik ve hak birleştirilmez. P0 için 35 sanat isteği hazırlanmış, teslim ve rig kabulü bekleniyor.
+
+## Yürütme sırası
+
+1. **Önce erişim ve en riskli iki iş.** Kaynakları koruduktan sonra Unity derleme yolunu, 3B kaynak envanterini ve kayıt örneği ihtiyacını kontrol et. Karşılanamayan dış gereksinimleri hemen ayır. Bunları beklerken veri, arayüz, ses ve otomasyon işlerine devam et.
+2. **Bir gerçek akışı uçtan uca doğrula.** Mevcut yerel oyunda karakter seçimi → başkent → çanta → savaş kartı → sefer → savaş → sonuç → başkent → kapat/aç. Ayrı demo oluşturma. Editör varsa ilk görsel ve performans sorunlarını burada düzelt. Erişim yoksa yalnız sınanabilen kod ve veriyi doğrula.
+3. **Ortak parçaları genişlet.** Tek tema sistemi, menü, diyalog ve giriş davranışları. Ardından aşağıdaki ekran ailelerini sırayla tamamla. Savaş, ses ve kayıt testlerini ilgili ekranla birlikte bağla.
+4. **Son kontrol.** Aynı commit'in temiz kopyasında tüm otomatik testler, gerçek Unity ve Android derlemesi, cihaz testleri, erişim ve kayıt devamlılığı. Fable teslimi gelince yalnız değişen kapsamı uzlaştır, sonra tam son doğrulamayı tekrarla.
+
+## Dokuz iş alanı ve bitiş koşulları
+
+### 1. Unity altyapısı
+- [ ] Unity 6000.0.47f1, paket kilidi, URP, renk uzayı, ışık, kamera, giriş ve otomatik sahne kurulumunu doğrula. Yerel oyun girişini derle. Örnek sahneye düşmeyi hata say.
+- [ ] Android Build Support, SDK, NDK, JDK, lisans ve depolama yeterliliğini kontrol et. Mevcut CI ve `CiDerleme.AndroidYerel` yolunu kullan. Yetkisiz lisans veya ücretli hizmet kullanma.
+- [ ] Sahne yükleme, kesinti, tekrar deneme ve geri dönüşte tek kamera, ses dinleyici ve giriş sistemi kalmasını sağla. Kaynak aktarımı ve önbelleği doğrula.
+
+### 2. Astra ve Gemini kaynakları
+- [ ] Web paketlerini anahtar, kaynak özeti, kullanım, tema, Unity yolu ve durumla eşleştir. Tekrarlı dosyaları ayır. 4.723 görsel girdisi ön sayımdır. Tam kullanım veya benzersiz kaynak sayısı sayma.
+- [ ] Onaylı Gemini parçaları REV04 kapsamındadır. Tam kimlik önceliğini, atlası, dokuz dilimi, alfa kenarlarını, dokuları, Android sıkıştırmasını ve Türkçe fontları sınayıp eski grafiklere sessiz dönüşleri tespit et.
+- [ ] Başlık sol üstte, tek kapatma simgesi sağda. Açılır menüde mevcut sahne görünür, dış alan karartılmaz. Boşluk, çarpı ve geri hareketi uygun katmanı kapatır. Arkadaki işlemi yanlışlıkla tetikleme. Ayrı mekânlar kendi sahnesini kullanır.
+- [ ] Ortak düğme, sekme, satır, yazı hiyerarşisi ve dokunma durumları. Elentha ve Kragmir renkleri ve armaları aynı düzeni paylaşır. Diyaloglarda konuşmacı kimliği ve mekân tutarlı kalır.
+
+### 3. Ekran aileleri
+Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, ilerleme ve görsel kanıt takip edilir. Menüye ulaşma tek başına bitiş değildir.
+- [ ] Açılış, yükleme, karakter seçimi ve tek oluşturma ekranı. Halk değişince arka plan ve figür değişir. Elentha ve Kragmir, dört sınıf, iki cinsiyet, mevcut saç, sakal, renk ve portre haklarını kontrol et. Unity yerel girişinde görünüş verisi şimdilik cinsiyetle sınırlı. Onaylı B savaşçıları, Ares ve Kral unvanı korunur. Yüz seçimi, boynuzlu maske, hesap girişi ve şifre geri gelmez.
+- [ ] İki başkent, 12 HUD parçası, dünya haritası, görev defteri, öğretici, diyaloglar. 88 koruma ve 48 poz kaydını başvuru olarak koru. 13 adımlık motor testiyle gerçek baştan sona öğreticiyi ayır. Halvor, kuşanma, Bran, kurtarma günlüğü, yetenekler, günlük ödül, sohbet, Bitir ve sonraki pencereyi normal oyuncuyla doğrula.
+- [ ] Karakter, çanta, eşya ayrıntısı, ekipman, yetenek, uzmanlık ve unvanlar.
+- [ ] Savaş girişi, sefer haritası ve dört bölge, zorluk hafızası, keşif, zindanlar, Mühürlü Oda, Meydan ve VS. Mühürlü Oda özel 7×7 akışında kalır. Aktif Kristal Nöbeti korunur. Kaldırılan otomatik çiftçilik ve eski Nöbet geri gelmez.
+- [ ] EK7 Yemin Pazarı, iki halkın klan obaları, karargâh ve ayrı görev/dükkân sekmeleri, Büyük Örs, geliştirme, tüccarlar, mağazalar, han, evcil hayvanlar, balıkçılık, hazine, anıt.
+- [ ] Takvim, ödüller, profil, sıralama, arkadaşlar, posta, doğrudan kanal seçen sohbet ve mobil klavye. Yerelde mümkün olmayan çevrimiçi işlevleri taklit etme.
+- [ ] Ayarlar, erişilebilirlik, bildirim, onay, hata, zafer, yenilgi ve ödül ekranları. Gereksiz tekrarlanan başlıkları ve kapatma satırlarını kaldır.
+
+### 4. 3B savaş sunumu
+- [ ] Özgün Korant kamerası, takım ve karşı taraf yerleşimi, hedef halkaları, sıra, can ve mana, durum simgeleri, kritik hasar, iyileşme, otomatik oyun ve hız. Mevcut sözleşme bir temel saldırı, en çok beş aktif beceri ve iki iksir yuvasıdır. Son Fable sürümünde tekrar doğrula. Solo akışta tek kahraman, gerçek grupta motorun verdiği kadro kullanılır. Konseptteki dört kişi oyun kuralı oluşturmaz.
+- [ ] Yakın ve menzilli saldırılar, büyü, darbe, ölüm, zafer, dalga ve boss girişleri, kamera yakınlaşması, azaltılabilir sarsıntı, alan ışığı ve sonuçtan dönüş. Sunumu savaş olaylarına bağla. Hız değişiminde hasar, sıra veya ödül tekrarlanmasın.
+
+### 5. 3B üretim
+- [ ] Unity bölümündeki tek GLB geçici Xbot modelidir. Web paketlerinde 14 gömülü GLB, 7 karakter ve 11 hareket olmak üzere 32 eski aday var. Bunları yalnız hak, biçim, kalite ve iskelet uyumu açısından incele. Eski görünümleri otomatik geri getirme. 171 kimlik 171 yeni model siparişi anlamına gelmez. İki halk ve iki cinsiyet, dört sınıf, başlangıç ve gelişmiş zırhlar, silah, kalkan, saç, sakal, yaratıklar, boss ve savaş çevrelerini kimliklere bağla.
+- [ ] Ortak iskelet, tutuş noktaları, ölçek, malzeme, hareket klipleri, animasyon olayları, mobil detay seviyeleri ve döndürülebilir ekipman önizlemesini doğrula. İlk uyum testinden sonra aynı yapıyı yaygınlaştır.
+- [ ] Eksik veya kusurlu parçaları tek Gemini talebinde birleştir. Her satırda kimlik, referans, kullanım, boyut, şeffaflık, görünüş ve kabul koşulu olsun. 2B konsept, iskeletli 3B model ve hareket dosyası ayrı çıktılardır. Üretim ve kullanım haklarını kontrol et.
+
+### 6. Ses ve geri bildirim
+- [ ] Ön sayımdaki 42 dosya ve 84 klibi dinleyip olaylara eşleştir. Açılış, halklar, şehir, savaş, silah, büyü, yaratık, menü, ekipman ve ödülü kapsa.
+- [ ] Ses grupları, mesafe, sahne geçişi, eşzamanlı ses sınırı, kesinti ve isteğe bağlı titreşim. Sessiz ayar yeniden açılışta korunsun.
+
+### 7. Mobil performans
+- [ ] Ana inceleme 880×406. Yerleşim değiştiğinde 667×375, 568×320, geniş ve çentikli profillerde taşma, dokunma, klavye, geri tuşu, güvenli alan ve arka plandan dönüşü sına. Her ekrana ayrı sabit düzen yazma.
+- [ ] Düşük, orta, yüksek ve ultra profilleri ile 30/60 FPS seçenekleri. İlk ölçüm hedefleri 3 GB Android için 30 FPS ve 700 MB toplam / 250 MB doku, 4 GB ve üstü için 60 FPS ve 900 MB toplam / 300 MB doku. Üç soğuk ve üç sıcak açılış, 30 dakika yoğun kullanım ve 20 aç-kapa turuyla ölç. Bunlar ölçülmüş sonuçlar değildir. Gerçek cihazda kare süreleri, bellek tepe değeri, yükleme, ısınma ve pil ölç. Ön yükleme, nesne havuzları, görünmeyen kaynakların bırakılması ve efekt yoğunluğunu sonuçlara göre ayarla.
+
+### 8. Kayıt güvenliği
+- [ ] Web deposu ve Unity uygulama alanı ayrıdır. Kaynakta dd_local_world_v2 bulunuyor. Son şemayı doğrula. İzinli dışa aktarım varsa yalnız oyun kaydı, yedek ve gerekli tercihleri al. Tarayıcı deposunun tamamını veya anahtarları aktarma. Erişilemeyen özel Yapıt kaydını taşınmış sayma. Şema, Unity içe aktarımı, çift aktarım, yedek ve geri alma kontrolü yap. Gerçek kayıt üzerine deneme yapma. Kesik yazma, bozuk veri, ileri sürüm, çift aktarım ve telefon kapanması testleri.
+- [ ] Aktarım öncesi ve sonrasında karakter kimlikleri, eşya örnekleri, donanım, para, haklar, görevler, öğretici, zamanlayıcılar ve ödül geçmişini karşılaştır. Node tekrar testi gerçek kayıt göçü yerine geçmez.
+- [ ] Fable son SHA ve veri biçimi geldiğinde tabanla dosya ve davranış farklarını çıkar. Mevcut kaynak bölge başına 25 aşama, dört bölge ve üç zorluk içeriyor. Önceki 100 aşama beklentisiyle farkı açık tut. 300 yapılandırma testi 300 oynanmış savaş sayılmaz. Mekaniği tek taraflı değiştirme.
+
+### 9. Kabul ve teslim
+- [ ] Tek kapsam listesinde ekran/akış, halk, durum, kaynak sürümü, cihaz, sonuç, açık kusur ve kanıt bağlantısı yer alsın. Eksik ekran ve bağlantıları otomatik karşılaştır, Türkçe özel karakter ve taşmaları denetle.
+- [ ] Fable V7 ve onaylı sanat planıyla aynı dağılımı kullan. Gerçek Unity görüntüsünde yerleşim 25, sahne 15, malzeme 15, tipografi 10, halk kimliği 5, işçilik 15, ekranlar arası tutarlılık 15 puan. Hareket ve dokunma için çalışan akış gerekir. Önceden daha iyi olan yüzeyi geriletme. Hedef 90/100. 87 dahil, 90 altı toleranslı, 87 altı açık. Puanları uydurma veya ekranlar arasında ortalamayla kapatma.
+- [ ] REV04 ve onaylı Gemini katkısı ölçülebilir ortak yüzeylerde %68 hedef, %65 toleranslı alt sınır. Görünür piksel sınıfları N onaylı yeni, E eski, U belirsiz ve K korunan olarak ayrılır. Kabul N/(N+E+U), bilgi amaçlı N/(N+E+U+K). Çift sayma yok. Payda sıfırsa ölçülmedi. Kaynak adedi görünür katkı puanı değildir. Yeni 3B sahneleri zorla 2B görsele benzetme. SSIM yalnız teşhis içindir. Eski otomatik eşikleri ayrı göster. Kayıp kayıt, bozuk işlev, yanlış hak ve engellenen etkileşimde tolerans yok.
+- [ ] İlgili kaynak, durum, referans ve cihaz değişmediyse kanıtı kullan. Ortak bileşen değiştiğinde etkilenen aileleri yeniden sına. Hazırlanmış kayıtlarla normal oyuncu testini ayır. Son oyuncu turunda geliştirici kilit açma veya kaynak verme kullanma.
+- [ ] Anlamlı gruplarda normal push. Son uzak SHA eşleşmesini ve temiz kopyayı doğrula. Depo kökünde `bash unity/tools/yerel_dogrula.sh`, editör ve Android desteği bulunduğunda `UNITY_EDITOR=/gercek/yol/Unity bash unity/tools/yerel_dogrula.sh --android`. ARM64 IL2CPP, kurulum, güncelleme, sürüm, açılış ve kayıt devamlılığını kontrol et. Gizli anahtarları depoya koyma.
+- [ ] Fable, model, editör ve cihaz bağımlılıklarını ayrı bildir. Kapsam dışı işleri ve doğrulanmamış sonuçları tamamlanmış gösterme. Son durum, commit, kanıt ve kalan bağımlılıkları tek özetle bildir.

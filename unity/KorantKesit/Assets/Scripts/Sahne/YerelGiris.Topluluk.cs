@@ -92,7 +92,7 @@ namespace Korant.Sahne
             else x.komut=JsonUtility.ToJson(new KisaMesaj{ch=alanTuru.Substring(4),text=s});
             yaz.SetActive(false);
             if(string.IsNullOrEmpty(x.uyari)) await Uygula(x);
-            else { bekleyen=x; uyari.text=x.uyari; onay.SetActive(true); }
+            else OnayIste(x);
         }
         void At(string json)
         {
