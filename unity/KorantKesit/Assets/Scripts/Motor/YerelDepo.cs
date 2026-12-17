@@ -8,7 +8,8 @@ namespace Korant.Motor
     // Yalnız cihaz içi kayıt. Haricî dosya içe aktarma API'si değildir.
     internal sealed class YerelDepo : IDisposable
     {
-        const int Surum = 1, Sinir = 32 * 1024 * 1024;
+        const int Surum = 1;
+        internal const int Sinir = 32 * 1024 * 1024;
         static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
         readonly FileStream kilit;
         readonly string kok;

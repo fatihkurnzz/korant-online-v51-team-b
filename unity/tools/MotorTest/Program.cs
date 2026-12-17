@@ -28,6 +28,11 @@ static class Program
         Kok = KokBul();
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var moduller = ModulleriYukle();
+        if(args.Length==0 || Array.IndexOf(args,"--aktar")>=0 || Array.IndexOf(args,"--yerel")>=0)
+        {
+            WebKaydiTest.Sina(Kok,moduller).GetAwaiter().GetResult();
+            if(Array.IndexOf(args,"--aktar")>=0) return 0;
+        }
         if(args.Length==0 || Array.IndexOf(args,"--iksir")>=0 || Array.IndexOf(args,"--yerel")>=0)
         {
             IksirTest.Sina(moduller,File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json")));

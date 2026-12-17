@@ -26,6 +26,14 @@ if [[ "${1:-}" == --android ]]; then
   test -s "$apk"
   unzip -tq "$apk"
   unzip -Z1 "$apk" | grep -Fx 'lib/arm64-v8a/libil2cpp.so'
+  # Android dosya seçicisi JNI ile çağrılır. Java eklentisi pakete gerçekten girmiş olmalı.
+  python3 - "$apk" <<'PYAPK'
+import re, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as apk:
+    if not any(b'Loyun/korant/kayit/KorantDosya;' in apk.read(name)
+               for name in apk.namelist() if re.fullmatch(r'classes[0-9]*[.]dex', name)):
+        raise SystemExit("APK içinde KorantDosya sınıfı bulunamadı.")
+PYAPK
   sha256sum "$apk"
 else
   echo 'Motor ve veri denetimleri tamamlandı. Unity Editor ve Android cihaz testi bu çalıştırmaya dahil değil.'

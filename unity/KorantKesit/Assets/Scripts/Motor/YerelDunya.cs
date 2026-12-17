@@ -51,6 +51,20 @@ namespace Korant.Motor
         public Task<string> Menu(long id,string durum,string key,long now,string ek="{}")
             => Sirala(id, () => motor.Menu(durum,key,now,ek));
 
+        /// <summary>Yalnız boş dünyaya, diğer yazımlarla aynı sırada. Başarı kalıcı yazımdan sonra döner.</summary>
+        public Task<AktarimSonucu> Aktar(long id,WebKaydi aday)
+        {
+            if(aday==null) throw new ArgumentNullException(nameof(aday));
+            return Sirala(id,()=>
+            {
+                if(kayit==aday.Json) return AktarimSonucu.AyniKayit;
+                if(!motor.BosDunya() || YedektenAcildi) return AktarimSonucu.Dolu;
+                motor.DepoYukle(aday.Json);
+                if(motor.DepoJson()!=aday.Json) throw new InvalidDataException("Aktarılan kayıt uyuşmuyor.");
+                return AktarimSonucu.Aktarildi;
+            });
+        }
+
         public Task<YerelSavas> SavasOku(long id, int oyuncu)
             => Sirala(id, () => motor.SavasOku(oyuncu));
 

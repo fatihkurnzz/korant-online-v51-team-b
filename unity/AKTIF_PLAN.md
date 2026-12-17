@@ -125,3 +125,12 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 - `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` iki halk için ilk ve son hamleden sonra yeniden açılışı, her hamlenin kayıtlı olaylarını, sonuç yanıtı alınmadan kapanışı ve aynı sonuç tekrar gönderildiğinde kayıt eşliğini sınar. Ayrı bir kopyada son yazım geçici dosyada bırakılır. Aynı saat ve tohumla toparlanan dünya kesintisiz kayıtla karşılaştırılır.
 - `dotnet run -c Release --project unity/tools/MotorTest -- --rehber` iki halkta öğreticiden sonra menüden normal sefere girer. Onayda görülen enerji bedelini, savaşın yeniden açılmasını, ödülü, eşyaları ve ekipmanı denetler.
 - Bunlar yerel motor kontrolleridir. Unity sahnesinde 667×375 düzeni, oyuncunun kurduğu grup ve Android’de zorla kapanış ile yeniden açılış testi açık.
+
+### I10 · Oyuncunun seçtiği yerel oyun kaydı
+
+İlk açılışta boş dünyada **Kayıt yükle** ile tek bir Korant JSON dosyası seçilir. Android sistem dosya seçicisi yalnız o belgeyi okumak için geçici erişim alır. Editörde aynı işlem JSON dosyası açar. Önizlemede sürüm ve karakter sayısı görünür. **Vazgeç** kayıt yazmaz. **Yükle** dünyayı mevcut kayıt kuyruğu üzerinden yazar. Kaynak dosya korunur. Dolu dünyaların üzerine yazma ve hesap birleştirme kapalıdır.
+
+- Sabit tabanın `dd_local_world_v2` değerindeki `{v,dump}` dışa aktarımı desteklenir. V1 tek oyunculu hesap ve V2 yerel hesap ayrı sınanır. Tarayıcı deposu, oturum veya başka bir sunucu hesabı alınmaz. Dosya UTF-8 ve en çok 32 MiB olmalıdır. Web oyununun JSON.stringify çıktısının dışındaki anahtar tekrarları, sayı veya kodlama değişiklikleri reddedilebilir.
+- Geçici dünyada karakterlerin ve eşya örneklerinin kimlikleri, donanım bağlantıları, hesap, ortak belgeler ve açık savaş hamleleri denetlenir. Karakter kartlarını ortak hesap kuralları oluşturur. Aktarım sırasında oyun zamanı ilerletilmez. İlk girişte mevcut web kurallarının göçleri uygulanır. Eski parti göçünde silinecek yarım savaş varsa aktarım durur.
+- `dotnet run -c Release --project unity/tools/MotorTest -- --aktar` iki ayrı Node örneği üretir. Hesap, öğretici, eski üyelik süresi, iade hakkı, eşya, açık savaş ve çift yükleme iki yeniden açılışta tam dünya karşılaştırmasıyla denetlenir. Yarım yazım ve yazma engeli ayrı geçici dizinde sınanır.
+- Editörde ve Android’de dosya seçme, iptal, yükleme, gerçek depolama doluluğu, uygulamanın arka plana geçmesi ve zorla kapatılması açık. İzinli gerçek kayıt, Fable’ın son biçimi ve hak eşliği ayrıca doğrulanacak. Kaynak dosyaları depoya veya günlüklere ekleme.

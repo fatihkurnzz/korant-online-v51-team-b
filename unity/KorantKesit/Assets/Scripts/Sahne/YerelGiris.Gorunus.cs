@@ -133,6 +133,7 @@ namespace Korant.Sahne
         {
             kimlikAlan.SetActive(!stil);
             stilAlan.SetActive(stil);
+            formGeriYazisi.text=AktarAcik()?"Kayıt yükle":"Geri";
             stilSekmesi.text=stil?"Halk ve sınıf":"Görünüş";
         }
 

@@ -123,7 +123,12 @@ namespace Korant.Sahne
             ad.onValueChanged.AddListener(AdDegisti);
             Tus(form.transform,"Ad öner",.785f,.863f,.19f,.135f,()=>Calistir(AdOner));
             Tus(form.transform,"Oluştur",.745f,.075f,.23f,.15f,()=>Calistir(Yarat));
-            Tus(form.transform,"Geri",.025f,.863f,.19f,.135f,FormGeri);
+            formGeriYazisi=Tus(form.transform,"Geri",.025f,.863f,.19f,.135f,()=>
+            {
+                if(AktarAcik()) Calistir(KayitSec);
+                else FormGeri();
+            }).GetComponentInChildren<Text>(true);
+            AktarKur();
             form.SetActive(false);
             kisi.enabled = false;
             Update();
@@ -155,6 +160,7 @@ namespace Korant.Sahne
             if (!mesgul && !kapandi && !ad.isFocused && (girdi==null || !girdi.isFocused) && Geri())
             {
                 if (oda!=null && oda.activeSelf) { Calistir(OdaCik); return; }
+                if (aktarKutu.activeSelf) { AktarVazgec(); return; }
                 if (form.activeSelf) FormGeri();
                 else if (diyar.activeSelf && !HaritaGeri()) Calistir(Listele);
             }

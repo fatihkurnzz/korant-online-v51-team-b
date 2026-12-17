@@ -65,7 +65,7 @@ namespace Korant.Motor
         const string KopruAnahtari = "__korant_dunya.js";
 
         // Önyükleme modülü. GameError → {ok:false,…} zarfı; başka her hata (kural hatası değil, gerçek kusur) C#'a istisna olarak çıkar.
-        const string KopruKaynagi = ToplulukKaynagi + DiyarKaynagi + MenuKaynagi + @"
+        const string KopruKaynagi = WebKaynagi + ToplulukKaynagi + DiyarKaynagi + MenuKaynagi + @"
 import { dispatch } from './world.js';
 import { charOp, nameIssue, charNameFree } from './account.js';
 import { rollNames } from './ad-zar.js';
@@ -82,6 +82,11 @@ const zarf = o => ({ json: JSON.stringify(o), ok: o.ok, code: o.ok ? null : Stri
   sonuc: o.ok ? JSON.stringify(o.result) : null, durum: o.ok && o.state ? JSON.stringify(o.state) : null });
 const hata = e => { if (e instanceof GameError) return zarf({ ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}) }); throw e; };
 const K = Object.freeze({
+  webDogrula,
+  bosDunya() {
+    const d=store.dump();
+    return d.nextId===1 && !d.players.length && d.docs.every(([,rows])=>!rows.length);
+  },
   async adSorun(ad) {
     const sorun=nameIssue(ad);
     if(sorun) return sorun;
@@ -172,6 +177,7 @@ globalThis.KorantDunya = K;
             return Sonuc(Bekle("hesap", ortam, new JsString(hesap ?? ""), new JsString(tur ?? ""), new JsString(argJson ?? "{}"), Ortam(ortam)));
         }
 
+        internal bool BosDunya() => Cagir("bosDunya").AsBoolean();
         internal string AdSorun(string ad) => Bekle("adSorun",null,new JsString(ad)).AsString();
         internal string AdOner(string halk,string cins,string ad,uint tohum) =>
             Bekle("adOner",null,new JsString(halk),new JsString(cins),new JsString(ad),JsNumber.Create(tohum)).AsString();
