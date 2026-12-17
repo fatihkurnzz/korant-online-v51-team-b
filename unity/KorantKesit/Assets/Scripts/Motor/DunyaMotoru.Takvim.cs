@@ -20,6 +20,8 @@ function yenilemeAni(key,now,p) {
     return son;
   }
   switch(key) {
+    case 'profil': case 'unvan':
+      return markTitles(p.arena?.mark,now).length?seasonEndAt(now):0;
     case 'anvil': return slotStart(slotOf(now)+1);
     case 'arena': {
       const bedelsiz=ucretsizMeydan(p), bitis=p.premium?.until;

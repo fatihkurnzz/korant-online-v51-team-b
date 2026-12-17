@@ -152,7 +152,7 @@ function panel(p,key,now,data) {
       break;
     case 'karakter':
       baslik=p.name+' · Sv. '+p.lvl;
-      row('Güç '+partyPower(p)+' · Deneyim '+p.xp+' / '+xpNeed(p.lvl));
+      row('Güç '+partyPower(p)+' · Deneyim '+p.xp+' / '+xpNeed(p.lvl),'Profil',null,'profil');
       link('Nitelikler','nitelik');link('Yetenekler','skills');link('Eşya Çantası','canta');
       row('Karakter seçimi','Dön',null,'karakterSec');
       break;
@@ -329,7 +329,7 @@ function panel(p,key,now,data) {
   const hud={ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
   const yenile=nobet?.yenile??yenilemeAni(key,now,p);
-  const sayac=key==='anvil'?'Hava':nobet?nobet.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
+  const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':nobet?nobet.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   return JSON.stringify({rows,step,baslik,hud,vs,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
