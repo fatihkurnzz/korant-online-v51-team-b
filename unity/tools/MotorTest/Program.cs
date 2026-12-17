@@ -58,6 +58,7 @@ static class Program
         if (Array.IndexOf(args, "--harita") >= 0) { HaritaTest.Sina(); return 0; }
         if (Array.IndexOf(args, "--rehber") >= 0) { MenuTest.Sina(moduller,true).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--topluluk") >= 0) { ToplulukTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
+        if (Array.IndexOf(args, "--dukkan") >= 0) { DukkanTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--mekan") >= 0) { MekanTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--diyar") >= 0) { DiyarTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--otag") >= 0) { OtagTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
@@ -92,6 +93,7 @@ static class Program
         PazarTest.Sina(moduller);
         IskeleTest.Sina(moduller);
         MekanTest.Sina(moduller);
+        DukkanTest.Sina(moduller);
         DiyarTest.Sina(moduller);
         OtagTest.Sina(moduller).GetAwaiter().GetResult();
         KlanTest.Sina(moduller).GetAwaiter().GetResult();

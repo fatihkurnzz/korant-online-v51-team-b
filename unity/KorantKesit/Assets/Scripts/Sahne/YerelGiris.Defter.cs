@@ -10,6 +10,7 @@ namespace Korant.Sahne
     {
         enum Kaldirma { Yok, Sat, Parcala }
         [Serializable] class KomutAdi { public string type; public int n; }
+        [Serializable] class DukkanSonucu { public int n,price,have,akce,ore,left; }
         [Serializable] class MekanSonucu { public int energy,up,lv,xp,cost,price; public string active; }
         [Serializable] class BasvuruSonucu { public bool gone; }
         [Serializable] class Secenek
@@ -305,6 +306,9 @@ namespace Korant.Sahne
             bool saltOku=!bolum.StartsWith("sezon",StringComparison.Ordinal) && ToplulukSorgusu.Oku(bolum)!=null;
             if(await Getir(bolum,saltOku,sayfa))
                 bildirim.text=bolum switch {
+                    "mine"=>"Maden üretimi güncellendi.",
+                    "merchant" or "iksir"=>"Günlük stok yenilendi.",
+                    string yol when yol.StartsWith("tezgah:",StringComparison.Ordinal)=>"Tezgâh yenilendi. Ürünleri ve fiyatları kontrol et.",
                     "han"=>"İçecek etkisini ve çorba hakkını kontrol et.",
                     "karaborsa"=>"Raf yenilendi. Yeni ürünleri ve fiyatları kontrol et.",
                     string yol when yol=="ahir" || yol.StartsWith("ahir:",StringComparison.Ordinal)=>"Günlük besleme hakkın yenilendi.",
@@ -440,8 +444,27 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
-            if((bolum=="han" || bolum=="karaborsa" || bolum=="ahir" || bolum.StartsWith("ahir:",StringComparison.Ordinal)) &&
+            if((bolum is "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" ||
+                bolum.StartsWith("ahir:",StringComparison.Ordinal) || bolum.StartsWith("tezgah:",StringComparison.Ordinal)) &&
                 DonemBitti(Simdi)) { await DonemYenile(); return; }
+            if(bolum=="tezgah:taki" && s.hedef=="takiIlan")
+            {
+                pazarArama.Kapat();
+                pazarArama.Sec("pazar:tur:jewel");
+                await HedefAc("ilan");
+                return;
+            }
+            if(bolum.StartsWith("tuccarSat:",StringComparison.Ordinal) && s.hedef?.StartsWith("tuccarSat:",StringComparison.Ordinal)==true)
+            {
+                // Seçim, aynı ekranın durumudur. Her dokunuş geri yığınına yeni bir sayfa eklemez.
+                await Getir(s.hedef,true,sayfa);
+                return;
+            }
+            if(bolum.StartsWith("tezgah:",StringComparison.Ordinal) && s.hedef?.StartsWith("tezgah:",StringComparison.Ordinal)==true)
+            {
+                await Getir(s.hedef,true,0);
+                return;
+            }
             if(bolum=="ilan" && s.hedef?.StartsWith("pazar:",StringComparison.Ordinal)==true)
             {
                 if(s.son>0 && Simdi>=s.son) { await DonemYenile(); return; }
@@ -571,7 +594,7 @@ namespace Korant.Sahne
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
             if(tur is "item.equip" or "item.unequip" or "ahir.equip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
-            else if(tur is "item.sell" or "market.sell" or "market.buy" or "karaborsa.buy" or "fish.sell") ses.Oynat("ui.sale");
+            else if(tur is "item.sell" or "market.sell" or "market.buy" or "karaborsa.buy" or "npc.sell" or "fish.sell") ses.Oynat("ui.sale");
             else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
             if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
             if(tur=="fish.cast") { At(r.SonucJson); return; }
@@ -622,6 +645,13 @@ namespace Korant.Sahne
             {
                 DonusuSakla();
                 if(!await Getir("seriSonuc:"+islem.n,true,0,r.SonucJson,an)) gecmis.Pop();
+                return;
+            }
+            if(tur=="npc.sell" && bolum.StartsWith("tuccarSat:",StringComparison.Ordinal))
+            {
+                var satilan=JsonUtility.FromJson<DukkanSonucu>(r.SonucJson);
+                if(await Getir(bolum.Substring(0,bolum.LastIndexOf(':')+1),true,0,kaynakAni:an))
+                    bildirim.text=satilan.n+" eşya satıldı · +"+satilan.akce+" Akçe";
                 return;
             }
             if(tur is "han.drink" or "ahir.unlock" or "ahir.equip" or "ahir.feed" or "karaborsa.buy")
@@ -699,6 +729,18 @@ namespace Korant.Sahne
             else if(tur=="clan.claim") bildirim.text="Oba Avı sandık ödüllerini aldın.";
             else if(tur=="clan.hunt") bildirim.text="Bugünkü av kademesi seçildi.";
             else if(tur=="clan.banner" && arma!=null) armaDurum.text="Kaydedildi · "+arma.Ozet;
+            else if(tur is "npc.buy" or "npc.pot" or "npc.scroll" or "mine.collect")
+            {
+                var alinan=JsonUtility.FromJson<DukkanSonucu>(r.SonucJson);
+                bildirim.text=tur switch {
+                    "mine.collect"=>"+"+alinan.ore+" cevher topladın.",
+                    "npc.pot"=>alinan.n+" iksir aldın · Elinde "+alinan.have+" adet var.",
+                    "npc.scroll"=>"Parşömen kullanıldı · Kalan hak "+alinan.left,
+                    _=>"Satın alındı · "+alinan.price+" Akçe harcandı."
+                };
+            }
+            else if(tur=="mine.upgrade") bildirim.text="Maden seviyesi yükseldi.";
+            else if(tur=="mine.trade") bildirim.text="Takas tamamlandı · "+s.ad;
             else if(tur=="market.sell") bildirim.text="İlan açıldı. Satış bedelini postadan alabilirsin.";
             else if(tur=="market.buy") bildirim.text="Eşya çantana eklendi.";
             else if(tur=="market.cancel") bildirim.text="İlan geri çekildi. Eşya çantana döndü.";

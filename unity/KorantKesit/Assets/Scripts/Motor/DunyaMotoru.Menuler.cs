@@ -183,9 +183,7 @@ function panel(p,key,now,data) {
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0,yuz,kenar)=>rows.push({son,ad,etiket,yuz,kenar,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
-  const al=(ad,price,action,desc='')=>row(ad+'  ·  '+price+' Akçe','Satın al',action,'',ad+'  ·  '+price+' Akçe'+desc);
   const esya=it=>esyaAdi(it.b)+' +'+it.p;
-  const seviye=p.mine.lvl;
   switch(key) {
     case 'hud': break;
     case 'sehirMenu':
@@ -261,40 +259,10 @@ function panel(p,key,now,data) {
       }
       break;
     }
-    case 'merchant': {
-      // Halvor'un görevi sadece sınıf anahtarıyla alınan silahı sayar.
-      for(const x of merchantStock(p).filter(x=>x.cls===clsOf(p))) {
-        const ad=esyaAdi(x.b);
-        if(!npcLeft(p,x.id,x.max)) row(ad,'Tükendi');
-        else if(p.akce<x.price) row(ad+' · '+x.price+' Akçe','Akçe yetersiz');
-        else al(ad,x.price,{type:'npc.buy',id:x.id});
-      }
-      if(step==='merchant' && !t.f.buy) row('Silahını satın al, sonra çantandan kuşan.');
+    case 'merchant': case 'c_silah': case 'iksir': case 'mine': case 'madenTakas':
+      etkinlik=dukkanMenusu(p,key,now,row,link,step);
+      baslik=etkinlik.baslik;
       break;
-    }
-    case 'c_silah': {
-      const shelf=merchantShelves(p,now);
-      for(const x of [...shelf.weapons,...shelf.armors,...shelf.mats]){
-        const ad=x.b?esyaAdi(x.b):x.name;
-        const n=npcLeft(p,x.id,x.max);
-        if(n) al(ad,x.price,{type:'npc.buy',id:x.id}); else row(ad,'Tükendi');
-      }
-      break;
-    }
-    case 'iksir':
-      for(const x of npcPots(p)) al(x.name+' ('+x.have+')',x.price,{type:'npc.pot',k:x.k,n:1});
-      for(const x of npcScrolls(p)) if(x.left && !x.lock) al(x.name,x.price,{type:'npc.scroll',id:x.id},' · '+x.desc); else row(x.name,x.lock?'Sv. '+x.lock:'Tükendi');
-      break;
-    case 'mine': {
-      const stock=CALC.mineStock(p,now);
-      row('Maden Sv. '+seviye+'  ·  '+stock+' cevher','Topla',{type:'mine.collect'});
-      if(seviye<MINE.max) row('Üretim  ·  '+CALC.mineRate(p,now)+'/saat','Yükselt',{type:'mine.upgrade'},'',MINE.upCost(seviye)+' Akçe · Sv. '+(seviye*6)+' gerekli');
-      for(const [k,x] of Object.entries(MINE.trade)){
-        const ad=x.ore+' cevher karşılığı '+x.give.n+' '+(k==='akce'?'Akçe':STONES[x.give.g].name);
-        row(ad,'Takas',{type:'mine.trade',k,n:1},'',ad);
-      }
-      break;
-    }
     case 'wheel':
       if(freeSpinLeft(p)) row('Günlük ücretsiz hak','Çevir',{type:'wheel.spin',k:'free'}); else row('Günlük ücretsiz hakkını kullandın.');
       break;
@@ -382,7 +350,10 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key==='han'||key==='ahir'||key.startsWith('ahir:')||key==='karaborsa') {
+      if(key.startsWith('tezgah:')||key.startsWith('tuccarSat:')) {
+        etkinlik=dukkanMenusu(p,key,now,row,link,step);
+        baslik=etkinlik.baslik;
+      } else if(key==='han'||key==='ahir'||key.startsWith('ahir:')||key==='karaborsa') {
         etkinlik=mekanMenusu(p,key,now,row);
         baslik=etkinlik.baslik;
       } else if(key==='diyarHarita'||key==='diyarDurum'||key==='diyarNufus') {

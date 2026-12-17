@@ -182,12 +182,24 @@ Han içinde etkin içeceğin kalan savaş hakkı ve etkisi görünür. İçecek 
 
 `--mekan` iki halkta geçici karakterler ve sınır durumları için hazırlanmış kayıtlarla çalışır. Etki bitişini, gün değişimini ve raf yenilemesini son milisaniyenin iki yanında sınar. Gerçek cihazdaki dokunuşlar ve oyuncunun özgün kaydıyla devam henüz doğrulanmadı.
 
+### I22 · İksirci, Tüccar ve Maden
+
+Maelis'in Can ve Mana iksirleri tekli, beşli veya onlu alınabilir. Ücret, kapasite, parşömen stoğu ve seviye koşulu ortak kurallardan gelir. Halvor'un öğretici satışı sınıf silahına bağlıdır. Sonrasında Halvor malzeme ve genel satış, Demirhan silah ve kalkan, Korhan zırh, Selin takı ilanları ve takı satışı sunar. Silah ve zırh rafları sınıfa göre süzülür. Takı ilanlarına oyuncu pazarı koşulları uygulanır.
+
+Toplu satışta seçilen örnekler tek tek işaretlenir. Kuşanılanlar dışarıda kalır. Standart seçimi artılı, su verilmiş ve yüksek nadirlikteki örnekleri eklemez. Satış yalnız tek onayla yapılır. Maden, hava etkisini ve sekiz saatlik sınırı gösterir. İlk cevherin saati stok işlevinden bulunur. Sonrasında oyuncu Yenile ile miktarı güncelleyebilir. Toplama bedeli ve takas miktarı işlem anında motor tarafından hesaplanır.
+
+`--dukkan` iki halkı, geçici bakiyeleri, günlük sınırları, satışta örnek korumasını ve kayıt dönüşünü kapsar. Gerçek oyuncu kaydı ve cihaz görünümü açık kalır.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `iksir`, `ikSec`, `ikAdet`, `tcPot`, `ikScroll` | Maelis → Paket veya parşömen → Onay | Dolu stok ve gece yarısı |
+| `npcMerchant`, `npcBuy`, `tuccar`, `npcSilah`, `npcZirh`, `npcTaki`, `tcSub`, `tcCls`, `tcBuy` | Halvor veya Tezgâhlar → Sınıf seçimi ve alış | Kilitli pazar, takı filtresi ve zırh devri |
+| `tcPick`, `tcPickG`, `tcPlain`, `tcSell` | Çantadan sat → Tek tek veya Standart seçimi → Onay | Birden çok sayfa, iptal ve geri tuşu |
+| `mine`, `mineCollect`, `mineUp`, `mineTrade` | Maden → Topla, Yükselt veya Madenci takası | Hava değişimi, üyelik sonu ve arka plandan dönüş |
 | `han`, `hanIc`, `hanOnay`, `hanVazgec` | Han → İçecek veya çorba → Onayla veya Vazgeç | Etki biterken ve gece yarısı açık onay |
 | `ahir`, `ahirSec`, `ahirAc`, `ahirKusan`, `ahirBesle` | Ahır → Yoldaş ayrıntısı → Aç, Kuşan, Çıkar veya Besle | İki halkta geri dönüş, pasif değerler ve destek hamlesi |
 | `karaborsa`, `kbBuy` | Başkent veya Yemin Pazarı → Karaborsa → Raf onayı | Çanta doluyken malzeme, yenilenme anında eski onay |

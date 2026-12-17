@@ -84,7 +84,7 @@ namespace Korant.Arayuz
             int ayir=sayfa.IndexOf(':');
             switch(ayir<0?sayfa:sayfa.Substring(0,ayir))
             {
-                case "kervan": case "merchant": case "c_silah": case "iksir": return "tuccar";
+                case "kervan": case "merchant": case "c_silah": case "tezgah": case "tuccarSat": case "iksir": return "tuccar";
                 case "anvil": return "demirci";
                 case "han": return "han_sahibi";
                 case "gate": case "yol": case "sefer": case "bolge": case "asama": case "zindan": return "muhafiz";
@@ -120,7 +120,7 @@ namespace Korant.Arayuz
             if(!basarili || kisi==null) return;
             string konusan=tur switch
             {
-                "shop.buy" or "npc.buy" or "npc.pot" or "npc.scroll" or "item.sell"=>"tuccar",
+                "shop.buy" or "npc.buy" or "npc.pot" or "npc.scroll" or "npc.sell" or "item.sell"=>"tuccar",
                 "anvil.upgrade"=>"demirci",
                 "han.drink"=>"han_sahibi",
                 "quest.claim" or "weekly.claim" or "quest.bonus"=>"gorev_veren",

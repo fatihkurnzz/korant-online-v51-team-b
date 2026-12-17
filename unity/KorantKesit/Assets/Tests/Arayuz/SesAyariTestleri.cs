@@ -54,6 +54,10 @@ namespace Korant.Arayuz.Testler
         }
 
         [TestCase("merchant","npc.buy","tuccar")]
+        [TestCase("tezgah:zirh:mage","npc.buy","tuccar")]
+        [TestCase("tuccarSat:genel:1,2","npc.sell","tuccar")]
+        [TestCase("iksir","npc.pot","tuccar")]
+        [TestCase("iksir","npc.scroll","tuccar")]
         [TestCase("anvil","anvil.upgrade","demirci")]
         [TestCase("han","han.drink","han_sahibi")]
         [TestCase("yol","battle.start","muhafiz")]

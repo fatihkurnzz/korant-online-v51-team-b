@@ -125,7 +125,7 @@ namespace Korant.Sahne
         {
             if(rota==null) return;
             string ortamAdi=bolumAdi switch {
-                "anvil"=>"amb_ors", "mine"=>"amb_maden", "han"=>"amb_han",
+                "anvil"=>"amb_ors", "mine" or "madenTakas"=>"amb_maden", "han"=>"amb_han",
                 "ahir"=>"amb_ahir", "karaborsa"=>"amb_karaborsa", "balik" or "balikDefteri"=>"amb_balikcilik",
                 string yol when yol.StartsWith("ahir:",System.StringComparison.Ordinal)=>"amb_ahir",
                 "king" or "otag" or "otagSecim" or "hazine" or "ulufe"=>"amb_taht_salonu",
