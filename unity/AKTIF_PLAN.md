@@ -124,6 +124,19 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I27 · Komut kapsamı
+
+`node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
+
+| Web yolu | Unity karşılığı | Açık kontrol |
+|---|---|---|
+| `mode` ile `akin`, ardından `vsStart` | Zindanlar veya Giriş takvimi → Akın → Katıl | Açılış ve kapanışta eski onay, sıralama ve sonuç sesi |
+| `mnBaskin`, `baskin`, `baskinDetail`, `baskinGo` | Zindanlar veya Giriş takvimi → Dünya Baskını → Saldır | Karaduman, katkı dökümü ve ödül postasına dokunma |
+| `liveFind`, ardından `vsStart` | Meydan → Canlı Meydan → Rakip ara → Düello | 15/30 saniye, arka plandan dönüş ve tek hamle |
+| `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Kuyusu | Üç aşamada iki yol seçimi, önizleme ve kısmi sonuç eksik |
+
+Sabit kaynakta Mini Dizi anahtarı `SERIES_ACIK=false`. Geçici V7 karşılaştırmasında bulunmayan beş `series*` adı bu kapalı özelliğe aittir. Seri savaşın `battle.sweep` yolunu ayrı tut. Fable son tesliminde etkin yolları yeniden karşılaştır.
+
 ### Canlı Meydan
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --meydan` iki halkla 13.00 ve 21.00 TSİ eşleşmelerini, 29/30 seviye sınırını, ortak Meydan hakkını, rakip kısıtlarını, ayrı puanları ve ilk hamleden dönüşü sınar. Yerel eşleşme mevcut oyun motorunu kullanır. Yeni bir çevrimiçi hizmet kurulmaz.

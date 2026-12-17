@@ -1,7 +1,8 @@
 // Web ACT komut adlarını çıkarır: oyun-son/js/ui-*.js içindeki `ACT.ad =` atamaları → unity/tools/act_listesi.json.
 // Unity tarafındaki KomutKapsami (Assets/Scripts/Arayuz/Cekirdek/Saf) bu listeyle komut tablosunu karşılaştırır ve kaç web
 // komutunun Unity'de kayıtlı olduğunu raporlar. Yorum satırları ve /* */ blokları sayılmaz; `==`/`===` karşılaştırmaları atlanır.
-// Kullanım: node unity/tools/act_listesi.mjs        (çıktı belirlenimcidir: zaman damgası yok, adlar sıralı)
+// node unity/tools/act_listesi.mjs listeyi üretir. --denetle dosyaya yazmadan karşılaştırır.
+// Statik adlar, birden çok kipe açılan ACT.mode gibi dinamik yolların veya Unity ekranlarının kabulü değildir.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,5 +62,18 @@ const json = {
   adlar: sirali,
   tanimYeri: Object.fromEntries(sirali.map(a => [a, adlar.get(a)])),
 };
-writeFileSync(cikti, JSON.stringify(json, null, 1) + '\n');
-console.log(`act_listesi: ${sirali.length} benzersiz ad, ${atama} atama, ${dosyalar.length} dosya → ${relative(kok, cikti)}`);
+const beklenen = JSON.stringify(json, null, 1) + '\n';
+if (process.argv.includes('--denetle')) {
+  const kayit = readFileSync(cikti, 'utf8').replace(/\r\n/g, '\n');
+  if (kayit !== beklenen) {
+    const eski = new Set(JSON.parse(kayit).adlar);
+    const eklenen = sirali.filter(a => !eski.has(a));
+    const cikan = [...eski].filter(a => !adlar.has(a));
+    throw Error('ACT listesi güncel değil. '+eklenen.length+' yeni ad, '+cikan.length+
+      ' çıkarılmış ad. Tanım yerlerini de inceleyip node unity/tools/act_listesi.mjs çalıştır.');
+  }
+  console.log('ACT · '+sirali.length+' statik ad, '+atama+' atama, '+dosyalar.length+' dosya doğrulandı.');
+} else {
+  writeFileSync(cikti, beklenen);
+  console.log('ACT · '+sirali.length+' statik ad, '+atama+' atama, '+dosyalar.length+' dosya → '+relative(kok,cikti));
+}
