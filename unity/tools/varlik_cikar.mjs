@@ -131,7 +131,7 @@ function jsDegismez(src, i) {
 
 function disaAktarim(dosya, ad) {
   const src = readFileSync(dosya, 'utf8');
-  const m = new RegExp(`export\\s+const\\s+${ad}\\s*=\\s*`).exec(src);
+  const m = new RegExp(`(?:^|\\n)\\s*(?:export\\s+)?const\\s+${ad}\\s*=\\s*`).exec(src);
   if (!m) throw new Error(`${goreli(dosya)}: 'export const ${ad}' bulunamadı`);
   return jsDegismez(src, m.index + m[0].length);
 }
@@ -255,7 +255,7 @@ function binIsleri() {
     try { v = disaAktarim(js(dosya), ad); } catch (e) { hata('gorsel', 'oyun-son/js/' + dosya, ad, e.message); return; }
     const gez = o => {
       if (o && typeof o === 'object' && typeof o.u === 'string' && Array.isArray(o.v)) {
-        paketler.push({ dizin: 'oyun-son/js/' + dosya, bin: urlYol(o.u), kayitlar: o.v.map(r => ({ anahtar: r[0], ofs: r[1], len: r[2], ek: r.length >= 7 ? { kare: r[3], kare_ms: r[4], kare_genislik: r[5], kare_yukseklik: r[6] } : null })) });
+        paketler.push({ dizin: 'oyun-son/js/' + dosya, bin: urlYol(o.u), hash: o.u.startsWith('img/r4/') ? o.h : null, kayitlar: o.v.map(r => ({ anahtar: r[0], ofs: r[1], len: r[2], ek: r.length >= 7 ? { kare: r[3], kare_ms: r[4], kare_genislik: r[5], kare_yukseklik: r[6] } : null })) });
       } else if (o && typeof o === 'object') for (const x of Object.values(o)) gez(x);
     };
     gez(v);
@@ -266,8 +266,23 @@ function binIsleri() {
   uvPaket('p35-v16-dizin.js', 'V16');
   uvPaket('p35-fx-dizin.js', 'FXP');
 
+  // REV04 arayüz, karakterler, savaş ve sahne paketleri.
+  for (const [dosya, ad] of [
+    ['rev04-dizin.js', 'R4'], ['astra-dizin.js', 'ASTRA'],
+    ['ahir-dizin.js', 'AHIR'], ['iskele-dizin.js', 'ISKELE'],
+    ['destan-dizin.js', 'DESTAN_RESIM'], ['sunum-dizin.js', 'SUNUM'],
+    ['rev04.js', 'vahran'], ['rev04.js', 'nb6'], ['rev04.js', 'sonuc'],
+  ]) uvPaket(dosya, ad);
+  try {
+    const kit = disaAktarim(js('kit-dizin.js'), 'KIT');
+    paketler.push({
+      dizin: 'oyun-son/js/kit-dizin.js', bin: urlYol('img/r4/kit.bin'), hash: kit.h,
+      kayitlar: kit.parts.map(([ad, ofs, len, hash]) => ({ anahtar: 'kit:' + ad, ofs, len, hash })),
+    });
+  } catch (e) { hata('gorsel', 'oyun-son/js/kit-dizin.js', 'KIT', e.message); }
+
   // ikili-dizin.js: KD ve GORSEL → { paket: {ad: url}, dizin: {anahtar: [paket, ofs, len]} }
-  for (const ad of ['KD', 'GORSEL']) {
+  for (const ad of ['KD', 'GORSEL', 'P24']) {
     let v;
     try { v = disaAktarim(js('ikili-dizin.js'), ad); } catch (e) { hata('gorsel', 'oyun-son/js/ikili-dizin.js', ad, e.message); continue; }
     const gruplar = new Map();
@@ -277,7 +292,7 @@ function binIsleri() {
       if (!gruplar.has(url)) gruplar.set(url, []);
       gruplar.get(url).push({ anahtar: k, ofs: r[1], len: r[2], ek: null });
     }
-    for (const [url, kayitlar] of gruplar) paketler.push({ dizin: 'oyun-son/js/ikili-dizin.js', bin: urlYol(url), kayitlar });
+    for (const [url, kayitlar] of gruplar) paketler.push({ dizin: 'oyun-son/js/ikili-dizin.js', bin: urlYol(url), hash: ad === 'P24' ? url.split('?v=')[1] : null, kayitlar });
   }
 
   // v51k-kit-dizin.js: KIT {anahtar: [ofs, len]} + ATLAS (atlas bloğunun alt parçaları)
@@ -290,15 +305,32 @@ function binIsleri() {
     });
   } catch (e) { hata('gorsel', 'oyun-son/js/v51k-kit-dizin.js', 'KIT', e.message); }
 
+  // Ardışık girdiler için yalnız son okunan paketi bellekte tut.
+  let sonYol, sonVeri;
+  function oku(p, r) {
+    if (p.bin !== sonYol) {
+      sonVeri = readFileSync(p.bin);
+      sonYol = p.bin;
+    }
+    return sonVeri.subarray(r.ofs, r.ofs + r.len);
+  }
   for (const p of paketler) {
     const binRel = goreli(p.bin);
     if (!existsSync(p.bin)) { hata('gorsel', p.dizin, binRel, '.bin dosyası yok'); continue; }
+    if (p.hash && !sha256(readFileSync(p.bin)).startsWith(p.hash)) {
+      hata('gorsel', p.dizin, binRel, 'Paket SHA256 uyuşmuyor');
+      continue;
+    }
     const klasor = 'gorsel/bin/' + relative(join(OYUN, 'img'), p.bin).replace(/\.bin$/, '').split('\\').join('/');
     if (!kapsanan.has(p.bin)) kapsanan.set(p.bin, []);
     for (const r of p.kayitlar) {
       const anahtar = `${binRel.replace(/^oyun-son\/img\//, '').replace(/\.bin$/, '')}/${r.anahtar}`;
       kapsanan.get(p.bin).push([r.ofs, r.len, anahtar]);
-      isler.push({ tur: 'bin-paket', anahtar, kaynak: `${binRel}@${r.ofs}+${r.len}`, dizin: p.dizin, cikti: ciktiYolu(klasor, r.anahtar, anahtar), ek: r.ek, oku: () => readFileSync(p.bin).subarray(r.ofs, r.ofs + r.len) });
+      if (r.hash && sha256(oku(p, r)) !== r.hash) {
+        hata('gorsel', p.dizin, anahtar, 'Parça SHA256 uyuşmuyor');
+        continue;
+      }
+      isler.push({ tur: 'bin-paket', anahtar, kaynak: `${binRel}@${r.ofs}+${r.len}`, dizin: p.dizin, cikti: ciktiYolu(klasor, r.anahtar, anahtar), ek: r.ek, oku: () => oku(p, r) });
     }
   }
 
