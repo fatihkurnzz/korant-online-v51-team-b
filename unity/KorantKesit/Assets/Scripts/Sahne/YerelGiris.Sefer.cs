@@ -68,7 +68,7 @@ namespace Korant.Sahne
                 return kart;
             }
             var sol=Taraf(0,vsDost,()=>Calistir(()=>SatirSec(1)));
-            var sag=Taraf(.5f,vsDusman,()=>Calistir(()=>HedefAc(sancakAcik?bolum+"Kurallar":"dalgalar:"+bolum.Substring(3))));
+            var sag=Taraf(.5f,vsDusman,()=>Calistir(()=>HedefAc(sancakAcik || bolum=="baskin"?bolum+"Kurallar":"dalgalar:"+bolum.Substring(3))));
             vsKisi=Resim(sol,0,.01f,.36f,.98f);
             vsRakip=Resim(sag,.64f,.01f,.36f,.98f);
             vsSol=Yazi(sol,"",.355f,.06f,.49f,.88f,25,true);
@@ -125,13 +125,14 @@ namespace Korant.Sahne
             DokuAta(vsRakip,Resources.Load<Texture2D>("KorantSefer/"+v.kimlik));
             var h=icerik.hud;
             vsSol.text=sancakAcik?v.ordu+"\nSen · Sv. "+h.seviye+"\nKarakter ›":h.ad+" · Sv. "+h.seviye+"\nGüç "+h.guc+"\nKarakter ›";
-            vsSag.text=sancakAcik?v.rakip+"\nRakip\nKurallar ›":v.rakip+"\n"+v.bilgi+"\n"+v.dalgalar.Length+" dalga ›";
-            vsBilgi.text=sancakAcik?v.hak+" · "+v.ek:v.yildiz+"/3 yıldız · "+v.kalan+" sefer hakkı"+(string.IsNullOrEmpty(v.hak)?"":" · "+v.hak);
+            bool etkinlik=sancakAcik || bolum=="baskin";
+            vsSag.text=bolum=="baskin"?v.rakip+"\nOrtak baskın\nKurallar ›":sancakAcik?v.rakip+"\nRakip\nKurallar ›":v.rakip+"\n"+v.bilgi+"\n"+v.dalgalar.Length+" dalga ›";
+            vsBilgi.text=etkinlik?v.hak+" · "+v.ek:v.yildiz+"/3 yıldız · "+v.kalan+" sefer hakkı"+(string.IsNullOrEmpty(v.hak)?"":" · "+v.hak);
             vsOdul.text=v.odul??"";
-            vsGanimet.enabled=!sancakAcik && v.ganimet.Length>0;
+            vsGanimet.enabled=!etkinlik && v.ganimet.Length>0;
             for(int i=0;i<vsResim.Length;i++)
             {
-                var d=!sancakAcik && i<v.ganimet.Length?v.ganimet[i]:null;
+                var d=!etkinlik && i<v.ganimet.Length?v.ganimet[i]:null;
                 DokuAta(vsResim[i],d==null?null:Resources.Load<Texture2D>(d.ikon));
                 vsAd[i].text=d?.ad??"";
                 vsAd[i].color=d?.derece==2?Altin:d?.derece==1?new Color(.56f,.81f,1):Color.white;

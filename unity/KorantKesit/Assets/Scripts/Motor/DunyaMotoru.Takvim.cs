@@ -114,6 +114,7 @@ function takvim(p,now,secim,row,link) {
     link('28 günlük takvim · '+alinan.length+'/'+CAL28.length+' ödül','takvim:m28');
     link('Oyun süresi sandıkları','sandik');
     link('Akın · Dört saatte bir','akin');
+    link('Dünya Baskını · Cumartesi ve pazar','baskin');
     return 'Giriş takvimi';
   }
   if(secim==='n7') {

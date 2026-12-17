@@ -124,6 +124,12 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### Dünya Baskını
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --baskin` iki halkın aynı geçici kayıtta Karaduman’a saldırmasını, yarıda dönüşü, ortak hasarı, Köz payını, gün ve hafta geçişini, iki ödül postasını ve yinelenen teslimin reddini sınar. Başlangıç havuzu ilk barajın bir puan altındadır. Ekipman ve başlangıç Köz bakiyesi sentetiktir. Savaş, hak, sıralama ve ödül işlemleri ortak oyun kaynaklarından gelir.
+
+Unity ve cihazda Karaduman portresini, kuralları, iki halkın katkılarını, haftalık barajları, Kül Öfkesi açıklamasını ve baskın müziğini denetle. Sonuçtan katkı dökümüne ve baskın ekranına dön. Posta ödüllerini aldıktan sonra çevrimdışı yeniden açılışta bakiyeleri doğrula.
+
 ### Akın
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --akin` iki halkta 11/12 seviye sınırını, altı açılış ve kapanışı, TSİ gün devrini, UTC sıralama dönemini, keşif ve nöbet kilitlerini sınar. Dört geçici yerel dünyada son hak kullanılır. Savaş ortasında kayıt kapatılıp açılır. Puan, ödül, sıralama ve kayıt Node kaynağıyla karşılaştırılır.

@@ -28,6 +28,8 @@ namespace Korant.Sahne
             int pid=oyuncu;
             bool bitti=false;
             bool halkSavasi=kayit.Kip=="anit" || kayit.Kip=="banner";
+            bool baskin=kayit.Kip=="baskin";
+            string baskinSonucu=null;
             bool ortak=kayit.Oda!=null;
             string hata=null;
             try
@@ -50,7 +52,7 @@ namespace Korant.Sahne
                 SavasSonucu sonuc=null;
                 ses.SavasaGec();
                 ses.Ortam(null);
-                ses.Muzik(halkSavasi?"m10_sancak_anit":"m05_pve_farm");
+                ses.Muzik(baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;
                 yon.YerelSonuc=s=>sonuc=s;
@@ -79,16 +81,18 @@ namespace Korant.Sahne
                         if(kapandi || !dunya.Guncel(id) || !hud) return;
                         var ganimet=JsonUtility.FromJson<Ganimet>(metin);
                         string kazanan=string.IsNullOrEmpty(ganimet.kazanan)?sonuc.Kazanan:ganimet.kazanan;
+                        if(baskin) baskinSonucu=r.SonucJson;
                         var bilgi=new SonucBilgisi {
+                            Baslik=baskin?"BASKIN BİTTİ":null,
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
-                            YalnizDonus=true, Zafer=kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
+                            YalnizDonus=true, Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=odul.first?"İlk geçiş ödülü dahil":null,
-                            Deneyim="+"+odul.xp+" XP", SehirAdi="Geri dön",
+                            Deneyim="+"+odul.xp+" XP", SehirAdi=baskin?"Katkı dökümü":"Geri dön",
                             AltYazi=!string.IsNullOrEmpty(ganimet.ayrinti)?ganimet.ayrinti:gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu"
                         };
                         bilgi.Esyalar.AddRange(ganimet.satirlar ?? Array.Empty<string>());
                         hud.SonucSaglayici=_=>bilgi;
-                        ses.Oynat(SavasSesi.Sonuc(kazanan));
+                        if(!baskin) ses.Oynat(SavasSesi.Sonuc(kazanan));
                         hud.Bitti(sonuc);
                         bitti=true;
                     }
@@ -117,8 +121,16 @@ namespace Korant.Sahne
             }
             if (kapandi || !dunya.Guncel(id)) return;
             await Gir(pid.ToString(),ortak || (kayit.Kip=="nobet" && bitti));
-            if(!kapandi && bitti && (halkSavasi || kayit.Kip=="akin") && oyuncu==pid && !defter.activeSelf && harita.activeSelf)
-                await Getir(kayit.Kip,true);
+            if(!kapandi && bitti && oyuncu==pid && !defter.activeSelf && harita.activeSelf)
+            {
+                if(baskin)
+                {
+                    gecmis.Clear();
+                    gecmis.Push(("baskin",0));
+                    await Getir("baskinSonuc",true,0,baskinSonucu);
+                }
+                else if(halkSavasi || kayit.Kip=="akin") await Getir(kayit.Kip,true);
+            }
             if(!kapandi && oyuncu==pid && hata!=null)
                 (defter.activeSelf?bildirim:durum).text=hata;
         }

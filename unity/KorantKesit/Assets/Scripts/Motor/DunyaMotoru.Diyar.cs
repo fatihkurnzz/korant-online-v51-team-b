@@ -102,6 +102,7 @@ function diyar(p,key,now,row,link,al,data) {
       link('Şaman Yashka · Kristal Nöbeti','nobet');
       link('Şaman Yashka · '+ANIT.name,'anit');
       link('Akın · Dalga yarışı','akin');
+      link('Dünya Baskını · Hafta sonu','baskin');
       return 'Zindanlar';
     case 'yashka':
       link(NOBET.name+' · Kül Kristali’ni koru','nobet');

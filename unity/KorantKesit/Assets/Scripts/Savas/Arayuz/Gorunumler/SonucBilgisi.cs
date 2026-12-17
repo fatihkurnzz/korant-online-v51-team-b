@@ -13,7 +13,7 @@ namespace Korant.Savas.Arayuz
         public bool Zafer, Berabere;
         public bool YalnizDonus;
         public int Yildiz = -1;
-        public string AltYazi, AkceNot, Deneyim, Ek;
+        public string Baslik, AltYazi, AkceNot, Deneyim, Ek;
         /// <summary>Son düğme (web: halk başkenti adı, "Elentha Ak Kuleleri"); null → prefab metni.</summary>
         public string SehirAdi;
         public long Akce = -1;

@@ -158,6 +158,11 @@ function panel(p,key,now,data) {
       return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true,
         ayrinti:data.pointResults?.map((x,i)=>(i+1)+'. '+ad[x]).join(' · ')||'Sancak Savaşı'});
     }
+    if(data.mode==='baskin' && data.raid) {
+      const r=data.raid;
+      return JSON.stringify({satirlar:odulSatirlari(data),puan:'Katkın '+r.d+' hasar',berabere:false,
+        ayrinti:r.total==null?'Dünya Baskını':'Baraj '+r.tier+'/'+BASKIN.bars.length+' · Havuz %'+Math.floor(100*r.total/Math.max(1,r.target))});
+    }
     if(data.mode==='akin') {
       // Akın puanla sonuçlanır. Son yaratığın kazanması etkinlikte yenilgi anlamına gelmez.
       return JSON.stringify({satirlar:odulSatirlari(data),puan:'Akın · '+data.score+' puan',berabere:false,
@@ -372,6 +377,14 @@ function panel(p,key,now,data) {
       if(key==='nobet') {
         etkinlik=kristalNobeti(p,now,data,row);
         baslik=etkinlik.baslik;
+      } else if(key==='baskin'||key==='baskinSira'||key==='baskinOdul') {
+        etkinlik=baskinPanosu(p,key,now,data,row,link);
+        baslik=etkinlik.baslik;
+        vs=etkinlik.vs;
+      } else if(key==='baskinKurallar') {
+        baslik=baskinKurallari(p,row);
+      } else if(key==='baskinSonuc') {
+        baslik=baskinDokumu(data,row);
       } else if(key==='akin'||key==='akinSira') {
         etkinlik=akinPanosu(p,key,now,data,row,link);
         baslik=etkinlik.baslik;

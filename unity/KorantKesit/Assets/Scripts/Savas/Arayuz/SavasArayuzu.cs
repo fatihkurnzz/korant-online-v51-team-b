@@ -474,7 +474,7 @@ namespace Korant.Savas.Arayuz
                 Zafer = sonuc.OyuncuKazandi, Berabere = sonuc.Kazanan == "D"
             };
             string durum = _bekleyenSonuc.Berabere ? "beraberlik" : _bekleyenSonuc.Zafer ? "zafer" : "yenilgi";
-            if (_bitisKarti != null)
+            if (_bitisKarti != null && string.IsNullOrEmpty(_bekleyenSonuc.Baslik))
             {
                 _bitisKarti.Ac(durum, _ayarlar.jeton.zaman.bitisSn);
                 OrnekMetinleri(_bitisKarti);
