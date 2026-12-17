@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../.."
 node unity/tools/js_esitle.mjs --denetle
 node unity/tools/karakter_kimlikleri.mjs --denetle
 node unity/tools/EfektTest/efekt_eslemesi.mjs --denetle
+node unity/tools/varlik_cikar.mjs --paket-sina
 node unity/tools/varlik_cikar.mjs --kuru | awk '/^Görsel:|^Ses:|^Dokuz dilim:|^=== Özet/{goster=1} goster && !/\[kuru\]/{print}'
 node unity/tools/karakter_sahnesi.mjs
 node unity/tools/karakter_sahnesi.mjs --denetle

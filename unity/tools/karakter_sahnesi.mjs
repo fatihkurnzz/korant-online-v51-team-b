@@ -5,6 +5,7 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {paketDogrula} from './paket_dogrula.mjs';
 import {allBases,starterBases} from '../../oyun-son/shared/items.js';
 const kok = fileURLToPath(new URL('../../', import.meta.url));
 const oyun = resolve(kok, 'oyun-son');
@@ -27,11 +28,11 @@ for (const p of paketler) {
   const yol = p.u.split('?')[0];
   if (!/^img\/r4\/[a-z0-9_-]+\.bin$/.test(yol)) throw Error(yol);
   const veri = oku(yol);
-  if (hash(veri)!==p.h) throw Error(yol+' SHA256');
-  for (const [k,a,n,h] of p.v) {
+  paketDogrula(yol,veri,p.h,p.v.map(([anahtar,ofs,len,hash])=>({anahtar,ofs,len,hash})));
+  for (const [k,a,n] of p.v) {
     if (p !== paketler[0] && astraAnahtarlari.has(k)) continue; // rev04.js ile aynı öncelik
     const b = veri.subarray(a,a+n);
-    if (b.length!==n || (h && h!==hash(b)) || dosyalar.has(k)) throw Error(k);
+    if (dosyalar.has(k)) throw Error(k);
     dosyalar.set(k,b);
   }
 }

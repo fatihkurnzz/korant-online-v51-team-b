@@ -14,6 +14,8 @@ import { join, dirname, relative, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { paketDogrula } from './paket_dogrula.mjs';
+import { strict as assert } from 'node:assert';
 import { cpus } from 'node:os';
 
 const ARAC_DIZINI = dirname(fileURLToPath(import.meta.url));
@@ -29,13 +31,14 @@ const SES_HZ = 44100;
 
 // ---------- bayraklar ----------
 const argv = process.argv.slice(2);
-const bilinen = new Set(['--kuru', '--yardim', '-h']);
+const bilinen = new Set(['--kuru', '--paket-sina', '--yardim', '-h']);
 for (const a of argv) if (!bilinen.has(a) && !a.startsWith('--yalniz=')) { console.error('Bilinmeyen bayrak: ' + a); process.exit(64); }
 if (argv.includes('--yardim') || argv.includes('-h')) {
-  console.log('Kullanım: node unity/tools/varlik_cikar.mjs [--yalniz=gorsel|ses|dilim] [--kuru]');
+  console.log('Kullanım: node unity/tools/varlik_cikar.mjs [--yalniz=gorsel|ses|dilim] [--kuru] [--paket-sina]');
   process.exit(0);
 }
-const KURU = argv.includes('--kuru');
+const PAKET_SINA = argv.includes('--paket-sina');
+const KURU = PAKET_SINA || argv.includes('--kuru');
 const yalnizArg = argv.find(a => a.startsWith('--yalniz='));
 const YALNIZ = yalnizArg ? yalnizArg.slice(9) : null;
 if (YALNIZ && !['gorsel', 'ses', 'dilim'].includes(YALNIZ)) { console.error('--yalniz= gorsel | ses | dilim olmalı'); process.exit(64); }
@@ -314,24 +317,53 @@ function binIsleri() {
     }
     return sonVeri.subarray(r.ofs, r.ofs + r.len);
   }
+  let sinanan=0, parca=0;
   for (const p of paketler) {
     const binRel = goreli(p.bin);
     if (!existsSync(p.bin)) { hata('gorsel', p.dizin, binRel, '.bin dosyası yok'); continue; }
-    if (p.hash && !sha256(readFileSync(p.bin)).startsWith(p.hash)) {
-      hata('gorsel', p.dizin, binRel, 'Paket SHA256 uyuşmuyor');
-      continue;
+    const ozetli = binRel.startsWith('oyun-son/img/r4/') || binRel.startsWith('oyun-son/img/ik/p24-');
+    if (ozetli || p.hash) {
+      const veri=readFileSync(p.bin);
+      try { paketDogrula(binRel,veri,p.hash,p.kayitlar); }
+      catch (e) { hata('gorsel',p.dizin,binRel,e.message); continue; }
+      if (PAKET_SINA) {
+        // Yalnız bellek kopyasını değiştir. Hata ilgili paketi ve bozuk anahtarı göstermeli.
+        const bozuk=Buffer.from(veri);
+        bozuk[bozuk.length-1]^=1;
+        assert.throws(()=>paketDogrula(binRel,bozuk,p.hash,p.kayitlar),
+          e=>e.message.includes(binRel+' paket SHA256'));
+        const [ilk,...kalan]=p.kayitlar;
+        for (const fark of [{ofs:-1},{ofs:ilk.ofs+1},{len:0},{len:veri.length+1},{len:1.5},{hash:'0'.repeat(64)}]) {
+          assert.throws(()=>paketDogrula(binRel,veri,p.hash,[{...ilk,...fark},...kalan]),
+            e=>e.message.includes(binRel+' / '+ilk.anahtar+' '));
+        }
+        sinanan++;
+        parca+=p.kayitlar.length;
+      }
     }
     const klasor = 'gorsel/bin/' + relative(join(OYUN, 'img'), p.bin).replace(/\.bin$/, '').split('\\').join('/');
+    const boy=statSync(p.bin).size;
     if (!kapsanan.has(p.bin)) kapsanan.set(p.bin, []);
     for (const r of p.kayitlar) {
       const anahtar = `${binRel.replace(/^oyun-son\/img\//, '').replace(/\.bin$/, '')}/${r.anahtar}`;
       kapsanan.get(p.bin).push([r.ofs, r.len, anahtar]);
-      if (r.hash && sha256(oku(p, r)) !== r.hash) {
+      if (!Number.isSafeInteger(r.ofs) || !Number.isSafeInteger(r.len) || r.ofs<0 || r.len<=0 ||
+          r.len>boy-r.ofs) {
+        hata('gorsel', p.dizin, anahtar, 'Geçersiz ofset veya uzunluk');
+        continue;
+      }
+      if (!ozetli && r.hash && sha256(oku(p, r)) !== r.hash) {
         hata('gorsel', p.dizin, anahtar, 'Parça SHA256 uyuşmuyor');
         continue;
       }
       isler.push({ tur: 'bin-paket', anahtar, kaynak: `${binRel}@${r.ofs}+${r.len}`, dizin: p.dizin, cikti: ciktiYolu(klasor, r.anahtar, anahtar), ek: r.ek, oku: () => oku(p, r) });
     }
+  }
+
+  if (PAKET_SINA && !hatalar.length) {
+    assert.equal(sinanan,26,'T05 paket kapsamı');
+    assert.equal(parca,1852,'T05 parça kapsamı');
+    console.log('T05 · '+sinanan+' paket, '+parca+' parça ve '+(sinanan*7)+' bozuk girdi doğrulandı');
   }
 
   // Kapsam denetimi: her .bin bir dizince tanınmalı; bloklar dosyayı boşluksuz/örtüşmesiz doldurmalı.
@@ -642,6 +674,11 @@ async function dilimleriIsle(gorselKayitlari) {
 
 // ---------- ana akış ----------
 const t0 = Date.now();
+if (PAKET_SINA) {
+  binIsleri();
+  for (const h of hatalar) console.error(h.kaynak,h.anahtar,h.neden);
+  process.exit(hatalar.length ? 2 : 0);
+}
 if (!existsSync(FFMPEG)) { console.error('ffmpeg bulunamadı: ' + FFMPEG); process.exit(1); }
 if (!KURU) mkdirSync(CIKTI, { recursive: true });
 

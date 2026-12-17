@@ -7,6 +7,7 @@ Web oyununun (`oyun-son/`) görsel ve seslerini Unity'nin içe aktarabileceği d
 Depo kökünden (Node 22, `/usr/bin/ffmpeg` gerekir; npm paketi gerekmez):
 
 ```
+node unity/tools/varlik_cikar.mjs --paket-sina    # T05, yalnız bellekte
 node unity/tools/varlik_cikar.mjs                  # hepsi (~1 dk)
 node unity/tools/varlik_cikar.mjs --yalniz=gorsel  # yalnız görseller (ses | dilim)
 node unity/tools/varlik_cikar.mjs --kuru           # hiçbir şey yazmadan ne yapılacağını listeler
@@ -56,3 +57,10 @@ node unity/tools/varlik_cikar.mjs --kuru           # hiçbir şey yazmadan ne ya
 - **JS adlandırma:** JS dosyalarındaki adlar anahtar yolundan tahmin edilir. Küçültülmüş paketlerdeki (`pk-oyun-*.js`, `portraits.js`) 3 küçük görselin (tarayıcı WebP testi ve 1×1 GIF) anahtarı yoktur; bunlar sıra numarasıyla adlandırılır. `pk-oyun-*.js` içindeki birkaç görsel başka dosyalardaki görsellerin kopyasıdır.
 - **Eski dosyalar:** Araç `unity/cikti/` klasörünü temizlemez. Silinen ya da adı değişen varlıkların eski dosyaları orada kalır. Temiz bir çıktı için klasörü silip aracı yeniden çalıştırın.
 - **Rehberle sayı farkı:** Rehberdeki "39 .bin, ~2.857 base64 görsel" sayıları bugünkü depoyla tutmuyor. Bugün 35 `.bin` ve `b2d` dışında 41 JS dosyasında 1.918 görsel var. 2.857'ye yakın olan toplam, `b2d-*.js` dosyalarındaki 963 görsel de sayıldığında çıkıyor.
+
+
+## T05 paket bütünlüğü
+
+`--paket-sina` kaynak dizinlerden 24 R4 ve iki P24 paketinin 1.852 kaydını okur. R4 tam SHA-256, P24 kaynak URL’de verilen 10 haneli SHA-256 önekiyle denetlenir. Kit parçaları ayrıca kendi SHA-256 değerlerini taşır. Bu değerler bozulmayı saptar, kaynak sahipliğini doğrulamaz.
+
+Her paketin kopyasında bir bayt değiştirilir. İlk parçanın negatif ve kaymış konumu, sıfır, taşan ve kesirli boyutu ile yanlış özeti ayrı ayrı sınanır. Hata paketi ve ilgiliyse anahtarı belirtmelidir. Bu işlem oyun dosyalarına yazmaz. Fable sürümünde paket veya kayıt sayısı değişirse önce yeni kaynakla kapsamı karşılaştır.
