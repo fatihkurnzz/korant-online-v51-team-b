@@ -19,12 +19,55 @@ namespace Korant.Sahne
         public Texture2D[] sehirParcalari;
         public Texture2D diyarSimgeleri;
         readonly RawImage[] seritler=new RawImage[6];
-        readonly RawImage[] ikonlar=new RawImage[9];
+        readonly RawImage[] ikonlar=new RawImage[12];
         readonly Text[] paralar=new Text[3];
         Text kentAdi,kentOyuncu,kentGuc;
         RawImage portre;
         RectTransform deneyim;
         SehirBilgisi bilgiKutusu;
+
+        void Simge(Transform p,int i,float x,float y,float w,float h)
+        {
+            var kutu=Alan(p,"Simge",x,y,w,h);
+            var r=Alan(kutu,"Arma",0,0,1,1);
+            var im=ikonlar[i]=r.gameObject.AddComponent<RawImage>();
+            im.texture=diyarSimgeleri;
+            im.raycastTarget=false;
+            var fit=r.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio=i<6?104f/82:1;
+        }
+        GameObject sehirMenusu;
+        readonly int[] sehirSatirlari=new int[SehirMenusu.Adet];
+        readonly Text[] sehirEtiketleri=new Text[SehirMenusu.Adet];
+
+        void SehirMenusuKur(Transform p)
+        {
+            sehirMenusu=Alan(p,"Şehir menüsü",0,0,1,1).gameObject;
+            for(int i=0;i<SehirMenusu.Adet;i++)
+            {
+                int n=i;
+                var a=SehirMenusu.Tus(i);
+                var tus=Tus(sehirMenusu.transform,"Şehir yolu "+i,a.x,a.y,a.w,a.h,
+                    ()=>Calistir(()=>SatirSec(sehirSatirlari[n])));
+                var etiket=sehirEtiketleri[i]=tus.GetComponentInChildren<Text>();
+                if(i>=3) continue;
+                Simge(tus.transform,9+i,.055f,.18f,.16f,.64f);
+                etiket.rectTransform.anchorMin=new Vector2(.24f,.06f);
+                etiket.rectTransform.anchorMax=new Vector2(.95f,.94f);
+                etiket.alignment=TextAnchor.MiddleLeft;
+            }
+            sehirMenusu.SetActive(false);
+        }
+
+        bool SehirMenusuDoldur()
+        {
+            if(!SehirMenusu.Sirala(icerik.rows.Length,i=>icerik.rows[i].hedef,sehirSatirlari)) return false;
+            for(int i=0;i<sehirSatirlari.Length;i++)
+                sehirEtiketleri[i].text=icerik.rows[sehirSatirlari[i]].ad;
+            sehirMenusu.SetActive(true);
+            return true;
+        }
 
         void SehirKur(Transform kok)
         {
@@ -48,18 +91,6 @@ namespace Korant.Sahne
                 Bas(r.gameObject,tik);
                 return r;
             }
-            void Simge(Transform p,int i,float x,float y,float w,float h)
-            {
-                var kutu=Alan(p,"Simge",x,y,w,h);
-                var r=Alan(kutu,"Arma",0,0,1,1);
-                var im=ikonlar[i]=r.gameObject.AddComponent<RawImage>();
-                im.texture=diyarSimgeleri;
-                im.raycastTarget=false;
-                var fit=r.gameObject.AddComponent<AspectRatioFitter>();
-                fit.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
-                fit.aspectRatio=i<6?104f/82:1;
-            }
-
             var profil=seritler[0].transform;
             Bas(profil.gameObject,()=>Ac("karakter"));
             var yuva=Alan(profil,"Portre",.045f,.20f,.26f,.69f);
@@ -142,9 +173,8 @@ namespace Korant.Sahne
             savasYolu.GetComponent<SehirSavasTusu>().Gorseller(sehirParcalari,halk);
             for(int i=0;i<ikonlar.Length;i++)
             {
-                int x=(i%6)*104, y=(3-2*halk-(i<6?0:1))*82;
-                ikonlar[i].uvRect=i<6?new Rect(x/624f,y/328f,104f/624,82f/328):
-                    new Rect((x+32)/624f,(y+21)/328f,40f/624,40f/328);
+                var kesim=SehirMenusu.Kesim(halk,i);
+                ikonlar[i].uvRect=new Rect(kesim.x/624f,kesim.y/328f,kesim.w/624f,kesim.h/328f);
             }
             portre.texture=onizleme;
             const float kare=216f, w=KahramanResmi.En, h=KahramanResmi.Boy;

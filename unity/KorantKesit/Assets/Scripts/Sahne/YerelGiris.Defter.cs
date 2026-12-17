@@ -94,6 +94,7 @@ namespace Korant.Sahne
             zemin=p.gameObject.AddComponent<RawImage>();
             zemin.texture=panel;
             KabukKur(p);
+            SehirMenusuKur(p);
             CantaKur(p);
             AyrintiKur(p);
             KarsilasmaKur(p);
@@ -245,6 +246,7 @@ namespace Korant.Sahne
             dis.sprite=kabuk[halk];
             kemer.sprite=kabuk[halk+2];
             yollar.SetActive(false);
+            sehirMenusu.SetActive(false);
             bekleyen.Vazgec();
             EsyaOnayKapat();
             onay.SetActive(false);
@@ -262,7 +264,8 @@ namespace Korant.Sahne
             if(!string.IsNullOrEmpty(icerik.baslik)) bas=icerik.baslik;
             bool esyalar=bolum=="canta" || bolum=="anvil";
             if(!esyalar) CantaBosalt();
-            int son=esyalar?Canta.SonSayfa(icerik.rows.Length):Math.Max(0,(icerik.rows.Length-1)/satirTus.Length);
+            bool kent=bolum=="sehirMenu" && SehirMenusuDoldur();
+            int son=kent?0:esyalar?Canta.SonSayfa(icerik.rows.Length):Math.Max(0,(icerik.rows.Length-1)/satirTus.Length);
             sayfa=Mathf.Clamp(sayfa,0,son);
             konu.text=bas+(son>0?"   "+(sayfa+1)+" / "+(son+1):"");
             if(icerik.yenile>0)
@@ -301,11 +304,11 @@ namespace Korant.Sahne
             }
             geriTus.SetActive(sayfa>0);
             sonrakiTus.SetActive(sayfa<son);
-            if(esyalar)
+            if(esyalar || kent)
             {
                 foreach(var t in satirMetin) t.text="";
                 foreach(var b in satirTus) b.SetActive(false);
-                CantaDoldur();
+                if(esyalar) CantaDoldur();
                 return;
             }
             for(int i=0;i<satirTus.Length;i++)

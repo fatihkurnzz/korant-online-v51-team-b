@@ -84,7 +84,7 @@ Editörde ikinci kurulumda da dört sprite bağlandığını kontrol et. İki ha
 
 ## T37 iki başkent
 
-`karakter_sahnesi.mjs` Elentha ve Kragmir için karakter kartı, şehir başlığı, kaynak grubu, sohbet çerçevesi, alt kısayollar ve savaş düğmesini KIT paketinden çıkarır. Savaş düğmesinin üzerine gelme ve basma görselleri de aynı pakettedir. Kaynak ve alt kısayol simgeleri `diyar-simgeleri.webp` içindeki 104 × 82 hücrelerden okunur. İki halkın toplam 24 hücresinden 18'i kullanılır. Posta, başarımlar ve ayarlar için ayrılan altı simge henüz doğrudan kaynak çubuğuna bağlı değildir.
+`karakter_sahnesi.mjs` Elentha ve Kragmir için karakter kartı, şehir başlığı, kaynak grubu, sohbet çerçevesi, alt kısayollar ve savaş düğmesini KIT paketinden çıkarır. Savaş düğmesinin üzerine gelme ve basma görselleri de aynı pakettedir. Kaynak ve alt kısayol simgeleri `diyar-simgeleri.webp` içindeki 104 × 82 hücrelerden okunur. İki halkın 24 hücresi kullanılır. Şehir başlığına dokununca açılan tek sayfalık menüde zarf Posta, kupa Başarımlar ve unvanlar, dişli Ses ayarları düğmesini gösterir. Aynı sayfadan Yetenekler, Topluluk ve Karakter seçimine geçilir. Düğmeler hedef koduna göre eşleştirilir. Eksik, yeni veya yinelenen bir hedef geldiğinde standart sayfalı liste açılır.
 
 - `dotnet run -c Release --project unity/tools/MotorTest -- --harita` 12 güvenli ekran ölçüsünde iki halk, öğretici durumları, üç konum, sürükleme ve çentik payını sınar. 500 × 300 ve üzerindeki deneme alanlarında levha ve düğmelerde 44 piksel alt sınırı aranır.
 - `--rehber` iki yeni karakterle kayıt değerlerini ve şehir menülerini sınar. Kervan denemesi yalnızca geçici yerel kayıttaki oyun içi Yakutu kullanır. Gerçek para ve sunucu bağlantısı yoktur.

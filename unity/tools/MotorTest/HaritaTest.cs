@@ -7,8 +7,40 @@ static class HaritaTest
     {
         if(!ok) throw new Exception("Harita erişimi veya levha yerleşimi hatalı");
     }
+    static void SehirKisayollari()
+    {
+        for(int halk=0;halk<2;halk++)
+        for(int i=0;i<12;i++)
+        {
+            var k=SehirMenusu.Kesim(halk,i);
+            int ust=328-k.y-k.h;
+            Kontrol(k.x*2+k.w==104+208*(i%6) && ust*2+k.h==82+328*halk+(i<6?0:164));
+            Kontrol(i<6 ? k.w==104 && k.h==82 : k.w==40 && k.h==40);
+        }
+        for(int i=0;i<6;i++)
+        {
+            var a=SehirMenusu.Tus(i);
+            Kontrol(a.x>=.035f && a.y>=.223f && a.x+a.w<=.965f && a.y+a.h<=.83f);
+            Kontrol(a.w*500*.70f>=44 && a.h*300*.85f>=44);
+            for(int j=0;j<i;j++)
+            {
+                var b=SehirMenusu.Tus(j);
+                Kontrol(a.x+a.w<=b.x || b.x+b.w<=a.x || a.y+a.h<=b.y || b.y+b.h<=a.y);
+            }
+        }
+        var hedef=new[]{"karakterSec","sosyal","skills","sesAyarlari","unvan","posta"};
+        int[] satir=new int[6];
+        Kontrol(SehirMenusu.Sirala(6,i=>hedef[i],satir));
+        for(int i=0;i<6;i++) Kontrol(satir[i]==5-i);
+        Kontrol(!SehirMenusu.Sirala(5,i=>hedef[i],satir) && !SehirMenusu.Sirala(7,i=>hedef[i],satir));
+        Kontrol(!SehirMenusu.Sirala(6,i=>i==5?"yeni":hedef[i],satir));
+        Kontrol(!SehirMenusu.Sirala(6,i=>i==5?"unvan":hedef[i],satir));
+        Console.WriteLine("T37 · 24 atlas hücresi, 6 şehir düğmesi, 44 px, sıralama ve listeye dönüş GEÇTİ");
+    }
+
     public static void Sina()
     {
+        SehirKisayollari();
         int say=0;
         foreach(bool k in new[]{false,true})
         foreach(int adim in new[]{-1,6,7,8,9,10})

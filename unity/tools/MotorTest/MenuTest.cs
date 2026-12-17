@@ -210,8 +210,15 @@ static class MenuTest
                 Bekle(sayfa.GetProperty("rows").GetArrayLength()>0 && sayfa.GetProperty("baslik").GetString()!="",k);
             }
             var sehir=(await Menu("sehirMenu")).GetProperty("rows").EnumerateArray().ToArray();
-            Bekle(sehir.Any(x=>x.GetProperty("hedef").GetString()=="sesAyarlari") &&
-                sehir.Any(x=>x.GetProperty("hedef").GetString()=="karakterSec"),"Şehir ses ayarları ve dönüş");
+            var siralar=new int[SehirMenusu.Adet];
+            Bekle(SehirMenusu.Sirala(sehir.Length,i=>sehir[i].GetProperty("hedef").GetString(),siralar),"Şehir menüsü");
+            var kentHedefleri=new[]{"posta","unvan","sesAyarlari","skills","sosyal","karakterSec"};
+            for(int i=0;i<kentHedefleri.Length;i++)
+            {
+                var secim=sehir[siralar[i]];
+                Bekle(secim.GetProperty("hedef").GetString()==kentHedefleri[i] &&
+                    !string.IsNullOrWhiteSpace(secim.GetProperty("ad").GetString()),"Şehir düğmesi "+kentHedefleri[i]);
+            }
             var erzak=(await Menu("kervan")).GetProperty("rows")[0];
             string komut=erzak.GetProperty("komut").GetString();
             Bekle(komut.Contains("shop.buy") && erzak.GetProperty("uyari").GetString().Contains("Yakut"),"Kervan onayı");
