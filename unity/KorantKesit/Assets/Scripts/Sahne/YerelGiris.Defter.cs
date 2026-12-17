@@ -10,6 +10,7 @@ namespace Korant.Sahne
     {
         enum Kaldirma { Yok, Sat, Parcala }
         [Serializable] class KomutAdi { public string type; public int n; }
+        [Serializable] class MekanSonucu { public int energy,up,lv,xp,cost,price; public string active; }
         [Serializable] class BasvuruSonucu { public bool gone; }
         [Serializable] class Secenek
         {
@@ -280,8 +281,8 @@ namespace Korant.Sahne
             return true;
         }
         long IlanSonu => bolum=="ilan" && pazarArama.Veri.ayrinti && icerik?.rows?.Length>0 ? icerik.rows[0].son : 0;
-        bool DonemBitti(long an) => (atis==null && icerik!=null && icerik.yenile>0 && an>=icerik.yenile) ||
-            (IlanSonu>0 && an>=IlanSonu);
+        bool DonemBitti(long an) => (atis==null && DonemSaati.Doldu(icerik?.yenile??0,an)) ||
+            DonemSaati.Doldu(IlanSonu,an);
 
         void DonemSayaci(long an)
         {
@@ -304,6 +305,9 @@ namespace Korant.Sahne
             bool saltOku=!bolum.StartsWith("sezon",StringComparison.Ordinal) && ToplulukSorgusu.Oku(bolum)!=null;
             if(await Getir(bolum,saltOku,sayfa))
                 bildirim.text=bolum switch {
+                    "han"=>"İçecek etkisini ve çorba hakkını kontrol et.",
+                    "karaborsa"=>"Raf yenilendi. Yeni ürünleri ve fiyatları kontrol et.",
+                    string yol when yol=="ahir" || yol.StartsWith("ahir:",StringComparison.Ordinal)=>"Günlük besleme hakkın yenilendi.",
                     "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",
                     "akin" or "akinSira"=>"Akın saati ve sıralaması güncellendi.",
@@ -436,6 +440,8 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
+            if((bolum=="han" || bolum=="karaborsa" || bolum=="ahir" || bolum.StartsWith("ahir:",StringComparison.Ordinal)) &&
+                DonemBitti(Simdi)) { await DonemYenile(); return; }
             if(bolum=="ilan" && s.hedef?.StartsWith("pazar:",StringComparison.Ordinal)==true)
             {
                 if(s.son>0 && Simdi>=s.son) { await DonemYenile(); return; }
@@ -519,7 +525,7 @@ namespace Korant.Sahne
             if(s==null || string.IsNullOrEmpty(s.komut)) return;
             long an=Simdi;
             if(DonemBitti(an)) { await DonemYenile(); return; }
-            if(s.son>0 && an>=s.son)
+            if(DonemSaati.Doldu(s.son,an))
             {
                 if(await Getir(bolum)) bildirim.text=bolum is "ilan" or "benim"?
                     "İlan süresi doldu. Liste yenilendi.":"Raf değişti. Yeni bedeli kontrol et.";
@@ -564,8 +570,8 @@ namespace Korant.Sahne
             string sonucKodu=tur=="anvil.upgrade" ? JsonUtility.FromJson<EsyaSonucu>(r.SonucJson)?.@out : null;
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
-            if(tur is "item.equip" or "item.unequip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
-            else if(tur is "item.sell" or "market.sell" or "market.buy" or "fish.sell") ses.Oynat("ui.sale");
+            if(tur is "item.equip" or "item.unequip" or "ahir.equip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
+            else if(tur is "item.sell" or "market.sell" or "market.buy" or "karaborsa.buy" or "fish.sell") ses.Oynat("ui.sale");
             else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
             if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
             if(tur=="fish.cast") { At(r.SonucJson); return; }
@@ -616,6 +622,19 @@ namespace Korant.Sahne
             {
                 DonusuSakla();
                 if(!await Getir("seriSonuc:"+islem.n,true,0,r.SonucJson,an)) gecmis.Pop();
+                return;
+            }
+            if(tur is "han.drink" or "ahir.unlock" or "ahir.equip" or "ahir.feed" or "karaborsa.buy")
+            {
+                var bilgi=JsonUtility.FromJson<MekanSonucu>(r.SonucJson);
+                if(await Getir(bolum,true,sayfa,kaynakAni:an))
+                    bildirim.text=tur switch {
+                        "han.drink"=>bilgi.energy>0?"Çorba · +"+bilgi.energy+" Enerji":"İçecek etkisi başladı.",
+                        "ahir.unlock"=>"Yoldaşın ahırına eklendi.",
+                        "ahir.equip"=>string.IsNullOrEmpty(bilgi.active)?"Yoldaşın ahıra döndü.":"Yoldaşın artık yanında.",
+                        "ahir.feed"=>bilgi.up>0?"Yoldaşın Sv. "+bilgi.lv+" oldu.":"Yoldaş deneyimi "+bilgi.xp+" · "+bilgi.cost+" Akçe harcandı.",
+                        _=>"Satın alındı · "+bilgi.price+" Yakut harcandı."
+                    };
                 return;
             }
             if(tur=="realm.grant")

@@ -10,9 +10,6 @@ import { premTier } from './state.js';
 import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
 import { YEMIN } from './yemin.js';
-import { DRINKS,hanOf } from './han.js';
-import { COMPANIONS,ahirOf,feedCost,MAX_LV } from './ahir.js';
-import { kbOffers,kbPeriod,kbEnds } from './karaborsa.js';
 import { MQ,mqState,mqProg } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle } from './destan.js';
 import { ACH,achHeld,achTitle } from './meta.js';
@@ -79,7 +76,7 @@ function diyarHaritasi(p,key,now,data,row,link) {
   return {...sayfa,baslik:'Diyar Haritası · '+STAGE_TIERS[tier].name,bolgeler};
 }
 
-function diyar(p,key,now,row,link,al,data) {
+function diyar(p,key,now,row,link,data) {
   const [k,a,b]=key.split(':'), tier=Number(a), z=Number(b);
   const savas=(ad,mode,level,arg={})=>{
     if(p.lvl<level) row(ad,'Sv. '+level);
@@ -211,39 +208,6 @@ function diyar(p,key,now,row,link,al,data) {
       });
       return c.name+' · '+(b.length+1)+' / '+c.puzzle.length;
     }
-    case 'han': {
-      const h=hanOf(p,now);
-      for(const [id,x] of Object.entries(DRINKS)){
-        const u=x.effect&&h.buff?' · '+DRINKS[h.buff.id].name+' etkisi silinecek.':'';
-        al(x.name,x.cost,{type:'han.drink',id,confirm:!!u},' · '+x.desc+u);
-      }
-      return 'Han';
-    }
-    case 'ahir': {
-      const h=ahirOf(p,now);
-      for(const [id,x] of Object.entries(COMPANIONS)){
-        if(x.faction!==p.faction) continue;
-        const c=h.own[id];
-        if(p.lvl<x.lvReq) row(x.name,'Sv. '+x.lvReq);
-        else if(!c) {
-          for(const [pay,n] of Object.entries(x.cost)){
-            const ad=x.name+' · '+n+(pay==='akce'?' Akçe':' Yakut');
-            row(ad,'Aç',{type:'ahir.unlock',id,pay},'',ad);
-          }
-        } else {
-          row(x.name+' · Sv. '+c.lv,h.active===id?'Çıkar':'Kuşan',{type:'ahir.equip',id});
-          if(c.lv<MAX_LV) al(x.name+' · Yem',feedCost(c.lv),{type:'ahir.feed',id});
-        }
-      }
-      return 'Ahır';
-    }
-    case 'karaborsa':
-      for(const x of kbOffers(p,now)){
-        const ad=(x.name||esyaAdi(x.give.b))+' · '+x.price+' Yakut';
-        if(p.kb?.per===kbPeriod(now)&&p.kb.got.includes(x.i)) row(ad,'Alındı');
-        else row(ad,'Satın al',{type:'karaborsa.buy',i:x.i},'',ad,kbEnds(now));
-      }
-      return 'Karaborsa · '+p.yakut+' Yakut';
     case 'gunluk':
       link('Ana görevler','ana');link('Günlük görevler','quests');link('Haftalık görevler','weekly');
       link('Aylık görevler','monthly');link('Giriş takvimi','takvim');link('Oyun süresi sandıkları','sandik');link('Başarımlar ve unvanlar','unvan');link('Topluluk','sosyal');

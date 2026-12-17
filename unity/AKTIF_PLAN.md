@@ -176,12 +176,21 @@ Sefer ve Otağ üzerinden Vahran haritası açılır. Dört işaret ve yanların
 
 `--diyar` iki halkın geçici kayıtlarıyla üç kademeyi, eski kademe hakkını, yeniden yüklemeyi, hafta sınırını, beraberliği, yedi yatay alanı ve dar listeye geçiş ölçütünü sınar. Yıldızlar, bekleyen puanlar ve dengesiz nüfus örneği test verisidir. Gerçek galibiyet, Unity çizimi ve cihaz dokunuşu henüz doğrulanmadı.
 
+### I22 · Han, Ahır ve Karaborsa
+
+Han içinde etkin içeceğin kalan savaş hakkı ve etkisi görünür. İçecek değişiminde oyuncu silinecek etkiyi onaylar. Çorba, azami enerjiye kadar gerçek kazanımı ve günlük hakkı gösterir. Ahırda yalnız kendi halkının yoldaşları incelenebilir. Pasif nitelikler, destek hamlesi, ödeme seçeneği, deneyim ve ortak günlük besleme hakkı aynı kayıttan okunur. Karaborsa dokuz rafın eski fiyatını, indirimini ve yeni fiyatını sunar. Onayda eşya derecesi, seviye koşulu ve nitelikler görünür.
+
+`--mekan` iki halkta geçici karakterler ve sınır durumları için hazırlanmış kayıtlarla çalışır. Etki bitişini, gün değişimini ve raf yenilemesini son milisaniyenin iki yanında sınar. Gerçek cihazdaki dokunuşlar ve oyuncunun özgün kaydıyla devam henüz doğrulanmadı.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `han`, `hanIc`, `hanOnay`, `hanVazgec` | Han → İçecek veya çorba → Onayla veya Vazgeç | Etki biterken ve gece yarısı açık onay |
+| `ahir`, `ahirSec`, `ahirAc`, `ahirKusan`, `ahirBesle` | Ahır → Yoldaş ayrıntısı → Aç, Kuşan, Çıkar veya Besle | İki halkta geri dönüş, pasif değerler ve destek hamlesi |
+| `karaborsa`, `kbBuy` | Başkent veya Yemin Pazarı → Karaborsa → Raf onayı | Çanta doluyken malzeme, yenilenme anında eski onay |
 | `diyarMap` | Sefer veya Otağ → Diyar Haritası → Bölge, Hâkimiyet, Nüfus ve Bereket | Cihazda işaret, geri dönüş, dar alan ve hafta değişimi |
 | `rRun`, `rVote`, `rVoteGo`, `rDecree` | Otağ → Haftalık seçim ve ferman | Cihazda metin, oy onayı ve hafta geçişi |
 | `rGrant`, `rGrantGo` | Irk Hazinesi veya oyuncu kartı → Ulufe ver → Posta | Cihazda tutar, geri tuşu ve teslim |

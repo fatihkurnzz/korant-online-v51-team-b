@@ -382,7 +382,10 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key==='diyarHarita'||key==='diyarDurum'||key==='diyarNufus') {
+      if(key==='han'||key==='ahir'||key.startsWith('ahir:')||key==='karaborsa') {
+        etkinlik=mekanMenusu(p,key,now,row);
+        baslik=etkinlik.baslik;
+      } else if(key==='diyarHarita'||key==='diyarDurum'||key==='diyarNufus') {
         etkinlik=diyarHaritasi(p,key,now,data,row,link);
         baslik=etkinlik.baslik;
       } else if(key==='otag'||key==='otagSecim'||key==='hazine'||key==='ulufe'||key.startsWith('ulufe:')) {
@@ -429,7 +432,7 @@ function panel(p,key,now,data) {
         baslik=z.name+' · Yaratıklar';
         const event=Object.keys(MOBS).filter(id=>MOBS[id].event&&!MOBS[id].tut&&MOBS[id].zone===z.id);
         for(const id of [...zoneMobs(z.id),...event]) row(MOBS[id].name+' · '+(p.codex?.[id]?.k||0)+' kesim');
-      } else baslik=diyar(p,key,now,row,link,al,data);
+      } else baslik=diyar(p,key,now,row,link,data);
   }
   const hud={...portreBilgisi(p,now),ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
