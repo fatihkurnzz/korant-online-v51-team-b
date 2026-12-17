@@ -44,6 +44,7 @@ static class BildirimTest
             Bekle(a.x>s.Profil && a.x+a.w<1-s.Kaynak && a.w*en>=99 && a.h*boy>=43.99f &&
                 Math.Abs(a.y+a.h-1)<.00001,"Şehir şeridi");
         }
+        CihazTest.Sina(mod);
         BildirimMerkeziTest.Sina(mod);
         foreach(string halk in new[]{"sancak","ocak"})
         {

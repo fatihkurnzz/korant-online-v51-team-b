@@ -188,6 +188,7 @@ namespace Korant.Sahne
             }
             SureGuncelle();
             BildirimGuncelle();
+            CihazGuncelle();
         }
 
         void Fon()
@@ -219,6 +220,7 @@ namespace Korant.Sahne
             ses.Muzik("intro");
             ortam = null;
             oyunSuresi.Ayril();
+            CihazAyril();
             PortreBosalt(true);
             if (diyar != null) diyar.SetActive(false);
             adSurumu++;
@@ -353,6 +355,7 @@ namespace Korant.Sahne
             var r=await dunya.Gonder(ekran,pid,"{\"type\":\"ping\"}",Simdi,Tohum);
             if (!Basarili(r)) return;
             oyuncu = pid;
+            CihazGir();
             await Diyar(r.DurumJson);
             if(kapandi || !harita.activeSelf || defter.activeSelf) return;
             long istek=ekran;
@@ -362,6 +365,7 @@ namespace Korant.Sahne
         void OnApplicationPause(bool durdu)
         {
             oyunSuresi.Duraklat(durdu);
+            if(!durdu && cihazEtkin) CihazSifirla();
             if(durdu && hatirlatTus)
             {
                 HatirlatGizle();

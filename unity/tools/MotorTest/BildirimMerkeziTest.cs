@@ -41,7 +41,7 @@ static class BildirimMerkeziTest
         string Tur(int kim,string tur)
         {
             var satir=Ac(kim,"bildirimTurleri")["rows"].AsArray();
-            Bekle(satir.Count==11,"Kategori sayısı");
+            Bekle(satir.Count==12 && (string)satir[0]["hedef"]=="cihazBildirim","Kategori sayısı ve cihaz bağlantısı");
             return satir.Select(x=>(string)x["komut"]).Single(x=>x.Contains("\"cat\":\""+tur+"\""));
         }
         foreach(var x in new[]{new{name="Elara",race="sancak"},new{name="Işıkhan",race="ocak"}})

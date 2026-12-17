@@ -290,8 +290,33 @@ function avSirasi(data,row,link,onceki) {
   return 'Av sıralaması';
 }
 
-import { NOTIF_CATS,NOTIF_KIND } from './meta.js';
+import { NOTIF_CATS,NOTIF_KIND,notifCatOn,notifQuietOn,shapeDevicePlan,hypeLine,energyFullAt,mineFullAt } from './meta.js';
+import { weekDay as cihazGunu } from './content.js';
 import { upkeepOf } from './sinks.js';
+
+// Cihaza yalnız sabit kimlik, zaman ve ortak içerikten gelen Türkçe metinler çıkar.
+function cihazPlani(p,now,tzMin) {
+  if(p.notif?.dev!==true || !Number.isInteger(tzMin) || Math.abs(tzMin)>840) return '';
+  const liste=[], sessiz=notifQuietOn(p.notif);
+  function ekle(k,id,at) {
+    const tur=NOTIF_KIND[k];
+    if(!Number.isSafeInteger(at) || at<=now+5000 || !notifCatOn(p.notif,tur.cat)) return;
+    liste.push({id,at,title:tur.head,body:hypeLine(k,k+':'+at,p.faction).text});
+  }
+  ekle('energy',7101,energyFullAt(p));
+  ekle('mine',7102,mineFullAt(p));
+  ekle('upkeep',7107,upkeepOf(p,now)?.until);
+  const gun=nextDayAt(now),hafta=nextWeekAt(now);
+  if(gun!==hafta) ekle('daily',7104,gun+60000);
+  ekle('week',7105,hafta+60000);
+  ekle('kesif',7108,p.kesif?.end);
+  if(p.lvl>=UNLOCK.arena) ekle('season',7109,seasonEndAt(now)-86400000);
+  if(p.lvl>=UNLOCK.rift) {
+    const n=cihazGunu(now);
+    ekle('rift',7110,n>=5?hafta+5*86400000:gun+(4-n)*86400000);
+  }
+  return JSON.stringify({sessiz,liste:shapeDevicePlan(liste,{quiet:sessiz,tzMin})});
+}
 
 // Yalnızca bu tabloda tanınan oyun içi ekranlar açılır. Bildirim metni komut değildir.
 const bildirimYollari={
@@ -366,7 +391,26 @@ function topluluk(p,key,now,row,link,data) {
         row(diyarIletisi(x,data.pin?.id===x.id),'Oku',null,'oku:');
       return 'Diyar akışı';
     case 'bildirimler': return bildirimListesi(data,now,row,link);
+    case 'cihazBildirim': {
+      const acik=p.notif?.dev===true && data.etkin===true;
+      const izin=data.izin===true;
+      if(!data.android) row('Cihaz bildirimleri Android uygulamasında kullanılabilir.');
+      else {
+        if(acik && izin) row('Bu karakterin cihaz bildirimleri açık.','Kapat',null,'cihazKapat');
+        else {
+          row(izin?'Bu karakterin cihaz bildirimleri kapalı.':'Android bildirim izni gerekiyor. İzin kapalıysa cihaz ayarlarından açabilirsin.',
+            izin?'Aç':'İzin ver',null,'cihazAc');
+          if(acik) row('Bu karakterin hatırlatmalarını iptal et.','Kapat',null,'cihazKapat');
+        }
+      }
+      const sessiz=notifQuietOn(p.notif),etkinlik=notifCatOn(p.notif,'event');
+      row('Sessiz saatler · 23.00–08.00 · '+(sessiz?'Açık':'Kapalı'),sessiz?'Kapat':'Aç',{type:'notif.set',cat:'quiet',on:!sessiz});
+      row('Meydan ve Gök Yarığı · '+(etkinlik?'Açık':'Kapalı'),etkinlik?'Kapat':'Aç',{type:'notif.set',cat:'event',on:!etkinlik});
+      row('Günde en çok dört bildirim gelir. Sessiz saatlerdeki bildirimler sabaha ertelenir.');
+      return 'Cihaz bildirimleri';
+    }
     case 'bildirimTurleri':
+      link('Cihaz bildirimleri','cihazBildirim');
       row('Sessiz bildirimler listede kalır. Yeni sayısına eklenmez.');
       for(const [cat,t] of Object.entries(NOTIF_CATS)){
         if(cat==='event') continue; // Yalnız işletim sistemi bildirimlerinde kullanılır.

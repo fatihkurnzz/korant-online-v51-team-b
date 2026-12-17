@@ -266,6 +266,14 @@ Ayarlar → Yerleşim bölümünde Sola, Orta ve Sağa seçenekleri bulunur. Ort
 
 Önizleme, şehir ve levha yerleşimi aynı güvenli alan hesabını kullanır. `MotorTest --harita` iki halkı, üç yönü, açık ve gizli sohbeti, en az 44 piksellik hedefleri, tercihlerin okunmasını ve bozuk değerleri sınar. `MotorTest --topluluk` şehir menüsünden alternatif yolları denetler. Android’de başparmak erişimi, ayarlardan dönüş, önizleme ve kalıcı tercihler açık.
 
+### I26 · Android cihaz bildirimleri
+
+Şehir → Bildirimler → Bildirim türlerini yönet → Cihaz bildirimleri. Varsayılan kapalıdır. Yalnız Aç veya İzin ver seçildiğinde Android bildirim izni istenir. Hem bu kurulumdaki karakter tercihi hem oyun kaydındaki `notif.dev` hem de sistem izni gerekir. Aktarım tek başına bildirim başlatmaz. Karakter seçimine dönüşte eski alarmlar ve gösterilen bildirimler iptal edilir. Bildirime dokununca oyun açılır.
+
+Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan ile Gök Yarığı zamanları ortak kurallardan gelir. Etkin bakım yalnız eski kural tabanında planlanır. Cihazın yerel saatinde varsayılan sessiz dönem 23.00–08.00, günlük sınır dörttür. Android gecikmeli teslimde saati ve sınırı tekrar denetler. Kesin alarm veya ağ izni gerekmez. Yeniden başlatılan cihazda oyun açılıp karaktere girilince plan yeniden kurulur.
+
+`MotorTest --bildirim` iki halk, plan içeriği, kategori, saat dilimi, günlük tavan ve izin durumlarını denetler. `unity/tools/AndroidTest/UyariTest.java` teslim kurallarını JVM üzerinde sınar. Unity Gradle çıktısı, Android 13 ve üzeri izin penceresi, kanal kapatma, bildirim simgesi, dokunarak açılış ve arka planda gerçek teslim cihazda sınanacak.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
@@ -274,7 +282,7 @@ Ayarlar → Yerleşim bölümünde Sola, Orta ve Sağa seçenekleri bulunur. Ort
 |---|---|---|
 | `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi, ses altyazıları, el yönü ve sohbet şeridi | Diğer seçenekler, odak ve cihaz doğrulaması |
 | `news`, `tab` (feed) | Duyurular, Diyar akışı, Genel ve Halk sabitleri | Cihazda uzun metni kaydırma ve sekmeden geri dönüş |
-| `notifs`, `notifCat`, `notifGo` | Şehir → Bildirimler, türler, okuma ve ilgili ekrana geçiş | Android, sesli uyarı ve `notifQuiet` |
+| `notifs`, `notifCat`, `notifGo`, `notifQuiet` | Şehir → Bildirimler, türler, okuma, cihaz planı ve sessiz saat | Android izin, arka planda teslim ve sesli uyarı |
 | `payCard` | Kervan ve bildirim üzerinden etkin kartın günlük hakkı | Cihazda gün devri ve kayıt devamlılığı |
 | `hatirlatDenetle` → `mnBaskin`, `clanHisar`, `meydan` | Şehirden etkinlik ekranına dokunarak geçiş | Gerçek cihazda takvim ve güvenli alan |
 | `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |

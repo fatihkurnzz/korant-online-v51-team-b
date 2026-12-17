@@ -247,6 +247,7 @@ namespace Korant.Sahne
                 await PayeOku();
                 if(kapandi || !dunya.Guncel(once)) return false;
             }
+            if(k=="cihazBildirim") ek=CihazBilgisi();
             if(k=="canli")
                 ek=PlayerPrefs.GetInt(YerelSavas.UzunSureAnahtari,0)==1?"{\"uzun\":true}":"{}";
             if(k=="sefer" || k=="diyarHarita")
@@ -534,6 +535,11 @@ namespace Korant.Sahne
                 await Getir(s.hedef);
                 return;
             }
+            if(bolum=="cihazBildirim" && (s.hedef=="cihazAc" || s.hedef=="cihazKapat"))
+            {
+                await CihazTercihi(s.hedef=="cihazAc");
+                return;
+            }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }
             if(s.hedef=="destanIleri") { SayfaCevir(1); return; }
             if(s.hedef=="izYanlis") { bildirim.text="Bir gözcü kıpırdadı. İşarete yeniden bak."; return; }
@@ -656,6 +662,12 @@ namespace Korant.Sahne
                 ses.Oynat("ui.horn");
             if(tur=="notif.set")
             {
+                if(cihazEtkin)
+                {
+                    CihazSifirla();
+                    await CihazPlanla();
+                    if(kapandi) return;
+                }
                 await Getir(bolum,true,sayfa,kaynakAni:an);
                 return;
             }

@@ -140,6 +140,10 @@ function esyaAyrinti(p,id) {
     durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
 }
 function panel(p,key,now,data) {
+  if(key==='cihazPlan') {
+    // Eksik, eski bir zamanlayıcı oyun kaydını veya yazım kuyruğunu durdurmamalı.
+    try { return cihazPlani(p,now,data.tz); } catch { return ''; }
+  }
   if(key==='hatirlat'){
     if(!p.tut?.end) return '{}';
     const r=raidWindow(now),h=nextHisar(now);
