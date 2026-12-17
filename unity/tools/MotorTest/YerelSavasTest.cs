@@ -65,8 +65,14 @@ static class YerelSavasTest
             var tekrarAl=await d.Gonder(sayfa,1,odul,t+=5000,113);
             if(tekrarAl.Tamam || tekrarAl.Kod!="daily-limit") throw new Exception("Anıt çift ödül");
             var maden=await d.Gonder(sayfa,1,"{\"type\":\"mine.collect\"}",t+=5000,114);
-            if(maden.Tamam || maden.Kod!="locked") throw new Exception("Maden kilidi: "+maden.Kod);
-            Console.WriteLine("Anıt / yeniden açma / günlük sınır / maden kilidi GEÇTİ");
+            if(maden.Tamam || maden.Kod!="empty") throw new Exception("Boş maden: "+maden.Kod);
+            var cevher=await d.Gonder(sayfa,1,"{\"type\":\"mine.collect\"}",t+=3600000,115);
+            if(!cevher.Tamam || !cevher.SonucJson.Contains("\"ore\":")) throw new Exception("Maden üretimi: "+cevher.Kod);
+            var yine=await d.Gonder(sayfa,1,"{\"type\":\"mine.collect\"}",t+=100,116);
+            if(yine.Tamam || yine.Kod!="empty") throw new Exception("Maden çift toplama");
+            var yukselt=await d.Gonder(sayfa,1,"{\"type\":\"mine.upgrade\"}",t+=5000,117);
+            if(yukselt.Tamam || yukselt.Kod!="locked") throw new Exception("Maden yükseltme kilidi: "+yukselt.Kod);
+            Console.WriteLine("Anıt / yeniden açma / günlük sınır / cevher birikimi ve yükseltme kilidi GEÇTİ");
             Console.WriteLine("Gerçek öğretici / yeniden açma / "+i+" hamle / tek ödül GEÇTİ");
         }
         finally { await d.Kapat(); Directory.Delete(dizin,true); }
