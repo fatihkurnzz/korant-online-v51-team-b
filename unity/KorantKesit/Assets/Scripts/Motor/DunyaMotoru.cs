@@ -67,7 +67,10 @@ namespace Korant.Motor
         // Önyükleme modülü. GameError → {ok:false,…} zarfı; başka her hata (kural hatası değil, gerçek kusur) C#'a istisna olarak çıkar.
         const string KopruKaynagi = ToplulukKaynagi + DiyarKaynagi + MenuKaynagi + @"
 import { dispatch } from './world.js';
-import { charOp } from './account.js';
+import { charOp, nameIssue, charNameFree } from './account.js';
+import { rollNames } from './ad-zar.js';
+import { LOOK_RACES, LOOK_GENDERS, lookOptions, lookDefault, hairName, beardName, colorName } from './gorunus.js';
+import { CLASS_KEYS } from './content.js';
 import { MemoryStore } from './memstore.js';
 import { GameError } from './util.js';
 import { rng } from './rng.js';
@@ -79,6 +82,30 @@ const zarf = o => ({ json: JSON.stringify(o), ok: o.ok, code: o.ok ? null : Stri
   sonuc: o.ok ? JSON.stringify(o.result) : null, durum: o.ok && o.state ? JSON.stringify(o.state) : null });
 const hata = e => { if (e instanceof GameError) return zarf({ ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}) }); throw e; };
 const K = Object.freeze({
+  async adSorun(ad) {
+    const sorun=nameIssue(ad);
+    if(sorun) return sorun;
+    return (await charNameFree(store,[ad])).free.length ? '' : 'Bu ad alınmış.';
+  },
+  async adOner(halk,cins,simdiki,tohum) {
+    const zar=rng(tohum>>>0);
+    for(let i=0;i<3;i++) {
+      const aday=rollNames(halk,cins,6,zar,[simdiki.trim()]);
+      const {free}=await charNameFree(store,aday);
+      if(free.length) return free[0];
+    }
+    return '';
+  },
+  gorunus() {
+    const secimler=[];
+    for(const race of LOOK_RACES) for(const cls of CLASS_KEYS) for(const gender of LOOK_GENDERS) {
+      const {hair,beard,hairColor,eyeColor,skin}=lookOptions(race,gender);
+      secimler.push({ilk:lookDefault(race,cls,gender), hair,beard,hairColor,eyeColor,skin,
+        sacAdi:hair.map(hairName), sakalAdi:beard.map(beardName),
+        sacRengi:hairColor.map(colorName), gozRengi:eyeColor.map(colorName), tenRengi:skin.map(colorName)});
+    }
+    return JSON.stringify({secimler});
+  },
   menu(json,k,now,ek) { return panel(JSON.parse(json),k,now,JSON.parse(ek)||{}); },
   async gonder(pid, eylem, env) {
     try { const r = await dispatch(store, pid, JSON.parse(eylem), ortam(env)); return zarf({ ok: true, result: r.result ?? null, state: r.state }); }
@@ -144,6 +171,12 @@ globalThis.KorantDunya = K;
         {
             return Sonuc(Bekle("hesap", ortam, new JsString(hesap ?? ""), new JsString(tur ?? ""), new JsString(argJson ?? "{}"), Ortam(ortam)));
         }
+
+        internal string AdSorun(string ad) => Bekle("adSorun",null,new JsString(ad)).AsString();
+        internal string AdOner(string halk,string cins,string ad,uint tohum) =>
+            Bekle("adOner",null,new JsString(halk),new JsString(cins),new JsString(ad),JsNumber.Create(tohum)).AsString();
+
+        public string GorunusJson() => Cagir("gorunus").AsString();
 
         /// <summary>Bütün depo (MemoryStore.dump()) JSON olarak: oyuncu kayıtları ve paylaşılan belgeler.</summary>
         public string DepoJson() => Cagir("depo").AsString();

@@ -95,7 +95,7 @@ namespace Korant.Sahne
         void CantaDoldur()
         {
             cantaAlan.SetActive(true);
-            var t=figur[halk*8+sinif*2+cins];
+            var t=onizleme;
             cantaKahraman.texture=t;
             cantaKahraman.GetComponent<AspectRatioFitter>().aspectRatio=(float)t.width/t.height;
             int ilk=sayfa*YuvaSayisi;

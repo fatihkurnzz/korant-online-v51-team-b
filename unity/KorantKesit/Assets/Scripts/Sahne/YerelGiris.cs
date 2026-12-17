@@ -13,12 +13,10 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris : MonoBehaviour
     {
-        [Serializable] public class Gorunum { public string gender; }
-        [Serializable] public class Kart { public string id, name, race, cls; public int lvl; public Gorunum look; }
+        [Serializable] public class Kart { public string id, name, race, cls; public int lvl; public KarakterGorunusu look; }
         [Serializable] public class Liste { public Kart[] chars; public int max; public string cur; }
-        [Serializable] public class Yeni { public string name, race, cls, gender; }
         [Serializable] public class Kimlik { public string id; }
-        public Texture2D[] figur, secim, olusturma, dugme, satir;
+        public Texture2D[] secim, olusturma, dugme, satir;
         public Font baslik, metin;
         static readonly string[] Halk = { "sancak", "ocak" }, Sinif = { "warrior", "rogue", "mage", "priest" };
         static readonly string[] Ad = { "Savaşçı", "Suikastçı", "Büyücü", "Şifacı" };
@@ -111,18 +109,8 @@ namespace Korant.Sahne
             tuslar = Alan(alan,"İşlemler",0,0,1,1).gameObject.AddComponent<CanvasGroup>();
             yuvalar = Alan(tuslar.transform,"Karakterler",0,0,1,1).gameObject;
             form = Alan(tuslar.transform,"Oluştur",0,0,1,1).gameObject;
-            for (int i=0;i<2;i++)
-            {
-                int j=i;
-                Tus(form.transform,j==0?"Elentha":"Kragmir",.03f,.70f-.12f*j,.22f,.11f,()=>{halk=j; Ciz();},()=>halk==j);
-                Tus(form.transform,j==0?"Erkek":"Kadın",.03f,.37f-.12f*j,.22f,.11f,()=>{cins=j; Ciz();},()=>cins==j);
-            }
-            for (int i=0;i<4;i++)
-            {
-                int j=i;
-                Tus(form.transform,Ad[j],.75f,.68f-.135f*j,.22f,.12f,()=>{sinif=j; Ciz();},()=>sinif==j);
-            }
-            var gir = Alan(form.transform,"Ad",.355f,.08f,.29f,.095f);
+            GorunusKur();
+            var gir = Alan(form.transform,"Ad",.316f,.075f,.368f,.15f);
             var zemin = gir.gameObject.AddComponent<Image>();
             zemin.color = new Color(.035f,.04f,.06f,.95f);
             ad = gir.gameObject.AddComponent<InputField>();
@@ -132,8 +120,10 @@ namespace Korant.Sahne
             ad.placeholder = Yazi(gir,"Karakter adı (3–12)",.04f,0,.92f,1,23);
             ad.placeholder.color = Altin;
             ad.characterLimit = 12;
-            Tus(form.transform,"Oluştur",.75f,.08f,.22f,.12f,()=>Calistir(Yarat));
-            Tus(form.transform,"Geri",.03f,.08f,.22f,.12f,()=>Goster(false));
+            ad.onValueChanged.AddListener(AdDegisti);
+            Tus(form.transform,"Ad öner",.785f,.863f,.19f,.135f,()=>Calistir(AdOner));
+            Tus(form.transform,"Oluştur",.745f,.075f,.23f,.15f,()=>Calistir(Yarat));
+            Tus(form.transform,"Geri",.025f,.863f,.19f,.135f,FormGeri);
             form.SetActive(false);
             kisi.enabled = false;
             Update();
@@ -165,7 +155,7 @@ namespace Korant.Sahne
             if (!mesgul && !kapandi && !ad.isFocused && (girdi==null || !girdi.isFocused) && Geri())
             {
                 if (oda!=null && oda.activeSelf) { Calistir(OdaCik); return; }
-                if (form.activeSelf) Goster(false);
+                if (form.activeSelf) FormGeri();
                 else if (diyar.activeSelf && !HaritaGeri()) Calistir(Listele);
             }
         }
@@ -184,7 +174,9 @@ namespace Korant.Sahne
         {
             Fon();
             kisi.enabled = form.activeSelf || liste.chars.Length > 0;
-            var t = figur[halk*8+sinif*2+cins];
+            if(form.activeSelf) SecimleriGoster();
+            if(!kisi.enabled) return;
+            var t = Onizleme();
             kisi.texture = t;
             kisi.GetComponent<AspectRatioFitter>().aspectRatio = (float)t.width/t.height;
             foreach (var f in yenile) f();
@@ -194,12 +186,20 @@ namespace Korant.Sahne
         {
             ortam = null;
             if (diyar != null) diyar.SetActive(false);
+            adSurumu++;
             ekran = dunya.YeniEkran();
             form.SetActive(yeni);
             yuvalar.SetActive(!yeni);
             durum.text = dunya.YedektenAcildi ? "Önceki sağlam kayıt kullanılıyor." : "";
             isim.text = yeni ? "Karakter oluştur" : "Karakter seç";
-            if (yeni) { ad.text = ""; Ciz(); return; }
+            if (yeni)
+            {
+                ad.SetTextWithoutNotify("");
+                gorunus=null;
+                Sekme(false);
+                KimlikSec(halk,0,halk==0?1:0);
+                return;
+            }
             foreach (var g in satirlar) Destroy(g);
             satirlar.Clear();
             var aktif = Array.Find(liste.chars,k=>k.id==liste.cur);
@@ -208,8 +208,9 @@ namespace Korant.Sahne
             {
                 halk=Array.IndexOf(Halk,aktif.race);
                 sinif=Array.IndexOf(Sinif,aktif.cls);
-                cins=aktif.look.gender=="f"?1:0;
+                cins=aktif.look?.gender=="f"?1:0;
                 if (halk<0 || sinif<0) throw new InvalidDataException("Bilinmeyen kahraman");
+                gorunus=gorunusler.Bul(aktif.race,aktif.cls,cins==1?"f":"m").KartResmi(aktif.look);
             }
             Ciz();
             int i=0;
@@ -235,6 +236,9 @@ namespace Korant.Sahne
                 if (kapandi) { await d.Kapat(); return; }
                 dunya=d;
                 ekran=dunya.YeniEkran();
+                string katalog=await dunya.GorunusJson(ekran);
+                if(kapandi) return;
+                gorunusler=JsonUtility.FromJson<GorunusKatalogu>(katalog);
                 await Listele();
             });
         }
@@ -277,7 +281,9 @@ namespace Korant.Sahne
         }
         async Task Yarat()
         {
-            var arg=new Yeni { name=ad.text.Trim(),race=Halk[halk],cls=Sinif[sinif],gender=cins==0?"m":"f" };
+            adSurumu++;
+            var arg=gorunus.Kopya();
+            arg.name=ad.text.Trim();
             var r=await dunya.Hesap(ekran,"char.create",JsonUtility.ToJson(arg),Simdi,Tohum);
             if (Basarili(r)) await Listele();
         }
@@ -297,6 +303,7 @@ namespace Korant.Sahne
         void OnDestroy()
         {
             kapandi=true;
+            if(onizleme) Destroy(onizleme);
             foreach(var parca in kabuk) if(parca) Destroy(parca);
             if (dunya!=null) _=dunya.Kapat();
         }

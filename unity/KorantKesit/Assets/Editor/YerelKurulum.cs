@@ -49,12 +49,18 @@ namespace Korant.SahneEditor
         public static void Kur()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            var oyuncular = new Texture2D[16];
-            int i = 0;
+            void GorunusDosyasi(string ad)
+            {
+                string yol=Kok+"Resources/KorantFigur/"+ad+".bytes";
+                if(AssetDatabase.GetMainAssetTypeAtPath(yol)!=typeof(TextAsset))
+                    throw new FileNotFoundException("Görünüş katmanı bulunamadı "+yol);
+            }
             foreach (var h in new[]{"sancak","ocak"})
                 foreach (var c in new[]{"warrior","rogue","mage","priest"})
                     foreach (var g in new[]{"m","f"})
-                        oyuncular[i++] = Resim(h+"_"+c+"_"+g);
+                        GorunusDosyasi(h+"_"+c+"_"+g);
+            for(int i=1;i<=9;i++) GorunusDosyasi("hair_"+i);
+            for(int i=1;i<=6;i++) GorunusDosyasi("beard_"+i);
             Texture2D[] Cift(string ek) => new[]{Resim("sancak_"+ek), Resim("ocak_"+ek)};
             var secim = Cift("secim");
             var form = Cift("kur");
@@ -84,7 +90,6 @@ namespace Korant.SahneEditor
             giris.mahzen=Resim("mahzen");
             giris.taslar=new Texture2D[7];
             for(int i=0;i<7;i++) giris.taslar[i]=Resim("tas"+i);
-            giris.figur = oyuncular;
             giris.secim = secim;
             giris.olusturma = form;
             giris.dugme = tus;

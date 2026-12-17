@@ -31,7 +31,14 @@ const EKRAN = resolve(ROOT, 'oyun-son', 'js');
 const OUT = resolve(ROOT, 'unity', 'KorantKesit', 'Assets', 'StreamingAssets', 'js');
 const DENETLE = process.argv.includes('--denetle');
 
-const GIRIS = ['battle.js', 'world.js', 'calc.js', 'account.js', 'memstore.js'];
+// Ad üreticisi ekranlardan bağımsızdır. Yalnız shared köküne göre import yolunu düzelt.
+// Aynı bağımlılık ve global denetimi bu modül için de geçerli.
+const ZAR = 'ad-zar.js';
+if (existsSync(resolve(SRC, ZAR))) throw Error('Ad üreticisiyle aynı adlı shared modülü');
+const zar = readFileSync(resolve(EKRAN, ZAR), 'utf8');
+if (!zar.includes("'../shared/roster.js'")) throw Error('Ad üreticisi bağımlılığı değişti');
+const kaynak = rel => rel === ZAR ? Buffer.from(zar.replace("'../shared/roster.js'", "'./roster.js'")) : readFileSync(resolve(SRC, rel));
+const GIRIS = [ZAR, 'battle.js', 'world.js', 'calc.js', 'account.js', 'memstore.js'];
 // Yalnız sunucuda çalışan, Unity'ye hiç taşınmayacak shared modülleri: ad → neden. Bugün shared/ içinde yok (Node bağımlılığı
 // taşıyan bütün sunucu kodu sunucu/ altındadır: auth.mjs, store-*.mjs, sunucu.mjs). Bir tane eklenirse buraya yazılır;
 // kapanıştaki hiçbir modülün onu içe aktarmadığı her çalıştırmada doğrulanır.
@@ -106,10 +113,10 @@ while (kuyruk.length) {
   if (gorulen.has(rel)) continue;
   const tam = resolve(SRC, rel);
   if (!tam.startsWith(SRC + sep)) { hatalar.push(`shared dışına içe aktarma: ${zincir(rel, ebeveyn)}`); continue; }
-  if (!existsSync(tam)) { hatalar.push(`bulunamadı: ${zincir(rel, ebeveyn)}`); continue; }
+  if (rel !== ZAR && !existsSync(tam)) { hatalar.push(`bulunamadı: ${zincir(rel, ebeveyn)}`); continue; }
   if (SUNUCU_OZGU.has(rel)) { hatalar.push(`sunucuya özgü modül (${SUNUCU_OZGU.get(rel)}) Unity kapanışından içe aktarılıyor: ${zincir(rel, ebeveyn)}`); continue; }
   gorulen.add(rel);
-  const src = readFileSync(tam, 'utf8');
+  const src = kaynak(rel).toString('utf8');
   for (const sp of bagimliliklar(rel, src)) {
     if (!sp.startsWith('./') && !sp.startsWith('../')) {
       hatalar.push(NODE_YERLESIK.has(sp)
@@ -144,7 +151,7 @@ if (DENETLE) {
   if (eski !== listeMetni) fark.push('liste.json');
   for (const rel of liste) {
     const h = resolve(OUT, 'shared', rel);
-    if (!existsSync(h) || !readFileSync(h).equals(readFileSync(resolve(SRC, rel)))) fark.push('shared/' + rel);
+    if (!existsSync(h) || !readFileSync(h).equals(kaynak(rel))) fark.push('shared/' + rel);
   }
   const fazla = [];
   const tara = (d, on) => {
@@ -165,7 +172,7 @@ rmSync(resolve(OUT, 'shared'), { recursive: true, force: true });
 for (const rel of liste) {
   const hedef = resolve(OUT, 'shared', rel);
   mkdirSync(dirname(hedef), { recursive: true });
-  writeFileSync(hedef, readFileSync(resolve(SRC, rel)));
+  writeFileSync(hedef, kaynak(rel));
 }
 writeFileSync(resolve(OUT, 'liste.json'), listeMetni);
 console.log(`${liste.length} dosya → ${relative(ROOT, OUT)} (giriş: ${GIRIS.join(', ')} + ${ekranEk} ekran modülü)`);

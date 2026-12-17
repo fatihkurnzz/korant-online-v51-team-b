@@ -69,7 +69,7 @@ namespace Korant.Sahne
             isim.text=durum.text="";
             ortam=mahzen;
             Fon();
-            kahraman.texture=figur[halk*8+sinif*2+cins];
+            kahraman.texture=onizleme;
             OdaCiz();
         }
         void OdaCiz()

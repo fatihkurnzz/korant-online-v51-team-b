@@ -28,8 +28,11 @@ static class Program
         Kok = KokBul();
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var moduller = ModulleriYukle();
+        if (Array.IndexOf(args, "--resim") >= 0) { GorunusResimTest.Sina(Kok,moduller); return 0; }
+        if (Array.IndexOf(args, "--gorunus") >= 0) { GorunusTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         CantaTest.Sina(moduller).GetAwaiter().GetResult();
         if (Array.IndexOf(args, "--canta") >= 0) return 0;
+        GorunusTest.Sina(moduller).GetAwaiter().GetResult();
         HaritaTest.Sina();
         MuhurTest.Sina(moduller,File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json")));
         MenuTest.Sina(moduller).GetAwaiter().GetResult();

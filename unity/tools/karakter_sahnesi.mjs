@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {paketDogrula} from './paket_dogrula.mjs';
+import {gorunusKatmanlari} from './gorunus_katmanlari.mjs';
 import {allBases,starterBases} from '../../oyun-son/shared/items.js';
 const kok = fileURLToPath(new URL('../../', import.meta.url));
 const oyun = resolve(kok, 'oyun-son');
@@ -175,6 +176,7 @@ const metin=JSON.stringify({edran:sozler('sancak'),volgar:sozler('ocak')},null,2
 const kralYolu=resolve(hedef,'krallar.json');
 if (kontrol && readFileSync(kralYolu,'utf8')!==metin) throw Error('Kral metinleri değişti');
 if (!kontrol) writeFileSync(kralYolu,metin);
+gorunusKatmanlari({hedef,oku,yaz,liste,kontrol});
 const json = JSON.stringify(liste,null,2)+'\n';
 if (kontrol && readFileSync(manifest,'utf8')!==json) throw Error('Karakter sahnesi değişti');
 if (!kontrol) writeFileSync(manifest,json);
