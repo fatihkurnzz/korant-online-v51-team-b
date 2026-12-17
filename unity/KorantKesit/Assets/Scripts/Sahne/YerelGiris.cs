@@ -323,13 +323,17 @@ namespace Korant.Sahne
             var r=await dunya.Hesap(ekran,"char.select",JsonUtility.ToJson(new Kimlik{id=id}),Simdi,Tohum);
             if (Basarili(r)) await Listele();
         }
-        async Task Gir(string id)
+        async Task Gir(string id,bool nobeteDon=false)
         {
             int pid=int.Parse(id);
             var r=await dunya.Gonder(ekran,pid,"{\"type\":\"ping\"}",Simdi,Tohum);
             if (!Basarili(r)) return;
             oyuncu = pid;
             await Diyar(r.DurumJson);
+            if(kapandi || !harita.activeSelf || defter.activeSelf) return;
+            long istek=ekran;
+            if((nobeteDon || await dunya.OrtakVar(istek,pid)) && !kapandi && dunya.Guncel(istek))
+                await Getir("nobet",true);
         }
         void OnApplicationPause(bool durdu)
         {

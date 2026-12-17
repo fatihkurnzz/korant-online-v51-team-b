@@ -257,7 +257,7 @@ namespace Korant.Savas
             HizAyarla(_hiz);
 
             _iscisi?.Dispose();
-            _iscisi = new MotorIscisi(ayarlar.KatiAyristirma) { Kaydet = this.Kaydet, Gecmis = Kayit?.Gecmis };
+            _iscisi = new MotorIscisi(ayarlar.KatiAyristirma) { Kaydet = this.Kaydet, Gecmis = Kayit?.Gecmis, EskiOrtak = Kayit?.EskiOrtak==true };
             _paket = null;
             _paketSonuIslendi = true;
             _surekliAtla = false;
@@ -292,7 +292,9 @@ namespace Korant.Savas
             if (_iscisi != null && _iscisi.SonucAl(out var p)) PaketIsle(p);
             if (_oynatici == null) return;
             _oynatici.Ilerle(Time.deltaTime);
-            if (_surekliAtla && !_oynatici.Bos) _oynatici.Atla();
+            // Kayıtlı parti hamleleri yeni turun süresini animasyonla tüketmesin.
+            bool eski=Kayit?.Oda!=null && _paket!=null && _paket.AdimNo<Kayit.Gecmis.Count;
+            if ((_surekliAtla || eski) && !_oynatici.Bos) _oynatici.Atla();
             if (!_paketSonuIslendi && _oynatici.Bos) AdimBitti();
             if (_secimGeldi)
             {

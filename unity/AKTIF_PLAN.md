@@ -118,6 +118,12 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --oda` geçici kayıt kopyasında rünlü Mühürlü Oda ile normal savaş ayrımını ve hız kısıtını sınar. Önceki örnek yalnız tahtanın kendi hamlelerini denetliyordu. Rün işaretinin C# kayıt nesnesine aktarılması da zorunlu. Webdeki FAST_OFF listesi ve ortak savaş kuralı korundu. Kısıtlı karşılaşmada kayıtlı hız tercihini değiştirmeden 1× kullan. Yerel oyuncuda demoyu kapat. Atlamada motorun seçimini oyuncu yerine değiştirme. Gerçek Mühürlü Oda hakkıyla giriş, hareket temposu, demo sonrası manuel kontrol, ödül eşliği ve cihazda kesinti testi açık.
 
+### Kristal Nöbeti
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --nobet` iki halkın yerel dünyasında tekli mücadeleyi, ortak odayı ve sandığı sınar. 65. seviye başlangıç karakterleri sentetiktir. Tam etkinlik senaryosunda dalgalar, Lav Yürek, katkılar ve sandık oyun komutlarıyla oluşur. Ayrı bitiş örnekleri haftalık sınırı denetler.
+
+Unity’de Şaman Yashka veya Zindanlar yolundan gir. İki yerel karakteri aynı partiye kaydet. Lobiden çıkışta nöbet kaydının korunduğunu, uygulamayı yeniden açınca doğru karakterin odaya döndüğünü, 25 saniyelik sayacı ve sıra değişimini denetle. Savaş sırasında arka plana geç, yenilenen sırayı ve sonuçtan nöbete dönüşü izle. Süresi dolmuş hamleye, ikinci katkıya ve ikinci teslimata izin verilmemeli. Eski odalarda kayıtlı hamleler o sürümün rastgele sayı düzeniyle oynatılır. Gerçek cihaz, sahne ve çevrimdışı kayıt aktarımı ayrıca açık.
+
 ### Oto İksir ve kalan kullanım
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --iksir` tek oyunculu düşük can örneğinde Oto İksir açık ve kapalı seçimini, elle içme, bekleme ve kalan stoğu sınar. Tercih, otomatik hamle seçilmeden önce savaş motoruna geçer. Elle içme iznini motor verir. Sayılar her oyuncu sırasında bekleyen birimden gelir. Yerel savaşta örnek kurulumun oyuncu ve beceri adları kullanılmaz. Mana için geçici savaşta 24/160 ve 23/160, boş stok ve tercih değişikliği sınanır.

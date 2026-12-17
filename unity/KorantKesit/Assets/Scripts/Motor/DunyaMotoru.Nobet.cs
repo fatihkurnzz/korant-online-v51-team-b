@@ -1,11 +1,73 @@
+using Jint;
+using Jint.Native;
+
 namespace Korant.Motor
 {
     public sealed partial class DunyaMotoru
     {
         const string NobetKaynagi = @"
 import { NOBET } from './nobet.js';
+import { replayRoom } from './coop.js';
+
+// Kimliği kaydın kendi oda belgelerinden bul. Yeni bir odayı yalnız oyuncunun Katıl seçimi açar.
+function odaKimligi(pid) {
+  const odalar=store.docs.get('coop');
+  if(odalar) for(const [id,kayit] of odalar) {
+    if(kayit.k1==='settled') continue;
+    const r=JSON.parse(kayit.json);
+    if(r.humans?.[pid] && !r.done?.[pid] && !r.forfeited?.[pid])
+      return id;
+  }
+  return null;
+}
+function nobetSorgu(pid) {
+  const id=odaKimligi(pid);
+  return JSON.stringify(id?{type:'coop.view',id,from:0}:{type:'nobet.view'});
+}
+function odaOku(id) {
+  const kayit=store.docs.get('coop')?.get(id);
+  return kayit && JSON.parse(kayit.json);
+}
+function odaSiniri(r) {
+  if(r.status==='over') return 0;
+  return Math.min(r.status==='lobby'?r.startAt:r.turnAt,r.start+NOBET.runMin*60000);
+}
+function odaSirasi(r) {
+  if(r.status!=='run') return '';
+  const kisiler=Object.keys(r.humans);
+  return kisiler.length===1?kisiler[0]:String(replayRoom(r).b.pending?.ctl);
+}
+function ortakKayit(pid) {
+  const id=odaKimligi(pid);
+  if(!id) return null;
+  const r=odaOku(id);
+  if(r.status!=='run' || odaSirasi(r)!==String(pid)) return null;
+  return {id:0,mode:'coop',runes:false,kurulum:JSON.stringify(r.setup),
+    oda:id,eski:!r.kor,son:odaSiniri(r),bitir:JSON.stringify({type:'coop.done',id}),
+    adimlar:r.acts.map(a=>[a.c[0],a.c[1]??0,r.kor?a.nz:0])};
+}
+function ortakOda(v,row) {
+  const id=v.id, oda=odaOku(id), yenile=odaSiniri(oda);
+  if(v.status==='over') {
+    const sonuc=v.over.reason==='deadline'?'Nöbet süresi doldu':!v.setup?'Nöbet sona erdi':
+      v.over.winner==='A'?'Zafer':v.over.winner==='D'?'Berabere':'Yenilgi';
+    row(sonuc+' · '+v.n+' hamle','Sonucu al',{type:'coop.done',id});
+  } else if(v.status==='lobby') {
+    row('Parti toplanıyor · '+v.humans.length+' kişi','Lobiden çık',{type:'coop.leave',id},'',
+        'Yalnız lobiden ayrılacaksın. Nöbet kaydın devam edecek.');
+    row('Gelmeyen üyeleri yapay zekâ oynatır.');
+  } else {
+    const sira=odaSirasi(oda);
+    if(sira===v.me) row('Sıra sende · '+(v.n+1)+'. hamle','Savaşa dön',null,'ortakSavas');
+    else row('Hamle bekleniyor · '+(v.humans.find(x=>x.id===sira)?.name||'Parti üyesi'));
+  }
+  row('Parti durumu','Yenile',null,'nobet');
+  for(const x of v.humans) row(x.name+(x.id===v.me?' · Sen':'')+' · '+(CLASSES[x.cls]?.name||'Kahraman'));
+  return {baslik:v.title||'Kristal Nöbeti · Parti',yenile,sayac:v.status==='lobby'?'Başlamasına':'Hamle süresi'};
+}
 
 function kristalNobeti(p,now,v,row) {
+  if(v.humans) return ortakOda(v,row);
   const baslik=NOBET.name;
   if(!v.br) {
     row(NOBET.npc+' · '+NOBET.place);
@@ -43,6 +105,8 @@ function kristalNobeti(p,now,v,row) {
     if(parti && !parti.failed) {
       const muhafiz=NOBET.buffAt.some((dk,i)=>v.minute>=dk && v.buffs<=i);
       const ad=v.bossReady?MOBS[NOBET.boss].name:muhafiz?MOBS[NOBET.guard].name:'Dalga savaşı';
+      row('Ortak parti savaşı','Katıl',{type:'coop.join'},'',
+        'Partinin savaşına katılsın mı? Gelmeyen üyeleri yapay zekâ oynatır.');
       row(ad+' · '+v.waves+'/'+v.of+' dalga','Savaş',{type:'battle.start',mode:'nobet'},'',
         ad+' · Partinin yenilgileri '+parti.lost+'/'+v.failAt+'. Savaşa girilsin mi?');
     } else row('Partin düştü.');
@@ -66,5 +130,16 @@ function kristalNobeti(p,now,v,row) {
   return {baslik,yenile,sayac};
 }
 ";
+        internal bool OrtakVar(int oyuncu) => !Cagir("odaKimligi",JsNumber.Create(oyuncu)).IsNull();
+
+        internal string NobetSorgu(int oyuncu) => Cagir("nobetSorgu",JsNumber.Create(oyuncu)).AsString();
+
+        internal YerelSavas OrtakKayit(int oyuncu) => SavasCoz(Cagir("ortakKayit",JsNumber.Create(oyuncu)));
+
+        internal string OrtakKomut(string oda,int no,string k,int hedef) =>
+            Cagir("ortakKomut",new JsString(oda),JsNumber.Create(no),new JsString(k),JsNumber.Create(hedef)).AsString();
+
+        internal long OrtakSure(string oda,int oyuncu) =>
+            checked((long)Cagir("ortakSure",new JsString(oda),JsNumber.Create(oyuncu)).AsNumber());
     }
 }

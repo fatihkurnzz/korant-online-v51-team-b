@@ -27,6 +27,7 @@ namespace Korant.Sahne
             long id=ekran;
             int pid=oyuncu;
             bool bitti=false;
+            bool ortak=kayit.Oda!=null;
             string hata=null;
             try
             {
@@ -56,12 +57,19 @@ namespace Korant.Sahne
                 hud.sonucDugmesi.AddListener(_=>cik=true);
                 hud.TarafSec(halk==1 ? Taraf.Kragmir : Taraf.Elentha);
                 hud.YerelKontrol(kayit);
-                yon.YerelBaslat(kayit,(i,k,h)=>dunya.Hamle(id,pid,kayit.Id,i,k,h,Simdi,Tohum));
+                yon.YerelBaslat(kayit,(i,k,h)=>ortak
+                    ? dunya.OrtakHamle(id,pid,kayit,i,k,h,Simdi,Tohum)
+                    : dunya.Hamle(id,pid,kayit.Id,i,k,h,Simdi,Tohum));
                 while (!kapandi && dunya.Guncel(id) && yon && !cik && yon.Asama!=SavasAsamasi.Hata)
                 {
+                    if(ortak && !bitti && sonuc==null)
+                    {
+                        long son=kayit.HamleSonu;
+                        if(son<0 || (son>0 && Simdi>=son)) break;
+                    }
                     if (!bitti && sonuc!=null)
                     {
-                        var r=await dunya.Gonder(id,pid,"{\"type\":\"battle.finish\",\"id\":"+kayit.Id+",\"actions\":[]}",Simdi,Tohum);
+                        var r=await dunya.Gonder(id,pid,kayit.Bitir??"{\"type\":\"battle.finish\",\"id\":"+kayit.Id+",\"actions\":[]}",Simdi,Tohum);
                         if (kapandi || !dunya.Guncel(r) || !hud) return;
                         if (!r.Tamam) { hata=r.Mesaj ?? "Sonuç doğrulanamadı."; break; }
                         var odul=JsonUtility.FromJson<Odul>(r.SonucJson);
@@ -104,8 +112,9 @@ namespace Korant.Sahne
                 }
             }
             if (kapandi || !dunya.Guncel(id)) return;
-            await Gir(pid.ToString());
-            if (hata!=null) durum.text=hata;
+            await Gir(pid.ToString(),ortak || (kayit.Kip=="nobet" && bitti));
+            if(!kapandi && oyuncu==pid && hata!=null)
+                (defter.activeSelf?bildirim:durum).text=hata;
         }
     }
 }

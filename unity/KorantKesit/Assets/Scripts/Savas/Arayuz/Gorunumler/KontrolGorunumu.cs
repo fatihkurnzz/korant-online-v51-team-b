@@ -38,6 +38,16 @@ namespace Korant.Savas.Arayuz
             if (_otomatik != null) _otomatik.onClick.AddListener(() => OtomatikTiklandi?.Invoke());
         }
 
+        long _sonSaniye=-1;
+
+        // Ortak savaşın sabit hız alanında kalan hamle süresi gösterilir.
+        public void HamleSayaci(long saniye)
+        {
+            if(_hizP==null || saniye==_sonSaniye) return;
+            _sonSaniye=saniye;
+            _hizP.Yaz(saniye+" sn");
+        }
+
         public void Ayarla(bool otomatik, bool otoIksir, int hiz, bool hizIzinli)
         {
             if (_otomatikP != null) _otomatikP.Durum = otomatik ? "otomatik_acik" : "normal";

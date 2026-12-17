@@ -13,6 +13,16 @@ namespace Korant.Motor
         public int Id { get; }
         public bool Muhurlu { get; }
         public string Kip { get; }
+        public bool EskiOrtak { get; internal set; }
+        public string Oda { get; internal set; }
+        public string Bitir { get; internal set; }
+        // Ortak savaşta 0 sonuç bekleniyor, -1 sıra başka bir üyede.
+        long hamleSonu;
+        public long HamleSonu
+        {
+            get => System.Threading.Interlocked.Read(ref hamleSonu);
+            internal set => System.Threading.Interlocked.Exchange(ref hamleSonu,value);
+        }
         // ui-battle.js FAST_OFF ve combat.js ortak savaş kuralı.
         public bool HizSerbest => Kip switch {
             "arena" or "live" or "banner" or "siege" or "feud" or "duel" or "pk" or "anit" or "coop" => false,

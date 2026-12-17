@@ -32,7 +32,7 @@ function parcalaTeklifi(it) {
   return {kademe:b.g,tasAdi:STONES[b.g].name,alt:Math.floor(b.tas),ust:Math.ceil(b.tas),akce:b.akce};
 }
 function odulSatirlari(data) {
-    const ad={dust:'Toz',charm:'Muska',ember:'Kor',akce:'Akçe',yakut:'Yakut',san:'Şan',
+    const ad={dust:'Toz',charm:'Muska',ember:'Köz',akce:'Akçe',yakut:'Yakut',san:'Şan',
       ore:'Cevher',seal:'Mühür Taşı',energy:'Enerji',nisan:'Nişan',berat:'Yoldaş Beratı',
       mark:'Damga',shard:'Parça'};
     const satirlar=(data.loot||[]).map(x=>{

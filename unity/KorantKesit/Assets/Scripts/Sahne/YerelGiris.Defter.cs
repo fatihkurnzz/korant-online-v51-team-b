@@ -173,7 +173,8 @@ namespace Korant.Sahne
             if(komut!=null && !(k=="arena" && rakiplerHazir))
             {
                 sorguAni=Simdi;
-                var veri=await dunya.Gonder(ekran,oyuncu,komut,sorguAni,Tohum);
+                var veri=k=="nobet" ? await dunya.NobetOku(ekran,oyuncu,sorguAni,Tohum)
+                    : await dunya.Gonder(ekran,oyuncu,komut,sorguAni,Tohum);
                 if(kapandi || !dunya.Guncel(veri)) return false;
                 if(!veri.Tamam)
                 {
@@ -356,6 +357,17 @@ namespace Korant.Sahne
                 await AyrintiGoster(s.esyaId,portreResim[i].texture as Texture2D,false);
                 return;
             }
+            if(s.hedef=="ortakSavas" && bolum=="nobet")
+            {
+                // Süre arka planda geçmiş olabilir. Sıra ve hamleleri aynı kayıt kuyruğundan tazele.
+                if(!await Getir("nobet",true)) return;
+                long istek=ekran;
+                var ortak=await dunya.OrtakOku(istek,oyuncu);
+                if(kapandi || !dunya.Guncel(istek) || ortak==null) return;
+                if(ortak.HamleSonu<=Simdi) { await DonemYenile(); return; }
+                await Baslat(ortak);
+                return;
+            }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }
             if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
             if(s.hedef=="kapat") { KapatDefter(); return; }
@@ -450,6 +462,22 @@ namespace Korant.Sahne
             {
                 gecmis.Clear();
                 await Getir("kutlama",true,0,r.SonucJson);
+                return;
+            }
+            if(tur.StartsWith("coop.",StringComparison.Ordinal) || tur.StartsWith("nobet.",StringComparison.Ordinal))
+            {
+                if(!await Getir("nobet",true)) return;
+                if(tur=="coop.done")
+                {
+                    var sonuc=JsonUtility.FromJson<Odul>(r.SonucJson);
+                    bildirim.text="Parti savaşı · Payın "+sonuc.akce+" Akçe";
+                }
+                else if(tur=="nobet.claim")
+                {
+                    var metin=await dunya.Menu(ekran,kayitDurumu,"savasOdulu",an,r.SonucJson);
+                    if(!kapandi && dunya.Guncel(r))
+                        bildirim.text=string.Join(" · ",JsonUtility.FromJson<Ganimet>(metin).satirlar);
+                }
                 return;
             }
             if(tur=="arena.list")

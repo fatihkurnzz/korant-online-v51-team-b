@@ -31,6 +31,7 @@ namespace Korant.Savas
 
         public Func<int,string,int,Task<uint>> Kaydet;
         public IReadOnlyList<KayitliHamle> Gecmis;
+        public bool EskiOrtak;
         int _hamleNo;
 
         public bool Basladi => _motor != null;
@@ -87,7 +88,7 @@ namespace Korant.Savas
                 // Yalnız motor işçisinde bekle. Kaydedilmeden rastgele sonuç üretilmez.
                 nz = Kaydet(_hamleNo, secim.BeceriId, secim.HedefId).GetAwaiter().GetResult();
             }
-            var r = _motor.Ilerle(secim.BeceriId, secim.HedefId, nz);
+            var r = _motor.Ilerle(secim.BeceriId, secim.HedefId, EskiOrtak ? (uint?)null : nz);
             _hamleNo++;
             return r;
         }

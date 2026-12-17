@@ -137,17 +137,19 @@ namespace Korant.Sahne
             if (!bitis && !kapandi) await Baslat();
         }
 
-        async Task Baslat()
+        Task Baslat() => Baslat(null);
+
+        async Task Baslat(YerelSavas ortak)
         {
             long istek=ekran;
-            var kayit=await dunya.SavasOku(istek,oyuncu);
+            var kayit=ortak??await dunya.SavasOku(istek,oyuncu);
             if(kapandi || !dunya.Guncel(istek)) return;
             // Rünler yerel ekranda oynanır. Ek 3B sahne yalnız diğer savaşlarda gerekir.
             if(kayit!=null && kayit.Muhurlu) { await SavasAc(kayit); return; }
 #if UNITY_EDITOR
-            if (!System.IO.File.Exists(Yol)) { durum.text="Önce yerel savaş sahnesini kur."; return; }
+            if (!System.IO.File.Exists(Yol)) { (ortak!=null?bildirim:durum).text="Önce yerel savaş sahnesini kur."; return; }
 #else
-            if (!Application.CanStreamedLevelBeLoaded(Yol)) { durum.text="Savaş sahnesi bulunamadı."; return; }
+            if (!Application.CanStreamedLevelBeLoaded(Yol)) { (ortak!=null?bildirim:durum).text="Savaş sahnesi bulunamadı."; return; }
 #endif
             if (kayit==null)
             {

@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Korant.Motor;
 
-static class NobetTest
+static partial class NobetTest
 {
     const long Basla=1800000000000, Kayit=Basla-300000, Son=Basla+900000;
     static void Bekle(bool dogru,string s)
@@ -13,10 +13,11 @@ static class NobetTest
         if(!dogru) throw new Exception("Kristal Nöbeti · "+s);
     }
 
-    public static void Sina(Dictionary<string,string> mod)
+    public static void Sina(string kok,Dictionary<string,string> mod)
     {
         Dene(mod,"sancak","warrior",46,"low");
         Dene(mod,"ocak","mage",60,"high");
+        Etkinlik(kok,mod).GetAwaiter().GetResult();
     }
     static void Dene(Dictionary<string,string> mod,string halk,string sinif,int seviye,string grup)
     {

@@ -83,6 +83,28 @@ namespace Korant.Motor
         public Task<YerelSavas> SavasOku(long id, int oyuncu)
             => Sirala(id, () => motor.SavasOku(oyuncu));
 
+        public Task<bool> OrtakVar(long id,int oyuncu) => Sirala(id,()=>motor.OrtakVar(oyuncu));
+
+        public Task<DunyaSonucu> NobetOku(long id,int oyuncu,long zaman,uint tohum)
+            => Sirala(id,()=>motor.Gonder(oyuncu,motor.NobetSorgu(oyuncu),new DunyaOrtami { Simdi=zaman, Tohum=tohum }));
+
+        public Task<YerelSavas> OrtakOku(long id,int oyuncu)
+            => Sirala(id,()=>motor.OrtakKayit(oyuncu));
+
+        public async Task<uint> OrtakHamle(long id,int oyuncu,YerelSavas savas,int no,string k,int hedef,long zaman,uint tohum)
+        {
+            // Sıra veya süre reddi bir dosya hatası değildir. Ret, yazım kuyruğu dışında bildirilir.
+            var sonuc=await Sirala(id,()=>{
+                var komut=motor.OrtakKomut(savas.Oda,no,k,hedef);
+                var r=motor.Gonder(oyuncu,komut,new DunyaOrtami { Simdi=zaman, Tohum=tohum });
+                if(!r.Tamam) return (kod:r.Kod,nonce:0u,son:0L);
+                return (kod:(string)null,nonce:savas.EskiOrtak?0u:motor.Nonce(r.SonucJson),son:motor.OrtakSure(savas.Oda,oyuncu));
+            }).ConfigureAwait(false);
+            if(sonuc.kod!=null) throw new InvalidOperationException(sonuc.kod);
+            savas.HamleSonu=sonuc.son;
+            return sonuc.nonce;
+        }
+
         public Task<uint> Hamle(long id, int oyuncu, int savas, int no, string k, int hedef, long zaman, uint tohum)
             => Sirala(id, () =>
             {

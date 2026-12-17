@@ -85,7 +85,13 @@ const zarf = o => ({ json: JSON.stringify(o), ok: o.ok, code: o.ok ? null : Stri
   sonuc: o.ok ? JSON.stringify(o.result) : null, durum: o.ok && o.state ? JSON.stringify(o.state) : null });
 const hata = e => { if (e instanceof GameError) return zarf({ ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}) }); throw e; };
 const K = Object.freeze({
-  webDogrula,
+  webDogrula, odaKimligi, nobetSorgu, ortakKayit,
+  ortakKomut(id,i,k,h) { return JSON.stringify({type:'coop.act',id,i,c:[k,h]}); },
+  ortakSure(id,pid) {
+    const r=odaOku(id);
+    if(r.status==='over') return 0;
+    return odaSirasi(r)===String(pid)?odaSiniri(r):-1;
+  },
   bosDunya() {
     const d=store.dump();
     return d.nextId===1 && !d.players.length && d.docs.every(([,rows])=>!rows.length);
@@ -218,8 +224,10 @@ globalThis.KorantDunya = K;
 
         // ---- iç ----
         internal YerelSavas SavasOku(int oyuncu)
+            => SavasCoz(Bekle("savas", null, JsNumber.Create(oyuncu)));
+
+        static YerelSavas SavasCoz(JsValue v)
         {
-            var v = Bekle("savas", null, JsNumber.Create(oyuncu));
             if (v.IsNull()) return null;
             var o = v.AsObject();
             var liste = o.Get("adimlar").AsArray();
@@ -229,7 +237,15 @@ globalThis.KorantDunya = K;
                 var a = liste.Get((uint)i).AsArray();
                 gecmis[i] = new KayitliHamle(a.Get(0).AsString(), checked((int)a.Get(1).AsNumber()), checked((uint)a.Get(2).AsNumber()));
             }
-            return new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis, o.Get("runes").AsBoolean(), o.Get("mode").AsString());
+            var savas = new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis, o.Get("runes").AsBoolean(), o.Get("mode").AsString());
+            if(savas.Kip=="coop")
+            {
+                savas.Oda=o.Get("oda").AsString();
+                savas.EskiOrtak=o.Get("eski").AsBoolean();
+                savas.Bitir=o.Get("bitir").AsString();
+                savas.HamleSonu=checked((long)o.Get("son").AsNumber());
+            }
+            return savas;
         }
 
         internal string Hamle(int savas, int sira, string k, int h) =>

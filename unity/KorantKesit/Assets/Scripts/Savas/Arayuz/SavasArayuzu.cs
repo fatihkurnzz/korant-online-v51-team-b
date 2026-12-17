@@ -463,6 +463,8 @@ namespace Korant.Savas.Arayuz
 
         void Update()
         {
+            if(_yerelKayit?.Oda!=null && _kontrol!=null)
+                _kontrol.HamleSayaci(DonemSaati.Saniye(_yerelKayit.HamleSonu,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
             if (!_sonucBekliyor) return;
             _sonucSayac -= Time.unscaledDeltaTime;
             if (_sonucSayac > 0f) return;
