@@ -187,7 +187,7 @@ function panel(p,key,now,data) {
   }
   let vs,etkinlik,avci;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
-  const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0,yuz,kenar)=>rows.push({son,ad,etiket,yuz,kenar,komut:komut?JSON.stringify(komut):'',hedef,uyari});
+  const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0,yuz,kenar,hikaye)=>rows.push({son,hikaye,ad,etiket,yuz,kenar,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
   const esya=it=>esyaAdi(it.b)+' +'+it.p;
   switch(key) {

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "paket": "5d0e6082ef118c5a9c08f23026a710f71116c839a4c6e1e51458f24ef24e1e42",
+    "kaynak": "863aba257f7a2afe6900d16d4a34bc3adee9ce2b1a4bcad86b35e7d3a7b4eeed",
+    "jpg": "9de994b4de3dfbe647ff91e6a5c750690261c747dd3c197835d96e63b38a3947",
+    "bayt": 208992
+  },
+  {
+    "id": 2,
+    "paket": "5d0e6082ef118c5a9c08f23026a710f71116c839a4c6e1e51458f24ef24e1e42",
+    "kaynak": "9b5ed199b6b48a814573df3ccc01c4b095071d88a81e82e6b3ef30eee8d793cd",
+    "jpg": "f7701f905ea02f75785761746f724772662ebb61ee6b4d9f77c666b8a4c01bca",
+    "bayt": 289194
+  },
+  {
+    "id": 3,
+    "paket": "bc9ac20a43b71b27ba944e61040ca29a7122850cc62079d9cccfd1d4e449b925",
+    "kaynak": "cdad0f2dab59c96052ba58672bf53907bbf187b1de6a73b24a540c0f87c4ec94",
+    "jpg": "0e20039292f554e4194190f3c35b5250a3bce1568b4a84ff6b1870852489fc21",
+    "bayt": 277648
+  },
+  {
+    "id": 4,
+    "paket": "bc9ac20a43b71b27ba944e61040ca29a7122850cc62079d9cccfd1d4e449b925",
+    "kaynak": "0baa12fce2122c8137218931a5afefa36f764d47295b760c32fca1e7dbcfed50",
+    "jpg": "2bd8f28c623fff30eab6c8b84466f9a5fd0b31f4d35ef933b177a135574f17d4",
+    "bayt": 236809
+  },
+  {
+    "id": 5,
+    "paket": "3f9b1cc9ef015f303fd1da121d582d2a7504d726ea64b7546d197823c93100a9",
+    "kaynak": "dee9d0f007a038734e57bdd1551131154a90caa862b04233deb1c111ad7b02ec",
+    "jpg": "a3125685f2cf25b9fe9bae4ef3e358292232ac3a97b02e3534a282b2dcd85216",
+    "bayt": 253734
+  },
+  {
+    "id": 6,
+    "paket": "3f9b1cc9ef015f303fd1da121d582d2a7504d726ea64b7546d197823c93100a9",
+    "kaynak": "12854c51348aece88b6ebba3107fbc24eb8b78483a6cff3277e8c9a53dd0646b",
+    "jpg": "87cf91879db8741349ffe8cef4562ba3b3d5c566ccbc6647b143d0a60fa1cde4",
+    "bayt": 293149
+  },
+  {
+    "id": 7,
+    "paket": "6debf85f552dc3f934ca6b041adcec48dfd5be953d715a90926c080c837cb274",
+    "kaynak": "b868be2ed93d05cee86b9b8b10c462aed44dbac05b1e63209ccf5d07aeca7f0e",
+    "jpg": "fb09b34787886a3c354bea65802a8adaafd710d5cd0fc5539ef76f9a6dcc0589",
+    "bayt": 189644
+  },
+  {
+    "id": 8,
+    "paket": "6debf85f552dc3f934ca6b041adcec48dfd5be953d715a90926c080c837cb274",
+    "kaynak": "a7a7e4eae23dd4be8eccce9226e8dfabbb75acfb1d7b316ad28110f20360a314",
+    "jpg": "a9ee29db42c08ff383b97c10cb7ee3436592d7bc049f8ce7c4060c36def44026",
+    "bayt": 277553
+  }
+]

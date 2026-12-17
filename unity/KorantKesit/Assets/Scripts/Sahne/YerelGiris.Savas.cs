@@ -12,7 +12,7 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris
     {
-        [Serializable] class Odul { public int stars, xp; public long akce; public bool first; }
+        [Serializable] class Odul { public int stars, xp, chapter; public long akce; public bool first, win; }
         [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan; public bool berabere,kismi; }
         async Task SavasAc(YerelSavas kayit)
         {
@@ -27,6 +27,8 @@ namespace Korant.Sahne
             long id=ekran;
             int pid=oyuncu;
             bool bitti=false;
+            int destanBolum=0;
+            bool destanZafer=false;
             bool halkSavasi=kayit.Kip=="anit" || kayit.Kip=="banner";
             bool baskin=kayit.Kip=="baskin";
             string baskinSonucu=null;
@@ -52,7 +54,7 @@ namespace Korant.Sahne
                 SavasSonucu sonuc=null;
                 ses.SavasaGec();
                 ses.Ortam(null);
-                ses.Muzik(kayit.Kip=="well"?"m06_zindan":kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
+                ses.Muzik(kayit.Kip=="destan"?"m13_hikaye_destan":kayit.Kip=="well"?"m06_zindan":kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;
                 yon.YerelSonuc=s=>sonuc=s;
@@ -77,6 +79,7 @@ namespace Korant.Sahne
                         if (kapandi || !dunya.Guncel(r) || !hud) return;
                         if (!r.Tamam) { hata=r.Mesaj ?? "Sonuç doğrulanamadı."; break; }
                         var odul=JsonUtility.FromJson<Odul>(r.SonucJson);
+                        if(kayit.Kip=="destan") { destanBolum=odul.chapter; destanZafer=odul.win; }
                         var metin=await dunya.Menu(id,r.DurumJson,"savasOdulu",Simdi,r.SonucJson);
                         if(kapandi || !dunya.Guncel(id) || !hud) return;
                         var ganimet=JsonUtility.FromJson<Ganimet>(metin);
@@ -86,8 +89,9 @@ namespace Korant.Sahne
                             Baslik=baskin?"BASKIN BİTTİ":ganimet.kismi?"KISMİ TAMAMLAMA":null,
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
                             YalnizDonus=true, Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
-                            AkceNot=odul.first?"İlk geçiş ödülü dahil":null,
-                            Deneyim="+"+odul.xp+" XP", SehirAdi=baskin?"Katkı dökümü":"Geri dön",
+                            AkceNot=destanBolum>0 && !odul.first?"Tekrar · Ödül yok":
+                                odul.first && (destanBolum==0 || destanZafer)?"İlk geçiş ödülü dahil":null,
+                            Deneyim="+"+odul.xp+" XP", SehirAdi=destanBolum>0?"Destana dön":baskin?"Katkı dökümü":"Geri dön",
                             AltYazi=!string.IsNullOrEmpty(ganimet.ayrinti)?ganimet.ayrinti:gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu"
                         };
                         bilgi.Esyalar.AddRange(ganimet.satirlar ?? Array.Empty<string>());
@@ -128,6 +132,12 @@ namespace Korant.Sahne
                     gecmis.Clear();
                     gecmis.Push(("baskin",0));
                     await Getir("baskinSonuc",true,0,baskinSonucu);
+                }
+                else if(destanBolum>0)
+                {
+                    gecmis.Clear();
+                    gecmis.Push(("destan",destanBolum-1));
+                    await Getir((destanZafer?"destanSon:":"bolum:")+destanBolum,true);
                 }
                 else if(kayit.Kip=="live") await Getir("canli",true);
                 else if(halkSavasi || kayit.Kip=="akin") await Getir(kayit.Kip,true);

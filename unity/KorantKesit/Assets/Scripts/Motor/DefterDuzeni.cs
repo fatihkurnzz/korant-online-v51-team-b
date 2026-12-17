@@ -13,7 +13,15 @@ namespace Korant.Motor
         public static (float y,float h) Satir(int i,int adet) =>
             adet==EnCok ? (.714f-.122f*i,.115f) : (.681f-.152f*i,.148f);
 
+        public static bool Anlati(string bolum) => bolum!=null &&
+            (bolum.StartsWith("bolum:",StringComparison.Ordinal) || bolum.StartsWith("ani:",StringComparison.Ordinal)
+            || bolum.StartsWith("destanSon:",StringComparison.Ordinal));
+
+        public static bool Destan(string bolum) => Anlati(bolum) || bolum=="destan" ||
+            (bolum!=null && bolum.StartsWith("bilmece:",StringComparison.Ordinal));
+
         public static int Kapasite(string bolum,int liste) =>
+            Anlati(bolum) ? 1 :
             bolum=="canta" || bolum=="anvil" ? Canta.Kapasite :
             ProfilPortresi.Kartlar(bolum) ? ProfilPortresi.Adet(bolum) : liste;
 

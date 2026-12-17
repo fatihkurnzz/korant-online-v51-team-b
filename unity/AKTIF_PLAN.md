@@ -212,12 +212,21 @@ Görev Defteri ortak kuralların seçtiği sıradaki hedefe götürür. Ana gör
 
 `--ana-gorev` iki halk için geçici kayıtlarda 64 göreve erişimi, ön koşulları, hedefleri ve tek teslimi sınar. Adsız için altı koşul tek tek eksiltilir. Test girdileri 64 görevin tümünün oynanarak bitirildiği anlamına gelmez. Cihazda bölümler arası geri dönüş, kaydırma, ödül sonrası sıra ve ses ayrıca sınanacak.
 
+### I25 · Vahran Destanı
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --destan` iki halkta sekiz bölümün kilitlerini, okuma sayfalarını, karşı halkın anısını, üç bulmacayı ve tek ödülü sınar. Hazırlanmış ilerleme ile I. bölümde zafer ve tekrar, VII. bölümde rün sonrası yenilgi gerçek motor hamleleriyle yürür. İlk hamleden sonra dünya serileştirilip yeniden açılır. Diğer savaşların sonuçları bu deneye dahil değildir.
+
+`node unity/tools/destan_resimleri.mjs --denetle` dört kaynak paketi, sekiz bölüm ve mobil JPEG özetlerini karşılaştırır. Yeniden üretim için aynı komutu bayraksız, FFmpeg ile çalıştır. Yalnız açık bölümün çizimi bellekte tutulur.
+
+Editör ve Android’de bölüm müziği, Türkçe metinler, görüntü netliği, geri tuşu, savaştan sonsöze geçiş, arka plana alma ve bellek tüketimi açık. Rün çözümü kayda geçer. Savaşı başlatmak için oyuncu onayı gerekir.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |
 | `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |
 | `kesif`, `kesifSure`, `kesifCik`, `kesifDon`, `kesifAl` | Keşif → Süre ve öngörü → Dönüş veya teslim | Üyelik ve süre sınırı |
 | `havKos`, `havAtla` | Hızlı Av → Aşama onayı, sonuç veya bekleme | Jeton, günlük hak ve arka plan geçişi |

@@ -11,7 +11,7 @@ import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
 import { YEMIN } from './yemin.js';
 import { MQ,MQ_BY,MQ_CHAPTERS,mqState,mqProg,mqNext,mqReady,mqCanGo,mqMinLevel } from './anagorev.js';
-import { DESTAN,chapterOpen,chapterDone,needsBattle } from './destan.js';
+import { DESTAN,chapterOpen,chapterDone,needsBattle,otherFaction,destanOf } from './destan.js';
 import { ACH,achHeld,achTitle } from './meta.js';
 import { FRAMES,frameOf } from './rankper.js';
 import { TERR, zoneBonusText, zoneWinner } from './realm.js';
@@ -159,6 +159,50 @@ function anaGorevler(p,key,row,link) {
   return n.ad;
 }
 
+function destanMenusu(p,key,row,link) {
+  const d=destanOf(p);
+  if(key==='destan'){
+    for(const c of DESTAN){
+      const ad=c.roman+' · '+c.name;
+      if(chapterOpen(p,c.id)) link(ad+(chapterDone(p,c.id)?' · Tamamlandı':''),'bolum:'+c.id);
+      else row(ad,p.lvl<c.lvl?'Sv. '+c.lvl+' · Kilitli':'Önce '+DESTAN[c.id-2].roman+'. bölüm');
+    }
+    return 'Destan · '+DESTAN.filter(c=>chapterDone(p,c.id)).length+' / '+DESTAN.length;
+  }
+  const [k,id,b]=key.split(':'), c=DESTAN.find(x=>String(x.id)===id);
+  if(!c || !chapterOpen(p,c.id)) return 'Kilitli bölüm';
+  const done=chapterDone(p,c.id), ani=k==='ani', son=k==='destanSon';
+  if(k==='bilmece'){
+    const iz=c.kind==='trail';
+    if(!c.puzzle || b===undefined || key!=='bilmece:'+id+':'+b || b.length>=c.puzzle.length ||
+        [...b].some((x,i)=>!c.puzzle[i].opts.some((_,j)=>String(j)===x) || (iz && +x!==c.puzzle[i].a)))
+      return 'Geçersiz adım';
+    const q=c.puzzle[b.length];
+    row(q.q);
+    q.opts.forEach((text,i)=>{
+      const picks=b+i;
+      if(iz && i!==q.a) row(text,'Seç',null,'izYanlis');
+      else if(picks.length<c.puzzle.length) row(text,'Seç',null,'bilmece:'+id+':'+picks);
+      else row(text,'Seç',{type:'destan.solve',id:c.id,picks:[...picks].map(Number)});
+    });
+    return c.name+' · '+(b.length+1)+' / '+c.puzzle.length;
+  }
+  if(key!==k+':'+id || (!done && (ani||son))) return 'Anı kilitli';
+  const f=ani?otherFaction(p.faction):p.faction, tale=c.tale[f];
+  const lines=son?tale.outro:done?[...tale.intro,...tale.outro]:tale.intro;
+  const hikaye={resim:c.id,ani:done&&!ani?'ani:'+id:'',
+    alt:ani?'Öteki halkın anısı':done?'Tamamlandı · Ödül alındı':'İlk bitiriş · '+odulMetni(c.reward)};
+  lines.forEach((line,i)=>{
+    const sayfa=(etiket,hedef='',komut=null,uyari='')=>row(line,etiket,komut,hedef,uyari,0,undefined,undefined,hikaye);
+    if(i+1<lines.length) sayfa('İlerle','destanIleri');
+    else if(ani || son) sayfa('Bölümlere dön','destanaDon');
+    else if(c.puzzle && (!needsBattle(c) || !d.pz[id]))
+      sayfa(done?'Yeniden çöz':c.kind==='trail'?'İz sür':c.kind==='runes'?'Rünleri oku':'Bulmacayı çöz','bilmece:'+id+':');
+    else sayfa(done?'Yeniden savaş':'Savaşa gir','',{type:'battle.start',mode:'destan',ch:c.id},
+      done?'Bu savaşta tekrar ödül verilmez. Başlansın mı?':c.name+' · Savaşa girilsin mi?');
+  });
+  return c.roman+' · '+c.name+' · '+FACTIONS[f].name;
+}
 function diyar(p,key,now,row,link,data) {
   const [k,a,b]=key.split(':'), tier=Number(a), z=Number(b);
   const savas=(ad,mode,level,arg={})=>{
@@ -252,34 +296,8 @@ function diyar(p,key,now,row,link,data) {
     case 'monument':
       savas('Haftalık Taş Yemini','yemin',YEMIN.unlock);
       return 'Taş Yemini';
-    case 'destan':
-      for(const c of DESTAN) {
-        const ad=c.roman+' · '+c.name;
-        if(chapterOpen(p,c.id)) link(ad+(chapterDone(p,c.id)?' · Tamamlandı':''),'bolum:'+c.id);
-        else row(ad,'Sv. '+c.lvl+' · Kilitli');
-      }
-      return 'Destan';
-    case 'bolum': {
-      const c=DESTAN.find(x=>x.id===tier);
-      if(!chapterOpen(p,c.id)) throw Error('Kilitli bölüm');
-      const tale=c.tale[p.faction];
-      for(const line of tale.intro) row(line);
-      if(chapterDone(p,c.id)) {for(const line of tale.outro) row(line);}
-      else if(c.puzzle && !p.destan.pz[c.id]) link('İpuçlarını değerlendir','bilmece:'+c.id+':');
-      else if(needsBattle(c)) savas(c.name,'destan',c.lvl,{ch:c.id});
-      return c.name;
-    }
-    case 'bilmece': {
-      const c=DESTAN.find(x=>x.id===tier),q=c.puzzle[b.length];
-      if(!chapterOpen(p,c.id)) throw Error('Kilitli bölüm');
-      row(q.q);
-      q.opts.forEach((text,i)=>{
-        const picks=b+i;
-        if(picks.length<c.puzzle.length) link(text,'bilmece:'+c.id+':'+picks);
-        else row(text,'Seç',{type:'destan.solve',id:c.id,picks:[...picks].map(Number)});
-      });
-      return c.name+' · '+(b.length+1)+' / '+c.puzzle.length;
-    }
+    case 'destan': case 'bolum': case 'bilmece': case 'ani': case 'destanSon':
+      return destanMenusu(p,key,row,link);
     case 'gunluk':
       anaTakip(p,row);
       link('Ana görevler · '+mqReady(p)+' ödül hazır','ana');link('Günlük görevler','quests');link('Haftalık görevler','weekly');
