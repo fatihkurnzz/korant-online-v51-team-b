@@ -50,6 +50,9 @@ namespace Korant.Motor
         }
 
         readonly Katman ana=new Katman(true), sac=new Katman(false), sakal=new Katman(false);
+        // Portredeki göz hattı, gövdeye uygulanan saç ve sakal ile aynı kaynaktan gelir.
+        public float GozX => (ana.X+ana.U)*.5f;
+        public float GozY => (ana.Y+ana.V)*.5f;
         readonly byte[] cikti=new byte[En*Boy*4];
         readonly Func<string,byte[]> getir;
 
@@ -106,7 +109,7 @@ namespace Korant.Motor
         // Göz hattına göre ters dönüşüm. Ağız ve gözlerin üzerini kapatma.
         void Ekle(Katman parca,int renk,bool cene,bool orc,bool savasci)
         {
-            float mx=(ana.X+ana.U)*.5f,my=(ana.Y+ana.V)*.5f;
+            float mx=GozX,my=GozY;
             float dx=ana.U-ana.X,dy=ana.V-ana.Y;
             float olcek=Math.Min(1.1f,Math.Max(.89f,dx/24)), mesafe=(float)Math.Sqrt(dx*dx+dy*dy);
             float cos=dx/mesafe,sin=dy/mesafe;

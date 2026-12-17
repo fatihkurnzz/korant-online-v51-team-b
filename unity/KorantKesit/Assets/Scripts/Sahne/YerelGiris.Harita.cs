@@ -89,9 +89,10 @@ namespace Korant.Sahne
         void HaritaCiz()
         {
             if(rota==null || guvenli.width<=0 || guvenli.height<=0) return;
+            SehirBoyutu();
             rota.Boyut((float)en/boy,(float)ortam.width/ortam.height);
             fon.uvRect=new Rect(rota.X,rota.Y,rota.W,rota.H);
-            rota.Yerlestir(guvenli.xMin/en,guvenli.yMin/boy,guvenli.width/en,guvenli.height/boy);
+            rota.Yerlestir(guvenli.xMin/en,guvenli.yMin/boy,guvenli.width/en,guvenli.height/boy,guvenli.width,guvenli.height);
             for(int i=0;i<rota.Adet;i++)
             {
                 var q=rota.Kutu[i];
@@ -171,6 +172,9 @@ namespace Korant.Sahne
             var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\""+eylem+"\"}",Simdi,Tohum);
             if(kapandi || !dunya.Guncel(ekran)) return;
             if(!r.Tamam) { bilgi.text=r.Mesaj??"İşlem yapılamadı."; return; }
+            kayitDurumu=r.DurumJson;
+            await SehirOku();
+            if(kapandi) return;
             var b=JsonUtility.FromJson<BinaSonuc>(r.SonucJson);
             if(eylem=="zafer.claim") { bilgi.text="+"+b.akce+" Akçe   ·   +"+b.energy+" Enerji"; return; }
             bilgi.text=(b.zafer.claimedToday?"Bugünkü ödülünü aldın.":"Günlük ödülün hazır.")+

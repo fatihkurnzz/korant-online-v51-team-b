@@ -66,23 +66,62 @@ namespace Korant.Motor
             X=Sinir(x-W/2,1-W); Y=Sinir(y-H/2,1-H);
         }
         public readonly (float x,float y,float w,float h)[] Kutu=new (float,float,float,float)[12];
-        // Önce doğal konumu dene. Çentik veya kırpma levhaları çakıştırırsa en yakın boşluğu seç.
-        public void Yerlestir(float sol,float alt,float gen,float yuk)
+        // Referans boyutları güvenli alanın piksel ölçülerine göre sınırla.
+        // Büyük ekranlarda konumları koru, dar ekranlarda her menü sırasına en az 44 px ayır.
+        public readonly struct Serit
         {
+            public readonly float Profil, Kaynak, Sohbet, Ust, Alt, Tus, Cubuk, Baslangic, Savas;
+            public Serit(float en,float boy)
+            {
+                en=Math.Max(500,en);
+                boy=Math.Max(300,boy);
+                Profil=Math.Max(.28f,188/en);
+                Kaynak=Math.Max(.24f,208/en);
+                Savas=.16f;
+                Cubuk=Math.Max(.40f,264/en);
+                Sohbet=Math.Min(Math.Max(.25f,182/en),1-Savas-Cubuk-.004f);
+                Baslangic=Math.Min(1-Savas-Cubuk-.002f,Math.Max(Sohbet+.002f,(1-Cubuk)/2));
+                Ust=Math.Max(.195f,88/boy);
+                Alt=Math.Max(.12f,54/boy);
+                Tus=Math.Max(.108f,44/boy);
+            }
+
+            public (float x,float y,float w,float h) Alan(int i) => i switch {
+                0 => (0,1-Ust,Profil,Ust),
+                1 => (1-Kaynak,1-Ust/2,Kaynak,Ust/2),
+                2 => (1-Kaynak,1-Ust,Kaynak,Ust/2),
+                3 => (0,0,Sohbet,Ust),
+                4 => (Baslangic,0,Cubuk,Alt),
+                5 => (1-Savas,0,Savas,Alt),
+                6 => (.42f,1-Tus,.16f,Tus),
+                _ => throw new ArgumentOutOfRangeException(nameof(i))
+            };
+
+            public bool Bos(float x,float y,float w,float h)
+            {
+                if(y<Alt || (x<Sohbet && y<Ust)) return false;
+                return y+h<=1-Ust || (x>=Profil && x+w<=1-Kaynak && y+h<=1-Tus);
+            }
+        }
+
+        // Önce doğal konumu dene. Çentik veya kırpma levhaları çakıştırırsa en yakın boşluğu seç.
+        public void Yerlestir(float sol,float alt,float gen,float yuk,float en,float boy)
+        {
+            var serit=new Serit(en,boy);
             for(int i=0;i<Adet;i++)
             {
                 var a=Noktalar[i];
                 float w=a.Ad.Length>12?.154f:.132f;
-                const float h=.108f;
+                float h=serit.Tus;
                 float x=Sinir(((a.X-X)/W-sol)/gen-w/2,1-w);
-                float y=.075f+Sinir(((a.Y-Y)/H-alt)/yuk-h/2-.075f,.925f-h);
+                float y=serit.Alt+Sinir(((a.Y-Y)/H-alt)/yuk-h/2-serit.Alt,1-serit.Alt-h);
                 float enIyi=float.MaxValue;
                 for(int t=-1;t<21*18;t++)
                 {
                     float u=t<0?x:t%21*(1-w)/20;
-                    float v=t<0?y:.075f+t/21*(.925f-h)/17;
+                    float v=t<0?y:serit.Alt+t/21*(1-serit.Alt-h)/17;
                     float fark=4*(x-u)*(x-u)+(y-v)*(y-v);
-                    if(fark>=enIyi || (u<.225f && v+h>.855f) || (u+w>.78f && v+h>.885f) || ((u<.16f || u+w>.69f) && v<.118f)) continue;
+                    if(fark>=enIyi || !serit.Bos(u,v,w,h)) continue;
                     bool uygun=true;
                     for(int j=0;j<i;j++)
                     {
@@ -94,6 +133,13 @@ namespace Korant.Motor
                     enIyi=fark;
                     Kutu[i]=(u,v,w,h);
                     if(t<0) break;
+                }
+                if(enIyi==float.MaxValue)
+                {
+                    // Aşırı kırpmada eski ekranın düğmeleri kalmasın. Boş orta alan iki sırayı alır.
+                    for(int n=0;n<Adet;n++)
+                        Kutu[n]=((n%6+.04f)/6,n<6?.505f:.495f-h,.92f/6,h);
+                    return;
                 }
             }
         }

@@ -167,6 +167,28 @@ static class MenuTest
             Bekle(gorulen.SetEquals(adimlar) && Durum().GetProperty("tut").GetProperty("end").GetString()=="done",
                 "Öğretici bitmedi");
             Bekle((await Menu("yol")).GetProperty("rows")[0].GetProperty("hedef").GetString()=="sefer","Sonraki pencere");
+            var hud=(await Menu("hud")).GetProperty("hud");
+            var kayit=Durum();
+            foreach(var (gosterge,alan) in new[]{("ad","name"),("seviye","lvl"),("xp","xp"),("akce","akce"),("enerji","energy"),("yakut","yakut")})
+                Bekle(hud.GetProperty(gosterge).ToString()==kayit.GetProperty(alan).ToString(),"Şehir · "+gosterge);
+            Bekle(hud.GetProperty("hedef").GetInt32()>0 && hud.GetProperty("guc").GetInt32()>0,"Deneyim ve güç");
+            foreach(var k in new[]{"sehirMenu","karakter","ansiklopedi","yaratiklar:1","gunluk","sosyal","kervan","kanal","yol"})
+            {
+                var sayfa=await Menu(k);
+                Bekle(sayfa.GetProperty("rows").GetArrayLength()>0 && sayfa.GetProperty("baslik").GetString()!="",k);
+            }
+            var erzak=(await Menu("kervan")).GetProperty("rows")[0];
+            string komut=erzak.GetProperty("komut").GetString();
+            Bekle(komut.Contains("shop.buy") && erzak.GetProperty("uyari").GetString().Contains("Yakut"),"Kervan onayı");
+            // Yalnız geçici oyun dünyasında, kazanılan Yakut ile günlük sayacı denetle.
+            if(sadeceRehber)
+            {
+                await Yap(komut);
+                var sonra=(await Menu("kervan")).GetProperty("rows")[0];
+                Bekle(sonra.GetProperty("ad").GetString().Contains("Bugün 1/") &&
+                    Durum().GetProperty("yakut").GetInt32()==kayit.GetProperty("yakut").GetInt32()-30,"Yerel erzak");
+            }
+            Console.WriteLine($"T37 · {halk} karakter, cüzdan, ilk bölge ve şehir bağlantıları GEÇTİ");
             Console.WriteLine($"T12 · {halk} {sinif}, 13 adım, dört yeniden açılış, Halvor, Bran, yerel sohbet ve tek ödül GEÇTİ");
             if(sadeceRehber) return;
             foreach(string k in new[]{"nitelik","uzman","yol","sefer","bolge:0","kesif","zindan","monument","destan","bolum:1","han","ahir","karaborsa","gunluk","ana","weekly","monthly","takvim","unvan"})

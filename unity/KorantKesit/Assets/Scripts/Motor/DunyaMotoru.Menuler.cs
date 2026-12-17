@@ -8,8 +8,10 @@ namespace Korant.Motor
 import { mainHero, mainId, clsOf } from './roster.js';
 import { SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf } from './items.js';
 import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
-import { STATS,TREES,TREE_MAX,RESET_COST } from './content.js';
-import { equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
+import { used } from './util.js';
+import { MOBS,zoneMobs } from './zones.js';
+import { STATS,xpNeed,ENERGY,SHOP,TREES,TREE_MAX,RESET_COST } from './content.js';
+import { partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
 import { SKILLS } from './skills.js';
 import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
@@ -23,6 +25,31 @@ function panel(p,key,now,data) {
   const esya=it=>itemBase(it.b).name+' +'+it.p;
   const seviye=p.mine.lvl;
   switch(key) {
+    case 'hud': break;
+    case 'sehirMenu':
+      baslik='Şehir menüsü';
+      link('Yetenekler','skills');link('Posta','posta');link('Başarımlar ve unvanlar','unvan');
+      link('Topluluk','sosyal');row('Karakter seçimi','Dön',null,'karakterSec');
+      break;
+    case 'karakter':
+      baslik=p.name+' · Sv. '+p.lvl;
+      row('Güç '+partyPower(p)+' · Deneyim '+p.xp+' / '+xpNeed(p.lvl));
+      link('Nitelikler','nitelik');link('Yetenekler','skills');link('Eşya Çantası','canta');
+      row('Karakter seçimi','Dön',null,'karakterSec');
+      break;
+    case 'ansiklopedi':
+      baslik='Ansiklopedi · Yaratıklar';
+      for(const z of ZONES) link(z.name,'yaratiklar:'+z.id);
+      break;
+    case 'kervan':
+      baslik='Kervan · '+p.yakut+' Yakut';
+      for(const x of SHOP) {
+        const n=used(p,'shop_'+x.id);
+        const ad=x.name+' · '+x.cost+' Yakut · Bugün '+n+'/'+x.max;
+        if(n>=x.max || p.yakut<x.cost) row(ad,n>=x.max?'Tükendi':'Yakut yetersiz');
+        else row(ad,'Satın al',{type:'shop.buy',id:x.id},'',x.name+' · '+x.desc+' · '+x.cost+' Yakut harcansın mı?');
+      }
+      break;
     case 'canta':
     case 'anvil': {
       const equipped=equippedIds(p);
@@ -165,9 +192,18 @@ function panel(p,key,now,data) {
       if(hazir && step!=='child' && step!=='carsi') row('Öğretici  ·  '+(t.s+1)+' / '+TUT_STEPS.length,step==='chat'?'Bitir':'İlerle',{type:'tut.next',s:t.s+1});
       break;
     }
-    default: baslik=diyar(p,key,now,row,link,al,data);
+    default:
+      if(key.startsWith('yaratiklar:')) {
+        const z=ZONES.find(zone=>zone.id===Number(key.split(':')[1]));
+        if(!z) break;
+        baslik=z.name+' · Yaratıklar';
+        const event=Object.keys(MOBS).filter(id=>MOBS[id].event&&!MOBS[id].tut&&MOBS[id].zone===z.id);
+        for(const id of [...zoneMobs(z.id),...event]) row(MOBS[id].name+' · '+(p.codex?.[id]?.k||0)+' kesim');
+      } else baslik=diyar(p,key,now,row,link,al,data);
   }
-  return JSON.stringify({rows,step,baslik,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  const hud={ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
+    enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
+  return JSON.stringify({rows,step,baslik,hud,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

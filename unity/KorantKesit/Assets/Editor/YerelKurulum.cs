@@ -78,6 +78,12 @@ namespace Korant.SahneEditor
             var giris = new GameObject("Korant").AddComponent<YerelGiris>();
             giris.koru = Cift("koru");
             giris.sehir = Cift("sehir");
+            giris.diyarSimgeleri=Resim("diyar_simgeleri");
+            var parcalar=new System.Collections.Generic.List<Texture2D>();
+            foreach(var parca in new[]{"karakter_karti","sehir_basligi","kaynak_grubu","sohbet_cercevesi",
+                "alt_kisayol_bari","savas_butonu","savas_butonu_hover","savas_butonu_pressed"})
+                parcalar.AddRange(Cift(parca));
+            giris.sehirParcalari=parcalar.ToArray();
             giris.oba = Cift("oba");
             giris.kral = Cift("kral");
             var sozler = JsonUtility.FromJson<Krallar>(Getir<TextAsset>(Kok+"krallar.json").text);

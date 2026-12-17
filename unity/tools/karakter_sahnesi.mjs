@@ -123,6 +123,9 @@ for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   const yol = 'sahneler/'+(h==='ocak'?'k04':'k03')+'.webp';
   dosyalar.set(yol,oku(yol));
   yaz(h+'_sehir',yol);
+  for(const bolum of ['karakter_karti','sehir_basligi','kaynak_grubu','sohbet_cercevesi',
+    'alt_kisayol_bari','savas_butonu','savas_butonu_hover','savas_butonu_pressed'])
+    yaz(h+'_'+bolum,'kit:'+ad+'_'+bolum);
   yaz(h+'_cerceve','kit:'+ad+'_ana_cerceve_v13_9slice');
   yaz(h+'_kemer','kit:'+ad+'_baslik_kemer_v13_9slice');
   yaz(h+'_oba','kit:map_'+ad+'_klan_obasi');
@@ -135,6 +138,11 @@ for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   for(const c of ['warrior','rogue','mage','priest']) for(const g of ['m','f'])
     yaz(h+'_'+c+'_'+g,'kahraman:'+h+'.'+c+'.'+g);
 }
+const simgeler='img/diyar-simgeleri.webp';
+dosyalar.set(simgeler,oku(simgeler));
+yaz('diyar_simgeleri',simgeler);
+if(liste.at(-1).en!==624 || liste.at(-1).boy!==328) throw Error('Başkent simge hücreleri değişti');
+console.log('T37 · 12 HUD parçası, 4 savaş durumu ve 24 simge hücresi');
 // CSS sırası üst, sağ, alt, sol. Unity sırası sol, alt, sağ, üst.
 // UV oranları, içe aktarıcı dokuyu küçültse de aynı sınırları korur.
 const stil=oku('css/astra.css').toString();

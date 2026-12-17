@@ -82,12 +82,18 @@ namespace Korant.Sahne
             diyar.SetActive(true);
             isim.text=orman?"Kemikli Koru":(halk==0?"Elentha":"Kragmir");
             durum.text=orman?"":p.name+"  ·  Sv. "+p.lvl;
+            don.SetActive(!harita.activeSelf);
             if(harita.activeSelf) isim.text="";
             if(harita.activeSelf && rehberTus.activeSelf)
             {
                 int yer=SehirHaritasi.OgreticiYeri(p.tut.s);
                 if(yer!=rota.Yer) Git(yer);
                 await Getir("rehber",true);
+                if(kapandi) return;
+            }
+            else if(harita.activeSelf)
+            {
+                await SehirOku();
                 if(kapandi) return;
             }
             bool anlat=orman && acik==null && (p.tut.s==0 || kazandi);

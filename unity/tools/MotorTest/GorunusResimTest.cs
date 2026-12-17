@@ -25,6 +25,8 @@ static class GorunusResimTest
             var g=s.Taslak();
             string id=g.race+"_"+g.cls+"_"+g.gender;
             var ilk=resim.Ciz(g,s.ilk).ToArray();
+            if(resim.GozX<108 || resim.GozX>404 || resim.GozY<46 || resim.GozY>240)
+                throw new Exception("Portre göz hattı "+id);
             using var sha=System.Security.Cryptography.SHA256.Create();
             if(!kare.Add(Convert.ToHexString(sha.ComputeHash(ilk)))) throw new Exception("Yinelenen karakter "+id);
             void Dene(KarakterGorunusu yeni,bool fark,string alan)

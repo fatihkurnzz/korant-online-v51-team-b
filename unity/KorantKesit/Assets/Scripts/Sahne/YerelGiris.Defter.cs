@@ -18,7 +18,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public string baslik,step,ozet; public Secenek[] rows; }
+        [Serializable] class Sayfa { public SehirBilgisi hud; public string baslik,step,ozet; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[5];
@@ -99,12 +99,7 @@ namespace Korant.Sahne
 
         void DefterKur()
         {
-            var kok=harita.transform;
-            Tus(kok,"Çanta",.785f,.89f,.105f,.105f,()=>Ac("canta"));
-            Tus(kok,"Görev",.89f,.89f,.105f,.105f,()=>Ac("gunluk"));
-            rehberTus=Tus(kok,"Öğretici",.006f,.008f,.15f,.105f,()=>Ac("rehber"));
-            Tus(kok,"Yetenek",.844f,.008f,.15f,.105f,()=>Ac("skills"));
-            savasYolu=Tus(kok,"Savaş",.695f,.008f,.145f,.105f,()=>Ac("yol"));
+            SehirKur(harita.transform);
             defter=Alan(diyar.transform,"Defter",0,0,1,1).gameObject;
             BosTus(defter.transform,KapatDefter);
             var p=Alan(defter.transform,"İşlemler",.15f,.075f,.70f,.85f);
@@ -182,6 +177,7 @@ namespace Korant.Sahne
             var json=await dunya.Menu(ekran,kayitDurumu,k,Simdi,ek);
             if(kapandi) return false;
             icerik=JsonUtility.FromJson<Sayfa>(json);
+            SehirGuncelle(icerik.hud);
             if(bolum!=k && !(bolum=="canta" && k=="anvil" || bolum=="anvil" && k=="canta"))
                 seciliEsya=0;
             bolum=k;
@@ -264,6 +260,7 @@ namespace Korant.Sahne
         {
             var s=icerik.rows[sayfa*(cantaAlan.activeSelf?YuvaSayisi:satirTus.Length)+i];
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s.hedef); return; }
+            if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
             if(s.hedef=="kapat") { KapatDefter(); return; }
             if(!string.IsNullOrEmpty(s.hedef))
             {
