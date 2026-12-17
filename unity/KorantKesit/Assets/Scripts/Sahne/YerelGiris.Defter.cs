@@ -164,7 +164,9 @@ namespace Korant.Sahne
             long sorguAni=kaynakAni>0?kaynakAni:Simdi;
             if(!tazele)
             {
-                var g=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"ping\"}",sorguAni,Tohum);
+                bool say=k=="sandik" && !oyunSuresi.Durdu;
+                if(say) oyunSuresi.Bildirildi(oyuncu,sorguAni);
+                var g=await dunya.Gonder(ekran,oyuncu,say?OyunSuresi.Komut:"{\"type\":\"ping\"}",sorguAni,Tohum);
                 if(!Basarili(g)) return false;
                 kayitDurumu=g.DurumJson;
             }
@@ -212,6 +214,7 @@ namespace Korant.Sahne
             long sn=DonemSaati.Saniye(icerik.yenile,an);
             if(sn==gosterilenSaniye) return;
             gosterilenSaniye=sn;
+            if(bolum=="sandik") SandikSuresi(an);
             konu.text=donemBasligi+" · Yenilenme "+DonemSaati.Kalan(sn);
         }
 
@@ -230,6 +233,8 @@ namespace Korant.Sahne
         }
         void Doldur()
         {
+            sandikSayaci=null;
+            sandikHedefi=0;
             DefterBoyutu();
             dis.sprite=kabuk[halk];
             kemer.sprite=kabuk[halk+2];
@@ -301,7 +306,14 @@ namespace Korant.Sahne
                 satirMetin[i].text=ad;
                 satirTus[i].SetActive(!string.IsNullOrEmpty(s?.etiket));
                 if(!satirTus[i].activeSelf) continue;
-                satirTus[i].GetComponentInChildren<Text>().text=s.etiket;
+                var yazi=satirTus[i].GetComponentInChildren<Text>();
+                yazi.text=s.etiket;
+                if(bolum=="sandik" && s.son>0)
+                {
+                    sandikHedefi=s.son;
+                    sandikSayaci=yazi;
+                    SandikSuresi(Simdi);
+                }
                 satirTus[i].GetComponent<Button>().interactable=!string.IsNullOrEmpty(s.komut)||!string.IsNullOrEmpty(s.hedef);
             }
         }
@@ -410,6 +422,7 @@ namespace Korant.Sahne
                     "safe"=>"Muska korudu", _=>"Güçlendirme başarısız"
                 })+" · +"+sonuc.from+" › +"+sonuc.plus;
             }
+            else if(tur=="online.claim") bildirim.text="Sandık ödülünü aldın.";
             else if(tur=="clan.donate")
             {
                 var bagis=JsonUtility.FromJson<BagisSonucu>(r.SonucJson);

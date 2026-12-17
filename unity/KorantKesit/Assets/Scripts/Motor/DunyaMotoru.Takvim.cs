@@ -3,7 +3,7 @@ namespace Korant.Motor
     public sealed partial class DunyaMotoru
     {
         const string TakvimKaynagi = @"
-import { nextDayAt,nextWeekAt,nextMonthAt,CAL7,CAL28,monthDay,monthGot,cal7Ready,cal28Ready,
+import { ONLINE,onlineOf,onlineNext,nextDayAt,nextWeekAt,nextMonthAt,CAL7,CAL28,monthDay,monthGot,cal7Ready,cal28Ready,
   WEEKLY,MONTHLY,WEEKLY_ALL,MONTHLY_ALL,weeklyProgress,monthlyProgress,
   periodRequired,periodDone,periodBonusReady,dailyClaimed,dailyBonusNeed } from './meta.js';
 import { QUESTS,QUEST_ALL,havTokGain } from './content.js';
@@ -14,7 +14,7 @@ function yenilemeAni(key,now,p) {
   switch(key) {
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);
-    case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
+    case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
     case 'k_gorev': case 'k_hazine': return nextDayAt(now);
     default: return 0;
   }
@@ -25,6 +25,21 @@ function odulMetni(drops) {
     charm:'Muska',ember:'Köz',san:'Şan',avTok:'Hızlı Av jetonu'};
   return drops.map(d=>d.t==='gear'?'Rastgele ekipman':
     d.n+' '+(d.t==='stone'?STONES[d.g].name:ad[d.t]||'ödül')).join(' · ');
+}
+
+function sureSandiklari(p,now,row) {
+  const o=onlineOf(p,now),siradaki=onlineNext(o);
+  ONLINE.steps.forEach((s,i)=>{
+    const ad=(i+1)+'. sandık · '+s.min+' dk · '+odulMetni(s.give);
+    if(o.got.includes(i)) row(ad,'Alındı');
+    else if(i!==siradaki) row(ad,'Sırada');
+    else {
+      const kalan=s.min*60000-o.ms;
+      if(kalan<=0) row(ad,'Al',{type:'online.claim',i});
+      else row(ad,'Sayılıyor',null,'','',(o.at||now)+kalan);
+    }
+  });
+  return 'Oyun süresi sandıkları';
 }
 
 function takvim(p,now,secim,row,link) {
@@ -40,6 +55,7 @@ function takvim(p,now,secim,row,link) {
     odul('m28','28 gün · '+(bugun+1)+'. gün',CAL28[bugun],hazir28?'':'Alındı');
     link('İlk 7 gün · '+n+'/'+CAL7.length+' ödül','takvim:n7');
     link('28 günlük takvim · '+alinan.length+'/'+CAL28.length+' ödül','takvim:m28');
+    link('Oyun süresi sandıkları','sandik');
     return 'Giriş takvimi';
   }
   if(secim==='n7') {

@@ -134,7 +134,7 @@ function diyar(p,key,now,row,link,al,data) {
       return 'Karaborsa · '+p.yakut+' Yakut';
     case 'gunluk':
       link('Ana görevler','ana');link('Günlük görevler','quests');link('Haftalık görevler','weekly');
-      link('Aylık görevler','monthly');link('Giriş takvimi','takvim');link('Başarımlar ve unvanlar','unvan');link('Topluluk','sosyal');
+      link('Aylık görevler','monthly');link('Giriş takvimi','takvim');link('Oyun süresi sandıkları','sandik');link('Başarımlar ve unvanlar','unvan');link('Topluluk','sosyal');
       return 'Görev Defteri';
     case 'ana':
       for(const n of MQ){
@@ -145,6 +145,7 @@ function diyar(p,key,now,row,link,al,data) {
       return 'Ana görevler';
     case 'quests': return donemGorevleri(p,'daily',row);
     case 'weekly':case 'monthly': return donemGorevleri(p,k,row);
+    case 'sandik': return sureSandiklari(p,now,row);
     case 'takvim': return takvim(p,now,a,row,link);
     case 'unvan':
       for(const x of ACH){

@@ -173,6 +173,7 @@ namespace Korant.Sahne
                 if(DonemBitti(an)) Calistir(DonemYenile);
                 else DonemSayaci(an);
             }
+            SureGuncelle();
         }
 
         void Fon()
@@ -203,6 +204,7 @@ namespace Korant.Sahne
             ses.Ortam(null);
             ses.Muzik("intro");
             ortam = null;
+            oyunSuresi.Ayril();
             if (diyar != null) diyar.SetActive(false);
             adSurumu++;
             ekran = dunya.YeniEkran();
@@ -278,17 +280,18 @@ namespace Korant.Sahne
             long baslangic=ekran;
             try { await islem(); }
             catch (OperationCanceledException) when (kapandi || baslangic!=ekran) { }
-            catch (Exception e)
-            {
-                if (!kapandi)
-                {
-                    Debug.LogError("Yerel dünya: "+e.GetType().Name);
-                    durum.text="Dünya açılamadı. Kayıtları korumak için yeniden başlat.";
-                    kapandi=true;
-                    if (dunya!=null) await dunya.Kapat();
-                }
-            }
+            catch (Exception e) { await DunyaHatasi(e); }
             finally { if (!kapandi) { mesgul=false; tuslar.interactable=true; } }
+        }
+
+        async Task DunyaHatasi(Exception e)
+        {
+            if(kapandi) return;
+            Debug.LogError("Yerel dünya: "+e.GetType().Name);
+            durum.text="Dünya açılamadı. Kayıtları korumak için yeniden başlat.";
+            kapandi=true;
+            tuslar.interactable=false;
+            if (dunya!=null) await dunya.Kapat();
         }
 
         bool Basarili(DunyaSonucu r)
@@ -328,6 +331,7 @@ namespace Korant.Sahne
         }
         void OnApplicationPause(bool durdu)
         {
+            oyunSuresi.Duraklat(durdu);
             if (durdu && !kapandi && ad) YazimiBitir();
             if(durdu && !kapandi && dunya!=null && !dunya.YazimiBekle(250))
                 Debug.LogWarning("Bekleyen yerel işlemin yazımı henüz doğrulanamadı.");
