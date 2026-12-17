@@ -28,16 +28,20 @@ namespace Korant.Sahne
         RectTransform deneyim;
         SehirBilgisi bilgiKutusu;
 
-        void Simge(Transform p,int i,float x,float y,float w,float h)
+        void Simge(Transform p,int i,float x,float y,float w,float h) =>
+            ikonlar[i]=DiyarSimgesi(p,i,x,y,w,h);
+
+        RawImage DiyarSimgesi(Transform p,int i,float x,float y,float w,float h)
         {
             var kutu=Alan(p,"Simge",x,y,w,h);
             var r=Alan(kutu,"Arma",0,0,1,1);
-            var im=ikonlar[i]=r.gameObject.AddComponent<RawImage>();
+            var im=r.gameObject.AddComponent<RawImage>();
             im.texture=diyarSimgeleri;
             im.raycastTarget=false;
             var fit=r.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
             fit.aspectRatio=i<6?104f/82:1;
+            return im;
         }
         GameObject sehirMenusu;
         readonly int[] sehirSatirlari=new int[SehirMenusu.Adet];
@@ -138,7 +142,8 @@ namespace Korant.Sahne
                 var r=Bol(seritler[4].transform,tusAd[i],i/6f,0,1f/6,1,
                     ()=>Ac(n==4 && bilgiKutusu?.klan==true?"k_hq":hedefler[n]));
                 Simge(r,i,.075f,.34f,.85f,.57f);
-                Yazi(r,tusAd[i],.01f,.024f,.98f,.33f,19);
+                var etiket=Yazi(r,tusAd[i],.01f,.024f,.98f,.33f,19);
+                if(i==2) etiket.gameObject.AddComponent<AnsiklopediEtiketi>();
             }
             savasYolu=seritler[5].gameObject;
             var savasTusu=savasYolu.AddComponent<SehirSavasTusu>();

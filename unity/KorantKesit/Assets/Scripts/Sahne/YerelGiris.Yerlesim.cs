@@ -55,11 +55,7 @@ namespace Korant.Sahne
             for(int i=0;i<ornekSerit.Length;i++)
                 ornekSerit[i]=Resim(Alan(kentOrnegi.transform,"Şerit",0,0,1,1));
             for(int i=0;i<ornekSimge.Length;i++)
-            {
-                var simge=Resim(Alan(ornekSerit[4].transform,"Kısayol",(i+.075f)/6,.215f,.85f/6,.57f));
-                simge.texture=diyarSimgeleri;
-                ornekSimge[i]=simge;
-            }
+                ornekSimge[i]=DiyarSimgesi(ornekSerit[4].transform,i,(i+.075f)/6,.215f,.85f/6,.57f);
             ornekDurum=Yazi(p,"",.516f,.316f,.429f,.11f,22);
             Yazi(p,"Şehir adına dokunarak Topluluk ve Posta’ya ulaşabilirsin.",.516f,.196f,.429f,.12f,20);
             yerlesimIcerik.SetActive(false);
