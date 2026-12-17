@@ -65,7 +65,12 @@ static class MenuTest
             // Gerçek menü komutuyla gir, uygulama yeniden açıldığında ikinci giriş bedeli düşmesin.
             var bolge=(await Menu("sefer")).GetProperty("rows")[0].GetProperty("hedef").GetString();
             var asama=(await Menu(bolge)).GetProperty("rows")[0].GetProperty("hedef").GetString();
-            var satir=(await Menu(asama)).GetProperty("rows").EnumerateArray().First(x=>x.GetProperty("etiket").GetString()=="Savaş");
+            var hedef=(await Menu(asama)).GetProperty("rows").EnumerateArray().First(x=>x.GetProperty("etiket").GetString()=="Karşılaş").GetProperty("hedef").GetString();
+            await Yap(Sefer.Sorgu(hedef));
+            var onizleme=await Menu(hedef,sonuc);
+            var satir=onizleme.GetProperty("rows")[0];
+            Bekle(onizleme.GetProperty("vs").GetProperty("kimlik").GetString()=="small_bandicoot" &&
+                onizleme.GetProperty("vs").GetProperty("ganimet").GetArrayLength()==4 && await d.SavasOku(e,1)==null,"İlk normal sefer önizlemesi");
             int Enerji()=>Durum().GetProperty("energy").GetInt32();
             int enerji=Enerji();
             await Yap(satir.GetProperty("komut").GetString());
@@ -236,7 +241,7 @@ static class MenuTest
                 var q=await Menu("asama:"+a+":"+b);
                 foreach(var x in q.GetProperty("rows").EnumerateArray())
                 {
-                    if(a>0 && x.GetProperty("komut").GetString()!="") throw new Exception("Zorluk kilidi");
+                    if(a>0 && (x.GetProperty("komut").GetString()!="" || x.GetProperty("hedef").GetString()!="")) throw new Exception("Zorluk kilidi");
                     toplam++;
                 }
             }

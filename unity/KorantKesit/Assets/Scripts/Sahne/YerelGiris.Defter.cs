@@ -9,7 +9,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         enum Kaldirma { Yok, Sat, Parcala }
-        [Serializable] class KomutAdi { public string type; }
+        [Serializable] class KomutAdi { public string type; public int n; }
         [Serializable] class Secenek
         {
             public string ikon,sat,parcala;
@@ -19,7 +19,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public long yenile; public SehirBilgisi hud; public string baslik,step,ozet; public Secenek[] rows; }
+        [Serializable] class Sayfa { public Karsilasma vs; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[5];
@@ -109,6 +109,7 @@ namespace Korant.Sahne
             zemin.texture=panel;
             KabukKur(p);
             CantaKur(p);
+            KarsilasmaKur(p);
             ust=Tus(p,"‹",.035f,.83f,Canta.GeriEn,Canta.GezintiBoy,DefterGeri);
             uyari=Yazi(p,"",.085f,.48f,.83f,.29f,26);
             konu=Yazi(p,"",.135f,.84f,.71f,.13f,31,true);
@@ -140,6 +141,7 @@ namespace Korant.Sahne
                 ses.Oynat("ui.close");
                 KentSesi();
             }
+            KarsilasmaKapat();
             CantaBosalt();
             seciliEsya=0;
             gecmis.Clear();
@@ -155,7 +157,7 @@ namespace Korant.Sahne
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
                 var once=gecmis.Peek();
-                if(await Getir(once.key,false,once.no)) { gecmis.Pop(); Doldur(); }
+                if(await Getir(once.key,false,once.no)) { gecmis.Pop(); ust.SetActive(gecmis.Count>0); }
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
@@ -171,7 +173,7 @@ namespace Korant.Sahne
                 kayitDurumu=g.DurumJson;
             }
             string komut;
-            try { komut=ToplulukSorgusu.Oku(k); }
+            try { komut=Sefer.Sorgu(k)??ToplulukSorgusu.Oku(k); }
             catch(ArgumentException hata) { bildirim.text=hata.Message; return false; }
             if(komut!=null)
             {
@@ -187,6 +189,8 @@ namespace Korant.Sahne
                 kayitDurumu=veri.DurumJson;
                 ek=veri.SonucJson;
             }
+            if(k=="sefer")
+                ek="{\"kademe\":"+PlayerPrefs.GetInt(ZorlukAnahtari(),0).ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
             long istek=ekran;
             var json=await dunya.Menu(istek,kayitDurumu,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
@@ -195,6 +199,7 @@ namespace Korant.Sahne
             if(bolum!=k && !(bolum=="canta" && k=="anvil" || bolum=="anvil" && k=="canta"))
                 seciliEsya=0;
             bolum=k;
+            ZorlukSakla(k);
             sayfa=no;
             pencere.SetActive(false);
             if(!defter.activeSelf) ses.Oynat("ui.open");
@@ -233,6 +238,7 @@ namespace Korant.Sahne
         }
         void Doldur()
         {
+            KarsilasmaKapat();
             sandikSayaci=null;
             sandikHedefi=0;
             DefterBoyutu();
@@ -266,6 +272,11 @@ namespace Korant.Sahne
             }
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
+            if(icerik.vs!=null && !string.IsNullOrEmpty(icerik.vs.kimlik))
+            {
+                KarsilasmaGoster(icerik.vs);
+                return;
+            }
             if(bolum=="yol" && icerik.rows.Length==4)
             {
                 bool uygun=true;
@@ -342,6 +353,7 @@ namespace Korant.Sahne
         void OnayIste(Secenek s)
         {
             cantaAlan.SetActive(false);
+            KarsilasmaKapat();
             bekleyen.Ac(s);
             vazgec.SetActive(true);
             GizleSatir();
@@ -360,7 +372,8 @@ namespace Korant.Sahne
             }
             var r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
             if(kapandi || !dunya.Guncel(r)) return;
-            var tur=JsonUtility.FromJson<KomutAdi>(s.komut).type;
+            var islem=JsonUtility.FromJson<KomutAdi>(s.komut);
+            var tur=islem.type;
             if(!r.Tamam)
             {
                 Doldur();
@@ -400,6 +413,12 @@ namespace Korant.Sahne
             {
                 gecmis.Clear();
                 await Getir("kutlama",true,0,r.SonucJson);
+                return;
+            }
+            if(tur=="battle.sweep")
+            {
+                gecmis.Push((bolum,sayfa));
+                if(!await Getir("seriSonuc:"+islem.n,true,0,r.SonucJson,an)) gecmis.Pop();
                 return;
             }
             if((bolum=="klan"||bolum=="sosyal") && !string.IsNullOrEmpty(p.clan)) { gecmis.Clear(); await Getir("k_hq",true); }

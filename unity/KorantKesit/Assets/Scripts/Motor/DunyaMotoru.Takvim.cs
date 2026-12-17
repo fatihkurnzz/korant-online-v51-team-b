@@ -12,6 +12,13 @@ import { blessDrops } from './nufus.js';
 
 function yenilemeAni(key,now,p) {
   if(key.startsWith('asama:')) return nextDayAt(now);
+  if(key.startsWith('vs:')) {
+    let son=nextDayAt(now);
+    if(kesifActive(p,now)) son=Math.min(son,p.kesif.end);
+    if(havCd(p,now)>0) son=Math.min(son,p.hav.until);
+    if(nobetLocked(p,now)) son=Math.min(son,slotAt(p.nobet.br,p.nobet.start,now).end);
+    return son;
+  }
   switch(key) {
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);

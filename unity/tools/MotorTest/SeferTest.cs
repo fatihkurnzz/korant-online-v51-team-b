@@ -38,7 +38,7 @@ static class SeferTest
             Bekle(sonra["battle"]==null && (int)sonra["energy"]==(int)p["energy"] &&
                 JsonNode.DeepEquals(sonra["daily"]["boss"],p["daily"]["boss"]),"Reddedilen girişte hak değişti");
         }
-        foreach(string k in new[]{"asama:0:0","asama:0:5","asama:-1:1","asama:3:1","asama::1","asama:1:2:3","bolge:3","bolge:-1","bolge:"})
+        foreach(string k in new[]{"asama:0:0","asama:0:5","asama:-1:1","asama:3:1","asama::1","asama:1:2:3","bolge:3","bolge:-1","bolge:","vs:0:1-2","vs:3:1-1","dalgalar:0:1-2","dalgalar:0:1-01","dalgalar:1:1-1:2"})
             Bekle(Satirlar(k).Count==0,"Geçersiz yol "+k);
         Red(Basla("1-2",0),"stage-locked");
         foreach(int t in new[]{-1,3}) Red(Basla("1-1",t),"bad-tier");
@@ -51,9 +51,17 @@ static class SeferTest
         p["stages"]["1-26"]=1;
         p["stages"]["1-9"]=0;
         Bekle(((string)Satirlar("bolge:0")[0]["ad"]).EndsWith("24/25"),"Geçersiz ve yıldızsız kayıt sayılmaz");
+        Bekle(((string)Satirlar("sefer")[0]["ad"]).EndsWith("99/300 yıldız"),"Yalnız geçerli aşamaların yıldızları");
         p["stages"].AsObject().Remove("1-26");
         p["stages"]["1-9"]=1;
+        string Tercih()=> (string)JsonNode.Parse(m.Menu(p.ToJsonString(),"sefer",saat.Simdi,"{\"kademe\":2}"))["rows"].AsArray()
+            .Single(r=>(string)r["etiket"]=="Devam et")["hedef"];
+        var tercihAnahtari=Sefer.Anahtar("sancak",123,"Elara");
+        Bekle(tercihAnahtari==Sefer.Anahtar("sancak",123,"Elif") && tercihAnahtari!=Sefer.Anahtar("sancak",456,"Elara") &&
+            tercihAnahtari!=Sefer.Anahtar("ocak",123,"Elara") && Sefer.Anahtar("sancak",0,"Elara").EndsWith("_Elara"),"Kişisel zorluk");
+        Bekle(Tercih()=="bolge:2","Son zorluk");
         p["lvl"]=64;
+        Bekle(Tercih()=="bolge:0","Tercih kilidi açamaz");
         for(int t=1;t<=2;t++)
         {
             Bekle(((string)Satirlar("sefer")[t]["ad"]).Contains("65") &&
@@ -70,6 +78,17 @@ static class SeferTest
         Red(Basla("1-1",0),"no-energy");
         p["energy"]=120;
         int say=0,bossSay=0,kapiSay=0;
+        var ozet=new JsonArray();
+        JsonNode veri=null;
+        JsonNode Onizle(string hedef)
+        {
+            var sorgu=Sefer.Sorgu(hedef);
+            Bekle(sorgu!=null,"Salt okunur sefer yolu "+hedef);
+            var bilgi=m.Gonder(1,sorgu,saat);
+            Bekle(bilgi.Tamam && !string.IsNullOrEmpty(bilgi.DurumJson),"Ganimet sorgusu "+bilgi.Kod);
+            veri=JsonNode.Parse(bilgi.SonucJson);
+            return JsonNode.Parse(m.Menu(bilgi.DurumJson,hedef,saat.Simdi,bilgi.SonucJson));
+        }
         string taban=depo.ToJsonString();
         for(int t=0;t<3;t++)
         {
@@ -85,11 +104,19 @@ static class SeferTest
                 {
                     string id=z+"-"+n;
                     var x=rows[n-1];
-                    string komut=(string)x["komut"], onay=(string)x["uyari"];
+                    string hedef=(string)x["hedef"];
+                    Bekle(hedef=="vs:"+t+":"+id && (string)x["komut"]=="","Aşama seçimi bedelsiz");
+                    m.DepoYukle(taban);
+                    var incele=Onizle(hedef);
+                    var vs=incele["vs"];
+                    var secim=incele["rows"][0];
+                    string komut=(string)secim["komut"], onay=(string)secim["uyari"];
                     var giris=JsonNode.Parse(komut);
                     Bekle((string)giris["stage"]==id && (int)giris["tier"]==t &&
                         ((string)x["ad"]).Contains((t+1)+" yıldız"),"Aşama ve yıldız "+yol+" "+id);
-                    m.DepoYukle(taban);
+                    var once=JsonNode.Parse(m.OyuncuJson(1));
+                    Bekle(once["battle"]==null && (int)once["energy"]==120 && once["daily"]["boss"].AsObject().Count==0 &&
+                        JsonNode.DeepEquals(p["items"],once["items"]),"Önizleme bedelsiz");
                     var r=m.Gonder(1,komut,saat);
                     Bekle(r.Tamam,id+" "+r.Kod+" "+r.Mesaj);
                     var durum=JsonNode.Parse(r.DurumJson);
@@ -100,6 +127,17 @@ static class SeferTest
                         onay.StartsWith((string)b["title"]) && onay.Contains(" · "+bedel+" enerji") &&
                         onay.Contains(" · "+b["waves"].AsArray().Count+" dalga"),"Savaş ön izlemesi "+yol+" "+id);
                     Bekle(((bool?)b["opts"]["race"]??false)==(boss && t>0),"Boss kipi");
+                    var dalga=b["waves"].AsArray().Select(w=>string.Join(" · ",w.AsArray().Select(u=>(string)u["name"])));
+                    Bekle(dalga.SequenceEqual(vs["dalgalar"].AsArray().Select(u=>(string)u)),"Dalga içeriği "+hedef);
+                    Bekle(vs["ganimet"].AsArray().Count==4 && vs["ganimet"].AsArray().All(g=>!string.IsNullOrEmpty((string)g["ad"])),"Ganimet "+hedef);
+                    Bekle(incele["rows"].AsArray().Count==(t==2&&!boss?4:2),"Seri erişimi "+hedef);
+                    var dalgaSayfasi=Satirlar("dalgalar:"+t+":"+id);
+                    Bekle(dalgaSayfasi.Select(x=>(string)x["ad"]).SequenceEqual(dalga.Select((a,i)=>(i+1)+". dalga · "+a))
+                        && dalgaSayfasi.All(x=>(string)x["komut"]=="" && (string)x["hedef"]==""),"Dalga sayfası "+hedef);
+                    string Ikon(JsonNode g)=>(string)g["tip"]=="essiz"?"KorantEsya/"+((string)g["id"]).Replace(':','_'):"KorantSefer/"+g["id"];
+                    Bekle(vs["ganimet"].AsArray().Select(g=>(string)g["ikon"]).SequenceEqual(veri["loot"].AsArray().Select(Ikon)),"Ganimet simgeleri");
+                    ozet.Add(new JsonObject { ["id"]=id, ["tier"]=t, ["kind"]=boss?"boss":n%5==0?"gate":"mob",
+                        ["energy"]=bedel, ["waves"]=b["waves"].AsArray().Count, ["loot"]=veri["loot"].DeepClone() });
                     if(boss)
                     {
                         string anahtar=t>0?id+"@"+t:id;
@@ -117,24 +155,82 @@ static class SeferTest
             }
         }
         Bekle(say==300 && bossSay==42 && kapiSay==18,"Dağılım");
+        // Webin stageLootPreview çıktısı. Sıra zorluk → bölge → aşama, her satırda kimlik, tür, enerji, dalga ve dört olası ödül.
+        string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(ozet.ToJsonString()))).ToLowerInvariant();
+        Bekle(hash=="a0c9bd38ed60f39d949e11ffb62c2a09a0e7ea59862f8576e6cb5ba2a883b969","Web ganimet eşliği "+hash);
+        Console.WriteLine("T25 · 300 karşılaşma, savaş dalgaları ve 1200 olası ganimet kaydı web ile eşleşti");
         Console.WriteLine($"T25 · {say} ayrı sefer girişi, {bossSay} boss, {kapiSay} kapı, yıldız, bedel, dalga ve sınırlar GEÇTİ");
+        const string hedefSeri="vs:0:1-1";
+        Bekle(JsonNode.Parse(m.Menu(p.ToJsonString(),hedefSeri,saat.Simdi,veri.ToJsonString()))["vs"]["ganimet"].AsArray().Count==0,"Önceki rakibin ganimeti");
+        const string seriKomut="{\"type\":\"battle.sweep\",\"stage\":\"1-1\",\"tier\":0,\"n\":5}";
+        Red(seriKomut,"not-3star");
+        p["stages"]["1-1"]=3;
+        p["lvl"]=14;
+        Red(seriKomut,"locked");
+        Bekle(Satirlar(hedefSeri).Count==2,"Seviye 14 seri savaş");
+        p["lvl"]=65;
+        p["hav"]=new JsonObject{["until"]=saat.Simdi+30000};
+        Bekle((long)Menu(hedefSeri)["yenile"]==saat.Simdi+30000 && (string)Satirlar(hedefSeri)[0]["komut"]=="","Hızlı Av kilidi");
+        p["hav"]=null;
+        foreach(var (n,enerji,kullanilan,adet,neden) in new[]{(5,120,0,5,""),(10,120,0,10,""),(5,12,0,2,"enerjin yetmedi"),(10,120,99,1,"hakkın bitti")})
+        {
+            p["energy"]=enerji;
+            p["daily"]["farmRuns"]=kullanilan;
+            m.DepoYukle(depo.ToJsonString());
+            var sec=Onizle(hedefSeri)["rows"][n==5?2:3];
+            string istek=(string)sec["komut"];
+            Bekle((int)JsonNode.Parse(istek)["n"]==n && ((string)sec["uyari"]).Contains("En çok "+n+" savaş"),"Seri onayı");
+            var onay=new TekOnay<string>();
+            var once=m.DepoJson();
+            onay.Ac(istek);
+            onay.Vazgec();
+            Bekle(onay.Al()==null && m.DepoJson()==once,"Seri iptali");
+            onay.Ac(istek);
+            var r=m.Gonder(1,onay.Al(),saat);
+            Bekle(onay.Al()==null && r.Tamam && m.SavasOku(1)==null,"Seri sonuç "+r.Kod+" "+r.Mesaj);
+            var durum=JsonNode.Parse(r.DurumJson);
+            var sonuc=JsonNode.Parse(r.SonucJson);
+            Bekle((int)sonuc["runs"]==adet && (int)durum["energy"]==enerji-adet*6 &&
+                (int)durum["daily"]["farmRuns"]==kullanilan+adet && (int)durum["akce"]==(int)p["akce"]+(int)sonuc["akce"],"Seri bedel ve ödülü");
+            var kayit=m.DepoJson();
+            string Rapor()=>m.Menu(r.DurumJson,"seriSonuc:"+n,saat.Simdi,r.SonucJson);
+            var rapor=JsonNode.Parse(Rapor());
+            var satir=rapor["rows"].AsArray();
+            Bekle(((string)rapor["baslik"]).EndsWith(adet+"/"+n) && satir.All(x=>(string)x["komut"]=="" && (string)x["hedef"]=="")
+                && ((string)satir[0]["ad"]).StartsWith(sonuc["wins"]+" zafer") && ((string)satir[1]["ad"]).StartsWith("+"+sonuc["akce"]+" Akçe")
+                && satir.Any(x=>((string)x["ad"]).Contains(neden)),"Seri raporu "+n+" / "+adet);
+            m.DepoYukle(kayit);
+            Bekle(JsonNode.DeepEquals(rapor,JsonNode.Parse(Rapor())) && kayit==m.DepoJson(),"Seri dönüşünde tek ödeme");
+        }
+        p["daily"]["farmRuns"]=100;
+        Red(seriKomut,"farm-daily-cap");
+        Bekle(Satirlar(hedefSeri).Count==2 && (string)Satirlar(hedefSeri)[0]["etiket"]=="Günlük sınır","Seri sınır");
+        p["daily"]["farmRuns"]=0;
+        var canta=p["items"].AsArray();
+        while(canta.Count<120) canta.Add(new JsonObject { ["id"]=canta.Count+1, ["b"]="w:sword:0", ["g"]=0, ["p"]=0 });
+        p["nextItem"]=121;
+        Red(seriKomut,"bag-full");
+        Bekle(Satirlar(hedefSeri).Count==2 && (string)Satirlar(hedefSeri)[0]["etiket"]=="Çanta dolu","Dolu çanta");
+        depo=JsonNode.Parse(taban);
+        p=depo["players"][0]["state"];
+        Console.WriteLine("T25 · Zorluk hafızası, dalga listesi, seri 5/5, 10/10, 2/5 enerji ve 1/10 günlük sınır, iptal, çanta ve tek ödeme GEÇTİ");
         const string ilk="1-25", sayfa="asama:0:1";
         p["stages"].AsObject().Remove(ilk);
-        Bekle(((string)Satirlar(sayfa)[24]["uyari"]).Contains("İlk zafere"),"İlk deneme");
         m.DepoYukle(depo.ToJsonString());
+        Bekle(((string)Onizle((string)Satirlar(sayfa)[24]["hedef"])["rows"][0]["uyari"]).Contains("İlk zafere"),"İlk deneme");
         var baslangic=m.Gonder(1,Basla(ilk,0),saat);
         Bekle(baslangic.Tamam && JsonNode.Parse(baslangic.DurumJson)["daily"]["boss"][ilk]==null,"İlk girişte hak");
         p["stages"][ilk]=1;
         p["daily"]["boss"][ilk]=true;
         var bugun=Menu(sayfa);
         Bekle((string)bugun["rows"][24]["komut"]=="" && (string)bugun["rows"][24]["etiket"]=="Hak bitti" &&
-            (string)Satirlar("asama:1:1")[24]["etiket"]=="Savaş","Kademe hakları ayrı");
+            (string)Satirlar("asama:1:1")[24]["etiket"]=="Karşılaş","Kademe hakları ayrı");
         Red(Basla(ilk,0),"boss-done");
         long yenile=(long)bugun["yenile"];
         Bekle(yenile>saat.Simdi && yenile<=saat.Simdi+86400000,"Gün sınırı");
         saat.Simdi=yenile;
         var yeni=m.Gonder(1,"{\"type\":\"ping\"}",saat);
-        Bekle(yeni.Tamam && (string)Menu(sayfa,JsonNode.Parse(yeni.DurumJson))["rows"][24]["etiket"]=="Savaş","Gece yarısı");
+        Bekle(yeni.Tamam && (string)Menu(sayfa,JsonNode.Parse(yeni.DurumJson))["rows"][24]["etiket"]=="Karşılaş","Gece yarısı");
         Bekle(m.Gonder(1,Basla(ilk,0),saat).Tamam,"Yenilenen hak");
         Console.WriteLine("T25 · İlk zafer öncesi deneme, kademeye özel günlük hak, gün değişimi ve eski kayıt hakkı GEÇTİ");
     }

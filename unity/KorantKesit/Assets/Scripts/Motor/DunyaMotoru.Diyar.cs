@@ -5,7 +5,7 @@ namespace Korant.Motor
         const string DiyarKaynagi = @"
 import { ZONES,zoneStages,stageId,STAGES_PER_ZONE } from './zones.js';
 import { STAGE_TIERS,starsOf,validTier,CLIMB } from './pvp.js';
-import { KESIF,kesifDone } from './kesif.js';
+import { KESIF,kesifDone,kesifActive } from './kesif.js';
 import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
 import { YEMIN } from './yemin.js';
@@ -25,16 +25,26 @@ function diyar(p,key,now,row,link,al,data) {
     case 'yol':
       link('Sefer','sefer');link('Keşif','kesif');link('Zindanlar','zindan');link('Meydan','arena');
       return 'Yolculuk';
-    case 'sefer':
+    case 'sefer': {
+      const secili=validTier(data.kademe) && CALC.tierOpen(p,data.kademe)?data.kademe:0;
       for(const t of STAGE_TIERS) {
-        if(CALC.tierOpen(p,t.id)) link(t.name,'bolge:'+t.id);
+        if(CALC.tierOpen(p,t.id)) {
+          const yildiz=starsOf(p,t.id);
+          let puan=0;
+          for(const z of ZONES) for(let i=1;i<=STAGES_PER_ZONE;i++) {
+            const n=yildiz[stageId(z.id,i)];
+            if(Number.isInteger(n)&&n>0&&n<=3) puan+=n;
+          }
+          row(t.name+' · '+puan+'/'+(ZONES.length*STAGES_PER_ZONE*3)+' yıldız',t.id===secili?'Devam et':'Aç',null,'bolge:'+t.id);
+        }
         else {
           const onceki=STAGE_TIERS[t.id-1], son=stageId(ZONES[ZONES.length-1].id,STAGES_PER_ZONE);
           const bitmis=onceki && starsOf(p,onceki.id)[son];
           row(t.name+' · '+(bitmis?'Sv. '+t.lvl+' gerekli':onceki.name+' zorluğunu tamamla'),'Kilitli');
         }
       }
-      return 'Sefer · Zorluk';
+      return 'Sefer · '+STAGE_TIERS[secili].name;
+    }
     case 'bolge':
       if(!validTier(tier)||key!=='bolge:'+tier) return 'Geçersiz zorluk';
       for(const x of ZONES){
@@ -55,9 +65,7 @@ function diyar(p,key,now,row,link,al,data) {
         const tur=boss?'Boss · ':d.kind==='gate'?'Kapı · ':'';
         const ad=d.n+'. '+tur+d.name+' · '+d.energy+' enerji'+(s?' · '+s+' yıldız':'');
         if(!acik || bitti) { row(ad,!acik?'Kilitli':'Hak bitti'); continue; }
-        const hak=boss?(s?' · Günlük tek hak girişte kullanılır.':' · İlk zafere kadar serbest deneme.'):'';
-        row(ad,'Savaş',{type:'battle.start',stage:d.id,tier},'',
-          d.title+' · Sv. '+d.lvl+' · '+d.waves.length+' dalga · '+d.energy+' enerji'+hak);
+        row(ad,'Karşılaş',null,'vs:'+tier+':'+d.id);
       }
       return zone.name+' · '+STAGE_TIERS[tier].name;
     }

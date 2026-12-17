@@ -12,7 +12,7 @@ namespace Korant.Sahne
     {
         [Serializable] class Egitim { public int s; public string end; }
         [Serializable] class Istatistik { public int wins; }
-        [Serializable] class Oyuncu { public Egitim tut; public Istatistik stats; public string name, clan, clanName; public int lvl; }
+        [Serializable] class Oyuncu { public Egitim tut; public Istatistik stats; public string name, clan, clanName, faction; public long createdAt; public int lvl; }
         public Texture2D[] koru, sehir;
         public Texture2D yashka, izci, panel;
         Texture2D ortam;

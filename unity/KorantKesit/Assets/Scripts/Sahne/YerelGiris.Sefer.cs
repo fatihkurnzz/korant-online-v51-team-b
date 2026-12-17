@@ -1,0 +1,150 @@
+using System;
+using System.Globalization;
+using Korant.Motor;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Korant.Sahne
+{
+    public sealed partial class YerelGiris
+    {
+        [Serializable] class Dusus { public string ad,ikon; public int derece; }
+        [Serializable] class Karsilasma
+        {
+            public string rakip,kimlik,bilgi,hak;
+            public int yildiz,kalan;
+            public Dusus[] ganimet;
+            public string[] dalgalar;
+        }
+
+        public Texture2D vsAmblem,vsDost,vsDusman;
+        GameObject vsAlan;
+        RawImage vsKisi,vsRakip;
+        Text vsSol,vsSag,vsBilgi,vsGanimet;
+        readonly RawImage[] vsResim=new RawImage[4];
+        readonly Text[] vsAd=new Text[4];
+        readonly GameObject[] vsTus=new GameObject[3];
+
+        string ZorlukAnahtari()
+        {
+            var p=JsonUtility.FromJson<Oyuncu>(kayitDurumu);
+            return Sefer.Anahtar(p.faction,p.createdAt,p.name);
+        }
+
+        void ZorlukSakla(string yol)
+        {
+            if(!yol.StartsWith("bolge:",StringComparison.Ordinal) || icerik.rows.Length==0 ||
+               !int.TryParse(yol.Substring(6),NumberStyles.None,CultureInfo.InvariantCulture,out int n)) return;
+            string anahtar=ZorlukAnahtari();
+            if(PlayerPrefs.GetInt(anahtar,-1)==n) return;
+            PlayerPrefs.SetInt(anahtar,n);
+            PlayerPrefs.Save();
+        }
+
+        void KarsilasmaKur(Transform p)
+        {
+            var kok=Alan(p,"Karşılaşma",.043f,.223f,.914f,.59f);
+            vsAlan=kok.gameObject;
+            RawImage Resim(Transform ust,float x,float y,float en,float boy,Texture2D doku=null)
+            {
+                var kutu=Alan(ust,"Çizim",x,y,en,boy);
+                var resim=Alan(kutu,"Görsel",0,0,1,1).gameObject.AddComponent<RawImage>();
+                resim.raycastTarget=false;
+                var fit=resim.gameObject.AddComponent<AspectRatioFitter>();
+                fit.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+                fit.aspectRatio=1f;
+                if(doku) DokuAta(resim,doku);
+                return resim;
+            }
+            RectTransform Taraf(float x,Texture2D fon,Action sec)
+            {
+                var kart=Alan(kok,"Taraf",x,.52f,.5f,.48f);
+                var renk=kart.gameObject.AddComponent<RawImage>();
+                renk.texture=fon;
+                var tus=kart.gameObject.AddComponent<Button>();
+                tus.targetGraphic=renk;
+                tus.onClick.AddListener(()=>{ if(!mesgul&&!kapandi) sec(); });
+                return kart;
+            }
+            var sol=Taraf(0,vsDost,()=>Calistir(()=>SatirSec(1)));
+            var sag=Taraf(.5f,vsDusman,()=>Calistir(()=>HedefAc("dalgalar:"+bolum.Substring(3))));
+            vsKisi=Resim(sol,0,.01f,.36f,.98f);
+            vsRakip=Resim(sag,.64f,.01f,.36f,.98f);
+            vsSol=Yazi(sol,"",.355f,.06f,.49f,.88f,25,true);
+            vsSag=Yazi(sag,"",.155f,.06f,.49f,.88f,25,true);
+            Resim(kok,.425f,.59f,.15f,.34f,vsAmblem);
+
+            vsBilgi=Yazi(kok,"",.01f,.402f,.98f,.112f,21);
+            vsGanimet=Yazi(kok,"Olası ganimet",0,.27f,.145f,.13f,21,true);
+            for(int i=0;i<vsResim.Length;i++)
+            {
+                float x=.15f+i*.214f;
+                vsResim[i]=Resim(kok,x,.268f,.056f,.13f);
+                vsAd[i]=Yazi(kok,"",x+.058f,.268f,.148f,.13f,18);
+                vsAd[i].alignment=TextAnchor.MiddleLeft;
+            }
+            for(int i=0;i<vsTus.Length;i++)
+            {
+                int satir=i==0?0:i+1;
+                vsTus[i]=Tus(kok,"Savaş",.01f+i*.33f,0,.32f,.25f,()=>Calistir(()=>SatirSec(satir)));
+            }
+            vsAlan.SetActive(false);
+        }
+
+        static void DokuAta(RawImage alan,Texture2D doku)
+        {
+            alan.texture=doku;
+            alan.enabled=doku!=null;
+            if(doku) alan.GetComponent<AspectRatioFitter>().aspectRatio=(float)doku.width/doku.height;
+        }
+
+        void KarsilasmaKapat()
+        {
+            if(!vsAlan || !vsAlan.activeSelf) return;
+            vsAlan.SetActive(false);
+            vsKisi.texture=null; // karakter önizlemesinin sahibi görünüş ekranı
+            void Birak(RawImage resim)
+            {
+                var doku=resim.texture;
+                resim.texture=null;
+                if(doku) Resources.UnloadAsset(doku);
+            }
+            Birak(vsRakip);
+            foreach(var resim in vsResim) Birak(resim);
+        }
+
+        void KarsilasmaGoster(Karsilasma v)
+        {
+            GizleSatir();
+            vsAlan.SetActive(true);
+            DokuAta(vsKisi,onizleme);
+            DokuAta(vsRakip,Resources.Load<Texture2D>("KorantSefer/"+v.kimlik));
+            var h=icerik.hud;
+            vsSol.text=h.ad+" · Sv. "+h.seviye+"\nGüç "+h.guc+"\nKarakter ›";
+            vsSag.text=v.rakip+"\n"+v.bilgi+"\n"+v.dalgalar.Length+" dalga ›";
+            vsBilgi.text=v.yildiz+"/3 yıldız · "+v.kalan+" sefer hakkı"+(string.IsNullOrEmpty(v.hak)?"":" · "+v.hak);
+            vsGanimet.enabled=v.ganimet.Length>0;
+            for(int i=0;i<vsResim.Length;i++)
+            {
+                var d=i<v.ganimet.Length?v.ganimet[i]:null;
+                DokuAta(vsResim[i],d==null?null:Resources.Load<Texture2D>(d.ikon));
+                vsAd[i].text=d?.ad??"";
+                vsAd[i].color=d?.derece==2?Altin:d?.derece==1?new Color(.56f,.81f,1):Color.white;
+            }
+            for(int i=0;i<vsTus.Length;i++)
+            {
+                int n=i==0?0:i+1;
+                vsTus[i].SetActive(n<icerik.rows.Length);
+                if(!vsTus[i].activeSelf) continue;
+                var sec=icerik.rows[n];
+                vsTus[i].GetComponentInChildren<Text>().text=sec.etiket;
+                vsTus[i].GetComponent<Button>().interactable=!string.IsNullOrEmpty(sec.komut);
+            }
+            // Tek girişte ana düğmeyi ortala, seri seçeneklerinde üç eşit alan kullan.
+            var rt=(RectTransform)vsTus[0].transform;
+            float x=icerik.rows.Length==2?.34f:.01f;
+            rt.anchorMin=new Vector2(x,0);
+            rt.anchorMax=new Vector2(x+.32f,.25f);
+        }
+    }
+}

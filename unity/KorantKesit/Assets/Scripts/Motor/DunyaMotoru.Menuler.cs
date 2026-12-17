@@ -17,8 +17,7 @@ import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,BAG_LIMIT,freeSpinLeft } from './content.js';
 import { fogNow } from './realm.js';
-function panel(p,key,now,data) {
-  if(key==='savasOdulu') {
+function odulSatirlari(data) {
     const ad={dust:'Toz',charm:'Muska',ember:'Kor',akce:'Akçe',yakut:'Yakut',san:'Şan',
       ore:'Cevher',seal:'Mühür Taşı',energy:'Enerji',nisan:'Nişan',berat:'Yoldaş Beratı',
       mark:'Damga',shard:'Parça'};
@@ -30,8 +29,11 @@ function panel(p,key,now,data) {
       const isim=x.t==='stone'?STONES[x.g]?.name:ad[x.t];
       return (isim||'Ödül')+' ×'+(x.n??1);
     });
-    return JSON.stringify({satirlar});
-  }
+    return satirlar;
+}
+function panel(p,key,now,data) {
+  if(key==='savasOdulu') return JSON.stringify({satirlar:odulSatirlari(data)});
+  let vs;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0)=>rows.push({son,ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
@@ -199,7 +201,16 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key.startsWith('yaratiklar:')) {
+      if(key.startsWith('vs:')) {
+        vs=seferOnizle(p,key,now,data,row,link);
+        baslik=vs?.baslik||'Sefer kapalı';
+      } else if(key.startsWith('dalgalar:')) {
+        const d=seferTanimi(p,key)?.d;
+        baslik=d?'Dalgalar · '+d.name:'Sefer kapalı';
+        if(d) seferDalgalari(d).forEach((ad,i)=>row((i+1)+'. dalga · '+ad));
+      } else if(key==='seriSonuc:5'||key==='seriSonuc:10') {
+        baslik=seriRaporu(p,data,Number(key.split(':')[1]),row);
+      } else if(key.startsWith('yaratiklar:')) {
         const z=ZONES.find(zone=>zone.id===Number(key.split(':')[1]));
         if(!z) break;
         baslik=z.name+' · Yaratıklar';
@@ -209,7 +220,7 @@ function panel(p,key,now,data) {
   }
   const hud={ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
-  return JSON.stringify({rows,step,baslik,hud,yenile:yenilemeAni(key,now,p),ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,yenile:yenilemeAni(key,now,p),ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

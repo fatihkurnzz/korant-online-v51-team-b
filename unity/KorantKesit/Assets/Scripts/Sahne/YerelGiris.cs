@@ -340,6 +340,7 @@ namespace Korant.Sahne
         void OnDestroy()
         {
             kapandi=true;
+            KarsilasmaKapat();
             if(onizleme) Destroy(onizleme);
             foreach(var parca in kabuk) if(parca) Destroy(parca);
             if (dunya!=null) _=dunya.Kapat();
