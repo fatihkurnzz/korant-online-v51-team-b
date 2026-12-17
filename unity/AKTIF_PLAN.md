@@ -109,3 +109,7 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 - [ ] İlgili kaynak, durum, referans ve cihaz değişmediyse kanıtı kullan. Ortak bileşen değiştiğinde etkilenen aileleri yeniden sına. Hazırlanmış kayıtlarla normal oyuncu testini ayır. Son oyuncu turunda geliştirici kilit açma veya kaynak verme kullanma.
 - [ ] Anlamlı gruplarda normal push. Son uzak SHA eşleşmesini ve temiz kopyayı doğrula. Depo kökünde `bash unity/tools/yerel_dogrula.sh`, editör ve Android desteği bulunduğunda `UNITY_EDITOR=/gercek/yol/Unity bash unity/tools/yerel_dogrula.sh --android`. ARM64 IL2CPP, kurulum, güncelleme, sürüm, açılış ve kayıt devamlılığını kontrol et. Gizli anahtarları depoya koyma.
 - [ ] Fable, model, editör ve cihaz bağımlılıklarını ayrı bildir. Kapsam dışı işleri ve doğrulanmamış sonuçları tamamlanmış gösterme. Son durum, commit, kanıt ve kalan bağımlılıkları tek özetle bildir.
+
+### Savaş kaydını açma
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --oda` geçici kayıt kopyasında rünlü Mühürlü Oda ile normal savaş ayrımını ve hız kısıtını sınar. Önceki örnek yalnız tahtanın kendi hamlelerini denetliyordu. Rün işaretinin C# kayıt nesnesine aktarılması da zorunlu. Webdeki FAST_OFF listesi ve ortak savaş kuralı korundu. Kısıtlı karşılaşmada kayıtlı hız tercihini değiştirmeden 1× kullan. Yerel oyuncuda demoyu kapat. Atlamada motorun seçimini oyuncu yerine değiştirme. Gerçek Mühürlü Oda hakkıyla giriş, hareket temposu, demo sonrası manuel kontrol, ödül eşliği ve cihazda kesinti testi açık.

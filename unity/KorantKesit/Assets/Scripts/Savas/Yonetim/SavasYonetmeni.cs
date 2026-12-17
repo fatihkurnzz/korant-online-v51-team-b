@@ -95,7 +95,7 @@ namespace Korant.Savas
         /// <summary>Oynatma hızı: 1, 2 ya da 3 (ara değerler de olur). Yalnız tempo; olay sırası ve motor sonucu aynı kalır.</summary>
         public void HizAyarla(float hiz)
         {
-            _hiz = Mathf.Clamp(hiz, 1f, 3f);
+            _hiz = Kayit==null ? Mathf.Clamp(hiz, 1f, 3f) : Kayit.Hiz(Mathf.RoundToInt(hiz));
             if (_oynatici != null) _oynatici.Hiz = _hiz;
             _uygulayici?.HizAyarla(_hiz);
         }
@@ -109,6 +109,7 @@ namespace Korant.Savas
         /// <summary>Savaşın sonuna dek her adımı atla (demo / "hepsini geç").</summary>
         public void SonaAtla()
         {
+            if(Kayit!=null) { Atla(); return; }
             _surekliAtla = true;
             demoKipi = true;
             Atla();
@@ -125,6 +126,7 @@ namespace Korant.Savas
             demoTekrarSuresi = 0;
             Kayit = kayit ?? throw new ArgumentNullException(nameof(kayit));
             Kaydet = kaydet ?? throw new ArgumentNullException(nameof(kaydet));
+            HizAyarla(_hiz);
             Baslat(Kayit.Kurulum);
         }
 
@@ -346,7 +348,7 @@ namespace Korant.Savas
                 _iscisi.Ilerle(new OyuncuSecimi(h.Beceri, h.Hedef));
                 return;
             }
-            if (demoKipi) { Asama = SavasAsamasi.MotorBekleniyor; _istek = null; _iscisi.OtoIlerle(); return; }
+            if (demoKipi && Kayit==null) { Asama = SavasAsamasi.MotorBekleniyor; _istek = null; _iscisi.OtoIlerle(); return; }
             SecimIste(p.Secim);
         }
 

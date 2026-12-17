@@ -47,6 +47,7 @@ namespace Korant.Sahne
                 hud.sonucDugmesi.AddListener(_=>cik=true);
                 long id=ekran;
                 int pid=oyuncu;
+                hud.YerelKontrol(kayit);
                 yon.YerelBaslat(kayit,(i,k,h)=>dunya.Hamle(id,pid,kayit.Id,i,k,h,Simdi,Tohum));
                 while (!kapandi && yon && !cik && yon.Asama!=SavasAsamasi.Hata)
                 {

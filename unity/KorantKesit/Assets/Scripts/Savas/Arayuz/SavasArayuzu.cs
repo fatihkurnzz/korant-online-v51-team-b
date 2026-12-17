@@ -81,6 +81,7 @@ namespace Korant.Savas.Arayuz
         int _iksirCanKullanilan, _iksirManaKullanilan;
         bool _otomatik, _otoIksir;
         int _hiz = 1;
+        YerelSavas _yerelKayit;
         bool _sonucBekliyor;
         float _sonucSayac;
         SonucBilgisi _bekleyenSonuc;
@@ -822,8 +823,18 @@ namespace Korant.Savas.Arayuz
 
         // ------------------------------------------------------------------ kontroller
 
+        public void YerelKontrol(YerelSavas kayit)
+        {
+            _yerelKayit=kayit;
+            _otomatik=false;
+            _hiz=kayit.Hiz(PlayerPrefs.GetInt("dd_speed",1));
+            if(_yonetmen!=null) _yonetmen.HizAyarla(_hiz);
+            KontrolYaz();
+        }
+
         void HizDegistir()
         {
+            if(_yerelKayit!=null && !_yerelKayit.HizSerbest) return;
             _hiz = _hiz >= 3 ? 1 : _hiz + 1;
             PlayerPrefs.SetInt("dd_speed", _hiz);
             if (_yonetmen != null) _yonetmen.HizAyarla(_hiz);
@@ -845,15 +856,14 @@ namespace Korant.Savas.Arayuz
             KontrolYaz();
         }
 
-        // hız düğmesi kapalı görünümü (web ui.fast=false: PvP) bu kesitte yok: hep izinli
-        void KontrolYaz() => _kontrol?.Ayarla(_otomatik, _otoIksir, _hiz, true);
+        void KontrolYaz() => _kontrol?.Ayarla(_otomatik, _otoIksir, _hiz, _yerelKayit?.HizSerbest ?? true);
 
         /// <summary>Kabul çekimi / dış kontrol: otomatik, oto iksir ve hız göstergesi.</summary>
         public void KontrolDurumu(bool otomatik, bool otoIksir, int hiz)
         {
             _otomatik = otomatik;
             _otoIksir = otoIksir;
-            _hiz = Mathf.Clamp(hiz, 1, 3);
+            _hiz = _yerelKayit?.Hiz(hiz) ?? Mathf.Clamp(hiz, 1, 3);
             KontrolYaz();
         }
 
