@@ -162,13 +162,49 @@ kayıtlı karakter. Altı koşunun hepsinde başkente varıldı (`baskente_varil
 Temiz klonda stil eşdeğerliği (kaynak ↔ paket CSSOM) aynı; teslim edilen Yapıt derlemesinde `bulut_test.mjs` (sahte db kayıt senaryoları) geçti.
 `9da9708d` ile son SHA arasında `oyun-son`, `tools`, `test`, `unity` farkı yok (yalnız belge).
 
-### 6.5 V7 F06/F07 kapsam eşlemesi — yapılmayan/incelenmeyenler
+### 6.5 V7 F06/F07 kapsam eşlemesi (ikinci tur sonrası güncel)
 | V7 maddesi | Durum |
 |---|---|
 | Sessiz atlama: 5c, arena_liste_esit, A02, pvpcalc, eksik başvuru | Düzeltildi (`1d2f54d3`, `37aa127e`) |
-| Sessiz atlama: OFL, paket tazeliği, stil eşliği, dört NPC ses eşlemesi | Adımlar koştu ve geçti; koşucuların sessiz atlama kusuru ayrıca **incelenmedi** |
-| `icerik/en_anahtar (rapor)` | Hüküm değil bilgi satırı (bayat EN anahtarı sayımı; `calistir.sh` başarısızlık saymaz) |
-| AV115/KAP32, ses manifesti, MIME, tepe değerleri | Ses döngüsü/grafiği/ses+yaratık testleri geçti; AV115/KAP32 kimlikleriyle ayrı denetim **yapılmadı** |
-| Nöbet, Hisar, oturum sürekliliği, uzun kullanım, bildirim, bellek | **İncelenmedi** |
-| F02 yinelenen işlem / yanıt kaybı (ödül, enerji, hak) | Keşif kimliği ve sekme kilidi sınandı; öbür yollar ayrıca **incelenmedi** |
-| Sekmeyi gizleme/geri dönme kalıcılık yolu | Kayıt testi (göç/sekme) geçti; gizleme yolu ayrıca sınanmadı |
+| Sessiz atlama: paket tazeliği, stil eşliği, başvuru | Olumsuz deneme yapıldı: bozulmuş CSS kaynağında `paket_taze` rc 1, bozulmuş kopyada `stil_esdeger` rc 1, eksik başvuruda `referans` rc 1. Sessiz geçiş kusuru bulunmadı |
+| Dört NPC ses eşlemesi, OFL | `test/birim/ses_denetim.mjs` (`BINA_KISI`, `ISLEM_KISI`) statik denetler ve geçer; OFL adımı geçti. Olumsuz deneme yapılmadı |
+| `icerik/en_anahtar (rapor)` | Hüküm değil bilgi satırı |
+| Ses manifesti, MIME | `tools/ses/manifest_guncellik.py` GEÇTİ: 90/90 ses dosyası SHA+boyut eşleşiyor, korunan `intro`/`kizil-goz` aynı; manifestte ağaçta artık olmayan 4 kayıt (`arka-plan`, `boss` mp3/ogg) var. `ses_baglanti.mjs`: eksik hedef yok, bağlanmamış 4 ayak sesi, feud/duel/pk kiplerinin ayrı müziği yok (bilgi) |
+| AV115/KAP32, tepe değerleri | Bu kimlikler depoda hiçbir belge ya da araçta tanımlı değil; ayrı denetim **yapılamadı**. Tepe (peak) ölçümü ayrıca yapılmadı |
+| Oturum sürekliliği, gizleme/geri dönme, bellek, bildirim, Nöbet | `test/tarayici/v7_f06.js` iki halkta geçti (`kanit/v7/f06/`): gizlemede kayıt anında yazılıyor, yeniden açılışta seviye/akçe aynı, dört ölçümde yığın 17–29 MB (artış yok), Nöbet/Klan/Bildirim/Takvim/Görevler pencereleri açılıyor, 0 JS hatası. `calistir.sh tarayici` adımıdır |
+| Hisar | Klansız karakterde `k_hisar` bir şey açmaz (beklenen); klan içi Hisar arayüz akışı tarayıcıda **sınanmadı** (kurallar mevcut pve/sunucu testlerinde) |
+| Uzun kullanım (30/60/120 dk) | **Yapılmadı**; bellek yalnız kısa pencere dolaşımında ölçüldü |
+| Yashka diyalog hedefi | İlerletme hedefi yazıdan şeride taşındı: 792×136 px (≥ 44), iki halkta ilerliyor (`4853d7b8`) |
+| F02 yinelenen işlem / yanıt kaybı | `test/birim/v7_f02_yinelenen.mjs`: 9 ödül türü × 2 halk, aynı tohum ve zamanla ikinci istek ya reddediliyor ya kaydı bayt eşit bırakıyor, ihlal 0. Kapsananlar: `battle.finish`, `quest.claim`, `mq.claim`, `mine.collect`, `zafer.claim`, `cal.claim`, `online.claim`, `wheel.spin`, `han.drink`. **Kapsanmayanlar:** `weekly.claim`, `monthly.claim`, `collection.claim`, `quest/weekly/monthly.bonus`, `kesif.claim` (kimlik testi ayrı), `nobet.claim` |
+| Açılmayan 8 eylem (mobil tur) | `meydan`, `hall`, `czArena`, `czHall`, `czMarket`, `gatePvp` yeni karakterde seviye kilitli (bildirim çıkar); `server`, `starterOpen` kodda tanımlı değil (bayat test listesi). Ürün kusuru yok |
+
+## 7. İkinci tur (17.12.2026, `9da9708d` sonrası)
+
+| Commit | Kapsam |
+|---|---|
+| `06fb88ad` | v91/v92 düelloları sürümün son Meydan tablosuyla oynatılır (`shared/meydan-denge-eski.js`); v9x fikstürleri her sürümün son commit'inden yeniden üretildi (beklenen sonuçlar yeni motora göre yazılmadı). Replay v9x 768/768, ana 1024/1024 |
+| `adfa1df1` | F04: Avcı Seferi derin rota tam temizlikte +1 Usta ödülü; Han %15 içeceği günlük 2 hak (geçici, Ö2 ile kesinleşir); ön kayıt `kanit/v7/f04/ON_KAYIT.md`; Han ölçüm araçları |
+| `cbfc3bb0` | Han hak seçim özeti (sonuçlardan önce), REV04 anahtar kullanım sondası |
+| `4853d7b8` | Diyalog hedefi, F02 yinelenen istek testi, F06 tarayıcı denetimi, açılış ölçümünde karakter anı düzeltmesi ve `YENI=1` |
+| `486167e0` | GPT2-006 Karaborsa eski raf onayı koruması (`stale-offer`: raf bitişi ve fiyat istekte doğrulanır), K1/K2 ölçümü, ön kayıt EK-1 |
+
+### 7.1 Önceki denetim bulgularının güncel durumu
+| Bulgu | Hüküm | Gerekçe |
+|---|---|---|
+| GPT2-006 Karaborsa bayat onay | **Düzeltildi** (`486167e0`) | `test/birim/v7_karaborsa_eski_onay.mjs` |
+| NEON:ETK-01 = P8U-007 Keşif kimliği | Düzeltildi (`3746da80`) | |
+| NEON:EKO-05 kâğıt zırh `refPrice` | Güncel ağaçta doğrulanmadı, değişiklik yok | keten NPC 6.050–12.095, bant 4.800–48.000; yün NPC 4.535–9.070, bant 3.600–36.000; her parça NPC fiyatının üstünde listelenebilir, arbitraj testi geçer |
+| NEON:EKO-06a Gümüş/Platin yalnız nakit | **Açık ürün kararı** | V7 "yeni satış başlatma" yasağı |
+| NEON:EKO-06b Karaborsa mühür fiyatı | Kusur değil | Karaborsa açıkça %5–25 indirimli dönen raf |
+| NEON:EKO-06c Maden halk farkı | Kusur değil | tasarlanmış `factionBonus(...).mine` |
+| NEON:EKO-03 / N2-XP-01 kademeyle orantılı Keşif | **Uygulanmadı, açık ürün kararı** | `ON_KAYIT.md` EK-1 |
+| Set 4 parça Hız bonusu ("askıda" etiketi) | **Açık karar** | Resmî botlar etkilenen setleri Sv20–29, 40–49, 50–59, 63–65'te giyer; ikame R28/R29 girdisini değiştirir, KUR/z yeniden kalibrasyonu ister |
+
+### 7.2 B4
+Ayrıştırma `kanit/v7/b4/AYRISTIRMA.md`: 139 sn'nin ≈ %90'ı ağ aktarımı (astra.bin + kit.bin ≈ 92 sn), otomasyon ≈ 2 sn; ölçülen yol geri dönen
+oyuncuydu; eski `karakter_ms` geçersiz. İlk ekran hedefi tutuyor; soğuk başkent D6 olarak açık.
+
+### 7.3 P9-D hazırlığı (yalnız açık/sentetik veri)
+`python3 tools/kabul/holdout_on_kontrol_test.py` → 25 test OK: SHA/fikstür eşleşmesi, N=200/NT=40 kapsamı, maskeleme, uyumsuzlukta durma,
+taahhüt sabiti (`ba30599b…71f75`, değişmedi). Geçerli prova (`kanit_fable/b2_k3/on_kontrol_deneme.json`, 5.12) tekrarlanmadı. Resmî muhafız/erişim:
+depodaki yetki kayıtlarına göre K3 **BLOCKED**; gizli tohum istenmedi, açılmadı.
