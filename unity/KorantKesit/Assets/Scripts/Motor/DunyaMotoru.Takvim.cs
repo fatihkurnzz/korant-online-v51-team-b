@@ -6,9 +6,40 @@ namespace Korant.Motor
 import { ONLINE,onlineOf,onlineNext,nextDayAt,nextWeekAt,nextMonthAt,CAL7,CAL28,monthDay,monthGot,cal7Ready,cal28Ready,
   WEEKLY,MONTHLY,WEEKLY_ALL,MONTHLY_ALL,weeklyProgress,monthlyProgress,
   periodRequired,periodDone,periodBonusReady,dailyClaimed,dailyBonusNeed } from './meta.js';
-import { QUESTS,QUEST_ALL,havTokGain } from './content.js';
+import { QUESTS,QUEST_ALL,havTokGain,hourOf } from './content.js';
 import { RULES } from './rules.js';
 import { blessDrops } from './nufus.js';
+
+// Giriş saati TSİ, sıralama anahtarı world.js içindeki dört saatlik UTC dilimidir.
+function akinPanosu(p,key,now,data,row,link) {
+  const r=RULES.akin, saat=3600000, dilim=Math.floor(now/(4*saat));
+  const acik=data.open===true, kalan=Math.max(0,3-data.used);
+  const sinir=(Math.floor(now/saat)+(acik?1:4-hourOf(now)%4))*saat;
+  const yeniSira=(dilim+1)*4*saat;
+  const kesif=kesifActive(p,now), nobet=nobetLocked(p,now);
+  let yenile=Math.min(sinir,yeniSira,nextDayAt(now));
+  if(kesif) yenile=Math.min(yenile,p.kesif.end);
+  if(nobet) yenile=Math.min(yenile,slotAt(p.nobet.br,p.nobet.start,now).end);
+  const sayac=yenile===sinir?(acik?'Kapanışa':'Açılışa'):yenile===yeniSira?'Yeni sıralamaya':'Yenilenme';
+  if(key==='akinSira') {
+    row('Bu dönemin en iyi 10 puanı','Yenile',null,key);
+    if(!data.top.length) row('Henüz puan kaydı yok.');
+    data.top.forEach((x,i)=>row((i+1)+'. '+x.name+' · '+FACTIONS[x.faction].name+' · '+x.score+' puan'+(x.me?' · Sen':'')));
+    return {baslik:'Akın sıralaması',yenile,sayac};
+  }
+  const engel=p.lvl<UNLOCK.arena?'Sv. '+UNLOCK.arena+' gerekli':p.battle?'Savaş sürüyor':
+    nobet?'Nöbet sürüyor':kesif?'Keşif sürüyor':!kalan?'Hak bitti':!acik?'Kapalı':'';
+  const hak='Günlük hak '+kalan+'/3 · 0 enerji';
+  const acilis=String(hourOf(sinir)).padStart(2,'0')+':00 TSİ';
+  row((acik?'Açık':'Açılış '+acilis)+' · '+hak,engel||'Katıl',engel?null:{type:'battle.start',mode:'akin'},'',
+    'Akın · '+r.waves+' dalga · '+r.turnCap+' tur · '+hak+'\nBir hak kullanarak katılsın mı?');
+  const a=p.pend?.akin;
+  row(a && a.w===String(dilim)?'Dönem rekorun · '+a.s+' puan':'Bu dönemdeki en iyi puanlar','Sıralama',null,'akinSira');
+  row(r.waves+' dalga · '+r.turnCap+' tur · Her yaratık +'+r.perKill+' puan · Tam zafer +'+r.win);
+  row(r.stoneAt+' puanda İnce Taş · '+r.emberAt+' puanda ayrıca 1 Tav Közü');
+  row('Her 20 puana 1 Şan · Her dört saatte bir, bir saat açık.');
+  return {baslik:'Akın',yenile,sayac};
+}
 
 function yenilemeAni(key,now,p) {
   if(key.startsWith('asama:')) return nextDayAt(now);
@@ -82,6 +113,7 @@ function takvim(p,now,secim,row,link) {
     link('İlk 7 gün · '+n+'/'+CAL7.length+' ödül','takvim:n7');
     link('28 günlük takvim · '+alinan.length+'/'+CAL28.length+' ödül','takvim:m28');
     link('Oyun süresi sandıkları','sandik');
+    link('Akın · Dört saatte bir','akin');
     return 'Giriş takvimi';
   }
   if(secim==='n7') {

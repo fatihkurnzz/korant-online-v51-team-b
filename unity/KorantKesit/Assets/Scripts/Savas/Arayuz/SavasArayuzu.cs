@@ -470,15 +470,16 @@ namespace Korant.Savas.Arayuz
         {
             SecimiKapat();
             if (sonuc == null) return;
-            string durum = sonuc.Kazanan == "A" ? "zafer" : sonuc.Kazanan == "D" ? "beraberlik" : "yenilgi";
+            _bekleyenSonuc = SonucSaglayici?.Invoke(sonuc) ?? new SonucBilgisi {
+                Zafer = sonuc.OyuncuKazandi, Berabere = sonuc.Kazanan == "D"
+            };
+            string durum = _bekleyenSonuc.Berabere ? "beraberlik" : _bekleyenSonuc.Zafer ? "zafer" : "yenilgi";
             if (_bitisKarti != null)
             {
                 _bitisKarti.Ac(durum, _ayarlar.jeton.zaman.bitisSn);
                 OrnekMetinleri(_bitisKarti);
             }
 
-            _bekleyenSonuc = SonucSaglayici != null ? SonucSaglayici(sonuc) : null;
-            if (_bekleyenSonuc == null) _bekleyenSonuc = new SonucBilgisi { Zafer = sonuc.OyuncuKazandi };
             _sonucBekliyor = _sonuc != null;
             // web: sonuç paneli OYUN saatiyle 1,6 sn sonra (3x: 0,53 sn)
             _sonucSayac = _ayarlar.jeton.zaman.sonucGecikmeSn / Mathf.Max(1, _hiz);

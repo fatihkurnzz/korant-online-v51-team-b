@@ -101,6 +101,7 @@ function diyar(p,key,now,row,link,al,data) {
       savas('Kül Kulesi · Kat '+((p.kule||0)+1)+' · '+KULE.energy+' enerji','kule',KULE.unlock);
       link('Şaman Yashka · Kristal Nöbeti','nobet');
       link('Şaman Yashka · '+ANIT.name,'anit');
+      link('Akın · Dalga yarışı','akin');
       return 'Zindanlar';
     case 'yashka':
       link(NOBET.name+' · Kül Kristali’ni koru','nobet');

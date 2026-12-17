@@ -10,6 +10,8 @@ Türkçe, şifresiz, yerel kayıtlı yatay mobil oyunu Astra'nın iki halk için
 
 **Başarı iki aşamada izlenir.** Bağımsız Unity çalışması mevcut kurallar sürümüne karşı doğrulanır. Fable teslimi sonrası değişen kurallar ve son kayıt biçimi uzlaştırılıp son uzak sürüm cihazda doğrulandığında nihai teslim yapılır. Bir aşamadaki başarı diğerinin yerine geçmez.
 
+Fable’ın ilerleme bildirimleri ve ara dal sürümleri son teslim sayılmaz. Son teslimden sonra gizli holdout ve bağımsız son kontroller için ayrı sonuç beklenir. Gizli girdiler açılmaz. Bu sonuçlar ve nihai teslim kanıtları doğrulanmadan bütünleştirme, nihai kurulum ve kabul açık kalır.
+
 ## Kim neyi yönetiyor?
 
 | Sorumlu | Karar ve çıktı | Sınır |
@@ -121,6 +123,12 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 ### Genel menü ve geri dönüş
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
+
+### Akın
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --akin` iki halkta 11/12 seviye sınırını, altı açılış ve kapanışı, TSİ gün devrini, UTC sıralama dönemini, keşif ve nöbet kilitlerini sınar. Dört geçici yerel dünyada son hak kullanılır. Savaş ortasında kayıt kapatılıp açılır. Puan, ödül, sıralama ve kayıt Node kaynağıyla karşılaştırılır.
+
+Unity ve cihazda Zindanlar ve Giriş takvimi yollarını aç. Kapanışta eski onayın düştüğünü, sıralama ve kişisel rekorun doğru döneme ait olduğunu kontrol et. Son dalgayı tamamlamadan puan kazandığında sonuç ve sesin etkinlik ödülüyle uyuştuğunu doğrula.
 
 ### Sancak Savaşı
 

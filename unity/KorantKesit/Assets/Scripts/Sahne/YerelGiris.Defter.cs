@@ -260,6 +260,7 @@ namespace Korant.Sahne
                 bildirim.text=bolum switch {
                     "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",
+                    "akin" or "akinSira"=>"Akın saati ve sıralaması güncellendi.",
                     "arena"=>"Liste bedelini ve haklarını kontrol et.",
                     "hisar" or "k_av"=>"Kuşatma bilgileri güncellendi.",
                     _=>"Dönem yenilendi. Güncel haklarını kontrol et."

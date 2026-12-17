@@ -13,7 +13,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         [Serializable] class Odul { public int stars, xp; public long akce; public bool first; }
-        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti; public bool berabere; }
+        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan; public bool berabere; }
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -78,16 +78,17 @@ namespace Korant.Sahne
                         var metin=await dunya.Menu(id,r.DurumJson,"savasOdulu",Simdi,r.SonucJson);
                         if(kapandi || !dunya.Guncel(id) || !hud) return;
                         var ganimet=JsonUtility.FromJson<Ganimet>(metin);
+                        string kazanan=string.IsNullOrEmpty(ganimet.kazanan)?sonuc.Kazanan:ganimet.kazanan;
                         var bilgi=new SonucBilgisi {
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
-                            YalnizDonus=true, Zafer=sonuc.OyuncuKazandi, Yildiz=odul.stars, Akce=odul.akce,
+                            YalnizDonus=true, Zafer=kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=odul.first?"İlk geçiş ödülü dahil":null,
                             Deneyim="+"+odul.xp+" XP", SehirAdi="Geri dön",
                             AltYazi=!string.IsNullOrEmpty(ganimet.ayrinti)?ganimet.ayrinti:gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu"
                         };
                         bilgi.Esyalar.AddRange(ganimet.satirlar ?? Array.Empty<string>());
                         hud.SonucSaglayici=_=>bilgi;
-                        ses.Oynat(SavasSesi.Sonuc(sonuc.Kazanan));
+                        ses.Oynat(SavasSesi.Sonuc(kazanan));
                         hud.Bitti(sonuc);
                         bitti=true;
                     }
@@ -116,7 +117,7 @@ namespace Korant.Sahne
             }
             if (kapandi || !dunya.Guncel(id)) return;
             await Gir(pid.ToString(),ortak || (kayit.Kip=="nobet" && bitti));
-            if(!kapandi && bitti && halkSavasi && oyuncu==pid && !defter.activeSelf && harita.activeSelf)
+            if(!kapandi && bitti && (halkSavasi || kayit.Kip=="akin") && oyuncu==pid && !defter.activeSelf && harita.activeSelf)
                 await Getir(kayit.Kip,true);
             if(!kapandi && oyuncu==pid && hata!=null)
                 (defter.activeSelf?bildirim:durum).text=hata;

@@ -158,10 +158,15 @@ function panel(p,key,now,data) {
       return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true,
         ayrinti:data.pointResults?.map((x,i)=>(i+1)+'. '+ad[x]).join(' · ')||'Sancak Savaşı'});
     }
+    if(data.mode==='akin') {
+      // Akın puanla sonuçlanır. Son yaratığın kazanması etkinlikte yenilgi anlamına gelmez.
+      return JSON.stringify({satirlar:odulSatirlari(data),puan:'Akın · '+data.score+' puan',berabere:false,
+        ayrinti:data.turns+' tur · '+data.deaths+' kayıp',kazanan:data.win?'A':'B'});
+    }
     if(data.mode==='siege') puan='Hisar · '+data.score+' kuşatma puanı';
     return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
   }
-  let vs,nobet;
+  let vs,etkinlik;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0,yuz,kenar)=>rows.push({son,ad,etiket,yuz,kenar,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
@@ -365,8 +370,11 @@ function panel(p,key,now,data) {
     }
     default:
       if(key==='nobet') {
-        nobet=kristalNobeti(p,now,data,row);
-        baslik=nobet.baslik;
+        etkinlik=kristalNobeti(p,now,data,row);
+        baslik=etkinlik.baslik;
+      } else if(key==='akin'||key==='akinSira') {
+        etkinlik=akinPanosu(p,key,now,data,row,link);
+        baslik=etkinlik.baslik;
       } else if(key==='anit'||key==='banner') {
         vs=halkKarsilasmasi(p,now,row,link,key);
         baslik=vs.baslik;
@@ -389,8 +397,8 @@ function panel(p,key,now,data) {
   }
   const hud={...portreBilgisi(p,now),ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
-  const yenile=nobet?.yenile??yenilemeAni(key,now,p);
-  const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':nobet?nobet.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
+  const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
+  const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   return JSON.stringify({rows,step,baslik,hud,vs,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
