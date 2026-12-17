@@ -38,4 +38,12 @@ await tamam('GK3-05: Kule taş ödülü akçe değeri katla aynı; 50. kattan İ
 await tamam('GK3-05: Avcı derin rota birimlerinin zırh delmesi kayıtta 0,50 tavanını aşmaz', () => {
   for (const s of [1, 2, 3]) for (const w of A.avciPlan(60, [0, 0, 1], s)) for (const u of w) assert.ok(!(u.pen > I.COEF.penCap), `pen ${u.pen}`);
 });
+await tamam('GK3-05: Derin Av Rotası eksiksiz bitince +1 Usta taşı; kısmi temizlik ve standart rota aynı', async () => {
+  const [MO, RU, RN] = await Promise.all(['modes', 'rules', 'rng'].map(al));
+  const say = (route, cleared) => { const p = S.newPlayer({ name: 'Test Kahraman', faction: 'sancak', cls: 'warrior' }, 0), b = { mode: 'well', opts: { avci: { v: A.AVCI_VERSION, route, seed: 1, lvl: 30 } } };
+    const s0 = [...p.stones]; MO.MODES.well.settle(p, b, { winner: cleared >= 10 ? 'A' : 'B', wave: cleared, kills: [], turns: 10 }, { now: 0, rand: RN.rng(1), dev: false }); return p.stones.map((v, i) => v - s0[i]); };
+  assert.deepEqual(say([0, 0, 0], 10), [4, 4, 2]); assert.deepEqual(say([0, 0, 1], 10), [4, 4, 2 + RU.RULES.well.deepBonus]);
+  assert.deepEqual(say([0, 0, 1], 9), say([0, 0, 0], 9)); assert.equal(RU.RULES.well.deepBonus, 1);
+  assert.equal(A.avciRouteMeta(2, 1).rewardDiff, 'deep-clear-bonus'); assert.equal(A.avciRouteMeta(2, 0).rewardDiff, 'none');
+});
 console.log(`v7_f04: ${n} denetim geçti`);

@@ -13,14 +13,15 @@ import { gp } from './gorsel-paket.js'; // birlikte gösterilen küçük görsel
 const HANCI = 'Cepheye çıkmadan önce boğazını ıslat savaşçı; tek seferde bir kadeh etki eder.'; // şartname §4.3 (aynen)
 let pending = null; // onay bekleyen yeni buff içeceği
 const soupsToday = () => (S.han?.soupDay === dayKey(now()) ? S.han.soups || 0 : 0);
+const buffsToday = id => (S.han?.buffDay === dayKey(now()) ? S.han.buffs?.[id] || 0 : 0); // V7 K-03: günlük haklı içecek sayacı
 const dk = ms => Math.max(1, Math.ceil(ms / 60000));
 /** Buff'ın kalan hakkı: "N savaş · M dk". */
 export const buffLeft = b => `${b.left} savaş · ${dk(b.exp - now())} dk`;
 
 function drinkHtml([id, D]) {
-  const b = tavernBuff(S, now()), on = b?.id === id, soup = id === 'corba', used = soupsToday();
-  const meta = soup ? `Günde ${D.perDay} kez · bugün ${used}/${D.perDay}` : on ? `Etkin · ${buffLeft(b)} kaldı` : `${D.minutes} dk veya ${D.battles} savaş`;
-  const off = soup && used >= D.perDay;
+  const b = tavernBuff(S, now()), on = b?.id === id, soup = id === 'corba', used = soup ? soupsToday() : buffsToday(id);
+  const meta = soup ? `Günde ${D.perDay} kez · bugün ${used}/${D.perDay}` : on ? `Etkin · ${buffLeft(b)} kaldı` : D.perDay ? `${D.minutes} dk veya ${D.battles} savaş · bugün ${used}/${D.perDay}` : `${D.minutes} dk veya ${D.battles} savaş`;
+  const off = !!D.perDay && used >= D.perDay;
   return `<article class="kh-card${on ? ' on' : ''}${pending === id ? ' bekle' : ''}">
     <img class="kh-ic" ${gp(D.icon)} alt="" width="256" height="256" decoding="async">
     <div class="kh-tx"><h3>${esc(D.name)}</h3><p>${esc(D.desc)}</p><small class="${on ? 'kh-etkin' : ''}">${meta}</small></div>

@@ -3460,7 +3460,7 @@ export const EN_UI = {
   'Çekik gözler, uzun kulaklar': 'Slanted eyes, long ears', 'Ağır kaş çıkıntısı, kemerli burun': 'Heavy brow ridge, hooked nose',
   // parantez içi ayraçla artık bölünmeyen iki tam cümle (Ansiklopedi › Bölge hâkimiyeti; shared/avci.js)
   'Dört bölge her hafta, orada kazanılan zaferlere göre el değiştirir (yaratık aşaması {0}, kapı {1}, günlük boss {2} puan; puan ırkın etkin oyuncu sayısına bölünür, büyük ırk sırf kalabalık diye kazanmaz). Hâkim ırk o bölgede %{3} Bonus alır: Vahran Ovası ve Kızıl Bahar Meydanı’nda akçe, Kül Geçidi ve Sisli Çukur’da eşya düşme oranı.': 'The four zones change hands every week according to the victories won there (creature stage {0}, gate {1}, daily boss {2} pts; points are divided by the race\'s number of active players, so a larger race doesn\'t win just by being bigger). The ruling race gets a {3}% bonus in that zone: Akçe in Vahran Ovası and Kızıl Bahar Meydanı, item drop rate in Kül Geçidi and Sisli Çukur.',
-  'Ödül kuralı standart rotayla aynıdır (dalga başına 1 Bileği Taşı; kısmi ödül hakkı korunur). 9–10. dalgalar zırh delen yüksek zorluklu karşılaşmalardır.': 'The reward rule is the same as the standard route (1 whetstone per wave; partial rewards are kept). Waves 9–10 are high-difficulty, armor-piercing encounters.',
+  'Dalga başına 1 Bileği Taşı (kısmi ödül hakkı korunur). 10 dalganın tamamını bitirirsen +1 Usta Bileği Taşı. 9–10. dalgalar zırh delen yüksek zorluklu karşılaşmalardır.': '1 whetstone per wave (partial rewards are kept). Clear all 10 waves for +1 Master Whetstone. Waves 9–10 are high-difficulty, armor-piercing encounters.',
   'Standart zorluk ve standart ödül kuralı (dalga başına 1 Bileği Taşı; kısmi ödül hakkı korunur).': 'Standard difficulty and standard reward rule (1 whetstone per wave; partial rewards are kept).',
   // büyücü takıları: kademe taşı + takı adı ("Gümüş Fırtına Küpesi"; shared/items.js TIERS.gem, MAGE_JEWEL_LINES) — ön ek kaydı
   'Bakır ': 'Copper ', 'Pirinç ': 'Brass ', 'Gümüş ': 'Silver ', 'Akik ': 'Agate ', 'Altın ': 'Gold ', 'Zümrüt ': 'Emerald ', 'Safir ': 'Sapphire ', 'Elmas ': 'Diamond ',
@@ -3856,6 +3856,8 @@ export const EN_EXTRA = {
   "Hesabı aç": "Create the account",
   "Bağlantı hatası.": "Connection error.",
   "{0} dk veya {1} savaş": "{0} min or {1} battles",
+  "{0} dk veya {1} savaş · bugün {2}/{3}": "{0} min or {1} battles · today {2}/{3}",
+  "Bugünkü {0} hakkın bitti ({1}/{2}).": "You are out of {0} for today ({1}/{2}).",
   "{0} etkisi silinip {1} etkisi başlayacak.": "The {0} effect will be removed and the {1} effect will start.",
   "{0} etkisi başladı.": "The {0} effect has started.",
   "Salı": "Tuesday",

@@ -83,9 +83,9 @@ export function avciRouteMeta(phase, branch, version = AVCI_VERSION) {
     label: deep ? 'Derin Av Rotası' : 'Standart Rota',
     badge: deep ? 'Yüksek Zorluk' : null,
     affectedWaves: deep ? [9, 10] : [],
-    rewardDiff: 'none',
+    rewardDiff: deep ? 'deep-clear-bonus' : 'none',
     rewardNote: deep
-      ? 'Ödül kuralı standart rotayla aynıdır (dalga başına 1 Bileği Taşı; kısmi ödül hakkı korunur). 9–10. dalgalar zırh delen yüksek zorluklu karşılaşmalardır.'
+      ? 'Dalga başına 1 Bileği Taşı (kısmi ödül hakkı korunur). 10 dalganın tamamını bitirirsen +1 Usta Bileği Taşı. 9–10. dalgalar zırh delen yüksek zorluklu karşılaşmalardır.'
       : 'Standart zorluk ve standart ödül kuralı (dalga başına 1 Bileği Taşı; kısmi ödül hakkı korunur).',
   };
 }
