@@ -225,7 +225,7 @@ namespace Korant.Sahne
             DiyarKur();
             MuhurKur();
             js = new Dictionary<string,string>();
-            var bilgi = new IndirmeSonucu();
+            var bilgi = new Korant.Savas.IndirmeSonucu();
             yield return AkisYukleyici.Moduller("js/liste.json", js, bilgi);
             if (!bilgi.Tamam) { durum.text="Dünya dosyaları okunamadı."; yield break; }
             Calistir(async () =>
