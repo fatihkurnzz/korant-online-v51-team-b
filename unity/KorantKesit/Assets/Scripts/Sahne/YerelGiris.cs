@@ -351,7 +351,12 @@ namespace Korant.Sahne
         void OnApplicationPause(bool durdu)
         {
             oyunSuresi.Duraklat(durdu);
-            if(durdu && hatirlatTus) HatirlatGizle();
+            if(durdu && hatirlatTus)
+            {
+                HatirlatGizle();
+                sehirde=false;
+                merkezTus.SetActive(false);
+            }
             if (durdu && !kapandi && ad) YazimiBitir();
             if(durdu && !kapandi && dunya!=null && !dunya.YazimiBekle(250))
                 Debug.LogWarning("Bekleyen yerel işlemin yazımı henüz doğrulanamadı.");

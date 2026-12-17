@@ -27,7 +27,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public DiyarBolgesi[] bolgeler; public int vurusMs; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -287,6 +287,14 @@ namespace Korant.Sahne
             rehberTus.SetActive(!string.IsNullOrEmpty(icerik.step));
             zemin.color=halk==0?new Color(.55f,.69f,.94f):new Color(.79f,.56f,.63f);
             Doldur();
+            if(k=="bildirimler" && icerik.okunmamis>0)
+            {
+                // İlk açılıştaki Yeni işaretleri kalır. Liste alınırken kullanılan zamanın ötesine geçme.
+                var okundu=await dunya.Gonder(istek,oyuncu,"{\"type\":\"notif.read\"}",sorguAni,Tohum);
+                if(kapandi || !dunya.Guncel(okundu)) return false;
+                if(okundu.Tamam) kayitDurumu=okundu.DurumJson;
+                else bildirim.text="Okundu bilgisi kaydedilemedi.";
+            }
             return true;
         }
         long IlanSonu => bolum=="ilan" && pazarArama.Veri.ayrinti && icerik?.rows?.Length>0 ? icerik.rows[0].son : 0;
@@ -314,6 +322,8 @@ namespace Korant.Sahne
             bool saltOku=!bolum.StartsWith("sezon",StringComparison.Ordinal) && ToplulukSorgusu.Oku(bolum)!=null;
             if(await Getir(bolum,saltOku,sayfa))
                 bildirim.text=bolum switch {
+                    "bakim"=>"Bakım süresi doldu.",
+                    "yakutKarti"=>"Kartın ve günlük hakkın güncellendi.",
                     "mine"=>"Maden üretimi güncellendi.",
                     "merchant" or "iksir"=>"Günlük stok yenilendi.",
                     string yol when yol.StartsWith("tezgah:",StringComparison.Ordinal)=>"Tezgâh yenilendi. Ürünleri ve fiyatları kontrol et.",
@@ -634,6 +644,11 @@ namespace Korant.Sahne
             else if(tur is "clan.create" or "clan.join" or "realm.announce" or "clan.hunt" ||
                 (tur=="clan.accept" && JsonUtility.FromJson<BasvuruSonucu>(r.SonucJson)?.gone==false))
                 ses.Oynat("ui.horn");
+            if(tur=="notif.set")
+            {
+                await Getir(bolum,true,sayfa,kaynakAni:an);
+                return;
+            }
             if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
             if(tur=="fish.cast") { At(r.SonucJson); return; }
             if(tur=="destan.solve") { await BulmacaBitti(r.SonucJson,an); return; }
@@ -794,6 +809,7 @@ namespace Korant.Sahne
                     _=>"Satın alındı · "+alinan.price+" Akçe harcandı."
                 };
             }
+            else if(tur=="pay.card") bildirim.text="Bugünkü kart yakutun eklendi.";
             else if(tur=="mine.upgrade") bildirim.text="Maden seviyesi yükseldi.";
             else if(tur=="mine.trade") bildirim.text="Takas tamamlandı · "+s.ad;
             else if(tur=="market.sell") bildirim.text="İlan açıldı. Satış bedelini postadan alabilirsin.";

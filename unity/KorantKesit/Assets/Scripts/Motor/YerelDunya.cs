@@ -63,6 +63,9 @@ namespace Korant.Motor
 
         public Task<string> GorunusJson(long id) => Sirala(id, motor.GorunusJson);
 
+        public Task<int> BildirimSayisi(long id,int oyuncu,long zaman,uint tohum) =>
+            Sirala(id,()=>motor.BildirimSayisi(oyuncu,new DunyaOrtami { Simdi=zaman, Tohum=tohum }));
+
         public Task<string> Menu(long id,string durum,string key,long now,string ek="{}")
             => Sirala(id, () => motor.Menu(durum,key,now,ek));
 

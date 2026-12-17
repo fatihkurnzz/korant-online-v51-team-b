@@ -245,6 +245,8 @@ function panel(p,key,now,data) {
         if(n>=x.max || p.yakut<x.cost) row(ad,n>=x.max?'Tükendi':'Yakut yetersiz');
         else row(ad,'Satın al',{type:'shop.buy',id:x.id},'',x.name+' · '+x.desc+' · '+x.cost+' Yakut harcansın mı?');
       }
+      if(p.pay?.card?.end>dayKey(now)) link('Yakut Kartı · Günlük pay','yakutKarti');
+      if(p.f01?.bakim || upkeepOf(p,now)) link(p.f01?.bakim?'Bakım iadesi':'Süren bakım','bakim');
       break;
     case 'canta':
     case 'anvil': {
@@ -429,9 +431,9 @@ function panel(p,key,now,data) {
   const hud={...portreBilgisi(p,now),ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
-  const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
+  const sayac=key==='bakim'?'Bakım sonu':key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;
-  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,okunmamis:key==='bildirimler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

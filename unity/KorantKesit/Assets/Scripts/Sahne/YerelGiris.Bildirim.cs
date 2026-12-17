@@ -15,6 +15,12 @@ namespace Korant.Sahne
         bool sorguVar;
         double tekrarBak,bantSon;
         long bantEkran;
+        GameObject merkezTus;
+        Text merkezMetni;
+        bool merkezSorgu,sehirde;
+        long merkezEkran;
+        double merkezYenile;
+        int merkezOyuncu;
 
         void BildirimKur(Transform p)
         {
@@ -39,6 +45,9 @@ namespace Korant.Sahne
             altyaziDene=Tus(kok,"Altyazıyı dene",.365f,.023f,.325f,.16f,
                 ()=>ses.Gorsel.Konus("Yolun açık olsun, yine uğra.",1.8,YerelSes.An));
 
+            merkezTus=Tus(harita.transform,"Bildirimler",0,0,1,1,()=>Ac("bildirimler"),null,23);
+            merkezMetni=merkezTus.GetComponentInChildren<Text>(true);
+            merkezTus.SetActive(false);
             hatirlatTus=Tus(harita.transform,"Etkinlik",0,0,1,1,HatirlatAc,null,22);
             hatirlatMetni=hatirlatTus.GetComponentInChildren<Text>(true);
             hatirlatTus.SetActive(false);
@@ -97,7 +106,8 @@ namespace Korant.Sahne
             }
         }
 
-        bool HatirlatUygun()=>!kapandi && !mesgul && dunya!=null && oyuncu>0 && ses.Gorsel.Hatirlat &&
+        bool HatirlatUygun()=>ses.Gorsel.Hatirlat && MerkezUygun();
+        bool MerkezUygun()=>!kapandi && !mesgul && dunya!=null && oyuncu>0 &&
             harita.activeInHierarchy && !rehberTus.activeSelf && !defter.activeSelf && !pencere.activeSelf &&
             !konusma.activeSelf && !sesPaneli.activeSelf && !oda.activeSelf && !aktarKutu.activeSelf && Application.isFocused;
 
@@ -121,6 +131,49 @@ namespace Korant.Sahne
             AltyaziYenile(an);
             if(hatirlatTus.activeSelf && (an>=bantSon || ekran!=bantEkran || !HatirlatUygun())) HatirlatGizle();
             if(!sorguVar && an>=tekrarBak && HatirlatUygun()) _=HatirlatOku();
+            bool gorunur=MerkezUygun() && !hatirlatTus.activeSelf;
+            if(gorunur && (!sehirde || merkezEkran!=ekran || merkezOyuncu!=oyuncu))
+            {
+                merkezEkran=ekran;
+                merkezOyuncu=oyuncu;
+                merkezMetni.text="Bildirimler";
+                merkezYenile=0;
+                MerkezBoyutu();
+            }
+            if(merkezTus.activeSelf!=gorunur) merkezTus.SetActive(gorunur);
+            sehirde=gorunur;
+            if(gorunur && !merkezSorgu && an>=merkezYenile) _=MerkezSay();
+        }
+
+        async Task MerkezSay()
+        {
+            merkezSorgu=true;
+            merkezYenile=YerelSes.An+30;
+            long istek=ekran;
+            int kim=oyuncu;
+            string kayit=kayitDurumu;
+            try
+            {
+                int sayi=await dunya.BildirimSayisi(istek,kim,Simdi,Tohum);
+                if(kapandi || !dunya.Guncel(istek) || kim!=oyuncu || kayit!=kayitDurumu || !MerkezUygun()) return;
+                merkezMetni.text=sayi>0?"Bildirimler · "+sayi:sayi==0?"Bildirimler":"Bildirimler · ?";
+            }
+            catch(Exception hata)
+            {
+                if(!kapandi && dunya.Guncel(istek))
+                    Debug.LogWarning("Bildirim sayısı alınamadı · "+hata.GetType().Name);
+            }
+            finally { merkezSorgu=false; }
+        }
+
+        void MerkezBoyutu()
+        {
+            var a=new SehirHaritasi.Serit(guvenli.width,guvenli.height).Hatirlatma;
+            float yaricap=Mathf.Min(.115f,a.w*.5f);
+            float orta=a.x+a.w*.5f;
+            var r=(RectTransform)merkezTus.transform;
+            r.anchorMin=new Vector2(orta-yaricap,a.y);
+            r.anchorMax=new Vector2(orta+yaricap,a.y+a.h);
         }
 
         async Task HatirlatOku()
@@ -146,6 +199,7 @@ namespace Korant.Sahne
                 bantSon=YerelSes.An+6;
                 HatirlatBoyutu();
                 hatirlatTus.transform.SetAsLastSibling();
+                merkezTus.SetActive(false);
                 hatirlatTus.SetActive(true);
                 secim.Gosterildi(PlayerPrefs.SetString);
                 PlayerPrefs.Save();

@@ -102,6 +102,7 @@ namespace Korant.Sahne
             GizleSatir();
             mesajMetni.text=s.ad;
             kartHedefi=s.hedef.Substring(4);
+            kartAc.GetComponentInChildren<Text>(true).text=bolum=="bildirimler"?"İlgili ekrana git":"Oyuncu kartı";
             kartAc.SetActive(kartHedefi.Length!=0);
             okuma.SetActive(true);
         }

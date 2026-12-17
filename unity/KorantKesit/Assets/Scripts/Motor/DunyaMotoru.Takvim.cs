@@ -76,6 +76,8 @@ function yenilemeAni(key,now,p) {
       const kesin=hisarWin(weekKey(now)).resolveAt;
       return now<kesin?Math.min(son,kesin):son;
     }
+    case 'bakim': return upkeepOf(p,now)?.until||0;
+    case 'yakutKarti': return nextDayAt(now);
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);
     case 'wheel': case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':

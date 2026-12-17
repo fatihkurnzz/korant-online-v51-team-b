@@ -244,6 +244,14 @@ Ayarlar → Bildirim bölümünde ses altyazıları başlangıçta kapalıdır. 
 
 `MotorTest --bildirim` iki halkta takvimi ve kayıt bütünlüğünü, ArayuzTest replikleri ve kısa uyarıları, SavasTest atlanan dalgaları sınar. Sesle eşzamanlılık, ekran katmanları, dokunma ve duraklatmadan dönüş Unity ve Android üzerinde kontrol edilecek.
 
+### I26 · Karakterin bildirim merkezi
+
+Şehirde üst şeritteki Bildirimler düğmesi ve Topluluk → Bildirimler aynı listeyi açar. Etkinlik bandı altı saniye boyunca düğmenin yerini alır. Sayaç şehre dönüşte ve şehirde her 30 saniyede bir depo kopyasında `notif.peek` ile hesaplanır. Liste `notif.list` yanıtından kurulur. Yeni kayıt varsa gösterimden sonra aynı zaman damgasıyla `notif.read` gönderilir. İlk listede Yeni işaretleri kalır. Sessize alınan kategorilerin iletileri listede görünür, sayaca eklenmez. Karakterin on kategori tercihi oyun kaydında kalır.
+
+Oku → İlgili ekrana git yalnız tanınan tür ve hedef çiftlerinde çalışır. Kervan mevcut Yakut Kartı'nın günlük hakkını ve varsa eski bakım bilgisini açar. Kart hakkı yalnız oyuncu Teslim al dediğinde verilir. Eski motor süren hakkı, V7 ise F01 kaydındaki iade tutarını gösterir. Bakım ekranı salt okunurdur. İadeyi yalnız ortak motorun kayıt göçü yapar. Ödeme akışı yoktur.
+
+`MotorTest --bildirim` 21 hedef eşlemesini, iki karakteri, eski ekranı, kayıt dosyasını yeniden açmayı, kategori sessizliğini, arkadaşlık isteğinin korunmasını ve tek teslimi sınar. Hedef eşleme denetimi ekranlara cihazda dokunma kontrolünün yerini tutmaz. Cihaz bildirimleri, sessiz saatler ve genel duyuru geçmişi açık.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
@@ -251,6 +259,8 @@ Ayarlar → Bildirim bölümünde ses altyazıları başlangıçta kapalıdır. 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
 | `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi ve ses altyazıları | Diğer seçenekler, odak ve cihaz doğrulaması |
+| `notifs`, `notifCat`, `notifGo` | Şehir → Bildirimler, türler, okuma ve ilgili ekrana geçiş | Android, sesli uyarı ve `notifQuiet` |
+| `payCard` | Kervan ve bildirim üzerinden etkin kartın günlük hakkı | Cihazda gün devri ve kayıt devamlılığı |
 | `hatirlatDenetle` → `mnBaskin`, `clanHisar`, `meydan` | Şehirden etkinlik ekranına dokunarak geçiş | Gerçek cihazda takvim ve güvenli alan |
 | `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |
 | `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |

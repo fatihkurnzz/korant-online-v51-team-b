@@ -290,10 +290,61 @@ function avSirasi(data,row,link,onceki) {
   return 'Av sıralaması';
 }
 
+import { NOTIF_CATS,NOTIF_KIND } from './meta.js';
+import { upkeepOf } from './sinks.js';
+
+// Yalnızca bu tabloda tanınan oyun içi ekranlar açılır. Bildirim metni komut değildir.
+const bildirimYollari={
+  gate:'sefer',mine:'mine',mail:'posta',deflog:'savunmalar',clan:'klan',weekly:'weekly',
+  calendar:'takvim',quests:'quests',ach:'unvan',friends:'arkadas',otag:'otag',irk:'sohbet:f',
+  map:'diyarHarita',paycard:'yakutKarti',bakim:'bakim',kesif:'kesif',yol:'uzman',arena:'arena',rift:'zindan'
+};
+function bildirimListesi(data,now,row,link) {
+  link('Bildirim türlerini yönet','bildirimTurleri');
+  if(!data.list.length) row('Henüz bildirimin yok.');
+  for(const x of data.list){
+    const tur=Object.hasOwn(NOTIF_KIND,x.k)?NOTIF_KIND[x.k]:null;
+    const hedef=tur && x.go===tur.go && Object.hasOwn(bildirimYollari,x.go)?bildirimYollari[x.go]:'';
+    const dk=Math.max(0,Math.floor((now-x.at)/60000));
+    const sure=dk<1?'Şimdi':dk<60?dk+' dk önce':dk<1440?Math.floor(dk/60)+' saat önce':Math.floor(dk/1440)+' gün önce';
+    const ad=(x.muted?'Sessiz · ':x.unread?'Yeni · ':'')+(tur?.head||'Bildirim');
+    const metin=ad+' · '+sure+'\n'+(x.title?x.title+'\n':'')+x.text;
+    row(metin,'Oku',null,'oku:'+hedef);
+  }
+  return 'Bildirimler'+(data.unread?' · '+data.unread+' yeni':'');
+}
 function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){
+    case 'yakutKarti': {
+      const kart=data.card, gunluk=data.products.find(x=>x.sku==='kart30')?.daily;
+      if(!kart.active) row('Etkin Yakut Kartın yok.');
+      else {
+        row('Kart süresi · '+kart.days+' gün');
+        if(kart.claimed) row('Bugünkü kart yakutunu aldın.');
+        else row('Bugünkü payın'+(gunluk?' · '+gunluk+' Yakut':''),'Teslim al',{type:'pay.card'});
+      }
+      return 'Yakut Kartı · '+p.yakut+' Yakut';
+    }
+    case 'bakim': {
+      const aktif=upkeepOf(p,now);
+      if(p.f01?.bakim) row('Eski bakım için hesabına iade edilen tutar · '+p.f01.bakim.iade+' Akçe');
+      else if(aktif) row(aktif.name+' · Eşya düşme +%'+aktif.drop);
+      else row('Etkin bakım yok.');
+      link('Büyük Örs','anvil');
+      return 'Eşya bakımı';
+    }
+    case 'bildirimler': return bildirimListesi(data,now,row,link);
+    case 'bildirimTurleri':
+      row('Sessiz bildirimler listede kalır. Yeni sayısına eklenmez.');
+      for(const [cat,t] of Object.entries(NOTIF_CATS)){
+        if(cat==='event') continue; // Yalnız işletim sistemi bildirimlerinde kullanılır.
+        const on=!!p.notif?.off?.[cat];
+        row(t.name+(on?' · Sessiz':' · Açık'),on?'Aç':'Sustur',{type:'notif.set',cat,on});
+      }
+      return 'Bildirim türleri';
     case 'sosyal':
+      link('Bildirimler','bildirimler');
       link('Otağ ve Irk Hazinesi','otag');
       link('Posta','posta');link('Arkadaşlar','arkadas');link('Sohbet','kanal');
       link(p.clan?'Klanım':'Klan bul',p.clan?'k_hq':'klan');
