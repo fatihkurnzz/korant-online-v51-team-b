@@ -14,7 +14,7 @@ import { COMPANIONS,ahirOf,feedCost,MAX_LV } from './ahir.js';
 import { kbOffers,kbPeriod,kbEnds } from './karaborsa.js';
 import { MQ,mqState,mqProg } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle } from './destan.js';
-import { WEEKLY,MONTHLY,weeklyProgress,monthlyProgress,periodBonusReady,cal7Ready,cal28Ready,ACH,achHeld } from './meta.js';
+import { ACH,achHeld } from './meta.js';
 function diyar(p,key,now,row,link,al,data) {
   const [k,a,b]=key.split(':'), tier=Number(a), z=Number(b);
   const savas=(ad,mode,level,arg={})=>{
@@ -143,21 +143,9 @@ function diyar(p,key,now,row,link,al,data) {
         row(n.ad+' · '+n.acik+' · '+mqProg(p,n)+'/'+n.need,st==='ready'?'Al':'Sürüyor',st==='ready'?{type:'mq.claim',id:n.id}:null);
       }
       return 'Ana görevler';
-    case 'weekly':case 'monthly':{
-      const w=k==='weekly';
-      for(const q of w?WEEKLY:MONTHLY){
-        const n=(w?weeklyProgress:monthlyProgress)(p,q),done=p[k]?.done?.[q.id];
-        row(q.name+' · '+n+'/'+q.need,done?'Alındı':n>=q.need?'Al':'Sürüyor',!done&&n>=q.need?{type:k+'.claim',id:q.id}:null);
-      }
-      if(periodBonusReady(p,k)&&!p[k]?.done?.all) row('Dönem ödülü','Al',{type:k+'.bonus'});
-      return w?'Haftalık görevler':'Aylık görevler';
-    }
-    case 'takvim':
-      for(const [id,ad,ok] of [['n7','İlk 7 gün',cal7Ready],['m28','28 günlük takvim',cal28Ready]]){
-        const varMi=ok(p,now);
-        row(ad,varMi?'Al':'Alındı',varMi?{type:'cal.claim',k:id}:null);
-      }
-      return 'Giriş takvimi';
+    case 'quests': return donemGorevleri(p,'daily',row);
+    case 'weekly':case 'monthly': return donemGorevleri(p,k,row);
+    case 'takvim': return takvim(p,now,a,row,link);
     case 'unvan':
       for(const x of ACH){
         const n=achHeld(p,x.id),aktif=x.id===p.ach?.title;

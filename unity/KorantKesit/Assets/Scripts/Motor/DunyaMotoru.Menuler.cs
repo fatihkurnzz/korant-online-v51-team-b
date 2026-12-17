@@ -15,7 +15,7 @@ import { partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOU
 import { SKILLS } from './skills.js';
 import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
-import { MINE,QUESTS,BAG_LIMIT,freeSpinLeft } from './content.js';
+import { MINE,BAG_LIMIT,freeSpinLeft } from './content.js';
 import { fogNow } from './realm.js';
 function panel(p,key,now,data) {
   if(key==='savasOdulu') {
@@ -164,14 +164,6 @@ function panel(p,key,now,data) {
         row(s.name+(aktif&&secili?' · '+(h.act.indexOf(id)+2)+'. yuva':''),secili?'Çıkar':'Tak',ayar);
       }
       break;
-    case 'quests':
-      if(periodBonusReady(p,'daily') && !p.daily.qdone.all) row('Günlük toplu ödül','Al',{type:'quest.bonus'});
-      row('Günlük giriş ödülü',p.daily.gift?'Alındı':'Al',p.daily.gift?null:{type:'daily.gift'});
-      for(const q of QUESTS){
-        const n=CALC.questProgress(p,q), done=p.daily.qdone[q.id];
-        row(q.name+'  ·  '+n+'/'+q.need,done?'Alındı':n>=q.need?'Al':'Sürüyor',!done&&n>=q.need?{type:'quest.claim',id:q.id}:null);
-      }
-      break;
     case 'kutlama': {
       if(t?.end!=='done' || !data.done || !Array.isArray(data.loot)) break;
       baslik='Öğreticiyi tamamladın';
@@ -217,7 +209,7 @@ function panel(p,key,now,data) {
   }
   const hud={ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
-  return JSON.stringify({rows,step,baslik,hud,yenile:klanYenileme(key,now),ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,yenile:yenilemeAni(key,now,p),ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

@@ -24,7 +24,8 @@ namespace Korant.Sahne
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[5];
         readonly Text[] satirMetin=new Text[5];
-        string kayitDurumu, bolum;
+        string kayitDurumu, bolum, donemBasligi;
+        long gosterilenSaniye;
         int sayfa;
         Sayfa icerik;
         readonly TekOnay<Secenek> bekleyen=new TekOnay<Secenek>();
@@ -158,20 +159,21 @@ namespace Korant.Sahne
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
-        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}")
+        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0)
         {
+            long sorguAni=kaynakAni>0?kaynakAni:Simdi;
             if(!tazele)
             {
-                var g=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"ping\"}",Simdi,Tohum);
+                var g=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"ping\"}",sorguAni,Tohum);
                 if(!Basarili(g)) return false;
                 kayitDurumu=g.DurumJson;
             }
             string komut;
             try { komut=ToplulukSorgusu.Oku(k); }
             catch(ArgumentException hata) { bildirim.text=hata.Message; return false; }
-            long sorguAni=Simdi;
             if(komut!=null)
             {
+                sorguAni=Simdi;
                 var veri=await dunya.Gonder(ekran,oyuncu,komut,sorguAni,Tohum);
                 if(kapandi || !dunya.Guncel(veri)) return false;
                 if(!veri.Tamam)
@@ -205,12 +207,20 @@ namespace Korant.Sahne
         }
         bool DonemBitti(long an) => icerik!=null && icerik.yenile>0 && an>=icerik.yenile;
 
+        void DonemSayaci(long an)
+        {
+            long sn=DonemSaati.Saniye(icerik.yenile,an);
+            if(sn==gosterilenSaniye) return;
+            gosterilenSaniye=sn;
+            konu.text=donemBasligi+" · Yenilenme "+DonemSaati.Kalan(sn);
+        }
+
         async Task DonemYenile()
         {
             // Eski onayı yeni dönemin harcamasına taşıma.
             bekleyen.Vazgec();
             long once=ekran;
-            if(await Getir(bolum,true,sayfa))
+            if(await Getir(bolum,ToplulukSorgusu.Oku(bolum)!=null,sayfa))
                 bildirim.text="Dönem yenilendi. Güncel haklarını kontrol et.";
             else if(!kapandi && dunya.Guncel(once))
             {
@@ -243,6 +253,12 @@ namespace Korant.Sahne
             int son=esyalar?Canta.SonSayfa(icerik.rows.Length):Math.Max(0,(icerik.rows.Length-1)/satirTus.Length);
             sayfa=Mathf.Clamp(sayfa,0,son);
             konu.text=bas+(son>0?"   "+(sayfa+1)+" / "+(son+1):"");
+            if(icerik.yenile>0)
+            {
+                donemBasligi=konu.text;
+                gosterilenSaniye=-1;
+                DonemSayaci(Simdi);
+            }
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
             if(bolum=="yol" && icerik.rows.Length==4)
@@ -381,7 +397,7 @@ namespace Korant.Sahne
                 while(gecmis.Count>0 && gecmis.Peek().key.StartsWith("bilmece:")) gecmis.Pop();
                 await Getir(gecmis.Pop().key,true);
             }
-            else await Getir(bolum,true,sayfa);
+            else await Getir(bolum,true,sayfa,kaynakAni:an);
             if(kapandi) return;
             if(s.komut.Contains("\"fish.reel\"")) bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Balık yakaladın!":"Balık kaçtı.";
             else if(s.esyaId>0 && !string.IsNullOrEmpty(s.uyari))

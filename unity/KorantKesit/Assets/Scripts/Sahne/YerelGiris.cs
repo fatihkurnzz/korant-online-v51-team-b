@@ -167,7 +167,12 @@ namespace Korant.Sahne
                 else if (diyar.activeSelf && !HaritaGeri()) Calistir(Listele);
             }
             else if(!mesgul && !kapandi && defter && defter.activeInHierarchy &&
-                icerik!=null && icerik.yenile>0 && DonemBitti(Simdi)) Calistir(DonemYenile);
+                icerik!=null && icerik.yenile>0)
+            {
+                long an=Simdi;
+                if(DonemBitti(an)) Calistir(DonemYenile);
+                else DonemSayaci(an);
+            }
         }
 
         void Fon()

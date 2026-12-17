@@ -4,13 +4,8 @@ namespace Korant.Motor
     {
         const string ToplulukKaynagi = @"
 import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap } from './clan.js';
-import { CLAN,ARENA,dayKey,weekDay } from './content.js';
+import { CLAN,ARENA } from './content.js';
 import { RODS,FISH,fishOf,fishLeft,fishPrice } from './balik.js';
-function klanYenileme(key,now) {
-  if(key!=='k_dukkan'&&key!=='k_gorev'&&key!=='k_hazine') return 0;
-  const gun=key==='k_dukkan'?7-weekDay(now):1;
-  return (dayKey(now)+gun)*86400000-10800000;
-}
 function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){

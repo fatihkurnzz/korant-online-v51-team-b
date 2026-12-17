@@ -1,0 +1,82 @@
+namespace Korant.Motor
+{
+    public sealed partial class DunyaMotoru
+    {
+        const string TakvimKaynagi = @"
+import { nextDayAt,nextWeekAt,nextMonthAt,CAL7,CAL28,monthDay,monthGot,cal7Ready,cal28Ready,
+  WEEKLY,MONTHLY,WEEKLY_ALL,MONTHLY_ALL,weeklyProgress,monthlyProgress,
+  periodRequired,periodDone,periodBonusReady,dailyClaimed,dailyBonusNeed } from './meta.js';
+import { QUESTS,QUEST_ALL,havTokGain } from './content.js';
+import { RULES } from './rules.js';
+import { blessDrops } from './nufus.js';
+
+function yenilemeAni(key,now,p) {
+  switch(key) {
+    case 'monthly': return nextMonthAt(now,p);
+    case 'weekly': case 'k_dukkan': return nextWeekAt(now);
+    case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
+    case 'k_gorev': case 'k_hazine': return nextDayAt(now);
+    default: return 0;
+  }
+}
+
+function odulMetni(drops) {
+  const ad={akce:'Akçe',energy:'Enerji',yakut:'Yakut',seal:'Mühür Taşı',dust:'Örs Tozu',
+    charm:'Muska',ember:'Köz',san:'Şan',avTok:'Hızlı Av jetonu'};
+  return drops.map(d=>d.t==='gear'?'Rastgele ekipman':
+    d.n+' '+(d.t==='stone'?STONES[d.g].name:ad[d.t]||'ödül')).join(' · ');
+}
+
+function takvim(p,now,secim,row,link) {
+  const n=p.cal?.n7?.n||0,bugun=monthDay(now),alinan=monthGot(p,now);
+  const hazir7=cal7Ready(p,now),hazir28=cal28Ready(p,now);
+  const odul=(k,ad,veri,etiket)=>row(ad+' · '+odulMetni(veri),etiket||'Al',etiket?null:{type:'cal.claim',k});
+  if(!secim) {
+    if(n>=CAL7.length) row('İlk 7 gün','Tamamlandı');
+    else {
+      const i=hazir7?n:Math.max(0,n-1);
+      odul('n7','İlk 7 gün · '+(i+1)+'. gün',CAL7[i],hazir7?'':'Alındı');
+    }
+    odul('m28','28 gün · '+(bugun+1)+'. gün',CAL28[bugun],hazir28?'':'Alındı');
+    link('İlk 7 gün · '+n+'/'+CAL7.length+' ödül','takvim:n7');
+    link('28 günlük takvim · '+alinan.length+'/'+CAL28.length+' ödül','takvim:m28');
+    return 'Giriş takvimi';
+  }
+  if(secim==='n7') {
+    row('Bir gün kaçırırsan sıradaki ödülünü kaybetmezsin.');
+    CAL7.forEach((g,i)=>odul('n7',(i+1)+'. gün',g,i<n?'Alındı':i===n?(hazir7?'':'Yarın'):'Bekliyor'));
+    return 'İlk 7 gün';
+  }
+  row('Yalnız bugünün ödülü alınabilir. Takvim 28 günde bir başa döner.');
+  CAL28.forEach((g,i)=>odul('m28',(i+1)+'. gün',g,alinan.includes(i)?'Alındı':
+    i<bugun?'Kaçtı':i===bugun&&hazir28?'':'Bekliyor'));
+  return '28 günlük takvim';
+}
+
+function donemGorevleri(p,k,row) {
+  const gun=k==='daily',hafta=k==='weekly',tur=gun?'quest':k;
+  const zorunlu=periodRequired(p,k),biten=periodDone(p,k);
+  const gereken=gun?dailyBonusNeed(p):zorunlu.length;
+  const alinan=gun?dailyClaimed(p):zorunlu.filter(q=>biten[q.id]).length;
+  const hazir=periodBonusReady(p,k)&&!biten.all;
+  const toplu=blessDrops(p,gun?[QUEST_ALL]:hafta?WEEKLY_ALL:MONTHLY_ALL);
+  if(gun&&!biten.all&&havTokGain(p)) toplu.push({t:'avTok',n:havTokGain(p)});
+  row('Toplu ödül · '+alinan+'/'+gereken+' · '+odulMetni(toplu),
+    biten.all?'Alındı':hazir?'Al':'Sürüyor',hazir?{type:tur+'.bonus'}:null);
+  if(gun) {
+    const g=RULES.gift;
+    row('Günlük giriş · '+g.akce(p.lvl)+' Akçe · '+g.energy+' Enerji · '+g.yakut+' Yakut',
+      p.daily.gift?'Alındı':'Al',p.daily.gift?null:{type:'daily.gift'});
+  }
+  for(const q of gun?QUESTS:hafta?WEEKLY:MONTHLY) {
+    const n=(gun?CALC.questProgress:hafta?weeklyProgress:monthlyProgress)(p,q);
+    const ek=!gun&&!zorunlu.includes(q)?'Ek · ':'';
+    row(ek+q.name+' · '+n+'/'+q.need+' · '+odulMetni(blessDrops(p,[q.reward])),
+      biten[q.id]?'Alındı':n>=q.need?'Al':'Sürüyor',
+      !biten[q.id]&&n>=q.need?{type:tur+'.claim',id:q.id}:null);
+  }
+  return gun?'Günlük görevler':hafta?'Haftalık görevler':'Aylık görevler';
+}
+";
+    }
+}
