@@ -88,6 +88,9 @@ namespace Korant.SahneEditor
             giris.olusturma = form;
             giris.dugme = tus;
             giris.satir = satir;
+            giris.cerceveler = Cift("cerceve");
+            giris.kemerler = Cift("kemer");
+            giris.yolSimgeleri = new[]{Resim("yol_sefer"),Resim("yol_kesif"),Resim("yol_zindan"),Resim("yol_arena")};
             giris.baslik = baslik;
             giris.metin = metin;
             if (!EditorSceneManager.SaveScene(sahne, Yol)) throw new IOException("Sahne yazılamadı.");

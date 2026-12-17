@@ -91,6 +91,10 @@ static class MenuTest
                 var q=await Menu(k);
                 if(q.GetProperty("rows").GetArrayLength()==0 || q.GetProperty("rows").EnumerateArray().Any(x=>x.GetProperty("ad").GetString().Contains("undefined"))) throw new Exception(k+" satır eksik");
             }
+            var yollar=(await Menu("yol")).GetProperty("rows").EnumerateArray().ToArray();
+            if(!yollar.Select(x=>x.GetProperty("hedef").GetString()).SequenceEqual(new[]{"sefer","kesif","zindan","arena"}) ||
+               yollar.Any(x=>x.GetProperty("komut").GetString()!="")) throw new Exception("Savaş kartları hedef veya komut hatası");
+            Console.WriteLine("Savaş girişinde dört ayrı yönlendirme GEÇTİ");
             int toplam=0;
             for(int a=0;a<3;a++) for(int b=1;b<=4;b++)
             {

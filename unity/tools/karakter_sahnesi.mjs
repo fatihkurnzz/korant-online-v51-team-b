@@ -33,6 +33,8 @@ for (const p of paketler) {
   }
 }
 const liste = [];
+for (const [ad,k] of Object.entries({sefer:'ui-icon-sefer',kesif:'bildirim-kesif-ikon',zindan:'simge-zindan',arena:'icon_arena_meydan'}))
+  yaz('yol_'+ad,'ui:'+k+'_256');
 function yaz(ad,k) {
   const b = dosyalar.get(k);
   if (!b) throw Error('Eksik '+k);
@@ -54,6 +56,8 @@ for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   const yol = 'sahneler/'+(h==='ocak'?'k04':'k03')+'.webp';
   dosyalar.set(yol,oku(yol));
   yaz(h+'_sehir',yol);
+  yaz(h+'_cerceve','kit:'+ad+'_ana_cerceve_v13_9slice');
+  yaz(h+'_kemer','kit:'+ad+'_baslik_kemer_v13_9slice');
   yaz(h+'_oba','kit:map_'+ad+'_klan_obasi');
   yaz(h+'_kral','npc:'+(h==='ocak'?'volgar':'edran'));
   yaz(h+'_koru','sahne:koru-'+h);

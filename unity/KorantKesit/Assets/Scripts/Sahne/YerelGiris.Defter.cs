@@ -22,6 +22,64 @@ namespace Korant.Sahne
         GameObject ust;
         Text uyari;
 
+        public Texture2D[] cerceveler, kemerler, yolSimgeleri;
+        readonly Sprite[] kabuk = new Sprite[4];
+        Image dis, kemer;
+        GameObject yollar;
+        readonly Text[] yolAdlari = new Text[4];
+        readonly RawImage[] yolResimleri = new RawImage[4];
+        readonly string[] yolKodlari = {"sefer","kesif","zindan","arena"};
+
+        static Sprite Dilim(Texture2D d)
+        {
+            float x=d.width*.09f, y=d.height*.19f;
+            return Sprite.Create(d,new Rect(0,0,d.width,d.height),new Vector2(.5f,.5f),
+                100,0,SpriteMeshType.FullRect,new Vector4(x,y,x,y));
+        }
+
+        void KabukKur(RectTransform p)
+        {
+            for(int i=0;i<2;i++)
+            {
+                kabuk[i]=Dilim(cerceveler[i]);
+                kabuk[i+2]=Dilim(kemerler[i]);
+            }
+            dis=Alan(p,"Çerçeve",0,0,1,1).gameObject.AddComponent<Image>();
+            kemer=Alan(p,"Başlık",.018f,.831f,.964f,.148f).gameObject.AddComponent<Image>();
+            dis.type=kemer.type=Image.Type.Sliced;
+            dis.pixelsPerUnitMultiplier=2.5f;
+            kemer.pixelsPerUnitMultiplier=2f;
+            dis.fillCenter=false;
+            dis.raycastTarget=kemer.raycastTarget=false;
+            yollar=Alan(p,"Yollar",.035f,.225f,.93f,.55f).gameObject;
+            for(int i=0;i<4;i++)
+            {
+                int n=i;
+                var kart=Alan(yollar.transform,yolKodlari[i],.252f*i,0,.244f,1);
+                var fon=kart.gameObject.AddComponent<Image>();
+                fon.color=new Color(.04f,.055f,.08f,.93f);
+                var kenar=Alan(kart,"Kenar",0,0,1,1).gameObject.AddComponent<Image>();
+                kenar.type=Image.Type.Sliced;
+                kenar.pixelsPerUnitMultiplier=4f;
+                kenar.fillCenter=false;
+                kenar.raycastTarget=false;
+                void Boya() => kenar.sprite=kabuk[halk];
+                Boya();
+                yenile.Add(Boya);
+                var simge=Alan(kart,"Simge",.1f,.29f,.8f,.6f);
+                var oran=simge.gameObject.AddComponent<AspectRatioFitter>();
+                oran.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+                oran.aspectRatio=1;
+                var resim=Alan(simge,"Arma",.15f,.23f,.7f,.7f).gameObject.AddComponent<RawImage>();
+                resim.raycastTarget=false;
+                yolResimleri[i]=resim;
+                yolAdlari[i]=Yazi(kart,"",.045f,.075f,.91f,.18f,28,true);
+                var tus=kart.gameObject.AddComponent<Button>();
+                tus.targetGraphic=fon;
+                tus.onClick.AddListener(()=>Calistir(()=>SatirSec(n)));
+            }
+        }
+
         void DefterKur()
         {
             var kok=harita.transform;
@@ -35,6 +93,7 @@ namespace Korant.Sahne
             var p=Alan(defter.transform,"İşlemler",.15f,.075f,.70f,.85f);
             zemin=p.gameObject.AddComponent<RawImage>();
             zemin.texture=panel;
+            KabukKur(p);
             ust=Tus(p,"‹",.035f,.84f,.085f,.13f,DefterGeri);
             uyari=Yazi(p,"",.085f,.48f,.83f,.29f,26);
             konu=Yazi(p,"",.135f,.84f,.71f,.13f,31,true);
@@ -112,6 +171,9 @@ namespace Korant.Sahne
         }
         void Doldur()
         {
+            dis.sprite=kabuk[halk];
+            kemer.sprite=kabuk[halk+2];
+            yollar.SetActive(false);
             bekleyen=null;
             onay.SetActive(false);
             yaz.SetActive(false);
@@ -128,6 +190,27 @@ namespace Korant.Sahne
             konu.text=bas+(son>0?"   "+(sayfa+1)+" / "+(son+1):"");
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
+            if(bolum=="yol" && icerik.rows.Length==4)
+            {
+                bool uygun=true;
+                for(int i=0;i<4;i++)
+                {
+                    var sec=icerik.rows[i];
+                    int kod=Array.IndexOf(yolKodlari,sec.hedef);
+                    if(kod<0) { uygun=false; break; }
+                    yolResimleri[i].texture=yolSimgeleri[kod];
+                    yolAdlari[i].text=sec.ad;
+                }
+                if(uygun)
+                {
+                    foreach(var t in satirMetin) t.text="";
+                    foreach(var b in satirTus) b.SetActive(false);
+                    geriTus.SetActive(false);
+                    sonrakiTus.SetActive(false);
+                    yollar.SetActive(true);
+                    return;
+                }
+            }
             geriTus.SetActive(sayfa>0);
             sonrakiTus.SetActive(sayfa<son);
             for(int i=0;i<satirTus.Length;i++)
