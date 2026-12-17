@@ -71,8 +71,9 @@ namespace Korant.Sahne
             var p=JsonUtility.FromJson<Oyuncu>(json);
             bool orman=p.tut!=null && string.IsNullOrEmpty(p.tut.end) && p.tut.s<2;
             kazandi=orman && p.tut.s==1 && p.stats!=null && p.stats.wins>0;
-            var acik=await dunya.SavasOku(ekran,oyuncu);
-            if (kapandi) return;
+            long istek=ekran;
+            var acik=await dunya.SavasOku(istek,oyuncu);
+            if (kapandi || !dunya.Guncel(istek)) return;
             form.SetActive(false);
             yuvalar.SetActive(false);
             kisi.enabled=false;
@@ -135,14 +136,16 @@ namespace Korant.Sahne
 #else
             if (!Application.CanStreamedLevelBeLoaded(Yol)) { durum.text="Savaş sahnesi bulunamadı."; return; }
 #endif
-            var kayit=await dunya.SavasOku(ekran,oyuncu);
+            long istek=ekran;
+            var kayit=await dunya.SavasOku(istek,oyuncu);
+            if(kapandi || !dunya.Guncel(istek)) return;
             if (kayit==null)
             {
                 var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"battle.start\",\"stage\":\"1-1\",\"tut\":1}",Simdi,Tohum);
                 if (!Basarili(r)) return;
                 kayit=await dunya.SavasOku(ekran,oyuncu);
             }
-            if (kapandi || kayit==null) return;
+            if (kapandi || !dunya.Guncel(istek) || kayit==null) return;
             await SavasAc(kayit);
         }
     }

@@ -257,7 +257,9 @@ namespace Korant.Sahne
             if (mesgul || kapandi) return;
             mesgul=true;
             tuslar.interactable=false;
+            long baslangic=ekran;
             try { await islem(); }
+            catch (OperationCanceledException) when (kapandi || baslangic!=ekran) { }
             catch (Exception e)
             {
                 if (!kapandi)
@@ -273,7 +275,7 @@ namespace Korant.Sahne
 
         bool Basarili(DunyaSonucu r)
         {
-            if (kapandi || !dunya.Guncel(ekran)) return false;
+            if (kapandi || !dunya.Guncel(r)) return false;
             if (r.Tamam) return true;
             durum.text = r.Mesaj ?? "İşlem yapılamadı.";
             return false;
@@ -306,6 +308,12 @@ namespace Korant.Sahne
             oyuncu = pid;
             await Diyar(r.DurumJson);
         }
+        void OnApplicationPause(bool durdu)
+        {
+            if(durdu && !kapandi && dunya!=null && !dunya.YazimiBekle(250))
+                Debug.LogWarning("Bekleyen yerel işlemin yazımı henüz doğrulanamadı.");
+        }
+
         void OnDestroy()
         {
             kapandi=true;

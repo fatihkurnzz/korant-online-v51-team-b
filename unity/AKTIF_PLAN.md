@@ -134,3 +134,9 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 - Geçici dünyada karakterlerin ve eşya örneklerinin kimlikleri, donanım bağlantıları, hesap, ortak belgeler ve açık savaş hamleleri denetlenir. Karakter kartlarını ortak hesap kuralları oluşturur. Aktarım sırasında oyun zamanı ilerletilmez. İlk girişte mevcut web kurallarının göçleri uygulanır. Eski parti göçünde silinecek yarım savaş varsa aktarım durur.
 - `dotnet run -c Release --project unity/tools/MotorTest -- --aktar` iki ayrı Node örneği üretir. Hesap, öğretici, eski üyelik süresi, iade hakkı, eşya, açık savaş ve çift yükleme iki yeniden açılışta tam dünya karşılaştırmasıyla denetlenir. Yarım yazım ve yazma engeli ayrı geçici dizinde sınanır.
 - Editörde ve Android’de dosya seçme, iptal, yükleme, gerçek depolama doluluğu, uygulamanın arka plana geçmesi ve zorla kapatılması açık. İzinli gerçek kayıt, Fable’ın son biçimi ve hak eşliği ayrıca doğrulanacak. Kaynak dosyaları depoya veya günlüklere ekleme.
+
+### I09 ve T36 · Karakter değişimi ve bekleyen kayıt
+
+Her yerel dünya yanıtı isteğin başladığı ekranın kimliğini taşır. Karakter değişince önceki başarı ve ret yanıtları gösterilmez. Uygulama arka plana geçerken sıradaki işlemler için ana iş parçacığı en fazla 250 ms bekler. Süre dolarsa işlem iptal edilmez ve başarı varsayılmaz. Android işlemi sonlandırmadan önce tamamlanma garantisi yoktur.
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --oturum` iki karakterde aynı oluşturma komutunun tekrarı, eski ekran yanıtı, yazım hatası ve yeniden açılışı sınar. Öğretici ödülü alındığında dünya hâlâ açıkken iki kayıt yuvası geçici bir dizine kopyalanır. Eşyalar, donanım, seviye, para ve öğretici hem kopyada hem yeniden girişte karşılaştırılır. Cihazda uygulama değiştirme ve işletim sistemi tarafından kapatma denemeleri ayrıca gereklidir.

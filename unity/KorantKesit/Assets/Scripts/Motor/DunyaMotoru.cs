@@ -47,6 +47,8 @@ namespace Korant.Motor
     /// <summary>Bir dispatch / hesap işleminin sonucu.</summary>
     public sealed class DunyaSonucu
     {
+        // Yerel istek sahibidir. Web yanıtının ve kayıt JSON'unun parçası değildir.
+        public long Ekran { get; internal set; }
         public bool Tamam;
         /// <summary>Hata kodu (GameError.code); Tamam ise null.</summary>
         public string Kod;

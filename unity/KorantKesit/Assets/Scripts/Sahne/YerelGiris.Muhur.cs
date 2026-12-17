@@ -109,8 +109,9 @@ namespace Korant.Sahne
             int a=seciliTas;
             if(!muhur.Eslesir(a,n)) { OdaCiz(); odaDurum.text="Eşleşme yok. Üç taşı yan yana getir."; return; }
             int kod=a*49+n;
-            uint nz=await dunya.Hamle(ekran,oyuncu,odaKaydi.Id,tur,"@rune",kod,Simdi,Tohum);
-            if(kapandi) return;
+            long istek=ekran;
+            uint nz=await dunya.Hamle(istek,oyuncu,odaKaydi.Id,tur,"@rune",kod,Simdi,Tohum);
+            if(kapandi || !dunya.Guncel(istek)) return;
             adim=muhur.Ilerle("@rune",kod,nz);
             tur++;
             OdaCiz();
@@ -120,7 +121,7 @@ namespace Korant.Sahne
         {
             if(teslim) return;
             var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"battle.finish\",\"id\":"+odaKaydi.Id+",\"actions\":[]}",Simdi,Tohum);
-            if(kapandi) return;
+            if(kapandi || !dunya.Guncel(r)) return;
             if(!r.Tamam) { odaDurum.text=r.Mesaj??"Sonuç alınamadı."; return; }
             teslim=true;
             var o=JsonUtility.FromJson<Odul>(r.SonucJson);

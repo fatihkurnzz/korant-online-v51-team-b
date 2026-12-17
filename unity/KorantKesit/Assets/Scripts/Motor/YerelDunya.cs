@@ -12,8 +12,10 @@ namespace Korant.Motor
         readonly YerelDepo depo;
         readonly DunyaMotoru motor;
         Task son = Task.CompletedTask;
-        bool kapali, arizali;
+        bool kapali;
+        volatile bool arizali;
         string kayit;
+        static long sonEkran;
         long ekran;
         public bool YedektenAcildi => depo.Yedekten;
 
@@ -33,8 +35,21 @@ namespace Korant.Motor
         public static Task<YerelDunya> Ac(string kok, IReadOnlyDictionary<string,string> moduller)
             => Task.Run(() => new YerelDunya(kok, moduller));
 
-        public long YeniEkran() { lock (kilit) return ++ekran; }
-        public bool Guncel(long id) { lock (kilit) return !kapali && ekran == id; }
+        public long YeniEkran() { lock (kilit) return ekran=System.Threading.Interlocked.Increment(ref sonEkran); }
+        public bool Guncel(long id) { lock (kilit) return !kapali && id > 0 && ekran == id; }
+
+        public bool Guncel(DunyaSonucu yanit) => yanit!=null && Guncel(yanit.Ekran);
+
+        // Ana iş parçacığında kilit tutmadan yalnız önceden sıraya giren yazımı bekle.
+        // Süre aşımı komutu iptal etmez. Arka planda yazım normal biçimde sürer.
+        public bool YazimiBekle(int milisaniye)
+        {
+            if(milisaniye<0) throw new ArgumentOutOfRangeException(nameof(milisaniye));
+            Task bekleyen;
+            lock(kilit) bekleyen=son;
+            try { return bekleyen.Wait(milisaniye) && !arizali; }
+            catch(AggregateException) { return false; }
+        }
 
         public Task<DunyaSonucu> Hesap(long id, string tur, string json, long zaman, uint tohum)
             => Sirala(id, () => motor.HesapIslemi("local", tur, json, new DunyaOrtami { Simdi = zaman, Tohum = tohum }));
@@ -89,6 +104,7 @@ namespace Korant.Motor
                     try
                     {
                         var yanit = islem();
+                        if(yanit is DunyaSonucu r) r.Ekran=id;
                         string yeni = motor.DepoJson();
                         if (yeni != kayit)
                         {

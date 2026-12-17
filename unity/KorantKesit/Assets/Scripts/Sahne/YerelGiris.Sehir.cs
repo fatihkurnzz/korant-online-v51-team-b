@@ -129,8 +129,9 @@ namespace Korant.Sahne
 
         async Task SehirOku()
         {
-            string json=await dunya.Menu(ekran,kayitDurumu,"hud",Simdi);
-            if(!kapandi) SehirGuncelle(JsonUtility.FromJson<Sayfa>(json).hud);
+            long istek=ekran;
+            string json=await dunya.Menu(istek,kayitDurumu,"hud",Simdi);
+            if(!kapandi && dunya.Guncel(istek)) SehirGuncelle(JsonUtility.FromJson<Sayfa>(json).hud);
         }
 
         void SehirGuncelle(SehirBilgisi b)

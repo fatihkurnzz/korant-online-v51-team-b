@@ -22,6 +22,8 @@ namespace Korant.Sahne
             if (ev) ev.gameObject.SetActive(false);
             if (kamera) kamera.gameObject.SetActive(false);
             tuval.gameObject.SetActive(false);
+            long id=ekran;
+            int pid=oyuncu;
             bool bitti=false;
             string hata=null;
             try
@@ -33,7 +35,7 @@ namespace Korant.Sahne
                 var yukle=SceneManager.LoadSceneAsync(Yol,LoadSceneMode.Additive);
 #endif
                 while (!yukle.isDone && !kapandi) await Task.Yield();
-                if (kapandi) return;
+                if (kapandi || !dunya.Guncel(id)) return;
                 var sahne=SceneManager.GetSceneByPath(Yol);
                 if (!sahne.IsValid() || !SceneManager.SetActiveScene(sahne))
                     throw new InvalidOperationException("Savaş yüklenemedi.");
@@ -45,17 +47,15 @@ namespace Korant.Sahne
                 yon.YerelSonuc=s=>sonuc=s;
                 hud.cikisIstendi.AddListener(()=>cik=true);
                 hud.sonucDugmesi.AddListener(_=>cik=true);
-                long id=ekran;
-                int pid=oyuncu;
                 hud.YerelKontrol(kayit);
                 yon.YerelBaslat(kayit,(i,k,h)=>dunya.Hamle(id,pid,kayit.Id,i,k,h,Simdi,Tohum));
-                while (!kapandi && yon && !cik && yon.Asama!=SavasAsamasi.Hata)
+                while (!kapandi && dunya.Guncel(id) && yon && !cik && yon.Asama!=SavasAsamasi.Hata)
                 {
                     if (!bitti && sonuc!=null)
                     {
                         var r=await dunya.Gonder(id,pid,"{\"type\":\"battle.finish\",\"id\":"+kayit.Id+",\"actions\":[]}",Simdi,Tohum);
+                        if (kapandi || !dunya.Guncel(r) || !hud) return;
                         if (!r.Tamam) { hata=r.Mesaj ?? "Sonuç doğrulanamadı."; break; }
-                        if (kapandi || !hud) return;
                         var odul=JsonUtility.FromJson<Odul>(r.SonucJson);
                         hud.SonucSaglayici=s=>new SonucBilgisi {
                             YalnizDonus=true, Zafer=s.OyuncuKazandi, Yildiz=odul.stars, Akce=odul.akce,
@@ -85,8 +85,8 @@ namespace Korant.Sahne
                     if (tuval) tuval.gameObject.SetActive(true);
                 }
             }
-            if (kapandi) return;
-            await Gir(oyuncu.ToString());
+            if (kapandi || !dunya.Guncel(id)) return;
+            await Gir(pid.ToString());
             if (hata!=null) durum.text=hata;
         }
     }

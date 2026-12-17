@@ -170,11 +170,11 @@ namespace Korant.Sahne
             al.SetActive(false);
             bilgi.text="…";
             var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\""+eylem+"\"}",Simdi,Tohum);
-            if(kapandi || !dunya.Guncel(ekran)) return;
+            if(kapandi || !dunya.Guncel(r)) return;
             if(!r.Tamam) { bilgi.text=r.Mesaj??"İşlem yapılamadı."; return; }
             kayitDurumu=r.DurumJson;
             await SehirOku();
-            if(kapandi) return;
+            if(kapandi || !dunya.Guncel(r)) return;
             var b=JsonUtility.FromJson<BinaSonuc>(r.SonucJson);
             if(eylem=="zafer.claim") { bilgi.text="+"+b.akce+" Akçe   ·   +"+b.energy+" Enerji"; return; }
             bilgi.text=(b.zafer.claimedToday?"Bugünkü ödülünü aldın.":"Günlük ödülün hazır.")+

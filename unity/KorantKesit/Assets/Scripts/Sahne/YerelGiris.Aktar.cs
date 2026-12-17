@@ -46,35 +46,37 @@ namespace Korant.Sahne
         async Task KayitSec()
         {
             if(liste.chars.Length!=0 || dunya.YedektenAcildi) return;
+            long istek=ekran;
             adSurumu++;
             durum.text="Bir Korant oyun kaydı seç.";
             try
             {
                 using var dosya=await DosyaSec();
-                if(kapandi) return;
+                if(kapandi || !dunya.Guncel(istek)) return;
                 if(dosya==null) { durum.text=""; return; }
                 durum.text="Karakterler ve eşyalar denetleniyor…";
                 var aday=await WebKaydi.Hazirla(dosya,js,Simdi);
-                if(kapandi) return;
+                if(kapandi || !dunya.Guncel(istek)) return;
                 adayKayit=aday;
                 durum.text="";
                 form.SetActive(false);
                 aktarBilgi.text=$"Web kaydı · Sürüm {aday.Surum} · {aday.KarakterSayisi} karakter\nBu cihazda yeni bir dünya açılacak. Kaynak dosya korunacak.";
                 aktarKutu.SetActive(true);
             }
-            catch(InvalidDataException e) { if(!kapandi) durum.text=e.Message; }
-            catch(NotSupportedException) { if(!kapandi) durum.text="Bu kayıt sürümü desteklenmiyor."; }
+            catch(InvalidDataException e) { if(!kapandi && dunya.Guncel(istek)) durum.text=e.Message; }
+            catch(NotSupportedException) { if(!kapandi && dunya.Guncel(istek)) durum.text="Bu kayıt sürümü desteklenmiyor."; }
             catch(Exception e) when(e is IOException || e is UnauthorizedAccessException || e is AndroidJavaException)
             {
-                if(!kapandi) durum.text="Dosya açılamadı. Lütfen kaydı yeniden seç.";
+                if(!kapandi && dunya.Guncel(istek)) durum.text="Dosya açılamadı. Lütfen kaydı yeniden seç.";
             }
         }
 
         async Task AktarOnayla()
         {
             if(adayKayit==null) return;
-            var sonuc=await dunya.Aktar(ekran,adayKayit);
-            if(kapandi) return;
+            long istek=ekran;
+            var sonuc=await dunya.Aktar(istek,adayKayit);
+            if(kapandi || !dunya.Guncel(istek)) return;
             adayKayit=null;
             aktarKutu.SetActive(false);
             await Listele();

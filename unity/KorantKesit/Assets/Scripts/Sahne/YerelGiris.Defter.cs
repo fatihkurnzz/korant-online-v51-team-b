@@ -164,7 +164,7 @@ namespace Korant.Sahne
             {
                 var komut="{\"type\":\""+tur+"\""+(tur=="chat.list"?",\"ch\":\""+k.Substring(7)+"\"":"")+"}";
                 var veri=await dunya.Gonder(ekran,oyuncu,komut,Simdi,Tohum);
-                if(kapandi) return false;
+                if(kapandi || !dunya.Guncel(veri)) return false;
                 if(!veri.Tamam)
                 {
                     string hata=veri.Mesaj??"Bu işlem şu anda kullanılamıyor.";
@@ -174,8 +174,9 @@ namespace Korant.Sahne
                 kayitDurumu=veri.DurumJson;
                 ek=veri.SonucJson;
             }
-            var json=await dunya.Menu(ekran,kayitDurumu,k,Simdi,ek);
-            if(kapandi) return false;
+            long istek=ekran;
+            var json=await dunya.Menu(istek,kayitDurumu,k,Simdi,ek);
+            if(kapandi || !dunya.Guncel(istek)) return false;
             icerik=JsonUtility.FromJson<Sayfa>(json);
             SehirGuncelle(icerik.hud);
             if(bolum!=k && !(bolum=="canta" && k=="anvil" || bolum=="anvil" && k=="canta"))
@@ -291,7 +292,7 @@ namespace Korant.Sahne
                 return;
             }
             var r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
-            if(kapandi) return;
+            if(kapandi || !dunya.Guncel(r)) return;
             if(!r.Tamam) { Doldur(); bildirim.text=r.Mesaj??"İşlem yapılamadı."; return; }
             kayitDurumu=r.DurumJson;
             if(s.komut.Contains("\"fish.cast\"")) { At(r.SonucJson); return; }
