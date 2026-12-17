@@ -68,4 +68,32 @@ Kaba girişindeki artışın uzun vadeli etkisi ölçülmedi. Göç değer korum
 
 ## 5. Ölçümler
 
-Ölçüm kanıtları: `docs/fable/kanit/v7/`. Bölümler aşağıda son koşuyla doldurulmuştur.
+Ölçüm kanıtları: `docs/fable/kanit/v7/`. Hepsi geliştirici ölçümüdür; bağımsız kabul ve gizli holdout değildir.
+
+### 5.1 F03 savaş tanısı
+`kanit/v7/f03_olcum.txt`: Meydan 300 tohum, büyücü kurulumları kazanma oranı +0,03…+0,08 (ör. mage55 Lycaon 0,683 → 0,76), savaşçı/rahip ±0,02.
+Ana replay 1024/1024 aynı (motor 94). R29 fikstürü değişmedi.
+
+### 5.2 F04
+- **Sv65 günleri** (`kanit/v7/f04_sv65.txt`; CAP70, tek tohum, Han'sız): medyan Normal 39, Bronz 35,5, Gümüş 32, Platin 27 (hedef 40/36/32/28 ±1);
+  uzmanlık yayılımı ±1'i aşıyor. Kabul ölçümü değildir.
+- **Enerji:** `ENERGY.levelUpBonus=120` her seviye döngüsünde (`modes.js`), tek/çoklu atlamada; günlük savaş tavanı 100, H1 referansı 70 — değişmedi.
+- **K-04:** bot ilanlarında geçersiz +artı/sonlu olmayan fiyat 143/19200 → 0; +9/+10 fiyat tavanı ≥ fairValue.
+- **Açık (ölçülmedi/uygulanmadı):** K-03 Han %15 içeceğine günlük 2–4 hak ve Keşif XP/akçe ayarı; Köz Sv30/50/65 güven aralıkları;
+  H1 N64 16×64 ve H2 K1–K4 yeniden koşusu (yalnız sözleşme testleri `node --test` geçti); 65/180/365 gün defteri; Kısa Keşif, zırh yuvası, premium,
+  Yakut, Karaborsa, Maden incelemesi; F01 Parçala defteri.
+
+### 5.3 Regresyon ve koşucular
+`bash test/calistir.sh tarayici` sonucu §6'da. v91–v93 kayıtlarında 45/768 arena sapması Astra'da da aynı; kaynağı motor sürümü artırılmadan
+değiştirilen Meydan tablosu (`78323f9f`, `1d6124fb`). R29 tablosu korunduğu için düzeltilmedi; **açık**.
+Önceden var olan koşucu kusurları düzeltildi: öğretici "Atla ›" eşleşmesi (duman/ölçü/dil/perf/Yapıt koşucuları başkente ulaşmıyordu),
+kayıt testi sekme uyarısı (#gvlock), arena/A02/referans sessiz geçişleri. Sunucu kipi tarayıcı turu: ÇALIŞTIRILAMADI (giriş ekranı 14.12'de kaldırıldı).
+
+### 5.4 Unity üç uyumluluk kontrolü (temiz klon, `95101012`)
+1. `js_esitle` + `--denetle`: geçti (79 dosya güncel, eşitleme sonrası fark 0).
+2. `efekt_eslemesi --denetle`: geçti (476 anahtar, 65 tanım, 22 şerit).
+3. MotorTest geçti (bit bit aynı), SavasTest geçti (143530), EfektTest geçti (2738); ArayuzTest 189/0, SavasArayuzTest 56/0.
+
+### 5.5 Özel Yapıt
+Temiz klondan `tools/yapit/uret.mjs` → 448 dosya (≤511), `dogrula.mjs` hata 0, yeniden üretim aynı, gizli bilgi 0;
+manifest SHA-256 `e35f4cc7…`. Platformdaki kalıcı kayıt yalnız benzetimle (sahte db) sınandı; gerçek platformda yeniden açılış sürekliliği bu kayıtta doğrulanmadı.
