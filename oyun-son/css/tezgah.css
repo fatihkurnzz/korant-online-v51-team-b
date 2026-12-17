@@ -178,7 +178,7 @@
  #game #win.full #page .stalls :is(.stall-tabs,.stall-filter) button[aria-pressed=true] {
   background-image:var(--h-u10)!important;color:#fff1bb!important
  }
- #game #win.full .wbody #page .stall-grid :is(.stall-item,.stall-vacant) {
+ #game #win.full .wbody #page .stall-grid .stall-item {
   color:#e2dcca;background:#171410!important;
   border:1px solid transparent!important;border-radius:.32em;
   border-image:var(--h-u15) 48 fill / clamp(5px,1.25cqh,12px) stretch!important;
@@ -195,8 +195,6 @@
   border-image:var(--h-u15) 48 fill / clamp(5px,1.35cqh,13px) stretch!important
  }
  #game .stall-grid>p {grid-column:1/-1;align-self:center;text-align:center}
- #game .stall-vacant {display:flex;flex-direction:column;justify-content:center;padding:1em;opacity:.73}
- #game .stall-vacant b {font-family:var(--serif);color:#d0c9c2}
  #game .stall-item small {overflow-wrap:anywhere}
  #game .stall-side {min-width:0}
  #game .stall-description .stall-greeting {font:italic 1em/1.35 var(--serif);color:var(--warm);text-wrap:balance}
@@ -253,9 +251,28 @@
   }
   #game .stall-item .stall-art {grid-area:1/2;width:100%;justify-self:end}
   #game .stall-item>span:last-child {grid-area:1/1}
+  /* Kısa raflarda boş ürün kartları yerine satıştaki eşyaları sergile. */
+  #game .stalls .stall-grid:is([data-products="1"],[data-products="2"]) {
+   align-content:center;grid-auto-rows:minmax(65%,auto)
+  }
+  #game .stalls .stall-grid[data-products="1"] {
+   grid-template-columns:minmax(0,62%);justify-content:center
+  }
+  #game #win.full .wbody #page .stalls .stall-grid:is([data-products="1"],[data-products="2"]) .stall-item {
+   grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+   justify-items:center;align-content:center;text-align:center;gap:2.4cqh
+  }
+  #game .stall-grid:is([data-products="1"],[data-products="2"]) .stall-art {
+   grid-area:1/1;justify-self:center;width:min(48%,18cqh)
+  }
+  #game .stall-grid:is([data-products="1"],[data-products="2"]) .stall-item>span:last-child {
+   grid-area:2/1;min-width:0;max-width:100%
+  }
+  #game .stalls .stall-grid:is([data-products="3"],[data-products="4"]) {
+   grid-auto-rows:minmax(calc((100% - 2.8cqh)/2),auto)
+  }
   #game .stalls .stall-grid small {margin-top:.78em;font-size:max(12px,.88em)}
-  #game .stall-item b,#game .stall-vacant b {font-size:1.07em}
-  #game .stall-vacant {padding-inline:1.41cqw}
+  #game .stall-item b {font-size:1.07em}
   #game .stalls .stall-side {padding:4.65cqh 2.44cqw;gap:2.2cqh}
   #game .stall-description {justify-content:safe flex-start;gap:1.65cqh}
   #game .stall-description .stall-art {width:min(40%,16cqh)}
@@ -264,7 +281,6 @@
   #game #win.full #page .stall-side .stall-pay {min-height:8.4cqh!important}
  }
  @container stalls (width < 960px) or (height < 520px) {
-  #game .stall-grid .stall-vacant {display:none}
   #game .stall-grid .stall-item small {line-height:1.22}
   #game .stall-grid .stall-item .shelf-price {display:block}
   #game .stall-description {justify-content:safe flex-start}

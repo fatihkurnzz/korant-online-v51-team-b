@@ -545,8 +545,6 @@ function stallPage(SH, C) {
   const cards = products.map(x => `<button class="stall-item" aria-controls="stall-info" data-a="stallInspect" data-id="${esc(String(x.id))}" aria-pressed="${x === choice}">
     <span class="stall-art">${ico(x.item,'lg')}</span><span><b>${esc(itemName(x.item))}</b>
     <small>${esc(jewels ? x.name : x.left ? 'Standart' : 'Tükendi')} · <span class="shelf-price">${price(x)}</span></small></span></button>`).join('');
-  const vacancies = products.length > 0 ? Array.from({ length: Math.max(0, 6 - products.length) },
-    () => '<div class="stall-vacant" aria-hidden="true"><b>Boş tezgâh yuvası</b><small>Ürün yok</small></div>').join('') : '';
   const note = jewels ? 'Takı ilanları oyunculara aittir. Pazar kuralları geçerlidir.' :
     spec ? 'Zırh rafı her gün değişir. Yenilenmeye ' + clockText(nextDay() - now()) + ' var.' : 'Her üründen günde ' + NPC_DAILY + ' tane alınabilir.';
   let details = '';
@@ -564,7 +562,7 @@ function stallPage(SH, C) {
   }
   return `<section class="stalls">${banner}
     <div class="stall-main"><section class="stall-shelf${filters ? '' : ' single'}" aria-label="${esc(C.name)}">${filters}
-      <div class="stall-grid" data-list-scroll="${position}" role="group" tabindex="0" aria-label="${esc(C.title)}">${cards || '<p>' + empty + '</p>'}${vacancies}</div>
+      <div class="stall-grid" data-products="${products.length}" data-list-scroll="${position}" role="group" tabindex="0" aria-label="${esc(C.title)}">${cards || '<p>' + empty + '</p>'}</div>
     </section><aside class="stall-side" id="stall-info" aria-live="polite"><b>Seçili eşya bilgisi</b>${details || '<p>' + note + '</p>'}</aside></div></section>`;
 }
 function tuccarPage() {
