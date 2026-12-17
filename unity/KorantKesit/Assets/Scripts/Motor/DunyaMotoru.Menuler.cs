@@ -140,6 +140,7 @@ function esyaAyrinti(p,id) {
     durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
 }
 function panel(p,key,now,data) {
+  if(key==='otagTeklif') return JSON.stringify(otagTeklifi(p,now,data));
   if(key==='pazarTeklif') return JSON.stringify(pazarTeklif(p,now,data));
   if(key==='kusanma') return JSON.stringify(kusanmaPlani(p,data.id));
   if(key==='esyaAyrinti') return JSON.stringify(esyaAyrinti(p,data.id));
@@ -381,7 +382,10 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key==='k_tesis' && data.clan) {
+      if(key==='otag'||key==='otagSecim'||key==='hazine'||key==='ulufe'||key.startsWith('ulufe:')) {
+        etkinlik=otagMenusu(p,key,now,data,row,link);
+        baslik=etkinlik.baslik;
+      } else if(key==='k_tesis' && data.clan) {
         etkinlik=klanTesisleri(data.clan,now,row,link);
         baslik=etkinlik.baslik;
       } else if(key==='nobet') {

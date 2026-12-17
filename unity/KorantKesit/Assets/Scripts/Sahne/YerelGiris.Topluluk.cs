@@ -11,6 +11,9 @@ namespace Korant.Sahne
         [Serializable] class KisaMesaj { public string type="chat.send",ch,text,to; }
         [Serializable] class MesajSonucu { public bool sent; }
         [Serializable] class YeniKlan { public string type="clan.create",name; }
+        [Serializable] class OtagIstegi { public string liste,alan,metin; }
+        [Serializable] class UlufeSonucu { public string to; public long n; }
+        string otagVerisi;
         [Serializable] class Ilan { public int id,price; }
         [Serializable] class Atis { public int wait; public float zone,speed; }
         InputField girdi;
@@ -112,15 +115,16 @@ namespace Korant.Sahne
             bool arama=s=="yaz:klanAra" || s=="yaz:pazarAra";
             yaziIslemi.text=arama?"Ara":"Devam";
             girdi.text="";
-            bool fiyat=s.StartsWith("fiyat:");
+            bool fiyat=s.StartsWith("fiyat:"),ulufe=s.StartsWith("yaz:ulufe:",StringComparison.Ordinal);
+            if(ulufe) bildirim.text=secim.uyari;
             if(fiyat) bildirim.text="Fiyat aralığı · "+secim.uyari;
             bool guc=s=="yaz:klanGuc", cokSatir=ToplulukSorgusu.KlanMetni(s);
-            girdi.contentType=fiyat||guc?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
+            girdi.contentType=fiyat||guc||ulufe?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
             girdi.lineType=cokSatir?InputField.LineType.MultiLineNewline:InputField.LineType.SingleLine;
-            girdi.characterLimit=cokSatir?400:guc?8:fiyat?10:s=="yaz:klan"?16:140;
+            girdi.characterLimit=cokSatir?400:guc?8:s=="yaz:aday"?60:s=="yaz:ferman"?120:ulufe?13:fiyat?10:s=="yaz:klan"?16:140;
             if(arama) girdi.characterLimit=32;
             if(cokSatir || guc || arama) girdi.text=secim.uyari??"";
-            konu.text=s=="yaz:pazarAra"?"Eşya adı ara":s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
+            konu.text=s=="yaz:aday"?"Adaylık sözü · İsteğe bağlı":s=="yaz:ferman"?"Halkına ferman yaz":ulufe?"Ulufe tutarı · Akçe":s=="yaz:pazarAra"?"Eşya adı ara":s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
             // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
             odakBekliyor=true;
         }
@@ -129,7 +133,7 @@ namespace Korant.Sahne
             string s=girdi.text.Trim();
             if(alanTuru=="yaz:pazarAra") { await PazarSuz(alanTuru,s); return; }
             if(alanTuru=="yaz:klanAra") { await KlanSuz(s); return; }
-            if(s.Length==0 && !ToplulukSorgusu.KlanMetni(alanTuru)) return;
+            if(s.Length==0 && alanTuru!="yaz:aday" && !ToplulukSorgusu.KlanMetni(alanTuru)) return;
             var x=new Secenek();
             if(alanTuru=="yaz:klan")
             {
@@ -145,6 +149,18 @@ namespace Korant.Sahne
                     x.uyari=ayar.onay;
                 }
                 catch(ArgumentException hata) { bildirim.text=hata.Message; return; }
+            }
+            else if(alanTuru is "yaz:aday" or "yaz:ferman" || alanTuru.StartsWith("yaz:ulufe:",StringComparison.Ordinal))
+            {
+                if(otagVerisi==null || !ToplulukSorgusu.OtagSayfasi(bolum)) return;
+                if(DonemBitti(Simdi)) { await DonemYenile(); return; }
+                long istek=ekran;
+                string kaynak=otagVerisi;
+                var d=new OtagIstegi{liste=kaynak,alan=alanTuru,metin=s};
+                var teklif=await dunya.Menu(istek,kayitDurumu,"otagTeklif",Simdi,JsonUtility.ToJson(d));
+                if(kapandi || !dunya.Guncel(istek) || otagVerisi!=kaynak || !yaz.activeSelf) return;
+                x=JsonUtility.FromJson<Secenek>(teklif);
+                if(string.IsNullOrEmpty(x.komut)) { bildirim.text=x.uyari; return; }
             }
             else if(alanTuru.StartsWith("fiyat:"))
             {

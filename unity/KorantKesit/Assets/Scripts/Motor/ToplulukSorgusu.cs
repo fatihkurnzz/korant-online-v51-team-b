@@ -118,8 +118,15 @@ namespace Korant.Motor
             throw new ArgumentException("Geçersiz sohbet kanalı.");
         }
 
+        public static bool Ulufe(string k)=>k=="ulufe" || (k.StartsWith("ulufe:",StringComparison.Ordinal) && Karakter(k.Substring(6)));
+        public static bool OtagSayfasi(string k)=>k is "otag" or "otagSecim" or "hazine" || Ulufe(k);
+        public static bool Otag(string k)=>OtagSayfasi(k) ||
+            (k.StartsWith("kart:",StringComparison.Ordinal) && Oku(k)!=null);
+
         public static string Oku(string k)
         {
+            if(OtagSayfasi(k)) return "{\"type\":\"realm.view\"}";
+            if(k.StartsWith("ulufe:",StringComparison.Ordinal)) throw new ArgumentException("Geçersiz ulufe alıcısı.");
             if(k.StartsWith("klanKart:",StringComparison.Ordinal))
             {
                 string id=k.Substring("klanKart:".Length);

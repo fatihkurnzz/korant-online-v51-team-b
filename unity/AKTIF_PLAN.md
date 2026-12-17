@@ -164,12 +164,20 @@ Atış bekleme süresi, şamandıra penceresi, çubuk hızı, yeşil alan geniş
 
 `dotnet run --project unity/tools/MotorTest -c Release -- --iskele` iki halkta erken ve geç dokunmayı, atış sırasında yeniden yüklemeyi, gece sınırını, ödülün tek kez teslimini, satışları ve yükseltmeleri sınar. Kontrollü başlangıç bakiyesi ve üyelik sonu yalnız geçici test kaydındadır. Motor testi, uygulama yeniden başlatıldığında açık çubuğun geri geldiğini kanıtlamaz. Telefonda dokunma, arka plana geçiş, uygulamayı kapatma ve ses geçişi açık.
 
+### I22 · Otağ ve Irk Hazinesi
+
+Kral Edran veya Kral Volgar Demirdiş ile konuşurken **Otağ ve Hazine** düğmesi yönetim ekranını açar. Topluluk menüsünde de aynı yol bulunur. Otağda seçilmiş kral, adaylık koşulları, depozito, haftalık oy, ferman, hazine, son 50 ulufe ve posta yer alır. Yetkili oyuncu listeden veya kendi halkındaki başka bir karakterin kartından ulufe verebilir. Yapay oyuncu için onayda posta oluşmayacağı belirtilir. Tutarı, alıcıyı ve yetkiyi ödeme anında ortak motor yeniden denetler.
+
+`dotnet run --project unity/tools/MotorTest -c Release -- --otag` iki halk için geçici karakterler ve başlangıç hazinesi hazırlar. Seviye, yaş ve bakiyeler test verisidir. Adaylık, oy, tahta geçiş, depozito iadesi, ferman ve ödeme ortak motor işlemleridir. Sonucun öngörülebilmesi için seçimde yapay oyuncular kapalıdır. Yapay alıcı önizlemesi ayrı bir kayıt kopyasında sınanır. Alıcı postası diske yazılıp yeniden açılır ve aynı ödeme tekrar denenir. Bu kontrol Android kurulumu veya gerçek oyuncu kaydıyla yapılmamıştır.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `rRun`, `rVote`, `rVoteGo`, `rDecree` | Otağ → Haftalık seçim ve ferman | Cihazda metin, oy onayı ve hafta geçişi |
+| `rGrant`, `rGrantGo` | Irk Hazinesi veya oyuncu kartı → Ulufe ver → Posta | Cihazda tutar, geri tuşu ve teslim |
 | `marketSell`, `marketBuy` | Pazar ve İskele → İlanlarım veya Oyuncu ilanları | Cihazda fiyat, onay ve posta dönüşü |
 | `guildClear` | Klan bul → Ara → Temizle | Cihazda klavye ve filtre dönüşü |
 | `klSym`, `klPair`, `klCape`, `klBannerSave` | Sancak Direği → Sancak ve pelerin | Cihazda renk, amblem, boy ve tek onay |

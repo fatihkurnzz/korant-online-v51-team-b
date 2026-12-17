@@ -154,6 +154,7 @@ namespace Korant.Sahne
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             klanArama.Kapat();
             pazarArama.Kapat();
+            otagVerisi=null;
             if(defter.activeSelf)
             {
                 ses.Ziyaret.Cik(YerelSes.An);
@@ -211,6 +212,7 @@ namespace Korant.Sahne
             {
                 sorguAni=Simdi;
                 var veri=k=="nobet" ? await dunya.NobetOku(ekran,oyuncu,sorguAni,Tohum)
+                    : ToplulukSorgusu.Otag(k) ? await dunya.OtagOku(ekran,oyuncu,k,sorguAni,Tohum)
                     : await dunya.Gonder(ekran,oyuncu,komut,sorguAni,Tohum);
                 if(kapandi || !dunya.Guncel(veri)) return false;
                 if(!veri.Tamam)
@@ -248,6 +250,7 @@ namespace Korant.Sahne
             var json=await dunya.Menu(istek,kayitDurumu,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
             icerik=JsonUtility.FromJson<Sayfa>(json);
+            otagVerisi=ToplulukSorgusu.OtagSayfasi(k)?ek:null;
             SehirGuncelle(icerik.hud);
             if((k=="canta" || k=="anvil") && (bolum=="canta" || bolum=="anvil"))
                 no=Canta.EsyaSayfasi(icerik.rows.Length,no,seciliEsya,i=>icerik.rows[i].esyaId);
@@ -298,6 +301,7 @@ namespace Korant.Sahne
                     "arena"=>"Liste bedelini ve haklarını kontrol et.",
                     "k_tesis"=>"Tesis bilgileri güncellendi.",
                     "pazar" or "ilan" or "benim"=>"Pazar bilgileri yenilendi.",
+                    "otag" or "hazine" or "ulufe"=>"Hazine ve yetkiler yenilendi.",
                     "hisar"=>"Kuşatma bilgileri güncellendi.",
                     "k_av"=>"Av ve kuşatma hakları güncellendi.",
                     "k_avSec" or "k_avSira" or "k_avSon"=>"Yeni av günü başladı.",
@@ -514,6 +518,11 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
+                if(tur.StartsWith("realm.",StringComparison.Ordinal))
+                {
+                    if(await Getir(r.Kod=="not-ruler"?"otag":bolum,true,sayfa)) bildirim.text=r.Mesaj;
+                    return;
+                }
                 if((tur is "market.buy" or "market.cancel") && r.Kod=="no-listing")
                 {
                     if(await Getir(bolum,false,sayfa)) bildirim.text="İlan kapandı. Liste yenilendi.";
@@ -594,6 +603,19 @@ namespace Korant.Sahne
             {
                 DonusuSakla();
                 if(!await Getir("seriSonuc:"+islem.n,true,0,r.SonucJson,an)) gecmis.Pop();
+                return;
+            }
+            if(tur=="realm.grant")
+            {
+                var verilen=JsonUtility.FromJson<UlufeSonucu>(r.SonucJson);
+                if(await Getir(bolum,true,sayfa))
+                    bildirim.text=verilen.to+" · "+verilen.n+" Akçe ulufe verildi.";
+                return;
+            }
+            if(tur is "realm.run" or "realm.vote" or "realm.announce")
+            {
+                if(await Getir(bolum,true,sayfa))
+                    bildirim.text=tur=="realm.run"?"Adaylığın kaydedildi.":tur=="realm.vote"?"Oyun kaydedildi.":"Ferman halk sohbetine sabitlendi.";
                 return;
             }
             if(tur=="clan.leave")

@@ -85,6 +85,9 @@ namespace Korant.Motor
 
         public Task<bool> OrtakVar(long id,int oyuncu) => Sirala(id,()=>motor.OrtakVar(oyuncu));
 
+        public Task<DunyaSonucu> OtagOku(long id,int oyuncu,string yol,long zaman,uint tohum)
+            => Sirala(id,()=>motor.OtagOku(oyuncu,yol,new DunyaOrtami { Simdi=zaman, Tohum=tohum }));
+
         public Task<DunyaSonucu> NobetOku(long id,int oyuncu,long zaman,uint tohum)
             => Sirala(id,()=>motor.Gonder(oyuncu,motor.NobetSorgu(oyuncu),new DunyaOrtami { Simdi=zaman, Tohum=tohum }));
 

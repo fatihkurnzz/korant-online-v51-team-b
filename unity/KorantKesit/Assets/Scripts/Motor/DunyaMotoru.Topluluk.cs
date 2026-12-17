@@ -294,6 +294,7 @@ function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){
     case 'sosyal':
+      link('Otağ ve Irk Hazinesi','otag');
       link('Posta','posta');link('Arkadaşlar','arkadas');link('Sohbet','kanal');
       link(p.clan?'Klanım':'Klan bul',p.clan?'k_hq':'klan');
       if(p.clan && can(p.clanTag?.r,'hunt')) link('Oba Avı · İlk hasardan önce kademe seç','k_avSec');
@@ -333,6 +334,7 @@ function topluluk(p,key,now,row,link,data) {
         row('Engelli','Engeli kaldır',{type:'social.unblock',id},'',x.name+' için engel kaldırılsın mı?');
         return x.name;
       }
+      if(data.ulufe && !bot && x.faction===p.faction) link('Ulufe ver','ulufe:'+id);
       if(!bot) link('Özel mesaj','sohbet:p:'+id+':'+x.name);
       if(!bot && p.clan && can(p.clanTag?.r,'invite') && !x.clan && x.faction===p.faction && x.lvl>=UNLOCK.clan)
         row(p.clanName+' · Üyelik','Davet et',{type:'clan.invite',id},'',x.name+' klana davet edilsin mi?');

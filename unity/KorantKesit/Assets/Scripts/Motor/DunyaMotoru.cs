@@ -68,7 +68,7 @@ namespace Korant.Motor
         const string KopruAnahtari = "__korant_dunya.js";
 
         // Önyükleme modülü. GameError → {ok:false,…} zarfı; başka her hata (kural hatası değil, gerçek kusur) C#'a istisna olarak çıkar.
-        const string KopruKaynagi = WebKaynagi + TakvimKaynagi + RaporKaynagi + KlanKaynagi + PazarKaynagi + ToplulukKaynagi + DiyarKaynagi + SeferKaynagi + NobetKaynagi + EsyaAdlariKaynagi + MenuKaynagi + @"
+        const string KopruKaynagi = WebKaynagi + TakvimKaynagi + RaporKaynagi + KlanKaynagi + OtagKaynagi + PazarKaynagi + ToplulukKaynagi + DiyarKaynagi + SeferKaynagi + NobetKaynagi + EsyaAdlariKaynagi + MenuKaynagi + @"
 import { dispatch } from './world.js';
 import { charOp, nameIssue, charNameFree } from './account.js';
 import { rollNames } from './ad-zar.js';
@@ -85,7 +85,7 @@ const zarf = o => ({ json: JSON.stringify(o), ok: o.ok, code: o.ok ? null : Stri
   sonuc: o.ok ? JSON.stringify(o.result) : null, durum: o.ok && o.state ? JSON.stringify(o.state) : null });
 const hata = e => { if (e instanceof GameError) return zarf({ ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}) }); throw e; };
 const K = Object.freeze({
-  webDogrula, odaKimligi, nobetSorgu, ortakKayit,
+  webDogrula, odaKimligi, nobetSorgu, ortakKayit, otagOku,
   ortakKomut(id,i,k,h) { return JSON.stringify({type:'coop.act',id,i,c:[k,h]}); },
   ortakSure(id,pid) {
     const r=odaOku(id);

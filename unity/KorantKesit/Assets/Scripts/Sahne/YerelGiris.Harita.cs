@@ -10,7 +10,7 @@ namespace Korant.Sahne
         public Texture2D pazar;
         public string[] edran, volgar;
         SehirHaritasi rota;
-        GameObject al, harita, pencere, kart, suret, sonraki;
+        GameObject al, harita, pencere, kart, suret, sonraki, otagTus;
         readonly GameObject[] levha=new GameObject[12], hedef=new GameObject[3];
         readonly Text[] levhaAdi=new Text[12];
         Text yerAdi, bilgi;
@@ -53,7 +53,8 @@ namespace Korant.Sahne
                 hedef[i]=Tus(p,"Konum",.065f,.50f-i*.21f,.87f,.20f,()=>Git(n),()=>rota!=null && rota.Gidilir(n));
             }
             al=Tus(p,"Topla",.41f,.06f,.53f,.21f,()=>Calistir(()=>Islem(komut)));
-            sonraki=Tus(p,"İleri",.59f,.065f,.35f,.21f,Replik);
+            otagTus=Tus(p,"Otağ ve Hazine",.06f,.02f,.49f,.26f,()=>Ac("otag"));
+            sonraki=Tus(p,"İleri",.59f,.02f,.35f,.26f,Replik);
             pencere.SetActive(false);
             harita.SetActive(false);
         }
@@ -138,12 +139,13 @@ namespace Korant.Sahne
             KentSesi(n.Id);
             var r=(RectTransform)kart.transform;
             r.anchorMin=kralMi?new Vector2(.34f,.08f):new Vector2(.24f,.21f);
-            r.anchorMax=kralMi?new Vector2(.96f,.56f):new Vector2(.76f,.79f);
+            r.anchorMax=kralMi?new Vector2(.96f,.66f):new Vector2(.76f,.79f);
             kart.GetComponent<RawImage>().color=halk==0?new Color(.56f,.68f,.92f):new Color(.86f,.55f,.60f);
             yerAdi.text=kralMi && halk==1?"Kral Volgar Demirdiş":n.Ad;
             bilgi.gameObject.SetActive(!gecit);
             suret.SetActive(kralMi);
             sonraki.SetActive(kralMi);
+            otagTus.SetActive(kralMi);
             for(int j=0;j<3;j++)
             {
                 hedef[j].SetActive(gecit);
