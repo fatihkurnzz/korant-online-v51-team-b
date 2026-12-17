@@ -129,16 +129,17 @@ seçici beklenirse askıyı yakalamıyor (bu koşuda ~50 dk asılı kalma böyle
 Koşul: 667×375, CDP 4× CPU, 1,6 Mbit/750 kbit/150 ms, sıkıştırmalı yerel sunucu, 3 soğuk + 3 sıcak, kalıcı profil (disk önbelleği),
 kayıtlı karakter. Altı koşunun hepsinde başkente varıldı (`baskente_varildi`).
 
-| Medyan | İlk etkileşimli ekran | Başkent | Sınır |
+| Medyan | İlk etkileşimli ekran | Başkent (oyuna varış) | V7 sınırı |
 |---|---|---|---|
-| Soğuk | 8,2 sn | **139,3 sn** | 30 sn |
+| Soğuk | 8,2 sn | 139,3 sn | 30 sn |
 | Sıcak | 3,7 sn | 5,8 sn | 10 sn |
 
-- Tarihsel B4 kapısı (FAZ_KAPILARI, PERFORMANS.md) ilk etkileşimli ekranı ölçer: bu kilometre taşı iki sınırın da altında.
-- **Soğuk başkent sınırı aşıyor — açık.** Neden: başkent, `img/r4/astra.bin` (9,66 MB) ve `kit.bin` (7,58 MB) tamamen inmeden açılmıyor;
-  başkente dek 25,0 MB iniyor, tanımlı ağda alt sınır ≈ 125 sn. Giderme yolu: iki paketin üreticide ilk kullanım ekranına göre kayıpsız
-  bölünmesi ve başkentin yalnız kendi dilimini beklemesi (V7 §3 buna izin verir). Bu turda yapılmadı; 2 Aralık ölçümünde soğuk başkent 46,8 sn idi,
-  fark büyük olasılıkla sonradan eklenen bu iki paketten geliyor (ayrıca doğrulanmadı).
+- Deponun B4 tanımı (FAZ_KAPILARI, PERFORMANS.md) **ilk etkileşimli ekranı** ölçer: bu okumayla iki sınır da tutuyor (8,2 / 3,7 sn);
+  bu nedenle genel optimizasyon turu açılmadı. V7 kilometre taşını adlandırmıyor: "oyuna varış" kastedildiyse soğuk sınır 109 sn aşılıyor.
+- **Soğuk başkent 139 sn — açık madde (D6), oyuncu etkisi:** yavaş bağlantıda ilk açılışta oyuna giriş 2 dakikayı geçer; sonraki açılışlar ~6 sn.
+  Neden: başkent, `img/r4/astra.bin` (9,66 MB) ve `kit.bin` (7,58 MB) tamamen inmeden açılmıyor; başkente dek 25,0 MB iniyor, tanımlı ağda
+  alt sınır ≈ 125 sn. Giderme yolu: iki paketin üreticide ilk kullanım ekranına göre kayıpsız bölünmesi (V7 §3 izin verir). Bu turda yapılmadı.
+  2 Aralık ölçümünde soğuk başkent 46,8 sn idi; fark büyük olasılıkla sonradan eklenen bu iki paketten geliyor (ayrıca doğrulanmadı).
 - Ölçüm aracı düzeltmeleri: yeni oyuncu karakter oluşturma ekranında ve öğreticide sayaç dolana dek bekleyip varılmayan başkenti süre olarak
   yazıyordu (ilk V7 denemesindeki 243 sn geçersizdi). Geçici Playwright bağlamı büyük paketleri önbelleğe almadığı için sıcak açılış 17 MB
   yeniden indiriyordu; kalıcı profilde ikisi de diskten geliyor.
@@ -149,7 +150,25 @@ kayıtlı karakter. Altı koşunun hepsinde başkente varıldı (`baskente_varil
 667×375, 880×406, 412×915 (döndürülmüş); Elentha ve Kragmir; 72 eylemden 64 ekran açıldı, JS hatası 0. Altı koşuda sonuç aynı:
 - 11 px altı yazı: Görevler bölüm sayacı 9,9 px, durum etiketi 10,4 px, Karaborsa +artı rozeti 10 px → **düzeltildi** (`9da9708d`), 667 ve 412'de yeniden ölçüldü: 0.
 - Dokunma hedefi: Yashka diyalog metni (dokununca ilerler) 35–37 px yüksek — **açık**, düşük etki (genişlik 568–788 px).
-- "0 px yazı" kayıtları (✕, ‹ düğmeleri, gizli etiketler) görsel simgedir; bulgu değildir.
-- Sekme kırılması ölçütü 219 kayıt veriyor: sekmeler artık başlık + alt satır taşıyan iki satırlı tasarımda; ölçüt bu tasarımla uyumsuz, **hüküm verilmedi**.
+- "0 px yazı" kayıtları: ✕/‹ düğmeleri görsel simge. `pz-more` «Seçili Eşya» 44×44 görsel düğme (aria etiketli), Hızlı Av «Uygun ✓» 18 px onay
+  simgesi — ikisi 667×375 Elentha'da ölçülüp ekran görüntüsüyle bakıldı; öbür 0 px kayıtları tek tek incelenmedi.
+- Sekme kırılması ölçütü 219 kayıt veriyor. 667×375 Elentha Karakter penceresinde bakıldı: sekmeler (Karakter / Yetenek / Unvan) tek satır;
+  ölçüt, gizli alt etiketi olan `<b>`'siz sekme düğmesinin 44 px yüksekliğini satır kırılması sayıyor. Öbür pencereler tek tek **incelenmedi**.
+- Yazı düzeltmesinin yeniden ölçümü yalnız Elentha'da (667 ve 412) yapıldı; kural halktan bağımsızdır.
 - Açılmayan 8 eylem (server, starterOpen tanımsız; meydan, hall, czArena, czHall, czMarket, gatePvp yeni karakterde pencere açmıyor) incelenmedi.
 - Fiziksel telefon (H-7) kapsam dışı; ölçülmedi.
+
+### 6.4 `9da9708d` sonrası hedefli doğrulama
+Temiz klonda stil eşdeğerliği (kaynak ↔ paket CSSOM) aynı; teslim edilen Yapıt derlemesinde `bulut_test.mjs` (sahte db kayıt senaryoları) geçti.
+`9da9708d` ile son SHA arasında `oyun-son`, `tools`, `test`, `unity` farkı yok (yalnız belge).
+
+### 6.5 V7 F06/F07 kapsam eşlemesi — yapılmayan/incelenmeyenler
+| V7 maddesi | Durum |
+|---|---|
+| Sessiz atlama: 5c, arena_liste_esit, A02, pvpcalc, eksik başvuru | Düzeltildi (`1d2f54d3`, `37aa127e`) |
+| Sessiz atlama: OFL, paket tazeliği, stil eşliği, dört NPC ses eşlemesi | Adımlar koştu ve geçti; koşucuların sessiz atlama kusuru ayrıca **incelenmedi** |
+| `icerik/en_anahtar (rapor)` | Hüküm değil bilgi satırı (bayat EN anahtarı sayımı; `calistir.sh` başarısızlık saymaz) |
+| AV115/KAP32, ses manifesti, MIME, tepe değerleri | Ses döngüsü/grafiği/ses+yaratık testleri geçti; AV115/KAP32 kimlikleriyle ayrı denetim **yapılmadı** |
+| Nöbet, Hisar, oturum sürekliliği, uzun kullanım, bildirim, bellek | **İncelenmedi** |
+| F02 yinelenen işlem / yanıt kaybı (ödül, enerji, hak) | Keşif kimliği ve sekme kilidi sınandı; öbür yollar ayrıca **incelenmedi** |
+| Sekmeyi gizleme/geri dönme kalıcılık yolu | Kayıt testi (göç/sekme) geçti; gizleme yolu ayrıca sınanmadı |
