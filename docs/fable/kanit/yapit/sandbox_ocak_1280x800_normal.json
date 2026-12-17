@@ -4,7 +4,7 @@
  "kip": "normal",
  "mobil": false,
  "adim": {
-  "acilis": 3.1,
+  "acilis": 3.7,
   "ortam": {
    "ortam": "yapit",
    "local": true,
@@ -18,7 +18,7 @@
      "bellek": false
     }
    },
-   "kimlik": "Korant Online V51 · motor 93 · ce2b690 · SHA-256 ff946d3a22bd · Yapıt derlemesi\nBu derleme hakkında",
+   "kimlik": "Korant Online V51 · motor 94 · 9da9708 · SHA-256 97535edb4220 · Yapıt derlemesi\nBu derleme hakkında",
    "sw": false
   },
   "olustur": true,
@@ -34,14 +34,14 @@
      "bellek": false
     }
    },
-   "kayit": 30523
+   "kayit": 31009
   },
   "sw": 0
  },
  "menu": {
   "canta": {
    "r": "ok",
-   "pencere": "Çanta",
+   "pencere": "ÇANTA",
    "modal": false,
    "yapitNot": null,
    "satir": false,
@@ -57,7 +57,7 @@
   },
   "gorev": {
    "r": "ok",
-   "pencere": "Görevler",
+   "pencere": "GÖREVLER",
    "modal": false,
    "yapitNot": null,
    "satir": false,
@@ -65,7 +65,7 @@
   },
   "rehber": {
    "r": "ok",
-   "pencere": "Ansiklopedi",
+   "pencere": "ANSİKLOPEDİ",
    "modal": false,
    "yapitNot": null,
    "satir": false,
@@ -73,7 +73,7 @@
   },
   "sohbet": {
    "r": "ok",
-   "pencere": "Sohbet",
+   "pencere": "SOHBET",
    "modal": false,
    "yapitNot": "Yerel kip: mesajın yalnız bu cihazdaki yerel dünyaya yazılır, kimseye gitmez.",
    "satir": false,
@@ -81,7 +81,7 @@
   },
   "ayarlar": {
    "r": "ok",
-   "pencere": "Ayarlar",
+   "pencere": "AYARLAR — YEREL KAYIT",
    "modal": false,
    "yapitNot": null,
    "satir": true,
@@ -94,15 +94,15 @@
     "Yerel kipte çalışıyor",
     "Yapıt ortamında desteklenmiyor"
    ],
-   "manifest": "f30736bec1b00d88e728283ace92fca9f4b8162e4da2f7aea3de6e4209068f68 · 460 dosya · 153.9 MiB",
-   "depo": "kalici"
+   "manifest": "a12e1be4153643175d9c28c43e78c7a0998ec1407e26e4c4fa8ece187f4a3980 · 447 dosya · 223.9 MiB",
+   "depo": "bellek"
   }
  },
  "savas": {
   "pve_vs": true,
   "pve": {
    "sonuc": true,
-   "sure_sn": 26.4,
+   "sure_sn": 41.7,
    "zafer": true,
    "once": {
     "lvl": 3,
@@ -125,8 +125,8 @@
   "meydan_vs": true,
   "meydan": {
    "sonuc": true,
-   "sure_sn": 69,
-   "zafer": false,
+   "sure_sn": 77.1,
+   "zafer": true,
    "once": {
     "lvl": 15,
     "akce": 1619,
@@ -138,19 +138,19 @@
     "lvl": 15,
     "akce": 1619,
     "battles": 2,
-    "rating": 1000,
-    "san": 8
+    "rating": 1003,
+    "san": 30
    }
   }
  },
  "ses": {
   "baskent": {
    "ctx": "running",
-   "scene": "amb.ocak.night,amb.portal,amb.wx.fog,mus.v51.m02_kragmir_baskent",
+   "scene": "amb.ocak.night,amb.portal,mus.v51.m02_kragmir_baskent",
    "media": [
     {
      "src": "audio/v51/muzik/m02_kragmir_baskent.mp3",
-     "t": 14.74,
+     "t": 14.83,
      "paused": false
     }
    ],
@@ -158,9 +158,7 @@
     "ui.tap",
     "ui.tap",
     "ui.toast",
-    "ui.tap",
     "anvil.strike",
-    "ui.toast",
     "ui.levelup",
     "rar.1",
     "ui.modal",
@@ -172,12 +170,12 @@
    "akiyor": true
   },
   "savas": {
-   "scene": "amb.battle,amb.wx.fog,mus.v51.m04_acik_dunya_karanlik",
+   "scene": "amb.battle,mus.v51.m04_acik_dunya_karanlik",
    "ctx": "running",
    "media": [
     {
      "src": "audio/v51/muzik/m04_acik_dunya_karanlik.mp3",
-     "t": 3.28,
+     "t": 1.12,
      "paused": false
     }
    ],
@@ -194,13 +192,13 @@
     "swing.sword",
     "hit.sword",
     "mob.death",
-    "bt.special",
     "mob.attack",
     "hit.dagger",
+    "bt.crit",
     "hero.hit",
     "ui.ach",
     "bt.victory",
-    "bt.crit",
+    "bt.special",
     "bt.wave"
    ],
    "sfxDosya": [
@@ -211,13 +209,13 @@
  "dil": {
   "dil": "en",
   "htmlLang": "en",
-  "baslik": "Settings",
-  "satir": "Korant Online V51 · motor 93 · ce2b690 · SHA-256 ff946d3a22bd · Artifact buildAbout this build",
+  "baslik": "SETTINGS — LOCAL SAVE",
+  "satir": "Korant Online V51 · motor 94 · 9da9708 · SHA-256 97535edb4220 · Artifact buildAbout this build",
   "sekme": [
-   "",
    "Graphics",
-   "",
-   "Sound"
+   "Sound",
+   "Accessibility",
+   "Language"
   ],
   "meydanNot": "Local mode: Arena opponents are AI players; rating is kept on this device."
  },
@@ -235,11 +233,11 @@
   "ocak_1280x800_normal_09_meydan_savas.jpg"
  ],
  "sunucu": {
-  "istek": 121,
+  "istek": 117,
   "durum404": [],
   "sorgu": 0,
   "kok_disi": []
  },
- "sure_sn": 156.7,
+ "sure_sn": 186.9,
  "gecti": true
 }

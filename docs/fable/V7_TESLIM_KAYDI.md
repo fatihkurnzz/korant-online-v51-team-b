@@ -13,7 +13,11 @@ Bu belge geliştirici kaydıdır; bağımsız teknik kabul değildir (gizli doğ
 | `1d2f54d3` | F03 K-01, K-02, GK3-03 (motor v94), v91–v93 replay fikstürü, 5c tam SHA |
 | `36230107` | F03 K-05, GK3-05 (Kule taş kademesi, Avcı pen), F04 K-04, F05 kalıntılar (Mini Dizi penceresi, idle/farm, char.delete, giriş formu stilleri) |
 | `37aa127e` | F05/F06 sessiz atlayan koşucular (arena_liste_esit, A02, referans), Mini Dizi video bağı, ölü pvpcalc |
-| (bu commit ve sonrası) | Teslim kaydı, ölçüm kanıtları; son SHA §8 yanıtında |
+| `5b6c8fb0`, `95101012` | Giriş formu stil kalıntısı, Sv65 tanı kaydı; koşucularda öğretici "Atla ›" eşleşmesi, kayıt testi #gvlock, sunucu kipi ÇALIŞTIRILAMADI |
+| `da872cb9` | Koşucular: aşama/Meydan hazırlık ekranı `.stage-brief` seçicisi (6 araç eski `.vs2`'yi bekleyip asılı kalıyordu) |
+| `33ce6ba5`, `93d5c7f2` | `olcu.js` dokunmatik emülasyon; B4 ölçüm aracı (karakter oluşturma, varış kaydı, kalıcı profil) ve B4 kanıtı |
+| `9da9708d` | Mobil: Görevler ve Karaborsa'da 11 px altı üç yazı; paket yenilendi |
+| (bu commit ve sonrası) | Teslim kaydı; son SHA §8 yanıtında |
 
 ## 2. Dosya sınırı kayıplarının kapanış tablosu (16 Aralık kararı)
 
@@ -89,11 +93,63 @@ değiştirilen Meydan tablosu (`78323f9f`, `1d6124fb`). R29 tablosu korunduğu i
 Önceden var olan koşucu kusurları düzeltildi: öğretici "Atla ›" eşleşmesi (duman/ölçü/dil/perf/Yapıt koşucuları başkente ulaşmıyordu),
 kayıt testi sekme uyarısı (#gvlock), arena/A02/referans sessiz geçişleri. Sunucu kipi tarayıcı turu: ÇALIŞTIRILAMADI (giriş ekranı 14.12'de kaldırıldı).
 
-### 5.4 Unity üç uyumluluk kontrolü (temiz klon, `95101012`)
+### 5.4 Unity üç uyumluluk kontrolü (temiz klon, `9da9708d`; önce `95101012`'de de aynı)
 1. `js_esitle` + `--denetle`: geçti (79 dosya güncel, eşitleme sonrası fark 0).
 2. `efekt_eslemesi --denetle`: geçti (476 anahtar, 65 tanım, 22 şerit).
-3. MotorTest geçti (bit bit aynı), SavasTest geçti (143530), EfektTest geçti (2738); ArayuzTest 189/0, SavasArayuzTest 56/0.
+3. Node–Jint köprüsü: MotorTest geçti (bit bit aynı), SavasTest geçti (143530 denetim), EfektTest geçti (2738/0); ArayuzTest 189/0, SavasArayuzTest 56/0.
+Son (yalnız belge değiştiren) SHA'daki yineleme §8 yanıtında bildirilir. Unity Editor, yeni C#, grafik aktarımı ve mobil derleme yapılmadı.
 
 ### 5.5 Özel Yapıt
-Temiz klondan `tools/yapit/uret.mjs` → 448 dosya (≤511), `dogrula.mjs` hata 0, yeniden üretim aynı, gizli bilgi 0;
-manifest SHA-256 `e35f4cc7…`. Platformdaki kalıcı kayıt yalnız benzetimle (sahte db) sınandı; gerçek platformda yeniden açılış sürekliliği bu kayıtta doğrulanmadı.
+Temiz klondan (`9da9708d`) `tools/yapit/uret.mjs` → 448 dosya (≤511), `dogrula.mjs` hata 0, yeniden üretim aynı, gizli bilgi 0;
+manifest SHA-256 `a12e1be4…` (kanıt `kanit/yapit/`). Tarayıcı kum havuzu 7/7 geçti: Elentha ve Kragmir, 1280×800, 390×844, 667×375
+(+ katı kip); açılış, karakter oluşturma, başkent, menüler, PvE ve Meydan savaşı; konsol/JS/CSP/ağ hatası 0.
+Platformdaki kalıcı kayıt yalnız benzetimle (sahte db) sınandı; **gerçek platformda yeniden açılışta kayıt sürekliliği ve telefonda açılış
+bu kayıtta doğrulanmadı.** Özel bağlantı bu belgede yoktur.
+
+## 6. Son koşular (17.12.2026)
+
+### 6.1 Tam regresyon — `bash test/calistir.sh tarayici` (kod `da872cb9`)
+75 adım GEÇTİ. Geçmeyenler:
+
+| Adım | Durum | Not |
+|---|---|---|
+| `icerik/adlar` | KALDI | Önceden var: Başbuğ adı; onaylı ad tabanı onaysız değiştirilmedi |
+| EN kaynak dizgi taraması | KALDI | Önceden var (Astra'da da aynı) |
+| Replay V91/V92/V93 | KALDI | Bilinen 45/768 arena sapması (§5.3), açık |
+| Tarayıcı sunucu kipi | ÇALIŞTIRILAMADI | Giriş ekranı 14.12'de kaldırıldı; geçti sayılmadı |
+
+İki halkta duman (açılış + 1-1 savaşı), ses + yaratık, kayıt kurtarma/göç/sekme, stil eşdeğerliği, REV04 olumsuz testleri, ses grafiği/döngüsü,
+sunucu + PostgreSQL ve güvenlik testleri geçti. `9da9708d` yalnız üç yazı boyutunu ve paketi değiştirdi; sonrasında paket tazeliği,
+dosya sınırı, başvuru denetimi ve hedefli ölçü denetimi koşuldu, tam koşu yinelenmedi.
+
+Koşucu notu: ilerleme bekçisi (`ilerleme.js` `etkinlik`) kare sayacını ilerleme saydığı için, canlı çizen bir sayfada hiç gelmeyecek
+seçici beklenirse askıyı yakalamıyor (bu koşuda ~50 dk asılı kalma böyle oluştu). Seçiciler düzeltildi; bekçinin kendisi değiştirilmedi — **açık**.
+
+### 6.2 B4 açılış (`kanit/v7/b4_acilis.json`)
+Koşul: 667×375, CDP 4× CPU, 1,6 Mbit/750 kbit/150 ms, sıkıştırmalı yerel sunucu, 3 soğuk + 3 sıcak, kalıcı profil (disk önbelleği),
+kayıtlı karakter. Altı koşunun hepsinde başkente varıldı (`baskente_varildi`).
+
+| Medyan | İlk etkileşimli ekran | Başkent | Sınır |
+|---|---|---|---|
+| Soğuk | 8,2 sn | **139,3 sn** | 30 sn |
+| Sıcak | 3,7 sn | 5,8 sn | 10 sn |
+
+- Tarihsel B4 kapısı (FAZ_KAPILARI, PERFORMANS.md) ilk etkileşimli ekranı ölçer: bu kilometre taşı iki sınırın da altında.
+- **Soğuk başkent sınırı aşıyor — açık.** Neden: başkent, `img/r4/astra.bin` (9,66 MB) ve `kit.bin` (7,58 MB) tamamen inmeden açılmıyor;
+  başkente dek 25,0 MB iniyor, tanımlı ağda alt sınır ≈ 125 sn. Giderme yolu: iki paketin üreticide ilk kullanım ekranına göre kayıpsız
+  bölünmesi ve başkentin yalnız kendi dilimini beklemesi (V7 §3 buna izin verir). Bu turda yapılmadı; 2 Aralık ölçümünde soğuk başkent 46,8 sn idi,
+  fark büyük olasılıkla sonradan eklenen bu iki paketten geliyor (ayrıca doğrulanmadı).
+- Ölçüm aracı düzeltmeleri: yeni oyuncu karakter oluşturma ekranında ve öğreticide sayaç dolana dek bekleyip varılmayan başkenti süre olarak
+  yazıyordu (ilk V7 denemesindeki 243 sn geçersizdi). Geçici Playwright bağlamı büyük paketleri önbelleğe almadığı için sıcak açılış 17 MB
+  yeniden indiriyordu; kalıcı profilde ikisi de diskten geliyor.
+- Ortam farkı: ölçüm ana oyunu (`oyun-son`, sıkıştırmalı yerel sunucu) başsız Chromium'da, GPU'suz ölçer. Kullanıcıya ulaşan özel Yapıt
+  (448 dosya, platform sunumu, telefonun web görünümü) ayrıca ölçülmedi; platformun büyük paketleri önbelleğe alıp almadığı bilinmiyor.
+
+### 6.3 Mobil ölçü denetimi (dokunmatik emülasyon, `DOKUNMA=1 olcu.js`)
+667×375, 880×406, 412×915 (döndürülmüş); Elentha ve Kragmir; 72 eylemden 64 ekran açıldı, JS hatası 0. Altı koşuda sonuç aynı:
+- 11 px altı yazı: Görevler bölüm sayacı 9,9 px, durum etiketi 10,4 px, Karaborsa +artı rozeti 10 px → **düzeltildi** (`9da9708d`), 667 ve 412'de yeniden ölçüldü: 0.
+- Dokunma hedefi: Yashka diyalog metni (dokununca ilerler) 35–37 px yüksek — **açık**, düşük etki (genişlik 568–788 px).
+- "0 px yazı" kayıtları (✕, ‹ düğmeleri, gizli etiketler) görsel simgedir; bulgu değildir.
+- Sekme kırılması ölçütü 219 kayıt veriyor: sekmeler artık başlık + alt satır taşıyan iki satırlı tasarımda; ölçüt bu tasarımla uyumsuz, **hüküm verilmedi**.
+- Açılmayan 8 eylem (server, starterOpen tanımsız; meydan, hall, czArena, czHall, czMarket, gatePvp yeni karakterde pencere açmıyor) incelenmedi.
+- Fiziksel telefon (H-7) kapsam dışı; ölçülmedi.
