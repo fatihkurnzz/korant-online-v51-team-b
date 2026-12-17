@@ -1792,6 +1792,10 @@ html.k11 #game #hud #blabels :is(.s2-king,.s2-clanhq) .s2t {opacity:1!important}
   flex:none;margin-block:auto!important;font-size:clamp(13px,2.25vmin,26px)!important;
   box-shadow:0 5px 13px #07040199!important
  }
+ html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-empty.k-card .fr-find {
+  box-sizing:border-box;max-inline-size:100%;padding-inline:1.65em!important;
+  white-space:normal;overflow-wrap:anywhere
+ }
  html.r4-astra #game #win.full[data-scr=arkadas] #page .friends-room .fr-empty.k-card::before {
   filter:drop-shadow(0 2px 3px #120a06)
  }
