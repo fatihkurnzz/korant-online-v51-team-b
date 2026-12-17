@@ -6,8 +6,119 @@ using Korant.Motor;
 
 static class MuhurTest
 {
+    // Seviye, donanım ve taş sentetik. Oda, rünler, hamleler ve sonuç oyun motorundan gelir.
+    static void Oda(Dictionary<string,string> mod,string halk,string sinif,int seviye,uint tohum,bool zafer,string tahtaOzet)
+    {
+        void Bekle(bool tamam,string konu)
+        {
+            if(!tamam) throw new Exception("T25 Mühürlü Oda · "+halk+" · "+konu);
+        }
+        var m=DunyaMotoru.Olustur(mod);
+        var saat=new DunyaOrtami{Simdi=1800000000000,Tohum=tohum,Botlar=false};
+        var arg=System.Text.Json.JsonSerializer.Serialize(new{name="Elara",race=halk,cls=sinif});
+        Bekle(m.HesapIslemi("local","char.create",arg,saat).Tamam,"Karakter");
+        Bekle(m.Gonder(1,"{\"type\":\"ping\"}",saat).Tamam,"Şehir");
+        var depo=JsonNode.Parse(m.DepoJson());
+        var p=depo["players"][0]["state"];
+        p["tut"]["end"]=saat.Simdi;
+        JsonNode Secim()=>JsonNode.Parse(m.Menu(p.ToJsonString(),"zindan",saat.Simdi))["rows"][0];
+        p["lvl"]=29;
+        p["seals"]=1;
+        Bekle((string)Secim()["komut"]=="" && (string)Secim()["etiket"]=="Sv. 30","Seviye kilidi");
+        p["lvl"]=seviye;
+        if(seviye==65)
+        {
+            var h=p["heroes"].AsObject().First().Value;
+            h["pts"]["mp"]=120;
+            h["pts"]["int"]=60;
+            var canta=p["items"].AsArray();
+            foreach(string yuva in new[]{"wr","helm","chest","legs","gloves","boots"})
+            {
+                string esya=yuva=="wr"?"w:staff:7":"a:mage:7:"+yuva;
+                canta.Add(new JsonObject { ["id"]=canta.Count+1, ["b"]=esya, ["g"]=2, ["p"]=8 });
+                h["eq"][yuva]=canta.Count;
+            }
+            p["nextItem"]=canta.Count+1;
+        }
+        p["seals"]=0;
+        Bekle((string)Secim()["komut"]=="" && (string)Secim()["etiket"]=="Taş gerekli","Taş kilidi");
+        m.DepoYukle(depo.ToJsonString());
+        p["seals"]=1;
+        var satir=Secim();
+        string komut=(string)satir["komut"];
+        Bekle(((string)satir["uyari"]).Contains("1 Mühür Taşı"),"Bedel onayı");
+        var red=m.Gonder(1,komut,saat);
+        Bekle(!red.Tamam && red.Kod=="no-seal" && m.SavasOku(1)==null,"Taşsız eski onay");
+        m.DepoYukle(depo.ToJsonString());
+        var giris=m.Gonder(1,komut,saat);
+        Bekle(giris.Tamam,"Giriş "+giris.Kod);
+        var b=m.SavasOku(1);
+        Bekle(b.Muhurlu && b.Kip=="seal" && b.Gecmis.Count==0 && (int)JsonNode.Parse(giris.DurumJson)["seals"]==0,"Tek taş");
+        var motor=SavasMotoru.Olustur(mod,b.Kurulum);
+        var adim=motor.Baslat();
+        var tahtalar=new List<string>{string.Concat(motor.Taslar())};
+        int i=0;
+        void YenidenAc()
+        {
+            m=DunyaMotoru.Olustur(mod,m.DepoJson());
+            var kayit=m.SavasOku(1);
+            Bekle(kayit.Muhurlu && kayit.Id==b.Id && kayit.Gecmis.Count==i && kayit.Kurulum==b.Kurulum,"Kayıt");
+            var tekrar=SavasMotoru.Olustur(mod,kayit.Kurulum);
+            var son=tekrar.Baslat();
+            foreach(var h in kayit.Gecmis) son=tekrar.Ilerle(h.Beceri,h.Hedef,h.Nonce);
+            Bekle(son.Bitti==adim.Bitti && son.OlaylarJson==adim.OlaylarJson &&
+                tekrar.Taslar().SequenceEqual(motor.Taslar()),"Geri yüklenen tahta");
+            motor=tekrar;
+            adim=son;
+        }
+        while(adim.Bitti==null && i<500)
+        {
+            var h=motor.OtoSecim();
+            Bekle(h.BeceriId=="@rune" && motor.Taslar().Length==49 && motor.Eslesir(h.HedefId/49,h.HedefId%49),"Hamle");
+            var istek=m.Hamle(b.Id,i,h.BeceriId,h.HedefId);
+            saat.Simdi+=5000;
+            saat.Tohum++;
+            var r=m.Gonder(1,istek,saat);
+            Bekle(r.Tamam,"Hamle kaydı "+r.Kod);
+            uint nz=m.Nonce(r.SonucJson);
+            adim=motor.Ilerle(h.BeceriId,h.HedefId,nz);
+            tahtalar.Add(string.Concat(motor.Taslar()));
+            if(++i==1)
+            {
+                saat.Tohum++;
+                var ayni=m.Gonder(1,istek,saat);
+                Bekle(ayni.Tamam && m.Nonce(ayni.SonucJson)==nz,"Çift dokunma");
+                YenidenAc();
+            }
+        }
+        Bekle(i>0 && adim.Bitti!=null,"Savaş sonu");
+        YenidenAc();
+        var bitir="{\"type\":\"battle.finish\",\"id\":"+b.Id+",\"actions\":[]}";
+        var sonuc=m.Gonder(1,bitir,saat);
+        Bekle(sonuc.Tamam && m.SavasOku(1)==null,"Sonuç "+sonuc.Kod);
+        var odul=JsonNode.Parse(sonuc.SonucJson);
+        var durum=JsonNode.Parse(sonuc.DurumJson);
+        bool kazandi=(bool)odul["win"];
+        // Web Battle.advance ile aynı ekipman ve hamle tohumları. İlk hamlenin tekrarı bir tohum ilerletir.
+        var ozet=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(string.Join("|",tahtalar)))).ToLowerInvariant();
+        Bekle(kazandi==zafer && ozet==tahtaOzet,"Web ile rün tahtası veya sonuç farklı "+ozet);
+        Bekle(kazandi==(adim.Bitti=="A") && (int)durum["energy"]==(int)p["energy"] && (int)durum["seals"]==0,"Zafer ve bedel");
+        var adlar=JsonNode.Parse(m.Menu(sonuc.DurumJson,"savasOdulu",saat.Simdi,sonuc.SonucJson))["satirlar"].AsArray();
+        Bekle(adlar.Count==odul["loot"].AsArray().Count && (!kazandi || (int)durum["stones"][1]>(int)p["stones"][1]),"Ganimet");
+        m=DunyaMotoru.Olustur(mod,m.DepoJson());
+        var tekrarSonuc=m.Gonder(1,bitir,saat);
+        Bekle(!tekrarSonuc.Tamam && tekrarSonuc.Kod=="no-battle" && m.SavasOku(1)==null,"İkinci sonuç");
+        var sonKayit=JsonNode.Parse(m.OyuncuJson(1));
+        foreach(string alan in new[]{"seals","stones","items","xp","lvl","energy","akce","stats"})
+            Bekle(JsonNode.DeepEquals(sonKayit[alan],durum[alan]),"Tek ödeme "+alan);
+        Console.WriteLine($"T25/T40 · Mühürlü Oda · {halk} Sv. {seviye} · {i} hamle · {(kazandi?"zafer":"yenilgi")} · tek taş ve tek sonuç GEÇTİ");
+    }
+
     public static void Sina(Dictionary<string,string> mod,string kurulum)
     {
+        Oda(mod,"sancak","warrior",30,3,false,"eb92a165276ae24c7a6237dc11414591615cd2fc6e218a809b1563a902e393ca");
+        Oda(mod,"ocak","mage",65,9,true,"68cddd942d1977aa6c68d82658fd998b27067da4a7632ad13af001e231255d0d");
         // Yeni oluşturulan geçici deponun kopyasında yalnız yönlendirmeyi sınar.
         // Gerçek bir Mühürlü Oda açma veya ödül hakkı testi değildir.
         var dunya=DunyaMotoru.Olustur(mod);

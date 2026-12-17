@@ -11,7 +11,10 @@ namespace Korant.Sahne
         Dictionary<string,string> js;
         public Texture2D[] taslar;
         public Texture2D mahzen;
-        GameObject oda;
+        GameObject oda,odaTahtasi,odaOzet,odaIpucu,odaOnce,odaSonra;
+        Text odaZafer,odaKazanc,odaListe,odaSayac;
+        string[] odaEsya;
+        int odaSayfa;
         Text kendi, rakip, odaDurum;
         RawImage kahraman;
         readonly RawImage[] tas=new RawImage[49], hucre=new RawImage[49];
@@ -31,6 +34,7 @@ namespace Korant.Sahne
             oran.aspectRatio=1;
             // FitInParent kökünün sınırları güvenli alandan gelir.
             var sinir=Alan(p,"Tahta alanı",.23f,.025f,.54f,.95f);
+            odaTahtasi=sinir.gameObject;
             tahta.SetParent(sinir,false);
             tahta.gameObject.AddComponent<RawImage>().texture=taslar[6];
             for(int i=0;i<49;i++)
@@ -53,7 +57,16 @@ namespace Korant.Sahne
             Yazi(p,"Mühürlü Oda",.78f,.82f,.21f,.14f,27,true);
             rakip=Yazi(p,"",.78f,.50f,.21f,.30f,23);
             odaDurum=Yazi(p,"",.78f,.23f,.21f,.26f,22);
-            Tus(p,"İpucu",.8f,.075f,.18f,.12f,Ipucu);
+            odaIpucu=Tus(p,"İpucu",.8f,.075f,.18f,.12f,Ipucu);
+            var sonuc=Alan(p,"Oda sonucu",.23f,.075f,.54f,.85f);
+            odaOzet=sonuc.gameObject;
+            sonuc.gameObject.AddComponent<RawImage>().texture=panel;
+            odaZafer=Yazi(sonuc,"",.1f,.79f,.8f,.13f,34,true);
+            odaKazanc=Yazi(sonuc,"",.08f,.66f,.84f,.11f,25);
+            odaListe=Yazi(sonuc,"",.08f,.24f,.84f,.4f,23);
+            odaOnce=Tus(sonuc,"‹",.09f,.075f,.2f,.15f,()=>OdaSayfasi(-1));
+            odaSayac=Yazi(sonuc,"",.32f,.075f,.36f,.15f,21);
+            odaSonra=Tus(sonuc,"›",.71f,.075f,.2f,.15f,()=>OdaSayfasi(1));
             oda.SetActive(false);
         }
         void OdaAc(YerelSavas k)
@@ -63,6 +76,9 @@ namespace Korant.Sahne
             ses.Ortam("amb_zindan_zmuhur");
             odaKaydi=k;
             teslim=false;
+            odaTahtasi.SetActive(true);
+            odaIpucu.SetActive(true);
+            odaOzet.SetActive(false);
             muhur=SavasMotoru.Olustur(js,k.Kurulum);
             adim=muhur.Baslat();
             foreach(var h in k.Gecmis) adim=muhur.Ilerle(h.Beceri,h.Hedef,h.Nonce);
@@ -123,13 +139,39 @@ namespace Korant.Sahne
         async Task OdaBitir()
         {
             if(teslim) return;
-            var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"battle.finish\",\"id\":"+odaKaydi.Id+",\"actions\":[]}",Simdi,Tohum);
+            long istek=ekran;
+            var r=await dunya.Gonder(istek,oyuncu,"{\"type\":\"battle.finish\",\"id\":"+odaKaydi.Id+",\"actions\":[]}",Simdi,Tohum);
             if(kapandi || !dunya.Guncel(r)) return;
             if(!r.Tamam) { odaDurum.text=r.Mesaj??"Sonuç alınamadı."; return; }
             teslim=true;
             ses.Oynat(Korant.Savas.SavasSesi.Sonuc(adim.Bitti));
             var o=JsonUtility.FromJson<Odul>(r.SonucJson);
-            odaDurum.text=(adim.Bitti=="A"?"Zafer":"Yenilgi")+"\n+"+o.xp+" XP · +"+o.akce+" Akçe";
+            odaIpucu.SetActive(false);
+            odaTahtasi.SetActive(false);
+            odaOzet.SetActive(true);
+            odaZafer.text=adim.Bitti=="A"?"Zafer":"Yenilgi";
+            odaKazanc.text="+"+o.xp+" XP · +"+o.akce+" Akçe";
+            odaDurum.text=tur+" hamle\nSonuç kaydedildi.";
+            odaOnce.SetActive(false);
+            odaSonra.SetActive(false);
+            odaListe.text=odaSayac.text="";
+            var metin=await dunya.Menu(istek,r.DurumJson,"savasOdulu",Simdi,r.SonucJson);
+            if(kapandi || !dunya.Guncel(istek)) return;
+            odaEsya=JsonUtility.FromJson<Ganimet>(metin).satirlar ?? System.Array.Empty<string>();
+            odaSayfa=0;
+            OdaSayfasi(0);
+        }
+        void OdaSayfasi(int fark)
+        {
+            const int adet=4;
+            int son=Mathf.Max(0,(odaEsya.Length-1)/adet);
+            odaSayfa=Mathf.Clamp(odaSayfa+fark,0,son);
+            int ilk=odaSayfa*adet;
+            odaListe.text=odaEsya.Length==0?"Eşya düşmedi.":
+                string.Join("\n",odaEsya,ilk,Mathf.Min(adet,odaEsya.Length-ilk));
+            odaSayac.text=son>0?(odaSayfa+1)+" / "+(son+1):"";
+            odaOnce.SetActive(odaSayfa>0);
+            odaSonra.SetActive(odaSayfa<son);
         }
         async Task OdaCik()
         {
