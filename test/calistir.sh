@@ -66,13 +66,20 @@ $NODE "$KOK/test/dil/en_kaynak.mjs" "$OYUN" --json "$LOG/en_kaynak.json" >"$LOG/
 # 5b) Kayıt/replay uyumu (git GEREKMEZ): V11/V19/V82/V90 motorlarıyla gerçek battle.start dispatch'iyle başlamış 1024 savaş kaydı
 #     (test/uyum/kayitlar/*.json.gz) güncel motorda kendi setup.v'leriyle yeniden oynatılır; özet ve olay akışı sha256'sı aynı olmalı.
 $NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" >"$LOG/replay_kayit.json" 2>&1 && sonuc "Replay kayıtları V11/V19/V82/V90 → güncel motor" GECTI || sonuc "Replay kayıtları → güncel motor" KALDI
+# 5b2) V7 F06/F07 (OPUS SAV-03/REG-03): v91–v93 fikstürleri (f559c7da / bddae7a4 / 10be0432, N=4, 768 kayıt). Bilinen açık kusur:
+#      Meydan denge tablosu motor sürümü artırılmadan değişti (78323f9f A3, 1d6124fb A4; ENGINE_V 93 içinde) → eski arena
+#      kayıtlarının bir kısmı güncel motorda farklı oynar (Astra 27d44a44 tabanında da aynı 45 kayıt). Atlanmaz, geçti sayılmaz.
+$NODE "$KOK/test/uyum/replay_kayit.mjs" "$OYUN" "$KOK/test/uyum/kayitlar_v9x" >"$LOG/replay_kayit_v9x.json" 2>&1 && sonuc "Replay kayıtları V91/V92/V93 → güncel motor" GECTI || sonuc "Replay kayıtları V91/V92/V93 (bilinen arena sapması, açık)" KALDI
 
-# 5c) İsteğe bağlı ek: git geçmişi varsa eski kaynaktan CANLI üretilen savaşlarla aynı karşılaştırma (yoksa sessizce atlanır)
-for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-}" ; do ad=${cift%%:*}; c=${cift#*:}
-  [ -n "$c" ] || c=$(cd "$KOK" && git log --format=%h --grep='ortak mekanik tabani TUR38' -1 2>/dev/null)
-  mkdir -p "$TMP/$ad"; if [ -n "$c" ] && (cd "$KOK" && git cat-file -e "$c^{commit}" 2>/dev/null && git archive "$c" oyun-son/shared 2>/dev/null | tar -x -C "$TMP/$ad" 2>/dev/null); then
+# 5c) Git geçmişindeki eski kaynaktan CANLI üretilen savaşlarla aynı karşılaştırma.
+#     V7 F06: v19 tabanı (30636784, "ortak mekanik tabani TUR38", ENGINE_V 19) HEAD'in atası değil; eski `git log --grep` araması
+#     onu hiç bulamadığı için adım sessizce atlanıyordu. Taban artık tam SHA ile verilir; nesne yoksa uzaktan tek commit getirilir;
+#     yine yoksa adım ATLANDI yazılır ve koşu başarısız sayılır (atlanan kontrol geçti sayılmaz).
+for cift in "v11:${TABAN_V11:-6284692}" "v19:${TABAN_V19:-30636784}" ; do ad=${cift%%:*}; c=${cift#*:}
+  (cd "$KOK" && git cat-file -e "$c^{commit}" 2>/dev/null) || (cd "$KOK" && git fetch -q --no-tags origin "$c" >/dev/null 2>&1) || true
+  mkdir -p "$TMP/$ad"; if (cd "$KOK" && git cat-file -e "$c^{commit}" 2>/dev/null && git archive "$c" oyun-son/shared 2>/dev/null | tar -x -C "$TMP/$ad" 2>/dev/null); then
     $NODE "$KOK/test/uyum/replay_uyum.mjs" "$TMP/$ad/oyun-son" "$OYUN" 4 >"$LOG/replay_$ad.json" 2>&1 && sonuc "Replay uyumu (git, canlı) $ad → güncel motor" GECTI || sonuc "Replay uyumu (git, canlı) $ad" KALDI
-  else echo "replay_uyum $ad: git geçmişi/commit yok, isteğe bağlı adım atlandı" >>"$LOG/atlanan.txt"; fi; done
+  else echo "replay_uyum $ad: $c commit'i yok ve getirilemedi" >>"$LOG/atlanan.txt"; printf '%-44s %s\n' "Replay uyumu (git, canlı) $ad" "ATLANDI ($c yok)" | tee -a "$LOG/ozet.txt"; HATA=1; fi; done
 
 # 5d) Sunucu otoriteli savaş (v91 kör tohum): hamle kaydı, arama/tekrar/paralel istismar; bellek deposu, gerçek HTTP
 (cd "$KOK/sunucu" && node --test --test-concurrency=1 "$KOK/test/sunucu/savas_otorite.test.mjs" >"$LOG/savas_otorite.log" 2>&1) && sonuc "Sunucu otoriteli savaş güvenliği (4 test)" GECTI || sonuc "Sunucu otoriteli savaş güvenliği" KALDI

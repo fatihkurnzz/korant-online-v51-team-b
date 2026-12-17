@@ -174,9 +174,11 @@ test('d) çift harcama: premium, dükkân, parşömen, Örs taşı üretimi, Ör
     let rs = await paralel(24, () => A.act('premium.buy', { tier: 1 })); assert.equal(oklar(rs).length, 1, JSON.stringify(kodlar(rs)));
     let s = await A.kayit(); assert.equal(s.yakut, 10); assert.equal(s.premium.tier, 1);
     rs = await paralel(24, () => A.act('shop.buy', { id: 'ticket' })); assert.equal(oklar(rs).length, 0); assert.equal((await A.kayit()).yakut, 10); // 20 yakut gerekir
-    await A.yama(s => { s.akce = STONES[0].akce; s.toz = STONES[0].dust; });
-    rs = await paralel(24, () => A.act('anvil.craft', { g: 0, n: 1 })); assert.equal(oklar(rs).length, 1, JSON.stringify(kodlar(rs)));
-    s = await A.kayit(); assert.equal(s.akce, 0); assert.equal(s.toz, 0); assert.equal(s.stones[0], 2);
+    // V7 F01: Örs taşı üretimi (anvil.craft) kaldırıldı; paralel çağrılar hiçbir yan etki bırakmadan 'removed' ile reddedilir
+    await A.yama(s => { s.akce = STONES[0].akce; });
+    rs = await paralel(24, () => A.act('anvil.craft', { g: 0, n: 1 })); assert.equal(oklar(rs).length, 0, JSON.stringify(kodlar(rs)));
+    assert.ok(rs.every(r => r.j.code === 'removed'), JSON.stringify(kodlar(rs)));
+    s = await A.kayit(); assert.equal(s.akce, STONES[0].akce); assert.equal(s.stones[0], 1);
     // Örs: tek denemelik taş → tek deneme; eşya kopyalanmaz, artı bir kez değişir
     await A.yama(s => { s.stones = [1, 0, 0]; s.akce = 1e6; s.items.push({ id: s.nextItem++, b: 'w:sword:0', g: 0, p: 1 }); });
     const it = (await A.kayit()).items.at(-1);
@@ -448,13 +450,16 @@ test('h) istemci saatine güvenilmez; sunucu saati geri alınsa da günlük öd�
 // ---------------------------------------------------------------- i) veri bütünlüğü
 async function butunluk(store, ad) {
   const K = await kur({ store }); try {
-    const A = await K.oyuncu(ad, { yama: s => { zengin({ akce: 100000, toz: 100000 })(s); for (let k = 0; k < 10; k++) esya('w:sword:1', 0, 1)(s); } });
+    // V7 F01: anvil.craft kaldırıldı; eşzamanlı yazım Parçala (taş + akçe) ve Sat ile sınanır
+    const A = await K.oyuncu(ad, { yama: s => { zengin({ akce: 100000 })(s); for (let k = 0; k < 30; k++) esya('w:sword:1', 0, 1)(s); } });
     const s0 = await A.kayit(), ids = s0.items.map(x => x.id);
-    const rs = await paralel(30, k => (k < 20 ? A.act('anvil.craft', { g: 0, n: 1 }) : A.act('item.sell', { ids: [ids[k - 20]] })));
-    const ok = oklar(rs), craft = ok.filter(r => r.j.result && 'g' in r.j.result).length, sat = ok.filter(r => r.j.result && 'akce' in r.j.result).reduce((a, r) => a + r.j.result.akce, 0);
+    const rs = await paralel(30, k => (k < 20 ? A.act('item.dismantle', { ids: [ids[k]] }) : A.act('item.sell', { ids: [ids[k]] })));
+    const ok = oklar(rs), craft = ok.filter(r => r.j.result && Array.isArray(r.j.result.tas)).length, sat = ok.reduce((a, r) => a + ((r.j.result && r.j.result.akce) || 0), 0);
+    const tas = [0, 1, 2].map(g => ok.reduce((a, r) => a + ((r.j.result && Array.isArray(r.j.result.tas) && r.j.result.tas[g]) || 0), 0));
     const s = await A.kayit();
-    assert.equal(s.akce, s0.akce - craft * STONES[0].akce + sat, `kayıp güncelleme yok (${kodlar(rs)})`);
-    assert.equal(s.stones[0], s0.stones[0] + craft); assert.equal(s.items.length, s0.items.length - ok.filter(r => r.j.result && 'akce' in r.j.result).length);
+    assert.equal(s.akce, s0.akce + sat, `kayıp güncelleme yok (${kodlar(rs)})`);
+    for (const g of [0, 1, 2]) assert.equal(s.stones[g], s0.stones[g] + tas[g], `taş ${g}`);
+    assert.equal(s.items.length, s0.items.length - ok.length);
     for (const r of rs) assert.ok(r.j.ok || ['conflict'].includes(r.j.code), r.j.code);
     // bayat sürümle yazım reddedilir (iyimser kilit)
     const rec = await store.byId(A.pid); assert.equal(await store.commit([{ t: 'player', id: A.pid, state: { ...rec.state, akce: 1e12 }, ver: rec.ver - 1 }]), false);

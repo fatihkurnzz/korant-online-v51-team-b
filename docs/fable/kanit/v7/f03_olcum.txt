@@ -1,0 +1,67 @@
+# V7 F03 geliştirici tanısı (bağımsız kabul değil)
+## heroStats (Astra 27d44a44 satırı üstte, çalışma ağacı altta; pts str230/vit95/int160/mp160)
+mage55 w:staff:5 +1 {"atk":67,"mag":833,"fire":60,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.134}
+mage55 w:staff:5 +1 {"atk":67,"mag":833,"fire":60,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.134}
+mage55 w:staff:5 +5 {"atk":64,"mag":814,"fire":76,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage55 w:staff:5 +5 {"atk":64,"mag":814,"fire":76,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage55 u:erenion +1 {"atk":133,"mag":740,"fire":36,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage55 u:erenion +1 {"atk":64,"mag":804,"fire":36,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage55 u:erenion +5 {"atk":147,"mag":749,"fire":62,"bolt":0,"elx":0,"mpRec":0,"spd":108,"crit":0.1}
+mage55 u:erenion +5 {"atk":64,"mag":835,"fire":62,"bolt":0,"elx":0,"mpRec":0,"spd":108,"crit":0.1}
+mage58 u:kanasa +1 {"atk":166,"mag":746,"fire":15,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.138}
+mage58 u:kanasa +1 {"atk":67,"mag":803,"fire":15,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.138}
+mage58 u:kanasa +5 {"atk":180,"mag":746,"fire":33,"bolt":0,"elx":0,"mpRec":0,"spd":107,"crit":0.1}
+mage58 u:kanasa +5 {"atk":67,"mag":811,"fire":33,"bolt":0,"elx":0,"mpRec":0,"spd":107,"crit":0.1}
+mage58 u:garp +1 {"atk":166,"mag":746,"fire":0,"bolt":15,"elx":0,"mpRec":0,"spd":108,"crit":0.1}
+mage58 u:garp +1 {"atk":67,"mag":803,"fire":0,"bolt":15,"elx":0,"mpRec":0,"spd":108,"crit":0.1}
+mage58 u:garp +5 {"atk":180,"mag":746,"fire":0,"bolt":33,"elx":0,"mpRec":0,"spd":102,"crit":0.136}
+mage58 u:garp +5 {"atk":67,"mag":811,"fire":0,"bolt":33,"elx":0,"mpRec":0,"spd":102,"crit":0.136}
+mage55 u:lycaonstaff +1 {"atk":108,"mag":770,"fire":0,"bolt":0,"elx":0,"mpRec":0.1,"spd":102,"crit":0.139}
+mage55 u:lycaonstaff +1 {"atk":64,"mag":819,"fire":0,"bolt":0,"elx":0,"mpRec":0.1,"spd":102,"crit":0.139}
+mage55 u:lycaonstaff +5 {"atk":131,"mag":825,"fire":0,"bolt":0,"elx":0,"mpRec":0.1,"spd":112,"crit":0.134}
+mage55 u:lycaonstaff +5 {"atk":67,"mag":894,"fire":0,"bolt":0,"elx":0,"mpRec":0.1,"spd":112,"crit":0.134}
+mage25 w:staff:1 +1 {"atk":64,"mag":614,"fire":8,"bolt":0,"elx":0,"mpRec":0,"spd":104,"crit":0.1}
+mage25 w:staff:1 +1 {"atk":34,"mag":631,"fire":8,"bolt":0,"elx":0,"mpRec":0,"spd":104,"crit":0.1}
+mage25 w:staff:1 +5 {"atk":80,"mag":614,"fire":40,"bolt":0,"elx":0,"mpRec":0,"spd":106,"crit":0.1}
+mage25 w:staff:1 +5 {"atk":34,"mag":640,"fire":40,"bolt":0,"elx":0,"mpRec":0,"spd":106,"crit":0.1}
+mage63 w:staff:7 +1 {"atk":119,"mag":815,"fire":56,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage63 w:staff:7 +1 {"atk":77,"mag":884,"fire":56,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage63 w:staff:7 +5 {"atk":124,"mag":766,"fire":88,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.176}
+mage63 w:staff:7 +5 {"atk":72,"mag":850,"fire":88,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.176}
+mage63 w:staff:7:1 +1 {"atk":128,"mag":805,"fire":40,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage63 w:staff:7:1 +1 {"atk":76,"mag":874,"fire":40,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage63 w:staff:7:1 +5 {"atk":134,"mag":766,"fire":72,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+mage63 w:staff:7:1 +5 {"atk":72,"mag":846,"fire":72,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.1}
+warrior60 u:lugias +1 {"atk":1071,"mag":0,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.08}
+warrior60 u:lugias +1 {"atk":1109,"mag":0,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":102,"crit":0.08}
+warrior60 u:lugias +5 {"atk":1085,"mag":0,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.159}
+warrior60 u:lugias +5 {"atk":1147,"mag":0,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.159}
+priest55 u:lobocekici +1 {"atk":852,"mag":510,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.099}
+priest55 u:lobocekici +1 {"atk":888,"mag":530,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.099}
+priest55 u:lobocekici +5 {"atk":870,"mag":510,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":105,"crit":0.06}
+priest55 u:lobocekici +5 {"atk":918,"mag":538,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":105,"crit":0.06}
+priest60 u:lugias +1 {"atk":946,"mag":525,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.096}
+priest60 u:lugias +1 {"atk":982,"mag":525,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.096}
+priest60 u:lugias +5 {"atk":970,"mag":525,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.06}
+priest60 u:lugias +5 {"atk":1030,"mag":525,"fire":0,"bolt":0,"elx":0,"mpRec":0,"spd":100,"crit":0.06}
+## Meydan 300 tohum, aynı rakipler (Astra / şimdi)
+{"kok":"astra/oyun-son","cls":"mage","lvl":63,"b":"w:staff:7","plus":5,"n":300,"win":264,"oran":0.88,"ortTur":7.37}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"mage","lvl":63,"b":"w:staff:7","plus":5,"n":300,"win":273,"oran":0.91,"ortTur":6.8}
+{"kok":"astra/oyun-son","cls":"mage","lvl":63,"b":"w:staff:7:1","plus":5,"n":300,"win":267,"oran":0.89,"ortTur":7.32}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"mage","lvl":63,"b":"w:staff:7:1","plus":5,"n":300,"win":275,"oran":0.917,"ortTur":6.99}
+{"kok":"astra/oyun-son","cls":"mage","lvl":55,"b":"u:erenion","plus":5,"n":300,"win":208,"oran":0.693,"ortTur":7.72}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"mage","lvl":55,"b":"u:erenion","plus":5,"n":300,"win":219,"oran":0.73,"ortTur":7.18}
+{"kok":"astra/oyun-son","cls":"mage","lvl":58,"b":"u:garp","plus":5,"n":300,"win":174,"oran":0.58,"ortTur":7.4}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"mage","lvl":58,"b":"u:garp","plus":5,"n":300,"win":190,"oran":0.633,"ortTur":7.11}
+{"kok":"astra/oyun-son","cls":"mage","lvl":55,"b":"u:lycaonstaff","plus":5,"n":300,"win":205,"oran":0.683,"ortTur":7.56}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"mage","lvl":55,"b":"u:lycaonstaff","plus":5,"n":300,"win":228,"oran":0.76,"ortTur":7.11}
+{"kok":"astra/oyun-son","cls":"mage","lvl":25,"b":"w:staff:1","plus":5,"n":300,"win":300,"oran":1,"ortTur":10.09}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"mage","lvl":25,"b":"w:staff:1","plus":5,"n":300,"win":300,"oran":1,"ortTur":9.68}
+{"kok":"astra/oyun-son","cls":"warrior","lvl":60,"b":"u:lugias","plus":5,"n":300,"win":286,"oran":0.953,"ortTur":8.07}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"warrior","lvl":60,"b":"u:lugias","plus":5,"n":300,"win":291,"oran":0.97,"ortTur":7.54}
+{"kok":"astra/oyun-son","cls":"priest","lvl":60,"b":"u:lugias","plus":5,"n":300,"win":295,"oran":0.983,"ortTur":3.56}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"priest","lvl":60,"b":"u:lugias","plus":5,"n":300,"win":295,"oran":0.983,"ortTur":3.47}
+{"kok":"astra/oyun-son","cls":"priest","lvl":55,"b":"u:lobocekici","plus":5,"n":300,"win":297,"oran":0.99,"ortTur":4.17}
+{"kok":"korant-online-v51-team-b/oyun-son","cls":"priest","lvl":55,"b":"u:lobocekici","plus":5,"n":300,"win":297,"oran":0.99,"ortTur":4.01}
+## Replay v91–v93 sapma bisect (v93 fikstürü, 256 kayıt)
+e47e6257 256, c14c0e84 256, 78323f9f 252 (A3 tablo), 1d6124fb 250 (A4 tablo), a081cf4c 250, 0710f069 250; kendi kaynağında 256/256

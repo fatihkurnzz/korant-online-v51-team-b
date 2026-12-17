@@ -4,7 +4,7 @@
 import { CLASSES, CLASS_KEYS, TREES, STAT_POINTS_PER_LEVEL, SKILL_POINTS_FROM_LEVEL, SKILL_POINTS_PER_LEVEL, HALL } from './content.js';
 import { SKILLS, BASIC, classSkills, mpBase } from './skills.js';
 import { maxMpOf, mpRegenOf, mpCost } from './mana.js';
-import { weaponFx, itemStats, itemBase, rqOf, meetsRq, itemScore, WEAPONS, CLASS_WC, RES_KEYS, resKey, COEF, SLOT_KEYS, ELEMENTS, gradeOf, setMods } from './items.js';
+import { weaponFx, itemStats, itemBase, rqOf, meetsRq, itemScore, WEAPONS, CLASS_WC, RES_KEYS, resKey, COEF, SLOT_KEYS, ELEMENTS, gradeOf, setMods, HIZ_ASKIDA } from './items.js';
 import { achBonus } from './meta.js';
 import { capeOf } from './clan.js';
 import { clsOf, heroIds, partyIds, srcId } from './roster.js';
@@ -115,7 +115,10 @@ export function statTotals(p, hid) {
 // T: önceden hesaplanmış toplam nitelikler (döngüde her eşya için yeniden hesaplanmasın)
 export const gearActive = (p, hid, it, T) => !rqOf(it) || meetsRq(it, T || statTotals(p, hid));
 export const gearItems = (p, hid) => { const L = Object.values(p.heroes[srcId(p, hid)].eq).map(id => itemOf(p, id)).filter(Boolean), T = L.some(rqOf) ? statTotals(p, hid) : null; return L.filter(it => gearActive(p, hid, it, T)); };
-export const OFF_ATK = 0.5; // Savaşçı sol el silahının saldırı payı
+export const OFF_ATK = 0.5; // Sol el silahının payı (V7 K-01): Savaşçı ve Rahipte atk/mag/pdmg, Suikastçıda yalnız pdmg
+// Sınıfa göre sol el silahının yarıya inen statları (kullanıcı onayı K-01 C-revize, 14.12.2026). Suikastçının çift hançer
+// saldırısı ölçülmeden kısılmaz; yalnız sabit element hasarı (pdmg) yarıya iner. Büyücünün sol el silahı yoktur.
+export const OFF_KEYS = { warrior: ['atk', 'mag', 'pdmg'], priest: ['atk', 'mag', 'pdmg'], rogue: ['pdmg'] };
 // İki elle kavrama (Korant v91): sol el BOŞKEN sağ eldeki tek el silahı iki elle kavranır; silahın saldırı ve büyü değeri
 // sol el payı kadar (×(1 + GRIP)) artar. Kalkan ya da ikinci silah takılıysa işlemez. Eşya ve karakter ekranında görünür.
 export const GRIP = 0.5;
@@ -129,15 +132,15 @@ export function gripOf(p, hid) {
 export function gearStats(p, hid) {
   const out = { atk: 0, mag: 0, def: 0, hp: 0, spd: 0, crit: 0, pen: 0 };
   let T = null;
-  const war = clsOf(p, hid) === 'warrior', grip = gripOf(p, hid);
+  const offK = OFF_KEYS[clsOf(p, hid)] || [], grip = gripOf(p, hid);
   for (const [slot, id] of Object.entries(p.heroes[srcId(p, hid)].eq)) {
     const it = itemOf(p, id);
     if (!it) continue;
     if (rqOf(it) && !meetsRq(it, T ||= statTotals(p, hid))) continue;
     const s = itemStats(it);
     if (grip && slot === 'wr') { if (s.atk) s.atk = Math.round(s.atk * (1 + GRIP)); if (s.mag) s.mag = Math.round(s.mag * (1 + GRIP)); }
-    // Savaşçının sol el silahı (kullanıcı 19 Kas): bütün statları eklenir, yalnız saldırısı OFF_ATK payıyla
-    if (war && slot === 'wl' && s.atk && itemBase(it.b)?.kind === 'weapon') s.atk = Math.round(s.atk * OFF_ATK);
+    // Sol el silahı (19 Kas çift silah politikası + V7 K-01): öbür statları tam eklenir; OFF_KEYS statları OFF_ATK payıyla
+    if (slot === 'wl' && offK.length && itemBase(it.b)?.kind === 'weapon') for (const k of offK) if (s[k]) s[k] = Math.round(s[k] * OFF_ATK);
     for (const k in s) out[k] = (out[k] || 0) + s[k];
   }
   return out;
@@ -200,7 +203,7 @@ const PATH_MODS = ['dotPct', 'shieldPct', 'cutIgnore', 'elPct', 'tmKill', 'critB
 function pathMods(m) { const out = {}; for (const k of PATH_MODS) if (m[k]) out[k] = m[k]; return out; }
 // PvP tek kahramanla dövüşülür: eski (dört kişilik) kayıtlarda ve yapay rakipte en güçlü birim seçilir
 export const soloUnits = units => (!Array.isArray(units) || units.length <= 1 ? units : [units.reduce((a, u) => (power(u) > power(a) ? u : a))]);
-export const power = u => Math.round(u.maxHp * 0.1 + (u.atk + u.mag) * 2 + u.def * 1.5 + u.spd);
+export const power = u => Math.round(u.maxHp * 0.1 + (u.atk + u.mag) * 2 + u.def * 1.5 + (HIZ_ASKIDA ? 100 : u.spd)); // V7 GK3-03: Hız askıdayken güç puanına sabit katkı (battle.js SPD_FLAT)
 
 // Görünüm için: sağ eldeki silahın 3D türü, artısı ve nadirliği (g: 0 Standart, 1 Nadir, 2 Eşsiz; artılı silahın parıltı rengi)
 export function weaponModel(p, id) {

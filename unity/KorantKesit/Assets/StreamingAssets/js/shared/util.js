@@ -1,14 +1,14 @@
 // Kural modüllerinin ortak yardımcıları: hata türü, doğrulama, çantaya ekleme, ganimet verme, günlük sayaçlar.
 import { recordCollection } from './collection.js';
 import { BAG_LIMIT } from './content.js';
-import { gradeOf, minPlus, tozTas, parcalaSonuc, sellPrice } from './items.js';
+import { gradeOf, minPlus, tozTas, parcalaSonuc, sellPrice, SUB_V } from './items.js';
 
 export class GameError extends Error { constructor(code, message) { super(message || code); this.code = code; } }
 export const fail = (code, message) => { throw new GameError(code, message); };
 export const int = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
 
 // Nadirlik tabandan düzeltilir (gradeOf): eski kaynaklardan gelen 3 (Eşsiz) ya da 2 (Üstün) değeri de doğru yazılır
-export function addItem(p, b, g, extra) { const it = { id: p.nextItem++, b, p: 0, ...extra, g: gradeOf(b, g) }; it.p = Math.max(it.p || 0, minPlus(b)); p.items.push(it); recordCollection(p,it); return it; } // takı dışı eşya +1'den başlar
+export function addItem(p, b, g, extra) { const it = { id: p.nextItem++, b, p: 0, ...(Number.isInteger(extra?.x) ? {} : { sv: SUB_V }), ...extra, g: gradeOf(b, g) }; /* sv: yan stat kuralı (V7 GK3-03); tohumla aktarılan eşya kendi kuralını taşır */ it.p = Math.max(it.p || 0, minPlus(b)); p.items.push(it); recordCollection(p,it); return it; } // takı dışı eşya +1'den başlar
 export function removeItems(p, ids) { const s = new Set(ids); p.items = p.items.filter(it => !s.has(it.id)); }
 export function busy(p) { if (p.battle) fail('in-battle', 'Savaş sürerken bu işlem yapılamaz.'); }
 export function pay(p, cur, n, msg) { if (!Number.isFinite(n) || n < 0) fail('bad-amount', 'Geçersiz tutar.'); if (!Number.isFinite(p[cur]) || p[cur] < n) fail('no-' + cur, msg || 'Yeterli kaynak yok.'); p[cur] -= n; }

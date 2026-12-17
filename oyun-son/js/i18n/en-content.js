@@ -769,6 +769,8 @@ export const EN_CONTENT = {
   "Büyü gücü +{0}": "Magic Power +{0}",
   "Savunma {0}{1}": "Defense {0}{1}",
   "Hız +{0}": "Speed +{0}",
+  "Hız (askıda) +{0}": "Speed (suspended) +{0}",
+  "Hız (askıda)": "Speed (suspended)",
   "Kritik şansı +{0}": "Crit chance +{0}",
   "Kritik hasarı +{0}": "Crit damage +{0}",
   "Alınan hasar −{0}": "Damage taken −{0}",
@@ -2583,4 +2585,5 @@ export const EN_CONTENT = {
   "4 Kaba Bileği Taşı": "4 Coarse Whetstones",
   "30 Kaba Bileği Taşı": "30 Coarse Whetstones",
   "çanta dolu": "bag full",
+  "Sol eldeki ikinci silah: Savaşçı ve Rahipte saldırı, büyü ve element hasarı yarı payla eklenir; Suikastçının ikinci hançerinde yalnız element hasarı yarı payla eklenir. Öbür statlar tam eklenir.": "Second weapon in the off hand: for Warriors and Priests its attack, magic and elemental damage count at half; for an Assassin's second dagger only its elemental damage counts at half. All other stats count in full.",
 };

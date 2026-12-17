@@ -6,7 +6,7 @@ import { rankIdx } from './rutbe.js';
 import { FEUD_MAX } from './modes.js';
 import { ANN_WORLD, afterAnn, annPin } from './duyuru.js';
 import { UNLOCK, MARKET, ARENA, CLAN, CHAT, FACTIONS, BAG_LIMIT, WAR_BONUS, CHAMP_REFRESH_MS, dayKey, weekKey, hourOf } from './content.js';
-import { itemBase, itemName, refPrice, pickGear, tierForLevel, normItem, seedOf, isTradable } from './items.js';
+import { itemBase, itemName, refPrice, pickGear, tierForLevel, normItem, seedOf, isTradable, SUB_V } from './items.js';
 import { itemOf, equippedIds, partyUnits, partyPower, itemLevel, soloUnits, power } from './hero.js';
 import { mailText } from './chatfilter.js';
 import { fail, int, addItem, removeItems, pay, grantAll, busy, used, count } from './util.js';
@@ -80,7 +80,7 @@ async function marketRows(ctx, p) {
   rows = rows.filter(r => r.doc.exp > ctx.now);
   const tier = tierForLevel(p.lvl);
   for (let n = rows.filter(r => r.doc.seller === 'bot').length; n < 24; n++) {
-    const item = { b: pickGear(ctx.rand, Math.max(0, tier - (ctx.rand() < 0.3 ? 1 : 0))), g: weighted(ctx.rand, [[0, 50], [1, 50]]), p: weighted(ctx.rand, [[0, 50], [3, 25], [5, 15], [7, 10]]), x: Math.floor(ctx.rand() * 2147483647) };
+    const item = { b: pickGear(ctx.rand, Math.max(0, tier - (ctx.rand() < 0.3 ? 1 : 0))), g: weighted(ctx.rand, [[0, 50], [1, 50]]), p: weighted(ctx.rand, [[0, 50], [3, 25], [5, 15], [7, 10]]), x: Math.floor(ctx.rand() * 2147483647), sv: SUB_V }; // sv: yeni yan stat kuralı (V7 GK3-03)
     const doc = { seller: 'bot', name: botName(ctx.rand), fac: ctx.rand() < 0.5 ? 'ocak' : 'sancak', item, price: (B => Math.min(B.max, Math.max(B.min, Math.round(fairValue(item) * (BOT_MARKET.sellLo + ctx.rand() * BOT_MARKET.sellSpan)))))(priceBounds(item)), at: ctx.now, exp: ctx.now + (6 + ctx.rand() * 40) * HOUR };
     const id = nid(ctx);
     put(ctx, 'market', id, doc, null, listingIdx(doc));
@@ -167,7 +167,7 @@ export const WORLD = {
     if (!m || m.doc.to !== ctx.pid) fail('no-mail', 'Bu posta bulunamadı.');
     if (m.doc.item && p.items.length >= BAG_LIMIT) fail('bag-full', 'Çanta dolu.');
     const loot = grantAll(p, m.doc.give || [], m.doc.listing ? null : { nt: 1 }); // sistem postasındaki eşya hediyedir: Satılamaz
-    if (m.doc.item) { const it = addItem(p, m.doc.item.b, m.doc.item.g, { p: m.doc.item.p, ...(m.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(m.doc.item.x) ? { x: m.doc.item.x } : {}), ...(m.doc.item.nt ? { nt: 1 } : {}) }); loot.push({ t: 'item', b: it.b, g: it.g, id: it.id, ...(it.nt ? { nt: 1 } : {}) }); }
+    if (m.doc.item) { const it = addItem(p, m.doc.item.b, m.doc.item.g, { p: m.doc.item.p, ...(m.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(m.doc.item.x) ? { x: m.doc.item.x } : {}), ...(m.doc.item.sv ? { sv: m.doc.item.sv } : {}), ...(m.doc.item.nt ? { nt: 1 } : {}) }); loot.push({ t: 'item', b: it.b, g: it.g, id: it.id, ...(it.nt ? { nt: 1 } : {}) }); }
     if (m.doc.listing) { p.market.ids = p.market.ids.filter(x => x !== m.doc.listing); count(p, 'sold'); count(p, 'sale', (m.doc.give || []).reduce((a, g) => a + (g.t === 'akce' ? g.n : 0), 0)); } // başarım sayaçları
     del(ctx, 'mail', id, m.ver);
     return { loot };
@@ -206,7 +206,7 @@ export const WORLD = {
     pay(p, 'akce', fee, `İlan ücreti (${fee} akçe) için yeterli akçe yok.`);
     taxTo(ctx, p.faction, fee, 'fee'); // ilan ücreti yanmaz: satıcının Irk Hazinesi'ne gider (realmops.js)
     removeItems(p, [id]);
-    const lid = nid(ctx), doc = { seller: ctx.pid, name: p.name, fac: p.faction, item: { b: it.b, g: it.g, p: it.p, ...(it.r ? { r: 1 } : {}), x: seedOf(it) }, price, at: ctx.now, exp: ctx.now + MARKET.hours * HOUR };
+    const lid = nid(ctx), doc = { seller: ctx.pid, name: p.name, fac: p.faction, item: { b: it.b, g: it.g, p: it.p, ...(it.r ? { r: 1 } : {}), x: seedOf(it), ...(it.sv ? { sv: it.sv } : {}) }, price, at: ctx.now, exp: ctx.now + MARKET.hours * HOUR };
     put(ctx, 'market', lid, doc, null, listingIdx(doc));
     p.market.ids.push(lid);
     return { id: lid, fee };
@@ -220,7 +220,7 @@ export const WORLD = {
       const L = fresh(await ctx.store.get('market', id));
       if (!L) { if (mails.some(m => m.doc.listing === id)) keep.push(id); continue; } // satıldı: posta alınınca yuva boşalır
       if (L.doc.exp <= ctx.now) {
-        if (p.items.length < BAG_LIMIT) { addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}) }); del(ctx, 'market', id, L.ver); continue; }
+        if (p.items.length < BAG_LIMIT) { addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}), ...(L.doc.item.sv ? { sv: L.doc.item.sv } : {}) }); del(ctx, 'market', id, L.ver); continue; }
       } else if (ctx.bots && ctx.now - L.doc.at > 45000 && L.doc.price <= botBuyCeil(L.doc.item) && ctx.rand() < 0.5) {
         del(ctx, 'market', id, L.ver);
         mail(ctx, ctx.pid, `Satıldı: ${itemName(L.doc.item)}`, [{ t: 'akce', n: saleNet(L.doc.price, p.faction) }], { listing: id });
@@ -236,7 +236,7 @@ export const WORLD = {
     const L = await ctx.store.get('market', id);
     if (!L || L.doc.seller !== ctx.pid) fail('no-listing', 'İlan bulunamadı.');
     if (p.items.length >= BAG_LIMIT) fail('bag-full', 'Çanta dolu.');
-    addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}) });
+    addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}), ...(L.doc.item.sv ? { sv: L.doc.item.sv } : {}) });
     p.market.ids = p.market.ids.filter(x => x !== L.id);
     del(ctx, 'market', id, L.ver);
   },
@@ -250,7 +250,7 @@ export const WORLD = {
     if (p.items.length >= BAG_LIMIT) fail('bag-full', 'Çanta dolu.');
     useTx(p);
     pay(p, 'akce', L.doc.price, 'Yeterli akçe yok.');
-    const it = addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}) });
+    const it = addItem(p, L.doc.item.b, L.doc.item.g, { p: L.doc.item.p, ...(L.doc.item.r ? { r: 1 } : {}), ...(Number.isInteger(L.doc.item.x) ? { x: L.doc.item.x } : {}), ...(L.doc.item.sv ? { sv: L.doc.item.sv } : {}) });
     del(ctx, 'market', id, L.ver); // sürüm denetimi: aynı ilan iki kez satılamaz
     // Satış vergisi (%5; satıcının taraf bonusu varsa daha az) satıcının Irk Hazinesi'ne gider; kalan satıcının postasına düşer.
     // Irkı yazılmamış eski ilanın vergisi eskisi gibi yanar.

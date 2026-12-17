@@ -32,7 +32,7 @@ export let MAGE_AC_IGNORE = 0.8; // 19 Kas testi: 1 → Büyücü %64–96 (fazl
 export const setMageAcIgnore = v => { MAGE_AC_IGNORE = v; };
 const A55_SKILL_DAMAGE = Object.freeze({"hucum6":0.67,"hucum7":0.775,"hucum8":0.775,"hucum9":0.775,"hucum10":0.475,"hucum11":0.7,"hucum12":0.58,"hucum13":0.43,"hucum14":0.43,"yaran_um1":0.4,"yaran_um2":0.67,"yaran_um3":0.4,"hancer1":0.8,"hancer2":0.85,"hancer3":0.9,"hancer7":1.18,"hancer8":1.2,"hancer10":1.2,"hancer13":1.2,"agu_um3":1.15,"yay1":0.85,"yay5":0.85,"yay11":0.85,"yay13":0.85,"nisanci_um1":0.8,"ates8":1.15,"ates9":1.12,"ates13":1.12,"alaz_um1":1.12,"alaz_um2":1.08,"yildirim11":0.88,"yildirim13":0.92,"boran_um2":0.9});
 export const LS93 = { A: true, B: true, C: true, D: true }; // v93 deney anahtarları: YALNIZ ölçüm betikleri değiştirir (ürün varsayılanı hepsi açık)
-export const ENGINE_V = 93; // 93: B2 Ö1 "tek öldürücü olay" (yalnız soloPvp son karşılık, [A65-V43] kuralı korunur): öldürücü olaydan sonra aynı eylemin kalan vuruşları/etkileri o birime işlemez (A), son karşılık verenin bekleyen süren hasarı işlenmez ve sayılmaz (B), öldürücü vuruşta silah efekti/kritik yanık çalışmaz (C), patlatma da son karşılığı tetikler (D). LS93 yalnız ölçüm deneyleri içindir. 92: 92: B2-01 (K12) akıllı oto kopyası (fork) düello denge çarpanını (duelM) uygulamaz: denge tablosu yalnız gerçek hasarı ölçekler, oto kararını değiştirmez (yalnız soloPvp'de etkili; PvE'de duelM zaten 1). (K13) soloPvp oto değerlemesinde son karşılığa düşen rakibin aşırı hasarı da sayılır (ilk hamle dengesi). 91: kör tohum (hamle başına sunucu nonce'u; advance(choice, nz)) — nonce verilmezse davranış 90 ile aynıdır. 90: 90: Meydan eşleşme dengesi tablosu (meydan-denge.js; yalnız bire bir düello). 83–89 araştırma dallarında kullanıldı, üretimde yok. 82: A107 F1–F3. // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
+export const ENGINE_V = 94; // 94: V7 GK3-03 salt Hız hamlesi (Çabukluk/Yavaşlık) bire bir düello dışındaki kiplerde de yapay zekâ/oto seçiminden elenir (soloPvp değişmez). 93: 93: B2 Ö1 "tek öldürücü olay" (yalnız soloPvp son karşılık, [A65-V43] kuralı korunur): öldürücü olaydan sonra aynı eylemin kalan vuruşları/etkileri o birime işlemez (A), son karşılık verenin bekleyen süren hasarı işlenmez ve sayılmaz (B), öldürücü vuruşta silah efekti/kritik yanık çalışmaz (C), patlatma da son karşılığı tetikler (D). LS93 yalnız ölçüm deneyleri içindir. 92: 92: B2-01 (K12) akıllı oto kopyası (fork) düello denge çarpanını (duelM) uygulamaz: denge tablosu yalnız gerçek hasarı ölçekler, oto kararını değiştirmez (yalnız soloPvp'de etkili; PvE'de duelM zaten 1). (K13) soloPvp oto değerlemesinde son karşılığa düşen rakibin aşırı hasarı da sayılır (ilk hamle dengesi). 91: kör tohum (hamle başına sunucu nonce'u; advance(choice, nz)) — nonce verilmezse davranış 90 ile aynıdır. 90: 90: Meydan eşleşme dengesi tablosu (meydan-denge.js; yalnız bire bir düello). 83–89 araştırma dallarında kullanıldı, üretimde yok. 82: A107 F1–F3. // 31: A50 ortak solo PvP oto kararı (iki taraf aynı akıllı karar, zar tüketmez). 20–30 deneysel dallara ayrılmıştı, üretimde yok. 19: 19: Anıt/Sancak sıra eşitliğinde taraf dönüşümü (A32). 15: Anıt raunt kapanışı tamamlanan hamleden sonra. V14 deneysel dal değildir.
 // 13: // 13: düşük can değerlendirmesinde kesintisiz eşik.
 // 12: saf arındırma hedefi.
 // 11: Sancak üç bağımsız kontrol noktası; kesin hamle sınırı. v10 ve öncesinin tekrarları korunur.
@@ -41,6 +41,11 @@ export const ENGINE_V = 93; // 93: B2 Ö1 "tek öldürücü olay" (yalnız soloP
 // Hedefin zayıflığına denk gelirse ×WEAK_MULT. Kahramanların zayıflığı yok (weak: null): PvP'de hiç işlemez.
 // v7 (kullanıcı 19 Kas): hız faktörü askıda — bütün birimler sıra çubuğunu eşit doldurur (SPD_FLAT); hız statı, Çabukluk/Yavaşlık
 // sırayı etkilemez. Kimin önce başlayacağı yine kurulumdaki rastgele başlangıç çubuğuyla belirlenir. Geri açmak: SPEED_OFF = false.
+// v94 (V7 GK3-03): Hız askıdayken yalnız Çabukluk/Yavaşlık etkisi taşıyan yetenek bire bir düello dışındaki kiplerde de
+// yapay zekâ ve oto seçiminden elenir (eskiden yalnız soloPvp). Karma yeteneğin çalışan etkisi olduğundan kalır. Kışkırtma
+// grup savaşında işlevli olduğu için yalnız düelloda elenir (soloPvp kuralı aynı). Seçenek kalmazsa liste değişmez.
+const SPD_ONLY = new Set(['spdUp', 'spdDown']);
+const dropSpdOnly = ids => { const live = ids.filter(id => !SKILLS[id].fx.every(f => f.k === 'st' && SPD_ONLY.has(f.s))); return live.length ? live : ids; };
 export const SPEED_OFF = true, SPD_FLAT = 100; // 6: Büyücünün büyü vuruşu savunmayı yok sayar (KO; yalnız direnç keser) · 4: zehirli silah (2 tur zehir) · 5: silah efektleri (isabet hasarının %1'i, tek seferlik, türlü)
 export const POT_IDS = { '@hp': 'hp', '@mp': 'mp' }; // iksir seçimleri
 const DOTS = ['burn', 'poison', 'bleed']; // tur başında işleyen süren hasarlar
@@ -422,6 +427,7 @@ export class Battle {
       if (SPEED_OFF) { const inert = f => f.k === 'st' && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(f.s); const live = ids.filter(id => !SKILLS[id].fx.every(inert)); if (live.length) ids = live; }
       if ((this.calm?.[u.id] || 0) >= 2 || u.lastStand) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; }
     }
+    if (this.v >= 94 && SPEED_OFF && !this.soloPvp()) ids = dropSpdOnly(ids); // v94 GK3-03: salt Hız hamlesi öbür kiplerde de elenir
     const ratio = a => a.hp / a.maxHp;
     const byCd = (a, b) => SKILLS[b].cd - SKILLS[a].cd;
     const of = kind => ids.filter(id => kindOf(SKILLS[id]) === kind).sort(byCd);
@@ -755,6 +761,7 @@ export class Battle {
     const allies = this.allies(u), foes = this.foes(u), v2 = this.v >= 2;
     let ids = this.usable(u).filter(id => !v2 || this.aiOk(u, id, allies, foes));
     if (this.soloPvp() && SPEED_OFF) { const inert = f => f.k === 'st' && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(f.s); const live = ids.filter(id => !SKILLS[id].fx.every(inert)); if (live.length) ids = live; }
+    else if (this.v >= 94 && SPEED_OFF) ids = dropSpdOnly(ids); // v94 GK3-03
     if (this.v >= 3 && (this.calm?.[u.id] || 0) >= 2) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; }
     if (this.race && u.side === 'A' && allies.every(a => a.hp / a.maxHp >= RACE_HP)) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; } // v91 yarış disiplini
     if (!ids.length) return null;
