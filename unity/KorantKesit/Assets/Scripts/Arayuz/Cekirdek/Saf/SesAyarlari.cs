@@ -64,7 +64,7 @@ namespace Korant.Arayuz
         public static SesGrubu Kanal(string ad)
         {
             if(ad.StartsWith("ui.",StringComparison.Ordinal) || ad.StartsWith("anvil.",StringComparison.Ordinal)
-                || ad.StartsWith("rar.",StringComparison.Ordinal)) return SesGrubu.Arayuz;
+                || ad.StartsWith("rar.",StringComparison.Ordinal) || ad=="id.siege") return SesGrubu.Arayuz;
             return SesGrubu.Savas;
         }
     }

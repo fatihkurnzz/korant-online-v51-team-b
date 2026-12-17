@@ -67,7 +67,8 @@ namespace Korant.Savas
             float ek = 0f;
             if(Ses!=null && !atlandi)
             {
-                var ad=SavasSesi.Sec(ip,G(ip.Kaynak)?.Sablon,G(ip.Hedef)?.Sablon,atlandi);
+                var ad=ip.Tur==IpucuTuru.DalgaGirisi?SavasSesi.Dalga((DalgaOlayi)ip.Olay,_katalog,atlandi):
+                    SavasSesi.Sec(ip,G(ip.Kaynak)?.Sablon,G(ip.Hedef)?.Sablon,atlandi);
                 if(ad!=null) Ses(ad);
             }
             switch (ip.Tur)

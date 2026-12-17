@@ -553,7 +553,7 @@ static class Program
         var farkSay = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var farkOrnek = new Dictionary<string, string>();
         var sesler=new HashSet<string>();
-        int sesSayisi=0;
+        int sesSayisi=0,bossGirisi=0,normalGiris=0;
         long isaret = 0;
         double toplamSure = 0;
         int savas = 0, dogrulanamadi = 0;
@@ -579,6 +579,14 @@ static class Program
                     o.Katalog.Bul(ip.Kaynak,out var kaynak);
                     o.Katalog.Bul(ip.Hedef,out var hedef);
                     Dogru(SavasSesi.Sec(ip,kaynak,hedef,true)==null,"Atlanan işaret ses çıkardı");
+                    if(ip.Tur==IpucuTuru.DalgaGirisi)
+                    {
+                        var giris=(DalgaOlayi)ip.Olay;
+                        bool patron=giris.Kimlikler.Any(id=>o.Katalog.Bul(id,out var birim) && birim.Boss);
+                        Dogru(SavasSesi.Dalga(giris,o.Katalog,true)==null,"Atlanan dalga sesi");
+                        Dogru(SavasSesi.Dalga(giris,o.Katalog,false)==(patron?"bt.boss":giris.No>0?"bt.wave":null),"Dalga uyarısı");
+                        if(patron) bossGirisi++; else normalGiris++;
+                    }
                     var ad=SavasSesi.Sec(ip,kaynak,hedef,false);
                     if(ip.Tur==IpucuTuru.EtkiUygulandi && ip.Etki is HasarEtkisi darbe && darbe.Emilen>0)
                         Dogru(ad=="bt.absorb","Kalkan sesi");
@@ -705,6 +713,8 @@ static class Program
         var webSes=File.ReadAllText(Path.Combine(Kok,"oyun-son","js","sfx.js"));
         foreach(var kimlik in sesler.Concat(new[]{"bt.victory","bt.defeat","ui.equip","ui.sale","anvil.ok","anvil.fail"}))
             Dogru(webSes.Contains("'"+kimlik+"': 'sfx_") || webSes.Contains("'"+kimlik+"': 's0"),"Web ses anahtarı yok "+kimlik);
+        Dogru(bossGirisi>0 && normalGiris>0,"İki dalga türü de sınanmalı");
+        Console.WriteLine($"  T15 · {bossGirisi} boss, {normalGiris} normal dalga");
         Console.WriteLine($"  T15 · {sesSayisi} ses işareti, {sesler.Count} farklı anahtar");
         Console.WriteLine($"  {savas} savaş, {isaret} işaret, 1x toplam oynatma {toplamSure / 60:F1} dk (savaş başına ort. {toplamSure / Math.Max(1, savas):F0} sn)");
         if (dogrulanamadi > 0) Console.WriteLine($"  NOT: anlık görüntüsüz {dogrulanamadi} düelloda (son karşılık) ölü A sayısı denetlenemedi (akislar.mjs düellolarında denetlendi)");

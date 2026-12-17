@@ -3,6 +3,14 @@ namespace Korant.Savas
     // Yalnız oynatılan işaretler. Vuruş, merminin isabeti ve kalkan ayrı zamanlardadır.
     public static class SavasSesi
     {
+        public static string Dalga(DalgaOlayi dalga,BirimKatalogu katalog,bool atlandi)
+        {
+            if(atlandi) return null;
+            for(int i=0;i<dalga.Kimlikler.Count;i++)
+                if(katalog.Bul(dalga.Kimlikler[i],out var b) && b.Boss) return "bt.boss";
+            return dalga.No>0?"bt.wave":null;
+        }
+
         public static string Sec(in Ipucu ip, BirimSablonu kaynak, BirimSablonu hedef, bool atlandi)
         {
             if(atlandi) return null;

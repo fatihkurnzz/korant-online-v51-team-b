@@ -150,6 +150,7 @@ namespace Korant.Sahne
 
         void SehirBoyutu()
         {
+            if(hatirlatTus && hatirlatTus.activeSelf) HatirlatBoyutu();
             var s=new SehirHaritasi.Serit(guvenli.width,guvenli.height);
             for(int i=0;i<7;i++)
             {

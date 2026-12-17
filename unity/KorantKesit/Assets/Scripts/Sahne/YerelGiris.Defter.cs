@@ -623,12 +623,17 @@ namespace Korant.Sahne
                 return;
             }
             kayitDurumu=r.DurumJson;
-            string sonucKodu=tur=="anvil.upgrade" ? JsonUtility.FromJson<EsyaSonucu>(r.SonucJson)?.@out : null;
+            var orsSonucu=tur=="anvil.upgrade" ? JsonUtility.FromJson<EsyaSonucu>(r.SonucJson) : null;
+            string sonucKodu=orsSonucu?.@out;
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
             if(tur is "item.equip" or "item.unequip" or "ahir.equip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
             else if(tur is "item.sell" or "market.sell" or "market.buy" or "karaborsa.buy" or "npc.sell" or "fish.sell") ses.Oynat("ui.sale");
-            else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
+            else if(orsSonucu!=null) ses.Oynat(Korant.Arayuz.GorselSes.Ors(sonucKodu,orsSonucu.plus));
+            else if(tur=="feud.revenge") ses.Oynat(halk==1?"id.ocak":"id.sancak");
+            else if(tur is "clan.create" or "clan.join" or "realm.announce" or "clan.hunt" ||
+                (tur=="clan.accept" && JsonUtility.FromJson<BasvuruSonucu>(r.SonucJson)?.gone==false))
+                ses.Oynat("ui.horn");
             if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
             if(tur=="fish.cast") { At(r.SonucJson); return; }
             if(tur=="destan.solve") { await BulmacaBitti(r.SonucJson,an); return; }

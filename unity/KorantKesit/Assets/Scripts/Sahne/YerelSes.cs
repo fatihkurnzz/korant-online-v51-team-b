@@ -37,6 +37,7 @@ namespace Korant.Sahne
         bool durdu,kirli;
         float konusmaPayi;
         public readonly SesAyarlari Ayar=new SesAyarlari();
+        public readonly GorselSes Gorsel=new GorselSes();
         public ZiyaretSesi Ziyaret { get; private set; }
         public bool Acik=>!Ayar.Sessiz(SesGrubu.Genel);
         public static double An=>Time.realtimeSinceStartupAsDouble;
@@ -52,6 +53,7 @@ namespace Korant.Sahne
         void Awake()
         {
             Ayar.Oku(PlayerPrefs.GetInt);
+            Gorsel.Oku(PlayerPrefs.GetInt);
             Ziyaret=new ZiyaretSesi(Konus);
             muzik.kanal=Kaynak();
             ortam.kanal=Kaynak();
@@ -135,9 +137,10 @@ namespace Korant.Sahne
         bool Konus(string ad)
         {
             float ses=Ayar.Kazanc(SesGrubu.Seslendirme);
-            if(durdu || ses<=0 || !olaylar.TryGetValue(ad,out var o)) return false;
+            if(durdu || (ses<=0 && !Gorsel.Altyazi) || !olaylar.TryGetValue(ad,out var o)) return false;
             if(!o.klip) o.klip=Resources.Load<AudioClip>(o.yol);
-            if(!o.klip || o.klip.loadState==AudioDataLoadState.Failed) return false;
+            bool yazildi=Gorsel.Konus(o.metin,o.klip?o.klip.length:0,An);
+            if(ses<=0 || !o.klip || o.klip.loadState==AudioDataLoadState.Failed) return yazildi;
             konusma.Stop();
             konusma.clip=o.klip;
             konusmaPayi=.95f*o.kazanc;
@@ -148,7 +151,10 @@ namespace Korant.Sahne
 
         public void Oynat(string ad)
         {
-            if(durdu || ad==null || !olaylar.TryGetValue(ad,out var o) || o.bekle>Time.unscaledTime) return;
+            if(durdu || ad==null) return;
+            Gorsel.Bildir(ad,An);
+            ad=GorselSes.Klip(ad);
+            if(!olaylar.TryGetValue(ad,out var o) || o.bekle>Time.unscaledTime) return;
             var grup=SesAyarlari.Kanal(ad);
             float ses=Ayar.Kazanc(grup);
             if(ses<=0) return;
@@ -166,7 +172,7 @@ namespace Korant.Sahne
             if(!kanal) return;
             if(!o.klip) o.klip=Resources.Load<AudioClip>(o.yol);
             if(!o.klip) return;
-            o.bekle=Time.unscaledTime+(bitis?o.klip.length:.075f);
+            o.bekle=Time.unscaledTime+(bitis || ad=="id.siege" || ad=="ui.horn"?o.klip.length:.075f);
             kanal.clip=o.klip;
             kanal.volume=Mathf.Clamp01(katsayi*ses);
             kanal.Play();
@@ -183,17 +189,21 @@ namespace Korant.Sahne
         {
             SavasaGec();
             konusma.Stop();
+            Gorsel.Temizle();
         }
         void Durdur()
         {
-            Kes();
+            // Ses düzeyi sıfıra indiğinde devam eden yazı ve ziyaret süresi korunur.
+            foreach(var s in efektler) s.Stop();
+            sonuc.Stop();
+            konusma.Stop();
             muzik.Durdur();
             ortam.Durdur();
         }
         void OnApplicationPause(bool durakla)
         {
             durdu=durakla;
-            if(durdu) { Kaydet(); Durdur(); }
+            if(durdu) { Kaydet(); Durdur(); Ziyaret.Unut(); Gorsel.Temizle(); }
         }
         void OnDestroy()=>Kaydet();
     }

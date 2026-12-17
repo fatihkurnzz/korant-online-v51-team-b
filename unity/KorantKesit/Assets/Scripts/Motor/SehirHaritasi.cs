@@ -86,6 +86,9 @@ namespace Korant.Motor
                 Tus=Math.Max(.108f,44/boy);
             }
 
+            public (float x,float y,float w,float h) Hatirlatma =>
+                (Profil+.004f,1-Tus,1-Profil-Kaynak-.008f,Tus);
+
             public (float x,float y,float w,float h) Alan(int i) => i switch {
                 0 => (0,1-Ust,Profil,Ust),
                 1 => (1-Kaynak,1-Ust/2,Kaynak,Ust/2),

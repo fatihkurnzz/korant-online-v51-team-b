@@ -55,6 +55,7 @@ namespace Korant.Sahne
                 ses.SavasaGec();
                 ses.Ortam(null);
                 ses.Muzik(kayit.Kip=="destan"?"m13_hikaye_destan":kayit.Kip=="well"?"m06_zindan":kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
+                if(kayit.Kip=="siege" && kayit.Gecmis.Count==0) ses.Oynat("id.siege");
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;
                 yon.YerelSonuc=s=>sonuc=s;

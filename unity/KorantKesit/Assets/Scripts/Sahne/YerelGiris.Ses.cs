@@ -32,10 +32,12 @@ namespace Korant.Sahne
             sesIcerik=Alan(p,"Ses düzeyleri",0,0,1,1).gameObject;
             erisimIcerik=Alan(p,"Erişilebilirlik seçenekleri",0,0,1,1).gameObject;
             OkumaKur(p);
-            sesBaslik=Tus(p,"Ses",.051f,.82f,.197f,.16f,()=>AyarSekmesi(sesIcerik),()=>sesIcerik.activeSelf)
+            BildirimKur(p);
+            sesBaslik=Tus(p,"Ses",.051f,.82f,.144f,.16f,()=>AyarSekmesi(sesIcerik),()=>sesIcerik.activeSelf)
                 .GetComponentInChildren<Text>(true);
-            Tus(p,"Erişilebilirlik",.26f,.82f,.31f,.16f,()=>AyarSekmesi(erisimIcerik),()=>erisimIcerik.activeSelf);
-            Tus(p,"Okuma",.582f,.82f,.244f,.16f,()=>AyarSekmesi(okumaIcerik),()=>okumaIcerik.activeSelf);
+            Tus(p,"Erişilebilirlik",.207f,.82f,.231f,.16f,()=>AyarSekmesi(erisimIcerik),()=>erisimIcerik.activeSelf);
+            Tus(p,"Okuma",.45f,.82f,.147f,.16f,()=>AyarSekmesi(okumaIcerik),()=>okumaIcerik.activeSelf);
+            Tus(p,"Bildirim",.609f,.82f,.219f,.16f,()=>AyarSekmesi(bildirimIcerik),()=>bildirimIcerik.activeSelf);
             sesKapat=Tus(p,"×",.842f,.82f,.103f,.16f,SesKapat).GetComponent<Button>();
             Tus(p,"Tamam",.713f,.023f,.232f,.16f,SesKapat);
             ErisimKur();
@@ -131,6 +133,8 @@ namespace Korant.Sahne
             sesIcerik.SetActive(secilen==sesIcerik);
             erisimIcerik.SetActive(secilen==erisimIcerik);
             okumaIcerik.SetActive(secilen==okumaIcerik);
+            bildirimIcerik.SetActive(secilen==bildirimIcerik);
+            BildirimYaz();
             OkumaYaz();
             PanelYaz();
             ErisimYaz();

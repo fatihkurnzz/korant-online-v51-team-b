@@ -67,6 +67,7 @@ namespace Korant.Sahne
             okunurluk.Yaz(PlayerPrefs.SetInt);
             PlayerPrefs.Save();
             OkumaYaz();
+            altyaziMetni.GetComponent<OkumaGolgesi>().Uygula(okunurluk);
             foreach(var yazi in alan.GetComponentsInChildren<OkumaGolgesi>(true)) yazi.Uygula(okunurluk);
         }
     }

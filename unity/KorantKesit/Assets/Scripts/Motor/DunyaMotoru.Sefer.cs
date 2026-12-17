@@ -13,7 +13,7 @@ import { ANIT,bracketOf } from './anit.js';
 import { FACTIONS,factionBonus,withPct } from './content.js';
 import { blessAkcePct } from './nufus.js';
 
-import { BASKIN,baskinOfke } from './baskin.js';
+import { BASKIN,baskinOfke,raidWindow } from './baskin.js';
 import { KOZ_MILLI_UNITS,KOZ_WHOLE_UNITS } from './katki.js';
 
 import { avciPreviewV3,avciResultKind,avciRoute } from './avci.js';

@@ -236,13 +236,22 @@ Ayarlar → Okuma sekmesinde normal, büyük (%112) ve çok büyük (%125) metin
 
 `--okuma` on iki ayar birleşimini, `--canta` iki ekranda tüm eşya derecelerini sınar. `SavasArayuzTest` eksik tanım ve olumlu veya olumsuz etkide işaret seçimini denetler. Unity ve cihazda Türkçe metin sığdırma, küçük simgeler, dinamik yazılar, kontrast, çubuklarla çakışma ve kare süresi açık.
 
+### I26 · Ses altyazıları ve etkinlik hatırlatmaları
+
+Ayarlar → Bildirim bölümünde ses altyazıları başlangıçta kapalıdır. Açıldığında ses kapalıyken de Türkçe replikler ve oyun uyarıları görünür. Replik ve kısa uyarı süreleri ayrı tutulur. Büyük Örs sonucu, muska koruması ve seviye kaybı dahil işlem yanıtından okunur. Ayrı klibi olmayan örs olayları mevcut başarı veya başarısızlık sesini kullanır. Yeni dalga ve halk çalgıları için ayrı kayıt yoktur.
+
+Şehirde etkinlik hatırlatmaları başlangıçta açıktır. Öğreticiyi bitiren oyuncu Dünya Baskını, klan üyesiyse Hisar Kuşatması ve Meydan sezonu sonu için 60 ve 5 dakika kala üst şeritten ilgili ekrana geçebilir. Yerel takvim 30 saniyede bir okunur. Gecikmede kalan dakika gösterilir, son 50 ve 3 dakikaya girildiğinde ilgili uyarı artık çıkmaz. Altı saniyelik şerit her tarih ve eşikte cihaz başına bir kez gösterilir. Tercihler ve altı son tarih karakter kaydından ayrı tutulur. Android arka plan bildirimi gönderilmez.
+
+`MotorTest --bildirim` iki halkta takvimi ve kayıt bütünlüğünü, ArayuzTest replikleri ve kısa uyarıları, SavasTest atlanan dalgaları sınar. Sesle eşzamanlılık, ekran katmanları, dokunma ve duraklatmadan dönüş Unity ve Android üzerinde kontrol edilecek.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
-| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi | Diğer seçenekler, odak ve cihaz doğrulaması |
+| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi ve ses altyazıları | Diğer seçenekler, odak ve cihaz doğrulaması |
+| `hatirlatDenetle` → `mnBaskin`, `clanHisar`, `meydan` | Şehirden etkinlik ekranına dokunarak geçiş | Gerçek cihazda takvim ve güvenli alan |
 | `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |
 | `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |
 | `kesif`, `kesifSure`, `kesifCik`, `kesifDon`, `kesifAl` | Keşif → Süre ve öngörü → Dönüş veya teslim | Üyelik ve süre sınırı |
