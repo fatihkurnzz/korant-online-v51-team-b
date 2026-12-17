@@ -85,3 +85,9 @@ Her paketin kopyasında bir bayt değiştirilir. İlk parçanın negatif ve kaym
 - `dotnet run -c Release --project unity/tools/MotorTest -- --harita` 12 güvenli ekran ölçüsünde iki halk, öğretici durumları, üç konum, sürükleme ve çentik payını sınar. 500 × 300 ve üzerindeki deneme alanlarında levha ve düğmelerde 44 piksel alt sınırı aranır.
 - `--rehber` iki yeni karakterle kayıt değerlerini ve şehir menülerini sınar. Kervan denemesi yalnızca geçici yerel kayıttaki oyun içi Yakutu kullanır. Gerçek para ve sunucu bağlantısı yoktur.
 - `--resim` göz hattını denetler. Portreyi insan gözüyle kontrol et. Özellikle Kragmir rozetinin kenarı, uzun Türkçe adlar, Ansiklopedi yazısı, levha konumu, sürüklemeden sonra yanlış tıklama, Savaş odağı ve alttaki sohbet alanını Unity’de ve cihazda doğrula. Bu testler tek başına görsel kabul sağlamaz.
+
+## Yerel Unity sesleri
+
+`node unity/tools/varlik_cikar.mjs --unity-ses` yalnız sesleri doğrudan `Assets/_Korant/Ses/Resources/ses` altına çıkarır. `yerel_dogrula.sh` bu adımı Android derlemesinden önce çalıştırır. Web dosyaları ve ortak varlık listesi değişmez. Araç her sesi çözer, sessiz kayıtları, süreleri ve çıktı özetlerini kontrol eder. FFmpeg sürümü farklıysa bayt farklarını kaynağa karşı incele. Üretilen WAV ve MP3 dosyaları depoya eklenmez. Müzik lisansı, Türkçe replikler ve web olay eşlemesi pakete girer. Dört zemin sesi için henüz yürüyüş olayı yok.
+
+`dotnet run -c Release --project unity/tools/SavasTest` T15 kapsamında gerçek savaş çizelgesindeki ses seçimlerini ve atlamayı denetler. Fiziksel dinleme, müzik döngüleri, bellek, bekleme ve Android’de kesinti sonrası geri dönüş cihaz kontrolünde kalır. NPC repliklerinin olaylara bağlanması ve ses gruplarının ayrı ayarları açık.

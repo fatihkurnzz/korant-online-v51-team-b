@@ -27,6 +27,8 @@ namespace Korant.Savas
         ISavasArayuzu _arayuz = BosSavasArayuzu.Ornek;
         BirimGorunumu _aktif;
         float _hiz = 1f;
+        public Action<string> Ses;
+        public Action SesKes;
 
         public IpucuUygulayici(GorselDurum durum, BirimKatalogu katalog, BirimHavuzu havuz, Dizilim dizilim, SavasAyarlari ayar, Func<int, GorunumCozumu> cozum)
         {
@@ -63,6 +65,11 @@ namespace Korant.Savas
             if (ip.Tur == IpucuTuru.DalgaGirisi) OncekiDalgayiKaldir(((DalgaOlayi)ip.Olay).No);
             var degisim = _durum.Uygula(ip);
             float ek = 0f;
+            if(Ses!=null && !atlandi)
+            {
+                var ad=SavasSesi.Sec(ip,G(ip.Kaynak)?.Sablon,G(ip.Hedef)?.Sablon,atlandi);
+                if(ad!=null) Ses(ad);
+            }
             switch (ip.Tur)
             {
                 case IpucuTuru.DalgaGirisi: DalgaGirisi(ip, atlandi); break;
@@ -196,6 +203,7 @@ namespace Korant.Savas
 
         public void AtlamaBitti()
         {
+            SesKes?.Invoke();
             _efekt.HepsiniDurdur();
             SahnedenKalkanlariBirak();
             for (int i = 0; i < _sirali.Count; i++)

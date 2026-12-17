@@ -295,6 +295,10 @@ namespace Korant.Sahne
             if(kapandi || !dunya.Guncel(r)) return;
             if(!r.Tamam) { Doldur(); bildirim.text=r.Mesaj??"İşlem yapılamadı."; return; }
             kayitDurumu=r.DurumJson;
+            if(s.komut.Contains("\"item.equip\"") || s.komut.Contains("\"item.unequip\"")) ses.Oynat("ui.equip");
+            else if(s.komut.Contains("\"item.sell\"")) ses.Oynat("ui.sale");
+            else if(s.komut.Contains("\"anvil.upgrade\""))
+                ses.Oynat(JsonUtility.FromJson<EsyaSonucu>(r.SonucJson).@out=="ok" ? "anvil.ok" : "anvil.fail");
             if(s.komut.Contains("\"fish.cast\"")) { At(r.SonucJson); return; }
             if(s.komut.Contains("\"battle.start\""))
             {

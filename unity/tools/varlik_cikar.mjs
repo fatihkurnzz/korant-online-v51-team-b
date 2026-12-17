@@ -21,7 +21,8 @@ import { cpus } from 'node:os';
 const ARAC_DIZINI = dirname(fileURLToPath(import.meta.url));
 const KOK = join(ARAC_DIZINI, '..', '..');
 const OYUN = join(KOK, 'oyun-son');
-const CIKTI = join(KOK, 'unity', 'cikti');
+const UNITY_SES = process.argv.slice(2).includes('--unity-ses');
+const CIKTI = UNITY_SES ? join(KOK,'unity','KorantKesit','Assets','_Korant','Ses','Resources') : join(KOK, 'unity', 'cikti');
 const LISTE = join(ARAC_DIZINI, 'varlik_listesi.json');
 const DILIM_JSON = join(ARAC_DIZINI, 'dokuz_dilim.json');
 const DILIM_KAYNAK = join(OYUN, '_tasarim', 'p35-v16', 'KORANT_V16_DOKUZ_DILIM_OLCULERI.json');
@@ -31,16 +32,17 @@ const SES_HZ = 44100;
 
 // ---------- bayraklar ----------
 const argv = process.argv.slice(2);
-const bilinen = new Set(['--kuru', '--paket-sina', '--yardim', '-h']);
+if (UNITY_SES && argv.length !== 1) throw new Error('--unity-ses tek başına kullanılır');
+const bilinen = new Set(['--unity-ses', '--kuru', '--paket-sina', '--yardim', '-h']);
 for (const a of argv) if (!bilinen.has(a) && !a.startsWith('--yalniz=')) { console.error('Bilinmeyen bayrak: ' + a); process.exit(64); }
 if (argv.includes('--yardim') || argv.includes('-h')) {
-  console.log('Kullanım: node unity/tools/varlik_cikar.mjs [--yalniz=gorsel|ses|dilim] [--kuru] [--paket-sina]');
+  console.log('Kullanım: node unity/tools/varlik_cikar.mjs [--unity-ses] [--yalniz=gorsel|ses|dilim] [--kuru] [--paket-sina]');
   process.exit(0);
 }
 const PAKET_SINA = argv.includes('--paket-sina');
 const KURU = PAKET_SINA || argv.includes('--kuru');
 const yalnizArg = argv.find(a => a.startsWith('--yalniz='));
-const YALNIZ = yalnizArg ? yalnizArg.slice(9) : null;
+const YALNIZ = UNITY_SES ? 'ses' : yalnizArg ? yalnizArg.slice(9) : null;
 if (YALNIZ && !['gorsel', 'ses', 'dilim'].includes(YALNIZ)) { console.error('--yalniz= gorsel | ses | dilim olmalı'); process.exit(64); }
 const calis = k => !YALNIZ || YALNIZ === k;
 
@@ -695,6 +697,23 @@ if (calis('dilim')) {
   ({ kayitlar: dilimK, dilim } = await dilimleriIsle(v16));
 }
 
+if (UNITY_SES) {
+  for (const h of hatalar) console.error(h);
+  for (const u of uyarilar) console.warn(u);
+  if (hatalar.length || uyarilar.length) throw new Error('Ses çıkarımı eksik');
+  const { sesleriDogrula } = await import('./ses_dogrula.mjs');
+  const sfx = join(OYUN,'js','sfx.js');
+  await sesleriDogrula({
+    kok:CIKTI, ffmpeg:FFMPEG, calistir,
+    beklenen:eski.varliklar.filter(x=>bolumOf(x.tur)==='ses'),
+    esleme:disaAktarim(sfx,'V51_SFX_ESLEME'),
+    ezgi:disaAktarim(sfx,'V51_TEK_MUZIK'),
+    duzelt:disaAktarim(sfx,'V51_FG_DUZELT'),
+    replik:disaAktarim(join(OYUN,'js','ses-v51-harita.js'),'NPC_METIN'),
+    lisans:join(OYUN,'audio','v51','LICENSE-ACE-STEP-MIT.txt')
+  });
+  process.exit(0);
+}
 const yeni = [...gorsel, ...sesK, ...dilimK];
 const tutulan = (eski.varliklar || []).filter(k => !calis(bolumOf(k.tur)));
 const varliklar = [...tutulan, ...yeni].sort((a, b) => a.cikti < b.cikti ? -1 : a.cikti > b.cikti ? 1 : 0);

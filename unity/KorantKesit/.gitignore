@@ -22,3 +22,7 @@
 /Assets/_Korant/Karakter/
 /Assets/_Korant/Karakter.meta
 /Assets/Scenes/Yerel.unity*
+
+# node unity/tools/varlik_cikar.mjs --unity-ses
+/Assets/_Korant/Ses/
+/Assets/_Korant/Ses.meta

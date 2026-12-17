@@ -118,6 +118,8 @@ namespace Korant.Savas
         }
 
         /// <summary>Sunucudan/menüden gelen kurulumla başlat (otomatikBasla kapalıyken). null: StreamingAssets kurulumu.</summary>
+        public Action<string> Ses;
+        public Action SesKes;
         public Action<SavasSonucu> YerelSonuc;
         public Korant.Motor.YerelSavas Kayit { get; private set; }
         public Func<int,string,int,System.Threading.Tasks.Task<uint>> Kaydet { get; private set; }
@@ -248,6 +250,8 @@ namespace Korant.Savas
             _dizilim = new Dizilim(birimKoku, ayarlar.Dizilim);
             _uygulayici?.HepsiniBirak();
             _uygulayici = new IpucuUygulayici(_durum, _katalog, _havuz, _dizilim, ayarlar, _cozumAl);
+            _uygulayici.Ses=Ses;
+            _uygulayici.SesKes=SesKes;
             _uygulayici.KancalariAta(_efekt, _kamera, _arayuz);
             _oynatici = new CizelgeOynatici(_uygulayici, 512);
             HizAyarla(_hiz);

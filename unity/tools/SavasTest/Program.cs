@@ -550,6 +550,8 @@ static class Program
         Console.WriteLine("\n[4] çizelge değişmezleri + görsel durum (her adım sonunda motor anlık görüntüsüyle eşitleme)");
         var farkSay = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var farkOrnek = new Dictionary<string, string>();
+        var sesler=new HashSet<string>();
+        int sesSayisi=0;
         long isaret = 0;
         double toplamSure = 0;
         int savas = 0, dogrulanamadi = 0;
@@ -570,6 +572,16 @@ static class Program
                 var olaylar = sn.Olaylar[ai];
                 var c = Cizelge(o, olaylar, true, yer);
                 isaret += c.Count;
+                foreach(var ip in c)
+                {
+                    o.Katalog.Bul(ip.Kaynak,out var kaynak);
+                    o.Katalog.Bul(ip.Hedef,out var hedef);
+                    Dogru(SavasSesi.Sec(ip,kaynak,hedef,true)==null,"Atlanan işaret ses çıkardı");
+                    var ad=SavasSesi.Sec(ip,kaynak,hedef,false);
+                    if(ip.Tur==IpucuTuru.EtkiUygulandi && ip.Etki is HasarEtkisi darbe && darbe.Emilen>0)
+                        Dogru(ad=="bt.absorb","Kalkan sesi");
+                    if(ad!=null) { sesSayisi++; sesler.Add(ad); }
+                }
                 Dogru(c.Count > 0 && c[c.Count - 1].Tur == IpucuTuru.AdimSonu && ReferenceEquals(c[c.Count - 1].Olay, olaylar[olaylar.Count - 1]), yer + ": son işaret AdimSonu değil");
 
                 // her olay işaretlenir, ilk görünüş sırası motor sırası
@@ -686,6 +698,12 @@ static class Program
                 Dogru(aOlu == deaths, $"{sn.Ad}: görselde ölü A {aOlu}, özet deaths {deaths}");
             }
         }
+        Dogru(sesler.Contains("bt.absorb") && sesler.Contains("mob.death") && sesler.Contains("bt.crit"),"T15 kalkan, ölüm ve kritik kapsamı");
+        Dogru(SavasSesi.Sonuc("A")=="bt.victory" && SavasSesi.Sonuc("B")=="bt.defeat" && SavasSesi.Sonuc("D")==null,"T15 sonuç sesi");
+        var webSes=File.ReadAllText(Path.Combine(Kok,"oyun-son","js","sfx.js"));
+        foreach(var kimlik in sesler.Concat(new[]{"bt.victory","bt.defeat","ui.equip","ui.sale","anvil.ok","anvil.fail"}))
+            Dogru(webSes.Contains("'"+kimlik+"': 'sfx_") || webSes.Contains("'"+kimlik+"': 's0"),"Web ses anahtarı yok "+kimlik);
+        Console.WriteLine($"  T15 · {sesSayisi} ses işareti, {sesler.Count} farklı anahtar");
         Console.WriteLine($"  {savas} savaş, {isaret} işaret, 1x toplam oynatma {toplamSure / 60:F1} dk (savaş başına ort. {toplamSure / Math.Max(1, savas):F0} sn)");
         if (dogrulanamadi > 0) Console.WriteLine($"  NOT: anlık görüntüsüz {dogrulanamadi} düelloda (son karşılık) ölü A sayısı denetlenemedi (akislar.mjs düellolarında denetlendi)");
         Console.WriteLine("  adım sonu eşitleme farkları (olaysız motor değişimleri; ayrıntı SAVAS_CEKIRDEK.md):");

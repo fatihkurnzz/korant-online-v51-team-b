@@ -46,6 +46,10 @@ namespace Korant.Sahne
                 if (!yon || !hud) throw new InvalidOperationException("Savaş bileşenleri eksik.");
                 bool cik=false;
                 SavasSonucu sonuc=null;
+                ses.Kes();
+                ses.Muzik("m05_pve_farm");
+                yon.Ses=ses.Oynat;
+                yon.SesKes=ses.Kes;
                 yon.YerelSonuc=s=>sonuc=s;
                 hud.cikisIstendi.AddListener(()=>cik=true);
                 hud.sonucDugmesi.AddListener(_=>cik=true);
@@ -69,6 +73,7 @@ namespace Korant.Sahne
                         };
                         bilgi.Esyalar.AddRange(JsonUtility.FromJson<Ganimet>(metin).satirlar ?? Array.Empty<string>());
                         hud.SonucSaglayici=_=>bilgi;
+                        ses.Oynat(SavasSesi.Sonuc(sonuc.Kazanan));
                         hud.Bitti(sonuc);
                         bitti=true;
                     }
@@ -81,6 +86,8 @@ namespace Korant.Sahne
             {
                 if (!kapandi)
                 {
+                    ses.Kes();
+                    ses.Muzik(null);
                     SceneManager.SetActiveScene(ana);
                     var s=SceneManager.GetSceneByPath(Yol);
                     if (s.IsValid() && s.isLoaded)

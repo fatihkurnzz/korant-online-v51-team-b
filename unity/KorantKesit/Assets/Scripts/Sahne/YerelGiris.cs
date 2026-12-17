@@ -21,6 +21,7 @@ namespace Korant.Sahne
         static readonly string[] Halk = { "sancak", "ocak" }, Sinif = { "warrior", "rogue", "mage", "priest" };
         static readonly string[] Ad = { "Savaşçı", "Suikastçı", "Büyücü", "Şifacı" };
         static readonly Color Altin = new Color(1f, .86f, .57f);
+        YerelSes ses;
         YerelDunya dunya;
         long ekran;
         RectTransform alan;
@@ -190,6 +191,7 @@ namespace Korant.Sahne
 
         void Goster(bool yeni)
         {
+            ses.Muzik("intro");
             ortam = null;
             if (diyar != null) diyar.SetActive(false);
             adSurumu++;
@@ -197,6 +199,8 @@ namespace Korant.Sahne
             form.SetActive(yeni);
             yuvalar.SetActive(!yeni);
             durum.text = dunya.YedektenAcildi ? "Önceki sağlam kayıt kullanılıyor." : "";
+            isim.rectTransform.anchorMin=new Vector2(yeni ? .225f : .15f,.89f);
+            isim.rectTransform.anchorMax=new Vector2(yeni ? .61f : .85f,.99f);
             isim.text = yeni ? "Karakter oluştur" : "Karakter seç";
             if (yeni)
             {
@@ -229,7 +233,17 @@ namespace Korant.Sahne
 
         IEnumerator Start()
         {
+            ses=gameObject.AddComponent<YerelSes>();
             Kur();
+            Text etiket=null,ilkEtiket=null;
+            string SesYazisi()=>ses.Acik?"Ses açık":"Ses kapalı";
+            void SesDegistir()
+            {
+                ses.Degistir();
+                ilkEtiket.text=etiket.text=SesYazisi();
+            }
+            etiket=Tus(yuvalar.transform,SesYazisi(),.025f,.84f,.19f,.135f,SesDegistir).GetComponentInChildren<Text>(true);
+            ilkEtiket=Tus(form.transform,SesYazisi(),.62f,.863f,.155f,.135f,SesDegistir).GetComponentInChildren<Text>(true);
             DiyarKur();
             MuhurKur();
             js = new Dictionary<string,string>();

@@ -78,9 +78,12 @@ namespace Korant.Sahne
             yuvalar.SetActive(false);
             kisi.enabled=false;
             HaritaAc(orman || acik!=null ? null : p);
+            ses.Muzik(orman?"m03_acik_dunya_kesif":halk==1?"m02_kragmir_baskent":"m01_elentha_baskent");
             ortam=orman?koru[halk]:sehir[halk];
             Fon();
             diyar.SetActive(true);
+            isim.rectTransform.anchorMin=new Vector2(.15f,.89f);
+            isim.rectTransform.anchorMax=new Vector2(.85f,.99f);
             isim.text=orman?"Kemikli Koru":(halk==0?"Elentha":"Kragmir");
             durum.text=orman?"":p.name+"  ·  Sv. "+p.lvl;
             don.SetActive(!harita.activeSelf);

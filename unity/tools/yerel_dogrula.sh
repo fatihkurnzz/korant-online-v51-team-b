@@ -10,6 +10,7 @@ node unity/tools/varlik_cikar.mjs --paket-sina
 node unity/tools/varlik_cikar.mjs --kuru | awk '/^Görsel:|^Ses:|^Dokuz dilim:|^=== Özet/{goster=1} goster && !/\[kuru\]/{print}'
 node unity/tools/karakter_sahnesi.mjs
 node unity/tools/karakter_sahnesi.mjs --denetle
+node unity/tools/varlik_cikar.mjs --unity-ses
 dotnet run -c Release --project unity/tools/MotorTest -- --resim
 for p in MotorTest SavasTest EfektTest; do
   dotnet run -c Release --project "unity/tools/$p"
