@@ -1,0 +1,40 @@
+# V7 F04 Sv65 gün ölçümü (geliştirici tanısı, bağımsız kabul değil)
+# Komut: POLICY_CAP=70 DAYS=45 node --experimental-default-type=module test/pve/XP_POLICY_HIZLI.mjs <HEAD 37aa127e shared kopyası>; SEED_OFFSET=0
+# Sütunlar: uzmanlık halk kademe(0 Normal,1 Bronz,2 Gümüş,3 Platin) seviye aşama akçe savaş denetim ilk_Sv65_günü
+sur sancak 0 65 100 5111198 3179 3685 40
+sur sancak 1 65 100 4208429 3179 7370 37
+sur sancak 2 65 100 4825861 3178 11054 32
+sur sancak 3 65 100 5992706 3176 14736 28
+otaci ocak 0 65 100 4308043 3179 3685 40
+otaci ocak 1 65 100 4599054 3179 7370 38
+otaci ocak 2 65 100 7193764 3178 11054 32
+otaci ocak 3 65 100 5592769 3177 14737 28
+agu ocak 0 65 100 3438725 3179 3685 41
+agu ocak 1 65 100 3956537 3179 7370 36
+agu ocak 2 65 100 6840090 3178 11054 33
+agu ocak 3 65 100 5552708 3176 14736 27
+alaz sancak 0 65 100 4587456 3179 18421 38
+alaz sancak 1 65 100 4922061 3178 22105 35
+alaz sancak 2 65 100 6187633 3178 25789 32
+alaz sancak 3 65 100 5870549 3176 29471 27
+yaran ocak 0 65 100 4078560 3179 33156 38
+yaran ocak 1 65 100 4782607 3178 36840 35
+yaran ocak 2 65 100 5183914 3177 40523 30
+yaran ocak 3 65 100 5391582 3176 44205 27
+nisanci sancak 0 65 100 4438637 3178 47889 38
+nisanci sancak 1 65 100 5134079 3178 51573 35
+nisanci sancak 2 65 100 5533772 3177 55256 30
+nisanci sancak 3 65 100 6777105 3176 58938 27
+bozan sancak 0 65 100 4564280 3179 62623 41
+bozan sancak 1 65 100 4727244 3179 66308 37
+bozan sancak 2 65 100 6022183 3178 69992 32
+bozan sancak 3 65 100 6346715 3177 73675 30
+boran ocak 0 65 100 4448149 3178 77359 37
+boran ocak 1 65 100 4847893 3178 81043 34
+boran ocak 2 65 100 6231247 3177 84726 31
+boran ocak 3 65 100 6017186 3176 88408 26
+# Bronz baştan etkin (FUNDED_BRONZE=1, 500 Yakut fikstürü):
+sur sancak 1 65 100 5192086 3179 3685 36
+otaci ocak 1 65 100 6440279 3179 7370 37
+# Medyan (8 uzmanlık): Normal 39 (hedef 40±1), Bronz 35,5 (36±1; baştan etkin sur 36 otacı 37), Gümüş 32 (32±1), Platin 27 (28±1)
+# Uzmanlık yayılımı: Normal 37–41, Bronz 34–38, Gümüş 30–33, Platin 26–30. Bronz XP katsayısı 0,13 değiştirilmedi.

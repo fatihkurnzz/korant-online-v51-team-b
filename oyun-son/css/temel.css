@@ -831,15 +831,11 @@ h4.setH small.on { color:#2f7a3a !important; }
 .srv-rules li{margin:2px 0;font-size:.92em;color:#2b2112}
 .srv-sec .srv-row{color:#2b2112}
 .srv-tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:.72em;letter-spacing:.04em;vertical-align:middle;color:#d9c9a0;background:rgba(217,201,160,.12);border:1px solid rgba(217,201,160,.25);cursor:pointer}
-.srv-login{margin:0 0 6px;text-align:center}
 @media (max-width:640px),(max-height:420px){.srv-grid{grid-template-columns:1fr}.srv-emb{width:44px;height:44px}}
-.srv-login .srv-emb{width:20px;height:20px;vertical-align:middle;margin-right:4px}
 .pf-tags .srv-tag{margin-left:0}
-.srv-login .srv-tag{color:#5a4318;background:rgba(90,67,24,.1);border-color:rgba(90,67,24,.35)}
 .srv-rules{text-align:left}.srv-rules li{text-align:left}
 /* Menü uzun: dar yatay ekranda (844x390) pencere içinde kaydırılır */
 #modal .box.menu .in{max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-
 /* ==== v10-kusatma.css ==== */
 /* v10-kusatma */
 /* Klan penceresi → Hisar sekmesi (ui-hisar.js): Hisar Kuşatması, vergi dağılımı, havuz, ittifak, yardım */
