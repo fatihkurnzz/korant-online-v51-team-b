@@ -11,8 +11,11 @@ import {ANIT,bracketOf} from '../../../oyun-son/shared/anit.js';
 import assert from 'node:assert/strict';
 const out=[];
 for(const [race,cls] of [['sancak','warrior'],['ocak','mage']]) {
- for(const lvl of [19,20,30,40,50,60,65]) {
-  let now=1800000000000, n=lvl*10,store=new MemoryStore();
+ // Elentha'da ayakta kalan anıtla zafer için ana kaynak ve V7 farklı tohumlar kullanıyor.
+ const vakalar=[19,20,30,40,50,60,65].map(lvl=>[lvl,lvl*10]);
+ if(race==='sancak') vakalar.push([65,652]);
+ for(const [lvl,seed] of vakalar) {
+  let now=1800000000000, n=seed,store=new MemoryStore();
   function env(){
    let rand=rng(++n),z=rng((n^0x5bd1e995)>>>0);
    return {now,rand,nonce:()=>Math.floor(z()*4294967296),kor:true,localRunes:true,bots:true,guard:false,acct:'local'};

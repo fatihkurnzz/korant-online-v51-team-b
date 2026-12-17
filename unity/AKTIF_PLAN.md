@@ -124,7 +124,7 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 ### Anıt Savaşı
 
-`dotnet run -c Release --project unity/tools/MotorTest -- --anit` iki halkta 19. seviye kilidini ve beş kuşakta 12 savaşı sınar. Sentetik başlangıç kayıtlarından üretilen Node olayları, puanlar, anıt hasarı, ilk hamleden dönüş, son ödül ve kalıcı kayıt C# köprüsüyle karşılaştırılır. Tekrar ödül ve son günlük hak denemeleri de kapsanır.
+`dotnet run -c Release --project unity/tools/MotorTest -- --anit` iki halkta 19. seviye kilidini ve beş kuşakta 13 savaşı sınar. Sentetik başlangıç kayıtlarından üretilen Node olayları, puanlar, anıt hasarı, ilk hamleden dönüş, son ödül ve kalıcı kayıt C# köprüsüyle karşılaştırılır. Tekrar ödül ve son günlük hak denemeleri de kapsanır.
 
 Unity ve cihazda Şaman Yashka ve Zindanlar üzerinden iki etkinliği ayrı ayrı aç. Haftalık Taş Yemini yolunun korunduğunu denetle. Anıt Savaşı’nda sancak yönlerini, onaydan geri dönüşü, anıtı elle hedeflemeyi, can ve puan göstergelerini, dirilmeyi, müziği ve 1× hızı kontrol et. Uygulamayı kapatıp savaşa dön. Sonuçtan sonra kalan hak ve Şan kaydını doğrula.
 

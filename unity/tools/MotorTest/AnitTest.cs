@@ -33,8 +33,8 @@ static class AnitTest
             sayi+=v["adimlar"].AsArray().Count;
             if(v["q"]!=null) sonuclar.Add(((bool)v["q"]["win"],(bool)v["q"]["anit"]["monDown"]));
         }
-        Bekle(ornekler.Count==14 && sonuclar.Count==4,"İki halk, beş kuşak, yıkılan ve ayakta kalan anıt");
-        Console.WriteLine($"Anıt Savaşı · 2 halk, 12 savaş, {sayi} adım, kayıt dönüşü, ödül, seviye ve hak sınırı geçti.");
+        Bekle(ornekler.Count==15 && sonuclar.Count==4,"İki halk, beş kuşak, yıkılan ve ayakta kalan anıt");
+        Console.WriteLine($"Anıt Savaşı · 2 halk, 13 savaş, {sayi} adım, kayıt dönüşü, ödül, seviye ve hak sınırı geçti.");
     }
 
     static void Adim(AdimSonucu adim,JsonNode beklenen)
