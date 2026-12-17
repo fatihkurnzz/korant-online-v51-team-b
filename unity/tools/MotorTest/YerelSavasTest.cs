@@ -1,0 +1,62 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Korant.Motor;
+
+static class YerelSavasTest
+{
+    public static async Task Sina(Dictionary<string,string> mod)
+    {
+        string dizin=Path.Combine(Path.GetTempPath(),"korant-"+Guid.NewGuid().ToString("N"));
+        long t=1800000000000;
+        var d=await YerelDunya.Ac(dizin,mod);
+        long sayfa=d.YeniEkran();
+        async Task Gonder(string json)
+        {
+            var sonuc=await d.Gonder(sayfa,1,json,t+=6000,(uint)t);
+            if(!sonuc.Tamam) throw new Exception(sonuc.Kod+" "+sonuc.Mesaj);
+        }
+        try
+        {
+            var yeni=await d.Hesap(sayfa,"char.create","{\"name\":\"Elara\",\"race\":\"sancak\",\"cls\":\"warrior\",\"gender\":\"f\"}",t,1);
+            if(!yeni.Tamam) throw new Exception(yeni.Kod);
+            await Gonder("{\"type\":\"ping\"}");
+            await Gonder("{\"type\":\"tut.next\",\"s\":1}");
+            await Gonder("{\"type\":\"battle.start\",\"stage\":\"1-1\",\"tut\":1}");
+            var b=await d.SavasOku(sayfa,1);
+            var m=SavasMotoru.Olustur(mod,b.Kurulum);
+            var r=m.Baslat();
+            int i=0;
+            while(r.Bitti==null && i<80)
+            {
+                var c=m.OtoSecim();
+                uint n=await d.Hamle(sayfa,1,b.Id,i,c.BeceriId,c.HedefId,t+=6000,(uint)t);
+                if(i==0 && n!=await d.Hamle(sayfa,1,b.Id,i,c.BeceriId,c.HedefId,t+=100,77))
+                    throw new Exception("Aynı hamle ikinci zar üretti");
+                r=m.Ilerle(c.BeceriId,c.HedefId,n);
+                if(++i==1)
+                {
+                    await d.Kapat();
+                    d=await YerelDunya.Ac(dizin,mod);
+                    sayfa=d.YeniEkran();
+                    var devam=await d.SavasOku(sayfa,1);
+                    if(devam.Gecmis.Count!=1) throw new Exception("Tekrar kayıt sayısı");
+                    var k=devam.Gecmis[0];
+                    m=SavasMotoru.Olustur(mod,devam.Kurulum);
+                    m.Baslat();
+                    var tekrar=m.Ilerle(k.Beceri,k.Hedef,k.Nonce);
+                    if(tekrar.OlaylarJson!=r.OlaylarJson) throw new Exception("Olaylar farklı");
+                }
+            }
+            if(i==0 || r.Bitti!="A") throw new Exception("Öğretici tamamlanmadı");
+            string bitir="{\"type\":\"battle.finish\",\"id\":"+b.Id+",\"actions\":[]}";
+            await Gonder(bitir);
+            var red=await d.Gonder(sayfa,1,bitir,t+=5000,111);
+            if(red.Tamam || red.Kod!="no-battle") throw new Exception("Çifte ödül koruması");
+            await Gonder("{\"type\":\"tut.next\",\"s\":2}");
+            Console.WriteLine("Gerçek öğretici / yeniden açma / "+i+" hamle / tek ödül GEÇTİ");
+        }
+        finally { await d.Kapat(); Directory.Delete(dizin,true); }
+    }
+}

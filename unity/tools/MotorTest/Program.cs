@@ -29,6 +29,7 @@ static class Program
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var moduller = ModulleriYukle();
         YerelTest.Sina(moduller).GetAwaiter().GetResult();
+        YerelSavasTest.Sina(moduller).GetAwaiter().GetResult();
         if (Array.IndexOf(args, "--yerel") >= 0) return 0;
         var kurulum = File.ReadAllText(Path.Combine(Sa, "kesit", "kurulum.json"));
 

@@ -76,8 +76,8 @@ const sonuc = r => ({ olaylar: r.events, json: JSON.stringify(r.events), pending
 const K = Object.freeze({
   kur(json) { b = new Battle(JSON.parse(json)); },
   baslat() { return sonuc(b.advance()); },
-  ilerle(id, hedef) {
-    try { return sonuc(b.advance([id, hedef])); }
+  ilerle(id, hedef, nz) {
+    try { return sonuc(b.advance([id, hedef], nz)); }
     catch (e) { if (e instanceof BattleError) return { hata: e.code }; throw e; }
   },
   oto() { const c = b.autoChoice(); return c ? [c[0], c[1] ?? 0] : null; },
@@ -138,10 +138,12 @@ globalThis.KorantKopru = K;
         }
 
         /// <summary>advance([beceriId, hedefId]). İksir: "@hp"/"@mp", hedef 0. Geçersizse SavasHatasi (durum değişmez).</summary>
-        public AdimSonucu Ilerle(string beceriId, int hedefId)
+        public AdimSonucu Ilerle(string beceriId, int hedefId) => Ilerle(beceriId, hedefId, null);
+
+        public AdimSonucu Ilerle(string beceriId, int hedefId, uint? nonce)
         {
             if (!_basladi) throw new InvalidOperationException("Önce Baslat() çağrılmalı");
-            var r = Cagir("ilerle", beceriId == null ? JsValue.Null : new JsString(beceriId), JsNumber.Create(hedefId)).AsObject();
+            var r = Cagir("ilerle", beceriId == null ? JsValue.Null : new JsString(beceriId), JsNumber.Create(hedefId), nonce.HasValue ? JsNumber.Create((double)nonce.Value) : JsValue.Undefined).AsObject();
             var h = r.Get("hata");
             if (!h.IsUndefined()) throw new SavasHatasi(h.ToString());
             return Sonuc(r);

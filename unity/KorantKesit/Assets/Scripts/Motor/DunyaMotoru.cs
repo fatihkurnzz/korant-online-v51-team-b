@@ -71,6 +71,7 @@ import { charOp } from './account.js';
 import { MemoryStore } from './memstore.js';
 import { GameError } from './util.js';
 import { rng } from './rng.js';
+import { setupOf } from './modes.js';
 import * as CALC from './calc.js';
 let store = new MemoryStore();
 const ortam = o => { const r = rng(o.tohum >>> 0), z = rng((o.tohum ^ 0x5bd1e995) >>> 0); return { now: o.now, rand: r, nonce: () => Math.floor(z() * 4294967296), dev: o.dev, bots: o.bots, kor: o.kor, guard: o.guard, acct: o.acct }; };
@@ -86,6 +87,15 @@ const K = Object.freeze({
     try { const r = await charOp(store, anahtar, tur, JSON.parse(arg), ortam(env)); return zarf({ ok: true, result: r ?? null }); }
     catch (e) { return hata(e); }
   },
+  async savas(pid) {
+    const b = (await store.byId(pid))?.state?.battle;
+    if (!b) return null;
+    const kurulum = setupOf(b);
+    if (!b.kor || kurulum.runes || b.acts.length !== b.nz.length) throw new Error('Desteklenmeyen savaş kaydı');
+    return { id:b.id, kurulum:JSON.stringify(kurulum), adimlar:b.acts.map(([k,h],i)=>[k,h??0,b.nz[i]]) };
+  },
+  hamle(id,i,k,h) { return JSON.stringify({type:'battle.act',id,i,c:[k,h]}); },
+  nonce(json) { return JSON.parse(json).nz; },
   depo() { return JSON.stringify(store.dump()); },
   yukle(json) { const s = new MemoryStore(); s.load(JSON.parse(json)); store = s; },
   async oyuncu(id) { const r = await store.byId(id); return r ? JSON.stringify(r.state) : null; },
@@ -161,6 +171,25 @@ globalThis.KorantDunya = K;
         public string Hesapla(string ad, string argumanlarJson) => Cagir("hesapla", new JsString(ad ?? ""), new JsString(argumanlarJson ?? "[]")).AsString();
 
         // ---- iç ----
+        internal YerelSavas SavasOku(int oyuncu)
+        {
+            var v = Bekle("savas", null, JsNumber.Create(oyuncu));
+            if (v.IsNull()) return null;
+            var o = v.AsObject();
+            var liste = o.Get("adimlar").AsArray();
+            var gecmis = new KayitliHamle[checked((int)liste.Length)];
+            for (int i = 0; i < gecmis.Length; i++)
+            {
+                var a = liste.Get((uint)i).AsArray();
+                gecmis[i] = new KayitliHamle(a.Get(0).AsString(), checked((int)a.Get(1).AsNumber()), checked((uint)a.Get(2).AsNumber()));
+            }
+            return new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis);
+        }
+
+        internal string Hamle(int savas, int sira, string k, int h) =>
+            Cagir("hamle", JsNumber.Create(savas), JsNumber.Create(sira), new JsString(k), JsNumber.Create(h)).AsString();
+        internal uint Nonce(string json) => checked((uint)Cagir("nonce", new JsString(json)).AsNumber());
+
         JsValue Cagir(string ad, params JsValue[] arg) => _motor.Invoke(_k.Get(ad), _k, arg);
 
         // async köprü işlevini çağırır ve sözü (Promise) çözer: depo bellekte olduğundan iş kuyruğu boşalınca söz yerine gelmiş olur.

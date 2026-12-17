@@ -42,7 +42,18 @@ namespace Korant.Motor
         public Task<DunyaSonucu> Gonder(long id, int oyuncu, string json, long zaman, uint tohum)
             => Sirala(id, () => motor.Gonder(oyuncu, json, new DunyaOrtami { Simdi = zaman, Tohum = tohum }));
 
-        Task<DunyaSonucu> Sirala(long id, Func<DunyaSonucu> islem)
+        public Task<YerelSavas> SavasOku(long id, int oyuncu)
+            => Sirala(id, () => motor.SavasOku(oyuncu));
+
+        public Task<uint> Hamle(long id, int oyuncu, int savas, int no, string k, int hedef, long zaman, uint tohum)
+            => Sirala(id, () =>
+            {
+                var r = motor.Gonder(oyuncu, motor.Hamle(savas,no,k,hedef), new DunyaOrtami { Simdi=zaman, Tohum=tohum });
+                if (!r.Tamam) throw new InvalidOperationException(r.Kod);
+                return motor.Nonce(r.SonucJson);
+            });
+
+        Task<T> Sirala<T>(long id, Func<T> islem)
         {
             lock (kilit)
             {
