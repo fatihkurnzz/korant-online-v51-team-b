@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 node unity/tools/js_esitle.mjs --denetle
 node unity/tools/beceri_adlari.mjs --denetle
+node unity/tools/esya_adlari.mjs --denetle
 node unity/tools/karakter_kimlikleri.mjs --denetle
 node unity/tools/EfektTest/efekt_eslemesi.mjs --denetle
 node unity/tools/varlik_cikar.mjs --paket-sina

@@ -17,6 +17,10 @@ import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,BAG_LIMIT,freeSpinLeft } from './content.js';
 import { fogNow,slotStart,slotOf } from './realm.js';
+// Görünen adı değiştir. itemBase nesnesi kimlik, görünüş ve kural hesaplarıyla paylaşılır.
+function esyaAdi(id) {
+  return Object.hasOwn(turkceEsyaAdlari,id)?turkceEsyaAdlari[id]:itemBase(id)?.name;
+}
 function odulSatirlari(data) {
     const ad={dust:'Toz',charm:'Muska',ember:'Kor',akce:'Akçe',yakut:'Yakut',san:'Şan',
       ore:'Cevher',seal:'Mühür Taşı',energy:'Enerji',nisan:'Nişan',berat:'Yoldaş Beratı',
@@ -24,7 +28,7 @@ function odulSatirlari(data) {
     const satirlar=(data.loot||[]).map(x=>{
       if(x.t==='item'){
         if(x.dusted) return x.dusted+' Toz (çanta dolu)';
-        return (itemBase(x.b)?.name||'Eşya')+(x.nt?' (Satılamaz)':'');
+        return (esyaAdi(x.b)||'Eşya')+(x.nt?' (Satılamaz)':'');
       }
       const isim=x.t==='stone'?STONES[x.g]?.name:ad[x.t];
       return (isim||'Ödül')+' ×'+(x.n??1);
@@ -66,7 +70,7 @@ function panel(p,key,now,data) {
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0)=>rows.push({son,ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
   const al=(ad,price,action,desc='')=>row(ad+'  ·  '+price+' Akçe','Satın al',action,'',ad+'  ·  '+price+' Akçe'+desc);
-  const esya=it=>itemBase(it.b).name+' +'+it.p;
+  const esya=it=>esyaAdi(it.b)+' +'+it.p;
   const seviye=p.mine.lvl;
   switch(key) {
     case 'hud': break;
@@ -121,7 +125,7 @@ function panel(p,key,now,data) {
     case 'merchant': {
       // Halvor'un görevi sadece sınıf anahtarıyla alınan silahı sayar.
       for(const x of merchantStock(p).filter(x=>x.cls===clsOf(p))) {
-        const ad=itemBase(x.b).name;
+        const ad=esyaAdi(x.b);
         if(!npcLeft(p,x.id,x.max)) row(ad,'Tükendi');
         else if(p.akce<x.price) row(ad+' · '+x.price+' Akçe','Akçe yetersiz');
         else al(ad,x.price,{type:'npc.buy',id:x.id});
@@ -132,7 +136,7 @@ function panel(p,key,now,data) {
     case 'c_silah': {
       const shelf=merchantShelves(p,now);
       for(const x of [...shelf.weapons,...shelf.armors,...shelf.mats]){
-        const ad=x.b?itemBase(x.b).name:x.name;
+        const ad=x.b?esyaAdi(x.b):x.name;
         const n=npcLeft(p,x.id,x.max);
         if(n) al(ad,x.price,{type:'npc.buy',id:x.id}); else row(ad,'Tükendi');
       }

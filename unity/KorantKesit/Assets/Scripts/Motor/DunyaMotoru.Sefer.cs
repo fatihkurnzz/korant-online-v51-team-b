@@ -13,7 +13,7 @@ function olasiGanimet(x) {
   if(!x || typeof x.id!=='string') return null;
   if(x.tip==='essiz') {
     const b=itemBase(x.id);
-    return b?.unique ? {ad:b.name,ikon:'KorantEsya/'+x.id.replace(/:/g,'_'),derece:2} : null;
+    return b?.unique ? {ad:esyaAdi(x.id),ikon:'KorantEsya/'+x.id.replace(/:/g,'_'),derece:2} : null;
   }
   let ad;
   if(x.tip==='tas' && x.id==='stone'+x.derece) ad=STONES[x.derece]?.name;

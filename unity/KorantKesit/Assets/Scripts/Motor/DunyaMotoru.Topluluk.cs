@@ -137,14 +137,14 @@ function topluluk(p,key,now,row,link,data) {
     case 'ilan':case 'benim':
       if(k==='benim') link('Eşya seç','sat');
       for(const x of data.listings){
-        const ad=itemBase(x.item.b).name+' +'+x.item.p+' · '+x.price+' Akçe';
+        const ad=esyaAdi(x.item.b)+' +'+x.item.p+' · '+x.price+' Akçe';
         row(ad,x.mine?'Geri çek':'Satın al',{type:x.mine?'market.cancel':'market.buy',id:x.id},'',ad+(x.mine?' · İlanı geri çek?':''),x.exp);
       }
       if(!data.listings.length) row('Henüz ilan yok.');
       return k==='ilan'?'Pazar':'İlanlarım';
     case 'sat':
       for(const x of p.items) if(!Object.values(mainHero(p).eq).includes(x.id)&&!x.nt)
-        link(itemBase(x.b).name+' +'+x.p,'fiyat:'+x.id);
+        link(esyaAdi(x.b)+' +'+x.p,'fiyat:'+x.id);
       return 'Satışa çıkar';
     case 'balik': {
       const f=fishOf(p),r=RODS[f.rod+1];

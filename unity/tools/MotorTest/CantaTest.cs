@@ -15,19 +15,20 @@ static class CantaTest
     }
 
     // Gerçek katalogdan oku. Çanta ve örs aynı hatalı simgeyi döndürürse de yakala.
-    static string[] Tabanlar(string kok)
+    static Dictionary<string,string> Tabanlar(string kok)
     {
         var baslat=new ProcessStartInfo("node") {
             WorkingDirectory=kok, RedirectStandardOutput=true, UseShellExecute=false,
             ArgumentList={"--input-type=module","-e",
-                "import {allBases,starterBases} from './oyun-son/shared/items.js';"+
-                "console.log(JSON.stringify([...allBases(),...starterBases()]));"}
+                "import {allBases,starterBases,itemBase} from './oyun-son/shared/items.js';"+
+                "import './oyun-son/js/adlar-tr.js';"+
+                "console.log(JSON.stringify(Object.fromEntries([...allBases(),...starterBases()].map(id=>[id,itemBase(id).name]))));"}
         };
         using var kaynak=Process.Start(baslat);
         string veri=kaynak.StandardOutput.ReadToEnd();
         kaynak.WaitForExit();
         Kontrol(kaynak.ExitCode==0,"Eşya kataloğu okunamadı");
-        return System.Text.Json.JsonSerializer.Deserialize<string[]>(veri);
+        return System.Text.Json.JsonSerializer.Deserialize<Dictionary<string,string>>(veri);
     }
 
     public static async Task Sina(string kok,Dictionary<string,string> mod)
@@ -104,11 +105,15 @@ static class CantaTest
         var katalog=Tabanlar(kok);
         var anahtarlar=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int sayfalar=0;
-        foreach(var grup in katalog.Chunk(120))
+        foreach(var grup in katalog.Keys.Chunk(120))
         {
             Hazirla(grup.Length,grup);
             var canta=Menu();
             var orste=Menu("anvil");
+            var satista=Menu("sat");
+            var ganimet=System.Text.Json.JsonSerializer.Serialize(new { loot=grup.Select(b=>new {t="item",b}) });
+            var odul=JsonNode.Parse(motor.Menu(p.ToJsonString(),"savasOdulu",ortam.Simdi,ganimet))["satirlar"].AsArray();
+            Kontrol(satista.Count==grup.Length && odul.Count==grup.Length,"Pazar ve ganimet kapsamı");
             Kontrol(canta.Count==grup.Length && orste.Count==grup.Length,"Simge satır sayısı");
             for(int sayfa=0;sayfa<=Canta.SonSayfa(grup.Length);sayfa++)
             {
@@ -120,6 +125,11 @@ static class CantaTest
                     int id=(int)canta[i]["esyaId"];
                     int yuva=Canta.Secim(orste.Count,sayfa,id,j=>(int)orste[j]["esyaId"]);
                     var hedef=orste[baslangic+yuva];
+                    string ad=katalog[grup[i]]+" +0";
+                    Kontrol((string)satista[i]["ad"]==ad && (string)odul[i]==katalog[grup[i]] &&
+                        (string)canta[i]["ad"]==ad && (string)hedef["ad"]==ad &&
+                        ((string)hedef["uyari"]).StartsWith(ad+" ›",StringComparison.Ordinal),
+                        "Türkçe ad "+grup[i]+" / "+canta[i]["ad"]);
                     var komut=JsonNode.Parse((string)hedef["komut"]);
                     Kontrol((string)komut["type"]=="anvil.upgrade" && (int)komut["id"]==id,
                         "Güçlendirme hedefi "+grup[i]);
@@ -130,7 +140,16 @@ static class CantaTest
             }
         }
         Kontrol(anahtarlar.Count==702,"T54 tam simge kapsamı");
-        Console.WriteLine($"T19/T41/T54 · {sayfalar} sayfada {anahtarlar.Count} çanta ve örs simgesi, örnek ve seçim GEÇTİ");
+        var ilanlar=System.Text.Json.JsonSerializer.Serialize(new {
+            listings=new[]{"w:staff:0","s:asa","u:kurtcekici","u:bozkurtcekici"}.Select((b,i)=>
+                new {item=new {b,p=1},price=50,id=i+1,mine=false,exp=ortam.Simdi+120000})
+        });
+        var ilan=JsonNode.Parse(motor.Menu(p.ToJsonString(),"ilan",ortam.Simdi,ilanlar))["rows"].AsArray();
+        string[] korunan={"Meşe Asa","Kahraman Asası","Bozkurt Çekici","Yaban Kurt Çekici"};
+        Kontrol(ilan.Count==korunan.Length && ilan.Select((s,i)=>
+            (string)s["ad"]==korunan[i]+" +1 · 50 Akçe" && (string)s["uyari"]==(string)s["ad"] &&
+            (int)JsonNode.Parse((string)s["komut"])["id"]==i+1).All(x=>x),"Pazar ilanlarının kimliği ve fiyatı");
+        Console.WriteLine($"T19/T41/T54 · {sayfalar} sayfada {anahtarlar.Count} Türkçe ad, çanta ve örs simgesi, örnek, seçim, pazar ve ganimet GEÇTİ");
 
         foreach(var (adet,son) in new[]{(0,0),(1,0),(15,0),(16,1),(119,7),(120,7)})
         {

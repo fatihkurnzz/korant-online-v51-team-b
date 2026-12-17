@@ -149,7 +149,7 @@ function diyar(p,key,now,row,link,al,data) {
     }
     case 'karaborsa':
       for(const x of kbOffers(p,now)){
-        const ad=(x.name||itemBase(x.give.b).name)+' · '+x.price+' Yakut';
+        const ad=(x.name||esyaAdi(x.give.b))+' · '+x.price+' Yakut';
         if(p.kb?.per===kbPeriod(now)&&p.kb.got.includes(x.i)) row(ad,'Alındı');
         else row(ad,'Satın al',{type:'karaborsa.buy',i:x.i},'',ad,kbEnds(now));
       }
