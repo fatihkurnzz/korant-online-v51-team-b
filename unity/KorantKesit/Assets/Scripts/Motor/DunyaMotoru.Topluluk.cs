@@ -8,7 +8,8 @@ import { CLAN,ARENA,ARENA_SHOP,HALL,HISAR,leagueOf,weekKey } from './content.js'
 import { perks } from './state.js';
 import { GUARD,vsUsed } from './guard.js';
 import { hisarOpen,nextHisar,hisarWin } from './hisar.js';
-import { sameRace,ARENA_PTS } from './pvp.js';
+import { sameRace,ARENA_PTS,RACE_DAY,raceGive,raceWinner } from './pvp.js';
+import { partyUnits } from './hero.js';
 import { RODS,FISH,fishOf,fishLeft,fishPrice } from './balik.js';
 function ucretsizMeydan(p) {
   return p.arena.opp.length ? p.arena.oppAt+ARENA.refreshMs : 0;
@@ -60,6 +61,39 @@ function kanDavasi(p,now,row,data,id) {
   }
   return 'Kan Davası';
 }
+function savunmaKahramani(p,row,link) {
+  row('Savunma gücü '+partyPower(p,'def')+' · Eşya Sv. '+itemLevel(p,'def'));
+  for(const u of partyUnits(p,'def')){
+    const sinif=u.cls==='priest'?PRIEST_NAME[p.faction]:CLASSES[u.cls].name;
+    row(p.name+' · '+sinif+' · Sv. '+u.lvl);
+    row('Can '+u.maxHp+' · Saldırı '+u.atk+' · Büyü '+u.mag);
+    row('Savunma '+u.def+' · Hız '+u.spd);
+  }
+  row('Savunmada kahramanın otomatik savaşır.');
+  link('Ekipmanı düzenle','canta');
+  link('Savunma raporlarım','savunmalar');
+  return 'Meydan savunması';
+}
+
+function halkYarisi(r,row) {
+  const puan=t=>FACTIONS.sancak.name+' '+t.sancak+' · '+FACTIONS.ocak.name+' '+t.ocak;
+  const onde=raceWinner(r.t);
+  row('Bugün · '+puan(r.t),'Ödüller',null,'yarisOdul');
+  row(onde?FACTIONS[onde].name+' önde':r.t.ocak?'Puanlar eşit':'Henüz puan yok');
+  row(r.n?'Bugün '+r.n+' savaş · Ödül yarın postada':'Katılmak için bugün Meydan’da savaş.');
+  row('Dün · '+puan(r.y));
+  row(r.yw?FACTIONS[r.yw].name+' kazandı':r.y.ocak?'Dün berabere bitti':'Dün puan yazılmadı');
+}
+
+function yarisOdulleri(row,link) {
+  row('Katılım için günde en az bir Meydan savaşı');
+  row('Zafer +'+ARENA_PTS.win+' · Başarılı savunma +'+ARENA_PTS.def+' halk puanı');
+  for(const [ad,m] of [['Zafer',RACE_DAY.top],['Beraberlik',RACE_DAY.tie],['Yenilgi',RACE_DAY.low]])
+    row(ad+' · '+odulSatirlari({loot:raceGive(m)}).join(' · '));
+  link('Ertesi gün ödülünü postadan al','posta');
+  return 'Günlük halk yarışı';
+}
+
 function meydan(p,now,row,data) {
   const a=p.arena;
   const hak=meydanHakki(p,now);
@@ -81,11 +115,14 @@ function meydan(p,now,row,data) {
   row('Canlı Meydan · Süreli düello','Aç',null,'canli');
   row('Kan Davası · Seni yenenler','Aç',null,'kanDavasi');
   row('Savunmana yapılan saldırılar','Raporlar',null,'savunmalar');
+  row('Savunma kahramanın','İncele',null,'savunmaBilgi');
   row('Sezon sonuçları ve ödüller','Sezon',null,'sezon');
   row('Meydan Marketi · '+p.san+' Şan','Aç',null,'meydanMarket');
   const kilit=p.lvl<UNLOCK.hall;
   row('Şan Dükkânı · Kalıcı bonuslar',kilit?'Sv. '+UNLOCK.hall:'Aç',null,kilit?'':'sanDukkan');
   row('Puan, Şan ve günlük sınırlar','Kurallar',null,'meydanKural');
+  // Rövanş hazırlığı yarış verisi döndürmez. İkinci bir arena.list ile rakip seçimini değiştirme.
+  if(data.race) halkYarisi(data.race,row);
   return 'Meydan';
 }
 
@@ -257,6 +294,8 @@ function topluluk(p,key,now,row,link,data) {
     }
     case 'hisar': return hisarTablosu(data,now,row);
     case 'arena': return meydan(p,now,row,data);
+    case 'savunmaBilgi': return savunmaKahramani(p,row,link);
+    case 'yarisOdul': return yarisOdulleri(row,link);
     case 'kanDavasi': return kanDavasi(p,now,row,data,a);
     case 'raporlar': case 'savunmalar': return raporListesi(k==='savunmalar',data,row);
     case 'rapor': case 'raporTur': case 'raporBirim': return raporDetayi(key,data,now,row,link);

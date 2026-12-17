@@ -59,7 +59,16 @@ static class RaporTest
         for(int i=1;i<=2;i++){
             Bekle(Hedef(Bul(Menu(i,"posta"),"raporlar"))=="raporlar" && Var(Menu(i,"savunmalar"),"Henüz"),"Boş liste ve posta");
             Bekle(Hedef(Bul(Menu(i,"kariyer"),"raporlar"))=="raporlar" && Hedef(Bul(Menu(i,"kariyer"),"sezon"))=="sezon","Kariyer yolları");
-            Bekle(Hedef(Bul(Menu(i,"arena"),"savunmalar"))=="savunmalar","Savunma yolu");
+            var meydan=Menu(i,"arena");
+            Bekle(Hedef(Bul(meydan,"savunmalar"))=="savunmalar" && Var(meydan,"Henüz puan yok") &&
+                Var(meydan,"Dün puan yazılmadı"),"İlk savunma ve günlük yarış");
+            var savunma=Menu(i,Hedef(Bul(meydan,"savunmaBilgi")));
+            Bekle(Var(savunma,"Savunma gücü "+meydan["hud"]["guc"]) && Var(savunma,i==1?"Elara":"Işıkhan") &&
+                Var(savunma,"Can ") && Var(savunma,"Hız ") && !Var(savunma,"undefined") &&
+                Hedef(Bul(savunma,"canta"))=="canta" && Hedef(Bul(savunma,"savunmalar"))=="savunmalar","Savunma özellikleri");
+            var oduller=Menu(i,Hedef(Bul(meydan,"yarisOdul")));
+            Bekle(Var(oduller,"Zafer · Yakut ×15 · Şan ×60") && Var(oduller,"Beraberlik · Yakut ×10 · Şan ×40") &&
+                Var(oduller,"Yenilgi · Yakut ×5 · Şan ×20") && Hedef(Bul(oduller,"posta"))=="posta","Katılım ödülleri");
         }
         bool Oyna(int id,string komut)
         {
@@ -111,6 +120,8 @@ static class RaporTest
         var hedef=Hedef(Bul(Menu(2,kayip),"kanDavasi:"));
         Bekle(hedef=="kanDavasi:1" && Var(Menu(2,"kanDavasi:3"),"listesinde yok"),"Doğru saldıran");
         var davet=Komut(Satirlar(Menu(2,hedef))[1]);
+        var ilkSaldiri=motor.DepoJson();
+        var ilkAn=saat.Simdi;
         var hazir=Yap(2,davet);
         var rakip=JsonNode.Parse(motor.Menu(hazir.DurumJson,"arena",saat.Simdi,hazir.SonucJson));
         Bekle((int?)Oyuncu(2)["daily"]["arena"]==null || (int)Oyuncu(2)["daily"]["arena"]==0,"Başlamadan hak düşmedi");
@@ -138,6 +149,8 @@ static class RaporTest
         for(int i=1;i<=2;i++)
         {
             var giris=Menu(i,"arena");
+            Bekle(Var(giris,"Bugün · Elentha 6 · Kragmir 0") && Var(giris,"Elentha önde") &&
+                Var(giris,"Bugün 1 savaş") && !Var(Menu(i,"posta"),"Meydan günü"),"Saldırı ve savunma halk puanı");
             var sezon=Menu(i,Hedef(Bul(giris,"sezon")));
             Bekle((long)sezon["yenile"]==Kapanis && Var(sezon,i==1?"Ödül hakkı var":"1 maç kaldı"),"Kapanış öncesi");
             Bekle(Var(sezon,i==1?"başlangıç · 1080":"başlangıç · 1140") && Var(sezon,"00:00 TSİ"),"Puan tahmini ve saat");
@@ -172,10 +185,55 @@ static class RaporTest
         Bekle(!tekrar.Tamam && tekrar.Kod=="no-mail" && !Var(Menu(1,"posta"),"Sezon 14 bitti") &&
             (int)Oyuncu(1)["yakut"]==(int)sonra["yakut"] && Oyuncu(1)["arena"]["hist"].AsArray().Count==1,"Tek teslim");
         Console.WriteLine("Sezon · 9/10 maç, ilk sıra, tek posta, 650 Yakut, 3 × 28 parça, 2 taş ve unvan geçti");
+        for(int i=1;i<=2;i++)
+        {
+            var gun=Menu(i,"arena");
+            Bekle(Var(gun,"Dün · Elentha 6 · Kragmir 0") && Var(gun,"Elentha kazandı") &&
+                Var(gun,"Bugün · Elentha 0 · Kragmir 0") && Var(gun,"Katılmak için"),"Dünkü yarış ve bugün");
+            var posta=Menu(i,"posta");
+            var hak=Komut(Satirlar(posta).Single(x=>Ad(x).StartsWith("Meydan günü")));
+            var bakiye=Oyuncu(i);
+            Yap(i,hak);
+            Yukle();
+            Ping(i);
+            var ret=motor.Gonder(i,hak,saat);
+            var guncel=Oyuncu(i);
+            Bekle(!ret.Tamam && ret.Kod=="no-mail" && !Var(Menu(i,"posta"),"Meydan günü") &&
+                (int)guncel["yakut"]==(int)bakiye["yakut"]+(i==1?15:5) &&
+                (int)guncel["san"]==(int)bakiye["san"]+(i==1?60:20),"Tek yarış postası "+i);
+        }
+        Console.WriteLine("Halk yarışı · Elentha 6, Kragmir 0, iki ayrı katılım postası, gece devri ve tek teslim geçti");
         saat.Simdi=long.Parse(kendi.Split(':')[1])+7*86400000L;
         Bekle(Var(Menu(1,"raporlar"),"Zafer") && Var(Menu(1,kendi),"Zafer"),"Yedi gün sınırı");
         saat.Simdi++;
         Bekle(Var(Menu(1,"raporlar"),"Henüz") && Var(Menu(1,kendi),"kayıt değişti"),"Süresi geçen rapor");
         Console.WriteLine("Rapor · 7 gün ve 1 ms sonrası geçti");
+
+        // İlk saldırıdan sonraki geçici kopyada güç dengesini tersine çevir.
+        // Puan ve postalar yine savaş sonuçları ve gün devriyle üretilir.
+        var denge=JsonNode.Parse(ilkSaldiri);
+        denge["players"][0]["state"]["lvl"]=12;
+        denge["players"][1]["state"]["lvl"]=55;
+        motor.DepoYukle(denge.ToJsonString());
+        saat.Simdi=ilkAn+1000;
+        Menu(1,"arena");
+        Menu(2,"arena");
+        var secilen=Yap(2,davet);
+        var mac=JsonNode.Parse(motor.Menu(secilen.DurumJson,"arena",saat.Simdi,secilen.SonucJson));
+        Bekle(Oyna(2,Komut(mac["rows"][1])),"Kragmir rövanşı");
+        var esit=Menu(2,"arena");
+        Bekle(Var(esit,"Bugün · Elentha 3 · Kragmir 3") && Var(esit,"Puanlar eşit"),"Eşit puan");
+        saat.Simdi=Kapanis;
+        for(int i=1;i<=2;i++)
+        {
+            Ping(i);
+            Bekle(Var(Menu(i,"arena"),"Dün berabere bitti"),"Dünkü beraberlik");
+            var hak=Komut(Satirlar(Menu(i,"posta")).Single(x=>Ad(x).StartsWith("Meydan günü berabere")));
+            var bas=Oyuncu(i);
+            Yap(i,hak);
+            var bit=Oyuncu(i);
+            Bekle((int)bit["yakut"]==(int)bas["yakut"]+10 && (int)bit["san"]==(int)bas["san"]+40,"Berabere ödemesi");
+        }
+        Console.WriteLine("Halk yarışı · 3–3, iki halkta 10 Yakut ve 40 Şan geçti");
     }
 }

@@ -136,6 +136,7 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 | `feudGo`, ardından `arenaVs` | Meydan → Kan Davası → Rövanş → İlk rakip → Onay | Savunma raporundan seçim, vazgeçme ve geri dönüş |
 | `mzBuy` ve `hallUp` | Meydan → Meydan Marketi veya Şan Dükkânı | Gün değişiminde eski onayı iptal et, Şan ve ürün adlarını cihazda kontrol et |
 | `reports`, `repOpen`, `repSub`, `repList` | Posta → Savaşlarım veya Savunmalarım, Meydan → Savunmalarım, Kariyer → Zafer | Uzun tur kayıtları, geri dönüş ve saldıranı Kan Davası'nda bulma |
+| `meydan` savunma sekmesi, `arenaEvents` | Meydan → Savunma kahramanın, bugünkü ve dünkü halk puanları → Ödüller | Ekipman değişimi sonrası savunma değerleri ve gece geçişi |
 | `season`, `seasonTitle` | Meydan → Sezon veya Kariyer → Meydan puanı | Haftalık sayaç, kapanış postası, unvan ve önceki sıralama |
 | `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Seferi | Altı iz düğmesi, ayrıntıdan dönüş ve kısmi sonuç kartı cihazda sınanacak |
 
@@ -152,6 +153,8 @@ Unity ve cihazda üç aşamanın her birinde iki izi değiştir. Seçilmiş izle
 `dotnet run -c Release --project unity/tools/MotorTest -- --rapor` aynı yerel dünyadaki iki karakterin saldırı ve rövanşını oynatır. Savaşlar ve savunmalar için özet, iki tarafın birim dökümü ve tur kaydı açılır. Rapor kimliği ve zamanı birlikte denetlenir. Bir başkasının raporuna erişim, eski kayıt yuvası, yedi günlük liste sınırı ve başarılı savunma puanının Meydan açılınca bir kez verilmesi sınanır.
 
 Kapanış deneyi için iki karakterin puanları ile 9 ve 10 maçlık geçmişi geçici kayıtta hazırlanır. Ortak motor sıralamayı, yumuşak puan sıfırlamasını, ödül postasını ve unvanı belirler. İkinci teslim reddedilmelidir. Cihazda sezon açıkken pazartesi sınırından geçişi, uzun raporun son sayfasından geri dönmeyi ve arka plandan dönünce hakların güncellenmesini ayrıca sına.
+
+Savunma ekranı Meydan'a kayıt olan savunma düzeninin gücünü ve özelliklerini gösterir. Günlük yarış bilgisi aynı rakip sorgusundan gelir. Rövanş hazırlığında ikinci bir rakip sorgusu yapılmaz. `--rapor` sınaması ek oyuncu botlarını kapatır. İlk senaryoda iki savaştan Elentha 6, Kragmir 0 puan alır. İkinci senaryo için ilk saldırı sonrasında karakter seviyeleri geçici kopyada ters çevrilir. Rövanşı Kragmir kazanır ve gün 3–3 biter. Her iki senaryoda gerçek kuralların gönderdiği katılım postalarını ve oyuncu bakiyelerini denetle.
 
 ### Kan Davası ve Şan
 
