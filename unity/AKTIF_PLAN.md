@@ -158,6 +158,12 @@ Oyuncu ilanları son liste yanıtı üzerinde Türkçe ad, tür, nadirlik ve sı
 
 Eski +3 takı bugünkü +2 tavanını aşınca ortak kural sonlu ilan fiyatı üretmeyebilir. Bu durumda Bilgi satırı nedeni açıklar. Eşyanın artısı ve nitelik tohumu değişmez. Son kural tesliminde fiyat aralığını yeniden denetle. Cihazda fiyat girişi, geri dönüş ve süre dolumunda onay deneyi açık.
 
+### I22 · İskele
+
+Atış bekleme süresi, şamandıra penceresi, çubuk hızı, yeşil alan genişliği ve günlük hak ortak kurallardan gelir. Defter keşfedilen türleri, yakalama sayılarını ve en ağır balıkları kovadan ayrı izler. Satış öncesinde tek türün veya bütün kovanın bedeli gösterilir. Ek ödül doğrudan çekiş sonucundan okunur.
+
+`dotnet run --project unity/tools/MotorTest -c Release -- --iskele` iki halkta erken ve geç dokunmayı, atış sırasında yeniden yüklemeyi, gece sınırını, ödülün tek kez teslimini, satışları ve yükseltmeleri sınar. Kontrollü başlangıç bakiyesi ve üyelik sonu yalnız geçici test kaydındadır. Motor testi, uygulama yeniden başlatıldığında açık çubuğun geri geldiğini kanıtlamaz. Telefonda dokunma, arka plana geçiş, uygulamayı kapatma ve ses geçişi açık.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.

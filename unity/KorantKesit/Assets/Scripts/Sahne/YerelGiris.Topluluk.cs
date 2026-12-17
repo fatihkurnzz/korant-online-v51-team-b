@@ -52,10 +52,7 @@ namespace Korant.Sahne
         string kartHedefi;
         Text oltaBilgi;
         RectTransform alanYesil, imlec;
-        Atis atis;
-        double vurus, baslama;
-        float hedefSol;
-        bool cekildi;
+        OltaZamani atis;
 
         void Ekler(Transform p)
         {
@@ -170,10 +167,9 @@ namespace Korant.Sahne
         }
         void At(string json)
         {
-            atis=JsonUtility.FromJson<Atis>(json);
-            vurus=Time.realtimeSinceStartupAsDouble+atis.wait/1000d;
-            hedefSol=UnityEngine.Random.Range(.12f,.88f-atis.zone);
-            cekildi=false;
+            var sonuc=JsonUtility.FromJson<Atis>(json);
+            atis=new OltaZamani(Time.realtimeSinceStartupAsDouble,sonuc.wait,icerik.vurusMs,sonuc.speed,
+                UnityEngine.Random.Range(.12f,.88f-sonuc.zone),sonuc.zone);
             GizleSatir();
             ust.SetActive(false);
             olta.SetActive(true);
@@ -181,45 +177,41 @@ namespace Korant.Sahne
             imlec.gameObject.SetActive(false);
             oltaBilgi.text="Şamandırayı izle…";
         }
-        float Konum(double an) => Mathf.PingPong((float)(an-baslama)*atis.speed,1f);
         void OltaGuncelle()
         {
             if(atis==null || mesgul || kapandi) return;
             double an=Time.realtimeSinceStartupAsDouble;
-            if(cekildi)
+            switch(atis.Durum(an))
             {
-                if(an-baslama>6) { Calistir(()=>Topla(false)); return; }
-                float x=Konum(an);
-                imlec.anchorMin=new Vector2(x-.007f,0);
-                imlec.anchorMax=new Vector2(x+.007f,1);
+                case OltaZamani.Asama.Kacti: Calistir(()=>Topla(false)); break;
+                case OltaZamani.Asama.Cek: oltaBilgi.text="Balık vurdu! Çek!"; break;
+                case OltaZamani.Asama.Tut:
+                    float x=atis.Konum(an);
+                    imlec.anchorMin=new Vector2(x-.007f,0);
+                    imlec.anchorMax=new Vector2(x+.007f,1);
+                    break;
             }
-            else if(an>vurus+1.4) Calistir(()=>Topla(false));
-            else if(an>=vurus) oltaBilgi.text="Balık vurdu! Çek!";
         }
         async Task Cek()
         {
-            double an=Time.realtimeSinceStartupAsDouble;
-            if(cekildi)
-            {
-                float x=Konum(an);
-                await Topla(an-baslama<=6 && x>=hedefSol && x<=hedefSol+atis.zone);
-            }
-            else if(an<vurus || an>vurus+1.4) await Topla(false);
-            else
-            {
-                baslama=an; cekildi=true;
-                oltaBilgi.text="Yeşil alanda tut!";
-                alanYesil.anchorMin=new Vector2(hedefSol,0);
-                alanYesil.anchorMax=new Vector2(hedefSol+atis.zone,1);
-                alanYesil.gameObject.SetActive(true);
-                imlec.gameObject.SetActive(true);
-            }
+            if(atis==null) return;
+            bool? sonuc=atis.Dokun(Time.realtimeSinceStartupAsDouble);
+            if(sonuc.HasValue) { await Topla(sonuc.Value); return; }
+            oltaBilgi.text="İşaretçi yeşil alandayken Tut!";
+            alanYesil.anchorMin=new Vector2(atis.Sol,0);
+            alanYesil.anchorMax=new Vector2(atis.Sag,1);
+            imlec.anchorMin=new Vector2(0,0);
+            imlec.anchorMax=new Vector2(.007f,1);
+            alanYesil.gameObject.SetActive(true);
+            imlec.gameObject.SetActive(true);
         }
         async Task Topla(bool ok)
         {
-            atis=null;
+            if(atis==null) return;
             olta.SetActive(false);
-            await Uygula(new Secenek{komut="{\"type\":\"fish.reel\",\"ok\":"+(ok?"true":"false")+"}"});
+            // Gün dönümünde de önce bekleyen atışı kapat, sonra hakları yenile.
+            try { await Uygula(new Secenek{komut="{\"type\":\"fish.reel\",\"ok\":"+(ok?"true":"false")+"}"}); }
+            finally { atis=null; }
         }
     }
 }

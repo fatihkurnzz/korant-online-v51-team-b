@@ -126,8 +126,8 @@ namespace Korant.Sahne
             if(rota==null) return;
             string ortamAdi=bolumAdi switch {
                 "anvil"=>"amb_ors", "mine"=>"amb_maden", "han"=>"amb_han",
-                "ahir"=>"amb_ahir", "karaborsa"=>"amb_karaborsa", "balik"=>"amb_balikcilik",
-                "king"=>"amb_taht_salonu", "pazar"=>"amb_yemin_pazari",
+                "ahir"=>"amb_ahir", "karaborsa"=>"amb_karaborsa", "balik" or "balikDefteri"=>"amb_balikcilik",
+                "king"=>"amb_taht_salonu", "pazar" or "ilan" or "benim" or "sat"=>"amb_yemin_pazari",
                 _=>SesAyarlari.SehirOrtami(halk==1,rota.Yer,Simdi)
             };
             ses.Ortam(ortamAdi);

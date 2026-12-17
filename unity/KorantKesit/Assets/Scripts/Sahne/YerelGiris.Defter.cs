@@ -22,7 +22,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public int vurusMs; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -268,12 +268,12 @@ namespace Korant.Sahne
             return true;
         }
         long IlanSonu => bolum=="ilan" && pazarArama.Veri.ayrinti && icerik?.rows?.Length>0 ? icerik.rows[0].son : 0;
-        bool DonemBitti(long an) => (icerik!=null && icerik.yenile>0 && an>=icerik.yenile) ||
+        bool DonemBitti(long an) => (atis==null && icerik!=null && icerik.yenile>0 && an>=icerik.yenile) ||
             (IlanSonu>0 && an>=IlanSonu);
 
         void DonemSayaci(long an)
         {
-            if(ayrinti!=null || yaz.activeSelf) return;
+            if(ayrinti!=null || yaz.activeSelf || olta.activeSelf) return;
             long bitis=IlanSonu;
             long sn=DonemSaati.Saniye(bitis>0?bitis:icerik.yenile,an);
             if(sn==gosterilenSaniye) return;
@@ -543,7 +543,7 @@ namespace Korant.Sahne
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
             if(tur is "item.equip" or "item.unequip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
-            else if(tur is "item.sell" or "market.sell" or "market.buy") ses.Oynat("ui.sale");
+            else if(tur is "item.sell" or "market.sell" or "market.buy" or "fish.sell") ses.Oynat("ui.sale");
             else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
             if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
             if(tur=="fish.cast") { At(r.SonucJson); return; }
@@ -616,10 +616,14 @@ namespace Korant.Sahne
                 while(gecmis.Count>0 && gecmis.Peek().key.StartsWith("bilmece:")) gecmis.Pop();
                 await Getir(gecmis.Pop().key,true);
             }
+            else if(tur is "fish.reel" or "fish.sell" or "fish.rod")
+            {
+                await Getir("balik",true,0,r.SonucJson,an);
+                return;
+            }
             else await Getir(bolum,true,sayfa,kaynakAni:an);
             if(kapandi) return;
-            if(tur=="fish.reel") bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Balık yakaladın!":"Balık kaçtı.";
-            else if(tur=="item.equip") bildirim.text="Kuşanıldı"+(string.IsNullOrEmpty(s.etiket)?"":" · "+s.etiket);
+            if(tur=="item.equip") bildirim.text="Kuşanıldı"+(string.IsNullOrEmpty(s.etiket)?"":" · "+s.etiket);
             else if(tur=="item.unequip") bildirim.text="Eşya çıkarıldı.";
             else if(s.esyaId>0 && !string.IsNullOrEmpty(s.uyari))
             {

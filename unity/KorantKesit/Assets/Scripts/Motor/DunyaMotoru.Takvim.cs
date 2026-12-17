@@ -59,6 +59,7 @@ function yenilemeAni(key,now,p) {
     case 'anvil': return slotStart(slotOf(now)+1);
     case 'pazar': return pazarAcilis(p)>now?pazarAcilis(p):nextDayAt(now);
     case 'ilan': case 'benim': return nextDayAt(now);
+    case 'balik': return p.premium?.until>now?Math.min(nextDayAt(now),p.premium.until):nextDayAt(now);
     case 'kanDavasi':
     case 'arena': {
       const bedelsiz=ucretsizMeydan(p), bitis=p.premium?.until;

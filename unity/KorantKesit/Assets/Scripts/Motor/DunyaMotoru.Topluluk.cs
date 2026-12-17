@@ -10,7 +10,48 @@ import { GUARD,vsUsed } from './guard.js';
 import { hisarOpen,nextHisar,hisarWin } from './hisar.js';
 import { sameRace,ARENA_PTS,RACE_DAY,raceGive,raceWinner } from './pvp.js';
 import { partyUnits } from './hero.js';
-import { RODS,FISH,fishOf,fishLeft,fishPrice } from './balik.js';
+import { RODS,FISH,FISH_RAR,BITE_MS,fishOf,fishLeft,fishMax,fishPrice,fishBagValue } from './balik.js';
+
+const kilo=n=>n.toFixed(2).replace('.',',')+' kg';
+function iskele(p,key,now,row,link,data) {
+  const f=fishOf(p), turler=Object.entries(FISH);
+  const kesif=turler.filter(([id])=>f.n?.[id]>0).length+'/'+turler.length;
+  if(key==='balikDefteri') {
+    if(f.top && FISH[f.top.id]) row('En ağır · '+FISH[f.top.id].name+' · '+kilo(f.top.w/1000));
+    for(const [id,t] of turler) {
+      const n=f.n?.[id]||0, adet=f.c?.[id]||0, derece=FISH_RAR[t.r].name;
+      if(!n) row('Keşfedilmedi · '+derece+' · '+t.kg.join('–').replace(/\./g,',')+' kg');
+      else row(t.name+' · '+derece+' · '+n+' yakalama\nEn ağır '+kilo(f.w[id]/1000)+' · Kovada '+adet);
+    }
+    return 'Balık defteri · '+kesif;
+  }
+  const kalan=fishLeft(p,now), azami=fishMax(p,now), yeni=RODS[f.rod+1];
+  if(data.ok && FISH[data.id]) {
+    const t=FISH[data.id];
+    row(t.name+' · '+kilo(data.kg)+' · '+FISH_RAR[t.r].name+' · '+fishPrice(data.id)+' Akçe'+(data.rec?' · Yeni rekor!':''));
+    for(const s of odulSatirlari(data)) row('Ek ödül · '+s);
+  } else if(data.ok===false) row('Balık kaçtı · '+FISH_RAR[data.r].name);
+  else if(data.n && data.akce) row(data.n+' balık satıldı · +'+data.akce+' Akçe');
+  else if(data.rod) row(RODS[data.rod].name+' hazır.');
+  row(RODS[f.rod].name+' · '+kalan+'/'+azami+' atış',kalan?'Olta at':'Hak bitti',kalan?{type:'fish.cast'}:null);
+  link('Balık defteri · '+kesif+' tür','balikDefteri');
+  if(yeni) {
+    const uygun=p.akce>=yeni.cost;
+    row(yeni.name+' · '+yeni.cost+' Akçe',uygun?'Yükselt':'Akçe eksik',uygun?{type:'fish.rod'}:null,'',
+      yeni.name+' ile bekleme kısalır, yeşil alan genişler. '+yeni.cost+' Akçeye yükseltilsin mi?');
+  }
+  const kova=turler.filter(([id])=>f.c?.[id]>0), toplam=fishBagValue(p);
+  if(kova.length) {
+    const adet=kova.reduce((a,[id])=>a+f.c[id],0);
+    row('Kova · '+adet+' balık · '+toplam+' Akçe','Tümünü sat',{type:'fish.sell'},'',
+        'Kovadaki '+adet+' balığın tümü '+toplam+' Akçeye satılsın mı? Defter kayıtların korunur.');
+    for(const [id,t] of kova) {
+      const s=t.name+' × '+f.c[id]+' · '+fishPrice(id)*f.c[id]+' Akçe';
+      row(s,'Sat',{type:'fish.sell',id},'',s+'\nBu türün tamamı satılsın mı?');
+    }
+  } else row('Kova boş.');
+  return 'İskele';
+}
 function ucretsizMeydan(p) {
   return p.arena.opp.length ? p.arena.oppAt+ARENA.refreshMs : 0;
 }
@@ -325,16 +366,7 @@ function topluluk(p,key,now,row,link,data) {
     }
     case 'pazar': case 'ilan': case 'benim': case 'sat':
       return pazarMenusu(p,k,now,data,row,link);
-    case 'balik': {
-      const f=fishOf(p),r=RODS[f.rod+1];
-      row(RODS[f.rod].name+' · '+fishLeft(p,now)+' hak','Olta at',{type:'fish.cast'});
-      if(r) row(r.name+' · '+r.cost+' Akçe','Yükselt',{type:'fish.rod'},'',r.name+' · '+r.cost+' Akçe');
-      for(const [id,n] of Object.entries(f.c)) if(n&&FISH[id]){
-        const s=FISH[id].name+' × '+n+' · '+fishPrice(id)*n+' Akçe';
-        row(s,'Sat',{type:'fish.sell',id},'',s);
-      }
-      return 'İskele';
-    }
+    case 'balik': case 'balikDefteri': return iskele(p,k,now,row,link,data);
     case 'hisar': return hisarTablosu(data,now,row);
     case 'arena': return meydan(p,now,row,data);
     case 'savunmaBilgi': return savunmaKahramani(p,row,link);
