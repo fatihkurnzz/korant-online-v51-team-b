@@ -88,6 +88,14 @@ namespace Korant.Savas.Arayuz
             {
                 TemaUygulayici.Yazi(_yazi, s.yazi, s.griTon, s.parlaklik);
                 if (_renkZorlandi) _yazi.color = _zorlananRenk;
+                if(_bilesen=="sonuc" || _bilesen=="boss_cubugu" || _bilesen=="duyuru")
+                {
+                    _yazi.enableAutoSizing=true;
+                    _yazi.fontSizeMax=s.yazi!=null && s.yazi.Var ? s.yazi.boyut : _yazi.fontSize;
+                    _yazi.fontSizeMin=Mathf.Min(_yazi.fontSizeMax,20f);
+                    _yazi.overflowMode=TextOverflowModes.Ellipsis;
+                    _yazi.richText=false;
+                }
             }
 
             if (_resim != null && s != null)

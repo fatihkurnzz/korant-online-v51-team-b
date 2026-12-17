@@ -44,6 +44,25 @@ namespace Korant.Savas.Arayuz
             _kalan = sure > 0f ? sure / Mathf.Max(1e-3f, hizBoleni) : -1f;
         }
 
+        public void DuyuruYerlesimi(HudOlcekleyici o,float bossAlt)
+        {
+            var bant=P("bant")?.Rt;
+            if(!bant) return;
+            YerlesimOncesi();
+            float birim=Hud.Tema!=null ? Hud.Tema.Birim : 2f;
+            var r=o.Mobil.Duyuru(bossAlt,bant.sizeDelta.y/birim);
+            SolUst(bant,r.x*o.BirimPx,r.y*o.BirimPx,r.g*birim,r.yuk*birim);
+            bant.localScale=Vector3.one*o.SabitOlcek;
+            foreach(var parca in parcalar)
+            {
+                if(parca==null || parca.Rt.parent!=bant || parca.Yazi==null) continue;
+                var rt=parca.Rt;
+                SolUst(rt,12*birim,-rt.anchoredPosition.y,(r.g-24)*birim,rt.sizeDelta.y);
+                parca.Yazi.alignment=TMPro.TextAlignmentOptions.Center;
+            }
+            if(Gorunur) AnimasyonlariBaslat(1f,false,r.g);
+        }
+
         public void Kapat()
         {
             _kalan = -1f;

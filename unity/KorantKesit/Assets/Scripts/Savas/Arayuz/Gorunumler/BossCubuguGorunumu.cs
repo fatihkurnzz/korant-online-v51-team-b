@@ -18,10 +18,27 @@ namespace Korant.Savas.Arayuz
             _ad = P("ad");
             _yuzde = P("yuzde");
             _evre = P("evre");
+            _evre?.Yaz("");
             _yuzdeKalip = Ayarlar.jeton.Kalip(bilesen, "evre2", "yuzde") ?? new MetinKalibi("{0}%");
             _can.Kur(P("cubuk_dolu"), P("cubuk_iz"), null, null);
             Durum = "evre2";
             Goster(false);
+        }
+
+        public float Yerlesim(HudOlcekleyici o)
+        {
+            var kap=P("kap")?.Rt;
+            if(!kap) return o.Mobil.Alan.y;
+            float birim=Hud.Tema!=null ? Hud.Tema.Birim : 2f;
+            var r=o.Mobil.Boss(kap.sizeDelta.x/birim,kap.sizeDelta.y/birim);
+            SolUst(kap,r.x*o.BirimPx,r.y*o.BirimPx,kap.sizeDelta.x,kap.sizeDelta.y);
+            kap.localScale=Vector3.one*o.SabitOlcek;
+            if(_ad!=null && _evre!=null)
+            {
+                var ad=_ad.Rt;
+                ad.sizeDelta=new Vector2(_evre.Rt.anchoredPosition.x-ad.anchoredPosition.x-6*birim,ad.sizeDelta.y);
+            }
+            return r.Alt;
         }
 
         public void Ayarla(string ad, double can, double canMax)

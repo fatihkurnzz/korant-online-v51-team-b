@@ -84,6 +84,21 @@ namespace Korant.Savas.Arayuz
             }
         }
 
+        // Önceki ölçüye ait animasyon, yeni konumu bir sonraki karede geri almamalı.
+        protected void YerlesimOncesi()
+        {
+            foreach(var oynatici in _oynaticilar) oynatici.Durdur(true);
+            _oynaticilar.Clear();
+            _calisan=0;
+        }
+
+        protected static void SolUst(RectTransform r,float x,float y,float en,float boy)
+        {
+            r.anchorMin=r.anchorMax=r.pivot=new Vector2(0,1);
+            r.anchoredPosition=new Vector2(x,-y);
+            r.sizeDelta=new Vector2(en,boy);
+        }
+
         public bool AnimasyonSuruyor
         {
             get

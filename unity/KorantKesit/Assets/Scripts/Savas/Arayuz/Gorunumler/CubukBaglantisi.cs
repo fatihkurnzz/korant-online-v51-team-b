@@ -29,15 +29,12 @@ namespace Korant.Savas.Arayuz
             // ebeveyni (çubuk zemini) dolduran, sol kenardan ölçeklenen dolum
             var ust = rt.parent as RectTransform;
             if (ust == null) return;
-            var r = rt.rect;
-            var u = ust.rect;
-            if (u.width <= 0 || u.height <= 0) return;
-            var solAlt = (Vector2)ust.InverseTransformPoint(rt.TransformPoint(r.min)) - u.min;
-            var sagUst = (Vector2)ust.InverseTransformPoint(rt.TransformPoint(r.max)) - u.min;
-            rt.anchorMin = new Vector2(solAlt.x / u.width, solAlt.y / u.height);
-            rt.anchorMax = new Vector2(sagUst.x / u.width, sagUst.y / u.height);
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            // Jetonda yakalanan anlık can yüzdesi ikinci kez çarpılmasın.
+            // Tam zemin her zaman %100'ü temsil eder. Oranı yalnız Olcekle uygular.
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
             rt.pivot = new Vector2(0f, 0.5f);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
         }
 
         public void Degerler(double a, double b, float parlamaSn)

@@ -275,7 +275,11 @@ namespace Korant.Savas.Arayuz
 
         void OlcekDegisti()
         {
-            if (_beceriCubugu != null && _olcekleyici != null) _beceriCubugu.Yerlesim(_olcekleyici.Dar);
+            if (_olcekleyici == null) return;
+            _beceriCubugu?.Yerlesim(_olcekleyici.Dar);
+            float alt=_bossCubugu!=null ? _bossCubugu.Yerlesim(_olcekleyici) : _olcekleyici.Mobil.Alan.y;
+            _duyuru?.DuyuruYerlesimi(_olcekleyici,alt);
+            _sonuc?.BoyutDegisti();
         }
 
         // ------------------------------------------------------------------ ISavasArayuzu
@@ -464,7 +468,6 @@ namespace Korant.Savas.Arayuz
             if (_sonucSayac > 0f) return;
             _sonucBekliyor = false;
             _sonuc.Ac(_bekleyenSonuc);
-            OrnekMetinleri(_sonuc);
         }
 
         /// <summary>Durumun sabit metinleri (jeton örnekleri: "Zafer", "Düşman dize geldi", "ZAFER", düğme adları).</summary>
@@ -503,6 +506,7 @@ namespace Korant.Savas.Arayuz
         void DuyuruGoster(string durum, string metin)
         {
             if (_duyuru == null) return;
+            _duyuru.Metin("ust", durum=="boss_uyari" ? "Uyarı" : durum=="dusman" ? "Düşman" : "Savaş");
             _duyuru.Metin("baslik", metin);
             _duyuru.Ac(durum, _ayarlar.jeton.zaman.duyuruSn);
         }

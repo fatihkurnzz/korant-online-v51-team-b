@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using Korant.Motor;
+using Korant.Arayuz.Bilesenler;
 using Korant.Savas;
 using Korant.Savas.Arayuz;
 using UnityEngine;
@@ -11,7 +12,8 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris
     {
-        [Serializable] class Odul { public int stars, xp; public long akce; }
+        [Serializable] class Odul { public int stars, xp; public long akce; public bool first; }
+        [Serializable] class Ganimet { public string[] satirlar; }
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -47,6 +49,7 @@ namespace Korant.Sahne
                 yon.YerelSonuc=s=>sonuc=s;
                 hud.cikisIstendi.AddListener(()=>cik=true);
                 hud.sonucDugmesi.AddListener(_=>cik=true);
+                hud.TarafSec(halk==1 ? Taraf.Kragmir : Taraf.Elentha);
                 hud.YerelKontrol(kayit);
                 yon.YerelBaslat(kayit,(i,k,h)=>dunya.Hamle(id,pid,kayit.Id,i,k,h,Simdi,Tohum));
                 while (!kapandi && dunya.Guncel(id) && yon && !cik && yon.Asama!=SavasAsamasi.Hata)
@@ -57,10 +60,15 @@ namespace Korant.Sahne
                         if (kapandi || !dunya.Guncel(r) || !hud) return;
                         if (!r.Tamam) { hata=r.Mesaj ?? "Sonuç doğrulanamadı."; break; }
                         var odul=JsonUtility.FromJson<Odul>(r.SonucJson);
-                        hud.SonucSaglayici=s=>new SonucBilgisi {
-                            YalnizDonus=true, Zafer=s.OyuncuKazandi, Yildiz=odul.stars, Akce=odul.akce,
+                        var metin=await dunya.Menu(id,r.DurumJson,"savasOdulu",Simdi,r.SonucJson);
+                        if(kapandi || !dunya.Guncel(id) || !hud) return;
+                        var bilgi=new SonucBilgisi {
+                            YalnizDonus=true, Zafer=sonuc.OyuncuKazandi, Yildiz=odul.stars, Akce=odul.akce,
+                            AkceNot=odul.first?"İlk geçiş ödülü dahil":null,
                             Deneyim="+"+odul.xp+" XP", SehirAdi="Geri dön", AltYazi=gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu"
                         };
+                        bilgi.Esyalar.AddRange(JsonUtility.FromJson<Ganimet>(metin).satirlar ?? Array.Empty<string>());
+                        hud.SonucSaglayici=_=>bilgi;
                         hud.Bitti(sonuc);
                         bitti=true;
                     }

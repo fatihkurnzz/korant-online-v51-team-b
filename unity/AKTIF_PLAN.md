@@ -140,3 +140,9 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 Her yerel dünya yanıtı isteğin başladığı ekranın kimliğini taşır. Karakter değişince önceki başarı ve ret yanıtları gösterilmez. Uygulama arka plana geçerken sıradaki işlemler için ana iş parçacığı en fazla 250 ms bekler. Süre dolarsa işlem iptal edilmez ve başarı varsayılmaz. Android işlemi sonlandırmadan önce tamamlanma garantisi yoktur.
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --oturum` iki karakterde aynı oluşturma komutunun tekrarı, eski ekran yanıtı, yazım hatası ve yeniden açılışı sınar. Öğretici ödülü alındığında dünya hâlâ açıkken iki kayıt yuvası geçici bir dizine kopyalanır. Eşyalar, donanım, seviye, para ve öğretici hem kopyada hem yeniden girişte karşılaştırılır. Cihazda uygulama değiştirme ve işletim sistemi tarafından kapatma denemeleri ayrıca gereklidir.
+
+### I16 · T39 savaş ekranı ve ödüller
+
+`dotnet test -c Release unity/tools/SavasArayuzTest` güvenli alanı, sekiz yuvayı, dalga, boss ve duyuru yerleşimini denetler. Elentha ve Kragmir için zafer ve yenilgi ölçüleri 667×375 ve 880×406 kaynaklarından alınır. Kart küçüldüğünde sonuç düğmelerinin dokunma alanı en az 44 mantıksal piksel kalır. `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` ganimet satırlarını, çanta doluyken toza dönüşen eşyayı ve iki halkta ödülün bir kez kaydedildiğini sınar.
+
+Unity’de HUD prefablarını yeniden üret. Dar ve geniş ekranda iki halkın gerçek savaş sonucunda akçe, deneyim, ilk geçiş notu ve eşya sayısını kontrol et. Birden fazla ganimette eşya kartına dokunarak tüm satırları dolaş. Android’de çentik yönünü değiştir, sonuç açıkken alttaki kontrollerin çalışmadığını ve dönüşte kaydın korunduğunu doğrula. Metin kesilmesi, gerçek dokunma, animasyon ve bağımsız görsel kabul açık.

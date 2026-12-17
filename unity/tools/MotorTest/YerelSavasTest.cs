@@ -11,6 +11,18 @@ static class YerelSavasTest
 {
     public static async Task Sina(Dictionary<string,string> mod)
     {
+        var motor=DunyaMotoru.Olustur(mod);
+        var once=motor.DepoJson();
+        string[] Liste(string json)=>JsonNode.Parse(motor.Menu("{}","savasOdulu",0,json))["satirlar"].Deserialize<string[]>();
+        var ekran=Liste(JsonSerializer.Serialize(new {loot=new object[]{
+            new {t="stone",g=1,n=2},new {t="item",b="w:mace:2",nt=1},
+            new {t="item",dusted=7},new {t="yakut",n=5}
+        }}));
+        if(ekran.Length!=4 || ekran[0]!="İnce Bileği Taşı ×2" || ekran[1].StartsWith("Eşya") ||
+            !ekran[1].EndsWith("(Satılamaz)") || ekran[2]!="7 Toz (çanta dolu)" ||
+            ekran[3]!="Yakut ×5" || Liste("{}").Length!=0 || once!=motor.DepoJson())
+            throw new Exception("T39 ödül kartı");
+        Console.WriteLine("T39 · " + string.Join(" · ",ekran));
         await Tur(mod,"sancak","warrior");
         await Tur(mod,"ocak","mage");
     }
@@ -128,6 +140,9 @@ static class YerelSavasTest
             var kayit=DepoOku();
             await Kesinti(dizin,mod,bitir,i,t,kayit);
             await YenidenAc();
+            var satirlar=JsonNode.Parse(await d.Menu(sayfa,odeme.DurumJson,"savasOdulu",t,odeme.SonucJson))["satirlar"].AsArray();
+            if(satirlar.Count!=ilk["loot"].AsArray().Count || satirlar.Any(x=>string.IsNullOrEmpty((string)x)))
+                throw new Exception("T39 savaş ödülleri eksik");
             if(await d.SavasOku(sayfa,1)!=null) throw new Exception("T40 sonuçlanmış savaş açık");
             var red=await d.Gonder(sayfa,1,bitir,t+=5000,111);
             if(red.Tamam || red.Kod!="no-battle") throw new Exception("Çifte ödül koruması");

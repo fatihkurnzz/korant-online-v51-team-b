@@ -115,8 +115,8 @@ namespace Korant.Savas.Arayuz
 
                 // translate(−50%, −100%): pivot alt orta; x ekran içinde [hw/2 + kenar, W − hw/2 − kenar]
                 float yarim = rt.sizeDelta.x * o.SabitOlcek * 0.5f, sinir = kenar * o.BirimPx;
-                float tuvalGen = o.CssGen * o.BirimPx;
-                konum.x = Mathf.Clamp(konum.x, yarim + sinir, Mathf.Max(yarim + sinir, tuvalGen - yarim - sinir));
+                float sol = o.Mobil.Alan.x * o.BirimPx + yarim + sinir;
+                konum.x = Mathf.Clamp(konum.x, sol, Mathf.Max(sol, o.Mobil.Alan.Sag * o.BirimPx - yarim - sinir));
                 rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
                 rt.pivot = new Vector2(0.5f, 0f);
                 rt.anchoredPosition = konum;

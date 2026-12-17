@@ -18,6 +18,20 @@ import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,QUESTS,BAG_LIMIT,freeSpinLeft } from './content.js';
 import { fogNow } from './realm.js';
 function panel(p,key,now,data) {
+  if(key==='savasOdulu') {
+    const ad={dust:'Toz',charm:'Muska',ember:'Kor',akce:'Akçe',yakut:'Yakut',san:'Şan',
+      ore:'Cevher',seal:'Mühür Taşı',energy:'Enerji',nisan:'Nişan',berat:'Yoldaş Beratı',
+      mark:'Damga',shard:'Parça'};
+    const satirlar=(data.loot||[]).map(x=>{
+      if(x.t==='item'){
+        if(x.dusted) return x.dusted+' Toz (çanta dolu)';
+        return (itemBase(x.b)?.name||'Eşya')+(x.nt?' (Satılamaz)':'');
+      }
+      const isim=x.t==='stone'?STONES[x.g]?.name:ad[x.t];
+      return (isim||'Ödül')+' ×'+(x.n??1);
+    });
+    return JSON.stringify({satirlar});
+  }
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0)=>rows.push({son,ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);

@@ -416,6 +416,10 @@ namespace Korant.Savas.Arayuz.Araclar
             /// <summary>Parçanın kendi metni: örnek metinden çocuklarının metinleri çıkarılmış hâli (yoksa null).</summary>
             static string KendiMetni(BilesenAgaci a, ParcaDugumu p)
             {
+                // Bu kapların örnek metni alt öğelerdeki değerlerin birleşimidir.
+                if(a.ad=="sonuc" && (p.ad=="karartma" || p.ad=="kart_xp" || p.ad=="kart_esya" ||
+                    p.ad=="kart_akce" || p.ad=="odul_listesi" || p.ad=="ek")) return null;
+                if(a.ad=="kontrol" && p.ad=="sol_kap") return null;
                 var m = p.ornekMetin;
                 if (string.IsNullOrEmpty(m)) return null;
                 foreach (var c in a.Cocuklar(p.ad))
@@ -518,7 +522,7 @@ namespace Korant.Savas.Arayuz.Araclar
 
             /// <summary>
             /// Jeton her yinelenen öğenin yalnız birini ölçtü (yıldız, kart etiketi/değeri, düğme). Kopyalar ve iki durumun
-            /// (zafer / yenilgi) yerleşimi savas_duzeni.json'dan (Elentha 880×406) gelir.
+            /// (zafer / yenilgi) yerleşimi savas_duzeni.json'dan (iki halk, 880×406 ve 667×375) gelir.
             /// </summary>
             SonucPaneli Sonuc(Transform ebeveyn, string ad)
             {
@@ -526,14 +530,17 @@ namespace Korant.Savas.Arayuz.Araclar
                 var h = _harita;
                 var liste = new List<HudParcasi>(s.Parcalar);
                 var zafer = Olcum("zafer");
-                var yenilgi = Olcum("yenilgi");
+                Taraf halk=Taraf.Elentha;
+                bool dar=false;
                 var yerlesim = new List<DurumYerlesimi>();
 
                 // yıldızlar
                 var yildiz = h["yildiz_dolu"];
+                var yildizlar=new List<RectTransform>{yildiz};
                 for (int i = 1; zafer.ContainsKey("sonuc.yildiz." + i); i++)
                 {
                     var k = Kopya(yildiz, "yildiz_dolu" + i, liste);
+                    yildizlar.Add(k);
                     Yerlestir(k, zafer["sonuc.yildiz." + i].r, zafer["sonuc.yildizlar"].r);
                 }
 
@@ -590,7 +597,12 @@ namespace Korant.Savas.Arayuz.Araclar
                     dugmeRt.Add(rt);
                 }
 
-                s.DugmeleriAta(dugmeler.ToArray(), Tikla(h["kapat"]));
+                s.DugmeleriAta(dugmeler.ToArray(), Tikla(h["kapat"]), Tikla(h["kart_esya"]));
+                // Sonuç açıkken dokunuşlar alttaki savaş kontrollerine geçmesin.
+                var engel=Dugum("Engel",h["karartma"]);
+                Doldur(engel);
+                engel.SetAsFirstSibling();
+                engel.gameObject.AddComponent<DokunmaAlani>().EnAz=0;
 
                 // durum yerleşimleri (konumlar ebeveyn ölçümüne göre)
                 void Ekle(string durum, Dictionary<string, (Dikdortgen r, string sinif)> o, RectTransform rt, string id, string ebeveynId)
@@ -598,27 +610,35 @@ namespace Korant.Savas.Arayuz.Araclar
                     if (rt == null) return;
                     if (!o.TryGetValue(id, out var r))
                     {
-                        yerlesim.Add(new DurumYerlesimi { durum = durum, rt = rt, gizli = true });
+                        yerlesim.Add(new DurumYerlesimi { taraf=halk, dar=dar, durum = durum, rt = rt, gizli = true });
                         return;
                     }
 
                     var e = ebeveynId != null && o.TryGetValue(ebeveynId, out var er) ? er.r : default;
                     yerlesim.Add(new DurumYerlesimi
                     {
-                        durum = durum, rt = rt,
+                        taraf=halk, dar=dar, durum = durum, rt = rt,
                         konum = new Vector2((r.r.x - e.x) * B, -(r.r.y - e.y) * B),
                         boyut = new Vector2(r.r.g * B, r.r.yuk * B),
                     });
                 }
 
-                foreach (var (durum, o) in new[] { ("zafer", zafer), ("yenilgi", yenilgi) })
+                foreach(var taraf in new[]{Taraf.Elentha,Taraf.Kragmir})
+                foreach(var durum in new[]{"zafer","yenilgi"})
+                foreach(var darMi in new[]{false,true})
                 {
+                    halk=taraf;
+                    dar=darMi;
+                    var o=Olcum(durum,dar?"667x375":"880x406",taraf.ToString());
                     if (o.TryGetValue("sonuc.kutu", out var kutu))
-                        yerlesim.Add(new DurumYerlesimi { durum = durum, rt = h["kutu"], boyut = new Vector2(kutu.r.g * B, kutu.r.yuk * B), yalnizYukseklik = true });
+                        yerlesim.Add(new DurumYerlesimi { taraf=halk, dar=dar, durum = durum, rt = h["kutu"], boyut = new Vector2(kutu.r.g * B, kutu.r.yuk * B), sonucKutusu = true });
                     Ekle(durum, o, h["kapat"], "sonuc.kapat", "sonuc.kutu");
                     Ekle(durum, o, h["ust"], "sonuc.ust", "sonuc.kutu");
                     Ekle(durum, o, h["arma"], "sonuc.arma", "sonuc.ust");
                     Ekle(durum, o, h["baslik"], "sonuc.baslik", "sonuc.ust");
+                    Ekle(durum,o,h["yildizlar"],"sonuc.yildizlar","sonuc.ust");
+                    for(int j=0;j<yildizlar.Count;j++)
+                        Ekle(durum,o,yildizlar[j],"sonuc.yildiz."+j,"sonuc.yildizlar");
                     Ekle(durum, o, h["alt_yazi"], "sonuc.alt_yazi", "sonuc.ust");
                     Ekle(durum, o, h["icerik"], "sonuc.icerik", "sonuc.kutu");
                     Ekle(durum, o, h["kartlar"], "sonuc.kartlar", "sonuc.icerik");
@@ -633,6 +653,8 @@ namespace Korant.Savas.Arayuz.Araclar
                     if (h.TryGetValue("odul_listesi", out var odul)) Ekle(durum, o, odul, "sonuc.kart.odul", "sonuc.kart.2");
                     // ek satır: görünürlüğü metin belirler (SonucPaneli.Ac); yalnız ölçülen durumda konum
                     if (h.TryGetValue("ek", out var ekRt) && o.ContainsKey("sonuc.ek")) Ekle(durum, o, ekRt, "sonuc.ek", "sonuc.icerik");
+                    if (h.TryGetValue("ek_satir",out var ekSatir))
+                        Ekle(durum,o,ekSatir,o.ContainsKey("sonuc.ek.satir")?"sonuc.ek.satir":"sonuc.ek.satir.0","sonuc.ek");
                     Ekle(durum, o, h["dugmeler"], "sonuc.dugmeler", "sonuc.icerik");
                     // düğmeler metne göre eşlenir (yenilgide "Devam" yok, şehir düğmesi halka göre)
                     for (int i = 0; i < dugmeRt.Count; i++)
@@ -668,10 +690,10 @@ namespace Korant.Savas.Arayuz.Araclar
 
             void Yerlestir(RectTransform rt, Dikdortgen r, Dikdortgen ebeveyn) => SolUst(rt, r.x - ebeveyn.x, r.y - ebeveyn.y, r.g, r.yuk);
 
-            Dictionary<string, (Dikdortgen r, string sinif)> Olcum(string an)
+            Dictionary<string, (Dikdortgen r, string sinif)> Olcum(string an,string boyut="880x406",string halk="Elentha")
             {
-                var o = JsonCozucu.Nesne(JsonCozucu.Nesne(JsonCozucu.Nesne(JsonCozucu.Nesne(_duzen, "anlar"), an), "Elentha"), "880x406");
-                if (o == null) throw new InvalidOperationException("savas_duzeni.json: anlar." + an + ".Elentha.880x406 yok");
+                var o = JsonCozucu.Nesne(JsonCozucu.Nesne(JsonCozucu.Nesne(JsonCozucu.Nesne(_duzen, "anlar"), an), halk), boyut);
+                if (o == null) throw new InvalidOperationException("savas_duzeni.json: anlar." + an + "."+halk+"."+boyut+" yok");
                 return HudDuzenVerisi.Rects(o);
             }
 

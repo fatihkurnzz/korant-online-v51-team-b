@@ -31,6 +31,8 @@ namespace Korant.Savas.Arayuz
         int _w = -1, _h = -1;
         float _dpi = -1;
         bool _elle;
+        Rect _guvenli;
+        public MobilSavasDuzeni Mobil { get; private set; }
 
         public float CssGen { get; private set; } = 880f;
         public float CssYuk { get; private set; } = 406f;
@@ -56,10 +58,10 @@ namespace Korant.Savas.Arayuz
         void LateUpdate()
         {
             if (_elle) return;
-            if (Screen.width == _w && Screen.height == _h && Mathf.Approximately(Screen.dpi, _dpi)) return;
+            if (Screen.width == _w && Screen.height == _h && Mathf.Approximately(Screen.dpi, _dpi) && Screen.safeArea==_guvenli) return;
             _dpi = Screen.dpi;
             float dpr = _elleDpr > 0f ? _elleDpr : _ayarlar != null && _dpi > 0f ? Mathf.Max(1f, _dpi / _ayarlar.dpiTabani) : 1f;
-            Uygula(Screen.width, Screen.height, dpr);
+            Uygula(Screen.width, Screen.height, dpr, Screen.safeArea);
         }
 
         /// <summary>Kabul çekimi gibi sabit boyut: LateUpdate artık ekranı izlemez.</summary>
@@ -71,17 +73,25 @@ namespace Korant.Savas.Arayuz
 
         public void Uygula(int pxGen, int pxYuk, float dpr)
         {
+            Uygula(pxGen,pxYuk,dpr,new Rect(0,0,pxGen,pxYuk));
+        }
+
+        void Uygula(int pxGen,int pxYuk,float dpr,Rect guvenli)
+        {
+            _guvenli=guvenli;
             _w = pxGen;
             _h = pxYuk;
-            if (_ayarlar == null || pxYuk <= 0) return;
+            if (_ayarlar == null || pxYuk <= 0 || pxGen <= 0) return;
             var d = _ayarlar.duzen;
-            Dpr = dpr;
+            Mobil=new MobilSavasDuzeni(d,pxGen,pxYuk,dpr,
+                new Dikdortgen(guvenli.x,guvenli.y,guvenli.width,guvenli.height));
+            dpr=Dpr=Mobil.Dpr;
             CssGen = pxGen / dpr;
             CssYuk = pxYuk / dpr;
             BirimPx = ArayuzKoku.ReferansYukseklik / CssYuk;
             EkranBirim = ArayuzKoku.ReferansYukseklik / pxYuk;
-            Dar = d.Dar(CssGen);
-            GOlcek = d.GDuzeltme(CssGen, CssYuk);
+            Dar = Mobil.Dar;
+            GOlcek = d.GDuzeltme(Mobil.Alan.g,Mobil.Alan.yuk)*Mobil.Alan.yuk/CssYuk;
             SabitOlcek = d.SabitDuzeltme(CssYuk);
             for (int i = 0; i < _ogeler.Count; i++)
             {
@@ -89,7 +99,8 @@ namespace Korant.Savas.Arayuz
                 if (y?.rt == null) continue;
                 var o = d.Bul(y.id);
                 if (o == null) continue;
-                Yerlestir(y.rt, o, d.Hesapla(o, CssGen, CssYuk));
+                // Sonuç kutusu içerikle birlikte SonucPaneli tarafından yerleştirilir.
+                if(o.id!="sonuc.kutu") Yerlestir(y.rt, o, Mobil.Oge(o.id));
             }
 
             Degisti?.Invoke();

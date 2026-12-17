@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Korant.Arayuz.Bilesenler;
 
 namespace Korant.Savas.Arayuz
 {
@@ -13,18 +14,22 @@ namespace Korant.Savas.Arayuz
     public sealed class DurumYerlesimi
     {
         public string durum;
+        public Taraf taraf;
+        public bool dar;
         public RectTransform rt;
         public Vector2 konum, boyut;
-        [Tooltip("Yalnız yükseklik (kutu: konumu HudOlcekleyici verir)")]
-        public bool yalnizYukseklik;
+        [Tooltip("Sonuç kutusunu güvenli alanda ortala ve içeriğiyle ölçekle")]
+        public bool sonucKutusu;
         public bool gizli;
     }
 
     public sealed class SonucPaneli : HudBileseni
     {
         [SerializeField] Button[] _dugmeler = new Button[0];
-        [SerializeField] Button _kapat;
+        [SerializeField] Button _kapat, _ganimet;
+        int _odulNo;
         [SerializeField] List<DurumYerlesimi> _yerlesimler = new List<DurumYerlesimi>();
+        SonucBilgisi _son;
         HudParcasi _altYazi, _akce, _akceNot, _xp, _ek;
         readonly List<HudParcasi> _yildizlar = new List<HudParcasi>();
         readonly List<HudParcasi> _odulSatirlari = new List<HudParcasi>();
@@ -33,31 +38,53 @@ namespace Korant.Savas.Arayuz
         /// <summary>Düğme sırası (web): Tekrar, Devam, Savaş dökümü, Şehir — yenilgide Devam yok.</summary>
         public event Action<int> DugmeTiklandi;
 
-        public void DugmeleriAta(Button[] dugmeler, Button kapat)
+        public void DugmeleriAta(Button[] dugmeler, Button kapat, Button ganimet)
         {
             _dugmeler = dugmeler;
             _kapat = kapat;
+            _ganimet = ganimet;
         }
 
         public void YerlesimleriAta(List<DurumYerlesimi> l) => _yerlesimler = l;
 
         void YerlesimUygula(string durum)
         {
+            var olcek=Hud?.Olcekleyici;
+            bool hazir=olcek!=null && olcek.Mobil.Dpr>0;
+            bool dar=hazir && olcek.Mobil.DarSonuc;
+            float birim=Hud!=null && Hud.Tema!=null ? Hud.Tema.Birim : 2f;
+            var taraf=Hud?.Tema!=null ? Hud.Tema.Taraf : Taraf.Elentha;
+            float oran=1f;
             for (int i = 0; i < _yerlesimler.Count; i++)
             {
                 var y = _yerlesimler[i];
-                if (y == null || y.rt == null || y.durum != durum) continue;
+                if (y == null || y.rt == null || y.durum != durum || y.dar!=dar || y.taraf!=taraf) continue;
                 if (y.rt.gameObject.activeSelf == y.gizli) y.rt.gameObject.SetActive(!y.gizli);
                 if (y.gizli) continue;
-                if (y.yalnizYukseklik)
+                if (y.sonucKutusu)
                 {
-                    y.rt.sizeDelta = new Vector2(y.rt.sizeDelta.x, y.boyut.y);
+                    if(!hazir) { y.rt.sizeDelta=y.boyut; continue; }
+                    var r=olcek.Mobil.Sonuc(y.boyut.x/birim,y.boyut.y/birim);
+                    oran=r.g*birim/y.boyut.x;
+                    y.rt.anchorMin=y.rt.anchorMax=new Vector2(0,1);
+                    y.rt.pivot=new Vector2(.5f,.5f);
+                    y.rt.anchoredPosition=olcek.CssdenTuvale(r.OrtaX,r.OrtaY);
+                    y.rt.sizeDelta=y.boyut;
+                    y.rt.localScale=Vector3.one*(r.g*olcek.BirimPx/y.boyut.x);
                     continue;
                 }
 
                 y.rt.anchoredPosition = y.konum;
                 y.rt.sizeDelta = y.boyut;
             }
+
+            float altSinir=MobilSavasDuzeni.DokunmaAltSiniri(birim,oran);
+            void Dokunma(Button b)
+            {
+                if(b!=null && b.targetGraphic is DokunmaAlani alan) alan.EnAz=altSinir;
+            }
+            Dokunma(_kapat);
+            foreach(var b in _dugmeler) Dokunma(b);
         }
 
         protected override void Hazirla()
@@ -81,18 +108,69 @@ namespace Korant.Savas.Arayuz
             }
 
             if (_kapat != null) _kapat.onClick.AddListener(() => DugmeTiklandi?.Invoke(-1));
+            if(_ganimet!=null) _ganimet.onClick.AddListener(()=>
+            {
+                if(_son==null || !_son.YalnizDonus || _son.Esyalar.Count<2) return;
+                _odulNo=(_odulNo+1)%_son.Esyalar.Count;
+                OduluYaz();
+            });
             Durum = "zafer";
             Goster(false);
         }
 
+        public void BoyutDegisti()
+        {
+            if(_son!=null && Gorunur) Ac(_son);
+        }
+
+        void OduluYaz()
+        {
+            var p=P("kart_bos");
+            if(p==null || p.Yazi==null) return;
+            int n=_son.Esyalar.Count;
+            string yazi=n>0 ? _son.Esyalar[_odulNo] : "—";
+            if(n>1) yazi+="\n"+(_odulNo+1)+"/"+n+" · Sonraki için dokun";
+            p.Yazi.alignment=TMPro.TextAlignmentOptions.Center;
+            p.Yazi.textWrappingMode=TMPro.TextWrappingModes.Normal;
+            p.Yaz(yazi);
+        }
+
+        // Jetondaki sayı alanı örnek sayının genişliği kadardır. Gerçek tutarı karta sığdır.
+        static void KartAlani(HudParcasi p,float ust,float alt)
+        {
+            if(p==null || !(p.Rt.parent is RectTransform kart)) return;
+            SolUst(p.Rt,8,ust,kart.rect.width-16,kart.rect.height-ust-alt);
+            if(p.Yazi!=null) p.Yazi.alignment=TMPro.TextAlignmentOptions.Center;
+        }
+
         public void Ac(SonucBilgisi s)
         {
+            if(_son!=s || _odulNo>=s.Esyalar.Count) _odulNo=0;
+            _son=s;
             Durum = s.Zafer ? "zafer" : "yenilgi";
+            YerlesimOncesi();
             YerlesimUygula(Durum);
-            if (s.YalnizDonus)
-                for (int i = 0; i + 1 < _dugmeler.Length; i++)
-                    if (_dugmeler[i] != null) _dugmeler[i].gameObject.SetActive(false);
-            for (int i = 0; i < _yildizlar.Count; i++) Goster(_yildizlar[i], s.Yildiz < 0 || i < s.Yildiz);
+            Hud?.OrnekMetinleri(this);
+            P("baslik")?.Yaz(s.Zafer?"ZAFER":"YENİLGİ");
+            int kart=0;
+            foreach(var parca in parcalar)
+                if(parca!=null && parca.Parca=="kart_etiket")
+                    parca.Yaz(kart++ switch { 0=>"Akçe",1=>"Deneyim",_=>"Eşya" });
+            for(int i=0;i<_dugmeler.Length;i++)
+            {
+                if(_dugmeler[i]==null) continue;
+                var etiket=_dugmeler[i].GetComponent<HudParcasi>();
+                if(i<3) etiket?.Yaz(i==0?"Tekrar":i==1?"Devam":"Savaş dökümü");
+                if(!s.YalnizDonus) continue;
+                if(i+1<_dugmeler.Length) _dugmeler[i].gameObject.SetActive(false);
+                else
+                {
+                    var rt=(RectTransform)_dugmeler[i].transform;
+                    var satir=(RectTransform)rt.parent;
+                    rt.anchoredPosition=new Vector2((satir.rect.width-rt.sizeDelta.x)*.5f,rt.anchoredPosition.y);
+                }
+            }
+            for (int i = 0; i < _yildizlar.Count; i++) Goster(_yildizlar[i], s.Zafer && (s.Yildiz < 0 || i < s.Yildiz));
             if (s.AltYazi != null && _altYazi != null) _altYazi.Yaz(s.AltYazi);
             if (_akce != null && s.Akce >= 0)
             {
@@ -100,6 +178,7 @@ namespace Korant.Savas.Arayuz
                 _akce.Yaz(_y);
             }
 
+            Goster(_akceNot,!s.YalnizDonus || !string.IsNullOrEmpty(s.AkceNot));
             if (_akceNot != null && s.AkceNot != null) _akceNot.Yaz(s.AkceNot);
             if (_xp != null && s.Deneyim != null) _xp.Yaz(s.Deneyim);
             // ek satır (bölge hâkimiyeti / yenilgi önerisi): metin varsa görünür (jetonda halka göre değişir)
@@ -119,6 +198,17 @@ namespace Korant.Savas.Arayuz
                 if (var) _odulSatirlari[i].Yaz(s.Esyalar[i]);
             }
 
+            if(_ganimet!=null) _ganimet.interactable=s.YalnizDonus && s.Esyalar.Count>1;
+            if(s.YalnizDonus)
+            {
+                Goster(P("odul_listesi"),false);
+                var bos=P("kart_bos");
+                Goster(bos,true);
+                KartAlani(bos,48,10);
+                KartAlani(_akce,44,string.IsNullOrEmpty(s.AkceNot)?10:40);
+                KartAlani(_xp,44,10);
+                OduluYaz();
+            }
             Goster(true);
             AnimasyonlariBaslat();
         }
