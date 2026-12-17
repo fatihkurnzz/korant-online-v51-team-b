@@ -144,12 +144,17 @@ Sancak Direği → Sancak ve pelerin ekranında herkes mevcut tasarımı ve bir 
 
 `Assets/_Korant/Arma/Resources/KorantArma.png` hazır gelir. Ortak amblem sırası, boylar veya çizim değişince Node ve sharp 0.35.5 ile `node unity/tools/klan_arma.mjs` çalıştır. Ardından aynı komuta `--denetle` ekle. 29 katman ve 32 amblem tek dokudadır. game-icons.net amblemleri Lorc, Delapouite ve Carl Olsen tarafından CC BY 3.0 ile sunulmuştur. Kaynak ve uyarlama bilgileri oyunda Sancak Direği → Amblem kaynakları ekranındadır.
 
+“Klan bul” ve “Başvurular ve davetler” ekranları son `clan.search` sonucunu yerel olarak süzer. Her görünüm aramasını ayrı tutar. Klan kartından geri dönünce liste yenilenir. Pencere kapandığında veya klana katılınca filtreler silinir. `--klan-yetki` Türkçe I ve İ ayrımını, ayrı yazılmış Ş ve Ğ işaretlerini, tekil sonuç sayısını, geri çekme ve davet işlemlerini sınar. Cihazda arama, klavyeden geri dönüş ve karakter değişimi açık.
+
+Karargâhtan bağış sıralaması, seviye ayrıcalıkları ve klan günlüğü açılır. Sıralama yalnızca katkısı olan ilk on üyeyi gösterir. Seviye tablosu tesis eklenmeden önceki üye sınırlarını gösterir. Günlük saatleri TSİ ile yazılır. Uzun olay metninin tamamı Oku ile açılır.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `guildClear` | Klan bul → Ara → Temizle | Cihazda klavye ve filtre dönüşü |
 | `klSym`, `klPair`, `klCape`, `klBannerSave` | Sancak Direği → Sancak ve pelerin | Cihazda renk, amblem, boy ve tek onay |
 | `klHunt` | Topluluk veya Oba Avı → Av kademesi | İlk hasardan önce seçim ve gün değişimi |
 | `clanClaim` | Oba Avı ve Hisar → Sandık al | Cihazda gün değişimi ve ödül görünümü |

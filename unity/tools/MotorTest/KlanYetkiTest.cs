@@ -107,11 +107,49 @@ static class KlanYetkiTest
         m.DepoYukle(depo.ToJsonString());
         var kur=Yap(1,"{\"type\":\"clan.create\",\"name\":\"Ay Işığı\"}");
         string klan=(string)kur["id"];
+        var kurulusAni=zaman.Simdi;
         string acikKlan=m.DepoJson();
         var hq=Ac(1,"k_hq");
         Bekle(Yol(hq,"k_yonetim") && Yol(hq,"k_basvuru"),"Reis yolları");
+        foreach(string k in new[]{"k_bagis","k_gunluk","k_seviye"})
+            Bekle(Yol(hq,k) && Ping(2,k)=="klan","Klan içi yol "+k);
+        Bekle(Var(Ac(1,"k_bagis"),"Henüz bağış yok") && Yol(Ac(1,"k_hazine"),"k_bagis"),"Boş bağış sırası");
+        var kurulus=Ac(1,"k_gunluk").Single();
+        var saat=DateTimeOffset.FromUnixTimeMilliseconds(kurulusAni).ToOffset(TimeSpan.FromHours(3));
+        Bekle(Ad(kurulus)=="Elara klanı kurdu." && (string)kurulus["etiket"]==saat.ToString("dd.MM · HH:mm"),"Günlük saati");
+        var haklar=Ac(1,"k_seviye");
+        Bekle(haklar.Count(x=>(string)x["etiket"]=="Şu an")==1 && haklar.Count(x=>(string)x["etiket"]=="Kilitli")==9 &&
+            Var(haklar,"Sv. 4 · Azgın Av") && Var(haklar,"Sv. 8 · Kudurmuş Av") &&
+            Var(haklar,"Sv. 5 · Dükkân · Uğur Muskası") && Var(haklar,"Sv. 10 · Yer süpüren pelerin"),"Ayrıcalıklar");
         string kart="klanKart:"+klan;
         Bekle(Yol(Ac(2,"klan"),kart) && Var(Ac(2,kart),"Elara"),"Klan kartı");
+        var arama=new KlanArama();
+        void Liste(int id)=>arama.Liste=Yap(id,ToplulukSorgusu.Oku("klan")).ToJsonString();
+        JsonArray Suz(int id)
+        {
+            string veri=JsonSerializer.Serialize(arama.Veri(),new JsonSerializerOptions{IncludeFields=true});
+            var menu=m.Menu(m.OyuncuJson(id),"klan",zaman.Simdi,veri);
+            return JsonNode.Parse(menu)["rows"].AsArray();
+        }
+        Liste(2);
+        var filtreOncesi=m.DepoJson();
+        arama.Ara("  AY IŞIĞI  ");
+        Bekle(Yol(Suz(2),kart) && Yol(Suz(2),"klanTemizle") && Var(Suz(2),"1 sonuç"),"Türkçe büyük harf");
+        arama.Ara("ışığı");
+        Bekle(Yol(Suz(2),kart),"Noktasız ı");
+        arama.Ara("IS\u0327IG\u0306I");
+        Bekle(Yol(Suz(2),kart),"Ayrı Unicode işaretleriyle Ş ve Ğ");
+        arama.Ara("İŞİĞİ");
+        Bekle(!Yol(Suz(2),kart) && Var(Suz(2),"0 sonuç"),"İ ile I ayrımı");
+        arama.Ara("ış");
+        arama.Degistir();
+        Bekle(!Yol(Suz(2),kart) && Var(Suz(2),"Bekleyen başvurun"),"Başvurular görünümü");
+        arama.Ara("clan.join");
+        Bekle(Suz(2).All(x=>Komut(x)==""),"Arama komut üretmez");
+        arama.Degistir();
+        Bekle(arama.Veri().ara=="ış" && Yol(Suz(2),kart) && filtreOncesi==m.DepoJson(),"Görünüm dönüşü ve salt okuma");
+        arama.Kapat();
+        Bekle(arama.Liste==null && arama.Veri().ara=="" && !arama.Veri().basvuru,"Arama kapanışı");
         var duyuru=Ayar(1,"k_duyuru","yaz:klanDuyuru","Oba Avı\r\nİkinci satır");
         Yap(1,duyuru);
         Yap(1,Ayar(1,"k_tanitim","yaz:klanTanitim","Ay ışığında buluşalım"));
@@ -127,6 +165,10 @@ static class KlanYetkiTest
         Bekle(Al(2,kart,"clan.apply")==basvur,"Karttan başvuru");
         Yap(2,basvur);
         Yap(2,basvur,"applied");
+        Liste(2);
+        arama.Degistir();
+        arama.Ara("ış");
+        Bekle(Yol(Suz(2),kart) && Komut(Islem(Suz(2),"clan.unapply"))==Al(2,"klan","clan.unapply"),"Bekleyen başvuru filtresi");
         Yap(2,Al(2,"klan","clan.unapply"));
         Bekle(Var(Ac(1,"k_basvuru"),"Bekleyen başvuru yok"),"Başvuruyu geri çek");
         Yap(2,basvur);
@@ -151,6 +193,14 @@ static class KlanYetkiTest
         long davetAni=zaman.Simdi;
         string davetKopyasi=m.DepoJson();
         Yap(2,davet,"invited");
+        Liste(3);
+        arama.Ara("yok");
+        Bekle(!Yol(Suz(3),kart) && Suz(3).All(x=>Komut(x)==""),"Davet filtrelendi");
+        arama.Ara("");
+        var gelen=Suz(3);
+        Bekle(gelen.Count(x=>Hedef(x)==kart)==1 && Var(gelen,"1 sonuç") && !Yol(gelen,"klanTemizle") &&
+            Islem(gelen,"clan.decline")!=null && Islem(gelen,"clan.join")!=null,"Temizleme ve tek davet kartı");
+        arama.Kapat();
         Yap(3,Al(3,"klan","clan.decline"));
         Yap(3,Al(3,"klan","clan.apply"));
         var onay=Al(2,"k_basvuru","clan.accept");
@@ -167,6 +217,18 @@ static class KlanYetkiTest
             Yap(id,Onay(Ac(id,"k_hazine").Single(x=>Ad(x).StartsWith("1000 Akçe ·"))));
             Bekle((int)Durum(id)["nisan"]==10,"Bağış nişanı");
         }
+        var siralama=Ac(3,"k_bagis");
+        Bekle(siralama.Count==2 && Ad(siralama[0])=="1. Doruk · 1000 Akçe" && (string)siralama[1]["etiket"]=="Sen","Eşit bağış sırası");
+        // Büyük liste yalnız menü girdisidir. Klan belgesindeki üyelikler değişmez.
+        var uzunListe=JsonSerializer.Serialize(new{clan=new{members=Enumerable.Range(0,13)
+            .Select(i=>new{name="Bağışçı "+i,don=i*1000,me=i==11})}});
+        var ilkOn=JsonNode.Parse(m.Menu(m.OyuncuJson(3),"k_bagis",zaman.Simdi,uzunListe))["rows"].AsArray();
+        Bekle(ilkOn.Count==10 && Ad(ilkOn[0])=="1. Bağışçı 12 · 12000 Akçe" &&
+            (string)ilkOn[1]["etiket"]=="Sen" && Ad(ilkOn[9])=="10. Bağışçı 3 · 3000 Akçe","İlk on bağışçı");
+        var gunluk=Ac(1,"k_gunluk");
+        Bekle(Ad(gunluk[0])=="Asena 1000 Akçe bağışladı." && Var(gunluk,"rütbesini değiştirdi") &&
+            Var(gunluk,"Onaylayan · Elara"),"Klan günlüğü olay sırası");
+        Console.WriteLine("Klan listesi · "+halk+" · Türkçe arama, temizleme, davet, başvuru, günlük, ayrıcalıklar ve bağış sırası geçti");
         Yap(1,Rutbe(1,2,"yardimci"));
         Yap(2,Ayar(2,"k_tanitim","yaz:klanTanitim",""));
         Bekle(Var(Ac(1,"k_tanitim"),"Henüz metin yok") && Var(Ac(1,"k_duyuru"),"İkinci satır"),"Yalnız tanıtım silindi");

@@ -4,7 +4,7 @@ namespace Korant.Motor
     {
         const string KlanKaynagi = @"
 import { RANKS,RANK_KEYS,PERMS,can,HQ_FAC,HQ_KEYS,HQ_MAX,hqLvl,hqCost,hqTime } from './clan.js';
-import { BANNER_PAIRS,CAPE_COLORS,EMBLEMS,EMBLEM_KEYS,CAPE_STEPS,capeStep } from './clan.js';
+import { BANNER_PAIRS,CAPE_COLORS,EMBLEMS,EMBLEM_KEYS,CAPE_STEPS,capeStep,CLAN_LEVELS } from './clan.js';
 
 function armaBilgisi(data) {
   const c=data.clan, b=c.banner, l=capeStep(c.lvl), sonraki=CAPE_STEPS[l+1];
@@ -35,38 +35,113 @@ function klanTesisleri(c,now,row,link) {
   return {baslik:'Karargâh tesisleri',yenile:u?.end>now?u.end:0,sayac:'Yapım'};
 }
 
+function klanAramaAdi(s) {
+  // ICU olmadan Normalize ayrı işaretleri koruyabilir. Yalnız arama anahtarını birleştir.
+  return s.trim().normalize('NFC').toLocaleLowerCase('tr')
+    .replace(/c\u0327/g,'ç').replace(/s\u0327/g,'ş').replace(/g\u0306/g,'ğ')
+    .replace(/o\u0308/g,'ö').replace(/u\u0308/g,'ü');
+}
+
 function klanBul(p,d,row,link) {
   if(p.clan){
     link((p.clanName||'Klanım')+' · Karargâh','k_hq');
     return 'Klan üyeliğin';
   }
+  const ara=d.ara||'', ozel=!!d.basvuru;
+  if(d.liste) d=JSON.parse(d.liste);
+  const q=klanAramaAdi(ara), uyuyor=x=>klanAramaAdi(x.name).includes(q);
+  const adlar=new Map([...d.clans,...d.invites].map(x=>[x.id,x.name]));
+  const bekleyen=id=>adlar.get(id)||'Klan #'+id;
+  const gelen=d.invites.filter(uyuyor);
+  const basvurular=d.apps.filter(id=>klanAramaAdi(bekleyen(id)).includes(q));
+  const klanlar=d.clans.filter(x=>(!ozel || x.applied) && uyuyor(x));
+  const sayi=new Set([...klanlar.map(x=>x.id),...gelen.map(x=>x.id),...basvurular]).size;
+  row((q?ara:'Klan adı')+' · '+sayi+' sonuç','Ara',null,'yaz:klanAra',ara);
+  if(q) row('Arama filtresi','Temizle',null,'klanTemizle');
+  link(ozel?'Tüm klanlar':'Başvurularım · '+d.apps.length+' · Davetler · '+d.invites.length,'klanGorunum');
   const guc=partyPower(p);
   const ad=x=>x.name+' · Sv. '+x.lvl+' · '+x.members+'/'+x.max;
   const dolu=x=>x.members>=x.max;
-  const davetli=new Set(d.invites.map(x=>x.id));
-  for(const x of d.invites){
+  const davetli=new Set(gelen.map(x=>x.id));
+  for(const x of gelen){
     row(ad(x)+' · Davet',dolu(x)?'Dolu':'Katıl',dolu(x)?null:{type:'clan.join',id:x.id},'',
       x.by+' seni '+x.name+' klanına davet etti. Katılmak istiyor musun?');
     row(x.name+' · Daveti geri çevir','Reddet',{type:'clan.decline',id:x.id},'',
       x.name+' klanının daveti reddedilsin mi?');
   }
-  for(const id of d.apps){
-    const x=d.clans.find(c=>c.id===id)||d.invites.find(c=>c.id===id);
-    const isim=x?x.name:'Klan #'+id;
+  for(const id of basvurular){
+    const isim=bekleyen(id);
     row(isim+' · Başvuru bekliyor','Geri çek',{type:'clan.unapply',id},'',
       isim+' için başvurun geri çekilsin mi?');
   }
-  for(const x of d.clans){
+  for(const x of klanlar){
     if(davetli.has(x.id) || x.applied) continue;
     const engel=dolu(x)?'Dolu':guc<x.minPower?'Güç eksik':'';
     const esik=x.minPower?' · '+x.minPower+' güç':'';
     row(ad(x)+esik,engel||(x.open?'Katıl':'Başvur'),engel?null:{type:x.open?'clan.join':'clan.apply',id:x.id},'',
       x.name+' klanına '+(x.open?'katılmak':'başvurmak')+' istiyor musun?');
   }
-  if(!d.clans.length && !d.apps.length && !d.invites.length) row('Henüz kendi halkından bir klan yok.');
-  for(const x of d.invites) if(!d.clans.some(c=>c.id===x.id)) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
-  for(const x of d.clans) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
-  return 'Klan bul';
+  if(!sayi) row(q?'Bu adla eşleşen klan yok.':ozel?'Bekleyen başvurun veya davetin yok.':'Henüz kendi halkından bir klan yok.');
+  for(const x of gelen) if(!klanlar.some(c=>c.id===x.id)) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
+  for(const x of klanlar) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
+  return ozel?'Başvurular ve davetler':'Klan bul';
+}
+
+function klanBagislari(c,row) {
+  const bagislar=c.members.filter(m=>m.don>0).sort((a,b)=>b.don-a.don);
+  if(!bagislar.length) row('Henüz bağış yok.');
+  bagislar.slice(0,10).forEach((m,i)=>row((i+1)+'. '+m.name+' · '+m.don+' Akçe',m.me?'Sen':''));
+  return 'Bağış sıralaması';
+}
+
+function klanSeviyeleri(c,row) {
+  CLAN_LEVELS.forEach((l,i)=>{
+    const n=i+1, haklar=CLAN_SHOP.filter(x=>x.lvl===n).map(x=>'Dükkân · '+x.name);
+    for(const h of HUNT_DIFF.slice(1)) if(h.lvl===n) haklar.push(h.name);
+    for(const p of CAPE_STEPS) if(p.lvl===n) haklar.push(p.name);
+    row('Sv. '+n+' · '+l.cap+' üye'+(l.huntAkce?' · Av Akçesi +%'+l.huntAkce:''),
+      n===c.lvl?'Şu an':n<c.lvl?'Açıldı':'Kilitli');
+    for(const ad of haklar) row('Sv. '+n+' · '+ad);
+  });
+  return 'Seviye ayrıcalıkları';
+}
+
+function gunlukMetni({t,a,b,n}) {
+  switch(t){
+    case 'create': return a+' klanı kurdu.';
+    case 'join': return a+' klana katıldı.'+(b?' Onaylayan · '+b:'');
+    case 'leave': return a+' klandan ayrıldı.';
+    case 'kick': return b+', '+a+' adlı üyeyi çıkardı.';
+    case 'rank': {
+      const r=Object.values(RANKS).find(r=>r.order===n);
+      return b+', '+a+' adlı üyenin rütbesini değiştirdi.'+(r?' · '+r.name:'');
+    }
+    case 'reis': return b+' reisliği '+a+' adlı üyeye devretti.';
+    case 'succ': return (b?b+' sonrasında ':'')+a+' yeni reis oldu.';
+    case 'lvl': return 'Klan '+n+'. seviyeye yükseldi.';
+    case 'don': return a+' '+n+' Akçe bağışladı.';
+    case 'chest': return 'Oba Avı · '+n+'. sandık açıldı.'+(a?' Son vuruş · '+a:'');
+    case 'hunt': return a+' avı başlattı · '+(HUNT_DIFF[n]?.name||'Oba Avı');
+    case 'quest': return 'Görev tamamlandı · '+a;
+    case 'banner': return a+' sancağı değiştirdi.';
+    case 'tax': return 'Hisar vergisinden hazineye '+n+' Akçe geldi.';
+    case 'fac': return a+' '+n+'. seviyeye yükseldi.';
+    case 'facs': return b+' yükseltme başlattı · '+a+' Sv. '+n;
+    default: return 'Klan etkinliği';
+  }
+}
+
+function klanGunlugu(c,row) {
+  if(!c.log.length) row('Henüz kayıt yok.');
+  for(const l of c.log){
+    const tarih=new Date(Number.isSafeInteger(l.at) && l.at>0?l.at+10800000:NaN);
+    const t=Number.isFinite(tarih.getTime())?tarih.toISOString():'';
+    const saat=t?t.slice(8,10)+'.'+t.slice(5,7)+' · '+t.slice(11,16):'';
+    const ad=gunlukMetni(l);
+    if(ad.length>54) row(ad+(t?'\n'+saat+' TSİ':''),'Oku',null,'oku:');
+    else row(ad,saat);
+  }
+  return 'Klan günlüğü · TSİ';
 }
 
 function klanMetni(metin,row) {

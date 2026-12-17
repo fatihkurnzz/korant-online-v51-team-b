@@ -371,6 +371,7 @@ function topluluk(p,key,now,row,link,data) {
       link('Karargâh tesisleri','k_tesis');
       link('Klan sohbeti','sohbet:c');link('Oba Avı ve Hisar','k_av');link('Sancak Direği','k_sancak');
       link('Klan yönetimi · '+RANKS[data.me.rank].name,'k_yonetim');
+      link('Bağış sıralaması','k_bagis');link('Seviye ayrıcalıkları','k_seviye');link('Klan günlüğü','k_gunluk');
       if(can(data.me.rank,'invite')) link('Başvurular · '+c.apps.length,'k_basvuru');
       return 'Karargâh ve Salon';
     case 'uyeler':
@@ -379,6 +380,9 @@ function topluluk(p,key,now,row,link,data) {
     case 'k_uye': return klanUyeKarti(c,data.me.rank,key.slice(6),row,link);
     case 'k_basvuru': return klanBasvurulari(c,data.me.rank,row);
     case 'k_yonetim': return klanYonetimi(c,data.me.rank,row,link);
+    case 'k_bagis': return klanBagislari(c,row);
+    case 'k_seviye': return klanSeviyeleri(c,row);
+    case 'k_gunluk': return klanGunlugu(c,row);
     case 'k_duyuru': case 'k_tanitim': {
       const ic=k==='k_duyuru', metin=(ic?c.notice:c.promo)||'';
       if(can(data.me.rank,'notice')) row('En çok 400 karakter ve 6 satır','Düzenle',null,
@@ -393,6 +397,7 @@ function topluluk(p,key,now,row,link,data) {
       const cap=donateCap(p.lvl),kalan=Math.max(0,cap-(p.daily.cdon||0));
       row('Hazine · '+c.hq.tre+' Akçe');
       row('Bugün kalan bağış · '+kalan+' / '+cap+' Akçe');
+      link('Bağış sıralaması','k_bagis');
       for(const n of CLAN_DONATE.steps) {
         const kilit=n>kalan?(kalan?'Sınırı aşar':'Sınır dolu'):n>p.akce?'Akçe eksik':'';
         const kazanc=Math.floor(n/NISAN.donatePer)+' nişan · '+Math.floor(n/CLAN_XP.donatePer)+' klan XP';

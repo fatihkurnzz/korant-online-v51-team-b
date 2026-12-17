@@ -14,6 +14,21 @@ namespace Korant.Sahne
         [Serializable] class Ilan { public string type="market.sell"; public int id,price; }
         [Serializable] class Atis { public int wait; public float zone,speed; }
         InputField girdi;
+        Text yaziIslemi;
+        readonly KlanArama klanArama=new KlanArama();
+
+        async Task KlanSuz(string arama)
+        {
+            if(bolum!="klan" || string.IsNullOrEmpty(klanArama.Liste)) return;
+            if(arama==null) klanArama.Degistir();
+            else klanArama.Ara(arama);
+            long istek=ekran;
+            var json=await dunya.Menu(istek,kayitDurumu,"klan",Simdi,JsonUtility.ToJson(klanArama.Veri()));
+            if(kapandi || !dunya.Guncel(istek) || bolum!="klan" || !defter.activeSelf) return;
+            icerik=JsonUtility.FromJson<Sayfa>(json);
+            sayfa=0;
+            Doldur();
+        }
         [Serializable] class BagisSonucu { public int xp,nisan,lvl; public bool up; }
         string alanTuru,kurulusOnayi;
         GameObject yaz, olta, okuma, kartAc;
@@ -44,7 +59,7 @@ namespace Korant.Sahne
             girdi.textComponent.alignment=TextAnchor.MiddleLeft;
             girdi.textComponent.resizeTextForBestFit=false;
             girdi.lineType=InputField.LineType.SingleLine;
-            Tus(yaz.transform,"Devam",.65f,.02f,.35f,.42f,()=>Calistir(YaziyiIsle));
+            yaziIslemi=Tus(yaz.transform,"Devam",.65f,.02f,.35f,.42f,()=>Calistir(YaziyiIsle)).GetComponentInChildren<Text>(true);
             yaz.SetActive(false);
             olta=Alan(p,"Olta",.07f,.25f,.86f,.53f).gameObject;
             oltaBilgi=Yazi(olta.transform,"",0,.66f,1,.31f,28,true);
@@ -81,20 +96,23 @@ namespace Korant.Sahne
             GizleSatir();
             alanTuru=s;
             yaz.SetActive(true);
+            yaziIslemi.text=s=="yaz:klanAra"?"Ara":"Devam";
             girdi.text="";
             bool fiyat=s.StartsWith("fiyat:");
             bool guc=s=="yaz:klanGuc", cokSatir=ToplulukSorgusu.KlanMetni(s);
             girdi.contentType=fiyat||guc?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
             girdi.lineType=cokSatir?InputField.LineType.MultiLineNewline:InputField.LineType.SingleLine;
             girdi.characterLimit=cokSatir?400:guc?8:fiyat?10:s=="yaz:klan"?16:140;
-            if(cokSatir || guc) girdi.text=secim.uyari??"";
-            konu.text=guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
+            if(s=="yaz:klanAra") girdi.characterLimit=32;
+            if(cokSatir || guc || s=="yaz:klanAra") girdi.text=secim.uyari??"";
+            konu.text=s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
             // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
             odakBekliyor=true;
         }
         async Task YaziyiIsle()
         {
             string s=girdi.text.Trim();
+            if(alanTuru=="yaz:klanAra") { await KlanSuz(s); return; }
             if(s.Length==0 && !ToplulukSorgusu.KlanMetni(alanTuru)) return;
             var x=new Secenek();
             if(alanTuru=="yaz:klan")

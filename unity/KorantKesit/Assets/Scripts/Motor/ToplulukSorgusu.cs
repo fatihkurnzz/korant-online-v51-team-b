@@ -3,6 +3,24 @@ using System.Text.RegularExpressions;
 
 namespace Korant.Motor
 {
+    // İki görünümün araması pencereye aittir. Liste yalnız clan.search sonucundan gelir.
+    public sealed class KlanArama
+    {
+        [Serializable] public class Sorgu { public string liste,ara; public bool basvuru; }
+        readonly string[] metin={"",""};
+        int gorunum;
+        public string Liste {get;set;}
+        public void Degistir()=>gorunum=1-gorunum;
+        public void Ara(string s)=>metin[gorunum]=(s??"").Trim();
+        public Sorgu Veri()=>new Sorgu{liste=Liste,ara=metin[gorunum],basvuru=gorunum==1};
+        public void Kapat()
+        {
+            gorunum=0;
+            Liste=null;
+            metin[0]=metin[1]="";
+        }
+    }
+
     public static class ToplulukSorgusu
     {
         static bool Karakter(string id) => Regex.IsMatch(id,@"\A[0-9]{1,15}\z");
@@ -101,7 +119,7 @@ namespace Korant.Motor
                 "arena"=>"arena.list","hisar"=>"hisar.view","nobet"=>"nobet.view","ilan"=>"market.list","benim"=>"market.mine",
                 "k_hq" or "k_gorev" or "k_av" or "k_avSira" or "k_avSon" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"
                     or "k_yonetim" or "k_yetki" or "k_basvuru" or "k_duyuru" or "k_tanitim" or "k_tesis"
-                    or "k_arma" or "k_armaKaynak"=>"clan.view",
+                    or "k_arma" or "k_armaKaynak" or "k_bagis" or "k_seviye" or "k_gunluk"=>"clan.view",
                 _=>null
             };
             return tur==null ? null : "{\"type\":\""+tur+"\"}";

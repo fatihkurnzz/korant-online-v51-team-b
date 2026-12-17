@@ -152,6 +152,7 @@ namespace Korant.Sahne
         void KapatDefter()
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
+            klanArama.Kapat();
             if(defter.activeSelf)
             {
                 ses.Ziyaret.Cik(YerelSes.An);
@@ -229,6 +230,12 @@ namespace Korant.Sahne
                 ek=PlayerPrefs.GetInt(YerelSavas.UzunSureAnahtari,0)==1?"{\"uzun\":true}":"{}";
             if(k=="sefer")
                 ek="{\"kademe\":"+PlayerPrefs.GetInt(ZorlukAnahtari(),0).ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
+            if(k=="klan")
+            {
+                klanArama.Liste=ek;
+                ek=JsonUtility.ToJson(klanArama.Veri());
+            }
+            else if(!k.StartsWith("klanKart:",StringComparison.Ordinal)) klanArama.Kapat();
             long istek=ekran;
             var json=await dunya.Menu(istek,kayitDurumu,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
@@ -399,6 +406,11 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
+            if(s.hedef=="klanTemizle" || s.hedef=="klanGorunum")
+            {
+                await KlanSuz(s.hedef=="klanTemizle"?"":null);
+                return;
+            }
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s); return; }
             if(s.hedef?.StartsWith("oku:")==true) { MesajOku(s); return; }
             if(s.hedef=="profilEsya" && bolum=="ekipman")
