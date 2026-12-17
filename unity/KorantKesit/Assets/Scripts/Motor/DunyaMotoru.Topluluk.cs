@@ -3,16 +3,21 @@ namespace Korant.Motor
     public sealed partial class DunyaMotoru
     {
         const string ToplulukKaynagi = @"
-import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE } from './clan.js';
-import { CLAN,ARENA } from './content.js';
+import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap } from './clan.js';
+import { CLAN,ARENA,dayKey,weekDay } from './content.js';
 import { RODS,FISH,fishOf,fishLeft,fishPrice } from './balik.js';
+function klanYenileme(key,now) {
+  if(key!=='k_dukkan'&&key!=='k_gorev'&&key!=='k_hazine') return 0;
+  const gun=key==='k_dukkan'?7-weekDay(now):1;
+  return (dayKey(now)+gun)*86400000-10800000;
+}
 function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){
     case 'sosyal':
       link('Posta','posta');link('Arkadaşlar','arkadas');link('Sohbet','kanal');
       link(p.clan?'Klanım':'Klan bul',p.clan?'k_hq':'klan');
-      if(!p.clan&&p.lvl>=UNLOCK.clan) link('Klan kur · '+CLAN.cost+' Akçe','yaz:klan');
+      if(!p.clan&&p.lvl>=UNLOCK.clan) row('Klan kur · '+CLAN.cost+' Akçe','Ad seç',null,'yaz:klan',CLAN.cost+' Akçe karşılığında klan kurulsun mu?');
       link('Oyuncu sıralaması','siralama');
       return 'Topluluk';
     case 'posta':
@@ -118,24 +123,40 @@ function topluluk(p,key,now,row,link,data) {
     case 'k_hq':
       row(c.name+' · Sv. '+c.lvl+' · '+c.xp+' XP');
       link('Üyeler','uyeler');link('Görev panosu','k_gorev');link('Klan dükkânı','k_dukkan');link('Klan hazinesi','k_hazine');
+      link('Klan sohbeti','sohbet:c');link('Oba Avı ve Hisar','k_av');link('Sancak Direği','k_sancak');
       return 'Karargâh ve Salon';
     case 'uyeler':
       for(const x of c.members) row(x.name+' · Sv. '+x.lvl+' · '+x.power+' güç');
       return c.name;
-    case 'k_hazine':
+    case 'k_hazine': {
+      const cap=donateCap(p.lvl),kalan=Math.max(0,cap-(p.daily.cdon||0));
       row('Hazine · '+c.hq.tre+' Akçe');
-      for(const n of CLAN_DONATE.steps) row(n+' Akçe','Bağışla',{type:'clan.donate',n},'',c.name+' için '+n+' Akçe bağışlansın mı?');
+      row('Bugün kalan bağış · '+kalan+' / '+cap+' Akçe');
+      for(const n of CLAN_DONATE.steps) {
+        const kilit=n>kalan?(kalan?'Sınırı aşar':'Sınır dolu'):n>p.akce?'Akçe eksik':'';
+        const kazanc=Math.floor(n/NISAN.donatePer)+' nişan · '+Math.floor(n/CLAN_XP.donatePer)+' klan XP';
+        row(n+' Akçe · '+kazanc,kilit||'Bağışla',kilit?null:{type:'clan.donate',n},'',
+          c.name+' için '+n+' Akçe bağışlansın mı? '+kazanc);
+      }
       return 'Klan hazinesi';
+    }
     case 'k_dukkan':
       for(const x of CLAN_SHOP){
-        const ad=x.name+' · '+x.cost+' nişan',acik=c.lvl>=x.lvl;
-        row(ad,acik?'Satın al':'Klan Sv. '+x.lvl,acik?{type:'clan.buy',id:x.id}:null,'',ad);
+        const kalan=Math.max(0,x.max-(p.weekly.cshop?.[x.id]||0));
+        const kilit=c.lvl<x.lvl?'Klan Sv. '+x.lvl:!kalan?'Hak bitti':(p.nisan||0)<x.cost?'Nişan eksik':'';
+        const ad=x.name+' · '+x.cost+' nişan';
+        row(ad+' · Hafta '+kalan+'/'+x.max,kilit||'Satın al',kilit?null:{type:'clan.buy',id:x.id},'',
+          ad+' karşılığında alınsın mı? Bu hafta kalan hak '+kalan+'.');
       }
       return 'Klan dükkânı · '+(p.nisan||0)+' nişan';
     case 'k_gorev':
+      if(data.me.fresh) row('Ödül hakkın yarın başlar. Günlük görevler gece yenilenir.');
       for(const x of data.quests){
         const q=CLAN_QUESTS.find(y=>y.id===x.id);
-        row(q.name+' · '+x.have+'/'+q.need,x.claimed?'Alındı':x.done?'Al':'Sürüyor',x.done&&!x.claimed?{type:'clan.quest',id:x.id}:null);
+        const kilit=x.claimed?'Alındı':!x.done?'Sürüyor':data.me.fresh?'Bugün kilitli':'';
+        const odul=q.nisan+' nişan'+(q.give||[]).map(g=>' + '+g.n+' '+(g.t==='stone'?STONES[g.g].name:g.t==='charm'?'Muska':'ödül')).join('');
+        row((q.per==='day'?'Günlük':'Haftalık')+' · '+q.name+' · '+x.have+'/'+q.need+' · '+odul,
+          kilit||'Al',kilit?null:{type:'clan.quest',id:x.id});
       }
       return 'Klan görevleri';
     case 'k_av':

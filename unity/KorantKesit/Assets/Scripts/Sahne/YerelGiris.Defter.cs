@@ -19,7 +19,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public SehirBilgisi hud; public string baslik,step,ozet; public Secenek[] rows; }
+        [Serializable] class Sayfa { public long yenile; public SehirBilgisi hud; public string baslik,step,ozet; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[5];
@@ -169,9 +169,10 @@ namespace Korant.Sahne
             string komut;
             try { komut=ToplulukSorgusu.Oku(k); }
             catch(ArgumentException hata) { bildirim.text=hata.Message; return false; }
+            long sorguAni=Simdi;
             if(komut!=null)
             {
-                var veri=await dunya.Gonder(ekran,oyuncu,komut,Simdi,Tohum);
+                var veri=await dunya.Gonder(ekran,oyuncu,komut,sorguAni,Tohum);
                 if(kapandi || !dunya.Guncel(veri)) return false;
                 if(!veri.Tamam)
                 {
@@ -183,7 +184,7 @@ namespace Korant.Sahne
                 ek=veri.SonucJson;
             }
             long istek=ekran;
-            var json=await dunya.Menu(istek,kayitDurumu,k,Simdi,ek);
+            var json=await dunya.Menu(istek,kayitDurumu,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
             icerik=JsonUtility.FromJson<Sayfa>(json);
             SehirGuncelle(icerik.hud);
@@ -201,6 +202,21 @@ namespace Korant.Sahne
             zemin.color=halk==0?new Color(.55f,.69f,.94f):new Color(.79f,.56f,.63f);
             Doldur();
             return true;
+        }
+        bool DonemBitti(long an) => icerik!=null && icerik.yenile>0 && an>=icerik.yenile;
+
+        async Task DonemYenile()
+        {
+            // Eski onayı yeni dönemin harcamasına taşıma.
+            bekleyen.Vazgec();
+            long once=ekran;
+            if(await Getir(bolum,true,sayfa))
+                bildirim.text="Dönem yenilendi. Güncel haklarını kontrol et.";
+            else if(!kapandi && dunya.Guncel(once))
+            {
+                durum.text=bildirim.text;
+                KapatDefter();
+            }
         }
         void Doldur()
         {
@@ -276,7 +292,7 @@ namespace Korant.Sahne
         async Task SatirSec(int i)
         {
             var s=icerik.rows[sayfa*(cantaAlan.activeSelf?YuvaSayisi:satirTus.Length)+i];
-            if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s.hedef); return; }
+            if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s); return; }
             if(s.hedef?.StartsWith("oku:")==true) { MesajOku(s); return; }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }
             if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
@@ -308,6 +324,7 @@ namespace Korant.Sahne
         {
             if(s==null || string.IsNullOrEmpty(s.komut)) return;
             long an=Simdi;
+            if(DonemBitti(an)) { await DonemYenile(); return; }
             if(s.son>0 && an>=s.son)
             {
                 if(await Getir(bolum)) bildirim.text="Raf değişti. Yeni bedeli kontrol et.";
@@ -376,6 +393,11 @@ namespace Korant.Sahne
                     "ok"=>"Güçlendirme başarılı", "drop"=>"Seviye düştü",
                     "safe"=>"Muska korudu", _=>"Güçlendirme başarısız"
                 })+" · +"+sonuc.from+" › +"+sonuc.plus;
+            }
+            else if(tur=="clan.donate")
+            {
+                var bagis=JsonUtility.FromJson<BagisSonucu>(r.SonucJson);
+                bildirim.text="+"+bagis.nisan+" nişan · +"+bagis.xp+" klan XP"+(bagis.up?" · Klan Sv. "+bagis.lvl:"");
             }
             else if(tur=="chat.send")
                 bildirim.text=JsonUtility.FromJson<MesajSonucu>(r.SonucJson).sent

@@ -14,7 +14,8 @@ namespace Korant.Sahne
         [Serializable] class Ilan { public string type="market.sell"; public int id,price; }
         [Serializable] class Atis { public int wait; public float zone,speed; }
         InputField girdi;
-        string alanTuru;
+        [Serializable] class BagisSonucu { public int xp,nisan,lvl; public bool up; }
+        string alanTuru,kurulusOnayi;
         GameObject yaz, olta, okuma, kartAc;
         Text mesajMetni;
         string kartHedefi;
@@ -73,8 +74,10 @@ namespace Korant.Sahne
             kartAc.SetActive(kartHedefi.Length!=0);
             okuma.SetActive(true);
         }
-        void YazAc(string s)
+        void YazAc(Secenek secim)
         {
+            string s=secim.hedef;
+            kurulusOnayi=secim.uyari;
             GizleSatir();
             alanTuru=s;
             yaz.SetActive(true);
@@ -94,7 +97,7 @@ namespace Korant.Sahne
             if(alanTuru=="yaz:klan")
             {
                 x.komut=JsonUtility.ToJson(new YeniKlan{name=s});
-                x.uyari=s+" · 5.000 Akçe karşılığında klan kurulsun mu?";
+                x.uyari=s+" · "+kurulusOnayi;
             }
             else if(alanTuru.StartsWith("fiyat:"))
             {
