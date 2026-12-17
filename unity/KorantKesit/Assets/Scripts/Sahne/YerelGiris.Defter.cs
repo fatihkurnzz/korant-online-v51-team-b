@@ -231,6 +231,7 @@ namespace Korant.Sahne
             long once=ekran;
             if(await Getir(bolum,ToplulukSorgusu.Oku(bolum)!=null,sayfa))
                 bildirim.text=bolum switch {
+                    "nobet"=>"Nöbet bilgileri güncellendi.",
                     "arena"=>"Liste bedelini ve haklarını kontrol et.",
                     "hisar" or "k_av"=>"Kuşatma bilgileri güncellendi.",
                     _=>"Dönem yenilendi. Güncel haklarını kontrol et."

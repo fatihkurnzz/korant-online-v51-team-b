@@ -88,6 +88,7 @@ function diyar(p,key,now,row,link,al,data) {
       savas('Derin Ocak · Kat '+(p.depth+1)+' · '+CLIMB.energy+' enerji','depth',UNLOCK.depth);
       savas('Gök Yarığı · Hafta sonu','rift',UNLOCK.rift);
       savas('Kül Kulesi · Kat '+((p.kule||0)+1)+' · '+KULE.energy+' enerji','kule',KULE.unlock);
+      link('Şaman Yashka · Kristal Nöbeti','nobet');
       return 'Zindanlar';
     case 'monument':
       savas('Haftalık Taş Yemini','yemin',YEMIN.unlock);

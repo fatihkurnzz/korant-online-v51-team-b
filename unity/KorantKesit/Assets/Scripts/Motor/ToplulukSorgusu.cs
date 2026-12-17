@@ -37,7 +37,7 @@ namespace Korant.Motor
             string tur=k switch {
                 "ozel"=>"chat.convs","siralama"=>"rank.top",
                 "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
-                "arena"=>"arena.list","hisar"=>"hisar.view","ilan"=>"market.list","benim"=>"market.mine",
+                "arena"=>"arena.list","hisar"=>"hisar.view","nobet"=>"nobet.view","ilan"=>"market.list","benim"=>"market.mine",
                 "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"=>"clan.view",
                 _=>null
             };

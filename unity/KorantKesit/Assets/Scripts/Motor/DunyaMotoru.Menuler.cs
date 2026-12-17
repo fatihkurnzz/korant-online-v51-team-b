@@ -35,10 +35,11 @@ function panel(p,key,now,data) {
   if(key==='savasOdulu') {
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
+    if(data.mode==='nobet' && data.nobet) puan='Nöbet · '+data.nobet.w+' dalga · '+data.nobet.d+' hasar';
     if(data.mode==='siege') puan='Hisar · '+data.score+' kuşatma puanı';
     return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
   }
-  let vs;
+  let vs,nobet;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0)=>rows.push({son,ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
@@ -206,7 +207,10 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key.startsWith('vs:')) {
+      if(key==='nobet') {
+        nobet=kristalNobeti(p,now,data,row);
+        baslik=nobet.baslik;
+      } else if(key.startsWith('vs:')) {
         vs=seferOnizle(p,key,now,data,row,link);
         baslik=vs?.baslik||'Sefer kapalı';
       } else if(key.startsWith('dalgalar:')) {
@@ -225,8 +229,8 @@ function panel(p,key,now,data) {
   }
   const hud={ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
-  const yenile=yenilemeAni(key,now,p);
-  const sayac=key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
+  const yenile=nobet?.yenile??yenilemeAni(key,now,p);
+  const sayac=nobet?nobet.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   return JSON.stringify({rows,step,baslik,hud,vs,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
