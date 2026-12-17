@@ -1,0 +1,78 @@
+{
+ "halk": 0,
+ "durum": {
+  "hub2d": "sancak",
+  "r4": [
+   "kit",
+   "astra",
+   "simge",
+   "kahraman",
+   "form"
+  ]
+ },
+ "an": {
+  "ilk_ekran": [
+   "kit:nb5_sicak_gulus",
+   "ui:ui_elentha_tooltip_frame_9slice",
+   "kit:ilerleme_bari_cerceve_v10_9slice"
+  ],
+  "olustur": [
+   "kit:nb5_sicak_gulus",
+   "form:E01",
+   "kahraman:sancak.warrior.f",
+   "form:E02",
+   "form:E03",
+   "form:E04",
+   "form:E05",
+   "kit:nb3_hair_3",
+   "ui:zar-ikon_256",
+   "kit:buton_parcala_v9_9slice"
+  ],
+  "ogretici": [
+   "kit:nb5_sicak_gulus",
+   "vahran:vadi",
+   "vahran:izci",
+   "vahran:yashka"
+  ],
+  "baskent": [
+   "kit:elentha_liste_satiri_v10_9slice",
+   "kahraman:bust.sancak.warrior.f",
+   "kit:elentha_karakter_karti",
+   "kit:elentha_ana_cerceve_v13_9slice",
+   "kit:buton_ikincil_v9_9slice",
+   "kit:buton_kusan_altin_v9_9slice",
+   "kit:elentha_sehir_basligi",
+   "kit:elentha_alt_kisayol_bari",
+   "kit:elentha_savas_butonu",
+   "kit:elentha_sohbet_cercevesi",
+   "kit:girdi_kutusu_v11_9slice",
+   "kit:nb5_sicak_gulus",
+   "ui:ui_elentha_slot_empty"
+  ],
+  "karakter_sec": [
+   "kit:nb5_sicak_gulus",
+   "sahne:secim-elentha",
+   "kahraman:sancak.warrior.f",
+   "kit:elentha_liste_satiri_v10_9slice",
+   "kit:buton_ikincil_v9_9slice",
+   "kit:nb4_pirinc",
+   "kahraman:bust.sancak.warrior.f",
+   "kit:buton_kusan_altin_v9_9slice"
+  ],
+  "baskent2": [
+   "kit:elentha_liste_satiri_v10_9slice",
+   "kahraman:bust.sancak.warrior.f",
+   "kit:elentha_karakter_karti",
+   "kit:elentha_ana_cerceve_v13_9slice",
+   "kit:buton_ikincil_v9_9slice",
+   "kit:buton_kusan_altin_v9_9slice",
+   "kit:elentha_sehir_basligi",
+   "kit:elentha_alt_kisayol_bari",
+   "kit:elentha_savas_butonu",
+   "kit:elentha_sohbet_cercevesi",
+   "kit:girdi_kutusu_v11_9slice",
+   "kit:nb5_sicak_gulus",
+   "ui:ui_elentha_slot_empty"
+  ]
+ }
+}
