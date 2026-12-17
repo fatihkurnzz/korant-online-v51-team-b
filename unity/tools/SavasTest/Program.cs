@@ -383,6 +383,7 @@ static class Program
             }
             case SancakPuaniOlayi sp:
                 Say(ok, "bannerPoint");
+                Dogru(sp.Duyuru==(Ti("n")+1)+". nokta · "+(sp.Kazanan=="A"?"Zafer":sp.Kazanan=="B"?"Yenilgi":"Berabere"), yer+" nokta duyurusu");
                 Dogru(t == "bannerPoint" && sp.Dalga == Ti("n") && sp.Kazanan == SavasJson.Metin(h, "winner"), yer + " bannerPoint");
                 break;
             case BitisOlayi bt:
@@ -792,6 +793,7 @@ static class Program
         int n = 0, atlama = 0;
         foreach (var sn in senaryolar.Where(s => s.Olaylar != null && s.Adimlar[0].Birimler != null))
         {
+            int biz=0, rakip=0;
             var tamO = OrtamKur(sn);
             var atO = OrtamKur(sn);
             var tamK = new Kayitci { Durum = tamO.Durum };
@@ -807,6 +809,13 @@ static class Program
                 double kes = r.NextDouble() * 3; // 0..3 sn oynat, sonra atla (bazen hiç oynamadan)
                 for (double t = 0; t < kes && !at.Bos; t += 0.02) at.Ilerle(0.02f);
                 if (!at.Bos) { at.Atla(); atlama++; }
+                foreach(var nokta in sn.Olaylar[ai].OfType<SancakPuaniOlayi>())
+                {
+                    if(nokta.Kazanan=="A") biz++;
+                    if(nokta.Kazanan=="B") rakip++;
+                }
+                Dogru(tamO.Durum.Biz==biz && tamO.Durum.Rakip==rakip && atO.Durum.Biz==biz && atO.Durum.Rakip==rakip,
+                    sn.Ad+" · Sancak puanı ve atlama");
                 Dogru(at.Bos, sn.Ad + ": atladıktan sonra kuyruk boş değil");
                 string yer = sn.Ad + "/" + ai;
                 Dogru(DurumMetni(tamO.Durum) == DurumMetni(atO.Durum), yer + ": atlanan durum farklı");

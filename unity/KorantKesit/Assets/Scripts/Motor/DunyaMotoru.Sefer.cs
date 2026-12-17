@@ -13,22 +13,28 @@ import { ANIT,bracketOf } from './anit.js';
 import { FACTIONS,factionBonus,withPct } from './content.js';
 import { blessAkcePct } from './nufus.js';
 
-function anitOnizle(p,now,row,link) {
-  const br=bracketOf(p.lvl), kalan=Math.max(0,ANIT.daily-used(p,'anit'));
-  const engel=p.lvl<ANIT.minLevel?'Sv. '+ANIT.minLevel+' gerekli':p.battle?'Savaş sürüyor':
+function halkKarsilasmasi(p,now,row,link,kip) {
+  const sancak=kip==='banner', ad=sancak?'Sancak Savaşı':ANIT.name;
+  const seviyeSiniri=sancak?UNLOCK.banner:ANIT.minLevel, gunluk=sancak?5:ANIT.daily;
+  const kalan=Math.max(0,gunluk-used(p,kip));
+  const engel=p.lvl<seviyeSiniri?'Sv. '+seviyeSiniri+' gerekli':p.battle?'Savaş sürüyor':
     nobetLocked(p,now)?'Nöbet sürüyor':kesifActive(p,now)?'Keşif sürüyor':kalan===0?'Hak bitti':'';
   const rakip=p.faction==='ocak'?'sancak':'ocak';
+  const br=bracketOf(p.lvl);
   const seviye=br?br.min+'–'+br.max:ANIT.minLevel+'+';
   const oran=factionBonus(p.faction).battleAkce+blessAkcePct(p);
   const odul=r=>Math.round(withPct(p.lvl*r.akcePer,oran))+' Akçe · '+r.san+' Şan';
-  const hak='Günlük hak '+kalan+'/'+ANIT.daily+' · '+ANIT.side+' × '+ANIT.side+' · '+ANIT.rounds+' raunt · Sv. '+seviye;
-  row(ANIT.name,engel||'Savaşa gir',engel?null:{type:'battle.start',mode:'anit'},'',
-    ANIT.mon+' · '+hak+'\nGirişte bir hak kullanılır. Savaşa girilsin mi?');
+  const hak='Günlük hak '+kalan+'/'+gunluk+' · '+(sancak?'4 × 4 · 3 raunt · 80 hamle/raunt':
+    ANIT.side+' × '+ANIT.side+' · '+ANIT.rounds+' raunt · Sv. '+seviye);
+  row(ad,engel||'Savaşa gir',engel?null:{type:'battle.start',mode:kip},'',
+    ad+' · '+hak+'\nGirişte bir hak kullanılır. Savaşa girilsin mi?');
   link('Karakter','karakter');
-  row('Sınır Anıtı','Kurallar',null,'anitKurallar');
-  return {baslik:ANIT.name,kimlik:'anit_'+rakip,dost:'anit_'+p.faction,
+  row(ad,'Kurallar',null,kip+'Kurallar');
+  return {baslik:ad,kimlik:'anit_'+rakip,dost:'anit_'+p.faction,
     ordu:FACTIONS[p.faction].name,rakip:FACTIONS[rakip].name,hak,kalan,
-    zafer:odul(ANIT.reward.win),yenilgi:odul(ANIT.reward.lose),ek:'Rakip başına +'+ANIT.reward.perKill+' Şan'};
+    odul:sancak?'Savaş sonu 10 Şan · Alınan nokta başına +20 Şan':
+      'Zafer '+odul(ANIT.reward.win)+'     Yenilgi '+odul(ANIT.reward.lose),
+    ek:sancak?'2 nokta ile zafer':'Rakip başına +'+ANIT.reward.perKill+' Şan'};
 }
 
 function olasiGanimet(x) {

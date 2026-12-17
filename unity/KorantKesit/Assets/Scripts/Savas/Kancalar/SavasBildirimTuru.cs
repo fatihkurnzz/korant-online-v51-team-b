@@ -16,7 +16,7 @@ namespace Korant.Savas
         Sakinma,
         /// <summary>Anıt raundu (Deger: raunt, Deger2: toplam).</summary>
         AnitRaunt,
-        /// <summary>Sancak puanı (Metin: kazanan taraf, Deger: dalga).</summary>
+        /// <summary>Sancak puanı (Metin: duyuru, Deger: biz, Deger2: rakip).</summary>
         SancakPuani,
         /// <summary>Yoldaş hamlesi (Metin: yoldaş adı).</summary>
         Yoldas,

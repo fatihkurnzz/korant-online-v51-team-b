@@ -11,7 +11,7 @@ namespace Korant.Sahne
         [Serializable] class Dusus { public string ad,ikon; public int derece; }
         [Serializable] class Karsilasma
         {
-            public string rakip,kimlik,bilgi,hak,dost,ordu,zafer,yenilgi,ek;
+            public string rakip,kimlik,bilgi,hak,dost,ordu,odul,ek;
             public int yildiz,kalan;
             public Dusus[] ganimet;
             public string[] dalgalar;
@@ -68,7 +68,7 @@ namespace Korant.Sahne
                 return kart;
             }
             var sol=Taraf(0,vsDost,()=>Calistir(()=>SatirSec(1)));
-            var sag=Taraf(.5f,vsDusman,()=>Calistir(()=>HedefAc(bolum=="anit"?"anitKurallar":"dalgalar:"+bolum.Substring(3))));
+            var sag=Taraf(.5f,vsDusman,()=>Calistir(()=>HedefAc(sancakAcik?bolum+"Kurallar":"dalgalar:"+bolum.Substring(3))));
             vsKisi=Resim(sol,0,.01f,.36f,.98f);
             vsRakip=Resim(sag,.64f,.01f,.36f,.98f);
             vsSol=Yazi(sol,"",.355f,.06f,.49f,.88f,25,true);
@@ -120,14 +120,14 @@ namespace Korant.Sahne
         {
             GizleSatir();
             vsAlan.SetActive(true);
-            sancakAcik=bolum=="anit";
+            sancakAcik=!string.IsNullOrEmpty(v.dost);
             DokuAta(vsKisi,sancakAcik?Resources.Load<Texture2D>("KorantSefer/"+v.dost):onizleme);
             DokuAta(vsRakip,Resources.Load<Texture2D>("KorantSefer/"+v.kimlik));
             var h=icerik.hud;
             vsSol.text=sancakAcik?v.ordu+"\nSen · Sv. "+h.seviye+"\nKarakter ›":h.ad+" · Sv. "+h.seviye+"\nGüç "+h.guc+"\nKarakter ›";
             vsSag.text=sancakAcik?v.rakip+"\nRakip\nKurallar ›":v.rakip+"\n"+v.bilgi+"\n"+v.dalgalar.Length+" dalga ›";
             vsBilgi.text=sancakAcik?v.hak+" · "+v.ek:v.yildiz+"/3 yıldız · "+v.kalan+" sefer hakkı"+(string.IsNullOrEmpty(v.hak)?"":" · "+v.hak);
-            vsOdul.text=sancakAcik?"Zafer "+v.zafer+"     Yenilgi "+v.yenilgi:"";
+            vsOdul.text=v.odul??"";
             vsGanimet.enabled=!sancakAcik && v.ganimet.Length>0;
             for(int i=0;i<vsResim.Length;i++)
             {

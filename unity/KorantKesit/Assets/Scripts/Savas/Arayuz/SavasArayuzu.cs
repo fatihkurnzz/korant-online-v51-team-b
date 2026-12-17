@@ -414,10 +414,16 @@ namespace Korant.Savas.Arayuz
             _beceriCubugu?.Etkilesim(true);
         }
 
+        int _biz, _rakip;
         public void DalgaDegisti(int dalga, int toplam)
         {
             var d = _model.DalgaDegisti(dalga, toplam);
-            if ((d & HudDegisiklik.Dalga) != 0 && _dalga != null) _dalga.Ayarla(dalga, toplam, _yerelKayit?.Kip=="anit");
+            if ((d & HudDegisiklik.Dalga) != 0 && _dalga != null)
+            {
+                if (dalga==0) _biz = _rakip = 0;
+                if (_yerelKayit?.Kip=="banner") _dalga.Sancak(dalga, toplam, _biz, _rakip);
+                else _dalga.Ayarla(dalga, toplam, _yerelKayit?.Kip=="anit");
+            }
             if (dalga == 0 && _acilisKarti != null)
                 _acilisKarti.Ac(null, _ayarlar.jeton.zaman.acilisSn, _hiz, _olcekleyici != null ? _olcekleyici.CssGen : 0f);
             KartlariYaz(d);
@@ -444,11 +450,16 @@ namespace Korant.Savas.Arayuz
                     _bossCubugu?.Evre(b.Metin);
                     DuyuruGoster("boss_uyari", b.Metin);
                     break;
+                case SavasBildirimTuru.SancakPuani:
+                    _biz = (int)b.Deger;
+                    _rakip = (int)b.Deger2;
+                    _dalga?.Sancak(_model.Dalga, _model.DalgaSayisi, _biz, _rakip);
+                    if (!string.IsNullOrEmpty(b.Metin)) DuyuruGoster("oyuncu", b.Metin);
+                    break;
                 case SavasBildirimTuru.Yoldas:
                 case SavasBildirimTuru.SonKarsilik:
                 case SavasBildirimTuru.SiraItme:
                 case SavasBildirimTuru.AnitRaunt:
-                case SavasBildirimTuru.SancakPuani:
                     if (!string.IsNullOrEmpty(b.Metin))
                         DuyuruGoster(b.Birim != null && b.Birim.Sablon != null && b.Birim.Sablon.Taraf == 'B' ? "dusman" : "oyuncu", b.Metin);
                     break;

@@ -7,5 +7,6 @@ namespace Korant.Savas
 
         public int Dalga { get; internal set; }
         public string Kazanan { get; internal set; }
+        public string Duyuru => (Dalga+1)+". nokta · "+(Kazanan=="A"?"Zafer":Kazanan=="B"?"Yenilgi":"Berabere");
     }
 }

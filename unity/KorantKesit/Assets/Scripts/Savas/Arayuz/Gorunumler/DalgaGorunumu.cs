@@ -30,6 +30,11 @@ namespace Korant.Savas.Arayuz
             else _buyuk.Yaz(anit?"Anıt":Ayarlar.tekDalgaMetni);
         }
 
+        public void Sancak(int dalga, int toplam, int biz, int rakip)
+        {
+            _buyuk?.Yaz("R"+(dalga+1)+"/"+toplam+" · "+biz+"–"+rakip);
+        }
+
         /// <summary>İçerik genişliği (dalga kabı max-content): çıkış düğmesi bunun sağına yerleşir.</summary>
         public float IcerikGenisligi => _buyuk != null && _buyuk.Yazi != null ? _buyuk.Yazi.preferredWidth : 0f;
     }

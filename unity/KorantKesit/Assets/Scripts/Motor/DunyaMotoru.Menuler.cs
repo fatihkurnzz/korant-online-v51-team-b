@@ -150,7 +150,13 @@ function panel(p,key,now,data) {
       const a=data.anit;
       puan='Puan '+a.pts.A+'–'+a.pts.B+' · Anıt payın %'+String(a.share).replace('.',',');
       return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:false,
-        anit:(a.monDown?'Anıt yıkıldı':'Anıt ayakta')+' · Hasar '+a.dmg.A+' / '+a.dmg.B});
+        ayrinti:(a.monDown?'Anıt yıkıldı':'Anıt ayakta')+' · Hasar '+a.dmg.A+' / '+a.dmg.B});
+    }
+    if(data.mode==='banner') {
+      const ad={A:'Zafer',B:'Yenilgi',D:'Berabere'};
+      puan='Sancak · '+data.points+'/3 nokta';
+      return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true,
+        ayrinti:data.pointResults?.map((x,i)=>(i+1)+'. '+ad[x]).join(' · ')||'Sancak Savaşı'});
     }
     if(data.mode==='siege') puan='Hisar · '+data.score+' kuşatma puanı';
     return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
@@ -361,8 +367,8 @@ function panel(p,key,now,data) {
       if(key==='nobet') {
         nobet=kristalNobeti(p,now,data,row);
         baslik=nobet.baslik;
-      } else if(key==='anit') {
-        vs=anitOnizle(p,now,row,link);
+      } else if(key==='anit'||key==='banner') {
+        vs=halkKarsilasmasi(p,now,row,link,key);
         baslik=vs.baslik;
       } else if(key.startsWith('vs:')) {
         vs=seferOnizle(p,key,now,data,row,link);

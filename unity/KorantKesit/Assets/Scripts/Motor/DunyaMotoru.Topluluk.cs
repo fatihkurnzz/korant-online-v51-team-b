@@ -30,6 +30,7 @@ function meydan(p,now,row,data) {
   row('Rakipleri yenile · '+(bedel?bedel+' Akçe':'Ücretsiz'),p.akce<bedel?'Akçe yetersiz':'Yenile',
     p.akce<bedel?null:{type:'arena.list',refresh:true},'',
     bedel?'Listeyi şimdi yenilemek için '+bedel+' Akçe harcansın mı?':'Rakip listesi ücretsiz yenilensin mi?');
+  row('Sancak Savaşı · 3 kontrol noktası','Karşılaşma',null,'banner');
   return 'Meydan';
 }
 

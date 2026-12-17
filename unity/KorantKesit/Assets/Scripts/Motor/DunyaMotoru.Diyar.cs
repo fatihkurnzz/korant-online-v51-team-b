@@ -106,6 +106,14 @@ function diyar(p,key,now,row,link,al,data) {
       link(NOBET.name+' · Kül Kristali’ni koru','nobet');
       link(ANIT.name+' · '+ANIT.mon,'anit');
       return 'Şaman Yashka';
+    case 'bannerKurallar':
+      row('Her iki takımda dört sınıftan birer kahraman bulunur. Üç müttefikin otomatik oynar.');
+      row('Üç kontrol noktasının her biri için ayrı bir raunt oynanır. İki nokta alan kazanır.');
+      row('Raunt en fazla 80 hamle sürer. Süre dolduğunda ortalama kalan can oranı yüksek olan taraf kazanır.');
+      row('Eşitlikte nokta iki tarafa da yazılmaz. İki nokta alan olmazsa savaş berabere biter.');
+      row('Yeni rauntta takımın yenilenir. Düşenler geri döner ve beceriler hazır olur.');
+      row('Savaş sonunda 10 Şan ve aldığın her nokta için 20 Şan daha kazanırsın.');
+      return 'Sancak Savaşı · Kurallar';
     case 'anitKurallar':
       row(ANIT.side+' kişilik iki takım · '+ANIT.rounds+' raunt. Her canlı kahraman rauntta bir kez oynar.');
       row('İki taraf da anıta saldırabilir. Diğer kahramanları yapay zekâ yönetir.');

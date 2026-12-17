@@ -184,7 +184,9 @@ namespace Korant.Savas
                 {
                     var s = (SancakPuaniOlayi)ip.Olay;
                     SahnedenKalkanlariBirak();
-                    if (!atlandi) { Efekt(ip, null, null); _arayuz.Bildir(new SavasBildirimi(SavasBildirimTuru.SancakPuani, null, s.Kazanan, s.Dalga)); }
+                    if (!atlandi) Efekt(ip, null, null);
+                    // Kayıt oynatılırken skoru kur, eski duyuruları gösterme.
+                    _arayuz.Bildir(new SavasBildirimi(SavasBildirimTuru.SancakPuani, null, atlandi ? null : s.Duyuru, _durum.Biz, _durum.Rakip));
                     break;
                 }
                 case IpucuTuru.SavasBitti:

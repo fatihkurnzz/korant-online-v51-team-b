@@ -142,10 +142,10 @@ static class AnitTest
             an+=6000;
             var r=await Yap(bitir);
             Bekle(JsonNode.DeepEquals(JsonNode.Parse(r.SonucJson),q),"Sonuç ve ödül");
-            Bekle(((string)vs[(bool)q["win"]?"zafer":"yenilgi"]).StartsWith(q["akce"]+" Akçe"),"Önizleme tutarı");
+            Bekle(((string)vs["odul"]).Contains(((bool)q["win"]?"Zafer ":"Yenilgi ")+q["akce"]+" Akçe"),"Önizleme tutarı");
             var rapor=JsonNode.Parse(await d.Menu(e,r.DurumJson,"savasOdulu",an,r.SonucJson));
             Bekle(((string)rapor["puan"]).Contains("%"+q["anit"]["share"].ToString().Replace('.',',')) &&
-                ((string)rapor["anit"]).Contains((bool)q["anit"]["monDown"]?"yıkıldı":"ayakta") &&
+                ((string)rapor["ayrinti"]).Contains((bool)q["anit"]["monDown"]?"yıkıldı":"ayakta") &&
                 rapor["satirlar"].AsArray().Count>0,"Sonuç kartı");
             var son=await Panel("anit",r.DurumJson);
             Bekle((int)son["vs"]["kalan"]==(int)vs["kalan"]-1,"Tek hak");

@@ -24,6 +24,8 @@ namespace Korant.Savas
         public IReadOnlyList<BirimGorselDurumu> Birimler => _sirali;
         public int Dalga { get; private set; } = -1;
         public int DalgaSayisi { get; private set; }
+        public int Biz { get; private set; }
+        public int Rakip { get; private set; }
         public int AktifBirim { get; private set; }
         public int Raunt { get; private set; }
         public int RauntSayisi { get; private set; }
@@ -93,7 +95,7 @@ namespace Korant.Savas
                     return GorselDegisim.Can;
                 }
                 case IpucuTuru.AnitOlayi: return Anit((AnitOlayi)ip.Olay);
-                case IpucuTuru.SancakPuani: return Sancak();
+                case IpucuTuru.SancakPuani: return Sancak((SancakPuaniOlayi)ip.Olay);
                 case IpucuTuru.SavasBitti:
                     Kazanan = ((BitisOlayi)ip.Olay).Kazanan;
                     return GorselDegisim.Bitti;
@@ -106,6 +108,7 @@ namespace Korant.Savas
 
         GorselDegisim DalgaGirisi(DalgaOlayi d)
         {
+            if (d.No==0) Biz = Rakip = 0;
             Dalga = d.No;
             DalgaSayisi = d.Toplam;
             if (d.No == 0)
@@ -231,8 +234,10 @@ namespace Korant.Savas
         }
 
         // Sancak kipi: tur bitince (son tur değilse) sahadaki rakipler ölüm sayılmadan kaldırılır, sonra yeni dalga doğar.
-        GorselDegisim Sancak()
+        GorselDegisim Sancak(SancakPuaniOlayi s)
         {
+            if (s.Kazanan=="A") Biz++;
+            if (s.Kazanan=="B") Rakip++;
             if (Dalga + 1 >= DalgaSayisi) return GorselDegisim.Yok;
             for (int i = 0; i < _sirali.Count; i++)
             {

@@ -122,6 +122,12 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### Sancak Savaşı
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --meydan` iki halkta Meydan yolunu, 39/40 seviye kilidini, Sancak ve Meydan haklarının ayrımını, ilk hamleden dönüşü, üç kontrol noktasını, Şan ödülünü ve gün devrini sınar. Beraberlik kartı için ayrıca örnek veri kullanılır. `SavasTest` tam oynatma ile atlama sonrasındaki skoru olaylarla karşılaştırır.
+
+Unity ve cihazda Meydan üzerinden Sancak Savaşı’nı aç. Üç rauntta takımın yenilenmesini, 1× hızı, kontrol noktası duyurularını, eski kayıttan dönüşte skorun korunmasını ve sonuçta üç noktanın ayrı gösterimini denetle.
+
 ### Anıt Savaşı
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --anit` iki halkta 19. seviye kilidini ve beş kuşakta 13 savaşı sınar. Sentetik başlangıç kayıtlarından üretilen Node olayları, puanlar, anıt hasarı, ilk hamleden dönüş, son ödül ve kalıcı kayıt C# köprüsüyle karşılaştırılır. Tekrar ödül ve son günlük hak denemeleri de kapsanır.

@@ -70,7 +70,18 @@ static class MeydanTest
             var b=m.SavasOku(1);
             Bekle(b.Kip==kip && !b.Muhurlu && b.Hiz(3)==1,"Kip ve hız "+kip);
             var savas=SavasMotoru.Olustur(mod,b.Kurulum);
+            var noktalar=new List<string>();
+            void Oku(AdimSonucu x)
+            {
+                Bekle(x.Anit==null,"Anıt kipleri ayrımı");
+                foreach(var olay in x.Olaylar.Where(t=>(string)t["t"]=="bannerPoint"))
+                {
+                    Bekle(kip=="banner" && (double)olay["n"]==noktalar.Count,"Nokta sırası");
+                    noktalar.Add((string)olay["winner"]);
+                }
+            }
             var r=savas.Baslat();
+            Oku(r);
             int i=0;
             while(r.Bitti==null && i<310)
             {
@@ -78,6 +89,7 @@ static class MeydanTest
                 saat.Simdi+=1000;
                 var hamle=Yap(m.Hamle(b.Id,i++,h.BeceriId,h.HedefId));
                 r=savas.Ilerle(h.BeceriId,h.HedefId,m.Nonce(hamle.SonucJson));
+                Oku(r);
                 if(i!=1) continue;
                 m=DunyaMotoru.Olustur(mod,m.DepoJson());
                 var k=m.SavasOku(1);
@@ -95,7 +107,17 @@ static class MeydanTest
             var s=JsonNode.Parse(sonuc.SonucJson);
             Bekle((bool)s["win"]==(r.Bitti=="A") && m.SavasOku(1)==null,"Sonuç "+kip);
             var kart=Menu("savasOdulu",sonuc);
-            Bekle(((string)kart["puan"]).StartsWith(kip=="arena"?"Meydan · ":"Hisar · "+s["score"]+" ") &&
+            if(kip=="banner")
+            {
+                int puan=noktalar.Count(x=>x=="A");
+                Bekle(noktalar.Count==3 && noktalar.SequenceEqual(s["pointResults"].AsArray().Select(x=>(string)x)) &&
+                    (int)s["points"]==puan && (int)s["stars"]==puan,"Noktalar ve yıldızlar");
+                Bekle((int)s["loot"].AsArray().Single(x=>(string)x["t"]=="san")["n"]==10+puan*20,"Şan ödülü");
+                var ad=noktalar.Select((x,j)=>(j+1)+". "+(x=="A"?"Zafer":x=="B"?"Yenilgi":"Berabere"));
+                Bekle((string)kart["ayrinti"]==string.Join(" · ",ad) && (string)kart["puan"]=="Sancak · "+puan+"/3 nokta"
+                    && (bool)kart["berabere"]==(r.Bitti=="D"),"Üç raunt kartı");
+            }
+            else Bekle(((string)kart["puan"]).StartsWith(kip=="arena"?"Meydan · ":"Hisar · "+s["score"]+" ") &&
                 (bool)kart["berabere"]==(r.Bitti=="D"),"Sonuç kartı "+kip);
             m.DepoYukle(m.DepoJson());
             Red(bitir,"no-battle");
@@ -161,6 +183,37 @@ static class MeydanTest
         Bekle((int)Durum()["arena"]["rating"]==(int)giris["arena"]["rating"]+(int)sonuc["rating"] &&
             (int)Durum()["daily"]["arena"]==1,"Meydan puanı");
         Console.WriteLine("T25 · "+halk+" · 3 rakip, liste sınırı 899999/900000 ms, 100/0 Akçe ve haklar GEÇTİ");
+
+        // Sonuç kartı için örnek veri, kayıt değişmez.
+        var ornek=JsonSerializer.Serialize(new {mode="banner",points=1,draw=true,pointResults=new[]{"A","D","B"}});
+        var beraberlik=JsonNode.Parse(m.Menu(m.OyuncuJson(1),"savasOdulu",saat.Simdi,ornek));
+        Bekle((bool)beraberlik["berabere"] && (string)beraberlik["ayrinti"]=="1. Zafer · 2. Berabere · 3. Yenilgi","Beraberlik kartı");
+        var tabanSancak=m.DepoJson();
+        var oncekiSaat=saat.Simdi;
+        var oncekiTohum=saat.Tohum;
+        const string sancak="{\"type\":\"battle.start\",\"mode\":\"banner\"}";
+        JsonNode Karsilasma(string k="banner")=>JsonNode.Parse(m.Menu(m.OyuncuJson(1),k,saat.Simdi));
+        Bekle((string)Satir(ilkListe,"Sancak Savaşı")["hedef"]=="banner","Meydan yolu");
+        Kur(p=>p["lvl"]=39);
+        Bekle((string)Karsilasma()["rows"][0]["etiket"]=="Sv. 40 gerekli","Sancak kilidi");
+        Red(sancak,"locked");
+        Kur(p=>{ p["lvl"]=40; p["daily"]["banner"]=4; });
+        var on=Karsilasma();
+        Bekle((int)on["vs"]["kalan"]==1 && (string)on["vs"]["dost"]=="anit_"+halk &&
+            (string)on["rows"][2]["hedef"]=="bannerKurallar" && (long)on["yenile"]>saat.Simdi &&
+            Karsilasma("bannerKurallar")["rows"].AsArray().Count==6,"Sancak ekranı");
+        Bekle(Giris(on["rows"][0])==sancak,"Sancak onayı");
+        Yap(sancak);
+        Oyna("banner");
+        Bekle((int)Durum()["daily"]["banner"]==5 && (int)Durum()["daily"]["arena"]==1 &&
+            (string)Karsilasma()["rows"][0]["etiket"]=="Hak bitti","Bağımsız son hak");
+        Red(sancak,"daily-limit");
+        saat.Simdi=(long)on["yenile"];
+        Yap("{\"type\":\"ping\"}");
+        Bekle((int)Karsilasma()["vs"]["kalan"]==5,"Gün devri");
+        m.DepoYukle(tabanSancak);
+        saat.Simdi=oncekiSaat;
+        saat.Tohum=oncekiTohum;
 
         // Aynı haftanın serbest saldırıları ve Cumartesi kuşatması ayrı sayaçlardır.
         const string kusatma="{\"type\":\"battle.start\",\"mode\":\"siege\"}";
