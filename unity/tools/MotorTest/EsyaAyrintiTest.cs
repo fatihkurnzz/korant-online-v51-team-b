@@ -28,6 +28,30 @@ static class EsyaAyrintiTest
         var ilk=m.DepoJson();
         JsonNode Detay(int id) => JsonNode.Parse(m.Menu(p.ToJsonString(),"esyaAyrinti",ortam.Simdi,
             new JsonObject {["id"]=id}.ToJsonString()));
+        var isaret=new OkumaAyarlari();
+        isaret.IsaretDegistir();
+        var adlar=new[]{"Standart","Nadir","Eşsiz"};
+        var adet=new int[3];
+        for(int ilkYuva=0;ilkYuva<ornekler.Count;ilkYuva+=Canta.Kapasite)
+        {
+            var grup=ornekler.Skip(ilkYuva).Take(Canta.Kapasite).ToArray();
+            p["items"]=new JsonArray(grup.Select(x=>x["it"].DeepClone()).ToArray());
+            foreach(string yol in new[]{"canta","anvil"})
+            {
+                var satir=JsonNode.Parse(m.Menu(p.ToJsonString(),yol,ortam.Simdi))["rows"].AsArray();
+                Kontrol(satir.Count==grup.Length,yol+" satır sayısı");
+                foreach(var s in satir)
+                {
+                    var ornek=grup.Single(x=>(int)x["it"]["id"]==(int)s["esyaId"]);
+                    int g=(int)s["derece"];
+                    Kontrol(g>=0 && g<3 && adlar[g]==(string)ornek["derece"] && (string)s["nadirlik"]==adlar[g]
+                        && isaret.Cizgi(g)==g+1,yol+" eşya derecesi");
+                    if(yol=="canta") adet[g]++;
+                }
+            }
+        }
+        Kontrol(adet.All(n=>n>0),"Eksik nadirlik");
+        Console.WriteLine("Çanta ve Büyük Örs · derece işareti ve adı · "+string.Join(" / ",adet)+" GEÇTİ");
         int tavan=0, uzun=0, satirSayisi=0;
         foreach(var ornek in ornekler)
         {

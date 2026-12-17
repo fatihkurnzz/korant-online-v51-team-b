@@ -125,14 +125,16 @@ namespace Korant.Sahne
             geriTus.SetActive(ayrintiSayfa>0);
             sonrakiTus.SetActive(ayrintiSayfa<son);
             dip.text=son==0?"":"Nitelikler "+(ayrintiSayfa+1)+" / "+(son+1);
+            if(okunurluk.RenkIsaretleri)
+                dip.text=(son>0?dip.text+" · ":"")+"! Eksik   * Değişen değer";
             var uyumsuz=new Color(1f,.57f,.45f);
             for(int i=0;i<AyrintiSatir;i++)
             {
                 int j=ayrintiSayfa*AyrintiSatir+i;
                 var s=j<ayrinti.satirlar.Length?ayrinti.satirlar[j]:null;
                 nitelikAdi[i].text=s?.ad??"";
-                mevcutDeger[i].text=s?.once??"";
-                sonrakiDeger[i].text=s?.sonra??"";
+                mevcutDeger[i].text=okunurluk.Deger(s?.once,s?.eksik==true,false);
+                sonrakiDeger[i].text=okunurluk.Deger(s?.sonra,s?.sonraEksik==true,s?.once!=s?.sonra);
                 mevcutDeger[i].color=s?.eksik==true?uyumsuz:Color.white;
                 sonrakiDeger[i].color=s?.sonraEksik==true?uyumsuz:s?.once!=s?.sonra?Altin:Color.white;
             }

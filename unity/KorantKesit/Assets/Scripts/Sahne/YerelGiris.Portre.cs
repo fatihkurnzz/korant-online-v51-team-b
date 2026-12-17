@@ -45,10 +45,9 @@ namespace Korant.Sahne
                 int n=i;
                 var a=ProfilPortresi.Kutu(i,ProfilPortresi.EnCok);
                 var tus=portreTus[i]=Tus(portreAlani.transform,"Profil "+i,a.x,a.y,a.w,a.h,
-                    ()=>Calistir(()=>SatirSec(n)));
+                    ()=>Calistir(()=>SatirSec(n)),punto:23);
                 var etiket=portreEtiket[i]=tus.GetComponentInChildren<Text>();
                 etiket.rectTransform.anchorMax=new Vector2(.94f,.92f);
-                etiket.resizeTextMaxSize=23;
                 var kutu=Alan(tus.transform,"Portre",.045f,.07f,.245f,.86f);
                 var kare=Alan(kutu,"Kare",0,0,1,1);
                 var oran=kare.gameObject.AddComponent<AspectRatioFitter>();

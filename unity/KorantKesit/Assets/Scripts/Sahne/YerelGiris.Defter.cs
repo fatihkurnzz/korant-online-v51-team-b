@@ -19,7 +19,8 @@ namespace Korant.Sahne
             public string ikon,sat,parcala,yuz,kenar;
             public OrsTeklifi ors;
             public Hikaye hikaye;
-            public int esyaId,gerek,akce;
+            public int esyaId,gerek,akce,derece;
+            public string nadirlik;
             public ParcalaTeklifi parcalaBedeli;
             public bool takili,kusan;
             public long son;

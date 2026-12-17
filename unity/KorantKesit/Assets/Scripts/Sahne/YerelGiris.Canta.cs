@@ -17,6 +17,7 @@ namespace Korant.Sahne
         readonly Button[] yuvaTus=new Button[YuvaSayisi];
         readonly RawImage[] esyaResim=new RawImage[YuvaSayisi];
         readonly Text[] esyaDurum=new Text[YuvaSayisi];
+        readonly EsyaIsareti[] esyaIsaret=new EsyaIsareti[YuvaSayisi];
         void DefterBoyutu()
         {
             if(!zemin) return;
@@ -69,6 +70,7 @@ namespace Korant.Sahne
                 esyaResim[i].raycastTarget=false;
                 esyaDurum[i]=Yazi(alanYuva,"",.07f,.07f,.86f,.85f,18,true);
                 esyaDurum[i].alignment=TextAnchor.LowerRight;
+                esyaIsaret[i]=IsaretKur(alanYuva);
             }
             cantaAlan.SetActive(false);
         }
@@ -242,7 +244,8 @@ namespace Korant.Sahne
             seciliYuva=n;
             seciliEsya=s?.esyaId??0;
             esyaAd.text=s==null?"Çanta boş":s.ad+" · #"+s.esyaId;
-            esyaBilgi.text=s==null?"":(s.takili?"Kuşanıldı":"Çantada")+(s.gerek>0?"\nGerekli Sv. "+s.gerek:"");
+            esyaBilgi.text=s==null?"":(s.takili?"Kuşanıldı":"Çantada")+
+                (okunurluk.RenkIsaretleri?" · "+s.nadirlik:"")+(s.gerek>0?"\nGerekli Sv. "+s.gerek:"");
             bool sat=bolum=="canta" && !string.IsNullOrEmpty(s?.sat);
             bool parcala=bolum=="canta" && !string.IsNullOrEmpty(s?.parcala);
             ayrintiTus.SetActive(s!=null);
@@ -257,8 +260,13 @@ namespace Korant.Sahne
             esyaIslem.GetComponentInChildren<Text>(true).text=s?.etiket??"";
             esyaIslem.GetComponent<Button>().interactable=!string.IsNullOrEmpty(s?.komut);
             for(int i=0;i<YuvaSayisi;i++)
-                yuvaTus[i].targetGraphic.color=s!=null && n==i?new Color(.56f,.39f,.13f):
-                    ilk+i<icerik.rows.Length && icerik.rows[ilk+i].takili?new Color(.08f,.28f,.22f):new Color(.04f,.05f,.075f);
+            {
+                var hucre=ilk+i<icerik.rows.Length?icerik.rows[ilk+i]:null;
+                bool secili=s!=null && n==i;
+                yuvaTus[i].targetGraphic.color=secili?new Color(.56f,.39f,.13f):
+                    hucre?.takili==true?new Color(.08f,.28f,.22f):new Color(.04f,.05f,.075f);
+                esyaIsaret[i].Goster(okunurluk.Cizgi(hucre?.derece??-1),secili);
+            }
         }
     }
 }

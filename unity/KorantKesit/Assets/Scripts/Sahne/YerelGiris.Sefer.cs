@@ -31,6 +31,7 @@ namespace Korant.Sahne
         Text vsSol,vsSag,vsBilgi,vsGanimet,vsOdul;
         bool sancakAcik;
         readonly RawImage[] vsResim=new RawImage[4];
+        readonly EsyaIsareti[] vsIsaret=new EsyaIsareti[4];
         readonly Text[] vsAd=new Text[4];
         readonly GameObject[] vsTus=new GameObject[3];
 
@@ -90,6 +91,7 @@ namespace Korant.Sahne
             {
                 float x=.15f+i*.214f;
                 vsResim[i]=Resim(kok,x,.268f,.056f,.13f);
+                vsIsaret[i]=IsaretKur(vsResim[i].transform);
                 vsAd[i]=Yazi(kok,"",x+.058f,.268f,.148f,.13f,18);
                 vsAd[i].alignment=TextAnchor.MiddleLeft;
             }
@@ -198,6 +200,7 @@ namespace Korant.Sahne
                 var d=!etkinlik && i<v.ganimet.Length?v.ganimet[i]:null;
                 DokuAta(vsResim[i],d==null?null:Resources.Load<Texture2D>(d.ikon));
                 vsAd[i].text=d?.ad??"";
+                vsIsaret[i].Goster(okunurluk.Cizgi(d?.derece??-1),false);
                 vsAd[i].color=d?.derece==2?Altin:d?.derece==1?new Color(.56f,.81f,1):Color.white;
             }
             for(int i=0;i<vsTus.Length;i++)

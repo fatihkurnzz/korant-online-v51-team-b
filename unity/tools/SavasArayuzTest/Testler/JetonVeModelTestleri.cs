@@ -312,6 +312,17 @@ namespace Korant.Savas.Arayuz.Testler
         }
 
         [Test]
+        public void DurumIsaretiSadeceBilinenEtkide()
+        {
+            var m=KurulumMetaIcerigi.Coz(File.ReadAllText(Veri.MetaYolu));
+            Assert.AreEqual(("+ ","Güçlenme",true),SayiTurleri.DurumMetni(m,"atkUp",true));
+            Assert.AreEqual(("- ","Zayıflık",false),SayiTurleri.DurumMetni(m,"atkDown",true));
+            Assert.AreEqual(("","Güçlenme",true),SayiTurleri.DurumMetni(m,"atkUp",false));
+            Assert.AreEqual(("","bilinmeyen",false),SayiTurleri.DurumMetni(m,"bilinmeyen",true));
+            Assert.AreEqual(("","sis",false),SayiTurleri.DurumMetni(null,"sis",true));
+        }
+
+        [Test]
         public void KarakterYaziciAyirmasiz()
         {
             var y = new KarakterYazici(16);

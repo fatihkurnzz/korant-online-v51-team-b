@@ -261,7 +261,9 @@ function panel(p,key,now,data) {
           secim.akce=sellPrice(it);
           secim.parcalaBedeli=parcalaTeklifi(it);
         }
-        Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:itemBase(it.b).req||0});
+        const derece=gradeOf(it.b,it.g);
+        Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:itemBase(it.b).req||0,
+          derece,nadirlik:GRADES[derece].name});
       }
       break;
     }

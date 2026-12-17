@@ -31,9 +31,8 @@ namespace Korant.Sahne
             for(int i=0;i<levha.Length;i++)
             {
                 int n=i;
-                levha[i]=Tus(harita.transform,"Levha",0,0,1,1,()=>YerSec(n),()=>false);
+                levha[i]=Tus(harita.transform,"Levha",0,0,1,1,()=>YerSec(n),()=>false,21);
                 levhaAdi[i]=levha[i].GetComponentInChildren<Text>();
-                levhaAdi[i].resizeTextMaxSize=21;
             }
             pencere=Alan(diyar.transform,"Yer",0,0,1,1).gameObject;
             BosTus(pencere.transform,YerKapat);

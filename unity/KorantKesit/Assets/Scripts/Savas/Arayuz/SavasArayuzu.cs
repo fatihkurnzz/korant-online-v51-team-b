@@ -84,6 +84,8 @@ namespace Korant.Savas.Arayuz
         bool _otomatik, _otoIksir;
         float _hiz = 1f;
         bool _yavasBasla;
+        readonly OkumaAyarlari _okuma=new OkumaAyarlari();
+        public float SayiOlcegi=>_okuma.Yuzde*.01f;
         void HizOku()
         {
             var ayar=new ErisimAyarlari(PlayerPrefs.GetInt);
@@ -170,6 +172,7 @@ namespace Korant.Savas.Arayuz
             if (Application.isPlaying) OlaySistemi.Garanti(null); // sahnede yoksa (tıklanabilir düğmeler için gerekli)
             if (_tema != null) _tema.Ayarla(_ayarlar.elenthaTemasi, _ayarlar.kragmirTemasi);
             _model.DusukCanOrani = _ayarlar.jeton.zaman.dusukCanOrani;
+            if(Application.isPlaying) _okuma.Oku(PlayerPrefs.GetInt);
             SayiKaliplariniHazirla();
             foreach (var g in new HudBileseni[]
                      {
@@ -541,11 +544,8 @@ namespace Korant.Savas.Arayuz
 
         void DurumSayisi(BirimGorunumu birim, string kod)
         {
-            string ad = kod;
-            bool iyi = false;
-            if (_meta != null) _meta.Durum(kod, out ad, out iyi);
-            // #overlay .float.st { text-transform: uppercase } — tr büyük harf
-            _y.Sifirla().Ekle(MetinYardimci.BuyukHarf(ad ?? kod));
+            var (onEk,ad,iyi)=SayiTurleri.DurumMetni(_meta,kod,_okuma.RenkIsaretleri);
+            _y.Sifirla().Ekle(onEk).Ekle(MetinYardimci.BuyukHarf(ad));
             SayiGoster(birim, iyi ? "durum_iyi" : "durum_kotu", _y);
         }
 

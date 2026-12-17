@@ -150,11 +150,13 @@ namespace Korant.Savas.Arayuz
 
             float k = UcanSayiEgrisi.K(u.Kalan, a);
             UcanSayiEgrisi.Konum(basX, basY, u.Dx, k, u.Satir, o.CssYuk, a, out var x, out var y);
+            float oran=u.SabitVar?1f:_hud.SayiOlcegi;
+            y+=u.Satir*a.satir*(oran-1f);
             var rt = u.Rt;
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = o.CssdenTuvale(x, y);
-            float s = UcanSayiEgrisi.Olcek(k, a) * o.SabitOlcek;
+            float s = UcanSayiEgrisi.Olcek(k, a) * o.SabitOlcek * oran;
             rt.localScale = new Vector3(s, s, 1f);
             if (u.Grup != null) u.Grup.alpha = UcanSayiEgrisi.Alfa(u.Kalan, a);
         }

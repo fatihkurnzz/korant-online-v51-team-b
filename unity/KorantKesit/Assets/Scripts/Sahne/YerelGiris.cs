@@ -49,6 +49,8 @@ namespace Korant.Sahne
             return r;
         }
 
+        readonly OkumaAyarlari okunurluk=new OkumaAyarlari();
+
         Text Yazi(Transform p, string s, float x, float y, float w, float h, int punto, bool buyuk=false)
         {
             var t = Alan(p,"Metin",x,y,w,h).gameObject.AddComponent<Text>();
@@ -62,18 +64,18 @@ namespace Korant.Sahne
             t.alignment = TextAnchor.MiddleCenter;
             t.color = buyuk ? Altin : Color.white;
             t.raycastTarget = false;
-            t.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1,-2);
+            t.gameObject.AddComponent<OkumaGolgesi>().Kur(t,punto,okunurluk);
             return t;
         }
 
-        GameObject Tus(Transform p, string s, float x,float y,float w,float h,Action islem,Func<bool> secili=null)
+        GameObject Tus(Transform p, string s, float x,float y,float w,float h,Action islem,Func<bool> secili=null,int punto=25)
         {
             var r = Alan(p,s,x,y,w,h);
             var im = r.gameObject.AddComponent<RawImage>();
             var b = r.gameObject.AddComponent<Button>();
             b.targetGraphic = im;
             b.onClick.AddListener(() => { if (!mesgul && !kapandi) islem(); });
-            var t = Yazi(r,s,.035f,.06f,.93f,.88f,25);
+            var t = Yazi(r,s,.035f,.06f,.93f,.88f,punto);
             void Guncelle()
             {
                 bool aktif = secili == null || secili();
@@ -257,6 +259,7 @@ namespace Korant.Sahne
 
         IEnumerator Start()
         {
+            okunurluk.Oku(PlayerPrefs.GetInt);
             ses=gameObject.AddComponent<YerelSes>();
             Kur();
             DiyarKur();

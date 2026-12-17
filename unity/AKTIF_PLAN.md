@@ -226,7 +226,15 @@ Karakter oluşturma, seçim ve şehir menüsünden Ayarlar açılır. Ses ve Eri
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --erisim` altı tercih, eski hız, süre ve kip kilitlerini sınar. `dotnet run -c Release --project unity/tools/SavasTest` oynatma süresini ve olay sırasını karşılaştırır. `dotnet test -c Release unity/tools/SavasArayuzTest` büyük çubukları çentikli ve dar alanlarda sınar.
 
-Android’de yön değişimi, arka plandan dönüş, Canlı Meydan sayacı, cihaz tercihlerinin yeniden açılışta kalması ve sabit kamera ile Cinemachine ayrı kontrol edilecek. Kalabalık savaşta çubukların hedefle ilişkisi ve dokunma doğruluğu açık. Yazı boyutu, kontrast, renk ayırımı, görsel ses ipuçları ve diğer erişilebilirlik seçenekleri ayrıca ele alınacak.
+Android’de yön değişimi, arka plandan dönüş, Canlı Meydan sayacı, cihaz tercihlerinin yeniden açılışta kalması ve sabit kamera ile Cinemachine ayrı kontrol edilecek. Kalabalık savaşta çubukların hedefle ilişkisi ve dokunma doğruluğu açık. Görsel ses ipuçları ve diğer erişilebilirlik seçenekleri ayrıca ele alınacak.
+
+### I19 / I26 · Okuma ve renk işaretleri
+
+Ayarlar → Okuma sekmesinde normal, büyük (%112) ve çok büyük (%125) metin, yüksek kontrast ve renk işaretleri vardır. Bu sekmenin sıfırlaması ses ve savaş ayarlarını korur. Menü metinleri alana sığacak şekilde küçülebilir. Yüzdeler özgün puntoya uygulanır. Savaşta uçan sayı ve etki yazıları aynı ölçeği kullanır. Yüksek kontrast yerel menü metinlerine uygulanır.
+
+Çanta ve Büyük Örs'te seçili hücrenin köşeleri işaretlidir. Renk işaretleri açıldığında eşyanın bir çizgisi Standart, iki çizgisi Nadir, üç çizgisi Eşsiz anlamına gelir. Sefer ganimetlerinde de aynı işaretler kullanılır. Önizlemede ünlem eksik şartı, yıldız değişen değeri gösterir. Savaşta türü bilinen olumlu ve olumsuz etkiler artı ve eksiyle başlar.
+
+`--okuma` on iki ayar birleşimini, `--canta` iki ekranda tüm eşya derecelerini sınar. `SavasArayuzTest` eksik tanım ve olumlu veya olumsuz etkide işaret seçimini denetler. Unity ve cihazda Türkçe metin sığdırma, küçük simgeler, dinamik yazılar, kontrast, çubuklarla çakışma ve kare süresi açık.
 
 ### I27 · Komut kapsamı
 
@@ -234,7 +242,7 @@ Android’de yön değişimi, arka plandan dönüş, Canlı Meydan sayacı, ciha
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
-| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri ve altı cihaz tercihi | Diğer seçenekler, odak ve cihaz doğrulaması |
+| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi | Diğer seçenekler, odak ve cihaz doğrulaması |
 | `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |
 | `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |
 | `kesif`, `kesifSure`, `kesifCik`, `kesifDon`, `kesifAl` | Keşif → Süre ve öngörü → Dönüş veya teslim | Üyelik ve süre sınırı |

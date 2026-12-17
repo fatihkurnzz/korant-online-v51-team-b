@@ -239,6 +239,15 @@ namespace Korant.Savas.Arayuz
     /// <summary>HasarSayisiTuru (Korant.Savas) adı → jeton sayi durumu ve kalıp kaynağı.</summary>
     public static class SayiTurleri
     {
+        public static (string onEk,string ad,bool iyi) DurumMetni(KurulumMetaIcerigi meta,string kod,bool isaret)
+        {
+            string ad=kod;
+            bool iyi=false;
+            bool biliniyor=meta!=null && meta.Durum(kod,out ad,out iyi);
+            string onEk=isaret && biliniyor ? (iyi?"+ ":"- ") : "";
+            return (onEk,ad??kod,iyi);
+        }
+
         /// <param name="renkli">false: web'deki gibi beyaz (efsun/süreli/durum ezilen kuralları); true: renkli önayar.</param>
         public static string Durum(string tur, bool renkli = false)
         {
