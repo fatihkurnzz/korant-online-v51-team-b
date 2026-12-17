@@ -136,13 +136,6 @@ namespace Korant.Varlik
         [MenuItem("Korant/Varlık/Sprite Atlaslarını Oluştur")]
         public static void AtlaslariOlustur()
         {
-            // V2 atlaslar yalnız V2 paketleyici kipinde paketlenir (Project Settings > Editor > Sprite Packer Mode).
-            var v2 = (SpritePackerMode)Enum.Parse(typeof(SpritePackerMode), "SpriteAtlasV2");
-            if (EditorSettings.spritePackerMode != v2)
-            {
-                Debug.Log($"[UiIceAktarim] Sprite Packer Mode {EditorSettings.spritePackerMode} → SpriteAtlasV2");
-                EditorSettings.spritePackerMode = v2;
-            }
             Directory.CreateDirectory(AtlasKlasoru);
 
             var rapor = new List<string>();
@@ -159,48 +152,61 @@ namespace Korant.Varlik
                     .Where(d => d != null).Cast<Object>().ToArray();
 
                 var yol = $"{AtlasKlasoru}/{grup}.spriteatlasv2";
-                var atlas = new SpriteAtlasAsset();
-                atlas.Add(dokular);
-                SpriteAtlasAsset.Save(atlas, yol); // aynı yola yazılır: .meta ve GUID korunur
-                AssetDatabase.ImportAsset(yol, ImportAssetOptions.ForceUpdate);
-
-                var imp = AssetImporter.GetAtPath(yol) as SpriteAtlasImporter;
-                if (imp == null) { rapor.Add(grup + ": SpriteAtlasImporter alınamadı"); continue; }
-                imp.includeInBuild = true;
-                imp.packingSettings = new SpriteAtlasPackingSettings
-                {
-                    blockOffset = 1,
-                    padding = 4,               // ASTC blok kenarı taşmasına karşı (4×4 blok)
-                    enableRotation = false,    // uGUI döndürülmüş sprite'ı desteklemez
-                    enableTightPacking = false // dokuz dilim dikdörtgen ister
-                };
-                imp.textureSettings = new SpriteAtlasTextureSettings
-                {
-                    readable = false,
-                    generateMipMaps = false,
-                    sRGB = true,
-                    filterMode = FilterMode.Bilinear,
-                    anisoLevel = 0
-                };
-                var vars = imp.GetPlatformSettings("DefaultTexturePlatform");
-                vars.maxTextureSize = EnBuyukBoyut;
-                vars.textureCompression = TextureImporterCompression.Compressed;
-                imp.SetPlatformSettings(vars);
-                foreach (var p in MobilPlatformlar)
-                {
-                    var ps = imp.GetPlatformSettings(p);
-                    ps.overridden = true;
-                    ps.maxTextureSize = EnBuyukBoyut;
-                    ps.format = Astc("ASTC_4x4");
-                    ps.textureCompression = TextureImporterCompression.Compressed;
-                    ps.compressionQuality = 100;
-                    imp.SetPlatformSettings(ps);
-                }
-                imp.SaveAndReimport();
+                AtlasYaz(yol, dokular);
                 rapor.Add($"{grup}: {dokular.Length} doku → {yol}");
             }
             AssetDatabase.SaveAssets();
             Debug.Log("[UiIceAktarim] Sprite atlasları:\n" + string.Join("\n", rapor));
+        }
+
+        internal static void AtlasYaz(string yol, Object[] dokular)
+        {
+            if (dokular.Length == 0) throw new InvalidDataException("Boş atlas " + yol);
+            // V2 atlaslar yalnız V2 paketleyici kipinde paketlenir (Project Settings > Editor > Sprite Packer Mode).
+            var v2 = (SpritePackerMode)Enum.Parse(typeof(SpritePackerMode), "SpriteAtlasV2");
+            if (EditorSettings.spritePackerMode != v2)
+            {
+                Debug.Log($"[UiIceAktarim] Sprite Packer Mode {EditorSettings.spritePackerMode} → SpriteAtlasV2");
+                EditorSettings.spritePackerMode = v2;
+            }
+            var atlas = new SpriteAtlasAsset();
+            atlas.Add(dokular);
+            SpriteAtlasAsset.Save(atlas, yol); // aynı yola yazılır: .meta ve GUID korunur
+            AssetDatabase.ImportAsset(yol, ImportAssetOptions.ForceUpdate);
+
+            var imp = AssetImporter.GetAtPath(yol) as SpriteAtlasImporter;
+            if (imp == null) throw new InvalidDataException("Atlas içe aktarılamadı " + yol);
+            imp.includeInBuild = true;
+            imp.packingSettings = new SpriteAtlasPackingSettings
+            {
+                blockOffset = 1,
+                padding = 4,               // ASTC blok kenarı taşmasına karşı (4×4 blok)
+                enableRotation = false,    // uGUI döndürülmüş sprite'ı desteklemez
+                enableTightPacking = false // dokuz dilim dikdörtgen ister
+            };
+            imp.textureSettings = new SpriteAtlasTextureSettings
+            {
+                readable = false,
+                generateMipMaps = false,
+                sRGB = true,
+                filterMode = FilterMode.Bilinear,
+                anisoLevel = 0
+            };
+            var vars = imp.GetPlatformSettings("DefaultTexturePlatform");
+            vars.maxTextureSize = EnBuyukBoyut;
+            vars.textureCompression = TextureImporterCompression.Compressed;
+            imp.SetPlatformSettings(vars);
+            foreach (var p in MobilPlatformlar)
+            {
+                var ps = imp.GetPlatformSettings(p);
+                ps.overridden = true;
+                ps.maxTextureSize = EnBuyukBoyut;
+                ps.format = Astc("ASTC_4x4");
+                ps.textureCompression = TextureImporterCompression.Compressed;
+                ps.compressionQuality = 100;
+                imp.SetPlatformSettings(ps);
+            }
+            imp.SaveAndReimport();
         }
     }
 }

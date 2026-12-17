@@ -67,7 +67,11 @@ Her paketin kopyasında bir bayt değiştirilir. İlk parçanın negatif ve kaym
 
 ## T06 yerel pencere
 
-`node unity/tools/karakter_sahnesi.mjs` iki halkın çerçeve ve başlık kesimlerini `oyun-son/css/astra.css` içinden okuyarak `dilimler.json` üretir. Sıra Elentha çerçeve, Kragmir çerçeve, Elentha başlık ve Kragmir başlıktır. Her kayıtta sol, alt, sağ ve üst kenarların kaynak boyutlarına oranı bulunur. `--denetle` ile denetledikten sonra editörde yerel karakter sahnesini yeniden kur. AndroidYerel bu adımı derleme öncesinde çalıştırır.
+`node unity/tools/karakter_sahnesi.mjs` iki halkın çerçeve ve başlık kesimlerini `oyun-son/css/astra.css` içinden okuyarak `dilimler.json` üretir. Sıra Elentha çerçeve, Kragmir çerçeve, Elentha başlık ve Kragmir başlıktır. Dosya parça adlarını ve sol, alt, sağ, üst kenarların kaynak boyutlarına oranlarını içerir. `--denetle` ile denetledikten sonra editörde yerel karakter sahnesini yeniden kur. AndroidYerel bu adımı derleme öncesinde çalıştırır.
+
+Yerel kurulum dört parçayı `Assets/_Korant/Karakter/YerelPencere.spriteatlasv2` içinde paketler. Elentha ve Kragmir için yerel kaynakları kullanır. Genel arayüzün aynı boyuttaki görselleri ve kesimleri farklı olabilir. Kurulum ad sırasını, atlas üyeliğini, kenarları ve piksel yoğunluğunu denetler. Çanta, örs ve yol kartları aynı çerçeve referansını paylaşır. Eşya simgeleri hâlâ sayfa bazında yüklenir.
+
+Editörde ikinci kurulumda da dört sprite bağlandığını kontrol et. İki halkta çanta ve örsü sırayla aç, sayfa değiştir ve kapat. Frame Debugger ile çerçevedeki atlas dokusunu, Profiler ile bellek ve çizim çağrılarını incele. Özellikle başlık köşelerini ve hücre kenarlarını farklı çözünürlüklerde karşılaştır. Bu kontroller cihazda henüz yapılmadı.
 
 `python3 unity/tools/yazi_dogrula.py` için Python 3 ve fontTools gerekir. Test, yerel kurulumun seçtiği TTF dosyalarında Türkçe harfleri ve yerel menü kaynaklarındaki sabit karakterleri arar. Dinamik metinler, gerçek glif boyutu, taşma, renk ve kenar kalitesi cihazda ayrıca kontrol edilir.
 

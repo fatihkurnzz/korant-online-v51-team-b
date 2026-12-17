@@ -192,9 +192,11 @@ function dilim(h,ad) {
     throw Error(h+' '+ad+' kesim sınırları geçersiz');
   return {x:sol/en,y:alt/boy,z:sag/en,w:ust/boy};
 }
-const kenarlar=['cerceve','kemer'].flatMap(ad=>['sancak','ocak'].map(h=>dilim(h,ad)));
+const pencere=['cerceve','kemer'].flatMap(ad=>['sancak','ocak'].map(h=>[h,ad]));
+const parcalar=pencere.map(([h,ad])=>h+'_'+ad);
+const kenarlar=pencere.map(([h,ad])=>dilim(h,ad));
 const dilimYolu=resolve(hedef,'dilimler.json');
-const dilimJson=JSON.stringify({kenarlar},null,2)+'\n';
+const dilimJson=JSON.stringify({parcalar,kenarlar},null,2)+'\n';
 if(kontrol && readFileSync(dilimYolu,'utf8')!==dilimJson) throw Error('Çerçeve kesimleri değişti');
 if(!kontrol) writeFileSync(dilimYolu,dilimJson);
 for(const [i,f] of ['01-kor.png','02-ay.png','03-can.png','04-sur.png','05-yildiz.png','06-yuva.png','07-tabla.png','08-mahzen.webp'].entries()){

@@ -4,12 +4,14 @@ using Korant.Sahne;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.U2D;
+using UnityEditor.U2D;
 
 namespace Korant.SahneEditor
 {
     public static class YerelKurulum
     {
-        [Serializable] sealed class Dilimler { public Vector4[] kenarlar; }
+        [Serializable] sealed class Dilimler { public string[] parcalar; public Vector4[] kenarlar; }
         [Serializable] sealed class Krallar { public string[] edran, volgar; }
         public const string Yol = "Assets/Scenes/Yerel.unity";
         const string Kok = "Assets/_Korant/Karakter/";
@@ -20,6 +22,63 @@ namespace Korant.SahneEditor
             return sonuc;
         }
         static Texture2D Resim(string ad) => Getir<Texture2D>(Kok + ad + ".png");
+
+        // Sıra, karakter_sahnesi.mjs içindeki kenarlar ve YerelGiris.halk ile aynıdır.
+        static readonly string[] PencereAdlari = { "sancak_cerceve", "ocak_cerceve", "sancak_kemer", "ocak_kemer" };
+        internal static bool PencereParcasi(string yol) =>
+            Array.Exists(PencereAdlari, ad => yol == Kok + ad + ".png");
+
+        static Sprite[] PencereAtlasiniKur()
+        {
+            const string atlasYolu = Kok + "YerelPencere.spriteatlasv2";
+            var veri = JsonUtility.FromJson<Dilimler>(Getir<TextAsset>(Kok+"dilimler.json").text);
+            var kesimler = veri?.kenarlar;
+            if (kesimler == null || kesimler.Length != PencereAdlari.Length || veri.parcalar?.Length != kesimler.Length)
+                throw new InvalidDataException("Pencere kesimleri eksik. node unity/tools/karakter_sahnesi.mjs çalıştırın.");
+
+            var yollar = Array.ConvertAll(PencereAdlari, ad => Kok + ad + ".png");
+            var kenarlar = new Vector4[yollar.Length];
+            var yogunluk = new float[yollar.Length];
+            for (int i = 0; i < yollar.Length; i++)
+            {
+                if (veri.parcalar[i] != PencereAdlari[i])
+                    throw new InvalidDataException("Pencere kesim sırası uyuşmuyor " + yollar[i]);
+                var t = AssetImporter.GetAtPath(yollar[i]) as TextureImporter;
+                if (!t) throw new FileNotFoundException(yollar[i]);
+                t.GetSourceTextureWidthAndHeight(out int en, out int boy);
+                var o = kesimler[i];
+                var k = new Vector4(Mathf.Round(en*o.x), Mathf.Round(boy*o.y),
+                    Mathf.Round(en*o.z), Mathf.Round(boy*o.w));
+                if (!(k.x > 0 && k.y > 0 && k.z > 0 && k.w > 0 && k.x+k.z < en && k.y+k.w < boy))
+                    throw new InvalidDataException("Geçersiz pencere kesimi " + yollar[i]);
+                kenarlar[i] = k;
+                // Önceki Sprite.Create ile aynı ekrandaki yan payı koru.
+                yogunluk[i] = 100f * k.x / (i < 2 ? 64f : 110f);
+                if (t.textureType == TextureImporterType.Sprite && t.spriteImportMode == SpriteImportMode.Single &&
+                    t.spriteBorder == k && Mathf.Approximately(t.spritePixelsPerUnit, yogunluk[i])) continue;
+                t.textureType = TextureImporterType.Sprite;
+                t.spriteImportMode = SpriteImportMode.Single;
+                t.spriteBorder = k;
+                t.spritePixelsPerUnit = yogunluk[i];
+                t.SaveAndReimport();
+            }
+            Korant.Varlik.UiIceAktarim.AtlasYaz(atlasYolu, Array.ConvertAll(yollar, Getir<Texture2D>));
+            var atlas = Getir<SpriteAtlas>(atlasYolu);
+            SpriteAtlasUtility.PackAtlases(new[] { atlas }, EditorUserBuildSettings.activeBuildTarget, false);
+            // Paketleme sprite'ları bellekten çıkarabilir. Sahneye sonrasında yeniden yükle.
+            atlas = Getir<SpriteAtlas>(atlasYolu);
+            var parcalar = Array.ConvertAll(yollar, Getir<Sprite>);
+            if (atlas.spriteCount != parcalar.Length)
+                throw new InvalidDataException("Yerel pencere atlasına dört parça paketlenemedi.");
+            for (int i = 0; i < parcalar.Length; i++)
+            {
+                var sprite = parcalar[i];
+                if (!atlas.CanBindTo(sprite) || sprite.border != kenarlar[i] ||
+                    !Mathf.Approximately(sprite.pixelsPerUnit, yogunluk[i]))
+                    throw new InvalidDataException("Pencere atlası veya kesim uyuşmazlığı " + yollar[i]);
+            }
+            return parcalar;
+        }
 
         [MenuItem("Korant/Yerel karakter sahnesini kur")]
         public static void Menuden()
@@ -62,6 +121,7 @@ namespace Korant.SahneEditor
             for(int i=1;i<=9;i++) GorunusDosyasi("hair_"+i);
             for(int i=1;i<=6;i++) GorunusDosyasi("beard_"+i);
             Texture2D[] Cift(string ek) => new[]{Resim("sancak_"+ek), Resim("ocak_"+ek)};
+            var kabuk = PencereAtlasiniKur();
             var secim = Cift("secim");
             var form = Cift("kur");
             var tus = Cift("dugme");
@@ -100,12 +160,7 @@ namespace Korant.SahneEditor
             giris.olusturma = form;
             giris.dugme = tus;
             giris.satir = satir;
-            var dilimler = JsonUtility.FromJson<Dilimler>(Getir<TextAsset>(Kok+"dilimler.json").text);
-            if (dilimler?.kenarlar == null || dilimler.kenarlar.Length != 4)
-                throw new InvalidDataException("İki halk için çerçeve ve başlık kesimleri gerekli.");
-            giris.kenarlar = dilimler.kenarlar;
-            giris.cerceveler = Cift("cerceve");
-            giris.kemerler = Cift("kemer");
+            giris.kabuk = kabuk;
             giris.yolSimgeleri = new[]{Resim("yol_sefer"),Resim("yol_kesif"),Resim("yol_zindan"),Resim("yol_arena")};
             giris.vsAmblem=Resim("vs_amblem");
             giris.vsDost=Resim("vs_bg_ally");
@@ -122,7 +177,18 @@ namespace Korant.SahneEditor
         {
             if (!assetPath.StartsWith("Assets/_Korant/Karakter/", StringComparison.Ordinal)) return;
             var t = (TextureImporter)assetImporter;
-            t.textureType = TextureImporterType.Default;
+            if (YerelKurulum.PencereParcasi(assetPath))
+            {
+                t.textureType = TextureImporterType.Sprite;
+                t.spriteImportMode = SpriteImportMode.Single;
+                t.npotScale = TextureImporterNPOTScale.None;
+                var ayar = new TextureImporterSettings();
+                t.ReadTextureSettings(ayar);
+                ayar.spriteMeshType = SpriteMeshType.FullRect;
+                ayar.spriteGenerateFallbackPhysicsShape = false;
+                t.SetTextureSettings(ayar);
+            }
+            else t.textureType = TextureImporterType.Default;
             t.mipmapEnabled = false;
             t.isReadable = false;
             t.wrapMode = TextureWrapMode.Clamp;
