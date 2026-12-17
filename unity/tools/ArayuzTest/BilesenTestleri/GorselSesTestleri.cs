@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 
@@ -81,15 +80,13 @@ namespace Korant.Arayuz.Testler
             var adlar=Regex.Matches(tablo,"'([^']+)':");
             Assert.AreEqual(16,adlar.Count);
             foreach(Match m in adlar) Assert.IsNotEmpty(GorselSes.Karsilik(m.Groups[1].Value));
-            using var paket=JsonDocument.Parse(File.ReadAllText(Path.Combine(d.FullName,
-                "unity/KorantKesit/Assets/_Korant/Ses/Resources/ses/olaylar.json")));
+            // Ses paketi Unity hazırlığı sırasında üretilir. CI doğrudan onun kaynağını okur.
+            var metinler=SesKaynakTestleri.WebReplikleri();
             var g=new GorselSes();
             g.AltyaziDegistir();
             int sayi=0;
-            foreach(var o in paket.RootElement.GetProperty("olaylar").EnumerateArray())
+            foreach(var s in metinler.Values)
             {
-                var s=o.GetProperty("metin").GetString();
-                if(string.IsNullOrEmpty(s)) continue;
                 Assert.True(g.Konus(s,0,0));
                 double son=Math.Max(1.8,s.Length*.055);
                 Assert.AreEqual(s,g.Replik(son-.001));

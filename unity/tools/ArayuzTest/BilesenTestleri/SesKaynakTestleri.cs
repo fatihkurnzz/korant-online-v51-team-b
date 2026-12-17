@@ -9,8 +9,7 @@ namespace Korant.Arayuz.Testler
 {
     public class SesKaynakTestleri
     {
-        [Test]
-        public void OtuzAltiReplikGercekWebHaritasiylaEslesir()
+        internal static Dictionary<string,string> WebReplikleri()
         {
             var d=new DirectoryInfo(AppContext.BaseDirectory);
             const string dosya="oyun-son/js/ses-v51-harita.js";
@@ -18,7 +17,13 @@ namespace Korant.Arayuz.Testler
             Assert.NotNull(d);
             const string atama="export const NPC_METIN = ";
             var satir=File.ReadLines(Path.Combine(d.FullName,dosya)).Single(x=>x.StartsWith(atama,StringComparison.Ordinal));
-            var metinler=JsonSerializer.Deserialize<Dictionary<string,string>>(satir.Substring(atama.Length).TrimEnd(';'));
+            return JsonSerializer.Deserialize<Dictionary<string,string>>(satir.Substring(atama.Length).TrimEnd(';'));
+        }
+
+        [Test]
+        public void OtuzAltiReplikGercekWebHaritasiylaEslesir()
+        {
+            var metinler=WebReplikleri();
             var liste=new HashSet<string>();
             var ziyaret=new ZiyaretSesi(ad=>
             {
