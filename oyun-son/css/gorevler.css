@@ -40,7 +40,7 @@
  #game #win.full #page .log-chapter:nth-child(3n+2) h4 {background:linear-gradient(#622927,#2a1218)}
  #game #win.full #page .log-chapter:nth-child(3n) h4 {background:linear-gradient(#384534,#171d16)}
  #game #win.full #page .log-chapter h4 small {font-size:max(11px,.85em);color:#f1e7cd}
- #game #win.full #page .log-chapter h4 strong {font-size:.9em;color:#e6d9b7}
+ #game #win.full #page .log-chapter h4 strong {font-size:max(11px,.9em);color:#e6d9b7}
  #game #win.full #page .log-node {
   position:relative;min-width:44px;min-height:44px;display:grid;justify-items:center;gap:.4em;background:none;border:0;
   font:inherit;color:#f6e0b2;padding:.3em .05em;cursor:pointer;line-height:1.1
@@ -195,7 +195,7 @@
  }
 }
 @layer astra {
- #game #win.full #page .log-detail .log-state {font-size:.95em;color:#8be197}
+ #game #win.full #page .log-detail .log-state {font-size:max(11px,.95em);color:#8be197}
  #game #win.full #page .log-detail.locked .log-state {color:#efb485}
  #game #win.full #page .log-detail .mq-btns .btn:disabled {background:#38332b!important;color:#d7c9b0!important;opacity:1}
  #game #win.full #page .log-detail.ready .mq-btns .btn.blue:enabled {background:#22212b var(--r-buton_ikincil_v9_9slice,none) center/100% 100% no-repeat!important}

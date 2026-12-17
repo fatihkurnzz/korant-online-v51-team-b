@@ -72,7 +72,7 @@
   #game .smug-card .smug-desc {display:none}
   #game .smug-card strong {font-size:1em}
   #game .smug-card .smug-disc {font-size:1em;padding:.1em .2em}
-  #game .smug-art .ico em {font-size:10px!important}
+  #game .smug-art .ico em {font-size:11px!important}
   #game #win.full[data-scr=karaborsa] .frame>header h2 {font-size:1.16em!important}
  }
 }
