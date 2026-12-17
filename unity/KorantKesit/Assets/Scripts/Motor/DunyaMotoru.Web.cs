@@ -37,6 +37,30 @@ function webJson(text) {
   if (JSON.stringify(obj)!==(start ? compact.join('') : text)) throw new Error('kayıp');
   return obj;
 }
+// Yerel açılış ve dışa aktarılmış kayıt için aynı içerik denetimi.
+// Eski sürümlerin eksik alanlarını burada doldurma, göçe bırak.
+function kayitNesnesi(x) { return x!==null && typeof x==='object' && !Array.isArray(x); }
+function oyuncuBicimi(r) {
+  if (!kayitNesnesi(r) || !kayitNesnesi(r.state)) return false;
+  const s=r.state;
+  return typeof s.name==='string' && (s.items===undefined || Array.isArray(s.items)) &&
+    ['heroes','daily'].every(k=>s[k]===undefined || kayitNesnesi(s[k])) &&
+    ['lvl','xp','akce','yakut'].every(k=>s[k]===undefined || Number.isFinite(s[k]));
+}
+function yerelBicim(d) {
+  if (!kayitNesnesi(d) || !Array.isArray(d.players) || !d.players.every(oyuncuBicimi) ||
+      (d.docs!==undefined && !Array.isArray(d.docs))) return false;
+  for (const pair of d.docs || []) {
+    if (!Array.isArray(pair) || typeof pair[0]!=='string' || !Array.isArray(pair[1])) return false;
+    for (const row of pair[1]) {
+      if (!kayitNesnesi(row)) return false;
+      if (row.json===undefined) continue;
+      if (typeof row.json!=='string') return false;
+      try { JSON.parse(row.json); } catch { return false; }
+    }
+  }
+  return true;
+}
 async function webDogrula(text) {
   const z=webJson(text);
   if (!z || !Number.isInteger(z.v)) return 'bicim';
@@ -48,6 +72,7 @@ async function webDogrula(text) {
   if (d.docs===undefined) d.docs=[];
   const ids=new Set(), tokens=new Set(), names=new Set();
   for (const r of d.players) {
+    if (!oyuncuBicimi(r)) return 'icerik';
     if (!poz(r.id) || r.id>2147483647 || r.id>=d.nextId || ids.has(r.id) || !poz(r.ver) ||
         typeof r.token!=='string' || !/^local(#[1-9][0-9]*)?$/.test(r.token) || tokens.has(r.token)) return 'kimlik';
     const p=r.state;
@@ -83,7 +108,7 @@ async function webDogrula(text) {
     collections.add(key);
     const keys=new Set();
     for (const row of rows) {
-      if (typeof row.id!=='string' || !poz(row.ver) || keys.has(row.id)) return 'belge';
+      if (!kayitNesnesi(row) || typeof row.id!=='string' || !poz(row.ver) || keys.has(row.id)) return 'belge';
       keys.add(row.id);
       const doc=webJson(row.json);
       if (key==='acct' && (row.id!=='local' || !Array.isArray(doc.chars) ||
@@ -120,6 +145,7 @@ async function webDogrula(text) {
                 string neden=sonuc.AsString();
                 if(neden=="surum") throw new System.NotSupportedException("Kayıt sürümü desteklenmiyor.");
                 throw new InvalidDataException(neden switch {
+                    "icerik" => "Karakter verileri bozuk. Kaynak dosya korundu.",
                     "savas" => "Yarım savaş bu sürümde güvenle sürdürülemiyor.",
                     "esya" => "Çanta ve kuşanılan eşyalar uyuşmuyor.",
                     "kimlik" => "Yerel hesap ve karakter kimlikleri uyuşmuyor.",

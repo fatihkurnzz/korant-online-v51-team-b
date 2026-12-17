@@ -149,7 +149,15 @@ const K = Object.freeze({
   hamle(id,i,k,h) { return JSON.stringify({type:'battle.act',id,i,c:[k,h]}); },
   nonce(json) { return JSON.parse(json).nz; },
   depo() { return JSON.stringify(store.dump()); },
-  yukle(json) { const s = new MemoryStore(); s.load(JSON.parse(json)); store = s; },
+  yukle(json) {
+    let d;
+    try { d=JSON.parse(json); } catch { return false; }
+    if (!yerelBicim(d)) return false;
+    const s = new MemoryStore();
+    s.load(d);
+    store = s;
+    return true;
+  },
   async oyuncu(id) { const r = await store.byId(id); return r ? JSON.stringify(r.state) : null; },
   hesaplar() { return Object.keys(CALC).filter(k => typeof CALC[k] === 'function'); },
   hesapla(ad, arg) {
@@ -216,7 +224,12 @@ globalThis.KorantDunya = K;
         public string DepoJson() => Cagir("depo").AsString();
 
         /// <summary>Depoyu bir dump JSON'undan baştan kurar.</summary>
-        public void DepoYukle(string depoJson) => Cagir("yukle", new JsString(depoJson ?? throw new ArgumentNullException(nameof(depoJson))));
+        public void DepoYukle(string depoJson)
+        {
+            if (depoJson==null) throw new ArgumentNullException(nameof(depoJson));
+            if (!Cagir("yukle",new JsString(depoJson)).AsBoolean())
+                throw new System.IO.InvalidDataException("Kayıt içeriği okunamadı. Mevcut dünya korundu.");
+        }
 
         /// <summary>Oyuncu kaydının JSON'u (yoksa null).</summary>
         public string OyuncuJson(int oyuncuId)

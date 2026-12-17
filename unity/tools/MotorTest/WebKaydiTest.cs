@@ -34,7 +34,9 @@ static class WebKaydiTest
         Kontrol(p.ExitCode==0,"Node kayıt üretimi");
         using var ornekler=JsonDocument.Parse(veri);
         foreach(var ornek in ornekler.RootElement.EnumerateArray()) await Tur(ornek,mod);
-        await Bozuk(ornekler.RootElement[1].GetProperty("raw").GetString(),mod);
+        string raw=ornekler.RootElement[1].GetProperty("raw").GetString();
+        await Icerik(raw,mod);
+        await Bozuk(raw,mod);
     }
 
     static async Task Tur(JsonElement ornek,Dictionary<string,string> mod)
@@ -184,6 +186,65 @@ static class WebKaydiTest
             Console.WriteLine("T10/T35 · yazma engeli, sağlam yuvayı koruma ve yarım dosyadan dönüş GEÇTİ");
         }
         finally { await d.Kapat(); Directory.Delete(yol,true); }
+    }
+
+    static async Task Icerik(string raw,Dictionary<string,string> mod)
+    {
+        using var kaynak=JsonDocument.Parse(raw);
+        var dump=kaynak.RootElement.GetProperty("dump");
+        var p=dump.GetProperty("players")[0].GetProperty("state");
+        string ilk=dump.GetRawText(), durum=p.GetRawText();
+        var motor=DunyaMotoru.Olustur(mod,ilk);
+        string Degistir(string k,string yeni)
+        {
+            string parca=$"\"{k}\":"+p.GetProperty(k).GetRawText();
+            string son=durum.Replace(parca,$"\"{k}\":"+yeni);
+            using var deneme=JsonDocument.Parse(son);
+            Kontrol(deneme.RootElement.GetProperty(k).GetRawText()==yeni && durum!=son,"İçerik örneği "+k);
+            return ilk.Replace(durum,son);
+        }
+        async Task Reddet(string json)
+        {
+            try { motor.DepoYukle(json); throw new Exception("Bozuk dünya yüklendi"); }
+            catch(InvalidDataException) { }
+            Kontrol(motor.DepoJson()==ilk,"Bozuk yükleme canlı dünyayı değiştirdi");
+            try { await Hazirla(raw.Replace(ilk,json),mod,1800000000000); }
+            catch(InvalidDataException) { return; }
+            throw new Exception("Bozuk içerik aktarılabildi");
+        }
+        foreach(string k in new[]{"lvl","akce","yakut","xp"}) await Reddet(Degistir(k,"\"0\""));
+        await Reddet(Degistir("items","{}"));
+        await Reddet(Degistir("heroes","[]"));
+        await Reddet(Degistir("daily","null"));
+        var belge=dump.GetProperty("docs")[0][1][0].GetProperty("json").GetRawText();
+        await Reddet(ilk.Replace(belge,"\"{\""));
+        // Eksik eski alan, yanlış türden ayrı tutulmalı. Değeri kendiliğinden doldurma.
+        string eski=ilk.Replace(durum,durum.Replace("\"daily\":"+p.GetProperty("daily").GetRawText()+",",""));
+        Kontrol(eski!=ilk,"Eksik alan örneği");
+        motor.DepoYukle(eski);
+        Kontrol(motor.DepoJson()==eski,"Eski dünya açılırken değişti");
+        Kontrol((await Hazirla(raw.Replace(ilk,eski),mod,1800000000000)).KarakterSayisi==3,"Eski kayıt reddedildi");
+
+        // İki yuvanın da özeti doğru. Bozuk içerik sessiz geri alma veya yazım başlatmamalı.
+        string yol=Path.Combine(Path.GetTempPath(),"korant-icerik-"+Guid.NewGuid().ToString("N"));
+        try
+        {
+            using(var depo=new YerelDepo(yol)) { depo.Yaz(ilk); depo.Yaz(Degistir("akce","null")); }
+            var once=Directory.GetFiles(yol,"*.v51").ToDictionary(x=>x,File.ReadAllBytes);
+            Kontrol(once.Count==2,"Yuva sayısı");
+            try
+            {
+                var dunya=await YerelDunya.Ac(yol,mod);
+                await dunya.Kapat();
+                throw new Exception("İçeriği bozuk yuva açıldı");
+            }
+            catch(InvalidDataException) { }
+            using var kontrol=new YerelDepo(yol);
+            Kontrol(once.All(x=>File.ReadAllBytes(x.Key).SequenceEqual(x.Value)) &&
+                !Directory.GetFiles(yol,"*.tmp").Any(),"Yuva koruması");
+            Console.WriteLine("T10 · 8 hatalı içerik reddedildi, eksik günlük alanı kabul edildi, canlı dünya ve iki yuva korundu.");
+        }
+        finally { if(Directory.Exists(yol)) Directory.Delete(yol,true); }
     }
 
     static async Task Bozuk(string raw,Dictionary<string,string> mod)

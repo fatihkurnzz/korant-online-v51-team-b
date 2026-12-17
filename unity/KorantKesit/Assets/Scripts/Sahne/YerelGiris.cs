@@ -305,7 +305,16 @@ namespace Korant.Sahne
         {
             if(kapandi) return;
             Debug.LogError("Yerel dünya: "+e.GetType().Name);
-            durum.text="Dünya açılamadı. Kayıtları korumak için yeniden başlat.";
+            if(dunya==null && (e is InvalidDataException || e is NotSupportedException))
+            {
+                tuslar.gameObject.SetActive(false);
+                isim.text="Kayıt açılamadı";
+                durum.rectTransform.anchorMin=new Vector2(.08f,.28f);
+                durum.rectTransform.anchorMax=new Vector2(.92f,.72f);
+                durum.text=(e is NotSupportedException?"Bu kayıt sürümü desteklenmiyor.":"Kayıt doğrulanamadı.")+
+                    "\nDosyaların korundu. Yeni dünya oluşturulmadı.\nUygulama verilerini silme.";
+            }
+            else durum.text="Dünya açılamadı. Kayıtları korumak için yeniden başlat.";
             kapandi=true;
             tuslar.interactable=false;
             if (dunya!=null) await dunya.Kapat();
