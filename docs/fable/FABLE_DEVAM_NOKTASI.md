@@ -1,3 +1,14 @@
+# V7 kapanış devam noktası (17 Ara 2026, Fable V7 oturumu sonu)
+Tam kayıt: `docs/fable/V7_TESLIM_KAYDI.md` (commit zinciri, kapanış tablosu, ölçümler §5–6). Kod `9da9708d`; sonrası yalnız belge.
+Açık (öncelik sırasıyla):
+1. B4 soğuk başkent 139 sn (sınır 30): `img/r4/astra.bin` + `kit.bin` (17,2 MB) başkenti bekletiyor → üreticide ilk kullanım ekranına göre kayıpsız böl, başkent yalnız kendi dilimini beklesin; `KALICI=1 node tools/perf/acilis_olc.js` ile yeniden ölç.
+2. F04: K-03 Han günlük 2–4 hak ve ölçümü; Köz Sv30/50/65 güven aralıkları; H1 N64 / H2 K1–K4 yeniden koşusu; 65/180/365 gün defteri; Kısa Keşif, premium, Yakut, Karaborsa, Maden incelemesi; F01 Parçala defteri.
+3. GK3-05 kalanı (Avcı derin ödül, avciDeepHero, Çetin/Yaman, Dev Solucan, PATH_KIT); Set Hız ikamesi.
+4. v91–v93 replay 45/768 arena sapması (Meydan tablosu motor sürümü artırılmadan değişmiş).
+5. Koşucular: `ilerleme.js` etkinlik bekçisi kare sayacını ilerleme sayıyor (gelmeyen seçicide askı); sunucu kipi tarayıcı turu çalıştırılamıyor; `olcu.js` sekme kırılması ölçütü iki satırlı sekmelerle uyumsuz; Yashka diyalog dokunma alanı 35–37 px.
+6. Özel Yapıt: gerçek platformda yeniden açılışta kayıt sürekliliği ve telefonda açılış süresi doğrulanmadı (yalnız benzetim).
+7. `icerik/adlar` (Başbuğ) ve EN kaynak taraması: önceden var, onay gerektirir.
+
 # V7 devam noktası (17 Ara 2026, Fable V7 oturumu)
 Başlangıç: `team-b/batu-devam` = Astra `27d44a448225adf16a67db23b720cfaf95604191` (sonrasında commit yok; 7c97e55d ataları içinde). Ek A: 50/50 bayt+SHA aynı (`node tools/v7/ek_a_denetim.mjs`).
 Yapılan (bu commit): Yapıt paketleme engeli §7 — ana ürün değişmeden yalnız Yapıt çıktısında CSS görsel taşıyıcıları (`tools/yapit/uret.mjs` 5c: 630 → 448 dosya, ≤511),
