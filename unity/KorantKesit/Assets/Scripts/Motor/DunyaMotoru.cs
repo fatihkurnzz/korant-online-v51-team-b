@@ -60,12 +60,12 @@ namespace Korant.Motor
         public string DurumJson;
     }
 
-    public sealed class DunyaMotoru
+    public sealed partial class DunyaMotoru
     {
         const string KopruAnahtari = "__korant_dunya.js";
 
         // Önyükleme modülü. GameError → {ok:false,…} zarfı; başka her hata (kural hatası değil, gerçek kusur) C#'a istisna olarak çıkar.
-        const string KopruKaynagi = @"
+        const string KopruKaynagi = MenuKaynagi + @"
 import { dispatch } from './world.js';
 import { charOp } from './account.js';
 import { MemoryStore } from './memstore.js';
@@ -79,6 +79,7 @@ const zarf = o => ({ json: JSON.stringify(o), ok: o.ok, code: o.ok ? null : Stri
   sonuc: o.ok ? JSON.stringify(o.result) : null, durum: o.ok && o.state ? JSON.stringify(o.state) : null });
 const hata = e => { if (e instanceof GameError) return zarf({ ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}) }); throw e; };
 const K = Object.freeze({
+  menu(json,k,now) { return panel(JSON.parse(json),k,now); },
   async gonder(pid, eylem, env) {
     try { const r = await dispatch(store, pid, JSON.parse(eylem), ortam(env)); return zarf({ ok: true, result: r.result ?? null, state: r.state }); }
     catch (e) { return hata(e); }

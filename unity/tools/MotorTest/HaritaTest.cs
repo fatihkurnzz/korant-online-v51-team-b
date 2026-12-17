@@ -34,6 +34,8 @@ static class HaritaTest
                         var a=r.Kutu[i];
                         Kontrol(a.w>0 && a.x>=0 && a.y>=.074f && a.x+a.w<=1.00001f && a.y+a.h<=1.00001f);
                         Kontrol(a.x>=.22f || a.y+a.h<=.86f);
+                        Kontrol(a.x+a.w<=.785f || a.y+a.h<=.89f);
+                        Kontrol(a.y>=.113f || (a.x>=.156f && a.x+a.w<=.844f));
                         for(int j=0;j<i;j++)
                         {
                             var b=r.Kutu[j];

@@ -70,6 +70,7 @@ namespace Korant.Sahne
         void HaritaAc(Oyuncu p)
         {
             gezgin=p;
+            rehberTus.SetActive(p?.tut!=null && string.IsNullOrEmpty(p.tut.end));
             pencere.SetActive(false);
             harita.SetActive(p!=null);
             if(p==null) { rota=null; return; }
@@ -101,6 +102,7 @@ namespace Korant.Sahne
         }
         bool HaritaGeri()
         {
+            if(defter.activeSelf) { KapatDefter(); return true; }
             if(pencere.activeSelf) { pencere.SetActive(false); return true; }
             if(!harita.activeSelf || rota.Yer==0) return false;
             Git(0);
@@ -118,6 +120,7 @@ namespace Korant.Sahne
         void YerSec(int i)
         {
             var n=rota.Noktalar[i];
+            switch(n.Id) { case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
             bool gecit=n.Id=="portal" || n.Id=="gate";
             bool kralMi=n.Id=="king";
             pencere.SetActive(true);
@@ -140,7 +143,6 @@ namespace Korant.Sahne
             al.SetActive(false);
             if(gecit) return;
             if(n.Id=="zaferAniti") { Calistir(()=>Islem("zafer.view")); return; }
-            if(n.Id=="mine") AlTus("mine.collect","Cevher topla");
             if(kralMi)
             {
                 var portre=suret.GetComponentInChildren<RawImage>();
@@ -170,7 +172,6 @@ namespace Korant.Sahne
             if(kapandi || !dunya.Guncel(ekran)) return;
             if(!r.Tamam) { bilgi.text=r.Mesaj??"İşlem yapılamadı."; return; }
             var b=JsonUtility.FromJson<BinaSonuc>(r.SonucJson);
-            if(eylem=="mine.collect") { bilgi.text=b.ore+" cevher topladın."; return; }
             if(eylem=="zafer.claim") { bilgi.text="+"+b.akce+" Akçe   ·   +"+b.energy+" Enerji"; return; }
             bilgi.text=(b.zafer.claimedToday?"Bugünkü ödülünü aldın.":"Günlük ödülün hazır.")+
                 (b.zafer.buffActive?"  Zafer güçlendirmesi etkin.":"");

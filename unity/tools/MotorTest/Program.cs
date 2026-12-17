@@ -29,6 +29,7 @@ static class Program
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var moduller = ModulleriYukle();
         HaritaTest.Sina();
+        MenuTest.Sina(moduller).GetAwaiter().GetResult();
         YerelTest.Sina(moduller).GetAwaiter().GetResult();
         YerelSavasTest.Sina(moduller).GetAwaiter().GetResult();
         if (Array.IndexOf(args, "--yerel") >= 0) return 0;

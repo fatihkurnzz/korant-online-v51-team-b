@@ -345,6 +345,10 @@ namespace Korant.Savas.Arayuz
             return new Dikdortgen(x, y, w, h);
         }
 
+        // Altı beceri ve iki iksir daima aynı sütundadır. Dokunma alanı değişmez.
+        public static float SabitYuvaX(int i, float dolgu, float kenar, float aralik)
+            => dolgu + i * (kenar + Math.Min(2f, aralik));
+
         public BeceriSirasiDuzeni BeceriSirasi(float gen) => Dar(gen) ? beceriDar : beceriGenis;
 
         /// <summary>i. beceri/iksir yuvası (0 = temel, 1-5 etkin beceriler, 6-7 iksirler) CSS px.</summary>

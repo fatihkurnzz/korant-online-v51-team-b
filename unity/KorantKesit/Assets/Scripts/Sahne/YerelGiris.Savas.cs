@@ -57,7 +57,7 @@ namespace Korant.Sahne
                         var odul=JsonUtility.FromJson<Odul>(r.SonucJson);
                         hud.SonucSaglayici=s=>new SonucBilgisi {
                             YalnizDonus=true, Zafer=s.OyuncuKazandi, Yildiz=odul.stars, Akce=odul.akce,
-                            Deneyim="+"+odul.xp+" XP", SehirAdi="Geri dön", AltYazi="Kemikli Koru"
+                            Deneyim="+"+odul.xp+" XP", SehirAdi="Geri dön", AltYazi=gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu"
                         };
                         hud.Bitti(sonuc);
                         bitti=true;

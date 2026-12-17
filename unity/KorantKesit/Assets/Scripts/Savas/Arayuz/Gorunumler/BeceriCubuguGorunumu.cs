@@ -11,7 +11,21 @@ namespace Korant.Savas.Arayuz
     {
         [SerializeField] BeceriYuvasi[] _yuvalar = new BeceriYuvasi[0];
         [SerializeField] IksirDugmesi[] _iksirler = new IksirDugmesi[0];
-        int _seciliYuva = -1;
+        Image[] _kenarlar;
+        static readonly Color Pirinc = new Color(.52f,.43f,.32f);
+        static Image Zemin(Transform kok,string ad,Color renk,float pay)
+        {
+            var r = new GameObject(ad,typeof(RectTransform)).GetComponent<RectTransform>();
+            r.SetParent(kok,false);
+            r.anchorMin=Vector2.zero;
+            r.anchorMax=Vector2.one;
+            r.offsetMin=Vector2.one*pay;
+            r.offsetMax=-Vector2.one*pay;
+            var im=r.gameObject.AddComponent<Image>();
+            im.raycastTarget=false;
+            im.color=renk;
+            return im;
+        }
         bool _dar;
 
         public BeceriYuvasi[] Yuvalar => _yuvalar;
@@ -43,12 +57,13 @@ namespace Korant.Savas.Arayuz
 
         public void Secili(int yuva)
         {
-            _seciliYuva = yuva;
+            if (_kenarlar!=null)
+                for(int i=0;i<_kenarlar.Length;i++)
+                    _kenarlar[i].color=i==yuva?new Color(1f,.76f,.26f):Pirinc;
             Yerlesim(_dar);
         }
 
-        /// <summary>Yuva konumları HudDuzenVerisi'nden (geniş: 50/7/11/8 px, dar: 44/5/8/6 px — ölçümden). Boş yuva
-        /// (jetonda beceri@bos.dugme display:none) ızgarada yer kaplamaz: web'deki gibi kalanlar sola kayar.</summary>
+        // Pasif yuva boş bir metal çerçeve bırakır. Seçim konumu değiştirmez.
         public void Yerlesim(bool dar)
         {
             _dar = dar;
@@ -59,6 +74,17 @@ namespace Korant.Savas.Arayuz
             var kap = P("kap");
             var kapRt = kap != null ? kap.Rt : Rt; // yuvalar kap parçasının çocukları (üretici)
             int toplam = _yuvalar.Length + _iksirler.Length, n = 0;
+            if (_kenarlar==null)
+            {
+                _kenarlar=new Image[toplam];
+                for(int i=0;i<toplam;i++)
+                {
+                    var im=Zemin(kapRt,"Yuva kenarı "+i,Pirinc,0);
+                    im.transform.SetAsFirstSibling();
+                    Zemin(im.transform,"Yuva içi",new Color(.055f,.045f,.045f),2f);
+                    _kenarlar[i]=im;
+                }
+            }
             for (int i = 0; i < toplam; i++)
             {
                 RectTransform rt;
@@ -67,12 +93,16 @@ namespace Korant.Savas.Arayuz
                     var y = _yuvalar[i];
                     bool bos = y.Durum == BeceriDurumlari.Bos;
                     if (y.gameObject.activeSelf == bos) y.gameObject.SetActive(!bos);
-                    if (bos) continue;
+
                     rt = y.Rt;
                 }
                 else rt = _iksirler[i - _yuvalar.Length].Rt;
 
-                float x = s.dolguX + n * (s.yuva + s.aralik) + (i == _seciliYuva ? d.seciliOteleme : 0f);
+                float x = HudDuzenVerisi.SabitYuvaX(i,s.dolguX,s.yuva,s.aralik);
+                var cerceve=_kenarlar[i].rectTransform;
+                cerceve.anchorMin=cerceve.anchorMax=cerceve.pivot=new Vector2(0,1);
+                cerceve.anchoredPosition=new Vector2(x*birim-1,-s.dolguY*birim+1);
+                cerceve.sizeDelta=Vector2.one*(s.yuva*birim+2);
                 rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
                 rt.pivot = new Vector2(0f, 1f);
                 rt.anchoredPosition = new Vector2(x * birim, -s.dolguY * birim);
@@ -81,7 +111,7 @@ namespace Korant.Savas.Arayuz
             }
 
             if (n == 0) return;
-            float siraGen = n * s.yuva + (n - 1) * s.aralik;
+            float siraGen = HudDuzenVerisi.SabitYuvaX(n-1,0,s.yuva,s.aralik)+s.yuva;
             kapRt.sizeDelta = new Vector2((2f * s.dolguX + siraGen) * birim, (2f * s.dolguY + s.yuva) * birim);
             var sira = P("sira");
             if (sira != null)

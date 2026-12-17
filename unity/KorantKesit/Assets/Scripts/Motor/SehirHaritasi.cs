@@ -80,7 +80,7 @@ namespace Korant.Motor
                     float u=t<0?x:t%21*(1-w)/20;
                     float v=t<0?y:.075f+t/21*(.925f-h)/17;
                     float fark=4*(x-u)*(x-u)+(y-v)*(y-v);
-                    if(fark>=enIyi || (u<.225f && v+h>.855f)) continue;
+                    if(fark>=enIyi || (u<.225f && v+h>.855f) || (u+w>.78f && v+h>.885f) || ((u<.16f || u+w>.84f) && v<.118f)) continue;
                     bool uygun=true;
                     for(int j=0;j<i;j++)
                     {

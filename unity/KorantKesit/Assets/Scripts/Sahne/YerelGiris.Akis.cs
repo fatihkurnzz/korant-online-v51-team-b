@@ -59,12 +59,15 @@ namespace Korant.Sahne
             savas=Tus(diyar.transform,"Savaşa gir",.70f,.08f,.26f,.12f,()=>Calistir(Baslat));
             don=Tus(diyar.transform,"Karakterler",.02f,.86f,.20f,.115f,()=>Calistir(Listele));
             HaritaKur();
+            DefterKur();
             diyar.SetActive(false);
         }
 
         async Task Diyar(string json)
         {
             ekran=dunya.YeniEkran();
+            defter.SetActive(false);
+            kayitDurumu=json;
             var p=JsonUtility.FromJson<Oyuncu>(json);
             bool orman=p.tut!=null && string.IsNullOrEmpty(p.tut.end) && p.tut.s<2;
             kazandi=orman && p.tut.s==1 && p.stats!=null && p.stats.wins>0;

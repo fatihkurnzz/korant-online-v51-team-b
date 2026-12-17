@@ -80,6 +80,22 @@ namespace Korant.Savas.Arayuz.Testler
         }
 
         [Test]
+        public void SabitCubukIksirleriSonIkiYuvadaTutar()
+        {
+            foreach(var s in new[]{Veri.Duzen.beceriDar,Veri.Duzen.beceriGenis})
+            {
+                float once=-s.yuva;
+                for(int i=0;i<8;i++)
+                {
+                    float x=HudDuzenVerisi.SabitYuvaX(i,s.dolguX,s.yuva,s.aralik);
+                    Assert.GreaterOrEqual(x-once,s.yuva);
+                    Assert.LessOrEqual(x,s.dolguX+i*(s.yuva+s.aralik));
+                    once=x;
+                }
+            }
+        }
+
+        [Test]
         public void BeceriVeIksirYuvalariWebIleAyni()
         {
             var d = Veri.Duzen;
