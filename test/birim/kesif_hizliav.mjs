@@ -92,6 +92,14 @@ await degis(A, p => { while (p.items.length < C.BAG_LIMIT) p.items.push({ id: p.
 const c0 = await kayit(A); const cl = await act(A, 'kesif.claim', { id: s3.id }); const c1 = await kayit(A);
 ok(c1.akce - c0.akce === s3.akce && c1.items.length === C.BAG_LIMIT && cl.akce === s3.akce, 'dolu çantada ödül eksiksiz teslim edildi');
 await degis(A, p => { p.items.length = 4; });
+// V7 F02: eski (s3) ya da uydurma kimlikle gelen istek yeni etkin keşfi tüketmez/bozmaz
+const s5 = (await act(A, 'kesif.start', { dur: 'k15' })).kesif; now = s5.end + 5;
+const d0 = await kayit(A);
+ok((await act(A, 'kesif.claim', { id: s3.id })).done === true, 'eski kimlik: eski makbuz döner');
+await hata(() => act(A, 'kesif.claim', { id: s5.id + 77 }), 'kesif-id');
+await hata(() => act(A, 'kesif.cancel', { id: s3.id }), 'kesif-id');
+const d1 = await kayit(A); ok(d1.kesif && d1.kesif.id === s5.id && d1.akce === d0.akce && d1.xp === d0.xp, 'etkin keşif ve ödül dokunulmadı');
+ok((await act(A, 'kesif.claim', { id: s5.id })).akce === s5.akce, 'doğru kimlikle ödül bir kez alınır');
 
 // ---------- 3) Premium: 24 saat, 2× başlangıçta sabit, gün değişimi ----------
 const P = await yeni('Kesif P', p => { guclu(p); p.premium = { tier: 1, until: now + 2 * SA }; });

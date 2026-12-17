@@ -18,7 +18,7 @@ export const FACTIONS = {
 
 export const CURRENCY = {
   akce:  { name: 'Akçe',      note: 'Temel para: savaş, satış.' },
-  toz:   { name: 'Örs Tozu',  note: 'Parçalanan eşyadan çıkar; bileği taşı üretir.' },
+  toz:   { name: 'Örs Tozu',  note: 'Emekli: eski stok bir kez Kaba Bileği Taşı’na çevrildi; yeni toz kazanılmaz.', emekli: 1 },
   kulce: { name: 'Külçe',     note: 'Pazar parası (Faz 2).' },
   yakut: { name: 'Yakut',     note: 'Premium para (Faz 2).' },
   san:   { name: 'Şan',       note: 'Arena puanı (Faz 2).' },
@@ -186,7 +186,7 @@ export const QUESTS = [
   { id: 'spin',    name: 'Kader Çarkı’nı çevir',  key: 'spin',  need: 1, reward: { t: 'akce', n: 200 } },
   { id: 'chest',   name: 'Çevrimiçi sandık aç',    key: 'chest', need: 1, reward: { t: 'stone', g: 0, n: 1 } },
   { id: 'fish',    name: 'Bir balık tut',          key: 'fish',  need: 1, reward: { t: 'akce', n: 300 } },
-  { id: 'kesif',   name: 'Keşif ödülü al',         key: 'kesif', need: 1, reward: { t: 'dust', n: 60 } },
+  { id: 'kesif',   name: 'Keşif ödülü al',         key: 'kesif', need: 1, reward: { t: 'stone', g: 0, n: 6 } } /* V7 F01: eski 60 toz = 6 Kaba */,
 ];
 export const QUEST_ALL = { t: 'yakut', n: 15 }; // toplu ödül: QUEST_BONUS_NEED görevin ödülü alınınca (meta.js periodBonusReady)
 // Toplu ödül eşiği: on görevin yedisi. O gün erişilebilen görev sayısı (dönem başı kaydı: p.daily.bonusRequired) yediden azsa
@@ -203,15 +203,15 @@ export const SHOP = [
   { id: 'energy', name: 'Enerji Erzağı', desc: '+60 enerji', cost: 30, max: 3, give: { t: 'energy', n: 60 } },
   { id: 'ticket', name: 'Meydan Bileti', desc: '+5 meydan hakkı', cost: 20, max: 2, give: null },
   { id: 'charm',  name: 'Uğur Muskası', desc: 'Örste +6 ve üstünde seviye kaybını önler', cost: 40, max: 2, give: { t: 'charm', n: 1 } },
-  { id: 'stone2', name: 'Usta Bileği Taşı', desc: 'Eşsiz eşyayı basmak ve su vermek için', cost: 60, max: 2, give: { t: 'stone', g: 2, n: 1 } },
+  { id: 'stone2', name: 'Usta Bileği Taşı', desc: 'Eşsiz eşyayı basmak için', cost: 60, max: 2, give: { t: 'stone', g: 2, n: 1 } },
   { id: 'seal',   name: 'Mühür Taşı', desc: 'Mühürlü Oda anahtarı', cost: 50, max: 2, give: { t: 'seal', n: 1 } },
 ];
 // Meydan Marketi: meydanda kazanılan Şan ile alınır, günlük sınırlı (Raid tarzı arena dükkânı). Kalıcı bonuslar Şan Dükkânı'ndadır (HALL).
 export const ARENA_SHOP = [
   { id: 'a_stone1', name: 'İnce Bileği Taşı', desc: 'Nadir eşya basmak için', cost: 120, max: 3, give: { t: 'stone', g: 1, n: 1 } },
-  { id: 'a_stone2', name: 'Usta Bileği Taşı', desc: 'Eşsiz eşyayı basmak ve su vermek için', cost: 400, max: 1, give: { t: 'stone', g: 2, n: 1 } },
+  { id: 'a_stone2', name: 'Usta Bileği Taşı', desc: 'Eşsiz eşyayı basmak için', cost: 400, max: 1, give: { t: 'stone', g: 2, n: 1 } },
   { id: 'a_charm',  name: 'Uğur Muskası', desc: '+6 ve üstünde seviye kaybını önler', cost: 300, max: 1, give: { t: 'charm', n: 1 } },
-  { id: 'a_dust',   name: 'Örs Tozu Kesesi', desc: '+150 Örs Tozu', cost: 90, max: 3, give: { t: 'dust', n: 150 } },
+  { id: 'a_dust',   name: '15 Kaba Bileği Taşı', desc: '+15 Kaba Bileği Taşı', cost: 90, max: 3, give: { t: 'stone', g: 0, n: 15 } }, // V7 F01: eski 150 toz; kimlik ve alım sayacı korunur
   { id: 'a_energy', name: 'Savaşçı Erzağı', desc: '+30 enerji', cost: 80, max: 2, give: { t: 'energy', n: 30 } },
   { id: 'a_seal',   name: 'Mühür Taşı', desc: 'Mühürlü Oda anahtarı', cost: 350, max: 1, give: { t: 'seal', n: 1 } },
   { id: 'a_ticket', name: 'Meydan Bileti', desc: '+2 meydan hakkı', cost: 150, max: 1, give: null, tickets: 2 },
@@ -239,7 +239,7 @@ export const WHEEL = { cost: 10, pool: [
 export const WHEEL_FREE = { perDay: 1, pool: [
   { w: 30, name: '300 Akçe', give: { t: 'akce', n: 300 } },
   { w: 22, name: '2 Kaba Bileği Taşı', give: { t: 'stone', g: 0, n: 2 } },
-  { w: 18, name: '40 Örs Tozu', give: { t: 'dust', n: 40 } },
+  { w: 18, name: '4 Kaba Bileği Taşı', give: { t: 'stone', g: 0, n: 4 } }, // V7 F01: eski 40 toz
   { w: 12, name: 'İnce Bileği Taşı', give: { t: 'stone', g: 1, n: 1 } },
   { w: 8,  name: '3 Yakut', give: { t: 'yakut', n: 3 } },
   { w: 6,  name: 'Standart kademe eşyası', give: 'gear' },
@@ -287,7 +287,7 @@ export const WAR_BONUS = { name: 'Üstün Irk', drop: 20, days: 3 };
 export const warBonusLine = `${WAR_BONUS.days} gün boyunca %${WAR_BONUS.drop} fazla eşya`;
 
 // Unvanlar (çerçeve önceliği: şampiyon > Başbuğ > lider klan > premium) ve Taş Yemini'nin önbellek süresi
-export const TITLES = { champ: { name: 'Şampiyon', note: 'Meydan sıralamasının birincisi' }, clan: { name: 'Lider Klan', note: 'En güçlü klanın üyesi' }, ruler: { name: 'Başbuğ', note: 'Irkının o hafta seçilmiş önderi' } };
+export const TITLES = { champ: { name: 'Şampiyon', note: 'Meydan sıralamasının birincisi' }, clan: { name: 'Lider Klan', note: 'En güçlü klanın üyesi' }, ruler: { name: 'Kral', note: 'Irkının o hafta seçilmiş önderi' } };
 export const CHAMP_REFRESH_MS = 10 * 60 * 1000;
 
 // Sunucu: adı, açılış günü (UTC+3 gece yarısı) ve kısa kurallar. Sunucu paneli (ui-sunucu.js) ve etiketler bunu okur.

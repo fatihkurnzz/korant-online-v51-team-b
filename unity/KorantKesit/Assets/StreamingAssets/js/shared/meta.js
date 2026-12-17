@@ -185,9 +185,9 @@ export const ACH = [
   { id: 'upok',    cat: 'anvil', name: 'Çekiç Sesi',       title: 'Çekiç Ustası',   stat: 'atk', tiers: [10, 100, 500],          text: n => `Örste ${nf(n)} başarılı basma yap`,              v: p => p.stats.upOk },
   { id: 'uptry',   cat: 'anvil', name: 'Yılmayan Bilek',   title: 'Yılmaz Bilek',   stat: 'def', tiers: [25, 250, 1500],         text: n => `Örste ${nf(n)} deneme yap`,                      v: p => p.stats.upOk + p.stats.upFail },
   { id: 'plus',    cat: 'anvil', name: 'Artının Peşinde',  title: 'Keskin Demir',   stat: 'atk', tiers: [5, 7, 9],               text: n => `Bir eşyayı +${n} yap`,                           v: p => C(p, 'plus') },
-  { id: 'reforge', cat: 'anvil', name: 'Suyun Sırrı',      title: 'Su Ustası',      stat: 'def', tiers: [1, 5, 15],              text: n => `${nf(n)} eşyaya su ver`,                         v: p => C(p, 'reforge') },
+  { id: 'reforge', cat: 'anvil', name: 'Suyun Sırrı',      title: 'Su Ustası',      stat: 'def', tiers: [1, 5, 15],              text: n => `+8 ve üstüne ${nf(n)} başarılı basma yap`, /* V7 F01: Su Ver kaldırıldı; sayaç + Basma'ya taşındı */                         v: p => C(p, 'reforge') },
   { id: 'break',   cat: 'anvil', name: 'Hurda Dağı',       title: 'Hurdacıbaşı',    stat: 'hp',  tiers: [50, 500, 2500],         text: n => `${nf(n)} eşya parçala ya da sat`,                v: p => C(p, 'break') },
-  { id: 'craft',   cat: 'anvil', name: 'Taş Yontan',       title: 'Taş Yontucu',    stat: 'def', tiers: [10, 100, 500],          text: n => `${nf(n)} bileği taşı üret`,                      v: p => C(p, 'craft') },
+  { id: 'craft',   cat: 'anvil', name: 'Taş Yontan',       title: 'Taş Yontucu',    stat: 'def', tiers: [10, 100, 500],          text: n => `Parçala'dan ${nf(n)} bileği taşı kazan`, /* V7 F01: Taş Üret kaldırıldı; sayaç Parçala'ya taşındı */                      v: p => C(p, 'craft') },
   // Maden
   { id: 'minelvl', cat: 'mine',  name: 'Derin Damar',      title: 'Damar Bulucu',   stat: 'hp',  tiers: [3, 6, MINE.max],        text: n => `Madeni ${n}. seviyeye çıkar`,                    v: p => p.mine.lvl },
   { id: 'ore',     cat: 'mine',  name: 'Cevher Yükü',      title: 'Cevher Beyi',    stat: 'def', tiers: [2000, 20000, 150000],   text: n => `Madenden ${nf(n)} cevher topla`,                 v: p => C(p, 'ore') },
@@ -230,8 +230,8 @@ export const ACH = [
   { id: 'cal',     cat: 'loyal', name: 'Kapıyı Aşındıran', title: 'Müdavim',        stat: 'hp',  tiers: [7, 28, 100],            text: n => `Takvimden ${n} ödül al`,                         v: p => C(p, 'cal') },
   // Irk (realm.js): bölge hâkimiyeti için kazanılan zafer puanı, Başbuğ seçiminde kullanılan oy, Başbuğ olunan hafta
   { id: 'terr',    cat: 'realm', name: 'Sınır Boyu',       title: 'Uç Beyi',        stat: 'atk', tiers: [25, 500, 5000],         text: n => `Bölgelerde ırkın için ${nf(n)} zafer puanı topla`, v: p => C(p, 'terr') },
-  { id: 'vote',    cat: 'realm', name: 'Söz Hakkı',        title: 'Otağ Eri',       stat: 'def', tiers: [1, 8, 30],              text: n => `Başbuğ seçiminde ${n} hafta oy kullan`,          v: p => C(p, 'vote') },
-  { id: 'ruled',   cat: 'realm', name: 'Tuğ Sahibi',       title: 'Tuğ Sahibi',     stat: 'hp',  tiers: [1, 4],                  text: n => `${n} hafta ırkının Başbuğu ol`,                  v: p => C(p, 'ruled') },
+  { id: 'vote',    cat: 'realm', name: 'Söz Hakkı',        title: 'Otağ Eri',       stat: 'def', tiers: [1, 8, 30],              text: n => `Kral seçiminde ${n} hafta oy kullan`,          v: p => C(p, 'vote') },
+  { id: 'ruled',   cat: 'realm', name: 'Tuğ Sahibi',       title: 'Tuğ Sahibi',     stat: 'hp',  tiers: [1, 4],                  text: n => `${n} hafta ırkının Kralı ol`,                  v: p => C(p, 'ruled') },
 ];
 export const ACH_BY = Object.fromEntries(ACH.map(A => [A.id, A]));
 export const achOf = id => (typeof id === 'string' && Object.hasOwn(ACH_BY, id) ? ACH_BY[id] : null);
@@ -292,7 +292,7 @@ export const NOTIF_CATS = {
   social: { name: 'Arkadaşlar',            note: 'Arkadaşlık isteği gelince' },
   kesif:  { name: 'Keşif',                 note: 'Keşif tamamlanıp ödülü hazır olunca' },
   event:  { name: 'Etkinlik hatırlatması', note: 'Gök Yarığı hafta sonu açılınca ve Meydan sezonu bitmeden bir gün önce. Yalnız cihaz bildirimi; sen açmadıkça kapalıdır', opt: 1 }, // opt: varsayılan kapalı (p.notif.on)
-  realm:  { name: 'Irk ve diyar',          note: 'Yeni Başbuğ seçilince, ferman yazılınca, ulufe gelince, bölgeler el değiştirince' },
+  realm:  { name: 'Irk ve diyar',          note: 'Yeni Kral seçilince, ferman yazılınca, ulufe gelince, bölgeler el değiştirince' },
 };
 // Tür: bildirimin kategorisi, dokununca açılan ekran (go) ve cihaz bildiriminin başlığı
 export const NOTIF_KIND = {
@@ -309,8 +309,8 @@ export const NOTIF_KIND = {
   friend: { cat: 'social', go: 'friends',  head: 'Arkadaşlık isteği' },       // social.js: bekleyen istekler
   card:   { cat: 'reset',  go: 'paycard',  head: 'Yakut Kartı payın hazır' }, // pay.js: kart sürerken günün alınmamış yakutu
   // realmops.js: ırkın haftalık seçimi, Başbuğun fermanı, hazineden gelen ulufe (posta), bu haftanın bölge hâkimiyeti
-  ruler:  { cat: 'realm',  go: 'otag',     head: 'Yeni Başbuğ' },
-  ferman: { cat: 'realm',  go: 'irk',      head: 'Başbuğ fermanı' },
+  ruler:  { cat: 'realm',  go: 'otag',     head: 'Yeni Kral' },
+  ferman: { cat: 'realm',  go: 'irk',      head: 'Kral fermanı' },
   grant:  { cat: 'realm',  go: 'mail',     head: 'Ulufe geldi' },
   terr:   { cat: 'realm',  go: 'map',      head: 'Bölgeler paylaşıldı' },
   upkeep: { cat: 'stock',  go: 'bakim',    head: 'Bakım süresi doldu' },      // sinks.js: Örs'teki Bakım hizmeti bitince
@@ -397,19 +397,19 @@ export const HYPE = {
     priest: ['Şifacı, kartının bugünkü payı bekliyor.'], mage: ['Büyücü, kartın bugünün yakutunu ayırdı.'],
   },
   ruler: {
-    any: ['Otağ kuruldu. Irkın yeni Başbuğunu seçti.', 'Oylar sayıldı, tuğ dikildi. Taht sahibini buldu.'],
-    ocak: ['Kragmir’in başında yeni bir Başbuğ oturuyor.'], sancak: ['Elentha’yı bu hafta yeni bir Başbuğ taşıyor.'],
-    warrior: ['Savaşçı, Başbuğ belli oldu. Saf tutma vakti.'], rogue: ['Suikastçı, otağda yeni bir ses var. Kulak kabart.'],
+    any: ['Otağ kuruldu. Irkın yeni Kralını seçti.', 'Oylar sayıldı, tuğ dikildi. Taht sahibini buldu.'],
+    ocak: ['Kragmir’in başında yeni bir Kral oturuyor.'], sancak: ['Elentha’yı bu hafta yeni bir Kral taşıyor.'],
+    warrior: ['Savaşçı, Kral belli oldu. Saf tutma vakti.'], rogue: ['Suikastçı, otağda yeni bir ses var. Kulak kabart.'],
     priest: ['Şifacı, ırkın önderini seçti. Otağa bir uğra.'], mage: ['Büyücü, taht el değiştirdi. Otağda söz sırası sende.'],
   },
   ferman: {
-    any: ['Otağdan ferman çıktı. Irk sohbetine bak.', 'Başbuğ seslendi. Sözü ırk sohbetinde asılı.'],
-    ocak: ['Kragmir’in Başbuğu ferman yazdı. Oku.'], sancak: ['Elentha’nın Başbuğu ferman yazdı. Oku.'],
-    warrior: ['Savaşçı, Başbuğun buyruğu var. Bir göz at.'], rogue: ['Suikastçı, fermanı okumadan yola çıkma.'],
-    priest: ['Şifacı, Başbuğ ırka seslendi. Sözünü dinle.'], mage: ['Büyücü, otağdan yeni bir ferman geldi.'],
+    any: ['Otağdan ferman çıktı. Irk sohbetine bak.', 'Kral seslendi. Sözü ırk sohbetinde asılı.'],
+    ocak: ['Kragmir’in Kralı ferman yazdı. Oku.'], sancak: ['Elentha’nın Kralı ferman yazdı. Oku.'],
+    warrior: ['Savaşçı, Kralın buyruğu var. Bir göz at.'], rogue: ['Suikastçı, fermanı okumadan yola çıkma.'],
+    priest: ['Şifacı, Kral ırka seslendi. Sözünü dinle.'], mage: ['Büyücü, otağdan yeni bir ferman geldi.'],
   },
   grant: {
-    any: ['Hazineden payına ulufe düştü. Postana bak.', 'Başbuğ seni unutmadı. Ulufen postada.'],
+    any: ['Hazineden payına ulufe düştü. Postana bak.', 'Kral seni unutmadı. Ulufen postada.'],
     ocak: ['Kragmir’in hazinesi sana açıldı. Ulufeni al.'], sancak: ['Elentha’nın hazinesi sana açıldı. Ulufeni al.'],
     warrior: ['Savaşçı, kılıcının hakkı geldi. Ulufen postada.'], rogue: ['Suikastçı, bu akçe alın teri. Ulufeni al.'],
     priest: ['Şifacı, emeğin görüldü. Ulufen postada.'], mage: ['Büyücü, hazine sana pay ayırdı. Postana bak.'],

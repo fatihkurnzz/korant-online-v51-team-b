@@ -1,7 +1,7 @@
 // Kural modüllerinin ortak yardımcıları: hata türü, doğrulama, çantaya ekleme, ganimet verme, günlük sayaçlar.
 import { recordCollection } from './collection.js';
 import { BAG_LIMIT } from './content.js';
-import { dustYield, gradeOf, minPlus } from './items.js';
+import { gradeOf, minPlus, tozTas, parcalaSonuc, sellPrice } from './items.js';
 
 export class GameError extends Error { constructor(code, message) { super(message || code); this.code = code; } }
 export const fail = (code, message) => { throw new GameError(code, message); };
@@ -15,15 +15,19 @@ export function pay(p, cur, n, msg) { if (!Number.isFinite(n) || n < 0) fail('ba
 
 // Tek bir ganimeti oyuncuya işler ve loot listesine (aynı türleri birleştirerek) yazar.
 // drop: {t:'item',b,g} | {t:'stone',g,n} | {t:'dust'|'charm'|'ember'|'akce'|'yakut'|'san'|'ore'|'seal'|'energy'|'nisan'|'berat',n} | {t:'mark',boss,n} | {t:'shard',k,n}
-const WALLET = { dust: 'toz', charm: 'charms', ember: 'embers', akce: 'akce', yakut: 'yakut', san: 'san', ore: 'ore', seal: 'seals', energy: 'energy', nisan: 'nisan', berat: 'berat' };
+const WALLET = { charm: 'charms', ember: 'embers', akce: 'akce', yakut: 'yakut', san: 'san', ore: 'ore', seal: 'seals', energy: 'energy', nisan: 'nisan', berat: 'berat' };
 // opt.nt (ya da drop.nt): eşya Satılamaz işaretlenir (görev ödülü, oyunun hediyesi; items.js isTradable)
 export function grant(p, loot, drop, opt) {
   if (drop.t === 'item') {
     const g = gradeOf(drop.b, drop.g), nt = drop.nt || opt?.nt ? { nt: 1 } : {};
-    if (p.items.length >= BAG_LIMIT) { const toz = dustYield({ b: drop.b, g, p: 0 }); p.toz += toz; loot.push({ ...drop, g, dusted: toz }); }
+    if (p.items.length >= BAG_LIMIT) { // V7 F01: çanta doluyken eşya ödülü boşa gitmez: Parçala karşılığı taş (alt sınır) + satış akçesi
+      const it0 = { b: drop.b, g, p: minPlus(drop.b) }, r = parcalaSonuc(it0), ak = sellPrice(it0);
+      p.stones[r.g] = (p.stones[r.g] || 0) + r.tas; p.akce += ak; loot.push({ ...drop, g, donustu: { g: r.g, tas: r.tas, akce: ak } });
+    }
     else { const it = addItem(p, drop.b, g, nt); loot.push({ ...drop, ...nt, g, id: it.id }); }
     return;
   }
+  if (drop.t === 'dust') { const n = tozTas(drop.n); if (n > 0) grant(p, loot, { t: 'stone', g: 0, n }); return; } // V7 F01: eski toz ödülü → Kaba taş
   if (drop.t === 'stone') p.stones[drop.g] += drop.n;
   else if (drop.t === 'mark') p.marks[drop.boss] = (p.marks[drop.boss] || 0) + drop.n;
   else if (drop.t === 'shard') p.shards[drop.k] = (p.shards[drop.k] || 0) + drop.n;

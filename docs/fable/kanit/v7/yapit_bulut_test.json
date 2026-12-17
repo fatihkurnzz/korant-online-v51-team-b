@@ -1,0 +1,50 @@
+{
+ "senaryo": {
+  "1_ilk_yazim_A": {
+   "gecti": true,
+   "ayrinti": {
+    "meta": {
+     "s": "A",
+     "n": 3,
+     "len": 150002
+    }
+   }
+  },
+  "6_parca_256KiB_alti": {
+   "gecti": true,
+   "ayrinti": {
+    "en_buyuk_bayt": 90033
+   }
+  },
+  "2_geri_yukleme": {
+   "gecti": true,
+   "ayrinti": {
+    "yuklenme": 2
+   }
+  },
+  "3_ikinci_yazim_B": {
+   "gecti": true,
+   "ayrinti": {
+    "meta": {
+     "s": "B",
+     "n": 3
+    }
+   }
+  },
+  "4_yarida_kalan_yazim": {
+   "gecti": true,
+   "ayrinti": {}
+  },
+  "5_yavas_okuma_yeni_karakter": {
+   "gecti": true,
+   "ayrinti": {
+    "yuklenme": 1,
+    "onceki_var": true,
+    "panel_onceki": true
+   }
+  }
+ },
+ "hata": [],
+ "gecti": true,
+ "belge_yazimi": 17
+}

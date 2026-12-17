@@ -18,7 +18,7 @@ export const KARABORSA = {
     { name: '2 Uğur Muskası', give: { t: 'charm', n: 2 }, cost: 75 },
     { name: '2 Mühür Taşı', give: { t: 'seal', n: 2 }, cost: 90 },
     { name: '5 İnce Bileği Taşı', give: { t: 'stone', g: 1, n: 5 }, cost: 60 },
-    { name: '300 Örs Tozu', give: { t: 'dust', n: 300 }, cost: 55 },
+    { name: '30 Kaba Bileği Taşı', give: { t: 'stone', g: 0, n: 30 }, cost: 55 }, // V7 F01: eski 300 toz
   ],
 };
 export const kbPeriod = t => Math.floor(t / KARABORSA.periodMs);

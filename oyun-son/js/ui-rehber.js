@@ -61,7 +61,7 @@ export const SECTIONS = [
       '# Enerji',
       `Aşamalara girmek enerji harcar. En çok ${ENERGY.max} enerji birikir, yaklaşık 3 dakika 26 saniyede 1 yenilenir, seviye atlamak ${ENERGY.levelUpBonus} enerji verir. Her gün bir giriş ödülü alırsın: ${RULES.gift.energy} enerji, ${RULES.gift.yakut} Yakut ve seviyene göre akçe.`,
       `Bölge, Yeraltı Ocağı ve Kül Kulesi için ortak günlük ${ENERGY.dailyBattleCap} giriş sınırı vardır. Seri savaşın her denemesi sayılır; diğer etkinliklerin kendi hakları ayrıdır.`,
-      '# Kaynaklar', 'Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), Örs Tozu ve bileği taşları (örs için), Oba Nişanı (klan dükkânı).'],
+      '# Kaynaklar', 'Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), bileği taşları (örs için), Oba Nişanı (klan dükkânı).'],
     tip: 'Önce Vahran Ovası’ndaki aşamaları geç; seviye atladıkça yeni binalar ve oyun kipleri açılır (Seviye ve Statlar bölümündeki tablo).' },
 
   { id: 'savas', icon: 'battle', title: 'Savaş', go: { act: 'gateZones', label: 'Bir aşamaya git' },
@@ -148,8 +148,8 @@ export const SECTIONS = [
       `Uğur Muskası, +${SAFE_PLUS + 1} ve üstündeki denemede seviye kaybını önler. Tav Közü başarı şansını ×${dec(EMBER_MULT)} yapar. Sisli havada başarı şansı ×${dec(1 + FOG_UP.rel)} olur (en çok +%${FOG_UP.cap * 100} puan).`,
       '# Tav Közü', `Köz kullanmak zorunlu değildir; Közsüz de artı basılır. Köz şuralardan gelir: Dünya Baskını’nda savaştaki katkın Köz payı biriktirir (her 1,00 pay 1 Tav Közü); ${KZ2 ? `baskın baraj ödüllerinde ${KZ2[0][0]}. kademede ${KZ2[0][1]}, ${KZ2[1][0]}. kademede ${KZ2[1][1]} Tav Közü vardır;` : 'baskın baraj ödüllerinde de Tav Közü vardır;'} Akın’da ${RULES.akin.emberAt} ve üstü puan 1 Tav Közü verir; azılı, kaptan ve Boss yaratıklardan nadiren düşer.`,
       `Artı çarpanları: ${PLUS_MULT.map((m, i) => `+${i} ×${m}`).join(', ')}.`,
-      '# Taşlar', tbl(['Taş', 'Örs Tozu', 'Akçe', 'Hangi eşya için'], STONES.map((s, i) => [s.name, s.dust, tr(s.akce), GRADES[i].name])),
-      `Eşyayı parçalamak Örs Tozu verir, tozdan bileği taşı üretilir. Kragmir’in örs ücreti %${-FACTION_BONUS.ocak.anvilFee} azdır.`],
+      '# Taşlar', tbl(['Taş', 'Hangi eşya için'], STONES.map((s, i) => [s.name, GRADES[i].name])),
+      `Bileği taşı ganimetten, ödüllerden ve Çanta’daki Parçala’dan gelir: Parçala eşyanın nadirliğine uygun taş (Standart → Kaba, Nadir → İnce, Eşsiz → Usta) ve biraz akçe verir. Örs Tozu emekliye ayrıldı; eski toz bir kez Kaba Bileği Taşı’na çevrildi. Kragmir’in örs ücreti %${-FACTION_BONUS.ocak.anvilFee} azdır.`],
     tip: 'Oranlar bu tablodan canlı okunur: ekranda gördüğün şans, sunucunun kullandığı şansın aynısıdır.' },
 
   { id: 'parilti', icon: 'ember', title: 'Parıltı', go: { act: 'anvil', label: 'Örs', key: 'anvil' },
@@ -177,7 +177,7 @@ export const SECTIONS = [
     items: () => ['# Nasıl tutulur', 'Olta at, şamandırayı izle. Şamandıra batınca kısa süre içinde Çek! düğmesine dokun; erken çekersen balık ürker.',
       'Ardından zamanlama çubuğunda gidip gelen işaretçi yeşil bölgedeyken dokun. Balık ne kadar nadirse bölge o kadar dar, işaretçi o kadar hızlıdır.',
       '# Balıklar', tbl(['Nadirlik', 'Şans', 'Türler'], FISH_RAR.map((R, i) => [R.name, `%${R.w}`, Object.values(FISH).filter(F => F.r === i).map(F => F.name).join(', ')])),
-      'Nadir ve üstü balıktan küçük ihtimalle Örs Tozu ya da bileği taşı da çıkar. Balıklarını Tüccar Halvor’a satarsın (Tüccar › Tüccara sat ya da gölde).',
+      'Nadir ve üstü balıktan küçük ihtimalle bileği taşı da çıkar. Balıklarını Tüccar Halvor’a satarsın (Tüccar › Tüccara sat ya da gölde).',
       '# Olta', tbl(['Olta', 'Bedel', 'Bekleme'], RODS.map(R => [R.name, R.cost ? `${tr(R.cost)} akçe` : 'Başlangıç', `${R.wait.join('–').replace(/\./g, ',')} sn`]))],
     tip: 'Defter, her türden kaç tane tuttuğunu ve en ağır balığını saklar.' },
 

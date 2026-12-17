@@ -11,7 +11,7 @@ const V = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, 'veri/xp_es
 const now = Date.parse('2026-12-01T12:00:00+03:00');
 const NEED = { legacy: C.legacyXpNeed, 'p35-r7': C.r7XpNeed, 'p35-r16': C.r16XpNeed, 'p35-r20': C.r20XpNeed, 'p35-r21': C.r21XpNeed, 'p35-r22': C.r22XpNeed };
 let n = 0; const eq = (a, b, m) => { assert.deepEqual(a, b, m); n++; }, ok = (x, m) => { assert.ok(x, m); n++; };
-const strip = p => { const q = JSON.parse(JSON.stringify(p)); delete q.xp; delete q.xpCurve; if (q.kozr === 0) delete q.kozr; /* H1: yeni varsayılan alan (Köz alt birim kalanı) */
+const strip = p => { const q = JSON.parse(JSON.stringify(p)); delete q.xp; delete q.xpCurve; if (q.kozr === 0) delete q.kozr; if (q.f01) { /* V7 F01 göçünü kaydındaki değerlerle geri sar: başka alan değişmedi denetimi korunur */ q.toz = q.f01.toz; q.stones[0] -= q.f01.tas; if (q.f01.bakim) q.akce -= q.f01.bakim.iade; delete q.f01; } /* H1: yeni varsayılan alan (Köz alt birim kalanı) */
   // V51 Keşif / Hızlı Av: eski kayıtta olmayan üç alan yalnız boş varsayılanıyla eklenir (dolu gelirse fark yine yakalanır)
   if (q.kesif === null) delete q.kesif; if (q.hav && q.hav.until === 0 && Object.keys(q.hav).length === 1) delete q.hav; if (q.avTok === 0) delete q.avTok;
   return q; };

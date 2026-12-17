@@ -502,8 +502,8 @@ export function lootGrade(r) {
 // İşlem sonucu → sesler. Değer: ses adı ya da (sonuç, istek) → ad | [ad, seçenek][] | null
 export const ACTION_SFX = {
   'item.equip': 'ui.equip', 'item.unequip': 'ui.unequip', 'item.dismantle': 'ui.dismantle', 'item.sell': 'ui.coins', 'loadout.set': 'ui.equip',
-  'anvil.craft': 'anvil.strike', 'anvil.reforge': 'anvil.ok',
-  'shop.buy': 'ui.coins', 'clan.buy': 'ui.coins', 'premium.buy': 'ui.reward', 'upkeep.buy': 'ui.coins', 'market.buy': 'ui.coins', 'mine.trade': 'ui.coins', 'clan.donate': 'ui.coins', 'realm.grant': 'ui.coins', 'pay.card': 'ui.reward',
+  // V7 F01: 'anvil.craft', 'anvil.reforge' ve 'upkeep.buy' kaldırıldı (game.js KALDIRILAN)
+  'shop.buy': 'ui.coins', 'clan.buy': 'ui.coins', 'premium.buy': 'ui.reward', 'market.buy': 'ui.coins', 'mine.trade': 'ui.coins', 'clan.donate': 'ui.coins', 'realm.grant': 'ui.coins', 'pay.card': 'ui.reward',
   'market.sell': 'ui.stamp', 'market.cancel': 'ui.back', 'realm.vote': 'ui.stamp', 'realm.run': 'ui.stamp', 'chat.report': 'ui.stamp',
   'quest.claim': 'ui.quest', 'weekly.claim': 'ui.quest', 'clan.quest': 'ui.quest', 'quest.bonus': 'ui.chest', 'weekly.bonus': 'ui.chest', 'clan.claim': 'ui.chest',
   'cal.claim': 'ui.reward', 'mail.claim': 'ui.reward', 'daily.gift': 'ui.reward', 'mine.collect': 'ui.coins', 'collection.claim': 'ui.reward',

@@ -1,12 +1,12 @@
 // Karakter, nitelikler ve çanta. Küçük ekranda nitelikler ve ekipman aynı alanı paylaşır.
 // 2B kahramanın iki yanındaki yuvalar çantayı süzer. Kayıt ve eşya eylemleri ortaktır.
 import { S } from './api.js';
-import { ACT, esc, fmt, pct, toast, doAct, redraw, showModal, closeModal, ico, slotIco } from './ui-core.js';
+import { ACT, esc, fmt, pct, toast, doAct, redraw, showModal, closeModal, ico, slotIco, parcalaOnizleme } from './ui-core.js';
 import { ri } from './icons.js';
 import { dressedFigure } from './kahraman-renk.js';
 import { invGrid, itemCard, sortItems, cmpWith, confirmItemRemoval, selectInventoryCell } from './ui-envanter.js';
 import { CLASSES, STATS, STAT_KEYS, BAG_LIMIT, FACTIONS } from '../shared/content.js';
-import { SLOTS, itemBase, itemName, sellPrice, dustYield, GRADES, gradeOf } from '../shared/items.js';
+import { SLOTS, itemBase, itemName, sellPrice, GRADES, gradeOf } from '../shared/items.js';
 import { heroStats, power, statPointsFree, equippedIds, ownerOf, itemOf, heroItemLevel, statTotals, partyUnits, treeOf } from '../shared/hero.js';
 import { clsOf, mainId } from '../shared/roster.js';
 import { PATHS, pathOf } from '../shared/paths.js';
@@ -70,7 +70,7 @@ function cardFor(it) {
     mine ? `<button class="btn sm" data-a="kxUnequip" data-s="${slotOfIt}">Çıkar</button>` : can ? `<button class="btn sm green" data-a="kxEquip" data-id="${it.id}">Kuşan</button>` : '<span class="mut">Bu sınıf kuşanamaz.</span>',
     `<button class="btn sm" data-a="kxUp" data-id="${it.id}">Güçlendir</button>`,
     !eq && !it.nt ? `<button class="btn sm" data-a="kxSell" data-id="${it.id}" data-op="sell">Sat · ${fmt(sellPrice(it))}</button>` : '',
-    !eq ? `<button class="btn sm" data-a="kxSell" data-id="${it.id}" data-op="dust">Parçala · ${fmt(dustYield(it))} toz</button>` : '',
+    !eq ? `<button class="btn sm" data-a="kxSell" data-id="${it.id}" data-op="dust">Parçala · ${parcalaOnizleme([it])}</button>` : '',
   ].join('');
   return itemCard(it, acts, cmpWith(it, KV.slot));
 }

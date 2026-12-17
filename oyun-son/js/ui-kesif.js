@@ -137,7 +137,7 @@ ACT.kesifCik = async () => {
     button?.removeAttribute('aria-busy');
   }
 };
-ACT.kesifDon = () => confirmBox('Erken Dön', 'Keşiften şimdi dönersen <b>hiç ödül alamazsın</b>. Dönmek istiyor musun?', async () => { const r = await run('kesif.cancel'); if (r) { toast('Keşiften döndün. Ödül verilmedi.'); sonDurum = durum(); yenile(); } }, 'Erken Dön');
+ACT.kesifDon = () => confirmBox('Erken Dön', 'Keşiften şimdi dönersen <b>hiç ödül alamazsın</b>. Dönmek istiyor musun?', async () => { const r = await run('kesif.cancel', { id: S.kesif?.id }); if (r) { toast('Keşiften döndün. Ödül verilmedi.'); sonDurum = durum(); yenile(); } }, 'Erken Dön');
 ACT.kesifAl = async () => {
   const id = S.kesif?.id, lv = S.lvl, r = await run('kesif.claim', { id }); if (!r) return;
   sonDurum = durum();

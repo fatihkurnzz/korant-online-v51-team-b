@@ -185,9 +185,9 @@ export const ACH = [
   { id: 'upok',    cat: 'anvil', name: 'Çekiç Sesi',       title: 'Çekiç Ustası',   stat: 'atk', tiers: [10, 100, 500],          text: n => `Örste ${nf(n)} başarılı basma yap`,              v: p => p.stats.upOk },
   { id: 'uptry',   cat: 'anvil', name: 'Yılmayan Bilek',   title: 'Yılmaz Bilek',   stat: 'def', tiers: [25, 250, 1500],         text: n => `Örste ${nf(n)} deneme yap`,                      v: p => p.stats.upOk + p.stats.upFail },
   { id: 'plus',    cat: 'anvil', name: 'Artının Peşinde',  title: 'Keskin Demir',   stat: 'atk', tiers: [5, 7, 9],               text: n => `Bir eşyayı +${n} yap`,                           v: p => C(p, 'plus') },
-  { id: 'reforge', cat: 'anvil', name: 'Suyun Sırrı',      title: 'Su Ustası',      stat: 'def', tiers: [1, 5, 15],              text: n => `${nf(n)} eşyaya su ver`,                         v: p => C(p, 'reforge') },
+  { id: 'reforge', cat: 'anvil', name: 'Suyun Sırrı',      title: 'Su Ustası',      stat: 'def', tiers: [1, 5, 15],              text: n => `+8 ve üstüne ${nf(n)} başarılı basma yap`, /* V7 F01: Su Ver kaldırıldı; sayaç + Basma'ya taşındı */                         v: p => C(p, 'reforge') },
   { id: 'break',   cat: 'anvil', name: 'Hurda Dağı',       title: 'Hurdacıbaşı',    stat: 'hp',  tiers: [50, 500, 2500],         text: n => `${nf(n)} eşya parçala ya da sat`,                v: p => C(p, 'break') },
-  { id: 'craft',   cat: 'anvil', name: 'Taş Yontan',       title: 'Taş Yontucu',    stat: 'def', tiers: [10, 100, 500],          text: n => `${nf(n)} bileği taşı üret`,                      v: p => C(p, 'craft') },
+  { id: 'craft',   cat: 'anvil', name: 'Taş Yontan',       title: 'Taş Yontucu',    stat: 'def', tiers: [10, 100, 500],          text: n => `Parçala'dan ${nf(n)} bileği taşı kazan`, /* V7 F01: Taş Üret kaldırıldı; sayaç Parçala'ya taşındı */                      v: p => C(p, 'craft') },
   // Maden
   { id: 'minelvl', cat: 'mine',  name: 'Derin Damar',      title: 'Damar Bulucu',   stat: 'hp',  tiers: [3, 6, MINE.max],        text: n => `Madeni ${n}. seviyeye çıkar`,                    v: p => p.mine.lvl },
   { id: 'ore',     cat: 'mine',  name: 'Cevher Yükü',      title: 'Cevher Beyi',    stat: 'def', tiers: [2000, 20000, 150000],   text: n => `Madenden ${nf(n)} cevher topla`,                 v: p => C(p, 'ore') },

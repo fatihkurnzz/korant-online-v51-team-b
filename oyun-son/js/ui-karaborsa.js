@@ -9,7 +9,7 @@ import { ri, riBuyuk } from './icons.js';
 import { r4Url } from './rev04.js';
 
 const goodsIcon = g => {
-  const key = { stone: g.g === 2 ? 'icon_stone2_usta_bilegi_256' : 'icon_stone1_256', dust: 'ikon-ors-tozu-kesesi_256',
+  const key = { stone: g.g === 2 ? 'icon_stone2_usta_bilegi_256' : g.g === 0 ? 'icon_stone0_kaba_bilegi_256' : 'icon_stone1_256', dust: 'ikon-ors-tozu-kesesi_256',
     seal: 'ui-icon-completed-seal_256', charm: 'icon_charm_ugur_muskasi_256' }[g.t];
   const u = key && r4Url('ui:' + key);
   return u ? `<img src="${u}" alt="">` : riBuyuk(g.t === 'stone' ? 'stone' + g.g : g.t === 'dust' ? 'toz' : g.t);

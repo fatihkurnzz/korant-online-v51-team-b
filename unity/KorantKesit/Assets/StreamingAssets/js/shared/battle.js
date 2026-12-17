@@ -1,6 +1,7 @@
 // Belirlenimci sıra tabanlı savaş motoru. 3D'den ve ağdan bağımsızdır; istemci animasyon için,
 // sunucu hile denetimi için aynı kodu çalıştırır: aynı tohum + aynı oyuncu hamleleri = aynı sonuç.
 // Yalnızca toplama/çarpma/bölme ve Math.round/floor kullanılır (motorlar arası bit bit aynı).
+import { opening, match, options } from './muhur.js';
 import { rng } from './rng.js';
 import { SKILLS } from './skills.js';
 import { STATUS } from './content.js';
@@ -102,7 +103,7 @@ export class Battle {
   // bdw: Sınır Anıtı savaşı (anit.js; iki ırkın partisi + ortada iki tarafın da vurabildiği anıt). { mon: anıt birimi, respawn,
   //   regenEvery, regenPct, rounds, monPick }. Raunt = sahadaki her canlı kahramanın bir hamlesi; ölen kahraman `respawn` raunt sonra
   //   tam canla döner; anıt her `regenEvery` rauntta azami canının regenPct'i kadar iyileşir; öldürme 1 puan.
-  constructor({ party, waves, seed, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false, race = false, kz = false, damp = null }) {
+  constructor({ party, waves, seed, runes = 0, enrageTurn = 0, turnCap = 400, restoreOnWave = false, lead = false, v = 1, bdw = null, drawOnCap = false, bannerRounds = false, race = false, kz = false, damp = null }) {
     this.v = v;
     if (v >= 91 && race === true) this.race = true; // v91 yarış disiplini (yalnız oto seçim)
     // v91 katkı kaydı (Köz katkı sistemi, shared/katki.js): kurulumda kz varsa oyuncu tarafına gelen her vuruşun olayına, etkin
@@ -111,6 +112,7 @@ export class Battle {
     if (v >= 91 && kz === true) this.kz = true;
     // v91 kipe özgü Yorgunluk penceresi [başlangıç, uzunluk] (kendi tur sayısı; yalnız grup savaşı). Verilmezse DAMP_AT / DAMP_LEN.
     if (v >= 91 && Array.isArray(damp) && damp.length === 2 && damp.every(x => Number.isFinite(x) && x > 0)) this.damp = [damp[0], damp[1]];
+    if (runes === 1) { this.board = opening(seed); this.moves = 0; }
     this.seed0 = seed >>> 0; this.nzI = 0; // v91 kör tohum: hamle başına yeniden anahtarlama (rekey)
     this.rand = rng(seed);
     this.autoRand = rng((seed ^ 0x9e3779b9) >>> 0); // oyuncunun oto seçimi; ana akışı etkilemez
@@ -254,9 +256,11 @@ export class Battle {
     }
     if (this.pending) {
       const u = this.pending;
+      if (this.board) choice = this.resolveRunes(u, choice);
       const [skillId, targetId] = this.validate(u, choice);
       this.pending = null;
       this.perform(u, skillId, targetId);
+      if (this.board) this.runeActor = null;
       this.endTurn(u);
       if (this.v >= 15 && this.bdw && !this.over) this.bdwTurn(u);
     }
@@ -676,7 +680,28 @@ export class Battle {
     u.alive = false; u.hp = 0;
     this.settle();
   }
+  // Her geçerli takas bir normal kahraman hamlesi. Taş ve bonus istemciden alınmaz.
+  resolveRunes(u, choice) {
+    if (!Array.isArray(choice) || choice.length !== 2 || choice[0] !== '@rune' ||
+        !Number.isInteger(choice[1]) || choice[1] < 0 || choice[1] >= 49*49) throw new BattleError('bad-rune');
+    const result = match(this.board, Math.floor(choice[1]/49), choice[1]%49, this.seed0, this.moves);
+    if (!result) throw new BattleError('bad-swap');
+    this.board = result.grid;
+    this.moves++;
+    const [red, blue, green, gold, violet] = result.colors;
+    const share = n => Math.min(.16, n * .02);
+    if (green) u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * share(green) * (has(u,'rot') ? .5 : 1)));
+    if (blue && u.maxMp) u.mp = Math.min(u.maxMp, u.mp + Math.ceil(u.maxMp * share(blue) * 2));
+    if (gold) this.setStatus(u, {s:'shield', t:1, fresh:true, v:Math.ceil(u.maxHp * share(gold))});
+    if (violet) for (const s of u.skills) s.cd = Math.max(0, s.cd - Math.ceil(violet/3));
+    const attacks = this.usable(u).filter(id => SKILLS[id].fx.some(f => ['dmg','det'].includes(f.k)));
+    const id = violet ? attacks.at(-1) : attacks[0];
+    this.runeActor = u;
+    this.runePower = 1 + Math.min(.85, red*.06 + violet*.035 + (result.frames.length-1)*.09);
+    return id ? [id, this.targetsFor(u,id)[0]] : this.ai(u, () => .5);
+  }
   autoChoice() {
+    if (this.board) { const [a,b] = options(this.board)[0]; return ['@rune',a*49+b]; }
     if (this.soloPvp()) return this.soloChoice(this.pending);
     const u = this.pending, c = this.potChoice(u) || this.smart(u) || this.ai(u, this.autoRand);
     if (u && c && !Object.hasOwn(POT_IDS, c[0])) { const hurts = SKILLS[c[0]].fx.some(f => f.k === 'dmg' || f.k === 'det'); this.calm = { ...this.calm, [u.id]: hurts ? 0 : ((this.calm || {})[u.id] || 0) + 1 }; }
@@ -1157,6 +1182,7 @@ export class Battle {
     return r;
   }
   hurt(u, t, power, f, ev) {
+    if (u === this.runeActor && this.board && u.side !== t.side) power *= this.runePower;
     // Sağlamlık (defUp) yalnız fiziksel hasara işler; büyü hasarında hedefin savunma artışı sayılmaz
     const dm = has(t, 'defUp') ? (f.magic ? 1 : 1 + stv(t, 'defUp', 0.4)) * (has(t, 'defDown') ? 0.6 : 1) : defMod(t);
     // Zırh (armorUp, Güçlendirici; 19 Kas): fiziksel vuruşta hedefin savunmasına düz eklenir

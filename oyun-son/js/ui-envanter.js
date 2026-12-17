@@ -3,12 +3,12 @@
 // invGrid() Çanta, Örs (Bas / Parçala) ve Pazar (Sat) tarafından ortak kullanılır: dokunulan yuva seçilir,
 // eşyanın bilgileri aynı ekranda açılan bilgi kartında görünür.
 import { S } from './api.js';
-import { ACT, $, esc, fmt, toast, doAct, openWin, ico, itemLine, confirmBox } from './ui-core.js';
+import { ACT, $, esc, fmt, toast, doAct, openWin, ico, itemLine, confirmBox, parcalaOnizleme, parcalaSonucMetni } from './ui-core.js';
 import { ri } from './icons.js';
 import { equippedIds, ownerOf } from '../shared/hero.js';
 import { clsOf, ownIds, mainId } from '../shared/roster.js';
 import { subSection, setSection, gridBadges, cmpLine } from './esya-parts.js';
-import { itemBase, itemName, dustYield, sellPrice, gradeOf, GRADES } from '../shared/items.js';
+import { itemBase, itemName, sellPrice, gradeOf, GRADES } from '../shared/items.js';
 import { CLASSES, BAG_LIMIT } from '../shared/content.js';
 
 // Eşyayı en değerliden en sadeye sıralar (kuşanılı olanlar önce)
@@ -29,7 +29,7 @@ export function itemCard(it, actions = '', extra = '') {
   if (!it) return '<div class="ivinfo nil"><p class="mut">Bir eşyaya dokun: bilgileri burada açılır.</p></div>';
   const B = itemBase(it.b), eq = equippedIds(S).has(it.id), o = eq ? ownerOf(S, it.id) : null;
   return `<div class="ivinfo"><div class="ivbody"><div class="ivhead">${ico(it, 'lg')}<div class="grow">${itemLine(it)}</div></div>
-    <div class="ivmeta">${o ? `<span class="chip up">${esc(heroName(o))} kuşandı</span>` : '<span class="chip">Boşta</span>'}${B.cls ? `<span class="chip">${B.cls.map(c => CLASSES[c]?.name || c).join(', ')}</span>` : ''}<span class="chip">${ri('akce')} ${fmt(sellPrice(it))}</span>${it.nt ? `<span class="chip ntc" title="Bağlı eşya (görev ödülü ya da hediye): Pazar'a konamaz, başka oyuncuya devredilemez; yalnız Tüccar'a satılır">${ri('lock')} Bağlı</span>` : ''}<span class="chip">${ri('toz')} ${fmt(dustYield(it))}</span></div>
+    <div class="ivmeta">${o ? `<span class="chip up">${esc(heroName(o))} kuşandı</span>` : '<span class="chip">Boşta</span>'}${B.cls ? `<span class="chip">${B.cls.map(c => CLASSES[c]?.name || c).join(', ')}</span>` : ''}<span class="chip">${ri('akce')} ${fmt(sellPrice(it))}</span>${it.nt ? `<span class="chip ntc" title="Bağlı eşya (görev ödülü ya da hediye): Pazar'a konamaz, başka oyuncuya devredilemez; yalnız Tüccar'a satılır">${ri('lock')} Bağlı</span>` : ''}<span class="chip">${ri('stone0')} ${parcalaOnizleme([it])}</span></div>
     <div class="esx">${subSection(it)}${setSection(S, it, o, ownIds(S))}</div>
     ${extra}</div>${actions ? `<div class="ivacts">${actions}</div>` : ''}</div>`;
 }
@@ -91,7 +91,7 @@ function bagHtml() {
   const items = invGrid(list, { act: 'bagPick', sel: BAGV.sel, fill: BAGV.f === 'all' ? BAG_LIMIT : 0,
     empty: BAGV.f === 'eq' ? 'Kuşanılı eşya yok.' : 'Bu türde eşya yok.' });
   return `<div class="satchel">
-    <div class="bag-purse">${coin('akce','Akçe',S.akce)}${coin('gem','Yakut',S.yakut)}${coin('toz','Örs Tozu',S.toz)}</div>
+    <div class="bag-purse">${coin('akce','Akçe',S.akce)}${coin('gem','Yakut',S.yakut)}${coin('stone0','Kaba Bileği Taşı',S.stones[0])}</div>
     <div class="ivmain">
       ${full ? '<div class="bag-full">Çanta dolu: eşya düşüren savaşlara girmeden önce sat ya da parçala.</div>' : ''}
       <div class="ivf">${filters}</div>
@@ -141,11 +141,11 @@ ACT.bagOne = d => {
 
 // İki eşya görünümünde de simge ve karşılık aynı kaynaktan gelir.
 export function confirmItemRemoval(it, op, refresh) {
-  const sell = op === 'sell', amount = sell ? sellPrice(it) : dustYield(it);
+  const sell = op === 'sell', amount = sell ? sellPrice(it) : 0;
   const receipt = `<span class="item-receipt">${ico(it)}<strong>${esc(itemName(it))}</strong>
-    <span>${ri(sell ? 'akce' : 'toz')} +${fmt(amount)} ${sell ? 'akçe' : 'Örs Tozu'}</span></span>`;
+    <span>${sell ? `${ri('akce')} +${fmt(amount)} akçe` : `${ri('stone0')} ${parcalaOnizleme([it])}`}</span></span>`;
   confirmBox(sell ? 'Eşyayı sat' : 'Eşyayı parçala', `${receipt}Bu eşya ${sell ? 'satılsın' : 'parçalansın'} mı? Bu işlem geri alınamaz.`, async () => {
     const r = await doAct(sell ? 'item.sell' : 'item.dismantle', { ids: [it.id] });
-    if (r) { toast(sell ? `+${fmt(r.akce)} akçe` : `+${fmt(r.toz)} Örs Tozu`); refresh(); }
+    if (r) { toast(sell ? `+${fmt(r.akce)} akçe` : parcalaSonucMetni(r)); refresh(); }
   }, sell ? 'Sat' : 'Parçala');
 }

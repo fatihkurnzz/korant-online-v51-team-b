@@ -178,7 +178,7 @@ ACT.mzBackDef = () => ACT.meydan({ tab: 'def' });
 // ---------- Meydan Marketi (Şan ile, günlük sınırlı) ----------
 const prizeIcons = {
   a_stone1: 'icon_stone1_256', a_stone2: 'icon_stone2_usta_bilegi_256',
-  a_charm: 'icon_charm_ugur_muskasi_256', a_dust: 'ikon-ors-tozu-kesesi_256', a_energy: 'ikon-enerji_256'
+  a_charm: 'icon_charm_ugur_muskasi_256', a_dust: 'icon_stone0_kaba_bilegi_256', a_energy: 'ikon-enerji_256'
 };
 function prizeIcon(x) {
   const url = prizeIcons[x.id] && r4Url('ui:' + prizeIcons[x.id]);

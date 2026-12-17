@@ -4,7 +4,7 @@
 // Başka oyuncularla paylaşılan işlemler (pazar, meydan listesi, klan, sefer) world.js'tedir.
 import { CLASSES, CLASS_KEYS, TREES, STAT_KEYS, TREE_MAX, BAG_LIMIT, RESET_COST, UNLOCK, ENERGY, dayKey, BOSS_PITY, TURN_CAP } from './content.js';
 import { SKILLS } from './skills.js';
-import { starterBases, itemBase, equipSlots, rqOf, meetsRq, RQ_LABEL, MAX_PLUS, maxPlusOf, equipPlusCap, SAFE_PLUS, UP_CHANCE, UP_STONES, STONES, GRADES, G_UNIQUE, stoneGrade, upOdds, upFee, dustYield, sellPrice, gradeOf, allBases } from './items.js';
+import { starterBases, itemBase, equipSlots, rqOf, meetsRq, RQ_LABEL, MAX_PLUS, maxPlusOf, equipPlusCap, SAFE_PLUS, UP_CHANCE, UP_STONES, STONES, GRADES, G_UNIQUE, stoneGrade, upOdds, upFee, parcalaSonuc, sellPrice, gradeOf, allBases } from './items.js';
 import { stageDef, MOBS, TUT_FIGHT, tutWaves } from './zones.js';
 import { soloMob } from './solo.js';
 import { statPointsFree, skillPointsFree, unlockedSkills, fixLoadout, itemOf, equippedIds, LOADOUT_ACTIVES, statTotals } from './hero.js';
@@ -168,22 +168,16 @@ const HANDLERS = {
     return { akce };
   },
   // Parçalama: fazla eşyayı ekonomiden çeken kapı. Eşya → örs tozu → bileği taşı.
-  'item.dismantle'(p, { ids }) {
-    const items = freeIds(p, ids);
-    const toz = items.reduce((a, it) => a + dustYield(it), 0);
-    removeItems(p, ids); p.toz += toz; bump(p, 'break', ids.length);
-    return { toz };
+  // V7 F01: Parçala artık toz değil eşyanın kademesine uygun bileği taşı (Standart → Kaba, Nadir → İnce, Eşsiz → Usta) ve küçük akçe verir.
+  'item.dismantle'(p, { ids }, env) {
+    const items = freeIds(p, ids), tas = [0, 0, 0]; let akce = 0;
+    const rand = env && typeof env.rand === 'function' ? env.rand : null;
+    for (const it of items) { const r = parcalaSonuc(it, rand); tas[r.g] += r.tas; akce += r.akce; }
+    removeItems(p, ids); p.stones = p.stones || [0, 0, 0]; for (let g = 0; g < 3; g++) p.stones[g] = (p.stones[g] || 0) + tas[g]; p.akce += akce; bump(p, 'break', ids.length);
+    return { tas, akce };
   },
 
   // ---- Örs ----
-  'anvil.craft'(p, { g, n = 1 }) {
-    if (!int(g, 0, STONES.length - 1) || !int(n, 1, 99)) fail('bad-craft'); // g dizi indisidir: 'length' ya da '__proto__' kabul edilmez
-    const S = STONES[g];
-    if (p.toz < S.dust * n) fail('no-toz', 'Yeterli örs tozu yok.');
-    if (p.akce < S.akce * n) fail('no-akce', 'Yeterli akçe yok.');
-    p.toz -= S.dust * n; p.akce -= S.akce * n; p.stones[g] += n;
-    return { g, n };
-  },
   // Eşya asla yok olmaz. +5'e kadar başarısızlık zararsızdır; +6 ve üstünde başarısız deneme bir artı düşürür (+5'in altına
   // inmez). Ayrı kırılma yoktur. Olasılıklar items.js: upOdds (arayüz aynı tabloyu gösterir).
   // charm: Uğur Muskası (o denemede seviye kaybını önler) · ember: Tav Közü (o denemede başarı şansı ×1,2).
@@ -374,9 +368,16 @@ const HANDLERS = {
   ...KESIF_HANDLERS, // Keşif ve Hızlı Av (kesifops.js)
 };
 
+// V7 F01 (GK3-02): Örs'ten kaldırılan işlemler. Eski istemci ya da kayıtlı istek gelirse yan etkisiz reddedilir.
+export const KALDIRILAN = Object.freeze({
+  'anvil.craft': 'Taş yontma kaldırıldı: bileği taşı artık Parçala, ganimet ve ödüllerden gelir.',
+  'anvil.reforge': 'Su Verme kaldırıldı. Su verilmiş eşyalar özellikleriyle korunur.',
+  'upkeep.buy': 'Örs Bakımı kaldırıldı.',
+});
 // Tek giriş noktası. Hata durumunda GameError fırlatır; çağıran taraf kaydı YAZMAMALIDIR.
 export function apply(p, action, env) {
   const h = action && typeof action.type === 'string' && Object.hasOwn(HANDLERS, action.type) ? HANDLERS[action.type] : null;
+  if (Object.hasOwn(KALDIRILAN, action?.type)) fail('removed', KALDIRILAN[action.type]); // V7 F01: harcama/ödül/sayaç üretmeden, tick'ten önce
   if (!h) fail('bad-action');
   tick(p, env.now);
   return h(p, action, env) || {};

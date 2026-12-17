@@ -37,7 +37,7 @@ export function collectionView(p) {
 export const COLLECTION_REWARDS = [
   { id: 'a10',  track: 'all',  need: 10,  give: [{ t: 'akce', n: 500 }, { t: 'stone', g: 0, n: 2 }] },
   { id: 'a30',  track: 'all',  need: 30,  give: [{ t: 'yakut', n: 10 }, { t: 'stone', g: 1, n: 2 }] },
-  { id: 'a75',  track: 'all',  need: 75,  give: [{ t: 'yakut', n: 20 }, { t: 'dust', n: 100 }] },
+  { id: 'a75',  track: 'all',  need: 75,  give: [{ t: 'yakut', n: 20 }, { t: 'stone', g: 0, n: 10 }] } /* V7 F01: eski 100 toz */,
   { id: 'a150', track: 'all',  need: 150, give: [{ t: 'yakut', n: 30 }, { t: 'charm', n: 1 }] },
   { id: 'a250', track: 'all',  need: 250, give: [{ t: 'yakut', n: 40 }, { t: 'seal', n: 1 }] },
   { id: 'a400', track: 'all',  need: 400, give: [{ t: 'yakut', n: 60 }, { t: 'stone', g: 2, n: 1 }, { t: 'charm', n: 1 }] },

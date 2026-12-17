@@ -1,0 +1,13 @@
+# V7 F01 defter karşılaştırması: test/pve/EKONOMI_65.mjs (XP_POLICY, 8 uzmanlık × kademeler, 40 gün, aynı tohumlar)
+# önce = 0dad8972 (Astra kuralları), sonra = V7 F01 çalışma ağacı. Toplamlar 32 satırın toplamıdır.
+satır 32 32
+stone0 önce toplam 23672 sonra 46052 fark % 94.542
+stone1 önce toplam 10663 sonra 10663 fark % 0.0
+stone2 önce toplam 1665 sonra 1665 fark % 0.0
+akce önce toplam 187002240 sonra 187002240 fark % 0.0
+cxp önce toplam 221218976 sonra 221218976 fark % 0.0
+Sv65 günü aynı satır 32 / 32
+önce Sv65 medyan 25.0 sonra 25.0
+once Örs Kaba harcaması medyan 8.0 40. gün Kaba bakiyesi medyan 767.5 min 529
+sonra Örs Kaba harcaması medyan 8.0 40. gün Kaba bakiyesi medyan 1501.0 min 979
+

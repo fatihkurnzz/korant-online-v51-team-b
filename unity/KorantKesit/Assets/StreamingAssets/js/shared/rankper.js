@@ -2,7 +2,7 @@
 // Oyuncu ölçütü Meydan puanı, klan ölçütü klan gücüdür; dönem puanı = o ölçütün dönem içindeki kazancı.
 // Puan belgeleri 'rkp' koleksiyonunda durur: kimlik `<tür>:<dönem>:<anahtar>:<sahip>`, dizin k1 = kimliğin sahipsiz hâli, n1 = puan.
 // Oyuncu kaydı p.rk: { per:{ d|w|m: { k, b, s } }, pc / cc: son alınan oyuncu / klan ödülünün dönem anahtarı, fr: sahip olunan çerçeveler, sel: takılı çerçeve }
-import { fail, grantAll } from './util.js';
+import { fail } from './util.js';
 
 const DAY = 86400000;
 export const PERIODS = { d: 'Günlük', w: 'Haftalık', m: 'Aylık' };
@@ -55,24 +55,7 @@ export function touchClan(ctx, id, d, power, brief) {
   advance(ctx, (d.rk ||= {}), 'c', id, power, { name: d.name, faction: d.faction, ...brief });
 }
 
-// Önceki dönemin sıralamasına göre alınabilecek ödüller: [{ kind, per, key, rank, give, frame }]
-export async function claimsOf(ctx, p) {
-  const rk = rkOf(p), out = [];
-  for (const kind of ['p', 'c']) {
-    const owner = kind === 'p' ? String(ctx.pid) : p.clan;
-    if (!owner) continue;
-    for (const per of PER_KEYS) {
-      const key = prevKey(per, ctx.now);
-      if ((kind === 'p' ? rk.pc : rk.cc)[per] === key) continue;
-      const rows = await ctx.store.query('rkp', { k1: `${kind}:${per}:${key}`, order: '-n1', limit: 10 });
-      const i = rows.findIndex(r => r.id === `${kind}:${per}:${key}:${owner}`);
-      if (i < 0 || !(rows[i].doc.score > 0)) continue;
-      const rw = rewardFor(per, i + 1);
-      if (rw) out.push({ kind, per, key, rank: i + 1, give: rw.give, frame: i === 0 ? kind + per : null });
-    }
-  }
-  return out;
-}
+// V7 F05: sıralama ödülleri 19 Kas'ta kaldırıldı; geçmiş dönem ödül sorgusu (claimsOf) artık hesaplanmaz. Kazanılmış çerçeveler (rk.fr) kalır.
 // Dönemlik tablo (en çok 30 satır); fac: yalnızca oyuncunun kendi ırkı
 export async function periodRows(ctx, p, { kind, per, fac }) {
   if (!['p', 'c'].includes(kind) || !PERIODS[per]) fail('bad-arg', 'Geçersiz sıralama.');
@@ -89,19 +72,9 @@ export const RANK_WORLD = {
   async 'rank.period'(ctx, p, { kind, per, fac }) { return { top: await periodRows(ctx, p, { kind, per, fac: !!fac }) }; },
   async 'rank.info'(ctx, p) {
     const rk = rkOf(p);
-    return { claims: await claimsOf(ctx, p), frames: [...rk.fr], sel: frameOf(p) };
+    return { claims: [], frames: [...rk.fr], sel: frameOf(p) }; // claims: eski istemci uyumu için boş liste
   },
-  async 'rank.claim'(ctx, p) { fail('closed', 'Sıralama ödülleri kaldırıldı.'); // 19 Kas (kullanıcı): sıralama ödülleri oyundan kalktı
-    const claims = await claimsOf(ctx, p);
-    if (!claims.length) fail('not-done', 'Alınacak sıralama ödülü yok.');
-    const rk = rkOf(p), loot = [];
-    for (const c of claims) {
-      loot.push(...grantAll(p, c.give, { nt: 1 }));
-      (c.kind === 'p' ? rk.pc : rk.cc)[c.per] = c.key;
-      if (c.frame && !rk.fr.includes(c.frame)) rk.fr.push(c.frame);
-    }
-    return { loot, claims };
-  },
+  async 'rank.claim'() { fail('closed', 'Sıralama ödülleri kaldırıldı.'); }, // 19 Kas (kullanıcı): güvenli ret, yan etkisiz
   async 'rank.frame'(ctx, p, { id }) {
     const rk = rkOf(p);
     if (id !== null && !(typeof id === 'string' && rk.fr.includes(id))) fail('bad-frame', 'Bu çerçeve sende yok.');

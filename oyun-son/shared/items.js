@@ -424,6 +424,17 @@ export const upFee = (it, p) => Math.round(withPct(40 * (itemBase(it.b).tier + 1
 // Değer hesabında artı, eşyanın en düşük artısından sayılır (takı dışı +1 = taban): +1'den başlama satış/toz fiyatını şişirmez
 const effP = it => Math.max(0, (it.p || 0) - minPlus(it.b));
 export const dustYield = it => Math.round((2 + itemBase(it.b).tier) * G_VALUE[gi(it)] * (1 + effP(it) * 0.5));
+// V7 F01 (GK3-02): Örs Tozu emekliye ayrıldı. Eski toz miktarları (eski kayıt stoku, eski ödül/posta içerikleri) aynı oranla Kaba
+// Bileği Taşı'na çevrilir: taş yontma 10 toz + 200 akçe idi, toz akçesiz taş vermiyordu. Dönüşüm: n toz → yuvarlanmış n/10 Kaba taşı,
+// hiçbir n>0 boş sonuç vermez (en az 1 taş). Parçala: eşyanın eski toz değeri (dustYield) kendi kademesinin taşına (Standart → Kaba,
+// Nadir → İnce, Eşsiz → Usta; STONES[g].dust) beklenen değerle çevrilir, kesir zarla tamamlanır; ayrıca satış fiyatının beşte biri kadar
+// küçük akçe verir (Sat yine daha çok akçe verir, Parçala taş verir). Oranlar docs/fable/V7_F01_TOZ.md'de; F04 defter ölçümü ayrı kayıttır.
+export const TOZ_TAS = 10;                                   // 1 Kaba Bileği Taşı = 10 eski toz (STONES[0].dust)
+export const tozTas = n => { n = Math.floor(+n || 0); return n > 0 ? Math.ceil(n / TOZ_TAS) : 0; }; // yukarı yuvarlanır: hiçbir stok/ödül değer kaybetmez
+export const PARCALA_AKCE = 0.2;                             // Parçala'nın küçük akçesi: satış fiyatının oranı
+export const parcalaBeklenen = it => { const g = stoneGrade(it); return { g, tas: dustYield(it) / STONES[g].dust, akce: Math.max(1, Math.round(sellPrice(it) * PARCALA_AKCE)) }; };
+// rand verilirse kesir zarla (beklenen değer aynı), verilmezse aşağı yuvarlanır (önizleme alt sınırı)
+export const parcalaSonuc = (it, rand) => { const b = parcalaBeklenen(it), t = Math.floor(b.tas); return { g: b.g, tas: t + (rand && rand() < b.tas - t ? 1 : 0), akce: b.akce }; };
 export const sellPrice = it => Math.round(10 * (itemBase(it.b).tier + 1) * G_VALUE[gi(it)] * (1 + effP(it)));
 
 // Su verme: +7 ve üstü eşya artısını sıfırlayıp kalıcı olarak güçlenir (taban ×1,6), sonra yeniden basılabilir

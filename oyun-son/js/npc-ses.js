@@ -15,7 +15,7 @@ const KAPALI = (() => { try { return /[?&]npcses=0/.test(location.search) || loc
 export const BINA_KISI = { tuccar: 'tuccar', c_silah: 'tuccar', c_zirh: 'tuccar', c_taki: 'tuccar', c_sarf: 'tuccar', anvil: 'demirci', han: 'han_sahibi',
   gate: 'muhafiz', clanhq: 'klan_yetkilisi', k_salon: 'klan_yetkilisi', k_hq: 'klan_yetkilisi' };
 // Başarılı işlem → onay repliği (yalnız o kişinin penceresi açıkken)
-export const ISLEM_KISI = { 'shop.buy': 'tuccar', 'item.sell': 'tuccar', 'anvil.craft': 'demirci', 'anvil.reforge': 'demirci', 'han.drink': 'han_sahibi',
+export const ISLEM_KISI = { 'shop.buy': 'tuccar', 'item.sell': 'tuccar', 'anvil.upgrade': 'demirci', /* V7 F01: kaldırılan craft/reforge yerine Örs'ün tek işlemi */ 'han.drink': 'han_sahibi',
   'quest.claim': 'gorev_veren', 'weekly.claim': 'gorev_veren', 'quest.bonus': 'gorev_veren', 'clan.donate': 'klan_yetkilisi', 'clan.claim': 'klan_yetkilisi',
   'clan.quest': 'klan_yetkilisi', 'battle.start': 'muhafiz' };
 const halk = () => (S?.faction === 'sancak' ? 'elentha' : S?.faction === 'ocak' ? 'kragmir' : null);
@@ -48,7 +48,7 @@ hooks.npcBina = id => { const k = BINA_KISI[id]; if (k) queueMicrotask(() => gir
 }
 taps.add((type, payload, p) => {
   const k = ISLEM_KISI[type]; if (!k) return;
-  p.then(r => { if (r && ziyaret?.kisi === k && (type !== 'anvil.reforge' || r.ok !== false)) cal(k, 'onay'); if (type === 'battle.start') ziyaret = null; }, () => { }).catch(() => { }); // savaşa girerken ziyaret biter (veda çalmaz)
+  p.then(r => { if (r && ziyaret?.kisi === k && (type !== 'anvil.upgrade' || r.ok !== false)) cal(k, 'onay'); if (type === 'battle.start') ziyaret = null; }, () => { }).catch(() => { }); // savaşa girerken ziyaret biter (veda çalmaz)
 });
 // Pencere / modal kapanınca veda. Önceki kancalar korunur (ui-ses.js ses kancası).
 {

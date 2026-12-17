@@ -2563,4 +2563,24 @@ export const EN_CONTENT = {
   // ---- şablonla çözülemeyen örnekler (bire bir) ----
   "Bölgelerin Çetin ve Yaman kademeleri son boss’tan sonra açılır": "The Harsh and Fierce tiers of the zones open after the final boss",
   // ==== ÜRETİLEN BÖLÜM SONU ====
+  // ---- V7 F01/F02 (17 Ara 2026): Örs Tozu emekliliği, kaldırılan Örs işlemleri, Keşif kimliği ----
+  "Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), bileği taşları (örs için), Oba Nişanı (klan dükkânı).": "Akçe (basic currency), Ruby (premium currency), Glory (Arena points), whetstones (for the Anvil), Clan Token (clan shop).",
+  "Bileği taşı ganimetten, ödüllerden ve Çanta’daki Parçala’dan gelir: Parçala eşyanın nadirliğine uygun taş (Standart → Kaba, Nadir → İnce, Eşsiz → Usta) ve biraz akçe verir. Örs Tozu emekliye ayrıldı; eski toz bir kez Kaba Bileği Taşı’na çevrildi. Kragmir’in örs ücreti %{0} azdır.": "Whetstones come from loot, rewards and Salvage in the Bag: Salvage gives a stone matching the item's rarity (Standard → Coarse, Rare → Fine, Unique → Master) and a little akçe. Anvil Dust is retired; old dust was converted once into Coarse Whetstones. Kragmir's anvil fee is {0}% lower.",
+  "Nadir ve üstü balıktan küçük ihtimalle bileği taşı da çıkar. Balıklarını Tüccar Halvor’a satarsın (Tüccar › Tüccara sat ya da gölde).": "Rare and better fish have a small chance to give a whetstone too. You sell your fish to Halvor the Merchant (Merchant › Sell to merchant, or at the lake).",
+  "Parçaladığın eşya kademesine uygun bileği taşı (Standart → Kaba, Nadir → İnce, Eşsiz → Usta) ve biraz akçe verir.": "A salvaged item gives a whetstone matching its rarity (Standard → Coarse, Rare → Fine, Unique → Master) and a little akçe.",
+  "{2}Parçala ({3})": "{2}Salvage ({3})",
+  "Emekli: eski stok bir kez Kaba Bileği Taşı’na çevrildi; yeni toz kazanılmaz.": "Retired: old stock was converted once into Coarse Whetstones; no new dust is earned.",
+  "Eşsiz eşyayı basmak için": "For upgrading Unique items",
+  "Taş yontma kaldırıldı: bileği taşı artık Parçala, ganimet ve ödüllerden gelir.": "Stone crafting was removed: whetstones now come from Salvage, loot and rewards.",
+  "Su Verme kaldırıldı. Su verilmiş eşyalar özellikleriyle korunur.": "Quenching was removed. Quenched items keep their stats.",
+  "Örs Bakımı kaldırıldı.": "Anvil Upkeep was removed.",
+  "Bu keşif artık etkin değil.": "This expedition is no longer active.",
+  "Bu keşif ödülü artık geçerli değil.": "This expedition reward is no longer valid.",
+  "+8 ve üstüne {0} başarılı basma yap": "Make {0} successful upgrades to +8 or higher",
+  "Parçala'dan {0} bileği taşı kazan": "Earn {0} whetstones from Salvage",
+  "15 Kaba Bileği Taşı": "15 Coarse Whetstones",
+  "+15 Kaba Bileği Taşı": "+15 Coarse Whetstones",
+  "4 Kaba Bileği Taşı": "4 Coarse Whetstones",
+  "30 Kaba Bileği Taşı": "30 Coarse Whetstones",
+  "çanta dolu": "bag full",
 };

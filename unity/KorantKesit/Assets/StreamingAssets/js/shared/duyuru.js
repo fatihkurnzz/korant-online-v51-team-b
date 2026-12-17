@@ -77,7 +77,7 @@ async function derived(ctx) {
   }
   try {
     const R = await rulersNow(ctx);
-    for (const f in R) if (R[f]) out.push({ id: `ruler:${W}:${f}`, k: 'ruler', text: `Yeni ${fName(f)} Başbuğu: ${R[f].name}`, at: Math.max(ws, R[f].at || ws), f });
+    for (const f in R) if (R[f]) out.push({ id: `ruler:${W}:${f}`, k: 'ruler', text: `Yeni ${fName(f)} Kralı: ${R[f].name}`, at: Math.max(ws, R[f].at || ws), f });
     const own = await terrBrief(ctx);
     for (const f of Object.keys(FACTIONS)) { const z = own.filter(x => x.owner === f).map(x => x.name); if (z.length) out.push({ id: `terr:${W}:${f}`, k: 'terr', text: `${fName(f)} ${z.slice(0, 2).join(' ve ')}${z.length > 2 ? ` ile ${z.length - 2} bölgeyi daha` : ''} ele geçirdi!`, at: ws + (f === 'ocak' ? 1 : 2), f }); }
   } catch { /* diyar belgeleri yoksa (yeni depo) yalnızca kayıtlı duyurular gösterilir */ }

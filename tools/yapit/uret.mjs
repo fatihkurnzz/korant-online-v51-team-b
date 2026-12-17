@@ -81,6 +81,9 @@ for (const [k, v] of Object.entries(im.imports)) {
 }
 html = html.slice(0, imBas) + '<script type="importmap">' + JSON.stringify(im) + html.slice(imSon);
 if (html.includes('data:text/javascript')) hata('index.html: data: modül kaldı');
+// Yapıt arama açıklaması (platform kuralı: <title>'dan hemen sonra; ana yayına girmez)
+const ARAMA = '<meta name="claude:search" content="Korant Online, telefonda yatay oynanan Türkçe bir fantastik rol yapma oyunudur. Oyuncu Kragmir orkları ya da Elentha insanlarından birini seçer, sıra tabanlı savaşlarda kahramanını geliştirir, Örs’te eşya güçlendirir ve başkentte görev alır. Boyalı sahneler ve koyu, altın tonlu arayüzle mobil RPG’lere benzer.">';
+{ const t = html.indexOf('</title>'); if (t < 0) hata('index.html: <title> yok'); if (!html.includes('name="claude:search"')) html = html.slice(0, t + 8) + ARAMA + html.slice(t + 8); }
 // ortam betiği: ilk <meta charset> sonrasına (bütün satır içi betiklerden ve modüllerden önce)
 const ms = html.indexOf('<meta charset'); const msSon = html.indexOf('>', ms) + 1;
 if (ms < 0 || ms > 400) hata('index.html: başta <meta charset> yok');

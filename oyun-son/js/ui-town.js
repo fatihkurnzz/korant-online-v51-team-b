@@ -18,7 +18,7 @@ import { PREMIUM_SKU, storePrice, tl } from '../shared/config/storePrices.js'; /
 import { statText, rarTag } from './ui-core.js'; // B3 Pazar "Seçili Eşya" paneli
 import { subSection } from './esya-parts.js';
 import { mainStats } from '../shared/items.js';
-import { ACT, $, hooks, esc, fmt, pct, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, doAct, cur, mobImg, ico, itemLine, lootBox, lootToast, dropText, dropLabel, locked, lockNote, loading, clockText, ELEMENT, myTier, med, resTile, lootChip, lootKind, dropIco } from './ui-core.js';
+import { ACT, $, hooks, esc, fmt, parcalaOnizleme, parcalaSonucMetni, pct, toast, run, showModal, closeModal, confirmBox, openWin, redraw, reload, doAct, cur, mobImg, ico, itemLine, lootBox, lootToast, dropText, dropLabel, locked, lockNote, loading, clockText, ELEMENT, myTier, med, resTile, lootChip, lootKind, dropIco } from './ui-core.js';
 import { sico } from './ui-party.js';
 import { p24Img, p24ImgSync } from './ui-kaplama.js'; // P24: Kader Çarkı kristalleri, NPC portreleri
 import { invGrid, itemCard, selectInventoryCell, syncInventoryChecks } from './ui-envanter.js'; // eşya ızgarası (Örs › Parçala, Pazar › Sat)
@@ -29,7 +29,7 @@ import { questBoard, collectQuestReward } from './ui-gorev.js'; // Maden ve Kade
 import { taxText, netLine, reportsTab, unreadReports, repSeen, repReset } from './ui-rapor.js';
 import { CLASSES, CLASS_KEYS, dayKey, UNLOCK, MINE, QUESTS, QUEST_ALL, HIZLI_AV_JETON, havTokGain, SHOP, HALL, WHEEL, WHEEL_FREE, freeSpinLeft, SHARDS, MARKET, CLAN, FACTIONS, BAG_LIMIT, PREMIUM, ARENA } from '../shared/content.js';
 import { SKILLS, describe } from '../shared/skills.js';
-import { GRADES, STONES, itemBase, itemStats, itemName, dustYield, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, isCoef, minPlus, islenmemis } from '../shared/items.js';
+import { GRADES, STONES, itemBase, itemStats, itemName, sellPrice, refPrice, subCount, gradeOf, STAT_LABEL, fmtStat, isCoef, minPlus, islenmemis } from '../shared/items.js';
 import { ZONES, MOBS, zoneMobs, mobStages, zoneStages } from '../shared/zones.js';
 import { heroStats, equippedIds, itemOf } from '../shared/hero.js';
 import { mineStock, mineRate, marketTax, questProgress, stageOpen, bossAvailable } from '../shared/calc.js';
@@ -62,18 +62,18 @@ function anvilBreak() {
       <button data-a="pickGrade" data-g="1">Nadirleri de seç</button>
       <button data-a="pickGrade" data-g="-1">Temizle</button>
     </div>
-    <div class="salvage-items">${invGrid(items, { act: 'pick', sel: AV.pick, note: x => `${dustYield(x)} toz`, empty: 'Çantanda kuşanılmamış eşya yok.' })}</div>
+    <div class="salvage-items">${invGrid(items, { act: 'pick', sel: AV.pick, note: x => parcalaOnizleme([x]), empty: 'Çantanda kuşanılmamış eşya yok.' })}</div>
     <aside class="salvage-card"><div class="salvage-focus">${itemCard(items.find(x => x.id === AV.last))}</div>
-      <p>Parçaladığın eşyalardan Örs Tozu kazanırsın. Tozdan bileği taşı üretebilirsin.</p></aside>
-    <div class="salvage-stock">${ri('toz')} ${fmt(S.toz)} Örs Tozu</div>
+      <p>Parçaladığın eşya kademesine uygun bileği taşı (Standart → Kaba, Nadir → İnce, Eşsiz → Usta) ve biraz akçe verir.</p></aside>
+    <div class="salvage-stock">${ri('stone0')} ${fmt(S.stones[0])} · ${ri('stone1')} ${fmt(S.stones[1])} · ${ri('stone2')} ${fmt(S.stones[2])}</div>
     <div class="salvage-total" aria-live="polite">${salvageTotal(items)}</div>
   </section>`;
 }
 function salvageTotal(items) {
   const sel = items.filter(x => AV.pick.has(x.id));
-  const toz = sel.reduce((a, x) => a + dustYield(x), 0), akce = sel.reduce((a, x) => a + sellPrice(x), 0);
+  const akce = sel.reduce((a, x) => a + sellPrice(x), 0);
   return `<b>${sel.length} seçili</b>
-    <button data-a="dismantle" ${sel.length ? '' : 'disabled'}>${ri('toz')}Parçala (+${fmt(toz)} toz)</button>
+    <button data-a="dismantle" ${sel.length ? '' : 'disabled'}>${ri('stone0')}Parçala (${parcalaOnizleme(sel)})</button>
     <button data-a="sell" ${sel.length ? '' : 'disabled'}>${ri('akce')}Sat (+${fmt(akce)} akçe)</button>`;
 }
 function updateSalvage() {
@@ -88,7 +88,7 @@ ACT.pick = d => { const id = +d.id; AV.pick.has(id) ? AV.pick.delete(id) : AV.pi
 // Toplu seçim: basılmamış (başlangıç artısındaki) ve su verilmemiş eşyalar. Silah/zırh +1'den başlar (items.js minPlus); eski süzgeç
 // (p === 0) yalnız takıyı seçiyordu.
 ACT.pickGrade = d => { const eq = equippedIds(S), g = +d.g; AV.pick = new Set(g < 0 ? [] : S.items.filter(x => !eq.has(x.id) && x.g <= g && islenmemis(x)).map(x => x.id)); updateSalvage(); };
-ACT.dismantle = async () => { const r = await doAct('item.dismantle', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.toz)} Örs Tozu`); redraw(); } };
+ACT.dismantle = async () => { const r = await doAct('item.dismantle', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(parcalaSonucMetni(r)); redraw(); } };
 ACT.sell = async () => { const r = await doAct('item.sell', { ids: [...AV.pick] }); if (r) { AV.pick.clear(); toast(`+${fmt(r.akce)} akçe`); redraw(); } };
 
 // ---------- Maden ----------
@@ -159,7 +159,7 @@ export function p25bImg() {
   import('./p25-b-png.js').then(m => { st.textContent = `:root{${Object.entries(m.default).map(([k, v]) => `--p25b-${k}:url("data:image/webp;base64,${v}")`).join(';')}}`; }).catch(() => st.remove());
 }
 const SHOPS = {
-  halvor: { title: NPC.merchant.name, name: NPC.merchant.name, face: 'halvor', tabs: [['mats', 'Erzak ve Örs Malzemeleri', 'toz'], ['sell', 'Genel satış', 'akce']], say: 'Yemin Pazarı’nın en dürüst tezgâhı! Erzak, Örs malzemesi; raflar her gün yenilenir.', sellSay: 'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.' },
+  halvor: { title: NPC.merchant.name, name: NPC.merchant.name, face: 'halvor', tabs: [['mats', 'Erzak ve Örs Malzemeleri', 'stone0'], ['sell', 'Genel satış', 'akce']], say: 'Yemin Pazarı’nın en dürüst tezgâhı! Erzak, Örs malzemesi; raflar her gün yenilenir.', sellSay: 'Çantandaki fazlalığı peşin akçeyle alırım. İlan kadar vermem ama beklemezsin.' },
   silah: { title: 'Silah ve Kalkan', name: 'Silah Ustası Demirhan', face: 'npc_silahci', tabs: [['weapons', 'Silahlar', 'atk'], ['shields', 'Kalkanlar', 'armor'], ['sell', 'Tüccara sat', 'akce']], say: 'Çeliğin hakkını veren savaşçıya en keskin bıçaklar burada.', sellSay: 'Fazla silahını getir, peşin akçeyle alırım.' },
   zirh: { title: 'Zırh', name: 'Zırhçı Korhan', face: 'npc_zirhci', tabs: [['armors', 'Zırhlar', 'armor'], ['sell', 'Tüccara sat', 'akce']], say: 'Baştan ayağa sağlam zırh; raf her gün değişir.', sellSay: 'Eskiyen zırhını bırak, akçeni al.' },
   taki: { title: 'Takı', name: 'Mücevherci Selin', face: 'npc_takici', tabs: [['jewels', 'Takılar', 'jewel'], ['sell', 'Tüccara sat', 'akce']], say: 'Yüzük, kolye, kemer, tılsım… Parlayan her şeyin bir hikâyesi var.', sellSay: 'Fazla takını göster, adil fiyat veririm.' },

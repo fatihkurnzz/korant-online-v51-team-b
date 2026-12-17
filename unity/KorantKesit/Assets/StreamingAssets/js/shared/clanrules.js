@@ -234,7 +234,7 @@ export function clanHandlers(H) {
   }
   // Yapay klan: üyeleri kimliği olan yapay oyunculardır (kartları açılır, sohbette yazarlar, unvan taşıyabilirler)
   const BOT_PROMO = {
-    ocak: ['Yeni kan arıyoruz. Örse yeni çekiç, sefere yeni yiğit. Her güce kapımız açık.', 'Kuşatmada ön safta, Akın’da her gün. Haftada en az üç sefer şart.', 'Ocağın en sıcak yeri. Yalnızca güçlüler: Başbuğ seçiminde tek ses.'],
+    ocak: ['Yeni kan arıyoruz. Örse yeni çekiç, sefere yeni yiğit. Her güce kapımız açık.', 'Kuşatmada ön safta, Akın’da her gün. Haftada en az üç sefer şart.', 'Ocağın en sıcak yeri. Yalnızca güçlüler: Kral seçiminde tek ses.'],
     sancak: ['Acemi de usta da gelsin. Birlikte büyür, birlikte kazanırız.', 'Düzenli sefer, düzenli bağış. Kuşatma günü herkes çevrimiçi.', 'Ovanın seçkinleri. Sıralamada ilk üçe oynuyoruz; başvurunu bekliyoruz.'],
   };
   function botClanDoc(ctx, f, i) {

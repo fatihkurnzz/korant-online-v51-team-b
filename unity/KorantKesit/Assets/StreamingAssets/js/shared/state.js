@@ -3,7 +3,8 @@ import { ensureCollection } from './collection.js';
 import { FACTIONS, CLASSES, CLASS_KEYS, ENERGY, PREMIUM, dayKey, weekKey, xpNeed, legacyXpNeed, r7XpNeed, r16XpNeed, r20XpNeed, r21XpNeed, r22XpNeed, XP_CURVE_ID } from './content.js';
 import { fixLoadout } from './hero.js';
 import { SKILLS } from './skills.js';
-import { gradeOf, minPlus } from './items.js';
+import { gradeOf, minPlus, tozTas } from './items.js';
+import { UPKEEP } from './sinks.js';
 import { fail, addItem } from './util.js';
 import { newPay } from './pay.js';
 import { stageDef } from './zones.js';
@@ -93,6 +94,22 @@ export function upgradeState(p, now) {
       p.xp = p.lvl < 65 ? Math.min(newNeed - 1, Math.floor(p.xp * newNeed / oldNeed)) : Math.min(newNeed, p.xp);
       p.xpCurve = XP_CURVE_ID;
     }
+  }
+  // V7 F01 (GK3-02) göçü, bir kez: Örs Tozu stoku yukarı yuvarlanmış Kaba Bileği Taşı'na (tozTas: 10 toz = 1 Kaba) çevrilir, süren eski
+  // Örs Bakımı'nın kalan süresi akçe olarak orantılı iade edilir. Göç sürümü ve dönüştürülen değerler p.f01'de birlikte saklanır;
+  // işaretli kayıtta hiçbir şey yeniden çevrilmez (yeniden giriş, yedekten geri yükleme ve ikinci çalıştırma aynı sonucu verir).
+  // Eşyalar (su verilmiş r=1 eşyalar dahil), kimlikler, artılar ve başarım sayaçları değişmez.
+  if (!(p.f01 && p.f01.v >= 1)) {
+    const toz = Math.max(0, Math.floor(Number.isFinite(+p.toz) ? +p.toz : 0)), tas = tozTas(toz);
+    if (!Array.isArray(p.stones)) p.stones = [0, 0, 0];
+    p.stones[0] = (p.stones[0] || 0) + tas; p.toz = 0;
+    let bakim = null; const u = p.upkeep;
+    if (u && Number.isInteger(u.t) && UPKEEP.tiers[u.t] && Number.isFinite(u.until) && u.until > now) {
+      const kalan = u.until - now, iade = Math.max(0, Math.round(UPKEEP.tiers[u.t].per * (p.lvl || 1) * Math.min(1, kalan / (UPKEEP.hours * 3600000))));
+      p.akce = (p.akce || 0) + iade; bakim = { t: u.t, kalan, iade };
+    }
+    p.upkeep = null;
+    p.f01 = { v: 1, at: now, toz, tas, bakim };
   }
   if (p.v < STATE_VERSION) p.v = STATE_VERSION;
   if (p.premiumUntil !== undefined) { if (p.premiumUntil > now) p.premium = { tier: 2, until: p.premiumUntil }; delete p.premiumUntil; } // eski tek kademeli üyelik

@@ -40,15 +40,18 @@ const KESIF_OPS = {
     return { kesif: p.kesif };
   },
   // Erken dönüş: ödül yok. Süre dolduysa erken dönüş olmaz (bitiş anındaki yarışta tek sonuç: ödül alınır).
-  'kesif.cancel'(p, _, env) {
+  'kesif.cancel'(p, { id } = {}, env) {
     if (!p.kesif) fail('no-kesif', 'Etkin keşif yok.');
+    if (id !== undefined && id !== p.kesif.id) fail('kesif-id', 'Bu keşif artık etkin değil.'); // V7 F02: eski kimlikle gelen istek etkin keşfi bozmaz
     if (kesifDone(p, env.now)) fail('kesif-done', 'Keşif tamamlandı: ödülünü al.');
-    const id = p.kesif.id; p.kesif = null;
-    return { early: true, id };
+    const kid = p.kesif.id; p.kesif = null;
+    return { early: true, id: kid };
   },
   // Ödül teslimi: bir kez. Yinelenen istek (aynı kimlik) yeni ödeme yapmaz, son makbuzu döndürür.
   'kesif.claim'(p, { id } = {}, env) {
     if (!p.kesif) { if (p.kesifGot && id === p.kesifGot.id) return { done: true, ...p.kesifGot }; fail('no-kesif', 'Alınacak keşif ödülü yok.'); }
+    // V7 F02: eski ya da yanlış kimlik etkin keşfi tüketmez (yinelenen eski istek → eski makbuz; bilinmeyen kimlik → ret, yan etkisiz)
+    if (id !== undefined && id !== p.kesif.id) { if (p.kesifGot && id === p.kesifGot.id) return { done: true, ...p.kesifGot }; fail('kesif-id', 'Bu keşif ödülü artık geçerli değil.'); }
     if (!kesifDone(p, env.now)) fail('kesif-active', 'Keşif henüz bitmedi.');
     const k = p.kesif, out = { id: k.id, dur: k.dur, mult: k.mult, stage: k.stage, xp: 0, akce: k.akce, levels: 0 };
     addXp(p, k.xp, out); p.akce += k.akce;

@@ -1,4 +1,4 @@
-// B06 · Örs: toplu seçim süzgeci, Su Verme'nin büyü/element statları, Örs sekmelerinin gerçek eylemlere bağlı olması.
+// B06 · Örs: toplu seçim süzgeci, su verilmiş eski eşyaların statları, V7 F01 tek işlemli Örs ve kaldırılan işlemlerin reddi.
 //   node --experimental-default-type=module test/birim/b06_ors.mjs <oyun-son>
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -31,37 +31,37 @@ tamam('Su Verme: 149 eşsizin hiçbirinde büyü (INT) ya da element statı geri
   }
   assert.deepEqual(kotu, []);
 });
-tamam('Su Verme önizlemesi gerçek statla aynı: önizleme itemStats({ …, p: minPlus, r: r + 1 }) değerini okur', () => {
+tamam('V7 F01: Örs yalnız + Basma sunar; Su Ver, Taş Üret ve Bakım sayfaları yok, Parçala/Sat Çanta penceresinde', () => {
   const src = readFileSync(resolve(kok, 'js/ui-town.js'), 'utf8');
-  assert(/Su verilince \(\+\$\{minPlus\(x\.b\)\}\)/.test(src), 'önizleme başlığı artının sıfırlandığını söylemeli');
-  assert(/Su verilince[^\n]*reforgePreview\(x\)/.test(src) && !/Su verilince[^\n]*filter\(k => !isCoef\(k\)\)/.test(src), 'arayüz önizlemesi reforgePreview kullanmalı; dirençleri gizleyen eski süzgeç olmamalı');
-  const x = { b: 'u:garp', g: 2, p: 7 }, once = I.itemStats(x), sonra = I.itemStats({ ...x, p: I.minPlus(x.b), r: 1 }), ayniArti = I.itemStats({ ...x, r: 1 });
-  assert(ayniArti.int > once.int && ayniArti.bolt > once.bolt, 'aynı artıda su verilmiş eşya büyü/element statında güçlü olmalı');
-  assert(sonra.atk > 0 && sonra.int > 0);
+  const ors = src.slice(src.indexOf('ACT.anvil = () =>'), src.indexOf('ACT.breakWin'));
+  assert(ors.includes('anvilUp()') && !/anvilReforge\(\)|anvilStone\(\)|bakimPage\(\)/.test(ors), 'Örs penceresi tek işlem değil');
+  assert(!/data-a="craft"/.test(src), 'Taş Üret düğmesi kalmamalı');
+  assert(/ACT\.breakWin/.test(src) && /item\.dismantle/.test(src), 'Parçala yolu yok');
 });
-tamam('Örs sekmeleri: Güçlendir, Su Ver, Taş Üret, Bakım sayfaları pencereden açılır ve gerçek eylemlere bağlıdır', () => {
-  const src = readFileSync(resolve(kok, 'js/ui-town.js'), 'utf8'), game = ['game', 'daily', 'sinks'].map(f => readFileSync(resolve(kok, 'shared', f + '.js'), 'utf8')).join('');
-  const sayfa = src.match(/const ORS_PAGE = \{([^}]*)\}/)?.[1] || '';
-  for (const f of ['anvilUp', 'anvilReforge', 'anvilStone', 'bakimPage']) assert(sayfa.includes(f + '()'), `ORS_PAGE ${f} çağırmıyor`);
-  for (const a of ["'anvil.craft'", "'anvil.reforge'"]) assert(game.includes(a), `kural yok: ${a}`);
-  assert(/data-a="craft"/.test(src), 'Taş Üret düğmesi (Örs Tozu harcama yolu) yok');
-});
-{ // Önizleme = gerçek: anvil.reforge gerçek dispatch'iyle su verilen eşyanın HER stati önizlemedeki "sonra" değeriyle aynı
+{ // V7 F01: kaldırılan işlemler ortak katmanda yan etkisiz reddedilir; Parçala taş + akçe verir
   const [{ MemoryStore }, { dispatch }, { newPlayer }, { rng }] = await Promise.all(['memstore', 'world', 'state', 'rng'].map(al));
-  const now = Date.parse('2026-12-14T12:00:00+03:00'), store = new MemoryStore(), p = newPlayer({ name: 'Su Denek', faction: 'sancak', cls: 'mage' }, now);
-  p.tut.end = 'skip'; p.lvl = 65; p.akce = 1e9; p.stones[2] = 1e4;
-  const ornek = [['u:garp', 7], ['u:beykemeri', 8], ['u:iskolyesi', 10], ['u:kanasa', 7], ['u:clericear', 9], ['w:staff:7', 7], ['a:mage:7:chest', 8], ['w:sword:7', 10]];
-  for (const [b, pl] of ornek) p.items.push({ id: 9000 + p.items.length, b, g: I.gradeOf(b, 1), p: pl });
-  const { id } = await store.create('fx', p); let kapsam = 0, gizliDusus = 0, seq = 0;
-  for (const it of (await store.byId(id)).state.items.filter(x => x.id >= 9000)) {
-    const on = I.reforgePreview(it);
-    const r = (await dispatch(store, id, { type: 'anvil.reforge', id: it.id }, { now, rand: rng(77 + seq++), dev: false, guard: true, bots: false })).result;
-    const gercek = I.itemStats(r.item), anahtar = new Set(Object.keys(gercek).filter(k => I.STAT_LABEL[k] && gercek[k]));
-    for (const { k, once, sonra } of on) { assert.equal(sonra, gercek[k] || 0, `${it.b} ${k}: önizleme ${sonra} ≠ gerçek ${gercek[k]}`); anahtar.delete(k); kapsam++; if (I.isCoef(k) && sonra < once) gizliDusus++; }
-    assert.deepEqual([...anahtar], [], `${it.b}: önizlemede olmayan gerçek stat`);
+  const now = Date.parse('2026-12-14T12:00:00+03:00'), store = new MemoryStore(), p = newPlayer({ name: 'Ors Denek', faction: 'sancak', cls: 'mage' }, now);
+  p.tut.end = 'skip'; p.lvl = 65; p.akce = 1e6; p.stones = [50, 50, 50];
+  p.items.push({ id: 9001, b: 'w:staff:7', g: 0, p: 7 }, { id: 9002, b: 'u:garp', g: 2, p: 7 }, { id: 9003, b: 'w:staff:5', g: 1, p: 1 });
+  const { id } = await store.create('fx', p); const once = JSON.stringify((await store.byId(id)).state);
+  const env = { now: now + 1000, rand: rng(5), dev: false, guard: true, bots: false };
+  for (const a of [{ type: 'anvil.craft', g: 0, n: 1 }, { type: 'anvil.reforge', id: 9002 }, { type: 'upkeep.buy', id: 'usta' }]) {
+    let hata = null; try { await dispatch(store, id, a, env); } catch (e) { hata = e; }
+    tamam(`${a.type} reddedilir ('removed') ve kayıt değişmez`, () => { assert(hata && hata.code === 'removed', String(hata && (hata.code || hata.message))); });
   }
-  tamam(`önizleme = gerçek (anvil.reforge dispatch, ${ornek.length} eşya, ${kapsam} stat)`, () => assert(kapsam > 30));
-  tamam(`olumsuz denetim: dirençlerde gerçek düşüş var (${gizliDusus} stat) — eski önizleme isCoef süzgeciyle bunları gizliyordu`, () => assert(gizliDusus > 0));
+  const sonra = JSON.stringify((await store.byId(id)).state);
+  tamam('reddedilen üç işlemden sonra kayıt bayt bayt aynı (harcama, ödül, sayaç, bildirim, bakım kaydı yok)', () => assert.equal(sonra, once));
+  const r = (await dispatch(store, id, { type: 'item.dismantle', ids: [9001, 9002, 9003] }, env)).result, q = (await store.byId(id)).state;
+  tamam(`Parçala: kademeye uygun taş + akçe (${JSON.stringify(r)})`, () => {
+    assert(Array.isArray(r.tas) && r.tas.length === 3 && r.akce > 0 && r.toz === undefined);
+    assert(r.tas[2] >= 1, 'Eşsiz eşya Usta taşı vermeli');
+    assert.deepEqual(q.stones, [50 + r.tas[0], 50 + r.tas[1], 50 + r.tas[2]]); assert.equal(q.toz, 0);
+    assert(!q.items.some(x => x.id >= 9001 && x.id <= 9003));
+  });
+  tamam('Parçala beklenen değeri eski toz değerini kademe taşına çevirir (dustYield / STONES[g].dust)', () => {
+    const it = { b: 'u:garp', g: 2, p: 7 }, b = I.parcalaBeklenen(it);
+    assert.equal(b.g, 2); assert(Math.abs(b.tas - I.dustYield(it) / I.STONES[2].dust) < 1e-12); assert(b.akce >= 1 && b.akce < I.sellPrice(it));
+  });
 }
 { // ECON-08: bir taş her yerde tek adla anılır (Meydan Marketi'ndeki İnce taş eskiden "Usta İşi Bileği Taşı" diye satılıyordu)
   const taslar = [];
