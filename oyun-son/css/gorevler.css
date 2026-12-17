@@ -118,15 +118,6 @@
   flex:1 0 auto;min-height:calc(var(--act) + 6px);display:grid;align-items:center;gap:1%;grid-template-columns:42fr 12fr 27fr 16fr;
   border:1px solid #947446;border-radius:5px;padding:2px .8% 2px 2%;background:var(--box)
  }
- html.r4-astra body #game #win.full:has(.log-page)>.frame,
- html.r4-astra body #game #win.full:has(.log-page) .wbody {background:var(--a-panel)!important}
- html.r4-astra body #game #win.full:has(.log-page)>.frame>header {background:var(--a-kart)!important}
- html.r4-astra body #game #win.full:has(.log-page) .wbody>.tabs>button {
-  background:var(--r-sekme_pasif_v12_9slice) center/100% 100% no-repeat!important
- }
- html.r4-astra body #game #win.full:has(.log-page) .wbody>.tabs>button.on {
-  background-image:var(--r-buton_kusan_altin_v9_9slice)!important
- }
  #game #win.full #page .period-row:not(.ready,.done) {border-image:var(--a-satir)}
  #game #win.full #page .period-label {grid-area:1/1;min-width:0}
  #game #win.full #page .period-label small {display:block}
@@ -217,8 +208,8 @@
  #game #win.full #page .period-row.gift .period-count .med {display:none!important}
  #game #win.full #page .period-chest:disabled {background:linear-gradient(#70552d,#382b18);color:#f3dbb0;opacity:1;cursor:default}
  #game #win.full #page .period-action .btn.blue {background:var(--r-buton_ikincil_v9_9slice) center/100% 100% no-repeat!important}
- #game #win.full #page .log-section h3 {display:flex;flex-wrap:wrap;gap:.25em .75em;align-items:baseline;text-transform:none!important;font:700 1.1em Georgia,serif!important}
- #game #win.full #page .log-section h3 small {margin:0;font:400 max(11px,.85em) Georgia,serif!important}
+ #game #win.full #page .log-section h3 {display:flex;flex-wrap:wrap;gap:.25em .75em;align-items:baseline;text-transform:none!important;font:700 1.1em var(--ko-font,Georgia,serif)!important}
+ #game #win.full #page .log-section h3 small {margin:0;font:500 max(11px,.86em)/1.25 var(--ko-body,Arial,sans-serif)!important}
  @media (min-height:620px) {
   #game #win.full #page .log-detail {font-size:1.13em;gap:1.1em}
   #game #win.full #page .log-detail h3 {font-size:1.48em!important}
@@ -293,5 +284,44 @@
   html.r4-kit #game #win.full #page :is(.log-state,.period-label,.log-row>b) {
    background-size:1.12em 1.12em!important;padding-inline-start:1.4em;line-height:1.17
   }
+ }
+}
+
+@layer astra {
+ html.r4-astra #game #win.full #page .log-index .log-section {
+  background:var(--h-u15) center/100% 100% no-repeat;
+  box-shadow:inset 0 0 0 1px #0009,0 2px 5px #0006;
+  border:1px solid var(--ko-metal);scroll-padding-block-start:4em
+ }
+ html.r4-astra #game #win.full #page .log-index h3 {
+  background:#10151e var(--h-u04) left center/100% 100% no-repeat;
+  padding:.55em .95em;justify-content:space-between;color:var(--ko-light);
+  border-bottom-color:var(--ko-metal);text-shadow:0 1px 3px #000
+ }
+ html.r4-astra #game #win.full #page .log-index h3 small {color:#f1e5ce}
+ html.r4-astra #game #win.full #page .log-index .log-row {
+  background:var(--h-u13) center/100% 100% no-repeat;
+  font:500 max(11px,1em)/1.25 var(--ko-body);
+  padding:.42em .7em;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(23%,4em);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+ }
+ html.r4-astra #game #win.full #page .log-index .log-row:is(:focus-visible,:active,.rdy) {
+  background-image:var(--h-u14)
+ }
+ html.r4-astra #game #win.full #page .log-index .log-row b small {
+  font:500 max(11px,.88em)/1.25 var(--ko-body);margin-top:.2em
+ }
+ html.r4-astra #game #win.full #page .log-progress {
+  border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px #bd985d85,inset 0 1px 2px #000
+ }
+ html.r4-astra #game #win.full #page .period-row :is(.period-count,.period-reward,.period-label small) {
+  font-family:var(--ko-body);font-variant-numeric:tabular-nums;font-size:max(11px,1em)
+ }
+ html.r4-astra #game #win.full #page .period-row:not(.ready,.done) {
+  background:var(--h-u13) center/100% 100% no-repeat;border-image:none
+ }
+ @media (max-height:380px),(max-width:680px) {
+  html.r4-astra #game #win.full #page .log-index h3 {padding:.32em .5em;gap:.15em .45em}
+  html.r4-astra #game #win.full #page .log-index .log-row {padding:.35em;gap:.35em}
  }
 }
