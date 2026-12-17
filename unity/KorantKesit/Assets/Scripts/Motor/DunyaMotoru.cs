@@ -68,7 +68,7 @@ namespace Korant.Motor
         const string KopruAnahtari = "__korant_dunya.js";
 
         // Önyükleme modülü. GameError → {ok:false,…} zarfı; başka her hata (kural hatası değil, gerçek kusur) C#'a istisna olarak çıkar.
-        const string KopruKaynagi = WebKaynagi + TakvimKaynagi + RaporKaynagi + KlanKaynagi + ToplulukKaynagi + DiyarKaynagi + SeferKaynagi + NobetKaynagi + EsyaAdlariKaynagi + MenuKaynagi + @"
+        const string KopruKaynagi = WebKaynagi + TakvimKaynagi + RaporKaynagi + KlanKaynagi + PazarKaynagi + ToplulukKaynagi + DiyarKaynagi + SeferKaynagi + NobetKaynagi + EsyaAdlariKaynagi + MenuKaynagi + @"
 import { dispatch } from './world.js';
 import { charOp, nameIssue, charNameFree } from './account.js';
 import { rollNames } from './ad-zar.js';

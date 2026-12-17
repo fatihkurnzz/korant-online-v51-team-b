@@ -11,7 +11,7 @@ namespace Korant.Sahne
         [Serializable] class KisaMesaj { public string type="chat.send",ch,text,to; }
         [Serializable] class MesajSonucu { public bool sent; }
         [Serializable] class YeniKlan { public string type="clan.create",name; }
-        [Serializable] class Ilan { public string type="market.sell"; public int id,price; }
+        [Serializable] class Ilan { public int id,price; }
         [Serializable] class Atis { public int wait; public float zone,speed; }
         InputField girdi;
         Text yaziIslemi;
@@ -99,6 +99,7 @@ namespace Korant.Sahne
             yaziIslemi.text=s=="yaz:klanAra"?"Ara":"Devam";
             girdi.text="";
             bool fiyat=s.StartsWith("fiyat:");
+            if(fiyat) bildirim.text="Fiyat aralığı · "+secim.uyari;
             bool guc=s=="yaz:klanGuc", cokSatir=ToplulukSorgusu.KlanMetni(s);
             girdi.contentType=fiyat||guc?InputField.ContentType.IntegerNumber:InputField.ContentType.Standard;
             girdi.lineType=cokSatir?InputField.LineType.MultiLineNewline:InputField.LineType.SingleLine;
@@ -133,8 +134,12 @@ namespace Korant.Sahne
             else if(alanTuru.StartsWith("fiyat:"))
             {
                 if(!int.TryParse(s,out int n)||n<1) { bildirim.text="Geçerli bir fiyat gir."; return; }
-                x.komut=JsonUtility.ToJson(new Ilan{id=int.Parse(alanTuru.Substring(6)),price=n});
-                x.uyari=n+" Akçe karşılığında ilan yayınlansın mı?";
+                long istek=ekran;
+                var fiyat=JsonUtility.ToJson(new Ilan{id=int.Parse(alanTuru.Substring(6)),price=n});
+                var teklif=await dunya.Menu(istek,kayitDurumu,"pazarTeklif",Simdi,fiyat);
+                if(kapandi || !dunya.Guncel(istek) || bolum!="sat" || !yaz.activeSelf) return;
+                x=JsonUtility.FromJson<Secenek>(teklif);
+                if(string.IsNullOrEmpty(x.komut)) { bildirim.text=x.uyari; return; }
             }
             else
             {

@@ -129,7 +129,9 @@ static class CantaTest
                     int yuva=Canta.Secim(orste.Count,sayfa,id,j=>(int)orste[j]["esyaId"]);
                     var hedef=orste[baslangic+yuva];
                     string ad=katalog[grup[i]]+" +0";
-                    Kontrol((string)satista[i]["ad"]==ad && (string)odul[i]==katalog[grup[i]] &&
+                    Kontrol(((string)satista[i]["ad"]).StartsWith(ad+" · ",StringComparison.Ordinal) &&
+                        ((string)satista[i]["ad"]).EndsWith(" · #"+id,StringComparison.Ordinal) &&
+                        (string)satista[i]["hedef"]=="fiyat:"+id && (string)odul[i]==katalog[grup[i]] &&
                         (string)canta[i]["ad"]==ad && (string)hedef["ad"]==ad &&
                         ((string)hedef["uyari"]).StartsWith(ad+" ›",StringComparison.Ordinal),
                         "Türkçe ad "+grup[i]+" / "+canta[i]["ad"]);
@@ -143,14 +145,18 @@ static class CantaTest
             }
         }
         Kontrol(anahtarlar.Count==702,"T54 tam simge kapsamı");
+        // Her örnek için geçerli bir satış fiyatı. Fiyat bandı dışındaki ilanlar satın alınamaz.
+        int[] tutar={50,2400,7200,7200};
         var ilanlar=System.Text.Json.JsonSerializer.Serialize(new {
             listings=new[]{"w:staff:0","s:asa","u:kurtcekici","u:bozkurtcekici"}.Select((b,i)=>
-                new {item=new {b,p=1},price=50,id=i+1,mine=false,exp=ortam.Simdi+120000})
+                new {item=new {b,p=1,g=0},name="Doruk",price=tutar[i],id=i+1,mine=false,exp=ortam.Simdi+120000})
         });
         var ilan=JsonNode.Parse(motor.Menu(p.ToJsonString(),"ilan",ortam.Simdi,ilanlar))["rows"].AsArray();
         string[] korunan={"Meşe Asa","Kahraman Asası","Bozkurt Çekici","Yaban Kurt Çekici"};
         Kontrol(ilan.Count==korunan.Length && ilan.Select((s,i)=>
-            (string)s["ad"]==korunan[i]+" +1 · 50 Akçe" && (string)s["uyari"]==(string)s["ad"] &&
+            (string)s["ad"]==korunan[i]+" +1 · "+tutar[i]+" Akçe" &&
+            ((string)s["uyari"]).StartsWith((string)s["ad"]+" · ",StringComparison.Ordinal) &&
+            ((string)s["uyari"]).EndsWith("\nSatıcı · Doruk\nKalan "+(500000-tutar[i])+" Akçe. Satın alınsın mı?",StringComparison.Ordinal) &&
             (int)JsonNode.Parse((string)s["komut"])["id"]==i+1).All(x=>x),"Pazar ilanlarının kimliği ve fiyatı");
         Console.WriteLine($"T19/T41/T54 · {sayfalar} sayfada {anahtarlar.Count} Türkçe ad, çanta ve örs simgesi, örnek, seçim, pazar ve ganimet GEÇTİ");
 

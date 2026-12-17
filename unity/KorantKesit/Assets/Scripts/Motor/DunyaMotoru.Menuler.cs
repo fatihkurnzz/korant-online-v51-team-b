@@ -140,6 +140,7 @@ function esyaAyrinti(p,id) {
     durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
 }
 function panel(p,key,now,data) {
+  if(key==='pazarTeklif') return JSON.stringify(pazarTeklif(p,now,data));
   if(key==='kusanma') return JSON.stringify(kusanmaPlani(p,data.id));
   if(key==='esyaAyrinti') return JSON.stringify(esyaAyrinti(p,data.id));
   if(key==='savasOdulu') {

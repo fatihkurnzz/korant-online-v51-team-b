@@ -285,6 +285,7 @@ namespace Korant.Sahne
                     "canli"=>"Canlı Meydan saati ve haklar güncellendi.",
                     "arena"=>"Liste bedelini ve haklarını kontrol et.",
                     "k_tesis"=>"Tesis bilgileri güncellendi.",
+                    "pazar" or "ilan" or "benim"=>"Pazar bilgileri yenilendi.",
                     "hisar"=>"Kuşatma bilgileri güncellendi.",
                     "k_av"=>"Av ve kuşatma hakları güncellendi.",
                     "k_avSec" or "k_avSira" or "k_avSon"=>"Yeni av günü başladı.",
@@ -485,7 +486,8 @@ namespace Korant.Sahne
             if(DonemBitti(an)) { await DonemYenile(); return; }
             if(s.son>0 && an>=s.son)
             {
-                if(await Getir(bolum)) bildirim.text="Raf değişti. Yeni bedeli kontrol et.";
+                if(await Getir(bolum)) bildirim.text=bolum is "ilan" or "benim"?
+                    "İlan süresi doldu. Liste yenilendi.":"Raf değişti. Yeni bedeli kontrol et.";
                 return;
             }
             var r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
@@ -494,6 +496,11 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
+                if((tur is "market.buy" or "market.cancel") && r.Kod=="no-listing")
+                {
+                    if(await Getir(bolum,false,sayfa)) bildirim.text="İlan kapandı. Liste yenilendi.";
+                    return;
+                }
                 if(tur.StartsWith("clan.",StringComparison.Ordinal) &&
                     r.Kod is "no-perm" or "no-member" or "no-clan" or "no-apply" or "no-invite" or "clan-full" or "rank-full"
                         or "hq-busy" or "hq-cap" or "no-treasury" or "clan-closed" or "clan-open" or "low-power"
@@ -518,7 +525,7 @@ namespace Korant.Sahne
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
             if(tur is "item.equip" or "item.unequip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
-            else if(tur=="item.sell") ses.Oynat("ui.sale");
+            else if(tur is "item.sell" or "market.sell" or "market.buy") ses.Oynat("ui.sale");
             else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
             if(tur=="live.find") { await Getir("canli",true,0,kaynakAni:an); return; }
             if(tur=="fish.cast") { At(r.SonucJson); return; }
@@ -616,6 +623,9 @@ namespace Korant.Sahne
             else if(tur=="clan.claim") bildirim.text="Oba Avı sandık ödüllerini aldın.";
             else if(tur=="clan.hunt") bildirim.text="Bugünkü av kademesi seçildi.";
             else if(tur=="clan.banner" && arma!=null) armaDurum.text="Kaydedildi · "+arma.Ozet;
+            else if(tur=="market.sell") bildirim.text="İlan açıldı. Satış bedelini postadan alabilirsin.";
+            else if(tur=="market.buy") bildirim.text="Eşya çantana eklendi.";
+            else if(tur=="market.cancel") bildirim.text="İlan geri çekildi. Eşya çantana döndü.";
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
             else if(tur=="arena.shop")
             {

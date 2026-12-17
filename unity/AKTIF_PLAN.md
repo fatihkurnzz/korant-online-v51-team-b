@@ -148,12 +148,21 @@ Sancak Direği → Sancak ve pelerin ekranında herkes mevcut tasarımı ve bir 
 
 Karargâhtan bağış sıralaması, seviye ayrıcalıkları ve klan günlüğü açılır. Sıralama yalnızca katkısı olan ilk on üyeyi gösterir. Seviye tablosu tesis eklenmeden önceki üye sınırlarını gösterir. Günlük saatleri TSİ ile yazılır. Uzun olay metninin tamamı Oku ile açılır.
 
+### I22 · Yemin Pazarı
+
+İlanı açmadan önce eşya örneği, geçerli fiyat aralığı, hemen kesilecek ücret, süre ve satılırsa postaya gelecek tutar gösterilir. Hesaplar ortak fiyat ve vergi kurallarını kullanır. Alıcı onayı satıcı, fiyat, nadirlik ve kalan bakiyeyi gösterir. Süre dolunca İlanlarım ekranında çantada yer yoksa iade bekler. Satış bedeli postadan alınınca ilan yuvası açılır.
+
+`dotnet run --project unity/tools/MotorTest -c Release -- --pazar` iki halkı sırayla satıcı yapar. Başlangıç çantası ve bakiyeleri geçici kayıtta hazırlanır, yapay alıcılar kapalıdır. Üç günlük açılış, bağlı ve kuşanılmış eşyalar, fiyat alt ve üst sınırları, ilan ücreti, geri çekme, günlük hak, posta ve ikinci ödeme engeli sınanır. 48 saatin dolmasına 1 ms kala ilan açıktır. Tam çantada iade, boşluk açıldıktan sonra tek kez tamamlanır.
+
+Eski +3 takı bugünkü +2 tavanını aşınca ortak kural sonlu ilan fiyatı üretmeyebilir. Bu durumda Bilgi satırı nedeni açıklar. Eşyanın artısı ve nitelik tohumu değişmez. Son kural tesliminde fiyat aralığını yeniden denetle. Cihazda fiyat girişi, geri dönüş ve süre dolumunda onay deneyi açık.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `marketSell`, `marketBuy` | Pazar ve İskele → İlanlarım veya Oyuncu ilanları | Cihazda fiyat, onay ve posta dönüşü |
 | `guildClear` | Klan bul → Ara → Temizle | Cihazda klavye ve filtre dönüşü |
 | `klSym`, `klPair`, `klCape`, `klBannerSave` | Sancak Direği → Sancak ve pelerin | Cihazda renk, amblem, boy ve tek onay |
 | `klHunt` | Topluluk veya Oba Avı → Av kademesi | İlk hasardan önce seçim ve gün değişimi |

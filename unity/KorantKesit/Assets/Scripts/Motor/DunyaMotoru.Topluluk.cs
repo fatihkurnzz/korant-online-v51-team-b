@@ -323,21 +323,8 @@ function topluluk(p,key,now,row,link,data) {
       }
       return ozel?'Özel · '+key.split(':').slice(3).join(':'):'Yerel · '+({g:'Genel',f:'Halk',c:'Klan'})[a];
     }
-    case 'pazar':
-      link('Pazar','ilan');link('İlanlarım','benim');link('İskele','balik');
-      return 'Pazar ve İskele';
-    case 'ilan':case 'benim':
-      if(k==='benim') link('Eşya seç','sat');
-      for(const x of data.listings){
-        const ad=esyaAdi(x.item.b)+' +'+x.item.p+' · '+x.price+' Akçe';
-        row(ad,x.mine?'Geri çek':'Satın al',{type:x.mine?'market.cancel':'market.buy',id:x.id},'',ad+(x.mine?' · İlanı geri çek?':''),x.exp);
-      }
-      if(!data.listings.length) row('Henüz ilan yok.');
-      return k==='ilan'?'Pazar':'İlanlarım';
-    case 'sat':
-      for(const x of p.items) if(!Object.values(mainHero(p).eq).includes(x.id)&&!x.nt)
-        link(esyaAdi(x.b)+' +'+x.p,'fiyat:'+x.id);
-      return 'Satışa çıkar';
+    case 'pazar': case 'ilan': case 'benim': case 'sat':
+      return pazarMenusu(p,k,now,data,row,link);
     case 'balik': {
       const f=fishOf(p),r=RODS[f.rod+1];
       row(RODS[f.rod].name+' · '+fishLeft(p,now)+' hak','Olta at',{type:'fish.cast'});

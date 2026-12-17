@@ -57,6 +57,8 @@ function yenilemeAni(key,now,p) {
     case 'profil': case 'unvan':
       return markTitles(p.arena?.mark,now).length?seasonEndAt(now):0;
     case 'anvil': return slotStart(slotOf(now)+1);
+    case 'pazar': return pazarAcilis(p)>now?pazarAcilis(p):nextDayAt(now);
+    case 'ilan': case 'benim': return nextDayAt(now);
     case 'kanDavasi':
     case 'arena': {
       const bedelsiz=ucretsizMeydan(p), bitis=p.premium?.until;
