@@ -12,7 +12,7 @@ namespace Korant.Sahne
         [Serializable] class KomutAdi { public string type; public int n; }
         [Serializable] class Secenek
         {
-            public string ikon,sat,parcala;
+            public string ikon,sat,parcala,yuz,kenar;
             public OrsTeklifi ors;
             public int esyaId,gerek,akce,toz;
             public bool takili,kusan;
@@ -95,6 +95,7 @@ namespace Korant.Sahne
             zemin.texture=panel;
             KabukKur(p);
             SehirMenusuKur(p);
+            PortreKur(p);
             CantaKur(p);
             AyrintiKur(p);
             KarsilasmaKur(p);
@@ -131,6 +132,7 @@ namespace Korant.Sahne
                 KentSesi();
             }
             KarsilasmaKapat();
+            PortreBosalt();
             AyrintiKapat();
             CantaBosalt();
             EsyaOnayKapat();
@@ -180,6 +182,12 @@ namespace Korant.Sahne
                 }
                 kayitDurumu=veri.DurumJson;
                 ek=veri.SonucJson;
+            }
+            if(k=="profil")
+            {
+                long once=ekran;
+                await PayeOku();
+                if(kapandi || !dunya.Guncel(once)) return false;
             }
             if(k=="sefer")
                 ek="{\"kademe\":"+PlayerPrefs.GetInt(ZorlukAnahtari(),0).ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
@@ -240,6 +248,7 @@ namespace Korant.Sahne
         {
             AyrintiKapat();
             KarsilasmaKapat();
+            PortreBosalt();
             sandikSayaci=null;
             sandikHedefi=0;
             DefterBoyutu();
@@ -265,7 +274,9 @@ namespace Korant.Sahne
             bool esyalar=bolum=="canta" || bolum=="anvil";
             if(!esyalar) CantaBosalt();
             bool kent=bolum=="sehirMenu" && SehirMenusuDoldur();
-            int son=kent?0:esyalar?Canta.SonSayfa(icerik.rows.Length):Math.Max(0,(icerik.rows.Length-1)/satirTus.Length);
+            bool profil=ProfilPortresi.Kartlar(bolum);
+            int adet=profil?ProfilPortresi.Adet:satirTus.Length;
+            int son=kent?0:esyalar?Canta.SonSayfa(icerik.rows.Length):Math.Max(0,(icerik.rows.Length-1)/adet);
             sayfa=Mathf.Clamp(sayfa,0,son);
             konu.text=bas+(son>0?"   "+(sayfa+1)+" / "+(son+1):"");
             if(icerik.yenile>0)
@@ -304,11 +315,12 @@ namespace Korant.Sahne
             }
             geriTus.SetActive(sayfa>0);
             sonrakiTus.SetActive(sayfa<son);
-            if(esyalar || kent)
+            if(esyalar || kent || profil)
             {
                 foreach(var t in satirMetin) t.text="";
                 foreach(var b in satirTus) b.SetActive(false);
                 if(esyalar) CantaDoldur();
+                if(profil) PortreDoldur();
                 return;
             }
             for(int i=0;i<satirTus.Length;i++)
@@ -334,7 +346,8 @@ namespace Korant.Sahne
         }
         async Task SatirSec(int i)
         {
-            var s=icerik.rows[sayfa*(cantaAlan.activeSelf?YuvaSayisi:satirTus.Length)+i];
+            int adet=cantaAlan.activeSelf?YuvaSayisi:portreAlani.activeSelf?ProfilPortresi.Adet:satirTus.Length;
+            var s=icerik.rows[sayfa*adet+i];
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s); return; }
             if(s.hedef?.StartsWith("oku:")==true) { MesajOku(s); return; }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }
@@ -409,7 +422,7 @@ namespace Korant.Sahne
             string sonucKodu=tur=="anvil.upgrade" ? JsonUtility.FromJson<EsyaSonucu>(r.SonucJson)?.@out : null;
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
-            if(tur=="item.equip" || tur=="item.unequip") ses.Oynat("ui.equip");
+            if(tur is "item.equip" or "item.unequip" or "profile.avatar" or "rank.frame" or "title.set" or "season.title") ses.Oynat("ui.equip");
             else if(tur=="item.sell") ses.Oynat("ui.sale");
             else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
             if(s.komut.Contains("\"fish.cast\"")) { At(r.SonucJson); return; }

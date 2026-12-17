@@ -100,6 +100,8 @@ namespace Korant.Sahne
             }
             else if(harita.activeSelf)
             {
+                await PayeOku();
+                if(kapandi || !dunya.Guncel(istek)) return;
                 await SehirOku();
                 if(kapandi) return;
             }

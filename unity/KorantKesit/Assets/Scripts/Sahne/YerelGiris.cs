@@ -149,6 +149,7 @@ namespace Korant.Sahne
         {
             if (alan == null) return;
             OltaGuncelle();
+            if(kenarSon>0 && Simdi>=kenarSon) KenarYenile(Simdi);
             if (guvenli != Screen.safeArea || en != Screen.width || boy != Screen.height)
             {
                 guvenli = Screen.safeArea;
@@ -205,6 +206,7 @@ namespace Korant.Sahne
             ses.Muzik("intro");
             ortam = null;
             oyunSuresi.Ayril();
+            PortreBosalt(true);
             if (diyar != null) diyar.SetActive(false);
             adSurumu++;
             ekran = dunya.YeniEkran();
@@ -341,6 +343,7 @@ namespace Korant.Sahne
         {
             kapandi=true;
             KarsilasmaKapat();
+            PortreBosalt(true);
             if(onizleme) Destroy(onizleme);
             if (dunya!=null) _=dunya.Kapat();
         }

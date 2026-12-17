@@ -6,6 +6,7 @@ namespace Korant.Motor
 import { ZONES,zoneStages,stageId,STAGES_PER_ZONE } from './zones.js';
 import { STAGE_TIERS,starsOf,validTier,CLIMB,markTitles,seasonTitle,seasonEndAt } from './pvp.js';
 import { KESIF,kesifDone,kesifActive } from './kesif.js';
+import { premTier } from './state.js';
 import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
 import { YEMIN } from './yemin.js';
@@ -16,6 +17,15 @@ import { MQ,mqState,mqProg } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle } from './destan.js';
 import { ACH,achHeld,achTitle } from './meta.js';
 import { FRAMES,frameOf } from './rankper.js';
+function portreBilgisi(p,now){
+  const secim=p.avatar, id=typeof secim==='string'?secim.slice(2):'';
+  const yaratik=secim==='m:'+id && Object.hasOwn(MOBS,id) && Object.hasOwn(p.codex||{},id) && p.codex[id];
+  const sinif=clsOf(p), kaplama=frameOf(p), unvan=p.ach?.title;
+  const sezon=markTitles(p.arena?.mark,now).includes(unvan)?unvan:'';
+  return {portre:yaratik?secim:'h:'+sinif,portreAdi:yaratik?MOBS[id].name:CLASSES[sinif].name,
+    kaplama:kaplama && Object.hasOwn(FRAMES,kaplama)?kaplama:'',sezon,sezonSon:sezon?seasonEndAt(now):0,
+    kademe:premTier(p,now),uyelikSon:p.premium?.until||0};
+}
 function diyar(p,key,now,row,link,al,data) {
   const [k,a,b]=key.split(':'), tier=Number(a), z=Number(b);
   const savas=(ad,mode,level,arg={})=>{
@@ -174,26 +184,35 @@ function diyar(p,key,now,row,link,al,data) {
       const id=p.ach?.title,cerceve=frameOf(p);
       const etkin=id && (seasonTitle(id)?markTitles(p.arena?.mark,now).includes(id):achHeld(p,id)>0);
       const ad=cerceve && (Object.hasOwn(FRAMES,cerceve)?FRAMES[cerceve]:'Kayıtlı çerçeve');
+      link('Portre · '+portreBilgisi(p,now).portreAdi,'portre');
       link('Unvan · '+(etkin && achTitle(id)||'Yok'),'unvan');
-      link('Çerçeve · '+(ad||'Yok'),'cerceve');
+      link('Çerçeve · '+(ad||'Otomatik'),'cerceve');
       link('Yetenekler ve savaş düzeni','skills');
       link('Uzmanlık yolları','uzman');
       link('Nitelikler','nitelik');
       return p.name+' · Profil';
     }
+    case 'portre': {
+      const secili=portreBilgisi(p,now).portre;
+      const ekle=(id,ad)=>row(ad,id===secili?'Seçili':'Seç',id===secili?null:{type:'profile.avatar',id},'','',0,id);
+      ekle('h:'+clsOf(p),CLASSES[clsOf(p)].name);
+      for(const id of Object.keys(p.codex||{}))
+        if(p.codex[id] && Object.hasOwn(MOBS,id)) ekle('m:'+id,MOBS[id].name);
+      return 'Portre seçimi';
+    }
     case 'cerceve': {
       const secili=frameOf(p),haklar=p.rk?.fr||[];
-      // Yalnız kayıttaki hakları göster. Kaldırılan sıralama ödüllerini açma.
-      for(const [id,ad] of Object.entries(FRAMES)){
-        if(!haklar.includes(id)) continue;
+      // Mevcut haklar önce gelir. Arşivdeki kaplamalar yalnızca önizlenir.
+      for(const varMi of [true,false]) for(const [id,ad] of Object.entries(FRAMES)){
+        if(haklar.includes(id)!==varMi) continue;
         const etkin=id===secili;
-        row(ad,etkin?'Kaldır':'Seç',{type:'rank.frame',id:etkin?null:id});
+        const etiket=varMi?(etkin?'Kaldır':'Seç'):(id==='ty'?'Kilitli':'Arşiv');
+        row(ad,etiket,varMi?{type:'rank.frame',id:etkin?null:id}:null,'','',0,'',id);
       }
       if(secili && !Object.hasOwn(FRAMES,secili))
         row('Kayıtlı çerçeve','Kaldır',{type:'rank.frame',id:null});
-      if(!haklar.length) row('Henüz çerçeve kazanmadın.');
-      else if(haklar.some(id=>id!==secili && !Object.hasOwn(FRAMES,id)))
-        row('Bazı çerçevelerin bu sürümde gösterilemiyor.');
+      if(haklar.some(id=>id!==secili && !Object.hasOwn(FRAMES,id)))
+        row('Bu sürümde gösterilemeyen çerçeve','Kayıtlı');
       return 'Profil çerçeveleri';
     }
     case 'unvan':

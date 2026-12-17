@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {paketDogrula} from './paket_dogrula.mjs';
 import {gorunusKatmanlari} from './gorunus_katmanlari.mjs';
-import {ZONES,zoneStages} from '../../oyun-son/shared/zones.js';
+import {MOBS,ZONES,zoneStages} from '../../oyun-son/shared/zones.js';
 import {STAGE_TIERS} from '../../oyun-son/shared/pvp.js';
 import {allBases,starterBases} from '../../oyun-son/shared/items.js';
 const kok = fileURLToPath(new URL('../../', import.meta.url));
@@ -94,7 +94,10 @@ for (const [ad,k] of Object.entries({sefer:'ui-icon-sefer',kesif:'bildirim-kesif
 const rakipler=new Set();
 for(const t of STAGE_TIERS) for(const z of ZONES) if(z.open)
   for(const d of zoneStages(z.id,t.id)) rakipler.add(d.gate||d.mob);
-for(const id of [...rakipler].sort()) {
+// Ansiklopedi ve sefer aynı yaratık için aynı kaynağa başvurur.
+for(const id of rakipler) if(!Object.hasOwn(MOBS,id)) throw Error('Sefer rakibi bulunamadı '+id);
+const portreler=Object.keys(MOBS).sort();
+for(const id of portreler) {
   if(!/^[a-z0-9_]+$/.test(id)) throw Error('Sefer kimliği '+id);
   yaz('Resources/KorantSefer/'+id,'yaratik:'+id);
 }
@@ -119,6 +122,7 @@ seferSimgeleri(veri('p35-v15','V15').ortak,'3a770f2ab2b89f39504d39817ca2b0931ca0
   stone0:'ikon-kaba-bilegi-tasi',stone1:'ikon-ince-bilegi-tasi',stone2:'ikon-usta-bilegi-tasi'});
 seferSimgeleri(veri('p35-v13','V13').ek,'12d37df170a79c91644f75587ec601cc7658c5debd0843bd8e2aed9c4f01152a',{seal:'tas-yemini-muhur'});
 yaz('Resources/KorantSefer/gear','kit:odul_sandigi_acik_v12');
+console.log('T21 · '+portreler.length+' yaratık portresi');
 console.log('T25 · '+rakipler.size+' sefer rakibi, VS amblemi, iki zemin ve beş ganimet simgesi');
 // Node 24'te eşzamanlı stdin soketi FFmpeg'in EOF beklemesine yol açabiliyor.
 function donustur(b) {

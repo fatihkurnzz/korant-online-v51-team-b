@@ -138,7 +138,7 @@ function panel(p,key,now,data) {
   }
   let vs,nobet;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
-  const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0)=>rows.push({son,ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
+  const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0,yuz,kenar)=>rows.push({son,ad,etiket,yuz,kenar,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
   const al=(ad,price,action,desc='')=>row(ad+'  ·  '+price+' Akçe','Satın al',action,'',ad+'  ·  '+price+' Akçe'+desc);
   const esya=it=>esyaAdi(it.b)+' +'+it.p;
@@ -335,7 +335,7 @@ function panel(p,key,now,data) {
         for(const id of [...zoneMobs(z.id),...event]) row(MOBS[id].name+' · '+(p.codex?.[id]?.k||0)+' kesim');
       } else baslik=diyar(p,key,now,row,link,al,data);
   }
-  const hud={ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
+  const hud={...portreBilgisi(p,now),ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
   const yenile=nobet?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':nobet?nobet.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';

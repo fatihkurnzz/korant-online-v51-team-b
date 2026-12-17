@@ -49,7 +49,7 @@ static class Program
         if (Array.IndexOf(args, "--meydan") >= 0) { MeydanTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--sefer") >= 0) { SeferTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--uzman") >= 0) { UzmanlikTest.Sina(Kok,moduller); return 0; }
-        if (Array.IndexOf(args, "--profil") >= 0) { ProfilTest.Sina(moduller); return 0; }
+        if (Array.IndexOf(args, "--profil") >= 0) { ProfilTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--harita") >= 0) { HaritaTest.Sina(); return 0; }
         if (Array.IndexOf(args, "--rehber") >= 0) { MenuTest.Sina(moduller,true).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--topluluk") >= 0) { ToplulukTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
@@ -65,7 +65,7 @@ static class Program
         if (Array.IndexOf(args, "--canta") >= 0) return 0;
         GorunusTest.Sina(moduller).GetAwaiter().GetResult();
         HaritaTest.Sina();
-        ProfilTest.Sina(moduller);
+        ProfilTest.Sina(Kok,moduller);
         UzmanlikTest.Sina(Kok,moduller);
         SeferTest.Sina(moduller);
         MeydanTest.Sina(moduller);

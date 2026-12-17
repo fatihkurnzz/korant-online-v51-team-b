@@ -107,7 +107,7 @@ namespace Korant.Sahne
             {
                 var doku=resim.texture;
                 resim.texture=null;
-                if(doku) Resources.UnloadAsset(doku);
+                if(doku && doku!=kentYaratigi) Resources.UnloadAsset(doku);
             }
             Birak(vsRakip);
             foreach(var resim in vsResim) Birak(resim);

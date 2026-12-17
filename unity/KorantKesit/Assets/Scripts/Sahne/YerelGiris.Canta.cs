@@ -20,7 +20,7 @@ namespace Korant.Sahne
         void DefterBoyutu()
         {
             if(!zemin) return;
-            var boyut=bolum=="canta" || bolum=="anvil" || !string.IsNullOrEmpty(icerik?.vs?.kimlik)
+            var boyut=ProfilPortresi.Kartlar(bolum) || bolum=="canta" || bolum=="anvil" || !string.IsNullOrEmpty(icerik?.vs?.kimlik)
                 ? Canta.Panel(guvenli.width,guvenli.height) : (en:.70f,boy:.85f);
             var pay=new Vector2((1-boyut.en)/2,(1-boyut.boy)/2);
             zemin.rectTransform.anchorMin=pay;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Korant.Motor;
@@ -14,12 +15,47 @@ static class ProfilTest
         if(!dogru) throw new Exception("T21/T42 · "+mesaj);
     }
 
-    public static void Sina(Dictionary<string,string> mod)
+    public static void Sina(string kok,Dictionary<string,string> mod)
     {
-        foreach(string halk in new[]{"sancak","ocak"}) Dene(mod,halk);
+        var baslat=new ProcessStartInfo("node") {
+            WorkingDirectory=kok, RedirectStandardOutput=true, UseShellExecute=false,
+            ArgumentList={"--input-type=module","-e",
+                "import {MOBS} from './oyun-son/shared/zones.js';console.log(JSON.stringify(Object.keys(MOBS)));"}
+        };
+        using var kaynak=Process.Start(baslat);
+        string veri=kaynak.StandardOutput.ReadToEnd();
+        kaynak.WaitForExit();
+        Bekle(kaynak.ExitCode==0,"Ansiklopedi listesi");
+        var idler=JsonSerializer.Deserialize<string[]>(veri);
+        Bekle(idler.Length==146 && idler.All(x=>ProfilPortresi.Yaratik("m:"+x)==x),"Yaratık yolları");
+        foreach(string id in new[]{null,"h:mage","m:","m:../rabbit","m:rabbit:1","m:Rabbit"})
+            Bekle(ProfilPortresi.Yaratik(id)==null,"Portre anahtarı "+id);
+        var kaplamalar=new[]{"pr1","pr2","pr3","champ","ruler","clan","sz1","sz2","sz3","szb","pd","pw","pm","cd","cw","cm","ty"};
+        Bekle(kaplamalar.Select(ProfilPortresi.Renk).Distinct().Count()==17 &&
+            kaplamalar.All(x=>ProfilPortresi.Renk(x).tas>0),"17 çerçeve");
+        foreach(string s in new[]{"champ","ruler","clan"})
+        {
+            Bekle(ProfilPortresi.Sec("ty",s,"szb",20,3,30,10)=="ty","Kazanılmış seçim");
+            Bekle(ProfilPortresi.Sec("eski",s,"szb",20,3,30,10)==s,"Paye");
+        }
+        Bekle(ProfilPortresi.Sec(null,null,"szb",20,3,30,19)=="szb" &&
+            ProfilPortresi.Sec(null,null,"szb",20,3,30,20)=="pr3" &&
+            ProfilPortresi.Sec(null,null,"szb",20,3,30,30)==null,"Sezon ve üyelik sınırları");
+        for(int i=0;i<ProfilPortresi.Adet;i++)
+        {
+            var a=ProfilPortresi.Kutu(i);
+            Bekle(a.w*500>=44 && a.h*300>=44 && a.x>=.035f && a.y>=.223f &&
+                a.x+a.w<=.965f && a.y+a.h<=.83f,"Profil düğmesi");
+            for(int j=0;j<i;j++)
+            {
+                var b=ProfilPortresi.Kutu(j);
+                Bekle(a.x+a.w<=b.x || b.x+b.w<=a.x || a.y+a.h<=b.y || b.y+b.h<=a.y,"Kart çakışması");
+            }
+        }
+        foreach(string halk in new[]{"sancak","ocak"}) Dene(mod,halk,idler);
     }
 
-    static void Dene(Dictionary<string,string> mod,string halk)
+    static void Dene(Dictionary<string,string> mod,string halk,string[] idler)
     {
         var m=DunyaMotoru.Olustur(mod);
         var saat=new DunyaOrtami {Simdi=Baslangic,Tohum=92,Botlar=false};
@@ -47,7 +83,7 @@ static class ProfilTest
             var r=m.Gonder(1,komut,saat);
             Bekle(!r.Tamam && r.Kod==kod,komut+" için beklenmeyen sonuç "+r.Kod);
             var sonra=Durum();
-            foreach(string key in new[]{"ach","rk","akce","yakut","items"})
+            foreach(string key in new[]{"ach","rk","akce","yakut","items","avatar","codex"})
                 Bekle(JsonNode.DeepEquals(once[key],sonra[key]),"Ret sonrası "+key);
         }
         Gir();
@@ -55,6 +91,45 @@ static class ProfilTest
         Bekle(Liste("cerceve").All(x=>(string)x["komut"]=="") && Komut("unvan","Çekiç Ustası")=="","Yeni hesap");
         Ret("{\"type\":\"rank.frame\",\"id\":\"ty\"}","bad-frame");
         Ret("{\"type\":\"title.set\",\"id\":\"upok\"}","title-locked");
+
+        Bekle(Liste("profil").Count==6 && Liste("profil").Any(x=>(string)x["hedef"]=="portre"),"Profil kartları");
+        Bekle(Liste("portre").Count==1 && (string)Liste("portre")[0]["yuz"]=="h:mage","Kendi sınıfı");
+        Bekle(Liste("cerceve").Count(x=>(string)x["etiket"]=="Arşiv")==6 &&
+            (string)Bul("cerceve","Taş Yemini")["etiket"]=="Kilitli","Arşiv hak vermez");
+        Ret("{\"type\":\"profile.avatar\",\"id\":\"m:rabbit\"}","bad-avatar");
+        var paye=m.Gonder(1,"{\"type\":\"chat.peek\"}",saat);
+        Bekle(paye.Tamam && JsonNode.Parse(paye.SonucJson).AsObject().ContainsKey("title"),"Yerel paye");
+        var once=m.DepoJson();
+        var tam=JsonNode.Parse(once);
+        var durum=tam["players"][0]["state"];
+        foreach(var id in idler) durum["codex"][id]=new JsonObject {["k"]=0,["d"]=new JsonObject()};
+        durum["codex"]["eski"]=new JsonObject {["k"]=1};
+        durum["avatar"]="m:eski";
+        durum["premium"]=new JsonObject {["tier"]=2,["until"]=saat.Simdi+1000};
+        m.DepoYukle(tam.ToJsonString());
+        Bekle((string)Menu("hud")["hud"]["portre"]=="h:mage" && (string)Durum()["avatar"]=="m:eski","Kayıtlı kimliği koru");
+        var portreler=Liste("portre");
+        Bekle(portreler.Count==147 && (int)Menu("hud")["hud"]["kademe"]==2,"Tüm keşifler");
+        foreach(var x in portreler.Skip(1))
+        {
+            var k=JsonNode.Parse((string)x["komut"]);
+            Bekle((string)k["type"]=="profile.avatar" && (string)k["id"]==(string)x["yuz"] &&
+                idler.Contains(ProfilPortresi.Yaratik((string)x["yuz"])),"Portre komutu");
+        }
+        foreach(int n in new[]{5,6,146})
+        {
+            var kart=Liste("portre")[n];
+            Yap((string)kart["komut"]);
+            var hud=Menu("hud")["hud"];
+            Bekle((string)hud["portre"]==(string)kart["yuz"] && (string)hud["portreAdi"]==(string)kart["ad"],"Seçim "+n);
+        }
+        Ac();
+        Bekle((string)Liste("portre")[146]["etiket"]=="Seçili" && (string)Liste("portre")[146]["komut"]=="","Son sayfayı yükle");
+        Yap((string)Liste("portre")[0]["komut"]);
+        Bekle((string)Menu("hud")["hud"]["portre"]=="h:mage" &&
+            JsonNode.DeepEquals(durum["codex"],Durum()["codex"]),"Kahramana dönüş ve keşifler");
+        m.DepoYukle(once);
+        Console.WriteLine($"T21 · {halk} 146 yaratık, 25 sayfa, 17 kaplama, öncelik, süre, ret ve portre dönüşü GEÇTİ");
 
         // Yalnız geçici depoda eski oyuncu hakları. Tüm seçimler menüden ve gerçek dispatch üzerinden.
         var depo=JsonNode.Parse(m.DepoJson());
@@ -81,7 +156,8 @@ static class ProfilTest
         {
             string ad=(string)c["ad"];
             Yap(Komut("cerceve",ad));
-            Bekle((string)Bul("profil","Çerçeve")["ad"]=="Çerçeve · "+(ad=="Günün Şampiyonu"?"Yok":ad),ad);
+            Bekle((string)Menu("hud")["hud"]["kaplama"]==(ad=="Günün Şampiyonu"?"":(string)c["kenar"]),"Şehir çerçevesi");
+            Bekle((string)Bul("profil","Çerçeve")["ad"]=="Çerçeve · "+(ad=="Günün Şampiyonu"?"Otomatik":ad),ad);
         }
         Yap(Komut("unvan","Çekiç Ustası"));
         Ac();
@@ -94,7 +170,8 @@ static class ProfilTest
         Yap(lig);
         Yap(birinci);
         Ac();
-        Bekle((string)Bul("profil","Unvan")["ad"]=="Unvan · Sezon Fatihi","İkinci yükleme");
+        Bekle((string)Bul("profil","Unvan")["ad"]=="Unvan · Sezon Fatihi" &&
+            (string)Menu("hud")["hud"]["sezon"]=="szb" && (long)Menu("hud")["hud"]["sezonSon"]==SezonSonu,"İkinci yükleme");
         var son=Durum();
         foreach(string key in new[]{"akce","yakut","items"})
             Bekle(JsonNode.DeepEquals(ilk[key],son[key]),"Seçim sonrası "+key);

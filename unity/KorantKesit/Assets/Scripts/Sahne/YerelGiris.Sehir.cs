@@ -10,7 +10,9 @@ namespace Korant.Sahne
     {
         [Serializable] class SehirBilgisi
         {
-            public string ad;
+            public string ad,portre,kaplama,sezon;
+            public long sezonSon,uyelikSon;
+            public int kademe;
             public int seviye,guc,enerji,azami;
             public long akce,yakut,xp,hedef;
             public bool klan;
@@ -97,6 +99,7 @@ namespace Korant.Sahne
             var yuz=Alan(yuva,"Kahraman",0,0,1,1);
             portre=yuz.gameObject.AddComponent<RawImage>();
             portre.raycastTarget=false;
+            kentCercevesi=KenarKur(yuz);
             var oran=yuz.gameObject.AddComponent<AspectRatioFitter>();
             oran.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
             oran.aspectRatio=1;
@@ -176,11 +179,10 @@ namespace Korant.Sahne
                 var kesim=SehirMenusu.Kesim(halk,i);
                 ikonlar[i].uvRect=new Rect(kesim.x/624f,kesim.y/328f,kesim.w/624f,kesim.h/328f);
             }
-            portre.texture=onizleme;
             const float kare=216f, w=KahramanResmi.En, h=KahramanResmi.Boy;
             float x=Mathf.Clamp(ressam.GozX-kare*.5f,0,w-kare);
             float y=Mathf.Clamp(ressam.GozY-kare*.46f,0,h-kare);
-            portre.uvRect=new Rect(x/w,1-(y+kare)/h,kare/w,kare/h);
+            KentPortresi(b,new Rect(x/w,1-(y+kare)/h,kare/w,kare/h));
             kentOyuncu.text=b.ad+" · Sv. "+b.seviye;
             kentGuc.text="Güç "+b.guc+" · "+b.xp+" / "+b.hedef+" XP";
             deneyim.anchorMax=new Vector2(b.hedef<=0?0:Mathf.Clamp01((float)b.xp/b.hedef),1);

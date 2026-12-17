@@ -82,6 +82,12 @@ Editörde ikinci kurulumda da dört sprite bağlandığını kontrol et. İki ha
 3. `dotnet run -c Release --project unity/tools/MotorTest -- --gorunus` ile 16 kimliğin geçişlerini, ad kurallarını, üç yuvayı ve yeniden açılışı sına. `--resim` ile gerçek katmanları yükle ve her kimlikte saç, sakal ve renk değişikliklerini karşılaştır. İki test de `yerel_dogrula.sh` içinde çalışır.
 4. Editörde yerel sahneyi yeniden kur. Oluşturma, seçim, çanta ve Mühürlü Oda aynı 2B önizlemeyi paylaşır. Kapüşonlu erkek suikastçının saç seçimi saklanır. İki halkta klavye, hızlı sekme geçişi, göz ve saç hizası, eski kayıt, bellek ve kare süresini cihazda kontrol et. Piksel karşılaştırması yalnızca değişimleri sınar. Görsel kabul ve 3B model kontrolü ayrıca yapılır.
 
+## T21 ve T42 profil
+
+`karakter_sahnesi.mjs` 146 yaratığı aynı kaynak önceliğiyle çıkarır. `Resources/KorantSefer` içindeki 40 sefer rakibinin her biri portre olarak da kullanılır. Karakter kartında Profil düğmesiyle portre seçimine geç. Kendi kahramanın ve ansiklopedide karşılaştığın yaratıklar altışarlı sayfalarda görünür. Arşiv ve kilit kartları seçim komutu üretmez.
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --profil` iki halkta seçimleri, süre sınırlarını ve kalıcı hakları sınar. Görünen çerçevede oyuncunun seçimi, dünya payesi, sezon unvanı ve üyelik sırasıyla değerlendirilir. Unity ve Android’de sayfa değiştir, seçili yaratıkla aynı rakibin sefer önizlemesini açıp kapat ve karakter değiştir. Dokunun korunmasını, yüz kesimini, çerçeve taşlarını, yazıları ve sesleri kontrol et. Cihazda doku belleğini ayrıca ölç.
+
 ## T37 iki başkent
 
 `karakter_sahnesi.mjs` Elentha ve Kragmir için karakter kartı, şehir başlığı, kaynak grubu, sohbet çerçevesi, alt kısayollar ve savaş düğmesini KIT paketinden çıkarır. Savaş düğmesinin üzerine gelme ve basma görselleri de aynı pakettedir. Kaynak ve alt kısayol simgeleri `diyar-simgeleri.webp` içindeki 104 × 82 hücrelerden okunur. İki halkın 24 hücresi kullanılır. Şehir başlığına dokununca açılan tek sayfalık menüde zarf Posta, kupa Başarımlar ve unvanlar, dişli Ses ayarları düğmesini gösterir. Aynı sayfadan Yetenekler, Topluluk ve Karakter seçimine geçilir. Düğmeler hedef koduna göre eşleştirilir. Eksik, yeni veya yinelenen bir hedef geldiğinde standart sayfalı liste açılır.
