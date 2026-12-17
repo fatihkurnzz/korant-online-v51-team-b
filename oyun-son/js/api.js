@@ -177,7 +177,6 @@ const local = {
     try {
       const r = await AC.charOp(store, 'local', type, a || {}, this.env());
       if (type === 'char.select' || type === 'char.create') { pid = +r.id; claimTab(); await this.act({ type: 'ping' }); }
-      if (type === 'char.delete' && String(pid) === r.id) { pid = null; S = null; }
       return r;
     } catch (e) { if (e instanceof G.GameError) throw new ApiError(e.code, e.message, e.info); throw e; }
   },

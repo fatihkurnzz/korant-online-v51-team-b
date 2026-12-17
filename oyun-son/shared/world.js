@@ -6,7 +6,7 @@ import { rankIdx } from './rutbe.js';
 import { FEUD_MAX } from './modes.js';
 import { ANN_WORLD, afterAnn, annPin } from './duyuru.js';
 import { UNLOCK, MARKET, ARENA, CLAN, CHAT, FACTIONS, BAG_LIMIT, WAR_BONUS, CHAMP_REFRESH_MS, dayKey, weekKey, hourOf } from './content.js';
-import { itemBase, itemName, refPrice, pickGear, tierForLevel, normItem, seedOf, isTradable, SUB_V } from './items.js';
+import { itemBase, itemName, refPrice, pickGear, tierForLevel, normItem, seedOf, isTradable, SUB_V, maxPlusOf, minPlus } from './items.js';
 import { itemOf, equippedIds, partyUnits, partyPower, itemLevel, soloUnits, power } from './hero.js';
 import { mailText } from './chatfilter.js';
 import { fail, int, addItem, removeItems, pay, grantAll, busy, used, count } from './util.js';
@@ -81,8 +81,10 @@ async function marketRows(ctx, p) {
   const tier = tierForLevel(p.lvl);
   for (let n = rows.filter(r => r.doc.seller === 'bot').length; n < 24; n++) {
     const item = { b: pickGear(ctx.rand, Math.max(0, tier - (ctx.rand() < 0.3 ? 1 : 0))), g: weighted(ctx.rand, [[0, 50], [1, 50]]), p: weighted(ctx.rand, [[0, 50], [3, 25], [5, 15], [7, 10]]), x: Math.floor(ctx.rand() * 2147483647), sv: SUB_V }; // sv: yeni yan stat kuralı (V7 GK3-03)
+    item.p = Math.min(maxPlusOf(item), Math.max(minPlus(item.b), item.p)); // V7 K-04 (N3-EKO-01): takı en çok +2/+5; aşan artı sonsuz/NaN fiyat veriyordu
     const doc = { seller: 'bot', name: botName(ctx.rand), fac: ctx.rand() < 0.5 ? 'ocak' : 'sancak', item, price: (B => Math.min(B.max, Math.max(B.min, Math.round(fairValue(item) * (BOT_MARKET.sellLo + ctx.rand() * BOT_MARKET.sellSpan)))))(priceBounds(item)), at: ctx.now, exp: ctx.now + (6 + ctx.rand() * 40) * HOUR };
     const id = nid(ctx);
+    if (!Number.isFinite(doc.price) || doc.price < 1) continue; // sonlu ve geçerli fiyat olmayan bot ilanı yazılmaz
     put(ctx, 'market', id, doc, null, listingIdx(doc));
     rows.push({ id, doc, ver: 0 });
   }

@@ -4,6 +4,7 @@ import { MOBS, zoneForLevel, zoneNormals, mobUnit } from './zones.js';
 import { RULES } from './rules.js';
 import { rng, pickFrom } from './rng.js';
 import { fail } from './util.js';
+import { COEF } from './items.js';
 export const AVCI_VERSION = 3;
 export const AVCI_LEGACY_VERSION = 2;
 export const AVCI_DEFAULT = Object.freeze([0, 0, 0]);
@@ -44,7 +45,7 @@ export function avciPlan(lvl, route, seed, version = AVCI_VERSION) {
         maxHp: Math.round(u.maxHp * (lead ? 2.12 : 1.85)),
         atk: Math.round(u.atk * (lead ? 2.15 : 1.95)),
         mag: Math.round(u.mag * (lead ? 2.15 : 1.95)),
-        pen: Math.max(u.pen || 0, lead ? 0.55 : 0.47),
+        pen: Math.min(COEF.penCap, Math.max(u.pen || 0, lead ? 0.55 : 0.47)), // V7 GK3-05: motor zaten 0,50 tavanıyla kırpıyordu; kayıt gerçek değeri taşır
         crit: Math.min(lead ? 0.55 : 0.45, (u.crit || 0.05) + (lead ? 0.20 : 0.10)),
       };
     });

@@ -20,7 +20,7 @@ import { CLASSES, CLASS_KEYS, ENERGY, UNLOCK, ARENA, BOSS_PITY, BAG_LIMIT, FACTI
 import { stageOpen, bossAvailable } from '../shared/calc.js';
 import { partyUnits, heroUnit, partyPower, power, soloUnits } from '../shared/hero.js';
 import { soloWaves } from '../shared/solo.js'; // tek kahramana göre budanmış ve ölçeklenmiş dalgalar (savaşta sunucu aynısını kurar)
-import { itemBase, G_UNIQUE } from '../shared/items.js';
+import { itemBase, G_UNIQUE, STONES } from '../shared/items.js';
 import { HUNT_DIFF, huntDiffOf } from '../shared/clan.js';
 import { now, DEV } from './api.js';
 import { svg, ri, riBuyuk, ribUrl } from './icons.js';
@@ -487,7 +487,7 @@ const MODE_VS = {
   well: () => ({ title: 'Avcı Seferi', rules: [`${RULES.well.waves} dalga`, `Dalga başına ${RULES.well.stonePerWave} bileği taşı`, 'Kaybetsen de geçtiğin dalgalar sayılır'], unknown: `Seviyene göre karışık yaratıklar (Sv. ${Math.max(1, S.lvl - 3)}-${Math.min(65, S.lvl + 6)}).` }),
   depth: () => depthVs(), // kat ödülü ve haftanın düzeni: ui-pvp.js
   yemin: () => ({ title: 'Taş Yemini', foe: 'Küllerin Tarikatı', rules: ['İki halktan dört kahraman aynı grupta (yoldaşları yapay zekâ oynar)', `${YEMIN.waves} dalga, son dalgada Yemin Bozan`, 'Haftada bir zafer; kaybedersen aynı hafta yeniden denersin'], unknown: `Tarikat yaratıkları · Sv. ${yeminLevel(S)}`, left: null, back: null }),
-  kule: () => { const f = (S.kule || 0) + 1, B = isBossFloor(f); return { title: `Kül Kulesi · ${f}. kat`, rules: [B ? `${adsizName(f)} bekliyor` : '2 dalga Tarikat yaratığı', `Kat kat sertleşir (can +%${Math.round(KULE.hpStep * 100)}/kat)`, 'Kat ödülü yalnız ilk geçişte'], unknown: `Küllerin Tarikatı · Sv. ${KULE.unlock}`, extra: `<div class="hint"><b>${f}. kat ödülü:</b> ${kuleRewards(f).map(d => d.t === 'akce' ? `${fmt(d.n)} akçe` : d.t === 'stone' ? `${d.n} taş` : d.t === 'yakut' ? `${d.n} yakut` : 'Nadir eşya').join(' · ')}</div>` }; },
+  kule: () => { const f = (S.kule || 0) + 1, B = isBossFloor(f); return { title: `Kül Kulesi · ${f}. kat`, rules: [B ? `${adsizName(f)} bekliyor` : '2 dalga Tarikat yaratığı', `Kat kat sertleşir (can +%${Math.round(KULE.hpStep * 100)}/kat)`, 'Kat ödülü yalnız ilk geçişte'], unknown: `Küllerin Tarikatı · Sv. ${KULE.unlock}`, extra: `<div class="hint"><b>${f}. kat ödülü:</b> ${kuleRewards(f).map(d => d.t === 'akce' ? `${fmt(d.n)} akçe` : d.t === 'stone' ? `${d.n} ${STONES[d.g || 0].name}` : d.t === 'yakut' ? `${d.n} yakut` : 'Nadir eşya').join(' · ')}</div>` }; },
   rift: () => ({ title: 'Gök Yarığı', rules: [`${RULES.rift.waves} dalga`, `Zafer: ${RULES.rift.shards[0]}-${RULES.rift.shards[1]} parça`, 'Parçalar Kader Çarkı’nda kırılır'], unknown: `Sv. ${S.lvl} yaratıklar.` }),
   seal: () => ({ ...(LOCAL ? { auto:false, startLabel:'Taşları eşleştir' } : {}), title: 'Mühürlü Oda', rules: ['1 Mühür Taşı harcar', 'Rastgele bir boss', `Eşsiz şansı ${RULES.seal.unique} kat`], unknown: LOCAL ? 'Komşu taşları değiştir. Dörtlü tüm hattı, beşli aynı renkteki taşları kırar.' : 'Hangi Boss’un çıkacağı kapı açılınca belli olur.' }),
   akin: () => ({ title: 'Akın', rules: [`${RULES.akin.waves} dalga, ${RULES.akin.turnCap} tur`, `Kesilen her yaratık ${RULES.akin.perKill} puan`, `${RULES.akin.stoneAt}+ puan: İnce taş`, `${RULES.akin.emberAt}+ puan: +1 Tav Közü`], unknown: 'Kalabalık ama zayıf yaratıklar.' }),

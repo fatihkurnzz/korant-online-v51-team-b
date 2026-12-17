@@ -221,10 +221,10 @@ html.sahneli .mn-stage.mz2 > svg { display:none; }
 html.sahneli .mn-stage.mz2 { position:relative; overflow:hidden; }
 html.sahneli .mn-stage.mz2 .mn-hero { display:block; position:absolute; left:50%; bottom:-6%; height:118%; transform:translateX(-50%); filter:drop-shadow(0 6px 8px #000c) brightness(.92) sepia(.12); animation:mnHero 3.2s ease-in-out infinite; transform-origin:50% 100%; }
 @keyframes mnHero { 50% { transform:translateX(-50%) scaleY(1.012); } }
-html.sahneli #modal .box .mdz-c, html.sahneli .mdz-c { background:linear-gradient(180deg, #0000 30%, #0d0b0ee6), var(--mk) 50% 40% / cover no-repeat !important; }
-html.sahneli .mdz-c.lock { filter:grayscale(.75) brightness(.7); }
-html.sahneli .mdz-layer .mdz-stage { background:var(--mk) 50% 50% / cover no-repeat; }
-html.sahneli .mdz-layer .mdz-ph { background:#0d0b0e99; }
+
+
+
+
 
 /* ---- Amblem ve logo (GPT G8) · 23 Kas: js/amblem.js yüklenince --amb-sancak, --amb-ocak, --logo-korant ---- */
 /* 23 Kas (12. oturum): Taraf Seç'te G8 amblemleri kaldırıldı, kullanıcı isteğiyle eski bayraklar geri geldi. */

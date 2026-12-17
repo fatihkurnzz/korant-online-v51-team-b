@@ -29,7 +29,7 @@ const DEFAULTS = now => ({
   freeReset: { stat: 3, skill: 3 }, // ücretsiz sıfırlama hakkı (19 Kas): her hesap (yeni ve eski) 3 nitelik + 3 yetenek sıfırlamasıyla başlar
   // kozp: Dünya Baskını Köz payı birikimi (binde Köz; katki.js)
   ore: 0, san: 0, seals: 0, embers: 0, kozp: 0, kozr: 0, shards: {}, depth: 0, kule: 0, wellBest: 0, trials: {}, premium: { tier: 0, until: 0 }, avatar: 'h:warrior', lastStage: '1-1',
-  mine: { lvl: 1, at: now }, idle: { at: now },
+  mine: { lvl: 1, at: now }, // V7 F05: Çırak (idle) kaldırıldı; yeni kayda idle alanı yazılmaz (eski kayıtta durur, okunmaz)
   daily: { day: dayKey(now), q: {}, qdone: {}, boss: {} }, weekly: { week: weekKey(now) }, monthly: { month: legacyMonthKey(now), q: {}, done: {} },
   welcome: 0, rseen: now, // hoş geldin postası alındı mı; raporlar sekmesinde en son bakılan an (okunmamış rozeti)
   arena: { rating: 1000, wins: 0, losses: 0, opp: [], oppAt: 0 }, hall: { hp: 0, atk: 0, def: 0 },
@@ -47,7 +47,7 @@ const DEFAULTS = now => ({
   // Irk ve diyar (realm.js, realmops.js): seçim oyu ve Başbuğluk; bölge zaferleri ve bu haftanın hâkimiyet özeti
   realm: { week: 0, vote: null, ruled: 0 }, terr: { week: 0, wins: 0, counted: false, pend: [0, 0, 0, 0], flushAt: 0, own: null },
   // "pvp" paketi (pvp.js, pvpops.js): zorluk kademelerinin yıldızları, Yeraltı Ocağı dönemi, Nöbet (uzun oto-farm)
-  tstages: { 1: {}, 2: {} }, depthC: null, depthBest: 0, depthPrev: 0, farm: null,
+  tstages: { 1: {}, 2: {} }, depthC: null, depthBest: 0, depthPrev: 0, // V7 F05: kullanılmayan farm alanı yeni kayda yazılmaz
   // "guvenlik" paketi (guard.js): etkin oturum { id, at } ve sonucu işlenmiş son savaş { id, at, r }; ikisi de istemciye gönderilmez
   sess: null, fin: null,
   settings: newSettings(), // "ayarlar" paketi (settings.js): hesapta saklanan ayarlar (dil)

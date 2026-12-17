@@ -231,7 +231,8 @@ export function fairValue(it) {
 export const priceBounds = it0 => {
   const it = normItem(it0), P = GUARD.price, v = fairValue(it), g = it.g in P.cap ? it.g : 0;
   const min = Math.max(1, Math.ceil(v * P.lo));
-  return { min, max: Math.max(min, Math.min(P.cap[g], Math.ceil(v * P.hi[g]))) };
+  // V7 K-04: sabit tavan (cap) +9/+10'da adil değerin (üretim maliyeti) altına iniyordu; tavan en az adil değerdir, üst çarpan (hi) freni aynı
+  return { min, max: Math.max(min, Math.min(Math.max(P.cap[g], Math.ceil(v)), Math.ceil(v * P.hi[g]))) };
 };
 export const inBand = (it, price) => { const B = priceBounds(it); return Number.isInteger(price) && price >= B.min && price <= B.max; };
 

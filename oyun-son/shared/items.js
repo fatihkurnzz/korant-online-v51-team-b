@@ -671,7 +671,7 @@ export function itemStats(it) {
 // SUBS sırası değişmez: eski eşyanın (sv yok) yan statları aynı tohumla aynı kalır. Yeni eşya (sv ≥ 2) Hız yan statı çekmez.
 export const HIZ_ASKIDA = true, SUB_V = 2;
 export const SUBS = {
-  spd:     { name: HIZ_ASKIDA ? 'Hız (askıda)' : 'Hız', v: t => 2 + Math.floor(t * 0.6) },
+  spd:     { name: 'Hız',            v: t => 2 + Math.floor(t * 0.6) },
   crit:    { name: 'Kritik',         v: t => 0.02 + 0.003 * t },
   critDmg: { name: 'Kritik hasarı',  v: t => 0.05 + 0.01 * t },
   acc:     { name: 'İsabet',         v: t => 0.03 + 0.006 * t },
@@ -700,7 +700,7 @@ export function subsOf(it) {
   for (let i = 0; i < SUB_UP.length; i++) { const s = out[Math.floor(rand() * out.length)], r = rand(); if (i < ups) { s.v = SUB_FLAT.includes(s.k) ? s.v + subRoll(s.k, B.tier, r) : r4(s.v + subRoll(s.k, B.tier, r)); s.up++; s.at.push(SUB_UP[i]); } }
   return out;
 }
-export const fmtSub = s => (SUB_FLAT.includes(s.k) ? `${SUBS[s.k].name} +${s.v}` : `${SUBS[s.k].name} +${fmtPct(s.v)}`);
+export const fmtSub = s => (SUB_FLAT.includes(s.k) ? `${SUBS[s.k].name} +${s.v}${s.k === 'spd' && HIZ_ASKIDA ? ' · askıda' : ''}` : `${SUBS[s.k].name} +${fmtPct(s.v)}`); // V7 GK3-03: eski eşyadaki Hız savaşta işlemez
 
 // ---- Zırh seti bonusları ----
 // Aynı setin (aynı kademe, aynı sınıf) 2, 4 ve 5 parçası. Ek setlerin (items-var.js) parçaları aynı kademenin asıl setiyle
@@ -712,7 +712,7 @@ export const SET_FX = [
   { k: 'dr',       name: 'Hasar azaltma',         v: t => 0.04 + 0.005 * t },
   { k: 'healPct',  name: 'İyileştirme',           v: t => 0.08 + 0.015 * t },
   { k: 'critBurn', name: 'Kritikte yanık şansı',  v: t => 0.3 + 0.03 * t },
-  { k: 'spd',      name: 'Hız (askıda)',          v: t => 4 + t, flat: true }, // V7 GK3-03: savaşta işlevsiz; ikame denge ölçümü ister (açık), yalnız etiket
+  { k: 'spd',      name: 'Hız',                   v: t => 4 + t, flat: true }, // V7 GK3-03: savaşta işlevsiz (askıda); ikame denge ölçümü ister, açık
   { k: 'acc',      name: 'İsabet',                v: t => 0.08 + 0.01 * t },
   { k: 'ccRes',    name: 'Direnç',                v: t => 0.08 + 0.01 * t },
 ];

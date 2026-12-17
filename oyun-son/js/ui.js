@@ -28,7 +28,6 @@ import './ui-ogretici.js'; // Yemin Pazarı NPC'leri ve öğreticinin hikâyesi
 import './a11y.js'; // erişilebilirlik ayarları (html sınıfları açılışta uygulanır)
 import './ui-rehber.js'; // Rehber (ansiklopedi bölümleri)
 import './ui-anagorev.js'; // ana görev ağacı
-import './ui-minidizi.js'; // Mini Dizi: 10 bölüm, ödül, menü rozeti
 import './ui-balik.js'; // Yemin Pazarı göleti: balık tutma
 import './ui-karaborsa.js';
 import './ui-nobet.js';
