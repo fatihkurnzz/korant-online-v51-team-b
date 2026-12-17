@@ -231,3 +231,10 @@ Temiz bulunanlar: incelenen çizim noktalarında HTML kaçışı, dış istek yo
 dayanıklı; Örs Tozu göçü yinelemesiz, kapatılan işlemler `removed`, Han hak sınırı ve günlük sıfırlama, Karaborsa bayat onay, K-02 asalar sonlu,
 v91/v92 eski tablolar gerçekten uygulanıyor. Sınır: 148 arayüz dosyası satır satır okunmadı.
 
+
+**Çalışma hızı** (`kanit/v7/hiz/oturum_30dk.json`; `KIP=ikisi DAKIKA=30 tools/perf/oturum_olc.js`, kaynak `61488a08`; 667×375, başsız Chromium,
+GPU yok/SwiftShader, kare ölçümünde 4× CPU; **gerçek telefon ölçümü değildir**): başkent 60 / 60 / 60 fps (p95 16,7 ms, 50 ms üstü kare 0);
+savaş 22,6 / 23,5 / 27,9 fps (p95 83 ms). 30 dakika, 31 savaş döngüsü: GC sonrası yığın 18,1 → 19,8 MB (eğim 0,049 MB/dk, son çeyrekte düz),
+DOM düğümü 824 → 822, dinleyici 190 → 190, biten olmayan savaş 0, JS hatası 0 → sızıntı belirtisi yok. `PERFORMANS.md` §5'teki eski değerler
+(başkent 38,5, savaş 14,8 fps) yük ortalaması 7–9 altında alınmıştı; bu koşuda yük ≈ 1,2 olduğundan fark iyileşme kanıtı sayılmaz. Oturumun son
+dakikalarında paket yenilendi (`19c2c17f`); ölçüm sayfayı yeniden yüklemediği için yüklü kod `61488a08` paketidir. Genel optimizasyon turu açılmadı (§6.5).
