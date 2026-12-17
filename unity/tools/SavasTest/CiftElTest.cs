@@ -37,6 +37,13 @@ static class CiftElTest
                     var p = Al(ad, t);
                     Gerek(p.Sol.Z > 0.17f && p.Sag.Z > 0.17f, "avuç gövde önünde");
                     Gerek(Yakin(p.Sag - p.Sol, p.Eksen * aralik) && Math.Abs(p.Eksen.Length() - 1f) < 1e-5f, "sabit sap");
+                    if (tur == CiftElTuru.Balta)
+                    {
+                        // Karakterin sağı +X. Önden bakıldığında kısa bileklik solda görünür.
+                        Gerek(p.Sag.X > 0 && p.Sol.X < 0, "balta kavramaları taraf değiştirdi");
+                        Gerek(p.Uc(uc).X > p.Sag.X && p.Uc(-aralik - 0.08f).X < p.Sol.X,
+                            "balta başı sağdan sola geçti");
+                    }
                     Gerek(p.Uc(uc).Y + 1.4378f * oran > 0f && p.Uc(-aralik - 0.08f).Y + 1.4378f * oran > 0f, "zemin");
                     Vector3 eksen = Vector3.Cross(Vector3.UnitY, p.Eksen);
                     var q = Quaternion.CreateFromAxisAngle(Vector3.Normalize(eksen), (float)Math.Acos(p.Eksen.Y));
