@@ -251,24 +251,33 @@ function panel(p,key,now,data) {
       if(p.lvl>=PATH.level){
         for(const tree of specTrees(clsOf(p),yol)){
           const n=h.tree[tree]||0;
-          row(TREES[tree].name+' · '+n+'/'+TREE_MAX,'+1',puan>0&&n<TREE_MAX?{type:'skill.add',tree}:null,'',TREES[tree].desc);
+          const dal=TREES[tree],ad=dal.name+' · '+n+'/'+TREE_MAX;
+          for(const ek of [1,5]){
+            const uygun=puan>=ek && n+ek<=TREE_MAX;
+            row(ad,'+'+ek,uygun?{type:'skill.add',tree,n:ek}:null,'',
+              dal.name+' · '+n+' › '+(n+ek)+' / '+TREE_MAX+' · '+dal.desc);
+          }
         }
-        row('Yetenek puanlarını geri al','Sıfırla',{type:'skill.reset'},'',(p.freeReset?.skill?0:RESET_COST(p.lvl))+' Akçe · Yetenek puanları sıfırlansın mı?');
+        const hak=p.freeReset?.skill||0;
+        row('Yetenek puanlarını geri al','Sıfırla',{type:'skill.reset'},'',
+          (hak>0?'Ücretsiz · Kalan hak '+hak:RESET_COST(p.lvl)+' Akçe')+' · Yetenek puanları sıfırlansın mı?');
       }
       break;
     }
     case 'skills':
+      baslik='Yetenekler · '+h.act.length+'/'+LOADOUT_ACTIVES+' aktif';
       link('Nitelikler','nitelik');link('Uzmanlık yolları','uzman');
       row('Önerilen savaş düzeni','Uygula',{type:'loadout.auto'},'','Elle seçtiğin düzen önerilen becerilerle değişecek.');
       for(const id of unlockedSkills(p,mainId(p))){
-        const s=SKILLS[id],aktif=s.type==='active',alan=s.path?'ppas':'pas';
+        const s=SKILLS[id];
         if(s.type==='basic'){row(s.name,'Temel');continue;}
-        const secili=aktif?h.act.includes(id):h[alan]===id;
-        const ayar={type:'loadout.set',act:[...h.act],pas:h.pas??null,ppas:h.ppas??null};
-        if(aktif && !secili && ayar.act.length>=LOADOUT_ACTIVES){row(s.name,'Dolu');continue;}
-        if(aktif) ayar.act=secili?ayar.act.filter(x=>x!==id):[...ayar.act,id];
-        else ayar[alan]=secili?null:id;
-        row(s.name+(aktif&&secili?' · '+(h.act.indexOf(id)+2)+'. yuva':''),secili?'Çıkar':'Tak',ayar);
+        // Açık pasifleri passiveMods birleştirir. Bunlar etkin yuvaya takılmaz.
+        if(s.type==='passive'){row(s.name+' · Pasif','Etkin');continue;}
+        const secili=h.act.includes(id);
+        if(!secili && h.act.length>=LOADOUT_ACTIVES){row(s.name+' · Önce bir yetenek çıkar','Dolu');continue;}
+        const act=secili?h.act.filter(x=>x!==id):[...h.act,id];
+        row(s.name+(secili?' · '+(h.act.indexOf(id)+2)+'. yuva':''),secili?'Çıkar':'Tak',
+          {type:'loadout.set',act,pas:h.pas??null,ppas:h.ppas??null});
       }
       break;
     case 'kutlama': {
