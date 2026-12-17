@@ -107,7 +107,7 @@ function sanAlisverisi(p,key,row) {
     const yuzde=l=>'+%'+Math.round(l*HALL.pct*100);
     for(const [stat,ad] of Object.entries(HALL.stats)){
       const n=p.hall[stat], son=n>=HALL.max;
-      const bonus=ad+' · '+yuzde(n)+(son?'':' → '+yuzde(n+1));
+      const bonus=ad+' · '+yuzde(n)+(son?'':' › '+yuzde(n+1));
       teklif(bonus,son?0:HALL.cost(n),son?'En yüksek':'',{type:'hall.up',stat},
         bonus+' · Sv. '+(n+1)+'/'+HALL.max);
     }

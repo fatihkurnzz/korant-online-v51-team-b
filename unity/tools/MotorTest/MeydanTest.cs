@@ -314,9 +314,9 @@ static class MeydanTest
             Red(can,"locked");
             Kur(p=>p["lvl"]=25);
             for(int i=1;i<=3;i++) Yap(Giris(Bonus(i)));
-            Bekle((int)Durum()["san"]==kalan-300 && Ad(Bonus(2)).Contains("+%2 → +%4"),"İlk seviyeler");
+            Bekle((int)Durum()["san"]==kalan-300 && Ad(Bonus(2)).Contains("+%2 › +%4"),"İlk seviyeler");
             Kur(p=>{p["hall"]["hp"]=9;p["san"]=1000;});
-            Bekle(Ad(Bonus(1)).Contains("+%18 → +%20"),"Son seviye");
+            Bekle(Ad(Bonus(1)).Contains("+%18 › +%20"),"Son seviye");
             Yap(Giris(Bonus(1)));
             Bekle(Komut(Bonus(1))=="" && (int)Durum()["san"]==0 && Komut(Bonus(2))=="","Üst sınır ve Şan");
             Red(can,"max");
