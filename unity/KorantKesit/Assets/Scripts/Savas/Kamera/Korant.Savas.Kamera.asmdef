@@ -3,6 +3,7 @@
     "rootNamespace": "Korant.Savas.Kamera",
     "references": [
         "Korant.Savas",
+        "Korant.Motor",
         "Korant.Savas.Saf",
         "Korant.Savas.Kamera.Saf",
         "Unity.Cinemachine"

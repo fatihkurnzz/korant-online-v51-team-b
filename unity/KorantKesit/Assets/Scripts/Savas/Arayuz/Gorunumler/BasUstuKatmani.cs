@@ -15,6 +15,8 @@ namespace Korant.Savas.Arayuz
         readonly List<BasUstuGostergesi> _etkin = new List<BasUstuGostergesi>();
         SavasArayuzu _hud;
         SavasHudAyarlari _ayarlar;
+        float _cubukOrani=1f;
+        readonly List<Dikdortgen> _dolu=new List<Dikdortgen>(12);
 
         public IReadOnlyList<BasUstuGostergesi> Etkin => _etkin;
         public event Action<int> Tiklandi;
@@ -27,6 +29,7 @@ namespace Korant.Savas.Arayuz
             _ayarlar = ayarlar;
             if (_sablon == null) return;
             _sablon.gameObject.SetActive(false);
+            if(Application.isPlaying) _cubukOrani=new Korant.Motor.ErisimAyarlari(PlayerPrefs.GetInt).CubukOrani;
             for (int i = 0; i < ayarlar.basUstuHavuzu; i++) _bos.Add(Yeni());
         }
 
@@ -92,11 +95,17 @@ namespace Korant.Savas.Arayuz
             var o = _hud.Olcekleyici;
             var kam = _hud.Kamera;
             float kenar = _ayarlar.jeton.zaman.basUstuKenar;
+            float olcek = o.SabitOlcek * _cubukOrani;
+            float bosluk=o.BirimPx*_ayarlar.jeton.zaman.basUstuBosluk;
+            var alan=o.Mobil.Alan;
+            var sinirlar=new Dikdortgen((alan.x+kenar)*o.BirimPx,(alan.y+kenar)*o.BirimPx,
+                (alan.g-2*kenar)*o.BirimPx,(alan.yuk-2*kenar)*o.BirimPx);
+            _dolu.Clear();
             for (int i = 0; i < _etkin.Count; i++)
             {
                 var g = _etkin[i];
                 var rt = g.Rt;
-                rt.localScale = new Vector3(o.SabitOlcek, o.SabitOlcek, 1f);
+                rt.localScale = new Vector3(olcek, olcek, 1f);
                 Vector2 konum;
                 if (g.SabitKonumVar) konum = o.CssdenTuvale(g.SabitKonumCss.x, g.SabitKonumCss.y);
                 else
@@ -114,15 +123,25 @@ namespace Korant.Savas.Arayuz
                 }
 
                 // translate(−50%, −100%): pivot alt orta; x ekran içinde [hw/2 + kenar, W − hw/2 − kenar]
-                float yarim = rt.sizeDelta.x * o.SabitOlcek * 0.5f, sinir = kenar * o.BirimPx;
-                float sol = o.Mobil.Alan.x * o.BirimPx + yarim + sinir;
-                konum.x = Mathf.Clamp(konum.x, sol, Mathf.Max(sol, o.Mobil.Alan.Sag * o.BirimPx - yarim - sinir));
+                float yarim = rt.sizeDelta.x * olcek * 0.5f, sinir = kenar * o.BirimPx;
+                if(_cubukOrani>1f)
+                {
+                    float h=rt.sizeDelta.y*olcek;
+                    var istek=new Dikdortgen(konum.x-yarim,-konum.y-h,2*yarim,h);
+                    var yer=BasUstuDuzeni.Yerlestir(sinirlar,istek,bosluk,_dolu);
+                    konum=new Vector2(yer.OrtaX,-yer.Alt);
+                }
+                else
+                {
+                    float sol = o.Mobil.Alan.x * o.BirimPx + yarim + sinir;
+                    konum.x = Mathf.Clamp(konum.x, sol, Mathf.Max(sol, o.Mobil.Alan.Sag * o.BirimPx - yarim - sinir));
+                }
                 rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
                 rt.pivot = new Vector2(0.5f, 0f);
                 rt.anchoredPosition = konum;
             }
 
-            Ayir(o.BirimPx * _ayarlar.jeton.zaman.basUstuBosluk, o.SabitOlcek);
+            if(_cubukOrani==1f) Ayir(bosluk,olcek);
         }
 
         /// <summary>hudAyir (combat.js:198-247) yaklaşığı: üst üste binen göstergelerden üstteki yukarı itilir.</summary>

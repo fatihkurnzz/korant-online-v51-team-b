@@ -13,7 +13,7 @@ namespace Korant.Savas.Arayuz
         HudParcasi _hizP, _otoIksirP, _otomatikP;
         MetinKalibi _hizKalip;
         readonly KarakterYazici _y = new KarakterYazici(8);
-        int _sonHiz = -1;
+        float _sonHiz = -1f;
 
         public event Action CikisTiklandi, HizTiklandi, OtoIksirTiklandi, OtomatikTiklandi;
 
@@ -48,7 +48,7 @@ namespace Korant.Savas.Arayuz
             _hizP.Yaz(saniye<0?"1×":saniye+" sn");
         }
 
-        public void Ayarla(bool otomatik, bool otoIksir, int hiz, bool hizIzinli)
+        public void Ayarla(bool otomatik, bool otoIksir, float hiz, bool hizIzinli)
         {
             if (_otomatikP != null) _otomatikP.Durum = otomatik ? "otomatik_acik" : "normal";
             if (_hizP != null)
@@ -57,8 +57,12 @@ namespace Korant.Savas.Arayuz
                 if (_hizKalip != null && hiz != _sonHiz)
                 {
                     _sonHiz = hiz;
-                    _hizKalip.Yaz(_y.Sifirla(), hiz);
-                    _hizP.Yaz(_y);
+                    if(hiz<1f) _hizP.Yaz("0,7×");
+                    else
+                    {
+                        _hizKalip.Yaz(_y.Sifirla(), (int)hiz);
+                        _hizP.Yaz(_y);
+                    }
                 }
             }
 

@@ -67,6 +67,7 @@ static class Program
         if (Array.IndexOf(args, "--klan") >= 0) { KlanTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--klan-yetki") >= 0) { KlanYetkiTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--hizli-av") >= 0) { HizliAvTest.Sina(moduller); return 0; }
+        if (Array.IndexOf(args, "--erisim") >= 0) { ErisimTest.Sina(); return 0; }
         if (Array.IndexOf(args, "--destan") >= 0) { DestanTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--ana-gorev") >= 0) { AnaGorevTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--gorev") >= 0) { GorevTest.Sina(moduller); return 0; }
@@ -92,6 +93,7 @@ static class Program
         AkinTest.Sina(Kok,moduller).GetAwaiter().GetResult();
         AnitTest.Sina(Kok,moduller).GetAwaiter().GetResult();
         MuhurTest.Sina(moduller,File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json")));
+        ErisimTest.Sina();
         MenuTest.Sina(moduller).GetAwaiter().GetResult();
         ToplulukTest.Sina(moduller).GetAwaiter().GetResult();
         PazarTest.Sina(moduller);

@@ -753,7 +753,7 @@ static class Program
             while (!oy.Bos)
             {
                 float dt = (float)(0.004 + r.NextDouble() * 0.046);
-                if (hizDegistir) oy.Hiz = new[] { 1f, 3f, 2f, 1.5f }[(adim + guvenlik / 37) % 4];
+                if (hizDegistir) oy.Hiz = new[] { 1f, 3f, 2f, 1.5f, .7f }[(adim + guvenlik / 37) % 5];
                 else oy.Hiz = hiz;
                 oy.Ilerle(dt);
                 sure += dt;
@@ -766,23 +766,25 @@ static class Program
 
     static void HizSina(List<Senaryo> senaryolar)
     {
-        Console.WriteLine("\n[5] hız 1x/2x/3x: işaret sırası aynı, süre ≈ 1/hız");
+        Console.WriteLine("\n[5] 0,7×, 1×, 2× ve 3× hızlarda işaret sırası ve süre");
         int n = 0;
         double en = 0;
         foreach (var sn in senaryolar.Where(s => s.Olaylar != null).Where((s, i) => i % 3 == 0))
         {
+            var (sy, ty) = Oynat(sn, .7f, 5, false);
             var (s1, t1) = Oynat(sn, 1f, 1, false);
             var (s2, t2) = Oynat(sn, 2f, 2, false);
             var (s3, t3) = Oynat(sn, 3f, 3, false);
             var (sd, _) = Oynat(sn, 1f, 4, true);
-            Dogru(s1.SequenceEqual(s2) && s1.SequenceEqual(s3) && s1.SequenceEqual(sd), sn.Ad + ": hız işaret sırasını değiştirdi");
+            Dogru(s1.SequenceEqual(sy) && s1.SequenceEqual(s2) && s1.SequenceEqual(s3) && s1.SequenceEqual(sd), sn.Ad + ": hız işaret sırasını değiştirdi");
             int adim = sn.Olaylar.Count;
             // her adımın sonunda en çok bir dt (≤0,05 sn) taşar
+            Dogru(Math.Abs(ty * .7 - t1) <= adim * 0.05 + 0.01, $"{sn.Ad} · 0,7× {ty:F2}, 1× {t1:F2}");
             Dogru(Math.Abs(t2 - t1 / 2) <= adim * 0.05 + 0.01 && Math.Abs(t3 - t1 / 3) <= adim * 0.05 + 0.01, $"{sn.Ad}: süre 1x {t1:F2}, 2x {t2:F2}, 3x {t3:F2}");
             en = Math.Max(en, t1);
             n++;
         }
-        Console.WriteLine($"  {n} savaş × 4 oynatma (sabit 1/2/3x + oynarken hız değişimi), en uzun 1x {en:F0} sn");
+        Console.WriteLine($"  {n} savaş × 5 oynatma (sabit 0,7/1/2/3× ve oynarken hız değişimi), en uzun 1x {en:F0} sn");
     }
 
     // ---------------------------------------------------------------- [6] atla

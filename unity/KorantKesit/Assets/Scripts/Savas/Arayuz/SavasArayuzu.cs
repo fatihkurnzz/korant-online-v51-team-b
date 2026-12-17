@@ -82,7 +82,14 @@ namespace Korant.Savas.Arayuz
         int _seciliYuva = -1;
         string _sonKullanilan;
         bool _otomatik, _otoIksir;
-        int _hiz = 1;
+        float _hiz = 1f;
+        bool _yavasBasla;
+        void HizOku()
+        {
+            var ayar=new ErisimAyarlari(PlayerPrefs.GetInt);
+            _yavasBasla=ayar.YavasBasla;
+            _hiz=_yerelKayit?.OynatmaHizi(ayar.Hiz) ?? ayar.Hiz;
+        }
         YerelSavas _yerelKayit;
         bool _sonucBekliyor;
         float _sonucSayac;
@@ -197,7 +204,7 @@ namespace Korant.Savas.Arayuz
             if (_olcekleyici != null) _olcekleyici.Degisti += OlcekDegisti;
             if (_vinyet != null) _vinyet.Ac(null, 0f);
             _otoIksir = PlayerPrefs.GetInt("dd_autopot", 1) != 0; // web PREF dd_autopot (varsayılan açık)
-            _hiz = Mathf.Clamp(PlayerPrefs.GetInt("dd_speed", 1), 1, 3);
+            HizOku();
             KontrolYaz();
         }
 
@@ -489,7 +496,7 @@ namespace Korant.Savas.Arayuz
 
             _sonucBekliyor = _sonuc != null;
             // web: sonuç paneli OYUN saatiyle 1,6 sn sonra (3x: 0,53 sn)
-            _sonucSayac = _ayarlar.jeton.zaman.sonucGecikmeSn / Mathf.Max(1, _hiz);
+            _sonucSayac = _ayarlar.jeton.zaman.sonucGecikmeSn / _hiz;
         }
 
         void Update()
@@ -880,7 +887,7 @@ namespace Korant.Savas.Arayuz
             _yerelKayit=kayit;
             _iksirler.Clear();
             _otomatik=false;
-            _hiz=kayit.Hiz(PlayerPrefs.GetInt("dd_speed",1));
+            HizOku();
             if(_yonetmen!=null) _yonetmen.HizAyarla(_hiz);
             KontrolYaz();
         }
@@ -888,8 +895,8 @@ namespace Korant.Savas.Arayuz
         void HizDegistir()
         {
             if(_yerelKayit!=null && !_yerelKayit.HizSerbest) return;
-            _hiz = _hiz >= 3 ? 1 : _hiz + 1;
-            PlayerPrefs.SetInt("dd_speed", _hiz);
+            _hiz=ErisimAyarlari.SonrakiHiz(_hiz,_yavasBasla);
+            PlayerPrefs.SetInt(ErisimAyarlari.HizAnahtari,_hiz<1f?1:(int)_hiz);
             if (_yonetmen != null) _yonetmen.HizAyarla(_hiz);
             KontrolYaz();
         }

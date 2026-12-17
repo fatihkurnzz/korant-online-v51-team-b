@@ -96,7 +96,7 @@ namespace Korant.Savas
         /// <summary>Oynatma hızı: 1, 2 ya da 3 (ara değerler de olur). Yalnız tempo; olay sırası ve motor sonucu aynı kalır.</summary>
         public void HizAyarla(float hiz)
         {
-            _hiz = Kayit==null ? Mathf.Clamp(hiz, 1f, 3f) : Kayit.Hiz(Mathf.RoundToInt(hiz));
+            _hiz = Kayit==null ? Mathf.Clamp(hiz, .7f, 3f) : Kayit.OynatmaHizi(hiz);
             if (_oynatici != null) _oynatici.Hiz = _hiz;
             _uygulayici?.HizAyarla(_hiz);
         }

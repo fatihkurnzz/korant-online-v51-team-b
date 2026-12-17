@@ -42,7 +42,9 @@ namespace Korant.Motor
             "arena" or "live" or "banner" or "siege" or "feud" or "duel" or "pk" or "anit" or "coop" => false,
             _ => !Muhurlu
         };
-        public int Hiz(int tercih) => HizSerbest && (tercih==2 || tercih==3) ? tercih : 1;
+        public int Hiz(int tercih) => (int)OynatmaHizi(tercih);
+        public float OynatmaHizi(float tercih) =>
+            HizSerbest && (tercih==.7f || tercih==2f || tercih==3f) ? tercih : 1f;
         public string Kurulum { get; }
         public System.Collections.Generic.IReadOnlyList<KayitliHamle> Gecmis { get; }
         internal YerelSavas(int id, string kurulum, KayitliHamle[] gecmis,bool muhurlu,string kip)

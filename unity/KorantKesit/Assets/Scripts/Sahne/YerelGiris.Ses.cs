@@ -1,4 +1,5 @@
 using Korant.Arayuz;
+using Korant.Motor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -7,7 +8,9 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris
     {
-        GameObject sesPaneli,sesOdak;
+        GameObject sesPaneli,sesOdak,sesIcerik,erisimIcerik;
+        ErisimAyarlari erisim;
+        readonly Text[] erisimDegerleri=new Text[ErisimAyarlari.Adet];
         RawImage sesZemin;
         CanvasGroup sesArkasi;
         readonly Text[] sesDurumu=new Text[SesAyarlari.Adet],yuzde=new Text[SesAyarlari.Adet];
@@ -17,16 +20,24 @@ namespace Korant.Sahne
 
         void SesKur()
         {
-            secimSes=Tus(yuvalar.transform,"Ses ayarları",.025f,.84f,.19f,.135f,SesAc).GetComponentInChildren<Text>(true);
-            ilkSes=Tus(form.transform,"Ses ayarları",.62f,.863f,.155f,.135f,SesAc).GetComponentInChildren<Text>(true);
-            sesPaneli=Alan(tuslar.transform,"Ses ayarları",0,0,1,1).gameObject;
+            erisim=new ErisimAyarlari(PlayerPrefs.GetInt);
+            YatayYonuUygula();
+            secimSes=Tus(yuvalar.transform,"Ayarlar",.025f,.84f,.19f,.15f,SesAc).GetComponentInChildren<Text>(true);
+            ilkSes=Tus(form.transform,"Ayarlar",.62f,.848f,.155f,.15f,SesAc).GetComponentInChildren<Text>(true);
+            sesPaneli=Alan(tuslar.transform,"Ayarlar",0,0,1,1).gameObject;
             BosTus(sesPaneli.transform,SesKapat);
             var p=Alan(sesPaneli.transform,"Ses",.035f,.024f,.93f,.952f);
             sesZemin=p.gameObject.AddComponent<RawImage>();
             sesZemin.texture=panel;
-            sesBaslik=Yazi(p,"Ses ayarları",.055f,.829f,.71f,.139f,33,true);
-            sesBaslik.alignment=TextAnchor.MiddleLeft;
-            sesKapat=Tus(p,"×",.854f,.825f,.103f,.15f,SesKapat).GetComponent<Button>();
+            sesIcerik=Alan(p,"Ses düzeyleri",0,0,1,1).gameObject;
+            erisimIcerik=Alan(p,"Erişilebilirlik seçenekleri",0,0,1,1).gameObject;
+            sesBaslik=Tus(p,"Ses",.051f,.82f,.295f,.16f,()=>AyarSekmesi(false),()=>sesIcerik.activeSelf)
+                .GetComponentInChildren<Text>(true);
+            Tus(p,"Erişilebilirlik",.37f,.82f,.45f,.16f,()=>AyarSekmesi(true),()=>erisimIcerik.activeSelf);
+            sesKapat=Tus(p,"×",.842f,.82f,.103f,.16f,SesKapat).GetComponent<Button>();
+            Tus(p,"Tamam",.713f,.023f,.232f,.16f,SesKapat);
+            ErisimKur();
+            p=(RectTransform)sesIcerik.transform;
             var ayar=ses.Ayar;
             for(int i=0;i<SesAyarlari.Adet;i++)
             {
@@ -41,7 +52,7 @@ namespace Korant.Sahne
                     SesYenile();
                 },()=>!ayar.Sessiz(grup)).GetComponentInChildren<Text>(true);
 
-                var alanSes=Alan(sat,"Düzey",0,0,.66f,.74f);
+                var alanSes=Alan(sat,"Düzey",0,0,.66f,.78f);
                 alanSes.gameObject.AddComponent<Image>().color=Color.clear;
                 var ray=Alan(alanSes,"Ray",.049f,.35f,.902f,.17f);
                 ray.gameObject.AddComponent<Image>().color=new Color(.055f,.039f,.03f);
@@ -68,9 +79,8 @@ namespace Korant.Sahne
                     SesBasligi();
                 });
             }
-            Tus(p,"Varsayılanlar",.051f,.033f,.295f,.15f,()=>{ ayar.Sifirla(); SesYenile(); });
-            Tus(p,"Dene",.46f,.033f,.227f,.15f,()=>ses.Oynat("ui.open"));
-            Tus(p,"Tamam",.713f,.033f,.232f,.15f,SesKapat);
+            Tus(p,"Varsayılanlar",.051f,.023f,.295f,.16f,()=>{ ayar.Sifirla(); SesYenile(); });
+            Tus(p,"Dene",.46f,.023f,.227f,.16f,()=>ses.Oynat("ui.open"));
             SesBasligi();
             sesPaneli.SetActive(false);
         }
@@ -78,8 +88,8 @@ namespace Korant.Sahne
         void SesBasligi()
         {
             bool sessiz=ses.Ayar.Kazanc(SesGrubu.Genel)==0;
-            sesBaslik.text=sessiz?"Ses ayarları · Genel ses kapalı":"Ses ayarları";
-            ilkSes.text=secimSes.text=sessiz?"Ses kapalı":"Ses ayarları";
+            sesBaslik.text=sessiz?"Ses · Kapalı":"Ses";
+            ilkSes.text=secimSes.text=sessiz?"Ayarlar · Sessiz":"Ayarlar";
         }
         void SesSatiri(int no)
         {
@@ -110,9 +120,66 @@ namespace Korant.Sahne
             sesZemin.color=halk==0?new Color(.55f,.69f,.94f):new Color(.79f,.56f,.63f);
             sesPaneli.transform.SetAsLastSibling();
             sesPaneli.SetActive(true);
-            PanelYaz();
+            erisim=new ErisimAyarlari(PlayerPrefs.GetInt);
+            AyarSekmesi(false);
             sesKapat.Select();
         }
+        void AyarSekmesi(bool erisimAcik)
+        {
+            sesIcerik.SetActive(!erisimAcik);
+            erisimIcerik.SetActive(erisimAcik);
+            PanelYaz();
+            ErisimYaz();
+        }
+
+        void ErisimKur()
+        {
+            var p=erisimIcerik.transform;
+            for(int i=0;i<ErisimAyarlari.Adet;i++)
+            {
+                var secim=(ErisimSecimi)i;
+                var sat=Alan(p,ErisimAyarlari.Ad(secim),.051f+.465f*(i%2),.61f-.204f*(i/2),.429f,.19f);
+                Yazi(sat,ErisimAyarlari.Ad(secim),0,0,.595f,1,23).alignment=TextAnchor.MiddleLeft;
+                erisimDegerleri[i]=Tus(sat,"Değiştir",.61f,.06f,.39f,.88f,()=>
+                {
+                    erisim.Degistir(secim);
+                    ErisimKaydet(secim==ErisimSecimi.Yon);
+                }).GetComponentInChildren<Text>(true);
+            }
+            Tus(p,"Varsayılanlar",.051f,.023f,.295f,.16f,()=>
+            {
+                erisim=new ErisimAyarlari((_,varsayilan)=>varsayilan);
+                ErisimKaydet(true);
+            });
+            Yazi(p,"Bu cihazda saklanır.",.36f,.023f,.335f,.16f,20);
+            erisimIcerik.SetActive(false);
+        }
+
+        void ErisimYaz()
+        {
+            for(int i=0;i<erisimDegerleri.Length;i++)
+                erisimDegerleri[i].text=erisim.Deger((ErisimSecimi)i);
+        }
+
+        void ErisimKaydet(bool yon)
+        {
+            erisim.Yaz(PlayerPrefs.SetInt);
+            PlayerPrefs.Save();
+            if(yon) YatayYonuUygula();
+            ErisimYaz();
+        }
+
+        void YatayYonuUygula()
+        {
+            if(!Application.isMobilePlatform) return;
+            Screen.autorotateToLandscapeLeft=true;
+            Screen.autorotateToLandscapeRight=true;
+            Screen.autorotateToPortrait=false;
+            Screen.autorotateToPortraitUpsideDown=false;
+            Screen.orientation=erisim.YatayYon==1?ScreenOrientation.LandscapeLeft:
+                erisim.YatayYon==2?ScreenOrientation.LandscapeRight:ScreenOrientation.AutoRotation;
+        }
+
         void SesKapat()
         {
             ses.Kaydet();

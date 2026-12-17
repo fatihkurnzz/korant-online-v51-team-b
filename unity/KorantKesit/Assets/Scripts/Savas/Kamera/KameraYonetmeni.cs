@@ -91,8 +91,12 @@ namespace Korant.Savas.Kamera
             }
         }
 
+        bool _takip=true, _sarsilsin=true;
         void Awake()
         {
+            var ayar=new Korant.Motor.ErisimAyarlari(PlayerPrefs.GetInt);
+            _takip=ayar.TakipEt;
+            _sarsilsin=ayar.Sarsilsin;
             if (kamera == null) kamera = Camera.main;
             if (savas == null) savas = FindFirstObjectByType<SavasYonetmeni>();
 #if KORANT_CINEMACHINE
@@ -121,6 +125,7 @@ namespace Korant.Savas.Kamera
 
         public void Odakla(BirimGorunumu birim, BirimGorunumu hedef)
         {
+            if (!_takip) return;
             if (birim == null || !birim.Sahnede)
             {
                 Genel();
@@ -138,6 +143,7 @@ namespace Korant.Savas.Kamera
 
         public void Sarsinti(float siddet)
         {
+            if (!_sarsilsin) return;
             float g = _sarsinti.Ekle(siddet, Time.unscaledTime);
             if (g <= 0f) return;
 #if KORANT_CINEMACHINE
@@ -153,6 +159,7 @@ namespace Korant.Savas.Kamera
 
         public void Zafer()
         {
+            if (!_takip) return;
             if (!_genelHazir) GenelHesapla();
             _zaferT = 0f;
             _zaferMerkez = KazananMerkezi();

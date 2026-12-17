@@ -220,12 +220,21 @@ Görev Defteri ortak kuralların seçtiği sıradaki hedefe götürür. Ana gör
 
 Editör ve Android’de bölüm müziği, Türkçe metinler, görüntü netliği, geri tuşu, savaştan sonsöze geçiş, arka plana alma ve bellek tüketimi açık. Rün çözümü kayda geçer. Savaşı başlatmak için oyuncu onayı gerekir.
 
+### I26 · Cihazdaki ses ve erişilebilirlik tercihleri
+
+Karakter oluşturma, seçim ve şehir menüsünden Ayarlar açılır. Ses ve Erişilebilirlik sekmelerinin varsayılanları ayrıdır. Tercihler cihazda kalır. Canlı Meydan için mevcut süre anahtarı kullanılır. İki kat süre bir sonraki hamleyle başlar. Hız değişimine kapalı kipler 1× kalır. Serbest savaşlarda 0,7× seçeneği, 1×, 2× ve 3× hızlar bulunur. Kamera takibi, sarsıntı, %35 büyük çubuklar ve yatay yön bağımsız seçilir.
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --erisim` altı tercih, eski hız, süre ve kip kilitlerini sınar. `dotnet run -c Release --project unity/tools/SavasTest` oynatma süresini ve olay sırasını karşılaştırır. `dotnet test -c Release unity/tools/SavasArayuzTest` büyük çubukları çentikli ve dar alanlarda sınar.
+
+Android’de yön değişimi, arka plandan dönüş, Canlı Meydan sayacı, cihaz tercihlerinin yeniden açılışta kalması ve sabit kamera ile Cinemachine ayrı kontrol edilecek. Kalabalık savaşta çubukların hedefle ilişkisi ve dokunma doğruluğu açık. Yazı boyutu, kontrast, renk ayırımı, görsel ses ipuçları ve diğer erişilebilirlik seçenekleri ayrıca ele alınacak.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri ve altı cihaz tercihi | Diğer seçenekler, odak ve cihaz doğrulaması |
 | `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |
 | `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |
 | `kesif`, `kesifSure`, `kesifCik`, `kesifDon`, `kesifAl` | Keşif → Süre ve öngörü → Dönüş veya teslim | Üyelik ve süre sınırı |

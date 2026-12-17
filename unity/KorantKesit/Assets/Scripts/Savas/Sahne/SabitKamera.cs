@@ -13,7 +13,12 @@ namespace Korant.Savas
         Vector3 _taban;
         float _kalan, _siddet;
 
-        void Awake() => _taban = transform.localPosition;
+        bool _sarsilsin=true;
+        void Awake()
+        {
+            _taban=transform.localPosition;
+            _sarsilsin=new Korant.Motor.ErisimAyarlari(PlayerPrefs.GetInt).Sarsilsin;
+        }
 
         public void Genel() { }
 
@@ -21,6 +26,7 @@ namespace Korant.Savas
 
         public void Sarsinti(float siddet)
         {
+            if (!_sarsilsin) return;
             _siddet = Mathf.Max(_siddet * (_kalan / Mathf.Max(0.01f, sarsintiSuresi)), Mathf.Clamp01(siddet));
             _kalan = sarsintiSuresi;
         }
