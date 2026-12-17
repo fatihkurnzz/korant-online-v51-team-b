@@ -38,7 +38,8 @@ static class MeydanTest
             var r=m.Gonder(1,komut,saat);
             Bekle(!r.Tamam && r.Kod==kod,kod+" yerine "+r.Kod+" "+komut);
             var sonra=Durum();
-            foreach(var k in new[]{"akce","energy","daily","weekly","battle","arena","items","san","yakut"})
+            foreach(var k in new[]{"akce","energy","daily","weekly","battle","arena","items","san","yakut",
+                "hall","stones","charms","seals","toz","feud"})
                 Bekle(JsonNode.DeepEquals(once[k],sonra[k]),kod+" sonrası "+k);
         }
         void Kur(Action<JsonNode> ayarla)
@@ -153,6 +154,7 @@ static class MeydanTest
         Yap("{\"type\":\"ping\"}");
         Kur(p=>{p["tut"]["end"]=Baslangic;p["lvl"]=11;p["akce"]=50000;});
         Red(ToplulukSorgusu.Oku("arena"),"locked");
+        Red(ToplulukSorgusu.Oku("kanDavasi"),"locked");
         Kur(p=>p["lvl"]=12);
         var ilkListe=Ac("arena");
         var once=Durum();
@@ -206,6 +208,126 @@ static class MeydanTest
         Bekle((int)Durum()["arena"]["rating"]==(int)giris["arena"]["rating"]+(int)sonuc["rating"] &&
             (int)Durum()["daily"]["arena"]==1,"Meydan puanı");
         Console.WriteLine("T25 · "+halk+" · 3 rakip, liste sınırı 899999/900000 ms, 100/0 Akçe ve haklar GEÇTİ");
+
+        // Gerçek yenilginin kaydı. İlk savaşı kazanan halk için önceki bir yenilgiyi canlandır.
+        var ilkSavas=m.DepoJson();
+        var eskiSaat=saat.Simdi;
+        var eskiTohum=saat.Tohum;
+        Bekle((string)Satir(ilkListe,"Kan Davası")["hedef"]=="kanDavasi","Rövanş yolu");
+        var id=rakip["id"].ToString();
+        var ad=(string)rakip["name"];
+        var dava=Ac("kanDavasi");
+        if((bool)sonuc["win"])
+        {
+            Bekle(Ad(dava["rows"][1]).Contains("rakip yok"),"Boş liste");
+            Kur(p=>p["feud"]=JsonSerializer.SerializeToNode(new[]{
+                new{id,name=ad,faction=(string)rakip["faction"],at=saat.Simdi,n=1}}));
+            dava=Ac("kanDavasi");
+        }
+        var davet=Satir(dava,ad);
+        var secim=Komut(davet);
+        Bekle(Ad(davet).Contains("Seni yendi") && (string)JsonNode.Parse(secim)["id"]==id &&
+            (long)dava["yenile"]>saat.Simdi,"Rövanş rakibi ve dönem");
+        var davaKaydi=m.DepoJson();
+        Kur(p=>p["daily"]["arena"]=10);
+        Bekle(Komut(Satir(Ac("kanDavasi"),ad))=="","Rövanş hakkı yok");
+        Red(secim,"no-ticket");
+        m.DepoYukle(davaKaydi);
+        Kur(p=>p["daily"]["vs"]=new JsonObject{[id]=3});
+        Bekle((string)Satir(Ac("kanDavasi"),ad)["etiket"]=="Rakip sınırı","Rövanş sınırı");
+        m.DepoYukle(davaKaydi);
+        Kur(p=>p["feud"][0]["id"]="999999");
+        var kayipsa=Satir(Ac("kanDavasi"),ad);
+        Bekle(Komut(kayipsa)=="" && (string)kayipsa["etiket"]=="Kaydı yok","Silinmiş rakip");
+        m.DepoYukle(davaKaydi);
+        Kur(p=>p["feud"][0]["faction"]=halk);
+        Bekle(Ad(Ac("kanDavasi")["rows"][1]).Contains("rakip yok"),"Aynı halk listelenmez");
+        m.DepoYukle(davaKaydi);
+        var rovansSatiri=Menu("arena",Yap(secim))["rows"][1];
+        Bekle((string)rovansSatiri["etiket"]=="Rövanş" && Ad(rovansSatiri).StartsWith(ad) &&
+            Durum()["arena"]["opp"][0]["id"].ToString()==id,"Seçilen rakip ilk sırada");
+        var gir=Giris(rovansSatiri);
+        Bekle((int)Durum()["daily"]["arena"]==1 && JsonNode.DeepEquals(Durum()["akce"],JsonNode.Parse(ilkSavas)["players"][0]["state"]["akce"]),
+            "Rövanş seçiminde harcama yok");
+        Yap(gir);
+        Bekle(Durum()["battle"]["ref"]["id"].ToString()==id && (int)Durum()["daily"]["arena"]==2,"Rövanşta tek hak");
+        var mac=Oyna("arena");
+        var sonDava=Ad(Satir(Ac("kanDavasi"),ad));
+        Bekle(sonDava.Contains((bool)mac["win"]?"Öç alındı":"×2"),"Rövanş sonucu "+sonDava);
+        Console.WriteLine($"Kan Davası · {halk} · seçim, vazgeçme, sınırlar, kayıt ve tek hak geçti · {sonDava}");
+        m.DepoYukle(ilkSavas);
+        Alisveris();
+        m.DepoYukle(ilkSavas);
+        saat.Simdi=eskiSaat;
+        saat.Tohum=eskiTohum;
+
+        void Alisveris()
+        {
+            JsonNode Sayfa(string k)=>JsonNode.Parse(m.Menu(m.OyuncuJson(1),k,saat.Simdi));
+            JsonNode Urun(int i)=>Sayfa("meydanMarket")["rows"][i];
+            JsonNode Bonus(int i)=>Sayfa("sanDukkan")["rows"][i];
+            Bekle((string)Satir(ilkListe,"Meydan Marketi")["hedef"]=="meydanMarket" &&
+                (string)Satir(ilkListe,"Şan Dükkânı")["hedef"]=="" &&
+                (string)Satir(ilkListe,"Puan, Şan")["hedef"]=="meydanKural","Meydan yolları");
+            Bekle(Ad(Sayfa("meydanKural")["rows"][0])=="Zafer · +3 puan · 30 Şan" &&
+                (int)sonuc["rating"]==((bool)sonuc["win"]?3:0),"Zafer puanı");
+            Kur(p=>{p["lvl"]=24;p["san"]=4000;p["energy"]=5;p["energyAt"]=saat.Simdi;});
+            var market=Sayfa("meydanMarket");
+            long gece=(long)market["yenile"];
+            Bekle(gece>saat.Simdi && market["rows"].AsArray().Count==8,"Yedi ürün ve gün devri");
+            string bilet=Giris(Urun(7));
+            Kur(p=>p["san"]=149);
+            Bekle(Komut(Urun(7))=="","Yetersiz Şan");
+            Red(bilet,"no-san");
+            Kur(p=>p["san"]=4000);
+            var evvel=Durum();
+            int kalan=4000;
+            var fiyat=new[]{120,400,300,90,80,350,150};
+            bool tas=Ad(Urun(4)).StartsWith("15 Kaba Bileği Taşı");
+            for(int i=1;i<=7;i++)
+            {
+                var satir=Urun(i);
+                var istek=Giris(satir);
+                var tutar=fiyat[i-1];
+                Bekle(Ad(satir).Contains(tutar+" Şan") && ((string)satir["uyari"]).Contains(tutar+" Şan harcansın"),"Bedel "+i);
+                var sonucAl=Yap(istek);
+                var ganimet=Menu("savasOdulu",sonucAl)["satirlar"].AsArray();
+                kalan-=tutar;
+                Bekle((int)Durum()["san"]==kalan && ganimet.Count==(i==7?0:1),"Ödeme ve teslim "+i);
+                if(i==4) Bekle((string)JsonNode.Parse(istek)["id"]=="a_dust" &&
+                    ganimet[0].ToString().Contains(tas?"×15":"×150"),"Kaynağa bağlı ödül");
+            }
+            m=DunyaMotoru.Olustur(mod,m.DepoJson());
+            var alindi=Durum();
+            Bekle((int)alindi["stones"][1]==(int)evvel["stones"][1]+1 && (int)alindi["stones"][2]==(int)evvel["stones"][2]+1 &&
+                (int)alindi["charms"]==(int)evvel["charms"]+1 && (int)alindi["seals"]==(int)evvel["seals"]+1 &&
+                (int)alindi["energy"]==35 && (int)alindi["daily"]["ashop_a_dust"]==1 &&
+                (int)alindi["stones"][0]==(int)evvel["stones"][0]+(tas?15:0) &&
+                (tas||(int)alindi["toz"]==(int)evvel["toz"]+150),"Ürünler kayıt dönüşü");
+            Bekle(Komut(Urun(7))=="" && Ad(Ac("arena")["rows"][0]).Contains("11 hak"),"Ek hak");
+            Red(bilet,"daily-limit");
+            Bekle(Ad(Bonus(0)).Contains("25"),"Seviye kilidi");
+            Kur(p=>p["lvl"]=25);
+            Bekle((string)Satir(Ac("arena"),"Şan Dükkânı")["hedef"]=="sanDukkan","Kalıcı bonus açıldı");
+            string can=Giris(Bonus(1));
+            Kur(p=>p["lvl"]=24);
+            Red(can,"locked");
+            Kur(p=>p["lvl"]=25);
+            for(int i=1;i<=3;i++) Yap(Giris(Bonus(i)));
+            Bekle((int)Durum()["san"]==kalan-300 && Ad(Bonus(2)).Contains("+%2 → +%4"),"İlk seviyeler");
+            Kur(p=>{p["hall"]["hp"]=9;p["san"]=1000;});
+            Bekle(Ad(Bonus(1)).Contains("+%18 → +%20"),"Son seviye");
+            Yap(Giris(Bonus(1)));
+            Bekle(Komut(Bonus(1))=="" && (int)Durum()["san"]==0 && Komut(Bonus(2))=="","Üst sınır ve Şan");
+            Red(can,"max");
+            saat.Simdi=gece;
+            Yap("{\"type\":\"ping\"}");
+            m=DunyaMotoru.Olustur(mod,m.DepoJson());
+            var kalici=Durum()["hall"];
+            Bekle((int)kalici["hp"]==10 && (int)kalici["atk"]==1 && (int)kalici["def"]==1 &&
+                Ad(Urun(7)).Contains("0/1") && Ad(Ac("arena")["rows"][0]).Contains("10 hak"),"Yeni günde kalıcı ve günlük haklar");
+            Console.WriteLine($"Meydan Marketi · {halk} · 7 ürün, a_dust {(tas?"15 taş":"150 toz")}, gün devri ve üç kalıcı bonus geçti");
+        }
 
         // Sonuç kartı için örnek veri, kayıt değişmez.
         var ornek=JsonSerializer.Serialize(new {mode="banner",points=1,draw=true,pointResults=new[]{"A","D","B"}});

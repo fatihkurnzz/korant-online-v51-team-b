@@ -4,7 +4,7 @@ namespace Korant.Motor
     {
         const string ToplulukKaynagi = @"
 import { CLAN_QUESTS,CLAN_SHOP,CLAN_DONATE,CLAN_XP,NISAN,donateCap } from './clan.js';
-import { CLAN,ARENA,HISAR,leagueOf,weekKey } from './content.js';
+import { CLAN,ARENA,ARENA_SHOP,HALL,HISAR,leagueOf,weekKey } from './content.js';
 import { perks } from './state.js';
 import { GUARD,vsUsed } from './guard.js';
 import { hisarOpen,nextHisar,hisarWin } from './hisar.js';
@@ -41,6 +41,24 @@ function canliMeydan(p,now,row,data) {
   row('Zafer +'+ARENA_PTS.win+' puan ve '+RULES.live.san[0]+' Şan · Yenilgi '+RULES.live.san[1]+' Şan');
   return {baslik:'Canlı Meydan',yenile,sayac:yenile===pencere?(acik?'Kapanışa':'Açılışa'):'Yenilenme'};
 }
+function rakipEngeli(p,o,hak) {
+  return sameRace(o.faction,p.faction)?'Aynı halk':!hak?'Hak bitti':
+    o.id!=null&&vsUsed(p,o.id)>=GUARD.arenaSameOpp?'Rakip sınırı':'';
+}
+function kanDavasi(p,now,row,data) {
+  const hak=meydanHakki(p,now);
+  row(hak+' hak · Savaşa girince 1 hak kullanılır');
+  if(!data.feud.length) row('Rövanş bekleyen rakip yok');
+  for(const x of data.feud){
+    const engel=x.gone?'Kaydı yok':rakipEngeli(p,x,hak);
+    const neden=x.src==='def'?'Savunmanı aştı':'Seni yendi';
+    const zaman=new Date(x.at+3*3600000);
+    const tarih=Number.isFinite(+zaman)?' · '+zaman.getUTCDate()+'.'+(zaman.getUTCMonth()+1):'';
+    row(x.name+' · '+(x.ok?'Öç alındı':neden)+(x.n>1?' ×'+x.n:'')+tarih,
+      engel||'Rövanş',engel?null:{type:'feud.revenge',id:x.id});
+  }
+  return 'Kan Davası';
+}
 function meydan(p,now,row,data) {
   const a=p.arena;
   const hak=meydanHakki(p,now);
@@ -48,10 +66,10 @@ function meydan(p,now,row,data) {
   for(const [opp,x] of data.opp.entries()){
     const o=a.opp[opp];
     const engel=!o||o.name!==x.name||o.rating!==x.rating||o.faction!==x.faction?'Liste değişti':
-      sameRace(o.faction,p.faction)?'Aynı halk':!hak?'Hak bitti':
-      o.id!=null&&vsUsed(p,o.id)>=GUARD.arenaSameOpp?'Rakip sınırı':'';
+      rakipEngeli(p,o,hak);
+    const rovans=data.i===0 && opp===0;
     row(x.name+' · Sv. '+x.lvl+' · '+x.power+' güç · '+x.rating+' puan',
-      engel||'Savaş',engel?null:{type:'battle.start',mode:'arena',opp},'',
+      engel||(rovans?'Rövanş':'Savaş'),engel?null:{type:'battle.start',mode:'arena',opp},'',
       x.name+' ile savaşmak için 1 Meydan hakkı kullanılsın mı? Kalan hak '+hak+'.');
   }
   const bedel=now<ucretsizMeydan(p)?ARENA.refreshCost:0;
@@ -60,7 +78,53 @@ function meydan(p,now,row,data) {
     bedel?'Listeyi şimdi yenilemek için '+bedel+' Akçe harcansın mı?':'Rakip listesi ücretsiz yenilensin mi?');
   row('Sancak Savaşı · 3 kontrol noktası','Karşılaşma',null,'banner');
   row('Canlı Meydan · Süreli düello','Aç',null,'canli');
+  row('Kan Davası · Seni yenenler','Aç',null,'kanDavasi');
+  row('Meydan Marketi · '+p.san+' Şan','Aç',null,'meydanMarket');
+  const kilit=p.lvl<UNLOCK.hall;
+  row('Şan Dükkânı · Kalıcı bonuslar',kilit?'Sv. '+UNLOCK.hall:'Aç',null,kilit?'':'sanDukkan');
+  row('Puan, Şan ve günlük sınırlar','Kurallar',null,'meydanKural');
   return 'Meydan';
+}
+
+function sanAlisverisi(p,key,row) {
+  const market=key==='meydanMarket';
+  const baslik=market?'Meydan Marketi':'Şan Dükkânı';
+  const seviye=market?UNLOCK.arena:UNLOCK.hall;
+  if(p.lvl<seviye){row('Sv. '+seviye+' gerekli');return baslik;}
+  row(p.san+' Şan · '+(market?'Ürünler her gün yenilenir':'Bonuslar kalıcıdır'));
+  function teklif(ad,bedel,engel,komut,aciklama){
+    const ret=engel||(p.battle?'Savaş sürüyor':p.san<bedel?'Şan eksik':'');
+    row(ad+(engel?'':' · '+bedel+' Şan'),ret||(market?'Al':'Yükselt'),ret?null:komut,'',
+      ret?'':aciklama+'\n'+bedel+' Şan harcansın mı? Kalan '+(p.san-bedel)+' Şan.');
+  }
+  if(market) {
+    for(const x of ARENA_SHOP){
+      const n=used(p,'ashop_'+x.id);
+      teklif(x.name+' · '+n+'/'+x.max,x.cost,n>=x.max?'Tükendi':'',
+        {type:'arena.shop',id:x.id},x.name+' · '+x.desc);
+    }
+  } else {
+    const yuzde=l=>'+%'+Math.round(l*HALL.pct*100);
+    for(const [stat,ad] of Object.entries(HALL.stats)){
+      const n=p.hall[stat], son=n>=HALL.max;
+      const bonus=ad+' · '+yuzde(n)+(son?'':' → '+yuzde(n+1));
+      teklif(bonus,son?0:HALL.cost(n),son?'En yüksek':'',{type:'hall.up',stat},
+        bonus+' · Sv. '+(n+1)+'/'+HALL.max);
+    }
+  }
+  return baslik;
+}
+
+function meydanKurallari(row) {
+  const a=RULES.arena;
+  row('Zafer · +'+ARENA_PTS.win+' puan · '+a.san[0]+' Şan');
+  row('Günün ilk zaferi · Ayrıca '+a.firstWinYakut+' Yakut');
+  row('Yenilgi · '+a.san[1]+' Şan'+(ARENA_PTS.kLoss===0?' · Puan düşmez':''));
+  row('Başarılı savunma · Meydan açılınca +'+ARENA_PTS.def+' puan');
+  row(ARENA.turnCap+' turda sonuç çıkmazsa beraberlik');
+  row('Aynı rakiple günde en çok '+GUARD.arenaSameOpp+' savaş');
+  row('Canlı Meydan ile haklar ortak, puanlar ayrı');
+  return 'Meydan kuralları';
 }
 
 function kusatma(p,c,now,row) {
@@ -188,6 +252,9 @@ function topluluk(p,key,now,row,link,data) {
     }
     case 'hisar': return hisarTablosu(data,now,row);
     case 'arena': return meydan(p,now,row,data);
+    case 'kanDavasi': return kanDavasi(p,now,row,data);
+    case 'meydanMarket': case 'sanDukkan': return sanAlisverisi(p,key,row);
+    case 'meydanKural': return meydanKurallari(row);
     case 'klan':
       for(const x of data.clans){
         const ad=x.name+' · Sv. '+x.lvl+' · '+x.members+'/'+x.max;

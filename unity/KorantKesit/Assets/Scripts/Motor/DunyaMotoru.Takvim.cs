@@ -54,10 +54,11 @@ function yenilemeAni(key,now,p) {
     case 'profil': case 'unvan':
       return markTitles(p.arena?.mark,now).length?seasonEndAt(now):0;
     case 'anvil': return slotStart(slotOf(now)+1);
+    case 'kanDavasi':
     case 'arena': {
       const bedelsiz=ucretsizMeydan(p), bitis=p.premium?.until;
       let son=nextDayAt(now);
-      if(bedelsiz>now) son=Math.min(son,bedelsiz);
+      if(key==='arena'&&bedelsiz>now) son=Math.min(son,bedelsiz);
       if(bitis>now) son=Math.min(son,bitis);
       return son;
     }
@@ -72,7 +73,7 @@ function yenilemeAni(key,now,p) {
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);
     case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
-    case 'k_gorev': case 'k_hazine': return nextDayAt(now);
+    case 'k_gorev': case 'k_hazine': case 'meydanMarket': return nextDayAt(now);
     default: return 0;
   }
 }

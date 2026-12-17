@@ -39,6 +39,7 @@ namespace Korant.Motor
                 "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
                 "baskin" or "baskinSira" or "baskinOdul"=>"baskin.view",
                 "akin" or "akinSira"=>"akin.view",
+                "kanDavasi"=>"feud.list",
                 "arena"=>"arena.list","hisar"=>"hisar.view","nobet"=>"nobet.view","ilan"=>"market.list","benim"=>"market.mine",
                 "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"=>"clan.view",
                 _=>null

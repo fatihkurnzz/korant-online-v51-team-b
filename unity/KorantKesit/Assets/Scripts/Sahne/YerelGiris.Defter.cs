@@ -193,7 +193,7 @@ namespace Korant.Sahne
             string komut;
             try { komut=Sefer.Sorgu(k)??ToplulukSorgusu.Oku(k); }
             catch(ArgumentException hata) { bildirim.text=hata.Message; return false; }
-            // Ücretli yenileme zaten güncel rakipleri ve savunma puanını döndürür.
+            // Yenileme ve rövanş seçimi güncel rakipleri zaten döndürür.
             if(komut!=null && !(k=="arena" && rakiplerHazir))
             {
                 sorguAni=Simdi;
@@ -520,9 +520,11 @@ namespace Korant.Sahne
                 }
                 return;
             }
-            if(tur=="arena.list")
+            if(tur=="arena.list" || tur=="feud.revenge")
             {
-                await Getir("arena",true,0,r.SonucJson,an,rakiplerHazir:true);
+                if(tur=="feud.revenge" && gecmis.Count>0 && gecmis.Peek().key=="arena") gecmis.Pop();
+                if(await Getir("arena",true,0,r.SonucJson,an,rakiplerHazir:true) && tur=="feud.revenge")
+                    bildirim.text="Rövanş rakibin ilk sırada. Henüz hak kullanılmadı.";
                 return;
             }
             if(tur=="battle.sweep")
@@ -554,6 +556,14 @@ namespace Korant.Sahne
                 })+" · +"+sonuc.from+" › +"+sonuc.plus;
             }
             else if(tur=="online.claim") bildirim.text="Sandık ödülünü aldın.";
+            else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
+            else if(tur=="arena.shop")
+            {
+                var metin=await dunya.Menu(ekran,kayitDurumu,"savasOdulu",an,r.SonucJson);
+                if(kapandi || !dunya.Guncel(r)) return;
+                var satirlar=JsonUtility.FromJson<Ganimet>(metin).satirlar;
+                bildirim.text=satirlar?.Length>0?string.Join(" · ",satirlar):"Meydan hakların arttı.";
+            }
             else if(tur=="clan.donate")
             {
                 var bagis=JsonUtility.FromJson<BagisSonucu>(r.SonucJson);

@@ -133,6 +133,8 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 | `mode` ile `akin`, ardından `vsStart` | Zindanlar veya Giriş takvimi → Akın → Katıl | Açılış ve kapanışta eski onay, sıralama ve sonuç sesi |
 | `mnBaskin`, `baskin`, `baskinDetail`, `baskinGo` | Zindanlar veya Giriş takvimi → Dünya Baskını → Saldır | Karaduman, katkı dökümü ve ödül postasına dokunma |
 | `liveFind`, ardından `vsStart` | Meydan → Canlı Meydan → Rakip ara → Düello | 15/30 saniye, arka plandan dönüş ve tek hamle |
+| `feudGo`, ardından `arenaVs` | Meydan → Kan Davası → Rövanş → İlk rakip → Onay | Savunma raporundan seçim, vazgeçme ve geri dönüş |
+| `mzBuy` ve `hallUp` | Meydan → Meydan Marketi veya Şan Dükkânı | Gün değişiminde eski onayı iptal et, Şan ve ürün adlarını cihazda kontrol et |
 | `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Seferi | Altı iz düğmesi, ayrıntıdan dönüş ve kısmi sonuç kartı cihazda sınanacak |
 
 Sabit kaynakta Mini Dizi anahtarı `SERIES_ACIK=false`. Geçici V7 karşılaştırmasında bulunmayan beş `series*` adı bu kapalı özelliğe aittir. Seri savaşın `battle.sweep` yolunu ayrı tut. Fable son tesliminde etkin yolları yeniden karşılaştır.
@@ -142,6 +144,12 @@ Sabit kaynakta Mini Dizi anahtarı `SERIES_ACIK=false`. Geçici V7 karşılaşt�
 `dotnet run -c Release --project unity/tools/MotorTest -- --avci` iki halkta sekiz rotanın tüm dalga kurulumlarını Node ile karşılaştırır. Dört örnek savaşı ilk hamleden sonra yeniden açar. Tam ve kısmi sonuçları, taşları, kayıtları, son hakkı ve ikinci ödülün reddini sınar.
 
 Unity ve cihazda üç aşamanın her birinde iki izi değiştir. Seçilmiş izlerin renk ve metinle ayırt edildiğini, 9–10. dalga zırh delme uyarısını, haftanın etkisini, yaratık havuzlarını ve son dalga kaptanını kontrol et. Ayrıntılardan ve giriş onayından geri dönünce rota ve hakları doğrula.
+
+### Kan Davası ve Şan
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --meydan` iki halkta rövanş seçimiyle savaş başlangıcını ayrı sınar. Seçim ücretsizdir. İlk sıradaki rakibe karşı savaş onaylanınca tek hak düşer. Sınırı dolan veya kaydı silinen rakip seçilemez. Gerçek savaşta kaybetmeyen karakterin önceki yenilgisi test kaydında hazırlanır.
+
+Yedi market ürününün Şan maliyetini ve teslimini, ek hakları, gün devrini ve üç kalıcı bonusu kontrol et. `a_dust` sabit sürümde 150 Örs Tozu, geçici V7 kopyasında 15 Kaba Bileği Taşı verir. Kimliği ve günlük sayacı korunur. Son teslimde kayıt göçünü ayrıca denetle. Sınama için hazırlanan seviye ve Şan bakiyesi gerçek oyuncu kaydına yazılmaz.
 
 ### Canlı Meydan
 
