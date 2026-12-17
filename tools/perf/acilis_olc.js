@@ -54,11 +54,16 @@ async function tekAcilis(ctx, p, cdp, etiket) {
   // varsayılan: betikle .click() (önceki ölçümlerle aynı yöntem)
   if (process.env.GERCEK_TIK === '1') await p.click('.sv-go, .ld-go', { timeout: 5000 }).catch(() => {});
   else await p.evaluate(() => { document.querySelector('.sv-go')?.click(); document.querySelector('.ld-go')?.click(); });
-  for (let i = 0; i < 6000 && !(await p.$('#tkenter')); i++) { await p.evaluate(() => { const g = document.querySelector('.ld-go'), s = document.querySelector('.sv-go'); if (g?.offsetParent) g.click(); if (s?.offsetParent && !s.disabled) s.click(); }).catch(() => 0); await p.waitForTimeout(50); }
+  for (let i = 0; i < 6000 && !(await p.$('#tkenter, #hud')); i++) { await p.evaluate(() => { const g = document.querySelector('.ld-go'), s = document.querySelector('.sv-go'); if (g?.offsetParent) g.click(); if (s?.offsetParent && !s.disabled) s.click(); }).catch(() => 0);
+    // V7: yeni oyuncu (boş kayıt) önce karakter oluşturmaya düşer; #tkenter beklemek sayaç dolana dek boşa sayıyordu. Form betikle anında doldurulur.
+    if (await p.evaluate(() => { const n = document.querySelector('#olzname'); if (!n || !n.offsetParent) return false; const r = document.querySelector('[data-o="race"]'); r?.click(); n.value = 'Olcum'; n.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#olzgo')?.click(); return true; }).catch(() => false)) R.karakter_olusturuldu = true;
+    await p.waitForTimeout(50); }
   R.karakter_ms = Date.now() - t0;
   const t1 = Date.now();
-  for (let i = 0; i < 1200; i++) { await p.evaluate(() => document.querySelector('#tkenter')?.click()).catch(() => null); const ok = await p.evaluate(() => !document.querySelector('#tksel') && !!(document.documentElement.dataset.hub2d || document.documentElement.dataset.place) && !!document.querySelector('#hud')).catch(() => false); if (ok) break; await p.waitForTimeout(100); }
+  for (let i = 0; i < 12000; i++) { await p.evaluate(() => { document.querySelector('#tkenter')?.click(); /* V7: öğretici/karşılama atla (duman.js ile aynı) */ [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Geç' && b.offsetParent)?.click(); document.querySelector('.tskip')?.click(); for (const b of [...document.querySelectorAll('button')].sort((x, y) => /^Evet, atla/.test(y.textContent.trim()) - /^Evet, atla/.test(x.textContent.trim()))) { if (/^(Atla|Evet|Tamam|Onayla|Evet, atla|Öğreticiyi atla)\s*›?$/.test(b.textContent.trim()) && b.offsetParent) { b.click(); break; } } document.querySelector('.p26o-x')?.click(); }).catch(() => null); const ok = await p.evaluate(() => !document.querySelector('#tksel') && !!(document.documentElement.dataset.hub2d || document.documentElement.dataset.place) && !!document.querySelector('#hud')).catch(() => false); if (ok) break; await p.waitForTimeout(100); }
+  R.baskent_durum = await p.evaluate(() => ({ tksel: !!document.querySelector('#tksel'), hub2d: document.documentElement.dataset.hub2d || null, place: document.documentElement.dataset.place || null, hud: !!document.querySelector('#hud'), olz: !!document.querySelector('#olzname')?.offsetParent, modal: (document.querySelector('#modal:not([hidden])')?.innerText || '').slice(0, 80), metin: document.body.innerText.slice(0, 120) })).catch(() => null); // V7: başkente varılamadıysa neden görünsün
   await p.evaluate(() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))));
+  R.baskente_varildi = !!R.baskent_durum?.hub2d && R.baskent_durum.hud && !R.baskent_durum.tksel; // V7: varılmadıysa süre ölçüm değil, tavan
   R.baskent_ms = Date.now() - t0; R.oyuna_gir_baskent_ms = Date.now() - t1;
   const anBaskent = await p.evaluate(() => performance.now());
   await p.waitForTimeout(3000); olc = false;
@@ -77,10 +82,19 @@ async function tekAcilis(ctx, p, cdp, etiket) {
 
 (async () => {
   const b = await chromium.launch({ args: ['--disable-gpu'] });
-  const S = { url: URL0, kosul: { ag: NET ? { ...NET, ad: 'yavas4g', iniş_kbit_sn: 1600, cikis_kbit_sn: 750, gecikme_ms: 150 } : 'kısıtsız', cpu_yavaslatma: CPU, ekran: VW, dpr: 1, servis_calisani: 'engelli', tarayici: 'Chromium (Playwright, başsız, GPU yok)', cekirdek: os.cpus().length }, etiket: process.env.ETIKET || '', basla: new Date().toISOString(), kosular: [] };
+  const S = { url: URL0, kosul: { ag: NET ? { ...NET, ad: 'yavas4g', iniş_kbit_sn: 1600, cikis_kbit_sn: 750, gecikme_ms: 150 } : 'kısıtsız', cpu_yavaslatma: CPU, ekran: VW, dpr: 1, servis_calisani: 'engelli', tarayici: 'Chromium (Playwright, başsız, GPU yok)', baglam: process.env.KALICI === '1' ? 'kalıcı profil (disk önbelleği)' : 'geçici bağlam (bellek önbelleği)', cekirdek: os.cpus().length }, etiket: process.env.ETIKET || '', basla: new Date().toISOString(), kosular: [] };
   const durum = await hazirla(b);
   for (let k = 0; k < +TEKRAR; k++) {
-    const ctx = await b.newContext({ viewport: VW, storageState: durum, serviceWorkers: 'block' }); const p = await ctx.newPage();
+    // KALICI=1 (V7): disk önbellekli kalıcı profil (her tekrarda yeni, boş dizin = soğuk). Geçici bağlamın bellek önbelleği büyük
+    // dosyaları (astra.bin 9,7 MB, kit.bin 7,6 MB) saklamıyor; gerçek tarayıcıda disk önbelleği saklar. Kayıt, önbelleğe değmeyen
+    // yönlendirilmiş boş bir sayfada localStorage'a yazılır.
+    let ctx, p;
+    if (process.env.KALICI === '1') {
+      ctx = await chromium.launchPersistentContext(fs.mkdtempSync(require('path').join(os.tmpdir(), 'b4-')), { viewport: VW, serviceWorkers: 'block' }); p = ctx.pages()[0] || await ctx.newPage();
+      const o = new URL(URL0).origin, kayit = (durum.origins || []).find(x => x.origin === o)?.localStorage || [];
+      await ctx.route(o + '/__b4_durum', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>b4</title>' }));
+      await p.goto(o + '/__b4_durum'); await p.evaluate(l => { for (const { name, value } of l) localStorage.setItem(name, value); }, kayit); await ctx.unroute(o + '/__b4_durum'); await p.goto('about:blank');
+    } else { ctx = await b.newContext({ viewport: VW, storageState: durum, serviceWorkers: 'block' }); p = await ctx.newPage(); }
     const cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Performance.enable');
     if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
     if (NET) await cdp.send('Network.emulateNetworkConditions', NET);

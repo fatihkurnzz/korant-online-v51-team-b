@@ -1,0 +1,1066 @@
+{
+ "url": "http://localhost:8853/",
+ "kosul": {
+  "ag": {
+   "offline": false,
+   "latency": 150,
+   "downloadThroughput": 200000,
+   "uploadThroughput": 93750,
+   "ad": "yavas4g",
+   "iniş_kbit_sn": 1600,
+   "cikis_kbit_sn": 750,
+   "gecikme_ms": 150
+  },
+  "cpu_yavaslatma": 4,
+  "ekran": {
+   "width": 667,
+   "height": 375
+  },
+  "dpr": 1,
+  "servis_calisani": "engelli",
+  "tarayici": "Chromium (Playwright, başsız, GPU yok)",
+  "baglam": "kalıcı profil (disk önbelleği)",
+  "cekirdek": 4
+ },
+ "etiket": "v7_kalici2",
+ "basla": "2026-12-17T18:14:00.984Z",
+ "kosular": [
+  {
+   "soguk": {
+    "etiket": "soguk",
+    "loadavg_bas": [
+     0.65,
+     0.89,
+     1.03
+    ],
+    "ilk_ekran_ms": 8210,
+    "fcp_ms": 5192,
+    "dcl_ms": 5193,
+    "ilk_ekran_perf_ms": 8214,
+    "karakter_ms": 8413,
+    "baskent_durum": {
+     "tksel": false,
+     "hub2d": "sancak",
+     "place": null,
+     "hud": true,
+     "olz": false,
+     "modal": "",
+     "metin": "Kral Otağı\nÖrs\nMaden\nİksir ve Parşömen\nKader Çarkı\nTaş Yemini\nHan\nAhır\nZafer Anıtı\nIşınlanma Kapısı\nKaraborsa\nKral Edran"
+    },
+    "baskente_varildi": true,
+    "baskent_ms": 139268,
+    "oyuna_gir_baskent_ms": 130855,
+    "ilk_ekrana_dek": {
+     "istek": 12,
+     "bayt": 18226279
+    },
+    "baskente_dek": {
+     "istek": 112,
+     "bayt": 25073182
+    },
+    "toplam_3sn_sonra": {
+     "istek": 122,
+     "bayt": 25073182
+    },
+    "onbellekten": 0,
+    "tur_ozet": {
+     "Document": {
+      "istek": 1,
+      "bayt": 8494
+     },
+     "Stylesheet": {
+      "istek": 2,
+      "bayt": 565822
+     },
+     "Script": {
+      "istek": 13,
+      "bayt": 2322726
+     },
+     "Image": {
+      "istek": 69,
+      "bayt": 472492
+     },
+     "Font": {
+      "istek": 11,
+      "bayt": 197807
+     },
+     "Fetch": {
+      "istek": 20,
+      "bayt": 21408090
+     },
+     "Media": {
+      "istek": 6,
+      "bayt": 97751
+     }
+    },
+    "en_buyuk": [
+     [
+      "img/r4/astra.bin?v=7a71fa90b0",
+      9663694,
+      5191,
+      97594
+     ],
+     [
+      "img/r4/kit.bin?v=07910f37fb",
+      7577342,
+      5192,
+      87162
+     ],
+     [
+      "img/r4/kahraman.bin?v=9e13cf171d",
+      1347709,
+      104972,
+      114454
+     ],
+     [
+      "js/pk-oyun-bcb878554f.js",
+      848293,
+      98208,
+      104247
+     ],
+     [
+      "img/r4/vahran.bin?v=9f0787c5cb",
+      668730,
+      114779,
+      137210
+     ],
+     [
+      "audio/v51/amb/amb_elentha_gece.ogg",
+      535877,
+      114693,
+      130751
+     ],
+     [
+      "img/p35/v13-ortak.bin?v=c001afabc9",
+      520394,
+      114699,
+      130302
+     ],
+     [
+      "img/p35/v15-sancak.bin?v=04bcf6e8bf",
+      496934,
+      114813,
+      140307
+     ],
+     [
+      "css/pk-stil-4c7c7f4996.css",
+      463681,
+      196,
+      4774
+     ],
+     [
+      "img/p35/v13-sancak.bin?v=6482ed49a4",
+      355782,
+      114699,
+      125449
+     ],
+     [
+      "img/korant-iki-diyar.webp",
+      351694,
+      198,
+      4212
+     ],
+     [
+      "js/p26-orman-png.js?v=7258db40b5",
+      327983,
+      114775,
+      126207
+     ],
+     [
+      "img/r4/simge.bin?v=1d622ca86a",
+      241628,
+      104720,
+      108769
+     ],
+     [
+      "js/p23-sehir2-sancak.js?v=f0b855e461",
+      213175,
+      116333,
+      136826
+     ],
+     [
+      "js/p34-katman-png.js?v=d6180c2bad",
+      197834,
+      116335,
+      140479
+     ]
+    ],
+    "hata": [],
+    "loadavg_son": [
+     1.43,
+     1.09,
+     1.08
+    ]
+   },
+   "sicak": {
+    "etiket": "sicak",
+    "loadavg_bas": [
+     1.43,
+     1.09,
+     1.08
+    ],
+    "ilk_ekran_ms": 3678,
+    "fcp_ms": 640,
+    "dcl_ms": 652,
+    "ilk_ekran_perf_ms": 3681,
+    "karakter_ms": 4385,
+    "baskent_durum": {
+     "tksel": false,
+     "hub2d": "sancak",
+     "place": null,
+     "hud": true,
+     "olz": false,
+     "modal": "",
+     "metin": "Kral Otağı\nÖrs\nMaden\nİksir ve Parşömen\nKader Çarkı\nTaş Yemini\nHan\nAhır\nZafer Anıtı\nIşınlanma Kapısı\nKaraborsa\nKral Edran"
+    },
+    "baskente_varildi": true,
+    "baskent_ms": 5768,
+    "oyuna_gir_baskent_ms": 1383,
+    "ilk_ekrana_dek": {
+     "istek": 27,
+     "bayt": 30596
+    },
+    "baskente_dek": {
+     "istek": 90,
+     "bayt": 87271
+    },
+    "toplam_3sn_sonra": {
+     "istek": 93,
+     "bayt": 87271
+    },
+    "onbellekten": 35,
+    "tur_ozet": {
+     "Document": {
+      "istek": 1,
+      "bayt": 358
+     },
+     "Stylesheet": {
+      "istek": 2,
+      "bayt": 0
+     },
+     "Script": {
+      "istek": 12,
+      "bayt": 0
+     },
+     "Image": {
+      "istek": 51,
+      "bayt": 86913
+     },
+     "Font": {
+      "istek": 11,
+      "bayt": 0
+     },
+     "Fetch": {
+      "istek": 11,
+      "bayt": 0
+     },
+     "Media": {
+      "istek": 5,
+      "bayt": 0
+     }
+    },
+    "en_buyuk": [
+     [
+      "img/ortak/U08-kapat.png",
+      56675,
+      5250,
+      7030
+     ],
+     [
+      "img/safak-pano.webp",
+      30238,
+      3653,
+      3962
+     ],
+     [
+      "",
+      358,
+      0,
+      161
+     ],
+     [
+      "css/pk-stil-4c7c7f4996.css",
+      0,
+      197,
+      223
+     ],
+     [
+      "js/pk-giris-e671392b3b.js",
+      0,
+      199,
+      206
+     ],
+     [
+      "js/rev04-dizin.js?v=715f6c175b",
+      0,
+      199,
+      206
+     ],
+     [
+      "img/korant-iki-diyar.webp",
+      0,
+      199,
+      211
+     ],
+     [
+      "fonts/roboto-latin-500-normal.woff2",
+      0,
+      561,
+      562
+     ],
+     [
+      "fonts/cinzel-latin-700-normal.woff2",
+      0,
+      565,
+      566
+     ],
+     [
+      "img/r4/astra.bin?v=7a71fa90b0",
+      0,
+      649,
+      772
+     ],
+     [
+      "img/r4/kit.bin?v=07910f37fb",
+      0,
+      650,
+      845
+     ],
+     [
+      "vendor/three/build/three.module.min.js?v=3e690ac7d1",
+      0,
+      1853,
+      1865
+     ],
+     [
+      "js/svg-veri.js?v=6f00cfaf31",
+      0,
+      1854,
+      1858
+     ],
+     [
+      "js/hub2d-grafik5-veri.js?v=9b5dd0533f",
+      0,
+      1854,
+      1863
+     ],
+     [
+      "js/p23-anaekran-png.js?v=bb4bf222fc",
+      0,
+      1855,
+      1861
+     ]
+    ],
+    "hata": [],
+    "loadavg_son": [
+     1.66,
+     1.16,
+     1.1
+    ]
+   }
+  },
+  {
+   "soguk": {
+    "etiket": "soguk",
+    "loadavg_bas": [
+     1.66,
+     1.16,
+     1.1
+    ],
+    "ilk_ekran_ms": 8185,
+    "fcp_ms": 5268,
+    "dcl_ms": 5195,
+    "ilk_ekran_perf_ms": 8189,
+    "karakter_ms": 8396,
+    "baskent_durum": {
+     "tksel": false,
+     "hub2d": "sancak",
+     "place": null,
+     "hud": true,
+     "olz": false,
+     "modal": "",
+     "metin": "Kral Otağı\nÖrs\nMaden\nİksir ve Parşömen\nKader Çarkı\nTaş Yemini\nHan\nAhır\nZafer Anıtı\nIşınlanma Kapısı\nKaraborsa\nKral Edran"
+    },
+    "baskente_varildi": true,
+    "baskent_ms": 139316,
+    "oyuna_gir_baskent_ms": 130920,
+    "ilk_ekrana_dek": {
+     "istek": 12,
+     "bayt": 18226279
+    },
+    "baskente_dek": {
+     "istek": 112,
+     "bayt": 25049375
+    },
+    "toplam_3sn_sonra": {
+     "istek": 122,
+     "bayt": 25049375
+    },
+    "onbellekten": 0,
+    "tur_ozet": {
+     "Document": {
+      "istek": 1,
+      "bayt": 8494
+     },
+     "Stylesheet": {
+      "istek": 2,
+      "bayt": 565822
+     },
+     "Script": {
+      "istek": 13,
+      "bayt": 2322726
+     },
+     "Image": {
+      "istek": 69,
+      "bayt": 448685
+     },
+     "Font": {
+      "istek": 11,
+      "bayt": 197807
+     },
+     "Fetch": {
+      "istek": 20,
+      "bayt": 21408090
+     },
+     "Media": {
+      "istek": 6,
+      "bayt": 97751
+     }
+    },
+    "en_buyuk": [
+     [
+      "img/r4/astra.bin?v=7a71fa90b0",
+      9663694,
+      5193,
+      97647
+     ],
+     [
+      "img/r4/kit.bin?v=07910f37fb",
+      7577342,
+      5194,
+      87214
+     ],
+     [
+      "img/r4/kahraman.bin?v=9e13cf171d",
+      1347709,
+      105028,
+      114522
+     ],
+     [
+      "js/pk-oyun-bcb878554f.js",
+      848293,
+      98265,
+      104306
+     ],
+     [
+      "img/r4/vahran.bin?v=9f0787c5cb",
+      668730,
+      114905,
+      137202
+     ],
+     [
+      "audio/v51/amb/amb_elentha_gece.ogg",
+      535877,
+      114819,
+      130879
+     ],
+     [
+      "img/p35/v13-ortak.bin?v=c001afabc9",
+      520394,
+      114826,
+      130429
+     ],
+     [
+      "img/p35/v15-sancak.bin?v=04bcf6e8bf",
+      496934,
+      114942,
+      140427
+     ],
+     [
+      "css/pk-stil-4c7c7f4996.css",
+      463681,
+      198,
+      4774
+     ],
+     [
+      "img/p35/v13-sancak.bin?v=6482ed49a4",
+      355782,
+      114826,
+      125577
+     ],
+     [
+      "img/korant-iki-diyar.webp",
+      351694,
+      200,
+      4212
+     ],
+     [
+      "js/p26-orman-png.js?v=7258db40b5",
+      327983,
+      114902,
+      126334
+     ],
+     [
+      "img/r4/simge.bin?v=1d622ca86a",
+      241628,
+      104783,
+      108844
+     ],
+     [
+      "js/p23-sehir2-sancak.js?v=f0b855e461",
+      213175,
+      116450,
+      136954
+     ],
+     [
+      "js/p34-katman-png.js?v=d6180c2bad",
+      197834,
+      116452,
+      140584
+     ]
+    ],
+    "hata": [],
+    "loadavg_son": [
+     1.51,
+     1.25,
+     1.14
+    ]
+   },
+   "sicak": {
+    "etiket": "sicak",
+    "loadavg_bas": [
+     1.47,
+     1.25,
+     1.13
+    ],
+    "ilk_ekran_ms": 3682,
+    "fcp_ms": 648,
+    "dcl_ms": 683,
+    "ilk_ekran_perf_ms": 3685,
+    "karakter_ms": 4354,
+    "baskent_durum": {
+     "tksel": false,
+     "hub2d": "sancak",
+     "place": null,
+     "hud": true,
+     "olz": false,
+     "modal": "",
+     "metin": "Kral Otağı\nÖrs\nMaden\nİksir ve Parşömen\nKader Çarkı\nTaş Yemini\nHan\nAhır\nZafer Anıtı\nIşınlanma Kapısı\nKaraborsa\nKral Edran"
+    },
+    "baskente_varildi": true,
+    "baskent_ms": 5777,
+    "oyuna_gir_baskent_ms": 1423,
+    "ilk_ekrana_dek": {
+     "istek": 28,
+     "bayt": 30596
+    },
+    "baskente_dek": {
+     "istek": 90,
+     "bayt": 87271
+    },
+    "toplam_3sn_sonra": {
+     "istek": 93,
+     "bayt": 87271
+    },
+    "onbellekten": 35,
+    "tur_ozet": {
+     "Document": {
+      "istek": 1,
+      "bayt": 358
+     },
+     "Stylesheet": {
+      "istek": 2,
+      "bayt": 0
+     },
+     "Script": {
+      "istek": 12,
+      "bayt": 0
+     },
+     "Image": {
+      "istek": 51,
+      "bayt": 86913
+     },
+     "Font": {
+      "istek": 11,
+      "bayt": 0
+     },
+     "Fetch": {
+      "istek": 11,
+      "bayt": 0
+     },
+     "Media": {
+      "istek": 5,
+      "bayt": 0
+     }
+    },
+    "en_buyuk": [
+     [
+      "img/ortak/U08-kapat.png",
+      56675,
+      5300,
+      7397
+     ],
+     [
+      "img/safak-pano.webp",
+      30238,
+      3657,
+      3961
+     ],
+     [
+      "",
+      358,
+      0,
+      159
+     ],
+     [
+      "css/pk-stil-4c7c7f4996.css",
+      0,
+      195,
+      225
+     ],
+     [
+      "js/pk-giris-e671392b3b.js",
+      0,
+      195,
+      204
+     ],
+     [
+      "js/rev04-dizin.js?v=715f6c175b",
+      0,
+      196,
+      203
+     ],
+     [
+      "img/korant-iki-diyar.webp",
+      0,
+      196,
+      212
+     ],
+     [
+      "fonts/roboto-latin-500-normal.woff2",
+      0,
+      576,
+      577
+     ],
+     [
+      "fonts/cinzel-latin-700-normal.woff2",
+      0,
+      579,
+      581
+     ],
+     [
+      "img/r4/astra.bin?v=7a71fa90b0",
+      0,
+      680,
+      812
+     ],
+     [
+      "img/r4/kit.bin?v=07910f37fb",
+      0,
+      681,
+      890
+     ],
+     [
+      "fonts/roboto-latin-ext-500-normal.woff2",
+      0,
+      692,
+      693
+     ],
+     [
+      "vendor/three/build/three.module.min.js?v=3e690ac7d1",
+      0,
+      1912,
+      1922
+     ],
+     [
+      "js/svg-veri.js?v=6f00cfaf31",
+      0,
+      1913,
+      1915
+     ],
+     [
+      "js/hub2d-grafik5-veri.js?v=9b5dd0533f",
+      0,
+      1913,
+      1922
+     ]
+    ],
+    "hata": [],
+    "loadavg_son": [
+     1.51,
+     1.26,
+     1.14
+    ]
+   }
+  },
+  {
+   "soguk": {
+    "etiket": "soguk",
+    "loadavg_bas": [
+     1.51,
+     1.26,
+     1.14
+    ],
+    "ilk_ekran_ms": 8253,
+    "fcp_ms": 5200,
+    "dcl_ms": 5218,
+    "ilk_ekran_perf_ms": 8255,
+    "karakter_ms": 8459,
+    "baskent_durum": {
+     "tksel": false,
+     "hub2d": "sancak",
+     "place": null,
+     "hud": true,
+     "olz": false,
+     "modal": "✕\nOTOMATİK SAVAŞ\n\nHazırlık ekranında Oto ✓ seçiliyse savaş otomatik başlar.\n\nSav",
+     "metin": "Kral Otağı\nÖrs\nMaden\nİksir ve Parşömen\nKader Çarkı\nTaş Yemini\nHan\nAhır\nZafer Anıtı\nIşınlanma Kapısı\nKaraborsa\nKral Edran"
+    },
+    "baskente_varildi": true,
+    "baskent_ms": 140085,
+    "oyuna_gir_baskent_ms": 131626,
+    "ilk_ekrana_dek": {
+     "istek": 12,
+     "bayt": 18226279
+    },
+    "baskente_dek": {
+     "istek": 120,
+     "bayt": 25049375
+    },
+    "toplam_3sn_sonra": {
+     "istek": 120,
+     "bayt": 25049375
+    },
+    "onbellekten": 0,
+    "tur_ozet": {
+     "Document": {
+      "istek": 1,
+      "bayt": 8494
+     },
+     "Stylesheet": {
+      "istek": 2,
+      "bayt": 565822
+     },
+     "Script": {
+      "istek": 13,
+      "bayt": 2322726
+     },
+     "Image": {
+      "istek": 67,
+      "bayt": 448685
+     },
+     "Font": {
+      "istek": 11,
+      "bayt": 197807
+     },
+     "Fetch": {
+      "istek": 20,
+      "bayt": 21408090
+     },
+     "Media": {
+      "istek": 6,
+      "bayt": 97751
+     }
+    },
+    "en_buyuk": [
+     [
+      "img/r4/astra.bin?v=7a71fa90b0",
+      9663694,
+      5216,
+      97601
+     ],
+     [
+      "img/r4/kit.bin?v=07910f37fb",
+      7577342,
+      5217,
+      87169
+     ],
+     [
+      "img/r4/kahraman.bin?v=9e13cf171d",
+      1347709,
+      105010,
+      114514
+     ],
+     [
+      "js/pk-oyun-bcb878554f.js",
+      848293,
+      98248,
+      104291
+     ],
+     [
+      "img/r4/vahran.bin?v=9f0787c5cb",
+      668730,
+      114882,
+      137255
+     ],
+     [
+      "audio/v51/amb/amb_elentha_gece.ogg",
+      535877,
+      114802,
+      130857
+     ],
+     [
+      "img/p35/v13-ortak.bin?v=c001afabc9",
+      520394,
+      114807,
+      130414
+     ],
+     [
+      "img/p35/v15-sancak.bin?v=04bcf6e8bf",
+      496934,
+      114931,
+      140435
+     ],
+     [
+      "css/pk-stil-4c7c7f4996.css",
+      463681,
+      191,
+      4767
+     ],
+     [
+      "img/p35/v13-sancak.bin?v=6482ed49a4",
+      355782,
+      114807,
+      125561
+     ],
+     [
+      "img/korant-iki-diyar.webp",
+      351694,
+      194,
+      4204
+     ],
+     [
+      "js/p26-orman-png.js?v=7258db40b5",
+      327983,
+      114879,
+      126311
+     ],
+     [
+      "img/r4/simge.bin?v=1d622ca86a",
+      241628,
+      104777,
+      108844
+     ],
+     [
+      "js/p23-sehir2-sancak.js?v=f0b855e461",
+      213175,
+      116431,
+      136940
+     ],
+     [
+      "js/p34-katman-png.js?v=d6180c2bad",
+      197834,
+      116432,
+      140599
+     ]
+    ],
+    "hata": [],
+    "loadavg_son": [
+     1.18,
+     1.22,
+     1.14
+    ]
+   },
+   "sicak": {
+    "etiket": "sicak",
+    "loadavg_bas": [
+     1.18,
+     1.22,
+     1.14
+    ],
+    "ilk_ekran_ms": 3702,
+    "fcp_ms": 692,
+    "dcl_ms": 721,
+    "ilk_ekran_perf_ms": 3716,
+    "karakter_ms": 4388,
+    "baskent_durum": {
+     "tksel": false,
+     "hub2d": "sancak",
+     "place": null,
+     "hud": true,
+     "olz": false,
+     "modal": "",
+     "metin": "Kral Otağı\nÖrs\nMaden\nİksir ve Parşömen\nKader Çarkı\nTaş Yemini\nHan\nAhır\nZafer Anıtı\nIşınlanma Kapısı\nKaraborsa\nKral Edran"
+    },
+    "baskente_varildi": true,
+    "baskent_ms": 5834,
+    "oyuna_gir_baskent_ms": 1446,
+    "ilk_ekrana_dek": {
+     "istek": 28,
+     "bayt": 30596
+    },
+    "baskente_dek": {
+     "istek": 90,
+     "bayt": 87271
+    },
+    "toplam_3sn_sonra": {
+     "istek": 93,
+     "bayt": 87271
+    },
+    "onbellekten": 35,
+    "tur_ozet": {
+     "Document": {
+      "istek": 1,
+      "bayt": 358
+     },
+     "Stylesheet": {
+      "istek": 2,
+      "bayt": 0
+     },
+     "Script": {
+      "istek": 12,
+      "bayt": 0
+     },
+     "Image": {
+      "istek": 51,
+      "bayt": 86913
+     },
+     "Font": {
+      "istek": 11,
+      "bayt": 0
+     },
+     "Fetch": {
+      "istek": 11,
+      "bayt": 0
+     },
+     "Media": {
+      "istek": 5,
+      "bayt": 0
+     }
+    },
+    "en_buyuk": [
+     [
+      "img/ortak/U08-kapat.png",
+      56675,
+      5293,
+      7077
+     ],
+     [
+      "img/safak-pano.webp",
+      30238,
+      3686,
+      3994
+     ],
+     [
+      "",
+      358,
+      0,
+      155
+     ],
+     [
+      "css/pk-stil-4c7c7f4996.css",
+      0,
+      192,
+      224
+     ],
+     [
+      "js/pk-giris-e671392b3b.js",
+      0,
+      194,
+      200
+     ],
+     [
+      "js/rev04-dizin.js?v=715f6c175b",
+      0,
+      194,
+      199
+     ],
+     [
+      "img/korant-iki-diyar.webp",
+      0,
+      194,
+      205
+     ],
+     [
+      "fonts/roboto-latin-500-normal.woff2",
+      0,
+      604,
+      607
+     ],
+     [
+      "fonts/cinzel-latin-700-normal.woff2",
+      0,
+      610,
+      611
+     ],
+     [
+      "img/r4/astra.bin?v=7a71fa90b0",
+      0,
+      719,
+      857
+     ],
+     [
+      "img/r4/kit.bin?v=07910f37fb",
+      0,
+      720,
+      932
+     ],
+     [
+      "fonts/roboto-latin-ext-500-normal.woff2",
+      0,
+      736,
+      737
+     ],
+     [
+      "vendor/three/build/three.module.min.js?v=3e690ac7d1",
+      0,
+      1924,
+      1935
+     ],
+     [
+      "js/svg-veri.js?v=6f00cfaf31",
+      0,
+      1925,
+      1927
+     ],
+     [
+      "js/hub2d-grafik5-veri.js?v=9b5dd0533f",
+      0,
+      1925,
+      1933
+     ]
+    ],
+    "hata": [],
+    "loadavg_son": [
+     1.07,
+     1.2,
+     1.13
+    ]
+   }
+  }
+ ],
+ "medyan": {
+  "soguk": {
+   "fcp_ms": 5200,
+   "dcl_ms": 5195,
+   "ilk_ekran_ms": 8210,
+   "karakter_ms": 8413,
+   "baskent_ms": 139316,
+   "oyuna_gir_baskent_ms": 130920,
+   "ilk_ekrana_dek": {
+    "istek": 12,
+    "bayt": 18226279
+   },
+   "baskente_dek": {
+    "istek": 112,
+    "bayt": 25049375
+   }
+  },
+  "sicak": {
+   "fcp_ms": 648,
+   "dcl_ms": 683,
+   "ilk_ekran_ms": 3682,
+   "karakter_ms": 4385,
+   "baskent_ms": 5777,
+   "oyuna_gir_baskent_ms": 1423,
+   "ilk_ekrana_dek": {
+    "istek": 28,
+    "bayt": 30596
+   },
+   "baskente_dek": {
+    "istek": 90,
+    "bayt": 87271
+   }
+  }
+ },
+ "bitir": "2026-12-17T18:22:25.316Z"
+}
