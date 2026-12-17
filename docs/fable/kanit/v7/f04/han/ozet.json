@@ -1,0 +1,295 @@
+{
+ "h1": {
+  "0": 39.4453125,
+  "1": 36.2578125,
+  "2": 31.625,
+  "3": 27.6640625
+ },
+ "hedef": {
+  "0": 40,
+  "1": 36,
+  "2": 32,
+  "3": 28
+ },
+ "tol": 1,
+ "egim": {
+  "0": 29.9,
+  "1": 25.6,
+  "2": 29.6,
+  "3": 18.6
+ },
+ "kosu": 1024,
+ "es": 128,
+ "eksik": [],
+ "hata": [],
+ "g2": {
+  "karsilastirilan": 128,
+  "ayni": 128,
+  "farkli": []
+ },
+ "gecerli": true,
+ "tablo": {
+  "0/aktif/0": {
+   "n": 32,
+   "delta": 0,
+   "E": 39.4453,
+   "hedef": 40,
+   "icinde": true,
+   "gunluk_ic": 0.0
+  },
+  "0/aktif/1": {
+   "n": 32,
+   "delta": 0,
+   "E": 36.2578,
+   "hedef": 36,
+   "icinde": true,
+   "gunluk_ic": 0.0
+  },
+  "0/aktif/2": {
+   "n": 32,
+   "delta": 0,
+   "E": 31.625,
+   "hedef": 32,
+   "icinde": true,
+   "gunluk_ic": 0.0
+  },
+  "0/aktif/3": {
+   "n": 32,
+   "delta": 0,
+   "E": 27.6641,
+   "hedef": 28,
+   "icinde": true,
+   "gunluk_ic": 0.0
+  },
+  "0/k4x4/0": {
+   "n": 32,
+   "delta": -0.5625,
+   "E": 38.8828,
+   "hedef": 40,
+   "icinde": false,
+   "gunluk_ic": 0.0
+  },
+  "0/k4x4/1": {
+   "n": 32,
+   "delta": -1,
+   "E": 35.2578,
+   "hedef": 36,
+   "icinde": true,
+   "gunluk_ic": 0.0
+  },
+  "0/k4x4/2": {
+   "n": 32,
+   "delta": -0.6875,
+   "E": 30.9375,
+   "hedef": 32,
+   "icinde": false,
+   "gunluk_ic": 0.0
+  },
+  "0/k4x4/3": {
+   "n": 32,
+   "delta": -0.4375,
+   "E": 27.2266,
+   "hedef": 28,
+   "icinde": true,
+   "gunluk_ic": 0.0
+  },
+  "2/aktif/0": {
+   "n": 32,
+   "delta": -0.3125,
+   "E": 39.1328,
+   "hedef": 40,
+   "icinde": true,
+   "gunluk_ic": 2.0
+  },
+  "2/aktif/1": {
+   "n": 32,
+   "delta": -0.5625,
+   "E": 35.6953,
+   "hedef": 36,
+   "icinde": true,
+   "gunluk_ic": 2.0
+  },
+  "2/aktif/2": {
+   "n": 32,
+   "delta": -0.6875,
+   "E": 30.9375,
+   "hedef": 32,
+   "icinde": false,
+   "gunluk_ic": 2.0
+  },
+  "2/aktif/3": {
+   "n": 32,
+   "delta": -0.3125,
+   "E": 27.3516,
+   "hedef": 28,
+   "icinde": true,
+   "gunluk_ic": 2.0
+  },
+  "2/k4x4/0": {
+   "n": 32,
+   "delta": -0.875,
+   "E": 38.5703,
+   "hedef": 40,
+   "icinde": false,
+   "gunluk_ic": 2.0
+  },
+  "2/k4x4/1": {
+   "n": 32,
+   "delta": -1.25,
+   "E": 35.0078,
+   "hedef": 36,
+   "icinde": true,
+   "gunluk_ic": 2.0
+  },
+  "2/k4x4/2": {
+   "n": 32,
+   "delta": -1.25,
+   "E": 30.375,
+   "hedef": 32,
+   "icinde": false,
+   "gunluk_ic": 2.0
+  },
+  "2/k4x4/3": {
+   "n": 32,
+   "delta": -0.9375,
+   "E": 26.7266,
+   "hedef": 28,
+   "icinde": false,
+   "gunluk_ic": 2.0
+  },
+  "3/aktif/0": {
+   "n": 32,
+   "delta": -0.75,
+   "E": 38.6953,
+   "hedef": 40,
+   "icinde": false,
+   "gunluk_ic": 3.0
+  },
+  "3/aktif/1": {
+   "n": 32,
+   "delta": -0.875,
+   "E": 35.3828,
+   "hedef": 36,
+   "icinde": true,
+   "gunluk_ic": 3.0
+  },
+  "3/aktif/2": {
+   "n": 32,
+   "delta": -1,
+   "E": 30.625,
+   "hedef": 32,
+   "icinde": false,
+   "gunluk_ic": 3.0
+  },
+  "3/aktif/3": {
+   "n": 32,
+   "delta": -0.9375,
+   "E": 26.7266,
+   "hedef": 28,
+   "icinde": false,
+   "gunluk_ic": 3.0
+  },
+  "3/k4x4/0": {
+   "n": 32,
+   "delta": -1.375,
+   "E": 38.0703,
+   "hedef": 40,
+   "icinde": false,
+   "gunluk_ic": 3.0
+  },
+  "3/k4x4/1": {
+   "n": 32,
+   "delta": -1.75,
+   "E": 34.5078,
+   "hedef": 36,
+   "icinde": false,
+   "gunluk_ic": 3.0
+  },
+  "3/k4x4/2": {
+   "n": 32,
+   "delta": -1.5625,
+   "E": 30.0625,
+   "hedef": 32,
+   "icinde": false,
+   "gunluk_ic": 3.0
+  },
+  "3/k4x4/3": {
+   "n": 32,
+   "delta": -1.25,
+   "E": 26.4141,
+   "hedef": 28,
+   "icinde": false,
+   "gunluk_ic": 3.0
+  },
+  "4/aktif/0": {
+   "n": 32,
+   "delta": -1.5,
+   "E": 37.9453,
+   "hedef": 40,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  },
+  "4/aktif/1": {
+   "n": 32,
+   "delta": -1.5,
+   "E": 34.7578,
+   "hedef": 36,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  },
+  "4/aktif/2": {
+   "n": 32,
+   "delta": -1.0625,
+   "E": 30.5625,
+   "hedef": 32,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  },
+  "4/aktif/3": {
+   "n": 32,
+   "delta": -1.1875,
+   "E": 26.4766,
+   "hedef": 28,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  },
+  "4/k4x4/0": {
+   "n": 32,
+   "delta": -1.875,
+   "E": 37.5703,
+   "hedef": 40,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  },
+  "4/k4x4/1": {
+   "n": 32,
+   "delta": -2,
+   "E": 34.2578,
+   "hedef": 36,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  },
+  "4/k4x4/2": {
+   "n": 32,
+   "delta": -1.5,
+   "E": 30.125,
+   "hedef": 32,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  },
+  "4/k4x4/3": {
+   "n": 32,
+   "delta": -1.5,
+   "E": 26.1641,
+   "hedef": 28,
+   "icinde": false,
+   "gunluk_ic": 4.0
+  }
+ },
+ "secim": {
+  "adim": 3,
+  "N": 2,
+  "f": 1.0
+ },
+ "sinif": "açık geliştirici ölçümü — kabul kanıtı DEĞİL"
+}
