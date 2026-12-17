@@ -124,12 +124,22 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I24 · Klan üyeliği ve yetkiler
+
+Klan yönetiminde üye alımını doğrudan katılım veya başvuru olarak değiştir. Davetleri ve bekleyen başvuruları Klan bul ekranında, gelen başvuruları yetkili karakterle karargâhta aç. Davet için aynı halktan uygun bir yerel oyuncunun kartını kullan. Üyeler ekranında rütbe, çıkarma ve devir işlemleri hedefin kimliğine bağlıdır. Yetki ve kota bilgileri ortak klan kurallarından gelir. Üyelik girişte eşitlenince doğru ekrana dönülür.
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --klan-yetki` iki halk için üçer karakterle başvuru, davet, eski onayın reddi, rütbe sınırı, reislik devri ve son üyenin ayrılmasını sınar. Seviye ve Akçe geçici kopyada hazırlanır. Üyelikler, bağışlar ve Oba Nişanları oyun komutlarından gelir. Davet limitini üç günün son milisaniyesinde ve süre dolduğunda kontrol et. `--klan` mevcut keşif, karargâh, bağış, görev ve dükkân akışını ayrıca sınar.
+
+Unity ve cihazda özellikle uzun adları, son üye uyarısını, Vazgeç düğmesini, üyelik kaybından sonra geri dönüşü ve karakter değişiminde yetkilerin yenilenmesini denetle.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `clanApply`, `clanUnapply`, `clanJoin`, `clanDecline`, `klInvite` | Klan bul ve oyuncu kartı | Süresi geçen davet ve kayıt dönüşü |
+| `klAccept`, `klReject`, `klOpen`, `klMember`, `klRank`, `klKick`, `klTransfer`, `clanLeave` | Karargâh → Yönetim, Başvurular veya Üyeler | Yetki kaybı, işlem onayı ve eski sayfaya dönüş |
 | `mode` ile `akin`, ardından `vsStart` | Zindanlar veya Giriş takvimi → Akın → Katıl | Açılış ve kapanışta eski onay, sıralama ve sonuç sesi |
 | `mnBaskin`, `baskin`, `baskinDetail`, `baskinGo` | Zindanlar veya Giriş takvimi → Dünya Baskını → Saldır | Karaduman, katkı dökümü ve ödül postasına dokunma |
 | `liveFind`, ardından `vsStart` | Meydan → Canlı Meydan → Rakip ara → Düello | 15/30 saniye, arka plandan dönüş ve tek hamle |

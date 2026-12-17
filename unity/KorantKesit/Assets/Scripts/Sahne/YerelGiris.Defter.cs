@@ -10,6 +10,7 @@ namespace Korant.Sahne
     {
         enum Kaldirma { Yok, Sat, Parcala }
         [Serializable] class KomutAdi { public string type; public int n; }
+        [Serializable] class BasvuruSonucu { public bool gone; }
         [Serializable] class Secenek
         {
             public string ikon,sat,parcala,yuz,kenar;
@@ -189,6 +190,12 @@ namespace Korant.Sahne
                 var g=await dunya.Gonder(ekran,oyuncu,say?OyunSuresi.Komut:"{\"type\":\"ping\"}",sorguAni,Tohum);
                 if(!Basarili(g)) return false;
                 kayitDurumu=g.DurumJson;
+            }
+            if(k=="klan" || k=="uyeler" || k.StartsWith("k_",StringComparison.Ordinal))
+            {
+                // Giriş eşitlemesi başvuruyu kabul etmiş veya eski üyeliği temizlemiş olabilir.
+                var yol=ToplulukSorgusu.KlanYolu(k,!string.IsNullOrEmpty(JsonUtility.FromJson<Oyuncu>(kayitDurumu).clan));
+                if(yol!=k) { k=yol; no=0; }
             }
             string komut;
             try { komut=Sefer.Sorgu(k)??ToplulukSorgusu.Oku(k); }
@@ -466,6 +473,12 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
+                if(tur.StartsWith("clan.",StringComparison.Ordinal) &&
+                    r.Kod is "no-perm" or "no-member" or "no-clan" or "no-apply" or "no-invite" or "clan-full" or "rank-full")
+                {
+                    if(await Getir(bolum,false,sayfa)) bildirim.text=r.Mesaj;
+                    return;
+                }
                 Doldur();
                 // Ret sonrası aynı kanalda düzeltmeye izin ver. Başka kanala taslak taşıma.
                 if(tur=="chat.send" && bolum.StartsWith("sohbet:"))
@@ -535,6 +548,18 @@ namespace Korant.Sahne
                 if(!await Getir("seriSonuc:"+islem.n,true,0,r.SonucJson,an)) gecmis.Pop();
                 return;
             }
+            if(tur=="clan.leave")
+            {
+                gecmis.Clear();
+                if(await Getir("sosyal",true)) bildirim.text="Klandan ayrıldın.";
+                return;
+            }
+            if(tur=="clan.kick" || tur=="clan.transfer")
+            {
+                if(gecmis.Count>0 && gecmis.Peek().key=="uyeler") gecmis.Pop();
+                if(await Getir("uyeler",true)) bildirim.text=tur=="clan.kick"?"Üye çıkarıldı.":"Reislik devredildi.";
+                return;
+            }
             if((bolum=="klan"||bolum=="sosyal") && !string.IsNullOrEmpty(p.clan)) { gecmis.Clear(); await Getir("k_hq",true); }
             else if(gecmis.Count>0 && gecmis.Peek().key=="rehber") { gecmis.Pop(); await Getir("rehber",true); }
             else if(bolum.StartsWith("bilmece:"))
@@ -558,6 +583,11 @@ namespace Korant.Sahne
                 })+" · +"+sonuc.from+" › +"+sonuc.plus;
             }
             else if(tur=="online.claim") bildirim.text="Sandık ödülünü aldın.";
+            else if(tur=="clan.accept") bildirim.text=JsonUtility.FromJson<BasvuruSonucu>(r.SonucJson)?.gone==true?
+                "Oyuncu artık katılamıyor. Başvuru kaldırıldı.":"Başvuru kabul edildi.";
+            else if(tur=="clan.apply") bildirim.text=string.IsNullOrEmpty(p.clan)?"Başvuru gönderildi.":"Başvurun onaylandı.";
+            else if(tur=="clan.invite") bildirim.text="Klan daveti gönderildi.";
+            else if(tur=="clan.rank") bildirim.text="Üyenin rütbesi değişti.";
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
             else if(tur=="arena.shop")
             {

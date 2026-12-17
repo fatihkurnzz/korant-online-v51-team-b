@@ -59,6 +59,7 @@ static class Program
         if (Array.IndexOf(args, "--rehber") >= 0) { MenuTest.Sina(moduller,true).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--topluluk") >= 0) { ToplulukTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--klan") >= 0) { KlanTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
+        if (Array.IndexOf(args, "--klan-yetki") >= 0) { KlanYetkiTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--takvim") >= 0) { TakvimTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--sure") >= 0) { SureTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--resim") >= 0) { GorunusResimTest.Sina(Kok,moduller); return 0; }
@@ -84,6 +85,7 @@ static class Program
         MenuTest.Sina(moduller).GetAwaiter().GetResult();
         ToplulukTest.Sina(moduller).GetAwaiter().GetResult();
         KlanTest.Sina(moduller).GetAwaiter().GetResult();
+        KlanYetkiTest.Sina(moduller);
         TakvimTest.Sina(moduller);
         SureTest.Sina(moduller).GetAwaiter().GetResult();
         YerelTest.Sina(moduller).GetAwaiter().GetResult();

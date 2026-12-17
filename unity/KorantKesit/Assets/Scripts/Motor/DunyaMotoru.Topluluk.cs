@@ -239,6 +239,8 @@ function topluluk(p,key,now,row,link,data) {
         return x.name;
       }
       if(!bot) link('Özel mesaj','sohbet:p:'+id+':'+x.name);
+      if(!bot && p.clan && can(p.clanTag?.r,'invite') && !x.clan && x.faction===p.faction && x.lvl>=UNLOCK.clan)
+        row(p.clanName+' · Üyelik','Davet et',{type:'clan.invite',id},'',x.name+' klana davet edilsin mi?');
       if(r.friend) row('Arkadaşın','Çıkar',{type:'friend.remove',id},'',x.name+' arkadaşlarından çıkarılsın mı?');
       else if(r.out) row('İstek bekliyor','Geri çek',{type:'friend.cancel',id},'','İstek geri çekilsin mi?');
       else if(r.in) row('Arkadaşlık isteği','Kabul et',{type:'friend.accept',id});
@@ -303,24 +305,27 @@ function topluluk(p,key,now,row,link,data) {
       return sezonEkrani(k,p,now,data,row,link);
     case 'meydanMarket': case 'sanDukkan': return sanAlisverisi(p,key,row);
     case 'meydanKural': return meydanKurallari(row);
-    case 'klan':
-      for(const x of data.clans){
-        const ad=x.name+' · Sv. '+x.lvl+' · '+x.members+'/'+x.max;
-        row(ad,x.applied?'Bekliyor':x.open?'Katıl':'Başvur',x.applied?null:{type:x.open?'clan.join':'clan.apply',id:x.id},'',ad);
-      }
-      return 'Klan bul';
+    case 'klan': return klanBul(p,data,row,link);
   }
   const c=data.clan;
-  if(!c) {row('Klan üyeliği gerekli.');return 'Klan Obası';}
+  if(!c) {link('Klan üyeliği gerekli. Klan bul','klan');return 'Klan Obası';}
   switch(k){
     case 'k_hq':
       row(c.name+' · Sv. '+c.lvl+' · '+c.xp+' XP');
       link('Üyeler','uyeler');link('Görev panosu','k_gorev');link('Klan dükkânı','k_dukkan');link('Klan hazinesi','k_hazine');
       link('Klan sohbeti','sohbet:c');link('Oba Avı ve Hisar','k_av');link('Sancak Direği','k_sancak');
+      link('Klan yönetimi · '+RANKS[data.me.rank].name,'k_yonetim');
+      if(can(data.me.rank,'invite')) link('Başvurular · '+c.apps.length,'k_basvuru');
       return 'Karargâh ve Salon';
     case 'uyeler':
-      for(const x of c.members) row(x.name+' · Sv. '+x.lvl+' · '+x.power+' güç');
+      for(const x of c.members) link(x.name+' · '+RANKS[x.rank].name+' · Sv. '+x.lvl+(x.me?' · Sen':''),'k_uye:'+x.id);
       return c.name;
+    case 'k_uye': return klanUyeKarti(c,data.me.rank,key.slice(6),row,link);
+    case 'k_basvuru': return klanBasvurulari(c,data.me.rank,row);
+    case 'k_yonetim': return klanYonetimi(c,data.me.rank,row,link);
+    case 'k_yetki':
+      for(const [id,izin] of Object.entries(PERMS)) row(izin.name,can(data.me.rank,id)?'Yetkin var':'Yetkin yok');
+      return 'Yetkilerin · '+RANKS[data.me.rank].name;
     case 'k_hazine': {
       const cap=donateCap(p.lvl),kalan=Math.max(0,cap-(p.daily.cdon||0));
       row('Hazine · '+c.hq.tre+' Akçe');

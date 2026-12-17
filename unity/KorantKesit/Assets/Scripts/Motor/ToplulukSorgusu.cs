@@ -7,6 +7,13 @@ namespace Korant.Motor
     {
         static bool Karakter(string id) => Regex.IsMatch(id,@"\A[0-9]{1,15}\z");
 
+        public static string KlanYolu(string k,bool uye)
+        {
+            if(k=="klan" && uye) return "k_hq";
+            if(!uye && (k=="uyeler" || k.StartsWith("k_",StringComparison.Ordinal))) return "klan";
+            return k;
+        }
+
         public static (string kanal,string alici) Hedef(string yol)
         {
             if (yol == "g" || yol == "f" || yol == "c") return (yol,null);
@@ -21,6 +28,12 @@ namespace Korant.Motor
 
         public static string Oku(string k)
         {
+            if(k.StartsWith("k_uye:",StringComparison.Ordinal))
+            {
+                if(!Regex.IsMatch(k,@"\Ak_uye:([0-9]{1,15}|b[0-9]{1,4}|bot:[0-9]{1,10}:[0-9]{1,3}:[0-9]{1,3})\z"))
+                    throw new ArgumentException("Geçersiz üye kimliği.");
+                k="uyeler";
+            }
             if(k.StartsWith("rapor:",StringComparison.Ordinal) || k.StartsWith("raporTur:",StringComparison.Ordinal) ||
                 k.StartsWith("raporBirim:",StringComparison.Ordinal))
             {
@@ -55,7 +68,8 @@ namespace Korant.Motor
                 "raporlar" or "savunmalar"=>"report.list",
                 "sezon" or "sezonSira" or "sezonSon"=>"season.view",
                 "arena"=>"arena.list","hisar"=>"hisar.view","nobet"=>"nobet.view","ilan"=>"market.list","benim"=>"market.mine",
-                "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"=>"clan.view",
+                "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"
+                    or "k_yonetim" or "k_yetki" or "k_basvuru"=>"clan.view",
                 _=>null
             };
             return tur==null ? null : "{\"type\":\""+tur+"\"}";

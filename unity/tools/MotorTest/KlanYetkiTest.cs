@@ -1,0 +1,191 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Korant.Motor;
+
+static class KlanYetkiTest
+{
+    static void Bekle(bool ok,string konu)
+    {
+        if(!ok) throw new Exception("T24 · "+konu);
+    }
+    static string Ad(JsonNode x)=>(string)x["ad"];
+    static string Komut(JsonNode x)=>(string)x["komut"];
+    static string Hedef(JsonNode x)=>(string)x["hedef"];
+    static JsonNode Islem(JsonArray rows,string tip,string rutbe=null)=>
+        rows.Single(x=>Komut(x)!="" && (string)JsonNode.Parse(Komut(x))["type"]==tip &&
+            (rutbe==null || (string)JsonNode.Parse(Komut(x))["rank"]==rutbe));
+    static bool Var(JsonArray rows,string s)=>rows.Any(x=>Ad(x).Contains(s));
+    static bool Yol(JsonArray rows,string s)=>rows.Any(x=>Hedef(x)==s);
+    static string Onay(JsonNode satir)
+    {
+        string k=Komut(satir);
+        Bekle(k.Length>0 && !string.IsNullOrEmpty((string)satir["uyari"]),"Onay metni "+k);
+        var bekle=new TekOnay<string>();
+        bekle.Ac(k);
+        bekle.Vazgec();
+        Bekle(bekle.Al()==null,"Vazgeçme");
+        bekle.Ac(k);
+        Bekle(bekle.Al()==k && bekle.Al()==null,"Tek onay");
+        return k;
+    }
+
+    public static void Sina(Dictionary<string,string> mod)
+    {
+        foreach(var k in new[]{"k_uye:","k_uye:1:3","k_uye:b2\"","k_uye:bot:123:4:5\n"})
+        {
+            try { ToplulukSorgusu.Oku(k); throw new Exception("Geçersiz üye yolu "+k); }
+            catch(ArgumentException) {}
+        }
+        foreach(string halk in new[]{"sancak","ocak"}) Dene(mod,halk);
+    }
+
+    static void Dene(Dictionary<string,string> mod,string halk)
+    {
+        var m=DunyaMotoru.Olustur(mod);
+        var zaman=new DunyaOrtami { Botlar=false,Simdi=1800000000000,Tohum=75 };
+        var adlar=new[]{"Elara","Doruk","Asena"};
+        JsonNode Durum(int id)=>JsonNode.Parse(m.OyuncuJson(id));
+        JsonNode Yap(int id,string k,string ret=null)
+        {
+            zaman.Simdi+=6100;
+            zaman.Tohum++;
+            var r=m.Gonder(id,k,zaman);
+            Bekle(ret==null?r.Tamam:!r.Tamam && r.Kod==ret,id+" "+k+" "+r.Kod+" "+r.Mesaj);
+            return ret==null?JsonNode.Parse(r.SonucJson):null;
+        }
+        void Yukle()=>m=DunyaMotoru.Olustur(mod,m.DepoJson());
+        string Ping(int id,string k)
+        {
+            Yap(id,"{\"type\":\"ping\"}");
+            return ToplulukSorgusu.KlanYolu(k,Durum(id)["clan"]!=null);
+        }
+        JsonArray Ac(int id,string k)
+        {
+            string yol=Ping(id,k);
+            var veri=Yap(id,ToplulukSorgusu.Oku(yol));
+            var menu=m.Menu(m.OyuncuJson(id),yol,zaman.Simdi,veri.ToJsonString());
+            Bekle(!menu.Contains("undefined") && !menu.Contains("NaN"),yol+" eksik alan");
+            return JsonNode.Parse(menu)["rows"].AsArray();
+        }
+        string Al(int id,string k,string tip,string rutbe=null)=>Onay(Islem(Ac(id,k),tip,rutbe));
+        string Rutbe(int id,int hedef,string ad)=>Al(id,"k_uye:"+hedef,"clan.rank",ad);
+        for(int i=1;i<=3;i++)
+        {
+            zaman.Simdi+=60000;
+            var yeni=m.HesapIslemi("local","char.create",JsonSerializer.Serialize(new{name=adlar[i-1],race=halk,cls="warrior"}),zaman);
+            Bekle(yeni.Tamam,"Karakter "+yeni.Kod);
+            Yap(i,"{\"type\":\"tut.skip\"}");
+        }
+        // Seviye ve Akçe test kopyasında hazırlanır. Üyelik ve tüm yetkiler dispatch üzerinden değişir.
+        var depo=JsonNode.Parse(m.DepoJson());
+        foreach(var x in depo["players"].AsArray())
+        {
+            x["state"]["lvl"]=25;
+            x["state"]["akce"]=15000;
+        }
+        m.DepoYukle(depo.ToJsonString());
+        var kur=Yap(1,"{\"type\":\"clan.create\",\"name\":\"Ay Işığı\"}");
+        string klan=(string)kur["id"];
+        string acikKlan=m.DepoJson();
+        var hq=Ac(1,"k_hq");
+        Bekle(Yol(hq,"k_yonetim") && Yol(hq,"k_basvuru"),"Reis yolları");
+        Yap(1,Al(1,"k_yonetim","clan.settings"));
+        var basvur=Al(2,"klan","clan.apply");
+        Yap(2,basvur);
+        Yap(2,basvur,"applied");
+        Yap(2,Al(2,"klan","clan.unapply"));
+        Bekle(Var(Ac(1,"k_basvuru"),"Bekleyen başvuru yok"),"Başvuruyu geri çek");
+        Yap(2,basvur);
+        Yap(1,Al(1,"k_basvuru","clan.reject"));
+        Bekle(Al(2,"klan","clan.apply")==basvur,"Ret sonrası yeni başvuru");
+        Yap(2,basvur);
+        var kabul=Al(1,"k_basvuru","clan.accept");
+        Yap(1,kabul);
+        Yap(1,kabul,"no-apply");
+        Yukle();
+        Bekle(Ping(2,"klan")=="k_hq" && (string)Durum(2)["clan"]==klan,"Kabul sonrası karargâh");
+        Bekle(!Yol(Ac(2,"k_hq"),"k_basvuru") && Var(Ac(2,"k_basvuru"),"yetkin yok"),"Üye kısıtı");
+        Bekle(Yol(Ac(1,"uyeler"),"k_uye:2") && Ac(2,"k_uye:1").All(x=>Komut(x)==""),"Reise işlem yok");
+        var kidem=Rutbe(1,2,"kidemli");
+        Yap(2,kidem,"no-perm");
+        Yap(1,kidem);
+        var davet=Al(2,"kart:3","clan.invite");
+        Yap(2,davet);
+        long davetAni=zaman.Simdi;
+        string davetKopyasi=m.DepoJson();
+        Yap(2,davet,"invited");
+        Yap(3,Al(3,"klan","clan.decline"));
+        Yap(3,Al(3,"klan","clan.apply"));
+        var onay=Al(2,"k_basvuru","clan.accept");
+        Yap(1,Rutbe(1,2,"uye"));
+        Yap(2,onay,"no-perm");
+        Bekle(Var(Ac(1,"k_basvuru"),"Asena") && Durum(3)["clan"]==null,"Düşen yetki eski onayı geçersiz kıldı");
+        Yap(3,Al(3,"klan","clan.unapply"));
+        Yap(1,Al(1,"kart:3","clan.invite"));
+        var katil=Al(3,"klan","clan.join");
+        Yap(3,katil);
+        Yap(3,katil,"in-clan");
+        foreach(int id in new[]{2,3})
+        {
+            Yap(id,Onay(Ac(id,"k_hazine").Single(x=>Ad(x).StartsWith("1000 Akçe ·"))));
+            Bekle((int)Durum(id)["nisan"]==10,"Bağış nişanı");
+        }
+        Yap(1,Rutbe(1,2,"yardimci"));
+        Bekle(Var(Ac(2,"k_yetki"),"Üye çıkarma"),"Yardımcı yetki özeti");
+        Yap(2,Rutbe(2,3,"kidemli"));
+        Yap(2,"{\"type\":\"clan.rank\",\"id\":3,\"rank\":\"yardimci\"}","no-perm");
+        var cikar=Al(2,"k_uye:3","clan.kick");
+        var devir=Al(1,"k_uye:2","clan.transfer");
+        Yap(2,devir,"no-perm");
+        Yap(1,devir);
+        Yukle();
+        Yap(1,devir,"no-perm");
+        Bekle(Var(Ac(2,"k_hq"),"yönetimi · Reis") && Var(Ac(1,"k_hq"),"yönetimi · Yardımcı"),"Reis devri");
+        Yap(2,cikar);
+        Yap(2,cikar,"no-member");
+        Bekle(Ping(3,"k_hq")=="klan" && !Yol(Ac(2,"uyeler"),"k_uye:3"),"Üye çıkarma");
+        Yap(2,Al(2,"k_yonetim","clan.leave"));
+        Yukle();
+        foreach(int id in new[]{2,3})
+        {
+            var ayrilan=Durum(id);
+            Bekle(ayrilan["clan"]==null && ayrilan["clanTag"]==null &&
+                (int)ayrilan["nisan"]==10 && (int)ayrilan["akce"]==14000,"Ayrılan üyenin hakları");
+        }
+        Bekle(Var(Ac(1,"k_hq"),"yönetimi · Reis"),"Otomatik devir");
+        var son=Islem(Ac(1,"k_yonetim"),"clan.leave");
+        Bekle(((string)son["uyari"]).Contains("Klan dağılır") && ((string)son["uyari"]).Contains("Nişanların sende kalır"),"Son üye uyarısı");
+        Yap(1,Onay(son));
+        Yukle();
+        Bekle(!Var(Ac(1,"klan"),"Ay Işığı") && (int)Durum(1)["akce"]==10000,"Dağılma ve kuruluş ücreti");
+        Console.WriteLine("Klan · "+halk+" · başvuru, davet, yetki kaybı, devir, çıkarma ve son üye geçti");
+
+        m.DepoYukle(davetKopyasi);
+        long bitis=davetAni+3*86400000L;
+        // Ac, birer ping ve arama komutu gönderiyor.
+        zaman.Simdi=bitis-12201;
+        var eskiDavet=Al(3,"klan","clan.join");
+        Bekle(zaman.Simdi==bitis-1,"Davetin son milisaniyesi");
+        zaman.Simdi=bitis;
+        var red=m.Gonder(3,eskiDavet,zaman);
+        Bekle(!red.Tamam && red.Kod=="clan-closed" && Durum(3)["clan"]==null,"Süresi biten davet");
+        Bekle(Al(3,"klan","clan.apply")==basvur,"Süre sonrası başvuru");
+
+        m.DepoYukle(acikKlan);
+        zaman.Botlar=true;
+        var botYol=Hedef(Ac(1,"uyeler").First(x=>Hedef(x).StartsWith("k_uye:b")));
+        var bot=Ac(1,botYol);
+        Bekle(!bot.Any(x=>Komut(x).Contains("clan.transfer")) && !bot.Any(x=>Hedef(x).StartsWith("kart:")),"Yapay üyeye devir yolu yok");
+        Yap(1,JsonSerializer.Serialize(new{type="clan.transfer",id=botYol.Substring(6)}),"bad-target");
+        Yap(1,Onay(Islem(bot,"clan.rank","yardimci")));
+        var diger=Hedef(Ac(1,"uyeler").First(x=>Hedef(x).StartsWith("k_uye:b") && Hedef(x)!=botYol));
+        Yap(1,Al(1,diger,"clan.rank","yardimci"));
+        var ucuncu=Hedef(Ac(1,"uyeler").First(x=>Hedef(x).StartsWith("k_uye:b") && Hedef(x)!=botYol && Hedef(x)!=diger));
+        Bekle(Ac(1,ucuncu).Any(x=>Ad(x).Contains("Yardımcı") && (string)x["etiket"]=="Dolu" && Komut(x)==""),"Rütbe kotası");
+        Yap(1,JsonSerializer.Serialize(new{type="clan.rank",id=ucuncu.Substring(6),rank="yardimci"}),"rank-full");
+        Console.WriteLine("Klan · "+halk+" · 3 gün sınırı, yapay üye, devir yasağı ve yardımcı kotası geçti");
+    }
+}
