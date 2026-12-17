@@ -75,10 +75,10 @@ namespace Korant.Savas.Arayuz
         readonly int[] _yuvaSecenek = new int[6];
         KurulumMetaIcerigi _meta;
         BeceriSecimIstegi _istek;
+        readonly Dictionary<int,(int can,int mana)> _iksirler=new Dictionary<int,(int,int)>();
         Action<OyuncuSecimi> _geriCagri;
         int _seciliYuva = -1;
         string _sonKullanilan;
-        int _iksirCanKullanilan, _iksirManaKullanilan;
         bool _otomatik, _otoIksir;
         int _hiz = 1;
         YerelSavas _yerelKayit;
@@ -228,7 +228,7 @@ namespace Korant.Savas.Arayuz
             _meta = meta;
             foreach (var b in _model.Birimler)
             {
-                var m = meta?.Birim(b.Id);
+                var m = _yerelKayit==null ? meta?.Birim(b.Id) : null;
                 if (m != null && !string.IsNullOrEmpty(m.Ad)) b.Ad = m.Ad;
             }
 
@@ -284,7 +284,7 @@ namespace Korant.Savas.Arayuz
         {
             if (birim == null || birim.Sablon == null) return;
             var s = birim.Sablon;
-            var m = _meta?.Birim(birim.Id);
+            var m = _yerelKayit==null ? _meta?.Birim(birim.Id) : null;
             var b = new HudBirimi
             {
                 Id = birim.Id,
@@ -328,6 +328,7 @@ namespace Korant.Savas.Arayuz
         {
             if (birim == null) return;
             _gorunumler.Remove(birim.Id);
+            _iksirler.Remove(birim.Id);
             _basUstu?.Birak(birim.Id);
             KartlariYaz(_model.Kaldir(birim.Id));
         }
@@ -382,8 +383,10 @@ namespace Korant.Savas.Arayuz
         public void BeceriSecimiIste(BeceriSecimIstegi istek, Action<OyuncuSecimi> geriCagri)
         {
             if (istek == null || geriCagri == null) return;
+            _iksirler[istek.BirimId]=(istek.CanAdet,istek.ManaAdet);
             if (_otomatik)
             {
+                YuvalariYaz();
                 geriCagri(null); // motor seçer (OtoIlerle)
                 return;
             }
@@ -578,7 +581,7 @@ namespace Korant.Savas.Arayuz
             for (int i = 0; i < istek.Beceriler.Count; i++)
             {
                 var y = _meta?.Yetenek(istek.BirimId, istek.Beceriler[i].Id);
-                if (y != null && y.Tur == "basic")
+                if (istek.Beceriler[i].Temel || (_yerelKayit==null && y != null && y.Tur == "basic"))
                 {
                     temel = i;
                     break;
@@ -595,7 +598,7 @@ namespace Korant.Savas.Arayuz
                 _yuvaVerisi[yuva] = new BeceriYuvaVerisi
                 {
                     Id = s.Id,
-                    Ad = _meta != null ? _meta.BeceriAdi(istek.BirimId, s.Id, s.Ad) : s.Ad,
+                    Ad = _yerelKayit==null && _meta != null ? _meta.BeceriAdi(istek.BirimId, s.Id, s.Ad) : s.Ad,
                     MpBedeli = (int)Math.Round(s.MpBedeli),
                     Bekleme = s.Bekleme,
                     Kullanilabilir = s.Kullanilabilir,
@@ -621,10 +624,11 @@ namespace Korant.Savas.Arayuz
             double mp = o != null ? o.Mp : 0;
             var yuvalar = _beceriCubugu.Yuvalar;
             for (int i = 0; i < yuvalar.Length && i < _yuvaVerisi.Length; i++) yuvalar[i].Ayarla(_yuvaVerisi[i], mp, i == _seciliYuva);
-            var m = _meta?.Birim(birimId);
             foreach (var ik in _beceriCubugu.Iksirler)
             {
-                int kalan = m == null ? -1 : ik.Mana ? m.IksirMana - _iksirManaKullanilan : m.IksirCan - _iksirCanKullanilan;
+                int kalan=-1;
+                if(_iksirler.TryGetValue(birimId,out var stok)) kalan=ik.Mana?stok.mana:stok.can;
+                else if(_yerelKayit==null && _meta?.Birim(birimId) is { } m) kalan=ik.Mana?m.IksirMana:m.IksirCan;
                 bool izin = _istek == null || (ik.Mana ? _istek.IksirMana : _istek.IksirCan);
                 ik.Ayarla(kalan, izin);
             }
@@ -635,7 +639,7 @@ namespace Korant.Savas.Arayuz
         /// <summary>Seçim isteği gelmeden (rakip sırası, demo kipi) çubuk oyuncunun meta becerileriyle dolar; tıklanmaz.</summary>
         void YuvalariMetadanKur()
         {
-            if (_istek != null || _beceriCubugu == null) return;
+            if (_yerelKayit!=null || _istek != null || _beceriCubugu == null) return;
             var m = _meta?.Birim(_model.OyuncuId);
             if (m == null) return;
             for (int i = 0; i < _yuvaVerisi.Length; i++)
@@ -796,8 +800,7 @@ namespace Korant.Savas.Arayuz
         void IksirTiklandi(bool mana)
         {
             if (_istek == null) return;
-            if (mana) _iksirManaKullanilan++;
-            else _iksirCanKullanilan++;
+            if (!(mana ? _istek.IksirMana : _istek.IksirCan)) return;
             Gonder(OyuncuSecimi.Iksir(mana ? "mp" : "hp"));
         }
 
@@ -826,6 +829,7 @@ namespace Korant.Savas.Arayuz
         public void YerelKontrol(YerelSavas kayit)
         {
             _yerelKayit=kayit;
+            _iksirler.Clear();
             _otomatik=false;
             _hiz=kayit.Hiz(PlayerPrefs.GetInt("dd_speed",1));
             if(_yonetmen!=null) _yonetmen.HizAyarla(_hiz);
@@ -850,13 +854,16 @@ namespace Korant.Savas.Arayuz
 
         void OtoIksirDegistir()
         {
-            // web: PREF dd_autopot → battle.noAutoPot; motor arayüzünde karşılığı yok (yalnız tercih saklanır; raporlandı)
             _otoIksir = !_otoIksir;
             PlayerPrefs.SetInt("dd_autopot", _otoIksir ? 1 : 0);
             KontrolYaz();
         }
 
-        void KontrolYaz() => _kontrol?.Ayarla(_otomatik, _otoIksir, _hiz, _yerelKayit?.HizSerbest ?? true);
+        void KontrolYaz()
+        {
+            if(_yonetmen!=null) _yonetmen.OtoIksir=_otoIksir;
+            _kontrol?.Ayarla(_otomatik, _otoIksir, _hiz, _yerelKayit?.HizSerbest ?? true);
+        }
 
         /// <summary>Kabul çekimi / dış kontrol: otomatik, oto iksir ve hız göstergesi.</summary>
         public void KontrolDurumu(bool otomatik, bool otoIksir, int hiz)

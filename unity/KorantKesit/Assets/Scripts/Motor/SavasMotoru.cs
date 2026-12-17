@@ -49,6 +49,7 @@ namespace Korant.Motor
         public int Yuva;
         public double Can, CanMax, Mp, MpMax;
         public bool Canli;
+        public int CanIksiri, ManaIksiri;
         public List<string> Durumlar; // st[].s
     }
 
@@ -58,6 +59,7 @@ namespace Korant.Motor
         public string Ad;          // motor adı (skillName; temel saldırıda silaha göre). Türkçe görünen ad kurulum_meta.json'da.
         public double MpBedeli;
         public int Bekleme;        // kalan bekleme (tur)
+        public bool Temel;
         public bool Kullanilabilir;// battle.usable(u) içinde mi
         public string HedefTuru;   // enemy | ally | dead | enemies | allies | self | random
     }
@@ -83,14 +85,14 @@ const K = Object.freeze({
     try { return sonuc(b.advance([id, hedef], nz)); }
     catch (e) { if (e instanceof BattleError) return { hata: e.code }; throw e; }
   },
-  oto() { const c = b.autoChoice(); return c ? [c[0], c[1] ?? 0] : null; },
+  oto(iksir) { b.noAutoPot = !iksir; const c = b.autoChoice(); return c ? [c[0], c[1] ?? 0] : null; },
   birimler() {
     return b.units.map(u => ({ id: u.id, side: u.side, name: u.name ?? '', sinif: u.cls ?? u.mob ?? '', canavar: !u.cls, wave: u.wave, slot: u.slot,
-      hp: u.hp, maxHp: u.maxHp, mp: u.mp ?? 0, maxMp: u.maxMp ?? 0, alive: !!u.alive, st: u.st.map(x => x.s) }));
+      potHp:u.potHp??0, potMp:u.potMp??0, hp: u.hp, maxHp: u.maxHp, mp: u.mp ?? 0, maxMp: u.maxMp ?? 0, alive: !!u.alive, st: u.st.map(x => x.s) }));
   },
   beceriler(id) {
     const u = birim(id), ok = new Set(b.over || !u.alive ? [] : b.usable(u));
-    return u.skills.map(s => { const S = SKILLS[s.id]; return { id: s.id, ad: skillName(s.id, u.wt), mp: b.costOf(u, s.id), cd: s.cd, ok: ok.has(s.id), hedef: S.target ?? '' }; });
+    return u.skills.map(s => { const S = SKILLS[s.id]; return { id: s.id, temel:S.type==='basic', ad: skillName(s.id, u.wt), mp: b.costOf(u, s.id), cd: s.cd, ok: ok.has(s.id), hedef: S.target ?? '' }; });
   },
   hedefler(id, sk) { const u = birim(id); if (!SKILLS[sk]) return []; const t = b.targetsFor(u, sk); return t.length === 1 && t[0] === 0 ? [] : t; },
   iksir(id, k) { const u = b.get(id); return !!u && b.canDrink(u, POT_IDS[k] ?? k); },
@@ -154,9 +156,11 @@ globalThis.KorantKopru = K;
 
         /// <summary>battle.autoChoice(). DİKKAT: motorun oto zarını (autoRand) ve calm sayacını ilerletir; yalnız gerçekten oynanacak
         /// hamle için çağırın (ipucu için tekrar tekrar çağırmak sonraki oto kararlarını değiştirir).</summary>
-        public Secim OtoSecim()
+        public Secim OtoSecim() => OtoSecim(true);
+
+        public Secim OtoSecim(bool otoIksir)
         {
-            var c = Cagir("oto");
+            var c = Cagir("oto",otoIksir?JsBoolean.True:JsBoolean.False);
             if (c.IsNull() || c.IsUndefined()) return null;
             var a = c.AsArray();
             return new Secim { BeceriId = a.Get(0).ToString(), HedefId = (int)TypeConverter.ToNumber(a.Get(1)) };
@@ -186,6 +190,7 @@ globalThis.KorantKopru = K;
                 {
                     Id = JsDonusturucu.Tam(o, "id"), Taraf = JsDonusturucu.Metin(o, "side"), Ad = JsDonusturucu.Metin(o, "name"),
                     Sinif = JsDonusturucu.Metin(o, "sinif"), Canavar = JsDonusturucu.Mantik(o, "canavar"), Dalga = JsDonusturucu.Tam(o, "wave"),
+                    CanIksiri=JsDonusturucu.Tam(o,"potHp"), ManaIksiri=JsDonusturucu.Tam(o,"potMp"),
                     Yuva = JsDonusturucu.Tam(o, "slot"), Can = JsDonusturucu.Sayi(o, "hp"), CanMax = JsDonusturucu.Sayi(o, "maxHp"),
                     Mp = JsDonusturucu.Sayi(o, "mp"), MpMax = JsDonusturucu.Sayi(o, "maxMp"), Canli = JsDonusturucu.Mantik(o, "alive"), Durumlar = ds,
                 });
@@ -204,6 +209,7 @@ globalThis.KorantKopru = K;
                 l.Add(new BeceriSecenegi
                 {
                     Id = JsDonusturucu.Metin(o, "id"), Ad = JsDonusturucu.Metin(o, "ad"), MpBedeli = JsDonusturucu.Sayi(o, "mp"),
+                    Temel=JsDonusturucu.Mantik(o,"temel"),
                     Bekleme = JsDonusturucu.Tam(o, "cd"), Kullanilabilir = JsDonusturucu.Mantik(o, "ok"), HedefTuru = JsDonusturucu.Metin(o, "hedef"),
                 });
             }

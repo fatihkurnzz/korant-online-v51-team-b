@@ -67,6 +67,7 @@ namespace Korant.Savas
         string _kurulum;
 
         public SavasAsamasi Asama { get; private set; }
+        public bool OtoIksir {get; set;} = true;
         public float Hiz => _hiz;
         public bool DemoKipi { get => demoKipi; set => demoKipi = value; }
         public GorselDurum Durum => _durum;
@@ -348,7 +349,7 @@ namespace Korant.Savas
                 _iscisi.Ilerle(new OyuncuSecimi(h.Beceri, h.Hedef));
                 return;
             }
-            if (demoKipi && Kayit==null) { Asama = SavasAsamasi.MotorBekleniyor; _istek = null; _iscisi.OtoIlerle(); return; }
+            if (demoKipi && Kayit==null) { Asama = SavasAsamasi.MotorBekleniyor; _istek = null; _iscisi.OtoIlerle(OtoIksir); return; }
             SecimIste(p.Secim);
         }
 
@@ -371,7 +372,7 @@ namespace Korant.Savas
         {
             if (Asama != SavasAsamasi.SecimBekleniyor) return;
             Asama = SavasAsamasi.MotorBekleniyor;
-            if (s == null) _iscisi.OtoIlerle();
+            if (s == null) _iscisi.OtoIlerle(OtoIksir);
             else _iscisi.Ilerle(s);
         }
 

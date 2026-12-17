@@ -113,3 +113,7 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 ### Savaş kaydını açma
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --oda` geçici kayıt kopyasında rünlü Mühürlü Oda ile normal savaş ayrımını ve hız kısıtını sınar. Önceki örnek yalnız tahtanın kendi hamlelerini denetliyordu. Rün işaretinin C# kayıt nesnesine aktarılması da zorunlu. Webdeki FAST_OFF listesi ve ortak savaş kuralı korundu. Kısıtlı karşılaşmada kayıtlı hız tercihini değiştirmeden 1× kullan. Yerel oyuncuda demoyu kapat. Atlamada motorun seçimini oyuncu yerine değiştirme. Gerçek Mühürlü Oda hakkıyla giriş, hareket temposu, demo sonrası manuel kontrol, ödül eşliği ve cihazda kesinti testi açık.
+
+### Oto İksir ve kalan kullanım
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --iksir` tek oyunculu düşük can örneğinde Oto İksir açık ve kapalı seçimini, elle içme, bekleme ve kalan stoğu sınar. Tercih, otomatik hamle seçilmeden önce savaş motoruna geçer. Elle içme iznini motor verir. Sayılar her oyuncu sırasında bekleyen birimden gelir. Yerel savaşta örnek kurulumun oyuncu ve beceri adları kullanılmaz. Gerçek cihazda iksir yuvaları, kapanıp açılma, mana eşiği, kilitli yetenekler ve gerçek grup hâlâ sınanacak.

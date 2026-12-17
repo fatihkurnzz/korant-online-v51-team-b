@@ -60,11 +60,11 @@ namespace Korant.Savas
         }
 
         /// <summary>Motorun kendi oto seçimi (battle.autoChoice) ile ilerler — demo / oto kip.</summary>
-        public void OtoIlerle()
+        public void OtoIlerle(bool otoIksir=true)
         {
             Calistir(() =>
             {
-                var c = _motor.OtoSecim();
+                var c = _motor.OtoSecim(otoIksir);
                 if (c == null) throw new InvalidOperationException("OtoSecim: bekleyen birim yok");
                 var secim = new OyuncuSecimi(c.BeceriId, c.HedefId);
                 return Paketle(Oyna(secim), secim);
@@ -153,7 +153,10 @@ namespace Korant.Savas
                 var bec = _motor.Beceriler(id);
                 var hedefler = new List<IReadOnlyList<int>>(bec.Count);
                 for (int i = 0; i < bec.Count; i++) hedefler.Add(bec[i].Kullanilabilir ? _motor.Hedefler(id, bec[i].Id) : (IReadOnlyList<int>)Array.Empty<int>());
-                secim = new BeceriSecimIstegi(id, bec, hedefler, _motor.IksirIcilebilir(id, "hp"), _motor.IksirIcilebilir(id, "mp"));
+                BirimDurumu aktif=null;
+                foreach(var birim in ham) if(birim.Id==id) { aktif=birim; break; }
+                if(aktif==null) throw new InvalidOperationException("Bekleyen birim bulunamadı");
+                secim = new BeceriSecimIstegi(id, bec, hedefler, _motor.IksirIcilebilir(id, "hp"), _motor.IksirIcilebilir(id, "mp"),aktif.CanIksiri,aktif.ManaIksiri);
             }
 
             return new AdimPaketi
