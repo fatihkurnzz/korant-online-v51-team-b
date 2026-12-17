@@ -6,14 +6,15 @@ namespace Korant.Motor
         // Görünüm yalnız kayıt kopyasından üretilir. Komutlar yine world.dispatch üzerinden yürür.
         const string MenuKaynagi = @"
 import { mainHero, mainId, clsOf } from './roster.js';
-import { SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf,SAFE_PLUS,UP_CHANCE } from './items.js';
+import { SLOT_KEYS,SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf,SAFE_PLUS,UP_CHANCE } from './items.js';
 import { itemStats,fmtStat,STAT_LABEL,rqOf,meetsRq,gradeOf,GRADES,equipPlusCap,equipSlots } from './items.js';
 import { CLASSES,PRIEST_NAME } from './content.js';
 import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { used } from './util.js';
 import { MOBS,zoneMobs } from './zones.js';
 import { STATS,xpNeed,ENERGY,SHOP,TREES,TREE_MAX,RESET_COST } from './content.js';
-import { partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
+import { itemLevel,partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
+import { rankIdx,rankName,sanTotal,nextRank } from './rutbe.js';
 import { SKILLS } from './skills.js';
 import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
@@ -156,6 +157,30 @@ function panel(p,key,now,data) {
       link('Nitelikler','nitelik');link('Yetenekler','skills');link('Eşya Çantası','canta');
       row('Karakter seçimi','Dön',null,'karakterSec');
       break;
+    case 'kariyer': {
+      const st=p.stats, siradaki=nextRank(p);
+      const oran=(n,toplam)=>toplam?'%'+Math.round(n*100/toplam):'—';
+      const kademe=ACH.reduce((a,x)=>a+achHeld(p,x.id),0),toplam=ACH.reduce((a,x)=>a+x.tiers.length,0);
+      baslik=p.name+' · Kariyer';
+      row(rankName(rankIdx(p)),sanTotal(p)+' Şan');
+      row(siradaki?'Sonraki rütbe · '+rankName(siradaki.i):'En yüksek rütbe',siradaki?siradaki.need+' Şan kaldı':'Han');
+      row('Savaş gücü · '+partyPower(p),'Eşya Sv. '+itemLevel(p),null,'ekipman');
+      row('Zafer · '+st.wins+' / '+st.battles,oran(st.wins,st.battles));
+      row('Meydan puanı',String(p.arena?.rating??0));
+      row('Örs · '+st.upOk+' / '+(st.upOk+st.upFail),oran(st.upOk,st.upOk+st.upFail));
+      row('Başarım kademeleri',kademe+' / '+toplam,null,'unvan');
+      row('Çanta',p.items.length+' / '+BAG_LIMIT,null,'canta');
+      break;
+    }
+    case 'ekipman': {
+      baslik='Ekipman · Sv. '+itemLevel(p);
+      for(const slot of SLOT_KEYS){
+        const id=h.eq[slot],it=id==null?null:p.items.find(x=>x.id===id);
+        row(yuvaAdi(slot),it?esya(it):'Boş',null,it?'profilEsya':'');
+        if(it) Object.assign(rows[rows.length-1],{ikon:it.b.replace(/:/g,'_'),esyaId:id});
+      }
+      break;
+    }
     case 'ansiklopedi':
       baslik='Ansiklopedi · Yaratıklar';
       for(const z of ZONES) link(z.name,'yaratiklar:'+z.id);

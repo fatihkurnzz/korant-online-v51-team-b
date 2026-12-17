@@ -88,6 +88,8 @@ Editörde ikinci kurulumda da dört sprite bağlandığını kontrol et. İki ha
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --profil` iki halkta seçimleri, süre sınırlarını ve kalıcı hakları sınar. Görünen çerçevede oyuncunun seçimi, dünya payesi, sezon unvanı ve üyelik sırasıyla değerlendirilir. Unity ve Android’de sayfa değiştir, seçili yaratıkla aynı rakibin sefer önizlemesini açıp kapat ve karakter değiştir. Dokunun korunmasını, yüz kesimini, çerçeve taşlarını, yazıları ve sesleri kontrol et. Cihazda doku belleğini ayrıca ölç.
 
+Profil ve kariyer sekiz kart gösterir. Ekipman sayfaları webdeki 13 yuvayı aynı sırayla 8 ve 5 olarak ayırır. `--canta` iki halkta her kartın örnek kimliğini, simgesini ve ayrıntısını çantayla karşılaştırır. `--profil` eski kayıtta Şan hesabını, en üst rütbeyi, zafer ve örs oranlarını sınar. Unity’de ikinci yüzüğü aç, nitelik sayfasını değiştir ve Geri ile ekipmanın ikinci sayfasına dön. Fiziksel geri tuşunu da dene.
+
 ## T37 iki başkent
 
 `karakter_sahnesi.mjs` Elentha ve Kragmir için karakter kartı, şehir başlığı, kaynak grubu, sohbet çerçevesi, alt kısayollar ve savaş düğmesini KIT paketinden çıkarır. Savaş düğmesinin üzerine gelme ve basma görselleri de aynı pakettedir. Kaynak ve alt kısayol simgeleri `diyar-simgeleri.webp` içindeki 104 × 82 hücrelerden okunur. İki halkın 24 hücresi kullanılır. Şehir başlığına dokununca açılan tek sayfalık menüde zarf Posta, kupa Başarımlar ve unvanlar, dişli Ses ayarları düğmesini gösterir. Aynı sayfadan Yetenekler, Topluluk ve Karakter seçimine geçilir. Düğmeler hedef koduna göre eşleştirilir. Eksik, yeni veya yinelenen bir hedef geldiğinde standart sayfalı liste açılır.

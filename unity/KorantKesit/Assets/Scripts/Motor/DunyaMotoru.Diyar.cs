@@ -187,6 +187,8 @@ function diyar(p,key,now,row,link,al,data) {
       link('Portre · '+portreBilgisi(p,now).portreAdi,'portre');
       link('Unvan · '+(etkin && achTitle(id)||'Yok'),'unvan');
       link('Çerçeve · '+(ad||'Otomatik'),'cerceve');
+      link('Ekipman · Sv. '+itemLevel(p),'ekipman');
+      link('Kariyer · '+rankName(rankIdx(p)),'kariyer');
       link('Yetenekler ve savaş düzeni','skills');
       link('Uzmanlık yolları','uzman');
       link('Nitelikler','nitelik');

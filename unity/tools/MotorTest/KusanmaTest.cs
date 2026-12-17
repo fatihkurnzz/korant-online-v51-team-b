@@ -110,6 +110,20 @@ static class KusanmaTest
         var kayit=JsonNode.Parse(tekrar.OyuncuJson(1));
         Bekle(Eq().AsObject().Count==13 && JsonNode.DeepEquals(Eq(),kayit["heroes"]["h0"]["eq"]) &&
             JsonNode.DeepEquals(esyalar,kayit["items"]),"13 yuva ve çanta dönüşü");
+        var sabit=tekrar.DepoJson();
+        var kartlar=JsonNode.Parse(tekrar.Menu(kayit.ToJsonString(),"ekipman",env.Simdi))["rows"].AsArray();
+        Bekle(kartlar.Count==13 && ProfilPortresi.Adet("ekipman")==8,"Ekipman sayfaları");
+        foreach(var x in kartlar)
+        {
+            int id=(int)x["esyaId"];
+            var s=Satir(id);
+            Bekle((string)x["hedef"]=="profilEsya" && (string)x["komut"]=="" && (string)x["ikon"]==(string)s["ikon"] &&
+                ((string)s["ad"]).EndsWith((string)x["ad"],StringComparison.Ordinal),"Profil bağlantısı "+id);
+            var detay=JsonNode.Parse(tekrar.Menu(kayit.ToJsonString(),"esyaAyrinti",env.Simdi,JsonSerializer.Serialize(new {id})));
+            Bekle((int)detay["id"]==id && (string)detay["ad"]==(string)x["etiket"],"Ayrıntı "+id);
+        }
+        Bekle(tekrar.DepoJson()==sabit && kartlar.Select(x=>(int)x["esyaId"]).Distinct().Count()==13,"Salt okunur ekipman");
+        Console.WriteLine($"T21 · {halk} 13 ekipman yuvası, iki sayfa, örnek ayrımı ve ayrıntı GEÇTİ");
         Console.WriteLine($"T19/T52 · {halk} · 13 yuva, 21 kuşanma, çift el, kalkan, yüzük, küpe, vazgeçme ve tekrar yükleme GEÇTİ");
     }
 }

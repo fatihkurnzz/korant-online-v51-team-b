@@ -41,14 +41,15 @@ static class ProfilTest
         Bekle(ProfilPortresi.Sec(null,null,"szb",20,3,30,19)=="szb" &&
             ProfilPortresi.Sec(null,null,"szb",20,3,30,20)=="pr3" &&
             ProfilPortresi.Sec(null,null,"szb",20,3,30,30)==null,"Sezon ve üyelik sınırları");
-        for(int i=0;i<ProfilPortresi.Adet;i++)
+        foreach(int adet in new[]{ProfilPortresi.Adet("portre"),ProfilPortresi.Adet("ekipman")})
+        for(int i=0;i<adet;i++)
         {
-            var a=ProfilPortresi.Kutu(i);
+            var a=ProfilPortresi.Kutu(i,adet);
             Bekle(a.w*500>=44 && a.h*300>=44 && a.x>=.035f && a.y>=.223f &&
                 a.x+a.w<=.965f && a.y+a.h<=.83f,"Profil düğmesi");
             for(int j=0;j<i;j++)
             {
-                var b=ProfilPortresi.Kutu(j);
+                var b=ProfilPortresi.Kutu(j,adet);
                 Bekle(a.x+a.w<=b.x || b.x+b.w<=a.x || a.y+a.h<=b.y || b.y+b.h<=a.y,"Kart çakışması");
             }
         }
@@ -92,7 +93,7 @@ static class ProfilTest
         Ret("{\"type\":\"rank.frame\",\"id\":\"ty\"}","bad-frame");
         Ret("{\"type\":\"title.set\",\"id\":\"upok\"}","title-locked");
 
-        Bekle(Liste("profil").Count==6 && Liste("profil").Any(x=>(string)x["hedef"]=="portre"),"Profil kartları");
+        Bekle(Liste("profil").Count==8 && Liste("profil").Any(x=>(string)x["hedef"]=="portre"),"Profil kartları");
         Bekle(Liste("portre").Count==1 && (string)Liste("portre")[0]["yuz"]=="h:mage","Kendi sınıfı");
         Bekle(Liste("cerceve").Count(x=>(string)x["etiket"]=="Arşiv")==6 &&
             (string)Bul("cerceve","Taş Yemini")["etiket"]=="Kilitli","Arşiv hak vermez");
@@ -100,6 +101,25 @@ static class ProfilTest
         var paye=m.Gonder(1,"{\"type\":\"chat.peek\"}",saat);
         Bekle(paye.Tamam && JsonNode.Parse(paye.SonucJson).AsObject().ContainsKey("title"),"Yerel paye");
         var once=m.DepoJson();
+        Bekle(Liste("ekipman").Count==13 && Liste("ekipman").Where(x=>(string)x["etiket"]=="Boş").All(x=>(string)x["hedef"]==""),"Boş yuvalar");
+        var ornek=JsonNode.Parse(once);
+        var gecmis=ornek["players"][0]["state"];
+        gecmis["san"]=20;
+        gecmis["sanTop"]=46000;
+        gecmis["stats"]["battles"]=10;
+        gecmis["stats"]["wins"]=7;
+        gecmis["stats"]["upOk"]=2;
+        gecmis["stats"]["upFail"]=1;
+        m.DepoYukle(ornek.ToJsonString());
+        var kariyer=Liste("kariyer");
+        Bekle(kariyer.Count==8 && (string)kariyer[0]["ad"]=="Beylerbeyi" &&
+            (string)kariyer[0]["etiket"]=="46000 Şan" && (string)kariyer[1]["etiket"]=="34000 Şan kaldı" &&
+            (string)kariyer[3]["etiket"]=="%70" && (string)kariyer[5]["etiket"]=="%67","Ömür boyu Şan ve oranlar");
+        gecmis["sanTop"]=null;
+        gecmis["san"]=80000;
+        m.DepoYukle(ornek.ToJsonString());
+        Bekle((string)Liste("kariyer")[0]["ad"]=="Han" && (string)Liste("kariyer")[1]["ad"]=="En yüksek rütbe","Eski kayıt ve üst rütbe");
+        m.DepoYukle(once);
         var tam=JsonNode.Parse(once);
         var durum=tam["players"][0]["state"];
         foreach(var id in idler) durum["codex"][id]=new JsonObject {["k"]=0,["d"]=new JsonObject()};

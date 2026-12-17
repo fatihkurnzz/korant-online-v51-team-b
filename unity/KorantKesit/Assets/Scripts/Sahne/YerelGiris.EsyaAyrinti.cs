@@ -66,11 +66,15 @@ namespace Korant.Sahne
         async Task AyrintiAc()
         {
             if(!cantaAlan.activeSelf || seciliYuva<0 || seciliEsya<=0) return;
+            await AyrintiGoster(seciliEsya,esyaResim[seciliYuva].texture as Texture2D,true);
+        }
+
+        async Task AyrintiGoster(int id,Texture2D doku,bool cantadan)
+        {
             long istek=ekran;
-            int id=seciliEsya;
             var ek=JsonUtility.ToJson(new EsyaIstegi {id=id});
             var json=await dunya.Menu(istek,kayitDurumu,"esyaAyrinti",Simdi,ek);
-            if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || id!=seciliEsya) return;
+            if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || (cantadan?id!=seciliEsya:bolum!="ekipman")) return;
             var bilgi=JsonUtility.FromJson<EsyaAyrintisi>(json);
             if(bilgi==null || bilgi.id!=id || bilgi.satirlar==null)
             {
@@ -82,8 +86,9 @@ namespace Korant.Sahne
             GizleSatir();
             cantaAlan.SetActive(false);
             ayrintiAlan.SetActive(true);
-            // Yuva dokusunu ödünç al. Bellekten çıkarma işlemi çantaya ait.
-            DokuAta(ayrintiResim,esyaResim[seciliYuva].texture as Texture2D);
+            // Çanta veya profil açık sayfanın dokusunu ayrıntı kapanana kadar tutar.
+            portreAlani.SetActive(false);
+            DokuAta(ayrintiResim,doku);
             konu.text=bilgi.ad+" · #"+id;
             ayrintiDerece.text=bilgi.derece;
             ayrintiSinif.text=bilgi.siniflar;

@@ -132,8 +132,8 @@ namespace Korant.Sahne
                 KentSesi();
             }
             KarsilasmaKapat();
-            PortreBosalt();
             AyrintiKapat();
+            PortreBosalt();
             CantaBosalt();
             EsyaOnayKapat();
             seciliEsya=0;
@@ -275,7 +275,7 @@ namespace Korant.Sahne
             if(!esyalar) CantaBosalt();
             bool kent=bolum=="sehirMenu" && SehirMenusuDoldur();
             bool profil=ProfilPortresi.Kartlar(bolum);
-            int adet=profil?ProfilPortresi.Adet:satirTus.Length;
+            int adet=profil?ProfilPortresi.Adet(bolum):satirTus.Length;
             int son=kent?0:esyalar?Canta.SonSayfa(icerik.rows.Length):Math.Max(0,(icerik.rows.Length-1)/adet);
             sayfa=Mathf.Clamp(sayfa,0,son);
             konu.text=bas+(son>0?"   "+(sayfa+1)+" / "+(son+1):"");
@@ -346,10 +346,15 @@ namespace Korant.Sahne
         }
         async Task SatirSec(int i)
         {
-            int adet=cantaAlan.activeSelf?YuvaSayisi:portreAlani.activeSelf?ProfilPortresi.Adet:satirTus.Length;
+            int adet=cantaAlan.activeSelf?YuvaSayisi:portreAlani.activeSelf?ProfilPortresi.Adet(bolum):satirTus.Length;
             var s=icerik.rows[sayfa*adet+i];
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s); return; }
             if(s.hedef?.StartsWith("oku:")==true) { MesajOku(s); return; }
+            if(s.hedef=="profilEsya" && bolum=="ekipman")
+            {
+                await AyrintiGoster(s.esyaId,portreResim[i].texture as Texture2D,false);
+                return;
+            }
             if(s.hedef=="sesAyarlari") { SesAc(); return; }
             if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
             if(s.hedef=="kapat") { KapatDefter(); return; }

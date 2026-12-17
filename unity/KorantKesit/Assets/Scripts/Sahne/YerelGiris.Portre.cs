@@ -13,10 +13,10 @@ namespace Korant.Sahne
         string kentPayesi;
         PortreCercevesi kentCercevesi;
         GameObject portreAlani;
-        readonly GameObject[] portreTus=new GameObject[ProfilPortresi.Adet];
-        readonly Text[] portreEtiket=new Text[ProfilPortresi.Adet];
-        readonly RawImage[] portreResim=new RawImage[ProfilPortresi.Adet];
-        readonly PortreCercevesi[] portreKenar=new PortreCercevesi[ProfilPortresi.Adet];
+        readonly GameObject[] portreTus=new GameObject[ProfilPortresi.EnCok];
+        readonly Text[] portreEtiket=new Text[ProfilPortresi.EnCok];
+        readonly RawImage[] portreResim=new RawImage[ProfilPortresi.EnCok];
+        readonly PortreCercevesi[] portreKenar=new PortreCercevesi[ProfilPortresi.EnCok];
         readonly HashSet<Texture2D> portreDokulari=new HashSet<Texture2D>();
         Texture2D kentYaratigi;
         string kentPortreKodu;
@@ -43,7 +43,7 @@ namespace Korant.Sahne
             for(int i=0;i<portreTus.Length;i++)
             {
                 int n=i;
-                var a=ProfilPortresi.Kutu(i);
+                var a=ProfilPortresi.Kutu(i,ProfilPortresi.EnCok);
                 var tus=portreTus[i]=Tus(portreAlani.transform,"Profil "+i,a.x,a.y,a.w,a.h,
                     ()=>Calistir(()=>SatirSec(n)));
                 var etiket=portreEtiket[i]=tus.GetComponentInChildren<Text>();
@@ -107,7 +107,7 @@ namespace Korant.Sahne
             var kaplama=KentKaplamasi(an);
             kentCercevesi.Goster(kaplama);
             if(portreAlani.activeSelf && bolum=="profil") ProfilNotu(kaplama);
-            if(portreAlani.activeSelf && bolum!="cerceve")
+            if(portreAlani.activeSelf && (bolum=="profil" || bolum=="portre"))
                 foreach(var kenar in portreKenar) kenar.Goster(kaplama);
         }
 
@@ -140,15 +140,25 @@ namespace Korant.Sahne
         void PortreDoldur()
         {
             string etkin=KentKaplamasi(Simdi);
+            int adet=ProfilPortresi.Adet(bolum);
             for(int i=0;i<portreTus.Length;i++)
             {
-                int sira=sayfa*ProfilPortresi.Adet+i;
+                int sira=sayfa*adet+i;
                 var tus=portreTus[i];
-                tus.SetActive(sira<icerik.rows.Length);
+                tus.SetActive(i<adet && sira<icerik.rows.Length);
                 if(!tus.activeSelf) continue;
+                var a=ProfilPortresi.Kutu(i,adet);
+                var rt=(RectTransform)tus.transform;
+                rt.anchorMin=new Vector2(a.x,a.y);
+                rt.anchorMax=new Vector2(a.x+a.w,a.y+a.h);
                 var s=icerik.rows[sira];
                 var yazi=portreEtiket[i];
-                bool resimli=bolum!="profil" || s.hedef=="portre" || s.hedef=="cerceve";
+                bool resimli=bolum switch {
+                    "profil"=>s.hedef=="portre" || s.hedef=="cerceve",
+                    "kariyer"=>false,
+                    "ekipman"=>s.esyaId>0,
+                    _=>true
+                };
                 var resim=portreResim[i];
                 resim.transform.parent.parent.gameObject.SetActive(resimli);
                 yazi.rectTransform.anchorMin=new Vector2(resimli?.31f:.06f,.08f);
@@ -158,6 +168,15 @@ namespace Korant.Sahne
                 dugme.interactable=!string.IsNullOrEmpty(s.hedef)||!string.IsNullOrEmpty(s.komut);
                 yazi.color=dugme.interactable || s.etiket=="Seçili"?Altin:new Color(.79f,.77f,.72f);
                 if(!resimli) continue;
+                if(bolum=="ekipman")
+                {
+                    var ikon=Resources.Load<Texture2D>("KorantEsya/"+s.ikon);
+                    if(ikon) portreDokulari.Add(ikon);
+                    resim.texture=ikon;
+                    resim.uvRect=new Rect(0,0,1,1);
+                    portreKenar[i].Goster(null);
+                    continue;
+                }
                 var doku=bolum=="portre"?PortreYukle(s.yuz):kentYaratigi;
                 resim.texture=doku?doku:onizleme;
                 resim.uvRect=doku?new Rect(0,0,1,1):kahramanKesimi;
@@ -165,6 +184,8 @@ namespace Korant.Sahne
             }
             portreAlani.SetActive(true);
             if(bolum=="profil") ProfilNotu(etkin);
+            if(bolum=="ekipman") dip.text="Ayrıntılar için kuşandığın eşyaya dokun.";
+            if(bolum=="kariyer") dip.text="Rütben, bugüne kadar kazandığın Şan ile belirlenir.";
             if(bolum=="portre") dip.text="Ansiklopedide keşfettiğin yaratıkları seçebilirsin.";
             if(bolum=="cerceve") dip.text="Arşivdeki çerçeveler artık dağıtılmıyor.";
         }
