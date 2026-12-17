@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Korant.Motor;
@@ -12,13 +13,31 @@ static class UzmanlikTest
         if(!sonuc) throw new Exception("T21 · "+konu);
     }
 
-    public static void Sina(Dictionary<string,string> mod)
+    public static void Sina(string kok,Dictionary<string,string> mod)
     {
+        // Web istemcisinin Türkçe kataloğunu ve yol başına açık becerileri bağımsız oku.
+        var baslat=new ProcessStartInfo("node") {
+            WorkingDirectory=kok, RedirectStandardOutput=true, UseShellExecute=false,
+            ArgumentList={"--input-type=module","-e",
+                "import {SKILLS} from './oyun-son/shared/skills.js';"+
+                "import {PATHS,COMMON_TREE} from './oyun-son/shared/paths.js';"+
+                "import {unlockedSkills} from './oyun-son/shared/hero.js';"+
+                "import './oyun-son/js/adlar-tr.js';"+
+                "const yollar={}; for(const [path,{cls,tree}] of Object.entries(PATHS)) {"+
+                "const h0={cls,path,tree:{[tree]:60,[COMMON_TREE[cls]]:60}};"+
+                "yollar[path]=unlockedSkills({lvl:70,heroes:{h0}},'h0').map(id=>SKILLS[id]);}"+
+                "console.log(JSON.stringify(yollar));"}
+        };
+        using var kaynak=Process.Start(baslat);
+        string veri=kaynak.StandardOutput.ReadToEnd();
+        kaynak.WaitForExit();
+        Bekle(kaynak.ExitCode==0,"Web beceri adları");
+        var ornek=JsonNode.Parse(veri);
         foreach(var halk in new[]{"sancak","ocak"})
-        foreach(var sinif in new[]{"warrior","rogue","mage","priest"}) Dene(mod,halk,sinif);
+        foreach(var sinif in new[]{"warrior","rogue","mage","priest"}) Dene(mod,halk,sinif,ornek);
     }
 
-    static void Dene(Dictionary<string,string> mod,string halk,string sinif)
+    static void Dene(Dictionary<string,string> mod,string halk,string sinif,JsonNode ornek)
     {
         var m=DunyaMotoru.Olustur(mod);
         var saat=new DunyaOrtami {Simdi=1800000000000,Tohum=91,Botlar=false};
@@ -73,8 +92,21 @@ static class UzmanlikTest
             Yap(Komut(ek));
             Bekle((int)Hero()["tree"][agac]==60 && Komut(Ad("uzman","+5")[1])=="" &&
                 Komut(Ad("uzman","+1")[1])=="","Ağaç üst sınırı");
-            var pasif=Ad("skills","Etkin");
-            Bekle(pasif.Length==(id=="sur"?5:id=="alaz"?1:0) && pasif.All(x=>Komut(x)=="" && ((string)x["ad"]).EndsWith("Pasif")),"Otomatik pasifler");
+            // İki ağacın açık adlarını ayrı bir görünüm kopyasında kontrol et. Oyun akışı 42. seviyede sürer.
+            var tam=Durum();
+            tam["lvl"]=70;
+            tam["heroes"]["h0"]["tree"][kok]=60;
+            var gorunen=JsonNode.Parse(m.Menu(tam.ToJsonString(),"skills",saat.Simdi))["rows"].AsArray().Skip(3).ToArray();
+            var beklenen=ornek[id].AsArray();
+            Bekle(gorunen.Length==beklenen.Count,"Açık beceriler "+id);
+            for(int i=0;i<gorunen.Length;i++)
+            {
+                var s=gorunen[i];
+                string ad=(string)beklenen[i]["name"];
+                Bekle(((string)s["ad"]).Split(" · ")[0]==ad,"Türkçe ad "+ad);
+                if((string)beklenen[i]["type"]=="passive")
+                    Bekle((string)s["etiket"]=="Etkin" && Komut(s)=="" && (string)s["ad"]==ad+" · Pasif","Pasif "+ad);
+            }
             var dolu=Ad("skills","Dolu");
             var secili=Ad("skills","Çıkar");
             Bekle(dolu.Length>0 && dolu.All(x=>Komut(x)=="") && secili.Length==5,"Beş aktif");
@@ -112,6 +144,6 @@ static class UzmanlikTest
         Yap(Komut(Ad("uzman","+1")[0]));
         Yap(Komut(Ad("uzman","Sıfırla").Single()));
         Bekle(Akce()==70600 && Hero()["tree"].AsObject().Count==0,"Ücretli sıfırlama");
-        Console.WriteLine($"T21 · {halk} {sinif} iki yol, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ");
+        Console.WriteLine($"T21 · {halk} {sinif} iki yol, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ");
     }
 }

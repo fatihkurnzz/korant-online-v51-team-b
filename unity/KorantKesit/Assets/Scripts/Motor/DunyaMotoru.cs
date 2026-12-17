@@ -22,6 +22,7 @@ using Jint;
 using Jint.Native;
 using Jint.Native.Object;
 using Jint.Runtime;
+using Jint.Runtime.Interop;
 
 namespace Korant.Motor
 {
@@ -156,6 +157,9 @@ globalThis.KorantDunya = K;
         {
             var saat = new SabitSaat();
             var motor = MotorKurulumu.Olustur(moduller, new Dictionary<string, string> { [KopruAnahtari] = KopruKaynagi }, saat);
+            // Savaş ile aynı görünüm adını kullan. Ortak SKILLS ve kayıt kimlikleri değişmez.
+            motor.SetValue("korantBeceriAdi",new ClrFunction(motor,"korantBeceriAdi",(_,a)=>
+                new JsString(BeceriAdlari.Turkce(a[0].AsString(),a[1].AsString())),2));
             YerelAyarEsdegeri.Kur(motor); // modüller yüklenmeden ÖNCE: bots.js üst düzeyde toLocaleLowerCase('tr-TR') çağırır
             V8Siralama.Kur(motor);        // tutarsız karşılaştırıcılı sort (pvpops.js botInBand karıştırması) V8 ile aynı çağrı dizisi
             saat.Ms = 0; // modül üst düzeyi saat okumaz; okursa da belirlenimci olsun

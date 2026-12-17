@@ -269,14 +269,14 @@ function panel(p,key,now,data) {
       link('Nitelikler','nitelik');link('Uzmanlık yolları','uzman');
       row('Önerilen savaş düzeni','Uygula',{type:'loadout.auto'},'','Elle seçtiğin düzen önerilen becerilerle değişecek.');
       for(const id of unlockedSkills(p,mainId(p))){
-        const s=SKILLS[id];
-        if(s.type==='basic'){row(s.name,'Temel');continue;}
+        const s=SKILLS[id],ad=korantBeceriAdi(id,s.name);
+        if(s.type==='basic'){row(ad,'Temel');continue;}
         // Açık pasifleri passiveMods birleştirir. Bunlar etkin yuvaya takılmaz.
-        if(s.type==='passive'){row(s.name+' · Pasif','Etkin');continue;}
+        if(s.type==='passive'){row(ad+' · Pasif','Etkin');continue;}
         const secili=h.act.includes(id);
-        if(!secili && h.act.length>=LOADOUT_ACTIVES){row(s.name+' · Önce bir yetenek çıkar','Dolu');continue;}
+        if(!secili && h.act.length>=LOADOUT_ACTIVES){row(ad+' · Önce bir yetenek çıkar','Dolu');continue;}
         const act=secili?h.act.filter(x=>x!==id):[...h.act,id];
-        row(s.name+(secili?' · '+(h.act.indexOf(id)+2)+'. yuva':''),secili?'Çıkar':'Tak',
+        row(ad+(secili?' · '+(h.act.indexOf(id)+2)+'. yuva':''),secili?'Çıkar':'Tak',
           {type:'loadout.set',act,pas:h.pas??null,ppas:h.ppas??null});
       }
       break;
