@@ -54,7 +54,10 @@ async function tekAcilis(ctx, p, cdp, etiket) {
   // varsayılan: betikle .click() (önceki ölçümlerle aynı yöntem)
   if (process.env.GERCEK_TIK === '1') await p.click('.sv-go, .ld-go', { timeout: 5000 }).catch(() => {});
   else await p.evaluate(() => { document.querySelector('.sv-go')?.click(); document.querySelector('.ld-go')?.click(); });
-  for (let i = 0; i < 6000 && !(await p.$('#tkenter, #hud')); i++) { await p.evaluate(() => { const g = document.querySelector('.ld-go'), s = document.querySelector('.sv-go'); if (g?.offsetParent) g.click(); if (s?.offsetParent && !s.disabled) s.click(); }).catch(() => 0);
+  // V7 (17.12): eski koşul `#tkenter, #hud` idi; #hud index.html'de durağan olduğundan döngü ilk turda çıkıyor, karakter_ms ilk ekran + ~0,2 sn
+  // okunuyordu (gerçek karakter ekranı oyun modülü inmeden görünemez). Artık GÖRÜNÜR karakter seçimi, oluşturulmuş karakter ya da başkent beklenir.
+  const karHazir = () => p.evaluate(() => { const t = document.querySelector('#tkenter'); return !!(t && t.offsetParent) || !!document.documentElement.dataset.hub2d; }).catch(() => false);
+  for (let i = 0; i < 6000 && !R.karakter_olusturuldu && !(await karHazir()); i++) { await p.evaluate(() => { const g = document.querySelector('.ld-go'), s = document.querySelector('.sv-go'); if (g?.offsetParent) g.click(); if (s?.offsetParent && !s.disabled) s.click(); }).catch(() => 0);
     // V7: yeni oyuncu (boş kayıt) önce karakter oluşturmaya düşer; #tkenter beklemek sayaç dolana dek boşa sayıyordu. Form betikle anında doldurulur.
     if (await p.evaluate(() => { const n = document.querySelector('#olzname'); if (!n || !n.offsetParent) return false; const r = document.querySelector('[data-o="race"]'); r?.click(); n.value = 'Olcum'; n.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('#olzgo')?.click(); return true; }).catch(() => false)) R.karakter_olusturuldu = true;
     await p.waitForTimeout(50); }
@@ -84,6 +87,7 @@ async function tekAcilis(ctx, p, cdp, etiket) {
   const b = await chromium.launch({ args: ['--disable-gpu'] });
   const S = { url: URL0, kosul: { ag: NET ? { ...NET, ad: 'yavas4g', iniş_kbit_sn: 1600, cikis_kbit_sn: 750, gecikme_ms: 150 } : 'kısıtsız', cpu_yavaslatma: CPU, ekran: VW, dpr: 1, servis_calisani: 'engelli', tarayici: 'Chromium (Playwright, başsız, GPU yok)', baglam: process.env.KALICI === '1' ? 'kalıcı profil (disk önbelleği)' : 'geçici bağlam (bellek önbelleği)', cekirdek: os.cpus().length }, etiket: process.env.ETIKET || '', basla: new Date().toISOString(), kosular: [] };
   const durum = await hazirla(b);
+  S.kosul.yol = process.env.YENI === '1' && process.env.KALICI === '1' ? 'soğuk: kayıtsız yeni oyuncu (oluşturma + öğretici atlama dahil); sıcak: dönen oyuncu' : 'dönen oyuncu (karakter hazırlık adımında açıldı; oluşturma ve öğretici ölçülen yolda yok)';
   for (let k = 0; k < +TEKRAR; k++) {
     // KALICI=1 (V7): disk önbellekli kalıcı profil (her tekrarda yeni, boş dizin = soğuk). Geçici bağlamın bellek önbelleği büyük
     // dosyaları (astra.bin 9,7 MB, kit.bin 7,6 MB) saklamıyor; gerçek tarayıcıda disk önbelleği saklar. Kayıt, önbelleğe değmeyen
@@ -91,7 +95,7 @@ async function tekAcilis(ctx, p, cdp, etiket) {
     let ctx, p;
     if (process.env.KALICI === '1') {
       ctx = await chromium.launchPersistentContext(fs.mkdtempSync(require('path').join(os.tmpdir(), 'b4-')), { viewport: VW, serviceWorkers: 'block' }); p = ctx.pages()[0] || await ctx.newPage();
-      const o = new URL(URL0).origin, kayit = (durum.origins || []).find(x => x.origin === o)?.localStorage || [];
+      const o = new URL(URL0).origin, kayit = process.env.YENI === '1' ? [] /* YENI=1: kayıtsız gerçek yeni oyuncu (oluşturma + öğretici atlama ölçülen yolda) */ : (durum.origins || []).find(x => x.origin === o)?.localStorage || [];
       await ctx.route(o + '/__b4_durum', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>b4</title>' }));
       await p.goto(o + '/__b4_durum'); await p.evaluate(l => { for (const { name, value } of l) localStorage.setItem(name, value); }, kayit); await ctx.unroute(o + '/__b4_durum'); await p.goto('about:blank');
     } else { ctx = await b.newContext({ viewport: VW, storageState: durum, serviceWorkers: 'block' }); p = await ctx.newPage(); }

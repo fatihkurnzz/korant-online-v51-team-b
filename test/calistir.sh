@@ -126,6 +126,8 @@ if [ "${1:-}" = tarayici ]; then
   for r in sancak ocak; do bash "$KOK/test/tarayici/duman_kos.sh" "$r" "$LOG/duman_$r.json" "$LOG/duman_$r.txt" 880 406 && sonuc "Tarayıcı duman $r (açılış+savaş)" GECTI || sonuc "Tarayıcı duman $r" KALDI; done
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/v51_ses_yaratik.js" $r "$LOG/v51_$r.json" >"$LOG/v51_$r.txt" 2>&1 && sonuc "Tarayıcı ses+yaratık $r (müzik, NPC, savaş)" GECTI || sonuc "Tarayıcı ses+yaratık $r" KALDI; done
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
+  # V7 F06: oturum sürekliliği, sekme gizlenince kayıt, uzun kullanımda bellek, Nöbet/Klan/bildirim pencereleri, Yashka diyalog hedefi (iki halk)
+  for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/v7_f06.js" $r "$LOG/v7_f06_$r.json" >"$LOG/v7_f06_$r.txt" 2>&1 && sonuc "Tarayıcı V7 F06 $r (süreklilik, bellek, diyalog)" GECTI || sonuc "Tarayıcı V7 F06 $r" KALDI; done
   # Bu test dosya deposunu (DD_FILE) doğrular: DATABASE_URL ortamda kalırsa sunucu kalıcı PG'ye bağlanır ve önceki koşunun kayıtlarına takılır.
   # V7: sunucu kipi tarayıcı turu, 14.12 kullanıcı kararıyla kaldırılan şifre/giriş ekranını (#giris) kullanıyor; çevrimiçi ürün V7'de
   # ertelendi. Adım çalıştırılamaz: geçti SAYILMAZ (HATA=1). Sunucu kurallarının kendisi yukarıdaki sunucu+PG testlerinde koşar.

@@ -1,0 +1,115 @@
+{
+ "halk": "sancak",
+ "olcu": [
+  880,
+  406
+ ],
+ "adim": {
+  "baskent": true,
+  "gizle_kayit": true,
+  "yeniden": true,
+  "sureklilik": true,
+  "yashka": true,
+  "pencere": true,
+  "bellek": true,
+  "hatasiz": true
+ },
+ "gizle": {
+  "boy": 34871,
+  "lvl": 43,
+  "akce": 5051500,
+  "xp": 0
+ },
+ "pencere": {
+  "nobet": {
+   "win": "genel | Kristal Nöbeti · Sönmüş Mabet",
+   "modal": null,
+   "toast": null,
+   "dugme": [
+    "closeWin",
+    "nbDetails",
+    "nbRewards"
+   ]
+  },
+  "klan": {
+   "win": "klanara | Klan Bul ve Kur",
+   "modal": null,
+   "toast": null,
+   "dugme": [
+    "closeWin",
+    "tab",
+    "clanPage",
+    "clanJoin",
+    "clanCreate"
+   ]
+  },
+  "hisar": {
+   "win": null,
+   "modal": null,
+   "toast": null,
+   "dugme": []
+  },
+  "bildirim": {
+   "win": "bildirim | Bildirimler",
+   "modal": null,
+   "toast": null,
+   "dugme": [
+    "closeWin",
+    "tab",
+    "notifGo"
+   ]
+  },
+  "takvim": {
+   "win": "gorev | Takvim",
+   "modal": null,
+   "toast": null,
+   "dugme": [
+    "closeWin",
+    "tab",
+    "calInfo",
+    "calClaim"
+   ]
+  },
+  "gorev": {
+   "win": "gorev | Görevler",
+   "modal": null,
+   "toast": null,
+   "dugme": [
+    "closeWin",
+    "tab",
+    "questLog",
+    "mqSel",
+    "mqGo"
+   ]
+  }
+ },
+ "yashka": {
+  "w": 792,
+  "h": 136,
+  "ilerledi": true,
+  "metinHedef": false
+ },
+ "yigin_mb": [
+  17.4,
+  28.9,
+  24.6,
+  24.7
+ ],
+ "dom": 430,
+ "sureklilik": {
+  "once": {
+   "boy": 34887,
+   "lvl": 43,
+   "akce": 5051500,
+   "xp": 0
+  },
+  "sonra": {
+   "boy": 34888,
+   "lvl": 43,
+   "akce": 5051500,
+   "xp": 0
+  }
+ },
+ "err": [],
+ "ok": true
+}
