@@ -71,7 +71,8 @@ namespace Korant.Motor
         public readonly struct Serit
         {
             public readonly float Profil, Kaynak, Sohbet, Ust, Alt, Tus, Cubuk, Baslangic, Savas;
-            public Serit(float en,float boy)
+            readonly float sohbetX,savasX;
+            public Serit(float en,float boy,MenuYonu yon=MenuYonu.Orta,bool sohbetGizli=false)
             {
                 en=Math.Max(500,en);
                 boy=Math.Max(300,boy);
@@ -79,8 +80,13 @@ namespace Korant.Motor
                 Kaynak=Math.Max(.24f,208/en);
                 Savas=.16f;
                 Cubuk=Math.Max(.40f,264/en);
-                Sohbet=Math.Min(Math.Max(.25f,182/en),1-Savas-Cubuk-.004f);
-                Baslangic=Math.Min(1-Savas-Cubuk-.002f,Math.Max(Sohbet+.002f,(1-Cubuk)/2));
+                Sohbet=sohbetGizli?0:Math.Min(Math.Max(.25f,182/en),1-Savas-Cubuk-.004f);
+                bool sol=yon==MenuYonu.Sol;
+                sohbetX=sol?1-Sohbet:0;
+                savasX=sol?0:1-Savas;
+                float sag=1-Savas-Cubuk-.002f;
+                Baslangic=sol?Savas+.002f:yon==MenuYonu.Sag?sag:
+                    Math.Min(sag,Math.Max(Sohbet+.002f,(1-Cubuk)/2));
                 Ust=Math.Max(.195f,88/boy);
                 Alt=Math.Max(.12f,54/boy);
                 Tus=Math.Max(.108f,44/boy);
@@ -101,24 +107,26 @@ namespace Korant.Motor
                 0 => (0,1-Ust,Profil,Ust),
                 1 => (1-Kaynak,1-Ust/2,Kaynak,Ust/2),
                 2 => (1-Kaynak,1-Ust,Kaynak,Ust/2),
-                3 => (0,0,Sohbet,Ust),
+                3 => (sohbetX,0,Sohbet,Ust),
                 4 => (Baslangic,0,Cubuk,Alt),
-                5 => (1-Savas,0,Savas,Alt),
+                5 => (savasX,0,Savas,Alt),
                 6 => (.42f,1-Tus,.16f,Tus),
                 _ => throw new ArgumentOutOfRangeException(nameof(i))
             };
 
             public bool Bos(float x,float y,float w,float h)
             {
-                if(y<Alt || (x<Sohbet && y<Ust)) return false;
+                if(y<Alt || (Sohbet>0 && y<Ust && x<sohbetX+Sohbet && x+w>sohbetX)) return false;
                 return y+h<=1-Ust || (x>=Profil && x+w<=1-Kaynak && y+h<=1-Tus);
             }
         }
 
         // Önce doğal konumu dene. Çentik veya kırpma levhaları çakıştırırsa en yakın boşluğu seç.
         public void Yerlestir(float sol,float alt,float gen,float yuk,float en,float boy)
+            => Yerlestir(sol,alt,gen,yuk,new Serit(en,boy));
+
+        public void Yerlestir(float sol,float alt,float gen,float yuk,Serit serit)
         {
-            var serit=new Serit(en,boy);
             for(int i=0;i<Adet;i++)
             {
                 var a=Noktalar[i];

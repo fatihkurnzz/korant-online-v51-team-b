@@ -159,6 +159,7 @@ namespace Korant.Sahne
                 alan.anchorMin = new Vector2(guvenli.xMin/en,guvenli.yMin/boy);
                 alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
                 DefterBoyutu();
+                if(yerlesimIcerik && yerlesimIcerik.activeInHierarchy) YerlesimYaz();
                 // Açık onaya, yazı taslağına veya ayrıntıya dokunma. Listeye dönünce yeniden ölçülür.
                 if(defter && defter.activeSelf && icerik!=null && (bolum=="diyarHarita" || listeAdedi!=DefterDuzeni.Adet(guvenli.height)) &&
                     !bekleyen.Bekliyor && !onay.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
@@ -261,6 +262,7 @@ namespace Korant.Sahne
         IEnumerator Start()
         {
             okunurluk.Oku(PlayerPrefs.GetInt);
+            yerlesim.Oku(PlayerPrefs.GetInt);
             ses=gameObject.AddComponent<YerelSes>();
             Kur();
             DiyarKur();

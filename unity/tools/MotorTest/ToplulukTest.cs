@@ -64,7 +64,17 @@ static class ToplulukTest
             }
             await Yap(1,"{\"type\":\"tut.skip\"}");
             await Yap(2,"{\"type\":\"tut.skip\"}");
-            var kanal=await Ac(1,"kanal");
+            async Task<JsonElement[]> SehirdenKanal(int pid)
+            {
+                var menu=await Ac(pid,"sehirMenu");
+                Bekle(Hedef(menu,"posta")=="posta","Şehirden posta");
+                var sosyal=await Ac(pid,Hedef(menu,"sosyal"));
+                var kanallar=await Ac(pid,Hedef(sosyal,"kanal"));
+                Bekle(Hedef(kanallar,"sohbet:g")=="sohbet:g" && Hedef(kanallar,"sohbet:f")=="sohbet:f","Şehirden kanallar");
+                return kanallar;
+            }
+            var kanal=await SehirdenKanal(1);
+            await SehirdenKanal(2);
             string genel=Hedef(kanal,"sohbet:g"),ozel=Hedef(kanal,"ozel");
             await Yap(1,Yaz(await Ac(1,genel),"Herkese selam"));
             Bekle(!(await Ac(2,"sohbet:f")).Any(x=>Alan(x,"ad").Contains("Herkese selam")),"Genel → Halk sızıntısı");

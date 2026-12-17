@@ -89,10 +89,10 @@ namespace Korant.Sahne
         void HaritaCiz()
         {
             if(rota==null || guvenli.width<=0 || guvenli.height<=0) return;
-            SehirBoyutu();
+            var serit=SehirBoyutu();
             rota.Boyut((float)en/boy,(float)ortam.width/ortam.height);
             fon.uvRect=new Rect(rota.X,rota.Y,rota.W,rota.H);
-            rota.Yerlestir(guvenli.xMin/en,guvenli.yMin/boy,guvenli.width/en,guvenli.height/boy,guvenli.width,guvenli.height);
+            rota.Yerlestir(guvenli.xMin/en,guvenli.yMin/boy,guvenli.width/en,guvenli.height/boy,serit);
             for(int i=0;i<rota.Adet;i++)
             {
                 var q=rota.Kutu[i];

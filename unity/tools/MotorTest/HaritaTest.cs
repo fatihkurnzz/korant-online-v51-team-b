@@ -80,8 +80,39 @@ static class HaritaTest
         Console.WriteLine("T37 · 24 atlas hücresi, 6 şehir düğmesi, 44 px, sıralama ve listeye dönüş GEÇTİ");
     }
 
+    static void Tercihler()
+    {
+        var kayit=new System.Collections.Generic.Dictionary<string,int>{{"ses",37}};
+        int Oku(string k,int ilk)=>kayit.TryGetValue(k,out int v)?v:ilk;
+        var a=new YerlesimAyarlari();
+        a.Oku(Oku);
+        Kontrol(a.Yon==MenuYonu.Orta && !a.SohbetGizli);
+        foreach(MenuYonu yon in Enum.GetValues<MenuYonu>())
+        foreach(bool gizli in new[]{false,true})
+        {
+            a.YonSec(yon);
+            a.SohbetGizle(gizli);
+            a.Yaz((k,v)=>kayit[k]=v);
+            var b=new YerlesimAyarlari();
+            b.Oku(Oku);
+            Kontrol(b.Yon==yon && b.SohbetGizli==gizli && kayit.Count==3 && kayit["ses"]==37);
+            var s=b.Serit(1440,720);
+            Kontrol(Math.Abs(s.Baslangic-(yon==MenuYonu.Sol?.162f:yon==MenuYonu.Sag?.438f:.3f))<.00001f);
+            Kontrol(s.Bos(.01f,.13f,.1f,.12f)==(gizli || yon==MenuYonu.Sol));
+            Kontrol(s.Bos(.89f,.13f,.1f,.12f)==(gizli || yon!=MenuYonu.Sol));
+        }
+        a.Sifirla();
+        a.Yaz((k,v)=>kayit[k]=v);
+        Kontrol(kayit["ses"]==37 && a.Yon==MenuYonu.Orta && !a.SohbetGizli);
+        a.Oku((k,v)=>-1);
+        Kontrol(a.Yon==MenuYonu.Orta && !a.SohbetGizli);
+        a.Oku((k,v)=>int.MaxValue);
+        Kontrol(a.Yon==MenuYonu.Orta && !a.SohbetGizli);
+    }
+
     public static void Sina()
     {
+        Tercihler();
         Sayfalar();
         SehirKisayollari();
         int say=0;
@@ -98,6 +129,8 @@ static class HaritaTest
                 Kontrol(r.Adet==(yer==0?12:yer==2?8:adim>=7 && adim<=9?7:6));
                 foreach(var (en,boy) in new[]{(500,300),(568,320),(667,375),(880,406),(840,380),(1024,768),(2400,1080),
                     (1330,1000),(1600,1000),(1920,1080),(2000,1000),(2400,1000)})
+                foreach(MenuYonu yon in Enum.GetValues<MenuYonu>())
+                foreach(bool gizli in new[]{false,true})
                 foreach(float dx in new[]{0f,-2f,1f})
                 foreach(float sol in new[]{0f,.06f})
                 {
@@ -105,27 +138,35 @@ static class HaritaTest
                     r.Boyut(oran,16f/9);
                     r.Kaydir(dx,dx);
                     Kontrol(r.X>=0 && r.Y>=0 && r.X+r.W<=1.00001f && r.Y+r.H<=1.00001f);
-                    var serit=new SehirHaritasi.Serit(en,boy);
+                    var serit=new SehirHaritasi.Serit(en,boy,yon,gizli);
+                    var sohbet=serit.Alan(3);
+                    var savas=serit.Alan(5);
+                    bool solda=yon==MenuYonu.Sol;
+                    Kontrol((sohbet.w==0)==gizli && (savas.x==0)==solda);
+                    Kontrol(solda?sohbet.x+sohbet.w>=.99999f:sohbet.x==0);
                     for(int j=0;j<7;j++)
                     {
+                        if(gizli && j==3) continue;
                         var a=serit.Alan(j);
                         Kontrol(a.x>=0 && a.y>=0 && a.x+a.w<=1.00001f && a.y+a.h<=1.00001f);
                         Kontrol(a.w*en/(j==4?6:j==3?2:1)>=43.999f && a.h*boy/(j==3?2:1)>=43.999f);
                         for(int n=0;n<j;n++)
                         {
+                            if(gizli && n==3) continue;
                             var b=serit.Alan(n);
                             Kontrol(a.x+a.w<=b.x+.00001f || b.x+b.w<=a.x+.00001f ||
                                 a.y+a.h<=b.y+.00001f || b.y+b.h<=a.y+.00001f);
                         }
                     }
-                    r.Yerlestir(sol,.035f,1-2*sol,.94f,en,boy);
+                    r.Yerlestir(sol,.035f,1-2*sol,.94f,serit);
                     for(int i=0;i<r.Adet;i++)
                     {
                         var a=r.Kutu[i];
                         Kontrol(serit.Bos(a.x,a.y,a.w,a.h));
                         Kontrol(a.w>0 && a.x>=0 && a.y>=.074f && a.x+a.w<=1.00001f && a.y+a.h<=1.00001f);
                         Kontrol(a.w*en>=43.999f && a.h*boy>=43.999f);
-                        Kontrol(a.y*boy>=53.999f && (a.x>=serit.Sohbet-.00001f || a.y*boy>=87.999f));
+                        Kontrol(a.y*boy>=53.999f && (gizli || a.x+a.w<=sohbet.x+.00001f ||
+                            a.x>=sohbet.x+sohbet.w-.00001f || a.y>=sohbet.h-.00001f));
                         Kontrol((1-a.y-a.h)*boy>=87.999f || (a.x*en>=187.999f && (1-a.x-a.w)*en>=207.999f));
                         Kontrol(a.x>=.22f || a.y+a.h<=.86f);
                         Kontrol(a.x+a.w<=.785f || a.y+a.h<=.89f);
@@ -140,6 +181,6 @@ static class HaritaTest
                 }
             }
         }
-        Console.WriteLine($"T37 · {say} güvenli yerleşim, 44 px, iki halk, üyelik ve Bran adımları GEÇTİ");
+        Console.WriteLine($"T37 · {say} güvenli yerleşim, üç yön, sohbet açık/kapalı, 44 px, iki halk, üyelik ve Bran adımları GEÇTİ");
     }
 }

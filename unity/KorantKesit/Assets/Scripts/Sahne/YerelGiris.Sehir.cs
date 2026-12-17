@@ -148,11 +148,12 @@ namespace Korant.Sahne
             rehberTus=Tus(kok,"Öğretici",0,0,1,1,()=>Ac("rehber"));
         }
 
-        void SehirBoyutu()
+        SehirHaritasi.Serit SehirBoyutu()
         {
             if(hatirlatTus && hatirlatTus.activeSelf) HatirlatBoyutu();
             if(merkezTus && merkezTus.activeSelf) MerkezBoyutu();
-            var s=new SehirHaritasi.Serit(guvenli.width,guvenli.height);
+            var s=yerlesim.Serit(guvenli.width,guvenli.height);
+            seritler[3].gameObject.SetActive(!yerlesim.SohbetGizli);
             for(int i=0;i<7;i++)
             {
                 var a=s.Alan(i);
@@ -161,6 +162,7 @@ namespace Korant.Sahne
                 r.anchorMax=new Vector2(a.x+a.w,a.y+a.h);
             }
             kentAdi.text=rota.Yer==0?(halk==0?"Elentha":"Kragmir"):rota.Yer==1?"Yemin Pazarı":"Klan Obası";
+            return s;
         }
 
         async Task SehirOku()
@@ -170,17 +172,19 @@ namespace Korant.Sahne
             if(!kapandi && dunya.Guncel(istek)) SehirGuncelle(JsonUtility.FromJson<Sayfa>(json).hud);
         }
 
+        Rect DiyarSimgeAlani(int i)
+        {
+            var kesim=SehirMenusu.Kesim(halk,i);
+            return new Rect(kesim.x/624f,kesim.y/328f,kesim.w/624f,kesim.h/328f);
+        }
+
         void SehirGuncelle(SehirBilgisi b)
         {
             if(rota==null || b==null) return;
             bilgiKutusu=b;
             for(int i=0;i<5;i++) seritler[i].texture=sehirParcalari[2*i+halk];
             savasYolu.GetComponent<SehirSavasTusu>().Gorseller(sehirParcalari,halk);
-            for(int i=0;i<ikonlar.Length;i++)
-            {
-                var kesim=SehirMenusu.Kesim(halk,i);
-                ikonlar[i].uvRect=new Rect(kesim.x/624f,kesim.y/328f,kesim.w/624f,kesim.h/328f);
-            }
+            for(int i=0;i<ikonlar.Length;i++) ikonlar[i].uvRect=DiyarSimgeAlani(i);
             const float kare=216f, w=KahramanResmi.En, h=KahramanResmi.Boy;
             float x=Mathf.Clamp(ressam.GozX-kare*.5f,0,w-kare);
             float y=Mathf.Clamp(ressam.GozY-kare*.46f,0,h-kare);

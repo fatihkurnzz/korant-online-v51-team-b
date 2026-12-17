@@ -260,13 +260,19 @@ Duyurular son 30 haberi gösterir. Liste görüntülendiğinde yeni haberler o k
 
 `MotorTest --duyuru` geçici yerel belgelerle iki karakteri, sayaçları, boş listeyi, uzun gövdeyi, son 30 ve 20 sınırlarını, ilk okuma işaretlerini ve sabit duyurunun 299999 ile 300000 ms anlarını sınar. Yönetim arayüzü ve uzaktan haber gönderimi eklenmedi. Kaydırma, odak, uzun yazı ve iki düğme için Unity ile cihaz kontrolü açık.
 
+### I26 · Şehirde tek elle oynama
+
+Ayarlar → Yerleşim bölümünde Sola, Orta ve Sağa seçenekleri bulunur. Orta ilk yerleşimi korur. Sola ve Sağa, altı kısayolu sıralarını değiştirmeden savaş düğmesinin yanına taşır. Sohbet şeridi karşı kenarda kalır. Gizle seçilince şehir adına dokunarak Topluluk → Sohbet üzerinden kanallara, Posta üzerinden mektuplara ulaşılır. İki tercih yalnız bu cihazda saklanır. Varsayılanlar sadece bu sekmeyi sıfırlar.
+
+Önizleme, şehir ve levha yerleşimi aynı güvenli alan hesabını kullanır. `MotorTest --harita` iki halkı, üç yönü, açık ve gizli sohbeti, en az 44 piksellik hedefleri, tercihlerin okunmasını ve bozuk değerleri sınar. `MotorTest --topluluk` şehir menüsünden alternatif yolları denetler. Android’de başparmak erişimi, ayarlardan dönüş, önizleme ve kalıcı tercihler açık.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
-| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi ve ses altyazıları | Diğer seçenekler, odak ve cihaz doğrulaması |
+| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi, ses altyazıları, el yönü ve sohbet şeridi | Diğer seçenekler, odak ve cihaz doğrulaması |
 | `news`, `tab` (feed) | Duyurular, Diyar akışı, Genel ve Halk sabitleri | Cihazda uzun metni kaydırma ve sekmeden geri dönüş |
 | `notifs`, `notifCat`, `notifGo` | Şehir → Bildirimler, türler, okuma ve ilgili ekrana geçiş | Android, sesli uyarı ve `notifQuiet` |
 | `payCard` | Kervan ve bildirim üzerinden etkin kartın günlük hakkı | Cihazda gün devri ve kayıt devamlılığı |
