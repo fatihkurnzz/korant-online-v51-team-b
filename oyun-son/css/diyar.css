@@ -180,7 +180,7 @@
   box-shadow:var(--trim)!important;padding:.52em .7em!important;gap:.2em .6em!important;margin:.35em 0!important
  }
  #game #modal .atlas-weather .wslot>span {grid-column:1/-1;display:block!important;height:auto!important;line-height:1.2!important;overflow:visible!important}
- #game #modal .atlas-weather .wslot.now {border-color:#f7ce6d!important;background:var(--r-nb3_today) center/100% 100% no-repeat var(--a-derin)!important}
+ #game #modal .atlas-weather .wslot.now {border-color:#f7ce6d!important;background:linear-gradient(100deg,#d09b4533,transparent),var(--a-kart) var(--a-derin)!important}
  #game #modal .atlas-weather .mbtns {display:flex!important;align-items:center;justify-content:center;gap:2.5cqw!important;flex:none!important;margin:0!important;padding:0!important}
  #game #modal .atlas-weather .mbtns button {width:27%!important;flex:none!important;min-height:max(44px,6.25cqh)!important}
  @container realmBook (height < 700px) or (width < 1040px) {
@@ -232,4 +232,21 @@
   background:currentColor;border-radius:1px;box-shadow:0 -.23em 0 -.105em #201c1c,0 -.32em 0 -.07em currentColor
  }
  #game #win .atlas-sheet .mpin-g:enabled:is(:focus-visible,:active) svg {outline:2px solid #fff2ae;outline-offset:3px}
+}
+
+/* Uzun hava başlığında orta süs yazının arkasına taşmasın. */
+@layer korant {
+ html.r4-astra #game #modal > .box.wx.atlas-weather > h2:first-of-type {
+  background:var(--h-u01) center / 100% 100% no-repeat,#120f0e!important;
+  font-size:clamp(13px,1.55cqw,28px)!important;
+  line-height:1.12!important;
+  text-wrap:balance;
+  padding-inline:clamp(26px,4cqw,72px) 50px!important;
+ }
+ html.r4-astra #game #modal > .box.wx.atlas-weather .wbon > .wrow {
+  flex:none!important;
+  height:auto!important;
+  min-height:max(38px,6.2cqh)!important;
+  padding-block:max(4px,.55cqh)!important;
+ }
 }
