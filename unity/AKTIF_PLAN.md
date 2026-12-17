@@ -190,12 +190,22 @@ Toplu satışta seçilen örnekler tek tek işaretlenir. Kuşanılanlar dışar�
 
 `--dukkan` iki halkı, geçici bakiyeleri, günlük sınırları, satışta örnek korumasını ve kayıt dönüşünü kapsar. Gerçek oyuncu kaydı ve cihaz görünümü açık kalır.
 
+### I23 · Görev panoları ve Kader Çarkı
+
+Günlük toplu ödülün ilerlemesi, ortak kurallardan gelen eşikte durur. Giriş ödülü sayılmaz. Gün içinde erişime açılan görev ilerleme sağlayabilir. Hafta ve ay başında belirlenen listenin dışında kalan görevlerin başında Ek yazar. Ödül tesliminde gerçek işlem yanıtı gösterilir. Hızlı Av jetonları doluysa oyuncu, toplu ödülü almadan önce uyarılır.
+
+Git düğmesi savaş önizlemesini veya ilgili ekranı açar. Uygun günlük Boss yoksa Sefer açılır. Parçalama Çanta ekranında yapılır. Kader Çarkı günlük hakkı ve biriktirilmiş parçaları ayrı gösterir. İki ödül listesindeki oranlar oyun tablolarından hesaplanır. Parça kullanımı onay ister. Dolu çantada çevirme kapalıdır.
+
+`--gorev` geçici kayıtlarda iki halkın görev bağlantılarını, hakları, çarkı, ödüllerin birer kez teslimini ve jeton sınırını sınar. `--takvim` takvim ve dönem geçişlerini denetler. Cihazda geri dönüş, dokunma, çark sunumu, ödül metinleri ve gün değişirken açık onayın kapanması ayrıca kontrol edilecek.
+
 ### I27 · Komut kapsamı
 
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `quests`, `questGo`, `gift`, `questClaim`, `questBonus`, `weeklyClaim`, `weeklyBonus`, `monthlyClaim`, `monthlyBonus` | Görev panoları → Git veya Al | Görevden dönüş, dönem devri ve bildirim |
+| `wheel`, `wheelPool`, `wheelFreeInfo`, `spin`, `wheelBack` | Kader Çarkı → Oranlar, Çevir ve Geri | Parça onayından vazgeçme, görsel sunum ve gece yarısı |
 | `iksir`, `ikSec`, `ikAdet`, `tcPot`, `ikScroll` | Maelis → Paket veya parşömen → Onay | Dolu stok ve gece yarısı |
 | `npcMerchant`, `npcBuy`, `tuccar`, `npcSilah`, `npcZirh`, `npcTaki`, `tcSub`, `tcCls`, `tcBuy` | Halvor veya Tezgâhlar → Sınıf seçimi ve alış | Kilitli pazar, takı filtresi ve zırh devri |
 | `tcPick`, `tcPickG`, `tcPlain`, `tcSell` | Çantadan sat → Tek tek veya Standart seçimi → Onay | Birden çok sayfa, iptal ve geri tuşu |

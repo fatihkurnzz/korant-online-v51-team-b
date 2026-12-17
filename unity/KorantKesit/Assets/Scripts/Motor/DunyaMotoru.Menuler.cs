@@ -144,6 +144,12 @@ function panel(p,key,now,data) {
   if(key==='pazarTeklif') return JSON.stringify(pazarTeklif(p,now,data));
   if(key==='kusanma') return JSON.stringify(kusanmaPlani(p,data.id));
   if(key==='esyaAyrinti') return JSON.stringify(esyaAyrinti(p,data.id));
+  if(key==='donemOdulu') {
+    const satirlar=odulSatirlari(data);
+    if(data.avTok) satirlar.push('Hızlı Av jetonu ×'+data.avTok);
+    if(data.avTokCap) satirlar.push('Jeton sınırı dolu');
+    return JSON.stringify({satirlar});
+  }
   if(key==='savasOdulu') {
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
@@ -263,8 +269,8 @@ function panel(p,key,now,data) {
       etkinlik=dukkanMenusu(p,key,now,row,link,step);
       baslik=etkinlik.baslik;
       break;
-    case 'wheel':
-      if(freeSpinLeft(p)) row('Günlük ücretsiz hak','Çevir',{type:'wheel.spin',k:'free'}); else row('Günlük ücretsiz hakkını kullandın.');
+    case 'wheel': case 'carkGunluk': case 'carkParca':
+      baslik=carkMenusu(p,key,row,link);
       break;
     case 'nitelik': {
       const puan=statPointsFree(p,mainId(p)), deger=statTotals(p,mainId(p));

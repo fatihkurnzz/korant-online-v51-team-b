@@ -312,6 +312,7 @@ namespace Korant.Sahne
                     "han"=>"İçecek etkisini ve çorba hakkını kontrol et.",
                     "karaborsa"=>"Raf yenilendi. Yeni ürünleri ve fiyatları kontrol et.",
                     string yol when yol=="ahir" || yol.StartsWith("ahir:",StringComparison.Ordinal)=>"Günlük besleme hakkın yenilendi.",
+                    "wheel"=>"Günlük ücretsiz çevirme hakkın yenilendi.",
                     "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",
                     "akin" or "akinSira"=>"Akın saati ve sıralaması güncellendi.",
@@ -745,12 +746,13 @@ namespace Korant.Sahne
             else if(tur=="market.buy") bildirim.text="Eşya çantana eklendi.";
             else if(tur=="market.cancel") bildirim.text="İlan geri çekildi. Eşya çantana döndü.";
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
-            else if(tur=="arena.shop")
+            else if(tur is "arena.shop" or "wheel.spin" or "daily.gift" or "quest.claim" or "quest.bonus"
+                or "weekly.claim" or "weekly.bonus" or "monthly.claim" or "monthly.bonus")
             {
-                var metin=await dunya.Menu(ekran,kayitDurumu,"savasOdulu",an,r.SonucJson);
+                var metin=await dunya.Menu(ekran,kayitDurumu,tur=="arena.shop"?"savasOdulu":"donemOdulu",an,r.SonucJson);
                 if(kapandi || !dunya.Guncel(r)) return;
                 var satirlar=JsonUtility.FromJson<Ganimet>(metin).satirlar;
-                bildirim.text=satirlar?.Length>0?string.Join(" · ",satirlar):"Meydan hakların arttı.";
+                bildirim.text=satirlar?.Length>0?string.Join(" · ",satirlar):tur=="arena.shop"?"Meydan hakların arttı.":"Ödül alındı.";
             }
             else if(tur=="clan.donate")
             {

@@ -1,0 +1,188 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Korant.Motor;
+
+// Yalnız geçici kayıtlar. İlerlemeler, parçalar ve sınır durumları test için hazırlanır.
+static class GorevTest
+{
+    static void Bekle(bool ok,string neden)
+    {
+        if(!ok) throw new Exception("Görev · "+neden);
+    }
+    public static void Sina(Dictionary<string,string> mod)
+    {
+        foreach(string halk in new[]{"sancak","ocak"}) Dene(mod,halk);
+    }
+    static void Dene(Dictionary<string,string> mod,string halk)
+    {
+        var m=DunyaMotoru.Olustur(mod);
+        var an=new DunyaOrtami{Simdi=1800000000000,Tohum=51,Botlar=false};
+        var gir=m.HesapIslemi("local","char.create",JsonSerializer.Serialize(new{name="Elara",race=halk,cls="warrior"}),an);
+        Bekle(gir.Tamam,gir.Kod);
+        JsonNode Yap(string komut,string ret=null)
+        {
+            var once=ret==null?null:m.DepoJson();
+            var r=m.Gonder(1,komut,an);
+            Bekle(ret==null?r.Tamam:!r.Tamam && r.Kod==ret && m.DepoJson()==once,komut+" "+r.Kod+" "+r.Mesaj);
+            return ret==null?JsonNode.Parse(r.SonucJson):null;
+        }
+        void Kur(Action<JsonNode> f)
+        {
+            var d=JsonNode.Parse(m.DepoJson());
+            f(d["players"][0]["state"]);
+            m.DepoYukle(d.ToJsonString());
+        }
+        void Yukle()=>m=DunyaMotoru.Olustur(mod,m.DepoJson());
+        JsonNode P()=>JsonNode.Parse(m.OyuncuJson(1));
+        JsonNode Menu(string k)
+        {
+            string s=m.Menu(m.OyuncuJson(1),k,an.Simdi);
+            Bekle(!s.Contains("undefined") && !s.Contains("NaN"),k+" metni");
+            return JsonNode.Parse(s);
+        }
+        JsonArray Satir(string k)=>Menu(k)["rows"].AsArray();
+        string Komut(JsonNode s)=>(string)s["komut"];
+        JsonNode Sec(string k,string ad)=>Satir(k).Single(s=>((string)s["ad"]).Contains(ad));
+        long Son(string k)=>(long)Menu(k)["yenile"];
+        Yap("{\"type\":\"tut.skip\"}");
+        string Ad(JsonNode x)=>(string)x["ad"];
+        string Yol(JsonNode x)=>(string)x["hedef"];
+        string Tus(JsonNode x)=>(string)x["etiket"];
+        int Say(string k)=>(int)P()[k];
+        string Odul(JsonNode sonuc)=>m.Menu(m.OyuncuJson(1),"donemOdulu",an.Simdi,sonuc.ToJsonString());
+        void Git(string k,string ad,string hedef)
+        {
+            var x=Sec(k,ad);
+            Bekle(Yol(x)==hedef && Komut(x)=="" && Tus(x)!="",ad+" → "+x);
+        }
+        string Bonus(string k)=>Komut(Satir(k)[0]);
+        var acilis=m.DepoJson();
+        Git("quests","savaş kazan","vs:0:1-1");
+        Git("quests","günlük Boss","sefer");
+        Git("weekly","Örste","anvil");
+        Git("monthly","parçala","canta");
+        Git("quests","Maden kazancını","mine");
+        Git("quests","Çarkı","wheel");
+        Git("quests","sandık aç","sandik");
+        Git("quests","balık tut","balik");
+        Git("quests","Keşif ödülü","kesif");
+        Bekle(Tus(Sec("quests","Meydanda"))=="Sv. 12" && Yol(Sec("quests","Meydanda"))=="","Meydan kilidi");
+        Bekle(Tus(Sec("weekly","Günlük bonusu"))=="5 gün kaldı","Gün eşiği");
+        Kur(p=>{p["lvl"]=12;p["stages"]["1-24"]=3;});
+        Git("quests","Meydanda","arena");
+        Git("weekly","Boss","vs:0:1-25");
+        Kur(p=>{p["stages"]["1-25"]=3;p["daily"]["boss"]["1-25"]=true;});
+        Git("weekly","Boss","sefer");
+        m.DepoYukle(acilis);
+        var devir=Son("wheel");
+        Bekle(devir==Son("quests") && devir>an.Simdi,"Ortak günlük devir");
+        Git("wheel","Ücretsiz ödüller","carkGunluk");
+        Git("wheel","Parça ödülleri","carkParca");
+        foreach(var k in new[]{"carkGunluk","carkParca"})
+        {
+            var oran=Satir(k).Skip(1).ToArray();
+            Bekle(oran.Length==(k=="carkGunluk"?8:6) && oran.All(x=>Komut(x)=="" && Yol(x)=="") &&
+                oran.Sum(x=>int.Parse(Tus(x).TrimStart('%')))==100,"Oranlar "+k);
+        }
+        Bekle(m.DepoJson()==acilis,"Gezinti kaydı değiştirdi");
+        string bedava=Komut(Satir("wheel")[0]);
+        Bekle((string)JsonNode.Parse(bedava)["k"]=="free" && Satir("wheel").Count(x=>Komut(x)!="")==1,"Ücretsiz hak");
+        Kur(p=>{p["shards"]["kor"]=10;p["shards"]["simsek"]=9;p["shards"]["ayaz"]=11;});
+        var kor=Sec("wheel","Kor Parçası");
+        Bekle(((string)kor["uyari"]).Contains("10 Kor Parçası") && Tus(Sec("wheel","Şimşek Parçası"))=="1 eksik","Parça onayı ve eşiği");
+        Yap("{\"type\":\"wheel.spin\",\"k\":\"simsek\"}","no-shard");
+        var parcalar=m.DepoJson();
+        Kur(p=>{
+            var a=p["items"].AsArray();
+            while(a.Count<120) a.Add(new JsonObject{["id"]=1200+a.Count,["b"]="j:ring:0",["g"]=0,["p"]=0});
+        });
+        Bekle(Satir("wheel").All(x=>Komut(x)=="") && Tus(Satir("wheel")[0])=="Çanta dolu","Çanta sınırı");
+        Git("wheel","Çantada bir yer aç","canta");
+        Yap(bedava,"bag-full");
+        Yap(Komut(kor),"bag-full");
+        m.DepoYukle(parcalar);
+        var hediye=Yap(bedava);
+        Bekle((int)hediye["free"]==1 && (int)hediye["index"] is >=0 and <8 && (Odul(hediye).Contains("×") ||
+            hediye["loot"][0]["t"].ToString()=="item" && Odul(hediye).Contains("Satılamaz")),"Çark sonucu");
+        Yukle();
+        Yap(bedava,"free-used");
+        Bekle(Komut(Satir("wheel")[0])=="" && (int)P()["shards"]["kor"]==10,"Ücretsiz çevirme parça tüketti");
+        var al=Komut(Sec("quests","Çarkı"));
+        int akce=Say("akce");
+        Yap(al);
+        Bekle(Say("akce")==akce+200,"Çark görevi");
+        Yap(Komut(kor));
+        Yukle();
+        Yap(Komut(kor),"no-shard");
+        Bekle((int)P()["shards"]["kor"]==0 && (int)P()["shards"]["ayaz"]==11 && (int)P()["shards"]["simsek"]==9,"Parça ayrımı");
+        Yap(al,"claimed");
+        an.Simdi=devir-1;
+        Yap("{\"type\":\"ping\"}");
+        Bekle(Komut(Satir("wheel")[0])=="","Gece öncesi");
+        an.Simdi=devir;
+        Yap("{\"type\":\"ping\"}");
+        Bekle(Komut(Satir("wheel")[0])==bedava && Tus(Sec("quests","Çarkı"))=="Git","Gün devri");
+        an.Simdi=1800000000000;
+        m.DepoYukle(acilis);
+        // Eski bir dönemde sadece üç hedef erişilebilir. Sonradan açılan Meydan da sayılır.
+        Kur(p=>{
+            p["daily"]["bonusRequired"]=new JsonArray("up","win","collect");
+            p["daily"]["qdone"]=new JsonObject{["up"]=true,["collect"]=true};
+            p["lvl"]=12;
+            p["daily"]["q"]["arena"]=2;
+            p["avTok"]=4;
+        });
+        Bekle(Ad(Satir("quests")[0]).Contains("2/3") && Bonus("quests")=="","Azaltılmış eşik");
+        Yap("{\"type\":\"quest.bonus\"}","not-done");
+        Yap(Komut(Sec("quests","Günlük giriş")));
+        Bekle(Bonus("quests")=="","Giriş görev sayılmamalı");
+        Yap(Komut(Sec("quests","Meydanda")));
+        string odul=Bonus("quests");
+        int yakut=Say("yakut");
+        var toplu=Yap(odul);
+        Bekle((int)toplu["avTok"]==1 && Say("avTok")==5 && Say("yakut")==yakut+15 &&
+            Odul(toplu).Contains("Hızlı Av jetonu"),"Eşik, Yakut ve jeton");
+        Yukle();
+        Yap(odul,"claimed");
+        Bekle((int)P()["weekly"]["q"]["dailyBonus"]==1 && (int)P()["monthly"]["q"]["dailyBonus"]==1,"Tek ilerleme");
+        m.DepoYukle(acilis);
+        Kur(p=>{
+            p["daily"]["bonusRequired"]=new JsonArray("win","up","collect","boss","break","fish","spin","chest","arena","kesif");
+            p["daily"]["qdone"]=new JsonObject{["win"]=true,["up"]=true,["collect"]=true,["boss"]=true,
+                ["break"]=true,["fish"]=true,["spin"]=true,["chest"]=true};
+            p["avTok"]=5;
+        });
+        Bekle(Ad(Satir("quests")[0]).Contains("7/7") && !Ad(Satir("quests")[0]).Contains("jetonu") &&
+            Ad(Sec("quests","Jeton dolu")).Contains("5/5"),"Eşiğe sabitlenmiş gösterge");
+        yakut=Say("yakut");
+        toplu=Yap(Bonus("quests"));
+        Bekle(Say("yakut")==yakut+15 && Say("avTok")==5 && (bool)toplu["avTokCap"] &&
+            Odul(toplu).Contains("Jeton sınırı dolu"),"Jeton dolu olsa da Yakut verilmeli");
+        foreach(var k in new[]{"weekly","monthly"})
+        {
+            m.DepoYukle(acilis);
+            Kur(p=>{
+                p[k]["bonusRequired"]=new JsonArray("collect","win");
+                p[k]["done"]=new JsonObject{["win"]=true,["break"]=true};
+                p[k]["q"]["collect"]=25;
+            });
+            Bekle(Ad(Satir(k)[0]).Contains("1/2") && Bonus(k)=="" &&
+                Ad(Sec(k,"parçala")).StartsWith("Ek · "),"Ek görevin ayrılması "+k);
+            Yap("{\"type\":\""+k+".bonus\"}","not-done");
+            var maden=Komut(Sec(k,"Maden kazancını"));
+            Yap(maden);
+            Yap(maden,"claimed");
+            var komut=Bonus(k);
+            yakut=Say("yakut");
+            var sonuc=Yap(komut);
+            Yukle();
+            Bekle(Tus(Satir(k)[0])=="Alındı" && Odul(sonuc).Contains("Mühür Taşı") &&
+                Say("yakut")==yakut+(k=="weekly"?50:150),"Toplu ödül "+k);
+            Yap(komut,"claimed");
+        }
+        Console.WriteLine($"Görev · {halk} · yollar, kilitler, iki çark havuzu, gün devri, üç dönem, jeton sınırı ve kayıt geçti");
+    }
+}

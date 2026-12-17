@@ -62,6 +62,12 @@ namespace Korant.Arayuz.Testler
         [TestCase("han","han.drink","han_sahibi")]
         [TestCase("yol","battle.start","muhafiz")]
         [TestCase("quests","quest.claim","gorev_veren")]
+        [TestCase("quests","daily.gift","gorev_veren")]
+        [TestCase("quests","quest.bonus","gorev_veren")]
+        [TestCase("weekly","weekly.claim","gorev_veren")]
+        [TestCase("weekly","weekly.bonus","gorev_veren")]
+        [TestCase("monthly","monthly.claim","gorev_veren")]
+        [TestCase("monthly","monthly.bonus","gorev_veren")]
         [TestCase("k_hq","clan.donate","klan_yetkilisi")]
         public void IkiHalktaZiyaret(string ekran,string komut,string kisi)
         {

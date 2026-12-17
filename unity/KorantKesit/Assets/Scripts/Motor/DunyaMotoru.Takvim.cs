@@ -6,7 +6,7 @@ namespace Korant.Motor
 import { ONLINE,onlineOf,onlineNext,nextDayAt,nextWeekAt,nextMonthAt,CAL7,CAL28,monthDay,monthGot,cal7Ready,cal28Ready,
   WEEKLY,MONTHLY,WEEKLY_ALL,MONTHLY_ALL,weeklyProgress,monthlyProgress,
   periodRequired,periodDone,periodBonusReady,dailyClaimed,dailyBonusNeed } from './meta.js';
-import { QUESTS,QUEST_ALL,havTokGain,hourOf } from './content.js';
+import { QUESTS,QUEST_ALL,HIZLI_AV_JETON,havTokGain,hourOf,WHEEL_FREE,WHEEL,SHARDS } from './content.js';
 import { RULES } from './rules.js';
 import { blessDrops } from './nufus.js';
 
@@ -78,7 +78,7 @@ function yenilemeAni(key,now,p) {
     }
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);
-    case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
+    case 'wheel': case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
     case 'k_avSec': case 'k_avSira': case 'k_avSon':
     case 'k_gorev': case 'k_hazine': case 'meydanMarket': return nextDayAt(now);
     default: return 0;
@@ -136,11 +136,60 @@ function takvim(p,now,secim,row,link) {
   return '28 günlük takvim';
 }
 
+function carkMenusu(p,key,row,link) {
+  if(key!=='wheel') {
+    const ucretsiz=key==='carkGunluk', liste=(ucretsiz?WHEEL_FREE:WHEEL).pool;
+    const toplam=liste.reduce((a,x)=>a+x.w,0);
+    if(ucretsiz) row('Hak birikmez. Çıkan eşya satılamaz.');
+    else row('Bir çevirme için aynı türden '+WHEEL.cost+' parça gerekir.');
+    for(const x of liste) {
+      const oran=100*x.w/toplam;
+      row(x.name,'%'+(Number.isInteger(oran)?oran:oran.toFixed(1).replace('.',',')));
+    }
+    return ucretsiz?'Günlük çark oranları':'Parça çarkı oranları';
+  }
+  const kalan=freeSpinLeft(p);
+  const kilit=p.lvl<UNLOCK.wheel?'Sv. '+UNLOCK.wheel:p.items.length>=BAG_LIMIT?'Çanta dolu':'';
+  const cevir=(ad,k,engel,uyari='')=>row(ad,engel||'Çevir',engel?null:{type:'wheel.spin',k},'',engel?'':uyari);
+  cevir('Günlük ücretsiz hak · '+kalan+'/'+WHEEL_FREE.perDay,'free',kalan?kilit:'Kullanıldı');
+  link('Ücretsiz ödüller ve oranlar','carkGunluk');
+  for(const [k,ad] of Object.entries(SHARDS)) {
+    const n=p.shards?.[k]||0,eksik=WHEEL.cost-n;
+    cevir(ad+' · '+n+' adet',k,kilit||(eksik>0?eksik+' eksik':''),
+      WHEEL.cost+' '+ad+' harcayarak çarkı çevirmek istiyor musun?');
+  }
+  link('Parça ödülleri ve oranlar','carkParca');
+  if(p.items.length>=BAG_LIMIT) link('Çantada bir yer aç','canta');
+  return 'Kader Çarkı';
+}
+
+// Hedef yalnız bir görünüm açar. Savaş ve eşya işlemleri kendi ekranlarında onaylanır.
+function gorevYolu(p,id) {
+  if(id==='win'||id==='boss') {
+    for(const z of ZONES) if(z.open) for(let n=1;n<=STAGES_PER_ZONE;n++) {
+      const asama=stageId(z.id,n);
+      if(id==='win' && p.stages?.[asama]) continue;
+      if(!CALC.stageOpen(p,asama)) continue;
+      // Yalnız açık aşamalarda dalga tanımına bak.
+      if(id==='boss' && (stageDef(asama).kind!=='boss' || !CALC.bossAvailable(p,asama))) continue;
+      return ['Git','vs:0:'+asama];
+    }
+    if(id==='win' && p.lastStage && seferTanimi(p,'vs:0:'+p.lastStage)) return ['Git','vs:0:'+p.lastStage];
+    return ['Sefer','sefer'];
+  }
+  const k={up:'anvil',break:'canta',arena:'arena',collect:'mine',spin:'wheel',chest:'sandik',
+           fish:'balik',kesif:'kesif'}[id];
+  if(!k) return ['Sürüyor',''];
+  if(p.lvl<UNLOCK[k]) return ['Sv. '+UNLOCK[k],''];
+  if(k==='kesif' && p.tut && !p.tut.end) return ['Öğretici','rehber'];
+  return ['Git',k];
+}
+
 function donemGorevleri(p,k,row) {
   const gun=k==='daily',hafta=k==='weekly',tur=gun?'quest':k;
   const zorunlu=periodRequired(p,k),biten=periodDone(p,k);
   const gereken=gun?dailyBonusNeed(p):zorunlu.length;
-  const alinan=gun?dailyClaimed(p):zorunlu.filter(q=>biten[q.id]).length;
+  const alinan=gun?Math.min(gereken,dailyClaimed(p)):zorunlu.filter(q=>biten[q.id]).length;
   const hazir=periodBonusReady(p,k)&&!biten.all;
   const toplu=blessDrops(p,gun?[QUEST_ALL]:hafta?WEEKLY_ALL:MONTHLY_ALL);
   if(gun&&!biten.all&&havTokGain(p)) toplu.push({t:'avTok',n:havTokGain(p)});
@@ -150,13 +199,24 @@ function donemGorevleri(p,k,row) {
     const g=RULES.gift;
     row('Günlük giriş · '+g.akce(p.lvl)+' Akçe · '+g.energy+' Enerji · '+g.yakut+' Yakut',
       p.daily.gift?'Alındı':'Al',p.daily.gift?null:{type:'daily.gift'});
+    const jeton=(p.avTok||0)+'/'+HIZLI_AV_JETON.tavan;
+    const aciklama=!biten.all&&!havTokGain(p)?' · Jeton dolu, yalnız Yakut alırsın.':'';
+    row('Hızlı Av jetonu · '+jeton+aciklama);
+    row(QUESTS.length+' görevden '+gereken+' ödül alman yeterli. Giriş ödülü sayılmaz.');
+  } else if(zorunlu.length!==(hafta?WEEKLY:MONTHLY).length) {
+    row('Ek görevler toplu ödül için gerekli değildir.');
   }
   for(const q of gun?QUESTS:hafta?WEEKLY:MONTHLY) {
     const n=(gun?CALC.questProgress:hafta?weeklyProgress:monthlyProgress)(p,q);
     const ek=!gun&&!zorunlu.includes(q)?'Ek · ':'';
-    row(ek+q.name+' · '+n+'/'+q.need+' · '+odulMetni(blessDrops(p,[q.reward])),
-      biten[q.id]?'Alındı':n>=q.need?'Al':'Sürüyor',
-      !biten[q.id]&&n>=q.need?{type:tur+'.claim',id:q.id}:null);
+    const ad=ek+q.name+' · '+n+'/'+q.need+' · '+odulMetni(blessDrops(p,[q.reward]));
+    if(biten[q.id]) row(ad,'Alındı');
+    else if(n>=q.need) row(ad,'Al',{type:tur+'.claim',id:q.id});
+    else if(q.id==='daily') row(ad,(q.need-n)+' gün kaldı');
+    else {
+      const [etiket,hedef]=gorevYolu(p,q.id);
+      row(ad,etiket,null,hedef);
+    }
   }
   return gun?'Günlük görevler':hafta?'Haftalık görevler':'Aylık görevler';
 }

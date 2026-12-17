@@ -93,7 +93,7 @@ static class TakvimTest
                 Yap(al,"claimed");
                 Tus(ekran,"Maden kazancını","Alındı");
             }
-            if(gun==11) Tus("weekly","Maden kazancını","Sürüyor");
+            if(gun==11) Tus("weekly","Maden kazancını","Git");
             int bugun=(int)((Zaman(1,gun)+10800000)/86400000+3)%28+1;
             if(bugun==1 && oncekiGun==28) donus++;
             oncekiGun=bugun;
@@ -127,7 +127,7 @@ static class TakvimTest
         var eski=JsonNode.Parse(durum).AsObject();
         eski.Remove("p35MonthClock");
         Gir(Zaman(2,1));
-        Tus("monthly","Maden kazancını","Sürüyor");
+        Tus("monthly","Maden kazancını","Git");
         Tus("quests","Günlük giriş","Al");
         Tus("takvim","28 gün","Al");
         Tus("takvim","İlk 7 gün","Tamamlandı");
