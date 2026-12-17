@@ -51,6 +51,7 @@ static class Program
     static int Main()
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        CiftElTest.Sina();
         Kok = KokBul();
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var sw = Stopwatch.StartNew();

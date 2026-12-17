@@ -20,6 +20,31 @@ namespace Korant.Savas
         AnimasyonZamani[] _zamanlar;
         List<Material> _malzemeler;
         float _boy;
+        internal CiftElTutus[] Tutuslar { get; set; }
+        internal CiftElTutus EtkinTutus
+        {
+            get
+            {
+                CiftElTutus etkin = null;
+                if (Tutuslar == null) return null;
+                foreach (var aday in Tutuslar)
+                {
+                    if (aday == null || !aday.isActiveAndEnabled) continue;
+                    if (etkin != null) return null; // iki silah aynı kollara aynı anda yazamaz
+                    etkin = aday;
+                }
+                return etkin;
+            }
+        }
+        internal bool GercekKlip => _surucu != null && _surucu.Var(_anim);
+        internal float HareketOrani
+        {
+            get
+            {
+                float sure = Zaman(_anim).Sure;
+                return sure > 0f ? Mathf.Clamp01(1f - _animKalan / sure) : 0f;
+            }
+        }
 
         // ---- savaş (her Al'da) ----
         Vector3 _yuva;
@@ -59,6 +84,11 @@ namespace Korant.Savas
         /// <summary>Efekt bağlantı noktası (kemiğe bağlı; animasyonla birlikte hareket eder).</summary>
         public Transform Nokta(BaglantiNoktasi n)
         {
+            if (n == BaglantiNoktasi.Silah)
+            {
+                var tutus = EtkinTutus;
+                if (tutus != null && tutus.Efekt != null) return tutus.Efekt;
+            }
             int i = (int)n;
             return i >= 0 && i < _noktalar.Length && _noktalar[i] != null ? _noktalar[i] : transform;
         }

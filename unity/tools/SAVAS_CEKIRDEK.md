@@ -251,3 +251,17 @@ Gerçek Node akışlarıyla çalışır: `akislar.mjs` kapsam senaryoları, `oto
 - Görsel sonuç (Xbot ölçek ve yön, kemik dönüşleri, ilkel siluetler, kamera kadrajı) ve 60 fps hedefi ölçülmedi.
 - `guard`/`det` fx'leri güncel içerikte üretilmiyor, yalnız yapay akışla sınandı. `st.by` gerçek akışta üretilemedi.
 - IL2CPP/Android derlemesi denenmedi. `link.xml` Korant.Motor'u koruyor. Korant.Savas'ta yansıma yok, yalnız editörde `KesitYonetici` aranıyor.
+
+## T13 · İki elli silah için prefab bağlantıları
+
+`CiftElTutus` yalnızca iki elli ekipmanın görselinde kullanılır. Hangi eşyanın kuşanıldığını oyun motoru belirler. Bileşen envanteri, saldırı süresini, hasarı ve oyuncu haklarını değiştirmez. Mevcut deneme modeli ile tek elli silah ve kalkan ek bir bileşen gerektirmez.
+
+1. İki kolun üst kol, önkol ve el eklemlerini Humanoid olarak eşleştir veya RightArm, RightForeArm, RightHand ve sol karşılıklarını kullan. Pozitif ve tekdüze ölçekle çalış.
+2. Silahın kökünü sağ el kemiğinin doğrudan altına koy. Kökün merkezi sağ avuçta, kılıç için balçağın hemen altında olsun. +Y uca doğru uzanır. Modelin ekseni farklıysa kök altındaki ağı döndür. Kök üzerinde `CiftElTutus` ekle ve türünü seç.
+3. Kök altında ikinci kavrama merkezi olan `destek` işaretini yerel eksi Y üzerinde ayarla. `solAvuc` sol el kemiğinin doğrudan altında kalır. Parmaklar kapalıyken iki kavramanın yönleri silahın yönüyle eşleşmelidir. Sol kolu silaha bağlayan ikinci bir ebeveyn oluşturma.
+4. `efekt` için silah altında uç veya ağız üzerinde ayrı bir işaret kullan. Bu işaret `BaglantiNoktasi.Silah` için kullanılır. Sağ ve sol el efektleri kendi noktalarında kalır.
+5. Alternatif iki elli silahları kurulumdan önce prefabda bulundur. Kuşanma değiştiğinde yalnız seçilen silahın kökünü etkinleştir. Tek elli donanımda iki elli köklerin tümünü kapat. Birden fazla iki elli silah açıksa hiçbiri kolları yönetmez. Beden ölçümüne bu köklerin altındaki ağlar katılmaz.
+
+Bekleme, giriş ve hazırlıkta iki el gövde önünde kalır. Özgün vuruş klibi sağ eli sürer. Klip eksikse hareket, savaşın vuruş anından örneklenir. Omuz ve dirsek yalnız döndürülür. Hedefe erişilemezse çözüm uygulanmaz. Etkin bileşenin `Temas` değeri çözülen kare sonunda iki destek merkezi arasındaki mesafe 1 mm altındaysa doğrudur. Parmak ve zırh kesişimlerini ayrıca incele.
+
+`dotnet run -c Release --project unity/tools/SavasTest` üç örnek boyda matematik denetimini de yürütür. Kullanılan uzunluklar deneme ölçüleridir. Gerçek prefabda bekleme, adım, iki saldırı, atlama, kuşanma değişimi ve havuzdan yeniden almayı ön, profil ve yüksek arka üç çeyrek kamerada kontrol et. Ayak hizası, omuz, yüz, silah ucu, eldiven ve destek temasını Unity ve Android üzerinde doğrula.

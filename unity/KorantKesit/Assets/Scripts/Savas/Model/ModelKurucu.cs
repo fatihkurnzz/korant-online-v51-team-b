@@ -60,13 +60,15 @@ namespace Korant.Savas
                 if (t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
+            var tutuslar = ilkel ? null : model.GetComponentsInChildren<CiftElTutus>(true);
+
             // ---- ölçü: boy → tanım yüksekliği × çözüm ölçeği; ayaklar zemine ----
             float hedefBoy = t != null && t.Yukseklik > 0f ? t.Yukseklik : (ilkel ? ilkelSonuc.Boy : 1.8f);
-            var sinir = Sinir(model, out bool sinirVar);
+            var sinir = Sinir(model, tutuslar, out bool sinirVar);
             float hamBoy = sinirVar && sinir.size.y > 0.01f ? sinir.size.y : (ilkel ? ilkelSonuc.Boy : 1.8f);
             float olcek = hedefBoy / hamBoy * (c.Olcek > 0f ? c.Olcek : 1f);
             model.localScale = model.localScale * olcek;
-            sinir = Sinir(model, out sinirVar);
+            sinir = Sinir(model, tutuslar, out sinirVar);
             if (sinirVar) model.position += Vector3.up * (kok.transform.position.y - sinir.min.y);
             float boy = sinirVar ? sinir.size.y : hedefBoy * (c.Olcek > 0f ? c.Olcek : 1f);
 
@@ -161,6 +163,18 @@ namespace Korant.Savas
             yt.Kur(pivot, omurga, sagKol, solKol, bas, boy, surucu);
 
             bg.Kur(c, c.HavuzAnahtari, pivot, model, can, noktalar, halka, surucu, yt, set != null ? set.Zamanlar() : null, malzemeler, boy);
+            if (tutuslar != null && tutuslar.Length > 0)
+            {
+                bool insan = animator != null && animator.isHuman;
+                var sagAlt = insan ? animator.GetBoneTransform(HumanBodyBones.RightLowerArm) : null;
+                var solAlt = insan ? animator.GetBoneTransform(HumanBodyBones.LeftLowerArm) : null;
+                if (sagAlt == null) sagAlt = SonekleBul(model, "RightForeArm");
+                if (solAlt == null) solAlt = SonekleBul(model, "LeftForeArm");
+                bg.Tutuslar = tutuslar;
+                foreach (var tutus in tutuslar)
+                    if (!tutus.Kur(bg, pivot, sagKol, sagAlt, sagEl, solKol, solAlt, solEl))
+                        Debug.LogWarning("[Savas] " + c.Anahtar + ": iki el bağlantıları doğrulanamadı.");
+            }
             bg.Animasyon(AnimasyonAdi.Bekleme);
             kok.SetActive(false);
             sonuc[0] = bg;
@@ -184,7 +198,7 @@ namespace Korant.Savas
             }
         }
 
-        static Bounds Sinir(Transform kok, out bool var)
+        static Bounds Sinir(Transform kok, CiftElTutus[] tutuslar, out bool var)
         {
             var rler = kok.GetComponentsInChildren<Renderer>(true);
             var b = new Bounds(kok.position, Vector3.zero);
@@ -192,6 +206,12 @@ namespace Korant.Savas
             for (int i = 0; i < rler.Length; i++)
             {
                 if (rler[i] is ParticleSystemRenderer) continue;
+                // Kılıcın ucu veya baltanın sapı bedenin boyunu ve ayak hizasını değiştirmesin.
+                bool silah = false;
+                if (tutuslar != null)
+                    foreach (var tutus in tutuslar)
+                        if (rler[i].transform.IsChildOf(tutus.transform)) { silah = true; break; }
+                if (silah) continue;
                 if (!var) { b = rler[i].bounds; var = true; }
                 else b.Encapsulate(rler[i].bounds);
             }
