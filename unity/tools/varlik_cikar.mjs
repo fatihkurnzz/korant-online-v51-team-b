@@ -411,8 +411,10 @@ function degismezGorselleri(src) {
 }
 
 function jsGomuluIsleri() {
+  // Kaynak modüller önce gelir. Paketleyicinin eklediği benzersiz görseller korunur.
+  const kaynaklar = new Set();
   const isler = [];
-  const dosyalar = readdirSync(join(OYUN, 'js')).filter(f => f.endsWith('.js') && !f.startsWith('b2d-')).sort();
+  const dosyalar = readdirSync(join(OYUN, 'js')).filter(f => f.endsWith('.js') && !f.startsWith('b2d-')).sort((a, b) => Number(a.startsWith('pk-')) - Number(b.startsWith('pk-')) || (a < b ? -1 : a > b ? 1 : 0));
   for (const f of dosyalar) {
     const p = join(OYUN, 'js', f);
     const src = readFileSync(p, 'utf8');
@@ -428,6 +430,10 @@ function jsGomuluIsleri() {
         const am = ANAHTAR_RE.exec(src.slice(Math.max(0, m.index - 300), m.index));
         anahtar = am ? (am[2] ?? am[3]) : null;
       }
+      if (anahtar == null) {
+        const sabit = /(?:^|\s)const\s+([a-zA-Z_$][\w$]*)\s*=\s*$/.exec(src.slice(Math.max(0, m.index - 128), m.index));
+        if (sabit) anahtar = sabit[1];
+      }
       let alan = null;
       for (const [i, ad] of disa) if (i < m.index) alan = ad;
       eslesmeler.push({ b64: m[2], konum: m.index, anahtar, alan, ek });
@@ -436,6 +442,11 @@ function jsGomuluIsleri() {
     const kok = f.replace(/\.js$/, '');
     const kullanilan = new Map();
     eslesmeler.forEach((e, sira) => {
+      const ozet = sha256(Buffer.from(e.b64, 'base64'));
+      if (f.startsWith('pk-')) {
+        if (kaynaklar.has(ozet)) return;
+        if (!e.anahtar) e.anahtar = 'gomulu_' + ozet.slice(0, 16);
+      } else kaynaklar.add(ozet);
       let ad = e.anahtar != null ? (alanlar.size > 1 && e.alan ? `${e.alan}.${e.anahtar}` : e.anahtar) : `${kok}_${String(sira + 1).padStart(4, '0')}`;
       if (e.anahtar == null) uyarilar.push(`${f}: ${sira + 1}. görselin anahtarı bulunamadı → '${ad}'`);
       const n = (kullanilan.get(ad) || 0) + 1; kullanilan.set(ad, n);
