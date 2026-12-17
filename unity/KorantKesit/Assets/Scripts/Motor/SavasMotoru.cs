@@ -70,11 +70,14 @@ namespace Korant.Motor
         const string KopruKaynagi = @"
 import { Battle, BattleError, POT_IDS } from './battle.js';
 import { SKILLS, skillName } from './skills.js';
+import { options } from './muhur.js';
 let b = null;
 const birim = id => { const u = b.get(id); if (!u) throw new Error('birim yok: ' + id); return u; };
 const sonuc = r => ({ olaylar: r.events, json: JSON.stringify(r.events), pending: r.pending, over: r.over });
 const K = Object.freeze({
   kur(json) { b = new Battle(JSON.parse(json)); },
+  taslar() { return b.board; },
+  eslesir(a,c) { return options(b.board).some(([i,j])=>(i===a && j===c)||(i===c && j===a)); },
   baslat() { return sonuc(b.advance()); },
   ilerle(id, hedef, nz) {
     try { return sonuc(b.advance([id, hedef], nz)); }
@@ -158,6 +161,15 @@ globalThis.KorantKopru = K;
             var a = c.AsArray();
             return new Secim { BeceriId = a.Get(0).ToString(), HedefId = (int)TypeConverter.ToNumber(a.Get(1)) };
         }
+
+        public int[] Taslar()
+        {
+            var d=Cagir("taslar").AsArray();
+            var t=new int[d.Length];
+            for(uint i=0;i<d.Length;i++) t[i]=(int)d.Get(i).AsNumber();
+            return t;
+        }
+        public bool Eslesir(int a,int b) => Cagir("eslesir",JsNumber.Create(a),JsNumber.Create(b)).AsBoolean();
 
         public IReadOnlyList<BirimDurumu> Birimler()
         {

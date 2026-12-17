@@ -65,7 +65,7 @@ namespace Korant.Motor
         const string KopruAnahtari = "__korant_dunya.js";
 
         // Önyükleme modülü. GameError → {ok:false,…} zarfı; başka her hata (kural hatası değil, gerçek kusur) C#'a istisna olarak çıkar.
-        const string KopruKaynagi = MenuKaynagi + @"
+        const string KopruKaynagi = DiyarKaynagi + MenuKaynagi + @"
 import { dispatch } from './world.js';
 import { charOp } from './account.js';
 import { MemoryStore } from './memstore.js';
@@ -74,7 +74,7 @@ import { rng } from './rng.js';
 import { setupOf } from './modes.js';
 import * as CALC from './calc.js';
 let store = new MemoryStore();
-const ortam = o => { const r = rng(o.tohum >>> 0), z = rng((o.tohum ^ 0x5bd1e995) >>> 0); return { now: o.now, rand: r, nonce: () => Math.floor(z() * 4294967296), dev: o.dev, bots: o.bots, kor: o.kor, guard: o.guard, acct: o.acct }; };
+const ortam = o => { const r = rng(o.tohum >>> 0), z = rng((o.tohum ^ 0x5bd1e995) >>> 0); return { now: o.now, rand: r, nonce: () => Math.floor(z() * 4294967296), dev: o.dev, bots: o.bots, kor: o.kor, localRunes: true, guard: o.guard, acct: o.acct }; };
 const zarf = o => ({ json: JSON.stringify(o), ok: o.ok, code: o.ok ? null : String(o.code), message: o.ok ? null : (o.message ?? null),
   sonuc: o.ok ? JSON.stringify(o.result) : null, durum: o.ok && o.state ? JSON.stringify(o.state) : null });
 const hata = e => { if (e instanceof GameError) return zarf({ ok: false, code: e.code, message: e.message, ...(e.info ? { info: e.info } : {}) }); throw e; };
@@ -92,8 +92,8 @@ const K = Object.freeze({
     const b = (await store.byId(pid))?.state?.battle;
     if (!b) return null;
     const kurulum = setupOf(b);
-    if (!b.kor || kurulum.runes || b.acts.length !== b.nz.length) throw new Error('Desteklenmeyen savaş kaydı');
-    return { id:b.id, kurulum:JSON.stringify(kurulum), adimlar:b.acts.map(([k,h],i)=>[k,h??0,b.nz[i]]) };
+    if (!b.kor || b.acts.length !== b.nz.length) throw new Error('Desteklenmeyen savaş kaydı');
+    return { id:b.id, runes:kurulum.runes===1, kurulum:JSON.stringify(kurulum), adimlar:b.acts.map(([k,h],i)=>[k,h??0,b.nz[i]]) };
   },
   hamle(id,i,k,h) { return JSON.stringify({type:'battle.act',id,i,c:[k,h]}); },
   nonce(json) { return JSON.parse(json).nz; },
@@ -184,7 +184,7 @@ globalThis.KorantDunya = K;
                 var a = liste.Get((uint)i).AsArray();
                 gecmis[i] = new KayitliHamle(a.Get(0).AsString(), checked((int)a.Get(1).AsNumber()), checked((uint)a.Get(2).AsNumber()));
             }
-            return new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis);
+            return new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis, o.Get("runes").AsBoolean());
         }
 
         internal string Hamle(int savas, int sira, string k, int h) =>

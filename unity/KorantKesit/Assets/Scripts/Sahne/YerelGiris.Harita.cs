@@ -102,7 +102,7 @@ namespace Korant.Sahne
         }
         bool HaritaGeri()
         {
-            if(defter.activeSelf) { KapatDefter(); return true; }
+            if(defter.activeSelf) { DefterGeri(); return true; }
             if(pencere.activeSelf) { pencere.SetActive(false); return true; }
             if(!harita.activeSelf || rota.Yer==0) return false;
             Git(0);
@@ -120,7 +120,7 @@ namespace Korant.Sahne
         void YerSec(int i)
         {
             var n=rota.Noktalar[i];
-            switch(n.Id) { case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
+            switch(n.Id) { case "clanhq": Ac("destan"); return; case "han": case "ahir": case "monument": case "karaborsa": case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
             bool gecit=n.Id=="portal" || n.Id=="gate";
             bool kralMi=n.Id=="king";
             pencere.SetActive(true);

@@ -38,7 +38,7 @@ function yaz(ad,k) {
   if (!b) throw Error('Eksik '+k);
   const f = resolve(hedef,ad+'.png');
   const png = kontrol ? readFileSync(f) : execFileSync(process.env.FFMPEG || 'ffmpeg',
-    ['-v','error','-f','webp_pipe','-i','pipe:0','-frames:v','1','-pix_fmt','rgba','-c:v','png','-f','image2pipe','pipe:1'],
+    ['-v','error','-f',b.readUInt32BE(0)===0x89504e47?'png_pipe':'webp_pipe','-i','pipe:0','-frames:v','1','-pix_fmt','rgba','-c:v','png','-f','image2pipe','pipe:1'],
     {input:b,maxBuffer:64*1024*1024});
   if (png.readUInt32BE(0)!==0x89504e47) throw Error(ad);
   if (!kontrol) {
@@ -63,6 +63,9 @@ for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   yaz(h+'_satir','kit:'+ad+'_liste_satiri_v10_9slice');
   for(const c of ['warrior','rogue','mage','priest']) for(const g of ['m','f'])
     yaz(h+'_'+c+'_'+g,'kahraman:'+h+'.'+c+'.'+g);
+}
+for(const [i,f] of ['01-kor.png','02-ay.png','03-can.png','04-sur.png','05-yildiz.png','06-yuva.png','07-tabla.png','08-mahzen.webp'].entries()){
+  const k='img/muhur/'+f; dosyalar.set(k,oku(k)); yaz(i===7?'mahzen':'tas'+i,k);
 }
 yaz('pazar','kit:map_yemin_pazari');
 yaz('yashka','vahran:yashka');

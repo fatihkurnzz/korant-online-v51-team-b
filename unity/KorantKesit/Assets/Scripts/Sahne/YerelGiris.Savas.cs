@@ -14,6 +14,7 @@ namespace Korant.Sahne
         [Serializable] class Odul { public int stars, xp; public long akce; }
         async Task SavasAc(YerelSavas kayit)
         {
+            if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
             var ev=EventSystem.current;
             var kamera=Camera.main;
             var tuval=alan.GetComponentInParent<Canvas>();

@@ -11,9 +11,10 @@ namespace Korant.Motor
     public sealed class YerelSavas
     {
         public int Id { get; }
+        public bool Muhurlu { get; }
         public string Kurulum { get; }
         public System.Collections.Generic.IReadOnlyList<KayitliHamle> Gecmis { get; }
-        internal YerelSavas(int id, string kurulum, KayitliHamle[] gecmis)
+        internal YerelSavas(int id, string kurulum, KayitliHamle[] gecmis,bool muhurlu=false)
         {
             Id=id;
             Kurulum=kurulum;

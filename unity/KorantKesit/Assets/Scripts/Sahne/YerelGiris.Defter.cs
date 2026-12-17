@@ -7,8 +7,8 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris
     {
-        [Serializable] class Secenek { public string ad,etiket,komut,hedef,uyari; }
-        [Serializable] class Sayfa { public string step,ozet; public Secenek[] rows; }
+        [Serializable] class Secenek { public long son; public string ad,etiket,komut,hedef,uyari; }
+        [Serializable] class Sayfa { public string baslik,step,ozet; public Secenek[] rows; }
         GameObject defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[5];
@@ -17,20 +17,27 @@ namespace Korant.Sahne
         int sayfa;
         Sayfa icerik;
         Secenek bekleyen;
-        bool rehberden;
+        readonly System.Collections.Generic.Stack<(string key,int no)> gecmis=new System.Collections.Generic.Stack<(string,int)>();
+        RawImage zemin;
+        GameObject ust;
+        Text uyari;
 
         void DefterKur()
         {
             var kok=harita.transform;
             Tus(kok,"Çanta",.785f,.89f,.105f,.105f,()=>Ac("canta"));
-            Tus(kok,"Görev",.89f,.89f,.105f,.105f,()=>Ac("quests"));
+            Tus(kok,"Görev",.89f,.89f,.105f,.105f,()=>Ac("gunluk"));
             rehberTus=Tus(kok,"Öğretici",.006f,.008f,.15f,.105f,()=>Ac("rehber"));
             Tus(kok,"Yetenek",.844f,.008f,.15f,.105f,()=>Ac("skills"));
+            Tus(kok,"Savaş",.695f,.008f,.145f,.105f,()=>Ac("yol"));
             defter=Alan(diyar.transform,"Defter",0,0,1,1).gameObject;
             BosTus(defter.transform,KapatDefter);
             var p=Alan(defter.transform,"İşlemler",.15f,.075f,.70f,.85f);
-            p.gameObject.AddComponent<RawImage>().texture=panel;
-            konu=Yazi(p,"",.045f,.84f,.77f,.13f,31,true);
+            zemin=p.gameObject.AddComponent<RawImage>();
+            zemin.texture=panel;
+            ust=Tus(p,"‹",.035f,.84f,.085f,.13f,DefterGeri);
+            uyari=Yazi(p,"",.085f,.48f,.83f,.29f,26);
+            konu=Yazi(p,"",.135f,.84f,.71f,.13f,31,true);
             konu.alignment=TextAnchor.MiddleLeft;
             Tus(p,"×",.862f,.84f,.10f,.13f,KapatDefter);
             for(int j=0;j<satirTus.Length;j++)
@@ -50,46 +57,58 @@ namespace Korant.Sahne
         }
         void KapatDefter()
         {
-            if(bekleyen!=null) { Doldur(); return; }
-            if(rehberden) { Ac("rehber"); return; }
+            gecmis.Clear();
+            bekleyen=null;
             defter.SetActive(false);
         }
-        void Ac(string k) => Calistir(()=>Getir(k));
-        async Task Getir(string k,bool reh=false,bool tazele=false)
+        void DefterGeri()
+        {
+            if(bekleyen!=null) { Doldur(); return; }
+            if(gecmis.Count==0) { KapatDefter(); return; }
+            Calistir(async ()=>{
+                var once=gecmis.Peek();
+                if(await Getir(once.key,false,once.no)) { gecmis.Pop(); Doldur(); }
+            });
+        }
+        void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
+        async Task<bool> Getir(string k,bool tazele=false,int no=0)
         {
             if(!tazele)
             {
                 var g=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"ping\"}",Simdi,Tohum);
-                if(!Basarili(g)) return;
+                if(!Basarili(g)) return false;
                 kayitDurumu=g.DurumJson;
             }
             var json=await dunya.Menu(ekran,kayitDurumu,k,Simdi);
-            if(kapandi) return;
+            if(kapandi) return false;
             icerik=JsonUtility.FromJson<Sayfa>(json);
             bolum=k;
-            rehberden=reh;
-            if(!tazele) sayfa=0;
+            sayfa=no;
             pencere.SetActive(false);
             defter.SetActive(true);
             defter.transform.SetAsLastSibling();
             rehberTus.SetActive(!string.IsNullOrEmpty(icerik.step));
-            defter.GetComponentsInChildren<RawImage>(true)[0].color=halk==0?new Color(.55f,.69f,.94f):new Color(.79f,.56f,.63f);
+            zemin.color=halk==0?new Color(.55f,.69f,.94f):new Color(.79f,.56f,.63f);
             Doldur();
+            return true;
         }
         void Doldur()
         {
             bekleyen=null;
             onay.SetActive(false);
+            uyari.text="";
+            ust.SetActive(gecmis.Count>0);
             string bas=bolum switch {
                 "canta"=>"Eşya Çantası","anvil"=>"Büyük Örs","iksir"=>"İksirci Maelis",
                 "mine"=>"Maden","merchant"=>"Tüccar Halvor","c_silah"=>"Tezgâhlar",
                 "quests"=>"Günlük Görevler","skills"=>"Yetenekler","wheel"=>"Kader Çarkı",_=>"Öğretici"
             };
+            if(!string.IsNullOrEmpty(icerik.baslik)) bas=icerik.baslik;
             int son=Math.Max(0,(icerik.rows.Length-1)/satirTus.Length);
             sayfa=Mathf.Clamp(sayfa,0,son);
             konu.text=bas+(son>0?"   "+(sayfa+1)+" / "+(son+1):"");
             dip.text=icerik.ozet;
-            bildirim.text=icerik.rows.Length==0?"Henüz eşya yok.":"";
+            bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
             geriTus.SetActive(sayfa>0);
             sonrakiTus.SetActive(sayfa<son);
             for(int i=0;i<satirTus.Length;i++)
@@ -112,20 +131,33 @@ namespace Korant.Sahne
                 if(rota.Yer==1) await Uygula(new Secenek{komut="{\"type\":\"tut.next\",\"s\":5}"});
                 return;
             }
-            if(!string.IsNullOrEmpty(s.hedef)) { await Getir(s.hedef,true); return; }
+            if(!string.IsNullOrEmpty(s.hedef))
+            {
+                bool yeni=s.hedef!=bolum;
+                if(yeni) gecmis.Push((bolum,sayfa));
+                if(!await Getir(s.hedef) && yeni) gecmis.Pop();
+                return;
+            }
             if(string.IsNullOrEmpty(s.uyari)) { await Uygula(s); return; }
             bekleyen=s;
             for(int j=0;j<satirTus.Length;j++) { satirTus[j].SetActive(false); satirMetin[j].text=""; }
             geriTus.SetActive(false);
             sonrakiTus.SetActive(false);
             bildirim.text="";
-            satirMetin[1].text=s.uyari;
+            ust.SetActive(true);
+            uyari.text=s.uyari;
             onay.SetActive(true);
         }
         async Task Uygula(Secenek s)
         {
             if(s==null || string.IsNullOrEmpty(s.komut)) return;
-            var r=await dunya.Gonder(ekran,oyuncu,s.komut,Simdi,Tohum);
+            long an=Simdi;
+            if(s.son>0 && an>=s.son)
+            {
+                if(await Getir(bolum)) bildirim.text="Raf değişti. Yeni bedeli kontrol et.";
+                return;
+            }
+            var r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
             if(kapandi) return;
             if(!r.Tamam) { Doldur(); bildirim.text=r.Mesaj??"İşlem yapılamadı."; return; }
             kayitDurumu=r.DurumJson;
@@ -141,7 +173,13 @@ namespace Korant.Sahne
             var yer=rota.Yer;
             HaritaAc(p);
             if(yer!=0) Git(yer);
-            await Getir(rehberden?"rehber":bolum,false,true);
+            if(gecmis.Count>0 && gecmis.Peek().key=="rehber") { gecmis.Pop(); await Getir("rehber",true); }
+            else if(bolum.StartsWith("bilmece:"))
+            {
+                while(gecmis.Count>0 && gecmis.Peek().key.StartsWith("bilmece:")) gecmis.Pop();
+                await Getir(gecmis.Pop().key,true);
+            }
+            else await Getir(bolum,true,sayfa);
             if(kapandi) return;
             if(bolum=="anvil") bildirim.text=r.SonucJson.Contains("\"ok\":true")?"Güçlendirme başarılı.":"Güçlendirme başarısız.";
             else if(bolum=="rehber" && string.IsNullOrEmpty(icerik.step)) bildirim.text="Öğretici tamamlandı. Ödülün verildi.";

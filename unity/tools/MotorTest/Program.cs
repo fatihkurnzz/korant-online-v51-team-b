@@ -29,6 +29,7 @@ static class Program
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var moduller = ModulleriYukle();
         HaritaTest.Sina();
+        MuhurTest.Sina(moduller,File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json")));
         MenuTest.Sina(moduller).GetAwaiter().GetResult();
         YerelTest.Sina(moduller).GetAwaiter().GetResult();
         YerelSavasTest.Sina(moduller).GetAwaiter().GetResult();

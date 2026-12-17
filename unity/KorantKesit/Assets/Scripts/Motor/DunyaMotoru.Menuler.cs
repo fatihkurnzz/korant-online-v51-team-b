@@ -14,8 +14,8 @@ import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,QUESTS,BAG_LIMIT,freeSpinLeft } from './content.js';
 import { fogNow } from './realm.js';
 function panel(p,key,now) {
-  const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
-  const row=(ad,etiket='',komut=null,hedef='',uyari='')=>rows.push({ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
+  let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
+  const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0)=>rows.push({son,ad,etiket,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
   const al=(ad,price,action,desc='')=>row(ad+'  ·  '+price+' Akçe','Satın al',action,'',ad+'  ·  '+price+' Akçe'+desc);
   const esya=it=>itemBase(it.b).name+' +'+it.p;
@@ -70,6 +70,7 @@ function panel(p,key,now) {
       row('Önerilen savaş düzeni','Uygula',{type:'loadout.auto'},'','Elle seçtiğin düzen önerilen becerilerle değişecek.');
       break;
     case 'quests':
+      if(periodBonusReady(p,'daily') && !p.daily.qdone.all) row('Günlük toplu ödül','Al',{type:'quest.bonus'});
       row('Günlük giriş ödülü',p.daily.gift?'Alındı':'Al',p.daily.gift?null:{type:'daily.gift'});
       for(const q of QUESTS){
         const n=CALC.questProgress(p,q), done=p.daily.qdone[q.id];
@@ -94,9 +95,9 @@ function panel(p,key,now) {
       if(hazir && step!=='child' && step!=='carsi') row('Öğretici  ·  '+(t.s+1)+' / '+TUT_STEPS.length,step==='chat'?'Bitir':'İlerle',{type:'tut.next',s:t.s+1});
       break;
     }
-    default: throw Error('Bilinmeyen pencere');
+    default: baslik=diyar(p,key,now,row,link,al);
   }
-  return JSON.stringify({rows,step,ozet:p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now) =>

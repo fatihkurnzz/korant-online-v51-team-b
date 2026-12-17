@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.IO;
+using System.Linq;
 using Korant.Motor;
 
 static class MenuTest
@@ -85,6 +86,34 @@ static class MenuTest
             e=d.YeniEkran();
             await Yap("{\"type\":\"ping\"}");
             if(!durum.Contains("\"end\":\"done\"")) throw new Exception("Kayıt kaybı");
+            foreach(string k in new[]{"yol","sefer","bolge:0","kesif","zindan","monument","destan","bolum:1","han","ahir","karaborsa","gunluk","ana","weekly","monthly","takvim","unvan"})
+            {
+                var q=await Menu(k);
+                if(q.GetProperty("rows").GetArrayLength()==0 || q.GetProperty("rows").EnumerateArray().Any(x=>x.GetProperty("ad").GetString().Contains("undefined"))) throw new Exception(k+" satır eksik");
+            }
+            int toplam=0;
+            for(int a=0;a<3;a++) for(int b=1;b<=4;b++)
+            {
+                var q=await Menu("asama:"+a+":"+b);
+                foreach(var x in q.GetProperty("rows").EnumerateArray())
+                {
+                    if(a>0 && x.GetProperty("komut").GetString()!="") throw new Exception("Zorluk kilidi");
+                    toplam++;
+                }
+            }
+            if(toplam!=300) throw new Exception("Aşama sayısı değişti: "+toplam);
+            await Tik("asama:0:1","Savaş");
+            await Savas();
+            await Tik("kesif","Keşfe çık");
+            var engel=await d.Gonder(e,1,"{\"type\":\"battle.start\",\"stage\":\"1-1\"}",t+=5000,7);
+            if(engel.Tamam || engel.Kod!="kesif") throw new Exception("Keşif kilidi");
+            await Tik("kesif","Erken dön");
+            await Tik("kesif","Keşfe çık");
+            t+=901000;
+            await Tik("kesif","Ödülü al");
+            await Tik("takvim","Al");
+            await Tik("takvim","Al");
+            Console.WriteLine("Sefer / 300 aşama / keşif / takvim / şehir menüleri GEÇTİ");
             await Tik("canta","Çıkar");
             await Tik("canta","Kuşan");
             await Tik("wheel","Çevir");

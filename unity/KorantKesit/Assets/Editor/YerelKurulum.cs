@@ -80,6 +80,9 @@ namespace Korant.SahneEditor
             giris.yashka = Resim("yashka");
             giris.izci = Resim("izci");
             giris.panel = Resim("diyalog");
+            giris.mahzen=Resim("mahzen");
+            giris.taslar=new Texture2D[7];
+            for(int i=0;i<7;i++) giris.taslar[i]=Resim("tas"+i);
             giris.figur = oyuncular;
             giris.secim = secim;
             giris.olusturma = form;

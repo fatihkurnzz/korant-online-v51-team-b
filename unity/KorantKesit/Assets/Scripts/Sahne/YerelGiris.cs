@@ -162,6 +162,7 @@ namespace Korant.Sahne
             }
             if (!mesgul && !kapandi && !ad.isFocused && Geri())
             {
+                if (oda.activeSelf) { Calistir(OdaCik); return; }
                 if (form.activeSelf) Goster(false);
                 else if (diyar.activeSelf && !HaritaGeri()) Calistir(Listele);
             }
@@ -221,7 +222,8 @@ namespace Korant.Sahne
         {
             Kur();
             DiyarKur();
-            var js = new Dictionary<string,string>();
+            MuhurKur();
+            js = new Dictionary<string,string>();
             var bilgi = new IndirmeSonucu();
             yield return AkisYukleyici.Moduller("js/liste.json", js, bilgi);
             if (!bilgi.Tamam) { durum.text="Dünya dosyaları okunamadı."; yield break; }
