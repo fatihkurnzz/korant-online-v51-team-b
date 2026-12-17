@@ -11,7 +11,7 @@ import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { STATS,TREES,TREE_MAX,RESET_COST } from './content.js';
 import { equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
 import { SKILLS } from './skills.js';
-import { merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
+import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,QUESTS,BAG_LIMIT,freeSpinLeft } from './content.js';
 import { fogNow } from './realm.js';
@@ -46,11 +46,20 @@ function panel(p,key,now,data) {
       }
       break;
     }
-    case 'merchant':
+    case 'merchant': {
+      // Halvor'un görevi sadece sınıf anahtarıyla alınan silahı sayar.
+      for(const x of merchantStock(p).filter(x=>x.cls===clsOf(p))) {
+        const ad=itemBase(x.b).name;
+        if(!npcLeft(p,x.id,x.max)) row(ad,'Tükendi');
+        else if(p.akce<x.price) row(ad+' · '+x.price+' Akçe','Akçe yetersiz');
+        else al(ad,x.price,{type:'npc.buy',id:x.id});
+      }
+      if(step==='merchant' && !t.f.buy) row('Silahını satın al, sonra çantandan kuşan.');
+      break;
+    }
     case 'c_silah': {
       const shelf=merchantShelves(p,now);
       for(const x of [...shelf.weapons,...shelf.armors,...shelf.mats]){
-        if(key==='merchant' && x.cls!==clsOf(p)) continue;
         const ad=x.b?itemBase(x.b).name:x.name;
         const n=npcLeft(p,x.id,x.max);
         if(n) al(ad,x.price,{type:'npc.buy',id:x.id}); else row(ad,'Tükendi');
@@ -122,21 +131,37 @@ function panel(p,key,now,data) {
         row(q.name+'  ·  '+n+'/'+q.need,done?'Alındı':n>=q.need?'Al':'Sürüyor',!done&&n>=q.need?{type:'quest.claim',id:q.id}:null);
       }
       break;
+    case 'kutlama': {
+      if(t?.end!=='done' || !data.done || !Array.isArray(data.loot)) break;
+      baslik='Öğreticiyi tamamladın';
+      const isim={akce:'Akçe',yakut:'Yakut',energy:'Enerji',charm:'Muska'};
+      const oduller=data.loot.map(x=>x.n+' '+(x.t==='stone'?STONES[x.g].name:isim[x.t]||x.t));
+      row('Çantana eklenen ödüller');
+      row(oduller.join(' · '));
+      row('Sıradaki sefer · '+ZONES[0].name+' · Savaş menüsünden Sefer’i aç.');
+      row('Her gün Görevler’e uğrayarak yeni ödüller alabilirsin.','Maceraya devam',null,'kapat');
+      break;
+    }
     case 'rehber': {
       if(!step) {row('Öğretici sona erdi.');break;}
       const need=TUT_NEED[step], hazir=!need||need.ok(p);
       if(step==='bar'||step==='hunt') {
         if(!hazir) row(step==='bar'?'Savaş çubuğunu kullan':'Zaferler  ·  '+p.stats.wins+'/'+TUT_HUNT,'Savaşa gir',{type:'battle.start',stage:'1-1'});
       }
-      if(step==='carsi') link('Işınlanma Kapısı ile Yemin Pazarı’na git.','pazarYol');
-      if(step==='merchant') link('Halvor’dan sınıfına uygun silah satın al.','merchant');
-      if(step==='equip') link('Yeni silahını kuşan.','canta');
+      if(step==='carsi') row('Işınlanma Kapısı ile Yemin Pazarı’na git.','Pazara git',{type:'tut.next',s:t.s+1});
+      if(step==='merchant'&&!hazir) link('Halvor’dan sınıfına uygun silah satın al.','merchant');
+      if(step==='equip'&&!hazir) link('Yeni silahını kuşan.','canta');
       if(step==='child') row('Küçük Bran  ·  Dev Solucan kardeşim Nessa’yı yuttu!','Yardım et',{type:'tut.next',s:t.s+1});
       if(step==='worm'&&!hazir) row('Nessa’yı kurtar.','Savaşa gir',{type:'battle.start',mode:'worm'});
-      if(step==='rescue') row('Nessa kurtuldu. Bran kardeşine kavuştu.');
+      if(step==='rescue') {
+        baslik='Kurtarma günlüğü';
+        row('1. Halvor’dan sınıfına uygun silahı alıp kuşandın.');
+        row('2. Dev Solucan’ı yendin. Nessa kurtuldu.');
+        row('3. Bran ile Nessa kavuştu. Onları Yemin Pazarı’na götür.');
+      }
       if(step==='skills') link('Yeteneklerini ve savaş düzenini incele.','skills');
       if(step==='quests') link('Günlük görevlerden bir ödül al.','quests');
-      if(step==='chat') row('Sohbet kanallarında diğer oyuncularla konuşabilirsin. Yerel oyunda çevrimiçi sohbet kapalı.');
+      if(step==='chat') link('Yerel sohbette Genel ve Halk kanallarını incele.','kanal');
       if(hazir && step!=='child' && step!=='carsi') row('Öğretici  ·  '+(t.s+1)+' / '+TUT_STEPS.length,step==='chat'?'Bitir':'İlerle',{type:'tut.next',s:t.s+1});
       break;
     }

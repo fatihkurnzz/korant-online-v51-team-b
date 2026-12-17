@@ -41,6 +41,8 @@ namespace Korant.Motor
         };
         readonly bool kragmir, klan, bran;
         public int Yer {get; private set;}
+        // Pazar yolculuğundan sonra bir savaş veya yeniden açılış rehberi başkente döndürmesin.
+        public static int OgreticiYeri(int adim) => adim>=5 && adim<=12 ? 1 : 0;
         public Nokta[] Noktalar => Yer==2?Oba:Yer==1?Pazar:kragmir?Kragmir:Elentha;
         public int Adet => Noktalar.Length-(Yer==1 && !bran?1:0);
         public bool Gidilir(int yer) => yer>=0 && yer<=2 && yer!=Yer && (yer!=2 || klan);

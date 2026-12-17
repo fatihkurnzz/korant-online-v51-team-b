@@ -8,21 +8,45 @@ using Korant.Motor;
 
 static class MenuTest
 {
-    public static async Task Sina(Dictionary<string,string> mod)
+    public static async Task Sina(Dictionary<string,string> mod,bool sadeceRehber=false)
+    {
+        await OyuncuTuru(mod,"sancak","warrior","f",sadeceRehber);
+        await OyuncuTuru(mod,"ocak","mage","m",true);
+    }
+
+    static void Bekle(bool ok,string hata)
+    {
+        if(!ok) throw new Exception("T12 "+hata);
+    }
+
+    static async Task OyuncuTuru(Dictionary<string,string> mod,string halk,string sinif,string cins,bool sadeceRehber)
     {
         string klasor=Path.Combine(Path.GetTempPath(),"menu-"+Guid.NewGuid().ToString("N"));
         var d=await YerelDunya.Ac(klasor,mod);
         long e=d.YeniEkran(),t=1800000000000;
-        string durum=null;
+        string durum=null,sonuc=null;
+        JsonElement Durum() => JsonSerializer.Deserialize<JsonElement>(durum);
+        JsonElement Sonuc() => JsonSerializer.Deserialize<JsonElement>(sonuc);
+        int Adim() => Durum().GetProperty("tut").GetProperty("s").GetInt32();
         async Task Yap(string json)
         {
             var r=await d.Gonder(e,1,json,t+=5000,(uint)t);
             if(!r.Tamam) throw new Exception(json+" "+r.Kod+" "+r.Mesaj);
             durum=r.DurumJson;
+            sonuc=r.SonucJson;
         }
-        async Task<JsonElement> Menu(string key)
+        async Task YenidenAc()
         {
-            using var j=JsonDocument.Parse(await d.Menu(e,durum,key,t));
+            int adim=Adim();
+            await d.Kapat();
+            d=await YerelDunya.Ac(klasor,mod);
+            e=d.YeniEkran();
+            await Yap("{\"type\":\"ping\"}");
+            Bekle(Adim()==adim && Durum().GetProperty("faction").GetString()==halk,"Kayıttan devam");
+        }
+        async Task<JsonElement> Menu(string key,string ek="{}")
+        {
+            using var j=JsonDocument.Parse(await d.Menu(e,durum,key,t,ek));
             return j.RootElement.Clone();
         }
         async Task Tik(string k,string ad)
@@ -51,7 +75,8 @@ static class MenuTest
         }
         try
         {
-            var yeni=await d.Hesap(e,"char.create","{\"name\":\"Elara\",\"race\":\"sancak\",\"cls\":\"warrior\",\"gender\":\"f\"}",t,1);
+            var arg=JsonSerializer.Serialize(new {name="Elara",race=halk,cls=sinif,gender=cins});
+            var yeni=await d.Hesap(e,"char.create",arg,t,1);
             if(!yeni.Tamam) throw new Exception(yeni.Kod);
             await Yap("{\"type\":\"ping\"}");
             await Yap("{\"type\":\"tut.next\",\"s\":1}");
@@ -59,33 +84,91 @@ static class MenuTest
             await Savas();
             await Yap("{\"type\":\"tut.next\",\"s\":2}");
             foreach(var key in new[]{"canta","merchant","c_silah","anvil","mine","wheel","skills","quests","iksir","rehber"}) await Menu(key);
+            string[] adimlar={"story","battle","bar","hunt","carsi","merchant","equip","child","worm","rescue","skills","quests","chat"};
+            var gorulen=new HashSet<string>{"story","battle"};
+            int alinan=0;
             for(int i=0;i<30;i++)
             {
                 var j=await Menu("rehber");
                 string adim=j.GetProperty("step").GetString();
                 if(adim=="") break;
+                Bekle(adimlar[Adim()]==adim,"Adım sırası");
+                gorulen.Add(adim);
+                var rows=j.GetProperty("rows").EnumerateArray().ToArray();
+                bool Hedef(string k)=>rows.Any(x=>x.GetProperty("hedef").GetString()==k);
+                var harita=new SehirHaritasi(halk=="ocak",null,Adim());
+                if(SehirHaritasi.OgreticiYeri(Adim())==1) harita.Git(1);
+                var levha=harita.Noktalar.Take(harita.Adet).Select(x=>x.Id).ToArray();
+                Bekle(levha.Contains("child")== (adim=="child" || adim=="worm" || adim=="rescue"),"Bran konumu");
+                if(adim=="bar") Bekle(levha.Contains("king") && harita.Adet==12,"Başkent");
                 if(j.GetProperty("rows")[0].GetProperty("etiket").GetString()=="Savaşa gir")
                 {
                     await Tik("rehber","Savaşa gir"); await Savas(); continue;
                 }
                 switch(adim)
                 {
-                    case "carsi": await Yap("{\"type\":\"tut.next\",\"s\":5}"); continue;
-                    case "merchant": await Tik("merchant","Satın al"); break;
-                    case "equip": await Tik("canta","Kuşan"); break;
+                    case "carsi":
+                        await Tik("rehber","Pazara git");
+                        await YenidenAc();
+                        continue;
+                    case "merchant":
+                        Bekle(Hedef("merchant") && levha.Contains("merchant"),"Halvor konumu");
+                        var urun=(await Menu("merchant")).GetProperty("rows").EnumerateArray()
+                            .Single(x=>x.GetProperty("etiket").GetString()=="Satın al");
+                        var al=urun.GetProperty("komut").GetString();
+                        Bekle(JsonSerializer.Deserialize<JsonElement>(al).GetProperty("id").GetString()==sinif &&
+                            urun.GetProperty("uyari").GetString().Length>0,"Sınıf silahı ve onay");
+                        int akce=Durum().GetProperty("akce").GetInt32();
+                        await Yap(al);
+                        alinan=Sonuc().GetProperty("item").GetInt32();
+                        Bekle(Durum().GetProperty("akce").GetInt32()==akce-Sonuc().GetProperty("price").GetInt32(),
+                            "Silah bedeli");
+                        await YenidenAc();
+                        break;
+                    case "equip":
+                        Bekle(Hedef("canta"),"Çantaya yönlendirme");
+                        var silah=(await Menu("canta")).GetProperty("rows")[0];
+                        Bekle(silah.GetProperty("esyaId").GetInt32()==alinan && silah.GetProperty("etiket").GetString()=="Kuşan",
+                            "Satın alınan silah");
+                        await Yap(silah.GetProperty("komut").GetString());
+                        Bekle((await Menu("canta")).GetProperty("rows")[0].GetProperty("takili").GetBoolean(),"Kuşanma");
+                        break;
                     case "child": await Tik("rehber","Yardım et"); continue;
-                    case "skills": await Tik("skills","Uygula"); break;
-                    case "quests": await Tik("quests","Al"); break;
-                    case "chat": await Tik("rehber","Bitir"); continue;
+                    case "rescue":
+                        Bekle(j.GetProperty("baslik").GetString()=="Kurtarma günlüğü" &&
+                            rows[2].GetProperty("ad").GetString().Contains("Nessa"),"Kurtarma günlüğü");
+                        await YenidenAc();
+                        break;
+                    case "skills": Bekle(Hedef("skills"),"Yetenekler"); await Tik("skills","Uygula"); break;
+                    case "quests": Bekle(Hedef("quests"),"Görevler"); await Tik("quests","Al"); break;
+                    case "chat":
+                        Bekle(Hedef("kanal"),"Sohbet");
+                        var kanal=(await Menu("kanal")).GetProperty("rows")[0].GetProperty("hedef").GetString();
+                        Bekle(kanal=="sohbet:g","Genel kanal");
+                        await Yap("{\"type\":\"chat.list\",\"ch\":\"g\"}");
+                        Bekle((await Menu(kanal,sonuc)).GetProperty("baslik").GetString().Contains("Genel"),"Sohbet penceresi");
+                        string bitir=rows.Single(x=>x.GetProperty("etiket").GetString()=="Bitir").GetProperty("komut").GetString();
+                        int yakut=Durum().GetProperty("yakut").GetInt32();
+                        await Yap(bitir);
+                        var kutlama=await Menu("kutlama",sonuc);
+                        int hediye=Sonuc().GetProperty("loot").EnumerateArray().Single(x=>x.GetProperty("t").GetString()=="yakut")
+                            .GetProperty("n").GetInt32();
+                        Bekle(kutlama.GetProperty("rows")[1].GetProperty("ad").GetString().Contains(hediye+" Yakut") &&
+                            kutlama.GetProperty("rows")[3].GetProperty("hedef").GetString()=="kapat","Kapanış kartı");
+                        var tekrar=await d.Gonder(e,1,bitir,t+=5000,7);
+                        Bekle(!tekrar.Tamam && tekrar.Kod=="tut-ended","Bitiş tekrarı");
+                        await YenidenAc();
+                        Bekle(Durum().GetProperty("yakut").GetInt32()==yakut+hediye &&
+                            (await Menu("kutlama")).GetProperty("rows").GetArrayLength()==0,"Tek ödül ve kapanış");
+                        continue;
                 }
                 await Tik("rehber","İlerle");
             }
-            if(!durum.Contains("\"end\":\"done\"")) throw new Exception("Öğretici bitmedi");
-            await d.Kapat();
-            d=await YerelDunya.Ac(klasor,mod);
-            e=d.YeniEkran();
-            await Yap("{\"type\":\"ping\"}");
-            if(!durum.Contains("\"end\":\"done\"")) throw new Exception("Kayıt kaybı");
+            Bekle(gorulen.SetEquals(adimlar) && Durum().GetProperty("tut").GetProperty("end").GetString()=="done",
+                "Öğretici bitmedi");
+            Bekle((await Menu("yol")).GetProperty("rows")[0].GetProperty("hedef").GetString()=="sefer","Sonraki pencere");
+            Console.WriteLine($"T12 · {halk} {sinif}, 13 adım, dört yeniden açılış, Halvor, Bran, yerel sohbet ve tek ödül GEÇTİ");
+            if(sadeceRehber) return;
             foreach(string k in new[]{"nitelik","uzman","yol","sefer","bolge:0","kesif","zindan","monument","destan","bolum:1","han","ahir","karaborsa","gunluk","ana","weekly","monthly","takvim","unvan"})
             {
                 var q=await Menu(k);

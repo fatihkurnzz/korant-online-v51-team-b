@@ -19,7 +19,7 @@ namespace Korant.Sahne
             [NonSerialized] public Kaldirma kaldirma;
         }
         [Serializable] class Sayfa { public string baslik,step,ozet; public Secenek[] rows; }
-        GameObject defter, geriTus, sonrakiTus, onay, rehberTus;
+        GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[5];
         readonly Text[] satirMetin=new Text[5];
@@ -104,7 +104,7 @@ namespace Korant.Sahne
             Tus(kok,"Görev",.89f,.89f,.105f,.105f,()=>Ac("gunluk"));
             rehberTus=Tus(kok,"Öğretici",.006f,.008f,.15f,.105f,()=>Ac("rehber"));
             Tus(kok,"Yetenek",.844f,.008f,.15f,.105f,()=>Ac("skills"));
-            Tus(kok,"Savaş",.695f,.008f,.145f,.105f,()=>Ac("yol"));
+            savasYolu=Tus(kok,"Savaş",.695f,.008f,.145f,.105f,()=>Ac("yol"));
             defter=Alan(diyar.transform,"Defter",0,0,1,1).gameObject;
             BosTus(defter.transform,KapatDefter);
             var p=Alan(defter.transform,"İşlemler",.15f,.075f,.70f,.85f);
@@ -141,7 +141,9 @@ namespace Korant.Sahne
             seciliEsya=0;
             gecmis.Clear();
             bekleyen.Vazgec();
+            bool kutlama=defter.activeSelf && bolum=="kutlama";
             defter.SetActive(false);
+            if(kutlama && savasYolu.activeInHierarchy) savasYolu.GetComponent<Button>().Select();
         }
         void DefterGeri()
         {
@@ -154,7 +156,7 @@ namespace Korant.Sahne
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
-        async Task<bool> Getir(string k,bool tazele=false,int no=0)
+        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}")
         {
             if(!tazele)
             {
@@ -162,7 +164,7 @@ namespace Korant.Sahne
                 if(!Basarili(g)) return false;
                 kayitDurumu=g.DurumJson;
             }
-            string ek="{}",tur=Sorgu(k);
+            string tur=Sorgu(k);
             if(tur!=null)
             {
                 var komut="{\"type\":\""+tur+"\""+(tur=="chat.list"?",\"ch\":\""+k.Substring(7)+"\"":"")+"}";
@@ -262,12 +264,7 @@ namespace Korant.Sahne
         {
             var s=icerik.rows[sayfa*(cantaAlan.activeSelf?YuvaSayisi:satirTus.Length)+i];
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s.hedef); return; }
-            if(s.hedef=="pazarYol")
-            {
-                if(rota.Yer!=1) Git(1);
-                if(rota.Yer==1) await Uygula(new Secenek{komut="{\"type\":\"tut.next\",\"s\":5}"});
-                return;
-            }
+            if(s.hedef=="kapat") { KapatDefter(); return; }
             if(!string.IsNullOrEmpty(s.hedef))
             {
                 bool yeni=s.hedef!=bolum;
@@ -310,9 +307,17 @@ namespace Korant.Sahne
             }
             var p=JsonUtility.FromJson<Oyuncu>(kayitDurumu);
             durum.text=p.name+"  ·  Sv. "+p.lvl;
-            var yer=rota.Yer;
+            bool ilerledi=bolum=="rehber" && s.komut.Contains("\"tut.next\"");
+            int yer=ilerledi && (icerik.step=="carsi" || icerik.step=="rescue") ? 1 : rota.Yer;
             HaritaAc(p);
-            if(yer!=0) Git(yer);
+            Git(yer);
+            if(rota.Yer==0) { ortam=sehir[halk]; Fon(); }
+            if(ilerledi && p.tut?.end=="done")
+            {
+                gecmis.Clear();
+                await Getir("kutlama",true,0,r.SonucJson);
+                return;
+            }
             if((bolum=="klan"||bolum=="sosyal") && !string.IsNullOrEmpty(p.clan)) { gecmis.Clear(); await Getir("k_hq",true); }
             else if(gecmis.Count>0 && gecmis.Peek().key=="rehber") { gecmis.Pop(); await Getir("rehber",true); }
             else if(bolum.StartsWith("bilmece:"))
@@ -333,7 +338,6 @@ namespace Korant.Sahne
                     "safe"=>"Muska korudu", _=>"Güçlendirme başarısız"
                 })+" · +"+sonuc.from+" › +"+sonuc.plus;
             }
-            else if(bolum=="rehber" && string.IsNullOrEmpty(icerik.step)) bildirim.text="Öğretici tamamlandı. Ödülün verildi.";
             else bildirim.text="İşlem tamamlandı.";
         }
     }

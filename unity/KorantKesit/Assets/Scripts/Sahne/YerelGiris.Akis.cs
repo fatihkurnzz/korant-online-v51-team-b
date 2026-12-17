@@ -66,7 +66,7 @@ namespace Korant.Sahne
         async Task Diyar(string json)
         {
             ekran=dunya.YeniEkran();
-            defter.SetActive(false);
+            KapatDefter();
             kayitDurumu=json;
             var p=JsonUtility.FromJson<Oyuncu>(json);
             bool orman=p.tut!=null && string.IsNullOrEmpty(p.tut.end) && p.tut.s<2;
@@ -83,6 +83,13 @@ namespace Korant.Sahne
             isim.text=orman?"Kemikli Koru":(halk==0?"Elentha":"Kragmir");
             durum.text=orman?"":p.name+"  ·  Sv. "+p.lvl;
             if(harita.activeSelf) isim.text="";
+            if(harita.activeSelf && rehberTus.activeSelf)
+            {
+                int yer=SehirHaritasi.OgreticiYeri(p.tut.s);
+                if(yer!=rota.Yer) Git(yer);
+                await Getir("rehber",true);
+                if(kapandi) return;
+            }
             bool anlat=orman && acik==null && (p.tut.s==0 || kazandi);
             konusma.SetActive(anlat);
             rehber.SetActive(orman);
