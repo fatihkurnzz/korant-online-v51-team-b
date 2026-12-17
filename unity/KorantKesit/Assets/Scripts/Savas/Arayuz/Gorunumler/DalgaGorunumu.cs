@@ -19,7 +19,7 @@ namespace Korant.Savas.Arayuz
         }
 
         /// <summary>dalga: 0 tabanlı (battle.js wave); web: n &gt; 1 ? "Dalga w+1 / n" : "Savaş".</summary>
-        public void Ayarla(int dalga, int toplam)
+        public void Ayarla(int dalga, int toplam, bool anit=false)
         {
             if (_buyuk == null) return;
             if (toplam > 1 && _kalip != null)
@@ -27,7 +27,7 @@ namespace Korant.Savas.Arayuz
                 _kalip.Yaz(_y.Sifirla(), dalga + 1, toplam);
                 _buyuk.Yaz(_y);
             }
-            else _buyuk.Yaz(Ayarlar.tekDalgaMetni);
+            else _buyuk.Yaz(anit?"Anıt":Ayarlar.tekDalgaMetni);
         }
 
         /// <summary>İçerik genişliği (dalga kabı max-content): çıkış düğmesi bunun sağına yerleşir.</summary>

@@ -26,8 +26,17 @@ namespace Korant.Motor
         public SavasHatasi(string kod) : base("Savaş hatası: " + kod) { Kod = kod; }
     }
 
+    // Bir sonraki advance() aynı JS nesnesini değiştirir. Animasyona sadece bu adımın sayıları gider.
+    public sealed class AnitDurumu
+    {
+        public int Kimlik, Raunt, Toplam, Biz, Rakip;
+        public double Hasarimiz, Hasarlari;
+        public double Pay => Hasarimiz+Hasarlari>0 ? Math.Floor(Hasarimiz/(Hasarimiz+Hasarlari)*1000+.5)/10 : 0;
+    }
+
     public sealed class AdimSonucu
     {
+        public AnitDurumu Anit;
         /// <summary>Bu advance() çağrısının olayları (JS alan adlarıyla; Dictionary/List/double/string/bool/null).</summary>
         public List<Dictionary<string, object>> Olaylar;
         /// <summary>Hamlesi beklenen A birimi id'si; null ise bekleyen yok.</summary>
@@ -75,7 +84,7 @@ import { SKILLS, skillName, baseActives } from './skills.js';
 import { options } from './muhur.js';
 let b = null;
 const birim = id => { const u = b.get(id); if (!u) throw new Error('birim yok: ' + id); return u; };
-const sonuc = r => ({ olaylar: r.events, json: JSON.stringify(r.events), pending: r.pending, over: r.over });
+const sonuc = r => ({ olaylar: r.events, json: JSON.stringify(r.events), pending: r.pending, over: r.over, anit: b.bdw });
 const K = Object.freeze({
   kur(json) { b = new Battle(JSON.parse(json)); },
   taslar() { return b.board; },
@@ -258,8 +267,24 @@ globalThis.KorantKopru = K;
             foreach (var x in ol) olaylar.Add((Dictionary<string, object>)x);
             var p = r.Get("pending");
             var over = r.Get("over");
+            AnitDurumu anit = null;
+            var a = r.Get("anit");
+            if (a.IsObject())
+            {
+                var b = a.AsObject();
+                var pts = b.Get("pts").AsObject();
+                var dmg = b.Get("dmg").AsObject();
+                int toplam = (int)b.Get("rounds").AsNumber();
+                anit = new AnitDurumu {
+                    Kimlik = (int)b.Get("mon").AsNumber(),
+                    Raunt = Math.Min(toplam, (int)b.Get("round").AsNumber()+1), Toplam = toplam,
+                    Biz = (int)pts.Get("A").AsNumber(), Rakip = (int)pts.Get("B").AsNumber(),
+                    Hasarimiz = dmg.Get("A").AsNumber(), Hasarlari = dmg.Get("B").AsNumber()
+                };
+            }
             return new AdimSonucu
             {
+                Anit = anit,
                 Olaylar = olaylar,
                 OlaylarJson = r.Get("json").ToString(),
                 Bekleyen = p.IsNumber() ? (int?)(int)p.AsNumber() : null,

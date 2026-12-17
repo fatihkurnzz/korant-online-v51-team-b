@@ -45,6 +45,7 @@ static class Program
             MuhurTest.Sina(moduller,File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json")));
             return 0;
         }
+        if (Array.IndexOf(args, "--anit") >= 0) { AnitTest.Sina(Kok,moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--nobet") >= 0) { NobetTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--meydan") >= 0) { MeydanTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--sefer") >= 0) { SeferTest.Sina(moduller); return 0; }
@@ -70,6 +71,7 @@ static class Program
         SeferTest.Sina(moduller);
         MeydanTest.Sina(moduller);
         NobetTest.Sina(Kok,moduller);
+        AnitTest.Sina(Kok,moduller).GetAwaiter().GetResult();
         MuhurTest.Sina(moduller,File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json")));
         MenuTest.Sina(moduller).GetAwaiter().GetResult();
         ToplulukTest.Sina(moduller).GetAwaiter().GetResult();

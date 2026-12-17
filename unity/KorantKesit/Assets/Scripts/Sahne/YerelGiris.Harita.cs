@@ -154,7 +154,7 @@ namespace Korant.Sahne
             }
             al.SetActive(false);
             if(gecit) return;
-            if(n.Id=="yashka") { AlTus("nobet","Kristal Nöbeti"); bilgi.text=Aciklama(n.Id); return; }
+            if(n.Id=="yashka") { AlTus("yashka","Etkinlik seç"); bilgi.text=Aciklama(n.Id); return; }
             if(n.Id=="zaferAniti") { Calistir(()=>Islem("zafer.view")); return; }
             if(kralMi)
             {
@@ -181,13 +181,13 @@ namespace Korant.Sahne
         {
             al.SetActive(false);
             bilgi.text="…";
-            if(eylem=="nobet")
+            if(eylem=="yashka")
             {
                 gecmis.Clear();
-                if(!await Getir("nobet") && !kapandi)
+                if(!await Getir("yashka") && !kapandi)
                 {
-                    bilgi.text="Nöbet bilgileri alınamadı.";
-                    AlTus("nobet","Tekrar dene");
+                    bilgi.text="Etkinlikler açılamadı.";
+                    AlTus("yashka","Tekrar dene");
                 }
                 return;
             }

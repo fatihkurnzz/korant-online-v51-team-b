@@ -284,10 +284,22 @@ namespace Korant.Savas.Arayuz
 
         // ------------------------------------------------------------------ ISavasArayuzu
 
+        int _anitId = -1;
+        string _anitBaslik = "Sınır Anıtı";
+
+        public void AnitGuncelle(Korant.Motor.AnitDurumu a)
+        {
+            if (_bossCubugu == null || a.Kimlik != _anitId) return;
+            _anitBaslik = "Puan "+a.Biz+"–"+a.Rakip+" · Anıt payın %"+a.Pay.ToString("0.#",System.Globalization.CultureInfo.InvariantCulture).Replace('.',',');
+            _bossCubugu.Evre("R "+a.Raunt+"/"+a.Toplam);
+            KartlariYaz(HudDegisiklik.Can);
+        }
+
         public void BirimEklendi(BirimGorunumu birim)
         {
             if (birim == null || birim.Sablon == null) return;
             var s = birim.Sablon;
+            if (s.Taraf == 'N') _anitId = birim.Id;
             var m = _yerelKayit==null ? _meta?.Birim(birim.Id) : null;
             var b = new HudBirimi
             {
@@ -405,7 +417,7 @@ namespace Korant.Savas.Arayuz
         public void DalgaDegisti(int dalga, int toplam)
         {
             var d = _model.DalgaDegisti(dalga, toplam);
-            if ((d & HudDegisiklik.Dalga) != 0 && _dalga != null) _dalga.Ayarla(dalga, toplam);
+            if ((d & HudDegisiklik.Dalga) != 0 && _dalga != null) _dalga.Ayarla(dalga, toplam, _yerelKayit?.Kip=="anit");
             if (dalga == 0 && _acilisKarti != null)
                 _acilisKarti.Ac(null, _ayarlar.jeton.zaman.acilisSn, _hiz, _olcekleyici != null ? _olcekleyici.CssGen : 0f);
             KartlariYaz(d);
@@ -540,9 +552,9 @@ namespace Korant.Savas.Arayuz
 
             if (_bossCubugu != null && (d & (HudDegisiklik.Can | HudDegisiklik.Birimler | HudDegisiklik.Hedef)) != 0)
             {
-                var b = _model.Boss;
+                var b = _anitId>=0 ? _model.Birim(_anitId) : _model.Boss;
                 _bossCubugu.Goster(b != null);
-                if (b != null) _bossCubugu.Ayarla(b.Ad, b.Can, b.CanMax);
+                if (b != null) _bossCubugu.Ayarla(_anitId>=0 ? _anitBaslik : b.Ad, b.Can, b.CanMax);
             }
         }
 

@@ -9,6 +9,28 @@ import { farmRuns,bagFull } from './modes.js';
 import { havCd } from './kesif.js';
 import { nobetLocked,slotAt } from './nobet.js';
 
+import { ANIT,bracketOf } from './anit.js';
+import { FACTIONS,factionBonus,withPct } from './content.js';
+import { blessAkcePct } from './nufus.js';
+
+function anitOnizle(p,now,row,link) {
+  const br=bracketOf(p.lvl), kalan=Math.max(0,ANIT.daily-used(p,'anit'));
+  const engel=p.lvl<ANIT.minLevel?'Sv. '+ANIT.minLevel+' gerekli':p.battle?'Savaş sürüyor':
+    nobetLocked(p,now)?'Nöbet sürüyor':kesifActive(p,now)?'Keşif sürüyor':kalan===0?'Hak bitti':'';
+  const rakip=p.faction==='ocak'?'sancak':'ocak';
+  const seviye=br?br.min+'–'+br.max:ANIT.minLevel+'+';
+  const oran=factionBonus(p.faction).battleAkce+blessAkcePct(p);
+  const odul=r=>Math.round(withPct(p.lvl*r.akcePer,oran))+' Akçe · '+r.san+' Şan';
+  const hak='Günlük hak '+kalan+'/'+ANIT.daily+' · '+ANIT.side+' × '+ANIT.side+' · '+ANIT.rounds+' raunt · Sv. '+seviye;
+  row(ANIT.name,engel||'Savaşa gir',engel?null:{type:'battle.start',mode:'anit'},'',
+    ANIT.mon+' · '+hak+'\nGirişte bir hak kullanılır. Savaşa girilsin mi?');
+  link('Karakter','karakter');
+  row('Sınır Anıtı','Kurallar',null,'anitKurallar');
+  return {baslik:ANIT.name,kimlik:'anit_'+rakip,dost:'anit_'+p.faction,
+    ordu:FACTIONS[p.faction].name,rakip:FACTIONS[rakip].name,hak,kalan,
+    zafer:odul(ANIT.reward.win),yenilgi:odul(ANIT.reward.lose),ek:'Rakip başına +'+ANIT.reward.perKill+' Şan'};
+}
+
 function olasiGanimet(x) {
   if(!x || typeof x.id!=='string') return null;
   if(x.tip==='essiz') {

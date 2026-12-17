@@ -121,6 +121,7 @@ namespace Korant.Savas
         public Action<string> Ses;
         public Action SesKes;
         public Action<SavasSonucu> YerelSonuc;
+        public Action<Korant.Motor.AnitDurumu> AnitGuncelle;
         public Korant.Motor.YerelSavas Kayit { get; private set; }
         public Func<int,string,int,System.Threading.Tasks.Task<uint>> Kaydet { get; private set; }
         public void YerelBaslat(Korant.Motor.YerelSavas kayit, Func<int,string,int,System.Threading.Tasks.Task<uint>> kaydet)
@@ -338,6 +339,7 @@ namespace Korant.Savas
             _paketSonuIslendi = true;
             var p = _paket;
             if (p == null) return;
+            if (p.Sonuc.Anit != null) AnitGuncelle?.Invoke(p.Sonuc.Anit);
             if (p.Sonuc.Bitti != null)
             {
                 Asama = SavasAsamasi.Bitti;

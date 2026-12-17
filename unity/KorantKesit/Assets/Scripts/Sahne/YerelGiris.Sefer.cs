@@ -11,7 +11,7 @@ namespace Korant.Sahne
         [Serializable] class Dusus { public string ad,ikon; public int derece; }
         [Serializable] class Karsilasma
         {
-            public string rakip,kimlik,bilgi,hak;
+            public string rakip,kimlik,bilgi,hak,dost,ordu,zafer,yenilgi,ek;
             public int yildiz,kalan;
             public Dusus[] ganimet;
             public string[] dalgalar;
@@ -20,7 +20,8 @@ namespace Korant.Sahne
         public Texture2D vsAmblem,vsDost,vsDusman;
         GameObject vsAlan;
         RawImage vsKisi,vsRakip;
-        Text vsSol,vsSag,vsBilgi,vsGanimet;
+        Text vsSol,vsSag,vsBilgi,vsGanimet,vsOdul;
+        bool sancakAcik;
         readonly RawImage[] vsResim=new RawImage[4];
         readonly Text[] vsAd=new Text[4];
         readonly GameObject[] vsTus=new GameObject[3];
@@ -67,7 +68,7 @@ namespace Korant.Sahne
                 return kart;
             }
             var sol=Taraf(0,vsDost,()=>Calistir(()=>SatirSec(1)));
-            var sag=Taraf(.5f,vsDusman,()=>Calistir(()=>HedefAc("dalgalar:"+bolum.Substring(3))));
+            var sag=Taraf(.5f,vsDusman,()=>Calistir(()=>HedefAc(bolum=="anit"?"anitKurallar":"dalgalar:"+bolum.Substring(3))));
             vsKisi=Resim(sol,0,.01f,.36f,.98f);
             vsRakip=Resim(sag,.64f,.01f,.36f,.98f);
             vsSol=Yazi(sol,"",.355f,.06f,.49f,.88f,25,true);
@@ -75,6 +76,7 @@ namespace Korant.Sahne
             Resim(kok,.425f,.59f,.15f,.34f,vsAmblem);
 
             vsBilgi=Yazi(kok,"",.01f,.402f,.98f,.112f,21);
+            vsOdul=Yazi(kok,"",.01f,.26f,.98f,.135f,20);
             vsGanimet=Yazi(kok,"Olası ganimet",0,.27f,.145f,.13f,21,true);
             for(int i=0;i<vsResim.Length;i++)
             {
@@ -102,7 +104,8 @@ namespace Korant.Sahne
         {
             if(!vsAlan || !vsAlan.activeSelf) return;
             vsAlan.SetActive(false);
-            vsKisi.texture=null; // karakter önizlemesinin sahibi görünüş ekranı
+            if(sancakAcik) Birak(vsKisi);
+            else vsKisi.texture=null; // karakter önizlemesinin sahibi görünüş ekranı
             void Birak(RawImage resim)
             {
                 var doku=resim.texture;
@@ -117,16 +120,18 @@ namespace Korant.Sahne
         {
             GizleSatir();
             vsAlan.SetActive(true);
-            DokuAta(vsKisi,onizleme);
+            sancakAcik=bolum=="anit";
+            DokuAta(vsKisi,sancakAcik?Resources.Load<Texture2D>("KorantSefer/"+v.dost):onizleme);
             DokuAta(vsRakip,Resources.Load<Texture2D>("KorantSefer/"+v.kimlik));
             var h=icerik.hud;
-            vsSol.text=h.ad+" · Sv. "+h.seviye+"\nGüç "+h.guc+"\nKarakter ›";
-            vsSag.text=v.rakip+"\n"+v.bilgi+"\n"+v.dalgalar.Length+" dalga ›";
-            vsBilgi.text=v.yildiz+"/3 yıldız · "+v.kalan+" sefer hakkı"+(string.IsNullOrEmpty(v.hak)?"":" · "+v.hak);
-            vsGanimet.enabled=v.ganimet.Length>0;
+            vsSol.text=sancakAcik?v.ordu+"\nSen · Sv. "+h.seviye+"\nKarakter ›":h.ad+" · Sv. "+h.seviye+"\nGüç "+h.guc+"\nKarakter ›";
+            vsSag.text=sancakAcik?v.rakip+"\nRakip\nKurallar ›":v.rakip+"\n"+v.bilgi+"\n"+v.dalgalar.Length+" dalga ›";
+            vsBilgi.text=sancakAcik?v.hak+" · "+v.ek:v.yildiz+"/3 yıldız · "+v.kalan+" sefer hakkı"+(string.IsNullOrEmpty(v.hak)?"":" · "+v.hak);
+            vsOdul.text=sancakAcik?"Zafer "+v.zafer+"     Yenilgi "+v.yenilgi:"";
+            vsGanimet.enabled=!sancakAcik && v.ganimet.Length>0;
             for(int i=0;i<vsResim.Length;i++)
             {
-                var d=i<v.ganimet.Length?v.ganimet[i]:null;
+                var d=!sancakAcik && i<v.ganimet.Length?v.ganimet[i]:null;
                 DokuAta(vsResim[i],d==null?null:Resources.Load<Texture2D>(d.ikon));
                 vsAd[i].text=d?.ad??"";
                 vsAd[i].color=d?.derece==2?Altin:d?.derece==1?new Color(.56f,.81f,1):Color.white;
@@ -138,13 +143,12 @@ namespace Korant.Sahne
                 if(!vsTus[i].activeSelf) continue;
                 var sec=icerik.rows[n];
                 vsTus[i].GetComponentInChildren<Text>().text=sec.etiket;
-                vsTus[i].GetComponent<Button>().interactable=!string.IsNullOrEmpty(sec.komut);
+                vsTus[i].GetComponent<Button>().interactable=!string.IsNullOrEmpty(sec.komut)||!string.IsNullOrEmpty(sec.hedef);
+                var rt=(RectTransform)vsTus[i].transform;
+                float x=icerik.rows.Length==2?.34f:sancakAcik?.17f+i*.34f:.01f+i*.33f;
+                rt.anchorMin=new Vector2(x,0);
+                rt.anchorMax=new Vector2(x+.32f,.25f);
             }
-            // Tek girişte ana düğmeyi ortala, seri seçeneklerinde üç eşit alan kullan.
-            var rt=(RectTransform)vsTus[0].transform;
-            float x=icerik.rows.Length==2?.34f:.01f;
-            rt.anchorMin=new Vector2(x,0);
-            rt.anchorMax=new Vector2(x+.32f,.25f);
         }
     }
 }

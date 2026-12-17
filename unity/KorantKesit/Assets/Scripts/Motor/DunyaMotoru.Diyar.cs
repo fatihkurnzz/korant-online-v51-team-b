@@ -100,7 +100,21 @@ function diyar(p,key,now,row,link,al,data) {
       savas('Gök Yarığı · Hafta sonu','rift',UNLOCK.rift);
       savas('Kül Kulesi · Kat '+((p.kule||0)+1)+' · '+KULE.energy+' enerji','kule',KULE.unlock);
       link('Şaman Yashka · Kristal Nöbeti','nobet');
+      link('Şaman Yashka · '+ANIT.name,'anit');
       return 'Zindanlar';
+    case 'yashka':
+      link(NOBET.name+' · Kül Kristali’ni koru','nobet');
+      link(ANIT.name+' · '+ANIT.mon,'anit');
+      return 'Şaman Yashka';
+    case 'anitKurallar':
+      row(ANIT.side+' kişilik iki takım · '+ANIT.rounds+' raunt. Her canlı kahraman rauntta bir kez oynar.');
+      row('İki taraf da anıta saldırabilir. Diğer kahramanları yapay zekâ yönetir.');
+      row('Rakip başına 1 puan ve +'+ANIT.reward.perKill+' Şan. Düşen kahraman '+ANIT.respawn+' raunt sonra tam canla döner.');
+      row('Anıt her '+ANIT.regenEvery+' rauntta canının %'+Math.round(ANIT.regenPct*100)+'’ini yeniler.');
+      row('Anıt yıkılırsa toplam anıt hasarının en az %50,1’ini veren taraf kazanır.');
+      row('Bu eşik aşılmazsa veya anıt ayaktaysa önce puana, eşitlikte anıt hasarına bakılır.');
+      row('Hasar da eşitse savunan takım kazanır.');
+      return ANIT.mon+' · Kurallar';
     case 'monument':
       savas('Haftalık Taş Yemini','yemin',YEMIN.unlock);
       return 'Taş Yemini';

@@ -146,6 +146,12 @@ function panel(p,key,now,data) {
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
     if(data.mode==='nobet' && data.nobet) puan='Nöbet · '+data.nobet.w+' dalga · '+data.nobet.d+' hasar';
+    if(data.mode==='anit' && data.anit) {
+      const a=data.anit;
+      puan='Puan '+a.pts.A+'–'+a.pts.B+' · Anıt payın %'+String(a.share).replace('.',',');
+      return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:false,
+        anit:(a.monDown?'Anıt yıkıldı':'Anıt ayakta')+' · Hasar '+a.dmg.A+' / '+a.dmg.B});
+    }
     if(data.mode==='siege') puan='Hisar · '+data.score+' kuşatma puanı';
     return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
   }
@@ -355,6 +361,9 @@ function panel(p,key,now,data) {
       if(key==='nobet') {
         nobet=kristalNobeti(p,now,data,row);
         baslik=nobet.baslik;
+      } else if(key==='anit') {
+        vs=anitOnizle(p,now,row,link);
+        baslik=vs.baslik;
       } else if(key.startsWith('vs:')) {
         vs=seferOnizle(p,key,now,data,row,link);
         baslik=vs?.baslik||'Sefer kapalı';

@@ -101,6 +101,8 @@ for(const id of portreler) {
   if(!/^[a-z0-9_]+$/.test(id)) throw Error('Sefer kimliği '+id);
   yaz('Resources/KorantSefer/'+id,'yaratik:'+id);
 }
+for(const [h,ad] of [['sancak','elentha'],['ocak','kragmir']])
+  yaz('Resources/KorantSefer/anit_'+h,'ui:prop_banner_'+ad+'_512');
 for(const ad of ['vs_amblem','vs_bg_ally','vs_bg_enemy']) {
   const yol='img/p27/'+ad+'.webp';
   dosyalar.set(yol,oku(yol));
@@ -123,7 +125,7 @@ seferSimgeleri(veri('p35-v15','V15').ortak,'3a770f2ab2b89f39504d39817ca2b0931ca0
 seferSimgeleri(veri('p35-v13','V13').ek,'12d37df170a79c91644f75587ec601cc7658c5debd0843bd8e2aed9c4f01152a',{seal:'tas-yemini-muhur'});
 yaz('Resources/KorantSefer/gear','kit:odul_sandigi_acik_v12');
 console.log('T21 · '+portreler.length+' yaratık portresi');
-console.log('T25 · '+rakipler.size+' sefer rakibi, VS amblemi, iki zemin ve beş ganimet simgesi');
+console.log('T25 · '+rakipler.size+' sefer rakibi, VS amblemi, iki sancak, iki zemin ve beş ganimet simgesi');
 // Node 24'te eşzamanlı stdin soketi FFmpeg'in EOF beklemesine yol açabiliyor.
 function donustur(b) {
   const gecici=mkdtempSync(resolve(tmpdir(),'korant-resim-'));
