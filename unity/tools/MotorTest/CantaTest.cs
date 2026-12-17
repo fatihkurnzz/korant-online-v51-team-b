@@ -194,6 +194,8 @@ static class CantaTest
             ((string)ors[1]["uyari"]).Contains("#2"),"Örs seçili örneği");
         Red(bas,"no-stone");
         p["stones"][0]=50;
+        p["charms"]=1;
+        p["embers"]=1;
         motor.DepoYukle(depo.ToJsonString());
         string ilk=motor.DepoJson();
         var onay=new TekOnay<string>();
@@ -215,19 +217,51 @@ static class CantaTest
             var sonuc=JsonNode.Parse(yanit.SonucJson);
             Kontrol((string)sonuc["out"]=="drop","Beklenen başarısızlık "+yanit.SonucJson);
             File.WriteAllText(Path.Combine(klasor,"dunya0.v51.tmp"),"kesinti");
+            int ikinciUcret=0, ikinciTas=0;
             var tekrar=await YerelDunya.Ac(klasor,mod);
             try
             {
-                var okuma=await tekrar.Gonder(tekrar.YeniEkran(),1,"{\"type\":\"ping\"}",ortam.Simdi+10000,24);
+                var yeniEkran=tekrar.YeniEkran();
+                var okuma=await tekrar.Gonder(yeniEkran,1,"{\"type\":\"ping\"}",ortam.Simdi+10000,24);
                 var son=JsonNode.Parse(okuma.DurumJson);
                 Kontrol((int)son["akce"]==500000-(int)sonuc["fee"] &&
                     (int)son["stones"][0]==50-(int)sonuc["stones"] &&
                     (int)son["items"][1]["p"]==8 && (int)son["items"][0]["r"]==1 &&
                     (int)son["toz"]==123,"Tek harcama, eski haklar ve başarısız güçlendirme");
+                Kontrol((int)son["charms"]==1 && (int)son["embers"]==1,"Seçilmemiş destek korunmalı");
+                var menu=JsonNode.Parse(await tekrar.Menu(yeniEkran,okuma.DurumJson,"anvil",ortam.Simdi+10000));
+                var secenek=menu["rows"][1]["ors"]["denemeler"].AsArray().Single(x=>(bool)x["muska"] && (bool)x["koz"]);
+                string destekli=(string)secenek["komut"];
+                onay.Ac(destekli);
+                onay.Vazgec();
+                Kontrol(onay.Al()==null,"Destekli denemeden vazgeçme");
+                onay.Ac(destekli);
+                // +8'de 12 tohumunun zarı 0,288. Közle başarı %30, sade denemede %25.
+                var ikinci=await tekrar.Gonder(yeniEkran,1,onay.Al(),ortam.Simdi+15000,12);
+                Kontrol(ikinci.Tamam && onay.Al()==null,"Destekli denemede çift harcama");
+                var basari=JsonNode.Parse(ikinci.SonucJson);
+                Kontrol((string)basari["out"]=="ok" && (int)basari["plus"]==9,"Köz ile başarı "+ikinci.SonucJson);
+                ikinciUcret=(int)basari["fee"];
+                ikinciTas=(int)basari["stones"];
             }
             finally { await tekrar.Kapat(); }
+            var sonAcilis=await YerelDunya.Ac(klasor,mod);
+            try
+            {
+                long e=sonAcilis.YeniEkran();
+                var g=await sonAcilis.Gonder(e,1,"{\"type\":\"ping\"}",ortam.Simdi+20000,24);
+                var kayit=JsonNode.Parse(g.DurumJson);
+                var menu=JsonNode.Parse(await sonAcilis.Menu(e,g.DurumJson,"anvil",ortam.Simdi+20000));
+                Kontrol((int)kayit["akce"]==500000-(int)sonuc["fee"]-ikinciUcret &&
+                    (int)kayit["stones"][0]==50-(int)sonuc["stones"]-ikinciTas &&
+                    (int)kayit["charms"]==0 && (int)kayit["embers"]==0 &&
+                    (int)kayit["items"][1]["p"]==9 && (int)kayit["items"][0]["r"]==1 &&
+                    (int)kayit["toz"]==123 && menu["rows"][1]["ors"]["denemeler"].AsArray().Count==1,
+                    "Yeniden açılışta kalan malzeme, örnek ve kazanılmış haklar");
+            }
+            finally { await sonAcilis.Kapat(); }
         }
         finally { if(Directory.Exists(klasor)) Directory.Delete(klasor,true); }
-        Console.WriteLine("T41/T53 · r=1, ret, vazgeçme, tek onay, düşüş ve yeniden açma GEÇTİ");
+        Console.WriteLine("T41/T53 · r=1, ret, vazgeçme, tek onay, düşüş, muska ve közle başarı, iki kez yeniden açma GEÇTİ");
     }
 }

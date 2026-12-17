@@ -20,6 +20,7 @@ function yenilemeAni(key,now,p) {
     return son;
   }
   switch(key) {
+    case 'anvil': return slotStart(slotOf(now)+1);
     case 'arena': {
       const bedelsiz=ucretsizMeydan(p), bitis=p.premium?.until;
       let son=nextDayAt(now);

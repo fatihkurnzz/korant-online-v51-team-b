@@ -6,7 +6,7 @@ namespace Korant.Motor
         // Görünüm yalnız kayıt kopyasından üretilir. Komutlar yine world.dispatch üzerinden yürür.
         const string MenuKaynagi = @"
 import { mainHero, mainId, clsOf } from './roster.js';
-import { SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf } from './items.js';
+import { SLOTS,itemBase,sellPrice,dustYield,upOdds,upFee,UP_STONES,STONES,stoneGrade,maxPlusOf,SAFE_PLUS,UP_CHANCE } from './items.js';
 import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { used } from './util.js';
 import { MOBS,zoneMobs } from './zones.js';
@@ -16,7 +16,7 @@ import { SKILLS } from './skills.js';
 import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,BAG_LIMIT,freeSpinLeft } from './content.js';
-import { fogNow } from './realm.js';
+import { fogNow,slotStart,slotOf } from './realm.js';
 function odulSatirlari(data) {
     const ad={dust:'Toz',charm:'Muska',ember:'Kor',akce:'Akçe',yakut:'Yakut',san:'Şan',
       ore:'Cevher',seal:'Mühür Taşı',energy:'Enerji',nisan:'Nişan',berat:'Yoldaş Beratı',
@@ -30,6 +30,28 @@ function odulSatirlari(data) {
       return (isim||'Ödül')+' ×'+(x.n??1);
     });
     return satirlar;
+}
+// Yalnız kullanılabilen seçimleri sun. Bedel, olasılık ve komut aynı eşya örneğine aittir.
+function orsTeklifi(p,it,ad,now) {
+  const g=stoneGrade(it), n=UP_STONES[it.p], fee=upFee(it,p), fog=fogNow(now);
+  const muska=p.charms||0, koz=p.embers||0, tas=p.stones[g];
+  const eksik=p.lvl<UNLOCK.anvil?'Örs Sv. '+UNLOCK.anvil+' ile açılır.':
+    tas<n?(n-tas)+' '+STONES[g].name+' eksik.':p.akce<fee?(fee-p.akce)+' Akçe eksik.':'';
+  const ozet=ad+' › +'+(it.p+1)+' · #'+it.id+'\n'+fee+' Akçe · '+n+' '+STONES[g].name+' (elde '+tas+')';
+  const denemeler=[];
+  const yuzde=x=>'%'+String(Math.round(x*1000)/10).replace('.',',');
+  for(const charm of [false,true]) {
+    if(charm && (it.p<=SAFE_PLUS || muska<1)) continue;
+    for(const ember of [false,true]) {
+      if(ember && (UP_CHANCE[it.p]>=1 || koz<1)) continue;
+      const o=upOdds(it,{charm,ember,fog});
+      const olasilik=(fog?'Sis · ':'')+'Başarı '+yuzde(o.ok)+(o.drop?' · Seviye kaybı '+yuzde(o.drop):
+        o.safe?' · Muska koruması':o.stay?' · Seviye kaybı yok':'');
+      const komut=JSON.stringify({type:'anvil.upgrade',id:it.id,charm,ember});
+      denemeler.push({muska:charm,koz:ember,olasilik,komut});
+    }
+  }
+  return {muska,koz,eksik,ozet,denemeler};
 }
 function panel(p,key,now,data) {
   if(key==='savasOdulu') {
@@ -81,8 +103,9 @@ function panel(p,key,now,data) {
         if(key==='canta') row(ad,slot?'Çıkar':'Kuşan',slot?{type:'item.unequip',slot}:{type:'item.equip',id:it.id});
         else if(it.p>=maxPlusOf(it)) row(ad,'En yüksek');
         else {
-          const g=stoneGrade(it), n=UP_STONES[it.p], odds=upOdds(it,{fog:fogNow(now)});
-          row(ad,'Güçlendir',{type:'anvil.upgrade',id:it.id},'',ad+' · #'+it.id+'  ·  '+upFee(it,p)+' Akçe  ·  '+n+' '+STONES[g].name+' ('+p.stones[g]+' var) · %'+Math.round(100*odds.ok)+' başarı'+(odds.drop?' · Seviye düşebilir':''));
+          const ors=orsTeklifi(p,it,ad,now), sade=ors.denemeler[0];
+          row(ad,'Güçlendir',null,'',ors.ozet+'\n'+sade.olasilik);
+          Object.assign(rows[rows.length-1],{ors,komut:sade.komut});
         }
         const secim=rows[rows.length-1];
         if(key==='canta' && !equipped.has(it.id)){
@@ -230,7 +253,7 @@ function panel(p,key,now,data) {
   const hud={ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
     enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
   const yenile=nobet?.yenile??yenilemeAni(key,now,p);
-  const sayac=nobet?nobet.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
+  const sayac=key==='anvil'?'Hava':nobet?nobet.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   return JSON.stringify({rows,step,baslik,hud,vs,yenile,sayac,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";

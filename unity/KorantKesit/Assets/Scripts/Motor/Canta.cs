@@ -18,6 +18,15 @@ namespace Korant.Motor
 
         public static int SonSayfa(int adet) => Math.Max(0, (adet - 1) / Kapasite);
 
+        // Örste sayfa değişmişse çantaya dönerken seçili eşyanın yeni konumunu bul.
+        public static int EsyaSayfasi(int adet,int onceki,int id,Func<int,int> kimlik)
+        {
+            if (id > 0)
+                for (int i = 0; i < adet; i++)
+                    if (kimlik(i) == id) return i / Kapasite;
+            return Math.Max(0, Math.Min(onceki, SonSayfa(adet)));
+        }
+
         // Aynı tabanın farklı örnekleri aynı simgeyi taşır. Seçim yalnız örnek kimliğidir.
         public static int Secim(int adet, int sayfa, int id, Func<int,int> kimlik)
         {
@@ -27,6 +36,27 @@ namespace Korant.Motor
                 if (kimlik(i) == id) return i - ilk;
             return 0;
         }
+    }
+
+    [Serializable]
+    public sealed class OrsDenemesi
+    {
+        public bool muska, koz;
+        public string olasilik, komut;
+    }
+
+    [Serializable]
+    public sealed class OrsTeklifi
+    {
+        public int muska, koz;
+        public string eksik, ozet;
+        public OrsDenemesi[] denemeler;
+
+        public OrsDenemesi Bul(bool muskaSecili, bool kozSecili) =>
+            denemeler == null ? null : Array.Find(denemeler, d =>
+                d.muska == muskaSecili && d.koz == kozSecili);
+
+        public bool Onaylanabilir => string.IsNullOrEmpty(eksik) && Bul(false,false) != null;
     }
 
     // Ana UI iş parçacığında, asenkron gönderimden önce onayı tüket.

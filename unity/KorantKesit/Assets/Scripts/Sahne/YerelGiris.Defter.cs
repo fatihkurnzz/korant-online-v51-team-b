@@ -13,6 +13,7 @@ namespace Korant.Sahne
         [Serializable] class Secenek
         {
             public string ikon,sat,parcala;
+            public OrsTeklifi ors;
             public int esyaId,gerek,akce,toz;
             public bool takili;
             public long son;
@@ -114,6 +115,7 @@ namespace Korant.Sahne
             bildirim=Yazi(p,"",.16f,.128f,.68f,.095f,21);
             onay=Tus(p,"Onayla",.67f,.28f,.28f,Canta.GezintiBoy,()=>Calistir(()=>Uygula(bekleyen.Al())));
             vazgec=Tus(p,"Vazgeç",.05f,.28f,.28f,Canta.GezintiBoy,DefterGeri);
+            OrsOnayKur(p);
             Ekler(p);
             defter.SetActive(false);
         }
@@ -128,6 +130,7 @@ namespace Korant.Sahne
             }
             KarsilasmaKapat();
             CantaBosalt();
+            OrsOnayKapat();
             seciliEsya=0;
             gecmis.Clear();
             bekleyen.Vazgec();
@@ -182,8 +185,9 @@ namespace Korant.Sahne
             if(kapandi || !dunya.Guncel(istek)) return false;
             icerik=JsonUtility.FromJson<Sayfa>(json);
             SehirGuncelle(icerik.hud);
-            if(bolum!=k && !(bolum=="canta" && k=="anvil" || bolum=="anvil" && k=="canta"))
-                seciliEsya=0;
+            if((k=="canta" || k=="anvil") && (bolum=="canta" || bolum=="anvil"))
+                no=Canta.EsyaSayfasi(icerik.rows.Length,no,seciliEsya,i=>icerik.rows[i].esyaId);
+            else seciliEsya=0;
             bolum=k;
             ZorlukSakla(k);
             sayfa=no;
@@ -216,6 +220,7 @@ namespace Korant.Sahne
             long once=ekran;
             if(await Getir(bolum,ToplulukSorgusu.Oku(bolum)!=null,sayfa))
                 bildirim.text=bolum switch {
+                    "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",
                     "arena"=>"Liste bedelini ve haklarını kontrol et.",
                     "hisar" or "k_av"=>"Kuşatma bilgileri güncellendi.",
@@ -237,6 +242,7 @@ namespace Korant.Sahne
             kemer.sprite=kabuk[halk+2];
             yollar.SetActive(false);
             bekleyen.Vazgec();
+            OrsOnayKapat();
             onay.SetActive(false);
             vazgec.SetActive(false);
             yaz.SetActive(false);
@@ -332,7 +338,8 @@ namespace Korant.Sahne
                 await HedefAc(s.hedef);
                 return;
             }
-            if(string.IsNullOrEmpty(s.uyari)) { await Uygula(s); return; }
+            if(bolum=="anvil" && (s.esyaId!=seciliEsya || s.ors?.Bul(false,false)==null)) return;
+            if(string.IsNullOrEmpty(s.uyari) && bolum!="anvil") { await Uygula(s); return; }
             OnayIste(s);
         }
         async Task HedefAc(string hedef)
@@ -345,11 +352,17 @@ namespace Korant.Sahne
         {
             cantaAlan.SetActive(false);
             KarsilasmaKapat();
-            bekleyen.Ac(s);
             vazgec.SetActive(true);
             GizleSatir();
-            uyari.text=s.uyari;
             onay.SetActive(true);
+            if(bolum=="anvil")
+            {
+                orsTeklifi=s.ors;
+                OrsSec(false,false);
+                return;
+            }
+            bekleyen.Ac(s);
+            uyari.text=s.uyari;
         }
         async Task Uygula(Secenek s)
         {

@@ -72,6 +72,57 @@ namespace Korant.Sahne
             cantaAlan.SetActive(false);
         }
 
+        OrsTeklifi orsTeklifi;
+        OrsDenemesi deneme;
+        GameObject muskaTus, kozTus;
+        Text orsOzet;
+
+        void OrsOnayKur(Transform p)
+        {
+            orsOzet=Yazi(p,"",.055f,.606f,.89f,.216f,24);
+            muskaTus=Tus(p,"Uğur Muskası",.055f,.445f,.43f,Canta.GezintiBoy,
+                ()=>OrsSec(!deneme.muska,deneme.koz));
+            kozTus=Tus(p,"Tav Közü",.515f,.445f,.43f,Canta.GezintiBoy,
+                ()=>OrsSec(deneme.muska,!deneme.koz));
+            OrsOnayKapat();
+        }
+
+        void OrsOnayKapat()
+        {
+            orsTeklifi=null;
+            deneme=null;
+            orsOzet.text="";
+            muskaTus.SetActive(false);
+            kozTus.SetActive(false);
+            onay.GetComponent<Button>().interactable=true;
+        }
+
+        void OrsSec(bool muska,bool koz)
+        {
+            var secim=orsTeklifi.Bul(muska,koz);
+            if(secim==null) return;
+            deneme=secim;
+            void Malzeme(GameObject tus,string ad,string etki,int adet,bool secili,bool uygun)
+            {
+                tus.SetActive(true);
+                var buton=tus.GetComponent<Button>();
+                buton.interactable=uygun;
+                var etiket=tus.GetComponentInChildren<Text>(true);
+                etiket.text=ad+" · "+adet+"\n"+(secili?"1 adet kullanılacak":
+                    uygun?etki:adet==0?"Elinde yok":"Gerekmiyor");
+                etiket.color=secili?Altin:Color.white;
+                tus.GetComponent<RawImage>().texture=secili?dugme[halk]:satir[halk];
+            }
+            Malzeme(muskaTus,"Uğur Muskası","Kaybı önle",orsTeklifi.muska,muska,orsTeklifi.Bul(!muska,koz)!=null);
+            Malzeme(kozTus,"Tav Közü","Şansı artır",orsTeklifi.koz,koz,orsTeklifi.Bul(muska,!koz)!=null);
+            orsOzet.text=orsTeklifi.ozet+"\n"+deneme.olasilik;
+            bildirim.text=orsTeklifi.eksik;
+            bool yeterli=orsTeklifi.Onaylanabilir;
+            onay.GetComponent<Button>().interactable=yeterli;
+            // Seçenekleri asıl satıra yazma. Vazgeçip tekrar açıldığında sarf seçilmemiş olur.
+            bekleyen.Ac(new Secenek {esyaId=seciliEsya, uyari=orsOzet.text, komut=yeterli?deneme.komut:""});
+        }
+
         void Kaldir(bool sat)
         {
             if(!cantaAlan.activeSelf || bolum!="canta" || seciliYuva<0) return;
