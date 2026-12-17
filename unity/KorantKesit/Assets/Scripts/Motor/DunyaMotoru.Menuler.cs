@@ -205,8 +205,8 @@ function panel(p,key,now,data) {
       row(rankName(rankIdx(p)),sanTotal(p)+' Şan');
       row(siradaki?'Sonraki rütbe · '+rankName(siradaki.i):'En yüksek rütbe',siradaki?siradaki.need+' Şan kaldı':'Han');
       row('Savaş gücü · '+partyPower(p),'Eşya Sv. '+itemLevel(p),null,'ekipman');
-      row('Zafer · '+st.wins+' / '+st.battles,oran(st.wins,st.battles));
-      row('Meydan puanı',String(p.arena?.rating??0));
+      row('Zafer · '+st.wins+' / '+st.battles,oran(st.wins,st.battles),null,'raporlar');
+      row('Meydan puanı',String(p.arena?.rating??0),null,p.lvl>=UNLOCK.arena?'sezon':'');
       row('Örs · '+st.upOk+' / '+(st.upOk+st.upFail),oran(st.upOk,st.upOk+st.upFail));
       row('Başarım kademeleri',kademe+' / '+toplam,null,'unvan');
       row('Çanta',p.items.length+' / '+BAG_LIMIT,null,'canta');

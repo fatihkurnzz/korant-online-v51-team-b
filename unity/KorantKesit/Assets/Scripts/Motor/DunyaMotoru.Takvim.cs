@@ -42,6 +42,9 @@ function akinPanosu(p,key,now,data,row,link) {
 }
 
 function yenilemeAni(key,now,p) {
+  if(key.startsWith('kanDavasi:')) key='kanDavasi';
+  if(key==='sezon'||key==='sezonSira'||key==='sezonSon'||key==='sezonGecmis')
+    return Math.min(nextWeekAt(now),seasonEndAt(now));
   if(key.startsWith('asama:')) return nextDayAt(now);
   if(key==='anit'||key==='banner'||key.startsWith('avci:')||key.startsWith('avciBilgi:')||key.startsWith('vs:')) {
     let son=nextDayAt(now);

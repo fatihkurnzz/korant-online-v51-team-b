@@ -258,7 +258,9 @@ namespace Korant.Sahne
             // Eski onayı yeni dönemin harcamasına taşıma.
             bekleyen.Vazgec();
             long once=ekran;
-            if(await Getir(bolum,ToplulukSorgusu.Oku(bolum)!=null,sayfa))
+            // Sezon kapanışında salt okunur sıralamadan önce oyuncunun haftasını ve ödül postasını işle.
+            bool saltOku=!bolum.StartsWith("sezon",StringComparison.Ordinal) && ToplulukSorgusu.Oku(bolum)!=null;
+            if(await Getir(bolum,saltOku,sayfa))
                 bildirim.text=bolum switch {
                     "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",

@@ -45,11 +45,12 @@ function rakipEngeli(p,o,hak) {
   return sameRace(o.faction,p.faction)?'Aynı halk':!hak?'Hak bitti':
     o.id!=null&&vsUsed(p,o.id)>=GUARD.arenaSameOpp?'Rakip sınırı':'';
 }
-function kanDavasi(p,now,row,data) {
+function kanDavasi(p,now,row,data,id) {
   const hak=meydanHakki(p,now);
   row(hak+' hak · Savaşa girince 1 hak kullanılır');
-  if(!data.feud.length) row('Rövanş bekleyen rakip yok');
-  for(const x of data.feud){
+  const liste=id?data.feud.filter(x=>x.id===id):data.feud;
+  if(!liste.length) row(id?'Bu rakip artık Kan Davası listesinde yok.':'Rövanş bekleyen rakip yok');
+  for(const x of liste){
     const engel=x.gone?'Kaydı yok':rakipEngeli(p,x,hak);
     const neden=x.src==='def'?'Savunmanı aştı':'Seni yendi';
     const zaman=new Date(x.at+3*3600000);
@@ -79,6 +80,8 @@ function meydan(p,now,row,data) {
   row('Sancak Savaşı · 3 kontrol noktası','Karşılaşma',null,'banner');
   row('Canlı Meydan · Süreli düello','Aç',null,'canli');
   row('Kan Davası · Seni yenenler','Aç',null,'kanDavasi');
+  row('Savunmana yapılan saldırılar','Raporlar',null,'savunmalar');
+  row('Sezon sonuçları ve ödüller','Sezon',null,'sezon');
   row('Meydan Marketi · '+p.san+' Şan','Aç',null,'meydanMarket');
   const kilit=p.lvl<UNLOCK.hall;
   row('Şan Dükkânı · Kalıcı bonuslar',kilit?'Sv. '+UNLOCK.hall:'Aç',null,kilit?'':'sanDukkan');
@@ -172,6 +175,8 @@ function topluluk(p,key,now,row,link,data) {
         row((x.from?x.from+' · ':'')+x.text,alma?'Teslim al':'',alma?{type:'mail.claim',id:x.id}:null);
       }
       if(!data.mail.length) row('Posta kutusu boş.');
+      link('Savaş raporlarım','raporlar');
+      link('Savunma raporlarım','savunmalar');
       return 'Posta';
     case 'arkadas':
       for(const x of data.in) {
@@ -252,7 +257,11 @@ function topluluk(p,key,now,row,link,data) {
     }
     case 'hisar': return hisarTablosu(data,now,row);
     case 'arena': return meydan(p,now,row,data);
-    case 'kanDavasi': return kanDavasi(p,now,row,data);
+    case 'kanDavasi': return kanDavasi(p,now,row,data,a);
+    case 'raporlar': case 'savunmalar': return raporListesi(k==='savunmalar',data,row);
+    case 'rapor': case 'raporTur': case 'raporBirim': return raporDetayi(key,data,now,row,link);
+    case 'sezon': case 'sezonSira': case 'sezonSon': case 'sezonGecmis': case 'sezonOdul':
+      return sezonEkrani(k,p,now,data,row,link);
     case 'meydanMarket': case 'sanDukkan': return sanAlisverisi(p,key,row);
     case 'meydanKural': return meydanKurallari(row);
     case 'klan':

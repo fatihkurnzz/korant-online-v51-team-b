@@ -51,6 +51,7 @@ static class Program
         if (Array.IndexOf(args, "--anit") >= 0) { AnitTest.Sina(Kok,moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--nobet") >= 0) { NobetTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--meydan") >= 0) { MeydanTest.Sina(moduller); return 0; }
+        if (Array.IndexOf(args, "--rapor") >= 0) { RaporTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--sefer") >= 0) { SeferTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--uzman") >= 0) { UzmanlikTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--profil") >= 0) { ProfilTest.Sina(Kok,moduller); return 0; }
@@ -73,6 +74,7 @@ static class Program
         UzmanlikTest.Sina(Kok,moduller);
         SeferTest.Sina(moduller);
         MeydanTest.Sina(moduller);
+        RaporTest.Sina(moduller);
         NobetTest.Sina(Kok,moduller);
         BaskinTest.Sina(Kok,moduller).GetAwaiter().GetResult();
         AvciTest.Sina(Kok,moduller);

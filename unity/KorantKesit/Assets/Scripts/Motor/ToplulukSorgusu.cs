@@ -21,6 +21,18 @@ namespace Korant.Motor
 
         public static string Oku(string k)
         {
+            if(k.StartsWith("rapor:",StringComparison.Ordinal) || k.StartsWith("raporTur:",StringComparison.Ordinal) ||
+                k.StartsWith("raporBirim:",StringComparison.Ordinal))
+            {
+                var m=Regex.Match(k,@"\A[^:]+:[0-9]{1,15}:([0-9]{1,15}:[0-9]|d:[0-9]{1,15}:[0-9a-z]{9,20})\z");
+                if(!m.Success) throw new ArgumentException("Geçersiz savaş raporu.");
+                return "{\"type\":\"report.get\",\"id\":\""+m.Groups[1].Value+"\"}";
+            }
+            if(k.StartsWith("kanDavasi:",StringComparison.Ordinal))
+            {
+                if(!Karakter(k.Substring("kanDavasi:".Length))) throw new ArgumentException("Geçersiz rakip.");
+                k="kanDavasi";
+            }
             if (k.StartsWith("kart:",StringComparison.Ordinal))
             {
                 string id=k.Substring(5);
@@ -40,6 +52,8 @@ namespace Korant.Motor
                 "baskin" or "baskinSira" or "baskinOdul"=>"baskin.view",
                 "akin" or "akinSira"=>"akin.view",
                 "kanDavasi"=>"feud.list",
+                "raporlar" or "savunmalar"=>"report.list",
+                "sezon" or "sezonSira" or "sezonSon"=>"season.view",
                 "arena"=>"arena.list","hisar"=>"hisar.view","nobet"=>"nobet.view","ilan"=>"market.list","benim"=>"market.mine",
                 "k_hq" or "k_gorev" or "k_av" or "k_sancak" or "k_dukkan" or "k_hazine" or "uyeler"=>"clan.view",
                 _=>null

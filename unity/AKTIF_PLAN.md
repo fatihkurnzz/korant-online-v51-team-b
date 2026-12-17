@@ -135,6 +135,8 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 | `liveFind`, ardından `vsStart` | Meydan → Canlı Meydan → Rakip ara → Düello | 15/30 saniye, arka plandan dönüş ve tek hamle |
 | `feudGo`, ardından `arenaVs` | Meydan → Kan Davası → Rövanş → İlk rakip → Onay | Savunma raporundan seçim, vazgeçme ve geri dönüş |
 | `mzBuy` ve `hallUp` | Meydan → Meydan Marketi veya Şan Dükkânı | Gün değişiminde eski onayı iptal et, Şan ve ürün adlarını cihazda kontrol et |
+| `reports`, `repOpen`, `repSub`, `repList` | Posta → Savaşlarım veya Savunmalarım, Meydan → Savunmalarım, Kariyer → Zafer | Uzun tur kayıtları, geri dönüş ve saldıranı Kan Davası'nda bulma |
+| `season`, `seasonTitle` | Meydan → Sezon veya Kariyer → Meydan puanı | Haftalık sayaç, kapanış postası, unvan ve önceki sıralama |
 | `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Seferi | Altı iz düğmesi, ayrıntıdan dönüş ve kısmi sonuç kartı cihazda sınanacak |
 
 Sabit kaynakta Mini Dizi anahtarı `SERIES_ACIK=false`. Geçici V7 karşılaştırmasında bulunmayan beş `series*` adı bu kapalı özelliğe aittir. Seri savaşın `battle.sweep` yolunu ayrı tut. Fable son tesliminde etkin yolları yeniden karşılaştır.
@@ -144,6 +146,12 @@ Sabit kaynakta Mini Dizi anahtarı `SERIES_ACIK=false`. Geçici V7 karşılaşt�
 `dotnet run -c Release --project unity/tools/MotorTest -- --avci` iki halkta sekiz rotanın tüm dalga kurulumlarını Node ile karşılaştırır. Dört örnek savaşı ilk hamleden sonra yeniden açar. Tam ve kısmi sonuçları, taşları, kayıtları, son hakkı ve ikinci ödülün reddini sınar.
 
 Unity ve cihazda üç aşamanın her birinde iki izi değiştir. Seçilmiş izlerin renk ve metinle ayırt edildiğini, 9–10. dalga zırh delme uyarısını, haftanın etkisini, yaratık havuzlarını ve son dalga kaptanını kontrol et. Ayrıntılardan ve giriş onayından geri dönünce rota ve hakları doğrula.
+
+### Savunma raporları ve sezon
+
+`dotnet run -c Release --project unity/tools/MotorTest -- --rapor` aynı yerel dünyadaki iki karakterin saldırı ve rövanşını oynatır. Savaşlar ve savunmalar için özet, iki tarafın birim dökümü ve tur kaydı açılır. Rapor kimliği ve zamanı birlikte denetlenir. Bir başkasının raporuna erişim, eski kayıt yuvası, yedi günlük liste sınırı ve başarılı savunma puanının Meydan açılınca bir kez verilmesi sınanır.
+
+Kapanış deneyi için iki karakterin puanları ile 9 ve 10 maçlık geçmişi geçici kayıtta hazırlanır. Ortak motor sıralamayı, yumuşak puan sıfırlamasını, ödül postasını ve unvanı belirler. İkinci teslim reddedilmelidir. Cihazda sezon açıkken pazartesi sınırından geçişi, uzun raporun son sayfasından geri dönmeyi ve arka plandan dönünce hakların güncellenmesini ayrıca sına.
 
 ### Kan Davası ve Şan
 
