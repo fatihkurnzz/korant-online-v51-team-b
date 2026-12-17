@@ -204,6 +204,9 @@ static class MenuTest
                 var sayfa=await Menu(k);
                 Bekle(sayfa.GetProperty("rows").GetArrayLength()>0 && sayfa.GetProperty("baslik").GetString()!="",k);
             }
+            var sehir=(await Menu("sehirMenu")).GetProperty("rows").EnumerateArray().ToArray();
+            Bekle(sehir.Any(x=>x.GetProperty("hedef").GetString()=="sesAyarlari") &&
+                sehir.Any(x=>x.GetProperty("hedef").GetString()=="karakterSec"),"Şehir ses ayarları ve dönüş");
             var erzak=(await Menu("kervan")).GetProperty("rows")[0];
             string komut=erzak.GetProperty("komut").GetString();
             Bekle(komut.Contains("shop.buy") && erzak.GetProperty("uyari").GetString().Contains("Yakut"),"Kervan onayı");

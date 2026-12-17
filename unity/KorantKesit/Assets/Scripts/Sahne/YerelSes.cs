@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Korant.Arayuz;
 using UnityEngine;
 
 namespace Korant.Sahne
@@ -15,13 +16,30 @@ namespace Korant.Sahne
             [NonSerialized] public float bekle;
         }
         [Serializable] sealed class Liste { public Olay[] olaylar; }
-        const string Anahtar="korant.ses.acik";
+        sealed class Dongu
+        {
+            public AudioSource kanal;
+            public string istenen,calan;
+            public void Durdur()
+            {
+                kanal.Stop();
+                kanal.clip=null;
+                calan=null;
+            }
+        }
+
         readonly Dictionary<string,Olay> olaylar=new Dictionary<string,Olay>();
         readonly AudioSource[] efektler=new AudioSource[8];
-        AudioSource muzik,sonuc;
-        string istenen,calan;
-        bool durdu;
-        public bool Acik { get; private set; }
+        readonly SesGrubu[] gruplar=new SesGrubu[8];
+        readonly float[] katsayilar=new float[8];
+        readonly Dongu muzik=new Dongu(), ortam=new Dongu();
+        AudioSource sonuc,konusma;
+        bool durdu,kirli;
+        float konusmaPayi;
+        public readonly SesAyarlari Ayar=new SesAyarlari();
+        public ZiyaretSesi Ziyaret { get; private set; }
+        public bool Acik=>!Ayar.Sessiz(SesGrubu.Genel);
+        public static double An=>Time.realtimeSinceStartupAsDouble;
 
         AudioSource Kaynak()
         {
@@ -33,10 +51,13 @@ namespace Korant.Sahne
 
         void Awake()
         {
-            Acik=PlayerPrefs.GetInt(Anahtar,1)!=0;
-            muzik=Kaynak();
-            muzik.loop=true;
+            Ayar.Oku(PlayerPrefs.GetInt);
+            Ziyaret=new ZiyaretSesi(Konus);
+            muzik.kanal=Kaynak();
+            ortam.kanal=Kaynak();
+            muzik.kanal.loop=ortam.kanal.loop=true;
             sonuc=Kaynak();
+            konusma=Kaynak();
             for(int i=0;i<efektler.Length;i++) efektler[i]=Kaynak();
             var veri=Resources.Load<TextAsset>("ses/olaylar");
             if(!veri) { Debug.LogWarning("Yerel sesler hazırlanmadı."); return; }
@@ -48,70 +69,132 @@ namespace Korant.Sahne
             }
         }
 
-        public void Degistir()
+        public void AyarDegisti()
         {
-            Acik=!Acik;
-            PlayerPrefs.SetInt(Anahtar,Acik?1:0);
+            kirli=true;
+            if(Ayar.Kazanc(SesGrubu.Genel)==0) Durdur();
+            else
+            {
+                if(Ayar.Kazanc(SesGrubu.Seslendirme)==0) konusma.Stop();
+                if(Ayar.Kazanc(SesGrubu.Savas)==0) sonuc.Stop();
+                for(int i=0;i<efektler.Length;i++)
+                    if(Ayar.Kazanc(gruplar[i])==0) efektler[i].Stop();
+            }
+        }
+        public void Kaydet()
+        {
+            if(!kirli) return;
+            Ayar.Yaz(PlayerPrefs.SetInt);
             PlayerPrefs.Save();
-            if(!Acik) Durdur();
+            kirli=false;
         }
 
         public void Muzik(string ad)
         {
-            istenen=ad;
+            muzik.istenen=ad;
             if(sonuc.isPlaying) sonuc.Stop();
+        }
+
+        public void Ortam(string ad)=>ortam.istenen=ad;
+
+        void Yurut(Dongu d,float hedef)
+        {
+            var s=d.kanal;
+            if(hedef<=0)
+            {
+                if(d.calan!=null) d.Durdur();
+                return;
+            }
+            if(d.calan!=d.istenen)
+            {
+                s.volume=Mathf.MoveTowards(s.volume,0,Time.unscaledDeltaTime);
+                if(s.isPlaying && s.volume>0) return;
+                d.Durdur();
+                d.calan=d.istenen;
+                if(d.calan==null || !olaylar.TryGetValue(d.calan,out var o)) return;
+                s.clip=Resources.Load<AudioClip>(o.yol);
+                s.volume=0;
+                if(s.clip) s.Play();
+            }
+            if(d.calan!=null)
+                s.volume=Mathf.MoveTowards(s.volume,hedef,Time.unscaledDeltaTime*(s.volume>hedef?3f:.65f));
         }
 
         void Update()
         {
             if(!Acik || durdu) return;
-            if(calan!=istenen)
-            {
-                muzik.volume=Mathf.MoveTowards(muzik.volume,0,Time.unscaledDeltaTime);
-                if(muzik.isPlaying && muzik.volume>0) return;
-                muzik.Stop();
-                calan=istenen;
-                if(calan==null || !olaylar.TryGetValue(calan,out var o)) return;
-                muzik.clip=Resources.Load<AudioClip>(o.yol);
-                muzik.volume=0;
-                if(muzik.clip) muzik.Play();
-            }
-            float hedef=sonuc.isPlaying ? .06f : .22f;
-            muzik.volume=Mathf.MoveTowards(muzik.volume,hedef,Time.unscaledDeltaTime*.5f);
+            bool replik=konusma.isPlaying;
+            Yurut(muzik,Ayar.Kazanc(SesGrubu.Muzik,replik)*(sonuc.isPlaying ? .17f : .63f));
+            Yurut(ortam,Ayar.Kazanc(SesGrubu.Ortam,replik)*.55f);
+            if(replik) konusma.volume=konusmaPayi*Ayar.Kazanc(SesGrubu.Seslendirme);
+            if(sonuc.isPlaying) sonuc.volume=.5f*Ayar.Kazanc(SesGrubu.Savas);
+            for(int i=0;i<efektler.Length;i++)
+                if(efektler[i].isPlaying) efektler[i].volume=Mathf.Clamp01(katsayilar[i]*Ayar.Kazanc(gruplar[i]));
+        }
+
+        bool Konus(string ad)
+        {
+            float ses=Ayar.Kazanc(SesGrubu.Seslendirme);
+            if(durdu || ses<=0 || !olaylar.TryGetValue(ad,out var o)) return false;
+            if(!o.klip) o.klip=Resources.Load<AudioClip>(o.yol);
+            if(!o.klip || o.klip.loadState==AudioDataLoadState.Failed) return false;
+            konusma.Stop();
+            konusma.clip=o.klip;
+            konusmaPayi=.95f*o.kazanc;
+            konusma.volume=ses*konusmaPayi;
+            konusma.Play();
+            return true;
         }
 
         public void Oynat(string ad)
         {
-            if(!Acik || durdu || ad==null || !olaylar.TryGetValue(ad,out var o) || o.bekle>Time.unscaledTime) return;
+            if(durdu || ad==null || !olaylar.TryGetValue(ad,out var o) || o.bekle>Time.unscaledTime) return;
+            var grup=SesAyarlari.Kanal(ad);
+            float ses=Ayar.Kazanc(grup);
+            if(ses<=0) return;
             bool bitis=ad=="bt.victory" || ad=="bt.defeat";
             AudioSource kanal=bitis?sonuc:null;
-            if(!bitis) foreach(var s in efektler) if(!s.isPlaying) { kanal=s; break; }
+            float katsayi=bitis ? .5f : o.kazanc*(grup==SesGrubu.Arayuz ? .55f : .75f);
+            if(!bitis) for(int i=0;i<efektler.Length;i++)
+            {
+                if(efektler[i].isPlaying) continue;
+                kanal=efektler[i];
+                gruplar[i]=grup;
+                katsayilar[i]=katsayi;
+                break;
+            }
             if(!kanal) return;
             if(!o.klip) o.klip=Resources.Load<AudioClip>(o.yol);
             if(!o.klip) return;
             o.bekle=Time.unscaledTime+(bitis?o.klip.length:.075f);
             kanal.clip=o.klip;
-            kanal.volume=Mathf.Clamp01(o.kazanc*(bitis ? .35f : ad.StartsWith("ui.",StringComparison.Ordinal) ? .31f : .42f));
+            kanal.volume=Mathf.Clamp01(katsayi*ses);
             kanal.Play();
         }
 
-        public void Kes()
+        // Geçişte muhafızın başlatma onayı bitirilebilir. Atlamada ise hiçbir ses sürmez.
+        public void SavasaGec()
         {
             foreach(var s in efektler) s.Stop();
             sonuc.Stop();
+            Ziyaret.Unut();
         }
-
+        public void Kes()
+        {
+            SavasaGec();
+            konusma.Stop();
+        }
         void Durdur()
         {
             Kes();
-            muzik.Stop();
-            calan=null;
+            muzik.Durdur();
+            ortam.Durdur();
         }
-
         void OnApplicationPause(bool durakla)
         {
             durdu=durakla;
-            if(durdu) Durdur();
+            if(durdu) { Kaydet(); Durdur(); }
         }
+        void OnDestroy()=>Kaydet();
     }
 }

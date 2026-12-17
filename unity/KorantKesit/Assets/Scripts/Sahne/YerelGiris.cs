@@ -160,6 +160,7 @@ namespace Korant.Sahne
             }
             if (!mesgul && !kapandi && !ad.isFocused && (girdi==null || !girdi.isFocused) && Geri())
             {
+                if(sesPaneli!=null && sesPaneli.activeSelf) { SesKapat(); return; }
                 if (oda!=null && oda.activeSelf) { Calistir(OdaCik); return; }
                 if (aktarKutu.activeSelf) { AktarVazgec(); return; }
                 if (form.activeSelf) FormGeri();
@@ -191,6 +192,8 @@ namespace Korant.Sahne
 
         void Goster(bool yeni)
         {
+            ses.Kes();
+            ses.Ortam(null);
             ses.Muzik("intro");
             ortam = null;
             if (diyar != null) diyar.SetActive(false);
@@ -235,17 +238,9 @@ namespace Korant.Sahne
         {
             ses=gameObject.AddComponent<YerelSes>();
             Kur();
-            Text etiket=null,ilkEtiket=null;
-            string SesYazisi()=>ses.Acik?"Ses açık":"Ses kapalı";
-            void SesDegistir()
-            {
-                ses.Degistir();
-                ilkEtiket.text=etiket.text=SesYazisi();
-            }
-            etiket=Tus(yuvalar.transform,SesYazisi(),.025f,.84f,.19f,.135f,SesDegistir).GetComponentInChildren<Text>(true);
-            ilkEtiket=Tus(form.transform,SesYazisi(),.62f,.863f,.155f,.135f,SesDegistir).GetComponentInChildren<Text>(true);
             DiyarKur();
             MuhurKur();
+            SesKur();
             js = new Dictionary<string,string>();
             var bilgi = new Korant.Savas.IndirmeSonucu();
             yield return AkisYukleyici.Moduller("js/liste.json", js, bilgi);

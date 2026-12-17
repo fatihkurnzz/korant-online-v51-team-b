@@ -43,7 +43,7 @@ function panel(p,key,now,data) {
     case 'sehirMenu':
       baslik='Şehir menüsü';
       link('Yetenekler','skills');link('Posta','posta');link('Başarımlar ve unvanlar','unvan');
-      link('Topluluk','sosyal');row('Karakter seçimi','Dön',null,'karakterSec');
+      link('Topluluk','sosyal');link('Ses ayarları','sesAyarlari');row('Karakter seçimi','Dön',null,'karakterSec');
       break;
     case 'karakter':
       baslik=p.name+' · Sv. '+p.lvl;

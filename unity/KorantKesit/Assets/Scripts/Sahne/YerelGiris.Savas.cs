@@ -46,7 +46,8 @@ namespace Korant.Sahne
                 if (!yon || !hud) throw new InvalidOperationException("Savaş bileşenleri eksik.");
                 bool cik=false;
                 SavasSonucu sonuc=null;
-                ses.Kes();
+                ses.SavasaGec();
+                ses.Ortam(null);
                 ses.Muzik("m05_pve_farm");
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;

@@ -79,6 +79,9 @@ namespace Korant.Sahne
             kisi.enabled=false;
             HaritaAc(orman || acik!=null ? null : p);
             ses.Muzik(orman?"m03_acik_dunya_kesif":halk==1?"m02_kragmir_baskent":"m01_elentha_baskent");
+            if(orman) ses.Ortam("amb_acik_dunya_kesif");
+            else if(rota!=null) KentSesi();
+            else ses.Ortam(null);
             ortam=orman?koru[halk]:sehir[halk];
             Fon();
             diyar.SetActive(true);

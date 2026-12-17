@@ -9,6 +9,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         enum Kaldirma { Yok, Sat, Parcala }
+        [Serializable] class KomutAdi { public string type; }
         [Serializable] class Secenek
         {
             public string ikon,sat,parcala;
@@ -132,6 +133,12 @@ namespace Korant.Sahne
         void KapatDefter()
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
+            if(defter.activeSelf)
+            {
+                ses.Ziyaret.Cik(YerelSes.An);
+                ses.Oynat("ui.close");
+                KentSesi();
+            }
             CantaBosalt();
             seciliEsya=0;
             gecmis.Clear();
@@ -184,6 +191,9 @@ namespace Korant.Sahne
             bolum=k;
             sayfa=no;
             pencere.SetActive(false);
+            if(!defter.activeSelf) ses.Oynat("ui.open");
+            ses.Ziyaret.Gir(halk==1,k,YerelSes.An);
+            KentSesi(k);
             defter.SetActive(true);
             defter.transform.SetAsLastSibling();
             rehberTus.SetActive(!string.IsNullOrEmpty(icerik.step));
@@ -261,6 +271,7 @@ namespace Korant.Sahne
         {
             var s=icerik.rows[sayfa*(cantaAlan.activeSelf?YuvaSayisi:satirTus.Length)+i];
             if(s.hedef!=null && (s.hedef.StartsWith("yaz:") || s.hedef.StartsWith("fiyat:"))) { YazAc(s.hedef); return; }
+            if(s.hedef=="sesAyarlari") { SesAc(); return; }
             if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
             if(s.hedef=="kapat") { KapatDefter(); return; }
             if(!string.IsNullOrEmpty(s.hedef))
@@ -295,10 +306,13 @@ namespace Korant.Sahne
             if(kapandi || !dunya.Guncel(r)) return;
             if(!r.Tamam) { Doldur(); bildirim.text=r.Mesaj??"İşlem yapılamadı."; return; }
             kayitDurumu=r.DurumJson;
-            if(s.komut.Contains("\"item.equip\"") || s.komut.Contains("\"item.unequip\"")) ses.Oynat("ui.equip");
-            else if(s.komut.Contains("\"item.sell\"")) ses.Oynat("ui.sale");
-            else if(s.komut.Contains("\"anvil.upgrade\""))
-                ses.Oynat(JsonUtility.FromJson<EsyaSonucu>(r.SonucJson).@out=="ok" ? "anvil.ok" : "anvil.fail");
+            var tur=JsonUtility.FromJson<KomutAdi>(s.komut).type;
+            string sonucKodu=tur=="anvil.upgrade" ? JsonUtility.FromJson<EsyaSonucu>(r.SonucJson)?.@out : null;
+            bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
+            ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
+            if(tur=="item.equip" || tur=="item.unequip") ses.Oynat("ui.equip");
+            else if(tur=="item.sell") ses.Oynat("ui.sale");
+            else if(tur=="anvil.upgrade") ses.Oynat(basarili?"anvil.ok":"anvil.fail");
             if(s.komut.Contains("\"fish.cast\"")) { At(r.SonucJson); return; }
             if(s.komut.Contains("\"battle.start\""))
             {

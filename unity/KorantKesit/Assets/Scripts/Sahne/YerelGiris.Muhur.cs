@@ -58,6 +58,9 @@ namespace Korant.Sahne
         }
         void OdaAc(YerelSavas k)
         {
+            ses.SavasaGec();
+            ses.Muzik("m06_zindan");
+            ses.Ortam("amb_zindan_zmuhur");
             odaKaydi=k;
             teslim=false;
             muhur=SavasMotoru.Olustur(js,k.Kurulum);
@@ -124,6 +127,7 @@ namespace Korant.Sahne
             if(kapandi || !dunya.Guncel(r)) return;
             if(!r.Tamam) { odaDurum.text=r.Mesaj??"Sonuç alınamadı."; return; }
             teslim=true;
+            ses.Oynat(Korant.Savas.SavasSesi.Sonuc(adim.Bitti));
             var o=JsonUtility.FromJson<Odul>(r.SonucJson);
             odaDurum.text=(adim.Bitti=="A"?"Zafer":"Yenilgi")+"\n+"+o.xp+" XP · +"+o.akce+" Akçe";
         }

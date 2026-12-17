@@ -36,7 +36,7 @@ namespace Korant.Sahne
                 levhaAdi[i].resizeTextMaxSize=21;
             }
             pencere=Alan(diyar.transform,"Yer",0,0,1,1).gameObject;
-            BosTus(pencere.transform,()=>pencere.SetActive(false));
+            BosTus(pencere.transform,YerKapat);
             suret=Figür(kral[0],.07f,.25f,.4f,.70f);
             suret.transform.SetParent(pencere.transform,false);
             kart=Alan(pencere.transform,"Bilgi",.24f,.21f,.52f,.58f).gameObject;
@@ -44,7 +44,7 @@ namespace Korant.Sahne
             var p=kart.transform;
             yerAdi=Yazi(p,"",.05f,.74f,.76f,.2f,29,true);
             yerAdi.alignment=TextAnchor.MiddleLeft;
-            Tus(p,"×",.84f,.735f,.12f,.21f,()=>pencere.SetActive(false));
+            Tus(p,"×",.84f,.735f,.12f,.21f,YerKapat);
             bilgi=Yazi(p,"",.065f,.29f,.87f,.41f,25);
             bilgi.alignment=TextAnchor.MiddleLeft;
             for(int i=0;i<3;i++)
@@ -104,15 +104,24 @@ namespace Korant.Sahne
         bool HaritaGeri()
         {
             if(defter.activeSelf) { DefterGeri(); return true; }
-            if(pencere.activeSelf) { pencere.SetActive(false); return true; }
+            if(pencere.activeSelf) { YerKapat(); return true; }
             if(!harita.activeSelf || rota.Yer==0) return false;
             Git(0);
             return true;
         }
+        void YerKapat()
+        {
+            if(!pencere.activeSelf) return;
+            ses.Ziyaret.Cik(YerelSes.An);
+            pencere.SetActive(false);
+            KentSesi();
+        }
+
         void Git(int yer)
         {
             if(!rota.Git(yer)) return;
-            pencere.SetActive(false);
+            if(pencere.activeSelf) YerKapat();
+            else if(!defter.activeSelf) KentSesi();
             ortam=yer==0?sehir[halk]:yer==1?pazar:oba[halk];
             Levhalar();
             Fon();
@@ -125,6 +134,8 @@ namespace Korant.Sahne
             bool gecit=n.Id=="portal" || n.Id=="gate";
             bool kralMi=n.Id=="king";
             pencere.SetActive(true);
+            ses.Ziyaret.Gir(halk==1,n.Id,YerelSes.An);
+            KentSesi(n.Id);
             var r=(RectTransform)kart.transform;
             r.anchorMin=kralMi?new Vector2(.34f,.08f):new Vector2(.24f,.21f);
             r.anchorMax=kralMi?new Vector2(.96f,.56f):new Vector2(.76f,.79f);
@@ -183,7 +194,7 @@ namespace Korant.Sahne
         }
         void Replik()
         {
-            if(replikNo>=replik.Length) { pencere.SetActive(false); return; }
+            if(replikNo>=replik.Length) { YerKapat(); return; }
             bilgi.text=replik[replikNo++];
             sonraki.GetComponentInChildren<Text>().text=replikNo==replik.Length?"Emrindeyim":"İleri  "+replikNo+" / "+replik.Length;
         }
