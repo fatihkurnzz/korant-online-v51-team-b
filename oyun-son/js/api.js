@@ -99,6 +99,23 @@ const GOC = {
   // v1 (tek oyunculu eski deneme kaydı) ile v2 aynı depo dökümünü taşır; fark hesap belgesidir ve acctAdopt ilk açılışta kurar.
   1: d => (d && d.dump && Array.isArray(d.dump.players) ? { v: 2, dump: d.dump } : null),
 };
+/** Kayıt dökümünün İÇERİK biçimi: var olan alan yanlış türdeyse (liste yerine metin, nesne yerine null, sayı yerine dize, çözülemeyen belge)
+ *  kayıt "bozuk" sayılır ve kurtarma kartına gider; yoksa açılış sonsuz "Yeniden deneniyor…" döngüsünde kalıyordu (kart hiç çıkmıyordu).
+ *  Yalnız VAR OLAN alanın türüne bakar: eksik alan eski kayıt demektir ve göçe bırakılır; geçerli hiçbir kayıt reddedilmez. Saf işlev. */
+export function kayitSekli(dump) {
+  const nesne = x => x !== null && typeof x === 'object' && !Array.isArray(x), var_ = x => x !== undefined;
+  const DIZI = ['items'], NESNE = ['heroes', 'daily'], SAYI = ['lvl', 'xp', 'akce', 'yakut'];
+  for (const r of dump.players) {
+    if (!nesne(r) || !nesne(r.state) || typeof r.state.name !== 'string') return false;
+    const st = r.state;
+    if (DIZI.some(k => var_(st[k]) && !Array.isArray(st[k])) || NESNE.some(k => var_(st[k]) && !nesne(st[k])) || SAYI.some(k => var_(st[k]) && !Number.isFinite(st[k]))) return false;
+  }
+  for (const c of dump.docs || []) {
+    if (!Array.isArray(c) || typeof c[0] !== 'string' || !Array.isArray(c[1])) return false;
+    for (const row of c[1]) { if (!nesne(row)) return false; if (var_(row.json)) { if (typeof row.json !== 'string') return false; try { JSON.parse(row.json); } catch { return false; } } }
+  }
+  return true;
+}
 /** Ham kayıt metnini çözer: { ok, dump, goc } ya da { ok:false, neden: 'bozuk'|'surum'|'yeni' }. Saf işlev (test edilir). */
 export function kayitCoz(raw, gocTablo = GOC, hedef = SAVE_V) {
   let d; try { d = JSON.parse(raw); } catch { return { ok: false, neden: 'bozuk' }; }
@@ -107,6 +124,7 @@ export function kayitCoz(raw, gocTablo = GOC, hedef = SAVE_V) {
   while (d.v < hedef) { const g = gocTablo[d.v]; const y = g ? g(d) : null; if (!y || !(y.v > d.v)) return { ok: false, neden: 'surum', v: ilk }; d = y; }
   if (d.v > hedef) return { ok: false, neden: 'yeni', v: ilk };
   if (!d.dump || !Array.isArray(d.dump.players) || !Array.isArray(d.dump.docs || [])) return { ok: false, neden: 'bozuk', v: ilk };
+  if (!kayitSekli(d.dump)) return { ok: false, neden: 'bozuk', v: ilk };
   return { ok: true, dump: d.dump, goc: ilk !== hedef ? ilk : null };
 }
 let kayitSorun = null, yazKapali = false;

@@ -43,7 +43,8 @@ export const adsizName = f => { const k = f / KULE.bossEvery - 1; return `Adsız
 export const isBossFloor = f => f % KULE.bossEvery === 0;
 export const kuleScale = f => ({ hp: KULE.hp0 * (1 + KULE.hpStep * (f - 1)), atk: KULE.atk0 * (1 + KULE.atkStep * (f - 1)) });
 // V7 GK3-05: üst katlar yalnız Kaba taş veriyordu (kat 50/100/150). Ödülün akçe değeri aynı kalır; 50. kattan 4 Kaba yerine
-// 1 İnce, 100. kattan 15 Kaba yerine 1 Usta (items.js STONES akçe oranları 200/800/3000; yeni katsayı yok).
+// 1 İnce, 100. kattan itibaren her 15 Kaba yerine 1 Usta (items.js STONES akçe oranları 200/800/3000; yeni katsayı yok).
+// Kat 100–129'da taş sayısı 12–14 olduğundan Usta çıkmaz (3 İnce + kalan Kaba); ilk Usta 130. katta gelir. Değer korunur, bilinçlidir.
 export function kuleStones(f) {
   let n = KULE.stone[0] + Math.floor(f / KULE.stone[1]); const out = [];
   if (f >= 100) { const k = Math.floor(n / 15); if (k) { out.push({ t: 'stone', g: 2, n: k }); n -= 15 * k; } }

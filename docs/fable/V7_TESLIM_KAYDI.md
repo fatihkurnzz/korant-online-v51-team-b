@@ -83,9 +83,11 @@ Ana replay 1024/1024 aynı (motor 94). R29 fikstürü değişmedi.
   uzmanlık yayılımı ±1'i aşıyor. Kabul ölçümü değildir.
 - **Enerji:** `ENERGY.levelUpBonus=120` her seviye döngüsünde (`modes.js`), tek/çoklu atlamada; günlük savaş tavanı 100, H1 referansı 70 — değişmedi.
 - **K-04:** bot ilanlarında geçersiz +artı/sonlu olmayan fiyat 143/19200 → 0; +9/+10 fiyat tavanı ≥ fairValue.
-- **Açık (ölçülmedi/uygulanmadı):** K-03 Han %15 içeceğine günlük 2–4 hak ve Keşif XP/akçe ayarı; Köz Sv30/50/65 güven aralıkları;
-  H1 N64 16×64 ve H2 K1–K4 yeniden koşusu (yalnız sözleşme testleri `node --test` geçti); 65/180/365 gün defteri; Kısa Keşif, zırh yuvası, premium,
-  Yakut, Karaborsa, Maden incelemesi; F01 Parçala defteri.
+- **İkinci turda ölçüldü (ön kayıt `kanit/v7/f04/ON_KAYIT.md`, sonuçlar aynı dizinde):** Ö1 tam H1 16×64 **geçti** (`h1/SONUC.md`: Kapı 1 0,3068
+  [0,3039; 0,3097]; Sv65 39,45/36,26/31,62/27,66 gün); Ö3/Ö4 K1/K2 **geçti** (`k1k2/SONUC.md`); Ö2 Han: kural gereği **N = 2, eğri değişmedi**,
+  ürün zaten 2 (`han/SONUC.md`; Keşif'li hücrelerde ±1 dışı sapmalar açık); Ö5 defter **geçmedi/açık** (`defter/SONUC.md`: resmî özetleyici
+  "düşük profil ilk Baskın barajını tek başına aşmaz" ön koşulunda durdu; özetleyici ve Baskın hedefi değiştirilmedi).
+- **Açık:** kademeyle orantılı Keşif ve Keşif kaynaklı erken Sv65; Kısa Keşif, zırh yuvası, premium, Yakut, Maden incelemesi; F01 Parçala uzun defteri.
 
 ### 5.3 Regresyon ve koşucular
 `bash test/calistir.sh tarayici` sonucu §6'da. v91–v93 kayıtlarında 45/768 arena sapması Astra'da da aynı; kaynağı motor sürümü artırılmadan
@@ -211,3 +213,21 @@ oyuncuydu; eski `karakter_ms` geçersiz. İlk ekran hedefi tutuyor; soğuk başk
 `python3 tools/kabul/holdout_on_kontrol_test.py` → 25 test OK: SHA/fikstür eşleşmesi, N=200/NT=40 kapsamı, maskeleme, uyumsuzlukta durma,
 taahhüt sabiti (`ba30599b…71f75`, değişmedi). Geçerli prova (`kanit_fable/b2_k3/on_kontrol_deneme.json`, 5.12) tekrarlanmadı. Resmî muhafız/erişim:
 depodaki yetki kayıtlarına göre K3 **BLOCKED**; gizli tohum istenmedi, açılmadı.
+
+### 7.4 Ek denetim (kullanıcı isteği, 17.12): güvenlik, hata taraması, çalışma hızı
+Kapsam: salt-okur güvenlik denetimi ve V7 farkının hata taraması (iki ayrı alt görev; bulgular kaynakta ayrıca doğrulandı), başsız tarayıcıda
+30 dakikalık oturum ölçümü. Onaylı kural, denge ve korunan grafik değişmedi. Yüksek/orta önemde kusur bulunmadı.
+
+| Bulgu | Önem | Hüküm |
+|---|---|---|
+| Biçimi geçerli, içeriği bozuk yerel kayıt (ör. `items` metin, belge satırı çözülemez) açılışı sonsuz "Yeniden deneniyor…" döngüsünde bırakıyor, kurtarma kartı çıkmıyordu | düşük | **Düzeltildi**: `js/api.js kayitSekli` (yalnız var olan alanın türü; eksik alan reddedilmez) → `neden:'bozuk'`; `test/birim/v7_kayit_sekli.mjs` (10 bozuk biçim, gerçek ve eksik alanlı kayıt kabul) |
+| Geliştirici kipi teslim edilen yapıda açık (`DD_STORE` hiçbir yerde kurulmuyor: zamanlı etkinlikler hep açık, hesap yaşı şartları yok, `dev.*` çağrılabilir) | düşük | **Kullanıcı kararıyla açık kalır** (17.12 "Açık kalsın"). Bilinen tutarsızlık: arayüz 13:00/21:00 pencerelerini yazar, kural hep açıktır |
+| `kule.js` yorumu "100. kattan 1 Usta" diyordu; kat 100–129 yalnız İnce verir, ilk Usta 130. katta | düşük | Yalnız yorum düzeltildi; davranış (değer korunumu) bilinçli |
+| `item.dismantle` `env.rand` verilmezse kesirli taş 0'a yuvarlanır | düşük | Değişiklik yok; yerel oyun her çağrıda `rand` verir |
+| `han.drink {confirm:true}` taşıma katmanında iki kez gönderilirse iki kez kabul edilir | düşük | Açık not; arayüz çift dokunmayı engeller, günlük hak sınırı korur |
+| Kayıttaki sayı alanlarının HTML'e kaçışsız yazılması | şüphe | Yalnız oyuncunun elle düzenlediği kendi kaydıyla erişilir; `kayitSekli` `lvl/xp/akce/yakut` için sayı olmayanı reddeder |
+
+Temiz bulunanlar: incelenen çizim noktalarında HTML kaçışı, dış istek yok, `eval`/prototip kirletme yok, yeni işleyiciler 13 bozuk girdi türüne
+dayanıklı; Örs Tozu göçü yinelemesiz, kapatılan işlemler `removed`, Han hak sınırı ve günlük sıfırlama, Karaborsa bayat onay, K-02 asalar sonlu,
+v91/v92 eski tablolar gerçekten uygulanıyor. Sınır: 148 arayüz dosyası satır satır okunmadı.
+
