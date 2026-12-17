@@ -1,5 +1,5 @@
-// Dünya paketi ekranları: ana üsteki saat ve hava çipi, "Diyarın Hâli" (etkin bonuslar ve hava tahmini), Otağ (Başbuğ ve
-// seçim, Irk Hazinesi ve ulufe defteri, ulufe ve ferman, Diyar Haritası), ırk sohbetinin sabit çubuğu, Taş Yemini'nin Başbuğ
+// Dünya paketi ekranları: ana üsteki saat ve hava çipi, "Diyarın Hâli" (etkin bonuslar ve hava tahmini), Otağ (Kral ve
+// seçim, Irk Hazinesi ve ulufe defteri, ulufe ve ferman, Diyar Haritası), ırk sohbetinin sabit çubuğu, Taş Yemini'nin Kral
 // sekmesi, bölge ekranı ve ırk üstünlüğü görünümündeki hâkimiyet satırları.
 // Arayüz kural hesaplamaz: sayılar sunucudan (realm.*) ya da ortak tablolardan (shared/realm.js) gelir.
 import { S, now, DEV, act } from './api.js';
@@ -337,7 +337,7 @@ ACT.rGrantGo = async d => {
   const r = await run('realm.grant', { to: d.id, n });
   if (r) { closeModal(); toast(`${r.to}: ${fmt(r.n)} akçe ulufe verildi.`); if (cur()?.title?.startsWith(KINGDOM.court)) reload(); }
 };
-// Oyuncu kartı: Başbuğ, aynı ırktan gerçek bir oyuncunun kartından da ulufe verebilir (kartın öbür ekleri korunur)
+// Oyuncu kartı: Kral, aynı ırktan gerçek bir oyuncunun kartından da ulufe verebilir (kartın öbür ekleri korunur)
 { const prev = hooks.card; hooks.card = c => `${prev?.(c) || ''}${!c.me && (OT.amRuler || me.title === 'ruler') && c.faction === S.faction && /^\d+$/.test(String(c.id)) ? `<div class="mbtns"><button class="btn sm green" data-a="rGrant" data-id="${esc(c.id)}" data-name="${esc(c.name)}" data-max="0">${ri('akce')} ${GRANT.name} ver</button></div>` : ''}`; }
 
 // ---------- Diyar Haritası ----------
@@ -483,7 +483,7 @@ hooks.zoneInfo = z => {
 hooks.resultLine = r => (r.zone ? `Bölge hâkimiyeti: <b class="up">${r.zone === 'akce' ? 'akçe' : 'eşya düşme oranı'} +%${TERR.bonusPct}</b>` : '');
 // Irk Üstünlüğü (Sıralama ve Taş Yemini): bölgelerin sahipleri
 hooks.race = D => (D?.terr ? `<div class="zstrip"><b>Bölge hâkimiyeti</b>${D.terr.map(z => `<span class="zc" style="--fc:${fcol(z.owner)}">${ri('zone' + z.id)}${esc(z.name)}<em>${z.owner ? fname(z.owner) : 'sahipsiz'}</em></span>`).join('')}<button class="btn sm" data-a="diyarMap">Harita</button></div>` : '');
-// Taş Yemini → Başbuğ: iki ırkın bu haftaki önderleri
+// Taş Yemini → Kral: iki ırkın bu haftaki önderleri
 hooks.rulers = D => {
   const one = f => { const r = D.rulers?.[f], F = FACTIONS[f];
     if (p23On()) return `<div class="rcol" style="--fc:${F.color}"><h3>${F.name}</h3>${r ? `${tahtHtml(f, `<button class="oface" data-a="pcard" data-id="${esc(r.id)}">${faceImg({ ...r, title: 'ruler' }, 'lg')}</button>`)}<b>${esc(r.name)}</b>${titleChip('ruler')}<small>Sv. ${r.lvl} · ${fmt(r.votes)}/${fmt(r.total)} oy</small>` : `${tahtHtml(f)}<b>Taht boş</b><small>pazartesi 00:00'da seçilen oturur</small>`}</div>`;
@@ -501,7 +501,7 @@ hooks.chatPin = pin => {
 // Bildirim merkezinin açtığı ekranlar (ui-kalicilik.js: GO)
 hooks.go = { otag: () => ACT.otag(), irk: () => ACT.chatOpen({ tab: 'f' }), map: () => ACT.diyarMap() };
 
-// Test sunucusu: profil penceresine "Başbuğ yap" düğmesi (dev.ruler)
+// Test sunucusu: profil penceresine "Kral yap" düğmesi (dev.ruler)
 if (typeof MutationObserver !== 'undefined') new MutationObserver(() => {
   const box = DEV && document.querySelector('#modal [data-a="devUnlock"]')?.parentElement;
   if (box && !box.querySelector('[data-a="devRuler"]')) box.insertAdjacentHTML('beforeend', `<button class="btn sm" data-a="devRuler">${KINGDOM.title} yap</button>`);

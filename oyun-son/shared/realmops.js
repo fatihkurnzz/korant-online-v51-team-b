@@ -1,4 +1,4 @@
-// Irk ve diyar kuralları: Irk Hazinesi, Başbuğ seçimi, ulufe ve ulufe defteri, ferman, bölge hâkimiyeti.
+// Irk ve diyar kuralları: Irk Hazinesi, Kral seçimi, ulufe ve ulufe defteri, ferman, bölge hâkimiyeti.
 // Tablolar ve saf hesaplar realm.js'tedir (istemciye sunulur); bu dosya sunulmaz. world.js buradaki işlemleri WORLD
 // tablosuna ekler ve dispatch'e iki kanca bağlar (realmBefore, realmAfter).
 // Paylaşılan belgeler:
@@ -46,7 +46,7 @@ function save(ctx, coll, id, h, idx = {}) {
   if (h.op) { h.op.doc = h.doc; Object.assign(h.op, idx); return; }
   put(ctx, coll, id, h.doc, h.ver, idx); h.op = ctx.ops.at(-1);
 }
-// Unvan önbelleği (world.js: meta/champ) bir sonraki istekte yenilensin: Başbuğ değişti
+// Unvan önbelleği (world.js: meta/champ) bir sonraki istekte yenilensin: Kral değişti
 const staleChamp = ctx => { const o = ctx.ops.find(x => x.t === 'put' && x.coll === 'meta' && x.id === 'champ'); if (o) o.doc.at = 0; else put(ctx, 'meta', 'champ', { at: 0, player: null, clan: null, cname: null, cb: null, members: [], rulers: [] }); };
 
 // ---------- Irk Hazinesi ----------
@@ -92,7 +92,7 @@ function tally(ctx, E, week, f, frac) {
   }
   return list.sort((a, b) => b.votes - a.votes || a.at - b.at);
 }
-// Yapay Başbuğ arada bir ulufe verir ya da ferman yazar; yapay tüccarların vergisi hazineye damlar
+// Yapay Kral arada bir ulufe verir ya da ferman yazar; yapay tüccarların vergisi hazineye damlar
 function botLife(ctx, f, h) {
   const R = h.doc, now = ctx.now;
   if (!R.botAt) { R.botAt = now; R.gold += 60000; R.tin += 60000; h.dirty = true; }
@@ -117,7 +117,7 @@ async function realm(ctx, f) {
   return h;
 }
 const keep = (ctx, f, h) => save(ctx, 'realm', f, h, { k1: f, n1: h.doc.gold });
-// Hafta dönümü: biten haftanın (W − 1) oyları W haftasının Başbuğunu belirler; depozitolar iade edilir ya da hazineye kalır;
+// Hafta dönümü: biten haftanın (W − 1) oyları W haftasının Kralını belirler; depozitolar iade edilir ya da hazineye kalır;
 // ulufe sayaçları sıfırlanır ve haftalık sınırların tabanı (base) o anki hazine olur. Hazine belgesinin sürümüyle birlikte
 // yazıldığı için iki istek aynı haftayı iki kez sonuçlandıramaz.
 async function roll(ctx, f, h, W) {
@@ -201,7 +201,7 @@ async function syncWeek(ctx, p) {
   if (K.week !== W) {
     const R = (await realm(ctx, p.faction)).doc;
     K.week = W;
-    if (R.ruler && R.ruler.id === String(ctx.pid) && K.ruled !== W) { K.ruled = W; count(p, 'ruled'); } // başarım sayacı: Başbuğ olunan hafta
+    if (R.ruler && R.ruler.id === String(ctx.pid) && K.ruled !== W) { K.ruled = W; count(p, 'ruled'); } // başarım sayacı: Kral olunan hafta
   }
 }
 // dispatch kancaları (world.js): oyuncunun kendi kaydını yazan her işlemden önce hafta eşitlenir (kayıt bu haftaya aitse
@@ -213,7 +213,7 @@ export async function realmAfter(ctx, p, action) {
 }
 
 // ---------- world.js'in okuduğu özetler (salt-okur; hazine belgesini değiştirmez) ----------
-// Bu haftanın Başbuğları: { ocak: { id, name, … } | null, sancak: … }. Hafta henüz devrilmediyse taht boş sayılır.
+// Bu haftanın Kralları: { ocak: { id, name, … } | null, sancak: … }. Hafta henüz devrilmediyse taht boş sayılır.
 export async function rulersNow(ctx) {
   const out = {}, W = weekKey(ctx.now);
   for (const f of FKEYS) { const d = (await open(ctx, 'realm', f)).doc; out[f] = d && d.week === W ? rulerView(d) : null; }
@@ -224,7 +224,7 @@ export const rulerIds = async ctx => Object.values(await rulersNow(ctx)).filter(
 export const realmPin = async (ctx, f) => (isFaction(f) ? pinView((await open(ctx, 'realm', f)).doc?.ann) : null);
 // Sıralama ve Taş Yemini için bölgelerin sahipleri: [{ id, name, owner, bonus }]
 export async function terrBrief(ctx) { const own = (await terrMeta(ctx)).doc.own; return ZONES.map((z, i) => ({ id: z.id, name: z.name, owner: own[i] || null, bonus: zoneBonusKind(z.id) })); }
-// Bildirim merkezi (metaops.js: feed): yeni Başbuğ, ferman ve bu haftanın bölge hâkimiyeti
+// Bildirim merkezi (metaops.js: feed): yeni Kral, ferman ve bu haftanın bölge hâkimiyeti
 export async function realmFeed(ctx, p) {
   if (!isFaction(p.faction)) return [];
   const out = [], W = weekKey(ctx.now), me = String(ctx.pid), R = (await open(ctx, 'realm', p.faction)).doc, T = p.terr;
@@ -249,7 +249,7 @@ const electOf = async (ctx, W, f) => { const h = await open(ctx, 'elect', `${W}:
 const cleanLine = s => s.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
 
 export const REALM_WORLD = {
-  // Otağ: hazine, Başbuğ, bu haftanın seçimi, son ulufeler
+  // Otağ: hazine, Kral, bu haftanın seçimi, son ulufeler
   async 'realm.view'(ctx, p) {
     await syncWeek(ctx, p);
     const f = p.faction, W = weekKey(ctx.now), me = String(ctx.pid), h = await realm(ctx, f), R = h.doc, K = realmState(p);
@@ -310,7 +310,7 @@ export const REALM_WORLD = {
     save(ctx, 'elect', `${W}:${f}`, E, { k1: f, n1: W });
     return { voted: id };
   },
-  // Ulufe: Başbuğ hazineden bir ırkdaşına akçe verir. Sınırların hepsi burada, hazine belgesinin sürümüyle birlikte denetlenir.
+  // Ulufe: Kral hazineden bir ırkdaşına akçe verir. Sınırların hepsi burada, hazine belgesinin sürümüyle birlikte denetlenir.
   async 'realm.grant'(ctx, p, { to, n }) {
     await syncWeek(ctx, p);
     const f = p.faction, me = String(ctx.pid), now = ctx.now, h = await realm(ctx, f), R = h.doc;
@@ -341,7 +341,7 @@ export const REALM_WORLD = {
     keep(ctx, f, h);
     return { n, to: who.name, treasury: treasuryView(R) };
   },
-  // Ferman: Başbuğun ırk sohbetine sabitlenen kısa duyurusu (sohbet süzgecinden geçer; susturulmuş hesap yazamaz)
+  // Ferman: Kralın ırk sohbetine sabitlenen kısa duyurusu (sohbet süzgecinden geçer; susturulmuş hesap yazamaz)
   async 'realm.announce'(ctx, p, { text }) {
     await syncWeek(ctx, p);
     const f = p.faction, now = ctx.now, h = await realm(ctx, f), R = h.doc, d = dayKey(now);
@@ -373,7 +373,7 @@ export const REALM_WORLD = {
         last: M.last ? { ocak: M.last.ocak.score[i], sancak: M.last.sancak.score[i] } : null })),
     };
   },
-  // ---- Yalnızca test sürümü: oyuncuyu ırkının Başbuğu yapar ve hazineye deneme akçesi koyar ----
+  // ---- Yalnızca test sürümü: oyuncuyu ırkının Kralı yapar ve hazineye deneme akçesi koyar ----
   async 'dev.ruler'(ctx, p) {
     if (!ctx.dev) fail('forbidden');
     await syncWeek(ctx, p);

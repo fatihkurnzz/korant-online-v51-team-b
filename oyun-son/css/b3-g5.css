@@ -793,7 +793,7 @@ html[data-faction][data-faction] #modal .box.onl.p25b .onl-tip .mut { color: #ea
 html[data-faction][data-faction] #modal .box.onl.p25b .onx-c:is(.lock, .run)[data-onl="3"] > .onx-ch { filter: brightness(.78) saturate(.7) drop-shadow(0 4px 4px #000b) !important; }
 html[data-faction][data-faction] #modal .box.onl.p25b .onx-c:is(.lock, .run)[data-onl="4"] > .onx-ch { filter: brightness(1.12) saturate(1.1) drop-shadow(0 0 7px #ffd36a77) drop-shadow(0 4px 4px #000b) !important; }
 
-/* ---- T5 · Diyar Haritası 667×375: Başbuğ (taht) pencerenin arkasında kalıyordu; Harita sekmesindeyken sahne sağa kayar
+/* ---- T5 · Diyar Haritası 667×375: Kral (taht) pencerenin arkasında kalıyordu; Harita sekmesindeyken sahne sağa kayar
         (sahne zaten ekrandan geniş: sol kenar pencerenin arkasında kalır, boşluk açılmaz) ---- */
 @media (max-width: 720px) {
   html[data-faction][data-faction] #win#win.icm-var:has(#page > .dmw) .icm-sahne { translate: 56px 0; }

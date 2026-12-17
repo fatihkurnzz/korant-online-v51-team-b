@@ -86,7 +86,7 @@ function next() {
   const done = () => { if (bar.firstChild !== card) return; D.busy = false; bar.hidden = !D.q.length; bar.innerHTML = ''; next(); };
   setTimeout(() => { if (D.busy && bar.firstChild === card) done(); }, 60000); // görünmez sekmede zamanlayıcı durursa kuyruk tıkanmasın
 }
-// P28 bildirim (25 Kas, kullanıcı): sunucu duyuru akışı (ann.feed: eşsiz eşya, basma, bölge, Başbuğ, Diyar/sahte oyuncu
+// P28 bildirim (25 Kas, kullanıcı): sunucu duyuru akışı (ann.feed: eşsiz eşya, basma, bölge, Kral, Diyar/sahte oyuncu
 // duyuruları) artık ekrana DÜŞMEZ ve sorgulanmaz; liste yalnız Duyurular → "Diyar akışı" sekmesinde, sabit duyuru genel sohbette
 // (chat.list 'ann'). Şerit (#annbar) yalnız ETKİNLİK HATIRLATMASI gösterir (aşağıda).
 /** Deneme ve denetim için: şeritten elle tek satır geçirir (yalnız konsoldan; oyun akışı çağırmaz). */

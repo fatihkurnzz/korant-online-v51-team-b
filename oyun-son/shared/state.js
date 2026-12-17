@@ -44,7 +44,7 @@ const DEFAULTS = now => ({
   ach: { c: {}, t: {}, title: null }, cal: { n7: { n: 0, day: 0 }, m: { c: 0, got: [] } },
   tut: { s: 0, end: 'old', f: {}, sv: TUT_SV }, notif: { readAt: now, off: {}, list: [], dev: null },
   berat: 0, // eski kadro jetonu (sürüm 12'de işlevsiz; eski kayıtta sayı durur)
-  // Irk ve diyar (realm.js, realmops.js): seçim oyu ve Başbuğluk; bölge zaferleri ve bu haftanın hâkimiyet özeti
+  // Irk ve diyar (realm.js, realmops.js): seçim oyu ve Kralluk; bölge zaferleri ve bu haftanın hâkimiyet özeti
   realm: { week: 0, vote: null, ruled: 0 }, terr: { week: 0, wins: 0, counted: false, pend: [0, 0, 0, 0], flushAt: 0, own: null },
   // "pvp" paketi (pvp.js, pvpops.js): zorluk kademelerinin yıldızları, Yeraltı Ocağı dönemi, Nöbet (uzun oto-farm)
   tstages: { 1: {}, 2: {} }, depthC: null, depthBest: 0, depthPrev: 0, // V7 F05: kullanılmayan farm alanı yeni kayda yazılmaz

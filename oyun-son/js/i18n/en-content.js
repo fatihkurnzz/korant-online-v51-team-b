@@ -928,7 +928,7 @@ export const EN_CONTENT = {
   "Topuk pelerini": "Ankle-length cape",
   "Yer süpüren pelerin": "Floor-sweeping cape",
 
-  // ---- dunya: Başbuğ, hazine, bölge bonusları, vakit ve hava (shared/realm.js) ----
+  // ---- dunya: Kral, hazine, bölge bonusları, vakit ve hava (shared/realm.js) ----
   "Otağ": "Otağ",
   "Irk Hazinesi": "Faction Treasury",
   "Ulufe": "Stipend",
@@ -1431,7 +1431,7 @@ export const EN_CONTENT = {
   "Suikastçı, bu kez herkes gördü. Yeni başarım!": "Assassin, this time everyone saw. New achievement!",
   "Şifacı, emeğin karşılığını buldu. Yeni başarım!": "Healer, your effort has paid off. New achievement!",
   "Büyücü, adın kitaplara geçti. Yeni başarım!": "Mage, your name is in the books. New achievement!",
-  // ---- kalicilik: sözler (arkadaş, kart, Başbuğ, ferman, ulufe, bölge) ----
+  // ---- kalicilik: sözler (arkadaş, kart, Kral, ferman, ulufe, bölge) ----
   "Biri seninle omuz omuza yürümek istiyor.": "Someone wants to walk shoulder to shoulder with you.",
   "Kapında bir yoldaş adayı var. İsteğe bak.": "A would-be comrade is at your door. See the request.",
   "Ork ateşi başına bir konuk geldi. İsteğine bak.": "A guest has come to the Orc fireside. See the request.",

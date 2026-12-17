@@ -228,7 +228,7 @@ export const ACH = [
   { id: 'dailyall', cat: 'loyal', name: 'Sözünün Eri',     title: 'Sözünün Eri',    stat: 'hp',  tiers: [3, 30, 100],            text: n => `Günlük görevlerin hepsini ${n} gün bitir`,       v: p => C(p, 'dailyAll') },
   { id: 'weeklyall', cat: 'loyal', name: 'Haftanın Hakkı', title: 'Hafta Bekçisi',  stat: 'def', tiers: [1, 10, 40],             text: n => `Haftalık görevlerin hepsini ${n} hafta bitir`,   v: p => C(p, 'weeklyAll') },
   { id: 'cal',     cat: 'loyal', name: 'Kapıyı Aşındıran', title: 'Müdavim',        stat: 'hp',  tiers: [7, 28, 100],            text: n => `Takvimden ${n} ödül al`,                         v: p => C(p, 'cal') },
-  // Irk (realm.js): bölge hâkimiyeti için kazanılan zafer puanı, Başbuğ seçiminde kullanılan oy, Başbuğ olunan hafta
+  // Irk (realm.js): bölge hâkimiyeti için kazanılan zafer puanı, Kral seçiminde kullanılan oy, Kral olunan hafta
   { id: 'terr',    cat: 'realm', name: 'Sınır Boyu',       title: 'Uç Beyi',        stat: 'atk', tiers: [25, 500, 5000],         text: n => `Bölgelerde ırkın için ${nf(n)} zafer puanı topla`, v: p => C(p, 'terr') },
   { id: 'vote',    cat: 'realm', name: 'Söz Hakkı',        title: 'Otağ Eri',       stat: 'def', tiers: [1, 8, 30],              text: n => `Kral seçiminde ${n} hafta oy kullan`,          v: p => C(p, 'vote') },
   { id: 'ruled',   cat: 'realm', name: 'Tuğ Sahibi',       title: 'Tuğ Sahibi',     stat: 'hp',  tiers: [1, 4],                  text: n => `${n} hafta ırkının Kralı ol`,                  v: p => C(p, 'ruled') },
@@ -308,7 +308,7 @@ export const NOTIF_KIND = {
   ach:    { cat: 'ach',    go: 'ach',      head: 'Yeni başarım' },
   friend: { cat: 'social', go: 'friends',  head: 'Arkadaşlık isteği' },       // social.js: bekleyen istekler
   card:   { cat: 'reset',  go: 'paycard',  head: 'Yakut Kartı payın hazır' }, // pay.js: kart sürerken günün alınmamış yakutu
-  // realmops.js: ırkın haftalık seçimi, Başbuğun fermanı, hazineden gelen ulufe (posta), bu haftanın bölge hâkimiyeti
+  // realmops.js: ırkın haftalık seçimi, Kralın fermanı, hazineden gelen ulufe (posta), bu haftanın bölge hâkimiyeti
   ruler:  { cat: 'realm',  go: 'otag',     head: 'Yeni Kral' },
   ferman: { cat: 'realm',  go: 'irk',      head: 'Kral fermanı' },
   grant:  { cat: 'realm',  go: 'mail',     head: 'Ulufe geldi' },

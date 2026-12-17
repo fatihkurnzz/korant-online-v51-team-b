@@ -730,13 +730,13 @@ html.narrow[data-faction] #win:has(nav.tabs > [data-id="feud"]) .mz-fight .mz-ba
    (otomatik ızgara satırları kaba sığdırılıyordu) → satır içeriği kadar, liste kayar */
 html[data-faction] #win#win[data-scr="posta"] .mlx-2 .mlx-list { grid-auto-rows: max-content; }
 /* ================= B3 TUR 5 (G3) ================= */
-/* Kral Otağı (Başbuğ sekmesi, en az 3 aday): ilk görünüm bölüm sınırında biter. Sayfa boyut kabı; görünmez sıfır genişlikli yüzen dikme tam bir görünüm
+/* Kral Otağı (Kral sekmesi, en az 3 aday): ilk görünüm bölüm sınırında biter. Sayfa boyut kabı; görünmez sıfır genişlikli yüzen dikme tam bir görünüm
    yüksekliğinde (100cqh + alt dolgu) → aday listesinden sonraki bölüm ("Haftada tek oy…", "Aday ol", kurallar) bir sonraki görünümün
    başından başlar; yarım "Aday ol" başlığı/satırı kalmaz (taht boş/dolu, 880/667, yeniden boyutlama ve taze yüklemede aynı). */
 html[data-faction] #win#win#win[data-icm="taht"] section.page:has(> .p23-okart):has(> .row.cand ~ .row.cand ~ .row.cand) { container-type:size; padding-bottom:10px !important; }
 html[data-faction] #win#win#win[data-icm="taht"] section.page:has(> .p23-okart):has(> .row.cand ~ .row.cand ~ .row.cand)::before { content:""; float:left; width:0; height:calc(100cqh + 12px); }
 html[data-faction] #win#win#win[data-icm="taht"] section.page:has(> .p23-okart):has(> .row.cand ~ .row.cand ~ .row.cand) > :is(.row.cand ~ p.mut, .runrow) { clear:left; }
-/* Taht boş kartı: Başbuğ kartıyla aynı yükseklik, büyük taht (ilk görünüm boşluksuz dolar) */
+/* Taht boş kartı: Kral kartıyla aynı yükseklik, büyük taht (ilk görünüm boşluksuz dolar) */
 html[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) { grid-template-columns:88px minmax(0,1fr) !important; min-height:96px !important; gap:12px !important; }
 html[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart > .p23-taht.bos { width:88px !important; height:88px !important; }
 html[data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) h3 { font-size:18px !important; letter-spacing:.06em; margin-bottom:3px !important; }
@@ -1071,7 +1071,7 @@ html.lang-en.p23[data-faction][data-faction] #modal#modal .box.pq-box .pq-acts .
 html.lang-en.narrow.p23[data-faction][data-faction] #modal#modal .box.pq-box .pq-acts .btn { font-size:11.5px !important; padding-inline:8px !important; }
 
 /* ================= B3 TUR 10 (G3) ================= */
-/* 10-1. KRAL OTAĞI · Başbuğ: EN 880'de 3. adayın iki satıra kırılan sözü liste altında kesiliyordu → taht boş kartı 880'de alçak
+/* 10-1. KRAL OTAĞI · Kral: EN 880'de 3. adayın iki satıra kırılan sözü liste altında kesiliyordu → taht boş kartı 880'de alçak
    (taht 72 px), aday satırları sıkı; üç aday (iki satırlı sözle) ilk görünüme tam sığar. Seçim başlığındaki çizgi metnin altında kalır. */
 html[data-faction][data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart:has(> .p23-taht.bos) { min-height:76px !important; grid-template-columns:74px minmax(0,1fr) !important; padding-block:2px !important; }
 html[data-faction][data-faction] #win#win#win[data-icm="taht"] .okart.p23-okart > .p23-taht.bos { width:72px !important; height:72px !important; }

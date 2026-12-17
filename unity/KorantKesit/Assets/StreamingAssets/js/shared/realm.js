@@ -1,4 +1,4 @@
-// Irk ve diyar: Irk Hazinesi, Başbuğ seçimi, ulufe, bölge hâkimiyeti, gün/gece ve hava.
+// Irk ve diyar: Irk Hazinesi, Kral seçimi, ulufe, bölge hâkimiyeti, gün/gece ve hava.
 // Bu dosya içerik tablolarını ve saf hesapları taşır; gizli bir şey içermez ve istemciye sunulur (arayüz aynı sayıları
 // okur). Kurallar (kim neyi yapabilir, paylaşılan belgeler) realmops.js'tedir.
 import { FACTIONS, dayKey, weekKey, hourOf, withPct } from './content.js';
@@ -12,8 +12,8 @@ export const otherFaction = f => (f === 'ocak' ? 'sancak' : 'ocak');
 const dayStart = d => d * DAY - 3 * HOUR;
 export const weekStartAt = w => dayStart(w * 7 - 3); // weekKey → o haftanın pazartesi 00:00'ı (UTC+3)
 
-// ---------- Başbuğ (ırkın haftalık seçilen önderi) ----------
-// Bir haftanın oyları ertesi haftanın Başbuğunu belirler; sonuç pazartesi 00:00'da (UTC+3) kesinleşir.
+// ---------- Kral (ırkın haftalık seçilen önderi) ----------
+// Bir haftanın oyları ertesi haftanın Kralını belirler; sonuç pazartesi 00:00'da (UTC+3) kesinleşir.
 //  aday: en az candLvl seviye, elinde en az candSan Şan, candAgeDays günlük hesap ve deposit akçe depozito
 //  seçmen: en az voteLvl seviye ve voteAgeDays günlük hesap; hesap başına haftada tek oy, oy değiştirilemez
 //  depozito: kazanan ve oyların en az refundPct'ini alan adaylara geri döner; kalanı Irk Hazinesi'ne kalır
@@ -22,7 +22,7 @@ export const KINGDOM = {
   candLvl: 40, candSan: 500, candAgeDays: 7, deposit: 20000, maxCands: 12, sloganMax: 60,
   voteLvl: 20, voteAgeDays: 7, refundPct: 10,
 };
-// ---------- Ulufe (Başbuğun hazineden dağıttığı akçe) ----------
+// ---------- Ulufe (Kralın hazineden dağıttığı akçe) ----------
 //  perGrantPm: tek ulufe, o anki hazinenin binde 3'ünü geçemez · weeklyPct: bir haftada dağıtılan toplam, hafta başındaki
 //  hazinenin %20'sini geçemez · recipientPct: bir alıcının haftalık toplamı, hafta başındaki hazinenin %1'ini geçemez
 //  gapMs: iki ulufe arası bekleme · recipientGapMs: aynı alıcıya iki ulufe arası bekleme
@@ -33,7 +33,7 @@ export const weeklyCap = base => Math.floor(Math.max(0, base) * GRANT.weeklyPct 
 export const recipientCap = base => Math.floor(Math.max(0, base) * GRANT.recipientPct / 100);
 // Şu an verilebilecek en büyük ulufe (alıcıdan bağımsız üst sınır): tek ulufe sınırı ve haftadan kalan pay
 export const grantRoom = R => Math.max(0, Math.min(grantMax(R.gold), weeklyCap(R.base) - R.given, R.gold));
-// ---------- Ferman (Başbuğun ırk sohbetine sabitlenen kısa duyurusu) ----------
+// ---------- Ferman (Kralın ırk sohbetine sabitlenen kısa duyurusu) ----------
 export const DECREE = { name: 'Ferman', max: 120, gapMs: 30 * 60000, perDay: 6 };
 
 // ---------- Bölge hâkimiyeti ----------

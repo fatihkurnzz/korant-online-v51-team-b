@@ -80,7 +80,7 @@ html.v16:not(#_) #win .qb2-tok::before { content: ''; display: inline-block; wid
 html.v16:not(#_) #win .dmw > .dml { position: relative; }
 html.v16:not(#_) #win .dmw > .dml::after { content: ''; position: absolute; left: calc(50% - 121px); bottom: 9px; width: 38px; height: 38px; pointer-events: none; background: var(--v16-harita-pusula) center / contain no-repeat; filter: drop-shadow(0 2px 3px #000b); opacity: .96; }
 
-/* ---- Kral Otağı · Başbuğ (P35-047/048): seçim başlığı oy mührü (V16-37) ---- */
+/* ---- Kral Otağı · Kral (P35-047/048): seçim başlığı oy mührü (V16-37) ---- */
 html.v16:not(#_) #win #page > .okart + h3 > .kp-hi { width: 26px !important; height: 26px !important; margin: -6px 4px -6px 0 !important; background: var(--v16-otag-oy-muhru) center / contain no-repeat !important; border: 0 !important; box-shadow: none !important; }
 html.v16:not(#_) #win #page > .okart + h3 > .kp-hi > svg { display: none !important; }
 
@@ -146,7 +146,7 @@ html:not(#_):not(#_):not(#_) #win .tiers > .tier > ul { margin-bottom: 0 !import
 html:not(#_):not(#_):not(#_) #win .tiers > .tier > ul::-webkit-scrollbar { display: none; }
 html:not(#_):not(#_):not(#_) :is(#win, #modal) :is(span.rar, .cfs > .cf) { font-size: 11px !important; }
 
-/* Kısa ekran: Posta Yaz "Gönder" ve Taş Yemini Başbuğ düğmeleri sayfanın altında kalıyordu (kaydırmadan görünmüyordu) */
+/* Kısa ekran: Posta Yaz "Gönder" ve Taş Yemini Kral düğmeleri sayfanın altında kalıyordu (kaydırmadan görünmüyordu) */
 html.short:not(#_):not(#_):not(#_) #win .pst-write textarea { height: 56px !important; min-height: 0 !important; }
 html.short:not(#_):not(#_):not(#_) #win .pst-write > .mbtns { margin-top: 2px !important; }
 html.short:not(#_):not(#_):not(#_) #win #page > .rtwo .p23-taht { height: 62px !important; min-height: 0 !important; }

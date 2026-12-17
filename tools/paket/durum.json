@@ -1,7 +1,7 @@
 {
  "aciklama": "tools/paket/paketle.mjs çıktısı — elle düzenleme. Bayatlık testi: test/statik/paket_taze.mjs",
  "esbuild": "0.28.2",
- "kaynak_karmasi": "c0e25a2cfdee23767069c326f01651e6efa91f69af586b5552c08497188308d1",
+ "kaynak_karmasi": "424abf51e9a3e3e7ebe67d03f82faf89320b2a8cac7d9a6a7a0cf4483e6996ad",
  "girdiler": [
   "css/acilis.css",
   "css/ahir.css",

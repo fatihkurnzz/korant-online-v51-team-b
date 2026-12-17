@@ -328,7 +328,7 @@ export const WORLD = {
       champ: card ? { id: champ.player, ...card, title: 'champ' } : null,
       clan: C ? { id: C.id, name: C.doc.name, faction: C.doc.faction, leader: lead?.name || null, leaderId: lead && (isBot(lead.id) || !lead.bot) ? String(lead.id) : null, members: C.doc.members.length, ...lvlBanner(C), power: clanPower(C.doc), mine: C.id === p.clan } : null,
       war: { now: W.now, last: W.last, winner: W.winner, holder: W.holder, buffUntil: W.buffUntil, terr: await terrBrief(ctx) },
-      rulers: await rulerCards(ctx, p, champ), // ırkların bu haftaki Başbuğları (realmops.js)
+      rulers: await rulerCards(ctx, p, champ), // ırkların bu haftaki Kralları (realmops.js)
       at: champ.at, next: champ.at + CHAMP_REFRESH_MS,
     };
   },
@@ -421,7 +421,7 @@ export const WORLD = {
   ...PAY_WORLD, // gerçek parayla satın alma: katalog, Yakut Kartı, geçmiş (pay.js)
   ...socialWorld({ chKey, whoIs, look: friendLook }), // şikâyet, engel listesi, arkadaşlar (social.js)
   ...ANN_WORLD, // sunucu duyuru şeridi ve genel sohbetin sabit duyurusu (duyuru.js)
-  ...REALM_WORLD, // Irk Hazinesi, Başbuğ seçimi, ulufe, ferman, bölge hâkimiyeti (realmops.js)
+  ...REALM_WORLD, // Irk Hazinesi, Kral seçimi, ulufe, ferman, bölge hâkimiyeti (realmops.js)
   ...PVP.HANDLERS, // sezon paneli (pvpops.js)
   ...REPORT_WORLD, // savaş raporları: son savaşlar ve savunma kayıtları (reportops.js)
   ...SUPPORT_WORLD, // duyuru panosu, Sorun / Teknik Destek (destekops.js)
@@ -475,9 +475,9 @@ const champOf = ctx => memo(ctx, 'champ', async () => {
   put(ctx, 'meta', 'champ', doc);
   return doc;
 });
-// Unvan, görüntüleme anında önbellekten çözülür: 'champ' (şampiyon) > 'ruler' (ırkının Başbuğu) > 'clan' (lider klan üyesi) > yok
+// Unvan, görüntüleme anında önbellekten çözülür: 'champ' (şampiyon) > 'ruler' (ırkının Kralı) > 'clan' (lider klan üyesi) > yok
 const titleOf = (champ, id) => (id == null ? null : String(id) === champ.player ? 'champ' : (champ.rulers || []).includes(String(id)) ? 'ruler' : champ.members.includes(String(id)) ? 'clan' : null);
-// Taş Yemini: iki ırkın Başbuğu, oyuncu kartıyla birlikte (taht boşsa null)
+// Taş Yemini: iki ırkın Kralı, oyuncu kartıyla birlikte (taht boşsa null)
 async function rulerCards(ctx, p, champ) {
   const R = await rulersNow(ctx), out = {};
   for (const f in R) { const r = R[f], card = r ? await cardFor(ctx, p, String(r.id), champ) : null; out[f] = r && card ? { id: String(r.id), ...card, faction: f, title: 'ruler', votes: r.votes, total: r.total } : null; }
@@ -590,7 +590,7 @@ export async function dispatch(store, pid, action, env, first) {
       const W = action && typeof action.type === 'string' && Object.hasOwn(WORLD, action.type) ? WORLD[action.type] : null;
       if (W) { tick(p, env.now); result = (await W({ ...env, store, pid, ops }, p, action)) || {}; }
       else {
-        await realmBefore({ ...env, store, pid, ops }, p, action); // giriş ve savaş başı: hafta dönümü (Başbuğ, bölge hâkimiyeti) oyuncu kaydına alınır
+        await realmBefore({ ...env, store, pid, ops }, p, action); // giriş ve savaş başı: hafta dönümü (Kral, bölge hâkimiyeti) oyuncu kaydına alınır
         // Doğrudan tekli nöbet başlangıcı da ortak belgedeki güncel boss/dalga durumunu kullanır.
         if (action.type === 'battle.start' && action.mode === 'nobet') await NOBET_W.HANDLERS['nobet.sync']({ ...env, store, pid, ops }, p, { forStart: true });
         result = apply(p, action, env); await CLAN_RULES.after({ ...env, store, pid, ops }, p, action, result); // giriş: klan eşitlemesi · savaş sonu: av hasarı klana yazılır

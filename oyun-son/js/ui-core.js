@@ -221,10 +221,10 @@ export const myPerks = () => PREMIUM[myTier()];
 const TITLE_SVG = {
   champ: '<svg viewBox="0 0 24 24"><path d="M2.5 7.5l5 4L12 4l4.5 7.5 5-4-1.6 9.5H4.1zM4.3 18.6h15.4V21H4.3z"/></svg>',
   clan: '<svg viewBox="0 0 24 24"><path d="M4.5 2h2.4v20H4.5zM8 3.4h12.5l-3.6 4.5 3.6 4.5H8z"/></svg>',
-  // Başbuğ: tuğ (topuzlu direk, iki yanında at kılı püskül). Stili css/dunya.css'te.
+  // Kral: tuğ (topuzlu direk, iki yanında at kılı püskül). Stili css/dunya.css'te.
   ruler: '<svg viewBox="0 0 24 24"><path d="M10.9 6.2h2.2V22h-2.2zM12 1.4a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4zM13.6 7.4c4.6.2 7.4 3.4 6.4 10-1.8-2.2-3.8-3.2-6.4-3.2zM10.4 7.4c-4.6.2-7.4 3.4-6.4 10 1.8-2.2 3.8-3.2 6.4-3.2z"/></svg>',
 };
-export const titleSvg = t => (Object.hasOwn(TITLE_SVG, t) ? TITLE_SVG[t] : ''); // sekme ikonu olarak da kullanılır (Taş Yemini ve Otağ: Başbuğ)
+export const titleSvg = t => (Object.hasOwn(TITLE_SVG, t) ? TITLE_SVG[t] : ''); // sekme ikonu olarak da kullanılır (Taş Yemini ve Otağ: Kral)
 export const titleIcon = t => (TITLES[t] ? `<i class="tsym ${t}" title="${TITLES[t].name}">${TITLE_SVG[t]}</i>` : '');
 export const titleChip = (t, text) => (TITLES[t] ? `<span class="tchip ${t}">${TITLE_SVG[t]}${text || TITLES[t].name}</span>` : '');
 // Oyuncunun seçtiği başarım unvanı (meta.js ACH kimliği; geçersiz kimlik boş döner). Stili css/kalicilik.css'te.

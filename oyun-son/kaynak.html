@@ -622,8 +622,8 @@
 .tiny .kdax { display:none; } .tiny .kdpool { grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); } .tiny .kdb .btn { min-width:44px; padding:5px 6px; }
 </style>
 <style>
-/* Dünya paketi: saat ve hava çipi, Diyarın Hâli, Otağ (Başbuğ, hazine, ulufe), Diyar Haritası, ırk sohbetinin sabit çubuğu,
-   Başbuğ unvanı ve çerçevesi. Yalnızca yatay düzen; kısa ekranlar kök sınıflarla (.short, .tiny) ayarlanır. */
+/* Dünya paketi: saat ve hava çipi, Diyarın Hâli, Otağ (Kral, hazine, ulufe), Diyar Haritası, ırk sohbetinin sabit çubuğu,
+   Kral unvanı ve çerçevesi. Yalnızca yatay düzen; kısa ekranlar kök sınıflarla (.short, .tiny) ayarlanır. */
 
 /* ---- Ana üs: saat ve hava çipi (üst orta; bina etiketleri kaynak çubuğunun altından başlar) ---- */
 .wclock { left:50%; top:calc(var(--sat) + 8px); transform:translateX(-50%); display:flex; align-items:center; gap:5px; height:24px; padding:0 9px 0 5px; border-radius:13px; border:1px solid #6b4a2a;
@@ -658,11 +658,11 @@ html[data-faction] .wterr { border-color:var(--hudl); background:linear-gradient
 .short .box.wx h2 { font-size:17px; margin-bottom:5px; } .short .box.wx .whead { padding:4px 10px; } .short .box.wx .whead i { width:24px; height:24px; } .short .box.wx .mbtns { margin-top:6px; }
 .tiny .wxg { gap:8px; } .tiny .wslot { grid-template-columns:74px 16px minmax(0,1fr); } .tiny .wslot span { display:none; }
 
-/* ---- Başbuğ unvanı: simge, çip ve profil çerçevesi (taban stiller index.html'de: .tsym, .tchip, .avf) ---- */
+/* ---- Kral unvanı: simge, çip ve profil çerçevesi (taban stiller index.html'de: .tsym, .tchip, .avf) ---- */
 .tsym.ruler svg { fill:#b07cff; } .tchip.ruler { background:linear-gradient(#ecdcff,#a274e6); color:#2a0c58; }
 .avf.ruler { --f1:#efe0ff; --f2:#8f5ad6; --f3:#3c1470; --fj:#ffd76a; --fg:#b07cffaa; } .avf.ruler .avb svg { fill:#c9a2ff; }
 
-/* ---- Otağ: Başbuğ ve seçim ---- */
+/* ---- Otağ: Kral ve seçim ---- */
 .okart { display:flex; gap:12px; align-items:center; padding:8px 10px; border-radius:12px; border:2px solid var(--fc); background:#fff7; margin-bottom:8px; }
 .okart h3 { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:17px; margin-bottom:2px; } .okart > div { flex:1; min-width:0; }
 .oface { border:0; background:none; padding:8px 0 0; flex:none; color:inherit; }

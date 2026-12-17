@@ -1,6 +1,6 @@
 // İngilizce arayüz sözlüğü. Anahtar, koddaki Türkçe metnin kendisidir (boşlukları sadeleşmiş hâliyle); şablonlardaki
 // ${…} ifadeleri sırayla {0}, {1}… olur. Terimler docs/sozluk.md'ye uyar: özel adlar (Korant Online, Akçe,
-// Yakut, Başbuğ…) Türkçe kalır, cins adlar çevrilir. İçerik tablolarının ad ve açıklamaları en-content.js'tedir.
+// Yakut, Kral…) Türkçe kalır, cins adlar çevrilir. İçerik tablolarının ad ve açıklamaları en-content.js'tedir.
 //  - "tekil|çoğul": karşılıktaki ilk sayıya göre seçilir.
 //  - Etiketlerle bölünmüş cümleler parça parça durur (her metin düğümü ayrı anahtardır); parçalar sırayla okunur.
 //  - Yeni metin eklenince: node tools/i18n-check.js --list eksikleri dosya dosya yazar.
@@ -5066,7 +5066,7 @@ export const EN_CTX = {
   'Kragmir Dağ Salonları': [['.p25bres .mbtns button', 'Mountain Halls of Kragmir']],
   // B3 tur 4: Oyuncu Pazarı sütun başlığı tekil (başka yerde 'Eşya' = Items sekmesi)
   'Eşya': [['.pz-th', 'Item']],
-  // B3 T8 (G3): Kral Otağı penceresi ana ekrandaki adıyla (Kral Otağı = King's Pavilion); sekme arayüz sözcüğü (Başbuğ unvanı korunur, alt yazıda geçer)
+  // B3 T8 (G3): Kral Otağı penceresi ana ekrandaki adıyla (Kral Otağı = King's Pavilion); sekme arayüz sözcüğü (Kral unvanı korunur, alt yazıda geçer)
   'Otağ · Elentha': [['#win header', 'King\'s Pavilion']], 'Otağ · Kragmir': [['#win header', 'King\'s Pavilion']], // başlık plakası göz düğmesine taşmasın: halk adı içerikte yazılı
   'Kral': [['#win[data-icm="taht"] nav.tabs', 'King']], 'Taht ve seçim': [['#win[data-icm="taht"] nav.tabs', 'King & election']],
   'Otağ': [['#modal .box.wx .mbtns', 'King\'s Pavilion']], // B3 T8 (G5): Diyarın Hâli düğmesi Kral Otağı'nı açar (ana ekran ve pencere adıyla aynı)

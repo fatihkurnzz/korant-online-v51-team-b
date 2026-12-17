@@ -246,7 +246,7 @@ async function feed(ctx, p, prune) {
     if (!(l.at > (N.clanAt || 0)) || !Object.hasOwn(CLAN_TEXT, l.t) || (CLAN_ACTOR[l.t] && l[CLAN_ACTOR[l.t]] === p.name)) continue;
     out.push({ id: `clan:${l.at}:${l.t}:${l.n ?? ''}`, k: 'clan', at: l.at, text: CLAN_TEXT[l.t](l, p.name) });
   }
-  for (const e of await realmFeed(ctx, p)) out.push(e); // yeni Başbuğ, ferman, bölge hâkimiyeti
+  for (const e of await realmFeed(ctx, p)) out.push(e); // yeni Kral, ferman, bölge hâkimiyeti
   return out.filter(e => NOTIF_KIND[e.k].cat === 'market' || e.k === 'grant' || now - e.at < NOTIF_KEEP).sort((a, b) => b.at - a.at).slice(0, FEED_MAX).map(e => {
     const K = NOTIF_KIND[e.k], h = hypeLine(e.k, e.id, p.faction), muted = !!N.off[K.cat];
     return { id: e.id, k: e.k, cat: K.cat, go: K.go, at: e.at, title: h.text, cls: h.cls, text: e.text, muted, unread: !muted && e.at > N.readAt };
