@@ -51,8 +51,11 @@ function yaz(ad,k) {
   liste.push({ad,k,kaynak:hash(b),png:hash(png),en:png.readUInt32BE(16),boy:png.readUInt32BE(20)});
 }
 for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
-  dosyalar.set('sehir:'+h,oku('img/kd/sehir/'+h+'/sahne.webp'));
-  yaz(h+'_sehir','sehir:'+h);
+  const yol = 'sahneler/'+(h==='ocak'?'k04':'k03')+'.webp';
+  dosyalar.set(yol,oku(yol));
+  yaz(h+'_sehir',yol);
+  yaz(h+'_oba','kit:map_'+ad+'_klan_obasi');
+  yaz(h+'_kral','npc:'+(h==='ocak'?'volgar':'edran'));
   yaz(h+'_koru','sahne:koru-'+h);
   yaz(h+'_secim','sahne:secim-'+ad);
   yaz(h+'_kur', 'form:'+kod+'01');
@@ -61,9 +64,23 @@ for (const [h,ad,kod] of [['sancak','elentha','E'],['ocak','kragmir','K']]) {
   for(const c of ['warrior','rogue','mage','priest']) for(const g of ['m','f'])
     yaz(h+'_'+c+'_'+g,'kahraman:'+h+'.'+c+'.'+g);
 }
+yaz('pazar','kit:map_yemin_pazari');
 yaz('yashka','vahran:yashka');
 yaz('izci','vahran:izci');
 yaz('diyalog','kit:diyalog_paneli_v10_9slice');
+// Yalnızca metin dizilerini oku. Arayüz modülünü Node içinde çalıştırma.
+const hub=oku('js/ui-hub.js').toString();
+const krallar=hub.split('export const KINGS = {')[1].split('};')[0];
+function sozler(h) {
+  const alan=krallar.split(h+': {')[1].split('lines: [')[1].split(']')[0];
+  const sonuc=Array.from(alan.matchAll(/'([^']*)'/g),m=>m[1]);
+  if (!sonuc.length || sonuc.map(s=>"'"+s+"'").join(', ')!==alan) throw Error('Kral metni: '+h);
+  return sonuc;
+}
+const metin=JSON.stringify({edran:sozler('sancak'),volgar:sozler('ocak')},null,2)+'\n';
+const kralYolu=resolve(hedef,'krallar.json');
+if (kontrol && readFileSync(kralYolu,'utf8')!==metin) throw Error('Kral metinleri değişti');
+if (!kontrol) writeFileSync(kralYolu,metin);
 const manifest = resolve(hedef,'liste.json');
 const json = JSON.stringify(liste,null,2)+'\n';
 if (kontrol && readFileSync(manifest,'utf8')!==json) throw Error('Karakter sahnesi değişti');

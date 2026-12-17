@@ -1,0 +1,101 @@
+using System;
+
+namespace Korant.Motor
+{
+    public sealed class SehirHaritasi
+    {
+        public readonly struct Nokta
+        {
+            public readonly string Id, Ad;
+            public readonly float X,Y;
+            public Nokta(string id,string ad,float x,float y)
+            { Id=id; Ad=ad; X=x/100; Y=1-y/100; }
+        }
+        // hub2d.js K11 — sol üstten yüzde. Harita üzerindeki yazılar görselden bağımsızdır.
+        static Nokta[] Kent(bool k) => new Nokta[] {
+            new Nokta("king", k?"Kral Volgar":"Kral Edran",43,12),
+            new Nokta("clanhq","Kral Otağı",58,12),
+            new Nokta("mine","Maden",k?11.4f:9.65f,k?48.8f:33),
+            new Nokta("anvil","Örs",k?28.7f:29,k?43.7f:28.1f),
+            new Nokta("han","Han",k?15.9f:15.6f,k?76.5f:56.9f),
+            new Nokta("zaferAniti","Zafer Anıtı",k?30.4f:32.9f,k?73.9f:76.1f),
+            new Nokta("monument","Taş Yemini",50,k?63.1f:40.4f),
+            new Nokta("portal","Işınlanma Kapısı",50,k?88.6f:86.3f),
+            new Nokta("iksir","İksir ve Parşömen",k?69.2f:73.3f,k?45.2f:21.9f),
+            new Nokta("karaborsa","Karaborsa",k?70.9f:71.2f,k?71.8f:54.5f),
+            new Nokta("wheel","Kader Çarkı",k?87.5f:89.4f,k?48.3f:25.3f),
+            new Nokta("ahir","Ahır",k?86.1f:88.7f,k?81:61.1f)
+        };
+        static readonly Nokta[] Elentha=Kent(false), Kragmir=Kent(true);
+        static readonly Nokta[] Pazar={
+            new Nokta("portal","Işınlanma Kapısı",50,27),new Nokta("karaborsa","Karaborsa",76,36),
+            new Nokta("c_silah","Tezgâhlar",82,61),new Nokta("yashka","Şaman Yashka",38,54),
+            new Nokta("merchant","Tüccar Halvor",19,58),new Nokta("pazar","Pazar ve İskele",30,40),
+            new Nokta("child","Küçük Bran",36,68)
+        };
+        static readonly Nokta[] Oba={
+            new Nokta("portal","Işınlanma Kapısı",41,23),new Nokta("k_sancak","Sancak Direği",22,32),
+            new Nokta("k_hq","Karargâh ve Salon",54,44),new Nokta("k_hazine","Klan Hazinesi",16,47),
+            new Nokta("k_dukkan","Klan Dükkânı",34,57),new Nokta("k_gorev","Görev Panosu",53,61),
+            new Nokta("k_av","Oba Avı ve Hisar",80,52),new Nokta("gate","Kapı",35,73)
+        };
+        readonly bool kragmir, klan, bran;
+        public int Yer {get; private set;}
+        public Nokta[] Noktalar => Yer==2?Oba:Yer==1?Pazar:kragmir?Kragmir:Elentha;
+        public int Adet => Noktalar.Length-(Yer==1 && !bran?1:0);
+        public bool Gidilir(int yer) => yer>=0 && yer<=2 && yer!=Yer && (yer!=2 || klan);
+        public SehirHaritasi(bool k,string uyelik,int adim)
+        { kragmir=k; klan=!string.IsNullOrWhiteSpace(uyelik); bran=adim>=7 && adim<=9; }
+        public bool Git(int yer)
+        {
+            if(!Gidilir(yer)) return false;
+            Yer=yer; X=(1-W)/2; Y=(1-H)/2; return true;
+        }
+        public float X {get;private set;}
+        public float Y {get;private set;}
+        public float W {get;private set;}=1;
+        public float H {get;private set;}=1;
+        static float Sinir(float v,float m) => Math.Max(0,Math.Min(m,v));
+        public void Boyut(float ekran,float resim)
+        {
+            if(ekran<=0 || resim<=0) throw new ArgumentOutOfRangeException();
+            float x=X+W/2,y=Y+H/2;
+            W=Math.Min(1,ekran/resim); H=Math.Min(1,resim/ekran);
+            X=Sinir(x-W/2,1-W); Y=Sinir(y-H/2,1-H);
+        }
+        public readonly (float x,float y,float w,float h)[] Kutu=new (float,float,float,float)[12];
+        // Önce doğal konumu dene. Çentik veya kırpma levhaları çakıştırırsa en yakın boşluğu seç.
+        public void Yerlestir(float sol,float alt,float gen,float yuk)
+        {
+            for(int i=0;i<Adet;i++)
+            {
+                var a=Noktalar[i];
+                float w=a.Ad.Length>12?.154f:.132f;
+                const float h=.108f;
+                float x=Sinir(((a.X-X)/W-sol)/gen-w/2,1-w);
+                float y=.075f+Sinir(((a.Y-Y)/H-alt)/yuk-h/2-.075f,.925f-h);
+                float enIyi=float.MaxValue;
+                for(int t=-1;t<21*18;t++)
+                {
+                    float u=t<0?x:t%21*(1-w)/20;
+                    float v=t<0?y:.075f+t/21*(.925f-h)/17;
+                    float fark=4*(x-u)*(x-u)+(y-v)*(y-v);
+                    if(fark>=enIyi || (u<.225f && v+h>.855f)) continue;
+                    bool uygun=true;
+                    for(int j=0;j<i;j++)
+                    {
+                        var b=Kutu[j];
+                        if(u<b.x+b.w+.003f && u+w+.003f>b.x && v<b.y+b.h+.003f && v+h+.003f>b.y)
+                        { uygun=false; break; }
+                    }
+                    if(!uygun) continue;
+                    enIyi=fark;
+                    Kutu[i]=(u,v,w,h);
+                    if(t<0) break;
+                }
+            }
+        }
+        public void Kaydir(float dx,float dy)
+        { X=Sinir(X-dx*W,1-W); Y=Sinir(Y-dy*H,1-H); }
+    }
+}

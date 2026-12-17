@@ -55,6 +55,18 @@ static class YerelSavasTest
             var red=await d.Gonder(sayfa,1,bitir,t+=5000,111);
             if(red.Tamam || red.Kod!="no-battle") throw new Exception("Çifte ödül koruması");
             await Gonder("{\"type\":\"tut.next\",\"s\":2}");
+            await Gonder("{\"type\":\"zafer.view\"}");
+            const string odul="{\"type\":\"zafer.claim\"}";
+            var al=await d.Gonder(sayfa,1,odul,t+=5000,112);
+            if(!al.Tamam || !al.SonucJson.Contains("\"claimedToday\":true")) throw new Exception("Anıt: "+al.Kod);
+            await d.Kapat();
+            d=await YerelDunya.Ac(dizin,mod);
+            sayfa=d.YeniEkran();
+            var tekrarAl=await d.Gonder(sayfa,1,odul,t+=5000,113);
+            if(tekrarAl.Tamam || tekrarAl.Kod!="daily-limit") throw new Exception("Anıt çift ödül");
+            var maden=await d.Gonder(sayfa,1,"{\"type\":\"mine.collect\"}",t+=5000,114);
+            if(maden.Tamam || maden.Kod!="locked") throw new Exception("Maden kilidi: "+maden.Kod);
+            Console.WriteLine("Anıt / yeniden açma / günlük sınır / maden kilidi GEÇTİ");
             Console.WriteLine("Gerçek öğretici / yeniden açma / "+i+" hamle / tek ödül GEÇTİ");
         }
         finally { await d.Kapat(); Directory.Delete(dizin,true); }

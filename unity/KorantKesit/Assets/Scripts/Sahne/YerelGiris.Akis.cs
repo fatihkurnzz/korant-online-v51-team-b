@@ -12,7 +12,7 @@ namespace Korant.Sahne
     {
         [Serializable] class Egitim { public int s; public string end; }
         [Serializable] class Istatistik { public int wins; }
-        [Serializable] class Oyuncu { public Egitim tut; public Istatistik stats; public string name; public int lvl; }
+        [Serializable] class Oyuncu { public Egitim tut; public Istatistik stats; public string name, clan, clanName; public int lvl; }
         public Texture2D[] koru, sehir;
         public Texture2D yashka, izci, panel;
         Texture2D ortam;
@@ -58,6 +58,7 @@ namespace Korant.Sahne
             ileri=Tus(p,"İleri",.76f,.05f,.21f,.28f,()=>Calistir(Ilerle));
             savas=Tus(diyar.transform,"Savaşa gir",.70f,.08f,.26f,.12f,()=>Calistir(Baslat));
             don=Tus(diyar.transform,"Karakterler",.02f,.86f,.20f,.115f,()=>Calistir(Listele));
+            HaritaKur();
             diyar.SetActive(false);
         }
 
@@ -72,11 +73,13 @@ namespace Korant.Sahne
             form.SetActive(false);
             yuvalar.SetActive(false);
             kisi.enabled=false;
+            HaritaAc(orman || acik!=null ? null : p);
             ortam=orman?koru[halk]:sehir[halk];
             Fon();
             diyar.SetActive(true);
             isim.text=orman?"Kemikli Koru":(halk==0?"Elentha":"Kragmir");
             durum.text=orman?"":p.name+"  ·  Sv. "+p.lvl;
+            if(harita.activeSelf) isim.text="";
             bool anlat=orman && acik==null && (p.tut.s==0 || kazandi);
             konusma.SetActive(anlat);
             rehber.SetActive(orman);

@@ -163,7 +163,7 @@ namespace Korant.Sahne
             if (!mesgul && !kapandi && !ad.isFocused && Geri())
             {
                 if (form.activeSelf) Goster(false);
-                else if (diyar.activeSelf) Calistir(Listele);
+                else if (diyar.activeSelf && !HaritaGeri()) Calistir(Listele);
             }
         }
 
@@ -171,6 +171,7 @@ namespace Korant.Sahne
         {
             var t = ortam != null ? ortam : form.activeSelf ? olusturma[halk] : secim[halk];
             fon.texture = t;
+            if (ortam!=null && harita!=null && harita.activeSelf) { HaritaCiz(); return; }
             float oran = (float)en*t.height/(boy*t.width);
             float w = Mathf.Min(1,oran), h = Mathf.Min(1,1/oran);
             fon.uvRect = new Rect((1-w)/2,(1-h)/2,w,h);

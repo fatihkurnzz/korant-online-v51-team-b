@@ -9,6 +9,7 @@ namespace Korant.SahneEditor
 {
     public static class YerelKurulum
     {
+        [Serializable] sealed class Krallar { public string[] edran, volgar; }
         public const string Yol = "Assets/Scenes/Yerel.unity";
         const string Kok = "Assets/_Korant/Karakter/";
         static T Getir<T>(string yol) where T : UnityEngine.Object
@@ -70,6 +71,12 @@ namespace Korant.SahneEditor
             var giris = new GameObject("Korant").AddComponent<YerelGiris>();
             giris.koru = Cift("koru");
             giris.sehir = Cift("sehir");
+            giris.oba = Cift("oba");
+            giris.kral = Cift("kral");
+            var sozler = JsonUtility.FromJson<Krallar>(Getir<TextAsset>(Kok+"krallar.json").text);
+            giris.edran = sozler.edran;
+            giris.volgar = sozler.volgar;
+            giris.pazar = Resim("pazar");
             giris.yashka = Resim("yashka");
             giris.izci = Resim("izci");
             giris.panel = Resim("diyalog");
