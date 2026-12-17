@@ -209,4 +209,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   console.log(JSON.stringify({ toplam: r.dosyalar.length, ...say, eksik: r.eksik.length }));
   for (const [f, v] of Object.entries(r.sinif)) if (v === 'yok' || process.env.HEPSI) console.log(v.padEnd(9), f, process.env.HEPSI ? [...(r.neden.get(f) || [])].slice(0, 3).join(' ') : '');
   for (const e of r.eksik) console.log('EKSIK', e.kaynak, e.ref);
+  // V7 F06: eksik başvuru varken RC0 dönmek sessiz geçişti; artık başarısız çıkar. Başvurusuz ('yok') dosyalar bilgi amaçlıdır
+  // (lisans metinleri OFL/Roboto/ACE-Step yayında bilerek tutulur).
+  if (r.eksik.length) process.exitCode = 1;
 }

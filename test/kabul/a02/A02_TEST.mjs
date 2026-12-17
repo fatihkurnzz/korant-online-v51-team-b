@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+// V7 F06: taban zorunlu (kaynak ağacın kendisi taban olamaz); calistir.sh tabanı f559c7da (A02'nin depoya girdiği tam SHA) ile verir.
+if(!process.argv[3]||resolve(process.argv[3])===resolve(process.argv[2])){console.error('ATLANDI: taban kökü verilmedi (kullanım: A02_TEST.mjs <oyun-son> <taban/oyun-son>)');process.exit(1);}
 const root=resolve(process.argv[2]),base=resolve(process.argv[3]),load=(n,r=root)=>import(pathToFileURL(resolve(r,'shared',n+'.js')));
 const {newPlayer,tick}=await load('state'),{MemoryStore}=await load('memstore'),{dispatch}=await load('world'),{rng}=await load('rng'),{QUESTS,QUEST_ALL,PREMIUM,dayKey}=await load('content'),{WEEKLY,MONTHLY,periodRequired,periodBonusReady,monthKey,nextDayAt,nextMonthAt}=await load('meta'),{DESTAN,chapterOpen}=await load('destan'),{collectionView}=await load('collection');
 const {DESTAN:old}=await load('destan',base);let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);checks++},ok=x=>{assert(x);checks++};const D=86400000,T=Date.parse('2026-12-07T12:00:00+03:00');const rows=[];

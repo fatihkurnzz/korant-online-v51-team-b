@@ -22,6 +22,12 @@ node --experimental-vm-modules "$KOK/test/statik/importlar.mjs" "$OYUN" >"$LOG/i
 node "$KOK/test/statik/dosya_siniri.mjs" "$OYUN" >"$LOG/dosya_siniri.json" 2>&1 && sonuc "Paket bütünlüğü ($(node -e "console.log(require('$LOG/dosya_siniri.json').yayin_dosya)") dosya) + başvurular" GECTI || sonuc "Paket bütünlüğü + başvurular" KALDI
 
 # 2c) Paket tazeliği: yayındaki paketler (js/pk-*, css/pk-*, index.html) kaynaklardan üretilmiş son hâl mi (kaynak karması ↔ paket karması)
+# A02 (hikâye/görev) kabulü: taban = A02'nin depoya girdiği commit (tam SHA); yoksa uzaktan getirilir, yine yoksa ATLANDI = başarısız
+A02T=f559c7da4be0bd020ca014a3cb17e9dff8001609; git -C "$KOK" cat-file -e "$A02T^{commit}" 2>/dev/null || git -C "$KOK" fetch -q --depth=1 origin "$A02T" 2>/dev/null
+if git -C "$KOK" cat-file -e "$A02T^{commit}" 2>/dev/null; then mkdir -p "$TMP/a02"; git -C "$KOK" archive "$A02T" oyun-son/shared | tar -x -C "$TMP/a02"
+  node "$KOK/test/kabul/a02/A02_TEST.mjs" "$OYUN" "$TMP/a02/oyun-son" >"$LOG/a02.json" 2>&1 && sonuc "A02 görev/Destan kabulü (taban f559c7da)" GECTI || sonuc "A02 görev/Destan kabulü" KALDI
+else printf '%-44s %s\n' "A02 görev/Destan kabulü" "ATLANDI (taban yok)" | tee -a "$LOG/ozet.txt"; HATA=1; fi
+node "$KOK/test/statik/referans.mjs" "$OYUN" >"$LOG/referans.txt" 2>&1 && sonuc "Çalışma zamanı başvuruları (eksik 0)" GECTI || sonuc "Çalışma zamanı başvuruları (EKSIK)" KALDI
 node "$KOK/test/statik/paket_taze.mjs" "$OYUN" >"$LOG/paket_taze.json" 2>&1 && sonuc "Paket tazeliği (kaynak ↔ paket karması)" GECTI || sonuc "Paket tazeliği (BAYAT: node tools/paket/paketle.mjs)" KALDI
 
 # 3) V49/A01 kabul testleri (tek kök)

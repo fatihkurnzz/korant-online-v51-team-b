@@ -8,7 +8,6 @@ import { tara } from './referans.mjs';
 const KOK = path.resolve(process.argv[2] || 'oyun-son');
 // Bilinçli eksikler: dosyası henüz teslim edilmemiş isteğe bağlı içerik; oyun yokluğunu ele alır.
 const ISTISNA = [
-  { re: /^video\/bolum-\*\.mp4$/, neden: 'Mini Dizi videoları henüz yok; Mini Dizi penceresi kaldırıldı, videoya başvuru yok (shared/minidizi.js SERIES)' },
 ];
 const hata = [], bilgi = {};
 const r = tara(KOK);
