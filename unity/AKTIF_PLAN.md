@@ -103,6 +103,8 @@ Bir parmak Onayla üzerindeyken diğer parmakla muska, köz veya takı yuvasın�
 
 Çantanın başlığında Tür düğmesi Hepsi, Silah, Zırh, Takı, Boşta ve Kuşanılı arasında geçer. Silahlar kalkanı da içerir. Sırala düğmesi Değer, Seviye ve Yeni arasında geçer. Sıralamada seçili örneğin sayfası izlenir. Örste farklı türden bir eşya seçilirse dönüşte görünmesi için filtre Hepsi olur. Çanta ve örsten çıkınca ilk ayarlara dönülür.
 
+**Büyük Örs** kuşanılan eşyaları önce gösterir. Sonra nadirlik, kademe ve artı düzeyine göre sıralar. Eşit örneklerde çanta sırası korunur. Çantadan seçtiğin parça, sis değişiminde ve güçlendirmeden sonra kimliğiyle izlenir. Geçerli seçim yoksa eldeki taş ve akçeyle güçlendirilebilen ilk eşya açılır. Hiçbiri uygun değilse ilk eşya görünür. Seçili parçanın taşı eksikse uygun başka bir eşyanın sayfası ve numarası gösterilir. Bu uyarı seçimi değiştirmez.
+
 **Toplu** tüm sayfalardaki boşta eşyaları açar. Standartları seç veya Nadirleri de seç, başlangıç artısında ya da altında olan, su verilmemiş eşyaları seçer. Eşsizler eski kayıtta derece alanı düşük olsa bile elle seçilir. Hızlı seçim önceki işaretlerin yerine geçer. Dokunarak ekleme ve çıkarma mümkündür. Sat veya Parçala onayında adet, varsa işlenmiş veya eşsiz sayısı ve toplam bedel gösterilir. Vazgeçince işaretler korunur. Örs Tozu kullanan kurallarda toz, F01 kurallarında Akçe ve her kademe için olası taş aralığı gösterilir. Kesin sonuç motor yanıtından gelir.
 
 **Pazar** seçilen örneğin ilan fiyatı girişine gider. Kuşanılmış veya bağlı eşyalarda ilan açılamaz. Yaş, seviye, fiyat, günlük hak, yuva, ücret ve vergi için mevcut pazar kontrolleri kullanılır. Gönderimden önce eşya numarası ve net gelir tekrar gösterilir.

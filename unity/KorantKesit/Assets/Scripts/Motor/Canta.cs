@@ -117,6 +117,25 @@ namespace Korant.Motor
         public static int SonAyrintiSayfasi(int adet) => Math.Max(0, (adet - 1) / AyrintiSatir);
         public static int SonSayfa(int adet) => Math.Max(0, (adet - 1) / Kapasite);
 
+        public static int IlkUygunOrsSatiri(int adet,Func<int,OrsTeklifi> teklif)
+        {
+            for(int i=0;i<adet;i++)
+                if(teklif(i)?.Onaylanabilir==true) return i;
+            return -1;
+        }
+
+        // Seçili parça tavanda veya masrafı karşılanamıyor olsa da değiştirme.
+        // Yalnız seçim yoksa veya örnek artık yoksa ilk uygun teklifi bul.
+        public static (int id,int sayfa) OrsSecimi(int adet,int onceki,Func<int,int> kimlik,Func<int,OrsTeklifi> teklif)
+        {
+            if(adet<=0) return (0,0);
+            if(onceki>0)
+                for(int i=0;i<adet;i++)
+                    if(kimlik(i)==onceki) return (onceki,i/Kapasite);
+            int secim=Math.Max(0,IlkUygunOrsSatiri(adet,teklif));
+            return (kimlik(secim),secim/Kapasite);
+        }
+
         // Örste sayfa değişmişse çantaya dönerken seçili eşyanın yeni konumunu bul.
         public static int EsyaSayfasi(int adet,int onceki,int id,Func<int,int> kimlik)
         {
@@ -188,12 +207,20 @@ namespace Korant.Motor
     public sealed class OrsTeklifi
     {
         public int muska, koz;
+        public bool tasEksik;
         public string eksik, ozet;
         public OrsDenemesi[] denemeler;
 
         public OrsDenemesi Bul(bool muskaSecili, bool kozSecili) =>
             denemeler == null ? null : Array.Find(denemeler, d =>
                 d.muska == muskaSecili && d.koz == kozSecili);
+
+        public string Uyari(int adet,Func<int,int> kimlik,Func<int,OrsTeklifi> teklif)
+        {
+            if(!tasEksik) return eksik;
+            int i=Canta.IlkUygunOrsSatiri(adet,teklif);
+            return i<0?eksik:eksik+" "+(i/Canta.Kapasite+1)+". sayfadaki #"+kimlik(i)+" güçlendirilebilir.";
+        }
 
         public bool Onaylanabilir => string.IsNullOrEmpty(eksik) && Bul(false,false) != null;
     }

@@ -350,8 +350,10 @@ static class CantaTest
                 {
                     string ikon=grup[i].Replace(':','_');
                     int id=(int)canta[i]["esyaId"];
-                    int yuva=Canta.Secim(orste.Count,sayfa,id,j=>(int)orste[j]["esyaId"]);
-                    var hedef=orste[baslangic+yuva];
+                    int Kimlik(int j)=>(int)orste[j]["esyaId"];
+                    int orsSayfa=Canta.EsyaSayfasi(orste.Count,sayfa,id,Kimlik);
+                    int yuva=Canta.Secim(orste.Count,orsSayfa,id,Kimlik);
+                    var hedef=orste[orsSayfa*Canta.Kapasite+yuva];
                     string ad=katalog[grup[i]]+" +0";
                     Kontrol(((string)satista[i]["ad"]).StartsWith(ad+" · ",StringComparison.Ordinal) &&
                         ((string)satista[i]["ad"]).EndsWith(" · #"+id,StringComparison.Ordinal) &&
@@ -362,7 +364,7 @@ static class CantaTest
                     var komut=JsonNode.Parse((string)hedef["komut"]);
                     Kontrol((string)komut["type"]=="anvil.upgrade" && (int)komut["id"]==id,
                         "Güçlendirme hedefi "+grup[i]);
-                    Kontrol(id==i+1 && yuva==i-baslangic && (int)hedef["esyaId"]==id &&
+                    Kontrol(id==i+1 && yuva>=0 && yuva<Canta.Kapasite && (int)hedef["esyaId"]==id &&
                         (string)canta[i]["ikon"]==ikon && (string)hedef["ikon"]==ikon &&
                         anahtarlar.Add(ikon),"Sayfa, örnek veya simge uyuşmazlığı "+grup[i]);
                 }
@@ -503,9 +505,10 @@ static class CantaTest
             Red("{\"type\":\"upkeep.buy\",\"tier\":\"usta\"}","removed");
             Console.WriteLine("T53 · Su Ver, Taş Üret ve Bakım reddi, depo değişmedi GEÇTİ");
         }
-        string bas=(string)ors[1]["komut"];
+        JsonNode IkinciOrnek(JsonArray liste)=>liste.Single(x=>(int)x["esyaId"]==2);
+        string bas=(string)IkinciOrnek(ors)["komut"];
         Kontrol((int)JsonNode.Parse(bas)["id"]==2 &&
-            ((string)ors[1]["uyari"]).Contains("#2"),"Örs seçili örneği");
+            ((string)IkinciOrnek(ors)["uyari"]).Contains("#2"),"Örs seçili örneği");
         Red(bas,"no-stone");
         p["stones"][0]=50;
         p["charms"]=1;
@@ -549,7 +552,7 @@ static class CantaTest
                     (int)son["toz"]==stok,"Tek harcama, eski haklar ve başarısız güçlendirme");
                 Kontrol((int)son["charms"]==1 && (int)son["embers"]==1,"Seçilmemiş destek korunmalı");
                 var menu=JsonNode.Parse(await tekrar.Menu(yeniEkran,okuma.DurumJson,"anvil",ortam.Simdi+10000));
-                var secenek=menu["rows"][1]["ors"]["denemeler"].AsArray().Single(x=>(bool)x["muska"] && (bool)x["koz"]);
+                var secenek=IkinciOrnek(menu["rows"].AsArray())["ors"]["denemeler"].AsArray().Single(x=>(bool)x["muska"] && (bool)x["koz"]);
                 string destekli=(string)secenek["komut"];
                 var gorunum=await tekrar.Menu(yeniEkran,okuma.DurumJson,"esyaAyrinti",ortam.Simdi+10000,detay);
                 onizleme=Degerler(gorunum,"sonra");
@@ -582,7 +585,7 @@ static class CantaTest
                     (int)kayit["stones"][0]==50-(int)sonuc["stones"]-ikinciTas &&
                     (int)kayit["charms"]==0 && (int)kayit["embers"]==0 &&
                     (int)kayit["items"][1]["p"]==9 && (int)kayit["items"][0]["r"]==1 &&
-                    (int)kayit["toz"]==stok && menu["rows"][1]["ors"]["denemeler"].AsArray().Count==1,
+                    (int)kayit["toz"]==stok && IkinciOrnek(menu["rows"].AsArray())["ors"]["denemeler"].AsArray().Count==1,
                     "Yeniden açılışta kalan malzeme, örnek ve kazanılmış haklar");
             }
             finally { await sonAcilis.Kapat(); }

@@ -83,7 +83,7 @@ function orsTeklifi(p,it,ad,now) {
       denemeler.push({muska:charm,koz:ember,olasilik,komut});
     }
   }
-  return {muska,koz,eksik,ozet,denemeler};
+  return {muska,koz,eksik,ozet,denemeler,tasEksik:p.lvl>=UNLOCK.anvil && tas<n};
 }
 function yuvaAdi(slot) {
   return SLOTS[slot]+(/^(ear|ring)[12]$/.test(slot)?' '+slot.slice(-1):'');
@@ -431,7 +431,9 @@ function panel(p,key,now,data) {
         data={filtre:'free',sira:'deger',toplu:true};
       }
       const gorunum=key==='canta' && data.filtre ? cantaGorunumu(p,equipped,data) : null;
-      const liste=gorunum?.liste??[...p.items].sort((a,b)=>Number(b.id===t?.f?.buyId)-Number(a.id===t?.f?.buyId));
+      // Örs tüm örnekleri webdeki değer sırasında açar. Çantanın filtresini taşıma.
+      const liste=key==='anvil'?cantaGorunumu(p,equipped,{filtre:'all',sira:'deger'}).liste:
+        gorunum?.liste??[...p.items].sort((a,b)=>Number(b.id===t?.f?.buyId)-Number(a.id===t?.f?.buyId));
       if(gorunum) {
         cantaHepsi=gorunum.hepsi;
         if(step==='equip') ogreticiEsya=t.f?.buyId;

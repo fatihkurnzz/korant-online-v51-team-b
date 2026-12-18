@@ -300,12 +300,18 @@ namespace Korant.Sahne
             otagVerisi=ToplulukSorgusu.OtagSayfasi(k)?ek:null;
             SehirGuncelle(icerik.hud);
             if(k=="canta" && icerik.cantaHepsi) cantaSirasi.Hepsi();
-            if(k=="canta" && seciliEsya==0 && icerik.ogreticiEsya>0)
+            if(k=="anvil")
+            {
+                int secim=bolum=="canta" || bolum=="anvil"?seciliEsya:0;
+                (seciliEsya,no)=Canta.OrsSecimi(icerik.rows.Length,secim,
+                    i=>icerik.rows[i].esyaId,i=>icerik.rows[i].ors);
+            }
+            else if(k=="canta" && seciliEsya==0 && icerik.ogreticiEsya>0)
             {
                 seciliEsya=icerik.ogreticiEsya;
                 no=Canta.EsyaSayfasi(icerik.rows.Length,no,seciliEsya,i=>icerik.rows[i].esyaId);
             }
-            else if((k=="canta" || k=="anvil") && (bolum=="canta" || bolum=="anvil"))
+            else if(k=="canta" && (bolum=="canta" || bolum=="anvil"))
                 no=Canta.EsyaSayfasi(icerik.rows.Length,no,seciliEsya,i=>icerik.rows[i].esyaId);
             else seciliEsya=0;
             if(k=="ilan") no=pazarArama.Sayfa(icerik.rows.Length,listeAdedi,no,i=>icerik.rows[i].hedef);

@@ -39,21 +39,33 @@ static class OrsTest
                 esya.Add(new JsonObject { ["id"]=100+i, ["b"]="w:sword:0", ["g"]=0, ["p"]=i==15?9:i%11 });
             p["nextItem"]=116;
             JsonNode Panel(long an) => JsonNode.Parse(motor.Menu(p.ToJsonString(),"anvil",an));
-            OrsTeklifi Teklif(JsonNode panel,int i=15) =>
-                panel["rows"][i]["ors"].Deserialize<OrsTeklifi>(Alanlar);
+            JsonNode Satir(JsonNode panel,int id)=>panel["rows"].AsArray().Single(x=>(int)x["esyaId"]==id);
+            OrsTeklifi Teklif(JsonNode panel,int id=115) =>
+                Satir(panel,id)["ors"].Deserialize<OrsTeklifi>(Alanlar);
             var once=Panel(sis-1);
             var sonra=Panel(sis);
             Kontrol((long)once["yenile"]==sis && (long)sonra["yenile"]>sis,"Hava sınırı");
-            Kontrol(Teklif(once,2).denemeler.Length==1 && Teklif(once,3).Bul(false,true)!=null &&
-                Teklif(once,5).Bul(true,false)==null && Teklif(once,6).Bul(true,false)!=null &&
-                once["rows"][10]["ors"]==null && (string)once["rows"][10]["komut"]=="","Güvenli aralık ve tavan");
+            Kontrol(Teklif(once,102).denemeler.Length==1 && Teklif(once,103).Bul(false,true)!=null &&
+                Teklif(once,105).Bul(true,false)==null && Teklif(once,106).Bul(true,false)!=null &&
+                Satir(once,110)["ors"]==null && (string)Satir(once,110)["komut"]=="","Güvenli aralık ve tavan");
             var satirlar=once["rows"].AsArray();
             int Kimlik(int i)=>(int)satirlar[i]["esyaId"];
-            Kontrol(Canta.EsyaSayfasi(16,0,115,Kimlik)==1 && Canta.EsyaSayfasi(16,1,103,Kimlik)==0 &&
-                Canta.EsyaSayfasi(15,1,115,Kimlik)==0 && Canta.EsyaSayfasi(0,1,0,Kimlik)==0,
+            Kontrol(Canta.EsyaSayfasi(16,0,111,Kimlik)==1 && Canta.EsyaSayfasi(16,1,115,Kimlik)==0 &&
+                Canta.EsyaSayfasi(15,1,111,Kimlik)==0 && Canta.EsyaSayfasi(0,1,0,Kimlik)==0,
                 "Dönüşte örnek ve sayfa");
+            (int id,int sayfa) Sec(JsonNode panel,int id)
+            {
+                var liste=panel["rows"].AsArray();
+                return Canta.OrsSecimi(liste.Count,id,i=>(int)liste[i]["esyaId"],
+                    i=>liste[i]["ors"]?.Deserialize<OrsTeklifi>(Alanlar));
+            }
+            Kontrol(satirlar.Select(x=>(int)x["esyaId"]).SequenceEqual(esya.OrderByDescending(x=>(int)x["p"])
+                .Select(x=>(int)x["id"])),"Artı sırası ve eşitlikte eski sıra");
+            Kontrol(Sec(once,0)==(109,0) && Sec(sonra,999)==(109,0) && Sec(once,110)==(110,0) &&
+                Sec(sonra,115)==(115,0) && Sec(once,111)==(111,1),"Tavan, kayıp ve ikinci sayfada açık seçim");
+            Kontrol(Canta.OrsSecimi(0,115,i=>throw new Exception(),i=>throw new Exception())==(0,0),"Boş Örs");
             var sade=Teklif(once);
-            Kontrol(sade.Bul(false,false).komut==(string)satirlar[15]["komut"] &&
+            Kontrol(sade.Bul(false,false).komut==(string)Satir(once,115)["komut"] &&
                 sade.ozet.Contains("#115\n") && sade.denemeler.Length==4,"Varsayılan onay");
             foreach(bool sisli in new[]{false,true})
             foreach(var secim in Teklif(sisli?sonra:once).denemeler)
@@ -108,12 +120,25 @@ static class OrsTest
                     "Eski stokla harcama engeli "+r.Kod);
             }
             p["stones"][0]=11;
-            var tas=Teklif(Panel(sis));
+            var azTas=Panel(sis);
+            var tas=Teklif(azTas);
+            Kontrol(Sec(azTas,0)==(108,0) && Sec(azTas,115)==(115,0),"Eksik taş ve açık seçim");
             p["stones"][0]=12;
             p["akce"]=0;
-            var para=Teklif(Panel(sis));
+            var parasiz=Panel(sis);
+            var para=Teklif(parasiz);
+            Kontrol(Sec(parasiz,0)==(110,0) && Sec(parasiz,115)==(115,0),"Uygun yoksa ilk veya açık seçim");
             Kontrol(!tas.Onaylanabilir && tas.eksik.StartsWith("1 Kaba") && !para.Onaylanabilir &&
                 para.eksik.Contains("Akçe") && sade.Onaylanabilir,"Eksik kaynak bildirimi");
+            var oneriler=Enumerable.Repeat(tas,31).ToArray();
+            string Uyari(OrsTeklifi secilen)=>secilen.Uyari(oneriler.Length,i=>300+i,i=>oneriler[i]);
+            Kontrol(tas.tasEksik && !para.tasEksik && Uyari(tas)==tas.eksik,"Taşa uygun başka eşya yok");
+            oneriler[30]=sade;
+            Kontrol(Uyari(tas)==tas.eksik+" 3. sayfadaki #330 güçlendirilebilir." &&
+                Uyari(para)==para.eksik && Uyari(sade)=="" && !tas.Onaylanabilir,"Öneri yalnızca taş eksiğinde");
+            Kontrol(Canta.OrsSecimi(31,0,i=>300+i,i=>oneriler[i])==(330,2) &&
+                Canta.OrsSecimi(31,315,i=>300+i,i=>oneriler[i])==(315,1),"Sayfalar arası öneri ve önceki seçim");
+            Console.WriteLine($"T41 · {halk} · Örs sırası, ilk uygun eşya, tavan, taş uyarısı ve açık seçimi koruma GEÇTİ");
             Console.WriteLine($"T41/T53 · {halk}, sis geçişi, 8 eski dokunuş iptali, 8 güçlendirme, muska, köz, kayıp, stok ve dönüş GEÇTİ");
         }
     }
