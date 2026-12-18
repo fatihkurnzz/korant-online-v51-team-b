@@ -121,6 +121,7 @@ namespace Korant.Savas
         /// <summary>Sunucudan/menüden gelen kurulumla başlat (otomatikBasla kapalıyken). null: StreamingAssets kurulumu.</summary>
         public Action<string> Ses;
         public Action SesKes;
+        public Action<bool> DalgaMuzigi;
         public Action<SavasSonucu> YerelSonuc;
         public Action<Korant.Motor.AnitDurumu> AnitGuncelle;
         public Korant.Motor.YerelSavas Kayit { get; private set; }
@@ -256,6 +257,7 @@ namespace Korant.Savas
             _uygulayici = new IpucuUygulayici(_durum, _katalog, _havuz, _dizilim, ayarlar, _cozumAl);
             _uygulayici.Ses=Ses;
             _uygulayici.SesKes=SesKes;
+            _uygulayici.DalgaMuzigi=DalgaMuzigi;
             _uygulayici.KancalariAta(_efekt, _kamera, _arayuz);
             _oynatici = new CizelgeOynatici(_uygulayici, 512);
             HizAyarla(_hiz);

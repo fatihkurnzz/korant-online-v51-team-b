@@ -245,6 +245,8 @@ namespace Korant.Sahne
                 string yol when yol.StartsWith("ulufe:",System.StringComparison.Ordinal)=>"amb_taht_salonu", "pazar" or "ilan" or "benim" or "sat"=>"amb_yemin_pazari",
                 _=>SesAyarlari.SehirOrtami(halk==1,rota.Yer,Simdi)
             };
+            if(bolumAdi=="han") ses.Muzik("m14_han");
+            else if(ses.HanMuzigi) ses.Muzik(halk==1?"m02_kragmir_baskent":"m01_elentha_baskent");
             ses.Ortam(ortamAdi);
         }
     }

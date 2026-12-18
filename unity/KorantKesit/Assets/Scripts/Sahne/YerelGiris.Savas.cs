@@ -58,6 +58,7 @@ namespace Korant.Sahne
             string baskinSonucu=null;
             bool ortak=kayit.Oda!=null;
             Sprite oyuncuPortresi=null, kurtPortresi=null;
+            var rakipPortreleri=new System.Collections.Generic.Dictionary<string,Sprite>();
             string hata=null;
             try
             {
@@ -82,8 +83,13 @@ namespace Korant.Sahne
                 SavasSonucu sonuc=null;
                 ses.SavasaGec();
                 ses.Ortam(null);
-                ses.Muzik(kayit.Kip=="destan"?"m13_hikaye_destan":(kayit.Kip=="well" || zindanYolu!=null)?"m06_zindan":kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
+                var kart=kayit.SeferKarti;
+                int bolge=kart?.BolgeNo ?? 0;
+                long saat=(Simdi/3600000+3)%24;
+                bool gece=saat>=18 || saat<5;
+                ses.Muzik(SavasSesi.Muzik(kayit.Kip,bolge,gece,kart?.BolgeBossu==true));
                 if(kayit.Kip=="siege" && kayit.Gecmis.Count==0) ses.Oynat("id.siege");
+                yon.DalgaMuzigi=boss=>ses.Muzik(SavasSesi.Muzik(kayit.Kip,bolge,gece,boss));
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;
                 yon.YerelSonuc=s=>sonuc=s;
@@ -96,6 +102,16 @@ namespace Korant.Sahne
                     if(sb==null) return null;
                     if(sb.KulKurdu && kulKurduPortresi)
                         return kurtPortresi ??= SavasPortresi(kulKurduPortresi,kulKurduPortresi.width*.234375f, kulKurduPortresi.height*.5f, kulKurduPortresi.height*.390625f);
+                    if(sb.Taraf=='B' && !sb.KulKurdu && !string.IsNullOrEmpty(sb.Mob))
+                    {
+                        if(!rakipPortreleri.TryGetValue(sb.Mob,out var portre))
+                        {
+                            var doku=Resources.Load<Texture2D>("KorantSefer/"+sb.Mob);
+                            if(doku) portre=SavasPortresi(doku,doku.width*.5f,doku.height*.5f,Mathf.Min(doku.width,doku.height));
+                            rakipPortreleri.Add(sb.Mob,portre);
+                        }
+                        return portre;
+                    }
                     if(sb.Taraf=='A' && sb.Anahtar=="h0" && onizleme && ressam!=null)
                         return oyuncuPortresi ??= SavasPortresi(onizleme,ressam.GozX,onizleme.height-ressam.GozY-216f*.04f,216f);
                     return null;
@@ -159,6 +175,7 @@ namespace Korant.Sahne
                 SceneManager.sceneLoaded-=SesDevret;
                 if(oyuncuPortresi) Destroy(oyuncuPortresi);
                 if(kurtPortresi) Destroy(kurtPortresi);
+                foreach(var portre in rakipPortreleri.Values) if(portre) Destroy(portre);
                 if (!kapandi)
                 {
                     ses.Kes();

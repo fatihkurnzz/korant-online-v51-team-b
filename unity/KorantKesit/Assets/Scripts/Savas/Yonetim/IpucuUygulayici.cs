@@ -29,6 +29,7 @@ namespace Korant.Savas
         float _hiz = 1f;
         public Action<string> Ses;
         public Action SesKes;
+        public Action<bool> DalgaMuzigi;
 
         public IpucuUygulayici(GorselDurum durum, BirimKatalogu katalog, BirimHavuzu havuz, Dizilim dizilim, SavasAyarlari ayar, Func<int, GorunumCozumu> cozum)
         {
@@ -62,7 +63,13 @@ namespace Korant.Savas
 
         public float Uygula(in Ipucu ip, bool atlandi)
         {
-            if (ip.Tur == IpucuTuru.DalgaGirisi) OncekiDalgayiKaldir(((DalgaOlayi)ip.Olay).No);
+            if (ip.Tur == IpucuTuru.DalgaGirisi)
+            {
+                var dalga=(DalgaOlayi)ip.Olay;
+                OncekiDalgayiKaldir(dalga.No);
+                // Kayıt dönüşünde dalganın müziğini kur, geçmiş uyarıları çalma.
+                DalgaMuzigi?.Invoke(SavasSesi.BossDalgasi(dalga,_katalog));
+            }
             var degisim = _durum.Uygula(ip);
             float ek = 0f;
             if(Ses!=null && !atlandi)

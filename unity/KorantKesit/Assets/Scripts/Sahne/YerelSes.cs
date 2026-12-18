@@ -69,6 +69,18 @@ namespace Korant.Sahne
                     o.klip=Resources.Load<AudioClip>(o.yol);
                 olaylar.Add(o.ad,o);
             }
+            // Kısa kayıtlar Unity'ye özel. Ortak katalog yeniden üretildiğinde korunurlar.
+            VurusEkle("swing.bow","yay");
+            VurusEkle("hit.spear","mizrak");
+            VurusEkle("hit.mace","gurz");
+        }
+
+        void VurusEkle(string ad,string dosya)
+        {
+            string yol="KorantVurus/"+dosya;
+            var klip=Resources.Load<AudioClip>(yol);
+            if(!klip) { Debug.LogError("Eksik vuruş sesi "+yol); return; }
+            olaylar[ad]=new Olay{ad=ad,yol=yol,klip=klip,kazanc=1};
         }
 
         public void AyarDegisti()
@@ -90,6 +102,8 @@ namespace Korant.Sahne
             PlayerPrefs.Save();
             kirli=false;
         }
+
+        public bool HanMuzigi => muzik.istenen=="m14_han";
 
         public void Muzik(string ad)
         {

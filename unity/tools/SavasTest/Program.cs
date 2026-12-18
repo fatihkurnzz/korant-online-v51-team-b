@@ -600,6 +600,7 @@ static class Program
                     {
                         var giris=(DalgaOlayi)ip.Olay;
                         bool patron=giris.Kimlikler.Any(id=>o.Katalog.Bul(id,out var birim) && birim.Boss);
+                        Dogru(SavasSesi.BossDalgasi(giris,o.Katalog)==patron,"Dalga müziği kayıt dönüşü");
                         Dogru(SavasSesi.Dalga(giris,o.Katalog,true)==null,"Atlanan dalga sesi");
                         Dogru(SavasSesi.Dalga(giris,o.Katalog,false)==(patron?"bt.boss":giris.No>0?"bt.wave":null),"Dalga uyarısı");
                         if(patron) bossGirisi++; else normalGiris++;
@@ -728,8 +729,33 @@ static class Program
         Dogru(sesler.Contains("bt.absorb") && sesler.Contains("mob.death") && sesler.Contains("bt.crit"),"T15 kalkan, ölüm ve kritik kapsamı");
         Dogru(SavasSesi.Sonuc("A")=="bt.victory" && SavasSesi.Sonuc("B")=="bt.defeat" && SavasSesi.Sonuc("D")==null,"T15 sonuç sesi");
         var webSes=File.ReadAllText(Path.Combine(Kok,"oyun-son","js","sfx.js"));
+        var vurus=Path.Combine(Kok,"unity","KorantKesit","Assets","Resources","KorantVurus");
+        var yerelSes=new Dictionary<string,string> { ["swing.bow"]="yay", ["hit.spear"]="mizrak", ["hit.mace"]="gurz" };
+        foreach(var kayit in yerelSes)
+        {
+            var veri=File.ReadAllBytes(Path.Combine(vurus,kayit.Value+".wav"));
+            Dogru(veri.Length>44 && Encoding.ASCII.GetString(veri,0,4)=="RIFF" &&
+                Encoding.ASCII.GetString(veri,8,4)=="WAVE" && veri.Skip(44).Any(b=>b!=0),"Vuruş kaydı "+kayit.Key);
+        }
+        foreach(var silah in new[]{"axe","bow","spear","mace","dagger","sword","staff"})
+        {
+            var beklenen=silah=="bow"?"swing.bow":silah=="staff"?"cast.arcane":"hit."+silah;
+            Dogru(SavasSesi.Silah(silah,"warrior")==beklenen,"Silah sesi "+silah);
+        }
+        foreach(var kip in new[]{"arena","live","feud","duel","pk","banner","anit","siege","nobet","baskin",
+            "clanboss","destan","yemin","worm","depth","rift","seal","kule","well","akin"})
+        {
+            var muzik=SavasSesi.Muzik(kip,1,false,false);
+            Dogru(webSes.Contains(kip+": '"+muzik+"'"),"Web müziği "+kip+"/"+muzik);
+            var genel=kip is "depth" or "rift" or "seal" or "kule" or "well" or "akin";
+            Dogru(SavasSesi.Muzik(kip,4,true,true)==(genel?"m07_boss":muzik),"Boss müziği "+kip);
+        }
+        Dogru(SavasSesi.Muzik("stage",1,false,false)=="m05_pve_farm" &&
+            SavasSesi.Muzik("stage",4,false,false)=="m04_acik_dunya_karanlik" &&
+            SavasSesi.Muzik("stage",1,true,false)=="m04_acik_dunya_karanlik" &&
+            SavasSesi.Muzik("stage",1,true,true)=="m07_boss","Sefer müziği");
         foreach(var kimlik in sesler.Concat(new[]{"bt.victory","bt.defeat","ui.equip","ui.sale","anvil.ok","anvil.fail"}))
-            Dogru(webSes.Contains("'"+kimlik+"': 'sfx_") || webSes.Contains("'"+kimlik+"': 's0"),"Web ses anahtarı yok "+kimlik);
+            Dogru(yerelSes.ContainsKey(kimlik) || webSes.Contains("'"+kimlik+"': 'sfx_") || webSes.Contains("'"+kimlik+"': 's0"),"Web ses anahtarı yok "+kimlik);
         Dogru(bossGirisi>0 && normalGiris>0,"İki dalga türü de sınanmalı");
         Console.WriteLine($"  T15 · {bossGirisi} boss, {normalGiris} normal dalga");
         Console.WriteLine($"  T15 · {sesSayisi} ses işareti, {sesler.Count} farklı anahtar");

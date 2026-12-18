@@ -85,7 +85,10 @@ namespace Korant.Sahne
         void OdaAc(YerelSavas k)
         {
             ses.SavasaGec();
-            ses.Muzik("m06_zindan");
+            bool boss=false;
+            foreach(var b in Korant.Savas.BirimKatalogu.KurulumdanOlustur(k.Kurulum).Tum)
+                if(b.Taraf=='B' && b.Boss) { boss=true; break; }
+            ses.Muzik(Korant.Savas.SavasSesi.Muzik("seal",0,false,boss));
             ses.Ortam("amb_zindan_zmuhur");
             MuhurBoyutu();
             odaKaydi=k;
