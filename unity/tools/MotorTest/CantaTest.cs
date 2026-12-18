@@ -76,11 +76,18 @@ static class CantaTest
         {
             motor.DepoYukle(ilk);
             var onay=new TekOnay<TopluBedel>();
+            var dokunus=new SecimDokunusu();
+            object tus=new object();
             onay.Ac(teklif);
+            dokunus.Bas(tus,4,true);
+            dokunus.Gizle(tus);
             onay.Vazgec();
             Kontrol(onay.Al()==null && motor.DepoJson()==ilk,"Toplu vazgeçme");
             onay.Ac(teklif);
             ortam.Simdi+=5000;
+            Kontrol(!dokunus.Birak(tus,4) && onay.Bekliyor && motor.DepoJson()==ilk,"Eski toplu dokunuş");
+            dokunus.Bas(tus,4,true);
+            Kontrol(dokunus.Birak(tus,4),"Yeni toplu onay");
             var r=motor.Gonder(1,JsonSerializer.Serialize(onay.Al().Komut,ayar),ortam);
             Kontrol(r.Tamam && onay.Al()==null,"Toplu komut "+r.Kod);
             var durum=JsonNode.Parse(r.DurumJson);
@@ -178,8 +185,38 @@ static class CantaTest
         Console.WriteLine("T19 · 6 filtre × 3 sıra, kalkan, satış ve parçalama kimliği, örs dönüşü ve öğretici seçimi GEÇTİ");
     }
 
+    static void DokunusSinamasi()
+    {
+        var d=new SecimDokunusu();
+        object sat=new object(), yuva=new object();
+        foreach(int ilk in new[]{-1,0,17})
+        {
+            int ikinci=ilk+1;
+            d.Bas(sat,ilk,true);
+            d.Bas(yuva,ikinci,true);
+            Kontrol(!d.Birak(sat,ilk) && !d.Birak(yuva,ilk) && !d.Birak(sat,ikinci) &&
+                d.Birak(yuva,ikinci) && !d.Birak(yuva,ikinci),"Yalnız son parmak ve doğru düğme");
+            d.Bas(sat,ilk,true);
+            d.Bas(sat,ikinci,true);
+            Kontrol(d.Birak(sat,ikinci) && !d.Birak(sat,ilk),"İki parmakla aynı işlem");
+            d.Bas(sat,ilk,true);
+            d.Gizle(yuva);
+            Kontrol(d.Birak(sat,ilk),"Başka düğmeyi gizleme");
+            d.Bas(yuva,ilk,true);
+            d.Gizle(yuva);
+            Kontrol(!d.Birak(yuva,ilk),"Kapanan hücre");
+            d.Bas(yuva,ilk,false);
+            Kontrol(!d.Birak(yuva,ilk),"Basış anında kapalı düğme");
+            d.Bas(sat,ilk,true);
+            d.Iptal();
+            Kontrol(!d.Birak(sat,ilk),"Seçim, sayfa veya uygulama odağı değişti");
+        }
+    }
+
     public static async Task Sina(string kok,Dictionary<string,string> mod)
     {
+        DokunusSinamasi();
+        Console.WriteLine("T19 · Dokunuş, ikinci parmak, kapanma, seçim ve odak değişimi GEÇTİ");
         foreach(var (en,boy) in new[]{(568,320),(500,300),(667,375),(880,406),(840,380),(1024,768),(2400,1080)})
         {
             var panel=Canta.Panel(en,boy);

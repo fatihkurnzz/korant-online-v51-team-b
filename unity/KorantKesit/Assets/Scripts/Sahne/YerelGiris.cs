@@ -68,11 +68,11 @@ namespace Korant.Sahne
             return t;
         }
 
-        GameObject Tus(Transform p, string s, float x,float y,float w,float h,Action islem,Func<bool> secili=null,int punto=25)
+        GameObject Tus(Transform p, string s, float x,float y,float w,float h,Action islem,Func<bool> secili=null,int punto=25,bool secimiKoru=false)
         {
             var r = Alan(p,s,x,y,w,h);
             var im = r.gameObject.AddComponent<RawImage>();
-            var b = r.gameObject.AddComponent<Button>();
+            Button b = secimiKoru ? SecimTusuEkle(r.gameObject) : r.gameObject.AddComponent<Button>();
             b.targetGraphic = im;
             b.onClick.AddListener(() => { if (!mesgul && !kapandi) islem(); });
             var t = Yazi(r,s,.035f,.06f,.93f,.88f,punto);
@@ -369,7 +369,7 @@ namespace Korant.Sahne
         }
         void OnApplicationPause(bool durdu)
         {
-            if(durdu) YeminIptal();
+            if(durdu) { esyaDokunusu.Iptal(); YeminIptal(); }
             oyunSuresi.Duraklat(durdu);
             if(!durdu && cihazEtkin) CihazSifirla();
             if(durdu && hatirlatTus)

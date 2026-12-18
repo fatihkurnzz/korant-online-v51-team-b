@@ -95,6 +95,10 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 - [ ] Ortak iskelet, tutuş noktaları, ölçek, malzeme, hareket klipleri, animasyon olayları, mobil detay seviyeleri ve döndürülebilir ekipman önizlemesini doğrula. İlk uyum testinden sonra aynı yapıyı yaygınlaştır.
 - [ ] Eksik veya kusurlu parçaları tek Gemini talebinde birleştir. Her satırda kimlik, referans, kullanım, boyut, şeffaflık, görünüş ve kabul koşulu olsun. 2B konsept, iskeletli 3B model ve hareket dosyası ayrı çıktılardır. Üretim ve kullanım haklarını kontrol et.
 
+#### Çanta ve Büyük Örs’te iki parmak
+
+Bir parmak Onayla üzerindeyken diğer parmakla muska, köz veya takı yuvasını değiştir. İlk parmak kalktığında komut gönderilmemeli. Yeni teklif için yeniden dokun. Toplu seçimde Sat veya Parçala basılıyken ikinci parmakla seçim değiştir. Eski dokunuş yeni listeye uygulanmamalı. Sayfa değiştirince, vazgeçince ve uygulama odağı kaybolunca aynı kontrolü yap. Android’de iki bırakma sırası, hızlı dokunuş, fare ve klavyeyle doğrulama açık.
+
 #### Çanta üzerinden ekipman denemesi
 
 Çantanın başlığında Tür düğmesi Hepsi, Silah, Zırh, Takı, Boşta ve Kuşanılı arasında geçer. Silahlar kalkanı da içerir. Sırala düğmesi Değer, Seviye ve Yeni arasında geçer. Sıralamada seçili örneğin sayfası izlenir. Örste farklı türden bir eşya seçilirse dönüşte görünmesi için filtre Hepsi olur. Çanta ve örsten çıkınca ilk ayarlara dönülür.

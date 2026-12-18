@@ -9,6 +9,18 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         const int YuvaSayisi=Canta.Kapasite;
+        readonly SecimDokunusu esyaDokunusu=new SecimDokunusu();
+
+        SecimTusu SecimTusuEkle(GameObject nesne)
+        {
+            var tus=nesne.AddComponent<SecimTusu>();
+            tus.Dokunus=esyaDokunusu;
+            return tus;
+        }
+
+        GameObject EsyaTusu(Transform p,string ad,float x,float y,float w,float h,System.Action islem) =>
+            Tus(p,ad,x,y,w,h,islem,secimiKoru:true);
+
         GameObject cantaAlan, esyaIslem, satTus, parcalaTus, orsTus, deneTus;
         Text esyaAd, esyaBilgi;
         readonly CantaSirasi cantaSirasi=new CantaSirasi();
@@ -42,25 +54,25 @@ namespace Korant.Sahne
             var serit=Alan(kok,"Çanta sırası",.104f,1.034f,.78f,.255f);
             cantaSeridi=serit.gameObject;
             cantaBaslik=Yazi(serit,"",0,0,.19f,1,25,true);
-            filtreAdi=Tus(serit,"Tür",.20f,0,.23f,1,()=>CantaSirala(true)).GetComponentInChildren<Text>(true);
-            siraAdi=Tus(serit,"Sırala",.44f,0,.24f,1,()=>CantaSirala(false)).GetComponentInChildren<Text>(true);
-            Tus(serit,"Toplu",.69f,0,.15f,1,()=>Calistir(TopluAc));
-            ilanTus=Tus(serit,"Pazar",.85f,0,.15f,1,CantadanIlan).GetComponent<Button>();
+            filtreAdi=EsyaTusu(serit,"Tür",.20f,0,.23f,1,()=>CantaSirala(true)).GetComponentInChildren<Text>(true);
+            siraAdi=EsyaTusu(serit,"Sırala",.44f,0,.24f,1,()=>CantaSirala(false)).GetComponentInChildren<Text>(true);
+            EsyaTusu(serit,"Toplu",.69f,0,.15f,1,()=>Calistir(TopluAc));
+            ilanTus=EsyaTusu(serit,"Pazar",.85f,0,.15f,1,CantadanIlan).GetComponent<Button>();
             cantaKahraman=Alan(kok,"Kahraman",0,.29f,.24f,.71f).gameObject.AddComponent<RawImage>();
             cantaKahraman.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
             var portre=Alan(kok,"Önizleme",0,.56f,.24f,.44f);
             cantaKahraman.transform.SetParent(portre,false);
             esyaAd=Yazi(kok,"",.245f,.75f,.20f,.25f,26,true);
             esyaBilgi=Yazi(kok,"",.245f,.56f,.20f,.19f,24);
-            ayrintiTus=Tus(kok,"Ayrıntı",.003f,.29f,.162f,Canta.IslemBoy,()=>Calistir(AyrintiAc));
-            deneTus=Tus(kok,"Dene",.173f,.29f,.135f,Canta.IslemBoy,()=>Calistir(DonanimAc));
-            orsTus=Tus(kok,"Örs",.316f,.29f,.123f,Canta.IslemBoy,()=>Calistir(async ()=>{
+            ayrintiTus=EsyaTusu(kok,"Ayrıntı",.003f,.29f,.162f,Canta.IslemBoy,()=>Calistir(AyrintiAc));
+            deneTus=EsyaTusu(kok,"Dene",.173f,.29f,.135f,Canta.IslemBoy,()=>Calistir(DonanimAc));
+            orsTus=EsyaTusu(kok,"Örs",.316f,.29f,.123f,Canta.IslemBoy,()=>Calistir(async ()=>{
                 DonusuSakla();
                 if(!await Getir("anvil",true,sayfa)) gecmis.Pop();
             }));
-            esyaIslem=Tus(kok,"",.035f,.018f,.37f,Canta.IslemBoy,()=>Calistir(()=>SatirSec(seciliYuva)));
-            satTus=Tus(kok,"Sat",.15f,.018f,.125f,Canta.IslemBoy,()=>Kaldir(true));
-            parcalaTus=Tus(kok,"Parçala",.28f,.018f,.16f,Canta.IslemBoy,()=>Kaldir(false));
+            esyaIslem=EsyaTusu(kok,"",.035f,.018f,.37f,Canta.IslemBoy,()=>Calistir(()=>SatirSec(seciliYuva)));
+            satTus=EsyaTusu(kok,"Sat",.15f,.018f,.125f,Canta.IslemBoy,()=>Kaldir(true));
+            parcalaTus=EsyaTusu(kok,"Parçala",.28f,.018f,.16f,Canta.IslemBoy,()=>Kaldir(false));
             kok=tum;
             for(int i=0;i<YuvaSayisi;i++)
             {
@@ -72,7 +84,7 @@ namespace Korant.Sahne
                 var kutu=Alan(kok,"Hücre",.455f+i%5*.11f,.675f-i/5*.335f,Canta.YuvaEn,Canta.YuvaBoy);
                 alanYuva.SetParent(kutu,false);
                 var fon=alanYuva.gameObject.AddComponent<Image>();
-                yuvaTus[i]=alanYuva.gameObject.AddComponent<Button>();
+                yuvaTus[i]=SecimTusuEkle(alanYuva.gameObject);
                 yuvaTus[i].targetGraphic=fon;
                 yuvaTus[i].onClick.AddListener(()=>{ if(!mesgul && !kapandi) { if(toplu==null) EsyaSec(n); else TopluIsaretle(n); } });
                 var kenar=Alan(alanYuva,"Çerçeve",0,0,1,1).gameObject.AddComponent<Image>();
@@ -101,9 +113,9 @@ namespace Korant.Sahne
         void EsyaOnayKur(Transform p)
         {
             esyaOnayOzet=Yazi(p,"",.055f,.606f,.89f,.216f,24);
-            ilkTercih=Tus(p,"İlk tercih",.055f,.445f,.43f,Canta.GezintiBoy,
+            ilkTercih=EsyaTusu(p,"İlk tercih",.055f,.445f,.43f,Canta.GezintiBoy,
                 ()=>TercihSec(0));
-            ikinciTercih=Tus(p,"İkinci tercih",.515f,.445f,.43f,Canta.GezintiBoy,
+            ikinciTercih=EsyaTusu(p,"İkinci tercih",.515f,.445f,.43f,Canta.GezintiBoy,
                 ()=>TercihSec(1));
             EsyaOnayKapat();
         }
@@ -155,6 +167,7 @@ namespace Korant.Sahne
                 return;
             }
             if(kusanma.id!=seciliEsya || i<0 || i>=kusanma.yuvalar.Length) return;
+            esyaDokunusu.Iptal();
             var y=kusanma.yuvalar[i];
             if(kusanma.yuvalar.Length==2)
             {
@@ -184,6 +197,7 @@ namespace Korant.Sahne
         {
             var secim=orsTeklifi.Bul(muska,koz);
             if(secim==null) return;
+            esyaDokunusu.Iptal();
             deneme=secim;
             void Malzeme(GameObject tus,string ad,string etki,int adet,bool secili,bool uygun)
             {
@@ -280,6 +294,7 @@ namespace Korant.Sahne
         {
             int ilk=sayfa*YuvaSayisi;
             var s=n>=0 && ilk+n<icerik.rows.Length?icerik.rows[ilk+n]:null;
+            esyaDokunusu.Iptal();
             seciliYuva=n;
             seciliEsya=s?.esyaId??0;
             ilanTus.interactable=!string.IsNullOrEmpty(s?.ilan) || !string.IsNullOrEmpty(s?.ilanEngeli);

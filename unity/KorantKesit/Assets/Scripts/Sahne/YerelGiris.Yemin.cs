@@ -81,7 +81,7 @@ namespace Korant.Sahne
 
         void OnApplicationFocus(bool odak)
         {
-            if(!odak) YeminIptal();
+            if(!odak) { esyaDokunusu.Iptal(); YeminIptal(); }
         }
     }
 }

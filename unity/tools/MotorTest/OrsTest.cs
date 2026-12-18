@@ -63,7 +63,20 @@ static class OrsTest
                     (bool)komut["ember"]==secim.koz,"Seçim komutu");
                 motor.DepoYukle(depo.ToJsonString());
                 ortam.Simdi=sisli?sis:sis-1;
-                var r=motor.Gonder(1,secim.komut,ortam);
+                var dokunus=new SecimDokunusu();
+                var onay=new TekOnay<OrsDenemesi>();
+                object uygula=new object(), tercih=new object();
+                var eskiDepo=motor.DepoJson();
+                onay.Ac(Teklif(sisli?sonra:once).Bul(!secim.muska,secim.koz));
+                dokunus.Bas(uygula,1,true);
+                dokunus.Bas(tercih,2,true);
+                Kontrol(dokunus.Birak(tercih,2),"İkinci parmakla tercih");
+                onay.Ac(secim);
+                if(dokunus.Birak(uygula,1)) motor.Gonder(1,onay.Al().komut,ortam);
+                Kontrol(onay.Bekliyor && eskiDepo==motor.DepoJson(),"Eski basış yeni teklifi harcadı");
+                dokunus.Bas(uygula,1,true);
+                Kontrol(dokunus.Birak(uygula,1) && !dokunus.Birak(uygula,1),"Yeni onay tek seferlik");
+                var r=motor.Gonder(1,onay.Al().komut,ortam);
                 Kontrol(r.Tamam,halk+" "+r.Kod);
                 var sonuc=JsonNode.Parse(r.SonucJson);
                 var durum=JsonNode.Parse(r.DurumJson);
@@ -101,7 +114,7 @@ static class OrsTest
             var para=Teklif(Panel(sis));
             Kontrol(!tas.Onaylanabilir && tas.eksik.StartsWith("1 Kaba") && !para.Onaylanabilir &&
                 para.eksik.Contains("Akçe") && sade.Onaylanabilir,"Eksik kaynak bildirimi");
-            Console.WriteLine($"T41/T53 · {halk}, sis geçişi, 8 güçlendirme, muska, köz, kayıp, stok ve dönüş GEÇTİ");
+            Console.WriteLine($"T41/T53 · {halk}, sis geçişi, 8 eski dokunuş iptali, 8 güçlendirme, muska, köz, kayıp, stok ve dönüş GEÇTİ");
         }
     }
 }

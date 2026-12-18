@@ -2,6 +2,34 @@ using System;
 
 namespace Korant.Motor
 {
+    // Eşya ve onay düğmeleri aynı dokunuşu paylaşır. İkinci parmak yeni bir
+    // düğmeye basınca birincinin bıraktığı eski komut tekrar çalışamaz.
+    public sealed class SecimDokunusu
+    {
+        object tus;
+        int parmak;
+
+        public void Bas(object hedef,int id,bool etkin)
+        {
+            tus=etkin?hedef:null;
+            parmak=id;
+        }
+
+        public bool Birak(object hedef,int id)
+        {
+            if(tus==null || parmak!=id || !ReferenceEquals(tus,hedef)) return false;
+            Iptal();
+            return true;
+        }
+
+        public void Gizle(object hedef)
+        {
+            if(ReferenceEquals(tus,hedef)) Iptal();
+        }
+
+        public void Iptal() => tus=null;
+    }
+
     public sealed class CantaSirasi
     {
         static readonly string[] Filtre={"all","weapon","armor","jewel","free","eq"};

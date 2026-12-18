@@ -32,12 +32,12 @@ namespace Korant.Sahne
             var kok=Alan(p,"Toplu sat veya parçala",0,0,.44f,1);
             topluAlan=kok.gameObject;
             topluAd=Yazi(kok,"",0,.815f,1,.185f,22,true);
-            Tus(kok,"Standartları seç",0,.55f,.485f,Canta.IslemBoy,()=>TopluGrup(1));
-            Tus(kok,"Nadirleri de seç",.515f,.55f,.485f,Canta.IslemBoy,()=>TopluGrup(2));
-            Tus(kok,"Temizle",0,.28f,.485f,Canta.IslemBoy,()=>TopluGrup(0));
-            Tus(kok,"Çantaya dön",.515f,.28f,.485f,Canta.IslemBoy,DefterGeri);
-            topluSat=Tus(kok,"Sat",0,.01f,.485f,Canta.IslemBoy,()=>TopluOnay(true)).GetComponent<Button>();
-            topluParcala=Tus(kok,"Parçala",.515f,.01f,.485f,Canta.IslemBoy,()=>TopluOnay(false)).GetComponent<Button>();
+            EsyaTusu(kok,"Standartları seç",0,.55f,.485f,Canta.IslemBoy,()=>TopluGrup(1));
+            EsyaTusu(kok,"Nadirleri de seç",.515f,.55f,.485f,Canta.IslemBoy,()=>TopluGrup(2));
+            EsyaTusu(kok,"Temizle",0,.28f,.485f,Canta.IslemBoy,()=>TopluGrup(0));
+            EsyaTusu(kok,"Çantaya dön",.515f,.28f,.485f,Canta.IslemBoy,DefterGeri);
+            topluSat=EsyaTusu(kok,"Sat",0,.01f,.485f,Canta.IslemBoy,()=>TopluOnay(true)).GetComponent<Button>();
+            topluParcala=EsyaTusu(kok,"Parçala",.515f,.01f,.485f,Canta.IslemBoy,()=>TopluOnay(false)).GetComponent<Button>();
             topluAlan.SetActive(false);
         }
 
@@ -100,6 +100,7 @@ namespace Korant.Sahne
         void TopluGoster(Secenek son=null)
         {
             ust.SetActive(true);
+            esyaDokunusu.Iptal();
             int adet=toplu.Adet;
             konu.text="Toplu · "+adet+" / "+icerik.rows.Length+" seçili    "+(sayfa+1)+"/"+(Canta.SonSayfa(icerik.rows.Length)+1);
             topluAd.text=son==null?"Boştaki tüm eşyalar":son.ad+" · #"+son.esyaId;
