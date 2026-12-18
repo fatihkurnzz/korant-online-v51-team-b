@@ -282,6 +282,8 @@ function panel(p,key,now,data) {
   const esya=it=>esyaAdi(it.b)+' +'+it.p;
   switch(key) {
     case 'hud': break;
+    case 'zaferAniti':
+      etkinlik=zaferPanosu(now,data.zafer,row);baslik='Zafer Anıtı';break;
     case 'monument': case 'anitSampiyon': case 'anitLider': case 'anitKrallar': case 'yeminBilgi':
       etkinlik=yeminPanosu(p,key,now,data,row,link);baslik=etkinlik.baslik;break;
     case 'hava': case 'havaTakvim':
@@ -547,12 +549,12 @@ function panel(p,key,now,data) {
       } else baslik=diyar(p,key,now,row,link,data);
   }
   const hud={...portreBilgisi(p,now),ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
-    enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan,gorevHazir:sehirGorevSayisi(p),takip:sehirTakibi(p,now),
+    enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan,zaferSon:p.zafer?.claimDay===dayKey(now)?nextDayAt(now):0,gorevHazir:sehirGorevSayisi(p),takip:sehirTakibi(p,now),
     hava:p.tut?.end?forecast(now).map(d=>({ad:WEATHER[d.k].name,ilk:d.from,son:d.to})):null};
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='bakim'?'Bakım sonu':key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;
-  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,cantaHepsi,ogreticiEsya,okunmamis:key==='bildirimler'||key==='haberler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,zafer:etkinlik?.zafer,yenile,sayac,cantaHepsi,ogreticiEsya,okunmamis:key==='bildirimler'||key==='haberler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

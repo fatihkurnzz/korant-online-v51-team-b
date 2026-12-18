@@ -142,6 +142,12 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I12 / I24 · Zafer Anıtı
+
+Başkentteki altın işaret günlük ödülün hazır olduğunu gösterir. Anıt, tamamlanan haftanın sonucunu ve iki halkın puanlarını `zafer.view` yanıtından alır. Sefer belgesi yoksa ortak kuralların gösterdiği örnek savaş tarihinin yanında "Örnek savaş" yazar. Gerçek belgede kahraman listesi boşsa örnek adlar gösterilmez. Büyük Sefer düğmesi bu haftanın puanlarını açar.
+
+Ödül tablosu ortak `ZAFER` verisinden gelir. Ödülün TSİ gece yarısındaki yenilenme saati ile etkin lütfun bitişi ayrı gösterilir. Gün veya etki değiştiğinde pano yenilenir. `--zafer-aniti` iki halkta geçici oyuncu katkılarını Büyük Sefer belgesine işler, hafta değişimini, beraberliği, altı ödül teslimini, kaydın yeniden açılmasını ve çift talep reddini sınar. Cihazda levha, dokunma, arka plandan dönüş ve gerçek çizim açık.
+
 ### I24 / I25 · Taş Yemini
 
 Başkentteki Taş Yemini veya Zindanlar üzerinden altı kart açılır. Haftalık ortak baskın ilk kartta kalır. Ödüller, şampiyon, lider klan, iki halkın kralları ve Büyük Sefer ayrı kartlardadır. Unvanların süresi ve sahipleri ortak anıt kaydından okunur. Kral kartı seçim sonucunu ve boş tahtı da gösterir. Büyük Sefer kendi sorgusuyla açılır.
@@ -375,6 +381,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `rRun`, `rVote`, `rVoteGo`, `rDecree` | Otağ → Haftalık seçim ve ferman | Cihazda metin, oy onayı ve hafta geçişi |
 | `rGrant`, `rGrantGo` | Irk Hazinesi veya oyuncu kartı → Ulufe ver → Posta | Cihazda tutar, geri tuşu ve teslim |
 | `marketSell`, `marketBuy` | Pazar ve İskele → İlanlarım veya Oyuncu ilanları | Cihazda fiyat, onay ve posta dönüşü |
+| `zaferAniti`, `zaferAl` | Zafer Anıtı → Son sonuç, kahramanlar, günlük ödül, lütuf süresi ve Büyük Sefer | Cihazda başkent işareti, gün ve hafta geçişi, geri dönüş |
 | `monument`, `yeminGo`, `yeminRite` | Taş Yemini → Şampiyon, lider klan, krallar, Büyük Sefer, haftalık baskın onayı ve atlanabilir tören | Cihazda simgeler, odak kaybı, geri tuşu, hareket azaltma ve savaşa geçiş |
 | `rankMenu`, `rank`, `rkPer`, `rkFac`, `rkFind` | Topluluk → Sıralama. Oyuncu ve klan tabloları, dönem, halk filtresi, kendi satırına atlama ve Büyük Sefer | Cihazda satır odağı, boyut değişimi ve filtre dönüşü |
 | `guildClear` | Klan bul → Ara → Temizle | Cihazda klavye ve filtre dönüşü |

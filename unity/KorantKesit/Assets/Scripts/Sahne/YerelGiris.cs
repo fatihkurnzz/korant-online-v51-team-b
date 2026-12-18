@@ -187,6 +187,7 @@ namespace Korant.Sahne
                 if(DonemBitti(an)) Calistir(DonemYenile);
                 else DonemSayaci(an);
             }
+            if(zaferSon>0 && Simdi>=zaferSon && rota!=null) { zaferSon=0; ZaferLevha(); }
             HavaGuncelle(Simdi);
             if(izlenen!=null && Simdi>=takipDene && MerkezUygun()) Calistir(TakipYenile);
             SureGuncelle();
@@ -385,6 +386,7 @@ namespace Korant.Sahne
         {
             kapandi=true;
             toren.Vazgec();
+            ZaferKapat();
             KarsilasmaKapat();
             PortreBosalt(true);
             if(onizleme) Destroy(onizleme);

@@ -16,7 +16,7 @@ namespace Korant.Sahne
         [Serializable] class SehirBilgisi
         {
             public string ad,portre,kaplama,sezon;
-            public long sezonSon,uyelikSon;
+            public long sezonSon,uyelikSon,zaferSon;
             public int kademe;
             public int seviye,guc,enerji,azami,gorevHazir;
             public long akce,yakut,xp,hedef;
@@ -228,6 +228,7 @@ namespace Korant.Sahne
         {
             if(rota==null || b==null) return;
             bilgiKutusu=b;
+            if(zaferSon!=b.zaferSon) { zaferSon=b.zaferSon; ZaferLevha(); }
             bool hava=b.hava?.Length>0;
             float baslikEn=hava?SehirMenusu.BaslikEn:1;
             kentBaslik.anchorMax=new Vector2(baslikEn,1);

@@ -51,7 +51,7 @@ namespace Korant.Sahne
                 int n=i;
                 hedef[i]=Tus(p,"Konum",.065f,.50f-i*.21f,.87f,.20f,()=>Git(n),()=>rota!=null && rota.Gidilir(n));
             }
-            al=Tus(p,"Topla",.41f,.06f,.53f,.21f,()=>Calistir(()=>Islem(komut)));
+            al=Tus(p,"Etkinlik seç",.41f,.06f,.53f,.21f,()=>Calistir(YashkaAc));
             otagTus=Tus(p,"Otağ ve Hazine",.06f,.02f,.49f,.26f,()=>Ac("otag"));
             sonraki=Tus(p,"İleri",.59f,.02f,.35f,.26f,Replik);
             pencere.SetActive(false);
@@ -69,6 +69,7 @@ namespace Korant.Sahne
         }
         void HaritaAc(Oyuncu p)
         {
+            zaferSon=-1;
             gezgin=p;
             izlenen=null;
             rehberTus.SetActive(p?.tut!=null && string.IsNullOrEmpty(p.tut.end));
@@ -86,6 +87,7 @@ namespace Korant.Sahne
                 levha[i].SetActive(i<rota.Adet);
                 if(i<rota.Adet) levhaAdi[i].text=rota.Noktalar[i].Ad;
             }
+            ZaferLevha();
         }
         void HaritaCiz()
         {
@@ -131,7 +133,7 @@ namespace Korant.Sahne
         void YerSec(int i)
         {
             var n=rota.Noktalar[i];
-            switch(n.Id) { case "pazar": case "k_hq": case "k_hazine": case "k_gorev": case "k_av": case "k_sancak": case "k_dukkan": Ac(n.Id); return; case "clanhq": Ac("destan"); return; case "han": case "ahir": case "monument": case "karaborsa": case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
+            switch(n.Id) { case "pazar": case "k_hq": case "k_hazine": case "k_gorev": case "k_av": case "k_sancak": case "k_dukkan": Ac(n.Id); return; case "clanhq": Ac("destan"); return; case "han": case "ahir": case "zaferAniti": case "monument": case "karaborsa": case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
             bool gecit=n.Id=="portal" || n.Id=="gate";
             bool kralMi=n.Id=="king";
             pencere.SetActive(true);
@@ -156,8 +158,13 @@ namespace Korant.Sahne
             }
             al.SetActive(false);
             if(gecit) return;
-            if(n.Id=="yashka") { AlTus("yashka","Etkinlik seç"); bilgi.text=Aciklama(n.Id); return; }
-            if(n.Id=="zaferAniti") { Calistir(()=>Islem("zafer.view")); return; }
+            if(n.Id=="yashka")
+            {
+                al.SetActive(true);
+                al.GetComponentInChildren<Text>().text="Etkinlik seç";
+                bilgi.text=Aciklama(n.Id);
+                return;
+            }
             if(kralMi)
             {
                 var portre=suret.GetComponentInChildren<RawImage>();
@@ -170,40 +177,17 @@ namespace Korant.Sahne
             }
             bilgi.text=Aciklama(n.Id);
         }
-        [System.Serializable] class ZaferDurum { public bool claimedToday, won, buffActive; }
-        [System.Serializable] class BinaSonuc { public ZaferDurum zafer; public int akce, energy, ore; }
-        string komut;
-        void AlTus(string yeni,string ad)
-        {
-            komut=yeni;
-            al.SetActive(true);
-            al.GetComponentInChildren<Text>().text=ad;
-        }
-        async System.Threading.Tasks.Task Islem(string eylem)
+        async System.Threading.Tasks.Task YashkaAc()
         {
             al.SetActive(false);
             bilgi.text="…";
-            if(eylem=="yashka")
+            gecmis.Clear();
+            if(!await Getir("yashka") && !kapandi)
             {
-                gecmis.Clear();
-                if(!await Getir("yashka") && !kapandi)
-                {
-                    bilgi.text="Etkinlikler açılamadı.";
-                    AlTus("yashka","Tekrar dene");
-                }
-                return;
+                bilgi.text="Etkinlikler açılamadı.";
+                al.SetActive(true);
+                al.GetComponentInChildren<Text>().text="Tekrar dene";
             }
-            var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\""+eylem+"\"}",Simdi,Tohum);
-            if(kapandi || !dunya.Guncel(r)) return;
-            if(!r.Tamam) { bilgi.text=r.Mesaj??"İşlem yapılamadı."; return; }
-            kayitDurumu=r.DurumJson;
-            await SehirOku();
-            if(kapandi || !dunya.Guncel(r)) return;
-            var b=JsonUtility.FromJson<BinaSonuc>(r.SonucJson);
-            if(eylem=="zafer.claim") { bilgi.text="+"+b.akce+" Akçe   ·   +"+b.energy+" Enerji"; return; }
-            bilgi.text=(b.zafer.claimedToday?"Bugünkü ödülünü aldın.":"Günlük ödülün hazır.")+
-                (b.zafer.buffActive?"  Zafer güçlendirmesi etkin.":"");
-            if(!b.zafer.claimedToday) AlTus("zafer.claim","Günlük ödülü al");
         }
         void Replik()
         {
@@ -221,7 +205,6 @@ namespace Korant.Sahne
                 case "ahir": return "Bineklerin bakımı burada yapılır.";
                 case "iksir": return "İksirler ve parşömenler için dükkân.";
                 case "wheel": return "Kader Çarkı'nı burada bulabilirsin.";
-                case "zaferAniti": return "Günlük zafer ödülünün bulunduğu anıt.";
                 case "monument": return "Taş Yemini'nin başkentteki anıtı.";
                 case "clanhq": return halk==0?"Kral Edran’ın otağı.":"Kral Volgar Demirdiş’in otağı.";
                 case "karaborsa": return "Karaborsaya hem başkentten hem Yemin Pazarı’ndan ulaşabilirsin.";

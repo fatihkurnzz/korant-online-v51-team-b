@@ -30,7 +30,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari,metin,gorev;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public ZaferPanosu zafer; public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -141,6 +141,7 @@ namespace Korant.Sahne
             AyrintiKur(p);
             DonanimKur(p);
             KarsilasmaKur(p);
+            ZaferKur(p);
             DestanKur(p);
             ArmaKur(p);
             ust=Tus(p,"‹",.035f,.83f,Canta.GeriEn,Canta.GezintiBoy,DefterGeri);
@@ -171,6 +172,7 @@ namespace Korant.Sahne
         void KapatDefter()
         {
             YeminKapat();
+            ZaferKapat();
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             DonanimKapat();
             klanArama.Kapat();
@@ -342,6 +344,7 @@ namespace Korant.Sahne
             long sn=DonemSaati.Saniye(bitis>0?bitis:icerik.yenile,an);
             if(sn==gosterilenSaniye) return;
             gosterilenSaniye=sn;
+            if(bolum=="zaferAniti") { ZaferSaati(an); return; }
             if(bolum=="diyarHarita") diyarSure.text="Hafta bitimi · "+DonemSaati.Kalan(sn);
             if(bolum=="sandik") SandikSuresi(an);
             konu.text=donemBasligi+" · "+(bitis>0?"Kalan":icerik.sayac)+" "+DonemSaati.Kalan(sn);
@@ -361,6 +364,7 @@ namespace Korant.Sahne
                     "mine"=>"Maden üretimi güncellendi.",
                     "hava" or "havaTakvim"=>"Yeni hava dilimi başladı.",
                     "halkYarisi"=>"Büyük Sefer durumu güncellendi.",
+                    "zaferAniti"=>"Zafer Anıtı güncellendi.",
                     "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi"=>"Taş Yemini güncellendi.",
                     string yol when ToplulukSorgusu.Siralama(yol)=>"Yeni sıralama dönemi başladı.",
                     "merchant" or "iksir"=>"Günlük stok yenilendi.",
@@ -394,6 +398,7 @@ namespace Korant.Sahne
         void Doldur()
         {
             YeminKapat();
+            if(bolum!="zaferAniti") ZaferKapat();
             diyarPano.gameObject.SetActive(false);
             zemin.gameObject.SetActive(true);
             armaAlan.SetActive(false);
@@ -441,6 +446,7 @@ namespace Korant.Sahne
             }
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
+            if(bolum=="zaferAniti") { ZaferYaz(); return; }
             if(KitapGoster() || DestanGoster()) return;
             if(DiyarHaritasiGoster()) { zemin.gameObject.SetActive(false); return; }
             if(bolum=="k_arma" && icerik.arma!=null) { ArmaGoster(); return; }
@@ -512,7 +518,7 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
-            if((bolum is "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi" or "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
+            if((bolum is "zaferAniti" or "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi" or "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
                 bolum.StartsWith("ahir:",StringComparison.Ordinal) || bolum.StartsWith("tezgah:",StringComparison.Ordinal)) &&
                 DonemBitti(Simdi)) { await DonemYenile(); return; }
             if(ToplulukSorgusu.Siralama(bolum))
@@ -683,7 +689,7 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
-                if(tur is "boss.exchange" or "collection.claim")
+                if(tur is "boss.exchange" or "collection.claim" or "zafer.claim")
                 {
                     if(await Getir(bolum,false,sayfa)) bildirim.text=r.Mesaj??"İşlem yapılamadı.";
                     return;
@@ -740,6 +746,14 @@ namespace Korant.Sahne
             else if(tur is "clan.create" or "clan.join" or "realm.announce" or "clan.hunt" ||
                 (tur=="clan.accept" && JsonUtility.FromJson<BasvuruSonucu>(r.SonucJson)?.gone==false))
                 ses.Oynat("ui.horn");
+            if(tur=="zafer.claim")
+            {
+                var pay=JsonUtility.FromJson<ZaferPayi>(r.SonucJson);
+                ses.Oynat("ui.reward");
+                if(await Getir("zaferAniti",true))
+                    bildirim.text=pay.name+" · +"+pay.akce+" Akçe · +"+pay.energy+" Enerji";
+                return;
+            }
             if(tur=="collection.claim") ses.Oynat("ui.reward");
             if(tur=="boss.exchange")
             {
