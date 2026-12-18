@@ -1,0 +1,769 @@
+diff --git a/unity/tools/UT6TicaretTest/Diger.cs b/unity/tools/UT6TicaretTest/Diger.cs
+new file mode 100644
+index 00000000..87451a79
+--- /dev/null
++++ b/unity/tools/UT6TicaretTest/Diger.cs
+@@ -0,0 +1,148 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using Korant.Motor;
++
++static partial class TicaretTest
++{
++    static void AyniTaban(Dunya d,int adet,int arti)
++    {
++        d.Kur(1,p=>{
++            var c=p["items"].AsArray();
++            for(int i=0;i<adet;i++) c.Add(new JsonObject{["id"]=200+i,["b"]="w:sword:0",["g"]=0,["p"]=arti,["x"]=70000+i,["sv"]=2});
++            p["nextItem"]=200+adet;
++            p["akce"]=100000;
++        });
++    }
++
++    // UT6-S · 15. ve 16. eşya (sayfa sınırı), son sayfa, aynı tabandan örnekler: doğru eşya ilana/tüccara gider.
++    public static void Sayfa(Dictionary<string,string> mod)
++    {
++        foreach(string halk in new[]{"sancak","ocak"})
++        foreach(int n in new[]{15,16})
++        {
++            var d=new Dunya(mod,halk);
++            AyniTaban(d,n,1);
++            d.Saat.Simdi=(long)d.P(1)["createdAt"]+3*Gun;
++            var taban=d.M.DepoJson();
++            // Satışa çıkar listesi: her örnek kendi satırında, son örnek son sayfada.
++            var sat=d.Ac(1,"sat");
++            var ilanlik=sat.Where(x=>((string)x["hedef"]).StartsWith("fiyat:")).Select(x=>int.Parse(((string)x["hedef"]).Substring(6))).ToArray();
++            Bekle(ilanlik.Where(i=>i>=200).SequenceEqual(Enumerable.Range(200,n)),"Satış listesinde "+n+" örnek sırası");
++            int sonId=200+n-1, sonSatir=Array.FindIndex(sat.ToArray(),x=>(string)x["hedef"]=="fiyat:"+sonId);
++            foreach(int adet in new[]{4,5})
++            {
++                int sayfa=DefterDuzeni.Sayfa("sat",sonSatir,adet), i=sonSatir-sayfa*adet;
++                Bekle(sayfa==DefterDuzeni.SonSayfa(sat.Count,adet) && (string)sat[sayfa*adet+i]["hedef"]=="fiyat:"+sonId,
++                    "Son örnek son sayfada · "+n+" eşya, "+adet+" satır");
++            }
++            var (min,max)=Bant(d,1,sonId);
++            var teklif=Teklif(d,1,sonId,min);
++            Bekle(Komut(teklif)!="","Son örnek teklif komutu yok");
++            Bekle((int)JsonNode.Parse(Komut(teklif))["id"]==sonId && ((string)teklif["uyari"]).Contains("#"+sonId),"Son örneğin teklifi");
++            d.Yap(1,Komut(teklif));
++            for(int k=0;k<n;k++)
++                Bekle(d.Kopya(70000+k)==(k==n-1?(0,1,0):(1,0,0)),"İlana yalnız #"+sonId+" gitti, #"+(200+k)+" yerinde");
++            // Tüccara sat: seçim satırları kaymaz, sayfa korunur, seçilen iki örnek satılır.
++            d.M.DepoYukle(taban);
++            const string K0="tuccarSat:silah:";
++            var r0=d.Menu(1,K0)["rows"].AsArray();
++            int Satir(JsonArray rows,int id)=>Array.FindIndex(rows.ToArray(),x=>Ad(x).Contains("#"+id+"\n"));
++            int s0=Satir(r0,sonId);
++            Bekle(s0==r0.Count-1,"Son örnek son satırda");
++            var k1=(string)r0[s0]["hedef"];
++            var r1=d.Menu(1,k1)["rows"].AsArray();
++            Bekle(r1.Count==r0.Count && Satir(r1,sonId)==s0 && ((string)r1[s0]["etiket"]).StartsWith("Seçildi"),"Seçimden sonra satır ve sayfa sabit");
++            foreach(int adet in new[]{4,5})
++                Bekle(DefterDuzeni.Sayfa(K0,s0,adet)==DefterDuzeni.Sayfa(k1,Satir(r1,sonId),adet),"Seçimde sayfa değişmedi");
++            int ilk=Satir(r1,200);
++            var k2=(string)r1[ilk]["hedef"];
++            var r2=d.Menu(1,k2)["rows"].AsArray();
++            var satKomut=JsonNode.Parse(Komut(r2[0]));
++            Bekle((string)satKomut["type"]=="npc.sell" && satKomut["ids"].AsArray().Select(x=>(int)x).SequenceEqual(new[]{sonId,200}),"Satış komutu seçilen iki örnek");
++            int Fiyat(JsonArray rows,int id)=>int.Parse(Ad(rows[Satir(rows,id)]).Split('·').Last().Replace("Akçe","").Trim());
++            int tutar=Fiyat(r2,sonId)+Fiyat(r2,200);
++            Bekle(Ad(r2[0])=="2 eşya · "+tutar+" Akçe","Satış özeti "+Ad(r2[0]));
++            long a0=(long)d.P(1)["akce"];
++            var sonuc=d.Yap(1,Komut(r2[0]));
++            Bekle((int)sonuc["n"]==2 && (int)sonuc["akce"]==tutar && (long)d.P(1)["akce"]==a0+tutar,"Tüccar tek ödeme "+tutar);
++            for(int k=0;k<n;k++)
++                Bekle(d.Kopya(70000+k)==(k==0||k==n-1?(0,0,0):(1,0,0)),"Tüccara yalnız seçilenler gitti #"+(200+k));
++            d.Yap(1,Komut(r2[0]),"*");
++            Bekle((long)d.P(1)["akce"]==a0+tutar,"Aynı satış ikinci kez ödenmez");
++            var eski=d.Menu(1,k2)["rows"].AsArray();
++            Bekle(eski.All(x=>Komut(x)==""),"Bayat seçimde satış komutu yok");
++            Console.WriteLine($"UT6-S · {halk} · {n} aynı taban: ilan ve tüccar son sayfada doğru örnek, 4/5 satır, tek ödeme GEÇTİ");
++        }
++    }
++
++    // UT6-K · Kervan: her ürün günlük sınıra kadar, tek Yakut kesintisi, sınır ve yetersiz Yakut reddi, gün dönümü.
++    public static void Kervan(Dictionary<string,string> mod)
++    {
++        foreach(string halk in new[]{"sancak","ocak"})
++        {
++            var d=new Dunya(mod,halk);
++            d.Kur(1,p=>{p["yakut"]=1000;p["lvl"]=12;});
++            var urunler=d.Menu(1,"kervan")["rows"].AsArray().Where(x=>Komut(x).Contains("shop.buy")).Select(x=>(string)JsonNode.Parse(Komut(x))["id"]).ToArray();
++            Bekle(urunler.Length==5,"Kervan ürünleri "+urunler.Length);
++            foreach(var id in urunler)
++            {
++                var ilkSatir=d.Menu(1,"kervan")["rows"].AsArray().First(x=>Komut(x).Contains("\""+id+"\""));
++                string urunAdi=Ad(ilkSatir).Split('·')[0];
++                JsonNode Satir()=>d.Menu(1,"kervan")["rows"].AsArray().First(x=>Ad(x).StartsWith(urunAdi));
++                int bedel=int.Parse(Ad(ilkSatir).Split('·')[1].Replace("Yakut","").Trim());
++                int sinir=int.Parse(Ad(ilkSatir).Split('/').Last());
++                for(int i=0;i<sinir;i++)
++                {
++                    long y0=(long)d.P(1)["yakut"]; int bonus=(int?)d.P(1)["daily"]?["arenaBonus"]??0;
++                    d.Yap(1,Komut(ilkSatir));
++                    Bekle((long)d.P(1)["yakut"]==y0-bedel,"Kervan tek Yakut kesintisi "+id);
++                    if(id=="ticket") Bekle((int)d.P(1)["daily"]["arenaBonus"]==bonus+5,"Meydan bileti +5");
++                    if(i==0) d.Yukle();
++                }
++                var son=Satir();
++                Bekle((string)son["etiket"]=="Tükendi" && Komut(son)=="" && Ad(son).Contains("Bugün "+sinir+"/"+sinir),"Günlük sınır görünümü "+id);
++                d.Yap(1,Komut(ilkSatir),"daily-limit");
++            }
++            d.Saat.Simdi+=Gun;
++            d.Kur(1,p=>p["yakut"]=10);
++            d.Yap(1,"{\"type\":\"ping\"}"); // UI, menüden önce aynı saatle ping gönderir (YerelGiris.Defter Getir)
++            var yetersiz=d.Menu(1,"kervan")["rows"].AsArray().Where(x=>Ad(x).Contains("Yakut · Bugün 0/")).ToArray();
++            Bekle(yetersiz.Length==5 && yetersiz.All(x=>(string)x["etiket"]=="Yakut yetersiz" && Komut(x)==""),"Yeni gün ve yetersiz Yakut "+d.Menu(1,"kervan")["rows"].ToJsonString());
++            d.Yap(1,"{\"type\":\"shop.buy\",\"id\":\"energy\"}","*");
++            Console.WriteLine($"UT6-K · {halk} · Kervan 5 ürün sınıra kadar tek kesinti, sınır reddi, yeni gün ve yetersiz Yakut GEÇTİ");
++        }
++    }
++
++    // UT6-O · Örs: eksik taş/Akçe reddi bedel almaz; kaynak tamamlanınca aynı teklif bir kez ücretlenir.
++    public static void Ors(Dictionary<string,string> mod)
++    {
++        foreach(string halk in new[]{"sancak","ocak"})
++        {
++            var d=new Dunya(mod,halk);
++            AyniTaban(d,2,1); // w:sword:0 en düşük +1 (minPlus); +0 sentetik kayıt göçte +1 olur
++            d.Kur(1,p=>{p["stones"][0]=0;p["akce"]=0;});
++            JsonNode Teklifi(int id)=>d.Menu(1,"anvil")["rows"].AsArray().Single(x=>(int?)x["esyaId"]==id);
++            var satir=Teklifi(201);
++            var ors=satir["ors"];
++            Bekle(((string)ors["eksik"]).Contains("eksik") && Komut(satir).Contains("\"id\":201"),"Eksik kaynak görünümü");
++            string komut=Komut(satir);
++            d.Yap(1,komut,"no-stone");
++            d.Kur(1,p=>p["stones"][0]=50);
++            d.Yap(1,komut,"no-akce");
++            d.Kur(1,p=>p["akce"]=100000);
++            d.Yukle();
++            var yeni=Teklifi(201);
++            Bekle(Komut(yeni)==komut && (string)yeni["ors"]["eksik"]=="","Kaynak tamamlanınca aynı teklif");
++            long a0=(long)d.P(1)["akce"]; int t0=(int)d.P(1)["stones"][0];
++            int p200=(int)d.P(1)["items"].AsArray().Single(x=>(int)x["id"]==200)["p"];
++            var r=d.Yap(1,komut);
++            Bekle((long)d.P(1)["akce"]==a0-(int)r["fee"] && (int)d.P(1)["stones"][0]==t0-(int)r["stones"] &&
++                (int)d.P(1)["items"].AsArray().Single(x=>(int)x["id"]==201)["p"]==(int)r["plus"] &&
++                (int)d.P(1)["items"].AsArray().Single(x=>(int)x["id"]==200)["p"]==p200 && (int)r["from"]==p200,"Tek ücret ve doğru örnek "+a0+"/"+d.P(1)["akce"]+" "+t0+"/"+d.P(1)["stones"]);
++            Console.WriteLine($"UT6-O · {halk} · Örs taş ve Akçe reddi bedelsiz, yeniden denemede tek ücret, aynı tabanda doğru örnek GEÇTİ");
++        }
++    }
++}
+diff --git a/unity/tools/UT6TicaretTest/Gozlem.cs b/unity/tools/UT6TicaretTest/Gozlem.cs
+new file mode 100644
+index 00000000..985bd97e
+--- /dev/null
++++ b/unity/tools/UT6TicaretTest/Gozlem.cs
+@@ -0,0 +1,53 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using Korant.Motor;
++
++static partial class TicaretTest
++{
++    // Sentetik posta kalabalığı: 'mail' koleksiyonuna eki olmayan, satıştan YENİ n posta ekle (yalnız test kaydı).
++    static void PostaYigini(Dunya d,int alici,int n,long an)
++    {
++        var dump=JsonNode.Parse(d.M.DepoJson());
++        var mail=dump["docs"].AsArray().First(x=>(string)x[0]=="mail")[1].AsArray();
++        for(int i=0;i<n;i++)
++        {
++            var doc=new JsonObject{["to"]=alici,["text"]="Gürültü "+i,["give"]=new JsonArray(),["at"]=an+i};
++            mail.Add(new JsonObject{["id"]="gurultu"+i.ToString("D4"),["json"]=doc.ToJsonString(),["ver"]=1,["k1"]=alici.ToString(),["n1"]=an+i,["n2"]=0});
++        }
++        d.M.DepoYukle(dump.ToJsonString());
++    }
++
++    // UT6-G · Kalabalık posta kutusunda satış postası: para kaybolmaz; görünürlük ve yuva davranışı kayda geçer.
++    public static void Gozlem(Dictionary<string,string> mod)
++    {
++        var d=new Dunya(mod,"sancak","ocak");
++        Hazirla(d,1,777,888);
++        d.Kur(2,p=>p["akce"]=1000000);
++        d.Saat.Simdi=(long)d.P(1)["createdAt"]+3*Gun;
++        var (_,max)=Bant(d,1,50);
++        var teklif=Teklif(d,1,50,max);
++        int net=Sayi((string)teklif["uyari"],"Vergi sonrası "," Akçe postana");
++        string ilanId=(string)d.Yap(1,Komut(teklif))["id"];
++        d.Yap(2,JsonSerializer.Serialize(new{type="market.buy",id=ilanId}));
++        PostaYigini(d,1,70,d.Saat.Simdi+1);
++        d.Saat.Simdi+=1000;
++        var benim=d.Ac(1,"benim");
++        var posta=d.Ac(1,"posta");
++        bool gorunur=posta.Any(x=>Ad(x).Contains("Satıldı"));
++        string yuva=Ad(benim[0]);
++        Console.WriteLine($"UT6-G · 70 yeni posta sonrası: satış postası listede {(gorunur?"görünür":"GÖRÜNMEZ")}, İlanlarım '{yuva.Split('·')[1].Trim()}'");
++        long defter=d.Defter();
++        // Gürültüyü sil (mail.delete) → satış postası görünür, bir kez tahsil edilir.
++        foreach(var g in d.Belgeler("mail").Where(m=>m.id.StartsWith("gurultu")).Select(m=>m.id).ToArray())
++            d.Yap(1,JsonSerializer.Serialize(new{type="mail.delete",id=g}));
++        var sat=d.Ac(1,"posta").Single(x=>Ad(x).Contains("Satıldı"));
++        long a0=(long)d.P(1)["akce"];
++        d.Yap(1,Komut(sat));
++        d.Yap(1,Komut(sat),"no-mail");
++        Bekle((long)d.P(1)["akce"]==a0+net && d.Defter()==defter,"Kalabalık postada satış bedeli kaybolmaz, bir kez alınır");
++        Console.WriteLine("UT6-G · Gürültü silinince satış postası görünür, "+net+" Akçe bir kez tahsil GEÇTİ");
++    }
++}
+diff --git a/unity/tools/UT6TicaretTest/PazarSenaryo.cs b/unity/tools/UT6TicaretTest/PazarSenaryo.cs
+new file mode 100644
+index 00000000..7ba94d03
+--- /dev/null
++++ b/unity/tools/UT6TicaretTest/PazarSenaryo.cs
+@@ -0,0 +1,254 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using Korant.Motor;
++
++static partial class TicaretTest
++{
++    public static int Sayac;
++    const long Gun=86400000L;
++    static string Komut(JsonNode x)=>(string)x?["komut"]??"";
++    static string Ad(JsonNode x)=>(string)x["ad"];
++
++    // Satıcının çantasına aynı tabandan, ayrı tohumlu iki Nadir +3 kılıç (biri su verilmiş) koy.
++    static void Hazirla(Dunya d,int id,int x1,int x2)
++    {
++        d.Kur(id,p=>{
++            var c=p["items"].AsArray();
++            c.Add(new JsonObject{["id"]=50,["b"]="w:sword:0",["g"]=1,["p"]=3,["x"]=x1,["sv"]=2});
++            c.Add(new JsonObject{["id"]=51,["b"]="w:sword:0",["g"]=1,["p"]=3,["x"]=x2,["sv"]=2,["r"]=1});
++            p["nextItem"]=52;
++            p["akce"]=1000000;
++        });
++    }
++    static (int min,int max) Bant(Dunya d,int id,int esya)
++    {
++        var satir=d.Ac(id,"sat").Single(x=>(string)x["hedef"]=="fiyat:"+esya);
++        var parca=((string)satir["uyari"]).Replace(" Akçe","").Split('–');
++        return (int.Parse(parca[0]),int.Parse(parca[1]));
++    }
++    static JsonNode Teklif(Dunya d,int id,int esya,int fiyat)=>
++        JsonNode.Parse(d.M.Menu(d.M.OyuncuJson(id),"pazarTeklif",d.Saat.Simdi,JsonSerializer.Serialize(new{id=esya,price=fiyat})));
++    static int Sayi(string metin,string once,string sonra)
++    {
++        int a=metin.IndexOf(once,StringComparison.Ordinal);
++        Bekle(a>=0,"Metinde '"+once+"' yok: "+metin);
++        a+=once.Length;
++        int b=metin.IndexOf(sonra,a,StringComparison.Ordinal);
++        return int.Parse(metin.Substring(a,b-a).Trim());
++    }
++    static JsonObject IlanBul(Dunya d,int id,int x)
++    {
++        var liste=d.Yap(id,ToplulukSorgusu.Oku("ilan"));
++        return liste["listings"].AsArray().Select(a=>a.AsObject()).SingleOrDefault(a=>(int?)a["item"]["x"]==x);
++    }
++    // UI'daki gibi: ilan listesi → ilanı seç → ayrıntı satırının komutu (market.buy / market.cancel).
++    static JsonNode IlanSatiri(Dunya d,int id,string ilanId)
++    {
++        var arama=new PazarArama();
++        arama.Yenile(d.Yap(id,ToplulukSorgusu.Oku("ilan")).ToJsonString());
++        arama.Sec("pazar:sec:"+ilanId);
++        var rows=d.Menu(id,"ilan",JsonSerializer.Serialize(arama.Veri,new JsonSerializerOptions{IncludeFields=true}))["rows"].AsArray();
++        return rows[0];
++    }
++
++    public static void Pazar(Dictionary<string,string> mod)
++    {
++        foreach(var (satici,alici) in new[]{("sancak","ocak"),("ocak","sancak")})
++        {
++            CaprazSatis(mod,satici,alici);
++            YapayAlici(mod,satici,alici);
++            YapayIlan(mod,alici,satici);
++            GeriCekme(mod,satici);
++        }
++    }
++
++    // UT6-P1 · İki başkent arasında oyuncu satışı: ücret, vergi, posta, tek ödeme ve eşya kimliği.
++    static void CaprazSatis(Dictionary<string,string> mod,string satici,string alici)
++    {
++        var d=new Dunya(mod,satici,alici);
++        Hazirla(d,1,111,222);
++        d.Kur(2,p=>p["akce"]=1000000);
++        d.Saat.Simdi=(long)d.P(1)["createdAt"]+3*Gun;
++        long defter0=d.Defter(), hs0=d.Hazine(satici), ha0=d.Hazine(alici);
++        var (min,max)=Bant(d,1,51);
++        int fiyat=max;
++        var teklif=Teklif(d,1,51,fiyat);
++        string uyari=(string)teklif["uyari"];
++        Bekle(Komut(teklif)!="","Teklif komutu yok: "+uyari);
++        var komut=JsonNode.Parse(Komut(teklif));
++        int ucret=Sayi(uyari,"Şimdi "," Akçe ilan ücreti"), net=Sayi(uyari,"Vergi sonrası "," Akçe postana");
++        Bekle((int)komut["id"]==51 && (int)komut["price"]==fiyat && uyari.Contains("#51"),"Aynı tabanda ikinci örneğin teklifi");
++        long akce0=(long)d.P(1)["akce"];
++        var sonuc=d.Yap(1,Komut(teklif));
++        Bekle((int)sonuc["fee"]==ucret && (long)d.P(1)["akce"]==akce0-ucret,"Tek ilan ücreti "+satici);
++        Bekle(d.Hazine(satici)==hs0+ucret && d.Defter()==defter0,"İlan ücreti satıcının ırk hazinesine, defter korunur");
++        Bekle(d.Kopya(222)==(0,1,0) && d.Kopya(111)==(1,0,0),"İlan doğru örneği çantadan aldı");
++        string ilanId=(string)sonuc["id"];
++        // Alıcı (öbür başkent) ilanı ayrıntıdan satın alır.
++        var satir=IlanSatiri(d,2,ilanId);
++        Bekle(Komut(satir).Contains("market.buy") && Komut(satir).Contains(ilanId),"Ayrıntıdan satın alma komutu "+satir.ToJsonString());
++        long b0=(long)d.P(2)["akce"]; int sira=(int)d.P(2)["nextItem"];
++        var al=d.Yap(2,Komut(satir));
++        var yeni=d.P(2)["items"].AsArray().Single(x=>(int?)x["x"]==222);
++        Bekle((long)d.P(2)["akce"]==b0-fiyat && (int)al["price"]==fiyat,"Alıcıdan tek ödeme");
++        Bekle((string)yeni["b"]=="w:sword:0" && (int)yeni["g"]==1 && (int)yeni["p"]==3 && (int?)yeni["r"]==1 &&
++            (int)yeni["sv"]==2 && (int)yeni["id"]==sira && (int)d.P(2)["nextItem"]==sira+1,"Eşya niteliği ve yeni kimlik");
++        Bekle(d.P(2)["items"].AsArray().Select(x=>(int)x["id"]).Distinct().Count()==d.P(2)["items"].AsArray().Count,"Alıcı çantasında tekil kimlik");
++        Bekle(d.Kopya(222)==(1,0,0),"Satılan eşyanın tek kopyası");
++        Bekle(d.Hazine(satici)==hs0+ucret+(fiyat-net) && d.Hazine(alici)==ha0,"Vergi satıcının ırkına, alıcı ırkına değil");
++        Bekle(d.PostaAkce(1)==net && d.Defter()==defter0,"Satıcının postasında net, defter korunur");
++        // Tekrarlar: ikinci satın alma, bayat geri çekme, posta iki kez.
++        d.Yukle();
++        d.Yap(2,Komut(satir),"no-listing");
++        d.Yap(1,JsonSerializer.Serialize(new{type="market.cancel",id=ilanId}),"no-listing");
++        Bekle(d.Kopya(222)==(1,0,0),"Satılmış ilanı geri çekme eşya üretmez");
++        Bekle(Ad(d.Ac(1,"benim")[0]).Contains("1/8"),"Ödeme alınana kadar yuva dolu");
++        var posta=d.Ac(1,"posta").Single(x=>Ad(x).Contains("Satıldı"));
++        long s0=(long)d.P(1)["akce"];
++        d.Yap(1,Komut(posta));
++        d.Yukle();
++        d.Yap(1,Komut(posta),"no-mail");
++        Bekle((long)d.P(1)["akce"]==s0+net && d.PostaAkce(1)==0 && d.Defter()==defter0,"Satış bedeli bir kez");
++        Bekle(Ad(d.Ac(1,"benim")[0]).Contains("0/8"),"Tahsilattan sonra yuva boş");
++        Console.WriteLine($"UT6-P1 · {satici}→{alici} · {fiyat} Akçe, {ucret} ücret ve {fiyat-net} vergi {satici} hazinesine, {net} net tek posta, ikinci örnek, tek kopya GEÇTİ");
++    }
++
++    // UT6-P2 · Yapay alıcı (botlar açık, yerel kip): tek satış postası, tek tahsilat, bayat geri çekme eşya döndürmez.
++    static void YapayAlici(Dictionary<string,string> mod,string satici,string alici)
++    {
++        var d=new Dunya(mod,satici,alici);
++        Hazirla(d,1,333,444);
++        d.Saat.Simdi=(long)d.P(1)["createdAt"]+3*Gun;
++        var (min,_)=Bant(d,1,50);
++        var teklif=Teklif(d,1,50,min);
++        int net=Sayi((string)teklif["uyari"],"Vergi sonrası "," Akçe postana");
++        var sonuc=d.Yap(1,Komut(teklif));
++        string ilanId=(string)sonuc["id"];
++        var komutIptal=JsonSerializer.Serialize(new{type="market.cancel",id=ilanId});
++        long defter0=d.Defter(), h0=d.Hazine(satici);
++        // 45 sn dolmadan yapay alıcı almaz.
++        for(int i=0;i<6;i++) d.Ac(1,"benim");
++        Bekle(d.Kopya(333)==(0,1,0) && d.PostaAkce(1)==0,"45 saniyeden önce yapay satış yok");
++        d.Saat.Simdi+=46000;
++        int deneme=0;
++        while(d.Kopya(333).ilan==1 && deneme<64) { d.Ac(1,"benim"); deneme++; }
++        Bekle(d.Kopya(333)==(0,0,0) && d.PostaAkce(1)==net,"Yapay alıcı "+deneme+" açılışta tek posta ile aldı");
++        Bekle(d.Hazine(satici)==h0+(min-net) && d.Defter()==defter0+min,"Yapay alıcının ödediği "+min+" = net + vergi");
++        for(int i=0;i<5;i++) { d.Ac(1,"benim"); if(i==2) d.Yukle(); }
++        Bekle(d.Belgeler("mail").Count(m=>(string)m.doc["listing"]==ilanId)==1 && d.Defter()==defter0+min,"Tekrar açılışta ikinci posta yok");
++        d.Yap(1,komutIptal,"no-listing");
++        Bekle(d.Kopya(333)==(0,0,0),"Satılmış ilan geri çekilemez, eşya dönmez");
++        var posta=d.Ac(1,"posta").Single(x=>Ad(x).Contains("Satıldı"));
++        long s0=(long)d.P(1)["akce"];
++        d.Yap(1,Komut(posta));
++        d.Yap(1,Komut(posta),"no-mail");
++        Bekle((long)d.P(1)["akce"]==s0+net && Ad(d.Ac(1,"benim")[0]).Contains("0/8"),"Tek tahsilat ve yuva");
++        Console.WriteLine($"UT6-P2 · {satici} · yapay alıcı {deneme}. açılışta, {min} fiyat, {net} net tek posta, iptal reddi GEÇTİ");
++    }
++
++    // UT6-P3 · Yapay satıcı ilanları: fiyat bandı, sonlu fiyat, satıcı postası yok, vergi ilanın ırkına.
++    static void YapayIlan(Dictionary<string,string> mod,string alici,string diger)
++    {
++        var d=new Dunya(mod,alici,diger);
++        d.Kur(1,p=>{p["akce"]=5000000;p["lvl"]=30;});
++        d.Saat.Simdi=(long)d.P(1)["createdAt"]+3*Gun;
++        var liste=d.Yap(1,ToplulukSorgusu.Oku("ilan"))["listings"].AsArray();
++        var botlar=liste.Where(x=>!(bool)x["mine"]).ToArray();
++        Bekle(botlar.Length>=24,"Yapay ilan sayısı "+botlar.Length);
++        Bekle(botlar.All(x=>x["price"].GetValueKind()==JsonValueKind.Number && (double)x["price"]>=1 &&
++            (double)x["price"]==Math.Floor((double)x["price"]) && (double)x["exp"]>d.Saat.Simdi),"Yapay fiyat tam ve sonlu");
++        // Görünüm her ilanı bant içinde görmeli (aksi 'Kapalı').
++        var arama=new PazarArama();
++        foreach(var x in botlar)
++        {
++            arama.Yenile(new JsonObject{["listings"]=liste.DeepClone(),["tx"]=0}.ToJsonString());
++            arama.Sec("pazar:sec:"+(string)x["id"]);
++            var satir=d.Menu(1,"ilan",JsonSerializer.Serialize(arama.Veri,new JsonSerializerOptions{IncludeFields=true}))["rows"][0];
++            Bekle((string)satir["etiket"]=="Satın al","Yapay ilan "+(string)x["id"]+" · "+(string)satir["etiket"]);
++        }
++        var ozet=new List<string>();
++        var irk=d.Belgeler("market").ToDictionary(m=>m.id,m=>(string)m.doc["fac"]);
++        foreach(string fac in new[]{"sancak","ocak"})
++        {
++            var secilen=botlar.Where(x=>irk[(string)x["id"]]==fac)
++                .OrderBy(x=>(long)x["price"]).FirstOrDefault();
++            Bekle(secilen!=null,"Yapay ilanlarda "+fac+" satıcısı yok");
++            string id=(string)secilen["id"]; long fiyat=(long)secilen["price"];
++            string obur=fac=="sancak"?"ocak":"sancak";
++            long defter0=d.Defter(), hf0=d.Hazine(fac), ho0=d.Hazine(obur), a0=(long)d.P(1)["akce"];
++            int posta0=d.Belgeler("mail").Count();
++            d.Yap(1,JsonSerializer.Serialize(new{type="market.buy",id}));
++            long vergi=d.Hazine(fac)-hf0;
++            Bekle((long)d.P(1)["akce"]==a0-fiyat && vergi>0 && vergi<=(long)Math.Ceiling(fiyat*0.05) && d.Hazine(obur)==ho0,
++                "Ödeme ve vergi "+vergi+" yalnız "+fac+" hazinesine");
++            Bekle(d.Belgeler("mail").Count()==posta0 && d.Defter()==defter0-(fiyat-vergi),"Yapay satıcıya posta yok, yalnız vergi kalır");
++            var item=secilen["item"];
++            Bekle(d.P(1)["items"].AsArray().Count(x=>(int?)x["x"]==(int)item["x"] && (string)x["b"]==(string)item["b"] &&
++                (int)x["p"]==(int)item["p"] && (int)x["g"]==(int)item["g"])==1,"Yapay ilandan tek eşya");
++            d.Yap(1,JsonSerializer.Serialize(new{type="market.buy",id}),"no-listing");
++            ozet.Add(fiyat+" Akçe → "+vergi+" vergi "+fac);
++        }
++        Console.WriteLine($"UT6-P3 · {alici} alıcı · {botlar.Length} yapay ilan bant içinde, iki ırktan satıcı: {string.Join("; ",ozet)}, öbür hazine değişmez, posta yok GEÇTİ");
++    }
++
++    // UT6-P4 · İlan geri çekme: süre dolmuş ilanda bayat geri çekme, dolu çanta, tek iade ve postaya düşmeme.
++    static void GeriCekme(Dictionary<string,string> mod,string halk)
++    {
++        var d=new Dunya(mod,halk);
++        Hazirla(d,1,555,666);
++        d.Saat.Simdi=(long)d.P(1)["createdAt"]+3*Gun;
++        var (_,max)=Bant(d,1,50);
++        var taban=d.M.DepoJson();
++        long t0=d.Saat.Simdi;
++        string Ilan()
++        {
++            var r=d.Yap(1,Komut(Teklif(d,1,50,max)));
++            return (string)r["id"];
++        }
++        string Iptal(string id)=>JsonSerializer.Serialize(new{type="market.cancel",id});
++        // a) Geri çek, tekrar geri çek.
++        string a=Ilan();
++        long akce=(long)d.P(1)["akce"];
++        var benim=d.Ac(1,"benim").Single(x=>Komut(x).Contains("market.cancel"));
++        Bekle(((string)benim["uyari"]).Contains("ücreti iade edilmez"),"Geri çekme uyarısı");
++        d.Yap(1,Komut(benim));
++        d.Yap(1,Komut(benim),"no-listing");
++        Bekle(d.Kopya(555)==(1,0,0) && (long)d.P(1)["akce"]==akce,"Geri çekmede tek eşya, ücret iadesi yok");
++        // b) Süre dolunca, liste açılmadan bayat geri çekme.
++        d.M.DepoYukle(taban); d.Saat.Simdi=t0;
++        string b=Ilan();
++        d.Saat.Simdi=t0+48*3600000L;
++        d.Yap(1,Iptal(b));
++        d.Ac(1,"benim"); d.Yukle(); d.Ac(1,"benim");
++        Bekle(d.Kopya(555)==(1,0,0),"Süre dolmuş ilanı geri çekme ve liste: tek eşya");
++        // c) Süre dolunca önce liste (iade), sonra bayat geri çekme.
++        d.M.DepoYukle(taban); d.Saat.Simdi=t0;
++        string c=Ilan();
++        d.Saat.Simdi=t0+48*3600000L;
++        d.Ac(1,"benim");
++        d.Yap(1,Iptal(c),"no-listing");
++        Bekle(d.Kopya(555)==(1,0,0),"İadeden sonra bayat geri çekme eşya üretmez");
++        // d) Dolu çanta: eşya ilanda bekler, postaya düşmez, kaybolmaz.
++        d.M.DepoYukle(taban); d.Saat.Simdi=t0;
++        string e=Ilan();
++        d.Kur(1,p=>{
++            var canta=p["items"].AsArray(); int n=(int)p["nextItem"];
++            while(canta.Count<120) canta.Add(new JsonObject{["id"]=n++,["b"]="w:sword:0",["g"]=0,["p"]=0,["x"]=900000+n});
++            p["nextItem"]=n;
++        });
++        var dolu=d.Ac(1,"benim").Single(x=>Ad(x).Contains("Akçe") && (string)x["etiket"]=="Çanta dolu");
++        Bekle(Komut(dolu)=="","Dolu çantada geri çekme düğmesi kapalı");
++        d.Yap(1,Iptal(e),"bag-full");
++        d.Saat.Simdi=t0+48*3600000L;
++        for(int i=0;i<3;i++) { d.Ac(1,"benim"); d.Yukle(); }
++        Bekle(d.Kopya(555)==(0,1,0) && d.Belgeler("mail").All(m=>m.doc["item"]==null),"Dolu çantada süre dolumu: ilanda bekler, postaya düşmez");
++        var bos=d.P(1)["items"].AsArray().Last();
++        d.Yap(1,JsonSerializer.Serialize(new{type="item.sell",ids=new[]{(int)bos["id"]}}));
++        d.Ac(1,"benim"); d.Ac(1,"benim"); d.Yukle(); d.Ac(1,"benim");
++        Bekle(d.Kopya(555)==(1,0,0) && d.P(1)["items"].AsArray().Count==120,"Yer açılınca tek iade");
++        Console.WriteLine($"UT6-P4 · {halk} · iki kez geri çekme, süre dolumunda bayat geri çekme (iki sıra), dolu çantada bekleme ve tek iade GEÇTİ");
++    }
++}
+diff --git a/unity/tools/UT6TicaretTest/Program.cs b/unity/tools/UT6TicaretTest/Program.cs
+new file mode 100644
+index 00000000..2cc50990
+--- /dev/null
++++ b/unity/tools/UT6TicaretTest/Program.cs
+@@ -0,0 +1,48 @@
++// UT6 · Ticaret ve eşya yönetimi: iki başkent, Pazar (oyuncu ve yapay alıcı/satıcı), vergi, ilan geri çekme, sayfa sınırı,
++// Tüccar satışı, Kervan ve Örs yeniden denemesi. Kurallar oyun-son/shared'den Jint ile (DunyaMotoru) çalışır; ekonomi değerleri
++// değiştirilmez, yalnız sentetik kayıt kullanılır.
++// Kullanım (depo kökünden): dotnet run --project unity/tools/UT6TicaretTest -c Release [-- --pazar|--sayfa|--kervan|--ors]
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using Korant.Motor;
++
++static class Program
++{
++    static int Main(string[] args)
++    {
++        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
++        var kok = KokBul();
++        var js = Path.Combine(kok, "unity", "KorantKesit", "Assets", "StreamingAssets", "js");
++        var liste = SavasMotoru.ListeyiCoz(File.ReadAllText(Path.Combine(js, "liste.json")));
++        var mod = new Dictionary<string, string>();
++        foreach (var f in liste) mod[f] = File.ReadAllText(Path.Combine(js, "shared", f));
++        bool Hepsi(string a) => args.Length == 0 || Array.IndexOf(args, a) >= 0;
++        try
++        {
++            if (Hepsi("--pazar")) TicaretTest.Pazar(mod);
++            if (Hepsi("--sayfa")) TicaretTest.Sayfa(mod);
++            if (Hepsi("--kervan")) TicaretTest.Kervan(mod);
++            if (Hepsi("--ors")) TicaretTest.Ors(mod);
++            if (Hepsi("--ulufe")) TicaretTest.Ulufe(mod);
++            if (Hepsi("--mekan")) TicaretTest.Mekan(mod);
++            if (Hepsi("--gozlem")) TicaretTest.Gozlem(mod);
++        }
++        catch (Exception e)
++        {
++            Console.WriteLine("UT6 DÜŞTÜ · " + e.Message + (e is System.Exception && e.GetType()!=typeof(System.Exception) ? "\n" + e : ""));
++            return 1;
++        }
++        Console.WriteLine("UT6 · " + TicaretTest.Sayac + " denetim GEÇTİ");
++        return 0;
++    }
++
++    static string KokBul()
++    {
++        var d = new DirectoryInfo(AppContext.BaseDirectory);
++        while (d != null && !Directory.Exists(Path.Combine(d.FullName, "oyun-son", "shared"))) d = d.Parent;
++        if (d == null) throw new Exception("depo kökü bulunamadı");
++        return d.FullName;
++    }
++}
+diff --git a/unity/tools/UT6TicaretTest/TicaretTest.cs b/unity/tools/UT6TicaretTest/TicaretTest.cs
+new file mode 100644
+index 00000000..22b54283
+--- /dev/null
++++ b/unity/tools/UT6TicaretTest/TicaretTest.cs
+@@ -0,0 +1,99 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using Korant.Motor;
++
++sealed class Dunya
++{
++    public DunyaMotoru M;
++    public readonly DunyaOrtami Saat=new DunyaOrtami{Simdi=1800000000000,Tohum=6001};
++    readonly Dictionary<string,string> mod;
++    public Dunya(Dictionary<string,string> mod,params string[] halklar)
++    {
++        this.mod=mod;
++        M=DunyaMotoru.Olustur(mod);
++        int no=0;
++        foreach(var h in halklar)
++        {
++            no++;
++            var r=M.HesapIslemi("local","char.create",JsonSerializer.Serialize(new{name="Tacir"+(char)('A'+no-1)+"x",race=h,cls="warrior"}),Saat);
++            TicaretTest.Bekle(r.Tamam,"Karakter "+r.Kod+" "+r.Mesaj);
++            Yap(no,"{\"type\":\"tut.skip\"}");
++        }
++    }
++    public void Yukle()=>M=DunyaMotoru.Olustur(mod,M.DepoJson());
++    // Depodaki bir koleksiyonun belgeleri (MemoryStore.dump: docs = [[koleksiyon,[{id,json,...}]]]).
++    public IEnumerable<(string id,JsonNode doc)> Belgeler(string koleksiyon)
++    {
++        var d=JsonNode.Parse(M.DepoJson());
++        foreach(var x in d["docs"].AsArray())
++            if((string)x[0]==koleksiyon)
++                foreach(var r in x[1].AsArray()) yield return ((string)r["id"],JsonNode.Parse((string)r["json"]));
++    }
++    // Irk hazinesi: hazine altını + henüz süpürülmemiş vergi payları (realmops.js taxTo → 'tax').
++    public long Hazine(string halk)=>
++        Belgeler("realm").Where(x=>x.id==halk).Select(x=>(long)x.doc["gold"]).DefaultIfEmpty(0).Sum()+
++        Belgeler("tax").Where(x=>(string)x.doc["f"]==halk).Sum(x=>(long)x.doc["n"]);
++    // Postada bekleyen Akçe (ekli give dizisi).
++    public long PostaAkce(int? alici=null)=>Belgeler("mail")
++        .Where(x=>alici==null || x.doc["to"]?.ToJsonString().Trim('"')==alici.ToString())
++        .Sum(x=>(x.doc["give"]?.AsArray()??new JsonArray()).Where(g=>(string)g["t"]=="akce").Sum(g=>(long)g["n"]));
++    public int OyuncuSayisi=>JsonNode.Parse(M.DepoJson())["players"].AsArray().Count;
++    // Akçe defteri: oyuncuların cüzdanı + iki ırk hazinesi + postadaki Akçe.
++    public long Defter()
++    {
++        long t=Hazine("sancak")+Hazine("ocak")+PostaAkce();
++        for(int i=1;i<=OyuncuSayisi;i++) t+=(long)P(i)["akce"];
++        return t;
++    }
++    // Belirli tohumlu (x) eşyanın her yerdeki kopya sayısı: çantalar, pazar ilanları ve posta ekleri.
++    public (int canta,int ilan,int posta) Kopya(int x)
++    {
++        int c=0;
++        for(int i=1;i<=OyuncuSayisi;i++) c+=P(i)["items"].AsArray().Count(it=>(int?)it["x"]==x);
++        int l=Belgeler("market").Count(m=>(int?)m.doc["item"]?["x"]==x);
++        int m2=Belgeler("mail").Count(m=>(int?)m.doc["item"]?["x"]==x);
++        return (c,l,m2);
++    }
++    public JsonNode P(int id)=>JsonNode.Parse(M.OyuncuJson(id));
++    public DunyaSonucu Gonder(int id,string komut){ Saat.Tohum++; return M.Gonder(id,komut,Saat); }
++    public JsonNode Yap(int id,string komut,string ret=null)
++    {
++        var once=ret==null?null:M.DepoJson();
++        var r=Gonder(id,komut);
++        if(ret==null) TicaretTest.Bekle(r.Tamam,komut+" → "+r.Kod+" "+r.Mesaj);
++        else TicaretTest.Bekle(!r.Tamam && (ret=="*" || r.Kod==ret) && M.DepoJson()==once,komut+" beklenen ret "+ret+", gelen "+(r.Tamam?"başarı":r.Kod));
++        return r.Tamam?JsonNode.Parse(r.SonucJson??"null"):null;
++    }
++    public void Kur(int id,Action<JsonNode> degistir)
++    {
++        var d=JsonNode.Parse(M.DepoJson());
++        var p=d["players"].AsArray().Single(x=>(int)x["id"]==id)["state"];
++        degistir(p);
++        M.DepoYukle(d.ToJsonString());
++    }
++    public JsonNode Menu(int id,string k,string ek="{}")
++    {
++        var s=M.Menu(M.OyuncuJson(id),k,Saat.Simdi,ek);
++        TicaretTest.Bekle(!s.Contains("undefined") && !s.Contains("NaN"),k+" görünümünde eksik alan");
++        return JsonNode.Parse(s);
++    }
++    // Görünümü UI gibi aç: önce sorgu komutu (market.list/market.mine/mail.list), sonra menü.
++    public JsonArray Ac(int id,string k)
++    {
++        var sorgu=ToplulukSorgusu.Oku(k);
++        var veri=sorgu==null?"{}":Yap(id,sorgu).ToJsonString();
++        return Menu(id,k,veri)["rows"].AsArray();
++    }
++}
++
++static partial class TicaretTest
++{
++    public static void Bekle(bool ok,string neden)
++    {
++        if(!ok) throw new Exception(neden);
++        Sayac++;
++    }
++}
+diff --git a/unity/tools/UT6TicaretTest/UT6TicaretTest.csproj b/unity/tools/UT6TicaretTest/UT6TicaretTest.csproj
+new file mode 100644
+index 00000000..8a9bf49f
+--- /dev/null
++++ b/unity/tools/UT6TicaretTest/UT6TicaretTest.csproj
+@@ -0,0 +1,17 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <!-- UT6 (iş 6): ticaret ve eşya yönetimi tekillik testleri. MotorTest'e dokunmaz; aynı motor kaynaklarını derler. -->
++  <PropertyGroup>
++    <OutputType>Exe</OutputType>
++    <TargetFramework>net8.0</TargetFramework>
++    <LangVersion>9.0</LangVersion>
++    <Nullable>disable</Nullable>
++    <ImplicitUsings>disable</ImplicitUsings>
++    <InvariantGlobalization>true</InvariantGlobalization>
++  </PropertyGroup>
++  <ItemGroup>
++    <Compile Include="../../KorantKesit/Assets/Scripts/Motor/*.cs" Link="Motor/%(Filename)%(Extension)" />
++  </ItemGroup>
++  <ItemGroup>
++    <PackageReference Include="Jint" Version="4.18.2" />
++  </ItemGroup>
++</Project>
+diff --git a/unity/tools/UT6TicaretTest/UlufeMekan.cs b/unity/tools/UT6TicaretTest/UlufeMekan.cs
+new file mode 100644
+index 00000000..15d3eaa9
+--- /dev/null
++++ b/unity/tools/UT6TicaretTest/UlufeMekan.cs
+@@ -0,0 +1,108 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using Korant.Motor;
++
++static partial class TicaretTest
++{
++    // Sentetik kral: aynı haftanın hazine belgesinde 1 numaralı oyuncu taht sahibi (seçim akışı OtagTest'te ayrıca denetli).
++    static void KralYap(Dunya d,string halk,long altin)
++    {
++        d.Yap(1,"{\"type\":\"realm.view\"}");
++        var dump=JsonNode.Parse(d.M.DepoJson());
++        var satir=dump["docs"].AsArray().First(x=>(string)x[0]=="realm")[1].AsArray().First(r=>(string)r["id"]==halk);
++        var R=JsonNode.Parse((string)satir["json"]);
++        R["gold"]=altin; R["base"]=altin; R["given"]=0; R["rec"]=new JsonObject(); R["lastGrant"]=0;
++        R["botAt"]=d.Saat.Simdi;
++        R["ruler"]=new JsonObject{["id"]="1",["name"]=(string)d.P(1)["name"],["lvl"]=30,["at"]=d.Saat.Simdi};
++        satir["json"]=R.ToJsonString();
++        d.M.DepoYukle(dump.ToJsonString());
++    }
++    static JsonNode OtagSayfa(Dunya d,int id,string k)
++    {
++        var r=d.M.OtagOku(id,k,d.Saat);
++        Bekle(r.Tamam,"Otağ "+k+" "+r.Kod);
++        return d.Menu(id,k,r.SonucJson).AsObject().Also(x=>x["__veri"]=r.SonucJson);
++    }
++    static JsonNode Also(this JsonObject o,Action<JsonObject> a){ a(o); return o; }
++    static JsonNode UlufeTeklif(Dunya d,int id,string veri,string alan,string metin)=>
++        JsonNode.Parse(d.M.Menu(d.M.OyuncuJson(id),"otagTeklif",d.Saat.Simdi,JsonSerializer.Serialize(new{liste=veri,alan,metin})));
++
++    // UT6-U · Kral ve normal oyuncu ulufesi (botlar açık): oyuncuya tek posta, yapay alıcıya posta yok, hazineden tek düşüm.
++    public static void Ulufe(Dictionary<string,string> mod)
++    {
++        foreach(string halk in new[]{"sancak","ocak"})
++        {
++            var d=new Dunya(mod,halk,halk);
++            d.Kur(2,p=>{p["lvl"]=25;});
++            d.Kur(1,p=>{p["lvl"]=30;});
++            d.Saat.Simdi=(long)d.P(2)["createdAt"]+3*Gun+3600000;
++            d.Yap(2,"{\"type\":\"ping\"}"); // 'seen' kaydı: alıcı listesi
++            KralYap(d,halk,1000000);
++            // Normal oyuncu: dağıtım yok, komut reddi.
++            var halkOtag=OtagSayfa(d,2,"otag")["rows"].AsArray();
++            Bekle(!halkOtag.Any(x=>(string)x["hedef"]=="ulufe") && halkOtag.Any(x=>Ad(x).Contains("yalnızca seçilmiş kral")),"Normal oyuncuda ulufe yok");
++            d.Yap(2,"{\"type\":\"realm.grant\",\"to\":\"1\",\"n\":100}","not-ruler");
++            // Kral → oyuncu: hazine −n, posta +n, defter korunur, tek tahsilat.
++            var sayfa=OtagSayfa(d,1,"ulufe");
++            string veri=(string)sayfa["__veri"];
++            var rows=sayfa["rows"].AsArray();
++            Bekle(rows.Any(x=>(string)x["hedef"]=="yaz:ulufe:2"),"Oyuncu alıcı satırı "+string.Join(" | ",rows.Select(x=>(string)x["hedef"])));
++            var teklif=UlufeTeklif(d,1,veri,"yaz:ulufe:2","500");
++            Bekle(Komut(teklif)!="","Ulufe teklifi: "+(string)teklif["uyari"]);
++            long defter0=d.Defter(), h0=d.Hazine(halk);
++            d.Yap(1,Komut(teklif));
++            Bekle(d.Hazine(halk)==h0-500 && d.PostaAkce(2)==500 && d.Defter()==defter0,"Hazineden oyuncuya tek ulufe");
++            d.Yap(1,Komut(teklif),"grant-wait");
++            var posta=d.Ac(2,"posta").Single(x=>Ad(x).Contains("ulufe"));
++            long a0=(long)d.P(2)["akce"];
++            d.Yap(2,Komut(posta)); d.Yukle(); d.Yap(2,Komut(posta),"no-mail");
++            Bekle((long)d.P(2)["akce"]==a0+500 && d.Defter()==defter0,"Ulufe bir kez tahsil");
++            // Kral → yapay alıcı (60 sn sonra): posta yok, hazineden tek düşüm.
++            d.Saat.Simdi+=60000;
++            sayfa=OtagSayfa(d,1,"ulufe");
++            veri=(string)sayfa["__veri"];
++            var yapay=sayfa["rows"].AsArray().Where(x=>((string)x["hedef"]).StartsWith("yaz:ulufe:bot:")).ToArray();
++            Bekle(yapay.Length>=2,"Yapay alıcılar "+yapay.Length);
++            string alan=(string)yapay[0]["hedef"];
++            var t2=UlufeTeklif(d,1,veri,alan,"300");
++            Bekle(((string)t2["uyari"]).Contains("Posta oluşmaz") && Komut(t2)!="","Yapay alıcı teklifi");
++            int posta0=d.Belgeler("mail").Count(), defterSatir0=d.Belgeler("grant").Count();
++            defter0=d.Defter(); h0=d.Hazine(halk);
++            d.Yap(1,Komut(t2));
++            Bekle(d.Hazine(halk)==h0-300 && d.Defter()==defter0-300 && d.Belgeler("mail").Count()==posta0 &&
++                d.Belgeler("grant").Count()==defterSatir0+1,"Yapay alıcıya posta yok, tek düşüm ve tek defter satırı");
++            d.Yap(1,Komut(t2),"grant-wait");
++            d.Saat.Simdi+=60000;
++            d.Yap(1,Komut(t2),"recipient-wait");
++            Bekle(d.Hazine(halk)==h0-300,"Tekrarlarda ikinci düşüm yok");
++            Console.WriteLine($"UT6-U · {halk} · normal oyuncu reddi, oyuncuya 500 tek posta, yapay alıcıya 300 postasız tek düşüm, bekleme ve tekrar reddi GEÇTİ");
++        }
++    }
++
++    // UT6-M · Han ve Ahır: görünüm Akçe/Yakut yetmezken de düğme sunar; kural reddeder ve bedel almaz.
++    public static void Mekan(Dictionary<string,string> mod)
++    {
++        foreach(string halk in new[]{"sancak","ocak"})
++        {
++            var d=new Dunya(mod,halk);
++            d.Kur(1,p=>{p["lvl"]=25;p["akce"]=0;p["yakut"]=0;p["energy"]=70;p["energyAt"]=d.Saat.Simdi;});
++            var han=d.Menu(1,"han")["rows"].AsArray().Where(x=>Komut(x).Contains("han.drink")).ToArray();
++            Bekle(han.Length>0,"Han teklifleri");
++            foreach(var x in han) d.Yap(1,Komut(x),"*");
++            var ahir=d.Menu(1,"ahir")["rows"].AsArray().Where(x=>((string)x["hedef"]??"").StartsWith("ahir:")).Select(x=>(string)x["hedef"]).First();
++            var acma=d.Menu(1,ahir)["rows"].AsArray().Where(x=>Komut(x).Contains("ahir.unlock")).ToArray();
++            Bekle(acma.Length>=1,"Açma seçeneği");
++            foreach(var x in acma) d.Yap(1,Komut(x),"*");
++            d.Kur(1,p=>{p["akce"]=1000000;});
++            d.Yap(1,Komut(acma.First(x=>Komut(x).Contains("akce"))));
++            d.Kur(1,p=>{p["akce"]=0;});
++            var besle=d.Menu(1,ahir)["rows"].AsArray().Single(x=>Komut(x).Contains("ahir.feed"));
++            d.Yap(1,Komut(besle),"*");
++            Bekle((long)d.P(1)["akce"]==0 && (long)d.P(1)["yakut"]==0,"Yetersiz bakiyede bedel yok (her ret depo değişmeden döndü)");
++            Console.WriteLine($"UT6-M · {halk} · Han {han.Length} içecek, Ahır açma ve besleme yetersiz bakiyede bedelsiz ret GEÇTİ");
++        }
++    }
++}
