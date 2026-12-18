@@ -17,6 +17,8 @@ namespace Korant.Savas
             public GameObject parca;
             [Tooltip("Modelde görünmeyen takılar için açıkça işaretle.")]
             public bool gorunmez;
+            [Tooltip("Bu parçanın tamamen örttüğü ayrı ten veya içlik yüzeyleri. Kemik, tüm beden veya başka donanım seçmeyin.")]
+            public Renderer[] ortulenYuzeyler=Array.Empty<Renderer>();
         }
 
         public enum Bolge { Yuz, Sac, Sakal, Beden }
@@ -43,6 +45,17 @@ namespace Korant.Savas
 
         readonly HashSet<GameObject> gorunen=new HashSet<GameObject>();
 
+        readonly HashSet<Renderer> gizlenen=new HashSet<Renderer>();
+
+        void YuzeyleriGeriVer()
+        {
+            // Yalnız bizim gizlediklerimiz açılır. Kemikler, LOD ve saç seçimi değişmez.
+            foreach(var r in gizlenen) if(r) r.forceRenderingOff=false;
+            gizlenen.Clear();
+        }
+
+        void OnDestroy() => YuzeyleriGeriVer();
+
         public bool Uygun(DonanimPlani plan)
         {
             if(plan==null || plan.secimler==null || string.IsNullOrEmpty(cins) || plan.halk!=halk || plan.sinif!=sinif || plan.cins!=cins ||
@@ -61,8 +74,15 @@ namespace Korant.Savas
             foreach(var s in secenekler)
             {
                 if(s==null || string.IsNullOrEmpty(s.yuva) || string.IsNullOrEmpty(s.taban)) return false;
-                if(s.gorunmez) { if(s.parca) return false; continue; }
+                if(s.gorunmez) { if(s.parca || s.ortulenYuzeyler?.Length>0) return false; continue; }
                 if(!s.parca || s.parca==gameObject || !s.parca.transform.IsChildOf(transform)) return false;
+                if(s.ortulenYuzeyler==null) continue;
+                foreach(var r in s.ortulenYuzeyler)
+                {
+                    if(!r || r.transform==transform || !r.transform.IsChildOf(transform)) return false;
+                    foreach(var diger in secenekler)
+                        if(diger!=null && diger.parca && r.transform.IsChildOf(diger.parca.transform)) return false;
+                }
             }
             // Görünüm değişirken yarım bir takım göstermemek için tüm seçenekleri baştan doğrula.
             bool Tam(DonanimParcasi[] takim)
@@ -104,11 +124,20 @@ namespace Korant.Savas
         {
             // Birden çok taban aynı parçayı kullanabilir.
             gorunen.Clear();
+            YuzeyleriGeriVer();
             foreach(var s in secenekler)
             {
                 if(s.gorunmez) continue;
                 foreach(var p in takim)
-                    if(p.yuva==s.yuva && p.taban==s.taban) { gorunen.Add(s.parca); break; }
+                {
+                    if(s.yuva!=p.yuva || s.taban!=p.taban) continue;
+                    gorunen.Add(s.parca);
+                    // İki parça aynı yüzeyi kapatıyorsa ancak sonuncusu çıkınca açılır.
+                    if(s.ortulenYuzeyler!=null)
+                        foreach(var r in s.ortulenYuzeyler)
+                            if(r && !r.forceRenderingOff) { gizlenen.Add(r); r.forceRenderingOff=true; }
+                    break;
+                }
             }
             foreach(var s in secenekler)
             {

@@ -23,6 +23,8 @@ namespace Korant.SahneEditor
     public static class ProjeStandartlari
     {
         public const string AyarKlasoru = "Assets/_Korant/Ayarlar";
+        const string Parcacik = "Universal Render Pipeline/Particles/Unlit";
+        const string ParcacikYolu = AyarKlasoru + "/Resources/KorantParcacikSaydam.mat";
         const string OtoAnahtar = "Korant.ProjeStandartlari.OtoDenendi";
         const string SvcYolu = AyarKlasoru + "/KorantShaderVaryantlari.shadervariants";
         const string PostIslemVerisi = "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset";
@@ -105,7 +107,8 @@ namespace Korant.SahneEditor
             if (adlar.Length != Kademeler.Length) return false;
             for (int i = 0; i < adlar.Length; i++)
                 if (adlar[i] != Kademeler[i].Ad || AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(AssetYolu(Kademeler[i])) == null) return false;
-            return AssetDatabase.LoadAssetAtPath<ShaderVariantCollection>(SvcYolu) != null;
+            return AssetDatabase.LoadAssetAtPath<ShaderVariantCollection>(SvcYolu) != null &&
+                   AssetDatabase.LoadAssetAtPath<Material>(ParcacikYolu) != null;
         }
 
         [MenuItem("Korant/Proje standartlarını uygula")]
@@ -305,6 +308,9 @@ namespace Korant.SahneEditor
             DiziyeEkle(dahil, Shader.Find(HerIkiHatta));
             if (urp)
             {
+                // URP parçacıklarının ForwardLit geçişinde LightMode yok, SRPDefaultUnlit kullanılır.
+                // Önceki bir kurulumdan kalmış tüm varyantları derleme zorlamasını kaldır.
+                DiziyeCikar(dahil, Shader.Find(Parcacik));
                 var eksik = new List<Shader>();
                 var svc = KorantVaryantlari(eksik);
                 if (svc != null) DiziyeEkle(onYuklu, svc);
@@ -390,11 +396,34 @@ namespace Korant.SahneEditor
             var malzemeler = Malzemeler.SablonMalzemeler();
             try
             {
+                bool saydamKaydedildi = false;
                 foreach (var m in malzemeler)
                 {
                     if (m == null || m.shader == null) continue;
                     if (!m.shader.name.StartsWith("Universal Render Pipeline/", StringComparison.Ordinal))
                         Debug.LogWarning("[Standart] Şablon malzeme URP dışı gölgelendirici kullanıyor: " + m.shader.name + " (URP etkin mi?)");
+                    if (m.shader.name == Parcacik)
+                    {
+                        // URP 17, ForwardLit için saydam yerel anahtarı koleksiyona almıyor.
+                        // Alfa ve toplamalı efektlerde anahtar aynı. Blend durumu çalışma anında ayarlanır.
+                        if (!m.IsKeywordEnabled("_SURFACE_TYPE_TRANSPARENT"))
+                            throw new InvalidOperationException("Parçacık şablonunda saydamlık yok.");
+                        if (!saydamKaydedildi)
+                        {
+                            KlasorOlustur(AyarKlasoru + "/Resources");
+                            var kopya = AssetDatabase.LoadAssetAtPath<Material>(ParcacikYolu);
+                            if (!kopya) AssetDatabase.CreateAsset(new Material(m), ParcacikYolu);
+                            else
+                            {
+                                kopya.shader = m.shader;
+                                kopya.CopyPropertiesFromMaterial(m);
+                                EditorUtility.SetDirty(kopya);
+                            }
+                            saydamKaydedildi = true;
+                            Debug.Log("[Standart] URP saydam parçacık malzemesi derlemeye eklendi.");
+                        }
+                        continue;
+                    }
                     var anahtarlar = m.shaderKeywords;
                     int eklenen = 0;
                     foreach (var gecis in new[] { PassType.ScriptableRenderPipeline, PassType.ShadowCaster })
