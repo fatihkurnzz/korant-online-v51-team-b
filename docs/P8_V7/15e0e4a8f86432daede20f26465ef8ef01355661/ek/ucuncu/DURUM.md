@@ -19,7 +19,7 @@ Alt çalışanların kanıtı Fable tarafından yeniden uygulanıp test edilmede
 | 2 | Çanta, kayıt, öğretici sınırları | **teslim UT2** (yalnız test, Unity'de kusur yok; 2921 kontrol; web kural gözlemleri G1–G5) | `2_canta_kayit_ogretici/` | 0d9687f6 | — |
 | 3 | İleri oyun (S12 Yaman 1-15 devamı, m56–64, sonsöz, günlük/haftalık) | **teslim** (kusur yok; S12 Yaman 100/100; sınırlar 4/4, olumsuz kontrol 0/4) | `3_ileri_oyun/` | web 15e0e4a8 (motor) / 0d9687f6 | ikinci tur iş 1 kaydı |
 | 4 | Şehir, menüler, dokunma | **teslim UT4** (2 ürün düzeltmesi: klan adı taslağı, Kral Otağı levhası; 2 test yaması) | `4_sehir_menu/` | 0d9687f6 | 1 ile dosya çakışması yok tutulur |
-| 5 | Görev ve profil | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 | 3 ile tek koşu |
+| 5 | Görev ve profil | **teslim UT5** (1 düşük düzeltme: m15 Klan kur satırı `klan` sayfasında; ortak kural gözlemi: kazanılmamış unvan Sıralama'da) | `5_gorev_profil/` | 0d9687f6 | 3 ile tek koşu |
 | 6 | Ticaret ve eşya | **teslim UT6** (yalnız test, kusur yok; 915 denetim; açık not G-1 posta silme) | `6_ticaret/` af69a9cd | 0d9687f6 | 2 (çanta kodu ayrı yama) |
 | 7 | Sosyal ve klan (yerel kip) | **teslim UT7** (yalnız test, Unity'de kusur yok; 2 web kural gözlemi) | `7_sosyal_klan/` | 0d9687f6 | — |
 | 8 | Etkinlik ve takvim | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 | 3 ile kontrol tekrarı yok |
