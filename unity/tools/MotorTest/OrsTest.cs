@@ -77,6 +77,8 @@ static class OrsTest
             foreach(bool sisli in new[]{false,true})
             foreach(var secim in Teklif(sisli?sonra:once).denemeler)
             {
+                string sarf=secim.muska?(secim.koz?"Muska ve köz":"Yalnız muska"):(secim.koz?"Yalnız köz":"Muska ve köz kapalı");
+                Kontrol(secim.Onizleme==sarf+" · Geri tuşuyla seçime dön\n"+secim.olasilik,"Önizlemede seçim ve olasılık");
                 var komut=JsonNode.Parse(secim.komut);
                 Kontrol((int)komut["id"]==115 && (bool)komut["charm"]==secim.muska &&
                     (bool)komut["ember"]==secim.koz,"Seçim komutu");

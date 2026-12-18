@@ -207,6 +207,7 @@ namespace Korant.Sahne
         {
             if(toren.Acik) { YeminIptal(); return; }
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
+            if(ayrinti!=null && ayrinti==orsBilgisi) { OrsSecimineDon(); return; }
             if(donanim!=null || ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
             if(toplu!=null) { TopluKapat(); Doldur(); return; }
             if(bolum=="ilan" && pazarArama.AltSayfa) { Calistir(()=>PazarSuz("pazar:liste")); return; }

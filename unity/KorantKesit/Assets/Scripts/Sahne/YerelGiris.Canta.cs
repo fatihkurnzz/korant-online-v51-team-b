@@ -106,7 +106,9 @@ namespace Korant.Sahne
 
         KusanmaPlani kusanma;
         OrsTeklifi orsTeklifi;
-        string orsFarki;
+        EsyaAyrintisi orsBilgisi;
+        string orsKaydi;
+        GameObject orsOnizle;
         OrsDenemesi deneme;
         GameObject ilkTercih, ikinciTercih;
         Text esyaOnayOzet;
@@ -118,6 +120,7 @@ namespace Korant.Sahne
                 ()=>TercihSec(0));
             ikinciTercih=EsyaTusu(p,"İkinci tercih",.515f,.445f,.43f,Canta.GezintiBoy,
                 ()=>TercihSec(1));
+            orsOnizle=EsyaTusu(p,"Önizle",.36f,.28f,.28f,Canta.GezintiBoy,OrsOnizle);
             EsyaOnayKapat();
         }
 
@@ -125,7 +128,9 @@ namespace Korant.Sahne
         {
             kusanma=null;
             orsTeklifi=null;
-            orsFarki=null;
+            orsBilgisi=null;
+            orsKaydi=null;
+            orsOnizle.SetActive(false);
             deneme=null;
             esyaOnayOzet.text="";
             ilkTercih.SetActive(false);
@@ -156,8 +161,43 @@ namespace Korant.Sahne
                 bildirim.text="Bu eşyanın ayrıntıları alınamadı.";
                 return;
             }
-            orsFarki=bilgi.orsFarki;
+            orsBilgisi=bilgi;
+            orsKaydi=kayit;
             OnayIste(s);
+        }
+
+        // Tam tabloyu teklif ile aynı yanıttan aç. Ayrıntıda harcama komutu tutulmaz.
+        void OrsOnizle()
+        {
+            if(deneme==null || !bekleyen.Bekliyor || orsBilgisi?.id!=seciliEsya ||
+                seciliYuva<0 || seciliYuva>=esyaResim.Length || bolum!="anvil") return;
+            esyaDokunusu.Iptal();
+            bekleyen.Vazgec();
+            onay.SetActive(false);
+            vazgec.SetActive(false);
+            orsOnizle.SetActive(false);
+            ilkTercih.SetActive(false);
+            ikinciTercih.SetActive(false);
+            esyaOnayOzet.text="";
+            AyrintiYerlestir(orsBilgisi,esyaResim[seciliYuva].texture as Texture2D);
+            bildirim.text=deneme.Onizleme;
+        }
+
+        void OrsSecimineDon()
+        {
+            esyaDokunusu.Iptal();
+            if(bolum!="anvil" || deneme==null || orsBilgisi.id!=seciliEsya) { Doldur(); return; }
+            if(DonemBitti(Simdi)) { Calistir(DonemYenile); return; }
+            if(kayitDurumu!=orsKaydi) { Calistir(()=>Getir("anvil",true,sayfa)); return; }
+            AyrintiKapat();
+            GizleSatir();
+            konu.text=icerik.yenile>0 ? donemBasligi : "Büyük Örs";
+            gosterilenSaniye=-1;
+            if(icerik.yenile>0) DonemSayaci(Simdi);
+            dip.text=icerik.ozet;
+            vazgec.SetActive(true);
+            onay.SetActive(true);
+            OrsSec(deneme.muska,deneme.koz);
         }
 
         async Task KusanmaAc(Secenek s)
@@ -190,7 +230,7 @@ namespace Korant.Sahne
         {
             if(kusanma==null)
             {
-                if(deneme==null) return;
+                if(deneme==null || ayrinti!=null) return;
                 if(i==0) OrsSec(!deneme.muska,deneme.koz);
                 else OrsSec(deneme.muska,!deneme.koz);
                 return;
@@ -236,7 +276,8 @@ namespace Korant.Sahne
             }
             Malzeme(ilkTercih,"Uğur Muskası","Kaybı önle",orsTeklifi.muska,muska,orsTeklifi.Bul(!muska,koz)!=null);
             Malzeme(ikinciTercih,"Tav Közü","Şansı artır",orsTeklifi.koz,koz,orsTeklifi.Bul(muska,!koz)!=null);
-            esyaOnayOzet.text=orsTeklifi.OnayOzeti(deneme,orsFarki);
+            orsOnizle.SetActive(true);
+            esyaOnayOzet.text=orsTeklifi.OnayOzeti(deneme,orsBilgisi.orsFarki);
             bool yeterli=orsTeklifi.Onaylanabilir;
             bildirim.text=yeterli?deneme.bilgi:
                 orsTeklifi.Uyari(icerik.rows.Length,i=>icerik.rows[i].esyaId,i=>icerik.rows[i].ors);

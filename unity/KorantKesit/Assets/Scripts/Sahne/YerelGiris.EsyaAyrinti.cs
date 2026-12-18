@@ -101,6 +101,11 @@ namespace Korant.Sahne
                 bildirim.text="Bu eşyanın ayrıntıları alınamadı.";
                 return;
             }
+            AyrintiYerlestir(bilgi,doku);
+        }
+
+        void AyrintiYerlestir(EsyaAyrintisi bilgi,Texture2D doku)
+        {
             ayrinti=bilgi;
             ayrintiSayfa=0;
             GizleSatir();
@@ -109,7 +114,7 @@ namespace Korant.Sahne
             // Çanta veya profil açık sayfanın dokusunu ayrıntı kapanana kadar tutar.
             portreAlani.SetActive(false);
             DokuAta(ayrintiResim,doku);
-            konu.text=bilgi.ad+" · #"+id;
+            konu.text=bilgi.ad+" · #"+bilgi.id;
             ayrintiDerece.text=bilgi.derece;
             ayrintiSinif.text=bilgi.siniflar;
             ayrintiYuva.text=bilgi.yuva;

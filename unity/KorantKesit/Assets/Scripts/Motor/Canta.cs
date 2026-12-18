@@ -203,6 +203,8 @@ namespace Korant.Motor
     {
         public bool muska, koz;
         public string olasilik, bilgi, komut;
+        public string Onizleme => (muska ? (koz ? "Muska ve köz" : "Yalnız muska") :
+            (koz ? "Yalnız köz" : "Muska ve köz kapalı"))+" · Geri tuşuyla seçime dön\n"+olasilik;
     }
 
     [Serializable]
