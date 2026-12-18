@@ -20,9 +20,11 @@ Fable’ın ilerleme bildirimleri ve ara dal sürümleri son teslim sayılmaz. S
 | Astra · Unity geliştirme | Yerel Android oyunu, UI, veri bağlantıları, 3B, ses, kayıt aktarımı, otomasyon | Sadece Unity çalışma ağacı ve kendi dalı. Fable’ın teslimini beklemeden uyarlanabilir işleri yap. |
 | Astra · geliştirici kontrolü | Önce hata arayan kontroller, sonra doğal oyuncu turu, gerçek cihaz ve görsel kabul | Kendi kontrolünü bağımsız denetim sayma. Gizli girdilere erişme. |
 | Fable · V7 | Web oyunu, ortak kurallar, hak göçü, paketler, özel Yapıt ve üç uyum sonucu | Kendi dalında kalır. Unity C#, sahne veya Android üretimi beklenmez. |
-| Grafik kaynağı | Mevcut onaylı görseller önce gelir. Gerekirse Gemini için tek eksik listesi çıkar. | Malzeme ve modelin hakkını, iskeletini ve telefondaki sonucunu doğrulamadan kullanıma hazır sayma. |
+| Grafik kaynağı | Mevcut onaylı görseller önce gelir. Eksikleri Astra tamamlar. Yeni üretici teslimi beklenmez. | Malzeme ve modelin hakkını, iskeletini ve telefondaki sonucunu doğrulamadan kullanıma hazır sayma. |
 
-Astra rolleri aynı geliştiricinin iş adımlarıdır. Kullanıcının ikinci bir ekibi yönetmesi gerekmez. Eski Unity hazırlık arşivindeki 30 iş ve 51 senaryo korunur. Fable’a verilen V7 belgesi değişmez. Unity tarafında yalnız I01'in kesin SHA kontrolü, değişen kuralların son uyarlaması ve nihai kabul Fable teslimini bekler.
+**İki kişilik teslim.** Fable’a tek mesajdan sonra yeniden ulaşılması beklenmez. Astra, `team-b/p8-v7-fable` dalındaki `docs/P8_V7/ADAY.md` ile uzak ürün SHA’sını karşılaştırır. Aday dizinindeki `FABLE.md`, `UNITY_CAPRAZ.md` ve `DEVIR.md` kayıtlarını inceler. Eksik teslimde mevcut ürün, kaynak farkı ve doğrulanabilir kanıtla ilerler. Eski raporlar kendi sürümlerinde kalır. Fable’ın Unity incelemesi yalnız sınadığı SHA için geçerlidir.
+
+Astra, web düzeltmelerini P9-R kapsamında hedefli sınar. Ortak katkı içeren denetim bağımsız kabul sağlamaz. Tek P9-D için nihai dondurma öncesi muhafaza, ayrı ortam ve dış ön kayıt gerekir. Koşucu ile gerçek girdi bağı, kesin ürün SHA’sı ve aynı sürümde bağımsız P9-R kanıtı eksikse gizli koşu ve kabul açık kalır. Teknik işler sürer.
 
 ## Eşzamanlı çalışma ve birleştirme
 
@@ -96,7 +98,7 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 ### 5. 3B üretim
 - [ ] Unity bölümündeki tek GLB geçici Xbot modelidir. Web paketlerinde 14 gömülü GLB, 7 karakter ve 11 hareket olmak üzere 32 eski aday var. Bunları yalnız hak, biçim, kalite ve iskelet uyumu açısından incele. Eski görünümleri otomatik geri getirme. 171 kimlik 171 yeni model siparişi anlamına gelmez. İki halk ve iki cinsiyet, dört sınıf, başlangıç ve gelişmiş zırhlar, silah, kalkan, saç, sakal, yaratıklar, boss ve savaş çevrelerini kimliklere bağla.
 - [ ] Ortak iskelet, tutuş noktaları, ölçek, malzeme, hareket klipleri, animasyon olayları, mobil detay seviyeleri ve döndürülebilir ekipman önizlemesini doğrula. İlk uyum testinden sonra aynı yapıyı yaygınlaştır.
-- [ ] Eksik veya kusurlu parçaları tek Gemini talebinde birleştir. Her satırda kimlik, referans, kullanım, boyut, şeffaflık, görünüş ve kabul koşulu olsun. 2B konsept, iskeletli 3B model ve hareket dosyası ayrı çıktılardır. Üretim ve kullanım haklarını kontrol et.
+- [ ] Eksik veya kusurlu parçaları Astra’nın çalışma listesinde izle. Her satırda kimlik, referans, kullanım, boyut, şeffaflık, görünüş ve kabul koşulu olsun. 2B konsept, iskeletli 3B model ve hareket dosyası ayrı çıktılardır. Üretim ve kullanım haklarını kontrol et.
 
 #### Çanta ve Büyük Örs’te iki parmak
 
@@ -290,6 +292,8 @@ Saat ve tahmin ortak oyun takvimini izler. Etki ve oranlar doğrudan oyun kurall
 `--hava` iki halkta Node ve Jint sonuçlarını 12 sınırın öncesi ve sonrasında karşılaştırır. Maden, örs, gün devri, kayıt bütünlüğü ve UTC+3 saatini sınar. Gerçek cihazda başlık, arka plandan dönüş ve dokunma açık.
 
 ### I23 · Görev panoları ve Kader Çarkı
+
+Kemikli Koru’da atlama onayını geri tuşuyla iptal et ve aynı satıra dön. Atlamayı onaylayınca ödül özetini bir kez göster. Savaşçının silahı varsa “Çantada aç” ile doğru örneği seç. Oyuncu kuşanmadan donanım değişmemeli. Yeniden girişte ödül kartı tekrarlanmamalı. Açık savaşa dönüldüğünde atlama seçeneği kapalı kalmalı.
 
 Öğretici sonrasında başkentte ana görevin hedefi ve ilerlemesi portre altında görünür. Açma düğmesi yalnız teslim bekleyen günlük görevleri sayar. Genişletince hazır olanlar önce gelir, ardından ilerleme oranı en yüksek olanlar görünür. Eşitlikte içerik sırası korunur. Dört günlük hedef için yer yoksa iki hedef ve Tümü düğmesi kalır. Açık veya kapalı tercihi cihazda dd_qtrk anahtarına yazılır.
 

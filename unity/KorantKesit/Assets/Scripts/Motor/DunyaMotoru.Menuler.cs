@@ -45,6 +45,24 @@ function parcalaTeklifi(it) {
   const b=ESYA.parcalaBeklenen(it);
   return {kademe:b.g,tasAdi:STONES[b.g].name,alt:Math.floor(b.tas),ust:Math.ceil(b.tas),akce:b.akce};
 }
+function odulEsyaId(p,x) {
+  if(x.t!=='item' || x.donustu || x.dusted!=null || !Number.isSafeInteger(x.id) || x.id<=0) return 0;
+  const eslesen=p.items?.filter(y=>y.id===x.id);
+  if(eslesen?.length!==1) return 0;
+  const it=eslesen[0];
+  return it.b===x.b && it.g===x.g && !!it.nt===!!x.nt?it.id:0;
+}
+// Yalnız sonuçta gösterilen silahı seç. Kuşanma komutu oyuncunun çantadaki kararına aittir.
+function baslangicSilahi(p,data) {
+  const a=data.starter;
+  if(!a || clsOf(p)!=='warrior' || !Number.isSafeInteger(a.id) || a.id<=0) return null;
+  if(a.action==='equip-gift') {
+    if(data.loot.filter(x=>odulEsyaId(p,x)===a.id).length!==1) return null;
+  } else if(a.action!=='equip-owned') return null;
+  const liste=p.items.filter(x=>x.id===a.id);
+  if(liste.length!==1 || itemBase(liste[0].b)?.kind!=='weapon') return null;
+  return kusanmaPlani(p,a.id).yuvalar?.some(x=>x.yuva==='wr')?liste[0]:null;
+}
 function odulSatirlari(data) {
     const ad={dust:'Toz',charm:'Muska',ember:'Köz',akce:'Akçe',yakut:'Yakut',san:'Şan',
       ore:'Cevher',seal:'Mühür Taşı',energy:'Enerji',nisan:'Nişan',berat:'Yoldaş Beratı',
@@ -379,14 +397,7 @@ function panel(p,key,now,data) {
     const sun=odul=>JSON.stringify({...odul,dokum:sonucDokumu(data.report)});
     if(data.mode==='stage') {
       // Satır sırasını koru. Dönüşen ödül veya aynı adlı eski eşya için bağlantı kurma.
-      const cantaKimlikleri=(data.loot||[]).map(x=>{
-        if(!data.win || x.t!=='item' || x.donustu || x.dusted!=null ||
-           !Number.isSafeInteger(x.id) || x.id<=0) return 0;
-        const eslesen=p.items?.filter(y=>y.id===x.id);
-        if(eslesen?.length!==1) return 0;
-        const it=eslesen[0];
-        return it && it.b===x.b && it.g===x.g && !!it.nt===!!x.nt?it.id:0;
-      });
+      const cantaKimlikleri=(data.loot||[]).map(x=>data.win?odulEsyaId(p,x):0);
       return sun({satirlar:odulSatirlari(data),cantaKimlikleri,...seferSonucu(p,data)});
     }
     let puan='';
@@ -623,6 +634,24 @@ function panel(p,key,now,data) {
       break;
     }
     case 'kutlama': {
+      if(t?.end==='skip' && !data.done && Array.isArray(data.loot) && data.loot.length) {
+        baslik='Öğreticiyi atladın';
+        const silah=baslangicSilahi(p,data);
+        const esyalar=data.loot.filter(x=>x.t==='item');
+        const hediyeler=esyalar.map(x=>x.donustu || x.dusted!=null?
+          odulSatirlari({loot:[x]})[0]:esyaAdi(x.b)||'Eşya');
+        row(hediyeler.join(' · '));
+        const diger=odulSatirlari({loot:data.loot.filter(x=>x.t!=='item')});
+        row(diger.slice(0,3).join(' · '));
+        row(diger.slice(3).join(' · '));
+        if(silah) {
+          row('İlk sefer için '+esya(silah)+' kuşan.','Çantada aç',null,'canta');
+          rows[rows.length-1].esyaId=silah.id;
+        } else if(data.starter?.action==='free-bag-buy') {
+          row('Çantanda yer açıp Halvor’dan silah alabilirsin.','Çantayı aç',null,'canta');
+        } else row('İlk sefer için Savaş menüsünü aç.','Devam et',null,'kapat');
+        break;
+      }
       if(t?.end!=='done' || !data.done || !Array.isArray(data.loot)) break;
       baslik='Öğreticiyi tamamladın';
       const isim={akce:'Akçe',yakut:'Yakut',energy:'Enerji',charm:'Muska'};

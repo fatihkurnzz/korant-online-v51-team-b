@@ -718,6 +718,14 @@ namespace Korant.Sahne
             }
             if(s.hedef=="karakterSec") { KapatDefter(); await Listele(); return; }
             if(s.hedef=="kapat") { KapatDefter(); return; }
+            // Tek kullanımlık ödül kartı geri yığınından yeniden üretilmez.
+            if(bolum=="kutlama" && s.hedef=="canta")
+            {
+                cantaSirasi.Sifirla();
+                if(!await Getir("canta",true,hedefEsya:s.esyaId) && !kapandi && bolum=="kutlama")
+                    bildirim.text="Başlangıç eşyası doğrulanamadı. Çantanı yeniden aç.";
+                return;
+            }
             if(!string.IsNullOrEmpty(s.hedef))
             {
                 await HedefAc(s.hedef,bolum=="gorevOzet"?s.gorev:null);

@@ -102,14 +102,15 @@ static class MenuTest
                 takili.arti==silah.arti && yuvalar.GetProperty(silah.yuva).GetInt32()==alinan,
                 "Öğretici silahı değişti · "+adim);
         }
-        async Task SilahiKusan()
+        async Task SilahiKusan(int hedef=0)
         {
-            // Oyuncunun gördüğü sıralama ve sayfalama ile satın alınan örneği bul.
+            // Öğretici alışverişi veya atlama kartından gelen örneği bul.
             var canta=await Menu("canta",sira.Sorgu());
             var liste=canta.GetProperty("rows");
-            int adet=liste.GetArrayLength(),id=canta.GetProperty("ogreticiEsya").GetInt32();
+            int adet=liste.GetArrayLength(),id=hedef>0?hedef:canta.GetProperty("ogreticiEsya").GetInt32();
             int Kimlik(int i)=>liste[i].GetProperty("esyaId").GetInt32();
-            int sayfa=Canta.EsyaSayfasi(adet,0,id,Kimlik);
+            int sayfa=hedef>0?Canta.TekilEsyaSayfasi(adet,id,Kimlik):Canta.EsyaSayfasi(adet,0,id,Kimlik);
+            Bekle(sayfa>=0,"Tekil başlangıç silahı");
             int hucre=Canta.Secim(adet,sayfa,id,Kimlik);
             Bekle(id==alinan && hucre>=0,"Öğretici silahı seçimi");
             var satir=liste[sayfa*Canta.Kapasite+hucre];
@@ -254,6 +255,25 @@ static class MenuTest
                 const string atlamaKomutu="{\"type\":\"tut.skip\"}";
                 await Yap(atlamaKomutu);
                 Bekle(Sonuc().GetProperty("loot").GetArrayLength()>0,"Atlama hediyesi");
+                var kart=(await Menu("kutlama",sonuc)).GetProperty("rows");
+                var atlamaOdulu=Sonuc().GetProperty("loot").EnumerateArray().Single(x=>x.GetProperty("t").GetString()=="yakut");
+                Bekle(kart.GetArrayLength()==4 && kart[1].GetProperty("ad").GetString().Contains("Yakut ×"+atlamaOdulu.GetProperty("n").GetInt32()) &&
+                    kart[3].GetProperty("komut").GetString()=="","Atlama kartı ve komutsuz geçiş");
+                if(sinif=="warrior")
+                {
+                    alinan=Sonuc().GetProperty("starter").GetProperty("id").GetInt32();
+                    Bekle(kart[3].GetProperty("hedef").GetString()=="canta" && kart[3].GetProperty("esyaId").GetInt32()==alinan,
+                        "Atlamada savaşçının çanta kısayolu");
+                    var bozuk=System.Text.Json.Nodes.JsonNode.Parse(sonuc);
+                    bozuk["starter"]["id"]=Sonuc().GetProperty("loot")[0].GetProperty("id").GetInt32();
+                    Bekle(!(await Menu("kutlama",bozuk.ToJsonString())).GetProperty("rows")[3].TryGetProperty("esyaId",out _),
+                        "Miğferi silah diye seçme");
+                    bozuk["starter"]["id"]=alinan;
+                    bozuk["loot"]=new System.Text.Json.Nodes.JsonArray();
+                    Bekle((await Menu("kutlama",bozuk.ToJsonString())).GetProperty("rows").GetArrayLength()==0,"Boş hediye kartı");
+                    await SilahiKusan(kart[3].GetProperty("esyaId").GetInt32());
+                }
+                else Bekle(kart[3].GetProperty("hedef").GetString()=="kapat","Takılı silahı değiştirme");
                 var yakutAtlama=Durum().GetProperty("yakut").GetInt32();
                 var adet=Durum().GetProperty("items").GetArrayLength();
                 await YenidenAc();
@@ -264,6 +284,9 @@ static class MenuTest
                 await YenidenAc();
                 Bekle(!tekrar.Tamam && Durum().GetProperty("yakut").GetInt32()==yakutAtlama &&
                     Durum().GetProperty("items").GetArrayLength()==adet,"Atlama hediyesi tekrarlanamaz");
+                Bekle((await Menu("kutlama")).GetProperty("rows").GetArrayLength()==0,"Atlama kartı bir defalık");
+                if(sinif=="warrior") await SeferdenDevam();
+                Console.WriteLine($"T12 · {halk} {sinif} · öğreticiyi atlama, ödül ve kayıt GEÇTİ");
                 return;
             }
             await Yap("{\"type\":\"tut.next\",\"s\":1}");

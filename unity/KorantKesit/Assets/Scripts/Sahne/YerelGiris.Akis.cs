@@ -76,7 +76,7 @@ namespace Korant.Sahne
             diyar.SetActive(false);
         }
 
-        async Task Diyar(string json)
+        async Task Diyar(string json,string atlamaSonucu=null)
         {
             ekran=dunya.YeniEkran();
             KapatDefter();
@@ -117,7 +117,12 @@ namespace Korant.Sahne
                 await PayeOku();
                 if(kapandi || !dunya.Guncel(istek)) return;
                 await SehirOku();
-                if(kapandi) return;
+                if(kapandi || !dunya.Guncel(istek)) return;
+                if(p.tut?.end=="skip" && !string.IsNullOrEmpty(atlamaSonucu))
+                {
+                    await Getir("kutlama",true,ek:atlamaSonucu);
+                    if(kapandi || !dunya.Guncel(istek)) return;
+                }
             }
             bool anlat=orman && acik==null && (p.tut.s==0 || kazandi);
             atlamaOnayi.SetActive(false);
@@ -159,7 +164,7 @@ namespace Korant.Sahne
                 if(!kapandi && dunya.Guncel(r)) AtlamaSor(false);
                 return;
             }
-            await Diyar(r.DurumJson);
+            await Diyar(r.DurumJson,r.SonucJson);
         }
 
         void Metin()
