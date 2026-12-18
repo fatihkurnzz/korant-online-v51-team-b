@@ -13,7 +13,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         [Serializable] class Odul { public int stars, xp, chapter; public long akce; public bool first, win; }
-        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; public SavasDokumu dokum; }
+        [Serializable] class Ganimet { public string[] satirlar; public int[] cantaKimlikleri; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; public SavasDokumu dokum; }
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -28,6 +28,7 @@ namespace Korant.Sahne
             int pid=oyuncu;
             bool bitti=false;
             string seferYolu=null;
+            int ganimetId=0;
             int destanBolum=0;
             bool destanZafer=false;
             bool halkSavasi=kayit.Kip=="anit" || kayit.Kip=="banner";
@@ -92,12 +93,14 @@ namespace Korant.Sahne
                         hud.sonucDugmesi.AddListener(no=>{
                             if(cik) return;
                             seferYolu=no==0 && tekrar?ganimet.tekrar:no==1 && devam?ganimet.devam:null;
+                            if(no==3 && hud.Sonuc) ganimetId=hud.Sonuc.SeciliGanimet;
                             cik=true;
                         });
                         var bilgi=new SonucBilgisi {
                             Baslik=baskin?"BASKIN BİTTİ":ganimet.kismi?"KISMİ TAMAMLAMA":null,
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
                             Yerel=true, Tekrar=tekrar, Devam=devam, Dokum=ganimet.dokum,
+                            CantaKimlikleri=kayit.SeferKarti!=null && odul.win?ganimet.cantaKimlikleri:null,
                             Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=destanBolum>0 && !odul.first?"Tekrar · Ödül yok":
                                 odul.first && (destanBolum==0 || destanZafer)?"İlk geçiş ödülü dahil":null,
@@ -138,7 +141,13 @@ namespace Korant.Sahne
             await Gir(pid.ToString(),ortak || (kayit.Kip=="nobet" && bitti));
             if(!kapandi && bitti && oyuncu==pid && !defter.activeSelf && harita.activeSelf)
             {
-                if(seferYolu!=null)
+                if(ganimetId>0)
+                {
+                    gecmis.Clear();
+                    cantaSirasi.Sifirla();
+                    await Getir("canta",true,ganimetId:ganimetId);
+                }
+                else if(seferYolu!=null)
                 {
                     gecmis.Clear();
                     foreach(var sayfa in Sefer.SonucGecmisi(seferYolu)) gecmis.Push(sayfa);

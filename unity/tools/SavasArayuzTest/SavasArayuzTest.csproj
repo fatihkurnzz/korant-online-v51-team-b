@@ -16,6 +16,7 @@
     <RootNamespace>Korant.Savas.Arayuz.Testler</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Arayuz/Gorunumler/SonucBilgisi.cs" Link="Saf/SonucBilgisi.cs" />
     <Compile Include="../../KorantKesit/Assets/Scripts/Savas/Arayuz/Saf/*.cs" Link="Saf/%(Filename)%(Extension)" />
     <!-- bağımlılık: Korant.Arayuz.Bilesenler.Saf (JsonCozucu, GorselDurumAdlari) -->
     <Compile Include="../../KorantKesit/Assets/Scripts/Arayuz/Bilesenler/Saf/*.cs" Link="BilesenSaf/%(Filename)%(Extension)" />

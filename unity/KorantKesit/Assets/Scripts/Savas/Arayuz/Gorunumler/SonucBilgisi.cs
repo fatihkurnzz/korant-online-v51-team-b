@@ -1,9 +1,6 @@
 // Anlık katmanlar: duyuru bandı, açılış / bitiş / boss kartları, usta vinyeti, Oto ipucu, vinyet ve sonuç paneli.
 // Süreler ve animasyonlar jetondan (HudZamanlari + keyframes); açılış kartı süresi web'deki gibi savaş hızına bölünür.
-using System;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 
 namespace Korant.Savas.Arayuz
 {
@@ -19,5 +16,13 @@ namespace Korant.Savas.Arayuz
         public string SehirAdi;
         public long Akce = -1;
         public readonly List<string> Esyalar = new List<string>();
+        public int[] CantaKimlikleri;
+
+        public int CantaKimligi(int no)
+        {
+            if(!Yerel || !Zafer || Berabere || Dokum?.Acik==true || no<0 || no>=Esyalar.Count ||
+                CantaKimlikleri?.Length!=Esyalar.Count) return 0;
+            return CantaKimlikleri[no]>0?CantaKimlikleri[no]:0;
+        }
     }
 }

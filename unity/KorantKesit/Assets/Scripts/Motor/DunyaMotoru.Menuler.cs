@@ -377,7 +377,18 @@ function panel(p,key,now,data) {
   }
   if(key==='savasOdulu') {
     const sun=odul=>JSON.stringify({...odul,dokum:sonucDokumu(data.report)});
-    if(data.mode==='stage') return sun({satirlar:odulSatirlari(data),...seferSonucu(p,data)});
+    if(data.mode==='stage') {
+      // Satır sırasını koru. Dönüşen ödül veya aynı adlı eski eşya için bağlantı kurma.
+      const cantaKimlikleri=(data.loot||[]).map(x=>{
+        if(!data.win || x.t!=='item' || x.donustu || x.dusted!=null ||
+           !Number.isSafeInteger(x.id) || x.id<=0) return 0;
+        const eslesen=p.items?.filter(y=>y.id===x.id);
+        if(eslesen?.length!==1) return 0;
+        const it=eslesen[0];
+        return it && it.b===x.b && it.g===x.g && !!it.nt===!!x.nt?it.id:0;
+      });
+      return sun({satirlar:odulSatirlari(data),cantaKimlikleri,...seferSonucu(p,data)});
+    }
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
     if(data.mode==='live') puan='Canlı · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+(p.arena.live??1000);

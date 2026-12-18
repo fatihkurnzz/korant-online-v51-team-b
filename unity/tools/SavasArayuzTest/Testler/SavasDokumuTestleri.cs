@@ -6,6 +6,29 @@ namespace Korant.Savas.Arayuz.Testler
     public class SavasDokumuTestleri
     {
         [Test]
+        public void GanimettenCantaya()
+        {
+            var d=new SavasDokumu{birimler=new[]{"Sen"}};
+            var bilgi=new SonucBilgisi {Yerel=true,Zafer=true,Dokum=d,CantaKimlikleri=new[]{17,0,23}};
+            bilgi.Esyalar.AddRange(new[]{"Yüzük","Taş","Yüzük"});
+            Assert.AreEqual(17,bilgi.CantaKimligi(0));
+            Assert.AreEqual(0,bilgi.CantaKimligi(1));
+            Assert.IsTrue(d.Sec(2));
+            Assert.AreEqual(0,bilgi.CantaKimligi(2));
+            Assert.IsTrue(d.Sec(3));
+            Assert.AreEqual(23,bilgi.CantaKimligi(2));
+            foreach(int i in new[]{-1,3}) Assert.AreEqual(0,bilgi.CantaKimligi(i));
+            bilgi.Yerel=false;
+            Assert.AreEqual(0,bilgi.CantaKimligi(0));
+            bilgi.Yerel=true;
+            bilgi.Zafer=false;
+            Assert.AreEqual(0,bilgi.CantaKimligi(0));
+            bilgi.Zafer=true;
+            bilgi.CantaKimlikleri=new[]{42};
+            Assert.AreEqual(0,bilgi.CantaKimligi(0));
+        }
+
+        [Test]
         public void RaporOlmadanAcma()
         {
             var d=new SavasDokumu();

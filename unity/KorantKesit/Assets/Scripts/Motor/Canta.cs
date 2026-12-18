@@ -136,6 +136,20 @@ namespace Korant.Motor
             return (kimlik(secim),secim/Kapasite);
         }
 
+        // Sonuçtan geçerken kayıp veya yinelenmiş kimliği başka bir eşya ile değiştirme.
+        public static int GanimetSayfasi(int adet,int id,Func<int,int> kimlik)
+        {
+            if(id<=0) return -1;
+            int sayfa=-1;
+            for(int i=0;i<adet;i++)
+                if(kimlik(i)==id)
+                {
+                    if(sayfa>=0) return -1;
+                    sayfa=i/Kapasite;
+                }
+            return sayfa;
+        }
+
         // Örste sayfa değişmişse çantaya dönerken seçili eşyanın yeni konumunu bul.
         public static int EsyaSayfasi(int adet,int onceki,int id,Func<int,int> kimlik)
         {

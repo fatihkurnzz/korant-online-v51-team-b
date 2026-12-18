@@ -33,6 +33,36 @@ static class SeferTest
             JsonNode.Parse(m.Menu((oyuncu??p).ToJsonString(),"savasOdulu",saat.Simdi,
                 JsonSerializer.Serialize(new{mode="stage",stage,tier,win,loot=Array.Empty<int>()})));
         Bekle((string)Sonuc("1-1",0,true)["devam"]=="","Kilitli aşamaya geçiş");
+        var odulCantasi=p.DeepClone();
+        var yuzukler=odulCantasi["items"].AsArray();
+        yuzukler.Clear();
+        for(int i=1;i<=120;i++) yuzukler.Add(new JsonObject{
+            ["id"]=i,["b"]="j:ring:0",["p"]=0,["g"]=0,["nt"]=i==120?1:0});
+        odulCantasi["nextItem"]=121;
+        var oduller=new object[]{
+            new {t="item",b="j:ring:0",g=0,id=1},new {t="stone",g=1,n=1},
+            new {t="item",b="j:ring:0",g=0,id=120,nt=1},new {t="item",b="j:ring:0",id=2,g=0,dusted=4},
+            new {t="item",b="j:ring:0",id=3,g=0,donustu=new {g=0,tas=1,akce=20}},
+            new {t="item",b="j:ring:0",g=1,id=4},new {t="item",b="w:sword:0",g=0,id=5},
+            new {t="item",b="j:ring:0",g=0,id=120},new {t="item",b="j:ring:0",g=0,id=121}};
+        int[] Baglar(bool win)=>JsonNode.Parse(m.Menu(odulCantasi.ToJsonString(),"savasOdulu",saat.Simdi,
+            JsonSerializer.Serialize(new {mode="stage",tier=0,stage="1-1",win,loot=oduller})))["cantaKimlikleri"].Deserialize<int[]>();
+        string oncekiDepo=m.DepoJson();
+        Bekle(Baglar(true).SequenceEqual(new[]{1,0,120,0,0,0,0,0,0}) &&
+            Baglar(false).All(id=>id==0),"Ödül sırası, taş, dönüşen ve bağlı eşya kimliği");
+        yuzukler[1]["id"]=1;
+        Bekle(Baglar(true)[0]==0,"Çift kimliğe çanta bağlantısı");
+        yuzukler[1]["id"]=2;
+        var liste=JsonNode.Parse(m.Menu(odulCantasi.ToJsonString(),"canta",saat.Simdi,new CantaSirasi().Sorgu()))["rows"].AsArray();
+        int CantaId(int i)=>(int)liste[i]["esyaId"];
+        for(int i=0;i<120;i++)
+        {
+            int id=CantaId(i),odulSayfasi=Canta.GanimetSayfasi(liste.Count,id,CantaId);
+            Bekle(odulSayfasi==i/15 && Canta.Secim(liste.Count,odulSayfasi,id,CantaId)==i%15,"Ganimet sayfası "+id);
+        }
+        Bekle(Canta.GanimetSayfasi(120,121,CantaId)==-1 && Canta.GanimetSayfasi(2,7,i=>7)==-1 &&
+            Canta.GanimetSayfasi(0,1,CantaId)==-1 && m.DepoJson()==oncekiDepo,"Eksik veya çift kimlik");
+        Console.WriteLine("T39 · 120 aynı adlı yüzük, 8 sayfa, 9 ganimet satırı ve iki taşma biçimi GEÇTİ");
         foreach(var (id,tier) in new[]{("1-01",0),("1-1",3),("1-2",0),("1-1:x",0)})
         {
             var yanlis=Sonuc(id,tier,true);

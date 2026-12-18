@@ -37,7 +37,9 @@ namespace Korant.Savas.Arayuz
         readonly List<HudParcasi> _odulSatirlari = new List<HudParcasi>();
         readonly KarakterYazici _y = new KarakterYazici(24);
 
-        /// <summary>Düğme sırası (web): Tekrar, Devam, Savaş dökümü, Şehir — yenilgide Devam yok.</summary>
+        public int SeciliGanimet { get; private set; }
+
+        /// <summary>Tekrar, Devam, Savaş dökümü, Şehir veya seçili ganimeti çantada aç.</summary>
         public event Action<int> DugmeTiklandi;
 
         public void DugmeleriAta(Button[] dugmeler, Button kapat, Button ganimet)
@@ -150,6 +152,7 @@ namespace Korant.Savas.Arayuz
         // Aynı temalı kutu, kapatma düğmesi ve alt sıra kullanılır. Ganimet sırasına dokunma.
         void DokumuGoster(SavasDokumu d)
         {
+            SeciliGanimet=0;
             Goster(P("ust"),false);
             Goster(P("kartlar"),false);
             Goster(P("ek"),false);
@@ -197,10 +200,21 @@ namespace Korant.Savas.Arayuz
 
         void OduluYaz()
         {
+            SeciliGanimet=0;
             var p=P("kart_bos");
             if(p==null || p.Yazi==null) return;
             int n=_son.Esyalar.Count;
             string yazi=n>0 ? _son.Esyalar[_odulNo] : "—";
+            if(_dugmeler.Length==4 && _dugmeler[3]!=null && _son.SehirAdi!=null)
+            {
+                var etiket=_dugmeler[3].GetComponent<HudParcasi>();
+                if(etiket!=null && etiket.Yazi!=null)
+                {
+                    SeciliGanimet=_son.CantaKimligi(_odulNo);
+                    etiket.Yaz(SeciliGanimet>0?"Çantada aç":_son.SehirAdi);
+                    if(SeciliGanimet>0) yazi+=" · #"+SeciliGanimet;
+                }
+            }
             if(n>1) yazi+="\n"+(_odulNo+1)+"/"+n+" · Sonraki için dokun";
             p.Yazi.alignment=TMPro.TextAlignmentOptions.Center;
             p.Yazi.textWrappingMode=TMPro.TextWrappingModes.Normal;
@@ -217,6 +231,7 @@ namespace Korant.Savas.Arayuz
 
         public void Ac(SonucBilgisi s)
         {
+            SeciliGanimet=0;
             if(_son!=s || _odulNo>=s.Esyalar.Count) _odulNo=0;
             _son=s;
             Durum = s.Zafer ? "zafer" : "yenilgi";

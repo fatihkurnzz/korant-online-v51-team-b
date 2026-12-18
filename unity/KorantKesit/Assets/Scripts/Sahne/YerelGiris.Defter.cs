@@ -249,7 +249,7 @@ namespace Korant.Sahne
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
-        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false,string gorev=null)
+        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false,string gorev=null,int ganimetId=0)
         {
             long sorguAni=kaynakAni>0?kaynakAni:Simdi;
             if(!tazele && !Ansiklopedi.Kartlar(k))
@@ -322,8 +322,14 @@ namespace Korant.Sahne
             string menuKaydi=kayitDurumu;
             var json=await dunya.Menu(istek,menuKaydi,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
+            var yeniSayfa=JsonUtility.FromJson<Sayfa>(json);
+            if(k=="canta" && ganimetId>0)
+            {
+                no=Canta.GanimetSayfasi(yeniSayfa.rows.Length,ganimetId,i=>yeniSayfa.rows[i].esyaId);
+                if(no<0) { durum.text="Bu ganimet artık çantada yok."; return false; }
+            }
             TopluKapat();
-            icerik=JsonUtility.FromJson<Sayfa>(json);
+            icerik=yeniSayfa;
             if(k is "canta" or "anvil" or "sat") icerik.esyaKaydi=menuKaydi;
             secilenGorev=null;
             if(!string.IsNullOrEmpty(gorev))
@@ -340,6 +346,7 @@ namespace Korant.Sahne
                 (seciliEsya,no)=Canta.OrsSecimi(icerik.rows.Length,secim,
                     i=>icerik.rows[i].esyaId,i=>icerik.rows[i].ors);
             }
+            else if(k=="canta" && ganimetId>0) seciliEsya=ganimetId;
             else if(k=="canta" && seciliEsya==0 && icerik.ogreticiEsya>0)
             {
                 seciliEsya=icerik.ogreticiEsya;

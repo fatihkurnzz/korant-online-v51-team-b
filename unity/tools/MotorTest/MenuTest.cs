@@ -42,7 +42,15 @@ static class MenuTest
         int Adim() => Durum().GetProperty("tut").GetProperty("s").GetInt32();
         async Task Yap(string json)
         {
-            var r=await d.Gonder(e,1,json,t+=5000,(uint)t);
+            string tur=JsonSerializer.Deserialize<JsonElement>(json).GetProperty("type").GetString();
+            DunyaSonucu r;
+            if(tur is "item.equip" or "item.unequip" or "anvil.upgrade")
+            {
+                var kontrol=await d.EsyaGonder(e,1,durum,json,t+=5000,(uint)t);
+                r=kontrol.yanit;
+                Bekle(r!=null && d.Guncel(r) && kontrol.yeniKayit==null,"Geçerli eşya kaydı reddedildi "+tur);
+            }
+            else r=await d.Gonder(e,1,json,t+=5000,(uint)t);
             if(!r.Tamam) throw new Exception(json+" "+r.Kod+" "+r.Mesaj);
             durum=r.DurumJson;
             sonuc=r.SonucJson;
@@ -151,6 +159,22 @@ static class MenuTest
             Bekle(Sonuc().GetProperty("win").GetBoolean(),"İlk normal sefer");
             var odeme=Durum();
             var kart=await Menu("savasOdulu",sonuc);
+            var baglar=kart.GetProperty("cantaKimlikleri");
+            var oduller=Sonuc().GetProperty("loot");
+            Bekle(baglar.GetArrayLength()==oduller.GetArrayLength(),"Ganimet satır sayısı");
+            for(int i=0;i<oduller.GetArrayLength();i++)
+            {
+                int id=oduller[i].GetProperty("t").GetString()=="item" && oduller[i].TryGetProperty("id",out var kimlik)
+                    ?kimlik.GetInt32():0;
+                Bekle(baglar[i].GetInt32()==id,"Kazanılan eşya numarası");
+                if(id<=0) continue;
+                var rows=(await Menu("canta",new CantaSirasi().Sorgu())).GetProperty("rows");
+                int Kimlik(int j)=>rows[j].GetProperty("esyaId").GetInt32();
+                int sayfa=Canta.GanimetSayfasi(rows.GetArrayLength(),id,Kimlik);
+                int yuva=Canta.Secim(rows.GetArrayLength(),sayfa,id,Kimlik);
+                Bekle(sayfa>=0 && yuva>=0 && Kimlik(sayfa*Canta.Kapasite+yuva)==id,"Ganimeti çantada aç");
+                Console.WriteLine($"T39 · {halk} {sinif} {cins} · çanta sayfası {sayfa+1} · #{id}");
+            }
             var dokum=kart.GetProperty("dokum");
             Bekle(!dokum.GetProperty("turlar").EnumerateArray().Any(x=>x.GetString().Contains("(Sprint)") ||
                 x.GetString().Contains("(Stroke)")),"İlk sefer Türkçe hamle adları");
