@@ -118,7 +118,7 @@ Bir parmak Onayla üzerindeyken diğer parmakla muska, köz veya takı yuvasın�
 
 Yan niteliği olan eşyalarda son sayfada her yan niteliğin değerini ve hangi artılarda güçlendiğini görürsün. Geçmişi boş olan satırda çizgi görünür. +3, +6 ve +9 arasından yalnızca eşyanın ulaşabileceği bir sonraki artış gösterilir. Örneğin sınırı +2 olan bir takıda +3 artışı beklenmez. Eski kayıttaki Hız değeri, ilgili sürümde askıdaysa metinde belirtilir. Set görünümünden geri dönünce yan nitelik sayfası korunur.
 
-**Farklar** seçilen yuva için gelen eşyadan çıkacak tüm parçaların değerlerini düşer. Örneğin iki elli bir kılıcı denerken hem sağ el hem kalkan hesaba katılır. Yüzdeler, işaretli değişimler ve yeni yan özellikler dörder satır gösterilir. Karakterin nihai gücü, set bonusları ve savaş katsayıları bu hesaba girmez. **Eşyalar** ile örnek listesine dönülür.
+**Farklar** denemeden önce ve sonra etkin olan eşyaların katkılarını karşılaştırır. Örneğin iki elli bir kılıcı denerken hem sağ el hem kalkan hesaba katılır. Güçlendirme sonrası nitelik şartı eksik kalan parça, çantada ve Büyük Örs’te seçildiğinde **Etkisiz** görünür. Bu parçayı çıkarma denemesinde katkısı tekrar düşülmez. Yüzdeler, işaretli değişimler ve yeni yan özellikler dörder satır gösterilir. Karakterin nihai gücü, set bonusları ve savaş katsayıları bu hesaba girmez. **Eşyalar** ile örnek listesine dönülür.
 
 **Setler** etkilenen zırhları sınıf ve kademeye göre gruplar. Aynı kademenin farklı adlı parçaları birlikte sayılır. Her grupta şimdiki ve deneme sonrası etkin parça sayısını, 2, 4 ve 5 parça etkilerini görürsün. Kademe değiştirirken diğer seti görmek için sayfa çevir. Açılan ve kapanan bonuslar ayrı sayılır. Sürümde Hız askıdaysa o etki özete katılmaz. Bu görünümde ekipman ve kayıt değişmez.
 

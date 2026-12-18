@@ -375,7 +375,7 @@ namespace Korant.Sahne
             seciliEsya=s?.esyaId??0;
             ilanTus.interactable=!string.IsNullOrEmpty(s?.ilan) || !string.IsNullOrEmpty(s?.ilanEngeli);
             esyaAd.text=s==null?(bolum=="canta"?"Eşya yok":"Çanta boş"):s.ad+" · #"+s.esyaId;
-            esyaBilgi.text=s==null?"":(s.takili?"Kuşanıldı":"Çantada")+
+            esyaBilgi.text=s==null?"":(s.etkisiz?"Etkisiz":s.takili?"Kuşanıldı":"Çantada")+
                 (okunurluk.RenkIsaretleri?" · "+s.nadirlik:"")+(s.gerek>0?"\nGerekli Sv. "+s.gerek:"");
             bool sat=bolum=="canta" && !string.IsNullOrEmpty(s?.sat);
             bool parcala=bolum=="canta" && !string.IsNullOrEmpty(s?.parcala);

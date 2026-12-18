@@ -25,7 +25,7 @@ namespace Korant.Sahne
             public bool bagli,setParcasi;
             public string nadirlik;
             public ParcalaTeklifi parcalaBedeli;
-            public bool takili,kusan,benimSiram;
+            public bool takili,etkisiz,kusan,benimSiram;
             public float ilerleme;
             public long son;
             public string ad,etiket,komut,hedef,uyari,metin,gorev;

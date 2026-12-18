@@ -246,8 +246,38 @@ static class KusanmaTest
             .SequenceEqual(new[]{"Etkin","Kapalı","Kapalı"}),"Aynı yuvada iki kez sayılmadı");
         Bekle(Dene(eskiBas).Onerilen<0,"Nitelik şartı eksik başlık");
         Eq()["helm"]=eskiBas;
-        Bekle(!Dene(eskiBas).secimler.Single().SetVar &&
+        var eksikBas=Dene(eskiBas).secimler.Single();
+        Bekle(!eksikBas.SetVar && eksikBas.farklar.SequenceEqual(new[]{
+            "#"+eskiBas+" zaten etkisiz.","Gösterilen nitelikler aynı."}) &&
             Dene(ayni).secimler.Single().setler.Single().once==1,"Eski kayıtta şartı eksik zırh sayılmadı");
+        // Aynı simgeli iki kargı. +3 yuvada kalsa da 188 Güç olmadan katkısı yok.
+        int yedek=Ekle("w:lance:0");
+        esyalar[yedek-1]["p"]=2;
+        esyalar[guc-1]["p"]=3;
+        esyalar[guc-1]["nt"]=1;
+        p["nextItem"]=esyalar.Count+1;
+        p["heroes"]["h0"]["eq"]=new JsonObject {["wr"]=guc};
+        foreach(int str in new[]{186,187,188})
+        {
+            p["heroes"]["h0"]["pts"]["str"]=str-65;
+            bool eksik=str<188;
+            var takili=Satir(guc);
+            var ors=JsonNode.Parse(m.Menu(p.ToJsonString(),"anvil",env.Simdi))["rows"].AsArray()
+                .Single(x=>(int)x["esyaId"]==guc);
+            Bekle((bool)takili["takili"] && (bool)takili["etkisiz"]==eksik && (bool)ors["etkisiz"]==eksik &&
+                (bool)takili["bagli"] && takili["sat"]==null && takili["parcala"]==null && takili["ilan"]==null &&
+                !(bool)Satir(yedek)["etkisiz"],"Kargı durumu ve hakları "+str);
+            var cikar=Dene(guc).secimler.Single();
+            var degistir=Dene(yedek).secimler.Single();
+            string uyari="#"+guc+" zaten etkisiz.";
+            Bekle(cikar.parcalar.Length==0 && cikar.farklar.SequenceEqual(eksik
+                ?new[]{uyari,"Gösterilen nitelikler aynı."}:new[]{"Saldırı  -105","Element hasarı  -15"}),
+                "Kargıyı çıkarma "+str);
+            Bekle(degistir.parcalar.Single().id==yedek && degistir.farklar.SequenceEqual(eksik
+                ?new[]{uyari,"Saldırı  +99","Element hasarı  +10"}:new[]{"Saldırı  -6","Element hasarı  -5"}),
+                "Aynı simgeli kargıya geçiş "+str);
+        }
+        Console.WriteLine($"T19/T20 · {halk} · etkisiz başlık, 186/187/188 Güç ve iki kargının etkin katkısı GEÇTİ");
         Console.WriteLine($"T20 · {halk} · 2/4/5 set eşikleri, aynı yuva, kademe değişimi ve eksik şart GEÇTİ");
         Console.WriteLine($"T20 · {halk} · boş el, iki kılıç, kalkan, yüzde, yan özellik ve takı farkları GEÇTİ");
         Console.WriteLine($"T20 · {halk} · 21 kuşanma ve çıkarma önizlemesi, örnekler ve kayıt bütünlüğü GEÇTİ");

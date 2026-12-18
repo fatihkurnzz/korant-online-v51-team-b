@@ -130,14 +130,33 @@ function donanimDizisi(p,eq) {
   }
   return sonuc;
 }
-// Yalnız değişen eşyaların kendi nitelikleri. Kahraman katsayısı ve set bonusu dahil değil.
-function esyaFarklari(eklenen,cikan) {
-  const yeni=eklenen?itemStats(eklenen):{}, eski={}, oncekiYan=new Set();
-  for(const it of cikan) {
-    for(const [k,v] of Object.entries(itemStats(it))) eski[k]=(eski[k]||0)+v;
-    for(const x of ESYA.subsOf(it)) oncekiYan.add(x.k);
-  }
+// Örs sonrası şartı eksik bir parça yuvada görünür ama savaşta katkı vermez.
+// Nitelik ve set karşılaştırmaları aynı iki etkin ekipman listesini kullanır.
+function donanimFarklari(p,eq,degisen) {
+  const h=mainId(p), deneme={...p,heroes:{...p.heroes,[h]:{...mainHero(p),eq}}};
+  const once=gearItems(p,h), sonra=gearItems(deneme,h);
+  const a=new Set(once.map(it=>it.id)), b=new Set(sonra.map(it=>it.id));
+  const cikan=once.filter(it=>!b.has(it.id)), gelen=sonra.filter(it=>!a.has(it.id));
   const satirlar=[];
+  for(const it of degisen) {
+    if(a.has(it.id)||b.has(it.id)) continue;
+    satirlar.push('#'+it.id+(Object.values(eq).includes(it.id)?' etkisiz olur.':' zaten etkisiz.'));
+  }
+  for(const it of cikan)
+    if(Object.values(eq).includes(it.id)) satirlar.push('#'+it.id+' etkisiz olur.');
+  for(const it of gelen)
+    if(Object.values(mainHero(p).eq).includes(it.id)) satirlar.push('#'+it.id+' etkinleşir.');
+  return {farklar:satirlar.concat(esyaFarklari(gelen,cikan)),setler:setKarsilastir(once,sonra,degisen)};
+}
+// Kahraman katsayısı ve set bonusu dahil değil.
+function esyaFarklari(gelen,cikan) {
+  function topla(liste) {
+    const degerler={};
+    for(const it of liste)
+      for(const [k,v] of Object.entries(itemStats(it))) degerler[k]=(degerler[k]||0)+v;
+    return degerler;
+  }
+  const yeni=topla(gelen), eski=topla(cikan), satirlar=[];
   for(const k of new Set([...Object.keys(yeni),...Object.keys(eski)])) {
     if(ESYA.isCoef(k)) continue;
     const d=Math.round(((yeni[k]||0)-(eski[k]||0))*10000);
@@ -146,15 +165,17 @@ function esyaFarklari(eklenen,cikan) {
     const deger=fmtStat(k,Math.abs(d)/10000);
     satirlar.push(etiket+'  '+(d>0?'+':'-')+(deger==='%0'?'<%0,1':deger));
   }
-  if(eklenen) for(const x of ESYA.subsOf(eklenen))
-    if(!oncekiYan.has(x.k)) satirlar.push('Yeni yan özellik · '+ESYA.SUBS[x.k].name);
+  const bilinen=new Set();
+  for(const it of cikan) for(const x of ESYA.subsOf(it)) bilinen.add(x.k);
+  for(const it of gelen) for(const x of ESYA.subsOf(it)) {
+    if(!bilinen.has(x.k)) satirlar.push('Yeni yan özellik · '+ESYA.SUBS[x.k].name);
+    bilinen.add(x.k);
+  }
   return satirlar.length?satirlar:['Gösterilen nitelikler aynı.'];
 }
 // Şartları sağlamayan takılı eşyalar sayılmaz. Aynı sınıf ve kademedeki
 // farklı zırh adları için de ortak motorun tek bonus tablosu kullanılır.
-function setKarsilastir(p,eq,degisen) {
-  const h=mainId(p), deneme={...p,heroes:{...p.heroes,[h]:{...mainHero(p),eq}}};
-  const once=gearItems(p,h), sonra=gearItems(deneme,h);
+function setKarsilastir(once,sonra,degisen) {
   const anahtar=s=>s.cls+':'+s.t;
   const say=liste=>new Map(ESYA.setsOf(liste).map(s=>[anahtar(s),s]));
   const a=say(once), b=say(sonra), adlar=new Map(), sonuc=[];
@@ -193,7 +214,7 @@ function donanimPlani(p,id) {
     const kopya={...eq};
     delete kopya[takili.yuva];
     plan.secimler=[{ad:yuvaAdi(takili.yuva),secili:true,once:takili.ad,sonra:'Boş yuva',
-      farklar:esyaFarklari(null,[it]),setler:setKarsilastir(p,kopya,[it]),parcalar:donanimDizisi(p,kopya)}];
+      ...donanimFarklari(p,kopya,[it]),parcalar:donanimDizisi(p,kopya)}];
   } else {
     const sonuc=kusanmaPlani(p,id,true);
     plan.engel=sonuc.engel;
@@ -229,8 +250,8 @@ function kusanmaPlani(p,id,onizle=false) {
       for(const s of cikan) delete kopya[s];
       kopya[slot]=id;
       const cikacak=cikan.filter(s=>eq[s]!=null).map(s=>p.items.find(x=>x.id===eq[s]));
-      return {ad,secili:slot===secili,farklar:esyaFarklari(it,cikacak),
-        setler:setKarsilastir(p,kopya,[it,...cikacak]),once:degisen.join('\n')||'Boş yuva',
+      return {ad,secili:slot===secili,...donanimFarklari(p,kopya,[it,...cikacak]),
+        once:degisen.join('\n')||'Boş yuva',
         sonra:esyaAdi(it.b)+' +'+it.p+' #'+id,parcalar:donanimDizisi(p,kopya)};
     }
     return {ad,secili:slot===secili,bos:degisen.length===0,
@@ -453,7 +474,7 @@ function panel(p,key,now,data) {
         if(p.lvl<UNLOCK.anvil) break;
         data={filtre:'free',sira:'deger',toplu:true};
       }
-      const toplam=key==='anvil'?statTotals(p,mainId(p)):null;
+      const toplam=statTotals(p,mainId(p));
       const gorunum=key==='canta' && data.filtre ? cantaGorunumu(p,equipped,data) : null;
       // Örs tüm örnekleri webdeki değer sırasında açar. Çantanın filtresini taşıma.
       const liste=key==='anvil'?cantaGorunumu(p,equipped,{filtre:'all',sira:'deger'}).liste:
@@ -493,7 +514,7 @@ function panel(p,key,now,data) {
         }
         const derece=gradeOf(it.b,it.g), taban=itemBase(it.b);
         Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:taban.req||0,
-          bagli:!!it.nt,setParcasi:!!zirhSeti(taban),yanAdet:ESYA.subCount(it),
+          etkisiz:!!slot && !meetsRq(it,toplam),bagli:!!it.nt,setParcasi:!!zirhSeti(taban),yanAdet:ESYA.subCount(it),
           derece,nadirlik:GRADES[derece].name});
       }
       break;
