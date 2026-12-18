@@ -75,9 +75,39 @@ function orsTeklifi(p,it,ad,now) {
 function yuvaAdi(slot) {
   return SLOTS[slot]+(/^(ear|ring)[12]$/.test(slot)?' '+slot.slice(-1):'');
 }
+function donanimDizisi(p,eq) {
+  const sonuc=[];
+  for(const yuva of SLOT_KEYS) {
+    if(eq[yuva]==null) continue;
+    const it=p.items.find(x=>x.id===eq[yuva]);
+    if(!it) throw new Error('Donanım örneği bulunamadı.');
+    sonuc.push({yuva,id:it.id,taban:it.b,arti:it.p,ad:esyaAdi(it.b)+' +'+it.p+' #'+it.id});
+  }
+  return sonuc;
+}
+function donanimPlani(p,id) {
+  if(!Number.isSafeInteger(id) || id<=0) return {};
+  const it=p.items.find(x=>x.id===id);
+  if(!it) return {};
+  const eq=mainHero(p).eq, mevcut=donanimDizisi(p,eq);
+  const takili=mevcut.find(x=>x.id===id);
+  const plan={id,halk:p.faction,sinif:clsOf(p),cins:p.char?.gender,mevcut,
+    ad:esyaAdi(it.b)+' +'+it.p+' #'+id,takili:!!takili};
+  if(takili) {
+    const kopya={...eq};
+    delete kopya[takili.yuva];
+    plan.secimler=[{ad:yuvaAdi(takili.yuva),secili:true,once:takili.ad,sonra:'Boş yuva',
+      parcalar:donanimDizisi(p,kopya)}];
+  } else {
+    const sonuc=kusanmaPlani(p,id,true);
+    plan.engel=sonuc.engel;
+    plan.secimler=sonuc.yuvalar;
+  }
+  return plan;
+}
 // Ekipmanın kendisine dokunmadan seçilen yuvada hangi örneklerin çıkarılacağını göster.
 // Son karar ve bütün yetki kontrolleri game.js item.equip içinde kalır.
-function kusanmaPlani(p,id) {
+function kusanmaPlani(p,id,onizle=false) {
   const it=p.items.find(x=>x.id===id);
   if(!it || !Number.isSafeInteger(id) || id<=0) return {};
   const eq=mainHero(p).eq;
@@ -97,7 +127,15 @@ function kusanmaPlani(p,id) {
       const eski=p.items.find(x=>x.id===eq[s]);
       return yuvaAdi(s)+' · '+esyaAdi(eski.b)+' +'+eski.p+' #'+eski.id;
     });
-    return {ad:cift?'Çift el':yuvaAdi(slot),secili:slot===secili,bos:degisen.length===0,
+    const ad=cift?'Çift el':yuvaAdi(slot);
+    if(onizle) {
+      const kopya={...eq};
+      for(const s of cikan) delete kopya[s];
+      kopya[slot]=id;
+      return {ad,secili:slot===secili,once:degisen.join('\n')||'Boş yuva',
+        sonra:esyaAdi(it.b)+' +'+it.p+' #'+id,parcalar:donanimDizisi(p,kopya)};
+    }
+    return {ad,secili:slot===secili,bos:degisen.length===0,
       ozet:degisen.length?'Çantaya dönecek\n'+degisen.join('\n'):'Boş yuva',
       komut:JSON.stringify({type:'item.equip',id,slot})};
   });
@@ -152,6 +190,7 @@ function panel(p,key,now,data) {
   }
   if(key==='otagTeklif') return JSON.stringify(otagTeklifi(p,now,data));
   if(key==='pazarTeklif') return JSON.stringify(pazarTeklif(p,now,data));
+  if(key==='donanim') return JSON.stringify(donanimPlani(p,data.id));
   if(key==='kusanma') return JSON.stringify(kusanmaPlani(p,data.id));
   if(key==='esyaAyrinti') return JSON.stringify(esyaAyrinti(p,data.id));
   if(key==='donemOdulu') {

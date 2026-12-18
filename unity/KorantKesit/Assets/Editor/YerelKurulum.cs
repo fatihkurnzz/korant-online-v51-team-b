@@ -110,6 +110,25 @@ namespace Korant.SahneEditor
                 throw new IOException("Yerel savaş kaydedilemedi.");
         }
 
+        static int OnizlemeKatmani()
+        {
+            int katman=LayerMask.NameToLayer("Preview");
+            if(katman>=0) return katman;
+            var ayarlar=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+            var liste=ayarlar.FindProperty("layers");
+            for(int i=8;i<liste.arraySize;i++)
+            {
+                var yer=liste.GetArrayElementAtIndex(i);
+                if(!string.IsNullOrEmpty(yer.stringValue)) continue;
+                yer.stringValue="Preview";
+                ayarlar.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.SaveAssets();
+                return i;
+            }
+            Debug.LogWarning("Preview katmanı için boş yer yok. Çanta sabit portre kullanacak.");
+            return -1;
+        }
+
         public static void Kur()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -142,6 +161,10 @@ namespace Korant.SahneEditor
             kamera.gameObject.AddComponent<AudioListener>();
             kamera.gameObject.AddComponent<SesCikisi>();
             var giris = new GameObject("Korant").AddComponent<YerelGiris>();
+            int katman=OnizlemeKatmani();
+            if(katman>=0) kamera.cullingMask&=~(1<<katman);
+            Korant.Savas.Araclar.SavasVarlikUretici.Uret(false,out _,out var harita);
+            giris.savasGorselleri=harita;
             giris.koru = Cift("koru");
             giris.sehir = Cift("sehir");
             giris.diyarSimgeleri=Resim("diyar_simgeleri");

@@ -42,7 +42,7 @@ static class CantaTest
                 "Güvenli alan ve geri "+en);
             float gridW=w*Canta.AlanEn, gridH=h*Canta.AlanBoy;
             Kontrol(Math.Min(gridW*Canta.YuvaEn,gridH*Canta.YuvaBoy)>=44 &&
-                gridH*Canta.IslemBoy>=44 && gridW*.125f>=44,"Yuva ve işlem boyutu "+en);
+                gridH*Canta.IslemBoy>=44 && gridW*.123f>=44,"Yuva ve işlem boyutu "+en);
         }
         Console.WriteLine("T34 · 7 güvenli alanda çanta ve örs içi dokunma boyutu hesabı GEÇTİ");
         var motor=DunyaMotoru.Olustur(mod);
@@ -69,6 +69,21 @@ static class CantaTest
                 ilkSatirlar.Select(x=>(int)x["esyaId"]).Distinct().Count()==ilkSatirlar.Count &&
                 ilkSatirlar.All(x=>(bool)x["takili"] && x["sat"]==null && x["parcala"]==null),
                 "Başlangıç çantası "+sinif);
+            string sabit=motor.DepoJson();
+            if(ilkSatirlar.Count==0)
+                Kontrol(motor.Menu(gir.DurumJson,"donanim",ortam.Simdi,"{\"id\":1}")=="{}","Boş çanta");
+            foreach(var s in ilkSatirlar)
+            {
+                int id=(int)s["esyaId"];
+                var plan=JsonNode.Parse(motor.Menu(gir.DurumJson,"donanim",ortam.Simdi,
+                    JsonSerializer.Serialize(new {id})));
+                var kalan=plan["secimler"][0]["parcalar"].AsArray();
+                Kontrol((int)plan["id"]==id && (string)plan["cins"]==cins && (string)plan["sinif"]==sinif &&
+                    (string)plan["halk"]==halk && (bool)plan["takili"] &&
+                    plan["mevcut"].AsArray().Count==beklenen.Length && kalan.Count==beklenen.Length-1 &&
+                    kalan.All(x=>(int)x["id"]!=id),"Başlangıç denemesi "+sinif);
+            }
+            Kontrol(sabit==motor.DepoJson(),"Deneme başlangıç kaydını değiştirdi");
         }
         Console.WriteLine("T19 · İki halk, dört sınıf, iki cinsiyet ve başlangıç çantası GEÇTİ");
         motor.DepoYukle(bos);

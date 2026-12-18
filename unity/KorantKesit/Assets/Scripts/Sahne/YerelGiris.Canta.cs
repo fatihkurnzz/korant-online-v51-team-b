@@ -9,7 +9,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         const int YuvaSayisi=Canta.Kapasite;
-        GameObject cantaAlan, esyaIslem, satTus, parcalaTus, orsTus;
+        GameObject cantaAlan, esyaIslem, satTus, parcalaTus, orsTus, deneTus;
         Text esyaAd, esyaBilgi;
         RawImage cantaKahraman;
         int seciliEsya, seciliYuva;
@@ -37,8 +37,9 @@ namespace Korant.Sahne
             cantaKahraman.transform.SetParent(portre,false);
             esyaAd=Yazi(kok,"",.245f,.75f,.20f,.25f,26,true);
             esyaBilgi=Yazi(kok,"",.245f,.56f,.20f,.19f,24);
-            ayrintiTus=Tus(kok,"Ayrıntı",.01f,.29f,.22f,Canta.IslemBoy,()=>Calistir(AyrintiAc));
-            orsTus=Tus(kok,"Örs",.245f,.29f,.19f,Canta.IslemBoy,()=>Calistir(async ()=>{
+            ayrintiTus=Tus(kok,"Ayrıntı",.003f,.29f,.162f,Canta.IslemBoy,()=>Calistir(AyrintiAc));
+            deneTus=Tus(kok,"Dene",.173f,.29f,.135f,Canta.IslemBoy,()=>Calistir(DonanimAc));
+            orsTus=Tus(kok,"Örs",.316f,.29f,.123f,Canta.IslemBoy,()=>Calistir(async ()=>{
                 DonusuSakla();
                 if(!await Getir("anvil",true,sayfa)) gecmis.Pop();
             }));
@@ -250,6 +251,8 @@ namespace Korant.Sahne
             bool parcala=bolum=="canta" && !string.IsNullOrEmpty(s?.parcala);
             ayrintiTus.SetActive(s!=null);
             ayrintiTus.GetComponentInChildren<Text>(true).text=bolum=="anvil"?"Önizle":"Ayrıntı";
+            deneTus.SetActive(bolum=="canta" && s!=null);
+            ((RectTransform)ayrintiTus.transform).anchorMax=new Vector2(bolum=="canta" ? .165f:.435f,.29f+Canta.IslemBoy);
             orsTus.SetActive(bolum=="canta" && s!=null);
             satTus.SetActive(sat);
             parcalaTus.SetActive(parcala);

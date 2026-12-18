@@ -163,7 +163,7 @@ namespace Korant.Sahne
                 // Açık onaya, yazı taslağına veya ayrıntıya dokunma. Listeye dönünce yeniden ölçülür.
                 if(defter && defter.activeSelf && icerik!=null && (bolum=="diyarHarita" || listeAdedi!=DefterDuzeni.Adet(guvenli.height)) &&
                     !bekleyen.Bekliyor && !onay.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
-                    atis==null && ayrinti==null && !cantaAlan.activeSelf && !portreAlani.activeSelf && !vsAlan.activeSelf)
+                    atis==null && donanim==null && ayrinti==null && !cantaAlan.activeSelf && !portreAlani.activeSelf && !vsAlan.activeSelf)
                 {
                     var ileti=bildirim.text;
                     Doldur();

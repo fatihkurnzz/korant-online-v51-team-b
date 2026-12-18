@@ -15,7 +15,42 @@ static class KusanmaTest
 
     public static void Sina(Dictionary<string,string> mod)
     {
+        Kamera();
         foreach(var halk in new[]{"sancak","ocak"}) Oyna(mod,halk);
+    }
+
+    static void Kamera()
+    {
+        var a=new DonanimDonusu();
+        var b=new DonanimDonusu();
+        a.Surukle(30,300,.05f);
+        b.Surukle(60,600,.05f);
+        Bekle(a.Aci==b.Aci && Math.Abs(a.Aci-345.6)<.001,"Fiziksel dönüş");
+        for(int i=0;i<15;i++) a.Ilerle(1f/30,false);
+        for(int i=0;i<60;i++) b.Ilerle(1f/120,false);
+        Bekle(Math.Abs(a.Aci-b.Aci)<.001 && b.Aci<310,"Kare hızından bağımsız yavaşlama");
+        float once=a.Aci;
+        Bekle(!a.Ilerle(.02f,true) && !a.Ilerle(.02f,false) && once==a.Aci,"Hareket azaltma");
+        for(int i=0;i<120;i++) b.Ilerle(1f/60,false);
+        Bekle(!b.Ilerle(.02f,false),"Dönüş durmadı");
+        a.Sifirla();
+        a.Surukle(-900,0,0);
+        Bekle(a.Aci==90 && !a.Ilerle(.1f,false),"DPI yok");
+        a.Sifirla();
+        Bekle(a.Aci==0,"Ön yüz");
+        Bekle(DonanimKamerasi.Boyut(0,500,false)==(0,0) &&
+            DonanimKamerasi.Boyut(320,520,false)==(320,520) &&
+            DonanimKamerasi.Boyut(3000,1500,true)==(512,256),"Kamera boyutu");
+        foreach(int en in new[]{1,317,1024,2560,16384,int.MaxValue})
+        foreach(int boy in new[]{1,480,1024,4096,int.MaxValue})
+        {
+            var n=DonanimKamerasi.Boyut(en,boy,false);
+            var d=DonanimKamerasi.Boyut(en,boy,true);
+            Bekle(n.en<=1024 && n.boy<=1024 && n.en*n.boy*8<=8388608 &&
+                d.en==Math.Max(1,n.en/2) && d.boy==Math.Max(1,n.boy/2) && d.en*d.boy*8<=2097152,
+                "RenderTexture sınırı");
+        }
+        Console.WriteLine("T20 · DPI, 30/120 kare, hareket azaltma ve 30 hedef boyutu GEÇTİ");
     }
 
     static void Oyna(Dictionary<string,string> mod,string halk)
@@ -49,10 +84,32 @@ static class KusanmaTest
             .AsArray().Single(x=>(int)x["esyaId"]==id);
         JsonNode Eq()=>p["heroes"]["h0"]["eq"];
         string Yuva(EkipmanYuvasi y)=>(string)JsonNode.Parse(y.komut)["slot"];
+        DonanimPlani Dene(object id)
+        {
+            string once=m.DepoJson();
+            string veri=m.Menu(p.ToJsonString(),"donanim",env.Simdi,JsonSerializer.Serialize(new {id}));
+            Bekle(!veri.Contains("komut") && m.DepoJson()==once,"Deneme kaydı veya komutu değiştirdi");
+            return JsonSerializer.Deserialize<DonanimPlani>(veri,Alanlar);
+        }
+        void Ayni(DonanimParcasi[] parcalar,int cikar=0)
+        {
+            var eq=Eq().AsObject().Where(x=>(int)x.Value!=cikar).ToArray();
+            Bekle(eq.Length==parcalar.Length && eq.All(x=>parcalar.Any(y=>y.yuva==x.Key &&
+                y.id==(int)x.Value && y.taban==(string)esyalar[y.id-1]["b"] && y.arti==(int)esyalar[y.id-1]["p"] &&
+                y.ad.EndsWith("#"+y.id,StringComparison.Ordinal))),"Görünen örnekler kuşanılanlardan farklı");
+        }
         void Tak(int id,string slot,params int[] cikan)
         {
             var plan=Plan(id);
             Bekle(plan.id==id && plan.Onerilen>=0 && plan.yuvalar.Count(x=>x.secili)==1,"Öneri "+id);
+            var prova=Dene(id);
+            Bekle(prova.id==id && !prova.takili && prova.halk==halk && prova.sinif=="warrior" &&
+                prova.cins=="f" && prova.Onerilen==plan.Onerilen && prova.secimler.Length==plan.yuvalar.Length,
+                "Seçili deneme "+id);
+            Ayni(prova.mevcut);
+            var tercih=prova.secimler[Array.FindIndex(plan.yuvalar,x=>Yuva(x)==slot)];
+            Bekle(cikan.All(i=>tercih.once.Split('\n').Any(x=>x.EndsWith("#"+i,StringComparison.Ordinal))) &&
+                tercih.sonra==prova.ad,"Önce ve sonra");
             var hedef=plan.yuvalar.Single(y=>Yuva(y)==slot);
             Bekle(hedef.bos==(cikan.Length==0) && plan.dogrudan==(plan.yuvalar.Length==1&&hedef.bos),"Boşluk "+slot);
             Bekle(cikan.All(i=>hedef.ozet.Split('\n').Any(x=>x.EndsWith("#"+i,StringComparison.Ordinal))) &&
@@ -76,6 +133,11 @@ static class KusanmaTest
             var r=m.Gonder(1,onay.Al(),env);
             Bekle(r.Tamam && onay.Al()==null,"Tek komut "+r.Kod);
             p=JsonNode.Parse(r.DurumJson);
+            Ayni(tercih.parcalar);
+            var cikar=Dene(id);
+            Bekle(cikar.takili && cikar.Onerilen==0 && cikar.secimler.Length==1,"Çıkarma");
+            Ayni(cikar.mevcut);
+            Ayni(cikar.secimler[0].parcalar,id);
             var takili=Eq().AsObject().Select(x=>(int)x.Value).ToArray();
             Bekle((int)Eq()[slot]==id && eski.Except(takili).OrderBy(i=>i).SequenceEqual(cikan.OrderBy(i=>i)),
                 "Değişen yuva "+slot);
@@ -85,6 +147,8 @@ static class KusanmaTest
         }
         Bekle(Plan(999).Onerilen<0 && Plan(uyumsuz).engel.Contains("Sınıf") &&
             Plan(guc).engel.Contains("nitelik"),"Eksik eşya, sınıf ve nitelik");
+        Bekle(Dene(999).id==0 && Dene("1").id==0 && Dene(uyumsuz).engel.Contains("Sınıf") &&
+            Dene(guc).engel.Contains("nitelik") && Dene(guc).Onerilen<0,"Hatalı deneme");
         Tak(sol,"wl");
         Tak(sag,"wr");
         Tak(cift,"wr",sag,sol);
@@ -123,6 +187,7 @@ static class KusanmaTest
             Bekle((int)detay["id"]==id && (string)detay["ad"]==(string)x["etiket"],"Ayrıntı "+id);
         }
         Bekle(tekrar.DepoJson()==sabit && kartlar.Select(x=>(int)x["esyaId"]).Distinct().Count()==13,"Salt okunur ekipman");
+        Console.WriteLine($"T20 · {halk} · 21 kuşanma ve çıkarma önizlemesi, örnekler ve kayıt bütünlüğü GEÇTİ");
         Console.WriteLine($"T21 · {halk} 13 ekipman yuvası, iki sayfa, örnek ayrımı ve ayrıntı GEÇTİ");
         Console.WriteLine($"T19/T52 · {halk} · 13 yuva, 21 kuşanma, çift el, kalkan, yüzük, küpe, vazgeçme ve tekrar yükleme GEÇTİ");
     }

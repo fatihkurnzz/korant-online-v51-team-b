@@ -95,6 +95,16 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 - [ ] Ortak iskelet, tutuş noktaları, ölçek, malzeme, hareket klipleri, animasyon olayları, mobil detay seviyeleri ve döndürülebilir ekipman önizlemesini doğrula. İlk uyum testinden sonra aynı yapıyı yaygınlaştır.
 - [ ] Eksik veya kusurlu parçaları tek Gemini talebinde birleştir. Her satırda kimlik, referans, kullanım, boyut, şeffaflık, görünüş ve kabul koşulu olsun. 2B konsept, iskeletli 3B model ve hareket dosyası ayrı çıktılardır. Üretim ve kullanım haklarını kontrol et.
 
+#### Çanta üzerinden ekipman denemesi
+
+Çantada bir eşya seçip **Dene** ile takılı hâli ve deneme sonucunu karşılaştır. İki uygun yuva varsa ikisini de seçebilirsin. Takılı bir eşyada çıkarma denemesi sunulur. Bu ekranda komut gönderilmez. Gerçek değişiklik için çantaya geri dönüp kuşanma veya çıkarma işlemini kullan.
+
+`MotorTest --canta` iki halkta 13 yuvayı, aynı tabanın farklı örneklerini, iki el ve kalkan değişimini gerçek kuşanma sonucuyla karşılaştırır. Ayrıca DPI, yavaşlama, hareket azaltma ve hedef boyutu hesabını sınar. 1024² ve düşük kademede 512² sınırları, renk ve derinlik için piksel başına sekiz bayt varsayımıyla 8 ve 2 MiB eder. Gerçek sürücü ve URP bellek kullanımı cihazda ölçülecek.
+
+Yerel sahne kurulurken boş katmana `Preview` adı verilir. Savaş görsel haritasındaki karakter prefabının köküne `DonanimTakimi` ekle. Halk, sınıf, cinsiyet ve silahlar dahil sabit yerel kadrajı tanımla. Her yuva ve tabanı iskelet üzerindeki parçaya bağla. Görünmeyen takıları açıkça işaretle. Tüm seçenekler eşleşene kadar portre sabit kalır ve değişen eşyalar listelenir. Geçici Xbot kullanılmaz.
+
+Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç uyumunu, yönü, iki kez dokunmayı, kutu dışını, saydam kenarları ve aynı çanta sayfasına dönüşü doğrula. Frame Debugger ile sabit kameranın yeniden çizmediğini, Profiler ile kalite ve yön değişiminde eski hedefin ve kapatınca tüm önizleme kaynaklarının bırakıldığını kontrol et.
+
 ### 6. Ses ve geri bildirim
 - [ ] Ön sayımdaki 42 dosya ve 84 klibi dinleyip olaylara eşleştir. Açılış, halklar, şehir, savaş, silah, büyü, yaratık, menü, ekipman ve ödülü kapsa.
 - [ ] Ses grupları, mesafe, sahne geçişi, eşzamanlı ses sınırı, kesinti ve isteğe bağlı titreşim. Sessiz ayar yeniden açılışta korunsun.

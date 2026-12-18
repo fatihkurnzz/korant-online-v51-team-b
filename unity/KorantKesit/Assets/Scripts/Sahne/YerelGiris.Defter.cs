@@ -129,6 +129,7 @@ namespace Korant.Sahne
             PortreKur(p);
             CantaKur(p);
             AyrintiKur(p);
+            DonanimKur(p);
             KarsilasmaKur(p);
             DestanKur(p);
             ArmaKur(p);
@@ -159,6 +160,7 @@ namespace Korant.Sahne
         void KapatDefter()
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
+            DonanimKapat();
             klanArama.Kapat();
             pazarArama.Kapat();
             otagVerisi=null;
@@ -189,7 +191,7 @@ namespace Korant.Sahne
         void DefterGeri()
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
-            if(ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
+            if(donanim!=null || ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
             if(bolum=="ilan" && pazarArama.AltSayfa) { Calistir(()=>PazarSuz("pazar:liste")); return; }
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
@@ -305,7 +307,7 @@ namespace Korant.Sahne
 
         void DonemSayaci(long an)
         {
-            if(ayrinti!=null || yaz.activeSelf || olta.activeSelf) return;
+            if(donanim!=null || ayrinti!=null || yaz.activeSelf || olta.activeSelf) return;
             long bitis=IlanSonu;
             long sn=DonemSaati.Saniye(bitis>0?bitis:icerik.yenile,an);
             if(sn==gosterilenSaniye) return;
@@ -360,6 +362,7 @@ namespace Korant.Sahne
             zemin.gameObject.SetActive(true);
             armaAlan.SetActive(false);
             if(bolum!="k_arma") arma=null;
+            DonanimKapat();
             AyrintiKapat();
             KarsilasmaKapat(icerik.avci?.izler?.Length==6);
             PortreBosalt();
