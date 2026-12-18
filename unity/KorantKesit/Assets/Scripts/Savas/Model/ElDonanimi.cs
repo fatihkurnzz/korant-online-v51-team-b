@@ -59,6 +59,18 @@ namespace Korant.Savas
             el.Boya(new Color32(197,143,77,255),.53f,.48f);
             el.Boya(new Color32(85,44,29,255),.05f,.27f);
             bool metre=Adres(plan,"modeller/Xbot.glb")==Elentha;
+            if(metre)
+            {
+                el.birim=kok.GetComponentInParent<BirimGorunumu>(true);
+                el.bel=Bul("Spine");
+                el.kol=Bul("RightArm");
+                var klip=kok.GetComponentInChildren<Animation>(true);
+                if(klip)
+                {
+                    el.ilk=klip["Korant_Saldiri1"];
+                    el.ikinci=klip["Korant_Saldiri2"];
+                }
+            }
             el.Sag=el.Bagla(sag,1,metre);
             el.Sol=el.Bagla(sol,-1,metre);
             var takim=kok.gameObject.AddComponent<DonanimTakimi>();
@@ -113,6 +125,49 @@ namespace Korant.Savas
                 if(e.yuva=="wl"){SolKimlik=e.id;SolArti=e.arti;}
             }
         }
+        // Ayakları ve kayıt zamanını değiştirmeden kısa hedefe doğru eğil.
+        // Yalnız sağ eldeki tek elli silahın yerel yakın dövüş klipleri.
+        BirimGorunumu birim;
+        Transform bel,kol;
+        AnimationState ilk,ikinci;
+        Quaternion belPozu,kolPozu;
+        bool duzeltildi;
+
+        void Update()
+        {
+            if(!duzeltildi)return;
+            if(bel)bel.localRotation=belPozu;
+            if(kol)kol.localRotation=kolPozu;
+            duzeltildi=false;
+        }
+        void OnDisable()=>Update();
+
+        void LateUpdate()
+        {
+            if(!birim || !bel || !kol || SagKimlik==0 || !birim.YakinHedef)return;
+            var ad=birim.SimdikiAnimasyon;
+            var s=ad==AnimasyonAdi.Saldiri1?ilk:ad==AnimasyonAdi.Saldiri2?ikinci:null;
+            if(!s || !s.enabled || s.weight<=0)return;
+            var hedef=birim.YakinHedef;
+            Vector3 yon=hedef.transform.position-birim.transform.position;
+            yon.y=0;
+            if(yon.sqrMagnitude<.01f)return;
+            float an=birim.Zaman(ad).VurusAni;
+            float t=s.normalizedTime;
+            float agirlik=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an-.32f,an-.04f,t))*
+                Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an+.24f,an+.02f,t))*s.weight;
+            if(agirlik<=0)return;
+            float alcak=Mathf.InverseLerp(.94f,.40f,hedef.Boy/Mathf.Max(.1f,birim.Boy));
+            float egim=alcak*agirlik*(ad==AnimasyonAdi.Saldiri1?28f:12f);
+            float donus=Mathf.Clamp(Vector3.SignedAngle(birim.transform.forward,yon,Vector3.up),-32f,32f);
+            belPozu=bel.localRotation;
+            kolPozu=kol.localRotation;
+            duzeltildi=true;
+            Vector3 sag=Vector3.Cross(Vector3.up,yon.normalized);
+            bel.rotation=Quaternion.AngleAxis(egim*.62f,sag)*Quaternion.AngleAxis(donus*agirlik,Vector3.up)*bel.rotation;
+            kol.rotation=Quaternion.AngleAxis(egim*.38f,sag)*kol.rotation;
+        }
+
         void OnDestroy()
         {
             if(bicim)Destroy(bicim);

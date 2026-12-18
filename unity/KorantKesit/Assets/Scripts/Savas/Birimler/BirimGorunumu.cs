@@ -73,6 +73,7 @@ namespace Korant.Savas
 
         /// <summary>Ölçekli boy (m).</summary>
         public float Boy => _boy;
+        internal BirimGorunumu YakinHedef { get; private set; }
 
         // Dört ayaklı modelin standart temas alanını aşan kısmı. Oyun menzilini etkilemez.
         internal float OneTasma { get; set; }
@@ -146,6 +147,7 @@ namespace Korant.Savas
         {
             _hareket = false;
             _animKalan = 0f;
+            YakinHedef = null;
             _anim = AnimasyonAdi.Bekleme;
             _yerTutucu?.Aninda(AnimasyonAdi.Bekleme);
             _surucu?.Aninda(AnimasyonAdi.Bekleme);
@@ -170,14 +172,16 @@ namespace Korant.Savas
         public void Isinla(Vector3 konum)
         {
             _hareket = false;
+            YakinHedef = null;
             transform.SetPositionAndRotation(konum, _yuvaYonu);
         }
 
         public void YuvayaIsinla() => Isinla(_yuva);
 
         /// <summary>1x saniyede hedefe yumuşak yürür (oynatma hızıyla ölçeklenir).</summary>
-        public void Git(Vector3 hedef, float sure)
+        public void Git(Vector3 hedef, float sure, BirimGorunumu yakinHedef = null)
         {
+            YakinHedef = yakinHedef;
             _hBas = transform.position;
             _hHedef = hedef;
             _ht = 0f;
@@ -222,6 +226,7 @@ namespace Korant.Savas
         /// <summary>Atlama: geçişsiz son poz (ölümde devrik, değilse bekleme), yuvada.</summary>
         public void Aninda(AnimasyonAdi ad)
         {
+            YakinHedef = null;
             _anim = AnimasyonAdlari.SondaKalir(ad) ? ad : AnimasyonAdi.Bekleme;
             _animKalan = 0f;
             _hareket = false;

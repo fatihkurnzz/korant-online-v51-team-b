@@ -59,7 +59,10 @@ namespace Korant.Savas
                 durum.speed = hiz * _klipHizi[(int)ad];
                 if (!AnimasyonAdlari.Dongulu(ad)) durum.time = 0f;
             }
-            _animasyon.CrossFade(klip, _gecis);
+            // Legacy geçişi gerçek saniye kullanır. Hızlandırılmış vuruşta
+            // koşu pozunun kılıcı yukarıda tutmaması için süreyi de ölçekle.
+            bool darbe = ad == AnimasyonAdi.Saldiri1 || ad == AnimasyonAdi.Saldiri2;
+            _animasyon.CrossFade(klip, darbe ? _gecis / Mathf.Max(1f, hiz) : _gecis);
         }
 
         public void HizAyarla(float hiz)

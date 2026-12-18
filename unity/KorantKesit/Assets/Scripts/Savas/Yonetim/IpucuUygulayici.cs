@@ -131,7 +131,7 @@ namespace Korant.Savas
                 {
                     var k = G(ip.Kaynak);
                     var h = G(ip.Hedef);
-                    if (k != null && h != null) k.Git(k.Onune(h, _dizilim.Ayarlar.YaklasmaPayi * Mathf.Max(1f, h.Boy / 1.8f)), ip.Sure);
+                    if (k != null && h != null) k.Git(k.Onune(h, _dizilim.Ayarlar.YaklasmaPayi * Mathf.Max(1f, h.Boy / 1.8f)), ip.Sure, h);
                     break;
                 }
                 case IpucuTuru.AnimasyonBasladi:
