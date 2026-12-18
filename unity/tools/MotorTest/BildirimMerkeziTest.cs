@@ -126,7 +126,7 @@ static class BildirimMerkeziTest
             ("friend","friends","arkadas"),("card","paycard","yakutKarti"),("ruler","otag","otag"),
             ("ferman","irk","sohbet:f"),("grant","mail","posta"),("terr","map","diyarHarita"),
             ("upkeep","bakim","bakim"),("kesif","kesif","kesif"),("season","arena","arena"),
-            ("rift","rift","zindan"),("path","yol","uzman")
+            ("rift","rift","rift"),("path","yol","uzman")
         };
         var listeVerisi=JsonSerializer.Serialize(new{list=yollar.Select(x=>new{k=x.Item1,go=x.Item2,at=an.Simdi,text="Örnek"}),unread=0});
         var satirlar=JsonNode.Parse(m.Menu(m.OyuncuJson(1),"bildirimler",an.Simdi,listeVerisi))["rows"].AsArray();

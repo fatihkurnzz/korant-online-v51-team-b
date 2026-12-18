@@ -291,7 +291,6 @@ function avSirasi(data,row,link,onceki) {
 }
 
 import { NOTIF_CATS,NOTIF_KIND,notifCatOn,notifQuietOn,shapeDevicePlan,hypeLine,energyFullAt,mineFullAt } from './meta.js';
-import { weekDay as cihazGunu } from './content.js';
 import { upkeepOf } from './sinks.js';
 
 // Cihaza yalnız sabit kimlik, zaman ve ortak içerikten gelen Türkçe metinler çıkar.
@@ -311,10 +310,7 @@ function cihazPlani(p,now,tzMin) {
   ekle('week',7105,hafta+60000);
   ekle('kesif',7108,p.kesif?.end);
   if(p.lvl>=UNLOCK.arena) ekle('season',7109,seasonEndAt(now)-86400000);
-  if(p.lvl>=UNLOCK.rift) {
-    const n=cihazGunu(now);
-    ekle('rift',7110,n>=5?hafta+5*86400000:gun+(4-n)*86400000);
-  }
+  if(p.lvl>=UNLOCK.rift) ekle('rift',7110,yarikAcilisi(now));
   return JSON.stringify({sessiz,liste:shapeDevicePlan(liste,{quiet:sessiz,tzMin})});
 }
 
@@ -322,7 +318,7 @@ function cihazPlani(p,now,tzMin) {
 const bildirimYollari={
   gate:'sefer',mine:'mine',mail:'posta',deflog:'savunmalar',clan:'klan',weekly:'weekly',
   calendar:'takvim',quests:'quests',ach:'unvan',friends:'arkadas',otag:'otag',irk:'sohbet:f',
-  map:'diyarHarita',paycard:'yakutKarti',bakim:'bakim',kesif:'kesif',yol:'uzman',arena:'arena',rift:'zindan'
+  map:'diyarHarita',paycard:'yakutKarti',bakim:'bakim',kesif:'kesif',yol:'uzman',arena:'arena',rift:'rift'
 };
 function bildirimListesi(data,now,row,link) {
   link('Bildirim türlerini yönet','bildirimTurleri');

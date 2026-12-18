@@ -365,6 +365,8 @@ namespace Korant.Sahne
                     "hava" or "havaTakvim"=>"Yeni hava dilimi başladı.",
                     "halkYarisi"=>"Büyük Sefer durumu güncellendi.",
                     "zaferAniti"=>"Zafer Anıtı güncellendi.",
+                    "rift" or "riftKurallar"=>"Gök Yarığı güncellendi.",
+                    "kule"=>"Kül Kulesi güncellendi.",
                     "yerAlti" or "ocakDuzen" or "ocakKatlar"=>"Yeraltı Ocağı güncellendi.",
                     "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi"=>"Taş Yemini güncellendi.",
                     string yol when ToplulukSorgusu.Siralama(yol)=>"Yeni sıralama dönemi başladı.",
@@ -519,7 +521,7 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
-            if((bolum is "yerAlti" or "ocakDuzen" or "ocakKatlar" or "zaferAniti" or "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi" or "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
+            if((Sefer.ZindanKarti(bolum) || bolum is "riftKurallar" or "yerAlti" or "ocakDuzen" or "ocakKatlar" or "zaferAniti" or "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi" or "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
                 bolum.StartsWith("ocakDizi:",StringComparison.Ordinal) || bolum.StartsWith("ocakKat:",StringComparison.Ordinal) ||
                 bolum.StartsWith("ahir:",StringComparison.Ordinal) || bolum.StartsWith("tezgah:",StringComparison.Ordinal)) &&
                 DonemBitti(Simdi)) { await DonemYenile(); return; }
@@ -691,7 +693,7 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
-                if(tur is "boss.exchange" or "collection.claim" or "zafer.claim" or "depth.sweep" || bolum=="yerAlti")
+                if(tur is "boss.exchange" or "collection.claim" or "zafer.claim" or "depth.sweep" || bolum=="yerAlti" || Sefer.ZindanKarti(bolum))
                 {
                     if(await Getir(bolum,false,sayfa)) bildirim.text=r.Mesaj??"İşlem yapılamadı.";
                     return;

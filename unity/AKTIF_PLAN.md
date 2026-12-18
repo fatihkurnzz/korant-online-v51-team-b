@@ -142,6 +142,14 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I25 · Gök Yarığı ve Kül Kulesi
+
+Zindanlar menüsünden karşılaşma kartına girilir. Gök Yarığı bildiriminden de karta gidilebilir. Her iki kartta karakter, kurallar ve giriş onayı bulunur. Rakip simgesi yaratık grubunu temsil eder. Asıl dalgaları savaş başlangıcında ortak motor seçer. Savaş sonuçlandığında güncel karta dönülür. Yeraltı Ocağı da kendi kat listesine döner.
+
+Gök Yarığı cumartesi 00.00 TSİ açılır, pazartesi 00.00 TSİ kapanır. Hafta sonu giriş hakkı, haftalık düzen, parça türleri ve Kader Çarkı bağlantısı ortaktır. Kül Kulesi katları kalıcıdır. Sıradaki Adsız, denetim direnci ve ilk geçiş ödülleri ortak kule modülünden okunur. Taş türü ve adedi kullanılan sürüme bağlıdır.
+
+`--zindan` iki halkta üç gerçek Gök Yarığı girişi, tekrar reddi, kapanma sınırı, kule zaferi ve yenilgisi, yarım savaşın açılması ve sezon sonrasını geçici kayıtlarla sınar. Kule ödülleri 50, 100 ve 130. katlarda geçerli kurala göre karşılaştırılır. Bu katların ödül önizlemesi savaş ve denge kabulü sağlamaz. Android'de kartlar, müzik, arka plana geçiş ve dönüş açık.
+
 ### I25 · Yeraltı Ocağı
 
 Zindanlar içinden sıradaki katı, ödülleri ve haftalık düzeni incele. Katlar onarlı aralıklara ayrılır. Geçilen ve ilerideki katların ödülleri okunabilir. Giriş yalnızca sıradaki kat içindir. Günlük ortak sefer hakkı, enerji, nöbet, keşif, seviye, dolu çanta ve sürmekte olan savaş denetlenir. Sezonun son katından sonra yeni kat sunulmaz.
@@ -408,6 +416,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `reports`, `repOpen`, `repSub`, `repList` | Posta → Savaşlarım veya Savunmalarım, Meydan → Savunmalarım, Kariyer → Zafer | Uzun tur kayıtları, geri dönüş ve saldıranı Kan Davası'nda bulma |
 | `meydan` savunma sekmesi, `arenaEvents` | Meydan → Savunma kahramanın, bugünkü ve dünkü halk puanları → Ödüller | Ekipman değişimi sonrası savunma değerleri ve gece geçişi |
 | `season`, `seasonTitle` | Meydan → Sezon veya Kariyer → Meydan puanı | Haftalık sayaç, kapanış postası, unvan ve önceki sıralama |
+| `mode` ile `rift` ve `kule`, `modInfo` | Zindanlar → Gök Yarığı veya Kül Kulesi. Karşılaşma kartı, kurallar, hak, ödül, onay ve sonuç | Cihazda kart, zaman sınırları, geri dönüş ve müzik |
 | `mode` ile `depth`, `depthFloors`, `depthSweep` | Zindanlar → Yeraltı Ocağı. Katlar, haftalık düzen, tekli savaş ve seri iniş | Cihazda onay iptali, sezon geçişi, rapor ve yeniden açma |
 | `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Seferi | Altı iz düğmesi, ayrıntıdan dönüş ve kısmi sonuç kartı cihazda sınanacak |
 

@@ -5,12 +5,6 @@ namespace Korant.Motor
         const string OcakKaynagi = @"
 import { climbLevel,climbRewards } from './pvp.js';
 
-function ocakOdulu(d) {
-  if(d.t==='gear') return GRADES[d.g].name+' eşya';
-  if(d.t==='shard' && SHARDS[d.k]) return SHARDS[d.k]+' ×'+d.n;
-  return odulSatirlari({loot:[d]})[0];
-}
-
 function ocakPanosu(p,key,now,data,row,link) {
   const son=CLIMB.floors, gelecek=p.depth+1, onceki=p.depthPrev||0;
   const bilgi=f=>f+'. kat · Sv. '+climbLevel(f)+(f%CLIMB.bossEvery===0?' · Boss':'')+(f>CLIMB.deep?' · Kor':'');
@@ -31,7 +25,7 @@ function ocakPanosu(p,key,now,data,row,link) {
     else if(r.bagFull) row('Çantan doldu.');
     else if(r.floor>=onceki) row('Önceki sezonun son katına ulaştın.');
     else if(r.runs<CLIMB.sweepMax) row('Sonraki kat için enerjin yetmedi.');
-    for(const d of r.loot) row(ocakOdulu(d));
+    for(const d of r.loot) row(zindanOdulu(d));
     return pano('Seri iniş · '+r.wins+'/'+r.runs+' zafer',0,'');
   }
   if(key==='ocakDuzen') {
@@ -60,7 +54,7 @@ function ocakPanosu(p,key,now,data,row,link) {
       return pano('Kat seç');
     }
     row(durum(f)+' · '+bilgi(f));
-    for(const d of climbRewards(f)) row(ocakOdulu(d));
+    for(const d of climbRewards(f)) row(zindanOdulu(d));
     return pano('Kat ödülleri');
   }
   const kalan=Math.max(0,ENERGY.dailyBattleCap-farmRuns(p)),m=modNow(now);

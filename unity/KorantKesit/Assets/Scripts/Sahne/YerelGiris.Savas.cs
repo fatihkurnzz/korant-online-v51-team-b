@@ -31,6 +31,7 @@ namespace Korant.Sahne
             bool destanZafer=false;
             bool halkSavasi=kayit.Kip=="anit" || kayit.Kip=="banner";
             bool baskin=kayit.Kip=="baskin";
+            string zindanYolu=Sefer.ZindanDonusu(kayit.Kip);
             string baskinSonucu=null;
             bool ortak=kayit.Oda!=null;
             string hata=null;
@@ -54,7 +55,7 @@ namespace Korant.Sahne
                 SavasSonucu sonuc=null;
                 ses.SavasaGec();
                 ses.Ortam(null);
-                ses.Muzik(kayit.Kip=="destan"?"m13_hikaye_destan":kayit.Kip=="well"?"m06_zindan":kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
+                ses.Muzik(kayit.Kip=="destan"?"m13_hikaye_destan":(kayit.Kip=="well" || zindanYolu!=null)?"m06_zindan":kayit.Kip=="live"?"m09_pvp_arena":baskin?"m08_dunya_baskini":halkSavasi?"m10_sancak_anit":"m05_pve_farm");
                 if(kayit.Kip=="siege" && kayit.Gecmis.Count==0) ses.Oynat("id.siege");
                 yon.Ses=ses.Oynat;
                 yon.SesKes=ses.Kes;
@@ -139,6 +140,12 @@ namespace Korant.Sahne
                     gecmis.Clear();
                     gecmis.Push(("destan",destanBolum-1));
                     await Getir((destanZafer?"destanSon:":"bolum:")+destanBolum,true);
+                }
+                else if(zindanYolu!=null)
+                {
+                    gecmis.Clear();
+                    gecmis.Push(("zindan",0));
+                    if(!await Getir(zindanYolu,true)) gecmis.Clear();
                 }
                 else if(kayit.Kip=="live") await Getir("canli",true);
                 else if(halkSavasi || kayit.Kip=="akin") await Getir(kayit.Kip,true);

@@ -10,6 +10,10 @@ namespace Korant.Motor
         public static string Anahtar(string halk,long olusturma,string ad) =>
             "dd_sefer_kademe_"+halk+"_"+(olusturma>0?olusturma.ToString(CultureInfo.InvariantCulture):ad);
 
+        public static bool ZindanKarti(string yol) => yol is "rift" or "kule";
+        public static string ZindanDonusu(string kip) =>
+            ZindanKarti(kip)?kip:kip=="depth"?"yerAlti":null;
+
         public static string Sorgu(string yol)
         {
             if(yol=="hizliAv") return "{\"type\":\"quick.info\"}";

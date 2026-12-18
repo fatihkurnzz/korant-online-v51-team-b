@@ -268,8 +268,8 @@ function diyar(p,key,now,row,link,data) {
       if(p.lvl<UNLOCK.well) row('Avcı Seferi','Sv. '+UNLOCK.well);
       else link('Avcı Seferi · Rota seç','avci:000');
       link('Yeraltı Ocağı · '+CLIMB.floors+' kat · Kat başına '+CLIMB.energy+' enerji','yerAlti');
-      savas('Gök Yarığı · Hafta sonu','rift',UNLOCK.rift);
-      savas('Kül Kulesi · Kat '+((p.kule||0)+1)+' · '+KULE.energy+' enerji','kule',KULE.unlock);
+      link('Gök Yarığı · Cumartesi ve pazar','rift');
+      link('Kül Kulesi · Kat '+((p.kule||0)+1)+' · '+KULE.energy+' enerji','kule');
       link('Şaman Yashka · Kristal Nöbeti','nobet');
       link('Şaman Yashka · '+ANIT.name,'anit');
       link('Akın · Dalga yarışı','akin');

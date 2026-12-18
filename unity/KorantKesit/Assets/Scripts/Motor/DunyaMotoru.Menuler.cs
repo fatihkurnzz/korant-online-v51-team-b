@@ -240,6 +240,7 @@ function panel(p,key,now,data) {
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
     if(data.mode==='live') puan='Canlı · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+(p.arena.live??1000);
     if(data.mode==='nobet' && data.nobet) puan='Nöbet · '+data.nobet.w+' dalga · '+data.nobet.d+' hasar';
+    if(data.mode==='rift'||data.mode==='kule') return JSON.stringify(zindanSonucu(p,data));
     if(data.mode==='depth') {
       return JSON.stringify({satirlar:odulSatirlari(data),puan:'Yeraltı Ocağı · '+data.floor+'. kat',
         ayrinti:!data.win?'Bu katı tekrar deneyebilirsin.':p.depth>=CLIMB.floors?'Tüm katları geçtin.':'Sıradaki kat · '+(p.depth+1)});
@@ -490,7 +491,11 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key==='yerAlti'||key==='ocakKatlar'||key==='ocakDuzen'||key==='inisSonucu'||key.startsWith('ocakKat:')||key.startsWith('ocakDizi:')) {
+      if(key==='rift'||key==='kule'||key==='riftKurallar'||key==='kuleKurallar'||key==='kuleOdul') {
+        etkinlik=zindanPanosu(p,key,now,row,link);
+        baslik=etkinlik.baslik;
+        vs=etkinlik.vs;
+      } else if(key==='yerAlti'||key==='ocakKatlar'||key==='ocakDuzen'||key==='inisSonucu'||key.startsWith('ocakKat:')||key.startsWith('ocakDizi:')) {
         etkinlik=ocakPanosu(p,key,now,data,row,link);baslik=etkinlik.baslik;
       } else if(key==='siralama'||key.startsWith('siralama:')||key.startsWith('siraSec:')||key==='halkYarisi') {
         etkinlik=siraPanosu(key,now,data,rows,row,link);
