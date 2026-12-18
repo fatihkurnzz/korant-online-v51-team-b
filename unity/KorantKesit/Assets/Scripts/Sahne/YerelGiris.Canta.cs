@@ -34,12 +34,18 @@ namespace Korant.Sahne
         {
             var kok=Alan(p,"Donanım",.04f,.22f,Canta.AlanEn,Canta.AlanBoy);
             cantaAlan=kok.gameObject;
+            var tum=kok;
+            kok=Alan(tum,"Tek eşya",0,0,1,1);
+            tekAlan=kok.gameObject;
+            TopluKur(tum);
             // Şerit çantayla birlikte gizlenir. Örste, onayda ve ayrıntıda normal başlık kalır.
             var serit=Alan(kok,"Çanta sırası",.104f,1.034f,.78f,.255f);
             cantaSeridi=serit.gameObject;
-            cantaBaslik=Yazi(serit,"",0,0,.32f,1,28,true);
-            filtreAdi=Tus(serit,"Tür",.33f,0,.32f,1,()=>CantaSirala(true)).GetComponentInChildren<Text>(true);
-            siraAdi=Tus(serit,"Sırala",.66f,0,.34f,1,()=>CantaSirala(false)).GetComponentInChildren<Text>(true);
+            cantaBaslik=Yazi(serit,"",0,0,.19f,1,25,true);
+            filtreAdi=Tus(serit,"Tür",.20f,0,.23f,1,()=>CantaSirala(true)).GetComponentInChildren<Text>(true);
+            siraAdi=Tus(serit,"Sırala",.44f,0,.24f,1,()=>CantaSirala(false)).GetComponentInChildren<Text>(true);
+            Tus(serit,"Toplu",.69f,0,.15f,1,()=>Calistir(TopluAc));
+            ilanTus=Tus(serit,"Pazar",.85f,0,.15f,1,CantadanIlan).GetComponent<Button>();
             cantaKahraman=Alan(kok,"Kahraman",0,.29f,.24f,.71f).gameObject.AddComponent<RawImage>();
             cantaKahraman.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
             var portre=Alan(kok,"Önizleme",0,.56f,.24f,.44f);
@@ -55,6 +61,7 @@ namespace Korant.Sahne
             esyaIslem=Tus(kok,"",.035f,.018f,.37f,Canta.IslemBoy,()=>Calistir(()=>SatirSec(seciliYuva)));
             satTus=Tus(kok,"Sat",.15f,.018f,.125f,Canta.IslemBoy,()=>Kaldir(true));
             parcalaTus=Tus(kok,"Parçala",.28f,.018f,.16f,Canta.IslemBoy,()=>Kaldir(false));
+            kok=tum;
             for(int i=0;i<YuvaSayisi;i++)
             {
                 int n=i;
@@ -67,7 +74,7 @@ namespace Korant.Sahne
                 var fon=alanYuva.gameObject.AddComponent<Image>();
                 yuvaTus[i]=alanYuva.gameObject.AddComponent<Button>();
                 yuvaTus[i].targetGraphic=fon;
-                yuvaTus[i].onClick.AddListener(()=>{ if(!mesgul && !kapandi) EsyaSec(n); });
+                yuvaTus[i].onClick.AddListener(()=>{ if(!mesgul && !kapandi) { if(toplu==null) EsyaSec(n); else TopluIsaretle(n); } });
                 var kenar=Alan(alanYuva,"Çerçeve",0,0,1,1).gameObject.AddComponent<Image>();
                 kenar.type=Image.Type.Sliced;
                 kenar.pixelsPerUnitMultiplier=9;
@@ -217,6 +224,7 @@ namespace Korant.Sahne
         void CantaBosalt()
         {
             cantaAlan.SetActive(false);
+            TopluKapat();
             cantaSirasi.Sifirla();
             foreach(var r in esyaResim) r.texture=null;
             foreach(var d in simgeler.Values) if(d) Resources.UnloadAsset(d);
@@ -226,8 +234,10 @@ namespace Korant.Sahne
         void CantaDoldur()
         {
             cantaAlan.SetActive(true);
-            cantaSeridi.SetActive(bolum=="canta");
-            if(bolum=="canta")
+            tekAlan.SetActive(toplu==null);
+            topluAlan.SetActive(toplu!=null);
+            cantaSeridi.SetActive(bolum=="canta" && toplu==null);
+            if(bolum=="canta" && toplu==null)
             {
                 konu.text="";
                 int son=Canta.SonSayfa(icerik.rows.Length);
@@ -262,6 +272,7 @@ namespace Korant.Sahne
                     if(simgeler[k]) Resources.UnloadAsset(simgeler[k]);
                     simgeler.Remove(k);
                 }
+            if(toplu!=null) { TopluGoster(); return; }
             EsyaSec(Canta.Secim(icerik.rows.Length,sayfa,seciliEsya,i=>icerik.rows[i].esyaId));
         }
 
@@ -271,6 +282,7 @@ namespace Korant.Sahne
             var s=n>=0 && ilk+n<icerik.rows.Length?icerik.rows[ilk+n]:null;
             seciliYuva=n;
             seciliEsya=s?.esyaId??0;
+            ilanTus.interactable=!string.IsNullOrEmpty(s?.ilan) || !string.IsNullOrEmpty(s?.ilanEngeli);
             esyaAd.text=s==null?(bolum=="canta"?"Eşya yok":"Çanta boş"):s.ad+" · #"+s.esyaId;
             esyaBilgi.text=s==null?"":(s.takili?"Kuşanıldı":"Çantada")+
                 (okunurluk.RenkIsaretleri?" · "+s.nadirlik:"")+(s.gerek>0?"\nGerekli Sv. "+s.gerek:"");

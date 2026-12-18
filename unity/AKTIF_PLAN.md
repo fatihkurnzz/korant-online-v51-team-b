@@ -99,6 +99,10 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 Çantanın başlığında Tür düğmesi Hepsi, Silah, Zırh, Takı, Boşta ve Kuşanılı arasında geçer. Silahlar kalkanı da içerir. Sırala düğmesi Değer, Seviye ve Yeni arasında geçer. Sıralamada seçili örneğin sayfası izlenir. Örste farklı türden bir eşya seçilirse dönüşte görünmesi için filtre Hepsi olur. Çanta ve örsten çıkınca ilk ayarlara dönülür.
 
+**Toplu** tüm sayfalardaki boşta eşyaları açar. Standartları seç veya Nadirleri de seç, başlangıç artısında ya da altında olan, su verilmemiş eşyaları seçer. Eşsizler eski kayıtta derece alanı düşük olsa bile elle seçilir. Hızlı seçim önceki işaretlerin yerine geçer. Dokunarak ekleme ve çıkarma mümkündür. Sat veya Parçala onayında adet, varsa işlenmiş veya eşsiz sayısı ve toplam bedel gösterilir. Vazgeçince işaretler korunur. Örs Tozu kullanan kurallarda toz, F01 kurallarında Akçe ve her kademe için olası taş aralığı gösterilir. Kesin sonuç motor yanıtından gelir.
+
+**Pazar** seçilen örneğin ilan fiyatı girişine gider. Kuşanılmış veya bağlı eşyalarda ilan açılamaz. Yaş, seviye, fiyat, günlük hak, yuva, ücret ve vergi için mevcut pazar kontrolleri kullanılır. Gönderimden önce eşya numarası ve net gelir tekrar gösterilir.
+
 Çantada bir eşya seçip **Dene** ile takılı hâli ve deneme sonucunu karşılaştır. İki uygun yuva varsa ikisini de seçebilirsin. Takılı bir eşyada çıkarma denemesi sunulur. Bu ekranda komut gönderilmez. Gerçek değişiklik için çantaya geri dönüp kuşanma veya çıkarma işlemini kullan.
 
 `MotorTest --canta` iki halkta 13 yuvayı, aynı tabanın farklı örneklerini, iki el ve kalkan değişimini gerçek kuşanma sonucuyla karşılaştırır. Ayrıca DPI, yavaşlama, hareket azaltma ve hedef boyutu hesabını sınar. 1024² ve düşük kademede 512² sınırları, renk ve derinlik için piksel başına sekiz bayt varsayımıyla 8 ve 2 MiB eder. Gerçek sürücü ve URP bellek kullanımı cihazda ölçülecek.
@@ -294,7 +298,9 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
-| `bag`, `bagF`, `bagSrt`, `bagPick`, `bagOne` | Çanta başlığında altı tür ve üç sıralama, aynı örneği izleme, tek eşya satma ve parçalama | Dokunma ve boş filtre, toplu işlemler ve doğrudan pazar geçişi ayrı |
+| `bag`, `bagF`, `bagSrt`, `bagPick`, `bagOne` | Çanta başlığında altı tür ve üç sıralama, aynı örneği izleme, tek eşya satma ve parçalama | Dokunma ve boş filtre |
+| `breakWin`, `pick`, `pickGrade`, `sell`, `dismantle` | Çanta → Toplu, tüm sayfalarda seçme, tutar ve tek onay | Cihazda sayfa, vazgeçme ve açılış |
+| `bagGo`, `marketPick` | Çanta → Pazar, seçili örneğin fiyat aralığı ve onaylı ilan. Örs ve kuşanma çantada | Cihazda klavye ve geri dönüş |
 | `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, dört ses ve efekt seçeneği, üç okuma tercihi, ses altyazıları, el yönü ve sohbet şeridi | Diğer seçenekler, odak ve cihaz doğrulaması |
 | `news`, `tab` (feed) | Duyurular, Diyar akışı, Genel ve Halk sabitleri | Cihazda uzun metni kaydırma ve sekmeden geri dönüş |
 | `notifs`, `notifCat`, `notifGo`, `notifQuiet` | Şehir → Bildirimler, türler, okuma, cihaz planı ve sessiz saat | Android izin, arka planda teslim ve sesli uyarı |

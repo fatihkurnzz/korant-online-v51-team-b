@@ -16,7 +16,9 @@ namespace Korant.Sahne
         [Serializable] class BasvuruSonucu { public bool gone; }
         [Serializable] class Secenek
         {
-            public string ikon,sat,parcala,yuz,kenar;
+            public string ikon,sat,parcala,yuz,kenar,ilan,ilanEngeli;
+            public TopluParca coklu;
+            [NonSerialized] public TopluBedel topluBedel;
             public OrsTeklifi ors;
             public Hikaye hikaye;
             public int esyaId,gerek,akce,derece;
@@ -192,6 +194,7 @@ namespace Korant.Sahne
         {
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             if(donanim!=null || ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
+            if(toplu!=null) { TopluKapat(); Doldur(); return; }
             if(bolum=="ilan" && pazarArama.AltSayfa) { Calistir(()=>PazarSuz("pazar:liste")); return; }
             if(gecmis.Count==0) { KapatDefter(); return; }
             Calistir(async ()=>{
@@ -270,6 +273,7 @@ namespace Korant.Sahne
             long istek=ekran;
             var json=await dunya.Menu(istek,kayitDurumu,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
+            TopluKapat();
             icerik=JsonUtility.FromJson<Sayfa>(json);
             otagVerisi=ToplulukSorgusu.OtagSayfasi(k)?ek:null;
             SehirGuncelle(icerik.hud);
@@ -598,7 +602,7 @@ namespace Korant.Sahne
                 OrsSec(false,false);
                 return;
             }
-            if(bolum=="canta") konu.text="Eşya Çantası";
+            if(bolum=="canta") konu.text=s.topluBedel!=null?"Toplu işlem":s.komut?.Contains("market.sell")==true?"Pazar ilanı":"Eşya Çantası";
             bekleyen.Ac(s);
             uyari.text=s.uyari;
         }
@@ -611,6 +615,12 @@ namespace Korant.Sahne
             {
                 if(await Getir(bolum)) bildirim.text=bolum is "ilan" or "benim"?
                     "İlan süresi doldu. Liste yenilendi.":"Raf değişti. Yeni bedeli kontrol et.";
+                return;
+            }
+            if(s.topluBedel!=null && (toplu==null || topluKayit!=kayitDurumu || bolum!="canta"))
+            {
+                TopluKapat();
+                if(await Getir("canta",true,sayfa)) bildirim.text="Çanta değişti. Yeniden seçim yap.";
                 return;
             }
             var r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
@@ -798,6 +808,13 @@ namespace Korant.Sahne
             {
                 if(gecmis.Count>0 && gecmis.Peek().key=="uyeler") gecmis.Pop();
                 if(await Getir("uyeler",true)) bildirim.text=tur=="clan.kick"?"Üye çıkarıldı.":"Reislik devredildi.";
+                return;
+            }
+            if(s.topluBedel!=null)
+            {
+                var odul=JsonUtility.FromJson<EsyaSonucu>(r.SonucJson);
+                TopluKapat();
+                if(await Getir("canta",true,sayfa)) bildirim.text=s.topluBedel.Sonuc(odul.akce,odul.toz,odul.tas);
                 return;
             }
             if((bolum=="klan"||bolum=="sosyal"||bolum.StartsWith("klanKart:",StringComparison.Ordinal)) && !string.IsNullOrEmpty(p.clan))

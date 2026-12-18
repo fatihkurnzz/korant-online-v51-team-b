@@ -196,7 +196,7 @@ namespace Korant.Sahne
                 long istek=ekran;
                 var fiyat=JsonUtility.ToJson(new Ilan{id=int.Parse(alanTuru.Substring(6)),price=n});
                 var teklif=await dunya.Menu(istek,kayitDurumu,"pazarTeklif",Simdi,fiyat);
-                if(kapandi || !dunya.Guncel(istek) || bolum!="sat" || !yaz.activeSelf) return;
+                if(kapandi || !dunya.Guncel(istek) || (bolum!="sat" && bolum!="canta") || !yaz.activeSelf) return;
                 x=JsonUtility.FromJson<Secenek>(teklif);
                 if(string.IsNullOrEmpty(x.komut)) { bildirim.text=x.uyari; return; }
             }

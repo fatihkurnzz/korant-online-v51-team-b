@@ -180,11 +180,17 @@ static class PazarTest
         saat.Simdi=(long)Durum(1)["createdAt"]+3*86400000L-1;
         Bekle(!Yol(Ac(1,"pazar"),"ilan") && Yol(Ac(1,"pazar"),"balik"),"3 gün öncesi iskele");
         Bekle((long)JsonNode.Parse(m.Menu(m.OyuncuJson(1),"pazar",saat.Simdi))["yenile"]==saat.Simdi+1,"Açılış sayacı");
+        Bekle(((string)Ac(1,"canta").Single(x=>(int)x["esyaId"]==1)["ilanEngeli"]).Contains("henüz"),
+            "Çantadan erken pazar");
         Yap(1,ToplulukSorgusu.Oku("ilan"),"too-new");
         saat.Simdi++;
         Yap(1,"{\"type\":\"ping\"}");
         Bekle(Yol(Ac(1,"pazar"),"ilan") && Yol(Ac(1,"benim"),"sat"),"Tam 3 gün");
         var esya=Ac(1,"sat").Single();
+        var canta=Ac(1,"canta");
+        Bekle(canta.Where(x=>x["ilan"]!=null).Select(x=>(int)x["esyaId"]).SequenceEqual(new[]{1}) &&
+            (string)canta[0]["ilan"]==(string)esya["uyari"] && (string)canta[0]["ilanEngeli"]=="",
+            "Çanta → Pazar, aynı tabandan yalnız boşta ve bağlı olmayan örnek");
         Bekle((string)esya["hedef"]=="fiyat:1" && (string)esya["uyari"]=="30–180 Akçe","Fiyat bandı, bağlı ve kuşanılmış");
         Bekle(Komut(Teklif(2,151))==null && Komut(Teklif(3,151))==null,"Geçersiz seçim");
         Bekle(Komut(Teklif(1,29))==null && Komut(Teklif(1,181))==null &&
@@ -196,6 +202,8 @@ static class PazarTest
         });
         var eski=m.DepoJson();
         var bilgi=Ac(1,"sat").Single(x=>(string)x["hedef"]=="oku:");
+        Bekle(((string)Ac(1,"canta").Single(x=>(int)x["esyaId"]==4)["ilanEngeli"]).Contains("korunur"),
+            "Çantada geçersiz eski fiyat bandı");
         Bekle(Ad(bilgi).Contains("+3") && Ad(bilgi).Contains("korunur") && !Ad(bilgi).Contains("Infinity") &&
             Komut(Teklif(4,10000))==null && !Yol(Ac(1,"sat"),"fiyat:4"),"Eski +3 için geçersiz bant");
         Yap(1,"{\"type\":\"market.sell\",\"id\":4,\"price\":10000}","bad-price");

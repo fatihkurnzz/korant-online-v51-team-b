@@ -309,6 +309,10 @@ function panel(p,key,now,data) {
     case 'canta':
     case 'anvil': {
       const equipped=equippedIds(p);
+      if(key==='canta' && data.toplu) {
+        if(p.lvl<UNLOCK.anvil) break;
+        data={filtre:'free',sira:'deger',toplu:true};
+      }
       const gorunum=key==='canta' && data.filtre ? cantaGorunumu(p,equipped,data) : null;
       const liste=gorunum?.liste??[...p.items].sort((a,b)=>Number(b.id===t?.f?.buyId)-Number(a.id===t?.f?.buyId));
       if(gorunum) {
@@ -328,6 +332,15 @@ function panel(p,key,now,data) {
         const secim=rows[rows.length-1];
         if(key==='canta' && !slot) secim.kusan=true;
         if(key==='canta' && !equipped.has(it.id)){
+          if(data.toplu) {
+            const hazir=ESYA.islenmemis(it) && it.g<=1 && gradeOf(it.b,it.g)<2;
+            secim.coklu={id:it.id,sira:p.items.indexOf(it),grup:hazir?it.g+1:0,
+              akce:sellPrice(it),bedel:parcalaTeklifi(it)};
+          } else if(isTradable(it)) {
+            secim.ilan=pazarFiyat(it);
+            secim.ilanEngeli=p.lvl<UNLOCK.market||now<pazarAcilis(p)?'Pazar henüz açılmadı.':
+              secim.ilan?'':pazarFiyatYok(it);
+          }
           secim.sat=JSON.stringify({type:'item.sell',ids:[it.id]});
           secim.parcala=JSON.stringify({type:'item.dismantle',ids:[it.id]});
           secim.akce=sellPrice(it);

@@ -32,6 +32,91 @@ static class CantaTest
         return System.Text.Json.JsonSerializer.Deserialize<Dictionary<string,string>>(veri);
     }
 
+    static void TopluSinamasi(DunyaMotoru motor,JsonNode depo,DunyaOrtami ortam)
+    {
+        var ayar=new JsonSerializerOptions { IncludeFields=true };
+        var p=depo["players"][0]["state"];
+        var items=p["items"].AsArray();
+        items.Clear();
+        // Takılı, başlangıç, basılmış, su verilmiş, nadir, eşsiz ve iki aynı takı.
+        for(int id=1;id<=120;id++)
+        {
+            var x=new JsonObject {["id"]=id,["b"]=id==6?"u:kurtcekici":id==7||id==8?"j:ring:0":"w:sword:0",
+                ["p"]=id==3?9:id==7?0:1,["g"]=id==5||id==119?1:0,["x"]=9600+id};
+            if(id==4) x["r"]=1;
+            items.Add(x);
+        }
+        p["nextItem"]=121;
+        p["heroes"]["h0"]["eq"]=new JsonObject {["wr"]=1};
+        motor.DepoYukle(depo.ToJsonString());
+        string ilk=motor.DepoJson();
+        var satir=JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",ortam.Simdi,"{\"toplu\":true}"))["rows"].AsArray();
+        var parcalar=satir.Select(x=>x["coklu"].Deserialize<TopluParca>(ayar)).ToArray();
+        Kontrol(parcalar.Length==119 && parcalar.All(x=>x.id!=1) &&
+            satir.All(x=>(int)x["esyaId"]==(int)x["coklu"]["id"]),"Takılı eşya veya yanlış örnek");
+        var secim=new TopluSecim(parcalar);
+        secim.Degistir(1);
+        secim.Degistir(121);
+        Kontrol(secim.Teklif(true)==null,"Boş seçim");
+        secim.Grup(1);
+        Kontrol(secim.Adet==113 && secim.Secili(2) && !secim.Secili(3) && !secim.Secili(4) &&
+            !secim.Secili(5) && !secim.Secili(6) && secim.Secili(7) && !secim.Secili(8),"Standart seçim");
+        secim.Grup(2);
+        Kontrol(secim.Adet==115 && secim.Secili(119) && secim.Secili(5),"Nadir seçimi");
+        secim.Degistir(7);
+        secim.Degistir(6);
+        secim.Degistir(3);
+        var ids=Enumerable.Range(2,119).Except(new[]{3,4,6,7,8}).Concat(new[]{6,3}).ToArray();
+        var satis=secim.Teklif(true);
+        var parcala=secim.Teklif(false);
+        secim.Grup(0);
+        Kontrol(secim.Adet==0 && parcala.Ozel==2 && satis.Komut.ids.SequenceEqual(ids) &&
+            parcala.Komut.ids.SequenceEqual(ids) && motor.DepoJson()==ilk,"Seçim sırası, kopya ve önizleme");
+        foreach(var teklif in new[]{satis,parcala})
+        {
+            motor.DepoYukle(ilk);
+            var onay=new TekOnay<TopluBedel>();
+            onay.Ac(teklif);
+            onay.Vazgec();
+            Kontrol(onay.Al()==null && motor.DepoJson()==ilk,"Toplu vazgeçme");
+            onay.Ac(teklif);
+            ortam.Simdi+=5000;
+            var r=motor.Gonder(1,JsonSerializer.Serialize(onay.Al().Komut,ayar),ortam);
+            Kontrol(r.Tamam && onay.Al()==null,"Toplu komut "+r.Kod);
+            var durum=JsonNode.Parse(r.DurumJson);
+            var sonuc=JsonNode.Parse(r.SonucJson);
+            var kalan=durum["items"].AsArray();
+            Kontrol(kalan.Count==4 && kalan.All(x=>JsonNode.DeepEquals(x,items[(int)x["id"]-1])) &&
+                kalan.Select(x=>(int)x["id"]).SequenceEqual(new[]{1,4,7,8}) &&
+                (int)durum["heroes"]["h0"]["eq"]["wr"]==1,"Kalan örnekler değişti");
+            int akce=(int?)sonuc["akce"]??0,toz=(int?)sonuc["toz"]??0;
+            var tas=sonuc["tas"]?.Deserialize<int[]>();
+            string ileti=teklif.Sonuc(akce,toz,tas);
+            Kontrol(akce==teklif.Akce && toz==teklif.Toz && (int)durum["akce"]==(int)p["akce"]+akce &&
+                (int)durum["toz"]==(int)p["toz"]+toz && ileti.StartsWith(ids.Length+" eşya"),"Toplam bedel");
+            if(teklif==parcala && p["f01"]!=null)
+            {
+                for(int k=0;k<3;k++)
+                {
+                    var b=parcalar.Where(x=>ids.Contains(x.id) && x.bedel.kademe==k).Select(x=>x.bedel).ToArray();
+                    Kontrol(b.Length>0 && tas[k]>=b.Sum(x=>x.alt) && tas[k]<=b.Sum(x=>x.ust) &&
+                        (int)durum["stones"][k]==(int)p["stones"][k]+tas[k] &&
+                        teklif.Onizleme().Contains(b[0].tasAdi) && (tas[k]==0 || ileti.Contains("+"+tas[k]+" "+b[0].tasAdi)),
+                        "Taş aralığı ve gerçek adet "+k);
+                }
+            }
+            else Kontrol(tas==null && (teklif==satis?akce>0:toz>0),"Satış veya eski toz kuralı");
+        }
+        foreach(var yanlis in new[]{new[]{2,1},new[]{2,2},new[]{2,121}})
+        {
+            motor.DepoYukle(ilk);
+            ortam.Simdi+=5000;
+            var r=motor.Gonder(1,JsonSerializer.Serialize(new {type="item.sell",ids=yanlis}),ortam);
+            Kontrol(!r.Tamam && ilk==motor.DepoJson(),"Hatalı toplu gönderimde kısmi satış");
+        }
+        Console.WriteLine("T19 · 120 eşya, 116 seçili, hızlı ve elle seçim, tek onay, toplu satış ve parçalama, üç ret GEÇTİ");
+    }
+
     static void SiraSinamasi(DunyaMotoru motor,JsonNode p,long an)
     {
         // Aynı taban ve eşit puanlı örnekler, takılı iki parça, kalkan ve ikinci sayfa.
@@ -182,6 +267,7 @@ static class CantaTest
             Kontrol(!r.Tamam && r.Kod==kod && motor.DepoJson()==once,komut+" "+r.Kod);
         }
         SiraSinamasi(motor,p.DeepClone(),ortam.Simdi);
+        TopluSinamasi(motor,depo.DeepClone(),ortam);
         var katalog=Tabanlar(kok);
         var anahtarlar=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int sayfalar=0;
