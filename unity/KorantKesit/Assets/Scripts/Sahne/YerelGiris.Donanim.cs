@@ -15,7 +15,10 @@ namespace Korant.Sahne
         Text onceEtiket,sonraEtiket,onceEsya,sonraEsya;
         RawImage provaPortre,provaSimge;
         DonanimVitrini vitrin;
-        int denenenYuva;
+        int denenenYuva,farkSayfa;
+        GameObject farkAlan;
+        Text farkTus,farkBaslik;
+        readonly Text[] farkMetin=new Text[DonanimSecimi.Satir];
 
         void DonanimKur(Transform p)
         {
@@ -28,7 +31,11 @@ namespace Korant.Sahne
                 r.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
                 return r;
             }
-            var kart=Alan(kok,"Karakter",0,0,.31f,1);
+            var kart=Alan(kok,"Karakter",0,.285f,.31f,.715f);
+            farkTus=Tus(kok,"Farklar",0,.01f,.31f,.26f,()=>{
+                farkAlan.SetActive(!farkAlan.activeSelf);
+                FarklariGoster(0);
+            }).GetComponentInChildren<Text>(true);
             kart.gameObject.AddComponent<Image>().color=new Color(.04f,.03f,.025f,.7f);
             kart.gameObject.AddComponent<Outline>().effectColor=new Color(.76f,.57f,.29f,.8f);
             provaPortre=Resim(kart);
@@ -40,6 +47,11 @@ namespace Korant.Sahne
             onceEsya=Yazi(kok,"",.33f,.605f,.67f,.245f,22);
             sonraEtiket=Yazi(kok,"",.45f,.465f,.55f,.14f,22,true);
             sonraEsya=Yazi(kok,"",.45f,.295f,.55f,.17f,22);
+            var fark=Alan(kok,"Eşya farkları",.33f,.295f,.67f,.705f);
+            farkAlan=fark.gameObject;
+            farkBaslik=Yazi(fark,"",0,.8f,1,.2f,22,true);
+            for(int i=0;i<farkMetin.Length;i++)
+                farkMetin[i]=Yazi(fark,"",0,.6f-.2f*i,1,.2f,22);
             simdiTus=Tus(kok,"Şimdi",.33f,.01f,.20f,.26f,()=>DonanimGoster(-1));
             for(int i=0;i<2;i++)
             {
@@ -69,6 +81,7 @@ namespace Korant.Sahne
             cantaAlan.SetActive(false);
             donanimAlan.SetActive(true);
             konu.text=plan.ad;
+            farkAlan.SetActive(false);
             DokuAta(provaSimge,esyaResim[seciliYuva].texture as Texture2D);
             vitrin.Ac(savasGorselleri,plan,erisim,PortreyeDon);
             DonanimGoster(plan.Onerilen);
@@ -92,6 +105,7 @@ namespace Korant.Sahne
             sonraEsya.text=y.sonra;
             onceEsya.color=simdi?Altin:Color.white;
             sonraEsya.color=simdi?Color.white:Altin;
+            FarklariGoster(0);
             TercihGoster(simdiTus,"Şimdi",simdi,true);
             for(int i=0;i<2;i++)
             {
@@ -107,6 +121,26 @@ namespace Korant.Sahne
                 dip.text="Döndürmek için sürükle · Öne dönmek için iki kez dokun";
             }
             else PortreyeDon();
+        }
+
+        void FarklariGoster(int no)
+        {
+            var y=donanim.secimler[denenenYuva];
+            bool acik=farkAlan.activeSelf;
+            farkTus.text=acik?"Eşyalar":"Farklar";
+            onceEtiket.enabled=sonraEtiket.enabled=onceEsya.enabled=sonraEsya.enabled=!acik;
+            provaSimge.enabled=!acik && provaSimge.texture!=null;
+            farkSayfa=Mathf.Clamp(no,0,y.SonSayfa);
+            geriTus.SetActive(acik && farkSayfa>0);
+            sonrakiTus.SetActive(acik && farkSayfa<y.SonSayfa);
+            if(!acik) return;
+            farkBaslik.text="Eşya farkı · "+(donanim.takili?"Çıkarırsan":"Kuşanırsan")+" · "+y.ad+
+                (y.SonSayfa>0?"   "+(farkSayfa+1)+"/"+(y.SonSayfa+1):"");
+            for(int i=0;i<farkMetin.Length;i++)
+            {
+                int n=farkSayfa*farkMetin.Length+i;
+                farkMetin[i].text=y.farklar!=null && n<y.farklar.Length?y.farklar[n]:"";
+            }
         }
 
         void DonanimKapat()

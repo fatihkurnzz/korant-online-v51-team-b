@@ -149,14 +149,28 @@ static class KusanmaTest
             Plan(guc).engel.Contains("nitelik"),"Eksik eşya, sınıf ve nitelik");
         Bekle(Dene(999).id==0 && Dene("1").id==0 && Dene(uyumsuz).engel.Contains("Sınıf") &&
             Dene(guc).engel.Contains("nitelik") && Dene(guc).Onerilen<0,"Hatalı deneme");
+        var ilk=Dene(sag).secimler;
+        Bekle(ilk.All(x=>x.farklar.SequenceEqual(new[]{"Saldırı  +7"})),"Boş el farkı");
+        esyalar[sag-1]["g"]=1;
+        var nadir=Dene(sag).secimler[0];
+        Bekle(nadir.farklar.Contains("Saldırı  +10") && nadir.farklar.Count(x=>x.StartsWith("Yeni yan özellik"))==2 &&
+            nadir.farklar.Any(x=>x.Contains("+%")) && nadir.SonSayfa==1,"Yan özellik ve ikinci sayfa");
+        esyalar[sag-1]["g"]=0;
         Tak(sol,"wl");
         Tak(sag,"wr");
+        var ikiEl=Dene(cift).secimler.Single();
+        Bekle(ikiEl.farklar.SequenceEqual(new[]{"Saldırı  -2","Kritik  +%2"}),"İki kılıcı birlikte çıkar");
         Tak(cift,"wr",sag,sol);
+        Bekle(Dene(cift).secimler.Single().farklar.SequenceEqual(new[]{"Saldırı  -12","Kritik  -%2"}),
+            "Çift el çıkarma");
         Tak(sol,"wl",cift);
         Tak(kalkan,"wl",sol);
         Tak(cift,"wr",kalkan);
         Tak(kalkan,"wl",cift);
         Tak(sag,"wr");
+        var kalkanli=Dene(cift).secimler.Single();
+        Bekle(kalkanli.farklar.SequenceEqual(new[]{"Saldırı  +5","Kritik  +%2","Savunma  -6","Can  -32"}) &&
+            kalkanli.SonSayfa==0,"Kalkan ve kılıç birlikte değişir");
         for(int i=0;i<tek.Length;i++) Tak(zirh[i],tek[i]);
         void CiftTak(int[] ids,string kok,string etiket)
         {
@@ -164,6 +178,8 @@ static class KusanmaTest
             Tak(ids[1],kok+"2");
             var plan=Plan(ids[2]);
             Bekle(plan.yuvalar.Select(y=>y.ad).SequenceEqual(new[]{etiket+" 1",etiket+" 2"}),"Yuva adları");
+            Bekle(Dene(ids[2]).secimler.All(x=>x.farklar.SequenceEqual(new[]{"Gösterilen nitelikler aynı."})),
+                "Aynı taban farklı kimlik");
             Tak(ids[2],kok+"2",ids[1]);
             Bekle((int)Eq()[kok+"1"]==ids[0] && ((string)Satir(ids[2])["ad"]).EndsWith(etiket+" 2"),
                 "Birinci örnek korundu");
@@ -187,6 +203,7 @@ static class KusanmaTest
             Bekle((int)detay["id"]==id && (string)detay["ad"]==(string)x["etiket"],"Ayrıntı "+id);
         }
         Bekle(tekrar.DepoJson()==sabit && kartlar.Select(x=>(int)x["esyaId"]).Distinct().Count()==13,"Salt okunur ekipman");
+        Console.WriteLine($"T20 · {halk} · boş el, iki kılıç, kalkan, yüzde, yan özellik ve takı farkları GEÇTİ");
         Console.WriteLine($"T20 · {halk} · 21 kuşanma ve çıkarma önizlemesi, örnekler ve kayıt bütünlüğü GEÇTİ");
         Console.WriteLine($"T21 · {halk} 13 ekipman yuvası, iki sayfa, örnek ayrımı ve ayrıntı GEÇTİ");
         Console.WriteLine($"T19/T52 · {halk} · 13 yuva, 21 kuşanma, çift el, kalkan, yüzük, küpe, vazgeçme ve tekrar yükleme GEÇTİ");

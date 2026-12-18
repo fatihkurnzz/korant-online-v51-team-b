@@ -108,6 +108,7 @@ namespace Korant.Sahne
 
         void SayfaCevir(int fark)
         {
+            if(donanim!=null) { FarklariGoster(farkSayfa+fark); return; }
             if(ayrinti!=null)
             {
                 ayrintiSayfa+=fark;

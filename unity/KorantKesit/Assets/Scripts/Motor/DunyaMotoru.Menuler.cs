@@ -100,6 +100,26 @@ function donanimDizisi(p,eq) {
   }
   return sonuc;
 }
+// Yalnız değişen eşyaların kendi nitelikleri. Kahraman katsayısı ve set bonusu dahil değil.
+function esyaFarklari(eklenen,cikan) {
+  const yeni=eklenen?itemStats(eklenen):{}, eski={}, oncekiYan=new Set();
+  for(const it of cikan) {
+    for(const [k,v] of Object.entries(itemStats(it))) eski[k]=(eski[k]||0)+v;
+    for(const x of ESYA.subsOf(it)) oncekiYan.add(x.k);
+  }
+  const satirlar=[];
+  for(const k of new Set([...Object.keys(yeni),...Object.keys(eski)])) {
+    if(ESYA.isCoef(k)) continue;
+    const d=Math.round(((yeni[k]||0)-(eski[k]||0))*10000);
+    if(!d) continue;
+    const etiket=STATS[k]?.name||STAT_LABEL[k]||k;
+    const deger=fmtStat(k,Math.abs(d)/10000);
+    satirlar.push(etiket+'  '+(d>0?'+':'-')+(deger==='%0'?'<%0,1':deger));
+  }
+  if(eklenen) for(const x of ESYA.subsOf(eklenen))
+    if(!oncekiYan.has(x.k)) satirlar.push('Yeni yan özellik · '+ESYA.SUBS[x.k].name);
+  return satirlar.length?satirlar:['Gösterilen nitelikler aynı.'];
+}
 function donanimPlani(p,id) {
   if(!Number.isSafeInteger(id) || id<=0) return {};
   const it=p.items.find(x=>x.id===id);
@@ -112,7 +132,7 @@ function donanimPlani(p,id) {
     const kopya={...eq};
     delete kopya[takili.yuva];
     plan.secimler=[{ad:yuvaAdi(takili.yuva),secili:true,once:takili.ad,sonra:'Boş yuva',
-      parcalar:donanimDizisi(p,kopya)}];
+      farklar:esyaFarklari(null,[it]),parcalar:donanimDizisi(p,kopya)}];
   } else {
     const sonuc=kusanmaPlani(p,id,true);
     plan.engel=sonuc.engel;
@@ -147,7 +167,8 @@ function kusanmaPlani(p,id,onizle=false) {
       const kopya={...eq};
       for(const s of cikan) delete kopya[s];
       kopya[slot]=id;
-      return {ad,secili:slot===secili,once:degisen.join('\n')||'Boş yuva',
+      const cikacak=cikan.filter(s=>eq[s]!=null).map(s=>p.items.find(x=>x.id===eq[s]));
+      return {ad,secili:slot===secili,farklar:esyaFarklari(it,cikacak),once:degisen.join('\n')||'Boş yuva',
         sonra:esyaAdi(it.b)+' +'+it.p+' #'+id,parcalar:donanimDizisi(p,kopya)};
     }
     return {ad,secili:slot===secili,bos:degisen.length===0,

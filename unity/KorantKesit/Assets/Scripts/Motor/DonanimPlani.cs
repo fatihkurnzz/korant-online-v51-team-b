@@ -13,6 +13,9 @@ namespace Korant.Motor
     public sealed class DonanimSecimi
     {
         public string ad,once,sonra;
+        public string[] farklar;
+        public const int Satir=4;
+        public int SonSayfa=>Math.Max(0,((farklar?.Length??0)-1)/Satir);
         public bool secili;
         public DonanimParcasi[] parcalar;
     }

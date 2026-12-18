@@ -105,6 +105,8 @@ Her ailede web işlevi, Unity bağlantısı, boş/dolu/kilitli/hata durumları, 
 
 Çantada bir eşya seçip **Dene** ile takılı hâli ve deneme sonucunu karşılaştır. İki uygun yuva varsa ikisini de seçebilirsin. Takılı bir eşyada çıkarma denemesi sunulur. Bu ekranda komut gönderilmez. Gerçek değişiklik için çantaya geri dönüp kuşanma veya çıkarma işlemini kullan.
 
+**Farklar** seçilen yuva için gelen eşyadan çıkacak tüm parçaların değerlerini düşer. Örneğin iki elli bir kılıcı denerken hem sağ el hem kalkan hesaba katılır. Yüzdeler, işaretli değişimler ve yeni yan özellikler dörder satır gösterilir. Karakterin nihai gücü, set bonusları ve savaş katsayıları bu hesaba girmez. **Eşyalar** ile örnek listesine dönülür.
+
 `MotorTest --canta` iki halkta 13 yuvayı, aynı tabanın farklı örneklerini, iki el ve kalkan değişimini gerçek kuşanma sonucuyla karşılaştırır. Ayrıca DPI, yavaşlama, hareket azaltma ve hedef boyutu hesabını sınar. 1024² ve düşük kademede 512² sınırları, renk ve derinlik için piksel başına sekiz bayt varsayımıyla 8 ve 2 MiB eder. Gerçek sürücü ve URP bellek kullanımı cihazda ölçülecek.
 
 Yerel sahne kurulurken boş katmana `Preview` adı verilir. Savaş görsel haritasındaki karakter prefabının köküne `DonanimTakimi` ekle. Halk, sınıf, cinsiyet ve silahlar dahil sabit yerel kadrajı tanımla. Her yuva ve tabanı iskelet üzerindeki parçaya bağla. Görünmeyen takıları açıkça işaretle. Tüm seçenekler eşleşene kadar portre sabit kalır ve değişen eşyalar listelenir. Geçici Xbot kullanılmaz.
