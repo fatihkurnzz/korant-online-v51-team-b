@@ -128,6 +128,8 @@ if [ "${1:-}" = tarayici ]; then
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/kayit.js" "$LOG/kayit.json" >"$LOG/kayit.txt" 2>&1 && sonuc "Tarayıcı kayıt kurtarma/göç/sekme (F-001, F-021)" GECTI || sonuc "Tarayıcı kayıt" KALDI
   # V7 F06: oturum sürekliliği, sekme gizlenince kayıt, uzun kullanımda bellek, Nöbet/Klan/bildirim pencereleri, Yashka diyalog hedefi (iki halk)
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/v7_f06.js" $r "$LOG/v7_f06_$r.json" >"$LOG/v7_f06_$r.txt" 2>&1 && sonuc "Tarayıcı V7 F06 $r (süreklilik, bellek, diyalog)" GECTI || sonuc "Tarayıcı V7 F06 $r" KALDI; done
+  # P8 V3: görev yönlendirmesi (m06/m35 → Parçala ya da Sat), dar ekran Çanta taşması, öğretici engelinde × kapatma (667×375, iki halk)
+  for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/p8_v3.js" $r "$LOG/p8_v3_$r.json" >"$LOG/p8_v3_$r.txt" 2>&1 && sonuc "Tarayıcı P8 V3 $r (görev yönü, dar ekran)" GECTI || sonuc "Tarayıcı P8 V3 $r" KALDI; done
   # Bu test dosya deposunu (DD_FILE) doğrular: DATABASE_URL ortamda kalırsa sunucu kalıcı PG'ye bağlanır ve önceki koşunun kayıtlarına takılır.
   # V7: sunucu kipi tarayıcı turu, 14.12 kullanıcı kararıyla kaldırılan şifre/giriş ekranını (#giris) kullanıyor; çevrimiçi ürün V7'de
   # ertelendi. Adım çalıştırılamaz: geçti SAYILMAZ (HATA=1). Sunucu kurallarının kendisi yukarıdaki sunucu+PG testlerinde koşar.

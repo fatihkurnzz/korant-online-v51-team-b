@@ -369,6 +369,7 @@ export async function projectile(from, toPos, { color = 0xff7a1a, size = 0.18, d
 // Levhayı a→b doğrusu boyunca yatır ve kameraya çevir
 const ax = new THREE.Vector3(), ay = new THREE.Vector3(), az = new THREE.Vector3(), mm = new THREE.Matrix4();
 function orientAlong(mesh, a, b) {
+  if (!mesh || !a || !b) return; // P8 NEON-V3-01: savaş/dalga geçişinde bırakılmış levha ya da uç noktası yoksa efekt yalnız yönlenmez
   ax.copy(b).sub(a).normalize(); az.copy(camera.position).sub(mesh.position).normalize(); ay.copy(az).cross(ax).normalize(); az.copy(ax).cross(ay);
   mm.makeBasis(ax, ay, az); mesh.quaternion.setFromRotationMatrix(mm);
 }

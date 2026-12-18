@@ -10,6 +10,7 @@
 //       - Açık yasal saldırı korunur: kitte en az SENARYO.saldiriAsgari[profil] doğrudan saldırı (hasar/patlatma) bulunur (açıksa).
 //   Solo şifa çarpanları motordakiyle aynı sabitlerdir (battle.js defSoloHealMult, v ≥ 55); bu dosya onları DEĞİŞTİRMEZ, yalnız okur.
 import { SKILLS } from './skills.js';
+import { kimlikSira } from './rng.js';
 
 export const KIT_SURUMLERI = [1, 2];
 export const KIT_URUN = 1; // ürün botunun kullandığı sürüm (07.12.2026 Ö2 kararı: v2 → v1 kontrollü dönüş, r2829_v2/../o2/O2_OLCUM.md; v2 kodu replay/kayıt izi için korunur) (eski kayıtlar etkilenmez: kayıtlı savaş kurulumu birimin tam yetenek listesini taşır)
@@ -24,7 +25,7 @@ const duzSifa = s => s.fx.some(f => f.k === 'heal') && !saldiri(s);
 function v1Puan(s, ctl) {
   return s.fx.reduce((v, f) => v + (f.k === 'dmg' ? (f.m || 0) * (f.hits || 1) : f.k === 'det' ? 1.1 : f.k === 'heal' ? (ctl ? 1.6 : 0.55) : f.k === 'st' ? (ctl ? 0.9 : 0.25) : f.k === 'strip' || f.k === 'cleanse' || f.k === 'shield' ? (ctl ? 1.2 : 0.15) : 0), 0) / (1 + 0.12 * (s.cd || 0));
 }
-const sirala = (liste, puan) => liste.sort((a, b) => puan(b) - puan(a) || a.id.localeCompare(b.id));
+const sirala = (liste, puan) => liste.sort((a, b) => puan(b) - puan(a) || kimlikSira(a.id, b.id));
 
 /**
  * @param {object[]} acik     açık ve solo PvP'ye uygun aktif yetenekler (SKILLS nesneleri)

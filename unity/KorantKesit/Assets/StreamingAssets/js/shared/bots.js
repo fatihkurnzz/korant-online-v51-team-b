@@ -8,7 +8,7 @@ import { SKILLS } from './skills.js';
 import { tierForLevel, ARMOR_SLOTS, minPlus, maxPlusOf, itemBase, equipSlots, rqOf, meetsRq, gradeOf } from './items.js';
 import { partyUnits, partyPower, itemLevel, statPointsTotal, skillPointsTotal, unlockedSkills, LOADOUT_ACTIVES, bestLoadout, PATH_KIT, statTotals, heroStats } from './hero.js';
 import { duelKit, KIT_URUN } from './kitsecici.js';
-import { rng, pickFrom } from './rng.js';
+import { rng, pickFrom, kimlikSira } from './rng.js';
 import { PATH, pathsOf, pathOf, specTrees } from './paths.js';
 
 const BUILD = {
@@ -29,7 +29,7 @@ export function botLoadout(p, id, mode = 'default') {
   const available = unlockedSkills(p, id).map(k => SKILLS[k]).filter(soloPvpSkill);
   const hits = s => s.fx.some(f => f.k === 'dmg' || f.k === 'det');
   const score = s => s.fx.filter(f => f.k === 'dmg').reduce((a, f) => a + (f.m || 0) * (f.hits || 1), 0) / (1 + (s.cd || 0) * .15);
-  const ranked = available.filter(hits).sort((a, b) => score(b) - score(a) || a.id.localeCompare(b.id));
+  const ranked = available.filter(hits).sort((a, b) => score(b) - score(a) || kimlikSira(a.id, b.id));
   h.act = h.act.filter(k => available.some(s => s.id === k));
   for (const s of [...ranked, ...available]) if (h.act.length < LOADOUT_ACTIVES && !h.act.includes(s.id)) h.act.push(s.id);
   // Keep at least two direct/trigger attacks where unlocked, without dropping a healer's only heal.

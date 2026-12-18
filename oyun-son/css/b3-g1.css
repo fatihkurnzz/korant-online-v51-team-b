@@ -1336,3 +1336,8 @@ html.v15.k24[data-faction="sancak"][data-faction][data-faction][data-faction][da
 }
 html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers { min-height: 230px !important; align-items: stretch !important; }
 @media (max-width: 760px), (max-height: 390px) { html.v15.k24[data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction][data-faction] #win #page > .tiers { min-height: 0 !important; } }
+
+/* P8 NEON-V3-03 (667×375): Çanta ayrıntısındaki bilgi çipleri (Parçala önizlemesi "≈16 Usta Bileği Taşı · +4.480 akçe" gibi uzun çip)
+   tek satırda sağdan kırpılıyor ve yatay kaydırma çubuğu çıkıyordu. Çipler satıra sığmazsa alt satıra iner; metin içeride kırılır. */
+html.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivmeta { flex-wrap: wrap !important; overflow: visible !important; }
+html.p35[data-faction][data-faction][data-faction][data-faction] #win[data-scr="canta"] .ivinfo .ivmeta .chip { flex: 0 1 auto; white-space: normal !important; max-width: 100%; overflow-wrap: anywhere; }

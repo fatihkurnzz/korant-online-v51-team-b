@@ -53,7 +53,7 @@ export const MQ = [
   N('m04', 1, 'd', 'İlk Kapı', 'Vahran Ovası’nın 5. aşamasındaki kapı kaptanını yen.', 1, hasStage('1-5'), [{ t: 'yakut', n: 10 }], 'gate', ['m01']),
 
   N('m05', 2, 'a', 'Örs’ün Sesi', 'Örs’te bir geliştirme denemesi yap; başarı gerekmez.', 1, anvilTried, [{ t: 'stone', g: 0, n: 2 }], 'anvil', ['m04']),
-  N('m06', 2, 'b', 'Hurda Ayıkla', 'Örs’te 5 eşya parçala ya da sat; toz ve akçe kazan.', 5, A('break'), [{ t: 'akce', n: 500 }], 'anvil', ['m04']),
+  N('m06', 2, 'b', 'Hurda Ayıkla', 'Çanta’da ya da Parçala ekranında 5 eşya parçala ya da sat; akçe ve bazen Bileği Taşı kazan.', 5, A('break'), [{ t: 'akce', n: 500 }], 'anvil', ['m04']),
   N('m07', 2, 'c', 'Cevher Topla', 'Maden’de biriken cevheri topla.', 1, p => C(p, 'ore') > 0 ? 1 : 0, [{ t: 'energy', n: 25 }], 'mine', ['m04']),
   N('m08', 2, 'd', 'Derin Damar', 'Maden’i 2. seviyeye çıkar; kazanç artar.', 2, p => p.mine?.lvl || 0, [{ t: 'yakut', n: 10 }], 'mine', ['m04']),
 

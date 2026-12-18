@@ -3282,7 +3282,7 @@ export const EN_UI = {
   'Örs’ün Sesi': 'Ring of the Anvil',
   'Örs’te 3 kez başarılı artı bas (5. seviyede açılır).': 'Succeed 3 upgrades at the Anvil (unlocks at level 5).',
   'Hurda Ayıkla': 'Sort the Scrap',
-  'Örs’te 5 eşya parçala ya da sat; toz ve akçe kazan.': 'Break or sell 5 items at the Anvil; earn dust and akçe.',
+  'Çanta’da ya da Parçala ekranında 5 eşya parçala ya da sat; akçe ve bazen Bileği Taşı kazan.': 'Salvage or sell 5 items from the Bag or the Salvage screen; earn akçe and sometimes Whetstones.',
   'Cevher Topla': 'Gather Ore',
   'Maden’de biriken cevheri topla (10. seviyede açılır).': 'Collect the ore piled up at the Mine (unlocks at level 10).',
   'Derin Damar': 'Deep Vein',
