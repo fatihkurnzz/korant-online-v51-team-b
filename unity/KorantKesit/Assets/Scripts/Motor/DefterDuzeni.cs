@@ -25,6 +25,15 @@ namespace Korant.Motor
             bolum=="canta" || bolum=="anvil" ? Canta.Kapasite :
             ProfilPortresi.Kartlar(bolum) ? ProfilPortresi.Adet(bolum) : liste;
 
+        // Aynı görev kimliği birden fazla dönemde geçebilir. Yalnız açılan panoyu tara.
+        public static int GorevSayfasi(string bolum,string id,int adet,int uzunluk,Func<int,string> kimlik)
+        {
+            if(string.IsNullOrEmpty(id) || !(bolum is "quests" or "weekly" or "monthly")) return -1;
+            for(int i=0;i<uzunluk;i++)
+                if(kimlik(i)==id) return Sayfa(bolum,i,adet);
+            return -1;
+        }
+
         public static int Sayfa(string bolum,int ilk,int liste) => ilk/Kapasite(bolum,liste);
         public static int SonSayfa(int uzunluk,int adet) => Math.Max(0,(uzunluk-1)/adet);
     }

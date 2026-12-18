@@ -4,7 +4,7 @@ namespace Korant.Motor
     {
         const string TakvimKaynagi = @"
 import { ONLINE,onlineOf,onlineNext,nextDayAt,nextWeekAt,nextMonthAt,CAL7,CAL28,monthDay,monthGot,cal7Ready,cal28Ready,
-  WEEKLY,MONTHLY,WEEKLY_ALL,MONTHLY_ALL,weeklyProgress,monthlyProgress,
+  WEEKLY,MONTHLY,WEEKLY_ALL,MONTHLY_ALL,weeklyProgress,monthlyProgress,dailyBonusReady,weeklyReady,monthlyReady,
   periodRequired,periodDone,periodBonusReady,dailyClaimed,dailyBonusNeed } from './meta.js';
 import { QUESTS,QUEST_ALL,HIZLI_AV_JETON,havTokGain,hourOf,WHEEL_FREE,WHEEL,SHARDS } from './content.js';
 import { RULES } from './rules.js';
@@ -80,6 +80,7 @@ function yenilemeAni(key,now,p) {
     case 'yakutKarti': return nextDayAt(now);
     case 'monthly': return nextMonthAt(now,p);
     case 'weekly': case 'k_dukkan': return nextWeekAt(now);
+    case 'gunluk': case 'gorevOzet':
     case 'wheel': case 'sandik': case 'quests': case 'takvim': case 'takvim:n7': case 'takvim:m28':
     case 'k_avSec': case 'k_avSira': case 'k_avSon':
     case 'k_gorev': case 'k_hazine': case 'meydanMarket': return nextDayAt(now);
@@ -187,7 +188,43 @@ function gorevYolu(p,id) {
   return ['Git',k];
 }
 
-function donemGorevleri(p,k,row) {
+function gunlukHazir(p) {
+  return QUESTS.filter(q=>CALC.questProgress(p,q)>=q.need && !p.daily.qdone?.[q.id]).length+
+    (p.daily.gift?0:1)+(dailyBonusReady(p)?1:0);
+}
+// Şehirdeki rozet ana ve günlük teslimleri gösterir. Diğer dönemler defterde ayrı sayılır.
+function sehirGorevSayisi(p) {
+  return p.tut?.end && p.daily?.q?mqReady(p)+gunlukHazir(p):0;
+}
+function gorevOzeti(p,rows,row) {
+  function kart(tur,ad,n,hedef,alindi,yol,id) {
+    const durum=alindi?'Alındı':n>=hedef?'Ödül hazır':n+'/'+hedef;
+    row(ad,tur+' · '+durum,null,yol);
+    const satir=rows[rows.length-1];
+    satir.ilerleme=alindi?1:Math.min(1,n/hedef);
+    if(id) satir.gorev=id;
+  }
+  const ana=mqNextMain(p);
+  if(ana) {
+    const git=mqState(p,ana)==='open'?anaHedef(p,ana):'';
+    kart('Ana görev',ana.ad,mqProg(p,ana),ana.need,false,git||'anaAdim:'+ana.id);
+  } else kart('Ana görev','Ana sefer tamamlandı',1,1,true,'ana');
+  for(const [k,ad,liste,ilerleme] of [
+    ['daily','Günlük',QUESTS,CALC.questProgress],
+    ['weekly','Haftalık',WEEKLY,weeklyProgress],
+    ['monthly','Aylık',MONTHLY,monthlyProgress]
+  ]) {
+    const bitti=periodDone(p,k);
+    for(const q of liste) {
+      // Günlük bonus zinciri kendi dönem panosunda kalır.
+      if(k!=='daily' && q.id==='daily') continue;
+      kart(ad,q.name,ilerleme(p,q),q.need,!!bitti[q.id],k==='daily'?'quests':k,q.id);
+    }
+  }
+  return 'Görev Defteri · Tüm görevler';
+}
+
+function donemGorevleri(p,k,row,rows) {
   const gun=k==='daily',hafta=k==='weekly',tur=gun?'quest':k;
   const zorunlu=periodRequired(p,k),biten=periodDone(p,k);
   const gereken=gun?dailyBonusNeed(p):zorunlu.length;
@@ -219,6 +256,7 @@ function donemGorevleri(p,k,row) {
       const [etiket,hedef]=gorevYolu(p,q.id);
       row(ad,etiket,null,hedef);
     }
+    rows[rows.length-1].gorev=q.id;
   }
   return gun?'Günlük görevler':hafta?'Haftalık görevler':'Aylık görevler';
 }

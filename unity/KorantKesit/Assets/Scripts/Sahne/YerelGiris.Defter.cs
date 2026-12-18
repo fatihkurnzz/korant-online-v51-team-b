@@ -27,7 +27,7 @@ namespace Korant.Sahne
             public bool takili,kusan;
             public float ilerleme;
             public long son;
-            public string ad,etiket,komut,hedef,uyari,metin;
+            public string ad,etiket,komut,hedef,uyari,metin,gorev;
             [NonSerialized] public Kaldirma kaldirma;
         }
         [Serializable] class Sayfa { public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
@@ -39,6 +39,7 @@ namespace Korant.Sahne
         long gosterilenSaniye;
         int sayfa;
         Sayfa icerik;
+        string secilenGorev;
         readonly TekOnay<Secenek> bekleyen=new TekOnay<Secenek>();
         [Serializable] class EsyaSonucu { public int akce,toz,from,plus; public int[] tas; public string @out; }
         GameObject vazgec;
@@ -104,6 +105,11 @@ namespace Korant.Sahne
             int yeni=DefterDuzeni.Adet(guvenli.height);
             if(yeni==listeAdedi) return;
             int ilk=sayfa*DefterDuzeni.Kapasite(bolum,listeAdedi);
+            if(secilenGorev!=null && icerik!=null)
+            {
+                int i=Array.FindIndex(icerik.rows,s=>s.gorev==secilenGorev);
+                if(i>=ilk && i<ilk+listeAdedi) ilk=i;
+            }
             listeAdedi=yeni;
             sayfa=DefterDuzeni.Sayfa(bolum,ilk,yeni);
             for(int i=0;i<yeni;i++)
@@ -205,7 +211,7 @@ namespace Korant.Sahne
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
-        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false)
+        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false,string gorev=null)
         {
             long sorguAni=kaynakAni>0?kaynakAni:Simdi;
             if(!tazele && !Ansiklopedi.Kartlar(k))
@@ -279,6 +285,12 @@ namespace Korant.Sahne
             if(kapandi || !dunya.Guncel(istek)) return false;
             TopluKapat();
             icerik=JsonUtility.FromJson<Sayfa>(json);
+            secilenGorev=null;
+            if(!string.IsNullOrEmpty(gorev))
+            {
+                int hedefSayfa=DefterDuzeni.GorevSayfasi(k,gorev,listeAdedi,icerik.rows.Length,i=>icerik.rows[i].gorev);
+                if(hedefSayfa>=0) { secilenGorev=gorev; no=hedefSayfa; }
+            }
             otagVerisi=ToplulukSorgusu.OtagSayfasi(k)?ek:null;
             SehirGuncelle(icerik.hud);
             if(k=="canta" && icerik.cantaHepsi) cantaSirasi.Hepsi();
@@ -351,6 +363,7 @@ namespace Korant.Sahne
                     string yol when yol=="ahir" || yol.StartsWith("ahir:",StringComparison.Ordinal)=>"Günlük besleme hakkın yenilendi.",
                     "kesif"=>"Keşif bilgileri güncellendi.",
                     "hizliAv"=>"Av ve bekleme bilgileri güncellendi.",
+                    "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly"=>"Görevler ve ödüller yenilendi.",
                     "wheel"=>"Günlük ücretsiz çevirme hakkın yenilendi.",
                     "anvil"=>"Hava güncellendi. Güçlendirme şansını yeniden kontrol et.",
                     "nobet"=>"Nöbet bilgileri güncellendi.",
@@ -470,7 +483,9 @@ namespace Korant.Sahne
                     if(bolum=="haberler") ad=ad.Split('\n')[0];
                     if(ad.Length>32) ad=ad.Substring(0,char.IsHighSurrogate(ad[30])?30:31)+"…";
                 }
-                satirMetin[i].text=ad;
+                bool odak=secilenGorev!=null && s?.gorev==secilenGorev;
+                satirMetin[i].color=odak?Altin:Color.white;
+                satirMetin[i].text=odak?"› "+ad:ad;
                 satirTus[i].SetActive(!string.IsNullOrEmpty(s?.etiket));
                 if(!satirTus[i].activeSelf) continue;
                 var yazi=satirTus[i].GetComponentInChildren<Text>();
@@ -489,7 +504,7 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
-            if((bolum is "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
+            if((bolum is "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
                 bolum.StartsWith("ahir:",StringComparison.Ordinal) || bolum.StartsWith("tezgah:",StringComparison.Ordinal)) &&
                 DonemBitti(Simdi)) { await DonemYenile(); return; }
             if(bolum=="tezgah:taki" && s.hedef=="takiIlan")
@@ -578,7 +593,7 @@ namespace Korant.Sahne
             if(s.hedef=="kapat") { KapatDefter(); return; }
             if(!string.IsNullOrEmpty(s.hedef))
             {
-                await HedefAc(s.hedef);
+                await HedefAc(s.hedef,bolum=="gorevOzet"?s.gorev:null);
                 return;
             }
             if(cantaAlan.activeSelf && (s.esyaId<=0 || s.esyaId!=seciliEsya)) return;
@@ -587,11 +602,11 @@ namespace Korant.Sahne
             if(string.IsNullOrEmpty(s.uyari) && bolum!="anvil") { await Uygula(s); return; }
             OnayIste(s);
         }
-        async Task HedefAc(string hedef)
+        async Task HedefAc(string hedef,string gorev=null)
         {
             bool yeni=hedef!=bolum;
             if(yeni) DonusuSakla();
-            if(!await Getir(hedef) && yeni) gecmis.Pop();
+            if(!await Getir(hedef,gorev:gorev) && yeni) gecmis.Pop();
         }
         void OnayIste(Secenek s)
         {

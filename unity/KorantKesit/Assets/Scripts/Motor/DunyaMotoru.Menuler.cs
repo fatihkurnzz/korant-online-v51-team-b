@@ -277,6 +277,9 @@ function panel(p,key,now,data) {
   const esya=it=>esyaAdi(it.b)+' +'+it.p;
   switch(key) {
     case 'hud': break;
+    case 'gorevOzet': baslik=gorevOzeti(p,rows,row);break;
+    case 'quests': case 'weekly': case 'monthly':
+      baslik=donemGorevleri(p,key==='quests'?'daily':key,row,rows);break;
     case 'sehirMenu':
       baslik='Şehir menüsü';
       link('Yetenekler','skills');link('Posta','posta');link('Başarımlar ve unvanlar','unvan');
@@ -532,7 +535,7 @@ function panel(p,key,now,data) {
       } else baslik=diyar(p,key,now,row,link,data);
   }
   const hud={...portreBilgisi(p,now),ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,
-    enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan};
+    enerji:p.energy,azami:ENERGY.max,yakut:p.yakut,klan:!!p.clan,gorevHazir:sehirGorevSayisi(p)};
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='bakim'?'Bakım sonu':key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;

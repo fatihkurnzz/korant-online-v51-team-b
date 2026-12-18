@@ -154,8 +154,8 @@ namespace Korant.Sahne
                 var s=icerik.rows[sira];
                 var yazi=portreEtiket[i];
                 bool kitap=Ansiklopedi.Kartlar(bolum) || ProfilPortresi.IzTakasi(bolum);
-                bool basarim=ProfilPortresi.Basarim(bolum);
-                bool resimli=(kitap || basarim)?(!string.IsNullOrEmpty(s.ikon) || !string.IsNullOrEmpty(s.yuz)):bolum switch {
+                bool ilerlemeli=ProfilPortresi.Basarim(bolum) || bolum=="gorevOzet";
+                bool resimli=(kitap || ilerlemeli)?(!string.IsNullOrEmpty(s.ikon) || !string.IsNullOrEmpty(s.yuz)):bolum switch {
                     "profil"=>s.hedef=="portre" || s.hedef=="cerceve",
                     "kariyer"=>false,
                     "ekipman"=>s.esyaId>0,
@@ -164,7 +164,7 @@ namespace Korant.Sahne
                 var resim=portreResim[i];
                 resim.transform.parent.parent.gameObject.SetActive(resimli);
                 var oran=koleksiyonOran[i];
-                bool sayac=basarim || bolum=="kitapKoleksiyon";
+                bool sayac=ilerlemeli || bolum=="kitapKoleksiyon";
                 oran.transform.parent.gameObject.SetActive(sayac);
                 if(sayac)
                 {
@@ -199,6 +199,7 @@ namespace Korant.Sahne
             if(Ansiklopedi.Kartlar(bolum)) dip.text=bolum.StartsWith("kitapIz:")?
                 "Önizleme · İz harcanmaz.":"Ayrıntılar için karta dokun.";
             KoleksiyonAltligi();
+            if(bolum=="gorevOzet") dip.text="Görevi açmak için karta dokun.";
             if(ProfilPortresi.Basarim(bolum))
                 dip.text=bolum=="basarimBonus"?"Sınıra ulaşınca da kademe ve unvan kazanabilirsin.":
                     bolum=="basarim"?"İlerlemeyi görmek için bir gruba dokun.":"Unvan ve kademe hedefleri için karta dokun.";

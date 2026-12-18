@@ -13,7 +13,7 @@ namespace Korant.Sahne
             public string ad,portre,kaplama,sezon;
             public long sezonSon,uyelikSon;
             public int kademe;
-            public int seviye,guc,enerji,azami;
+            public int seviye,guc,enerji,azami,gorevHazir;
             public long akce,yakut,xp,hedef;
             public bool klan;
         }
@@ -23,7 +23,8 @@ namespace Korant.Sahne
         readonly RawImage[] seritler=new RawImage[6];
         readonly RawImage[] ikonlar=new RawImage[12];
         readonly Text[] paralar=new Text[3];
-        Text kentAdi,kentOyuncu,kentGuc;
+        Text kentAdi,kentOyuncu,kentGuc,gorevRozeti;
+        GameObject gorevDamgasi;
         RawImage portre;
         RectTransform deneyim;
         SehirBilgisi bilgiKutusu;
@@ -144,6 +145,17 @@ namespace Korant.Sahne
                 Simge(r,i,.075f,.34f,.85f,.57f);
                 var etiket=Yazi(r,tusAd[i],.01f,.024f,.98f,.33f,19);
                 if(i==2) etiket.gameObject.AddComponent<AnsiklopediEtiketi>();
+                if(i==3)
+                {
+                    var damga=Alan(r,"Hazır görevler",.61f,.60f,.36f,.35f);
+                    gorevDamgasi=damga.gameObject;
+                    var damgaRengi=gorevDamgasi.AddComponent<Image>();
+                    damgaRengi.raycastTarget=false;
+                    damgaRengi.color=new Color(.46f,.075f,.04f,.98f);
+                    gorevDamgasi.AddComponent<Outline>().effectColor=Altin;
+                    gorevRozeti=Yazi(damga,"",0,0,1,1,20);
+                    gorevDamgasi.SetActive(false);
+                }
             }
             savasYolu=seritler[5].gameObject;
             var savasTusu=savasYolu.AddComponent<SehirSavasTusu>();
@@ -187,6 +199,8 @@ namespace Korant.Sahne
         {
             if(rota==null || b==null) return;
             bilgiKutusu=b;
+            gorevDamgasi.SetActive(b.gorevHazir>0);
+            gorevRozeti.text=b.gorevHazir.ToString();
             for(int i=0;i<5;i++) seritler[i].texture=sehirParcalari[2*i+halk];
             savasYolu.GetComponent<SehirSavasTusu>().Gorseller(sehirParcalari,halk);
             for(int i=0;i<ikonlar.Length;i++) ikonlar[i].uvRect=DiyarSimgeAlani(i);

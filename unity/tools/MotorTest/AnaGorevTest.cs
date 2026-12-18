@@ -128,7 +128,8 @@ static class AnaGorevTest
         Kur(p=>{for(int n=1;n<=64;n++) p["mq"]["done"]["m"+n.ToString("00")]=1;});
         Yukle();
         Bekle(((string)Menu("ana")["baslik"]).Contains("64/64") && Satir("anaHazir").All(x=>Komut(x)=="" && Yol(x)=="") &&
-            Satir("gunluk")[0]["hedef"].ToString()=="" && Satir(Adim(64)).All(x=>Komut(x)==""),
+            Satir("gunluk")[0]["hedef"].ToString()=="" && Yol(Satir("gorevOzet")[0])=="ana" &&
+            Satir("gorevOzet").All(x=>Komut(x)=="") && Satir(Adim(64)).All(x=>Komut(x)==""),
             "Tamamlanan kayıtta yeniden teklif");
         Console.WriteLine($"Ana görev · {halk} · 16 bölüm, 64 görev, seviye kapısı, Adsız için 6 koşul ve tek teslim geçti");
     }

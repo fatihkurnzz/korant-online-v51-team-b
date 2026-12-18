@@ -10,7 +10,7 @@ import { premTier } from './state.js';
 import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
 import { YEMIN } from './yemin.js';
-import { MQ,MQ_BY,MQ_CHAPTERS,mqState,mqProg,mqNext,mqReady,mqCanGo,mqMinLevel } from './anagorev.js';
+import { MQ,MQ_BY,MQ_CHAPTERS,mqState,mqProg,mqNext,mqNextMain,mqReady,mqCanGo,mqMinLevel } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle,otherFaction,destanOf } from './destan.js';
 import { ACH,achHeld,achTitle } from './meta.js';
 import { FRAMES,frameOf } from './rankper.js';
@@ -304,13 +304,16 @@ function diyar(p,key,now,row,link,data) {
       return destanMenusu(p,key,row,link);
     case 'gunluk':
       anaTakip(p,row);
-      link('Ana görevler · '+mqReady(p)+' ödül hazır','ana');link('Günlük görevler','quests');link('Haftalık görevler','weekly');
-      link('Aylık görevler','monthly');link('Giriş takvimi','takvim');link('Oyun süresi sandıkları','sandik');link('Başarımlar ve unvanlar','unvan');link('Topluluk','sosyal');
+      link('Tüm görevler','gorevOzet');
+      link('Ana görevler · '+mqReady(p)+' ödül hazır','ana');
+      link('Günlük görevler · '+gunlukHazir(p)+' ödül hazır','quests');
+      link('Haftalık görevler · '+weeklyReady(p)+' ödül hazır','weekly');
+      link('Aylık görevler · '+monthlyReady(p)+' ödül hazır','monthly');
+      link('Giriş takvimi','takvim');link('Oyun süresi sandıkları','sandik');link('Başarımlar ve unvanlar','unvan');link('Topluluk','sosyal');
       return 'Görev Defteri';
     case 'ana': case 'anaHazir': case 'anaAdim': case 'anaBolum':
       return anaGorevler(p,key,row,link);
-    case 'quests': return donemGorevleri(p,'daily',row);
-    case 'weekly':case 'monthly': return donemGorevleri(p,k,row);
+
     case 'sandik': return sureSandiklari(p,now,row);
     case 'takvim': return takvim(p,now,a,row,link);
     case 'profil': {

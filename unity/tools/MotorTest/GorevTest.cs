@@ -47,6 +47,8 @@ static class GorevTest
         string Komut(JsonNode s)=>(string)s["komut"];
         JsonNode Sec(string k,string ad)=>Satir(k).Single(s=>((string)s["ad"]).Contains(ad));
         long Son(string k)=>(long)Menu(k)["yenile"];
+        int Rozet()=>(int)Menu("hud")["hud"]["gorevHazir"];
+        Bekle(Rozet()==0,"Öğreticide rozet");
         Yap("{\"type\":\"tut.skip\"}");
         string Ad(JsonNode x)=>(string)x["ad"];
         string Yol(JsonNode x)=>(string)x["hedef"];
@@ -60,6 +62,39 @@ static class GorevTest
         }
         string Bonus(string k)=>Komut(Satir(k)[0]);
         var acilis=m.DepoJson();
+        string Kimlik(JsonNode x)=>(string)x["gorev"];
+        JsonNode Izle(string pano,string id)=>Satir("gorevOzet").Single(x=>Yol(x)==pano && Kimlik(x)==id);
+        Git("gunluk","Tüm görevler","gorevOzet");
+        var ozet=Satir("gorevOzet");
+        Bekle(ozet.Count==22 && Yol(ozet[0])=="sefer" && ozet.All(x=>Komut(x)=="" &&
+            (double)x["ilerleme"]>=0 && (double)x["ilerleme"]<=1),"Birleşik defter");
+        Bekle(DefterDuzeni.Kapasite("gorevOzet",4)==6 && DefterDuzeni.SonSayfa(ozet.Count,6)==3,"Defter sayfaları");
+        foreach(var (k,adet) in new[]{("quests",10),("weekly",6),("monthly",5)})
+        {
+            var pano=Satir(k);
+            var grup=ozet.Where(x=>Yol(x)==k).ToList();
+            Bekle(grup.Count==adet && grup.Select(Kimlik).Distinct().Count()==adet &&
+                !grup.Any(x=>Kimlik(x)=="daily"),k+" dönem");
+            foreach(var x in grup)
+            {
+                var id=Kimlik(x);
+                var secim=pano.Single(y=>Kimlik(y)==id);
+                Bekle(Ad(secim).Contains(Ad(x)),k+" hedef "+id);
+                foreach(int n in new[]{4,5})
+                {
+                    int sayfa=DefterDuzeni.GorevSayfasi(k,id,n,pano.Count,i=>Kimlik(pano[i]));
+                    Bekle(sayfa>=0 && pano.Skip(sayfa*n).Take(n).Contains(secim),k+" odak "+id);
+                }
+            }
+            Bekle(DefterDuzeni.GorevSayfasi(k,"yok",4,pano.Count,i=>Kimlik(pano[i]))==-1,"Eski görev");
+        }
+        Bekle(Rozet()==1 && m.DepoJson()==acilis,"Özet ödül almamalı");
+        Kur(p=>{ p["stats"]["wins"]=1; p["daily"]["q"]["win"]=100; p["weekly"]["q"]["win"]=1000; });
+        Bekle(Yol(Satir("gorevOzet")[0])=="anaAdim:m01" && Rozet()==3 &&
+            Tus(Izle("weekly","win")).Contains("Ödül hazır") && Tus(Izle("quests","win")).Contains("Ödül hazır"),
+            "Hazır ana görev ve günlük rozet");
+        m.DepoYukle(acilis);
+        Console.WriteLine("Defter · "+halk+" · 22 kart, 21 görev bağlantısı, dört ve beş satırda odak, ayrı dönemler ve rozet geçti");
         Git("quests","savaş kazan","vs:0:1-1");
         Git("quests","günlük Boss","sefer");
         Git("weekly","Örste","anvil");
@@ -78,7 +113,7 @@ static class GorevTest
         Git("weekly","Boss","sefer");
         m.DepoYukle(acilis);
         var devir=Son("wheel");
-        Bekle(devir==Son("quests") && devir>an.Simdi,"Ortak günlük devir");
+        Bekle(devir==Son("quests") && devir==Son("gorevOzet") && devir==Son("gunluk") && devir>an.Simdi,"Ortak günlük devir");
         Git("wheel","Ücretsiz ödüller","carkGunluk");
         Git("wheel","Parça ödülleri","carkParca");
         foreach(var k in new[]{"carkGunluk","carkParca"})
@@ -111,9 +146,11 @@ static class GorevTest
         Yap(bedava,"free-used");
         Bekle(Komut(Satir("wheel")[0])=="" && (int)P()["shards"]["kor"]==10,"Ücretsiz çevirme parça tüketti");
         var al=Komut(Sec("quests","Çarkı"));
+        var hazir=Rozet();
+        Bekle(Tus(Izle("quests","spin")).Contains("Ödül hazır"),"Hazır çark kartı");
         int akce=Say("akce");
         Yap(al);
-        Bekle(Say("akce")==akce+200,"Çark görevi");
+        Bekle(Say("akce")==akce+200 && Rozet()==hazir-1 && Tus(Izle("quests","spin")).Contains("Alındı"),"Çark görevi");
         Yap(Komut(kor));
         Yukle();
         Yap(Komut(kor),"no-shard");
@@ -125,6 +162,7 @@ static class GorevTest
         an.Simdi=devir;
         Yap("{\"type\":\"ping\"}");
         Bekle(Komut(Satir("wheel")[0])==bedava && Tus(Sec("quests","Çarkı"))=="Git","Gün devri");
+        Bekle((double)Izle("quests","spin")["ilerleme"]==0,"Yeni günde eski ödül");
         an.Simdi=1800000000000;
         m.DepoYukle(acilis);
         // Eski bir dönemde sadece üç hedef erişilebilir. Sonradan açılan Meydan da sayılır.
