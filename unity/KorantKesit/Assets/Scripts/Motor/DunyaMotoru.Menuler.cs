@@ -477,7 +477,10 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key.startsWith('tezgah:')||key.startsWith('tuccarSat:')) {
+      if(key==='siralama'||key.startsWith('siralama:')||key.startsWith('siraSec:')||key==='halkYarisi') {
+        etkinlik=siraPanosu(key,now,data,rows,row,link);
+        baslik=etkinlik.baslik;
+      } else if(key.startsWith('tezgah:')||key.startsWith('tuccarSat:')) {
         etkinlik=dukkanMenusu(p,key,now,row,link,step);
         baslik=etkinlik.baslik;
       } else if(key==='han'||key==='ahir'||key.startsWith('ahir:')||key==='karaborsa') {

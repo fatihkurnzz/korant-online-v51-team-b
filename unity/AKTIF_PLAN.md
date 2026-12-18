@@ -142,6 +142,16 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I24 · Sıralama ve Büyük Sefer
+
+Şehir menüsünde Topluluk → Sıralama üzerinden oyuncu veya klan tablosunu aç. Seçenekler ile tablo türünü, halk filtresini ve dönemi değiştir. Genel sıralama Meydan puanını veya toplam klan gücünü gösterir. Günlük, haftalık ve aylık sıralama dönem içinde kazanılan puanı veya gücü gösterir. Bu üç dönem UTC takvimini kullanır.
+
+Dünya motorunun döndürdüğü sıra korunur. Sırama git ve Klanıma git yalnız ilgili kayıt tablodaysa görünür. Oyuncu satırı profile, klan satırı tanıtıma gider. Kazanılmış çerçeveler korunur. Kaldırılan dönem ödülleri için teslim düğmesi yoktur.
+
+Seçenekler → Halklar ile Büyük Sefer puanlarını, kişisel katkıyı, iki halkın kalıcı etkilerini, geçen haftayı ve etkin bonusu incele. Büyük Sefer pazartesi 00.00 TSİ itibarıyla yenilenir. Bekleyen katkıyı ortak war.view işlemi kaydeder. Meydan’daki günlük halk yarışı ayrı kalır.
+
+`--siralama` iki karakter, iki klan, 32 tablo görünümü, yapay üyeler, filtreler, kapanışlar ve eski çerçeveyi sınar. Cihazda kendi satırına atlama, geri dönüş ve uzun adların çizimi açık.
+
 ### I24 · Klan üyeliği ve yetkiler
 
 Klan yönetiminde üye alımını doğrudan katılım veya başvuru olarak değiştir. Davetleri ve bekleyen başvuruları Klan bul ekranında, gelen başvuruları yetkili karakterle karargâhta aç. Davet için aynı halktan uygun bir yerel oyuncunun kartını kullan. Üyeler ekranında rütbe, çıkarma ve devir işlemleri hedefin kimliğine bağlıdır. Yetki ve kota bilgileri ortak klan kurallarından gelir. Üyelik girişte eşitlenince doğru ekrana dönülür.
@@ -357,6 +367,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `rRun`, `rVote`, `rVoteGo`, `rDecree` | Otağ → Haftalık seçim ve ferman | Cihazda metin, oy onayı ve hafta geçişi |
 | `rGrant`, `rGrantGo` | Irk Hazinesi veya oyuncu kartı → Ulufe ver → Posta | Cihazda tutar, geri tuşu ve teslim |
 | `marketSell`, `marketBuy` | Pazar ve İskele → İlanlarım veya Oyuncu ilanları | Cihazda fiyat, onay ve posta dönüşü |
+| `rankMenu`, `rank`, `rkPer`, `rkFac`, `rkFind` | Topluluk → Sıralama. Oyuncu ve klan tabloları, dönem, halk filtresi, kendi satırına atlama ve Büyük Sefer | Cihazda satır odağı, boyut değişimi ve filtre dönüşü |
 | `guildClear` | Klan bul → Ara → Temizle | Cihazda klavye ve filtre dönüşü |
 | `klSym`, `klPair`, `klCape`, `klBannerSave` | Sancak Direği → Sancak ve pelerin | Cihazda renk, amblem, boy ve tek onay |
 | `klHunt` | Topluluk veya Oba Avı → Av kademesi | İlk hasardan önce seçim ve gün değişimi |

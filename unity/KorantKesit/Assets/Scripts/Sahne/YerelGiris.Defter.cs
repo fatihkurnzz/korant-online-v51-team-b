@@ -24,7 +24,7 @@ namespace Korant.Sahne
             public int esyaId,gerek,akce,derece;
             public string nadirlik;
             public ParcalaTeklifi parcalaBedeli;
-            public bool takili,kusan;
+            public bool takili,kusan,benimSiram;
             public float ilerleme;
             public long son;
             public string ad,etiket,komut,hedef,uyari,metin,gorev;
@@ -105,9 +105,9 @@ namespace Korant.Sahne
             int yeni=DefterDuzeni.Adet(guvenli.height);
             if(yeni==listeAdedi) return;
             int ilk=sayfa*DefterDuzeni.Kapasite(bolum,listeAdedi);
-            if(secilenGorev!=null && icerik!=null)
+            if(icerik!=null && (secilenGorev!=null || ToplulukSorgusu.Siralama(bolum)))
             {
-                int i=Array.FindIndex(icerik.rows,s=>s.gorev==secilenGorev);
+                int i=Array.FindIndex(icerik.rows,s=>secilenGorev==null?s.benimSiram:s.gorev==secilenGorev);
                 if(i>=ilk && i<ilk+listeAdedi) ilk=i;
             }
             listeAdedi=yeni;
@@ -357,6 +357,8 @@ namespace Korant.Sahne
                     "yakutKarti"=>"Kartın ve günlük hakkın güncellendi.",
                     "mine"=>"Maden üretimi güncellendi.",
                     "hava" or "havaTakvim"=>"Yeni hava dilimi başladı.",
+                    "halkYarisi"=>"Büyük Sefer durumu güncellendi.",
+                    string yol when ToplulukSorgusu.Siralama(yol)=>"Yeni sıralama dönemi başladı.",
                     "merchant" or "iksir"=>"Günlük stok yenilendi.",
                     string yol when yol.StartsWith("tezgah:",StringComparison.Ordinal)=>"Tezgâh yenilendi. Ürünleri ve fiyatları kontrol et.",
                     "han"=>"İçecek etkisini ve çorba hakkını kontrol et.",
@@ -484,7 +486,7 @@ namespace Korant.Sahne
                     if(bolum=="haberler") ad=ad.Split('\n')[0];
                     if(ad.Length>32) ad=ad.Substring(0,char.IsHighSurrogate(ad[30])?30:31)+"…";
                 }
-                bool odak=secilenGorev!=null && s?.gorev==secilenGorev;
+                bool odak=s?.benimSiram==true || (secilenGorev!=null && s?.gorev==secilenGorev);
                 satirMetin[i].color=odak?Altin:Color.white;
                 satirMetin[i].text=odak?"› "+ad:ad;
                 satirTus[i].SetActive(!string.IsNullOrEmpty(s?.etiket));
@@ -508,6 +510,26 @@ namespace Korant.Sahne
             if((bolum is "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
                 bolum.StartsWith("ahir:",StringComparison.Ordinal) || bolum.StartsWith("tezgah:",StringComparison.Ordinal)) &&
                 DonemBitti(Simdi)) { await DonemYenile(); return; }
+            if(ToplulukSorgusu.Siralama(bolum))
+            {
+                if(DonemBitti(Simdi)) { await DonemYenile(); return; }
+                if(s.hedef=="siramiBul")
+                {
+                    int kendi=Array.FindIndex(icerik.rows,x=>x.benimSiram);
+                    if(kendi>=0) { sayfa=DefterDuzeni.Sayfa(bolum,kendi,listeAdedi); Doldur(); }
+                    return;
+                }
+            }
+            if(bolum.StartsWith("siraSec:",StringComparison.Ordinal) && ToplulukSorgusu.Siralama(s.hedef))
+            {
+                // Aynı panonun filtrelerini değiştirirken eski listeleri geri yığınına ekleme.
+                if(await Getir(s.hedef,true) && gecmis.Count>0 && ToplulukSorgusu.Siralama(gecmis.Peek().key))
+                {
+                    gecmis.Pop();
+                    ust.SetActive(gecmis.Count>0);
+                }
+                return;
+            }
             if(bolum=="tezgah:taki" && s.hedef=="takiIlan")
             {
                 pazarArama.Kapat();

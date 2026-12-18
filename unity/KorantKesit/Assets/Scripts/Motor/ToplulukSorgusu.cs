@@ -129,8 +129,23 @@ namespace Korant.Motor
             _=>null
         };
 
+        public static bool Siralama(string k)=>k=="siralama" || k?.StartsWith("siralama:",StringComparison.Ordinal)==true;
+
+        static string SiraOku(string k)
+        {
+            var m=Regex.Match(k,@"\A(siralama|siraSec):(p|c):(now|d|w|m):(0|1)\z");
+            if(!m.Success) throw new ArgumentException("Geçersiz sıralama seçimi.");
+            if(m.Groups[1].Value=="siraSec") return null;
+            string tur=m.Groups[2].Value, donem=m.Groups[3].Value;
+            string halk=m.Groups[4].Value=="1"?"true":"false";
+            if(donem=="now")
+                return "{\"type\":\""+(tur=="p"?"rank.top":"clan.top")+"\",\"fac\":"+halk+"}";
+            return "{\"type\":\"rank.period\",\"kind\":\""+tur+"\",\"per\":\""+donem+"\",\"fac\":"+halk+"}";
+        }
+
         public static string Oku(string k)
         {
+            if(k.StartsWith("siralama:",StringComparison.Ordinal) || k.StartsWith("siraSec:",StringComparison.Ordinal)) return SiraOku(k);
             if(k=="diyarAkisi") return "{\"type\":\"ann.feed\",\"since\":0}";
             if(OtagSayfasi(k)) return "{\"type\":\"realm.view\"}";
             if(k.StartsWith("ulufe:",StringComparison.Ordinal)) throw new ArgumentException("Geçersiz ulufe alıcısı.");
@@ -172,7 +187,7 @@ namespace Korant.Motor
                 return "{\"type\":\"chat.list\",\"ch\":\""+h.kanal+"\""+alici+"}";
             }
             string tur=k switch {
-                "ozel"=>"chat.convs","siralama"=>"rank.top",
+                "ozel"=>"chat.convs","siralama"=>"rank.top","halkYarisi"=>"war.view",
                 "diyarHarita" or "diyarDurum" or "diyarNufus"=>"realm.map",
                 "haberler"=>"news.list","bildirimler"=>"notif.list","yakutKarti"=>"pay.view", "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
                 "baskin" or "baskinSira" or "baskinOdul"=>"baskin.view",

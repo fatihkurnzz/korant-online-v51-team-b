@@ -427,7 +427,7 @@ function topluluk(p,key,now,row,link,data) {
       link(p.clan?'Klanım':'Klan bul',p.clan?'k_hq':'klan');
       if(p.clan && can(p.clanTag?.r,'hunt')) link('Oba Avı · İlk hasardan önce kademe seç','k_avSec');
       if(!p.clan&&p.lvl>=UNLOCK.clan) row('Klan kur · '+CLAN.cost+' Akçe','Ad seç',null,'yaz:klan',CLAN.cost+' Akçe karşılığında klan kurulsun mu?');
-      link('Oyuncu sıralaması','siralama');
+      link('Sıralama · Oyuncular, klanlar ve halklar','siralama');
       return 'Topluluk';
     case 'k_avSec': return avKademesi(p,now,row,link);
     case 'posta':
@@ -449,10 +449,6 @@ function topluluk(p,key,now,row,link,data) {
       for(const x of data.out) row(x.name+' · Bekliyor','Geri çek',{type:'friend.cancel',id:x.id},'','İstek geri çekilsin mi?');
       if(!data.in.length&&!data.out.length&&!data.friends.length&&!data.blocked.length) row('Henüz arkadaş veya bekleyen istek yok.');
       return 'Arkadaşlar';
-    case 'siralama':
-      data.top.forEach((x,i)=>link((i+1)+'. '+x.name+' · '+x.rating+' puan'+(x.me?' · Sen':''),'kart:'+x.id));
-      if(!data.top.length) row('Sıralama henüz boş.');
-      return 'Yerel sıralama';
     case 'kart': {
       const x=data.card,id=x.id,r=x.rel,bot=String(id).startsWith('bot:');
       row((bot?'Yapay oyuncu':x.me?'Sen':'Yerel karakter')+' · Sv. '+x.lvl+' · Güç '+x.power);
