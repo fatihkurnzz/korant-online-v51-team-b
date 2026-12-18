@@ -1117,7 +1117,11 @@ function place() {
         [F.x + F.w + gap, cl(cy - bh / 2, pad, H - bh - pad)], [F.x - bw - gap, cl(cy - bh / 2, pad, H - bh - pad)]];
       if (g.side === 'left') opts.unshift(opts.pop()); // P26 N3: önce hedefin solu (VS'de düşman kartı üstte-sağda kalır)
       const inside = ([a, b]) => a >= pad && b >= pad && a + bw <= W - pad && b + bh <= H - pad;
-      let fit = opts.find(inside);
+      // NEON-V3-03: hazırlık ekranında balon Oto/Seri düğmelerini ve kahraman/rakip künyesini örtmesin.
+      const koru = [...document.querySelectorAll('#win:not([hidden]) :is([data-a="vsAuto"], [data-a="sweep"], .duel-id, .vs2-pl)')].filter(vis).map(lrect);
+      const serbest = ([a, b]) => koru.every(k => a + bw <= k.x || k.x + k.w <= a || b + bh <= k.y || k.y + k.h <= b);
+      if (koru.length) { const tY = (rbox('#win:not([hidden]) :is(.duel-top, header)')?.y ?? 0) + (rbox('#win:not([hidden]) :is(.duel-top, header)')?.h ?? 0) + pad; opts.push([pad, tY], [W - bw - pad, tY]); }
+      let fit = opts.find(pos => inside(pos) && serbest(pos)) || opts.slice(0, 4).find(inside);
       if (!fit) {
         // Dar alanda oku kaldırıp hedefe yaklaş. En son, hedefle en az kesişen köşeyi seç.
         arrowRoom = false;

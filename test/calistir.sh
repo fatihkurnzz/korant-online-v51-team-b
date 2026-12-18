@@ -132,6 +132,8 @@ if [ "${1:-}" = tarayici ]; then
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/p8_v3.js" $r "$LOG/p8_v3_$r.json" >"$LOG/p8_v3_$r.txt" 2>&1 && sonuc "Tarayıcı P8 V3 $r (görev yönü, dar ekran)" GECTI || sonuc "Tarayıcı P8 V3 $r" KALDI; done
   # P8 NEON-V3-01 kök neden: efekt ışığı imleci kademe yüksek → orta inince dizinin dışında kalıyordu (kaynak modüller)
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/p8_isik.js" "$LOG/p8_isik.json" >"$LOG/p8_isik.txt" 2>&1 && sonuc "Tarayıcı P8 efekt ışığı kademe geçişi" GECTI || sonuc "Tarayıcı P8 efekt ışığı kademe geçişi" KALDI
+  # P8 NEON-V3-03 doğal öğretici akışı (667×375, iki halk): VS balonu Oto/Sv. üstüne binmez, Otomatik ≥ 11 px, 1-2 Otomatik savaşı, 4/13 Sefer ✕
+  for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/neon_v3_03.js" "$PORT" $r 667 375 "$LOG/neon_v3_03_$r" >"$LOG/neon_v3_03_$r.json" 2>"$LOG/neon_v3_03_$r.txt" && sonuc "Tarayıcı NEON-V3-03 $r (doğal öğretici akışı)" GECTI || sonuc "Tarayıcı NEON-V3-03 $r" KALDI; done
   # Bu test dosya deposunu (DD_FILE) doğrular: DATABASE_URL ortamda kalırsa sunucu kalıcı PG'ye bağlanır ve önceki koşunun kayıtlarına takılır.
   # V7: sunucu kipi tarayıcı turu, 14.12 kullanıcı kararıyla kaldırılan şifre/giriş ekranını (#giris) kullanıyor; çevrimiçi ürün V7'de
   # ertelendi. Adım çalıştırılamaz: geçti SAYILMAZ (HATA=1). Sunucu kurallarının kendisi yukarıdaki sunucu+PG testlerinde koşar.
