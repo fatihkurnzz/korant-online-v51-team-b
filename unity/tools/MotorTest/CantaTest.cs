@@ -179,6 +179,14 @@ static class CantaTest
         p["yakut"]=731;
         p["stones"][0]=79;
         var sirala=new CantaSirasi();
+        foreach(string adim in new[]{"bar","hunt","carsi","merchant"})
+            Kontrol(sirala.SilahYolu(0,adim) && !sirala.SilahYolu(1,adim),"Silah yolu / "+adim);
+        foreach(string adim in new string[]{null,"","equip","child","worm","chat"})
+            Kontrol(!sirala.SilahYolu(0,adim),"Öğretici dışı yönlendirme / "+adim);
+        sirala.Degistir(true);
+        Kontrol(!sirala.TumTurler && !sirala.SilahYolu(0,"hunt"),"Boş filtre öğretici göstermemeli");
+        sirala.Hepsi();
+        Kontrol(sirala.TumTurler && sirala.SilahYolu(0,"hunt"),"Tür filtresini temizle");
         JsonNode Liste(int donus=0)=>JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",an,sirala.Sorgu(donus)));
         int[] Kimlikler(JsonNode sayfa)=>sayfa["rows"].AsArray().Select(x=>(int)x["esyaId"]).ToArray();
         string sabit=motor.DepoJson();

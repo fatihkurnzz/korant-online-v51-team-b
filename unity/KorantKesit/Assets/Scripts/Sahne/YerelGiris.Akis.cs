@@ -24,10 +24,10 @@ namespace Korant.Sahne
         string[] metinler;
         const string Yol = "Assets/Scenes/YerelSavas.unity";
         static readonly string[] Giris = {
-            "Sis çöktüğünde rün taşları uyanır. Başkente varmadan önce kılıcının ağırlığını burada tartmalısın.",
+            "Sis çöktüğünde rün taşları uyanır. Başkente giden yolu Kül Kurtları tutmuş.",
             "Kragmir'in ocakları ile Elentha'nın surları arasında eski yeminler yeniden sınanıyor.",
             "Şu ağaçların gölgesinde kıpırdayanı duyuyor musun? Kül kokusu taşıyan bir avcı yaklaşıyor.",
-            "Silahını kavra. İlk darbeni burada indir ki başkentin kapıları sana açık kalsın."
+            "Kül Kurdu saldırıyor! Sıra sana geldiğinde bir yetenek seç ve kurdu hedef al."
         };
 
         GameObject Figür(Texture2D t,float x,float y,float w,float h)
@@ -137,7 +137,7 @@ namespace Korant.Sahne
             if(anlat)
             {
                 metinler=kazandi?new[]{
-                    "Kül Kurdu yere serildi. Postundaki kor sönmeden ilk ganimetini al; bu orman sana borcunu ödedi.",
+                    "Kül Kurdu yere serildi. Postundaki kor sönüyor. Artık geçit açık.",
                     halk==1?"Ateşin sönmedi. Şimdi Kragmir'in ocaklarına in — demir seni çağırıyor.":"Yeminin sağlam. Şimdi Elentha'nın surlarına yürü — sancak seni bekliyor."
                 }:Giris;
                 satirNo=0;

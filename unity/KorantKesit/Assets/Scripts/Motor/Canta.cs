@@ -37,6 +37,9 @@ namespace Korant.Motor
         static readonly string[] Kod={"deger","sv","yeni"};
         static readonly string[] Ad={"Değer","Seviye","Yeni"};
         int filtre,sira;
+        public bool TumTurler=>filtre==0;
+        public bool SilahYolu(int adet,string adim) =>
+            TumTurler && adet==0 && (adim is "bar" or "hunt" or "carsi" or "merchant");
         public string FiltreAdi=>Tur[filtre];
         public string SiraAdi=>Ad[sira];
         public void Hepsi()=>filtre=0;

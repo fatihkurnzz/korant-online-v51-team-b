@@ -52,6 +52,11 @@ static class Program
             BeceriBilgisiTest.Sina(Kok,moduller,ornek);
             if(Array.IndexOf(args,"--iksir")>=0) return 0;
         }
+        if(args.Length==0 || Array.IndexOf(args,"--web-guncel")>=0)
+        {
+            WebGuncelTest.Sina(Kok,moduller).GetAwaiter().GetResult();
+            if(Array.IndexOf(args,"--web-guncel")>=0) return 0;
+        }
         if (Array.IndexOf(args, "--oturum") >= 0) { YerelTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--sonuc") >= 0) { YerelSavasTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--oda") >= 0)

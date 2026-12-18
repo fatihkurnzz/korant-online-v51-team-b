@@ -691,7 +691,7 @@ function panel(p,key,now,data) {
       if(!step) {row('Öğretici sona erdi.');break;}
       const need=TUT_NEED[step], hazir=!need||need.ok(p);
       if(step==='bar'||step==='hunt') {
-        if(!hazir) row(step==='bar'?'Savaş çubuğunu kullan':'Zaferler  ·  '+p.stats.wins+'/'+TUT_HUNT,'Savaşa gir',{type:'battle.start',stage:'1-1'});
+        if(!hazir) row(step==='bar'?'Bir savaş kazan ya da iksir kullan.':'Zaferler  ·  '+p.stats.wins+'/'+TUT_HUNT,'Savaşa gir',{type:'battle.start',stage:'1-1'});
       }
       if(step==='carsi') row('Işınlanma Kapısı ile Yemin Pazarı’na git.','Pazara git',{type:'tut.next',s:t.s+1});
       if(step==='merchant'&&!hazir) link('Halvor’dan sınıfına uygun silah satın al.','merchant');

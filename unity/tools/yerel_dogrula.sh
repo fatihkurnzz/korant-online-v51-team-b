@@ -20,6 +20,9 @@ done
 for p in ArayuzTest SavasArayuzTest; do
   dotnet test -c Release "unity/tools/$p"
 done
+# Android eklentilerinin kural sınıfları (BelgeOkuma: belge seçimi/okuma, UyariKurali: bildirim teslimi) JVM'de.
+# Android API'si kullanan kısımlar derlenmez; cihazdaki belge seçici ve bildirim sonucu yerine geçmez.
+unity/tools/AndroidTest/jvm_sina.sh
 if [[ "${1:-}" == --android ]]; then
   : "${UNITY_EDITOR:?Unity 6000.0.47f1 yolu gerekli}"
   mkdir -p unity/Derleme/Android

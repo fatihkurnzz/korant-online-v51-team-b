@@ -24,7 +24,7 @@ namespace Korant.Sahne
         GameObject cantaAlan, esyaIslem, satTus, parcalaTus, orsTus, deneTus;
         Text esyaAd, esyaBilgi;
         readonly CantaSirasi cantaSirasi=new CantaSirasi();
-        GameObject cantaSeridi;
+        GameObject cantaSeridi, silahYolu, filtreyiAc;
         Text cantaBaslik,filtreAdi,siraAdi;
         RawImage cantaKahraman;
         int seciliEsya, seciliYuva;
@@ -79,6 +79,11 @@ namespace Korant.Sahne
             esyaIslem=EsyaTusu(kok,"",.035f,.018f,.37f,Canta.IslemBoy,()=>Calistir(()=>SatirSec(seciliYuva)));
             satTus=EsyaTusu(kok,"Sat",.15f,.018f,.125f,Canta.IslemBoy,()=>Kaldir(true));
             parcalaTus=EsyaTusu(kok,"Parçala",.28f,.018f,.16f,Canta.IslemBoy,()=>Kaldir(false));
+            silahYolu=EsyaTusu(kok,"Öğreticiye dön",.018f,.12f,.405f,Canta.IslemBoy,()=>Ac("rehber"));
+            filtreyiAc=EsyaTusu(kok,"Tümünü göster",.018f,.12f,.405f,Canta.IslemBoy,()=>{
+                cantaSirasi.Hepsi();
+                Calistir(()=>Getir("canta",true));
+            });
             kok=tum;
             for(int i=0;i<YuvaSayisi;i++)
             {
@@ -399,7 +404,11 @@ namespace Korant.Sahne
             cantaAlan.SetActive(true);
             tekAlan.SetActive(toplu==null);
             topluAlan.SetActive(toplu!=null);
-            cantaSeridi.SetActive(bolum=="canta" && toplu==null);
+            bool tekCanta=bolum=="canta" && toplu==null;
+            cantaSeridi.SetActive(tekCanta);
+            bool yonlendir=tekCanta && cantaSirasi.SilahYolu(icerik.rows.Length,icerik.step);
+            silahYolu.SetActive(yonlendir);
+            filtreyiAc.SetActive(tekCanta && !cantaSirasi.TumTurler && icerik.rows.Length==0);
             if(bolum=="canta" && toplu==null)
             {
                 konu.text="";
@@ -408,7 +417,7 @@ namespace Korant.Sahne
                 filtreAdi.text="Tür · "+cantaSirasi.FiltreAdi;
                 siraAdi.text="Sırala · "+cantaSirasi.SiraAdi;
                 dip.text=icerik.cantaBakiye;
-                bildirim.text=icerik.cantaBilgi;
+                bildirim.text=yonlendir ? "İlk silahını Yemin Pazarı’nda Halvor’dan al." : icerik.cantaBilgi;
             }
             var t=onizleme;
             cantaKahraman.texture=t;
