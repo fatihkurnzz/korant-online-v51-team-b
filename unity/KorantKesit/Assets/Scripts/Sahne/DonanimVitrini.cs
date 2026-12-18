@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Korant.Motor;
 using Korant.Savas;
 using UnityEngine;
@@ -26,18 +27,66 @@ namespace Korant.Sahne
         int? parmak;
         float sonAn;
 
-        public void Ac(SinifGorselHaritasi harita,DonanimPlani plan,ErisimAyarlari ayar,Action yedek)
+        GlbOnbellegi yuklu;
+        int istek;
+        DonanimParcasi[] beklenen;
+
+        public void Ac(SinifGorselHaritasi harita,DonanimPlani plan,ErisimAyarlari ayar,Action yedek,
+            MonoBehaviour sahip,Action hazir)
         {
             Kapat();
             int katman=LayerMask.NameToLayer("Preview");
             var ana=Camera.main;
             if(!harita || katman<0 || !ana || (ana.cullingMask & (1<<katman))!=0) return;
             if(!harita.DonanimBul(plan,out var kayit)) return;
-            var sablon=kayit.Tanim.Prefab.GetComponent<DonanimTakimi>();
+
 
             erisim=ayar;
             portre=yedek;
             alan=GetComponent<RawImage>();
+            if(kayit.Tanim.Prefab)
+            {
+                var kopya=Instantiate(kayit.Tanim.Prefab.GetComponent<DonanimTakimi>());
+                Kur(kayit,plan,kopya,katman);
+            }
+            else sahip.StartCoroutine(Yukle(istek,kayit,plan,katman,hazir));
+        }
+
+        IEnumerator Yukle(int no,SinifGorselHaritasi.Kayit kayit,DonanimPlani plan,int katman,Action hazir)
+        {
+            var model=new GameObject("Ekipman askısı");
+            model.SetActive(false);
+            var glb=new GlbOnbellegi();
+            try
+            {
+                string adres=kayit.Tanim.ModelAdresi;
+                yield return glb.Yukle(adres);
+                if(!this || istek!=no || !glb.Yuklu(adres))yield break;
+                var sonuc=new bool[1];
+                yield return glb.Ornekle(adres,model.transform,sonuc);
+                if(!this || istek!=no || !sonuc[0])yield break;
+                var anim=model.GetComponentInChildren<Animation>(true);
+                if(anim && anim.GetClip("idle"))anim.GetClip("idle").SampleAnimation(anim.gameObject,0);
+                var kopya=ElDonanimi.Kur(model.transform,plan);
+                if(!kopya)yield break;
+                yuklu=glb;
+                model=null;
+                Kur(kayit,plan,kopya,katman);
+                if(takim && beklenen!=null)
+                {
+                    Goster(beklenen);
+                    hazir();
+                }
+            }
+            finally
+            {
+                if(model)Destroy(model);
+                if(yuklu!=glb)glb.Dispose();
+            }
+        }
+
+        void Kur(SinifGorselHaritasi.Kayit kayit,DonanimPlani plan,DonanimTakimi kopya,int katman)
+        {
             sahne=new GameObject("Çanta önizlemesi");
             sahne.SetActive(false);
             sahne.transform.position=Vector3.down*500;
@@ -45,7 +94,8 @@ namespace Korant.Sahne
             var yon=Alt("Yön");
             yon.SetParent(eksen,false);
             yon.localRotation=Quaternion.Euler(0,kayit.Tanim.YonDuzeltme,0);
-            takim=Instantiate(sablon,yon,false);
+            takim=kopya;
+            takim.transform.SetParent(yon,false);
             takim.GorunusAta(plan.gorunus);
             foreach(var t in takim.GetComponentsInChildren<Transform>(true)) t.gameObject.layer=katman;
             foreach(var a in takim.GetComponentsInChildren<Animator>(true)) a.enabled=false;
@@ -108,6 +158,7 @@ namespace Korant.Sahne
 
         public bool Goster(DonanimParcasi[] parcalar)
         {
+            beklenen=parcalar;
             if(!takim) return false;
             takim.Goster(parcalar);
             kirli=true;
@@ -161,6 +212,10 @@ namespace Korant.Sahne
         {
             Birak();
             if(sahne) { sahne.SetActive(false); Destroy(sahne); }
+            istek++;
+            beklenen=null;
+            yuklu?.Dispose();
+            yuklu=null;
             sahne=null;
             kamera=null;
             takim=null;

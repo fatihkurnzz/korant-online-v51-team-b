@@ -103,7 +103,7 @@ namespace Korant.Sahne
             setAcik=false;
             farkAlan.SetActive(false);
             DokuAta(provaSimge,esyaResim[seciliYuva].texture as Texture2D);
-            vitrin.Ac(savasGorselleri,plan,erisim,PortreyeDon);
+            vitrin.Ac(savasGorselleri,plan,erisim,PortreyeDon,this,ModelHazir);
             DonanimGoster(teklif==null?plan.Onerilen:tercih);
         }
 
@@ -153,11 +153,14 @@ namespace Korant.Sahne
                 : (simdi?"Takılı hâli":donanim.takili?"Çıkarma denemesi":"Deneme · "+y.ad)+" · Eşyaların değişmez.";
             bildirim.text=bilgi+y.SetOzeti;
             if(vitrin.Goster(simdi?donanim.mevcut:y.parcalar))
-            {
-                DokuAta(provaPortre,null);
-                dip.text="Döndürmek için sürükle · Öne dönmek için iki kez dokun";
-            }
+                ModelHazir();
             else PortreyeDon();
+        }
+
+        void ModelHazir()
+        {
+            DokuAta(provaPortre,null);
+            dip.text="Döndürmek için sürükle · Öne dönmek için iki kez dokun";
         }
 
         void GorunumDegistir(bool set)

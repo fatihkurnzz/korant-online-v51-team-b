@@ -76,7 +76,9 @@ namespace Korant.Savas
             string sinif = OnekSinif + plan.sinif;
             string halk = sinif + ":" + plan.halk;
             return Uygun(halk + ":" + plan.cins, out bulunan) ||
-                Uygun(halk, out bulunan) || Uygun(sinif, out bulunan);
+                Uygun(halk, out bulunan) || Uygun(sinif, out bulunan) ||
+                (ElDonanimi.Destekler(plan) && (Bul(halk,out bulunan) || Bul(sinif,out bulunan)) &&
+                 !bulunan.Tanim.Prefab && bulunan.Tanim.ModelAdresi=="modeller/Xbot.glb");
         }
 
         /// <summary>Şablonun görünümü. Hiçbir şey bulunamazsa Tanim null (çağıran ilkel yedek kurar ve uyarır).</summary>

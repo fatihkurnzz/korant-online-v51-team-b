@@ -119,6 +119,10 @@ namespace Korant.Savas
                 solEl = solKol != null ? solKol.Find("El") : null;
             }
 
+            // Boya ve beden ölçümüne silah dahil edilmez. Aynı soketler Çanta'da kullanılır.
+            if (c.Donanim!=null && t && !t.Prefab && (ilkel || !ElDonanimi.Kur(model,c.Donanim)))
+                Debug.LogWarning("[Savas] Silah için gerekli GLB el kemikleri bulunamadı.");
+
             // ---- bağlantı noktaları ----
             var noktalar = new Transform[BaglantiNoktalari.Sayi];
             var tanimlar = t != null && t.BaglantiNoktalari != null && t.BaglantiNoktalari.Length > 0 ? t.BaglantiNoktalari : BaglantiNoktasiTanimi.Varsayilan();

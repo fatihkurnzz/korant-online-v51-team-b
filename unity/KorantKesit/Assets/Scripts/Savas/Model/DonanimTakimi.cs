@@ -123,6 +123,7 @@ namespace Korant.Savas
         public void Goster(DonanimParcasi[] takim)
         {
             // Birden çok taban aynı parçayı kullanabilir.
+            if(TryGetComponent<ElDonanimi>(out var el)) el.Esle(takim);
             gorunen.Clear();
             YuzeyleriGeriVer();
             foreach(var s in secenekler)
