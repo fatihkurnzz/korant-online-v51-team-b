@@ -28,6 +28,11 @@ static class Program
         Kok = KokBul();
         if (Array.IndexOf(args,"--uyum")>=0) { YerelAyarSina(); return Hata==0?0:1; }
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
+        if (args.Length==0 || Array.IndexOf(args,"--apk-test")>=0)
+        {
+            AndroidPaketTest.Sina(Sa);
+            if (args.Length!=0) return 0;
+        }
         var moduller = ModulleriYukle();
         if(args.Length==0 || Array.IndexOf(args,"--aktar")>=0 || Array.IndexOf(args,"--yerel")>=0)
         {

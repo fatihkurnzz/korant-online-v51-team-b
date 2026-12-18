@@ -59,18 +59,17 @@ namespace Korant.SahneEditor
             sahneler.Insert(0, new EditorBuildSettingsScene(SahneYolu, true));
             EditorBuildSettings.scenes = sahneler.ToArray();
 
-            OyuncuAyarlari();
-            GirdiAyari();
+            AndroidAyarlari("Korant Kesit");
             ShaderlariEkle();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[Kesit] Sahne kuruldu: " + SahneYolu + " · Play'e basabilirsiniz.");
         }
 
-        static void OyuncuAyarlari()
+        internal static void AndroidAyarlari(string ad)
         {
             PlayerSettings.companyName = "Korant";
-            PlayerSettings.productName = "Korant Kesit";
+            PlayerSettings.productName = ad;
 
             // Yalnız yatay
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
@@ -86,6 +85,7 @@ namespace Korant.SahneEditor
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, ManagedStrippingLevel.Minimal);
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Standalone, ManagedStrippingLevel.Minimal);
+            GirdiAyari();
         }
 
         /// <summary>Kesit eski Input Manager'ı (StandaloneInputModule) kullanır. Input System paketi yokken

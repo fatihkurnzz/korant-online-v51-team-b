@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../KorantKesit/Assets/Scripts/Motor/*.cs" Link="Motor/%(Filename)%(Extension)" />
+    <Compile Include="../../KorantKesit/Assets/Editor/AndroidPaket.cs" Link="Editor/AndroidPaket.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Jint" Version="4.18.2" />
