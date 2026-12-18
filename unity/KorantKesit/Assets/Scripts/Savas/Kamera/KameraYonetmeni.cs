@@ -190,9 +190,13 @@ namespace Korant.Savas.Kamera
             bool tekeTek = takim != null && takim.Count == 2 && takim[0] && takim[1] &&
                 takim[0].Sahnede && takim[1].Sahnede;
             _birimSayisi = takim?.Count ?? 0;
-            float kx = tekeTek ? 2.7f : enAzKutu.x;
-            float ky = tekeTek ? 1.65f : enAzKutu.y;
-            float kz = tekeTek ? .62f : enAzKutu.z;
+            // Küçük grupta boş arka sırayı çıkart. Tüm dolu yuvalar ayrıca ölçülür.
+            bool kucuk = takim!=null && takim.Count>=3 && takim.Count<=4;
+            for(int i=0;kucuk && i<takim.Count;i++)
+                if(!takim[i] || !takim[i].Sahnede || takim[i].Boy>2.35f) kucuk=false;
+            float kx = tekeTek || kucuk ? 2.7f : enAzKutu.x;
+            float ky = tekeTek || kucuk ? 1.65f : enAzKutu.y;
+            float kz = tekeTek || kucuk ? .62f : enAzKutu.z;
             Vector3 o = Vector3.zero;   // dizilim dünya merkezine göre kurulur (A -X, B +X)
             _noktalar[n++] = V(o + new Vector3(-kx, 0f, -kz));
             _noktalar[n++] = V(o + new Vector3(kx, 0f, -kz));
@@ -221,6 +225,13 @@ namespace Korant.Savas.Kamera
                 aci.ustPay = Mathf.Max(aci.ustPay, .15f);
                 merkez = (takim[0].YuvaKonumu + takim[1].YuvaKonumu) * .5f + Vector3.up * .32f;
                 goz = merkez + new Vector3(-7.6f, 5.5f, -7.8f);
+            }
+            if(kucuk)
+            {
+                aci.altPay = Mathf.Max(aci.altPay,.29f);
+                aci.ustPay = Mathf.Max(aci.ustPay,.16f);
+                merkez = Vector3.up * .35f;
+                goz = merkez + new Vector3(-5.6f,4.9f,-9.2f);
             }
             _genel = KadrajHesabi.Hesapla(V(goz), V(merkez), _enBoy, _noktalar, n, aci);
             _genelHazir = true;

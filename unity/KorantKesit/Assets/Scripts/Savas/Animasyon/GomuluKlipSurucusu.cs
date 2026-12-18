@@ -26,9 +26,15 @@ namespace Korant.Savas
                 var ad = (AnimasyonAdi)i;
                 var kayit = set.Kayit(ad);
                 string klip = set.GomuluKlip(ad);
+                var ek = "Korant_" + ad;
+                bool yerel = string.IsNullOrEmpty(klip) && animasyon.GetClip(ek);
+                if (yerel) klip = ek;
                 if (klip == null || animasyon.GetClip(klip) == null) continue;
                 _adlar[i] = klip;
                 _klipHizi[i] = kayit != null ? kayit.Hiz : 1f;
+                // Kaydın zaman çizelgesi değişmez. Yalnız görsel klibi bu süreye sığdır.
+                if (yerel && set.Zaman(ad).Sure > 0)
+                    _klipHizi[i] = animasyon.GetClip(klip).length / set.Zaman(ad).Sure;
                 var durum = animasyon[klip];
                 if (durum != null) durum.wrapMode = AnimasyonAdlari.Dongulu(ad) ? WrapMode.Loop : WrapMode.ClampForever;
                 _herhangi = true;

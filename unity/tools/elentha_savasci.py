@@ -1,0 +1,165 @@
+"""Korant web kaynaklarını değiştirmeden aynı iskeleti ve klipleri Unity için paketler."""
+import base64
+import json
+from pathlib import Path
+import struct
+import math
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / 'oyun-son/models'
+OUTPUT = ROOT / 'unity/KorantKesit/Assets/StreamingAssets/modeller/ElenthaSavasci.glb'
+
+def blob(uri):
+    return base64.b64decode(uri.split(',', 1)[1], validate=True)
+
+def read(g, index):
+    a = g['accessors'][index]
+    v = g['bufferViews'][a['bufferView']]
+    data = blob(g['buffers'][v['buffer']]['uri'])
+    code = {5120:'b',5121:'B',5122:'h',5123:'H',5125:'I',5126:'f'}[a['componentType']]
+    width = {'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+    unpack = struct.Struct('<' + code * width)
+    offset = v.get('byteOffset',0) + a.get('byteOffset',0)
+    values = [unpack.unpack_from(data, offset+i*v.get('byteStride',unpack.size)) for i in range(a['count'])]
+    if a.get('normalized'):
+        limit = {'b':127,'B':255,'h':32767,'H':65535}[code]
+        return [tuple(max(-1,x/limit) for x in row) for row in values]
+    return values
+
+def tangents(attrs,indices):
+    def sub(a,b):return tuple(x-y for x,y in zip(a,b))
+    def dot(a,b):return sum(x*y for x,y in zip(a,b))
+    def cross(a,b):return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+    def unit(a):return tuple(x/math.sqrt(dot(a,a)) for x in a)
+    points,uv=attrs['POSITION'],attrs['TEXCOORD_0']
+    tangent=[[0,0,0] for _ in points]
+    other=[[0,0,0] for _ in points]
+    for k in range(0,len(indices),3):
+        i,j,l=(v[0] for v in indices[k:k+3])
+        x,y=sub(points[j],points[i]),sub(points[l],points[i])
+        u,v=sub(uv[j],uv[i]),sub(uv[l],uv[i])
+        den=u[0]*v[1]-u[1]*v[0]
+        if abs(den)<1e-12:continue
+        for index in (i,j,l):
+            for dim in range(3):
+                tangent[index][dim]+=(v[1]*x[dim]-u[1]*y[dim])/den
+                other[index][dim]+=(u[0]*y[dim]-v[0]*x[dim])/den
+    for n,t,b in zip(attrs['NORMAL'],tangent,other):
+        vec=sub(t,[v*dot(n,t) for v in n])
+        if dot(vec,vec)<1e-14:vec=cross(n,(0,1,0) if abs(n[1])<.9 else (1,0,0))
+        vec=unit(vec)
+        yield (*vec, -1 if dot(cross(n,vec),b)<0 else 1)
+
+def time_keys(clip,keys):
+    # 240 aralıklı kılıç ucu izlemi. Klibin giriş ve çıkışını koru.
+    # Kaynak vuruşunu görsel çizelgedeki VurusAni noktasına taşı.
+    anchors={'attack':(15/36,.45),'special':(139/240,.55)}
+    if clip not in anchors:return keys
+    original,target=anchors[clip]
+    end=keys[-1][0]
+    def remap(t):
+        f=t/end
+        return end*(f*target/original if f<=original else target+(f-original)*(1-target)/(1-original))
+    return [(remap(t),) for t, in keys]
+
+def build():
+    source = json.loads((SOURCE/'characters/paket.json').read_bytes())['characters/paladin.json']
+    clips = json.loads((SOURCE/'anims/paket.json').read_bytes())
+    g = {key:source[key] for key in ('materials','samplers','nodes','scene','scenes')}
+    # İki ten ağı düğümünü dönüşümsüz ana kökün yanına taşı.
+    root=g['nodes'][0]
+    for i in list(root['children']):
+        if 'skin' in g['nodes'][i]:
+            root['children'].remove(i)
+            g['scenes'][0]['nodes'].append(i)
+    g.update(asset={'version':'2.0','generator':'Korant V51'}, meshes=[], skins=[], textures=[], images=[],
+             bufferViews=[], accessors=[], animations=[])
+    data = bytearray()
+    def view(raw):
+        i = len(g['bufferViews'])
+        g['bufferViews'].append(dict(buffer=0,byteLength=len(raw),byteOffset=len(data)))
+        data.extend(raw)
+        data.extend(bytes(-len(data)%4))
+        return i
+    def write(rows, kind, fmt='f', bounds=False):
+        pack = struct.Struct('<'+fmt*len(rows[0]))
+        raw = b''.join(pack.pack(*x) for x in rows)
+        a = dict(bufferView=view(raw),type=kind,count=len(rows),componentType={'f':5126,'H':5123}[fmt])
+        if bounds:
+            a.update(min=list(map(min,zip(*rows))),max=list(map(max,zip(*rows))))
+        g['accessors'].append(a)
+        return len(g['accessors'])-1
+    # Ayrı ortam ışığı olmayan yerlerde de zırh dokusunun tonlarını koru.
+    for mat in g['materials']:
+        metal = mat['pbrMetallicRoughness']
+        metal['roughnessFactor'] = .47
+        mat['emissiveTexture'] = dict(metal['baseColorTexture'])
+        mat['emissiveFactor'] = [.53,.59,.72]
+    for img in source['images']:
+        # glTFast'in standart PNG yolu. Kaynak piksel boyutu ve alfa kanalı korunur.
+        raw = subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-frames:v','1','-vf','setsar=1','-pix_fmt','rgba','-c:v','png',
+                              '-threads','1','-f','image2pipe','pipe:1'],input=blob(img['uri']),stdout=subprocess.PIPE,check=True).stdout
+        g['images'].append(dict(name=img['name'],mimeType='image/png',bufferView=view(raw)))
+    for tex in source['textures']:
+        g['textures'].append(dict(source=tex['extensions']['EXT_texture_webp']['source'],sampler=tex['sampler']))
+    for skin in source['skins']:
+        ibm = write(read(source,skin['inverseBindMatrices']),'MAT4')
+        g['skins'].append(dict(skin,inverseBindMatrices=ibm))
+    for mesh in source['meshes']:
+        primitives = []
+        for prim in mesh['primitives']:
+            attrs={}
+            decoded={}
+            for key,i in prim['attributes'].items():
+                vals=read(source,i)
+                if key=='WEIGHTS_0':
+                    vals=[tuple(x/sum(row) for x in row) for row in vals]
+                if key=='NORMAL':
+                    vals=[tuple(x/sum(y*y for y in row)**.5 for x in row) for row in vals]
+                decoded[key]=vals
+                attrs[key]=write(vals,source['accessors'][i]['type'],'H' if key=='JOINTS_0' else 'f', key=='POSITION')
+            indices=read(source,prim['indices'])
+            attrs['TANGENT']=write(list(tangents(decoded,indices)),'VEC4')
+            for index in attrs.values():
+                g['bufferViews'][g['accessors'][index]['bufferView']]['target']=34962
+            tri=write(indices,'SCALAR','H')
+            g['bufferViews'][g['accessors'][tri]['bufferView']]['target']=34963
+            primitives.append(dict(attributes=attrs,indices=tri,material=prim['material']))
+        g['meshes'].append(dict(name=mesh['name'],primitives=primitives))
+    target = {n['name']:i for i,n in enumerate(g['nodes'])}
+    for clip,name in [('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
+                      ('hit','Korant_Vurulma'),('death','Korant_Olum'),('victory','agree')]:
+        origin=clips['anims/'+clip+'.json']
+        anim=origin['animations'][0]
+        samplers,channels,times=[],[],{}
+        for channel in anim['channels']:
+            bone=origin['nodes'][channel['target']['node']]['name']
+            path=channel['target']['path']
+            key=anim['samplers'][channel['sampler']]
+            if key['input'] not in times:
+                times[key['input']]=write(time_keys(clip,read(origin,key['input'])),'SCALAR',bounds=True)
+            values=read(origin,key['output'])
+            if path=='translation' and bone=='mixamorig:Hips':
+                # Yatay konumu motor belirliyor. Web'deki klip sabitlemesi ile aynı.
+                values=[(values[0][0],v[1],values[0][2]) for v in values]
+            if path=='rotation':
+                values=[tuple(x/sum(y*y for y in row)**.5 for x in row) for row in values]
+            out=write(values,origin['accessors'][key['output']]['type'])
+            channels.append(dict(sampler=len(samplers),target=dict(node=target[bone],path=path)))
+            samplers.append(dict(input=times[key['input']],output=out,interpolation=key['interpolation']))
+        g['animations'].append(dict(name=name,channels=channels,samplers=samplers))
+    g['buffers']=[dict(byteLength=len(data))]
+    header=json.dumps(g,separators=(',',':')).encode()
+    header+=b' '*(-len(header)%4)
+    return struct.pack('<4sIII4s',b'glTF',2,28+len(header)+len(data),len(header),b'JSON')+header+struct.pack('<I4s',len(data),b'BIN\0')+data
+
+if __name__=='__main__':
+    result=build()
+    if sys.argv[1:]==['--denetle']:
+        if not OUTPUT.is_file() or OUTPUT.read_bytes()!=result:sys.exit('Elentha GLB güncel değil')
+    elif not sys.argv[1:]:
+        OUTPUT.write_bytes(result)
+    else:sys.exit('elentha_savasci.py [--denetle]')
+    print(OUTPUT.name,len(result))

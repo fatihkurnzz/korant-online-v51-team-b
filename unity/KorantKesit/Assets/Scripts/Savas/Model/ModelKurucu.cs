@@ -16,6 +16,8 @@ namespace Korant.Savas
         public static IEnumerator Kur(GorunumCozumu c, Transform ebeveyn, SavasAyarlari ayar, GlbOnbellegi glb, BirimGorunumu[] sonuc)
         {
             var t = c.Tanim;
+            var adres = t ? ElDonanimi.Adres(c.Donanim,t.ModelAdresi) : null;
+            bool dokulu = adres == ElDonanimi.Elentha;
             var kok = new GameObject("Birim:" + c.Anahtar);
             kok.transform.SetParent(ebeveyn, false);
             var bg = kok.AddComponent<BirimGorunumu>();
@@ -44,13 +46,13 @@ namespace Korant.Savas
                 }
                 modelVar = true;
             }
-            else if (t != null && !string.IsNullOrEmpty(t.ModelAdresi) && glb != null)
+            else if (t != null && !string.IsNullOrEmpty(adres) && glb != null)
             {
-                yield return glb.Yukle(t.ModelAdresi);
+                yield return glb.Yukle(adres);
                 var b = new bool[1];
-                if (glb.Yuklu(t.ModelAdresi)) yield return glb.Ornekle(t.ModelAdresi, model, b);
+                if (glb.Yuklu(adres)) yield return glb.Ornekle(adres, model, b);
                 modelVar = b[0];
-                if (!modelVar) Debug.LogWarning("[Savas] " + c.Anahtar + ": model yüklenemedi (" + (glb.Hata(t.ModelAdresi) ?? t.ModelAdresi) + "), ilkel gövde kullanılıyor");
+                if (!modelVar) Debug.LogWarning("[Savas] " + c.Anahtar + ": model yüklenemedi (" + (glb.Hata(adres) ?? adres) + "), ilkel gövde kullanılıyor");
             }
             if (!modelVar)
             {
@@ -63,7 +65,9 @@ namespace Korant.Savas
             {
                 animator = model.GetComponentInChildren<Animator>(true);
                 legacy = model.GetComponentInChildren<Animation>(true);
-                if (t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
+                if (dokulu && legacy && legacy.GetClip("idle"))
+                    legacy.GetClip("idle").SampleAnimation(legacy.gameObject,0);
+                if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
             var tutuslar = ilkel ? null : model.GetComponentsInChildren<CiftElTutus>(true);
@@ -75,7 +79,8 @@ namespace Korant.Savas
             bool dortAyak = t != null && t.Prefab && animator && !animator.isHuman &&
                 (t.YerTutucuSekli == YerTutucuSekli.DortAyakli || c.Anahtar == SinifGorselHaritasi.KulKurdu ||
                  c.Anahtar == SinifGorselHaritasi.OnekMob + "small_bandicoot");
-            var sinir = Sinir(model, tutuslar, dortAyak, out bool sinirVar);
+            bool olculdu = dortAyak || (dokulu && !ilkel);
+            var sinir = Sinir(model, tutuslar, olculdu, out bool sinirVar);
             float hamBoy = sinirVar && sinir.size.y > 0.01f ? sinir.size.y : (ilkel ? ilkelSonuc.Boy : 1.8f);
             float olcek = hedefBoy / hamBoy * (c.Olcek > 0f ? c.Olcek : 1f);
             // Uzun gövdeli bir yaratığı insansı hedef boyuna büyütmek burun ve kuyruğu
@@ -86,9 +91,9 @@ namespace Korant.Savas
                 bg.OneTasma = Mathf.Max(0f, (sinir.max.z - model.position.z) * olcek - .38f);
             model.localScale = model.localScale * olcek;
             // Modelin tüm eksenlerini aynı oranda büyüttük. Doğru ölçüyü tekrar örnekleme.
-            if (!dortAyak) sinir = Sinir(model, tutuslar, false, out sinirVar);
-            if (sinirVar) model.position += Vector3.up * ((kok.transform.position.y - sinir.min.y) * (dortAyak ? olcek : 1f));
-            float boy = !dortAyak && sinirVar ? sinir.size.y : hamBoy * olcek;
+            if (!olculdu) sinir = Sinir(model, tutuslar, false, out sinirVar);
+            if (sinirVar) model.position += Vector3.up * ((kok.transform.position.y - sinir.min.y) * (olculdu ? olcek : 1f));
+            float boy = !olculdu && sinirVar ? sinir.size.y : hamBoy * olcek;
 
             // ---- kemikler ----
             Transform omurga = null, sagKol = null, solKol = null, bas = null, sagEl = null, solEl = null;

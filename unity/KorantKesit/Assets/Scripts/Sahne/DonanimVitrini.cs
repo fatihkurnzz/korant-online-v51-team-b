@@ -59,7 +59,7 @@ namespace Korant.Sahne
             var glb=new GlbOnbellegi();
             try
             {
-                string adres=kayit.Tanim.ModelAdresi;
+                string adres=ElDonanimi.Adres(plan,kayit.Tanim.ModelAdresi);
                 yield return glb.Yukle(adres);
                 if(!this || istek!=no || !glb.Yuklu(adres))yield break;
                 var sonuc=new bool[1];
@@ -122,7 +122,7 @@ namespace Korant.Sahne
             kamera.transform.localRotation=Quaternion.Euler(0,180,0);
             kamera.orthographic=true;
             kamera.farClipPlane=7;
-            kamera.backgroundColor=Color.clear;
+            kamera.backgroundColor=new Color(.045f,.061f,.09f,1f);
             kamera.clearFlags=CameraClearFlags.SolidColor;
             kamera.allowMSAA=false;
             kamera.allowHDR=false;
@@ -174,6 +174,8 @@ namespace Korant.Sahne
             bool dusuk=KaliteYonetici.Kademe==KaliteKademesi.Dusuk;
             var (en,boy)=DonanimKamerasi.Boyut(Mathf.RoundToInt(rect.width*oran),Mathf.RoundToInt(rect.height*oran),dusuk);
             if(en==0 || boy==0) return;
+            // Yalnız kadraj değiştiğinde çizilen küçük kartta metal kenarları örnekle.
+            if(!dusuk && Mathf.Max(en,boy)<=256) { en*=2;boy*=2; }
             if(!hedef || hedef.width!=en || hedef.height!=boy || !hedef.IsCreated())
             {
                 Birak();

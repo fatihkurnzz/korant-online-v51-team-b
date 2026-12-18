@@ -7,6 +7,13 @@ namespace Korant.Savas
     // GLB el soketleri için ortak üretici. Yerleşik prefab setleri önceliklidir.
     public sealed class ElDonanimi : MonoBehaviour
     {
+        public const string Elentha="modeller/ElenthaSavasci.glb";
+        public static string Adres(DonanimPlani p,string normal)
+        {
+            return p!=null && p.halk=="sancak" && p.sinif=="warrior" && p.cins=="m"
+                && normal=="modeller/Xbot.glb" ? Elentha : normal;
+        }
+
         const string Kilic="w:sword:0";
         readonly List<Material> boyalar=new List<Material>();
         Mesh bicim;
@@ -23,7 +30,7 @@ namespace Korant.Savas
                 (p.cins!="m" && p.cins!="f") || (p.halk!="sancak" && p.halk!="ocak")) return false;
             var g=p.gorunus;
             if(g!=null && (g.gender!=p.cins || g.cls!=p.sinif || g.race!=p.halk))return false;
-            bool bulundu=false;
+            bool bulundu=Adres(p,"modeller/Xbot.glb")==Elentha;
             bool Tam(DonanimParcasi[] set)
             {
                 if(set==null || set.Length>2)return false;
@@ -51,11 +58,14 @@ namespace Korant.Savas
             el.Boya(new Color32(118,131,144,255),.53f,.48f);
             el.Boya(new Color32(197,143,77,255),.53f,.48f);
             el.Boya(new Color32(85,44,29,255),.05f,.27f);
-            el.Sag=el.Bagla(sag,1);
-            el.Sol=el.Bagla(sol,-1);
+            bool metre=Adres(plan,"modeller/Xbot.glb")==Elentha;
+            el.Sag=el.Bagla(sag,1,metre);
+            el.Sol=el.Bagla(sol,-1,metre);
             var takim=kok.gameObject.AddComponent<DonanimTakimi>();
             takim.halk=plan.halk;takim.sinif=plan.sinif;takim.cins=plan.cins;
-            takim.kadraj=new Bounds(new Vector3(0,.9f,0),new Vector3(1.48f,2,1.48f));
+            takim.kadraj=metre
+                ? new Bounds(new Vector3(0,.81f,0),new Vector3(1.14f,1.78f,1.14f))
+                : new Bounds(new Vector3(0,.9f,0),new Vector3(1.48f,2,1.48f));
             takim.secenekler=new[]{
                 new DonanimTakimi.Secenek{yuva="wr",taban=Kilic,parca=el.Sag.gameObject},
                 new DonanimTakimi.Secenek{yuva="wl",taban=Kilic,parca=el.Sol.gameObject}};
@@ -69,15 +79,24 @@ namespace Korant.Savas
             if(m.HasProperty("_Metallic"))m.SetFloat("_Metallic",metal);
             if(m.HasProperty("_Smoothness"))m.SetFloat("_Smoothness",parlak);
         }
-        Transform Bagla(Transform el,int taraf)
+        Transform Bagla(Transform el,int taraf,bool metre)
         {
             var nesne=new GameObject("Kısa Kılıç");
             var t=nesne.transform;
             t.SetParent(el,false);
-            // Xbot bilekleri santimetre, bıçak metre. İşaret parmağı tarafı uçtur.
-            t.localPosition=new Vector3(7.8f*taraf,-3.25f,-.65f);
-            t.localRotation=Quaternion.LookRotation(Vector3.down,new Vector3(.12f*taraf,0,1));
-            t.localScale=Vector3.one*100;
+            if(metre)
+            {
+                // Elentha avucu +Y yönünde. Başparmak tarafı sağ elde -X, solda +X.
+                t.localPosition=new Vector3(.009f*taraf,.086f,.027f);
+                t.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(-taraf,.04f,0));
+            }
+            else
+            {
+                // Xbot bilekleri santimetre, bıçak metre. İşaret parmağı tarafı uçtur.
+                t.localPosition=new Vector3(7.8f*taraf,-3.25f,-.65f);
+                t.localRotation=Quaternion.LookRotation(Vector3.down,new Vector3(.12f*taraf,0,1));
+                t.localScale=Vector3.one*100;
+            }
             nesne.AddComponent<MeshFilter>().sharedMesh=bicim;
             nesne.AddComponent<MeshRenderer>().sharedMaterials=boyalar.ToArray();
             nesne.SetActive(false);
