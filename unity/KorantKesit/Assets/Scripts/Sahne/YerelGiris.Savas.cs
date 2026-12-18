@@ -28,7 +28,22 @@ namespace Korant.Sahne
             var tuval=alan.GetComponentInParent<Canvas>();
             var ana=SceneManager.GetActiveScene();
             if (ev) ev.gameObject.SetActive(false);
-            if (kamera) kamera.gameObject.SetActive(false);
+            // Yükleme birkaç kare sürebilir. Şehir kamerası çizimi durdurur ama
+            // savaşın dinleyicisi hazır olana kadar ses kesilmez.
+            if (kamera) kamera.enabled=false;
+            AudioListener savasKulagi=null;
+            void SesDevret(Scene yeni, LoadSceneMode kip)
+            {
+                if (kapandi || !kamera || kip!=LoadSceneMode.Additive || yeni.path!=Yol) return;
+                foreach(var kok in yeni.GetRootGameObjects())
+                {
+                    var dinleyici=kok.GetComponentInChildren<AudioListener>();
+                    if(!dinleyici || !dinleyici.isActiveAndEnabled) continue;
+                    savasKulagi=dinleyici;
+                    kamera.gameObject.SetActive(false);
+                    break;
+                }
+            }
             tuval.gameObject.SetActive(false);
             long id=ekran;
             int pid=oyuncu;
@@ -46,6 +61,7 @@ namespace Korant.Sahne
             string hata=null;
             try
             {
+                SceneManager.sceneLoaded+=SesDevret;
 #if UNITY_EDITOR
                 var yukle=UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
                     Yol,new LoadSceneParameters(LoadSceneMode.Additive));
@@ -140,12 +156,18 @@ namespace Korant.Sahne
             }
             finally
             {
+                SceneManager.sceneLoaded-=SesDevret;
                 if(oyuncuPortresi) Destroy(oyuncuPortresi);
                 if(kurtPortresi) Destroy(kurtPortresi);
                 if (!kapandi)
                 {
                     ses.Kes();
                     ses.Muzik(null);
+                    if (kamera)
+                    {
+                        if (savasKulagi) savasKulagi.enabled=false;
+                        kamera.gameObject.SetActive(true);
+                    }
                     SceneManager.SetActiveScene(ana);
                     var s=SceneManager.GetSceneByPath(Yol);
                     if (s.IsValid() && s.isLoaded)
@@ -153,7 +175,7 @@ namespace Korant.Sahne
                         var bosalt=SceneManager.UnloadSceneAsync(s);
                         while (bosalt!=null && !bosalt.isDone) await Task.Yield();
                     }
-                    if (kamera) kamera.gameObject.SetActive(true);
+                    if (kamera) kamera.enabled=true;
                     if (ev) ev.gameObject.SetActive(true);
                     if (tuval) tuval.gameObject.SetActive(true);
                 }

@@ -693,6 +693,12 @@ function panel(p,key,now,data) {
       if(step==='bar'||step==='hunt') {
         if(!hazir) row(step==='bar'?'Bir savaş kazan ya da iksir kullan.':'Zaferler  ·  '+p.stats.wins+'/'+TUT_HUNT,'Savaşa gir',{type:'battle.start',stage:'1-1'});
       }
+      // Görevin adı ve sıradaki eylem görünür kalır. Durum yalnız kayıtlı ilerlemeden okunur.
+      if(hazir && step==='bar') row('Savaş çubuğu tamam. Şimdi avı bitir.');
+      if(hazir && step==='hunt') row('Av tamamlandı. Yemin Pazarı’nda Halvor seni bekliyor.');
+      if(hazir && step==='merchant') row('Halvor’dan silahını aldın. Çantandan kuşan.');
+      if(hazir && step==='equip') row('Sırada Küçük Bran var. Yardımına ihtiyacı var.');
+      if(hazir && step==='worm') row('Dev Solucan yenildi! Nessa’yı Bran’a götür.');
       if(step==='carsi') row('Işınlanma Kapısı ile Yemin Pazarı’na git.','Pazara git',{type:'tut.next',s:t.s+1});
       if(step==='merchant'&&!hazir) link('Halvor’dan sınıfına uygun silah satın al.','merchant');
       if(step==='equip'&&!hazir) link('Yeni silahını kuşan.','canta');
@@ -702,7 +708,7 @@ function panel(p,key,now,data) {
         baslik='Kurtarma günlüğü';
         row('1. Halvor’dan sınıfına uygun silahı alıp kuşandın.');
         row('2. Dev Solucan’ı yendin. Nessa kurtuldu.');
-        row('3. Bran ile Nessa kavuştu. Onları Yemin Pazarı’na götür.');
+        row('3. Bran ile Nessa Yemin Pazarı’nda kavuştu.');
       }
       if(step==='skills') link('Yeteneklerini ve savaş düzenini incele.','skills');
       if(step==='quests') link('Günlük görevlerden bir ödül al.','quests');

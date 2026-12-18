@@ -327,6 +327,9 @@ static class MenuTest
                 {
                     await Tik("rehber","Savaşa gir"); await Savas(); continue;
                 }
+                if(adim is "bar" or "hunt" or "worm")
+                    Bekle(rows.Length>=2 && rows[0].GetProperty("ad").GetString().Length>12 &&
+                        rows[^1].GetProperty("etiket").GetString()=="İlerle","Tamamlanan savaşın sonucu · "+adim);
                 switch(adim)
                 {
                     case "carsi":
