@@ -93,6 +93,8 @@ static class AnaGorevTest
         Yap(Al(1),"claimed");
         Bekle(Tus(Satir(Adim(1))[0])=="Alındı" && Yol(Satir("ana")[0])==Adim(4) &&
               Git(2)=="canta" && Git(3)=="karakter" && Git(4)=="asama:0:1","Ödül sonrası öncelik");
+        var iz=Menu("hud")["hud"]["takip"]["ana"];
+        Bekle(Ad(iz).Contains("5. aşamasında kaptanı yen") && Yol(iz)=="asama:0:1","Ana görev isteği");
         Kur(p=>{p["stages"]["1-5"]=3;p["stats"]["upFail"]=1;});
         Yap(Odul(4));
         Bekle(Git(6)=="canta" && Git(7)=="mine","Çanta ve maden");
@@ -128,6 +130,7 @@ static class AnaGorevTest
         Kur(p=>{for(int n=1;n<=64;n++) p["mq"]["done"]["m"+n.ToString("00")]=1;});
         Yukle();
         Bekle(((string)Menu("ana")["baslik"]).Contains("64/64") && Satir("anaHazir").All(x=>Komut(x)=="" && Yol(x)=="") &&
+            Yol(Menu("hud")["hud"]["takip"]["ana"])=="ana" &&
             Satir("gunluk")[0]["hedef"].ToString()=="" && Yol(Satir("gorevOzet")[0])=="ana" &&
             Satir("gorevOzet").All(x=>Komut(x)=="") && Satir(Adim(64)).All(x=>Komut(x)==""),
             "Tamamlanan kayıtta yeniden teklif");

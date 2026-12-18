@@ -16,6 +16,7 @@ namespace Korant.Sahne
             public int seviye,guc,enerji,azami,gorevHazir;
             public long akce,yakut,xp,hedef;
             public bool klan;
+            public TakipBilgisi takip;
         }
 
         public Texture2D[] sehirParcalari;
@@ -162,6 +163,7 @@ namespace Korant.Sahne
             savasTusu.targetGraphic=seritler[5];
             savasTusu.onClick.AddListener(()=>Ac("yol"));
             Yazi(savasYolu.transform,"Savaş",.11f,.12f,.78f,.76f,29,true);
+            TakipKur(kok);
             rehberTus=Tus(kok,"Öğretici",0,0,1,1,()=>Ac("rehber"));
         }
 
@@ -169,7 +171,7 @@ namespace Korant.Sahne
         {
             if(hatirlatTus && hatirlatTus.activeSelf) HatirlatBoyutu();
             if(merkezTus && merkezTus.activeSelf) MerkezBoyutu();
-            var s=yerlesim.Serit(guvenli.width,guvenli.height);
+            var s=TakipBoyutu();
             seritler[3].gameObject.SetActive(!yerlesim.SohbetGizli);
             for(int i=0;i<7;i++)
             {
@@ -199,6 +201,7 @@ namespace Korant.Sahne
         {
             if(rota==null || b==null) return;
             bilgiKutusu=b;
+            TakipYaz(b.takip);
             gorevDamgasi.SetActive(b.gorevHazir>0);
             gorevRozeti.text=b.gorevHazir.ToString();
             for(int i=0;i<5;i++) seritler[i].texture=sehirParcalari[2*i+halk];

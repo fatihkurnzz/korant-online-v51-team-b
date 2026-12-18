@@ -210,6 +210,10 @@ Toplu satışta seçilen örnekler tek tek işaretlenir. Kuşanılanlar dışar�
 
 ### I23 · Görev panoları ve Kader Çarkı
 
+Öğretici sonrasında başkentte ana görevin hedefi ve ilerlemesi portre altında görünür. Açma düğmesi yalnız teslim bekleyen günlük görevleri sayar. Genişletince hazır olanlar önce gelir, ardından ilerleme oranı en yüksek olanlar görünür. Eşitlikte içerik sırası korunur. Dört günlük hedef için yer yoksa iki hedef ve Tümü düğmesi kalır. Açık veya kapalı tercihi cihazda dd_qtrk anahtarına yazılır.
+
+Hazır veya kilitli günlük hedef, panoda ilgili satırı açar. Ana görev hazırsa adımın ayrıntısı açılır. İzleyici ödül vermez. Gün değişince boşta duran şehir görünümü yenilenir. Açık menü kendi zamanlayıcısını kullanır. Cihazda gün devri, dar ekran ve yeniden açılış kontrol edilecek.
+
 Şehirde Görevler simgesindeki rozet, öğretici bittikten sonra hazır ana ve günlük ödülleri sayar. Günlük giriş ve toplu ödül de sayıya dahildir. Haftalık ve aylık teslim sayıları defterde ayrı gösterilir. Tüm görevler görünümü ana seferi ve 21 dönem görevini altışar kartla gösterir. Günlük bonus zincirleri haftalık ve aylık panoda kalır.
 
 Karttan açılan panoda ilgili görev kimliği bulunur, dört veya beş satırlık düzende doğru sayfa açılır ve hedef işaretlenir. Oyuncu ödülü panoda alır. Geri dönüşte defterin önceki sayfası açılır. Dönem sınırında eski isteği yürütmeden önce liste yenilenir.
@@ -326,6 +330,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `payCard` | Kervan ve bildirim üzerinden etkin kartın günlük hakkı | Cihazda gün devri ve kayıt devamlılığı |
 | `hatirlatDenetle` → `mnBaskin`, `clanHisar`, `meydan` | Şehirden etkinlik ekranına dokunarak geçiş | Gerçek cihazda takvim ve güvenli alan |
 | `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |
+| `qboxToggle` | Başkentte görev izleyicisini açma ve küçültme, hazır günlük sayısı, hedef ve ilerleme | Cihazda tercih, yazı boyutu ve dokunma |
 | `questLog`, `logReturn`, `qlOpen` | Görev Defteri → Tüm görevler. İlgili dönem panosunda seçilen göreve gitme, eski sayfaya geri dönüş ve hazır ödül rozeti | Cihazda gösterge, gün sınırı ve boyut değişimi |
 | `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |
 | `kesif`, `kesifSure`, `kesifCik`, `kesifDon`, `kesifAl` | Keşif → Süre ve öngörü → Dönüş veya teslim | Üyelik ve süre sınırı |

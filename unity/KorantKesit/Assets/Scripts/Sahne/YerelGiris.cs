@@ -186,6 +186,7 @@ namespace Korant.Sahne
                 if(DonemBitti(an)) Calistir(DonemYenile);
                 else DonemSayaci(an);
             }
+            if(izlenen!=null && Simdi>=takipDene && MerkezUygun()) Calistir(TakipYenile);
             SureGuncelle();
             BildirimGuncelle();
             CihazGuncelle();

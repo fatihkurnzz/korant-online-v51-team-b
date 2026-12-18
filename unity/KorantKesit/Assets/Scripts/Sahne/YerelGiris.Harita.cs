@@ -70,6 +70,7 @@ namespace Korant.Sahne
         void HaritaAc(Oyuncu p)
         {
             gezgin=p;
+            izlenen=null;
             rehberTus.SetActive(p?.tut!=null && string.IsNullOrEmpty(p.tut.end));
             pencere.SetActive(false);
             harita.SetActive(p!=null);

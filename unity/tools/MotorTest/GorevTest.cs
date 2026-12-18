@@ -48,7 +48,8 @@ static class GorevTest
         JsonNode Sec(string k,string ad)=>Satir(k).Single(s=>((string)s["ad"]).Contains(ad));
         long Son(string k)=>(long)Menu(k)["yenile"];
         int Rozet()=>(int)Menu("hud")["hud"]["gorevHazir"];
-        Bekle(Rozet()==0,"Öğreticide rozet");
+        JsonNode Takip()=>Menu("hud")["hud"]["takip"];
+        Bekle(Rozet()==0 && Takip()==null,"Öğreticide rozet ve izleyici");
         Yap("{\"type\":\"tut.skip\"}");
         string Ad(JsonNode x)=>(string)x["ad"];
         string Yol(JsonNode x)=>(string)x["hedef"];
@@ -113,6 +114,36 @@ static class GorevTest
         Git("weekly","Boss","sefer");
         m.DepoYukle(acilis);
         var devir=Son("wheel");
+        string Sira(JsonNode t)=>string.Join(",",t["gunluk"].AsArray().Select(Kimlik));
+        var iz=Takip();
+        Bekle(Sira(iz)=="win,up,break,boss" && (int)iz["hazir"]==0 && (long)iz["son"]==devir &&
+            Ad(iz["ana"])=="Bir savaş kazan" && Yol(iz["ana"])==Yol(Satir("gorevOzet")[0]) &&
+            iz["gunluk"].AsArray().Select(Yol).SequenceEqual(new[]{"vs:0:1-1","anvil","canta","sefer"}) &&
+            m.DepoJson()==acilis,"Başkent görevleri ve giriş ödülü");
+        Kur(p=>{
+            var q=p["daily"]["q"];
+            q["win"]=3;q["up"]=2;q["arena"]=1;q["fish"]=1;
+            p["daily"]["qdone"]=new JsonObject{["break"]=true};
+        });
+        iz=Takip();
+        Bekle(Sira(iz)=="fish,up,win,arena" && (int)iz["hazir"]==1 && (bool)iz["gunluk"][0]["hazir"] &&
+            Yol(iz["gunluk"][0])=="quests" && Yol(iz["gunluk"][3])=="quests" &&
+            Tus(iz["gunluk"][2])=="3/5" && (double)iz["gunluk"][2]["ilerleme"]==.6 &&
+            iz["gunluk"].AsArray().All(x=>Komut(x)==null),"Teslim, oran, kilit ve odak");
+        Kur(p=>p["lvl"]=12);
+        Bekle(Yol(Takip()["gunluk"][3])=="arena","Açılan hedef");
+        var gunluk=Satir("gorevOzet").Where(x=>Yol(x)=="quests").Select(Kimlik).ToArray();
+        Kur(p=>{foreach(string id in gunluk) p["daily"]["q"][id]=100;});
+        iz=Takip();
+        Bekle((int)iz["hazir"]==9 && Sira(iz)=="win,up,boss,arena","Dördün ötesindeki hazır görevler");
+        Kur(p=>{foreach(string id in gunluk) p["daily"]["qdone"][id]=true;});
+        Bekle(Sira(Takip())=="" && (int)Takip()["hazir"]==0,"Hepsi alınmış");
+        an.Simdi=devir;
+        Yap("{\"type\":\"ping\"}");
+        Bekle(Sira(Takip())=="win,up,break,boss" && (int)Takip()["hazir"]==0 && (long)Takip()["son"]>devir,"İzleyicide yeni gün");
+        an.Simdi=1800000000000;
+        m.DepoYukle(acilis);
+        Console.WriteLine("İzleyici · "+halk+" · öncelik, kilit, teslim, gün devri ve kayıt değişmezliği geçti");
         Bekle(devir==Son("quests") && devir==Son("gorevOzet") && devir==Son("gunluk") && devir>an.Simdi,"Ortak günlük devir");
         Git("wheel","Ücretsiz ödüller","carkGunluk");
         Git("wheel","Parça ödülleri","carkParca");

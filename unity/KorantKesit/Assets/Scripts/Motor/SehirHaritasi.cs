@@ -72,7 +72,11 @@ namespace Korant.Motor
         {
             public readonly float Profil, Kaynak, Sohbet, Ust, Alt, Tus, Cubuk, Baslangic, Savas;
             readonly float sohbetX,savasX;
-            public Serit(float en,float boy,MenuYonu yon=MenuYonu.Orta,bool sohbetGizli=false)
+            public readonly int TakipSatir,TakipAdet;
+            readonly float takipEn,acKapat;
+            const float Ara=.004f;
+            public Serit(float en,float boy,MenuYonu yon=MenuYonu.Orta,bool sohbetGizli=false,
+                bool takip=false,int gunluk=-1)
             {
                 en=Math.Max(500,en);
                 boy=Math.Max(300,boy);
@@ -90,6 +94,26 @@ namespace Korant.Motor
                 Ust=Math.Max(.195f,88/boy);
                 Alt=Math.Max(.12f,54/boy);
                 Tus=Math.Max(.108f,44/boy);
+                // gunluk < 0 kapalı. Sıfır günlük kaldığında da Tümü erişilebilir.
+                TakipSatir=!takip?0:gunluk<=0?1:gunluk<=2 || 3*(Tus+Ara)>1-2*Ust?2:3;
+                takipEn=!takip?0:gunluk<0?Math.Max(.315f,210/en):.50f;
+                acKapat=Math.Max(.052f,44/en);
+                TakipAdet=!takip?0:gunluk<0?2:3+Math.Min(gunluk,2*(TakipSatir-1));
+            }
+
+            // 0 ana hedef, 1 aç/kapat, 2 defter, 3–6 günlük hedefler.
+            public (float x,float y,float w,float h) TakipAlani(int i)
+            {
+                float y=1-Ust-Ara-Tus;
+                float tum=TakipAdet>2?Math.Max(.078f,acKapat):0;
+                float yari=(takipEn-Ara)/2;
+                return i switch {
+                    0 => (0,y,takipEn-acKapat-Ara-(tum>0?tum+Ara:0),Tus),
+                    1 => (takipEn-acKapat,y,acKapat,Tus),
+                    2 => (takipEn-acKapat-Ara-tum,y,tum,Tus),
+                    >=3 and <=6 => ((i-3)%2*(yari+Ara),y-(1+(i-3)/2)*(Tus+Ara),yari,Tus),
+                    _ => throw new ArgumentOutOfRangeException(nameof(i))
+                };
             }
 
             public (float x,float y,float w,float h) Hatirlatma =>
@@ -116,6 +140,7 @@ namespace Korant.Motor
 
             public bool Bos(float x,float y,float w,float h)
             {
+                if(TakipSatir>0 && x<takipEn && y+h>1-Ust-TakipSatir*(Tus+Ara)) return false;
                 if(y<Alt || (Sohbet>0 && y<Ust && x<sohbetX+Sohbet && x+w>sohbetX)) return false;
                 return y+h<=1-Ust || (x>=Profil && x+w<=1-Kaynak && y+h<=1-Tus);
             }
@@ -155,9 +180,22 @@ namespace Korant.Motor
                 }
                 if(enIyi==float.MaxValue)
                 {
-                    // Aşırı kırpmada eski ekranın düğmeleri kalmasın. Boş orta alan iki sırayı alır.
-                    for(int n=0;n<Adet;n++)
-                        Kutu[n]=((n%6+.04f)/6,n<6?.505f:.495f-h,.92f/6,h);
+                    if(serit.TakipSatir==0)
+                    {
+                        for(int s=0;s<Adet;s++)
+                            Kutu[s]=((s%6+.04f)/6,s<6?.505f:.495f-h,.92f/6,h);
+                        return;
+                    }
+                    // Dar ekranda her sütunu sohbetin üstünden başlat. İzleyiciyi kapatma.
+                    int n=0;
+                    for(int j=0;j<8 && n<Adet;j++)
+                    {
+                        float solX=j/8f+.002f;
+                        float taban=serit.Bos(solX,serit.Alt,.121f,h)?serit.Alt:serit.Ust;
+                        for(float v=taban;n<Adet && serit.Bos(solX,v,.121f,h);v+=h+.004f)
+                            Kutu[n++]=(solX,v,.121f,h);
+                    }
+                    if(n!=Adet) throw new InvalidOperationException("Şehir levhaları sığmadı.");
                     return;
                 }
             }

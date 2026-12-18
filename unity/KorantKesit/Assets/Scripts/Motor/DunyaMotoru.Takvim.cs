@@ -196,6 +196,36 @@ function gunlukHazir(p) {
 function sehirGorevSayisi(p) {
   return p.tut?.end && p.daily?.q?mqReady(p)+gunlukHazir(p):0;
 }
+// İzleyicide sıra sayıları bölünmez. Uzun anlatımlarda yapılacak işi göster.
+function anaIstek(n) {
+  const kisa={m04:'Vahran Ovası’nın 5. aşamasında kaptanı yen',
+    m12:'Vahran Ovası’nın son Boss’unu yen',m13:'Meydan’da bir dövüş yap',
+    m24:'Kül Geçidi’nin son Boss’unu yen',m25:'Kül Geçidi’nin 5. aşamasına ulaş',
+    m26:'Toplam 100 düşman devir',m33:'Kızıl Bahar Meydanı’nın 1. aşamasını geç',
+    m41:'Kızıl Bahar Meydanı’nı bitir',m56:'Sisli Çukur’da Adsız’ı yen'};
+  return kisa[n.id]||String(n.acik||n.ad).split(';')[0].replace(/\.$/,'');
+}
+function sehirTakibi(p,now) {
+  if(!p.tut?.end || !p.daily?.q) return null;
+  const n=mqNextMain(p);
+  function kart(ad,c,need,hazir,hedef,gorev='') {
+    return {ad,etiket:hazir?'Ödül hazır':c+'/'+need,hazir,ilerleme:c/need,hedef,gorev};
+  }
+  const durum=n && mqState(p,n);
+  const ana=n?kart(anaIstek(n),mqProg(p,n),n.need,durum==='ready',
+    (durum==='open' && anaHedef(p,n))||'anaAdim:'+n.id):
+    {ad:'Ana sefer tamam',etiket:'',ilerleme:1,hedef:'ana'};
+  const liste=QUESTS.filter(q=>!p.daily.qdone?.[q.id]).map(q=>{
+    const c=CALC.questProgress(p,q);
+    return {q,c,hazir:c>=q.need};
+  });
+  liste.sort((a,b)=>b.hazir-a.hazir||b.c/b.q.need-a.c/a.q.need);
+  const gunluk=liste.slice(0,4).map(({q,c,hazir})=>{
+    const yol=hazir?'':gorevYolu(p,q.id)[1];
+    return kart(q.name,c,q.need,hazir,yol||'quests',q.id);
+  });
+  return {ana,gunluk,hazir:liste.filter(x=>x.hazir).length,son:nextDayAt(now)};
+}
 function gorevOzeti(p,rows,row) {
   function kart(tur,ad,n,hedef,alindi,yol,id) {
     const durum=alindi?'Alındı':n>=hedef?'Ödül hazır':n+'/'+hedef;
