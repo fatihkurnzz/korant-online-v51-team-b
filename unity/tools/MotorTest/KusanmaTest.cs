@@ -218,6 +218,13 @@ static class KusanmaTest
             Bekle((string)x["hedef"]=="profilEsya" && (string)x["komut"]=="" && (string)x["ikon"]==(string)s["ikon"] &&
                 ((string)s["ad"]).EndsWith((string)x["ad"],StringComparison.Ordinal),"Profil bağlantısı "+id);
             var detay=JsonNode.Parse(tekrar.Menu(kayit.ToJsonString(),"esyaAyrinti",env.Simdi,JsonSerializer.Serialize(new {id})));
+            if(zirh.Take(5).Contains(id))
+            {
+                var yuvalar=detay["setYuvalari"].Deserialize<SetYuvasi[]>(Alanlar);
+                Bekle(SetYuvasi.Sayac(yuvalar)=="Set 5/5" && yuvalar.Single(y=>y.secili).id==id,
+                    "Profilde kuşanılı set "+id);
+            }
+            else Bekle(detay["setYuvalari"]==null,"Profilde setsiz eşya "+id);
             Bekle((int)detay["id"]==id && (string)detay["ad"]==(string)x["etiket"],"Ayrıntı "+id);
         }
         Bekle(tekrar.DepoJson()==sabit && kartlar.Select(x=>(int)x["esyaId"]).Distinct().Count()==13,"Salt okunur ekipman");

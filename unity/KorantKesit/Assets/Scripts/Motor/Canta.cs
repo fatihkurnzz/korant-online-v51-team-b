@@ -51,6 +51,34 @@ namespace Korant.Motor
             Math.Max(0,orsDonusu).ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
     }
 
+    [Serializable]
+    public sealed class SetYuvasi
+    {
+        public string ad;
+        public bool secili;
+        public int id,arti;
+
+        public bool Takili=>id>0;
+        public string Etiket=>secili?ad+" · Seçili":ad;
+        public string Durum=>Takili?"Takılı":"Eksik";
+        public string Seviye=>Takili?"+"+arti:"—";
+
+        public static string Sayac(SetYuvasi[] yuvalar)
+        {
+            if(yuvalar==null || yuvalar.Length!=Canta.AyrintiSatir) return null;
+            int adet=0;
+            foreach(var y in yuvalar)
+                if(y.Takili) adet++;
+            return "Set "+adet+"/"+yuvalar.Length;
+        }
+
+        public string Aciklama(int incelenen)
+        {
+            if(!Takili) return "Bu yuvada set parçası eksik.";
+            return id==incelenen?"Bu eşya takılı.":"Bu yuvada aynı setten başka bir parça takılı.";
+        }
+    }
+
     public static class Canta
     {
         public const int Kapasite = 15;

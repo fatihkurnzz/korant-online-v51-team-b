@@ -109,6 +109,8 @@ Bir parmak Onayla üzerindeyken diğer parmakla muska, köz veya takı yuvasın�
 
 Çantada bir eşya seçip **Dene** ile takılı hâli ve deneme sonucunu karşılaştır. İki uygun yuva varsa ikisini de seçebilirsin. Takılı bir eşyada çıkarma denemesi sunulur. Bu ekranda komut gönderilmez. Gerçek değişiklik için çantaya geri dönüp kuşanma veya çıkarma işlemini kullan.
 
+Çantada **Ayrıntı**, Büyük Örs’te **Önizle** veya profilde takılı parçayı aç. Zırh setinde simgenin yanındaki **Set 2/5** gibi bir sayaç etkin parçaları gösterir. Sayaca dokununca beş yuvadaki durum ve takılı parçaların güçlendirme seviyeleri açılır. Seçili satır incelenen eşyanın yuvasıdır. Aynı yuvada bu setten başka bir örnek varsa altta belirtilir. Başka kademeden zırh giyilen bir yuva bu sette eksik görünür. **Nitelikler** ile kaldığın sayfaya dönersin.
+
 **Farklar** seçilen yuva için gelen eşyadan çıkacak tüm parçaların değerlerini düşer. Örneğin iki elli bir kılıcı denerken hem sağ el hem kalkan hesaba katılır. Yüzdeler, işaretli değişimler ve yeni yan özellikler dörder satır gösterilir. Karakterin nihai gücü, set bonusları ve savaş katsayıları bu hesaba girmez. **Eşyalar** ile örnek listesine dönülür.
 
 **Setler** etkilenen zırhları sınıf ve kademeye göre gruplar. Aynı kademenin farklı adlı parçaları birlikte sayılır. Her grupta şimdiki ve deneme sonrası etkin parça sayısını, 2, 4 ve 5 parça etkilerini görürsün. Kademe değiştirirken diğer seti görmek için sayfa çevir. Açılan ve kapanan bonuslar ayrı sayılır. Sürümde Hız askıdaysa o etki özete katılmaz. Bu görünümde ekipman ve kayıt değişmez.

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Korant.Motor;
 
@@ -55,7 +56,9 @@ static class EsyaAyrintiTest
         }
         Kontrol(adet.All(n=>n>0),"Eksik nadirlik");
         Console.WriteLine("Çanta ve Büyük Örs · derece işareti ve adı · "+string.Join(" / ",adet)+" GEÇTİ");
-        int tavan=0, uzun=0, satirSayisi=0;
+        var alanlar=new JsonSerializerOptions { IncludeFields=true };
+        SetYuvasi[] Set(JsonNode d)=>d["setYuvalari"]?.Deserialize<SetYuvasi[]>(alanlar);
+        int tavan=0, uzun=0, satirSayisi=0, setAdedi=0;
         foreach(var ornek in ornekler)
         {
             var it=ornek["it"];
@@ -70,6 +73,15 @@ static class EsyaAyrintiTest
             Kontrol(bilgi.Contains("Bağlı, pazara konamaz")==(it["nt"]!=null) &&
                 (setAdi.Length>0?bilgi.Contains(setAdi+" seti"):!bilgi.Contains(" seti")) &&
                 (yan>0?bilgi.Contains(yan+" yan nitelik"):!bilgi.Contains("yan nitelik")),b+" işaret açıklaması");
+            var yuvalar=Set(d);
+            if(setAdi.Length>0)
+            {
+                setAdedi++;
+                Kontrol(SetYuvasi.Sayac(yuvalar)=="Set 0/5" && yuvalar.Single(x=>x.secili).ad==
+                    ((string)d["yuva"]).Split(" · ")[0] && yuvalar.All(y=>y.Durum=="Eksik" && y.Seviye=="—"),
+                    b+" boş set ve seçili yuva");
+            }
+            else Kontrol(yuvalar==null && SetYuvasi.Sayac(yuvalar)==null,b+" gereksiz set");
             var satirlar=d["satirlar"].AsArray();
             var degerler=satirlar.Where(x=>!((string)x["ad"]).StartsWith("Gerekli ")).ToArray();
             Kontrol(satirlar.Count-degerler.Length==(int)ornek["sart"],b+" kuşanma şartları");
@@ -91,7 +103,7 @@ static class EsyaAyrintiTest
                 b+" boş veya eksik nitelik sayfası");
             if(son>0) uzun++;
         }
-        Kontrol(ornekler.Count==702 && tavan>0 && uzun>0,"Katalog kapsamı");
+        Kontrol(ornekler.Count==702 && setAdedi==220 && tavan>0 && uzun>0,"Katalog kapsamı");
         JsonObject Ornek(int id,string b,int plus)=>new JsonObject {["id"]=id,["b"]=b,["p"]=plus,["g"]=0};
         p["items"]=new JsonArray(Ornek(52,"w:lance:0",2),Ornek(53,"w:lance:0",3),
             Ornek(54,"a:priest:0:chest",1),Ornek(55,"j:belt:2:1",3));
@@ -109,6 +121,27 @@ static class EsyaAyrintiTest
         Kontrol((string)Detay(54)["siniflar"]=="Şaman","Kragmir sınıfı");
         Kontrol(((string)Detay(55)["ad"]).EndsWith("+3") && (string)Detay(55)["hedef"]=="En yüksek",
             "Eski tavan üstü eşya");
+        // Düşük seviyede dahi ayrıntı okunur. Başka sınıf/kademe ve setsiz zırh katkı sağlamaz.
+        p["lvl"]=1;
+        p["items"]=new JsonArray(Ornek(60,"a:warrior:7:helm",1),Ornek(61,"a:warrior:7:helm:1",4),
+            Ornek(62,"a:warrior:7:chest",2),Ornek(63,"a:warrior:6:legs",3),
+            Ornek(64,"a:mage:7:gloves",1),Ornek(65,"u:chitin_w_boots",1));
+        p["heroes"]["h0"]["eq"]=new JsonObject
+            {["helm"]=61,["chest"]=62,["legs"]=63,["gloves"]=64,["boots"]=65};
+        var detay=Detay(60);
+        var set=Set(detay);
+        Kontrol(((string)detay["durum"]).StartsWith("Gerekli seviye") && SetYuvasi.Sayac(set)=="Set 2/5" &&
+            set.Select(y=>y.ad).SequenceEqual(new[]{"Baş","Gövde","Bacak","El","Ayak"}) &&
+            set.Select(y=>y.id).SequenceEqual(new[]{61,62,0,0,0}),"Aynı grup ve farklı adlar");
+        Kontrol(set[0].Etiket=="Baş · Seçili" && set[0].Durum=="Takılı" && set[0].Seviye=="+4" &&
+            set[0].Aciklama(60)=="Bu yuvada aynı setten başka bir parça takılı." &&
+            Set(Detay(61))[0].Aciklama(61)=="Bu eşya takılı." && set[1].Seviye=="+2","Aynı yuva farklı örnek");
+        p["heroes"]["h0"]["eq"]=new JsonObject {["chest"]=62};
+        var eksik=Set(Detay(60));
+        Kontrol(SetYuvasi.Sayac(eksik)=="Set 1/5" && eksik[0].Aciklama(60)=="Bu yuvada set parçası eksik." &&
+            ((string)Detay(64)["durum"]).StartsWith("Sınıfın") && SetYuvasi.Sayac(Set(Detay(64)))=="Set 0/5",
+            "Yuva boşaldı ve sınıf engeli korundu");
+        Console.WriteLine($"T19/T41 · {setAdedi} set zırhı, beş yuva, sınıf ve seviye uyarısı, takılı ve başka örnek GEÇTİ");
         Kontrol(Detay(0).AsObject().Count==0 && Detay(999).AsObject().Count==0 && m.DepoJson()==ilk,
             "Eksik eşya ve salt okunur önizleme");
         Console.WriteLine($"T19/T41 · 702 eşya, {satirSayisi} nitelik ve şart satırı, {uzun} çok sayfalı, {tavan} tavanda, iki halk ve eski örnek GEÇTİ");

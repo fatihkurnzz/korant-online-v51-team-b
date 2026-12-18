@@ -226,6 +226,18 @@ function zirhSeti(b) {
   if(b.kind!=='armor' || !b.set) return '';
   return turkceSetAdlari[b.cls[0]+'|'+b.set]??b.set;
 }
+// Web setSection ile aynı gruplama. Seçili parçanın yuvası dolu olsa
+// bile başka kademeden bir parça bu setin sayısına katkı sağlamaz.
+function setYuvalari(p,b) {
+  const takili=gearItems(p,mainId(p)).filter(it=>{
+    const x=itemBase(it.b);
+    return x.kind==='armor' && x.set && x.cls[0]===b.cls[0] && x.tier===b.tier;
+  });
+  return ESYA.ARMOR_SLOTS.map(slot=>{
+    const parca=takili.find(it=>itemBase(it.b).slots.includes(slot));
+    return {ad:yuvaAdi(slot),secili:b.slots.includes(slot),id:parca?.id||0,arti:parca?.p||0};
+  });
+}
 // Eşya başına istek. Dolu çantada yalnız açılan örneğin niteliklerini hesapla.
 function esyaAyrinti(p,id) {
   if(!Number.isSafeInteger(id) || id<=0) return {};
@@ -261,6 +273,7 @@ function esyaAyrinti(p,id) {
   const setAdi=zirhSeti(b), yan=ESYA.subCount(it);
   return {id,ad:esyaAdi(it.b)+' +'+it.p, derece:GRADES[gradeOf(it.b,it.g)].name+(it.r?' · Su verilmiş':''),
     siniflar, yuva:(b.hands===2?'Çift el':b.slots.map(yuvaAdi).join(' / '))+' · Sv. '+b.req,
+    setYuvalari:setAdi?setYuvalari(p,b):undefined,
     isaret:[setAdi?setAdi+' seti':'',yan?yan+' yan nitelik':'',
       it.nt?'Bağlı, pazara konamaz':''].filter(Boolean).join(' · '),
     durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
