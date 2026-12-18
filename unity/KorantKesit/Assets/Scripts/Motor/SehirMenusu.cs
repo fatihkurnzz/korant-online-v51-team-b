@@ -7,6 +7,8 @@ namespace Korant.Motor
         // İlk sütundaki hedeflerin sırası diyar-simgeleri içindeki zarf, kupa ve dişliyle aynı.
         static readonly string[] Hedefler={"posta","unvan","sesAyarlari","skills","sosyal","karakterSec"};
         public const int Adet=6;
+        // Arma soldaki beşte birlik alanı, metal süs sağ kenarı kaplar.
+        public const float BaslikEn=.59f, HavaX=.60f;
 
         // Yeni bir hedef eklendiğinde ya da aynı hedef iki kez geldiğinde standart listeyi koru.
         public static bool Sirala(int adet,Func<int,string> hedef,int[] satir)

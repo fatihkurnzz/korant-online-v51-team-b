@@ -356,6 +356,7 @@ namespace Korant.Sahne
                     "bakim"=>"Bakım süresi doldu.",
                     "yakutKarti"=>"Kartın ve günlük hakkın güncellendi.",
                     "mine"=>"Maden üretimi güncellendi.",
+                    "hava" or "havaTakvim"=>"Yeni hava dilimi başladı.",
                     "merchant" or "iksir"=>"Günlük stok yenilendi.",
                     string yol when yol.StartsWith("tezgah:",StringComparison.Ordinal)=>"Tezgâh yenilendi. Ürünleri ve fiyatları kontrol et.",
                     "han"=>"İçecek etkisini ve çorba hakkını kontrol et.",

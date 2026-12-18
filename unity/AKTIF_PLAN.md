@@ -208,6 +208,14 @@ Toplu satışta seçilen örnekler tek tek işaretlenir. Kuşanılanlar dışar�
 
 `--dukkan` iki halkı, geçici bakiyeleri, günlük sınırları, satışta örnek korumasını ve kayıt dönüşünü kapsar. Gerçek oyuncu kaydı ve cihaz görünümü açık kalır.
 
+### I22 · Saat ve hava tahmini
+
+Öğretici bitince şehir adının yanındaki saat ve hava adına dokunarak tahmini aç. Şehir adına dokunmak menüyü açmayı sürdürür. Saat, cihazın saat diliminden bağımsız olarak TSİ gösterir. Pano geçerli altı saatin kazancını ve bedelini, ardından gelecek dilimi gösterir. Tüm tahmin ile bugünün kalan dilimlerine ve yarına bakılabilir.
+
+Saat ve tahmin ortak oyun takvimini izler. Etki ve oranlar doğrudan oyun kurallarından okunur. Açık pano dilim değiştiğinde kendini yeniler. Şehirdeki saat için her dakika dünya sorgusu yapılmaz. Önbelleğin kapsamadığı bir saate dönülürse eski hava yerine Tahmin görünür.
+
+`--hava` iki halkta Node ve Jint sonuçlarını 12 sınırın öncesi ve sonrasında karşılaştırır. Maden, örs, gün devri, kayıt bütünlüğü ve UTC+3 saatini sınar. Gerçek cihazda başlık, arka plandan dönüş ve dokunma açık.
+
 ### I23 · Görev panoları ve Kader Çarkı
 
 Öğretici sonrasında başkentte ana görevin hedefi ve ilerlemesi portre altında görünür. Açma düğmesi yalnız teslim bekleyen günlük görevleri sayar. Genişletince hazır olanlar önce gelir, ardından ilerleme oranı en yüksek olanlar görünür. Eşitlikte içerik sırası korunur. Dört günlük hedef için yer yoksa iki hedef ve Tümü düğmesi kalır. Açık veya kapalı tercihi cihazda dd_qtrk anahtarına yazılır.
@@ -330,6 +338,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `payCard` | Kervan ve bildirim üzerinden etkin kartın günlük hakkı | Cihazda gün devri ve kayıt devamlılığı |
 | `hatirlatDenetle` → `mnBaskin`, `clanHisar`, `meydan` | Şehirden etkinlik ekranına dokunarak geçiş | Gerçek cihazda takvim ve güvenli alan |
 | `destan`, `destanSel`, `destanPlay`, `destanGo`, `destanPick`, `destanOutro`, `destanMemory`, `destanBack` | Destan, bölüm okuyucu, seçimler, sonsöz, karşı halkın anısı ve listeye dönüş | Cihazda savaş dönüşü, ses ve kayıttan devam |
+| `p23Hava`, `realmWeather` | Şehir saati → Hava durumu → Tüm tahmin. Etkiler, bedel ve altı saatlik dönemler | Cihazda şehir başlığı, gün geçişi ve arka plandan dönüş |
 | `qboxToggle` | Başkentte görev izleyicisini açma ve küçültme, hazır günlük sayısı, hedef ve ilerleme | Cihazda tercih, yazı boyutu ve dokunma |
 | `questLog`, `logReturn`, `qlOpen` | Görev Defteri → Tüm görevler. İlgili dönem panosunda seçilen göreve gitme, eski sayfaya geri dönüş ve hazır ödül rozeti | Cihazda gösterge, gün sınırı ve boyut değişimi |
 | `mqSel`, `mqGo`, `mqTrack`, `mqClaim` | Görev Defteri, Ana görevler, bölüm, ayrıntı ve hazır ödüller | Eksik ön koşuldan dönüş ve gerçek bildirim |

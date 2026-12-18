@@ -160,6 +160,9 @@ static class HaritaTest
                             }
                         }
                     }
+                    var baslik=serit.Alan(1);
+                    Kontrol(SehirMenusu.BaslikEn<SehirMenusu.HavaX && baslik.h*boy>=43.999f &&
+                        baslik.w*en*SehirMenusu.BaslikEn>=44 && baslik.w*en*(1-SehirMenusu.HavaX)>=44);
                     var sohbet=serit.Alan(3);
                     var savas=serit.Alan(5);
                     bool solda=yon==MenuYonu.Sol;

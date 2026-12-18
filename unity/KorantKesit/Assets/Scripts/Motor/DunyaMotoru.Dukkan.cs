@@ -5,7 +5,26 @@ namespace Korant.Motor
         const string DukkanKaynagi = @"
 import { POT_PACKS,NPC_DAILY } from './npc.js';
 import { POT } from './mana.js';
-import { weatherAt,WEATHER } from './realm.js';
+import { weatherAt,WEATHER,forecast,clockOf } from './realm.js';
+
+// Takvim ve etkiler ortak kurallardan gelir. Bu görünüm oyun kaydına yazmaz.
+function havaPanosu(key,now,row) {
+  const dilimler=forecast(now), ilk=dilimler[0], sonra=dilimler[1];
+  const hava=WEATHER[ilk.k];
+  const aralik=d=>clockOf(d.from)+'–'+clockOf(d.to);
+  const ozet=d=>WEATHER[d.k].name+' · '+(WEATHER[d.k].short||'Etkisi yok');
+  if(key==='hava') {
+    row('Şimdi · '+hava.name+' · '+aralik(ilk)+' TSİ','Tüm tahmin',null,'havaTakvim');
+    row(hava.bonus?'Kazanç · '+hava.bonus:'Ek kazanç yok.');
+    row(hava.cost?'Bedel · '+hava.cost:'Kayıp yok.');
+    row('Sonraki · '+aralik(sonra)+'\n'+ozet(sonra));
+  } else {
+    const gece=nextDayAt(now);
+    for(const d of dilimler)
+      row((d.now?'Şimdi':d.from<gece?'Bugün':'Yarın')+' · '+aralik(d)+' TSİ\n'+ozet(d));
+  }
+  return {baslik:key==='hava'?'Hava durumu':'Hava tahmini',yenile:ilk.to,sayac:'Yeni dilim'};
+}
 
 function dukkanMenusu(p,key,now,row,link,step) {
   const gun=nextDayAt(now);

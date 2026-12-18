@@ -8,6 +8,11 @@ namespace Korant.Sahne
 {
     public sealed partial class YerelGiris
     {
+        [Serializable] class HavaDilimi
+        {
+            public string ad;
+            public long ilk,son;
+        }
         [Serializable] class SehirBilgisi
         {
             public string ad,portre,kaplama,sezon;
@@ -17,6 +22,7 @@ namespace Korant.Sahne
             public long akce,yakut,xp,hedef;
             public bool klan;
             public TakipBilgisi takip;
+            public HavaDilimi[] hava;
         }
 
         public Texture2D[] sehirParcalari;
@@ -24,7 +30,9 @@ namespace Korant.Sahne
         readonly RawImage[] seritler=new RawImage[6];
         readonly RawImage[] ikonlar=new RawImage[12];
         readonly Text[] paralar=new Text[3];
-        Text kentAdi,kentOyuncu,kentGuc,gorevRozeti;
+        Text kentAdi,kentOyuncu,kentGuc,gorevRozeti,kentHavasi;
+        RectTransform kentBaslik,havaTus;
+        long havaDakika=-1;
         GameObject gorevDamgasi;
         RawImage portre;
         RectTransform deneyim;
@@ -115,8 +123,15 @@ namespace Korant.Sahne
             xp.gameObject.AddComponent<Image>().color=new Color(.08f,.08f,.11f);
             deneyim=Alan(xp,"İlerleme",0,0,1,1);
             deneyim.gameObject.AddComponent<Image>().color=Altin;
-            Bas(seritler[1].gameObject,()=>Ac("sehirMenu"));
-            kentAdi=Yazi(seritler[1].transform,"",.15f,.04f,.70f,.92f,24,true);
+            var baslik=seritler[1].transform;
+            kentBaslik=Bol(baslik,"Şehir menüsü",0,0,1,1,()=>Ac("sehirMenu"));
+            kentAdi=Yazi(kentBaslik,"",.20f,.16f,.60f,.72f,24,true);
+            havaTus=Bol(baslik,"Saat ve hava",SehirMenusu.HavaX,0,1-SehirMenusu.HavaX,1,()=>Ac("hava"));
+            var cizgi=Alan(havaTus,"Ayraç",0,.29f,.009f,.46f).gameObject.AddComponent<Image>();
+            cizgi.color=Altin;
+            cizgi.raycastTarget=false;
+            kentHavasi=Yazi(havaTus,"",.012f,.16f,.56f,.72f,20);
+            havaTus.gameObject.SetActive(false);
             Bas(seritler[2].gameObject,()=>Ac("kervan"));
             for(int i=0;i<3;i++)
             {
@@ -197,10 +212,30 @@ namespace Korant.Sahne
             return new Rect(kesim.x/624f,kesim.y/328f,kesim.w/624f,kesim.h/328f);
         }
 
+        void HavaGuncelle(long an)
+        {
+            if(havaDakika==an/60000 || bilgiKutusu?.hava==null || !harita || !harita.activeInHierarchy ||
+                !havaTus.gameObject.activeSelf) return;
+            havaDakika=an/60000;
+            // Altı saatlik geçişte ve arka plandan dönüşte eski etkiyi gösterme.
+            string ad="Tahmin";
+            foreach(var d in bilgiKutusu.hava)
+                if(an>=d.ilk && an<d.son) { ad=d.ad; break; }
+            kentHavasi.text=DonemSaati.OyunSaati(an)+"\n"+ad;
+        }
+
         void SehirGuncelle(SehirBilgisi b)
         {
             if(rota==null || b==null) return;
             bilgiKutusu=b;
+            bool hava=b.hava?.Length>0;
+            float baslikEn=hava?SehirMenusu.BaslikEn:1;
+            kentBaslik.anchorMax=new Vector2(baslikEn,1);
+            kentAdi.rectTransform.anchorMin=new Vector2(.20f/baslikEn,.16f);
+            kentAdi.rectTransform.anchorMax=new Vector2((hava?.58f:.80f)/baslikEn,.88f);
+            havaTus.gameObject.SetActive(hava);
+            havaDakika=-1;
+            HavaGuncelle(Simdi);
             TakipYaz(b.takip);
             gorevDamgasi.SetActive(b.gorevHazir>0);
             gorevRozeti.text=b.gorevHazir.ToString();
