@@ -13,7 +13,6 @@ namespace Korant.Sahne
         TopluSecim toplu;
         Sayfa tekCanta;
         int tekSayfa;
-        string topluKayit;
         GameObject secilenlerTus,topluListe,listeGeri,listeIleri;
         readonly Text[] secilenSatir=new Text[TopluSecim.SatirSayisi];
         readonly GameObject[] secimdenCikar=new GameObject[TopluSecim.SatirSayisi];
@@ -69,7 +68,7 @@ namespace Korant.Sahne
                 parcalar[i]=x.coklu;
             }
             toplu=new TopluSecim(parcalar);
-            topluKayit=kaynak;
+            liste.esyaKaydi=kaynak;
             tekCanta=icerik;
             tekSayfa=sayfa;
             icerik=liste;
@@ -84,7 +83,6 @@ namespace Korant.Sahne
             sayfa=tekSayfa;
             tekCanta=null;
             toplu=null;
-            topluKayit=null;
         }
 
         void TopluGrup(int grup)
@@ -210,7 +208,7 @@ namespace Korant.Sahne
         {
             if(!topluListe.activeSelf || toplu==null) return;
             topluListe.SetActive(false);
-            if(topluKayit!=kayitDurumu || bolum!="canta")
+            if(icerik.esyaKaydi!=kayitDurumu || bolum!="canta")
             {
                 TopluKapat();
                 Calistir(()=>Getir("canta",true,sayfa));

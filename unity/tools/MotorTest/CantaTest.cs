@@ -256,6 +256,75 @@ static class CantaTest
         }
     }
 
+    static async Task EsyaKuyrugu(Dictionary<string,string> mod,string kaynak,long an)
+    {
+        var dunya=JsonNode.Parse(kaynak);
+        var p=dunya["players"][0]["state"];
+        p["tut"]["end"]=an;
+        p["akce"]=500000;
+        p["stones"][0]=50;
+        var parcalar=p["items"].AsArray();
+        for(int i=0;i<3;i++) parcalar.Add(new JsonObject {
+            ["id"]=100+i,["b"]=i==2?"w:sword:0":"j:ring:0",["p"]=0,["g"]=0,["x"]=9700+i});
+        p["nextItem"]=103;
+        string yol=Path.Combine(Path.GetTempPath(),"korant-esya-"+Guid.NewGuid().ToString("N"));
+        YerelDunya d=null;
+        try
+        {
+            var motor=DunyaMotoru.Olustur(mod,dunya.ToJsonString());
+            using(var dosya=new YerelDepo(yol)) dosya.Yaz(motor.DepoJson());
+            d=await YerelDunya.Ac(yol,mod);
+            long ekran=d.YeniEkran();
+            var ilk=await d.Gonder(ekran,1,"{\"type\":\"ping\"}",an+=6000,12);
+            string once=ilk.DurumJson;
+            async Task<string> Komut(string kayit,int id,string alan)
+            {
+                string bolum=alan=="komut"?"anvil":"canta";
+                var menu=JsonNode.Parse(await d.Menu(ekran,kayit,bolum,an));
+                return (string)menu["rows"].AsArray().Single(x=>(int)x["esyaId"]==id)[alan];
+            }
+            var sat=await Komut(once,100,"sat");
+            var parcala=await Komut(once,101,"parcala");
+            var guclendir=await Komut(once,102,"komut");
+            // Örs sonucu ekrana ulaşmadan iki ayrı pencereden gelen eski onayları sırala.
+            var islem=d.EsyaGonder(ekran,1,once,guclendir,an+=6000,13);
+            var bekleyen=d.EsyaGonder(ekran,1,once,sat,an+=6000,14);
+            var eski=d.EsyaGonder(ekran,1,once,parcala,an+=6000,15);
+            var (ors,yok)=await islem;
+            Kontrol(ors?.Tamam==true && d.Guncel(ors) && yok==null && once!=ors.DurumJson,"Örs kuyruk yanıtı");
+            foreach(var sonuc in new[]{await bekleyen,await eski})
+                Kontrol(sonuc.yanit==null && sonuc.yeniKayit==ors.DurumJson,"Eski satış veya parçalama");
+            var guncel=ors.DurumJson;
+            var eksik=await d.EsyaGonder(ekran,1,null,sat,an,14);
+            Kontrol(eksik.yanit==null && eksik.yeniKayit==guncel,"Eksik kaynak");
+            byte[][] Dosyalar()=>Directory.GetFiles(yol,"*.v51").OrderBy(x=>x).Select(File.ReadAllBytes).ToArray();
+            var dosyalar=Dosyalar();
+            var tekrar=await d.EsyaGonder(ekran,1,once,guclendir,an,13);
+            var sonra=Dosyalar();
+            Kontrol(tekrar.yanit==null && tekrar.yeniKayit==guncel && dosyalar.Length==2 &&
+                sonra.Length==2 && dosyalar.Zip(sonra,(a,b)=>a.SequenceEqual(b)).All(x=>x),"İkinci örs ücreti veya kayıt yazımı");
+            var satis=await d.EsyaGonder(ekran,1,guncel,await Komut(guncel,100,"sat"),an+=6000,16);
+            Kontrol(satis.yanit?.Tamam==true && d.Guncel(satis.yanit),"Güncel satış");
+            var kalan=JsonNode.Parse(satis.yanit.DurumJson)["items"].AsArray();
+            Kontrol(!kalan.Any(x=>(int)x["id"]==100) && kalan.Any(x=>(int)x["id"]==101),"Yanlış yüzük satıldı");
+            var yeni=satis.yanit.DurumJson;
+            var son=await d.EsyaGonder(ekran,1,yeni,await Komut(yeni,101,"parcala"),an+=6000,17);
+            Kontrol(son.yanit?.Tamam==true && d.Guncel(son.yanit),"Güncel parçalama");
+            await d.Kapat();
+            using(var dosya=new YerelDepo(yol))
+            {
+                motor.DepoYukle(dosya.Oku());
+                Kontrol(motor.OyuncuJson(1)==son.yanit.DurumJson,"Yeniden açılan eşya kaydı");
+            }
+            Console.WriteLine("T19/T09 · "+p["char"]["race"]+" · aynı kayıttan Örs, eski satış ve parçalama, iki kayıt yuvası, güncel iki yüzük ve yeniden açma GEÇTİ");
+        }
+        finally
+        {
+            if(d!=null) await d.Kapat();
+            if(Directory.Exists(yol)) Directory.Delete(yol,true);
+        }
+    }
+
     public static async Task Sina(string kok,Dictionary<string,string> mod)
     {
         DokunusSinamasi();
@@ -312,6 +381,7 @@ static class CantaTest
                     kalan.All(x=>(int)x["id"]!=id),"Başlangıç denemesi "+sinif);
             }
             Kontrol(sabit==motor.DepoJson(),"Deneme başlangıç kaydını değiştirdi");
+            if(cins=="f" && sinif=="warrior") await EsyaKuyrugu(mod,sabit,ortam.Simdi);
             if(halk=="ocak" && cins=="f" && sinif=="warrior")
             {
                 var ornek=JsonNode.Parse(sabit);

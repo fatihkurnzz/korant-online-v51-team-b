@@ -30,8 +30,24 @@ namespace Korant.Sahne
             public long son;
             public string ad,etiket,komut,hedef,uyari,metin,gorev;
             [NonSerialized] public Kaldirma kaldirma;
+            [NonSerialized] public int ilanEsyaId;
         }
-        [Serializable] class Sayfa { public ZaferPanosu zafer; public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac,cantaYer,cantaBakiye,cantaBilgi; public Secenek[] rows; }
+        [Serializable] class Sayfa
+        {
+            [NonSerialized] public string esyaKaydi;
+            public ZaferPanosu zafer;
+            public bool cantaHepsi;
+            public int ogreticiEsya;
+            public DiyarBolgesi[] bolgeler;
+            public int vurusMs,okunmamis;
+            public Avci avci;
+            public Karsilasma vs;
+            public ArmaVerisi arma;
+            public long yenile;
+            public SehirBilgisi hud;
+            public string baslik,step,ozet,sayac,cantaYer,cantaBakiye,cantaBilgi;
+            public Secenek[] rows;
+        }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -303,10 +319,12 @@ namespace Korant.Sahne
             }
             else pazarArama.Kapat();
             long istek=ekran;
-            var json=await dunya.Menu(istek,kayitDurumu,k,sorguAni,ek);
+            string menuKaydi=kayitDurumu;
+            var json=await dunya.Menu(istek,menuKaydi,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
             TopluKapat();
             icerik=JsonUtility.FromJson<Sayfa>(json);
+            if(k is "canta" or "anvil" or "sat") icerik.esyaKaydi=menuKaydi;
             secilenGorev=null;
             if(!string.IsNullOrEmpty(gorev))
             {
@@ -738,14 +756,17 @@ namespace Korant.Sahne
                 s.esyaId!=seciliEsya || donanim!=null || kusanmaYuvasi<0 || kusanmaYuvasi>=kusanma.yuvalar.Length ||
                 s.komut!=kusanma.yuvalar[kusanmaYuvasi].komut))
             { await KusanmaYenile(); return; }
-            if(s.topluBedel!=null && (toplu==null || topluKayit!=kayitDurumu || bolum!="canta" ||
-                topluListe.activeSelf || !toplu.AyniSecim(s.topluBedel)))
+            DunyaSonucu r;
+            if(bolum is "canta" or "anvil" or "sat")
             {
-                TopluKapat();
-                if(await Getir("canta",true,sayfa)) bildirim.text="Çanta değişti. Yeniden seçim yap.";
-                return;
+                r=await EsyaIslemi(s,an);
+                if(r==null) return;
             }
-            var r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
+            else
+            {
+                if(s.topluBedel!=null || s.kaldirma!=Kaldirma.Yok || s.ilanEsyaId>0 || s.esyaId>0) return;
+                r=await dunya.Gonder(ekran,oyuncu,s.komut,an,Tohum);
+            }
             if(kapandi || !dunya.Guncel(r)) return;
             var islem=JsonUtility.FromJson<KomutAdi>(s.komut);
             var tur=islem.type;

@@ -310,12 +310,60 @@ namespace Korant.Sahne
             bekleyen.Ac(new Secenek {esyaId=seciliEsya, uyari=esyaOnayOzet.text, komut=yeterli?deneme.komut:""});
         }
 
+        Secenek SeciliParca()
+        {
+            if(seciliYuva<0 || seciliYuva>=YuvaSayisi || seciliEsya<=0) return null;
+            int i=sayfa*YuvaSayisi+seciliYuva;
+            if(i<0 || i>=icerik.rows.Length) return null;
+            var satir=icerik.rows[i];
+            return satir?.esyaId==seciliEsya?satir:null;
+        }
+
+        bool EsyaSecimiGuncel(Secenek s)
+        {
+            if(string.IsNullOrEmpty(icerik.esyaKaydi) || icerik.esyaKaydi!=kayitDurumu) return false;
+            if(s.topluBedel!=null) return bolum=="canta" && toplu!=null && !topluListe.activeSelf &&
+                toplu.AyniSecim(s.topluBedel) && s.komut==JsonUtility.ToJson(s.topluBedel.Komut);
+            if(toplu!=null) return false;
+            if(bolum=="sat") return s.ilanEsyaId>0 &&
+                System.Array.Exists(icerik.rows,x=>x.hedef=="fiyat:"+s.ilanEsyaId);
+            var satir=SeciliParca();
+            if(satir==null) return false;
+            if(bolum=="anvil")
+                return s.esyaId==seciliEsya && orsKaydi==kayitDurumu && orsBilgisi?.id==seciliEsya &&
+                    satir.ors==orsTeklifi && orsTeklifi?.Onaylanabilir==true && deneme!=null &&
+                    orsTeklifi.Bul(deneme.muska,deneme.koz)==deneme && s.komut==deneme.komut;
+            if(s.kaldirma!=Kaldirma.Yok)
+                return s.esyaId==seciliEsya && !satir.takili &&
+                    s.komut==(s.kaldirma==Kaldirma.Sat?satir.sat:satir.parcala);
+            if(s.ilanEsyaId>0) return s.ilanEsyaId==seciliEsya && !string.IsNullOrEmpty(satir.ilan);
+            return s.esyaId==seciliEsya && (satir.kusan || s.komut==satir.komut);
+        }
+
+        async Task<DunyaSonucu> EsyaIslemi(Secenek s,long an)
+        {
+            if(EsyaSecimiGuncel(s))
+            {
+                long id=ekran;
+                var (yanit,guncel)=await dunya.EsyaGonder(id,oyuncu,icerik.esyaKaydi,s.komut,an,Tohum);
+                if(kapandi || !dunya.Guncel(id)) return null;
+                if(yanit!=null) return yanit;
+                if(guncel==null) { KapatDefter(); await Listele(); return null; }
+                kayitDurumu=guncel;
+            }
+            TopluKapat();
+            if(await Getir(bolum,true,sayfa))
+                bildirim.text="Kayıt veya seçim değişti. İşlem yapılmadı. Eşyayı yeniden kontrol et.";
+            return null;
+        }
+
         void Kaldir(bool sat)
         {
-            if(!cantaAlan.activeSelf || bolum!="canta" || seciliYuva<0) return;
-            var s=icerik.rows[sayfa*YuvaSayisi+seciliYuva];
+            if(!cantaAlan.activeSelf || bolum!="canta" || toplu!=null) return;
+            var s=SeciliParca();
+            if(s==null || s.takili) return;
             string komut=sat?s.sat:s.parcala;
-            if(s.esyaId!=seciliEsya || string.IsNullOrEmpty(komut)) return;
+            if(string.IsNullOrEmpty(komut)) return;
             if(!sat && s.parcalaBedeli==null) return;
             string islem=sat?"Sat":"Parçala";
             string bedel=sat?s.akce+" Akçe":s.parcalaBedeli.Onizleme();

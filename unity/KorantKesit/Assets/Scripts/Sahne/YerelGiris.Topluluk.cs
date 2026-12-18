@@ -210,11 +210,13 @@ namespace Korant.Sahne
             {
                 if(!int.TryParse(s,out int n)||n<1) { bildirim.text="Geçerli bir fiyat gir."; return; }
                 long istek=ekran;
-                var fiyat=JsonUtility.ToJson(new Ilan{id=int.Parse(alanTuru.Substring(6)),price=n});
+                int ilanId=int.Parse(alanTuru.Substring(6));
+                var fiyat=JsonUtility.ToJson(new Ilan{id=ilanId,price=n});
                 var teklif=await dunya.Menu(istek,kayitDurumu,"pazarTeklif",Simdi,fiyat);
                 if(kapandi || !dunya.Guncel(istek) || (bolum!="sat" && bolum!="canta") || !yaz.activeSelf) return;
                 x=JsonUtility.FromJson<Secenek>(teklif);
                 if(string.IsNullOrEmpty(x.komut)) { bildirim.text=x.uyari; return; }
+                x.ilanEsyaId=ilanId;
             }
             else
             {
