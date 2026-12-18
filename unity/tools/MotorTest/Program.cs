@@ -66,6 +66,7 @@ static class Program
         if (Array.IndexOf(args, "--basarim") >= 0) { BasarimTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--profil") >= 0) { ProfilTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--harita") >= 0) { HaritaTest.Sina(); return 0; }
+        if (Array.IndexOf(args, "--ilk-sefer") >= 0) { MenuTest.IlkSefer(moduller).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--rehber") >= 0) { MenuTest.Sina(moduller,true).GetAwaiter().GetResult(); return 0; }
         if (Array.IndexOf(args, "--siralama") >= 0) { SiralamaTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--topluluk") >= 0) { ToplulukTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }

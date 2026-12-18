@@ -516,7 +516,8 @@ Unity’de Şaman Yashka veya Zindanlar yolundan gir. İki yerel karakteri aynı
 ### Kesintiden sonra tek sonuç
 
 - `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` iki halk için ilk ve son hamleden sonra yeniden açılışı, her hamlenin kayıtlı olaylarını, sonuç yanıtı alınmadan kapanışı ve aynı sonuç tekrar gönderildiğinde kayıt eşliğini sınar. Ayrı bir kopyada son yazım geçici dosyada bırakılır. Aynı saat ve tohumla toparlanan dünya kesintisiz kayıtla karşılaştırılır.
-- `dotnet run -c Release --project unity/tools/MotorTest -- --rehber` iki halkta öğreticiden sonra menüden normal sefere girer. Onayda görülen enerji bedelini, savaşın yeniden açılmasını, ödülü, eşyaları ve ekipmanı denetler.
+- `dotnet run -c Release --project unity/tools/MotorTest -- --ilk-sefer` iki halk, dört sınıf ve iki cinsiyet için 16 ayrı yerel kayıtla öğreticiden ilk seferin sonucuna kadar ilerler. Olağan koşuda iki temsilî karakter kullanılır.
+- `dotnet run -c Release --project unity/tools/MotorTest -- --rehber` iki halkta satın alınan öğretici silahını sıralı çantada kimliğiyle bulur ve deneme ekranında önerilen yuvaya takar. Başkentte, sefere dönüşte ve sonuçtan sonra aynı örneği, yuvayı ve güçlendirme seviyesini denetler. Onayda görülen enerji bedelini, savaşın yeniden açılmasını, ödülü, eşyaları ve ekipmanı denetler.
 - Bunlar yerel motor kontrolleridir. Unity sahnesinde 667×375 düzeni, oyuncunun kurduğu grup ve Android’de zorla kapanış ile yeniden açılış testi açık.
 
 ### I10 · Oyuncunun seçtiği yerel oyun kaydı
