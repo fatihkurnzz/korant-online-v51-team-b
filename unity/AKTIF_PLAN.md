@@ -254,6 +254,8 @@ Han içinde etkin içeceğin kalan savaş hakkı ve etkisi görünür. İçecek 
 
 Maelis'in Can ve Mana iksirleri tekli, beşli veya onlu alınabilir. Ücret, kapasite, parşömen stoğu ve seviye koşulu ortak kurallardan gelir. Halvor'un öğretici satışı sınıf silahına bağlıdır. Sonrasında Halvor malzeme ve genel satış, Demirhan silah ve kalkan, Korhan zırh, Selin takı ilanları ve takı satışı sunar. Silah ve zırh rafları sınıfa göre süzülür. Takı ilanlarına oyuncu pazarı koşulları uygulanır.
 
+Tek eşya görünümünde Akçe ve Yakut yanında sabit tabanda Örs Tozu, V7 taş kuralında Kaba Bileği Taşı görünür. 120 eşyalı çantada boş bir filtre seç. Dolu uyarısını, satış veya parçalama sonrasında boşalan yeri ve güncel bakiyeyi denetle. Toplu seçimde bedelleri, Örste malzeme teklifini ayrı denetle.
+
 Toplu satışta seçilen örnekler tek tek işaretlenir. Kuşanılanlar dışarıda kalır. Standart seçimi artılı, su verilmiş ve yüksek nadirlikteki örnekleri eklemez. Satış yalnız tek onayla yapılır. Maden, hava etkisini ve sekiz saatlik sınırı gösterir. İlk cevherin saati stok işlevinden bulunur. Sonrasında oyuncu Yenile ile miktarı güncelleyebilir. Toplama bedeli ve takas miktarı işlem anında motor tarafından hesaplanır.
 
 `--dukkan` iki halkı, geçici bakiyeleri, günlük sınırları, satışta örnek korumasını ve kayıt dönüşünü kapsar. Gerçek oyuncu kaydı ve cihaz görünümü açık kalır.
@@ -385,7 +387,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `codex`, `cxZone`, `cxRead`, `mob`, `goStage`, `exchange` (önizleme) | Ansiklopedi → bölge, Türkçe ad araması, özellikler, kişisel ganimet, iz harcamadan inceleme ve aşamalara geçiş | Cihazda klavye, kaydırma ve geri dönüş |
 | `exchange`, `exchangePick`, `exchangeDo` | Açık boss aşamasında İz Takası, eşsiz seçim kartları, harcanacak ve kalacak izlerle ayrı onay. Savaş hakkı bittiğinde yeterli iz varsa takas erişimi sürer. | Cihazda çift dokunma, ses, geri dönüş ve yeniden açılış |
 | `cxType`, `cxSlide`, `cxCls`, `cxItem` | Eşya kataloğunda tür sayfaları, sınıf süzgeci, başlangıç ve en yüksek nitelikler, ayrı kaynak sekmesi | Cihazda yazı büyütme ve bellek |
-| `bag`, `bagF`, `bagSrt`, `bagPick`, `bagOne` | Çanta başlığında altı tür ve üç sıralama, aynı örneği izleme, tek eşya satma ve parçalama | Dokunma ve boş filtre |
+| `bag`, `bagF`, `bagSrt`, `bagPick`, `bagOne` | Çanta başlığında sayfa ve filtreden bağımsız doluluk, altı tür ve üç sıralama, aynı örneği izleme, tek eşya satma ve parçalama | Dokunma ve boş filtre |
 | `breakWin`, `pick`, `pickGrade`, `sell`, `dismantle` | Çanta → Toplu, tüm sayfalarda seçme, tutar ve tek onay | Cihazda sayfa, vazgeçme ve açılış |
 | `bagGo`, `marketPick` | Çanta → Pazar, seçili örneğin fiyat aralığı ve onaylı ilan. Örs ve kuşanma çantada | Cihazda klavye ve geri dönüş |
 | `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, dört ses ve efekt seçeneği, üç okuma tercihi, ses altyazıları, el yönü ve sohbet şeridi | Diğer seçenekler, odak ve cihaz doğrulaması |

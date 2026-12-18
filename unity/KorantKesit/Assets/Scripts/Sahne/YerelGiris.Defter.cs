@@ -30,7 +30,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari,metin,gorev;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public ZaferPanosu zafer; public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public ZaferPanosu zafer; public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac,cantaYer,cantaBakiye,cantaBilgi; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];

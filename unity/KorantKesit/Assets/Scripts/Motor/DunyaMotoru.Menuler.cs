@@ -25,6 +25,19 @@ import { fogNow,slotStart,slotOf } from './realm.js';
 function esyaAdi(id) {
   return Object.hasOwn(turkceEsyaAdlari,id)?turkceEsyaAdlari[id]:itemBase(id)?.name;
 }
+// Kapasite tüm örneklere aittir. Filtre yalnız ızgarayı daraltır.
+function cantaBilgileri(p,rows) {
+  const adet=p.items.length, dolu=adet>=BAG_LIMIT;
+  const malzeme=typeof ESYA.parcalaBeklenen==='function'?
+    p.stones[0]+' '+STONES[0].name:(p.toz??0)+' Örs Tozu';
+  const bos=rows.length===0?'Bu seçimde eşya yok.':'';
+  return {
+    cantaYer:(dolu?'Dolu ':'')+adet+'/'+BAG_LIMIT,
+    cantaBakiye:p.akce+' Akçe · '+p.yakut+' Yakut · '+malzeme,
+    cantaBilgi:dolu?(bos?bos+' ':'')+'Çanta dolu. Yer açmak için sat veya parçala.':
+      bos||p.energy+' Enerji · '+p.ore+' cevher'
+  };
+}
 // V7 F01 ve önceki kural aynı menüyü kullanır. Önizleme hiçbir rastgele sayı tüketmez.
 function parcalaTeklifi(it) {
   if(typeof ESYA.parcalaBeklenen!=='function') return {toz:ESYA.dustYield(it)};
@@ -565,7 +578,9 @@ function panel(p,key,now,data) {
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='bakim'?'Bakım sonu':key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;
-  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,zafer:etkinlik?.zafer,yenile,sayac,cantaHepsi,ogreticiEsya,okunmamis:key==='bildirimler'||key==='haberler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,
+    ...(key==='canta' && !data.toplu?cantaBilgileri(p,rows):{}),
+    zafer:etkinlik?.zafer,yenile,sayac,cantaHepsi,ogreticiEsya,okunmamis:key==='bildirimler'||key==='haberler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

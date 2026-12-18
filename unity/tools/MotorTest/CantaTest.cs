@@ -32,6 +32,19 @@ static class CantaTest
         return System.Text.Json.JsonSerializer.Deserialize<Dictionary<string,string>>(veri);
     }
 
+    static void CantaBilgisi(JsonNode menu,JsonNode p)
+    {
+        var adet=p["items"].AsArray().Count;
+        bool dolu=adet>=120, bos=menu["rows"].AsArray().Count==0;
+        var malzeme=p["f01"]!=null?p["stones"][0]+" Kaba Bileği Taşı":p["toz"]+" Örs Tozu";
+        Kontrol((string)menu["cantaYer"]==(dolu?"Dolu ":"")+adet+"/120","Filtre dışı kapasite "+adet);
+        Kontrol((string)menu["cantaBakiye"]==p["akce"]+" Akçe · "+p["yakut"]+" Yakut · "+malzeme,
+            "Çanta bakiyesi "+malzeme);
+        var bilgi=(string)menu["cantaBilgi"];
+        Kontrol(bilgi.Contains("Çanta dolu")==dolu && bilgi.Contains("sat veya parçala")==dolu &&
+            bilgi.Contains("Bu seçimde eşya yok")==bos,"Doluluk uyarısı "+bilgi);
+    }
+
     static void TopluSinamasi(DunyaMotoru motor,JsonNode depo,DunyaOrtami ortam)
     {
         var ayar=new JsonSerializerOptions { IncludeFields=true };
@@ -50,7 +63,9 @@ static class CantaTest
         p["heroes"]["h0"]["eq"]=new JsonObject {["wr"]=1};
         motor.DepoYukle(depo.ToJsonString());
         string ilk=motor.DepoJson();
-        var satir=JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",ortam.Simdi,"{\"toplu\":true}"))["rows"].AsArray();
+        var toplu=JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",ortam.Simdi,"{\"toplu\":true}"));
+        Kontrol(toplu["cantaBakiye"]==null && toplu["cantaBilgi"]==null,"Toplu seçimde bedel alanı");
+        var satir=toplu["rows"].AsArray();
         var parcalar=satir.Select(x=>x["coklu"].Deserialize<TopluParca>(ayar)).ToArray();
         Kontrol(parcalar.Length==119 && parcalar.All(x=>x.id!=1) &&
             satir.All(x=>(int)x["esyaId"]==(int)x["coklu"]["id"]),"Takılı eşya veya yanlış örnek");
@@ -92,6 +107,7 @@ static class CantaTest
             Kontrol(r.Tamam && onay.Al()==null,"Toplu komut "+r.Kod);
             var durum=JsonNode.Parse(r.DurumJson);
             var sonuc=JsonNode.Parse(r.SonucJson);
+            CantaBilgisi(JsonNode.Parse(motor.Menu(r.DurumJson,"canta",ortam.Simdi)),durum);
             var kalan=durum["items"].AsArray();
             Kontrol(kalan.Count==4 && kalan.All(x=>JsonNode.DeepEquals(x,items[(int)x["id"]-1])) &&
                 kalan.Select(x=>(int)x["id"]).SequenceEqual(new[]{1,4,7,8}) &&
@@ -136,6 +152,9 @@ static class CantaTest
                 ["g"]=i==7?2:i==3?1:0,["p"]=i==15?3:0});
         p["nextItem"]=21;
         p["heroes"]["h0"]["eq"]=new JsonObject {["wr"]=1,["wl"]=2};
+        // Üç farklı sayaç. V7 taş bakiyesini eski toz hanesinden okumamalı.
+        p["yakut"]=731;
+        p["stones"][0]=79;
         var sirala=new CantaSirasi();
         JsonNode Liste(int donus=0)=>JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",an,sirala.Sorgu(donus)));
         int[] Kimlikler(JsonNode sayfa)=>sayfa["rows"].AsArray().Select(x=>(int)x["esyaId"]).ToArray();
@@ -152,6 +171,7 @@ static class CantaTest
             foreach(var dahil in kosullar)
             {
                 var liste=Liste();
+                CantaBilgisi(liste,p);
                 var sira=Kimlikler(liste);
                 Kontrol(sira.SequenceEqual(beklenen.Where(dahil)),"Çanta "+sirala.FiltreAdi+" "+sirala.SiraAdi+" "+string.Join(",",sira));
                 foreach(var r in liste["rows"].AsArray())
@@ -243,7 +263,9 @@ static class CantaTest
             var karakter=JsonNode.Parse(gir.DurumJson)["char"];
             Kontrol((string)karakter["race"]==halk && (string)karakter["gender"]==cins &&
                 (string)karakter["cls"]==sinif,"Başlangıç kimliği");
-            var ilkSatirlar=JsonNode.Parse(motor.Menu(gir.DurumJson,"canta",ortam.Simdi))["rows"].AsArray();
+            var ilkMenu=JsonNode.Parse(motor.Menu(gir.DurumJson,"canta",ortam.Simdi));
+            CantaBilgisi(ilkMenu,JsonNode.Parse(gir.DurumJson));
+            var ilkSatirlar=ilkMenu["rows"].AsArray();
             string[] beklenen=sinif switch {
                 "warrior"=>Array.Empty<string>(), "mage"=>new[]{"w_staff_0"},
                 "rogue"=>new[]{"w_dagger_0","w_dagger_0"}, _=>new[]{"w_mace_0","w_shield_0"}
@@ -312,7 +334,9 @@ static class CantaTest
         {
             Hazirla(grup.Length,grup);
             var canta=Menu();
-            var orste=Menu("anvil");
+            var orsPanel=JsonNode.Parse(motor.Menu(p.ToJsonString(),"anvil",ortam.Simdi));
+            Kontrol(orsPanel["cantaBakiye"]==null && orsPanel["cantaYer"]==null,"Örs özeti");
+            var orste=orsPanel["rows"].AsArray();
             var satista=Menu("sat");
             var ganimet=System.Text.Json.JsonSerializer.Serialize(new { loot=grup.Select(b=>new {t="item",b}) });
             var odul=JsonNode.Parse(motor.Menu(p.ToJsonString(),"savasOdulu",ortam.Simdi,ganimet))["satirlar"].AsArray();
@@ -372,12 +396,19 @@ static class CantaTest
         foreach(var (adet,son) in new[]{(0,0),(1,0),(15,0),(16,1),(119,7),(120,7)})
         {
             Hazirla(adet);
-            var satir=Menu();
+            string once=motor.DepoJson();
+            var panel=JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",ortam.Simdi));
+            CantaBilgisi(panel,p);
+            var bosFiltre=JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",ortam.Simdi,"{\"filtre\":\"jewel\"}"));
+            CantaBilgisi(bosFiltre,p);
+            Kontrol(bosFiltre["rows"].AsArray().Count==0 && motor.DepoJson()==once,"Boş filtrede bakiye ve kayıt");
+            var satir=panel["rows"].AsArray();
             Kontrol(satir.Count==adet && Canta.SonSayfa(adet)==son,"Sayfa "+adet);
             int secim=Canta.Secim(adet,son,adet,i=>(int)satir[i]["esyaId"]);
             Kontrol(secim==(adet==0?-1:(adet-1)%15),"Son eşya "+adet);
             if(adet==120) Red("{\"type\":\"battle.start\",\"stage\":\"1-1\"}","bag-full");
         }
+        Console.WriteLine("T19 · İki halk, 18 filtre ve sıra, 0–120 eşya, boş filtrede dolu çanta uyarısı ve "+(tasli?"Kaba Bileği Taşı":"Örs Tozu")+" GEÇTİ");
         var secenekler=new JsonSerializerOptions { IncludeFields=true };
         foreach(var (adet,alan,g,taban,arti,kademe) in new[]{
             (16,"sat",0,"w:sword:0",1,0),(1,"parcala",0,"w:sword:0",1,0),
@@ -427,6 +458,7 @@ static class CantaTest
                     teklif.Onizleme().Contains(teklif.alt+" veya "+teklif.ust),"Kesirli taş önizlemesi");
                 for(int i=0;i<3;i++) Kontrol((int)sonra["stones"][i]==(int)p["stones"][i]+(i==kademe?n:0),"Taş bakiyesi");
             }
+            CantaBilgisi(JsonNode.Parse(motor.Menu(sonra.ToJsonString(),"canta",ortam.Simdi)),sonra);
             Kontrol(kalan.Count==adet-1 && kalan.All(x=>(int)x["id"]!=adet)
                 && Canta.SonSayfa(kalan.Count)==0,"Son yuvayı kaldırma");
             Red(komut,"no-item");

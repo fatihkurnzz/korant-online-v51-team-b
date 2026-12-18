@@ -255,10 +255,11 @@ namespace Korant.Sahne
             {
                 konu.text="";
                 int son=Canta.SonSayfa(icerik.rows.Length);
-                cantaBaslik.text="Çanta"+(son>0?" "+(sayfa+1)+"/"+(son+1):"");
+                cantaBaslik.text="Çanta"+(son>0?" "+(sayfa+1)+"/"+(son+1):"")+"\n"+icerik.cantaYer;
                 filtreAdi.text="Tür · "+cantaSirasi.FiltreAdi;
                 siraAdi.text="Sırala · "+cantaSirasi.SiraAdi;
-                if(icerik.rows.Length==0) bildirim.text="Bu seçimde eşya yok.";
+                dip.text=icerik.cantaBakiye;
+                bildirim.text=icerik.cantaBilgi;
             }
             var t=onizleme;
             cantaKahraman.texture=t;
