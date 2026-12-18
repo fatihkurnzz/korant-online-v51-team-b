@@ -105,10 +105,12 @@ namespace Korant.Sahne
         }
 
         KusanmaPlani kusanma;
+        int kusanmaYuvasi;
+        string kusanmaKaydi;
         OrsTeklifi orsTeklifi;
         EsyaAyrintisi orsBilgisi;
         string orsKaydi;
-        GameObject orsOnizle;
+        GameObject esyaOnizle;
         OrsDenemesi deneme;
         GameObject ilkTercih, ikinciTercih;
         Text esyaOnayOzet;
@@ -120,17 +122,22 @@ namespace Korant.Sahne
                 ()=>TercihSec(0));
             ikinciTercih=EsyaTusu(p,"İkinci tercih",.515f,.445f,.43f,Canta.GezintiBoy,
                 ()=>TercihSec(1));
-            orsOnizle=EsyaTusu(p,"Önizle",.36f,.28f,.28f,Canta.GezintiBoy,OrsOnizle);
+            esyaOnizle=EsyaTusu(p,"Önizle",.36f,.28f,.28f,Canta.GezintiBoy,()=>{
+                if(kusanma!=null) Calistir(DonanimAc);
+                else OrsOnizle();
+            });
             EsyaOnayKapat();
         }
 
         void EsyaOnayKapat()
         {
             kusanma=null;
+            kusanmaYuvasi=-1;
+            kusanmaKaydi=null;
             orsTeklifi=null;
             orsBilgisi=null;
             orsKaydi=null;
-            orsOnizle.SetActive(false);
+            esyaOnizle.SetActive(false);
             deneme=null;
             esyaOnayOzet.text="";
             ilkTercih.SetActive(false);
@@ -166,19 +173,25 @@ namespace Korant.Sahne
             OnayIste(s);
         }
 
+        void OnayiGizle()
+        {
+            esyaDokunusu.Iptal();
+            bekleyen.Vazgec();
+            onay.SetActive(false);
+            vazgec.SetActive(false);
+            esyaOnizle.SetActive(false);
+            ilkTercih.SetActive(false);
+            ikinciTercih.SetActive(false);
+            esyaOnayOzet.text="";
+            uyari.text="";
+        }
+
         // Tam tabloyu teklif ile aynı yanıttan aç. Ayrıntıda harcama komutu tutulmaz.
         void OrsOnizle()
         {
             if(deneme==null || !bekleyen.Bekliyor || orsBilgisi?.id!=seciliEsya ||
                 seciliYuva<0 || seciliYuva>=esyaResim.Length || bolum!="anvil") return;
-            esyaDokunusu.Iptal();
-            bekleyen.Vazgec();
-            onay.SetActive(false);
-            vazgec.SetActive(false);
-            orsOnizle.SetActive(false);
-            ilkTercih.SetActive(false);
-            ikinciTercih.SetActive(false);
-            esyaOnayOzet.text="";
+            OnayiGizle();
             AyrintiYerlestir(orsBilgisi,esyaResim[seciliYuva].texture as Texture2D);
             bildirim.text=deneme.Onizleme;
         }
@@ -203,10 +216,13 @@ namespace Korant.Sahne
         async Task KusanmaAc(Secenek s)
         {
             long istek=ekran;
+            var liste=icerik;
+            string kayit=kayitDurumu;
             var ek=JsonUtility.ToJson(new EsyaIstegi {id=s.esyaId});
-            var json=await dunya.Menu(istek,kayitDurumu,"kusanma",Simdi,ek);
+            var json=await dunya.Menu(istek,kayit,"kusanma",Simdi,ek);
             if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || !cantaAlan.activeSelf ||
-                bolum!="canta" || seciliEsya!=s.esyaId) return;
+                bolum!="canta" || icerik!=liste || seciliEsya!=s.esyaId) return;
+            if(kayit!=kayitDurumu) { await KusanmaYenile(); return; }
             var plan=JsonUtility.FromJson<KusanmaPlani>(json);
             if(plan==null || plan.id!=s.esyaId || plan.Onerilen<0 || plan.yuvalar.Length>2)
             {
@@ -219,6 +235,7 @@ namespace Korant.Sahne
                 return;
             }
             kusanma=plan;
+            kusanmaKaydi=kayit;
             konu.text=s.ad+" · #"+s.esyaId;
             OnayIste(s);
         }
@@ -235,8 +252,11 @@ namespace Korant.Sahne
                 else OrsSec(deneme.muska,!deneme.koz);
                 return;
             }
-            if(kusanma.id!=seciliEsya || i<0 || i>=kusanma.yuvalar.Length) return;
+            if(donanim!=null || kusanma.id!=seciliEsya || i<0 || i>=kusanma.yuvalar.Length) return;
             esyaDokunusu.Iptal();
+            kusanmaYuvasi=i;
+            esyaOnizle.SetActive(true);
+            esyaOnizle.GetComponentInChildren<Text>(true).text="Dene";
             var y=kusanma.yuvalar[i];
             if(kusanma.yuvalar.Length==2)
             {
@@ -276,7 +296,8 @@ namespace Korant.Sahne
             }
             Malzeme(ilkTercih,"Uğur Muskası","Kaybı önle",orsTeklifi.muska,muska,orsTeklifi.Bul(!muska,koz)!=null);
             Malzeme(ikinciTercih,"Tav Közü","Şansı artır",orsTeklifi.koz,koz,orsTeklifi.Bul(muska,!koz)!=null);
-            orsOnizle.SetActive(true);
+            esyaOnizle.SetActive(true);
+            esyaOnizle.GetComponentInChildren<Text>(true).text="Önizle";
             esyaOnayOzet.text=orsTeklifi.OnayOzeti(deneme,orsBilgisi.orsFarki);
             bool yeterli=orsTeklifi.Onaylanabilir;
             bildirim.text=yeterli?deneme.bilgi:

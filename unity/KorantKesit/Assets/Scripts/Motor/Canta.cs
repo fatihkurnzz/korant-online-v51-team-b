@@ -184,7 +184,7 @@ namespace Korant.Motor
     [Serializable]
     public sealed class EkipmanYuvasi
     {
-        public string ad,ozet,komut;
+        public string ad,yuva,ozet,komut;
         public bool secili,bos;
     }
 
@@ -195,7 +195,23 @@ namespace Korant.Motor
         public string engel;
         public bool dogrudan;
         public EkipmanYuvasi[] yuvalar;
-        public int Onerilen => yuvalar == null ? -1 : Array.FindIndex(yuvalar, y=>y.secili);
+        public int Onerilen => yuvalar == null ? -1 : Array.FindIndex(yuvalar, y=>y!=null && y.secili);
+
+        // Aynı adlı iki yüzükte veya iki elde etiket ve simge yeterli değildir.
+        // Denemedeki her seçim, onayda aynı örneği aynı yuvaya yerleştirmeli.
+        public bool DenemeUyumlu(DonanimPlani plan)
+        {
+            if(dogrudan || id<=0 || plan==null || plan.takili || plan.id!=id || plan.mevcut==null ||
+                Onerilen<0 || plan.Onerilen!=Onerilen || plan.secimler.Length!=yuvalar.Length) return false;
+            for(int i=0;i<yuvalar.Length;i++)
+            {
+                var yuva=yuvalar[i]?.yuva;
+                var parcalar=plan.secimler[i]?.parcalar;
+                if(string.IsNullOrEmpty(yuva) || parcalar==null || (i>0 && yuva==yuvalar[0].yuva) ||
+                    !Array.Exists(parcalar,x=>x!=null && x.id==id && x.yuva==yuva)) return false;
+            }
+            return true;
+        }
     }
 
     [Serializable]

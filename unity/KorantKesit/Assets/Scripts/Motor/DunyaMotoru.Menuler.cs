@@ -254,7 +254,7 @@ function kusanmaPlani(p,id,onizle=false) {
         once:degisen.join('\n')||'Boş yuva',
         sonra:esyaAdi(it.b)+' +'+it.p+' #'+id,parcalar:donanimDizisi(p,kopya)};
     }
-    return {ad,secili:slot===secili,bos:degisen.length===0,
+    return {ad,yuva:slot,secili:slot===secili,bos:degisen.length===0,
       ozet:degisen.length?'Çantaya dönecek\n'+degisen.join('\n'):'Boş yuva',
       komut:JSON.stringify({type:'item.equip',id,slot})};
   });

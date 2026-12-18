@@ -109,6 +109,7 @@ static class MenuTest
             var plan=(await Menu("kusanma",JsonSerializer.Serialize(new {id}))).Deserialize<KusanmaPlani>(alanlar);
             int secim=plan.Onerilen;
             Bekle(plan.id==id && !prova.takili && secim>=0 && secim==prova.Onerilen,"Önerilen yuva");
+            Bekle(plan.DenemeUyumlu(prova)==!plan.dogrudan,"Öğretici silahı için deneme ve onay");
             silah=prova.secimler[secim].parcalar.Single(x=>x.id==id);
             var komut=plan.yuvalar[secim].komut;
             var veri=JsonSerializer.Deserialize<JsonElement>(komut);

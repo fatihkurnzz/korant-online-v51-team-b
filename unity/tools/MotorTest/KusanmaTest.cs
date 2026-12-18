@@ -106,6 +106,8 @@ static class KusanmaTest
             Bekle(prova.id==id && !prova.takili && prova.halk==halk && prova.sinif=="warrior" &&
                 prova.cins=="f" && prova.Onerilen==plan.Onerilen && prova.secimler.Length==plan.yuvalar.Length,
                 "Seçili deneme "+id);
+            Bekle(plan.DenemeUyumlu(prova)==!plan.dogrudan &&
+                plan.yuvalar.All(y=>y.yuva==Yuva(y)),"Deneme ve komut aynı yuvada "+id);
             Ayni(prova.mevcut);
             var tercih=prova.secimler[Array.FindIndex(plan.yuvalar,x=>Yuva(x)==slot)];
             Bekle(cikan.All(i=>tercih.once.Split('\n').Any(x=>x.EndsWith("#"+i,StringComparison.Ordinal))) &&
@@ -196,6 +198,17 @@ static class KusanmaTest
             Tak(ids[1],kok+"2");
             var plan=Plan(ids[2]);
             Bekle(plan.yuvalar.Select(y=>y.ad).SequenceEqual(new[]{etiket+" 1",etiket+" 2"}),"Yuva adları");
+            var deneme=Dene(ids[2]);
+            Bekle(plan.DenemeUyumlu(deneme) && !plan.DenemeUyumlu(Dene(ids[0])) &&
+                !plan.DenemeUyumlu(null),"Aynı simgeli başka takı");
+            var parca=deneme.secimler[1].parcalar.Single(x=>x.id==ids[2]);
+            parca.yuva=kok+"1";
+            Bekle(!plan.DenemeUyumlu(deneme),"Yanlış ikinci yuva");
+            parca.yuva=kok+"2";
+            parca.id=ids[0];
+            Bekle(!plan.DenemeUyumlu(deneme),"Doğru yuvada yanlış örnek");
+            deneme.secimler[1]=null;
+            Bekle(!plan.DenemeUyumlu(deneme),"Eksik deneme");
             Bekle(Dene(ids[2]).secimler.All(x=>x.farklar.SequenceEqual(new[]{"Gösterilen nitelikler aynı."})),
                 "Aynı taban farklı kimlik");
             Tak(ids[2],kok+"2",ids[1]);
@@ -282,6 +295,6 @@ static class KusanmaTest
         Console.WriteLine($"T20 · {halk} · boş el, iki kılıç, kalkan, yüzde, yan özellik ve takı farkları GEÇTİ");
         Console.WriteLine($"T20 · {halk} · 21 kuşanma ve çıkarma önizlemesi, örnekler ve kayıt bütünlüğü GEÇTİ");
         Console.WriteLine($"T21 · {halk} 13 ekipman yuvası, iki sayfa, örnek ayrımı ve ayrıntı GEÇTİ");
-        Console.WriteLine($"T19/T52 · {halk} · 13 yuva, 21 kuşanma, çift el, kalkan, yüzük, küpe, vazgeçme ve tekrar yükleme GEÇTİ");
+        Console.WriteLine($"T19/T52 · {halk} · 13 yuva, 21 kuşanma, çift el, kalkan, yüzük, küpe, deneme ve onay eşleşmesi, vazgeçme ve tekrar yükleme GEÇTİ");
     }
 }

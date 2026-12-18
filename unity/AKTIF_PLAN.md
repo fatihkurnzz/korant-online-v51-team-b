@@ -112,7 +112,9 @@ Bir parmak Onayla üzerindeyken diğer parmakla muska, köz veya takı yuvasın�
 
 **Pazar** seçilen örneğin ilan fiyatı girişine gider. Kuşanılmış veya bağlı eşyalarda ilan açılamaz. Yaş, seviye, fiyat, günlük hak, yuva, ücret ve vergi için mevcut pazar kontrolleri kullanılır. Gönderimden önce eşya numarası ve net gelir tekrar gösterilir.
 
-Çantada bir eşya seçip **Dene** ile takılı hâli ve deneme sonucunu karşılaştır. İki uygun yuva varsa ikisini de seçebilirsin. Takılı bir eşyada çıkarma denemesi sunulur. Bu ekranda komut gönderilmez. Gerçek değişiklik için çantaya geri dönüp kuşanma veya çıkarma işlemini kullan.
+Çantada bir eşya seçip **Dene** ile takılı hâli ve deneme sonucunu karşılaştır. İki uygun yuva varsa ikisini de seçebilirsin. Takılı bir eşyada çıkarma denemesi sunulur. Çantadan açtığın denemede Geri seni çantaya götürür.
+
+**Kuşan** onayı açıksa **Dene** seçtiğin yuvayı gösterir. Farklar ve Setler arasında geçiş yapabilir, diğer yuvayı deneyebilir ve **Şimdi** ile takılı hâle bakabilirsin. Geri son denenen yuvanın onayını açar. Eşya yalnız **Onayla** ile kuşanılır. Vazgeç ile çantaya dönersin. Deneme ekranından komut gönderilmez. Tek ve boş yuvaya doğrudan kuşanma korunur.
 
 Çantada **Ayrıntı**, Büyük Örs’te **Önizle** veya profilde takılı parçayı aç. Zırh setinde simgenin yanındaki **Set 2/5** gibi bir sayaç etkin parçaları gösterir. Sayaca dokununca beş yuvadaki durum ve takılı parçaların güçlendirme seviyeleri açılır. Seçili satır incelenen eşyanın yuvasıdır. Aynı yuvada bu setten başka bir örnek varsa altta belirtilir. Başka kademeden zırh giyilen bir yuva bu sette eksik görünür. **Nitelikler** ile kaldığın sayfaya dönersin.
 

@@ -62,21 +62,39 @@ namespace Korant.Sahne
             donanimAlan.SetActive(false);
         }
 
+        async Task KusanmaYenile()
+        {
+            OnayiGizle();
+            if(await Getir("canta",true,sayfa)) bildirim.text="Çanta değişti. Yuvayı yeniden seç.";
+        }
+
         async Task DonanimAc()
         {
             int id=seciliEsya;
-            if(!cantaAlan.activeSelf || bolum!="canta" || seciliYuva<0 || id<=0) return;
+            var teklif=kusanma;
+            int tercih=kusanmaYuvasi;
+            if(donanim!=null || bolum!="canta" || seciliYuva<0 || seciliYuva>=esyaResim.Length || id<=0) return;
+            if(teklif==null && !cantaAlan.activeSelf) return;
+            if(teklif!=null && (!bekleyen.Bekliyor || teklif.id!=id ||
+                tercih<0 || tercih>=teklif.yuvalar.Length)) return;
             long istek=ekran;
+            var liste=icerik;
+            string kayit=teklif==null?kayitDurumu:kusanmaKaydi;
+            if(kayit!=kayitDurumu) { await KusanmaYenile(); return; }
             var ek=JsonUtility.ToJson(new EsyaIstegi {id=id});
-            var json=await dunya.Menu(istek,kayitDurumu,"donanim",Simdi,ek);
-            if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || !cantaAlan.activeSelf ||
-                bolum!="canta" || id!=seciliEsya) return;
+            var json=await dunya.Menu(istek,kayit,"donanim",Simdi,ek);
+            if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || icerik!=liste ||
+                bolum!="canta" || id!=seciliEsya || teklif!=kusanma || tercih!=kusanmaYuvasi ||
+                (teklif==null ? !cantaAlan.activeSelf : !bekleyen.Bekliyor)) return;
+            if(kayit!=kayitDurumu) { await KusanmaYenile(); return; }
             var plan=JsonUtility.FromJson<DonanimPlani>(json);
+            if(teklif!=null && !teklif.DenemeUyumlu(plan)) { await KusanmaYenile(); return; }
             if(plan==null || plan.id!=id || plan.mevcut==null || plan.Onerilen<0)
             {
                 bildirim.text=string.IsNullOrEmpty(plan?.engel)?"Bu eşya denenemiyor.":plan.engel;
                 return;
             }
+            if(teklif!=null) OnayiGizle();
             donanim=plan;
             GizleSatir();
             cantaAlan.SetActive(false);
@@ -86,7 +104,21 @@ namespace Korant.Sahne
             farkAlan.SetActive(false);
             DokuAta(provaSimge,esyaResim[seciliYuva].texture as Texture2D);
             vitrin.Ac(savasGorselleri,plan,erisim,PortreyeDon);
-            DonanimGoster(plan.Onerilen);
+            DonanimGoster(teklif==null?plan.Onerilen:tercih);
+        }
+
+        void KusanmaSecimineDon()
+        {
+            if(bolum!="canta" || kusanma.id!=seciliEsya || !kusanma.DenemeUyumlu(donanim))
+            { Doldur(); return; }
+            if(kayitDurumu!=kusanmaKaydi) { Calistir(KusanmaYenile); return; }
+            konu.text=donanim.ad;
+            DonanimKapat();
+            GizleSatir();
+            dip.text=icerik.cantaBakiye;
+            vazgec.SetActive(true);
+            onay.SetActive(true);
+            TercihSec(denenenYuva);
         }
 
         void PortreyeDon()
@@ -116,7 +148,10 @@ namespace Korant.Sahne
                 TercihGoster(provaTus[i],ad,i==secim,true);
             }
             ((RectTransform)provaTus[0].transform).anchorMax=new Vector2(donanim.secimler.Length==1?1f:.765f,.27f);
-            bildirim.text=(simdi?"Takılı hâli":donanim.takili?"Çıkarma denemesi":"Deneme · "+y.ad)+" · Eşyaların değişmez."+y.SetOzeti;
+            string bilgi=kusanma!=null
+                ? (simdi?"Şimdi":"Deneme")+" · Geri ile "+y.ad+" onayına dön"
+                : (simdi?"Takılı hâli":donanim.takili?"Çıkarma denemesi":"Deneme · "+y.ad)+" · Eşyaların değişmez.";
+            bildirim.text=bilgi+y.SetOzeti;
             if(vitrin.Goster(simdi?donanim.mevcut:y.parcalar))
             {
                 DokuAta(provaPortre,null);
