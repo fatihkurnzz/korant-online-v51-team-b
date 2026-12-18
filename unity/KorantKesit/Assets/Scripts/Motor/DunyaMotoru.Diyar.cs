@@ -76,13 +76,14 @@ function diyarHaritasi(p,key,now,data,row,link) {
 }
 
 // Bölüm sırası yalnız görünüm içindir. Ön koşullar ve teslim hakkı ortak görev ağacındadır.
+function esyaEldenCikar(n) { return n.id==='m06'||n.id==='m35'; }
 function anaHedef(p,n) {
   if(!mqCanGo(p,n)) return '';
   if(n.go==='gate') {
     const z={m04:1,m12:1,m24:2,m25:2,m28:2,m33:3,m36:3,m40:3,m41:3,m45:4,m48:4,m50:4,m52:4,m56:4}[n.id];
     return z && CALC.stageOpen(p,stageId(z,1))?'asama:0:'+z:'sefer';
   }
-  if(n.id==='m02'||n.id==='m06') return 'canta';
+  if(n.id==='m02'||esyaEldenCikar(n)) return 'canta';
   return {party:'karakter',anvil:'anvil',mine:'mine',quests:'quests',market:'pazar',wheel:'wheel',
     hall:'sanDukkan',meydan:'arena',clan:'klan',partyPath:'uzman',dungeons:'zindan',destan:'destan'}[n.go]||'';
 }
@@ -140,8 +141,13 @@ function anaGorevler(p,key,row,link) {
   if(n.id==='m03') {
     row('2. seviyeden itibaren bir nitelik puanı dağıt.');
     row('10. seviyede açılan yetenek ağacına puan vermek de sayılır.');
-  } else if(n.id==='m06') row('Çantadan 5 eşya parçala ya da sat.');
-  else row(n.acik.replace('Kapı → Zindanlar','Zindanlar'));
+  } else if(esyaEldenCikar(n)) {
+    row('Çantadan toplam '+n.need+' eşya parçala ya da sat.');
+    row(typeof ESYA.parcalaBeklenen==='function'
+      ? 'Parçala ile akçe kazanırsın. Bileği taşı da çıkabilir.'
+      : 'Parçala ile Örs Tozu kazanırsın.');
+    row('Sat ile akçe kazanırsın.');
+  } else row(n.acik.replace('Kapı → Zindanlar','Zindanlar'));
   row(st==='done'?'Ödül alındı · '+odulMetni(n.reward)+' (temel)':('Ödül · '+odul),st==='ready'?'Ödülü al':'',st==='ready'?{type:'mq.claim',id:n.id}:null);
   if(st==='done') {
     const sonra=mqNext(p);

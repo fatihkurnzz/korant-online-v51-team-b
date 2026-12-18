@@ -26,6 +26,7 @@ static class Program
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         Kok = KokBul();
+        if (Array.IndexOf(args,"--uyum")>=0) { YerelAyarSina(); return Hata==0?0:1; }
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var moduller = ModulleriYukle();
         if(args.Length==0 || Array.IndexOf(args,"--aktar")>=0 || Array.IndexOf(args,"--yerel")>=0)
@@ -127,6 +128,7 @@ static class Program
         HavaTest.Sina(Kok,moduller);
         DukkanTest.Sina(moduller);
         DiyarTest.Sina(moduller);
+        AnaGorevTest.Sina(moduller);
         OtagTest.Sina(moduller).GetAwaiter().GetResult();
         KlanTest.Sina(moduller).GetAwaiter().GetResult();
         KlanYetkiTest.Sina(moduller);
@@ -509,9 +511,9 @@ process.stdout.write(xs.map(x=>[h(x),h(Math.exp(x)),h(Math.log(x))].join(' ')).j
         var betik = File.ReadAllText(Path.Combine(Kok, "unity", "tools", "uyum_sina.js"));
         var psi = new ProcessStartInfo("node", "-")
         { RedirectStandardInput = true, RedirectStandardOutput = true, UseShellExecute = false, StandardOutputEncoding = Encoding.UTF8, StandardInputEncoding = new UTF8Encoding(false) };
-        // Node'un varsayılan yerel ayarı ortamdan gelir; derlem yalnız açık dil etiketleri kullanır
+        // Kural kimliklerinde kök sıra sabittir. Ana makinenin tr-TR varsayılanı I/i önceliğini ters çevirir.
         string cikti;
-        using (var p = Process.Start(psi)) { p.StandardInput.Write(betik + "\nprocess.stdout.write(JSON.stringify(uyumDerlemi()));"); p.StandardInput.Close(); cikti = p.StandardOutput.ReadToEnd(); p.WaitForExit(); if (p.ExitCode != 0) { Kaldi("node uyum_sina.js başarısız"); return; } }
+        using (var p = Process.Start(psi)) { p.StandardInput.Write(betik + "\nprocess.stdout.write(JSON.stringify(uyumDerlemi(new Intl.Collator('en-US').compare)));"); p.StandardInput.Close(); cikti = p.StandardOutput.ReadToEnd(); p.WaitForExit(); if (p.ExitCode != 0) { Kaldi("node uyum_sina.js başarısız"); return; } }
         var e = MotorKurulumu.Olustur(new Dictionary<string, string>(), new Dictionary<string, string>());
         YerelAyarEsdegeri.Kur(e);
         V8Siralama.Kur(e);

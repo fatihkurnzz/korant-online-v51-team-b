@@ -134,6 +134,39 @@ static class AnaGorevTest
             Satir("gunluk")[0]["hedef"].ToString()=="" && Yol(Satir("gorevOzet")[0])=="ana" &&
             Satir("gorevOzet").All(x=>Komut(x)=="") && Satir(Adim(64)).All(x=>Komut(x)==""),
             "Tamamlanan kayıtta yeniden teklif");
-        Console.WriteLine($"Ana görev · {halk} · 16 bölüm, 64 görev, seviye kapısı, Adsız için 6 koşul ve tek teslim geçti");
+        // Her isteğe bağlı görevi tek başına bırak. Günlük takip ve ayrıntı aynı çantaya gitmeli.
+        bool tasli=mod["items.js"].Contains("parcalaBeklenen");
+        foreach(int n in new[]{6,35})
+        {
+            int hedef=n==6?5:20;
+            Kur(p=>{
+                p["mq"]["done"].AsObject().Remove("m"+n.ToString("00"));
+                p["ach"]["c"]["break"]=hedef-2;
+                for(int i=0;i<2;i++)
+                {
+                    int id=(int)p["nextItem"];
+                    p["items"].AsArray().Add(new JsonObject { ["id"]=id,["b"]="w:sword:0",["p"]=0,["g"]=0 });
+                    p["nextItem"]=id+1;
+                }
+            });
+            Yukle();
+            var sabit=m.DepoJson();
+            var bilgi=Satir(Adim(n));
+            Bekle(Git(n)=="canta" && Yol(Satir("gunluk")[0])=="canta" &&
+                  bilgi.Any(x=>Ad(x).Contains("toplam "+hedef+" eşya")) &&
+                  bilgi.Any(x=>Ad(x).Contains("Sat ile akçe")) &&
+                  bilgi.Any(x=>Ad(x).Contains("taşı da çıkabilir"))==tasli &&
+                  bilgi.Any(x=>Ad(x).Contains("Örs Tozu"))==!tasli,"Parçala ve Sat yolu "+n);
+            var serbest=Satir(Git(n)).Where(x=>x["sat"]!=null && x["parcala"]!=null).TakeLast(2).ToArray();
+            Bekle(serbest.Length==2 && m.DepoJson()==sabit,"Çantaya geçiş ve kayıt "+n);
+            Yap((string)serbest[0]["sat"]);
+            Bekle(Tus(Satir(Adim(n))[0])==(hedef-1)+"/"+hedef,"Sat sayacı "+n);
+            Yap((string)serbest[1]["parcala"]);
+            Yukle();
+            Bekle(Yol(Satir("gunluk")[0])==Adim(n),"Parçala sonrası teslim "+n);
+            Yap(Odul(n));
+            Yap(Al(n),"claimed");
+        }
+        Console.WriteLine($"Ana görev · {halk} · 16 bölüm, 64 görev, seviye kapısı, Adsız için 6 koşul, iki çanta görevi ve tek teslim geçti");
     }
 }

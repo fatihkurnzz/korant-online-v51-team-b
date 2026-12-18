@@ -292,6 +292,12 @@ Görev Defteri ortak kuralların seçtiği sıradaki hedefe götürür. Ana gör
 
 `--ana-gorev` iki halk için geçici kayıtlarda 64 göreve erişimi, ön koşulları, hedefleri ve tek teslimi sınar. Adsız için altı koşul tek tek eksiltilir. Test girdileri 64 görevin tümünün oynanarak bitirildiği anlamına gelmez. Cihazda bölümler arası geri dönüş, kaydırma, ödül sonrası sıra ve ses ayrıca sınanacak.
 
+Hurda Ayıkla ve Kırık Mızraklar için açık görev ayrıntısı ve Görev Defteri takibi doğrudan çantaya gider. Parçala ödülü etkin kurala göre açıklanır. Sat akçe verir. Test iki halkta da satışın ve parçalamanın aynı sayacı ilerlettiğini, yeniden açılışta ödülün hazır kaldığını ve ikinci ödemenin reddedildiğini sınar.
+
+### I27 · Kural kimliklerinin sıralanması
+
+`--uyum` kural kimliklerinin Jint varsayılan sırasını Node tarafında sabit ICU en-US karşılığıyla kıyaslar. Türkçe adlar ve aynı 29.025 çift ayrıca iki tarafta açık tr-TR etiketiyle karşılaştırılır. Kural kimlikleriyle karşılaştırıcılı dizi sıralaması ayrı kaydedilir. Ortamın varsayılanına bırakılan web çağrıları Türkçe sistemlerde hâlâ farklı sonuç verebilir. Bu denetim Fable ürünündeki sıralama kararını veya Türkçe Windows doğrulamasını kapatmaz.
+
 ### I25 · Vahran Destanı
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --destan` iki halkta sekiz bölümün kilitlerini, okuma sayfalarını, karşı halkın anısını, üç bulmacayı ve tek ödülü sınar. Hazırlanmış ilerleme ile I. bölümde zafer ve tekrar, VII. bölümde rün sonrası yenilgi gerçek motor hamleleriyle yürür. İlk hamleden sonra dünya serileştirilip yeniden açılır. Diğer savaşların sonuçları bu deneye dahil değildir.

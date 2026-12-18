@@ -2,7 +2,9 @@
 // (DunyaMotoru'nun YerelAyarEsdegeri + V8Siralama eşdeğerleriyle) çalıştırılır, MotorTest [6] iki çıktıyı öğe öğe karşılaştırır.
 // Yalnız dil düzeyi JS (Node'a özgü bir şey yok).
 // Dönüş: { ad: [sonuç metinleri] } — her bölüm ayrı sayılır. 'bilgi_' ile başlayan bölümler kapsam dışıdır (yalnız bilgi).
-function uyumDerlemi() {
+// Jint'in varsayılan kural sırasını Node'un ortamdan bağımsız ICU karşılığıyla kıyasla.
+// Oyuncuya görünen Türkçe metinler her iki motorda da açık tr-TR etiketiyle sınanır.
+function uyumDerlemi(kok = (a,b) => a.localeCompare(b)) {
   const R = {};
   const rng = (a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(20261214);
   // 1) Tek karakter: BMP'nin tamamı (vekil yarımlar hariç) — sohbet süzgeci rastgele kullanıcı metnini küçültür
@@ -34,9 +36,11 @@ function uyumDerlemi() {
   const cift = [];
   for (let i = 0; i < 20000; i++) { const abc = i % 2 ? A : Az, a = rs(abc, Math.floor(rng() * 7)); cift.push([a, rng() < 0.3 ? a : rng() < 0.5 ? a.slice(0, -1) + rs(abc, 1) : rs(abc, Math.floor(rng() * 7))]); }
   for (let i = 0; i < 0x5F; i++) for (let j = 0; j < 0x5F; j++) cift.push([String.fromCharCode(32 + i), String.fromCharCode(32 + j)]);
-  R.karsilastir = cift.map(([a, b]) => String(Math.sign(a.localeCompare(b))));
+  R.karsilastir = cift.map(([a, b]) => String(Math.sign(kok(a,b))));
+  R.trAscii = cift.map(([a,b]) => String(Math.sign(a.localeCompare(b,'tr-TR'))));
   const kimlik = ['ice_lance', 'icea', 'ice-x', 'Ice', 'ice', 'fire2', 'fire10', 'w:sword:1', 'w:sword_2', 'a:helm', 'A:helm', 'coop_12', 'coop12', '12', '2'];
-  R.siralama = [kimlik.slice().sort((a, b) => a.localeCompare(b)).join('|'), kimlik.slice().reverse().sort((a, b) => b.localeCompare(a)).join('|')];
+  kimlik.push('I','i','I_1','i_1');
+  R.kimlikSirasi = [kimlik.slice().sort(kok).join('|'), kimlik.slice().reverse().sort((a, b) => kok(b,a)).join('|')];
   // 5) structuredClone (world.js coop.join anlık görüntüsü): yapı, döngü, Date/Map/Set, işlev hatası
   const o = { a: 1, b: [1, { c: 'x' }, null], d: new Date(1765706400000), m: new Map([['k', { v: 1 }]]), s: new Set([1, 'iki']), u: undefined, n: -0 };
   o.kendi = o; o.b.push(o.b);
@@ -73,6 +77,6 @@ function uyumDerlemi() {
   R.trSozluk = [];
   const kelimeler=[...tr,'İzci','Işık','Irmak','ışık','İksir','İZCİ','Örs','çay','Çelik','Cenk','Üzüm','Usta','Kül','Kule','Şaman','Şövalye'];
   for(const x of kelimeler) for(const y of kelimeler) R.trSozluk.push(String(Math.sign(x.localeCompare(y,'tr-TR'))));
-  for (let i = 0; i < 2000; i++) { const a = rs(tr, 1 + Math.floor(rng() * 4)), b = rs(tr, 1 + Math.floor(rng() * 4)); R.trKarsilastir.push(String(Math.sign(a.localeCompare(b)))); }
+  for (let i = 0; i < 2000; i++) { const a = rs(tr, 1 + Math.floor(rng() * 4)), b = rs(tr, 1 + Math.floor(rng() * 4)); R.trKarsilastir.push(String(Math.sign(kok(a,b)))); }
   return R;
 }
