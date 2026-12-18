@@ -1,0 +1,149 @@
+{
+ "url": "http://127.0.0.1:8811/",
+ "zaman": "2026-12-18T23:26:54.667Z",
+ "sonuc": {
+  "internetsiz": {
+   "baskent": true,
+   "ert": false,
+   "sw": "denetliyor",
+   "reload_hata": "Error: page.reload: net::ERR_FAILED\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n",
+   "cevrimdisi_baskent": false,
+   "cevrimdisi_ert": false,
+   "cevrimdisi": {
+    "r4": null,
+    "halk": null,
+    "ertDeneme": null,
+    "ertHata": null,
+    "faction": null,
+    "r4astra": false,
+    "kit": null,
+    "giris": ""
+   },
+   "menu": {
+    "acik": false
+   },
+   "hata": [],
+   "sure_sn": 287.684
+  },
+  "eksik_gorsel": {
+   "olustur": true,
+   "baskent": true,
+   "menu": {
+    "acik": true,
+    "img": 3,
+    "kirik": [
+     ""
+    ]
+   },
+   "d": {
+    "r4": {
+     "surum": "bcb0e4c357d5",
+     "geri": true,
+     "hazir": [],
+     "hatalar": [
+      "kisi: HTTP 404"
+     ],
+     "paketler": [
+      "esya",
+      "kahraman",
+      "kisi",
+      "simge",
+      "vfx",
+      "yaratik1",
+      "yaratik2",
+      "yaratik3",
+      "yaratik4",
+      "yetenek",
+      "astra",
+      "sonuc",
+      "vahran",
+      "nb6",
+      "form",
+      "poz_sancak",
+      "poz_ocak",
+      "destan1",
+      "destan3",
+      "destan5",
+      "destan7",
+      "iskele",
+      "ahir",
+      "kit"
+     ]
+    },
+    "halk": null,
+    "ertDeneme": null,
+    "ertHata": null,
+    "faction": "sancak",
+    "r4astra": false,
+    "kit": null,
+    "giris": "pk-giris-e671392b3b.js"
+   },
+   "hata": [
+    "konsol: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "konsol: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "konsol: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "konsol: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "konsol: [REV04] rollback: kisi: HTTP 404"
+   ],
+   "sure_sn": 74.883
+  },
+  "kendi_ek_hata": {
+   "olustur": true,
+   "baskent": true,
+   "d": {
+    "r4": {
+     "surum": "bcb0e4c357d5",
+     "geri": false,
+     "hazir": [
+      "kit",
+      "astra",
+      "simge",
+      "form",
+      "kahraman"
+     ],
+     "hatalar": [],
+     "paketler": [
+      "esya",
+      "kahraman",
+      "kisi",
+      "simge",
+      "vfx",
+      "yaratik1",
+      "yaratik2",
+      "yaratik3",
+      "yaratik4",
+      "yetenek",
+      "astra",
+      "sonuc",
+      "vahran",
+      "nb6",
+      "form",
+      "poz_sancak",
+      "poz_ocak",
+      "destan1",
+      "destan3",
+      "destan5",
+      "destan7",
+      "iskele",
+      "ahir",
+      "kit"
+     ]
+    },
+    "halk": null,
+    "ertDeneme": null,
+    "ertHata": null,
+    "faction": "ocak",
+    "r4astra": true,
+    "kit": null,
+    "giris": "pk-giris-e671392b3b.js"
+   },
+   "menu": {
+    "acik": true,
+    "img": 16,
+    "kirik": []
+   },
+   "hata": [],
+   "sure_sn": 77.443
+  }
+ }
+}

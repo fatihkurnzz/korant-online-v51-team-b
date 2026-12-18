@@ -1,0 +1,157 @@
+diff --git a/oyun-son/js/astra.js b/oyun-son/js/astra.js
+index de7016e0..dd7291b9 100644
+--- a/oyun-son/js/astra.js
++++ b/oyun-son/js/astra.js
+@@ -1,5 +1,5 @@
+ // Aynı yükleyici ve geri alma yolu. Halk değişimi CSS seçicisinden okunur.
+-import { r4Url, r4Yukle, r4Anahtarlar } from './rev04.js';
++import { r4Url, r4Yukle, r4Anahtarlar, r4GeriAl } from './rev04.js';
+ 
+ // İsteğe bağlı arayüz parçaları. Ekran açılışı indirmeyi beklemez.
+ function stilPaketi(paket, onek) {
+@@ -34,14 +34,12 @@ export async function gecitYukle() {
+ export const formYukle = stilPaketi('form', 'form');
+ export const zaferYukle = stilPaketi('sonuc', 'zafer');
+ 
+-export async function astraBaslat() {
+-  const [ready, kit] = await Promise.all([r4Yukle('astra'), r4Yukle('kit')]);
+-  if (!ready || !kit) return;
+-  installKit();
++// B4 DENEYİ: paketin CSS değişkenleri (çekirdek açılışta, ertelenen başkentten sonra aynı seçicilere eklenir).
++function astraCss(paket) {
+   const css = document.createElement('style');
+-  css.id = 'astra-kaynak';
++  css.dataset.paket = paket;
+   const common = [], factions = {elentha:[], kragmir:[]};
+-  for (const key of r4Anahtarlar('astra')) {
++  for (const key of r4Anahtarlar(paket)) {
+     const [type,name] = key.split(':');
+     if (!['ui','sahne','vfx'].includes(type)) continue;
+     const url = 'url("' + r4Url(key) + '")';
+@@ -52,6 +50,58 @@ export async function astraBaslat() {
+   css.textContent = 'html.r4-astra{'+common.concat(factions.elentha).join(';')+'}'+
+     'html.r4-astra[data-faction="ocak"]{'+factions.kragmir.join(';')+'}';
+   document.head.append(css);
++  window.addEventListener('dd-r4-geri',()=>css.remove(),{once:true});
++}
++// B4 DENEYİ 2: dönen oyuncunun kaydındaki halk (bütün karakterleri tek halktansa). Yeni oyuncu ya da iki halklı kayıt: null (iki ek de açılışta).
++function halkIpucu() {
++  try { const r = localStorage.getItem('dd_local_world_v2'); if (!r) return null;
++    const H = new Set((JSON.parse(r)?.dump?.players || []).map(p => p?.state?.faction).filter(f => f === 'sancak' || f === 'ocak'));
++    return H.size === 1 ? [...H][0] : null; } catch { return null; }
++}
++const HALK_EK = { sancak: ['astraS', 'kitS'], ocak: ['astraO', 'kitO'] };
++const kurulu = new Set();
++function kur(p) { if (kurulu.has(p)) return; kurulu.add(p); if (p.startsWith('kit')) installKit(p); else astraCss(p); }
++window.addEventListener('dd-r4-geri', () => kurulu.clear());
++// B4 DENEYİ 2b: ertelenen yarı (+ karşı halk eki) başkent göründükten (data-hub2d) ya da bir pencere/savaş açıldıktan sonra iner; en geç 60 sn.
++// 2'den farkı: paketler AYNI ANDA değil SIRAYLA (küçükten büyüğe) ve düşük öncelikle iner; ilki tetikten 1,5 sn sonra, tarayıcı boşta
++// olunca başlar. Böylece başkentten sonra açılan menünün kendi dosyaları bant genişliğini ve bağlantıyı 4 büyük paketle paylaşmaz.
++// Başarısız paket yeniden denenir: 5, 10, 20, 40, 60 sn sonra ve tarayıcı yeniden çevrimiçi olduğunda (r4Yukle isteğe bağlı paketin
++// hatalı isteğini bırakır; inmiş paketler tekrar indirilmez).
++let ertListe = ['kitErt', 'astraErt'], ertP = null, ertDeneme = 0, ertZaman = null;
++const bosta = () => new Promise(r => setTimeout(() => (window.requestIdleCallback || (f => f()))(r, { timeout: 3000 }), 1500));
++export function ertelenenYukle() {
++  if (ertP) return ertP;
++  clearTimeout(ertZaman);
++  ertP = (async () => {
++    await bosta();
++    let hepsi = true;
++    for (const p of ertListe) { const ok = await r4Yukle(p, { priority: 'low' }); if (ok) kur(p); else hepsi = false; window.dispatchEvent(new Event('dd-gorsel')); }
++    if (hepsi) { window.__b4ErtDeneme = ertDeneme + 1; return true; }
++    ertP = null; ertDeneme++; window.__b4ErtDeneme = 0; window.__b4ErtHata = ertDeneme;
++    if (ertDeneme <= 5) ertZaman = setTimeout(ertelenenYukle, Math.min(60000, 5000 * 2 ** (ertDeneme - 1)));
++    return false;
++  })();
++  return ertP;
++}
++window.addEventListener('online', () => { if (ertDeneme) { ertDeneme = 0; ertelenenYukle(); } });
++function ertelenenBaslat() {
++  const R = document.documentElement, el = ['win', 'modal', 'battleUI'].map(id => document.getElementById(id)).filter(Boolean);
++  const tetik = () => R.dataset.hub2d || el.some(e => !e.hidden);
++  if (tetik()) { ertelenenYukle(); return; }
++  const mo = new MutationObserver(() => { if (tetik()) { mo.disconnect(); ertelenenYukle(); } });
++  mo.observe(R, { attributes: true, attributeFilter: ['data-hub2d'] });
++  for (const e of el) mo.observe(e, { attributes: true, attributeFilter: ['hidden'] });
++  setTimeout(() => { mo.disconnect(); ertelenenYukle(); }, 60000);
++}
++export async function astraBaslat() {
++  const h = halkIpucu(), ilk = h ? HALK_EK[h] : [...HALK_EK.sancak, ...HALK_EK.ocak];
++  if (h) ertListe = [...HALK_EK[h === 'sancak' ? 'ocak' : 'sancak'], ...ertListe];
++  window.__b4Halk = h || 'iki';
++  const [ready, kit, ...ek] = await Promise.all([r4Yukle('astra'), r4Yukle('kit'), ...ilk.map(p => r4Yukle(p))]);
++  if (!ready || !kit) return;
++  if (ek.some(x => !x)) { r4GeriAl('halk çekirdeği: ' + ilk.join(',')); return; } // çekirdekle aynı kural: eksik görünüm yerine tam geri alma
++  kur('kit'); kur('astra'); for (const p of ilk) kur(p);
++  ertelenenBaslat();
+   const effects = new AbortController();
+   document.addEventListener('click', e => {
+     if (!e.isTrusted || !e.detail || !e.target.closest?.('#game button:not(:disabled)')) return;
+@@ -64,7 +114,7 @@ export async function astraBaslat() {
+     document.body.append(flash);
+     setTimeout(()=>flash.remove(),350);
+   }, {capture:true, signal:effects.signal});
+-  window.addEventListener('dd-r4-geri',()=>{ css.remove(); effects.abort(); },{once:true});
++  window.addEventListener('dd-r4-geri',()=>effects.abort(),{once:true});
+ }
+ export function konusan(tur, halk) {
+   if (!r4Url('ui:prop_mine_cart_512')) return '';
+@@ -85,9 +135,9 @@ export function ortam(tur) {
+ }
+ 
+ const kitUrl = key => r4Url('kit:'+key);
+-function installKit() {
++function installKit(paket) {
+   const groups = {sancak:[],ocak:[],ortak:[]};
+-  for (const token of r4Anahtarlar('kit')) {
++  for (const token of r4Anahtarlar(paket)) {
+     const key = token.slice(4), url = r4Url(token);
+     // VS rakip kartı her iki halkta da bordo. Oyuncunun kartı kendi halkına ait.
+     if (key === 'kragmir_liste_satiri_v10_9slice') groups.ortak.push('--r-duel_opponent:url("' + url + '")');
+diff --git a/oyun-son/js/rev04.js b/oyun-son/js/rev04.js
+index 175e74e8..f0d75b53 100644
+--- a/oyun-son/js/rev04.js
++++ b/oyun-son/js/rev04.js
+@@ -12,24 +12,22 @@ import { ISKELE } from './iskele-dizin.js';
+ import { DESTAN_RESIM } from './destan-dizin.js';
+ import { SUNUM } from './sunum-dizin.js';
+ import { ASTRA } from './astra-dizin.js';
++import { BOL } from './b4-bol-dizin.js'; // B4 DENEYİ: çekirdek/ertelenen bölme (yalnız deney ağacı)
+ // Yeni kaynakların sahipliği tek pakette. Geç tamamlanan eski istek aynı adresi ezemez.
+ const yeni = new Set(ASTRA.v.map(([k])=>k));
+ for (const d of Object.values(R4.p)) d.v = d.v.filter(([k])=>!yeni.has(k));
+-R4.p.astra = ASTRA;
++R4.p.astra = BOL.astra; // B4 deneyi 2: halk ekleri ve ertelenen yarı isteğe bağlı (aşağıda)
+ // R027 · Sahnede büyük gösterilen Yashka ve izci için kırpılmamış REV04 kaynakları.
+ const vahran = {"u": "img/r4/vahran.bin?v=9f0787c5cb", "n": 668314, "h": "9f0787c5cb5726505eaf5d69a7323dfd5c4863504254f53ce6bf1d41cc143e0b", "v": [["vahran:vadi", 0, 509666], ["vahran:yashka", 509666, 80180], ["vahran:izci", 589846, 78468]]};
+ // NB6 ayrı yüklenir. Mevcut görsel anahtarları korunur.
+ const nb6 = {"u": "img/r4/nb6.bin?v=9628501548", "n": 4208642, "h": "962850154835e3e2928423674be7a2a0cb1dfe1bb3dfba706f341ae887ee4454", "v": [["vahran:nb6_s01", 0, 781292], ["vahran:nb6_s02", 781292, 662786], ["vahran:nb6_s03", 1444078, 753388], ["vahran:nb6_s04", 2197466, 883654], ["vahran:nb6_k01", 3081120, 357108], ["vahran:nb6_k02", 3438228, 372274], ["vahran:nb6_k03", 3810502, 398140]]};
+ // Sefer zaferi · REV04 avlu ve P35 kanatlı arma ile başlık plakası.
+ const sonuc = {"u": "img/r4/sonuc.bin?v=36859db642", "n": 527454, "h": "36859db642d7dd79a8114503b107a202feda8d9655cf571448018b9d409e27d7", "v": [["sonuc:avlu", 0, 438562], ["sonuc:arma", 438562, 71840], ["sonuc:taht", 510402, 17052]]};
+-const istegeBagli = { sonuc, vahran, nb6, ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR };
++const istegeBagli = { sonuc, vahran, nb6, ...SUNUM, ...DESTAN_RESIM, iskele: ISKELE, ahir: AHIR, astraErt: BOL.astraErt, kitErt: BOL.kitErt, astraS: BOL.astraS, astraO: BOL.astraO, kitS: BOL.kitS, kitO: BOL.kitO }; // B4 deneyi 2: kendi halk ekinin bozulması astra.js'te açıkça geri alır
+ Object.assign(R4.p, istegeBagli);
+ // Kit, ayrı bir kaynak sınıfı. Aynı boyut, bütünlük ve geri alma kuralları.
+-R4.p.kit = {
+-  u:'img/r4/kit.bin?v='+KIT.h.slice(0,10), h:KIT.h,
+-  n:KIT.parts.reduce((total,[,,length])=>total+length,0),
+-  v:KIT.parts.map(([name,start,length])=>['kit:'+name,start,length])
+-};
++R4.p.kit = BOL.kit; // B4 DENEYİ (KIT dizininin yerine çekirdek/ertelenen)
++void KIT;
+ const DOM = typeof document !== 'undefined';
+ const root = DOM ? document.documentElement : { dataset: {}, classList: { add() { }, remove() { } } }, URLS = new Map(), bekleyen = new Map(), hazir = new Set(), PAKET = new Map(), hatalar = [];
+ let geri = !DOM; // tarayıcı dışı (node testleri): REV04 yok, eski yol
+@@ -60,10 +58,10 @@ async function dogrula(p, b) {
+   }
+ }
+ /** Paketi indirir, doğrular, parçalarını Blob adresine çevirir. true: hazır; false: kapalı/yok/geri alındı. */
+-export function r4Yukle(p) {
++export function r4Yukle(p, secenek) { // B4 deneyi 2b: secenek = fetch seçenekleri (ertelenen için { priority: 'low' })
+   if (geri || !R4.p[p]) return Promise.resolve(false);
+   if (hazir.has(p)) return Promise.resolve(true);
+-  if (!bekleyen.has(p)) bekleyen.set(p, fetch(R4.p[p].u).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
++  if (!bekleyen.has(p)) bekleyen.set(p, fetch(R4.p[p].u, secenek).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+     .then(async b => { await dogrula(p, b); if (geri) return false;
+       for (const [k, o, n] of R4.p[p].v) URLS.set(k, URL.createObjectURL(new Blob([new Uint8Array(b, o, n)], { type: 'image/webp' })));
+       hazir.add(p); root.classList.add('r4', 'r4-' + p); olay('dd-r4', { paket: p }); return true; })
