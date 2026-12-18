@@ -2,11 +2,11 @@
 // Keşif rotasında Keşif başlamadıysa durur, çıktı belirlenimci. Eski mühürlü kosular.jsonl.gz ve SHA256SUMS'a dokunulmaz.
 //   node --experimental-default-type=module test/birim/han_arsiv.mjs <oyun-son>
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execFileSync } from 'node:child_process';
 import { gunzipSync } from 'node:zlib';
 import { createHash as sha } from 'node:crypto';
 const KOK = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -56,7 +56,14 @@ tamam('aynı girdi iki koşuda bayt-eş çıktı', () => {
 tamam('eski mühürlü arşiv ve SHA256SUMS değişmedi', () => {
   const d = join(KOK, 'docs/fable/kanit/v7/f04/han');
   const s = readFileSync(join(d, 'SHA256SUMS'), 'utf8').split('\n').filter(Boolean).map(l => l.split(/\s+/));
-  for (const [h, f] of s) assert.equal(sha('sha256').update(readFileSync(join(d, f))).digest('hex'), h, f);
-  assert.ok(s.some(([, f]) => f === 'kosular.jsonl.gz'));
+  // Mühürlü listedeki han_zaman.log kökteki .gitignore (*.log) nedeniyle hiç depoya girmedi; temiz klonda yoktur.
+  // Yalnız depoda izlenmeyen *.log yokluğu kabul edilir (ve yazılır); diğer her dosya bulunmalı ve özeti birebir tutmalı.
+  const izlenen = new Set(execFileSync('git', ['-C', KOK, 'ls-files', '--', 'docs/fable/kanit/v7/f04/han'], { encoding: 'utf8' }).split('\n').filter(Boolean).map(x => x.split('/').pop()));
+  let dogrulanan = 0;
+  for (const [h, f] of s) {
+    if (!existsSync(join(d, f)) && f.endsWith('.log') && !izlenen.has(f)) { console.log(`  not: ${f} mühürlü listede, depoda izlenmiyor (.gitignore *.log); özeti doğrulanmadı`); continue; }
+    assert.equal(sha('sha256').update(readFileSync(join(d, f))).digest('hex'), h, f); dogrulanan++;
+  }
+  assert.ok(s.some(([, f]) => f === 'kosular.jsonl.gz') && izlenen.has('kosular.jsonl.gz') && dogrulanan >= s.length - 1);
 });
 console.log(`han_arsiv: ${n} test GECTI`);
