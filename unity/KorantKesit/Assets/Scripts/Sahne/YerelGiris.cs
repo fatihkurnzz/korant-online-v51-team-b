@@ -178,6 +178,7 @@ namespace Korant.Sahne
             if (!mesgul && !kapandi && Geri() && !GeriYazida())
             {
                 if(sesPaneli!=null && sesPaneli.activeSelf) { SesKapat(); return; }
+                if(atlamaOnayi && atlamaOnayi.activeInHierarchy) { AtlamaSor(false); return; }
                 if (oda!=null && oda.activeSelf) { Calistir(OdaCik); return; }
                 if (aktarKutu.activeSelf) { AktarVazgec(); return; }
                 if (form.activeSelf) FormGeri();

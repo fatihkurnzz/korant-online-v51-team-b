@@ -10,6 +10,8 @@ static class MenuTest
 {
     public static async Task Sina(Dictionary<string,string> mod,bool sadeceRehber=false)
     {
+        await OyuncuTuru(mod,"sancak","warrior","f",true,0);
+        await OyuncuTuru(mod,"ocak","mage","m",true,1);
         await OyuncuTuru(mod,"sancak","warrior","f",sadeceRehber);
         await OyuncuTuru(mod,"ocak","mage","m",true);
     }
@@ -31,7 +33,7 @@ static class MenuTest
         if(!ok) throw new Exception("T12 "+hata);
     }
 
-    static async Task OyuncuTuru(Dictionary<string,string> mod,string halk,string sinif,string cins,bool sadeceRehber)
+    static async Task OyuncuTuru(Dictionary<string,string> mod,string halk,string sinif,string cins,bool sadeceRehber,int atla=-1)
     {
         string klasor=Path.Combine(Path.GetTempPath(),"menu-"+Guid.NewGuid().ToString("N"));
         var d=await YerelDunya.Ac(klasor,mod);
@@ -246,6 +248,24 @@ static class MenuTest
             var yeni=await d.Hesap(e,"char.create",arg,t,1);
             if(!yeni.Tamam) throw new Exception(yeni.Kod);
             await Yap("{\"type\":\"ping\"}");
+            if(atla>=0)
+            {
+                if(atla==1) await Yap("{\"type\":\"tut.next\",\"s\":1}");
+                const string atlamaKomutu="{\"type\":\"tut.skip\"}";
+                await Yap(atlamaKomutu);
+                Bekle(Sonuc().GetProperty("loot").GetArrayLength()>0,"Atlama hediyesi");
+                var yakutAtlama=Durum().GetProperty("yakut").GetInt32();
+                var adet=Durum().GetProperty("items").GetArrayLength();
+                await YenidenAc();
+                Bekle(Durum().GetProperty("tut").GetProperty("end").GetString()=="skip" &&
+                    (await Menu("rehber")).GetProperty("step").GetString()=="" &&
+                    await d.SavasOku(e,1)==null,"Atlama sonrası başkent");
+                var tekrar=await d.Gonder(e,1,atlamaKomutu,t+=5000,(uint)t);
+                await YenidenAc();
+                Bekle(!tekrar.Tamam && Durum().GetProperty("yakut").GetInt32()==yakutAtlama &&
+                    Durum().GetProperty("items").GetArrayLength()==adet,"Atlama hediyesi tekrarlanamaz");
+                return;
+            }
             await Yap("{\"type\":\"tut.next\",\"s\":1}");
             await Yap("{\"type\":\"battle.start\",\"stage\":\"1-1\",\"tut\":1}");
             Bekle((await d.SavasOku(e,1)).SeferKarti==null,"Öğretici ayrı tutulmalı");

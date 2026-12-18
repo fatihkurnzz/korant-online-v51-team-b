@@ -17,9 +17,10 @@ namespace Korant.Sahne
         public Texture2D yashka, izci, panel;
         Texture2D ortam;
         GameObject diyar, konusma, rehber, kurt, ileri, savas, don;
+        GameObject atla, atlamaOnayi, oncekiSoz;
         Text soz, sayac;
         int oyuncu, satirNo;
-        bool kazandi;
+        bool kazandi, atlamaAnlati;
         string[] metinler;
         const string Yol = "Assets/Scenes/YerelSavas.unity";
         static readonly string[] Giris = {
@@ -58,6 +59,17 @@ namespace Korant.Sahne
             ileri=Tus(p,"İleri",.745f,.19f,.22f,.62f,()=>Calistir(Ilerle));
             savas=Tus(diyar.transform,"Savaşa gir",.70f,.08f,.26f,.15f,()=>Calistir(Baslat));
             don=Tus(diyar.transform,"Karakterler",.02f,.844f,.20f,.15f,()=>Calistir(Listele));
+            oncekiSoz=Tus(diyar.transform,"‹ Geri",.06f,.39f,.18f,.15f,()=>{
+                if(satirNo>0) { satirNo--; Metin(); }
+            });
+            atla=Tus(diyar.transform,"Atla",.78f,.844f,.20f,.15f,()=>AtlamaSor(true));
+            atlamaOnayi=Alan(diyar.transform,"Öğreticiyi atla",0,0,1,1).gameObject;
+            atlamaOnayi.AddComponent<Image>().color=new Color(.015f,.018f,.036f,.91f);
+            var soru=atlamaOnayi.transform;
+            Yazi(soru,"Öğreticiyi atlarsan bir daha açamazsın. Bitirme hediyeni yine alırsın.",.15f,.49f,.70f,.26f,28,true);
+            Tus(soru,"Devam et",.16f,.26f,.32f,.18f,()=>AtlamaSor(false));
+            Tus(soru,"Evet, atla",.52f,.26f,.32f,.18f,()=>Calistir(OgreticiyiAtla));
+            atlamaOnayi.SetActive(false);
             SeferDonusuKur();
             HaritaKur();
             DefterKur();
@@ -108,6 +120,10 @@ namespace Korant.Sahne
                 if(kapandi) return;
             }
             bool anlat=orman && acik==null && (p.tut.s==0 || kazandi);
+            atlamaOnayi.SetActive(false);
+            atla.SetActive(orman && acik==null);
+            oncekiSoz.SetActive(false);
+            atlamaAnlati=anlat;
             konusma.SetActive(anlat);
             rehber.SetActive(orman);
             kurt.SetActive(orman && !kazandi);
@@ -123,8 +139,32 @@ namespace Korant.Sahne
                 Metin();
             }
         }
+        void AtlamaSor(bool ac)
+        {
+            if(ac && !atla.activeInHierarchy) return;
+            atlamaOnayi.SetActive(ac);
+            atla.SetActive(!ac);
+            don.SetActive(!ac);
+            konusma.SetActive(!ac && atlamaAnlati);
+            oncekiSoz.SetActive(!ac && atlamaAnlati && satirNo>0);
+            savas.SetActive(!ac && !atlamaAnlati);
+        }
+
+        async Task OgreticiyiAtla()
+        {
+            if(!atlamaOnayi.activeInHierarchy) return;
+            var r=await dunya.Gonder(ekran,oyuncu,"{\"type\":\"tut.skip\"}",Simdi,Tohum);
+            if(!Basarili(r))
+            {
+                if(!kapandi && dunya.Guncel(r)) AtlamaSor(false);
+                return;
+            }
+            await Diyar(r.DurumJson);
+        }
+
         void Metin()
         {
+            oncekiSoz.SetActive(satirNo>0);
             soz.text=metinler[satirNo];
             sayac.text=(satirNo+1)+" / "+metinler.Length;
             ileri.GetComponentInChildren<Text>().text=satirNo+1<metinler.Length?"İleri":kazandi?"Başkente git":"Savaşa gir";
