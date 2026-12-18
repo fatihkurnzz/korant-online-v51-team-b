@@ -58,7 +58,11 @@ tamam('eski mühürlü arşiv ve SHA256SUMS değişmedi', () => {
   const s = readFileSync(join(d, 'SHA256SUMS'), 'utf8').split('\n').filter(Boolean).map(l => l.split(/\s+/));
   // Mühürlü listedeki han_zaman.log kökteki .gitignore (*.log) nedeniyle hiç depoya girmedi; temiz klonda yoktur.
   // Yalnız depoda izlenmeyen *.log yokluğu kabul edilir (ve yazılır); diğer her dosya bulunmalı ve özeti birebir tutmalı.
-  const izlenen = new Set(execFileSync('git', ['-C', KOK, 'ls-files', '--', 'docs/fable/kanit/v7/f04/han'], { encoding: 'utf8' }).split('\n').filter(Boolean).map(x => x.split('/').pop()));
+  // Git yoksa (ör. git archive kopyası) izlenen küme yalnız eldeki dosyalardır; .log dışındaki her eksik yine hata verir.
+  let izlenen;
+  try { izlenen = new Set(execFileSync('git', ['-C', KOK, 'ls-files', '--', 'docs/fable/kanit/v7/f04/han'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean).map(x => x.split('/').pop())); }
+  catch { izlenen = new Set(s.map(([, f]) => f).filter(f => existsSync(join(d, f)))); console.log('  not: git deposu yok; izlenen küme diskteki dosyalardan alındı'); }
+  if (!izlenen.size) izlenen = new Set(s.map(([, f]) => f).filter(f => existsSync(join(d, f))));
   let dogrulanan = 0;
   for (const [h, f] of s) {
     if (!existsSync(join(d, f)) && f.endsWith('.log') && !izlenen.has(f)) { console.log(`  not: ${f} mühürlü listede, depoda izlenmiyor (.gitignore *.log); özeti doğrulanmadı`); continue; }
