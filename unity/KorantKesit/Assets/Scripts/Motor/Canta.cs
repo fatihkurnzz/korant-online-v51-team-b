@@ -231,6 +231,9 @@ namespace Korant.Motor
         public string eksik, ozet;
         public OrsDenemesi[] denemeler;
 
+        public string OnayOzeti(OrsDenemesi deneme,string fark) =>
+            ozet+"\n"+(string.IsNullOrEmpty(fark)?"":"Başarıda "+fark+"\n")+deneme.olasilik;
+
         public OrsDenemesi Bul(bool muskaSecili, bool kozSecili) =>
             denemeler == null ? null : Array.Find(denemeler, d =>
                 d.muska == muskaSecili && d.koz == kozSecili);

@@ -644,8 +644,8 @@ namespace Korant.Sahne
             }
             if(cantaAlan.activeSelf && (s.esyaId<=0 || s.esyaId!=seciliEsya)) return;
             if(bolum=="canta" && s.kusan) { await KusanmaAc(s); return; }
-            if(bolum=="anvil" && s.ors?.Bul(false,false)==null) return;
-            if(string.IsNullOrEmpty(s.uyari) && bolum!="anvil") { await Uygula(s); return; }
+            if(bolum=="anvil") { await OrsOnayiAc(s); return; }
+            if(string.IsNullOrEmpty(s.uyari)) { await Uygula(s); return; }
             OnayIste(s);
         }
         async Task HedefAc(string hedef,string gorev=null)

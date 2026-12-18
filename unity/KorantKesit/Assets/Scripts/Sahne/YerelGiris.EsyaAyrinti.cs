@@ -18,7 +18,7 @@ namespace Korant.Sahne
         {
             public int id,satisDegeri;
             public ParcalaTeklifi parcalaBedeli;
-            public string ad,derece,siniflar,yuva,durum,hedef,isaret;
+            public string ad,derece,siniflar,yuva,durum,hedef,isaret,orsFarki;
             public NitelikSatiri[] satirlar;
             public SetYuvasi[] setYuvalari;
             public YanNitelikListesi yanNitelikler;

@@ -67,6 +67,13 @@ static class OrsTest
             var sade=Teklif(once);
             Kontrol(sade.Bul(false,false).komut==(string)Satir(once,115)["komut"] &&
                 sade.ozet.Contains("#115\n") && sade.denemeler.Length==4,"Varsayılan onay");
+            foreach(var tercih in sade.denemeler)
+            {
+                string fark="Saldırı 105 › 111 · Can 10 › 12";
+                Kontrol(sade.OnayOzeti(tercih,fark)==sade.ozet+"\nBaşarıda "+fark+"\n"+tercih.olasilik &&
+                    sade.OnayOzeti(tercih,"")==sade.ozet+"\n"+tercih.olasilik &&
+                    sade.OnayOzeti(tercih,null)==sade.OnayOzeti(tercih,""),"Seçim değiştiğinde kısa özet");
+            }
             foreach(bool sisli in new[]{false,true})
             foreach(var secim in Teklif(sisli?sonra:once).denemeler)
             {

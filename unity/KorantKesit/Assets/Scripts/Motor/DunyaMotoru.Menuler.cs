@@ -283,10 +283,15 @@ function esyaAyrinti(p,id) {
     satirlar.push({ad:'Gerekli '+STATS[k].name+' (sende '+mevcut+')',
       once:String(a),sonra:yeni?String(z):'',eksik:a>mevcut,sonraEksik:z>mevcut});
   }
+  // Örs, webdeki sırayla ilk iki değişimi gösterir. Tam tabloyu kısaltma.
+  const farklar=[];
   for(const k of new Set([...Object.keys(once),...Object.keys(sonra||{})])) {
     const a=once[k]||0, z=sonra?.[k]||0;
     if(!a && !z) continue;
-    satirlar.push({ad:STATS[k]?.name||STAT_LABEL[k]||k,once:fmtStat(k,a),sonra:yeni?fmtStat(k,z):''});
+    const satir={ad:STATS[k]?.name||STAT_LABEL[k]||k,once:fmtStat(k,a),sonra:yeni?fmtStat(k,z):''};
+    satirlar.push(satir);
+    if(yeni && farklar.length<2 && Object.hasOwn(once,k) && !ESYA.isCoef(k) && satir.once!==satir.sonra)
+      farklar.push(satir.ad+' '+satir.once+' › '+satir.sonra);
   }
   const siniflar=b.cls?b.cls.map(c=>c==='priest'?PRIEST_NAME[p.faction]:CLASSES[c].name).join(' / '):'Tüm sınıflar';
   const takili=Object.values(mainHero(p).eq).includes(id);
@@ -305,7 +310,7 @@ function esyaAyrinti(p,id) {
     setYuvalari:setAdi?setYuvalari(p,b):undefined,
     isaret:[setAdi?setAdi+' seti':'',yan?yan+' yan nitelik':'',
       it.nt?'Bağlı, pazara konamaz':''].filter(Boolean).join(' · '),
-    durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
+    durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar,orsFarki:farklar.join(' · ')};
 }
 function panel(p,key,now,data) {
   if(key==='cihazPlan') {

@@ -18,6 +18,10 @@ const ornekler=[...allBases(),...starterBases()].map((b,i)=>{
       STATS[k]?.name??STAT_LABEL[k],fmtStat(k,v)
     ]);
   }
+  // ui-esya.js içindeki gains sırası. Türkçe etiketler ayrıntı ekranıyla ortaktır.
+  const c=itemStats(it), nxt=hedef===null?c:itemStats({...it,p:hedef});
+  const farklar=Object.keys(c).filter(k=>!esya.isCoef(k) && c[k]!==nxt[k])
+    .map(k=>[STATS[k]?.name??STAT_LABEL[k],fmtStat(k,c[k]),fmtStat(k,nxt[k])]);
   const base=itemBase(b);
   const yanlar=ornek=>subsOf(ornek).map(s=>[fmtSub(s),s.at]);
   const tavan=maxPlusOf(it);
@@ -26,7 +30,7 @@ const ornekler=[...allBases(),...starterBases()].map((b,i)=>{
   const tas=sonuc && (Number.isInteger(sonuc.tas)?sonuc.tas:Math.floor(sonuc.tas)+' veya '+Math.ceil(sonuc.tas));
   const parcala=sonuc?sonuc.akce+' Akçe · '+tas+' '+esya.STONES[sonuc.g].name:esya.dustYield(it)+' Örs Tozu';
   const bedel='Satış '+esya.sellPrice(it)+' Akçe · Parçalama '+parcala;
-  return {it,bedel,ad:base.name,setAdi:base.kind==='armor' && base.set || '',yan:subCount(it),derece:GRADES[gradeOf(b,it.g)].name,
+  return {it,bedel,farklar,ad:base.name,setAdi:base.kind==='armor' && base.set || '',yan:subCount(it),derece:GRADES[gradeOf(b,it.g)].name,
     tavan,sonraki,gecmis:yanlar(it),gecmisV2:yanlar({...it,sv:2}),
     sart:Object.keys(rqOf(it)||{}).length,once:Sutun(it.p),sonra:Sutun(hedef)};
 });

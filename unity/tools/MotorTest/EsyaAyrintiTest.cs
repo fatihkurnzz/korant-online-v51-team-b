@@ -93,6 +93,7 @@ static class EsyaAyrintiTest
             }
         }
         int tavan=0, uzun=0, satirSayisi=0, setAdedi=0;
+        int ozetAdedi=0, farkAdedi=0, degismeyen=0, ekFark=0;
         foreach(var ornek in ornekler)
         {
             var it=ornek["it"];
@@ -100,6 +101,16 @@ static class EsyaAyrintiTest
             int id=(int)it["id"];
             string b=(string)it["b"];
             var d=Detay(id);
+            var farklar=ornek["farklar"].AsArray();
+            var fark=string.Join(" · ",farklar.Take(2).Select(x=>x[0]+" "+x[1]+" › "+x[2]));
+            Kontrol((string)d["orsFarki"]==fark,b+" Örs özeti");
+            if(ornek["sonra"]!=null)
+            {
+                if(farklar.Count==0) degismeyen++;
+                else ozetAdedi++;
+                farkAdedi+=Math.Min(2,farklar.Count);
+                if(farklar.Count>2) ekFark++;
+            }
             Kontrol(Bedel(d)==(string)ornek["bedel"],b+" satış ve parçalama karşılığı");
             Kontrol((int)d["id"]==id && (string)d["ad"]==(string)ornek["ad"]+" +"+(int)it["p"] &&
                 (string)d["derece"]==(string)ornek["derece"]+(it["r"]==null?"":" · Su verilmiş"),b+" kimlik");
@@ -145,6 +156,9 @@ static class EsyaAyrintiTest
             if(son>0) uzun++;
         }
         Kontrol(ornekler.Count==702 && setAdedi==220 && tavan>0 && uzun>0,"Katalog kapsamı");
+        Kontrol(ozetAdedi>0 && degismeyen>0 && ekFark>0 && ozetAdedi+degismeyen+tavan==ornekler.Count,
+            "Örs önizleme kapsamı");
+        Console.WriteLine($"T19/T41 · {ozetAdedi} Örs özeti, {farkAdedi} değişim, {degismeyen} sabit, {ekFark} ikiden fazla değişim GEÇTİ");
         Kontrol(yanli>0 && tekrar>0 && sinir>0,"Yan nitelik kapsamı");
         Console.WriteLine($"T19/T41 · {yanli} yan nitelikli örnek, {tekrar} çoklu güçlenme, {sinir} düşük tavan GEÇTİ");
         JsonObject Ornek(int id,string b,int plus)=>new JsonObject {["id"]=id,["b"]=b,["p"]=plus,["g"]=0};

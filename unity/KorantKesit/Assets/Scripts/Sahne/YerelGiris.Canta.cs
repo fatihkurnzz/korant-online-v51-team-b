@@ -106,6 +106,7 @@ namespace Korant.Sahne
 
         KusanmaPlani kusanma;
         OrsTeklifi orsTeklifi;
+        string orsFarki;
         OrsDenemesi deneme;
         GameObject ilkTercih, ikinciTercih;
         Text esyaOnayOzet;
@@ -124,11 +125,39 @@ namespace Korant.Sahne
         {
             kusanma=null;
             orsTeklifi=null;
+            orsFarki=null;
             deneme=null;
             esyaOnayOzet.text="";
             ilkTercih.SetActive(false);
             ikinciTercih.SetActive(false);
             onay.GetComponent<Button>().interactable=true;
+        }
+
+        async Task OrsOnayiAc(Secenek s)
+        {
+            if(s.ors?.Bul(false,false)==null) return;
+            // Yalnız seçilen örneği hesapla. Geç kalan yanıt yeni bir seçime uygulanamaz.
+            long istek=ekran;
+            var liste=icerik;
+            var kayit=kayitDurumu;
+            var ek=JsonUtility.ToJson(new EsyaIstegi {id=s.esyaId});
+            var json=await dunya.Menu(istek,kayit,"esyaAyrinti",Simdi,ek);
+            if(kapandi || !dunya.Guncel(istek) || !defter.activeSelf || !cantaAlan.activeSelf ||
+                bolum!="anvil" || icerik!=liste || seciliEsya!=s.esyaId) return;
+            if(DonemBitti(Simdi)) { await DonemYenile(); return; }
+            if(kayitDurumu!=kayit)
+            {
+                if(await Getir("anvil",true,sayfa)) bildirim.text="Çanta değişti. Teklifi yeniden kontrol et.";
+                return;
+            }
+            var bilgi=JsonUtility.FromJson<EsyaAyrintisi>(json);
+            if(bilgi==null || bilgi.id!=s.esyaId || bilgi.satirlar==null)
+            {
+                bildirim.text="Bu eşyanın ayrıntıları alınamadı.";
+                return;
+            }
+            orsFarki=bilgi.orsFarki;
+            OnayIste(s);
         }
 
         async Task KusanmaAc(Secenek s)
@@ -207,7 +236,7 @@ namespace Korant.Sahne
             }
             Malzeme(ilkTercih,"Uğur Muskası","Kaybı önle",orsTeklifi.muska,muska,orsTeklifi.Bul(!muska,koz)!=null);
             Malzeme(ikinciTercih,"Tav Közü","Şansı artır",orsTeklifi.koz,koz,orsTeklifi.Bul(muska,!koz)!=null);
-            esyaOnayOzet.text=orsTeklifi.ozet+"\n"+deneme.olasilik;
+            esyaOnayOzet.text=orsTeklifi.OnayOzeti(deneme,orsFarki);
             bool yeterli=orsTeklifi.Onaylanabilir;
             bildirim.text=yeterli?deneme.bilgi:
                 orsTeklifi.Uyari(icerik.rows.Length,i=>icerik.rows[i].esyaId,i=>icerik.rows[i].ors);
