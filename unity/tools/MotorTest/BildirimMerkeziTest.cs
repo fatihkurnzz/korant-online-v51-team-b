@@ -102,6 +102,7 @@ static class BildirimMerkeziTest
         p=d["players"][0]["state"];
         p.AsObject().Remove("f01");
         p["akce"]=100000;
+        p["toz"]=11;
         p["upkeep"]=new JsonObject{["t"]=0,["until"]=an.Simdi+43200000};
         m.DepoYukle(d.ToJsonString());
         Say(1);
@@ -110,6 +111,7 @@ static class BildirimMerkeziTest
             Yap(1,"{\"type\":\"ping\"}");
             var z=JsonNode.Parse(m.OyuncuJson(1));
             var bilgi=Ac(1,"bakim")["rows"].AsArray();
+            Bekle(bilgi.Any(x=>((string)x["ad"]).Contains("11 Örs Tozu, 2 Kaba Bileği Taşı"))==f01,"Dönüşüm ve bakım birlikte");
             Bekle(!bilgi.Any(x=>!string.IsNullOrEmpty((string)x["komut"])),"Bakımda harcama");
             if(f01)
                 Bekle(z["upkeep"]==null && (int)z["akce"]==101750 && (int)z["f01"]["bakim"]["iade"]==1750 &&
@@ -119,6 +121,25 @@ static class BildirimMerkeziTest
             m=DunyaMotoru.Olustur(mod,m.DepoJson());
         }
         Console.WriteLine(f01?"V7 · 12 saat için 1750 Akçe bir kez iade edildi.":"Önceki kayıt · 12 saatlik bakım ve Akçe korundu.");
+        var kayit=m.DepoJson();
+        var goc=JsonNode.Parse(m.OyuncuJson(1));
+        goc["upkeep"]=null;
+        goc["stones"][0]=73;
+        JsonArray Satirlar(string key)=>JsonNode.Parse(m.Menu(goc.ToJsonString(),key,an.Simdi))["rows"].AsArray();
+        foreach(var tas in new int?[]{2,0,null,-1})
+        {
+            goc["f01"]=new JsonObject{["v"]=1,["toz"]=11,["tas"]=tas};
+            var bag=Satirlar("kervan").Where(x=>(string)x["hedef"]=="bakim").ToArray();
+            Bekle(bag.Length==(tas==2?1:0),"Eksik veya geçersiz dönüşüm");
+            if(tas!=2) continue;
+            var satir=Satirlar("bakim");
+            Bekle((string)bag.Single()["ad"]=="Örs dönüşümü" && satir.Count==2 &&
+                ((string)satir[0]["ad"]).Contains("11 Örs Tozu, 2 Kaba Bileği Taşı") &&
+                (string)satir[1]["hedef"]=="anvil" && satir.All(x=>string.IsNullOrEmpty((string)x["komut"])),
+                "Yalnız toz dönüşümü, güncel bakiyeden bağımsız");
+        }
+        Bekle(kayit==m.DepoJson(),"Dönüşüm ekranı kayıt yazdı");
+        Console.WriteLine("Örs dönüşümü · ayrı kayıt, değişen stok, üç geçersiz miktar ve salt okuma GEÇTİ");
         var yollar=new[]{
             ("energy","gate","sefer"),("mine","mine","mine"),("sale","mail","posta"),("mail","mail","posta"),
             ("arena","deflog","savunmalar"),("clan","clan","klan"),("week","weekly","weekly"),

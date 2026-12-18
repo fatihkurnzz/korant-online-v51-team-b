@@ -498,7 +498,8 @@ function panel(p,key,now,data) {
         else row(ad,'Satın al',{type:'shop.buy',id:x.id},'',x.name+' · '+x.desc+' · '+x.cost+' Yakut harcansın mı?');
       }
       if(p.pay?.card?.end>dayKey(now)) link('Yakut Kartı · Günlük pay','yakutKarti');
-      if(p.f01?.bakim || upkeepOf(p,now)) link(p.f01?.bakim?'Bakım iadesi':'Süren bakım','bakim');
+      if(orsDonusumu(p)) link(p.f01.bakim?'Örs dönüşümü ve bakım iadesi':'Örs dönüşümü','bakim');
+      else if(p.f01?.bakim || upkeepOf(p,now)) link(p.f01?.bakim?'Bakım iadesi':'Süren bakım','bakim');
       break;
     case 'canta':
     case 'anvil': {

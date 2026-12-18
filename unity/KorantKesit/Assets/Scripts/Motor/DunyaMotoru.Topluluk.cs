@@ -350,6 +350,12 @@ function diyarIletisi(x,sabit=false) {
   const halk=Object.hasOwn(FACTIONS,x.f)?' · '+FACTIONS[x.f].name:'';
   return (sabit?'Sabit · ':'')+ad+halk+' · '+x.text+'\n'+haberTarihi(x.at);
 }
+// Yalnız göçte kaydedilen miktarı göster. Güncel taş bakiyesi sonradan değişebilir.
+function orsDonusumu(p) {
+  const f=p.f01;
+  return f?.v===1 && Number.isSafeInteger(f.toz) && f.toz>0 &&
+    Number.isSafeInteger(f.tas) && f.tas>0;
+}
 function topluluk(p,key,now,row,link,data) {
   const [k,a]=key.split(':');
   switch(k){
@@ -364,12 +370,13 @@ function topluluk(p,key,now,row,link,data) {
       return 'Yakut Kartı · '+p.yakut+' Yakut';
     }
     case 'bakim': {
-      const aktif=upkeepOf(p,now);
+      const aktif=upkeepOf(p,now), donusum=orsDonusumu(p);
       if(p.f01?.bakim) row('Eski bakım için hesabına iade edilen tutar · '+p.f01.bakim.iade+' Akçe');
       else if(aktif) row(aktif.name+' · Eşya düşme +%'+aktif.drop);
-      else row('Etkin bakım yok.');
+      else if(!donusum) row('Etkin bakım yok.');
+      if(donusum) row('Kayıt güncellenirken '+p.f01.toz+' Örs Tozu, '+p.f01.tas+' '+STONES[0].name+' oldu.');
       link('Büyük Örs','anvil');
-      return 'Eşya bakımı';
+      return donusum?'Örs dönüşümü':'Eşya bakımı';
     }
     case 'haberler': {
       link('Diyar akışı','diyarAkisi');
