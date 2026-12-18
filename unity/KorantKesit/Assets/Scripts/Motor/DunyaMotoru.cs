@@ -273,7 +273,8 @@ globalThis.KorantDunya = K;
             {
                 var kart=o.Get("sefer").AsObject();
                 savas.SeferKarti=new SeferDonusu(kart.Get("baslik").AsString(),kart.Get("bolge").AsString(),
-                    kart.Get("rakip").AsString(),kart.Get("simge").AsString(),gecmis.Length);
+                    kart.Get("rakip").AsString(),kart.Get("simge").AsString(),gecmis.Length,
+                    checked((int)kart.Get("bolgeNo").AsNumber()),kart.Get("bolgeBossu").AsBoolean());
             }
             if(savas.Kip=="live" && o.Get("timer").IsNumber())
                 savas.HamleSaniyesi=checked((int)o.Get("timer").AsNumber());

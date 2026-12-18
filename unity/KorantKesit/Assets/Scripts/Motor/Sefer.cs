@@ -7,8 +7,12 @@ namespace Korant.Motor
     public sealed class SeferDonusu
     {
         public readonly string Baslik, Bolge, Rakip, Simge, Ilerleme;
-        internal SeferDonusu(string baslik,string bolge,string rakip,string simge,int hamle)
+        public readonly int BolgeNo;
+        public readonly bool BolgeBossu;
+        internal SeferDonusu(string baslik,string bolge,string rakip,string simge,int hamle,int bolgeNo,bool bolgeBossu)
         {
+            BolgeNo=bolgeNo;
+            BolgeBossu=bolgeBossu;
             Baslik=baslik;
             Bolge=bolge;
             Rakip=rakip;

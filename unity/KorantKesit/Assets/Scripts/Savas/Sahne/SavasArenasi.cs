@@ -1,7 +1,7 @@
-// URP savaş alanı (Sahne/Arena'dan uyarlandı; eski prototipe dokunulmaz): zemin, arena izi, kayalar/sütunlar, ışıklar, ortam ve sis.
-// Editörde "Korant/Savaş sahnesini kur" bunu sahneye koyar; Awake'te bir kez kurar (savaşta üretim yok).
+// Karşılaşma başlamadan önce zemini, ışıkları ve üç boyutlu çevreyi bir kez kurar.
 using UnityEngine;
 using UnityEngine.Rendering;
+using Ortam = Korant.Savas.GecitArazisi.Ortam;
 
 namespace Korant.Savas
 {
@@ -18,65 +18,107 @@ namespace Korant.Savas
         [Range(0, 24)] [SerializeField] private int kayaSayisi = 14;
 
         bool _kuruldu;
+        MeshFilter alan;
+        Mesh ag;
+        Material yuzey;
+        Texture2D doku;
+        Ortam ortam;
 
-        void Awake() => Kur();
+        void Start() => Kur();
+
+        public void Karsilasma(Korant.Motor.YerelSavas savas)
+        {
+            var kart=savas.SeferKarti;
+            var tip=GecitArazisi.Sec(savas.Kip,savas.KulKurdu,kart?.BolgeNo ?? 0,kart?.BolgeBossu ?? false);
+            if (!_kuruldu) { ortam=tip; Kur(); }
+            else if (ortam != tip) { ortam=tip; AlanKur(); }
+            // Ek sahne yüklenirken RenderSettings etkin sahneye aittir.
+            Atmosfer();
+        }
+
+        static Texture2D TasDokusu()
+        {
+            const int n=128;
+            var t=new Texture2D(n,n,TextureFormat.RGBA32,true,true)
+                { name="Geçit taşı", wrapMode=TextureWrapMode.Repeat, filterMode=FilterMode.Trilinear };
+            var px=new Color32[n*n];
+            var rnd=new System.Random(108);
+            for (int i=0;i<px.Length;i++)
+            {
+                float x=(i%n)/(float)n, y=(i/n)/(float)n;
+                float Gurultu(float k,float of)
+                {
+                    float u=x*k+of,v=y*k+of;
+                    return Mathf.Lerp(
+                        Mathf.Lerp(Mathf.PerlinNoise(u,v),Mathf.PerlinNoise(u-k,v),x),
+                        Mathf.Lerp(Mathf.PerlinNoise(u,v-k),Mathf.PerlinNoise(u-k,v-k),x),y);
+                }
+                px[i]=new Color(Gurultu(5,12), Gurultu(13,22), Gurultu(31,53), (float)rnd.NextDouble());
+            }
+            t.SetPixels32(px);
+            t.Apply(true,true);
+            return t;
+        }
+
+        void AlanKur()
+        {
+            if (!alan)
+            {
+                var kok=new GameObject("Geçit");
+                kok.transform.SetParent(transform,false);
+                alan=kok.AddComponent<MeshFilter>();
+                var shader=Resources.Load<Shader>("KorantArazi/Yuzey");
+                if (!shader || !shader.isSupported)
+                    throw new System.InvalidOperationException("Geçit yüzeyi yüklenemedi.");
+                yuzey=new Material(shader){ name="Geçit yüzeyi" };
+                doku=TasDokusu();
+                yuzey.SetTexture("_Doku",doku);
+                kok.AddComponent<MeshRenderer>().sharedMaterial=yuzey;
+            }
+            if(ag) Yok(ag);
+            ag=new GecitArazisi(ortam).Kur(kayaSayisi);
+            alan.sharedMesh=ag;
+            bool orman=ortam==Ortam.Koru || ortam==Ortam.Sis || ortam==Ortam.Ova, ocak=ortam==Ortam.Ocak;
+            yuzey.SetColor("_Toprak",orman ? new Color(.39f,.32f,.24f) :
+                ocak ? new Color(.28f,.17f,.15f) : zeminRengi);
+            yuzey.SetColor("_Ot",orman ? new Color(.22f,.30f,.15f) :
+                ocak ? new Color(.21f,.15f,.14f) : new Color(.23f,.24f,.20f));
+            yuzey.SetColor("_Tas",Color.Lerp(kayaRengi,ocak ? new Color(.52f,.34f,.29f) :
+                new Color(.60f,.56f,.49f),.62f));
+            yuzey.SetColor("_Pus",orman ? new Color(.15f,.26f,.28f) :
+                ocak ? new Color(.29f,.115f,.07f) : new Color(.16f,.22f,.31f));
+            switch (ortam)
+            {
+                case Ortam.Ova:
+                    yuzey.SetColor("_Ot", new Color(.47f,.46f,.21f));
+                    yuzey.SetColor("_Pus", new Color(.43f,.48f,.47f));
+                    break;
+                case Ortam.Guz:
+                    yuzey.SetColor("_Ot", new Color(.50f,.19f,.075f));
+                    yuzey.SetColor("_Pus", new Color(.46f,.25f,.16f));
+                    break;
+                case Ortam.Sis:
+                    yuzey.SetColor("_Tas", new Color(.24f,.30f,.34f));
+                    yuzey.SetColor("_Pus", new Color(.30f,.42f,.47f));
+                    break;
+                case Ortam.Mabet:
+                    yuzey.SetColor("_Tas",new Color(.31f,.34f,.46f));
+                    break;
+            }
+        }
+
+        void OnDestroy()
+        {
+            Yok(ag);
+            Yok(yuzey);
+            Yok(doku);
+        }
 
         public void Kur()
         {
             if (_kuruldu) return;
-            _kuruldu = true;
-            var sablon = SavasMalzemeleri.GovdeSablonu(ayarlar);
-
-            var zemin = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            zemin.name = "Zemin";
-            Yok(zemin.GetComponent<Collider>());
-            zemin.transform.SetParent(transform, false);
-            zemin.transform.localScale = new Vector3(6f, 1f, 6f);
-            zemin.GetComponent<Renderer>().sharedMaterial = SavasMalzemeleri.Boyali(sablon, zeminRengi, null);
-
-            var iz = new GameObject("ArenaIzi");
-            iz.transform.SetParent(transform, false);
-            iz.transform.localPosition = new Vector3(0f, 0.02f, 0f);
-            iz.transform.localScale = new Vector3(7.5f, 1f, 5.5f);
-            iz.AddComponent<MeshFilter>().sharedMesh = HalkaAgi.Al();
-            var izr = iz.AddComponent<MeshRenderer>();
-            izr.sharedMaterial = SavasMalzemeleri.HalkaSablonu(ayarlar);
-            var blok = new MaterialPropertyBlock();
-            SavasMalzemeleri.BlokRengi(blok, new Color(0.55f, 0.35f, 0.12f, 0.25f));
-            izr.SetPropertyBlock(blok);
-            izr.shadowCastingMode = ShadowCastingMode.Off;
-
-            var kayaMat = SavasMalzemeleri.Boyali(sablon, kayaRengi, null);
-            var rnd = new System.Random(7);
-            for (int i = 0; i < kayaSayisi; i++)
-            {
-                float aci = (float)(i / (double)kayaSayisi * Mathf.PI * 2 + rnd.NextDouble() * 0.2);
-                float r = 13f + (float)rnd.NextDouble() * 6f;
-                var p = new Vector3(Mathf.Cos(aci) * r, 0, Mathf.Sin(aci) * r * 0.8f + 3f);
-                if (p.z < -6f) continue; // kameranın önünü kapatma
-                var k = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                k.name = "Kaya";
-                Yok(k.GetComponent<Collider>());
-                k.transform.SetParent(transform, false);
-                float s = 0.8f + (float)rnd.NextDouble() * 2.2f;
-                k.transform.localPosition = p + Vector3.up * s * 0.3f;
-                k.transform.localScale = new Vector3(s * 1.3f, s, s * 1.1f);
-                k.transform.localRotation = Quaternion.Euler((float)rnd.NextDouble() * 25f, (float)rnd.NextDouble() * 360f, (float)rnd.NextDouble() * 20f);
-                k.GetComponent<Renderer>().sharedMaterial = kayaMat;
-            }
-            float[] sx = { -10f, -4f, 4f, 10f };
-            for (int i = 0; i < sx.Length; i++)
-            {
-                var s = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                s.name = "Sutun";
-                Yok(s.GetComponent<Collider>());
-                s.transform.SetParent(transform, false);
-                float boy = i % 2 == 0 ? 3.2f : 2.1f;
-                s.transform.localPosition = new Vector3(sx[i], boy, 9.5f + i % 2 * 1.5f);
-                s.transform.localScale = new Vector3(1.1f, boy, 1.1f);
-                s.GetComponent<Renderer>().sharedMaterial = kayaMat;
-            }
-
+            _kuruldu=true;
+            AlanKur();
             if (isiklariKur)
             {
                 var anahtar = new GameObject("AnahtarIsik").AddComponent<Light>();
@@ -98,14 +140,19 @@ namespace Korant.Savas
                 kenar.transform.rotation = Quaternion.Euler(25f, 160f, 0f);
             }
 
+            Atmosfer();
+        }
+
+        void Atmosfer()
+        {
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(0.34f, 0.36f, 0.46f);
             RenderSettings.ambientEquatorColor = new Color(0.24f, 0.2f, 0.18f);
             RenderSettings.ambientGroundColor = new Color(0.08f, 0.06f, 0.05f);
             RenderSettings.fog = sis;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.03f;
-            RenderSettings.fogColor = sisRengi;
+            RenderSettings.fogDensity = ortam==Ortam.Sis ? .029f : .014f;
+            RenderSettings.fogColor = ortam==Ortam.Koru ? new Color(.12f,.22f,.25f) : sisRengi;
         }
 
         static void Yok(Object o)

@@ -263,7 +263,8 @@ function kayitliSefer(p,b) {
   const d=stageDef(b.ref,tier);
   if(!d || d.id!==b.ref) return null;
   return {baslik:'Sefer · '+d.id+' · '+STAGE_TIERS[tier].name,
-    bolge:ZONES.find(z=>z.id===d.zone).name,rakip:d.name,simge:d.gate||d.mob};
+    bolge:ZONES.find(z=>z.id===d.zone).name,rakip:d.name,simge:d.gate||d.mob,
+    bolgeNo:d.zone,bolgeBossu:d.kind==='boss'};
 }
 
 // Sadece önizleme yolları. Giriş bedeli ve günlük hak kontrolü yeni seçimde yapılır.

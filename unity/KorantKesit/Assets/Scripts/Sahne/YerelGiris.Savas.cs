@@ -60,6 +60,8 @@ namespace Korant.Sahne
                 var yon=FindFirstObjectByType<SavasYonetmeni>();
                 var hud=FindFirstObjectByType<SavasArayuzu>();
                 if (!yon || !hud) throw new InvalidOperationException("Savaş bileşenleri eksik.");
+                var arena=FindFirstObjectByType<SavasArenasi>();
+                if (arena) arena.Karsilasma(kayit);
                 bool cik=false;
                 SavasSonucu sonuc=null;
                 ses.SavasaGec();

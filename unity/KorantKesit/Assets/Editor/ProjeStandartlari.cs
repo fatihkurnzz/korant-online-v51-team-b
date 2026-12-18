@@ -333,13 +333,51 @@ namespace Korant.SahneEditor
                 else DiziyeCikar(onYuklu, koleksiyon);
             }
             foreach (var ad in urp ? GltfBuiltIn : GltfUrp) DiziyeCikar(dahil, Shader.Find(ad));
-            if (gltfSvc == 0)
+            if (urp)
             {
-                Debug.LogWarning("[Standart] glTFast varyant koleksiyonu bulunamadı; glTFast gölgelendiricileri 'Always Included'a ekleniyor.");
-                foreach (var ad in urp ? GltfUrp : GltfBuiltIn) DiziyeEkle(dahil, Shader.Find(ad));
+                // glTFast 6.8.0 yalnız dışa aktarım koleksiyonu içerir. Android'de bütün
+                // Shader Graph kombinasyonlarını zorlamak yerine kullanılan GLB malzemelerini tut.
+                foreach (var ad in GltfUrp) DiziyeCikar(dahil, Shader.Find(ad));
+                if (gltfSvc == 0)
+                {
+                    var hedef = AssetDatabase.LoadAssetAtPath<ShaderVariantCollection>(SvcYolu);
+                    if (!hedef) throw new InvalidOperationException("Korant shader koleksiyonu yok.");
+                    GlbVaryantlari(hedef);
+                    EditorUtility.SetDirty(hedef);
+                }
             }
+            else if (gltfSvc == 0)
+                foreach (var ad in GltfBuiltIn) DiziyeEkle(dahil, Shader.Find(ad));
 
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void GlbVaryantlari(ShaderVariantCollection hedef)
+        {
+            var gerekli = new HashSet<string>();
+            foreach (string yol in Directory.EnumerateFiles(Application.streamingAssetsPath,"*.glb",SearchOption.AllDirectories))
+            {
+                // Yalnız UTF-8 JSON başlığını oku. Model ağını ve dokuları editöre yükleme.
+                using var r = new BinaryReader(File.OpenRead(yol));
+                if (r.ReadUInt32()!=0x46546C67 || r.ReadUInt32()!=2 || r.ReadUInt32()!=r.BaseStream.Length)
+                    throw new InvalidDataException("GLB başlığı geçersiz: "+yol);
+                int n=r.ReadInt32();
+                if(n<=0 || n>r.BaseStream.Length-20 || r.ReadUInt32()!=0x4E4F534A)
+                    throw new InvalidDataException("GLB JSON bölümü geçersiz: "+yol);
+                string json=System.Text.Encoding.UTF8.GetString(r.ReadBytes(n));
+                gerekli.Add(GltfUrp[0]);
+                if(json.Contains("KHR_materials_pbrSpecularGlossiness")) gerekli.Add(GltfUrp[1]);
+                if(json.Contains("KHR_materials_unlit")) gerekli.Add(GltfUrp[2]);
+            }
+            foreach(string ad in gerekli)
+            {
+                var shader=Shader.Find(ad);
+                if(!shader) throw new InvalidOperationException("GLB shader bulunamadı: "+ad);
+                var gecis = new ShaderVariantCollection.ShaderVariant(shader,PassType.ScriptableRenderPipeline);
+                if(!hedef.Contains(gecis) && !hedef.Add(gecis))
+                    throw new InvalidOperationException("GLB shader eklenemedi: "+ad);
+                Debug.Log("[Standart] GLB malzemesi "+ad);
+            }
         }
 
         static ShaderVariantCollection KorantVaryantlari(List<Shader> eksik)

@@ -173,6 +173,7 @@ static class SeferTest
                         ((string)b["title"]).StartsWith(kart.Bolge+" ",StringComparison.Ordinal) &&
                         kart.Ilerleme=="Henüz hamle yapılmadı" && m.DepoJson()==kayit,"Sefer dönüş kartı "+hedef);
                     bool boss=(int)b["enrageTurn"]>0;
+                    Bekle(kart.BolgeNo==z && kart.BolgeBossu==boss,"Savaş alanı "+hedef);
                     // Bu bölümde sonuçlar sentetiktir. Gerçek bitirme komutu MenuTest'te sınanır.
                     var zafer=Sonuc(id,t,true);
                     var kayip=Sonuc(id,t,false);

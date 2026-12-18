@@ -217,7 +217,7 @@ namespace Korant.Savas.Kamera
             if (tekeTek)
             {
                 // Kılıç ve asa uçlarına pay bırak, ayakları alttaki eylem şeridinin üstünde tut.
-                aci.altPay = Mathf.Max(aci.altPay, .265f);
+                aci.altPay = Mathf.Max(aci.altPay, .295f);
                 aci.ustPay = Mathf.Max(aci.ustPay, .15f);
                 merkez = (takim[0].YuvaKonumu + takim[1].YuvaKonumu) * .5f + Vector3.up * .32f;
                 goz = merkez + new Vector3(-7.6f, 5.5f, -7.8f);
