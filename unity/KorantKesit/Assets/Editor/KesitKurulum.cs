@@ -1,6 +1,6 @@
 // Menü: Korant > Kesit sahnesini kur
 // Assets/Scenes/Kesit.unity'yi (tek GameObject + KesitYonetici) oluşturur, Build Settings'e ekler, Player/Android ayarlarını yapar,
-// çalışma anında Shader.Find ile kullanılan shader'ları derlemeye dahil eder. Sahne yoksa proje açılışında bir kez kendiliğinden çalışır.
+// çalışma anında Shader.Find ile kullanılan shader'ları derlemeye dahil eder. Örnek sadece menüden kurulur. Boş projede varsayılan akış Yerel sahnesidir.
 // URP, kalite kademeleri ve grafik API'leri: ProjeStandartlari.cs (Korant > Proje standartlarını uygula).
 using System;
 using System.IO;
@@ -27,7 +27,10 @@ namespace Korant.SahneEditor
         static void OtoKur()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-            if (File.Exists(SahneYolu)) return;
+            if (Application.isBatchMode || File.Exists(YerelKurulum.Yol) || !File.Exists("Assets/_Korant/Karakter/krallar.json")) return;
+            // Açık çalışmalar ya da özel bir başlangıç sahnesi otomatik olarak değiştirilmez.
+            var acik = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (acik.isDirty || !string.IsNullOrEmpty(acik.path) || UnityEngine.SceneManagement.SceneManager.sceneCount != 1) return;
             if (SessionState.GetBool(OtoAnahtar, false)) return;
             if (EditorApplication.isCompiling || EditorApplication.isUpdating)
             {
@@ -35,7 +38,7 @@ namespace Korant.SahneEditor
                 return;
             }
             SessionState.SetBool(OtoAnahtar, true);
-            try { Kur(false); }
+            try { YerelKurulum.KurulumuBaslat(); }
             catch (Exception e) { Debug.LogException(e); }
         }
 
@@ -85,26 +88,6 @@ namespace Korant.SahneEditor
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Android, ManagedStrippingLevel.Minimal);
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.Standalone, ManagedStrippingLevel.Minimal);
-            GirdiAyari();
-        }
-
-        /// <summary>Kesit eski Input Manager'ı (StandaloneInputModule) kullanır. Input System paketi yokken
-        /// "yalnız yeni" seçiliyse "ikisi de" yapar (Editor yeniden başlatma ister).</summary>
-        static void GirdiAyari()
-        {
-            bool yeniPaketVar = Type.GetType("UnityEngine.InputSystem.InputSystem, Unity.InputSystem") != null;
-            try
-            {
-                var ps = Unsupported.GetSerializedAssetInterfaceSingleton("PlayerSettings");
-                if (ps == null) return;
-                var so = new SerializedObject(ps);
-                var p = so.FindProperty("activeInputHandler");
-                if (p == null || p.intValue != 1) return;
-                p.intValue = yeniPaketVar ? 2 : 0;
-                so.ApplyModifiedProperties();
-                Debug.LogWarning("[Kesit] Active Input Handling eski girdiye uygun hale getirildi; Editor'ü yeniden başlatın.");
-            }
-            catch (Exception e) { Debug.LogWarning("[Kesit] Girdi ayarı değiştirilemedi: " + e.Message); }
         }
 
         /// <summary>Çalışma anında Shader.Find ile bulunan shader'lar derlemede atılmasın

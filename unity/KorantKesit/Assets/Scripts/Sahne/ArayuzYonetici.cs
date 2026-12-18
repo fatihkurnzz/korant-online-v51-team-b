@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Korant.Sahne
@@ -62,12 +61,7 @@ namespace Korant.Sahne
 
         public static ArayuzYonetici Kur(Transform ebeveyn, Camera kamera)
         {
-            if (UnityEngine.Object.FindAnyObjectByType<EventSystem>() == null)
-            {
-                var es = new GameObject("EventSystem");
-                es.AddComponent<EventSystem>();
-                es.AddComponent<StandaloneInputModule>();
-            }
+            Korant.Savas.Arayuz.OlaySistemi.Garanti(null);
             var go = new GameObject("Arayuz");
             go.transform.SetParent(ebeveyn, false);
             go.layer = 5;

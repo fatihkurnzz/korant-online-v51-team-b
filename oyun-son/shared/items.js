@@ -424,6 +424,17 @@ export const upFee = (it, p) => Math.round(withPct(40 * (itemBase(it.b).tier + 1
 // Değer hesabında artı, eşyanın en düşük artısından sayılır (takı dışı +1 = taban): +1'den başlama satış/toz fiyatını şişirmez
 const effP = it => Math.max(0, (it.p || 0) - minPlus(it.b));
 export const dustYield = it => Math.round((2 + itemBase(it.b).tier) * G_VALUE[gi(it)] * (1 + effP(it) * 0.5));
+// V7 F01 (GK3-02): Örs Tozu emekliye ayrıldı. Eski toz miktarları (eski kayıt stoku, eski ödül/posta içerikleri) aynı oranla Kaba
+// Bileği Taşı'na çevrilir: taş yontma 10 toz + 200 akçe idi, toz akçesiz taş vermiyordu. Dönüşüm: n toz → yuvarlanmış n/10 Kaba taşı,
+// hiçbir n>0 boş sonuç vermez (en az 1 taş). Parçala: eşyanın eski toz değeri (dustYield) kendi kademesinin taşına (Standart → Kaba,
+// Nadir → İnce, Eşsiz → Usta; STONES[g].dust) beklenen değerle çevrilir, kesir zarla tamamlanır; ayrıca satış fiyatının beşte biri kadar
+// küçük akçe verir (Sat yine daha çok akçe verir, Parçala taş verir). Oranlar docs/fable/V7_F01_TOZ.md'de; F04 defter ölçümü ayrı kayıttır.
+export const TOZ_TAS = 10;                                   // 1 Kaba Bileği Taşı = 10 eski toz (STONES[0].dust)
+export const tozTas = n => { n = Math.floor(+n || 0); return n > 0 ? Math.ceil(n / TOZ_TAS) : 0; }; // yukarı yuvarlanır: hiçbir stok/ödül değer kaybetmez
+export const PARCALA_AKCE = 0.2;                             // Parçala'nın küçük akçesi: satış fiyatının oranı
+export const parcalaBeklenen = it => { const g = stoneGrade(it); return { g, tas: dustYield(it) / STONES[g].dust, akce: Math.max(1, Math.round(sellPrice(it) * PARCALA_AKCE)) }; };
+// rand verilirse kesir zarla (beklenen değer aynı), verilmezse aşağı yuvarlanır (önizleme alt sınırı)
+export const parcalaSonuc = (it, rand) => { const b = parcalaBeklenen(it), t = Math.floor(b.tas); return { g: b.g, tas: t + (rand && rand() < b.tas - t ? 1 : 0), akce: b.akce }; };
 export const sellPrice = it => Math.round(10 * (itemBase(it.b).tier + 1) * G_VALUE[gi(it)] * (1 + effP(it)));
 
 // Su verme: +7 ve üstü eşya artısını sıfırlayıp kalıcı olarak güçlenir (taban ×1,6), sonra yeniden basılabilir
@@ -446,7 +457,7 @@ export const SPECIAL = {
   'w:mace2:7': { atk: [113, 118, 124, 129, 134, 139, 146, 157], el: 'lightning', ed: L8(10, 10), rq: { str: L8(176, 2) }, cls: ['warrior', 'priest'] }, // Iron Impact (k_esya: saldırı ×0,87; eski 130…180)
   'u:seraptigi': { atk: [109, 115, 121, 127, 133, 139, 147, 159], el: 'poison', ed: L8(10, 10), rq: { str: L8(172, 2) }, type: 'sword2' }, // Mirage Sword (çift el)
   'w:mace2:7:1': { atk: [114, 119, 124, 130, 135, 140, 147, 157], el: 'flame', ed: L8(10, 10), int: L8(5, 1), res: { rIce: L8(15, 3) }, rq: { str: L8(176, 2) }, cls: ['warrior', 'priest'] }, // Hell Breaker (k_esya: saldırı ×0,87, alev 50+10/artı → 10+10/artı (Iron Impact'le eşit); eski saldırı 131…181)
-  'u:lobocekici': { atk: [34, 37, 40, 43, 46, 49, 53, 59], hp: L8(80, 10), dex: L8(12, 1), mp: L8(10, 1), res: { rBolt: L8(20, 2) }, rq: { str: L8(64, 2) }, cls: ['priest'] }, // Lobo Hammer
+  'u:lobocekici': { atk: [34, 37, 40, 43, 46, 49, 53, 59], hp: L8(80, 10), str: L8(12, 1), int: L8(10, 1), res: { rBolt: L8(20, 2) }, rq: { str: L8(64, 2) }, cls: ['priest'] }, // Lobo Hammer
   'w:staff:7': { atk: [40, 43, 46, 49, 52, 55, 59, 65], elx: L8(56, 8), int: L8(10, 2), rq: { int: L8(138, 2), mp: L8(104, 4) } }, // Elixir Staff
   'w:staff:7:1': { atk: [50, 53, 56, 59, 62, 65, 69, 75], elx: L8(40, 8), mana: L8(100, 10), int: L8(15, 1), res: { rFire: L8(20, 2), rBolt: L8(20, 2) }, rq: { int: L8(156, 2), mp: L8(112, 4) } }, // Oasis Staff
   // Paper Mage asaları (19 Kas, kullanıcı): düşük sabit INT şartı. Element Damage = elx (uzmanlığa göre Alev/Yıldırım), AP = atk.
@@ -458,13 +469,13 @@ export const SPECIAL = {
   'u:kamtokmagi': { atk: [92, 96, 100, 104, 108, 113, 119, 127], el: 'flame', ed: L8(20, 10), str: [5, 6, 7, 8, 9, 10, 11, 13], hp: L8(120, 10), mana: L8(130, 10), rq: { str: L8(92, 0) }, cls: ['priest'] }, // Smite Hammer
   'w:bow:7': { atk: [93, 97, 101, 105, 109, 113, 119, 128], el: 'poison', ed: L8(10, 10), rq: { dex: L8(140, 4) } }, // Iron Bow
   'u:kitinyayi': { atk: [101, 103, 105, 107, 109, 113, 118, 125], el: 'flame', ed: L8(10, 10), mana: L8(100, 30), res: { rPoison: L8(30, 5) }, rq: { dex: L8(94, 1) } }, // Chitin Bow
-  'u:tolunyayi': { atk: [95, 99, 103, 107, 111, 116, 122, 130], el: 'poison', ed: L8(20, 10), str: L8(6, 1), hp: L8(100, 10), mana: L8(100, 10), res: { rSword: [1, 2, 3, 4, 5, 5, 6, 7], rFire: L8(15, 1), rIce: L8(15, 1) }, rq: { dex: L8(140, 0) } }, // Eagle's Eye
+  'u:tolunyayi': { atk: [95, 99, 103, 107, 111, 116, 122, 130], el: 'poison', ed: L8(20, 10), dex: L8(6, 1), hp: L8(100, 10), mana: L8(100, 10), res: { rSword: [1, 2, 3, 4, 5, 5, 6, 7], rFire: L8(15, 1), rIce: L8(15, 1) }, rq: { dex: L8(140, 0) } }, // Eagle's Eye
   'w:xbow:7': { atk: [84, 88, 92, 96, 100, 104, 110, 119], el: 'poison', ed: L8(10, 10), rq: { dex: L8(130, 4) } }, // Iron Crossbow
-  'u:lugias': { atk: [89, 93, 97, 101, 105, 111, 120, 133, 153, 175], el: 'flame', ed: [20, 30, 40, 50, 60, 70, 80, 90, 100, 110], vit: [6, 7, 8, 9, 10, 11, 13, 16, 20, 25], dex: [12, 14, 16, 18, 20, 22, 24, 26, 28, 30], rq: { str: [182, 186, 190, 194, 198, 202, 206, 210, 214, 218], vit: [90] }, cls: ['warrior', 'priest'], hands: 1 }, // Lugias (tek el mızrak)
+  'u:lugias': { atk: [89, 93, 97, 101, 105, 111, 120, 133, 153, 175], el: 'flame', ed: [20, 30, 40, 50, 60, 70, 80, 90, 100, 110], vit: [6, 7, 8, 9, 10, 11, 13, 16, 20, 25], str: [12, 14, 16, 18, 20, 22, 24, 26, 28, 30], rq: { str: [182, 186, 190, 194, 198, 202, 206, 210, 214, 218], vit: [90] }, cls: ['warrior', 'priest'], hands: 1 }, // Lugias (tek el mızrak)
   'u:hanguk': { atk: [71, 75, 79, 83, 87, 93, 102, 115, 135, 155], el: 'poison', ed: [40, 50, 60, 70, 80, 90, 100, 110, 120, 130], str: [6, 7, 8, 9, 10, 11, 13, 16, 20, 25], rq: { str: [134, 138, 142, 146, 150, 154, 158, 162, 166, 170] }, cls: ['warrior', 'priest'] }, // Hanguk Sword
   'u:kutsalasa': { atk: [85, 88, 91, 94, 98, 102, 107, 112, 123, 143], def: [17, 18, 19, 20, 21, 22, 23, 24, 26, 28], vit: [8, 9, 10, 11, 12, 13, 14, 15, 18, 22], int: [8, 9, 10, 11, 12, 13, 14, 15, 18, 22], res: { rPoison: [25, 27, 29, 31, 33, 35, 38, 40, 44, 50], rMagic: [25, 27, 29, 31, 33, 35, 38, 40, 44, 50] }, mpRec: [0, 0, 0, 0, 0, 0, 8, 9, 10, 11], rq: { str: [81, 82, 83, 84, 85, 86, 87, 88, 89, 89], int: [122, 124, 126, 128, 130, 132, 134, 136, 138, 138] }, cls: ['priest'] }, // Holy Animor
   'u:helenid': { atk: [99, 103, 107, 111, 116, 121, 127, 134, 147, 163], el: 'glacier', ed: [40, 50, 60, 70, 80, 90, 100, 110, 120, 130], rq: { dex: [192, 196, 200, 204, 208, 212, 216, 220, 224, 224], vit: [80] } }, // Helenid
-  'u:erenion': { atk: [69, 73, 77, 81, 83, 85, 91, 100, 113, 133], fire: [36, 42, 48, 54, 62, 70, 78, 86, 94, 102], mana: [45, 70, 95, 120, 145, 170, 195, 220, 245, 270], str: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14], mp: [2, 3, 3, 4, 5, 6, 7, 8, 9, 10], res: { rBolt: [20, 25, 30, 35, 40, 45, 50, 55, 60, 65] }, rq: { int: [112], mp: [86, 90, 94, 98, 102, 106, 110, 114, 118, 122] } }, // Wreath of Erenion
+  'u:erenion': { atk: [69, 73, 77, 81, 83, 85, 91, 100, 113, 133], fire: [36, 42, 48, 54, 62, 70, 78, 86, 94, 102], mana: [45, 70, 95, 120, 145, 170, 195, 220, 245, 270], mp: [7, 9, 10, 12, 14, 16, 18, 20, 22, 24], res: { rBolt: [20, 25, 30, 35, 40, 45, 50, 55, 60, 65] }, rq: { int: [112], mp: [86, 90, 94, 98, 102, 106, 110, 114, 118, 122] } }, // Wreath of Erenion
   'u:kanasa': { atk: [99, 103, 107, 111, 113, 115, 121, 130, 143, 163], fire: [15, 20, 25, 30, 33, 35, 40, 45, 50, 55], int: [12, 14, 16, 18, 19, 20, 22, 24, 26, 28], res: { rFire: [22, 24, 26, 28, 29, 30, 32, 34, 36, 38] }, rq: { int: [138], mp: [114, 118, 122, 126, 130, 134, 138, 142, 146, 150] } }, // Hell Blood
   'u:garp': { atk: [99, 103, 107, 111, 113, 115, 121, 130, 143, 163], bolt: [15, 20, 25, 30, 33, 35, 40, 45, 50, 55], int: [12, 14, 16, 18, 19, 20, 22, 24, 26, 28], res: { rBolt: [22, 24, 26, 28, 29, 30, 32, 34, 36, 38] }, rq: { int: [138], mp: [114, 118, 122, 126, 130, 134, 138, 142, 146, 150] } }, // Garp (kullanıcı: yıldırım)
   'u:ayazsiperi': { def: [183, 209, 235, 261, 287, 313, 365, 417], vit: L8(5, 1), res: { rFire: L8(30, 3), rBolt: L8(30, 3) }, fix: { rDagger: 10, rAxe: 20, rSpear: 20 }, rq: { str: L8(80, 2) }, cls: ['warrior', 'rogue', 'mage', 'priest'] }, // Dread Shield
@@ -519,12 +530,12 @@ for (const [key, [set, names, robe, tot, rq, vt]] of Object.entries(PAPER)) for 
   PAPER_IDS.push(`u:${id}`);
 }
 // Lycaon / Lupus / Lobo Staff (19 Kas, kullanıcı): aynı tablo, direnç türü farklı (Flame / Glacier / Lightning). Magic Power = mp
-// niteliği, HP Bonus = can, MP Bonus = mana, MP Recovery 30 → mpRec (birimde en çok %10). INT 46 sabit, MP şartı artıyla.
+// niteliği, HP Bonus = can, MP Bonus = mana, MP Recovery 30 → mpRec; V7 K-02: katalog 20 (= %10, birimdeki tavan; eskiden 30 = %15 gösterilip %10'a kırpılıyordu). INT 46 sabit, MP şartı artıyla.
 for (const [id, name, rk] of [['lycaonstaff', 'Lycaon Staff', 'rFire'], ['lupusstaff', 'Lupus Staff', 'rIce'], ['lobostaff', 'Lobo Staff', 'rBolt']]) {
   UNIQUES[id] = { name, type: 'staff', req: 55, sig: { [rk]: 0.06 } };
   SPECIAL[`u:${id}`] = { atk: [44, 48, 52, 56, 60, 65, 70, 76, 84, 95], mp: [12, 13, 14, 15, 16, 17, 18, 20, 22, 25], hp: [70, 90, 110, 130, 150, 170, 190, 220, 250, 300],
     mana: [30, 50, 70, 90, 110, 130, 150, 180, 210, 250], res: { [rk]: [40, 42, 45, 47, 50, 52, 55, 60, 65, 70], rPoison: [10, 15, 20, 25, 30, 35, 40, 45, 50, 55] },
-    mpRec: [30], rq: { int: [46], mp: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98] }, cls: ['mage'] };
+    mpRec: [20], rq: { int: [46], mp: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98] }, cls: ['mage'] };
 }
 // ---- KO takıları (19 Kas, kullanıcının tabloları): +0…+3 (z: dizi +0'dan, maxP 3). Eşleme: 'Health (HP) Bonus' = HP niteliği
 // (vit), 'HP Bonus' = can, 'HP / MP Bonus' = can + mana, 'MP Bonus' = mana, 'Magic Power' = MP niteliği (Büyü Gücü),
@@ -606,7 +617,7 @@ const SP_KEYS = ['atk', 'def', 'hp', 'str', 'vit', 'dex', 'int', 'mp', 'mana', '
 // Yıldırım gücü, asa element hasarı). Eskiden yalnız atk/def büyüyordu: büyü statlı 12 eşsizde (Garp, Kan Asa, Erenion, rahip
 // gürzleri, 6 takı) su verme büyü gücünü hiç artırmıyor, artı sıfırlandığı için eşya büyücüde zayıflıyordu. Dirençler ve öbür
 // nitelik bonusları (olağan eşyadaki katsayılar gibi) su vermeyle büyümez.
-const SP_REFORGE = new Set(['atk', 'def', 'int', 'fire', 'bolt', 'elx']);
+const SP_REFORGE = new Set(['atk', 'def', 'int', 'fire', 'bolt', 'elx']); // asanın atk'sı büyüye çevrilmeden önce su verme ile büyür (K-02)
 function specialStats(X, p, r = 1) {
   const out = {};
   for (const k of SP_KEYS) if (X[k]) out[k] = Math.round(atP(X[k], p, X.z) * (SP_REFORGE.has(k) ? r : 1));
@@ -623,10 +634,22 @@ export const RQ_LABEL = { str: 'STR', vit: 'HP', dex: 'DEX', int: 'INT', mp: 'MP
 export const meetsRq = (it, tot) => { const r = rqOf(it); if (!r) return true; for (const k in r) if ((tot?.[k] || 0) < r[k]) return false; return true; };
 // Okçu dengesi (kullanıcı onayı 19 Kas): bütün yay ve arbaletlerin saldırısı ×0,9 (KO değerli olanlar dahil)
 export const BOW_TYPES = new Set(['bow', 'xbow']), BOW_ATK = 0.9;
+// V7 K-02 (N3-SAV-02): KO tablolu 10 asanın (Wood/Wizard/Elixir/Oasis, Erenion, Hell Blood, Garp, Lycaon/Lupus/Lobo) 'atk'
+// değeri büyücüde işlevsizdi (büyücü gücü mag). Tablo özgün KO değerleriyle korunur; ana güç büyüye çevrilir: +1'de aynı
+// kademedeki olağan asanın büyüsüne (WEAPONS.staff × derece × artı) eşitlenir, artı/su verme eğrisi eşyanın kendi tablosundan.
+// Ölü karşı sınıf statları (aynı iş, CLASSES.k taramasıyla): Lugias dex→str, Lobo Hammer dex→str ve mp→int, Erenion str→mp,
+// Eagle's Eye str→dex; nitelik puanı 1:1 sınıfın kendi güç niteliğine (yeni katsayı yok). Katalog mpRec ≤ 0,10 (Lycaon/Lupus/Lobo).
+const STAFF_MAG = new Map();
+function staffMagK(b, X) {
+  if (!STAFF_MAG.has(b)) { const B = itemBase(b), m = WEAPONS.staff.stats(B.tier).mag * GRADES[gradeOf(b)].mult * PLUS_MULT[1];
+    STAFF_MAG.set(b, m / Math.max(1, atP(X.atk, 1, X.z))); }
+  return STAFF_MAG.get(b);
+}
 // Ana statlar: taban × nadirlik × artı × su verme (yan statlar ayrı: subsOf)
 export function mainStats(it) {
   const X = SPECIAL[it.b];
-  if (X) { const o = specialStats(X, it.p, it.r ? REFORGE.mult : 1); if (o.atk && BOW_TYPES.has(itemBase(it.b)?.type)) o.atk = Math.round(o.atk * BOW_ATK); return o; }
+  if (X) { const o = specialStats(X, it.p, it.r ? REFORGE.mult : 1); if (o.atk && BOW_TYPES.has(itemBase(it.b)?.type)) o.atk = Math.round(o.atk * BOW_ATK);
+    if (o.atk && itemBase(it.b)?.type === 'staff') { o.mag = Math.round(o.atk * staffMagK(it.b, X)); delete o.atk; } return o; }
   const B = itemBase(it.b), G = GRADES[gi(it)], m = G.mult * PLUS_MULT[it.p] * (it.r ? REFORGE.mult : 1), out = {};
   if (BOW_TYPES.has(B.type)) { for (const k in B.stats) out[k] = SCALED.includes(k) ? Math.round(B.stats[k] * m) : isCoef(k) ? r4(B.stats[k] * G.coef) : B.stats[k]; out.atk = Math.round((out.atk || 0) * BOW_ATK); return out; }
   for (const k in B.stats) out[k] = SCALED.includes(k) ? Math.round(B.stats[k] * m) : isCoef(k) ? r4(B.stats[k] * G.coef) : B.stats[k];
@@ -644,6 +667,9 @@ export function itemStats(it) {
 // güçlenir; artı düşerse güçlenme de geri gider. Hangi statların geleceği ve değerleri eşyanın tohumundan (it.x; yoksa
 // taban + kimlik) türetilir: sunucu ve istemci aynı sonucu bulur, kayda yalnızca tohum yazılır.
 // v(t): kademeye göre bir "zar"ın ortası; her zar ortanın %80-120'si arasıdır.
+// V7 GK3-03: Hız savaşta askıda (battle.js SPEED_OFF; aynı değer HIZ_ASKIDA, test/birim/v7_f03.mjs eşitliği denetler).
+// SUBS sırası değişmez: eski eşyanın (sv yok) yan statları aynı tohumla aynı kalır. Yeni eşya (sv ≥ 2) Hız yan statı çekmez.
+export const HIZ_ASKIDA = true, SUB_V = 2;
 export const SUBS = {
   spd:     { name: 'Hız',            v: t => 2 + Math.floor(t * 0.6) },
   crit:    { name: 'Kritik',         v: t => 0.02 + 0.003 * t },
@@ -668,13 +694,13 @@ const subRoll = (k, t, r) => { const v = SUBS[k].v(t) * (0.8 + 0.4 * r); return 
 export function subsOf(it) {
   const B = itemBase(it.b), n = B ? SUB_N[gi(it)] : 0;
   if (!n || (it.id == null && !Number.isInteger(it.x))) return []; // önizleme (kimliksiz, tohumsuz) eşyada yan stat henüz yok
-  const rand = subRng(seedOf(it)), pool = [...SUB_KEYS], out = [];
+  const rand = subRng(seedOf(it)), pool = (it.sv || 0) >= 2 && HIZ_ASKIDA ? SUB_KEYS.filter(k => k !== 'spd') : [...SUB_KEYS], out = [];
   for (let i = 0; i < n && pool.length; i++) { const k = pool.splice(Math.floor(rand() * pool.length), 1)[0]; out.push({ k, v: subRoll(k, B.tier, rand()), up: 0, at: [] }); }
   const ups = SUB_UP.filter(x => (it.p || 0) >= x).length;
   for (let i = 0; i < SUB_UP.length; i++) { const s = out[Math.floor(rand() * out.length)], r = rand(); if (i < ups) { s.v = SUB_FLAT.includes(s.k) ? s.v + subRoll(s.k, B.tier, r) : r4(s.v + subRoll(s.k, B.tier, r)); s.up++; s.at.push(SUB_UP[i]); } }
   return out;
 }
-export const fmtSub = s => (SUB_FLAT.includes(s.k) ? `${SUBS[s.k].name} +${s.v}` : `${SUBS[s.k].name} +${fmtPct(s.v)}`);
+export const fmtSub = s => (SUB_FLAT.includes(s.k) ? `${SUBS[s.k].name} +${s.v}${s.k === 'spd' && HIZ_ASKIDA ? ' · askıda' : ''}` : `${SUBS[s.k].name} +${fmtPct(s.v)}`); // V7 GK3-03: eski eşyadaki Hız savaşta işlemez
 
 // ---- Zırh seti bonusları ----
 // Aynı setin (aynı kademe, aynı sınıf) 2, 4 ve 5 parçası. Ek setlerin (items-var.js) parçaları aynı kademenin asıl setiyle
@@ -686,7 +712,7 @@ export const SET_FX = [
   { k: 'dr',       name: 'Hasar azaltma',         v: t => 0.04 + 0.005 * t },
   { k: 'healPct',  name: 'İyileştirme',           v: t => 0.08 + 0.015 * t },
   { k: 'critBurn', name: 'Kritikte yanık şansı',  v: t => 0.3 + 0.03 * t },
-  { k: 'spd',      name: 'Hız',                   v: t => 4 + t, flat: true },
+  { k: 'spd',      name: 'Hız',                   v: t => 4 + t, flat: true }, // V7 GK3-03: savaşta işlevsiz (askıda); ikame denge ölçümü ister, açık
   { k: 'acc',      name: 'İsabet',                v: t => 0.08 + 0.01 * t },
   { k: 'ccRes',    name: 'Direnç',                v: t => 0.08 + 0.01 * t },
 ];

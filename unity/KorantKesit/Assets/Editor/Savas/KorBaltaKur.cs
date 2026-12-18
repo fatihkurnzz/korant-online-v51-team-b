@@ -22,28 +22,51 @@ namespace Korant.Savas.Araclar
         }
         static Color Renk(Ton t) => new Color(t.color[0],t.color[1],t.color[2],1);
 
-        internal static Material PaletOlustur(TextAsset veri, string ad, string yol)
+        static Shader PaletShader() => Shader.Find("Universal Render Pipeline/Lit")
+            ?? throw new InvalidOperationException("URP Lit bulunamadı.");
+
+        static void PaletBagla(Material mat,Texture2D renk,Texture2D metal,Texture2D kor)
         {
-            var tonlar=JsonUtility.FromJson<Palet>(veri.text).tones;
-            if(tonlar==null || tonlar.Length!=8 || tonlar.Any(t=>t?.color?.Length!=4)) throw new InvalidOperationException("Palet eksik.");
-            bool urp=GraphicsSettings.currentRenderPipeline!=null;
-            var shader=Shader.Find(urp?"Universal Render Pipeline/Lit":"Standard");
-            if(!shader) throw new InvalidOperationException("Lit veya Standard gerekli.");
-            var mat=new Material(shader){name=ad};
-            var renk=Doku("Renk",tonlar,Renk);
-            var metal=Doku("Metal",tonlar,t=>new Color(t.metal,0,0,t.smooth));
-            var kor=Doku("Kor",tonlar,t=>Renk(t)*(t.emission/3f));
-            mat.SetTexture(urp?"_BaseMap":"_MainTex",renk);
+            mat.shader=PaletShader();
+            mat.SetTexture("_BaseMap",renk);
             mat.SetTexture("_MetallicGlossMap",metal);
-            mat.SetFloat(urp?"_Smoothness":"_GlossMapScale",1f);
-            mat.EnableKeyword(urp?"_METALLICSPECGLOSSMAP":"_METALLICGLOSSMAP");
+            mat.SetFloat("_Smoothness",1f);
+            mat.EnableKeyword("_METALLICSPECGLOSSMAP");
             mat.SetTexture("_EmissionMap",kor);
             mat.SetColor("_EmissionColor",Color.white*3f);
             mat.EnableKeyword("_EMISSION");
             mat.globalIlluminationFlags=MaterialGlobalIlluminationFlags.None;
+            EditorUtility.SetDirty(mat);
+        }
 
+        // Yalnız önceki üreticinin üç gömülü dokusu da mevcut ve tüm bağlar boşsa onar.
+        public static void BosPaletleriOnar()
+        {
+            foreach (string ad in new[]{"KulKurdu","Bandikut"})
+            {
+                string yol=$"Assets/_Korant/Savas/{ad}/{ad}.mat";
+                var mat=AssetDatabase.LoadAssetAtPath<Material>(yol);
+                if (!mat || mat.mainTexture || mat.GetTexture("_MetallicGlossMap") || mat.GetTexture("_EmissionMap")) continue;
+                var alt=AssetDatabase.LoadAllAssetsAtPath(yol).OfType<Texture2D>().ToArray();
+                Texture2D Bul(string n) => alt.FirstOrDefault(t=>t.name==n && t.width==8 && t.height==1);
+                var renk=Bul("Renk"); var metal=Bul("Metal"); var kor=Bul("Kor");
+                if (renk && metal && kor) PaletBagla(mat,renk,metal,kor);
+            }
+        }
+
+        internal static Material PaletOlustur(TextAsset veri, string ad, string yol)
+        {
+            var tonlar=JsonUtility.FromJson<Palet>(veri.text).tones;
+            if(tonlar==null || tonlar.Length!=8 || tonlar.Any(t=>t?.color?.Length!=4)) throw new InvalidOperationException("Palet eksik.");
+            // İlk yüklemede currentRenderPipeline henüz boş olabilir. Projenin URP shader'ını doğrudan seç.
+            var mat=new Material(PaletShader()){name=ad};
+            var renk=Doku("Renk",tonlar,Renk);
+            var metal=Doku("Metal",tonlar,t=>new Color(t.metal,0,0,t.smooth));
+            var kor=Doku("Kor",tonlar,t=>Renk(t)*(t.emission/3f));
+            // Alt varlıklara kalıcı kimlik verildikten sonra doku bağlarını kaydet.
             AssetDatabase.CreateAsset(mat,yol);
             foreach(var t in new[]{renk,metal,kor}) AssetDatabase.AddObjectToAsset(t,mat);
+            PaletBagla(mat,renk,metal,kor);
             AssetDatabase.SaveAssets();
             return mat;
         }

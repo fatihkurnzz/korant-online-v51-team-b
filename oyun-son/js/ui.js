@@ -10,7 +10,7 @@ import './ui-klan.js';
 import './ui-odeme.js'; // Yakut Al, arkadaşlar, şikâyet ve engel
 import './ui-karakter.js'; // karakter seçme ekranı, char.* işlemleri
 import './ui-olustur.js'; // karakter oluşturma ekranı (ırk, sınıf, görünüş, 3B önizleme; gorunus.js)
-import './ui-dunya.js'; // saat ve hava, Otağ (Başbuğ, hazine, ulufe), Diyar Haritası, ırk sohbetinin sabit çubuğu
+import './ui-dunya.js'; // saat ve hava, Otağ (Kral, hazine, ulufe), Diyar Haritası, ırk sohbetinin sabit çubuğu
 import './ui-pvp.js'; // sezon, zorluk kademeleri, Nöbet, çanta uyarısı, dönüm noktaları
 import './ui-rapor.js'; // savaş raporu, Savaş Raporları penceresi
 import './ui-ses.js'; // ses: arayüz, örs, ödül ve savaş seslerinin bağlantıları, ortam ve ezgi, Menü'deki hoparlör düğmesi
@@ -28,7 +28,6 @@ import './ui-ogretici.js'; // Yemin Pazarı NPC'leri ve öğreticinin hikâyesi
 import './a11y.js'; // erişilebilirlik ayarları (html sınıfları açılışta uygulanır)
 import './ui-rehber.js'; // Rehber (ansiklopedi bölümleri)
 import './ui-anagorev.js'; // ana görev ağacı
-import './ui-minidizi.js'; // Mini Dizi: 10 bölüm, ödül, menü rozeti
 import './ui-balik.js'; // Yemin Pazarı göleti: balık tutma
 import './ui-karaborsa.js';
 import './ui-nobet.js';

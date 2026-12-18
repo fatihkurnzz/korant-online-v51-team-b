@@ -49,9 +49,9 @@ function ciz(ilk) {
   } else {
     const body = `<div class="dlg" data-npc="${esc(s.kim || '')}" data-h="${s.halk === 'ocak' ? 'ocak' : 'sancak'}">
       <div class="dlg-por${r4 ? ' r4n' : ''}">${por ? `<img src="${por}" alt="${esc(s.ad)}" draggable="false">` : s.svg}</div>
-      <section class="dlg-serit" aria-label="Konuşma">
+      <section class="dlg-serit" aria-label="Konuşma" data-a="dlgNext">
         <div class="dlg-ad"><b>${esc(s.ad)}</b>${s.unvan ? `<small>${esc(s.unvan)}</small>` : ''}</div>
-        <p class="dlg-txt" aria-live="polite" aria-atomic="true" tabindex="-1" data-a="dlgNext">${metin}</p>
+        <p class="dlg-txt" aria-live="polite" aria-atomic="true" tabindex="-1">${metin}</p>
         ${n > 1 ? `<span class="dlg-say">${adim}</span>` : ''}
         <div class="dlg-btns">${eylemler}</div>
       </section></div>`;

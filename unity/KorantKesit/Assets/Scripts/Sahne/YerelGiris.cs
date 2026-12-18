@@ -237,7 +237,10 @@ namespace Korant.Sahne
             ekran = dunya.YeniEkran();
             form.SetActive(yeni);
             yuvalar.SetActive(!yeni);
-            durum.text = dunya.YedektenAcildi ? "Önceki sağlam kayıt kullanılıyor." : "";
+            // UC-03: hangi kopyanın daha yeni olduğu kanıtlanamaz; kesin konuşma.
+            durum.text = !dunya.YedektenAcildi ? "" : dunya.BozukKorundu
+                ? "Bir kayıt kopyası okunamadı; sağlam kopya açıldı. Okunamayan kopya daha yeni ilerleme içerebilir. Ham hâli cihazda saklandı."
+                : "Bir kayıt kopyası okunamadı ve henüz saklanamadı. Boş alanı kontrol et; kayıt yazılmadan dosyalar korunur.";
             isim.rectTransform.anchorMin=new Vector2(yeni ? .225f : .15f,.89f);
             isim.rectTransform.anchorMax=new Vector2(yeni ? .61f : .85f,.99f);
             isim.text = yeni ? "Karakter oluştur" : "Karakter seç";
@@ -317,6 +320,12 @@ namespace Korant.Sahne
         {
             if(kapandi) return;
             Debug.LogError("Yerel dünya: "+e.GetType().Name);
+            if(dunya==null && e is KurtarmaGerekli k)
+            {
+                // UC-02: çıkmaz yerine kurtarma seçenekleri; ekran kapanmaz.
+                try { KurtarmaGoster(k); return; }
+                catch(Exception x) { Debug.LogError("Kayıt kurtarma: "+x.GetType().Name); }
+            }
             if(aktarKutu && aktarKutu.activeSelf)
             {
                 adayKayit=null;

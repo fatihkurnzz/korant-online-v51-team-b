@@ -18,3 +18,22 @@ export function weighted(rand, pairs) {
   for (const p of pairs) { r -= p[1]; if (r < 0) return p[0]; }
   return pairs[pairs.length - 1][0];
 }
+
+// P8 A2-05: kural kimliklerinin sıralaması yerel ayardan bağımsızdır. Seçeneksiz localeCompare oyuncunun diline göre değişir
+// (tr'de 'I' ı'nın büyüğüdür: 'Ia' 'ia'dan önce değil sonra gelir) → yapay rakip kuşamı, nöbet/ortak savaş sırası cihaza göre
+// değişebilirdi. Yazdırılabilir ASCII'de ICU kök harmanlamanın birebiri (en-US Node/tarayıcı sonucu ile aynı; Unity
+// YerelAyarEsdegeri.AsciiSirasi ile aynı tablo): birincil sıra tabloda, eşitse kısa önce, sonra küçük harf büyükten önce.
+// ASCII dışı kimlikte (kurallarda yok) önceki davranış korunur.
+const KIMLIK_SIRA = " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ";
+const KS_BIR = new Int32Array(128).fill(-1), KS_UC = new Int32Array(128);
+{ let w = 0; for (let i = 0; i < KIMLIK_SIRA.length; i++) { const c = KIMLIK_SIRA.charCodeAt(i); if (c >= 65 && c <= 90) { KS_BIR[c] = KS_BIR[c + 32]; KS_UC[c] = 1; } else KS_BIR[c] = w++; } }
+const ksAscii = s => { for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c < 32 || c > 126) return false; } return true; };
+export function kimlikSira(a, b) {
+  a = String(a); b = String(b);
+  if (!ksAscii(a) || !ksAscii(b)) return a.localeCompare(b);
+  const n = Math.min(a.length, b.length);
+  for (let i = 0; i < n; i++) { const x = KS_BIR[a.charCodeAt(i)], y = KS_BIR[b.charCodeAt(i)]; if (x !== y) return x < y ? -1 : 1; }
+  if (a.length !== b.length) return a.length < b.length ? -1 : 1;
+  for (let i = 0; i < n; i++) { const x = KS_UC[a.charCodeAt(i)], y = KS_UC[b.charCodeAt(i)]; if (x !== y) return x < y ? -1 : 1; }
+  return 0;
+}

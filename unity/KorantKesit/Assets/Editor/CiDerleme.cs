@@ -34,8 +34,7 @@ namespace Korant.SahneEditor
                     KesitKurulum.AndroidAyarlari("Korant Online V51");
                     EditorUserBuildSettings.buildAppBundle = false;
                     EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
-                    YerelKurulum.Kur();
-                    YerelKurulum.SavasKur();
+                    YerelKurulum.Hazirla();
                 }
                 else if (!File.Exists(SahneYolu)) KesitKurulum.MenudenKur();
                 string acilis = yerel ? YerelKurulum.Yol : SahneYolu;

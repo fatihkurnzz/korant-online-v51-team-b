@@ -11,7 +11,7 @@ import { zaferBuffActive, ZAFER } from './zafer.js';
 export const DRINKS = {
   saldiri: { name: 'Kanlı Bal Şarabı', icon: 'img/p28/han_icecek_saldiri.webp', cost: 600, effect: { atkPct: 8 }, minutes: 45, battles: 5, desc: '+%8 Saldırı Gücü' },
   savunma: { name: 'Demir Kalkan Birası', icon: 'img/p28/han_icecek_savunma.webp', cost: 600, effect: { defPct: 10, hpPct: 10 }, minutes: 45, battles: 5, desc: '+%10 Savunma ve +%10 azami Can' },
-  exp: { name: 'Baharatlı Dem', icon: 'img/p28/han_icecek_exp.webp', cost: 750, effect: { xpPct: 15, akcePct: 15 }, minutes: 45, battles: 5, desc: '+%15 XP ve +%15 Akçe kazancı' },
+  exp: { name: 'Baharatlı Dem', icon: 'img/p28/han_icecek_exp.webp', cost: 750, effect: { xpPct: 15, akcePct: 15 }, minutes: 45, battles: 5, perDay: 2, desc: '+%15 XP ve +%15 Akçe kazancı' }, // V7 K-03: günlük hak (perDay) ilerleme ölçümüyle seçildi (docs/fable/kanit/v7/f04/)
   corba: { name: 'Hancı’nın Sıcak Çorbası', icon: 'img/p28/han_icecek_enerji.webp', cost: 500, energy: 35, perDay: 2, desc: 'Anında +35 Enerji (azami enerjiyi aşmaz)' },
 };
 const isBuff = id => typeof id === 'string' && Object.hasOwn(DRINKS, id) && !!DRINKS[id].effect;
@@ -21,6 +21,8 @@ export function hanOf(p, now) {
   const H = p.han && typeof p.han === 'object' ? p.han : (p.han = { buff: null, soupDay: 0, soups: 0 });
   if (H.buff && (!isBuff(H.buff.id) || !(H.buff.left > 0) || (now !== undefined && now >= H.buff.exp))) H.buff = null;
   if (now !== undefined && H.soupDay !== dayKey(now)) { H.soupDay = dayKey(now); H.soups = 0; }
+  if (now !== undefined && H.buffDay !== dayKey(now)) { H.buffDay = dayKey(now); H.buffs = {}; } // V7 K-03: günlük haklı içeceklerin (perDay) sayacı
+  if (!H.buffs || typeof H.buffs !== 'object' || Array.isArray(H.buffs)) H.buffs = {};
   return H;
 }
 /** Geçerli buff ({ id, exp, left, ...DRINKS[id] }) ya da null. Kaydı değiştirmez. */
@@ -63,10 +65,13 @@ export const HAN_HANDLERS = {
       return { id, energy: p.energy - before, soups: H.soups };
     }
     if (p.battle) fail('in-battle', 'Savaş sürerken içilmez.');
+    const used = Number.isInteger(H.buffs[id]) && H.buffs[id] > 0 ? H.buffs[id] : 0;
+    if (D.perDay && used >= D.perDay) fail('daily-limit', `Bugünkü ${D.name} hakkın bitti (${D.perDay}/${D.perDay}).`);
     if (H.buff && confirm !== true) fail('needConfirm', `${DRINKS[H.buff.id].name} etkisi silinip ${D.name} etkisi başlayacak. Onaylıyor musun?`);
     if (p.akce < D.cost) fail('no-akce', 'Akçen yetmiyor.');
     p.akce -= D.cost;
     H.buff = { id, exp: env.now + D.minutes * 60000, left: D.battles };
-    return { id, buff: { ...H.buff } };
+    if (D.perDay) H.buffs[id] = used + 1;
+    return { id, buff: { ...H.buff }, ...(D.perDay ? { used: H.buffs[id], perDay: D.perDay } : {}) };
   },
 };

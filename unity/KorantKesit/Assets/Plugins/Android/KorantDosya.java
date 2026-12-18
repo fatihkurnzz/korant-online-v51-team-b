@@ -11,6 +11,9 @@ import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.OutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -20,12 +23,24 @@ public final class KorantDosya extends Fragment {
     private final BelgeOkuma okuma = new BelgeOkuma();
     private final CancellationSignal sinyal = new CancellationSignal();
     private int sinir;
+    private File yedek;
     private boolean yanit;
 
     public static Object sec(Object host, int sinir) {
-        final Activity a = (Activity)host;
+        return baslat((Activity)host, sinir, null);
+    }
+
+    // Yalnız uygulamanın geçici dizininde ürettiği tek kullanımlık kurtarma arşivi.
+    public static Object yedekle(Object host, String ad) {
+        if (ad == null || !ad.matches("korant-[0-9a-f]{32}[.]zip")) throw new IllegalArgumentException();
+        Activity a = (Activity)host;
+        return baslat(a, 1, new File(a.getCacheDir(), ad));
+    }
+
+    private static Object baslat(final Activity a, int sinir, File yedek) {
         final KorantDosya f = new KorantDosya();
         f.sinir = sinir;
+        f.yedek = yedek;
         a.runOnUiThread(() -> {
             if (a.isFinishing() || a.isDestroyed()) { f.okuma.bitir(-2); return; }
             if (f.durum() != 0) return;
@@ -41,6 +56,16 @@ public final class KorantDosya extends Fragment {
         // Süreç yeniden kurulmuşsa eski seçimi canlandırma.
         if (state != null || sinir <= 0 || durum() != 0) { kapat(-2); return; }
         setRetainInstance(true);
+        if (yedek != null) {
+            Intent yaz = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            yaz.addCategory(Intent.CATEGORY_OPENABLE);
+            yaz.setType("application/zip");
+            yaz.putExtra(Intent.EXTRA_TITLE, "Korant-V51-kurtarma.zip");
+            yaz.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            try { startActivityForResult(yaz, SEC); }
+            catch (RuntimeException e) { kapat(-1); }
+            return;
+        }
         Intent i = new Intent("android.intent.action.OPEN_DOCUMENT");
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
@@ -61,7 +86,27 @@ public final class KorantDosya extends Fragment {
         }
         final ContentResolver resolver = getActivity().getApplicationContext().getContentResolver();
         kapat(0);
-        oku(resolver, uri, sinyal, okuma, sinir);
+        if (yedek != null) yaz(resolver, uri, yedek, okuma);
+        else oku(resolver, uri, sinyal, okuma, sinir);
+    }
+
+    private static void yaz(ContentResolver resolver, Uri uri, File kaynak, BelgeOkuma istek) {
+        new Thread(() -> {
+            try {
+                try (InputStream in = new FileInputStream(kaynak);
+                     OutputStream out = resolver.openOutputStream(uri, "wt")) {
+                    if (out == null) throw new IOException();
+                    byte[] parca = new byte[65536];
+                    int n;
+                    while ((n = in.read(parca)) != -1) {
+                        if (istek.durum() != 0) return;
+                        out.write(parca, 0, n);
+                    }
+                    out.flush();
+                }
+                istek.bitir(1);
+            } catch (IOException | RuntimeException e) { istek.bitir(-1); }
+        }, "KorantYedek").start();
     }
 
     // Geciken belge sağlayıcısı Activity veya Fragment nesnesini tutmasın.

@@ -197,7 +197,7 @@ export const MOD_MODES = ['well', 'depth', 'rift', 'seal'];
 export const DUNGEON_MODS = [
   { id: 'demirderi', name: 'Demir Deri',     mob: { def: 1.3, hp: 1.1 },                                 akce: 40, xp: 0,  loot: null },
   { id: 'kizgin',    name: 'Kızgın Sürü',    mob: { atk: 1.2, hp: 0.85 },                                akce: 0,  xp: 30, loot: null },
-  { id: 'tezayak',   name: 'Tez Ayak',       mob: { spd: 12, crit: 0.1 },                                akce: 0,  xp: 0,  loot: { t: 'dust', n: 25 } },
+  { id: 'tezayak',   name: 'Tez Ayak',       mob: { spd: 12, crit: 0.1 },                                akce: 0,  xp: 0,  loot: { t: 'stone', g: 0, n: 3 } } /* V7 F01: eski 25 toz (tozTas) */,
   { id: 'korkabuk',  name: 'Kor Kabuk',      mob: { res: { fire: 0.3 }, weak: 'ice' },                   akce: 0,  xp: 0,  loot: { t: 'shard', k: 'kor', n: 2 } },
   { id: 'ayazkabuk', name: 'Ayaz Kabuk',     mob: { res: { ice: 0.3 }, weak: 'fire' },                   akce: 0,  xp: 0,  loot: { t: 'shard', k: 'ayaz', n: 2 } },
   { id: 'kalkan',    name: 'Kalkan Duvarı',  mob: { res: { sword: 0.2, axe: 0.2, dagger: 0.2 } },        akce: 0,  xp: 0,  loot: { t: 'stone', g: 1, n: 1 } },

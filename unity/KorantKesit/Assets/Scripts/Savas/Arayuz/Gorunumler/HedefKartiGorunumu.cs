@@ -34,7 +34,11 @@ namespace Korant.Savas.Arayuz
                 _alt.Yaz(_y);
             }
 
-            if (_portre != null && _portre.Resim != null && portre != null) _portre.Resim.sprite = portre;
+            if (_portre != null && _portre.Resim != null)
+            {
+                _portre.Resim.sprite = portre;
+                _portre.Resim.enabled = portre != null;
+            }
         }
 
         public void Degerler(double can, double canMax) => _can.Degerler(can, canMax, Ayarlar.jeton.zaman.parlamaSn);

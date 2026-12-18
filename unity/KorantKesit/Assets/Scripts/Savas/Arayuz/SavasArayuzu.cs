@@ -417,6 +417,7 @@ namespace Korant.Savas.Arayuz
         public void BeceriSecimiIste(BeceriSecimIstegi istek, Action<OyuncuSecimi> geriCagri)
         {
             if (istek == null || geriCagri == null) return;
+            if (_acilisKarti != null && _acilisKarti.Gorunur) _acilisKarti.Kapat();
             _iksirler[istek.BirimId]=(istek.CanAdet,istek.ManaAdet);
             _istek = istek;
             _geriCagri = geriCagri;
@@ -448,7 +449,16 @@ namespace Korant.Savas.Arayuz
                 else _dalga.Ayarla(dalga, toplam, _yerelKayit?.Kip=="anit");
             }
             if (dalga == 0 && _acilisKarti != null)
+            {
+                // Şablonun örnek bölüm ve yaratık adları canlı savaşa taşınmamalı.
+                string yer = _yerelKayit?.KulKurdu == true ? "Kemikli Koru" : _yerelKayit?.SeferKarti?.Baslik;
+                string hedef = _model.Hedef?.Ad;
+                _acilisKarti.Metin("ust", toplam > 1 ? toplam + " dalga" : "Savaş");
+                _acilisKarti.Metin("baslik", !string.IsNullOrWhiteSpace(yer) ? yer : hedef ?? "Karşılaşma");
+                _acilisKarti.Metin("alt", !string.IsNullOrWhiteSpace(yer) && !string.IsNullOrWhiteSpace(hedef)
+                    ? hedef : "Savaş başlıyor");
                 _acilisKarti.Ac(null, _ayarlar.jeton.zaman.acilisSn, _hiz, _olcekleyici != null ? _olcekleyici.CssGen : 0f);
+            }
             KartlariYaz(d);
         }
 

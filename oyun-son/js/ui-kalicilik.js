@@ -711,6 +711,15 @@ const TUT_OFF = new URLSearchParams(location.search).get('tut') === '0';
 const layer = document.createElement('div');
 layer.id = 'tut'; layer.hidden = true;
 document.getElementById('game').appendChild(layer);
+// P8 NEON-V3-02: dar ekranda (667×375) hedef görünmez kalınca dokunma engeli açık pencerenin × düğmesini de örtüyordu ve oyuncu
+// pencerede sıkışıyordu. Engel üzerindeki dokunuş, altındaki pencere/kart kapatma düğmesine denk geliyorsa o düğmeye iletilir
+// (yalnız kapatma; öğretici adımı ilerlemez, pencere kapanınca rehber "Savaş’tan Sefer’i seç" adımına döner).
+layer.addEventListener('click', e => {
+  if (!e.target.classList?.contains('tblk')) return;
+  const alt = document.elementsFromPoint(e.clientX, e.clientY).find(x => !layer.contains(x));
+  const kapa = alt?.closest?.('#win header [data-a="closeWin"], #modal .mx, #modal [data-a="closeModal"]');
+  if (kapa) { e.preventDefault(); e.stopPropagation(); kapa.click(); }
+});
 const TU = { sig: '', busy: false, card: null, mode: '', g: null, el: null, typed: '', tyT: 0, scrolled: false, layout: '', st: 0, lr: '' };
 // Görünür ilk eşleşme (sehir2'de eski .dock gizli, yerine .s2-dock düğmeleri görünür); yoksa ilk eşleşme
 const q1 = s => { const l = document.querySelectorAll(s); for (const e of l) if (e.getClientRects().length) return e; return l[0] || null; };

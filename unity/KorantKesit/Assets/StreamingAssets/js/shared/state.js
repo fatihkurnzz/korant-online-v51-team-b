@@ -3,7 +3,8 @@ import { ensureCollection } from './collection.js';
 import { FACTIONS, CLASSES, CLASS_KEYS, ENERGY, PREMIUM, dayKey, weekKey, xpNeed, legacyXpNeed, r7XpNeed, r16XpNeed, r20XpNeed, r21XpNeed, r22XpNeed, XP_CURVE_ID } from './content.js';
 import { fixLoadout } from './hero.js';
 import { SKILLS } from './skills.js';
-import { gradeOf, minPlus } from './items.js';
+import { gradeOf, minPlus, tozTas } from './items.js';
+import { UPKEEP } from './sinks.js';
 import { fail, addItem } from './util.js';
 import { newPay } from './pay.js';
 import { stageDef } from './zones.js';
@@ -28,7 +29,7 @@ const DEFAULTS = now => ({
   freeReset: { stat: 3, skill: 3 }, // ücretsiz sıfırlama hakkı (19 Kas): her hesap (yeni ve eski) 3 nitelik + 3 yetenek sıfırlamasıyla başlar
   // kozp: Dünya Baskını Köz payı birikimi (binde Köz; katki.js)
   ore: 0, san: 0, seals: 0, embers: 0, kozp: 0, kozr: 0, shards: {}, depth: 0, kule: 0, wellBest: 0, trials: {}, premium: { tier: 0, until: 0 }, avatar: 'h:warrior', lastStage: '1-1',
-  mine: { lvl: 1, at: now }, idle: { at: now },
+  mine: { lvl: 1, at: now }, // V7 F05: Çırak (idle) kaldırıldı; yeni kayda idle alanı yazılmaz (eski kayıtta durur, okunmaz)
   daily: { day: dayKey(now), q: {}, qdone: {}, boss: {} }, weekly: { week: weekKey(now) }, monthly: { month: legacyMonthKey(now), q: {}, done: {} },
   welcome: 0, rseen: now, // hoş geldin postası alındı mı; raporlar sekmesinde en son bakılan an (okunmamış rozeti)
   arena: { rating: 1000, wins: 0, losses: 0, opp: [], oppAt: 0 }, hall: { hp: 0, atk: 0, def: 0 },
@@ -43,10 +44,10 @@ const DEFAULTS = now => ({
   ach: { c: {}, t: {}, title: null }, cal: { n7: { n: 0, day: 0 }, m: { c: 0, got: [] } },
   tut: { s: 0, end: 'old', f: {}, sv: TUT_SV }, notif: { readAt: now, off: {}, list: [], dev: null },
   berat: 0, // eski kadro jetonu (sürüm 12'de işlevsiz; eski kayıtta sayı durur)
-  // Irk ve diyar (realm.js, realmops.js): seçim oyu ve Başbuğluk; bölge zaferleri ve bu haftanın hâkimiyet özeti
+  // Irk ve diyar (realm.js, realmops.js): seçim oyu ve Kralluk; bölge zaferleri ve bu haftanın hâkimiyet özeti
   realm: { week: 0, vote: null, ruled: 0 }, terr: { week: 0, wins: 0, counted: false, pend: [0, 0, 0, 0], flushAt: 0, own: null },
   // "pvp" paketi (pvp.js, pvpops.js): zorluk kademelerinin yıldızları, Yeraltı Ocağı dönemi, Nöbet (uzun oto-farm)
-  tstages: { 1: {}, 2: {} }, depthC: null, depthBest: 0, depthPrev: 0, farm: null,
+  tstages: { 1: {}, 2: {} }, depthC: null, depthBest: 0, depthPrev: 0, // V7 F05: kullanılmayan farm alanı yeni kayda yazılmaz
   // "guvenlik" paketi (guard.js): etkin oturum { id, at } ve sonucu işlenmiş son savaş { id, at, r }; ikisi de istemciye gönderilmez
   sess: null, fin: null,
   settings: newSettings(), // "ayarlar" paketi (settings.js): hesapta saklanan ayarlar (dil)
@@ -93,6 +94,22 @@ export function upgradeState(p, now) {
       p.xp = p.lvl < 65 ? Math.min(newNeed - 1, Math.floor(p.xp * newNeed / oldNeed)) : Math.min(newNeed, p.xp);
       p.xpCurve = XP_CURVE_ID;
     }
+  }
+  // V7 F01 (GK3-02) göçü, bir kez: Örs Tozu stoku yukarı yuvarlanmış Kaba Bileği Taşı'na (tozTas: 10 toz = 1 Kaba) çevrilir, süren eski
+  // Örs Bakımı'nın kalan süresi akçe olarak orantılı iade edilir. Göç sürümü ve dönüştürülen değerler p.f01'de birlikte saklanır;
+  // işaretli kayıtta hiçbir şey yeniden çevrilmez (yeniden giriş, yedekten geri yükleme ve ikinci çalıştırma aynı sonucu verir).
+  // Eşyalar (su verilmiş r=1 eşyalar dahil), kimlikler, artılar ve başarım sayaçları değişmez.
+  if (!(p.f01 && p.f01.v >= 1)) {
+    const toz = Math.max(0, Math.floor(Number.isFinite(+p.toz) ? +p.toz : 0)), tas = tozTas(toz);
+    if (!Array.isArray(p.stones)) p.stones = [0, 0, 0];
+    p.stones[0] = (p.stones[0] || 0) + tas; p.toz = 0;
+    let bakim = null; const u = p.upkeep;
+    if (u && Number.isInteger(u.t) && UPKEEP.tiers[u.t] && Number.isFinite(u.until) && u.until > now) {
+      const kalan = u.until - now, iade = Math.max(0, Math.round(UPKEEP.tiers[u.t].per * (p.lvl || 1) * Math.min(1, kalan / (UPKEEP.hours * 3600000))));
+      p.akce = (p.akce || 0) + iade; bakim = { t: u.t, kalan, iade };
+    }
+    p.upkeep = null;
+    p.f01 = { v: 1, at: now, toz, tas, bakim };
   }
   if (p.v < STATE_VERSION) p.v = STATE_VERSION;
   if (p.premiumUntil !== undefined) { if (p.premiumUntil > now) p.premium = { tier: 2, until: p.premiumUntil }; delete p.premiumUntil; } // eski tek kademeli üyelik

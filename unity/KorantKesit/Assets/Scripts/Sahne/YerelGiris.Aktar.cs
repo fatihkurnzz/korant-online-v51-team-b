@@ -16,7 +16,7 @@ namespace Korant.Sahne
         bool AktarAcik()
         {
 #if UNITY_EDITOR || UNITY_ANDROID
-            return !stilAlan.activeSelf && liste!=null && liste.chars.Length==0 && !dunya.YedektenAcildi;
+            return !stilAlan.activeSelf && liste!=null && liste.chars.Length==0 && !dunya.AktarimEngelli;
 #else
             return false;
 #endif
@@ -48,7 +48,7 @@ namespace Korant.Sahne
 
         async Task KayitSec()
         {
-            if(liste.chars.Length!=0 || dunya.YedektenAcildi) return;
+            if(liste.chars.Length!=0 || dunya.AktarimEngelli) return;
             long istek=ekran;
             adSurumu++;
             durum.text="Bir Korant oyun kaydı seç.";

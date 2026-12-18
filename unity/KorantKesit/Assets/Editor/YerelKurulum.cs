@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Korant.Sahne;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -84,13 +85,62 @@ namespace Korant.SahneEditor
         public static void Menuden()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            Kur();
-            SavasKur();
+            KurulumuBaslat();
+        }
+
+        static bool tmpBekleniyor;
+        // ImportPackage asenkrondur. Font üretimine ancak paket tamamlanınca geçilir.
+        public static void KurulumuBaslat()
+        {
+            if (tmpBekleniyor) return;
+            if (Resources.Load<TMPro.TMP_Settings>("TMP Settings")) { Hazirla(); return; }
+            var ugui = UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.unity.ugui");
+            string kaynak = Path.Combine(ugui.resolvedPath,"Package Resources","TMP Essential Resources.unitypackage");
+            if (!File.Exists(kaynak)) throw new FileNotFoundException("TMP kaynak paketi eksik.", kaynak);
+            tmpBekleniyor = true;
+            double son = EditorApplication.timeSinceStartup + 120;
+            void Tamamla()
+            {
+                if (EditorApplication.timeSinceStartup < son &&
+                    (EditorApplication.isUpdating || !File.Exists("Assets/TextMesh Pro/Resources/TMP Settings.asset"))) return;
+                EditorApplication.update -= Tamamla;
+                tmpBekleniyor = false;
+                if (EditorApplication.isPlayingOrWillChangePlaymode || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+                Hazirla();
+            }
+            try { AssetDatabase.ImportPackage(kaynak,false); EditorApplication.update += Tamamla; }
+            catch { tmpBekleniyor=false; throw; }
+        }
+
+        // İlk kurulumda eksik dosyaları üret. Sonraki açılış ve derlemelerde sanatçının sahnesini koru.
+        public static void Hazirla()
+        {
+            if (!Resources.Load<TMPro.TMP_Settings>("TMP Settings"))
+                throw new InvalidOperationException("Önce TextMesh Pro Essential Resources paketini içe aktarın.");
+            if (!UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline) ProjeStandartlari.Uygula();
+            const string yazi = "Assets/_Korant/Fonts/SDF/Cinzel-Bold SDF.asset";
+            bool fontKur = !File.Exists(yazi);
+            if (fontKur) Korant.Varlik.YaziTipiUretici.Uret();
+            if (!File.Exists(yazi)) throw new InvalidOperationException("Oyun yazı tipleri hazırlanamadı.");
+            if (fontKur || !File.Exists(Korant.Savas.Arayuz.Araclar.SavasHudUretici.SembolYolu))
+                Korant.Savas.Arayuz.Araclar.SavasHudUretici.SembolKur();
+            if ((fontKur || !File.Exists(Korant.Savas.Arayuz.Araclar.SavasHudYollari.HudPrefabYolu)) &&
+                !Korant.Savas.Arayuz.Araclar.SavasHudUretici.Uret())
+                throw new InvalidOperationException("Savaş arayüzü hazırlanamadı.");
+            if (!File.Exists(Yol)) Kur();
+            if (!File.Exists(Savas)) SavasKur();
+            Korant.Savas.Araclar.KorBaltaKur.BosPaletleriOnar();
+            var diger = EditorBuildSettings.scenes.Where(s => s.path != Yol && s.path != Savas &&
+                s.path != "Assets/Scenes/Kesit.unity");
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Yol,true),
+                new EditorBuildSettingsScene(Savas,true) }.Concat(diger).ToArray();
             EditorSceneManager.OpenScene(Yol);
+            AssetDatabase.SaveAssets();
         }
         public const string Savas = "Assets/Scenes/YerelSavas.unity";
         public static void SavasKur()
         {
+            if (!AssetDatabase.IsValidFolder("Assets/Scenes")) AssetDatabase.CreateFolder("Assets","Scenes");
             Korant.Savas.Araclar.SavasSahnesiKurulum.Kur();
             if (!Korant.Savas.EfektKamera.Editor.EfektKameraKurulum.Kur() ||
                 !Korant.Savas.Arayuz.Araclar.SavasHudKurulum.Ekle())
@@ -182,6 +232,7 @@ namespace Korant.SahneEditor
             giris.diyarHaritasi = Resim("diyar_haritasi");
             giris.yashka = Resim("yashka");
             giris.izci = Resim("izci");
+            giris.kulKurduPortresi = Getir<Texture2D>("Assets/_Korant/Savas/KulKurdu/Portre.png");
             giris.panel = Resim("diyalog");
             giris.mahzen=Resim("mahzen");
             giris.taslar=new Texture2D[7];

@@ -1,7 +1,7 @@
 // Drop tabloları. Yalnızca sunucu (ve çevrimdışı deneme sürümü) içe aktarır; istemci arayüzü oranları
 // buradan değil, Ansiklopedi işlemleriyle (codex.get, codex.item) sunucudan öğrenir.
 import { weighted, pickFrom } from './rng.js';
-import { pickGear, gearShare, gearDropTier, tierForLevel, itemBase, G_UNIQUE, UNIQUES, ARMOR_SLOTS, KO_JEWEL_NEW, PAPER_IDS } from './items.js';
+import { pickGear, gearShare, gearDropTier, tierForLevel, itemBase, G_UNIQUE, UNIQUES, ARMOR_SLOTS, KO_JEWEL_NEW, PAPER_IDS, TOZ_TAS } from './items.js';
 import { MOBS, ZONES, zoneStages, stageDef, zoneForLevel, zoneNormals, allBosses } from './zones.js';
 import { BOSS_PITY, WHEEL } from './content.js';
 import { CAL7, CAL28 } from './meta.js';
@@ -66,7 +66,8 @@ function gradeTable(rank, T) {
 // Ansiklopedi satırları: [anahtar, oran]. tier: zorluk kademesi (Nöbet beklentisi ve katalog üst kademeleri de sorar)
 export function dropRows(mob, rank, tier = 0) {
   const T = tierDrop(tier);
-  const rows = [['gear', cap1(GEAR[rank] * T.gear)], ['stone0', STONE0[rank]], ['stone1', cap1(STONE1[rank] * T.stone1)], ['dust', DUST[rank]]];
+  // V7 F01: eski toz satırı Kaba Bileği Taşı'na katıldı (en az bir taş düşme olasılığı: tozTasP)
+  const rows = [['gear', cap1(GEAR[rank] * T.gear)], ['stone0', 1 - (1 - STONE0[rank]) * (1 - tozTasP(rank))], ['stone1', cap1(STONE1[rank] * T.stone1)]];
   if (STONE2[rank]) rows.push(['stone2', cap1(STONE2[rank] * T.stone2)]);
   for (const r of RARE[mob] || []) rows.push([r.b, r.rate * (rank === 'e' ? RARE_ELITE : 1) * T.unique]);
   if (SEAL[rank]) rows.push(['seal', SEAL[rank]]);
@@ -77,6 +78,13 @@ export function dropRows(mob, rank, tier = 0) {
 }
 // Yaratık başına beklenen toz (dust satırının ortalama adedi: sıradan 1-3, azılı 3-5, diğerleri 10-12)
 export const dustMean = rank => (rank === 'n' ? 1 : rank === 'e' ? 3 : 10) + 1;
+// V7 F01 (GK3-02): Örs Tozu emekli. Eski toz düşüşü (n = taban + 0..2) aynı zar sırasıyla Kaba Bileği Taşı'na çevrilir:
+// k = ⌊n/10⌋ + (kesir n mod 10 / 10 olasılıkla 1). Beklenen taş = eski beklenen toz / TOZ_TAS (değer korunur); zar SAYISI değişmez
+// (kesir, toz kapısını geçen ilk zarın kapı içindeki konumundan okunur), böylece sonraki tüm ganimet zarları eskisiyle aynıdır.
+const tozTaban = rank => (rank === 'n' ? 1 : rank === 'e' ? 3 : 10);
+export const tozTasBeklenen = rank => DUST[rank] * dustMean(rank) / TOZ_TAS;
+// En az bir taş düşme olasılığı (Ansiklopedi satırı): n ∈ taban..taban+2 eşit olasılıklı
+export const tozTasP = rank => { let t = 0; for (let j = 0; j < 3; j++) { const n = tozTaban(rank) + j; t += Math.floor(n / TOZ_TAS) > 0 ? 1 : (n % TOZ_TAS) / TOZ_TAS; } return DUST[rank] * t / 3; };
 
 // Tek bir yaratık kesimi için ganimet. rand: sunucunun güvenli üreteci (savaş tohumundan bağımsız).
 // opt: { gearMult, uniqueMult, noMark, tier } — etkinlik ve sefer çarpanları, zorluk kademesi
@@ -87,7 +95,8 @@ export function rollKill(rand, mob, rank, lvl, opt = {}) {
   if (rand() < STONE0[rank]) out.push({ t: 'stone', g: 0, n: 1, key: 'stone0' });
   if (rand() < STONE1[rank] * T.stone1) out.push({ t: 'stone', g: 1, n: 1, key: 'stone1' });
   if (rand() < STONE2[rank] * T.stone2) out.push({ t: 'stone', g: 2, n: 1, key: 'stone2' });
-  if (rand() < DUST[rank]) out.push({ t: 'dust', n: (rank === 'n' ? 1 : rank === 'e' ? 3 : 10) + Math.floor(rand() * 3), key: 'dust' });
+  { const r = rand(); if (r < DUST[rank]) { const n = tozTaban(rank) + Math.floor(rand() * 3), k = Math.floor(n / TOZ_TAS) + (r < DUST[rank] * ((n % TOZ_TAS) / TOZ_TAS) ? 1 : 0);
+    if (k) out.push({ t: 'stone', g: 0, n: k, key: 'stone0' }); } }
   for (const r of RARE[mob] || []) if (rand() < r.rate * (rank === 'e' ? RARE_ELITE : 1) * T.unique) out.push({ t: 'item', b: r.b, g: G_UNIQUE, key: r.b });
   if (rand() < SEAL[rank]) out.push({ t: 'seal', n: 1, key: 'seal' });
   if (EMBER[rank] && rand() < EMBER[rank] * T.ember) out.push({ t: 'ember', n: 1, key: 'ember' });
@@ -170,12 +179,12 @@ export const wheelUniqueRate = (b, lvl) => { const pool = wheelUniques(lvl); ret
 
 // ---------- Nöbet (pvpops.js): bir aşamanın tek seferde beklenen ganimeti ----------
 // units: aşamanın yaratıkları · tier: zorluk kademesi. Gerçek tablolardan toplanır (rollKill ile aynı oranlar):
-// { gear: kademe eşyası adedi, rare: bunun Nadir olan kısmı, stone0/1/2, dust: toz adedi, seal, ember, unique }
+// { gear: kademe eşyası adedi, rare: bunun Nadir olan kısmı, stone0/1/2, dust: 0 (V7 F01: toz emekli, eski alan uyumu), seal, ember, unique }
 export function expectedDrops(units, tier = 0) {
   const T = tierDrop(tier), out = { gear: 0, rare: 0, stone0: 0, stone1: 0, stone2: 0, dust: 0, seal: 0, ember: 0, unique: 0 };
   for (const u of units) for (const [key, rate] of dropRows(u.mob, u.rank, tier)) {
     if (key === 'gear') { out.gear += rate; out.rare += rate * share(gradeTable(u.rank, T), 1); }
-    else if (key === 'dust') out.dust += rate * dustMean(u.rank);
+    else if (key === 'stone0') out.stone0 += STONE0[u.rank] + tozTasBeklenen(u.rank); // beklenen adet (satır olasılığı değil)
     else if (key in out) out[key] += rate;
     else if (key.startsWith('u:')) out.unique += rate;
   }
@@ -187,7 +196,7 @@ export function expectedDrops(units, tier = 0) {
 // eşsiz eşyalar (kimlik sırası) → kademe eşyası → taşlar (yüksek dereceden) → Köz → mühür → muska → toz → nişan.
 // Dönen: [{ id, tip, derece }] · tip: 'esya' | 'essiz' | 'tas' | 'koz' | 'muhur' | 'muska' | 'toz' | 'nisan' · derece: 0 Standart/1 Nadir/2 Eşsiz.
 const ONIZLEME = [['gear', 'esya'], ['stone2', 'tas', 2], ['stone1', 'tas', 1], ['stone0', 'tas', 0], ['ember', 'koz', 0], ['seal', 'muhur', 0],
-  ['charm', 'muska', 0], ['dust', 'toz', 0], ['mark', 'nisan', 0]];
+  ['charm', 'muska', 0], ['mark', 'nisan', 0]]; // V7 F01: toz satırı yok (Kaba taşa katıldı)
 // Yaratık listesinin (mob, rank) olası öldürme düşüşleri: eşsizler + tür satırları (olasılık yok). stageLootPreview ve
 // dungeonLootPreview ortak kullanır; skip: dışlanan satır anahtarları (ör. Mühürlü Oda'da nişan yok).
 function killPreview(units, tier = 0, skip = []) {

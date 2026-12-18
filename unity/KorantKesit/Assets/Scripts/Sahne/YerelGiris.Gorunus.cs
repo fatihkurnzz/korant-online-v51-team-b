@@ -12,7 +12,7 @@ namespace Korant.Sahne
         GorunusSecenekleri ayarlar;
         KarakterGorunusu gorunus;
         GameObject kimlikAlan, stilAlan, sakalSatiri;
-        Text stilSekmesi, sac, sakal, sacRenk, gozRenk, ten;
+        Text rahipAdi, stilSekmesi, sac, sakal, sacRenk, gozRenk, ten;
         readonly Image[] tonlar=new Image[3];
 
         KahramanResmi ressam;
@@ -93,8 +93,9 @@ namespace Korant.Sahne
             for(int i=0;i<Ad.Length;i++)
             {
                 int n=i;
-                Tus(kimlikAlan.transform,Ad[n],.745f,Sira(n),.23f,.15f,
+                var dugme=Tus(kimlikAlan.transform,Ad[n],.745f,Sira(n),.23f,.15f,
                     ()=>KimlikSec(halk,n,cins),()=>sinif==n);
+                if(Sinif[n]=="priest") rahipAdi=dugme.GetComponentInChildren<Text>(true);
             }
             stilSekmesi=Tus(form.transform,"Görünüş",.025f,.075f,.23f,.15f,
                 ()=>Sekme(!stilAlan.activeSelf)).GetComponentInChildren<Text>(true);
@@ -142,6 +143,11 @@ namespace Korant.Sahne
         void KimlikSec(int taraf,int meslek,int cinsiyet)
         {
             halk=taraf;
+            if(rahipAdi)
+            {
+                rahipAdi.text=halk==1?"Şaman":"Şifacı";
+                rahipAdi.transform.parent.name=rahipAdi.text;
+            }
             sinif=meslek;
             cins=cinsiyet;
             ayarlar=gorunusler.Bul(Halk[halk],Sinif[sinif],cins==0?"m":"f");

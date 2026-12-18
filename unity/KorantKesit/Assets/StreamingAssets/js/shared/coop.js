@@ -10,6 +10,7 @@
 //        coopidx/<nöbet>:<parti> = { room }  (partinin açık odası)
 import { Battle, ENGINE_V } from './battle.js';
 import { fail } from './util.js';
+import { kimlikSira } from './rng.js';
 import { stageDef, mobUnit, MOBS } from './zones.js';
 import { botParty } from './bots.js';
 import { CLASS_KEYS } from './content.js';
@@ -131,7 +132,7 @@ export function coopWorld({ put }) {
       timeouts(ctx, R.doc);
       if (R.doc.status === 'over') pending.push(R);
     }
-    pending.sort((a, b) => a.doc.party - b.doc.party || String(a.doc.id).localeCompare(String(b.doc.id)));
+    pending.sort((a, b) => a.doc.party - b.doc.party || kimlikSira(a.doc.id, b.doc.id));
     for (const R of pending) { record(ctx, doc, R.doc); if (!R.current) saveRoom(ctx, R); }
     doc.end = doc.start + NOBET.runMin * 60000;
     return true;

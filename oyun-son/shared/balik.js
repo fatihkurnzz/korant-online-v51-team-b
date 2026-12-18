@@ -39,7 +39,7 @@ export const FISH_DAILY = 30, FISH_PREM = 10; // günlük atış; Premium üyeli
 export const BITE_MS = 1400;                   // şamandıra batınca "Çek!" için süre (istemci); sunucu toleransı aşağıda
 const LATE_MS = 45000;                         // atıştan bu kadar sonra gelen çekiş geçersiz (balık kaçmış sayılır)
 // Nadir balıktan küçük ihtimalle malzeme: nadirlik → [şans, ganimet]
-const BONUS = { 2: [0.08, { t: 'dust', n: 15 }], 3: [0.15, { t: 'stone', g: 0, n: 1 }], 4: [0.35, { t: 'stone', g: 1, n: 1 }] };
+const BONUS = { 2: [0.08, { t: 'stone', g: 0, n: 2 }] /* V7 F01: eski 15 toz (tozTas) */, 3: [0.15, { t: 'stone', g: 0, n: 1 }], 4: [0.35, { t: 'stone', g: 1, n: 1 }] };
 
 export const fishOf = p => p.fish || { c: {}, n: {}, w: {}, rod: 0 };
 const ensure = p => { if (!p.fish) p.fish = { c: {}, n: {}, w: {}, rod: 0 }; const f = p.fish; f.c ||= {}; f.n ||= {}; f.w ||= {}; f.rod |= 0; return f; };

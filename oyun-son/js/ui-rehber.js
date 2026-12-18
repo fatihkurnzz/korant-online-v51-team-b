@@ -61,7 +61,7 @@ export const SECTIONS = [
       '# Enerji',
       `Aşamalara girmek enerji harcar. En çok ${ENERGY.max} enerji birikir, yaklaşık 3 dakika 26 saniyede 1 yenilenir, seviye atlamak ${ENERGY.levelUpBonus} enerji verir. Her gün bir giriş ödülü alırsın: ${RULES.gift.energy} enerji, ${RULES.gift.yakut} Yakut ve seviyene göre akçe.`,
       `Bölge, Yeraltı Ocağı ve Kül Kulesi için ortak günlük ${ENERGY.dailyBattleCap} giriş sınırı vardır. Seri savaşın her denemesi sayılır; diğer etkinliklerin kendi hakları ayrıdır.`,
-      '# Kaynaklar', 'Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), Örs Tozu ve bileği taşları (örs için), Oba Nişanı (klan dükkânı).'],
+      '# Kaynaklar', 'Akçe (temel para), Yakut (premium para), Şan (Meydan puanı), bileği taşları (örs için), Oba Nişanı (klan dükkânı).'],
     tip: 'Önce Vahran Ovası’ndaki aşamaları geç; seviye atladıkça yeni binalar ve oyun kipleri açılır (Seviye ve Statlar bölümündeki tablo).' },
 
   { id: 'savas', icon: 'battle', title: 'Savaş', go: { act: 'gateZones', label: 'Bir aşamaya git' },
@@ -121,7 +121,7 @@ export const SECTIONS = [
       '# Takı türleri', tbl(['Tür', 'Kademe sırasıyla adlar'], Object.entries(JEWELS).map(([k, J]) => [J.name, JEWEL_NAMES[k].join(' · ')])),
       'Eşya adları özgün İngilizce adlarıyla kullanılır; statları kademe ve türden gelir. Arbalet 5., Jamadar 2. kademeden başlar.',
       '# Eşya seviyesi', `Eşya seviyesi kademe, nadirlik, artı ve suyla hesaplanan tek sayıdır (nadirlik çarpanı: ${IL.rarity.join(' / ')}; her artı +%${IL.plus * 100}; su verilmiş ×${IL.reforge}). Meydan’da rakipler eşya seviyene yakın seçilir.`,
-      '# İki elle kavrama', 'Sol el boşken sağ eldeki tek el silahı (kılıç, balta, hançer, jamadar, topuz) iki elle kavranır: silahın saldırı ve büyü değeri ×1,5 olur. Sol ele kalkan ya da ikinci bir silah takılınca kavrama biter. Çift el silahlar bu kuraldan etkilenmez.',
+      '# İki elle kavrama', 'Sol el boşken sağ eldeki tek el silahı (kılıç, balta, hançer, jamadar, topuz) iki elle kavranır: silahın saldırı ve büyü değeri ×1,5 olur. Sol ele kalkan ya da ikinci bir silah takılınca kavrama biter. Çift el silahlar bu kuraldan etkilenmez.', 'Sol eldeki ikinci silah: Savaşçı ve Rahipte saldırı, büyü ve element hasarı yarı payla eklenir; Suikastçının ikinci hançerinde yalnız element hasarı yarı payla eklenir. Öbür statlar tam eklenir.',
       '# Direnç ve savunma delme', `${TIERS[COEF.minTier].req}. seviye ve üstü eşyalarda küçük silah/element direnci ve savunma delme katsayıları bulunur (toplam direnç en çok ${pct(COEF.resCap)}, delme en çok ${pct(COEF.penCap)}).`,
       '# Koleksiyon ödülleri', `Topladığın eşya çeşitleri Profil → Koleksiyon’da sayılır. Belirli sayılara ulaşınca tek seferlik ödül alırsın (${COLLECTION_REWARDS.filter(R => R.track === 'all').map(R => R.need).join(', ')} eşya çeşidi; ${COLLECTION_REWARDS.filter(R => R.track === 'uniq').map(R => R.need).join(', ')} Eşsiz çeşidi). Ödüller Yakut ve geliştirme malzemesidir; kalıcı güç ya da stat vermez. Yaratık Ansiklopedisi ve Gören Göz ayrı sistemlerdir.`,
       '# + Basma', 'Örs penceresinde eşyayı seç ve olası sonuçları kontrol et. Parçala ve Sat işlemleri Çanta içindedir.'],
@@ -148,8 +148,8 @@ export const SECTIONS = [
       `Uğur Muskası, +${SAFE_PLUS + 1} ve üstündeki denemede seviye kaybını önler. Tav Közü başarı şansını ×${dec(EMBER_MULT)} yapar. Sisli havada başarı şansı ×${dec(1 + FOG_UP.rel)} olur (en çok +%${FOG_UP.cap * 100} puan).`,
       '# Tav Közü', `Köz kullanmak zorunlu değildir; Közsüz de artı basılır. Köz şuralardan gelir: Dünya Baskını’nda savaştaki katkın Köz payı biriktirir (her 1,00 pay 1 Tav Közü); ${KZ2 ? `baskın baraj ödüllerinde ${KZ2[0][0]}. kademede ${KZ2[0][1]}, ${KZ2[1][0]}. kademede ${KZ2[1][1]} Tav Közü vardır;` : 'baskın baraj ödüllerinde de Tav Közü vardır;'} Akın’da ${RULES.akin.emberAt} ve üstü puan 1 Tav Közü verir; azılı, kaptan ve Boss yaratıklardan nadiren düşer.`,
       `Artı çarpanları: ${PLUS_MULT.map((m, i) => `+${i} ×${m}`).join(', ')}.`,
-      '# Taşlar', tbl(['Taş', 'Örs Tozu', 'Akçe', 'Hangi eşya için'], STONES.map((s, i) => [s.name, s.dust, tr(s.akce), GRADES[i].name])),
-      `Eşyayı parçalamak Örs Tozu verir, tozdan bileği taşı üretilir. Kragmir’in örs ücreti %${-FACTION_BONUS.ocak.anvilFee} azdır.`],
+      '# Taşlar', tbl(['Taş', 'Hangi eşya için'], STONES.map((s, i) => [s.name, GRADES[i].name])),
+      `Bileği taşı ganimetten, ödüllerden ve Çanta’daki Parçala’dan gelir: Parçala eşyanın nadirliğine uygun taş (Standart → Kaba, Nadir → İnce, Eşsiz → Usta) ve biraz akçe verir. Örs Tozu emekliye ayrıldı; eski toz bir kez Kaba Bileği Taşı’na çevrildi. Kragmir’in örs ücreti %${-FACTION_BONUS.ocak.anvilFee} azdır.`],
     tip: 'Oranlar bu tablodan canlı okunur: ekranda gördüğün şans, sunucunun kullandığı şansın aynısıdır.' },
 
   { id: 'parilti', icon: 'ember', title: 'Parıltı', go: { act: 'anvil', label: 'Örs', key: 'anvil' },
@@ -177,7 +177,7 @@ export const SECTIONS = [
     items: () => ['# Nasıl tutulur', 'Olta at, şamandırayı izle. Şamandıra batınca kısa süre içinde Çek! düğmesine dokun; erken çekersen balık ürker.',
       'Ardından zamanlama çubuğunda gidip gelen işaretçi yeşil bölgedeyken dokun. Balık ne kadar nadirse bölge o kadar dar, işaretçi o kadar hızlıdır.',
       '# Balıklar', tbl(['Nadirlik', 'Şans', 'Türler'], FISH_RAR.map((R, i) => [R.name, `%${R.w}`, Object.values(FISH).filter(F => F.r === i).map(F => F.name).join(', ')])),
-      'Nadir ve üstü balıktan küçük ihtimalle Örs Tozu ya da bileği taşı da çıkar. Balıklarını Tüccar Halvor’a satarsın (Tüccar › Tüccara sat ya da gölde).',
+      'Nadir ve üstü balıktan küçük ihtimalle bileği taşı da çıkar. Balıklarını Tüccar Halvor’a satarsın (Tüccar › Tüccara sat ya da gölde).',
       '# Olta', tbl(['Olta', 'Bedel', 'Bekleme'], RODS.map(R => [R.name, R.cost ? `${tr(R.cost)} akçe` : 'Başlangıç', `${R.wait.join('–').replace(/\./g, ',')} sn`]))],
     tip: 'Defter, her türden kaç tane tuttuğunu ve en ağır balığını saklar.' },
 

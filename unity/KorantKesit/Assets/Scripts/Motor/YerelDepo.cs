@@ -26,6 +26,18 @@ namespace Korant.Motor
 
         string Yol(int i) => Path.Combine(kok, "dunya" + i + ".v51");
 
+        // UC-03: okunamayan yuvanın ham baytları, o yuvaya ilk yazımdan önce özel kurtarma
+        // dizininde içerik özetiyle adlandırılmış bir dosyada saklanır ve geri okunarak doğrulanır.
+        // Yedek doğrulanamazsa o yuvaya yazılmaz; asıl dosyalar değişmez.
+        readonly byte[][] bozukHam = new byte[2][];
+        readonly string[] bozukYedek = new string[2];
+        internal const string KurtarmaDizini = "kurtarma";
+
+        /// <summary>Okunamayan her yuvanın ham kopyası doğrulanmış olarak saklandı mı?</summary>
+        public bool BozukKorundu => (bozukHam[0] == null || bozukYedek[0] != null) && (bozukHam[1] == null || bozukYedek[1] != null);
+        /// <summary>Saklanan ham kopyaların yolları (yalnız uygulama verisi içinde).</summary>
+        public string[] BozukYedekleri => Array.FindAll(bozukYedek, y => y != null);
+
         public string Oku()
         {
             string son = null;
@@ -35,31 +47,96 @@ namespace Korant.Motor
                 try
                 {
                     using var f = File.OpenRead(Yol(i));
-                    if (f.Length < 8 || f.Length > Sinir + 52) { Yedekten = true; continue; }
+                    if (f.Length > Sinir + 52) { Yedekten = true; BozukAyir(i, null); continue; }
                     using var r = new BinaryReader(f);
                     b = r.ReadBytes((int)f.Length);
                 }
                 catch (FileNotFoundException) { continue; }
                 if (b.Length < 8 || BitConverter.ToInt32(b, 0) != 0x31354B44)
-                { Yedekten = true; continue; }
+                { Yedekten = true; BozukAyir(i, b); continue; }
                 if (BitConverter.ToInt32(b, 4) != Surum)
                     throw new NotSupportedException("Bilinmeyen kayıt sürümü. Dosyalar korundu.");
                 if (b.Length < 53 || BitConverter.ToInt32(b, 16) != b.Length - 52)
-                { Yedekten = true; continue; }
+                { Yedekten = true; BozukAyir(i, b); continue; }
                 using var h = SHA256.Create();
                 var ozet = h.ComputeHash(b, 0, b.Length - 32);
                 bool uygun = true;
                 for (int j = 0; j < 32; j++) uygun &= ozet[j] == b[b.Length - 32 + j];
                 long no = BitConverter.ToInt64(b, 8);
-                if (!uygun || no <= 0) { Yedekten = true; continue; }
-                if (no == sira) throw new InvalidDataException("Çakışan dünya sürümleri.");
+                if (!uygun || no <= 0) { Yedekten = true; BozukAyir(i, b); continue; }
+                if (no == sira)
+                {
+                    // Bayt bayt aynı iki yuva çatışma değildir.
+                    if (etkin >= 0 && Ayni(b, File.ReadAllBytes(Yol(etkin)))) continue;
+                    throw new KurtarmaGerekli(KurtarmaNedeni.Catisma, "Çakışan dünya sürümleri. Dosyalar korundu.");
+                }
                 if (no < sira) continue;
                 son = Utf8.GetString(b, 20, b.Length - 52);
                 etkin = i;
                 sira = no;
             }
-            if (Yedekten && etkin < 0) throw new InvalidDataException("Sağlam kayıt yok. Yeni dünya oluşturulmadı.");
+            if (Yedekten && etkin < 0) throw new KurtarmaGerekli(KurtarmaNedeni.SaglamYok, "Sağlam kayıt yok. Yeni dünya oluşturulmadı.");
+            for (int i = 0; i < 2; i++)
+                if (bozukHam[i] != null)
+                {
+                    try { Koru(i); }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                }
             return son;
+        }
+
+        void BozukAyir(int i, byte[] b)
+        {
+            if (b == null)
+            {
+                // Sınırı aşan dosya belleğe alınmaz. Yuvaya yazılmaz; yedek için diskten kopyalanır.
+                bozukHam[i] = Array.Empty<byte>();
+                return;
+            }
+            bozukHam[i] = b;
+        }
+
+        static bool Ayni(byte[] a, byte[] b)
+        {
+            if (a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+            return true;
+        }
+
+        // Ham baytları kurtarma/dunyaN-<özet>.bozuk dosyasına CreateNew ile yaz, diske boşalt, geri oku.
+        // Aynı içerik ikinci kez açıldığında var olan doğrulanmış dosya kullanılır.
+        void Koru(int i)
+        {
+            if (bozukHam[i] == null || bozukYedek[i] != null) return;
+            if (bozukHam[i].Length == 0) throw new IOException("Sınır dışı bozuk yuva otomatik saklanmaz; ham dışa aktarım kullanılmalı.");
+            bozukYedek[i] = HamSakla(kok, "dunya" + i, bozukHam[i]);
+        }
+
+        internal static string HamSakla(string kok, string onek, byte[] ham)
+        {
+            string dizin = Path.Combine(kok, KurtarmaDizini);
+            Directory.CreateDirectory(dizin);
+            string ozet;
+            using (var h = SHA256.Create()) ozet = BitConverter.ToString(h.ComputeHash(ham)).Replace("-", "").ToLowerInvariant();
+            // Aynı ada sahip yarım/yabancı dosya varsa ona dokunmadan bir sonraki adı dene.
+            for (int n = 0; n < 16; n++)
+            {
+                string yol = Path.Combine(dizin, onek + "-" + ozet.Substring(0, 32) + (n == 0 ? "" : "-" + n) + ".bozuk");
+                if (File.Exists(yol))
+                {
+                    try { Dogrula(yol, ham); return yol; }
+                    catch (IOException) { continue; }
+                }
+                using (var f = new FileStream(yol, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    f.Write(ham, 0, ham.Length);
+                    f.Flush(true);
+                }
+                Dogrula(yol, ham);
+                return yol;
+            }
+            throw new IOException("Kurtarma kopyası için uygun ad bulunamadı.");
         }
 
         // İlk web aktarımında eski yuva boş dünyayı içerebilir. İki geçici
@@ -69,6 +146,9 @@ namespace Korant.Motor
             int n = Utf8.GetByteCount(json);
             if (n == 0 || n > Sinir) throw new InvalidDataException("Kayıt boyutu sınır dışında.");
             int yeni = etkin == 0 ? 1 : 0;
+            // Okunamayan yuvanın ham kopyası doğrulanmadan o yuvaya yazılmaz.
+            Koru(yeni);
+            if (ilkAktarim) Koru(1 - yeni);
             long no = checked(sira + 1);
             long son = ilkAktarim ? checked(no + 1) : no;
             // İki yuva için aynı gövdeyi kullan. Yalnız sıra ve özeti değişir.
@@ -126,6 +206,7 @@ namespace Korant.Motor
 
         void YuvayaTasi(int yuva, long no)
         {
+            if (bozukHam[yuva] != null && bozukYedek[yuva] == null) throw new IOException("Bozuk yuvanın yedeği doğrulanmadı.");
             string hedef = Yol(yuva);
             File.Delete(hedef);
             File.Move(hedef + ".tmp", hedef);
@@ -133,7 +214,7 @@ namespace Korant.Motor
             sira = no;
         }
 
-        static void Dogrula(string yol, byte[] beklenen)
+        internal static void Dogrula(string yol, byte[] beklenen)
         {
             using var f = File.OpenRead(yol);
             const string hata = "Aktarım kopyası doğrulanamadı.";

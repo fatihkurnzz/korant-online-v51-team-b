@@ -24,6 +24,8 @@ namespace Korant.Savas.Arayuz.Araclar
     public static class SavasHudUretici
     {
         public const string MenuAdi = "Korant/Savaş HUD prefab'larını üret";
+        public static string SembolYolu => Korant.Arayuz.Araclar.SembolYedegi.VarlikYolu;
+        public static void SembolKur() => Korant.Arayuz.Araclar.SembolYedegi.Kur();
 
         /// <summary>HudOlcekleyici'nin yerleştirdiği öğeler: (bileşen, parça) → HudDuzenVerisi kimliği.</summary>
         public static readonly (string bilesen, string parca, string id)[] Yerlesimler =

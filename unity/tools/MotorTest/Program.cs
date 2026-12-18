@@ -39,6 +39,12 @@ static class Program
             WebKaydiTest.Sina(Kok,moduller).GetAwaiter().GetResult();
             if(Array.IndexOf(args,"--aktar")>=0) return 0;
         }
+        if(args.Length==0 || Array.IndexOf(args,"--koru")>=0 || Array.IndexOf(args,"--yerel")>=0)
+        {
+            KayitKoruTest.Sina(moduller).GetAwaiter().GetResult();
+            KurtarmaTest.Sina(moduller).GetAwaiter().GetResult();
+            if(Array.IndexOf(args,"--koru")>=0) return 0;
+        }
         if(args.Length==0 || Array.IndexOf(args,"--iksir")>=0 || Array.IndexOf(args,"--yerel")>=0)
         {
             string ornek=File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json"));

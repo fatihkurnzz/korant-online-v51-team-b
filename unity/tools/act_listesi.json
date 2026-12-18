@@ -1,9 +1,9 @@
 {
  "aciklama": "Web ACT komut adları (oyun-son/js/ui-*.js, `ACT.ad =` atamaları). Üretici: unity/tools/act_listesi.mjs",
  "kaynak": "oyun-son/js/ui-*.js",
- "dosyaSayisi": 54,
- "atamaSayisi": 533,
- "toplam": 517,
+ "dosyaSayisi": 53,
+ "atamaSayisi": 528,
+ "toplam": 512,
  "dosyaBasina": {
   "ui-ahir.js": 6,
   "ui-anagorev.js": 5,
@@ -35,7 +35,6 @@
   "ui-kesif.js": 12,
   "ui-klan.js": 32,
   "ui-meydan.js": 10,
-  "ui-minidizi.js": 5,
   "ui-nobet.js": 8,
   "ui-odeme.js": 26,
   "ui-ogretici.js": 4,
@@ -464,11 +463,6 @@
   "seasonBack",
   "seasonTitle",
   "sell",
-  "seriesClose",
-  "seriesDone",
-  "seriesLocked",
-  "seriesOpen",
-  "seriesPlay",
   "sesToggle",
   "settings",
   "shop",
@@ -1814,21 +1808,6 @@
   ],
   "sell": [
    "ui-town.js"
-  ],
-  "seriesClose": [
-   "ui-minidizi.js"
-  ],
-  "seriesDone": [
-   "ui-minidizi.js"
-  ],
-  "seriesLocked": [
-   "ui-minidizi.js"
-  ],
-  "seriesOpen": [
-   "ui-minidizi.js"
-  ],
-  "seriesPlay": [
-   "ui-minidizi.js"
   ],
   "sesToggle": [
    "ui-ses.js"

@@ -184,7 +184,15 @@ namespace Korant.Savas.Kamera
         {
             _enBoy = EnBoy;
             int n = 0;
-            float kx = enAzKutu.x, ky = enAzKutu.y, kz = enAzKutu.z;
+            // Teke tek karşılaşmada boş arka sıraları çerçeveye alma.
+            // Geçiş sırasında ölen birimin yerine başka bir oyuncuya yakınlaşma.
+            var takim = savas != null ? savas.Birimler : null;
+            bool tekeTek = takim != null && takim.Count == 2 && takim[0] && takim[1] &&
+                takim[0].Sahnede && takim[1].Sahnede;
+            _birimSayisi = takim?.Count ?? 0;
+            float kx = tekeTek ? 2.7f : enAzKutu.x;
+            float ky = tekeTek ? 1.65f : enAzKutu.y;
+            float kz = tekeTek ? .62f : enAzKutu.z;
             Vector3 o = Vector3.zero;   // dizilim dünya merkezine göre kurulur (A -X, B +X)
             _noktalar[n++] = V(o + new Vector3(-kx, 0f, -kz));
             _noktalar[n++] = V(o + new Vector3(kx, 0f, -kz));
@@ -204,7 +212,17 @@ namespace Korant.Savas.Kamera
                     n += KadrajNoktalari.BirimEkle(_noktalar, n, V(u.YuvaKonumu), u.Boy, 0.45f);
                 }
             }
-            _genel = KadrajHesabi.Hesapla(V(tabanKonum), V(tabanBakis), _enBoy, _noktalar, n, kadraj);
+            var aci = kadraj;
+            Vector3 goz = tabanKonum, merkez = tabanBakis;
+            if (tekeTek)
+            {
+                // Kılıç ve asa uçlarına pay bırak, ayakları alttaki eylem şeridinin üstünde tut.
+                aci.altPay = Mathf.Max(aci.altPay, .265f);
+                aci.ustPay = Mathf.Max(aci.ustPay, .15f);
+                merkez = (takim[0].YuvaKonumu + takim[1].YuvaKonumu) * .5f + Vector3.up * .32f;
+                goz = merkez + new Vector3(-7.6f, 5.5f, -7.8f);
+            }
+            _genel = KadrajHesabi.Hesapla(V(goz), V(merkez), _enBoy, _noktalar, n, aci);
             _genelHazir = true;
         }
 
@@ -251,10 +269,12 @@ namespace Korant.Savas.Kamera
 #endif
         }
 
+        int _birimSayisi;
+
         void LateUpdate()
         {
             if (_kip == Kip.Yok) return;
-            if (Mathf.Abs(EnBoy - _enBoy) > 0.001f) GenelHesapla();   // döndürme / pencere boyu
+            if (Mathf.Abs(EnBoy - _enBoy) > 0.001f || (savas != null && _birimSayisi != savas.Birimler.Count)) GenelHesapla();   // döndürme / pencere boyu
             if (_kip == Kip.Zafer) _zaferT += Time.deltaTime;
             if (_kip == Kip.Odak && (_odak == null || !_odak.Sahnede ||
                 (!ReferenceEquals(_hedef, null) && (_hedef == null || !_hedef.Sahnede))))

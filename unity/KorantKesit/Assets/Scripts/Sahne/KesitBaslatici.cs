@@ -1,5 +1,4 @@
-// Açılış: kalite kademesi ve kare hızı ilk sahne yüklenmeden ayarlanır; sahne yüklendikten sonra KesitYonetici yoksa kurulur
-// (kesit hangi sahneden — boş bile olsa — Play'e basılırsa çalışır).
+// Örnek yöneticisi yalnız Kesit sahnesine aittir. Diğer sahneler kendi akışlarını yönetir.
 using UnityEngine;
 
 namespace Korant.Sahne
@@ -15,6 +14,7 @@ namespace Korant.Sahne
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Kur()
         {
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != "Assets/Scenes/Kesit.unity") return;
             if (Object.FindAnyObjectByType<YerelGiris>() != null) return;
             if (Object.FindAnyObjectByType<KesitYonetici>() != null) return;
             new GameObject("KesitYonetici").AddComponent<KesitYonetici>();

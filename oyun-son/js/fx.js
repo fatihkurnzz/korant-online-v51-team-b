@@ -200,11 +200,12 @@ const lights = [];
 let lcur = 0;
 function rebuildLights() {
   for (const L of lights) scene.remove(L);
-  lights.length = 0;
+  lights.length = 0; lcur = 0; // P8 NEON-V3-01: kademe düşünce dizi kısalır; eski imleç tanımsız ışığa düşüyordu ('position' hatası, savaş kilidi)
   for (let i = 0; i < gfx.T.fxLights; i++) { const L = new THREE.PointLight(0xffffff, 0, 9, 1.8); L.userData = { life: 0, max: 1, peak: 0 }; scene.add(L); lights.push(L); }
 }
 function flashLight(x, y, z, color, peak = 8, dur = 0.35) {
   if (!lights.length || !color) return;
+  if (lcur >= lights.length) lcur = 0;
   const L = lights[lcur]; lcur = (lcur + 1) % lights.length;
   L.position.set(x, y, z); L.color.setHex(color); L.userData.life = L.userData.max = dur; L.userData.peak = peak;
 }
@@ -369,6 +370,7 @@ export async function projectile(from, toPos, { color = 0xff7a1a, size = 0.18, d
 // Levhayı a→b doğrusu boyunca yatır ve kameraya çevir
 const ax = new THREE.Vector3(), ay = new THREE.Vector3(), az = new THREE.Vector3(), mm = new THREE.Matrix4();
 function orientAlong(mesh, a, b) {
+  if (!mesh || !a || !b) return; // P8 NEON-V3-01: savaş/dalga geçişinde bırakılmış levha ya da uç noktası yoksa efekt yalnız yönlenmez
   ax.copy(b).sub(a).normalize(); az.copy(camera.position).sub(mesh.position).normalize(); ay.copy(az).cross(ax).normalize(); az.copy(ax).cross(ay);
   mm.makeBasis(ax, ay, az); mesh.quaternion.setFromRotationMatrix(mm);
 }

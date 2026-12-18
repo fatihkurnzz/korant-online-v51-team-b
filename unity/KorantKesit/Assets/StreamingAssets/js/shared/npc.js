@@ -22,7 +22,7 @@ export const npcShelfPrice = b => { const B = itemBase(b); if (!B || (B.unique &
 const EXTRA_W = ['axe2', 'spear', 'bow', 'shield'];           // sınıf silahlarına ek raf: çift el balta, mızrak, yay, kalkan
 // Malzeme rafı: Örste harcanan kaynaklar; pahalıdır (örste üretmekten ve madenden kârlı değildir), günlük sınırlıdır
 export const NPC_MATS = [
-  { id: 'm:dust', name: 'Örs Tozu Kesesi', desc: '+20 Örs Tozu', price: 900, max: 5, icon: 'toz' },
+  // V7 F01: 'm:dust' (Örs Tozu Kesesi) toz emekliye ayrıldığından raftan kalktı; eski kimlikle alım 'bad-item' ile reddedilir
   { id: 'm:stone0', name: 'Kaba Bileği Taşı', desc: '+1 Kaba Bileği Taşı', price: 1500, max: 5, icon: 'stone0' },
 ];
 const keyOf = id => 'npc_' + id.replace(/\W/g, '_');
@@ -75,7 +75,7 @@ export const NPC_HANDLERS = {
     p.akce -= it.price;
     if (!p.daily) p.daily = { q: {}, qdone: {}, boss: {} };
     p.daily[keyOf(id)] = (p.daily[keyOf(id)] || 0) + 1;
-    if (mat) { if (id === 'm:dust') p.toz += 20; else { p.stones = p.stones || [0, 0, 0]; p.stones[0] = (p.stones[0] || 0) + 1; } return { mat: id, price: it.price }; }
+    if (mat) { p.stones = p.stones || [0, 0, 0]; p.stones[0] = (p.stones[0] || 0) + 1; return { mat: id, price: it.price }; }
     const item = addItem(p, it.b, 0);
     if (p.tut && !p.tut.end && !p.tut.f.buy && CLASS_WC[id] && it.cls === clsOf(p)) { p.tut.f.buy = 1; p.tut.f.buyId = item.id; p.tut.f.buyCls = it.cls; }
     return { item: item.id, b: item.b, price: it.price };

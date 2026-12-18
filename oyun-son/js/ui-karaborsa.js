@@ -9,7 +9,7 @@ import { ri, riBuyuk } from './icons.js';
 import { r4Url } from './rev04.js';
 
 const goodsIcon = g => {
-  const key = { stone: g.g === 2 ? 'icon_stone2_usta_bilegi_256' : 'icon_stone1_256', dust: 'ikon-ors-tozu-kesesi_256',
+  const key = { stone: g.g === 2 ? 'icon_stone2_usta_bilegi_256' : g.g === 0 ? 'icon_stone0_kaba_bilegi_256' : 'icon_stone1_256', dust: 'ikon-ors-tozu-kesesi_256',
     seal: 'ui-icon-completed-seal_256', charm: 'icon_charm_ugur_muskasi_256' }[g.t];
   const u = key && r4Url('ui:' + key);
   return u ? `<img src="${u}" alt="">` : riBuyuk(g.t === 'stone' ? 'stone' + g.g : g.t === 'dust' ? 'toz' : g.t);
@@ -68,7 +68,7 @@ ACT.kbBuy = d => {
   const shelf = w.data;
   confirmBox('Karaborsa', `${detail}<br>Alınsın mı?`, async () => {
     if (cur() !== w || w.data !== shelf || now() >= shelf.ends) return toast('Raf yenilendi. Yeni fiyatı kontrol et.');
-    const r = await run('karaborsa.buy', { i: o.i });
+    const r = await run('karaborsa.buy', { i: o.i, ends: shelf.ends, price: o.price });
     icmSoz(r ? 'basari' : 'basarisizlik');
     if (!r) return;
     lootToast(r.loot);

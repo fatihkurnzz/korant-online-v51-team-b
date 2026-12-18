@@ -6,16 +6,15 @@ Unity 6000.0.47f1 ile ayrı bir test kopyası ve boş bir test profili kullanın
 
 1. Depo kökünden `node unity/tools/js_esitle.mjs --denetle` çalıştırın. Ardından `node unity/tools/karakter_sahnesi.mjs` ve `node unity/tools/varlik_cikar.mjs --unity-ses` ile yerel varlıkları hazırlayın. `node unity/tools/karakter_sahnesi.mjs --denetle` ile kontrol edin.
 2. `unity/KorantKesit` projesini açın. Kopyada `unity/tools` ve `unity/kabul/savas` dizinlerini de aynı göreli konumda tutun. Savaş kurucusu `savas_jetonlari.json`, `savas_duzeni.json` ve `ortak.js` dosyalarını kullanır.
-3. **Korant → Proje standartlarını uygula** işlemini tamamlayın. Quality içinde Dusuk, Orta, Yuksek kademelerini ve Graphics altında URP atamasını kontrol edin. Komut satırından doğrudan Play Mode açan testlerde otomatik kurulumu beklemeden `Korant.SahneEditor.ProjeStandartlari.Uygula()` çağırın. İlk çalıştırma dokuları yeniden içe aktarabilir.
-4. Eksikse TextMesh Pro Essential Resources paketini içe aktarın. **Korant → Varlık → TMP Yazı Tiplerini Üret**, ardından **Korant → UI sembol yedeğini kur** işlemlerini uygulayın. HUD daha önce oluşturulduysa **Korant → Savaş HUD prefab'larını üret** ile yazı tipi bağlantılarını yenileyin.
-5. **Korant → Yerel karakter sahnesini kur** işlemiyle `Assets/Scenes/Yerel.unity` ve `Assets/Scenes/YerelSavas.unity` sahnelerini kurun. Eski bir kopyada kodu güncellemek tek başına önceden kaydedilmiş boş sahne bağlantılarını düzeltmez. YerelSavas içinde hem arena hem yönetmen savaş ayarlarına, yönetmen ayrıca sınıf görsel haritasına bağlı olmalıdır. Demo kipi kapalı olmalıdır.
+3. İlk boş sahnede kaynaklar hazırsa kurulum başlar. Gerekirse **Korant → Yerel karakter sahnesini kur** komutunu çalıştırın. URP, TMP, simgeler, savaş arayüzü ve iki eksik sahne hazırlanır. EditorBuildSettings içinde Yerel ve YerelSavas ilk iki sırada etkin olmalıdır.
+4. Önceden oluşturulmuş sahneler korunur. Yeni kaynak bağlantılarını denemek için ayrı bir temiz kopya kullanın. YerelSavas içinde arena ve yönetmen savaş ayarlarına, yönetmen ayrıca sınıf görsel haritasına bağlı olmalıdır. Demo kipi kapalı olmalıdır.
 
 ## Oynanış
 
 - **Yerel** sahnesini açıp Play'e basın. İki halk, dört sınıf ve iki cinsiyetin 16 birleşiminde seçili düğmeleri ve önizlemeyi kontrol edin.
 - Elentha büyücüsü oluşturun. Devam ile Kemikli Koru'ya girin. Dört konuşmayı ilerletin. YerelSavas ek sahne olarak açılmalı ve savaş oyuncu seçimi beklemelidir. Otomatiği açın. Sonuç ve ödülleri kontrol edin. Geri dönün, konuşmayı tamamlayın. Başkentte yalnız Yerel sahnesi açık kalmalıdır.
 - Play Mode'u kapatıp aynı test profiliyle açın. Devam sonrası karakter, seviye, envanter ve görev durumunu karşılaştırın.
-- İkinci boş test profilinde Kragmir şifacısı oluşturun. **Atla → Evet, atla** ile ödül ekranını ve şehir açılışını kontrol edin.
+- İkinci boş test profilinde Kragmir Şamanı oluşturun. **Atla → Evet, atla** ile ödül ekranını ve şehir açılışını kontrol edin.
 
 ## Hata ayrımı
 

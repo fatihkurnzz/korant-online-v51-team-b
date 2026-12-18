@@ -197,7 +197,8 @@ function ownEntries(p, now) {
   const mf = mineFullAt(p);
   if (mf && now >= mf) out.push({ id: `mine:${p.mine.at}`, k: 'mine', at: mf, text: 'Maden deposu doldu; daha fazla cevher birikmiyor.' });
   // Bakım (sinks.js): süresi dolan hizmet (kayıt, yenisi alınana dek durur)
-  { const u = p.upkeep; if (u && Number.isFinite(u.until) && u.until <= now && UPKEEP.tiers[u.t]) out.push({ id: `upkeep:${u.until}`, k: 'upkeep', at: u.until, text: `${UPKEEP.tiers[u.t].name} bitti; eşya düşme oranı bonusu sona erdi.` }); }
+  // V7 F01: Bakım kaldırıldı; bitiş uyarısı üretilmez (eski kayıt göçte iade edilir, state.js)
+  if (0) { const u = p.upkeep; if (u && Number.isFinite(u.until) && u.until <= now && UPKEEP.tiers[u.t]) out.push({ id: `upkeep:${u.until}`, k: 'upkeep', at: u.until, text: `${UPKEEP.tiers[u.t].name} bitti; eşya düşme oranı bonusu sona erdi.` }); }
   // Uzmanlık yolu (paths.js): seviye yolları açtıysa ve yolunu seçmemiş kahraman varsa (an: syncPath)
   if (N.ps?.at && p.lvl >= PATH.level) { const n = heroIds(p).filter(id => !pathOf(p.heroes[id])).length; if (n) out.push({ id: `path:${N.ps.at}`, k: 'path', at: N.ps.at, text: 'Uzmanlık yolları açıldı. Karakter → Yetenek’ten yolunu seç.' }); }
   // Keşif (kesif.js): süresi dolmuş, ödülü alınmamış keşif (ödül alınınca kayıt kalkar)
@@ -245,7 +246,7 @@ async function feed(ctx, p, prune) {
     if (!(l.at > (N.clanAt || 0)) || !Object.hasOwn(CLAN_TEXT, l.t) || (CLAN_ACTOR[l.t] && l[CLAN_ACTOR[l.t]] === p.name)) continue;
     out.push({ id: `clan:${l.at}:${l.t}:${l.n ?? ''}`, k: 'clan', at: l.at, text: CLAN_TEXT[l.t](l, p.name) });
   }
-  for (const e of await realmFeed(ctx, p)) out.push(e); // yeni Başbuğ, ferman, bölge hâkimiyeti
+  for (const e of await realmFeed(ctx, p)) out.push(e); // yeni Kral, ferman, bölge hâkimiyeti
   return out.filter(e => NOTIF_KIND[e.k].cat === 'market' || e.k === 'grant' || now - e.at < NOTIF_KEEP).sort((a, b) => b.at - a.at).slice(0, FEED_MAX).map(e => {
     const K = NOTIF_KIND[e.k], h = hypeLine(e.k, e.id, p.faction), muted = !!N.off[K.cat];
     return { id: e.id, k: e.k, cat: K.cat, go: K.go, at: e.at, title: h.text, cls: h.cls, text: e.text, muted, unread: !muted && e.at > N.readAt };
@@ -299,8 +300,10 @@ export async function afterAction(ctx, p, action, result) {
   if (t === 'quest.claim' || t === 'quest.bonus') fullWeekly(p);
   // ---- Başarım sayaçları: sunucunun kendi sonucundan (result) okunur, istemcinin gönderdiği değerden değil ----
   if (t === 'anvil.upgrade') { if (result.ok && result.plus > (c.plus || 0)) c.plus = result.plus; }
-  else if (t === 'anvil.reforge') add(c, 'reforge');
-  else if (t === 'anvil.craft') add(c, 'craft', result.n);
+  // V7 F01: Su Ver ve Taş Üret kaldırıldı; aynı sayaçlar sürer (kazanılmış kademe/unvan korunur, yeni hak çift verilmez):
+  // 'reforge' = +8 ve üstüne başarılı basma, 'craft' = Parçala'dan elde edilen bileği taşı
+  if (t === 'anvil.upgrade' && result.ok && result.plus >= 8) add(c, 'reforge');
+  if (t === 'item.dismantle' && Array.isArray(result.tas)) { const n = result.tas.reduce((a, x) => a + (x || 0), 0); if (n > 0) add(c, 'craft', n); }
   else if (t === 'mine.collect') add(c, 'ore', result.ore);
   else if (t === 'wheel.spin') add(c, 'wheel');
   else if (t === 'item.equip') add(c, 'equip'); // ana görev (anagorev.js)

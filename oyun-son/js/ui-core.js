@@ -10,7 +10,7 @@ import { KINGDOM } from '../shared/realm.js';
 import { premTier } from '../shared/state.js';
 import { achTitle, ACH, achHeld, achBonus } from '../shared/meta.js';
 import { seasonTitle } from '../shared/pvp.js';
-import { weaponFx, WEAPON_FX, WFX_PCT, SLOTS, GRADES, STONES, itemBase, itemStats, mainStats, subsOf, subCount, fmtSub, SUB_UP, itemName, STAT_LABEL, fmtStat, gradeOf, isCoef, rqOf, meetsRq, RQ_LABEL, allBases } from '../shared/items.js';
+import { weaponFx, WEAPON_FX, WFX_PCT, SLOTS, GRADES, STONES, itemBase, itemStats, mainStats, subsOf, subCount, fmtSub, SUB_UP, itemName, STAT_LABEL, fmtStat, gradeOf, isCoef, rqOf, meetsRq, RQ_LABEL, allBases, parcalaBeklenen } from '../shared/items.js';
 import { MOBS, codexMobs } from '../shared/zones.js';
 import { weaponModel, statTotals, elxTo, GRIP } from '../shared/hero.js';
 // Silahın el bilgisi: çift el ya da tek el (tek el silahı sol el boşken iki elle kavranır: hero.js GRIP)
@@ -158,10 +158,15 @@ const WALLET = { dust: ['toz', 'Örs Tozu'], charm: ['charm', 'Uğur Muskası'],
 // Ganimet kaydının (l.t) ve ansiklopedi drop anahtarının kaynak ikonu türü
 export const lootKind = l => l.t === 'stone' ? `stone${l.g}` : l.t === 'shard' ? `shard_${l.k}` : WALLET[l.t]?.[0] || 'gift';
 export const dropIco = key => itemBase(key) ? ico({ b: key, g: itemBase(key).unique ? 2 : 0, p: 0 }, 'sm') : resTile(key === 'dust' ? 'toz' : key, 'sm');
+// V7 F01: Parçala karşılığı. Önizleme beklenen değeri (kesirli taş zarla tamamlanır), sonuç gerçek işlem yanıtını yazar.
+const tasSay = x => (Math.round(x * 10) / 10).toLocaleString('tr-TR');
+export const parcalaOnizleme = items => { const t = [0, 0, 0]; let a = 0; for (const it of items) { const b = parcalaBeklenen(it); t[b.g] += b.tas; a += b.akce; }
+  return [...t.map((n, g) => n > 0 ? `≈${tasSay(n)} ${STONES[g].name}` : '').filter(Boolean), `+${fmt(a)} akçe`].join(' · '); };
+export const parcalaSonucMetni = r => [...(r?.tas || []).map((n, g) => n > 0 ? `+${n} ${STONES[g].name}` : '').filter(Boolean), `+${fmt(r?.akce || 0)} akçe`].join(' · ');
 export const dropText = l => l.t === 'item' ? itemBase(l.b).name : l.t === 'stone' ? `${l.n}× ${STONES[l.g].name}` : l.t === 'shard' ? `${l.n}× ${SHARDS[l.k]}` : `${fmt(l.n)} ${WALLET[l.t]?.[1] || l.t}`;
 export function lootHtml(loot, icon = ri) {
   return loot.map(l => {
-    if (l.t === 'item') return `<div class="g${l.g} li">${ico({ b: l.b, g: l.g, p: 0 }, 'sm')}<span class="gn g${l.g}">${esc(itemBase(l.b).name)}</span>${l.dusted ? `<span class="mut">→ ${l.dusted} toz</span>` : ''}</div>`;
+    if (l.t === 'item') return `<div class="g${l.g} li">${ico({ b: l.b, g: l.g, p: 0 }, 'sm')}<span class="gn g${l.g}">${esc(itemBase(l.b).name)}</span>${l.donustu ? `<span class="mut">→ çanta dolu: ${l.donustu.tas ? `${l.donustu.tas}× ${STONES[l.donustu.g].name} + ` : ''}${fmt(l.donustu.akce)} akçe</span>` : l.dusted ? `<span class="mut">→ ${l.dusted} toz</span>` : ''}</div>`;
     if (l.t === 'stone') return `<div>${icon(lootKind(l))} ${STONES[l.g].name} ×${l.n}</div>`;
     if (l.t === 'shard') return `<div>${icon(lootKind(l))} ${SHARDS[l.k]} ×${l.n}</div>`;
     return `<div>${icon(lootKind(l))} ${WALLET[l.t]?.[1] || l.t} ×${fmt(l.n)}</div>`;
@@ -216,10 +221,10 @@ export const myPerks = () => PREMIUM[myTier()];
 const TITLE_SVG = {
   champ: '<svg viewBox="0 0 24 24"><path d="M2.5 7.5l5 4L12 4l4.5 7.5 5-4-1.6 9.5H4.1zM4.3 18.6h15.4V21H4.3z"/></svg>',
   clan: '<svg viewBox="0 0 24 24"><path d="M4.5 2h2.4v20H4.5zM8 3.4h12.5l-3.6 4.5 3.6 4.5H8z"/></svg>',
-  // Başbuğ: tuğ (topuzlu direk, iki yanında at kılı püskül). Stili css/dunya.css'te.
+  // Kral: tuğ (topuzlu direk, iki yanında at kılı püskül). Stili css/dunya.css'te.
   ruler: '<svg viewBox="0 0 24 24"><path d="M10.9 6.2h2.2V22h-2.2zM12 1.4a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4zM13.6 7.4c4.6.2 7.4 3.4 6.4 10-1.8-2.2-3.8-3.2-6.4-3.2zM10.4 7.4c-4.6.2-7.4 3.4-6.4 10 1.8-2.2 3.8-3.2 6.4-3.2z"/></svg>',
 };
-export const titleSvg = t => (Object.hasOwn(TITLE_SVG, t) ? TITLE_SVG[t] : ''); // sekme ikonu olarak da kullanılır (Taş Yemini ve Otağ: Başbuğ)
+export const titleSvg = t => (Object.hasOwn(TITLE_SVG, t) ? TITLE_SVG[t] : ''); // sekme ikonu olarak da kullanılır (Taş Yemini ve Otağ: Kral)
 export const titleIcon = t => (TITLES[t] ? `<i class="tsym ${t}" title="${TITLES[t].name}">${TITLE_SVG[t]}</i>` : '');
 export const titleChip = (t, text) => (TITLES[t] ? `<span class="tchip ${t}">${TITLE_SVG[t]}${text || TITLES[t].name}</span>` : '');
 // Oyuncunun seçtiği başarım unvanı (meta.js ACH kimliği; geçersiz kimlik boş döner). Stili css/kalicilik.css'te.
@@ -437,7 +442,7 @@ function drawWin() {
   redraw();
 }
 const BLD_WALLET = {
-  'Örs': () => [['toz', S.toz, 'Örs Tozu'], ['stone0', S.stones[0], 'Kaba Bileği Taşı'], ['stone1', S.stones[1], 'İnce Bileği Taşı'], ['stone2', S.stones[2], 'Usta Bileği Taşı'], ['charm', S.charms, 'Uğur Muskası'], ['ember', S.embers || 0, 'Tav Közü']],
+  'Örs': () => [['stone0', S.stones[0], 'Kaba Bileği Taşı'], ['stone1', S.stones[1], 'İnce Bileği Taşı'], ['stone2', S.stones[2], 'Usta Bileği Taşı'], ['charm', S.charms, 'Uğur Muskası'], ['ember', S.embers || 0, 'Tav Közü']],
   'Maden': () => [['ore', S.ore, 'Cevher']],
   'Meydan': () => [['san', S.san, 'Şan']],
   'Kader Çarkı': () => Object.entries(SHARDS).map(([k, n]) => ['shard_' + k, S.shards[k] || 0, n]),
@@ -589,7 +594,7 @@ export function ctxOf(w) {
   return row ? row[1] : CTX_DEF;
 }
 // Modal (showModal) başlıkları: Kaynak kutusu YOK satırları durum etiketi alır; Kapı seçimi yalnız Enerji. Menü kendi "Sunucu: Ares" düğmesini taşır.
-const MODAL_CTX = { 'Kapı': { res: ['energy'] }, 'Işınlanma Kapısı': { tag: TAGS.server }, 'Mini Dizi': { tag: TAGS.server }, 'Çevrimiçi ödülleri': { tag: TAGS.clock } };
+const MODAL_CTX = { 'Kapı': { res: ['energy'] }, 'Işınlanma Kapısı': { tag: TAGS.server }, 'Çevrimiçi ödülleri': { tag: TAGS.clock } };
 function modalCtx() {
   const box = modal.querySelector('.box'), h = box?.querySelector(':scope > h2'), C = h && MODAL_CTX[h.textContent.trim()];
   if (!C || box.querySelector(':scope > .mctx')) return;

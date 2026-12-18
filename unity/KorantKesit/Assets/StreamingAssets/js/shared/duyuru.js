@@ -1,7 +1,7 @@
 // Sunucu duyuru şeridi: herkesin ekranının üstünden geçen sarı yazı ve genel sohbetin üstündeki sabit duyuru.
-// Tetikleyiciler: +8 ve üstü başarılı basma, eşsiz eşya düşmesi, bölge hâkimiyeti (haftalık kuşatma sonucu), yeni Başbuğ,
+// Tetikleyiciler: +8 ve üstü başarılı basma, eşsiz eşya düşmesi, bölge hâkimiyeti (haftalık kuşatma sonucu), yeni Kral,
 // etkinlik hatırlatmaları (Canlı Meydan pencereleri). Kalıcı duyurular 'ann' koleksiyonundadır (k1 'all', n1 zaman);
-// hafta ve saat takviminden türeyenler (Başbuğ, bölge, etkinlik) yazılmaz, her okumada aynı biçimde üretilir.
+// hafta ve saat takviminden türeyenler (Kral, bölge, etkinlik) yazılmaz, her okumada aynı biçimde üretilir.
 // Sabit duyuru kuralı (pinOf): bir duyuru sabitlenince en az ANN.hold kalır; o sırada gelen yeniler beklemez, süre dolunca
 // en yenisi yerine geçer.
 import { FACTIONS, dayKey, weekKey } from './content.js';
@@ -63,7 +63,7 @@ export async function afterAnn(ctx, p, action, result) {
   if (ctx.ops.some(o => o.coll === 'ann' && o.t === 'put')) await trimAnn(ctx);
 }
 
-// Takvimden türeyen duyurular: Canlı Meydan pencereleri (10 dk önce ve açılışta), bu haftanın Başbuğları, bölge hâkimiyeti
+// Takvimden türeyen duyurular: Canlı Meydan pencereleri (10 dk önce ve açılışta), bu haftanın Kralları, bölge hâkimiyeti
 async function derived(ctx) {
   const out = [], now = ctx.now, W = weekKey(now), ws = weekStartAt(W);
   for (const back of [0, 1]) { // bugünün ve dünün pencereleri; dayKey sayısal UTC+3 gün anahtarıdır

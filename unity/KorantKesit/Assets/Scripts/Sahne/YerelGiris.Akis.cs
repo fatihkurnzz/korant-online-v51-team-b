@@ -14,7 +14,7 @@ namespace Korant.Sahne
         [Serializable] class Istatistik { public int wins; }
         [Serializable] class Oyuncu { public Egitim tut; public Istatistik stats; public string name, clan, clanName, faction; public long createdAt; public int lvl; }
         public Texture2D[] koru, sehir;
-        public Texture2D yashka, izci, panel;
+        public Texture2D yashka, izci, panel, kulKurduPortresi;
         Texture2D ortam;
         GameObject diyar, konusma, rehber, kurt, ileri, savas, don;
         GameObject atla, atlamaOnayi, oncekiSoz;

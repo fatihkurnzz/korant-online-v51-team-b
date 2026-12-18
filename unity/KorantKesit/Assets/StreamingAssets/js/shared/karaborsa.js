@@ -18,7 +18,7 @@ export const KARABORSA = {
     { name: '2 Uğur Muskası', give: { t: 'charm', n: 2 }, cost: 75 },
     { name: '2 Mühür Taşı', give: { t: 'seal', n: 2 }, cost: 90 },
     { name: '5 İnce Bileği Taşı', give: { t: 'stone', g: 1, n: 5 }, cost: 60 },
-    { name: '300 Örs Tozu', give: { t: 'dust', n: 300 }, cost: 55 },
+    { name: '30 Kaba Bileği Taşı', give: { t: 'stone', g: 0, n: 30 }, cost: 55 }, // V7 F01: eski 300 toz
   ],
 };
 export const kbPeriod = t => Math.floor(t / KARABORSA.periodMs);
@@ -52,9 +52,13 @@ export const KB_HANDLERS = {
     const S = kbState(p, env.now);
     return { offers: kbOffers(p, env.now), got: S.got, ends: kbEnds(env.now) };
   },
-  'karaborsa.buy'(p, { i }, env) {
+  // V7 (GPT2-006): onay, gösterilen rafın dönem bitişini (ends) ve fiyatını taşır. Dönem ya da fiyat değiştiyse eski onay yeni rafı
+  // satın almaz: ücretsiz ve etkisiz reddedilir. Alanları göndermeyen eski çağrı (köprü/test) önceki gibi yalnız raf sırasıyla çalışır.
+  'karaborsa.buy'(p, { i, ends, price } = {}, env) {
     if (!int(i, 0, KARABORSA.slots - 1)) fail('bad-item');
+    if (ends !== undefined && ends !== kbEnds(env.now)) fail('stale-offer', 'Raf yenilendi. Yeni rafı ve fiyatı kontrol et.');
     const S = kbState(p, env.now), O = kbOffers(p, env.now)[i] || fail('bad-item');
+    if (price !== undefined && price !== O.price) fail('stale-offer', 'Raf yenilendi. Yeni rafı ve fiyatı kontrol et.');
     if (S.got.includes(i)) fail('sold', 'Bu rafı bu dönem zaten aldın.');
     if (O.give.t === 'item' && p.items.length >= BAG_LIMIT) fail('bag-full', 'Çanta dolu.');
     pay(p, 'yakut', O.price, 'Yeterli yakut yok.');

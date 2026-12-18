@@ -160,16 +160,7 @@ export const DAILY_HANDLERS = {
     return { id: R.id, loot: grantAll(p, R.give.map(d => ({ ...d })), { nt: 1 }) };
   },
   // Su verme: +7 ve üstü eşya kalıcı olarak güçlenir, artısı sıfırlanır; başarısızlık yoktur
-  'anvil.reforge'(p, { id }) {
-    busy(p);
-    const it = itemOf(p, id) || fail('no-item');
-    if (it.r) fail('reforged', 'Bu eşyaya zaten su verilmiş.');
-    if (it.p < REFORGE.minPlus) fail('low-plus', `Su vermek için eşya en az +${REFORGE.minPlus} olmalı.`);
-    if (p.stones[2] < REFORGE.stones) fail('no-stone', `${REFORGE.stones} adet Usta Bileği Taşı gerekli.`);
-    pay(p, 'akce', REFORGE.fee(it), 'Yeterli akçe yok.');
-    p.stones[2] -= REFORGE.stones; it.r = 1; it.p = minPlus(it.b);
-    return { item: it };
-  },
+  // V7 F01: 'anvil.reforge' (Su Ver) kaldırıldı; reddi game.js KALDIRILAN'da. Su verilmiş (r=1) eşyalar özellikleriyle korunur.
 
   // ---- Yalnızca test sürümü ----
   'dev.energy'(p, _, env) { if (!env.dev) fail('forbidden'); p.energy = 120; },
@@ -177,7 +168,7 @@ export const DAILY_HANDLERS = {
   'dev.level'(p, { lvl }, env) { if (!env.dev || !int(lvl, 1, GAME.maxLevel)) fail('forbidden'); const out = {}; p.lvl = lvl; p.xp = 0; addXp(p, 0, out); },
   'dev.give'(p, _, env) {
     if (!env.dev) fail('forbidden');
-    p.akce += 50000; p.yakut += 500; p.san += 2000; p.toz += 2000; p.ore += 2000; p.seals += 3; p.charms += 3; p.embers = (p.embers || 0) + 3;
+    p.akce += 50000; p.yakut += 500; p.san += 2000; p.ore += 2000; p.seals += 3; p.charms += 3; p.embers = (p.embers || 0) + 3;
     p.stones = p.stones.map(n => n + 30); for (const k in SHARDS) p.shards[k] = (p.shards[k] || 0) + 30;
   },
   // Test (yalnız dev): ana kahramana seviyesine uygun yapay oyuncu kuşamını giydirir (eski kuşam çantada kalır)

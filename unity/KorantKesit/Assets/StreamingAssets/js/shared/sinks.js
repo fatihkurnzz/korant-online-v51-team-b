@@ -23,12 +23,14 @@ export const UPKEEP = {
 export const upkeepTier = id => (typeof id === 'string' ? UPKEEP.tiers.findIndex(t => t.id === id) : -1);
 export const upkeepCost = (i, lvl) => UPKEEP.tiers[i].per * lvl;
 // Süren bakım: { i: kademe indisi, until } ya da null (kayıt bozuksa ya da süresi dolduysa)
+// V7 F01: Bakım kaldırıldı → hiçbir kayıt süren bakım sayılmaz (ganimet etkisi, bonus gösterimi ve bildirim planı kapanır)
 export function upkeepOf(p, now) {
-  const u = p.upkeep;
+  return null;
+  const u = p.upkeep; // eslint-disable-line no-unreachable
   return u && Number.isInteger(u.t) && u.t >= 0 && u.t < UPKEEP.tiers.length && u.until > now ? { i: u.t, until: u.until, ...UPKEEP.tiers[u.t] } : null;
 }
 // Savaş ganimetine uygulanan yüzde (modes.js: killRewards); bakım yoksa 0
-export const upkeepDrop = (p, now) => upkeepOf(p, now)?.drop || 0;
+export const upkeepDrop = () => 0; // V7 F01: Bakım kaldırıldı; temel düşme oranı değişmez
 
 // ---------- Lüks vergisi (pazar) ----------
 // Satış vergisi dilimlidir: fiyatın ilk dilimi satıcının taban oranıyla (taraf bonusu dahil), eşiklerin üstünde kalan
@@ -48,27 +50,10 @@ export const listFee = price => Math.max(1, Math.ceil(price * MARKET.listFee));
 // ---------- Kurallar ----------
 export const SINK_HANDLERS = {
   // Bakım: süren bakımdan düşük ya da aynı kademe alınamaz (akçe boşa gitmesin); üst kademe hemen başlar ve süreyi yeniler
-  'upkeep.buy'(p, { tier }, env) {
-    busy(p);
-    if (p.lvl < UNLOCK.anvil) fail('locked', `Örs ${UNLOCK.anvil}. seviyede açılır.`);
-    const i = upkeepTier(tier);
-    if (i < 0) fail('bad-tier', 'Böyle bir bakım yok.');
-    const cur = upkeepOf(p, env.now);
-    if (cur && cur.i >= i) fail('upkeep-active', cur.i === i ? 'Bu bakım zaten sürüyor.' : 'Daha üstün bir bakım sürüyor.');
-    const cost = upkeepCost(i, p.lvl);
-    pay(p, 'akce', cost, 'Yeterli akçe yok.');
-    p.upkeep = { t: i, until: env.now + UPKEEP.hours * HOUR };
-    return { tier: UPKEEP.tiers[i].id, cost, until: p.upkeep.until, drop: UPKEEP.tiers[i].drop };
-  },
+  // V7 F01: 'upkeep.buy' (Örs Bakımı) kaldırıldı; reddi game.js KALDIRILAN'da. Süren eski bakım göçte iade edilir (state.js upgradeState).
 };
 
 // ---------- Ekonomi modeli (tools/economy.js): kalem adları ve örnek oyuncunun davranışı ----------
 export const LEDGER = { upkeep: 'Bakım (Örs)' };
 // Günün ilk oturumunda, yedek akçenin üç katı elde kalacaksa alınabilen en üstün bakım alınır
-export async function simulate({ act, state, reserve, session }) {
-  if (session !== 0) return;
-  for (let i = UPKEEP.tiers.length - 1; i >= 0; i--) {
-    const S = state();
-    if (S.lvl >= UNLOCK.anvil && S.akce - upkeepCost(i, S.lvl) >= reserve() * 3) { if (await act({ type: 'upkeep.buy', tier: UPKEEP.tiers[i].id }, 'upkeep')) return; }
-  }
-}
+export async function simulate() { } // V7 F01: Bakım kaldırıldı; ekonomi modelinde bu gider kapısı yok

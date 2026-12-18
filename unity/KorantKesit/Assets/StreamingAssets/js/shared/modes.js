@@ -240,6 +240,8 @@ export const MODES = {
       const out = base(sum, { cleared: sum.winner === 'A' ? RULES.well.waves : sum.wave });
       addXp(p, modXp(b, out.cleared > 0, killRewards(p, sum.kills, env, out, { drops: false })), out);
       for (let i = 0; i < out.cleared; i++) grant(p, out.loot, { t: 'stone', g: i < 4 ? 0 : i < 8 ? 1 : 2, n: RULES.well.stonePerWave });
+      // V7 GK3-05: Derin Av Rotası'nı (9–10. dalga belirgin biçimde zor) eksiksiz bitirene ek Usta taşı; kısmi temizlikte ödül standart rotayla aynı
+      if (b.opts?.avci?.route?.[2] === 1 && b.opts.avci.v === AVCI_VERSION && out.cleared >= RULES.well.waves) grant(p, out.loot, { t: 'stone', g: 2, n: RULES.well.deepBonus });
       p.wellBest = Math.max(p.wellBest, out.cleared);
       out.win = out.cleared > 0; out.stars = out.cleared >= 10 ? 3 : out.cleared >= 6 ? 2 : out.cleared ? 1 : 0;
       modBonus(p, b, out);

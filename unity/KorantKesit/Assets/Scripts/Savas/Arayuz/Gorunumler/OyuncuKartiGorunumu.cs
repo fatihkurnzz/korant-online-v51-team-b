@@ -44,7 +44,11 @@ namespace Korant.Savas.Arayuz
                 }
             }
 
-            if (_portre != null && _portre.Resim != null && portre != null) _portre.Resim.sprite = portre;
+            if (_portre != null && _portre.Resim != null)
+            {
+                _portre.Resim.sprite = portre;
+                _portre.Resim.enabled = portre != null;
+            }
         }
 
         public void Degerler(double can, double canMax, double mp, double mpMax, bool dusuk)

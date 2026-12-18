@@ -23,7 +23,9 @@ const TASK_ART = {
   m51: 'icon_sandik_odul', m59: 'simge-diyar-haritasi', m62: 'icon_sandik_odul'
 };
 const GO = {
-  gate: n => ACT.gate({ tab: 'zones', zone: ({m04:1,m12:1,m24:2,m25:2,m28:2,m33:3,m36:3,m40:3,m41:3,m45:4,m48:4,m50:4,m52:4,m56:4})[n?.id] }), destan: () => ACT.destan(), dungeons: () => ACT.gate({ tab: 'dungeons' }), party: () => ACT.party(), anvil: () => ACT.anvil(), mine: () => ACT.mine(),
+  gate: n => ACT.gate({ tab: 'zones', zone: ({m04:1,m12:1,m24:2,m25:2,m28:2,m33:3,m36:3,m40:3,m41:3,m45:4,m48:4,m50:4,m52:4,m56:4})[n?.id] }), destan: () => ACT.destan(), dungeons: () => ACT.gate({ tab: 'dungeons' }), party: () => ACT.party(),
+  // P8 A2-02: Örs yalnız +Basma; parçala/sat görevleri (m06, m35) Parçala ya da Sat penceresine gider (Örs kilidi aynı)
+  anvil: n => (n?.id === 'm06' || n?.id === 'm35' ? ACT.breakWin() : ACT.anvil()), mine: () => ACT.mine(),
   quests: () => ACT.quests({ tab: 'daily' }), market: () => ACT.market(), wheel: () => ACT.wheel(), hall: () => ACT.hall(), meydan: () => ACT.meydan({ tab: 'fight' }),
   clan: () => ACT.clan(), partyPath: () => ACT.partyPath(),
 };

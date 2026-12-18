@@ -1,15 +1,15 @@
 // Mini Dizi: oyunun hikâyesini anlatan 10 bölüm. Her bölüm izlenince küçük bir ödül, bölüm başına bir kez. Eylem: series.watch {ep}
-// Not: "yeterince izlendi" denetimi (videonun %80'i, video yoksa 10 sn) yalnızca istemcide (ui-minidizi.js) yapılır; sunucu bölüm sırasını ve tek seferlik ödülü zorlar.
+// V7 F05: Mini Dizi penceresi ve video bağları kaldırıldı; aşağıdaki kurallar yalnız eski kayıttaki p.series hakları ve kapalı series.watch reddi içindir.
+// Not (tarihsel): "yeterince izlendi" denetimi istemcideydi; sunucu bölüm sırasını ve tek seferlik ödülü zorlar.
 import { fail, grantAll } from './util.js';
 import { addXp } from './modes.js';
 import { mobXp, mobAkce } from './zones.js';
 
-// Vitrin kapısı: bölüm videoları (video/bolum-NN.mp4) yayında yokken menü girişi ve rozet gösterilmez (kırık vitrin sunulmaz).
-// Gerçek videolar eklenince true yapılır; series.watch eylemi ve eski kayıttaki p.series ilerlemesi değişmez.
+// Vitrin kapısı: kapalı; istemcide Mini Dizi girişi yok.
 export const SERIES_ACIK = false;
 export const SERIES_MIN_SEC = 10; // video dosyası yoksa yer tutucuda beklenen süre
 export const SERIES_RATIO = 0.8;  // videonun en az bu kadarı oynatılmış olmalı
-export const SERIES = Array.from({ length: 10 }, (_, i) => ({ ep: i + 1, ad: `Bölüm ${i + 1}`, video: `video/bolum-${String(i + 1).padStart(2, '0')}.mp4` }));
+export const SERIES = Array.from({ length: 10 }, (_, i) => ({ ep: i + 1, ad: `Bölüm ${i + 1}` }));
 
 // Ödül: seviyene göre akçe + tecrübe; 5. ve 10. bölümde 1 taş. Bölüm ilerledikçe biraz artar.
 export function seriesReward(p, ep) {

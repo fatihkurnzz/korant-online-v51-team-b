@@ -38,8 +38,6 @@ import P23IMG from './p23-anaekran-png.js'; // 23 Kas (P23 K4/K5): çerçeveler,
 import { WEATHER, weatherAt, forecast, clockOf, phaseOf } from '../shared/realm.js';
 import { v15Url, v15Yukle } from './p35-v15.js'; // B3 G5: V15 portre (HUD/Profil) ve hava simgeleri
 import { SERVER } from '../shared/content.js';
-import { seriesNewCount as diziSay, SERIES_ACIK } from '../shared/minidizi.js';
-const seriesNewCount = p => (SERIES_ACIK ? diziSay(p) : 0); // videolar yokken Mini Dizi girişi/rozeti gizli
 import { weeklyReady, monthlyReady } from '../shared/meta.js';
 import { supportBadge } from './ui-destek.js'; // okunmamış duyuru / yanıt rozeti
 import { achTitle, tutActive, WEEKLY, MONTHLY, weeklyProgress, monthlyProgress, ACH, achHeld } from '../shared/meta.js';
@@ -594,7 +592,7 @@ function k11Html(pts, qr) {
   const t = myTier(), need = xpNeed(S.lvl), xp = need > 0 ? Math.max(0, Math.min(100, 100 * S.xp / need)) : 0, f = S.faction === 'ocak' ? 'ocak' : 'sancak';
   const wk = weeklyReady(S) + monthlyReady(S), en = energyNow();
   const nav = [['party', 'karakter', 'Karakter', pts || ''], ['bag', 'canta', 'Çanta', S.items.length >= BAG_LIMIT ? '!' : ''], ['codex', 'ansiklopedi', 'Ansiklopedi', ''], ['quests', 'gorev', 'Görevler', qr + wk || ''], ['clan', 'klan', 'Klan', ''], ['shop', 'kervan', 'Kervan', '']];
-  const av = hooks.avSay?.() || { n: 0, hazir: false }, menuNk = me.req || supportBadge().tickets || supportBadge().news || seriesNewCount(S);
+  const av = hooks.avSay?.() || { n: 0, hazir: false }, menuNk = me.req || supportBadge().tickets || supportBadge().news;
   const title = PLACE.cur === 'carsi' ? 'Yemin Pazarı' : PLACE.cur === 'klan' ? (S.clanName ? esc(S.clanName) + ' · ' : '') + 'Klan Obası' : f === 'ocak' ? 'Kragmir Başkenti' : 'Elentha Başkenti';
   const seal = n => n ? `<em>${cap9(n)}</em>` : '';
   const links = [
@@ -661,7 +659,7 @@ function renderHud() {
     <button class="pcard uf" data-a="profile">${unitFrame({ avatar: avatarImg('ava'), name: tName(S.name, S.ach?.title, rankIdx(S)), lvl: S.lvl, hp: u0.maxHp || 0, mp: u0.maxMp || 0 })}</button>
     ${premBar()}
     ${p23 ? havaBox() : ''}
-    <div class="lrail"><button class="lbtn" data-a="drawer"><i>${svg('grid')}</i><span>Menü</span>${me.req ? `<span class="badge">${cap9(me.req)}</span>` : supportBadge().tickets || seriesNewCount(S) ? '<span class="badge dot md-dot"></span>' : ''}</button><button class="lbtn" data-a="news"><i>${svg('news')}</i><span>Duyuru</span>${supportBadge().news ? '<span class="badge dot"></span>' : ''}</button><button class="lbtn" data-a="mail"><i>${svg('mail')}</i><span>Posta</span></button><button class="lbtn" data-a="codex"><i>${svg('book')}</i><span>${p23 ? 'Rehber' : 'Ansiklopedi'}</span></button><button class="lbtn" data-a="diyarMap" title="Diyar Haritası"><i>${svg('map')}</i><span>Harita</span></button></div>
+    <div class="lrail"><button class="lbtn" data-a="drawer"><i>${svg('grid')}</i><span>Menü</span>${me.req ? `<span class="badge">${cap9(me.req)}</span>` : supportBadge().tickets ? '<span class="badge dot md-dot"></span>' : ''}</button><button class="lbtn" data-a="news"><i>${svg('news')}</i><span>Duyuru</span>${supportBadge().news ? '<span class="badge dot"></span>' : ''}</button><button class="lbtn" data-a="mail"><i>${svg('mail')}</i><span>Posta</span></button><button class="lbtn" data-a="codex"><i>${svg('book')}</i><span>${p23 ? 'Rehber' : 'Ansiklopedi'}</span></button><button class="lbtn" data-a="diyarMap" title="Diyar Haritası"><i>${svg('map')}</i><span>Harita</span></button></div>
     <div class="res">
       <div class="pill" title="Enerji" data-a="shop">${ri('energy', '#7fe08a')}<span id="enr" style="display:contents"></span><button data-a="shop">+</button></div>
       <div class="pill" title="Akçe">${ri('akce')}<b>${fmt(S.akce)}</b></div>
@@ -698,7 +696,7 @@ ACT.quick = () => {
 };
 // Çanta penceresi: ui-envanter.js
 ACT.drawer = () => showModal(`<h2>Menü</h2><div class="in">
-  ${[['rankMenu', 'rank', 'Sıralama'], ['rehber', 'book', 'Rehber: oyunun bütün sistemleri'], ['friendsMenu', 'party', `Arkadaşlar${me.req ? ` · ${me.req} yeni istek` : ''}`], ['promoMenu', 'gift', 'Promosyon kodu kullan'], ['supportMenu', 'mail', 'Sorun / Teknik Destek'], ...(SERIES_ACIK ? [['seriesOpen', 'film', 'Mini Dizi']] : []), ['fullscreen', 'expand', 'Tam ekran'], ['charSwitchMenu', 'party', 'Karakter değiştir']].map(([a, i, t]) => `<button class="ibtn" data-a="${a}"><span class="ico g1 sm">${svg(i)}</span><span><b>${t}</b></span>${a === 'seriesOpen' && seriesNewCount(S) ? '<span class="badge dot md-dot"></span>' : ''}</button>`).join('')}
+  ${[['rankMenu', 'rank', 'Sıralama'], ['rehber', 'book', 'Rehber: oyunun bütün sistemleri'], ['friendsMenu', 'party', `Arkadaşlar${me.req ? ` · ${me.req} yeni istek` : ''}`], ['promoMenu', 'gift', 'Promosyon kodu kullan'], ['supportMenu', 'mail', 'Sorun / Teknik Destek'], ['fullscreen', 'expand', 'Tam ekran'], ['charSwitchMenu', 'party', 'Karakter değiştir']].map(([a, i, t]) => `<button class="ibtn" data-a="${a}"><span class="ico g1 sm">${svg(i)}</span><span><b>${t}</b></span></button>`).join('')}
   </div>`, 'menu');
 // R006. Şehir görünür kalır. Kısayollar da HUD'un kullandığı oyun eylemlerini çağırır.
 const drawerOld = ACT.drawer;
@@ -712,8 +710,7 @@ const drawerArt = {
   mail: 'simge-posta_256', calendar: 'simge-takvim_256', settings: 'ui_halk_icon_btn_settings',
   notifs: 'simge-bildirim_256', news: 'simge-duyuru_256', supportMenu: 'ui-icon-info_256',
   avantaj: 'icon_charm_ugur_muskasi_256', onlineOpen: 'icon_sandik_odul_256', promoMenu: 'icon_berat_256',
-  diyarMap: 'simge-diyar-haritasi_256', rehber: 'simge-ana-gorev_256',
-  seriesOpen: 'simge-mini-dizi_256'
+  diyarMap: 'simge-diyar-haritasi_256', rehber: 'simge-ana-gorev_256'
 };
 const drawerSigns = {
   fullscreen: 'M4 10V4h6m12 0h6v6m0 12v6h-6M10 28H4v-6M5 5l8 8m14-8-8 8M5 27l8-8m14 8-8-8',
@@ -744,7 +741,6 @@ function cityDrawer(more) {
     ['avantaj', 'Avantajlar'], ['onlineOpen', 'Çevrimiçi Ödül'], ['promoMenu', 'Promosyon Kodu'],
     ['realmWeather', 'Hava Durumu'], ['diyarMap', 'Diyar Haritası'], ['rehber', 'Rehber'],
     ['fullscreen', 'Tam Ekran'],
-    ...(SERIES_ACIK ? [['seriesOpen', 'Mini Dizi', null, seriesNewCount(S)]] : [])
   ];
   const links = (more ? extra : main).filter(([key]) => typeof ACT[key] === 'function');
   const link = ([action,label,tab,notice]) =>

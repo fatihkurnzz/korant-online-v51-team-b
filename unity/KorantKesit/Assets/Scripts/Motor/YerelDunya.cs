@@ -18,6 +18,10 @@ namespace Korant.Motor
         static long sonEkran;
         long ekran;
         public bool YedektenAcildi => depo.Yedekten;
+        /// <summary>UC-03: okunamayan yuvaların ham kopyaları doğrulanmış olarak saklandı.</summary>
+        public bool BozukKorundu => depo.BozukKorundu;
+        /// <summary>Boş dünyaya aktarım yalnız okunamayan yuvaların ham kopyası güvendeyse açılır.</summary>
+        public bool AktarimEngelli => depo.Yedekten && !depo.BozukKorundu;
 
         YerelDunya(string kok, IReadOnlyDictionary<string,string> moduller)
         {
@@ -89,7 +93,7 @@ namespace Korant.Motor
             return Sirala(id,()=>
             {
                 if(kayit==aday.Json) return AktarimSonucu.AyniKayit;
-                if(!motor.BosDunya() || YedektenAcildi) return AktarimSonucu.Dolu;
+                if(!motor.BosDunya() || AktarimEngelli) return AktarimSonucu.Dolu;
                 motor.DepoYukle(aday.Json);
                 if(motor.DepoJson()!=aday.Json) throw new InvalidDataException("Aktarılan kayıt uyuşmuyor.");
                 return AktarimSonucu.Aktarildi;

@@ -83,16 +83,47 @@ namespace Korant.Savas.Arayuz
         {
             var s = StilBul(tema, _durum);
             SonStil = s;
-            if (_gorsel != null) _gorsel.Uygula(tema, s);
+            // Web'de yazıya kırpılan altın geçişi uGUI'de düz bir kutu olur.
+            bool sonucBasligi = _bilesen == "sonuc" && _parca == "baslik";
+            if (_gorsel != null && !sonucBasligi) _gorsel.Uygula(tema, s);
+            if (sonucBasligi && _gorsel != null) _gorsel.gameObject.SetActive(false);
+            // Web'deki maskeli simge burada düz bir kareye dönüyor. Etiketi aynı alanda tut.
+            bool altKontrol = _bilesen == "kontrol" && (_parca == "hiz" || _parca == "oto_iksir" || _parca == "otomatik");
+            if (altKontrol && _gorsel && _gorsel.Once) _gorsel.Once.gameObject.SetActive(false);
             if (_yazi != null && s != null)
             {
                 TemaUygulayici.Yazi(_yazi, s.yazi, s.griTon, s.parlaklik);
+                if (sonucBasligi) _yazi.color = new Color32(255, 226, 160, 255);
                 if (_renkZorlandi) _yazi.color = _zorlananRenk;
-                if(_bilesen=="sonuc" || _bilesen=="boss_cubugu" || _bilesen=="duyuru")
+                // Kapsayıcıların örnek metinleri alt düğümlerin içeriklerini tekrarlar.
+                if ((_parca == "kart" && (_bilesen == "oyuncu_karti" || _bilesen == "hedef_karti")) ||
+                    (_bilesen == "beceri_cubugu" && (_parca == "kap" || _parca == "iksir_grubu")))
+                    _yazi.enabled = false;
+                if(altKontrol || _bilesen=="sonuc" || _bilesen=="boss_cubugu" || _bilesen=="duyuru")
                 {
                     _yazi.enableAutoSizing=true;
                     _yazi.fontSizeMax=s.yazi!=null && s.yazi.Var ? s.yazi.boyut : _yazi.fontSize;
-                    _yazi.fontSizeMin=Mathf.Min(_yazi.fontSizeMax,20f);
+                    bool dugme = _parca == "dugme_vurgulu" || _parca == "dugme";
+                    if (altKontrol || dugme)
+                    {
+                        // Etiketler dar düğmede web'in sabit yatay dolgusuyla kesilmemeli.
+                        var rt = _yazi.rectTransform;
+                        float x = altKontrol ? .085f : .12f;
+                        rt.anchorMin = new Vector2(x, .08f);
+                        rt.anchorMax = new Vector2(1f-x, .92f);
+                        rt.offsetMin = rt.offsetMax = Vector2.zero;
+                        _yazi.alignment = TextAlignmentOptions.Center;
+                        if (altKontrol)
+                        {
+                            _yazi.fontSizeMax = _parca=="hiz" ? 32f : 25f;
+                            _yazi.color = new Color32(255,235,183,255);
+                            _yazi.textWrappingMode = TextWrappingModes.NoWrap;
+                            if (_parca=="oto_iksir") _yazi.text = "Oto\nİksir";
+                            if (_parca=="otomatik") _yazi.text = "Oto";
+                        }
+                    }
+                    if (dugme || sonucBasligi) _yazi.textWrappingMode = TextWrappingModes.NoWrap;
+                    _yazi.fontSizeMin=Mathf.Min(_yazi.fontSizeMax,dugme || altKontrol ? 12f : 20f);
                     _yazi.overflowMode=TextOverflowModes.Ellipsis;
                     _yazi.richText=false;
                 }

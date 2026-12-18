@@ -14,6 +14,12 @@ namespace Korant.Sahne
     {
         [Serializable] class Odul { public int stars, xp, chapter; public long akce; public bool first, win; }
         [Serializable] class Ganimet { public string[] satirlar; public int[] cantaKimlikleri; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; public SavasDokumu dokum; }
+        static Sprite SavasPortresi(Texture2D doku,float x,float y,float boy)
+        {
+            var alan=new Rect(Mathf.Clamp(x-boy/2,0,doku.width-boy),Mathf.Clamp(y-boy/2,0,doku.height-boy),boy,boy);
+            return Sprite.Create(doku,alan,new Vector2(.5f,.5f),100f,0,SpriteMeshType.FullRect);
+        }
+
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -36,6 +42,7 @@ namespace Korant.Sahne
             string zindanYolu=Sefer.ZindanDonusu(kayit.Kip);
             string baskinSonucu=null;
             bool ortak=kayit.Oda!=null;
+            Sprite oyuncuPortresi=null, kurtPortresi=null;
             string hata=null;
             try
             {
@@ -65,6 +72,16 @@ namespace Korant.Sahne
                 yon.AnitGuncelle=hud.AnitGuncelle;
                 hud.cikisIstendi.AddListener(()=>cik=true);
                 hud.TarafSec(halk==1 ? Taraf.Kragmir : Taraf.Elentha);
+                hud.PortreSaglayici=birim=>
+                {
+                    var sb=birim.Sablon;
+                    if(sb==null) return null;
+                    if(sb.KulKurdu && kulKurduPortresi)
+                        return kurtPortresi ??= SavasPortresi(kulKurduPortresi,kulKurduPortresi.width*.234375f, kulKurduPortresi.height*.5f, kulKurduPortresi.height*.390625f);
+                    if(sb.Taraf=='A' && sb.Anahtar=="h0" && onizleme && ressam!=null)
+                        return oyuncuPortresi ??= SavasPortresi(onizleme,ressam.GozX,onizleme.height-ressam.GozY-216f*.04f,216f);
+                    return null;
+                };
                 hud.YerelKontrol(kayit);
                 yon.YerelBaslat(kayit,(i,k,h)=>ortak
                     ? dunya.OrtakHamle(id,pid,kayit,i,k,h,Simdi,Tohum)
@@ -121,6 +138,8 @@ namespace Korant.Sahne
             }
             finally
             {
+                if(oyuncuPortresi) Destroy(oyuncuPortresi);
+                if(kurtPortresi) Destroy(kurtPortresi);
                 if (!kapandi)
                 {
                     ses.Kes();

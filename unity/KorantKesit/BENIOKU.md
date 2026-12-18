@@ -1,28 +1,15 @@
-# Korant Kesit (Unity 6)
+# Korant Online V51 · Unity 6
 
-Korant Online V51'de karakter oluşturma, kayıt, şehir ve ilk savaş için [Yerel sahne ve Play Mode kontrolünü](../kabul/YEREL_PLAY_MODE.md) kullanın. Bu sayfanın devamı bağımsız savaş örneğini anlatır.
+## Oynanabilir yerel proje
 
-Korant Online'ın ilk Unity parçası: Raid tarzı, oynanabilir 3B sıra tabanlı savaş kesiti.
-Savaş mantığı yeniden yazılmadı: gerçek `battle.js` Jint içinde çalışır (`Assets/Scripts/Motor`), sahne yalnızca olayları oynatır (`Assets/Scripts/Sahne`).
+1. Depo kökünde `node unity/tools/karakter_sahnesi.mjs` ve `node unity/tools/varlik_cikar.mjs --unity-ses` komutlarını çalıştırın. Ayrıntılar [Play Mode kontrolünde](../kabul/YEREL_PLAY_MODE.md).
+2. Unity 6000.0.47f1 ile `unity/KorantKesit` dizinini açın. İlk boş sahnede otomatik kurulum çalışır. Gerekirse **Korant → Yerel karakter sahnesini kur** komutunu kullanın.
+3. `Assets/Scenes/Yerel.unity` ile Play başlatın. İkinci sahne `YerelSavas.unity` savaş sırasında yüklenir. Yeniden kurulum mevcut iki sahneyi korur. Bir sahneyi baştan oluşturmanız gerekiyorsa önce yedekleyip Unity içinde farklı adla saklayın.
+4. Android için Build Support, OpenJDK, SDK ve NDK gerekir. `Korant.SahneEditor.CiDerleme.AndroidYerel` iki gerçek sahneyi derler. Ürün adı Korant Online V51, uygulama kimliği kayıt uyumu için `com.korant.kesit`. Yeni Input System etkin.
 
-## Gerekenler
-- Unity Hub + **Unity 6000.0 LTS** (proje 6000.0.47f1 ile ayarlandı; herhangi bir 6000.0.x olur)
-- Android için Hub'da modül: **Android Build Support** (+ OpenJDK, Android SDK & NDK)
+## İsteğe bağlı savaş örneği
 
-## Açma ve oynatma
-1. Unity Hub → *Add project from disk* → `unity/KorantKesit` klasörü.
-2. İlk açılışta paketler (glTFast, uGUI) iner; ardından **Korant > Kesit sahnesini kur** kendiliğinden bir kez çalışır
-   (`Assets/Scenes/Kesit.unity` oluşur, Build Settings'e eklenir, oyuncu ayarları yapılır). Gerekirse menüden elle çalıştırın.
-   Aynı açılışta **Korant > Proje standartlarını uygula** da bir kez kendiliğinden çalışır (URP ve kalite kademeleri, aşağıya bakın).
-3. `Assets/Scenes/Kesit.unity` açıkken **Play**. (Kesit, `KesitYonetici` olmayan herhangi bir sahnede de kendini kurar.)
-
-Oynanış: sıra kahramandayken alttaki yetenek düğmesine bas; hedef gerekiyorsa yanıp sönen halkalı birime dokun.
-Sağ üst: **Oto** (motorun kendi seçimi), **Hız x1/x2/x3**, **İzle** (kayıtlı savaşı oynatır; motor yüklenemezse kendiliğinden bu kipe geçer, hata altta küçük yazılır).
-
-## Android derleme
-1. *File > Build Profiles* → Android → *Switch Platform*.
-2. Ayarlar kurulum betiğinde hazır: yalnız yatay, ürün adı "Korant Kesit", min API 24, IL2CPP + ARM64, Managed Stripping = Minimal, `Assets/link.xml` (Jint/Acornima/Korant.Motor korunur).
-3. *Build* (ya da telefon bağlıyken *Build And Run*).
+**Korant → Kesit sahnesini kur** eski savaş örneğini açar ve derleme sırasını değiştirir. Örneği ayrı bir kopyada kullanın. Yerel projeye dönmek için **Korant → Yerel karakter sahnesini kur** komutunu çalıştırın.
 
 ## URP ve kalite kademeleri
 Proje Universal Render Pipeline (URP 17.0) kullanır. Ayarları **Korant > Proje standartlarını uygula** kurar
@@ -62,5 +49,5 @@ Kesit verisi (kurulum/meta/örnek kayıt) için: `node unity/tools/kesit_kurulum
 - Tek model (Xbot) tüm birimlerin yerine geçer; saldırı/ölüm klibi yok → atılma, düşme ve gömülme prosedürel. glTF malzemesi opak olduğundan ölümde "solma" yerine gömülme + küçülme var.
 - Kesit iki dalgalık sabit bir kurulum oynatır (`kurulum.json`); sunucu, hesap, ödül yok.
 - Arayüz eski uGUI `Text` kullanır (TextMeshPro yok); ses yok.
-- Eski Input Manager (StandaloneInputModule) kullanılır; Input System paketi eklenirse girdi modülünü değiştirin.
+- Input System 1.11.2 ve InputSystemUIInputModule kullanılır. Android ve editör için Active Input Handling değeri Input System Package (New) olmalı. Ayarı değiştirdikten sonra editörü yeniden başlatın ve eski savaş sahnesini yeniden kurun.
 - URP'de nokta ışık (meşale) düşüşü Built-in'den farklıdır; ışık şiddetleri Editor'de gözle yeniden ayarlanmalı olabilir.

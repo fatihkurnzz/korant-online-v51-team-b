@@ -117,7 +117,7 @@ static class YerelTest
             Dogru(File.ReadAllBytes(b)[4] == 2, "İleri sürüm korunmalı");
             File.WriteAllText(b, "eksik");
             File.WriteAllText(a, "eksik");
-            await Red<InvalidDataException>(() => YerelDunya.Ac(dizin, mod));
+            await Red<KurtarmaGerekli>(() => YerelDunya.Ac(dizin, mod)); // UC-02: InvalidDataException → KurtarmaGerekli
             File.Delete(a);
             File.Delete(b);
             Directory.CreateDirectory(a + ".tmp");

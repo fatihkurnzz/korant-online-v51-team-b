@@ -55,6 +55,7 @@ ACT.anit = () => {
         <li>Her rakip 1 puan değerindedir. Düşen kahraman ${ANIT.respawn} raunt sonra tam canla döner.</li>
         <li>Anıt her ${ANIT.regenEvery} rauntta canının %${Math.round(ANIT.regenPct*100)}’ini yeniler.</li>
         <li>Anıt yıkılırsa toplam anıt hasarının en az %50,1’ini veren taraf kazanır.</li>
+        <li>Anıt sıra almaz: zehir, yanık ve kanama gibi süren hasarlar anıtta işlemez, süreleri her rauntta azalarak düşer. Patlatma yetenekleri anıttaki bu etkileri patlatıp hasar verebilir.</li>
         <li>Anıt ayakta kalırsa puanı yüksek taraf kazanır. Puanlar eşitse anıta daha fazla hasar veren taraf kazanır.</li>
       </ul>
       <button data-a="marchRules">Kapat</button>

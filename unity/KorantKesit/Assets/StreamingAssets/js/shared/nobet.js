@@ -12,7 +12,7 @@
 //  - Ödül (başarıda, ayakta kalan partilerin üyelerine): parti hasarı sıralamasında üst yarı Mavi, alt yarı Yeşil Sandık.
 // Paylaşılan belge: nobet/<br>:<start> = { br, start, reg:{pid:{nm,f,lvl,cls}}, by:{pid:{d,w,lost}}, buffs, boss, end }
 import { FACTIONS, CLASS_KEYS, weekKey } from './content.js';
-import { rng } from './rng.js';
+import { rng, kimlikSira } from './rng.js';
 import { botName } from './bots.js';
 import { fail, grantAll } from './util.js';
 import { clsOf, mainId } from './roster.js';
@@ -157,7 +157,7 @@ export function people(doc, bots) {
 export function partiesOf(doc, bots) {
   const out = [];
   for (const f of Object.keys(FACTIONS)) {
-    const L = people(doc, bots).filter(x => x.f === f).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    const L = people(doc, bots).filter(x => x.f === f).sort((a, b) => kimlikSira(a.id, b.id));
     if (!L.length) continue;
     const pr = L.filter(x => x.cls === 'priest'), rest = L.filter(x => x.cls !== 'priest');
     const P = (pr.length ? pr : [null]).map(x => ({ f, members: x ? [x] : [] }));
