@@ -1,0 +1,439 @@
+diff --git a/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs b/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs
+index c20292fe..6cd0b67a 100644
+--- a/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs
++++ b/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs
+@@ -26,6 +26,18 @@ namespace Korant.Motor
+ 
+         string Yol(int i) => Path.Combine(kok, "dunya" + i + ".v51");
+ 
++        // UC-03: okunamayan yuvanın ham baytları, o yuvaya ilk yazımdan önce özel kurtarma
++        // dizininde içerik özetiyle adlandırılmış bir dosyada saklanır ve geri okunarak doğrulanır.
++        // Yedek doğrulanamazsa o yuvaya yazılmaz; asıl dosyalar değişmez.
++        readonly byte[][] bozukHam = new byte[2][];
++        readonly string[] bozukYedek = new string[2];
++        internal const string KurtarmaDizini = "kurtarma";
++
++        /// <summary>Okunamayan her yuvanın ham kopyası doğrulanmış olarak saklandı mı?</summary>
++        public bool BozukKorundu => (bozukHam[0] == null || bozukYedek[0] != null) && (bozukHam[1] == null || bozukYedek[1] != null);
++        /// <summary>Saklanan ham kopyaların yolları (yalnız uygulama verisi içinde).</summary>
++        public string[] BozukYedekleri => Array.FindAll(bozukYedek, y => y != null);
++
+         public string Oku()
+         {
+             string son = null;
+@@ -35,33 +47,98 @@ namespace Korant.Motor
+                 try
+                 {
+                     using var f = File.OpenRead(Yol(i));
+-                    if (f.Length < 8 || f.Length > Sinir + 52) { Yedekten = true; continue; }
++                    if (f.Length > Sinir + 52) { Yedekten = true; BozukAyir(i, null); continue; }
+                     using var r = new BinaryReader(f);
+                     b = r.ReadBytes((int)f.Length);
+                 }
+                 catch (FileNotFoundException) { continue; }
+                 if (b.Length < 8 || BitConverter.ToInt32(b, 0) != 0x31354B44)
+-                { Yedekten = true; continue; }
++                { Yedekten = true; BozukAyir(i, b); continue; }
+                 if (BitConverter.ToInt32(b, 4) != Surum)
+                     throw new NotSupportedException("Bilinmeyen kayıt sürümü. Dosyalar korundu.");
+                 if (b.Length < 53 || BitConverter.ToInt32(b, 16) != b.Length - 52)
+-                { Yedekten = true; continue; }
++                { Yedekten = true; BozukAyir(i, b); continue; }
+                 using var h = SHA256.Create();
+                 var ozet = h.ComputeHash(b, 0, b.Length - 32);
+                 bool uygun = true;
+                 for (int j = 0; j < 32; j++) uygun &= ozet[j] == b[b.Length - 32 + j];
+                 long no = BitConverter.ToInt64(b, 8);
+-                if (!uygun || no <= 0) { Yedekten = true; continue; }
+-                if (no == sira) throw new InvalidDataException("Çakışan dünya sürümleri.");
++                if (!uygun || no <= 0) { Yedekten = true; BozukAyir(i, b); continue; }
++                if (no == sira)
++                {
++                    // Bayt bayt aynı iki yuva çatışma değildir.
++                    if (etkin >= 0 && Ayni(b, File.ReadAllBytes(Yol(etkin)))) continue;
++                    throw new InvalidDataException("Çakışan dünya sürümleri.");
++                }
+                 if (no < sira) continue;
+                 son = Utf8.GetString(b, 20, b.Length - 52);
+                 etkin = i;
+                 sira = no;
+             }
+             if (Yedekten && etkin < 0) throw new InvalidDataException("Sağlam kayıt yok. Yeni dünya oluşturulmadı.");
++            for (int i = 0; i < 2; i++)
++                if (bozukHam[i] != null)
++                {
++                    try { Koru(i); }
++                    catch (IOException) { }
++                    catch (UnauthorizedAccessException) { }
++                }
+             return son;
+         }
+ 
++        void BozukAyir(int i, byte[] b)
++        {
++            if (b == null)
++            {
++                // Sınırı aşan dosya belleğe alınmaz. Yuvaya yazılmaz; yedek için diskten kopyalanır.
++                bozukHam[i] = Array.Empty<byte>();
++                return;
++            }
++            bozukHam[i] = b;
++        }
++
++        static bool Ayni(byte[] a, byte[] b)
++        {
++            if (a.Length != b.Length) return false;
++            for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
++            return true;
++        }
++
++        // Ham baytları kurtarma/dunyaN-<özet>.bozuk dosyasına CreateNew ile yaz, diske boşalt, geri oku.
++        // Aynı içerik ikinci kez açıldığında var olan doğrulanmış dosya kullanılır.
++        void Koru(int i)
++        {
++            if (bozukHam[i] == null || bozukYedek[i] != null) return;
++            if (bozukHam[i].Length == 0) throw new IOException("Sınır dışı bozuk yuva otomatik saklanmaz; ham dışa aktarım kullanılmalı.");
++            bozukYedek[i] = HamSakla(kok, "dunya" + i, bozukHam[i]);
++        }
++
++        internal static string HamSakla(string kok, string onek, byte[] ham)
++        {
++            string dizin = Path.Combine(kok, KurtarmaDizini);
++            Directory.CreateDirectory(dizin);
++            string ozet;
++            using (var h = SHA256.Create()) ozet = BitConverter.ToString(h.ComputeHash(ham)).Replace("-", "").ToLowerInvariant();
++            // Aynı ada sahip yarım/yabancı dosya varsa ona dokunmadan bir sonraki adı dene.
++            for (int n = 0; n < 16; n++)
++            {
++                string yol = Path.Combine(dizin, onek + "-" + ozet.Substring(0, 32) + (n == 0 ? "" : "-" + n) + ".bozuk");
++                if (File.Exists(yol))
++                {
++                    try { Dogrula(yol, ham); return yol; }
++                    catch (IOException) { continue; }
++                }
++                using (var f = new FileStream(yol, FileMode.CreateNew, FileAccess.Write, FileShare.None))
++                {
++                    f.Write(ham, 0, ham.Length);
++                    f.Flush(true);
++                }
++                Dogrula(yol, ham);
++                return yol;
++            }
++            throw new IOException("Kurtarma kopyası için uygun ad bulunamadı.");
++        }
++
+         // İlk web aktarımında eski yuva boş dünyayı içerebilir. İki geçici
+         // kopyayı da doğrulamadan mevcut dosyalara dokunma.
+         public void Yaz(string json, bool ilkAktarim=false)
+@@ -69,6 +146,9 @@ namespace Korant.Motor
+             int n = Utf8.GetByteCount(json);
+             if (n == 0 || n > Sinir) throw new InvalidDataException("Kayıt boyutu sınır dışında.");
+             int yeni = etkin == 0 ? 1 : 0;
++            // Okunamayan yuvanın ham kopyası doğrulanmadan o yuvaya yazılmaz.
++            Koru(yeni);
++            if (ilkAktarim) Koru(1 - yeni);
+             long no = checked(sira + 1);
+             long son = ilkAktarim ? checked(no + 1) : no;
+             // İki yuva için aynı gövdeyi kullan. Yalnız sıra ve özeti değişir.
+@@ -126,6 +206,7 @@ namespace Korant.Motor
+ 
+         void YuvayaTasi(int yuva, long no)
+         {
++            if (bozukHam[yuva] != null && bozukYedek[yuva] == null) throw new IOException("Bozuk yuvanın yedeği doğrulanmadı.");
+             string hedef = Yol(yuva);
+             File.Delete(hedef);
+             File.Move(hedef + ".tmp", hedef);
+@@ -133,7 +214,7 @@ namespace Korant.Motor
+             sira = no;
+         }
+ 
+-        static void Dogrula(string yol, byte[] beklenen)
++        internal static void Dogrula(string yol, byte[] beklenen)
+         {
+             using var f = File.OpenRead(yol);
+             const string hata = "Aktarım kopyası doğrulanamadı.";
+diff --git a/unity/KorantKesit/Assets/Scripts/Motor/YerelDunya.cs b/unity/KorantKesit/Assets/Scripts/Motor/YerelDunya.cs
+index 7152d806..5100abec 100644
+--- a/unity/KorantKesit/Assets/Scripts/Motor/YerelDunya.cs
++++ b/unity/KorantKesit/Assets/Scripts/Motor/YerelDunya.cs
+@@ -18,6 +18,10 @@ namespace Korant.Motor
+         static long sonEkran;
+         long ekran;
+         public bool YedektenAcildi => depo.Yedekten;
++        /// <summary>UC-03: okunamayan yuvaların ham kopyaları doğrulanmış olarak saklandı.</summary>
++        public bool BozukKorundu => depo.BozukKorundu;
++        /// <summary>Boş dünyaya aktarım yalnız okunamayan yuvaların ham kopyası güvendeyse açılır.</summary>
++        public bool AktarimEngelli => depo.Yedekten && !depo.BozukKorundu;
+ 
+         YerelDunya(string kok, IReadOnlyDictionary<string,string> moduller)
+         {
+@@ -89,7 +93,7 @@ namespace Korant.Motor
+             return Sirala(id,()=>
+             {
+                 if(kayit==aday.Json) return AktarimSonucu.AyniKayit;
+-                if(!motor.BosDunya() || YedektenAcildi) return AktarimSonucu.Dolu;
++                if(!motor.BosDunya() || AktarimEngelli) return AktarimSonucu.Dolu;
+                 motor.DepoYukle(aday.Json);
+                 if(motor.DepoJson()!=aday.Json) throw new InvalidDataException("Aktarılan kayıt uyuşmuyor.");
+                 return AktarimSonucu.Aktarildi;
+diff --git a/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Aktar.cs b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Aktar.cs
+index b5d75147..fdea44bf 100644
+--- a/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Aktar.cs
++++ b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Aktar.cs
+@@ -16,7 +16,7 @@ namespace Korant.Sahne
+         bool AktarAcik()
+         {
+ #if UNITY_EDITOR || UNITY_ANDROID
+-            return !stilAlan.activeSelf && liste!=null && liste.chars.Length==0 && !dunya.YedektenAcildi;
++            return !stilAlan.activeSelf && liste!=null && liste.chars.Length==0 && !dunya.AktarimEngelli;
+ #else
+             return false;
+ #endif
+@@ -48,7 +48,7 @@ namespace Korant.Sahne
+ 
+         async Task KayitSec()
+         {
+-            if(liste.chars.Length!=0 || dunya.YedektenAcildi) return;
++            if(liste.chars.Length!=0 || dunya.AktarimEngelli) return;
+             long istek=ekran;
+             adSurumu++;
+             durum.text="Bir Korant oyun kaydı seç.";
+diff --git a/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs
+index 283b993a..33aa07e4 100644
+--- a/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs
++++ b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs
+@@ -237,7 +237,10 @@ namespace Korant.Sahne
+             ekran = dunya.YeniEkran();
+             form.SetActive(yeni);
+             yuvalar.SetActive(!yeni);
+-            durum.text = dunya.YedektenAcildi ? "Önceki sağlam kayıt kullanılıyor." : "";
++            // UC-03: hangi kopyanın daha yeni olduğu kanıtlanamaz; kesin konuşma.
++            durum.text = !dunya.YedektenAcildi ? "" : dunya.BozukKorundu
++                ? "Bir kayıt kopyası okunamadı; sağlam kopya açıldı. Okunamayan kopya daha yeni ilerleme içerebilir. Ham hâli cihazda saklandı."
++                : "Bir kayıt kopyası okunamadı ve henüz saklanamadı. Boş alanı kontrol et; kayıt yazılmadan dosyalar korunur.";
+             isim.rectTransform.anchorMin=new Vector2(yeni ? .225f : .15f,.89f);
+             isim.rectTransform.anchorMax=new Vector2(yeni ? .61f : .85f,.99f);
+             isim.text = yeni ? "Karakter oluştur" : "Karakter seç";
+diff --git a/unity/tools/MotorTest/KayitKoruTest.cs b/unity/tools/MotorTest/KayitKoruTest.cs
+new file mode 100644
+index 00000000..2bc1bfe9
+--- /dev/null
++++ b/unity/tools/MotorTest/KayitKoruTest.cs
+@@ -0,0 +1,201 @@
++using System;
++using System.Collections.Generic;
++using System.Diagnostics;
++using System.IO;
++using System.Linq;
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using System.Threading.Tasks;
++using Korant.Motor;
++
++// UC-03 (P8 V7 Unity çapraz inceleme): tek bozuk yuvanın ham baytları ilk üzerine yazımdan önce
++// korunur ve doğrulanır. Kişisel kayıt kullanılmaz; her durum geçici dizinde sentetik dünyayla kurulur.
++// Fable geliştirici katkısı; bağımsız kabul değildir.
++static class KayitKoruTest
++{
++    static void Bekle(bool ok, string neden) { if (!ok) throw new Exception("UC-03 · " + neden); }
++    static async Task Red<T>(Func<Task> islem, string neden) where T : Exception
++    {
++        try { await islem(); } catch (T) { return; }
++        throw new Exception("UC-03 · beklenen hata yok: " + neden);
++    }
++    static readonly DunyaOrtami An = new DunyaOrtami { Simdi = 1800000000000, Tohum = 51, Botlar = false };
++    static string Yol(string d, int i) => Path.Combine(d, "dunya" + i + ".v51");
++    static long Sira(byte[] b) => BitConverter.ToInt64(b, 8);
++    static string Ozet(byte[] b) { using var h = SHA256.Create(); return BitConverter.ToString(h.ComputeHash(b)).Replace("-", "").ToLowerInvariant(); }
++    static string[] Yedekler(string d) => Directory.Exists(Path.Combine(d, "kurtarma")) ? Directory.GetFiles(Path.Combine(d, "kurtarma")).OrderBy(x => x, StringComparer.Ordinal).ToArray() : new string[0];
++
++    // İki geçerli yuva: ilk yazımda Işıkhan, ikincide ayrıca Elara. İlk Kan ödülü hazır (wins=1).
++    static string Kur(Dictionary<string, string> mod, string d)
++    {
++        var m = DunyaMotoru.Olustur(mod);
++        Bekle(m.HesapIslemi("local", "char.create", JsonSerializer.Serialize(new { name = "Işıkhan", race = "ocak", cls = "warrior" }), An).Tamam, "kurulum 1");
++        Bekle(m.Gonder(1, "{\"type\":\"tut.skip\"}", An).Tamam, "kurulum öğretici");
++        var j = JsonNode.Parse(m.DepoJson());
++        j["players"][0]["state"]["stats"]["wins"] = 1;
++        m.DepoYukle(j.ToJsonString());
++        string bir = m.DepoJson();
++        Bekle(m.HesapIslemi("local", "char.create", JsonSerializer.Serialize(new { name = "Elara", race = "sancak", cls = "mage" }), An).Tamam, "kurulum 2");
++        string iki = m.DepoJson();
++        using (var depo = new YerelDepo(d)) { Bekle(depo.Oku() == null, "boş dizin"); depo.Yaz(bir); depo.Yaz(iki); }
++        return iki;
++    }
++
++    public static async Task Sina(Dictionary<string, string> mod)
++    {
++        foreach (bool yeniBozuk in new[] { true, false })
++            for (int ilkYuva = 0; ilkYuva < 2; ilkYuva++)
++                await Senaryo(mod, yeniBozuk, ilkYuva);
++        await YedekAlinamaz(mod);
++        await YarimYedek(mod);
++        await Cakisma(mod);
++        Console.WriteLine("UC-03 · iki yuva sırası × yeni/eski bozuk, ham bayt koruma, tekrar açılış, tek ödül, yedek alınamazsa yazım yok, yarım yedek ve çatışma GEÇTİ");
++    }
++
++    // ilkYuva: ilk yazımın düştüğü yuva (0 ya da 1) — yuva sırasının iki yönü de sınanır.
++    static async Task Senaryo(Dictionary<string, string> mod, bool yeniBozuk, int ilkYuva)
++    {
++        string d = Path.Combine(Path.GetTempPath(), "korant-uc03-" + Guid.NewGuid().ToString("N"));
++        try
++        {
++            Directory.CreateDirectory(d);
++            Kur(mod, d);
++            if (ilkYuva == 1)
++            {
++                // Yuvaları yer değiştir: daha yeni kayıt bu kez 0. yuvada.
++                File.Move(Yol(d, 0), Yol(d, 0) + ".x"); File.Move(Yol(d, 1), Yol(d, 0)); File.Move(Yol(d, 0) + ".x", Yol(d, 1));
++            }
++            var b0 = File.ReadAllBytes(Yol(d, 0)); var b1 = File.ReadAllBytes(Yol(d, 1));
++            int yeni = Sira(b0) > Sira(b1) ? 0 : 1, hedef = yeniBozuk ? yeni : 1 - yeni;
++            Bekle(yeni == (ilkYuva == 0 ? 1 : 0), "yuva sırası kurulumu");
++            var asil = File.ReadAllBytes(Yol(d, hedef));
++            var bozuk = (byte[])asil.Clone();
++            bozuk[21] ^= 1;
++            File.WriteAllBytes(Yol(d, hedef), bozuk);
++            var saglam = File.ReadAllBytes(Yol(d, 1 - hedef));
++
++            // 1) Açılış: ham bozuk baytlar kurtarma dizininde doğrulanmış olarak durur; asıllar değişmez.
++            var w = await YerelDunya.Ac(d, mod);
++            long e = w.YeniEkran();
++            var liste = await w.Hesap(e, "char.list", "{}", An.Simdi, 1);
++            Bekle(w.YedektenAcildi && w.BozukKorundu && !w.AktarimEngelli, "bayraklar");
++            Bekle(liste.SonucJson.Contains("Işıkhan") && liste.SonucJson.Contains("Elara") == !yeniBozuk, "sağlam yuva");
++            await w.Kapat();
++            var y = Yedekler(d);
++            Bekle(y.Length == 1 && File.ReadAllBytes(y[0]).SequenceEqual(bozuk) && Path.GetFileName(y[0]).Contains(Ozet(bozuk).Substring(0, 32)), "ham yedek");
++            Bekle(File.ReadAllBytes(Yol(d, hedef)).SequenceEqual(bozuk) && File.ReadAllBytes(Yol(d, 1 - hedef)).SequenceEqual(saglam), "açılış asılları değiştirdi");
++
++            // 2) Yazımdan önce yeniden açılış: ikinci yedek oluşmaz (içerik özeti ile ad).
++            w = await YerelDunya.Ac(d, mod); await w.Kapat();
++            Bekle(Yedekler(d).Length == 1, "tekrar açılışta çift yedek");
++
++            // 3) İlk yazım (ödül): bozuk yuvanın üstüne yazılır, yedek kalır; ödül bir kez.
++            w = await YerelDunya.Ac(d, mod);
++            e = w.YeniEkran();
++            var odul = await w.Gonder(e, 1, "{\"type\":\"mq.claim\",\"id\":\"m01\"}", An.Simdi + 1000, 2);
++            Bekle(odul.Tamam, "ilk ödül " + odul.Kod);
++            await w.Kapat();
++            Bekle(File.ReadAllBytes(Yedekler(d)[0]).SequenceEqual(bozuk), "yazım sonrası yedek");
++            Bekle(!File.ReadAllBytes(Yol(d, hedef)).SequenceEqual(bozuk) && File.ReadAllBytes(Yol(d, 1 - hedef)).SequenceEqual(saglam), "yazım bozuk yuvaya düşmeli, sağlam yuva korunmalı");
++            for (int tur = 0; tur < 2; tur++)
++            {
++                w = await YerelDunya.Ac(d, mod);
++                e = w.YeniEkran();
++                Bekle(!w.YedektenAcildi, "yazımdan sonra hâlâ yedekten");
++                var tekrar = await w.Gonder(e, 1, "{\"type\":\"mq.claim\",\"id\":\"m01\"}", An.Simdi + 2000, 3);
++                Bekle(!tekrar.Tamam && tekrar.Kod == "claimed", "tekrar açılışta ikinci ödül");
++                await w.Kapat();
++            }
++            Bekle(Yedekler(d).Length == 1, "yedek sayısı");
++        }
++        finally { Directory.Delete(d, true); }
++    }
++
++    static (string d, byte[] bozuk, byte[] saglam, int hedef) Hazir(Dictionary<string, string> mod)
++    {
++        string d = Path.Combine(Path.GetTempPath(), "korant-uc03-" + Guid.NewGuid().ToString("N"));
++        Directory.CreateDirectory(d);
++        Kur(mod, d);
++        int hedef = Sira(File.ReadAllBytes(Yol(d, 0))) > Sira(File.ReadAllBytes(Yol(d, 1))) ? 0 : 1;
++        var bozuk = File.ReadAllBytes(Yol(d, hedef));
++        bozuk[30] ^= 4;
++        File.WriteAllBytes(Yol(d, hedef), bozuk);
++        return (d, bozuk, File.ReadAllBytes(Yol(d, 1 - hedef)), hedef);
++    }
++
++    // Yedek yazılamazsa (kurtarma adında dosya → dizin kurulamaz) hiçbir yuvaya yazılmaz.
++    static async Task YedekAlinamaz(Dictionary<string, string> mod)
++    {
++        var (d, bozuk, saglam, hedef) = Hazir(mod);
++        try
++        {
++            string engel = Path.Combine(d, "kurtarma");
++            File.WriteAllText(engel, "engel");
++            var w = await YerelDunya.Ac(d, mod);
++            long e = w.YeniEkran();
++            Bekle(w.YedektenAcildi && !w.BozukKorundu && w.AktarimEngelli, "yedeksiz bayraklar");
++            await Red<IOException>(() => w.Gonder(e, 1, "{\"type\":\"mq.claim\",\"id\":\"m01\"}", An.Simdi, 4), "yedeksiz yazım");
++            Bekle(!w.YazimiBekle(250), "yedeksiz yazım başarı sayıldı");
++            await w.Kapat();
++            Bekle(File.ReadAllBytes(Yol(d, hedef)).SequenceEqual(bozuk) && File.ReadAllBytes(Yol(d, 1 - hedef)).SequenceEqual(saglam), "yedeksiz yazımda asıllar değişti");
++            Bekle(!Directory.GetFiles(d, "*.tmp").Any(), "yedeksiz yazımda geçici dosya");
++            File.Delete(engel);
++            w = await YerelDunya.Ac(d, mod);
++            e = w.YeniEkran();
++            Bekle((await w.Gonder(e, 1, "{\"type\":\"mq.claim\",\"id\":\"m01\"}", An.Simdi, 5)).Tamam, "engel kalkınca ödül");
++            await w.Kapat();
++            Bekle(Yedekler(d).Length == 1 && File.ReadAllBytes(Yedekler(d)[0]).SequenceEqual(bozuk), "engel sonrası yedek");
++        }
++        finally { Directory.Delete(d, true); }
++    }
++
++    // Önceki denemeden kalan yarım yedek doğrulanmış sayılmaz ve ezilmez; yeni adla tam yedek alınır.
++    static async Task YarimYedek(Dictionary<string, string> mod)
++    {
++        var (d, bozuk, saglam, hedef) = Hazir(mod);
++        try
++        {
++            string kd = Directory.CreateDirectory(Path.Combine(d, "kurtarma")).FullName;
++            string ad = Path.Combine(kd, "dunya" + hedef + "-" + Ozet(bozuk).Substring(0, 32) + ".bozuk");
++            File.WriteAllBytes(ad, bozuk.Take(bozuk.Length / 2).ToArray());
++            var yarim = File.ReadAllBytes(ad);
++            var w = await YerelDunya.Ac(d, mod);
++            Bekle(w.BozukKorundu, "yarım yedekten sonra koruma");
++            await w.Kapat();
++            var y = Yedekler(d);
++            Bekle(y.Length == 2 && File.ReadAllBytes(ad).SequenceEqual(yarim) && y.Count(x => File.ReadAllBytes(x).SequenceEqual(bozuk)) == 1, "yarım yedek");
++        }
++        finally { Directory.Delete(d, true); }
++    }
++
++    // Aynı sıra numarası: bayt bayt aynıysa çatışma değil; farklıysa açılmaz, dosyalar korunur (kurtarma yolu UC-02).
++    static async Task Cakisma(Dictionary<string, string> mod)
++    {
++        string d = Path.Combine(Path.GetTempPath(), "korant-uc03-" + Guid.NewGuid().ToString("N"));
++        try
++        {
++            Directory.CreateDirectory(d);
++            Kur(mod, d);
++            int yeni = Sira(File.ReadAllBytes(Yol(d, 0))) > Sira(File.ReadAllBytes(Yol(d, 1))) ? 0 : 1;
++            File.Copy(Yol(d, yeni), Yol(d, 1 - yeni), true);
++            var w = await YerelDunya.Ac(d, mod);
++            Bekle(!w.YedektenAcildi, "aynı iki yuva");
++            await w.Kapat();
++            // Farklı gövde, aynı sıra: geçerli özetli ikinci bir dünya üret.
++            var m = DunyaMotoru.Olustur(mod);
++            m.HesapIslemi("local", "char.create", JsonSerializer.Serialize(new { name = "Doruk", race = "sancak", cls = "priest" }), An);
++            string baska = Path.Combine(d, "baska");
++            using (var depo = new YerelDepo(baska)) { depo.Oku(); for (int i = 0; i < Sira(File.ReadAllBytes(Yol(d, yeni))); i++) depo.Yaz(m.DepoJson()); }
++            var kaynak = Directory.GetFiles(baska, "*.v51").Select(File.ReadAllBytes).OrderByDescending(Sira).First();
++            Bekle(Sira(kaynak) == Sira(File.ReadAllBytes(Yol(d, yeni))), "çatışma kurulumu");
++            File.WriteAllBytes(Yol(d, 1 - yeni), kaynak);
++            var a0 = File.ReadAllBytes(Yol(d, 0)); var a1 = File.ReadAllBytes(Yol(d, 1));
++            try { await YerelDunya.Ac(d, mod); throw new Exception("UC-03 · çatışma açıldı"); }
++            catch (InvalidDataException) { }
++            Bekle(File.ReadAllBytes(Yol(d, 0)).SequenceEqual(a0) && File.ReadAllBytes(Yol(d, 1)).SequenceEqual(a1), "çatışmada asıllar");
++        }
++        finally { Directory.Delete(d, true); }
++    }
++}
+diff --git a/unity/tools/MotorTest/Program.cs b/unity/tools/MotorTest/Program.cs
+index 0cd86333..3d119c36 100644
+--- a/unity/tools/MotorTest/Program.cs
++++ b/unity/tools/MotorTest/Program.cs
+@@ -39,6 +39,11 @@ static class Program
+             WebKaydiTest.Sina(Kok,moduller).GetAwaiter().GetResult();
+             if(Array.IndexOf(args,"--aktar")>=0) return 0;
+         }
++        if(args.Length==0 || Array.IndexOf(args,"--koru")>=0 || Array.IndexOf(args,"--yerel")>=0)
++        {
++            KayitKoruTest.Sina(moduller).GetAwaiter().GetResult();
++            if(Array.IndexOf(args,"--koru")>=0) return 0;
++        }
+         if(args.Length==0 || Array.IndexOf(args,"--iksir")>=0 || Array.IndexOf(args,"--yerel")>=0)
+         {
+             string ornek=File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json"));

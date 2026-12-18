@@ -1,0 +1,687 @@
+diff --git a/unity/KorantKesit/Assets/Scripts/Motor/KayitKurtarma.cs b/unity/KorantKesit/Assets/Scripts/Motor/KayitKurtarma.cs
+new file mode 100644
+index 00000000..1b688d6c
+--- /dev/null
++++ b/unity/KorantKesit/Assets/Scripts/Motor/KayitKurtarma.cs
+@@ -0,0 +1,243 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.IO.Compression;
++using System.Security.Cryptography;
++using System.Text;
++using System.Threading;
++
++namespace Korant.Motor
++{
++    public enum KurtarmaNedeni { SaglamYok, Catisma }
++
++    /// <summary>UC-02: dünya açılamadı ama dosyalar korundu. Kullanıcı bir kurtarma yolu seçmelidir.</summary>
++    public sealed class KurtarmaGerekli : Exception
++    {
++        public KurtarmaNedeni Neden { get; }
++        public KurtarmaGerekli(KurtarmaNedeni neden, string mesaj) : base(mesaj) { Neden = neden; }
++    }
++
++    public enum AdayDurumu { Gecerli, Bozuk, IleriSurum }
++
++    public sealed class KayitAdayi
++    {
++        public string Yol;          // uygulama verisi içinde; kullanıcıya gösterilmez
++        public string Ad;           // göreli ad (dunya0.v51, kurtarma/…)
++        public AdayDurumu Durum;
++        public long Sira;           // yalnız Gecerli için doğrulanmış sıra
++        public long Boyut;
++        public string Sha256;
++        public DateTime Degisim;
++    }
++
++    /// <summary>
++    /// UC-02 çift bozulma / aynı sürümde çatışma için kurtarma. Dünya açık değilken çalışır, dünya kilidini tutar.
++    /// Yalnız okuyan işlemler (İncele, DışarıAktar) asıllara dokunmaz. Değiştiren işlemler (AdaydanDön, YeniDünya)
++    /// önce mevcut yuvaların ham baytlarını kurtarma dizinine doğrulanmış olarak saklar; saklanamazsa hiçbir şey değişmez.
++    /// Bilinmeyen ileri sürüm bozuk sayılmaz: böyle bir yuva varken değiştiren işlem reddedilir.
++    /// </summary>
++    public static class KayitKurtarma
++    {
++        const int Imza = 0x31354B44, Surum = 1;
++
++        static FileStream Kilit(string kok)
++        {
++            Directory.CreateDirectory(kok);
++            return new FileStream(Path.Combine(kok, "dunya.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
++        }
++
++        static IEnumerable<string> Dosyalar(string kok)
++        {
++            var l = new List<string>();
++            foreach (var f in Directory.GetFiles(kok))
++            {
++                string a = Path.GetFileName(f);
++                if (a.StartsWith("dunya", StringComparison.Ordinal) && (a.EndsWith(".v51", StringComparison.Ordinal) || a.EndsWith(".v51.tmp", StringComparison.Ordinal))) l.Add(f);
++            }
++            string kd = Path.Combine(kok, YerelDepo.KurtarmaDizini);
++            if (Directory.Exists(kd)) l.AddRange(Directory.GetFiles(kd));
++            l.Sort(StringComparer.Ordinal);
++            return l;
++        }
++
++        static string Hex(byte[] h) => BitConverter.ToString(h).Replace("-", "").ToLowerInvariant();
++
++        internal static KayitAdayi Coz(string kok, string yol)
++        {
++            var fi = new FileInfo(yol);
++            var a = new KayitAdayi { Yol = yol, Ad = Path.GetRelativePath(kok, yol).Replace('\\', '/'), Boyut = fi.Length, Degisim = fi.LastWriteTimeUtc, Durum = AdayDurumu.Bozuk };
++            if (fi.Length > YerelDepo.Sinir + 52) return a;
++            byte[] b = File.ReadAllBytes(yol);
++            using (var h = SHA256.Create()) a.Sha256 = Hex(h.ComputeHash(b));
++            if (b.Length < 8 || BitConverter.ToInt32(b, 0) != Imza) return a;
++            if (BitConverter.ToInt32(b, 4) != Surum) { a.Durum = AdayDurumu.IleriSurum; return a; }
++            if (b.Length < 53 || BitConverter.ToInt32(b, 16) != b.Length - 52) return a;
++            using (var h = SHA256.Create())
++            {
++                var o = h.ComputeHash(b, 0, b.Length - 32);
++                for (int j = 0; j < 32; j++) if (o[j] != b[b.Length - 32 + j]) return a;
++            }
++            long no = BitConverter.ToInt64(b, 8);
++            if (no <= 0) return a;
++            try { new UTF8Encoding(false, true).GetString(b, 20, b.Length - 52); }
++            catch (ArgumentException) { return a; }
++            a.Durum = AdayDurumu.Gecerli;
++            a.Sira = no;
++            return a;
++        }
++
++        /// <summary>Dosyaları değiştirmeden listeler. Geçerli adaylar en yeni sıradan eskiye.</summary>
++        public static List<KayitAdayi> Incele(string kok)
++        {
++            kok = Path.GetFullPath(kok);
++            using var kilit = Kilit(kok);
++            var l = new List<KayitAdayi>();
++            foreach (var f in Dosyalar(kok)) l.Add(Coz(kok, f));
++            l.Sort((x, y) => x.Durum != y.Durum ? x.Durum.CompareTo(y.Durum) : y.Sira != x.Sira ? y.Sira.CompareTo(x.Sira) : string.CompareOrdinal(x.Ad, y.Ad));
++            return l;
++        }
++
++        /// <summary>
++        /// Tüm dünya dosyalarını (yuvalar, yarım yazımlar, kurtarma kopyaları) ham hâliyle kullanıcının seçtiği akışa
++        /// ZIP olarak yazar; içinde SHA-256 listesi (manifest.json) bulunur. Asıllar yalnız okunur.
++        /// İptal veya yazma hatasında istisna akar; asıllar değişmez, yarım hedefi çağıran siler.
++        /// </summary>
++        public static int DisariAktar(string kok, Stream hedef, CancellationToken iptal = default)
++        {
++            if (hedef == null || !hedef.CanWrite) throw new ArgumentException("Yazılabilir hedef gerekli.", nameof(hedef));
++            kok = Path.GetFullPath(kok);
++            using var kilit = Kilit(kok);
++            var dosyalar = new List<string>(Dosyalar(kok));
++            var liste = new StringBuilder("{\"bicim\":\"korant-v51-ham\",\"dosyalar\":[");
++            using (var zip = new ZipArchive(hedef, ZipArchiveMode.Create, true, Encoding.UTF8))
++            {
++                for (int i = 0; i < dosyalar.Count; i++)
++                {
++                    iptal.ThrowIfCancellationRequested();
++                    string ad = Path.GetRelativePath(kok, dosyalar[i]).Replace('\\', '/');
++                    var giris = zip.CreateEntry(ad, CompressionLevel.Optimal);
++                    using var h = SHA256.Create();
++                    using (var oku = File.OpenRead(dosyalar[i]))
++                    using (var yaz = giris.Open())
++                    {
++                        var parca = new byte[65536];
++                        int n;
++                        while ((n = oku.Read(parca, 0, parca.Length)) > 0)
++                        {
++                            iptal.ThrowIfCancellationRequested();
++                            h.TransformBlock(parca, 0, n, null, 0);
++                            yaz.Write(parca, 0, n);
++                        }
++                        h.TransformFinalBlock(parca, 0, 0);
++                    }
++                    if (i > 0) liste.Append(',');
++                    liste.Append("{\"ad\":\"").Append(ad).Append("\",\"sha256\":\"").Append(Hex(h.Hash)).Append("\"}");
++                }
++                liste.Append("]}");
++                iptal.ThrowIfCancellationRequested();
++                using var m = new StreamWriter(zip.CreateEntry("manifest.json").Open(), new UTF8Encoding(false));
++                m.Write(liste.ToString());
++            }
++            hedef.Flush();
++            return dosyalar.Count;
++        }
++
++        // Mevcut yuva ve yarım yazım dosyalarının ham kopyalarını doğrulayarak sakla. İleri sürüm varsa hiçbirine dokunma.
++        static List<string> MevcutlariSakla(string kok)
++        {
++            var kaynak = new List<string>();
++            foreach (var f in Dosyalar(kok))
++                if (!Path.GetDirectoryName(f).EndsWith(YerelDepo.KurtarmaDizini, StringComparison.Ordinal)) kaynak.Add(f);
++            foreach (var f in kaynak)
++                if (Coz(kok, f).Durum == AdayDurumu.IleriSurum) throw new NotSupportedException("Bilinmeyen kayıt sürümü. Dosyalar korundu.");
++            var yedek = new List<string>();
++            foreach (var f in kaynak)
++            {
++                if (new FileInfo(f).Length > YerelDepo.Sinir + 52) throw new IOException("Sınır dışı dosya otomatik saklanmaz; önce dışa aktar.");
++                yedek.Add(YerelDepo.HamSakla(kok, Path.GetFileName(f).Replace(".", "_"), File.ReadAllBytes(f)));
++            }
++            return kaynak;
++        }
++
++        /// <summary>
++        /// Doğrulanmış bir adaydan (geçerli yuva, yarım yazım ya da kurtarma kopyası) dünyayı geri kurar.
++        /// Önce mevcut dosyalar saklanır; iki yuva aynı içerikle, eski her sıradan büyük yeni sırayla yazılır.
++        /// </summary>
++        public static void AdaydanDon(string kok, string adayYol)
++        {
++            kok = Path.GetFullPath(kok);
++            adayYol = Path.GetFullPath(adayYol);
++            if (!adayYol.StartsWith(kok + Path.DirectorySeparatorChar, StringComparison.Ordinal)) throw new ArgumentException("Aday dünya dizininde değil.");
++            using (var kilit = Kilit(kok))
++            {
++                var aday = Coz(kok, adayYol);
++                if (aday.Durum != AdayDurumu.Gecerli) throw new InvalidDataException("Aday doğrulanamadı.");
++                byte[] b = File.ReadAllBytes(adayYol);
++                long enBuyuk = aday.Sira;
++                foreach (var f in Dosyalar(kok)) { var c = Coz(kok, f); if (c.Durum == AdayDurumu.Gecerli && c.Sira > enBuyuk) enBuyuk = c.Sira; }
++                var eskiler = MevcutlariSakla(kok);
++                string json = new UTF8Encoding(false, true).GetString(b, 20, b.Length - 52);
++                YuvalariYaz(kok, json, checked(enBuyuk + 1));
++                foreach (var f in eskiler)
++                    if (f.EndsWith(".tmp", StringComparison.Ordinal) && File.Exists(f)) File.Delete(f);
++            }
++        }
++
++        /// <summary>
++        /// Kullanıcı açıkça onayladıktan sonra: mevcut dosyalar doğrulanmış olarak saklanır, sonra yuvalar kaldırılır.
++        /// Bir sonraki açılış boş dünya kurar. Saklama başarısızsa hiçbir dosya silinmez.
++        /// </summary>
++        public static void YeniDunya(string kok, bool kullaniciOnayi)
++        {
++            if (!kullaniciOnayi) throw new InvalidOperationException("Yeni dünya için kullanıcı onayı gerekli.");
++            kok = Path.GetFullPath(kok);
++            using var kilit = Kilit(kok);
++            var eskiler = MevcutlariSakla(kok);
++            foreach (var f in eskiler) File.Delete(f);
++        }
++
++        // İki yuvayı geçici dosyaya yaz, geri oku, sonra yerine taşı. Hata olursa yalnız açılan geçiciler silinir.
++        static void YuvalariYaz(string kok, string json, long no)
++        {
++            var utf8 = new UTF8Encoding(false, true);
++            int n = utf8.GetByteCount(json);
++            if (n == 0 || n > YerelDepo.Sinir) throw new InvalidDataException("Kayıt boyutu sınır dışında.");
++            var acilan = new List<string>();
++            try
++            {
++                var veriler = new byte[2][];
++                for (int yuva = 0; yuva < 2; yuva++)
++                {
++                    var veri = new byte[n + 52];
++                    using (var bellek = new MemoryStream(veri))
++                    using (var w = new BinaryWriter(bellek, utf8, true))
++                    {
++                        w.Write(Imza); w.Write(Surum); w.Write(no + yuva); w.Write(n);
++                    }
++                    utf8.GetBytes(json, 0, json.Length, veri, 20);
++                    using (var h = SHA256.Create()) Buffer.BlockCopy(h.ComputeHash(veri, 0, n + 20), 0, veri, n + 20, 32);
++                    string tmp = Path.Combine(kok, "dunya" + yuva + ".v51.kurtar"); // aday .tmp dosyasını ezmemek için ayrı ad
++                    using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
++                    {
++                        acilan.Add(tmp);
++                        f.Write(veri, 0, veri.Length);
++                        f.Flush(true);
++                    }
++                    YerelDepo.Dogrula(tmp, veri);
++                    veriler[yuva] = veri;
++                }
++                for (int yuva = 0; yuva < 2; yuva++)
++                {
++                    string hedef = Path.Combine(kok, "dunya" + yuva + ".v51");
++                    File.Delete(hedef);
++                    File.Move(hedef + ".kurtar", hedef);
++                }
++            }
++            catch
++            {
++                foreach (var t in acilan) { try { if (File.Exists(t)) File.Delete(t); } catch (IOException) { } }
++                throw;
++            }
++        }
++    }
++}
+diff --git a/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs b/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs
+index 6cd0b67a..f76142fc 100644
+--- a/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs
++++ b/unity/KorantKesit/Assets/Scripts/Motor/YerelDepo.cs
+@@ -68,14 +68,14 @@ namespace Korant.Motor
+                 {
+                     // Bayt bayt aynı iki yuva çatışma değildir.
+                     if (etkin >= 0 && Ayni(b, File.ReadAllBytes(Yol(etkin)))) continue;
+-                    throw new InvalidDataException("Çakışan dünya sürümleri.");
++                    throw new KurtarmaGerekli(KurtarmaNedeni.Catisma, "Çakışan dünya sürümleri. Dosyalar korundu.");
+                 }
+                 if (no < sira) continue;
+                 son = Utf8.GetString(b, 20, b.Length - 52);
+                 etkin = i;
+                 sira = no;
+             }
+-            if (Yedekten && etkin < 0) throw new InvalidDataException("Sağlam kayıt yok. Yeni dünya oluşturulmadı.");
++            if (Yedekten && etkin < 0) throw new KurtarmaGerekli(KurtarmaNedeni.SaglamYok, "Sağlam kayıt yok. Yeni dünya oluşturulmadı.");
+             for (int i = 0; i < 2; i++)
+                 if (bozukHam[i] != null)
+                 {
+diff --git a/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Kurtarma.cs b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Kurtarma.cs
+new file mode 100644
+index 00000000..87442454
+--- /dev/null
++++ b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Kurtarma.cs
+@@ -0,0 +1,107 @@
++using System;
++using System.IO;
++using System.Threading.Tasks;
++using Korant.Motor;
++using UnityEngine;
++using UnityEngine.UI;
++
++namespace Korant.Sahne
++{
++    // UC-02: iki yuva da okunamıyor ya da aynı sürümde çatışma var. Çıkmaz yerine üç yol:
++    // ham dosyaları kullanıcının seçtiği konuma dışa aktar, doğrulanmış adaydan dön, onaylı yeni dünya.
++    // Dosya işlemleri Motor/KayitKurtarma.cs'tedir ve MotorTest ile sınanır. Bu ekran Unity Editor'de derlenmedi.
++    public sealed partial class YerelGiris
++    {
++        GameObject kurtarKutu;
++        Text kurtarBilgi;
++        bool yeniDunyaOnay;
++        string DunyaKok => Path.Combine(Application.persistentDataPath, "KorantV51");
++
++        void KurtarmaGoster(KurtarmaGerekli e)
++        {
++            form.SetActive(false);
++            yuvalar.SetActive(false);
++            isim.text = "Kayıt açılamadı";
++            durum.text = "";
++            if (kurtarKutu) Destroy(kurtarKutu);
++            kurtarKutu = Alan(tuslar.transform, "Kayıt kurtarma", 0, 0, 1, 1).gameObject;
++            kurtarKutu.AddComponent<Image>().color = new Color(0, 0, 0, .8f);
++            var pano = Alan(kurtarKutu.transform, "Kurtarma", .12f, .12f, .76f, .74f);
++            pano.gameObject.AddComponent<Image>().color = new Color(.08f, .058f, .04f, .99f);
++            var adaylar = KayitKurtarma.Incele(DunyaKok);
++            var aday = adaylar.Find(x => x.Durum == AdayDurumu.Gecerli);
++            bool ileri = adaylar.Exists(x => x.Durum == AdayDurumu.IleriSurum);
++            kurtarBilgi = Yazi(pano, (e.Neden == KurtarmaNedeni.Catisma ? "İki kayıt kopyası aynı sürümde ve farklı." : "Kayıt kopyalarının hiçbiri doğrulanamadı.") +
++                "\nDosyaların korundu. Önce dışa aktar; sonra bir yol seç." +
++                (aday != null ? $"\nDoğrulanmış kopya: sürüm {aday.Sira}, {aday.Degisim.ToLocalTime():dd.MM.yyyy HH:mm}." : "\nDoğrulanmış kopya bulunamadı."),
++                .05f, .42f, .9f, .5f, 24);
++            Tus(pano, "Dışa aktar", .04f, .08f, .29f, .24f, () => Calistir(KurtarDisari));
++            if (aday != null && !ileri) Tus(pano, "Kopyadan dön", .355f, .08f, .29f, .24f, () => Calistir(() => KurtarDon(aday.Yol)));
++            if (!ileri) Tus(pano, "Yeni dünya", .67f, .08f, .29f, .24f, () => Calistir(KurtarYeni));
++            yeniDunyaOnay = false;
++        }
++
++        async Task KurtarDisari()
++        {
++#if !UNITY_EDITOR
++            kurtarBilgi.text = "Bu sürümde cihazdan dışa aktarım henüz yok. Dosyalar değişmedi.";
++            return;
++#endif
++            using var hedef = await KurtarmaHedefi();
++            if (hedef == null) { kurtarBilgi.text = "Dışa aktarma iptal edildi. Dosyalar değişmedi."; return; }
++            try
++            {
++                int n = await Task.Run(() => KayitKurtarma.DisariAktar(DunyaKok, hedef));
++                kurtarBilgi.text = $"{n} dosya dışa aktarıldı. Asıllar değişmedi.";
++            }
++            catch (Exception x) when (x is IOException || x is UnauthorizedAccessException || x is OperationCanceledException)
++            {
++                kurtarBilgi.text = "Dışa aktarılamadı (alan ya da izin). Asıllar değişmedi.";
++            }
++        }
++
++        async Task KurtarDon(string yol)
++        {
++            try { await Task.Run(() => KayitKurtarma.AdaydanDon(DunyaKok, yol)); }
++            catch (Exception x) when (x is IOException || x is UnauthorizedAccessException || x is InvalidDataException || x is NotSupportedException)
++            { kurtarBilgi.text = "Kopyadan dönülemedi. Dosyalar korundu."; return; }
++            await DunyayiYenidenAc();
++        }
++
++        async Task KurtarYeni()
++        {
++            if (!yeniDunyaOnay)
++            {
++                yeniDunyaOnay = true;
++                kurtarBilgi.text = "Yeni dünya açılacak. Mevcut dosyalar önce doğrulanıp saklanacak; karakterler bu dünyada görünmeyecek.\nOnaylamak için yeniden dokun.";
++                return;
++            }
++            try { await Task.Run(() => KayitKurtarma.YeniDunya(DunyaKok, true)); }
++            catch (Exception x) when (x is IOException || x is UnauthorizedAccessException || x is NotSupportedException)
++            { kurtarBilgi.text = "Dosyalar saklanamadı; yeni dünya açılmadı. Boş alanı kontrol et."; yeniDunyaOnay = false; return; }
++            await DunyayiYenidenAc();
++        }
++
++        async Task DunyayiYenidenAc()
++        {
++            var d = await YerelDunya.Ac(DunyaKok, js);
++            if (kapandi) { await d.Kapat(); return; }
++            dunya = d;
++            if (kurtarKutu) Destroy(kurtarKutu);
++            ekran = dunya.YeniEkran();
++            gorunusler = JsonUtility.FromJson<GorunusKatalogu>(await dunya.GorunusJson(ekran));
++            await Listele();
++        }
++
++        Task<Stream> KurtarmaHedefi()
++        {
++#if UNITY_EDITOR
++            var yol = UnityEditor.EditorUtility.SaveFilePanel("Korant kayıt dosyaları", "", "korant-kayit.zip", "zip");
++            return Task.FromResult<Stream>(string.IsNullOrEmpty(yol) ? null : new FileStream(yol, FileMode.CreateNew, FileAccess.Write));
++#else
++            // Android belge oluşturma (ACTION_CREATE_DOCUMENT) bu yamada yok; cihaz kısmı açık kalır.
++            return Task.FromResult<Stream>(null);
++#endif
++        }
++    }
++}
+diff --git a/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs
+index 33aa07e4..a13d62ee 100644
+--- a/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs
++++ b/unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.cs
+@@ -320,6 +320,12 @@ namespace Korant.Sahne
+         {
+             if(kapandi) return;
+             Debug.LogError("Yerel dünya: "+e.GetType().Name);
++            if(dunya==null && e is KurtarmaGerekli k)
++            {
++                // UC-02: çıkmaz yerine kurtarma seçenekleri; ekran kapanmaz.
++                try { KurtarmaGoster(k); return; }
++                catch(Exception x) { Debug.LogError("Kayıt kurtarma: "+x.GetType().Name); }
++            }
+             if(aktarKutu && aktarKutu.activeSelf)
+             {
+                 adayKayit=null;
+diff --git a/unity/tools/MotorTest/KayitKoruTest.cs b/unity/tools/MotorTest/KayitKoruTest.cs
+index 2bc1bfe9..ec08b09f 100644
+--- a/unity/tools/MotorTest/KayitKoruTest.cs
++++ b/unity/tools/MotorTest/KayitKoruTest.cs
+@@ -193,7 +193,7 @@ static class KayitKoruTest
+             File.WriteAllBytes(Yol(d, 1 - yeni), kaynak);
+             var a0 = File.ReadAllBytes(Yol(d, 0)); var a1 = File.ReadAllBytes(Yol(d, 1));
+             try { await YerelDunya.Ac(d, mod); throw new Exception("UC-03 · çatışma açıldı"); }
+-            catch (InvalidDataException) { }
++            catch (KurtarmaGerekli k) { Bekle(k.Neden == KurtarmaNedeni.Catisma, "çatışma nedeni"); }
+             Bekle(File.ReadAllBytes(Yol(d, 0)).SequenceEqual(a0) && File.ReadAllBytes(Yol(d, 1)).SequenceEqual(a1), "çatışmada asıllar");
+         }
+         finally { Directory.Delete(d, true); }
+diff --git a/unity/tools/MotorTest/KurtarmaTest.cs b/unity/tools/MotorTest/KurtarmaTest.cs
+new file mode 100644
+index 00000000..3ec96bda
+--- /dev/null
++++ b/unity/tools/MotorTest/KurtarmaTest.cs
+@@ -0,0 +1,243 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.IO.Compression;
++using System.Linq;
++using System.Security.Cryptography;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using System.Threading;
++using System.Threading.Tasks;
++using Korant.Motor;
++
++// UC-02 (P8 V7 Unity çapraz inceleme): çift bozulma ve aynı sürümde çatışma çıkmazı.
++// Kişisel kayıt kullanılmaz; sentetik dünya geçici dizinde kurulur. Fable geliştirici katkısı; bağımsız kabul değildir.
++static class KurtarmaTest
++{
++    static void Bekle(bool ok, string neden) { if (!ok) throw new Exception("UC-02 · " + neden); }
++    static readonly DunyaOrtami An = new DunyaOrtami { Simdi = 1800000000000, Tohum = 51, Botlar = false };
++    static string Yol(string d, int i) => Path.Combine(d, "dunya" + i + ".v51");
++    static long Sira(byte[] b) => BitConverter.ToInt64(b, 8);
++    static string Ozet(byte[] b) { using var h = SHA256.Create(); return BitConverter.ToString(h.ComputeHash(b)).Replace("-", "").ToLowerInvariant(); }
++    static Dictionary<string, byte[]> Anlik(string d) => Directory.GetFiles(d, "*", SearchOption.AllDirectories)
++        .Where(f => !f.EndsWith("dunya.lock")).ToDictionary(f => Path.GetRelativePath(d, f), File.ReadAllBytes);
++    static bool Ayni(Dictionary<string, byte[]> a, Dictionary<string, byte[]> b) => a.Count == b.Count && a.All(x => b.TryGetValue(x.Key, out var v) && v.SequenceEqual(x.Value));
++    static async Task<KurtarmaGerekli> AcilmazMi(string d, Dictionary<string, string> mod)
++    {
++        try { var w = await YerelDunya.Ac(d, mod); await w.Kapat(); }
++        catch (KurtarmaGerekli k) { return k; }
++        throw new Exception("UC-02 · dünya açıldı, kurtarma bekleniyordu");
++    }
++
++    // İki geçerli yuva (Işıkhan; sonra Işıkhan+Elara). İlk Kan ödülü hazır.
++    static string Kur(Dictionary<string, string> mod, string d)
++    {
++        var m = DunyaMotoru.Olustur(mod);
++        Bekle(m.HesapIslemi("local", "char.create", JsonSerializer.Serialize(new { name = "Işıkhan", race = "ocak", cls = "warrior" }), An).Tamam, "kurulum");
++        Bekle(m.Gonder(1, "{\"type\":\"tut.skip\"}", An).Tamam, "öğretici");
++        var j = JsonNode.Parse(m.DepoJson());
++        j["players"][0]["state"]["stats"]["wins"] = 1;
++        m.DepoYukle(j.ToJsonString());
++        string bir = m.DepoJson();
++        m.HesapIslemi("local", "char.create", JsonSerializer.Serialize(new { name = "Elara", race = "sancak", cls = "mage" }), An);
++        using (var depo = new YerelDepo(d)) { depo.Oku(); depo.Yaz(bir); depo.Yaz(m.DepoJson()); }
++        return m.DepoJson();
++    }
++
++    static string Yeni(Dictionary<string, string> mod, bool takas)
++    {
++        string d = Path.Combine(Path.GetTempPath(), "korant-uc02-" + Guid.NewGuid().ToString("N"));
++        Directory.CreateDirectory(d);
++        Kur(mod, d);
++        if (takas) { File.Move(Yol(d, 0), Yol(d, 0) + ".x"); File.Move(Yol(d, 1), Yol(d, 0)); File.Move(Yol(d, 0) + ".x", Yol(d, 1)); }
++        return d;
++    }
++
++    static void IkisiniBoz(string d)
++    {
++        for (int i = 0; i < 2; i++) { var b = File.ReadAllBytes(Yol(d, i)); b[25 + i] ^= 1; File.WriteAllBytes(Yol(d, i), b); }
++    }
++
++    sealed class KesilenAkis : MemoryStream
++    {
++        readonly long sinir;
++        public KesilenAkis(long sinir) { this.sinir = sinir; }
++        public override void Write(byte[] buffer, int offset, int count)
++        {
++            if (Length + count > sinir) throw new IOException("Aygıtta yer kalmadı (benzetim).");
++            base.Write(buffer, offset, count);
++        }
++    }
++
++    public static async Task Sina(Dictionary<string, string> mod)
++    {
++        foreach (bool takas in new[] { false, true })
++        {
++            await CiftBozulma(mod, takas);
++            await YarimYazimdanDonus(mod, takas);
++            await Catisma(mod, takas);
++        }
++        await IleriSurum(mod);
++        Console.WriteLine("UC-02 · iki yuva sırası: çift bozulma (dışa aktarım, iptal, yer yok, onaysız/engelli yeni dünya), yarım yazımdan dönüş, çatışmada seçim, ileri sürüm koruması, tekrar açılışta tek ödül GEÇTİ");
++    }
++
++    static async Task CiftBozulma(Dictionary<string, string> mod, bool takas)
++    {
++        string d = Yeni(mod, takas);
++        try
++        {
++            IkisiniBoz(d);
++            var once = Anlik(d);
++            Bekle((await AcilmazMi(d, mod)).Neden == KurtarmaNedeni.SaglamYok, "neden");
++            var l = KayitKurtarma.Incele(d);
++            Bekle(l.Count == 2 && l.All(x => x.Durum == AdayDurumu.Bozuk), "inceleme");
++            Bekle(Ayni(once, Anlik(d)), "açılış/inceleme asılları değiştirdi");
++
++            // Dışa aktarım: ham baytlar ve SHA-256 listesi; asıllar değişmez.
++            var zipBellek = new MemoryStream();
++            Bekle(KayitKurtarma.DisariAktar(d, zipBellek) == 2, "dışa aktarım sayısı");
++            zipBellek.Position = 0;
++            using (var z = new ZipArchive(zipBellek, ZipArchiveMode.Read))
++            {
++                foreach (var x in once)
++                {
++                    using var s = z.GetEntry(x.Key.Replace('\\', '/')).Open();
++                    var m = new MemoryStream(); s.CopyTo(m);
++                    Bekle(m.ToArray().SequenceEqual(x.Value), "zip içeriği " + x.Key);
++                }
++                using var r = new StreamReader(z.GetEntry("manifest.json").Open());
++                var man = r.ReadToEnd();
++                Bekle(once.All(x => man.Contains(Ozet(x.Value))), "manifest özetleri");
++            }
++            // İptal ve yer yokluğu: istisna, asıllar aynı.
++            var iptal = new CancellationTokenSource(); iptal.Cancel();
++            try { KayitKurtarma.DisariAktar(d, new MemoryStream(), iptal.Token); throw new Exception("UC-02 · iptal yok sayıldı"); }
++            catch (OperationCanceledException) { }
++            try { KayitKurtarma.DisariAktar(d, new KesilenAkis(64)); throw new Exception("UC-02 · yer yokluğu yok sayıldı"); }
++            catch (IOException) { }
++            Bekle(Ayni(once, Anlik(d)), "dışa aktarım hatası asılları değiştirdi");
++
++            // Onaysız yeni dünya yok; saklama engelliyse hiçbir şey silinmez.
++            try { KayitKurtarma.YeniDunya(d, false); throw new Exception("UC-02 · onaysız yeni dünya"); }
++            catch (InvalidOperationException) { }
++            File.WriteAllText(Path.Combine(d, "kurtarma"), "engel");
++            try { KayitKurtarma.YeniDunya(d, true); throw new Exception("UC-02 · saklanmadan yeni dünya"); }
++            catch (IOException) { }
++            File.Delete(Path.Combine(d, "kurtarma"));
++            Bekle(Ayni(once, Anlik(d)), "başarısız yeni dünya asılları değiştirdi");
++
++            // Onaylı yeni dünya: ham kopyalar doğrulanmış olarak durur; boş dünya açılır; iki açılışta aynı.
++            KayitKurtarma.YeniDunya(d, true);
++            var kopya = Directory.GetFiles(Path.Combine(d, "kurtarma")).Select(File.ReadAllBytes).ToList();
++            Bekle(once.Values.All(v => kopya.Any(k => k.SequenceEqual(v))) && !File.Exists(Yol(d, 0)) && !File.Exists(Yol(d, 1)), "yeni dünya öncesi saklama");
++            for (int tur = 0; tur < 2; tur++)
++            {
++                var w = await YerelDunya.Ac(d, mod);
++                long e = w.YeniEkran();
++                var liste = await w.Hesap(e, "char.list", "{}", An.Simdi, 1);
++                Bekle(liste.Tamam && !liste.SonucJson.Contains("Işıkhan"), "boş dünya");
++                if (tur == 0) Bekle((await w.Hesap(e, "char.create", JsonSerializer.Serialize(new { name = "Doruk", race = "sancak", cls = "priest" }), An.Simdi, 2)).Tamam, "yeni karakter");
++                else Bekle(liste.SonucJson.Contains("Doruk"), "yeniden açılışta yeni karakter");
++                await w.Kapat();
++            }
++            Bekle(Directory.GetFiles(Path.Combine(d, "kurtarma")).Length == kopya.Count, "kopyalar korunmalı");
++        }
++        finally { Directory.Delete(d, true); }
++    }
++
++    // Çökme: sağlam yazım dunya0.v51.tmp olarak kaldı, iki yuva bozuk. Doğrulanmış adaydan dönüş.
++    static async Task YarimYazimdanDonus(Dictionary<string, string> mod, bool takas)
++    {
++        string d = Yeni(mod, takas);
++        try
++        {
++            int yeni = Sira(File.ReadAllBytes(Yol(d, 0))) > Sira(File.ReadAllBytes(Yol(d, 1))) ? 0 : 1;
++            File.Copy(Yol(d, yeni), Yol(d, 1 - yeni) + ".tmp");
++            IkisiniBoz(d);
++            await AcilmazMi(d, mod);
++            var aday = KayitKurtarma.Incele(d).First();
++            Bekle(aday.Durum == AdayDurumu.Gecerli && aday.Ad.EndsWith(".tmp"), "aday");
++            var once = Anlik(d);
++            // Yazım engeli (ikinci geçici adın yerinde dizin): yuvalar ve aday değişmez.
++            string engel = Yol(d, 1) + ".kurtar";
++            Directory.CreateDirectory(engel);
++            try { KayitKurtarma.AdaydanDon(d, aday.Yol); throw new Exception("UC-02 · engelli dönüş başarı sayıldı"); }
++            catch (Exception x) when (x is IOException || x is UnauthorizedAccessException) { }
++            Directory.Delete(engel);
++            var sonra = Anlik(d);
++            Bekle(once.All(x => sonra.TryGetValue(x.Key, out var v) && v.SequenceEqual(x.Value)) && !Directory.GetFiles(d, "*.kurtar").Any(), "engelli dönüşte dosyalar değişti");
++            aday = KayitKurtarma.Incele(d).First(x => x.Durum == AdayDurumu.Gecerli);
++            KayitKurtarma.AdaydanDon(d, aday.Yol);
++            Bekle(!Directory.GetFiles(d, "*.tmp").Any(), "dönüş sonrası geçici");
++            var kurt = Directory.GetFiles(Path.Combine(d, "kurtarma")).Select(File.ReadAllBytes).ToList();
++            Bekle(kurt.Any(k => k.SequenceEqual(once["dunya0.v51"])) && kurt.Any(k => k.SequenceEqual(once["dunya1.v51"])), "bozuk yuvalar saklanmalı");
++            var w = await YerelDunya.Ac(d, mod);
++            long e = w.YeniEkran();
++            Bekle(!w.YedektenAcildi && (await w.Hesap(e, "char.list", "{}", An.Simdi, 1)).SonucJson.Contains("Elara"), "dönüş içeriği");
++            Bekle((await w.Gonder(e, 1, "{\"type\":\"mq.claim\",\"id\":\"m01\"}", An.Simdi + 1, 2)).Tamam, "ödül");
++            await w.Kapat();
++            for (int tur = 0; tur < 2; tur++)
++            {
++                w = await YerelDunya.Ac(d, mod);
++                e = w.YeniEkran();
++                var r = await w.Gonder(e, 1, "{\"type\":\"mq.claim\",\"id\":\"m01\"}", An.Simdi + 2, 3);
++                Bekle(!r.Tamam && r.Kod == "claimed", "tekrar açılışta ikinci ödül");
++                await w.Kapat();
++            }
++        }
++        finally { Directory.Delete(d, true); }
++    }
++
++    // Aynı sıra, farklı gövde: kullanıcı yuvalardan birini seçer; diğeri saklanır.
++    static async Task Catisma(Dictionary<string, string> mod, bool takas)
++    {
++        string d = Yeni(mod, takas);
++        try
++        {
++            int yeni = Sira(File.ReadAllBytes(Yol(d, 0))) > Sira(File.ReadAllBytes(Yol(d, 1))) ? 0 : 1;
++            long hedefSira = Sira(File.ReadAllBytes(Yol(d, yeni)));
++            var m = DunyaMotoru.Olustur(mod);
++            m.HesapIslemi("local", "char.create", JsonSerializer.Serialize(new { name = "Doruk", race = "sancak", cls = "priest" }), An);
++            string baska = Path.Combine(d, "..", Path.GetFileName(d) + "-b");
++            try
++            {
++                using (var depo = new YerelDepo(baska)) { depo.Oku(); for (long i = 0; i < hedefSira; i++) depo.Yaz(m.DepoJson()); }
++                var kaynak = Directory.GetFiles(baska, "*.v51").Select(File.ReadAllBytes).First(b => Sira(b) == hedefSira);
++                File.WriteAllBytes(Yol(d, 1 - yeni), kaynak);
++            }
++            finally { Directory.Delete(baska, true); }
++            var once = Anlik(d);
++            Bekle((await AcilmazMi(d, mod)).Neden == KurtarmaNedeni.Catisma, "çatışma nedeni");
++            var l = KayitKurtarma.Incele(d);
++            Bekle(l.Count == 2 && l.All(x => x.Durum == AdayDurumu.Gecerli && x.Sira == hedefSira), "çatışma adayları");
++            var secilen = l.Single(x => x.Ad == "dunya" + (1 - yeni) + ".v51");
++            KayitKurtarma.AdaydanDon(d, secilen.Yol);
++            var kurt = Directory.GetFiles(Path.Combine(d, "kurtarma")).Select(File.ReadAllBytes).ToList();
++            Bekle(kurt.Any(k => k.SequenceEqual(once["dunya" + yeni + ".v51"])), "seçilmeyen kopya saklanmalı");
++            var w = await YerelDunya.Ac(d, mod);
++            var liste = (await w.Hesap(w.YeniEkran(), "char.list", "{}", An.Simdi, 1)).SonucJson;
++            await w.Kapat();
++            Bekle(liste.Contains("Doruk") && !liste.Contains("Elara"), "seçilen kopya açılmalı");
++        }
++        finally { Directory.Delete(d, true); }
++    }
++
++    // Bilinmeyen ileri sürüm bozuk sayılmaz: açılış NotSupported, yeni dünya ve dönüş reddedilir, dosya aynen kalır.
++    static async Task IleriSurum(Dictionary<string, string> mod)
++    {
++        string d = Yeni(mod, false);
++        try
++        {
++            var b = File.ReadAllBytes(Yol(d, 1)); b[4] = 2; File.WriteAllBytes(Yol(d, 1), b);
++            var c = File.ReadAllBytes(Yol(d, 0)); c[30] ^= 1; File.WriteAllBytes(Yol(d, 0), c);
++            var once = Anlik(d);
++            try { await YerelDunya.Ac(d, mod); throw new Exception("UC-02 · ileri sürüm açıldı"); }
++            catch (NotSupportedException) { }
++            Bekle(KayitKurtarma.Incele(d).Any(x => x.Durum == AdayDurumu.IleriSurum), "ileri sürüm etiketi");
++            try { KayitKurtarma.YeniDunya(d, true); throw new Exception("UC-02 · ileri sürüm silindi"); }
++            catch (NotSupportedException) { }
++            Bekle(Ayni(once, Anlik(d)), "ileri sürüm dosyaları değişti");
++        }
++        finally { Directory.Delete(d, true); }
++    }
++}
+diff --git a/unity/tools/MotorTest/Program.cs b/unity/tools/MotorTest/Program.cs
+index 3d119c36..abb895be 100644
+--- a/unity/tools/MotorTest/Program.cs
++++ b/unity/tools/MotorTest/Program.cs
+@@ -42,6 +42,7 @@ static class Program
+         if(args.Length==0 || Array.IndexOf(args,"--koru")>=0 || Array.IndexOf(args,"--yerel")>=0)
+         {
+             KayitKoruTest.Sina(moduller).GetAwaiter().GetResult();
++            KurtarmaTest.Sina(moduller).GetAwaiter().GetResult();
+             if(Array.IndexOf(args,"--koru")>=0) return 0;
+         }
+         if(args.Length==0 || Array.IndexOf(args,"--iksir")>=0 || Array.IndexOf(args,"--yerel")>=0)
+diff --git a/unity/tools/MotorTest/YerelTest.cs b/unity/tools/MotorTest/YerelTest.cs
+index 9f33a991..d888b809 100644
+--- a/unity/tools/MotorTest/YerelTest.cs
++++ b/unity/tools/MotorTest/YerelTest.cs
+@@ -117,7 +117,7 @@ static class YerelTest
+             Dogru(File.ReadAllBytes(b)[4] == 2, "İleri sürüm korunmalı");
+             File.WriteAllText(b, "eksik");
+             File.WriteAllText(a, "eksik");
+-            await Red<InvalidDataException>(() => YerelDunya.Ac(dizin, mod));
++            await Red<KurtarmaGerekli>(() => YerelDunya.Ac(dizin, mod)); // UC-02: InvalidDataException → KurtarmaGerekli
+             File.Delete(a);
+             File.Delete(b);
+             Directory.CreateDirectory(a + ".tmp");
