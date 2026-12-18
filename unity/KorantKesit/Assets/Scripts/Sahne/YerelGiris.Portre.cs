@@ -74,6 +74,7 @@ namespace Korant.Sahne
 
         void PortreBosalt(bool tumu=false)
         {
+            KitapKapat();
             if(!portreAlani) return;
             portreAlani.SetActive(false);
             foreach(var resim in portreResim) if(resim) resim.texture=null;
@@ -152,7 +153,8 @@ namespace Korant.Sahne
                 rt.anchorMax=new Vector2(a.x+a.w,a.y+a.h);
                 var s=icerik.rows[sira];
                 var yazi=portreEtiket[i];
-                bool resimli=bolum switch {
+                bool kitap=Ansiklopedi.Kartlar(bolum);
+                bool resimli=kitap?(!string.IsNullOrEmpty(s.ikon) || !string.IsNullOrEmpty(s.yuz)):bolum switch {
                     "profil"=>s.hedef=="portre" || s.hedef=="cerceve",
                     "kariyer"=>false,
                     "ekipman"=>s.esyaId>0,
@@ -167,21 +169,25 @@ namespace Korant.Sahne
                 dugme.interactable=!string.IsNullOrEmpty(s.hedef)||!string.IsNullOrEmpty(s.komut);
                 yazi.color=dugme.interactable || s.etiket=="Seçili"?Altin:new Color(.79f,.77f,.72f);
                 if(!resimli) continue;
-                if(bolum=="ekipman")
+                if(bolum=="ekipman" || (kitap && !string.IsNullOrEmpty(s.ikon)))
                 {
                     var ikon=Resources.Load<Texture2D>("KorantEsya/"+s.ikon);
                     if(ikon) portreDokulari.Add(ikon);
                     resim.texture=ikon;
+                    resim.enabled=ikon!=null;
                     resim.uvRect=new Rect(0,0,1,1);
                     portreKenar[i].Goster(null);
                     continue;
                 }
-                var doku=bolum=="portre"?PortreYukle(s.yuz):kentYaratigi;
+                var doku=bolum=="portre" || kitap?PortreYukle(s.yuz):kentYaratigi;
+                resim.enabled=!kitap || doku!=null;
                 resim.texture=doku?doku:onizleme;
                 resim.uvRect=doku?new Rect(0,0,1,1):kahramanKesimi;
-                portreKenar[i].Goster(bolum=="cerceve"?s.kenar:etkin);
+                portreKenar[i].Goster(kitap?null:bolum=="cerceve"?s.kenar:etkin);
             }
             portreAlani.SetActive(true);
+            if(Ansiklopedi.Kartlar(bolum)) dip.text=bolum.StartsWith("kitapIz:")?
+                "Önizleme · İz harcanmaz.":"Ayrıntılar için karta dokun.";
             if(bolum=="profil") ProfilNotu(etkin);
             if(bolum=="ekipman") dip.text="Ayrıntılar için kuşandığın eşyaya dokun.";
             if(bolum=="kariyer") dip.text="Rütben, bugüne kadar kazandığın Şan ile belirlenir.";

@@ -26,7 +26,7 @@ namespace Korant.Sahne
             public ParcalaTeklifi parcalaBedeli;
             public bool takili,kusan;
             public long son;
-            public string ad,etiket,komut,hedef,uyari;
+            public string ad,etiket,komut,hedef,uyari,metin;
             [NonSerialized] public Kaldirma kaldirma;
         }
         [Serializable] class Sayfa { public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
@@ -129,6 +129,7 @@ namespace Korant.Sahne
             KabukKur(p);
             SehirMenusuKur(p);
             PortreKur(p);
+            KitapKur(p);
             CantaKur(p);
             AyrintiKur(p);
             DonanimKur(p);
@@ -206,7 +207,7 @@ namespace Korant.Sahne
         async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false)
         {
             long sorguAni=kaynakAni>0?kaynakAni:Simdi;
-            if(!tazele)
+            if(!tazele && !Ansiklopedi.Kartlar(k))
             {
                 bool say=k=="sandik" && !oyunSuresi.Durdu;
                 if(say) oyunSuresi.Bildirildi(oyuncu,sorguAni);
@@ -221,7 +222,7 @@ namespace Korant.Sahne
                 if(yol!=k) { k=yol; no=0; }
             }
             string komut;
-            try { komut=Sefer.Sorgu(k)??ToplulukSorgusu.Oku(k); }
+            try { komut=Ansiklopedi.Sorgu(k)??Sefer.Sorgu(k)??ToplulukSorgusu.Oku(k); }
             catch(ArgumentException hata) { bildirim.text=hata.Message; return false; }
             // Yenileme ve rövanş seçimi güncel rakipleri zaten döndürür.
             if(komut!=null && !(k=="arena" && rakiplerHazir))
@@ -252,6 +253,8 @@ namespace Korant.Sahne
                 await PayeOku();
                 if(kapandi || !dunya.Guncel(once)) return false;
             }
+            if(k=="ansiklopedi") kitapAra.ara="";
+            if(k.StartsWith("yaratiklar:",StringComparison.Ordinal)) ek=JsonUtility.ToJson(kitapAra);
             if(k=="canta") ek=cantaSirasi.Sorgu(bolum=="anvil"?seciliEsya:0);
             if(k=="cihazBildirim") ek=CihazBilgisi();
             if(k=="canli")
@@ -416,7 +419,7 @@ namespace Korant.Sahne
             }
             dip.text=icerik.ozet;
             bildirim.text=icerik.rows.Length==0?"Gösterilecek kayıt yok.":"";
-            if(DestanGoster()) return;
+            if(KitapGoster() || DestanGoster()) return;
             if(DiyarHaritasiGoster()) { zemin.gameObject.SetActive(false); return; }
             if(bolum=="k_arma" && icerik.arma!=null) { ArmaGoster(); return; }
             if(icerik.avci?.izler?.Length==6) { AvciGoster(icerik.avci); return; }
@@ -510,6 +513,12 @@ namespace Korant.Sahne
             {
                 if(s.son>0 && Simdi>=s.son) { await DonemYenile(); return; }
                 await PazarSuz(s.hedef);
+                return;
+            }
+            if(s.hedef=="kitapTemizle")
+            {
+                kitapAra.ara="";
+                await Getir(bolum,true);
                 return;
             }
             if(s.hedef=="klanTemizle" || s.hedef=="klanGorunum")

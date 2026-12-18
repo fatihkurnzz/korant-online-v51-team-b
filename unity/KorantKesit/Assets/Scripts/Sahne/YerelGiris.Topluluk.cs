@@ -58,26 +58,25 @@ namespace Korant.Sahne
         RectTransform alanYesil, imlec;
         OltaZamani atis;
 
-        void Ekler(Transform p)
+        ScrollRect KaydirilanMetin(Transform p,float alt,float boy,out Text yazi)
         {
-            okuma=Alan(p,"Mesaj",.055f,.18f,.89f,.63f).gameObject;
-            var gorunum=Alan(okuma.transform,"Okuma alanı",0,.27f,1,.73f);
+            var gorunum=Alan(p,"Okuma alanı",0,alt,1,boy);
             gorunum.gameObject.AddComponent<Image>().color=new Color(.06f,.04f,.025f,.45f);
             gorunum.gameObject.AddComponent<RectMask2D>();
-            mesajKaydir=gorunum.gameObject.AddComponent<ScrollRect>();
-            mesajKaydir.viewport=gorunum;
-            mesajKaydir.horizontal=false;
-            mesajKaydir.movementType=ScrollRect.MovementType.Clamped;
-            mesajKaydir.scrollSensitivity=32;
-            mesajMetni=Yazi(gorunum,"",.025f,1,.95f,0,25);
-            mesajMetni.alignment=TextAnchor.UpperLeft;
-            mesajMetni.resizeTextForBestFit=false;
-            mesajMetni.verticalOverflow=VerticalWrapMode.Overflow;
-            mesajMetni.rectTransform.pivot=new Vector2(.5f,1);
-            mesajMetni.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
-            mesajKaydir.content=mesajMetni.rectTransform;
+            var kaydir=gorunum.gameObject.AddComponent<ScrollRect>();
+            kaydir.viewport=gorunum;
+            kaydir.horizontal=false;
+            kaydir.movementType=ScrollRect.MovementType.Clamped;
+            kaydir.scrollSensitivity=32;
+            yazi=Yazi(gorunum,"",.025f,1,.95f,0,25);
+            yazi.alignment=TextAnchor.UpperLeft;
+            yazi.resizeTextForBestFit=false;
+            yazi.verticalOverflow=VerticalWrapMode.Overflow;
+            yazi.rectTransform.pivot=new Vector2(.5f,1);
+            yazi.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
+            kaydir.content=yazi.rectTransform;
             // Kenar çizgisi yalnız taşan metinde görünür. Sürüklemeyi bütün okuma alanı alır.
-            var yol=Alan(okuma.transform,"Okuma konumu",.986f,.275f,.008f,.72f);
+            var yol=Alan(p,"Okuma konumu",.986f,alt+.005f,.008f,boy-.01f);
             var cizgi=Alan(yol,"Konum",0,0,1,1).gameObject.AddComponent<Image>();
             cizgi.color=Altin;
             cizgi.raycastTarget=false;
@@ -85,8 +84,15 @@ namespace Korant.Sahne
             konum.handleRect=cizgi.rectTransform;
             konum.direction=Scrollbar.Direction.BottomToTop;
             konum.navigation=new Navigation{mode=Navigation.Mode.None};
-            mesajKaydir.verticalScrollbar=konum;
-            mesajKaydir.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
+            kaydir.verticalScrollbar=konum;
+            kaydir.verticalScrollbarVisibility=ScrollRect.ScrollbarVisibility.AutoHide;
+            return kaydir;
+        }
+
+        void Ekler(Transform p)
+        {
+            okuma=Alan(p,"Mesaj",.055f,.18f,.89f,.63f).gameObject;
+            mesajKaydir=KaydirilanMetin(okuma.transform,.27f,.73f,out mesajMetni);
             Tus(okuma.transform,"Geri",0,0,.34f,.24f,Doldur);
             kartAc=Tus(okuma.transform,"Oyuncu kartı",.58f,0,.42f,.24f,()=>Calistir(()=>HedefAc(kartHedefi)));
             okuma.SetActive(false);
@@ -140,7 +146,9 @@ namespace Korant.Sahne
             GizleSatir();
             alanTuru=s;
             yaz.SetActive(true);
-            bool arama=s=="yaz:klanAra" || s=="yaz:pazarAra";
+            bool kitap=s=="yaz:kitapAra";
+            if(kitap) { portreAlani.SetActive(false); dip.text="Boş arama bütün bölgeyi listeler."; }
+            bool arama=kitap || s=="yaz:klanAra" || s=="yaz:pazarAra";
             yaziIslemi.text=arama?"Ara":"Devam";
             girdi.text="";
             bool fiyat=s.StartsWith("fiyat:"),ulufe=s.StartsWith("yaz:ulufe:",StringComparison.Ordinal);
@@ -151,14 +159,21 @@ namespace Korant.Sahne
             girdi.lineType=cokSatir?InputField.LineType.MultiLineNewline:InputField.LineType.SingleLine;
             girdi.characterLimit=cokSatir?400:guc?8:s=="yaz:aday"?60:s=="yaz:ferman"?120:ulufe?13:fiyat?10:s=="yaz:klan"?16:140;
             if(arama) girdi.characterLimit=32;
-            if(cokSatir || guc || arama) girdi.text=secim.uyari??"";
-            konu.text=s=="yaz:aday"?"Adaylık sözü · İsteğe bağlı":s=="yaz:ferman"?"Halkına ferman yaz":ulufe?"Ulufe tutarı · Akçe":s=="yaz:pazarAra"?"Eşya adı ara":s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
+            if(kitap) girdi.text=kitapAra.ara;
+            else if(cokSatir || guc || arama) girdi.text=secim.uyari??"";
+            konu.text=kitap?"Bölgede yaratık ara":s=="yaz:aday"?"Adaylık sözü · İsteğe bağlı":s=="yaz:ferman"?"Halkına ferman yaz":ulufe?"Ulufe tutarı · Akçe":s=="yaz:pazarAra"?"Eşya adı ara":s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
             // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
             odakBekliyor=true;
         }
         async Task YaziyiIsle()
         {
             string s=girdi.text.Trim();
+            if(alanTuru=="yaz:kitapAra" && bolum.StartsWith("yaratiklar:",StringComparison.Ordinal))
+            {
+                kitapAra.ara=s;
+                await Getir(bolum,true);
+                return;
+            }
             if(alanTuru=="yaz:pazarAra") { await PazarSuz(alanTuru,s); return; }
             if(alanTuru=="yaz:klanAra") { await KlanSuz(s); return; }
             if(s.Length==0 && alanTuru!="yaz:aday" && !ToplulukSorgusu.KlanMetni(alanTuru)) return;

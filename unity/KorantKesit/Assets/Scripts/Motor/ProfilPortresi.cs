@@ -6,7 +6,7 @@ namespace Korant.Motor
     {
         public const int EnCok=8;
         public static int Adet(string sayfa)=>sayfa=="portre" || sayfa=="cerceve"?6:EnCok;
-        public static bool Kartlar(string sayfa)=>sayfa=="profil" || sayfa=="portre" || sayfa=="cerceve" || sayfa=="kariyer" || sayfa=="ekipman";
+        public static bool Kartlar(string sayfa)=>Ansiklopedi.Kartlar(sayfa) || sayfa=="profil" || sayfa=="portre" || sayfa=="cerceve" || sayfa=="kariyer" || sayfa=="ekipman";
         public static (float x,float y,float w,float h) Kutu(int i,int adet)=>
             adet==EnCok?(.045f+(i%2)*.462f,.68f-(i/2)*.152f,.448f,.148f):
             (.045f+(i%2)*.462f,.62f-(i/2)*.195f,.448f,.18f);

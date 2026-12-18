@@ -313,7 +313,8 @@ function panel(p,key,now,data) {
       break;
     }
     case 'ansiklopedi':
-      baslik='Ansiklopedi · Yaratıklar';
+      baslik='Ansiklopedi · '+KITAP.codexMobs().length+' yaratık';
+      link('Eşya kataloğu · '+kitapKatalog().adet+' kayıt','kitapTur');
       for(const z of ZONES) link(z.name,'yaratiklar:'+z.id);
       break;
     case 'kervan':
@@ -518,12 +519,8 @@ function panel(p,key,now,data) {
         if(d) seferDalgalari(d).forEach((ad,i)=>row((i+1)+'. dalga · '+ad));
       } else if(key==='seriSonuc:5'||key==='seriSonuc:10') {
         baslik=seriRaporu(p,data,Number(key.split(':')[1]),row);
-      } else if(key.startsWith('yaratiklar:')) {
-        const z=ZONES.find(zone=>zone.id===Number(key.split(':')[1]));
-        if(!z) break;
-        baslik=z.name+' · Yaratıklar';
-        const event=Object.keys(MOBS).filter(id=>MOBS[id].event&&!MOBS[id].tut&&MOBS[id].zone===z.id);
-        for(const id of [...zoneMobs(z.id),...event]) row(MOBS[id].name+' · '+(p.codex?.[id]?.k||0)+' kesim');
+      } else if(key.startsWith('yaratiklar:') || key.startsWith('kitap')) {
+        baslik=kitapSayfasi(p,key,data,rows,row);
       } else baslik=diyar(p,key,now,row,link,data);
   }
   const hud={...portreBilgisi(p,now),ad:p.name,seviye:p.lvl,guc:partyPower(p),xp:p.xp,hedef:xpNeed(p.lvl),akce:p.akce,

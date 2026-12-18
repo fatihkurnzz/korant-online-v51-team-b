@@ -296,10 +296,14 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 
 ### I27 · Komut kapsamı
 
+`dotnet run --project unity/tools/MotorTest -c Release -- --ansiklopedi` iki halkta bütün yaratık ve eşya ayrıntılarını okur. Arama, yanlış kayda ait yanıt, sınıf ayrımı, iz önizlemesi, kişisel sayaçlar ve on kaynak türü sınanır. Okuma sonunda yerel depo bayt düzeyinde aynı kalmalıdır. Ansiklopedi açılırken şehirdeki olağan eşitleme bu ölçümün dışındadır.
+
 `node unity/tools/act_listesi.mjs --denetle` sabit web kaynağındaki doğrudan `ACT.ad` atamalarını ve tanım yerlerini kontrol eder. Bir komut birden fazla ekran yoluna gidebilir. Bir atamanın varlığı, özelliğin açık olduğunu veya cihazda denendiğini göstermez. Kural tabanı değiştiğinde komut ve tanım yeri farklarını incele, ardından listeyi yeniden üret.
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `codex`, `cxZone`, `cxRead`, `mob`, `goStage`, `exchange` (önizleme) | Ansiklopedi → bölge, Türkçe ad araması, özellikler, kişisel ganimet, iz harcamadan inceleme ve aşamalara geçiş | Cihazda klavye, kaydırma ve geri dönüş |
+| `cxType`, `cxSlide`, `cxCls`, `cxItem` | Eşya kataloğunda tür sayfaları, sınıf süzgeci, başlangıç ve en yüksek nitelikler, ayrı kaynak sekmesi | Cihazda yazı büyütme ve bellek |
 | `bag`, `bagF`, `bagSrt`, `bagPick`, `bagOne` | Çanta başlığında altı tür ve üç sıralama, aynı örneği izleme, tek eşya satma ve parçalama | Dokunma ve boş filtre |
 | `breakWin`, `pick`, `pickGrade`, `sell`, `dismantle` | Çanta → Toplu, tüm sayfalarda seçme, tutar ve tek onay | Cihazda sayfa, vazgeçme ve açılış |
 | `bagGo`, `marketPick` | Çanta → Pazar, seçili örneğin fiyat aralığı ve onaylı ilan. Örs ve kuşanma çantada | Cihazda klavye ve geri dönüş |
