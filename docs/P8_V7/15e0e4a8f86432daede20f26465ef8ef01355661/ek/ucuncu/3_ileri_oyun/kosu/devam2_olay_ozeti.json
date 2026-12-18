@@ -1,0 +1,71 @@
+{
+ "sefer": 63,
+ "zafer": 61,
+ "kayip": [
+  {
+   "id": "Yaman 3-8",
+   "gun": 65
+  },
+  {
+   "id": "Yaman 3-12",
+   "gun": 66
+  }
+ ],
+ "gun_sonu": [
+  {
+   "gun": 65,
+   "yaman": 57,
+   "cetin": 100,
+   "akce": 3929633,
+   "yakut": 3631,
+   "savas": 73,
+   "zafer": 71
+  },
+  {
+   "gun": 66,
+   "yaman": 61,
+   "cetin": 100,
+   "akce": 4036615,
+   "yakut": 3707,
+   "savas": 141,
+   "zafer": 137
+  }
+ ],
+ "ek3": [
+  {
+   "gun": 65,
+   "tur": "EK3_AHIR_AC",
+   "id": "kragmir_ejder",
+   "ok": true,
+   "kod": null
+  },
+  {
+   "gun": 65,
+   "tur": "EK3_AHIR_KUSAN",
+   "id": "kragmir_ejder",
+   "ok": true,
+   "kod": null
+  },
+  {
+   "gun": 65,
+   "tur": "EK3_HAFTALIK",
+   "id": "win"
+  },
+  {
+   "gun": 65,
+   "tur": "EK3_HAFTALIK",
+   "id": "break"
+  },
+  {
+   "gun": 65,
+   "tur": "EK3_HAFTALIK",
+   "id": "boss"
+  },
+  {
+   "gun": 67,
+   "tur": "EK3_HAFTALIK",
+   "id": "arena"
+  }
+ ],
+ "kusur_adayi": []
+}

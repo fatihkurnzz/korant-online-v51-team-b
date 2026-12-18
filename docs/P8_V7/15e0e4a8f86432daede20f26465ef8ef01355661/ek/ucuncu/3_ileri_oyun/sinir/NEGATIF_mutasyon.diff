@@ -1,0 +1,60 @@
+diff -ru a/oyun-son/shared/anagorev.js shared/anagorev.js
+--- a/oyun-son/shared/anagorev.js	2026-12-18 12:11:56.967845361 +0000
++++ b/oyun-son/shared/anagorev.js	2026-12-18 22:32:23.046749784 +0000
+@@ -158,7 +158,7 @@
+   async 'mq.claim'(ctx, p, { id }) {
+     const n = (typeof id === 'string' && Object.hasOwn(MQ_BY, id)) ? MQ_BY[id] : fail('bad-quest', 'Böyle bir görev yok.');
+     const st = mqState(p, n);
+-    if (st === 'done') fail('claimed', 'Bu ödül alındı.');
++
+     if (st === 'locked') fail('locked', 'Önce önceki görevleri bitir.');
+     if (st !== 'ready') fail('not-done', 'Görev henüz tamamlanmadı.');
+     if (!p.mq) p.mq = { done: {} };
+diff -ru a/oyun-son/shared/content.js shared/content.js
+--- a/oyun-son/shared/content.js	2026-12-18 12:11:33.164498536 +0000
++++ b/oyun-son/shared/content.js	2026-12-18 22:32:23.041797999 +0000
+@@ -126,7 +126,7 @@
+ export const XP_CURVE_ID = 'p35-r23'; // kayıttaki eğri etiketi (state.js göçü)
+ export const xpNeed = lvl => XP_CURVE_R23[lvl] ?? legacyXpNeed(lvl);
+ export const xpScale = lvl => xpNeed(lvl) / legacyXpNeed(lvl);
+-export const ENERGY = { max: 120, regenMs: 205714, levelUpBonus: 120, dailyBattleCap: 100 };
++export const ENERGY = { max: 120, regenMs: 205714, levelUpBonus: 120, dailyBattleCap: 101 };
+ export const BAG_LIMIT = 120;
+ export const RESET_COST = lvl => 200 * lvl; // nitelik ya da yetenek sıfırlama (akçe)
+ 
+diff -ru a/oyun-son/shared/destan.js shared/destan.js
+--- a/oyun-son/shared/destan.js	2026-12-04 23:55:35.088048613 +0000
++++ b/oyun-son/shared/destan.js	2026-12-18 22:32:23.048532327 +0000
+@@ -112,7 +112,7 @@
+ }
+ export function finishChapter(p, C, out) {
+   const d = destanOf(p);
+-  if (d.done[C.id]) return false;
++
+   d.done[C.id] = 1;
+   const got = grantAll(p, C.reward);
+   if (out) { out.loot = [...(out.loot || []), ...got]; out.destan = C.id; }
+diff -ru a/oyun-son/shared/metaops.js shared/metaops.js
+--- a/oyun-son/shared/metaops.js	2026-12-18 12:11:33.169941197 +0000
++++ b/oyun-son/shared/metaops.js	2026-12-18 22:32:29.826473288 +0000
+@@ -68,7 +68,7 @@
+   // ---- Haftalık görevler: günlüklerle aynı kural (tamamlanınca al, bir kez), hafta pazartesi 00:00'da yenilenir ----
+   'weekly.claim'(p, { id }) {
+     const q = WEEKLY.find(x => x.id === id) || fail('bad-quest'), W = weekState(p);
+-    if (W.done[q.id]) fail('claimed', 'Bu ödül alındı.');
++    // NEG
+     if (weeklyProgress(p, q) < q.need) fail('not-done', 'Görev henüz tamamlanmadı.');
+     W.done[q.id] = true;
+     fullWeekly(p);
+diff -ru a/oyun-son/shared/modes.js shared/modes.js
+--- a/oyun-son/shared/modes.js	2026-12-18 12:11:33.172289969 +0000
++++ b/oyun-son/shared/modes.js	2026-12-18 22:32:23.050338308 +0000
+@@ -349,7 +349,7 @@
+       const C = DESTAN_BY[+b.ref], out = base(sum, { chapter: C.id });
+       // P35 R15: replay is free story playback, not a repeatable reward source.
+       // No grants or progress counters for replays or failed attempts.
+-      out.first = !chapterDone(p, C.id);
++      out.first = true;
+       if (!out.win) return out;
+       out.stars = sum.deaths ? 2 : 3;
+       if (!out.first) return out;

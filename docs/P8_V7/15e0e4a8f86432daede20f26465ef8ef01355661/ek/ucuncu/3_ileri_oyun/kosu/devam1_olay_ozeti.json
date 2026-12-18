@@ -1,0 +1,192 @@
+{
+ "sefer": 39,
+ "zafer": 25,
+ "kayip": [
+  {
+   "id": "Yaman 2-5",
+   "gun": 51
+  },
+  {
+   "id": "Yaman 2-5",
+   "gun": 52
+  },
+  {
+   "id": "Yaman 2-8",
+   "gun": 53
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 54
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 55
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 56
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 57
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 58
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 59
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 60
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 61
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 62
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 63
+  },
+  {
+   "id": "Yaman 2-15",
+   "gun": 64
+  }
+ ],
+ "gun_sonu": [
+  {
+   "gun": 51,
+   "yaman": 29,
+   "cetin": 100,
+   "akce": 3137530,
+   "yakut": 3032,
+   "savas": 60,
+   "zafer": 58
+  },
+  {
+   "gun": 52,
+   "yaman": 29,
+   "cetin": 100,
+   "akce": 3165977,
+   "yakut": 3043,
+   "savas": 129,
+   "zafer": 124
+  },
+  {
+   "gun": 53,
+   "yaman": 32,
+   "cetin": 100,
+   "akce": 3218868,
+   "yakut": 3074,
+   "savas": 196,
+   "zafer": 189
+  },
+  {
+   "gun": 54,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3307892,
+   "yakut": 3115,
+   "savas": 262,
+   "zafer": 253
+  },
+  {
+   "gun": 55,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3338402,
+   "yakut": 3141,
+   "savas": 333,
+   "zafer": 322
+  },
+  {
+   "gun": 56,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3368640,
+   "yakut": 3162,
+   "savas": 404,
+   "zafer": 390
+  },
+  {
+   "gun": 57,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3396176,
+   "yakut": 3188,
+   "savas": 475,
+   "zafer": 459
+  },
+  {
+   "gun": 58,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3420695,
+   "yakut": 3214,
+   "savas": 546,
+   "zafer": 528
+  },
+  {
+   "gun": 59,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3425679,
+   "yakut": 3240,
+   "savas": 617,
+   "zafer": 597
+  },
+  {
+   "gun": 60,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3449027,
+   "yakut": 3266,
+   "savas": 688,
+   "zafer": 667
+  },
+  {
+   "gun": 61,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3492989,
+   "yakut": 3292,
+   "savas": 759,
+   "zafer": 737
+  },
+  {
+   "gun": 62,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3541905,
+   "yakut": 3318,
+   "savas": 830,
+   "zafer": 806
+  },
+  {
+   "gun": 63,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3592250,
+   "yakut": 3344,
+   "savas": 901,
+   "zafer": 875
+  },
+  {
+   "gun": 64,
+   "yaman": 39,
+   "cetin": 100,
+   "akce": 3640501,
+   "yakut": 3370,
+   "savas": 972,
+   "zafer": 944
+  }
+ ],
+ "ek3": [],
+ "kusur_adayi": []
+}

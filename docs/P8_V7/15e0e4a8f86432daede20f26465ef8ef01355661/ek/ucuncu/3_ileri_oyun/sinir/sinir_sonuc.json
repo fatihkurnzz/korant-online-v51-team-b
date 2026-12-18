@@ -1,0 +1,660 @@
+{
+ "kok": {
+  "oyun_son": ".",
+  "agu": {
+   "dosya": "kayit_018_once_destan_V.json",
+   "sha": "746ecb890acb746931595d50082fd3b809e01e83c262f14d40c33f6631536762"
+  },
+  "s12": {
+   "dosya": "kayit_045_son.json",
+   "sha": "ab5086e7a20f4f62b640b296b1c64ddc7a97618d8892e97ce45fe0735226c222"
+  }
+ },
+ "denemeler": [
+  {
+   "ad": "gunluk_ortak_99_100_101",
+   "adimlar": [
+    {
+     "ne": "başlangıç farmRuns",
+     "gercek": 99,
+     "beklenen": 99,
+     "ok": true
+    },
+    {
+     "ne": "seri savaş aşaması",
+     "deger": "3-9"
+    },
+    {
+     "ne": "100. giriş seri savaşla: ok/koşu/sınır",
+     "gercek": [
+      true,
+      1,
+      true
+     ],
+     "beklenen": [
+      true,
+      1,
+      true
+     ],
+     "ok": true
+    },
+    {
+     "ne": "farmRuns 100",
+     "gercek": 100,
+     "beklenen": 100,
+     "ok": true
+    },
+    {
+     "ne": "101. aşama reddi",
+     "gercek": [
+      false,
+      "farm-daily-cap"
+     ],
+     "beklenen": [
+      false,
+      "farm-daily-cap"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "101. Yeraltı Ocağı reddi",
+     "gercek": [
+      false,
+      "farm-daily-cap"
+     ],
+     "beklenen": [
+      false,
+      "farm-daily-cap"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "101. seri savaş reddi",
+     "gercek": [
+      false,
+      "farm-daily-cap"
+     ],
+     "beklenen": [
+      false,
+      "farm-daily-cap"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "ret sayacı değiştirmez",
+     "gercek": 100,
+     "beklenen": 100,
+     "ok": true
+    },
+    {
+     "ne": "23:59:59 TSİ hâlâ ret",
+     "gercek": [
+      false,
+      "farm-daily-cap",
+      "2026-12-02T20:59:59.000Z"
+     ],
+     "beklenen": [
+      false,
+      "farm-daily-cap",
+      "2026-12-02T20:59:59.000Z"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "00:00:00 TSİ yeni gün açılır",
+     "gercek": [
+      true,
+      "2026-12-02T21:00:00.000Z"
+     ],
+     "beklenen": [
+      true,
+      "2026-12-02T21:00:00.000Z"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "yeni gün farmRuns",
+     "gercek": [
+      20790,
+      1
+     ],
+     "beklenen": [
+      20790,
+      1
+     ],
+     "ok": true
+    }
+   ],
+   "gecti": true
+  },
+  {
+   "ad": "haftalik_odul_tek_odeme",
+   "adimlar": [
+    {
+     "ne": "hazır haftalık görevler",
+     "deger": [
+      "win",
+      "break"
+     ]
+    },
+    {
+     "ne": "hafta",
+     "deger": 2977
+    },
+    {
+     "ne": "win ilk alım ok, ikinci 'claimed'",
+     "gercek": [
+      true,
+      false,
+      "claimed"
+     ],
+     "beklenen": [
+      true,
+      false,
+      "claimed"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "win ikinci alım cüzdanı değiştirmez",
+     "gercek": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 64,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "beklenen": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 64,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "ok": true
+    },
+    {
+     "ne": "win ödeme farkı",
+     "deger": {
+      "energy": [
+       3,
+       64
+      ]
+     }
+    },
+    {
+     "ne": "break ilk alım ok, ikinci 'claimed'",
+     "gercek": [
+      true,
+      false,
+      "claimed"
+     ],
+     "beklenen": [
+      true,
+      false,
+      "claimed"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "break ikinci alım cüzdanı değiştirmez",
+     "gercek": {
+      "akce": 2951047,
+      "yakut": 2926,
+      "energy": 64,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "beklenen": {
+      "akce": 2951047,
+      "yakut": 2926,
+      "energy": 64,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "ok": true
+    },
+    {
+     "ne": "break ödeme farkı",
+     "deger": {
+      "akce": [
+       2948547,
+       2951047
+      ]
+     }
+    },
+    {
+     "ne": "haftalık bonus hazır değil",
+     "deger": "not-done"
+    },
+    {
+     "ne": "pazar 23:59:59 TSİ hâlâ claimed",
+     "gercek": [
+      "claimed",
+      "2027-01-24T20:59:59.000Z"
+     ],
+     "beklenen": [
+      "claimed",
+      "2027-01-24T20:59:59.000Z"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "pazartesi 00:00 TSİ: done sıfır, ilerleme sıfır",
+     "gercek": [
+      false,
+      0
+     ],
+     "beklenen": [
+      false,
+      0
+     ],
+     "ok": true
+    },
+    {
+     "ne": "yeni haftada eski ödül yeniden alınamaz (not-done)",
+     "gercek": [
+      false,
+      "not-done"
+     ],
+     "beklenen": [
+      false,
+      "not-done"
+     ],
+     "ok": true
+    }
+   ],
+   "gecti": true
+  },
+  {
+   "ad": "m56_tek_odeme_ve_m57_64",
+   "adimlar": [
+    {
+     "ne": "m56 yapılmış",
+     "gercek": "done",
+     "beklenen": "done",
+     "ok": true
+    },
+    {
+     "ne": "m56 yeniden alma reddi",
+     "gercek": [
+      false,
+      "claimed"
+     ],
+     "beklenen": [
+      false,
+      "claimed"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m56 reddi cüzdanı değiştirmez",
+     "gercek": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 3,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "beklenen": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 3,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "ok": true
+    },
+    {
+     "ne": "m57–64 durum tablosu",
+     "deger": [
+      {
+       "id": "m57",
+       "ad": "Külden Doğan",
+       "durum": "done",
+       "ilerleme": null,
+       "gerek": 65
+      },
+      {
+       "id": "m58",
+       "ad": "Mühür Efendisi",
+       "durum": "open",
+       "ilerleme": null,
+       "gerek": 10
+      },
+      {
+       "id": "m59",
+       "ad": "Bilge Gezgin",
+       "durum": "done",
+       "ilerleme": null,
+       "gerek": 25
+      },
+      {
+       "id": "m60",
+       "ad": "Diyar Fatihi",
+       "durum": "done",
+       "ilerleme": null,
+       "gerek": 150
+      },
+      {
+       "id": "m61",
+       "ad": "Beş Yüz Kesen",
+       "durum": "done",
+       "ilerleme": null,
+       "gerek": 500
+      },
+      {
+       "id": "m62",
+       "ad": "Hazine Bekçisi",
+       "durum": "open",
+       "ilerleme": null,
+       "gerek": 5
+      },
+      {
+       "id": "m63",
+       "ad": "Derin Yürüyen",
+       "durum": "open",
+       "ilerleme": null,
+       "gerek": 50
+      },
+      {
+       "id": "m64",
+       "ad": "Taşa Kazınan Ad",
+       "durum": "open",
+       "ilerleme": null,
+       "gerek": 10
+      }
+     ]
+    },
+    {
+     "ne": "m57–64 hiçbiri kilitli değil (m56 sonrası açık)",
+     "gercek": [],
+     "beklenen": [],
+     "ok": true
+    },
+    {
+     "ne": "m58 tamamlanmadan alınamaz",
+     "gercek": [
+      false,
+      "not-done"
+     ],
+     "beklenen": [
+      false,
+      "not-done"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m62 tamamlanmadan alınamaz",
+     "gercek": [
+      false,
+      "not-done"
+     ],
+     "beklenen": [
+      false,
+      "not-done"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m63 tamamlanmadan alınamaz",
+     "gercek": [
+      false,
+      "not-done"
+     ],
+     "beklenen": [
+      false,
+      "not-done"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m64 tamamlanmadan alınamaz",
+     "gercek": [
+      false,
+      "not-done"
+     ],
+     "beklenen": [
+      false,
+      "not-done"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m57 yeniden alınamaz",
+     "gercek": [
+      false,
+      "claimed"
+     ],
+     "beklenen": [
+      false,
+      "claimed"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m59 yeniden alınamaz",
+     "gercek": [
+      false,
+      "claimed"
+     ],
+     "beklenen": [
+      false,
+      "claimed"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m60 yeniden alınamaz",
+     "gercek": [
+      false,
+      "claimed"
+     ],
+     "beklenen": [
+      false,
+      "claimed"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "m61 yeniden alınamaz",
+     "gercek": [
+      false,
+      "claimed"
+     ],
+     "beklenen": [
+      false,
+      "claimed"
+     ],
+     "ok": true
+    },
+    {
+     "ne": "reddedilen alımlar cüzdanı değiştirmez",
+     "gercek": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 3,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "beklenen": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 3,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "ok": true
+    },
+    {
+     "ne": "4-25 Adsız yeniden giriş (Olağan)",
+     "deger": {
+      "ok": true,
+      "kod": null,
+      "baslik": "Sisli Çukur 25 · Adsız, Tarikat Lideri"
+     }
+    }
+   ],
+   "gecti": true
+  },
+  {
+   "ad": "destan_viii_yeniden_giris",
+   "adimlar": [
+    {
+     "ne": "VIII bitmiş ve açık",
+     "gercek": [
+      true,
+      true
+     ],
+     "beklenen": [
+      true,
+      true
+     ],
+     "ok": true
+    },
+    {
+     "ne": "VIII ilk bitiriş ödülü (tanım)",
+     "deger": [
+      {
+       "t": "akce",
+       "n": 40000
+      },
+      {
+       "t": "yakut",
+       "n": 100
+      }
+     ]
+    },
+    {
+     "ne": "sonsöz satır sayısı (TR, iki halk)",
+     "deger": [
+      2,
+      2
+     ]
+    },
+    {
+     "ne": "yeniden giriş başlar",
+     "gercek": true,
+     "beklenen": true,
+     "ok": true
+    },
+    {
+     "ne": "yeniden oynanış sonucu",
+     "deger": {
+      "win": true,
+      "first": false,
+      "loot": [],
+      "akce": 0,
+      "xp": 0,
+      "hata": null
+     }
+    },
+    {
+     "ne": "first=false",
+     "gercek": false,
+     "beklenen": false,
+     "ok": true
+    },
+    {
+     "ne": "akçe/yakut ilk bitiriş ödülü kadar artmaz",
+     "gercek": [
+      false,
+      false
+     ],
+     "beklenen": [
+      false,
+      false
+     ],
+     "ok": true
+    },
+    {
+     "ne": "yeniden oynanış hiçbir kaynak vermez (P35 R15)",
+     "gercek": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 4,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "beklenen": {
+      "akce": 2948547,
+      "yakut": 2926,
+      "energy": 4,
+      "san": 4280,
+      "stones": [
+       861,
+       2,
+       9
+      ],
+      "charms": 0,
+      "items": 13
+     },
+     "ok": true
+    },
+    {
+     "ne": "done hâlâ 1",
+     "gercek": 1,
+     "beklenen": 1,
+     "ok": true
+    }
+   ],
+   "gecti": true
+  }
+ ],
+ "gecen": 4,
+ "toplam": 4
+}
