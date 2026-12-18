@@ -159,6 +159,27 @@ static class EsyaAyrintiTest
         var esik=Detay(52);
         Kontrol(!(bool)esik["satirlar"][0]["eksik"] && (bool)esik["satirlar"][0]["sonraEksik"] &&
             ((string)esik["durum"]).Contains("Güçlendirmeden sonra"),"Başarıyla artan şart uyarısı");
+        // +2 kargı geçerli, +3 olursa takılı kalsa bile savaş katkısını kaybeder.
+        JsonNode Ors(int id)=>JsonNode.Parse(m.Menu(p.ToJsonString(),"anvil",ortam.Simdi))["rows"].AsArray()
+            .Single(x=>(int)x["esyaId"]==id);
+        string Ozet(int id)=>(string)Ors(id)["ors"]["ozet"];
+        p["heroes"]["h0"]["eq"]=new JsonObject();
+        var serbest=Ors(52);
+        Kontrol(((string)serbest["uyari"]).Contains("+3 için Güç 188 (sende 186) · Kuşanamazsın."),"Boştaki kargı");
+        p["heroes"]["h0"]["eq"]=new JsonObject {["wr"]=52};
+        var takili=Ors(52);
+        Kontrol(((string)takili["ors"]["ozet"]).Contains("+3 için Güç 188 (sende 186) · Takılı eşya etkisiz olur.") &&
+            (string)takili["komut"]==(string)serbest["komut"],"Takılı kargı ve aynı komut");
+        p["heroes"]["h0"]["pts"]["str"]=123;
+        Kontrol(!Ozet(52).Contains("sende"),"Tam sınırda gereksiz uyarı");
+        p["heroes"]["h0"]["pts"]["str"]=119;
+        Kontrol(Ozet(52).Contains("etkisiz kalır."),"Zaten etkisiz eşya");
+        p["heroes"]["h0"]["pts"]["str"]=121;
+        p["heroes"]["h0"]["eq"]=new JsonObject();
+        p["items"].AsArray().Add(Ornek(56,"w:staff:7",2));
+        string asa=Ozet(56);
+        Kontrol(asa.Contains("Zekâ 142") && asa.Contains("Büyü Gücü 112"),"Çift nitelik şartı");
+        Console.WriteLine("T19/T41 · Örs onayında nitelik eşiği, takılı, boşta, etkisiz ve çift şart GEÇTİ");
         Kontrol((string)Detay(54)["siniflar"]=="Şifacı","Elentha sınıfı");
         p["faction"]="ocak";
         Kontrol((string)Detay(54)["siniflar"]=="Şaman","Kragmir sınıfı");

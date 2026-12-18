@@ -63,13 +63,23 @@ function odulSatirlari(data) {
     });
     return satirlar;
 }
+// Başarıyla artan şartı onaydan önce göster. Uyarı komutu veya kuşanma kuralını değiştirmez.
+function orsSarti(it,toplam,takili) {
+  const yeni=rqOf({...it,p:it.p+1});
+  if(!yeni) return '';
+  const eksik=Object.keys(yeni).filter(k=>(toplam[k]||0)<yeni[k]);
+  if(!eksik.length) return '';
+  const gereken=eksik.map(k=>(STATS[k]?.name||k)+' '+yeni[k]+' (sende '+(toplam[k]||0)+')').join(' · ');
+  const etki=takili?(meetsRq(it,toplam)?'Takılı eşya etkisiz olur.':'Takılı eşya etkisiz kalır.'):'Kuşanamazsın.';
+  return '\n+'+(it.p+1)+' için '+gereken+' · '+etki;
+}
 // Yalnız kullanılabilen seçimleri sun. Bedel, olasılık ve komut aynı eşya örneğine aittir.
-function orsTeklifi(p,it,ad,now) {
+function orsTeklifi(p,it,ad,now,toplam,takili) {
   const g=stoneGrade(it), n=UP_STONES[it.p], fee=upFee(it,p), fog=fogNow(now);
   const muska=p.charms||0, koz=p.embers||0, tas=p.stones[g];
   const eksik=p.lvl<UNLOCK.anvil?'Örs Sv. '+UNLOCK.anvil+' ile açılır.':
     tas<n?(n-tas)+' '+STONES[g].name+' eksik.':p.akce<fee?(fee-p.akce)+' Akçe eksik.':'';
-  const ozet=ad+' › +'+(it.p+1)+' · #'+it.id+'\n'+fee+' Akçe · '+n+' '+STONES[g].name+' (elde '+tas+')';
+  const ozet=ad+' › +'+(it.p+1)+' · #'+it.id+'\n'+fee+' Akçe · '+n+' '+STONES[g].name+' (elde '+tas+')'+orsSarti(it,toplam,takili);
   const denemeler=[];
   // Sisli havada %15,75 gibi oranlar var. İki sonucu da onda bire yuvarlamak toplamı bozabilir.
   const yuzde=x=>'%'+String(Math.round(x*10000)/100).replace('.',',');
@@ -438,6 +448,7 @@ function panel(p,key,now,data) {
         if(p.lvl<UNLOCK.anvil) break;
         data={filtre:'free',sira:'deger',toplu:true};
       }
+      const toplam=key==='anvil'?statTotals(p,mainId(p)):null;
       const gorunum=key==='canta' && data.filtre ? cantaGorunumu(p,equipped,data) : null;
       // Örs tüm örnekleri webdeki değer sırasında açar. Çantanın filtresini taşıma.
       const liste=key==='anvil'?cantaGorunumu(p,equipped,{filtre:'all',sira:'deger'}).liste:
@@ -452,7 +463,7 @@ function panel(p,key,now,data) {
         if(key==='canta') row(ad,slot?'Çıkar':'Kuşan',slot?{type:'item.unequip',slot}:{type:'item.equip',id:it.id});
         else if(it.p>=maxPlusOf(it)) row(ad,'En yüksek');
         else {
-          const ors=orsTeklifi(p,it,ad,now), sade=ors.denemeler[0];
+          const ors=orsTeklifi(p,it,ad,now,toplam,!!slot), sade=ors.denemeler[0];
           row(ad,'Güçlendir',null,'',ors.ozet+'\n'+sade.olasilik);
           Object.assign(rows[rows.length-1],{ors,komut:sade.komut});
         }
