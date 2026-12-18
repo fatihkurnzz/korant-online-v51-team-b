@@ -252,3 +252,7 @@ dakikalarında paket yenilendi (`19c2c17f`); ölçüm sayfayı yeniden yüklemed
 
   İlk etkileşimli ekran hedefi (< 10 sn) tutuyor; ideal < 6 sn soğukta tutmuyor. Soğuk başkent (D6) **açık**; nedeni `b4/AYRISTIRMA.md` (ağ aktarımı).
   Hedef tuttuğu için genel optimizasyon turu açılmadı.
+- **Son düzeltme (aday öncesi öz denetim):** `kayitSekli` sayı alanında `null`'ı da reddediyordu; NaN kayıtta `null` olur ve kurallar `|| 0` ile onarır,
+  bu yüzden geçerli bir kayıt kurtarma kartına düşebilirdi. Artık yalnız sayı olmayan tür reddedilir (test güncellendi). Bu commit'ten sonra tam
+  regresyon, Yapıt üretimi/doğrulaması ve Unity üç kontrolü yeniden koşuldu (sonuçlar rapor dalındaki `FABLE.md`'de); B4 açılış ölçümü
+  **yeniden koşulmadı** (ölçüm `19c2c17f` paketine aittir; fark `js/api.js`'te tek koşul).

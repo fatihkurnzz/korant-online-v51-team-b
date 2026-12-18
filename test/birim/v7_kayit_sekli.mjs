@@ -20,10 +20,11 @@ const saglam = () => JSON.parse(JSON.stringify(store.dump()));
 assert.equal(kayitSekli(saglam()), true, 'gerçek kayıt reddedildi');
 assert.equal(kayitCoz(JSON.stringify({ v: SAVE_V, dump: saglam() })).ok, true);
 { const d = saglam(); for (const k of ['items', 'heroes', 'daily', 'weekly', 'monthly', 'market', 'stones', 'lvl', 'akce']) delete d.players[0].state[k]; assert.equal(kayitSekli(d), true, 'eksik alan (eski kayıt) reddedilmemeli'); }
+{ const d = saglam(); d.players[0].state.akce = null; d.players[0].state.xp = null; assert.equal(kayitSekli(d), true, 'null sayı (NaN kaydı) reddedilmemeli: kurallar onarır'); }
 const BOZ = [
   ['eşya listesi metin', d => { d.players[0].state.items = 'x'; }], ['eşya listesi null', d => { d.players[0].state.items = null; }],
   ['kahramanlar null', d => { d.players[0].state.heroes = null; }], ['günlük null', d => { d.players[1].state.daily = null; }],
-  ['seviye metin', d => { d.players[0].state.lvl = '<img src=x>'; }], ['akçe NaN/null', d => { d.players[0].state.akce = null; }],
+  ['seviye metin', d => { d.players[0].state.lvl = '<img src=x>'; }], ['akçe nesne', d => { d.players[0].state.akce = {}; }],
   ['kayıt satırı nesne değil', d => { d.players[0] = 7; }], ['durum yok', d => { delete d.players[0].state; }],
   ['belge satırı çözülemiyor', d => { const c = d.docs.find(x => x[1].length); assert.ok(c, 'belge yok'); c[1][0].json = '{bad'; }],
   ['belge koleksiyonu biçimsiz', d => { d.docs.push('x'); }],

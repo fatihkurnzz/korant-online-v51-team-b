@@ -101,6 +101,7 @@ const GOC = {
 };
 /** Kayıt dökümünün İÇERİK biçimi: var olan alan yanlış türdeyse (liste yerine metin, nesne yerine null, sayı yerine dize, çözülemeyen belge)
  *  kayıt "bozuk" sayılır ve kurtarma kartına gider; yoksa açılış sonsuz "Yeniden deneniyor…" döngüsünde kalıyordu (kart hiç çıkmıyordu).
+ *  Sayı alanında null kabul edilir (NaN kayıtta null olur; kurallar `|| 0` ile onarır), yalnız sayı olmayan tür reddedilir.
  *  Yalnız VAR OLAN alanın türüne bakar: eksik alan eski kayıt demektir ve göçe bırakılır; geçerli hiçbir kayıt reddedilmez. Saf işlev. */
 export function kayitSekli(dump) {
   const nesne = x => x !== null && typeof x === 'object' && !Array.isArray(x), var_ = x => x !== undefined;
@@ -108,7 +109,7 @@ export function kayitSekli(dump) {
   for (const r of dump.players) {
     if (!nesne(r) || !nesne(r.state) || typeof r.state.name !== 'string') return false;
     const st = r.state;
-    if (DIZI.some(k => var_(st[k]) && !Array.isArray(st[k])) || NESNE.some(k => var_(st[k]) && !nesne(st[k])) || SAYI.some(k => var_(st[k]) && !Number.isFinite(st[k]))) return false;
+    if (DIZI.some(k => var_(st[k]) && !Array.isArray(st[k])) || NESNE.some(k => var_(st[k]) && !nesne(st[k])) || SAYI.some(k => st[k] != null && typeof st[k] !== 'number')) return false;
   }
   for (const c of dump.docs || []) {
     if (!Array.isArray(c) || typeof c[0] !== 'string' || !Array.isArray(c[1])) return false;
