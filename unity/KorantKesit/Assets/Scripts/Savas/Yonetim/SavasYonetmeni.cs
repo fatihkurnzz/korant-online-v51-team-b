@@ -37,6 +37,7 @@ namespace Korant.Savas
 
         MotorIscisi _iscisi;
         BirimKatalogu _katalog;
+        Korant.Motor.DonanimPlani _donanim;
         BirimZamanlamasi _zaman;
         CizelgeOlusturucu _olusturucu;
         CizelgeOynatici _oynatici;
@@ -131,6 +132,8 @@ namespace Korant.Savas
             Kayit = kayit ?? throw new ArgumentNullException(nameof(kayit));
             Kaydet = kaydet ?? throw new ArgumentNullException(nameof(kaydet));
             HizAyarla(_hiz);
+            _donanim = string.IsNullOrEmpty(kayit.DonanimJson) ? null :
+                JsonUtility.FromJson<Korant.Motor.DonanimPlani>(kayit.DonanimJson);
             Baslat(Kayit.Kurulum);
         }
 
@@ -268,7 +271,7 @@ namespace Korant.Savas
         }
 
         GorunumCozumu Coz(BirimSablonu s) =>
-            harita != null ? harita.Coz(s) : new GorunumCozumu("yok", null, s.Taraf == 'A' ? new Color(0.35f, 0.55f, 0.9f) : new Color(0.75f, 0.3f, 0.25f), Color.gray, 1f);
+            harita != null ? harita.Coz(s, _donanim) : new GorunumCozumu("yok", null, s.Taraf == 'A' ? new Color(0.35f, 0.55f, 0.9f) : new Color(0.75f, 0.3f, 0.25f), Color.gray, 1f);
 
         GorunumCozumu CozumAl(int id)
         {

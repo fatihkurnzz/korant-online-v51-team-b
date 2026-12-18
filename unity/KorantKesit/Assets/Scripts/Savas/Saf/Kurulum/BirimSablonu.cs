@@ -20,6 +20,14 @@ namespace Korant.Savas
         /// <summary>Uzmanlık yolu (specPath).</summary>
         public string Yol { get; internal set; }
         public string SilahTuru { get; internal set; }
+        // wt savaş sınıfıdır. wty tek ve çift el ayrımını, wm görsel modeli taşır.
+        public string SilahTipi { get; internal set; }
+        public string SilahModeli { get; internal set; }
+        public string SolSilahModeli { get; internal set; }
+        public bool Kalkan { get; internal set; }
+        public bool KendiKahramani(string halk, string sinif) =>
+            Taraf == 'A' && !YapayZeka && Anahtar == "h0" && Kahraman &&
+            !string.IsNullOrEmpty(halk) && Hizip == halk && Sinif == sinif;
         /// <summary>Kahramanın hizbi (faction: ocak / sancak); görünüm renkleri için. Yoksa null.</summary>
         public string Hizip { get; internal set; }
         /// <summary>Seviye (lvl); HUD için. Yoksa 0.</summary>

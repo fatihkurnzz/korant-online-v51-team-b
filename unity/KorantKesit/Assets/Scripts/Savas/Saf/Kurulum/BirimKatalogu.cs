@@ -97,11 +97,14 @@ namespace Korant.Savas
         {
             var d = o as Dictionary<string, object> ?? throw new FormatException("kurulum: birim şablonu nesne değil (" + taraf + " " + yuva + ")");
             var beceriler = SavasJson.Liste(d, "skills");
+            var silah = SavasJson.Sozluk(d, "wm");
             var yoldas = SavasJson.Sozluk(d, "pet");
             return new BirimSablonu
             {
                 Id = id, Taraf = taraf, Dalga = dalga, Yuva = yuva,
                 Ad = SavasJson.Metin(d, "name"), Sinif = SavasJson.Metin(d, "cls"), Mob = SavasJson.Metin(d, "mob"), Anahtar = SavasJson.Metin(d, "key"),
+                SilahTipi = SavasJson.Metin(d, "wty"), SilahModeli = SavasJson.Metin(silah, "weapon"),
+                SolSilahModeli = SavasJson.Metin(silah, "off"), Kalkan = SavasJson.Mantik(silah, "shield"),
                 Yol = SavasJson.Metin(d, "specPath"), SilahTuru = SavasJson.Metin(d, "wt"), Hizip = SavasJson.Metin(d, "faction"), Seviye = SavasJson.Tam(d, "lvl"),
                 Boss = SavasJson.Mantik(d, "boss"), Kaptan = SavasJson.Mantik(d, "captain"),
                 CanMax = SavasJson.Sayi(d, "maxHp", 1), MpMax = SavasJson.Sayi(d, "maxMp"),

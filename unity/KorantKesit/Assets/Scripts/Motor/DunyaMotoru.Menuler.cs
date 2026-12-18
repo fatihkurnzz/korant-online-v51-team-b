@@ -14,7 +14,7 @@ import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { used } from './util.js';
 import { MOBS,zoneMobs } from './zones.js';
 import { STATS,xpNeed,ENERGY,SHOP,TREES,TREE_MAX,RESET_COST } from './content.js';
-import { gearItems,itemLevel,partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills,weaponClass } from './hero.js';
+import { gearItems,itemLevel,partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills,weaponClass,weaponType,weaponModel } from './hero.js';
 import { rankIdx,rankName,sanTotal,nextRank } from './rutbe.js';
 import { SKILLS,skillName,mpBase } from './skills.js';
 import { mpCost } from './mana.js';
@@ -221,13 +221,38 @@ function setKarsilastir(once,sonra,degisen) {
   }
   return sonuc;
 }
+function yerelGorunus(p) {
+  const c=p.char;
+  if(!c || c.race!==p.faction || c.cls!==clsOf(p) || !['f','m'].includes(c.gender)) return null;
+  const {race,cls,gender,face,hair,hairColor,eyeColor,skin,beard,body,height}=c;
+  return {race,cls,gender,face,hair,hairColor,eyeColor,skin,beard,body,height};
+}
+// Savaş motoru yalnız setupOf(b) alır. Görsel verinin eksikliği eski bir savaşı engellemez.
+function savasDonanimi(p,b) {
+  if(!p.char || !p.heroes?.h0?.eq || !Array.isArray(b.party)) return null;
+  const aday=b.party.filter(u=>u.key==='h0');
+  if(aday.length!==1) return null;
+  const u=aday[0], g=yerelGorunus(p);
+  if(!g || u.ai || !u.name || u.name!==p.char.name || u.cls!==g.cls || u.faction!==g.race) return null;
+  const eq=p.heroes.h0.eq;
+  if(!Array.isArray(p.items) || SLOT_KEYS.some(k=>eq[k]!=null && !p.items.some(it=>it.id===eq[k]))) return null;
+  // Sonradan takılmış bir silahı kayıtlı savaşın silahı yerine kullanma.
+  try {
+    if(u.wty!=null && u.wty!==weaponType(p,'h0')) return null;
+    if(u.wm) {
+      const simdi=weaponModel(p,'h0');
+      if(['weapon','off','shield','glb','sglb','plus'].some(k=>u.wm[k]!=null && u.wm[k]!==simdi[k])) return null;
+    }
+    return JSON.stringify({halk:g.race,sinif:g.cls,cins:g.gender,gorunus:g,mevcut:donanimDizisi(p,eq),secimler:[]});
+  } catch { return null; }
+}
 function donanimPlani(p,id) {
   if(!Number.isSafeInteger(id) || id<=0) return {};
   const it=p.items.find(x=>x.id===id);
   if(!it) return {};
   const eq=mainHero(p).eq, mevcut=donanimDizisi(p,eq);
   const takili=mevcut.find(x=>x.id===id);
-  const plan={id,halk:p.faction,sinif:clsOf(p),cins:p.char?.gender,mevcut,
+  const plan={id,halk:p.faction,sinif:clsOf(p),cins:p.char?.gender,gorunus:yerelGorunus(p),mevcut,
     ad:esyaAdi(it.b)+' +'+it.p+' #'+id,takili:!!takili};
   if(takili) {
     const kopya={...eq};

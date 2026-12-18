@@ -154,6 +154,16 @@ static class MenuTest
             await YenidenAc();
             var devam=await d.SavasOku(e,1);
             await TakiliSilah("Seferden devam");
+            Bekle(!string.IsNullOrEmpty(devam.DonanimJson) && devam.DonanimJson==kayit.DonanimJson,
+                "Kapanıştan sonra savaş görünüşü");
+            var savasPlani=JsonSerializer.Deserialize<DonanimPlani>(devam.DonanimJson,alanlar);
+            var cantaPlani=await Donanim();
+            Bekle(savasPlani.halk==halk && savasPlani.sinif==sinif && savasPlani.cins==cins &&
+                savasPlani.gorunus?.gender==cins && savasPlani.gorunus.race==halk && savasPlani.gorunus.cls==sinif &&
+                JsonSerializer.Serialize(savasPlani.gorunus,alanlar)==JsonSerializer.Serialize(cantaPlani.gorunus,alanlar) &&
+                JsonSerializer.Serialize(savasPlani.mevcut,alanlar)==JsonSerializer.Serialize(cantaPlani.mevcut,alanlar) &&
+                savasPlani.mevcut.Any(x=>x.id==alinan && x.taban==silah.taban && x.yuva==silah.yuva),
+                "Çanta ve savaş görünüşü, silah örneği ve donanım eşliği");
             Bekle(!devam.KulKurdu && devam.SeferKarti?.Baslik=="Sefer · 1-1 · Olağan" && devam.SeferKarti.Simge=="small_bandicoot" &&
                 devam.SeferKarti.Ilerleme=="Henüz hamle yapılmadı","İlk normal sefer kartı");
             Bekle(Enerji()==kalan && devam.Id==kayit.Id && devam.Kurulum==kayit.Kurulum &&

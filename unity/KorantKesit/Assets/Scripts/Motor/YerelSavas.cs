@@ -24,6 +24,8 @@ namespace Korant.Motor
         public int Id { get; }
         public bool Muhurlu { get; }
         public string Kip { get; }
+        // Yalnız sunum. Kurulum, hamle ve kalıcı kayıt biçimine eklenmez.
+        public string DonanimJson { get; internal set; }
         public bool KulKurdu { get; internal set; }
         public SeferDonusu SeferKarti { get; internal set; }
         public const string UzunSureAnahtari="korant.canli.uzun";

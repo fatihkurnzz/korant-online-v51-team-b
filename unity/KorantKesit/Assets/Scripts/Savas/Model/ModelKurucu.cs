@@ -36,6 +36,12 @@ namespace Korant.Savas
             {
                 var o = UnityEngine.Object.Instantiate(t.Prefab, model, false);
                 o.name = t.Prefab.name;
+                if (c.Donanim != null)
+                {
+                    var takim = o.GetComponent<DonanimTakimi>();
+                    takim.GorunusAta(c.Donanim.gorunus);
+                    takim.Goster(c.Donanim.mevcut);
+                }
                 modelVar = true;
             }
             else if (t != null && !string.IsNullOrEmpty(t.ModelAdresi) && glb != null)

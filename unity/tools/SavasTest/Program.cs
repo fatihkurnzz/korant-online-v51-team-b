@@ -52,6 +52,13 @@ static class Program
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         CiftElTest.Sina();
+        const string kahraman = @"{""key"":""h0"",""cls"":""warrior"",""faction"":""ocak"",""wt"":""axe"",""wty"":""axe2"",""wm"":{""weapon"":""axe"",""shield"":false}}";
+        var taraflar = BirimKatalogu.KurulumdanOlustur(@"{""party"":[" + kahraman + @"],""waves"":[[" + kahraman + "]]}").Tum;
+        Dogru(taraflar[0].KendiKahramani("ocak","warrior") && !taraflar[1].KendiKahramani("ocak","warrior"), "Rakip h0 oyuncunun görünüşünü alamaz");
+        Dogru(!taraflar[0].KendiKahramani("sancak","warrior") && !taraflar[0].KendiKahramani("ocak","mage"), "Halk ve sınıf ayrımı");
+        Dogru(taraflar[0].SilahTipi=="axe2" && taraflar[0].SilahModeli=="axe" && !taraflar[0].Kalkan, "Çift el balta");
+        var eski = BirimKatalogu.KurulumdanOlustur(@"{""party"":[{""key"":""h0"",""cls"":""warrior""}],""waves"":[]}").Tum[0];
+        Dogru(!eski.KendiKahramani("ocak","warrior") && eski.SilahModeli==null, "Eksik eski görünüşte yedek");
         const string birim = @"{""mob"":""small_bandicoot"",""name"":""Küçük Bandikut""}";
         string veri = @"{""party"":[" + birim + @"],""waves"":[[" + birim + "]]}";
         var ogretici = BirimKatalogu.KurulumdanOlustur(veri, true).Tum;

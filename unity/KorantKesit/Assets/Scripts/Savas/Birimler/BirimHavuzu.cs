@@ -47,7 +47,20 @@ namespace Korant.Savas
         public BirimGorunumu Al(GorunumCozumu c)
         {
             string a = c.HavuzAnahtari;
-            if (_bos.TryGetValue(a, out var y) && y.Count > 0) return y.Pop();
+            if (_bos.TryGetValue(a, out var y) && y.Count > 0)
+            {
+                var birim = y.Pop();
+                if (c.Donanim != null)
+                {
+                    var takim = birim.GetComponentInChildren<DonanimTakimi>(true);
+                    if (takim)
+                    {
+                        takim.GorunusAta(c.Donanim.gorunus);
+                        takim.Goster(c.Donanim.mevcut);
+                    }
+                }
+                return birim;
+            }
             TasmaSayisi++;
             Debug.LogWarning("[Savas] havuz boş: " + a + " (ön doldurma eksik); eşzamanlı ilkel örnek kuruluyor");
             var yedek = new GorunumCozumu(c.Anahtar, null, c.Renk, c.IkincilRenk, c.Olcek);

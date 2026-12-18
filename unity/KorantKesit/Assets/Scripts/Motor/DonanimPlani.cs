@@ -63,6 +63,7 @@ namespace Korant.Motor
         public int id;
         public string ad,halk,sinif,cins,engel;
         public bool takili;
+        public KarakterGorunusu gorunus;
         public DonanimParcasi[] mevcut;
         public DonanimSecimi[] secimler;
 

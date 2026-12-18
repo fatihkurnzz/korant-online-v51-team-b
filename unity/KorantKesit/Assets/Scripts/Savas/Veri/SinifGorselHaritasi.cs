@@ -65,8 +65,22 @@ namespace Korant.Savas
             return anahtar != null && _dizin.TryGetValue(anahtar, out kayit) && kayit.Tanim != null;
         }
 
+        // Çanta ve savaş aynı tam donanım eşleşmesini arar. Eksik bağda eski görünüm yolu korunur.
+        public bool DonanimBul(Korant.Motor.DonanimPlani plan, out Kayit bulunan)
+        {
+            bulunan = null;
+            if (plan == null || (plan.cins != "f" && plan.cins != "m") ||
+                (plan.halk != "ocak" && plan.halk != "sancak") || string.IsNullOrEmpty(plan.sinif)) return false;
+            bool Uygun(string ad, out Kayit k) => Bul(ad, out k) && k.Tanim.Prefab &&
+                k.Tanim.Prefab.TryGetComponent<DonanimTakimi>(out var takim) && takim.Uygun(plan);
+            string sinif = OnekSinif + plan.sinif;
+            string halk = sinif + ":" + plan.halk;
+            return Uygun(halk + ":" + plan.cins, out bulunan) ||
+                Uygun(halk, out bulunan) || Uygun(sinif, out bulunan);
+        }
+
         /// <summary>Şablonun görünümü. Hiçbir şey bulunamazsa Tanim null (çağıran ilkel yedek kurar ve uyarır).</summary>
-        public GorunumCozumu Coz(BirimSablonu s)
+        public GorunumCozumu Coz(BirimSablonu s, Korant.Motor.DonanimPlani plan = null)
         {
             if (s == null) return Sonuc("varsayilan:canavar", null, varsayilanCanavar);
             Kayit k;
@@ -74,6 +88,13 @@ namespace Korant.Savas
                 return Bul(Anit, out k) ? Sonuc(Anit, k, null) : Sonuc("varsayilan:ozel", null, varsayilanOzel);
             if (s.Kahraman)
             {
+                if (plan != null && s.KendiKahramani(plan.halk, plan.sinif) && DonanimBul(plan, out k))
+                {
+                    var c = Sonuc(k.Anahtar, k, null);
+                    float boy = plan.gorunus?.height ?? 1f;
+                    if (!(boy >= 0.94f && boy <= 1.06f)) boy = 1f;
+                    return new GorunumCozumu(c.Anahtar, c.Tanim, c.Renk, c.IkincilRenk, c.Olcek * boy, plan);
+                }
                 string a1 = s.Hizip != null ? OnekSinif + s.Sinif + ":" + s.Hizip : null;
                 if (a1 != null && Bul(a1, out k)) return Sonuc(a1, k, null);
                 string a2 = OnekSinif + s.Sinif;

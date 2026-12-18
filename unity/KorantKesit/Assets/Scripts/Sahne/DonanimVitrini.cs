@@ -32,10 +32,8 @@ namespace Korant.Sahne
             int katman=LayerMask.NameToLayer("Preview");
             var ana=Camera.main;
             if(!harita || katman<0 || !ana || (ana.cullingMask & (1<<katman))!=0) return;
-            string sinif=SinifGorselHaritasi.OnekSinif+plan.sinif;
-            if(!harita.Bul(sinif+":"+plan.halk,out var kayit) && !harita.Bul(sinif,out kayit)) return;
-            var model=kayit.Tanim.Prefab;
-            if(!model || !model.TryGetComponent<DonanimTakimi>(out var sablon) || !sablon.Uygun(plan)) return;
+            if(!harita.DonanimBul(plan,out var kayit)) return;
+            var sablon=kayit.Tanim.Prefab.GetComponent<DonanimTakimi>();
 
             erisim=ayar;
             portre=yedek;
@@ -48,6 +46,7 @@ namespace Korant.Sahne
             yon.SetParent(eksen,false);
             yon.localRotation=Quaternion.Euler(0,kayit.Tanim.YonDuzeltme,0);
             takim=Instantiate(sablon,yon,false);
+            takim.GorunusAta(plan.gorunus);
             foreach(var t in takim.GetComponentsInChildren<Transform>(true)) t.gameObject.layer=katman;
             foreach(var a in takim.GetComponentsInChildren<Animator>(true)) a.enabled=false;
             foreach(var a in takim.GetComponentsInChildren<Animation>(true)) a.enabled=false;
