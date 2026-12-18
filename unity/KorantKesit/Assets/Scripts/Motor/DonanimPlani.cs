@@ -10,10 +10,47 @@ namespace Korant.Motor
     }
 
     [Serializable]
+    public sealed class SetEtkisi
+    {
+        public int esik;
+        public string etki;
+        public bool once,sonra,askida;
+        public string Durum=>askida?"Askıda":sonra?(once?"Etkin":"Açılır"):(once?"Kapanır":"Kapalı");
+        public string Metin=>esik+" parça · "+Durum+" · "+etki;
+    }
+
+    [Serializable]
+    public sealed class DonanimSeti
+    {
+        public string ad;
+        public int once,sonra;
+        public SetEtkisi[] etkiler;
+    }
+
+    [Serializable]
     public sealed class DonanimSecimi
     {
         public string ad,once,sonra;
         public string[] farklar;
+        public DonanimSeti[] setler;
+        public bool SetVar=>setler!=null && setler.Length>0;
+        public string SetOzeti
+        {
+            get
+            {
+                int acilan=0,kapanan=0;
+                if(SetVar) foreach(var set in setler)
+                    foreach(var e in set.etkiler)
+                    {
+                        if(e.askida || e.once==e.sonra) continue;
+                        if(e.sonra) acilan++;
+                        else kapanan++;
+                    }
+                if(acilan>0 && kapanan>0) return " · "+acilan+" bonus açılır, "+kapanan+" kapanır";
+                if(acilan>0) return " · "+acilan+" set bonusu açılır";
+                return kapanan>0?" · "+kapanan+" set bonusu kapanır":"";
+            }
+        }
         public const int Satir=4;
         public int SonSayfa=>Math.Max(0,((farklar?.Length??0)-1)/Satir);
         public bool secili;

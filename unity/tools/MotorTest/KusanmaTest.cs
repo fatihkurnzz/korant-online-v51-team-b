@@ -137,6 +137,24 @@ static class KusanmaTest
             var cikar=Dene(id);
             Bekle(cikar.takili && cikar.Onerilen==0 && cikar.secimler.Length==1,"Çıkarma");
             Ayni(cikar.mevcut);
+            int n=Array.IndexOf(zirh,id);
+            var ters=cikar.secimler.Single();
+            if(n>=0 && n<5)
+            {
+                var ek=tercih.setler.Single();
+                var sil=ters.setler.Single();
+                Bekle(ek.ad=="Meşin Savaşçı" && sil.ad==ek.ad && ek.once==n && ek.sonra==n+1 &&
+                    sil.once==ek.sonra && sil.sonra==ek.once,"Kuşanma ve çıkarmada set sayısı");
+                Bekle(ek.etkiler.Select(e=>e.esik).SequenceEqual(new[]{2,4,5}) &&
+                    ek.etkiler.All(e=>e.once==(n>=e.esik) && e.sonra==(n+1>=e.esik)) &&
+                    sil.etkiler.All(e=>e.once==(n+1>=e.esik) && e.sonra==(n>=e.esik)),"Set eşikleri");
+                bool degisti=n==1 || n==3 || n==4;
+                Bekle(tercih.SetOzeti==(degisti?" · 1 set bonusu açılır":"") &&
+                    ters.SetOzeti==(degisti?" · 1 set bonusu kapanır":""),"Set bildirimi");
+                if(n==1) Bekle(ek.etkiler[0].Metin=="2 parça · Açılır · Saldırı +%4" &&
+                    sil.etkiler[0].Durum=="Kapanır","Bonus yönü");
+            }
+            else Bekle(!tercih.SetVar && !ters.SetVar,"Etkilenmeyen set gösterildi");
             Ayni(cikar.secimler[0].parcalar,id);
             var takili=Eq().AsObject().Select(x=>(int)x.Value).ToArray();
             Bekle((int)Eq()[slot]==id && eski.Except(takili).OrderBy(i=>i).SequenceEqual(cikan.OrderBy(i=>i)),
@@ -203,6 +221,27 @@ static class KusanmaTest
             Bekle((int)detay["id"]==id && (string)detay["ad"]==(string)x["etiket"],"Ayrıntı "+id);
         }
         Bekle(tekrar.DepoJson()==sabit && kartlar.Select(x=>(int)x["esyaId"]).Distinct().Count()==13,"Salt okunur ekipman");
+        // Yalnız önizleme girdisi. Aynı başlık yuvasında iki farklı kademeyi karşılaştır.
+        p=p.DeepClone();
+        p["lvl"]=65;
+        esyalar=p["items"].AsArray();
+        int bas=Ekle("a:warrior:1:helm"),el=Ekle("a:warrior:1:gloves");
+        int ayni=Ekle("a:warrior:0:helm"),eskiBas=Ekle("u:chitin_w_helm");
+        p["nextItem"]=esyalar.Count+1;
+        p["heroes"]["h0"]["eq"]=new JsonObject {["helm"]=zirh[0],["chest"]=zirh[1],["gloves"]=el};
+        var degisim=Dene(bas).secimler.Single();
+        Bekle(degisim.SetOzeti==" · 1 bonus açılır, 1 kapanır" && degisim.setler.Length==2 &&
+            degisim.setler[0].ad=="Çırak Demir" && degisim.setler[0].once==1 && degisim.setler[0].sonra==2 &&
+            degisim.setler[1].ad=="Meşin Savaşçı" && degisim.setler[1].once==2 && degisim.setler[1].sonra==1,
+            "Kademe değişiminde iki ayrı set");
+        var sabitSet=Dene(ayni).secimler.Single();
+        Bekle(sabitSet.SetOzeti=="" && sabitSet.setler.Single().etkiler.Select(e=>e.Durum)
+            .SequenceEqual(new[]{"Etkin","Kapalı","Kapalı"}),"Aynı yuvada iki kez sayılmadı");
+        Bekle(Dene(eskiBas).Onerilen<0,"Nitelik şartı eksik başlık");
+        Eq()["helm"]=eskiBas;
+        Bekle(!Dene(eskiBas).secimler.Single().SetVar &&
+            Dene(ayni).secimler.Single().setler.Single().once==1,"Eski kayıtta şartı eksik zırh sayılmadı");
+        Console.WriteLine($"T20 · {halk} · 2/4/5 set eşikleri, aynı yuva, kademe değişimi ve eksik şart GEÇTİ");
         Console.WriteLine($"T20 · {halk} · boş el, iki kılıç, kalkan, yüzde, yan özellik ve takı farkları GEÇTİ");
         Console.WriteLine($"T20 · {halk} · 21 kuşanma ve çıkarma önizlemesi, örnekler ve kayıt bütünlüğü GEÇTİ");
         Console.WriteLine($"T21 · {halk} 13 ekipman yuvası, iki sayfa, örnek ayrımı ve ayrıntı GEÇTİ");

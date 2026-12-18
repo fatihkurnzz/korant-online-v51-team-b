@@ -111,6 +111,8 @@ Bir parmak Onayla üzerindeyken diğer parmakla muska, köz veya takı yuvasın�
 
 **Farklar** seçilen yuva için gelen eşyadan çıkacak tüm parçaların değerlerini düşer. Örneğin iki elli bir kılıcı denerken hem sağ el hem kalkan hesaba katılır. Yüzdeler, işaretli değişimler ve yeni yan özellikler dörder satır gösterilir. Karakterin nihai gücü, set bonusları ve savaş katsayıları bu hesaba girmez. **Eşyalar** ile örnek listesine dönülür.
 
+**Setler** etkilenen zırhları sınıf ve kademeye göre gruplar. Aynı kademenin farklı adlı parçaları birlikte sayılır. Her grupta şimdiki ve deneme sonrası etkin parça sayısını, 2, 4 ve 5 parça etkilerini görürsün. Kademe değiştirirken diğer seti görmek için sayfa çevir. Açılan ve kapanan bonuslar ayrı sayılır. Sürümde Hız askıdaysa o etki özete katılmaz. Bu görünümde ekipman ve kayıt değişmez.
+
 `MotorTest --canta` iki halkta 13 yuvayı, aynı tabanın farklı örneklerini, iki el ve kalkan değişimini gerçek kuşanma sonucuyla karşılaştırır. Ayrıca DPI, yavaşlama, hareket azaltma ve hedef boyutu hesabını sınar. 1024² ve düşük kademede 512² sınırları, renk ve derinlik için piksel başına sekiz bayt varsayımıyla 8 ve 2 MiB eder. Gerçek sürücü ve URP bellek kullanımı cihazda ölçülecek.
 
 Yerel sahne kurulurken boş katmana `Preview` adı verilir. Savaş görsel haritasındaki karakter prefabının köküne `DonanimTakimi` ekle. Halk, sınıf, cinsiyet ve silahlar dahil sabit yerel kadrajı tanımla. Her yuva ve tabanı iskelet üzerindeki parçaya bağla. Görünmeyen takıları açıkça işaretle. Tüm seçenekler eşleşene kadar portre sabit kalır ve değişen eşyalar listelenir. Geçici Xbot kullanılmaz.

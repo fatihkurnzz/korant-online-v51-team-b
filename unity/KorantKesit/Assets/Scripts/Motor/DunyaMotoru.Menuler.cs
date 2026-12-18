@@ -14,7 +14,7 @@ import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { used } from './util.js';
 import { MOBS,zoneMobs } from './zones.js';
 import { STATS,xpNeed,ENERGY,SHOP,TREES,TREE_MAX,RESET_COST } from './content.js';
-import { itemLevel,partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
+import { gearItems,itemLevel,partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
 import { rankIdx,rankName,sanTotal,nextRank } from './rutbe.js';
 import { SKILLS } from './skills.js';
 import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
@@ -133,6 +133,37 @@ function esyaFarklari(eklenen,cikan) {
     if(!oncekiYan.has(x.k)) satirlar.push('Yeni yan özellik · '+ESYA.SUBS[x.k].name);
   return satirlar.length?satirlar:['Gösterilen nitelikler aynı.'];
 }
+// Şartları sağlamayan takılı eşyalar sayılmaz. Aynı sınıf ve kademedeki
+// farklı zırh adları için de ortak motorun tek bonus tablosu kullanılır.
+function setKarsilastir(p,eq,degisen) {
+  const h=mainId(p), deneme={...p,heroes:{...p.heroes,[h]:{...mainHero(p),eq}}};
+  const once=gearItems(p,h), sonra=gearItems(deneme,h);
+  const anahtar=s=>s.cls+':'+s.t;
+  const say=liste=>new Map(ESYA.setsOf(liste).map(s=>[anahtar(s),s]));
+  const a=say(once), b=say(sonra), adlar=new Map(), sonuc=[];
+  function ekle(it) {
+    const taban=itemBase(it.b), ad=zirhSeti(taban);
+    if(!ad) return;
+    const k=taban.cls[0]+':'+taban.tier;
+    if(!adlar.has(k)) adlar.set(k,ad);
+  }
+  degisen.forEach(ekle);
+  const dogrudan=new Set(adlar.keys());
+  // Bir takı değişince başka bir eşyanın nitelik şartı da değişebilir.
+  once.forEach(ekle);
+  sonra.forEach(ekle);
+  for(const [k,ad] of adlar) {
+    const x=a.get(k), y=b.get(k);
+    if((!x&&!y) || (!dogrudan.has(k) && x?.n===y?.n)) continue;
+    const etkiler=ESYA.SET_PIECES.map(esik=>{
+      const fx=(y||x).bonus[esik];
+      return {esik,once:!!x?.on.includes(esik),sonra:!!y?.on.includes(esik),
+        etki:fx.map(ESYA.fmtSetFx).join(' · '),askida:!!ESYA.HIZ_ASKIDA && fx.some(e=>e.k==='spd')};
+    });
+    sonuc.push({ad,once:x?.n||0,sonra:y?.n||0,etkiler});
+  }
+  return sonuc;
+}
 function donanimPlani(p,id) {
   if(!Number.isSafeInteger(id) || id<=0) return {};
   const it=p.items.find(x=>x.id===id);
@@ -145,7 +176,7 @@ function donanimPlani(p,id) {
     const kopya={...eq};
     delete kopya[takili.yuva];
     plan.secimler=[{ad:yuvaAdi(takili.yuva),secili:true,once:takili.ad,sonra:'Boş yuva',
-      farklar:esyaFarklari(null,[it]),parcalar:donanimDizisi(p,kopya)}];
+      farklar:esyaFarklari(null,[it]),setler:setKarsilastir(p,kopya,[it]),parcalar:donanimDizisi(p,kopya)}];
   } else {
     const sonuc=kusanmaPlani(p,id,true);
     plan.engel=sonuc.engel;
@@ -181,7 +212,8 @@ function kusanmaPlani(p,id,onizle=false) {
       for(const s of cikan) delete kopya[s];
       kopya[slot]=id;
       const cikacak=cikan.filter(s=>eq[s]!=null).map(s=>p.items.find(x=>x.id===eq[s]));
-      return {ad,secili:slot===secili,farklar:esyaFarklari(it,cikacak),once:degisen.join('\n')||'Boş yuva',
+      return {ad,secili:slot===secili,farklar:esyaFarklari(it,cikacak),
+        setler:setKarsilastir(p,kopya,[it,...cikacak]),once:degisen.join('\n')||'Boş yuva',
         sonra:esyaAdi(it.b)+' +'+it.p+' #'+id,parcalar:donanimDizisi(p,kopya)};
     }
     return {ad,secili:slot===secili,bos:degisen.length===0,
