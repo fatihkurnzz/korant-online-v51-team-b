@@ -1,0 +1,33 @@
+{
+ "ad": "S10_destan_VIII",
+ "aciklama": "Elentha büyücü · Vahran Destanı VIII Tarihin Külleri (Adsız) savaşı; çift sonuç; yeniden giriş ödülsüz; sonsöz istemci sahnesidir (kural yok)",
+ "baslangic": "kayit/elentha_buyucu_once_destan_VIII.json",
+ "t0": 1796102200000,
+ "tohum0": 5010000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "savas": {
+    "mode": "destan",
+    "ch": 8
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "tekrarSavas": {
+    "mode": "destan",
+    "ch": 8
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

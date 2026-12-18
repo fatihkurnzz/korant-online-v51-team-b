@@ -1,0 +1,26 @@
+{
+ "ad": "S06_bolge1_boss",
+ "aciklama": "Vahran Ovası 1-25 boss (Dev Solucan bölge sonu) ilk deneme; çift sonuç; yeniden açma",
+ "baslangic": "kayit/kragmir_savasci_once_1-25.json",
+ "t0": 1796101700000,
+ "tohum0": 5006000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "savas": {
+    "stage": "1-25"
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

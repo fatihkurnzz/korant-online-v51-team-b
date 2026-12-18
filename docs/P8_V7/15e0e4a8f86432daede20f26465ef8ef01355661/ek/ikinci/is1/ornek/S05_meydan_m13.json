@@ -1,0 +1,166 @@
+{
+ "ad": "S05_meydan_m13",
+ "aciklama": "Ana görev m13 Meydana Çık: Meydan listesi (yapay rakipler) ve ilk Meydan savaşı; çift sonuç",
+ "motor": "Node (web shared, aday 15e0e4a8)",
+ "ortam": "Unity DunyaOrtami: rand=rng(tohum), nonce=rng(tohum^0x5bd1e995), bots/kor açık, guard/dev kapalı, acct=local",
+ "baslangic": {
+  "dosya": "kayit/kragmir_savasci_once_meydan_m13.json",
+  "sha256": "ebb61f0fe3db99455d0b090c6763fba3221c737399f10fc839ed3a31445fcddf",
+  "v": 2
+ },
+ "komutlar": [
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101603000,
+   "tohum": 5005001,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"arena.list\"}",
+   "zaman": 1796101606000,
+   "tohum": 5005002,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"mode\":\"arena\",\"opp\":0}",
+   "zaman": 1796101609000,
+   "tohum": 5005003,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":68,\"i\":0,\"c\":[\"w_k3\",2]}",
+   "zaman": 1796101612000,
+   "tohum": 5005004,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":68,\"i\":1,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101615000,
+   "tohum": 5005005,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":68,\"i\":2,\"c\":[\"w_k3\",2]}",
+   "zaman": 1796101618000,
+   "tohum": 5005006,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":68,\"i\":3,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101621000,
+   "tohum": 5005007,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":68,\"i\":4,\"c\":[\"w_k3\",2]}",
+   "zaman": 1796101624000,
+   "tohum": 5005008,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":68,\"i\":5,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101627000,
+   "tohum": 5005009,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":68,\"i\":6,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101630000,
+   "tohum": 5005010,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":68,\"actions\":[[\"w_k3\",2],[\"w_basic\",2],[\"w_k3\",2],[\"w_basic\",2],[\"w_k3\",2],[\"w_basic\",2],[\"w_basic\",2]]}",
+   "zaman": 1796101633000,
+   "tohum": 5005011,
+   "ok": true,
+   "kod": null,
+   "not": "savaş sonu (oto seçim, istemcinin göreceği motor)",
+   "kazandi": true
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":68,\"actions\":[[\"w_k3\",2],[\"w_basic\",2],[\"w_k3\",2],[\"w_basic\",2],[\"w_k3\",2],[\"w_basic\",2],[\"w_basic\",2]]}",
+   "zaman": 1796101636000,
+   "tohum": 5005012,
+   "ok": false,
+   "kod": "no-battle",
+   "not": "çift sonuç: ödül ikinci kez verilmemeli",
+   "cuzdanAyni": true
+  },
+  {
+   "json": "{\"type\":\"mq.claim\",\"id\":\"m13\"}",
+   "zaman": 1796101639000,
+   "tohum": 5005013,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"mq.claim\",\"id\":\"m13\"}",
+   "zaman": 1796101642000,
+   "tohum": 5005014,
+   "ok": false,
+   "kod": "claimed",
+   "not": "yeniden giriş/ikinci talep",
+   "cuzdanAyni": true
+  },
+  {
+   "yeniden_ac": 1,
+   "kayit_sha256": "d27d01d72bcc6bfda48e59a665555af68f5daaa62689e5debc26337cc781e03a"
+  },
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101645000,
+   "tohum": 5005015,
+   "ok": true,
+   "kod": null
+  }
+ ],
+ "beklenen": {
+  "ozet": {
+   "lvl": 19,
+   "xp": 2707,
+   "akce": 32937,
+   "yakut": 136,
+   "energy": 2019,
+   "stones": [
+    42,
+    6,
+    1
+   ],
+   "wins": 57,
+   "tut": "done",
+   "mq": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m09",
+    "m10",
+    "m13",
+    "m21"
+   ],
+   "destan": [
+    "1",
+    "2",
+    "3"
+   ],
+   "olagan": 23,
+   "items": 6,
+   "battle": null
+  },
+  "durum_kanonik_sha256": "832766fea50d5ccc7a045ba4d1e76290a5a0eb0fb332d6ed8115bcf90494f6ae"
+ }
+}

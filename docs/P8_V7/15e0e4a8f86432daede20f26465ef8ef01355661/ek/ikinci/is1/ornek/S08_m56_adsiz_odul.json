@@ -1,0 +1,124 @@
+{
+ "ad": "S08_m56_adsiz_odul",
+ "aciklama": "Kragmir savaşçı · ana görev m56 Adsız ödülü; ikinci talep reddi; yeniden açınca da ret",
+ "motor": "Node (web shared, aday 15e0e4a8)",
+ "ortam": "Unity DunyaOrtami: rand=rng(tohum), nonce=rng(tohum^0x5bd1e995), bots/kor açık, guard/dev kapalı, acct=local",
+ "baslangic": {
+  "dosya": "kayit/kragmir_savasci_once_m56.json",
+  "sha256": "b1b81b5c635ef1196d19122bc11d1602716b8e767988ce10c2b5e7487256541a",
+  "v": 2
+ },
+ "komutlar": [
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796102003000,
+   "tohum": 5008001,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"mq.claim\",\"id\":\"m56\"}",
+   "zaman": 1796102006000,
+   "tohum": 5008002,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"mq.claim\",\"id\":\"m56\"}",
+   "zaman": 1796102009000,
+   "tohum": 5008003,
+   "ok": false,
+   "kod": "claimed",
+   "not": "yeniden giriş/ikinci talep",
+   "cuzdanAyni": true
+  },
+  {
+   "yeniden_ac": 1,
+   "kayit_sha256": "9103ebb0a13bdf41d8ab25645927385baf07549afdb5f24c3ba75322d03cf4eb"
+  },
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796102012000,
+   "tohum": 5008004,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"mq.claim\",\"id\":\"m56\"}",
+   "zaman": 1796102015000,
+   "tohum": 5008005,
+   "ok": false,
+   "kod": "claimed",
+   "not": "yeniden giriş/ikinci talep",
+   "cuzdanAyni": true
+  }
+ ],
+ "beklenen": {
+  "ozet": {
+   "lvl": 48,
+   "xp": 26718,
+   "akce": 1033478,
+   "yakut": 1351,
+   "energy": 706,
+   "stones": [
+    305,
+    73,
+    10
+   ],
+   "wins": 967,
+   "tut": "done",
+   "mq": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m07",
+    "m09",
+    "m10",
+    "m11",
+    "m12",
+    "m13",
+    "m16",
+    "m17",
+    "m21",
+    "m24",
+    "m25",
+    "m26",
+    "m27",
+    "m28",
+    "m29",
+    "m30",
+    "m32",
+    "m33",
+    "m34",
+    "m35",
+    "m36",
+    "m37",
+    "m40",
+    "m41",
+    "m43",
+    "m45",
+    "m46",
+    "m48",
+    "m50",
+    "m51",
+    "m52",
+    "m56"
+   ],
+   "destan": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "olagan": 100,
+   "items": 12,
+   "battle": null
+  },
+  "durum_kanonik_sha256": "9a66ec56baacaf8ee3277b1081ccf793c2c21a1c58e3468ff97062a031092d1b"
+ }
+}

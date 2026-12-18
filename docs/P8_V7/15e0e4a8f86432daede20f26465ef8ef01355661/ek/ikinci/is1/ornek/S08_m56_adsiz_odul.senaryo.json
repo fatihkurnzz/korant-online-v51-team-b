@@ -1,0 +1,36 @@
+{
+ "ad": "S08_m56_adsiz_odul",
+ "aciklama": "Kragmir savaşçı · ana görev m56 Adsız ödülü; ikinci talep reddi; yeniden açınca da ret",
+ "baslangic": "kayit/kragmir_savasci_once_m56.json",
+ "t0": 1796102000000,
+ "tohum0": 5008000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "cmd": {
+    "type": "mq.claim",
+    "id": "m56"
+   }
+  },
+  {
+   "tekrar": {
+    "type": "mq.claim",
+    "id": "m56"
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  },
+  {
+   "tekrar": {
+    "type": "mq.claim",
+    "id": "m56"
+   }
+  }
+ ]
+}

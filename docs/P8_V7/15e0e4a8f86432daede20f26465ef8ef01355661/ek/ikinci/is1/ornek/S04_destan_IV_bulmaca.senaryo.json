@@ -1,0 +1,51 @@
+{
+ "ad": "S04_destan_IV_bulmaca",
+ "aciklama": "Elentha büyücü · Vahran Destanı IV Sözün Bedeli (bulmaca): önce yanlış cevap (bedelsiz ret), sonra istemcinin gösterdiği sorulara doğru cevap; ikinci çözüm ret",
+ "baslangic": "kayit/elentha_buyucu_once_destan_IV.json",
+ "t0": 1796101800000,
+ "tohum0": 5004000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "tekrar": {
+    "type": "destan.solve",
+    "id": 4,
+    "picks": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "cmd": {
+    "type": "destan.solve",
+    "id": 4,
+    "picks": [
+     2,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "tekrar": {
+    "type": "destan.solve",
+    "id": 4,
+    "picks": [
+     2,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

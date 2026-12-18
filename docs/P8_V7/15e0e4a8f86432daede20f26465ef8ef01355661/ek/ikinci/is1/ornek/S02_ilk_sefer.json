@@ -1,0 +1,465 @@
+{
+ "ad": "S02_ilk_sefer",
+ "aciklama": "Öğretici sonrası ilk sefer 1-2…1-5 (Olağan), her savaşta çift sonuç denemesi; yeniden açma",
+ "motor": "Node (web shared, aday 15e0e4a8)",
+ "ortam": "Unity DunyaOrtami: rand=rng(tohum), nonce=rng(tohum^0x5bd1e995), bots/kor açık, guard/dev kapalı, acct=local",
+ "baslangic": {
+  "dosya": "kayit/kragmir_savasci_ogretici_sonu.json",
+  "sha256": "2d9032247930694dedc101f0533d161a6c32792a8d050491be24e13ddfe98e39",
+  "v": 2
+ },
+ "komutlar": [
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101403000,
+   "tohum": 5002001,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"stage\":\"1-2\"}",
+   "zaman": 1796101406000,
+   "tohum": 5002002,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":0,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101409000,
+   "tohum": 5002003,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":1,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101412000,
+   "tohum": 5002004,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":2,\"c\":[\"w_basic\",6]}",
+   "zaman": 1796101415000,
+   "tohum": 5002005,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":3,\"c\":[\"w_basic\",4]}",
+   "zaman": 1796101418000,
+   "tohum": 5002006,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":4,\"c\":[\"w_basic\",5]}",
+   "zaman": 1796101421000,
+   "tohum": 5002007,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":5,\"c\":[\"w_basic\",8]}",
+   "zaman": 1796101424000,
+   "tohum": 5002008,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":6,\"c\":[\"w_basic\",9]}",
+   "zaman": 1796101427000,
+   "tohum": 5002009,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":7,\"c\":[\"w_basic\",7]}",
+   "zaman": 1796101430000,
+   "tohum": 5002010,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":5,\"actions\":[[\"w_basic\",2],[\"w_basic\",3],[\"w_basic\",6],[\"w_basic\",4],[\"w_basic\",5],[\"w_basic\",8],[\"w_basic\",9],[\"w_basic\",7]]}",
+   "zaman": 1796101433000,
+   "tohum": 5002011,
+   "ok": true,
+   "kod": null,
+   "not": "savaş sonu (oto seçim, istemcinin göreceği motor)",
+   "kazandi": true
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":5,\"actions\":[[\"w_basic\",2],[\"w_basic\",3],[\"w_basic\",6],[\"w_basic\",4],[\"w_basic\",5],[\"w_basic\",8],[\"w_basic\",9],[\"w_basic\",7]]}",
+   "zaman": 1796101436000,
+   "tohum": 5002012,
+   "ok": false,
+   "kod": "no-battle",
+   "not": "çift sonuç: ödül ikinci kez verilmemeli",
+   "cuzdanAyni": true
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"stage\":\"1-3\"}",
+   "zaman": 1796101439000,
+   "tohum": 5002013,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":0,\"c\":[\"w_basic\",4]}",
+   "zaman": 1796101442000,
+   "tohum": 5002014,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":1,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101445000,
+   "tohum": 5002015,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":2,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101448000,
+   "tohum": 5002016,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":3,\"c\":[\"w_basic\",5]}",
+   "zaman": 1796101451000,
+   "tohum": 5002017,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":4,\"c\":[\"w_basic\",7]}",
+   "zaman": 1796101454000,
+   "tohum": 5002018,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":5,\"c\":[\"w_basic\",6]}",
+   "zaman": 1796101457000,
+   "tohum": 5002019,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":6,\"c\":[\"w_basic\",10]}",
+   "zaman": 1796101460000,
+   "tohum": 5002020,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":7,\"c\":[\"w_basic\",9]}",
+   "zaman": 1796101463000,
+   "tohum": 5002021,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":8,\"c\":[\"w_basic\",8]}",
+   "zaman": 1796101466000,
+   "tohum": 5002022,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":6,\"actions\":[[\"w_basic\",4],[\"w_basic\",3],[\"w_basic\",2],[\"w_basic\",5],[\"w_basic\",7],[\"w_basic\",6],[\"w_basic\",10],[\"w_basic\",9],[\"w_basic\",8]]}",
+   "zaman": 1796101469000,
+   "tohum": 5002023,
+   "ok": true,
+   "kod": null,
+   "not": "savaş sonu (oto seçim, istemcinin göreceği motor)",
+   "kazandi": true
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"stage\":\"1-4\"}",
+   "zaman": 1796101472000,
+   "tohum": 5002024,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":0,\"c\":[\"w_basic\",4]}",
+   "zaman": 1796101475000,
+   "tohum": 5002025,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":1,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101478000,
+   "tohum": 5002026,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":2,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101481000,
+   "tohum": 5002027,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":3,\"c\":[\"w_basic\",7]}",
+   "zaman": 1796101484000,
+   "tohum": 5002028,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":4,\"c\":[\"w_basic\",5]}",
+   "zaman": 1796101487000,
+   "tohum": 5002029,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":5,\"c\":[\"w_basic\",6]}",
+   "zaman": 1796101490000,
+   "tohum": 5002030,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":6,\"c\":[\"w_basic\",9]}",
+   "zaman": 1796101493000,
+   "tohum": 5002031,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":7,\"c\":[\"w_basic\",8]}",
+   "zaman": 1796101496000,
+   "tohum": 5002032,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":8,\"c\":[\"w_basic\",10]}",
+   "zaman": 1796101499000,
+   "tohum": 5002033,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":9,\"c\":[\"w_basic\",10]}",
+   "zaman": 1796101502000,
+   "tohum": 5002034,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":7,\"actions\":[[\"w_basic\",4],[\"w_basic\",3],[\"w_basic\",2],[\"w_basic\",7],[\"w_basic\",5],[\"w_basic\",6],[\"w_basic\",9],[\"w_basic\",8],[\"w_basic\",10],[\"w_basic\",10]]}",
+   "zaman": 1796101505000,
+   "tohum": 5002035,
+   "ok": true,
+   "kod": null,
+   "not": "savaş sonu (oto seçim, istemcinin göreceği motor)",
+   "kazandi": true
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"stage\":\"1-5\"}",
+   "zaman": 1796101508000,
+   "tohum": 5002036,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":0,\"c\":[\"w_basic\",4]}",
+   "zaman": 1796101511000,
+   "tohum": 5002037,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":1,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101514000,
+   "tohum": 5002038,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":2,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101517000,
+   "tohum": 5002039,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":3,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101520000,
+   "tohum": 5002040,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":4,\"c\":[\"w_basic\",7]}",
+   "zaman": 1796101523000,
+   "tohum": 5002041,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":5,\"c\":[\"w_basic\",5]}",
+   "zaman": 1796101526000,
+   "tohum": 5002042,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":6,\"c\":[\"w_basic\",6]}",
+   "zaman": 1796101529000,
+   "tohum": 5002043,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":7,\"c\":[\"w_basic\",6]}",
+   "zaman": 1796101532000,
+   "tohum": 5002044,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":8,\"c\":[\"w_basic\",5]}",
+   "zaman": 1796101535000,
+   "tohum": 5002045,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":9,\"c\":[\"w_basic\",10]}",
+   "zaman": 1796101538000,
+   "tohum": 5002046,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":10,\"c\":[\"w_basic\",8]}",
+   "zaman": 1796101541000,
+   "tohum": 5002047,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":11,\"c\":[\"w_basic\",8]}",
+   "zaman": 1796101544000,
+   "tohum": 5002048,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":12,\"c\":[\"w_basic\",9]}",
+   "zaman": 1796101547000,
+   "tohum": 5002049,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":13,\"c\":[\"w_basic\",9]}",
+   "zaman": 1796101550000,
+   "tohum": 5002050,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":14,\"c\":[\"w_basic\",9]}",
+   "zaman": 1796101553000,
+   "tohum": 5002051,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":15,\"c\":[\"@hp\",0]}",
+   "zaman": 1796101556000,
+   "tohum": 5002052,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":8,\"i\":16,\"c\":[\"w_basic\",9]}",
+   "zaman": 1796101559000,
+   "tohum": 5002053,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":8,\"actions\":[[\"w_basic\",4],[\"w_basic\",2],[\"w_basic\",3],[\"w_basic\",3],[\"w_basic\",7],[\"w_basic\",5],[\"w_basic\",6],[\"w_basic\",6],[\"w_basic\",5],[\"w_basic\",10],[\"w_basic\",8],[\"w_basic\",8],[\"w_basic\",9],[\"w_basic\",9],[\"w_basic\",9],[\"@hp\",0],[\"w_basic\",9]]}",
+   "zaman": 1796101562000,
+   "tohum": 5002054,
+   "ok": true,
+   "kod": null,
+   "not": "savaş sonu (oto seçim, istemcinin göreceği motor)",
+   "kazandi": true
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":8,\"actions\":[[\"w_basic\",4],[\"w_basic\",2],[\"w_basic\",3],[\"w_basic\",3],[\"w_basic\",7],[\"w_basic\",5],[\"w_basic\",6],[\"w_basic\",6],[\"w_basic\",5],[\"w_basic\",10],[\"w_basic\",8],[\"w_basic\",8],[\"w_basic\",9],[\"w_basic\",9],[\"w_basic\",9],[\"@hp\",0],[\"w_basic\",9]]}",
+   "zaman": 1796101565000,
+   "tohum": 5002055,
+   "ok": false,
+   "kod": "no-battle",
+   "not": "çift sonuç: ödül ikinci kez verilmemeli",
+   "cuzdanAyni": true
+  },
+  {
+   "json": "{\"type\":\"mq.claim\",\"id\":\"m01\"}",
+   "zaman": 1796101568000,
+   "tohum": 5002056,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"mq.claim\",\"id\":\"m01\"}",
+   "zaman": 1796101571000,
+   "tohum": 5002057,
+   "ok": false,
+   "kod": "claimed",
+   "not": "yeniden giriş/ikinci talep",
+   "cuzdanAyni": true
+  },
+  {
+   "yeniden_ac": 1,
+   "kayit_sha256": "18a177b3521a590eee922cd77dd032a51f45174ddf7e69fae5807bc55cd51a27"
+  },
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101574000,
+   "tohum": 5002058,
+   "ok": true,
+   "kod": null
+  }
+ ],
+ "beklenen": {
+  "ozet": {
+   "lvl": 7,
+   "xp": 420,
+   "akce": 4111,
+   "yakut": 46,
+   "energy": 856,
+   "stones": [
+    18,
+    0,
+    0
+   ],
+   "wins": 8,
+   "tut": "done",
+   "mq": [
+    "m01"
+   ],
+   "destan": [],
+   "olagan": 5,
+   "items": 6,
+   "battle": null
+  },
+  "durum_kanonik_sha256": "30b6ec1b0c21200a6ad8f95931500aed2fa93c0ef26cd1477a88de13406fce51"
+ }
+}

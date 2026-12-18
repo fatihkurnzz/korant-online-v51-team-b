@@ -1,0 +1,192 @@
+{
+ "ad": "S06_bolge1_boss",
+ "aciklama": "Vahran Ovası 1-25 boss (Dev Solucan bölge sonu) ilk deneme; çift sonuç; yeniden açma",
+ "motor": "Node (web shared, aday 15e0e4a8)",
+ "ortam": "Unity DunyaOrtami: rand=rng(tohum), nonce=rng(tohum^0x5bd1e995), bots/kor açık, guard/dev kapalı, acct=local",
+ "baslangic": {
+  "dosya": "kayit/kragmir_savasci_once_1-25.json",
+  "sha256": "e4c7aedfdf9fff250116788e44b29b1bb54a75811e2875cc8399867e787d4883",
+  "v": 2
+ },
+ "komutlar": [
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101703000,
+   "tohum": 5006001,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"stage\":\"1-25\"}",
+   "zaman": 1796101706000,
+   "tohum": 5006002,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":0,\"c\":[\"w_k3\",4]}",
+   "zaman": 1796101709000,
+   "tohum": 5006003,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":1,\"c\":[\"w_basic\",4]}",
+   "zaman": 1796101712000,
+   "tohum": 5006004,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":2,\"c\":[\"w_k3\",4]}",
+   "zaman": 1796101715000,
+   "tohum": 5006005,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":3,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101718000,
+   "tohum": 5006006,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":4,\"c\":[\"w_k3\",2]}",
+   "zaman": 1796101721000,
+   "tohum": 5006007,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":5,\"c\":[\"@hp\",0]}",
+   "zaman": 1796101724000,
+   "tohum": 5006008,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":6,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101727000,
+   "tohum": 5006009,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":7,\"c\":[\"w_k3\",2]}",
+   "zaman": 1796101730000,
+   "tohum": 5006010,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":8,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101733000,
+   "tohum": 5006011,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":9,\"c\":[\"w_k3\",3]}",
+   "zaman": 1796101736000,
+   "tohum": 5006012,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":10,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101739000,
+   "tohum": 5006013,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":11,\"c\":[\"w_k3\",3]}",
+   "zaman": 1796101742000,
+   "tohum": 5006014,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":12,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101745000,
+   "tohum": 5006015,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":74,\"i\":13,\"c\":[\"w_k3\",3]}",
+   "zaman": 1796101748000,
+   "tohum": 5006016,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":74,\"actions\":[[\"w_k3\",4],[\"w_basic\",4],[\"w_k3\",4],[\"w_basic\",2],[\"w_k3\",2],[\"@hp\",0],[\"w_basic\",2],[\"w_k3\",2],[\"w_basic\",2],[\"w_k3\",3],[\"w_basic\",3],[\"w_k3\",3],[\"w_basic\",3],[\"w_k3\",3]]}",
+   "zaman": 1796101751000,
+   "tohum": 5006017,
+   "ok": true,
+   "kod": null,
+   "not": "savaş sonu (oto seçim, istemcinin göreceği motor)",
+   "kazandi": false
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":74,\"actions\":[[\"w_k3\",4],[\"w_basic\",4],[\"w_k3\",4],[\"w_basic\",2],[\"w_k3\",2],[\"@hp\",0],[\"w_basic\",2],[\"w_k3\",2],[\"w_basic\",2],[\"w_k3\",3],[\"w_basic\",3],[\"w_k3\",3],[\"w_basic\",3],[\"w_k3\",3]]}",
+   "zaman": 1796101754000,
+   "tohum": 5006018,
+   "ok": false,
+   "kod": "no-battle",
+   "not": "çift sonuç: ödül ikinci kez verilmemeli",
+   "cuzdanAyni": true
+  },
+  {
+   "yeniden_ac": 1,
+   "kayit_sha256": "77e29732e5b9fee72486bb483cfdc208337a4afdd8b5f9359ad8bb93c29192a8"
+  },
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101757000,
+   "tohum": 5006019,
+   "ok": true,
+   "kod": null
+  }
+ ],
+ "beklenen": {
+  "ozet": {
+   "lvl": 20,
+   "xp": 1637,
+   "akce": 34669,
+   "yakut": 136,
+   "energy": 2109,
+   "stones": [
+    46,
+    6,
+    1
+   ],
+   "wins": 61,
+   "tut": "done",
+   "mq": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m09",
+    "m10",
+    "m13",
+    "m21"
+   ],
+   "destan": [
+    "1",
+    "2",
+    "3"
+   ],
+   "olagan": 24,
+   "items": 6,
+   "battle": null
+  },
+  "durum_kanonik_sha256": "781806ec5082dd5609e7527b73914e315f24f182ea948b042961987f64ac803b"
+ }
+}

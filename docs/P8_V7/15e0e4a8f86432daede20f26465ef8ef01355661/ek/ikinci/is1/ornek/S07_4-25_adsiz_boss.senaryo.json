@@ -1,0 +1,26 @@
+{
+ "ad": "S07_4-25_adsiz_boss",
+ "aciklama": "Kragmir savaşçı · Sisli Çukur 4-25 (Adsız görevinin savaşı) ilk deneme; çift sonuç; yeniden açma",
+ "baslangic": "kayit/kragmir_savasci_once_4-25.json",
+ "t0": 1796101900000,
+ "tohum0": 5007000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "savas": {
+    "stage": "4-25"
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

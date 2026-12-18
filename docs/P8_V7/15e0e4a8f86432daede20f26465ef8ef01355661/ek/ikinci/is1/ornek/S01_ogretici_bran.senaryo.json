@@ -1,0 +1,153 @@
+{
+ "ad": "S01_ogretici_bran",
+ "aciklama": "Yeni Kragmir savaşçı: öğretici (ilk savaş, çubuk, av), Çarşı, ilk silah, kuşanma, Küçük Bran, Dev Solucan, kurtarma, görev ödülü; sonra ikinci kez ilerletme ve hediye tekrarı reddedilmeli; kayıt yeniden açılınca aynı",
+ "baslangic": "kayit/kragmir_savasci_yeni.json",
+ "t0": 1796101200000,
+ "tohum0": 5001000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 1
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-1",
+    "tut": 1
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 2
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-1",
+    "tut": 1
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 3
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-1",
+    "tut": 1
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-1",
+    "tut": 1
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 4
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 5
+   }
+  },
+  {
+   "cmd": {
+    "type": "npc.buy",
+    "id": "warrior"
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 6
+   }
+  },
+  {
+   "kusanTut": 1
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 7
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 8
+   }
+  },
+  {
+   "savas": {
+    "mode": "worm"
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 9
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 10
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 11
+   }
+  },
+  {
+   "cmd": {
+    "type": "daily.gift"
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 12
+   }
+  },
+  {
+   "cmd": {
+    "type": "tut.next",
+    "s": 13
+   }
+  },
+  {
+   "tekrar": {
+    "type": "tut.next",
+    "s": 14
+   }
+  },
+  {
+   "tekrar": {
+    "type": "tut.skip"
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

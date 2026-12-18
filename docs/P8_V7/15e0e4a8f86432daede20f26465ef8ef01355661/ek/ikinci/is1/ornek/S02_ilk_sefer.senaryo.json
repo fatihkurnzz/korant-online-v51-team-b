@@ -1,0 +1,56 @@
+{
+ "ad": "S02_ilk_sefer",
+ "aciklama": "Öğretici sonrası ilk sefer 1-2…1-5 (Olağan), her savaşta çift sonuç denemesi; yeniden açma",
+ "baslangic": "kayit/kragmir_savasci_ogretici_sonu.json",
+ "t0": 1796101400000,
+ "tohum0": 5002000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "savas": {
+    "stage": "1-2"
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "savas": {
+    "stage": "1-3"
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-4"
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-5"
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "cmd": {
+    "type": "mq.claim",
+    "id": "m01"
+   }
+  },
+  {
+   "tekrar": {
+    "type": "mq.claim",
+    "id": "m01"
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

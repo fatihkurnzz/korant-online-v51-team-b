@@ -1,0 +1,34 @@
+{
+ "ad": "S11_cetin_gecis",
+ "aciklama": "Kragmir savaşçı · 65. seviye, Olağan 4-25 sonrası Çetin 1-1 ilk savaşı; Yaman henüz kilitli olmalı; çift sonuç",
+ "baslangic": "kayit/kragmir_savasci_once_cetin_1-1.json",
+ "t0": 1796102300000,
+ "tohum0": 5011000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "tekrar": {
+    "type": "battle.start",
+    "stage": "1-1",
+    "tier": 2
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-1",
+    "tier": 1
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

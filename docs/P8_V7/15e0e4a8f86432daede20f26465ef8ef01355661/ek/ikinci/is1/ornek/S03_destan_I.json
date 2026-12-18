@@ -1,0 +1,218 @@
+{
+ "ad": "S03_destan_I",
+ "aciklama": "Vahran Destanı I İki Taht savaşı; çift sonuç reddi; bitmiş bölüme yeniden giriş (oyun izin verir) ödülsüz olmalı; yeniden açmadan sonra da",
+ "motor": "Node (web shared, aday 15e0e4a8)",
+ "ortam": "Unity DunyaOrtami: rand=rng(tohum), nonce=rng(tohum^0x5bd1e995), bots/kor açık, guard/dev kapalı, acct=local",
+ "baslangic": {
+  "dosya": "kayit/kragmir_savasci_once_destan_I.json",
+  "sha256": "452ee330fcf6fec37421bde134ef5d9fa93973ee6e9448c2ee15f534087b25c2",
+  "v": 2
+ },
+ "komutlar": [
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101503000,
+   "tohum": 5003001,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"mode\":\"destan\",\"ch\":1}",
+   "zaman": 1796101506000,
+   "tohum": 5003002,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":0,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101509000,
+   "tohum": 5003003,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":1,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101512000,
+   "tohum": 5003004,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":2,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101515000,
+   "tohum": 5003005,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":3,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101518000,
+   "tohum": 5003006,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":5,\"i\":4,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101521000,
+   "tohum": 5003007,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":5,\"actions\":[[\"w_basic\",3],[\"w_basic\",3],[\"w_basic\",2],[\"w_basic\",2],[\"w_basic\",2]]}",
+   "zaman": 1796101524000,
+   "tohum": 5003008,
+   "ok": true,
+   "kod": null,
+   "not": "savaş sonu (oto seçim, istemcinin göreceği motor)",
+   "kazandi": true
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":5,\"actions\":[[\"w_basic\",3],[\"w_basic\",3],[\"w_basic\",2],[\"w_basic\",2],[\"w_basic\",2]]}",
+   "zaman": 1796101527000,
+   "tohum": 5003009,
+   "ok": false,
+   "kod": "no-battle",
+   "not": "çift sonuç: ödül ikinci kez verilmemeli",
+   "cuzdanAyni": true
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"mode\":\"destan\",\"ch\":1}",
+   "zaman": 1796101530000,
+   "tohum": 5003010,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":0,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101533000,
+   "tohum": 5003011,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":1,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101536000,
+   "tohum": 5003012,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":2,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101539000,
+   "tohum": 5003013,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":6,\"i\":3,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101542000,
+   "tohum": 5003014,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":6,\"actions\":[[\"w_basic\",3],[\"w_basic\",2],[\"w_basic\",2],[\"w_basic\",3]]}",
+   "zaman": 1796101545000,
+   "tohum": 5003015,
+   "ok": true,
+   "kod": null,
+   "not": "bitmiş bölüme yeniden giriş: ilk bitiriş ödülü ikinci kez verilmemeli",
+   "kazandi": true,
+   "fark": {}
+  },
+  {
+   "yeniden_ac": 1,
+   "kayit_sha256": "776cb27e4bd0288f5469b7c75086b239d787f65e5df6f666eaef7bcfdf0aca28"
+  },
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101548000,
+   "tohum": 5003016,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.start\",\"mode\":\"destan\",\"ch\":1}",
+   "zaman": 1796101551000,
+   "tohum": 5003017,
+   "ok": true,
+   "kod": null,
+   "not": "savaş başı"
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":0,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101554000,
+   "tohum": 5003018,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":1,\"c\":[\"w_basic\",2]}",
+   "zaman": 1796101557000,
+   "tohum": 5003019,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":2,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101560000,
+   "tohum": 5003020,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":3,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101563000,
+   "tohum": 5003021,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.act\",\"id\":7,\"i\":4,\"c\":[\"w_basic\",3]}",
+   "zaman": 1796101566000,
+   "tohum": 5003022,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"battle.finish\",\"id\":7,\"actions\":[[\"w_basic\",2],[\"w_basic\",2],[\"w_basic\",3],[\"w_basic\",3],[\"w_basic\",3]]}",
+   "zaman": 1796101569000,
+   "tohum": 5003023,
+   "ok": true,
+   "kod": null,
+   "not": "bitmiş bölüme yeniden giriş: ilk bitiriş ödülü ikinci kez verilmemeli",
+   "kazandi": true,
+   "fark": {}
+  }
+ ],
+ "beklenen": {
+  "ozet": {
+   "lvl": 6,
+   "xp": 116,
+   "akce": 4304,
+   "yakut": 51,
+   "energy": 782,
+   "stones": [
+    11,
+    0,
+    0
+   ],
+   "wins": 5,
+   "tut": "done",
+   "mq": [
+    "m01",
+    "m02"
+   ],
+   "destan": [
+    "1"
+   ],
+   "olagan": 1,
+   "items": 1,
+   "battle": null
+  },
+  "durum_kanonik_sha256": "46f0e88dd065b228b364527e78308015dde8ebec768ee6524a83ae6f1c001625"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "ad": "S03_destan_I",
+ "aciklama": "Vahran Destanı I İki Taht savaşı; çift sonuç reddi; bitmiş bölüme yeniden giriş (oyun izin verir) ödülsüz olmalı; yeniden açmadan sonra da",
+ "baslangic": "kayit/kragmir_savasci_once_destan_I.json",
+ "t0": 1796101500000,
+ "tohum0": 5003000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "savas": {
+    "mode": "destan",
+    "ch": 1
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "tekrarSavas": {
+    "mode": "destan",
+    "ch": 1
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  },
+  {
+   "tekrarSavas": {
+    "mode": "destan",
+    "ch": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "ad": "S04_destan_IV_bulmaca",
+ "aciklama": "Elentha büyücü · Vahran Destanı IV Sözün Bedeli (bulmaca): önce yanlış cevap (bedelsiz ret), sonra istemcinin gösterdiği sorulara doğru cevap; ikinci çözüm ret",
+ "motor": "Node (web shared, aday 15e0e4a8)",
+ "ortam": "Unity DunyaOrtami: rand=rng(tohum), nonce=rng(tohum^0x5bd1e995), bots/kor açık, guard/dev kapalı, acct=local",
+ "baslangic": {
+  "dosya": "kayit/elentha_buyucu_once_destan_IV.json",
+  "sha256": "33d2abc7a70c302c9e5a333546870f9829f7cb97b109641f83d72f6f02238c39",
+  "v": 2
+ },
+ "komutlar": [
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101803000,
+   "tohum": 5004001,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"destan.solve\",\"id\":4,\"picks\":[0,1,2]}",
+   "zaman": 1796101806000,
+   "tohum": 5004002,
+   "ok": false,
+   "kod": "wrong",
+   "not": "yeniden giriş/ikinci talep",
+   "cuzdanAyni": true
+  },
+  {
+   "json": "{\"type\":\"destan.solve\",\"id\":4,\"picks\":[2,0,1]}",
+   "zaman": 1796101809000,
+   "tohum": 5004003,
+   "ok": true,
+   "kod": null
+  },
+  {
+   "json": "{\"type\":\"destan.solve\",\"id\":4,\"picks\":[2,0,1]}",
+   "zaman": 1796101812000,
+   "tohum": 5004004,
+   "ok": true,
+   "kod": null,
+   "not": "yeniden giriş/ikinci talep",
+   "cuzdanAyni": true
+  },
+  {
+   "yeniden_ac": 1,
+   "kayit_sha256": "b28622854d6e66382b7f5cd23a031e8cd30288327b01ce99ef7dd68f5f34c279"
+  },
+  {
+   "json": "{\"type\":\"ping\"}",
+   "zaman": 1796101815000,
+   "tohum": 5004005,
+   "ok": true,
+   "kod": null
+  }
+ ],
+ "beklenen": {
+  "ozet": {
+   "lvl": 25,
+   "xp": 285,
+   "akce": 88160,
+   "yakut": 186,
+   "energy": 2613,
+   "stones": [
+    52,
+    10,
+    1
+   ],
+   "wins": 82,
+   "tut": "done",
+   "mq": [
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m09",
+    "m10",
+    "m11",
+    "m12",
+    "m13",
+    "m16",
+    "m21",
+    "m25",
+    "m26",
+    "m27",
+    "m29"
+   ],
+   "destan": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "olagan": 34,
+   "items": 9,
+   "battle": null
+  },
+  "durum_kanonik_sha256": "94190f1843a7b3b5eaa82b9e4c92f7b25e8c54c0cc01c48384af43202fe63a86"
+ }
+}

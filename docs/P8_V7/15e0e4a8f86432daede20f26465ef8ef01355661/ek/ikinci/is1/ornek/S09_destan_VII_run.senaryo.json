@@ -1,0 +1,44 @@
+{
+ "ad": "S09_destan_VII_run",
+ "aciklama": "Kragmir savaşçı · Vahran Destanı VII Taşın Sırrı: rün bulmacası + Mareşal Marven savaşı; çift sonuç; bitmiş bölüme yeniden giriş ödülsüz",
+ "baslangic": "kayit/kragmir_savasci_once_destan_VII.json",
+ "t0": 1796102100000,
+ "tohum0": 5009000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "cmd": {
+    "type": "destan.solve",
+    "id": 7,
+    "picks": [
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "savas": {
+    "mode": "destan",
+    "ch": 7
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "tekrarSavas": {
+    "mode": "destan",
+    "ch": 7
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "ad": "S05_meydan_m13",
+ "aciklama": "Ana görev m13 Meydana Çık: Meydan listesi (yapay rakipler) ve ilk Meydan savaşı; çift sonuç",
+ "baslangic": "kayit/kragmir_savasci_once_meydan_m13.json",
+ "t0": 1796101600000,
+ "tohum0": 5005000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "cmd": {
+    "type": "arena.list"
+   }
+  },
+  {
+   "savas": {
+    "mode": "arena",
+    "opp": 0
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "cmd": {
+    "type": "mq.claim",
+    "id": "m13"
+   }
+  },
+  {
+   "tekrar": {
+    "type": "mq.claim",
+    "id": "m13"
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "ping": 1
+  }
+ ]
+}
