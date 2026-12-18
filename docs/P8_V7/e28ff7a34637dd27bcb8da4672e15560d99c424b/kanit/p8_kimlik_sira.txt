@@ -1,0 +1,4 @@
+{"betik":"p8_kimlik_sira","gecti":6,"kaldi":0,"ascii_cift_ornek":1059090,"kimlik":360}
+rc=0
+{"betik":"p8_kimlik_sira","gecti":6,"kaldi":0,"ascii_cift_ornek":1059090,"kimlik":360}
+tr_TR rc=0

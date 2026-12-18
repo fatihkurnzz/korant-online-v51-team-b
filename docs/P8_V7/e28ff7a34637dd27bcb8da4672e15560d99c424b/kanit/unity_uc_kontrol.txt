@@ -1,0 +1,17 @@
+rc_esitle=0
+js_esitle --denetle: 80 dosya güncel
+rc_denetle=0
+efekt_eslemesi.json güncel (476 anahtar, 65 tanım, 22 şerit)
+rc_efekt=0
+SONUÇ: GEÇTİ (hepsi bit bit aynı)
+rc_MotorTest=0
+143530 denetim, 7.1 sn
+SONUÇ: GEÇTİ
+rc_SavasTest=0
+2738 denetim, 0 hata (2.5 sn)
+SONUÇ: GEÇTİ
+rc_EfektTest=0
+Passed!  - Failed:     0, Passed:   189, Skipped:     0, Total:   189, Duration: 401 ms - ArayuzTest.dll (net8.0)
+rc_ArayuzTest=0
+Passed!  - Failed:     0, Passed:    56, Skipped:     0, Total:    56, Duration: 465 ms - SavasArayuzTest.dll (net8.0)
+rc_SavasArayuzTest=0

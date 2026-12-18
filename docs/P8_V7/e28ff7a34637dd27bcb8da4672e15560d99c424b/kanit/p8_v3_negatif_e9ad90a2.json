@@ -1,0 +1,37 @@
+{
+ "not": "Negatif kontrol: ayni test e9ad90a2 temiz kopyasinda (duzeltme oncesi), ocak, 667x375",
+ "adim": {
+  "baskent": true,
+  "a2_02": false,
+  "neon_v3_03": false,
+  "neon_v3_02": false,
+  "hatasiz": true
+ },
+ "gorev": {
+  "m06": "Örs",
+  "m35": "Örs"
+ },
+ "canta": [
+  {
+   "c": "ivinfo",
+   "sw": 248,
+   "cw": 248
+  },
+  {
+   "c": "ivbody ivfit",
+   "sw": 325,
+   "cw": 248
+  },
+  {
+   "c": "ivmeta",
+   "sw": 325,
+   "cw": 248
+  }
+ ],
+ "engel": {
+  "cx": 624.28125,
+  "cy": 33.75,
+  "ust": "tblk p8-test",
+  "kapandi": false
+ }
+}

@@ -1,0 +1,7 @@
+MotorTest_resim|dotnet run -c Release --project unity/tools/MotorTest -- --resim|0|19
+SavasTest|dotnet run -c Release --project unity/tools/SavasTest|0|26
+SavasArayuzTest|dotnet test -c Release unity/tools/SavasArayuzTest|0|9
+MotorTest|dotnet run -c Release --project unity/tools/MotorTest|0|214
+EfektTest|dotnet run -c Release --project unity/tools/EfektTest|0|6
+ArayuzTest|dotnet test -c Release unity/tools/ArayuzTest|0|4
+deney_MotorTest|0|212

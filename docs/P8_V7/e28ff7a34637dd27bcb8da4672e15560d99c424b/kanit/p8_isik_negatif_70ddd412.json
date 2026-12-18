@@ -1,0 +1,9 @@
+{
+ "kademe": [
+  "high",
+  "mid"
+ ],
+ "hata": "Cannot read properties of undefined (reading 'position')",
+ "err": [],
+ "ok": false
+}

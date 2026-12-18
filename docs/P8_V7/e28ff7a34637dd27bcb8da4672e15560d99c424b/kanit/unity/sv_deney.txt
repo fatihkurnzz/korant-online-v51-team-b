@@ -1,0 +1,1 @@
+{"tabanlar":["w:sword:0","w:sword:3","a:warrior:2:helm","j:ring:2"],"toplam":1600,"fark":1186,"ornek":{"b":"w:sword:0","g":1,"id":1,"web":"[{\"k\":\"crit\",\"v\":0.0228,\"up\":0,\"at\":[]},{\"k\":\"hpPct\",\"v\":0.0324,\"up\":0,\"at\":[]}]","unity":"[{\"k\":\"spd\",\"v\":2,\"up\":0,\"at\":[]},{\"k\":\"pwrPct\",\"v\":0.0324,\"up\":0,\"at\":[]}]"}}

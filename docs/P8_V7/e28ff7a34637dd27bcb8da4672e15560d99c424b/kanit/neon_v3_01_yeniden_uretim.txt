@@ -1,0 +1,32 @@
+NEON-V3-01 yeniden üretme denemeleri (Fable geliştirici kanıtı; bağımsız değil)
+Ortam: Chromium (Playwright), 667x375, hasTouch, yerel kip, yeni Elentha (sancak) karakteri; sunulan paket: e9ad90a2 + bu adayın kalıcılık/CSS değişiklikleri (pk-oyun-cac1f8e698), fx.js koruması öncesi.
+Betikler: scratchpad oto12.js / ototog.js / ototog2.js (test/tarayici/ilerleme.js bekçisiyle; zaman tavanı yok)
+
+== tog_low.json
+  1-1 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-3 tamam= True zafer= True js_hata= 0
+== tog_high.json
+  1-1 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-3 tamam= True zafer= True js_hata= 0
+== tog_og.json
+  1-1 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+
+Ek koşular (aynı oturum): dd_oto=1 hız 3 öğretici atlanmış 1-1,1-2,1-2 → zafer, hata 0; OGRETICI=1 → zafer, hata 0; OGRETICI=1 HIZ=1 1-1,1-2x3,1-3 → zafer, hata 0; aç/kapa TOG=400 hız 1 ve 3 (1-1,1-2,1-2,1-3) → zafer, hata 0.
+Sonuç: yeniden üretilemedi. Hata satırı (fa0c9c20 paketi pk-oyun-81bdbaaa3c.js:330) fx.js modülüne düşüyor; o satırdaki .position erişimlerinden korumasız olanı yalnız orientAlong (şimşek levhası). 83c66c0c'de orientAlong eksik levha/uç noktada döner.
+
+--- DÜZELTME (18.12.2026, e28ff7a34637dd27bcb8da4672e15560d99c424b) ---
+Yukarıdaki "tek korumasız erişim orientAlong" tespiti YANLIŞTI. Gerçek kök neden js/fx.js
+flashLight: grafik kademesi savaş içinde düşünce rebuildLights ışık dizisini kısaltıyor,
+lcur imleci eski boyda kalıyor, lights[lcur] tanımsız → "reading 'position'".
+Deterministik yeniden üretim: test/tarayici/p8_isik.js (yüksek → 3 parlama → orta → parlama).
+  70ddd412 (düzeltmesiz): rc 1, "Cannot read properties of undefined (reading 'position')"
+    → kanit/p8_isik_negatif_70ddd412.json
+  e28ff7a3 (düzeltmeli): rc 0 → kanit/p8_isik.json
+Sabit kademeli akış denemeleri bu yüzden hatasızdı; hata yalnız kademe değişiminde (Otomatik
+grafik yavaş cihazda ya da Ayarlar'dan elle) oluşur.

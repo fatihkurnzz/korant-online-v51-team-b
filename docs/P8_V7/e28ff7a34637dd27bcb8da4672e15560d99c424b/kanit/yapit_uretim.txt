@@ -1,0 +1,20 @@
+   "img/p35/fx-ui.webp",
+   "img/p35/v13-ek.webp",
+   "img/p35/v13-ocak.webp",
+   "img/p35/v13-ortak.webp",
+   "img/p35/v13-sancak.webp",
+   "img/p35/v15-giris.webp",
+   "img/p35/v15-mekan.webp",
+   "img/p35/v15-ocak.webp",
+   "img/p35/v15-olustur.webp",
+   "img/p35/v15-ortak.webp",
+   "img/p35/v15-portre-ocak.webp",
+   "img/p35/v15-portre-sancak.webp",
+   "img/p35/v15-pve.webp",
+   "img/p35/v15-sancak.webp",
+   "img/p35/v16-kit.webp",
+   "img/p35/v16-ortak.webp"
+  ]
+ },
+ "belge": "docs/fable/YAPIT_DERLEMESI.md tabloları güncellendi"
+}

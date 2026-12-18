@@ -81,3 +81,5 @@ Kaynaklar: `team-b/p8-v7-neon` → `docs/P8_V7/fa0c9c2003acf70952ef6fe85de6e5fad
 
 Nihai kabul ilan edilmez.
 
+
+> **Tarihsel (18.12.2026):** Bu dizin yerini `e28ff7a3` adayına bıraktı (NEON-V3-01 kök neden düzeltmesi). Güncel kayıt `docs/P8_V7/e28ff7a34637dd27bcb8da4672e15560d99c424b/`. Buradaki "orientAlong tek korumasız erişim" tespiti yanlıştır.

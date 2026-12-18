@@ -1,0 +1,40 @@
+   "MiB": 59.69
+  },
+  {
+   "parti": "parti_2.json",
+   "dosya": 69,
+   "MiB": 59.34
+  },
+  {
+   "parti": "parti_3.json",
+   "dosya": 96,
+   "MiB": 58.05
+  },
+  {
+   "parti": "parti_4.json",
+   "dosya": 66,
+   "MiB": 46.88
+  }
+ ],
+ "en_buyuk": [
+  "img/r4/astra.webp",
+  9.22
+ ],
+ "gizli_bilgi": 0,
+ "zararsiz": 0,
+ "basvuru_eksik": 0,
+ "yeniden_uretim": {
+  "ayni": true,
+  "fark": []
+ },
+ "manifest_sha256": "4b264312769148b57516ada723b00707fbca51cced4d7652e693c03edad760cd",
+ "hata": []
+}
+{"race":"sancak","boyut":"1280x800","kip":"normal","gecti":true,"sure_sn":148.1,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"1280x800","kip":"normal","gecti":true,"sure_sn":175.2,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"sancak","boyut":"667x375","kip":"normal","gecti":true,"sure_sn":112.8,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"667x375","kip":"normal","gecti":true,"sure_sn":104.1,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"sancak","boyut":"390x844","kip":"normal","gecti":true,"sure_sn":110.2,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"390x844","kip":"normal","gecti":true,"sure_sn":114.5,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"667x375","kip":"kati","gecti":true,"sure_sn":110,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"tarayici":"GEÇTİ","kosu":7,"gecen":7}
