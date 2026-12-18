@@ -9,7 +9,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         enum Kaldirma { Yok, Sat, Parcala }
-        [Serializable] class KomutAdi { public string type,mode; public int n; }
+        [Serializable] class KomutAdi { public string type,mode; public int n; public bool charm,ember; }
         [Serializable] class AvSonucu { public bool win,done; public int akce,xp,levels; public string via; }
         [Serializable] class DukkanSonucu { public int n,price,have,akce,ore,left; }
         [Serializable] class MekanSonucu { public int energy,up,lv,xp,cost,price; public string active; }
@@ -42,7 +42,7 @@ namespace Korant.Sahne
         Sayfa icerik;
         string secilenGorev;
         readonly TekOnay<Secenek> bekleyen=new TekOnay<Secenek>();
-        [Serializable] class EsyaSonucu { public int akce,toz,from,plus; public int[] tas; public string @out; }
+        [Serializable] class EsyaSonucu { public int akce,toz; public int[] tas; }
         GameObject vazgec;
         readonly System.Collections.Generic.Stack<(string key,int ilk)> gecmis=new System.Collections.Generic.Stack<(string,int)>();
         RawImage zemin;
@@ -748,7 +748,7 @@ namespace Korant.Sahne
                 return;
             }
             kayitDurumu=r.DurumJson;
-            var orsSonucu=tur=="anvil.upgrade" ? JsonUtility.FromJson<EsyaSonucu>(r.SonucJson) : null;
+            var orsSonucu=tur=="anvil.upgrade" ? JsonUtility.FromJson<OrsSonucu>(r.SonucJson) : null;
             string sonucKodu=orsSonucu?.@out;
             bool basarili=Korant.Arayuz.ZiyaretSesi.IslemBasarili(tur,sonucKodu);
             ses.Ziyaret.Islem(tur,basarili,YerelSes.An);
@@ -922,15 +922,15 @@ namespace Korant.Sahne
             if(kapandi) return;
             if(tur=="item.equip") bildirim.text="Kuşanıldı"+(string.IsNullOrEmpty(s.etiket)?"":" · "+s.etiket);
             else if(tur=="item.unequip") bildirim.text="Eşya çıkarıldı.";
+            else if(orsSonucu!=null)
+            {
+                if(dunya.Guncel(r)) bildirim.text=orsSonucu.Bildirim(s.esyaId,islem.charm,islem.ember);
+            }
             else if(s.esyaId>0 && !string.IsNullOrEmpty(s.uyari))
             {
                 var sonuc=JsonUtility.FromJson<EsyaSonucu>(r.SonucJson);
                 if(s.kaldirma==Kaldirma.Sat) bildirim.text="Satıldı · +"+sonuc.akce+" Akçe";
                 else if(s.kaldirma==Kaldirma.Parcala) bildirim.text=s.parcalaBedeli.Sonuc(sonuc.toz,sonuc.akce,sonuc.tas);
-                else bildirim.text=(sonuc.@out switch {
-                    "ok"=>"Güçlendirme başarılı", "drop"=>"Seviye düştü",
-                    "safe"=>"Muska korudu", _=>"Güçlendirme başarısız"
-                })+" · +"+sonuc.from+" › +"+sonuc.plus;
             }
             else if(tur=="online.claim") bildirim.text="Sandık ödülünü aldın.";
             else if(tur=="clan.accept") bildirim.text=JsonUtility.FromJson<BasvuruSonucu>(r.SonucJson)?.gone==true?

@@ -208,8 +208,9 @@ namespace Korant.Sahne
             Malzeme(ilkTercih,"Uğur Muskası","Kaybı önle",orsTeklifi.muska,muska,orsTeklifi.Bul(!muska,koz)!=null);
             Malzeme(ikinciTercih,"Tav Közü","Şansı artır",orsTeklifi.koz,koz,orsTeklifi.Bul(muska,!koz)!=null);
             esyaOnayOzet.text=orsTeklifi.ozet+"\n"+deneme.olasilik;
-            bildirim.text=orsTeklifi.Uyari(icerik.rows.Length,i=>icerik.rows[i].esyaId,i=>icerik.rows[i].ors);
             bool yeterli=orsTeklifi.Onaylanabilir;
+            bildirim.text=yeterli?deneme.bilgi:
+                orsTeklifi.Uyari(icerik.rows.Length,i=>icerik.rows[i].esyaId,i=>icerik.rows[i].ors);
             onay.GetComponent<Button>().interactable=yeterli;
             // Seçenekleri asıl satıra yazma. Vazgeçip tekrar açıldığında sarf seçilmemiş olur.
             bekleyen.Ac(new Secenek {esyaId=seciliEsya, uyari=esyaOnayOzet.text, komut=yeterli?deneme.komut:""});

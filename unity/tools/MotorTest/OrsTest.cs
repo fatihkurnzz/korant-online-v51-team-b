@@ -92,13 +92,14 @@ static class OrsTest
                 Kontrol(r.Tamam,halk+" "+r.Kod);
                 var sonuc=JsonNode.Parse(r.SonucJson);
                 var durum=JsonNode.Parse(r.DurumJson);
-                string Yuzde(double oran)=>"%"+(Math.Floor(oran*1000+.5)/10)
+                string Yuzde(double oran)=>"%"+(Math.Floor(oran*10000+.5)/100)
                     .ToString(System.Globalization.CultureInfo.InvariantCulture).Replace('.',',');
                 double sans=(double)sonuc["chance"], kayip=(double)sonuc["odds"]["drop"];
-                Kontrol(secim.olasilik.Contains("Başarı "+Yuzde(sans)) &&
+                double kalir=(double)sonuc["odds"]["stay"];
+                Kontrol(secim.olasilik.Contains("Başarı "+Yuzde(sans)+" ·") &&
                     secim.olasilik.Contains("Sis")==sisli &&
-                    (kayip>0?secim.olasilik.Contains("Seviye kaybı "+Yuzde(kayip)):
-                        secim.olasilik.Contains("Muska koruması")),"Gösterilen olasılık "+secim.olasilik);
+                    (kayip>0?secim.olasilik.EndsWith("Seviye kaybı "+Yuzde(kayip)+" (+8)"):
+                        secim.olasilik.EndsWith("Muska koruması "+Yuzde(kalir)+" (+9)")),"Gösterilen olasılık "+secim.olasilik);
                 Kontrol((int)durum["charms"]==(secim.muska?0:1) && (int)durum["embers"]==(secim.koz?0:1)
                     && (int)durum["akce"]==500000-(int)sonuc["fee"] && (int)durum["stones"][0]==50-(int)sonuc["stones"]
                     && sade.ozet.Contains((int)sonuc["fee"]+" Akçe") && sade.ozet.Contains((int)sonuc["stones"]+" Kaba"),
@@ -107,6 +108,60 @@ static class OrsTest
                     (int)durum["items"][15]["p"]==(secim.muska?9:8) && (int)durum["items"][9]["p"]==9,
                     "Seçili örnek dışındaki eşyalar "+r.SonucJson);
             }
+            Kontrol(Teklif(sonra).Bul(false,false).olasilik=="Sis · Başarı %15,75 · Seviye kaybı %84,25 (+8)" &&
+                Teklif(sonra).Bul(false,false).bilgi.Contains("Sis olmasa başarı %15.") &&
+                Teklif(sonra).Bul(true,true).bilgi.Contains("Sis olmasa başarı %18.") &&
+                Teklif(once,105).Bul(false,false).olasilik=="Başarı %60 · Aynı kalır %40 (+5)" &&
+                Teklif(sonra,103).Bul(false,true).bilgi=="Başarı kesin.","Sis, köz ve zararsız başarısızlık");
+
+            // On altı aynı simge arasından birinci veya sonuncu örnek sıra değiştiriyor.
+            void Donus(int id,int arti,bool muska,bool koz,string kod,string aciklama,int hedef,int sayfa)
+            {
+                var kayit=depo.DeepClone();
+                var kisi=kayit["players"][0]["state"];
+                foreach(var parca in kisi["items"].AsArray()) parca["p"]=arti;
+                motor.DepoYukle(kayit.ToJsonString());
+                var denemeOrtami=new DunyaOrtami { Simdi=sis-1, Tohum=1, Botlar=false };
+                var sira=new CantaSirasi();
+                sira.Degistir(true); // Silah
+                void Cantada(string durum,int donus,int beklenen)
+                {
+                    var canta=JsonNode.Parse(motor.Menu(durum,"canta",denemeOrtami.Simdi,sira.Sorgu(donus)));
+                    var liste=canta["rows"].AsArray();
+                    int Bul(int i)=>(int)liste[i]["esyaId"];
+                    int no=Canta.EsyaSayfasi(liste.Count,1-beklenen,id,Bul);
+                    int n=Canta.Secim(liste.Count,no,id,Bul);
+                    Kontrol(!(bool)canta["cantaHepsi"] && no==beklenen && n>=0 &&
+                        Bul(no*Canta.Kapasite+n)==id,"Çanta seçimi "+kod);
+                }
+                int ilkSayfa=(id-100)/Canta.Kapasite;
+                Cantada(kisi.ToJsonString(),0,ilkSayfa);
+                var panel=JsonNode.Parse(motor.Menu(kisi.ToJsonString(),"anvil",denemeOrtami.Simdi));
+                Kontrol(Sec(panel,id)==(id,ilkSayfa),"Örs giriş sayfası "+kod);
+                var teklif=Teklif(panel,id).Bul(muska,koz);
+                var yanit=motor.Gonder(1,teklif.komut,denemeOrtami);
+                Kontrol(yanit.Tamam,"Deneme "+yanit.Kod);
+                var sonuc=JsonSerializer.Deserialize<OrsSonucu>(yanit.SonucJson,Alanlar);
+                var metin=sonuc.Bildirim(id,muska,koz);
+                var yeni=JsonNode.Parse(yanit.DurumJson);
+                Kontrol(sonuc.@out==kod && sonuc.from==arti && sonuc.plus==hedef &&
+                    (int)yeni["akce"]+sonuc.fee==500000 && (int)yeni["stones"][0]+sonuc.stones==50 &&
+                    metin.StartsWith("#"+id+" · "+aciklama+" · ") && metin.Contains("+"+arti+" › +"+hedef) &&
+                    metin.Contains("Harcanan "+sonuc.fee+" Akçe · "+sonuc.stones+" taş") &&
+                    metin.Contains("1 muska")==muska && metin.Contains("1 köz")==koz,"Örs sonucu "+kod+" "+metin);
+                Kontrol(yeni["items"].AsArray().All(x=>(int)x["p"]==((int)x["id"]==id?hedef:arti)),
+                    "Aynı simgeden yanlış parça değişti");
+                string sonrasi=motor.DepoJson();
+                panel=JsonNode.Parse(motor.Menu(yanit.DurumJson,"anvil",denemeOrtami.Simdi));
+                Kontrol(Sec(panel,id)==(id,sayfa),"Örs sonuç sayfası "+kod);
+                Cantada(yanit.DurumJson,id,sayfa);
+                Kontrol(motor.DepoJson()==sonrasi,"Dönüşte ikinci kez harcama");
+            }
+            Donus(115,3,false,true,"ok","Güçlendirme başarılı",4,0);
+            Donus(100,9,false,false,"drop","Seviye düştü",8,1);
+            Donus(115,9,true,true,"safe","Muska korudu",9,1);
+            Donus(100,5,false,false,"fail","Seviye değişmedi",5,0);
+            Console.WriteLine($"T19/T41 · {halk}, dört sonuç, iki yönlü sayfa değişimi, örnek ve tek ödeme GEÇTİ");
             p["charms"]=0;
             p["embers"]=0;
             var yetersiz=Teklif(Panel(sis));

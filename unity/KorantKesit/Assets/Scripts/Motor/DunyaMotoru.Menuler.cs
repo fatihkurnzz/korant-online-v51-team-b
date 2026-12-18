@@ -71,16 +71,23 @@ function orsTeklifi(p,it,ad,now) {
     tas<n?(n-tas)+' '+STONES[g].name+' eksik.':p.akce<fee?(fee-p.akce)+' Akçe eksik.':'';
   const ozet=ad+' › +'+(it.p+1)+' · #'+it.id+'\n'+fee+' Akçe · '+n+' '+STONES[g].name+' (elde '+tas+')';
   const denemeler=[];
-  const yuzde=x=>'%'+String(Math.round(x*1000)/10).replace('.',',');
+  // Sisli havada %15,75 gibi oranlar var. İki sonucu da onda bire yuvarlamak toplamı bozabilir.
+  const yuzde=x=>'%'+String(Math.round(x*10000)/100).replace('.',',');
   for(const charm of [false,true]) {
     if(charm && (it.p<=SAFE_PLUS || muska<1)) continue;
     for(const ember of [false,true]) {
       if(ember && (UP_CHANCE[it.p]>=1 || koz<1)) continue;
       const o=upOdds(it,{charm,ember,fog});
-      const olasilik=(fog?'Sis · ':'')+'Başarı '+yuzde(o.ok)+(o.drop?' · Seviye kaybı '+yuzde(o.drop):
-        o.safe?' · Muska koruması':o.stay?' · Seviye kaybı yok':'');
+      const normal=fog?upOdds(it,{charm,ember}).ok:o.ok;
+      const olasilik=(fog?'Sis · ':'')+'Başarı '+yuzde(o.ok)+(o.drop?
+        ' · Seviye kaybı '+yuzde(o.drop)+' (+'+Math.max(SAFE_PLUS,it.p-1)+')':
+        o.stay?(o.safe?' · Muska koruması ':' · Aynı kalır ')+yuzde(o.stay)+' (+'+it.p+')':'');
+      const bilgi=(o.ok>normal?'Sis olmasa başarı '+yuzde(normal)+'. ':'')+
+        (o.drop?'Eşya yok olmaz. En fazla bir seviye kaybeder.':
+         o.safe?'Muska harcanır ve seviye kaybını önler.':
+         o.stay?'Başarısız denemede seviye düşmez.':'Başarı kesin.');
       const komut=JSON.stringify({type:'anvil.upgrade',id:it.id,charm,ember});
-      denemeler.push({muska:charm,koz:ember,olasilik,komut});
+      denemeler.push({muska:charm,koz:ember,olasilik,bilgi,komut});
     }
   }
   return {muska,koz,eksik,ozet,denemeler,tasEksik:p.lvl>=UNLOCK.anvil && tas<n};

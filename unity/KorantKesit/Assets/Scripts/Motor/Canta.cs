@@ -202,7 +202,25 @@ namespace Korant.Motor
     public sealed class OrsDenemesi
     {
         public bool muska, koz;
-        public string olasilik, komut;
+        public string olasilik, bilgi, komut;
+    }
+
+    [Serializable]
+    public sealed class OrsSonucu
+    {
+        public string @out;
+        public int from,plus,fee,stones;
+
+        // Yeniden sıralanan listeden okuma. Bedel yanıttan, sarflar gönderilmiş komuttan gelir.
+        public string Bildirim(int id,bool muska,bool koz)
+        {
+            string sonuc=@out switch {
+                "ok"=>"Güçlendirme başarılı", "drop" or "break"=>"Seviye düştü",
+                "safe"=>"Muska korudu", "fail"=>"Seviye değişmedi", _=>"Örs sonucu"
+            };
+            return "#"+id+" · "+sonuc+" · +"+from+" › +"+plus+
+                "\nHarcanan "+fee+" Akçe · "+stones+" taş"+(muska?" · 1 muska":"")+(koz?" · 1 köz":"");
+        }
     }
 
     [Serializable]
