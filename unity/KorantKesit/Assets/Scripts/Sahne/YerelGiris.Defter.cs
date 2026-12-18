@@ -222,6 +222,7 @@ namespace Korant.Sahne
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             if(ayrinti!=null && ayrinti==orsBilgisi) { OrsSecimineDon(); return; }
             if(donanim!=null && kusanma!=null) { KusanmaSecimineDon(); return; }
+            if(topluListe.activeSelf) { TopluOnayaDon(); return; }
             if(donanim!=null || ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
             if(toplu!=null) { TopluKapat(); Doldur(); return; }
             if(bolum=="ilan" && pazarArama.AltSayfa) { Calistir(()=>PazarSuz("pazar:liste")); return; }
@@ -737,7 +738,8 @@ namespace Korant.Sahne
                 s.esyaId!=seciliEsya || donanim!=null || kusanmaYuvasi<0 || kusanmaYuvasi>=kusanma.yuvalar.Length ||
                 s.komut!=kusanma.yuvalar[kusanmaYuvasi].komut))
             { await KusanmaYenile(); return; }
-            if(s.topluBedel!=null && (toplu==null || topluKayit!=kayitDurumu || bolum!="canta"))
+            if(s.topluBedel!=null && (toplu==null || topluKayit!=kayitDurumu || bolum!="canta" ||
+                topluListe.activeSelf || !toplu.AyniSecim(s.topluBedel)))
             {
                 TopluKapat();
                 if(await Getir("canta",true,sayfa)) bildirim.text="Çanta değişti. Yeniden seçim yap.";

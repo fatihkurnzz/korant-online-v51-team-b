@@ -117,6 +117,7 @@ namespace Korant.Sahne
 
         void EsyaOnayKur(Transform p)
         {
+            TopluListeKur(p);
             esyaOnayOzet=Yazi(p,"",.055f,.606f,.89f,.216f,24);
             ilkTercih=EsyaTusu(p,"İlk tercih",.055f,.445f,.43f,Canta.GezintiBoy,
                 ()=>TercihSec(0));
@@ -131,6 +132,8 @@ namespace Korant.Sahne
 
         void EsyaOnayKapat()
         {
+            topluListe.SetActive(false);
+            secilenlerTus.SetActive(false);
             kusanma=null;
             kusanmaYuvasi=-1;
             kusanmaKaydi=null;

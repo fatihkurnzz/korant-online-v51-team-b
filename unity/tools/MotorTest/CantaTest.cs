@@ -67,6 +67,7 @@ static class CantaTest
         Kontrol(toplu["cantaBakiye"]==null && toplu["cantaBilgi"]==null,"Toplu seçimde bedel alanı");
         var satir=toplu["rows"].AsArray();
         var parcalar=satir.Select(x=>x["coklu"].Deserialize<TopluParca>(ayar)).ToArray();
+        for(int i=0;i<parcalar.Length;i++) parcalar[i].ad=(string)satir[i]["ad"];
         Kontrol(parcalar.Length==119 && parcalar.All(x=>x.id!=1) &&
             satir.All(x=>(int)x["esyaId"]==(int)x["coklu"]["id"]),"Takılı eşya veya yanlış örnek");
         var secim=new TopluSecim(parcalar);
@@ -82,9 +83,31 @@ static class CantaTest
         secim.Degistir(6);
         secim.Degistir(3);
         var ids=Enumerable.Range(2,119).Except(new[]{3,4,6,7,8}).Concat(new[]{6,3}).ToArray();
+        // İki yüzüğü son sayfada incele. Gerçek komut yalnız kalan örnekleri içermeli.
+        secim.Degistir(8);
+        secim.Degistir(7);
+        var eski=secim.Teklif(true);
+        Kontrol(secim.SonSayfa==29 && secim.AyniSecim(eski) && secim.Satir(29,2)==null &&
+            secim.Satir(30,0)==null && secim.Satir(0,4)==null && secim.Satir(-1,0)==null,"Liste sınırları");
+        for(int i=0;i<eski.Komut.ids.Length;i++)
+        {
+            var x=secim.Satir(i/4,i%4);
+            Kontrol(x.id==eski.Komut.ids[i] && !string.IsNullOrEmpty(x.ad) &&
+                x.Ozet(true).Contains("#"+x.id+" · ") && x.Ozet(true).Contains(x.ad) &&
+                x.Ozet(true).EndsWith(x.akce+" Akçe") && x.Ozet(false).EndsWith(x.bedel.Onizleme()) &&
+                x.Ozet(false).Contains(" · Özel · ")==(x.grup==0),"Liste sırası ve bedel "+i);
+        }
+        var yuzuk=secim.Satir(29,0);
+        Kontrol(yuzuk.id==8 && secim.SecimdenCikar(8) && !secim.SecimdenCikar(8) &&
+            !secim.SecimdenCikar(1) && secim.Satir(29,0).id==7 && !secim.AyniSecim(eski) &&
+            secim.Teklif(true).Akce==eski.Akce-yuzuk.akce,"Yalnız seçilen yüzüğü çıkar");
+        secim.Degistir(8);
+        Kontrol(!secim.AyniSecim(eski) && secim.SecimdenCikar(8) && secim.SecimdenCikar(7) &&
+            secim.SonSayfa==28 && secim.Satir(29,0)==null && motor.DepoJson()==ilk,"Aynı adet farklı sıra ve boşalan sayfa");
         var satis=secim.Teklif(true);
         var parcala=secim.Teklif(false);
         secim.Grup(0);
+        Kontrol(!secim.AyniSecim(satis) && secim.Satir(0,0)==null && secim.Teklif(false)==null,"Liste boşaldı");
         Kontrol(secim.Adet==0 && parcala.Ozel==2 && satis.Komut.ids.SequenceEqual(ids) &&
             parcala.Komut.ids.SequenceEqual(ids) && motor.DepoJson()==ilk,"Seçim sırası, kopya ve önizleme");
         foreach(var teklif in new[]{satis,parcala})
@@ -137,7 +160,7 @@ static class CantaTest
             var r=motor.Gonder(1,JsonSerializer.Serialize(new {type="item.sell",ids=yanlis}),ortam);
             Kontrol(!r.Tamam && ilk==motor.DepoJson(),"Hatalı toplu gönderimde kısmi satış");
         }
-        Console.WriteLine("T19 · 120 eşya, 116 seçili, hızlı ve elle seçim, tek onay, toplu satış ve parçalama, üç ret GEÇTİ");
+        Console.WriteLine("T19 · "+p["char"]["race"]+" · 120 eşya, 118 satır ve 30 sayfa, iki yüzüğü seçimden çıkar, 116 seçili, tek onay, toplu satış ve parçalama, üç ret GEÇTİ");
     }
 
     static void SiraSinamasi(DunyaMotoru motor,JsonNode p,long an)
@@ -289,6 +312,12 @@ static class CantaTest
                     kalan.All(x=>(int)x["id"]!=id),"Başlangıç denemesi "+sinif);
             }
             Kontrol(sabit==motor.DepoJson(),"Deneme başlangıç kaydını değiştirdi");
+            if(halk=="ocak" && cins=="f" && sinif=="warrior")
+            {
+                var ornek=JsonNode.Parse(sabit);
+                ornek["players"][0]["state"]["tut"]["end"]=ortam.Simdi;
+                TopluSinamasi(motor,ornek,new DunyaOrtami { Simdi=ortam.Simdi,Tohum=23,Botlar=false });
+            }
         }
         Console.WriteLine("T19 · İki halk, dört sınıf, iki cinsiyet ve başlangıç çantası GEÇTİ");
         motor.DepoYukle(bos);

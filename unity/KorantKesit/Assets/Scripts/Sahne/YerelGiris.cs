@@ -163,7 +163,7 @@ namespace Korant.Sahne
                 if(yerlesimIcerik && yerlesimIcerik.activeInHierarchy) YerlesimYaz();
                 // Açık onaya, yazı taslağına veya ayrıntıya dokunma. Listeye dönünce yeniden ölçülür.
                 if(defter && defter.activeSelf && icerik!=null && (bolum=="diyarHarita" || listeAdedi!=DefterDuzeni.Adet(guvenli.height)) &&
-                    !toren.Acik && !bekleyen.Bekliyor && !onay.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
+                    !toren.Acik && !bekleyen.Bekliyor && !onay.activeSelf && !topluListe.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
                     atis==null && donanim==null && ayrinti==null && !cantaAlan.activeSelf && !portreAlani.activeSelf && !kitapAlan.activeSelf && !vsAlan.activeSelf)
                 {
                     var ileti=bildirim.text;

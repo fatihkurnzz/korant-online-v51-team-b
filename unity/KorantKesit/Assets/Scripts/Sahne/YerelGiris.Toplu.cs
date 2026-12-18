@@ -14,6 +14,11 @@ namespace Korant.Sahne
         Sayfa tekCanta;
         int tekSayfa;
         string topluKayit;
+        GameObject secilenlerTus,topluListe,listeGeri,listeIleri;
+        readonly Text[] secilenSatir=new Text[TopluSecim.SatirSayisi];
+        readonly GameObject[] secimdenCikar=new GameObject[TopluSecim.SatirSayisi];
+        int topluSayfa;
+        bool topluSatis;
 
         void CantadanIlan()
         {
@@ -60,6 +65,7 @@ namespace Korant.Sahne
             {
                 var x=liste.rows[i];
                 if(x.takili || x.coklu==null || x.coklu.id!=x.esyaId) return;
+                x.coklu.ad=x.ad;
                 parcalar[i]=x.coklu;
             }
             toplu=new TopluSecim(parcalar);
@@ -121,6 +127,14 @@ namespace Korant.Sahne
         void TopluOnay(bool sat)
         {
             if(toplu==null || !cantaAlan.activeSelf || toplu.Adet==0) return;
+            topluSatis=sat;
+            topluSayfa=0;
+            TopluTeklifGoster();
+        }
+
+        void TopluTeklifGoster()
+        {
+            bool sat=topluSatis;
             var fiyat=toplu.Teklif(sat);
             string ozel=fiyat.Ozel>0?" · "+fiyat.Ozel+" işlenmiş veya eşsiz":"";
             string eylem=sat?" satılacak":" parçalanacak";
@@ -130,6 +144,79 @@ namespace Korant.Sahne
             });
             bildirim.text="Tüm sayfalardaki seçili eşyalar";
             dip.text="";
+            secilenlerTus.SetActive(true);
+        }
+
+        void TopluListeKur(Transform p)
+        {
+            secilenlerTus=EsyaTusu(p,"Seçilenler",.36f,.28f,.28f,Canta.GezintiBoy,TopluListeAc);
+            var kok=Alan(p,"Seçilen eşyalar",0,0,1,1);
+            topluListe=kok.gameObject;
+            for(int i=0;i<secilenSatir.Length;i++)
+            {
+                int n=i;
+                float y=.665f-i*.158f;
+                secilenSatir[i]=Yazi(kok,"",.055f,y,.60f,Canta.GezintiBoy,22);
+                secilenSatir[i].alignment=TextAnchor.MiddleLeft;
+                secimdenCikar[i]=EsyaTusu(kok,"Seçimden çıkar",.67f,y,.28f,Canta.GezintiBoy,()=>TopluCikar(n));
+            }
+            listeGeri=EsyaTusu(kok,"‹",.045f,.025f,.11f,Canta.GezintiBoy,()=>TopluListeGoster(topluSayfa-1));
+            listeIleri=EsyaTusu(kok,"›",.845f,.025f,.11f,Canta.GezintiBoy,()=>TopluListeGoster(topluSayfa+1));
+            EsyaTusu(kok,"Onaya dön",.67f,.025f,.165f,Canta.GezintiBoy,TopluOnayaDon);
+            topluToplam=Yazi(kok,"",.16f,.025f,.50f,Canta.GezintiBoy,21,true);
+        }
+
+        Text topluToplam;
+
+        void TopluListeAc()
+        {
+            if(toplu==null || toplu.Adet==0 || !bekleyen.Bekliyor || !secilenlerTus.activeSelf) return;
+            // Gezinirken veya seçimi değiştirirken eski harcama komutu geçersizdir.
+            OnayiGizle();
+            secilenlerTus.SetActive(false);
+            bildirim.text=dip.text="";
+            topluListe.SetActive(true);
+            TopluListeGoster(topluSayfa);
+        }
+
+        void TopluListeGoster(int no)
+        {
+            if(!topluListe.activeSelf || toplu==null || toplu.Adet==0) return;
+            esyaDokunusu.Iptal();
+            topluSayfa=Mathf.Clamp(no,0,toplu.SonSayfa);
+            konu.text=(topluSatis?"Satış":"Parçalama")+" · "+toplu.Adet+" eşya    "+(topluSayfa+1)+"/"+(toplu.SonSayfa+1);
+            topluToplam.text="Toplam · "+toplu.Teklif(topluSatis).Onizleme();
+            listeGeri.SetActive(topluSayfa>0);
+            listeIleri.SetActive(topluSayfa<toplu.SonSayfa);
+            for(int i=0;i<secilenSatir.Length;i++)
+            {
+                var x=toplu.Satir(topluSayfa,i);
+                secilenSatir[i].text=x?.Ozet(topluSatis)??"";
+                secilenSatir[i].color=x?.grup==0?Altin:Color.white;
+                secimdenCikar[i].SetActive(x!=null);
+            }
+        }
+
+        void TopluCikar(int n)
+        {
+            if(!topluListe.activeSelf || toplu==null) return;
+            var x=toplu.Satir(topluSayfa,n);
+            if(x==null || !toplu.SecimdenCikar(x.id)) return;
+            if(toplu.Adet==0) { Doldur(); return; }
+            TopluListeGoster(topluSayfa);
+        }
+
+        void TopluOnayaDon()
+        {
+            if(!topluListe.activeSelf || toplu==null) return;
+            topluListe.SetActive(false);
+            if(topluKayit!=kayitDurumu || bolum!="canta")
+            {
+                TopluKapat();
+                Calistir(()=>Getir("canta",true,sayfa));
+                return;
+            }
+            TopluTeklifGoster();
         }
     }
 }

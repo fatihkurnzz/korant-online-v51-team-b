@@ -8,6 +8,10 @@ namespace Korant.Motor
     {
         public int id,sira,grup,akce;
         public ParcalaTeklifi bedel;
+        [NonSerialized] public string ad;
+
+        public string Ozet(bool sat) => "#"+id+(grup==0?" · Özel":"")+" · "+ad+
+            "\n"+(sat?akce+" Akçe":bedel.Onizleme());
     }
 
     [Serializable]
@@ -77,6 +81,26 @@ namespace Korant.Motor
         readonly List<TopluParca> secilen=new List<TopluParca>();
         public int Adet=>secilen.Count;
         public bool Secili(int id)=>uygun.TryGetValue(id,out var x) && secilen.Contains(x);
+        public const int SatirSayisi=4;
+        public int SonSayfa=>Math.Max(0,(Adet-1)/SatirSayisi);
+
+        // Liste teklifin sırasını izler. Aynı adlı eşyaları yalnız örnek kimliği ayırır.
+        public TopluParca Satir(int sayfa,int satir)
+        {
+            if(sayfa<0 || sayfa>SonSayfa || satir<0 || satir>=SatirSayisi) return null;
+            int i=sayfa*SatirSayisi+satir;
+            return i<Adet?secilen[i]:null;
+        }
+
+        public bool SecimdenCikar(int id) => uygun.TryGetValue(id,out var x) && secilen.Remove(x);
+
+        public bool AyniSecim(TopluBedel teklif)
+        {
+            var ids=teklif?.Komut.ids;
+            if(Adet==0 || ids==null || ids.Length!=Adet) return false;
+            for(int i=0;i<Adet;i++) if(ids[i]!=secilen[i].id) return false;
+            return true;
+        }
 
         public TopluSecim(IEnumerable<TopluParca> parcalar)
         {
