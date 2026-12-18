@@ -67,7 +67,12 @@ for t in butunluk ilerleme metin adlar efekt_animasyon yashka_kimlik; do
 $NODE "$KOK/test/icerik/en_anahtar.mjs" "$OYUN" >"$LOG/icerik_en_anahtar.log" 2>&1; printf '%-44s %s\n' "icerik/en_anahtar (rapor)" "$(tail -1 "$LOG/icerik_en_anahtar.log" | cut -c1-120)" | tee -a "$LOG/ozet.txt"
 
 # 5a2) EN kaynak dizgi taraması (İÇERİK KAPANIŞI): korunan adlar ve test/dil/EN_KAPSAM_DISI.json dışında EN'de Türkçe kalan arayüz dizgisi olmamalı
-$NODE "$KOK/test/dil/en_kaynak.mjs" "$OYUN" --json "$LOG/en_kaynak.json" >"$LOG/en_kaynak.log" 2>&1 && sonuc "EN kaynak dizgi taraması" GECTI || sonuc "EN kaynak dizgi taraması" KALDI
+# P8 (18.12): 8 Ara sonrası biriken çevrilmemiş parçalar test/dil/EN_BEKLEYEN.json'da kayıtlı. Susturma değil: yeni parça KALDI;
+# yalnız kayıtlı bekleyenler kaldıysa AÇIK yazılır ve geçti SAYILMAZ (HATA=1). TR hedefi etkilenmez (parçalar TR kaynak metnidir).
+$NODE "$KOK/test/dil/en_kaynak.mjs" "$OYUN" --json "$LOG/en_kaynak.json" --bekleyen "$KOK/test/dil/EN_BEKLEYEN.json" >"$LOG/en_kaynak.log" 2>&1; rc=$?
+if [ $rc -eq 0 ]; then sonuc "EN kaynak dizgi taraması" GECTI
+elif [ $rc -eq 3 ]; then printf '%-44s %s\n' "EN kaynak dizgi taraması" "AÇIK ($(tail -1 "$LOG/en_kaynak.log" | cut -c1-80); yeni parça yok)" | tee -a "$LOG/ozet.txt"; HATA=1
+else sonuc "EN kaynak dizgi taraması (yeni çevrilmemiş parça)" KALDI; fi
 
 # 5b) Kayıt/replay uyumu (git GEREKMEZ): V11/V19/V82/V90 motorlarıyla gerçek battle.start dispatch'iyle başlamış 1024 savaş kaydı
 #     (test/uyum/kayitlar/*.json.gz) güncel motorda kendi setup.v'leriyle yeniden oynatılır; özet ve olay akışı sha256'sı aynı olmalı.
@@ -137,7 +142,11 @@ if [ "${1:-}" = tarayici ]; then
   # Bu test dosya deposunu (DD_FILE) doğrular: DATABASE_URL ortamda kalırsa sunucu kalıcı PG'ye bağlanır ve önceki koşunun kayıtlarına takılır.
   # V7: sunucu kipi tarayıcı turu, 14.12 kullanıcı kararıyla kaldırılan şifre/giriş ekranını (#giris) kullanıyor; çevrimiçi ürün V7'de
   # ertelendi. Adım çalıştırılamaz: geçti SAYILMAZ (HATA=1). Sunucu kurallarının kendisi yukarıdaki sunucu+PG testlerinde koşar.
-  printf '%-44s %s\n' "Tarayıcı sunucu kipi" "ÇALIŞTIRILAMADI (giriş ekranı kaldırıldı; çevrimiçi ürün ertelendi)" | tee -a "$LOG/ozet.txt"; HATA=1
+  # P8 (18.12) neden ayrımı: istemci derlemede yereldir (js/api-temel.js LOCAL=true, 14.12 kararı), sunucu_kip.js'in beklediği #giris formu
+  # istemcide yok; sunucu açılsa da istemci ona bağlanmaz. Sunucu kurulmaz; adım geçti SAYILMAZ. Yerine kararın üründe uygulandığını koruyan test koşar.
+  printf '%-44s %s\n' "Tarayıcı sunucu kipi" "ERTELENDİ (istemci yerel: LOCAL=true, #giris yok; çevrimiçi ürün 14.12 kararıyla ertelendi)" | tee -a "$LOG/ozet.txt"; HATA=1
+  echo "Tarayıcı sunucu kipi: ERTELENDİ — js/api-temel.js LOCAL=true (14.12.2026 kararı), test/tarayici/sunucu_kip.js #giris formunu bekliyor; geçti sayılmaz" >>"$LOG/atlanan.txt"
+  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/yerel_koruma.js" "$LOG/yerel_koruma.json" >"$LOG/yerel_koruma.txt" 2>&1 && sonuc "Tarayıcı yerel kip koruması (/api yok, LOCAL)" GECTI || sonuc "Tarayıcı yerel kip koruması" KALDI
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/ses_grafik.js" "$LOG/ses_grafik.json" >"$LOG/ses_grafik.txt" 2>&1 && sonuc "Tarayıcı ses grafiği (kısma+süzgeç, 9)" GECTI || sonuc "Tarayıcı ses grafiği" KALDI
   # V51 ses denetimi: tarayıcının çözücüsüyle 22 ortam + kısa ezgi + sprite (.ogg/.m4a) ve motorun dikiş yumuşatması; müzik akışı döngü boşluğu ölçülür (kendi Range sunucusu)
   NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" PORT=8775 node "$KOK/test/tarayici/ses_dongu.js" "$LOG/ses_dongu.json" 4 >"$LOG/ses_dongu.txt" 2>&1 && sonuc "Tarayıcı ses döngüsü (çözme, dikiş)" GECTI || sonuc "Tarayıcı ses döngüsü" KALDI

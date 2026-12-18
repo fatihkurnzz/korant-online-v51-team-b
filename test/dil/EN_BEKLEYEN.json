@@ -1,0 +1,2254 @@
+{
+ "not": "EN çevrilmemiş arayüz parçaları (8 Ara 2026 sonrası). Yalnız azalır; yeni parça KALDI.",
+ "sayi": 562,
+ "parcalar": [
+  {
+   "dosya": "js/api.js",
+   "p": "Bağlantı kurulamadı."
+  },
+  {
+   "dosya": "js/banner.js",
+   "p": "Ocağın en sıcak yeri. Yalnızca güçlüler: Başbuğ seçiminde tek ses."
+  },
+  {
+   "dosya": "js/banner.js",
+   "p": "{0} sancağı ve {1}"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Anıt hasarı sen %{4}, rakip %{5}. Anıt {6}"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Bu savaşta hız sabit"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Kapatmak için Otomatik düğmesine dokun."
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Karakterler hazırlanıyor"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Otomatik savaş açık"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Otomatik savaş açık."
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Otomatik savaş kapalı"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Sahne hazırlanıyor"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Savaşı otomatiğe almak için"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "düğmesine dokun."
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Çizimler hazırlanıyor"
+  },
+  {
+   "dosya": "js/combat.js",
+   "p": "Öğretici"
+  },
+  {
+   "dosya": "js/esya-parts.js",
+   "p": "Bu savaşta etkin direnç veya savunma delme yok."
+  },
+  {
+   "dosya": "js/esya-parts.js",
+   "p": "Saldırı türleri ›"
+  },
+  {
+   "dosya": "js/kahraman-renk.js",
+   "p": "Tam boy göster"
+  },
+  {
+   "dosya": "js/kahraman-renk.js",
+   "p": "Yakından bak"
+  },
+  {
+   "dosya": "js/main.js",
+   "p": "Grafik motoru (WebGL) başlatılamadı. Tarayıcının WebGL desteğini ve donanım hızlandırma ayarlarını denetleyip yeniden dene."
+  },
+  {
+   "dosya": "js/main.js",
+   "p": "Oyun dosyaları yüklenemedi"
+  },
+  {
+   "dosya": "js/main.js",
+   "p": "WebGL başlatılamadı"
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": ". satır,"
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": ". sütun"
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": "Hat kırıldı"
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": "Komşu iki taşı değiştirerek üçlü oluştur."
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": "Mühür taşları"
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": "Parlayan iki taşı değiştir."
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": "Renk patlaması"
+  },
+  {
+   "dosya": "js/muhur-oda.js",
+   "p": "İki komşu taşı değiştir. Aynı türden en az üç taşı hizala."
+  },
+  {
+   "dosya": "js/orman.js",
+   "p": "Kül Kurdu’na saldır"
+  },
+  {
+   "dosya": "js/orman.js",
+   "p": "Öğretici · {1}"
+  },
+  {
+   "dosya": "js/orman.js",
+   "p": "İlk ganimet ve yemin"
+  },
+  {
+   "dosya": "js/ui-ahir.js",
+   "p": "Açılabilir"
+  },
+  {
+   "dosya": "js/ui-ahir.js",
+   "p": "Halkın en yüksek yoldaş bonusu: {3}"
+  },
+  {
+   "dosya": "js/ui-ahir.js",
+   "p": "Kuşanılabilir"
+  },
+  {
+   "dosya": "js/ui-ahir.js",
+   "p": "Kuşanıldı · Çıkar"
+  },
+  {
+   "dosya": "js/ui-ahir.js",
+   "p": "{0} Ahırı"
+  },
+  {
+   "dosya": "js/ui-ahir.js",
+   "p": "{0} Yoldaşları"
+  },
+  {
+   "dosya": "js/ui-anagorev.js",
+   "p": "Görev ayrıntıları"
+  },
+  {
+   "dosya": "js/ui-anagorev.js",
+   "p": "Görev ilerlemesi"
+  },
+  {
+   "dosya": "js/ui-anagorev.js",
+   "p": "Göreve git"
+  },
+  {
+   "dosya": "js/ui-anagorev.js",
+   "p": "Önce tamamla"
+  },
+  {
+   "dosya": "js/ui-anagorev.js",
+   "p": "Önce tamamla, {1} görevini göster"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Anıt Savaşı’na gir"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Anıt ayakta kalırsa puanı yüksek taraf kazanır. Puanlar eşitse anıta daha fazla hasar veren taraf kazanır."
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Anıt her {19} rauntta canının %{20}’ini yeniler."
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Anıt yıkılırsa toplam anıt hasarının en az %50,1’ini veren taraf kazanır."
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Günlük hak bitti"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Hak {1}/{2}"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Her iki taraf da sahanın sağındaki anıta saldırabilir. Yoldaşlarını ve rakiplerini yapay zekâ yönetir."
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Her rakip 1 puan değerindedir. Düşen kahraman {18} raunt sonra tam canla döner."
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Rakip başına +{15} Şan"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Rakip başına 1 puan. Anıt düşerse hasarın en az %50,1’ini veren taraf kazanır."
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Rakip birlik · Her sınıftan bir kahraman"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Savaş hazırlığı · {0}"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Savaşa başla · 1 hak"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "Tüm kurallar"
+  },
+  {
+   "dosya": "js/ui-anit.js",
+   "p": "{16} kişilik iki takım {17} raunt oynar. Her canlı kahraman rauntta bir kere oynar."
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Ayarlar bu cihazda saklanır."
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Ayarlar hesabında saklanır."
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Cihaz hareketi zaten azaltıyor. Bu düğme oyun tercihini kaydeder."
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Dil hemen değişir; oyun yeniden açılmaz, yarım kalan işin sürer. {2}"
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Hasarı hedefin üzerinde gösterir."
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Kapalı kategori bildirim göndermez ve zil sayacına eklenmez; kayıtları listede sessiz olarak kalır. {0}"
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Köz, ışık parçacıkları ve uzak kuşlar."
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Seçimin bu cihazda saklanır."
+  },
+  {
+   "dosya": "js/ui-ayarlar.js",
+   "p": "Seçimin bu cihazda ve hesabında saklanır."
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Balık vurdu! Şimdi çek!"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Balık yakalandı ·"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Balık İskelesi"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Balıkları sat · +"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Keşfedilen türler ·"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Kova boş"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Pazara dön"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Yakalanan türler"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "yakalama · En ağır"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "İşaretçi yeşildeyken tut!"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Şamandıra batınca çek"
+  },
+  {
+   "dosya": "js/ui-balik.js",
+   "p": "Şamandırayı izle, batınca çek"
+  },
+  {
+   "dosya": "js/ui-baskin.js",
+   "p": "%{1} barajı · {2}"
+  },
+  {
+   "dosya": "js/ui-baskin.js",
+   "p": "Ayrıntılar"
+  },
+  {
+   "dosya": "js/ui-baskin.js",
+   "p": "Baskın bilgileri yükleniyor…"
+  },
+  {
+   "dosya": "js/ui-baskin.js",
+   "p": "Baskına saldır"
+  },
+  {
+   "dosya": "js/ui-baskin.js",
+   "p": "Başarı ödülleri · Baskın Ganimeti"
+  },
+  {
+   "dosya": "js/ui-baskin.js",
+   "p": "Bugünkü hakların bitti"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "4 saatte bir · 1 saat açık"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "4 saatte bir, 1 saat açık · {7} dalgada en çok yaratığı kes"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "9–10. dalgada zırh delme"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Akın Puan Sıralaması"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Akın sıralaması"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Akın · Dalga Skor Yarışı"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Akına başla"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Bu seride eşya düşmedi."
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Dalga başına {3} Bileği Taşı · {4}"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Ek ganimet yok"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Elle savaş"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Eşsiz eşya seç{6}"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Giriş koşulları zindana göre değişir. Düşmanlar seviyene göre kurulur."
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Günlük sefer hakkın bitti."
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Hazırla"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Hazırlık"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Henüz puan yok."
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Kalan savaşlar için enerjin yetmedi."
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Komşu taşları değiştir. Dörtlü tüm hattı, beşli aynı renkteki taşları kırar."
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Meydan sonucu ve ödüller"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Nessa’yı kurtar"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Puan Eşiği Ödülleri"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Puan değişimi"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Savaş hazırlığı"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Savaş koşulları"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Savaşa başla"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Sefer ödülleri"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Sefere çık"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Seçilen havuzdan karşılaşmalar kurulur. Son dalgada seçilen av izinden bir Av Kaptanı çıkar."
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Son dalgada Av Kaptanı"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Takas için aşamayı aç"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Taşları eşleştir"
+  },
+  {
+   "dosya": "js/ui-battle.js",
+   "p": "Çantan doldu."
+  },
+  {
+   "dosya": "js/ui-core.js",
+   "p": "Klan Bul ve Kur"
+  },
+  {
+   "dosya": "js/ui-destan.js",
+   "p": "Bölümler"
+  },
+  {
+   "dosya": "js/ui-diyalog.js",
+   "p": "Konuşma"
+  },
+  {
+   "dosya": "js/ui-diyalog.js",
+   "p": "Önceki replik"
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "En az {0} akçe girebilirsin."
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "En çok {0} akçe girebilirsin."
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Haftada bir kez oy verebilirsin. Onayladıktan sonra oyunu değiştiremezsin."
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Haritaya dön"
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Haritayı kapat"
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Otağa dön"
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Oy vereceğin aday"
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Seçili kademe kilitli"
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Tutar hazineden düşer, alıcının postasına gider ve deftere yazılır. İşlem geri alınamaz."
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "Ulufe payı"
+  },
+  {
+   "dosya": "js/ui-dunya.js",
+   "p": "disabled title=\"Bu bölgede seçili kademe henüz açılmadı\""
+  },
+  {
+   "dosya": "js/ui-duyuru.js",
+   "p": "Bildirim Ayarları"
+  },
+  {
+   "dosya": "js/ui-envanter.js",
+   "p": "Ekipmanı gör"
+  },
+  {
+   "dosya": "js/ui-envanter.js",
+   "p": "{0}Bu eşya {1} mı? Bu işlem geri alınamaz."
+  },
+  {
+   "dosya": "js/ui-erisim.js",
+   "p": "Küçük metinleri büyüt."
+  },
+  {
+   "dosya": "js/ui-erisim.js",
+   "p": "Nadirlik için desen, etkiler için ▲ ve ▼ kullan."
+  },
+  {
+   "dosya": "js/ui-erisim.js",
+   "p": "Oyun ölçeği %{8} · Işık, ses ve dokunma {9}"
+  },
+  {
+   "dosya": "js/ui-erisim.js",
+   "p": "Sesli ipuçları için altyazı"
+  },
+  {
+   "dosya": "js/ui-erisim.js",
+   "p": "Sesli ipuçlarını yazıyla göster."
+  },
+  {
+   "dosya": "js/ui-erisim.js",
+   "p": "Yazıları ve kenarları belirginleştir."
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Aşamaya git"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Bu bölgede eşleşen yaratık yok."
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Bu seviyede başarı kesin."
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Bu sınıfa uygun eşya yok."
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Bölgede yaratık ara"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Etkinlik yaratığı"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Eşya kaynakları"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Yaratık ara…"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "muhafızı"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "{2} kayıt, {3} eşya çeşidi. Standart ve Nadir ayrı kayıttır. Eşsizler tektir."
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "· düşme oranları"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Önceki türler"
+  },
+  {
+   "dosya": "js/ui-esya.js",
+   "p": "Özellikler"
+  },
+  {
+   "dosya": "js/ui-gorev.js",
+   "p": "Sandığı aç"
+  },
+  {
+   "dosya": "js/ui-gorev.js",
+   "p": "· Sandığı aç"
+  },
+  {
+   "dosya": "js/ui-guvenlik.js",
+   "p": "Buradan devam edersen diğer sekmedeki oyun duraklatılır."
+  },
+  {
+   "dosya": "js/ui-guvenlik.js",
+   "p": "Erişim kapalı"
+  },
+  {
+   "dosya": "js/ui-guvenlik.js",
+   "p": "Kaydını korumak için oyun bu sekmede duraklatıldı."
+  },
+  {
+   "dosya": "js/ui-guvenlik.js",
+   "p": "Yeni sürüm"
+  },
+  {
+   "dosya": "js/ui-guvenlik.js",
+   "p": "İlerlemen bu cihazda kayıtlı. Yarım kalan savaşın sonucu kayda geçmez."
+  },
+  {
+   "dosya": "js/ui-han.js",
+   "p": "Han etkisini değiştir"
+  },
+  {
+   "dosya": "js/ui-han.js",
+   "p": "Kragmir Hanı"
+  },
+  {
+   "dosya": "js/ui-han.js",
+   "p": "Mevcut süre ve savaş hakkı silinir. Yeni etki {5} dk veya {6} savaş sürer."
+  },
+  {
+   "dosya": "js/ui-hisar.js",
+   "p": "Aynı halktan, ittifakı olmayan klanlar"
+  },
+  {
+   "dosya": "js/ui-hisar.js",
+   "p": "Hisar bölümleri"
+  },
+  {
+   "dosya": "js/ui-hisar.js",
+   "p": "Vergi ve havuz"
+  },
+  {
+   "dosya": "js/ui-hisar.js",
+   "p": "canlı"
+  },
+  {
+   "dosya": "js/ui-hisar.js",
+   "p": "geçici"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "${more ? 'Diğer kısayollar' : 'Ana kısayollar'} · ${links.length}"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Ana kısayollar"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Ansiklopedide keşfettiğin yaratıkları portre olarak kullanabilirsin."
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Arşiv"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Bu bölümde açık görev yok."
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Divanı aç"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Diğer kısayollar"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Her kodu hesabında bir kez kullanabilirsin."
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Işınlan"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Kalıcı özellik güçlendirmeleri"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Kapı · Savaş seçimi"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Marketi aç"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Portre seçimi"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Portre ve çerçeve"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Profil çerçeveleri"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Profile dön"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Seçili"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Çevrimiçi ödül"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Önce promosyon kodunu yaz."
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Önceden kazandığın çerçeveleri kullanabilirsin. Arşivdekiler artık dağıtılmıyor."
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Önceki yuvalar"
+  },
+  {
+   "dosya": "js/ui-hub.js",
+   "p": "Şan ile alınabilen günlük ürünler"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "(sınır +{1})"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": ". Gün"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": ". Turun bitmez. Her türden en çok {0} tane içebilirsin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Alınabilir"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Ateş kullan. Yarı canında yeniden fırlar! Ödül: 600 akçe ve bileği taşları."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Aylık (28 Gün)"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Bonuslar unvan seçimine bağlı olmadan tüm ekibine uygulanır. Seçtiğin unvan profilinde, oyuncu kartında, sohbette ve sıralamada görünür."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Bran’ı dinle. Devam etmek için"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Bu savaşı kazan ve Yemin Pazarı’na doğru yola çık."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Bugün · {1}. Gün"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Denemek için sağ alttaki"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Görevler her gün 00:00’da, haftalık görevler pazartesi yenilenir. Menüdeki Takvim de her gün bir ödül verir."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Görevler’i aç ve günlük ödülünü al."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Günlük ödülünü al."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Hazırlık ekranında"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Her başarım kademesi ilgili niteliğe +{2} ekler. Her nitelik için sınır +{3}."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Her gün Görevler’e uğrayarak yeni ödüller alabilirsin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Her gün bir ödül. Bir gün kaçırırsan kaldığın yerden devam edersin. Ayrıntılar için güne dokun."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Her kademe tüm partine +{1} verir. Nitelik başına +{2} sınırından sonra unvan ve kademe kazanmaya devam edersin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Her sekme ayrı bir sohbet kanalıdır. Öğreticiyi bitirmek için önce"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Her ödülü bir kez alabilirsin. Daha önce topladığın çeşitler de sayılır."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Kalıcı bonuslar"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Kartı kapat ve yeni silahını seç."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Kazandığın akçelerle ilk silahını alabilirsin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Kaçırıldı"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Koleksiyon {5} eşya çeşidini sayar. Standart ve Nadir aynı çeşidin rozetleridir. Ödüller kalıcı güç vermez."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Nessa güvende."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Ormanda uyanış"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Saldırmak veya çıkmak için"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Sancaklara dön."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Savaş menüsünden Sefer’i aç. Aşamaları geçip bölgenin son düşmanına ulaş."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Savaş otomatik sürüyor. Kendin oynamak için"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Savaş sırasında"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Savaş çubuğunda"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Sağ üstteki"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Seviye atladıkça yeni"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Silah sekmesini aç."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Sıradaki sefer · {3}"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Temel saldırıya"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Unvan Seçimi"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Unvan seçilmedi"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Unvanın profilde, oyuncu kartında, sohbette ve sıralamada görünür. Kilitli bir unvana dokunarak hedefini görebilirsin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Yaratık sancağına dokun."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Yedi gün • {0}/{1} ödül alındı"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Yedi ödülü de aldın. Aylık takvim her gün yeni bir ödül verir."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Yetenekler {1} seviyelerde açılır."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Yeteneklerini görmek için"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "ateşe karşı zayıf. Canı yarıya indiğinde yeniden fırlar."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "açabilirsin. Hazırsan"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "açılır. İksirleri"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "düğmesini kapat."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "düğmesiyle pencereyi kapat."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "düğmesiyle sohbet şeridini genişletebilirsin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "ile sohbeti kapat."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "kahramanın yetenekleri ve iksirleri kullanır. Kontrolü almak veya geri vermek için"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "puan dağıtmaya başla."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "seç. Yeni yetenekler seviye atladıkça açılır."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "seçiliyse savaş otomatik başlar."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "seçip hedefine dokun. Şifa için kendini seç. Mavi sayı mana bedelidir. Mana her tur yenilenir."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "temel saldırı, {0} aktif yetenek yuvası ve iki iksir var."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "temel saldırıyı"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "{0}. Gün{1}"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "{0}: Kuşan’a dokun."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "{1} için hedefi göster"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "{5}. Gün"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "· Canın azalırsa iksir iç. Turun bitmez. Saldırıya devam et."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "· sıradaki:"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "· Önce soldaki ilk yuvaya, sonra Kül Kurdu’na dokun."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Çantana eklenen ödüller"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Çantandan {0} seç."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Ödüller yalnızca kendi gününde alınır. Her yedinci gün büyük ödül var. Yeni takvime {5} kaldı. Ayrıntılar için güne dokun."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Öğreticiyi tamamladın"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "Üstteki"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "önce iksir iç"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "üzerinden sohbete ve özel mesajlarına ulaşabilirsin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "İki halkın tüccarları"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "İlk av"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "İlk kademede unvan açılır"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "İlk silah"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "İlk silahın çantanda. Şimdi onu kuşanalım."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "İlk yuvadan"
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "’a dokunup kardeşlerle konuşabilir veya yeteneklerini incelemeye geçebilirsin."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "’i aç: bugünün ödülü seni bekliyor."
+  },
+  {
+   "dosya": "js/ui-kalicilik.js",
+   "p": "’nda buluşur. Orada Halvor’u bulalım."
+  },
+  {
+   "dosya": "js/ui-karaborsa.js",
+   "p": "%{3} indirim · Ödeme Yakut"
+  },
+  {
+   "dosya": "js/ui-karaborsa.js",
+   "p": "Alınsın mı?"
+  },
+  {
+   "dosya": "js/ui-karaborsa.js",
+   "p": "Rafa dön"
+  },
+  {
+   "dosya": "js/ui-karaborsa.js",
+   "p": "Yeterli yakut yok. {1} Yakut eksik."
+  },
+  {
+   "dosya": "js/ui-karaborsa.js",
+   "p": "{2} saatte bir yenilenir"
+  },
+  {
+   "dosya": "js/ui-karakter.js",
+   "p": "Karakter görseli yüklenemedi."
+  },
+  {
+   "dosya": "js/ui-karakter.js",
+   "p": "Yeni karakter oluştur"
+  },
+  {
+   "dosya": "js/ui-karakter.js",
+   "p": "{0}. yuvada karakter oluştur"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Asıl yerinde duruyor"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Bu cihazda ayrı bir kopyası var"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Eski kayıt"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Kayıt kurtarma"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Kayıt yazılamadı"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Kayıt yeri"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Son başarılı kaydın indirilmesi istendi. Kaydedilemeyen değişiklikler dosyada bulunmaz."
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Son değişikliklerin kaydedilmemiş olabilir. Oyunu açık tut ve cihazında yer aç."
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Son kaydı indir"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Son kayıt"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Tarayıcının site verilerini silersen yerel kaydını kaybedebilirsin."
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Yedek için yer kalmadı. Yeni bir oyuna başlamadan önce kaydını dışa aktar."
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Yeni başla seçeneği boş bir kayıt açar. Önce mevcut kaydı dışa aktarabilirsin."
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "Yüklenebilir"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "İndirilebilir"
+  },
+  {
+   "dosya": "js/ui-kayit.js",
+   "p": "İndirme başlatılamadı. Oyunu kapatmadan cihazda yer aç."
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "Av kaybedildi. Enerji harcandı, ödül yok. Bekleme başlamadı."
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "Katlar ve akınlar"
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "Keşif sırasında savaşamazsın. Enerji harcanmaz."
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "Sefer savaşı ve Hızlı Av için bekleme süresi {2} dakika."
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "Seviye atladın · {0} → {1}"
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "Süreli keşif"
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "{10} Erken dönersen ödül alamazsın."
+  },
+  {
+   "dosya": "js/ui-kesif.js",
+   "p": "{1} Erken dönersen ödül alamazsın."
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Akçe bağışla"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Akçe bağışı"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Aramayı temizle"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Av sandıkları ve hasar sıralaması"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Başvurularım"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Bu adla eşleşen klan yok."
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Bugün avlandın"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Duyuruyu düzenle"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "En fazla 6 satır"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Eşleşen başvurun veya davetin yok."
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Haftalık sınır doldu"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Herkese açık"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Karargâh tesisleri klan kasasından ödenir. Günlük bağış sınırı seviyenle büyür. Hisar sahibi ya da müttefiki olunca vergi payı da kasaya geçer."
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Kartım"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan adı"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan adı (3–16 karakter)"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan adı 3–16 karakter olmalı ve harf ya da rakamla başlamalı."
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan hasarı"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan hasarı {7} · {8}/{9} sandık"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan kasası"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan kurmak için {0} akçe eksik."
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan üye kartı ve duyuru"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klan üye kartım"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Klanı incele"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Oba avına saldır"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Sancak renk çifti"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Sandık al"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Sonraki sandığa {0} hasar kaldı"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Sıradaki"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Tüm sandıklar açıldı"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Yalnızca üyeler"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "klanını kurmak için {1} akçe harcayacaksın."
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "sonuç"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "{0} nişan eksik"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "{1} için yönetim"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "{1} sonuç"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "{1} · 6 satır"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Üye adı"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Üye listesi ve bağış"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "Üyeler ve toplam bağışları"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "İncele"
+  },
+  {
+   "dosya": "js/ui-klan.js",
+   "p": "İşlem"
+  },
+  {
+   "dosya": "js/ui-klavye.js",
+   "p": "Büyük harf"
+  },
+  {
+   "dosya": "js/ui-klavye.js",
+   "p": "Diğer işaretler"
+  },
+  {
+   "dosya": "js/ui-klavye.js",
+   "p": "Metin girişi"
+  },
+  {
+   "dosya": "js/ui-klavye.js",
+   "p": "Rakam ve işaretler"
+  },
+  {
+   "dosya": "js/ui-klavye.js",
+   "p": "Sayı düzeni"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Canlı karşılaşmalar {0}. seviyede açılır."
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Diğer karşılaşmalar ↓"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Gücün"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Hak {3}/{4}"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Hız ve direnç, teke tek mücadelede avantaj sağlar."
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Meydan hakkın kalmadı."
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Meydan savunma kahramanı"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Mücadele et"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Rakip arama yalnızca etkinlik saatlerinde açılır."
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Rövanş bekleyen rakip yok"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Savunmada karakterin otomatik dövüşür."
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "Seni Meydan’da yenen veya savunmanı aşan oyuncular burada görünür."
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "{13} ile mücadele et"
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "{1}Her rövanş bir Meydan hakkı kullanır."
+  },
+  {
+   "dosya": "js/ui-meydan.js",
+   "p": "{2}/{3} Hak"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Başarı ödülleri"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Katılım ücreti"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Kayıt açık"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Kayıt açılıyor"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Kayıt bilgileri"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Kayıtlısın"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Kayıtlıyken başka savaşa giremezsin."
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Nöbet kuralları"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Nöbet kuralları ›"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Nöbete kayıt ol · {0} Akçe"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Sandık içerikleri"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Sandık içerikleri ›"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Seviye grupları"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Sıradaki nöbet · {0}"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "Takım rolleri"
+  },
+  {
+   "dosya": "js/ui-nobet.js",
+   "p": "‹ Kayıt bilgileri"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Bir oyuncunun profilini açıp “Arkadaş ekle”ye dokun."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Bugünkü yakut alındı. Yarın yeniden gel."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Bugünkü yakutun hazır."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Engellediğin oyuncu yok. Bir oyuncuyu engellemek için profilini aç."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Engellediğin oyuncuların mesajlarını görmezsin. Sana özel mesaj veya arkadaşlık isteği gönderemezler."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Etkin kartın yok"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Eşsiz eşyaları güçlendirir"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Geçmiş yüklenemedi"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Gönderdiklerin"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Günlük yakut günde bir kez alınır. Almadığın günün hakkı sonraki güne devretmez."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Henüz satın alman yok."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Hızlı yanıt"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Kart etkinken günlük yakutunu buradan alabilirsin."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Kart koşulları"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Kart otomatik yenilenmez. Yeniden satın alırsan süresi en fazla {10} güne kadar uzar."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Kartı incele ›"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Makbuzlar ayrıca postana gönderilir. Destek için sipariş numarasını ilet."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Mesaj işlemleri"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Oyuncu sıralamasını aç"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Profilini aç"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Satın aldığın paketleri ve ödeme durumlarını burada görebilirsin."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Satın alma geçmişi"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Satın alma geçmişi ›"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Satışta değil"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Taslağa ekle {1}"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Tükendi"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Yanıt taslağı"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Yanıtın taslağa eklenir."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Yerel oyunda gerçek parayla satın alma kapalı."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "· Gerçek parayla satın alma kapalı. Yakutu görevlerden, meydandan ve ilk geçişlerden kazanabilirsin."
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "Üst kademe"
+  },
+  {
+   "dosya": "js/ui-odeme.js",
+   "p": "İlk alım +{0}"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "2. Dev Solucan Karşılaşması"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "3. {3} ve {4} kavuştu!"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Daha iyisi Kapı’nın ardındaki yaratıklardan düşer."
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Dev Solucan • Öyküyü oku"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Dev Solucan’a dön"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Hayırlı olsun! Şimdi onu kahramanına kuşan. Çantada duran silah kimseyi korumaz."
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Kurtarma anı"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Kurtarma günlüğü"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Mağara ağzındaki Dev Solucan’ı yendin."
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Satın al, sonra çantandan kuşan."
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Sınıfına uygun ilk silahı alıp kuşandın."
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Yemin Pazarı yolunda"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "Yemin Pazarı’na devam et"
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "İki kardeşi Yemin Pazarı’na götür."
+  },
+  {
+   "dosya": "js/ui-ogretici.js",
+   "p": "İlk silahın"
+  },
+  {
+   "dosya": "js/ui-olustur.js",
+   "p": "Uygun bir ad bulunamadı. Yeniden zar atabilirsin."
+  },
+  {
+   "dosya": "js/ui-party.js",
+   "p": "Tüm yollar"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": ", azılılarda"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Altı haftalık düzenler"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Düşen eşyaların Nadir olma şansı sıradan yaratıklarda"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Eşsiz şansı"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Eşya düşme şansı"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Henüz tamamladığın bir sezon yok. Sezon bittiğinde ligini, sıralamanı ve ödülünü burada görebilirsin."
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Kesim akçesi"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Meydan sezonu ve canlı rakip arama"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Parçala veya sat"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Sezon {2} · {3} puan · {4} kaldı · Ödül için en az {5} dövüş"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Usta taş"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Yaratıklar kendi silah türlerine ve zayıf olmadıkları elementlere direnç kazanır. Aynı {6} aşamada her bölge bir öncekinden zordur."
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Yer açmak için eşya sat ya da parçala."
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Yıldızlar, seri savaş ve günlük Boss hakkı her kademede ayrıdır. {7}"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Zorluk seçimini kapat"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "gelir. Sezon içinde en az"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "{0} için 65. seviyeye ulaş ve bu kademede {1} bölgesinin son Boss’unu yen."
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "{0} için 65. seviyeye ulaş ve {1} zorlukta {2} son Boss’unu ({3}) yen."
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "{1} · Ayrıntı"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Çantanda yer açana kadar eşya veren savaşlara giremez, eşyalı ödülleri alamazsın. Posta eklerin seni bekler."
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Çantayı aç"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "Ödülleri gör"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "İlk Boss zaferi"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "İlk kapı zaferi"
+  },
+  {
+   "dosya": "js/ui-pvp.js",
+   "p": "İnce taş"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Alınan Hasar"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Ayrıntılı kayıt"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Birim / Sınıf"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Birimlere dön"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Birimlere göre savaş istatistikleri"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Dökümü kapat"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Savaş dökümü — Tur kaydı"
+  },
+  {
+   "dosya": "js/ui-rapor.js",
+   "p": "Savaş kaydı"
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Ayarlar ekranında Grafik, Ses, Erişilebilirlik, Dil, Bildirimler ve {0} sekmeleri bulunur. Oyun yatay ekranda oynanır."
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Bir hesapta"
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Dil sekmesinden Türkçe ve İngilizce arasında geçersin."
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Dört sınıf vardır. Oyunu tek karakterle oynarsın: ırkını ve sınıfını oluştururken seçersin, sonradan değişmez. {0} en çok {1} karakter olabilir. Her karakterin seviyesi, çantası, akçesi ve görevleri ayrıdır."
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Hesap sekmesi kimlik, profil ve cihaz bilgilerini gösterir."
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Kayıt sekmesinde karakter bilgilerini görebilirsin. İlerlemen bu cihazda saklanır. Tarayıcı verilerini silersen yerel kaydını kaybedebilirsin."
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Nüfus dengesi: ırklar arasındaki nüfus farkı %5'i aşarsa sayıca azınlıkta kalan ırk kendiliğinden \"{0}\" alır: {1} (savaş ve görev kazancına). Bir ırkın sayısı ötekinin %{2}'sini geçerse o ırktan yeni karakter oluşturulamaz, var olan oyuncular etkilenmez. {3} kişinin altındaki sunucuda kapama uygulanmaz."
+  },
+  {
+   "dosya": "js/ui-rehber.js",
+   "p": "Örs penceresinde eşyayı seç ve olası sonuçları kontrol et. Parçala ve Sat işlemleri Çanta içindedir."
+  },
+  {
+   "dosya": "js/ui-sinif.js",
+   "p": "önizlemesi"
+  },
+  {
+   "dosya": "js/ui-sinif.js",
+   "p": "İlk seçim bedelsiz"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Birinci oyuncu {0} unvanını taşır."
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Emoji seçimi"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Eşit"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Genel sohbeti aç"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Halkım"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Klan gücü, üyelerin güçleri toplamıdır."
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Klanım"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Klanıma"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Oyuncu kartı{0}"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Sıram"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "Sırama"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "puan farkı"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "{0} git, sıra {1}"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "{0} kazançlar UTC saatine göre sıralanır."
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "{4} sıralaması"
+  },
+  {
+   "dosya": "js/ui-social.js",
+   "p": "{6} · Mesaj işlemleri"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Alındığında hemen açılır."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Anında %{0} {1} yeniler."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Bu eşyayı pazara koyamazsın. Tüccara satabilirsin."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Bu rafta eşya yok."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Bu sınıfın rafı bugün boş."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Bugün tükendi"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Eşya ayrıntıları"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Eşya bilgilerinin başına dön"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Eşya bilgilerinin devamını göster"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Eşya türü"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Fiyat aralığı"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Günlük stok {4}/{5}"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Günlük sınır 20 kişisel, 3 klan (lider), 1 ulus (kral). İletişim bilgisi ve küfür gizlenir."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Günlük sınır doldu"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Günlük ödül"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Hak kullanıldı"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Henüz açık ilan yok."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Her üründen günde"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Kendi ilanın"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Maden tamamlandı"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Maelis · Kullanım"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Mühürlü parşömenler açtığın an etkisini gösterir."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Parçalı"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Parçayla çevir · {3} parça"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Parşömenler anında açılır. Günlük stok 00.00’da yenilenir. Fiyatlar seviyenle artar."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Pazarda satılan eşyalarının akçesi buraya düşer."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Postan boş."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Postayı Gönder"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Satılabilecek eşyan yok."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Satışa kapalı"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Seçili eşya bilgisi"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Stok tükendi"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Sv. {0} · {1} cevher/saat"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Takı ilanları oyunculara aittir. Pazar kuralları geçerlidir."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Takı ilanı yok."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Zırh rafı her gün değişir. Yenilenmeye"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "tane alınabilir."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "{2} Akçe · Ayrıntılar"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "{4} cevher/saat · {5} saat{6}"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Çantada {0}/{1}"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "Çarka dön"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İksir sınırı aşılıyor"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İksirler çantada yer kaplamaz. Satılmaz ve takas edilmez. Savaşta sağdaki iki yuvadan içebilirsin. Her türden en çok {11} tane, aynı tür için {12} tur ara. Meydan ve kuşatmada kullanılamaz."
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İlan ayrıntıları"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İlan fiyatı (akçe)"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İlan kapalı"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İlan koşulları"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İlanlar yükleniyor…"
+  },
+  {
+   "dosya": "js/ui-town.js",
+   "p": "İlanı ve bakiyeni yeniden kontrol et."
+  },
+  {
+   "dosya": "js/ui-yemin.js",
+   "p": "Taş Yemini · Haftalık ortak baskın"
+  },
+  {
+   "dosya": "js/ui-yemin.js",
+   "p": "İlk zaferde Taş Yemini çerçevesi"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Boss katı"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Etkinlik günleri · Cumartesi ve pazar"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Gök Yarığı kuralları"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Her {0} katta bir Adsız. Katlar sıfırlanmaz."
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Kat"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Kat {0}{1}{2}"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Kül Kulesi katları"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Yeraltı Ocağı katları"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Yerelde açık"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Zaferde {0} Kader Çarkı parçası"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Zindan seçimi"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "Zindanlara dön"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "{2} · Giriş koşulları ve ganimet"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "{4} · Giriş koşulları ve ödüller"
+  },
+  {
+   "dosya": "js/ui-zindan.js",
+   "p": "İlk geçişte taş ve Nadir eşya. Her {0} katta bir boss."
+  },
+  {
+   "dosya": "shared/items.js",
+   "p": "· askıda"
+  }
+ ]
+}

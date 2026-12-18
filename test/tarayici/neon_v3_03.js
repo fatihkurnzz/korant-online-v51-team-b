@@ -10,6 +10,7 @@ const iz = m => process.stderr.write(new Date().toISOString().slice(11, 19) + ' 
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: 1, hasTouch: true });
   const p = await ctx.newPage(); const err = []; const R = { race, W, H, gfx, olcum: [], adimlar: [], err };
   p.on('pageerror', e => err.push('JS: ' + e.message.slice(0, 300)));
+  const api = []; p.on('request', r => { const u = new URL(r.url()); if (/^(data|blob):$/.test(u.protocol)) return; if (u.pathname.startsWith('/api') || !/^(localhost|127\.0\.0\.1)$/.test(u.hostname)) api.push(u.host + u.pathname); }); // yerel kip koruması (14.12 kararı)
   await p.addInitScript(() => { try { if (!localStorage.getItem('dd_oto')) localStorage.setItem('dd_oto', '1'); } catch {} });
   if (gfx) await p.addInitScript(g => { try { localStorage.setItem('dd_gfx', g); } catch {} }, gfx);
   await p.goto(`http://localhost:${port}/`);
@@ -102,6 +103,7 @@ const iz = m => process.stderr.write(new Date().toISOString().slice(11, 19) + ' 
   if (R.bitti !== 'sefer-4' || !R.sefer?.kapandi) ihlal.push('4/13 Sefer ✕ ile kapanmadı: ' + R.bitti);
   if (!R.olcum.some(o => o.vs && o.bub)) ihlal.push('VS öğretici balonu ölçülemedi');
   if (err.length) ihlal.push('JS hatası: ' + err.join(' | '));
+  if (api.length) ihlal.push('yerel kipte sunucu isteği: ' + [...new Set(api)].slice(0, 5).join(', ')); R.sunucuIstegi = api.length;
   R.ihlal = ihlal; R.sonuc = ihlal.length ? 'KALDI' : 'GECTI';
   console.log(JSON.stringify(R, null, 1)); iz(R.sonuc + (ihlal.length ? ': ' + ihlal.join('; ') : '')); await b.close(); process.exit(ihlal.length ? 1 : 0);
 })().catch(e => { console.log(JSON.stringify({ istisna: e.message })); process.exit(2); });

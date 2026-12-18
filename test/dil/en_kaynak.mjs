@@ -155,4 +155,23 @@ if (YARIM) {
     if (sup.length) { n++; console.log('YARIM?', yer, '\t', p, '\t=>', o, '\t[' + sup.join(',') + ']'); } }
   console.log('yarım çeviri adayı (rapor):', n);
 }
+// --bekleyen <dosya> (P8, 18.12.2026): 8 Ara sonrası biriken çevrilmemiş parçaların kayıtlı listesi (test/dil/EN_BEKLEYEN.json).
+// Susturma değildir: liste dışındaki her yeni parça KALDI (çıkış 1); yalnız bekleyenler kaldıysa çıkış 3 = AÇIK (koşucu geçti saymaz).
+// Liste yalnız azalabilir: çevrilen parça listeden çıkarılmalı (--bekleyen-yaz ile yeniden yazılır, büyümesi KALDI).
+const BEK = arg.includes('--bekleyen') ? arg[arg.indexOf('--bekleyen') + 1] : null;
+if (BEK) {
+  const anahtar = x => `${x.yer[0].replace(/:\d+$/, '')}\u0000${x.p}`;
+  const kayitli = new Set(JSON.parse(readFileSync(BEK, 'utf8')).parcalar.map(x => `${x.dosya}\u0000${x.p}`));
+  const simdi = new Set(sonuc.cevrilmemis.map(anahtar));
+  const yeni = sonuc.cevrilmemis.filter(x => !kayitli.has(anahtar(x)));
+  const cevrilen = [...kayitli].filter(k => !simdi.has(k)).length;
+  if (arg.includes('--bekleyen-yaz')) {
+    if (yeni.length) { console.log(`BEKLEYEN listesi büyütülemez: ${yeni.length} yeni parça`); process.exit(1); }
+    const parcalar = sonuc.cevrilmemis.map(x => ({ dosya: x.yer[0].replace(/:\d+$/, ''), p: x.p })).sort((a, b) => a.dosya.localeCompare(b.dosya) || a.p.localeCompare(b.p));
+    writeFileSync(BEK, JSON.stringify({ not: 'EN çevrilmemiş arayüz parçaları (8 Ara 2026 sonrası). Yalnız azalır; yeni parça KALDI.', sayi: parcalar.length, parcalar }, null, 1) + '\n');
+  }
+  console.log(JSON.stringify({ bekleyen: simdi.size - yeni.length, yeni: yeni.length, cevrilen }));
+  for (const x of yeni.slice(0, 40)) console.log('YENİ', x.yer[0], '\t', x.p);
+  process.exit(yeni.length ? 1 : simdi.size ? 3 : 0);
+}
 process.exit(sonuc.cevrilmemis.length ? 1 : 0);
