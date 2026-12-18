@@ -84,6 +84,7 @@ namespace Korant.Savas.Arayuz
                 if(b!=null && b.targetGraphic is DokunmaAlani alan) alan.EnAz=altSinir;
             }
             Dokunma(_kapat);
+            Dokunma(_ganimet);
             foreach(var b in _dugmeler) Dokunma(b);
         }
 

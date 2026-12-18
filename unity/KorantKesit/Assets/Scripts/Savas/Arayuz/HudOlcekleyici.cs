@@ -118,6 +118,7 @@ namespace Korant.Savas.Arayuz
             }
 
             float s = o.rejim == OlcekRejimi.G ? GOlcek : SabitOlcek;
+            s*=Mobil.DugmeOlcegi(o);
             bool icerik = HudDuzenVerisi.IcerikGenisligi(o.id);
             // içerik genişlikli öğe ortasından, diğerleri sol üstten yerleşir
             float pivotX = icerik ? 0.5f : 0f;

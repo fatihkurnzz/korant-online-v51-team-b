@@ -40,7 +40,14 @@ namespace Korant.Savas.Arayuz.Testler
             }
         }
 
+        [TestCase(500,300,1)]
+        [TestCase(500,300,4)]
+        [TestCase(568,320,2,42,6,26,14)]
+        [TestCase(557,300,1)]
+        [TestCase(558,300,1)]
         [TestCase(568,320,1)]
+        [TestCase(760,300,1)]
+        [TestCase(960,723,1)]
         [TestCase(640,360,1)]
         [TestCase(667,375,1)]
         [TestCase(759,360,1)]
@@ -61,7 +68,7 @@ namespace Korant.Savas.Arayuz.Testler
             void Ekle(string ad,Dikdortgen r,bool dokunma=true)
             {
                 Iceride(m.Alan,r,ad);
-                if(dokunma) Assert.IsTrue(r.g>=44 && r.yuk>=44,$"{ad} {r}");
+                if(dokunma) Assert.IsTrue(r.g*m.Dpr>=43.999f && r.yuk*m.Dpr>=43.999f,$"{ad} {r} × {m.Dpr}");
                 foreach(var c in yerler) Ayri(c.Value,r,c.Key+" / "+ad);
                 yerler.Add(ad,r);
             }
@@ -77,13 +84,52 @@ namespace Korant.Savas.Arayuz.Testler
             Iceride(m.Alan,cerceve,"çerçeve");
             for(int i=0;i<8;i++)
             {
-                var x=HudDuzenVerisi.SabitYuvaX(i,s.dolguX,s.yuva,s.aralik);
+                var x=m.YuvaX(i,s);
                 var r=new Dikdortgen(cerceve.x+x,cerceve.y+s.dolguY,s.yuva,s.yuva);
                 Ekle("yuva "+i,r);
                 Iceride(cerceve,r,"yuva "+i);
             }
         }
 
+        [Test]
+        public void AltSiraGecisleri()
+        {
+            var d=Veri.Duzen;
+            int adet=0;
+            foreach(int h in new[]{300,319,320,375,406})
+            for(int w=500;w<=568;w++)
+            {
+                // Kesik alanlar iki yanda ve üstte eşit değil.
+                var m=new MobilSavasDuzeni(d,w+68,h+20,1,new Dikdortgen(42,6,w,h));
+                var s=d.BeceriSirasi(m.Alan.g);
+                var kap=m.Oge("beceri_cubugu");
+                Iceride(m.Alan,kap,"beceri");
+                float sag=m.Alan.x;
+                for(int i=0;i<8;i++)
+                {
+                    var r=new Dikdortgen(kap.x+m.YuvaX(i,s),kap.y+s.dolguY,s.yuva,s.yuva);
+                    Assert.IsTrue(r.x>=sag+.999f && r.g>=44 && r.yuk>=44,$"yuva {i} / {w}");
+                    Iceride(kap,r,"yuva");
+                    sag=r.Sag;
+                }
+                foreach(string k in new[]{"otomatik","oto_iksir","hiz"})
+                {
+                    var r=m.Oge(k);
+                    Iceride(m.Alan,r,k);
+                    Assert.IsTrue(r.g>=44 && r.yuk>=44 && r.x>=sag+.999f,k+" / "+w);
+                    var o=d.Bul(k);
+                    float olcek=m.DugmeOlcegi(o);
+                    Assert.AreEqual(r.g,olcek*o.dar.g,.001,k);
+                    Assert.AreEqual(r.yuk,olcek*o.dar.yuk,.001,k);
+                    sag=r.Sag;
+                }
+                adet++;
+            }
+            Assert.AreEqual(345,adet);
+        }
+
+        [TestCase(500,300,true)]
+        [TestCase(525,307,true)]
         [TestCase(667,375,true)]
         [TestCase(568,320,true)]
         [TestCase(780,360,true)]
@@ -104,7 +150,7 @@ namespace Korant.Savas.Arayuz.Testler
                 var dugmeler=new List<Dikdortgen>();
                 foreach(var p in o)
                 {
-                    if(!p.Key.StartsWith("sonuc.dugme.") && p.Key!="sonuc.kapat") continue;
+                    if(!p.Key.StartsWith("sonuc.dugme.") && p.Key!="sonuc.kapat" && p.Key!="sonuc.kart.2") continue;
                     var t=p.Value.r;
                     float s=kutu.g/k.g;
                     var r=new Dikdortgen(kutu.x+(t.x-k.x)*s,kutu.y+(t.y-k.y)*s,t.g*s,t.yuk*s);
@@ -117,7 +163,7 @@ namespace Korant.Savas.Arayuz.Testler
                     foreach(var d in dugmeler) Ayri(r,d,p.Key);
                     dugmeler.Add(r);
                 }
-                Assert.AreEqual(an=="zafer"?5:4,dugmeler.Count);
+                Assert.AreEqual((an=="zafer"?5:4)+(o.ContainsKey("sonuc.kart.2")?1:0),dugmeler.Count);
             }
         }
     }

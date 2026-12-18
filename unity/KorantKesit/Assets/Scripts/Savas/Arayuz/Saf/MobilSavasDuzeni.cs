@@ -17,8 +17,10 @@ namespace Korant.Savas.Arayuz
             float sol=Math.Max(0,guvenli.x), sag=Math.Min(en,guvenli.Sag);
             float ust=Math.Max(0,boy-guvenli.Alt), alt=Math.Min(boy,boy-guvenli.y);
             if(sag<=sol || alt<=ust) { sol=ust=0; sag=en; alt=boy; }
-            // Yüksek dpi bildiren küçük ekranlarda sekiz yuva ve üç kontrolü birlikte tut.
-            Dpr=Math.Min(dpr>0?dpr:1f,Math.Min((sag-sol)/568f,(alt-ust)/320f));
+            // 500×300'den itibaren bir yerleşim pikseli en az bir ekran pikselidir.
+            float normal=Math.Min((sag-sol)/568f,(alt-ust)/320f);
+            float altSinir=Math.Min(1,Math.Min((sag-sol)/500f,(alt-ust)/300f));
+            Dpr=Math.Max(altSinir,Math.Min(dpr>0?dpr:1f,normal));
             Alan=new Dikdortgen(sol/Dpr,ust/Dpr,(sag-sol)/Dpr,(alt-ust)/Dpr);
             Dar=d.Dar(Alan.g);
         }
@@ -31,15 +33,46 @@ namespace Korant.Savas.Arayuz
             return r;
         }
 
+        // 500 px içinde sekiz yuva ve üç düğme için 11 × 44 px ayrılır.
+        // Kalan 16 px kenarlara ve aralara dağılır. 558 px'de standart düzene ulaşılır.
+        const float StandartEn=558;
+        bool DarAltSira => Alan.g>0 && Alan.g<StandartEn;
+        float Pay => Math.Max(0,Math.Min(1,(Alan.g-500)/(StandartEn-500)));
+        static bool AltDugme(string ad) => ad=="hiz" || ad=="oto_iksir" || ad=="otomatik";
+        public float DugmeOlcegi(OgeDuzeni o)
+        {
+            if(!DarAltSira || !AltDugme(o.id)) return 1;
+            float en=o.darFarkli?o.dar.g:o.genis.g;
+            return en>0 ? (44+6*Pay)/en : 1;
+        }
+        public float DolguX(BeceriSirasiDuzeni s) => DarAltSira ? 2+6*Pay : s.dolguX;
+        public float YuvaX(int i,BeceriSirasiDuzeni s)
+            => HudDuzenVerisi.SabitYuvaX(i,DolguX(s),s.yuva,DarAltSira ? 1+Pay : s.aralik);
+
         public Dikdortgen Oge(string ad)
         {
             var r=Temel(ad);
+            if(DarAltSira && (AltDugme(ad) || ad=="kontrol.sag"))
+            {
+                float kenar=44+6*Pay, ara=1+5*Pay;
+                float sag=Alan.Sag-ara;
+                if(ad=="kontrol.sag")
+                {
+                    r.g=3*kenar+2*ara;
+                    r.x=sag-r.g;
+                }
+                else
+                {
+                    int i=ad=="hiz"?0:ad=="oto_iksir"?1:2;
+                    r=new Dikdortgen(sag-kenar-i*(kenar+ara),r.OrtaY-kenar/2,kenar,kenar);
+                }
+            }
             if(ad=="beceri_cubugu")
             {
                 var s=d.BeceriSirasi(Alan.g);
-                float w=HudDuzenVerisi.SabitYuvaX(7,2*s.dolguX,s.yuva,s.aralik)+s.yuva;
-                float sag=Temel("otomatik").x-6;
-                r.x=Math.Max(Alan.x+2,Math.Min(r.OrtaX-w/2,sag-w));
+                float w=YuvaX(7,s)+s.yuva+DolguX(s);
+                float sag=Oge("otomatik").x-(1+5*Pay);
+                r.x=Math.Max(Alan.x+1+Pay,Math.Min(r.OrtaX-w/2,sag-w));
                 r.g=w;
             }
             if(ad=="bilgi_satiri")

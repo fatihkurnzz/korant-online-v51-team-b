@@ -69,6 +69,8 @@ namespace Korant.Savas.Arayuz
             _dar = dar;
             var d = Ayarlar.duzen;
             var s = dar ? d.beceriDar : d.beceriGenis;
+            var mobil=Hud?.Olcekleyici?.Mobil ?? default;
+            float dolgu=mobil.DolguX(s);
             float birim = Hud != null && Hud.Tema != null ? Hud.Tema.Birim : 2f;
             float olcek = d.beceriGenis.yuva > 0 ? s.yuva / d.beceriGenis.yuva : 1f;
             var kap = P("kap");
@@ -98,7 +100,7 @@ namespace Korant.Savas.Arayuz
                 }
                 else rt = _iksirler[i - _yuvalar.Length].Rt;
 
-                float x = HudDuzenVerisi.SabitYuvaX(i,s.dolguX,s.yuva,s.aralik);
+                float x = mobil.YuvaX(i,s);
                 var cerceve=_kenarlar[i].rectTransform;
                 cerceve.anchorMin=cerceve.anchorMax=cerceve.pivot=new Vector2(0,1);
                 cerceve.anchoredPosition=new Vector2(x*birim-1,-s.dolguY*birim+1);
@@ -111,15 +113,15 @@ namespace Korant.Savas.Arayuz
             }
 
             if (n == 0) return;
-            float siraGen = HudDuzenVerisi.SabitYuvaX(n-1,0,s.yuva,s.aralik)+s.yuva;
-            kapRt.sizeDelta = new Vector2((2f * s.dolguX + siraGen) * birim, (2f * s.dolguY + s.yuva) * birim);
+            float siraGen = mobil.YuvaX(n-1,s)-dolgu+s.yuva;
+            kapRt.sizeDelta = new Vector2((2f * dolgu + siraGen) * birim, (2f * s.dolguY + s.yuva) * birim);
             var sira = P("sira");
             if (sira != null)
             {
                 var srt = sira.Rt;
                 srt.anchorMin = srt.anchorMax = new Vector2(0f, 1f);
                 srt.pivot = new Vector2(0f, 1f);
-                srt.anchoredPosition = new Vector2(s.dolguX * birim, -s.dolguY * birim);
+                srt.anchoredPosition = new Vector2(dolgu * birim, -s.dolguY * birim);
                 srt.sizeDelta = new Vector2(siraGen * birim, s.yuva * birim);
             }
         }
