@@ -17,7 +17,7 @@ namespace Korant.Sahne
         [Serializable] class EsyaAyrintisi
         {
             public int id;
-            public string ad,derece,siniflar,yuva,durum,hedef;
+            public string ad,derece,siniflar,yuva,durum,hedef,isaret;
             public NitelikSatiri[] satirlar;
         }
 
@@ -94,7 +94,7 @@ namespace Korant.Sahne
             ayrintiSinif.text=bilgi.siniflar;
             ayrintiYuva.text=bilgi.yuva;
             ayrintiHedef.text=bilgi.hedef;
-            bildirim.text=bilgi.durum;
+            bildirim.text=bilgi.durum+(string.IsNullOrEmpty(bilgi.isaret)?"":"\n"+bilgi.isaret);
             AyrintiDoldur();
         }
 

@@ -196,6 +196,19 @@ static class PazarTest
         Bekle(Komut(Teklif(1,29))==null && Komut(Teklif(1,181))==null &&
             Komut(Teklif(1,30))!=null && Komut(Teklif(1,180))!=null,"Bant sınırları");
         var taban=m.DepoJson();
+        var bagli=canta.Single(x=>(int)x["esyaId"]==2);
+        Bekle((bool)bagli["bagli"] && ((string)bagli["ilanEngeli"]).Contains("pazara konamaz") &&
+            canta.Where(x=>(int)x["esyaId"]!=2).All(x=>!(bool)x["bagli"]),"Aynı simgede bağlı eşya");
+        var toplu=JsonNode.Parse(m.Menu(m.OyuncuJson(1),"canta",saat.Simdi,"{\"toplu\":true}"))["rows"].AsArray();
+        Bekle(toplu.Count==2 && (bool)toplu.Single(x=>(int)x["esyaId"]==2)["bagli"],"Toplu seçimde kilit");
+        foreach(string alan in new[]{"sat","parcala"})
+        {
+            Yap(1,(string)bagli[alan]);
+            Bekle(Durum(1)["items"].AsArray().Select(x=>(int)x["id"]).SequenceEqual(new[]{1,3}),
+                "Bağlı eşyanın doğrudan işlemi "+alan);
+            m.DepoYukle(taban);
+        }
+        Console.WriteLine("Çanta · "+halk+" · Bağlı örnek pazara kapalı, doğrudan sat ve parçala geçti");
         Kur(1,p=>{
             p["items"].AsArray().Add(new JsonObject{["id"]=4,["b"]="j:belt:2:1",["g"]=2,["p"]=3,["x"]=478});
             p["nextItem"]=5;

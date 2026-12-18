@@ -291,6 +291,10 @@ namespace Korant.Sahne
             EsyaSec(Canta.Secim(icerik.rows.Length,sayfa,seciliEsya,i=>icerik.rows[i].esyaId));
         }
 
+        void HucreIsareti(int i,Secenek esya,bool secili) =>
+            esyaIsaret[i].Goster(okunurluk.Cizgi(esya?.derece??-1),secili,
+                esya?.bagli==true,esya?.setParcasi==true,esya?.yanAdet??0);
+
         void EsyaSec(int n)
         {
             int ilk=sayfa*YuvaSayisi;
@@ -323,7 +327,7 @@ namespace Korant.Sahne
                 bool secili=s!=null && n==i;
                 yuvaTus[i].targetGraphic.color=secili?new Color(.56f,.39f,.13f):
                     hucre?.takili==true?new Color(.08f,.28f,.22f):new Color(.04f,.05f,.075f);
-                esyaIsaret[i].Goster(okunurluk.Cizgi(hucre?.derece??-1),secili);
+                HucreIsareti(i,hucre,secili);
             }
         }
     }

@@ -113,7 +113,7 @@ namespace Korant.Sahne
                 var x=j<icerik.rows.Length?icerik.rows[j]:null;
                 bool sec=x!=null && toplu.Secili(x.esyaId);
                 yuvaTus[i].targetGraphic.color=sec?new Color(.56f,.39f,.13f):new Color(.04f,.05f,.075f);
-                esyaIsaret[i].Goster(okunurluk.Cizgi(x?.derece??-1),sec);
+                HucreIsareti(i,x,sec);
                 esyaDurum[i].text=x==null?"":sec?"Seçili":esyaResim[i].texture?"":x.ad;
             }
         }

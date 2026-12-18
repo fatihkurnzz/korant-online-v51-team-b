@@ -7,12 +7,16 @@ namespace Korant.Sahne
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class EsyaIsareti : MaskableGraphic
     {
-        int adet;
-        bool secili;
+        int adet,yan;
+        bool secili,bagli,set;
 
-        public void Goster(int cizgi,bool sec)
+        public void Goster(int cizgi,bool sec,bool kilit=false,bool setParcasi=false,int yanAdet=0)
         {
-            if(adet==cizgi && secili==sec) return;
+            yanAdet=Mathf.Clamp(yanAdet,0,3);
+            if(adet==cizgi && secili==sec && kilit==bagli && setParcasi==set && yanAdet==yan) return;
+            bagli=kilit;
+            set=setParcasi;
+            yan=yanAdet;
             adet=cizgi;
             secili=sec;
             SetVerticesDirty();
@@ -21,7 +25,7 @@ namespace Korant.Sahne
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
-            if(adet==0 && !secili) return;
+            if(adet==0 && !secili && !bagli && !set && yan==0) return;
             var r=rectTransform.rect;
             float u=Mathf.Min(r.width,r.height)/40f;
             void Ciz(float x,float y,float w,float h,Color32 renk)
@@ -39,6 +43,29 @@ namespace Korant.Sahne
             {
                 Ciz(2,2,2+4*adet,9,Color.black);
                 for(int i=0;i<adet;i++) Ciz(4+i*4,4,2,5,Color.white);
+            }
+            // Derece ve seçim köşelerine girmeden aynı ağda çiz. Alt şerit yazıya ayrılır.
+            if(bagli)
+            {
+                Ciz(16,1,10,11,Color.black);
+                Ciz(18,2,6,5,Color.white);
+                Ciz(20,4,2,2,Color.black);
+                Ciz(17,6,8,5,Color.white);
+                Ciz(20,7,2,3,Color.black);
+            }
+            if(set)
+            {
+                Ciz(1,13,9,13,Color.black);
+                Ciz(2,14,7,2,Color.white);
+                Ciz(2,16,2,3,Color.white);
+                Ciz(2,19,7,2,Color.white);
+                Ciz(7,21,2,2,Color.white);
+                Ciz(2,23,7,2,Color.white);
+            }
+            if(yan>0)
+            {
+                Ciz(34,14,5,yan*4+1,Color.black);
+                for(int i=0;i<yan;i++) Ciz(35,15+i*4,3,3,Color.white);
             }
             if(secili)
             {

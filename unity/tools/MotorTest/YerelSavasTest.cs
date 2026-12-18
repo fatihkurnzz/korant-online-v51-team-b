@@ -21,7 +21,7 @@ static class YerelSavasTest
             new {t="item",donustu=new {g=0,tas=0,akce=10}}
         }}));
         if(ekran.Length!=6 || ekran[0]!="İnce Bileği Taşı ×2" || ekran[1].StartsWith("Eşya") ||
-            !ekran[1].EndsWith("(Satılamaz)") || ekran[2]!="7 Toz (çanta dolu)" ||
+            !ekran[1].EndsWith("(Bağlı, pazara konamaz)") || ekran[2]!="7 Toz (çanta dolu)" ||
             ekran[3]!="Yakut ×5" || ekran[4]!="Çanta dolu · 480 Akçe · Usta Bileği Taşı ×3" ||
             ekran[5]!="Çanta dolu · 10 Akçe" || Liste("{}").Length!=0 || once!=motor.DepoJson())
             throw new Exception("T39 ödül kartı");

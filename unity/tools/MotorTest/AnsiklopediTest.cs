@@ -122,14 +122,16 @@ static class AnsiklopediTest
                 ikonlar.Add(b);
                 son=g;
                 if(!tam && hedef!="kitapEsya:0:w:sword:0" && hedef!="kitapEsya:1:w:sword:0" &&
-                    hedef!="kitapEsya:2:u:kurtcekici") continue;
+                    hedef!="kitapEsya:2:u:kurtcekici" && hedef!="kitapEsya:0:a:warrior:0:helm") continue;
                 var detay=Ac(hedef);
                 Bekle(detay.Count==2 && (string)detay[0]["ad"]==(string)x["ad"] &&
                     ((string)detay[0]["metin"]).Contains("nitelikleri") && ((string)detay[1]["metin"]).Contains("Yemin Pazarı"),hedef);
+                if(hedef=="kitapEsya:0:a:warrior:0:helm")
+                    Bekle(((string)detay[0]["metin"]).Contains("Meşin Savaşçı seti"),"Türkçe set adı");
                 okunan++;
             }
         }
-        Bekle(tur.Count==35 && kayitlar.Count==1247 && ikonlar.Count==698 && okunan==(tam?1247:3),"Eşya kapsamı "+okunan);
+        Bekle(tur.Count==35 && kayitlar.Count==1247 && ikonlar.Count==698 && okunan==(tam?1247:4),"Eşya kapsamı "+okunan);
         if(tam) Bekle(kaynak==33532 && turler.SetEquals(new[]{"mob","boss","pity","tier","tieru","sealmob","depth","wheel","cal","npc"}),"Kaynak türü");
         Bekle(once==m.DepoJson(),"Kayıt değişti");
         Console.WriteLine($"Kitap · {halk} · {tur.Count} tür, {kayitlar.Count} kayıt, {okunan} ayrıntı, {kaynak} kaynak ve kayıt bütünlüğü geçti");

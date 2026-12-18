@@ -172,7 +172,7 @@ static class GorevTest
         m.DepoYukle(parcalar);
         var hediye=Yap(bedava);
         Bekle((int)hediye["free"]==1 && (int)hediye["index"] is >=0 and <8 && (Odul(hediye).Contains("×") ||
-            hediye["loot"][0]["t"].ToString()=="item" && Odul(hediye).Contains("Satılamaz")),"Çark sonucu");
+            hediye["loot"][0]["t"].ToString()=="item" && Odul(hediye).Contains("Bağlı, pazara konamaz")),"Çark sonucu");
         Yukle();
         Yap(bedava,"free-used");
         Bekle(Komut(Satir("wheel")[0])=="" && (int)P()["shards"]["kor"]==10,"Ücretsiz çevirme parça tüketti");

@@ -56,7 +56,7 @@ function odulSatirlari(data) {
           return 'Çanta dolu · '+akce+' Akçe'+ek;
         }
         if(x.dusted) return x.dusted+' Toz (çanta dolu)';
-        return (esyaAdi(x.b)||'Eşya')+(x.nt?' (Satılamaz)':'');
+        return (esyaAdi(x.b)||'Eşya')+(x.nt?' (Bağlı, pazara konamaz)':'');
       }
       const isim=x.t==='stone'?STONES[x.g]?.name:ad[x.t];
       return (isim||'Ödül')+' ×'+(x.n??1);
@@ -190,6 +190,10 @@ function kusanmaPlani(p,id,onizle=false) {
   });
   return {id,yuvalar,dogrudan:yuvalar.length===1 && yuvalar[0].bos};
 }
+function zirhSeti(b) {
+  if(b.kind!=='armor' || !b.set) return '';
+  return turkceSetAdlari[b.cls[0]+'|'+b.set]??b.set;
+}
 // Eşya başına istek. Dolu çantada yalnız açılan örneğin niteliklerini hesapla.
 function esyaAyrinti(p,id) {
   if(!Number.isSafeInteger(id) || id<=0) return {};
@@ -222,8 +226,11 @@ function esyaAyrinti(p,id) {
     !meetsRq(it,toplam)?'Kuşanmak için niteliklerin yetersiz.':
     yeni&&!meetsRq(yeni,toplam)?'Güçlendirmeden sonra niteliklerin yetersiz kalacak.':
     takili?'Kuşanıldı':'Kuşanma şartları sağlandı.';
+  const setAdi=zirhSeti(b), yan=ESYA.subCount(it);
   return {id,ad:esyaAdi(it.b)+' +'+it.p, derece:GRADES[gradeOf(it.b,it.g)].name+(it.r?' · Su verilmiş':''),
     siniflar, yuva:(b.hands===2?'Çift el':b.slots.map(yuvaAdi).join(' / '))+' · Sv. '+b.req,
+    isaret:[setAdi?setAdi+' seti':'',yan?yan+' yan nitelik':'',
+      it.nt?'Bağlı, pazara konamaz':''].filter(Boolean).join(' · '),
     durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar};
 }
 function panel(p,key,now,data) {
@@ -390,6 +397,8 @@ function panel(p,key,now,data) {
             const hazir=ESYA.islenmemis(it) && it.g<=1 && gradeOf(it.b,it.g)<2;
             secim.coklu={id:it.id,sira:p.items.indexOf(it),grup:hazir?it.g+1:0,
               akce:sellPrice(it),bedel:parcalaTeklifi(it)};
+          } else if(it.nt) {
+            secim.ilanEngeli='Bağlı eşya pazara konamaz. Doğrudan satabilir veya parçalayabilirsin.';
           } else if(isTradable(it)) {
             secim.ilan=pazarFiyat(it);
             secim.ilanEngeli=p.lvl<UNLOCK.market||now<pazarAcilis(p)?'Pazar henüz açılmadı.':
@@ -400,8 +409,9 @@ function panel(p,key,now,data) {
           secim.akce=sellPrice(it);
           secim.parcalaBedeli=parcalaTeklifi(it);
         }
-        const derece=gradeOf(it.b,it.g);
-        Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:itemBase(it.b).req||0,
+        const derece=gradeOf(it.b,it.g), taban=itemBase(it.b);
+        Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:taban.req||0,
+          bagli:!!it.nt,setParcasi:!!zirhSeti(taban),yanAdet:ESYA.subCount(it),
           derece,nadirlik:GRADES[derece].name});
       }
       break;

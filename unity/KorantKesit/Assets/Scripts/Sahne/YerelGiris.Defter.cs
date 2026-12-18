@@ -21,7 +21,8 @@ namespace Korant.Sahne
             [NonSerialized] public TopluBedel topluBedel;
             public OrsTeklifi ors;
             public Hikaye hikaye;
-            public int esyaId,gerek,akce,derece;
+            public int esyaId,gerek,akce,derece,yanAdet;
+            public bool bagli,setParcasi;
             public string nadirlik;
             public ParcalaTeklifi parcalaBedeli;
             public bool takili,kusan,benimSiram;

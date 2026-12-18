@@ -326,7 +326,7 @@ Android’de yön değişimi, arka plandan dönüş, Canlı Meydan sayacı, ciha
 
 Ayarlar → Okuma sekmesinde normal, büyük (%112) ve çok büyük (%125) metin, yüksek kontrast ve renk işaretleri vardır. Bu sekmenin sıfırlaması ses ve savaş ayarlarını korur. Menü metinleri alana sığacak şekilde küçülebilir. Yüzdeler özgün puntoya uygulanır. Savaşta uçan sayı ve etki yazıları aynı ölçeği kullanır. Yüksek kontrast yerel menü metinlerine uygulanır.
 
-Çanta ve Büyük Örs'te seçili hücrenin köşeleri işaretlidir. Renk işaretleri açıldığında eşyanın bir çizgisi Standart, iki çizgisi Nadir, üç çizgisi Eşsiz anlamına gelir. Sefer ganimetlerinde de aynı işaretler kullanılır. Önizlemede ünlem eksik şartı, yıldız değişen değeri gösterir. Savaşta türü bilinen olumlu ve olumsuz etkiler artı ve eksiyle başlar.
+Çanta ve Büyük Örs'te seçili hücrenin köşeleri işaretlidir. Üstteki kilit bağlı eşyayı, soldaki S zırh setini, sağdaki noktalar yan nitelik sayısını gösterir. Eşya ayrıntısında bu bilgileri yazıyla denetle. Bağlı eşya pazara konamaz. Kuşanılmamışsa doğrudan satılabilir veya parçalanabilir. Renk işaretleri açıldığında eşyanın bir çizgisi Standart, iki çizgisi Nadir, üç çizgisi Eşsiz anlamına gelir. Sefer ganimetlerinde de aynı işaretler kullanılır. Önizlemede ünlem eksik şartı, yıldız değişen değeri gösterir. Savaşta türü bilinen olumlu ve olumsuz etkiler artı ve eksiyle başlar.
 
 `--okuma` on iki ayar birleşimini, `--canta` iki ekranda tüm eşya derecelerini sınar. `SavasArayuzTest` eksik tanım ve olumlu veya olumsuz etkide işaret seçimini denetler. Unity ve cihazda Türkçe metin sığdırma, küçük simgeler, dinamik yazılar, kontrast, çubuklarla çakışma ve kare süresi açık.
 

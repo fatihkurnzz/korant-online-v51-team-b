@@ -1,11 +1,12 @@
 // Web motorunda farklı tohum, nadirlik ve seviyelerle nitelik referansı hazırla.
-import {allBases,starterBases,itemBase,gradeOf,GRADES,itemStats,maxPlusOf,rqOf,fmtStat,STAT_LABEL} from '../../../oyun-son/shared/items.js';
+import {allBases,starterBases,itemBase,gradeOf,subCount,GRADES,itemStats,maxPlusOf,rqOf,fmtStat,STAT_LABEL} from '../../../oyun-son/shared/items.js';
 import {STATS} from '../../../oyun-son/shared/content.js';
 import '../../../oyun-son/js/adlar-tr.js';
 
 const ornekler=[...allBases(),...starterBases()].map((b,i)=>{
   const it={b,id:i+1,p:Math.min(1+i%10,maxPlusOf({b})),g:i%2,x:1709+i*41};
   if(i%7===0) it.r=1;
+  if(i%3===0) it.nt=1;
   const hedef=it.p<maxPlusOf(it)?it.p+1:null;
   function Sutun(p){
     if(p===null) return null;
@@ -15,7 +16,8 @@ const ornekler=[...allBases(),...starterBases()].map((b,i)=>{
       STATS[k]?.name??STAT_LABEL[k],fmtStat(k,v)
     ]);
   }
-  return {it,ad:itemBase(b).name,derece:GRADES[gradeOf(b,it.g)].name,
+  const base=itemBase(b);
+  return {it,ad:base.name,setAdi:base.kind==='armor' && base.set || '',yan:subCount(it),derece:GRADES[gradeOf(b,it.g)].name,
     sart:Object.keys(rqOf(it)||{}).length,once:Sutun(it.p),sonra:Sutun(hedef)};
 });
 process.stdout.write(JSON.stringify(ornekler));

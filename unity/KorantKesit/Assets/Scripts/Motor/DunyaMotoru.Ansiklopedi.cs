@@ -57,7 +57,8 @@ function kitapEsyaBilgi(p,d,kart) {
   const el=B.hands===2?' · Çift el':B.kind==='weapon'?' · Tek el':'';
   const bas=GRADES[g].name+' · '+kitapTur(B.type)+el+' · Sv. '+B.req;
   const bilgi=[ad,bas,kim];
-  if(B.set) bilgi.push(B.set+' seti');
+  const setAdi=zirhSeti(B);
+  if(setAdi) bilgi.push(setAdi+' seti');
   for(const arti of new Set([it.p,ust])) {
     const ornek={...it,p:arti};
     bilgi.push('\n+'+arti+' nitelikleri');

@@ -46,6 +46,9 @@ static class EsyaAyrintiTest
                     int g=(int)s["derece"];
                     Kontrol(g>=0 && g<3 && adlar[g]==(string)ornek["derece"] && (string)s["nadirlik"]==adlar[g]
                         && isaret.Cizgi(g)==g+1,yol+" eşya derecesi");
+                    Kontrol((bool)s["bagli"]==(ornek["it"]["nt"]!=null) &&
+                        (bool)s["setParcasi"]==!string.IsNullOrEmpty((string)ornek["setAdi"]) &&
+                        (int)s["yanAdet"]==(int)ornek["yan"],yol+" eşya işaretleri "+s["esyaId"]);
                     if(yol=="canta") adet[g]++;
                 }
             }
@@ -62,6 +65,11 @@ static class EsyaAyrintiTest
             var d=Detay(id);
             Kontrol((int)d["id"]==id && (string)d["ad"]==(string)ornek["ad"]+" +"+(int)it["p"] &&
                 (string)d["derece"]==(string)ornek["derece"]+(it["r"]==null?"":" · Su verilmiş"),b+" kimlik");
+            string bilgi=(string)d["isaret"], setAdi=(string)ornek["setAdi"];
+            int yan=(int)ornek["yan"];
+            Kontrol(bilgi.Contains("Bağlı, pazara konamaz")==(it["nt"]!=null) &&
+                (setAdi.Length>0?bilgi.Contains(setAdi+" seti"):!bilgi.Contains(" seti")) &&
+                (yan>0?bilgi.Contains(yan+" yan nitelik"):!bilgi.Contains("yan nitelik")),b+" işaret açıklaması");
             var satirlar=d["satirlar"].AsArray();
             var degerler=satirlar.Where(x=>!((string)x["ad"]).StartsWith("Gerekli ")).ToArray();
             Kontrol(satirlar.Count-degerler.Length==(int)ornek["sart"],b+" kuşanma şartları");
