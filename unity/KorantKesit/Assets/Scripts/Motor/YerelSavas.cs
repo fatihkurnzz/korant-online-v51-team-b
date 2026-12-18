@@ -47,6 +47,11 @@ namespace Korant.Motor
             HizSerbest && (tercih==.7f || tercih==2f || tercih==3f) ? tercih : 1f;
         public string Kurulum { get; }
         public System.Collections.Generic.IReadOnlyList<KayitliHamle> Gecmis { get; }
+        // Paket 0 açılıştır. N kayıtlı seçimde N. paket son hamlenin sonucudur.
+        // Bu sonucun animasyonu ve bekleyen oyuncunun seçimi görünür kalmalı.
+        public bool SessizGecis(int adimNo) => adimNo>=0 && adimNo<Gecmis.Count &&
+            (Oda!=null || (Kip=="stage" && !Muhurlu));
+
         internal YerelSavas(int id, string kurulum, KayitliHamle[] gecmis,bool muhurlu,string kip)
         {
             Id=id;

@@ -144,7 +144,7 @@ static class MenuTest
             await TakiliSilah("Seferden devam");
             Bekle(Enerji()==kalan && devam.Id==kayit.Id && devam.Kurulum==kayit.Kurulum &&
                 devam.Gecmis.Count==0,"Sefere dönüş");
-            await Savas();
+            await Savas(kalan);
             Bekle(Sonuc().GetProperty("win").GetBoolean(),"İlk normal sefer");
             var odeme=Durum();
             await YenidenAc();
@@ -154,9 +154,9 @@ static class MenuTest
             foreach(var alan in new[]{"energy","lvl","akce","yakut","xp","items","heroes","stages","stats"})
                 Bekle(Durum().GetProperty(alan).GetRawText()==odeme.GetProperty(alan).GetRawText(),"Sefer kaydı "+alan);
             await TakiliSilah("Sonuçtan dönüş");
-            Console.WriteLine($"T17/T40 · {halk} · {sinif} · {cins} · {silah.yuva} · öğretici silahı, normal sefer, {bedel} enerji, üç yeniden açılış, tek sonuç GEÇTİ");
+            Console.WriteLine($"T17/T40 · {halk} · {sinif} · {cins} · {silah.yuva} · öğretici silahı, normal sefer, {bedel} enerji, dört yeniden açılış, tek sonuç GEÇTİ");
         }
-        async Task Savas()
+        async Task Savas(int? seferEnerjisi=null)
         {
             var b=await d.SavasOku(e,1);
             var m=SavasMotoru.Olustur(mod,b.Kurulum);
@@ -166,6 +166,25 @@ static class MenuTest
                 var c=m.OtoSecim();
                 var nz=await d.Hamle(e,1,b.Id,i,c.BeceriId,c.HedefId,t+=5000,(uint)t);
                 r=m.Ilerle(c.BeceriId,c.HedefId,nz);
+                if(i==0 && seferEnerjisi.HasValue)
+                {
+                    // Ödenmiş seferin ilk hamlesini yeni dünya ve motorla geri yükle.
+                    await YenidenAc();
+                    var devam=await d.SavasOku(e,1);
+                    Bekle(devam!=null && devam.Id==b.Id && devam.Kurulum==b.Kurulum &&
+                        devam.Gecmis.Count==1 && devam.SessizGecis(0) && !devam.SessizGecis(1),
+                        "İlk seferin kaldığı adım");
+                    Bekle(Durum().GetProperty("energy").GetInt32()==seferEnerjisi.Value,"Yinelenen enerji bedeli");
+                    await TakiliSilah("İlk hamle");
+                    var h=devam.Gecmis[0];
+                    Bekle(h.Beceri==c.BeceriId && h.Hedef==c.HedefId && h.Nonce==nz,"Kayıtlı seçim");
+                    m=SavasMotoru.Olustur(mod,devam.Kurulum);
+                    m.Baslat();
+                    var tekrar=m.Ilerle(h.Beceri,h.Hedef,h.Nonce);
+                    Bekle(tekrar.OlaylarJson==r.OlaylarJson && tekrar.Bekleyen==r.Bekleyen &&
+                        tekrar.Bitti==r.Bitti,"İlk hamlenin sonucu ve sıra");
+                    r=tekrar;
+                }
             }
             await Yap("{\"type\":\"battle.finish\",\"id\":"+b.Id+",\"actions\":[]}");
         }

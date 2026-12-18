@@ -293,9 +293,7 @@ namespace Korant.Savas
             if (_iscisi != null && _iscisi.SonucAl(out var p)) PaketIsle(p);
             if (_oynatici == null) return;
             _oynatici.Ilerle(Time.deltaTime);
-            // Kayıtlı parti hamleleri yeni turun süresini animasyonla tüketmesin.
-            bool eski=Kayit?.Oda!=null && _paket!=null && _paket.AdimNo<Kayit.Gecmis.Count;
-            if ((_surekliAtla || eski) && !_oynatici.Bos) _oynatici.Atla();
+            if (_surekliAtla && !_oynatici.Bos) _oynatici.Atla();
             if (!_paketSonuIslendi && _oynatici.Bos) AdimBitti();
             if (_secimGeldi)
             {
@@ -332,6 +330,8 @@ namespace Korant.Savas
             _paket = p;
             _paketSonuIslendi = false;
             Asama = SavasAsamasi.Oynatiliyor;
+            // İlk kareden önce geçmişin can, sıra ve dalga değişimlerini sessizce uygula.
+            if (Kayit?.SessizGecis(p.AdimNo)==true && !_oynatici.Bos) _oynatici.Atla();
         }
 
         void AdimBitti()

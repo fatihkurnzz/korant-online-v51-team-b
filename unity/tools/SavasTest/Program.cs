@@ -85,6 +85,7 @@ static class Program
         CizelgeSina(senaryolar);
         HizSina(senaryolar);
         AtlaSina(senaryolar);
+        KayittanDonusSina(senaryolar);
         IsciSina(otoMetinleri);
 
         Console.WriteLine($"\n{Kontrol} denetim, {sw.Elapsed.TotalSeconds:F1} sn");
@@ -840,6 +841,46 @@ static class Program
         Console.WriteLine($"  {n} savaş, {atlama} yarıda atlama");
     }
 
+    static void KayittanDonusSina(List<Senaryo> senaryolar)
+    {
+        var hamleler=new KayitliHamle[2];
+        var oda=new YerelSavas(1,"{}",hamleler,false,"coop"){Oda="oda"};
+        Dogru(oda.SessizGecis(0) && oda.SessizGecis(1) && !oda.SessizGecis(2),"Parti geçmişi sınırı");
+        foreach(string kip in new[]{"live","arena","coop","destan","nobet"})
+            Dogru(!new YerelSavas(1,"{}",hamleler,false,kip).SessizGecis(0),"Kip değişti "+kip);
+        Dogru(!new YerelSavas(1,"{}",hamleler,true,"stage").SessizGecis(0),"Mühürlü oda");
+        Dogru(!new YerelSavas(1,"{}",Array.Empty<KayitliHamle>(),false,"stage").SessizGecis(0),"İlk giriş");
+
+        int savas=0,sessiz=0;
+        foreach(var sn in senaryolar.Where(x=>x.Olaylar!=null && x.Olaylar.Count>1 && x.Adimlar[0].Birimler!=null))
+        {
+            int son=sn.Olaylar.Count-1;
+            var kayit=new YerelSavas(1,"{}",new KayitliHamle[son],false,"stage");
+            var normal=OrtamKur(sn);
+            var donus=OrtamKur(sn);
+            var a=new Kayitci {Durum=normal.Durum};
+            var b=new Kayitci {Durum=donus.Durum};
+            var tam=new CizelgeOynatici(a);
+            var geri=new CizelgeOynatici(b);
+            for(int i=0;i<=son;i++)
+            {
+                a.Sira.Clear();
+                tam.Ekle(Cizelge(normal,sn.Olaylar[i],false,""));
+                geri.Ekle(Cizelge(donus,sn.Olaylar[i],false,""));
+                while(!tam.Bos) tam.Ilerle(.25f);
+                if(kayit.SessizGecis(i)) { geri.Atla(); sessiz++; }
+                else while(!geri.Bos) geri.Ilerle(.25f);
+                Dogru(i<son ? b.Sira.Count==0 : b.Sira.Count>0 && b.Sira.SequenceEqual(a.Sira),
+                    sn.Ad+" · geçmiş veya son hamle sunumu "+i);
+                Dogru(DurumMetni(normal.Durum)==DurumMetni(donus.Durum),sn.Ad+" · dönüş durumu "+i);
+            }
+            Dogru(a.DurumSirasi.SequenceEqual(b.DurumSirasi) && b.Atlama==son,sn.Ad+" · kayıtlı olay sırası");
+            savas++;
+        }
+        Dogru(savas>0 && sessiz>0,"Kayıttan dönüş örneği");
+        Console.WriteLine($"  T14/T40 · {savas} savaş çizelgesi, {sessiz} sessiz adım, son hamle görünür");
+    }
+
     static string DurumMetni(GorselDurum d)
     {
         var sb = new StringBuilder();
@@ -897,6 +938,7 @@ static class Program
                     Kaydet=(i,k,h)=>d.Hamle(ekran,1,b.Id,i,k,h,t+=6000,(uint)t) };
                 m.Baslat(mod,b.Kurulum);
                 var p=Bekle(m,ana);
+                Dogru(b.SessizGecis(p.AdimNo)==(tur==1),"Koru açılışının tekrar sınırı");
                 if (tur==0)
                 {
                     var istek=p.Secim;
@@ -917,7 +959,7 @@ static class Program
                 var h=b.Gecmis[0];
                 m.Ilerle(new OyuncuSecimi(h.Beceri,h.Hedef));
                 p=Bekle(m,ana);
-                Dogru(p.Sonuc.OlaylarJson==ilk,"Kaydedilen seçim olayları");
+                Dogru(!b.SessizGecis(p.AdimNo) && p.Sonuc.OlaylarJson==ilk,"Kaydedilen son seçimin sunumu");
                 for(int j=0;j<60 && p.Sonuc.Bitti==null;j++) { m.OtoIlerle(); p=Bekle(m,ana); }
                 Dogru(p.Sonuc.Bitti=="A","Koru zaferi");
                 Dogru(Gonder("{\"type\":\"battle.finish\",\"id\":"+b.Id+",\"actions\":[]}").Tamam,"Koru ödül kaydı");

@@ -515,9 +515,10 @@ Unity’de Şaman Yashka veya Zindanlar yolundan gir. İki yerel karakteri aynı
 
 ### Kesintiden sonra tek sonuç
 
+- Seferde veya ortak odada kayıtlı hamlelerden dönerken açılış ve önceki adımlar ilk kareden önce sessizce uygulanır. Son kayıtlı hamlenin sonucu görünür. Yeni savaşın girişini ve diğer kiplerin temposunu koru. Editörde ve cihazda çift ses, eski hasar sayıları, dalga geçişi ve ilk yeni seçimi denetle.
 - `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` iki halk için ilk ve son hamleden sonra yeniden açılışı, her hamlenin kayıtlı olaylarını, sonuç yanıtı alınmadan kapanışı ve aynı sonuç tekrar gönderildiğinde kayıt eşliğini sınar. Ayrı bir kopyada son yazım geçici dosyada bırakılır. Aynı saat ve tohumla toparlanan dünya kesintisiz kayıtla karşılaştırılır.
 - `dotnet run -c Release --project unity/tools/MotorTest -- --ilk-sefer` iki halk, dört sınıf ve iki cinsiyet için 16 ayrı yerel kayıtla öğreticiden ilk seferin sonucuna kadar ilerler. Olağan koşuda iki temsilî karakter kullanılır.
-- `dotnet run -c Release --project unity/tools/MotorTest -- --rehber` iki halkta satın alınan öğretici silahını sıralı çantada kimliğiyle bulur ve deneme ekranında önerilen yuvaya takar. Başkentte, sefere dönüşte ve sonuçtan sonra aynı örneği, yuvayı ve güçlendirme seviyesini denetler. Onayda görülen enerji bedelini, savaşın yeniden açılmasını, ödülü, eşyaları ve ekipmanı denetler.
+- `dotnet run -c Release --project unity/tools/MotorTest -- --rehber` iki halkta satın alınan öğretici silahını sıralı çantada kimliğiyle bulur ve deneme ekranında önerilen yuvaya takar. Başkentte, sefere dönüşte ve sonuçtan sonra aynı örneği, yuvayı ve güçlendirme seviyesini denetler. İlk hamleden önce ve sonra kaydı yeniden açar. Giriş bedelinin bir kez düşmesini, hamlenin olaylarını, sırayı, ödülü ve ekipmanı denetler.
 - Bunlar yerel motor kontrolleridir. Unity sahnesinde 667×375 düzeni, oyuncunun kurduğu grup ve Android’de zorla kapanış ile yeniden açılış testi açık.
 
 ### I10 · Oyuncunun seçtiği yerel oyun kaydı
