@@ -80,6 +80,12 @@ namespace Korant.Savas.Arayuz
             return r;
         }
 
+        public Dikdortgen Birincil()
+        {
+            float alt=Math.Min(Oge("beceri_cubugu").y,Oge("hiz").y)-4;
+            return new Dikdortgen(Alan.Sag-94,alt-44,88,44);
+        }
+
         public Dikdortgen Boss(float en,float boy)
         {
             float ust=Math.Max(Temel("oyuncu_karti").Alt,Temel("hedef_karti").Alt);

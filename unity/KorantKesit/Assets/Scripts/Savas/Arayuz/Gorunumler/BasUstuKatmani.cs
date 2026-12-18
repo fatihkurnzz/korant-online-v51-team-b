@@ -57,6 +57,7 @@ namespace Korant.Savas.Arayuz
             else g = Yeni();
 
             g.BirimId = birimId;
+            g.Hedeflenebilir(false,true);
             g.SabitKonum(false, default);
             g.gameObject.SetActive(true);
             _etkin.Add(g);
@@ -104,24 +105,28 @@ namespace Korant.Savas.Arayuz
             for (int i = 0; i < _etkin.Count; i++)
             {
                 var g = _etkin[i];
+                if(!g.Canli) continue;
                 var rt = g.Rt;
                 rt.localScale = new Vector3(olcek, olcek, 1f);
                 Vector2 konum;
                 if (g.SabitKonumVar) konum = o.CssdenTuvale(g.SabitKonumCss.x, g.SabitKonumCss.y);
                 else
                 {
-                    if (g.Capa == null || kam == null) continue;
-                    var ekran = kam.WorldToScreenPoint(g.Capa.position);
-                    if (ekran.z <= 0f)
+                    if(g.Capa==null || !g.Capa.gameObject.activeInHierarchy || kam==null)
                     {
-                        if (g.Grup != null) g.Grup.alpha = 0f;
+                        g.Kadrajda(false);
                         continue;
                     }
-
-                    if (g.Grup != null) g.Grup.alpha = 1f;
+                    var ekran = kam.WorldToScreenPoint(g.Capa.position);
+                    if(ekran.z<kam.nearClipPlane || ekran.z>kam.farClipPlane)
+                    {
+                        g.Kadrajda(false);
+                        continue;
+                    }
                     konum = o.EkrandanTuvale(ekran);
                 }
 
+                g.Kadrajda(true);
                 // translate(−50%, −100%): pivot alt orta; x ekran içinde [hw/2 + kenar, W − hw/2 − kenar]
                 float yarim = rt.sizeDelta.x * olcek * 0.5f, sinir = kenar * o.BirimPx;
                 if(_cubukOrani>1f)
@@ -150,7 +155,7 @@ namespace Korant.Savas.Arayuz
             for (int i = 0; i < _etkin.Count; i++)
             for (int j = 0; j < _etkin.Count; j++)
             {
-                if (i == j) continue;
+                if(i==j || !_etkin[i].Gorunur || !_etkin[j].Gorunur) continue;
                 var a = _etkin[i].Rt;
                 var b = _etkin[j].Rt;
                 var pa = a.anchoredPosition;

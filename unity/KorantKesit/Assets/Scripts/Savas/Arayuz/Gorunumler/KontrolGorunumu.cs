@@ -11,6 +11,29 @@ namespace Korant.Savas.Arayuz
     {
         [SerializeField] Button _cikis, _hiz, _otoIksir, _otomatik;
         HudParcasi _hizP, _otoIksirP, _otomatikP;
+        [SerializeField] Button _birincil;
+        HudParcasi _birincilP;
+        public event Action BirincilTiklandi;
+
+        public void BirincilAta(Button b) => _birincil=b;
+        public bool BirincilHazir => _birincil!=null && _birincil.targetGraphic!=null &&
+            _birincil.TryGetComponent<HudParcasi>(out var p) && p.Yazi!=null;
+
+        public void BirincilYerlesimi(HudOlcekleyici o)
+        {
+            if(!_birincilP || !o || o.Mobil.Dpr<=0) return;
+            var r=o.Mobil.Birincil();
+            float birim=Hud.Tema!=null ? Hud.Tema.Birim : 2f;
+            SolUst(_birincilP.Rt,r.x*o.BirimPx,r.y*o.BirimPx,r.g*birim,r.yuk*birim);
+            _birincilP.Rt.localScale=Vector3.one*o.SabitOlcek;
+        }
+
+        public void BirincilYaz(string ad)
+        {
+            if(!_birincilP) return;
+            _birincil.gameObject.SetActive(!string.IsNullOrEmpty(ad));
+            if(!string.IsNullOrEmpty(ad)) _birincilP.Yaz(ad);
+        }
         MetinKalibi _hizKalip;
         readonly KarakterYazici _y = new KarakterYazici(8);
         float _sonHiz = -1f;
@@ -27,6 +50,13 @@ namespace Korant.Savas.Arayuz
 
         protected override void Hazirla()
         {
+            if(_birincil)
+            {
+                _birincilP=_birincil.GetComponent<HudParcasi>();
+                _birincil.onClick.AddListener(()=>BirincilTiklandi?.Invoke());
+                BirincilYaz(null);
+                BirincilYerlesimi(Hud.Olcekleyici);
+            }
             _hizP = P("hiz");
             _otoIksirP = P("oto_iksir");
             _otomatikP = P("otomatik");

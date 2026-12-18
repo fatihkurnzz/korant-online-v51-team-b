@@ -239,6 +239,14 @@ namespace Korant.Savas.Arayuz.Araclar
                         var k = Kur<KontrolGorunumu>(b, null, ebeveyn, ad);
                         var h = _harita;
                         k.DugmeleriAta(Tikla(h["cikis"]), Tikla(h["hiz"]), Tikla(h["oto_iksir"]), Tikla(h["otomatik"]));
+                        var birincil=Dugum("Birincil",k.Rt);
+                        SolUst(birincil,0,0,88,44);
+                        var sonuc=_agac["sonuc"];
+                        var etiket=Parca(sonuc,sonuc.Bul("dugme_vurgulu"),birincil);
+                        etiket.Durum="zafer";
+                        etiket.Yaz("Saldır");
+                        k.BirincilAta(Tikla(birincil));
+                        birincil.gameObject.SetActive(false);
                         return k.gameObject;
                     }
                     case "beceri": return Yuva(ebeveyn, ad).gameObject;

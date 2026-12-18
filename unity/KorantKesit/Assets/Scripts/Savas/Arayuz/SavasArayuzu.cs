@@ -115,6 +115,7 @@ namespace Korant.Savas.Arayuz
         public AnlikKart AcilisKarti => _acilisKarti;
         public SonucPaneli Sonuc => _sonuc;
         public bool SecimBekliyor => _geriCagri != null;
+        internal int SecimSurumu { get; private set; }
 
         public void Tanimla(SavasHudAyarlari ayarlar, TemaYoneticisi tema, HudOlcekleyici olcek)
         {
@@ -199,6 +200,7 @@ namespace Korant.Savas.Arayuz
             {
                 _kontrol.CikisTiklandi += () => cikisIstendi.Invoke();
                 _kontrol.HizTiklandi += HizDegistir;
+                _kontrol.BirincilTiklandi += BirincilKullan;
                 _kontrol.OtomatikTiklandi += OtomatikDegistir;
                 _kontrol.OtoIksirTiklandi += OtoIksirDegistir;
             }
@@ -289,6 +291,7 @@ namespace Korant.Savas.Arayuz
         {
             if (_olcekleyici == null) return;
             _beceriCubugu?.Yerlesim(_olcekleyici.Dar);
+            _kontrol?.BirincilYerlesimi(_olcekleyici);
             float alt=_bossCubugu!=null ? _bossCubugu.Yerlesim(_olcekleyici) : _olcekleyici.Mobil.Alan.y;
             _duyuru?.DuyuruYerlesimi(_olcekleyici,alt);
             _sonuc?.BoyutDegisti();
@@ -608,8 +611,7 @@ namespace Korant.Savas.Arayuz
                 else if (b.Durumlar.Count > 0) durum = "durumlu";
                 else durum = b.Dost ? "oyuncu_aktif" : "dusman";
                 g.Durum = durum;
-                g.Hedeflenebilir(hedef);
-                if (g.Grup != null && b.Olu) g.Grup.alpha = 0f; // web: ölü ve can 0 → opaklık 0
+                g.Hedeflenebilir(hedef,!b.Olu);
             }
         }
 
@@ -743,10 +745,13 @@ namespace Korant.Savas.Arayuz
 
         void YuvaSec(int yuva)
         {
+            SecimSurumu++;
             _seciliYuva = yuva;
             _beceriCubugu?.Secili(yuva);
             YuvalariYaz();
             HedefleriIsaretle();
+            _kontrol?.BirincilYaz(yuva>=0 && _istek!=null && _yuvaSecenek[yuva]>=0
+                ? (_istek.Beceriler[_yuvaSecenek[yuva]].Temel?"Saldır":"Kullan") : null);
             if (_bilgiSatiri != null && _istek != null && yuva >= 0)
             {
                 var o = _model.Birim(_istek.BirimId);
@@ -766,7 +771,7 @@ namespace Korant.Savas.Arayuz
         {
             HalkalariKapat();
             var h = Hedefler(_seciliYuva);
-            if (h != null)
+            if (h != null && _istek.Beceriler[_yuvaSecenek[_seciliYuva]].HedefTuru!="dead")
                 for (int i = 0; i < h.Count; i++)
                 {
                     _hedeflenen.Add(h[i]);
@@ -788,9 +793,21 @@ namespace Korant.Savas.Arayuz
             _hedeflenen.Clear();
         }
 
+        void BirincilKullan()
+        {
+            if (_istek==null || _geriCagri==null || _seciliYuva<0) return;
+            int no=_yuvaSecenek[_seciliYuva];
+            if(no<0 || no>=_istek.Beceriler.Count) return;
+            var s=_istek.Beceriler[no];
+            if(!s.Kullanilabilir) return;
+            int id=_model.BirincilHedef(s.HedefTuru,Hedefler(_seciliYuva));
+            if(id>=0) Gonder(new OyuncuSecimi(s.Id,id));
+        }
+
         void BeceriTiklandi(int yuva)
         {
-            if (_istek == null) return;
+            if (_istek == null || yuva<0 || yuva>=_yuvaSecenek.Length || _yuvaSecenek[yuva]<0 ||
+                !_yuvaVerisi[yuva].Kullanilabilir) return;
             if (yuva != _seciliYuva)
             {
                 YuvaSec(yuva);
@@ -799,8 +816,8 @@ namespace Korant.Savas.Arayuz
 
             // seçili beceriye ikinci dokunuş: hedef gerekmiyorsa (öz / tüm / rastgele) gönder
             var h = Hedefler(yuva);
-            if (h == null || h.Count == 0) Gonder(new OyuncuSecimi(_yuvaBeceri[yuva], 0));
-            else if (h.Count == 1) Gonder(new OyuncuSecimi(_yuvaBeceri[yuva], h[0]));
+            if (h==null || h.Count<=1 || _istek.Beceriler[_yuvaSecenek[yuva]].HedefTuru=="dead")
+                BirincilKullan();
         }
 
         void HedefTiklandi(int birimId)
@@ -820,30 +837,25 @@ namespace Korant.Savas.Arayuz
             return false;
         }
 
-        /// <summary>Sahneye dokunma (SahneDokunmaAlani): ekran noktasına en yakın hedeflenebilir birim (≤ hedefDokunmaPx CSS px).</summary>
         public void SahneyeDokunuldu(Vector2 ekranPx)
         {
-            if (_istek == null || _kamera == null || _olcekleyici == null) return;
-            float enIyi = _ayarlar.hedefDokunmaPx * _olcekleyici.Dpr;
-            enIyi *= enIyi;
-            int secilen = -1;
-            for (int i = 0; i < _hedeflenen.Count; i++)
+            if (_istek == null || _kamera == null || _olcekleyici == null || !_kamera.pixelRect.Contains(ekranPx)) return;
+            var isin=_kamera.ScreenPointToRay(ekranPx);
+            var secim=new SavasDokunusu(_ayarlar.hedefDokunmaPx*_olcekleyici.Dpr);
+            for(int i=0;i<_hedeflenen.Count;i++)
             {
-                if (!_gorunumler.TryGetValue(_hedeflenen[i], out var g)) continue;
-                foreach (var nokta in new[] { g.transform.position, g.CanCubuguCapasi != null ? g.CanCubuguCapasi.position : g.transform.position })
-                {
-                    var e = _kamera.WorldToScreenPoint(nokta);
-                    if (e.z <= 0f) continue;
-                    float d = ((Vector2)e - ekranPx).sqrMagnitude;
-                    if (d < enIyi)
-                    {
-                        enIyi = d;
-                        secilen = _hedeflenen[i];
-                    }
-                }
+                int id=_hedeflenen[i];
+                if(!_gorunumler.TryGetValue(id,out var g) || !g || !g.isActiveAndEnabled) continue;
+                var e=_kamera.WorldToScreenPoint(g.Nokta(BaglantiNoktasi.Gogus).position);
+                if(e.z<_kamera.nearClipPlane || e.z>_kamera.farClipPlane) continue;
+                // Boy zaten dünya ölçeğinde. Köke göre yalnız konumu ve yönü döndür.
+                var ters=Quaternion.Inverse(g.transform.rotation);
+                var p=ters*(isin.origin-g.transform.position);
+                var v=ters*isin.direction;
+                var uzaklik=SavasDokunusu.Kesisim(p.x,p.y,p.z,v.x,v.y,v.z,g.Boy);
+                secim.Dene(id,uzaklik,e.x-ekranPx.x,e.y-ekranPx.y);
             }
-
-            if (secilen >= 0) HedefTiklandi(secilen);
+            if(secim.Secilen>=0) HedefTiklandi(secim.Secilen);
         }
 
         void IksirTiklandi(bool mana)
@@ -870,6 +882,7 @@ namespace Korant.Savas.Arayuz
                 _canliSaat.Kapat();
                 _kontrol?.HamleSayaci(-1);
             }
+            _kontrol?.BirincilYaz(null);
             _istek = null;
             _geriCagri = null;
             _seciliYuva = -1;

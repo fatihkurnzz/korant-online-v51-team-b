@@ -512,6 +512,12 @@ Her yerel dünya yanıtı isteğin başladığı ekranın kimliğini taşır. Ka
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --oturum` iki karakterde aynı oluşturma komutunun tekrarı, eski ekran yanıtı, yazım hatası ve yeniden açılışı sınar. Öğretici ödülü alındığında dünya hâlâ açıkken iki kayıt yuvası geçici bir dizine kopyalanır. Eşyalar, donanım, seviye, para ve öğretici hem kopyada hem yeniden girişte karşılaştırılır. Cihazda uygulama değiştirme ve işletim sistemi tarafından kapatma denemeleri ayrıca gereklidir.
 
+### I16 · Savaşta hedef seçimi
+
+Sahne dokunuşu yalnız motorun izin verdiği hedeflere gider. Kamera ışını önce birimin sekizgen gövdesiyle kesişir. Birden çok kesişimde öndeki seçilir. Iskada en yakın göğüs noktası 70 mantıksal pikselden yakınsa seçilir. Küçük yaratıklarda asgari alan Unity’deki 1,8 m referansına göre ölçeklenir. 12 mantıksal piksel ve üzeri kaydırma ya da seçim değişirken basılı kalan sahne dokunuşu hamle göndermez.
+
+Saldır veya Kullan düğmesi düşmanda geçerli hedef kartını, yoksa ilk izinli rakibi seçer. Müttefikte en düşük can oranı, diriltmede ilk izinli düşmüş müttefik kullanılır. İkinci beceri dokunuşu diriltmeyi de tamamlar. Eski savaş arayüzünde düğmenin bağlantısı yoksa sahne kurulumu arayüzü yeniden üretir. İki halkta gerçek prefab, art arda dokunma, can çubuğu, kamera hareketi ve Android ile doğrulama açık.
+
 ### I16 · T39 savaş ekranı ve ödüller
 
 `dotnet test -c Release unity/tools/SavasArayuzTest` güvenli alanı, sekiz yuvayı, dalga, boss ve duyuru yerleşimini denetler. Elentha ve Kragmir için zafer ve yenilgi ölçüleri 667×375 ve 880×406 kaynaklarından alınır. Kart küçüldüğünde sonuç düğmeleri ve ganimet kartı en az 44 mantıksal piksel dokunma alanını korur. 500×300 ve üzerindeki güvenli alanlarda beceri, iksir ve savaş kontrol düğmeleri için en az 44 fiziksel piksel ayrılır. 500–558 piksel genişlikte kenar ve yuva aralıkları birlikte değişir. 500×300 altı için bu alt sınır doğrulanmadı. `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` ganimet satırlarını, çanta doluyken toza dönüşen eşyayı ve iki halkta ödülün bir kez kaydedildiğini sınar.

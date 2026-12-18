@@ -148,6 +148,29 @@ namespace Korant.Savas.Arayuz
             return HudDegisiklik.Oyuncu | HedefGuncelle();
         }
 
+        public int BirincilHedef(string tur,IReadOnlyList<int> izin)
+        {
+            // combat.js ui.primary. Motor, tekil hedef istemeyen becerilerde boş liste verir.
+            if(tur!="enemy" && tur!="ally" && tur!="dead") return 0;
+            if(izin==null || izin.Count==0) return -1;
+            if(tur=="dead") return izin[0];
+            if(tur=="enemy")
+            {
+                for(int i=0;i<izin.Count;i++) if(izin[i]==HedefId) return HedefId;
+                return izin[0];
+            }
+            int secilen=-1;
+            double enAz=double.PositiveInfinity;
+            for(int i=0;i<izin.Count;i++)
+            {
+                var b=Birim(izin[i]);
+                if(b==null || b.CanMax<=0 || b.Olu) continue;
+                double oran=b.Can/b.CanMax;
+                if(oran<enAz) { enAz=oran;secilen=b.Id; }
+            }
+            return secilen;
+        }
+
         public HudDegisiklik HedefSecildi(int id)
         {
             SeciliHedefId = id;

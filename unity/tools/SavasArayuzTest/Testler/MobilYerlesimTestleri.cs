@@ -78,6 +78,7 @@ namespace Korant.Savas.Arayuz.Testler
             var kap=a["boss_cubugu"].Bul("kap").konum;
             var boss=m.Boss(kap.g,kap.yuk);
             Ekle("boss",boss,false);
+            Ekle("Saldır / Kullan",m.Birincil());
             Ekle("duyuru",m.Duyuru(boss.Alt,a["duyuru"].Bul("bant").konum.yuk),false);
             var s=Veri.Duzen.BeceriSirasi(m.Alan.g);
             var cerceve=m.Oge("beceri_cubugu");
@@ -103,6 +104,10 @@ namespace Korant.Savas.Arayuz.Testler
                 var m=new MobilSavasDuzeni(d,w+68,h+20,1,new Dikdortgen(42,6,w,h));
                 var s=d.BeceriSirasi(m.Alan.g);
                 var kap=m.Oge("beceri_cubugu");
+                var birincil=m.Birincil();
+                Iceride(m.Alan,birincil,"birincil");
+                Ayri(kap,birincil,"çubuk / birincil");
+                Ayri(m.Oge("bilgi_satiri"),birincil,"bilgi / birincil");
                 Iceride(m.Alan,kap,"beceri");
                 float sag=m.Alan.x;
                 for(int i=0;i<8;i++)

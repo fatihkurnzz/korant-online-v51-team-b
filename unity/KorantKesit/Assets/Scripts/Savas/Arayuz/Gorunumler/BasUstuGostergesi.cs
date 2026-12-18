@@ -56,9 +56,26 @@ namespace Korant.Savas.Arayuz
         /// <summary>Sıra dolumu (tm): motor arayüzü göndermiyor (eksik); 0..1 verilirse çizilir.</summary>
         public void SiraDolumu(float oran) => _sira.Degerler(oran, 1, 0f);
 
-        public void Hedeflenebilir(bool acik)
+        public bool Canli { get; private set; } = true;
+        bool _hedef;
+
+        public void Hedeflenebilir(bool acik,bool canli)
         {
-            if (_dugme != null) _dugme.interactable = acik;
+            Canli=canli;
+            _hedef=acik && canli;
+            if(_dugme!=null) _dugme.interactable=_hedef;
+            if(!canli) Kadrajda(false);
+            else if(Grup!=null) Grup.blocksRaycasts=_hedef && Gorunur;
+        }
+
+        // Devre dışı Button da ışını kesebilir. Arkadaki seçilebilir birime dokunmayı engelleme.
+        public void Kadrajda(bool gorunur)
+        {
+            if(Grup==null) return;
+            gorunur &= Canli;
+            if(Gorunur!=gorunur) Grup.alpha=gorunur?1f:0f;
+            bool engel=gorunur && _hedef;
+            if(Grup.blocksRaycasts!=engel) Grup.blocksRaycasts=engel;
         }
 
         protected override void Update()
