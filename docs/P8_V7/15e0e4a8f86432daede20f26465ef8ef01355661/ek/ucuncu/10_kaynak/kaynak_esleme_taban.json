@@ -1,0 +1,26 @@
+{
+ "ozet": {
+  "kok": "/tmp/claude-0/s/333146627877/scratchpad/aj9",
+  "kimlik": 702,
+  "plan": 702,
+  "paket": 14,
+  "parca": 1752,
+  "hata": 0,
+  "uyari": 2
+ },
+ "hata": [],
+ "uyari": [
+  "K2 unity/KorantKesit/Assets/Scripts/Sahne/YerelSes.cs:69 Resources.Load sonucu boş dönüşe karşı görünür korumasız: o.klip=Resources.Load<AudioClip>(o.yol);",
+  "K2 unity/KorantKesit/Assets/Scripts/Savas/Sahne/SavasArenasi.cs:70 Resources.Load sonucu boş dönüşe karşı görünür korumasız: var shader=Resources.Load<Shader>(\"KorantArazi/Yuzey\");"
+ ],
+ "bilgi": [
+  "O1 · 14 paket, 1752 parça (1539 parçada parça SHA'sı yok; içerik uzunluğuyla denetlendi)",
+  "E2 · 702 plan girdisi, 702/702 kimlik harf duyarlı eşleşti, 0 artık",
+  "K1 · unity/KorantKesit/Assets/Scripts/Motor/DunyaMotoru.Sefer.cs: KorantSefer/x.id alanı stone0..2, seal, gear",
+  "K2 · sabit yol KorantArma (Texture2D) · unity/KorantKesit/Assets/Scripts/Sahne/YerelGiris.Arma.cs",
+  "K2 · sabit yol ses/olaylar (TextAsset) · unity/KorantKesit/Assets/Scripts/Sahne/YerelSes.cs",
+  "K2 · sabit yol KorantArazi/Yuzey (Shader) · unity/KorantKesit/Assets/Scripts/Savas/Sahne/SavasArenasi.cs",
+  "K1 · 40 eşsiz ganimet başvurusu, 153 KorantSefer adı",
+  "D1 · ATLANDI: Assets/_Korant/Karakter/ üretilmemiş (.gitignore; karakter_sahnesi.mjs üretir). Kaynak planı bellekte denetlendi."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "dil": "en",
+ "hud": true,
+ "lang": "en",
+ "hub": {
+  "tasan": [],
+  "bozuk": [],
+  "enKucukYazi": 12
+ },
+ "ekran": {
+  "karakter": {
+   "acilis": "ok",
+   "tasan": [],
+   "bozuk": [],
+   "enKucukYazi": 11
+  },
+  "settings": {
+   "acilis": "ok",
+   "tasan": [],
+   "bozuk": [],
+   "enKucukYazi": 11
+  }
+ },
+ "jsHata": []
+}

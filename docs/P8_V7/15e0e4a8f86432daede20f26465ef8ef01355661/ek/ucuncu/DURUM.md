@@ -23,8 +23,8 @@ Alt çalışanların kanıtı Fable tarafından yeniden uygulanıp test edilmede
 | 6 | Ticaret ve eşya | **teslim UT6** (yalnız test, kusur yok; 915 denetim; açık not G-1 posta silme) | `6_ticaret/` af69a9cd | 0d9687f6 | 2 (çanta kodu ayrı yama) |
 | 7 | Sosyal ve klan (yerel kip) | **teslim UT7** (yalnız test, Unity'de kusur yok; 2 web kural gözlemi) | `7_sosyal_klan/` | 0d9687f6 | — |
 | 8 | Etkinlik ve takvim | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 | 3 ile kontrol tekrarı yok |
-| 9 | Dil ve erişilebilirlik | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 / web yalnız tarama | — |
-| 10 | Kaynak ve otomasyon aracı (salt okunur) | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 | — |
+| 9 | Dil ve erişilebilirlik | **teslim UT9** (salt okunur metin denetim aracı; Unity'de kanıtlı kusur yok, B9-1 "→" düşük/doğrulanmadı; web EN01/EN02 yalnız öneri) | `9_dil/` | 0d9687f6 / web yalnız tarama | — |
+| 10 | Kaynak ve otomasyon aracı (salt okunur) | **teslim UT10** (kaynak eşleme denetimi; 0 hata/2 uyarı; EKRANLAR.md 37 ekran Play Mode adımı) | `10_kaynak/` | 0d9687f6 | — |
 
 Kurallar: her iş ayrı dizin (`ucuncu/<n>_<ad>/`), göreli `.patch`, `git apply --check` + temiz kopyada uygulama, önce/sonra test, olumsuz
 kontrol, komut ve çıkış kodu, SHA256SUMS, açık kalan kabul adımı. Editör/Play Mode bu ortamda yok: ekran "geçti" sayılmaz, Play Mode

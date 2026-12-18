@@ -1,0 +1,1102 @@
+{
+ "ozet": {
+  "unity": "/tmp/claude-0/s/333146627877/scratchpad/aj9/unity",
+  "csDosya": 377,
+  "gomuluJs": 24,
+  "jsDosya": 81,
+  "ayriKarakter": 160,
+  "asciiDisi": 65,
+  "fontlar": [
+   "Roboto-Medium",
+   "SourceSerif4-Bold",
+   "SourceSerif4-SemiBold",
+   "SourceSerif4-Regular",
+   "Cinzel-Bold",
+   "Cinzel-Black"
+  ],
+  "kume": 257,
+  "turkceHarf": "ÇçĞğİıÖöŞşÜü",
+  "kritik": 0,
+  "uyari": 30,
+  "tasmaAdayi": 0,
+  "sabitTus": 71,
+  "mojibake": 0
+ },
+ "kritik": [],
+ "uyari": [
+  "Glif → U+2192: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/Scripts/Arayuz/Bilesenler/Tema/TemaVarligi.cs:243",
+  "Glif ∞ U+221E: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede YOK, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol yok · KorantKesit/Assets/Scripts/Arayuz/Cekirdek/Saf/MetinYardimci.cs:181",
+  "Glif ≤ U+2264: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede YOK, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol yok · KorantKesit/Assets/Scripts/Savas/Veri/AnimasyonKaydi.cs:19",
+  "Glif ▲ U+25B2: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/Scripts/Sahne/OlayOynatici.cs:346",
+  "Glif ▼ U+25BC: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/Scripts/Sahne/OlayOynatici.cs:346",
+  "Glif ◈ U+25C8: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:141",
+  "Glif ◉ U+25C9: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:161",
+  "Glif ◎ U+25CE: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:147",
+  "Glif ☠ U+2620: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:148",
+  "Glif ☣ U+2623: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:150",
+  "Glif ♥ U+2665: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:140",
+  "Glif ⚑ U+2691: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:142",
+  "Glif ⚡ U+26A1: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/items.js:53",
+  "Glif ⛓ U+26D3: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:145",
+  "Glif ✂ U+2702: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:154",
+  "Glif ✊ U+270A: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:157",
+  "Glif ✖ U+2716: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:160",
+  "Glif ✚ U+271A: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:156",
+  "Glif ✦ U+2726: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:139",
+  "Glif ✧ U+2727: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:158",
+  "Glif ✶ U+2736: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:151",
+  "Glif ❄ U+2744: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:152",
+  "Glif ❖ U+2756: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:155",
+  "Glif ⤓ U+2913: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:159",
+  "Glif ⬆ U+2B06: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:135",
+  "Glif ⬇ U+2B07: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede var, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol var · KorantKesit/Assets/StreamingAssets/js/shared/content.js:144",
+  "Glif 🔥 U+1F525: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede YOK, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol yok · KorantKesit/Assets/StreamingAssets/js/shared/content.js:149",
+  "Glif 🛡 U+1F6E1: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede YOK, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol yok · KorantKesit/Assets/StreamingAssets/js/shared/content.js:136",
+  "Glif ️ U+FE0F: uGUI eksik [Roboto-Medium, SourceSerif4-Bold], TMP kümede YOK, TTF eksik [Roboto-Medium, SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol yok · KorantKesit/Assets/Scripts/Savas/Arayuz/SavasArayuzu.cs:286",
+  "Glif ﻿ U+FEFF: uGUI eksik [SourceSerif4-Bold], TMP kümede YOK, TTF eksik [SourceSerif4-Bold, SourceSerif4-SemiBold, SourceSerif4-Regular, Cinzel-Bold, Cinzel-Black], KorantSembol yok · KorantKesit/Assets/Scripts/Arayuz/Bilesenler/Saf/JsonCozucu.cs:164"
+ ],
+ "glifEksik": {
+  "→": {
+   "kod": "U+2192",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Arayuz/Bilesenler/Tema/TemaVarligi.cs",
+     "satir": 243,
+     "ornek": "TMP malzeme önayarı (text-shadow → Underlay). Boşsa yazı tipinin varsa"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Motor/DunyaMotoru.Diyar.cs",
+     "satir": 150,
+     "ornek": "Kapı → Zindanlar"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Motor/DunyaMotoru.Rapor.cs",
+     "satir": 79,
+     "ornek": ") →"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Motor/DunyaMotoru.Rapor.cs",
+     "satir": 79,
+     "ornek": ") →"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Motor/V8Siralama.cs",
+     "satir": 16,
+     "ornek": "\n(() => {\n  'use strict';\n  const AP = Array.prototype, asilSort = AP."
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Sahne/KesitYonetici.cs",
+     "satir": 322,
+     "ornek": " → "
+    }
+   ]
+  },
+  "∞": {
+   "kod": "U+221E",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": false,
+   "sembolde": false,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Arayuz/Cekirdek/Saf/MetinYardimci.cs",
+     "satir": 181,
+     "ornek": "∞"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Motor/YerelAyarEsdegeri.cs",
+     "satir": 104,
+     "ornek": "∞"
+    }
+   ]
+  },
+  "≤": {
+   "kod": "U+2264",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": false,
+   "sembolde": false,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Savas/Veri/AnimasyonKaydi.cs",
+     "satir": 19,
+     "ornek": "Süre (sn, 1x). ≤0: klip uzunluğu / hız; klip yoksa yer tutucu varsayıl"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Savas/Veri/KarakterTanimi.cs",
+     "satir": 18,
+     "ornek": "Model boyu bu yüksekliğe (m) ölçeklenir; sonra olcek çarpılır. ≤0: mod"
+    }
+   ]
+  },
+  "▲": {
+   "kod": "U+25B2",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Sahne/OlayOynatici.cs",
+     "satir": 346,
+     "ornek": "Sıra ▲"
+    }
+   ]
+  },
+  "▼": {
+   "kod": "U+25BC",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Sahne/OlayOynatici.cs",
+     "satir": 346,
+     "ornek": "Sıra ▼"
+    }
+   ]
+  },
+  "◈": {
+   "kod": "U+25C8",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 141,
+     "ornek": "◈"
+    }
+   ]
+  },
+  "◉": {
+   "kod": "U+25C9",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 161,
+     "ornek": "◉"
+    }
+   ]
+  },
+  "◎": {
+   "kod": "U+25CE",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 147,
+     "ornek": "◎"
+    }
+   ]
+  },
+  "☠": {
+   "kod": "U+2620",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 148,
+     "ornek": "☠"
+    },
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/items.js",
+     "satir": 51,
+     "ornek": "☠"
+    }
+   ]
+  },
+  "☣": {
+   "kod": "U+2623",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 150,
+     "ornek": "☣"
+    }
+   ]
+  },
+  "♥": {
+   "kod": "U+2665",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 140,
+     "ornek": "♥"
+    }
+   ]
+  },
+  "⚑": {
+   "kod": "U+2691",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 142,
+     "ornek": "⚑"
+    },
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 143,
+     "ornek": "⚑"
+    }
+   ]
+  },
+  "⚡": {
+   "kod": "U+26A1",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/items.js",
+     "satir": 53,
+     "ornek": "⚡"
+    }
+   ]
+  },
+  "⛓": {
+   "kod": "U+26D3",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 145,
+     "ornek": "⛓"
+    }
+   ]
+  },
+  "✂": {
+   "kod": "U+2702",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 154,
+     "ornek": "✂"
+    }
+   ]
+  },
+  "✊": {
+   "kod": "U+270A",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 157,
+     "ornek": "✊"
+    }
+   ]
+  },
+  "✖": {
+   "kod": "U+2716",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 160,
+     "ornek": "✖"
+    }
+   ]
+  },
+  "✚": {
+   "kod": "U+271A",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 156,
+     "ornek": "✚"
+    }
+   ]
+  },
+  "✦": {
+   "kod": "U+2726",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 139,
+     "ornek": "✦"
+    }
+   ]
+  },
+  "✧": {
+   "kod": "U+2727",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 158,
+     "ornek": "✧"
+    }
+   ]
+  },
+  "✶": {
+   "kod": "U+2736",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 151,
+     "ornek": "✶"
+    }
+   ]
+  },
+  "❄": {
+   "kod": "U+2744",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 152,
+     "ornek": "❄"
+    },
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/items.js",
+     "satir": 54,
+     "ornek": "❄"
+    }
+   ]
+  },
+  "❖": {
+   "kod": "U+2756",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 155,
+     "ornek": "❖"
+    }
+   ]
+  },
+  "⤓": {
+   "kod": "U+2913",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 159,
+     "ornek": "⤓"
+    }
+   ]
+  },
+  "⬆": {
+   "kod": "U+2B06",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 135,
+     "ornek": "⬆"
+    }
+   ]
+  },
+  "⬇": {
+   "kod": "U+2B07",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": true,
+   "sembolde": true,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 144,
+     "ornek": "⬇"
+    }
+   ]
+  },
+  "🔥": {
+   "kod": "U+1F525",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": false,
+   "sembolde": false,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 149,
+     "ornek": "🔥"
+    },
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/items.js",
+     "satir": 52,
+     "ornek": "🔥"
+    }
+   ]
+  },
+  "🛡": {
+   "kod": "U+1F6E1",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": false,
+   "sembolde": false,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 136,
+     "ornek": "🛡"
+    },
+    {
+     "dosya": "KorantKesit/Assets/StreamingAssets/js/shared/content.js",
+     "satir": 137,
+     "ornek": "🛡"
+    }
+   ]
+  },
+  "️": {
+   "kod": "U+FE0F",
+   "eskiEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "Roboto-Medium",
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": false,
+   "sembolde": false,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Savas/Arayuz/SavasArayuzu.cs",
+     "satir": 286,
+     "ornek": "️"
+    }
+   ]
+  },
+  "﻿": {
+   "kod": "U+FEFF",
+   "eskiEksik": [
+    "SourceSerif4-Bold"
+   ],
+   "tmpEksik": [
+    "SourceSerif4-Bold",
+    "SourceSerif4-SemiBold",
+    "SourceSerif4-Regular",
+    "Cinzel-Bold",
+    "Cinzel-Black"
+   ],
+   "kumede": false,
+   "sembolde": false,
+   "yer": [
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Arayuz/Bilesenler/Saf/JsonCozucu.cs",
+     "satir": 164,
+     "ornek": "﻿"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Sahne/Json.cs",
+     "satir": 30,
+     "ornek": "﻿"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Savas/Saf/Json/SavasJson.cs",
+     "satir": 60,
+     "ornek": "﻿"
+    },
+    {
+     "dosya": "KorantKesit/Assets/Scripts/Savas/Yukleme/AkisYukleyici.cs",
+     "satir": 34,
+     "ornek": "﻿"
+    }
+   ]
+  }
+ },
+ "tasma": [],
+ "enSikiTuslar": [
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 161,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Akis.cs",
+   "satir": 59,
+   "ad": "İleri",
+   "ust": "p",
+   "cozulenUst": 0,
+   "w": 0.22,
+   "h": 0.62,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 23,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 68,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Akis.cs",
+   "satir": 60,
+   "ad": "Savaşa gir",
+   "ust": "diyar.transform",
+   "cozulenUst": 1,
+   "w": 0.26,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 49,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Akis.cs",
+   "satir": 61,
+   "ad": "Karakterler",
+   "ust": "diyar.transform",
+   "cozulenUst": 1,
+   "w": 0.2,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 93,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Akis.cs",
+   "satir": 62,
+   "ad": "‹ Geri",
+   "ust": "diyar.transform",
+   "cozulenUst": 1,
+   "w": 0.18,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 137,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Akis.cs",
+   "satir": 65,
+   "ad": "Atla",
+   "ust": "diyar.transform",
+   "cozulenUst": 1,
+   "w": 0.2,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 93,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Akis.cs",
+   "satir": 70,
+   "ad": "Devam et",
+   "ust": "soru",
+   "cozulenUst": 0,
+   "w": 0.32,
+   "h": 0.18,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 6,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 97,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Akis.cs",
+   "satir": 71,
+   "ad": "Evet, atla",
+   "ust": "soru",
+   "cozulenUst": 0,
+   "w": 0.32,
+   "h": 0.18,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 6,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 90,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Aktar.cs",
+   "satir": 36,
+   "ad": "Vazgeç",
+   "ust": "pano",
+   "cozulenUst": 2,
+   "w": 0.2418,
+   "h": 0.1566,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 120,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Aktar.cs",
+   "satir": 37,
+   "ad": "Yükle",
+   "ust": "pano",
+   "cozulenUst": 2,
+   "w": 0.2418,
+   "h": 0.1566,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 394,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Arma.cs",
+   "satir": 63,
+   "ad": "‹",
+   "ust": "duzen",
+   "cozulenUst": 2,
+   "w": 0.098,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 401,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Arma.cs",
+   "satir": 65,
+   "ad": "›",
+   "ust": "duzen",
+   "cozulenUst": 2,
+   "w": 0.098,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 77,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Arma.cs",
+   "satir": 66,
+   "ad": "Kaydet",
+   "ust": "duzen",
+   "cozulenUst": 2,
+   "w": 0.193,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 83,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Arma.cs",
+   "satir": 67,
+   "ad": "Geri al",
+   "ust": "duzen",
+   "cozulenUst": 2,
+   "w": 0.193,
+   "h": 0.15,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 99,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Bildirim.cs",
+   "satir": 34,
+   "ad": "Değiştir",
+   "ust": "sat",
+   "cozulenUst": 0,
+   "w": 0.28,
+   "h": 0.68,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 25,
+   "tekSatirPunto": 25
+  },
+  {
+   "kucultulur125": false,
+   "p125": 31,
+   "siniri": 77,
+   "dosya": "KorantKesit/Assets/Scripts/Sahne/YerelGiris.Bildirim.cs",
+   "satir": 44,
+   "ad": "Varsayılan",
+   "ust": "kok",
+   "cozulenUst": 0,
+   "w": 0.295,
+   "h": 0.16,
+   "punto": 25,
+   "gerekliSatir15": 1,
+   "siganSatir": 5,
+   "tekSatirPunto": 25
+  }
+ ],
+ "tusOzet": {
+  "sabit": 71,
+  "ustCozulen": 48,
+  "ustTamTuval": 23,
+  "cokBuyukteKuculen": []
+ }
+}

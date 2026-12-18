@@ -1,0 +1,32 @@
+--- a/oyun-son/js/i18n/en-ui.js
++++ b/oyun-son/js/i18n/en-ui.js
+@@ -70,7 +70,7 @@
+   'Canlı Meydan {0}\'da açılıyor! Hakkını hazırla.': 'Live Arena opens at {0}! Get your entries ready.',
+   'Canlı Meydan açıldı ({0}). Bir saat boyunca eşleşme var.': 'Live Arena is open ({0}). Matchmaking runs for one hour.',
+   'Kare hızı sınırı: {0}': 'Frame rate cap: {0}',
+-  'Private · Onbaşı için {0} Şan': 'Private · {0} Şan to Corporal',
++  'Private · Onbaşı için {0} Şan': 'Private · {0} Glory to Corporal',
+   'Treesa puan {0}. seviyede başlar.': 'Skill points start at level {0}.',
+   'Günlük bonusu {0} gün al': 'Claim the daily bonus {0} days',
+   'One enemy: attack × {0} damage, savunmanın %{1}\'ini yok sayar. Bekleme {2} turns.': 'One enemy: attack × {0} damage, ignores {1}% of defense. Cooldown {2} turns.',
+@@ -536,9 +536,9 @@
+   'Patikada yağmacı kaldı ({0}/{1}): sıradaki ': 'Raiders remain on the path ({0}/{1}): tap the next ',
+   'Patika temiz: {0} zafer, cebinde akçe. Seviye de atladın. İlk görevin tamam!': 'The path is clear: {0} victories and akçe in your pocket. You leveled up, too. Your first quest is done!',
+   'Orman yolu temiz! {0} yolu biliyor: ormandan çıkıp iki ırkın buluştuğu tarafsız pazar kasabası ': 'The forest road is clear! {0} knows the way: out of the forest to the neutral market town where both races meet, ',
+-  '’ya geç: Kapı’nın yanındaki ': ': tap the ', ' geçidine dokun.': ' portal next to the Gate.', 'Çarşı': 'Bazaar', 'Ana ekrana dön ve Çarşı geçidinden Yemin Pazarı’na geç.': 'Return to the main screen and take the Bazaar portal to Yemin Pazarı.',
++  '’ya geç: Kapı’nın yanındaki ': ': tap the ', ' geçidine dokun.': ' portal next to the Gate.', 'Çarşı': 'Bazaar', 'Ana ekrana dön ve Çarşı geçidinden Yemin Pazarı’na geç.': 'Return to the main screen and take the Bazaar portal to the Oath Market.',
+   '’ya gidiyoruz. Tüccarlar, gezginler ve yardım bekleyenler orada.': '. Merchants, travelers and people in need are there.',
+-  'Kısa bir tur: ormanda ilk görevin, Yemin Pazarı ve tüccar, ilk silahın, Dev Solucan görevi, yetenekler, görevler ve sohbet. Atlasan da bitirsen de hediye var: {0}.': 'A short tour: your first quest in the forest, Yemin Pazarı and the merchant, your first weapon, the Giant Worm quest, skills, quests and chat. There\'s a gift either way: {0}.',
++  'Kısa bir tur: ormanda ilk görevin, Yemin Pazarı ve tüccar, ilk silahın, Dev Solucan görevi, yetenekler, görevler ve sohbet. Atlasan da bitirsen de hediye var: {0}.': 'A short tour: your first quest in the forest, the Oath Market and the merchant, your first weapon, the Giant Worm quest, skills, quests and chat. There\'s a gift either way: {0}.',
+   // ---- Sürüm 12 (yetenek): savaş çubuğu, mana, iksirler, öğretici 'bar' adımı (combat.js, ui-town.js, ui-kalicilik.js, ui-battle.js) ----
+   'Boş yuva': 'Empty slot', 'İksirler': 'Potions',
+   'Harika! Kilitli yuvalar seviye atladıkça açılır. Şimdi savaşı bitir; istersen ': 'Great! Locked slots open as you level up. Now finish the fight; turn on ',
+@@ -754,7 +754,7 @@
+   'Türler': 'Species',
+   'Şans': 'Chance',
+   'Defter, her türden kaç tane tuttuğunu ve en ağır balığını saklar.': 'The Log keeps how many of each species you caught and your heaviest fish.',
+-  'Yemin Pazarı göletinin iskelesinde (Balık Tut) oltanı atarsın. Günde {0} atış hakkın vardır; Premium üyelikte +{1}.': 'You cast your line from the pier of the Yemin Pazarı pond (Go Fishing). You get {0} casts a day; +{1} with Premium.',
++  'Yemin Pazarı göletinin iskelesinde (Balık Tut) oltanı atarsın. Günde {0} atış hakkın vardır; Premium üyelikte +{1}.': 'You cast your line from the pier of the Oath Market pond (Go Fishing). You get {0} casts a day; +{1} with Premium.',
+   'Olta at, şamandırayı izle. Şamandıra batınca kısa süre içinde Çek! düğmesine dokun; erken çekersen balık ürker.': 'Cast and watch the float. When it dips, tap Reel! quickly; reel too early and the fish is spooked.',
+   'Ardından zamanlama çubuğunda gidip gelen işaretçi yeşil bölgedeyken dokun. Balık ne kadar nadirse bölge o kadar dar, işaretçi o kadar hızlıdır.': 'Then tap while the sliding marker is inside the green zone. The rarer the fish, the narrower the zone and the faster the marker.',
+   'Nadir ve üstü balıktan küçük ihtimalle Örs Tozu ya da bileği taşı da çıkar. Balıklarını Tüccar Halvor’a satarsın (Tüccar › Tüccara sat ya da gölde).': 'Rare and better fish sometimes bring Anvil Dust or a whetstone too. Sell your fish to Halvor the Merchant (Merchant › Sell, or at the pond).',
