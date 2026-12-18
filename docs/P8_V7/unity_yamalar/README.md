@@ -34,10 +34,11 @@ Nihai teslim dizini (`docs/P8_V7/<web SHA>/ek/TESLIM.md`) bu dosyaya bağlantı 
 | 6456a881 temiz klonunda `git apply --check` UC-03 | geçti |
 | UC-03 sonrası `git apply --check` UC-02 | geçti |
 | UC-03 uygulanmış kopya, `MotorTest -- --koru` | geçti |
-| UC-03 uygulanmış kopya, tam MotorTest | rc=0, "SONUÇ: GEÇTİ (hepsi bit bit aynı)" (`kanit/uc03_motortest.log`) |
-| UC-03+UC-02 uygulanmış kopya, `--koru` ve tam MotorTest | rc=0 (`kanit/uc02_motortest.log`). Son UC-02 sürümünde yalnız `Sahne/YerelGiris.Kurtarma.cs` iletisi değişti; yeni temiz kopyada iki yama yeniden uygulandı ve `--koru` geçti. |
+| UC-03 uygulanmış kopya, tam MotorTest | rc=0, "SONUÇ: GEÇTİ (hepsi bit bit aynı)" (`kanit/uc03_motortest.txt`) |
+| UC-03+UC-02 uygulanmış kopya, `--koru` ve tam MotorTest | rc=0 (`kanit/uc02_motortest.txt`). Son UC-02 sürümünde yalnız `Sahne/YerelGiris.Kurtarma.cs` iletisi değişti; yeni temiz kopyada iki yama yeniden uygulandı ve `--koru` geçti. |
+| `uygula.sh` yeni temiz 6456a881 kopyasında baştan sona (SHA-256 denetimi, iki `git apply`, `--koru`, tam MotorTest) | rc=0, "SONUÇ: GEÇTİ (hepsi bit bit aynı)" (`kanit/uygula_sinama.txt`) |
 | Olumsuz kontrol: `Koru` çağrıları çıkarıldı | test kırmızı: "UC-03 · bayraklar" istisnası. Dosya yamalı hâline döndürüldü. |
-| SavasTest, EfektTest, ArayuzTest, SavasArayuzTest (yamalı kopya) | SavasTest 185039 denetim GEÇTİ, EfektTest 3448 denetim 0 hata, ArayuzTest 231/231, SavasArayuzTest 116/116 (`kanit/diger_testler.log`) |
+| SavasTest, EfektTest, ArayuzTest, SavasArayuzTest (yamalı kopya) | SavasTest 185039 denetim GEÇTİ, EfektTest 3448 denetim 0 hata, ArayuzTest 231/231, SavasArayuzTest 116/116 (`kanit/diger_testler.txt`) |
 
 Testler kişisel kayıt kullanmaz; her senaryo geçici bir dizinde sentetik dünya üretir. Kapsam:
 - iki yuva sırası (`dunya0`/`dunya1` yer değiştirmiş) × yeni/eski bozuk yuva;

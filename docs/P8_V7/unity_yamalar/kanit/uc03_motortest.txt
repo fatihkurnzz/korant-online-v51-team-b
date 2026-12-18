@@ -1,0 +1,276 @@
+Sentetik APK · 80 modül ve SHA-256 eşleşti, 10 bozuk paket reddedildi.
+modüller: 80 dosya (account.js, ad-zar.js, ahir.js, anagorev.js, anit.js, avci.js, badwords.js, balik.js, baskin.js, battle.js, bestiary.js, bots.js, calc.js, chatfilter.js, clan.js, clanrules.js, collection.js, config/storePrices.js, content.js, coop.js, daily.js, destan.js, destekdata.js, destekops.js, drops.js, duyuru.js, game.js, gorunus.js, grup.js, guard.js, han.js, hero.js, hisar.js, hisarops.js, items-var.js, items.js, karaborsa.js, katki.js, kesif.js, kesifops.js, kitsecici.js, kule.js, mana.js, memstore.js, meta.js, metaops.js, meydan-denge.js, minidizi.js, modes.js, muhur.js, nobet.js, npc.js, nufus.js, paths.js, pay.js, promo.js, pvp.js, pvpops.js, rankper.js, realm.js, realmops.js, reasons.js, reklam.js, report.js, reportops.js, rng.js, roster.js, rules.js, rutbe.js, settings.js, sinks.js, skills.js, social.js, solo.js, state.js, util.js, world.js, yemin.js, zafer.js, zones.js)
+T10/T35 · yazma engeli, sağlam yuvayı koruma ve yarım dosyadan dönüş GEÇTİ
+T10/T35 · İkinci taşıma hatasında başarı yok, yayımlanan ilk kopya eksiksiz GEÇTİ
+T10/T35 · Web v1 · İlk giriş öncesi iki ayrı yuva kaybında tam dünya ve kartlar GEÇTİ
+T10/T53 · v1, 123 toz, +0 Kaba, +0 Akçe, r=1, sayaç ve unvan GEÇTİ
+T10 · Web v1 · 1 karakter, çift aktarım, iki açılış ve Node dünya eşliği GEÇTİ
+T10/T35 · Web v2 · İlk giriş öncesi iki ayrı yuva kaybında tam dünya ve kartlar GEÇTİ
+T10/T53 · v2, 10 toz, +0 Kaba, +0 Akçe, r=1, sayaç ve unvan GEÇTİ
+T10 · Motor 93 ile yarım savaşa devam ve tek sonuç GEÇTİ
+T10 · Web v2 · 3 karakter, çift aktarım, iki açılış ve Node dünya eşliği GEÇTİ
+T10 · 10 hatalı içerik reddedildi, boş XP, Akçe, Yakut ve eksik günlük alanı kabul edildi, canlı dünya ve iki yuva korundu.
+T10/T35 · bozuk kayıt, ileri sürüm, çakışma, kayıp eşya ve hamle reddi GEÇTİ
+UC-03 · iki yuva sırası × yeni/eski bozuk, ham bayt koruma, tekrar açılış, tek ödül, yedek alınamazsa yazım yok, yarım yedek ve çatışma GEÇTİ
+T16 · %15 sınırı, altı, boş stok, elle kullanım ve otomatik tercih değişimi GEÇTİ
+T16 · düşük can, açık ve kapalı oto iksir, elle kullanım, kalan adet ve bekleme GEÇTİ
+I16 · 191 beceri hedefi ve açıklaması Node ile eşleşti
+Okuma · 12 tercih düzeni, boyut, derece, güçlendirme, gölge ve bağımsız sıfırlama GEÇTİ
+Cihaz planı · iki halk, 8 yol, 6 saat dilimi, sınır, günlük tavan, kapatma ve izin durumları geçti.
+Önceki kayıt · 12 saatlik bakım ve Akçe korundu.
+Örs dönüşümü · ayrı kayıt, değişen stok, üç geçersiz miktar ve salt okuma GEÇTİ
+Bildirim merkezi · iki halk, 21 yön, sayaç, okuma, sessiz tür, kalıcılık, arkadaşlık, kart hakkı ve bakım geçti.
+Bildirim · iki halk, öğretici, klan, üç takvim, iki eşik, cihaz geçmişi ve salt okuma geçti.
+Duyurular · iki halk, 30 haber, 20 olay, 5 dakika, ferman, ayrı sayaçlar ve uzun metin geçti.
+T19 · Dokunuş, ikinci parmak, kapanma, seçim ve odak değişimi GEÇTİ
+T34 · 7 güvenli alanda çanta ve örs içi dokunma boyutu hesabı GEÇTİ
+T19/T09 · sancak · aynı kayıttan Örs, eski satış ve parçalama, iki kayıt yuvası, güncel iki yüzük ve yeniden açma GEÇTİ
+T19/T09 · ocak · aynı kayıttan Örs, eski satış ve parçalama, iki kayıt yuvası, güncel iki yüzük ve yeniden açma GEÇTİ
+T19 · ocak · 120 eşya, 118 satır ve 30 sayfa, iki yüzüğü seçimden çıkar, 116 seçili, tek onay, toplu satış ve parçalama, üç ret GEÇTİ
+T19 · İki halk, dört sınıf, iki cinsiyet ve başlangıç çantası GEÇTİ
+T19 · 6 filtre × 3 sıra, kalkan, satış ve parçalama kimliği, örs dönüşü ve öğretici seçimi GEÇTİ
+T19 · sancak · 120 eşya, 118 satır ve 30 sayfa, iki yüzüğü seçimden çıkar, 116 seçili, tek onay, toplu satış ve parçalama, üç ret GEÇTİ
+T19/T41/T54 · 47 sayfada 702 Türkçe ad, çanta ve örs simgesi, örnek, seçim, pazar ve ganimet GEÇTİ
+T19 · İki halk, 18 filtre ve sıra, 0–120 eşya, boş filtrede dolu çanta uyarısı ve Örs Tozu GEÇTİ
+T19/T52 · Parçala, üç nadirlik, onay, ret, bakiye · Örs Tozu GEÇTİ
+T19/T52 · 0/1/15/16/119/120, tam çanta, örnek, tek/çift el ve satış GEÇTİ
+T41/T53 · r=1, ret, vazgeçme, tek onay, düşüş, +9 önizlemesi, muska ve közle başarı, iki kez yeniden açma GEÇTİ
+T19/T41 · sancak, dört sonuç, iki yönlü sayfa değişimi, örnek ve tek ödeme GEÇTİ
+T41 · sancak · Örs sırası, ilk uygun eşya, tavan, taş uyarısı ve açık seçimi koruma GEÇTİ
+T41/T53 · sancak, sis geçişi, 8 eski dokunuş iptali, 8 güçlendirme, muska, köz, kayıp, stok ve dönüş GEÇTİ
+T19/T41 · ocak, dört sonuç, iki yönlü sayfa değişimi, örnek ve tek ödeme GEÇTİ
+T41 · ocak · Örs sırası, ilk uygun eşya, tavan, taş uyarısı ve açık seçimi koruma GEÇTİ
+T41/T53 · ocak, sis geçişi, 8 eski dokunuş iptali, 8 güçlendirme, muska, köz, kayıp, stok ve dönüş GEÇTİ
+Çanta ve Büyük Örs · derece işareti ve adı · 275 / 274 / 153 GEÇTİ
+T19/T41 · 566 Örs özeti, 846 değişim, 25 sabit, 73 ikiden fazla değişim GEÇTİ
+T19/T41 · 854 yan nitelikli örnek, 272 çoklu güçlenme, 82 düşük tavan GEÇTİ
+T19/T41 · Örs onayında nitelik eşiği, takılı, boşta, etkisiz ve çift şart GEÇTİ
+T19/T41 · 702 satış ve parçalama değeri, takılı eşya ve salt okunur kart GEÇTİ
+T19/T41 · 220 set zırhı, beş yuva, sınıf ve seviye uyarısı, takılı ve başka örnek GEÇTİ
+T19/T41 · 702 eşya, 2978 nitelik ve şart satırı, 165 çok sayfalı, 111 tavanda, iki halk ve eski örnek GEÇTİ
+T20 · DPI, 30/120 kare, hareket azaltma ve 30 hedef boyutu GEÇTİ
+T19/T20 · sancak · etkisiz başlık, 186/187/188 Güç ve iki kargının etkin katkısı GEÇTİ
+T20 · sancak · 2/4/5 set eşikleri, aynı yuva, kademe değişimi ve eksik şart GEÇTİ
+T20 · sancak · boş el, iki kılıç, kalkan, yüzde, yan özellik ve takı farkları GEÇTİ
+T20 · sancak · 21 kuşanma ve çıkarma önizlemesi, örnekler ve kayıt bütünlüğü GEÇTİ
+T21 · sancak 13 ekipman yuvası, iki sayfa, örnek ayrımı ve ayrıntı GEÇTİ
+T19/T52 · sancak · 13 yuva, 21 kuşanma, çift el, kalkan, yüzük, küpe, deneme ve onay eşleşmesi, vazgeçme ve tekrar yükleme GEÇTİ
+T19/T20 · ocak · etkisiz başlık, 186/187/188 Güç ve iki kargının etkin katkısı GEÇTİ
+T20 · ocak · 2/4/5 set eşikleri, aynı yuva, kademe değişimi ve eksik şart GEÇTİ
+T20 · ocak · boş el, iki kılıç, kalkan, yüzde, yan özellik ve takı farkları GEÇTİ
+T20 · ocak · 21 kuşanma ve çıkarma önizlemesi, örnekler ve kayıt bütünlüğü GEÇTİ
+T21 · ocak 13 ekipman yuvası, iki sayfa, örnek ayrımı ve ayrıntı GEÇTİ
+T19/T52 · ocak · 13 yuva, 21 kuşanma, çift el, kalkan, yüzük, küpe, deneme ve onay eşleşmesi, vazgeçme ve tekrar yükleme GEÇTİ
+T11 · 16 kimlik, 256 geçiş, Türkçe ad, dört ad zarı, üç yuva ve görünüşle yeniden açma GEÇTİ
+T07/T34 · 901 yükseklik, 4/5 satır, 44 px, 7 menüde sayfalama ve ilk kayda dönüş GEÇTİ
+T37 · 24 atlas hücresi, 6 şehir düğmesi, 44 px, sıralama ve listeye dönüş GEÇTİ
+T37 · 31104 güvenli yerleşim (10368 izleyicili), üç yön, sohbet açık/kapalı, 44 px, iki halk, üyelik ve Bran adımları GEÇTİ
+T21 · sancak 146 yaratık, 25 sayfa, 17 kaplama, öncelik, süre, ret ve portre dönüşü GEÇTİ
+T21/T42 · sancak, 7 çerçeve, kalıcı ve iki sezon unvanı, ret, dönem sonu ve üç yükleme GEÇTİ
+T21 · ocak 146 yaratık, 25 sayfa, 17 kaplama, öncelik, süre, ret ve portre dönüşü GEÇTİ
+T21/T42 · ocak, 7 çerçeve, kalıcı ve iki sezon unvanı, ret, dönem sonu ve üç yükleme GEÇTİ
+Kitap · sancak · 144 yaratık, 1 iz önizlemesi, arama ve kesim sayacı geçti
+Kitap · sancak · 35 tür, 1247 kayıt, 4 ayrıntı, 76 kaynak ve kayıt bütünlüğü geçti
+Kitap · ocak · 144 yaratık, 1 iz önizlemesi, arama ve kesim sayacı geçti
+Kitap · ocak · 35 tür, 1247 kayıt, 4 ayrıntı, 76 kaynak ve kayıt bütünlüğü geçti
+Koleksiyon · sancak · 698 çeşit, dört eşya grubu, 144 yaratık, 8 bölüm, eksikler ve eski rozetler geçti
+Koleksiyon · sancak · 9 eşik, 9 ödül, yeniden yükleme, 9 tekrar reddi, net bakiye ve eski haklar geçti
+Koleksiyon · ocak · 698 çeşit, dört eşya grubu, 144 yaratık, 8 bölüm, eksikler ve eski rozetler geçti
+Koleksiyon · ocak · 9 eşik, 9 ödül, yeniden yükleme, 9 tekrar reddi, net bakiye ve eski haklar geçti
+Başarımlar · sancak · 10 grup, 41 unvan, 119 hedef, sıralama, kalıcı hak, üç bonus sınırı ve kayıt dönüşü geçti
+Başarımlar · ocak · 10 grup, 41 unvan, 119 hedef, sıralama, kalıcı hak, üç bonus sınırı ve kayıt dönüşü geçti
+T21 · sancak warrior iki yol, 44 açıklama, 4 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T21 · sancak rogue iki yol, 52 açıklama, 2 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T21 · sancak mage iki yol, 48 açıklama, 1 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T21 · sancak priest iki yol, 53 açıklama, 1 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T21 · ocak warrior iki yol, 44 açıklama, 4 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T21 · ocak rogue iki yol, 52 açıklama, 2 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T21 · ocak mage iki yol, 48 açıklama, 1 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T21 · ocak priest iki yol, 53 açıklama, 1 silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ
+T39 · 120 aynı adlı yüzük, çanta ve Örs arasında 8 sayfa, 9 ganimet satırı ve iki taşma biçimi GEÇTİ
+T25 · 300 karşılaşma, savaş dalgaları ve 1200 olası ganimet kaydı web ile eşleşti
+T25 · 300 ayrı sefer girişi, 42 boss, 18 kapı, yıldız, bedel, dalga, dönüş kartı, Tekrar ve Devam yolları GEÇTİ
+T25 · Zorluk hafızası, dalga listesi, seri 5/5, 10/10, 2/5 enerji ve 1/10 günlük sınır, iptal, çanta ve tek ödeme GEÇTİ
+T25 · 42 boss aşaması, İz Takası, vazgeçme, çift onay, kayıt, yanlış eşya, eksik iz ve dolu çanta GEÇTİ
+T25 · İlk zafer öncesi deneme, kademeye özel günlük hak, gün değişimi ve eski kayıt hakkı GEÇTİ
+T25/T40 · sancak arena · 5 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25 · sancak · 3 rakip, liste sınırı 899999/900000 ms, 100/0 Akçe ve haklar GEÇTİ
+T25/T40 · sancak arena · 5 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+Kan Davası · sancak · seçim, vazgeçme, sınırlar, kayıt ve tek hak geçti · KızılKaya · Seni yendi ×2 · 15.1
+Meydan Marketi · sancak · 7 ürün, a_dust 150 toz, gün devri ve üç kalıcı bonus geçti
+T25/T40 · sancak banner · 19 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25/T40 · sancak live · 9 hamle · A · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25/T40 · sancak live · 4 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25/T40 · sancak siege · 43 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25 · sancak · iki Hisar sayacı, 500 puan, 20.00, 20.30, 20.45 ve hafta devri GEÇTİ
+T25/T40 · ocak arena · 7 hamle · A · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25 · ocak · 3 rakip, liste sınırı 899999/900000 ms, 100/0 Akçe ve haklar GEÇTİ
+T25/T40 · ocak arena · 6 hamle · A · ilk hamleden dönüş ve tek ödeme GEÇTİ
+Kan Davası · ocak · seçim, vazgeçme, sınırlar, kayıt ve tek hak geçti · BozErdem · Öç alındı · 15.1
+Meydan Marketi · ocak · 7 ürün, a_dust 150 toz, gün devri ve üç kalıcı bonus geçti
+T25/T40 · ocak banner · 3 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25/T40 · ocak live · 5 hamle · A · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25/T40 · ocak live · 5 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25/T40 · ocak siege · 26 hamle · B · ilk hamleden dönüş ve tek ödeme GEÇTİ
+T25 · ocak · iki Hisar sayacı, 500 puan, 20.00, 20.30, 20.45 ve hafta devri GEÇTİ
+Döküm · oyuncu adı, beş aktif ve beş temel saldırı kimliği eşleşti
+Meydan · 1 saldırdı · 4 hamle · A
+Savaş dökümü · Zafer · birimler ve tur metinleri arşivle eşleşti
+Meydan · 2 saldırdı · 4 hamle · B
+Savaş dökümü · Yenilgi · birimler ve tur metinleri arşivle eşleşti
+Rapor · iki bakış açısı, rövanş, yalıtım, eski yuva ve tek savunma puanı geçti
+Sezon · 9/10 maç, ilk sıra, tek posta, 650 Yakut, 3 × 28 parça, 2 taş ve unvan geçti
+Halk yarışı · Elentha 6, Kragmir 0, iki ayrı katılım postası, gece devri ve tek teslim geçti
+Rapor · 7 gün ve 1 ms sonrası geçti
+Meydan · 2 saldırdı · 3 hamle · A
+Halk yarışı · 3–3, iki halkta 10 Yakut ve 40 Şan geçti
+T25/T40 · sancak · 4 hamle, B, parti katkısı ve yinelenen sonuç GEÇTİ
+T25 · sancak Sv. 46 · kayıt, ayrılma, 3 dalgaya giriş, örnek tam ve sınırlı sandık, tek ödeme GEÇTİ
+T25/T40 · ocak · 3 hamle, B, parti katkısı ve yinelenen sonuç GEÇTİ
+T25 · ocak Sv. 60 · kayıt, ayrılma, 3 dalgaya giriş, örnek tam ve sınırlı sandık, tek ödeme GEÇTİ
+T25/T40 · sancak iki üyeli lobi, 7999/8000 ms, eski oda, sıra, süre aşımı, 22 hamle, kayıt dönüşü, kişi başı 663 Akçe GEÇTİ
+T25/T40 · sancak · 5 savaş, 46 hamle, Lav Yürek, 54/55, sandık yok GEÇTİ
+T25/T40 · ocak iki üyeli lobi, 7999/8000 ms, eski oda, sıra, süre aşımı, 14 hamle, kayıt dönüşü, kişi başı 269 Akçe GEÇTİ
+T25/T40 · ocak · 5 savaş, 37 hamle, Lav Yürek, 55/55, Yeşil Sandık ve tek teslim GEÇTİ
+Dünya Baskını · iki halk, 94 işlem, kayıt dönüşü, Köz, ortak hasar, haftalık iki posta ve tek teslim geçti.
+Avcı Seferi · iki halk, 16 güncel ve 2 eski kurulum, 6 savaş, 199 hamle, rota seçimi, kayıt ve tek ödeme geçti.
+Akın · sancak · 25 hamle · 180 puan · ilk on, kayıt dönüşü ve tek ödeme geçti.
+Akın · sancak · 37 hamle · 560 puan · ilk on, kayıt dönüşü ve tek ödeme geçti.
+Akın · ocak · 25 hamle · 180 puan · ilk on, kayıt dönüşü ve tek ödeme geçti.
+Akın · ocak · 37 hamle · 560 puan · ilk on, kayıt dönüşü ve tek ödeme geçti.
+Kule 50 · İlk geçiş · Akçe ×11400 · Kaba taş ×7 · Yakut ×15 · Nadir eşya
+Kule 100 · İlk geçiş · Akçe ×20400 · Kaba taş ×12 · Yakut ×15 · Nadir eşya
+Kule 130 · İlk geçiş · Akçe ×25800 · Kaba taş ×15 · Yakut ×15 · Nadir eşya
+Gök Yarığı ve Kül Kulesi · sancak · 69 hamle, ilk yarık yenilgi, hafta sonu, üç giriş, ödül, kayıt, tekrar reddi ve sezon geçti.
+Gök Yarığı ve Kül Kulesi · ocak · 69 hamle, ilk yarık yenilgi, hafta sonu, üç giriş, ödül, kayıt, tekrar reddi ve sezon geçti.
+Yeraltı Ocağı · sancak · 60 kat, 12 boss, 10 kor katı, sezon, tekli savaş, seri zafer ve yenilgi, önceki kat, enerji, çanta, günlük sınır ve kayıt geçti.
+Yeraltı Ocağı · ocak · 60 kat, 12 boss, 10 kor katı, sezon, tekli savaş, seri zafer ve yenilgi, önceki kat, enerji, çanta, günlük sınır ve kayıt geçti.
+Zafer Anıtı · iki halk, örnek ve iki sefer sonucu, beraberlik, üç kahraman, TSİ gün ve hafta, altı teslim, kayıt dönüşü, tekrar reddi ve lütuf bitişi geçti.
+Taş Yemini · sancak · altı kart, 10 dakika, tören, iptal, atlama, tek giriş, yenilgi, iki hafta, 85 hamle, kayıt dönüşü, haftada bir zafer ve tek çerçeve geçti.
+Taş Yemini · ocak · altı kart, 10 dakika, tören, iptal, atlama, tek giriş, yenilgi, iki hafta, 85 hamle, kayıt dönüşü, haftada bir zafer ve tek çerçeve geçti.
+Anıt Savaşı · 2 halk, 13 savaş, 99 adım, kayıt dönüşü, ödül, seviye ve hak sınırı geçti.
+Mühürlü Oda · 5581 güvenli alan, 49 taş, kare tahta, komşuluk ve düğmeler geçti. 300–307 px yükseklikte taş boyu ekranın 1/7’si.
+T25/T40 · Mühürlü Oda · sancak Sv. 30 · 6 hamle · yenilgi · tek taş ve tek sonuç GEÇTİ
+T25/T40 · Mühürlü Oda · ocak Sv. 65 · 16 hamle · zafer · tek taş ve tek sonuç GEÇTİ
+T14 · Rünlü kayıt, normal savaş ve 11 kipte hız izni GEÇTİ
+Mühürlü Oda / örnek savaş / 13 hamle / 49 hücre / tekrar GEÇTİ
+Tek kanal · 2, 4, 6 ve 8 kanal, 400 blokta ek bellek yok. 64 tercih birleşimi ve kamera geri dönüşü geçti.
+Erişilebilirlik · on tercih, eski ayarlar, bağımsız sıfırlama, dört hız, on kilitli kip ve hamle sınırı GEÇTİ
+T17/T40 · sancak · warrior · f · wr · öğretici silahı, normal sefer, 6 enerji, dört yeniden açılış, tek sonuç, bedelsiz Tekrar ve Devam önizlemesi GEÇTİ
+T12 · sancak warrior · öğreticiyi atlama, ödül ve kayıt GEÇTİ
+T12 · ocak mage · öğreticiyi atlama, ödül ve kayıt GEÇTİ
+T37 · sancak karakter, cüzdan, ilk bölge ve şehir bağlantıları GEÇTİ
+T12 · sancak warrior, 13 adım, dört yeniden açılış, Halvor, Bran, yerel sohbet ve tek ödül GEÇTİ
+Savaş girişinde dört ayrı yönlendirme GEÇTİ
+T17/T40 · sancak · warrior · f · wr · öğretici silahı, normal sefer, 6 enerji, dört yeniden açılış, tek sonuç, bedelsiz Tekrar ve Devam önizlemesi GEÇTİ
+Posta, arkadaşlar, yerel sohbet, olta, satış ve erişim kilitleri GEÇTİ
+Sefer / 300 aşama / keşif / takvim / şehir menüleri GEÇTİ
+Çanta ve örs / simge ve donanım durumu GEÇTİ
+13 öğretici adımı / 10 panel / yeniden açma / kuşanma / çark / iksir / örs GEÇTİ
+T37 · ocak karakter, cüzdan, ilk bölge ve şehir bağlantıları GEÇTİ
+T12 · ocak mage, 13 adım, dört yeniden açılış, Halvor, Bran, yerel sohbet ve tek ödül GEÇTİ
+T39 · ocak mage m · çanta sayfası 1 · Örs 1 · #4
+T17/T40 · ocak · mage · m · wr · öğretici silahı, normal sefer, 6 enerji, dört yeniden açılış, tek sonuç, bedelsiz Tekrar ve Devam önizlemesi GEÇTİ
+Sıralama · 32 görünüm, iki klan, iki halk, kendi satırı, üç UTC sınırı, TSİ haftası, tek katkı, çerçeve ve kapalı ödül geçti.
+T24/T45 · İki halk, kişisel konuşma, üç açılış, kanal ayrımı, engel, arkadaş, yapay oyuncu ve susturma GEÇTİ
+Çanta · sancak · Bağlı örnek pazara kapalı, doğrudan sat ve parçala geçti
+Pazar · Türkçe arama, tür, sınıf, nadirlik, üç sıralama, iki tohum, seçim, süre ve kayıt geçti
+Pazar · sancak · 3 gün, eski +3, 2 ücret, 151 satış, 145 net, tek ödeme, 48 saat ve tam çantada iade geçti
+Çanta · ocak · Bağlı örnek pazara kapalı, doğrudan sat ve parçala geçti
+Pazar · Türkçe arama, tür, sınıf, nadirlik, üç sıralama, iki tohum, seçim, süre ve kayıt geçti
+Pazar · ocak · 3 gün, eski +3, 2 ücret, 151 satış, 143 net, tek ödeme, 48 saat ve tam çantada iade geçti
+İskele · sancak · 10 tür, zamanlama, iki kayıtlı atış, rekor, Ek ödül · Toz ×15, 36/91 Akçe, 3 olta, 30/40 hak ve gün dönümü geçti
+İskele · ocak · 10 tür, zamanlama, iki kayıtlı atış, rekor, Ek ödül · Toz ×15, 36/91 Akçe, 3 olta, 30/40 hak ve gün dönümü geçti
+Mekân · sancak · içecek, çorba, yoldaş, ortak hak, seviye, 9 teklif, dolu çanta, kayıt ve dönem sınırları geçti
+Mekân · ocak · içecek, çorba, yoldaş, ortak hak, seviye, 9 teklif, dolu çanta, kayıt ve dönem sınırları geçti
+Hava · sancak · dört hava, 12 sınırın iki yanı, TSİ, tüm tahminler, örs, maden ve kayıt geçti.
+Hava · ocak · dört hava, 12 sınırın iki yanı, TSİ, tüm tahminler, örs, maden ve kayıt geçti.
+Dükkân · sancak · iksir paketleri, parşömen, günlük stok, çoklu satış, maden, takas ve kayıt geçti
+Dükkân · ocak · iksir paketleri, parşömen, günlük stok, çoklu satış, maden, takas ve kayıt geçti
+Diyar OK · 7 yatay alan, dar liste, iki halk, üç kademe, 4 bölge, nüfus ve Bereket, puan, kayıt dönüşü, hafta ve eşitlik
+Ana görev · sancak · 16 bölüm, 64 görev, seviye kapısı, Adsız için 6 koşul, iki çanta görevi ve tek teslim geçti
+Ana görev · ocak · 16 bölüm, 64 görev, seviye kapısı, Adsız için 6 koşul, iki çanta görevi ve tek teslim geçti
+Otağ · sancak · aday, oy, depozito, hafta, ferman, kart, hazine, ulufe, defter ve tek posta geçti
+Otağ · ocak · aday, oy, depozito, hafta, ferman, kart, hazine, ulufe, defter ve tek posta geçti
+T24 · 3 karakter, kişi başı 156 keşif, iki halkta Sv. 20 kapısı GEÇTİ
+T24/T45 · İki klan, bağış, bir kez görev ödülü, yeni üye, on alış ve haftalık devir, üç açılış GEÇTİ
+Klan listesi · sancak · Türkçe arama, temizleme, davet, başvuru, günlük, ayrıcalıklar ve bağış sırası geçti
+Klan · sancak · üye duyurusu, tanıtım, 400 karakter ve güç eşiği geçti
+Klan · sancak · başvuru, davet, yetki kaybı, devir, çıkarma ve son üye geçti
+Karargâh · sancak · 5 tesis, 599999/600000 ms, tek hazine ödemesi ve Örs indirimi geçti
+Klan · sancak · 3 gün sınırı, yapay üye, devir yasağı ve yardımcı kotası geçti
+Oba Avı · sancak · kuruluş günü, yeni üye, hasar, sandık ve ikinci ödeme engeli geçti
+Av sırası · sancak · 3 kademe, yetki, ilk hasar, 1–8 katılımcı, gece sınırı, önceki av ve tek posta geçti
+Sancak · sancak · 32 amblem, 16 çift, 12 renk, 6 boy, iptal, devir, savaş kaydı ve ayrılma geçti
+Klan listesi · ocak · Türkçe arama, temizleme, davet, başvuru, günlük, ayrıcalıklar ve bağış sırası geçti
+Klan · ocak · üye duyurusu, tanıtım, 400 karakter ve güç eşiği geçti
+Klan · ocak · başvuru, davet, yetki kaybı, devir, çıkarma ve son üye geçti
+Karargâh · ocak · 5 tesis, 599999/600000 ms, tek hazine ödemesi ve Örs indirimi geçti
+Klan · ocak · 3 gün sınırı, yapay üye, devir yasağı ve yardımcı kotası geçti
+Oba Avı · ocak · kuruluş günü, yeni üye, hasar, sandık ve ikinci ödeme engeli geçti
+Av sırası · ocak · 3 kademe, yetki, ilk hasar, 1–8 katılımcı, gece sınırı, önceki av ve tek posta geçti
+Sancak · ocak · 32 amblem, 16 çift, 12 renk, 6 boy, iptal, devir, savaş kaydı ve ayrılma geçti
+T23/T44 · sancak, 31 gün, 7 ve 28 günlük takvim, tek teslim, hafta/ay devri, eski saat görünümü GEÇTİ
+T23/T44 · ocak, 31 gün, 7 ve 28 günlük takvim, tek teslim, hafta/ay devri, eski saat görünümü GEÇTİ
+T23/T44 · karakter 1, 120 dakika, beş ardışık teslim, üç açılış ve günlük görev GEÇTİ
+T23/T44 · karakter 2, 120 dakika, beş ardışık teslim, üç açılış ve günlük görev GEÇTİ
+T44 · gün geçişi, 90 saniye sınırı, savaş kimliği ve karakter ayrımı GEÇTİ
+T09/T36 · çift oluşturma, gecikmiş başarı ve ret, iki karakter, yazım ve geri dönüş GEÇTİ
+Yerel dünya / iki halk, FIFO, kapanış, kilit, yedek, eski ekran, ileri sürüm ve yazma hatası GEÇTİ
+T39 · İnce Bileği Taşı ×2 · Savaş Çekici (Bağlı, pazara konamaz) · 7 Toz (çanta dolu) · Yakut ×5 · Çanta dolu · 480 Akçe · Usta Bileği Taşı ×3 · Çanta dolu · 10 Akçe
+T40 · sancak · 3 hamle, kapanış, yeniden oynatma, tek ödül ve kayıt eşliği GEÇTİ
+Anıt / yeniden açma / günlük sınır / cevher birikimi ve yükseltme kilidi GEÇTİ
+T40 · ocak · 3 hamle, kapanış, yeniden oynatma, tek ödül ve kayıt eşliği GEÇTİ
+
+[0] V8 Math.exp / Math.log aktarımı (Node değerleriyle bit bit)
+  200018 değer: exp farkı 0, log farkı 0 (karşılaştırma: .NET Math.Exp 17444 değerde V8'den farklı)
+
+[1] ornek_kayit.json adım adım
+  Olustur: ilk 25 ms, ikinci 23 ms
+  15 adım, hepsi AYNI (olay JSON'u bayt bayt, pending, over, birimler, özet)
+  süre/advance: ort 0.55 ms, en çok 1.59 ms, ilk (Baslat) 0.29 ms
+
+[2] OtoSecim ile tam savaş vs Node autoPlay (kesit kurulumu, tohumlar 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)
+  16 savaş, 120 hamle: hamleler, tüm olaylar ve özetler AYNI
+  süre: OtoSecim ort 4.84 ms (en çok 118.86), Ilerle ort 0.44 ms (en çok 1.93)
+
+[2] OtoSecim ile tam savaş vs Node autoPlay (zor, tohumlar 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)
+  16 savaş, 464 hamle: hamleler, tüm olaylar ve özetler AYNI
+  süre: OtoSecim ort 2.24 ms (en çok 65.97), Ilerle ort 0.61 ms (en çok 53.76)
+
+[2] OtoSecim ile tam savaş vs Node autoPlay (duello, tohumlar 1,2,3,4,5,6,7,8,9)
+  9 savaş, 26 hamle: hamleler, tüm olaylar ve özetler AYNI
+  süre: OtoSecim ort 8.87 ms (en çok 14.70), Ilerle ort 8.29 ms (en çok 61.93)
+
+[3] Array.prototype.sort kararlılığı (Jint)
+  kararlı (2..50000 öğe)
+
+[4] iş parçacıkları: Olustur arka planda, adımlar dönüşümlü ana/arka iş parçacığında
+  Olustur (arka plan, ayrıştırma önbellekte): 32 ms
+  15 adım: AYNI
+
+[5] DunyaMotoru: world.js dispatch / account.js charOp / calc.js vs Node (dunya_kayit.mjs)
+  node: dunya_kayit: 42 calc.js hesabı
+  node: dunya_kayit: 71 adım (61 başarılı, 10 kural reddi), 33 eylem türü: char.nameFree, char.create, char.list, char.select, ping, tut.skip, yok.boyle, dev.level, dev.give, stat.add, loadout.auto, dev.gear, item.equip, item.unequip, anvil.upgrade, item.sell, battle.start, battle.act, battle.finish, arena.list, rank.top, clan.top, chat.send, chat.list, mail.list, clan.create, clan.donate, promo.redeem, market.list, market.buy, mine.collect, wheel.spin, settings.set
+  Olustur: ilk 91 ms (78 modül ayrıştırma + yükleme), ikinci 184 ms
+  71 adım (61 başarılı, 10 kural reddi), 33 eylem türü; 142 bayt bayt karşılaştırma (zarf + depo): hepsi AYNI
+  türler: anvil.upgrade, arena.list, battle.act, battle.finish, battle.start, char.create, char.list, char.nameFree, char.select, chat.list, chat.send, clan.create, clan.donate, clan.top, dev.gear, dev.give, dev.level, item.equip, item.sell, item.unequip, loadout.auto, mail.list, market.buy, market.list, mine.collect, ping, promo.redeem, rank.top, settings.set, stat.add, tut.skip, wheel.spin, yok.boyle
+  süre/dispatch: ort 40.63 ms (savaş dışı 69.54, battle.* 4.26), en uzun 2529.1 ms (arena.list), ilk çağrı 1.5 ms
+  depo yükle (adım 34) + 36 adım devam, OyuncuJson: AYNI
+  calc.js: 42 hesap (8 işlev: bossAvailable, marketTax, mineRate, mineStock, parTurns, questProgress, stageOpen, tierOpen) AYNI, ort 0.25 ms
+
+[6] V8/ICU uyum eşdeğerleri (YerelAyarEsdegeri, V8Siralama) vs Node: uyum_sina.js derlemi
+  karakter: 63488 öğe, AYNI
+  metin: 168 öğe, AYNI
+  sayi: 48123 öğe, AYNI
+  karsilastir: 29025 öğe, AYNI
+  trAscii: 29025 öğe, AYNI
+  kimlikSirasi: 2 öğe, AYNI
+  klon: 13 öğe, AYNI
+  siralama: 175 öğe, AYNI
+  trKarsilastir: 2000 öğe, AYNI
+  trSozluk: 6400 öğe, AYNI
+  Jint süresi: 3913 ms
+
+SONUÇ: GEÇTİ (hepsi bit bit aynı)
+rc=0

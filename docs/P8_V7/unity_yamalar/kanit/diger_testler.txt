@@ -1,0 +1,18 @@
+
+185039 denetim, 7.8 sn
+SONUÇ: GEÇTİ
+rc_SavasTest=0
+
+3448 denetim, 0 hata (2.5 sn)
+SONUÇ: GEÇTİ
+rc_EfektTest=0
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   231, Skipped:     0, Total:   231, Duration: 460 ms - ArayuzTest.dll (net8.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+rc_ArayuzTest=0
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   116, Skipped:     0, Total:   116, Duration: 1 s - SavasArayuzTest.dll (net8.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+rc_SavasArayuzTest=0
