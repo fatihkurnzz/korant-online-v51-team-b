@@ -258,6 +258,18 @@ function kayitliSefer(p,b) {
     bolge:ZONES.find(z=>z.id===d.zone).name,rakip:d.name,simge:d.gate||d.mob};
 }
 
+// Sadece önizleme yolları. Giriş bedeli ve günlük hak kontrolü yeni seçimde yapılır.
+function seferSonucu(p,r) {
+  if(p.battle || (p.tut && !p.tut.end && p.tut.s<2) || !validTier(r.tier) ||
+     typeof r.stage!=='string' || typeof r.win!=='boolean') return {};
+  const yol='vs:'+r.tier+':'+r.stage;
+  const d=seferTanimi(p,yol)?.d;
+  if(!d) return {};
+  const next=r.win && d.n<STAGES_PER_ZONE && stageDef(stageId(d.zone,d.n+1),r.tier);
+  return {tekrar:d.kind==='boss'?'':yol,
+    devam:next && CALC.stageOpen(p,next.id,r.tier)?'vs:'+r.tier+':'+next.id:''};
+}
+
 function seferTanimi(p,key) {
   const [tur,a,id]=key.split(':'), tier=Number(a);
   if(!validTier(tier) || !/^[1-9][0-9]?-[1-9][0-9]?$/.test(id) || key!==tur+':'+tier+':'+id) return null;

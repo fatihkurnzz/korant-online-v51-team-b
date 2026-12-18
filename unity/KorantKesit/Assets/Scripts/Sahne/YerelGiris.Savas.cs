@@ -13,7 +13,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         [Serializable] class Odul { public int stars, xp, chapter; public long akce; public bool first, win; }
-        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan; public bool berabere,kismi; }
+        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; }
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -27,6 +27,7 @@ namespace Korant.Sahne
             long id=ekran;
             int pid=oyuncu;
             bool bitti=false;
+            string seferYolu=null;
             int destanBolum=0;
             bool destanZafer=false;
             bool halkSavasi=kayit.Kip=="anit" || kayit.Kip=="banner";
@@ -62,7 +63,6 @@ namespace Korant.Sahne
                 yon.YerelSonuc=s=>sonuc=s;
                 yon.AnitGuncelle=hud.AnitGuncelle;
                 hud.cikisIstendi.AddListener(()=>cik=true);
-                hud.sonucDugmesi.AddListener(_=>cik=true);
                 hud.TarafSec(halk==1 ? Taraf.Kragmir : Taraf.Elentha);
                 hud.YerelKontrol(kayit);
                 yon.YerelBaslat(kayit,(i,k,h)=>ortak
@@ -87,14 +87,23 @@ namespace Korant.Sahne
                         var ganimet=JsonUtility.FromJson<Ganimet>(metin);
                         string kazanan=string.IsNullOrEmpty(ganimet.kazanan)?sonuc.Kazanan:ganimet.kazanan;
                         if(baskin) baskinSonucu=r.SonucJson;
+                        bool tekrar=kayit.SeferKarti!=null && !string.IsNullOrEmpty(ganimet.tekrar);
+                        bool devam=kayit.SeferKarti!=null && odul.win && kazanan=="A" && !string.IsNullOrEmpty(ganimet.devam);
+                        hud.sonucDugmesi.AddListener(no=>{
+                            if(cik) return;
+                            seferYolu=no==0 && tekrar?ganimet.tekrar:no==1 && devam?ganimet.devam:null;
+                            cik=true;
+                        });
                         var bilgi=new SonucBilgisi {
                             Baslik=baskin?"BASKIN BİTTİ":ganimet.kismi?"KISMİ TAMAMLAMA":null,
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
-                            YalnizDonus=true, Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
+                            Yerel=true, Tekrar=tekrar, Devam=devam,
+                            Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=destanBolum>0 && !odul.first?"Tekrar · Ödül yok":
                                 odul.first && (destanBolum==0 || destanZafer)?"İlk geçiş ödülü dahil":null,
                             Deneyim="+"+odul.xp+" XP", SehirAdi=destanBolum>0?"Destana dön":baskin?"Katkı dökümü":"Geri dön",
-                            AltYazi=!string.IsNullOrEmpty(ganimet.ayrinti)?ganimet.ayrinti:gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu"
+                            AltYazi=!string.IsNullOrEmpty(ganimet.ayrinti)?ganimet.ayrinti:
+                                kayit.SeferKarti?.Baslik ?? (gezgin==null && ortam==koru[halk]?"Kemikli Koru":"Savaş sonucu")
                         };
                         bilgi.Esyalar.AddRange(ganimet.satirlar ?? Array.Empty<string>());
                         hud.SonucSaglayici=_=>bilgi;
@@ -129,7 +138,13 @@ namespace Korant.Sahne
             await Gir(pid.ToString(),ortak || (kayit.Kip=="nobet" && bitti));
             if(!kapandi && bitti && oyuncu==pid && !defter.activeSelf && harita.activeSelf)
             {
-                if(baskin)
+                if(seferYolu!=null)
+                {
+                    gecmis.Clear();
+                    foreach(var sayfa in Sefer.SonucGecmisi(seferYolu)) gecmis.Push(sayfa);
+                    if(!await Getir(seferYolu,true)) gecmis.Clear();
+                }
+                else if(baskin)
                 {
                     gecmis.Clear();
                     gecmis.Push(("baskin",0));

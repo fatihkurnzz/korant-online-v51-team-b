@@ -356,6 +356,7 @@ function panel(p,key,now,data) {
     return JSON.stringify({satirlar});
   }
   if(key==='savasOdulu') {
+    if(data.mode==='stage') return JSON.stringify({satirlar:odulSatirlari(data),...seferSonucu(p,data)});
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
     if(data.mode==='live') puan='Canlı · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+(p.arena.live??1000);

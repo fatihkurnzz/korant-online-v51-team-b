@@ -552,6 +552,10 @@ Seçili becerinin mana bedeli ve hedef yönergesi çubuğun üstündedir. Yöner
 
 ### I16 · T39 savaş ekranı ve ödüller
 
+Normal seferin sonuç kartı aşamayı ve zorluğu gösterir. Boss dışındaki karşılaşmalarda Tekrar, zaferden sonra aynı bölge ve zorlukta sıradaki aşama açıksa Devam görünür. İki düğme de karşılaşma önizlemesini açar. Oyuncu giriş bedelini orada onaylar. Geri ile seçilen aşamanın sayfasına, ardından bölge ve zorluk listelerine dönülür. Öğretici kendi dönüşünü korur.
+
+`MotorTest --sefer` 300 girişte sentetik zafer ve yenilgi yollarını denetler. `--ilk-sefer` iki halkın 16 başlangıç seçiminde gerçek motor sonucundan iki önizlemeyi açar, enerji ve ödülü yeniden yükler. Cihazda ayrıca iki düğmeye peş peşe dokunmayı, X ve donanım geri tuşunu, ödül satırını değiştirirken ekranın döndürülmesini ve yalnız onaylanan girişin bedelini kontrol et.
+
 Can çubuğunun altında birimin etkin durumları görünür. Beşten fazla durumda ilk dört simge ve kalan sayı gösterilir. Beceri seçiliyken Ayrıntı içinden Etkiler açılır. Önce oyuncu, sonra seçilen hedef ve diğer canlı birimler listelenir. Her sayfada en çok dört etki adı bulunur. Motorun bildirmediği tur sayıları gösterilmez. Editörde ve Android’de iki halk için simgelerin oranlarını, durum değişirken açık sayfanın yenilenmesini ve yeniden kullanılan çubukların temizlenmesini kontrol et.
 
 `dotnet test -c Release unity/tools/SavasArayuzTest` güvenli alanı, sekiz yuvayı, dalga, boss ve duyuru yerleşimini denetler. Elentha ve Kragmir için zafer ve yenilgi ölçüleri 667×375 ve 880×406 kaynaklarından alınır. Kart küçüldüğünde sonuç düğmeleri ve ganimet kartı en az 44 mantıksal piksel dokunma alanını korur. 500×300 ve üzerindeki güvenli alanlarda beceri, iksir ve savaş kontrol düğmeleri için en az 44 fiziksel piksel ayrılır. 500–558 piksel genişlikte kenar ve yuva aralıkları birlikte değişir. 500×300 altı için bu alt sınır doğrulanmadı. `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` ganimet satırlarını, çanta doluyken toza dönüşen eşyayı ve iki halkta ödülün bir kez kaydedildiğini sınar.

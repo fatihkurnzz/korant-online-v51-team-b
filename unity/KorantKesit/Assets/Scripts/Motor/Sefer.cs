@@ -27,11 +27,23 @@ namespace Korant.Motor
         public static string ZindanDonusu(string kip) =>
             ZindanKarti(kip)?kip:kip=="depth"?"yerAlti":null;
 
+        static Match Asama(string yol) => Regex.Match(yol,@"\Avs:([0-9]):(([1-9][0-9]?)-([1-9][0-9]?))\z");
+
+        // Geri tuşuyla önce seçilen aşamanın sayfasına, sonra bölge ve kademe listelerine dön.
+        public static (string key,int ilk)[] SonucGecmisi(string yol)
+        {
+            var m=Asama(yol);
+            if(!m.Success) throw new ArgumentException("Geçersiz sefer.");
+            string t=m.Groups[1].Value, z=m.Groups[3].Value;
+            int Sayi(int grup)=>int.Parse(m.Groups[grup].Value,CultureInfo.InvariantCulture);
+            return new[]{("sefer",Sayi(1)),("bolge:"+t,Sayi(3)-1),("asama:"+t+":"+z,Sayi(4)-1)};
+        }
+
         public static string Sorgu(string yol)
         {
             if(yol=="hizliAv") return "{\"type\":\"quick.info\"}";
             if(!yol.StartsWith("vs:",StringComparison.Ordinal)) return null;
-            var m=Regex.Match(yol,@"\Avs:([0-9]):([1-9][0-9]?-[1-9][0-9]?)\z");
+            var m=Asama(yol);
             if(!m.Success) throw new ArgumentException("Geçersiz sefer.");
             return "{\"type\":\"codex.stage\",\"stage\":\""+m.Groups[2].Value+"\",\"tier\":"+m.Groups[1].Value+"}";
         }

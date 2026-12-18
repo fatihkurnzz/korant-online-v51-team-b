@@ -11,7 +11,7 @@ namespace Korant.Savas.Arayuz
     public sealed class SonucBilgisi
     {
         public bool Zafer, Berabere;
-        public bool YalnizDonus;
+        public bool Yerel, Tekrar, Devam;
         public int Yildiz = -1;
         public string Baslik, AltYazi, AkceNot, Deneyim, Ek;
         /// <summary>Son düğme (web: halk başkenti adı, "Elentha Ak Kuleleri"); null → prefab metni.</summary>

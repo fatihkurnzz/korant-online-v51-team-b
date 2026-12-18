@@ -111,7 +111,7 @@ namespace Korant.Savas.Arayuz
             if (_kapat != null) _kapat.onClick.AddListener(() => DugmeTiklandi?.Invoke(-1));
             if(_ganimet!=null) _ganimet.onClick.AddListener(()=>
             {
-                if(_son==null || !_son.YalnizDonus || _son.Esyalar.Count<2) return;
+                if(_son==null || !_son.Yerel || _son.Esyalar.Count<2) return;
                 _odulNo=(_odulNo+1)%_son.Esyalar.Count;
                 OduluYaz();
             });
@@ -162,14 +162,14 @@ namespace Korant.Savas.Arayuz
                 if(_dugmeler[i]==null) continue;
                 var etiket=_dugmeler[i].GetComponent<HudParcasi>();
                 if(i<3) etiket?.Yaz(i==0?"Tekrar":i==1?"Devam":"Savaş dökümü");
-                if(!s.YalnizDonus) continue;
-                if(i+1<_dugmeler.Length) _dugmeler[i].gameObject.SetActive(false);
-                else
-                {
-                    var rt=(RectTransform)_dugmeler[i].transform;
-                    var satir=(RectTransform)rt.parent;
-                    rt.anchoredPosition=new Vector2((satir.rect.width-rt.sizeDelta.x)*.5f,rt.anchoredPosition.y);
-                }
+                if(!s.Yerel) continue;
+                var rt=(RectTransform)_dugmeler[i].transform;
+                var satir=(RectTransform)rt.parent;
+                var yer=MobilSavasDuzeni.SonucDugmesi(i,s.Tekrar,s.Zafer && s.Devam,satir.rect.width,rt.sizeDelta.x);
+                rt.gameObject.SetActive(yer.genislik>0);
+                if(yer.genislik<=0) continue;
+                rt.sizeDelta=new Vector2(yer.genislik,rt.sizeDelta.y);
+                rt.anchoredPosition=new Vector2(yer.x,rt.anchoredPosition.y);
             }
             for (int i = 0; i < _yildizlar.Count; i++) Goster(_yildizlar[i], s.Zafer && (s.Yildiz < 0 || i < s.Yildiz));
             if (s.AltYazi != null && _altYazi != null) _altYazi.Yaz(s.AltYazi);
@@ -179,7 +179,7 @@ namespace Korant.Savas.Arayuz
                 _akce.Yaz(_y);
             }
 
-            Goster(_akceNot,!s.YalnizDonus || !string.IsNullOrEmpty(s.AkceNot));
+            Goster(_akceNot,!s.Yerel || !string.IsNullOrEmpty(s.AkceNot));
             if (_akceNot != null && s.AkceNot != null) _akceNot.Yaz(s.AkceNot);
             if (_xp != null && s.Deneyim != null) _xp.Yaz(s.Deneyim);
             // ek satır (bölge hâkimiyeti / yenilgi önerisi): metin varsa görünür (jetonda halka göre değişir)
@@ -195,12 +195,12 @@ namespace Korant.Savas.Arayuz
             for (int i = 0; i < _odulSatirlari.Count; i++)
             {
                 bool var = i < s.Esyalar.Count;
-                Goster(_odulSatirlari[i], var || (s.Esyalar.Count == 0 && !s.YalnizDonus));
+                Goster(_odulSatirlari[i], var || (s.Esyalar.Count == 0 && !s.Yerel));
                 if (var) _odulSatirlari[i].Yaz(s.Esyalar[i]);
             }
 
-            if(_ganimet!=null) _ganimet.interactable=s.YalnizDonus && s.Esyalar.Count>1;
-            if(s.YalnizDonus)
+            if(_ganimet!=null) _ganimet.interactable=s.Yerel && s.Esyalar.Count>1;
+            if(s.Yerel)
             {
                 Goster(P("odul_listesi"),false);
                 var bos=P("kart_bos");

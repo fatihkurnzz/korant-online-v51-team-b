@@ -29,6 +29,15 @@ static class SeferTest
         JsonNode Menu(string key,JsonNode oyuncu=null)=>JsonNode.Parse(m.Menu((oyuncu??p).ToJsonString(),key,saat.Simdi));
         JsonArray Satirlar(string key)=>Menu(key)["rows"].AsArray();
         string Basla(string stage,int tier)=>JsonSerializer.Serialize(new{type="battle.start",stage,tier});
+        JsonNode Sonuc(string stage,int tier,bool win,JsonNode oyuncu=null) =>
+            JsonNode.Parse(m.Menu((oyuncu??p).ToJsonString(),"savasOdulu",saat.Simdi,
+                JsonSerializer.Serialize(new{mode="stage",stage,tier,win,loot=Array.Empty<int>()})));
+        Bekle((string)Sonuc("1-1",0,true)["devam"]=="","Kilitli aşamaya geçiş");
+        foreach(var (id,tier) in new[]{("1-01",0),("1-1",3),("1-2",0),("1-1:x",0)})
+        {
+            var yanlis=Sonuc(id,tier,true);
+            Bekle(yanlis["tekrar"]==null && yanlis["devam"]==null,"Geçersiz sonuç yolu "+id);
+        }
         void Red(string komut,string kod)
         {
             m.DepoYukle(depo.ToJsonString());
@@ -128,6 +137,16 @@ static class SeferTest
                         ((string)b["title"]).StartsWith(kart.Bolge+" ",StringComparison.Ordinal) &&
                         kart.Ilerleme=="Henüz hamle yapılmadı" && m.DepoJson()==kayit,"Sefer dönüş kartı "+hedef);
                     bool boss=(int)b["enrageTurn"]>0;
+                    // Bu bölümde sonuçlar sentetiktir. Gerçek bitirme komutu MenuTest'te sınanır.
+                    var zafer=Sonuc(id,t,true);
+                    var kayip=Sonuc(id,t,false);
+                    string tekrar=boss?"":hedef, devam=n==25?"":"vs:"+t+":"+z+"-"+(n+1);
+                    Bekle((string)zafer["tekrar"]==tekrar && (string)kayip["tekrar"]==tekrar &&
+                        (string)zafer["devam"]==devam && (string)kayip["devam"]=="" &&
+                        zafer["komut"]==null && kayip["komut"]==null,"Sefer sonucu "+hedef);
+                    Bekle(Sefer.SonucGecmisi(hedef).SequenceEqual(new[]{("sefer",t),("bolge:"+t,z-1),(yol,n-1)}) &&
+                        m.DepoJson()==kayit,"Sonuçtan geri dönüş "+hedef);
+                    if(n==1) Bekle(Sonuc(id,t,true,durum)["tekrar"]==null,"Sürmekte olan sefer");
                     int bedel=120-(int)durum["energy"];
                     Bekle((string)b["ref"]==id && ((int?)b["opts"]["tier"]??0)==t &&
                         onay.StartsWith((string)b["title"]) && onay.Contains(" · "+bedel+" enerji") &&
@@ -178,7 +197,7 @@ static class SeferTest
         string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(ozet.ToJsonString()))).ToLowerInvariant();
         Bekle(hash=="a0c9bd38ed60f39d949e11ffb62c2a09a0e7ea59862f8576e6cb5ba2a883b969","Web ganimet eşliği "+hash);
         Console.WriteLine("T25 · 300 karşılaşma, savaş dalgaları ve 1200 olası ganimet kaydı web ile eşleşti");
-        Console.WriteLine($"T25 · {say} ayrı sefer girişi, {bossSay} boss, {kapiSay} kapı, yıldız, bedel, dalga, dönüş kartı ve sınırlar GEÇTİ");
+        Console.WriteLine($"T25 · {say} ayrı sefer girişi, {bossSay} boss, {kapiSay} kapı, yıldız, bedel, dalga, dönüş kartı, Tekrar ve Devam yolları GEÇTİ");
         const string hedefSeri="vs:0:1-1";
         Bekle(JsonNode.Parse(m.Menu(p.ToJsonString(),hedefSeri,saat.Simdi,veri.ToJsonString()))["vs"]["ganimet"].AsArray().Count==0,"Önceki rakibin ganimeti");
         const string seriKomut="{\"type\":\"battle.sweep\",\"stage\":\"1-1\",\"tier\":0,\"n\":5}";

@@ -150,6 +150,19 @@ static class MenuTest
             await Savas(kalan);
             Bekle(Sonuc().GetProperty("win").GetBoolean(),"İlk normal sefer");
             var odeme=Durum();
+            var kart=await Menu("savasOdulu",sonuc);
+            foreach(var (secenek,no) in new[]{("tekrar",1),("devam",2)})
+            {
+                string yol=kart.GetProperty(secenek).GetString();
+                Bekle(yol=="vs:0:1-"+no && Sefer.SonucGecmisi(yol).Last()==("asama:0:1",no-1),"Sonuç yolu "+secenek);
+                await Yap(Sefer.Sorgu(yol));
+                var giris=(await Menu(yol,sonuc)).GetProperty("rows")[0];
+                var komut=JsonSerializer.Deserialize<JsonElement>(giris.GetProperty("komut").GetString());
+                Bekle(giris.GetProperty("uyari").GetString().Contains("enerji") &&
+                    komut.GetProperty("type").GetString()=="battle.start" && komut.GetProperty("tier").GetInt32()==0 &&
+                    komut.GetProperty("stage").GetString()=="1-"+no &&
+                    await d.SavasOku(e,1)==null && Enerji()==odeme.GetProperty("energy").GetInt32(),"Bedelsiz önizleme "+secenek);
+            }
             await YenidenAc();
             var red=await d.Gonder(e,1,JsonSerializer.Serialize(new {type="battle.finish",id=kayit.Id,actions=Array.Empty<int>()}),t+=5000,77);
             Bekle(!red.Tamam && red.Kod=="no-battle" && await d.SavasOku(e,1)==null,"Tek sefer sonucu");
@@ -157,7 +170,7 @@ static class MenuTest
             foreach(var alan in new[]{"energy","lvl","akce","yakut","xp","items","heroes","stages","stats"})
                 Bekle(Durum().GetProperty(alan).GetRawText()==odeme.GetProperty(alan).GetRawText(),"Sefer kaydı "+alan);
             await TakiliSilah("Sonuçtan dönüş");
-            Console.WriteLine($"T17/T40 · {halk} · {sinif} · {cins} · {silah.yuva} · öğretici silahı, normal sefer, {bedel} enerji, dört yeniden açılış, tek sonuç GEÇTİ");
+            Console.WriteLine($"T17/T40 · {halk} · {sinif} · {cins} · {silah.yuva} · öğretici silahı, normal sefer, {bedel} enerji, dört yeniden açılış, tek sonuç, bedelsiz Tekrar ve Devam önizlemesi GEÇTİ");
         }
         async Task Savas(int? seferEnerjisi=null)
         {
@@ -201,7 +214,10 @@ static class MenuTest
             await Yap("{\"type\":\"ping\"}");
             await Yap("{\"type\":\"tut.next\",\"s\":1}");
             await Yap("{\"type\":\"battle.start\",\"stage\":\"1-1\",\"tut\":1}");
+            Bekle((await d.SavasOku(e,1)).SeferKarti==null,"Öğretici ayrı tutulmalı");
             await Savas();
+            var ogretici=await Menu("savasOdulu",sonuc);
+            Bekle(!ogretici.TryGetProperty("tekrar",out _) && !ogretici.TryGetProperty("devam",out _),"Öğretici sonucu");
             await Yap("{\"type\":\"tut.next\",\"s\":2}");
             foreach(var key in new[]{"canta","merchant","c_silah","anvil","mine","wheel","skills","quests","iksir","rehber"}) await Menu(key);
             string[] adimlar={"story","battle","bar","hunt","carsi","merchant","equip","child","worm","rescue","skills","quests","chat"};
