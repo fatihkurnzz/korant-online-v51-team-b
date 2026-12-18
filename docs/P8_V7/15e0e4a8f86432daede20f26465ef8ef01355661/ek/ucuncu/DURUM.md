@@ -16,7 +16,7 @@ Alt çalışanların kanıtı Fable tarafından yeniden uygulanıp test edilmede
 | # | İş | Durum | Teslim | Uygulanacağı SHA | Bağımlılık |
 |---|---|---|---|---|---|
 | 1 | Savaş HUD (Savas/Arayuz, tools/SavasArayuzTest) | **teslim UT1** (yalnız test; düzeltme gerektiren kusur yok) | `1_savas_hud/` 4cab0ff9 | 0d9687f6 | — |
-| 2 | Çanta, kayıt, öğretici sınırları | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 | — |
+| 2 | Çanta, kayıt, öğretici sınırları | **teslim UT2** (yalnız test, Unity'de kusur yok; 2921 kontrol; web kural gözlemleri G1–G5) | `2_canta_kayit_ogretici/` | 0d9687f6 | — |
 | 3 | İleri oyun (S12 Yaman 1-15 devamı, m56–64, sonsöz, günlük/haftalık) | **teslim** (kusur yok; S12 Yaman 100/100; sınırlar 4/4, olumsuz kontrol 0/4) | `3_ileri_oyun/` | web 15e0e4a8 (motor) / 0d9687f6 | ikinci tur iş 1 kaydı |
 | 4 | Şehir, menüler, dokunma | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 | 1 ile dosya çakışması yok tutulur |
 | 5 | Görev ve profil | sürüyor (ayrı kopya, alt çalışan) | — | 0d9687f6 | 3 ile tek koşu |
