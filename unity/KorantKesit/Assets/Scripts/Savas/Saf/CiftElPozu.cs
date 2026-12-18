@@ -45,9 +45,19 @@ namespace Korant.Savas
                 float yuk = Yumusat(zaman / kur) - Yumusat((zaman - kur) / (an - kur));
                 float darbe = Yumusat((zaman - kur) / (an - kur)) - Yumusat((zaman - an) / (1f - an));
                 bool agir = ad == AnimasyonAdi.Saldiri2;
-                merkez += new Vector3(0.07f, agir ? 0.28f : 0.18f, -0.02f) * yuk
+                var hazirYon = new Vector3(0.65f, 0.73f, 0.23f);
+                var hazirKayma = new Vector3(0.07f, agir ? 0.28f : 0.18f, -0.02f);
+                if (!kilic && agir)
+                {
+                    // Sağ avuç göz hizasının yaklaşık 3,5 cm üstünde. Sap aralığı metre olarak sabit kalır.
+                    hazirYon = Vector3.Normalize(new Vector3(0.43f, 0.89f, 0.16f));
+                    float sagY = 0.223f * (boy / 1.775f) + 0.035f;
+                    float ortaY = sagY - hazirYon.Y * aralik * 0.5f;
+                    hazirKayma = new Vector3(0.035f, ortaY / olcek - merkez.Y, -0.02f);
+                }
+                merkez += hazirKayma * yuk
                     + (kilic ? new Vector3(-0.035f, 0.14f, 0.06f) : new Vector3(0.04f, 0.19f, 0.045f)) * darbe;
-                yon = yon * (1f - yuk - darbe) + new Vector3(0.65f, 0.73f, 0.23f) * yuk
+                yon = yon * (1f - yuk - darbe) + hazirYon * yuk
                     + new Vector3(kilic ? -0.26f : 0.36f, agir ? -0.23f : -0.08f, 0.93f) * darbe;
             }
             poz = new CiftElPozu(merkez * olcek, yon, aralik);

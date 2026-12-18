@@ -19,6 +19,15 @@ static class CiftElTest
             Gerek(bekle.Sag.Y > bekle.Sol.Y && bekle.Sag.X > bekle.Sol.X, "el sırası");
             Gerek(bekle.Uc(uc).X > 0.1516f * oran && bekle.Uc(uc).Y > 0, "dış omuz");
             Gerek(bekle.Sag.Z > 0.2f && bekle.Sol.Z > 0.2f, "gövde önü");
+            if (tur == CiftElTuru.Balta)
+            {
+                float vur = YerTutucuSureleri.Al(AnimasyonAdi.Saldiri2).VurusAni;
+                var yuksek = Al(AnimasyonAdi.Saldiri2, vur * 0.45f);
+                Gerek(Math.Abs(yuksek.Sag.Y - (0.223f * oran + 0.035f)) < 1e-5f &&
+                    yuksek.Sag.X > 0 && yuksek.Sol.X < 0, "balta hazırlığı göz hizası ve el sırası");
+                Gerek(Math.Abs(Vector3.Distance(yuksek.Sag, yuksek.Sol) - aralik) < 1e-5f,
+                    "yüksek duruşta sap uzadı");
+            }
             if (tur == CiftElTuru.Kilic)
             {
                 // Ön görünüşte göz hizasındaki bıçak yüz merkezinden dışarıda kalmalı.
