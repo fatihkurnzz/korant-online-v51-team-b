@@ -1,0 +1,10 @@
+MotorTest --harita çıkış 0 1 sn · T37 · 31104 güvenli yerleşim (10368 izleyicili), üç yön, sohbet açık/kapalı, 44 px, iki halk, üyelik ve Bran a
+MotorTest --oturum çıkış 0 4 sn · Yerel dünya / iki halk, FIFO, kapanış, kilit, yedek, eski ekran, ileri sürüm ve yazma hatası GEÇTİ
+MotorTest --oyuncu-turu çıkış 0 12 sn · T17/T40 · ocak · mage · m · wr · öğretici silahı, normal sefer, 6 enerji, dört yeniden açılış, tek sonuç, 
+MotorTest --rehber çıkış 0 14 sn · T17/T40 · ocak · mage · m · wr · öğretici silahı, normal sefer, 6 enerji, dört yeniden açılış, tek sonuç, 
+MotorTest --topluluk çıkış 0 5 sn · T24/T45 · İki halk, kişisel konuşma, üç açılış, kanal ayrımı, engel, arkadaş, yapay oyuncu ve susturma GEÇ
+MotorTest --diyar çıkış 0 4 sn · Diyar OK · 7 yatay alan, dar liste, iki halk, üç kademe, 4 bölge, nüfus ve Bereket, puan, kayıt dönüşü, hafta 
+MotorTest --otag çıkış 0 6 sn · Otağ · ocak · aday, oy, depozito, hafta, ferman, kart, hazine, ulufe, defter ve tek posta geçti
+MotorTest --klan çıkış 0 9 sn · T24/T45 · İki klan, bağış, bir kez görev ödülü, yeni üye, on alış ve haftalık devir, üç açılış GEÇT�
+MotorTest --klan-yetki çıkış 0 20 sn · Sancak · ocak · 32 amblem, 16 çift, 12 renk, 6 boy, iptal, devir, savaş kaydı ve ayrılma geçti
+MotorTest --destan çıkış 0 9 sn · Destan · ocak · 8 bölüm, anılar, üç bulmaca, kayıtlı zafer, yenilgi ve tekrarda tek ödül GEÇTİ
