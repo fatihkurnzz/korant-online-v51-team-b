@@ -350,18 +350,23 @@ function diyar(p,key,now,row,link,data) {
         row('Bu sürümde gösterilemeyen çerçeve','Kayıtlı');
       return 'Profil çerçeveleri';
     }
-    case 'unvan':
+    case 'unvan': {
+      row('Başarımlar · '+basarimToplam(p,ACH).ad,'Hedefler',null,'basarim');
+      link('Kalıcı bonuslar','basarimBonus');
       link('Vahran Koleksiyonu','kitapKoleksiyon');
       row('Koleksiyon ödülleri',KOL.collectionRewardReady(p)+' hazır',null,'koleksiyonOdul');
       for(const id of markTitles(p.arena?.mark,now)){
         const aktif=id===p.ach?.title;
         row(seasonTitle(id)+' · Bu sezon',aktif?'Kaldır':'Seç',{type:'season.title',id:aktif?null:id});
       }
-      for(const x of ACH){
-        const n=achHeld(p,x.id),aktif=x.id===p.ach?.title;
-        row(x.title+' · '+n,n?aktif?'Kaldır':'Seç':'Kilitli',n?{type:'title.set',id:aktif?null:x.id}:null);
+      const acik=ACH.filter(x=>achHeld(p,x.id)>0);
+      for(const x of acik){
+        const aktif=x.id===p.ach?.title;
+        row(x.title+' · '+achHeld(p,x.id)+'/'+x.tiers.length,aktif?'Kaldır':'Seç',{type:'title.set',id:aktif?null:x.id});
       }
-      return 'Başarımlar ve unvanlar';
+      for(const x of ACH) if(!achHeld(p,x.id)) row(x.title+' · Kilitli','Hedefi gör',null,'basarimHedef:'+x.id);
+      return 'Başarımlar ve unvanlar · '+acik.length+'/'+ACH.length;
+    }
     default: return topluluk(p,key,now,row,link,data);
   }
 }

@@ -296,6 +296,8 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 
 ### I27 · Komut kapsamı
 
+`dotnet run --project unity/tools/MotorTest -c Release -- --basarim` iki halkta on grubu ve tüm kademe metinlerini web kurallarına göre sınar. Hedef sırası mevcut ilerlemeyle belirlenir. Unvan ve kalıcı bonuslar kaydedilmiş kademelere bağlıdır. Sonradan azalan sayaç kazanılmış bir kademeyi geri almaz.
+
 `dotnet run --project unity/tools/MotorTest -c Release -- --koleksiyon` iki halkta web kataloğuyla ad ve simge eşleşmesini, eski rozetlerin birleşmesini, dokuz eşiğin hemen altını ve tam sınırını denetler. Ödül alındıktan sonra kayıt yüklenir, tekrarlanan talebin reddi ve net bakiyeler sınanır.
 
 `dotnet run --project unity/tools/MotorTest -c Release -- --ansiklopedi` iki halkta bütün yaratık ve eşya ayrıntılarını okur. Arama, yanlış kayda ait yanıt, sınıf ayrımı, iz önizlemesi, kişisel sayaçlar ve on kaynak türü sınanır. Okuma sonunda yerel depo bayt düzeyinde aynı kalmalıdır. Ansiklopedi açılırken şehirdeki olağan eşitleme bu ölçümün dışındadır.
@@ -304,6 +306,8 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
+| `achs`, `achCat`, `titleGoal`, `titleLock` | Başarımlar ve unvanlar → Hedefler. Tümünde en yakın hedefler önde, gruplarda oyun sırası korunur. Kilitli unvan doğrudan hedefine gider. | Cihazda son sayfadan hedefe geçiş ve geri dönüş |
+| `titles`, `titlePicker`, `titleSet`, `badgeBonus` | Profilden unvan seçimi, hedefte seçme ve kaldırma, kalıcı bonusların etkin sınırları. Sezon unvanları ayrı kalır. | Cihazda kayıt dönüşü ve sezon sonu |
 | `collectionOpen`, `collectionCat`, `collectionMissing`, `collectionPage` | Başarımlar ve unvanlar → Vahran Koleksiyonu. Sekiz grup, tamamlanma çubukları, eksikleri süzme, rozet ve Ansiklopedi bağlantıları | Cihazda son sayfa, bölüm ve ayrıntıdan geri dönüş |
 | `collectionRewards`, `collectionClaim` | Dokuz tek seferlik ödül, kayıtlı haklar, alındı ve kilit durumları. İçerik ortak kural tablosundan alınır. | Gerçek kayıttan devam, ses ve çifte dokunma |
 | `codex`, `cxZone`, `cxRead`, `mob`, `goStage`, `exchange` (önizleme) | Ansiklopedi → bölge, Türkçe ad araması, özellikler, kişisel ganimet, iz harcamadan inceleme ve aşamalara geçiş | Cihazda klavye, kaydırma ve geri dönüş |
