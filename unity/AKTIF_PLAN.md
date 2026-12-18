@@ -518,6 +518,8 @@ Sahne dokunuşu yalnız motorun izin verdiği hedeflere gider. Kamera ışını 
 
 Saldır veya Kullan düğmesi düşmanda geçerli hedef kartını, yoksa ilk izinli rakibi seçer. Müttefikte en düşük can oranı, diriltmede ilk izinli düşmüş müttefik kullanılır. İkinci beceri dokunuşu diriltmeyi de tamamlar. Eski savaş arayüzünde düğmenin bağlantısı yoksa sahne kurulumu arayüzü yeniden üretir. İki halkta gerçek prefab, art arda dokunma, can çubuğu, kamera hareketi ve Android ile doğrulama açık.
 
+Seçili becerinin mana bedeli ve hedef yönergesi çubuğun üstündedir. Yönergede gösterilen birim, Saldır veya Kullan düğmesinin seçeceği birimdir. Ayrıntı düğmesi ya da bilgi satırı, ortak `describe` metnini açıp kapatır. Açıklama hamle göndermez, süreyi durdurmaz ve seçim değişince kapanır. Açık oyun kaynağındaki hedef türleri ve metinler motor köprüsüyle karşılaştırılır. İki temada metin boyutlarını, panel açıkken süre aşımını ve dokunuşların sahneye geçmediğini cihazda doğrula.
+
 ### I16 · T39 savaş ekranı ve ödüller
 
 `dotnet test -c Release unity/tools/SavasArayuzTest` güvenli alanı, sekiz yuvayı, dalga, boss ve duyuru yerleşimini denetler. Elentha ve Kragmir için zafer ve yenilgi ölçüleri 667×375 ve 880×406 kaynaklarından alınır. Kart küçüldüğünde sonuç düğmeleri ve ganimet kartı en az 44 mantıksal piksel dokunma alanını korur. 500×300 ve üzerindeki güvenli alanlarda beceri, iksir ve savaş kontrol düğmeleri için en az 44 fiziksel piksel ayrılır. 500–558 piksel genişlikte kenar ve yuva aralıkları birlikte değişir. 500×300 altı için bu alt sınır doğrulanmadı. `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` ganimet satırlarını, çanta doluyken toza dönüşen eşyayı ve iki halkta ödülün bir kez kaydedildiğini sınar.

@@ -86,6 +86,16 @@ namespace Korant.Savas.Arayuz
             return new Dikdortgen(Alan.Sag-94,alt-44,88,44);
         }
 
+        public Dikdortgen Ayrinti() => new Dikdortgen(Alan.x+6,Birincil().y,88,44);
+
+        public Dikdortgen BeceriBilgisi(bool acik)
+        {
+            var b=Birincil();
+            float en=Math.Min(520,Alan.g-200);
+            float boy=acik ? Math.Min(158,b.Alt-Alan.y-60) : 44;
+            return new Dikdortgen(Alan.OrtaX-en/2,b.Alt-boy,en,boy);
+        }
+
         public Dikdortgen Boss(float en,float boy)
         {
             float ust=Math.Max(Temel("oyuncu_karti").Alt,Temel("hedef_karti").Alt);

@@ -233,7 +233,19 @@ namespace Korant.Savas.Arayuz.Araclar
                     case "boss_cubugu": return Kur<BossCubuguGorunumu>(b, null, ebeveyn, ad).gameObject;
                     case "sira_seridi":
                     case "parti_rayi": return Kur<SiraSeridiGorunumu>(b, null, ebeveyn, ad).gameObject;
-                    case "bilgi_satiri": return Kur<BilgiSatiriGorunumu>(b, null, ebeveyn, ad).gameObject;
+                    case "bilgi_satiri":
+                    {
+                        var k=Kur<BilgiSatiriGorunumu>(b,null,ebeveyn,ad);
+                        var ayrinti=Dugum("Ayrinti",k.Rt);
+                        SolUst(ayrinti,0,0,88,44);
+                        var sonuc=_agac["sonuc"];
+                        var etiket=Parca(sonuc,sonuc.Bul("dugme"),ayrinti);
+                        etiket.Durum="zafer";
+                        etiket.Yaz("Ayrıntı");
+                        k.AyrintiAta(Tikla(ayrinti),Tikla(_harita["satir"]));
+                        ayrinti.gameObject.SetActive(false);
+                        return k.gameObject;
+                    }
                     case "kontrol":
                     {
                         var k = Kur<KontrolGorunumu>(b, null, ebeveyn, ad);

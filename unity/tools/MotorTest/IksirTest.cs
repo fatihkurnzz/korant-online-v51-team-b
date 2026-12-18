@@ -59,7 +59,9 @@ static class IksirTest
             var m=SavasMotoru.Olustur(mod,k.ToJsonString());
             int id=m.Baslat().Bekleyen.Value;
             var ilk=m.OtoSecim();
-            if(ilk.BeceriId!="siper5" || m.Beceriler(id).Single(s=>s.Id==ilk.BeceriId).Ad!="Bağlama")
+            var secilen=m.Beceriler(id).Single(s=>s.Id==ilk.BeceriId);
+            if(ilk.BeceriId!="siper5" || secilen.Ad!="Bağlama" || secilen.MpBedeli!=160-kalan ||
+               string.IsNullOrWhiteSpace(secilen.Aciklama))
                 throw new Exception("T16 başlangıç becerisi");
             var adim=m.Ilerle(ilk.BeceriId,ilk.HedefId);
             BirimDurumu Aktif()=>m.Birimler().Single(x=>x.Id==id);

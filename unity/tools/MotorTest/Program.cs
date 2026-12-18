@@ -35,7 +35,9 @@ static class Program
         }
         if(args.Length==0 || Array.IndexOf(args,"--iksir")>=0 || Array.IndexOf(args,"--yerel")>=0)
         {
-            IksirTest.Sina(moduller,File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json")));
+            string ornek=File.ReadAllText(Path.Combine(Sa,"kesit","kurulum.json"));
+            IksirTest.Sina(moduller,ornek);
+            BeceriBilgisiTest.Sina(Kok,moduller,ornek);
             if(Array.IndexOf(args,"--iksir")>=0) return 0;
         }
         if (Array.IndexOf(args, "--oturum") >= 0) { YerelTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }

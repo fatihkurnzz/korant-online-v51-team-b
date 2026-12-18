@@ -28,16 +28,17 @@ namespace Korant.Savas.Arayuz.Araclar
         public static bool Ekle()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SavasHudYollari.HudPrefabYolu);
-            // Önceden üretilen HUD'da Saldır / Kullan bağlantısı olmayabilir.
+            // Önceden üretilen HUD'da eylem veya beceri bilgisi eksik olabilir.
             bool Hazir(GameObject nesne) => nesne!=null &&
-                nesne.GetComponentInChildren<KontrolGorunumu>(true) is KontrolGorunumu kontrol && kontrol.BirincilHazir;
+                nesne.GetComponentInChildren<KontrolGorunumu>(true) is KontrolGorunumu kontrol && kontrol.BirincilHazir &&
+                nesne.GetComponentInChildren<BilgiSatiriGorunumu>(true) is BilgiSatiriGorunumu bilgi && bilgi.AyrintiHazir;
             if (!Hazir(prefab))
             {
                 if (!SavasHudUretici.Uret()) return false;
                 prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SavasHudYollari.HudPrefabYolu);
                 if (!Hazir(prefab))
                 {
-                    Debug.LogError("[SavasHud] Savaş arayüzü veya Saldır / Kullan bağlantısı eksik. " + SavasHudYollari.HudPrefabYolu);
+                    Debug.LogError("[SavasHud] Savaş arayüzü veya eylem ve beceri bağlantıları eksik. " + SavasHudYollari.HudPrefabYolu);
                     return false;
                 }
             }

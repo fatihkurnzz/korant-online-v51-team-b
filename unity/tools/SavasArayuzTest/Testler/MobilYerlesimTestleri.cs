@@ -18,6 +18,24 @@ namespace Korant.Savas.Arayuz.Testler
         }
 
         [Test]
+        public void BeceriYardimi()
+        {
+            Assert.AreEqual("Pusat — Bağlama · 136 mana",BeceriMetni.Baslik("Pusat","Bağlama",136));
+            Assert.AreEqual("Vuruş",BeceriMetni.Baslik(null,"Vuruş",0));
+            Assert.AreEqual("Geçerli hedef yok",BeceriMetni.Yonerge("enemy","Saldır",-1,"Geçersiz",false));
+            Assert.AreEqual("Rakibe dokun veya Saldır · Kurt",BeceriMetni.Yonerge("enemy","Saldır",8,"Kurt",false));
+            Assert.AreEqual("Kendine dokun veya Kullan",BeceriMetni.Yonerge("ally","Kullan",1,null,true));
+            Assert.AreEqual("Müttefike dokun veya Kullan · Can",BeceriMetni.Yonerge("ally","Kullan",2,"Can",false));
+            Assert.AreEqual("Diriltmek için Kullan · Ada",BeceriMetni.Yonerge("dead","Kullan",2,"Ada",false));
+            foreach(string tur in new[]{"self","enemies","allies","random"})
+            {
+                var y=BeceriMetni.Yonerge(tur,"Kullan",0,"Kurt",false);
+                StringAssert.Contains("Kullan",y);
+                StringAssert.DoesNotContain("Kurt",y);
+            }
+        }
+
+        [Test]
         public void BosGuvenliAlanTamEkranaDoner()
         {
             var m=new MobilSavasDuzeni(Veri.Duzen,667,375,0,default);
@@ -31,6 +49,9 @@ namespace Korant.Savas.Arayuz.Testler
             foreach(string halk in new[]{"Elentha","Kragmir"})
             {
                 var a=HudAgaci.Oku(Veri.JetonMetni,halk);
+                foreach(string ad in new[]{"baslik","aciklama"})
+                    Assert.AreEqual("satir",a["bilgi_satiri"].Bul(ad).ebeveyn);
+                Assert.IsNotEmpty(a["sonuc"].Bul("dugme").ornekMetin);
                 var kart=a["sonuc"].Bul("kart_bos");
                 Assert.AreEqual("kart_esya",kart.ebeveyn);
                 Assert.IsNotEmpty(kart.ornekMetin);
@@ -73,12 +94,14 @@ namespace Korant.Savas.Arayuz.Testler
                 yerler.Add(ad,r);
             }
             foreach(var ad in new[]{"cikis","hiz","oto_iksir","otomatik"}) Ekle(ad,m.Oge(ad));
-            foreach(var ad in new[]{"oyuncu_karti","hedef_karti","dalga","bilgi_satiri"}) Ekle(ad,m.Oge(ad),false);
+            foreach(var ad in new[]{"oyuncu_karti","hedef_karti","dalga"}) Ekle(ad,m.Oge(ad),false);
             var a=HudAgaci.Oku(Veri.JetonMetni);
             var kap=a["boss_cubugu"].Bul("kap").konum;
             var boss=m.Boss(kap.g,kap.yuk);
             Ekle("boss",boss,false);
             Ekle("Saldır / Kullan",m.Birincil());
+            Ekle("Ayrıntı",m.Ayrinti());
+            Ekle("Beceri bilgisi",m.BeceriBilgisi(false));
             Ekle("duyuru",m.Duyuru(boss.Alt,a["duyuru"].Bul("bant").konum.yuk),false);
             var s=Veri.Duzen.BeceriSirasi(m.Alan.g);
             var cerceve=m.Oge("beceri_cubugu");
@@ -108,6 +131,17 @@ namespace Korant.Savas.Arayuz.Testler
                 Iceride(m.Alan,birincil,"birincil");
                 Ayri(kap,birincil,"çubuk / birincil");
                 Ayri(m.Oge("bilgi_satiri"),birincil,"bilgi / birincil");
+                foreach(bool acik in new[]{true,false})
+                {
+                    var bilgi=m.BeceriBilgisi(acik);
+                    Iceride(m.Alan,bilgi,"bilgi");
+                    Assert.GreaterOrEqual(bilgi.g,300);
+                    Assert.GreaterOrEqual(bilgi.yuk,acik ? 140 : 44);
+                    Ayri(kap,bilgi,"çubuk / bilgi");
+                    Ayri(birincil,bilgi,"eylem / bilgi");
+                    Ayri(m.Ayrinti(),bilgi,"ayrıntı / bilgi");
+                    Ayri(m.Oge("cikis"),bilgi,"çıkış / bilgi");
+                }
                 Iceride(m.Alan,kap,"beceri");
                 float sag=m.Alan.x;
                 for(int i=0;i<8;i++)

@@ -65,6 +65,7 @@ namespace Korant.Motor
     public sealed class BeceriSecenegi
     {
         public string Id;
+        public string Aciklama;
         public string Ad;          // Türkçe ad, temel saldırıda silaha göre.
         public double MpBedeli;
         public int Bekleme;        // kalan bekleme (tur)
@@ -80,9 +81,14 @@ namespace Korant.Motor
         // Önyükleme modülü: Battle'ı içe aktarır, tek savaşı tutar, C#'a düz nesneler döndüren yardımcıları global KorantKopru'ya koyar.
         const string KopruKaynagi = @"
 import { Battle, BattleError, POT_IDS } from './battle.js';
-import { SKILLS, skillName, baseActives } from './skills.js';
+import { SKILLS, skillName, baseActives, describe } from './skills.js';
 import { options } from './muhur.js';
 let b = null;
+const metinler = new Map();
+function aciklama(s) {
+  if (!metinler.has(s.id)) metinler.set(s.id, describe(s));
+  return metinler.get(s.id);
+}
 const birim = id => { const u = b.get(id); if (!u) throw new Error('birim yok: ' + id); return u; };
 const sonuc = r => ({ olaylar: r.events, json: JSON.stringify(r.events), pending: r.pending, over: r.over, anit: b.bdw });
 const K = Object.freeze({
@@ -101,7 +107,7 @@ const K = Object.freeze({
   },
   beceriler(id) {
     const u = birim(id), ok = new Set(b.over || !u.alive ? [] : b.usable(u));
-    return u.skills.map(s => { const S = SKILLS[s.id]; return { id: s.id, temel:S.type==='basic', ad: skillName(s.id, u.wt), mp: b.costOf(u, s.id), cd: s.cd, ok: ok.has(s.id), hedef: S.target ?? '' }; });
+    return u.skills.map(s => { const S = SKILLS[s.id]; return { id: s.id, temel:S.type==='basic', ad: skillName(s.id, u.wt), mp: b.costOf(u, s.id), cd: s.cd, ok: ok.has(s.id), hedef: S.target ?? '', aciklama: aciklama(S) }; });
   },
   kilitli(id) {
     const u = birim(id);
@@ -238,7 +244,7 @@ globalThis.KorantKopru = K;
                 l.Add(new BeceriSecenegi
                 {
                     Id = id, Ad = temel ? ad : BeceriAdlari.Turkce(id, ad), MpBedeli = JsDonusturucu.Sayi(o, "mp"),
-                    Temel = temel,
+                    Temel = temel, Aciklama = JsDonusturucu.Metin(o, "aciklama"),
                     Bekleme = JsDonusturucu.Tam(o, "cd"), Kullanilabilir = JsDonusturucu.Mantik(o, "ok"), HedefTuru = JsDonusturucu.Metin(o, "hedef"),
                 });
             }

@@ -59,11 +59,10 @@ namespace Korant.Savas.Arayuz
         public Func<int, string, Sprite> BeceriIkonuSaglayici;
         /// <summary>Kilitli beceriler (seviye ile açılan; motor arayüzünde yok): birim id → (ad, seviye) listesi.</summary>
         public Func<int, IReadOnlyList<(string ad, int seviye)>> KilitliBecerilerSaglayici;
-        /// <summary>Bilgi satırı açıklaması (web describe(); motor arayüzünde yok): (birim id, beceri id) → metin.</summary>
+        /// <summary>İsteğe bağlı açıklama (varsayılan motorun describe metni): (birim id, beceri id) → metin.</summary>
         public Func<int, string, string> BeceriAciklamasiSaglayici;
 
         static readonly string[] TurAdlari = Enum.GetNames(typeof(HasarSayisiTuru));
-        const string BilgiAyirici = " — "; // combat.js #bwho: "<ad> — <beceri>"
 
         readonly SavasHudModeli _model = new SavasHudModeli();
         readonly Dictionary<int, BirimGorunumu> _gorunumler = new Dictionary<int, BirimGorunumu>();
@@ -292,6 +291,7 @@ namespace Korant.Savas.Arayuz
             if (_olcekleyici == null) return;
             _beceriCubugu?.Yerlesim(_olcekleyici.Dar);
             _kontrol?.BirincilYerlesimi(_olcekleyici);
+            _bilgiSatiri?.Yerlesim(_olcekleyici);
             float alt=_bossCubugu!=null ? _bossCubugu.Yerlesim(_olcekleyici) : _olcekleyici.Mobil.Alan.y;
             _duyuru?.DuyuruYerlesimi(_olcekleyici,alt);
             _sonuc?.BoyutDegisti();
@@ -750,14 +750,23 @@ namespace Korant.Savas.Arayuz
             _beceriCubugu?.Secili(yuva);
             YuvalariYaz();
             HedefleriIsaretle();
-            _kontrol?.BirincilYaz(yuva>=0 && _istek!=null && _yuvaSecenek[yuva]>=0
-                ? (_istek.Beceriler[_yuvaSecenek[yuva]].Temel?"Saldır":"Kullan") : null);
-            if (_bilgiSatiri != null && _istek != null && yuva >= 0)
+            if (_istek==null || yuva<0 || _yuvaSecenek[yuva]<0)
             {
-                var o = _model.Birim(_istek.BirimId);
-                var ad = _yuvaVerisi[yuva].Ad;
-                _bilgiSatiri.Ayarla((o != null ? o.Ad : "") + BilgiAyirici + ad, BeceriAciklamasiSaglayici?.Invoke(_istek.BirimId, _yuvaBeceri[yuva]));
+                _kontrol?.BirincilYaz(null);
+                _bilgiSatiri?.Ayarla(null,null);
+                return;
             }
+            var s=_istek.Beceriler[_yuvaSecenek[yuva]];
+            string eylem=s.Temel ? "Saldır" : "Kullan";
+            int id=_model.BirincilHedef(s.HedefTuru,Hedefler(yuva));
+            _kontrol?.BirincilYaz(id>=0 ? eylem : null);
+            if (_bilgiSatiri==null) return;
+            var v=_yuvaVerisi[yuva];
+            string ad=id>0 ? _model.Birim(id)?.Ad : null;
+            bool kendi=id==_istek.BirimId && Hedefler(yuva)?.Count==1;
+            _bilgiSatiri.Secim(BeceriMetni.Baslik(_model.Birim(_istek.BirimId)?.Ad,v.Ad,v.MpBedeli),
+                BeceriMetni.Yonerge(s.HedefTuru,eylem,id,ad,kendi),
+                BeceriAciklamasiSaglayici?.Invoke(_istek.BirimId,s.Id) ?? s.Aciklama);
         }
 
         IReadOnlyList<int> Hedefler(int yuva)

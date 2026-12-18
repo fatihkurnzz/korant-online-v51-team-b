@@ -125,7 +125,7 @@ public interface ISavasArayuzu
 ```
 
 - `BaglantiNoktasi`: `Ayak`, `Gogus`, `Bas`, `SagEl`, `SolEl`, `Silah`. Dünya konumu `BirimGorunumu.Nokta(n)` ile alınır.
-- `BeceriSecimIstegi`, motorun kendi yasal listesini taşır: `Beceriler` (`BeceriSecenegi`: Id, Ad, MpBedeli, Bekleme, Kullanilabilir, HedefTuru), her beceri için `Hedefler`, `IksirCan` ve `IksirMana`.
+- `BeceriSecimIstegi`, motorun kendi yasal listesini taşır: `Beceriler` (`BeceriSecenegi`: Id, Ad, Aciklama, MpBedeli, Bekleme, Kullanilabilir, HedefTuru), her beceri için `Hedefler`, `IksirCan` ve `IksirMana`.
 - `OyuncuSecimi.Iksir("hp")`, motorun beklediği `"@hp"` biçimini üretir.
 - Geçersiz seçimde (motorun `SavasHatasi` kodu) istek yeniden gelir ve motor durumu değişmez.
 - `HasarSayisiTuru` değerleri: Hasar, Kritik, Zayiflik, SilahEtkisi, Emilen, Sureli, Sifa, Iksir, ManaYakma, Onarim.
