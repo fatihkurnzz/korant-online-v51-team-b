@@ -356,50 +356,51 @@ function panel(p,key,now,data) {
     return JSON.stringify({satirlar});
   }
   if(key==='savasOdulu') {
-    if(data.mode==='stage') return JSON.stringify({satirlar:odulSatirlari(data),...seferSonucu(p,data)});
+    const sun=odul=>JSON.stringify({...odul,dokum:sonucDokumu(data.report)});
+    if(data.mode==='stage') return sun({satirlar:odulSatirlari(data),...seferSonucu(p,data)});
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
     if(data.mode==='live') puan='Canlı · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+(p.arena.live??1000);
     if(data.mode==='nobet' && data.nobet) puan='Nöbet · '+data.nobet.w+' dalga · '+data.nobet.d+' hasar';
-    if(data.mode==='rift'||data.mode==='kule') return JSON.stringify(zindanSonucu(p,data));
+    if(data.mode==='rift'||data.mode==='kule') return sun(zindanSonucu(p,data));
     if(data.mode==='depth') {
-      return JSON.stringify({satirlar:odulSatirlari(data),puan:'Yeraltı Ocağı · '+data.floor+'. kat',
+      return sun({satirlar:odulSatirlari(data),puan:'Yeraltı Ocağı · '+data.floor+'. kat',
         ayrinti:!data.win?'Bu katı tekrar deneyebilirsin.':p.depth>=CLIMB.floors?'Tüm katları geçtin.':'Sıradaki kat · '+(p.depth+1)});
     }
     if(data.mode==='yemin') {
       const ilk=data.frame===YEMIN.frame;
-      return JSON.stringify({satirlar:odulSatirlari(data),puan:ilk?'Taş Yemini çerçevesi kazanıldı':'Taş Yemini',
+      return sun({satirlar:odulSatirlari(data),puan:ilk?'Taş Yemini çerçevesi kazanıldı':'Taş Yemini',
         ayrinti:!data.win?'Tekrar deneyebilirsin.':data.loot?.length?'Haftalık zafer ödülünü aldın.':'Bu savaş için yeni ödül yok.'});
     }
     if(data.mode==='anit' && data.anit) {
       const a=data.anit;
       puan='Puan '+a.pts.A+'–'+a.pts.B+' · Anıt payın %'+String(a.share).replace('.',',');
-      return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:false,
+      return sun({satirlar:odulSatirlari(data),puan,berabere:false,
         ayrinti:(a.monDown?'Anıt yıkıldı':'Anıt ayakta')+' · Hasar '+a.dmg.A+' / '+a.dmg.B});
     }
     if(data.mode==='banner') {
       const ad={A:'Zafer',B:'Yenilgi',D:'Berabere'};
       puan='Sancak · '+data.points+'/3 nokta';
-      return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true,
+      return sun({satirlar:odulSatirlari(data),puan,berabere:data.draw===true,
         ayrinti:data.pointResults?.map((x,i)=>(i+1)+'. '+ad[x]).join(' · ')||'Sancak Savaşı'});
     }
     if(data.mode==='well') {
       const tur=avciResultKind(data.cleared);
-      return JSON.stringify({satirlar:odulSatirlari(data),puan:'Avcı Seferi · '+data.cleared+'/'+RULES.well.waves+' dalga',
+      return sun({satirlar:odulSatirlari(data),puan:'Avcı Seferi · '+data.cleared+'/'+RULES.well.waves+' dalga',
         ayrinti:'Rekor '+p.wellBest+' dalga',kismi:tur==='kismi',kazanan:tur==='zafer'?'A':'B'});
     }
     if(data.mode==='baskin' && data.raid) {
       const r=data.raid;
-      return JSON.stringify({satirlar:odulSatirlari(data),puan:'Katkın '+r.d+' hasar',berabere:false,
+      return sun({satirlar:odulSatirlari(data),puan:'Katkın '+r.d+' hasar',berabere:false,
         ayrinti:r.total==null?'Dünya Baskını':'Baraj '+r.tier+'/'+BASKIN.bars.length+' · Havuz %'+Math.floor(100*r.total/Math.max(1,r.target))});
     }
     if(data.mode==='akin') {
       // Akın puanla sonuçlanır. Son yaratığın kazanması etkinlikte yenilgi anlamına gelmez.
-      return JSON.stringify({satirlar:odulSatirlari(data),puan:'Akın · '+data.score+' puan',berabere:false,
+      return sun({satirlar:odulSatirlari(data),puan:'Akın · '+data.score+' puan',berabere:false,
         ayrinti:data.turns+' tur · '+data.deaths+' kayıp',kazanan:data.win?'A':'B'});
     }
     if(data.mode==='siege') puan='Hisar · '+data.score+' kuşatma puanı';
-    return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
+    return sun({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
   }
   let vs,etkinlik,avci,cantaHepsi,ogreticiEsya;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';

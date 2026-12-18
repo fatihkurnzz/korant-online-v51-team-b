@@ -39,23 +39,39 @@ function raporDetayi(key,x,now,row,link) {
     row('Bu kayıt değişti. Listeye geri dön.');
     return 'Rapor yenilendi';
   }
-  const sav=x.kind==='d', biz=sav?'B':'A', onlar=sav?'A':'B';
+  const sav=x.kind==='d', biz=sav?'B':'A';
+  if(bolum==='raporTur'||bolum==='raporBirim') return raporSatirlari(x.rep,biz,bolum,row);
+  const yaz=raporYazici(row);
+  yaz(raporAdi(x));
+  row(raporSonucu(x)+' · '+x.turns+' tur');
+  link('İki tarafın hasar ve iyileştirmesi','raporBirim'+ek);
+  link('Savaşı tur tur incele','raporTur'+ek);
+  if(sav && x.win && !x.draw && /^[0-9]{1,15}$/.test(x.byId))
+    row(x.by+' · Kan Davası','Rakibi bul',null,'kanDavasi:'+x.byId);
+  return 'Savaş raporu';
+}
+
+function raporYazici(row) {
   // Uzun çoklu vuruşların sonunu kesmeden, sözcük sınırlarında böl.
-  function yaz(metin) {
+  return function yaz(metin) {
     let s='';
     for(const kelime of metin.replace(/→/g,'›').split(/\s+/)){
       if(s && s.length+kelime.length>47){row(s);s='';}
       s=s?s+' '+kelime:kelime;
     }
     if(s) row(s);
-  }
+  };
+}
+
+function raporSatirlari(rep,biz,bolum,row) {
+  const yaz=raporYazici(row), onlar=biz==='A'?'B':'A';
   if(bolum==='raporTur'){
-    for(const satir of describe(x.rep,biz)) yaz(satir.x);
+    for(const satir of describe(rep,biz)) yaz(satir.x);
     return 'Tur kaydı';
   }
   if(bolum==='raporBirim'){
     for(const taraf of [biz,onlar]){
-      const toplam=sideStats(x.rep,taraf,biz);
+      const toplam=sideStats(rep,taraf,biz);
       row((taraf===biz?'Sen':'Rakip')+' · '+toplam.sum.d+' hasar · '+toplam.sum.h+' iyileştirme');
       for(const u of toplam.rows){
         yaz(u.name+' · Sv. '+u.l+(u.x?' · Düştü':''));
@@ -65,13 +81,20 @@ function raporDetayi(key,x,now,row,link) {
     }
     return 'Birim dökümü';
   }
-  yaz(raporAdi(x));
-  row(raporSonucu(x)+' · '+x.turns+' tur');
-  link('İki tarafın hasar ve iyileştirmesi','raporBirim'+ek);
-  link('Savaşı tur tur incele','raporTur'+ek);
-  if(sav && x.win && !x.draw && /^[0-9]{1,15}$/.test(x.byId))
-    row(x.by+' · Kan Davası','Rakibi bul',null,'kanDavasi:'+x.byId);
-  return 'Savaş raporu';
+}
+
+// Henüz kapanmamış sonuç ekranı, arşiv yuvası değişse bile yalnız bu savaşın verisini okur.
+function sonucDokumu(rep) {
+  if(!Array.isArray(rep?.units) || !rep.units.length || !Array.isArray(rep.log)) return;
+  const birimler=[], turlar=[];
+  try {
+    raporSatirlari(rep,'A','raporBirim',s=>birimler.push(s));
+    raporSatirlari(rep,'A','raporTur',s=>turlar.push(s));
+    return {birimler,turlar};
+  } catch {
+    // Eksik bir rapor ödenmiş ödülün gösterilmesini engellemesin.
+    return;
+  }
 }
 
 function sezonEkrani(key,p,now,d,row,link) {

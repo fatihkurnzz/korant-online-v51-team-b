@@ -30,6 +30,8 @@ namespace Korant.Savas.Arayuz
         int _odulNo;
         [SerializeField] List<DurumYerlesimi> _yerlesimler = new List<DurumYerlesimi>();
         SonucBilgisi _son;
+        TMPro.TextMeshProUGUI _dokumBaslik, _dokumMetin;
+        bool _dokumHazir;
         HudParcasi _altYazi, _akce, _akceNot, _xp, _ek;
         readonly List<HudParcasi> _yildizlar = new List<HudParcasi>();
         readonly List<HudParcasi> _odulSatirlari = new List<HudParcasi>();
@@ -92,6 +94,9 @@ namespace Korant.Savas.Arayuz
         {
             _altYazi = P("alt_yazi");
             _ek = P("ek_satir") ?? P("ek");
+            _dokumHazir=_dugmeler.Length==4 && Array.TrueForAll(_dugmeler,x=>x!=null) &&
+                P("kutu")!=null && P("ust")!=null && P("kartlar")!=null &&
+                P("kart_bos")?.Yazi!=null && P("baslik")?.Yazi!=null;
             foreach (var p in parcalar)
             {
                 if (p == null) continue;
@@ -105,13 +110,13 @@ namespace Korant.Savas.Arayuz
             for (int i = 0; i < _dugmeler.Length; i++)
             {
                 int no = i;
-                if (_dugmeler[i] != null) _dugmeler[i].onClick.AddListener(() => DugmeTiklandi?.Invoke(no));
+                if (_dugmeler[i] != null) _dugmeler[i].onClick.AddListener(() => Sec(no));
             }
 
-            if (_kapat != null) _kapat.onClick.AddListener(() => DugmeTiklandi?.Invoke(-1));
+            if (_kapat != null) _kapat.onClick.AddListener(() => Sec(-1));
             if(_ganimet!=null) _ganimet.onClick.AddListener(()=>
             {
-                if(_son==null || !_son.Yerel || _son.Esyalar.Count<2) return;
+                if(_son==null || !_son.Yerel || _son.Dokum?.Acik==true || _son.Esyalar.Count<2) return;
                 _odulNo=(_odulNo+1)%_son.Esyalar.Count;
                 OduluYaz();
             });
@@ -122,6 +127,72 @@ namespace Korant.Savas.Arayuz
         public void BoyutDegisti()
         {
             if(_son!=null && Gorunur) Ac(_son);
+        }
+
+        public bool DokumGeri()
+        {
+            if(_son?.Dokum?.Acik!=true) return false;
+            Sec(-1);
+            return true;
+        }
+
+        void Sec(int no)
+        {
+            if(_dokumHazir && _son?.Yerel==true && _son.Dokum?.Sec(no)==true)
+            {
+                if(_son.Dokum.Acik) DokumuGoster(_son.Dokum);
+                else Ac(_son);
+                return;
+            }
+            DugmeTiklandi?.Invoke(no);
+        }
+
+        // Aynı temalı kutu, kapatma düğmesi ve alt sıra kullanılır. Ganimet sırasına dokunma.
+        void DokumuGoster(SavasDokumu d)
+        {
+            Goster(P("ust"),false);
+            Goster(P("kartlar"),false);
+            Goster(P("ek"),false);
+            var kutu=P("kutu").Rt;
+            float b=Hud?.Tema!=null?Hud.Tema.Birim:2f;
+            void Yaz(ref TMPro.TextMeshProUGUI yazi,bool baslik,string metin)
+            {
+                if(yazi==null)
+                {
+                    var go=new GameObject(baslik?"DokumBaslik":"DokumMetin",typeof(RectTransform));
+                    go.transform.SetParent(kutu,false);
+                    yazi=go.AddComponent<TMPro.TextMeshProUGUI>();
+                    yazi.raycastTarget=false;
+                    yazi.richText=false;
+                    yazi.parseCtrlCharacters=false;
+                    yazi.font=P("kart_bos").Yazi.font;
+                    yazi.color=baslik?P("baslik").Yazi.color:P("kart_bos").Yazi.color;
+                    yazi.alignment=baslik?TMPro.TextAlignmentOptions.Center:TMPro.TextAlignmentOptions.TopLeft;
+                    yazi.enableAutoSizing=true;
+                    yazi.textWrappingMode=TMPro.TextWrappingModes.NoWrap;
+                }
+                yazi.gameObject.SetActive(true);
+                float pay=(baslik?66:32)*b;
+                SolUst(yazi.rectTransform,pay,(baslik?22:70)*b,kutu.rect.width-2*pay,baslik?36*b:kutu.rect.height-152*b);
+                yazi.fontSizeMin=11*b;
+                yazi.fontSizeMax=(baslik?20:16)*b;
+                yazi.text=metin;
+            }
+            Yaz(ref _dokumBaslik,true,d.Baslik);
+            Yaz(ref _dokumMetin,false,d.Metin);
+            for(int i=0;i<4;i++)
+            {
+                var tus=_dugmeler[i];
+                var rt=(RectTransform)tus.transform;
+                var satir=(RectTransform)rt.parent;
+                var yer=MobilSavasDuzeni.SonucDugmesi(i,true,true,satir.rect.width,0,true);
+                rt.gameObject.SetActive(true);
+                SolUst(rt,yer.x,(satir.rect.height-44*b)/2,yer.genislik,44*b);
+                tus.interactable=d.Etkin(i);
+                tus.GetComponent<HudParcasi>()?.Yaz(i switch {
+                    0=>"Önceki",1=>"Sonraki",2=>d.Tur?"Birimler":"Tur kaydı",_=>"Kapat"
+                });
+            }
         }
 
         void OduluYaz()
@@ -152,6 +223,8 @@ namespace Korant.Savas.Arayuz
             YerlesimOncesi();
             YerlesimUygula(Durum);
             Hud?.OrnekMetinleri(this);
+            if(_dokumBaslik!=null) _dokumBaslik.gameObject.SetActive(false);
+            if(_dokumMetin!=null) _dokumMetin.gameObject.SetActive(false);
             P("baslik")?.Yaz(s.Baslik ?? (s.Berabere?"BERABERE":s.Zafer?"ZAFER":"YENİLGİ"));
             int kart=0;
             foreach(var parca in parcalar)
@@ -160,12 +233,13 @@ namespace Korant.Savas.Arayuz
             for(int i=0;i<_dugmeler.Length;i++)
             {
                 if(_dugmeler[i]==null) continue;
+                _dugmeler[i].interactable=true;
                 var etiket=_dugmeler[i].GetComponent<HudParcasi>();
                 if(i<3) etiket?.Yaz(i==0?"Tekrar":i==1?"Devam":"Savaş dökümü");
                 if(!s.Yerel) continue;
                 var rt=(RectTransform)_dugmeler[i].transform;
                 var satir=(RectTransform)rt.parent;
-                var yer=MobilSavasDuzeni.SonucDugmesi(i,s.Tekrar,s.Zafer && s.Devam,satir.rect.width,rt.sizeDelta.x);
+                var yer=MobilSavasDuzeni.SonucDugmesi(i,s.Tekrar,s.Zafer && s.Devam,satir.rect.width,rt.sizeDelta.x,_dokumHazir && s.Dokum?.Var==true);
                 rt.gameObject.SetActive(yer.genislik>0);
                 if(yer.genislik<=0) continue;
                 rt.sizeDelta=new Vector2(yer.genislik,rt.sizeDelta.y);
@@ -211,6 +285,7 @@ namespace Korant.Savas.Arayuz
                 OduluYaz();
             }
             Goster(true);
+            if(_dokumHazir && s.Yerel && s.Dokum?.Acik==true) { DokumuGoster(s.Dokum); return; }
             AnimasyonlariBaslat();
         }
     }

@@ -151,6 +151,9 @@ static class MenuTest
             Bekle(Sonuc().GetProperty("win").GetBoolean(),"İlk normal sefer");
             var odeme=Durum();
             var kart=await Menu("savasOdulu",sonuc);
+            var dokum=kart.GetProperty("dokum");
+            Bekle(dokum.GetProperty("birimler").EnumerateArray().Any(x=>x.GetString().StartsWith("Rakip ·")) &&
+                dokum.GetProperty("turlar").EnumerateArray().Any(x=>x.GetString().Contains("Tur 1")),"İlk seferin dökümü");
             foreach(var (secenek,no) in new[]{("tekrar",1),("devam",2)})
             {
                 string yol=kart.GetProperty(secenek).GetString();

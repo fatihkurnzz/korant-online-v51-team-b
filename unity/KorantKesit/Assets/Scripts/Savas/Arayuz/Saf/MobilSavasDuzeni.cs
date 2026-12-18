@@ -118,10 +118,10 @@ namespace Korant.Savas.Arayuz
         public bool DarSonuc => Alan.g<776 || Alan.yuk<402;
 
         // Panel sırası Tekrar, Devam, döküm, dönüş. Yerelde yalnız bağlı seçeneklere yer ayır.
-        public static (float x,float genislik) SonucDugmesi(int no,bool tekrar,bool devam,float satir,float eskiEn)
+        public static (float x,float genislik) SonucDugmesi(int no,bool tekrar,bool devam,float satir,float eskiEn,bool dokum=false)
         {
-            int adet=1+(tekrar?1:0)+(devam?1:0);
-            int sira=no==0 && tekrar?0:no==1 && devam?(tekrar?1:0):no==3?adet-1:-1;
+            int adet=1+(tekrar?1:0)+(devam?1:0)+(dokum?1:0);
+            int sira=no==0 && tekrar?0:no==1 && devam?(tekrar?1:0):no==2 && dokum?adet-2:no==3?adet-1:-1;
             if(sira<0) return (0,0);
             if(adet==1) return ((satir-eskiEn)/2,eskiEn);
             float aralik=satir*.02f;

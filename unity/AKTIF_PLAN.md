@@ -552,6 +552,10 @@ Seçili becerinin mana bedeli ve hedef yönergesi çubuğun üstündedir. Yöner
 
 ### I16 · T39 savaş ekranı ve ödüller
 
+Savaş dökümü doğrudan biten savaşın raporunu kullanır. Birimler ve Tur kaydı sekmelerinde sayfalar ayrı tutulur. Önceki ve Sonraki düğmeleri sekiz satır ilerler. Kapat, X ve Android Geri önce dökümü kapatır. Sonuç kartında aynı ganimet ve sefer seçenekleri kalır. Rapor gelmediyse arşivden başka bir savaş seçilmez.
+
+`MotorTest --rapor` zafer ve yenilgi metinlerini arşivdeki karşılıklarıyla satır satır denetler. Editörde ve cihazda uzun tur kaydının sonuna git, sekme değiştir ve güvenli alanı döndür. Sonra ödüle dönüp Tekrar ve Devam ile yeni giriş onaylarını denetle. Döküm açıkken alt kontrollerin işlem yapmadığını, metinlerin sığdığını ve Türkçe karakterleri iki halkta doğrula.
+
 Normal seferin sonuç kartı aşamayı ve zorluğu gösterir. Boss dışındaki karşılaşmalarda Tekrar, zaferden sonra aynı bölge ve zorlukta sıradaki aşama açıksa Devam görünür. İki düğme de karşılaşma önizlemesini açar. Oyuncu giriş bedelini orada onaylar. Geri ile seçilen aşamanın sayfasına, ardından bölge ve zorluk listelerine dönülür. Öğretici kendi dönüşünü korur.
 
 `MotorTest --sefer` 300 girişte sentetik zafer ve yenilgi yollarını denetler. `--ilk-sefer` iki halkın 16 başlangıç seçiminde gerçek motor sonucundan iki önizlemeyi açar, enerji ve ödülü yeniden yükler. Cihazda ayrıca iki düğmeye peş peşe dokunmayı, X ve donanım geri tuşunu, ödül satırını değiştirirken ekranın döndürülmesini ve yalnız onaylanan girişin bedelini kontrol et.

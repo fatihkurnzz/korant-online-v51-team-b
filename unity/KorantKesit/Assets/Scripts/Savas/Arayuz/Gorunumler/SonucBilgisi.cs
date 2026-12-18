@@ -12,6 +12,7 @@ namespace Korant.Savas.Arayuz
     {
         public bool Zafer, Berabere;
         public bool Yerel, Tekrar, Devam;
+        public SavasDokumu Dokum;
         public int Yildiz = -1;
         public string Baslik, AltYazi, AkceNot, Deneyim, Ek;
         /// <summary>Son düğme (web: halk başkenti adı, "Elentha Ak Kuleleri"); null → prefab metni.</summary>

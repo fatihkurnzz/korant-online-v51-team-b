@@ -13,7 +13,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         [Serializable] class Odul { public int stars, xp, chapter; public long akce; public bool first, win; }
-        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; }
+        [Serializable] class Ganimet { public string[] satirlar; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; public SavasDokumu dokum; }
         async Task SavasAc(YerelSavas kayit)
         {
             if(kayit.Muhurlu) { OdaAc(kayit); if(adim.Bitti!=null) await OdaBitir(); return; }
@@ -97,7 +97,7 @@ namespace Korant.Sahne
                         var bilgi=new SonucBilgisi {
                             Baslik=baskin?"BASKIN BİTTİ":ganimet.kismi?"KISMİ TAMAMLAMA":null,
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
-                            Yerel=true, Tekrar=tekrar, Devam=devam,
+                            Yerel=true, Tekrar=tekrar, Devam=devam, Dokum=ganimet.dokum,
                             Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=destanBolum>0 && !odul.first?"Tekrar · Ödül yok":
                                 odul.first && (destanBolum==0 || destanZafer)?"İlk geçiş ödülü dahil":null,
@@ -111,7 +111,7 @@ namespace Korant.Sahne
                         hud.Bitti(sonuc);
                         bitti=true;
                     }
-                    if (Geri()) cik=true;
+                    if (Geri() && (!hud.Sonuc || !hud.Sonuc.DokumGeri())) cik=true;
                     await Task.Yield();
                 }
                 if (yon && yon.Asama==SavasAsamasi.Hata) hata="Savaş durduruldu. Kayıt korundu.";

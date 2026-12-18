@@ -192,8 +192,8 @@ namespace Korant.Savas.Arayuz.Testler
             var anlar=JsonCozucu.Nesne((Dictionary<string,object>)JsonCozucu.Coz(Veri.DuzenMetni),"anlar");
             foreach(string an in new[]{"zafer","yenilgi"})
             foreach(string halk in new[]{"Elentha","Kragmir"})
-            // Kaynak düzeni ve yerel sonuçta tüm Tekrar / Devam birleşimleri.
-            foreach(int secim in an=="zafer"?new[]{-1,0,1,2,3}:new[]{-1,0,1})
+            // Kaynak düzeni ve yerel sonuçta Tekrar, Devam, Döküm seçenekleri.
+            foreach(int secim in an=="zafer"?new[]{-1,0,1,2,3,4,5,6,7}:new[]{-1,0,1,4,5})
             {
                 var ornek=JsonCozucu.Nesne(JsonCozucu.Nesne(anlar,an),halk);
                 var o=HudDuzenVerisi.Rects(JsonCozucu.Nesne(ornek,dar?"667x375":"880x406"));
@@ -210,8 +210,8 @@ namespace Korant.Savas.Arayuz.Testler
                         int no=p.Key[p.Key.Length-1]-'0';
                         if(an=="yenilgi" && no>=1) no++;
                         var satir=o["sonuc.dugmeler"].r;
-                        var yer=MobilSavasDuzeni.SonucDugmesi(no,(secim&1)!=0,(secim&2)!=0,satir.g,t.g);
-                        bool gorunur=no==3 || (no==0 && (secim&1)!=0) || (no==1 && (secim&2)!=0);
+                        var yer=MobilSavasDuzeni.SonucDugmesi(no,(secim&1)!=0,(secim&2)!=0,satir.g,t.g,(secim&4)!=0);
+                        bool gorunur=no==3 || (secim&(1<<no))!=0;
                         Assert.AreEqual(gorunur,yer.genislik>0,p.Key);
                         if(!gorunur) continue;
                         t=new Dikdortgen(satir.x+yer.x,t.y,yer.genislik,t.yuk);
@@ -228,7 +228,7 @@ namespace Korant.Savas.Arayuz.Testler
                     foreach(var d in dugmeler) Ayri(r,d,p.Key);
                     dugmeler.Add(r);
                 }
-                int sayi=secim<0?(an=="zafer"?5:4):2+(secim&1)+(secim>>1);
+                int sayi=secim<0?(an=="zafer"?5:4):2+(secim&1)+((secim>>1)&1)+(secim>>2);
                 Assert.AreEqual(sayi+(o.ContainsKey("sonuc.kart.2")?1:0),dugmeler.Count);
             }
         }

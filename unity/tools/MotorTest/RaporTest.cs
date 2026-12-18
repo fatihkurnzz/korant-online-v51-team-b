@@ -70,6 +70,7 @@ static class RaporTest
             Bekle(Var(oduller,"Zafer · Yakut ×15 · Şan ×60") && Var(oduller,"Beraberlik · Yakut ×10 · Şan ×40") &&
                 Var(oduller,"Yenilgi · Yakut ×5 · Şan ×20") && Hedef(Bul(oduller,"posta"))=="posta","Katılım ödülleri");
         }
+        var dokum=new Dictionary<int,JsonNode>();
         bool Oyna(int id,string komut)
         {
             saat.Simdi+=1000;
@@ -87,6 +88,19 @@ static class RaporTest
             }
             var son=Yap(id,JsonSerializer.Serialize(new{type="battle.finish",id=b.Id,actions=Array.Empty<int>()}));
             var sonuc=JsonNode.Parse(son.SonucJson);
+            string kayit=motor.DepoJson();
+            JsonNode Kart(string ek)=>JsonNode.Parse(motor.Menu(son.DurumJson,"savasOdulu",saat.Simdi,ek));
+            var kart=Kart(son.SonucJson);
+            dokum[id]=kart["dokum"];
+            Bekle(dokum[id]!=null && dokum[id]["komut"]==null && kayit==motor.DepoJson(),"Döküm salt okunur");
+            foreach(string bozuk in new[]{"{}","{\"units\":[],\"log\":[]}","{\"units\":[null],\"log\":[]}"})
+            {
+                var eksik=sonuc.DeepClone();
+                eksik["report"]=JsonNode.Parse(bozuk);
+                var eksikKart=Kart(eksik.ToJsonString());
+                Bekle(eksikKart["dokum"]==null && JsonNode.DeepEquals(eksikKart["satirlar"],kart["satirlar"]) &&
+                    JsonNode.DeepEquals(eksikKart["puan"],kart["puan"]),"Eksik dökümde ödül ve puan");
+            }
             Bekle(sonuc["vs"].ToString()==(3-id).ToString() && sonuc["report"]!=null && (bool?)sonuc["draw"]!=true,"İki karakter");
             Console.WriteLine($"Meydan · {id} saldırdı · {n} hamle · {r.Bitti}");
             return (bool)sonuc["win"];
@@ -107,6 +121,13 @@ static class RaporTest
             var tur=Menu(id,Hedef(Bul(oz,"raporTur:")));
             Bekle(Var(tur,"Tur 1") && !Var(tur,"→") && Var(tur,sav?sonuc:zafer?"Zafer":"Savaş bitti"),"Tur kaydı "+sonuc);
             var birim=Menu(id,Hedef(Bul(oz,"raporBirim:")));
+            if(!sav)
+            {
+                Bekle(Satirlar(tur).Select(Ad).SequenceEqual(dokum[id]["turlar"].AsArray().Select(x=>(string)x)) &&
+                    Satirlar(birim).Select(Ad).SequenceEqual(dokum[id]["birimler"].AsArray().Select(x=>(string)x)),
+                    "Anlık döküm ve arşiv "+sonuc);
+                Console.WriteLine("Savaş dökümü · "+sonuc+" · birimler ve tur metinleri arşivle eşleşti");
+            }
             Bekle(Var(birim,"Sen ·") && Var(birim,"Rakip ·") && Var(birim,"Alınan"),"İki taraf");
             var yanlis=motor.Gonder(3-id,ToplulukSorgusu.Oku(yol),saat);
             Bekle(!yanlis.Tamam && yanlis.Kod=="no-report","Başkasının raporu");
