@@ -11,7 +11,57 @@ namespace Korant.Savas.Arayuz
     public sealed class BasUstuGostergesi : HudBileseni
     {
         [SerializeField] Button _dugme;
+        [SerializeField] Image[] _simgeler;
+        [SerializeField] TMPro.TMP_Text[] _isaretler;
+        readonly EtkiSeridi _etkiler=new EtkiSeridi();
         HudParcasi _seviye;
+
+        public bool EtkiVar => _etkiler.Adet>0;
+        public bool EtkiHazir
+        {
+            get
+            {
+                if(_simgeler?.Length!=EtkiSeridi.Kapasite || _isaretler?.Length!=EtkiSeridi.Kapasite) return false;
+                for(int i=0;i<EtkiSeridi.Kapasite;i++)
+                    if(!_simgeler[i] || !_isaretler[i] || !_simgeler[i].preserveAspect || _simgeler[i].raycastTarget || _isaretler[i].raycastTarget) return false;
+                return true;
+            }
+        }
+
+        public void EtkiAta(Image[] simgeler,TMPro.TMP_Text[] isaretler)
+        {
+            _simgeler=simgeler;
+            _isaretler=isaretler;
+        }
+
+        protected override void DurumDegisti()
+        {
+            // Jetonun sabit örnek çiftini savaşçının gerçek etkileriyle karıştırma.
+            Goster(P("durum_iyi"),false);
+            Goster(P("durum_kotu"),false);
+            base.DurumDegisti();
+        }
+
+        public void EtkileriYaz(IReadOnlyList<string> kodlar)
+        {
+            if(!_etkiler.Guncelle(kodlar) || !EtkiHazir) return;
+            float birim=Hud.Tema!=null ? Hud.Tema.Birim : 2f;
+            Rt.sizeDelta=new Vector2(Rt.sizeDelta.x,_etkiler.Boy*birim);
+            for(int i=0;i<EtkiSeridi.Kapasite;i++)
+            {
+                var resim=_simgeler[i];
+                var yazi=_isaretler[i];
+                bool fazla=i==_etkiler.Simge && _etkiler.Fazla>0;
+                bool gorunur=i<_etkiler.Simge || fazla;
+                resim.sprite=i<_etkiler.Simge ? Ayarlar.DurumIkonu(_etkiler.Kod(i)) : null;
+                resim.gameObject.SetActive(gorunur);
+                yazi.text=fazla ? "+"+_etkiler.Fazla : gorunur && !resim.sprite ? "?" : "";
+                if(!gorunur) continue;
+                resim.color=resim.sprite ? Color.white : (Color)new Color32(31,25,22,244);
+                SolUst(resim.rectTransform,_etkiler.Sol(i)*birim,EtkiSeridi.CubukBoyu*birim,
+                    EtkiSeridi.Kenar*birim,EtkiSeridi.Kenar*birim);
+            }
+        }
         readonly CubukBaglantisi _can = new CubukBaglantisi(), _mana = new CubukBaglantisi(), _sira = new CubukBaglantisi();
         readonly KarakterYazici _y = new KarakterYazici(8);
         int _sonSeviye = -1;

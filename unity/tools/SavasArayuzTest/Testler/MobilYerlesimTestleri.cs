@@ -103,6 +103,14 @@ namespace Korant.Savas.Arayuz.Testler
             Ekle("Ayrıntı",m.Ayrinti());
             Ekle("Beceri bilgisi",m.BeceriBilgisi(false));
             Ekle("duyuru",m.Duyuru(boss.Alt,a["duyuru"].Bul("bant").konum.yuk),false);
+            yerler.Remove("Ayrıntı");
+            yerler.Remove("Beceri bilgisi");
+            Ekle("Kapat",m.Ayrinti(true));
+            Ekle("Etkiler",m.Etkiler());
+            var panel=m.BeceriBilgisi(true,true);
+            Iceride(m.Alan,panel,"Etkiler paneli");
+            foreach(var ad in new[]{"Kapat","Etkiler","Saldır / Kullan","cikis"})
+                Ayri(panel,yerler[ad],ad+" / panel");
             var s=Veri.Duzen.BeceriSirasi(m.Alan.g);
             var cerceve=m.Oge("beceri_cubugu");
             Iceride(m.Alan,cerceve,"çerçeve");
@@ -131,15 +139,19 @@ namespace Korant.Savas.Arayuz.Testler
                 Iceride(m.Alan,birincil,"birincil");
                 Ayri(kap,birincil,"çubuk / birincil");
                 Ayri(m.Oge("bilgi_satiri"),birincil,"bilgi / birincil");
-                foreach(bool acik in new[]{true,false})
+                Iceride(m.Alan,m.Etkiler(),"Etkiler");
+                Ayri(m.Ayrinti(true),m.Etkiler(),"Etkiler / Kapat");
+                Ayri(m.Oge("cikis"),m.Etkiler(),"Etkiler / çıkış");
+                foreach(var (acik,ikili) in new[]{(true,true),(true,false),(false,false)})
                 {
-                    var bilgi=m.BeceriBilgisi(acik);
+                    var bilgi=m.BeceriBilgisi(acik,ikili);
                     Iceride(m.Alan,bilgi,"bilgi");
-                    Assert.GreaterOrEqual(bilgi.g,300);
+                    Assert.GreaterOrEqual(bilgi.g,ikili ? 252 : 300);
                     Assert.GreaterOrEqual(bilgi.yuk,acik ? 140 : 44);
                     Ayri(kap,bilgi,"çubuk / bilgi");
                     Ayri(birincil,bilgi,"eylem / bilgi");
-                    Ayri(m.Ayrinti(),bilgi,"ayrıntı / bilgi");
+                    Ayri(m.Ayrinti(ikili),bilgi,"ayrıntı / bilgi");
+                    if(ikili) Ayri(m.Etkiler(),bilgi,"etkiler / bilgi");
                     Ayri(m.Oge("cikis"),bilgi,"çıkış / bilgi");
                 }
                 Iceride(m.Alan,kap,"beceri");

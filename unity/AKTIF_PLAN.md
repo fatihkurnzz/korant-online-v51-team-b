@@ -528,6 +528,8 @@ Seçili becerinin mana bedeli ve hedef yönergesi çubuğun üstündedir. Yöner
 
 ### I16 · T39 savaş ekranı ve ödüller
 
+Can çubuğunun altında birimin etkin durumları görünür. Beşten fazla durumda ilk dört simge ve kalan sayı gösterilir. Beceri seçiliyken Ayrıntı içinden Etkiler açılır. Önce oyuncu, sonra seçilen hedef ve diğer canlı birimler listelenir. Her sayfada en çok dört etki adı bulunur. Motorun bildirmediği tur sayıları gösterilmez. Editörde ve Android’de iki halk için simgelerin oranlarını, durum değişirken açık sayfanın yenilenmesini ve yeniden kullanılan çubukların temizlenmesini kontrol et.
+
 `dotnet test -c Release unity/tools/SavasArayuzTest` güvenli alanı, sekiz yuvayı, dalga, boss ve duyuru yerleşimini denetler. Elentha ve Kragmir için zafer ve yenilgi ölçüleri 667×375 ve 880×406 kaynaklarından alınır. Kart küçüldüğünde sonuç düğmeleri ve ganimet kartı en az 44 mantıksal piksel dokunma alanını korur. 500×300 ve üzerindeki güvenli alanlarda beceri, iksir ve savaş kontrol düğmeleri için en az 44 fiziksel piksel ayrılır. 500–558 piksel genişlikte kenar ve yuva aralıkları birlikte değişir. 500×300 altı için bu alt sınır doğrulanmadı. `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` ganimet satırlarını, çanta doluyken toza dönüşen eşyayı ve iki halkta ödülün bir kez kaydedildiğini sınar.
 
 Unity’de HUD prefablarını yeniden üret. Dar ve geniş ekranda iki halkın gerçek savaş sonucunda akçe, deneyim, ilk geçiş notu ve eşya sayısını kontrol et. Birden fazla ganimette eşya kartına dokunarak tüm satırları dolaş. Android’de çentik yönünü değiştir, sonuç açıkken alttaki kontrollerin çalışmadığını ve dönüşte kaydın korunduğunu doğrula. Metin kesilmesi, gerçek dokunma, animasyon ve bağımsız görsel kabul açık.

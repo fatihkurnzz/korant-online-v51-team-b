@@ -97,6 +97,7 @@ namespace Korant.Savas.Arayuz
         SonucBilgisi _bekleyenSonuc;
 
         public SavasHudModeli Model => _model;
+        internal KurulumMetaIcerigi EtkiMetasi => _meta;
         public SavasHudAyarlari Ayarlar => _ayarlar;
         public TemaVarligi Tema => _tema != null ? _tema.Etkin : null;
         public Camera Kamera => _kamera;
@@ -246,6 +247,7 @@ namespace Korant.Savas.Arayuz
             }
 
             KartlariYaz(HudDegisiklik.Oyuncu | HudDegisiklik.Hedef);
+            _bilgiSatiri?.EtkileriYenile();
             YuvalariMetadanKur();
         }
 
@@ -362,6 +364,7 @@ namespace Korant.Savas.Arayuz
             _iksirler.Remove(birim.Id);
             _basUstu?.Birak(birim.Id);
             KartlariYaz(_model.Kaldir(birim.Id));
+            _bilgiSatiri?.EtkileriYenile();
         }
 
         public void CanDegisti(BirimGorunumu birim, double can, double canMax, double mp, double mpMax)
@@ -595,6 +598,7 @@ namespace Korant.Savas.Arayuz
 
         void BasUstuDurumlari()
         {
+            _bilgiSatiri?.EtkileriYenile();
             if (_basUstu == null) return;
             var et = _basUstu.Etkin;
             for (int i = 0; i < et.Count; i++)
@@ -611,6 +615,7 @@ namespace Korant.Savas.Arayuz
                 else if (b.Durumlar.Count > 0) durum = "durumlu";
                 else durum = b.Dost ? "oyuncu_aktif" : "dusman";
                 g.Durum = durum;
+                g.EtkileriYaz(b.Olu ? null : b.Durumlar);
                 g.Hedeflenebilir(hedef,!b.Olu);
             }
         }
@@ -766,7 +771,7 @@ namespace Korant.Savas.Arayuz
             bool kendi=id==_istek.BirimId && Hedefler(yuva)?.Count==1;
             _bilgiSatiri.Secim(BeceriMetni.Baslik(_model.Birim(_istek.BirimId)?.Ad,v.Ad,v.MpBedeli),
                 BeceriMetni.Yonerge(s.HedefTuru,eylem,id,ad,kendi),
-                BeceriAciklamasiSaglayici?.Invoke(_istek.BirimId,s.Id) ?? s.Aciklama);
+                BeceriAciklamasiSaglayici?.Invoke(_istek.BirimId,s.Id) ?? s.Aciklama,id);
         }
 
         IReadOnlyList<int> Hedefler(int yuva)

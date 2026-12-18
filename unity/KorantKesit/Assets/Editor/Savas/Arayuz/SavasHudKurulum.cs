@@ -31,6 +31,7 @@ namespace Korant.Savas.Arayuz.Araclar
             // Önceden üretilen HUD'da eylem veya beceri bilgisi eksik olabilir.
             bool Hazir(GameObject nesne) => nesne!=null &&
                 nesne.GetComponentInChildren<KontrolGorunumu>(true) is KontrolGorunumu kontrol && kontrol.BirincilHazir &&
+                nesne.GetComponentInChildren<BasUstuGostergesi>(true) is BasUstuGostergesi cubuk && cubuk.EtkiHazir &&
                 nesne.GetComponentInChildren<BilgiSatiriGorunumu>(true) is BilgiSatiriGorunumu bilgi && bilgi.AyrintiHazir;
             if (!Hazir(prefab))
             {
@@ -38,7 +39,7 @@ namespace Korant.Savas.Arayuz.Araclar
                 prefab = AssetDatabase.LoadAssetAtPath<GameObject>(SavasHudYollari.HudPrefabYolu);
                 if (!Hazir(prefab))
                 {
-                    Debug.LogError("[SavasHud] Savaş arayüzü veya eylem ve beceri bağlantıları eksik. " + SavasHudYollari.HudPrefabYolu);
+                    Debug.LogError("[SavasHud] Savaş arayüzü veya eylem, beceri ve etki bağlantıları eksik. " + SavasHudYollari.HudPrefabYolu);
                     return false;
                 }
             }

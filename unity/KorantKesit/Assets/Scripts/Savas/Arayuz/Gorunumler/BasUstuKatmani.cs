@@ -80,6 +80,7 @@ namespace Korant.Savas.Arayuz
                 var g = _etkin[i];
                 _etkin.RemoveAt(i);
                 g.gameObject.SetActive(false);
+                g.EtkileriYaz(null);
                 g.Capa = null;
                 g.BirimId = -1;
                 _bos.Add(g);
@@ -101,6 +102,9 @@ namespace Korant.Savas.Arayuz
             var alan=o.Mobil.Alan;
             var sinirlar=new Dikdortgen((alan.x+kenar)*o.BirimPx,(alan.y+kenar)*o.BirimPx,
                 (alan.g-2*kenar)*o.BirimPx,(alan.yuk-2*kenar)*o.BirimPx);
+            bool sinirla=_cubukOrani>1f;
+            for(int i=0;!sinirla && i<_etkin.Count;i++)
+                sinirla=_etkin[i].Canli && _etkin[i].EtkiVar;
             _dolu.Clear();
             for (int i = 0; i < _etkin.Count; i++)
             {
@@ -129,7 +133,7 @@ namespace Korant.Savas.Arayuz
                 g.Kadrajda(true);
                 // translate(−50%, −100%): pivot alt orta; x ekran içinde [hw/2 + kenar, W − hw/2 − kenar]
                 float yarim = rt.sizeDelta.x * olcek * 0.5f, sinir = kenar * o.BirimPx;
-                if(_cubukOrani>1f)
+                if(sinirla)
                 {
                     float h=rt.sizeDelta.y*olcek;
                     var istek=new Dikdortgen(konum.x-yarim,-konum.y-h,2*yarim,h);
@@ -146,7 +150,7 @@ namespace Korant.Savas.Arayuz
                 rt.anchoredPosition = konum;
             }
 
-            if(_cubukOrani==1f) Ayir(bosluk,olcek);
+            if(!sinirla) Ayir(bosluk,olcek);
         }
 
         /// <summary>hudAyir (combat.js:198-247) yaklaşığı: üst üste binen göstergelerden üstteki yukarı itilir.</summary>

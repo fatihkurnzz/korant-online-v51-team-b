@@ -242,7 +242,20 @@ namespace Korant.Savas.Arayuz.Araclar
                         var etiket=Parca(sonuc,sonuc.Bul("dugme"),ayrinti);
                         etiket.Durum="zafer";
                         etiket.Yaz("Ayrıntı");
-                        k.AyrintiAta(Tikla(ayrinti),Tikla(_harita["satir"]));
+                        var etkiler=Dugum("Etkiler",k.Rt);
+                        SolUst(etkiler,0,0,88,44);
+                        var etkiYazisi=Parca(sonuc,sonuc.Bul("dugme"),etkiler);
+                        etkiYazisi.Durum="zafer";
+                        etkiYazisi.Yaz("Etkiler");
+                        // Sonuç düğmesinin geniş yan dolgusu bu iki kısa etikete yer bırakmaz.
+                        foreach(var p in new[]{etiket,etkiYazisi})
+                        {
+                            var y=p.Yazi.rectTransform;
+                            y.offsetMin=new Vector2(8*B,4*B);
+                            y.offsetMax=-y.offsetMin;
+                        }
+                        k.AyrintiAta(Tikla(ayrinti),Tikla(_harita["satir"]),Tikla(etkiler));
+                        etkiler.gameObject.SetActive(false);
                         ayrinti.gameObject.SetActive(false);
                         return k.gameObject;
                     }
@@ -276,6 +289,29 @@ namespace Korant.Savas.Arayuz.Araclar
                     case "bas_ustu":
                     {
                         var g = Kur<BasUstuGostergesi>(b, "kok", ebeveyn, ad);
+                        var simgeler=new Image[EtkiSeridi.Kapasite];
+                        var isaretler=new TMP_Text[EtkiSeridi.Kapasite];
+                        for(int i=0;i<simgeler.Length;i++)
+                        {
+                            var rt=Dugum("Etki"+i,g.Rt);
+                            var im=simgeler[i]=rt.gameObject.AddComponent<Image>();
+                            im.preserveAspect=true;
+                            im.raycastTarget=false;
+                            var y=Dugum("Isaret",rt);
+                            Doldur(y);
+                            var t=isaretler[i]=y.gameObject.AddComponent<TextMeshProUGUI>();
+                            t.font=_harita["seviye"].GetComponent<HudParcasi>().Yazi.font;
+                            t.color=new Color32(255,229,170,255);
+                            t.alignment=TextAlignmentOptions.Center;
+                            t.enableAutoSizing=true;
+                            t.fontSizeMin=7*B;
+                            t.fontSizeMax=12*B;
+                            t.richText=false;
+                            t.textWrappingMode=TextWrappingModes.NoWrap;
+                            t.raycastTarget=false;
+                            rt.gameObject.SetActive(false);
+                        }
+                        g.EtkiAta(simgeler,isaretler);
                         g.DugmeAta(Tikla((RectTransform)g.transform));
                         return g.gameObject;
                     }
