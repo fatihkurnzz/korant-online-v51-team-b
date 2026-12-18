@@ -96,6 +96,11 @@ namespace Korant.SahneEditor
                 !Korant.Savas.Arayuz.Araclar.SavasHudKurulum.Ekle())
                 throw new InvalidOperationException("Savaş kamerası veya HUD kurulamadı.");
             var yon = UnityEngine.Object.FindFirstObjectByType<Korant.Savas.SavasYonetmeni>();
+            var dinleyici = UnityEngine.Object.FindFirstObjectByType<AudioListener>();
+            if (!dinleyici || dinleyici.gameObject.scene!=yon.gameObject.scene || !dinleyici.GetComponent<Camera>())
+                throw new InvalidOperationException("Savaş kamerasının ses dinleyicisi bulunamadı.");
+            dinleyici.gameObject.AddComponent<SesCikisi>();
+            dinleyici.gameObject.AddComponent<SavasIsimasi>();
             var so = new SerializedObject(yon);
             so.FindProperty("otomatikBasla").boolValue = false;
             so.FindProperty("demoKipi").boolValue = false;
@@ -135,6 +140,7 @@ namespace Korant.SahneEditor
             kamera.clearFlags = CameraClearFlags.SolidColor;
             kamera.backgroundColor = Color.black;
             kamera.gameObject.AddComponent<AudioListener>();
+            kamera.gameObject.AddComponent<SesCikisi>();
             var giris = new GameObject("Korant").AddComponent<YerelGiris>();
             giris.koru = Cift("koru");
             giris.sehir = Cift("sehir");

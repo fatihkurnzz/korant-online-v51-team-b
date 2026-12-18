@@ -17,7 +17,7 @@ namespace Korant.Savas
         void Awake()
         {
             _taban=transform.localPosition;
-            _sarsilsin=new Korant.Motor.ErisimAyarlari(PlayerPrefs.GetInt).Sarsilsin;
+            _sarsilsin=new Korant.Motor.ErisimAyarlari(PlayerPrefs.GetInt).SarsintiEtkin;
         }
 
         public void Genel() { }

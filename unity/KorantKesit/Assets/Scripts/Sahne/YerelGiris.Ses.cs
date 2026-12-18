@@ -10,6 +10,10 @@ namespace Korant.Sahne
     {
         GameObject sesPaneli,sesOdak,sesIcerik,erisimIcerik;
         ErisimAyarlari erisim;
+        GameObject erisimGenel,erisimEfekt;
+        Text erisimGecis,efektNotu;
+        SesCikisi sesCikisi;
+        readonly Button[] erisimTuslari=new Button[ErisimAyarlari.Adet];
         readonly Text[] erisimDegerleri=new Text[ErisimAyarlari.Adet];
         RawImage sesZemin;
         CanvasGroup sesArkasi;
@@ -22,6 +26,7 @@ namespace Korant.Sahne
         {
             erisim=new ErisimAyarlari(PlayerPrefs.GetInt);
             YatayYonuUygula();
+            sesCikisi=FindFirstObjectByType<SesCikisi>();
             secimSes=Tus(yuvalar.transform,"Ayarlar",.025f,.84f,.19f,.15f,SesAc).GetComponentInChildren<Text>(true);
             ilkSes=Tus(form.transform,"Ayarlar",.62f,.848f,.155f,.15f,SesAc).GetComponentInChildren<Text>(true);
             sesPaneli=Alan(tuslar.transform,"Ayarlar",0,0,1,1).gameObject;
@@ -127,6 +132,8 @@ namespace Korant.Sahne
             sesPaneli.transform.SetAsLastSibling();
             sesPaneli.SetActive(true);
             erisim=new ErisimAyarlari(PlayerPrefs.GetInt);
+            erisimGenel.SetActive(true);
+            erisimEfekt.SetActive(false);
             AyarSekmesi(sesIcerik);
             sesKapat.Select();
         }
@@ -147,36 +154,63 @@ namespace Korant.Sahne
         void ErisimKur()
         {
             var p=erisimIcerik.transform;
+            erisimGenel=Alan(p,"Savaş ve yön",0,0,1,1).gameObject;
+            erisimEfekt=Alan(p,"Ses ve efektler",0,0,1,1).gameObject;
+            erisimEfekt.SetActive(false);
             for(int i=0;i<ErisimAyarlari.Adet;i++)
             {
                 var secim=(ErisimSecimi)i;
-                var sat=Alan(p,ErisimAyarlari.Ad(secim),.051f+.465f*(i%2),.61f-.204f*(i/2),.429f,.19f);
+                bool genel=i<ErisimAyarlari.IlkSayfa;
+                int n=genel?i:i-ErisimAyarlari.IlkSayfa;
+                var sat=Alan((genel?erisimGenel:erisimEfekt).transform,ErisimAyarlari.Ad(secim),
+                    .051f+.465f*(n%2),.61f-.204f*(n/2),.429f,.19f);
                 Yazi(sat,ErisimAyarlari.Ad(secim),0,0,.595f,1,23).alignment=TextAnchor.MiddleLeft;
-                erisimDegerleri[i]=Tus(sat,"Değiştir",.61f,.06f,.39f,.88f,()=>
+                var tus=Tus(sat,"Değiştir",.61f,.06f,.39f,.88f,()=>
                 {
                     erisim.Degistir(secim);
                     ErisimKaydet(secim==ErisimSecimi.Yon);
-                }).GetComponentInChildren<Text>(true);
+                });
+                erisimTuslari[i]=tus.GetComponent<Button>();
+                erisimDegerleri[i]=tus.GetComponentInChildren<Text>(true);
             }
+            efektNotu=Yazi(erisimEfekt.transform,"",.051f,.202f,.64f,.19f,21);
+            efektNotu.alignment=TextAnchor.MiddleLeft;
+            Tus(erisimEfekt.transform,"Sesi dene",.713f,.217f,.232f,.16f,()=>ses.Oynat("ui.open"));
             Tus(p,"Varsayılanlar",.051f,.023f,.295f,.16f,()=>
             {
-                erisim=new ErisimAyarlari((_,varsayilan)=>varsayilan);
-                ErisimKaydet(true);
+                erisim.Sifirla(erisimEfekt.activeSelf);
+                ErisimKaydet(erisimGenel.activeSelf);
             });
-            Yazi(p,"Bu cihazda saklanır.",.36f,.023f,.335f,.16f,20);
+            erisimGecis=Tus(p,"Ses ve efektler ›",.36f,.023f,.335f,.16f,()=>
+            {
+                bool efekt=erisimGenel.activeSelf;
+                erisimGenel.SetActive(!efekt);
+                erisimEfekt.SetActive(efekt);
+                ErisimYaz();
+            }).GetComponentInChildren<Text>(true);
             erisimIcerik.SetActive(false);
         }
 
         void ErisimYaz()
         {
+            erisimGecis.text=erisimEfekt.activeSelf?"‹ Savaş ve yön":"Ses ve efektler ›";
+            efektNotu.text=erisim.HareketAz?
+                "Kamera sabit. Hareketi azaltmayı kapatınca önceki kamera ayarların geri gelir.":
+                "Tek kanalda iki kulaktan da aynı sesi duyarsın. Düşük kalitede ışıma kapalıdır.";
             for(int i=0;i<erisimDegerleri.Length;i++)
-                erisimDegerleri[i].text=erisim.Deger((ErisimSecimi)i);
+            {
+                var secim=(ErisimSecimi)i;
+                bool sabit=erisim.HareketAz && (secim==ErisimSecimi.Sarsinti || secim==ErisimSecimi.Takip);
+                erisimTuslari[i].interactable=!sabit;
+                erisimDegerleri[i].text=sabit?"Sabit":erisim.Deger(secim);
+            }
         }
 
         void ErisimKaydet(bool yon)
         {
             erisim.Yaz(PlayerPrefs.SetInt);
             PlayerPrefs.Save();
+            if(sesCikisi) sesCikisi.Uygula(erisim.TekKanal);
             if(yon) YatayYonuUygula();
             ErisimYaz();
         }

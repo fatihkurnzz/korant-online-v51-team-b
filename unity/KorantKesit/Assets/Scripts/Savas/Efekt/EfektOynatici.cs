@@ -98,8 +98,11 @@ namespace Korant.Savas.Efekt
             merkez = orta;
         }
 
+        Korant.Motor.ErisimAyarlari _erisim;
+
         void Awake()
         {
+            _erisim = new Korant.Motor.ErisimAyarlari(PlayerPrefs.GetInt);
             _mpb = new MaterialPropertyBlock();
             _kamera = kameraKancasi as IKameraYonetmeni;
             if (kameraKancasi != null && _kamera == null)
@@ -486,8 +489,8 @@ namespace Korant.Savas.Efekt
             o.Varis = 0f;
             o.Ucuyor = false;
             o.IzAcik = false;
-            o.IsikOldu = !t.isik.etkin;
-            o.SarsintiOldu = !(t.sarsinti > 0f);
+            o.IsikOldu = !_erisim.ParlamaAcik || !t.isik.etkin;
+            o.SarsintiOldu = !_erisim.SarsintiEtkin || !(t.sarsinti > 0f);
             Array.Clear(o.SeritOldu, 0, o.SeritOldu.Length);
             Array.Clear(o.ParcacikOldu, 0, o.ParcacikOldu.Length);
 
@@ -575,7 +578,7 @@ namespace Korant.Savas.Efekt
             {
                 float u = Mathf.Clamp01(o.T / o.Varis);
                 Vector3 son = MermiHedefi(o, t.mermi);
-                if (!o.IzAcik && o.MermiIz != null && o.T > 0f)
+                if (!_erisim.HareketAz && !o.IzAcik && o.MermiIz != null && o.T > 0f)
                 {
                     var em = o.MermiIz.emission;
                     em.enabled = true;
@@ -643,7 +646,7 @@ namespace Korant.Savas.Efekt
             tr.position = Konum(o, k.yer, k.nokta, k.yOfset, out float olcek);
             tr.localScale = new Vector3(olcek, olcek, olcek);
             int n = EfektKademeleri.ParcacikSayisi(k.sayi, _ayar.parcacikCarpani * Mathf.Clamp(o.Siddet, 0.5f, 1.5f));
-            if (n > 0) ps.Emit(n);
+            if (n > 0) ps.Emit(_erisim.ParcacikAdedi(n));
         }
 
         void IsikYak(Ornek o, IsikKatmani k)
@@ -729,7 +732,7 @@ namespace Korant.Savas.Efekt
 
         void Renklendir(ParticleSystemRenderer r, Color c, float parlaklik, float alfa)
         {
-            float p = parlaklik > 0f ? parlaklik : 1f;
+            float p = _erisim.Parlaklik(parlaklik > 0f ? parlaklik : 1f);
             _mpb.Clear();
             _mpb.SetColor(EfektMalzemesi.BaseColor, new Color(c.r * p, c.g * p, c.b * p, Mathf.Clamp01(alfa > 0f ? alfa : 1f)));
             r.SetPropertyBlock(_mpb);

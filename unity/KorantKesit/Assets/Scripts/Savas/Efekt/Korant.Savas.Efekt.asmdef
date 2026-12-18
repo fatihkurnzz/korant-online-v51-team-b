@@ -3,6 +3,7 @@
     "rootNamespace": "Korant.Savas.Efekt",
     "references": [
         "Korant.Savas",
+        "Korant.Motor",
         "Korant.Savas.Saf",
         "Korant.Savas.Efekt.Saf"
     ],

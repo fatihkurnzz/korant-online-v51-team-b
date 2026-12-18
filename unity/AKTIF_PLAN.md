@@ -224,9 +224,11 @@ Editör ve Android’de bölüm müziği, Türkçe metinler, görüntü netliği
 
 Karakter oluşturma, seçim ve şehir menüsünden Ayarlar açılır. Ses ve Erişilebilirlik sekmelerinin varsayılanları ayrıdır. Tercihler cihazda kalır. Canlı Meydan için mevcut süre anahtarı kullanılır. İki kat süre bir sonraki hamleyle başlar. Hız değişimine kapalı kipler 1× kalır. Serbest savaşlarda 0,7× seçeneği, 1×, 2× ve 3× hızlar bulunur. Kamera takibi, sarsıntı, %35 büyük çubuklar ve yatay yön bağımsız seçilir.
 
-`dotnet run -c Release --project unity/tools/MotorTest -- --erisim` altı tercih, eski hız, süre ve kip kilitlerini sınar. `dotnet run -c Release --project unity/tools/SavasTest` oynatma süresini ve olay sırasını karşılaştırır. `dotnet test -c Release unity/tools/SavasArayuzTest` büyük çubukları çentikli ve dar alanlarda sınar.
+Erişilebilirlik → Ses ve efektler sayfasında tek kanal ses, hareketi azaltma, vuruş parlaması ve ışıma ayrı ayrı seçilir. Varsayılanlar yalnız görünür sayfayı sıfırlar. Tek kanal seçildiğinde şehir ve savaş dinleyicileri ses kanallarının ortalamasını iki kulağa da verir. Hareket azaltma önceki kamera ayarlarını saklar, takip ve sarsıntıyı durdurur, mermi izini gizler ve parçacıkları azaltır. Merminin kendisi, hedef, isabet süresi ve hasar bilgisi korunur. Vuruş parlaması kapalıysa anlık efekt ışığı yakılmaz ve efekt parlaklığı sınırlanır. Işıma yalnız orta ve yüksek kalitede kullanılabilir.
 
-Android’de yön değişimi, arka plandan dönüş, Canlı Meydan sayacı, cihaz tercihlerinin yeniden açılışta kalması ve sabit kamera ile Cinemachine ayrı kontrol edilecek. Kalabalık savaşta çubukların hedefle ilişkisi ve dokunma doğruluğu açık. Görsel ses ipuçları ve diğer erişilebilirlik seçenekleri ayrıca ele alınacak.
+`dotnet run -c Release --project unity/tools/MotorTest -- --erisim` on tercih, eski hız, süre ve kip kilitleriyle 64 ses ve efekt birleşimini sınar. `dotnet run -c Release --project unity/tools/SavasTest` oynatma süresini ve olay sırasını karşılaştırır. `dotnet test -c Release unity/tools/SavasArayuzTest` büyük çubukları çentikli ve dar alanlarda sınar.
+
+Android’de yön değişimi, arka plandan dönüş, Canlı Meydan sayacı, cihaz tercihlerinin yeniden açılışta kalması ve sabit kamera ile Cinemachine ayrı kontrol edilecek. Kalabalık savaşta çubukların hedefle ilişkisi ve dokunma doğruluğu açık. Kulaklıkla şehirden savaşa geçiş, stereo dönüşü, URP ışıması ve vuruş parlaması cihazda ayrıca sınanacak.
 
 ### I19 / I26 · Okuma ve renk işaretleri
 
@@ -280,7 +282,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
-| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, üç okuma tercihi, ses altyazıları, el yönü ve sohbet şeridi | Diğer seçenekler, odak ve cihaz doğrulaması |
+| `erisim`, `aeSes`, `aeTog`, `aeSet` | Ayarlar sekmeleri, altı savaş ve yön tercihi, dört ses ve efekt seçeneği, üç okuma tercihi, ses altyazıları, el yönü ve sohbet şeridi | Diğer seçenekler, odak ve cihaz doğrulaması |
 | `news`, `tab` (feed) | Duyurular, Diyar akışı, Genel ve Halk sabitleri | Cihazda uzun metni kaydırma ve sekmeden geri dönüş |
 | `notifs`, `notifCat`, `notifGo`, `notifQuiet` | Şehir → Bildirimler, türler, okuma, cihaz planı ve sessiz saat | Android izin, arka planda teslim ve sesli uyarı |
 | `payCard` | Kervan ve bildirim üzerinden etkin kartın günlük hakkı | Cihazda gün devri ve kayıt devamlılığı |

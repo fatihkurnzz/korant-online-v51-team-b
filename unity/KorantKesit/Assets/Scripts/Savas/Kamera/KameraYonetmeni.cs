@@ -95,8 +95,8 @@ namespace Korant.Savas.Kamera
         void Awake()
         {
             var ayar=new Korant.Motor.ErisimAyarlari(PlayerPrefs.GetInt);
-            _takip=ayar.TakipEt;
-            _sarsilsin=ayar.Sarsilsin;
+            _takip=ayar.TakipEtkin;
+            _sarsilsin=ayar.SarsintiEtkin;
             if (kamera == null) kamera = Camera.main;
             if (savas == null) savas = FindFirstObjectByType<SavasYonetmeni>();
 #if KORANT_CINEMACHINE
