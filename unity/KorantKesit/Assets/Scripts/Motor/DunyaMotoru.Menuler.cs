@@ -238,6 +238,16 @@ function setYuvalari(p,b) {
     return {ad:yuvaAdi(slot),secili:b.slots.includes(slot),id:parca?.id||0,arti:parca?.p||0};
   });
 }
+// Geçmişi aynı eşya örneğinden oku. Takıların düşük artı tavanları
+// nedeniyle her eşya ortak listedeki bir sonraki eşiğe ulaşamaz.
+function yanAyrinti(it,tavan) {
+  const satirlar=ESYA.subsOf(it).map(s=>{
+    const ad=ESYA.SUBS[s.k].name;
+    return {ad,deger:ESYA.fmtSub(s).slice(ad.length+1),esikler:s.at};
+  });
+  const siradaki=ESYA.SUB_UP.find(x=>it.p<x && x<=tavan)||0;
+  return {satirlar,siradaki,tavan};
+}
 // Eşya başına istek. Dolu çantada yalnız açılan örneğin niteliklerini hesapla.
 function esyaAyrinti(p,id) {
   if(!Number.isSafeInteger(id) || id<=0) return {};
@@ -246,7 +256,7 @@ function esyaAyrinti(p,id) {
   const b=itemBase(it.b);
   if(!b) return {};
   // Tohum, eski su verme ve nadirlik korunur. Artı tavanının üstündeki eski kayıt düşürülmez.
-  const yeni=it.p<maxPlusOf(it)?{...it,p:it.p+1}:null;
+  const tavan=maxPlusOf(it), yeni=it.p<tavan?{...it,p:it.p+1}:null;
   const once=itemStats(it), sonra=yeni?itemStats(yeni):null;
   const toplam=statTotals(p,mainId(p)), sart=rqOf(it)||{}, gelecek=yeni?rqOf(yeni)||{}:null;
   const satirlar=[];
@@ -273,6 +283,7 @@ function esyaAyrinti(p,id) {
   const setAdi=zirhSeti(b), yan=ESYA.subCount(it);
   return {id,ad:esyaAdi(it.b)+' +'+it.p, derece:GRADES[gradeOf(it.b,it.g)].name+(it.r?' · Su verilmiş':''),
     siniflar, yuva:(b.hands===2?'Çift el':b.slots.map(yuvaAdi).join(' / '))+' · Sv. '+b.req,
+    yanNitelikler:yan?yanAyrinti(it,tavan):undefined,
     setYuvalari:setAdi?setYuvalari(p,b):undefined,
     isaret:[setAdi?setAdi+' seti':'',yan?yan+' yan nitelik':'',
       it.nt?'Bağlı, pazara konamaz':''].filter(Boolean).join(' · '),

@@ -52,6 +52,26 @@ namespace Korant.Motor
     }
 
     [Serializable]
+    public sealed class YanNitelik
+    {
+        public string ad,deger;
+        public int[] esikler;
+        public bool Guclendi=>esikler!=null && esikler.Length>0;
+        public string Gecmis=>Guclendi?"+"+string.Join(" +",esikler):"—";
+    }
+
+    [Serializable]
+    public sealed class YanNitelikListesi
+    {
+        public YanNitelik[] satirlar;
+        public int siradaki,tavan;
+        public bool Var=>satirlar!=null && satirlar.Length>0;
+        public string Ipucu=>siradaki>0 && siradaki<=tavan
+            ?"Sıradaki yan nitelik artışı +"+siradaki+" seviyesinde."
+            :"Bu eşyada başka yan nitelik artışı yok.";
+    }
+
+    [Serializable]
     public sealed class SetYuvasi
     {
         public string ad;

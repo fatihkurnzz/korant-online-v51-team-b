@@ -20,6 +20,7 @@ namespace Korant.Sahne
             public string ad,derece,siniflar,yuva,durum,hedef,isaret;
             public NitelikSatiri[] satirlar;
             public SetYuvasi[] setYuvalari;
+            public YanNitelikListesi yanNitelikler;
         }
 
         const int AyrintiSatir=Canta.AyrintiSatir;
@@ -31,6 +32,8 @@ namespace Korant.Sahne
         bool ayrintiSetAcik;
         string ayrintiSayac;
         Text ayrintiDerece,ayrintiSinif,ayrintiYuva,ayrintiHedef;
+        Text yanIpucu;
+        readonly GameObject[] ayrintiFon=new GameObject[AyrintiSatir];
         readonly Text[] nitelikAdi=new Text[AyrintiSatir];
         readonly Text[] mevcutDeger=new Text[AyrintiSatir];
         readonly Text[] sonrakiDeger=new Text[AyrintiSatir];
@@ -65,7 +68,8 @@ namespace Korant.Sahne
             for(int i=0;i<AyrintiSatir;i++)
             {
                 float y=.682f-i*.167f;
-                var fon=Alan(kok,"Değerler",.325f,y,.675f,.154f).gameObject.AddComponent<Image>();
+                ayrintiFon[i]=Alan(kok,"Değerler",.325f,y,.675f,.154f).gameObject;
+                var fon=ayrintiFon[i].AddComponent<Image>();
                 fon.color=new Color(.04f,.035f,.03f,i%2==0?.74f:.50f);
                 fon.raycastTarget=false;
                 nitelikAdi[i]=Yazi(kok,"",.34f,y,.32f,.154f,22);
@@ -73,6 +77,8 @@ namespace Korant.Sahne
                 mevcutDeger[i]=Yazi(kok,"",.66f,y,.15f,.154f,23);
                 sonrakiDeger[i]=Yazi(kok,"",.81f,y,.19f,.154f,23);
             }
+            yanIpucu=Yazi(kok,"",.34f,.019f,.66f,.31f,22);
+            yanIpucu.color=Altin;
             ayrintiAlan.SetActive(false);
         }
 
@@ -157,13 +163,41 @@ namespace Korant.Sahne
             }
         }
 
+        void YanNitelikleriGoster(YanNitelikListesi liste,int son)
+        {
+            ayrintiBaslik.text="Yan nitelik";
+            ayrintiSimdi.text="Değer";
+            ayrintiHedef.text="Güçlendi";
+            dip.text="Yan nitelikler "+(son+1)+" / "+(son+1)+" · Güçlendirme sınırı +"+liste.tavan;
+            yanIpucu.text=liste.Ipucu;
+            for(int i=0;i<AyrintiSatir;i++)
+            {
+                var y=i<liste.satirlar.Length?liste.satirlar[i]:null;
+                ayrintiFon[i].SetActive(y!=null);
+                nitelikAdi[i].text=y?.ad??"";
+                nitelikAdi[i].color=Color.white;
+                mevcutDeger[i].text=y?.deger??"";
+                mevcutDeger[i].color=Color.white;
+                sonrakiDeger[i].text=y?.Gecmis??"";
+                sonrakiDeger[i].color=y?.Guclendi==true?Altin:Color.white;
+            }
+        }
+
         void AyrintiDoldur()
         {
-            int son=Canta.SonAyrintiSayfasi(ayrinti.satirlar.Length);
+            bool yanVar=ayrinti.yanNitelikler?.Var==true;
+            int son=Canta.SonAyrintiSayfasi(ayrinti.satirlar.Length)+(yanVar?1:0);
             ayrintiSayfa=Mathf.Clamp(ayrintiSayfa,0,son);
             geriTus.SetActive(!ayrintiSetAcik && ayrintiSayfa>0);
             sonrakiTus.SetActive(!ayrintiSetAcik && ayrintiSayfa<son);
             ayrintiSetEtiket.text=ayrintiSetAcik?"Nitelikler":ayrintiSayac;
+            if(!ayrintiSetAcik && yanVar && ayrintiSayfa==son)
+            {
+                YanNitelikleriGoster(ayrinti.yanNitelikler,son);
+                return;
+            }
+            yanIpucu.text="";
+            foreach(var fon in ayrintiFon) fon.SetActive(true);
             if(ayrintiSetAcik)
             {
                 SetYuvalariniGoster(ayrinti.setYuvalari);
@@ -173,6 +207,7 @@ namespace Korant.Sahne
             ayrintiSimdi.text="Şimdi";
             ayrintiHedef.text=ayrinti.hedef;
             dip.text=son==0?"":"Nitelikler "+(ayrintiSayfa+1)+" / "+(son+1);
+            if(yanVar) dip.text+=" · Yan nitelikler "+(son+1)+". sayfada";
             if(okunurluk.RenkIsaretleri)
                 dip.text=(son>0?dip.text+" · ":"")+"! Eksik   * Değişen değer";
             var uyumsuz=new Color(1f,.57f,.45f);

@@ -1,5 +1,6 @@
 // Web motorunda farklı tohum, nadirlik ve seviyelerle nitelik referansı hazırla.
 import {allBases,starterBases,itemBase,gradeOf,subCount,GRADES,itemStats,maxPlusOf,rqOf,fmtStat,STAT_LABEL} from '../../../oyun-son/shared/items.js';
+import {subsOf,fmtSub,SUB_UP} from '../../../oyun-son/shared/items.js';
 import {STATS} from '../../../oyun-son/shared/content.js';
 import '../../../oyun-son/js/adlar-tr.js';
 
@@ -17,7 +18,11 @@ const ornekler=[...allBases(),...starterBases()].map((b,i)=>{
     ]);
   }
   const base=itemBase(b);
+  const yanlar=ornek=>subsOf(ornek).map(s=>[fmtSub(s),s.at]);
+  const tavan=maxPlusOf(it);
+  const sonraki=SUB_UP.filter(x=>x<=tavan && x>it.p)[0]||0;
   return {it,ad:base.name,setAdi:base.kind==='armor' && base.set || '',yan:subCount(it),derece:GRADES[gradeOf(b,it.g)].name,
+    tavan,sonraki,gecmis:yanlar(it),gecmisV2:yanlar({...it,sv:2}),
     sart:Object.keys(rqOf(it)||{}).length,once:Sutun(it.p),sonra:Sutun(hedef)};
 });
 process.stdout.write(JSON.stringify(ornekler));

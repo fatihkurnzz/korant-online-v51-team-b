@@ -58,6 +58,35 @@ static class EsyaAyrintiTest
         Console.WriteLine("Çanta ve Büyük Örs · derece işareti ve adı · "+string.Join(" / ",adet)+" GEÇTİ");
         var alanlar=new JsonSerializerOptions { IncludeFields=true };
         SetYuvasi[] Set(JsonNode d)=>d["setYuvalari"]?.Deserialize<SetYuvasi[]>(alanlar);
+        int yanli=0,tekrar=0,sinir=0;
+        void YanKontrol(JsonNode detay,JsonNode ornek,string alan)
+        {
+            var beklenen=ornek[alan].AsArray();
+            var liste=detay["yanNitelikler"]?.Deserialize<YanNitelikListesi>(alanlar);
+            string b=(string)ornek["it"]["b"];
+            if(beklenen.Count==0)
+            {
+                Kontrol(liste==null,b+" fazladan yan nitelik sayfası");
+                return;
+            }
+            yanli++;
+            Kontrol(liste?.Var==true && liste.satirlar.Length==beklenen.Count &&
+                liste.tavan==(int)ornek["tavan"] && liste.siradaki==(int)ornek["sonraki"],b+" yan nitelik eşiği");
+            if(liste.siradaki==0)
+            {
+                Kontrol(!liste.Ipucu.Contains("+"),b+" ulaşılamayan artış");
+                if(liste.tavan<9) sinir++;
+            }
+            else Kontrol(liste.Ipucu.Contains("+"+liste.siradaki+" "),b+" sonraki artış");
+            for(int i=0;i<beklenen.Count;i++)
+            {
+                var y=liste.satirlar[i];
+                var at=beklenen[i][1].AsArray().Select(x=>(int)x).ToArray();
+                Kontrol(y.ad+" "+y.deger==(string)beklenen[i][0] && y.esikler.SequenceEqual(at) &&
+                    y.Gecmis==(at.Length==0?"—":string.Join(" ",at.Select(x=>"+"+x))),b+" yan nitelik geçmişi");
+                if(at.Length>1) tekrar++;
+            }
+        }
         int tavan=0, uzun=0, satirSayisi=0, setAdedi=0;
         foreach(var ornek in ornekler)
         {
@@ -73,6 +102,12 @@ static class EsyaAyrintiTest
             Kontrol(bilgi.Contains("Bağlı, pazara konamaz")==(it["nt"]!=null) &&
                 (setAdi.Length>0?bilgi.Contains(setAdi+" seti"):!bilgi.Contains(" seti")) &&
                 (yan>0?bilgi.Contains(yan+" yan nitelik"):!bilgi.Contains("yan nitelik")),b+" işaret açıklaması");
+            YanKontrol(d,ornek,"gecmis");
+            if(yan>0)
+            {
+                p["items"][0]["sv"]=2;
+                YanKontrol(Detay(id),ornek,"gecmisV2");
+            }
             var yuvalar=Set(d);
             if(setAdi.Length>0)
             {
@@ -104,6 +139,8 @@ static class EsyaAyrintiTest
             if(son>0) uzun++;
         }
         Kontrol(ornekler.Count==702 && setAdedi==220 && tavan>0 && uzun>0,"Katalog kapsamı");
+        Kontrol(yanli>0 && tekrar>0 && sinir>0,"Yan nitelik kapsamı");
+        Console.WriteLine($"T19/T41 · {yanli} yan nitelikli örnek, {tekrar} çoklu güçlenme, {sinir} düşük tavan GEÇTİ");
         JsonObject Ornek(int id,string b,int plus)=>new JsonObject {["id"]=id,["b"]=b,["p"]=plus,["g"]=0};
         p["items"]=new JsonArray(Ornek(52,"w:lance:0",2),Ornek(53,"w:lance:0",3),
             Ornek(54,"a:priest:0:chest",1),Ornek(55,"j:belt:2:1",3));
