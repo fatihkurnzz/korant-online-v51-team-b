@@ -303,6 +303,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | Web yolu | Unity karşılığı | Açık kontrol |
 |---|---|---|
 | `codex`, `cxZone`, `cxRead`, `mob`, `goStage`, `exchange` (önizleme) | Ansiklopedi → bölge, Türkçe ad araması, özellikler, kişisel ganimet, iz harcamadan inceleme ve aşamalara geçiş | Cihazda klavye, kaydırma ve geri dönüş |
+| `exchange`, `exchangePick`, `exchangeDo` | Açık boss aşamasında İz Takası, eşsiz seçim kartları, harcanacak ve kalacak izlerle ayrı onay. Savaş hakkı bittiğinde yeterli iz varsa takas erişimi sürer. | Cihazda çift dokunma, ses, geri dönüş ve yeniden açılış |
 | `cxType`, `cxSlide`, `cxCls`, `cxItem` | Eşya kataloğunda tür sayfaları, sınıf süzgeci, başlangıç ve en yüksek nitelikler, ayrı kaynak sekmesi | Cihazda yazı büyütme ve bellek |
 | `bag`, `bagF`, `bagSrt`, `bagPick`, `bagOne` | Çanta başlığında altı tür ve üç sıralama, aynı örneği izleme, tek eşya satma ve parçalama | Dokunma ve boş filtre |
 | `breakWin`, `pick`, `pickGrade`, `sell`, `dismantle` | Çanta → Toplu, tüm sayfalarda seçme, tutar ve tek onay | Cihazda sayfa, vazgeçme ve açılış |

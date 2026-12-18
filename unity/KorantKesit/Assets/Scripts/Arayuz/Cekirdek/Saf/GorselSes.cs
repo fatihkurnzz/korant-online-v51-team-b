@@ -61,7 +61,7 @@ namespace Korant.Arayuz
             "bt.boss"=>"Boss geliyor", "bt.wave"=>"Yeni dalga", "bt.enrage"=>"Boss öfkelendi",
             "bt.victory"=>"Zafer", "bt.defeat"=>"Yenilgi", "id.siege"=>"Kuşatma borusu",
             "id.ocak"=>"Ork davulu", "id.sancak"=>"İnsan borusu",
-            "ui.horn"=>"Boru çaldı", "ann.ping"=>"Duyuru", _=>null
+            "rar.2"=>"Eşsiz eşya kazandın", "ui.horn"=>"Boru çaldı", "ann.ping"=>"Duyuru", _=>null
         };
 
         public void Bildir(string ad,double an)

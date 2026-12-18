@@ -55,6 +55,9 @@ namespace Korant.Arayuz.Testler
             g.AltyaziDegistir();
             g.AltyaziDegistir();
             Assert.IsNull(g.Ipucu(6.4));
+            g.Bildir("rar.2",7);
+            Assert.AreEqual("Eşsiz eşya kazandın",g.Ipucu(7.1));
+            Assert.AreEqual("rar.2",GorselSes.Klip("rar.2"));
             Assert.IsNull(GorselSes.Ors("bilinmeyen",2));
             Assert.AreEqual("id.plus10",GorselSes.Ors("ok",10));
             Assert.AreEqual("anvil.ok",GorselSes.Ors("ok",9));

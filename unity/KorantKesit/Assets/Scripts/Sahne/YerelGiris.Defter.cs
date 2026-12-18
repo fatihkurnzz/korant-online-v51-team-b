@@ -594,6 +594,7 @@ namespace Korant.Sahne
         }
         void OnayIste(Secenek s)
         {
+            if(ProfilPortresi.IzTakasi(bolum)) { PortreBosalt(); dip.text=""; }
             cantaAlan.SetActive(false);
             KarsilasmaKapat();
             vazgec.SetActive(true);
@@ -638,6 +639,11 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
+                if(tur=="boss.exchange")
+                {
+                    if(await Getir(bolum)) bildirim.text=r.Mesaj??"Takas yapılamadı.";
+                    return;
+                }
                 if(tur=="destan.solve" && r.Kod=="wrong" && bolum.StartsWith("bilmece:",StringComparison.Ordinal))
                 {
                     BilmeceGecmisiniSil();
@@ -690,6 +696,12 @@ namespace Korant.Sahne
             else if(tur is "clan.create" or "clan.join" or "realm.announce" or "clan.hunt" ||
                 (tur=="clan.accept" && JsonUtility.FromJson<BasvuruSonucu>(r.SonucJson)?.gone==false))
                 ses.Oynat("ui.horn");
+            if(tur=="boss.exchange")
+            {
+                ses.Oynat("rar.2");
+                if(await Getir(bolum,true,0,kaynakAni:an)) bildirim.text=s.ad+" çantana eklendi.";
+                return;
+            }
             if(tur=="notif.set")
             {
                 if(cihazEtkin)

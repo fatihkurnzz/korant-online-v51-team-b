@@ -212,7 +212,8 @@ namespace Korant.Sahne
                 vsTus[i].GetComponentInChildren<Text>().text=sec.etiket;
                 vsTus[i].GetComponent<Button>().interactable=!string.IsNullOrEmpty(sec.komut)||!string.IsNullOrEmpty(sec.hedef);
                 var rt=(RectTransform)vsTus[i].transform;
-                float x=icerik.rows.Length==2?.34f:sancakAcik?.17f+i*.34f:.01f+i*.33f;
+                bool ikiTus=sancakAcik || icerik.rows.Length==3;
+                float x=icerik.rows.Length==2?.34f:ikiTus?.17f+i*.34f:.01f+i*.33f;
                 rt.anchorMin=new Vector2(x,0);
                 rt.anchorMax=new Vector2(x+.32f,.25f);
             }

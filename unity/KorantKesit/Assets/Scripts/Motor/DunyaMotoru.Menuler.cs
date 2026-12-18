@@ -510,6 +510,8 @@ function panel(p,key,now,data) {
       } else if(key==='anit'||key==='banner') {
         vs=halkKarsilasmasi(p,now,row,link,key);
         baslik=vs.baslik;
+      } else if(key.startsWith('izTakas:')) {
+        baslik=izSecimi(p,key,rows,row);
       } else if(key.startsWith('vs:')) {
         vs=seferOnizle(p,key,now,data,row,link);
         baslik=vs?.baslik||'Sefer kapalı';

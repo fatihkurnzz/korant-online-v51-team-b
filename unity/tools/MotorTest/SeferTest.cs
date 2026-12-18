@@ -38,7 +38,7 @@ static class SeferTest
             Bekle(sonra["battle"]==null && (int)sonra["energy"]==(int)p["energy"] &&
                 JsonNode.DeepEquals(sonra["daily"]["boss"],p["daily"]["boss"]),"Reddedilen girişte hak değişti");
         }
-        foreach(string k in new[]{"asama:0:0","asama:0:5","asama:-1:1","asama:3:1","asama::1","asama:1:2:3","bolge:3","bolge:-1","bolge:","vs:0:1-2","vs:3:1-1","dalgalar:0:1-2","dalgalar:0:1-01","dalgalar:1:1-1:2"})
+        foreach(string k in new[]{"asama:0:0","asama:0:5","asama:-1:1","asama:3:1","asama::1","asama:1:2:3","bolge:3","bolge:-1","bolge:","vs:0:1-2","vs:3:1-1","dalgalar:0:1-2","dalgalar:0:1-01","dalgalar:1:1-1:2","izTakas:0:1-1","izTakas:0:1-25","izTakas:0:1-25:werewolf","izTakas:3:1-25"})
             Bekle(Satirlar(k).Count==0,"Geçersiz yol "+k);
         Red(Basla("1-2",0),"stage-locked");
         foreach(int t in new[]{-1,3}) Red(Basla("1-1",t),"bad-tier");
@@ -130,7 +130,7 @@ static class SeferTest
                     var dalga=b["waves"].AsArray().Select(w=>string.Join(" · ",w.AsArray().Select(u=>(string)u["name"])));
                     Bekle(dalga.SequenceEqual(vs["dalgalar"].AsArray().Select(u=>(string)u)),"Dalga içeriği "+hedef);
                     Bekle(vs["ganimet"].AsArray().Count==4 && vs["ganimet"].AsArray().All(g=>!string.IsNullOrEmpty((string)g["ad"])),"Ganimet "+hedef);
-                    Bekle(incele["rows"].AsArray().Count==(t==2&&!boss?4:2),"Seri erişimi "+hedef);
+                    Bekle(incele["rows"].AsArray().Count==(boss?3:t==2?4:2),"Seri erişimi "+hedef);
                     var dalgaSayfasi=Satirlar("dalgalar:"+t+":"+id);
                     Bekle(dalgaSayfasi.Select(x=>(string)x["ad"]).SequenceEqual(dalga.Select((a,i)=>(i+1)+". dalga · "+a))
                         && dalgaSayfasi.All(x=>(string)x["komut"]=="" && (string)x["hedef"]==""),"Dalga sayfası "+hedef);
@@ -143,6 +143,19 @@ static class SeferTest
                         string anahtar=t>0?id+"@"+t:id;
                         var hak=durum["daily"]["boss"].AsObject();
                         Bekle(hak.Count==1 && (bool)hak[anahtar] && bedel==0 && onay.Contains("Günlük tek hak"),"Boss hakkı "+anahtar);
+                        Bekle((string)incele["rows"][2]["hedef"]=="" && (string)incele["rows"][2]["komut"]=="","İzsiz takas");
+                        var izli=p.DeepClone();
+                        string bossId=(string)vs["kimlik"];
+                        izli["marks"][bossId]=60;
+                        string takas=(string)Menu(hedef,izli)["rows"][2]["hedef"];
+                        Bekle(takas=="izTakas:"+t+":"+id && ProfilPortresi.IzTakasi(takas),"Aşamanın iz takası "+anahtar);
+                        var teklifler=Menu(takas,izli)["rows"].AsArray();
+                        Bekle(teklifler.Count>0 && teklifler.All(x=>{
+                            var al=JsonNode.Parse((string)x["komut"]);
+                            return (string)al["boss"]==bossId && (string)al["type"]=="boss.exchange" &&
+                                ((string)al["b"]).Replace(':','_')==(string)x["ikon"] &&
+                                ((string)x["uyari"]).Contains((string)x["ad"]) && ((string)x["uyari"]).Contains("60 iz");
+                        }),"Takas seçenekleri "+anahtar);
                         bossSay++;
                     }
                     else if(n%5==0)
@@ -226,6 +239,55 @@ static class SeferTest
         Bekle((string)bugun["rows"][24]["komut"]=="" && (string)bugun["rows"][24]["etiket"]=="Hak bitti" &&
             (string)Satirlar("asama:1:1")[24]["etiket"]=="Karşılaş","Kademe hakları ayrı");
         Red(Basla(ilk,0),"boss-done");
+        const string takasYolu="izTakas:0:1-25";
+        p["marks"]["werewolf"]=59;
+        Bekle(Satirlar(takasYolu).All(x=>(string)x["komut"]=="" && (string)x["etiket"]=="1 iz eksik"),"Eksik iz");
+        p["marks"]["werewolf"]=121;
+        var hakBitti=Satirlar(sayfa)[24];
+        var ekran=Satirlar((string)hakBitti["hedef"]);
+        Bekle((string)hakBitti["etiket"]=="İz Takası" && (string)ekran[0]["komut"]=="" &&
+            (string)ekran[2]["hedef"]==takasYolu,"Hak bittiğinde yalnız takas");
+        var esyalar=Satirlar(takasYolu);
+        Bekle(esyalar.Count==2 && (string)esyalar[0]["komut"]!=(string)esyalar[1]["komut"],"İki farklı eşsiz");
+        var takasOnayi=new TekOnay<JsonNode>();
+        takasOnayi.Ac(esyalar[0]);
+        takasOnayi.Vazgec();
+        Bekle(takasOnayi.Al()==null,"İptalde harcama");
+        takasOnayi.Ac(esyalar[1]);
+        string alKomut=(string)takasOnayi.Al()["komut"], alinan=(string)JsonNode.Parse(alKomut)["b"];
+        Bekle(takasOnayi.Al()==null,"Çift dokunma");
+        m.DepoYukle(depo.ToJsonString());
+        var alis=m.Gonder(1,alKomut,saat);
+        Bekle(alis.Tamam,"Takas "+alis.Kod);
+        var sakla=m.DepoJson();
+        m.DepoYukle(sakla);
+        var son=JsonNode.Parse(m.OyuncuJson(1));
+        var kazanilan=son["items"].AsArray().Last();
+        Bekle((int)son["marks"]["werewolf"]==61 && son["items"].AsArray().Count==p["items"].AsArray().Count+1 &&
+            (string)kazanilan["b"]==alinan && (int)kazanilan["g"]==2 && (int)son["energy"]==(int)p["energy"] &&
+            JsonNode.DeepEquals(son["daily"]["boss"],p["daily"]["boss"]) && son["battle"]==null,
+            "Yeniden açıldığında tam bir eşsiz, tek ödeme ve korunmuş günlük hak");
+        void TakasRet(string komut,string neden)
+        {
+            m.DepoYukle(depo.ToJsonString());
+            var ret=m.Gonder(1,komut,saat);
+            var sonra=JsonNode.Parse(m.OyuncuJson(1));
+            Bekle(!ret.Tamam && ret.Kod==neden && JsonNode.DeepEquals(sonra["marks"],p["marks"]) &&
+                JsonNode.DeepEquals(sonra["items"],p["items"]),"Reddedilen takas · "+neden+" / "+ret.Kod);
+        }
+        TakasRet(alKomut.Replace(alinan,"u:korasa"),"bad-exchange");
+        p["marks"]["werewolf"]=59;
+        TakasRet(alKomut,"no-marks");
+        p["marks"]["werewolf"]=60;
+        var onceki=p.DeepClone();
+        var dolu=p["items"].AsArray();
+        while(dolu.Count<120) dolu.Add(new JsonObject { ["id"]=dolu.Count+1, ["b"]="w:sword:0", ["g"]=0, ["p"]=1 });
+        p["nextItem"]=121;
+        Bekle(Satirlar(takasYolu).All(x=>(string)x["komut"]=="" && (string)x["etiket"]=="Çanta dolu"),"Dolu çantada seçim");
+        TakasRet(alKomut,"bag-full");
+        depo["players"][0]["state"]=p=onceki;
+        m.DepoYukle(depo.ToJsonString());
+        Console.WriteLine("T25 · 42 boss aşaması, İz Takası, vazgeçme, çift onay, kayıt, yanlış eşya, eksik iz ve dolu çanta GEÇTİ");
         long yenile=(long)bugun["yenile"];
         Bekle(yenile>saat.Simdi && yenile<=saat.Simdi+86400000,"Gün sınırı");
         saat.Simdi=yenile;

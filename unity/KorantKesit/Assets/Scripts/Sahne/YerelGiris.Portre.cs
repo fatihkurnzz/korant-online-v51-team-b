@@ -153,7 +153,7 @@ namespace Korant.Sahne
                 rt.anchorMax=new Vector2(a.x+a.w,a.y+a.h);
                 var s=icerik.rows[sira];
                 var yazi=portreEtiket[i];
-                bool kitap=Ansiklopedi.Kartlar(bolum);
+                bool kitap=Ansiklopedi.Kartlar(bolum) || ProfilPortresi.IzTakasi(bolum);
                 bool resimli=kitap?(!string.IsNullOrEmpty(s.ikon) || !string.IsNullOrEmpty(s.yuz)):bolum switch {
                     "profil"=>s.hedef=="portre" || s.hedef=="cerceve",
                     "kariyer"=>false,
@@ -188,6 +188,8 @@ namespace Korant.Sahne
             portreAlani.SetActive(true);
             if(Ansiklopedi.Kartlar(bolum)) dip.text=bolum.StartsWith("kitapIz:")?
                 "Önizleme · İz harcanmaz.":"Ayrıntılar için karta dokun.";
+            if(ProfilPortresi.IzTakasi(bolum) && icerik.rows.Length>0 && !string.IsNullOrEmpty(icerik.rows[0].komut))
+                dip.text="Bir eşya seç. İzler yalnızca onayladığında harcanır.";
             if(bolum=="profil") ProfilNotu(etkin);
             if(bolum=="ekipman") dip.text="Ayrıntılar için kuşandığın eşyaya dokun.";
             if(bolum=="kariyer") dip.text="Rütben, bugüne kadar kazandığın Şan ile belirlenir.";

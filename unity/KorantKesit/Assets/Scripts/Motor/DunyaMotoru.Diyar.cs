@@ -254,7 +254,11 @@ function diyar(p,key,now,row,link,data) {
         const bitti=boss && !CALC.bossAvailable(p,d.id,tier);
         const tur=boss?'Boss · ':d.kind==='gate'?'Kapı · ':'';
         const ad=d.n+'. '+tur+d.name+' · '+d.energy+' enerji'+(s?' · '+s+' yıldız':'');
-        if(!acik || bitti) { row(ad,!acik?'Kilitli':'Hak bitti'); continue; }
+        if(!acik || bitti) {
+          const takas=acik && (p.marks[d.gate]||0)>=BOSS_PITY && MOBS[d.gate]?.uniques?.length;
+          row(ad,!acik?'Kilitli':takas?'İz Takası':'Hak bitti',null,takas?'vs:'+tier+':'+d.id:'');
+          continue;
+        }
         row(ad,'Karşılaş',null,'vs:'+tier+':'+d.id);
       }
       return zone.name+' · '+STAGE_TIERS[tier].name;

@@ -255,6 +255,22 @@ function seferTanimi(p,key) {
   return {d,id,tier};
 }
 
+// Aşama ve düşman kimliğini kayıtlı ilerlemeden çöz. Ansiklopediden gelen kimlikle takas yapılamaz.
+function izSecimi(p,key,rows,row) {
+  const d=seferTanimi(p,key)?.d;
+  const m=d?.kind==='boss'?MOBS[d.gate]:null;
+  if(!m?.boss || !m.uniques?.length) return 'Takas kapalı';
+  const boss=d.gate, adet=p.marks[boss]||0;
+  const engel=adet<BOSS_PITY?(BOSS_PITY-adet)+' iz eksik':bagFull(p)?'Çanta dolu':'';
+  for(const b of m.uniques) {
+    const ad=esyaAdi(b), B=itemBase(b);
+    const metin=m.name+' · '+BOSS_PITY+' iz karşılığında '+ad+' alınsın mı? Kalan iz '+(adet-BOSS_PITY)+'.';
+    row(ad,engel||'Eşsiz · Sv. '+B.req+' · Seç',engel?null:{type:'boss.exchange',boss,b},'',engel?'':metin);
+    rows[rows.length-1].ikon=kitapResim(b);
+  }
+  return 'İz Takası · '+m.name+' · '+adet+' / '+BOSS_PITY;
+}
+
 function seferDalgalari(d) {
   return soloWaves(d.waves,'stage').map(w=>w.map(x=>x.name).join(' · '));
 }
@@ -274,6 +290,10 @@ function seferOnizle(p,key,now,data,row,link) {
   if(engel==='Av beklemesi') row(d.name,'Av beklemesi',null,'hizliAv');
   else row(d.name,engel||'Savaşa gir',engel?null:{type:'battle.start',stage:id,tier},'',bilgi);
   link('Karakter','karakter');
+  if(boss && MOBS[d.gate]?.uniques?.length) {
+    const adet=p.marks[d.gate]||0;
+    row('İz Takası','İz Takası · '+adet+'/'+BOSS_PITY,null,adet>=BOSS_PITY?'izTakas:'+tier+':'+id:'');
+  }
   if(!engel && !boss && yildiz===3 && p.lvl>=UNLOCK.sweep) {
     for(const n of [5,10]) row(d.name,'Seri ×'+n,{type:'battle.sweep',stage:id,tier,n},'',
       d.title+' · En çok '+n+' savaş. Her giriş '+d.energy+' enerji harcar. Kalan günlük hak '+kalan+'.');
