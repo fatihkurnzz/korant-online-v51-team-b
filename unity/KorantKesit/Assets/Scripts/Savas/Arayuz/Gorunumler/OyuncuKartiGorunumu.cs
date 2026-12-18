@@ -39,8 +39,13 @@ namespace Korant.Savas.Arayuz
                 {
                     float sag = _sv.SonStil != null && !float.IsNaN(_sv.SonStil.kenarBoslugu.y) ? _sv.SonStil.kenarBoslugu.y : 0f;
                     var m = _ad.Yazi.margin;
-                    m.x = _sv.Yazi.preferredWidth + sag;
+                    m.x = _sv.Yazi.preferredWidth + Mathf.Max(sag, _sv.Yazi.fontSize * .42f);
                     _ad.Yazi.margin = m;
+                    if (!_ad.Yazi.enableAutoSizing) _ad.Yazi.fontSizeMax = _ad.Yazi.fontSize;
+                    _ad.Yazi.fontSizeMin = _ad.Yazi.fontSizeMax * .68f;
+                    _ad.Yazi.enableAutoSizing = true;
+                    _ad.Yazi.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+                    _ad.Yazi.overflowMode = TMPro.TextOverflowModes.Ellipsis;
                 }
             }
 

@@ -86,6 +86,17 @@ namespace Korant.Sahne
             kemer.pixelsPerUnitMultiplier=2f;
             dis.fillCenter=false;
             dis.raycastTarget=kemer.raycastTarget=false;
+            // Üstteki arma ve iki uçtaki yaldızlar görünür kalsın, yazı düz bir zeminde okunsun.
+            var levha=Alan(p,"Başlık levhası",.13f,.836f,.73f,.094f);
+            var koyu=levha.gameObject.AddComponent<Image>();
+            koyu.color=new Color(.035f,.047f,.085f,.97f);
+            koyu.raycastTarget=false;
+            foreach(float y in new[]{0f,.966f})
+            {
+                var cizgi=Alan(levha,"Pirinç",0,y,1,.034f).gameObject.AddComponent<Image>();
+                cizgi.color=new Color(.64f,.45f,.21f,.9f);
+                cizgi.raycastTarget=false;
+            }
             yollar=Alan(p,"Yollar",.035f,.225f,.93f,.55f).gameObject;
             for(int i=0;i<4;i++)
             {
@@ -170,8 +181,8 @@ namespace Korant.Sahne
             ArmaKur(p);
             ust=EsyaTusu(p,"‹",.035f,.83f,Canta.GeriEn,Canta.GezintiBoy,DefterGeri);
             uyari=Yazi(p,"",.085f,.48f,.83f,.29f,26);
-            konu=Yazi(p,"",.135f,.84f,.71f,.13f,31,true);
-            konu.alignment=TextAnchor.MiddleLeft;
+            konu=Yazi(p,"",.14f,.837f,.71f,.092f,30,true);
+            konu.alignment=TextAnchor.MiddleCenter;
             EsyaTusu(p,"×",.862f,.83f,.10f,Canta.GezintiBoy,KapatDefter);
             for(int j=0;j<satirTus.Length;j++)
             {

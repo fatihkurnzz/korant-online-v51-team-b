@@ -74,6 +74,9 @@ namespace Korant.Savas
         /// <summary>Ölçekli boy (m).</summary>
         public float Boy => _boy;
 
+        // Dört ayaklı modelin standart temas alanını aşan kısmı. Oyun menzilini etkilemez.
+        internal float OneTasma { get; set; }
+
         /// <summary>HUD can çubuğu bu noktaya bağlanır (başın biraz üstü).</summary>
         public Transform CanCubuguCapasi => _canCapasi;
 
@@ -193,7 +196,10 @@ namespace Korant.Savas
             d.y = 0f;
             float m = d.magnitude;
             if (m < 0.01f) return a;
-            return b + d / m * Mathf.Min(pay, m);
+            var yon = d / m;
+            float bosluk = hedef.OneTasma * Mathf.Clamp01(Vector3.Dot(hedef.transform.forward, yon))
+                + OneTasma * Mathf.Clamp01(Vector3.Dot(transform.forward, -yon));
+            return b + yon * Mathf.Min(pay + bosluk, m);
         }
 
         /// <summary>Standart animasyon: klip varsa sürücü, yoksa yer tutucu (altında bekleme klibi sürer).</summary>

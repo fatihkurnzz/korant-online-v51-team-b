@@ -70,13 +70,25 @@ namespace Korant.Savas
 
             // ---- ölçü: boy → tanım yüksekliği × çözüm ölçeği; ayaklar zemine ----
             float hedefBoy = t != null && t.Yukseklik > 0f ? t.Yukseklik : (ilkel ? ilkelSonuc.Boy : 1.8f);
-            var sinir = Sinir(model, tutuslar, out bool sinirVar);
+            // FBX yaratıklar önceden bağlıdır. Çalışma anında gelen glTF'in kemikleri
+            // burada henüz ilk pozunu almamış olabilir, onun görünürlük kutusunu koru.
+            bool dortAyak = t != null && t.Prefab && animator && !animator.isHuman &&
+                (t.YerTutucuSekli == YerTutucuSekli.DortAyakli || c.Anahtar == SinifGorselHaritasi.KulKurdu ||
+                 c.Anahtar == SinifGorselHaritasi.OnekMob + "small_bandicoot");
+            var sinir = Sinir(model, tutuslar, dortAyak, out bool sinirVar);
             float hamBoy = sinirVar && sinir.size.y > 0.01f ? sinir.size.y : (ilkel ? ilkelSonuc.Boy : 1.8f);
             float olcek = hedefBoy / hamBoy * (c.Olcek > 0f ? c.Olcek : 1f);
+            // Uzun gövdeli bir yaratığı insansı hedef boyuna büyütmek burun ve kuyruğu
+            // diğer birimlerin yuvasına taşır. Uzunluğu da dizilim ölçeğiyle sınırla.
+            if (dortAyak && sinirVar && sinir.size.z > hamBoy * 1.35f)
+                olcek *= hamBoy * 1.35f / sinir.size.z;
+            if (dortAyak && sinirVar)
+                bg.OneTasma = Mathf.Max(0f, (sinir.max.z - model.position.z) * olcek - .38f);
             model.localScale = model.localScale * olcek;
-            sinir = Sinir(model, tutuslar, out sinirVar);
-            if (sinirVar) model.position += Vector3.up * (kok.transform.position.y - sinir.min.y);
-            float boy = sinirVar ? sinir.size.y : hedefBoy * (c.Olcek > 0f ? c.Olcek : 1f);
+            // Modelin tüm eksenlerini aynı oranda büyüttük. Doğru ölçüyü tekrar örnekleme.
+            if (!dortAyak) sinir = Sinir(model, tutuslar, false, out sinirVar);
+            if (sinirVar) model.position += Vector3.up * ((kok.transform.position.y - sinir.min.y) * (dortAyak ? olcek : 1f));
+            float boy = !dortAyak && sinirVar ? sinir.size.y : hamBoy * olcek;
 
             // ---- kemikler ----
             Transform omurga = null, sagKol = null, solKol = null, bas = null, sagEl = null, solEl = null;
@@ -206,7 +218,30 @@ namespace Korant.Savas
             }
         }
 
-        static Bounds Sinir(Transform kok, CiftElTutus[] tutuslar, out bool var)
+        // Animasyonların tamamını çevreleyen görünürlük kutusu ayak seviyesini vermez.
+        // Havuzu kurarken yalnız başlangıç pozunu ölç. Savaş karelerinde BakeMesh çağrılmaz.
+        static Bounds DurusSiniri(SkinnedMeshRenderer deri)
+        {
+            var ornek = new Mesh();
+            try
+            {
+                deri.BakeMesh(ornek, false);
+                var noktalar = ornek.vertices;
+                if (noktalar.Length == 0) return deri.bounds;
+                var matris = deri.transform.localToWorldMatrix;
+                var kutu = new Bounds(matris.MultiplyPoint3x4(noktalar[0]), Vector3.zero);
+                for (int i = 1; i < noktalar.Length; i++)
+                    kutu.Encapsulate(matris.MultiplyPoint3x4(noktalar[i]));
+                return kutu;
+            }
+            finally
+            {
+                if (Application.isPlaying) UnityEngine.Object.Destroy(ornek);
+                else UnityEngine.Object.DestroyImmediate(ornek);
+            }
+        }
+
+        static Bounds Sinir(Transform kok, CiftElTutus[] tutuslar, bool durusOlc, out bool var)
         {
             var rler = kok.GetComponentsInChildren<Renderer>(true);
             var b = new Bounds(kok.position, Vector3.zero);
@@ -220,8 +255,12 @@ namespace Korant.Savas
                     foreach (var tutus in tutuslar)
                         if (rler[i].transform.IsChildOf(tutus.transform)) { silah = true; break; }
                 if (silah) continue;
-                if (!var) { b = rler[i].bounds; var = true; }
-                else b.Encapsulate(rler[i].bounds);
+                if (durusOlc && (!rler[i].enabled || !rler[i].gameObject.activeSelf)) continue;
+                var kutu = rler[i].bounds;
+                if (durusOlc && rler[i] is SkinnedMeshRenderer deri && deri.sharedMesh && deri.sharedMesh.vertexCount > 0)
+                    kutu = DurusSiniri(deri);
+                if (!var) { b = kutu; var = true; }
+                else b.Encapsulate(kutu);
             }
             return b;
         }
