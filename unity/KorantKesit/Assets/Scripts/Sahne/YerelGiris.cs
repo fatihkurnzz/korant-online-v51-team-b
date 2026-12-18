@@ -159,6 +159,7 @@ namespace Korant.Sahne
                 alan.anchorMin = new Vector2(guvenli.xMin/en,guvenli.yMin/boy);
                 alan.anchorMax = new Vector2(guvenli.xMax/en,guvenli.yMax/boy);
                 DefterBoyutu();
+                MuhurBoyutu();
                 if(yerlesimIcerik && yerlesimIcerik.activeInHierarchy) YerlesimYaz();
                 // Açık onaya, yazı taslağına veya ayrıntıya dokunma. Listeye dönünce yeniden ölçülür.
                 if(defter && defter.activeSelf && icerik!=null && (bolum=="diyarHarita" || listeAdedi!=DefterDuzeni.Adet(guvenli.height)) &&

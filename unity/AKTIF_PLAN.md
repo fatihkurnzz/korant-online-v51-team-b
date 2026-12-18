@@ -146,7 +146,7 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 Seviye kilidi açıldığında taş olmasa da giriş kartı incelenebilir. Haftalık düzen, rünlerin etkileri, taş sayısı ve seviyeye uygun olası bosslar burada gösterilir. Portre örnektir. Oyuncu bedeli onaylayınca ortak motor rakibi seçer ve tek taş harcar. Yarım kalan oda savaş kaydından açılır. Sonuçtan çıkıldığında kart güncel taş sayısıyla tekrar açılır.
 
-`--oda` iki halkta seviye eşiklerini, dolu çantayı, keşfi, nöbeti, eski onayı, değişmeyen tahta dizisini, kayıt dönüşünü ve ikinci ödeme reddini sınar. Android’de dokunma, kesinti ve sonuçtan dönüş kontrolü açık.
+`--oda` iki halkta seviye eşiklerini, dolu çantayı, keşfi, nöbeti, eski onayı, değişmeyen tahta dizisini, kayıt dönüşünü ve ikinci ödeme reddini sınar. Rün tahtası güvenli alan değişince taş seçimini koruyarak yeniden ölçülür. En az 500 piksel genişlik ve 308 piksel yükseklikte her rün için en az 44 piksel ayrılır. 300–307 piksel yükseklikte yedi sıra tam yüksekliği paylaşır. Android’de dokunma, kesinti ve sonuçtan dönüş kontrolü açık.
 
 ### I25 · Gök Yarığı ve Kül Kulesi
 

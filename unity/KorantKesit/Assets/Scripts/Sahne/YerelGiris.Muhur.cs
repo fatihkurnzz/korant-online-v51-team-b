@@ -24,24 +24,35 @@ namespace Korant.Sahne
         int seciliTas, tur;
         bool teslim;
 
+        RectTransform odaSol,odaSag,odaKare;
+        void MuhurBoyutu()
+        {
+            if(!odaKare || guvenli.width<=0 || guvenli.height<=0) return;
+            var d=new MuhurDuzeni(guvenli.width,guvenli.height);
+            odaKare.anchorMin=new Vector2(d.Kenar,d.Alt);
+            odaKare.anchorMax=new Vector2(1-d.Kenar,1-d.Alt);
+            odaSol.anchorMax=new Vector2(d.Kenar,1);
+            odaSag.anchorMin=new Vector2(1-d.Kenar,0);
+            for(int i=0;i<hucre.Length;i++)
+            {
+                var h=d.Hucre(i);
+                var r=hucre[i].rectTransform;
+                r.anchorMin=new Vector2(h.x,h.y);
+                r.anchorMax=new Vector2(h.x+h.w,h.y+h.w);
+            }
+        }
+
         void MuhurKur()
         {
             oda=Alan(tuslar.transform,"Mühürlü Oda",0,0,1,1).gameObject;
             var p=oda.transform;
-            var tahta=Alan(p,"Rünler",.23f,.025f,.54f,.95f);
-            var oran=tahta.gameObject.AddComponent<AspectRatioFitter>();
-            oran.aspectMode=AspectRatioFitter.AspectMode.FitInParent;
-            oran.aspectRatio=1;
-            // FitInParent kökünün sınırları güvenli alandan gelir.
-            var sinir=Alan(p,"Tahta alanı",.23f,.025f,.54f,.95f);
-            odaTahtasi=sinir.gameObject;
-            tahta.SetParent(sinir,false);
-            tahta.gameObject.AddComponent<RawImage>().texture=taslar[6];
+            odaKare=Alan(p,"Rünler",.23f,.025f,.54f,.95f);
+            odaTahtasi=odaKare.gameObject;
+            odaKare.gameObject.AddComponent<RawImage>().texture=taslar[6];
             for(int i=0;i<49;i++)
             {
                 int n=i;
-                const float w=.92f/7;
-                var r=Alan(tahta,"Taş "+n,.04f+(n%7)*w,.04f+(6-n/7)*w,w,w);
+                var r=Alan(odaKare,"Taş "+n,0,0,0,0);
                 hucre[n]=r.gameObject.AddComponent<RawImage>();
                 hucre[n].texture=taslar[5];
                 var b=r.gameObject.AddComponent<Button>();
@@ -50,23 +61,25 @@ namespace Korant.Sahne
                 tas[n]=Alan(r,"Rün",.06f,.06f,.88f,.88f).gameObject.AddComponent<RawImage>();
                 tas[n].raycastTarget=false;
             }
-            Tus(p,"Geri",.02f,.84f,.18f,.12f,()=>Calistir(OdaCik));
-            kahraman=Alan(p,"Kahraman",.01f,.37f,.21f,.46f).gameObject.AddComponent<RawImage>();
+            odaSol=Alan(p,"Kahraman bilgisi",0,0,.23f,1);
+            odaSag=Alan(p,"Rakip bilgisi",.77f,0,.23f,1);
+            Tus(odaSol,"Geri",.085f,.84f,.79f,MuhurDuzeni.GeriBoy,()=>Calistir(OdaCik));
+            kahraman=Alan(odaSol,"Kahraman",.04f,.37f,.92f,.46f).gameObject.AddComponent<RawImage>();
             kahraman.raycastTarget=false;
-            kendi=Yazi(p,"",.01f,.08f,.21f,.29f,24);
-            Yazi(p,"Mühürlü Oda",.78f,.82f,.21f,.14f,27,true);
-            rakip=Yazi(p,"",.78f,.50f,.21f,.30f,23);
-            odaDurum=Yazi(p,"",.78f,.23f,.21f,.26f,22);
-            odaIpucu=Tus(p,"İpucu",.8f,.075f,.18f,.12f,Ipucu);
-            var sonuc=Alan(p,"Oda sonucu",.23f,.075f,.54f,.85f);
+            kendi=Yazi(odaSol,"",.04f,.08f,.92f,.29f,24);
+            Yazi(odaSag,"Mühürlü Oda",.04f,.82f,.92f,.14f,27,true);
+            rakip=Yazi(odaSag,"",.04f,.50f,.92f,.30f,23);
+            odaDurum=Yazi(odaSag,"",.04f,.23f,.92f,.26f,22);
+            odaIpucu=Tus(odaSag,"İpucu",.125f,.06f,.79f,MuhurDuzeni.IpucuBoy,Ipucu);
+            var sonuc=Alan(p,"Oda sonucu",.23f,.075f,.54f,MuhurDuzeni.OzetBoy);
             odaOzet=sonuc.gameObject;
             sonuc.gameObject.AddComponent<RawImage>().texture=panel;
             odaZafer=Yazi(sonuc,"",.1f,.79f,.8f,.13f,34,true);
             odaKazanc=Yazi(sonuc,"",.08f,.66f,.84f,.11f,25);
             odaListe=Yazi(sonuc,"",.08f,.24f,.84f,.4f,23);
-            odaOnce=Tus(sonuc,"‹",.09f,.075f,.2f,.15f,()=>OdaSayfasi(-1));
+            odaOnce=Tus(sonuc,"‹",.09f,.05f,.2f,MuhurDuzeni.SayfaBoy,()=>OdaSayfasi(-1));
             odaSayac=Yazi(sonuc,"",.32f,.075f,.36f,.15f,21);
-            odaSonra=Tus(sonuc,"›",.71f,.075f,.2f,.15f,()=>OdaSayfasi(1));
+            odaSonra=Tus(sonuc,"›",.71f,.05f,.2f,MuhurDuzeni.SayfaBoy,()=>OdaSayfasi(1));
             oda.SetActive(false);
         }
         void OdaAc(YerelSavas k)
@@ -74,6 +87,7 @@ namespace Korant.Sahne
             ses.SavasaGec();
             ses.Muzik("m06_zindan");
             ses.Ortam("amb_zindan_zmuhur");
+            MuhurBoyutu();
             odaKaydi=k;
             teslim=false;
             odaTahtasi.SetActive(true);

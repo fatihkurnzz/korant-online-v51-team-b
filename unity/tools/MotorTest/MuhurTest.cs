@@ -151,8 +151,35 @@ static class MuhurTest
         Console.WriteLine($"T25/T40 · Mühürlü Oda · {halk} Sv. {seviye} · {i} hamle · {(kazandi?"zafer":"yenilgi")} · tek taş ve tek sonuç GEÇTİ");
     }
 
+    static void Boyut()
+    {
+        int adet=0;
+        foreach(int en in new[]{500,501,568,630,667,780,960,1024,1280,2200,2400})
+        for(int boy=300;boy<=Math.Min(en,1080);boy++)
+        {
+            var d=new MuhurDuzeni(en,boy);
+            float w=(1-2*d.Kenar)*en,h=(1-2*d.Alt)*boy;
+            if(d.Kenar<.1899f || d.Alt<0 || Math.Abs(w-h)>.001f || d.Kenar*en*.79f<44 ||
+                boy*MuhurDuzeni.GeriBoy<44 || boy*MuhurDuzeni.IpucuBoy<44 ||
+                en*.54f*.2f<44 || boy*MuhurDuzeni.OzetBoy*MuhurDuzeni.SayfaBoy<44)
+                throw new Exception("Oda kenarı veya düğmesi "+en+"×"+boy);
+            for(int i=0;i<49;i++)
+            {
+                var a=d.Hucre(i);
+                if(a.x<0 || a.y<0 || a.x+a.w>1.00001f || a.y+a.w>1.00001f ||
+                    Math.Min(w,h)*a.w+.001f<Math.Min(44,boy/7f) ||
+                    i%7!=0 && Math.Abs(d.Hucre(i-1).x+a.w-a.x)>.00001f ||
+                    i>=7 && Math.Abs(d.Hucre(i-7).y-a.w-a.y)>.00001f)
+                    throw new Exception("Taş yerleşimi "+en+"×"+boy+" · "+i);
+            }
+            adet++;
+        }
+        Console.WriteLine($"Mühürlü Oda · {adet} güvenli alan, 49 taş, kare tahta, komşuluk ve düğmeler geçti. 300–307 px yükseklikte taş boyu ekranın 1/7’si.");
+    }
+
     public static void Sina(Dictionary<string,string> mod,string kurulum)
     {
+        Boyut();
         Oda(mod,"sancak","warrior",30,3,false,"eb92a165276ae24c7a6237dc11414591615cd2fc6e218a809b1563a902e393ca");
         Oda(mod,"ocak","mage",65,9,true,"68cddd942d1977aa6c68d82658fd998b27067da4a7632ad13af001e231255d0d");
         // Yeni oluşturulan geçici deponun kopyasında yalnız yönlendirmeyi sınar.
