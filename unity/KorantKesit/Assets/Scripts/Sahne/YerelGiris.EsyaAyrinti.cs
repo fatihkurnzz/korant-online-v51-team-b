@@ -16,7 +16,8 @@ namespace Korant.Sahne
         }
         [Serializable] class EsyaAyrintisi
         {
-            public int id;
+            public int id,satisDegeri;
+            public ParcalaTeklifi parcalaBedeli;
             public string ad,derece,siniflar,yuva,durum,hedef,isaret;
             public NitelikSatiri[] satirlar;
             public SetYuvasi[] setYuvalari;
@@ -210,6 +211,8 @@ namespace Korant.Sahne
             if(yanVar) dip.text+=" · Yan nitelikler "+(son+1)+". sayfada";
             if(okunurluk.RenkIsaretleri)
                 dip.text=(son>0?dip.text+" · ":"")+"! Eksik   * Değişen değer";
+            if(ayrinti.parcalaBedeli!=null)
+                dip.text=ayrinti.parcalaBedeli.Kart(ayrinti.satisDegeri)+(dip.text.Length==0?"":"\n"+dip.text);
             var uyumsuz=new Color(1f,.57f,.45f);
             for(int i=0;i<AyrintiSatir;i++)
             {

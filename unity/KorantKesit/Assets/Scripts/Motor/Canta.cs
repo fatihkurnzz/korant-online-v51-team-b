@@ -162,6 +162,8 @@ namespace Korant.Motor
         public int toz,kademe,alt,ust,akce;
         public string tasAdi;
 
+        public string Kart(int satisDegeri) => "Satış "+satisDegeri+" Akçe · Parçalama "+Onizleme();
+
         public string Onizleme()
         {
             if(string.IsNullOrEmpty(tasAdi)) return toz+" Örs Tozu";

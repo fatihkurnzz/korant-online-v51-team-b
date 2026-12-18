@@ -283,6 +283,7 @@ function esyaAyrinti(p,id) {
   const setAdi=zirhSeti(b), yan=ESYA.subCount(it);
   return {id,ad:esyaAdi(it.b)+' +'+it.p, derece:GRADES[gradeOf(it.b,it.g)].name+(it.r?' · Su verilmiş':''),
     siniflar, yuva:(b.hands===2?'Çift el':b.slots.map(yuvaAdi).join(' / '))+' · Sv. '+b.req,
+    satisDegeri:sellPrice(it),parcalaBedeli:parcalaTeklifi(it),
     yanNitelikler:yan?yanAyrinti(it,tavan):undefined,
     setYuvalari:setAdi?setYuvalari(p,b):undefined,
     isaret:[setAdi?setAdi+' seti':'',yan?yan+' yan nitelik':'',

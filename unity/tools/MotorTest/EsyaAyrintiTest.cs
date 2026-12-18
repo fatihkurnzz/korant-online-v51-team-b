@@ -58,6 +58,11 @@ static class EsyaAyrintiTest
         Console.WriteLine("Çanta ve Büyük Örs · derece işareti ve adı · "+string.Join(" / ",adet)+" GEÇTİ");
         var alanlar=new JsonSerializerOptions { IncludeFields=true };
         SetYuvasi[] Set(JsonNode d)=>d["setYuvalari"]?.Deserialize<SetYuvasi[]>(alanlar);
+        string Bedel(JsonNode d)
+        {
+            Kontrol(d["sat"]==null && d["parcala"]==null && d["komut"]==null,"Ayrıntıya işlem eklendi");
+            return d["parcalaBedeli"].Deserialize<ParcalaTeklifi>(alanlar).Kart((int)d["satisDegeri"]);
+        }
         int yanli=0,tekrar=0,sinir=0;
         void YanKontrol(JsonNode detay,JsonNode ornek,string alan)
         {
@@ -95,6 +100,7 @@ static class EsyaAyrintiTest
             int id=(int)it["id"];
             string b=(string)it["b"];
             var d=Detay(id);
+            Kontrol(Bedel(d)==(string)ornek["bedel"],b+" satış ve parçalama karşılığı");
             Kontrol((int)d["id"]==id && (string)d["ad"]==(string)ornek["ad"]+" +"+(int)it["p"] &&
                 (string)d["derece"]==(string)ornek["derece"]+(it["r"]==null?"":" · Su verilmiş"),b+" kimlik");
             string bilgi=(string)d["isaret"], setAdi=(string)ornek["setAdi"];
@@ -173,7 +179,10 @@ static class EsyaAyrintiTest
         Kontrol(set[0].Etiket=="Baş · Seçili" && set[0].Durum=="Takılı" && set[0].Seviye=="+4" &&
             set[0].Aciklama(60)=="Bu yuvada aynı setten başka bir parça takılı." &&
             Set(Detay(61))[0].Aciklama(61)=="Bu eşya takılı." && set[1].Seviye=="+2","Aynı yuva farklı örnek");
+        string takiliBedel=Bedel(Detay(61));
         p["heroes"]["h0"]["eq"]=new JsonObject {["chest"]=62};
+        Kontrol(Bedel(Detay(61))==takiliBedel,"Takılı parça değeri");
+        Console.WriteLine($"T19/T41 · {ornekler.Count} satış ve parçalama değeri, takılı eşya ve salt okunur kart GEÇTİ");
         var eksik=Set(Detay(60));
         Kontrol(SetYuvasi.Sayac(eksik)=="Set 1/5" && eksik[0].Aciklama(60)=="Bu yuvada set parçası eksik." &&
             ((string)Detay(64)["durum"]).StartsWith("Sınıfın") && SetYuvasi.Sayac(Set(Detay(64)))=="Set 0/5",
