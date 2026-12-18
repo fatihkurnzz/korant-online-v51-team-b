@@ -121,6 +121,7 @@ namespace Korant.Sahne
         }
         void GizleSatir()
         {
+            BeceriTuslariniKapat();
             foreach(var b in satirTus) b.SetActive(false);
             foreach(var t in satirMetin) t.text="";
             geriTus.SetActive(false);

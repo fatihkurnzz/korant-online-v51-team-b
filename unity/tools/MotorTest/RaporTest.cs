@@ -100,13 +100,14 @@ static class RaporTest
                 var hamle=rep["log"].AsArray().First(e=>(string)e[0]=="s");
                 rep["units"].AsArray().Single(u=>JsonNode.DeepEquals(u["id"],hamle[2]))["n"]="Sprint";
                 foreach(var (kod,ad) in new[]{("w_k1","Vuruş"),("w_k2","Atılma"),("r_k2","Hızlı Koşu"),
-                    ("p_k2","Çabukluk"),("m_k2","Atik Adım")})
+                    ("p_k2","Çabukluk"),("m_k2","Atik Adım"),("w_basic","Temel saldırı"),
+                    ("r_basic","Temel saldırı"),("p_basic","Temel saldırı"),("m_basic","Kıvılcım"),("x_hit","Saldırı")})
                 {
                     hamle[3]=kod;
                     var satirlar=Kart(ornek.ToJsonString())["dokum"]["turlar"].AsArray();
                     Bekle(satirlar.Any(x=>((string)x).Contains("Sprint ("+ad+")")),"Oyuncu adı ve hamle "+kod);
                 }
-                Console.WriteLine("Döküm · oyuncu adı korundu, beş beceri kimliği Türkçe eşleşti");
+                Console.WriteLine("Döküm · oyuncu adı, beş aktif ve beş temel saldırı kimliği eşleşti");
             }
             foreach(string bozuk in new[]{"{}","{\"units\":[],\"log\":[]}","{\"units\":[null],\"log\":[]}"})
             {

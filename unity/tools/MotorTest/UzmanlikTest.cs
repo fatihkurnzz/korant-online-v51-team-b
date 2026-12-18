@@ -19,13 +19,15 @@ static class UzmanlikTest
         var baslat=new ProcessStartInfo("node") {
             WorkingDirectory=kok, RedirectStandardOutput=true, UseShellExecute=false,
             ArgumentList={"--input-type=module","-e",
-                "import {SKILLS} from './oyun-son/shared/skills.js';"+
+                "import {SKILLS,describe,mpBase} from './oyun-son/shared/skills.js';"+
+                "import {mpCost} from './oyun-son/shared/mana.js';"+
                 "import {PATHS,COMMON_TREE} from './oyun-son/shared/paths.js';"+
                 "import {unlockedSkills} from './oyun-son/shared/hero.js';"+
                 "import './oyun-son/js/adlar-tr.js';"+
                 "const yollar={}; for(const [path,{cls,tree}] of Object.entries(PATHS)) {"+
                 "const h0={cls,path,tree:{[tree]:60,[COMMON_TREE[cls]]:60}};"+
-                "yollar[path]=unlockedSkills({lvl:70,heroes:{h0}},'h0').map(id=>SKILLS[id]);}"+
+                "yollar[path]=unlockedSkills({lvl:70,heroes:{h0}},'h0').map(id=>{const s=SKILLS[id];"+
+                "return {...s,aciklama:describe(s),mana:mpCost(mpBase(s),70)};});}"+
                 "console.log(JSON.stringify(yollar));"}
         };
         using var kaynak=Process.Start(baslat);
@@ -73,6 +75,33 @@ static class UzmanlikTest
         string kok=Alan(ortak,"tree");
         Yap(Komut(ortak));
         Kur(p=>p["lvl"]=42);
+        // Geçici donanım kopyalarında gerçek savaşa gir. Düzen menüsü ve savaş çubuğu aynı silahı görmeli.
+        var silahlar=sinif switch {
+            "warrior"=>new[]{("sword","Kılıç Darbesi"),("axe2","Balta Darbesi"),("spear","Mızrak Darbesi"),("mace2","Topuz Darbesi")},
+            "rogue"=>new[]{("dagger","Hançer Darbesi"),("bow","Ok Atışı")},
+            "priest"=>new[]{("mace","Topuz Darbesi")},
+            _=>new[]{("staff","Kıvılcım")}
+        };
+        var sakli=m.DepoJson();
+        foreach(var (tur,ad) in silahlar)
+        {
+            Kur(p=>{
+                p["items"]=new JsonArray(new JsonObject{["id"]=1,["b"]="w:"+tur+":0",["p"]=0,["g"]=0});
+                p["nextItem"]=2;
+                p["heroes"]["h0"]["eq"]=new JsonObject{["wr"]=1};
+            });
+            var kayit=m.DepoJson();
+            var temel=Ad("skills","Temel").Single();
+            Bekle(m.DepoJson()==kayit && Komut(temel)=="" && (string)temel["ad"]==ad &&
+                ((string)temel["metin"]).StartsWith(ad+" · Temel saldırı"),"Kuşanılmış silah "+tur);
+            Yap("{\"type\":\"battle.start\",\"stage\":\"1-1\"}");
+            var savas=SavasMotoru.Olustur(mod,m.SavasOku(1).Kurulum);
+            var birim=savas.Birimler().First(x=>x.Taraf=="A");
+            var vurus=savas.Beceriler(birim.Id).Single(x=>x.Temel);
+            Bekle(vurus.Ad==ad && ((string)temel["metin"]).Contains(vurus.Aciklama),"Savaşta silah adı "+tur);
+            m.DepoYukle(sakli);
+        }
+        int bilgiSayisi=0;
         string onceki=null;
         foreach(var yol in yollar)
         {
@@ -96,7 +125,9 @@ static class UzmanlikTest
             var tam=Durum();
             tam["lvl"]=70;
             tam["heroes"]["h0"]["tree"][kok]=60;
+            var mevcut=m.DepoJson();
             var gorunen=JsonNode.Parse(m.Menu(tam.ToJsonString(),"skills",saat.Simdi))["rows"].AsArray().Skip(3).ToArray();
+            Bekle(mevcut==m.DepoJson(),"Bilgi okuma düzeni değiştirmez");
             var beklenen=ornek[id].AsArray();
             Bekle(gorunen.Length==beklenen.Count,"Açık beceriler "+id);
             for(int i=0;i<gorunen.Length;i++)
@@ -104,6 +135,18 @@ static class UzmanlikTest
                 var s=gorunen[i];
                 string ad=(string)beklenen[i]["name"];
                 Bekle(((string)s["ad"]).Split(" · ")[0]==ad,"Türkçe ad "+ad);
+                string metin=(string)s["metin"];
+                Bekle(metin.StartsWith(ad+" · ") && metin.Contains((string)beklenen[i]["aciklama"]) &&
+                    !metin.Contains("undefined") && !metin.Contains("NaN"),"Yetenek açıklaması "+ad);
+                if((string)beklenen[i]["type"]=="active")
+                {
+                    int cd=(int)beklenen[i]["cd"];
+                    Bekle(metin.Contains("Hedef · ") && metin.Contains("\n"+beklenen[i]["mana"]+" mana") &&
+                        (cd==0 || metin.Contains(" · "+cd+" tur bekleme")),"Hedef, mana ve tur "+ad);
+                }
+                if(beklenen[i]["tree"]!=null || beklenen[i]["path"]!=null)
+                    Bekle(metin.Contains(" puan gerekli · Sende 60"),"Ağaç puanı "+ad);
+                bilgiSayisi++;
                 if((string)beklenen[i]["type"]=="passive")
                     Bekle((string)s["etiket"]=="Etkin" && Komut(s)=="" && (string)s["ad"]==ad+" · Pasif","Pasif "+ad);
             }
@@ -144,6 +187,6 @@ static class UzmanlikTest
         Yap(Komut(Ad("uzman","+1")[0]));
         Yap(Komut(Ad("uzman","Sıfırla").Single()));
         Bekle(Akce()==70600 && Hero()["tree"].AsObject().Count==0,"Ücretli sıfırlama");
-        Console.WriteLine($"T21 · {halk} {sinif} iki yol, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ");
+        Console.WriteLine($"T21 · {halk} {sinif} iki yol, {bilgiSayisi} açıklama, {silahlar.Length} silah, Türkçe adlar, puan, pasifler, beş aktif, düzen, hak ve iade GEÇTİ");
     }
 }

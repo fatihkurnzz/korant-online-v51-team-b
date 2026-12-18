@@ -36,6 +36,8 @@ namespace Korant.Sahne
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
         readonly Text[] satirMetin=new Text[DefterDuzeni.EnCok];
+        readonly Button[] beceriBilgiTus=new Button[DefterDuzeni.EnCok];
+        Secenek okunanBeceri;
         string kayitDurumu, bolum, donemBasligi;
         long gosterilenSaniye;
         int sayfa;
@@ -106,6 +108,11 @@ namespace Korant.Sahne
             int yeni=DefterDuzeni.Adet(guvenli.height);
             if(yeni==listeAdedi) return;
             int ilk=sayfa*DefterDuzeni.Kapasite(bolum,listeAdedi);
+            if(bolum=="skills" && okunanBeceri!=null && icerik!=null)
+            {
+                int sira=Array.IndexOf(icerik.rows,okunanBeceri);
+                if(sira>=ilk && sira<ilk+listeAdedi) ilk=sira;
+            }
             if(icerik!=null && (secilenGorev!=null || ToplulukSorgusu.Siralama(bolum)))
             {
                 int i=Array.FindIndex(icerik.rows,s=>secilenGorev==null?s.benimSiram:s.gorev==secilenGorev);
@@ -156,6 +163,11 @@ namespace Korant.Sahne
                 var (y,h)=DefterDuzeni.Satir(n,listeAdedi);
                 satirMetin[j]=Yazi(p,"",.055f,y,.61f,h,24);
                 satirMetin[j].alignment=TextAnchor.MiddleLeft;
+                var bilgi=satirMetin[j].gameObject.AddComponent<Button>();
+                bilgi.targetGraphic=satirMetin[j];
+                bilgi.onClick.AddListener(()=>BeceriOku(n));
+                bilgi.enabled=false;
+                beceriBilgiTus[j]=bilgi;
                 satirTus[j]=Tus(p,"İşlem",.681f,y,DefterDuzeni.TusEn,h,()=>Calistir(()=>SatirSec(n)));
             }
             geriTus=EsyaTusu(p,"‹",.045f,.03f,.11f,Canta.GezintiBoy,()=>SayfaCevir(-1));
@@ -172,6 +184,7 @@ namespace Korant.Sahne
         }
         void KapatDefter()
         {
+            okunanBeceri=null;
             YeminKapat();
             ZaferKapat();
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
@@ -408,8 +421,28 @@ namespace Korant.Sahne
                 KapatDefter();
             }
         }
+        void BeceriTuslariniKapat()
+        {
+            for(int i=0;i<beceriBilgiTus.Length;i++)
+            {
+                beceriBilgiTus[i].enabled=false;
+                satirMetin[i].raycastTarget=false;
+            }
+        }
+
+        void BeceriOku(int i)
+        {
+            if(mesgul || kapandi || bolum!="skills" || !defter.activeSelf || okuma.activeSelf ||
+                i<0 || i>=listeAdedi || !beceriBilgiTus[i].enabled) return;
+            int no=sayfa*listeAdedi+i;
+            if(no>=icerik.rows.Length || string.IsNullOrEmpty(icerik.rows[no].metin)) return;
+            okunanBeceri=icerik.rows[no];
+            MesajOku(new Secenek{ad=okunanBeceri.metin,hedef="oku:"});
+        }
+
         void Doldur()
         {
+            BeceriTuslariniKapat();
             YeminKapat();
             if(bolum!="zaferAniti") ZaferKapat();
             diyarPano.gameObject.SetActive(false);
@@ -424,6 +457,7 @@ namespace Korant.Sahne
             sandikHedefi=0;
             DefterBoyutu();
             SatirlariYerlestir();
+            okunanBeceri=null;
             dis.sprite=kabuk[halk];
             kemer.sprite=kabuk[halk+2];
             yollar.SetActive(false);
@@ -510,7 +544,14 @@ namespace Korant.Sahne
                     if(bolum=="haberler") ad=ad.Split('\n')[0];
                     if(ad.Length>32) ad=ad.Substring(0,char.IsHighSurrogate(ad[30])?30:31)+"…";
                 }
-                bool odak=s?.benimSiram==true || (secilenGorev!=null && s?.gorev==secilenGorev);
+                bool beceri=bolum=="skills" && !string.IsNullOrEmpty(s?.metin);
+                if(beceri)
+                {
+                    satirMetin[i].raycastTarget=true;
+                    beceriBilgiTus[i].enabled=true;
+                    bildirim.text="Ayrıntı için yetenek adına dokun.";
+                }
+                bool odak=beceri || s?.benimSiram==true || (secilenGorev!=null && s?.gorev==secilenGorev);
                 satirMetin[i].color=odak?Altin:Color.white;
                 satirMetin[i].text=odak?"› "+ad:ad;
                 satirTus[i].SetActive(!string.IsNullOrEmpty(s?.etiket));

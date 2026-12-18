@@ -14,9 +14,10 @@ import { PATH,PATHS,pathsOf,pathOf,pathFee,specTrees } from './paths.js';
 import { used } from './util.js';
 import { MOBS,zoneMobs } from './zones.js';
 import { STATS,xpNeed,ENERGY,SHOP,TREES,TREE_MAX,RESET_COST } from './content.js';
-import { gearItems,itemLevel,partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills } from './hero.js';
+import { gearItems,itemLevel,partyPower,equippedIds,statTotals,statPointsFree,skillPointsFree,LOADOUT_ACTIVES,unlockedSkills,weaponClass } from './hero.js';
 import { rankIdx,rankName,sanTotal,nextRank } from './rutbe.js';
-import { SKILLS } from './skills.js';
+import { SKILLS,skillName,mpBase } from './skills.js';
+import { mpCost } from './mana.js';
 import { merchantStock,merchantShelves,npcLeft,npcPots,npcScrolls } from './npc.js';
 import { TUT_STEPS,TUT_NEED,TUT_HUNT } from './meta.js';
 import { MINE,BAG_LIMIT,freeSpinLeft } from './content.js';
@@ -333,6 +334,31 @@ function esyaAyrinti(p,id) {
       it.nt?'Bağlı, pazara konamaz':''].filter(Boolean).join(' · '),
     durum, hedef:yeni?'Başarıda +'+yeni.p:'En yüksek',satirlar,orsFarki:farklar.join(' · ')};
 }
+function yetenekBilgisi(p,h,s,ad) {
+  const pasif=s.type==='passive', aktif=s.type==='active';
+  const tur=pasif?'Pasif':aktif?'Aktif':'Temel saldırı';
+  const hedef={enemy:'Tek düşman',enemies:'Bütün düşmanlar',ally:'Tek müttefik',
+    allies:'Bütün müttefikler',self:'Kendisi',random:'Rastgele düşmanlar',dead:'Düşmüş müttefik'};
+  const notlar=[ad+' · '+tur];
+  if(!pasif && hedef[s.target]) notlar.push('Hedef · '+hedef[s.target]);
+  if(aktif) {
+    const bedel=mpCost(mpBase(s),p.lvl);
+    notlar.push(bedel+' mana'+(s.cd?' · '+s.cd+' tur bekleme':''));
+  }
+  const agac=s.path?PATHS[s.path].tree:s.tree;
+  if(agac) notlar.push((s.path?PATHS[s.path].name+' · ':'')+TREES[agac].name+
+    ' · '+(s.path?s.plv:s.req)+' puan gerekli · Sende '+(h.tree[agac]||0));
+  else if(s.lvl) notlar.push('Açılış · Sv. '+s.lvl);
+  notlar.push('',yetenekAcikla(s));
+  if(pasif) notlar.push('\nKendiliğinden etkin. Savaş düzeninde yuva kullanmaz.');
+  if(aktif) {
+    const i=h.act.indexOf(s.id);
+    notlar.push('\n'+(i>=0?'Savaş düzeninde · '+(i+2)+'. yuva':h.act.length>=LOADOUT_ACTIVES?
+      'Düzen dolu. Önce bir yetenek çıkar.':'Savaş düzenine ekleyebilirsin.'));
+  }
+  return notlar.join('\n');
+}
+
 function panel(p,key,now,data) {
   if(key==='cihazPlan') {
     // Eksik, eski bir zamanlayıcı oyun kaydını veya yazım kuyruğunu durdurmamalı.
@@ -568,22 +594,28 @@ function panel(p,key,now,data) {
       }
       break;
     }
-    case 'skills':
+    case 'skills': {
       baslik='Yetenekler · '+h.act.length+'/'+LOADOUT_ACTIVES+' aktif';
       link('Nitelikler','nitelik');link('Uzmanlık yolları','uzman');
       row('Önerilen savaş düzeni','Uygula',{type:'loadout.auto'},'','Elle seçtiğin düzen önerilen becerilerle değişecek.');
+      const wt=weaponClass(p,mainId(p));
       for(const id of unlockedSkills(p,mainId(p))){
-        const s=SKILLS[id],ad=korantBeceriAdi(id,s.name);
-        if(s.type==='basic'){row(ad,'Temel');continue;}
+        const s=SKILLS[id],ad=s.type==='basic'?skillName(id,wt):korantBeceriAdi(id,s.name);
+        function yetenek(ek,etiket,komut) {
+          row(ad+ek,etiket,komut);
+          rows[rows.length-1].metin=yetenekBilgisi(p,h,s,ad);
+        }
+        if(s.type==='basic'){yetenek('','Temel');continue;}
         // Açık pasifleri passiveMods birleştirir. Bunlar etkin yuvaya takılmaz.
-        if(s.type==='passive'){row(ad+' · Pasif','Etkin');continue;}
+        if(s.type==='passive'){yetenek(' · Pasif','Etkin');continue;}
         const secili=h.act.includes(id);
-        if(!secili && h.act.length>=LOADOUT_ACTIVES){row(ad+' · Önce bir yetenek çıkar','Dolu');continue;}
+        if(!secili && h.act.length>=LOADOUT_ACTIVES){yetenek(' · Önce bir yetenek çıkar','Dolu');continue;}
         const act=secili?h.act.filter(x=>x!==id):[...h.act,id];
-        row(ad+(secili?' · '+(h.act.indexOf(id)+2)+'. yuva':''),secili?'Çıkar':'Tak',
+        yetenek(secili?' · '+(h.act.indexOf(id)+2)+'. yuva':'',secili?'Çıkar':'Tak',
           {type:'loadout.set',act,pas:h.pas??null,ppas:h.ppas??null});
       }
       break;
+    }
     case 'kutlama': {
       if(t?.end!=='done' || !data.done || !Array.isArray(data.loot)) break;
       baslik='Öğreticiyi tamamladın';

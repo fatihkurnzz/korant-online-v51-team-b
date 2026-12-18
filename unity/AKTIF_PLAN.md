@@ -159,6 +159,14 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I21 · Yetenek ayrıntıları
+
+Yetenekler bölümünde altın renkli ada dokununca beceri bilgisi açılır. Hedef, bekleme süresi, seviyeye göre mana bedeli, açılış koşulu ve etki metni ortak kurallardan gelir. Açık pasifler yuva kullanmaz. Düzeni yalnız sağdaki Tak ve Çıkar düğmeleri veya onaylanan öneri değiştirir. Ayrıntı açıkken satır sayısı değişirse Geri aynı becerinin bulunduğu sayfaya döner.
+
+Temel saldırı adı sağ eldeki silaha göre savaş çubuğuyla eşleşir. Rapor silah sınıfını saklamadığı için silaha göre değişen vuruşlarda “Temel saldırı” yazılır. Büyücü ve yaratık hamleleri kendi adlarını korur.
+
+`MotorTest --uzman` iki halkın dört sınıfında iki yolu, silah adlarını, etki metnini ve bedelleri denetler. Unity ve Android üzerinde dolu düzende beceri okuma, geri dönüşte satır konumu, sağ düğme ve öğretici geçişini doğrula.
+
 ### I25 · Mühürlü Oda
 
 Seviye kilidi açıldığında taş olmasa da giriş kartı incelenebilir. Haftalık düzen, rünlerin etkileri, taş sayısı ve seviyeye uygun olası bosslar burada gösterilir. Portre örnektir. Oyuncu bedeli onaylayınca ortak motor rakibi seçer ve tek taş harcar. Yarım kalan oda savaş kaydından açılır. Sonuçtan çıkıldığında kart güncel taş sayısıyla tekrar açılır.

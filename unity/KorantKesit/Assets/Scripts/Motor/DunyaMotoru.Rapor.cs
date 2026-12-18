@@ -74,7 +74,8 @@ function raporSatirlari(rep,biz,bolum,row) {
       if(satir.k==='skill') {
         const e=hamleler[i++], id=e?.[3], ad=SKILLS[id]?.name;
         if(!satir.pet && ad && e[1]===satir.n) {
-          const tr=korantBeceriAdi(id,ad);
+          // Raporda o gün kullanılan silah yok. Bugünkü kuşanımdan geçmiş bir vuruşa ad verme.
+          const tr=['w_basic','r_basic','p_basic'].includes(id)?'Temel saldırı':korantBeceriAdi(id,ad);
           if(tr!==ad) metin=metin.replace(' ('+ad+') →',' ('+tr+') →');
         }
       }
