@@ -337,14 +337,8 @@ function esyaAyrinti(p,id) {
 function yetenekBilgisi(p,h,s,ad) {
   const pasif=s.type==='passive', aktif=s.type==='active';
   const tur=pasif?'Pasif':aktif?'Aktif':'Temel saldırı';
-  const hedef={enemy:'Tek düşman',enemies:'Bütün düşmanlar',ally:'Tek müttefik',
-    allies:'Bütün müttefikler',self:'Kendisi',random:'Rastgele düşmanlar',dead:'Düşmüş müttefik'};
-  const notlar=[ad+' · '+tur];
-  if(!pasif && hedef[s.target]) notlar.push('Hedef · '+hedef[s.target]);
-  if(aktif) {
-    const bedel=mpCost(mpBase(s),p.lvl);
-    notlar.push(bedel+' mana'+(s.cd?' · '+s.cd+' tur bekleme':''));
-  }
+  // Hedef kapsamı, yaratık koşulu ve bekleme zaten savaşın kendi açıklamasında bulunur.
+  const notlar=[ad+' · '+tur+(aktif?' · '+mpCost(mpBase(s),p.lvl)+' mana':'')];
   const agac=s.path?PATHS[s.path].tree:s.tree;
   if(agac) notlar.push((s.path?PATHS[s.path].name+' · ':'')+TREES[agac].name+
     ' · '+(s.path?s.plv:s.req)+' puan gerekli · Sende '+(h.tree[agac]||0));

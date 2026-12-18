@@ -141,8 +141,8 @@ static class UzmanlikTest
                 if((string)beklenen[i]["type"]=="active")
                 {
                     int cd=(int)beklenen[i]["cd"];
-                    Bekle(metin.Contains("Hedef · ") && metin.Contains("\n"+beklenen[i]["mana"]+" mana") &&
-                        (cd==0 || metin.Contains(" · "+cd+" tur bekleme")),"Hedef, mana ve tur "+ad);
+                    Bekle(metin.StartsWith(ad+" · Aktif · "+beklenen[i]["mana"]+" mana\n") &&
+                        (cd==0 || metin.Contains("Bekleme "+cd+" tur.")),"Hedef, mana ve tur "+ad);
                 }
                 if(beklenen[i]["tree"]!=null || beklenen[i]["path"]!=null)
                     Bekle(metin.Contains(" puan gerekli · Sende 60"),"Ağaç puanı "+ad);
