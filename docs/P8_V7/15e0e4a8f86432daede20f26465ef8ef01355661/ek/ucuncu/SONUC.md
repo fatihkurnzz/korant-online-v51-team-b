@@ -19,4 +19,4 @@ Tüm sonuçlar geliştirici kanıtıdır; bağımsız kabul değildir. Editör/P
 | 10 | `10_kaynak/` | `UT10_kaynak_esleme_denetle.patch` (bağımsız; yeni araç) | yok. 2 uyarı (korumasız `Resources.Load`, kusur değil). `paket_dogrula`'nın görmediği ofset kaymasını yakalar | 0 hata, 702/702 kimlik, 14 paket, çıkış 2 (Fable yeniden) | 6/6 bozulma yakalandı | D1 üretilmiş çıktı yok; geç yükleme Play Mode; `EKRANLAR.md` 37 ekran, S2/S3 durumlu 19 satır sentetik kayıt üreticisi yok → açık |
 
 ## Birleşik uygulama
-Tüm işler bitince denenecek (şimdilik 1 ve 6 yeni dosya/proje ekler, dosya çakışması yok).
+1–7, 9, 10 birlikte denendi: tüm yamalar uygulandı, tüm testler geçti (`BIRLESIK.md`). İş 8 gelince yenilenecek.
