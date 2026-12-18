@@ -145,7 +145,7 @@ namespace Korant.Sahne
                 {
                     gecmis.Clear();
                     cantaSirasi.Sifirla();
-                    await Getir("canta",true,ganimetId:ganimetId);
+                    await Getir("canta",true,hedefEsya:ganimetId);
                 }
                 else if(seferYolu!=null)
                 {

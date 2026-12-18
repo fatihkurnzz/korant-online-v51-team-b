@@ -54,15 +54,21 @@ static class SeferTest
         Bekle(Baglar(true)[0]==0,"Çift kimliğe çanta bağlantısı");
         yuzukler[1]["id"]=2;
         var liste=JsonNode.Parse(m.Menu(odulCantasi.ToJsonString(),"canta",saat.Simdi,new CantaSirasi().Sorgu()))["rows"].AsArray();
+        var orsSatirlari=Menu("anvil",odulCantasi)["rows"].AsArray();
+        int OrsId(int i)=>(int)orsSatirlari[i]["esyaId"];
         int CantaId(int i)=>(int)liste[i]["esyaId"];
         for(int i=0;i<120;i++)
         {
-            int id=CantaId(i),odulSayfasi=Canta.GanimetSayfasi(liste.Count,id,CantaId);
+            int id=CantaId(i),odulSayfasi=Canta.TekilEsyaSayfasi(liste.Count,id,CantaId);
+            int hedefOrs=Canta.TekilEsyaSayfasi(orsSatirlari.Count,id,OrsId);
+            int yuvaOrs=Canta.Secim(orsSatirlari.Count,hedefOrs,id,OrsId);
+            Bekle(hedefOrs>=0 && yuvaOrs>=0 && OrsId(hedefOrs*Canta.Kapasite+yuvaOrs)==id &&
+                Canta.EsyaSayfasi(liste.Count,hedefOrs,id,CantaId)==odulSayfasi,"Ganimet, Örs ve dönüş "+id);
             Bekle(odulSayfasi==i/15 && Canta.Secim(liste.Count,odulSayfasi,id,CantaId)==i%15,"Ganimet sayfası "+id);
         }
-        Bekle(Canta.GanimetSayfasi(120,121,CantaId)==-1 && Canta.GanimetSayfasi(2,7,i=>7)==-1 &&
-            Canta.GanimetSayfasi(0,1,CantaId)==-1 && m.DepoJson()==oncekiDepo,"Eksik veya çift kimlik");
-        Console.WriteLine("T39 · 120 aynı adlı yüzük, 8 sayfa, 9 ganimet satırı ve iki taşma biçimi GEÇTİ");
+        Bekle(Canta.TekilEsyaSayfasi(120,121,CantaId)==-1 && Canta.TekilEsyaSayfasi(2,7,i=>7)==-1 &&
+            Canta.TekilEsyaSayfasi(0,1,CantaId)==-1 && m.DepoJson()==oncekiDepo,"Eksik veya çift kimlik");
+        Console.WriteLine("T39 · 120 aynı adlı yüzük, çanta ve Örs arasında 8 sayfa, 9 ganimet satırı ve iki taşma biçimi GEÇTİ");
         foreach(var (id,tier) in new[]{("1-01",0),("1-1",3),("1-2",0),("1-1:x",0)})
         {
             var yanlis=Sonuc(id,tier,true);

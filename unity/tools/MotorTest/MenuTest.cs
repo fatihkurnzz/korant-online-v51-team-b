@@ -170,10 +170,15 @@ static class MenuTest
                 if(id<=0) continue;
                 var rows=(await Menu("canta",new CantaSirasi().Sorgu())).GetProperty("rows");
                 int Kimlik(int j)=>rows[j].GetProperty("esyaId").GetInt32();
-                int sayfa=Canta.GanimetSayfasi(rows.GetArrayLength(),id,Kimlik);
+                int sayfa=Canta.TekilEsyaSayfasi(rows.GetArrayLength(),id,Kimlik);
                 int yuva=Canta.Secim(rows.GetArrayLength(),sayfa,id,Kimlik);
                 Bekle(sayfa>=0 && yuva>=0 && Kimlik(sayfa*Canta.Kapasite+yuva)==id,"Ganimeti çantada aç");
-                Console.WriteLine($"T39 · {halk} {sinif} {cins} · çanta sayfası {sayfa+1} · #{id}");
+                var orste=(await Menu("anvil")).GetProperty("rows");
+                int OrsId(int j)=>orste[j].GetProperty("esyaId").GetInt32();
+                int orsSayfa=Canta.TekilEsyaSayfasi(orste.GetArrayLength(),id,OrsId);
+                int orsSira=Canta.Secim(orste.GetArrayLength(),orsSayfa,id,OrsId);
+                Bekle(orsSayfa>=0 && orsSira>=0 && OrsId(orsSayfa*Canta.Kapasite+orsSira)==id,"Örste aynı ganimet");
+                Console.WriteLine($"T39 · {halk} {sinif} {cins} · çanta sayfası {sayfa+1} · Örs {orsSayfa+1} · #{id}");
             }
             var dokum=kart.GetProperty("dokum");
             Bekle(!dokum.GetProperty("turlar").EnumerateArray().Any(x=>x.GetString().Contains("(Sprint)") ||

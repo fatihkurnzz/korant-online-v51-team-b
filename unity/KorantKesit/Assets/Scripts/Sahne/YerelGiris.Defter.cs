@@ -249,7 +249,7 @@ namespace Korant.Sahne
             });
         }
         void Ac(string k) => Calistir(async ()=>{ gecmis.Clear(); await Getir(k); });
-        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false,string gorev=null,int ganimetId=0)
+        async Task<bool> Getir(string k,bool tazele=false,int no=0,string ek="{}",long kaynakAni=0,bool rakiplerHazir=false,string gorev=null,int hedefEsya=0)
         {
             long sorguAni=kaynakAni>0?kaynakAni:Simdi;
             if(!tazele && !Ansiklopedi.Kartlar(k))
@@ -323,10 +323,22 @@ namespace Korant.Sahne
             var json=await dunya.Menu(istek,menuKaydi,k,sorguAni,ek);
             if(kapandi || !dunya.Guncel(istek)) return false;
             var yeniSayfa=JsonUtility.FromJson<Sayfa>(json);
-            if(k=="canta" && ganimetId>0)
+            if(hedefEsya>0)
             {
-                no=Canta.GanimetSayfasi(yeniSayfa.rows.Length,ganimetId,i=>yeniSayfa.rows[i].esyaId);
-                if(no<0) { durum.text="Bu ganimet artık çantada yok."; return false; }
+                if(k=="anvil" && (bolum!="canta" || SeciliParca()?.esyaId!=hedefEsya ||
+                    icerik.esyaKaydi!=menuKaydi || kayitDurumu!=menuKaydi))
+                {
+                    bildirim.text="Çanta değişti. Eşyayı yeniden seç.";
+                    return false;
+                }
+                no=Canta.TekilEsyaSayfasi(yeniSayfa.rows.Length,hedefEsya,i=>yeniSayfa.rows[i].esyaId);
+                if(no<0)
+                {
+                    if(k=="anvil") bildirim.text="Bu eşya Örs listesinde doğrulanamadı.";
+                    else durum.text="Bu ganimet çantada doğrulanamadı.";
+                    return false;
+                }
+                if(k=="anvil") DonusuSakla();
             }
             TopluKapat();
             icerik=yeniSayfa;
@@ -340,13 +352,13 @@ namespace Korant.Sahne
             otagVerisi=ToplulukSorgusu.OtagSayfasi(k)?ek:null;
             SehirGuncelle(icerik.hud);
             if(k=="canta" && icerik.cantaHepsi) cantaSirasi.Hepsi();
-            if(k=="anvil")
+            if(hedefEsya>0) seciliEsya=hedefEsya;
+            else if(k=="anvil")
             {
                 int secim=bolum=="canta" || bolum=="anvil"?seciliEsya:0;
                 (seciliEsya,no)=Canta.OrsSecimi(icerik.rows.Length,secim,
                     i=>icerik.rows[i].esyaId,i=>icerik.rows[i].ors);
             }
-            else if(k=="canta" && ganimetId>0) seciliEsya=ganimetId;
             else if(k=="canta" && seciliEsya==0 && icerik.ogreticiEsya>0)
             {
                 seciliEsya=icerik.ogreticiEsya;

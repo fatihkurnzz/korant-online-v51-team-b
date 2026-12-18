@@ -67,8 +67,14 @@ namespace Korant.Sahne
             ayrintiTus=EsyaTusu(kok,"Ayrıntı",.003f,.29f,.162f,Canta.IslemBoy,()=>Calistir(AyrintiAc));
             deneTus=EsyaTusu(kok,"Dene",.173f,.29f,.135f,Canta.IslemBoy,()=>Calistir(DonanimAc));
             orsTus=EsyaTusu(kok,"Örs",.316f,.29f,.123f,Canta.IslemBoy,()=>Calistir(async ()=>{
-                DonusuSakla();
-                if(!await Getir("anvil",true,sayfa)) gecmis.Pop();
+                if(bolum!="canta" || toplu!=null || !cantaAlan.activeSelf) return;
+                var parca=SeciliParca();
+                if(parca==null || icerik.esyaKaydi!=kayitDurumu)
+                {
+                    if(await Getir("canta",true,sayfa)) bildirim.text="Çanta değişti. Eşyayı yeniden seç.";
+                    return;
+                }
+                await Getir("anvil",true,sayfa,hedefEsya:parca.esyaId);
             }));
             esyaIslem=EsyaTusu(kok,"",.035f,.018f,.37f,Canta.IslemBoy,()=>Calistir(()=>SatirSec(seciliYuva)));
             satTus=EsyaTusu(kok,"Sat",.15f,.018f,.125f,Canta.IslemBoy,()=>Kaldir(true));
