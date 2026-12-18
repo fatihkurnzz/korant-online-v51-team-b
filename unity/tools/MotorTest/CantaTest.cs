@@ -32,6 +32,67 @@ static class CantaTest
         return System.Text.Json.JsonSerializer.Deserialize<Dictionary<string,string>>(veri);
     }
 
+    static void SiraSinamasi(DunyaMotoru motor,JsonNode p,long an)
+    {
+        // Aynı taban ve eşit puanlı örnekler, takılı iki parça, kalkan ve ikinci sayfa.
+        string[] turler={"w:sword:0","w:shield:0","j:ring:0","j:ear:0","w:dagger:2",
+            "a:warrior:1:helm","a:warrior:0:boots","w:sword:1"};
+        var esyalar=p["items"].AsArray();
+        esyalar.Clear();
+        for(int i=1;i<=20;i++)
+            esyalar.Add(new JsonObject {["id"]=i,["b"]=i>8?turler[0]:turler[i-1],
+                ["g"]=i==7?2:i==3?1:0,["p"]=i==15?3:0});
+        p["nextItem"]=21;
+        p["heroes"]["h0"]["eq"]=new JsonObject {["wr"]=1,["wl"]=2};
+        var sirala=new CantaSirasi();
+        JsonNode Liste(int donus=0)=>JsonNode.Parse(motor.Menu(p.ToJsonString(),"canta",an,sirala.Sorgu(donus)));
+        int[] Kimlikler(JsonNode sayfa)=>sayfa["rows"].AsArray().Select(x=>(int)x["esyaId"]).ToArray();
+        string sabit=motor.DepoJson();
+        var siralar=new[]{
+            new[]{1,2,7,3,4,5,6,8,15,9,10,11,12,13,14,16,17,18,19,20},
+            new[]{4,5,6,8,7,3,15,1,2,9,10,11,12,13,14,16,17,18,19,20},
+            Enumerable.Range(1,20).Reverse().ToArray()
+        };
+        Func<int,bool>[] kosullar={x=>true,x=>x==1||x==2||x==5||x>=8,x=>x==6||x==7,
+            x=>x==3||x==4,x=>x>2,x=>x<=2};
+        foreach(var beklenen in siralar)
+        {
+            foreach(var dahil in kosullar)
+            {
+                var liste=Liste();
+                var sira=Kimlikler(liste);
+                Kontrol(sira.SequenceEqual(beklenen.Where(dahil)),"Çanta "+sirala.FiltreAdi+" "+sirala.SiraAdi+" "+string.Join(",",sira));
+                foreach(var r in liste["rows"].AsArray())
+                {
+                    int id=(int)r["esyaId"];
+                    Kontrol(id<=2 ? r["sat"]==null && r["parcala"]==null :
+                        (int)JsonNode.Parse((string)r["sat"])["ids"][0]==id &&
+                        (int)JsonNode.Parse((string)r["parcala"])["ids"][0]==id,"Filtrede satış koruması");
+                }
+                sirala.Degistir(true);
+            }
+            sirala.Degistir(false);
+        }
+        sirala.Degistir(true);
+        Kontrol(!(bool)Liste(2)["cantaHepsi"] && Kimlikler(Liste(2)).Contains(2),"Kalkan silahlar arasında");
+        var tum=Liste(7);
+        Kontrol((bool)tum["cantaHepsi"] && Kimlikler(tum).SequenceEqual(siralar[0]),"Örsten farklı türle dönüş");
+        sirala.Sifirla();
+        p["tut"]["end"]=0;
+        p["tut"]["s"]=6;
+        p["tut"]["f"]=new JsonObject {["buyId"]=20,["buy"]=1};
+        var ilk=Liste();
+        var ids=Kimlikler(ilk);
+        int sayfa=Canta.EsyaSayfasi(ids.Length,0,(int)ilk["ogreticiEsya"],i=>ids[i]);
+        Kontrol(sayfa==1 && Canta.Secim(ids.Length,sayfa,20,i=>ids[i])==4,"Öğretici silahı");
+        sirala.Degistir(true);
+        sirala.Degistir(true);
+        esyalar.RemoveAt(6);
+        esyalar.RemoveAt(5);
+        Kontrol(Kimlikler(Liste()).Length==0 && sabit==motor.DepoJson(),"Boş filtre ve kayıt");
+        Console.WriteLine("T19 · 6 filtre × 3 sıra, kalkan, satış ve parçalama kimliği, örs dönüşü ve öğretici seçimi GEÇTİ");
+    }
+
     public static async Task Sina(string kok,Dictionary<string,string> mod)
     {
         foreach(var (en,boy) in new[]{(568,320),(500,300),(667,375),(880,406),(840,380),(1024,768),(2400,1080)})
@@ -120,6 +181,7 @@ static class CantaTest
             var r=Gonder(komut);
             Kontrol(!r.Tamam && r.Kod==kod && motor.DepoJson()==once,komut+" "+r.Kod);
         }
+        SiraSinamasi(motor,p.DeepClone(),ortam.Simdi);
         var katalog=Tabanlar(kok);
         var anahtarlar=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         int sayfalar=0;

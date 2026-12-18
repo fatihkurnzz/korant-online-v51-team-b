@@ -11,6 +11,9 @@ namespace Korant.Sahne
         const int YuvaSayisi=Canta.Kapasite;
         GameObject cantaAlan, esyaIslem, satTus, parcalaTus, orsTus, deneTus;
         Text esyaAd, esyaBilgi;
+        readonly CantaSirasi cantaSirasi=new CantaSirasi();
+        GameObject cantaSeridi;
+        Text cantaBaslik,filtreAdi,siraAdi;
         RawImage cantaKahraman;
         int seciliEsya, seciliYuva;
         readonly Dictionary<string,Texture2D> simgeler=new Dictionary<string,Texture2D>();
@@ -31,6 +34,12 @@ namespace Korant.Sahne
         {
             var kok=Alan(p,"Donanım",.04f,.22f,Canta.AlanEn,Canta.AlanBoy);
             cantaAlan=kok.gameObject;
+            // Şerit çantayla birlikte gizlenir. Örste, onayda ve ayrıntıda normal başlık kalır.
+            var serit=Alan(kok,"Çanta sırası",.104f,1.034f,.78f,.255f);
+            cantaSeridi=serit.gameObject;
+            cantaBaslik=Yazi(serit,"",0,0,.32f,1,28,true);
+            filtreAdi=Tus(serit,"Tür",.33f,0,.32f,1,()=>CantaSirala(true)).GetComponentInChildren<Text>(true);
+            siraAdi=Tus(serit,"Sırala",.66f,0,.34f,1,()=>CantaSirala(false)).GetComponentInChildren<Text>(true);
             cantaKahraman=Alan(kok,"Kahraman",0,.29f,.24f,.71f).gameObject.AddComponent<RawImage>();
             cantaKahraman.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
             var portre=Alan(kok,"Önizleme",0,.56f,.24f,.44f);
@@ -198,9 +207,17 @@ namespace Korant.Sahne
                 uyari=s.ad+" · #"+s.esyaId+"\n"+islem+" · +"+bedel+"\nBu işlem geri alınamaz." });
         }
 
+        void CantaSirala(bool filtre)
+        {
+            if(!cantaAlan.activeSelf || bolum!="canta") return;
+            cantaSirasi.Degistir(filtre);
+            Calistir(()=>Getir("canta",true,filtre?0:sayfa));
+        }
+
         void CantaBosalt()
         {
             cantaAlan.SetActive(false);
+            cantaSirasi.Sifirla();
             foreach(var r in esyaResim) r.texture=null;
             foreach(var d in simgeler.Values) if(d) Resources.UnloadAsset(d);
             simgeler.Clear();
@@ -209,6 +226,16 @@ namespace Korant.Sahne
         void CantaDoldur()
         {
             cantaAlan.SetActive(true);
+            cantaSeridi.SetActive(bolum=="canta");
+            if(bolum=="canta")
+            {
+                konu.text="";
+                int son=Canta.SonSayfa(icerik.rows.Length);
+                cantaBaslik.text="Çanta"+(son>0?" "+(sayfa+1)+"/"+(son+1):"");
+                filtreAdi.text="Tür · "+cantaSirasi.FiltreAdi;
+                siraAdi.text="Sırala · "+cantaSirasi.SiraAdi;
+                if(icerik.rows.Length==0) bildirim.text="Bu seçimde eşya yok.";
+            }
             var t=onizleme;
             cantaKahraman.texture=t;
             cantaKahraman.GetComponent<AspectRatioFitter>().aspectRatio=(float)t.width/t.height;
@@ -244,7 +271,7 @@ namespace Korant.Sahne
             var s=n>=0 && ilk+n<icerik.rows.Length?icerik.rows[ilk+n]:null;
             seciliYuva=n;
             seciliEsya=s?.esyaId??0;
-            esyaAd.text=s==null?"Çanta boş":s.ad+" · #"+s.esyaId;
+            esyaAd.text=s==null?(bolum=="canta"?"Eşya yok":"Çanta boş"):s.ad+" · #"+s.esyaId;
             esyaBilgi.text=s==null?"":(s.takili?"Kuşanıldı":"Çantada")+
                 (okunurluk.RenkIsaretleri?" · "+s.nadirlik:"")+(s.gerek>0?"\nGerekli Sv. "+s.gerek:"");
             bool sat=bolum=="canta" && !string.IsNullOrEmpty(s?.sat);

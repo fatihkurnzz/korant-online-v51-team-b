@@ -75,6 +75,21 @@ function orsTeklifi(p,it,ad,now) {
 function yuvaAdi(slot) {
   return SLOTS[slot]+(/^(ear|ring)[12]$/.test(slot)?' '+slot.slice(-1):'');
 }
+// ui-envanter.js · Sıralama yalnız görünümde. Aynı puandaki eşyaların özgün sırasını koru.
+function cantaGorunumu(p,eq,data) {
+  const f=data.filtre;
+  const uygun=x=>f==='free'?!eq.has(x.id):f==='eq'?eq.has(x.id):
+    f==='weapon'?['weapon','shield'].includes(itemBase(x.b).kind):
+    f==='armor'||f==='jewel'?itemBase(x.b).kind===f:true;
+  // Örste başka türden bir parça seçildiyse dönüşte onu gizleme.
+  const hepsi=p.items.some(x=>x.id===data.orsDonusu && !uygun(x));
+  const liste=p.items.filter(x=>hepsi||uygun(x));
+  const seviye=(a,b)=>itemBase(b.b).tier-itemBase(a.b).tier;
+  if(data.sira==='yeni') liste.sort((a,b)=>b.id-a.id);
+  else if(data.sira==='sv') liste.sort((a,b)=>seviye(a,b)||b.g-a.g||b.p-a.p);
+  else liste.sort((a,b)=>eq.has(b.id)-eq.has(a.id)||b.g-a.g||seviye(a,b)||b.p-a.p);
+  return {liste,hepsi};
+}
 function donanimDizisi(p,eq) {
   const sonuc=[];
   for(const yuva of SLOT_KEYS) {
@@ -234,7 +249,7 @@ function panel(p,key,now,data) {
     if(data.mode==='siege') puan='Hisar · '+data.score+' kuşatma puanı';
     return JSON.stringify({satirlar:odulSatirlari(data),puan,berabere:data.draw===true});
   }
-  let vs,etkinlik,avci;
+  let vs,etkinlik,avci,cantaHepsi,ogreticiEsya;
   let baslik=''; const rows=[], h=mainHero(p), t=p.tut, step=t && !t.end ? TUT_STEPS[t.s] : '';
   const row=(ad,etiket='',komut=null,hedef='',uyari='',son=0,yuz,kenar,hikaye)=>rows.push({son,hikaye,ad,etiket,yuz,kenar,komut:komut?JSON.stringify(komut):'',hedef,uyari});
   const link=(ad,k)=>row(ad,'Aç',null,k);
@@ -294,7 +309,13 @@ function panel(p,key,now,data) {
     case 'canta':
     case 'anvil': {
       const equipped=equippedIds(p);
-      for(const it of [...p.items].sort((a,b)=>Number(b.id===t?.f?.buyId)-Number(a.id===t?.f?.buyId))){
+      const gorunum=key==='canta' && data.filtre ? cantaGorunumu(p,equipped,data) : null;
+      const liste=gorunum?.liste??[...p.items].sort((a,b)=>Number(b.id===t?.f?.buyId)-Number(a.id===t?.f?.buyId));
+      if(gorunum) {
+        cantaHepsi=gorunum.hepsi;
+        if(step==='equip') ogreticiEsya=t.f?.buyId;
+      }
+      for(const it of liste){
         const slot=Object.keys(h.eq).find(k=>h.eq[k]===it.id);
         const ad=esya(it)+(it.r?' · Su verilmiş':'')+(slot?'  ·  '+yuvaAdi(slot):'');
         if(key==='canta') row(ad,slot?'Çıkar':'Kuşan',slot?{type:'item.unequip',slot}:{type:'item.equip',id:it.id});
@@ -476,7 +497,7 @@ function panel(p,key,now,data) {
   const yenile=etkinlik?.yenile??yenilemeAni(key,now,p);
   const sayac=key==='bakim'?'Bakım sonu':key==='unvan'||key==='profil'?'Sezon sonu':key==='anvil'?'Hava':etkinlik?etkinlik.sayac:key==='arena' && yenile===ucretsizMeydan(p)?'Ücretsiz yenilemeye':'Yenilenme';
   const arma=key==='k_arma' && data.clan ? armaBilgisi(data) : undefined;
-  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,okunmamis:key==='bildirimler'||key==='haberler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
+  return JSON.stringify({rows,step,baslik,hud,vs,avci,arma,yenile,sayac,cantaHepsi,ogreticiEsya,okunmamis:key==='bildirimler'||key==='haberler'?data.unread:undefined,bolgeler:etkinlik?.bolgeler,vurusMs:key==='balik'?BITE_MS:undefined,ozet:p.energy+' Enerji · '+p.akce+' Akçe  ·  '+p.ore+' cevher  ·  Çanta '+p.items.length+'/'+BAG_LIMIT});
 }
 ";
         public string Menu(string durum,string key,long now,string ek="{}") =>

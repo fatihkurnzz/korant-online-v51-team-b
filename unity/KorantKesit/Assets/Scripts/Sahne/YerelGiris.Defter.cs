@@ -27,7 +27,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari;
             [NonSerialized] public Kaldirma kaldirma;
         }
-        [Serializable] class Sayfa { public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
+        [Serializable] class Sayfa { public bool cantaHepsi; public int ogreticiEsya; public DiyarBolgesi[] bolgeler; public int vurusMs,okunmamis; public Avci avci; public Karsilasma vs; public ArmaVerisi arma; public long yenile; public SehirBilgisi hud; public string baslik,step,ozet,sayac; public Secenek[] rows; }
         GameObject savasYolu, defter, geriTus, sonrakiTus, onay, rehberTus;
         Text konu, dip, bildirim;
         readonly GameObject[] satirTus=new GameObject[DefterDuzeni.EnCok];
@@ -249,6 +249,7 @@ namespace Korant.Sahne
                 await PayeOku();
                 if(kapandi || !dunya.Guncel(once)) return false;
             }
+            if(k=="canta") ek=cantaSirasi.Sorgu(bolum=="anvil"?seciliEsya:0);
             if(k=="cihazBildirim") ek=CihazBilgisi();
             if(k=="canli")
                 ek=PlayerPrefs.GetInt(YerelSavas.UzunSureAnahtari,0)==1?"{\"uzun\":true}":"{}";
@@ -272,7 +273,13 @@ namespace Korant.Sahne
             icerik=JsonUtility.FromJson<Sayfa>(json);
             otagVerisi=ToplulukSorgusu.OtagSayfasi(k)?ek:null;
             SehirGuncelle(icerik.hud);
-            if((k=="canta" || k=="anvil") && (bolum=="canta" || bolum=="anvil"))
+            if(k=="canta" && icerik.cantaHepsi) cantaSirasi.Hepsi();
+            if(k=="canta" && seciliEsya==0 && icerik.ogreticiEsya>0)
+            {
+                seciliEsya=icerik.ogreticiEsya;
+                no=Canta.EsyaSayfasi(icerik.rows.Length,no,seciliEsya,i=>icerik.rows[i].esyaId);
+            }
+            else if((k=="canta" || k=="anvil") && (bolum=="canta" || bolum=="anvil"))
                 no=Canta.EsyaSayfasi(icerik.rows.Length,no,seciliEsya,i=>icerik.rows[i].esyaId);
             else seciliEsya=0;
             if(k=="ilan") no=pazarArama.Sayfa(icerik.rows.Length,listeAdedi,no,i=>icerik.rows[i].hedef);
@@ -591,6 +598,7 @@ namespace Korant.Sahne
                 OrsSec(false,false);
                 return;
             }
+            if(bolum=="canta") konu.text="Eşya Çantası";
             bekleyen.Ac(s);
             uyari.text=s.uyari;
         }

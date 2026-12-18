@@ -2,6 +2,27 @@ using System;
 
 namespace Korant.Motor
 {
+    public sealed class CantaSirasi
+    {
+        static readonly string[] Filtre={"all","weapon","armor","jewel","free","eq"};
+        static readonly string[] Tur={"Hepsi","Silah","Zırh","Takı","Boşta","Kuşanılı"};
+        static readonly string[] Kod={"deger","sv","yeni"};
+        static readonly string[] Ad={"Değer","Seviye","Yeni"};
+        int filtre,sira;
+        public string FiltreAdi=>Tur[filtre];
+        public string SiraAdi=>Ad[sira];
+        public void Hepsi()=>filtre=0;
+        public void Sifirla()=>filtre=sira=0;
+        public void Degistir(bool tur)
+        {
+            if(tur) filtre=(filtre+1)%Filtre.Length;
+            else sira=(sira+1)%Kod.Length;
+        }
+        public string Sorgu(int orsDonusu=0) =>
+            "{\"filtre\":\""+Filtre[filtre]+"\",\"sira\":\""+Kod[sira]+"\",\"orsDonusu\":"+
+            Math.Max(0,orsDonusu).ToString(System.Globalization.CultureInfo.InvariantCulture)+"}";
+    }
+
     public static class Canta
     {
         public const int Kapasite = 15;
