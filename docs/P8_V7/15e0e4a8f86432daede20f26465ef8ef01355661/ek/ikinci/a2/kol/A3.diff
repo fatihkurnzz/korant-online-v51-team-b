@@ -1,0 +1,48 @@
+diff --git a/../A0/oyun-son/shared/battle.js b/./oyun-son/shared/battle.js
+index 2878b48..c9805db 100644
+--- a/../A0/oyun-son/shared/battle.js
++++ b/./oyun-son/shared/battle.js
+@@ -427,7 +427,7 @@ export class Battle {
+       if (SPEED_OFF) { const inert = f => f.k === 'st' && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(f.s); const live = ids.filter(id => !SKILLS[id].fx.every(inert)); if (live.length) ids = live; }
+       if ((this.calm?.[u.id] || 0) >= 2 || u.lastStand) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; }
+     }
+-    if (this.v >= 94 && SPEED_OFF && !this.soloPvp()) ids = dropSpdOnly(ids); // v94 GK3-03: salt Hız hamlesi öbür kiplerde de elenir
++    if (false) ids = dropSpdOnly(ids); // v94 GK3-03: salt Hız hamlesi öbür kiplerde de elenir
+     const ratio = a => a.hp / a.maxHp;
+     const byCd = (a, b) => SKILLS[b].cd - SKILLS[a].cd;
+     const of = kind => ids.filter(id => kindOf(SKILLS[id]) === kind).sort(byCd);
+@@ -761,7 +761,7 @@ export class Battle {
+     const allies = this.allies(u), foes = this.foes(u), v2 = this.v >= 2;
+     let ids = this.usable(u).filter(id => !v2 || this.aiOk(u, id, allies, foes));
+     if (this.soloPvp() && SPEED_OFF) { const inert = f => f.k === 'st' && ['spdUp', 'spdDown', 'taunt', 'provoked'].includes(f.s); const live = ids.filter(id => !SKILLS[id].fx.every(inert)); if (live.length) ids = live; }
+-    else if (this.v >= 94 && SPEED_OFF) ids = dropSpdOnly(ids); // v94 GK3-03
++    else if (false) ids = dropSpdOnly(ids); // v94 GK3-03
+     if (this.v >= 3 && (this.calm?.[u.id] || 0) >= 2) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; }
+     if (this.race && u.side === 'A' && allies.every(a => a.hp / a.maxHp >= RACE_HP)) { const hit = ids.filter(id => SKILLS[id].fx.some(f => f.k === 'dmg' || f.k === 'det')); if (hit.length) ids = hit; } // v91 yarış disiplini
+     if (!ids.length) return null;
+diff --git a/../A0/oyun-son/shared/hero.js b/./oyun-son/shared/hero.js
+index fc62462..9df487c 100644
+--- a/../A0/oyun-son/shared/hero.js
++++ b/./oyun-son/shared/hero.js
+@@ -203,7 +203,7 @@ const PATH_MODS = ['dotPct', 'shieldPct', 'cutIgnore', 'elPct', 'tmKill', 'critB
+ function pathMods(m) { const out = {}; for (const k of PATH_MODS) if (m[k]) out[k] = m[k]; return out; }
+ // PvP tek kahramanla dövüşülür: eski (dört kişilik) kayıtlarda ve yapay rakipte en güçlü birim seçilir
+ export const soloUnits = units => (!Array.isArray(units) || units.length <= 1 ? units : [units.reduce((a, u) => (power(u) > power(a) ? u : a))]);
+-export const power = u => Math.round(u.maxHp * 0.1 + (u.atk + u.mag) * 2 + u.def * 1.5 + (HIZ_ASKIDA ? 100 : u.spd)); // V7 GK3-03: Hız askıdayken güç puanına sabit katkı (battle.js SPD_FLAT)
++export const power = u => Math.round(u.maxHp * 0.1 + (u.atk + u.mag) * 2 + u.def * 1.5 + u.spd); // V7 GK3-03: Hız askıdayken güç puanına sabit katkı (battle.js SPD_FLAT)
+ 
+ // Görünüm için: sağ eldeki silahın 3D türü, artısı ve nadirliği (g: 0 Standart, 1 Nadir, 2 Eşsiz; artılı silahın parıltı rengi)
+ export function weaponModel(p, id) {
+diff --git a/../A0/oyun-son/shared/items.js b/./oyun-son/shared/items.js
+index 810f794..8ef5861 100644
+--- a/../A0/oyun-son/shared/items.js
++++ b/./oyun-son/shared/items.js
+@@ -694,7 +694,7 @@ const subRoll = (k, t, r) => { const v = SUBS[k].v(t) * (0.8 + 0.4 * r); return
+ export function subsOf(it) {
+   const B = itemBase(it.b), n = B ? SUB_N[gi(it)] : 0;
+   if (!n || (it.id == null && !Number.isInteger(it.x))) return []; // önizleme (kimliksiz, tohumsuz) eşyada yan stat henüz yok
+-  const rand = subRng(seedOf(it)), pool = (it.sv || 0) >= 2 && HIZ_ASKIDA ? SUB_KEYS.filter(k => k !== 'spd') : [...SUB_KEYS], out = [];
++  const rand = subRng(seedOf(it)), pool = false ? SUB_KEYS.filter(k => k !== 'spd') : [...SUB_KEYS], out = [];
+   for (let i = 0; i < n && pool.length; i++) { const k = pool.splice(Math.floor(rand() * pool.length), 1)[0]; out.push({ k, v: subRoll(k, B.tier, rand()), up: 0, at: [] }); }
+   const ups = SUB_UP.filter(x => (it.p || 0) >= x).length;
+   for (let i = 0; i < SUB_UP.length; i++) { const s = out[Math.floor(rand() * out.length)], r = rand(); if (i < ups) { s.v = SUB_FLAT.includes(s.k) ? s.v + subRoll(s.k, B.tier, r) : r4(s.v + subRoll(s.k, B.tier, r)); s.up++; s.at.push(SUB_UP[i]); } }

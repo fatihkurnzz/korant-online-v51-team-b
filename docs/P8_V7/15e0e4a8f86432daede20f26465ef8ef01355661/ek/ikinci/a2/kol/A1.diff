@@ -1,0 +1,13 @@
+diff --git a/../A0/oyun-son/shared/hero.js b/./oyun-son/shared/hero.js
+index fc62462..5a23c52 100644
+--- a/../A0/oyun-son/shared/hero.js
++++ b/./oyun-son/shared/hero.js
+@@ -118,7 +118,7 @@ export const gearItems = (p, hid) => { const L = Object.values(p.heroes[srcId(p,
+ export const OFF_ATK = 0.5; // Sol el silahının payı (V7 K-01): Savaşçı ve Rahipte atk/mag/pdmg, Suikastçıda yalnız pdmg
+ // Sınıfa göre sol el silahının yarıya inen statları (kullanıcı onayı K-01 C-revize, 14.12.2026). Suikastçının çift hançer
+ // saldırısı ölçülmeden kısılmaz; yalnız sabit element hasarı (pdmg) yarıya iner. Büyücünün sol el silahı yoktur.
+-export const OFF_KEYS = { warrior: ['atk', 'mag', 'pdmg'], priest: ['atk', 'mag', 'pdmg'], rogue: ['pdmg'] };
++export const OFF_KEYS = { warrior: ['atk'] };
+ // İki elle kavrama (Korant v91): sol el BOŞKEN sağ eldeki tek el silahı iki elle kavranır; silahın saldırı ve büyü değeri
+ // sol el payı kadar (×(1 + GRIP)) artar. Kalkan ya da ikinci silah takılıysa işlemez. Eşya ve karakter ekranında görünür.
+ export const GRIP = 0.5;
