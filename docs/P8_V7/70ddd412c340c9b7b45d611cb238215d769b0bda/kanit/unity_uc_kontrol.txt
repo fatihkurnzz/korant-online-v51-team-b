@@ -1,0 +1,47 @@
+SHA 70ddd412c340c9b7b45d611cb238215d769b0bda
+== 1 js_esitle
+rc_esitle=0
+js_esitle --denetle: 80 dosya güncel
+rc_denetle=0
+diff_sonrasi=0
+== 2 efekt
+efekt_eslemesi.json güncel (476 anahtar, 65 tanım, 22 şerit)
+rc_efekt=0
+== 3 dotnet
+  Jint süresi: 3751 ms
+SONUÇ: GEÇTİ (hepsi bit bit aynı)
+rc_MotorTest=0
+143530 denetim, 7.1 sn
+SONUÇ: GEÇTİ
+rc_SavasTest=0
+2738 denetim, 0 hata (3.0 sn)
+SONUÇ: GEÇTİ
+rc_EfektTest=0
+Passed!  - Failed:     0, Passed:   189, Skipped:     0, Total:   189, Duration: 395 ms - ArayuzTest.dll (net8.0)
+rc_ArayuzTest=0
+Passed!  - Failed:     0, Passed:    56, Skipped:     0, Total:    56, Duration: 555 ms - SavasArayuzTest.dll (net8.0)
+rc_SavasArayuzTest=0
+== önceki koşu 83c66c0c (efekt eşlemesi bayat) ==
+SHA 83c66c0ca094c038d53b41d754ee299ab99a58e8
+== 1 js_esitle
+rc_esitle=0
+js_esitle --denetle: 80 dosya güncel
+rc_denetle=0
+diff_sonrasi=27
+== 2 efekt
+efekt_eslemesi.json güncel değil: node unity/tools/EfektTest/efekt_eslemesi.mjs
+rc_efekt=0
+== 3 dotnet
+  Jint süresi: 3626 ms
+SONUÇ: GEÇTİ (hepsi bit bit aynı)
+rc_MotorTest=0
+143530 denetim, 8.4 sn
+SONUÇ: GEÇTİ
+rc_SavasTest=0
+2738 denetim, 1 hata (4.4 sn)
+SONUÇ: KALDI
+rc_EfektTest=1
+Passed!  - Failed:     0, Passed:   189, Skipped:     0, Total:   189, Duration: 820 ms - ArayuzTest.dll (net8.0)
+rc_ArayuzTest=0
+Passed!  - Failed:     0, Passed:    56, Skipped:     0, Total:    56, Duration: 550 ms - SavasArayuzTest.dll (net8.0)
+rc_SavasArayuzTest=0

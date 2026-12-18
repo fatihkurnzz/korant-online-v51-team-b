@@ -1,0 +1,21 @@
+NEON-V3-01 yeniden üretme denemeleri (Fable geliştirici kanıtı; bağımsız değil)
+Ortam: Chromium (Playwright), 667x375, hasTouch, yerel kip, yeni Elentha (sancak) karakteri; sunulan paket: e9ad90a2 + bu adayın kalıcılık/CSS değişiklikleri (pk-oyun-cac1f8e698), fx.js koruması öncesi.
+Betikler: scratchpad oto12.js / ototog.js / ototog2.js (test/tarayici/ilerleme.js bekçisiyle; zaman tavanı yok)
+
+== tog_low.json
+  1-1 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-3 tamam= True zafer= True js_hata= 0
+== tog_high.json
+  1-1 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-3 tamam= True zafer= True js_hata= 0
+== tog_og.json
+  1-1 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+  1-2 tamam= True zafer= True js_hata= 0
+
+Ek koşular (aynı oturum): dd_oto=1 hız 3 öğretici atlanmış 1-1,1-2,1-2 → zafer, hata 0; OGRETICI=1 → zafer, hata 0; OGRETICI=1 HIZ=1 1-1,1-2x3,1-3 → zafer, hata 0; aç/kapa TOG=400 hız 1 ve 3 (1-1,1-2,1-2,1-3) → zafer, hata 0.
+Sonuç: yeniden üretilemedi. Hata satırı (fa0c9c20 paketi pk-oyun-81bdbaaa3c.js:330) fx.js modülüne düşüyor; o satırdaki .position erişimlerinden korumasız olanı yalnız orientAlong (şimşek levhası). 83c66c0c'de orientAlong eksik levha/uç noktada döner.

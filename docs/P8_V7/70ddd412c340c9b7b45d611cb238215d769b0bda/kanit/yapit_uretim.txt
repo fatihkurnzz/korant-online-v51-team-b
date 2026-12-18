@@ -1,0 +1,17 @@
+SHA 83c66c0ca094c038d53b41d754ee299ab99a58e8
+uret rc=0
+parti rc=0
+dogrula rc=0
+BITTI
+HEPSI
+
+   "img/p35/v16-ortak.webp"
+  ]
+ },
+ "belge": "docs/fable/YAPIT_DERLEMESI.md tabloları güncellendi"
+}
+   "MiB": 46.88
+  }
+ ],
+ "not": "parti_*.json yayım listeleridir, yapıtın kendisine gönderilmez (hiçbir partide yer almaz)."
+}
