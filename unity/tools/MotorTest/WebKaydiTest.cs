@@ -52,7 +52,11 @@ static class WebKaydiTest
         int toz=eski.GetProperty("toz").GetInt32();
         long ilkGiris=t+6000;
         Kontrol(aday.KarakterSayisi==(v==1?1:3) && aday.Json==ornek.GetProperty("aday").GetString(),"Geçici dünya v"+v);
-        if(v==1) await YazmaHatasi(aday,mod,t);
+        if(v==1)
+        {
+            await YazmaHatasi(aday,mod,t);
+            await IkinciTasimaHatasi(aday,mod);
+        }
         string yol=Path.Combine(Path.GetTempPath(),"korant-web-"+Guid.NewGuid().ToString("N"));
         var d=await YerelDunya.Ac(yol,mod);
         long e=d.YeniEkran();
@@ -69,6 +73,7 @@ static class WebKaydiTest
             await d.Kapat();
             Kontrol(await ilk==AktarimSonucu.Aktarildi && await tekrar==AktarimSonucu.AyniKayit,"Çift aktarım");
             Kontrol(Oku()==aday.Json,"İlk yazım");
+            await IlkGirisOncesi(yol,aday,mod,t,ornek.GetProperty("liste").GetString());
             for(int i=0;i<2;i++)
             {
                 d=await YerelDunya.Ac(yol,mod);
@@ -152,6 +157,35 @@ static class WebKaydiTest
         finally { await d.Kapat(); Directory.Delete(yol,true); }
     }
 
+    static async Task IlkGirisOncesi(string yol,WebKaydi aday,Dictionary<string,string> mod,long t,string liste)
+    {
+        // İçe aktarımın hemen ardından, ilk ping veya göçten önce tek yuva kaybolabilir.
+        var yuvalar=Directory.GetFiles(yol,"*.v51");
+        Kontrol(yuvalar.Length==2,"İlk giriş öncesinde iki yerel yuva bekleniyor");
+        foreach(string bozuk in yuvalar)
+        {
+            string kopya=Directory.CreateDirectory(Path.Combine(yol,Path.GetFileName(bozuk)+".kontrol")).FullName;
+            foreach(string f in yuvalar)
+            {
+                string hedef=Path.Combine(kopya,Path.GetFileName(f));
+                if(f==bozuk) File.WriteAllText(hedef,"yarım");
+                else File.Copy(f,hedef);
+            }
+            using(var depo=new YerelDepo(kopya))
+                Kontrol(depo.Oku()==aday.Json && depo.Yedekten,"İlk girişten önce yedekteki dünya değişti");
+            var d=await YerelDunya.Ac(kopya,mod);
+            try
+            {
+                var id=d.YeniEkran();
+                Kontrol(d.YedektenAcildi && await d.Aktar(id,aday)==AktarimSonucu.AyniKayit,"Yedekte çift aktarım");
+                var kart=await d.Hesap(id,"char.list","{}",t,123);
+                Kontrol(kart.Tamam && kart.SonucJson==liste,"Tek yuvadan karakterler");
+            }
+            finally { await d.Kapat(); }
+        }
+        Console.WriteLine($"T10/T35 · Web v{aday.Surum} · İlk giriş öncesi iki ayrı yuva kaybında tam dünya ve kartlar GEÇTİ");
+    }
+
     static async Task YazmaHatasi(WebKaydi aday,Dictionary<string,string> mod,long t)
     {
         string yol=Path.Combine(Path.GetTempPath(),"korant-kesinti-"+Guid.NewGuid().ToString("N"));
@@ -177,6 +211,23 @@ static class WebKaydiTest
             await d.Kapat();
             using(var depo=new YerelDepo(yol)) Kontrol(depo.Oku()==once,"Yazım hatasında yedek");
             Directory.Delete(gecici);
+
+            // İlk kopya yazılabilirken ikinci kopyayı engelle. Hiçbir yuva yayımlanmamalı.
+            string mevcut=Directory.GetFiles(yol,"*.v51").Single();
+            var onceki=File.ReadAllBytes(mevcut);
+            Directory.CreateDirectory(mevcut+".tmp");
+            d=await YerelDunya.Ac(yol,mod);
+            try
+            {
+                await d.Aktar(d.YeniEkran(),aday);
+                throw new Exception("Eksik ikinci kopya başarı sayıldı");
+            }
+            catch(Exception hata) when(hata is UnauthorizedAccessException || hata is IOException) { }
+            Kontrol(!d.YazimiBekle(250),"Yazım hatası görünmedi");
+            await d.Kapat();
+            Kontrol(Directory.GetFiles(yol,"*.v51").Length==1 && File.ReadAllBytes(mevcut).SequenceEqual(onceki)
+                && !File.Exists(gecici),"İkinci kopya hatasında önceki dosya veya geçici alan");
+            Directory.Delete(mevcut+".tmp");
             File.WriteAllText(gecici,"yarım");
             d=await YerelDunya.Ac(yol,mod);
             Kontrol(await d.Aktar(d.YeniEkran(),aday)==AktarimSonucu.Aktarildi,"Yarım aktarımdan dönüş");
@@ -184,6 +235,29 @@ static class WebKaydiTest
             using var son=new YerelDepo(yol);
             Kontrol(son.Oku()==aday.Json,"Yarım aktarımdan sonra kayıt");
             Console.WriteLine("T10/T35 · yazma engeli, sağlam yuvayı koruma ve yarım dosyadan dönüş GEÇTİ");
+        }
+        finally { await d.Kapat(); Directory.Delete(yol,true); }
+    }
+
+    static async Task IkinciTasimaHatasi(WebKaydi aday,Dictionary<string,string> mod)
+    {
+        // Boş bir dünyada ilk taşıma tamamlandıktan sonra ikincisi engelleniyor.
+        string yol=Path.Combine(Path.GetTempPath(),"korant-tasima-"+Guid.NewGuid().ToString("N"));
+        var d=await YerelDunya.Ac(yol,mod);
+        try
+        {
+            string engel=Directory.CreateDirectory(Path.Combine(yol,"dunya1.v51")).FullName;
+            try
+            {
+                await d.Aktar(d.YeniEkran(),aday);
+                throw new Exception("İkinci taşıma hatası başarı sayıldı");
+            }
+            catch(Exception hata) when(hata is UnauthorizedAccessException || hata is IOException) { }
+            await d.Kapat();
+            Directory.Delete(engel);
+            using var depo=new YerelDepo(yol);
+            Kontrol(depo.Oku()==aday.Json && !Directory.GetFiles(yol,"*.tmp").Any(),"İlk yayımlanan kopya");
+            Console.WriteLine("T10/T35 · İkinci taşıma hatasında başarı yok, yayımlanan ilk kopya eksiksiz GEÇTİ");
         }
         finally { await d.Kapat(); Directory.Delete(yol,true); }
     }

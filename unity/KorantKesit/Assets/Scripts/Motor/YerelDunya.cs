@@ -80,7 +80,7 @@ namespace Korant.Motor
                 motor.DepoYukle(aday.Json);
                 if(motor.DepoJson()!=aday.Json) throw new InvalidDataException("Aktarılan kayıt uyuşmuyor.");
                 return AktarimSonucu.Aktarildi;
-            });
+            }, ilkAktarim:true);
         }
 
         public Task<YerelSavas> SavasOku(long id, int oyuncu)
@@ -119,7 +119,7 @@ namespace Korant.Motor
                 return motor.Nonce(r.SonucJson);
             });
 
-        Task<T> Sirala<T>(long id, Func<T> islem)
+        Task<T> Sirala<T>(long id, Func<T> islem, bool ilkAktarim=false)
         {
             lock (kilit)
             {
@@ -136,7 +136,7 @@ namespace Korant.Motor
                         string yeni = motor.DepoJson();
                         if (yeni != kayit)
                         {
-                            depo.Yaz(yeni);
+                            depo.Yaz(yeni,ilkAktarim);
                             kayit = yeni;
                         }
                         return yanit;

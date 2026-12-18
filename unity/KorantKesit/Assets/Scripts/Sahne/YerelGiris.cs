@@ -312,7 +312,19 @@ namespace Korant.Sahne
         {
             if(kapandi) return;
             Debug.LogError("Yerel dünya: "+e.GetType().Name);
-            if(dunya==null && (e is InvalidDataException || e is NotSupportedException))
+            if(aktarKutu && aktarKutu.activeSelf)
+            {
+                adayKayit=null;
+                tuslar.gameObject.SetActive(false);
+                isim.text="Aktarım doğrulanamadı";
+                isim.rectTransform.anchorMin=new Vector2(.15f,.89f);
+                isim.rectTransform.anchorMax=new Vector2(.85f,.99f);
+                durum.rectTransform.anchorMin=new Vector2(.08f,.28f);
+                durum.rectTransform.anchorMax=new Vector2(.92f,.72f);
+                durum.text="Kaynak dosyan korundu. Uygulama verilerini silme.\n"+
+                    "Boş alanı kontrol et. Oyunu yeniden açıp karakterlerine bak.";
+            }
+            else if(dunya==null && (e is InvalidDataException || e is NotSupportedException))
             {
                 tuslar.gameObject.SetActive(false);
                 isim.text="Kayıt açılamadı";

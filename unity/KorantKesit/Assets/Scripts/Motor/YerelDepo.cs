@@ -62,32 +62,91 @@ namespace Korant.Motor
             return son;
         }
 
-        public void Yaz(string json)
+        // İlk web aktarımında eski yuva boş dünyayı içerebilir. İki geçici
+        // kopyayı da doğrulamadan mevcut dosyalara dokunma.
+        public void Yaz(string json, bool ilkAktarim=false)
         {
             int n = Utf8.GetByteCount(json);
             if (n == 0 || n > Sinir) throw new InvalidDataException("Kayıt boyutu sınır dışında.");
             int yeni = etkin == 0 ? 1 : 0;
             long no = checked(sira + 1);
-            using var bellek = new MemoryStream(n + 52);
+            long son = ilkAktarim ? checked(no + 1) : no;
+            // İki yuva için aynı gövdeyi kullan. Yalnız sıra ve özeti değişir.
+            var veri = new byte[n + 52];
+            using var bellek = new MemoryStream(veri);
             using var w = new BinaryWriter(bellek, Utf8, true);
             w.Write(0x31354B44);
             w.Write(Surum);
-            w.Write(no);
+            bellek.Position = 16;
             w.Write(n);
-            w.Write(Utf8.GetBytes(json));
+            Utf8.GetBytes(json, 0, json.Length, veri, 20);
             using var h = SHA256.Create();
-            w.Write(h.ComputeHash(bellek.GetBuffer(), 0, n + 20));
-            string hedef = Yol(yeni), gecici = hedef + ".tmp";
-            using (var f = new FileStream(gecici, FileMode.Create, FileAccess.Write, FileShare.None))
+            void Hazirla(int yuva, long numara, ref string acilan)
             {
-                f.Write(bellek.GetBuffer(), 0, n + 52);
-                f.Flush(true);
+                bellek.Position = 8;
+                w.Write(numara);
+                bellek.Position = n + 20;
+                w.Write(h.ComputeHash(veri, 0, n + 20));
+                string yol = Yol(yuva) + ".tmp";
+                using (var f = new FileStream(yol, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    acilan = yol;
+                    f.Write(veri, 0, veri.Length);
+                    f.Flush(true);
+                }
+                if (ilkAktarim) Dogrula(yol, veri);
             }
-            // Önceki başarılı yuva bu döngüde hiçbir zaman silinmez.
+
+            string ilk = null, ikinci = null;
+            try
+            {
+                Hazirla(yeni, no, ref ilk);
+                if (ilkAktarim) Hazirla(1 - yeni, son, ref ikinci);
+                // Önce etkin olmayan yuvayı tamamla. İkinci taşıma kesilirse
+                // ilk dosya tek başına aynı karakterleri ve açık savaşı taşır.
+                YuvayaTasi(yeni, no);
+                if (ilkAktarim) YuvayaTasi(1 - yeni, son);
+            }
+            catch
+            {
+                // Alan yetersizse yalnız bu işlemde açtığımız geçici dosyaları kaldır.
+                GeciciSil(ilk);
+                GeciciSil(ikinci);
+                throw;
+            }
+        }
+
+        static void GeciciSil(string yol)
+        {
+            if (yol == null) return;
+            try { File.Delete(yol); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+
+        void YuvayaTasi(int yuva, long no)
+        {
+            string hedef = Yol(yuva);
             File.Delete(hedef);
-            File.Move(gecici, hedef);
-            etkin = yeni;
+            File.Move(hedef + ".tmp", hedef);
+            etkin = yuva;
             sira = no;
+        }
+
+        static void Dogrula(string yol, byte[] beklenen)
+        {
+            using var f = File.OpenRead(yol);
+            const string hata = "Aktarım kopyası doğrulanamadı.";
+            if (f.Length != beklenen.Length) throw new IOException(hata);
+            var parca = new byte[Math.Min(65536, beklenen.Length)];
+            for (int i = 0; i < beklenen.Length;)
+            {
+                int adet = f.Read(parca, 0, Math.Min(parca.Length, beklenen.Length - i));
+                if (adet == 0) throw new IOException(hata);
+                for (int j = 0; j < adet; j++)
+                    if (parca[j] != beklenen[i + j]) throw new IOException(hata);
+                i += adet;
+            }
         }
 
         public void Dispose() => kilit.Dispose();
