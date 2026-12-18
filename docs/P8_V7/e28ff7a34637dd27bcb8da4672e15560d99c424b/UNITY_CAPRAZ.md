@@ -1,6 +1,6 @@
 # Unity çapraz inceleme — `unity/v51-astra-27d44a44` @ `6456a881c3e1770062e822b72c0bbfae95f9f278` (salt okunur)
 
-Tarih: 18.12.2026. Fable geliştirici çapraz incelemesi; bağımsız kabul kararı değildir. Rapor yalnız bu Unity SHA için geçerlidir. Web adayı `83c66c0c` altı paylaşılan dosyayı daha değiştirdi (`anagorev, bots, coop, kitsecici, nobet, rng`); UC-01 eşitlemesi bunları da almalıdır.
+Tarih: 18.12.2026. Fable geliştirici çapraz incelemesi; bağımsız kabul kararı değildir. Rapor yalnız bu Unity SHA için geçerlidir. Web adayı `e28ff7a3` (düzeltmeler `83c66c0c`) altı paylaşılan dosyayı daha değiştirdi (`anagorev, bots, coop, kitsecici, nobet, rng`) ve `js/fx.js` ile efekt eşlemesi özetini yeniledi; UC-01 eşitlemesi bunları da almalıdır.
 
 ## 1. İncelenen tam SHA ve klon doğrulaması
 

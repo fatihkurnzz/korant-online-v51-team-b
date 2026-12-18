@@ -1,0 +1,45 @@
+{
+ "race": "ocak",
+ "tutOnce": [
+  {
+   "s": 0,
+   "end": null,
+   "f": {},
+   "sv": 2
+  }
+ ],
+ "tutSonra": [
+  {
+   "s": 3,
+   "end": null,
+   "f": {},
+   "sv": 2
+  }
+ ],
+ "adimBaskent": "Şaman Yashka Adım 4/13 İlk av Birkaç yaratık daha kes (0/3): sağ alttaki SAVAŞ düğmesine dokun, Sefer’i seç.",
+ "adimSefer": "Şaman Yashka Adım 4/13 İlk av Sıradaki aşamaya (1.1) dokun.",
+ "olcum": {
+  "pencere": "sefer",
+  "baslik": "SEFER\n0\n120\n✕",
+  "x": [
+   643,
+   22
+  ],
+  "yigin": [
+   "div.tblk",
+   "button.x",
+   "header",
+   "div.frame"
+  ],
+  "ustKatmanMi": true,
+  "delik": [
+   492,
+   318,
+   170,
+   54
+  ]
+ },
+ "kapandi": true,
+ "adimSonra": "Şaman Yashka Adım 4/13 İlk av Birkaç yaratık daha kes (0/3): sağ alttaki SAVAŞ düğmesine dokun, Sefer’i seç.",
+ "err": []
+}
