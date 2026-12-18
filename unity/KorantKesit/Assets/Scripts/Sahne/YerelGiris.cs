@@ -172,6 +172,9 @@ namespace Korant.Sahne
                 }
                 Fon();
             }
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if(!kapandi && belgeIstegi!=null && Geri()) { BelgeIptal(); return; }
+#endif
             if (!mesgul && !kapandi && Geri() && !GeriYazida())
             {
                 if(sesPaneli!=null && sesPaneli.activeSelf) { SesKapat(); return; }
@@ -398,6 +401,9 @@ namespace Korant.Sahne
         void OnDestroy()
         {
             kapandi=true;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            BelgeIptal();
+#endif
             toren.Vazgec();
             ZaferKapat();
             KarsilasmaKapat();

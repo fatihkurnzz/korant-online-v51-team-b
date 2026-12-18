@@ -4,8 +4,12 @@ import android.app.Activity;
 import android.app.Fragment;
 import android.content.ContentResolver;
 import android.content.Intent;
+import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,8 +17,8 @@ import java.io.InputStream;
 // Yalnız sistem seçicisinde oyuncunun açtığı belge. Kalıcı izin, dosya yolu ve günlük yok.
 public final class KorantDosya extends Fragment {
     private static final int SEC = 51;
-    private volatile int durum;
-    private byte[] veri;
+    private final BelgeOkuma okuma = new BelgeOkuma();
+    private final CancellationSignal sinyal = new CancellationSignal();
     private int sinir;
     private boolean yanit;
 
@@ -23,9 +27,11 @@ public final class KorantDosya extends Fragment {
         final KorantDosya f = new KorantDosya();
         f.sinir = sinir;
         a.runOnUiThread(() -> {
+            if (a.isFinishing() || a.isDestroyed()) { f.okuma.bitir(-2); return; }
+            if (f.durum() != 0) return;
             try {
                 a.getFragmentManager().beginTransaction().add(f, "KorantDosya").commit();
-            } catch (RuntimeException e) { f.durum = -1; }
+            } catch (RuntimeException e) { f.okuma.bitir(-1); }
         });
         return f;
     }
@@ -33,7 +39,7 @@ public final class KorantDosya extends Fragment {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         // Süreç yeniden kurulmuşsa eski seçimi canlandırma.
-        if (state != null || sinir <= 0) { kapat(-2); return; }
+        if (state != null || sinir <= 0 || durum() != 0) { kapat(-2); return; }
         setRetainInstance(true);
         Intent i = new Intent("android.intent.action.OPEN_DOCUMENT");
         i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -46,46 +52,117 @@ public final class KorantDosya extends Fragment {
 
     @Override public void onActivityResult(int request, int result, Intent data) {
         if (request != SEC) { super.onActivityResult(request, result, data); return; }
+        if (yanit || durum() != 0) return;
         if (result != Activity.RESULT_OK) { kapat(-2); return; }
         final Uri uri = data == null ? null : data.getData();
         if (uri == null || !"content".equals(uri.getScheme()) || getActivity() == null) {
             kapat(-1);
             return;
         }
-        final ContentResolver resolver = getActivity().getContentResolver();
+        final ContentResolver resolver = getActivity().getApplicationContext().getContentResolver();
         kapat(0);
-        new Thread(() -> {
-            try (InputStream in = resolver.openInputStream(uri);
-                 ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-                if (in == null) throw new IOException();
-                byte[] buf = new byte[16384];
-                int n;
-                while ((n = in.read(buf)) != -1) {
-                    if (n > sinir - out.size()) { durum = -3; return; }
-                    out.write(buf, 0, n);
-                }
-                veri = out.toByteArray();
-                durum = 1;
-            } catch (IOException | RuntimeException e) { durum = -1; }
-        }, "KorantDosya").start();
+        oku(resolver, uri, sinyal, okuma, sinir);
+    }
+
+    // Geciken belge sağlayıcısı Activity veya Fragment nesnesini tutmasın.
+    private static void oku(ContentResolver resolver, Uri uri, CancellationSignal sinyal,
+                            BelgeOkuma okuma, int sinir) {
+        new Thread(() -> okuma.oku(() -> {
+            AssetFileDescriptor fd = resolver.openAssetFileDescriptor(uri, "r", sinyal);
+            if (fd == null) throw new IOException();
+            try { return fd.createInputStream(); }
+            catch (IOException | RuntimeException e) { fd.close(); throw e; }
+        }, sinir), "KorantDosya").start();
     }
 
     private void kapat(int sonuc) {
         yanit = true;
-        durum = sonuc;
+        if (sonuc != 0) okuma.bitir(sonuc);
         if (getFragmentManager() != null)
             getFragmentManager().beginTransaction().remove(this).commitAllowingStateLoss();
     }
 
     @Override public void onDestroy() {
-        if (!yanit) durum = -2;
+        if (!yanit) okuma.bitir(-2);
         super.onDestroy();
     }
 
-    public int durum() { return durum; }
-    public byte[] al() {
+    public void vazgec() {
+        okuma.iptal(sinyal::cancel);
+        new Handler(Looper.getMainLooper()).post(() -> { if (!yanit) kapat(-2); });
+    }
+
+    public int durum() { return okuma.durum(); }
+    public byte[] al() { return okuma.al(); }
+}
+
+// İptal, geç gelen açılış/okuma sonucu veya kapatma hatası ile geri alınamaz.
+final class BelgeOkuma {
+    interface Kaynak { InputStream ac() throws IOException; }
+    private volatile int durum;
+    private byte[] veri;
+    private InputStream acik;
+    private boolean basladi;
+
+    int durum() { return durum; }
+
+    synchronized void bitir(int kod) {
+        if (durum == 0) durum = kod;
+    }
+
+    synchronized byte[] al() {
         byte[] b = veri;
         veri = null;
         return b;
+    }
+
+    void iptal(Runnable durdur) {
+        final InputStream in;
+        synchronized (this) {
+            if (durum < 0) return;
+            veri = null;
+            durum = -2;
+            if (!basladi) return;
+            in = acik;
+        }
+        // Android sağlayıcısının cancel veya close çağrısı ana iş parçacığını bekletmesin.
+        new Thread(() -> {
+            try { durdur.run(); } catch (RuntimeException e) { }
+            if (in != null) try { in.close(); } catch (IOException | RuntimeException e) { }
+        }, "KorantDosyaIptal").start();
+    }
+
+    void oku(Kaynak kaynak, int sinir) {
+        synchronized (this) {
+            if (basladi || durum != 0) return;
+            basladi = true;
+        }
+        try {
+            byte[] sonuc;
+            try (InputStream in = kaynak.ac()) {
+                if (in == null) throw new IOException();
+                synchronized (this) {
+                    if (durum != 0) return;
+                    acik = in;
+                }
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                while (durum == 0) {
+                    int n = in.read(buf);
+                    if (n == -1) break;
+                    if (n == 0) throw new IOException();
+                    if (n > sinir - out.size()) { bitir(-3); return; }
+                    out.write(buf, 0, n);
+                }
+                if (durum != 0) return;
+                sonuc = out.toByteArray();
+            }
+            synchronized (this) {
+                if (durum != 0) return;
+                veri = sonuc;
+                durum = 1;
+            }
+        } catch (IOException | RuntimeException e) { bitir(-1); }
+        finally { synchronized (this) { acik = null; basladi = false; } }
     }
 }
