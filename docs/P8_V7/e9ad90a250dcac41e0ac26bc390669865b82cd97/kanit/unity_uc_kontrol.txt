@@ -1,0 +1,34 @@
+SHA e9ad90a250dcac41e0ac26bc390669865b82cd97
+== 1 js_esitle
+rc_esitle=0
+js_esitle --denetle: 80 dosya güncel
+rc_denetle=0
+diff_sonrasi=26
+== 2 efekt
+efekt_eslemesi.json güncel (476 anahtar, 65 tanım, 22 şerit)
+rc_efekt=0
+== 3 dotnet
+  Jint süresi: 2961 ms
+
+SONUÇ: GEÇTİ (hepsi bit bit aynı)
+rc_MotorTest=0
+
+143530 denetim, 5.4 sn
+SONUÇ: GEÇTİ
+rc_SavasTest=0
+
+2738 denetim, 0 hata (2.2 sn)
+SONUÇ: GEÇTİ
+rc_EfektTest=0
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   189, Skipped:     0, Total:   189, Duration: 228 ms - ArayuzTest.dll (net8.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+rc_ArayuzTest=0
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    56, Skipped:     0, Total:    56, Duration: 323 ms - SavasArayuzTest.dll (net8.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+rc_SavasArayuzTest=0
+bulut_rc=0
+TAMAM

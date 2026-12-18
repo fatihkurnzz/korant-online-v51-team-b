@@ -1,0 +1,133 @@
+{
+ "kimlik": {
+  "tur": "Yapıt derlemesi",
+  "surum": "V51 · motor 94",
+  "commit": "e9ad90a",
+  "commit_tam": "e9ad90a250dcac41e0ac26bc390669865b82cd97",
+  "kaynak_sha256": "f16773896702ce87d40d879d76ac3c0bc2441a50a80f040fdbac87f3a251c1a1",
+  "kaynak_kisa": "f16773896702",
+  "kaynak_dosya": 661
+ },
+ "manifest_sha256": "69126a47ba9f647a997d3a7f9eba165d79250e379eed739c2c069e0d3f175820",
+ "sonuc": [
+  {
+   "race": "sancak",
+   "boyut": "1280x800",
+   "kip": "normal",
+   "gecti": true,
+   "sure_sn": 177.2,
+   "pve": true,
+   "meydan": true,
+   "hata": {
+    "konsol": 0,
+    "js": 0,
+    "csp": 0,
+    "ag": 0,
+    "dis": 0,
+    "http": 0
+   }
+  },
+  {
+   "race": "ocak",
+   "boyut": "1280x800",
+   "kip": "normal",
+   "gecti": true,
+   "sure_sn": 127.7,
+   "pve": true,
+   "meydan": true,
+   "hata": {
+    "konsol": 0,
+    "js": 0,
+    "csp": 0,
+    "ag": 0,
+    "dis": 0,
+    "http": 0
+   }
+  },
+  {
+   "race": "sancak",
+   "boyut": "667x375",
+   "kip": "normal",
+   "gecti": true,
+   "sure_sn": 110,
+   "pve": true,
+   "meydan": true,
+   "hata": {
+    "konsol": 0,
+    "js": 0,
+    "csp": 0,
+    "ag": 0,
+    "dis": 0,
+    "http": 0
+   }
+  },
+  {
+   "race": "ocak",
+   "boyut": "667x375",
+   "kip": "normal",
+   "gecti": true,
+   "sure_sn": 102.7,
+   "pve": true,
+   "meydan": true,
+   "hata": {
+    "konsol": 0,
+    "js": 0,
+    "csp": 0,
+    "ag": 0,
+    "dis": 0,
+    "http": 0
+   }
+  },
+  {
+   "race": "sancak",
+   "boyut": "390x844",
+   "kip": "normal",
+   "gecti": true,
+   "sure_sn": 101.4,
+   "pve": true,
+   "meydan": true,
+   "hata": {
+    "konsol": 0,
+    "js": 0,
+    "csp": 0,
+    "ag": 0,
+    "dis": 0,
+    "http": 0
+   }
+  },
+  {
+   "race": "ocak",
+   "boyut": "390x844",
+   "kip": "normal",
+   "gecti": true,
+   "sure_sn": 114.8,
+   "pve": true,
+   "meydan": true,
+   "hata": {
+    "konsol": 0,
+    "js": 0,
+    "csp": 0,
+    "ag": 0,
+    "dis": 0,
+    "http": 0
+   }
+  },
+  {
+   "race": "ocak",
+   "boyut": "667x375",
+   "kip": "kati",
+   "gecti": true,
+   "sure_sn": 121.4,
+   "pve": true,
+   "meydan": true,
+   "hata": {
+    "konsol": 0,
+    "js": 0,
+    "csp": 0,
+    "ag": 0,
+    "dis": 0,
+    "http": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+SHA e9ad90a250dcac41e0ac26bc390669865b82cd97
+uret rc=0
+parti rc=0
+dogrula rc=0
+BITTI
