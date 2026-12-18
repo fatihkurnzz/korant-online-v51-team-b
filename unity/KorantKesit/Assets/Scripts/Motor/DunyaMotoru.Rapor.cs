@@ -66,7 +66,20 @@ function raporYazici(row) {
 function raporSatirlari(rep,biz,bolum,row) {
   const yaz=raporYazici(row), onlar=biz==='A'?'B':'A';
   if(bolum==='raporTur'){
-    for(const satir of describe(rep,biz)) yaz(satir.x);
+    // Aynı İngilizce adı kullanan farklı sınıflar var. Yalnız hamle başlığını kimlikle çevir.
+    const hamleler=rep.log.filter(e=>e[0]==='s');
+    let i=0;
+    for(const satir of describe(rep,biz)) {
+      let metin=satir.x;
+      if(satir.k==='skill') {
+        const e=hamleler[i++], id=e?.[3], ad=SKILLS[id]?.name;
+        if(!satir.pet && ad && e[1]===satir.n) {
+          const tr=korantBeceriAdi(id,ad);
+          if(tr!==ad) metin=metin.replace(' ('+ad+') →',' ('+tr+') →');
+        }
+      }
+      yaz(metin);
+    }
     return 'Tur kaydı';
   }
   if(bolum==='raporBirim'){
@@ -75,7 +88,8 @@ function raporSatirlari(rep,biz,bolum,row) {
       row((taraf===biz?'Sen':'Rakip')+' · '+toplam.sum.d+' hasar · '+toplam.sum.h+' iyileştirme');
       for(const u of toplam.rows){
         yaz(u.name+' · Sv. '+u.l+(u.x?' · Düştü':''));
-        yaz('Hasar '+u.d+' · Alınan '+u.t+' · İyileştirme '+u.h+' · Kalkan '+u.a+' · Alt edilen '+u.k);
+        yaz('Hasar '+u.d+' · Alınan '+u.t+' · İyileştirme '+u.h);
+        yaz('Kalkan '+u.a+' · Alt edilen '+u.k);
         if(u.pd||u.ph) yaz('Yoldaş payı · Hasar '+(u.pd||0)+' · İyileştirme '+(u.ph||0));
       }
     }

@@ -152,6 +152,8 @@ static class MenuTest
             var odeme=Durum();
             var kart=await Menu("savasOdulu",sonuc);
             var dokum=kart.GetProperty("dokum");
+            Bekle(!dokum.GetProperty("turlar").EnumerateArray().Any(x=>x.GetString().Contains("(Sprint)") ||
+                x.GetString().Contains("(Stroke)")),"İlk sefer Türkçe hamle adları");
             Bekle(dokum.GetProperty("birimler").EnumerateArray().Any(x=>x.GetString().StartsWith("Rakip ·")) &&
                 dokum.GetProperty("turlar").EnumerateArray().Any(x=>x.GetString().Contains("Tur 1")),"İlk seferin dökümü");
             foreach(var (secenek,no) in new[]{("tekrar",1),("devam",2)})

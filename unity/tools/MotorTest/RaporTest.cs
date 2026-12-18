@@ -93,6 +93,21 @@ static class RaporTest
             var kart=Kart(son.SonucJson);
             dokum[id]=kart["dokum"];
             Bekle(dokum[id]!=null && dokum[id]["komut"]==null && kayit==motor.DepoJson(),"Döküm salt okunur");
+            if(dokum.Count==1)
+            {
+                var ornek=sonuc.DeepClone();
+                var rep=ornek["report"];
+                var hamle=rep["log"].AsArray().First(e=>(string)e[0]=="s");
+                rep["units"].AsArray().Single(u=>JsonNode.DeepEquals(u["id"],hamle[2]))["n"]="Sprint";
+                foreach(var (kod,ad) in new[]{("w_k1","Vuruş"),("w_k2","Atılma"),("r_k2","Hızlı Koşu"),
+                    ("p_k2","Çabukluk"),("m_k2","Atik Adım")})
+                {
+                    hamle[3]=kod;
+                    var satirlar=Kart(ornek.ToJsonString())["dokum"]["turlar"].AsArray();
+                    Bekle(satirlar.Any(x=>((string)x).Contains("Sprint ("+ad+")")),"Oyuncu adı ve hamle "+kod);
+                }
+                Console.WriteLine("Döküm · oyuncu adı korundu, beş beceri kimliği Türkçe eşleşti");
+            }
             foreach(string bozuk in new[]{"{}","{\"units\":[],\"log\":[]}","{\"units\":[null],\"log\":[]}"})
             {
                 var eksik=sonuc.DeepClone();
@@ -121,6 +136,7 @@ static class RaporTest
             var tur=Menu(id,Hedef(Bul(oz,"raporTur:")));
             Bekle(Var(tur,"Tur 1") && !Var(tur,"→") && Var(tur,sav?sonuc:zafer?"Zafer":"Savaş bitti"),"Tur kaydı "+sonuc);
             var birim=Menu(id,Hedef(Bul(oz,"raporBirim:")));
+            Bekle(Satirlar(birim).Any(x=>Ad(x).StartsWith("Kalkan ") && Ad(x).Contains(" · Alt edilen ")),"Kalkan değeri");
             if(!sav)
             {
                 Bekle(Satirlar(tur).Select(Ad).SequenceEqual(dokum[id]["turlar"].AsArray().Select(x=>(string)x)) &&
