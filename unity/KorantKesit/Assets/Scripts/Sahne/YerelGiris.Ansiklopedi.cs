@@ -15,8 +15,66 @@ namespace Korant.Sahne
         Text kitapMetni;
         readonly GameObject[] kitapDugme=new GameObject[4];
 
+        GameObject koleksiyonOdul,koleksiyonFiltre;
+        readonly Image[] koleksiyonOran=new Image[ProfilPortresi.EnCok];
+
+        void KoleksiyonKur(Transform p)
+        {
+            koleksiyonOdul=Tus(p,"Koleksiyon ödülleri",.507f,.03f,.324f,Canta.GezintiBoy,
+                ()=>Calistir(()=>HedefAc("koleksiyonOdul")),punto:22);
+            koleksiyonFiltre=Tus(p,"Sadece eksikler",.169f,.03f,.324f,Canta.GezintiBoy,
+                ()=>Calistir(async ()=>{
+                    if(!bolum.StartsWith("kitapGrup:",StringComparison.Ordinal)) return;
+                    string yol=bolum.Substring(0,bolum.Length-1)+(bolum.EndsWith(":1",StringComparison.Ordinal)?"0":"1");
+                    await Getir(yol,true);
+                }),punto:22);
+            koleksiyonOdul.SetActive(false);
+            koleksiyonFiltre.SetActive(false);
+            for(int i=0;i<portreTus.Length;i++)
+            {
+                var bar=Alan(portreTus[i].transform,"İlerleme",.31f,.047f,.63f,.049f);
+                var arka=bar.gameObject.AddComponent<Image>();
+                arka.color=new Color(.065f,.05f,.04f,.93f);
+                arka.raycastTarget=false;
+                var dolu=koleksiyonOran[i]=Alan(bar,"Toplanan",0,0,1,1).gameObject.AddComponent<Image>();
+                dolu.raycastTarget=false;
+                dolu.color=Altin;
+                bar.gameObject.SetActive(false);
+            }
+        }
+
+        void KoleksiyonAltligi()
+        {
+            if(bolum=="kitapKoleksiyon")
+            {
+                var rt=(RectTransform)koleksiyonOdul.transform;
+                rt.anchorMin=new Vector2(.32f,.03f);
+                rt.anchorMax=new Vector2(.68f,.03f+Canta.GezintiBoy);
+                koleksiyonOdul.SetActive(true);
+                dip.text="";
+            }
+            else if(bolum.StartsWith("kitapGrup:",StringComparison.Ordinal))
+            {
+                var rt=(RectTransform)koleksiyonOdul.transform;
+                rt.anchorMin=new Vector2(.507f,.03f);
+                rt.anchorMax=new Vector2(.831f,.03f+Canta.GezintiBoy);
+                koleksiyonOdul.SetActive(true);
+                bool eksik=bolum.EndsWith(":1",StringComparison.Ordinal);
+                TercihGoster(koleksiyonFiltre,eksik?"Tümünü göster":"Sadece eksikler",eksik,true);
+                dip.text="";
+                if(icerik.rows.Length==0 && eksik)
+                {
+                    konu.text+=" · Tamamlandı";
+                    bildirim.text="";
+                }
+            }
+            else if(bolum.StartsWith("kitapRozet:",StringComparison.Ordinal))
+                dip.text="Standart ve Nadir aynı eşya çeşidine aittir.";
+        }
+
         void KitapKur(Transform p)
         {
+            KoleksiyonKur(p);
             var kok=Alan(p,"Ansiklopedi",.055f,.22f,.89f,.59f);
             kitapAlan=kok.gameObject;
             var kapak=Alan(kok,"Kayıt",0,.011f,.30f,.978f);
@@ -40,6 +98,8 @@ namespace Korant.Sahne
 
         void KitapKapat()
         {
+            if(koleksiyonOdul) koleksiyonOdul.SetActive(false);
+            if(koleksiyonFiltre) koleksiyonFiltre.SetActive(false);
             if(!kitapAlan || !kitapAlan.activeSelf) return;
             kitapKaydir.StopMovement();
             kitapMetni.text="";

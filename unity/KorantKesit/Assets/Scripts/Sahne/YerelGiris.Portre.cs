@@ -162,7 +162,16 @@ namespace Korant.Sahne
                 };
                 var resim=portreResim[i];
                 resim.transform.parent.parent.gameObject.SetActive(resimli);
-                yazi.rectTransform.anchorMin=new Vector2(resimli?.31f:.06f,.08f);
+                var oran=koleksiyonOran[i];
+                bool sayac=bolum=="kitapKoleksiyon";
+                oran.transform.parent.gameObject.SetActive(sayac);
+                if(sayac)
+                {
+                    var bar=(RectTransform)oran.transform.parent;
+                    bar.anchorMin=new Vector2(resimli?.31f:.06f,.047f);
+                    oran.rectTransform.anchorMax=new Vector2(Mathf.Clamp01(s.ilerleme),1);
+                }
+                yazi.rectTransform.anchorMin=new Vector2(resimli?.31f:.06f,sayac?.12f:.08f);
                 yazi.alignment=resimli?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;
                 yazi.text=bolum=="profil"?s.ad:s.ad+"\n"+s.etiket;
                 var dugme=tus.GetComponent<Button>();
@@ -188,6 +197,7 @@ namespace Korant.Sahne
             portreAlani.SetActive(true);
             if(Ansiklopedi.Kartlar(bolum)) dip.text=bolum.StartsWith("kitapIz:")?
                 "Önizleme · İz harcanmaz.":"Ayrıntılar için karta dokun.";
+            KoleksiyonAltligi();
             if(ProfilPortresi.IzTakasi(bolum) && icerik.rows.Length>0 && !string.IsNullOrEmpty(icerik.rows[0].komut))
                 dip.text="Bir eşya seç. İzler yalnızca onayladığında harcanır.";
             if(bolum=="profil") ProfilNotu(etkin);

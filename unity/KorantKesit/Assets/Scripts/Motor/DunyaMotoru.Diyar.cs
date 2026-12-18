@@ -351,6 +351,8 @@ function diyar(p,key,now,row,link,data) {
       return 'Profil çerçeveleri';
     }
     case 'unvan':
+      link('Vahran Koleksiyonu','kitapKoleksiyon');
+      row('Koleksiyon ödülleri',KOL.collectionRewardReady(p)+' hazır',null,'koleksiyonOdul');
       for(const id of markTitles(p.arena?.mark,now)){
         const aktif=id===p.ach?.title;
         row(seasonTitle(id)+' · Bu sezon',aktif?'Kaldır':'Seç',{type:'season.title',id:aktif?null:id});

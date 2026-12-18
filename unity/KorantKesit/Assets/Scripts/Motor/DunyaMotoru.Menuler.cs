@@ -521,6 +521,10 @@ function panel(p,key,now,data) {
         if(d) seferDalgalari(d).forEach((ad,i)=>row((i+1)+'. dalga · '+ad));
       } else if(key==='seriSonuc:5'||key==='seriSonuc:10') {
         baslik=seriRaporu(p,data,Number(key.split(':')[1]),row);
+      } else if(key==='koleksiyonOdul') {
+        baslik=koleksiyonOdulleri(p,row);
+      } else if(key==='kitapKoleksiyon' || key.startsWith('kitapGrup:') || key.startsWith('kitapRozet:')) {
+        baslik=koleksiyon(p,key,rows,row);
       } else if(key.startsWith('yaratiklar:') || key.startsWith('kitap')) {
         baslik=kitapSayfasi(p,key,data,rows,row);
       } else baslik=diyar(p,key,now,row,link,data);

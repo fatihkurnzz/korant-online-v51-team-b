@@ -45,7 +45,10 @@ function oyuncuBicimi(r) {
   const s=r.state;
   return typeof s.name==='string' && (s.items===undefined || Array.isArray(s.items)) &&
     ['heroes','daily'].every(k=>s[k]===undefined || kayitNesnesi(s[k])) &&
-    ['lvl','xp','akce','yakut'].every(k=>s[k]===undefined || Number.isFinite(s[k]));
+    // V7 api.js: geçersiz sayının JSON karşılığı null olabilir. Bakiye ve XP'yi olduğu gibi taşı.
+    // Karakter kartı için seviye zorunlu. Ortak kurallarda kayıp seviyeyi türeten bir göç yok.
+    (s.lvl===undefined || Number.isFinite(s.lvl)) &&
+    ['xp','akce','yakut'].every(k=>s[k]==null || Number.isFinite(s[k]));
 }
 function yerelBicim(d) {
   if (!kayitNesnesi(d) || !Array.isArray(d.players) || !d.players.every(oyuncuBicimi) ||

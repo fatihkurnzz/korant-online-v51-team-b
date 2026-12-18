@@ -54,6 +54,7 @@ static class Program
         if (Array.IndexOf(args, "--rapor") >= 0) { RaporTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--sefer") >= 0) { SeferTest.Sina(moduller); return 0; }
         if (Array.IndexOf(args, "--uzman") >= 0) { UzmanlikTest.Sina(Kok,moduller); return 0; }
+        if (Array.IndexOf(args, "--koleksiyon") >= 0) { KoleksiyonTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--ansiklopedi") >= 0) { AnsiklopediTest.Sina(moduller,true); return 0; }
         if (Array.IndexOf(args, "--profil") >= 0) { ProfilTest.Sina(Kok,moduller); return 0; }
         if (Array.IndexOf(args, "--harita") >= 0) { HaritaTest.Sina(); return 0; }
@@ -91,6 +92,7 @@ static class Program
         HaritaTest.Sina();
         ProfilTest.Sina(Kok,moduller);
         AnsiklopediTest.Sina(moduller,false);
+        KoleksiyonTest.Sina(Kok,moduller);
         UzmanlikTest.Sina(Kok,moduller);
         SeferTest.Sina(moduller);
         MeydanTest.Sina(moduller);

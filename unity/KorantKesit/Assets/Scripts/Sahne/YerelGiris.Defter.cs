@@ -25,6 +25,7 @@ namespace Korant.Sahne
             public string nadirlik;
             public ParcalaTeklifi parcalaBedeli;
             public bool takili,kusan;
+            public float ilerleme;
             public long son;
             public string ad,etiket,komut,hedef,uyari,metin;
             [NonSerialized] public Kaldirma kaldirma;
@@ -639,9 +640,9 @@ namespace Korant.Sahne
             var tur=islem.type;
             if(!r.Tamam)
             {
-                if(tur=="boss.exchange")
+                if(tur is "boss.exchange" or "collection.claim")
                 {
-                    if(await Getir(bolum)) bildirim.text=r.Mesaj??"Takas yapılamadı.";
+                    if(await Getir(bolum,false,sayfa)) bildirim.text=r.Mesaj??"İşlem yapılamadı.";
                     return;
                 }
                 if(tur=="destan.solve" && r.Kod=="wrong" && bolum.StartsWith("bilmece:",StringComparison.Ordinal))
@@ -696,6 +697,7 @@ namespace Korant.Sahne
             else if(tur is "clan.create" or "clan.join" or "realm.announce" or "clan.hunt" ||
                 (tur=="clan.accept" && JsonUtility.FromJson<BasvuruSonucu>(r.SonucJson)?.gone==false))
                 ses.Oynat("ui.horn");
+            if(tur=="collection.claim") ses.Oynat("ui.reward");
             if(tur=="boss.exchange")
             {
                 ses.Oynat("rar.2");
@@ -887,7 +889,7 @@ namespace Korant.Sahne
             else if(tur=="market.buy") bildirim.text="Eşya çantana eklendi.";
             else if(tur=="market.cancel") bildirim.text="İlan geri çekildi. Eşya çantana döndü.";
             else if(tur=="hall.up") bildirim.text="Kalıcı bonus yükseldi.";
-            else if(tur is "arena.shop" or "wheel.spin" or "daily.gift" or "mq.claim" or "quest.claim" or "quest.bonus"
+            else if(tur is "collection.claim" or "arena.shop" or "wheel.spin" or "daily.gift" or "mq.claim" or "quest.claim" or "quest.bonus"
                 or "weekly.claim" or "weekly.bonus" or "monthly.claim" or "monthly.bonus")
             {
                 var metin=await dunya.Menu(ekran,kayitDurumu,tur=="arena.shop"?"savasOdulu":"donemOdulu",an,r.SonucJson);

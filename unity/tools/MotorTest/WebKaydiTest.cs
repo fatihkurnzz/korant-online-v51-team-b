@@ -213,6 +213,8 @@ static class WebKaydiTest
             throw new Exception("Bozuk içerik aktarılabildi");
         }
         foreach(string k in new[]{"lvl","akce","yakut","xp"}) await Reddet(Degistir(k,"\"0\""));
+        await Reddet(Degistir("lvl","null"));
+        await Reddet(Degistir("akce","false"));
         await Reddet(Degistir("items","{}"));
         await Reddet(Degistir("heroes","[]"));
         await Reddet(Degistir("daily","null"));
@@ -225,11 +227,20 @@ static class WebKaydiTest
         Kontrol(motor.DepoJson()==eski,"Eski dünya açılırken değişti");
         Kontrol((await Hazirla(raw.Replace(ilk,eski),mod,1800000000000)).KarakterSayisi==3,"Eski kayıt reddedildi");
 
+        foreach(string k in new[]{"xp","akce","yakut"})
+        {
+            string bos=Degistir(k,"null");
+            var aday=await Hazirla(raw.Replace(ilk,bos),mod,1800000000000);
+            motor.DepoYukle(aday.Json);
+            Kontrol(aday.KarakterSayisi==3 && motor.DepoJson()==bos,"Boş sayı alanı değişti "+k);
+            var liste=motor.HesapIslemi("local","char.list","{}",new DunyaOrtami{Simdi=1800000000000,Botlar=false});
+            Kontrol(liste.Tamam && motor.DepoJson()==bos,"Kartta veri değişti "+k);
+        }
         // İki yuvanın da özeti doğru. Bozuk içerik sessiz geri alma veya yazım başlatmamalı.
         string yol=Path.Combine(Path.GetTempPath(),"korant-icerik-"+Guid.NewGuid().ToString("N"));
         try
         {
-            using(var depo=new YerelDepo(yol)) { depo.Yaz(ilk); depo.Yaz(Degistir("akce","null")); }
+            using(var depo=new YerelDepo(yol)) { depo.Yaz(ilk); depo.Yaz(Degistir("akce","false")); }
             var once=Directory.GetFiles(yol,"*.v51").ToDictionary(x=>x,File.ReadAllBytes);
             Kontrol(once.Count==2,"Yuva sayısı");
             try
@@ -242,7 +253,7 @@ static class WebKaydiTest
             using var kontrol=new YerelDepo(yol);
             Kontrol(once.All(x=>File.ReadAllBytes(x.Key).SequenceEqual(x.Value)) &&
                 !Directory.GetFiles(yol,"*.tmp").Any(),"Yuva koruması");
-            Console.WriteLine("T10 · 8 hatalı içerik reddedildi, eksik günlük alanı kabul edildi, canlı dünya ve iki yuva korundu.");
+            Console.WriteLine("T10 · 10 hatalı içerik reddedildi, boş XP, Akçe, Yakut ve eksik günlük alanı kabul edildi, canlı dünya ve iki yuva korundu.");
         }
         finally { if(Directory.Exists(yol)) Directory.Delete(yol,true); }
     }
