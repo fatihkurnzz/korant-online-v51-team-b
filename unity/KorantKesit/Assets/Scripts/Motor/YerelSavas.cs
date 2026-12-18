@@ -24,6 +24,7 @@ namespace Korant.Motor
         public int Id { get; }
         public bool Muhurlu { get; }
         public string Kip { get; }
+        public bool KulKurdu { get; internal set; }
         public SeferDonusu SeferKarti { get; internal set; }
         public const string UzunSureAnahtari="korant.canli.uzun";
         public int HamleSaniyesi { get; internal set; }

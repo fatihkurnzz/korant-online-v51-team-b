@@ -10,6 +10,7 @@ namespace Korant.Savas
         public int Dalga { get; internal set; }
         public int Yuva { get; internal set; }
         public string Ad { get; internal set; }
+        public bool KulKurdu { get; internal set; }
         /// <summary>Kahraman sınıfı (cls); yaratıkta null.</summary>
         public string Sinif { get; internal set; }
         /// <summary>Yaratık kimliği (mob); kahramanda null.</summary>

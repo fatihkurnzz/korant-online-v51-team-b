@@ -44,6 +44,7 @@ namespace Korant.Savas
         }
 
         public const string OnekSinif = "sinif:";
+        public const string KulKurdu = "ozel:kul_kurdu";
         public const string OnekMob = "mob:";
         public const string Anit = "ozel:anit";
 
@@ -81,6 +82,8 @@ namespace Korant.Savas
             }
             if (s.Mob != null)
             {
+                if (s.KulKurdu && Bul(KulKurdu, out k))
+                    return Sonuc(KulKurdu, k, null);
                 string a = OnekMob + s.Mob;
                 if (Bul(a, out k)) return Sonuc(a, k, null);
             }

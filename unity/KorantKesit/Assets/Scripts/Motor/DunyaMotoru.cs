@@ -144,7 +144,7 @@ const K = Object.freeze({
     if (!b) return null;
     const kurulum = setupOf(b);
     if (!b.kor || b.acts.length !== b.nz.length) throw new Error('Desteklenmeyen savaş kaydı');
-    return { id:b.id, mode:b.mode||'stage', sefer:kayitliSefer(p,b), timer:b.opts?.timer||0, runes:kurulum.runes===1, kurulum:JSON.stringify(kurulum), adimlar:b.acts.map(([k,h],i)=>[k,h??0,b.nz[i]]) };
+    return { id:b.id, mode:b.mode||'stage', sefer:kayitliSefer(p,b), kulKurdu:kulKurduGorunumu(p,b), timer:b.opts?.timer||0, runes:kurulum.runes===1, kurulum:JSON.stringify(kurulum), adimlar:b.acts.map(([k,h],i)=>[k,h??0,b.nz[i]]) };
   },
   hamle(id,i,k,h) { return JSON.stringify({type:'battle.act',id,i,c:[k,h]}); },
   nonce(json) { return JSON.parse(json).nz; },
@@ -267,6 +267,7 @@ globalThis.KorantDunya = K;
                 gecmis[i] = new KayitliHamle(a.Get(0).AsString(), checked((int)a.Get(1).AsNumber()), checked((uint)a.Get(2).AsNumber()));
             }
             var savas = new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis, o.Get("runes").AsBoolean(), o.Get("mode").AsString());
+            savas.KulKurdu = o.Get("kulKurdu").IsBoolean() && o.Get("kulKurdu").AsBoolean();
             if(savas.Kip=="stage" && !savas.Muhurlu && o.Get("sefer").IsObject())
             {
                 var kart=o.Get("sefer").AsObject();

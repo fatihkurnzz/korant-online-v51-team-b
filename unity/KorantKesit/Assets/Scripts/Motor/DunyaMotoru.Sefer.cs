@@ -248,6 +248,12 @@ function olasiGanimet(x) {
 }
 
 // Açık seferi okurken yeniden giriş veya ganimet sorgusu yapma.
+// Öğretici de normal sefer de small_bandicoot kullanır. Kayıt ve motor girdisi değişmez.
+function kulKurduGorunumu(p,b) {
+  return b.mode==='stage' && b.ref==='1-1' && !b.opts?.tier &&
+    !!p.tut && !p.tut.end && p.tut.s===1 && b.waves?.length===1 &&
+    b.waves[0]?.length===1 && b.waves[0][0]?.mob==='small_bandicoot';
+}
 function kayitliSefer(p,b) {
   if(b.mode!=='stage' || (p.tut && !p.tut.end && p.tut.s<2)) return null;
   const tier=b.opts?.tier??0;

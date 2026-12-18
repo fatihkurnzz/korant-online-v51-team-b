@@ -20,7 +20,7 @@ namespace Korant.Savas
         public char Taraf(int birimId) => _kimlik.TryGetValue(birimId, out var s) ? s.Taraf : '\0';
 
         /// <summary>battle.js kurulum JSON'undan (party, waves, bdw).</summary>
-        public static BirimKatalogu KurulumdanOlustur(string kurulumJson)
+        public static BirimKatalogu KurulumdanOlustur(string kurulumJson, bool kulKurdu = false)
         {
             var k = SavasJson.Nesne(kurulumJson);
             var kat = new BirimKatalogu();
@@ -34,7 +34,17 @@ namespace Korant.Savas
             for (int w = 0; w < dalgalar.Count; w++)
             {
                 var dalga = dalgalar[w] as List<object> ?? throw new FormatException("kurulum: waves[" + w + "] dizi değil");
-                for (int i = 0; i < dalga.Count; i++) kat.Ekle(Sablon(dalga[i], 'B', w, i, id++));
+                for (int i = 0; i < dalga.Count; i++)
+                {
+                    var s = Sablon(dalga[i], 'B', w, i, id++);
+                    // Yalnız sunum katmanı. Hamle ve ödül hesabında kullanılan kimliği koru.
+                    if (kulKurdu && dalgalar.Count == 1 && dalga.Count == 1 && !s.Kahraman && s.Mob == "small_bandicoot")
+                    {
+                        s.KulKurdu = true;
+                        s.Ad = "Kül Kurdu";
+                    }
+                    kat.Ekle(s);
+                }
                 if (w == 0 && anit != null)
                 {
                     var mon = SavasJson.Sozluk(anit, "mon") ?? throw new FormatException("kurulum: bdw.mon yok");

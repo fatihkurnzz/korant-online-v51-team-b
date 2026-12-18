@@ -137,7 +137,13 @@ namespace Korant.Savas.Araclar
                 var r1 = Renk(SavasJson.Metin(m, "renk"), new Color(0.45f, 0.42f, 0.4f));
                 var r2 = Renk(SavasJson.Metin(m, "renk2"), r1 * 0.6f);
                 var t = Tanim(ad, insansi ? XbotAdresi : null, sekil, r1, r2, insansi ? xbotSeti : bosSet, tarz);
-                if (id == BandikutKur.Id) t = BandikutKur.Uret(t, ustuneYaz);
+                if (id == BandikutKur.Id)
+                {
+                    var kurt = BandikutKur.Kurt.Uret(t, ustuneYaz);
+                    kayitlar.Add(new SinifGorselHaritasi.Kayit(SinifGorselHaritasi.KulKurdu, kurt, false,
+                        kurt.Renk, kurt.IkincilRenk, 1f));
+                    t = BandikutKur.Bandikut.Uret(t, ustuneYaz);
+                }
                 float olcek = (float)SavasJson.Sayi(m, "olcek", 1);
                 kayitlar.Add(new SinifGorselHaritasi.Kayit(SinifGorselHaritasi.OnekMob + id, t, true, r1, r2, olcek > 0f ? olcek : 1f));
             }

@@ -154,7 +154,7 @@ static class MenuTest
             await YenidenAc();
             var devam=await d.SavasOku(e,1);
             await TakiliSilah("Seferden devam");
-            Bekle(devam.SeferKarti?.Baslik=="Sefer · 1-1 · Olağan" && devam.SeferKarti.Simge=="small_bandicoot" &&
+            Bekle(!devam.KulKurdu && devam.SeferKarti?.Baslik=="Sefer · 1-1 · Olağan" && devam.SeferKarti.Simge=="small_bandicoot" &&
                 devam.SeferKarti.Ilerleme=="Henüz hamle yapılmadı","İlk normal sefer kartı");
             Bekle(Enerji()==kalan && devam.Id==kayit.Id && devam.Kurulum==kayit.Kurulum &&
                 devam.Gecmis.Count==0,"Sefere dönüş");

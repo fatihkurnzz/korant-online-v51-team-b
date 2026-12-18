@@ -198,7 +198,7 @@ namespace Korant.Savas
                 _kurulum = k.Metin;
             }
 
-            try { _katalog = BirimKatalogu.KurulumdanOlustur(_kurulum); }
+            try { _katalog = BirimKatalogu.KurulumdanOlustur(_kurulum, Kayit?.KulKurdu == true); }
             catch (Exception e) { Hata("Kurulum çözülemedi: " + e.Message); yield break; }
 
             // görünüm çözümü + ön doldurma: anahtar başına (parti + anıt) + en kalabalık dalgadaki sayı. Önceki dalganın ölüleri

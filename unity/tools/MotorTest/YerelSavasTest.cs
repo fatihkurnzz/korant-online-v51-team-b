@@ -83,7 +83,7 @@ static class YerelSavasTest
             await Gonder("{\"type\":\"tut.next\",\"s\":1}");
             var giris=await Gonder("{\"type\":\"battle.start\",\"stage\":\"1-1\",\"tut\":1}");
             var b=await d.SavasOku(sayfa,1);
-            if(b.SeferKarti!=null) throw new Exception("Kül Kurdu normal sefer olarak gösterildi");
+            if(!b.KulKurdu || b.SeferKarti!=null) throw new Exception("Kül Kurdu normal sefer olarak gösterildi");
             var m=SavasMotoru.Olustur(mod,b.Kurulum);
             var r=m.Baslat();
             var olaylar=new List<string>{r.OlaylarJson};
@@ -100,7 +100,7 @@ static class YerelSavasTest
                 {
                     await YenidenAc();
                     var devam=await d.SavasOku(sayfa,1);
-                    if(devam.Gecmis.Count!=1) throw new Exception("Tekrar kayıt sayısı");
+                    if(!devam.KulKurdu || devam.Gecmis.Count!=1) throw new Exception("Tekrar kayıt sayısı");
                     var k=devam.Gecmis[0];
                     m=SavasMotoru.Olustur(mod,devam.Kurulum);
                     m.Baslat();
@@ -112,7 +112,7 @@ static class YerelSavasTest
             // T40 · Son hamle yazıldı, sonuç henüz istenmedi.
             await YenidenAc();
             var son=await d.SavasOku(sayfa,1);
-            if(son==null || son.Id!=b.Id || son.Kurulum!=b.Kurulum || son.Gecmis.Count!=i)
+            if(son==null || !son.KulKurdu || son.Id!=b.Id || son.Kurulum!=b.Kurulum || son.Gecmis.Count!=i)
                 throw new Exception("T40 son hamle eksik");
             m=SavasMotoru.Olustur(mod,son.Kurulum);
             var oynat=m.Baslat();

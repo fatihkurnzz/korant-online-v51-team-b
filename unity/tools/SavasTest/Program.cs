@@ -52,6 +52,15 @@ static class Program
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         CiftElTest.Sina();
+        const string birim = @"{""mob"":""small_bandicoot"",""name"":""Küçük Bandikut""}";
+        string veri = @"{""party"":[" + birim + @"],""waves"":[[" + birim + "]]}";
+        var ogretici = BirimKatalogu.KurulumdanOlustur(veri, true).Tum;
+        var normal = BirimKatalogu.KurulumdanOlustur(veri).Tum;
+        Dogru(!ogretici[0].KulKurdu && ogretici[1].KulKurdu && ogretici[1].Ad == "Kül Kurdu", "Öğretici görünümü");
+        Dogru(!normal[1].KulKurdu && normal[1].Ad == "Küçük Bandikut" &&
+            normal[1].Mob == ogretici[1].Mob && normal[1].Id == ogretici[1].Id, "Sefer kimliği");
+        Dogru(!BirimKatalogu.KurulumdanOlustur(veri.Replace("]]", "," + birim + "]]"), true).Tum.Any(x => x.KulKurdu),
+            "Kalabalık dalga öğretici olamaz");
         Kok = KokBul();
         Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
         var sw = Stopwatch.StartNew();
