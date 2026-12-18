@@ -31,10 +31,15 @@ namespace Korant.Savas.Araclar
 
         public static Scene Kur()
         {
-            SavasVarlikUretici.Uret(false, out var ayarlar, out var harita);
+            SavasVarlikUretici.Uret(false, out _, out _);
             SavasVarlikUretici.Klasor(SahneKlasoru);
 
             var sahne = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            // Single ile sahne değişince Unity eski sahnenin kullanmadığı varlıkları boşaltabilir.
+            var ayarlar = AssetDatabase.LoadAssetAtPath<SavasAyarlari>(SavasVarlikUretici.AyarlarYolu);
+            var harita = AssetDatabase.LoadAssetAtPath<SinifGorselHaritasi>(SavasVarlikUretici.HaritaYolu);
+            if (!ayarlar || !harita)
+                throw new InvalidOperationException("Savaş ayarları veya sınıf görselleri yüklenemedi.");
 
             var arena = new GameObject("SavasArenasi").AddComponent<SavasArenasi>();
             Ata(arena, "ayarlar", ayarlar);

@@ -1,5 +1,7 @@
 # Korant Kesit (Unity 6)
 
+Korant Online V51'de karakter oluşturma, kayıt, şehir ve ilk savaş için [Yerel sahne ve Play Mode kontrolünü](../kabul/YEREL_PLAY_MODE.md) kullanın. Bu sayfanın devamı bağımsız savaş örneğini anlatır.
+
 Korant Online'ın ilk Unity parçası: Raid tarzı, oynanabilir 3B sıra tabanlı savaş kesiti.
 Savaş mantığı yeniden yazılmadı: gerçek `battle.js` Jint içinde çalışır (`Assets/Scripts/Motor`), sahne yalnızca olayları oynatır (`Assets/Scripts/Sahne`).
 
