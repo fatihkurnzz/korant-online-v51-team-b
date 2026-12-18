@@ -204,10 +204,6 @@ function destanMenusu(p,key,row,link) {
 }
 function diyar(p,key,now,row,link,data) {
   const [k,a,b]=key.split(':'), tier=Number(a), z=Number(b);
-  const savas=(ad,mode,level,arg={})=>{
-    if(p.lvl<level) row(ad,'Sv. '+level);
-    else row(ad,'Savaşa gir',{type:'battle.start',mode,...arg},'',ad+' · Savaşa girilsin mi?');
-  };
   switch(k){
     case 'yol':
       link('Sefer','sefer');link('Keşif','kesif');link('Zindanlar','zindan');link('Meydan','arena');
@@ -263,8 +259,8 @@ function diyar(p,key,now,row,link,data) {
       return zone.name+' · '+STAGE_TIERS[tier].name;
     }
     case 'zindan':
-      if(p.lvl<UNLOCK.seal || !p.seals) row('Mühürlü Oda',p.lvl<UNLOCK.seal?'Sv. '+UNLOCK.seal:'Taş gerekli');
-      else savas('Mühürlü Oda · 1 Mühür Taşı','seal',UNLOCK.seal);
+      if(p.lvl<UNLOCK.seal) row('Mühürlü Oda','Sv. '+UNLOCK.seal);
+      else link('Mühürlü Oda · '+(p.seals||0)+' Mühür Taşı','seal');
       if(p.lvl<UNLOCK.well) row('Avcı Seferi','Sv. '+UNLOCK.well);
       else link('Avcı Seferi · Rota seç','avci:000');
       link('Yeraltı Ocağı · '+CLIMB.floors+' kat · Kat başına '+CLIMB.energy+' enerji','yerAlti');

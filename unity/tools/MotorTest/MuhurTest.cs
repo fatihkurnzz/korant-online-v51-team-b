@@ -21,10 +21,19 @@ static class MuhurTest
         var depo=JsonNode.Parse(m.DepoJson());
         var p=depo["players"][0]["state"];
         p["tut"]["end"]=saat.Simdi;
-        JsonNode Secim()=>JsonNode.Parse(m.Menu(p.ToJsonString(),"zindan",saat.Simdi))["rows"][0];
+        JsonNode Kart(string yol,JsonNode durum=null)=>JsonNode.Parse(m.Menu((durum??p).ToJsonString(),yol,saat.Simdi));
+        JsonNode Secim()=>Kart("seal")["rows"][0];
         p["lvl"]=29;
         p["seals"]=1;
-        Bekle((string)Secim()["komut"]=="" && (string)Secim()["etiket"]=="Sv. 30","Seviye kilidi");
+        Bekle((string)Kart("zindan")["rows"][0]["hedef"]=="" && (string)Secim()["komut"]=="" &&
+            (string)Secim()["etiket"]=="Sv. 30","Seviye kilidi");
+        foreach(var (sv,adet) in new[]{(30,4),(39,4),(40,10),(59,10),(60,20),(65,20)})
+        {
+            p["lvl"]=sv;
+            var liste=Kart("sealBoss")["rows"].AsArray();
+            Bekle(liste.Count==adet+2 && liste.Skip(2).All(x=>!x["ad"].ToString().Contains("undefined")) &&
+                liste.Skip(2).Select(x=>x["ad"].ToString()).Distinct().Count()==adet,"Boss havuzu "+sv);
+        }
         p["lvl"]=seviye;
         if(seviye==65)
         {
@@ -44,8 +53,33 @@ static class MuhurTest
         Bekle((string)Secim()["komut"]=="" && (string)Secim()["etiket"]=="Taş gerekli","Taş kilidi");
         m.DepoYukle(depo.ToJsonString());
         p["seals"]=1;
-        var satir=Secim();
+        string once=m.DepoJson();
+        var yol=Kart("zindan")["rows"][0];
+        var kart=Kart((string)yol["hedef"]);
+        var satir=kart["rows"][0];
         string komut=(string)satir["komut"];
+        Bekle((string)yol["komut"]=="" && (string)yol["hedef"]=="seal" && Sefer.ZindanDonusu("seal")=="seal" &&
+            (string)kart["vs"]["hak"]=="1 Mühür Taşı" && (string)kart["rows"][1]["hedef"]=="karakter" &&
+            (string)kart["rows"][2]["hedef"]=="sealKurallar" && (string)kart["rows"][3]["hedef"]=="sealBoss" &&
+            (long)satir["son"]==(long)kart["yenile"] && (long)satir["son"]>saat.Simdi,"Karşılaşma kartı");
+        var kurallar=Kart("sealKurallar");
+        Bekle((long)kurallar["yenile"]==(long)kart["yenile"] && kurallar["rows"].AsArray().Count>9 &&
+            m.DepoJson()==once,"Haftalık düzen ve salt okuma");
+        var engel=p.DeepClone();
+        engel["kesif"]=new JsonObject{["end"]=saat.Simdi+12000};
+        var bekle=Kart("seal",engel);
+        Bekle((string)bekle["rows"][0]["komut"]=="" && (long)bekle["yenile"]==saat.Simdi+12000,"Keşif");
+        engel=p.DeepClone();
+        engel["nobet"]=new JsonObject{["start"]=saat.Simdi,["br"]="low"};
+        Bekle((string)Kart("seal",engel)["rows"][0]["etiket"]=="Nöbet sürüyor","Nöbet");
+        engel=p.DeepClone();
+        var dolu=engel["items"].AsArray();
+        while(dolu.Count<120) dolu.Add(new JsonObject{["id"]=dolu.Count+1,["b"]="j:ring:3",["g"]=1,["p"]=0});
+        Bekle((string)Kart("seal",engel)["rows"][0]["etiket"]=="Çanta dolu","Çanta");
+        var serbest=p.DeepClone();
+        serbest["energy"]=0;
+        serbest["daily"]["farmRuns"]=999;
+        Bekle((string)Kart("seal",serbest)["rows"][0]["komut"]==komut,"Enerjisiz ve sefer hakkı olmadan giriş");
         Bekle(((string)satir["uyari"]).Contains("1 Mühür Taşı"),"Bedel onayı");
         var red=m.Gonder(1,komut,saat);
         Bekle(!red.Tamam && red.Kod=="no-seal" && m.SavasOku(1)==null,"Taşsız eski onay");
@@ -99,6 +133,8 @@ static class MuhurTest
         var odul=JsonNode.Parse(sonuc.SonucJson);
         var durum=JsonNode.Parse(sonuc.DurumJson);
         bool kazandi=(bool)odul["win"];
+        var donus=Kart("seal",durum);
+        Bekle((string)donus["vs"]["hak"]=="0 Mühür Taşı" && (string)donus["rows"][0]["komut"]=="","Güncel dönüş");
         // Web Battle.advance ile aynı ekipman ve hamle tohumları. İlk hamlenin tekrarı bir tohum ilerletir.
         var ozet=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
             System.Text.Encoding.UTF8.GetBytes(string.Join("|",tahtalar)))).ToLowerInvariant();

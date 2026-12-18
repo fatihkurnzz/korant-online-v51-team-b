@@ -6,7 +6,7 @@ namespace Korant.Motor
 import { adsizName,isBossFloor,kuleRewards,kuleCcRes } from './kule.js';
 import { weekDay } from './content.js';
 import { REWARD_GRADE } from './drops.js';
-import { zoneNormals,zoneForLevel } from './zones.js';
+import { allBosses,zoneNormals,zoneForLevel } from './zones.js';
 
 function zindanOdulu(d) {
   if(d.t==='gear') return GRADES[d.g??REWARD_GRADE].name+' eşya';
@@ -20,7 +20,52 @@ function yarikAcilisi(now) {
   return n>=5?nextWeekAt(now)+5*86400000:nextDayAt(now)+(4-n)*86400000;
 }
 
+function muhurPanosu(p,key,now,row,link) {
+  const m=modNow(now),hafta=nextWeekAt(now),adet=p.seals||0;
+  if(key==='sealKurallar') {
+    row('Bir giriş 1 Mühür Taşı harcar. Günlük sınır yoktur.');
+    row('Enerji ve sefer hakkı harcanmaz. Çantada yer gerekir.');
+    row('7×7 tahtada yan yana veya alt alta iki taşı değiştir.');
+    row('Aynı renkten en az üç taşı bir sıraya diz.');
+    row('Dörtlü tüm çizgiyi, beşli aynı renkteki tüm taşları siler.');
+    row('Kırmızı saldırıyı güçlendirir. Yeşil can, mavi mana verir.');
+    row('Altın kalkan verir. Mor beceri bekleme süresini kısaltır.');
+    row('İpucu, oynanabilir iki taşı gösterir.');
+    row('Zafer · '+zindanOdulu({t:'stone',g:1,n:1})+' · Boss izi düşmez.');
+    row('Haftanın düzeni · '+m.name);
+    for(const s of [...modLines(m),...modBonusLines(m)]) row(s);
+    return {baslik:'Mühürlü Oda · Kurallar',yenile:hafta,sayac:'Yeni düzen'};
+  }
+  // Adayları listelemek seçim zarını tüketmez. Bossu savaş başlangıcında ortak motor seçer.
+  const havuz=allBosses().filter(id=>ZONES[MOBS[id].zone-1].lv[0]<=p.lvl && !MOBS[id].event);
+  if(key==='sealBoss') {
+    row('Bir boss ve iki muhafızla karşılaşırsın.');
+    row('Portre örnektir. Boss girişte rastgele seçilir.');
+    for(const id of havuz) row(MOBS[id].name+' · '+ZONES[MOBS[id].zone-1].name);
+    return {baslik:'Olası bosslar · '+havuz.length,yenile:0};
+  }
+  const kesif=kesifActive(p,now),nobet=nobetLocked(p,now);
+  const engel=p.lvl<UNLOCK.seal?'Sv. '+UNLOCK.seal:!adet?'Taş gerekli':p.battle?'Savaş sürüyor':
+    bagFull(p)?'Çanta dolu':kesif?'Keşif sürüyor':nobet?'Nöbet sürüyor':'';
+  let yenile=hafta,sayac='Yeni düzen';
+  if(kesif && p.kesif.end<yenile) { yenile=p.kesif.end;sayac='Keşif'; }
+  if(nobet) {
+    const bitis=slotAt(p.nobet.br,p.nobet.start,now).end;
+    if(bitis>now && bitis<yenile) { yenile=bitis;sayac='Nöbet'; }
+  }
+  const baslik='Mühürlü Oda',hak=adet+' Mühür Taşı';
+  const uyari=baslik+' · '+hak+'\n1 Mühür Taşı harcanacak. Mühür kırılsın mı?';
+  row(baslik,engel||'Mührü kır',engel?null:{type:'battle.start',mode:'seal'},'',engel?'':uyari,yenile);
+  link('Karakter','karakter');
+  row('Kurallar','Kurallar',null,'sealKurallar');
+  row('Olası bosslar','Olası bosslar',null,'sealBoss');
+  return {baslik,yenile,sayac,vs:{kimlik:havuz[0],rakip:'Rastgele boss',bilgi:'2 muhafız',
+    hak,ek:'Giriş 1 taş · Günlük sınır yok',kalan:adet,ganimet:[],dalgalar:[],
+    odul:'Eşsiz şansı '+RULES.seal.unique+' kat · Düzen · '+m.name}};
+}
+
 function zindanPanosu(p,key,now,row,link) {
+  if(key==='seal'||key==='sealKurallar'||key==='sealBoss') return muhurPanosu(p,key,now,row,link);
   const kat=(p.kule||0)+1,boss=isBossFloor(kat),yarik=key==='rift',r=RULES.rift;
   const gun=nextDayAt(now),hafta=nextWeekAt(now);
   if(key==='kuleOdul') {

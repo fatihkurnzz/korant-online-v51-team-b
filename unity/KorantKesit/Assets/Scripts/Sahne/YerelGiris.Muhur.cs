@@ -176,8 +176,19 @@ namespace Korant.Sahne
         async Task OdaCik()
         {
             if(adim.Bitti!=null && !teslim) { await OdaBitir(); if(!teslim) return; }
-            await Gir(oyuncu.ToString());
-            if(!kapandi && diyar.activeSelf) { oda.SetActive(false); muhur=null; odaKaydi=null; }
+            int pid=oyuncu;
+            bool tamamlandi=teslim;
+            await Gir(pid.ToString());
+            if(kapandi || !diyar.activeSelf || oyuncu!=pid) return;
+            oda.SetActive(false);
+            muhur=null;
+            odaKaydi=null;
+            if(tamamlandi && harita.activeSelf && !defter.activeSelf)
+            {
+                gecmis.Clear();
+                gecmis.Push(("zindan",0));
+                if(!await Getir("seal",true)) gecmis.Clear();
+            }
         }
     }
 }

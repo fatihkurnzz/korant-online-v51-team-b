@@ -491,7 +491,7 @@ function panel(p,key,now,data) {
       break;
     }
     default:
-      if(key==='rift'||key==='kule'||key==='riftKurallar'||key==='kuleKurallar'||key==='kuleOdul') {
+      if(key==='seal'||key==='sealKurallar'||key==='sealBoss'||key==='rift'||key==='kule'||key==='riftKurallar'||key==='kuleKurallar'||key==='kuleOdul') {
         etkinlik=zindanPanosu(p,key,now,row,link);
         baslik=etkinlik.baslik;
         vs=etkinlik.vs;

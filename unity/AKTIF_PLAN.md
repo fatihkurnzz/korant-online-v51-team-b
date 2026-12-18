@@ -142,6 +142,12 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I25 · Mühürlü Oda
+
+Seviye kilidi açıldığında taş olmasa da giriş kartı incelenebilir. Haftalık düzen, rünlerin etkileri, taş sayısı ve seviyeye uygun olası bosslar burada gösterilir. Portre örnektir. Oyuncu bedeli onaylayınca ortak motor rakibi seçer ve tek taş harcar. Yarım kalan oda savaş kaydından açılır. Sonuçtan çıkıldığında kart güncel taş sayısıyla tekrar açılır.
+
+`--oda` iki halkta seviye eşiklerini, dolu çantayı, keşfi, nöbeti, eski onayı, değişmeyen tahta dizisini, kayıt dönüşünü ve ikinci ödeme reddini sınar. Android’de dokunma, kesinti ve sonuçtan dönüş kontrolü açık.
+
 ### I25 · Gök Yarığı ve Kül Kulesi
 
 Zindanlar menüsünden karşılaşma kartına girilir. Gök Yarığı bildiriminden de karta gidilebilir. Her iki kartta karakter, kurallar ve giriş onayı bulunur. Rakip simgesi yaratık grubunu temsil eder. Asıl dalgaları savaş başlangıcında ortak motor seçer. Savaş sonuçlandığında güncel karta dönülür. Yeraltı Ocağı da kendi kat listesine döner.
