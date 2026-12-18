@@ -238,3 +238,17 @@ savaş 22,6 / 23,5 / 27,9 fps (p95 83 ms). 30 dakika, 31 savaş döngüsü: GC s
 DOM düğümü 824 → 822, dinleyici 190 → 190, biten olmayan savaş 0, JS hatası 0 → sızıntı belirtisi yok. `PERFORMANS.md` §5'teki eski değerler
 (başkent 38,5, savaş 14,8 fps) yük ortalaması 7–9 altında alınmıştı; bu koşuda yük ≈ 1,2 olduğundan fark iyileşme kanıtı sayılmaz. Oturumun son
 dakikalarında paket yenilendi (`19c2c17f`); ölçüm sayfayı yeniden yüklemediği için yüklü kod `61488a08` paketidir. Genel optimizasyon turu açılmadı (§6.5).
+
+### 7.5 Son zincir (18.12.2026, kod `19c2c17f` = paket `pk-oyun-81bdbaaa3c`; `5df0b44e` yalnız belge ekler)
+- **Tam regresyon** `bash test/calistir.sh tarayici` (00:00–00:22 UTC, tek başına): **86 adım GECTI** (`kanit/v7/regresyon_son.txt`). Geçmeyenler önceden
+  bilinen iki kalem: EN kaynak dizgi taraması KALDI (açık; hedef Türkçe) ve tarayıcı sunucu kipi ÇALIŞTIRILAMADI (giriş ekranı kaldırıldı).
+  İlk deneme konteyner yeniden başlatılınca kesildi, baştan koşuldu.
+- **B4 açılış** (`tools/perf/acilis_olc.js`, yavaş 4G 1,6 Mbit/150 ms, 4× CPU, 667×375, sıkıştırmalı yerel sunucu, 3 tekrar medyanı; emülasyon):
+
+  | | ilk ekran soğuk | başkent soğuk | ilk ekran sıcak | başkent sıcak |
+  |---|---|---|---|---|
+  | Geri dönen oyuncu (`b4/son_donen_oyuncu.json`) | 8,19 sn | 146,6 sn | 3,75 sn | 6,04 sn |
+  | Yeni oyuncu `YENI=1` (`b4/son_yeni_oyuncu.json`) | 8,22 sn | 158,1 sn | 3,63 sn | 5,63 sn |
+
+  İlk etkileşimli ekran hedefi (< 10 sn) tutuyor; ideal < 6 sn soğukta tutmuyor. Soğuk başkent (D6) **açık**; nedeni `b4/AYRISTIRMA.md` (ağ aktarımı).
+  Hedef tuttuğu için genel optimizasyon turu açılmadı.
