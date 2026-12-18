@@ -125,6 +125,9 @@ if [ "${1:-}" = tarayici ]; then
   SPORT2="${STIL_PORT:-8879}"; python3 -m http.server "$SPORT2" -d "$OYUN" >/dev/null 2>&1 & SRV2=$!; sleep 1
   PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/stil_esdeger.js" "$LOG/stil_esdeger.json" >"$LOG/stil_esdeger.txt" 2>&1 && sonuc "Tarayıcı stil eşdeğerliği (kaynak ↔ paket CSSOM)" GECTI || sonuc "Tarayıcı stil eşdeğerliği" KALDI
   KAYNAK_PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/rev04_negatif.js" "$LOG/rev04_negatif.json" >"$LOG/rev04_negatif.txt" 2>&1 && sonuc "Tarayıcı REV04 paket katmanı olumsuz testleri (13)" GECTI || sonuc "Tarayıcı REV04 olumsuz" KALDI
+  # P8 NEON-V3-01 kök neden: efekt ışığı imleci kademe yüksek → orta inince dizinin dışında kalıyordu (kaynak modüller)
+  # Kaynak modülleri (js/gfx.js, js/fx.js) yükler: yayın kümesinde yoklar, bu yüzden kaynak ağacı sunan kapıda koşulur.
+  PORT="$SPORT2" NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/p8_isik.js" "$LOG/p8_isik.json" >"$LOG/p8_isik.txt" 2>&1 && sonuc "Tarayıcı P8 efekt ışığı kademe geçişi" GECTI || sonuc "Tarayıcı P8 efekt ışığı kademe geçişi" KALDI
   kill $SRV2 2>/dev/null
   # Tarayıcı testlerinin beklemeleri İLERLEME tabanlı (test/tarayici/ilerleme.js): askıyı testin kendisi kanıtla yakalar (KALDI).
   # Duman hükmü taze kanıt ister (test/tarayici/duman_kos.sh): eski JSON silinir; süreç RC≠0, çıktı yok/bozuk/yanlış halk/ölçü → KALDI
@@ -135,8 +138,6 @@ if [ "${1:-}" = tarayici ]; then
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/v7_f06.js" $r "$LOG/v7_f06_$r.json" >"$LOG/v7_f06_$r.txt" 2>&1 && sonuc "Tarayıcı V7 F06 $r (süreklilik, bellek, diyalog)" GECTI || sonuc "Tarayıcı V7 F06 $r" KALDI; done
   # P8 V3: görev yönlendirmesi (m06/m35 → Parçala ya da Sat), dar ekran Çanta taşması, öğretici engelinde × kapatma (667×375, iki halk)
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/p8_v3.js" $r "$LOG/p8_v3_$r.json" >"$LOG/p8_v3_$r.txt" 2>&1 && sonuc "Tarayıcı P8 V3 $r (görev yönü, dar ekran)" GECTI || sonuc "Tarayıcı P8 V3 $r" KALDI; done
-  # P8 NEON-V3-01 kök neden: efekt ışığı imleci kademe yüksek → orta inince dizinin dışında kalıyordu (kaynak modüller)
-  NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/p8_isik.js" "$LOG/p8_isik.json" >"$LOG/p8_isik.txt" 2>&1 && sonuc "Tarayıcı P8 efekt ışığı kademe geçişi" GECTI || sonuc "Tarayıcı P8 efekt ışığı kademe geçişi" KALDI
   # P8 NEON-V3-03 doğal öğretici akışı (667×375, iki halk): VS balonu Oto/Sv. üstüne binmez, Otomatik ≥ 11 px, 1-2 Otomatik savaşı, 4/13 Sefer ✕
   for r in sancak ocak; do NODE_PATH="${NODE_PATH:-/opt/npm-tools/node_modules}" node "$KOK/test/tarayici/neon_v3_03.js" "$PORT" $r 667 375 "$LOG/neon_v3_03_$r" >"$LOG/neon_v3_03_$r.json" 2>"$LOG/neon_v3_03_$r.txt" && sonuc "Tarayıcı NEON-V3-03 $r (doğal öğretici akışı)" GECTI || sonuc "Tarayıcı NEON-V3-03 $r" KALDI; done
   # Bu test dosya deposunu (DD_FILE) doğrular: DATABASE_URL ortamda kalırsa sunucu kalıcı PG'ye bağlanır ve önceki koşunun kayıtlarına takılır.
