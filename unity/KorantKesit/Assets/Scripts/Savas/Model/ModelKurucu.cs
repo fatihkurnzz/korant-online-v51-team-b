@@ -186,6 +186,8 @@ namespace Korant.Savas
             var rler = model.GetComponentsInChildren<Renderer>(true);
             for (int i = 0; i < rler.Length; i++)
             {
+                // İki elli silahın paletini ve ışımasını gövde şablonuyla değiştirme.
+                if (rler[i].GetComponentInParent<CiftElTutus>(true) != null) continue;
                 var asil = rler[i].sharedMaterials;
                 var yeni = new Material[asil.Length];
                 for (int j = 0; j < asil.Length; j++)
