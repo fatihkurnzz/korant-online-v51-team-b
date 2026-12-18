@@ -1,0 +1,19 @@
+bilgi: world.js: 'structuredClone' → DunyaMotoru köprüsü: düz veri için yapısal kopya (world.js coop.join anlık görüntüsü)
+81 dosya → unity/KorantKesit/Assets/StreamingAssets/js (giriş: ad-zar.js, battle.js, world.js, calc.js, account.js, memstore.js + 49 ekran modülü)
+account.js, ad-zar.js, ahir.js, anagorev.js, anit.js, avci.js, badwords.js, balik.js, baskin.js, battle.js, bestiary.js, bots.js, calc.js, chatfilter.js, clan.js, clanrules.js, collection.js, config/storePrices.js, content.js, coop.js, daily.js, destan.js, destekdata.js, destekops.js, drops.js, duyuru.js, game.js, gorunus.js, grup.js, guard.js, han.js, hero.js, hisar.js, hisarops.js, items-var.js, items.js, karaborsa.js, katki.js, kesif.js, kesifops.js, kitsecici.js, kule.js, mana.js, memstore.js, meta.js, metaops.js, meydan-denge-eski.js, meydan-denge.js, minidizi.js, modes.js, muhur.js, nobet.js, npc.js, nufus.js, paths.js, pay.js, promo.js, pvp.js, pvpops.js, rankper.js, realm.js, realmops.js, reasons.js, reklam.js, report.js, reportops.js, rng.js, roster.js, rules.js, rutbe.js, settings.js, sinks.js, skills.js, social.js, solo.js, state.js, util.js, world.js, yemin.js, zafer.js, zones.js
+ACT · 512 statik ad, 528 atama, 53 dosya → unity/tools/act_listesi.json
+değişmedi: <gecici>/u_yeniden/unity/KorantKesit/Assets/_Korant/Savas/Efekt/efekt_eslemesi.json
+  476 anahtar (122 bilerek boş), 65 tanım, 29 tür varsayılanı, 22 şerit
+  kullanılmadığı için budanan tanımlar: hazirlik.dark, hazirlik.holy, vurus.buyu.dark, vurus.buyu.holy, vurus.meteor.dark, vurus.meteor.holy
+  beceri 191: hazırlık görselli 125, vuruş görselli 137; durum 26; türetilen: mana.yakma, silah.flame, silah.genel, silah.glacier, silah.lightning, silah.poison, zafer
+sınıf 4 · yol 8 · canavar 146 · özel 1 (türler: bird, centaur, dragon, insansi, insect, quad, scorpion, serpent, spider, worm) → <gecici>/u_yeniden/unity/KorantKesit/Assets/_Korant/Savas/karakter_kimlikleri.json
+bilgi: world.js: 'structuredClone' → DunyaMotoru köprüsü: düz veri için yapısal kopya (world.js coop.join anlık görüntüsü)
+js_esitle --denetle: 81 dosya güncel
+ACT · 512 statik ad, 528 atama, 53 dosya doğrulandı.
+169 Türkçe beceri adı
+702 eşya, 606 Türkçe çeviri, 44 set
+karakter_kimlikleri.json güncel
+efekt_eslemesi.json güncel (476 anahtar, 65 tanım, 22 şerit)
+birleşik kopya: <gecici>/u_yeniden · kayıt 189d4c039cca33e0855be26cdc2851033d48b383 · ağaç 5c45c88fb9267d3229dc2f4fb38bfd0ad9de3f6d
+ağaç beklenenle aynı
+rc=0

@@ -1,15 +1,34 @@
 # P8 V7 aday kaydı
 
-- Görev sürümü: **V3 + tek son mesaj** (Fable + Astra düzeni)
-- Durum: **İNCELEME ADAYI** — geliştirici teslimi. Bağımsız kabul, P9-R ve P9-D yapılmadı; nihai kabul ilan edilmez.
+- Görev sürümü: **V3 + tek son mesaj + ek görev** (Fable + Astra düzeni)
+- Durum: **İNCELEME ADAYI**. Bu bir geliştirici teslimidir. Bağımsız kabul, P9-R ve P9-D yapılmadı; nihai kabul ilan edilmez.
 - Ürün dalı: `team-b/batu-devam`
-- Ürün SHA: **`e28ff7a34637dd27bcb8da4672e15560d99c424b`**
+- Ürün SHA: **`15e0e4a8f86432daede20f26465ef8ef01355661`** (`00ccf9f6`'dan yalnız `test/birim/han_arsiv.mjs` ve `test/calistir.sh` farklı; önceki aday `e28ff7a34637dd27bcb8da4672e15560d99c424b`)
 - Teslim tarihi: 18.12.2026
-- Kanıt dizini: `docs/P8_V7/e28ff7a34637dd27bcb8da4672e15560d99c424b/` (dal `team-b/p8-v7-fable`): `FABLE.md` (bulgu → düzeltme → test eşlemesi), `UNITY_CAPRAZ.md`, `DEVIR.md`, `kanit/`
-- Denetim tarihçesi (korunur): Astra 2 ve Neon raporları ilk aday **`fa0c9c2003acf70952ef6fe85de6e5fad7b6f9f9`** üzerindedir (`team-b/p8-v7-astra2`, `team-b/p8-v7-neon` → `docs/P8_V7/fa0c9c20…/`). Aday kaydından sonra `e9ad90a2`'ye geçildi (A2-01; düzeltilmiş beyan `FABLE.md` §0). Eski adayların sonuçları bu adaya taşınmaz.
+- Kanıt dizini: `docs/P8_V7/15e0e4a8f86432daede20f26465ef8ef01355661/` (dal `team-b/p8-v7-fable`):
+  - `DEVIR.md`: yalnız değişen ya da açık P9-R adımları.
+  - `ek/TESLIM.md`: web değişiklikleri, B4, A2-06…09 analizi, Unity birleşme provası ve yamaları, test sonuçları.
+- Unity yamaları:
+  - `docs/P8_V7/unity_yamalar/`: UC-03, UC-02.
+  - `…/ek/unity/`: UC-01, UC-04, `birlesim_kur.sh`, `uygula_ek.sh`.
+  - Unity dalı `6456a881` değişmedi.
+  - Yamalar Fable'ın geliştirici katkısıdır.
+- Önceki adayların kayıtları korunur:
+  - `e28ff7a3…/` (`FABLE.md`, `UNITY_CAPRAZ.md`, `DEVIR.md`, `kanit/`).
+  - `e9ad90a2…/`.
+  - `70ddd412…/`.
+  - İlk aday `fa0c9c20…` üzerindeki Astra 2 ve Neon raporları.
+  - Eski adayların sonuçları bu adaya taşınmaz. `oyun-son/shared` ve `test/denge` `e28ff7a3` ile aynı.
 - Kalan engeller:
-  - P9-R: web düzeltmelerinin bu SHA'da Astra tarafından hedefli yeniden doğrulanması (`DEVIR.md` §1).
-  - P9-D: bağımsız muhafız, dış ön kayıt ve tek gerçek koşu yok → **BLOCKED**. Fable gizli girdiye erişmedi, tohum/taahhüt üretmedi.
-  - Özel Yapıt güncellenmedi: sunucu paylaşım durumunu herkese açık bildirdi; kamusal yayın yasağı nedeniyle yeni sürüm gönderilmedi (Yapıt `e9ad90a2` derlemesinde). Sahibi erişimi yeniden özele alırsa `e28ff7a3` derlemesi (manifest `4b264312…`) yüklenebilir.
-  - Unity: UC-01 (kurallar web'in gerisinde) dahil `UNITY_CAPRAZ.md`; Android/Editor yapılmadı.
-  - Açık bulgular: NEON-V3-03'ün ölçülmeyen kısmı, A2-04 B4 soğuk başkent, A2-06, A2-07, A2-08, A2-09 (karar), Unity tarafı (`UNITY_CAPRAZ.md`), gerçek cihaz.
+  - **P9-R:** bu SHA'da Astra'nın hedefli yeniden doğrulaması (`DEVIR.md`).
+  - **P9-D:** bağımsız muhafız, dış ön kayıt ve tek gerçek koşu yok, bu yüzden **BLOCKED**. Fable gizli girdiye erişmedi, tohum ya da taahhüt üretmedi.
+  - **Özel Yapıt güncellenmedi:**
+    - Son kontrolde paylaşım durumu herkese açık göründü.
+    - Yükleme yalnız sahibinin talimatıyla ve hedefin özel olduğu doğrulandıktan sonra yapılır.
+    - `15e0e4a8` derlemesi hazır tutuluyor (`oyun-son` ağacı `00ccf9f6` ile aynı).
+  - **Unity Editor, Android APK/cihaz, Türkçe Windows, gerçek telefon:** doğrulanmadı.
+  - **Açık bulgular ve kararlar:**
+    - A2-04 B4 soğuk başkent (30 sn karşılanmıyor).
+    - A2-06 (AÇIK/BLOCKED).
+    - A2-07, A2-08, A2-09 (seçenek kararı).
+    - Android kurtarma dışa aktarımı.

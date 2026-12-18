@@ -1,0 +1,5 @@
+Exception in thread "main" java.lang.AssertionError
+	at oyun.korant.kayit.BelgeTest.bekle(BelgeTest.java:13)
+	at oyun.korant.kayit.BelgeTest.buyukBelge(BelgeTest.java:87)
+	at oyun.korant.kayit.BelgeTest.main(BelgeTest.java:91)
+rc=1

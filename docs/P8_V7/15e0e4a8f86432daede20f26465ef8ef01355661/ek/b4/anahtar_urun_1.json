@@ -1,0 +1,76 @@
+{
+ "halk": 1,
+ "durum": {
+  "hub2d": "ocak",
+  "r4": [
+   "astra",
+   "kit",
+   "simge",
+   "kahraman",
+   "form"
+  ]
+ },
+ "an": {
+  "ilk_ekran": [
+   "kit:nb5_sicak_gulus",
+   "ui:ui_elentha_tooltip_frame_9slice",
+   "kit:ilerleme_bari_cerceve_v10_9slice"
+  ],
+  "olustur": [
+   "kit:nb5_sicak_gulus",
+   "form:K01",
+   "kahraman:ocak.warrior.m",
+   "form:E02",
+   "form:E03",
+   "form:E04",
+   "form:E05",
+   "ui:zar-ikon_256",
+   "kit:buton_parcala_v9_9slice"
+  ],
+  "ogretici": [
+   "kit:nb5_sicak_gulus",
+   "vahran:vadi",
+   "vahran:izci",
+   "vahran:yashka"
+  ],
+  "baskent": [
+   "kit:kragmir_liste_satiri_v10_9slice",
+   "kahraman:bust.ocak.warrior.m",
+   "kit:kragmir_karakter_karti",
+   "kit:buton_ikincil_v9_9slice",
+   "kit:buton_kusan_altin_v9_9slice",
+   "kit:kragmir_sehir_basligi",
+   "kit:kragmir_alt_kisayol_bari",
+   "kit:kragmir_savas_butonu",
+   "kit:kragmir_sohbet_cercevesi",
+   "kit:girdi_kutusu_v11_9slice",
+   "kit:nb5_sicak_gulus",
+   "ui:ui_kragmir_slot_empty",
+   "kit:kragmir_ana_cerceve_v13_9slice"
+  ],
+  "karakter_sec": [
+   "kit:nb5_sicak_gulus",
+   "sahne:secim-kragmir",
+   "kahraman:ocak.warrior.m",
+   "kit:kragmir_liste_satiri_v10_9slice",
+   "kit:buton_ikincil_v9_9slice",
+   "kit:nb4_pirinc",
+   "kahraman:bust.ocak.warrior.m",
+   "kit:buton_kusan_altin_v9_9slice"
+  ],
+  "baskent2": [
+   "kit:kragmir_liste_satiri_v10_9slice",
+   "kahraman:bust.ocak.warrior.m",
+   "kit:kragmir_karakter_karti",
+   "kit:buton_ikincil_v9_9slice",
+   "kit:buton_kusan_altin_v9_9slice",
+   "kit:kragmir_sehir_basligi",
+   "kit:kragmir_alt_kisayol_bari",
+   "kit:kragmir_savas_butonu",
+   "kit:kragmir_sohbet_cercevesi",
+   "kit:girdi_kutusu_v11_9slice",
+   "kit:nb5_sicak_gulus",
+   "ui:ui_kragmir_slot_empty"
+  ]
+ }
+}

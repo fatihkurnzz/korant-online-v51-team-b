@@ -1,0 +1,104 @@
+# Temiz klon doğrulaması: web 15e0e4a8f86432daede20f26465ef8ef01355661
+Klon: yerel depodan yeni git clone + bütün uzak dallar getirildi (Replay için origin/f3/* gerekir); checkout 15e0e4a8.
+Komutlar: node tools/paket/paketle.mjs; node tools/v7/ek_a_denetim.mjs; node tools/yapit/uret.mjs oyun-son <çıktı>; node tools/yapit/partiler.mjs <çıktı>; node tools/yapit/dogrula.mjs <çıktı> --tarayici; PORT=8891 bash test/calistir.sh tarayici
+
+## Özet
+SHA 15e0e4a8f86432daede20f26465ef8ef01355661
+paketle rc=0 fark=0
+ek_a rc=0
+yapit uret rc=0
+yapit parti rc=0
+yapit dogrula rc=0
+calistir rc=1
+BITTI
+
+## Yapıt dogrula --tarayici satırları
+{"race":"sancak","boyut":"1280x800","kip":"normal","gecti":true,"sure_sn":161.7,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"1280x800","kip":"normal","gecti":true,"sure_sn":170.4,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"sancak","boyut":"667x375","kip":"normal","gecti":true,"sure_sn":150.1,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"667x375","kip":"normal","gecti":true,"sure_sn":116.7,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"sancak","boyut":"390x844","kip":"normal","gecti":true,"sure_sn":98.6,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"390x844","kip":"normal","gecti":true,"sure_sn":128.4,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+{"race":"ocak","boyut":"667x375","kip":"kati","gecti":true,"sure_sn":100.9,"pve":true,"meydan":true,"hata":{"konsol":0,"js":0,"csp":0,"ag":0,"dis":0,"http":0}}
+
+## calistir.sh tarayici sonuç satırları (95 GECTI)
+Sözdizimi (264 dosya)                       GECTI
+Göreli importlar                            GECTI
+A02 görev/Destan kabulü (taban f559c7da)   GECTI
+Çalışma zamanı başvuruları (eksik 0)   GECTI
+Paket tazeliği (kaynak ↔ paket karması)  GECTI
+KORANT_V22_ORS_TEST                          GECTI
+KORANT_V23_XP_RULE_TEST                      GECTI
+KORANT_V23_XP_BATTLE_TEST                    GECTI
+KORANT_V32_HISAR_SINIR_TEST                  GECTI
+KORANT_V33_KRISTAL_TEST                      GECTI
+KORANT_V34_KRISTAL_TEKNIK_TEST               GECTI
+KORANT_V35_KRISTAL_MULTI_ROOM_TEST           GECTI
+KORANT_V36_EKONOMI_TEST                      GECTI
+KORANT_V11_PVP_DISPATCH                      GECTI
+P35 görev kabulü (274)                     GECTI
+R5 dönem politikası (40)                   GECTI
+birim/a2_03_agac                             GECTI
+birim/arena_liste_esit                       GECTI
+birim/arti_tavani                            GECTI
+birim/b04_nobet_haftalik                     GECTI
+birim/b05_arbitraj_nufus                     GECTI
+birim/b06_ors                                GECTI
+birim/b07_hiz_yol_metin                      GECTI
+birim/b10_gorev_icerik                       GECTI
+birim/b2_ekonomi_koruma                      GECTI
+birim/cekilme_yenilgi                        GECTI
+birim/cevrimici_odul                         GECTI
+birim/d1_s1_kul_ofke                         GECTI
+birim/d1_s1_olcum                            GECTI
+birim/duman_taze_kanit                       GECTI
+birim/en_tamamlama                           GECTI
+birim/f002_dev_kapisi                        GECTI
+birim/fren_norm                              GECTI
+birim/ganimet_onizleme                       GECTI
+birim/han_arsiv                              GECTI
+birim/hizliav_jeton                          GECTI
+birim/kaldirilmis_sistemler                  GECTI
+birim/katki                                  GECTI
+birim/kesif_hizliav                          GECTI
+birim/kitsecici                              GECTI
+birim/ls93_olay                              GECTI
+birim/p8_kimlik_sira                         GECTI
+birim/posta_sil                              GECTI
+birim/ses_denetim                            GECTI
+birim/ses_on_denetim                         GECTI
+birim/v51_gunluk_cark_koleksiyon             GECTI
+birim/v51_ses                                GECTI
+birim/v51_yaratik                            GECTI
+birim/v7_f01_toz                             GECTI
+birim/v7_f02_yinelenen                       GECTI
+birim/v7_f03                                 GECTI
+birim/v7_f04                                 GECTI
+birim/v7_han                                 GECTI
+birim/v7_karaborsa_eski_onay                 GECTI
+birim/v7_kayit_sekli                         GECTI
+birim/v7_lisans_metinleri                    GECTI
+birim/v7_meydan_eski                         GECTI
+birim/xp_goc                                 GECTI
+birim/zindan_onizleme                        GECTI
+B2 Köz H1 sözleşmeleri (node --test)      GECTI
+B2 Meydan kabul altyapısı (kabul_test.py)  GECTI
+icerik/butunluk                              GECTI
+icerik/ilerleme                              GECTI
+icerik/metin                                 GECTI
+icerik/adlar                                 GECTI
+icerik/efekt_animasyon                       GECTI
+icerik/yashka_kimlik                         GECTI
+EN kaynak dizgi taraması                    AÇIK ({"bekleyen":562,"yeni":0,"cevrilen":0}; yeni parça yok)
+Eski sürüm Meydan tablosu farkı güncel   GECTI
+Sunucu + PostgreSQL (7 test)                 GECTI
+Tarayıcı duman sancak (açılış+savaş)  GECTI
+Tarayıcı duman ocak (açılış+savaş)    GECTI
+Tarayıcı sunucu kipi                       ERTELENDİ (istemci yerel: LOCAL=true, #giris yok; çevrimiçi ürün 14.12 kararıyla ertelendi)
+Tarayıcı ses döngüsü (çözme, dikiş)  GECTI
+BAŞARISIZ VAR (ayrıntı <klon>/test/son-kosu)
+rc 1 yalnız EN AÇIK ve tarayıcı sunucu kipi ERTELENDİ satırlarından (HATA=1, geçti sayılmaz).
+
+## Önceki temiz klon koşuları (yerine sayılmaz)
+- 00ccf9f6: tarayıcı bölümü olmadan; birim/han_arsiv KALDI (han_zaman.log depoda yok → 03a47411), Replay v11/v19 ATLANDI (klonda f3 dalları yoktu); 75 GECTI, EN AÇIK; paketle/ek_a/Yapıt rc 0.
+- bba78bb9: tarayıcı bölümüyle; tek KALDI 'Tarayıcı P8 efekt ışığı kademe geçişi' (koşucu yayın kapısına yönlendiriyordu → 15e0e4a8, web/p8_isik_kosucu.txt); paketle fark 0, ek_a/Yapıt rc 0.

@@ -1,0 +1,8 @@
+b4_deney.patch: OK
+bol.mjs: OK
+sonda_anahtar.json: OK
+hata_sina.js: OK
+astra çekirdek 80 parça 2.53 MB | ertelenen 187 parça 7.13 MB
+kit çekirdek 120 parça 3.06 MB | ertelenen 93 parça 4.52 MB
+hazır: DD_YEREL=1 PORT=8854 node sunucu/sunucu.mjs ile sun, tools/perf/acilis_olc.js ile ölç
+rc=0

@@ -1,0 +1,3 @@
+{"engellenen":"astra-c","hub2d":"sancak","r4":{"surum":"bcb0e4c357d5","geri":true,"hazir":[],"hatalar":["astra: Failed to fetch"],"paketler":["esya","kahraman","kisi","simge","vfx","yaratik1","yaratik2","yaratik3","yaratik4","yetenek","astra","astraErt","sonuc","vahran","nb6","form","poz_sancak","poz_ocak","destan1","destan3","destan5","destan7","iskele","ahir","kitErt","kit"]},"r4sinif":false,"hatalar":["Failed to load resource: net::ERR_FAILED","[REV04] rollback: astra: Failed to fetch"],"sonuc":"KALDI"}
+rc=1
+rc=1

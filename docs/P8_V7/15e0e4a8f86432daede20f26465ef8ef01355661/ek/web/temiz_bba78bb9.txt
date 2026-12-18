@@ -1,0 +1,24 @@
+# bba78bb9 temiz denetim (2026-12-18T17:52:34Z)
+## git diff --stat 00ccf9f6 bba78bb9
+ test/birim/han_arsiv.mjs | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+## ağaçlar (00ccf9f6 / bba78bb9)
+oyun-son: 8b8cca40326ff827e44f92c6f7f95a3417e9f02a / 8b8cca40326ff827e44f92c6f7f95a3417e9f02a
+tools: 0c0b112d99277c419c026117e5310cbc5280b067 / 0c0b112d99277c419c026117e5310cbc5280b067
+unity: f7641c005ef6014025b01c608e08f10c02fcbeac / f7641c005ef6014025b01c608e08f10c02fcbeac
+## temiz git klonu: han_arsiv
+GECTI eski mühürlü arşiv ve SHA256SUMS değişmedi
+han_arsiv: 6 test GECTI
+rc=0
+## temiz git klonu: ek_a
+rc=0
+## git'siz arşiv kopyası: han_arsiv + olumsuz kontroller
+  not: han_zaman.log mühürlü listede, depoda izlenmiyor (.gitignore *.log); özeti doğrulanmadı
+GECTI eski mühürlü arşiv ve SHA256SUMS değişmedi
+han_arsiv: 6 test GECTI
+rc=0
+olumsuz: ozet.json +1 bayt → rc=1
+olumsuz: kosular.jsonl.gz yok → rc=1
+olumsuz: SONUC.md (log değil) yok → rc=1
+olumsuz: durum.json yok → rc=1
+geri yüklendi → rc=0

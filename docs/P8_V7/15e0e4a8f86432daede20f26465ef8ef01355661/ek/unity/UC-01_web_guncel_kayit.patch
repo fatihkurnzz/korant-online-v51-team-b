@@ -1,0 +1,340 @@
+diff --git a/unity/tools/MotorTest/Program.cs b/unity/tools/MotorTest/Program.cs
+index 0cd86333..ce3c08e5 100644
+--- a/unity/tools/MotorTest/Program.cs
++++ b/unity/tools/MotorTest/Program.cs
+@@ -46,6 +46,11 @@ static class Program
+             BeceriBilgisiTest.Sina(Kok,moduller,ornek);
+             if(Array.IndexOf(args,"--iksir")>=0) return 0;
+         }
++        if(args.Length==0 || Array.IndexOf(args,"--web-guncel")>=0)
++        {
++            WebGuncelTest.Sina(Kok,moduller).GetAwaiter().GetResult();
++            if(Array.IndexOf(args,"--web-guncel")>=0) return 0;
++        }
+         if (Array.IndexOf(args, "--oturum") >= 0) { YerelTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
+         if (Array.IndexOf(args, "--sonuc") >= 0) { YerelSavasTest.Sina(moduller).GetAwaiter().GetResult(); return 0; }
+         if (Array.IndexOf(args, "--oda") >= 0)
+diff --git a/unity/tools/MotorTest/WebGuncelTest.cs b/unity/tools/MotorTest/WebGuncelTest.cs
+new file mode 100644
+index 00000000..78557619
+--- /dev/null
++++ b/unity/tools/MotorTest/WebGuncelTest.cs
+@@ -0,0 +1,216 @@
++// UC-01 · Güncel web dışa aktarım yolundan üretilen sentetik kayıtla uçtan uca içe aktarım.
++// Beklenen değerler web_guncel.mjs ile bu dalın oyun-son kopyasındaki kurallardan (Node) hesaplanır; Unity kopyasından türetilmez.
++// Sınanan: Motor 94 açık savaş, F01 Örs Tozu dönüşümü ve bakım iadesi (bir kez), sv:2 ve eski yan statlı eşya, Avcı Seferi,
++// Türkçe adlar (tr küçük harfle ad tekliği: İ/ı, Ş, Ç, Ö; kart sırası oluşturma sırasıdır), yeniden açılışta aynı haklar ve tek ödül.
++// Türkçe metinde localeCompare eşliği bu testte değil, MotorTest [6] (uyum_sina.js) içinde sınanır. Her adımda sonuç ve tam depo
++// JSON'u Node ile bayt bayt karşılaştırılır; savaşlarda OtoSecim (Jint) ile Node autoChoice ve hamle tohumları ayrıca karşılaştırılır.
++using System;
++using System.Collections.Generic;
++using System.Diagnostics;
++using System.IO;
++using System.Linq;
++using System.Text;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using System.Threading.Tasks;
++using Korant.Motor;
++
++static class WebGuncelTest
++{
++    static void Kontrol(bool ok,string bilgi)
++    {
++        if(!ok) throw new Exception("UC-01 "+bilgi);
++    }
++
++    public static async Task Sina(string kok,Dictionary<string,string> mod)
++    {
++        var psi=new ProcessStartInfo("node","unity/tools/MotorTest/web_guncel.mjs")
++        {
++            WorkingDirectory=kok, UseShellExecute=false,
++            RedirectStandardOutput=true, StandardOutputEncoding=Encoding.UTF8
++        };
++        using var p=Process.Start(psi);
++        string veri=await p.StandardOutput.ReadToEndAsync();
++        await p.WaitForExitAsync();
++        Kontrol(p.ExitCode==0,"Node referansı (çıkış "+p.ExitCode+")");
++        using var belge=JsonDocument.Parse(veri);
++        var o=belge.RootElement;
++        string raw=o.GetProperty("raw").GetString();
++        long t0=o.GetProperty("t").GetInt64();
++        int engineV=o.GetProperty("engineV").GetInt32();
++        Kontrol(o.GetProperty("saveV").GetInt32()==2 && o.GetProperty("p1eng").GetInt32()==engineV && engineV==94,
++            "Zarf v2 ve Motor 94 açık savaş");
++        Kontrol(o.GetProperty("p3mod").GetString()=="well" && o.GetProperty("sv2").GetInt32()>0 && o.GetProperty("eskiEsya").GetInt32()==1,
++            "Avcı, sv:2 ve eski eşya örnekleri");
++
++        WebKaydi aday;
++        using(var oku=new MemoryStream(Encoding.UTF8.GetBytes(raw),false)) aday=await WebKaydi.Hazirla(oku,mod,t0);
++        Kontrol(aday.Surum==2 && aday.KarakterSayisi==3,"Aday v"+aday.Surum+" "+aday.KarakterSayisi+" karakter");
++
++        string yol=Path.Combine(Path.GetTempPath(),"korant-uc01-"+Guid.NewGuid().ToString("N"));
++        string Oku()
++        {
++            using var depo=new YerelDepo(yol);
++            return depo.Oku();
++        }
++        var d=await YerelDunya.Ac(yol,mod);
++        try
++        {
++            long e=d.YeniEkran();
++            var ilk=await d.Aktar(e,aday);
++            var tekrar=await d.Aktar(e,aday);
++            await d.Kapat();
++            Kontrol(ilk==AktarimSonucu.Aktarildi && tekrar==AktarimSonucu.AyniKayit,"Çift aktarım "+ilk+"/"+tekrar);
++            Kontrol(Oku()==aday.Json,"Aktarılan dünya");
++
++            var savaslar=o.GetProperty("savas").EnumerateArray().ToArray();
++            var oynanan=new HashSet<int>();
++            int adimNo=0, hamle=0;
++            string p2Ilk=null;
++            var ilkOdul=new Dictionary<int,string>();
++            foreach(var a in o.GetProperty("adimlar").EnumerateArray())
++            {
++                adimNo++;
++                string tur=a.GetProperty("tur").GetString(), govde=a.GetProperty("govde").GetString();
++                int id=a.GetProperty("id").GetInt32();
++                long t=a.GetProperty("t").GetInt64();
++                if(tur=="dunya" && govde.Contains("\"battle.finish\"") && oynanan.Add(id))
++                    hamle+=await Savas(yol,mod,savaslar.Single(x=>x.GetProperty("oyuncu").GetInt32()==id),Oku);
++                // Her adım ayrı açılış: kayıttan yeniden yükleme (oyunu kapatıp açma) her adımda sınanır.
++                d=await YerelDunya.Ac(yol,mod);
++                e=d.YeniEkran();
++                DunyaSonucu r;
++                if(tur=="hesap")
++                {
++                    using var h=JsonDocument.Parse(govde);
++                    r=await d.Hesap(e,h.RootElement.GetProperty("tip").GetString(),h.RootElement.GetProperty("arg").GetRawText(),t,123);
++                }
++                else r=await d.Gonder(e,id,govde,t,123);
++                await d.Kapat();
++                string beklenenKod=a.GetProperty("kod").ValueKind==JsonValueKind.Null?null:a.GetProperty("kod").GetString();
++                string beklenenSonuc=a.GetProperty("sonuc").ValueKind==JsonValueKind.Null?null:a.GetProperty("sonuc").GetString();
++                Kontrol(beklenenKod==null?r.Tamam && r.SonucJson==beklenenSonuc:!r.Tamam && r.Kod==beklenenKod,
++                    $"Adım {adimNo} {tur} {govde} sonucu: {r.Kod} {Kisa(r.SonucJson)} / beklenen {beklenenKod} {Kisa(beklenenSonuc)}");
++                string depo=Oku();
++                Kontrol(depo==a.GetProperty("depo").GetString(),$"Adım {adimNo} {govde} depo eşliği");
++                using var dj=JsonDocument.Parse(depo);
++                JsonElement Oyuncu(int n)=>dj.RootElement.GetProperty("players").EnumerateArray().Single(x=>x.GetProperty("id").GetInt32()==n).GetProperty("state");
++                if(tur=="dunya" && id==2 && govde.Contains("ping"))
++                {
++                    var s=Oyuncu(2);
++                    var f=s.GetProperty("f01");
++                    Kontrol(s.GetProperty("toz").GetInt32()==0 && s.GetProperty("upkeep").ValueKind==JsonValueKind.Null &&
++                        f.GetProperty("toz").GetInt32()==57 && f.GetProperty("bakim").GetProperty("iade").GetInt32()>0,"F01 Örs Tozu ve bakım iadesi");
++                    string f01Alanlari=string.Join("|",new[]{"f01","toz","upkeep","stones","akce"}.Select(k=>s.GetProperty(k).GetRawText()));
++                    if(p2Ilk==null) p2Ilk=f01Alanlari;
++                    else Kontrol(f01Alanlari==p2Ilk,"F01 ikinci açılışta yeniden dönüştü");
++                }
++                if(tur=="dunya" && govde.Contains("\"battle.finish\""))
++                {
++                    string odul=Ozet(Oyuncu(id));
++                    if(r.Tamam) ilkOdul[id]=odul;
++                    else Kontrol(r.Kod=="no-battle" && ilkOdul.TryGetValue(id,out var once) && once==odul,$"Oyuncu {id} çift sonuçta ödül değişti");
++                }
++                if(tur=="hesap" && govde.Contains("char.nameFree"))
++                {
++                    using var sj=JsonDocument.Parse(r.SonucJson);
++                    var bos=sj.RootElement.GetProperty("free").EnumerateArray().Select(x=>x.GetString()).ToArray();
++                    Kontrol(!bos.Intersect(new[]{"ŞULE","şule","ÇAĞAN","ilkayışıl","İLKAYIŞIL"}).Any() && bos.Contains("Ömer"),
++                        "Türkçe ad tekliği: "+string.Join(",",bos));
++                }
++                if(tur=="hesap" && govde.Contains("char.list"))
++                {
++                    using var sj=JsonDocument.Parse(r.SonucJson);
++                    var adlar=sj.RootElement.GetProperty("chars").EnumerateArray().Select(x=>x.GetProperty("name").GetString()).ToArray();
++                    Kontrol(adlar.SequenceEqual(o.GetProperty("kisiler").EnumerateArray().Select(x=>x.GetString())),"Karakter kartları sırası "+string.Join(",",adlar));
++                }
++            }
++            Kontrol(oynanan.Count==2,"İki savaş oynanmadı");
++
++            // Yan statlar: Jint'teki eşya ayrıntısı Node subsOf/fmtSub ile aynı; eski eşyada Hız askıda gösterilir.
++            using var son=JsonDocument.Parse(Oku());
++            var m=DunyaMotoru.Olustur(mod);
++            int yanli=0, eskiHiz=0, sv2Dolu=0;
++            foreach(var es in o.GetProperty("esyalar").EnumerateArray())
++            {
++                var durum=son.RootElement.GetProperty("players").EnumerateArray().Single(x=>x.GetProperty("id").GetInt32()==es.GetProperty("oyuncu").GetInt32()).GetProperty("state");
++                var ay=JsonNode.Parse(m.Menu(durum.GetRawText(),"esyaAyrinti",t0,new JsonObject{["id"]=es.GetProperty("id").GetInt32()}.ToJsonString()));
++                var beklenen=JsonNode.Parse(es.GetProperty("yan").GetString()).AsArray();
++                var satir=ay?["yanNitelikler"]?["satirlar"];
++                Kontrol(beklenen.Count==0?satir==null||satir.AsArray().Count==0:JsonNode.DeepEquals(satir,beklenen),
++                    "Yan stat "+es.GetProperty("oyuncu").GetInt32()+"/"+es.GetProperty("id").GetInt32()+": "+satir?.ToJsonString()+" / "+beklenen.ToJsonString());
++                if(beklenen.Count>0) yanli++;
++                if(es.GetProperty("sv").GetInt32()==2 && beklenen.Count>0 && !beklenen.Any(x=>(string)x["ad"]=="Hız")) sv2Dolu++;
++                if(es.GetProperty("sv").GetInt32()==0 && beklenen.Any(x=>(string)x["ad"]=="Hız" && ((string)x["deger"]).Contains("askıda"))) eskiHiz++;
++            }
++            Kontrol(yanli>0 && eskiHiz==1 && sv2Dolu>0,"Eski ve sv:2 yan statlı eşya ("+yanli+"/"+eskiHiz+"/"+sv2Dolu+")");
++
++            // Haklar: Node'un hesapladığı son akçe/XP/seviye/taş ve Avcı günlük hakkı; hak içe aktarılan kayıttakiyle aynı (yeniden açılışta tüketilmedi).
++            var hk=o.GetProperty("haklar");
++            foreach(var (ad,no) in new[]{("p1",1),("p3",3)})
++            {
++                var b=hk.GetProperty(ad);
++                var s=son.RootElement.GetProperty("players").EnumerateArray().Single(x=>x.GetProperty("id").GetInt32()==no).GetProperty("state");
++                string beklenen=string.Join("|",new[]{"akce","xp","lvl","stones"}.Select(k=>b.GetProperty(k).GetRawText()))+"|"+b.GetProperty("wellGun").GetRawText();
++                Kontrol(Ozet(s)==beklenen,$"Oyuncu {no} hak ve ödül {Ozet(s)} / {beklenen}");
++            }
++            Kontrol(hk.GetProperty("p3").GetProperty("wellGun").GetInt32()==hk.GetProperty("p3Ice").GetProperty("wellGun").GetInt32() &&
++                hk.GetProperty("p3Ice").GetProperty("wellGun").GetInt32()==1,"Avcı günlük hakkı bir kez");
++
++            // Son açılış: dolu dünyaya aynı kayıt yeniden aktarılmaz; savaşlar kapalı kalır (tek ödül).
++            d=await YerelDunya.Ac(yol,mod);
++            e=d.YeniEkran();
++            Kontrol(await d.Aktar(e,aday)==AktarimSonucu.Dolu,"İlerleme üzerine yazıldı");
++            await d.Kapat();
++            Kontrol(Oku()==o.GetProperty("adimlar").EnumerateArray().Last().GetProperty("depo").GetString(),"Son açılışta depo değişti");
++            Console.WriteLine($"UC-01 · Web v2 · Motor {engineV} açık savaşa devam, Avcı Seferi, F01 tek dönüşüm, eski/sv:2 yan stat, Türkçe ad tekliği ve kartlar, haklar ve tek ödül, " +
++                $"{adimNo} adım ve {hamle} hamlede Node–Jint sonuç/depo/OtoSecim eşliği, çift sonuçta no-battle GEÇTİ");
++        }
++        finally { await d.Kapat(); if(Directory.Exists(yol)) Directory.Delete(yol,true); }
++    }
++
++    // Ödül ve hak alanları: akçe, XP, seviye, taşlar, Avcı günlük hakkı.
++    static string Ozet(JsonElement s) =>
++        string.Join("|",new[]{"akce","xp","lvl","stones"}.Select(k=>s.TryGetProperty(k,out var v)?v.GetRawText():"null"))+"|"+
++        (s.TryGetProperty("daily",out var g) && g.ValueKind==JsonValueKind.Object && g.TryGetProperty("well",out var w)?w.GetRawText():"0");
++
++    static string Kisa(string s) => s==null?"null":s.Length>160?s.Substring(0,160)+"…":s;
++
++    // Kayıttaki açık savaşı Unity'de oku, geçmişi Jint motorunda yeniden oyna ve Node'un otomatik seçimleriyle bitir.
++    static async Task<int> Savas(string yol,Dictionary<string,string> mod,JsonElement s,Func<string> oku)
++    {
++        int oyuncu=s.GetProperty("oyuncu").GetInt32(), bas=s.GetProperty("bas").GetInt32();
++        var d=await YerelDunya.Ac(yol,mod);
++        int n=0;
++        try
++        {
++            long e=d.YeniEkran();
++            var b=await d.SavasOku(e,oyuncu);
++            using var kurulum=JsonDocument.Parse(b.Kurulum);
++            Kontrol(b.Id==s.GetProperty("id").GetInt32() && b.Gecmis.Count==bas &&
++                kurulum.RootElement.GetProperty("v").GetInt32()==s.GetProperty("eng").GetInt32(),
++                $"Oyuncu {oyuncu} açık savaş (geçmiş {b.Gecmis.Count}/{bas})");
++            var motor=SavasMotoru.Olustur(mod,b.Kurulum);
++            motor.Baslat();
++            foreach(var h in b.Gecmis) motor.Ilerle(h.Beceri,h.Hedef,h.Nonce);
++            string bitti=null;
++            foreach(var x in s.GetProperty("secim").EnumerateArray())
++            {
++                string k=x[0].GetString();
++                int hedef=x[1].GetInt32();
++                uint nz=x[2].GetUInt32();
++                long t=x[3].GetInt64();
++                var sec=motor.OtoSecim();
++                Kontrol(sec!=null && sec.BeceriId==k && sec.HedefId==hedef,$"Oyuncu {oyuncu} hamle {bas+n} OtoSecim {sec} / Node [{k}, {hedef}]");
++                uint gelen=await d.Hamle(e,oyuncu,b.Id,bas+n,k,hedef,t,123);
++                Kontrol(gelen==nz,$"Oyuncu {oyuncu} hamle {bas+n} tohum {gelen} / {nz}");
++                bitti=motor.Ilerle(k,hedef,gelen).Bitti;
++                n++;
++            }
++            Kontrol(bitti==s.GetProperty("kazanan").GetString(),$"Oyuncu {oyuncu} savaş sonu {bitti}");
++        }
++        finally { await d.Kapat(); }
++        Kontrol(oku()==s.GetProperty("once").GetString(),$"Oyuncu {oyuncu} savaş sonrası depo eşliği");
++        return n;
++    }
++}
+diff --git a/unity/tools/MotorTest/web_guncel.mjs b/unity/tools/MotorTest/web_guncel.mjs
+new file mode 100644
+index 00000000..6a745e43
+--- /dev/null
++++ b/unity/tools/MotorTest/web_guncel.mjs
+@@ -0,0 +1,96 @@
++// UC-01 · Güncel web dışa aktarım yolundan sentetik kayıt ve beklenen sonuçlar. Salt test verisi.
++// Zarf, web istemcisinin yerel kayıt yazımıyla aynıdır (oyun-son/js/api.js: JSON.stringify({ v: SAVE_V, dump: store.dump() })).
++// Beklenen değerler bu dalın oyun-son kopyasındaki web kurallarıyla (Node) hesaplanır; Unity kopyasından türetilmez.
++// MotorTest (WebGuncelTest.cs) aynı adımları DunyaMotoru (Jint) ile oynatır ve her çıktıyı bayt bayt karşılaştırır.
++import { readFileSync } from 'node:fs';
++import { MemoryStore } from '../../../oyun-son/shared/memstore.js';
++import { charOp } from '../../../oyun-son/shared/account.js';
++import { dispatch } from '../../../oyun-son/shared/world.js';
++import { Battle, ENGINE_V } from '../../../oyun-son/shared/battle.js';
++import { setupOf } from '../../../oyun-son/shared/modes.js';
++import { rng } from '../../../oyun-son/shared/rng.js';
++import { RULES } from '../../../oyun-son/shared/rules.js';
++import { subsOf, SUBS, fmtSub } from '../../../oyun-son/shared/items.js';
++
++// Dışa aktarım yolu değişirse test sessizce eski biçimi sınamasın.
++const api = readFileSync(new URL('../../../oyun-son/js/api.js', import.meta.url), 'utf8');
++const SAVE_V = Number(/export const SAVE_V = (\d+), K_WORLD = '([^']+)'/.exec(api)?.[1]);
++if (!SAVE_V || !api.includes('JSON.stringify({ v: SAVE_V, dump: store.dump() })')) { console.error('web dışa aktarım yolu değişti: web_guncel.mjs güncellenmeli'); process.exit(3); }
++
++let now = 1800000000000;
++Date.now = () => now;
++const TOHUM = 123;
++const ortam = () => { const z = rng((TOHUM ^ 0x5bd1e995) >>> 0); return { now, rand: rng(TOHUM), nonce: () => Math.floor(z() * 4294967296), acct: 'local', kor: true, localRunes: true, bots: true, guard: false, dev: false }; };
++const s = new MemoryStore();
++const zarf = (f) => f.then(r => ({ ok: true, result: r?.result ?? r ?? null }), e => ({ ok: false, code: e.code || String(e) }));
++const hesap = (tip, arg = {}) => charOp(s, 'local', tip, arg, ortam());
++const yap = (id, eylem) => dispatch(s, id, eylem, ortam());
++const ileri = () => { now += 6000; };
++const durum = async id => (await s.byId(id)).state;
++
++// Türkçe adlar (İ/ı, Ş, Ç, Ö, Ğ): kart sırası ve ad tekliği iki motorda aynı olmalı.
++const KISILER = [['Şule', 'sancak', 'priest', 'f'], ['Çağan', 'ocak', 'warrior', 'm'], ['İlkayIşıl', 'sancak', 'mage', 'f']]; // hesapta en çok CHAR.slots (3) karakter
++for (const [name, race, cls, gender] of KISILER) { await hesap('char.create', { name, race, cls, gender }); now += 60000; }
++// 1: Motor ENGINE_V ile açık savaş (bir hamle oynanmış).
++await hesap('char.select', { id: '1' }); await yap(1, { type: 'ping' }); ileri();
++await yap(1, { type: 'tut.next', s: 1 }); ileri();
++await yap(1, { type: 'battle.start', stage: '1-1', tut: 1 }); ileri();
++{ const b = (await durum(1)).battle, m = new Battle(setupOf(b)); m.advance(); const c = m.autoChoice(); await yap(1, { type: 'battle.act', id: b.id, i: 0, c: [c[0], c[1] ?? 0] }); ileri(); }
++// 2: F01 öncesinden gelen alanlar (Örs Tozu, süren Örs Bakımı). İlk girişte bir kez dönüşmeli.
++for (const id of [2]) { await yap(id, { type: 'ping' }); ileri(); }
++// 3: Avcı Seferi (Derin Av rotası) açık savaş; seviye sentetik olarak açılış eşiğine getirilir.
++{ const p = await durum(3); await yap(3, { type: 'ping' }); ileri(); }
++const dump0 = s.dump();
++{ const o2 = dump0.players.find(x => x.id === 2).state; delete o2.f01; o2.toz = 57; o2.upkeep = { t: 2, until: now + 6000 + 21600000 }; o2.stones = [3, 1, 0]; o2.akce = 1000; }
++{ const o3 = dump0.players.find(x => x.id === 3).state; o3.lvl = Math.max(o3.lvl, 25); for (const h of Object.values(o3.heroes)) h.lvl = Math.max(h.lvl || 1, 25); }
++// Eski kayıttan gelen eşya: sv alanı yok (yan statlar eski havuzla). Aynı tabandan sv:2 kopyasıyla birlikte durur.
++let eskiEsya = 0;
++{ const o1 = dump0.players.find(x => x.id === 1).state, it = (o1.items || []).find(x => x.sv === 2) || (o1.items || [])[0];
++  if (it) { const kopya = { ...it, id: Math.max(...o1.items.map(x => x.id)) + 1 }; delete kopya.sv; kopya.g = 1; // Nadir: iki yan stat
++    // Hız yalnız eski havuzda kalabildiğinden, eski kopyanın yan statında Hız çıkan ilk tohum seçilir (sv:2 hâlinde çıkamaz).
++    for (let x = 1; x < 10000 && !subsOf({ ...kopya, x }).some(z => z.k === 'spd'); x++) kopya.x = x + 1;
++    if (!subsOf(kopya).some(z => z.k === 'spd') || subsOf({ ...kopya, sv: 2 }).some(z => z.k === 'spd')) { console.error('eski yan stat örneği bulunamadı'); process.exit(5); }
++    // Aynı taban ve tohumla sv:2 ikizi: yan statı dolu, Hız havuz dışı.
++    const ikiz = { ...kopya, id: kopya.id + 1, sv: 2 };
++    if (!subsOf(ikiz).length || subsOf(ikiz).some(z => z.k === 'spd')) { console.error('sv:2 ikizi beklenen yan statı vermedi'); process.exit(5); }
++    o1.items.push(kopya, ikiz); o1.nextItem = Math.max(o1.nextItem, ikiz.id + 1); eskiEsya = 1; } }
++s.load(dump0);
++const av = await zarf(yap(3, { type: 'battle.start', mode: 'well', route: [0, 0, 1] })); ileri();
++if (!av.ok) { console.error('Avcı başlatılamadı: ' + av.code); process.exit(4); }
++// Dışa aktarım: tam olarak web istemcisinin yazdığı zarf.
++const raw = JSON.stringify({ v: SAVE_V, dump: s.dump() }), t0 = now;
++const p1 = (await durum(1)), p3 = (await durum(3));
++const sv2 = s.dump().players.flatMap(x => x.state.items || []).filter(i => i.sv === 2).length;
++// Adımlar: Unity aynı sırayla, aynı zaman ve tohumla oynatır; her adımın sonucu/kodu ve tam depo JSON'u karşılaştırılır.
++const adimlar = [];
++const kaydet = (tur, id, govde, z) => adimlar.push({ tur, id, govde, t: now, sonuc: z.ok ? JSON.stringify(z.result) : null, kod: z.ok ? null : z.code, depo: JSON.stringify(s.dump()) });
++const hesapAdim = async (tip, arg = {}) => { kaydet('hesap', 0, JSON.stringify({ tip, arg }), await zarf(hesap(tip, arg))); ileri(); };
++const dunyaAdim = async (id, eylem) => { kaydet('dunya', id, JSON.stringify(eylem), await zarf(yap(id, eylem))); ileri(); };
++await hesapAdim('char.list');
++// Türkçe ad tekliği (tr küçük harf: İ→i, I→ı): büyük/küçük harf ve noktalı/noktasız I biçimleri dolu sayılmalı.
++await hesapAdim('char.nameFree', { names: ['ŞULE', 'şule', 'ÇAĞAN', 'ilkayışıl', 'İLKAYIŞIL', 'Ilkayisil', 'Ömer', 'Işıl'] });
++await dunyaAdim(2, { type: 'ping' });
++await dunyaAdim(2, { type: 'ping' });
++async function oyna(id) {
++  const b = (await durum(id)).battle, m = new Battle(setupOf(b)); m.advance();
++  for (let i = 0; i < b.acts.length; i++) m.advance(b.acts[i], b.nz[i]);
++  const secim = [];
++  for (let i = b.acts.length; !m.over && i < 2000; i++) {
++    const c = m.autoChoice(), k = c[0], h = c[1] ?? 0;
++    const tt = now, r = await yap(id, { type: 'battle.act', id: b.id, i, c: [k, h] }); ileri();
++    secim.push([k, h, r.result.nz, tt]); m.advance([k, h], r.result.nz);
++  }
++  const once = JSON.stringify(s.dump());
++  await dunyaAdim(id, { type: 'battle.finish', id: b.id, actions: [] });
++  await dunyaAdim(id, { type: 'battle.finish', id: b.id, actions: [] });
++  return { oyuncu: id, id: b.id, eng: b.eng, kazanan: m.over, bas: b.acts.length, secim, once };
++}
++const savas1 = await oyna(1);
++const savas3 = await oyna(3);
++await hesapAdim('char.list');
++// Eski yan stat (sv yok: Hız havuzda) ve sv:2 (Hız askıda) eşyaları: Node subsOf sonucu.
++const esyalar = s.dump().players.flatMap(x => (x.state.items || []).map(it => ({ oyuncu: x.id, id: it.id, sv: it.sv ?? 0, subs: JSON.stringify(subsOf(it)), yan: JSON.stringify(subsOf(it).map(z => { const ad = SUBS[z.k].name; return { ad, deger: fmtSub(z).slice(ad.length + 1), esikler: z.at }; })) })));
++// Haklar ve ödül: Avcı günlük hakkı ve iki oyuncunun akçe/XP/taşları, son adımda (Node).
++const ozet = async id => { const p = await durum(id); return { akce: p.akce, xp: p.xp ?? null, lvl: p.lvl, stones: p.stones, wellGun: p.daily?.well ?? 0 }; };
++const haklar = { p1: await ozet(1), p3: await ozet(3), p3Ice: { wellGun: (JSON.parse(raw).dump.players.find(x => x.id === 3).state.daily?.well) ?? 0 } };
++process.stdout.write(JSON.stringify({ surum: 2, haklar, saveV: SAVE_V, engineV: ENGINE_V, raw, t: t0, sv2, eskiEsya, kisiler: KISILER.map(k => k[0]), p1eng: p1.battle.eng, p3mod: p3.battle.mode ?? null, wellDaily: RULES.well.daily, deepBonus: RULES.well.deepBonus, savas: [savas1, savas3], adimlar, esyalar }));

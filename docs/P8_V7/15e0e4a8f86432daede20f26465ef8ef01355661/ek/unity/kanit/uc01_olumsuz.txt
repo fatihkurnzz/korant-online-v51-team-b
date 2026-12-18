@@ -1,0 +1,4 @@
+# UC-01 olumsuz kontrol: StreamingAssets/js/shared/items.js içinde ' · askıda' → ' · askida' (yalnız Unity kopyası)
+# komut: dotnet run --project unity/tools/MotorTest -c Release -- --web-guncel
+Unhandled exception. System.Exception: UC-01 Yan stat 1/3: [{"ad":"H\u0131z","deger":"\u002B2 \u00B7 askida","esikler":[]},{"ad":"Savunma","deger":"\u002B%3,2","esikler":[]}] / [{"ad":"H\u0131z","deger":"\u002B2 \u00B7 ask\u0131da","esikler":[]},{"ad":"Savunma","deger":"\u002B%3,2","esikler":[]}]
+rc=134

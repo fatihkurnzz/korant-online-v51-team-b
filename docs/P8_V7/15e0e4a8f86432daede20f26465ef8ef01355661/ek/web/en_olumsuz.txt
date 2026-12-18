@@ -1,0 +1,5 @@
+# EN olumsuz kontrol: EN_BEKLEYEN.json listesinden ilk kayıt çıkarıldı → çıkış 1 (yeni parça)
+{"toplamParca":8545,"turkceKalan":676,"kapsamDisi":114,"kapsamDisiGerekce":{"ad zarı hece havuzu (oyuncu adı üretir; adlar çevrilmez)":27,"geliştirici konsol iletisi (ekranda görünmez)":10,"başlık ikonu için anahtar söz eşleşmesi (görünmez; Türkçe kaynak başlıkla eşleşir)":23,"describe() parçası: tam cümle en-content.js yetenek-aciklama bölümünde (test/dil/yetenek_en.mjs)":20,"ekran klavyesinin Türkçe harf düzeni (ad yazımı için; dil değil)":3,"küfür süzgeci sözcük listesi (ekranda görünmez; Türkçe sohbeti süzer)":23,"yapay oyuncu/klan adı parçası (özel ad)":7,"sunucu denetim günlüğü satırı (oyuncuya gösterilmez; guard.js şüpheli savaş kaydı)":1},"cevrilmemis":562}
+{"bekleyen":561,"yeni":1,"cevrilen":0}
+YENİ js/api.js:78 	 Bağlantı kurulamadı.
+# tam listeyle: çıkış 3 (AÇIK, geçti sayılmaz)

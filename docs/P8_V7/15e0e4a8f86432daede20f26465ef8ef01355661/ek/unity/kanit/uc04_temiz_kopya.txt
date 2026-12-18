@@ -1,0 +1,3 @@
+Belge · 32 MiB ve bir bayt fazlası, 6 küçük boyut, 5 hata, erken ve geç iptal, 32 geç açılış ve 32 askıda okuma geçti.
+Android teslim kuralı · 1460 gün, yaz saati, eski alarm, yinelenen alarm ve günlük tavan geçti.
+rc=0

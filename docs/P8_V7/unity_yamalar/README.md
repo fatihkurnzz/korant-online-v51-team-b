@@ -2,7 +2,7 @@
 
 **Durum:** geliştirici katkısı. Bağımsız kabul veya nihai onay değildir.
 Unity dalı `unity/v51-astra-27d44a44` salt okunur kaldı. Yamalar geçici, temiz bir kopyada yazıldı ve denendi.
-Nihai teslim dizini (`docs/P8_V7/<web SHA>/ek/TESLIM.md`) bu dosyaya bağlantı verir.
+Nihai teslim dizini [`docs/P8_V7/15e0e4a8f86432daede20f26465ef8ef01355661/ek/TESLIM.md`](../15e0e4a8f86432daede20f26465ef8ef01355661/ek/TESLIM.md) bu dosyaya bağlantı verir. UC-01 ve UC-04 ile web `15e0e4a8` birleşme provası oradadır (`ek/unity/`). Dört yama birlikte şu sırayla uygulanır: UC-03 → UC-02 → UC-01 → UC-04.
 
 | Yama | Taban | SHA-256 | Önkoşul |
 |---|---|---|---|

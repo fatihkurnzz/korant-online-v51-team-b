@@ -1,0 +1,23 @@
+# A2-03 olumsuz kontrol: oyun-son/shared kopyasında bots.js:138 'const W = (h.path && PATH_KIT[h.path].w) || B.w;' → 'const W = B.w;'
+# komut: node test/birim/a2_03_agac.mjs <kopya>  → çıkış 1
+GECTI A1/A2 düzen yasal: ≤5 aktif, tekrar yok, açık, pm/master/yol yeteneği yok, ppas null
+GECTI A3 rahip: açık şifa varsa ilk yuva ağacın en değerli şifası
+GECTI A4 açıkta en az iki vuran yetenek varsa düzende en az iki
+GECTI A5 etkin ağaç önceliği (rahip dışı): req azalan, eşitlikte SKILLS sırası; ortak/uzmanlık ağacı ayrımı yok
+GECTI A6 PATH_KIT kit/pas/heal bugün etkisiz (silme öncesi kilit; nesne geri konur)
+GECTI A7 elle değiştirilmemiş düzen önerilene eşit, pasif yuvaları boş
+GECTI A8 eski elle düzen: sıra korunur, geçersiz silinir, boşluk açılış sırasıyla
+GECTI A9 eski 6 yuvalı elle düzen ilk 5 ile kırpılır
+GECTI A10 göç: düzende ustalık yeteneği varsa yeniden kurulur, yoksa elle düzen değişmez
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: yaran sağ el w:sword:4
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+# düzeltilmiş adayda: a2_03_agac: 12 test GECTI, çıkış 0

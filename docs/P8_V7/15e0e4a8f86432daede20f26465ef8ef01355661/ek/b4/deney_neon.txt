@@ -1,0 +1,1 @@
+{"race": "ocak", "W": "667", "H": "375", "bitti": "sefer-4", "err": [], "sunucuIstegi": 0, "ihlal": [], "sonuc": "GECTI"}

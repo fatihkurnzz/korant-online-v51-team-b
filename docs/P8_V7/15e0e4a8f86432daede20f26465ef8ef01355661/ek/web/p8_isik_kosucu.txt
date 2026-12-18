@@ -1,0 +1,15 @@
+# calistir.sh: P8 efekt ışığı testi (test/tarayici/p8_isik.js) yanlış kapıda koşuluyordu
+Bulgu: bba78bb9 temiz klonunda `PORT=8891 bash test/calistir.sh tarayici` → "Tarayıcı P8 efekt ışığı kademe geçişi KALDI".
+Neden: test kaynak modülleri (/js/gfx.js, /js/fx.js, /js/engine3d.js) yükler; calistir.sh bu adımı yayın kümesini (yalnız paket) sunan $PORT'a yönlendiriyordu.
+Ana ağaçtaki önceki koşularda kapıda kaynak ağacı sunan bir sunucu açık olduğu için geçiyordu. Ürün kusuru değil, koşucu kusuru.
+Düzeltme: adım, kaynak ağacını sunan $STIL_PORT (varsayılan 8879) bloğuna taşındı. Test ve beklenen sonuç değişmedi.
+
+## Kök neden sınaması (bba78bb9 temiz klon)
+yayın kümesi kapısı: BETİK HATASI ... Failed to fetch dynamically imported module: http://localhost:<kapı>/js/gfx.js → rc 2
+kaynak ağacı kapısı: {"kademe":["high","mid","high"],"hata":null,"err":[],"ok":true} → rc 0
+
+## Olumsuz kontrol (testin asıl hatayı hâlâ yakaladığı)
+oyun-son/js/fx.js içinde iki koruma kaldırıldı (rebuildLights'ta `lcur = 0` ve flashLight'ta `if (lcur >= lights.length) lcur = 0;`):
+{"kademe":["high","mid"],"hata":"Cannot read properties of undefined (reading 'position')","err":[],"ok":false} → rc 1
+Yalnız `lcur = 0` kaldırılınca test geçer (ikinci koruma yeterli); iki koruma birlikte kaldırılınca kırmızı.
+fx.js geri alındı.

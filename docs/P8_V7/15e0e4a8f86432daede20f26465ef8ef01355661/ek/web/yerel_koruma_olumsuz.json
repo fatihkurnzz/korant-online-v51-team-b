@@ -1,0 +1,18 @@
+{
+ "adim": {
+  "acilis": true,
+  "olustur": true,
+  "giris": true
+ },
+ "LOCAL": true,
+ "girisFormu": false,
+ "api": [
+  "GET /api/deneme"
+ ],
+ "dis": [],
+ "err": [],
+ "ihlal": [
+  "/api isteği: GET /api/deneme"
+ ],
+ "sonuc": "KALDI"
+}
