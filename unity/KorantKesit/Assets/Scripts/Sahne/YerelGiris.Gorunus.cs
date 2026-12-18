@@ -80,18 +80,20 @@ namespace Korant.Sahne
         {
             kimlikAlan=Alan(form.transform,"Kimlik",0,0,1,1).gameObject;
             stilAlan=Alan(form.transform,"Görünüş",0,0,1,1).gameObject;
+            // Üstteki ayarlar ve alttaki görünüş seçimi arasında dört ayrı dokunma sırası.
+            float Sira(int no)=>.694f-.154f*no;
             for(int i=0;i<2;i++)
             {
                 int n=i;
-                Tus(kimlikAlan.transform,n==0?"Elentha":"Kragmir",.025f,.71f-.16f*n,.23f,.15f,
+                Tus(kimlikAlan.transform,n==0?"Elentha":"Kragmir",.025f,Sira(n),.23f,.15f,
                     ()=>{ if(n!=halk) KimlikSec(n,0,n==0?1:0); },()=>halk==n);
-                Tus(kimlikAlan.transform,n==0?"Erkek":"Kadın",.025f,.39f-.16f*n,.23f,.15f,
+                Tus(kimlikAlan.transform,n==0?"Erkek":"Kadın",.025f,Sira(n+2),.23f,.15f,
                     ()=>KimlikSec(halk,sinif,n),()=>cins==n);
             }
             for(int i=0;i<Ad.Length;i++)
             {
                 int n=i;
-                Tus(kimlikAlan.transform,Ad[n],.745f,.71f-.16f*n,.23f,.15f,
+                Tus(kimlikAlan.transform,Ad[n],.745f,Sira(n),.23f,.15f,
                     ()=>KimlikSec(halk,n,cins),()=>sinif==n);
             }
             stilSekmesi=Tus(form.transform,"Görünüş",.025f,.075f,.23f,.15f,

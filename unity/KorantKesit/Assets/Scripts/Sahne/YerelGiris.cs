@@ -124,9 +124,9 @@ namespace Korant.Sahne
             ad.placeholder.color = Altin;
             ad.characterLimit = 12;
             ad.onValueChanged.AddListener(AdDegisti);
-            Tus(form.transform,"Ad öner",.785f,.863f,.19f,.135f,()=>Calistir(AdOner));
+            Tus(form.transform,"Ad öner",.785f,.848f,.19f,.15f,()=>Calistir(AdOner));
             Tus(form.transform,"Oluştur",.745f,.075f,.23f,.15f,()=>Calistir(Yarat));
-            formGeriYazisi=Tus(form.transform,"Geri",.025f,.863f,.19f,.135f,()=>
+            formGeriYazisi=Tus(form.transform,"Geri",.025f,.848f,.19f,.15f,()=>
             {
                 if(AktarAcik()) Calistir(KayitSec);
                 else FormGeri();
@@ -260,10 +260,10 @@ namespace Korant.Sahne
             Ciz();
             int i=0;
             foreach(var kart in liste.chars)
-                satirlar.Add(Tus(yuvalar.transform,kart.name+" · Sv. "+kart.lvl,.72f,.67f-.155f*i++,.25f,.135f,
+                satirlar.Add(Tus(yuvalar.transform,kart.name+" · Sv. "+kart.lvl,.72f,.67f-.16f*i++,.25f,.15f,
                     ()=>Calistir(()=>Sec(kart.id)),()=>kart==aktif));
-            if(i<liste.max) satirlar.Add(Tus(yuvalar.transform,"Yeni karakter",.72f,.67f-.155f*i,.25f,.135f,()=>Goster(true)));
-            if(aktif!=null) satirlar.Add(Tus(yuvalar.transform,"Devam",.72f,.08f,.25f,.13f,()=>Calistir(()=>Gir(aktif.id))));
+            if(i<liste.max) satirlar.Add(Tus(yuvalar.transform,"Yeni karakter",.72f,.67f-.16f*i,.25f,.15f,()=>Goster(true)));
+            if(aktif!=null) satirlar.Add(Tus(yuvalar.transform,"Devam",.72f,.08f,.25f,.15f,()=>Calistir(()=>Gir(aktif.id))));
         }
 
         IEnumerator Start()

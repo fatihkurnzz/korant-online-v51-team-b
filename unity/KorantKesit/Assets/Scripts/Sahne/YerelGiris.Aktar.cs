@@ -30,8 +30,8 @@ namespace Korant.Sahne
             pano.gameObject.AddComponent<Image>().color=new Color(.08f,.058f,.04f,.99f);
             Yazi(pano,"Kayıt yükle",.04f,.75f,.92f,.2f,34,true);
             aktarBilgi=Yazi(pano,"",.06f,.38f,.88f,.34f,26);
-            Tus(pano,"Vazgeç",.07f,.09f,.39f,.24f,AktarVazgec);
-            Tus(pano,"Yükle",.54f,.09f,.39f,.24f,()=>Calistir(AktarOnayla));
+            Tus(pano,"Vazgeç",.07f,.085f,.39f,.27f,AktarVazgec);
+            Tus(pano,"Yükle",.54f,.085f,.39f,.27f,()=>Calistir(AktarOnayla));
             aktarKutu.SetActive(false);
         }
 
