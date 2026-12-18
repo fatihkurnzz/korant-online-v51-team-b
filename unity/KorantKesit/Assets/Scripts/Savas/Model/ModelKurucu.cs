@@ -80,8 +80,8 @@ namespace Korant.Savas
             float olcek = hedefBoy / hamBoy * (c.Olcek > 0f ? c.Olcek : 1f);
             // Uzun gövdeli bir yaratığı insansı hedef boyuna büyütmek burun ve kuyruğu
             // diğer birimlerin yuvasına taşır. Uzunluğu da dizilim ölçeğiyle sınırla.
-            if (dortAyak && sinirVar && sinir.size.z > hamBoy * 1.35f)
-                olcek *= hamBoy * 1.35f / sinir.size.z;
+            if (dortAyak && sinirVar && sinir.size.z > hamBoy * 2.13f)
+                olcek *= hamBoy * 2.13f / sinir.size.z;
             if (dortAyak && sinirVar)
                 bg.OneTasma = Mathf.Max(0f, (sinir.max.z - model.position.z) * olcek - .38f);
             model.localScale = model.localScale * olcek;
