@@ -1,5 +1,7 @@
-import { MQ } from '../../../../../../../oyun-son/shared/anagorev.js';
-import { DESTAN } from '../../../../../../../oyun-son/shared/destan.js';
+// Kullanım: OYUN=<web adayı oyun-son> node kapi.mjs  (m56 ön koşul zinciri ve Destan bölüm listesi)
+import { pathToFileURL } from 'node:url'; import path from 'node:path';
+const OYUN = process.env.OYUN || 'oyun-son', u = n => pathToFileURL(path.resolve(OYUN, 'shared', n)).href;
+const { MQ } = await import(u('anagorev.js')); const { DESTAN } = await import(u('destan.js'));
 const by = Object.fromEntries((MQ||[]).map(n=>[n.id,n]));
 const need = new Set(); const walk = id => { if (need.has(id)) return; need.add(id); for (const q of by[id]?.pre||[]) walk(q); };
 walk('m56');

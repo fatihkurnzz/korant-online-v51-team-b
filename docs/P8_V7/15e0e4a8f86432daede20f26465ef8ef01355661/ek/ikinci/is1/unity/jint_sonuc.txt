@@ -1,3 +1,4 @@
+# aa8a7e1a geçici kopya + UC-05_ornek_tekrar.patch · dotnet run --project unity/tools/MotorTest -c Release -- --ornek <is1>/ornek · çıkış kodu 0
 UC-05 · S01_ogretici_bran · 67 komut · fark 0
 UC-05 · S02_ilk_sefer · 59 komut · fark 0
 UC-05 · S03_destan_I · 24 komut · fark 0
@@ -9,4 +10,5 @@ UC-05 · S08_m56_adsiz_odul · 6 komut · fark 0
 UC-05 · S09_destan_VII_run · 111 komut · fark 0
 UC-05 · S10_destan_VIII · 38 komut · fark 0
 UC-05 · S11_cetin_gecis · 25 komut · fark 0
-UC-05 · 11 örnek, toplam fark 0
+UC-05 · S12_yaman_1-15_duvar · 97 komut · fark 0
+UC-05 · 12 örnek, toplam fark 0

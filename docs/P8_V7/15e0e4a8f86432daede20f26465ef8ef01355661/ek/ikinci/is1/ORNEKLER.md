@@ -27,14 +27,15 @@ Kayıtlarda yalnız sentetik oyuncu adları (DenemeKragA, DenemeElenD) var; `tok
 | S09_destan_VII_run | kragmir_savasci_once_destan_VII | Destan VII rünler + Marven | çift finish |
 | S10_destan_VIII | elentha_buyucu_once_destan_VIII | Destan VIII | çift finish |
 | S11_cetin_gecis | kragmir_savasci_once_cetin_1-1 | Sv65 Çetin 1-1 geçişi | Yaman 1-1 → `stage-locked`; çift finish |
+| S12_yaman_1-15_duvar | kragmir_savasci_yaman_1-15_duvar (savaşçı koşusunun son kaydı) | İksir tamamlama, Yaman 1-15 Hobgoblin kaptanı (yenilgi), iksir, geçilmiş 1-14 tekrarı (zafer) | çift finish; Yaman 1-16 → `stage-locked` yeniden açmadan önce ve sonra |
 
 Sonsöz bir kural yapısı değil, istemci kapanış sahnesidir; komutla örneklenmez.
 
 ## Node ↔ Jint karşılaştırması
 
-- Node: `node arac/ornek_uret.mjs --dogrula ornek/Sxx.json` → 11/11 fark 0.
+- Node: `node arac/ornek_uret.mjs <oyun-son> --dogrula ornek/Sxx.json` → 12/12 fark 0.
 - Jint: `unity/UC-05_ornek_tekrar.patch` (SHA-256 `18d7be5038bdaf2c414139eba7bca5998398ca65ef5890de55134dc3149e6dd6`) aa8a7e1a geçici kopyasına uygulanıp
-  `dotnet run --project unity/tools/MotorTest -c Release -- --ornek <ornek dizini>` → `UC-05 · 11 örnek, toplam fark 0` (çıktı `unity/jint_sonuc.txt`).
+  `dotnet run --project unity/tools/MotorTest -c Release -- --ornek <ornek dizini>` → `UC-05 · 12 örnek, toplam fark 0` (çıktı `unity/jint_sonuc.txt`).
 - Negatif kontrol (ayrı kopyada bozulmuş S03): durum SHA farkı ve çift finish `ok` çevrilmesi yakalandı (`Node ok=True · Jint ok=False kod=no-battle`), çıkış kodu ≠ 0.
 - Köprü ortamı: `DunyaMotoru.cs` ile aynı — `rand=rng(tohum)`, `nonce=rng(tohum^0x5bd1e995)` her çağrıda yeniden, bots/kor/localRunes açık, guard/dev kapalı, `acct=local`.
 
@@ -45,8 +46,8 @@ Yama Unity projesine yazılmadı; yalnız ayrı geçici çalışma ağacında de
 ```
 # web adayı kök dizininde (15e0e4a8)
 node <is1>/arac/ornek_uret.mjs oyun-son <is1>/ornek/S03_destan_I.senaryo.json /tmp/S03.json
-node <is1>/arac/ornek_uret.mjs --dogrula <is1>/ornek/S03_destan_I.json
+node <is1>/arac/ornek_uret.mjs oyun-son --dogrula <is1>/ornek/S03_destan_I.json
 # kayıtlar ilerleme koşusunun geçiş öncesi anlık görüntüleridir:
 node <is1>/arac/ilerleme.mjs oyun-son ocak warrior <çıktı> 240
 ```
-`senaryo_yaz.mjs` S04, S07–S11 senaryolarını yazar (`OYUN=<oyun-son>` ortam değişkeni).
+`senaryo_yaz.mjs` S04, S07–S11 senaryolarını `ornek/` altına yazar (is1 dizininden, `OYUN=<web adayı>/oyun-son`).

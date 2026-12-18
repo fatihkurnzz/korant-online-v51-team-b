@@ -1,0 +1,79 @@
+{
+ "ad": "S12_yaman_1-15_duvar",
+ "aciklama": "Kragmir savaşçı · Sv65, Çetin 100/100, Yaman 1-14 geçilmiş; Yaman 1-15 (Hobgoblin kaptanı) duvarı: iksir tamamlama, kaptan savaşı (bu tohumla yenilgi beklenir), çift sonuç, 1-16 kilitli kalmalı, kayıt yeniden açılınca aynı, iksir alımından sonra geçilmiş 1-14 tekrarı",
+ "baslangic": "kayit/kragmir_savasci_yaman_1-15_duvar.json",
+ "t0": 1800500000000,
+ "tohum0": 5012000,
+ "adimlar": [
+  {
+   "ping": 1
+  },
+  {
+   "cmd": {
+    "type": "npc.pot",
+    "k": "mp",
+    "n": 1
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-15",
+    "tier": 2
+   }
+  },
+  {
+   "tekrarBitir": 1
+  },
+  {
+   "tekrar": {
+    "type": "battle.start",
+    "stage": "1-16",
+    "tier": 2
+   }
+  },
+  {
+   "yeniden_ac": 1
+  },
+  {
+   "tekrar": {
+    "type": "battle.start",
+    "stage": "1-16",
+    "tier": 2
+   }
+  },
+  {
+   "cmd": {
+    "type": "npc.pot",
+    "k": "hp",
+    "n": 1
+   }
+  },
+  {
+   "cmd": {
+    "type": "npc.pot",
+    "k": "hp",
+    "n": 1
+   }
+  },
+  {
+   "cmd": {
+    "type": "npc.pot",
+    "k": "mp",
+    "n": 1
+   }
+  },
+  {
+   "cmd": {
+    "type": "npc.pot",
+    "k": "mp",
+    "n": 1
+   }
+  },
+  {
+   "savas": {
+    "stage": "1-14",
+    "tier": 2
+   }
+  }
+ ]
+}

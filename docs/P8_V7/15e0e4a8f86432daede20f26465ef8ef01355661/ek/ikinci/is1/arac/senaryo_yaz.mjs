@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url'; import path from 'node:path'; const require_url = p => pathToFileURL(path.resolve(p)).href;
-const OYUN = process.env.OYUN || '../../../../../../../oyun-son'; const { DESTAN } = await import(require_url(OYUN + '/shared/destan.js'));
+const OYUN = process.env.OYUN || 'oyun-son'; const { DESTAN } = await import(require_url(OYUN + '/shared/destan.js'));
 const T0 = 1796101200000;
 const C4 = DESTAN.find(c => c.id === 4), C7 = DESTAN.find(c => c.id === 7);
 const dogru = C => C.puzzle.map(q => q.a), yanlis = C => C.puzzle.map(q => (q.a + 1) % (q.o || q.opts || q.c || [0, 0]).length);

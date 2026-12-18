@@ -1,0 +1,509 @@
+{
+ "cephe": null,
+ "cetin": 100,
+ "yaman": 100,
+ "halk": "ocak",
+ "sinif": "rogue",
+ "tohum": 20261318,
+ "sonuc": "hedef",
+ "gun": 48,
+ "lvl": 65,
+ "ileri": null,
+ "yol": "agu",
+ "destan": {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 1,
+  "5": 1,
+  "6": 1,
+  "7": 1,
+  "8": 1
+ },
+ "mq": [
+  "m01",
+  "m02",
+  "m03",
+  "m04",
+  "m05",
+  "m06",
+  "m07",
+  "m09",
+  "m10",
+  "m11",
+  "m12",
+  "m13",
+  "m16",
+  "m17",
+  "m21",
+  "m24",
+  "m25",
+  "m26",
+  "m27",
+  "m28",
+  "m29",
+  "m30",
+  "m32",
+  "m33",
+  "m34",
+  "m35",
+  "m36",
+  "m37",
+  "m40",
+  "m41",
+  "m42",
+  "m43",
+  "m44",
+  "m45",
+  "m46",
+  "m48",
+  "m49",
+  "m50",
+  "m52",
+  "m53",
+  "m55",
+  "m56",
+  "m57",
+  "m59",
+  "m60",
+  "m61"
+ ],
+ "savas": 3968,
+ "zafer": 3836,
+ "komut": 67920,
+ "kusurAdayi": 0,
+ "anlik": [
+  {
+   "ad": "yeni_karakter",
+   "dosya": "kayit_000_yeni_karakter.json",
+   "sha": "408088f524a2328198655bbb0e99ccb04402f5406c4d311685b4ca2a65f8bf09",
+   "k": 3,
+   "t": 1796101209000,
+   "gun": 0
+  },
+  {
+   "ad": "bran_kurtarildi",
+   "dosya": "kayit_001_bran_kurtarildi.json",
+   "sha": "e2ab92136b7909d3f0f91d321e76d96e2ad75c458eb5ea9634bf9b50d58eb8ef",
+   "k": 49,
+   "t": 1796101347000,
+   "gun": 0
+  },
+  {
+   "ad": "ogretici_sonu",
+   "dosya": "kayit_002_ogretici_sonu.json",
+   "sha": "258acc3bfa848f7e7638aeb81f51dc42ddd0d37b2ee01f0f579d25d21df685a2",
+   "k": 53,
+   "t": 1796101359000,
+   "gun": 0
+  },
+  {
+   "ad": "once_destan_I",
+   "dosya": "kayit_003_once_destan_I.json",
+   "sha": "77d7f4604dc1edc6c2066612d38b23ae28ad0004f79119cfe0e399b0bdacbf1f",
+   "k": 61,
+   "t": 1796101383000,
+   "gun": 0
+  },
+  {
+   "ad": "destan_I",
+   "dosya": "kayit_004_destan_I.json",
+   "sha": "a6e6952127edef8c8d326905393e1ea0452b19832f206c4ed5b9857f7acbfb8c",
+   "k": 66,
+   "t": 1796101398000,
+   "gun": 0
+  },
+  {
+   "ad": "sefer_1-5",
+   "dosya": "kayit_005_sefer_1-5.json",
+   "sha": "dab784f89e3591f449f49d5c84d0852d5cfa1ce275b75e8f7f7cc850f3f6198e",
+   "k": 123,
+   "t": 1796101569000,
+   "gun": 0
+  },
+  {
+   "ad": "once_destan_II",
+   "dosya": "kayit_006_once_destan_II.json",
+   "sha": "8d551952ec36aa1e265715803e397786bc7f6b1c4c20043552840511169d4dc6",
+   "k": 248,
+   "t": 1796101944000,
+   "gun": 0
+  },
+  {
+   "ad": "destan_II",
+   "dosya": "kayit_007_destan_II.json",
+   "sha": "98a4a1d1884ba5d5e117adc0cd715d9aa1fcbb3ccc10577422ca70a5b686587a",
+   "k": 267,
+   "t": 1796102001000,
+   "gun": 0
+  },
+  {
+   "ad": "once_destan_III",
+   "dosya": "kayit_008_once_destan_III.json",
+   "sha": "3366a68e38858bce9633b0a79781335f5524dd9bb84560d2a07989a27533dec1",
+   "k": 875,
+   "t": 1796103825000,
+   "gun": 0
+  },
+  {
+   "ad": "destan_III",
+   "dosya": "kayit_009_destan_III.json",
+   "sha": "46730b65d2c4839361f7ed500aa7425e5780a09340feabd87f26c627087a8946",
+   "k": 890,
+   "t": 1796103870000,
+   "gun": 0
+  },
+  {
+   "ad": "once_sefer_1-25",
+   "dosya": "kayit_010_once_sefer_1-25.json",
+   "sha": "6e290192343056aa200ece7ae19639b65f126381d9480b1377d846869beaa9ca",
+   "k": 931,
+   "t": 1796103993000,
+   "gun": 0
+  },
+  {
+   "ad": "sefer_1-25",
+   "dosya": "kayit_011_sefer_1-25.json",
+   "sha": "f1f1e5725def4606c7c1b0c65bccbed1da6c4f0b1e2e2967ff68568dd3f20485",
+   "k": 1057,
+   "t": 1796104371000,
+   "gun": 0
+  },
+  {
+   "ad": "once_meydan_m13",
+   "dosya": "kayit_012_once_meydan_m13.json",
+   "sha": "12401fcb0339c827371158711550593acb3880e72cebf04587c044a96aa3dde9",
+   "k": 1105,
+   "t": 1796115603000,
+   "gun": 0
+  },
+  {
+   "ad": "once_destan_IV",
+   "dosya": "kayit_013_once_destan_IV.json",
+   "sha": "5547b3795ad0965dabfc7db4d4474aa74320a29b275318781d87585534d8ceba",
+   "k": 1782,
+   "t": 1796117634000,
+   "gun": 0
+  },
+  {
+   "ad": "destan_IV",
+   "dosya": "kayit_014_destan_IV.json",
+   "sha": "5a976c66de4cbdbc2029ceb229dd90475526511a1bf854a7d97b6d19f1ca6711",
+   "k": 1783,
+   "t": 1796117637000,
+   "gun": 0
+  },
+  {
+   "ad": "once_meydan_m17",
+   "dosya": "kayit_015_once_meydan_m17.json",
+   "sha": "0f71c04171ff5eec67e9b5d4d6771c176638d41ec97c6acff00c39d2cba59507",
+   "k": 1922,
+   "t": 1796137206000,
+   "gun": 0
+  },
+  {
+   "ad": "once_sefer_2-25",
+   "dosya": "kayit_016_once_sefer_2-25.json",
+   "sha": "323bbf3a5d1da566b870e256c03b6d4c7aec80852e0f7b43305f6f3eebb2f1b0",
+   "k": 2587,
+   "t": 1796189550000,
+   "gun": 1
+  },
+  {
+   "ad": "sefer_2-25",
+   "dosya": "kayit_017_sefer_2-25.json",
+   "sha": "31fe3529659be9edb330e7b0001e33a3b3e06acbf7c518c68ad494a3d1431823",
+   "k": 3381,
+   "t": 1796203191000,
+   "gun": 1
+  },
+  {
+   "ad": "once_destan_V",
+   "dosya": "kayit_018_once_destan_V.json",
+   "sha": "746ecb890acb746931595d50082fd3b809e01e83c262f14d40c33f6631536762",
+   "k": 3664,
+   "t": 1796204040000,
+   "gun": 1
+  },
+  {
+   "ad": "destan_V",
+   "dosya": "kayit_019_destan_V.json",
+   "sha": "7c41be009f6e12c061e3c2aa96f226db19e69353424eab1c3af65b601049ecec",
+   "k": 3665,
+   "t": 1796204043000,
+   "gun": 1
+  },
+  {
+   "ad": "once_destan_VI",
+   "dosya": "kayit_020_once_destan_VI.json",
+   "sha": "42c376fedb356f6074d9bc279a7dca6724256ea6fc9b6afbe058c1809fc0a5ed",
+   "k": 6779,
+   "t": 1796447193000,
+   "gun": 4
+  },
+  {
+   "ad": "destan_VI",
+   "dosya": "kayit_021_destan_VI.json",
+   "sha": "7c2f297abf950b3eecb886242137a1c392f455eb6b3c777816a67077d3e3ed0f",
+   "k": 6796,
+   "t": 1796447244000,
+   "gun": 4
+  },
+  {
+   "ad": "once_sefer_3-25",
+   "dosya": "kayit_022_once_sefer_3-25.json",
+   "sha": "dce9307466c0611d1855102259eefa08b5917c6fb9822a6d3ff50079c5ac3f9c",
+   "k": 7085,
+   "t": 1796448111000,
+   "gun": 4
+  },
+  {
+   "ad": "sefer_3-25",
+   "dosya": "kayit_023_sefer_3-25.json",
+   "sha": "c0ffc85b0812a206be229023aba694d49afcd769202ff6e22e4b8b6d315a0efa",
+   "k": 7316,
+   "t": 1796448804000,
+   "gun": 4
+  },
+  {
+   "ad": "once_destan_VII",
+   "dosya": "kayit_024_once_destan_VII.json",
+   "sha": "94fb25ae45d24af2f73112b39b7c30c93c0759e576f208e9d2690d931ac7f943",
+   "k": 18774,
+   "t": 1796895048000,
+   "gun": 9
+  },
+  {
+   "ad": "destan_VII",
+   "dosya": "kayit_025_destan_VII.json",
+   "sha": "4db621889ab03eea43ed55672d3785b955711faea25f842f5b2d1d71b25d68e6",
+   "k": 18801,
+   "t": 1796895129000,
+   "gun": 9
+  },
+  {
+   "ad": "once_sefer_4-25",
+   "dosya": "kayit_026_once_sefer_4-25.json",
+   "sha": "747fb9e739bd1b15d0eb6bc5fb0df3dcb2d10b50a6a79ef78d7967a840892342",
+   "k": 25971,
+   "t": 1797261516000,
+   "gun": 13
+  },
+  {
+   "ad": "sefer_4-25",
+   "dosya": "kayit_027_sefer_4-25.json",
+   "sha": "70e0affb5f8e3e12e6ab082fdb41bbee6991e1bed097b66b04cade19562c1a90",
+   "k": 25998,
+   "t": 1797261597000,
+   "gun": 13
+  },
+  {
+   "ad": "once_m56_odul",
+   "dosya": "kayit_028_once_m56_odul.json",
+   "sha": "a0fc20e7086435b0f38e3f5e1ae774b8ee7ed89747c7f972df897bf2ed16ebcc",
+   "k": 26001,
+   "t": 1797261606000,
+   "gun": 13
+  },
+  {
+   "ad": "once_destan_VIII",
+   "dosya": "kayit_029_once_destan_VIII.json",
+   "sha": "caf681eb962f5b7effde51a5125c2f30c8c5ebc66150626929f62ac6e4a709ae",
+   "k": 37699,
+   "t": 1797951984000,
+   "gun": 21
+  },
+  {
+   "ad": "destan_VIII",
+   "dosya": "kayit_030_destan_VIII.json",
+   "sha": "cf1fcd30c49821254eb19ad51622a8f53dceae9b5178bf8690b16e3207ea6e50",
+   "k": 37740,
+   "t": 1797952107000,
+   "gun": 21
+  },
+  {
+   "ad": "once_sefer_Çetin_1-1",
+   "dosya": "kayit_031_once_sefer_Çetin_1-1.json",
+   "sha": "e0bf47256f172ceca29a9b20f0c23c61aaf890de0272536426e962c2023c72f5",
+   "k": 48277,
+   "t": 1798708047000,
+   "gun": 30
+  },
+  {
+   "ad": "sefer_Çetin_1-1",
+   "dosya": "kayit_032_sefer_Çetin_1-1.json",
+   "sha": "f14ac30ee88de17b57a226078295b25c1ef6bff2d3f42f36de63baaa3b5e14e8",
+   "k": 48298,
+   "t": 1798708110000,
+   "gun": 30
+  },
+  {
+   "ad": "sefer_Çetin_1-5",
+   "dosya": "kayit_033_sefer_Çetin_1-5.json",
+   "sha": "515196361cb14cd3f39572a3f8b8e805f6092f69319a23939f05d8e3d67d5dd9",
+   "k": 48399,
+   "t": 1798708413000,
+   "gun": 30
+  },
+  {
+   "ad": "once_sefer_Çetin_1-25",
+   "dosya": "kayit_034_once_sefer_Çetin_1-25.json",
+   "sha": "7e17f9edd8d19a670961658e4f88c7928fbd75c68c082c54e3f41f865057aa21",
+   "k": 48824,
+   "t": 1798729794000,
+   "gun": 30
+  },
+  {
+   "ad": "sefer_Çetin_1-25",
+   "dosya": "kayit_035_sefer_Çetin_1-25.json",
+   "sha": "a63accd09e3fea97d3977f97b1e57246ab3bc2c7caf4437f9456d20d49aedbca",
+   "k": 48842,
+   "t": 1798729848000,
+   "gun": 30
+  },
+  {
+   "ad": "once_sefer_Çetin_2-25",
+   "dosya": "kayit_036_once_sefer_Çetin_2-25.json",
+   "sha": "6452b2fedf0f813911a51378756cfd1b15a1ce2a5d89c691d725ad1a23294650",
+   "k": 49413,
+   "t": 1798780395000,
+   "gun": 31
+  },
+  {
+   "ad": "sefer_Çetin_2-25",
+   "dosya": "kayit_037_sefer_Çetin_2-25.json",
+   "sha": "1fc19fa7f0166a2373ffcbf68245b70aa9d1d53c95b5ef7470bb76ad0bb76c79",
+   "k": 49433,
+   "t": 1798780455000,
+   "gun": 31
+  },
+  {
+   "ad": "once_sefer_Çetin_3-25",
+   "dosya": "kayit_038_once_sefer_Çetin_3-25.json",
+   "sha": "d74a7b368b20302388f1ad526d9f5d295ea186a23edc50eecbd05fc42411b308",
+   "k": 49987,
+   "t": 1798815693000,
+   "gun": 31
+  },
+  {
+   "ad": "sefer_Çetin_3-25",
+   "dosya": "kayit_039_sefer_Çetin_3-25.json",
+   "sha": "c9ecc8b68189653e22c530176d416e5a94d698bac8c33819e3583e2007d821ef",
+   "k": 50010,
+   "t": 1798815762000,
+   "gun": 31
+  },
+  {
+   "ad": "once_sefer_Çetin_4-25",
+   "dosya": "kayit_040_once_sefer_Çetin_4-25.json",
+   "sha": "4bfcbbc44919265c34b1a100c66ee340a3868f2f01c7633c918dfccd954641ca",
+   "k": 50608,
+   "t": 1798830612000,
+   "gun": 31
+  },
+  {
+   "ad": "sefer_Çetin_4-25",
+   "dosya": "kayit_041_sefer_Çetin_4-25.json",
+   "sha": "50fbb51c83cb2cc7c4d4c2e1dc88867068e5e1d3df62c54eb8ad1393e6f6c94e",
+   "k": 50624,
+   "t": 1798830660000,
+   "gun": 31
+  },
+  {
+   "ad": "once_sefer_Yaman_1-1",
+   "dosya": "kayit_042_once_sefer_Yaman_1-1.json",
+   "sha": "5ff28b6f52671d2e6c46510e8e2fdc1612ed9e9aedcef05c10456ffa1fc7bd91",
+   "k": 50626,
+   "t": 1798830666000,
+   "gun": 31
+  },
+  {
+   "ad": "sefer_Yaman_1-1",
+   "dosya": "kayit_043_sefer_Yaman_1-1.json",
+   "sha": "78ba36817c46dbf5650157b7ee02d85df25a855be7daedfdb073b5d95ffdd9e5",
+   "k": 50650,
+   "t": 1798830738000,
+   "gun": 31
+  },
+  {
+   "ad": "sefer_Yaman_1-5",
+   "dosya": "kayit_044_sefer_Yaman_1-5.json",
+   "sha": "299f02154d003b00e20bd0f5ec6b7d5140bbe2b47bc8494aaf27a868b82e5636",
+   "k": 54837,
+   "t": 1799211735000,
+   "gun": 36
+  },
+  {
+   "ad": "once_sefer_Yaman_1-25",
+   "dosya": "kayit_045_once_sefer_Yaman_1-25.json",
+   "sha": "963f610b6ef7e7716e0bce9d126a054a0db1026934df360de77a3047634c349b",
+   "k": 59970,
+   "t": 1799643726000,
+   "gun": 41
+  },
+  {
+   "ad": "sefer_Yaman_1-25",
+   "dosya": "kayit_046_sefer_Yaman_1-25.json",
+   "sha": "663921d5341d789ea8c7ab340eb1d9807c59f184bdf63ba0fe282866d93d3e80",
+   "k": 59991,
+   "t": 1799643789000,
+   "gun": 41
+  },
+  {
+   "ad": "once_sefer_Yaman_2-25",
+   "dosya": "kayit_047_once_sefer_Yaman_2-25.json",
+   "sha": "0bb91a9f70aa715f4f646682a57e9ab47b2cb78d63eb736636560115b2ee2dc1",
+   "k": 66475,
+   "t": 1800163200000,
+   "gun": 47
+  },
+  {
+   "ad": "sefer_Yaman_2-25",
+   "dosya": "kayit_048_sefer_Yaman_2-25.json",
+   "sha": "797981fa074e8d471ee2d229e2bcfce2da0fa152c16cdd3199164c7756536af5",
+   "k": 66498,
+   "t": 1800163269000,
+   "gun": 47
+  },
+  {
+   "ad": "once_sefer_Yaman_3-25",
+   "dosya": "kayit_049_once_sefer_Yaman_3-25.json",
+   "sha": "5fb533205c6bd6c162e4a0bfe82cb29d1b3683a189b2c4a6339b21d28fa57e8d",
+   "k": 67196,
+   "t": 1800212493000,
+   "gun": 47
+  },
+  {
+   "ad": "sefer_Yaman_3-25",
+   "dosya": "kayit_050_sefer_Yaman_3-25.json",
+   "sha": "d5e5842f737448b2f0faef394c1b40166d7db5c7f5ed6a8dc4f2df9884bf6ae9",
+   "k": 67221,
+   "t": 1800212568000,
+   "gun": 47
+  },
+  {
+   "ad": "once_sefer_Yaman_4-25",
+   "dosya": "kayit_051_once_sefer_Yaman_4-25.json",
+   "sha": "2ccda6549c016679ae988fdfb03f4a3b120aafcfc0344effc614cd731b929c7a",
+   "k": 67894,
+   "t": 1800249855000,
+   "gun": 48
+  },
+  {
+   "ad": "sefer_Yaman_4-25",
+   "dosya": "kayit_052_sefer_Yaman_4-25.json",
+   "sha": "e40321c64a9c1692da7375fe4e70c3937a45b644f032eef9531dbc1a0ce139fd",
+   "k": 67917,
+   "t": 1800249924000,
+   "gun": 48
+  },
+  {
+   "ad": "son",
+   "dosya": "kayit_053_son.json",
+   "sha": "1fe3114dc347f1b90a6f39bb546e8cf18e1a805b80e404e09d8b7dd2d2ad8c59",
+   "k": 67920,
+   "t": 1800249933000,
+   "gun": 48
+  }
+ ]
+}

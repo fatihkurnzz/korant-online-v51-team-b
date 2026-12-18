@@ -12,7 +12,14 @@ Yeni ölçüm yok; `../ANALIZ_A2_06_09.md` §A2-06 ve `../r29_fark.txt` geçerli
 kalır**; öneri bunu kapatmaz. Keşif+Han sapması ayrı tabloda (hak 2: Normal −1,43, Gümüş −1,62, Platin −1,27; hepsi erken). Geriye dönük kabul yok.
 
 ## A2-08 — seçenek 3 (katkı ayrıştırma), düşük profil, 365 gün
-Ayrıntı: `a2_tablolar.md`, `a2_ozet.json`. Dört kol da ters çevrilebildi (`kol/*.diff`); "ayrıştırılamadı" kolu yok.
+Ayrıntı: `a2_tablolar.md`, `a2_ozet.json`. Kollar `kol/*.diff`; "ayrıştırılamadı" kolu yok.
+**Yöntem sapması (açık kayıt):** `1d2f54d3` farkı güncel ağaca mekanik ters yama olarak uygulanamadı (sonraki commit'ler bağlamı değiştirmiş; commit
+başka değişiklikleri de içeriyor). Bu yüzden kollar, o farkın ilgili satırlarının güncel koddaki **elle eşdeğeri** olarak kuruldu (`kol/kol.py`):
+- A1: `OFF_KEYS` → `{ warrior: ['atk'] }` (eski: yalnız Savaşçı `atk` ×0,5).
+- A2: asa `atk→mag` dönüşümü kaldırıldı; Lobo/Eagle's Eye/Lugias/Erenion statları ve `mpRec` 20→30 eski değerlerine.
+- A3: soloPvp dışı iki `dropSpdOnly` dalı kapatıldı (soloPvp dalı korunur = v93 davranışı); `power` yine `u.spd` kullanır; `subsOf` Hız elemesi kapalı.
+  `ENGINE_V` 94 bırakıldı; `SPEED_OFF`/`SPD_FLAT` (Hız askıda) değişmedi, çünkü bunlar `1d2f54d3` öncesinden beri vardır.
+Bu nedenle sonuçlar "o commit'in tam tersi" değil, "bu üç kural parçasının kaldırılması"dır.
 
 | Profil | A0 hasar ort. | −K-01 katkı | −K-02 katkı | −GK3-03 katkı | Üçü (A0−A4) | Baraj haftası A0 / A4 | raid_mail Köz A0 / A4 |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -30,12 +37,13 @@ Ayrıntı: `a2_tablolar.md`, `a2_ozet.json`. Dört kol da ters çevrilebildi (`k
 ## A2-09 — seçenek 1 + 2
 - Seçenek 1: Gümüş/Platin (kademe 2, 3) yerel üründe edinilemez (`premium.buy` gerçek para, yerelde kapalı); bu satırlar bilgi amaçlıdır.
   Yerel erişilebilir satırlar kademe 0 (Normal) ve 1 (Bronz, oyun içi Yakut ile).
-- Seçenek 2: `a2_tablolar.md` §A2-09 (12 profil × gün 65/180/365; fark = PARCALA − SAT).
+- Seçenek 2: `a2_tablolar.md` §A2-09a (yerelde erişilebilir kademe 0–1) ve §A2-09b (kademe 2–3, bilgi amaçlı); 12 profil × gün 65/180/365; fark = PARCALA − SAT.
   - Parçala her profilde her kesitte **taş** kazandırıyor (365. gün Kaba +1.250…+5.400, İnce +1.354…+3.920); akçe çoğunlukla düşüyor
     (365. gün −236.820…−6.709.576), ama bazı profillerde Örs yolu değiştiği için artıyor (low-1 +6,1 M, middle-0 +4,0 M).
   - Seviye farkı her kesitte 0. Silah artısı ve +10 ilk günü yol bağımlı: low-1 PARCALA +10'a 110. günde (SAT 314.), middle-1 tersine 295. günde
     (SAT 113.). Örs sonuçları tohumla oynatıldığı için bu fark tek tohumda bir **yol** farkıdır, dağılım değil.
-  - middle-k ve high-k satırları bu defterde aynı çıkıyor (ekonomi politikası nüfustan bağımsız; yalnız Baskın tarafı farklı).
+  - middle-k ve high-k satırları kademe 0–2'de ve kademe 3'ün 65./180. gün kesitlerinde aynı; kademe 3'ün 365. günü farklı (akçe farkı 1.230.544 / 1.214.544,
+    Köz 55 / 45, Usta taşı 28 / 26). Nedeni incelenmedi; yalnız kayıt.
 - Eşik yok; "Parçala adil mi" sorusuna hüküm üretilmez.
 
 ## Yeniden üretim
