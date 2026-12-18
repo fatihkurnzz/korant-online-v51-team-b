@@ -121,6 +121,12 @@ static class SeferTest
                     Bekle(r.Tamam,id+" "+r.Kod+" "+r.Mesaj);
                     var durum=JsonNode.Parse(r.DurumJson);
                     var b=durum["battle"];
+                    string kayit=m.DepoJson();
+                    var kart=m.SavasOku(1)?.SeferKarti;
+                    Bekle(kart!=null && kart.Baslik=="Sefer · "+id+" · "+new[]{"Olağan","Çetin","Yaman"}[t] &&
+                        kart.Rakip==(string)vs["rakip"] && kart.Simge==(string)vs["kimlik"] &&
+                        ((string)b["title"]).StartsWith(kart.Bolge+" ",StringComparison.Ordinal) &&
+                        kart.Ilerleme=="Henüz hamle yapılmadı" && m.DepoJson()==kayit,"Sefer dönüş kartı "+hedef);
                     bool boss=(int)b["enrageTurn"]>0;
                     int bedel=120-(int)durum["energy"];
                     Bekle((string)b["ref"]==id && ((int?)b["opts"]["tier"]??0)==t &&
@@ -172,7 +178,7 @@ static class SeferTest
         string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(ozet.ToJsonString()))).ToLowerInvariant();
         Bekle(hash=="a0c9bd38ed60f39d949e11ffb62c2a09a0e7ea59862f8576e6cb5ba2a883b969","Web ganimet eşliği "+hash);
         Console.WriteLine("T25 · 300 karşılaşma, savaş dalgaları ve 1200 olası ganimet kaydı web ile eşleşti");
-        Console.WriteLine($"T25 · {say} ayrı sefer girişi, {bossSay} boss, {kapiSay} kapı, yıldız, bedel, dalga ve sınırlar GEÇTİ");
+        Console.WriteLine($"T25 · {say} ayrı sefer girişi, {bossSay} boss, {kapiSay} kapı, yıldız, bedel, dalga, dönüş kartı ve sınırlar GEÇTİ");
         const string hedefSeri="vs:0:1-1";
         Bekle(JsonNode.Parse(m.Menu(p.ToJsonString(),hedefSeri,saat.Simdi,veri.ToJsonString()))["vs"]["ganimet"].AsArray().Count==0,"Önceki rakibin ganimeti");
         const string seriKomut="{\"type\":\"battle.sweep\",\"stage\":\"1-1\",\"tier\":0,\"n\":5}";

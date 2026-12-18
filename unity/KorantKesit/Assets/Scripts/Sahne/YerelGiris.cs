@@ -230,6 +230,7 @@ namespace Korant.Sahne
             oyunSuresi.Ayril();
             CihazAyril();
             PortreBosalt(true);
+            SeferDonusuKapat();
             if (diyar != null) diyar.SetActive(false);
             adSurumu++;
             ekran = dunya.YeniEkran();
@@ -407,6 +408,7 @@ namespace Korant.Sahne
             toren.Vazgec();
             ZaferKapat();
             KarsilasmaKapat();
+            SeferDonusuKapat();
             PortreBosalt(true);
             if(onizleme) Destroy(onizleme);
             if (dunya!=null) _=dunya.Kapat();

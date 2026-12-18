@@ -35,6 +35,59 @@ namespace Korant.Sahne
         readonly Text[] vsAd=new Text[4];
         readonly GameObject[] vsTus=new GameObject[3];
 
+        GameObject seferDonus;
+        Image seferCerceve,seferKemer;
+        RawImage seferPortre;
+        Text seferBaslik,seferBolge,seferRakip,seferIlerleme;
+
+        void SeferDonusuKur()
+        {
+            var kart=Alan(diyar.transform,"Kayıtlı sefer",.17f,.27f,.66f,.54f);
+            seferDonus=kart.gameObject;
+            var zemin=seferDonus.AddComponent<Image>();
+            zemin.color=new Color(.035f,.045f,.07f,.94f);
+            zemin.raycastTarget=false;
+            seferCerceve=Alan(kart,"Çerçeve",0,0,1,1).gameObject.AddComponent<Image>();
+            seferKemer=Alan(kart,"Başlık",.018f,.75f,.964f,.22f).gameObject.AddComponent<Image>();
+            seferKemer.type=seferCerceve.type=Image.Type.Sliced;
+            seferCerceve.fillCenter=false;
+            seferCerceve.pixelsPerUnitMultiplier=seferKemer.pixelsPerUnitMultiplier=2f;
+            seferCerceve.raycastTarget=seferKemer.raycastTarget=false;
+            seferBaslik=Yazi(kart,"",.08f,.765f,.84f,.18f,31,true);
+            var kutu=Alan(kart,"Rakip",.05f,.09f,.31f,.62f);
+            seferPortre=Alan(kutu,"Portre",0,0,1,1).gameObject.AddComponent<RawImage>();
+            seferPortre.raycastTarget=false;
+            seferPortre.gameObject.AddComponent<AspectRatioFitter>().aspectMode=AspectRatioFitter.AspectMode.FitInParent;
+            seferBolge=Yazi(kart,"",.38f,.555f,.56f,.13f,24);
+            seferRakip=Yazi(kart,"",.38f,.37f,.56f,.18f,32,true);
+            seferIlerleme=Yazi(kart,"",.38f,.22f,.56f,.14f,24);
+            Yazi(kart,"Devam etmek enerji harcamaz.",.38f,.075f,.56f,.13f,21);
+            seferDonus.SetActive(false);
+        }
+
+        void SeferDonusuKapat()
+        {
+            if(!seferDonus || !seferDonus.activeSelf) return;
+            seferDonus.SetActive(false);
+            var doku=seferPortre.texture;
+            seferPortre.texture=null;
+            if(doku && doku!=kentYaratigi) Resources.UnloadAsset(doku);
+        }
+
+        void SeferDonusuGoster(SeferDonusu kart)
+        {
+            SeferDonusuKapat();
+            if(kart==null) return;
+            seferCerceve.sprite=kabuk[halk];
+            seferKemer.sprite=kabuk[halk+2];
+            seferBaslik.text=kart.Baslik;
+            seferBolge.text=kart.Bolge;
+            seferRakip.text=kart.Rakip;
+            seferIlerleme.text=kart.Ilerleme;
+            DokuAta(seferPortre,Resources.Load<Texture2D>("KorantSefer/"+kart.Simge));
+            seferDonus.SetActive(true);
+        }
+
         string ZorlukAnahtari()
         {
             var p=JsonUtility.FromJson<Oyuncu>(kayitDurumu);

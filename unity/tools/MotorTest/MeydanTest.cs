@@ -69,7 +69,7 @@ static class MeydanTest
         JsonNode Oyna(string kip)
         {
             var b=m.SavasOku(1);
-            Bekle(b.Kip==kip && !b.Muhurlu && b.Hiz(3)==1,"Kip ve hız "+kip);
+            Bekle(b.Kip==kip && !b.Muhurlu && b.Hiz(3)==1 && b.SeferKarti==null,"Kip ve hız "+kip);
             var savas=SavasMotoru.Olustur(mod,b.Kurulum);
             var noktalar=new List<string>();
             void Oku(AdimSonucu x)

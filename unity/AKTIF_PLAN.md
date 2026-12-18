@@ -515,6 +515,7 @@ Unity’de Şaman Yashka veya Zindanlar yolundan gir. İki yerel karakteri aynı
 
 ### Kesintiden sonra tek sonuç
 
+- Açık bir seferle karaktere dön. Kayıtlı sefer kartında bölge, aşama, zorluk, rakip ve kaydedilen hamle sayısı görünmeli. İlk öğretici dövüşü de 1-1 kimliğini kullanır. Kemikli Koru, Mühürlü Oda ve diğer kiplerde kart açılmamalı. Karakterler ekranına çıkarken portre bırakılmalı.
 - Seferde veya ortak odada kayıtlı hamlelerden dönerken açılış ve önceki adımlar ilk kareden önce sessizce uygulanır. Son kayıtlı hamlenin sonucu görünür. Yeni savaşın girişini ve diğer kiplerin temposunu koru. Editörde ve cihazda çift ses, eski hasar sayıları, dalga geçişi ve ilk yeni seçimi denetle.
 - `dotnet run -c Release --project unity/tools/MotorTest -- --sonuc` iki halk için ilk ve son hamleden sonra yeniden açılışı, her hamlenin kayıtlı olaylarını, sonuç yanıtı alınmadan kapanışı ve aynı sonuç tekrar gönderildiğinde kayıt eşliğini sınar. Ayrı bir kopyada son yazım geçici dosyada bırakılır. Aynı saat ve tohumla toparlanan dünya kesintisiz kayıtla karşılaştırılır.
 - `dotnet run -c Release --project unity/tools/MotorTest -- --ilk-sefer` iki halk, dört sınıf ve iki cinsiyet için 16 ayrı yerel kayıtla öğreticiden ilk seferin sonucuna kadar ilerler. Olağan koşuda iki temsilî karakter kullanılır.

@@ -58,6 +58,7 @@ namespace Korant.Sahne
             ileri=Tus(p,"İleri",.745f,.19f,.22f,.62f,()=>Calistir(Ilerle));
             savas=Tus(diyar.transform,"Savaşa gir",.70f,.08f,.26f,.15f,()=>Calistir(Baslat));
             don=Tus(diyar.transform,"Karakterler",.02f,.844f,.20f,.15f,()=>Calistir(Listele));
+            SeferDonusuKur();
             HaritaKur();
             DefterKur();
             diyar.SetActive(false);
@@ -89,6 +90,7 @@ namespace Korant.Sahne
             isim.rectTransform.anchorMax=new Vector2(.85f,.99f);
             isim.text=orman?"Kemikli Koru":(halk==0?"Elentha":"Kragmir");
             durum.text=orman?"":p.name+"  ·  Sv. "+p.lvl;
+            SeferDonusuGoster(orman ? null : acik?.SeferKarti);
             don.SetActive(!harita.activeSelf);
             if(harita.activeSelf) isim.text="";
             if(harita.activeSelf && rehberTus.activeSelf)

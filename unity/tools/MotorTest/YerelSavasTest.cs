@@ -83,6 +83,7 @@ static class YerelSavasTest
             await Gonder("{\"type\":\"tut.next\",\"s\":1}");
             var giris=await Gonder("{\"type\":\"battle.start\",\"stage\":\"1-1\",\"tut\":1}");
             var b=await d.SavasOku(sayfa,1);
+            if(b.SeferKarti!=null) throw new Exception("Kül Kurdu normal sefer olarak gösterildi");
             var m=SavasMotoru.Olustur(mod,b.Kurulum);
             var r=m.Baslat();
             var olaylar=new List<string>{r.OlaylarJson};

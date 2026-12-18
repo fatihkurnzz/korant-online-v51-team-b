@@ -4,6 +4,19 @@ using System.Text.RegularExpressions;
 
 namespace Korant.Motor
 {
+    public sealed class SeferDonusu
+    {
+        public readonly string Baslik, Bolge, Rakip, Simge, Ilerleme;
+        internal SeferDonusu(string baslik,string bolge,string rakip,string simge,int hamle)
+        {
+            Baslik=baslik;
+            Bolge=bolge;
+            Rakip=rakip;
+            Simge=simge;
+            Ilerleme=hamle==0 ? "Henüz hamle yapılmadı" : hamle+" hamle kaydedildi";
+        }
+    }
+
     public static class Sefer
     {
         // Yalnız görünüm tercihi saklanır. Kilit ve haklar her açılışta dünya kaydından okunur.

@@ -247,6 +247,17 @@ function olasiGanimet(x) {
   return ad ? {ad,ikon:'KorantSefer/'+x.id,derece:x.tip==='esya'?x.derece:-1} : null;
 }
 
+// Açık seferi okurken yeniden giriş veya ganimet sorgusu yapma.
+function kayitliSefer(p,b) {
+  if(b.mode!=='stage' || (p.tut && !p.tut.end && p.tut.s<2)) return null;
+  const tier=b.opts?.tier??0;
+  if(!validTier(tier) || typeof b.ref!=='string' || !/^[1-9][0-9]?-[1-9][0-9]?$/.test(b.ref)) return null;
+  const d=stageDef(b.ref,tier);
+  if(!d || d.id!==b.ref) return null;
+  return {baslik:'Sefer · '+d.id+' · '+STAGE_TIERS[tier].name,
+    bolge:ZONES.find(z=>z.id===d.zone).name,rakip:d.name,simge:d.gate||d.mob};
+}
+
 function seferTanimi(p,key) {
   const [tur,a,id]=key.split(':'), tier=Number(a);
   if(!validTier(tier) || !/^[1-9][0-9]?-[1-9][0-9]?$/.test(id) || key!==tur+':'+tier+':'+id) return null;

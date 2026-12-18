@@ -140,11 +140,11 @@ const K = Object.freeze({
     catch (e) { return hata(e); }
   },
   async savas(pid) {
-    const b = (await store.byId(pid))?.state?.battle;
+    const p = (await store.byId(pid))?.state, b=p?.battle;
     if (!b) return null;
     const kurulum = setupOf(b);
     if (!b.kor || b.acts.length !== b.nz.length) throw new Error('Desteklenmeyen savaş kaydı');
-    return { id:b.id, mode:b.mode||'stage', timer:b.opts?.timer||0, runes:kurulum.runes===1, kurulum:JSON.stringify(kurulum), adimlar:b.acts.map(([k,h],i)=>[k,h??0,b.nz[i]]) };
+    return { id:b.id, mode:b.mode||'stage', sefer:kayitliSefer(p,b), timer:b.opts?.timer||0, runes:kurulum.runes===1, kurulum:JSON.stringify(kurulum), adimlar:b.acts.map(([k,h],i)=>[k,h??0,b.nz[i]]) };
   },
   hamle(id,i,k,h) { return JSON.stringify({type:'battle.act',id,i,c:[k,h]}); },
   nonce(json) { return JSON.parse(json).nz; },
@@ -267,6 +267,12 @@ globalThis.KorantDunya = K;
                 gecmis[i] = new KayitliHamle(a.Get(0).AsString(), checked((int)a.Get(1).AsNumber()), checked((uint)a.Get(2).AsNumber()));
             }
             var savas = new YerelSavas(checked((int)o.Get("id").AsNumber()), o.Get("kurulum").AsString(), gecmis, o.Get("runes").AsBoolean(), o.Get("mode").AsString());
+            if(savas.Kip=="stage" && !savas.Muhurlu && o.Get("sefer").IsObject())
+            {
+                var kart=o.Get("sefer").AsObject();
+                savas.SeferKarti=new SeferDonusu(kart.Get("baslik").AsString(),kart.Get("bolge").AsString(),
+                    kart.Get("rakip").AsString(),kart.Get("simge").AsString(),gecmis.Length);
+            }
             if(savas.Kip=="live" && o.Get("timer").IsNumber())
                 savas.HamleSaniyesi=checked((int)o.Get("timer").AsNumber());
             // Eski savaşlarda kip adı aynı olabilir. Yalnız oda belgesinin kendi komutlarını kullan.

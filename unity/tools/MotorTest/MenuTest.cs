@@ -142,6 +142,8 @@ static class MenuTest
             await YenidenAc();
             var devam=await d.SavasOku(e,1);
             await TakiliSilah("Seferden devam");
+            Bekle(devam.SeferKarti?.Baslik=="Sefer · 1-1 · Olağan" && devam.SeferKarti.Simge=="small_bandicoot" &&
+                devam.SeferKarti.Ilerleme=="Henüz hamle yapılmadı","İlk normal sefer kartı");
             Bekle(Enerji()==kalan && devam.Id==kayit.Id && devam.Kurulum==kayit.Kurulum &&
                 devam.Gecmis.Count==0,"Sefere dönüş");
             await Savas(kalan);
@@ -175,6 +177,8 @@ static class MenuTest
                         devam.Gecmis.Count==1 && devam.SessizGecis(0) && !devam.SessizGecis(1),
                         "İlk seferin kaldığı adım");
                     Bekle(Durum().GetProperty("energy").GetInt32()==seferEnerjisi.Value,"Yinelenen enerji bedeli");
+                    Bekle(devam.SeferKarti?.Ilerleme=="1 hamle kaydedildi" &&
+                        devam.SeferKarti.Baslik==b.SeferKarti.Baslik,"Sefer kartında kayıtlı hamle");
                     await TakiliSilah("İlk hamle");
                     var h=devam.Gecmis[0];
                     Bekle(h.Beceri==c.BeceriId && h.Hedef==c.HedefId && h.Nonce==nz,"Kayıtlı seçim");
