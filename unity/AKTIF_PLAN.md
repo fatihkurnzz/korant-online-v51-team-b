@@ -142,6 +142,14 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I25 · Yeraltı Ocağı
+
+Zindanlar içinden sıradaki katı, ödülleri ve haftalık düzeni incele. Katlar onarlı aralıklara ayrılır. Geçilen ve ilerideki katların ödülleri okunabilir. Giriş yalnızca sıradaki kat içindir. Günlük ortak sefer hakkı, enerji, nöbet, keşif, seviye, dolu çanta ve sürmekte olan savaş denetlenir. Sezonun son katından sonra yeni kat sunulmaz.
+
+Seri iniş önceki sezonda ulaşılan kata kadar açılır. Onayda her denemenin bedeli ve en çok kaç kat inilebileceği gösterilir. Enerji, ödül ve kat ilerlemesini ortak `depth.sweep` işlemi belirler. Sonuç ekranında kazanılan katlar, yenilgi, enerji, günlük sınır, dolu çanta veya önceki sezon sınırı gösterilir. Geri tuşu güncel Ocak durumunu getirir.
+
+`--ocak` iki halkta 60 önizlemeyi, sezon değişimini, tekli savaşı ve seri inişi sınar. Zafer yolu için geçici envanterde +10 ekipman kullanılır. Bu deneme denge kabulü sağlamaz. Cihazda sayfalar arası geri dönüş, kademe ve ödül metinleri, onay sırasında arka plana geçme ve sezon dönüşü açık.
+
 ### I12 / I24 · Zafer Anıtı
 
 Başkentteki altın işaret günlük ödülün hazır olduğunu gösterir. Anıt, tamamlanan haftanın sonucunu ve iki halkın puanlarını `zafer.view` yanıtından alır. Sefer belgesi yoksa ortak kuralların gösterdiği örnek savaş tarihinin yanında "Örnek savaş" yazar. Gerçek belgede kahraman listesi boşsa örnek adlar gösterilmez. Büyük Sefer düğmesi bu haftanın puanlarını açar.
@@ -400,6 +408,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `reports`, `repOpen`, `repSub`, `repList` | Posta → Savaşlarım veya Savunmalarım, Meydan → Savunmalarım, Kariyer → Zafer | Uzun tur kayıtları, geri dönüş ve saldıranı Kan Davası'nda bulma |
 | `meydan` savunma sekmesi, `arenaEvents` | Meydan → Savunma kahramanın, bugünkü ve dünkü halk puanları → Ödüller | Ekipman değişimi sonrası savunma değerleri ve gece geçişi |
 | `season`, `seasonTitle` | Meydan → Sezon veya Kariyer → Meydan puanı | Haftalık sayaç, kapanış postası, unvan ve önceki sıralama |
+| `mode` ile `depth`, `depthFloors`, `depthSweep` | Zindanlar → Yeraltı Ocağı. Katlar, haftalık düzen, tekli savaş ve seri iniş | Cihazda onay iptali, sezon geçişi, rapor ve yeniden açma |
 | `mode` ile `well`, ardından `avciRoute` | Zindanlar → Avcı Seferi | Altı iz düğmesi, ayrıntıdan dönüş ve kısmi sonuç kartı cihazda sınanacak |
 
 Sabit kaynakta Mini Dizi anahtarı `SERIES_ACIK=false`. Geçici V7 karşılaştırmasında bulunmayan beş `series*` adı bu kapalı özelliğe aittir. Seri savaşın `battle.sweep` yolunu ayrı tut. Fable son tesliminde etkin yolları yeniden karşılaştır.
