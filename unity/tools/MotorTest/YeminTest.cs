@@ -90,10 +90,27 @@ static class YeminTest
         Yap("{\"type\":\"stat.add\",\"stat\":\"str\",\"n\":65}");
         Yap("{\"type\":\"stat.add\",\"stat\":\"vit\",\"n\":22}");
         var gir=Komut(Satir()[0]);
+        // Törenin iptalinde ve ikinci dokunuşta savaş komutu çıkmamalı.
+        var toren=new YeminToreni<string>();
+        Bekle(!toren.Basla(null,1,1,10) && !toren.Acik,"Onaysız tören");
+        Bekle(toren.Basla(gir,1,1,10) && !toren.Basla(gir,1,1,11),"Çift onay");
+        Bekle(toren.Gecen(10,true)==2.6f && toren.Gecen(10,false)==0 && toren.Al(1,1,12.599,false)==null,
+            "Az hareket ve süre");
+        toren.Vazgec();
+        Bekle(toren.Al(1,1,13,true)==null && !toren.Acik,"Geri veya kesinti");
+        toren.Basla(gir,1,1,13);
+        Bekle(toren.Al(2,1,13,true)==null && !toren.Acik,"Eski ekran");
+        toren.Basla(gir,1,1,16);
+        Bekle(toren.Al(1,2,19,false)==null && !toren.Acik,"Eski oyuncu");
         int hamleSayisi=0;
-        (JsonNode sonuc,JsonNode rapor,string bitir) Oyna()
+        (JsonNode sonuc,JsonNode rapor,string bitir) Oyna(bool atla=false)
         {
-            Yap(gir);
+            Bekle(toren.Basla(gir,2,1,20),"Giriş onayı");
+            double bitis=atla?20.25:22.6;
+            var istek=toren.Al(2,1,bitis,atla);
+            Bekle(istek==gir && !toren.Acik && toren.Al(2,1,bitis,!atla)==null &&
+                toren.Al(2,1,23,false)==null,"Tek giriş");
+            Yap(istek);
             var b=m.SavasOku(1);
             Bekle(b.Kip=="yemin" && Komut(Satir()[0])=="","Savaşta ikinci giriş");
             var savas=SavasMotoru.Olustur(mod,b.Kurulum);
@@ -137,7 +154,7 @@ static class YeminTest
         });
         for(int j=0;j<esya.Length;j++)
             Yap(JsonSerializer.Serialize(new{type="item.equip",id=ilk+j}));
-        var (sonuc,rapor,bitir)=Oyna();
+        var (sonuc,rapor,bitir)=Oyna(true);
         Bekle(((string)rapor["puan"]).Contains("çerçeve") && ((string)rapor["ayrinti"]).Contains("zafer") &&
             rapor["satirlar"].AsArray().Count>=2,"İlk zafer kartı "+sonuc["win"]+" "+rapor.ToJsonString());
         Bekle((bool)sonuc["win"] && (string)sonuc["frame"]=="ty" &&
@@ -164,6 +181,6 @@ static class YeminTest
         Bekle(Yol(yapay[0]).StartsWith("kart:bot:") && Satir(Yol(yapay[0])).Count>0,"Yapay şampiyon kartı");
         var oncu=Satir("anitLider");
         Bekle(Satir(Yol(oncu[0])).Count>0 && (Yol(oncu[2])=="" || Satir(Yol(oncu[2])).Count>0),"Lider ve klan kartı");
-        Console.WriteLine("Taş Yemini · "+halk+" · altı kart, 10 dakika, yenilgi, iki hafta, "+hamleSayisi+" hamle, kayıt dönüşü, haftada bir zafer ve tek çerçeve geçti.");
+        Console.WriteLine("Taş Yemini · "+halk+" · altı kart, 10 dakika, tören, iptal, atlama, tek giriş, yenilgi, iki hafta, "+hamleSayisi+" hamle, kayıt dönüşü, haftada bir zafer ve tek çerçeve geçti.");
     }
 }

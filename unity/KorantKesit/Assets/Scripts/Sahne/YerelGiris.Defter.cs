@@ -9,7 +9,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         enum Kaldirma { Yok, Sat, Parcala }
-        [Serializable] class KomutAdi { public string type; public int n; }
+        [Serializable] class KomutAdi { public string type,mode; public int n; }
         [Serializable] class AvSonucu { public bool win,done; public int akce,xp,levels; public string via; }
         [Serializable] class DukkanSonucu { public int n,price,have,akce,ore,left; }
         [Serializable] class MekanSonucu { public int energy,up,lv,xp,cost,price; public string active; }
@@ -160,15 +160,17 @@ namespace Korant.Sahne
             sonrakiTus=Tus(p,"›",.845f,.03f,.11f,Canta.GezintiBoy,()=>SayfaCevir(1));
             dip=Yazi(p,"",.16f,.04f,.68f,.09f,20);
             bildirim=Yazi(p,"",.16f,.128f,.68f,.095f,21);
-            onay=Tus(p,"Onayla",.67f,.28f,.28f,Canta.GezintiBoy,()=>Calistir(()=>Uygula(bekleyen.Al())));
+            onay=Tus(p,"Onayla",.67f,.28f,.28f,Canta.GezintiBoy,()=>Calistir(OnayUygula));
             vazgec=Tus(p,"Vazgeç",.05f,.28f,.28f,Canta.GezintiBoy,DefterGeri);
             EsyaOnayKur(p);
             Ekler(p);
             DiyarHaritasiKur();
+            YeminKur();
             defter.SetActive(false);
         }
         void KapatDefter()
         {
+            YeminKapat();
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             DonanimKapat();
             klanArama.Kapat();
@@ -200,6 +202,7 @@ namespace Korant.Sahne
         }
         void DefterGeri()
         {
+            if(toren.Acik) { YeminIptal(); return; }
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             if(donanim!=null || ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
             if(toplu!=null) { TopluKapat(); Doldur(); return; }
@@ -390,6 +393,7 @@ namespace Korant.Sahne
         }
         void Doldur()
         {
+            YeminKapat();
             diyarPano.gameObject.SetActive(false);
             zemin.gameObject.SetActive(true);
             armaAlan.SetActive(false);

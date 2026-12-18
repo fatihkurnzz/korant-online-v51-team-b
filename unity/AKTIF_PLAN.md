@@ -146,9 +146,9 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 Başkentteki Taş Yemini veya Zindanlar üzerinden altı kart açılır. Haftalık ortak baskın ilk kartta kalır. Ödüller, şampiyon, lider klan, iki halkın kralları ve Büyük Sefer ayrı kartlardadır. Unvanların süresi ve sahipleri ortak anıt kaydından okunur. Kral kartı seçim sonucunu ve boş tahtı da gösterir. Büyük Sefer kendi sorgusuyla açılır.
 
-Baskın onayı dalga sayısını ve mevcut seviyenin ödüllerini gösterir. Etkin keşif, nöbet, devam eden savaş, seviye ve haftalık hak kontrol edilir. Yenilgiden sonra tekrar denenebilir. İlk zafer çerçevesinin kazanılması sonuçta gösterilir. Haftalık hak pazartesi 00.00 TSİ yenilenir.
+Baskın onayı dalga sayısını ve mevcut seviyenin ödüllerini gösterir. Onaydan sonra 2,6 saniyelik tören açılır. Oyuncunun halkı ilk el izini bırakır. İkinci el ve mühür ardından belirir. Hareket azaltma açıksa mühür ilk karede tamamlanır. Dokunmak töreni atlar. Geri tuşu, odak kaybı veya arka plana geçiş bekleyen girişi iptal eder. Dönem değişirse güncel pano açılır. Savaş başlangıcı yalnız bir kez gönderilir. Etkin keşif, nöbet, devam eden savaş, seviye ve haftalık hak kontrol edilir. Yenilgiden sonra tekrar denenebilir. İlk zafer çerçevesinin kazanılması sonuçta gösterilir. Haftalık hak pazartesi 00.00 TSİ yenilenir.
 
-`--yemin` geçici kayıtlarda 30. seviyenin 87 nitelik puanını dağıtır. İlk yenilgiden sonra test envanterindeki +10 eşyaları kuşanır. İki haftalık zaferi, savaş sırasında yeniden açılışı, mükerrer teslim reddini ve tek çerçeveyi denetler. Denge değerlendirmesi kapsam dışındadır. `--otag` gerçek seçim akışını ve tahtı sınar. Cihazdaki dokunma, görsel tören, savaş sunumu ve sonuç ekranı açık.
+`--yemin` tören süresini, iptali, atlamayı ve tek giriş kuralını sınar. Geçici kayıtlarda 30. seviyenin 87 nitelik puanını dağıtır. İlk yenilgiden sonra test envanterindeki +10 eşyaları kuşanır. İki haftalık zaferi, savaş sırasında yeniden açılışı, mükerrer teslim reddini ve tek çerçeveyi denetler. Denge değerlendirmesi kapsam dışındadır. `--otag` gerçek seçim akışını ve tahtı sınar. Cihazdaki dokunma, görsel tören, savaş sunumu ve sonuç ekranı açık.
 
 ### I24 · Sıralama ve Büyük Sefer
 
@@ -375,7 +375,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `rRun`, `rVote`, `rVoteGo`, `rDecree` | Otağ → Haftalık seçim ve ferman | Cihazda metin, oy onayı ve hafta geçişi |
 | `rGrant`, `rGrantGo` | Irk Hazinesi veya oyuncu kartı → Ulufe ver → Posta | Cihazda tutar, geri tuşu ve teslim |
 | `marketSell`, `marketBuy` | Pazar ve İskele → İlanlarım veya Oyuncu ilanları | Cihazda fiyat, onay ve posta dönüşü |
-| `monument`, `yeminGo` | Taş Yemini → Şampiyon, lider klan, krallar, Büyük Sefer ve haftalık baskın onayı | Cihazda simgeler ve geri dönüş. `yeminRite` töreni açık |
+| `monument`, `yeminGo`, `yeminRite` | Taş Yemini → Şampiyon, lider klan, krallar, Büyük Sefer, haftalık baskın onayı ve atlanabilir tören | Cihazda simgeler, odak kaybı, geri tuşu, hareket azaltma ve savaşa geçiş |
 | `rankMenu`, `rank`, `rkPer`, `rkFac`, `rkFind` | Topluluk → Sıralama. Oyuncu ve klan tabloları, dönem, halk filtresi, kendi satırına atlama ve Büyük Sefer | Cihazda satır odağı, boyut değişimi ve filtre dönüşü |
 | `guildClear` | Klan bul → Ara → Temizle | Cihazda klavye ve filtre dönüşü |
 | `klSym`, `klPair`, `klCape`, `klBannerSave` | Sancak Direği → Sancak ve pelerin | Cihazda renk, amblem, boy ve tek onay |

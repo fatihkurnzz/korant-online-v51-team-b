@@ -162,7 +162,7 @@ namespace Korant.Sahne
                 if(yerlesimIcerik && yerlesimIcerik.activeInHierarchy) YerlesimYaz();
                 // Açık onaya, yazı taslağına veya ayrıntıya dokunma. Listeye dönünce yeniden ölçülür.
                 if(defter && defter.activeSelf && icerik!=null && (bolum=="diyarHarita" || listeAdedi!=DefterDuzeni.Adet(guvenli.height)) &&
-                    !bekleyen.Bekliyor && !onay.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
+                    !toren.Acik && !bekleyen.Bekliyor && !onay.activeSelf && !yaz.activeSelf && !okuma.activeSelf &&
                     atis==null && donanim==null && ayrinti==null && !cantaAlan.activeSelf && !portreAlani.activeSelf && !kitapAlan.activeSelf && !vsAlan.activeSelf)
                 {
                     var ileti=bildirim.text;
@@ -179,6 +179,7 @@ namespace Korant.Sahne
                 if (form.activeSelf) FormGeri();
                 else if (diyar.activeSelf && !HaritaGeri()) Calistir(Listele);
             }
+            else if(toren.Acik) YeminIlerle(false);
             else if(!mesgul && !kapandi && defter && defter.activeInHierarchy &&
                 icerik!=null && icerik.yenile>0)
             {
@@ -366,6 +367,7 @@ namespace Korant.Sahne
         }
         void OnApplicationPause(bool durdu)
         {
+            if(durdu) YeminIptal();
             oyunSuresi.Duraklat(durdu);
             if(!durdu && cihazEtkin) CihazSifirla();
             if(durdu && hatirlatTus)
@@ -382,6 +384,7 @@ namespace Korant.Sahne
         void OnDestroy()
         {
             kapandi=true;
+            toren.Vazgec();
             KarsilasmaKapat();
             PortreBosalt(true);
             if(onizleme) Destroy(onizleme);
