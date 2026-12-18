@@ -23,7 +23,7 @@ static class AvciTest
         islem.WaitForExit();
         Bekle(islem.ExitCode==0,"Örnekler");
         var ornekler=JsonNode.Parse(metin).AsArray();
-        Bekle(ornekler.Count==16,"İki halk ve sekiz rota");
+        Bekle(ornekler.Count==18,"İki halk, sekiz rota ve eski planlar");
         var m=DunyaMotoru.Olustur(mod);
         var saat=new DunyaOrtami();
         int adet=0,oynanan=0;
@@ -47,6 +47,10 @@ static class AvciTest
                 Bekle((string)kayip["kazanan"]=="B" && !(bool)kayip["kismi"],"Boş dönüş");
             }
             var menu=Panel("avci:"+kod);
+            bool ek=kod.EndsWith("1") && (int)v["bonus"]==1;
+            const string bonusMetni="10/10 bitirince +1 Usta Bileği Taşı";
+            Bekle(((string)menu["avci"]["bilgi"]).Contains(bonusMetni)==ek &&
+                menu["rows"][0].ToJsonString().Contains("10/10 bitirince")==ek,"Tam bitiriş bilgisi");
             var izler=menu["avci"]["izler"].AsArray();
             Bekle(izler.Count==6 && izler.Count(x=>(bool)x["secili"])==3,"İz sayısı");
             Bekle(((string)menu["avci"]["bilgi"]).Contains("zırh delme")==kod.EndsWith("1"),"Derin av");
@@ -59,6 +63,7 @@ static class AvciTest
                     !string.IsNullOrEmpty((string)izler[n]["kimlik"]),"Tek aşama değişimi");
             }
             var detay=Panel((string)menu["rows"][1]["hedef"]);
+            Bekle(detay.ToJsonString().Contains("10/10 bitirince")==ek,"Ayrıntıda ek ödül");
             Bekle(detay["rows"].AsArray().Count>=9 && !detay.ToJsonString().Contains("undefined"),"Ayrıntılar");
             Bekle(p==m.OyuncuJson(1),"Önizleme hak tüketti");
             DunyaSonucu Yap(string komut,string ret=null)
@@ -69,7 +74,12 @@ static class AvciTest
                 return x;
             }
             var basla=(string)menu["rows"][0]["komut"];
-            Yap(basla);
+            if(v["eski"]!=null)
+            {
+                saat.Tohum++;
+                m=DunyaMotoru.Olustur(mod,(string)v["eski"]);
+            }
+            else Yap(basla);
             var b=m.SavasOku(1);
             Bekle(b.Kip=="well" && b.Kurulum==(string)v["kurulum"],"Dalga kurulumu "+kod);
             if(v["q"]==null) continue;
@@ -107,10 +117,13 @@ static class AvciTest
             Bekle((bool)kart["kismi"]==((string)v["tur"]=="kismi") &&
                 (string)kart["kazanan"]==r.Bitti && ((string)kart["puan"]).Contains(v["q"]["cleared"]+"/10"),"Sonuç kartı");
             Bekle((string)Panel("avci:"+kod)["rows"][0]["komut"]=="","Son hak");
+            var odemeSonrasi=m.OyuncuJson(1);
+            m=DunyaMotoru.Olustur(mod,m.DepoJson());
             Yap(bitir,"no-battle");
+            Bekle(odemeSonrasi==m.OyuncuJson(1),"Yeniden açınca ikinci ödeme");
             Yap(basla,"daily-limit");
         }
-        Bekle(oynanan==4,"Savaş sayısı");
-        Console.WriteLine($"Avcı Seferi · iki halk, 16 kurulum, 4 savaş, {adet} hamle, rota seçimi, kayıt ve tek ödeme geçti.");
+        Bekle(oynanan==6,"Savaş sayısı");
+        Console.WriteLine($"Avcı Seferi · iki halk, 16 güncel ve 2 eski kurulum, 6 savaş, {adet} hamle, rota seçimi, kayıt ve tek ödeme geçti.");
     }
 }
