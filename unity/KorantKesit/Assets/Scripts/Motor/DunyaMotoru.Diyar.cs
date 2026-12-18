@@ -9,7 +9,6 @@ import { KESIF,kesifDone,kesifActive } from './kesif.js';
 import { premTier } from './state.js';
 import { UNLOCK } from './content.js';
 import { KULE } from './kule.js';
-import { YEMIN } from './yemin.js';
 import { MQ,MQ_BY,MQ_CHAPTERS,mqState,mqProg,mqNext,mqNextMain,mqReady,mqCanGo,mqMinLevel } from './anagorev.js';
 import { DESTAN,chapterOpen,chapterDone,needsBattle,otherFaction,destanOf } from './destan.js';
 import { ACH,achHeld,achTitle } from './meta.js';
@@ -275,6 +274,7 @@ function diyar(p,key,now,row,link,data) {
       link('Şaman Yashka · '+ANIT.name,'anit');
       link('Akın · Dalga yarışı','akin');
       link('Dünya Baskını · Hafta sonu','baskin');
+      link('Taş Yemini · Haftalık ortak baskın','monument');
       return 'Zindanlar';
     case 'yashka':
       link(NOBET.name+' · Kül Kristali’ni koru','nobet');
@@ -297,9 +297,6 @@ function diyar(p,key,now,row,link,data) {
       row('Bu eşik aşılmazsa veya anıt ayaktaysa önce puana, eşitlikte anıt hasarına bakılır.');
       row('Hasar da eşitse savunan takım kazanır.');
       return ANIT.mon+' · Kurallar';
-    case 'monument':
-      savas('Haftalık Taş Yemini','yemin',YEMIN.unlock);
-      return 'Taş Yemini';
     case 'destan': case 'bolum': case 'bilmece': case 'ani': case 'destanSon':
       return destanMenusu(p,key,row,link);
     case 'gunluk':

@@ -142,6 +142,14 @@ Unity ve cihaz kontrolü açık. Özgün modelle parça temasını, ten ve saç 
 
 `dotnet run -c Release --project unity/tools/MotorTest -- --harita` ile genel menüde beş satırın 44 pikseli karşılamadığı yüksekliklerde dört satıra geçişi sına. Geri dönüşte önceki sayfanın ilk kaydı görünür kalır. Çanta, örs ve profil kendi kapasitelerini kullanır. Cihazda açık yazı, onay, sayfa değiştirme ve dokunma davranışını ayrıca denetle.
 
+### I24 / I25 · Taş Yemini
+
+Başkentteki Taş Yemini veya Zindanlar üzerinden altı kart açılır. Haftalık ortak baskın ilk kartta kalır. Ödüller, şampiyon, lider klan, iki halkın kralları ve Büyük Sefer ayrı kartlardadır. Unvanların süresi ve sahipleri ortak anıt kaydından okunur. Kral kartı seçim sonucunu ve boş tahtı da gösterir. Büyük Sefer kendi sorgusuyla açılır.
+
+Baskın onayı dalga sayısını ve mevcut seviyenin ödüllerini gösterir. Etkin keşif, nöbet, devam eden savaş, seviye ve haftalık hak kontrol edilir. Yenilgiden sonra tekrar denenebilir. İlk zafer çerçevesinin kazanılması sonuçta gösterilir. Haftalık hak pazartesi 00.00 TSİ yenilenir.
+
+`--yemin` geçici kayıtlarda 30. seviyenin 87 nitelik puanını dağıtır. İlk yenilgiden sonra test envanterindeki +10 eşyaları kuşanır. İki haftalık zaferi, savaş sırasında yeniden açılışı, mükerrer teslim reddini ve tek çerçeveyi denetler. Denge değerlendirmesi kapsam dışındadır. `--otag` gerçek seçim akışını ve tahtı sınar. Cihazdaki dokunma, görsel tören, savaş sunumu ve sonuç ekranı açık.
+
 ### I24 · Sıralama ve Büyük Sefer
 
 Şehir menüsünde Topluluk → Sıralama üzerinden oyuncu veya klan tablosunu aç. Seçenekler ile tablo türünü, halk filtresini ve dönemi değiştir. Genel sıralama Meydan puanını veya toplam klan gücünü gösterir. Günlük, haftalık ve aylık sıralama dönem içinde kazanılan puanı veya gücü gösterir. Bu üç dönem UTC takvimini kullanır.
@@ -367,6 +375,7 @@ Enerji, maden, günlük ve haftalık yenilenme, keşif ve isteğe bağlı Meydan
 | `rRun`, `rVote`, `rVoteGo`, `rDecree` | Otağ → Haftalık seçim ve ferman | Cihazda metin, oy onayı ve hafta geçişi |
 | `rGrant`, `rGrantGo` | Irk Hazinesi veya oyuncu kartı → Ulufe ver → Posta | Cihazda tutar, geri tuşu ve teslim |
 | `marketSell`, `marketBuy` | Pazar ve İskele → İlanlarım veya Oyuncu ilanları | Cihazda fiyat, onay ve posta dönüşü |
+| `monument`, `yeminGo` | Taş Yemini → Şampiyon, lider klan, krallar, Büyük Sefer ve haftalık baskın onayı | Cihazda simgeler ve geri dönüş. `yeminRite` töreni açık |
 | `rankMenu`, `rank`, `rkPer`, `rkFac`, `rkFind` | Topluluk → Sıralama. Oyuncu ve klan tabloları, dönem, halk filtresi, kendi satırına atlama ve Büyük Sefer | Cihazda satır odağı, boyut değişimi ve filtre dönüşü |
 | `guildClear` | Klan bul → Ara → Temizle | Cihazda klavye ve filtre dönüşü |
 | `klSym`, `klPair`, `klCape`, `klBannerSave` | Sancak Direği → Sancak ve pelerin | Cihazda renk, amblem, boy ve tek onay |

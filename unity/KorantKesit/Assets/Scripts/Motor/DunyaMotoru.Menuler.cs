@@ -240,6 +240,11 @@ function panel(p,key,now,data) {
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;
     if(data.mode==='live') puan='Canlı · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+(p.arena.live??1000);
     if(data.mode==='nobet' && data.nobet) puan='Nöbet · '+data.nobet.w+' dalga · '+data.nobet.d+' hasar';
+    if(data.mode==='yemin') {
+      const ilk=data.frame===YEMIN.frame;
+      return JSON.stringify({satirlar:odulSatirlari(data),puan:ilk?'Taş Yemini çerçevesi kazanıldı':'Taş Yemini',
+        ayrinti:!data.win?'Tekrar deneyebilirsin.':data.loot?.length?'Haftalık zafer ödülünü aldın.':'Bu savaş için yeni ödül yok.'});
+    }
     if(data.mode==='anit' && data.anit) {
       const a=data.anit;
       puan='Puan '+a.pts.A+'–'+a.pts.B+' · Anıt payın %'+String(a.share).replace('.',',');
@@ -277,6 +282,8 @@ function panel(p,key,now,data) {
   const esya=it=>esyaAdi(it.b)+' +'+it.p;
   switch(key) {
     case 'hud': break;
+    case 'monument': case 'anitSampiyon': case 'anitLider': case 'anitKrallar': case 'yeminBilgi':
+      etkinlik=yeminPanosu(p,key,now,data,row,link);baslik=etkinlik.baslik;break;
     case 'hava': case 'havaTakvim':
       etkinlik=havaPanosu(key,now,row);baslik=etkinlik.baslik;break;
     case 'gorevOzet': baslik=gorevOzeti(p,rows,row);break;

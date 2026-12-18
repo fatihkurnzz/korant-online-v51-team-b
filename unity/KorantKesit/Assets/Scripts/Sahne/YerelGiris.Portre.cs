@@ -179,6 +179,18 @@ namespace Korant.Sahne
                 dugme.interactable=!string.IsNullOrEmpty(s.hedef)||!string.IsNullOrEmpty(s.komut);
                 yazi.color=dugme.interactable || s.etiket=="Seçili"?Altin:new Color(.79f,.77f,.72f);
                 if(!resimli) continue;
+                if(bolum=="monument")
+                {
+                    var simge=ProfilPortresi.Yemin(s.hedef);
+                    var alan=DiyarSimgeAlani(simge.simge);
+                    // Geniş hücreyi merkezden kareye kes. Armayı yatay sıkıştırma.
+                    float kare=alan.height*328f/624;
+                    resim.texture=diyarSimgeleri;
+                    resim.uvRect=new Rect(alan.center.x-kare/2,alan.y,kare,alan.height);
+                    resim.enabled=true;
+                    portreKenar[i].Goster(simge.kenar);
+                    continue;
+                }
                 if(bolum=="ekipman" || (kitap && !string.IsNullOrEmpty(s.ikon)))
                 {
                     var ikon=Resources.Load<Texture2D>("KorantEsya/"+s.ikon);
@@ -199,6 +211,7 @@ namespace Korant.Sahne
             if(Ansiklopedi.Kartlar(bolum)) dip.text=bolum.StartsWith("kitapIz:")?
                 "Önizleme · İz harcanmaz.":"Ayrıntılar için karta dokun.";
             KoleksiyonAltligi();
+            if(bolum=="monument") dip.text="Haftalık zafer hakkı pazartesi 00.00 TSİ yenilenir.";
             if(bolum=="gorevOzet") dip.text="Görevi açmak için karta dokun.";
             if(ProfilPortresi.Basarim(bolum))
                 dip.text=bolum=="basarimBonus"?"Sınıra ulaşınca da kademe ve unvan kazanabilirsin.":

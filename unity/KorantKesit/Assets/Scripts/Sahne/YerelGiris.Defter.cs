@@ -358,6 +358,7 @@ namespace Korant.Sahne
                     "mine"=>"Maden üretimi güncellendi.",
                     "hava" or "havaTakvim"=>"Yeni hava dilimi başladı.",
                     "halkYarisi"=>"Büyük Sefer durumu güncellendi.",
+                    "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi"=>"Taş Yemini güncellendi.",
                     string yol when ToplulukSorgusu.Siralama(yol)=>"Yeni sıralama dönemi başladı.",
                     "merchant" or "iksir"=>"Günlük stok yenilendi.",
                     string yol when yol.StartsWith("tezgah:",StringComparison.Ordinal)=>"Tezgâh yenilendi. Ürünleri ve fiyatları kontrol et.",
@@ -507,7 +508,7 @@ namespace Korant.Sahne
             int adet=DefterDuzeni.Kapasite(bolum,listeAdedi);
             if(i<0 || sayfa*adet+i>=icerik.rows.Length) return;
             var s=icerik.rows[sayfa*adet+i];
-            if((bolum is "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
+            if((bolum is "monument" or "anitSampiyon" or "anitLider" or "anitKrallar" or "yeminBilgi" or "gunluk" or "gorevOzet" or "quests" or "weekly" or "monthly" or "han" or "karaborsa" or "ahir" or "mine" or "merchant" or "iksir" or "wheel" or "kesif" or "hizliAv" ||
                 bolum.StartsWith("ahir:",StringComparison.Ordinal) || bolum.StartsWith("tezgah:",StringComparison.Ordinal)) &&
                 DonemBitti(Simdi)) { await DonemYenile(); return; }
             if(ToplulukSorgusu.Siralama(bolum))
@@ -633,7 +634,7 @@ namespace Korant.Sahne
         }
         void OnayIste(Secenek s)
         {
-            if(ProfilPortresi.IzTakasi(bolum)) { PortreBosalt(); dip.text=""; }
+            if(bolum=="monument" || ProfilPortresi.IzTakasi(bolum)) { PortreBosalt(); dip.text=""; }
             cantaAlan.SetActive(false);
             KarsilasmaKapat();
             vazgec.SetActive(true);

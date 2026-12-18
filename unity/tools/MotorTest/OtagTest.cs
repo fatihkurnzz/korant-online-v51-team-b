@@ -99,6 +99,11 @@ static class OtagTest
         Bekle(!Yol(Ac(1,"otag"),"ulufe"),"Seçim sonuçlanmadan yetki yok");
         an.Simdi++;
         var taht=Ac(1,"otag");
+        var anit=Yap(2,ToplulukSorgusu.Oku("anitKrallar"));
+        var krallar=JsonNode.Parse(m.Menu(m.OyuncuJson(2),"anitKrallar",an.Simdi,anit.ToJsonString()));
+        Bekle(Yol(krallar,"kart:1") && Yol(krallar,"otagSecim") && Yol(krallar,"otag") &&
+            Satir(krallar).Any(x=>Ad(x).Contains("Elara") && Ad(x).Contains("1/1 oy")) &&
+            Satir(krallar).Any(x=>Ad(x).Contains("Taht boş")),"Anıtta seçilmiş kral ve boş taht");
         Bekle(Yol(taht,"ulufe") && Yol(taht,"yaz:ferman") && Ad(Satir(taht)[0]).Contains("Elara"),"Seçimle kral");
         long bitis=(long)JsonNode.Parse(liste)["endsAt"];
         Bekle(Komut(Teklif("yaz:ferman",new string('a',121)))==null,"Ferman sınırı");

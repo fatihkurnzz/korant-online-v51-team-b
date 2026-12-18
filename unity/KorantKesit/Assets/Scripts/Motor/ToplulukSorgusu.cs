@@ -187,6 +187,7 @@ namespace Korant.Motor
                 return "{\"type\":\"chat.list\",\"ch\":\""+h.kanal+"\""+alici+"}";
             }
             string tur=k switch {
+                "monument" or "anitSampiyon" or "anitLider" or "anitKrallar"=>"monument.view",
                 "ozel"=>"chat.convs","siralama"=>"rank.top","halkYarisi"=>"war.view",
                 "diyarHarita" or "diyarDurum" or "diyarNufus"=>"realm.map",
                 "haberler"=>"news.list","bildirimler"=>"notif.list","yakutKarti"=>"pay.view", "posta"=>"mail.list","arkadas"=>"friend.list","klan"=>"clan.search",
