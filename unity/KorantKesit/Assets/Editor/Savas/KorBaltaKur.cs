@@ -22,17 +22,38 @@ namespace Korant.Savas.Araclar
         }
         static Color Renk(Ton t) => new Color(t.color[0],t.color[1],t.color[2],1);
 
+        internal static Material PaletOlustur(TextAsset veri, string ad, string yol)
+        {
+            var tonlar=JsonUtility.FromJson<Palet>(veri.text).tones;
+            if(tonlar==null || tonlar.Length!=8 || tonlar.Any(t=>t?.color?.Length!=4)) throw new InvalidOperationException("Palet eksik.");
+            bool urp=GraphicsSettings.currentRenderPipeline!=null;
+            var shader=Shader.Find(urp?"Universal Render Pipeline/Lit":"Standard");
+            if(!shader) throw new InvalidOperationException("Lit veya Standard gerekli.");
+            var mat=new Material(shader){name=ad};
+            var renk=Doku("Renk",tonlar,Renk);
+            var metal=Doku("Metal",tonlar,t=>new Color(t.metal,0,0,t.smooth));
+            var kor=Doku("Kor",tonlar,t=>Renk(t)*(t.emission/3f));
+            mat.SetTexture(urp?"_BaseMap":"_MainTex",renk);
+            mat.SetTexture("_MetallicGlossMap",metal);
+            mat.SetFloat(urp?"_Smoothness":"_GlossMapScale",1f);
+            mat.EnableKeyword(urp?"_METALLICSPECGLOSSMAP":"_METALLICGLOSSMAP");
+            mat.SetTexture("_EmissionMap",kor);
+            mat.SetColor("_EmissionColor",Color.white*3f);
+            mat.EnableKeyword("_EMISSION");
+            mat.globalIlluminationFlags=MaterialGlobalIlluminationFlags.None;
+
+            AssetDatabase.CreateAsset(mat,yol);
+            foreach(var t in new[]{renk,metal,kor}) AssetDatabase.AddObjectToAsset(t,mat);
+            AssetDatabase.SaveAssets();
+            return mat;
+        }
+
         [MenuItem("Korant/Kragmir/Kor Baltası oluştur")]
         public static void Kur()
         {
             var kaynak=AssetDatabase.LoadAssetAtPath<GameObject>(Yol+"Kragmir-Tek.fbx");
             var veri=AssetDatabase.LoadAssetAtPath<TextAsset>(Yol+"Palet.json");
             if(!kaynak || !veri) throw new InvalidOperationException("Balta veya palet bulunamadı.");
-            var tonlar=JsonUtility.FromJson<Palet>(veri.text).tones;
-            if(tonlar==null || tonlar.Length!=8 || tonlar.Any(t=>t?.color?.Length!=4)) throw new InvalidOperationException("Palet eksik.");
-            bool urp=GraphicsSettings.currentRenderPipeline!=null;
-            var shader=Shader.Find(urp?"Universal Render Pipeline/Lit":"Standard");
-            if(!shader) throw new InvalidOperationException("Lit veya Standard gerekli.");
             var kok=new GameObject("Kragmir_Sag");
             try
             {
@@ -60,22 +81,7 @@ namespace Korant.Savas.Araclar
                     alanlar.FindProperty("efekt").objectReferenceValue=kok.transform.Find("Efekt");
                     alanlar.ApplyModifiedPropertiesWithoutUndo();
                 }
-                var mat=new Material(shader){name="Kor Baltası"};
-                var renk=Doku("Renk",tonlar,Renk);
-                var metal=Doku("Metal",tonlar,t=>new Color(t.metal,0,0,t.smooth));
-                var kor=Doku("Kor",tonlar,t=>Renk(t)*(t.emission/3f));
-                mat.SetTexture(urp?"_BaseMap":"_MainTex",renk);
-                mat.SetTexture("_MetallicGlossMap",metal);
-                mat.SetFloat(urp?"_Smoothness":"_GlossMapScale",1f);
-                mat.EnableKeyword(urp?"_METALLICSPECGLOSSMAP":"_METALLICGLOSSMAP");
-                mat.SetTexture("_EmissionMap",kor);
-                mat.SetColor("_EmissionColor",Color.white*3f);
-                mat.EnableKeyword("_EMISSION");
-                mat.globalIlluminationFlags=MaterialGlobalIlluminationFlags.None;
-                string dosya=AssetDatabase.GenerateUniqueAssetPath(Yol+"KorBaltasi.mat");
-                AssetDatabase.CreateAsset(mat,dosya);
-                foreach(var t in new[]{renk,metal,kor}) AssetDatabase.AddObjectToAsset(t,mat);
-                AssetDatabase.SaveAssets();
+                var mat=PaletOlustur(veri,"Kor Baltası",AssetDatabase.GenerateUniqueAssetPath(Yol+"KorBaltasi.mat"));
                 kok.AddComponent<MeshFilter>().sharedMesh=mesh;
                 kok.AddComponent<MeshRenderer>().sharedMaterial=mat;
                 string prefab=AssetDatabase.GenerateUniqueAssetPath(Yol+"KorBaltasi.prefab");

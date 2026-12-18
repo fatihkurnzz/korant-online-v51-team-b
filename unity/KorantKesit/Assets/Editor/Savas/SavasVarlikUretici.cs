@@ -137,6 +137,7 @@ namespace Korant.Savas.Araclar
                 var r1 = Renk(SavasJson.Metin(m, "renk"), new Color(0.45f, 0.42f, 0.4f));
                 var r2 = Renk(SavasJson.Metin(m, "renk2"), r1 * 0.6f);
                 var t = Tanim(ad, insansi ? XbotAdresi : null, sekil, r1, r2, insansi ? xbotSeti : bosSet, tarz);
+                if (id == BandikutKur.Id) t = BandikutKur.Uret(t, ustuneYaz);
                 float olcek = (float)SavasJson.Sayi(m, "olcek", 1);
                 kayitlar.Add(new SinifGorselHaritasi.Kayit(SinifGorselHaritasi.OnekMob + id, t, true, r1, r2, olcek > 0f ? olcek : 1f));
             }
@@ -184,6 +185,17 @@ namespace Korant.Savas.Araclar
                 {
                     var k = harita.Kayitlar[i];
                     if (k == null || string.IsNullOrEmpty(k.Anahtar) || !anahtarlar.Add(k.Anahtar)) continue;
+                    // Yalnız eski paylaşılan ilkel tanımı yükselt. Özel model ve eşlemeleri koru.
+                    if (BandikutKur.EskiKayit(k))
+                    {
+                        var yeni = uretilen.Find(x => x.Anahtar == k.Anahtar);
+                        if (yeni != null)
+                        {
+                            sonuc.Add(new SinifGorselHaritasi.Kayit(k.Anahtar, yeni.Tanim, k.RenkUstune,
+                                k.Renk, k.IkincilRenk, k.OlcekCarpani));
+                            continue;
+                        }
+                    }
                     sonuc.Add(k);
                 }
             }
@@ -365,7 +377,7 @@ namespace Korant.Savas.Araclar
         // ------------------------------------------------------------------ varlık yardımcıları
 
         /// <summary>Yoksa üretir; varsa ustuneYaz ile içeriğini yeniler (GUID aynı kalır), değilse dokunmaz.</summary>
-        static T Al<T>(string yol, bool ustuneYaz, Func<T> uret) where T : Object
+        internal static T Al<T>(string yol, bool ustuneYaz, Func<T> uret) where T : Object
         {
             var mevcut = AssetDatabase.LoadAssetAtPath<T>(yol);
             if (mevcut != null && !ustuneYaz) return mevcut;
