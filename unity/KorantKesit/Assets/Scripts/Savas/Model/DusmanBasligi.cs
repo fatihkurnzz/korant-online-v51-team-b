@@ -174,7 +174,7 @@ namespace Korant.Savas
                 return mal;
             }
             nesne.AddComponent<MeshRenderer>().sharedMaterials=kobold
-                ? new[]{Boya(0x2e1011,.04f),Boya(0xc79f72,.11f),Boya(0x983920,.09f)}
+                ? new[]{Boya(0x2e1011,.04f),Boya(0xb9986f,.06f),Boya(0x80301f,.035f)}
                 : new[]{
                 Boya(0x37353d,.412f),Boya(kemik?0xc6b18bu:tac?0xcb9142u:0x968269u,kemik ? .09f : .42f),
                 Boya(ayar.vurgu,.149f)};
@@ -260,21 +260,44 @@ namespace Korant.Savas
                 {
                     var u=x*i;
                     Punta(new Vector3(i*.051f,.015f,.422f),z*.028f+y*.003f,.014f,u*.004f,0);
+                    // Üstte köpek dişleri baskın. Altta karşı çenenin aralıklarına oturan dişler.
+                    for(int j=0;j<9;j++)
+                    {
+                        float f=j/8f;
+                        var p=u*(.119f-.037f*f-.026f*f*f)+z*(.248f+.171f*f);
+                        bool uzun=j==6||j==1;
+                        float boy=uzun?.073f:.036f+.007f*Mathf.Sin(2.3f*j+i);
+                        Punta(p-y*(.04f+.003f*f),-y*boy-z*(uzun?.016f:.006f),uzun?.012f:.0075f,u*.003f,1);
+                        if(j!=8)
+                            Punta(p-y*(.127f-.011f*f)+z*.010f-u*.003f,
+                                y*(j==3?.055f:.032f+.005f*Mathf.Cos(j))+z*.007f,.007f,u*.002f,1);
+                    }
+                    // Burnu kaşa bağlayan eğik, birbiri üzerine binen kemik plakalar.
                     for(int j=0;j<6;j++)
                     {
                         float f=j/5f;
-                        var p=u*(.118f-.058f*f)+z*(.256f+.158f*f);
-                        Punta(p-y*(.031f+.009f*f),-y*(j==4?.092f:.052f)-z*.012f,.013f,u*.005f,1);
-                        Punta(p-y*.137f-z*.014f,y*(j==1?.081f:.047f)+z*.002f,.011f,u*.004f,1);
+                        var p=u*(.072f-.020f*f)+y*(.032f-.012f*f)+z*(.229f+.158f*f);
+                        Punta(p,u*(.025f-.012f*f)+y*(.039f-.024f*f)-z*.055f,.029f-.011f*f,y*.006f,2);
+                        Punta(p+u*(.035f-.014f*f)-y*.043f,u*.028f+y*.023f-z*.047f,.022f-.004f*f,y*.002f,2);
                     }
                     // Kaş pulları ve şakaktan geriye kıvrılan boynuzlar.
                     Punta(new Vector3(.034f*i,.125f,.183f),u*.135f+y*.066f-z*.176f,.037f,y*.017f,2);
                     var kok=u*.096f+y*.193f+z*.027f;
-                    Punta(kok,u*.122f+y*.228f-z*.233f,.064f,-z*.082f,1);
+                    kesit=0;
+                    var yon=u*.122f+y*.228f-z*.233f;
+                    for(int k=0;k<=20;k++)
+                    {
+                        float f=k/20f;
+                        var eksen=yon-z*(.31f*(1-2*f));
+                        var a=Vector3.Cross(eksen,x).normalized;
+                        var b=Vector3.Cross(eksen.normalized,a);
+                        float r=.069f*(1-f*f)*((k%2)==1?.90f:1);
+                        Halka(kok+yon*f-z*(.31f*f*(1-f)),a,b,r,k==20?1:12,k<3?2:1);
+                    }
                     for(int j=0;j<4;j++)
                     {
                         var p=u*(.116f+.006f*j)+y*(.048f-.056f*j)+z*(.123f-.018f*j);
-                        Punta(p,u*(.102f-.008f*j)-z*.113f-y*(.004f+.013f*j),.04f,y*.006f,2);
+                        Punta(p,u*(.096f-.009f*j)-z*(.144f-.008f*j)-y*(.012f+.017f*j),.044f-.004f*j,y*.011f,2);
                     }
                     for(int j=0;j<3;j++)
                         Punta(u*(.044f+.023f*j)+y*(.19f-.007f*j)+z*.091f,
