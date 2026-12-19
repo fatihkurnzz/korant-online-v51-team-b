@@ -105,7 +105,7 @@ namespace Korant.Savas
             }
             // Kadın iskeletinde özgün sadak var. Diğer iki avcıda okları sırt
             // kemiğinde taşı, yaya bağlama. Arbalet oklarının gövdesi daha kısa.
-            if(adres=="modeller/ElenthaSifaci.glb" || adres=="modeller/KragmirAvci.glb")
+            if(adres=="modeller/ElenthaSifaci.glb" || adres=="modeller/KragmirMuhafiz.glb")
             {
                 var sirt=ModelKurucu.SonekleBul(bg.transform,"Spine2");
                 if(sirt)

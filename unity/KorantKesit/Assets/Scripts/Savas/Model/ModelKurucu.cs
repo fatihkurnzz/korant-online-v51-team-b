@@ -213,6 +213,12 @@ namespace Korant.Savas
             if ((adres==ElDonanimi.Elentha || c.Sinif.Adres!=null) && !ilkel)
                 tutuslar=model.GetComponentsInChildren<CiftElTutus>(true);
 
+            // Sadak ve iki kanatlı cübbe, savaşçının peleriniyle aynı
+            // sırtta üst üste gelmesin. Yalnız bu örneğin pelerinini kapat.
+            if(!ilkel && adres=="modeller/KragmirMuhafiz.glb" && c.Sinif.Meslek!="warrior")
+                foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                    if(r.sharedMesh && r.sharedMesh.name=="Kor_Pelerin")r.enabled=false;
+
             if (!ilkel && adres==ElDonanimi.Kragmir) OmuzPlakasi.Bagla(model,sagKol,solKol);
             if (!ilkel && dokulu && !t.Prefab) SinifOmzu.Kur(model,adres,c.Sinif.Meslek,malzemeler);
             if (!ilkel && dokulu && !t.Prefab) SavasCubbesi.Kur(model,adres,c.Sinif.Meslek,malzemeler);

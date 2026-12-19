@@ -22,26 +22,26 @@ namespace Korant.Savas
             Sol=sol;
         }
 
-        static (string,string) Beden(DonanimPlani p) => (p.halk,p.sinif,p.cins) switch
-            {
-                ("ocak","warrior","f") => (ElDonanimi.Kragmir,"none"),
-                ("sancak","warrior","m") => (ElDonanimi.Elentha,"none"),
-                ("ocak","warrior","m") => ("modeller/KragmirMuhafiz.glb","none"),
-                ("ocak","rogue","m") => ("modeller/KragmirAvci.glb","dagger"),
-                ("ocak","priest","m") => ("modeller/KragmirSaman.glb","mace"),
-                ("sancak","mage","m") => ("modeller/ElenthaSifaci.glb","staff"),
-                ("sancak","rogue","m") => ("modeller/ElenthaSifaci.glb","dagger"),
-                ("sancak","rogue","f") => ("modeller/ElenthaAvci.glb","dagger"),
-                ("sancak","priest","m") => ("modeller/ElenthaSifaci.glb","mace"),
-                ("ocak","mage","m") => ("modeller/KragmirBuyucu.glb","staff"),
-                ("sancak","warrior","f") => ("modeller/ElenthaAvci.glb","none"),
-                ("sancak","mage","f") => ("modeller/ElenthaAvci.glb","staff"),
-                ("sancak","priest","f") => ("modeller/ElenthaAvci.glb","mace"),
-                ("ocak","rogue","f") => ("modeller/KragmirOrgu.glb","dagger"),
-                ("ocak","mage","f") => ("modeller/KragmirOrgu.glb","staff"),
-                ("ocak","priest","f") => ("modeller/KragmirOrgu.glb","mace"),
-                _ => (null,null)
+        // Kimlik halk ve cinsiyetten gelir. Mesleği değiştirmek başı,
+        // gövdeyi veya teni değiştirmez. İki savaşçıda aynı kimliğin
+        // özel tutuş iskeleti korunur (balta ve iki elli kılıç).
+        static (string,string) Beden(DonanimPlani p)
+        {
+            string silah=p.sinif switch {
+                "warrior"=>"none", "rogue"=>"dagger", "mage"=>"staff", "priest"=>"mace",
+                _=>null
             };
+            if(silah==null)return (null,null);
+            string adres=(p.halk,p.cins) switch
+            {
+                ("ocak","m")=>"modeller/KragmirMuhafiz.glb",
+                ("ocak","f")=>p.sinif=="warrior"?ElDonanimi.Kragmir:"modeller/KragmirOrgu.glb",
+                ("sancak","m")=>p.sinif=="warrior"?ElDonanimi.Elentha:"modeller/ElenthaSifaci.glb",
+                ("sancak","f")=>"modeller/ElenthaAvci.glb",
+                _=>null
+            };
+            return (adres,adres==null?null:silah);
+        }
 
         // Kadro düzeninde yalnız wm ve wty bilinebilir. Buradaki parça sıfır
         // kimlikli bir çizim şablonudur. Kayıt ve envantere taşınmaz.

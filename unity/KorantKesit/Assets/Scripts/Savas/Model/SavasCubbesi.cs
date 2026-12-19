@@ -13,15 +13,14 @@ namespace Korant.Savas
 
         internal static void Kur(Transform model,string adres,string sinif,List<Material> sahip)
         {
-            bool saman=adres=="modeller/KragmirSaman.glb";
-            bool buyucu=adres=="modeller/KragmirBuyucu.glb";
+            bool muhafiz=adres=="modeller/KragmirMuhafiz.glb";
             bool sancak=adres=="modeller/ElenthaSifaci.glb";
-            bool ocak=adres=="modeller/KragmirOrgu.glb" || saman || buyucu;
+            bool ocak=adres=="modeller/KragmirOrgu.glb" || muhafiz;
             bool sifa=sinif=="priest";
             if((!ocak && !sancak && adres!="modeller/ElenthaAvci.glb") || (!sifa && sinif!="mage"))return;
             // Aynı GLB içinde farklı bağ uzayları var. Kalça ile iki dizi
             // taşıyan asıl alt bedenin bağını kullan, tokaları örnekleme.
-            string alt=saman||buyucu?"Zirh_legs_0":"Zirh_legs_1";
+            string alt=muhafiz?"Zirh_legs_0":"Zirh_legs_1";
             var kaynak=Array.Find(model.GetComponentsInChildren<SkinnedMeshRenderer>(true),
                 r=>r.sharedMesh && r.sharedMesh.name==alt);
             var shader=Resources.Load<Shader>("KorantArazi/IslemeliKumas");
@@ -57,10 +56,10 @@ namespace Korant.Savas
                         float aci=Mathf.Lerp(-1.57f,1.57f,q);
                         float dalga=Mathf.Cos(q*10*Mathf.PI+.5f*f);
                         float uc=sifa?.90f-.14f*kenar:.855f-.24f*kenar+.044f*dalga;
-                        if(saman)uc=.89f-.29f*kenar+.047f*dalga;
-                        else if(buyucu)uc=.98f-.16f*kenar+.029f*dalga;
+                        if(muhafiz && sifa)uc=.91f-.15f*kenar;
+                        else if(muhafiz)uc=.98f-.16f*kenar+.029f*dalga;
                         else if(sancak)uc+=.043f;
-                        float y=(saman?.052f:.087f)-f*uc;
+                        float y=(muhafiz?.064f:.087f)-f*uc;
                         // Kemerin altındaki ilk kareler kalçada kalır, iki kanat
                         // bacakların hareketini ancak kasık çizgisinin altında izler.
                         float asagi=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.095f,-.125f,y));
@@ -69,17 +68,12 @@ namespace Korant.Savas
                             *(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.12f,-.32f,y)));
                         float rx=.205f+pay+asagi*.069f+plis+.022f*f*f;
                         float rz=.184f+pay+asagi*.056f+plis+.023f*f*f;
-                        // Şamanın geniş, eğik kalçası ile büyücünün uzun
-                        // iç giysisi için farklı kesimler. Değerler bacak boyuna göre.
-                        if(saman)
+                        // Kragmir erkek tek beden. Cübbe yayını ortak kemerin
+                        // kenarına oturt, bacak kemiğini sınıfa göre değiştirme.
+                        if(muhafiz)
                         {
-                            rx=.565f+.095f*asagi+pay+.045f*f+plis*1.6f;
-                            rz=.448f+.088f*asagi+pay+.026f*f+plis;
-                        }
-                        else if(buyucu)
-                        {
-                            rx=.266f+.115f*asagi+pay+.048f*f+plis;
-                            rz=.245f+.090f*asagi+pay+.029f*f+plis;
+                            rx=.257f+.102f*asagi+pay+.039f*f+plis;
+                            rz=.212f+.081f*asagi+pay+.032f*f+plis;
                         }
                         else if(sancak)
                         {
