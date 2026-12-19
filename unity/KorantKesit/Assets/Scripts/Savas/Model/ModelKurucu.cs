@@ -91,6 +91,8 @@ namespace Korant.Savas
                     if(!r.sharedMesh)continue;
                     switch(r.sharedMesh.name)
                     {
+                        case "Ocak_Sakal":
+                            r.enabled=c.Sinif.Meslek=="mage" || c.Sinif.Meslek=="priest"; break;
                         case "Zirh_gloves_0":
                         case "Zirh_chest_1":
                         case "Zirh_chest_0":

@@ -82,37 +82,53 @@ namespace Korant.Savas
         {
             if(plan.mevcut==null || plan.mevcut.Length>13)return;
             var yuzeyler=model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-            // Kaynaktaki doygun kırmızı kumaşı yalnız çarparak maviye
-            // döndüremeyiz. Dikiş parlaklığını kumaş boyasından ayır.
-            if(adres=="modeller/ElenthaSifaci.glb")
+            // Ortak iskeletlerde yalnız giyim kumaşı değişir. Baş, gözler,
+            // saç, avuç ve pelerin dokularını seçilen meslek etkilemez.
+            bool celik=plan.sinif=="warrior" && (adres==ElDonanimi.Elentha || adres=="modeller/ElenthaAvci.glb");
+            bool ocak=adres=="modeller/KragmirMuhafiz.glb" || adres=="modeller/KragmirOrgu.glb";
+            bool sancak=adres=="modeller/ElenthaSifaci.glb" || adres=="modeller/ElenthaAvci.glb";
+            bool kumas=(ocak || sancak) && (plan.sinif=="mage" || plan.sinif=="priest" || plan.sinif=="rogue");
+            if(celik || kumas)
             {
-                var shader=Resources.Load<Shader>("KorantArazi/SancakKumasi");
-                var (iplik,metal)=plan.sinif switch
-                {
-                    "mage" => (new Color32(41,99,197,255),new Color32(219,186,137,255)),
-                    "priest" => (new Color32(255,235,193,255),new Color32(241,202,140,255)),
-                    _ => (new Color32(34,74,136,255),new Color32(127,150,178,255))
-                };
-                var boyalar=new Dictionary<Material,Material>();
+                var shader=Resources.Load<Shader>(celik?"KorantArazi/SancakCeligi":"KorantArazi/SancakKumasi");
+                var iplik=SavasCubbesi.Iplik(ocak,plan.sinif);
+                var metal=plan.sinif=="priest"?new Color32(246,191,97,255):
+                    plan.sinif=="mage"?new Color32(202,152,83,255):new Color32(138,151,168,255);
+                var boyalar=new Dictionary<(Material,string),Material>();
                 foreach(var r in yuzeyler)
                 {
-                    // Baş ve avuçlar ayrı bir ağdadır. Boyun kısmı da kapüşona dahil.
-                    if(!r.sharedMesh || (Alan(r,adres)==null && r.sharedMesh.name!="Lower_Armor"))continue;
+                    if(!r.sharedMesh || !r.enabled)continue;
+                    // Dokusuz dövme metalde renk tepe noktalarından gelir.
+                    // Kumaş gölgelendiricisi bu bilgiyi ve perçinleri siler.
+                    if(!r.sharedMesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0))continue;
+                    string alan=Alan(r,adres);
+                    if(alan==null && r.sharedMesh.name=="Lower_Armor")alan="legs";
+                    if(alan==null || alan=="helm")continue;
                     var mal=r.sharedMaterials;
                     for(int i=0;i<mal.Length;i++)
                     {
                         var m=mal[i];
                         if(!m || !shader || !shader.isSupported || !m.HasProperty("baseColorTexture"))continue;
-                        if(!boyalar.TryGetValue(m,out var yeni))
+                        if(!boyalar.TryGetValue((m,alan),out var yeni))
                         {
                             yeni=new Material(shader){name=plan.sinif+" / "+m.name};
                             yeni.SetTexture("_BaseMap",m.GetTexture("baseColorTexture"));
                             yeni.SetTextureScale("_BaseMap",m.GetTextureScale("baseColorTexture"));
                             yeni.SetTextureOffset("_BaseMap",m.GetTextureOffset("baseColorTexture"));
                             if(m.HasProperty("normalTexture"))yeni.SetTexture("_BumpMap",m.GetTexture("normalTexture"));
-                            yeni.SetColor("_Kumas",iplik);
-                            yeni.SetColor("_Metal",metal);
-                            boyalar.Add(m,yeni);sahip.Add(yeni);
+                            if(celik)
+                            {
+                                yeni.SetFloat("_Run",alan=="chest"?1f:0f);
+                                yeni.SetFloat("_Pay",alan=="legs"?.48f:alan=="boots"?.86f:1f);
+                            }
+                            else
+                            {
+                                yeni.SetColor("_Kumas",iplik);
+                                yeni.SetColor("_Metal",metal);
+                                yeni.SetFloat("_Dokuma",alan=="chest"?1f:alan=="legs"?.65f:.15f);
+                                yeni.SetFloat("_Atlas",adres=="modeller/ElenthaSifaci.glb"?1f:0f);
+                            }
+                            boyalar.Add((m,alan),yeni);sahip.Add(yeni);
                         }
                         mal[i]=yeni;
                     }

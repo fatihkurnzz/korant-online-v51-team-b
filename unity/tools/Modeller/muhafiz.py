@@ -363,6 +363,36 @@ def baslik(g, yaz):
                    for a in [u-.034,u-.024,u+.024,u+.034]],
                   [.020,.023,.023,.020],[bakir,(.72,.34,.10),bakir,(.69,.32,.10)],9)
     _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Sac','Ocak_Orgu')
+    # Çenenin altındaki örgüler baş eklemine bağlıdır. Ağız ve dişlerin
+    # önünü açık bırak, orta örgüyü yakadan öne çıkar.
+    v,renk,t=[],[],[]
+    for yan in (-1,1):
+        for i in range(7):
+            e=i/6.
+            yol=[(.003+yan*x,y,z) for x,y,z in [
+                (.079-.057*e,1.072-.068*e,.012+.077*e),
+                (.081-.060*e,1.024-.026*e,.049+.052*e),
+                (.069-.053*e,.995-.024*e,.066+.042*e),
+                (.045-.032*e,.966-.032*e,.085+.042*e),
+                (.034-.027*e,.951-.022*e,.109+.019*e)]]
+            halka(yol,[.008,.017,.021,.014,.004],(koyu,tel,sac)[i%3],7)
+    for yan in (-1,0,1):
+        def merkez(u):
+            return np.array([.003+yan*(.058+.018*u),
+                             .985+.023*abs(yan)-u*(.114-.024*abs(yan)),
+                             .099-.028*abs(yan)+.071*u])
+        kalin=.017 if not yan else .010
+        for m in range(3):
+            yol=[]
+            for u in np.linspace(0.,1.,28):
+                aci=2*pi*m/3+u*5*pi
+                yol.append(merkez(u)+kalin*(1.-.46*u)*np.array([sin(aci),.36*cos(2*aci),cos(2*aci)]))
+            halka(yol,[kalin*(1.05-.6*u) for u in np.linspace(0.,1.,28)],(sac,tel,koyu)[m],6)
+        halka([merkez(u) for u in (.78,.80,.86,.88)],
+              [kalin*a for a in (1.38,1.51,1.51,1.38)],[bakir,(.78,.43,.16),bakir,(.69,.32,.10)],9)
+        halka([merkez(u) for u in (.89,.99,1.12)],
+              [kalin,kalin*.88,.001],sac,7)
+    _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Sakal','Ocak_CeneOrgusu')
 
 
 def _bas_parcasi(g,yaz,eklem,v,renk,t,ad,malzeme):

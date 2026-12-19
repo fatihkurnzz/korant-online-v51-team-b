@@ -5,6 +5,8 @@ Shader "Korant/Savas/SancakKumasi"
         _BaseMap("Dokuma",2D)="white"{}
         _BumpMap("Kabartma",2D)="bump"{}
         _BaseColor("Zırh", Color)=(1,1,1,1)
+        _Dokuma("Kumaş payı",Range(0,1))=1
+        _Atlas("Kızıl alanlı atlas",Float)=1
         _Kumas("Kumaş",Color)=(0.15,0.4,0.86,1)
         _Metal("Levha",Color)=(0.8,0.74,0.54,1)
         roughnessFactor("Pürüz",Range(0,1))=.62
@@ -31,7 +33,7 @@ Shader "Korant/Savas/SancakKumasi"
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
                 half4 _BaseColor,_Kumas,_Metal;
-                half roughnessFactor,metallicFactor;
+                half roughnessFactor,metallicFactor,_Dokuma,_Atlas;
             CBUFFER_END
             struct V { float4 pos:POSITION; half3 n:NORMAL; half4 t:TANGENT; float2 uv:TEXCOORD0; };
             struct F {
@@ -64,7 +66,16 @@ Shader "Korant/Savas/SancakKumasi"
                 half cloth=smoothstep(.10h,.27h,(p.r-max(p.g,p.b))/sum);
                 half gold=smoothstep(.07h,.23h,(p.g-p.b)/sum);
                 half3 plate=lerp(p*_Metal.rgb,p*half3(1.03,.93,.72),gold);
-                half3 albedo=lerp(plate,p.r*_Kumas.rgb,cloth)*_BaseColor.rgb;
+                // Elentha erkek atlası kırmızı kumaşı ayırır. Koyu deri
+                // atlaslarında orijinal oyma ve dikiş kontrastını koru.
+                half gri=dot(p,half3(.27,.64,.09));
+                half metalik=lerp(smoothstep(.19,.56,gri),gold,_Atlas);
+                half dokuma=lerp(.94*(1.-.86*metalik),cloth,_Atlas)*_Dokuma;
+                half3 dokurengi=_Kumas.rgb*(.15+1.43*sqrt(lerp(gri,p.r,_Atlas)));
+                half3 percin=_Metal.rgb*(.063+1.05*sqrt(gri));
+                half3 yuzey=lerp(lerp(p*.67,percin,metalik),plate,_Atlas);
+                half3 albedo=lerp(yuzey,dokurengi,dokuma)*_BaseColor.rgb;
+                cloth=dokuma;
                 Light key=GetMainLight(TransformWorldToShadowCoord(i.world));
                 half3 v=GetWorldSpaceNormalizeViewDir(i.world);
                 half3 h=SafeNormalize(key.direction+v);

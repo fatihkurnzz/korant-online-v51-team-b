@@ -294,6 +294,17 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                         a=write([vals[k] for k in kose],tip,'H' if key=='JOINTS_0' else 'f',key=='POSITION')
                         attrs[key]=a
                         g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
+                    # Göğüsteki rün ikinci UV kanalında, omurga ile esner.
+                    # İki eksende de merkez .5 olduğundan dikey UV çevrimi
+                    # simetrik motifi ters çeviremez. Arka yüz işaret dışıdır.
+                    if body in ('paladin','archer') and not ocak and bolge=='chest':
+                        orta=.577 if body=='archer' else .63
+                        def run_uv(k):
+                            x,y,z=decoded['POSITION'][k]
+                            return (.5+x,.5+y-orta) if z>.047 else (.5+x,1.35)
+                        a=write([run_uv(k) for k in kose],'VEC2')
+                        attrs['TEXCOORD_1']=a
+                        g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
                     tri=write(ucgen,'SCALAR','H')
                     g['bufferViews'][g['accessors'][tri]['bufferView']]['target']=34963
                     parca=dict(attributes=attrs,indices=tri,material=prim['material'])

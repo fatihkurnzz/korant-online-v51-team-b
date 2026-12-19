@@ -19,6 +19,7 @@ namespace Korant.Savas
             var kemik=ModelKurucu.SonekleBul(model,deri?"Chest":"Spine2");
             if(!kemik)return;
             bool buyu=meslek=="mage",sifa=meslek=="priest";
+            bool plaka=adres=="modeller/ElenthaAvci.glb" && meslek=="warrior";
             var obj=new GameObject(deri?"Omuz bağı":"Omuz "+meslek);
             obj.transform.SetParent(kemik,false);
             obj.transform.localScale=.001f*Vector3.one;
@@ -39,6 +40,45 @@ namespace Korant.Savas
             for(int s=-1;s<=1;s+=2)
             {
                 int ilk=v.Count;
+                if(plaka)
+                {
+                    // Aşağı açılan tek omuzluk. Üç sıra aynı kenarları
+                    // paylaşır. İç astar, tepede ve altta kapakla sonlanır.
+                    var katlar=new(float yuk,float gen,int mal)[]{
+                        (218,19,0),(213,49,0),(205,72,0),(189,93,0),
+                        (174,107,0),(166,113,1),(162,115,1),(155,114,0),(152,99,0),
+                        (133,105,0),(120,107,1),(116,109,1),(111,106,0),(108,93,0),
+                        (87,97,0),(77,100,1),(73,101,1),(69,99,0),(69,88,0),
+                        (77,80,0),(106,77,0),(150,79,0),(182,55,0),(186,17,0)
+                    };
+                    for(int j=0;j<katlar.Length;j++)
+                    {
+                        var (yuk,gen,mal)=katlar[j];
+                        float altta=Mathf.Clamp01((204-yuk)/130f);
+                        for(int i=0;i<n;i++)
+                        {
+                            float f=2*Mathf.PI*i/n;
+                            float yan=Mathf.Cos(f),on=Mathf.Sin(f);
+                            float tepe=Mathf.Pow(Mathf.Max(0,-yan),5);
+                            float mahmuz=tepe*Mathf.Clamp01((yuk-160)/48f)*gen*.43f;
+                            float disHat=Mathf.Pow(Mathf.Max(yan,0),6);
+                            float x=165+52*altta+gen*.83f*yan;
+                            float yy=yuk+mahmuz-(10*disHat+19*yan)*altta;
+                            v.Add(new Vector3(s*x,yy,z+gen*on));
+                            if(j==0)continue;
+                            int a=ilk+(j-1)*n+i,b=ilk+(j-1)*n+(i+1)%n;
+                            Uc(mal,a,b,a+n,s<0);
+                            Uc(mal,a+n,b,b+n,s<0);
+                        }
+                    }
+                    int alt=ilk+(katlar.Length-1)*n;
+                    for(int i=1;i<n-1;i++)
+                    {
+                        Uc(0,ilk,ilk+i+1,ilk+i,s<0);
+                        Uc(0,alt,alt+i,alt+i+1,s<0);
+                    }
+                    continue;
+                }
                 var profil=new(float u,float r)[]{
                     (0,.68f),(.10f,.88f),(.19f,.93f),(.22f,.99f),(.26f,.99f),
                     (.29f,.96f),(.58f,1.05f),(.76f,.99f),(.80f,1.01f),(.85f,.97f),
@@ -89,9 +129,15 @@ namespace Korant.Savas
                 if(m.HasProperty("_Smoothness"))m.SetFloat("_Smoothness",.44f);
                 return m;
             }
-            var ton=deri?new Color32(47,36,36,255):buyu?new Color32(56,32,100,255):
+            var ton=plaka?new Color32(125,135,152,255):deri?new Color32(47,36,36,255):buyu?new Color32(56,32,100,255):
                 sifa?new Color32(209,181,133,255):new Color32(82,108,142,255);
-            var kenar=deri?new Color32(163,96,55,255):buyu?new Color32(136,192,244,255):new Color32(221,163,77,255);
+            var kenar=plaka?new Color32(191,199,202,255):deri?new Color32(163,96,55,255):buyu?new Color32(136,192,244,255):new Color32(221,163,77,255);
+            if(!deri && (buyu || sifa))
+            {
+                bool ocak=adres=="modeller/KragmirOrgu.glb";
+                ton=sifa?new Color32(206,171,97,255):SavasCubbesi.Iplik(ocak,meslek);
+                kenar=ocak?new Color32(244,130,60,255):new Color32(218,195,142,255);
+            }
             obj.AddComponent<MeshRenderer>().sharedMaterials=new[]{Boya(ton,deri ? .15f:.56f),Boya(kenar,.7f)};
         }
     }

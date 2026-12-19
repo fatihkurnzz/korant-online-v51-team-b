@@ -11,6 +11,17 @@ namespace Korant.Savas
         Mesh kumas;
         void OnDestroy(){if(kumas)Destroy(kumas);}
 
+        // Etek ve üstlüğün ana rengi aynı kaynaktan seçilir.
+        internal static Color32 Iplik(bool ocak,string sinif) => (ocak,sinif) switch
+        {
+            (true,"mage") => new Color32(111,23,42,255),
+            (true,"priest") => new Color32(235,190,125,255),
+            (false,"mage") => new Color32(99,48,147,255),
+            (false,"priest") => new Color32(236,226,202,255),
+            (true,_) => new Color32(122,29,38,255),
+            _ => new Color32(31,61,108,255)
+        };
+
         internal static void Kur(Transform model,string adres,string sinif,List<Material> sahip)
         {
             bool muhafiz=adres=="modeller/KragmirMuhafiz.glb";
@@ -119,9 +130,8 @@ namespace Korant.Savas
             r.sharedMesh=ag;
             r.localBounds=kaynak.localBounds;
             var m=new Material(shader){name=ag.name};
-            m.SetColor("_BaseColor",ocak?(sifa?new Color32(131,31,24,255):new Color32(94,20,41,255)):
-                (sifa?new Color32(238,215,175,255):new Color32(28,75,160,255)));
-            m.SetColor("_Astar",ocak?new Color32(49,23,28,255):new Color32(15,35,80,255));
+            m.SetColor("_BaseColor",Iplik(ocak,sinif));
+            m.SetColor("_Astar",ocak?(sifa?new Color32(118,23,19,255):new Color32(68,16,24,255)):new Color32(15,35,80,255));
             m.SetFloat("_Sifa",sifa?1:0);
             sahip.Add(m);
             r.sharedMaterial=m;

@@ -85,7 +85,7 @@ namespace Korant.Savas
                         _ when (erika && Ad("Sancak_Orgu")) || (sovalye && Ad("Sancak_KisaSac"))
                             =>("Saç",Ton(g.hairColor,"#281f19",5f)),
                         _ when sovalye && Ad("Zirh_helm_0")=>("Ten",ten),
-                        _ when muhafiz && Ad("Ocak_Sac")=>("Saç",sac),
+                        _ when muhafiz && (Ad("Ocak_Sac") || Ad("Ocak_Sakal"))=>("Saç",sac),
                         _ when muhafiz && (Mat("Ocak_Zeytin") || Ad("Ocak_Govde") || Ad("Ocak_Uyluk"))=>("Ten",ten),
                         _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
                         _ when (avci||sifa) && Ad("Head_Hands")=>("Ten",ten),
@@ -94,13 +94,22 @@ namespace Korant.Savas
                     };
                     if(muhafiz && Mat("Ocak_Zeytin") && m.HasProperty("_Iris") && Renk(g.eyeColor,out var iris))
                         m.SetColor("_Iris",iris);
-                    if(ton==Color.white)continue;
+                    bool cilt=bolge=="Ten" && (sovalye||erika);
+                    if(ton==Color.white && !cilt)continue;
                     if(!boyalar.TryGetValue((m,bolge),out var ornek))
                     {
                         ornek=new Material(m){name=bolge+" / "+m.name};
                         SavasMalzemeleri.RenkVer(ornek,SavasMalzemeleri.RenkOku(m)*ton);
                         if(ornek.HasProperty("emissiveFactor"))
                             ornek.SetColor("emissiveFactor",ornek.GetColor("emissiveFactor")*ton);
+                        // Gövde atlasının metal yansıması yüzü ve elleri cilalı göstermesin.
+                        if(cilt)
+                        {
+                            if(ornek.HasProperty("metallicFactor"))ornek.SetFloat("metallicFactor",.015f);
+                            if(ornek.HasProperty("roughnessFactor"))ornek.SetFloat("roughnessFactor",.74f);
+                            if(ornek.HasProperty("emissiveFactor"))
+                                ornek.SetColor("emissiveFactor",ornek.GetColor("emissiveFactor")*.62f);
+                        }
                         sahip.Add(ornek);
                         boyalar.Add((m,bolge),ornek);
                     }

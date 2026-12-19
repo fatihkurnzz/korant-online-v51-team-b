@@ -20,8 +20,8 @@ def ekle(g, kaynak, oku, yaz, kadin):
 
     # Önden enseye değişen saç çizgisi, şakak ve kulak oyuntusu.
     # Dış kabuğun olukları saçın tarama yönünü sürdürür.
-    n=112
-    m=15
+    n=144
+    m=21
     ton=np.array((.031,.017,.013) if kadin else (.106,.049,.022))
     for i in range(m):
         u=i/m
@@ -32,13 +32,17 @@ def ekle(g, kaynak, oku, yaz, kadin):
             alt=np.interp(on,[-1,-.52,-.14,.15,.36,.63,.85,1],
                          [-.007,.017,.076,.078,.061,.099,.129,.119])
             alt+=.0025*sin(9*a)+.001*sin(22*a)
-            y0,z0,rx,ry,rz=(.071,.025,.081,.119,.111) if kadin else (.081,.014,.077,.118,.104)
+            y0,z0,rx,ry,rz=(.071,.025,.081,.119,.111) if kadin else (.081,.012,.080,.120,.108)
             b=asin((alt-y0)/ry)
             b+=u*(pi/2-b)
             kivrim=.36*u*sin(a) if kadin else -.63*u+.09*sin(u*pi)
             aci=a+kivrim
-            desen=.5+.5*cos(28*a+.52*sin(7*a))
+            desen=.5+.5*cos(32*a+.52*sin(7*a)+.43*sin(3*a+2*u))
+            tarak=.5+.5*cos(11*a+1.7*sin(3*a)+1.25*u)
             kabari=(.0005+.0034*desen)*(.35+.65*sin(u*pi))
+            if not kadin:
+                kabari+=(.006+.006*tarak)*max(0.,-cos(aci))**.65*sin(u*pi)
+                kabari+=.0065*tarak*max(0.,on)*sin(u*pi)
             r=cos(b)
             x=(rx+kabari)*r*sin(aci)
             y=y0+(ry+kabari)*sin(b)
@@ -48,14 +52,17 @@ def ekle(g, kaynak, oku, yaz, kadin):
             else:
                 # Önden yukarı, yana ve arkaya taranmış kısa saç.
                 y+=.014*max(on,0)*sin(pi*u)
-                x-=.012*u*u
+                x-=.009*u*u
+                # Ense üstünde eski saç dokusunun dış kabuğu delmesini önle.
+                x*=1.+.073*max(0.,-cos(aci))+.042*u
+                y+=.004*tarak*sin(pi*u)
             if i==0:
                 x*=.84
                 z=z0+(z-z0)*.85
-            nokta((x,y,z),ton*(.46+.63*desen+.15*cos(5*a))*(.64+.36*u))
+            nokta((x,y,z),ton*(.31+.65*desen+.22*tarak+.11*cos(5*a))*(.64+.36*u))
         if i:serit(len(v)-n,n)
     top=len(v)
-    nokta((0,.19,.002) if kadin else (-.012,.199,.014),ton)
+    nokta((0,.19,.002) if kadin else (-.009,.201,.012),ton)
     for j in range(n):
         t.append((top-n+j,top-n+(j+1)%n,top))
 
