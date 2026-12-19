@@ -188,7 +188,8 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
         g['skins'].append(dict(skin,inverseBindMatrices=ibm))
         if kahraman:
             from Modeller.zirh import bol
-            from Modeller.muhafiz import boya,pelerin
+            from Modeller.muhafiz import boya,pelerin,cene,baslik
+            cene(arrays)
             deri=boya(g)
             alanlar=bol(body,'',skin,g['nodes'],arrays,triangles,read(source,skin['inverseBindMatrices']))
         else:
@@ -196,6 +197,8 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
         for say,(bolge,kose,ucgen,kabarma) in enumerate(alanlar):
             attrs={}
             for key,rows in arrays.items():
+                if key=='COLOR_0' and bolge!='ic':
+                    continue
                 attrs[key]=write([rows[k] for k in kose],'VEC'+str(len(rows[0])),'H' if key=='JOINTS_0' else 'f',key=='POSITION')
                 g['bufferViews'][g['accessors'][attrs[key]]['bufferView']]['target']=34962
             tri=write(ucgen,'SCALAR','H')
@@ -216,7 +219,9 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     parca['targets']=[dict(POSITION=a)]
                     bicim.update(weights=[0.0],extras=dict(targetNames=['Kabartma']))
             g['meshes'].append(bicim)
-        if kahraman:pelerin(g,write,view)
+        if kahraman:
+            baslik(g,write)
+            pelerin(g,write,view)
     else:
         for skin in source['skins']:
             ibm = write(read(source,skin['inverseBindMatrices']),'MAT4')

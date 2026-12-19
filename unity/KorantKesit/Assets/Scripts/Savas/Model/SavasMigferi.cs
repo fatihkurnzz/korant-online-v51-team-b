@@ -18,7 +18,7 @@ namespace Korant.Savas
                 "modeller/KragmirOrgu.glb"=>(120f,120f,13f,157f,.8173f,-1.36f),
                 "modeller/ElenthaAvci.glb"=>(111f,147f,32f,165f,.8322f,1.53f),
                 "modeller/ElenthaSifaci.glb"=>(108f,104f,23f,139f,1.0044f,0f),
-                "modeller/KragmirMuhafiz.glb"=>(102f,97f,6f,100f,1.1463f,0f),
+                "modeller/KragmirMuhafiz.glb"=>(108f,97f,4f,107f,1.1463f,0f),
                 "modeller/KragmirSaman.glb"=>(115f,117f,3f,100f,1.5132f,0f),
                 "modeller/KragmirAvci.glb"=>(165f,146f,36f,167f,1.0132f,0f),
                 "modeller/KragmirBuyucu.glb"=>(119f,144f,70f,147f,1.0123f,0f),
