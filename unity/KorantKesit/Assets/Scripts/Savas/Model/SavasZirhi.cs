@@ -67,26 +67,36 @@ namespace Korant.Savas
         {
             if(plan.mevcut==null || plan.mevcut.Length>13)return;
             var yuzeyler=model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-            // Paylaşılan kumaşı sınıfa göre boya. Yüze, saça, ele ve kaynaktaki
-            // ortak malzemeye dokunulmaz. Giyilen zırh bu tabanın üstüne uygulanır.
-            if(adres=="modeller/ElenthaSifaci.glb" && plan.sinif is "mage" or "rogue")
+            // Kaynaktaki doygun kırmızı kumaşı yalnız çarparak maviye
+            // döndüremeyiz. Dikiş parlaklığını kumaş boyasından ayır.
+            if(adres=="modeller/ElenthaSifaci.glb")
             {
-                var ton0=plan.sinif=="mage"?new Color(.26f,.58f,1.36f):new Color(.20f,.44f,.50f);
+                var shader=Resources.Load<Shader>("KorantArazi/SancakKumasi");
+                var (iplik,metal)=plan.sinif switch
+                {
+                    "mage" => (new Color32(41,99,197,255),new Color32(219,186,137,255)),
+                    "priest" => (new Color32(255,235,193,255),new Color32(241,202,140,255)),
+                    _ => (new Color32(34,74,136,255),new Color32(127,150,178,255))
+                };
                 var boyalar=new Dictionary<Material,Material>();
                 foreach(var r in yuzeyler)
                 {
-                    if(!r.sharedMesh || Alan(r) is not ("chest" or "legs"))continue;
+                    // Baş ve avuçlar ayrı bir ağdadır. Boyun kısmı da kapüşona dahil.
+                    if(!r.sharedMesh || (Alan(r)==null && r.sharedMesh.name!="Lower_Armor"))continue;
                     var mal=r.sharedMaterials;
                     for(int i=0;i<mal.Length;i++)
                     {
                         var m=mal[i];
-                        if(!m)continue;
+                        if(!m || !shader || !shader.isSupported || !m.HasProperty("baseColorTexture"))continue;
                         if(!boyalar.TryGetValue(m,out var yeni))
                         {
-                            yeni=new Material(m){name=plan.sinif+" / "+m.name};
-                            SavasMalzemeleri.RenkVer(yeni,SavasMalzemeleri.RenkOku(m)*ton0);
-                            if(yeni.HasProperty("emissiveFactor"))
-                                yeni.SetColor("emissiveFactor",m.GetColor("emissiveFactor")*ton0);
+                            yeni=new Material(shader){name=plan.sinif+" / "+m.name};
+                            yeni.SetTexture("_BaseMap",m.GetTexture("baseColorTexture"));
+                            yeni.SetTextureScale("_BaseMap",m.GetTextureScale("baseColorTexture"));
+                            yeni.SetTextureOffset("_BaseMap",m.GetTextureOffset("baseColorTexture"));
+                            if(m.HasProperty("normalTexture"))yeni.SetTexture("_BumpMap",m.GetTexture("normalTexture"));
+                            yeni.SetColor("_Kumas",iplik);
+                            yeni.SetColor("_Metal",metal);
                             boyalar.Add(m,yeni);sahip.Add(yeni);
                         }
                         mal[i]=yeni;
