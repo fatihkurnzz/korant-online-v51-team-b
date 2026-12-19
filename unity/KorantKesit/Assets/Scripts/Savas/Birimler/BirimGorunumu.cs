@@ -12,6 +12,8 @@ namespace Korant.Savas
 
         // ---- kurulum (havuzda kalıcı) ----
         Transform _pivot, _model, _canCapasi;
+        SkinnedMeshRenderer _pelerin;
+        float _pelerinTam, _pelerinAn;
         readonly Transform[] _noktalar = new Transform[BaglantiNoktalari.Sayi];
         Renderer _halka;
         MaterialPropertyBlock _blok;
@@ -128,6 +130,17 @@ namespace Korant.Savas
             _pivot = pivot;
             _model = model;
             _canCapasi = canCapasi;
+            if(cozum.Sinif.Adres=="modeller/KragmirMuhafiz.glb" && model)
+            {
+                foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                {
+                    var m=r.sharedMesh;
+                    if(!m || m.name!="Kor_Pelerin" || m.blendShapeCount==0)continue;
+                    _pelerin=r;
+                    _pelerinTam=m.GetBlendShapeFrameWeight(0,0);
+                    break;
+                }
+            }
             for (int i = 0; i < _noktalar.Length && i < noktalar.Length; i++) _noktalar[i] = noktalar[i];
             _halka = halka;
             _blok = new MaterialPropertyBlock();
@@ -144,6 +157,8 @@ namespace Korant.Savas
         {
             Id = id;
             Sablon = sablon;
+            _pelerinAn=0f;
+            if(_pelerin)_pelerin.SetBlendShapeWeight(0,0f);
             Taraf = sablon != null ? sablon.Taraf : 'B';
             name = "Birim#" + id + (sablon != null && sablon.Ad != null ? " " + sablon.Ad : "");
         }
@@ -295,6 +310,20 @@ namespace Korant.Savas
         void Update()
         {
             float dt = Time.deltaTime * _hiz;
+            if(_pelerin)
+            {
+                float t=HareketOrani;
+                float yuk = _anim switch
+                {
+                    AnimasyonAdi.Saldiri2 => Mathf.SmoothStep(0,1,Mathf.InverseLerp(.02f,.29f,t)),
+                    AnimasyonAdi.Saldiri1 => .51f*Mathf.Sin(Mathf.PI*t),
+                    AnimasyonAdi.Giris => .36f,
+                    _ => 0f
+                };
+                // Toparlanma, klip bitiminde bir karede sıfıra atlamasın.
+                _pelerinAn=Mathf.MoveTowards(_pelerinAn,yuk,dt*(yuk>_pelerinAn ? 7.5f : 3.7f));
+                _pelerin.SetBlendShapeWeight(0,_pelerinAn*_pelerinTam);
+            }
             if (_hareket)
             {
                 _ht += dt / _hSure;

@@ -34,7 +34,7 @@ namespace Korant.Savas
         }
 
         BirimGorunumu _birim;
-        Transform _pivot;
+        Transform _pivot, _gogus;
         Kol _sag, _sol;
         bool _yazildi, _yalnizSol;
         public bool Temas { get; private set; }
@@ -116,6 +116,9 @@ namespace Korant.Savas
             _sol = new Kol(solKol, solAlt, solEl, solAvuc);
             _pivot = pivot;
             _birim = birim;
+            if (birim.Cozum.Sinif.Adres=="modeller/KragmirMuhafiz.glb" && birim.BasKemigi)
+                for(var k=birim.BasKemigi.parent;k && k!=pivot;k=k.parent)
+                    if(k.name.EndsWith("Spine2",System.StringComparison.Ordinal)){_gogus=k;break;}
             return true;
         }
 
@@ -162,6 +165,22 @@ namespace Korant.Savas
                 Vector3 sol = merkez + _pivot.rotation * UnityVektor(poz.Sol);
                 if(_uyarla)
                 {
+                    // Dönerek vururken el hedefleri göğsün arkasında kalmasın.
+                    // Normal omuz salınımı ve darbenin hedef çözümü korunur.
+                    if(saldiri && _gogus)
+                    {
+                        var on=Vector3.ProjectOnPlane(_gogus.forward,_pivot.up);
+                        if(on.sqrMagnitude>.01f)
+                        {
+                            float aci=Vector3.SignedAngle(_pivot.forward,on,_pivot.up);
+                            float oran=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(22f,65f,Mathf.Abs(aci)));
+                            var don=Quaternion.AngleAxis(aci*oran,_pivot.up);
+                            sag=merkez+don*(sag-merkez);
+                            yon=don*yon;
+                            asagi=don*asagi;
+                            dis=don*dis;
+                        }
+                    }
                     if(saldiri && _birim.YakinHedef)
                     {
                         var hedef=_birim.YakinHedef;
