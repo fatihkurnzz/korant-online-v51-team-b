@@ -159,6 +159,7 @@ namespace Korant.Sahne
         void Update()
         {
             if (alan == null) return;
+            KentIsigi();
             OltaGuncelle();
             if(kenarSon>0 && Simdi>=kenarSon) KenarYenile(Simdi);
             if (guvenli != Screen.safeArea || en != Screen.width || boy != Screen.height)
@@ -470,6 +471,7 @@ namespace Korant.Sahne
         void OnDestroy()
         {
             kapandi=true;
+            if(kentMalzeme)Destroy(kentMalzeme);
 #if UNITY_ANDROID && !UNITY_EDITOR
             BelgeIptal();
 #endif
