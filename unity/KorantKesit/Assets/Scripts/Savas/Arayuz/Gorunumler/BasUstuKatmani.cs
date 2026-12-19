@@ -18,6 +18,7 @@ namespace Korant.Savas.Arayuz
         float _cubukOrani=1f;
         readonly List<Dikdortgen> _dolu=new List<Dikdortgen>(24);
         readonly List<Dikdortgen> _baslar=new List<Dikdortgen>(12);
+        readonly List<Dikdortgen> _govdeler=new List<Dikdortgen>(12);
 
         public IReadOnlyList<BasUstuGostergesi> Etkin => _etkin;
         public event Action<int> Tiklandi;
@@ -120,6 +121,7 @@ namespace Korant.Savas.Arayuz
                 sinirla=_etkin[i].Canli && _etkin[i].EtkiVar;
             _dolu.Clear();
             _baslar.Clear();
+            _govdeler.Clear();
             if(sinirla && kam && Application.isPlaying)
             {
                 foreach(var g in _etkin)
@@ -134,6 +136,15 @@ namespace Korant.Savas.Arayuz
                     var r=Mathf.Abs(kenarNoktasi.x-ekran.x)*o.EkranBirim;
                     var c=o.EkrandanTuvale(ekran);
                     _baslar.Add(new Dikdortgen(c.x-r,-c.y-r,2*r,2*r));
+                    // Gövde saldırı sırasında başın hizasından çıkar. Yüz ve
+                    // ayakların arasındaki üst bölümün izdüşümünü koru.
+                    var altNokta=Vector3.Lerp(b.BasKemigi.position,b.transform.position,.46f);
+                    var uc=kam.WorldToScreenPoint(altNokta);
+                    if(uc.z<kam.nearClipPlane || uc.z>kam.farClipPlane)continue;
+                    var t=o.EkrandanTuvale(uc);
+                    float omuz=r*1.5f;
+                    _govdeler.Add(new Dikdortgen(Mathf.Min(c.x,t.x)-omuz,Mathf.Min(-c.y,-t.y),
+                        Mathf.Abs(c.x-t.x)+omuz*2,Mathf.Abs(c.y-t.y)+r*.35f));
                 }
             }
             if(sinirla)BasUstuDuzeni.UstSeridiKoru(o.Mobil,o.BirimPx,_dolu,_hud.OrtakCanAlani);
@@ -169,7 +180,7 @@ namespace Korant.Savas.Arayuz
                 {
                     float h=rt.sizeDelta.y*olcek;
                     var istek=new Dikdortgen(konum.x-yarim,-konum.y-h,2*yarim,h);
-                    var yer=BasUstuDuzeni.Yerlestir(sinirlar,istek,bosluk,_dolu,_baslar);
+                    var yer=BasUstuDuzeni.Yerlestir(sinirlar,istek,bosluk,_dolu,_baslar,_govdeler);
                     konum=new Vector2(yer.OrtaX,-yer.Alt);
                 }
                 else

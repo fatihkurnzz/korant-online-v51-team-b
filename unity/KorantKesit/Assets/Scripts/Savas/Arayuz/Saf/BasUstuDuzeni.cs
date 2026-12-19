@@ -26,7 +26,7 @@ namespace Korant.Savas.Arayuz
         }
 
         public static Dikdortgen Yerlestir(Dikdortgen alan,Dikdortgen istek,float bosluk,List<Dikdortgen> dolu,
-            List<Dikdortgen> baslar=null)
+            List<Dikdortgen> baslar=null,List<Dikdortgen> govdeler=null)
         {
             istek.x=Math.Max(alan.x,Math.Min(alan.Sag-istek.g,istek.x));
             istek.y=Math.Max(alan.y,Math.Min(alan.Alt-istek.yuk,istek.y));
@@ -60,7 +60,7 @@ namespace Korant.Savas.Arayuz
                         if(r.Sag<=bas.x || bas.Sag<=r.x || r.Alt<=bas.y)continue;
                         if(bas.Alt<=r.y)
                         {
-                            if(kalabalik && r.y<bas.Alt+bas.yuk*1.65f)
+                            if(govdeler==null && kalabalik && r.y<bas.Alt+bas.yuk*1.65f)
                             {
                                 // Gövdeye taşınca aynı sırada en yakın yana açıl.
                                 // Çubuk kendi biriminden kopacaksa bu alan kullanılabilir.
@@ -84,6 +84,17 @@ namespace Korant.Savas.Arayuz
                         }
                         if(d>=uzaklik)return;
                     }
+                if(govdeler!=null)
+                    foreach(var b in govdeler)
+                    {
+                        if(r.Sag<=b.x || b.Sag<=x || r.Alt<=b.y || b.Alt<=y)continue;
+                        govde=true;
+                        // Kenara değmekle göğsü tamamen kapatmayı ayır.
+                        // Yüzün merkezini açmak her zaman önce gelir.
+                        float pay=Math.Min(r.Sag,b.Sag)-Math.Max(x,b.x);
+                        d+=istek.g*istek.g*(.45f+1.4f*pay/Math.Max(1f,b.g));
+                        if(d>=uzaklik)return;
+                    }
                 merkezKapali=kapali;
                 govdeKapali=govde;
                 uzaklik=d;
@@ -98,7 +109,15 @@ namespace Korant.Savas.Arayuz
                     Dene(x,a.y-istek.yuk-bosluk);
                     Dene(x,a.Alt+bosluk);
                 }
-                if(baslar==null || uzaklik==0)return;
+                if(uzaklik==0)return;
+                if(govdeler!=null)
+                    foreach(var b in govdeler)
+                    {
+                        if(x>=b.Sag || x+istek.g<=b.x)continue;
+                        Dene(x,b.y-istek.yuk-bosluk);
+                        Dene(x,b.Alt+bosluk);
+                    }
+                if(baslar==null)return;
                 foreach(var b in baslar)
                 {
                     if(x>=b.Sag || x+istek.g<=b.x)continue;
@@ -114,7 +133,13 @@ namespace Korant.Savas.Arayuz
                     Dene(b.x-istek.g-bosluk,istek.y);
                     Dene(b.Sag+bosluk,istek.y);
                 }
-            if(merkezKapali || govdeKapali || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
+            if(govdeler!=null && (merkezKapali || govdeKapali))
+                foreach(var b in govdeler)
+                {
+                    Sutun(b.x-istek.g-bosluk);
+                    Sutun(b.Sag+bosluk);
+                }
+            if(baslar!=null && (merkezKapali || govdeKapali || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f)))
             {
                 foreach(var b in baslar)
                 {

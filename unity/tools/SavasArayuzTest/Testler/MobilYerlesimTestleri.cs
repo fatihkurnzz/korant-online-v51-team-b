@@ -6,6 +6,21 @@ namespace Korant.Savas.Arayuz.Testler
 {
     public class MobilYerlesimTestleri
     {
+        [TestCase(1)]
+        [TestCase(2)]
+        public void UcluSavastaYanaEgilenGovdeyiKoru(float dpr)
+        {
+            var alan=new Dikdortgen(0,0,400*dpr,260*dpr);
+            var istek=new Dikdortgen(145*dpr,105*dpr,88*dpr,26*dpr);
+            var bas=new Dikdortgen(216*dpr,80*dpr,16*dpr,16*dpr);
+            var beden=new Dikdortgen(184*dpr,88*dpr,52*dpr,56*dpr);
+            var dolu=new List<Dikdortgen>{new Dikdortgen(0,0,400*dpr,78*dpr)};
+            var r=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu,
+                new List<Dikdortgen>{bas},new List<Dikdortgen>{beden});
+            Ayri(r,beden,"öne eğik gövde"); Ayri(r,bas,"yüz"); Ayri(r,dolu[0],"üst kart");
+            Iceride(alan,r,"çubuk");
+        }
+
         [Test]
         public void YuzKapaniyorsaDoluSutununYaninaGec()
         {
