@@ -298,7 +298,24 @@ namespace Korant.Savas
                 if(sinif.Sag?.taban=="w:axe1:0")el.Sag.GetComponent<MeshRenderer>().sharedMaterials=mal;
                 if(sinif.Sol?.taban=="w:axe1:0")el.Sol.GetComponent<MeshRenderer>().sharedMaterials=mal;
             }
+            el.Ahsap(el.Sag,sinif.Sag?.taban);
+            if(el.Sol)el.Ahsap(el.Sol,sinif.Sol?.taban);
             return true;
+        }
+
+        void Ahsap(Transform el,string taban)
+        {
+            if(taban is not ("w:axe1:0" or "w:mace:0" or "w:mace2:0" or "s:tirpan" or "w:spear:0" or "w:staff:0:1"))return;
+            var shader=Resources.Load<Shader>("KorantArazi/SilahAhsabi");
+            if(!shader || !shader.isSupported)return;
+            var r=el.GetComponent<MeshRenderer>();
+            var mal=r.sharedMaterials;
+            if(mal.Length!=4)return;
+            var tahta=new Material(shader){name="Ceviz "+taban};
+            tahta.SetFloat("_Tokmak",taban=="w:mace2:0"?1:0);
+            boyalar.Add(tahta);
+            mal[3]=tahta;
+            r.sharedMaterials=mal;
         }
 
         static void Hancer(Transform yuva,int taraf,string tur)
