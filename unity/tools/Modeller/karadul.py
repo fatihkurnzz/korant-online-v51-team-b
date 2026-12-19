@@ -8,7 +8,7 @@ akrepler={'E087':('FelcEden','201e29','33243d','634e70','9e8ea1','978664'),
            'E089':('KiskacliAkrep','19151b','413438','6b6064','b79b85','d4ad86'),
            'E102':('Akrep','241b19','684337','b58c58','d3b688','936542')}
 names={k:x[0] for k,x in akrepler.items()}
-names.update({'E006':'Karadul','E078':'YamyamTarantula','E121':'Tarantula'})
+names.update({'E014':'MagaraSulugu','E006':'Karadul','E078':'YamyamTarantula','E121':'Tarantula'})
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('id',nargs='?',choices=names,default='E006')
 code=parser.parse_args().id
@@ -21,6 +21,8 @@ from savas_agi import v,unit,rgb,turn,rot,combine,quat,mix,bell,smooth,atolye,ya
 ink='211827'; plum='42263e'; steel='67556d'; rim='ad91a1'; horn='9f7767'
 if fur or skull:
     ink='211916';plum='47332c';steel='775246';rim='cf975c';horn='e4c895'
+magara=code=='E014'
+if magara:ink,plum,steel,rim,horn='171527','2e253d','4a445d','9689a7','d079fb'
 akrep=code in akrepler
 if akrep:_,ink,plum,steel,rim,horn=akrepler[code]
 if skull:steel='665657';rim='998273'
@@ -41,6 +43,9 @@ if akrep:
     from akrep import kur,kuyruk
     head,abd,chain=kur(code,sweep,bulb,spike,(ink,plum,steel,rim,horn))
     bones[3:]=['PenceSol','PenceSag']
+elif magara:
+    from magara import kur,hareket
+    head,abd,chain=kur(sweep,bulb,spike,(ink,plum,steel,rim,horn))
 else:
     # Göğüs ve karın plakaları
     bulb(0,v(0,.385,.09),.246,.207,.342,plum,20)
@@ -172,6 +177,10 @@ for side in (-1,1):
     for i,(z,x,kz,ky,tx,tz) in enumerate([
         (.281,.424,.50,.55,.507,.794),(.166,.575,.267,.605,.803,.425),
         (.021,.609,-.115,.634,.841,-.264),(-.087,.515,-.367,.676,.634,-.765)]):
+        if magara:
+            if i==3:continue
+            z,x,kz,ky,tx,tz=[(.238,.421,.393,.402,.527,.639),(.066,.474,.037,.461,.634,.063),
+                (-.111,.423,-.274,.446,.533,-.464)][i]
         a=v(side*.166,.337,z);k=v(side*x,ky,kz);t=v(side*tx,.002,tz)
         b=len(bones);bones.extend([f'Kok{b}',f'Pence{b}'])
         legs.append((a,k,t,b,(i+(side==1))%2))
@@ -195,6 +204,7 @@ for side in (-1,1):
             p=arc(c)
             spike(b+1,p,p+v(.079*side,.091,-.034)*(1-c*.62),.026,v(.01*side,0,0))
 
+if magara:bones.extend('Kuyruk'+str(i) for i in range(4))
 if akrep:bones.extend('Kuyruk'+str(i) for i in range(8))
 
 def pose(name,t):
@@ -231,7 +241,7 @@ def pose(name,t):
         step=-.125*cos(u*2*pi) if run else 0.
         curl=die*.38
         toe=tip+v(-tip[0]*curl,lift*.128+.085*die,step-tip[2]*curl)
-        if b in (5,13):
+        if b in (5,11 if magara else 13):
             lift=rear+.64*cast+.76*victory+.26*ready
             toe+=v(np.sign(tip[0])*(.091*lift-.13*jump),.421*lift+.057*jump,.123*lift+.242*jump)
         hip=a+delta
@@ -244,9 +254,14 @@ def pose(name,t):
         q=turn(k-a,knee-hip);s=turn(tip-k,toe-knee)
         rotors.extend([(hip-rot(q,a),q),(knee-rot(s,k),s)])
         assert np.linalg.norm(knee+rot(s,tip-k)-toe)<.0001,(name,b,t)
+    if magara:hareket(rotors,chain,t,wind,jump,cast,die)
     if akrep:kuyruk(chain,rotors,t,die,wind,jump,cast,strike)
     return rotors
 malzeme=None
+if magara:
+    malzeme=[dict(name='Arduvaz',pbrMetallicRoughness=dict(metallicFactor=.19,roughnessFactor=.55)),
+             dict(name='Ametist',emissiveFactor=[.19,.018,.38],
+                  pbrMetallicRoughness=dict(metallicFactor=.29,roughnessFactor=.23))]
 if akrep:
     malzeme=[dict(name='Kabuk',pbrMetallicRoughness=dict(metallicFactor=.29,roughnessFactor=.43)),
              dict(name='Zehir',emissiveFactor=[.14,.41,.018] if code=='E087' else [.72,.126,.008],

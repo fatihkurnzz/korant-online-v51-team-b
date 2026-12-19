@@ -22,10 +22,10 @@ def smooth(t):
 
 def atolye(points,colors,joints,indices):
     # Kapalı, değişken kalınlıklı kesitler. Her çizgi ayrı bir gerçek yüzeydir.
-    def sweep(b,coords,widths,col,segments=10,flat=1.,glow=False):
+    def sweep(b,coords,widths,col,segments=10,flat=1.,glow=False,guide=None):
         track=np.array(coords,float)
         axis=unit(track[1]-track[0])
-        guide=v(1,0,0) if abs(axis[0])<.85 else v(0,0,1)
+        if guide is None:guide=v(1,0,0) if abs(axis[0])<.85 else v(0,0,1)
         last=None
         for i,(p,r) in enumerate(zip(track,widths)):
             tangent=unit(track[min(i+1,len(track)-1)]-track[max(0,i-1)])

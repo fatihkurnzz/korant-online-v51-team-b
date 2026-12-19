@@ -72,6 +72,12 @@ namespace Korant.Savas
             SinifGorselHaritasi.OnekMob + "pincers_scorpion" => "modeller/KiskacliAkrep.glb",
             SinifGorselHaritasi.OnekMob + "scorpion" => "modeller/Akrep.glb",
             SinifGorselHaritasi.OnekMob + "stinger" => "modeller/CifteIgne.glb",
+            SinifGorselHaritasi.OnekMob + "blood_worm" => "modeller/KanSolucani.glb",
+            SinifGorselHaritasi.OnekMob + "cave_leech" => "modeller/MagaraSulugu.glb",
+            SinifGorselHaritasi.OnekMob + "devsolucan" => "modeller/DevSolucan.glb",
+            SinifGorselHaritasi.OnekMob + "earth_worm" => "modeller/ToprakSolucani.glb",
+            SinifGorselHaritasi.OnekMob + "wood_leech" => "modeller/OrmanSulugu.glb",
+            SinifGorselHaritasi.OnekMob + "worm" => "modeller/ZirhliSolucan.glb",
             _ => Insansi.yol
         };
 

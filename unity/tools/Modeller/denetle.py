@@ -1,4 +1,4 @@
-"""Yerel savaş GLB'lerinin klip, iskelet ve hareket kontrolleri. NumPy gerekir."""
+"""Yerel savaş GLB'lerinin klip, iskelet ve hareket kontrolleri. NumPy ve SciPy gerekir."""
 from pathlib import Path
 import json
 import struct
@@ -32,7 +32,10 @@ def rotate(q,x):
     c=np.cross(q[:,:3],x)
     return x+2*np.cross(q[:,:3],c)+2*q[:,3:]*c
 
+solucanlar={'blood_worm': 'KanSolucani', 'cave_leech': 'MagaraSulugu', 'devsolucan': 'DevSolucan', 'earth_worm': 'ToprakSolucani', 'wood_leech': 'OrmanSulugu', 'worm': 'ZirhliSolucan'}
+
 def measure(model):
+    halka=model in solucanlar.values() and model!='MagaraSulugu'
     hero=model=='KragmirSavasci'
     akrep=model in ('FelcEden','KiskacliAkrep','Akrep')
     g,values=read(model)
@@ -71,6 +74,20 @@ def measure(model):
                 check(np.abs(np.linalg.norm(v,axis=1)-1).max()<.001,name+' döndürme')
             channels[key['node'],key['path']]=v
         if not hero:
+            if halka:
+                for k in ('Halka7','Halka8','Halka9'):
+                    check(np.max(np.abs(channels[ids[k],'translation']))<1e-6,model+' yerde kayma '+k)
+                    check(np.max(np.abs(channels[ids[k],'rotation'][:,:3]))<1e-6,model+' taban döndü '+k)
+                for k in ('Halka0','Spine','Head','Jaw','LeftHand','RightHand'):
+                    check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k+' '+name)
+                if name.startswith('Korant_Saldiri'):
+                    bas=ids['Head']
+                    p=rotate(channels[bas,'rotation'],np.array([[0.,1.473,.408]]))+channels[bas,'translation']
+                    i=np.argmin(abs(times/times[-1]-(.45 if name.endswith('1') else .55)))
+                    check(p[i,2]>1 and np.ptp(p[:,2])>.64,name+' baş erişimi')
+            if model=='MagaraSulugu':
+                for k in ('Kuyruk3','Head','SolDis','SagDis','Pence5','Pence15'):
+                    check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k+' '+name)
             if model in ('AlKanat','Dogan','CifteIgne'):
                 ekler=tuple('Kuyruk'+str(i) for i in range(6)) if model=='CifteIgne' else ('WingL','WingTipL','WingR','WingTipR')
                 for k in (*ekler,'Jaw','LeftHand','RightHand'):
@@ -132,7 +149,7 @@ def measure(model):
             pos=world('Efekt')[2*i]
             check(pos[2]>1.0 and abs(pos[0])<.11,name+' ileri uzanım')
             if name.endswith('Alcak'):check(pos[1]<1.0,'alçak hedef')
-    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else '8 çift kemikli bacak')
+    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'sarmal, boyun ve çene' if halka else '6 bacak ve 4 kuyruk halkası' if model=='MagaraSulugu' else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else '8 çift kemikli bacak')
 
 def savas_kaynagi():
     """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
@@ -164,6 +181,9 @@ def savas_kaynagi():
         if model not in siniflar:continue
         beklenen[ad]=(siniflar[model],u['silah'])
     kod=(varlik/'Scripts/Savas/Veri/GorunumCozumu.cs').read_text(encoding='utf8')
+    for ad,m in solucanlar.items():
+        check(any(u['id']==ad and u['tur']=='worm' for u in liste),ad+' türü değişti')
+        check(('OnekMob + "'+ad+'" => "modeller/'+m+'.glb"') in kod,ad+' yol yanlış')
     satirlar=re.findall(r'"(mob:\w+)"\s*=>\s*\("modeller/(\w+)\.glb",\s*"(\w+)"\)',kod)
     gercek={k:(m,w) for k,m,w in satirlar}
     check(len(beklenen)==25 and len(gercek)==len(satirlar) and gercek==beklenen,
@@ -195,5 +215,5 @@ def savas_kaynagi():
         print(model,len(klipler),'klip, iki kol zinciri ve kök konumu')
 
 if __name__=='__main__':
-    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne','KragmirSavasci']:measure(m)
+    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne',*solucanlar.values(),'KragmirSavasci']:measure(m)
     savas_kaynagi()
