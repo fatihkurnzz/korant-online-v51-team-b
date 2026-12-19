@@ -47,7 +47,13 @@ def doku(tip):
     oyuk=np.exp(-tas*tas*83.)
     vurgu=np.exp(-abs(hat-.216)*12)
     bosluk=np.abs(dalga(17,-1)+.65*dalga(22,5)+.12*tane)
-    if tip=='post':
+    if tip=='kircil':
+        # Kısa, kırık tüyler. Taş çatlağı ve uzun akış izleri postta kullanılmaz.
+        strand=sum(dalga(39+((i*29)%68),((13*i)%37)-18)*
+                   (1+.49*dalga(6+i%11,19+i%18)) for i in range(27))
+        taban=205+4.75*strand+6*dalga(4,7)+8*tane+7*dalga(7,-4)
+        oyuk=vurgu=0
+    elif tip=='post':
         # Eğri kıl demetleri. Açık aralar altında daha koyu dip tüyü görünür.
         akim=.058*dalga(1,2)+.025*dalga(-2,3)+.011*dalga(2,6)
         demet=2*pi*(x+akim)

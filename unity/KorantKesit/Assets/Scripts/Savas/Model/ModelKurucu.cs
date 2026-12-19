@@ -263,7 +263,9 @@ namespace Korant.Savas
             var ornek = new Mesh();
             try
             {
-                deri.BakeMesh(ornek, false);
+                // Unity 6.0.47f1 üzerinde true ile çıktı yerel uzayda kalır.
+                // Aşağıdaki dönüşümde nesne ölçeği yalnız bir kez uygulanır.
+                deri.BakeMesh(ornek, true);
                 var noktalar = ornek.vertices;
                 if (noktalar.Length == 0) return deri.bounds;
                 var matris = deri.transform.localToWorldMatrix;

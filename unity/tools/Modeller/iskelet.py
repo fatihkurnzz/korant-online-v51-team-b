@@ -6,7 +6,7 @@ from dovuscu import Dovuscu
 from savas_agi import v,unit,mix,atolye,yaz,rgb
 from kabuk import kabartma
 
-katalog={'E012':'YananIskelet','E109':'Iskelet','E110':'IskeletErBasi',
+katalog={'E003':'KulSovalyesi','E135':'Olumsuz','E012':'YananIskelet','E109':'Iskelet','E110':'IskeletErBasi',
          'E111':'IskeletSovalye','E112':'IskeletBey','E113':'IskeletSavasci'}
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('id',choices=katalog)
@@ -14,9 +14,11 @@ code=parser.parse_args().id
 name=katalog[code]
 fire=code=='E012'
 lord=code=='E112'
-knight=code in ('E111','E112')
+ash=code=='E003'
+revenant=code=='E135'
+knight=code in ('E111','E112') or ash or revenant
 axe=code=='E110'
-pair=axe or code=='E113'
+pair=axe or code=='E113' or ash or revenant
 armored=knight or pair
 ik=Dovuscu(pair,fire)
 points=[];colors=[];joints=[];indices=[[],[]]
@@ -30,6 +32,11 @@ metal=black,dark,iron,hi,gold if lord else edge
 leather='5e3720'
 cloth='792522' if knight else '573b30' if pair else '6d543f'
 red='b14b37' if knight else '8c6b50'
+if ash or revenant:
+    cloth,red=('262428','393634') if ash else ('413429','6B4C35')
+    iron,hi,edge=('383839','746F68','ABA49C') if ash else ('67605C','8A7E67','BFA485')
+    gold='966443' if ash else 'AB844F'
+    metal=black,dark,iron,hi,edge
 def rod(b,a,c,w,col,sides=10,flat=1.):
     sweep(b,[mix(a,c,t) for t in (-.036,.003,.08,.903,.981,1.04)],[0,w,.906*w,.913*w,w,0],col,sides,flat)
 def spur(b,a,d,w,cv,col=None):
@@ -79,6 +86,15 @@ if armored:
           [0,.142,.14,.131,.094,.057,0],[dark,gold,iron,hi,iron,hi,edge],18)
     plate(1,H+v(0,.094,.083),v(0,.469,1),Y,.048,.077,.059,metal)
     spur(1,H+v(0,.14,0),Y*(.183 if lord else .057),.039,Z*.018)
+if ash:
+    plate(1,H+v(0,-.051,.143),Z,Y,.119,.116,.039,metal)
+    for sign in (-1,1):
+        rod(1,H+v(0,.003,.186),H+v(.12*sign,.022,.116),.014,black)
+        sweep(1,[H+v(x*sign,y,z) for x,y,z in [(0,.002,.193),(.048,.01,.171),(.086,.014,.151),(.111,.022,.137)]],
+              [0,.007,.005,0],'FF7222',7,1,True)
+        for k in range(3):
+            c=H+v((.022+.023*k)*sign,-.022,.179-.009*k)
+            rod(1,c,c-Y*.061,.006,black,6)
 # Omurga, göğüs kemiği ve kaburgalar.
 for i in range(12):
     c=mix(v(0,.911,-.062),v(0,1.53,.104),i/11)
@@ -104,6 +120,10 @@ if knight or axe:
     for j in range(3):
         plate(0,v(0,1.155-j*.074,.135-.023*j),Z,Y,.179-.009*j,.086,.069,metal)
     if lord:spur(0,v(0,1.321,.242),-Y*.192,.033,Y*.014,[black,gold,edge,gold,hi,iron])
+if ash:
+    for s in (-1,1):
+        sweep(0,[v(s*x,y,z) for x,y,z in [(0,1.21,.249),(.064,1.267,.236),(.142,1.299,.226),(.176,1.386,.224)]],
+              [0,.007,.005,0],'EE6F19',5,.7,True)
 # Omuz, ön kol, avuç ve ayak kemikleri.
 for i,s in enumerate((-1,1)):
     def p(x,y,z):return v(s*x,y,z)
@@ -146,6 +166,10 @@ for i,s in enumerate((-1,1)):
     bulb(l+1,knee,.05,.056,.054,bone,10)
     os(l+1,knee,ankle,.028)
     os(l+1,knee+p(.039,0,-.029),ankle+p(.037,.001,-.009),.018)
+    if ash or revenant:
+        rod(l,mix(hip,knee,-.04),mix(hip,knee,.975),.093,[low,dark,iron,dark,iron,black])
+        rod(b,a,e,.071,[black,dark,iron,dark,hi,black])
+        plate(l,mix(hip,knee,.515)+Z*.08,v(.229*s,0,1),hip-knee,.11,.183,.052,metal)
     if armored and (i==1 or knight or axe):
         plate(l+1,knee+Z*.073,v(0,.02,1),Y,.106,.142,.064,metal)
         rod(l+1,mix(knee,ankle,.057),mix(knee,ankle,.881),.087,[black,dark,iron,hi,iron,dark])
@@ -238,7 +262,7 @@ else:
     rod(19,w(guard,-.166),w(guard,.166),.029,gold,8)
     for s in (-1,1):
         spur(19,w(guard,.091*s),x*.109*s+d*.079,.036,x*.016*s)
-    length=.829 if pair else .734
+    length=.943 if ash else .68 if revenant else .829 if pair else .734
     sweep(19,[w(guard+u*length) for u in (-.04,.019,.142,.231,.733,.864,1.)],
           [0,.077,.081,.063,.047,.039,0] if pair else [0,.056,.061,.045,.039,.029,0],
           [dark,iron,hi,edge,hi,edge,bright],4,.242,guide=x)
