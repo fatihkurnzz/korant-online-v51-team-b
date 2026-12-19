@@ -1,4 +1,5 @@
 """E090. Dallı boynuz, dikenli sırt, çene ve dört ayrı pati."""
+from math import sin,cos
 from sicrama import Sicrama
 from savas_agi import v,unit,mix,atolye,yaz
 
@@ -24,12 +25,13 @@ bulb(2,v(0,.579,.612),.087,.038,.075,'521D1A')
 for side,s in enumerate([1,-1]):
     def p(x,y,z):return v(x*s,y,z)
     # Yeledeki kısa ve geriye yatan tutamlar sırtın dış çizgisini kırar.
-    for h in range(4):
+    for h in range(3):
         for k in range(9):
-            z=.364-.083*k-.027*(h%2)
-            point=p(.109+.029*h,.691-.036*h+.013*(k%3),z)
-            spike(0,point,p(.06+.008*h,.09-.027*h,-.103-.017*((k+h)%3)),
-                  .033,dark,light if (k+h)%3 else fur,flat=.492)
+            phase=h*3.81+k*1.939
+            z=.332-.081*k-.025*h+.019*cos(phase)
+            point=p(.107+.026*h,.676-.036*h+.018*sin(phase),z)
+            spike(0,point,p(.051+.021*cos(phase),.071-.03*h+.034*sin(phase),-.067-.022*cos(phase)),
+                  .031,fur,light if (k+h)%4 else dark,flat=.681)
     # Göz çukuru ve kaş kemeri.
     bulb(1,p(.115,.703,.599),.045,.043,.047,dark)
     bulb(1,p(.126,.704,.62),.03,.025,.032,'BDDA4D',12,True)

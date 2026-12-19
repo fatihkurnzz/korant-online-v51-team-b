@@ -1,4 +1,4 @@
-"""E013, E101, E139. İki ayaklı bandikutlar. Ortak bacak çözümü ve türe özgü pençeler."""
+"""E013, E074, E075, E101, E139. Bandikutlar ve kurtadamlar. Ortak bacak çözümü ve türe özgü pençeler."""
 from math import cos,sin,pi
 import argparse
 import numpy as np
@@ -6,11 +6,13 @@ from savas_agi import v,unit,mix,atolye,yaz
 from ciftayak import hareket
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('id',choices=('E013','E101','E139'))
+parser.add_argument('id',choices=('E013','E074','E075','E101','E139'))
 code=parser.parse_args().id
-wolf=code=='E139'
+mage=code=='E074'
+lycan=code=='E075'
+wolf=mage or lycan or code=='E139'
 big=code!='E101'
-name='Kurtadam' if wolf else 'YamyamBandikut' if big else 'LescilBandikut'
+name='BozkurtSaman' if mage else 'Likan' if lycan else 'Kurtadam' if wolf else 'YamyamBandikut' if big else 'LescilBandikut'
 bones=['Spine','Head','Jaw','Tail0','Tail1','LeftArm','LeftForeArm','RightArm','RightForeArm',
        'Tail2','Tail3','Tail4','Tail5','ThighL','KneeL','FootL','ThighR','KneeR','FootR','LeftHand','RightHand']
 points=[];colors=[];joints=[];indices=[[],[]]
@@ -22,6 +24,10 @@ if wolf:
     hoof='382f30'
     from kabuk import kabartma
     plate=kabartma(points,colors,joints,indices)
+if mage:
+    low,fur,light,tip='292331','625968','9F9190','CBC3B7'
+    belt,leather='281B33','573E65'
+if lycan:low,fur,light,tip='181721','352F38','706673','A49781'
 X,Y,Z=np.eye(3)
 strength=1.24 if wolf else 1.17 if big else .91
 def tuft(b,a,d,r,cv,col=None,flat=.5):
@@ -66,7 +72,7 @@ for s in (1,-1):
         [0,.068,.089,.061,.039,0],[ink,fur,light,low,fur,ink],12,.51)
     tuft(1,ear+p(.002,.002,.043),d*.893,.061,p(.002,.008,.026),[ink,low,pink,'79473b',ink],.369)
     bulb(1,p(.116,1.437,.419),.058,.039,.04,ink,10)
-    bulb(1,p(.127,1.436,.439),.026,.018,.024,'fda124' if wolf else 'fa411c' if big else 'ffba3b',10,True)
+    bulb(1,p(.127,1.436,.439),.026,.018,.024,'C47BFF' if mage else 'FF3518' if lycan else 'fda124' if wolf else 'fa411c' if big else 'ffba3b',10,True)
     bulb(1,p(.127,1.436,.462),.008,.017,.004,ink,8)
     bulb(1,p(.034,1.383,.627),.017,.009,.009,ink,8)
     tuft(1,p(.026,1.421,.476),p(.165,.081,-.142),.044,p(.016,.011,.016),[low,fur,light,low,ink],.82)
@@ -118,14 +124,27 @@ for s in (1,-1):
                 tuft(fore,p(.69,.942-.051*k,.122+.046*k),p(.106,.085,-.018),.022,p(0,.009,0),bone,.88)
     sweep(hand,[p(.642,.853,.198),p(.641,.783,.236),p(.63,.703,.271),p(.617,.63,.284)],
           np.array([0,.052,.094,0])*strength,[low,hoof,fur,low],11,.742)
-    for i in range(4):
-        a=p(.581+.036*i,.709,.288-.017*i)
-        d=p(-.033+.026*i,-.153+.027*abs(i-1),.103)
-        sweep(hand,[a,a+d*.205,a+d*.56+p(.016,0,.009),a+d*.875+p(.012,0,0),a+d],
-              np.array([0,.026,.023,.017,0])*strength,[low,fur,light,hoof,low],8)
-        hook(hand,a+d*.821,p(-.035,-.057,.011),.017*strength,p(.011,-.004,.008))
-    tuft(hand,p(.622,.733,.259),p(-.132,-.076,.061),.033*strength,p(-.017,.013,0),[hoof,light,fur,low,hoof],.947)
-    hook(hand,p(.518,.676,.316),p(-.006,-.058,.038),.017,p(-.009,0,0))
+    if mage and side==1:
+        c=p(.656,.714,.323)
+        sweep(hand,[c+Y*t for t in (-.642,-.511,.097,.311,.664,.811)],
+              [0,.026,.034,.032,.051,0],[low,belt,hoof,leather,bone,low],11)
+        for k in range(4):
+            h=c+Y*(.061-.035*k)
+            sweep(hand,[h+.059*(X*cos(t)+Z*sin(t)) for t in (-.385,.162,.889,1.64,2.413,3.72)],
+                  [0,.021,.017,.019,.016,0],fur,7)
+        for k in (-1,1):
+            tuft(hand,c+Y*.538,v(k*.149,.428,.041),.039,v(.048*k,0,0),[ink,belt,fur,hoof,light,tip],.938)
+        sweep(hand,[c+v(x,y,0) for x,y in [(0,.62),(0,.759),(.041,.88),(-.013,.977),(.088,1.161)]],
+             [0,.077,.112,.061,0],['5B295B','A65ACF','F4BDFF','CF89EA','B163F1'],12,.748,True)
+    else:
+        for i in range(4):
+            a=p(.581+.036*i,.709,.288-.017*i)
+            d=p(-.033+.026*i,-.153+.027*abs(i-1),.103)
+            sweep(hand,[a,a+d*.205,a+d*.56+p(.016,0,.009),a+d*.875+p(.012,0,0),a+d],
+                  np.array([0,.026,.023,.017,0])*strength,[low,fur,light,hoof,low],8)
+            hook(hand,a+d*.821,p(-.035,-.057,.011),.017*strength,p(.011,-.004,.008))
+        tuft(hand,p(.622,.733,.259),p(-.132,-.076,.061),.033*strength,p(-.017,.013,0),[hoof,light,fur,low,hoof],.947)
+        hook(hand,p(.518,.676,.316),p(-.006,-.058,.038),.017,p(-.009,0,0))
     # Isırma hareketinde taban yere oturur, arka ayak bileği yukarıda kalır.
     sweep(leg,[p(.069,.893,-.105),p(.157,.769,-.057),p(.225,.677,.059),p(.274,.592,.125),p(.33,.475,.158),p(.364,.397,.174)],
           np.array([0,.145,.157,.133,.086,0])*strength,[low,fur,light,fur,hoof,low],16,.864)
@@ -230,9 +249,41 @@ for i,b in enumerate(tail):
             tuft(b,c+a*.024,d*.926+a*(.094+.019*sin(i))+.014*Y,.053,d*.133,[low,fur,light,fur,tip],.747)
     elif i<5:wrap(b,c+d*.54,d*.112,r*.894,hoof)
 
-def pose(name,t):
-    return hareket(name,t,True,tail=tail,spine=spine,fare=True)
+if mage:
+    from dovuscu import don,uygula,quat,combine,bell
+    for n in range(23):
+        ang=n*2*pi/23
+        r=v(sin(ang),0,cos(ang))
+        if r[2]<-.719:continue
+        q=v(0,.924,-.06)+r*.16
+        d=r*.229-Y*(.534+.083*cos(ang*7))
+        sweep(0,[q,q+d*.112,q+d*.393,q+d*.811,q+d],[0,.071,.071,.057,0],
+              [low,belt,leather,'44324F',ink],7,.311,guide=np.cross(r,Y))
+    for k in [-1,1]:
+        q=v(.137*k,.781,.213)
+        bulb(0,q,.059,.064,.051,bone,10)
+        for s in [-1,1]:bulb(0,q+v(s*.024,.005,.043),.017,.021,.011,ink,8)
+if lycan:
+    for j in range(5):
+        k=j-2
+        hook(0,v(.066*k,1.451-.016*abs(k),-.048),v(.029*k,.169-.03*abs(k),-.116),.035,Y*.027)
+    for j in (6,8):
+        s=1 if j==6 else -1
+        for k in (-1,0,1):
+            q=v(.726*s,.983,.126+.049*k)
+            sweep(j,[q,q-Y*.043,q-Y*.119+Z*.083,q-Y*.204+Z*.146],[0,.026,.021,0],bone,7)
 
-yaz(name,code,bones,points,colors,joints,indices,pose,doku='post',malzemeler=[
+def pose(name,t):
+    out=hareket(name,t,True,tail=tail,spine=spine,fare=True)
+    if mage:
+        p=v(-.641,.791,.237)
+        d=uygula(out[8],p)-p
+        hit=bell(t,.55,.281) if name=='Saldiri2' else 0.
+        death=t if name=='Olum' else 1-t if name=='Dirilme' else 0
+        q=combine(quat(Z,.179+.081*sin(2*pi*t)+death*1.163),quat(X,.219+.642*hit))
+        out[20]=don(p,q,d)
+    return out
+
+yaz(name,code,bones,points,colors,joints,indices,pose,doku='kircil' if mage or lycan else 'post',malzemeler=[
     dict(name='Post',pbrMetallicRoughness=dict(metallicFactor=.035,roughnessFactor=.806)),
-    dict(name='Goz',emissiveFactor=[.58,.073,.002],pbrMetallicRoughness=dict(metallicFactor=.13,roughnessFactor=.27))])
+    dict(name='Goz',emissiveFactor=[.319,.091,.643] if mage else [.58,.073,.002],pbrMetallicRoughness=dict(metallicFactor=.13,roughnessFactor=.27))])

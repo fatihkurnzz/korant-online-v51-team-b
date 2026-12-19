@@ -112,6 +112,13 @@ namespace Korant.Savas
             SinifGorselHaritasi.OnekMob + "rotten_eyes" => "modeller/CurukGoz.glb",
             SinifGorselHaritasi.OnekMob + "mudman" => "modeller/CamurAdam.glb",
             SinifGorselHaritasi.OnekMob + "sand_man" => "modeller/KumAdam.glb",
+            SinifGorselHaritasi.OnekMob + "machairodus" => "modeller/BuzDis.glb",
+            SinifGorselHaritasi.OnekMob + "meganthereon" => "modeller/KocDis.glb",
+            SinifGorselHaritasi.OnekMob + "saber_tooth" => "modeller/KilicDis.glb",
+            SinifGorselHaritasi.OnekMob + "smilodon" => "modeller/KemikDis.glb",
+            SinifGorselHaritasi.OnekMob + "wild_smilodon" => "modeller/YabanDis.glb",
+            SinifGorselHaritasi.OnekMob + "lycan" => "modeller/Likan.glb",
+            SinifGorselHaritasi.OnekMob + "loup_garou" => "modeller/BozkurtSaman.glb",
             _ => Insansi.yol
         };
 

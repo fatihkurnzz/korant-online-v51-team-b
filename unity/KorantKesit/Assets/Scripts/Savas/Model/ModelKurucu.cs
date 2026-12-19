@@ -97,9 +97,15 @@ namespace Korant.Savas
             // aynı gerçek ölçekten gelir. Uzun gövde sınırı aşağıda yine uygulanır.
             if(dortAyak && olcek*hamBoy<1.05f)
                 olcek=Mathf.Min(olcek*1.25f,1.05f/hamBoy);
+            // Yükselen baş, kısa gövdede sağlık etiketi hizasının altında kaybolmasın.
+            // Küçük türlerin boy sıralamasını ve savaş kamerasını koru.
+            bool kisa = ozelYaratik && !ilkel && (c.Anahtar is "mob:rabbit" or "mob:wood_leech" or
+                "mob:cave_leech" or "mob:earth_worm" or "mob:blood_worm" or "mob:worm");
+            if(kisa && sinirVar && olcek*hamBoy<1f)
+                olcek=(.7f+.3f*olcek*hamBoy)/hamBoy;
             // Uzun gövdeli bir yaratığı insansı hedef boyuna büyütmek burun ve kuyruğu
             // diğer birimlerin yuvasına taşır. Uzunluğu da dizilim ölçeğiyle sınırla.
-            if (dortAyak && sinirVar && sinir.size.z > hamBoy * 2.13f)
+            if ((dortAyak || kisa) && sinirVar && sinir.size.z > hamBoy * 2.13f)
                 olcek *= hamBoy * 2.13f / sinir.size.z;
             if ((dortAyak || (ozelYaratik && !insansi && !ilkel)) && sinirVar)
                 bg.OneTasma = Mathf.Max(0f, (sinir.max.z - model.position.z) * olcek - .38f);
@@ -149,7 +155,21 @@ namespace Korant.Savas
 
             // Göğüs noktası kalıp merkezini değil, sıçrama ve eğilme sırasındaki deriyi izler.
             if(!ilkel && ozelYaratik && (c.Anahtar=="mob:scavenger_bandicoot" || c.Anahtar=="mob:cannibal_bandicoot"))
+            {
                 bg.TemasGovdesi=omurga;
+                bg.YerelTemas=new Vector3(0,1.186f,.202f);
+            }
+            else if(kisa && bas)
+            {
+                // Hedef noktası model üreticisinin bağ pozunda. Sıçrama ve saldırıda başı izler.
+                bg.TemasGovdesi=bas;
+                bg.YerelTemas=c.Anahtar switch
+                {
+                    "mob:rabbit" => new Vector3(0,.678f,.551f),
+                    "mob:cave_leech" => new Vector3(0,.369f,.436f),
+                    _ => new Vector3(0,1.473f,.408f)
+                };
+            }
             if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,c.Insansi.silah))
                 Debug.LogWarning("[Savas] Yaratık silahı için el yuvası bulunamadı: "+c.Anahtar);
 

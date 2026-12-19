@@ -42,12 +42,16 @@ agaclar={'titan_sapling': 'TitanFilizi', 'tree_ghost': 'AgacHayaleti', 'tree_gho
 zirhlilar={'ash_knight': 'KulSovalyesi', 'undying': 'Olumsuz'}
 sazlik={'lizardman': 'Kertenkele', 'lizardman_captain': 'KertenkeleBeyi', 'lizardman_warrior': 'KertenkeleEri', 'zombie': 'Zombi', 'decayed_zombie': 'Curumus', 'rotten_eyes': 'CurukGoz'}
 
+kediler={'machairodus': 'BuzDis', 'meganthereon': 'KocDis', 'saber_tooth': 'KilicDis', 'smilodon': 'KemikDis', 'wild_smilodon': 'YabanDis'}
+kurtlar={'lycan': 'Likan', 'loup_garou': 'BozkurtSaman'}
+
 def measure(model):
+    kedi=model in kediler.values()
     surungen=model in ('Kertenkele','KertenkeleBeyi','KertenkeleEri')
     curumus=model in ('Zombi','Curumus','CurukGoz')
     yumruk=model in taslar.values() or model in agaclar.values()
     kemik=surungen or model in zirhlilar.values() or model in iskeletler.values() or model in ('Tepegoz','Karadun','Kapkacci')
-    bandikut=model in ('LescilBandikut','YamyamBandikut','Kurtadam')
+    bandikut=model in kurtlar.values() or model in ('LescilBandikut','YamyamBandikut','Kurtadam')
     halka=model in solucanlar.values() and model!='MagaraSulugu'
     hero=model=='KragmirSavasci'
     akrep=model in ('FelcEden','KiskacliAkrep','Akrep')
@@ -58,7 +62,7 @@ def measure(model):
     motions={a['name']:a for a in g['animations']}
     expected=base|({'SaldiriAlcak'} if hero else set())
     check(len(motions)==len(g['animations']) and set(motions)=={'Korant_'+n for n in expected},model+' klip listesi')
-    check(len(g['skins'][0]['joints'])==(20 if hero else 29 if akrep else 25 if surungen else 21),model+' kemikler')
+    check(len(g['skins'][0]['joints'])==(20 if hero else 29 if akrep else 25 if surungen or kedi else 21),model+' kemikler')
     if hero:
         check(parents[ids['SavasBaltasi']]==ids['BaltaYuvasi'],'silah bağı')
         check('Balta_Model' not in ids,'çift balta')
@@ -136,7 +140,7 @@ def measure(model):
                         iz=konum('Fist'+son,rig.arm[i][2])
                         at=np.argmin(abs(times/times[-1]-(.45 if i==0 else .55)))
                         check(iz[at,2]>1.14 and abs(iz[at,0])<.19 and np.ptp(iz[:,2])>1.,model+' yumruk erişimi')
-            if model=='Tavsan':
+            if model=='Tavsan' or kedi:
                 from sicrama import Sicrama
                 rig=Sicrama()
                 def hareket(k,p):
@@ -193,7 +197,7 @@ def measure(model):
                     check(np.isinf(d).all(),name+' iğneyle gövde yakın '+str(k))
                     if name=='Korant_Saldiri2' and abs(times[i]/times[-1]-.55)<1e-5 and not k%2:
                         check(x[kuyruk,2].max()>1.,'iğne erişimi')
-            for j in range(2,31 if akrep else 27 if surungen else 23):
+            for j in range(2,31 if akrep else 27 if surungen or kedi else 23):
                 check((j,'rotation') in channels and (j,'translation') in channels,name+' bacak')
             if name.startswith('Korant_Saldiri'):
                 t=.45 if name.endswith('1') else .55
@@ -230,7 +234,7 @@ def measure(model):
             pos=world('Efekt')[2*i]
             check(pos[2]>1.0 and abs(pos[0])<.11,name+' ileri uzanım')
             if name.endswith('Alcak'):check(pos[1]<1.0,'alçak hedef')
-    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'çene, silah, tutuş ve ayaklar' if kemik else 'iki ayak, kuyruk, çene ve pençeler' if bandikut else 'sarmal, boyun ve çene' if halka else '6 bacak ve 4 kuyruk halkası' if model=='MagaraSulugu' else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else 'dört pati, eklemler ve sıçrama' if model=='Tavsan' else 'iki ayrı yumruk, eklem ve ayak' if yumruk else 'omuz, dirsek ve pençe' if curumus else '8 çift kemikli bacak')
+    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'çene, silah, tutuş ve ayaklar' if kemik else 'iki ayak, kuyruk, çene ve pençeler' if bandikut else 'sarmal, boyun ve çene' if halka else '6 bacak ve 4 kuyruk halkası' if model=='MagaraSulugu' else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else 'dört pati, eklemler ve sıçrama' if model=='Tavsan' or kedi else 'iki ayrı yumruk, eklem ve ayak' if yumruk else 'omuz, dirsek ve pençe' if curumus else '8 çift kemikli bacak')
 
 def savas_kaynagi():
     """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
@@ -264,6 +268,7 @@ def savas_kaynagi():
     kod=(varlik/'Scripts/Savas/Veri/GorunumCozumu.cs').read_text(encoding='utf8')
     ozel=dict(re.findall(r'OnekMob \+ "(\w+)"\s*=>\s*"modeller/(\w+)\.glb"',kod))
     check(ozel.get('rabbit')=='Tavsan' and ozel.get('snatcher')=='Kapkacci','Tavşan ve Kapkaççı')
+    check((kediler|kurtlar).items()<=ozel.items(),'Kurt ve kedi eşlemeleri')
     check((taslar|agaclar|zirhlilar|sazlik).items()<=ozel.items(),'İkinci bölge eşlemesi')
     for isim in ozel.values():check((root/(isim+'.glb')).is_file(),isim+' dosyası yok')
     ilk={x['id'] for x in liste if x['bolge']==1}
@@ -310,5 +315,5 @@ def savas_kaynagi():
         print(model,len(klipler),'klip, iki kol zinciri ve kök konumu')
 
 if __name__=='__main__':
-    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne',*solucanlar.values(),*iskeletler.values(),'LescilBandikut','YamyamBandikut','Tepegoz','Karadun','Kurtadam','Kapkacci','Tavsan',*taslar.values(),*agaclar.values(),*sazlik.values(),*zirhlilar.values(),'KragmirSavasci']:measure(m)
+    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne',*solucanlar.values(),*iskeletler.values(),'LescilBandikut','YamyamBandikut','Tepegoz','Karadun','Kurtadam','Kapkacci','Tavsan',*taslar.values(),*agaclar.values(),*sazlik.values(),*zirhlilar.values(),*kediler.values(),*kurtlar.values(),'KragmirSavasci']:measure(m)
     savas_kaynagi()

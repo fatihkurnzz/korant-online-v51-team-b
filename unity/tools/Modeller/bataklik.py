@@ -67,8 +67,25 @@ def spike(j,a,d,r,c=tooth):
     sweep(j,[a,a+.176*d,a+.647*d,a+d],[0,r,.528*r,0],[low,base,c,c],7)
 # Kafatası, üst burun, diş çizgisi ve ayrı çene.
 H=v(0,1.622,.136)
-bulb(1,H,.117,.141,.134,base,16)
-nose=.302 if reptile else .147
+if reptile:
+    bulb(1,H,.117,.141,.134,base,16)
+else:
+    sweep(1,[H+v(0,y,z) for y,z in [(-.093,.048),(-.052,.026),(-.015,.015),(.033,0),(.084,-.022),(.126,-.029),(.149,-.031)]],
+          [0,.063,.096,.12,.115,.079,0],[low,hi,base,hi,base,hi,base],18,.931)
+    bulb(1,H+v(0,-.081,.093),.069,.066,.042,'30191A')
+    for k in (-1,1):
+        bulb(1,H+v(.011*k,-.019,.149),.008,.02,.012,ink,8)
+        spike(1,H+v(.036*k,-.022,.124),v(.071*k,.006,-.044),.021,hi)
+        spike(1,H+v(.086*k,-.017,.089),v(-.018*k,-.091,-.019),.021,hi)
+        for h in range(3):
+            point=H+v((.031+h*.019)*k,.079+h*.006,.071)
+            spike(1,point,v(.01*k,.032,-.029),.012,low)
+    for h in range(-4,5):
+        q=H+v(.013*h,-.043,.143-.003*abs(h))
+        spike(1,q,v(.001,-.049+.002*abs(h),.002),.008)
+        spike(2,q-v(0,.073,.006),v(0,.032,.009),.007)
+
+nose=.302 if reptile else .127
 sweep(1,[H+v(0,y,z) for y,z in [(-.041,.012),(-.017,.068),(-.024,nose*.76),(-.026,nose*.951),(-.05,nose)]],
       [0,.102,.067,.05,0],[ink,base,hi,base,low],12,.728)
 bulb(2,H+v(0,-.078,.011+nose*.523),.074,.045,nose*.485,ink)
@@ -76,19 +93,20 @@ sweep(2,[H+v(0,y,z) for y,z in [(-.038,-.049),(-.083,.037),(-.122,nose*.68),(-.0
       [0,.081,.068,0],[low,base,hi,base],10,.458)
 for s in (-1,1):
     def p(x,y,z):return v(x*s,y,z)
-    bulb(1,H+p(.076,.021,.094),.045,.038,.037,ink)
-    bulb(1,H+p(.086,.017,.12),.021 if reptile or mage else .011,.011,.014,gem,10,True)
-    spike(1,H+p(.023,.021,.134),p(.119,.078,-.101),.029,hi)
+    bulb(1,H+p(.076 if reptile else .056,.021,.094),.044,.039,.037,ink)
+    bulb(1,H+p(.086 if reptile else .061,.017,.12),.021 if reptile or mage else .009,.011,.014,gem,10,True)
+    spike(1,H+p(.023,.021,.134),p(.119,.078,-.101) if reptile else p(.088,.039,-.051),.029,hi)
     bulb(1,H+p(.029,-.017,nose*.943),.012,.009,.014,ink,8)
-    for h in range(7):
+    for h in range(7 if reptile else 0):
         z=.077+(nose-.084)*h/7
         x=(.081-.0037*h) if reptile else .051-h*.005
         spike(1,H+p(x,-.041,z),p(.002,-.058+.005*(h%3),.012),.009)
         spike(2,H+p(x-.005,-.107,z),p(.003,.032,.009),.008)
     if reptile:
         for k in range(4):
-            spike(1,H+p(.076,.064-.043*k,-.036),p(.106,.084,-.126),.034)
+            spike(1,H+p(.076,.064-.043*k,-.036),p(.08+.012*(k%2),.089-.027*k,-.117+.009*k),.044)
         if armor:
+            plate(1,H+p(.041,.084,.094),p(.31,.74,.768),Y,.074,.091,.035,metal)
             sweep(1,[H+p(.051,.056,-.037),H+p(.092,.116,-.063),H+p(.168,.188,-.141),H+p(.219,.294,-.215)],
                   [0,.046,.034,0],[ink,low,base,tooth],10)
         if king:
@@ -110,7 +128,17 @@ for i,s in enumerate([-1,1]):
         plate(0,p(.09,1.313,.183),p(.13,-.029,1),Y,.139,.143,.083,metal)
         for k in range(3):plate(0,p(.074,1.174-.083*k,.131-.022*k),Z,Y,.093,.086,.051,metal)
     if not armor:
-        bone(0,p(.171,1.413,.102),p(-.091,.984,.091),.036,cloth)
+        sweep(0,[p(x,y,z) for x,y,z in [(.208,1.364,.006),(.149,1.385,.161),(.045,1.248,.213),
+              (-.042,1.148,.174),(-.098,.997,.08),(-.112,.936,.032)]],[0,.044,.039,.036,.036,0],[ink,cloth,cloth,cloth,low,ink],9,.342)
+    a=ik.kol[i][0]
+    # Köprücük ve omuz kası gövdeye sürekli bağlanır. Küre kol ile döner.
+    sweep(0,[v(0,1.451,.084),p(.076,1.433,.081),p(.154,1.39,.063),a,p(.266,1.341,.047)],
+          [0,.076,.083,.056,0],[low,base,hi,base,low],12,.934,guide=Z)
+    bulb(10+3*i,a,.081,.079,.084,base,12)
+    if armor:
+        plate(0,p(.153,1.426,.103),p(.23,.683,1),Y,.076,.089,.042,metal)
+        bulb(0,p(.158,1.419,.172),.026,.028,.017,metal[-1],10)
+
     leg=4+3*i
     arm=10+3*i
     for idx,limb,r in [(leg,ik.bacak[i],.095),(arm,ik.kol[i],.068)]:
@@ -123,6 +151,13 @@ for i,s in enumerate([-1,1]):
             plate(idx+1,mix(m,b,.526)+Z*.046,Z,m-b,r*.971,r*1.81,.054,metal)
         if mage or rags:bone(idx,a,mix(a,m,.948),r*1.126,cloth)
     a,m,b=ik.kol[i]
+    if not reptile:
+        for h in range(3):
+            q=mix(m,b,.157+.157*h)
+            bone(arm+1,q,q+.056*unit(b-m),.057,cloth if h%2 else low)
+        for h in range(3):
+            q=p(.097+.012*h,1.034-.025*h,.089)
+            spike(0,q,p(.017,-.173+.013*h,.074),.021,cloth)
     if armor:
         plate(arm,a+p(.026,.043,.015),p(.515,.872,0),Z,.147,.143,.116,metal)
         spike(arm,a+p(.066,.062,.026),p(.093,.178,.003),.038,metal[-1])
@@ -148,7 +183,9 @@ for i,s in enumerate([-1,1]):
         q=ankle+p(k*.041,-.079,.089)
         bulb(leg+2,q,.03,.032,.077,base,10)
         spike(leg+2,q+Z*.036,p(.012*k,-.029,.105),.021)
-bone(3,ik.pelvis-.052*Y,ik.pelvis+.052*Y,.174,cloth)
+sweep(3,[ik.pelvis+Y*h for h in (-.092,-.059,-.043,.031,.056,.071)],[0,.16,.173,.174,.16,0],
+      [ink,low,cloth,cloth,low,ink],16,.817)
+plate(3,ik.pelvis+.137*Z,Z,Y,.054,.057,.023,metal)
 for k in range(17):
     n=v(sin(k*2*pi/17),0,cos(k*2*pi/17))
     q=ik.pelvis+n*.14

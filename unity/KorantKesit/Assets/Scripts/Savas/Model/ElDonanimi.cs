@@ -465,8 +465,7 @@ namespace Korant.Savas
         void KisaHedefeYonel(BirimGorunumu hedef,float agirlik)
         {
             if(!hedef.TemasGovdesi)return;
-            // bandikut.py içindeki göğüs çıkıntısının orta hattı, iskelet uzayında.
-            var merkez=hedef.TemasGovdesi.TransformPoint(new Vector3(0,1.186f,.202f));
+            var merkez=hedef.TemasGovdesi.TransformPoint(hedef.YerelTemas);
             var omuz=kol.position;
             var kok=Sag.TransformPoint(Vector3.up*.084f)-omuz;
             var bicak=Sag.TransformVector(Vector3.up*.532f);
