@@ -419,7 +419,7 @@ namespace Korant.Savas
                 // Bekleme sırasında ağır silahların yüz önünde kesişmesini
                 // önle. Kavrama ekseni avuca sabit, elin kendisi yönlenir.
                 var klip=model.GetComponentInChildren<Animation>(true);
-                if(klip && (trol || tur=="staff"))
+                if(klip && (trol || tur=="staff" || cozum.Anahtar=="mob:goblin_juggler"))
                 {
                     el.gard=klip["idle"];
                     el.sagOmuz=ModelKurucu.SonekleBul(model,"RightArm");
@@ -434,6 +434,7 @@ namespace Korant.Savas
                     if(!sol)return false;
                     // Aynı ağı ve boyaları paylaş. İki elin avuç eksenlerini aynala.
                     el.Sol=el.Bagla(sol,-1,true);
+                    el.onKol=ModelKurucu.SonekleBul(model,"LeftForeArm");
                     var (_,yon,_)=AvucOlcusu(kaynak);
                     yon.x=-yon.x;
                     el.Sol.SetLocalPositionAndRotation(SolMerkez(kaynak),Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.forward,yon),yon));
@@ -604,8 +605,8 @@ namespace Korant.Savas
         bool duzeltildi;
 
         AnimationState gard;
-        Transform sagOmuz,solOmuz;
-        Quaternion sagBilek,solBilek;
+        Transform sagOmuz,solOmuz,onKol;
+        Quaternion sagBilek,solBilek,onKolPozu;
         bool gardUygulandi;
 
         void GardAc()
@@ -620,7 +621,19 @@ namespace Korant.Savas
             if(Sol)
             {
                 solBilek=Sol.parent.localRotation;
-                Sol.parent.rotation=Quaternion.AngleAxis(-34f*pay,eksen)*Sol.parent.rotation;
+                // Sadece bileği bükmek, soldaki baltayı göz hizasında bırakır.
+                // Dirseği sabit tutarak ön kolu omuz tarafına doğru aç.
+                if(onKol)
+                {
+                    onKolPozu=onKol.localRotation;
+                    var kolYonu=Sol.parent.position-onKol.position;
+                    if(kolYonu.sqrMagnitude>.000001f)
+                    {
+                        var dis=Quaternion.FromToRotation(kolYonu,kolYonu.normalized-.5f*yan.normalized);
+                        onKol.rotation=Quaternion.RotateTowards(Quaternion.identity,dis,24f*pay)*onKol.rotation;
+                    }
+                }
+                Sol.parent.rotation=Quaternion.AngleAxis(-31f*pay,eksen)*Sol.parent.rotation;
             }
             gardUygulandi=true;
         }
@@ -630,6 +643,7 @@ namespace Korant.Savas
             if(gardUygulandi)
             {
                 if(Sag)Sag.parent.localRotation=sagBilek;
+                if(onKol)onKol.localRotation=onKolPozu;
                 if(Sol)Sol.parent.localRotation=solBilek;
                 gardUygulandi=false;
             }
