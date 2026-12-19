@@ -16,7 +16,8 @@ namespace Korant.Savas.Arayuz
         SavasArayuzu _hud;
         SavasHudAyarlari _ayarlar;
         float _cubukOrani=1f;
-        readonly List<Dikdortgen> _dolu=new List<Dikdortgen>(18);
+        readonly List<Dikdortgen> _dolu=new List<Dikdortgen>(24);
+        readonly List<Dikdortgen> _baslar=new List<Dikdortgen>(12);
 
         public IReadOnlyList<BasUstuGostergesi> Etkin => _etkin;
         public event Action<int> Tiklandi;
@@ -90,7 +91,9 @@ namespace Korant.Savas.Arayuz
 
         internal void AyrilanAlanlar(List<Dikdortgen> hedef)
         {
-            if(_etkin.Count>0)hedef.AddRange(_dolu);
+            if(_etkin.Count==0)return;
+            hedef.AddRange(_dolu);
+            hedef.AddRange(_baslar);
         }
 
         void LateUpdate() => Konumla();
@@ -111,6 +114,23 @@ namespace Korant.Savas.Arayuz
             for(int i=0;!sinirla && i<_etkin.Count;i++)
                 sinirla=_etkin[i].Canli && _etkin[i].EtkiVar;
             _dolu.Clear();
+            _baslar.Clear();
+            if(sinirla && kam && Application.isPlaying)
+            {
+                foreach(var g in _etkin)
+                {
+                    if(!g.Canli || g.SabitKonumVar)continue;
+                    var b=_hud.Savasci(g.BirimId);
+                    if(!b || !b.BasKemigi || !b.Sahnede)continue;
+                    var merkez=b.BasKemigi.position+Vector3.up*(b.Boy*.042f);
+                    var ekran=kam.WorldToScreenPoint(merkez);
+                    if(ekran.z<kam.nearClipPlane || ekran.z>kam.farClipPlane)continue;
+                    var kenarNoktasi=kam.WorldToScreenPoint(merkez+kam.transform.right*(b.Boy*.091f));
+                    var r=Mathf.Abs(kenarNoktasi.x-ekran.x)*o.EkranBirim;
+                    var c=o.EkrandanTuvale(ekran);
+                    _baslar.Add(new Dikdortgen(c.x-r,-c.y-r,2*r,2*r));
+                }
+            }
             if(sinirla)BasUstuDuzeni.UstSeridiKoru(o.Mobil,o.BirimPx,_dolu,_hud.OrtakCanAlani);
             for (int i = 0; i < _etkin.Count; i++)
             {
@@ -144,7 +164,7 @@ namespace Korant.Savas.Arayuz
                 {
                     float h=rt.sizeDelta.y*olcek;
                     var istek=new Dikdortgen(konum.x-yarim,-konum.y-h,2*yarim,h);
-                    var yer=BasUstuDuzeni.Yerlestir(sinirlar,istek,bosluk,_dolu);
+                    var yer=BasUstuDuzeni.Yerlestir(sinirlar,istek,bosluk,_dolu,_baslar);
                     konum=new Vector2(yer.OrtaX,-yer.Alt);
                 }
                 else

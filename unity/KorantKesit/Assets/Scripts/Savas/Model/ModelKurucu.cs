@@ -160,6 +160,8 @@ namespace Korant.Savas
                 solEl = solKol != null ? solKol.Find("El") : null;
             }
 
+            bg.BasKemigi = bas;
+
             // Boya ve beden ölçümüne silah dahil edilmez. Aynı soketler Çanta'da kullanılır.
             if (c.Sinif.Adres!=null && !ilkel)
             {

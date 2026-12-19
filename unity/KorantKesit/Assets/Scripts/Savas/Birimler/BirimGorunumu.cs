@@ -85,6 +85,7 @@ namespace Korant.Savas
 
         /// <summary>HUD can çubuğu bu noktaya bağlanır (başın biraz üstü).</summary>
         public Transform CanCubuguCapasi => _canCapasi;
+        public Transform BasKemigi { get; internal set; }
 
         public Vector3 YuvaKonumu => _yuva;
 

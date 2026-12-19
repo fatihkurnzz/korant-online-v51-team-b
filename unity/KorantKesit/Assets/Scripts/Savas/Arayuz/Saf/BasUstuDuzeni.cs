@@ -25,12 +25,16 @@ namespace Korant.Savas.Arayuz
             if(ortak.g>0 && ortak.yuk>0)dolu.Add(ortak);
         }
 
-        public static Dikdortgen Yerlestir(Dikdortgen alan,Dikdortgen istek,float bosluk,List<Dikdortgen> dolu)
+        public static Dikdortgen Yerlestir(Dikdortgen alan,Dikdortgen istek,float bosluk,List<Dikdortgen> dolu,
+            List<Dikdortgen> baslar=null)
         {
             istek.x=Math.Max(alan.x,Math.Min(alan.Sag-istek.g,istek.x));
             istek.y=Math.Max(alan.y,Math.Min(alan.Alt-istek.yuk,istek.y));
             var enIyi=istek;
             float uzaklik=float.PositiveInfinity;
+            // Bir yüz merkezi kapanıyorsa tüm hat boyunca boş yer ara.
+            float ceza=alan.g*alan.g+alan.yuk*alan.yuk+1f;
+            bool merkezKapali=false;
             void Dene(float x,float y)
             {
                 var r=new Dikdortgen(x,y,istek.g,istek.yuk);
@@ -43,6 +47,23 @@ namespace Korant.Savas.Arayuz
                     if(r.Sag+bosluk>a.x+pay && a.Sag+bosluk>x+pay &&
                        r.Alt+bosluk>a.y+pay && a.Alt+bosluk>y+pay) return;
                 }
+                // Can çubukları çakışamaz. Yüz kenarına taşmayı uzaklıkla
+                // tart, yüz merkezinin kapanmasını son seçenek olarak tut.
+                bool kapali=false;
+                if(baslar!=null)
+                    foreach(var bas in baslar)
+                    {
+                        if(r.Sag<=bas.x || bas.Sag<=r.x || r.Alt<=bas.y || bas.Alt<=r.y)continue;
+                        float cy=bas.y+bas.yuk*.5f;
+                        if(bas.OrtaX>r.x && bas.OrtaX<r.Sag && cy>r.y && cy<r.Alt)
+                        {
+                            kapali=true;
+                            d+=ceza;
+                        }
+                        else d+=istek.g*istek.g*.36f;
+                        if(d>=uzaklik)return;
+                    }
+                merkezKapali=kapali;
                 uzaklik=d;
                 enIyi=r;
             }
@@ -55,9 +76,31 @@ namespace Korant.Savas.Arayuz
                     Dene(x,a.y-istek.yuk-bosluk);
                     Dene(x,a.Alt+bosluk);
                 }
+                if(baslar==null || uzaklik==0)return;
+                foreach(var b in baslar)
+                {
+                    if(x>=b.Sag || x+istek.g<=b.x)continue;
+                    Dene(x,b.y-istek.yuk-bosluk);
+                    Dene(x,b.Alt+bosluk);
+                }
             }
             Sutun(istek.x);
-            if(float.IsPositiveInfinity(uzaklik))
+            if(baslar!=null && uzaklik>istek.yuk*istek.yuk)
+                foreach(var b in baslar)
+                {
+                    if(istek.Sag<=b.x || istek.x>=b.Sag)continue;
+                    Dene(b.x-istek.g-bosluk,istek.y);
+                    Dene(b.Sag+bosluk,istek.y);
+                }
+            if(merkezKapali)
+            {
+                foreach(var b in baslar)
+                {
+                    Sutun(b.x-istek.g-bosluk);
+                    Sutun(b.Sag+bosluk);
+                }
+            }
+            if(merkezKapali || float.IsPositiveInfinity(uzaklik))
             {
                 foreach(var a in dolu)
                 {

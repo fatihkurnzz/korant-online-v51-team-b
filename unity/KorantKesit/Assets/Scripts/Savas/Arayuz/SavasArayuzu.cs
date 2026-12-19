@@ -315,6 +315,8 @@ namespace Korant.Savas.Arayuz
             KartlariYaz(HudDegisiklik.Can);
         }
 
+        internal BirimGorunumu Savasci(int id) => _gorunumler.TryGetValue(id,out var g) ? g : null;
+
         internal bool Giriste(int id) => _gorunumler.TryGetValue(id,out var g) && g &&
             g.SimdikiAnimasyon==AnimasyonAdi.Giris;
 

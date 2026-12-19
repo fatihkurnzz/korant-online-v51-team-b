@@ -6,6 +6,42 @@ namespace Korant.Savas.Arayuz.Testler
 {
     public class MobilYerlesimTestleri
     {
+        [Test]
+        public void YuzKapaniyorsaDoluSutununYaninaGec()
+        {
+            var alan=new Dikdortgen(0,0,400,200);
+            var istek=new Dikdortgen(140,100,90,20);
+            var bas=new Dikdortgen(172,98,26,24);
+            var dolu=new List<Dikdortgen>{
+                new Dikdortgen(100,0,180,98),new Dikdortgen(100,122,180,78),
+                new Dikdortgen(100,100,38,20),new Dikdortgen(232,100,48,20)
+            };
+            var g=BasUstuDuzeni.Yerlestir(alan,istek,2,dolu,new List<Dikdortgen>{bas});
+            Iceride(alan,g,"yan sütun");
+            Ayri(g,bas,"yüz");
+            for(int i=0;i<4;i++)Ayri(g,dolu[i],"sabit alan");
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
+        public void KadrodaBasVeCanCubugu(float dpr)
+        {
+            var alan=new Dikdortgen(0,0,400*dpr,280*dpr);
+            var istek=new Dikdortgen(120*dpr,100*dpr,90*dpr,20*dpr);
+            var bas=new Dikdortgen(154*dpr,95*dpr,22*dpr,22*dpr);
+            var dolu=new List<Dikdortgen>();
+            var baslar=new List<Dikdortgen>{bas};
+            var a=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu,baslar);
+            var b=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu,baslar);
+            Ayri(a,bas,"ilk yüz"); Ayri(b,bas,"ikinci yüz"); Ayri(a,b,"iki çubuk");
+            Assert.AreEqual(istek.OrtaX,a.OrtaX);
+            Assert.AreEqual(2,dolu.Count);
+            // Yüz bütün görünümü kaplasa da geçerli bir çubuk konumu gerekiyor.
+            baslar[0]=alan;
+            var c=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu,baslar);
+            Iceride(alan,c,"sıkışık görünüm"); Ayri(a,c,"önceki 1"); Ayri(b,c,"önceki 2");
+        }
+
         [TestCase(800,480,1)]
         [TestCase(667,375,1)]
         [TestCase(1600,960,2)]
