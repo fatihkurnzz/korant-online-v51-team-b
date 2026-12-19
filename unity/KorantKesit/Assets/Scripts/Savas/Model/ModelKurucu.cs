@@ -183,6 +183,13 @@ namespace Korant.Savas
                 bg.TemasGovdesi=omurga;
                 bg.YerelTemas=new Vector3(0,1.33f,.041f);
             }
+            else if(insansi && !ilkel && adres=="modeller/Goblin.glb" && omurga)
+            {
+                // Öne eğilen goblinde silahı başlığın veya kök ekseninin yerine
+                // Spine2 bağ uzayında göğüs kafesinin ön bölümüne yönelt.
+                bg.TemasGovdesi=omurga;
+                bg.YerelTemas=new Vector3(0,.054f,.184f);
+            }
             else if(kisa && bas)
             {
                 // Hedef noktası model üreticisinin bağ pozunda. Sıçrama ve saldırıda başı izler.
