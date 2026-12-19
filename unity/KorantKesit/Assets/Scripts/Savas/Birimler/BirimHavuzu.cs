@@ -50,6 +50,7 @@ namespace Korant.Savas
             if (_bos.TryGetValue(a, out var y) && y.Count > 0)
             {
                 var birim = y.Pop();
+                birim.CozumuYenile(c);
                 if (c.Donanim != null)
                 {
                     var takim = birim.GetComponentInChildren<DonanimTakimi>(true);

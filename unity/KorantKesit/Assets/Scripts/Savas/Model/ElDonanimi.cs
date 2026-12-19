@@ -13,13 +13,51 @@ namespace Korant.Savas
 
         static bool KragmirTakimi(DonanimPlani p)
         {
-            if(p==null || p.halk!="ocak" || p.sinif!="warrior" || p.cins!="f" ||
-               p.secimler==null || p.mevcut==null || p.mevcut.Length>1)return false;
-            bool Tam(DonanimParcasi[] d) => d!=null && (d.Length==0 ||
-                (d.Length==1 && d[0]!=null && d[0].id>0 && d[0].taban==Balta && d[0].yuva=="wr"));
+            if(p==null || p.halk!="ocak" || p.sinif!="warrior" || p.cins!="f" || p.secimler==null)return false;
+            bool Tam(DonanimParcasi[] d)
+            {
+                if(d==null || d.Length>2)return false;
+                foreach(var e in d)
+                {
+                    if(e==null || e.id<=0)return false;
+                    if(e.yuva=="wr")
+                    {
+                        if(e.taban!=Kilic && !(e.taban==Balta && d.Length==1))return false;
+                    }
+                    else if(e.yuva!="wl" || e.taban!=Kalkan)return false;
+                }
+                return d.Length<2 || (d[0].id!=d[1].id && d[0].yuva!=d[1].yuva);
+            }
             if(!Tam(p.mevcut))return false;
             foreach(var secim in p.secimler)if(secim==null || !Tam(secim.parcalar))return false;
             return true;
+        }
+
+        // Savaştaki hazır gövdeyi bir yüzük veya zırh yüzünden kaybetme.
+        // Tam takım önceliklidir. Diğer yuvalar için hiçbir zaman eşya uydurma.
+        internal static DonanimPlani SavasElleri(DonanimPlani p)
+        {
+            if(p?.mevcut==null || p.secimler==null || p.secimler.Length!=0 ||
+               p.mevcut.Length>13 || p.sinif!="warrior" ||
+               !(p.cins=="f" && p.halk=="ocak" || p.cins=="m" && p.halk=="sancak"))return null;
+            var eller=new List<DonanimParcasi>(2);
+            var yuvalar=new HashSet<string>();
+            var kimlikler=new HashSet<int>();
+            foreach(var e in p.mevcut)
+            {
+                if(e==null || e.id<=0 || string.IsNullOrEmpty(e.taban) ||
+                   !yuvalar.Add(e.yuva) || !kimlikler.Add(e.id))return null;
+                switch(e.yuva)
+                {
+                    case "wr": case "wl": eller.Add(e); break;
+                    case "helm": case "chest": case "legs": case "gloves": case "boots":
+                    case "ear1": case "ear2": case "neck": case "ring1": case "ring2": case "belt": break;
+                    default: return null;
+                }
+            }
+            if(eller.Count==p.mevcut.Length)return null;
+            return new DonanimPlani{halk=p.halk,sinif=p.sinif,cins=p.cins,gorunus=p.gorunus,
+                mevcut=eller.ToArray(),secimler=p.secimler};
         }
 
         public static string Adres(DonanimPlani p,string normal)
@@ -30,6 +68,7 @@ namespace Korant.Savas
         }
 
         const string Kilic="w:sword:0", Kalkan="w:shield:0";
+        Transform savasBaltasi,tekEl;
         public Transform Siper {get;private set;}
         public int SiperKimlik {get;private set;}
         public int SiperArti {get;private set;}
@@ -80,7 +119,14 @@ namespace Korant.Savas
                 if(!yuva || !balta || balta.parent!=yuva || !Bul("SolAvuc") || !Bul("Destek") ||
                     !anim || !anim.GetClip("Korant_SaldiriAlcak"))return null;
                 var agir=kok.gameObject.AddComponent<ElDonanimi>();
-                agir.Sag=balta;
+                agir.Sag=agir.savasBaltasi=balta;
+                // İki silahta da kavrama noktası avucun merkezidir. Yuva sabit
+                // kalır, yalnız takımdaki gerçek eşyanın ağı gösterilir.
+                agir.KilicMalzemeleri();
+                agir.tekEl=agir.Bagla(yuva,1,true);
+                agir.tekEl.SetLocalPositionAndRotation(Vector3.zero,Quaternion.identity);
+                agir.Siper=agir.KalkanBagla(Bul("SolAvuc"));
+                agir.Siper.SetLocalPositionAndRotation(Vector3.zero,Quaternion.identity);
                 agir.kollar=new KragmirKollari(kok,Bul("RightHand"),Bul("LeftHand"));
                 agir.birim=kok.GetComponentInParent<BirimGorunumu>(true);
                 agir.animasyon=anim;
@@ -90,18 +136,17 @@ namespace Korant.Savas
                 var takimAgir=kok.gameObject.AddComponent<DonanimTakimi>();
                 takimAgir.halk=plan.halk;takimAgir.sinif=plan.sinif;takimAgir.cins=plan.cins;
                 takimAgir.kadraj=new Bounds(Vector3.up*.95f,new Vector3(1.84f,2.12f,1.56f));
-                takimAgir.secenekler=new[]{new DonanimTakimi.Secenek{yuva="wr",taban=Balta,parca=balta.gameObject}};
+                takimAgir.secenekler=new[]{
+                    new DonanimTakimi.Secenek{yuva="wr",taban=Balta,parca=balta.gameObject},
+                    new DonanimTakimi.Secenek{yuva="wr",taban=Kilic,parca=agir.tekEl.gameObject},
+                    new DonanimTakimi.Secenek{yuva="wl",taban=Kalkan,parca=agir.Siper.gameObject}};
                 takimAgir.Goster(plan.mevcut);
                 return takimAgir;
             }
             var sag=Bul("RightHand");var sol=Bul("LeftHand");
             if(!sag || !sol || !Bul("RightHandIndex1") || !Bul("LeftHandIndex1"))return null;
             var el=kok.gameObject.AddComponent<ElDonanimi>();
-            el.bicim=KisaKilic.Olustur();
-            el.Boya(new Color32(227,230,222,255),.46f,.73f);
-            el.Boya(new Color32(118,131,144,255),.53f,.48f);
-            el.Boya(new Color32(197,143,77,255),.53f,.48f);
-            el.Boya(new Color32(85,44,29,255),.05f,.27f);
+            el.KilicMalzemeleri();
             bool metre=Adres(plan,"modeller/Xbot.glb")==Elentha;
             if(metre)
             {
@@ -128,7 +173,7 @@ namespace Korant.Savas
                 new DonanimTakimi.Secenek{yuva="wr",taban=Kilic,parca=el.Sag.gameObject},
                 new DonanimTakimi.Secenek{yuva="wl",taban=Kilic,parca=el.Sol.gameObject}};
             bool SiperVar(DonanimParcasi[] parcalar)=>System.Array.Exists(parcalar,e=>e.taban==Kalkan);
-            if(SiperVar(plan.mevcut) || System.Array.Exists(plan.secimler,o=>SiperVar(o.parcalar)))
+            if(metre || SiperVar(plan.mevcut) || System.Array.Exists(plan.secimler,o=>SiperVar(o.parcalar)))
             {
                 el.Siper=el.KalkanBagla(sol);
                 secenekler.Add(new DonanimTakimi.Secenek{yuva="wl",taban=Kalkan,parca=el.Siper.gameObject});
@@ -136,6 +181,15 @@ namespace Korant.Savas
             takim.secenekler=secenekler.ToArray();
             takim.Goster(plan.mevcut);
             return takim;
+        }
+
+        void KilicMalzemeleri()
+        {
+            bicim=KisaKilic.Olustur();
+            Boya(new Color32(227,230,222,255),.46f,.73f);
+            Boya(new Color32(118,131,144,255),.53f,.48f);
+            Boya(new Color32(197,143,77,255),.53f,.48f);
+            Boya(new Color32(85,44,29,255),.05f,.27f);
         }
 
         void Boya(Color renk,float metal,float parlak)
@@ -192,12 +246,13 @@ namespace Korant.Savas
 
         internal void Esle(DonanimParcasi[] set)
         {
+            if(savasBaltasi)Sag=savasBaltasi;
             SiperKimlik=SiperArti=SagKimlik=SolKimlik=SagArti=SolArti=0;
             foreach(var e in set)
             {
                 if(e.taban==Kalkan && e.yuva=="wl" && Siper){SiperKimlik=e.id;SiperArti=e.arti;}
                 if(e.taban!=Kilic && !(alcakAtak && e.taban==Balta))continue;
-                if(e.yuva=="wr"){SagKimlik=e.id;SagArti=e.arti;}
+                if(e.yuva=="wr"){if(tekEl && e.taban==Kilic)Sag=tekEl;SagKimlik=e.id;SagArti=e.arti;}
                 if(e.yuva=="wl"){SolKimlik=e.id;SolArti=e.arti;}
             }
         }
@@ -245,14 +300,14 @@ namespace Korant.Savas
         void LateUpdate()
         {
             if(!birim)return;
-            if(kollar!=null && SagKimlik==0)
+            if(kollar!=null && (SagKimlik==0 || Sag==tekEl))
             {
                 var eylem=birim.SimdikiAnimasyon;
                 var durum=eylem==AnimasyonAdi.Saldiri1?ilk:eylem==AnimasyonAdi.Saldiri2?ikinci:null;
                 if(alcakAtak.enabled && alcakAtak.weight>.5f)durum=alcakAtak;
                 float saat=durum!=null && durum.enabled?DarbePozu(durum,birim.Zaman(eylem).VurusAni):0f;
                 if(eylem==AnimasyonAdi.Giris)saat=animasyon["Korant_Giris"].normalizedTime;
-                kollar.Gard(birim,saat);
+                kollar.Gard(birim,saat,SagKimlik>0?tekEl:null,SiperKimlik>0?Siper:null);
                 return;
             }
             if(SagKimlik==0 || !birim.YakinHedef)return;

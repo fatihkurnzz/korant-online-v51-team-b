@@ -81,6 +81,13 @@ namespace Korant.Savas
                  !bulunan.Tanim.Prefab && bulunan.Tanim.ModelAdresi=="modeller/Xbot.glb");
         }
 
+        bool SavasDonanimiBul(ref Korant.Motor.DonanimPlani plan, out Kayit k)
+        {
+            if (DonanimBul(plan, out k)) return true;
+            plan = ElDonanimi.SavasElleri(plan);
+            return DonanimBul(plan, out k);
+        }
+
         /// <summary>Şablonun görünümü. Hiçbir şey bulunamazsa Tanim null (çağıran ilkel yedek kurar ve uyarır).</summary>
         public GorunumCozumu Coz(BirimSablonu s, Korant.Motor.DonanimPlani plan = null)
         {
@@ -90,7 +97,8 @@ namespace Korant.Savas
                 return Bul(Anit, out k) ? Sonuc(Anit, k, null) : Sonuc("varsayilan:ozel", null, varsayilanOzel);
             if (s.Kahraman)
             {
-                if (plan != null && s.KendiKahramani(plan.halk, plan.sinif) && DonanimBul(plan, out k))
+                if (plan != null && s.KendiKahramani(plan.halk, plan.sinif) &&
+                    SavasDonanimiBul(ref plan, out k))
                 {
                     var c = Sonuc(k.Anahtar, k, null);
                     float boy = plan.gorunus?.height ?? 1f;

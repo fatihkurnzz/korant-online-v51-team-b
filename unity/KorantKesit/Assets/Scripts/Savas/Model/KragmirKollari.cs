@@ -20,7 +20,7 @@ namespace Korant.Savas
             return x*x*(3f-2f*x);
         }
 
-        internal void Gard(BirimGorunumu birim, float t)
+        internal void Gard(BirimGorunumu birim,float t,Transform kilic,Transform siper)
         {
             var ad=birim.SimdikiAnimasyon;
             if(ad==AnimasyonAdi.Olum || ad==AnimasyonAdi.Dirilme)return;
@@ -31,11 +31,26 @@ namespace Korant.Savas
             float hareket=ad==AnimasyonAdi.Giris?Mathf.Sin(t*2f*Mathf.PI):0f;
             float yukseklik=birim.YakinHedef?
                 Mathf.Clamp(birim.YakinHedef.Boy*.71f/govde.lossyScale.y,.85f,1.52f):1.25f;
-            Kol(sag,1,ileri,geri,hareket,yukseklik);
-            Kol(sol,-1,0f,ileri,-hareket,yukseklik);
+            float kes=kilic && saldiri ? Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an-.15f,an+.16f,t)) : 0;
+            float takip=kilic && saldiri ? Yay(t,an+.14f,.16f) : 0;
+            Kol(sag,1,ileri,geri,hareket,yukseklik+(kilic ? .098f : 0),kilic,takip);
+            Kol(sol,-1,0f,ileri,-hareket,yukseklik,siper,0);
+            if(kilic)
+            {
+                Vector3 durus=new Vector3(.26f,.84f,.53f);
+                Vector3 hazir=new Vector3(.58f,.79f,-.16f);
+                Vector3 yay=new Vector3(.83f-1.48f*kes,-.095f,1f);
+                var yon=Vector3.Slerp(Vector3.Slerp(durus,hazir,geri),yay,Mathf.Max(ileri,takip));
+                sag.rotation=Quaternion.FromToRotation(kilic.up,govde.TransformDirection(yon))*sag.rotation;
+            }
+            if(siper)
+            {
+                var dis=govde.TransformDirection(new Vector3(-.49f-ileri*.37f,.04f,1));
+                siper.rotation=Quaternion.LookRotation(dis,govde.up);
+            }
         }
 
-        void Kol(Transform el, int taraf,float ileri,float geri,float adim,float y)
+        void Kol(Transform el, int taraf,float ileri,float geri,float adim,float y,Transform parca,float takip)
         {
             var alt=el.parent;
             var ust=alt.parent;
@@ -45,7 +60,13 @@ namespace Korant.Savas
             Vector3 yerel=govde.InverseTransformPoint(omuz);
             Vector3 normal=yerel+new Vector3(-.015f*taraf,-.088f+.046f*adim,.32f+.046f*adim+(taraf<0?.09f:0f));
             normal+=new Vector3(.057f*taraf,-.107f,-.13f)*geri;
-            var hedef=govde.TransformPoint(Vector3.Lerp(normal,new Vector3(.02f,y,.812f),ileri));
+            if(parca && taraf<0)
+                normal=yerel+new Vector3(-.111f-.105f*geri,-.246f,.386f-.21f*geri);
+            if(parca && taraf>0)
+                normal+=new Vector3(.058f,-.145f+.19f*geri,-.04f);
+            Vector3 son=Vector3.Lerp(normal,new Vector3(.023f,y,.812f),ileri);
+            son=Vector3.Lerp(son,new Vector3(-.053f,y-.078f,.484f),takip*.46f);
+            var hedef=govde.TransformPoint(son);
             Vector3 yon=(hedef-omuz).normalized;
             float d=Mathf.Clamp((hedef-omuz).magnitude,Mathf.Abs(l1-l2)+.003f*metre,l1+l2-.003f*metre);
             float x=(l1*l1+d*d-l2*l2)/(2f*d);

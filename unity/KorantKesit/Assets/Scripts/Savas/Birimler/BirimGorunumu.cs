@@ -68,6 +68,7 @@ namespace Korant.Savas
         public BirimSablonu Sablon { get; private set; }
         public GorunumCozumu Cozum { get; private set; }
         public string HavuzAnahtari { get; private set; }
+        internal void CozumuYenile(GorunumCozumu cozum) => Cozum = cozum;
 
         /// <summary>Sahnede (görünür) mü.</summary>
         public bool Sahnede => gameObject.activeSelf;
@@ -214,7 +215,8 @@ namespace Korant.Savas
                 + OneTasma * Mathf.Clamp01(Vector3.Dot(transform.forward, -yon));
             // Yumruk erişimi kısa. Motorun hedefini, süresini ve hasarını değiştirme.
             var plan=Cozum.Donanim;
-            if(plan?.mevcut?.Length==0 && ElDonanimi.Adres(plan,"modeller/Xbot.glb")==ElDonanimi.Kragmir)
+            if(ElDonanimi.Adres(plan,"modeller/Xbot.glb")==ElDonanimi.Kragmir &&
+                !System.Array.Exists(plan.mevcut,e=>e.yuva=="wr"))
                 pay=Mathf.Max(.58f,pay-.46f);
             return b + yon * Mathf.Min(pay + bosluk, m);
         }

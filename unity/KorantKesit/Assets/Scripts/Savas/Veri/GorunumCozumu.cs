@@ -33,7 +33,7 @@ namespace Korant.Savas
             _ => null
         };
 
-        public string HavuzAnahtari => (Donanim == null ? YaratikModeli : "yerel|" + Anahtar + "|" + Donanim.cins)
+        public string HavuzAnahtari => (Donanim == null ? YaratikModeli : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
             + "|" + (Tanim != null ? Tanim.HavuzAnahtari : "-")
             + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + ColorUtility.ToHtmlStringRGB(IkincilRenk)
             + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
