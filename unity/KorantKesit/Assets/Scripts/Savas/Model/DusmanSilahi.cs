@@ -227,7 +227,43 @@ namespace Korant.Savas
                 for(int j=0;j<4;j++)
                     Dort(Kil(i,j),Kil(i+1,j),Kil(i+1,(j+1)%4),Kil(i,(j+1)%4),j==0||j==3?0:1);
             }
-            if(tur=="tasBalta")TasBalta();
+            // Öcü. Kısa sap ve serbest uç aynı dört malzemeyi kullanır.
+            if(tur=="zincir")
+            {
+                for(int halka=0;halka<6;halka++)
+                {
+                    float y=.022f+halka*.04f;
+                    Vector3 yatay=halka%2==0?Vector3.right:Vector3.forward;
+                    Vector3 yan=Vector3.Cross(yatay,Vector3.up);
+                    Vector3 Nokta(int i,int j)
+                    {
+                        float a=i*Mathf.PI/6,b=j*Mathf.PI/3;
+                        var radyal=yatay*Mathf.Cos(a)+Vector3.up*Mathf.Sin(a);
+                        return Vector3.up*(y+.009f*Mathf.Sin(a))+radyal*(.018f+.005f*Mathf.Cos(b))+yan*(.005f*Mathf.Sin(b));
+                    }
+                    for(int i=0;i<12;i++)
+                    for(int j=0;j<6;j++)
+                        Dort(Nokta(i,j),Nokta(i+1,j),Nokta(i+1,j+1),Nokta(i,j+1),1);
+                }
+                Sap(.24f,.018f,.258f,.035f,2);
+                Sap(.258f,.035f,.29f,.076f,1);
+                Sap(.29f,.076f,.31f,.085f,1);
+                Sap(.31f,.085f,.335f,.085f,2);
+                Sap(.335f,.085f,.355f,.076f,1);
+                Sap(.355f,.076f,.39f,.034f,1);
+                Sap(.39f,.034f,.443f,0,0);
+                for(int i=0;i<8;i++)
+                {
+                    float a=i*Mathf.PI/4;
+                    var yon=new Vector3(Mathf.Cos(a),i%2==0?.18f:-.18f,Mathf.Sin(a)).normalized;
+                    var tabanMerkezi=Vector3.up*.3225f+yon*.072f;
+                    var en=Vector3.Cross(yon,Vector3.up).normalized*.021f;
+                    var boy=Vector3.Cross(yon,en);
+                    Vector3 Dip(int k) => tabanMerkezi+en*Mathf.Cos(k*Mathf.PI/3)+boy*Mathf.Sin(k*Mathf.PI/3);
+                    for(int j=0;j<6;j++)Yuz(Dip(j),Dip(j+1),tabanMerkezi+yon*.067f,0);
+                }
+            }
+            else if(tur=="tasBalta")TasBalta();
             else if(tur=="talim" || tur=="kisaMizrak")Talim();
             else if(tur=="agacTopuz" || tur=="buyukTokmak")AgacTopuz(tur=="buyukTokmak");
             else if(tur=="sertTirpan")Tirpan();
@@ -240,6 +276,14 @@ namespace Korant.Savas
                 Sap(.121f,.021f,.132f,.032f,2);
                 Sap(.132f,.032f,.158f,.032f,1);
                 Sap(.158f,.032f,.17f,.023f,2);
+                if(tur=="zincirSap")
+                {
+                    Sap(.17f,.023f,.36f,.027f,3);
+                    Sap(.36f,.027f,.37f,.038f,2);
+                    Sap(.37f,.038f,.397f,.038f,1);
+                    Sap(.397f,.038f,.41f,0,2);
+                    return;
+                }
                 // Sapın tunç boğumları ve kabza sargısı gövdenin bir parçası.
                 for(int i=0;i<6;i++)
                 {

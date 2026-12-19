@@ -385,7 +385,7 @@ namespace Korant.Savas
                 el.Boya(new Color32(183,112,53,255),.59f,.55f);
                 el.Boya(new Color32(46,26,27,255),.06f,.21f);
             }
-            else el.KilicMalzemeleri(tur);
+            else el.KilicMalzemeleri(cozum.Anahtar=="mob:bugbear"?"zincirSap":tur);
             if(goblin && cozum.Anahtar=="mob:goblin_juggler")
             {
                 // Çift hançerin ateşli kenarı. Aynı malzemeyi iki el de kullanır.
@@ -414,12 +414,22 @@ namespace Korant.Savas
             if(cozum.Anahtar=="mob:erlik" && tur=="scythe")
                 el.marvenEl=el.Sag.GetComponent<MeshFilter>();
             Kavrama(el.Sag,kaynak);
+            if(cozum.Anahtar=="mob:bugbear")
+            {
+                el.zincirAgi=DusmanSilahi.Olustur("zincir");
+                el.zincir=el.Bagla(el.Sag,1,true);
+                el.zincir.name="Öcü zinciri";
+                el.zincir.localPosition=Vector3.up*.4f;
+                el.zincir.GetComponent<MeshFilter>().sharedMesh=el.zincirAgi;
+                el.zincir.gameObject.SetActive(true);
+                el.ZinciriGuncelle(0);
+            }
             if(trol || goblin)
             {
                 // Bekleme sırasında ağır silahların yüz önünde kesişmesini
                 // önle. Kavrama ekseni avuca sabit, elin kendisi yönlenir.
                 var klip=model.GetComponentInChildren<Animation>(true);
-                if(klip && (trol || tur=="staff" || cozum.Anahtar=="mob:goblin_juggler"))
+                if(klip && (trol || el.zincir || tur=="staff" || cozum.Anahtar=="mob:goblin_juggler"))
                 {
                     el.gard=klip["idle"];
                     el.sagOmuz=ModelKurucu.SonekleBul(model,"RightArm");
@@ -674,9 +684,42 @@ namespace Korant.Savas
             return an;
         }
 
+        Transform zincir;
+        Mesh zincirAgi;
+        Vector3 oncekiUc,oncekiHiz;
+        void ZinciriGuncelle(float sure)
+        {
+            // Sarkaç yalnız sunum içindir. Yönü sap ucunda kısıtla ve
+            // uzun kare veya ışınlanma sonrası eski hızı taşıma.
+            Vector3 pivot=zincir.position;
+            float uzunluk=.3225f*Mathf.Abs(zincir.lossyScale.y);
+            Vector3 yon=Vector3.down;
+            bool devam=sure>0 && sure<.12f && (oncekiUc-pivot).sqrMagnitude<9*uzunluk*uzunluk;
+            if(devam)
+            {
+                var tahmin=oncekiUc+oncekiHiz*(sure*Mathf.Exp(-2.4f*sure))+Vector3.down*(9.81f*sure*sure);
+                if((tahmin-pivot).sqrMagnitude>1e-8f)yon=(tahmin-pivot).normalized;
+            }
+            var eksen=Sag.up;
+            // Tam beklemede serbest ağırlık yerçekimine döner.
+            if(gardUygulandi)yon=Vector3.Slerp(yon,Vector3.down,Mathf.Clamp01(gard.weight*.65f));
+            // Uç ağırlığı avuca katlanmasın.
+            if(Vector3.Dot(yon,eksen)<-.30f)
+            {
+                var yanal=Vector3.ProjectOnPlane(yon,eksen);
+                yon=((yanal.sqrMagnitude<.0001f?Sag.forward:yanal.normalized)-eksen*.30f).normalized;
+            }
+            var uc=pivot+yon*uzunluk;
+            oncekiHiz=devam && sure>.0001f?Vector3.ClampMagnitude((uc-oncekiUc)/sure,6):Vector3.zero;
+            oncekiUc=uc;
+            zincir.rotation=Quaternion.FromToRotation(Vector3.up,yon);
+        }
+
         void LateUpdate()
         {
-            if(gard!=null){GardAc();return;}
+            if(gard!=null)GardAc();
+            if(zincir && Time.deltaTime>0)ZinciriGuncelle(Time.deltaTime);
+            if(gard!=null)return;
             if(!birim)return;
             if(bosGard!=null && SagKimlik==0 && SolKimlik==0 && SiperKimlik==0 &&
                birim.SimdikiAnimasyon==AnimasyonAdi.Bekleme)
@@ -764,6 +807,7 @@ namespace Korant.Savas
 
         void OnDestroy()
         {
+            if(zincirAgi)Destroy(zincirAgi);
             if(marvenKilic)Destroy(marvenKilic);
             if(baslik)Destroy(baslik);
             if(uzunBicim)Destroy(uzunBicim);

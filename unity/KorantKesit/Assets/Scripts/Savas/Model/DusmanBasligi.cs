@@ -116,7 +116,9 @@ namespace Korant.Savas
             var sag=Vector3.right;
             float boy=ayar.yukseklik;
             bool kobold=id=="mob:kobold";
-            if(kobold)ag.Kobold();
+            bool kapuson=id=="mob:goblin_necromancer";
+            if(kapuson)ag.Kapuson(ust,r);
+            else if(kobold)ag.Kobold();
             else
             {
                 if(insan || m==Bicim.Migfer || m==Bicim.Ibik)
@@ -219,7 +221,9 @@ namespace Korant.Savas
                 if(mal.HasProperty("_Smoothness"))mal.SetFloat("_Smoothness",.402f);
                 return mal;
             }
-            nesne.AddComponent<MeshRenderer>().sharedMaterials=kobold
+            nesne.AddComponent<MeshRenderer>().sharedMaterials=kapuson
+                ? new[]{Boya(0x302737,.018f),Boya(0x675367,.04f),Boya(0x19151e,.01f)}
+                : kobold
                 ? new[]{Boya(0x2e1011,.04f),Boya(0xb9986f,.06f),Boya(0x80301f,.035f)}
                 : new[]{
                 Boya(0x37353d,.412f),Boya(kemik?0xc6b18bu:tac?0xcb9142u:0x968269u,kemik ? .09f : .42f),
@@ -282,6 +286,46 @@ namespace Korant.Savas
 
             // E064. Baş bağ uzayında alın ve çeneden öne büyüyen iki ayrı
             // kesit dizisi. Aralarındaki koyu damak, tek tek görünen dişlerin arkası.
+            // Ölücü. Açık yüz kemerinden enseye uzanan pileli kumaş.
+            // Dış ve iç kabuk ayrı normal taşır. Dar kıvrım ikisini bağlar.
+            public void Kapuson(Vector3 merkez,float r)
+            {
+                const int n=24;
+                float[] derinlik={1.19f,1.26f,1.16f,.89f,.48f,.03f,-.48f,-.97f,-1.33f,-1.48f};
+                float[] en={.86f,.94f,1.02f,1.14f,1.22f,1.25f,1.18f,.98f,.57f,.02f};
+                float[] tepe={.58f,.62f,.75f,1.02f,1.21f,1.32f,1.31f,1.14f,.83f,.42f};
+                int son=en.Length-1;
+                for(int kat=0;kat<2;kat++)
+                for(int i=0;i<=son;i++)
+                for(int j=0;j<=n;j++)
+                {
+                    float k=(2f*j/n)-1f, a=k*1.95f;
+                    float yan=Mathf.Abs(k);
+                    float pile=.042f*Mathf.Sin(k*23f+i*.38f)*Mathf.Sin(yan*Mathf.PI);
+                    float x=Mathf.Sin(a)*(en[i]+pile-.048f*kat);
+                    float y=tepe[i]-(1f-Mathf.Cos(a))*1.09f-yan*yan*.87f+pile-.046f*kat;
+                    float z=derinlik[i]-.53f*yan*yan*(1f-i/(float)son)+.02f*kat;
+                    v.Add(merkez+new Vector3(x,y,z)*r);
+                }
+                int h=n+1, ec=(son+1)*h;
+                void Yama(int a,int b,int c,int d,int m)
+                {
+                    var l=t[m];
+                    l.Add(a);l.Add(b);l.Add(c);l.Add(a);l.Add(c);l.Add(d);
+                }
+                for(int i=0;i<son;i++)
+                for(int j=0;j<n;j++)
+                {
+                    int a=i*h+j, b=a+ec;
+                    Yama(a,a+1,a+1+h,a+h,i==1?1:0);
+                    Yama(b,b+h,b+1+h,b+1,2);
+                    if(i==0)Yama(a,b,b+1,a+1,1);
+                    if(i==son-1)Yama(a+h,a+h+1,b+h+1,b+h,0);
+                    if(j==0)Yama(a,a+h,b+h,b,0);
+                    if(j==n-1)Yama(a+1,b+1,b+h+1,a+h+1,0);
+                }
+            }
+
             public void Kobold()
             {
                 var x=Vector3.right;
