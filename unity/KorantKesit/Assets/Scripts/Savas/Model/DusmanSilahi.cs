@@ -58,7 +58,7 @@ namespace Korant.Savas
             bool kemik=taban=="w:axe2:5", satir=taban=="w:axe2:6", yalman=taban=="w:axe2:7";
             bool tekAgiz=kutuk || bicki || satir || yalman;
             float dip=asa?-.51f:mizrak?-.42f:uzun?-.29f:ciftBalta?-.342f:-.155f;
-            float h=asa?.91f:mizrak?.976f:uzun?1.03f:topuz?.57f:.69f;
+            float h=tur=="kazma"?.49f:asa?.91f:mizrak?.976f:uzun?1.03f:topuz?.57f:.69f;
             void TasBalta()
             {
                 // F11. Çakmaktaşının küt sırtı ve yontulmuş tek ağzı.
@@ -419,6 +419,10 @@ namespace Korant.Savas
                     (.18f,-.026f,.066f,.132f,.023f),(.29f,-.018f,.048f,.11f,.021f),
                     (.41f,-.046f,.007f,.064f,.014f),(.53f,-.1f,-.067f,-.019f,.008f),
                     (.66f,-.19f,-.19f,-.19f,0f)});
+                else if(tur=="kazma") Kanat(2,new[]{
+                    (.03f,-.039f,.002f,.055f,.032f),(.068f,-.036f,.004f,.046f,.029f),
+                    (.119f,-.038f,-.007f,.026f,.019f),(.206f,-.06f,-.041f,-.02f,.012f),
+                    (.281f,-.106f,-.099f,-.092f,.006f),(.315f,-.139f,-.139f,-.139f,0f)});
                 else if(tur=="axe")Hilal();
                 else Kanat(2,new[]{
                     (.03f,-.038f,.006f,.052f,.025f),(.082f,-.046f,.009f,.069f,.032f),

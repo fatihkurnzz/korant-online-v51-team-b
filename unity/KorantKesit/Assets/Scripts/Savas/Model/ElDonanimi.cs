@@ -358,6 +358,25 @@ namespace Korant.Savas
             var (kaynak,tur)=cozum.Insansi;
             if(!sag || string.IsNullOrEmpty(tur))return false;
             var el=model.gameObject.AddComponent<ElDonanimi>();
+            // Trol ailesinin resmindeki silahı göster. Motorun saldırı türü
+            // ve klip seçimi, kayıtlı Insansi değeri üzerinden devam eder.
+            bool trol=kaynak=="modeller/Trol.glb";
+            bool goblin=kaynak=="modeller/Goblin.glb";
+            if(goblin)tur=cozum.Anahtar switch
+            {
+                "mob:hobgoblin" => "sword",
+                "mob:goblin_necromancer" => "staff",
+                "mob:kobold" => "kazma",
+                _ => tur
+            };
+            if(trol)tur=cozum.Anahtar switch
+            {
+                "mob:troll_king" or "mob:troll_berserker" or "mob:half_troll_captain" or "mob:half_troll_warrior" => "axe",
+                "mob:troll_shaman" or "mob:troll_witch_doctor" => "staff",
+                "mob:troll_warrior" => "sword2",
+                "mob:troll_captain" => "mace",
+                _ => tur
+            };
             if(cozum.Anahtar=="mob:death_knight" && tur=="sword")
             {
                 el.bicim=KisaKilic.Muhafiz(true);
@@ -367,22 +386,73 @@ namespace Korant.Savas
                 el.Boya(new Color32(46,26,27,255),.06f,.21f);
             }
             else el.KilicMalzemeleri(tur);
+            if(goblin && cozum.Anahtar=="mob:goblin_juggler")
+            {
+                // Çift hançerin ateşli kenarı. Aynı malzemeyi iki el de kullanır.
+                var agiz=el.boyalar[0];
+                SavasMalzemeleri.RenkVer(agiz,new Color32(255,161,49,255));
+                if(agiz.HasProperty("_EmissionColor"))
+                {
+                    agiz.EnableKeyword("_EMISSION");
+                    agiz.SetColor("_EmissionColor",new Color(1.46f,.26f,.012f));
+                }
+            }
+            if((trol || goblin) && tur=="staff")
+            {
+                bool zehir=goblin || cozum.Anahtar=="mob:troll_witch_doctor";
+                el.Boya(zehir?new Color32(144,255,39,255):new Color32(255,126,24,255),.06f,.64f);
+                var tas=el.boyalar[4];
+                if(goblin)SavasMalzemeleri.RenkVer(tas,new Color32(145,255,205,255));
+                if(tas.HasProperty("_EmissionColor"))
+                {
+                    tas.EnableKeyword("_EMISSION");
+                    tas.SetColor("_EmissionColor",goblin?new Color(.1f,.95f,.56f):zehir?new Color(.18f,.91f,.025f):new Color(1.45f,.30f,.022f));
+                }
+            }
             el.Sag=el.Bagla(sag,1,true);
             el.Sag.name="Düşman "+tur;
             if(cozum.Anahtar=="mob:erlik" && tur=="scythe")
                 el.marvenEl=el.Sag.GetComponent<MeshFilter>();
             Kavrama(el.Sag,kaynak);
+            if(trol || goblin)
+            {
+                // Bekleme sırasında ağır silahların yüz önünde kesişmesini
+                // önle. Kavrama ekseni avuca sabit, elin kendisi yönlenir.
+                var klip=model.GetComponentInChildren<Animation>(true);
+                if(klip && (trol || tur=="staff"))
+                {
+                    el.gard=klip["idle"];
+                    el.sagOmuz=ModelKurucu.SonekleBul(model,"RightArm");
+                    el.solOmuz=ModelKurucu.SonekleBul(model,"LeftArm");
+                }
+                if(trol && tur=="staff")el.Sag.localScale=new Vector3(1.58f,1.17f,1.58f);
+                if(goblin && tur=="staff")el.Sag.localScale=new Vector3(1.37f,1.03f,1.37f);
+                if(cozum.Anahtar=="mob:troll_king")el.Sag.localScale=new Vector3(1.86f,1.62f,1.86f);
+                if(cozum.Anahtar is "mob:troll_berserker" or "mob:goblin_juggler")
+                {
+                    var sol=ModelKurucu.SonekleBul(model,"LeftHand");
+                    if(!sol)return false;
+                    // Aynı ağı ve boyaları paylaş. İki elin avuç eksenlerini aynala.
+                    el.Sol=el.Bagla(sol,-1,true);
+                    var (_,yon,_)=AvucOlcusu(kaynak);
+                    yon.x=-yon.x;
+                    el.Sol.SetLocalPositionAndRotation(SolMerkez(kaynak),Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.forward,yon),yon));
+                    el.Sol.localScale=el.Sag.localScale=goblin?new Vector3(1.09f,.94f,1.09f):Vector3.one*1.18f;
+                    el.Sol.name=goblin?"Sol ateş hançeri":"Sol akın baltası";
+                    el.Sol.gameObject.SetActive(true);
+                }
+            }
             el.baslik=DusmanBasligi.Tak(bas,cozum.Anahtar,kaynak,el.boyalar);
             // Yalnız görünüm. Sol kolun koruması motorun hasar ve
             // kalkan hesabına girmez, oyuncu envanterinden eşya almaz.
-            if(cozum.Anahtar is "mob:dark_soldier" or "mob:dread_knight" or "mob:shadow_knight")
+            if(cozum.Anahtar is "mob:dark_soldier" or "mob:dread_knight" or "mob:shadow_knight" or "mob:half_troll_warrior" or "mob:goblin")
             {
                 var sol=ModelKurucu.SonekleBul(model,"LeftHand");
                 if(!sol)return false;
-                var siper=el.KalkanBagla(sol,"w:shield:2");
+                var siper=el.KalkanBagla(sol,goblin?"s:kalkan":"w:shield:2");
                 siper.name="Muhafız kalkanı";
                 siper.localPosition=SolMerkez(kaynak);
-                float boy=cozum.Anahtar=="mob:dread_knight"?1.49f:cozum.Anahtar=="mob:shadow_knight"?1.04f:1.21f;
+                float boy=goblin?1.24f:trol?1.72f:cozum.Anahtar=="mob:dread_knight"?1.49f:cozum.Anahtar=="mob:shadow_knight"?1.04f:1.21f;
                 siper.localScale=Vector3.one*boy;
                 siper.gameObject.SetActive(true);
             }
@@ -533,8 +603,36 @@ namespace Korant.Savas
         Quaternion belPozu,kolPozu,solPoz;
         bool duzeltildi;
 
+        AnimationState gard;
+        Transform sagOmuz,solOmuz;
+        Quaternion sagBilek,solBilek;
+        bool gardUygulandi;
+
+        void GardAc()
+        {
+            if(!gard.enabled || gard.weight<=0 || !sagOmuz || !solOmuz || !Sag)return;
+            var yan=Vector3.ProjectOnPlane(sagOmuz.position-solOmuz.position,Vector3.up);
+            if(yan.sqrMagnitude<.000001f)return;
+            var eksen=Vector3.Cross(Vector3.up,yan.normalized);
+            var pay=Mathf.Clamp01(gard.weight);
+            sagBilek=Sag.parent.localRotation;
+            Sag.parent.rotation=Quaternion.AngleAxis(29f*pay,eksen)*Sag.parent.rotation;
+            if(Sol)
+            {
+                solBilek=Sol.parent.localRotation;
+                Sol.parent.rotation=Quaternion.AngleAxis(-34f*pay,eksen)*Sol.parent.rotation;
+            }
+            gardUygulandi=true;
+        }
+
         void Update()
         {
+            if(gardUygulandi)
+            {
+                if(Sag)Sag.parent.localRotation=sagBilek;
+                if(Sol)Sol.parent.localRotation=solBilek;
+                gardUygulandi=false;
+            }
             if(!duzeltildi)return;
             if(bel)bel.localRotation=belPozu;
             if(kol)kol.localRotation=kolPozu;
@@ -564,6 +662,7 @@ namespace Korant.Savas
 
         void LateUpdate()
         {
+            if(gard!=null){GardAc();return;}
             if(!birim)return;
             if(bosGard!=null && SagKimlik==0 && SolKimlik==0 && SiperKimlik==0 &&
                birim.SimdikiAnimasyon==AnimasyonAdi.Bekleme)
