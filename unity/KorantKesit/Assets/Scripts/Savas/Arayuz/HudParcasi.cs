@@ -86,6 +86,10 @@ namespace Korant.Savas.Arayuz
             // Web'de yazıya kırpılan altın geçişi uGUI'de düz bir kutu olur.
             bool sonucBasligi = _bilesen == "sonuc" && _parca == "baslik";
             if (_gorsel != null && !sonucBasligi) _gorsel.Uygula(tema, s);
+            // Mobil düzende kap zaten ortalanır. Web'in translateX(-50%)
+            // ötelemesini zemine tekrar uygulamak paneli yarım en kaydırır.
+            if (_bilesen=="boss_cubugu" && _parca=="kap" && _gorsel)
+                _gorsel.Rt.offsetMin=_gorsel.Rt.offsetMax=Vector2.zero;
             if (sonucBasligi && _gorsel != null) _gorsel.gameObject.SetActive(false);
             // Web'deki maskeli simge burada düz bir kareye dönüyor. Etiketi aynı alanda tut.
             bool altKontrol = _bilesen == "kontrol" && (_parca == "hiz" || _parca == "oto_iksir" || _parca == "otomatik");
@@ -126,6 +130,24 @@ namespace Korant.Savas.Arayuz
                     _yazi.fontSizeMin=Mathf.Min(_yazi.fontSizeMax,dugme || altKontrol ? 12f : 20f);
                     _yazi.overflowMode=TextOverflowModes.Ellipsis;
                     _yazi.richText=false;
+                    if(_bilesen=="boss_cubugu")
+                    {
+                        bool baslik=_parca=="ad", evre=_parca=="evre";
+                        // Kapsayıcıda referanstan kalmış sabit yüzdeyi tekrar gösterme.
+                        _yazi.enabled=baslik || evre || _parca=="yuzde";
+                        if(baslik || evre)
+                        {
+                            var rt=_yazi.rectTransform;
+                            rt.anchorMin=Vector2.zero;
+                            rt.anchorMax=Vector2.one;
+                            rt.offsetMin=rt.offsetMax=Vector2.zero;
+                            _yazi.fontSizeMax=22f;
+                            _yazi.fontSizeMin=16f;
+                            _yazi.alignment=baslik?TextAlignmentOptions.MidlineLeft:TextAlignmentOptions.MidlineRight;
+                            _yazi.textWrappingMode=TextWrappingModes.NoWrap;
+                            _yazi.color=new Color32(255,231,178,255);
+                        }
+                    }
                 }
             }
 

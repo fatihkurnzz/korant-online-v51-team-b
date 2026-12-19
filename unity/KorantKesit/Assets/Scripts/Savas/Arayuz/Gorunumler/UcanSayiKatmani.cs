@@ -8,9 +8,12 @@ using UnityEngine.UI;
 
 namespace Korant.Savas.Arayuz
 {
+    // Kamera ve baş üstü çubukları yerleşince dövüş yazılarını konumla.
+    [DefaultExecutionOrder(380)]
     public sealed class UcanSayiKatmani : MonoBehaviour, IEtkinSayilar
     {
         [SerializeField] UcanSayi _sablon;
+        readonly List<Dikdortgen> _korunan = new List<Dikdortgen>(48);
         readonly List<UcanSayi> _bos = new List<UcanSayi>();
         readonly List<UcanSayi> _etkin = new List<UcanSayi>();
         SavasArayuzu _hud;
@@ -86,6 +89,8 @@ namespace Korant.Savas.Arayuz
             }
 
             u.gameObject.SetActive(true);
+            var yazi=u.Yazi?.Yazi;
+            u.MetinBoyu=yazi ? new Vector2(yazi.preferredWidth,yazi.preferredHeight) : Vector2.zero;
             _etkin.Add(u);
             Konumla(u, a);
             return u;
@@ -125,11 +130,19 @@ namespace Korant.Savas.Arayuz
                     continue;
                 }
 
-                Konumla(u, a);
             }
         }
 
-        void Konumla(UcanSayi u, UcanSayiAyari a)
+        void LateUpdate()
+        {
+            if (_etkin.Count==0 || !_hud || Dondur)return;
+            _korunan.Clear();
+            _hud.BasUstu?.AyrilanAlanlar(_korunan);
+            // Yeni darbenin rakamı düşmana yakın kalsın, öncekiler yükselsin.
+            for(int i=_etkin.Count-1;i>=0;i--)Konumla(_etkin[i],_ayarlar.jeton.ucanSayi,true);
+        }
+
+        void Konumla(UcanSayi u, UcanSayiAyari a,bool ayir=false)
         {
             var o = _hud.Olcekleyici;
             float basX, basY;
@@ -168,6 +181,17 @@ namespace Korant.Savas.Arayuz
             rt.anchoredPosition = o.CssdenTuvale(x, y);
             float s = UcanSayiEgrisi.Olcek(k, a) * o.SabitOlcek * oran;
             rt.localScale = new Vector3(s, s, 1f);
+            if(ayir && !u.SabitVar && u.MetinBoyu.x>0 && u.MetinBoyu.y>0)
+            {
+                var alan=o.Mobil.Alan;
+                float px=o.BirimPx;
+                float en=Mathf.Min(alan.g*px,u.MetinBoyu.x*s+4*px);
+                float boy=Mathf.Min(alan.yuk*.4f*px,u.MetinBoyu.y*s+2*px);
+                var sinir=new Dikdortgen(alan.x*px,alan.y*px,alan.g*px,alan.yuk*.74f*px);
+                var istek=new Dikdortgen(x*px-en*.5f,y*px-boy*.5f,en,boy);
+                var yer=BasUstuDuzeni.Yerlestir(sinir,istek,px,_korunan);
+                rt.anchoredPosition=new Vector2(yer.OrtaX,-yer.OrtaY);
+            }
             if (u.Grup != null) u.Grup.alpha = UcanSayiEgrisi.Alfa(u.Kalan, a);
         }
     }

@@ -17,6 +17,7 @@ namespace Korant.Savas.Arayuz
         public bool SabitVar;
         public float Dx, Kalan, Yas;
         public int Satir;
+        internal Vector2 MetinBoyu;
 
         protected override void Hazirla()
         {

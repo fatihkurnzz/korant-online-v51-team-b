@@ -88,6 +88,11 @@ namespace Korant.Savas.Arayuz
             }
         }
 
+        internal void AyrilanAlanlar(List<Dikdortgen> hedef)
+        {
+            if(_etkin.Count>0)hedef.AddRange(_dolu);
+        }
+
         void LateUpdate() => Konumla();
 
         /// <summary>Her kare (LateUpdate); edit modunda (kabul çekimi) doğrudan çağrılır.</summary>
