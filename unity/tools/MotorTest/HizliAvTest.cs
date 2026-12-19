@@ -86,7 +86,7 @@ static class HizliAvTest
         Yap("{\"type\":\"kesif.claim\"}","kesif-active");
         an.Simdi++;
         Gir();
-        Yap(don,"kesif-done");
+        Yap("{\"type\":\"kesif.cancel\",\"id\":"+(int)ikinci["id"]+"}","kesif-done");
         var al=Komut(Sec("kesif","tamamlandı"));
         var odul=Yap(al);
         Yukle();

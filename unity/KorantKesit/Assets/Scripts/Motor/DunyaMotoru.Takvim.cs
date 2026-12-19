@@ -71,8 +71,13 @@ function yenilemeAni(key,now,p) {
     case 'hisar':
     case 'k_av': {
       const w=nextHisar(now);
-      const son=Math.min(nextDayAt(now),now<w.start?w.start:w.end);
-      if(key==='k_av') return son;
+      let son=Math.min(nextDayAt(now),now<w.start?w.start:w.end);
+      if(key==='k_av') {
+        // Kuşatma satırının keşif/nöbet kilidi bitince menü yeniden çizilir.
+        if(kesifActive(p,now)) son=Math.min(son,p.kesif.end);
+        if(nobetLocked(p,now)) son=Math.min(son,slotAt(p.nobet.br,p.nobet.start,now).end);
+        return son;
+      }
       const kesin=hisarWin(weekKey(now)).resolveAt;
       return now<kesin?Math.min(son,kesin):son;
     }

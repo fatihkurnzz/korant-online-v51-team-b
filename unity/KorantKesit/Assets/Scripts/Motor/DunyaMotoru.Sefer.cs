@@ -31,7 +31,8 @@ function kesifPanosu(p,now,row,link) {
     if(bitti) row('Keşif tamamlandı','Ödülü al',{type:'kesif.claim',id:k.id});
     else {
       row('Keşif sürerken savaşa giremezsin.');
-      row('Keşfi sonlandır','Erken dön',{type:'kesif.cancel'},'','Erken dönüşte ödül alamazsın. Dönülsün mü?');
+      // Web istemcisi gibi etkin keşfin kimliğini gönder: eski ekrandan kalan komut sonraki keşfi bitirmez (kesifops V7 F02).
+      row('Keşfi sonlandır','Erken dön',{type:'kesif.cancel',id:k.id},'','Erken dönüşte ödül alamazsın. Dönülsün mü?');
     }
     return {baslik,yenile:bitti?0:k.end,sayac:'Kalan'};
   }

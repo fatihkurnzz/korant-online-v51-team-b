@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Üçüncü tur iş 4 · şehir, harita, menü, taslak ve güvenli alan saf kuralları.
+    Çalıştırma (depo kökünden): dotnet run, proje yolu unity/tools/SehirDokunmaTest, yapılandırma Release.
+    Unity Editör gerekmez. Sahne (MonoBehaviour) davranışları burada sınanmaz, TESLIM.md Play Mode listesine yazılır.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../KorantKesit/Assets/Scripts/Motor/*.cs" Link="Motor/%(Filename)%(Extension)" />
+    <Compile Include="../../KorantKesit/Assets/Editor/AndroidPaket.cs" Link="Editor/AndroidPaket.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Jint" Version="4.18.2" />
+  </ItemGroup>
+</Project>

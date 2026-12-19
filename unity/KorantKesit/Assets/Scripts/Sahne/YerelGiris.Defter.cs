@@ -21,7 +21,8 @@ namespace Korant.Sahne
             [NonSerialized] public TopluBedel topluBedel;
             public OrsTeklifi ors;
             public Hikaye hikaye;
-            public int esyaId,gerek,akce,derece,yanAdet;
+            public int esyaId,gerek,akce,derece,yanAdet,arti;
+            public string ozetYan,setAdi;
             public bool bagli,setParcasi;
             public string nadirlik;
             public ParcalaTeklifi parcalaBedeli;
@@ -31,6 +32,7 @@ namespace Korant.Sahne
             public string ad,etiket,komut,hedef,uyari,metin,gorev;
             [NonSerialized] public Kaldirma kaldirma;
             [NonSerialized] public int ilanEsyaId;
+            [NonSerialized] public bool taslak;
         }
         [Serializable] class Sayfa
         {
@@ -846,12 +848,12 @@ namespace Korant.Sahne
                     return;
                 }
                 Doldur();
-                // Ret sonrası aynı kanalda düzeltmeye izin ver. Başka kanala taslak taşıma.
-                if(tur=="chat.send" && bolum.StartsWith("sohbet:"))
+                // Ret sonrası aynı alanda düzeltmeye izin ver. Başka kanala veya alana taslak taşıma.
+                if(DefterDuzeni.TaslakKorunur(tur,r.Kod,bolum,s.taslak && yaziBasligi!=null))
                 {
                     GizleSatir();
                     yaz.SetActive(true);
-                    konu.text=icerik.baslik;
+                    konu.text=tur=="chat.send"?icerik.baslik:yaziBasligi;
                 }
                 bildirim.text=r.Mesaj??"İşlem yapılamadı.";
                 return;

@@ -40,6 +40,13 @@ namespace Korant.Motor
         public bool TumTurler=>filtre==0;
         public bool SilahYolu(int adet,string adim) =>
             TumTurler && adet==0 && (adim is "bar" or "hunt" or "carsi" or "merchant");
+        public static int FiltreSayisi=>Tur.Length;
+        public static string TurAdi(int index)=>Tur[index];
+        public int SeciliFiltre=>filtre;
+        public void FiltreSec(int index)
+        {
+            if(index>=0 && index<Filtre.Length) filtre=index;
+        }
         public string FiltreAdi=>Tur[filtre];
         public string SiraAdi=>Ad[sira];
         public void Hepsi()=>filtre=0;
@@ -106,7 +113,8 @@ namespace Korant.Motor
     {
         public const int Kapasite = 15;
         public const int AyrintiSatir = 5;
-        public const float AlanEn=.92f, AlanBoy=.59f, YuvaEn=.105f, YuvaBoy=.32f;
+        public const float SekmeEn=.545f/6;
+        public const float AlanEn=.92f, AlanBoy=.607f, YuvaEn=.105f, YuvaBoy=.32f;
         public const float IslemBoy=.26f, GezintiBoy=.15f, GeriEn=.095f;
 
         // Ölçüler güvenli alanın oranıdır. Dar ekranda yalnız gereken yönde büyüt.
@@ -115,6 +123,12 @@ namespace Korant.Motor
             float oran(float piksel,float hedef,float normal) =>
                 piksel>0 ? Math.Min(1f,Math.Max(normal,hedef/piksel)) : normal;
             return (oran(en,500,.70f),oran(boy,302,.85f));
+        }
+
+        public static (float en,float boy) DonanimPaneli(float en,float boy)
+        {
+            var p=Panel(en,boy);
+            return (Math.Max(.96f,p.en),Math.Max(.96f,p.boy));
         }
 
         public static int SonAyrintiSayfasi(int adet) => Math.Max(0, (adet - 1) / AyrintiSatir);

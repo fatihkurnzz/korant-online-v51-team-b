@@ -34,6 +34,12 @@ namespace Korant.Motor
             return -1;
         }
 
+        // Reddedilen yazı yeniden düzeltilebilir. Sohbet reddi kendi kanalında kalır.
+        // Klan adı yalnız ad yazısından gelen ve adla ilgili retlerde geri açılır.
+        public static bool TaslakKorunur(string tur,string kod,string bolum,bool yazidan) =>
+            tur=="chat.send" ? bolum!=null && bolum.StartsWith("sohbet:",StringComparison.Ordinal) :
+            yazidan && tur=="clan.create" && kod is "bad-name" or "name-taken";
+
         public static int Sayfa(string bolum,int ilk,int liste) => ilk/Kapasite(bolum,liste);
         public static int SonSayfa(int uzunluk,int adet) => Math.Max(0,(uzunluk-1)/adet);
     }

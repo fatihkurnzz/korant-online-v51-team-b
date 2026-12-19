@@ -179,6 +179,16 @@ static class CantaTest
         p["yakut"]=731;
         p["stones"][0]=79;
         var sirala=new CantaSirasi();
+        string[] sekmeAdlari={"Hepsi","Silah","Zırh","Takı","Boşta","Kuşanılı"};
+        Kontrol(CantaSirasi.FiltreSayisi==sekmeAdlari.Length,"Altı doğrudan tür sekmesi");
+        foreach(int i in new[]{5,2,4,1,3,0})
+        {
+            sirala.FiltreSec(i);
+            sirala.FiltreSec(-1);
+            sirala.FiltreSec(sekmeAdlari.Length);
+            Kontrol(sirala.SeciliFiltre==i && sirala.FiltreAdi==sekmeAdlari[i] &&
+                CantaSirasi.TurAdi(i)==sekmeAdlari[i] && sirala.SiraAdi=="Değer","Doğrudan tür seçimi");
+        }
         foreach(string adim in new[]{"bar","hunt","carsi","merchant"})
             Kontrol(sirala.SilahYolu(0,adim) && !sirala.SilahYolu(1,adim),"Silah yolu / "+adim);
         foreach(string adim in new string[]{null,"","equip","child","worm","chat"})
@@ -208,6 +218,9 @@ static class CantaTest
                 foreach(var r in liste["rows"].AsArray())
                 {
                     int id=(int)r["esyaId"];
+                    var kaynak=p["items"].AsArray().Single(x=>(int)x["id"]==id);
+                    Kontrol((int)r["arti"]==(int)kaynak["p"] &&
+                        ((int)r["yanAdet"]>0)==!string.IsNullOrEmpty((string)r["ozetYan"]),"Kart eşyası ve yan nitelik özeti");
                     Kontrol(id<=2 ? r["sat"]==null && r["parcala"]==null :
                         (int)JsonNode.Parse((string)r["sat"])["ids"][0]==id &&
                         (int)JsonNode.Parse((string)r["parcala"])["ids"][0]==id,"Filtrede satış koruması");

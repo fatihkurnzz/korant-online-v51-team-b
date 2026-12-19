@@ -584,6 +584,12 @@ function panel(p,key,now,data) {
           secim.parcalaBedeli=parcalaTeklifi(it);
         }
         const derece=gradeOf(it.b,it.g), taban=itemBase(it.b);
+        if(key==='canta' && !data.toplu) {
+          // Yalnız mevcut değerler. Örs tahmini ve tam karşılaştırma ayrıntıda kalır.
+          secim.arti=it.p;
+          secim.ozetYan=ESYA.subsOf(it).map(x=>ESYA.fmtSub(x)).join('  ·  ');
+          secim.setAdi=zirhSeti(taban)||'';
+        }
         Object.assign(secim,{ikon:it.b.replace(/:/g,'_'),takili:equipped.has(it.id),esyaId:it.id,gerek:taban.req||0,
           etkisiz:!!slot && !meetsRq(it,toplam),bagli:!!it.nt,setParcasi:!!zirhSeti(taban),yanAdet:ESYA.subCount(it),
           derece,nadirlik:GRADES[derece].name});

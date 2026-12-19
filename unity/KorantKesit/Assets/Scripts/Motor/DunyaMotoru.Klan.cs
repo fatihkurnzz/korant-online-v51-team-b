@@ -84,6 +84,8 @@ function klanBul(p,d,row,link) {
   if(!sayi) row(q?'Bu adla eşleşen klan yok.':ozel?'Bekleyen başvurun veya davetin yok.':'Henüz kendi halkından bir klan yok.');
   for(const x of gelen) if(!klanlar.some(c=>c.id===x.id)) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
   for(const x of klanlar) link(x.name+' · Tanıtım ve üyeler','klanKart:'+x.id);
+  // Web 'Klan Bul ve Kur' penceresiyle aynı: klansız oyuncu bu sayfadan da kurabilir (Oba Ateşi görevi bu sayfaya gelir).
+  if(!ozel && !p.clan && p.lvl>=UNLOCK.clan) row('Klan kur · '+CLAN.cost+' Akçe','Ad seç',null,'yaz:klan',CLAN.cost+' Akçe karşılığında klan kurulsun mu?');
   return ozel?'Başvurular ve davetler':'Klan bul';
 }
 

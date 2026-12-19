@@ -29,6 +29,24 @@ namespace Korant.Savas.Arayuz.Testler
         }
 
         [Test]
+        public void SimgeYalnizBagliEsyaIcin()
+        {
+            var s=new SonucBilgisi {Yerel=true,Zafer=true,CantaKimlikleri=new[]{2,0,3},
+                CantaSimgeleri=new[]{"j_ring_0","w_sword_0","a_priest_0_legs"}};
+            s.Esyalar.AddRange(new[]{"Yüzük","Çanta dolu","Etek"});
+            Assert.AreEqual("j_ring_0",s.CantaSimgesi(0));
+            Assert.AreEqual("a_priest_0_legs",s.CantaSimgesi(2));
+            foreach(int i in new[]{-1,1,3}) Assert.IsNull(s.CantaSimgesi(i));
+            s.Zafer=false;
+            Assert.IsNull(s.CantaSimgesi(0));
+            s.Zafer=true;
+            s.CantaSimgeleri[0]="../esya";
+            Assert.IsNull(s.CantaSimgesi(0));
+            s.CantaSimgeleri=new[]{"j_ring_0"};
+            Assert.IsNull(s.CantaSimgesi(0));
+        }
+
+        [Test]
         public void RaporOlmadanAcma()
         {
             var d=new SavasDokumu();

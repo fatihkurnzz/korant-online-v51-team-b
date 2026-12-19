@@ -10,7 +10,7 @@ namespace Korant.Sahne
         public Texture2D pazar;
         public string[] edran, volgar;
         SehirHaritasi rota;
-        GameObject al, harita, pencere, kart, suret, sonraki, otagTus;
+        GameObject al, harita, pencere, kart, suret, sonraki, kralDestan;
         readonly GameObject[] levha=new GameObject[12], hedef=new GameObject[3];
         readonly Text[] levhaAdi=new Text[12];
         Text yerAdi, bilgi;
@@ -52,7 +52,8 @@ namespace Korant.Sahne
                 hedef[i]=Tus(p,"Konum",.065f,.50f-i*.21f,.87f,.20f,()=>Git(n),()=>rota!=null && rota.Gidilir(n));
             }
             al=Tus(p,"Etkinlik seç",.41f,.06f,.53f,.21f,()=>Calistir(YashkaAc));
-            otagTus=Tus(p,"Otağ ve Hazine",.06f,.02f,.49f,.26f,()=>Ac("otag"));
+            // Web eşliği: Kral Otağı levhası Otağ ve Irk Hazinesi'ni, kral konuşması Destan'ı açar.
+            kralDestan=Tus(p,"Destan",.06f,.02f,.49f,.26f,()=>Ac("destan"));
             sonraki=Tus(p,"İleri",.59f,.02f,.35f,.26f,Replik);
             pencere.SetActive(false);
             harita.SetActive(false);
@@ -133,7 +134,7 @@ namespace Korant.Sahne
         void YerSec(int i)
         {
             var n=rota.Noktalar[i];
-            switch(n.Id) { case "pazar": case "k_hq": case "k_hazine": case "k_gorev": case "k_av": case "k_sancak": case "k_dukkan": Ac(n.Id); return; case "clanhq": Ac("destan"); return; case "han": case "ahir": case "zaferAniti": case "monument": case "karaborsa": case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
+            switch(n.Id) { case "pazar": case "k_hq": case "k_hazine": case "k_gorev": case "k_av": case "k_sancak": case "k_dukkan": Ac(n.Id); return; case "clanhq": Ac("otag"); return; case "han": case "ahir": case "zaferAniti": case "monument": case "karaborsa": case "merchant": case "c_silah": case "mine": case "anvil": case "iksir": case "wheel": Ac(n.Id); return; case "child": Ac("rehber"); return; }
             bool gecit=n.Id=="portal" || n.Id=="gate";
             bool kralMi=n.Id=="king";
             pencere.SetActive(true);
@@ -147,7 +148,7 @@ namespace Korant.Sahne
             bilgi.gameObject.SetActive(!gecit);
             suret.SetActive(kralMi);
             sonraki.SetActive(kralMi);
-            otagTus.SetActive(kralMi);
+            kralDestan.SetActive(kralMi);
             for(int j=0;j<3;j++)
             {
                 hedef[j].SetActive(gecit);

@@ -49,7 +49,7 @@ namespace Korant.Sahne
             Doldur();
         }
         [Serializable] class BagisSonucu { public int xp,nisan,lvl; public bool up; }
-        string alanTuru,kurulusOnayi;
+        string alanTuru,kurulusOnayi,yaziBasligi;
         GameObject yaz, olta, okuma, kartAc;
         Text mesajMetni;
         ScrollRect mesajKaydir;
@@ -163,6 +163,7 @@ namespace Korant.Sahne
             if(kitap) girdi.text=kitapAra.ara;
             else if(cokSatir || guc || arama) girdi.text=secim.uyari??"";
             konu.text=kitap?"Bölgede yaratık ara":s=="yaz:aday"?"Adaylık sözü · İsteğe bağlı":s=="yaz:ferman"?"Halkına ferman yaz":ulufe?"Ulufe tutarı · Akçe":s=="yaz:pazarAra"?"Eşya adı ara":s=="yaz:klanAra"?"Klan adı ara":guc?"En düşük başvuru gücü":fiyat?"Satış fiyatı · Akçe":s=="yaz:klan"?"Klan adı":icerik.baslik;
+            yaziBasligi=konu.text;
             // Calistir, işlem bitene kadar CanvasGroup girişini kilitler.
             odakBekliyor=true;
         }
@@ -223,6 +224,7 @@ namespace Korant.Sahne
                 var h=ToplulukSorgusu.Hedef(alanTuru.Substring(4));
                 x.komut=JsonUtility.ToJson(new KisaMesaj{ch=h.kanal,to=h.alici,text=s});
             }
+            x.taslak=true;
             yaz.SetActive(false);
             if(string.IsNullOrEmpty(x.uyari)) await Uygula(x);
             else OnayIste(x);

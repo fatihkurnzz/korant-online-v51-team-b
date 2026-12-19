@@ -213,7 +213,9 @@ function kusatma(p,c,now,row) {
   const acik=hisarOpen(now)!=null;
   const hak=Math.max(0,acik?HISAR.tries-(p.weekly.hisar||0):3-(p.weekly.siege||0));
   const tur=acik?'Hisar kuşatması':'Haftalık saldırı';
-  const engel=p.lvl<UNLOCK.siege?'Sv. '+UNLOCK.siege:!hak?'Hak bitti':'';
+  // Diğer etkinlik girişleriyle aynı kilit gerekçeleri: savaş, nöbet ve keşif sürerken kural girişi reddeder.
+  const engel=p.lvl<UNLOCK.siege?'Sv. '+UNLOCK.siege:p.battle?'Savaş sürüyor':nobetLocked(p,now)?'Nöbet sürüyor':
+    kesifActive(p,now)?'Keşif sürüyor':!hak?'Hak bitti':'';
   row(tur+' · '+hak+' hak',engel||'Savaş',engel?null:{type:'battle.start',mode:'siege'},'',
     tur+' için 1 hak kullanılsın mı? Kalan hak '+hak+'.');
   row('Hisar · '+c.siege+' klan puanı · '+RULES.siege.waves+' dalga');
@@ -580,7 +582,10 @@ function topluluk(p,key,now,row,link,data) {
       return 'Klan görevleri';
     case 'k_av': {
       const av=HUNT_DIFF[data.hunt.diff];
-      row('Oba Avı · '+av.name,data.bossUsed?'Hak bitti':'Savaş',data.bossUsed?null:{type:'battle.start',mode:'clanboss'},'',
+      // Kuşatma satırıyla aynı kilit gerekçeleri. Kural savaş, nöbet ve keşif sürerken girişi reddeder.
+      const obaEngel=p.battle?'Savaş sürüyor':nobetLocked(p,now)?'Nöbet sürüyor':kesifActive(p,now)?'Keşif sürüyor':
+        data.bossUsed?'Hak bitti':'';
+      row('Oba Avı · '+av.name,obaEngel||'Savaş',obaEngel?null:{type:'battle.start',mode:'clanboss'},'',
         av.name+' · Tepegöz için günlük av hakkı kullanılsın mı?');
       const {tier,claimed}=data, kilit=data.me.fresh && !(c.members.find(m=>m.me)?.dmg>0);
       const kalan=CLAN.tiers[tier];
