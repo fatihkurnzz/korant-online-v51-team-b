@@ -423,7 +423,8 @@ function panel(p,key,now,data) {
     if(data.mode==='stage') {
       // Satır sırasını koru. Dönüşen ödül veya aynı adlı eski eşya için bağlantı kurma.
       const cantaKimlikleri=(data.loot||[]).map(x=>data.win?odulEsyaId(p,x):0);
-      return sun({satirlar:odulSatirlari(data),cantaKimlikleri,...seferSonucu(p,data)});
+      const cantaSimgeleri=cantaKimlikleri.map((id,i)=>id?data.loot[i].b.replace(/:/g,'_'):'');
+      return sun({satirlar:odulSatirlari(data),cantaKimlikleri,cantaSimgeleri,...seferSonucu(p,data)});
     }
     let puan='';
     if(data.mode==='arena') puan='Meydan · '+(data.rating>0?'+':'')+data.rating+' puan · Toplam '+p.arena.rating;

@@ -17,6 +17,17 @@ namespace Korant.Savas.Arayuz
         public long Akce = -1;
         public readonly List<string> Esyalar = new List<string>();
         public int[] CantaKimlikleri;
+        public string[] CantaSimgeleri;
+
+        public string CantaSimgesi(int no)
+        {
+            if(CantaKimligi(no)==0 || CantaSimgeleri?.Length!=Esyalar.Count) return null;
+            var ad=CantaSimgeleri[no];
+            if(string.IsNullOrEmpty(ad))return null;
+            foreach(char c in ad)
+                if(!(c>='a' && c<='z' || c>='A' && c<='Z' || c>='0' && c<='9' || c=='_' || c=='-'))return null;
+            return ad;
+        }
 
         public int CantaKimligi(int no)
         {

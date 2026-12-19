@@ -13,7 +13,7 @@ namespace Korant.Sahne
     public sealed partial class YerelGiris
     {
         [Serializable] class Odul { public int stars, xp, chapter; public long akce; public bool first, win; }
-        [Serializable] class Ganimet { public string[] satirlar; public int[] cantaKimlikleri; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; public SavasDokumu dokum; }
+        [Serializable] class Ganimet { public string[] satirlar,cantaSimgeleri; public int[] cantaKimlikleri; public string puan,ayrinti,kazanan,tekrar,devam; public bool berabere,kismi; public SavasDokumu dokum; }
         static Sprite SavasPortresi(Texture2D doku,float x,float y,float boy)
         {
             var alan=new Rect(Mathf.Clamp(x-boy/2,0,doku.width-boy),Mathf.Clamp(y-boy/2,0,doku.height-boy),boy,boy);
@@ -151,6 +151,7 @@ namespace Korant.Sahne
                             Baslik=baskin?"BASKIN BİTTİ":ganimet.kismi?"KISMİ TAMAMLAMA":null,
                             Berabere=ganimet.berabere, Ek=ganimet.puan,
                             Yerel=true, Tekrar=tekrar, Devam=devam, Dokum=ganimet.dokum,
+                            CantaSimgeleri=ganimet.cantaSimgeleri,
                             CantaKimlikleri=kayit.SeferKarti!=null && odul.win?ganimet.cantaKimlikleri:null,
                             Zafer=baskin || kazanan=="A", Yildiz=odul.stars, Akce=odul.akce,
                             AkceNot=destanBolum>0 && !odul.first?"Tekrar · Ödül yok":

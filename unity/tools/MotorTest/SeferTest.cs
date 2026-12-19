@@ -45,11 +45,15 @@ static class SeferTest
             new {t="item",b="j:ring:0",id=3,g=0,donustu=new {g=0,tas=1,akce=20}},
             new {t="item",b="j:ring:0",g=1,id=4},new {t="item",b="w:sword:0",g=0,id=5},
             new {t="item",b="j:ring:0",g=0,id=120},new {t="item",b="j:ring:0",g=0,id=121}};
-        int[] Baglar(bool win)=>JsonNode.Parse(m.Menu(odulCantasi.ToJsonString(),"savasOdulu",saat.Simdi,
-            JsonSerializer.Serialize(new {mode="stage",tier=0,stage="1-1",win,loot=oduller})))["cantaKimlikleri"].Deserialize<int[]>();
+        JsonNode GanimetKarti(bool win)=>JsonNode.Parse(m.Menu(odulCantasi.ToJsonString(),"savasOdulu",saat.Simdi,
+            JsonSerializer.Serialize(new {mode="stage",tier=0,stage="1-1",win,loot=oduller})));
+        int[] Baglar(bool win)=>GanimetKarti(win)["cantaKimlikleri"].Deserialize<int[]>();
+        string[] Simgeler(bool win)=>GanimetKarti(win)["cantaSimgeleri"].Deserialize<string[]>();
         string oncekiDepo=m.DepoJson();
         Bekle(Baglar(true).SequenceEqual(new[]{1,0,120,0,0,0,0,0,0}) &&
             Baglar(false).All(id=>id==0),"Ödül sırası, taş, dönüşen ve bağlı eşya kimliği");
+        Bekle(Simgeler(true).SequenceEqual(new[]{"j_ring_0","","j_ring_0","","","","","",""}) &&
+            Simgeler(false).All(string.IsNullOrEmpty),"Ödül simgesi geçerli çanta bağlantısını izler");
         yuzukler[1]["id"]=1;
         Bekle(Baglar(true)[0]==0,"Çift kimliğe çanta bağlantısı");
         yuzukler[1]["id"]=2;

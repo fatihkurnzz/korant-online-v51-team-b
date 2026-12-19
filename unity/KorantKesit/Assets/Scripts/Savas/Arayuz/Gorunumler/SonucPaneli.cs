@@ -198,6 +198,36 @@ namespace Korant.Savas.Arayuz
             }
         }
 
+        RawImage _ganimetSimgesi;
+
+        // Aynı adlı eşyalarda simgeyi yalnızca geçerli çanta bağlantısı belirler.
+        void SimgeyiGoster(HudParcasi etiket)
+        {
+            if(_ganimetSimgesi)
+            {
+                _ganimetSimgesi.texture=null;
+                _ganimetSimgesi.enabled=false;
+            }
+            KartAlani(etiket,48,10);
+            var ad=_son.CantaSimgesi(_odulNo);
+            if(ad==null || !(etiket.Rt.parent is RectTransform kart))return;
+            var resim=Resources.Load<Texture2D>("KorantEsya/"+ad);
+            if(!resim)return;
+            if(!_ganimetSimgesi)
+            {
+                var go=new GameObject("GanimetSimgesi",typeof(RectTransform));
+                go.layer=kart.gameObject.layer;
+                go.transform.SetParent(kart,false);
+                _ganimetSimgesi=go.AddComponent<RawImage>();
+                _ganimetSimgesi.raycastTarget=false;
+            }
+            float boy=Mathf.Min(84f,kart.rect.height*.34f);
+            SolUst(_ganimetSimgesi.rectTransform,(kart.rect.width-boy)*.5f,38,boy,boy);
+            _ganimetSimgesi.texture=resim;
+            _ganimetSimgesi.enabled=true;
+            KartAlani(etiket,40+boy,16);
+        }
+
         void OduluYaz()
         {
             SeciliGanimet=0;
@@ -215,6 +245,7 @@ namespace Korant.Savas.Arayuz
                     if(SeciliGanimet>0) yazi+=" · #"+SeciliGanimet;
                 }
             }
+            SimgeyiGoster(p);
             if(n>1) yazi+="\n"+(_odulNo+1)+"/"+n+" · Sonraki için dokun";
             p.Yazi.alignment=TMPro.TextAlignmentOptions.Center;
             p.Yazi.textWrappingMode=TMPro.TextWrappingModes.Normal;
@@ -231,6 +262,7 @@ namespace Korant.Savas.Arayuz
 
         public void Ac(SonucBilgisi s)
         {
+            if(_ganimetSimgesi)_ganimetSimgesi.enabled=false;
             SeciliGanimet=0;
             if(_son!=s || _odulNo>=s.Esyalar.Count) _odulNo=0;
             _son=s;
