@@ -131,7 +131,7 @@ namespace Korant.Savas
             HavuzAnahtari = havuzAnahtari;
             _pivot = pivot;
             _model = model;
-            if(model && (cozum.Donanim!=null || cozum.Sinif.Adres!=null))
+            if(model && (cozum.Donanim!=null || cozum.Sinif.Adres!=null || cozum.Insansi.yol!=null))
                 _adim=HamleAdimi.Kur(model);
             _canCapasi = canCapasi;
             // Kısa kılıç düzeninde Sinif.Adres boş kalır. Pelerinli gövdeyi gerçek ağından bul.
