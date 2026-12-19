@@ -78,6 +78,7 @@ namespace Korant.Motor
         public Task<string> AdOner(long id,string halk,string cins,string ad,uint tohum)
             => Sirala(id,()=>motor.AdOner(halk,cins,ad,tohum));
 
+        public Task<string> KaideJson(long id,int oyuncu) => Sirala(id,()=>motor.KaideJson(oyuncu));
         public Task<string> GorunusJson(long id) => Sirala(id, motor.GorunusJson);
 
         public Task<(int bildirim,int haber)> MerkezSayilari(long id,int oyuncu,long zaman,uint tohum) =>

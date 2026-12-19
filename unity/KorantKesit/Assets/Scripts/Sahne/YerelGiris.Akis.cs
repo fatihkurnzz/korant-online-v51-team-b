@@ -89,6 +89,7 @@ namespace Korant.Sahne
             if (kapandi || !dunya.Guncel(istek)) return;
             form.SetActive(false);
             yuvalar.SetActive(false);
+            KaideKapat();
             kisi.enabled=false;
             HaritaAc(orman || acik!=null ? null : p);
             ses.Muzik(orman?"m03_acik_dunya_kesif":halk==1?"m02_kragmir_baskent":"m01_elentha_baskent");

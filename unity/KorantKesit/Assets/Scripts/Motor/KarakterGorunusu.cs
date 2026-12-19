@@ -19,6 +19,7 @@ namespace Korant.Motor
     public sealed class GorunusSecenekleri
     {
         public KarakterGorunusu ilk;
+        public DonanimParcasi[] baslangic;
         public int[] hair, beard;
         public string[] hairColor, eyeColor, skin;
         public string[] sacAdi, sakalAdi, sacRengi, gozRengi, tenRengi;

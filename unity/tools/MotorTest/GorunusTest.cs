@@ -43,6 +43,11 @@ static class GorunusTest
             foreach(var s in katalog.secimler)
             {
                 var g=s.Taslak();
+                string[] silahlar=g.cls switch {
+                    "warrior"=>Array.Empty<string>(), "rogue"=>new[]{"w:dagger:0","w:dagger:0"},
+                    "priest"=>new[]{"w:mace:0","w:shield:0"}, "mage"=>new[]{"w:staff:0"},
+                    _=>throw new Exception(g.cls)};
+                Bekle(s.baslangic.Select(x=>x.taban).SequenceEqual(silahlar),"Başlangıç "+g.cls);
                 Bekle(s.hair.Contains(g.hair) && s.beard.Contains(g.beard) && s.skin.Contains(g.skin)
                     && s.hairColor.Contains(g.hairColor) && s.eyeColor.Contains(g.eyeColor),"Varsayılan");
                 Bekle(s.sacAdi.Length==s.hair.Length && s.sakalAdi.Length==s.beard.Length &&
@@ -118,6 +123,12 @@ static class GorunusTest
                 await dunya.Kapat();
                 dunya=await YerelDunya.Ac(kok,mod);
                 ekran=dunya.YeniEkran();
+                var beklenen=kartlar[id];
+                var donanim=JsonSerializer.Deserialize<DonanimPlani>(await dunya.KaideJson(ekran,int.Parse(id)),Alanlar);
+                Bekle(donanim.halk==beklenen.race && donanim.sinif==beklenen.cls && donanim.cins==beklenen.gender,"Kaide kimliği");
+                var acilis=katalog.Bul(beklenen.race,beklenen.cls,beklenen.gender).baslangic;
+                Bekle(acilis.Length==donanim.mevcut.Length && acilis.All(a=>donanim.mevcut.Any(x=>x.taban==a.taban &&
+                    x.yuva==a.yuva && x.arti==a.arti && x.id>0)),"Kaide gerçek donanımı "+id);
                 var liste=await Hesap("char.list",new {});
                 Bekle(liste.GetProperty("cur").GetString()==id && liste.GetProperty("chars").GetArrayLength()==3,
                     "Seçili yuva");

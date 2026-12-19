@@ -40,7 +40,7 @@ namespace Korant.Sahne
         DonanimParcasi[] beklenen;
 
         public void Ac(SinifGorselHaritasi harita,DonanimPlani plan,ErisimAyarlari ayar,Action yedek,
-            MonoBehaviour sahip,Action hazir)
+            MonoBehaviour sahip,Action hazir,bool saydam=false)
         {
             Kapat();
             katman=LayerMask.NameToLayer("Preview");
@@ -66,7 +66,7 @@ namespace Korant.Sahne
             kamera.transform.localRotation=Quaternion.Euler(0,180,0);
             kamera.orthographic=true;
             kamera.farClipPlane=7;
-            kamera.backgroundColor=new Color(.045f,.061f,.09f,1f);
+            kamera.backgroundColor=saydam?Color.clear:new Color(.045f,.061f,.09f,1f);
             kamera.clearFlags=CameraClearFlags.SolidColor;
             kamera.allowMSAA=false;
             kamera.allowHDR=false;

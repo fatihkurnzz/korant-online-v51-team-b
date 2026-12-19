@@ -70,6 +70,8 @@ namespace Korant.Motor
         // Önyükleme modülü. GameError → {ok:false,…} zarfı; başka her hata (kural hatası değil, gerçek kusur) C#'a istisna olarak çıkar.
         const string KopruKaynagi = WebKaynagi + TakvimKaynagi + RaporKaynagi + KlanKaynagi + OtagKaynagi + PazarKaynagi + SiralamaKaynagi + YeminKaynagi + ZaferKaynagi + OcakKaynagi + ZindanKaynagi + ToplulukKaynagi + DiyarKaynagi + MekanKaynagi + DukkanKaynagi + SeferKaynagi + NobetKaynagi + EsyaAdlariKaynagi + KitapKaynagi + KoleksiyonKaynagi + BasarimKaynagi + MenuKaynagi + @"
 import { dispatch } from './world.js';
+import { STARTER_GEAR, STARTER_PLUS } from './state.js';
+import { minPlus as kaideAltSinir } from './items.js';
 import { charOp, nameIssue, charNameFree } from './account.js';
 import { rollNames } from './ad-zar.js';
 import { LOOK_RACES, LOOK_GENDERS, lookOptions, lookDefault, hairName, beardName, colorName } from './gorunus.js';
@@ -114,7 +116,9 @@ const K = Object.freeze({
     const secimler=[];
     for(const race of LOOK_RACES) for(const cls of CLASS_KEYS) for(const gender of LOOK_GENDERS) {
       const {hair,beard,hairColor,eyeColor,skin}=lookOptions(race,gender);
-      secimler.push({ilk:lookDefault(race,cls,gender), hair,beard,hairColor,eyeColor,skin,
+      // Sıra numaraları yalnız sunumdadır. Depoya örnek eşya yazılmaz.
+      const baslangic=STARTER_GEAR[cls].map((taban,i)=>({yuva:i?'wl':'wr',id:i+1,taban,arti:Math.max(kaideAltSinir(taban),STARTER_PLUS[taban]||0)}));
+      secimler.push({ilk:lookDefault(race,cls,gender),baslangic, hair,beard,hairColor,eyeColor,skin,
         sacAdi:hair.map(hairName), sakalAdi:beard.map(beardName),
         sacRengi:hairColor.map(colorName), gozRengi:eyeColor.map(colorName), tenRengi:skin.map(colorName)});
     }
@@ -157,6 +161,14 @@ const K = Object.freeze({
     s.load(d);
     store = s;
     return true;
+  },
+  // Seçim ekranı yalnız görünümü okur. Ping, göç veya kuşanma yapmaz.
+  async kaide(id) {
+    const p=(await store.byId(id))?.state;
+    if(!p?.char || !p.heroes?.h0?.eq || !Array.isArray(p.items)) return null;
+    const g=yerelGorunus(p), eq=p.heroes.h0.eq;
+    if(!g || SLOT_KEYS.some(k=>eq[k]!=null && !p.items.some(it=>it.id===eq[k]))) return null;
+    return JSON.stringify({halk:g.race,sinif:g.cls,cins:g.gender,gorunus:g,mevcut:donanimDizisi(p,eq),secimler:[]});
   },
   async oyuncu(id) { const r = await store.byId(id); return r ? JSON.stringify(r.state) : null; },
   hesaplar() { return Object.keys(CALC).filter(k => typeof CALC[k] === 'function'); },
@@ -217,6 +229,12 @@ globalThis.KorantDunya = K;
         internal string AdSorun(string ad) => Bekle("adSorun",null,new JsString(ad)).AsString();
         internal string AdOner(string halk,string cins,string ad,uint tohum) =>
             Bekle("adOner",null,new JsString(halk),new JsString(cins),new JsString(ad),JsNumber.Create(tohum)).AsString();
+
+        internal string KaideJson(int oyuncuId)
+        {
+            var v=Bekle("kaide",null,JsNumber.Create(oyuncuId));
+            return v.IsString()?v.AsString():null;
+        }
 
         public string GorunusJson() => Cagir("gorunus").AsString();
 

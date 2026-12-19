@@ -26,6 +26,8 @@ namespace Korant.Sahne
         long ekran;
         RectTransform alan;
         RawImage fon, kisi;
+        DonanimVitrini kaide;
+        int kaideSurumu;
         Text durum, isim;
         InputField ad;
         GameObject form, yuvalar;
@@ -107,6 +109,13 @@ namespace Korant.Sahne
             // Sığdırma yalnız kahramana ayrılmış kutunun içinde yapılır.
             var kutu = Alan(alan,"Kaide",.265f,.145f,.47f,.74f);
             kisi.transform.SetParent(kutu,false);
+            // Kemer, duvar ve ışıklar eski fonda kalır. Yalnız kaideyi çiz.
+            var model=Alan(kutu,"Kaide modeli",0,.065f,1,.935f).gameObject;
+            var resim=model.AddComponent<RawImage>();
+            resim.enabled=false;
+            resim.raycastTarget=false;
+            kaide=model.AddComponent<DonanimVitrini>();
+            model.SetActive(false);
             isim = Yazi(alan,"Korant Online",.15f,.89f,.7f,.1f,38,true);
             durum = Yazi(alan,"Dünya yükleniyor…",.05f,.005f,.9f,.067f,22);
             tuslar = Alan(alan,"İşlemler",0,0,1,1).gameObject.AddComponent<CanvasGroup>();
@@ -210,8 +219,56 @@ namespace Korant.Sahne
             fon.uvRect = new Rect((1-w)/2,(1-h)/2,w,h);
         }
 
-        void Ciz()
+        void KaideKapat()
         {
+            kaideSurumu++;
+            if(kaide)kaide.gameObject.SetActive(false);
+        }
+
+        async Task KaideGoster(string kart)
+        {
+            int s=kaideSurumu;
+            long id=ekran;
+            bool Guncel()=>!kapandi && s==kaideSurumu && id==ekran && dunya.Guncel(id) && kaide;
+            if(gorunus==null || !savasGorselleri || !Guncel())return;
+            var g=gorunus.Kopya();
+            try
+            {
+                // Hızlı tuş geçişlerinde yalnız son seçimi yükle.
+                await Task.Yield();
+                if(!Guncel())return;
+                DonanimPlani plan;
+                if(form.activeSelf)
+                {
+                    plan=new DonanimPlani{halk=g.race,sinif=g.cls,cins=g.gender,
+                        gorunus=g,mevcut=ayarlar.baslangic??Array.Empty<DonanimParcasi>(),secimler=Array.Empty<DonanimSecimi>()};
+                }
+                else
+                {
+                    if(!int.TryParse(kart,out int pid))return;
+                    string json=await dunya.KaideJson(id,pid);
+                    if(!Guncel() || string.IsNullOrEmpty(json))return;
+                    plan=JsonUtility.FromJson<DonanimPlani>(json);
+                    if(plan==null || plan.halk!=g.race || plan.sinif!=g.cls || plan.cins!=g.gender)return;
+                }
+                kaide.gameObject.SetActive(true);
+                kaide.Ac(savasGorselleri,plan,erisim,
+                    ()=>{ if(Guncel())kisi.enabled=true; },this,
+                    ()=>{ if(Guncel())kisi.enabled=false; },true);
+                kaide.Goster(plan.mevcut);
+            }
+            catch(Exception e)
+            {
+                if(!Guncel())return;
+                KaideKapat();
+                kisi.enabled=true;
+                Debug.LogWarning("Kaide önizlemesi "+e.GetType().Name);
+            }
+        }
+
+        void Ciz(string kart=null)
+        {
+            KaideKapat();
             Fon();
             kisi.enabled = form.activeSelf || liste.chars.Length > 0;
             if(form.activeSelf) SecimleriGoster();
@@ -220,6 +277,7 @@ namespace Korant.Sahne
             kisi.texture = t;
             kisi.GetComponent<AspectRatioFitter>().aspectRatio = (float)t.width/t.height;
             foreach (var f in yenile) f();
+            _=KaideGoster(kart);
         }
 
         void Goster(bool yeni)
@@ -265,7 +323,7 @@ namespace Korant.Sahne
                 if (halk<0 || sinif<0) throw new InvalidDataException("Bilinmeyen kahraman");
                 gorunus=gorunusler.Bul(aktif.race,aktif.cls,cins==1?"f":"m").KartResmi(aktif.look);
             }
-            Ciz();
+            Ciz(aktif?.id);
             int i=0;
             foreach(var kart in liste.chars)
                 satirlar.Add(Tus(yuvalar.transform,kart.name+" · Sv. "+kart.lvl,.72f,.67f-.16f*i++,.25f,.15f,
