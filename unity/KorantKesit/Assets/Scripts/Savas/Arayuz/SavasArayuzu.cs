@@ -95,6 +95,7 @@ namespace Korant.Savas.Arayuz
         bool _sonucBekliyor;
         float _sonucSayac;
         SonucBilgisi _bekleyenSonuc;
+        bool _ornekSonuc;
 
         public SavasHudModeli Model => _model;
         internal KurulumMetaIcerigi EtkiMetasi => _meta;
@@ -205,7 +206,11 @@ namespace Korant.Savas.Arayuz
                 _kontrol.OtoIksirTiklandi += OtoIksirDegistir;
             }
 
-            if (_sonuc != null) _sonuc.DugmeTiklandi += no => sonucDugmesi.Invoke(no);
+            if (_sonuc != null) _sonuc.DugmeTiklandi += no =>
+            {
+                if (_ornekSonuc && (no==3 || no==-1)) _sonuc.Goster(false);
+                sonucDugmesi.Invoke(no);
+            };
             if (_olcekleyici != null) _olcekleyici.Degisti += OlcekDegisti;
             if (_vinyet != null) _vinyet.Ac(null, 0f);
             _otoIksir = PlayerPrefs.GetInt("dd_autopot", 1) != 0; // web PREF dd_autopot (varsayılan açık)
@@ -517,9 +522,16 @@ namespace Korant.Savas.Arayuz
         {
             SecimiKapat();
             if (sonuc == null) return;
-            _bekleyenSonuc = SonucSaglayici?.Invoke(sonuc) ?? new SonucBilgisi {
-                Zafer = sonuc.OyuncuKazandi, Berabere = sonuc.Kazanan == "D"
-            };
+            _bekleyenSonuc = SonucSaglayici?.Invoke(sonuc);
+            _ornekSonuc = _bekleyenSonuc == null;
+            // Ödülsüz sahne tekrarında tasarım örneğinin üç yıldızlı
+            // seferi ve etkin olmayan iki Tekrar düğmesi görünmesin.
+            if (_ornekSonuc)
+                _bekleyenSonuc = new SonucBilgisi {
+                    Zafer=sonuc.OyuncuKazandi, Berabere=sonuc.Kazanan=="D",
+                    Yerel=true, Yildiz=0, AltYazi="Savaş kaydı · Ödül verilmez",
+                    Akce=0, Deneyim="—", SehirAdi="Kapat"
+                };
             string durum = _bekleyenSonuc.Berabere ? "beraberlik" : _bekleyenSonuc.Zafer ? "zafer" : "yenilgi";
             if (_bitisKarti != null && string.IsNullOrEmpty(_bekleyenSonuc.Baslik))
             {
