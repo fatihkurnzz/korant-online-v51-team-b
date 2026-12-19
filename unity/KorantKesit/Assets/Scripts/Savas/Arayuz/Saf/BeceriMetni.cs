@@ -2,6 +2,11 @@ namespace Korant.Savas.Arayuz
 {
     public static class BeceriMetni
     {
+        // wt savaşın hasar sınıfıdır. Açıkça boş bir sağ elde yalnızca
+        // görünen adı değiştir. Eski kayıtta wm yoksa kayıtlı adı koru.
+        public static string GorunenAd(string id,string ad,string silahModeli,string silahTipi)
+            => id=="w_basic" && silahModeli=="none" && string.IsNullOrEmpty(silahTipi) ? "Yumruk" : ad;
+
         public static string Baslik(string oyuncu,string ad,int mana)
         {
             string baslik=string.IsNullOrWhiteSpace(oyuncu) ? ad : oyuncu+" — "+ad;

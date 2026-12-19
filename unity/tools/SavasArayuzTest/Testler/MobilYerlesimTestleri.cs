@@ -6,6 +6,17 @@ namespace Korant.Savas.Arayuz.Testler
 {
     public class MobilYerlesimTestleri
     {
+        [TestCase("w_basic","none","","Yumruk")]
+        [TestCase("w_basic","none",null,"Yumruk")]
+        [TestCase("w_basic",null,null,"Kılıç Darbesi")]
+        [TestCase("w_basic","sword","sword","Kılıç Darbesi")]
+        [TestCase("w_basic","none","sword","Kılıç Darbesi")]
+        [TestCase("w_ozel","none","","Kılıç Darbesi")]
+        public void TemelSaldiriYalnizBosEldeDegisir(string id,string model,string tip,string beklenen)
+        {
+            Assert.AreEqual(beklenen,BeceriMetni.GorunenAd(id,"Kılıç Darbesi",model,tip));
+        }
+
         static void Iceride(Dikdortgen alan,Dikdortgen r,string ad)
         {
             Assert.IsTrue(r.g>0 && r.yuk>0 && r.x>=alan.x-.1f && r.y>=alan.y-.1f &&

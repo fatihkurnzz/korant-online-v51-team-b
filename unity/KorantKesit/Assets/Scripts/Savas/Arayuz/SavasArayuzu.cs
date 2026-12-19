@@ -654,6 +654,7 @@ namespace Korant.Savas.Arayuz
             }
 
             if (temel < 0 && istek.Beceriler.Count > 0) temel = 0;
+            var sablon = _gorunumler.TryGetValue(istek.BirimId,out var gorunen) && gorunen ? gorunen.Sablon : null;
             int yuva = 0;
             for (int i = -1; i < istek.Beceriler.Count && yuva < _yuvaVerisi.Length; i++)
             {
@@ -663,7 +664,8 @@ namespace Korant.Savas.Arayuz
                 _yuvaVerisi[yuva] = new BeceriYuvaVerisi
                 {
                     Id = s.Id,
-                    Ad = _yerelKayit==null && _meta != null ? _meta.BeceriAdi(istek.BirimId, s.Id, s.Ad) : s.Ad,
+                    Ad = _yerelKayit==null && _meta != null ? _meta.BeceriAdi(istek.BirimId, s.Id, s.Ad) :
+                        BeceriMetni.GorunenAd(s.Id,s.Ad,sablon?.SilahModeli,sablon?.SilahTipi),
                     MpBedeli = (int)Math.Round(s.MpBedeli),
                     Bekleme = s.Bekleme,
                     Kullanilabilir = s.Kullanilabilir,
