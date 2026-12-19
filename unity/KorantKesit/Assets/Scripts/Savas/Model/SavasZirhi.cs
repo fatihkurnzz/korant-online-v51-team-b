@@ -67,6 +67,33 @@ namespace Korant.Savas
         {
             if(plan.mevcut==null || plan.mevcut.Length>13)return;
             var yuzeyler=model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            // Paylaşılan kumaşı sınıfa göre boya. Yüze, saça, ele ve kaynaktaki
+            // ortak malzemeye dokunulmaz. Giyilen zırh bu tabanın üstüne uygulanır.
+            if(adres=="modeller/ElenthaSifaci.glb" && plan.sinif is "mage" or "rogue")
+            {
+                var ton0=plan.sinif=="mage"?new Color(.26f,.58f,1.36f):new Color(.20f,.44f,.50f);
+                var boyalar=new Dictionary<Material,Material>();
+                foreach(var r in yuzeyler)
+                {
+                    if(!r.sharedMesh || Alan(r) is not ("chest" or "legs"))continue;
+                    var mal=r.sharedMaterials;
+                    for(int i=0;i<mal.Length;i++)
+                    {
+                        var m=mal[i];
+                        if(!m)continue;
+                        if(!boyalar.TryGetValue(m,out var yeni))
+                        {
+                            yeni=new Material(m){name=plan.sinif+" / "+m.name};
+                            SavasMalzemeleri.RenkVer(yeni,SavasMalzemeleri.RenkOku(m)*ton0);
+                            if(yeni.HasProperty("emissiveFactor"))
+                                yeni.SetColor("emissiveFactor",m.GetColor("emissiveFactor")*ton0);
+                            boyalar.Add(m,yeni);sahip.Add(yeni);
+                        }
+                        mal[i]=yeni;
+                    }
+                    r.sharedMaterials=mal;
+                }
+            }
             var kaplama=new Dictionary<(Material,string),Material>();
             foreach(var e in plan.mevcut)
             {

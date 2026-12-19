@@ -111,6 +111,8 @@ def denetle(ad,p,t):
         for h in y+np.array([-.033,0,.033]):
             k=(a[:,1]<h)!=(b[:,1]<h)
             c=a[k]+(b[k]-a[k])*((h-a[k,1])/(b[k,1]-a[k,1]))[:,None]
+            # Kalkan gövdesinin gerisindeki merkez tutamak.
+            if ad.endswith('_shield'):c=c[c[:,2]<.045]
             w=c[:,[0,2]]
             en=np.ptp(w,axis=0)
             kayma=np.linalg.norm((w.max(0)+w.min(0))*.5)
@@ -253,6 +255,9 @@ def tek_el(ad):
     return np.asarray(v)*.001,np.asarray(t),np.array(k)
 
 def hazirla(ad,b,tablo):
+    if ad in ('chitin_shield','dread_shield'):
+        from siper import siper
+        return siper(ad,renk)
     if ad in ('lobo_hammer','dark_vane'):return tek_el(ad)
     if ad in ('wood_staff','elixir_staff','oasis_staff'):return asa(ad)
     p,t=oku(b)

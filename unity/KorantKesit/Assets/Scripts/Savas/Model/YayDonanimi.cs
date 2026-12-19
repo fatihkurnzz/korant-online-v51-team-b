@@ -91,6 +91,43 @@ namespace Korant.Savas
                 var m=ag.Yap(ad);
                 aglar.Add(m);return m;
             }
+            // Kadın iskeletinde özgün sadak var. Diğer iki avcıda okları sırt
+            // kemiğinde taşı, yaya bağlama. Arbalet oklarının gövdesi daha kısa.
+            if(adres=="modeller/ElenthaSifaci.glb" || adres=="modeller/KragmirAvci.glb")
+            {
+                var sirt=ModelKurucu.SonekleBul(bg.transform,"Spine2");
+                if(sirt)
+                {
+                    bool ocak=adres.Contains("Kragmir");
+                    var kutu=new Ag();
+                    float h=yatay?.32f:.49f;
+                    kutu.Kesit(3,x,(-h*y,.04f),((.024f-h)*y,.057f),(-h*.60f*y,.063f),
+                        (-.047f*y,.072f),(-.004f*y,.073f));
+                    kutu.Kesit(1,x,(-h*y,.051f),((.013f-h)*y,.062f),((.057f-h)*y,.061f));
+                    kutu.Kesit(2,x,(-.071f*y,.073f),(-.063f*y,.078f),(-.055f*y,.073f));
+                    kutu.Kesit(2,x,(-.026f*y,.073f),(-.014f*y,.079f),(Vector3.zero,.077f));
+                    kutu.Kesit(1,x,(.001f*y,.069f),(.004f*y,.069f));
+                    for(int i=0;i<5;i++)
+                    {
+                        float d=2*Mathf.PI*i/5;
+                        var yan=x*Mathf.Cos(d)+z*Mathf.Sin(d);
+                        var sap=.04f*yan;
+                        var uc=sap+(yatay?.14f:.215f)*(y+.21f*yan)+y*(.014f*(i%3));
+                        kutu.Kesit(3,x,(sap,.006f),(uc,.006f));
+                        for(int j=0;j<3;j++)
+                        {
+                            var kanat92=Quaternion.AngleAxis(j*120f,y)*yan;
+                            var en92=Vector3.Cross(y,kanat92);
+                            kutu.Kesit(ocak?2:0,en92,(uc-y*.089f-yan*.018f,.004f),
+                                (uc-y*.04f-yan*.008f+kanat92*.009f,.010f),(uc-y*.011f+kanat92*.009f,.006f));
+                        }
+                    }
+                    var o=Parca("Sadak",Yap("Sadak",kutu));
+                    o.SetParent(sirt,false);
+                    o.localPosition=ocak?new Vector3(.159f,.172f,-.303f):new Vector3(.145f,.206f,-.217f);
+                    o.localRotation=Quaternion.Euler(-4f,0,-33f);
+                }
+            }
             var orta=new Ag();
             orta.Kesit(3,x,(-.136f*y,.027f),(-.085f*y,.021f),(.085f*y,.021f),(.136f*y,.027f));
             foreach(float s in new[]{-1f,1f})

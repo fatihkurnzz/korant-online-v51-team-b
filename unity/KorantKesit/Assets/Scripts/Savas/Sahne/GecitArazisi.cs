@@ -6,9 +6,9 @@ namespace Korant.Savas
 {
     // Dekor savaşın rastgelelik kaynağına veya hareket alanına dokunmaz.
     // Birleştirilmiş ağ ve doku yalnız yüklemede oluşturulur.
-    internal sealed class GecitArazisi
+    internal sealed partial class GecitArazisi
     {
-        internal enum Ortam { Koru, Kale, Ocak, Ova, Guz, Sis, Mabet }
+        internal enum Ortam { Koru, Kale, Ocak, Ova, Guz, Sis, Mabet, Kuyu, Derinlik, Kule, Muhur, Meydan, Hisar, Baskin, Av, Sancak, Anit, Akin, Yemin, Destan, Nobet }
         readonly System.Random rnd = new System.Random(6143);
         readonly List<Vector3> v = new List<Vector3>(21000);
         readonly List<Color32> renk = new List<Color32>(21000);
@@ -22,24 +22,29 @@ namespace Korant.Savas
         internal static Ortam Sec(string kip, bool kurt, int bolge, bool boss)
         {
             if (kurt || kip=="worm") return Ortam.Koru;
-            if (kip=="stage" && boss) return Ortam.Ocak;
             if (kip=="stage") return bolge switch {
                 1=>Ortam.Ova, 2=>Ortam.Ocak, 3=>Ortam.Guz, 4=>Ortam.Sis, _=>Ortam.Kale
             };
             return kip switch {
-                "nobet" or "rift" => Ortam.Mabet,
-                "well" => Ortam.Sis,
-                "depth" or "baskin" or "kule" or "seal" => Ortam.Ocak,
-                "clanboss" => Ortam.Ova,
+                "nobet" => Ortam.Nobet, "rift" => Ortam.Mabet,
+                "well" => Ortam.Kuyu, "depth" => Ortam.Derinlik,
+                "kule" => Ortam.Kule, "seal" => Ortam.Muhur,
+                "clanboss" => Ortam.Av, "baskin" => Ortam.Baskin,
+                "arena" or "live" or "duel" or "pk" => Ortam.Meydan,
+                "siege" or "feud" => Ortam.Hisar, "banner" => Ortam.Sancak,
+                "anit" => Ortam.Anit, "akin" => Ortam.Akin,
+                "yemin" => Ortam.Yemin, "destan" => Ortam.Destan,
                 _ => Ortam.Kale
             };
         }
-        bool Orman => ortam==Ortam.Koru || ortam==Ortam.Guz || ortam==Ortam.Sis || ortam==Ortam.Ova;
+        bool Orman => ortam==Ortam.Koru || ortam==Ortam.Guz || ortam==Ortam.Sis || ortam==Ortam.Ova || ortam==Ortam.Av || ortam==Ortam.Akin;
         float R(float ilk,float son) => Mathf.Lerp(ilk,son,(float)rnd.NextDouble());
         static Vector3 Yon(float aci) => new Vector3(Mathf.Cos(aci),0,Mathf.Sin(aci));
         static Color Ton(Color c,float k) => new Color(c.r*k,c.g*k,c.b*k,c.a);
 
-        internal GecitArazisi(Ortam tip) { ortam=tip; }
+        readonly bool kizil,son;
+        internal GecitArazisi(Ortam tip,bool ocak=false,bool bolgeBossu=false)
+        { ortam=tip; kizil=ocak; son=bolgeBossu; }
 
         int Ekle(Vector3 p,Color c) { v.Add(p); renk.Add(c); return v.Count-1; }
         void Uc(int a,int b,int c) { uc.Add(a); uc.Add(b); uc.Add(c); }
@@ -194,7 +199,7 @@ namespace Korant.Savas
             }
             for(int j=0;j<6;j++)
                 Blok(merkez+up*(j*.362f-.03f),j==5?1.04f:.88f,j==5?1.12f:.94f,.352f,Ton(tas,R(.91f,1.26f)));
-            var azul=new Color(.025f,.072f,.184f,.5f);
+            var azul=kizil?new Color(.28f,.027f,.018f,.5f):new Color(.025f,.072f,.184f,.5f);
             Vector3 asta=merkez+up*1.94f+dik*.523f;
             Blok(asta+up*.04f,.93f,.069f,.061f,altin);
             for(int i=0;i<=12;i++)
@@ -259,11 +264,12 @@ namespace Korant.Savas
             }
             foreach(float aci in new[]{-.37f,.18f,1.43f,1.98f})
                 Sutun(Yon(aci)*8.6f,aci>0 && aci<1.6f ? 1.02f : 3.38f,true);
-            if(ortam==Ortam.Ova || ortam==Ortam.Kale)
+            if(ortam is Ortam.Ova or Ortam.Kale or Ortam.Hisar or Ortam.Sancak or Ortam.Anit)
             {
                 Sur(new Vector3(1.36f,0,6.01f),2.12f,1);
                 Sur(new Vector3(6.63f,0,-2.51f),2.18f,-1);
             }
+            Ufuk();
             var ag=new Mesh { name="Korant · "+ortam };
             if(v.Count>65535) ag.indexFormat=IndexFormat.UInt32;
             ag.SetVertices(v); ag.SetColors(renk); ag.SetTriangles(uc,0);

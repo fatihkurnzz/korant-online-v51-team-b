@@ -1,0 +1,125 @@
+using UnityEngine;
+
+namespace Korant.Savas
+{
+    internal sealed partial class GecitArazisi
+    {
+        // Yalnız savaş alanının dış yarısında. Yürünebilir zemine, kameralara ve
+        // dizilim noktalarına dokunmadan mevcut arazi ağına eklenir.
+        void Ufuk()
+        {
+            Vector3 ileri=Yon(.52f),yan=Yon(.52f-Mathf.PI*.5f),y=Vector3.up;
+            var metal=kizil?new Color(.28f,.104f,.054f,.5f):new Color(.29f,.34f,.39f,.5f);
+            var lacivert=new Color(.038f,.074f,.19f,.5f);
+            var bayrak=kizil?new Color(.29f,.029f,.012f,.5f):lacivert;
+            var kor=new Color(.8f,.13f,.013f,1);
+            var buz=new Color(.044f,.27f,.51f,1);
+            var ruh=new Color(.034f,.34f,.24f,1);
+            Vector3 Nokta(float x,float d)=>ileri*d+yan*x;
+            void Goz(Vector3 o,float r,Color c,int n=8)
+            {
+                Kat(o,.026f,r,r,c,n);
+                Kat(o+y*r,r,.009f,r*1.42f,c,n);
+            }
+            void Dikme(Vector3 p,float h,Color m,Color parilti)
+            {
+                Kat(p,.43f,.34f,.22f,tas,8);
+                Kat(p+y*.22f,.32f,.235f,h-.21f,m,8,.032f);
+                Kat(p+y*(h-.13f),.27f,.31f,.085f,altin,8);
+                Kat(p+y*h,.32f,.41f,.11f,m,8);
+                Kat(p+y*(h+.11f),.396f,.31f,.069f,altin,8);
+                Goz(p+y*(h+.18f),.155f,parilti);
+            }
+            void Bayrak(Vector3 p,float h,Color c,int yon)
+            {
+                Kat(p,.133f,.09f,.34f,tas,7);
+                Kat(p+y*.34f,.055f,.034f,h-.34f,kabuk,8);
+                Goz(p+y*h,.088f,altin);
+                for(int k=0;k<=12;k++)
+                {
+                    float u=k/12f;
+                    Vector3 a=p+yan*(yon*(.02f+u*.77f))+ileri*(.091f*Mathf.Sin(9*u))+y*(h-.08f-u*.14f);
+                    int i=Ekle(a,altin);
+                    Ekle(a-y*.048f,c);
+                    Ekle(a-y*(.78f-.18f*Mathf.Sin(u*3.14f)),Ton(c,.68f));
+                    Ekle(a-y*(.826f-.18f*Mathf.Sin(u*3.14f)),altin);
+                    if(k>0)for(int j=0;j<3;j++)Dort(i-4+j,i+j,i+j+1,i-3+j);
+                }
+            }
+            void Basamak(Vector3 o,float r,Color m,int n)
+            {
+                for(int i=0;i<n;i++)
+                    Kat(o+y*i*.125f,r-i*.11f,r-i*.11f-.036f,.124f,Ton(m,i%2==0?1:.80f),16);
+            }
+            if(son)
+            {
+                for(int i=-1;i<=1;i+=2)
+                    Bayrak(Nokta(3.66f*i,4.88f),2.34f,bayrak,-i);
+            }
+            for(int i=-1;i<=1;i+=2)
+            {
+                var a=Nokta(3.64f*i,5.3f);
+                var b=Nokta(2.4f*i,5.95f);
+                switch(ortam)
+                {
+                    case Ortam.Koru:
+                        Cam(a,4.1f);Cam(b,5.8f);
+                        for(int j=0;j<6;j++)Ot(b-ileri*.86f+yan*j*.14f,.39f);
+                        break;
+                    case Ortam.Ova:
+                        for(int j=0;j<14;j++)Ot(b-ileri*R(.4f,.83f)+yan*R(-1.35f,1.35f),R(.19f,.69f));
+                        if(!son)Bayrak(b,1.77f,bayrak,i);
+                        break;
+                    case Ortam.Ocak: case Ortam.Baskin: case Ortam.Derinlik:
+                        int count=ortam==Ortam.Baskin?9:5;
+                        for(int j=0;j<count;j++){
+                            var p=a-yan*i*j*.33f+ileri*R(.04f,.52f);
+                            float h=R(.35f,ortam==Ortam.Derinlik?3.7f:1.65f);
+                            Kat(p,.29f,.24f,h,kabuk,6,.12f);
+                            Kat(p+y*h,.24f,.18f,.054f,ortam==Ortam.Derinlik?ruh:kor,6);
+                            Kat(p+y*(h+.054f),.18f,.05f,.22f,tas,6,.1f);
+                        }
+                        break;
+                    case Ortam.Guz: Cam(b,5);Cam(a,4);break;
+                    case Ortam.Sis: case Ortam.Kuyu:
+                        for(int j=0;j<5;j++)Goz(a-yan*i*j*.63f+ileri*R(.2f,.74f),R(.042f,.11f),ruh,6);
+                        if(ortam==Ortam.Kuyu)Dikme(b,1.31f,tas,ruh);
+                        break;
+                    case Ortam.Hisar: case Ortam.Sancak: case Ortam.Akin:
+                        Bayrak(b,2.26f,ortam==Ortam.Sancak && i==1?new Color(.30f,.03f,.02f,.5f):bayrak,i);
+                        if(ortam==Ortam.Hisar)Dikme(a,3.38f,metal,kor);
+                        if(ortam==Ortam.Akin)Cam(a,3.73f);
+                        break;
+                    case Ortam.Av:
+                        Sutun(a,1.58f,true);Cam(b,5.54f);break;
+                    case Ortam.Muhur: case Ortam.Mabet: case Ortam.Nobet:
+                        Dikme(b,1.44f,tas,buz);
+                        if(ortam==Ortam.Muhur)for(int j=0;j<3;j++)Goz(a+yan*i*.24f*j,.24f-j*.048f,buz,4);
+                        if(ortam==Ortam.Nobet)Bayrak(a,2.12f,bayrak,-i);
+                        break;
+                    case Ortam.Meydan: case Ortam.Yemin: case Ortam.Destan:
+                        Dikme(a,1.75f,metal,kizil?kor:buz);
+                        if(ortam==Ortam.Meydan || ortam==Ortam.Destan)Bayrak(b,1.89f,bayrak,-i);
+                        break;
+                    default:Dikme(a,2.24f,tas,kizil?kor:buz);break;
+                }
+            }
+            var o=Nokta(0,6.35f);
+            switch(ortam)
+            {
+                case Ortam.Kule: case Ortam.Anit:
+                    Basamak(o,1.8f,metal,5);
+                    Kat(o+y*.625f,.91f,.77f,ortam==Ortam.Kule?4f:1.06f,tas,8);
+                    if(ortam==Ortam.Anit)Goz(o+y*1.69f,.43f,buz,4);
+                    break;
+                case Ortam.Kuyu: case Ortam.Muhur:
+                    Basamak(o,1.48f,tas,3);
+                    Kat(o+y*.375f,1.18f,1.08f,.087f,altin,24);
+                    Kat(o+y*.463f,.98f,.96f,.013f,ortam==Ortam.Kuyu?ruh:buz,24);
+                    break;
+                case Ortam.Baskin: case Ortam.Yemin: case Ortam.Destan:
+                    Basamak(o,1.67f,tas,3);Dikme(o+y*.375f,.86f,metal,ortam==Ortam.Baskin?kor:buz);break;
+            }
+        }
+    }
+}

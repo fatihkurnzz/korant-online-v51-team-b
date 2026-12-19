@@ -77,10 +77,10 @@ namespace Korant.Savas
             var kok=new GameObject("Özgün "+parca.Dosya).transform;
             kok.SetParent(yuva,false);
             kok.gameObject.SetActive(false);
-            if(kalkan)kok.localPosition=Vector3.forward*.164f;
+            // Kalkanın arka tutamağının merkezi de doğrudan avuçta.
             // Yedek silahın ölçek çarpanını özgün metre ölçeğine taşıma.
             var s=yuva.localScale;
-            kok.localScale=new Vector3(1/s.x,1/s.y,1/s.z);
+            if(!kalkan)kok.localScale=new Vector3(1/s.x,1/s.y,1/s.z);
             var ok=new bool[1];
             yield return depo.Ornekle(adres,kok,ok);
             var ag=kok.GetComponentInChildren<MeshFilter>(true);
