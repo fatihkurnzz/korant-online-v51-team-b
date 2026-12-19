@@ -49,7 +49,9 @@ namespace Korant.Savas
             }
             bool topuz=tur=="club" || tur=="mace", uzun=tur=="scythe", asa=tur=="staff";
             bool mizrak=tur=="spear";
-            float dip=asa?-.51f:mizrak?-.42f:uzun?-.29f:-.155f;
+            bool ciftBalta=tur=="agirBalta";
+            if(ciftBalta)tur="axe";
+            float dip=asa?-.51f:mizrak?-.42f:uzun?-.29f:ciftBalta?-.342f:-.155f;
             float h=asa?.91f:mizrak?.976f:uzun?1.03f:topuz?.57f:.69f;
             void TasBalta()
             {

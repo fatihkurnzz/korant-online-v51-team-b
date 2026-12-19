@@ -165,17 +165,22 @@ namespace Korant.Savas
                 Vector3 sol = merkez + _pivot.rotation * UnityVektor(poz.Sol);
                 if(_uyarla)
                 {
-                    // Dönerek vururken el hedefleri göğsün arkasında kalmasın.
-                    // Normal omuz salınımı ve darbenin hedef çözümü korunur.
-                    if(saldiri && _gogus)
+                    // Geniş gövdede boşta beklerken de omuz eksenini izle.
+                    // Dönük duruşta silahı sahne ileri eksenine kilitlemek
+                    // sağ ön kolu göğsün içinden karşı omza taşıyordu.
+                    if(_gogus)
                     {
                         var on=Vector3.ProjectOnPlane(_gogus.forward,_pivot.up);
                         if(on.sqrMagnitude>.01f)
                         {
                             float aci=Vector3.SignedAngle(_pivot.forward,on,_pivot.up);
-                            float oran=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(22f,65f,Mathf.Abs(aci)));
+                            float darbe=saldiri?Mathf.SmoothStep(0f,1f,Mathf.Min(saat,1f-saat)/.18f):0f;
+                            float oran=Mathf.Lerp(1f,Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(22f,65f,Mathf.Abs(aci))),darbe);
                             var don=Quaternion.AngleAxis(aci*oran,_pivot.up);
-                            sag=merkez+don*(sag-merkez);
+                            // Darbede erişim ve zamanlama aynı kalır. Hazır
+                            // duruşta sapla göğüs arasına kolçak payı bırak.
+                            float bosluk=(1f-darbe)*_birim.Boy*.065f;
+                            sag=merkez+don*(sag-merkez+_pivot.forward*bosluk);
                             yon=don*yon;
                             asagi=don*asagi;
                             dis=don*dis;

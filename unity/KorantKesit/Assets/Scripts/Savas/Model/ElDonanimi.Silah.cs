@@ -14,6 +14,7 @@ namespace Korant.Savas
             "club" when taban=="w:mace2:0" => DusmanSilahi.Olustur("buyukTokmak"),
             "spear" when taban=="w:spear:0" => DusmanSilahi.Olustur("kisaMizrak"),
             "staff" when taban=="w:staff:0:1" => DusmanSilahi.Olustur("talim"),
+            "axe" when taban=="w:axe2:0" => DusmanSilahi.Olustur("agirBalta"),
             "axe" when taban=="w:axe1:0" => DusmanSilahi.Olustur("tasBalta"),
             "sword" => KisaKilic.Olustur(),
             "dagger" => KisaKilic.Hancer(SavasParcasi.Bul(taban).Tur=="jamadar",taban=="s:hancer"),
@@ -53,9 +54,19 @@ namespace Korant.Savas
                 avuc.localPosition=new Vector3(-p.x,p.y,p.z);
                 avuc.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(1,.04f,0));
             }
+            bool muhafiz=sinif.Adres=="modeller/KragmirMuhafiz.glb";
+            if(muhafiz)
+            {
+                // Başparmaklar sapın ucuna bakar. Bilekleri birbirinin tersine
+                // kırmadan, kolun uzandığı ekseni kabza düzlemine yatır.
+                var eksen=AvucOlcusu(sinif.Adres).yon;
+                var solEksen=new Vector3(-eksen.x,eksen.y,eksen.z);
+                Sag.localRotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(Sag.localPosition,eksen),eksen);
+                avuc.localRotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(avuc.localPosition,solEksen),solEksen);
+            }
             var destek=new GameObject("Sol el desteği").transform;
             destek.SetParent(Sag,false);
-            destek.localPosition=Vector3.down*(tur=="sword2"?.163f:tur=="lance" || tur=="spear"?.242f:.124f);
+            destek.localPosition=Vector3.down*(muhafiz && sinif.Sag?.taban=="w:axe2:0"?.236f:tur=="sword2"?.163f:tur=="lance" || tur=="spear"?.242f:.124f);
             var uc=new GameObject("Silah ucu").transform;
             uc.SetParent(Sag,false);
             uc.localPosition=Vector3.up*(tur=="sword2"?1.04f:tur=="lance"?1.41f:tur=="spear"?1.18f:.76f);
