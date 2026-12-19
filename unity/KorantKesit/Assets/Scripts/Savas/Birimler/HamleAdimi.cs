@@ -78,6 +78,8 @@ namespace Korant.Savas
                     omurga=k;
                     break;
                 }
+            // Özel iki elli balta iskeletinde kalçadan sonraki eklem Chest.
+            if(!omurga)omurga=ModelKurucu.SonekleBul(model,"Chest");
             return l!=null && r!=null ? new HamleAdimi(model,l,r,omurga) : null;
         }
 
@@ -108,7 +110,11 @@ namespace Korant.Savas
             if(bel)
             {
                 ilkBel=bel.localRotation;
-                bel.rotation=Quaternion.AngleAxis((geri?5f:12f)*agirlik,Vector3.Cross(Vector3.up,ileri))*bel.rotation;
+                // Eğimi klibin bu karedeki yerel göğüs pozuna ekle. Bütün
+                // iskeletin dünya dönüşünü tekrar kemiğe yazmak gerekmez.
+                var eksen=Vector3.Cross(Vector3.up,ileri);
+                if(bel.parent)eksen=bel.parent.InverseTransformDirection(eksen);
+                bel.localRotation=(Quaternion.AngleAxis((geri?5f:12f)*agirlik,eksen)*ilkBel).normalized;
             }
             (geri?sag:sol).Coz(ileri*(adim*.075f)+Vector3.up*(adim*.127f-itis*.071f),on,(geri?16f:-5f)*agirlik);
             (geri?sol:sag).Coz(-ileri*(adim*.061f)+Vector3.up*(adim*.035f+itis*.086f),on,(geri?-6f:22f)*agirlik);

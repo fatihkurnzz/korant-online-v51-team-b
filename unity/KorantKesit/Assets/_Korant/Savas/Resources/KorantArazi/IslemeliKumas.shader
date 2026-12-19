@@ -52,7 +52,11 @@ Shader "Korant/Savas/IslemeliKumas"
                 float2 b=abs(float2(a.x+a.y,a.y-a.x))*.7071;
                 float ray=min(max(a.x,a.y)+4.8*min(a.x,a.y)-.186,
                               max(b.x,b.y)+3.9*min(b.x,b.y)-lerp(.136,.18,_Sifa));
-                float arc=abs(length(a)-.105)-.006;
+                // Çift tel ve açık iç motif. Uzaktaki ince çizgileri piksel genişliğiyle söndür.
+                float radius=length(a);
+                ray=max(ray,-ray-.013);
+                float arc=min(abs(radius-.105)-.006,abs(radius-.046)-.007);
+                arc=min(arc,radius-.017);
                 float stitch=abs(frac(p.x*10)-.5)*.08+abs(p.y-.114)-.026;
                 float waist=abs(abs(p.y-.053)-.038)-.007;
                 float fil=min(waist,min(min(strip,stitch),min(ray,arc)));
@@ -60,7 +64,11 @@ Shader "Korant/Savas/IslemeliKumas"
                 half lining=max(1-step(0.,side),1-smoothstep(.045-aa,.045+aa,border));
                 lining=max(lining,1-smoothstep(.091-aa,.091+aa,p.y));
                 half3 dye=lerp(_BaseColor.rgb,_Astar.rgb,lining);
-                dye*=.86+.14*cos(31.416*p.x+.5*p.y);
+                float fold=31.416*p.x+.5*p.y;
+                float detail=1-smoothstep(.005,.026,aa);
+                float thread=sin(322*p.y+3*cos(fold))*cos(176*p.x);
+                dye*=(.80+.12*cos(fold)+.045*cos(2*fold+1.7)+.035*thread*detail)
+                    *(.78+.22*smoothstep(.07,.48,p.y));
                 float etch=1-smoothstep(.009-aa,.009+aa,fil);
                 dye=lerp(dye,dye*.27,etch);
                 half3 c=lerp(dye,half3(.91,.51,.16),gold);

@@ -86,12 +86,24 @@ namespace Korant.Savas
                             rx+=.011f;
                             rz+=.043f;
                         }
-                        float x=yon*(rx*Mathf.Cos(aci)+.028f*f*f);
+                        // Kumaş kalçanın altında bacağa yapışmaz. Dış dikişteki
+                        // bolluğu al, iki yırtmacı açık tut, eteğe doğru pilileri artır.
+                        float etek=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.23f,.89f,f));
+                        float yan=Mathf.Cos(aci);
+                        float kivrim=etek*(.012f*Mathf.Cos(18*Mathf.PI*q+.85f*f)-.008f);
+                        rx+=kivrim-.030f*etek*yan;
+                        rz+=kivrim-.014f*etek;
+                        float x=yon*(rx*yan+.028f*f*f);
                         float z=rz*Mathf.Sin(aci)-.02f*f-.038f*f*f;
                         v[p]=merkez+h*new Vector3(x,y,z);
                         uv[p]=new Vector2(q,f);
                         float kalca=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.005f,-.355f,y));
                         float diz=.83f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.39f,-.83f,y));
+                        // Bükülen dizi tamamen takip etmek dış kanadı öne fırlatır.
+                        // Paça yerçekimi doğrultusunu korurken diz önü serbest kalır.
+                        float serbest=etek*(.065f+.13f*yan);
+                        kalca+=serbest*(1-kalca);
+                        diz*=1-serbest;
                         w[p]=new BoneWeight{boneIndex0=bel,boneIndex1=u,boneIndex2=d,
                             weight0=kalca,weight1=1-kalca-diz,weight2=diz};
                         if(j==0||i==0)continue;

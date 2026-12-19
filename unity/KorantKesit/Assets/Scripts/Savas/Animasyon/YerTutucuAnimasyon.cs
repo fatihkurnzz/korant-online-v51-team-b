@@ -10,6 +10,8 @@ using UnityEngine;
 
 namespace Korant.Savas
 {
+    // Nefes ve klip desteği, göğse uygulanan hamleden ve silah tutuşundan önce gelmeli.
+    [DefaultExecutionOrder(-50)]
     public sealed class YerTutucuAnimasyon : MonoBehaviour
     {
         Transform _pivot, _omurga, _sagKol, _solKol, _bas;

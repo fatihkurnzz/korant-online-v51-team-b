@@ -400,6 +400,32 @@ def anit(kod):
                 check(frame[:,1].min()>=-1e-5,name+' zemin ihlali')
     print('Sınır Anıtı, temel sabit, on klip ve iki cephe')
 
+def adim_ve_ten(model,g):
+    # Hamle çözümü gerçek, doğrudan bağlı iki kemik ve aynı ayak zincirine dayanır.
+    nodes=g['nodes']
+    bagli=set(j for skin in g['skins'] for j in skin['joints'])
+    def bul(ad):
+        aday=[i for i in bagli if nodes[i]['name'].split(':')[-1]==ad]
+        check(len(aday)==1,model+' hamle kemiği '+ad)
+        return aday[0]
+    bul('Chest' if model=='KragmirSavasci' else 'Spine')
+    for yan in ('Left','Right'):
+        u,d,a=[bul(yan+k) for k in ('UpLeg','Leg','Foot')]
+        check(d in nodes[u].get('children',[]) and a in nodes[d].get('children',[]),
+              model+' doğrudan diz ve ayak bağı '+yan)
+        check(any({u,d,a}<=set(s['joints']) for s in g['skins']),model+' farklı deri zincirleri')
+    if model in ('KragmirSaman','KragmirBuyucu'):
+        yuzey=[m for m in g['meshes'] if m['name']=='Ocak_Ten']
+        check(len(yuzey)==1,model+' ten yüzeyi')
+        for m in g['meshes']:
+            for p in m['primitives']:
+                deri=g['materials'][p['material']]['name']=='Ocak_Ten'
+                check(deri==(m['name']=='Ocak_Ten'),model+' ten ve zırh karıştı')
+                if deri:
+                    check(not p.get('targets') and 'WEIGHTS_0' in p['attributes'],model+' ten kabartması')
+                    sayi=g['accessors'][p['indices']]['count']//3
+                    check(sayi==(4504 if model=='KragmirSaman' else 3876),model+' açık ten adaları')
+
 def savas_kaynagi():
     """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
     import re
@@ -478,6 +504,7 @@ def savas_kaynagi():
     print('Düşman eşlemesi',len(gercek),'kimlik',len(set(gercek.values())),'gövde ve silah birleşimi')
     for model in ('ElenthaSavasci','ElenthaAvci','ElenthaSifaci','KragmirBuyucu',*siniflar.values()):
         g,values=read(model)
+        adim_ve_ten(model,g)
         if model=='KaraMuhafiz':
             check(len(g['skins'])==len(g['meshes'])==len(g['meshes'][0]['primitives'])==1,
                   'Muhafız tek çizim')
@@ -510,4 +537,6 @@ def savas_kaynagi():
 
 if __name__=='__main__':
     for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne',*solucanlar.values(),*iskeletler.values(),'LescilBandikut','YamyamBandikut','Tepegoz','Karadun','Kurtadam','Kapkacci','Tavsan',*taslar.values(),*agaclar.values(),*sazlik.values(),*zirhlilar.values(),*kediler.values(),*kurtlar.values(),*atlar.values(),*agir.values(),*maymun.values(),'Esekarisi',*kanatlilar.values(),*agiradim.values(),'Mantikor',*ejderler.values(),*ejderer.values(),*kisraklar.values(),*alacakaranlik.values(),*tayflar.values(),*yilanlar.values(),'Golge','KragmirSavasci']:measure(m)
+    for model in ('KragmirMuhafiz','KragmirSavasci','KragmirSaman','KragmirAvci','KragmirOrgu'):
+        adim_ve_ten(model,read(model)[0])
     savas_kaynagi()
