@@ -276,7 +276,7 @@ namespace Korant.Savas
                     if(r.sharedMesh && r.sharedMesh.name=="Kor_Pelerin")r.enabled=false;
 
             if (!ilkel && adres==ElDonanimi.Kragmir) OmuzPlakasi.Bagla(model,sagKol,solKol);
-            if (!ilkel && dokulu && !t.Prefab) SinifOmzu.Kur(model,adres,c.Sinif.Meslek,malzemeler);
+            if (!ilkel && dokulu && !t.Prefab) SinifOmzu.Kur(model,adres,c.Sinif.Meslek,SavasZirhi.Gogusluk(c.Zirh),malzemeler);
             if (!ilkel && dokulu && !t.Prefab) SavasCubbesi.Kur(model,adres,c.Sinif.Meslek,malzemeler);
             if (!ilkel && dokulu && c.Zirh!=null && !t.Prefab)
                 SavasZirhi.Giy(model,bas,c.Zirh,adres,malzemeler);

@@ -14,6 +14,10 @@ namespace Korant.Savas
         static bool Uygun(DonanimParcasi e,string sinif,string yuva) =>
             e!=null && e.id>0 && e.yuva==yuva && SavasParcasi.Bul(e.taban).Eslesir(sinif,yuva);
 
+        internal static DonanimParcasi Gogusluk(DonanimPlani plan) =>
+            plan?.mevcut!=null && plan.mevcut.Length<=13
+                ? System.Array.Find(plan.mevcut,e=>Uygun(e,plan.sinif,"chest")) : null;
+
         internal static bool MigferTakili(DonanimPlani plan) =>
             plan?.mevcut!=null && plan.mevcut.Length<=13 &&
             System.Array.Exists(plan.mevcut,e=>Uygun(e,plan.sinif,"helm"));

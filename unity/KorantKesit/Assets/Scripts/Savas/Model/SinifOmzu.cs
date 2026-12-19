@@ -10,12 +10,14 @@ namespace Korant.Savas
         Mesh ag;
         void OnDestroy(){ if(ag)Destroy(ag); }
 
-        internal static void Kur(Transform model,string adres,string meslek,List<Material> sahip)
+        internal static void Kur(Transform model,string adres,string meslek,Korant.Motor.DonanimParcasi gogus,List<Material> sahip)
         {
             bool deri=adres==ElDonanimi.Kragmir;
             // ElenthaSifaci üzerinde hazır omuzlar var. Üzerlerine ikinci bir kabuk ekleme.
             if(!deri && adres!="modeller/ElenthaAvci.glb" && adres!="modeller/KragmirOrgu.glb")return;
-            if(!deri && (meslek==null || meslek=="rogue"))return;
+            bool izci=meslek=="rogue";
+            bool zirhli=!deri && (izci || meslek=="mage" || meslek=="priest") && gogus!=null;
+            if(!deri && (meslek==null || (izci && !zirhli)))return;
             var kemik=ModelKurucu.SonekleBul(model,deri?"Chest":"Spine2");
             if(!kemik)return;
             bool buyu=meslek=="mage",sifa=meslek=="priest";
@@ -40,6 +42,51 @@ namespace Korant.Savas
             for(int s=-1;s<=1;s+=2)
             {
                 int ilk=v.Count;
+                if(zirhli)
+                {
+                    // Tek parçanın üst hattı, dışta yükselen dudak ve alttaki iki
+                    // hareket payı. Arkadaki iç yüz yanlarda dış yüzle birleşir.
+                    var katlar=new(float yuk,float gen,int mal)[]{
+                        (214,15,0),(211,35,0),(208,44,1),(204,47,1),(191,67,0),
+                        (184,82,0),(177,99,1),(173,102,1),(166,104,0),(159,86,0),
+                        (150,92,0),(136,101,0),(132,103,1),(128,104,1),(121,90,0),
+                        (110,95,0),(96,99,0),(91,100,1),(87,101,1),(82,92,0),
+                        (94,80,0),(123,74,0),(154,70,0),(174,52,0),(181,18,0)
+                    };
+                    for(int j=0;j<katlar.Length;j++)
+                    {
+                        var (yuk,gen,mal)=katlar[j];
+                        float altPay=Mathf.Clamp01((193-yuk)/110f);
+                        float dudak=Mathf.Exp(-Mathf.Pow((yuk-178f)/20,2));
+                        for(int i=0;i<n;i++)
+                        {
+                            float f=2*Mathf.PI*i/n;
+                            float yan=Mathf.Cos(f),on=Mathf.Sin(f);
+                            float uc=Mathf.Pow(Mathf.Max(0,yan),6);
+                            float sivri=Mathf.Pow(Mathf.Max(0,-yan),8);
+                            float kabartma=Mathf.Pow(Mathf.Abs(on),9);
+                            float x=167+40*altPay+gen*yan*(izci ? .72f:.86f);
+                            float yy=yuk-16*altPay*yan;
+                            yy+=dudak*uc*(buyu?36:sifa?17:11)-14*kabartma;
+                            yy+=Mathf.Max(0,yuk-185)*sivri*(buyu?1.24f:.55f);
+                            x+=dudak*uc*(buyu?26:sifa?11:3);
+                            yy-=altPay*uc*(izci?6:13);
+                            if(izci)yy=136+(yy-136)*.87f;
+                            v.Add(new Vector3(s*x,yy,z+gen*on*(izci ? .90f:1)));
+                            if(j==0)continue;
+                            int a=ilk+(j-1)*n+i,b=ilk+(j-1)*n+(i+1)%n;
+                            Uc(mal,a,b,a+n,s<0);
+                            Uc(mal,a+n,b,b+n,s<0);
+                        }
+                    }
+                    int alt=ilk+(katlar.Length-1)*n;
+                    for(int i=1;i<n-1;i++)
+                    {
+                        Uc(0,ilk,ilk+i+1,ilk+i,s<0);
+                        Uc(0,alt,alt+i,alt+i+1,s<0);
+                    }
+                    continue;
+                }
                 if(plaka)
                 {
                     // Aşağı açılan tek omuzluk. Üç sıra aynı kenarları
@@ -138,7 +185,22 @@ namespace Korant.Savas
                 ton=sifa?new Color32(206,171,97,255):SavasCubbesi.Iplik(ocak,meslek);
                 kenar=ocak?new Color32(244,130,60,255):new Color32(218,195,142,255);
             }
-            obj.AddComponent<MeshRenderer>().sharedMaterials=new[]{Boya(ton,deri ? .15f:.56f),Boya(kenar,.7f)};
+            if(zirhli)
+            {
+                bool kor=adres=="modeller/KragmirOrgu.glb";
+                ton=izci ? kor ? new Color32(105,25,32,255) : new Color32(38,52,74,255) :
+                    sifa ? kor ? new Color32(137,90,43,255) : new Color32(167,157,137,255) :
+                    kor ? new Color32(78,35,27,255) : new Color32(69,42,90,255);
+                kenar=kor ? new Color32(210,131,64,255) : new Color32(211,174,99,255);
+            }
+            var ana=Boya(ton,deri ? .15f:.56f);
+            var fitil=Boya(kenar,.7f);
+            if(zirhli)
+            {
+                ana.name=gogus.taban+" / Omuz";
+                fitil.name=gogus.taban+" / Fitil";
+            }
+            obj.AddComponent<MeshRenderer>().sharedMaterials=new[]{ana,fitil};
         }
     }
 }
