@@ -142,6 +142,13 @@ namespace Korant.Savas
                 }
                     break;
                 case IpucuTuru.VurusAni:
+                    if(!atlandi && G(ip.Kaynak) is BirimGorunumu atis && atis.Yay && ip.Olay is HamleOlayi hamle)
+                    {
+                        bool isabet=false;
+                        foreach(var etki in hamle.Etkiler)
+                            if(etki is HasarEtkisi && etki.Birim==ip.Hedef) { isabet=true;break; }
+                        atis.Yay.Vurus(G(ip.Hedef),isabet);
+                    }
                     if (ip.EfektAnahtari != null)
                     {
                         float d = Efekt(ip, G(ip.Kaynak), G(ip.Hedef));
@@ -224,6 +231,7 @@ namespace Korant.Savas
             {
                 var b = _sirali[i];
                 bool canli = _durum.Bul(b.Id, out var d) && d.Canli;
+                if(b.Yay)b.Yay.Nisan(null);
                 b.YuvayaIsinla();
                 b.Aninda(canli ? AnimasyonAdi.Bekleme : AnimasyonAdi.Olum);
                 if (!canli) b.HalkaGoster(false, Color.clear);

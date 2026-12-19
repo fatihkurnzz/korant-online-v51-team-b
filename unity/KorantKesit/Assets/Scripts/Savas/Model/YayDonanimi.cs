@@ -13,7 +13,9 @@ namespace Korant.Savas
         readonly List<Mesh> aglar=new List<Mesh>();
         BirimGorunumu birim,hedef;
         AnimationState atis;
-        bool arbalet,firladi,tutuldu;
+        bool arbalet,firladi,tutuldu,bitti;
+        bool temasBekliyor;
+        float OkBoyu => arbalet?.662f:1.002f;
         CiftElTutus.Kol sagKol,solKol;
         Transform tetik,solTutus;
         static readonly Vector3 TetikYeri=new Vector3(0,-.102f,-.383f);
@@ -185,7 +187,24 @@ namespace Korant.Savas
         {
             hedef=u;cikis=Vector3.zero;
             once=-1;
-            firladi=false;
+            firladi=false;bitti=false;temasBekliyor=false;
+            if(ok)ok.gameObject.SetActive(false);
+        }
+
+        // Vuruşu yalnız savaş çizelgesi bildirir. Hızlı oynatımda vuruş
+        // iki örnek arasına düşse de okun ucu o karede hedefe ulaşır.
+        internal void Vurus(BirimGorunumu vurulan,bool isabet)
+        {
+            if(!hedef || hedef!=vurulan || bitti || !birim ||
+                birim.SimdikiAnimasyon is not (AnimasyonAdi.Saldiri1 or AnimasyonAdi.Saldiri2))return;
+            bitti=true;
+            temasBekliyor=isabet;
+        }
+
+        Vector3 NisanNoktasi()
+        {
+            if(hedef.TemasGovdesi)return hedef.TemasGovdesi.TransformPoint(hedef.YerelTemas);
+            return hedef.transform.position+Vector3.up*(.59f*hedef.Boy);
         }
 
         void Update() => Birak();
@@ -239,7 +258,7 @@ namespace Korant.Savas
             float olcek=avuc.lossyScale.y;
             Vector3 up=Vector3.up;
             Vector3 ileri=birim.transform.forward;
-            Vector3 son=hedef && aktif?hedef.transform.position+up*(.59f*hedef.Boy):merkez+ileri*4;
+            Vector3 son=hedef && aktif?NisanNoktasi():merkez+ileri*4;
             float vur=aktif?birim.Zaman(ad).VurusAni:.45f;
             const float birak=.25f;
             Vector3 eksen=aktif?(son-merkez).normalized:ileri;
@@ -275,7 +294,17 @@ namespace Korant.Savas
                 ip.SetPositionAndRotation(uc,Quaternion.LookRotation(v,avuc.right));
                 ip.localScale=new Vector3(1,1,v.magnitude/olcek);
             }
-            bool gorunur=aktif && t<vur && (arbalet || t>.055f);
+            if(hedef && temasBekliyor)
+            {
+                temasBekliyor=false;
+                var nokta=NisanNoktasi();
+                var yon=(nokta-(firladi?cikis:bag)).normalized;
+                if(yon.sqrMagnitude<.01f || Mathf.Abs(yon.y)>.999f)yon=ileri;
+                ok.SetPositionAndRotation(nokta-yon*OkBoyu*olcek,Quaternion.LookRotation(yon,up));
+                ok.gameObject.SetActive(true);
+                return;
+            }
+            bool gorunur=aktif && !bitti && (hedef || t<vur) && (arbalet || t>.055f);
             if(ok.gameObject.activeSelf!=gorunur)ok.gameObject.SetActive(gorunur);
             if(!gorunur)return;
             if(t<birak)
@@ -290,8 +319,10 @@ namespace Korant.Savas
                 firladi=true;
             }
             var dir=(son-cikis).normalized;
-            var bitis=son-dir*(arbalet?.662f:1.002f)*olcek;
+            var bitis=son-dir*OkBoyu*olcek;
             float f=Mathf.InverseLerp(birak,vur,t);
+            // Çizelgenin vuruşundan önce hedefi delme.
+            if(hedef)f=Mathf.Min(f,.966f);
             var konum=Vector3.Lerp(cikis,bitis,f)+up*(.22f*f*(1-f));
             ok.SetPositionAndRotation(konum,Quaternion.LookRotation(bitis-cikis+up*(.22f*(1-2*f)),up));
         }
@@ -299,7 +330,7 @@ namespace Korant.Savas
         void OnDisable()
         {
             Birak();
-            hedef=null;once=-1;firladi=false;cikis=Vector3.zero;
+            Nisan(null);
         }
 
         void OnDestroy()

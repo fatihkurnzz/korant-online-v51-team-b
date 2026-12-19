@@ -175,6 +175,12 @@ namespace Korant.Savas
                 bg.TemasGovdesi=omurga;
                 bg.YerelTemas=new Vector3(0,1.186f,.202f);
             }
+            else if(!ilkel && ozelYaratik && c.Anahtar=="mob:snatcher" && omurga)
+            {
+                // kapkacci.py tunik merkezini izle. Çuval ve bıçak gövdenin dışına taşıyor.
+                bg.TemasGovdesi=omurga;
+                bg.YerelTemas=new Vector3(0,1.33f,.041f);
+            }
             else if(kisa && bas)
             {
                 // Hedef noktası model üreticisinin bağ pozunda. Sıçrama ve saldırıda başı izler.
