@@ -7,7 +7,7 @@ namespace Korant.Savas
     // Uzunluklar kaynak GLB'nin Head bağ uzayında, metre cinsinden.
     static class DusmanBasligi
     {
-        enum Bicim { Migfer, Boynuz, Tac, Ibik, Kanat, Kafatasi, BoynuzluTac, Sargi, Siper }
+        enum Bicim { Migfer, Boynuz, Tac, Ibik, Kanat, Kafatasi, BoynuzluTac, Sargi, Siper, Yele }
         readonly struct Tanim
         {
             public readonly Bicim bicim;
@@ -31,7 +31,7 @@ namespace Korant.Savas
             "mob:dread_knight" => new Tanim(Bicim.Boynuz,.115f,4,0xeda42f),
             "mob:erlik" => new Tanim(Bicim.Ibik,.073f,1,0xba311a),
             "mob:shadow_knight" => new Tanim(Bicim.Kanat,.126f,2,0x7e60b4),
-            "mob:bugbear" => new Tanim(Bicim.Kafatasi,.136f,2,0xde8335),
+            "mob:bugbear" => new Tanim(Bicim.Yele,.134f,2,0x483327),
             "mob:goblin_bouncer" => new Tanim(Bicim.Siper,.06f,2,0x9d5423),
             "mob:goblin_juggler" => new Tanim(Bicim.Ibik,.133f,5,0xc1462f),
             "mob:goblin_necromancer" => new Tanim(Bicim.BoynuzluTac,.158f,3,0x83d944),
@@ -117,7 +117,8 @@ namespace Korant.Savas
             float boy=ayar.yukseklik;
             bool kobold=id=="mob:kobold";
             bool kapuson=id=="mob:goblin_necromancer";
-            if(kapuson)ag.Kapuson(ust,r);
+            if(m==Bicim.Yele)ag.Yele();
+            else if(kapuson)ag.Kapuson(ust,r);
             else if(kobold)ag.Kobold();
             else
             {
@@ -221,7 +222,9 @@ namespace Korant.Savas
                 if(mal.HasProperty("_Smoothness"))mal.SetFloat("_Smoothness",.402f);
                 return mal;
             }
-            nesne.AddComponent<MeshRenderer>().sharedMaterials=kapuson
+            nesne.AddComponent<MeshRenderer>().sharedMaterials=m==Bicim.Yele
+                ? new[]{Boya(0x2b211d,.012f),Boya(ayar.vurgu,.012f),Boya(0xdac19a,.026f)}
+                : kapuson
                 ? new[]{Boya(0x302737,.018f),Boya(0x675367,.04f),Boya(0x19151e,.01f)}
                 : kobold
                 ? new[]{Boya(0x2e1011,.04f),Boya(0xb9986f,.06f),Boya(0x80301f,.035f)}
@@ -284,8 +287,6 @@ namespace Korant.Savas
                 Halka(c+yon,u,d,0,1,m);
             }
 
-            // E064. Baş bağ uzayında alın ve çeneden öne büyüyen iki ayrı
-            // kesit dizisi. Aralarındaki koyu damak, tek tek görünen dişlerin arkası.
             // Ölücü. Açık yüz kemerinden enseye uzanan pileli kumaş.
             // Dış ve iç kabuk ayrı normal taşır. Dar kıvrım ikisini bağlar.
             public void Kapuson(Vector3 merkez,float r)
@@ -326,6 +327,58 @@ namespace Korant.Savas
                 }
             }
 
+            // Öcü. Alın, yanak ve çene tutamları baş kemiğini takip eder.
+            // Göz hattı (+.075) ile burnun önünü açık bırak.
+            public void Yele()
+            {
+                // Eliptik, üst üste binen ve uca doğru incelen tutamlar.
+                // Dipler kafatasında, yüz kenarı çeneye doğru kıvrılır.
+                void Tutam(Vector3 dip,Vector3 uc,Vector3 yay,Vector3 en,float genislik,int renk)
+                {
+                    kesit=0;
+                    var yon=(uc-dip).normalized;
+                    var d=Vector3.Cross(yon,en).normalized;
+                    var u=Vector3.Cross(d,yon);
+                    void Sira(float t,float yaricap)
+                    {
+                        var o=Vector3.Lerp(dip,uc,t)+yay*(4*t*(1-t));
+                        Halka(o,u,d*.45f,yaricap*genislik,yaricap==0?1:7,renk);
+                    }
+                    Sira(0,0);Sira(.17f,.82f);Sira(.39f,1);Sira(.65f,.72f);Sira(.87f,.31f);Sira(1,0);
+                }
+                for(int i=-10;i<=10;i++)
+                {
+                    float u=i*.1f, k=Mathf.Abs(u), dalga=Mathf.Sin(i*4.18f);
+                    var dip=new Vector3(u*.132f,.167f-.043f*k,.171f-.077f*k);
+                    var uc=new Vector3(u*.159f+.028f*dalga,.29f-.134f*k+.045f*dalga,-.146f);
+                    var yay=new Vector3(.017f*dalga,.11f,.043f+.012f*dalga);
+                    Tutam(dip,uc,yay,Vector3.right,.037f+.008f*dalga,0);
+                    Tutam(dip,uc,yay+new Vector3(.008f,.017f,.006f),Vector3.right,.006f+.003f*dalga,1);
+                }
+                for(int taraf=-1;taraf<=1;taraf+=2)
+                {
+                    Vector3 Yan(float x,float y,float z)=>new Vector3(taraf*x,y,z);
+                    for(int j=0;j<3;j++)for(int i=0;i<10;i++)
+                    {
+                        float t=i/9f, golge=Mathf.Sin(i*4.7f+j*1.91f+taraf), yon=Mathf.Cos(i*2.37f+j);
+                        var dip=Yan(.118f+.009f*j-.028f*t,.192f-.236f*t,.124f-.052f*j);
+                        var uc=Yan(.221f+.016f*j-.115f*t+.027f*yon,.053f-.263f*t+.032f*golge,.036f-.093f*j+.103f*t+.035f*yon);
+                        var yay=Yan(.027f+.019f*t,.017f*yon,.033f+.017f*golge);
+                        Tutam(dip,uc,yay,Vector3.forward,.038f+.009f*yon,0);
+                        Tutam(dip,uc,yay+Yan(.013f,0,.012f),Vector3.forward,.009f+.004f*golge,1);
+                    }
+                    for(int i=0;i<5;i++)
+                    {
+                        float t=i*.25f;
+                        var dip=Yan(.025f+.08f*t,-.14f+.084f*t,.222f-.071f*t);
+                        Punta(dip,Yan(.041f+.014f*t,-.098f,-.066f),.033f,Yan(.012f,-.006f,.025f),i%3==1?1:0);
+                    }
+                    Punta(Yan(.063f,-.112f,.217f),Yan(.028f,.091f,.019f),.017f,Yan(.006f,0,.018f),2);
+                }
+            }
+
+            // E064. Baş bağ uzayında alın ve çeneden öne büyüyen iki ayrı
+            // kesit dizisi. Aralarındaki koyu damak, tek tek görünen dişlerin arkası.
             public void Kobold()
             {
                 var x=Vector3.right;
