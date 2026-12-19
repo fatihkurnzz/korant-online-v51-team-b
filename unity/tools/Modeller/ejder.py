@@ -1,0 +1,195 @@
+"""Dördüncü bölgenin beş yetişkin ejderi. Alın, çene, iki parçalı kanat ve dikenli kuyruk."""
+from math import sin,cos,pi
+import numpy as np
+from savas_agi import v,unit,rgb,combine,quat,mix,bell,smooth,atolye,yaz
+from kabuk import kabartma
+from dovuscu import X,Y,Z,uygula,don
+from ciftayak import hareket
+
+tur={
+    'E008':('AyazEjderi','111a2a 233653 365880 83b3d1 d0e6ef','69d9ff'),
+    'E009':('KemikEjder','211c1b 453d35 796b5a af9a77 e0ccaa','42ffff'),
+    'E021':('KaraEjder','0b0914 21172e 392b51 614977 947794','cf64ff'),
+    'E055':('AltinEjder','291917 50311b 9f682b cb9143 f0cc78','ffba36'),
+    'E094':('KizilEjder','230d16 5a1c1a a43622 d66034 e9a663','ff661a')
+}
+iskelet=['Spine','Head','Jaw','Tail0','Tail1','LeftArm','LeftForeArm','RightArm','RightForeArm',
+         'WingL','WingTipL','WingR','WingTipR','ThighL','KneeL','FootL','ThighR','KneeR','FootR','LeftHand','RightHand',
+         'NeckBase','NeckUpper','Tail2','Tail3','Tail4','Tail5','Tail6']
+boyun=[v(0,1.259,.071),v(0,1.567,.226),v(0,1.833,.29)]
+kuyruk=[v(x,y,z) for x,y,z in [(0,.821,-.135),(0,.692,-.382),(-.041,.574,-.635),(-.192,.461,-.847),
+         (-.45,.398,-.941),(-.722,.416,-.87),(-.919,.519,-.716),(-1.054,.741,-.557)]]
+halka=[3,4,23,24,25,26,27]
+
+def pose(name,t):
+    out=hareket(name,t,True,diz=True)+[None]*7
+    phase=2*pi*t
+    fall=smooth((t if name=='Olum' else 1-t)/.87) if name in ('Olum','Dirilme') else 0.
+    hit=bell(t,.55 if name.endswith('2') else .45,.267) if name.startswith('Saldiri') else 0.
+    roar=bell(t,.537,.412) if name in ('Buyu','Zafer') else 0.
+    def hinge(j,i,p,q):
+        out[j]=don(p,combine(out[i][1],q),uygula(out[i],p)-p)
+    sway=sin(phase)*(1-fall)
+    hinge(21,0,boyun[0],quat(X,-.131*roar+.068*hit+.047*sway-.416*fall))
+    hinge(22,21,boyun[1],combine(quat(X,-.053*roar+.084*hit-.104*fall),quat(Y,.106*sway)))
+    hinge(1,22,boyun[2],quat(X,.127*roar-.08*hit+.02*sway+.198*fall))
+    hinge(2,1,v(0,1.789,.374),quat(X,.137+.48*roar+.285*hit+.066*sway))
+    for i,j in enumerate(halka):
+        yaw=.068*sin(phase-i*.47)*(1-fall)+.098*hit
+        pitch=.034*sway+(.21 if i<2 else -.048)*fall-.063*hit
+        hinge(j,halka[i-1] if i else 0,kuyruk[i],combine(quat(Y,yaw),quat(X,pitch)))
+    return out
+
+def build(code):
+    name,pal,glow=tur[code]
+    ink,low,base,hi,rim=pal.split()
+    colors=[];points=[];indices=[[],[]];joints=[]
+    sweep,bulb=atolye(points,colors,joints,indices)
+    plate=kabartma(points,colors,joints,indices)
+    paint=pal.split()
+    cold=code=='E008'
+    gold=code=='E055'
+    bone=code=='E009'
+    dark=code=='E021'
+    hot=code=='E094'
+    enamel='dfcbab'
+    def spike(j,a,d,w,curve=Y*.013,col=None):
+        sweep(j,[a,a+.187*d,a+.419*d+curve,a+.776*d+curve*.73,a+d],
+              [0,w,.736*w,.283*w,0],col or paint,9)
+    def limb(j,a,b,w):
+        rs=[0,1,.614,.387,.434,.826,.921,0] if bone else [0,.83,1,.922,.821,.707,.666,0]
+        sweep(j,[mix(a,b,t) for t in (-.262,0,.182,.362,.535,.807,1,1.173)],
+              [r*w for r in rs],[ink,base,hi,base,base,low,base,ink],14)
+    # Kemik ejderde kapalı göğüs yerine ayrı kaburgalar ve ışıklı omurga.
+    if bone:
+        limb(0,v(0,.754,-.139),v(0,1.319,.041),.121)
+        bulb(0,v(0,1.169,.08),.124,.165,.122,glow,14,True)
+        for s in (-1,1):
+            for i in range(6):
+                y=1.347-.082*i
+                r=.29-.022*i
+                sweep(0,[v(s*r*sin(t),y-.093*t/pi,.034-(r-.043)*cos(t)) for t in np.linspace(0,pi,14)],
+                      [0]+[.027-.001*i]*12+[0],hi,8)
+    else:
+        sweep(0,[v(0,y,z) for y,z in [(.596,-.124),(.738,-.11),(.847,-.058),(.982,-.021),(1.112,.014),(1.246,.066),(1.33,.093),(1.447,.12)]],
+              [0,.239,.262,.247,.317,.37,.323,0],[ink,low,base,low,base,base,hi,base],22,.83)
+        belly=[ink,low,'98603f','c98c55',rim] if hot else paint
+        for j in range(6):
+            plate(0,v(0,1.303-j*.101,.354-.049*j),v(0,-.29,1),Y,.236-.017*j,.161,.065,belly)
+    for j in (0,1):
+        a,b=boyun[j:j+2]
+        limb(21+j,a,b,.071 if bone else .203-.041*j)
+        for i in range(3):
+            c=mix(a,b,i/3)
+            r=.063 if bone else .153-.039*j
+            plate(21+j,c+Z*r,Z,Y,r*1.13,.112,.036,paint)
+            spike(21+j,c-Z*r*.69,v(0,.149,-.223),.065)
+    # Öne çıkan burun, hareketli çene ve iki sıra geri kıvrılan diş.
+    sweep(1,[v(0,y,z) for y,z in [(1.836,.098),(1.858,.228),(1.873,.357),(1.848,.49),(1.819,.632),(1.79,.701)]],
+          [0,.19,.191,.148,.102,0],[ink,base,hi,base,hi,low],20,.798)
+    sweep(2,[v(0,y,z) for y,z in [(1.795,.263),(1.762,.404),(1.723,.498),(1.732,.603),(1.749,.647)]],
+          [0,.134,.116,.091,0],[ink,base,hi,base,low],16,.437)
+    bulb(2,v(0,1.764,.494),.086,.027,.122,glow,12,True)
+    for j,(a,b) in enumerate(zip(kuyruk,kuyruk[1:])):
+        k=halka[j]
+        r=.214-.026*j
+        limb(k,a,b,r*(.65 if bone else 1))
+        for i in (0,.46):
+            c=mix(a,b,i)
+            plate(k,c+Y*r*.799,Y,a-b,r*1.07,.119,.05,paint)
+            spike(k,c+Y*r*.77,v(-.009*j,.201-.014*j,-.073),r*.38)
+    for side,s in enumerate((1,-1)):
+        def p(x,y,z):return v(s*x,y,z)
+        bulb(1,p(.126,1.887,.465),.062,.049,.053,ink)
+        bulb(1,p(.134,1.886,.504),.039,.024,.023,glow,12,True)
+        bulb(1,p(.073,1.86,.633),.02,.015,.031,ink,10)
+        spike(1,p(.023,1.913,.552),p(.224,.151,-.289),.053,p(.037,-.021,.026))
+        for i in range(7):
+            a=p(.131-.009*i,1.784,.44+.031*i)
+            spike(1,a,p(.012,-.066-.044*(i==4),.012),.018,Y*.002,[base,hi,enamel,enamel,enamel])
+            spike(2,a-Y*.059,p(-.012,.041,.019),.013,Y*.002)
+        for j in range(4):
+            a=p(.119,1.954-.049*j,.314)
+            d=p(.157,.153-.044*j,-.31+.019*j)
+            spike(1,a,d,.069,p(.058,-.01,.016))
+        # Ayrı tepe biçimleri. İskelette boşluklu çift boynuz, ayazda kristal yelpaze.
+        for j in range(3 if cold or gold else 2 if bone or dark else 1):
+            a=p(.063+.046*j,1.975-.034*j,.324-.033*j)
+            d=p(.132+.063*j,.318-.081*j,-.383)
+            if hot:d=p(.313,.241,-.26)
+            spike(1,a,d,.078-.013*j,p(.041,-.078,.014))
+        wing=9+2*side
+        tip=wing+1
+        root=p(.186,1.28,-.073)
+        bend=p(.435,1.476,-.244)
+        wrist=p(.544,1.917,-.246)
+        limb(wing,root,bend,.083)
+        limb(wing,bend,wrist,.065)
+        spike(tip,wrist,p(-.195,.126,.019),.059,Y*.078)
+        # Katlanma ekseni bilekte. Zar ve uç kemikleri aynı uzayda örülür.
+        ends=[p(.494,1.404,-.31),p(.718,1.033,-.486),p(1.093,.856,-.469),
+              p(1.435,1.135,-.364),p(1.51,1.546,-.277),p(1.25,1.923,-.251)]
+        def ray(j,t):
+            return mix(wrist,ends[j],t)+p(.028,.155 if j else 0,-.042)*sin(pi*t)
+        for j,end in enumerate(ends):
+            if j:
+                for face in (-1,1):
+                    for x in range(15):
+                        t=.016+.984*x/14
+                        for y in range(11):
+                            z=y/10
+                            c=mix(ray(j-1,t),ray(j,t),z)
+                            c+=p(-.074*t**4,.153*t**4,-.071*sin(t*pi))*sin(z*pi)+Z*.003*face
+                            points.append(c)
+                            joints.append([tip,0,0,0])
+                            tone=mix(rgb(low),rgb(hi),(.22+.4*t)*(.27+.73*sin(pi*z)))
+                            colors.append(tone*(.89+.108*cos(6*pi*z)))
+                            if x and y:
+                                k=len(points)-1
+                                ix=[k-12,k-11,k,k-1]
+                                if face*s>0:ix.reverse()
+                                a,b,c,d=ix
+                                indices[0].extend((a,b,c,a,c,d))
+            sweep(tip,[ray(j,t/12) for t in range(13)],[0]+[.043-.0018*i for i in range(11)]+[0],hi if bone else base,10)
+            spike(tip,end+p(-.014,.043,0),p(.064,-.2,.007),.037,p(.051,.005,0))
+            if cold or dark:
+                sweep(tip,[ray(j,t/12)+Z*.026 for t in range(10)],[0]+[.007]*8+[0],glow,6,1,True)
+        arm,hand,leg=5+side*2,19+side,13+3*side
+        a,b,c=p(.301,1.292,.048),p(.557,1.039,.046),p(.641,.791,.237)
+        limb(arm,a,b,.129);limb(arm+1,b,c,.101)
+        # El sırtı bilekten pençe köküne genişler. Pullar parmaklara yönelir.
+        sweep(hand,[c+p(0,h,k) for h,k in [(.063,-.058),(.022,-.023),(-.037,.028),(-.078,.063),(-.106,.092)]],
+              [0,.065,.086,.093,0],[low,base,hi,base,ink],12,.661,guide=X)
+        for j in range(3):
+            plate(hand,c+p(.039*j-.031,-.026,.074),p(.145,.64,1),p(0,.79,-.652),.034,.069,.027,paint)
+        plate(arm+1,mix(b,c,.724)+p(.037,.006,.056),p(.553,.154,1),b-c,.089,.123,.043,paint)
+        spike(arm+1,b+p(.047,0,-.024),p(.086,.129,-.173),.059)
+        for h in range(-1,3):
+            q=c+p(.039*h,-.057,.073)
+            spike(hand,q,p(.023*h,-.184,.114),.034,p(.014,.017,.036))
+        a,b,c=p(.152,.77,-.046),p(.332,.469,.157),p(.355,.287,-.046)
+        limb(leg,a,b,.156);limb(leg+1,b,c,.104)
+        plate(leg+1,b+p(.019,.012,.044),p(.16,.182,1),Y,.112,.129,.069,paint)
+        plate(leg+1,mix(b,c,.631)+p(.07,.014,.006),p(1,.074,.319),b-c,.093,.117,.051,paint)
+        limb(leg+2,c,p(.37,.082,.088),.088)
+        bulb(leg+2,p(.37,.074,.137),.119,.065,.143,base)
+        for h in (-1,0,1):
+            spike(leg+2,p(.37+.053*h,.074,.175),p(.059*h,-.068,.201-.013*abs(h)),.048,Y*.013)
+        for j in range(3):
+            plate(arm,p(.335+.044*j,1.372-.064*j,.067),p(.771,.582,.19),p(-.61,1,0),.155-.014*j,.138,.094,paint)
+            if not bone:
+                plate(leg,p(.253+.044*j,.743-.093*j,.076+.065*j),p(.493,.074,1),Y,.123,.153,.071,paint)
+            spike(arm,p(.341+.036*j,1.335-.069*j,.041),p(.172,.264-.043*j,-.083),.062)
+        plate(arm+1,p(.677,.927,.194),p(.75,.34,.88),Y,.122,.156,.063,paint)
+        if not bone:
+            for j in range(4):
+                plate(0,p(.225-.018*j,1.244-.09*j,.191-.034*j),p(.78,.1,1),Y,.119,.142,.075,paint)
+    yaz(name,code,iskelet,points,colors,joints,indices,pose,doku='metal' if gold else 'tas' if bone else 'kircil',malzemeler=[
+        dict(name='Ejder',pbrMetallicRoughness=dict(metallicFactor=.56 if gold else .138,roughnessFactor=.476)),
+        dict(name='Nefes',pbrMetallicRoughness=dict(metallicFactor=.04,roughnessFactor=.3),emissiveFactor=rgb(glow).tolist())])
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('id',choices=tur)
+    build(parser.parse_args().id)

@@ -108,7 +108,15 @@ namespace Korant.Savas
             if ((dortAyak || kisa) && sinirVar && sinir.size.z > hamBoy * 2.13f)
                 olcek *= hamBoy * 2.13f / sinir.size.z;
             if ((dortAyak || (ozelYaratik && !insansi && !ilkel)) && sinirVar)
-                bg.OneTasma = Mathf.Max(0f, (sinir.max.z - model.position.z) * olcek - .38f);
+            {
+                float ileri=sinir.max.z-model.position.z;
+                // Mağara sülüğünün iki yan kıskacı başın önüne uzanır. Kılıç
+                // aralarından geçer. Mesafeyi magara.py içindeki alın kesitinde
+                // bitir, kıskaç uçlarında değil. Hasar ve vuruş saati aynı kalır.
+                if (kisa && c.Anahtar=="mob:cave_leech")
+                    ileri=Mathf.Min(ileri,.436f+.213f);
+                bg.OneTasma = Mathf.Max(0f, ileri * olcek - .38f);
+            }
             model.localScale = model.localScale * olcek;
             // Modelin tüm eksenlerini aynı oranda büyüttük. Doğru ölçüyü tekrar örnekleme.
             if (!olculdu) sinir = Sinir(model, tutuslar, false, out sinirVar);

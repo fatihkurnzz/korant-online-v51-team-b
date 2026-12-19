@@ -7,14 +7,15 @@ from dovuscu import Dovuscu
 from kabuk import kabartma
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('id',choices=['E122','E063','E084','E069','E065'])
+parser.add_argument('id',choices=['E122','E063','E084','E069','E065','E068'])
 code=parser.parse_args().id
 ice=code=='E065'
-ash=code=='E063' or ice
+lava=code=='E068'
+ash=code=='E063' or ice or lava
 bull=code=='E084'
 leader=code=='E069'
-name='KristalBekci' if ice else 'Minotor' if bull else 'BarbarOnderi' if leader else 'Karadun' if ash else 'Tepegoz'
-ik=Dovuscu(uzun=True,cokus=.525) if bull or leader or ice else Dovuscu(uzun=True)
+name='LavYurek' if lava else 'KristalBekci' if ice else 'Minotor' if bull else 'BarbarOnderi' if leader else 'Karadun' if ash else 'Tepegoz'
+ik=Dovuscu(uzun=True,cokus=.525) if bull or leader or ice or lava else Dovuscu(uzun=True)
 points=[];colors=[];joints=[];indices=[[],[]]
 sweep,bulb=atolye(points,colors,joints,indices)
 armor=kabartma(points,colors,joints,indices)
@@ -208,7 +209,33 @@ for k in range(-4,5):
 # İki elden geçen gerçek sapın ucuna metal halkalar ve çiviler
 a=ik.el[0];d=ik.yon
 u=unit(np.cross(d,Z));normal=unit(np.cross(u,d))
-if ice:
+if lava:
+    bulb(0,v(0,1.214,.331),.079,.094,.058,'ff9d17',12,True)
+    for idx,s in enumerate((-1,1)):
+        for j in range(4):
+            n=v(.617*s,.041,1)
+            c=v((.178-j*.022)*s,1.339-j*.091,.257-.031*j)
+            armor(0,c,n,v(.519*s,1,0),.131,.113,.067,metal)
+            ember(0,c+Z*.029,v(.09*s,.073,-.028),.013)
+        for k in (4+idx*3,10+idx*3):
+            chain=ik.bacak[idx] if k<10 else ik.kol[idx]
+            for j in range(2):
+                root,end=chain[j:j+2]
+                n=v(.657*s,.037,.763)
+                c=mix(root,end,.382 if k<10 and j else .476)+n*.105
+                armor(k+j,c,n,root-end,.113,.138 if k<10 and j else .191,.092,metal)
+                ember(k+j,c+n*.049,end-c+n*.118,.014)
+    sweep(19,[a+d*t for t in (-.29,-.24,-.159,.699,.849,.96)],[0,.057,.033,.036,.057,0],
+          [black,rim,iron,iron,rim,black],12)
+    c=a+d*.917
+    for j in (-1,0,1):
+        center=c+u*(.137*j)
+        sweep(19,[center+u*t for t in (-.106,-.068,0,.078,.108)],[0,.178,.227,.183,0],
+              [black,steel,rim,iron,black],7,.811,guide=d)
+        for h in range(7):
+            v1=d*cos(2*pi*h/7)+normal*sin(2*pi*h/7)
+            ember(19,center+v1*.196-u*.068,u*.139+v1*.014,.021)
+elif ice:
     shard(1,h+v(0,.086,.083),v(0,.258,-.062),.086)
     for idx,s in enumerate((-1,1)):
         for z in range(3):

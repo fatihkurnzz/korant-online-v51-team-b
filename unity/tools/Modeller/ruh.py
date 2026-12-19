@@ -1,0 +1,291 @@
+"""Dördüncü bölge. Asılı gövde, açık pençe ve rüzgarla yön değiştiren dört kuyruk eklemi."""
+import numpy as np
+from math import pi,sin,cos
+from savas_agi import v,unit,rot,combine,quat,mix,bell,smooth,atolye,yaz,rgb
+from dovuscu import X,Y,Z,don,uygula
+from kabuk import kabartma
+
+# Gölge, kumaş, kıvrım, aydınlık kenar, büyü ve ışık merkezi.
+tur={
+'E045':('Hayalet','111920 203738 437071 78b7ac 7ee5d0 e1fff3'),
+'E066':('Agit','211e29 4a4859 878192 c4bacc d3b9ff f2eaff'),
+'E079':('ManaAvcisi','121120 292339 514961 b5a894 5684f3 95eeff'),
+'E080':('ManaRuhu','11152f 1f346b 3d70a8 82a4cc 4acaff c6f9ff'),
+'E088':('AkHayalet','1e373f 44696c 80aaa8 bdd6ce 87e1e7 e9fff3'),
+'E096':('AlHayalet','1d0d15 421522 80242a c5524c ff422d ffbea1'),
+'E103':('Ciglik','090a11 181d2b 343e4d 759599 8eeadc e5fff2'),
+'E108':('GolgeRuhu','120d19 251a32 4b315c 89729d a653ed e4c8ff'),
+'E117':('MorTayf','150e1e 2b1c39 523764 836196 b970ff f4cdff'),
+'E138':('GezginTayf','100f16 242527 4c493a 8b8568 83da96 b8ffc8'),
+'E145':('Tayf','0b1119 202a32 485967 7c929e 66ceff c3f3ff')}
+bones=['Spine','Head','Jaw','RightArm','RightForeArm','RightHand','LeftArm','LeftForeArm','LeftHand',
+       'Etek0','Etek1','Etek2','Etek3','PelerinSag','PelerinSol','Boyunluk','Isik']
+neck=v(0,1.482,.086)
+head=v(0,1.607,.156)
+jaw=head+v(0,-.046,.018)
+hem=[v(x,y,z) for x,y,z in [(0,1.012,-.066),(-.106,.794,-.114),(-.157,.551,-.29),(.024,.322,-.41),(.219,.212,-.283)]]
+arms=[(v(.213*s,1.365,.065),v(.423*s,1.189,.201),v(.524*s,1.164,.467)) for s in (-1,1)]
+def pose(name,t):
+    death=smooth((t if name=='Olum' else 1-t)/.93) if name in ('Olum','Dirilme') else 0
+    second=name=='Saldiri2'
+    clock=.55 if second else .45
+    attack=name.startswith('Saldiri')
+    pull=bell(t,clock-.248,.197) if attack else 0
+    hit=bell(t,clock,.24) if attack else 0
+    magic=bell(t,.54,.436) if name in ('Buyu','Zafer') else 0
+    guard=bell(t,.52,.48) if name=='Hazirlik' else 0
+    hurt=bell(t,.38,.327) if name=='Vurulma' else 0
+    run=name=='Giris'
+    phase=2*pi*t
+    wave=sin(phase)*(1-death)
+    side=1 if second else -1
+    q=combine(quat(X,.038*wave+.294*hit-.256*magic-.161*hurt+.51*death+.15*run*sin(pi*t)**2),
+              quat(Y,.07*wave+side*(.47*hit-.46*pull)+.234*hurt))
+    off=v(.029*wave,.047*wave+.139*magic+.098*pull-.058*hit-.052*hurt-.308*death,.316*hit-.129*pull-.101*hurt+.062*guard)
+    out=[don(hem[0],q,off)]+[None]*16
+    def move(k,parent,p,d):
+        r=combine(out[parent][1],d)
+        out[k]=(uygula(out[parent],p)-rot(r,p),r)
+    move(1,0,neck,combine(quat(X,-.047*wave-.153*hit-.31*magic+.193*death),quat(Y,-side*(.31*hit-.362*pull))))
+    move(2,1,jaw,quat(X,.092+.063*wave+.462*hit+.53*magic+.158*hurt))
+    for i,s in enumerate((-1,1)):
+        a,b,c=arms[i]
+        k=3+i*3
+        lunge=hit*(1 if s==side else -.496)
+        back=pull*(1 if s==side else -.31)
+        move(k,0,a,combine(quat(X,.106*wave-.689*magic-.224*guard-.29*back+.449*death),
+                          quat(Y,s*(-.988*lunge+.491*back+.27*magic+.14*wave))))
+        move(k+1,k,b,combine(quat(X,.105*wave-.137*lunge-.213*magic+.173*death),quat(Y,-s*(.354*lunge+.38*guard-.096*wave))))
+        move(k+2,k+1,c,combine(quat(X,.124*wave-.331*magic+.164*hit),quat(Z,-s*(.184*wave+.61*hit+.28*magic))))
+        move(13+i,0,a,combine(quat(Y,s*(.364*sin(phase+.311)+.719*hit-.198*pull)),quat(X,.163*wave+.434*magic)))
+    for j in range(4):
+        move(9+j,0 if j==0 else 8+j,hem[j],combine(quat(X,.081*sin(phase-j*.681)+(.179 if not j else .062)*hit+
+             (.699 if j==0 else .273 if j==1 else -.113)*death+.085*run),quat(Y,.212*sin(phase-.7*j)*(.99-.69*death))))
+    move(15,0,neck,quat(Y,.061*wave))
+    move(16,0,v(0,1.219,.128),quat(Z,.265*wave+.907*magic))
+    return out
+
+def build(code):
+    name,pal=tur[code]
+    ink,dark,base,hi,glow,tip=pal.split()
+    mana=code=='E080'
+    wing=code=='E079'
+    chain=code=='E108'
+    scream=code=='E103'
+    veil=code=='E066'
+    daggers=code=='E145'
+    lamp=code=='E138'
+    mage=code=='E117'
+    skull=code in ('E045','E079','E088','E103','E108','E138')
+    metal=['141119','302932','5d5458','9c8e7b','c9ab74']
+    paint=[ink,dark,base,hi,tip]
+    ivory='c5b991' if wing else 'bdc8c0' if scream else hi
+    points=[];colors=[];joints=[];indices=[[],[]]
+    sweep,bulb=atolye(points,colors,joints,indices)
+    plate=kabartma(points,colors,joints,indices)
+    def rod(k,a,b,r,color,n=9):
+        sweep(k,[mix(a,b,t) for t in (-.04,.031,.18,.819,.945,1.064)],
+              [0,r,r*.812,r*.813,r,0],color,n)
+    def wisp(k,a,d,r,curve,lit=False):
+        sweep(k,[a+d*t+curve*f for t,f in [(0,0),(.136,.36),(.323,.74),(.547,-.191),(.722,-.41),(.914,.114),(1,.267)]],
+              [0,r,r*.831,r*.596,r*.447,r*.218,0],
+              [dark,base,glow,tip,glow,hi,dark] if lit else [ink,dark,base,dark,base,hi,dark],9,.681,lit)
+    def claw(k,a,d,r,curve,col):
+        sweep(k,[a+d*t+curve*f for t,f in [(0,0),(.163,.641),(.427,1),(.804,.629),(1,0)]],
+              [0,r,r*.734,r*.417,0],col,8)
+    def link(k,a,u,z,r):
+        path=[a+r*(u*cos(t*pi/6)+z*.637*sin(t*pi/6)) for t in range(13)]
+        sweep(k,[path[0]-.002*z]+path+[path[-1]+.002*z],[0]+[.23*r]*13+[0],metal[2],6)
+    def face(k,c,w,mandible):
+        bulb(k,c,.114*w,.124*w,.113*w,ivory if skull or veil else ink,16)
+        bulb(k,c+v(0,-.063,.079)*w,.065*w,.062*w,.054*w,ink,12)
+        if not skull and not veil:return
+        bulb(mandible,c+v(0,-.109 if not scream else -.138,.071)*w,.066*w,.041*w,.053*w,ivory,12)
+        if veil:
+            bulb(k,c+v(0,-.047,.086)*w,.071*w,.065*w,.05*w,ivory,12)
+            claw(k,c+v(0,.033,.108)*w,v(0,-.082,.036)*w,.016*w,Y*.004,ivory)
+            bulb(k,c+v(0,-.071,.129)*w,.026*w,.024*w,.009*w,dark,8)
+        for s in (-1,1):
+            def local(x,y,z):return c+v(x*s,y,z)*w
+            bulb(k,local(.051,.001,.087),.041*w,.034*w,.033*w,ink,12)
+            bulb(k,local(.05,.003,.113),.015*w,.013*w,.014*w,tip,9,True)
+            claw(k,local(.004,.018,.099),v(s*.109,.051,-.053)*w,.022*w,v(.003,.001,.019)*w,ivory)
+            if veil:continue
+            bulb(k,local(.009,-.027,.11),.008*w,.015*w,.009*w,ink,8)
+            claw(k,local(.036,-.056,.12),v(.068*s,.022,-.087)*w,.024*w,X*s*.016*w,ivory)
+            for j in range(4):
+                u=local(.007+.014*j,-.044,.129-.003*j)
+                rod(k,u,u-Y*.022*w,.006*w,ivory,6)
+                rod(mandible,u-Y*(.081 if scream else .055)*w,u-Y*(.06 if scream else .035)*w,.006*w,ivory,6)
+    face(1,head,1,2)
+    if not skull and not veil:
+        bulb(2,head+v(0,-.073,.058),.061,.062,.056,dark,12)
+        for s in (-1,1):
+            claw(1,head+v(.013*s,-.006,.114),v(.086*s,.037,-.046),.014,v(0,.003,.011),tip)
+            bulb(1,head+v(.042*s,.005,.112),.017,.009,.011,glow,8,True)
+    if wing or chain:
+        for s in (-1,1):
+            c=head+v(s*.074,.047,-.006)
+            for j in (0,1):
+                wisp(1,c+Y*.041*j,v(s*(.218-.102*j),.144+.116*j,-.111),.049-.009*j,X*s*.067)
+    elif mana or scream:
+        for j in range(17):
+            t=pi*j/8.5
+            c=head+v(.107*sin(t),.052+.032*cos(3*t),-.078+.064*cos(t))
+            wisp(1,c,v(.161*sin(t),.289 if mana else -.153+.141*cos(t),-.356),.049,X*.067,mana and j%5==0)
+    else:
+        bulb(1,head+v(0,.078,-.077),.156,.119,.172,base,14)
+        for j in range(-10,11):
+            t=pi*j/15
+            n=v(sin(t),0,-cos(t))
+            sweep(1,[head+v(0,.181,-.072),head+.115*n+Y*.138,head+.163*n+Y*.065,
+                     head+.156*n-Y*.034,head+.174*n-Y*.142,neck+.222*n-Y*.135],
+                  [0,.046,.041,.047,.052,0],[dark,base,hi if abs(j)>8 else base,base,dark,ink],8,.618,guide=np.cross(Y,n))
+        for s in (-1,1):
+            c=head+v(0,.146,.107)
+            sweep(1,[c,c+v(.05*s,-.017,.013),c+v(.131*s,-.096,-.022),c+v(.133*s,-.186,-.023),c+v(.175*s,-.31,-.012)],
+                  [0,.028,.03,.023,0],[dark,hi,base,hi,dark],9)
+    rod(0,v(0,1.285,.041),head,.072,base)
+    if not wing:
+        sweep(0,[v(0,y,z) for y,z in [(.843,-.114),(.927,-.078),(1.077,-.071),(1.215,-.014),(1.374,.041),(1.427,.055),(1.515,.096)]],
+              [0,.155,.146,.21,.252,.181,0],[ink,dark,base,dark,base,dark,ink],18,.772)
+        for j in range(3):
+            sweep(15,[v(x,1.422-j*.043-.112*(1-abs(x)/.222),.237-.155*(x/.22)**2-.017*j)
+                      for x in np.linspace(-.224,.224,15)], [0]+[.031]*13+[0],hi if j==0 else base,8)
+    else:
+        rod(0,hem[0],neck,.054,ivory)
+        rod(0,v(0,1.377,.207),v(0,1.142,.134),.023,ivory)
+    if chain or wing or mana or code=='E088':
+        for j in range(7):
+            for s in (-1,1):
+                y=1.398-j*.052
+                r=.226-.009*j
+                sweep(0,[v(s*r*sin(t),y-.092*t/pi,.033-.019*j-(r-.034)*cos(t)) for t in np.linspace(0,pi,12)],
+                      [0]+[.024-.0013*j]*10+[0],ivory if wing else base,8)
+    if wing or mana:
+        c=v(0,1.214,.134)
+        bulb(16,c,.086,.106,.074,glow,12,True)
+        for j in range(7):
+            t=j*2*pi/7
+            n=v(cos(t),sin(t),0)
+            wisp(16,c+Z*.056,n*.192,.021,np.cross(Z,n)*.043,True)
+    else:
+        bulb(16,v(0,1.278,.219),.043,.059,.029,metal[3],10)
+        bulb(16,v(0,1.278,.242),.021,.034,.012,glow,8,True)
+    if chain or scream or veil:
+        for s in (-1,1):
+            for j in range(13):
+                f=j/12
+                link(0,v(s*(.381*f-.193),1.407-.35*f,.242-.106*abs(f-.5)*2),
+                     unit(v(.93*s,-.88,0)),Z if j%2 else unit(v(.88*s,.93,0)),.029)
+    for j,(a,b) in enumerate(zip(hem,hem[1:])):
+        r=.189-.03*j
+        sweep(9+j,[mix(a,b,t) for t in (-.37,.03,.317,.764,1.,1.22)],
+            [0,r,.946*r,.86*r,.713*r if j<3 else .324*r,0],[ink,dark,base,dark,hi,ink],16)
+        for h in range(11 if not j else 7):
+            t=h*2*pi/(11 if not j else 7)
+            n=v(cos(t),0,sin(t))
+            c=a+n*r*.681
+            d=(b-a)*(1.356+.328*cos(h*4.28))+n*r*.519
+            wisp(9+j,c,d,r*.348,np.cross(n,Y)*.109,(j*3+h)%5==2 and not (veil or lamp))
+        if mana:
+            for k in range(6):
+                a0=k*pi/3+.568*j
+                n=v(sin(a0),0,cos(a0))
+                c=mix(a,b,.41)+n*(r+.053)
+                plate(9+j,c,n,np.cross(Y,n),.078,.093,.031,metal)
+                bulb(9+j,c+n*.032,.013,.016,.012,tip,7,True)
+    for i,s in enumerate((-1,1)):
+        def p(x,y,z):return v(s*x,y,z)
+        k=3+3*i
+        a,b,c=arms[i]
+        if wing:
+            rod(0,neck,a,.041,ivory)
+            rod(k,a,b,.036,ivory)
+            for j in (-1,1):
+                rod(k+1,b+X*.023*j,c+X*.014*j,.023,ivory)
+            bulb(k+1,b,.057,.057,.057,ivory,10)
+            # Zar iki yüzlü, ayrı kıvrılan bir dış kenara sahip.
+            z=13+i
+            wrist=a+p(.289,.399,-.27)
+            rod(z,a,wrist,.054,base)
+            claw(z,wrist,p(-.093,.153,.033),.049,p(.021,.015,0),paint)
+            ends=[p(x,y,d) for x,y,d in [(.206,1.229,-.218),(.376,.947,-.275),(.616,.823,-.176),(.854,.901,-.094),(.972,1.142,-.081),(.903,1.384,-.125)]]
+            for h,end in enumerate(ends):
+                rod(z,wrist,end,.031,base)
+                claw(z,end,p(.051,-.096,.012),.026,p(.024,.011,0),paint)
+                if h:
+                    for m in range(17):
+                        f=m/16
+                        low=mix(ends[h-1],end,f)+Y*.093*sin(pi*f)
+                        sweep(z,[mix(wrist,low,t)+Z*(.056*sin(pi*t)) for t in (-.01,.146,.321,.634,.884,1.)],
+                              [0,.006,.009,.014,.017,0],[dark,base,'395684','5b82b4','514984',glow],6,.53)
+        else:
+            rod(k,a,b,.091,[ink,dark,base,dark,base,ink])
+            sweep(k+1,[mix(b,c,t) for t in (-.19,-.009,.216,.536,.812,1,1.09)],
+                  [0,.086,.109,.137 if not daggers else .076,.072,.049,0],[ink,dark,base,dark,hi,dark,ink],12)
+            for j in range(6):
+                start=mix(b,c,.447)+p(.017*j,-.031,-.013)
+                wisp(k+1,start,p(.068*cos(j),-.208-.042*(j%3),-.322+.036*j),.042,X*.052,j==4 and not veil)
+            for j in range(8):
+                start=a+p(.013*j,.022*j-.095,.068-.023*j)
+                wisp(13+i,start,p(.246+.188*cos(j),.041*j-.234,-.431-.098*cos(11*j)),.063,X*.071,j in (2,6) and not (veil or lamp or daggers))
+            if chain or daggers:
+                plate(k,a+p(.029,.026,.012),p(.356,1,.227),p(-1,.426,0),.161,.144,.101,metal)
+                for j in range(2):
+                    plate(k,mix(a,b,.276+.229*j)+p(.06,0,.029),p(.91,.276,.421),a-b,.121,.094,.041,metal)
+                    if chain:claw(k,a+p(.102,.052,.059*j),p(.116,.138+j*.047,-.072),.041,p(.024,0,0),metal)
+                plate(k+1,mix(b,c,.424)+p(.056,.021,.033),p(.79,.35,.561),b-c,.087,.146,.058,metal)
+        r=k+2
+        hand=ivory if wing or veil or lamp else hi if not daggers else base
+        if daggers or (lamp and i):
+            bulb(r,c,.059,.062,.048,hand,10)
+            rod(r,c-Y*.091,c+Y*.102,.024,metal[1])
+            for j in range(4):
+                u=c+Y*(.035-.024*j)
+                sweep(r,[u+p(.045*cos(t),0,.047*sin(t)) for t in (-1.43,-.68,0,.937,1.869,2.861)],
+                      [0,.016,.014,.014,.011,0],hand,7)
+            rod(r,c+p(.046,.041,-.021),c+p(-.017,-.006,-.043),.016,hand)
+            if daggers:
+                rod(r,c+p(0,.104,-.116),c+p(0,.104,.116),.021,metal[3])
+                sweep(r,[c+p(.027*t,.083+.42*t,.167*t**3-.042*t) for t in (0,.09,.27,.591,.883,1.)],
+                      [0,.056,.041,.052,.026,0],[ink,base,hi,glow,tip,glow],4,.29,guide=Z)
+                wisp(r,c+p(.012,.173,.021),p(.014,.247,.123),.018,Z*.052,True)
+            if lamp:
+                link(r,c-Y*.124,Y,X,.077)
+                u=c-Y*.342
+                bulb(r,u,.103,.141,.103,tip,12,True)
+                for j in range(6):
+                    n=v(cos(j*pi/3),0,sin(j*pi/3))
+                    rod(r,u+n*.099+Y*.129,u+n*.099-Y*.128,.011,metal[2],6)
+                for m in (-1,1):
+                    sweep(r,[u+Y*m*t for t in (.096,.121,.147,.171,.204)],[0,.13,.091,.047,0],metal,6)
+        else:
+            bulb(r,c+Z*.038,.073,.042,.089,hand,12)
+            for j in range(5):
+                u=c+p(.028*(j-2),.001,.061-.028*(j==0))
+                d=p(.033*(j-2),-.115 if not mage else .109,.138-.016*abs(j-2))
+                bend=Y*(.063 if not mage else -.041)
+                sweep(r,[u+f*d+g*bend for f,g in [(-.243,0),(.021,.029),(.31,.66),(.584,.809),(.849,.516),(1.091,0)]],
+                      [0,.019,.017,.014,.011,0],[base,hand,hand,base,hand,ink],7)
+            if mage or chain:
+                for j in (-1,0,1):
+                    wisp(r,c+p(j*.042,.014,.065),p(j*.036,.327-.104*abs(j),.053),.044,X*.051,True)
+            if veil and not i:
+                for j in range(9):link(r,c-Y*(.03+.049*j),Y,X if j%2 else Z,.034)
+                u=c-Y*.532
+                sweep(r,[u+Y*t for t in (-.132,-.052,.021,.053,.079)],[0,.098,.149,.142,0],metal,12)
+                wisp(r,u+Y*.04,Y*.239,.069,X*.061,True)
+        if scream:
+            u=a+p(.451,-.149,.187)
+            face(13+i,u,.486,13+i)
+            wisp(13+i,u,p(-.218,.319,-.276),.051,X*.136,True)
+    yaz(name,code,bones,points,colors,joints,indices,pose,doku='kircil',malzemeler=[
+        dict(name='Kefen',pbrMetallicRoughness=dict(metallicFactor=.063,roughnessFactor=.679)),
+        dict(name='Isik',emissiveFactor=(rgb(glow)*.442).tolist(),pbrMetallicRoughness=dict(metallicFactor=.06,roughnessFactor=.458))])
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('id',choices=tur)
+    build(parser.parse_args().id)

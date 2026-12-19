@@ -2,23 +2,24 @@
 import argparse
 from math import pi,sin,cos
 import numpy as np
-from savas_agi import v,unit,mix,atolye,yaz,combine,quat,bell
+from savas_agi import smooth,v,unit,mix,atolye,yaz,combine,quat,bell
 from dovuscu import Dovuscu,X,Y,Z,don,uygula,dirsek,cevir
 from kabuk import kabartma
-katalog={'E071':'Kertenkele','E072':'KertenkeleBeyi','E073':'KertenkeleEri',
+katalog={'E035':'EjderSovalye','E036':'EjderKul','E071':'Kertenkele','E072':'KertenkeleBeyi','E073':'KertenkeleEri',
          'E029':'Curumus','E098':'CurukGoz','E146':'Zombi'}
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('kod',choices=katalog)
 code=parser.parse_args().kod
 name=katalog[code]
-reptile=code in ('E071','E072','E073')
-king=code=='E072'
+drake=code in ('E035','E036')
+reptile=drake or code in ('E071','E072','E073')
+king=code in ('E072','E035')
 axe=code=='E073'
-spear=code=='E071'
+spear=code in ('E071','E036')
 mage=code=='E098'
 rags=code=='E146'
-armor=king or axe
-ik=Dovuscu(king)
+armor=king or axe or drake
+ik=Dovuscu(king,cokus=.426,egim=1.) if drake else Dovuscu(king)
 bones=ik.bones.copy()
 if reptile:bones+=['Tail1','Tail2','Tail3','Tail4']
 else:bones[19]='Esir'
@@ -32,6 +33,8 @@ def pose(name,t):
         for k,z in enumerate(tail[:-1]):
             parent=out[3] if k==0 else out[-1]
             r=combine(parent[1],quat(Y,.137*sin(phase-.78*k)+.094*hit))
+            if drake and name in ('Olum','Dirilme'):
+                r=combine(r,quat(X,.19*smooth((t if name=='Olum' else 1-t)/.94)))
             out.append(don(z,r,uygula(parent,z)-z))
         return out
     # Sol ve sağ kol dönüşümlü uzanır. Büyücü iki avcuyla odaklanır.
@@ -60,6 +63,10 @@ low,base,hi=hide
 cloth='7A2B21' if king else '6B482C' if reptile else '736247' if rags or mage else '565332'
 metal=[ink,'594636','74665C','A79883','E7BE69' if king else 'C9B393']
 gem='FFB81E' if reptile else 'ABFF56' if mage else 'FBDDAA'
+if drake:
+    low,base,hi=('2c1a1e','6b2a30','9c5345') if king else ('2a231e','554839','927761')
+    metal=[ink,'41222b','702e37','ae654b','d8ad67'] if king else [ink,'423b38','5f544e','9a877a','d9b384']
+    gem='ff3915' if king else 'ffc342'
 def bone(j,a,b,r,c=base):
     sweep(j,[mix(a,b,f) for f in (-.141,.011,.317,.791,.993,1.107)],
           [0,r*.786,r,r*.621,r*.792,0],[ink,low,c,c,low,ink],10)
@@ -93,6 +100,20 @@ sweep(2,[H+v(0,y,z) for y,z in [(-.038,-.049),(-.083,.037),(-.122,nose*.68),(-.0
       [0,.081,.068,0],[low,base,hi,base],10,.458)
 for s in (-1,1):
     def p(x,y,z):return v(x*s,y,z)
+    if drake:
+        for i in range(4):
+            a=H+p(.084,.074-.029*i,.021)
+            d=p(.098+.019*i,.185-.049*i,-.217)
+            sweep(1,[a,a+d*.28,a+d*.581-Y*.014,a+d*.824,a+d],[0,.048,.039,.023,0],metal,8)
+        if king:
+            plate(1,H+p(.069,.068,.119),p(.519,.179,1),Y,.091,.101,.054,metal)
+            plate(1,H+p(.041,-.043,.192),p(.591,-.113,1),Y,.067,.076,.034,metal)
+            bulb(1,H+p(.077,.02,.151),.029,.011,.017,gem,10,True)
+        for i in range(4):
+            a=p(.161+.014*i,1.035-.074*i,.119)
+            plate(3,a,p(.805,.071,.626),Y,.108,.117,.053,metal)
+        for i in range(3):
+            spike(10+3*(s>0),p(.283,1.399,-.061+.068*i),p(.077,.211-.021*i,-.06),.048,metal[4])
     bulb(1,H+p(.076 if reptile else .056,.021,.094),.044,.039,.037,ink)
     bulb(1,H+p(.086 if reptile else .061,.017,.12),.021 if reptile or mage else .009,.011,.014,gem,10,True)
     spike(1,H+p(.023,.021,.134),p(.119,.078,-.101) if reptile else p(.088,.039,-.051),.029,hi)
@@ -210,11 +231,19 @@ if reptile:
     d=ik.yon
     x=unit(np.cross(d,Z));y=unit(np.cross(d,x))
     def w(f,k=0):return a+f*d+x*k
-    limit=.848 if king else .532 if axe else .726
-    start=-.171 if axe else -.381 if king else -.786
+    limit=.66 if drake and king else .848 if king else .532 if axe else .726
+    start=-.237 if drake else -.171 if axe else -.381 if king else -.786
     sweep(19,[w(f) for f in (start,start+.041,start+.087,limit-.081,limit-.041,limit)],
           [0,.036,.026,.026,.037,0],[ink,metal[4],cloth,cloth,metal[4],ink],10)
-    if spear:
+    if drake:
+        length=.613 if king else .483
+        sweep(19,[w(limit+length*t,.087*t**3) for t in (-.31,-.081,.029,.27,.619,.81,1)],
+            [0,.063,.04,.109,.076,.047,0],[ink,metal[4],metal[2],metal[3],metal[4],metal[3],metal[4]],8,.274,guide=x)
+        for side in (-1,1):
+            spike(19,w(limit-.075),x*side*.163+d*.142,.041,metal[-1])
+        bead=w(limit+.012)+.022*y
+        bulb(19,bead,.029,.032,.029,gem,9,True)
+    elif spear:
         sweep(19,[w(limit+f) for f in (-.126,-.031,.041,.31)],[0,.068,.053,0],metal[1:],6,.321,guide=x)
     else:
         for s in ([-1,1] if king else [1]):
@@ -225,6 +254,10 @@ if reptile:
         c=ik.el[1]
         bone(15,c-Y*.071,c+Y*.071,.024,cloth)
         plate(15,c+Z*.079,v(.428,.04,1),Y,.221,.317,.081,metal)
+        if drake:
+            for h in range(8):
+                n=Y*cos(pi*h/4)+X*sin(pi*h/4)
+                spike(15,c+Z*.082+n*.155,n*.155+Z*.071,.046,metal[4])
         bulb(15,c+Z*.137,.056,.064,.042,metal[-1],10)
 yaz(name,code,bones,points,colors,joints,indices,pose,doku='metal' if armor else 'tas',malzemeler=[
     dict(name='Deri',pbrMetallicRoughness=dict(metallicFactor=.144 if armor else .02,roughnessFactor=.732)),
