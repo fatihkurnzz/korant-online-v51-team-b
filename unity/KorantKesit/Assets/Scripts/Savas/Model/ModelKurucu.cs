@@ -80,7 +80,10 @@ namespace Korant.Savas
                 if (insansi && adres=="modeller/KaraMuhafiz.glb")
                     DusmanBasligi.Muhafiz(model,c.Anahtar,malzemeler);
                 if (insansi && adres=="modeller/Goblin.glb")
+                {
                     GoblinYuzu(model,c.Anahtar,malzemeler);
+                    if(c.Anahtar=="mob:goblin_necromancer")SavasCubbesi.Olucu(model,malzemeler);
+                }
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 

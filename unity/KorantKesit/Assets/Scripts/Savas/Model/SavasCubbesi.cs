@@ -22,6 +22,79 @@ namespace Korant.Savas
             _ => new Color32(31,61,108,255)
         };
 
+        // Goblin.glb gövdesinin bağ uzayında kalçadan baldır hizasına.
+        internal static void Olucu(Transform model,List<Material> sahip)
+        {
+            var kaynak=Array.Find(model.GetComponentsInChildren<SkinnedMeshRenderer>(true),
+                r=>r.sharedMesh && r.sharedMesh.vertexCount==6972);
+            var shader=Resources.Load<Shader>("KorantArazi/IslemeliKumas");
+            if(!kaynak || !shader || !shader.isSupported)return;
+            var kemikler=kaynak.bones;
+            int Bul(string son)=>Array.FindIndex(kemikler,k=>k && k.name.EndsWith(son,StringComparison.Ordinal));
+            int bel=Bul("Hips"),sol=Bul("LeftUpLeg"),sag=Bul("RightUpLeg");
+            int solDiz=Bul("LeftLeg"),sagDiz=Bul("RightLeg");
+            if(bel<0 || sol<0 || sag<0 || solDiz<0 || sagDiz<0)return;
+            var bag=kaynak.sharedMesh.bindposes;
+            var merkez=bag[bel].inverse.MultiplyPoint3x4(Vector3.zero);
+            float solX=bag[sol].inverse.MultiplyPoint3x4(Vector3.zero).x;
+            const int en=56,boy=12;
+            var v=new Vector3[(en+1)*(boy+1)];
+            var uv=new Vector2[v.Length];
+            var agirlik=new BoneWeight[v.Length];
+            var t=new int[6*en*boy];
+            int n=0;
+            for(int i=0;i<=en;i++)
+            {
+                float q=i/(float)en;
+                float a=(q-.5f)*Mathf.PI*2;
+                float x=Mathf.Sin(a),z=Mathf.Cos(a);
+                float solPay=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.44f,.44f,x*Mathf.Sign(solX)));
+                float asimetri=.043f*Mathf.Cos(11*a)+.027f*Mathf.Sin(18*a);
+                for(int j=0;j<=boy;j++)
+                {
+                    int k=i+j*(en+1);
+                    float f=j/(float)boy;
+                    float pile=(.006f+f*.016f)*Mathf.Cos(14*a+.4f*f);
+                    float y=.057f-f*(.635f-.068f*z)+asimetri*f*f*f;
+                    float acilma=Mathf.SmoothStep(0,1,Mathf.Min(1,f*2.7f));
+                    float rx=.232f+acilma*.058f+f*.075f+pile;
+                    float rz=.205f+acilma*.051f+f*.059f+pile;
+                    v[k]=merkez+new Vector3(rx*x,y,rz*z-.04f+.02f*f);
+                    uv[k]=new Vector2(q,1-f);
+                    float ust=.92f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.005f,-.28f,y));
+                    float diz=.52f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.31f,-.61f,y));
+                    int yakin=solPay>.5f?solDiz:sagDiz;
+                    diz*=Mathf.Abs(2*solPay-1);
+                    agirlik[k]=new BoneWeight{boneIndex0=bel,weight0=1-ust,
+                        boneIndex1=sol,weight1=(ust-diz)*solPay,boneIndex2=sag,weight2=(ust-diz)*(1-solPay),
+                        boneIndex3=yakin,weight3=diz};
+                    if(i==0 || j==0)continue;
+                    int once=k-en-1;
+                    t[n++]=once-1;t[n++]=k-1;t[n++]=k;
+                    t[n++]=once-1;t[n++]=k;t[n++]=once;
+                }
+            }
+            var ag=new Mesh{name="Ölücü cübbesi",vertices=v,uv=uv,triangles=t,bindposes=bag,boneWeights=agirlik};
+            ag.RecalculateBounds();ag.RecalculateNormals();
+            var normal=ag.normals;
+            for(int j=0;j<=boy;j++)
+            {
+                int k=j*(en+1);
+                normal[k]=normal[k+en]=(normal[k]+normal[k+en]).normalized;
+            }
+            ag.normals=normal;
+            var obj=new GameObject(ag.name);
+            obj.transform.SetParent(kaynak.transform,false);
+            obj.AddComponent<SavasCubbesi>().kumas=ag;
+            var g=obj.AddComponent<SkinnedMeshRenderer>();
+            g.bones=kemikler;g.rootBone=kaynak.rootBone;g.sharedMesh=ag;g.localBounds=kaynak.localBounds;
+            var mal=new Material(shader){name=ag.name};
+            mal.SetColor("_BaseColor",new Color32(48,39,51,255));
+            mal.SetFloat("_Isleme",.055f);
+            mal.SetColor("_Astar",new Color32(28,21,31,255));
+            sahip.Add(mal);g.sharedMaterial=mal;
+        }
+
         internal static void Kur(Transform model,string adres,string sinif,List<Material> sahip)
         {
             bool muhafiz=adres=="modeller/KragmirMuhafiz.glb";

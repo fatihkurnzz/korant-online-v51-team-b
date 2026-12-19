@@ -385,7 +385,7 @@ namespace Korant.Savas
                 el.Boya(new Color32(183,112,53,255),.59f,.55f);
                 el.Boya(new Color32(46,26,27,255),.06f,.21f);
             }
-            else el.KilicMalzemeleri(cozum.Anahtar=="mob:bugbear"?"zincirSap":tur);
+            else el.KilicMalzemeleri(cozum.Anahtar=="mob:bugbear"?"zincirSap":cozum.Anahtar=="mob:goblin_necromancer"?"oluAsa":tur);
             if(goblin && cozum.Anahtar=="mob:goblin_juggler")
             {
                 // Çift hançerin ateşli kenarı. Aynı malzemeyi iki el de kullanır.
@@ -402,11 +402,16 @@ namespace Korant.Savas
                 bool zehir=goblin || cozum.Anahtar=="mob:troll_witch_doctor";
                 el.Boya(zehir?new Color32(144,255,39,255):new Color32(255,126,24,255),.06f,.64f);
                 var tas=el.boyalar[4];
-                if(goblin)SavasMalzemeleri.RenkVer(tas,new Color32(145,255,205,255));
+                if(goblin)
+                {
+                    SavasMalzemeleri.RenkVer(tas,new Color32(116,232,164,255));
+                    SavasMalzemeleri.RenkVer(el.boyalar[0],new Color32(202,192,146,255));
+                    SavasMalzemeleri.RenkVer(el.boyalar[1],new Color32(28,23,29,255));
+                }
                 if(tas.HasProperty("_EmissionColor"))
                 {
                     tas.EnableKeyword("_EMISSION");
-                    tas.SetColor("_EmissionColor",goblin?new Color(.1f,.95f,.56f):zehir?new Color(.18f,.91f,.025f):new Color(1.45f,.30f,.022f));
+                    tas.SetColor("_EmissionColor",goblin?new Color(.044f,.66f,.29f):zehir?new Color(.18f,.91f,.025f):new Color(1.45f,.30f,.022f));
                 }
             }
             el.Sag=el.Bagla(sag,1,true);

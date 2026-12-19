@@ -9,7 +9,8 @@ namespace Korant.Savas
         public static Mesh Olustur(string tur,string taban=null)
         {
             var v=new List<Vector3>();
-            var t=new List<int>[tur=="staff"?5:4];
+            bool olu=tur=="oluAsa";
+            var t=new List<int>[tur=="staff" || olu?5:4];
             for(int i=0;i<t.Length;i++)t[i]=new List<int>();
             void Yuz(Vector3 a,Vector3 b,Vector3 c,int m)
             {
@@ -47,7 +48,7 @@ namespace Korant.Savas
                     if(u!=w){dst.Add(u);dst.Add(b);dst.Add(w);}
                 }
             }
-            bool topuz=tur=="club" || tur=="mace", uzun=tur=="scythe", asa=tur=="staff";
+            bool topuz=tur=="club" || tur=="mace", uzun=tur=="scythe", asa=tur=="staff" || olu;
             bool mizrak=tur=="spear";
             bool ciftBalta=tur=="agirBalta";
             if(ciftBalta)tur="axe";
@@ -297,6 +298,47 @@ namespace Korant.Savas
                     Sap(y+.014f,r,son,.023f+.007f*(i+1)/6,3);
                 }
                 Sap(h-.11f,.03f,h-.084f,.048f,2);
+                if(olu)
+                {
+                    Sap(h-.084f,.048f,h+.04f,.028f,3);
+                    // Kemik yüz, derin göz çukurları ve yeşil gözler.
+                    void Kemik(Vector3 c,Vector3 e,int boya)
+                    {
+                        Vector3 Kesit(int i,int j)
+                        {
+                            float a=i*Mathf.PI/6f,b=j*Mathf.PI/8f;
+                            return c+Vector3.Scale(e,new Vector3(Mathf.Cos(a)*Mathf.Sin(b),Mathf.Cos(b),Mathf.Sin(a)*Mathf.Sin(b)));
+                        }
+                        for(int i=0;i<12;i++)
+                        for(int j=0;j<8;j++)
+                            Dort(Kesit(i,j),Kesit(i+1,j),Kesit(i+1,j+1),Kesit(i,j+1),boya);
+                    }
+                    var merkez=new Vector3(0,h+.097f,0);
+                    Kemik(merkez,new Vector3(.105f,.114f,.092f),0);
+                    Kemik(merkez+new Vector3(0,-.07f,.042f),new Vector3(.066f,.071f,.055f),0);
+                    Kemik(merkez+new Vector3(0,-.047f,.096f),new Vector3(.014f,.021f,.01f),1);
+                    for(int i=-1;i<=1;i+=2)
+                    {
+                        var goz=merkez+new Vector3(.044f*i,.002f,.075f);
+                        Kemik(goz,new Vector3(.036f,.027f,.021f),1);
+                        Kemik(goz+Vector3.forward*.02f,new Vector3(.012f,.009f,.007f),4);
+                        Kemik(merkez+new Vector3(i*.072f,-.039f,.052f),new Vector3(.023f,.018f,.026f),0);
+                        for(int k=0;k<3;k++)
+                            Kemik(merkez+new Vector3(i*(.008f+.016f*k),-.108f,.08f-.005f*k),new Vector3(.007f,.029f,.009f),0);
+                        // Kökü kalın ve ucu geriye kıvrılan iki boynuz.
+                        Vector3 Boynuz(int k,int j)
+                        {
+                            float u=k/8f,a=j*Mathf.PI/5f;
+                            float r=.037f*(1-u)*((k&1)==0?1:.90f);
+                            return merkez+new Vector3(i*(.068f+.113f*u-.052f*u*u)+r*Mathf.Cos(a),
+                                .049f+.17f*u,-.013f-.101f*u*u+r*Mathf.Sin(a));
+                        }
+                        for(int k=0;k<8;k++)
+                        for(int j=0;j<10;j++)
+                            Dort(Boynuz(k,j),Boynuz(k+1,j),Boynuz(k+1,j+1),Boynuz(k,j+1),k<2?2:0);
+                    }
+                    return;
+                }
                 if(asa)
                 {
                     Sap(h-.084f,.048f,h-.038f,.037f,1);

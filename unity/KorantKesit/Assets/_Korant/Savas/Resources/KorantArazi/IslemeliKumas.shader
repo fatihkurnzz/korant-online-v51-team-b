@@ -5,6 +5,7 @@ Shader "Korant/Savas/IslemeliKumas"
         _BaseColor("Dış kumaş", Color)=(.1,.25,.6,1)
         _Astar("Astar",Color)=(.05,.12,.23,1)
         _Sifa("Şifacı",Float)=0
+        _Isleme("İşleme yoğunluğu",Range(0,1))=1
         [HideInInspector]_Cull("Cull",Float)=0
     }
     SubShader
@@ -27,7 +28,7 @@ Shader "Korant/Savas/IslemeliKumas"
             #include "KorantEkIsik.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor,_Astar;
-                half _Sifa;
+                half _Sifa, _Isleme;
             CBUFFER_END
             struct V { float4 pos:POSITION; float3 normal:NORMAL; float2 uv:TEXCOORD0; };
             struct F { float4 pos:SV_POSITION; half3 normal:TEXCOORD0; float2 uv:TEXCOORD1;
@@ -63,7 +64,7 @@ Shader "Korant/Savas/IslemeliKumas"
                 float stitch=abs(frac(p.x*10)-.5)*.08+abs(p.y-.114)-.026;
                 float waist=abs(abs(p.y-.053)-.038)-.007;
                 float fil=min(waist,min(min(strip,stitch),min(ray,arc)));
-                half gold=1-smoothstep(-aa,aa,fil);
+                half gold=_Isleme*(1-smoothstep(-aa,aa,fil));
                 half lining=max(1-step(0.,side),1-smoothstep(.045-aa,.045+aa,border));
                 lining=max(lining,1-smoothstep(.091-aa,.091+aa,p.y));
                 half3 dye=lerp(_BaseColor.rgb,_Astar.rgb,lining);
