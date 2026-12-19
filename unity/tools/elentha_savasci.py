@@ -64,6 +64,82 @@ def time_keys(clip,keys):
         return end*(f*target/original if f<=original else target+(f-original)*(1-target)/(1-original))
     return [(remap(t),) for t, in keys]
 
+def tek_deri(source):
+    """Kara Muhafız'ın aynı malzemeli parçalarını ortak bağ uzayında birleştir."""
+    import numpy as np
+
+    skins=source['skins']
+    nodes=[n for n in source['nodes'] if 'mesh' in n]
+    if len(nodes)!=len(source['meshes']) or any(set(n)-{'mesh','skin','name'} for n in nodes):
+        raise ValueError('Muhafız düğüm düzeni değişti')
+    if any((k['joints'],k['skeleton'])!=(skins[0]['joints'],skins[0]['skeleton']) for k in skins):
+        raise ValueError('Muhafız iskeletleri farklı')
+    # En geniş parçayı bağ tabanı olarak seç. B[i] uzayında p konumunun
+    # her kemik için B[ref] @ M @ p ile aynı kaldığını üretirken doğrula.
+    bind=np.array([read(source,k['inverseBindMatrices']) for k in skins]).reshape(len(skins),-1,4,4).transpose(0,1,3,2)
+    ref=int(np.argmax(bind[:,0,0,0]))
+    inv=np.linalg.inv(bind[ref])
+    arrays={}
+    triangles=[]
+    for node in nodes:
+        parts=source['meshes'][node['mesh']]['primitives']
+        if len(parts)!=1 or parts[0]['material']!=0 or parts[0].get('mode',4)!=4:
+            raise ValueError('Muhafız malzemesi veya üçgen biçimi değişti')
+        prim=parts[0]
+        decoded={k:read(source,i) for k,i in prim['attributes'].items()}
+        idx=read(source,prim['indices'])
+        transform=inv@bind[node['skin']]
+        m=transform[0]
+        if not np.allclose(transform,m,rtol=0,atol=1e-6) or not np.allclose(m[:3,:3],np.eye(3)*m[0,0],rtol=0,atol=1e-6):
+            raise ValueError('Bağ uzayında ek dönüş veya farklı ölçek')
+        if m[0,0]==0 and not np.any(decoded['POSITION']):
+            # İki sıfır ölçekli kaynak parça. Tek noktaya çökmüş, yüzey yok.
+            continue
+        if m[0,0]<=0:
+            raise ValueError('Ters veya sıfır ölçek')
+        p=np.asarray(decoded['POSITION'])
+        yeni=(p@m[:3,:3].T+m[:3,3]).astype('<f4')
+        j=np.asarray(decoded['JOINTS_0'])
+        for k in np.unique(j):
+            eski=bind[node['skin'],k]
+            b=bind[ref,k]
+            maske=(j==k).any(axis=1)
+            fark=p[maske]@eski[:3,:3].T+eski[:3,3]-(yeni[maske]@b[:3,:3].T+b[:3,3])
+            if abs(fark).max()>1e-6:
+                raise ValueError('Kemik bağ konumu kaydı')
+        decoded['POSITION']=yeni.tolist()
+        decoded['NORMAL']=[tuple(x/math.sqrt(sum(y*y for y in row)) for x in row) for row in decoded['NORMAL']]
+        decoded['WEIGHTS_0']=[tuple(x/sum(row) for x in row) for row in decoded['WEIGHTS_0']]
+        # Tek malzemede normal haritası yok, ek teğet dizisi gerekmiyor.
+        if 'normalTexture' in source['materials'][0]:
+            decoded['TANGENT']=list(tangents(decoded,idx))
+        offset=len(arrays.get('POSITION',()))
+        triangles.extend((x+offset,) for x, in idx)
+        for key,rows in decoded.items():
+            arrays.setdefault(key,[]).extend(rows)
+    if not triangles or max(triangles)[0]>=65536 or len({len(rows) for rows in arrays.values()})!=1:
+        raise ValueError('Birleşik gövde dizini')
+    # Düğüm sırası ve animasyon hedefleri değişmez.
+    for node in nodes:
+        del node['mesh'],node['skin']
+    nodes[0].update(mesh=0,skin=0)
+    return skins[ref],arrays,triangles
+
+# Trolün yumruğu kaynak insansı elden daha geniş. Kapalı sağ elin
+# eklem merkezlerini sap eksenine yaklaştır. Bilek ve saldırı yolu sabit.
+TROL_AVUC={
+    'mixamorig:RightHandIndex1':(-.049842,.030015,.003628),
+    'mixamorig:RightHandMiddle1':(.025775,-.003123,-.001934),
+    'mixamorig:RightHandRing1':(.04352,.003557,.000149),
+    'mixamorig:RightHandPinky1':(-.078067,.00773,.008995)
+}
+
+def kavrama(ek,q):
+    a,b,c=ek
+    d=math.sqrt(1-a*a-b*b-c*c)
+    x,y,z,w=q
+    return (d*x+w*a+b*z-c*y,d*y+w*b+c*x-a*z,d*z+w*c+a*y-b*x,d*w-a*x-b*y-c*z)
+
 def build(body='paladin', extra=False):
     source = json.loads((SOURCE/'characters/paket.json').read_bytes())['characters/'+body+'.json']
     clips = json.loads((SOURCE/'anims/paket.json').read_bytes())
@@ -106,30 +182,42 @@ def build(body='paladin', extra=False):
         g['images'].append(dict(name=img['name'],mimeType='image/png',bufferView=view(raw)))
     for tex in source['textures']:
         g['textures'].append(dict(source=tex['extensions']['EXT_texture_webp']['source'],sampler=tex['sampler']))
-    for skin in source['skins']:
-        ibm = write(read(source,skin['inverseBindMatrices']),'MAT4')
+    if body=='dark_knight':
+        skin,arrays,triangles=tek_deri(source)
+        ibm=write(read(source,skin['inverseBindMatrices']),'MAT4')
         g['skins'].append(dict(skin,inverseBindMatrices=ibm))
-    for mesh in source['meshes']:
-        primitives = []
-        for prim in mesh['primitives']:
-            attrs={}
-            decoded={}
-            for key,i in prim['attributes'].items():
-                vals=read(source,i)
-                if key=='WEIGHTS_0':
-                    vals=[tuple(x/sum(row) for x in row) for row in vals]
-                if key=='NORMAL':
-                    vals=[tuple(x/sum(y*y for y in row)**.5 for x in row) for row in vals]
-                decoded[key]=vals
-                attrs[key]=write(vals,source['accessors'][i]['type'],'H' if key=='JOINTS_0' else 'f', key=='POSITION')
-            indices=read(source,prim['indices'])
-            attrs['TANGENT']=write(list(tangents(decoded,indices)),'VEC4')
-            for index in attrs.values():
-                g['bufferViews'][g['accessors'][index]['bufferView']]['target']=34962
-            tri=write(indices,'SCALAR','H')
-            g['bufferViews'][g['accessors'][tri]['bufferView']]['target']=34963
-            primitives.append(dict(attributes=attrs,indices=tri,material=prim['material']))
-        g['meshes'].append(dict(name=mesh['name'],primitives=primitives))
+        attrs={}
+        for key,rows in arrays.items():
+            attrs[key]=write(rows,'VEC'+str(len(rows[0])),'H' if key=='JOINTS_0' else 'f',key=='POSITION')
+            g['bufferViews'][g['accessors'][attrs[key]]['bufferView']]['target']=34962
+        tri=write(triangles,'SCALAR','H')
+        g['bufferViews'][g['accessors'][tri]['bufferView']]['target']=34963
+        g['meshes'].append(dict(name='KaraMuhafiz_Govde',primitives=[dict(attributes=attrs,indices=tri,material=0)]))
+    else:
+        for skin in source['skins']:
+            ibm = write(read(source,skin['inverseBindMatrices']),'MAT4')
+            g['skins'].append(dict(skin,inverseBindMatrices=ibm))
+        for mesh in source['meshes']:
+            primitives = []
+            for prim in mesh['primitives']:
+                attrs={}
+                decoded={}
+                for key,i in prim['attributes'].items():
+                    vals=read(source,i)
+                    if key=='WEIGHTS_0':
+                        vals=[tuple(x/sum(row) for x in row) for row in vals]
+                    if key=='NORMAL':
+                        vals=[tuple(x/sum(y*y for y in row)**.5 for x in row) for row in vals]
+                    decoded[key]=vals
+                    attrs[key]=write(vals,source['accessors'][i]['type'],'H' if key=='JOINTS_0' else 'f', key=='POSITION')
+                indices=read(source,prim['indices'])
+                attrs['TANGENT']=write(list(tangents(decoded,indices)),'VEC4')
+                for index in attrs.values():
+                    g['bufferViews'][g['accessors'][index]['bufferView']]['target']=34962
+                tri=write(indices,'SCALAR','H')
+                g['bufferViews'][g['accessors'][tri]['bufferView']]['target']=34963
+                primitives.append(dict(attributes=attrs,indices=tri,material=prim['material']))
+            g['meshes'].append(dict(name=mesh['name'],primitives=primitives))
     target = {n['name']:i for i,n in enumerate(g['nodes'])}
     actions=[('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
                       ('hit','Korant_Vurulma'),('death','Korant_Olum'),('victory','agree')]
@@ -149,12 +237,32 @@ def build(body='paladin', extra=False):
             if path=='translation' and bone=='mixamorig:Hips':
                 # Yatay konumu motor belirliyor. Web'deki klip sabitlemesi ile aynı.
                 values=[(values[0][0],v[1],values[0][2]) for v in values]
+            if body=='orc' and path=='rotation' and bone in TROL_AVUC:
+                values=[kavrama(TROL_AVUC[bone],q) for q in values]
             if path=='rotation':
                 values=[tuple(x/sum(y*y for y in row)**.5 for x in row) for row in values]
             out=write(values,origin['accessors'][key['output']]['type'])
             channels.append(dict(sampler=len(samplers),target=dict(node=target[bone],path=path)))
             samplers.append(dict(input=times[key['input']],output=out,interpolation=key['interpolation']))
         g['animations'].append(dict(name=name,channels=channels,samplers=samplers))
+    if body=='dark_knight':
+        # Artık boş olan kaynak mesh düğümleri dışarı taşınmaz. Eklemleri
+        # ve animasyon hedeflerini aynı indis dönüşümüyle güncelle.
+        keep=[i for i,n in enumerate(g['nodes']) if set(n)!={'name'}]
+        mapping={i:j for j,i in enumerate(keep)}
+        g['nodes']=[g['nodes'][i] for i in keep]
+        for n in g['nodes']:
+            if 'children' in n:
+                n['children']=[mapping[i] for i in n['children'] if i in mapping]
+                if not n['children']:del n['children']
+        for scene in g['scenes']:
+            scene['nodes']=[mapping[i] for i in scene['nodes'] if i in mapping]
+        for skin in g['skins']:
+            skin['joints']=[mapping[i] for i in skin['joints']]
+            skin['skeleton']=mapping[skin['skeleton']]
+        for anim in g['animations']:
+            for c in anim['channels']:
+                c['target']['node']=mapping[c['target']['node']]
     g['buffers']=[dict(byteLength=len(data))]
     header=json.dumps(g,separators=(',',':')).encode()
     header+=b' '*(-len(header)%4)

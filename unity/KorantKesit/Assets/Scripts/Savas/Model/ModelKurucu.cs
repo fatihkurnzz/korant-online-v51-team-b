@@ -110,6 +110,9 @@ namespace Korant.Savas
             if ((dortAyak || (ozelYaratik && !insansi && !ilkel)) && sinirVar)
             {
                 float ileri=sinir.max.z-model.position.z;
+                // İki taraftan vurulan anıtta öne çıkan basamakları değil, her
+                // yönde aynı olan gövde yarıçapını esas al.
+                if (c.Anahtar==SinifGorselHaritasi.Anit) ileri=0f;
                 // Mağara sülüğünün iki yan kıskacı başın önüne uzanır. Kılıç
                 // aralarından geçer. Mesafeyi magara.py içindeki alın kesitinde
                 // bitir, kıskaç uçlarında değil. Hasar ve vuruş saati aynı kalır.
@@ -178,7 +181,7 @@ namespace Korant.Savas
                     _ => new Vector3(0,1.473f,.408f)
                 };
             }
-            if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,c.Insansi.silah))
+            if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,bas,c))
                 Debug.LogWarning("[Savas] Yaratık silahı için el yuvası bulunamadı: "+c.Anahtar);
 
             if (adres==ElDonanimi.Elentha && !ilkel)

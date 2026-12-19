@@ -24,9 +24,28 @@ namespace Korant.Savas
             }
             void Sap(float y0,float r0,float y1,float r1,int boya)
             {
-                Vector3 P(float y,float r,int j)=>new Vector3(Mathf.Cos(j*Mathf.PI/6)*r,y,Mathf.Sin(j*Mathf.PI/6)*r);
-                for(int j=0;j<12;j++)
-                    Dort(P(y0,r0,j),P(y1,r1,j),P(y1,r1,j+1),P(y0,r0,j+1),boya);
+                // Kesit içindeki komşu yüzler aynı normali kullanır.
+                // Bilezik pahını ve omuzları ayrı kesitte keskin tut.
+                const int n=16;
+                int ilk=v.Count;
+                int k0=r0>0?n:1, k1=r1>0?n:1;
+                void Halka(float y,float r,int sayi)
+                {
+                    for(int j=0;j<sayi;j++)
+                    {
+                        float aci=2*j*Mathf.PI/n;
+                        v.Add(new Vector3(Mathf.Cos(aci)*r,y,Mathf.Sin(aci)*r));
+                    }
+                }
+                Halka(y0,r0,k0);Halka(y1,r1,k1);
+                var dst=t[boya];
+                for(int j=0;j<n;j++)
+                {
+                    int u=ilk+j%k0,w=ilk+(j+1)%k0;
+                    int a=ilk+k0+j%k1,b=ilk+k0+(j+1)%k1;
+                    if(a!=b){dst.Add(u);dst.Add(a);dst.Add(b);}
+                    if(u!=w){dst.Add(u);dst.Add(b);dst.Add(w);}
+                }
             }
             bool topuz=tur=="club" || tur=="mace", uzun=tur=="scythe", asa=tur=="staff";
             float dip=asa?-.51f:uzun?-.29f:-.155f;
@@ -37,7 +56,18 @@ namespace Korant.Savas
             Sap(.121f,.021f,.132f,.032f,2);
             Sap(.132f,.032f,.158f,.032f,1);
             Sap(.158f,.032f,.17f,.023f,2);
-            Sap(.17f,.023f,h-.11f,.03f,3);
+            // Sapın tunç boğumları ve kabza sargısı gövdenin bir parçası.
+            for(int i=0;i<6;i++)
+            {
+                float y=.17f+(h-.28f)*i/6;
+                float son=.17f+(h-.28f)*(i+1)/6;
+                float r=.023f+.007f*i/6;
+                int m=i%3==0?2:1;
+                Sap(y,r,y+.004f,r+.004f,m);
+                Sap(y+.004f,r+.004f,y+.011f,r+.004f,m);
+                Sap(y+.011f,r+.004f,y+.014f,r,m);
+                Sap(y+.014f,r,son,.023f+.007f*(i+1)/6,3);
+            }
             Sap(h-.11f,.03f,h-.084f,.048f,2);
             if(asa)
             {
@@ -47,6 +77,18 @@ namespace Korant.Savas
                 Sap(h+.018f,.079f,h+.04f,.038f,1);
                 Sap(h+.04f,.038f,h+.13f,.08f,4);
                 Sap(h+.13f,.08f,h+.255f,0,4);
+            }
+            else if(topuz)
+            {
+                Sap(h-.084f,.048f,h-.069f,.065f,2);
+                Sap(h-.069f,.065f,h-.043f,.074f,1);
+                Sap(h-.043f,.074f,h-.032f,.079f,2);
+                Sap(h-.032f,.079f,h+.034f,.078f,1);
+                Sap(h+.034f,.078f,h+.048f,.075f,2);
+                Sap(h+.048f,.075f,h+.079f,.064f,1);
+                Sap(h+.079f,.064f,h+.095f,.053f,2);
+                Sap(h+.095f,.053f,h+.102f,.034f,1);
+                Sap(h+.102f,.034f,h+.18f,0,0);
             }
             else
             {
@@ -69,7 +111,10 @@ namespace Korant.Savas
                     for(int i=1;i<kesit.Length;i++)
                         for(int k=0;k<4;k++)
                             Dort(Nokta(i-1,k),Nokta(i,k),Nokta(i,(k+1)%4),Nokta(i-1,(k+1)%4),
-                                i==kesit.Length-1 ? 0 : i==1 ? 2 : k==1||k==2 ? 1 : 0);
+                                i==kesit.Length-1 ? 0 : i==1 ? 2 : 1);
+                    int son=kesit.Length-1;
+                    if(kesit[son].kalinlik>0f)
+                        Dort(Nokta(son,0),Nokta(son,3),Nokta(son,2),Nokta(son,1),0);
                 }
             }
             if(asa) Kanat(4,new[]{
@@ -79,9 +124,10 @@ namespace Korant.Savas
             else if(tur=="mace") Kanat(6,new[]{
                 (.031f,-.064f,.015f,.091f,.017f),(.082f,-.106f,.013f,.107f,.02f),
                 (.116f,-.083f,.01f,.079f,.013f),(.135f,-.061f,.009f,.047f,.003f)});
-            else if(topuz) Kanat(7,new[]{
-                (.033f,-.085f,.01f,.077f,.015f),(.075f,-.065f,.009f,.072f,.021f),
-                (.102f,-.042f,.006f,.055f,.013f),(.137f,.014f,.014f,.014f,0f)});
+            else if(topuz) Kanat(6,new[]{
+                (.048f,-.067f,.004f,.072f,.021f),(.085f,-.079f,.007f,.083f,.027f),
+                (.096f,-.072f,.008f,.077f,.023f),(.107f,-.031f,.01f,.046f,.017f),
+                (.164f,.015f,.015f,.015f,0f)});
             else if(uzun) Kanat(1,new[]{
                 (.032f,-.055f,.02f,.072f,.028f),(.092f,-.064f,.048f,.122f,.029f),
                 (.18f,-.026f,.066f,.132f,.023f),(.29f,-.018f,.048f,.11f,.021f),

@@ -215,6 +215,7 @@ namespace Korant.Savas
             el.ilk=el.animasyon["Korant_Saldiri1"];
             el.ikinci=el.animasyon["Korant_Saldiri2"];
             el.Sag=el.Bagla(sag,1,true);
+            Kavrama(el.Sag,sinif.Adres);
             el.Sag.name=sinif.Silah=="staff"?"Asa":sinif.Silah=="dagger"?"Hançer":"Gürz";
             el.SagKimlik=sinif.Sag?.id??0;
             el.SagArti=sinif.Sag?.arti??0;
@@ -246,17 +247,40 @@ namespace Korant.Savas
         }
 
         // Düşman yalnız görüntü taşır. Oyuncunun donanımına veya kayıtlarına bağlanmaz.
-        internal static bool YaratikSilahi(Transform model,Transform sag,string tur)
+        Mesh baslik;
+        internal static bool YaratikSilahi(Transform model,Transform sag,Transform bas,GorunumCozumu cozum)
         {
+            var (kaynak,tur)=cozum.Insansi;
             if(!sag || string.IsNullOrEmpty(tur))return false;
             var el=model.gameObject.AddComponent<ElDonanimi>();
             el.KilicMalzemeleri(tur);
             el.Sag=el.Bagla(sag,1,true);
             el.Sag.name="Düşman "+tur;
-            if(tur=="dagger")Hancer(el.Sag,1);
+            Kavrama(el.Sag,kaynak);
+            el.baslik=DusmanBasligi.Tak(bas,cozum.Anahtar,kaynak,el.boyalar);
+            if(tur=="dagger")el.Sag.localScale=new Vector3(1.09f,.94f,1.09f);
             if(tur=="sword")el.Sag.localScale=new Vector3(1.19f,1.23f,1.1f);
             el.Sag.gameObject.SetActive(true);
             return true;
+        }
+
+        // Yerel metre cinsinden, kapalı parmakların 1. ve 3. eklemleri
+        // arasındaki merkezlerden geçen mil. glTF +X, Unity'de -X olur.
+        // Bağ pozunun el uzunluğu ve başparmak açısı her gövdede farklı.
+        static void Kavrama(Transform tutus,string kaynak)
+        {
+            (Vector3 merkez,Vector3 yon,float carpan) = kaynak switch
+            {
+                "modeller/Trol.glb" => (new Vector3(.025f,.201f,.053f),new Vector3(-1,.19f,.105f),1.46f),
+                "modeller/Goblin.glb" => (new Vector3(.001f,.216f,.054f),new Vector3(-1,.22f,.048f),1.23f),
+                "modeller/KaraMuhafiz.glb" => (new Vector3(.018f,.167f,.033f),new Vector3(-1,.25f,.143f),1f),
+                "modeller/ElenthaSifaci.glb" => (new Vector3(.015f,.143f,.031f),new Vector3(-1,.12f,.115f),1.04f),
+                "modeller/KragmirBuyucu.glb" => (new Vector3(.013f,.156f,.033f),new Vector3(-1,.566f,.067f),1.08f),
+                _ => (Vector3.zero,Vector3.zero,0f)
+            };
+            if(carpan==0f)return;
+            tutus.SetLocalPositionAndRotation(merkez,Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.forward,yon),yon));
+            tutus.localScale=Vector3.one*carpan;
         }
 
         void KilicMalzemeleri(string tur="sword")
@@ -484,6 +508,7 @@ namespace Korant.Savas
 
         void OnDestroy()
         {
+            if(baslik)Destroy(baslik);
             if(uzunBicim)Destroy(uzunBicim);
             if(siperBicimi)Destroy(siperBicimi);
             if(bicim)Destroy(bicim);

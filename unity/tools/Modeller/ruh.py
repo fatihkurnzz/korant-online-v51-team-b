@@ -87,9 +87,9 @@ def build(code):
         sweep(k,[mix(a,b,t) for t in (-.04,.031,.18,.819,.945,1.064)],
               [0,r,r*.812,r*.813,r,0],color,n)
     def wisp(k,a,d,r,curve,lit=False):
-        sweep(k,[a+d*t+curve*f for t,f in [(0,0),(.136,.36),(.323,.74),(.547,-.191),(.722,-.41),(.914,.114),(1,.267)]],
-              [0,r,r*.831,r*.596,r*.447,r*.218,0],
-              [dark,base,glow,tip,glow,hi,dark] if lit else [ink,dark,base,dark,base,hi,dark],9,.681,lit)
+        sweep(k,[a+d*t+curve*f for t,f in [(0,0),(.092,.269),(.21,.532),(.316,.611),(.427,.487),(.55,.147),(.688,-.207),(.769,-.295),(.861,-.236),(.947,.029),(1,.198)]],
+              [0,r*.769,r,r*.923,r*.787,r*.619,r*.454,r*.321,r*.217,r*.105,0],
+              [dark,base,glow,glow,tip,glow,glow,hi,base,hi,dark] if lit else [ink,dark,base,base,dark,dark,base,base,hi,base,dark],7,.571,lit)
     def claw(k,a,d,r,curve,col):
         sweep(k,[a+d*t+curve*f for t,f in [(0,0),(.163,.641),(.427,1),(.804,.629),(1,0)]],
               [0,r,r*.734,r*.417,0],col,8)
@@ -97,20 +97,29 @@ def build(code):
         path=[a+r*(u*cos(t*pi/6)+z*.637*sin(t*pi/6)) for t in range(13)]
         sweep(k,[path[0]-.002*z]+path+[path[-1]+.002*z],[0]+[.23*r]*13+[0],metal[2],6)
     def face(k,c,w,mandible):
-        bulb(k,c,.114*w,.124*w,.113*w,ivory if skull or veil else ink,16)
+        if veil:
+            sweep(k,[c+v(0,y,z)*w for y,z in [(-.129,.072),(-.086,.053),(-.047,.031),(.001,.012),(.057,-.006),(.105,-.016),(.137,-.02)]],
+                  [0,.06*w,.091*w,.106*w,.113*w,.081*w,0],[dark,hi,ivory,ivory,ivory,hi,dark],18,1.056)
+            bulb(mandible,c+v(0,-.102,.081)*w,.042*w,.034*w,.04*w,ivory,12)
+            bulb(k,c+v(0,-.078,.117)*w,.022*w,.021*w,.009*w,ink,10)
+            sweep(k,[c+v(0,y,z)*w for y,z in [(-.052,.119),(-.044,.133),(-.032,.143),(.013,.122),(.037,.11)]],
+                  [0,.019*w,.014*w,.009*w,0],[dark,hi,ivory,ivory,base],8)
+            for s in (-1,1):
+                bulb(k,c+v(.044*s,.001,.107)*w,.029*w,.011*w,.009*w,dark,10)
+                bulb(k,c+v(.042*s,.002,.115)*w,.012*w,.007*w,.006*w,glow,9,True)
+                claw(k,c+v(.011*s,.026,.126)*w,v(.077*s,.011,-.048)*w,.008*w,Y*.007,base)
+                claw(k,c+v(.057*s,-.014,.098)*w,v(.01*s,-.074,-.013)*w,.006*w,Z*.008,base)
+            return
+        bulb(k,c,.114*w,.124*w,.113*w,ivory if skull else ink,16)
         bulb(k,c+v(0,-.063,.079)*w,.065*w,.062*w,.054*w,ink,12)
         if not skull and not veil:return
         bulb(mandible,c+v(0,-.109 if not scream else -.138,.071)*w,.066*w,.041*w,.053*w,ivory,12)
-        if veil:
-            bulb(k,c+v(0,-.047,.086)*w,.071*w,.065*w,.05*w,ivory,12)
-            claw(k,c+v(0,.033,.108)*w,v(0,-.082,.036)*w,.016*w,Y*.004,ivory)
-            bulb(k,c+v(0,-.071,.129)*w,.026*w,.024*w,.009*w,dark,8)
         for s in (-1,1):
             def local(x,y,z):return c+v(x*s,y,z)*w
             bulb(k,local(.051,.001,.087),.041*w,.034*w,.033*w,ink,12)
-            bulb(k,local(.05,.003,.113),.015*w,.013*w,.014*w,tip,9,True)
+            sweep(k,[local(x,y,z) for x,y,z in [(.015,-.01,.119),(.033,-.004,.122),(.057,.002,.117),(.081,.016,.097)]],
+                  [0,.008*w,.009*w,0],[base,glow,tip,dark],7,1,True)
             claw(k,local(.004,.018,.099),v(s*.109,.051,-.053)*w,.022*w,v(.003,.001,.019)*w,ivory)
-            if veil:continue
             bulb(k,local(.009,-.027,.11),.008*w,.015*w,.009*w,ink,8)
             claw(k,local(.036,-.056,.12),v(.068*s,.022,-.087)*w,.024*w,X*s*.016*w,ivory)
             for j in range(4):
@@ -178,6 +187,32 @@ def build(code):
                 f=j/12
                 link(0,v(s*(.381*f-.193),1.407-.35*f,.242-.106*abs(f-.5)*2),
                      unit(v(.93*s,-.88,0)),Z if j%2 else unit(v(.88*s,.93,0)),.029)
+    if not wing and not mana:
+        # Yaka ve kemerden aşağı sarkan yarıklı keçe. Zincirden bağımsız
+        # kalır, gövdenin altı parçalı kumaşla kuyruk kıvrımına bağlanır.
+        for j in range(19):
+            a=j*2*pi/19
+            n=v(sin(a),0,cos(a))
+            d=np.cross(Y,n)
+            f=sin(4.61*j)
+            u=hem[0]+.151*n
+            t=.553+.153*f+(.108 if veil else 0)
+            path=[u+Y*.107,u+Y*.024,u-Y*.08+n*.041,
+                  u+v(-.097,-.218,-.037)+.091*n,
+                  u+v(-.139,-t*.691,-.169)+.164*n+d*.057*f,
+                  u+v(-.093,-t*.859,-.237)+.213*n+d*.084*f,
+                  u+v(.014,-t,-.294)+.257*n+d*.066*f]
+            sweep(9,path,[0,.047,.057,.083,.093,.052,0],
+                  [ink,base,dark,base if veil or j%2 else dark,hi if veil else base,base,dark],8,.242,guide=d)
+        for j in (-1,1):
+            c=v(j*.176,1.394,.178)
+            bulb(15,c,.036,.036,.024,metal[3],10)
+            bulb(15,c+Z*.013,.022,.022,.019,dark,9)
+        if veil:
+            for s in (-1,1):
+                for i in range(6):
+                    a=head+v(s*(.096+i*.007),.051-.026*i,.043-i*.023)
+                    wisp(1,a,v(s*(.119+i*.031),-.435+.047*i,-.719),.076,Y*.162)
     for j,(a,b) in enumerate(zip(hem,hem[1:])):
         r=.189-.03*j
         sweep(9+j,[mix(a,b,t) for t in (-.37,.03,.317,.764,1.,1.22)],
@@ -187,7 +222,7 @@ def build(code):
             n=v(cos(t),0,sin(t))
             c=a+n*r*.681
             d=(b-a)*(1.356+.328*cos(h*4.28))+n*r*.519
-            wisp(9+j,c,d,r*.348,np.cross(n,Y)*.109,(j*3+h)%5==2 and not (veil or lamp))
+            wisp(9+j,c,d,r*.286,np.cross(n,Y)*.062,(j*3+h)%5==2 and not (veil or lamp))
         if mana:
             for k in range(6):
                 a0=k*pi/3+.568*j
@@ -264,10 +299,10 @@ def build(code):
             bulb(r,c+Z*.038,.073,.042,.089,hand,12)
             for j in range(5):
                 u=c+p(.028*(j-2),.001,.061-.028*(j==0))
-                d=p(.033*(j-2),-.115 if not mage else .109,.138-.016*abs(j-2))
+                d=p(.033*(j-2),-.106 if not mage else .109,.138-.016*abs(j-2))
                 bend=Y*(.063 if not mage else -.041)
                 sweep(r,[u+f*d+g*bend for f,g in [(-.243,0),(.021,.029),(.31,.66),(.584,.809),(.849,.516),(1.091,0)]],
-                      [0,.019,.017,.014,.011,0],[base,hand,hand,base,hand,ink],7)
+                      [0,.017,.015,.012,.008,0],[base,hand,hand,base,hand,ink],7)
             if mage or chain:
                 for j in (-1,0,1):
                     wisp(r,c+p(j*.042,.014,.065),p(j*.036,.327-.104*abs(j),.053),.044,X*.051,True)

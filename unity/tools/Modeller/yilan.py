@@ -44,14 +44,24 @@ def build(code):
               [0,r,r*.856,r*.873,r,0],col,10)
     def scale(b,c,d,n,r):
         sweep(b,[c+d*r*t+n*f*r for t,f in [(-.57,0),(-.25,.031),(-.04,.141),(.204,.128),(.554,.183)]],
-              [0,.285*r,.336*r,.28*r,0],[low,mid,hi,mid,edge],6,.271,guide=np.cross(d,n))
+              [0,.248*r,.322*r,.24*r,0],[low,mid,hi,mid,edge],6,.271,guide=np.cross(d,n))
     # Sabit sarmalın karın tarafı hafif basıktır. Yere bakan yüzde diken yoktur.
-    sweep(12,[base-X*.16]+coil+[tip1-X*.128],[0]+[p[1]*.984 for p in coil]+[0],
-          [low,mid,mid,hi,mid,low,mid,hi,mid,mid,hi,low],20,1,guide=Y)
+    def yay(a,b,u,w,t):
+        return (1-t)**2*(1+2*t)*a+t*t*(3-2*t)*b+t*(1-t)*((1-t)*u-t*w)
+    # Aynı eğri, hem gövde halkasını hem pulların konumunu belirler.
+    def konum(j,t):
+        a,b=coil[j],coil[j+1]
+        u=(b-coil[j-1])*.5 if j else b-a
+        w=(coil[j+2]-a)*.5 if j+2<len(coil) else b-a
+        return yay(a,b,u,w,t)
+    iz=[konum(j,k/5) for j in range(len(coil)-1) for k in range(5)]+[tip1]
+    sweep(12,[base-X*.16]+iz+[tip1-X*.128],[0]+[p[1]*.984 for p in iz]+[0],
+          [low]+[mid if i%5 else low for i in range(len(iz))]+[low],24,1,guide=Y)
     for j,(a,b) in enumerate(zip(coil,coil[1:])):
-        d=unit(b-a)
-        for k in range(2):
-            c=mix(a,b,.26+.472*k)
+        for k in range(3):
+            t=(k+.426)/3
+            c=konum(j,t)
+            d=unit(konum(j,t+.01)-konum(j,t-.01))
             for h in range(-2,3):
                 angle=h*.646
                 n=unit(Y*cos(angle)+np.cross(d,Y)*sin(angle))
@@ -69,8 +79,16 @@ def build(code):
                 for h in (1,2):
                     axis=unit(n*cos(h*.73)+np.cross(n,d)*s*sin(h*.73))
                     scale(k,c+axis*r*.87,d,axis,r)
-    sweep(15,[tip1+X*.111,tip1,tip1+v(-.182,.105,.078),tip2,tip2+Y*.09],[0,.121,.103,.079,0],[low,mid,hi,mid,low],14)
-    spike(16,tip2-Y*.119,v(.161,.441,-.064),.084,v(.163,.057,.012),[low,mid,hi,mid,edge])
+    alt=[yay(tip1,tip2,v(-.372,-.003,.183),v(.204,.254,-.019),i/12) for i in range(13)]
+    sweep(15,[tip1+X*.117]+alt+[tip2+Y*.066],[0]+[.122-.0036*i for i in range(13)]+[0],[low]+[mid]*13+[hi],16)
+    ust=[yay(tip2,tip2+v(.121,.365,-.128),v(.238,.29,-.015),v(-.332,.061,-.149),i/13) for i in range(14)]
+    sweep(16,[tip2-v(.079,.107,0)]+ust,[0]+[.081*(1-(i/13)**1.49) for i in range(14)],[low]+[mid]*10+[hi]*3+[edge],14)
+    for k,iz in ((15,alt),(16,ust)):
+        for j in (1,4,7,10):
+            d=unit(iz[j+1]-iz[j-1])
+            n=unit(np.cross(X,d))
+            r=.116-.0033*j if k==15 else .081*(1-(j/13)**1.49)
+            for m in (-1,1):scale(k,iz[j]+m*n*r*.902,d,n*m,r)
     # 3B alın, burun sırtı, elmacık kemikleri ve hareketli çene.
     h=v(0,1.606,.119)
     rod(0,v(0,1.33,.052),h,.077,low)
@@ -83,7 +101,8 @@ def build(code):
     for s in (-1,1):
         def p(x,y,z):return v(s*x,y,z)
         bulb(1,h+p(.044,.008,.108),.034,.018,.014,ink,12)
-        bulb(1,h+p(.042,.008,.118),.019,.008,.009,eye,9,True)
+        sweep(1,[h+p(x,y,z) for x,y,z in [(.014,.004,.126),(.033,.002,.126),(.051,.008,.123),(.076,.017,.104)]],
+                  [0,.006,.007,0],eye,8,1,True)
         bulb(1,h+p(.043,.009,.125),.004,.008,.003,ink,7)
         spike(1,h+p(.006,.013,.123),p(.087,.043,-.057),.014,Y*.006)
         spike(1,h+p(.021,-.072,.117),p(.005,-.037,.005),.007,Z*.005,[low,skin,skin,'eeeece',skin])
@@ -136,8 +155,9 @@ def build(code):
         if queen:
             rod(k,weapon(-.116),weapon(.109),.026,metal[1])
             rod(k,weapon(.11,-.136),weapon(.11,.136),.026,metal[3])
-            sweep(k,[weapon(t,.037*t+.216*t**3) for t in (.072,.139,.202,.38,.553,.71,.887)],
-                  [0,.068,.071,.043,.057,.037,0],[ink,metal[3],metal[1],metal[2],'acab99','d8d0c1',gold],4,.294,guide=normal)
+            sweep(k,[weapon(t,.037*t+.216*t**3) for t in (.072,.131,.203,.309,.426,.553,.644,.713,.785,.85,.887)],
+                  [0,.06,.061,.052,.048,.052,.057,.051,.034,.019,0],
+                  [ink,metal[3],metal[1],metal[2],'959395','b5b3ac','adaaa3','cdc5ac','d8d0c1','efe3cb',gold],6,.207,guide=normal)
         else:
             rod(k,weapon(-.746),weapon(.672),.028,[ink,metal[3],low,low,gold,ink])
             for sign in (-1,1):

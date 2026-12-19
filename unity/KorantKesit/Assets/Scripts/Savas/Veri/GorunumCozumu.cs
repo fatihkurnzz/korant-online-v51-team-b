@@ -63,6 +63,7 @@ namespace Korant.Savas
 
         public string YaratikModeli => Anahtar switch
         {
+            SinifGorselHaritasi.Anit => "modeller/SinirAniti.glb",
             SinifGorselHaritasi.OnekMob + "black_widow" => "modeller/Karadul.glb",
             SinifGorselHaritasi.OnekMob + "man_eating_tarantula" => "modeller/YamyamTarantula.glb",
             SinifGorselHaritasi.OnekMob + "tarantula" => "modeller/Tarantula.glb",
@@ -179,7 +180,7 @@ namespace Korant.Savas
             _ => Insansi.yol
         };
 
-        public string HavuzAnahtari => (Sinif.Adres!=null ? Sinif.Anahtar : Iskelet ? "sürü|" + Anahtar : Donanim == null ? YaratikModeli + "|" + Insansi.silah : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
+        public string HavuzAnahtari => (Sinif.Adres!=null ? Sinif.Anahtar : Iskelet ? "sürü|" + Anahtar : Donanim == null ? (Insansi.yol!=null ? Anahtar+"|" : "") + YaratikModeli + "|" + Insansi.silah : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
             + "|" + (Tanim != null ? Tanim.HavuzAnahtari : "-")
             + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + ColorUtility.ToHtmlStringRGB(IkincilRenk)
             + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);

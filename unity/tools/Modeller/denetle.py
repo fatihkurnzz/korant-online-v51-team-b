@@ -373,6 +373,33 @@ def measure(model):
             if name.endswith('Alcak'):check(pos[1]<1.0,'alçak hedef')
     print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'omuz, çene, etek ve kuyruk' if tayf else 'sarmal, kuyruk ve silah' if yilan else 'gölge ve pençeler' if model=='Golge' else 'nal, boyun, kuyruk, şahlanma ve tekme' if kisrak else 'çene, silah, tutuş ve ayaklar' if kemik else 'iki ayak, kuyruk, çene ve pençeler' if bandikut else 'sarmal, boyun ve çene' if halka else '6 bacak ve 4 kuyruk halkası' if model=='MagaraSulugu' else 'tek iğne, dört kanat ve sabit ayaklar' if model=='Esekarisi' else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if ejder or kanat or model in ('AlKanat','Dogan') else 'sabit arka ayak, hortum veya gürz' if iri else 'kanat, kuyruk ve sıçrama' if model=='Mantikor' else '8 bacak ve 8 kuyruk eklemi' if akrep else 'dört pati, eklemler ve sıçrama' if model=='Tavsan' or kedi else 'iki ayrı yumruk, eklem ve ayak' if yumruk else 'omuz, dirsek ve pençe' if curumus else 'dört tırnak ve silah' if at else '8 çift kemikli bacak')
 
+def anit(kod):
+    check('SinifGorselHaritasi.Anit => "modeller/SinirAniti.glb"' in kod,'Tarafsız anıt eşlemesi')
+    g,values=read('SinirAniti')
+    skin=g['skins'][0]['joints']
+    check([g['nodes'][n]['name'] for n in skin]==['Temel','Dikilitas','Tac','Lacivert','Al'],'Anıt parçaları')
+    prim=g['meshes'][0]['primitives']
+    check(len(prim)==2 and {p['material'] for p in prim}=={0,1},'Taş ve kristal yüzeyleri')
+    attr=prim[0]['attributes']
+    xyz=values(attr['POSITION'])
+    bone=values(attr['JOINTS_0'])[:,0]
+    check(set(bone)==set(range(5)) and np.min(xyz[:,1])==0,'Anıt zemini')
+    check({a['name'] for a in g['animations']}=={'Korant_'+k for k in base},'Anıt klipleri')
+    for anim in g['animations']:
+        name=anim['name']
+        tracks={(ch['target']['node'],ch['target']['path']):values(anim['samplers'][ch['sampler']]['output']) for ch in anim['channels']}
+        for b,node in enumerate(skin):
+            pos,q=tracks[node,'translation'],tracks[node,'rotation']
+            check(np.allclose(np.linalg.norm(q,axis=1),1),name+' dönüşü')
+            if b==0:check(np.allclose(pos,0) and np.allclose(q,[0,0,0,1]),name+' kaide kaydı')
+            if name=='Korant_Bekleme':check(np.allclose(pos[0],pos[-1]) and np.allclose(q[0],q[-1]),'Anıt döngüsü')
+            if name=='Korant_Olum' and b==1:check(pos[-1,1]<-.19,'Kırılma')
+            pts=xyz[bone==b]
+            for offset,r in zip(pos,q):
+                frame=offset+rotate(np.broadcast_to(r,(len(pts),4)),pts)
+                check(frame[:,1].min()>=-1e-5,name+' zemin ihlali')
+    print('Sınır Anıtı, temel sabit, on klip ve iki cephe')
+
 def savas_kaynagi():
     """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
     import re
@@ -403,6 +430,7 @@ def savas_kaynagi():
         if model not in siniflar:continue
         beklenen[ad]=(siniflar[model],u['silah'])
     kod=(varlik/'Scripts/Savas/Veri/GorunumCozumu.cs').read_text(encoding='utf8')
+    anit(kod)
     ozel=dict(re.findall(r'OnekMob \+ "(\w+)"\s*=>\s*"modeller/(\w+)\.glb"',kod))
     check(ozel.get('rabbit')=='Tavsan' and ozel.get('snatcher')=='Kapkacci','Tavşan ve Kapkaççı')
     check((kanatlilar|agiradim|{'manticore':'Mantikor'}).items()<=ozel.items(),'Üçüncü bölge eşlemesi')
@@ -439,9 +467,25 @@ def savas_kaynagi():
     check(len(beklenen)==25 and len(gercek)==len(satirlar) and gercek==beklenen,
           'Gövde veya silah eşleşmesi değişti '+str(gercek.items()^beklenen.items()))
     check({w for m,w in gercek.values()}=={'sword','axe','scythe','club','dagger'},'silah kapsamı')
+    baslik=(varlik/'Scripts/Savas/Model/DusmanBasligi.cs').read_text(encoding='utf8')
+    bicimler=re.findall(r'"(mob:\w+)"\s*=>\s*new Tanim\(([^)]+)\)',baslik)
+    ayirt=dict(bicimler)
+    check(set(ayirt)==set(gercek)-{'mob:troll','mob:goblin'} and len(bicimler)==len(ayirt),
+          'Başlık kimlikleri')
+    siluet={(model,silah,ayirt.get(k,'').rsplit(',',1)[0]) for k,(model,silah) in gercek.items()}
+    check(len(siluet)==len(gercek),'Yalnız renkle ayrılan aynı siluet')
+    print('Başlıklar',len(ayirt),'ayrı gövde, donanım ve siluet birleşimi',len(siluet))
     print('Düşman eşlemesi',len(gercek),'kimlik',len(set(gercek.values())),'gövde ve silah birleşimi')
     for model in ('ElenthaSavasci','ElenthaAvci','ElenthaSifaci','KragmirBuyucu',*siniflar.values()):
         g,values=read(model)
+        if model=='KaraMuhafiz':
+            check(len(g['skins'])==len(g['meshes'])==len(g['meshes'][0]['primitives'])==1,
+                  'Muhafız tek çizim')
+            parca=g['meshes'][0]['primitives'][0]
+            check(g['accessors'][parca['attributes']['POSITION']]['count']==13191 and
+                  g['accessors'][parca['indices']]['count']==33117,'Muhafız ağ boyutu')
+            check(np.allclose(values(parca['attributes']['WEIGHTS_0']).sum(axis=1),1,atol=1e-6),
+                  'Muhafız eksik ağırlık')
         zorunlu={'idle','walk','agree','Korant_Saldiri1','Korant_Saldiri2','Korant_Vurulma','Korant_Olum'}
         if model!='ElenthaSavasci':zorunlu.update(('Korant_Buyu','Korant_Buyu2','Korant_Yay'))
         klipler=g['animations']
