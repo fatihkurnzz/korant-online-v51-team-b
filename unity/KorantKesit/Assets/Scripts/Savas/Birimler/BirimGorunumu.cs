@@ -79,6 +79,7 @@ namespace Korant.Savas
 
         // Dört ayaklı modelin standart temas alanını aşan kısmı. Oyun menzilini etkilemez.
         internal float OneTasma { get; set; }
+        internal Transform TemasGovdesi { get; set; }
 
         /// <summary>HUD can çubuğu bu noktaya bağlanır (başın biraz üstü).</summary>
         public Transform CanCubuguCapasi => _canCapasi;

@@ -456,6 +456,31 @@ namespace Korant.Savas
             Vector3 sag=Vector3.Cross(Vector3.up,yon.normalized);
             bel.rotation=Quaternion.AngleAxis(egim*.62f,sag)*Quaternion.AngleAxis(donus*agirlik,Vector3.up)*bel.rotation;
             kol.rotation=Quaternion.AngleAxis(egim*.38f,sag)*kol.rotation;
+            if(Sag && Sag==tekEl && agirlik>0f) KisaHedefeYonel(hedef,agirlik);
+        }
+
+        // İki ayaklı bandikutlarda uzun burun, kılıcın geçeceği göğüs düzlemi değildir.
+        // Kılıç ile kolun bağını koru. Omuzdan eşit uzaklıktaki namlu noktasını göğse
+        // yönelt. Elden silahı kaydırma, hedefin konumunu ve darbe saatini değiştirme.
+        void KisaHedefeYonel(BirimGorunumu hedef,float agirlik)
+        {
+            if(!hedef.TemasGovdesi)return;
+            // bandikut.py içindeki göğüs çıkıntısının orta hattı, iskelet uzayında.
+            var merkez=hedef.TemasGovdesi.TransformPoint(new Vector3(0,1.186f,.202f));
+            var omuz=kol.position;
+            var kok=Sag.TransformPoint(Vector3.up*.084f)-omuz;
+            var bicak=Sag.TransformVector(Vector3.up*.532f);
+            var varis=merkez-omuz;
+            float l=bicak.sqrMagnitude;
+            if(l<1e-6f || varis.sqrMagnitude<1e-6f)return;
+            float b=Vector3.Dot(kok,bicak);
+            float d=b*b+l*(varis.sqrMagnitude-kok.sqrMagnitude);
+            float oran=Mathf.Clamp01((Mathf.Sqrt(Mathf.Max(0f,d))-b)/l);
+            var kaynak=kok+bicak*oran;
+            if(kaynak.sqrMagnitude<1e-6f)return;
+            var don=Quaternion.FromToRotation(kaynak,varis);
+            kol.rotation=Quaternion.RotateTowards(Quaternion.identity,don,Mathf.Min(26f,
+                Quaternion.Angle(Quaternion.identity,don))*agirlik)*kol.rotation;
         }
 
         void OnDestroy()

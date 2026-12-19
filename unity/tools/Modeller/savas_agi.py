@@ -52,7 +52,7 @@ def atolye(points,colors,joints,indices):
         sweep(b,[p+v(0,0,l*sin(t)) for t in a],[0]+[w*cos(t) for t in a[1:-1]]+[0],col,seg,h/w,glow)
     return sweep,bulb
 
-def yaz(name_glb,code,bones,points,colors,joints,indices,pose,fur=False,malzemeler=None):
+def yaz(name_glb,code,bones,points,colors,joints,indices,pose,fur=False,malzemeler=None,doku=None):
     # Tek deri, rijit kitin parçaları. İki çizim grubu aynı kemikleri kullanır.
     buf=bytearray()
     doc=dict(asset=dict(version='2.0',generator='Korant V51 / '+code),scene=0,
@@ -95,6 +95,9 @@ def yaz(name_glb,code,bones,points,colors,joints,indices,pose,fur=False,malzemel
             colors[k:k+640]*=golge[:,None]
     attr=dict(POSITION=data(pos,bounds=True),NORMAL=data(normal),COLOR_0=data(colors),
               JOINTS_0=data(joints,'VEC4',5121),WEIGHTS_0=data([[1,0,0,0]]*len(pos),'VEC4'))
+    if doku:
+        from kabuk import kapla
+        kapla(doku,pos,doc,attr,data,buf,malzemeler)
     prims=[dict(attributes=attr,indices=data(g,'SCALAR',5123),material=i) for i,g in enumerate(indices)]
     for idx in attr.values():doc['bufferViews'][doc['accessors'][idx]['bufferView']]['target']=34962
     for prim in prims:doc['bufferViews'][doc['accessors'][prim['indices']]['bufferView']]['target']=34963

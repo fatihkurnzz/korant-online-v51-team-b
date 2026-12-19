@@ -6,7 +6,7 @@ import numpy as np
 
 akrepler={'E087':('FelcEden','201e29','33243d','634e70','9e8ea1','978664'),
            'E089':('KiskacliAkrep','19151b','413438','6b6064','b79b85','d4ad86'),
-           'E102':('Akrep','241b19','684337','b58c58','d3b688','936542')}
+           'E102':('Akrep','201b18','533629','957148','d7bd8a','715748')}
 names={k:x[0] for k,x in akrepler.items()}
 names.update({'E014':'MagaraSulugu','E006':'Karadul','E078':'YamyamTarantula','E121':'Tarantula'})
 parser=argparse.ArgumentParser(description=__doc__)
@@ -41,7 +41,8 @@ def ruby(b,p,normal,w,h):
           ['530533','ad0851','ff2769','ffbac5'],6,h/w,True)
 if akrep:
     from akrep import kur,kuyruk
-    head,abd,chain=kur(code,sweep,bulb,spike,(ink,plum,steel,rim,horn))
+    from kabuk import kabartma
+    head,abd,chain=kur(code,sweep,bulb,spike,(ink,plum,steel,rim,horn),kabartma(points,colors,joints,indices))
     bones[3:]=['PenceSol','PenceSag']
 elif magara:
     from magara import kur,hareket
@@ -263,7 +264,7 @@ if magara:
              dict(name='Ametist',emissiveFactor=[.19,.018,.38],
                   pbrMetallicRoughness=dict(metallicFactor=.29,roughnessFactor=.23))]
 if akrep:
-    malzeme=[dict(name='Kabuk',pbrMetallicRoughness=dict(metallicFactor=.29,roughnessFactor=.43)),
+    malzeme=[dict(name='Kabuk',pbrMetallicRoughness=dict(metallicFactor=.19,roughnessFactor=.639)),
              dict(name='Zehir',emissiveFactor=[.14,.41,.018] if code=='E087' else [.72,.126,.008],
                   pbrMetallicRoughness=dict(metallicFactor=.1,roughnessFactor=.35))]
-yaz(name_glb,code,bones,points,colors,joints,indices,pose,fur,malzeme)
+yaz(name_glb,code,bones,points,colors,joints,indices,pose,fur,malzeme,doku="metal" if akrep else "tas" if magara else None)

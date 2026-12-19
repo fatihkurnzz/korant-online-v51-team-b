@@ -2,6 +2,7 @@
 from math import sin,cos,pi
 import argparse
 import numpy as np
+from kabuk import kabartma
 from savas_agi import v,unit,rot,turn,combine,quat,mix,bell,smooth,atolye,yaz
 
 palette={
@@ -21,6 +22,7 @@ earth=code=='E039'
 iron=code=='E144'
 points=[];colors=[];joints=[];indices=[[],[]]
 sweep,bulb=atolye(points,colors,joints,indices)
+plaka=kabartma(points,colors,joints,indices)
 X,Y,Z=np.eye(3)
 bones=['Halka'+str(i) for i in range(17)]+['Head','Jaw','LeftHand','RightHand']
 bones[12]='Spine'
@@ -63,11 +65,10 @@ for b,(a,end,r) in enumerate(zip(path,path[1:],rad)):
     for k in range(-2,3):
         theta=k*1.061
         normal=x*sin(theta)+y*cos(theta)
-        width=r*(.72 if k==0 else .613)
+        width=r*(.718 if k==0 else .646)
         c=center+normal*(.714 if k==0 else .746)*r
         # Üst üste gelen plakaların sivri arka ucu, ortada kabartma.
-        ps=[c+normal*r*h+d*u for u,h in [(-.96,.41),(-.69,.31),(-.37,.253),(.113,.174),(.42,.086),(.58,-.24)]]
-        sweep(b,ps,[0,width*.62,width,width*.974,width*.66,0],[rim,rim,mid,shell,shell,ink],8,.575,guide=np.cross(z,normal))
+        plaka(b,c+normal*r*.161,normal,d,width*1.116,np.linalg.norm(d)*.724,r*.62,(ink,low,shell,mid,rim))
         if k==0 and (blood or boss):
             spur(b,c,normal*r*1.29-z*r*.74,r*.44,normal*r*.149)
         if abs(k)>1:continue
@@ -124,6 +125,7 @@ for n,s in enumerate((-1,1)):
         if i<3:
             a=p(.161,.062-.031*i,.115-.06*i)
             spur(17,a,d(.115,.073,-.165),.064*size,d(.012,.02,0))
+    plaka(17,p(.109,.094,.196),d(.54,1,.27),d(-.06,-.048,.2),.114*size,.172*size,.09*size,(ink,low,shell,mid,rim))
     # Yeşil dal, kızıl taş veya iri kıvrık boynuz.
     a=p(.117,.109,.078)
     if wood:
@@ -196,7 +198,7 @@ def pose(name,t):
         pivot(19+i,17,head(s*.157,-.038,.043),quat(Y,s*(gape*.628+.043*cos(w)*(1-die)-.156*strike)))
     return out
 
-yaz(name,code,bones,points,colors,joints,indices,pose,malzemeler=[
+yaz(name,code,bones,points,colors,joints,indices,pose,doku='agac' if wood else 'metal' if iron else 'tas',malzemeler=[
     dict(name='Kabuk',pbrMetallicRoughness=dict(metallicFactor=.39 if iron else .075,roughnessFactor=.48 if iron else .671)),
     dict(name='Damar',emissiveFactor=[.035,.29,.019] if wood else [.45,.013,.002] if blood else [.72,.135,.004],
          pbrMetallicRoughness=dict(metallicFactor=.13,roughnessFactor=.41))])

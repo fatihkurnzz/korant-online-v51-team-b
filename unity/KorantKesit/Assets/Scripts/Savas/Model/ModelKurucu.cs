@@ -18,7 +18,10 @@ namespace Korant.Savas
             var t = c.Iskelet ? c.Iskelet : c.Tanim;
             var adres = c.Sinif.Adres ?? (t ? ElDonanimi.Adres(c.Donanim,t.ModelAdresi) : null);
             bool insansi = t && !t.Prefab && adres=="modeller/Xbot.glb" && c.Insansi.yol!=null;
-            bool ozelYaratik = insansi || (t && !t.Prefab && string.IsNullOrEmpty(adres) && c.YaratikModeli != null);
+            // Hazır bir savaş modeli kendi silahını ve kliplerini taşıyabilir.
+            // Mevcut prefab ve özgün model adresleri her zaman önceliklidir.
+            bool ozelYaratik = t && !t.Prefab && (string.IsNullOrEmpty(adres) || adres=="modeller/Xbot.glb")
+                && c.YaratikModeli != null;
             if (ozelYaratik) adres = c.YaratikModeli;
             bool dokulu = c.Sinif.Adres!=null || ozelYaratik || adres == ElDonanimi.Kragmir || adres == ElDonanimi.Elentha;
             var kok = new GameObject("Birim:" + c.Anahtar);
@@ -144,6 +147,9 @@ namespace Korant.Savas
             else if (c.Donanim!=null && t && !t.Prefab && (ilkel || !ElDonanimi.Kur(model,c.Donanim)))
                 Debug.LogWarning("[Savas] Silah için gerekli GLB el kemikleri bulunamadı.");
 
+            // Göğüs noktası kalıp merkezini değil, sıçrama ve eğilme sırasındaki deriyi izler.
+            if(!ilkel && ozelYaratik && (c.Anahtar=="mob:scavenger_bandicoot" || c.Anahtar=="mob:cannibal_bandicoot"))
+                bg.TemasGovdesi=omurga;
             if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,c.Insansi.silah))
                 Debug.LogWarning("[Savas] Yaratık silahı için el yuvası bulunamadı: "+c.Anahtar);
 

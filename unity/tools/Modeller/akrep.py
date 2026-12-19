@@ -2,11 +2,13 @@
 from math import pi,cos,sin
 from savas_agi import v,unit,mix,rot,quat,combine
 
-def kur(code,sweep,bulb,spike,renk):
+def kur(code,sweep,bulb,spike,renk,plaka):
     ink,plum,steel,rim,horn=renk
     poison=code=='E087'
     mace=code=='E089'
     light='8fef4b' if poison else 'ff7421'
+    X,Y,Z=v(1,0,0),v(0,1,0),v(0,0,1)
+    palet=ink,plum,steel,rim,'d9c49d' if not mace and not poison else 'ab9f93' if mace else '857291'
     head=v(0,.36,.34)
     abd=v(0,.388,-.241)
     bulb(0,v(0,.36,0),.261,.178,.429,ink,20)
@@ -17,7 +19,9 @@ def kur(code,sweep,bulb,spike,renk):
         b=2 if j<3 else 0
         sweep(b,[v(0,.369,z+d) for d in (-.114,-.088,-.071,-.025,.038,.088,.12)],
               [0,r*.88,r,r*.94,r*.91,r*.75,0],[ink,ink,rim,steel,plum,ink,ink],20,.683)
+        plaka(b,v(0,.367+r*.672,z),Y,Z,r*.65,.122,.111,palet)
         for side in (-1,1):
+            plaka(b,v(side*r*.642,.367+r*.477,z),v(side*.69,.81,0),Z,r*.514,.119,.098,palet)
             p=v(side*r*.69,.443,z)
             spike(b,p,p+v(side*.123,.119,-.109),.053,v(0,.014,0))
             if poison:
@@ -27,8 +31,14 @@ def kur(code,sweep,bulb,spike,renk):
     bulb(1,head,.222,.155,.203,plum,18)
     sweep(1,[head+v(0,y,z) for y,z in [(0,-.15),(.056,-.096),(.081,-.014),(.075,.087),(.059,.184),(.015,.242)]],
           [0,.178,.197,.172,.11,0],[ink,steel,rim,steel,steel,horn],16,.61)
+    plaka(1,head+v(0,.145,.093),v(0,.92,.43),-Z,.141,.177,.085,palet)
     for i,side in enumerate((-1,1)):
         def p(x,y,z):return v(x*side,y,z)
+        plaka(1,head+p(.114,.094,.083),p(.5,.84,.218),p(-.24,.13,-1),.088,.142,.069,palet)
+        if not poison:
+            sweep(1,[head+p(*a) for a in [(.117,.066,.005),(.167,.144,-.018),(.231,.205,-.062),
+                  (.243,.269,-.147),(.212,.363,-.129)]],
+                  [0,.063,.043,.032,0],[ink,horn,plum,steel,rim],9)
         for j in range(3):
             q=head+p(.058+j*.042,.028+j*.008,.192-.033*j)
             bulb(1,q,.034,.035,.028,ink,8)
@@ -45,6 +55,11 @@ def kur(code,sweep,bulb,spike,renk):
             continue
         sweep(b,[p(*x) for x in [(.136,.373,.187),(.282,.349,.336),(.395,.305,.457),(.456,.36,.612),(.479,.356,.722),(.446,.308,.808)]],
               [0,.079,.068,.147,.16,0],[ink,steel,plum,steel,rim,ink],12,.79)
+        plaka(b,p(.46,.456,.653),p(.07,.92,.28),-Z,.171,.186,.066,palet)
+        if mace:
+            sweep(b,[p(.463,.479,.526),p(.428,.491,.606),p(.464,.496,.619),p(.413,.496,.671),
+                  p(.459,.489,.683),p(.426,.474,.759),p(.431,.458,.785)],
+                  [0,.008,.009,.008,.009,.007,0],light,6,1.,True)
         for j in range(3):
             q=p(.451,.402,.586+.061*j)
             spike(b,q,q+p(.15,.121,-.055),.057,p(0,.011,0))
@@ -52,6 +67,8 @@ def kur(code,sweep,bulb,spike,renk):
             pts=[p(.465+.062*j,.356,.691),p(.459+.091*j,.338,.785),p(.432+.1*j,.28,.891),
                  p(.406+.074*j,.233,.954),p(.346+.038*j,.226,1.006)]
             sweep(b,pts,[0,.089,.056,.031,0],[ink,steel,plum,steel,rim],10,.64)
+            edge=[q+p(.018*j,.038,.012) for q in pts]
+            sweep(b,edge,[0,.074,.051,.024,0],[ink,rim,steel,rim,rim],6,.442)
             for k in range(2):
                 a=mix(pts[1],pts[2],.21+.41*k)
                 spike(b,a,a+p(-j*.098,-.008,.061),.023,p(0,-.008,0),horn)
@@ -65,6 +82,8 @@ def kur(code,sweep,bulb,spike,renk):
               [0,.81*r,.78*r,1.05*r,r,.91*r,.74*r,0],
               [ink,ink,light if poison or mace else plum,rim,steel,plum,ink,ink],12)
         if j<7:
+            outer=unit(v(0,a[2]-c[2],c[1]-a[1]))
+            plaka(b,mix(a,c,.56)+outer*r*.88,outer,c-a,r*.923,.109,.062,palet)
             for side in (-1,1):
                 q=mix(a,c,.52)+v(side*.071,0,0)
                 spike(b,q,q+v(side*.077,.082,-.067),.033,v(.017*side,0,0))
@@ -82,6 +101,12 @@ def kur(code,sweep,bulb,spike,renk):
             d=v(sin(pi*j/3),cos(pi*j/3),0)
             sweep(28,[a+v(0,0,-.165),a+d*.133+v(0,0,-.072),a+d*.151+v(0,0,.049),a+v(0,0,.202)],
                   [0,.035,.022,0],steel,8)
+    if not poison:
+        for side in (-1,1):
+            plaka(28,a+v(.109*side,.036,.038),v(side,.28,.37),v(0,-.49,.72),.106,.142,.082,palet)
+        if not mace:
+            sweep(28,[a+v(0,.083,0),a+v(0,-.012,.069),a+v(0,-.096,.149),a+v(0,-.18,.227),a+v(0,-.197,.331)],
+                  [0,.104,.071,.038,0],[ink,steel,horn,plum,rim],8,1.18)
     sweep(28,[a+v(0,.035,0),a+v(0,-.023,.089),a+v(0,-.113,.177),a+v(0,-.169,.226),a+v(0,-.214,.321)],
           [0,.072,.049,.026,0],[ink,horn,light,light,light],10,1,True)
     return head,abd,chain
