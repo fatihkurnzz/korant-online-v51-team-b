@@ -156,6 +156,8 @@ namespace Korant.Savas
                         _ when muhafiz && (Ad("Ocak_Sac") || Ad("Ocak_Sakal"))=>("Saç",sac),
                         _ when muhafiz && (Mat("Ocak_Zeytin") || Ad("Ocak_Govde") || Ad("Ocak_Uyluk"))=>("Ten",ten),
                         _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
+                        _ when sifa && (Ad("Sancak_TaraliSac") || Ad("Sancak_UzunSac"))=>("Saç",sac),
+                        _ when sifa && Ad("Sancak_Ense")=>("Ten",ten),
                         _ when (avci||sifa) && Ad("Head_Hands")=>("Ten",ten),
                         _ when (erika||orgu) && Mat("Body_MAT")=>("Ten",ten),
                         _ => ("",Color.white)

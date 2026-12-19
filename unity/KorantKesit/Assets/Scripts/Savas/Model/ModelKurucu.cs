@@ -84,10 +84,27 @@ namespace Korant.Savas
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
+            if (!ilkel && adres=="modeller/ElenthaSifaci.glb")
+            {
+                bool acik=c.Sinif.Meslek=="mage" || c.Sinif.Meslek=="priest";
+                foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                {
+                    if(!r.sharedMesh)continue;
+                    switch(r.sharedMesh.name)
+                    {
+                        case "Lower_Armor": r.enabled=!acik; break;
+                        case "Sancak_Yaka":
+                        case "Sancak_TaraliSac":
+                        case "Sancak_Ense": r.enabled=acik; break;
+                        case "Sancak_UzunSac": r.enabled=c.Sinif.Meslek=="mage"; break;
+                    }
+                }
+            }
             // Savaşçıdaki çıplak gövde ve askı eski zırhın yerine geçer.
             if (!ilkel && adres=="modeller/KragmirMuhafiz.glb")
             {
                 bool savasci=c.Sinif.Meslek=="warrior";
+                bool kapuson=c.Sinif.Meslek=="rogue" && !SavasZirhi.MigferTakili(c.Zirh);
                 foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
                 {
                     if(!r.sharedMesh)continue;
@@ -97,8 +114,12 @@ namespace Korant.Savas
                             r.enabled=c.Sinif.Meslek=="mage" || c.Sinif.Meslek=="priest"; break;
                         case "Zirh_gloves_0":
                         case "Zirh_chest_1":
+                        case "Ocak_Boyunluk":
                         case "Zirh_chest_0":
-                        case "Ocak_Sac": r.enabled=!savasci; break;
+                            r.enabled=!savasci; break;
+                        case "Ocak_Sac": r.enabled=!savasci && !kapuson; break;
+                        case "Ocak_Kulak": r.enabled=!kapuson; break;
+                        case "Ocak_Kapuson": r.enabled=kapuson; break;
                         case "Zirh_legs_plaka": r.enabled=false; break;
                         case "Ocak_DeriEtek":
                         case "Zirh_gloves_kor":

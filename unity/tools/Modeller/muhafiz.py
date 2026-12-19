@@ -292,6 +292,78 @@ def cene(dizi):
     dizi['COLOR_0']=np.column_stack((renk,gecis((zz-.01)/.04))).tolist()
 
 
+def avci_kapusonu(g,yaz):
+    """Kragmir suikastçısı. Yüz açıklığı kalın bordürle astara döner."""
+    from collections import Counter
+    eklem=next(i for i,n in enumerate(g['skins'][0]['joints'])
+               if g['nodes'][n]['name'].split(':')[-1]=='Head')
+    # Alından enseye ölçülen kesitler. Tepeyi geriye yatır.
+    profil=[(.927,.142,.125,-.025,.32),(.943,.151,.145,-.022,.37),
+       (.963,.145,.151,-.015,.48),(.984,.148,.145,-.012,.65),
+       (1.010,.135,.151,-.009,.76),(1.044,.130,.157,-.007,.81),
+       (1.076,.132,.158,-.007,.78),(1.109,.134,.163,-.007,.67),
+       (1.137,.133,.165,-.009,.48),(1.154,.129,.166,-.010,.26),
+       (1.166,.125,.169,-.011,.12),(1.172,.123,.169,-.012,0),
+       (1.190,.116,.157,-.014,0),(1.212,.105,.144,-.022,0),
+       (1.236,.087,.118,-.039,0),(1.258,.064,.087,-.057,0),
+       (1.272,.033,.052,-.077,0),(1.278,.012,.020,-.094,0)]
+    v,renk,t=[],[],[]
+    n=36
+    def ag(ters,*uc):
+        t.append(tuple(reversed(uc)) if ters else uc)
+    dugum={}
+    for ic in (0,1):
+        for i,(y,rx,rz,z,a) in enumerate(profil):
+            for j in range(n+1):
+                if not a and j==n:
+                    dugum[ic,i,j]=dugum[ic,i,0]
+                    continue
+                k=min(j,n-j)
+                s=k*2./n
+                if k<=3:
+                    ince=(0.,.013,.023,.051)[k]
+                    s=ince+(s-ince)*max(0.,min(1.,(i-10)/4))
+                f=a+(pi-a)*s
+                if j>n//2:f=-f
+                kat=sin(7*f+.52*i)*.003+sin(11*f-.3*i)*.002
+                genis=(1.-i/len(profil))
+                kivrim=kat*genis
+                kenar=a and k<=2
+                r=kivrim+.004*bool(kenar)-ic*.006
+                # Deri şerit biçimi tepeye kadar yüzeyde kalır.
+                dikis=abs(f)<.18 and i>=11
+                x=.003+(rx+r)*sin(f)
+                h=y+.018*max(0.,cos(f))**4*max(0.,1.-abs(i-11)/4.)-ic*.005*max(0.,(i-11)/6.)
+                z1=z+(rz+r)*cos(f)
+                c=(.018,.015,.022)
+                if not ic:
+                    ton=.87+.15*sin(f*7+.45*i)+.10*cos(f*3-.66*i)
+                    c=tuple(b*ton for b in (.031,.032,.045))
+                    if i in (0,1):c=(.101,.019,.011) if i else (.21,.052,.019)
+                    if kenar or dikis:
+                        c=(.28,.13,.046) if k==1 and i<12 else (.086,.027,.016)
+                    elif k==3 and i<10:c=(.092,.086,.094)
+                dugum[ic,i,j]=len(v)
+                v.append((x,h,z1));renk.append(c)
+            if i:
+                for j in range(n):
+                    a0,b0,c0,d0=(dugum[ic,row,col] for row,col in ((i-1,j),(i-1,j+1),(i,j+1),(i,j)))
+                    ag(ic,a0,b0,c0);ag(ic,a0,c0,d0)
+        tip=len(v)
+        v.append((.003,1.282-ic*.006,-.098));renk.append((.028,.026,.031))
+        for j in range(n):
+            ag(ic,dugum[ic,i,j],dugum[ic,i,j+1],tip)
+    # Yüz ve yaka kesiminde açık kenar bırakma.
+    sinir=[(i,0) for i in range(11,-1,-1)]+[(0,j) for j in range(1,n+1)]+[(i,n) for i in range(1,12)]
+    for a,b in zip(sinir,sinir[1:]):
+        x,y=dugum[(0,)+a],dugum[(0,)+b]
+        u,w=dugum[(1,)+a],dugum[(1,)+b]
+        t.extend(((y,x,u),(y,u,w)))
+    e=Counter((a,b) for uc in t for a,b in zip(uc,uc[1:]+uc[:1]))
+    if any(k!=1 or e[b,a]!=1 for (a,b),k in e.items()):raise ValueError('Açık kapüşon')
+    _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Kapuson','Ocak_AvciKumasi')
+
+
 def baslik(g, yaz):
     """Örgüden bağımsız kulak ve alt dişler. İkisi de aynı başa bağlı."""
     eklem=next(i for i,n in enumerate(g['skins'][0]['joints'])
@@ -328,6 +400,10 @@ def baslik(g, yaz):
         halka([taraf(.026,1.004,.064),taraf(.031,1.015,.093),taraf(.033,1.024,.104),
                taraf(.034,1.045,.106),taraf(.035,1.053,.106)],
                [.013,.012,.009,.005,.0007],[(.31,.20,.084),(.57,.37,.20),kemik,kemik,kemik],9)
+    _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Bas','Ocak_DisKulak')
+    v,renk,t=[],[],[]
+    for yon in (-1,1):
+        def taraf(x,y,z):return (.003+yon*x,y,z)
         halka([taraf(.068,1.075,.002),taraf(.087,1.079,.006),taraf(.112,1.094,-.007),
                taraf(.14,1.115,-.027),taraf(.162,1.149,-.051)],
               [.026,.035,.029,.014,.001], [ten,ten,(.254,.24,.087),(.26,.197,.08),(.17,.115,.052)],9,(0,1,0),.42)
@@ -340,7 +416,8 @@ def baslik(g, yaz):
         halka([taraf(.088,1.073,.017),taraf(.096,1.092,.020),
                taraf(.112,1.104,.008),taraf(.138,1.124,-.018)],
               [.003,.009,.007,.001],(.115,.105,.034),7,(0,1,0),.41)
-    _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Bas','Ocak_DisKulak')
+    _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Kulak','Ocak_KulakTeni')
+    avci_kapusonu(g,yaz)
     v,renk,t=[],[],[]
     # Saçın tarama yönünü tepedeki kabartılar da izler.
     for j in range(-4,5):
@@ -373,7 +450,7 @@ def baslik(g, yaz):
                   [.020,.023,.023,.020],[bakir,(.72,.34,.10),bakir,(.69,.32,.10)],9)
     _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Sac','Ocak_Orgu')
     # Çenenin altındaki örgüler baş eklemine bağlıdır. Ağız ve dişlerin
-    # önünü açık bırak, orta örgüyü yakadan öne çıkar.
+    # önünü açık bırak, örgü uçlarını yakada tut.
     v,renk,t=[],[],[]
     for yan in (-1,1):
         for i in range(7):
@@ -388,8 +465,8 @@ def baslik(g, yaz):
     for yan in (-1,0,1):
         def merkez(u):
             return np.array([.003+yan*(.058+.018*u),
-                             .985+.023*abs(yan)-u*(.114-.024*abs(yan)),
-                             .099-.028*abs(yan)+.071*u])
+                             .998+.019*abs(yan)-u*(.058-.009*abs(yan)),
+                             .104-.028*abs(yan)+.023*u])
         kalin=.017 if not yan else .010
         for m in range(3):
             yol=[]
@@ -404,7 +481,7 @@ def baslik(g, yaz):
     _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Sakal','Ocak_CeneOrgusu')
 
 
-def _bas_parcasi(g,yaz,eklem,v,renk,t,ad,malzeme):
+def _bas_parcasi(g,yaz,eklem,v,renk,t,ad,malzeme,agirlik=None):
     p=np.array(v)
     e=np.array(t)
     a,b,c=p[e].transpose(1,0,2)
@@ -417,7 +494,8 @@ def _bas_parcasi(g,yaz,eklem,v,renk,t,ad,malzeme):
         raise ValueError('Geçersiz saç ya da yüz geometrisi')
     attrs={}
     for key,rows in [('POSITION',p.tolist()),('NORMAL',norm.tolist()),('COLOR_0',renk),
-                     ('JOINTS_0',[(eklem,0,0,0)]*len(p)),('WEIGHTS_0',[(1.,0.,0.,0.)]*len(p))]:
+                     ('JOINTS_0',agirlik[0] if agirlik else [(eklem,0,0,0)]*len(p)),
+                     ('WEIGHTS_0',agirlik[1] if agirlik else [(1.,0.,0.,0.)]*len(p))]:
         a=yaz(rows,'VEC'+str(len(rows[0])),'H' if key=='JOINTS_0' else 'f',key=='POSITION')
         g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
         attrs[key]=a
@@ -728,6 +806,42 @@ def savasci_govdesi(g,yaz):
         yuzey_or(6,8)
     cik('Zirh_chest_aski','Ocak_Askilar',.34)
 
+    # Üç hafif sınıfta başın dönüşünden bağımsız omuz örtüsü.
+    # Etek ucu sırtta iki eski pelerin bağlantısının altına iner.
+    kumas=(.042,.027,.032)
+    dikis=(.25,.127,.058)
+    yaka=[(.0,.377,.303,golge),(.015,.385,.310,dikis),(.036,.39,.315,deri),
+          (.061,.39,.315,dikis),(.085,.387,.310,kumas),
+          (.21,.377,.301,kumas),(.38,.349,.286,(.066,.037,.032)),
+          (.48,.329,.263,kumas),(.61,.288,.223,deri),(.67,.245,.193,golge),
+          (.70,.228,.188,(.112,.037,.024)),(.756,.217,.193,(.197,.032,.017)),
+          (.78,.201,.169,(.061,.009,.006)),(.803,.203,.178,(.115,.017,.013)),
+          (.856,.195,.175,(.22,.042,.021)),(.898,.182,.152,(.073,.012,.008)),
+          (.941,.18,.159,(.171,.023,.013)),(.975,.17,.154,(.225,.041,.018)),
+          (1.,.149,.134,(.096,.011,.008)),(.986,.091,.094,golge),
+          (.77,.111,.117,golge),(.54,.20,.168,golge),(.16,.26,.227,golge)]
+    n=48
+    for u,rx,rz,c in yaka:
+        for i in range(n):
+            f=2*pi*i/n
+            yan=abs(sin(f))
+            on=max(0.,cos(f))
+            alt=.54+.245*yan**3+.116*on**3-.078*on**18
+            ust=1.011-.098*on**4+.009*sin(f*2+.8)
+            y=alt+(ust-alt)*u+.011*sin(f*3+u*9)*u*(1-u)
+            dalga=.009*cos(8*f-2*u)*(1-u)
+            x=.003+(rx+dalga)*sin(f)
+            z=-.034+.034*u+(rz+dalga)*cos(f)
+            boyun=.53*yumusak((u-.72)/.26)
+            ton=1+.15*sin(8*f+u*4)
+            renkli=tuple(k*ton for k in c)
+            ekle((x,y,z),renkli,{'Spine2':1-boyun,'Neck':boyun})
+    yuzey_or(len(yaka),n)
+    for i in range(n):
+        a=(len(yaka)-1)*n+i
+        b=(len(yaka)-1)*n+(i+1)%n
+        t.extend(((a,b,(i+1)%n),(a,(i+1)%n,i)))
+    cik('Ocak_Boyunluk','Ocak_BordoAstar',.07)
     # Savaşçıya özgü bacak silueti. Diz kıvrımı bağ konumundaki
     # UpLeg/Leg ekseni çevresinde daralır, bilekte ayak kemiğine geçer.
     demir=(.087,.066,.068)

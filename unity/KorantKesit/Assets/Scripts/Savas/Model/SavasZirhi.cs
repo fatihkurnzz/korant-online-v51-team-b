@@ -14,6 +14,10 @@ namespace Korant.Savas
         static bool Uygun(DonanimParcasi e,string sinif,string yuva) =>
             e!=null && e.id>0 && e.yuva==yuva && SavasParcasi.Bul(e.taban).Eslesir(sinif,yuva);
 
+        internal static bool MigferTakili(DonanimPlani plan) =>
+            plan?.mevcut!=null && plan.mevcut.Length<=13 &&
+            System.Array.Exists(plan.mevcut,e=>Uygun(e,plan.sinif,"helm"));
+
         public static string Anahtar(DonanimPlani plan)
         {
             if(plan?.mevcut==null || plan.mevcut.Length>13)return "";
@@ -32,8 +36,7 @@ namespace Korant.Savas
         // Bir numaralı ağ ise kuşanılıp çıkarılabilen kapalı miğferdir.
         internal static void BasligiAyarla(Transform model,DonanimPlani plan)
         {
-            bool takili=plan?.mevcut!=null && plan.mevcut.Length<=13 &&
-                System.Array.Exists(plan.mevcut,e=>Uygun(e,plan.sinif,"helm"));
+            bool takili=MigferTakili(plan);
             foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 if(!r.sharedMesh)continue;

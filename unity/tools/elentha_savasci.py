@@ -345,6 +345,9 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                 g['meshes'].append(bicim)
         if izci:disler(g,write,kaynaklar[2]['skin'])
         if ocak:bas_ekle(g,source,read,write,view,OUTPUT.with_name('KragmirSavasci.glb'))
+    if body=='priest' and not kahraman:
+        from Modeller.sancak_bas import acik_bas
+        acik_bas(g,source,read,write,kaynaklar)
     if body=='paladin':
         from Modeller.muhafiz import pelerin
         pelerin(g,write,view,sancak=True)
