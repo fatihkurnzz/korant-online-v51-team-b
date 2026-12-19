@@ -2,6 +2,7 @@
 import {strict as assert} from 'node:assert';
 import {readFileSync,writeFileSync,copyFileSync,readdirSync} from 'node:fs';
 import {basename,join} from 'node:path';
+import {donguleriHazirla} from './ses_dongu.mjs';
 import {createHash} from 'node:crypto';
 
 export async function sesleriDogrula({kok,ffmpeg,calistir,beklenen,esleme,ezgi,duzelt,replik,lisans}) {
@@ -52,6 +53,7 @@ export async function sesleriDogrula({kok,ffmpeg,calistir,beklenen,esleme,ezgi,d
     assert.notEqual(k.tur,'npc-klip',k.anahtar);
     ekle(basename(k.anahtar),k.anahtar);
   }
+  donguleriHazirla(kok,beklenen);
   copyFileSync(lisans,join(dizin,basename(lisans)));
   writeFileSync(join(dizin,'olaylar.json'),JSON.stringify({olaylar},null,2)+'\n');
   console.log(olaylar.length+' ses anahtarı, '+Object.keys(replik).length+' Türkçe replik, '+yollar.size+' çözülebilen ses.');
