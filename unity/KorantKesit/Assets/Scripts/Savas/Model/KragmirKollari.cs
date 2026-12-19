@@ -59,6 +59,25 @@ namespace Korant.Savas
             }
         }
 
+        // Hazır klipteki iki elli sap kavrayışını yalnız boş beklemede çöz.
+        // Ölçü modeller arasında değiştiği için omuz ve bilekten hesaplanır.
+        internal void BosElBekleme(Transform kok)
+        {
+            var yan=Vector3.ProjectOnPlane(sag.parent.parent.position-sol.parent.parent.position,kok.up).normalized;
+            BosKol(sag,yan,kok,.46f,.185f);
+            BosKol(sol,-yan,kok,.61f,.11f);
+        }
+
+        static void BosKol(Transform el,Vector3 dis,Transform kok,float uzanma,float inis)
+        {
+            var alt=el.parent;
+            var omuz=alt.parent.position;
+            float l1=Vector3.Distance(omuz,alt.position),l2=Vector3.Distance(alt.position,el.position);
+            float boy=l1+l2;
+            var hedef=omuz+boy*(kok.forward*uzanma-kok.up*inis+dis*.038f);
+            Coz(el,hedef,dis*.5f-kok.up-kok.forward*.21f,l1,l2,boy*.006f);
+        }
+
         void Kol(Transform el, int taraf,float ileri,float geri,float adim,float y,Transform parca,float takip)
         {
             var alt=el.parent;
@@ -76,10 +95,17 @@ namespace Korant.Savas
             Vector3 son=Vector3.Lerp(normal,new Vector3(.023f,y,.812f),ileri);
             son=Vector3.Lerp(son,new Vector3(-.053f,y-.078f,.484f),takip*.46f);
             var hedef=govde.TransformPoint(son);
+            Coz(el,hedef,govde.TransformDirection(new Vector3(.66f*taraf,-1f,-.24f)),l1,l2,.003f*metre);
+        }
+
+        static void Coz(Transform el,Vector3 hedef,Vector3 dis,float l1,float l2,float pay)
+        {
+            var alt=el.parent;
+            var ust=alt.parent;
+            var omuz=ust.position;
             Vector3 yon=(hedef-omuz).normalized;
-            float d=Mathf.Clamp((hedef-omuz).magnitude,Mathf.Abs(l1-l2)+.003f*metre,l1+l2-.003f*metre);
+            float d=Mathf.Clamp((hedef-omuz).magnitude,Mathf.Abs(l1-l2)+pay,l1+l2-pay);
             float x=(l1*l1+d*d-l2*l2)/(2f*d);
-            Vector3 dis=govde.TransformDirection(new Vector3(.66f*taraf,-1f,-.24f));
             Vector3 dirsek=omuz+yon*x+Vector3.ProjectOnPlane(dis,yon).normalized*Mathf.Sqrt(Mathf.Max(0f,l1*l1-x*x));
             ust.rotation=Quaternion.FromToRotation(alt.position-omuz,dirsek-omuz)*ust.rotation;
             alt.rotation=Quaternion.FromToRotation(el.position-alt.position,omuz+yon*d-alt.position)*alt.rotation;

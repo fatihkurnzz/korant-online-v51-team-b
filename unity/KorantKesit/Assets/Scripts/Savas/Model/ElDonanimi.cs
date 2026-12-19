@@ -155,6 +155,7 @@ namespace Korant.Savas
             if(metre)
             {
                 el.birim=kok.GetComponentInParent<BirimGorunumu>(true);
+                el.bosGard=new KragmirKollari(kok,sag,sol);
                 el.bel=Bul("Spine");
                 el.kol=Bul("RightArm");
                 el.solKol=Bul("LeftArm");
@@ -252,7 +253,11 @@ namespace Korant.Savas
                     el.kollar=new KragmirKollari(model,sag,sol);
                 }
             }
-            else Kavrama(el.Sag,sinif.Adres);
+            else
+            {
+                Kavrama(el.Sag,sinif.Adres);
+                if(sinif.Silah=="none")el.bosGard=new KragmirKollari(model,sag,sol);
+            }
             el.Sag.name=sinif.Silah switch
             {
                 "staff"=>"Asa","dagger"=>"Hançer","sword"=>"Kılıç","axe"=>"Balta",
@@ -512,7 +517,7 @@ namespace Korant.Savas
         // Yalnız sağ eldeki tek elli silahın yerel yakın dövüş klipleri.
         BirimGorunumu birim;
         Transform bel,kol,solKol;
-        KragmirKollari kollar;
+        KragmirKollari kollar,bosGard;
         Animation animasyon;
         AnimationState ilk,ikinci,oncekiKlip,alcakAtak;
         float oncekiAn;
@@ -552,6 +557,12 @@ namespace Korant.Savas
         void LateUpdate()
         {
             if(!birim)return;
+            if(bosGard!=null && SagKimlik==0 && SolKimlik==0 && SiperKimlik==0 &&
+               birim.SimdikiAnimasyon==AnimasyonAdi.Bekleme)
+            {
+                bosGard.BosElBekleme(birim.transform);
+                return;
+            }
             if(kollar!=null && (SagKimlik==0 || Sag==tekEl))
             {
                 var eylem=birim.SimdikiAnimasyon;
