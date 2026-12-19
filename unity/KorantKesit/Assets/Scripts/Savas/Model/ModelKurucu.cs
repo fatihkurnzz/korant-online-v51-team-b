@@ -77,6 +77,8 @@ namespace Korant.Savas
                     var durus=legacy.GetClip((ozelYaratik && !insansi) || adres == ElDonanimi.Kragmir ?"Korant_Bekleme":"idle");
                     if(durus) durus.SampleAnimation(legacy.gameObject,0);
                 }
+                if (insansi && adres=="modeller/Goblin.glb")
+                    GoblinYuzu(model,c.Anahtar,malzemeler);
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
@@ -294,6 +296,45 @@ namespace Korant.Savas
             bg.Animasyon(AnimasyonAdi.Bekleme);
             kok.SetActive(false);
             sonuc[0] = bg;
+        }
+
+        // Ten ve zırh boyası yalnız bu örneğe ait. Önbellekteki gövdeyi,
+        // bağ pozunu veya komşu birliğin paylaşılan malzemesini değiştirme.
+        static void GoblinYuzu(Transform model,string anahtar,List<Material> olusanlar)
+        {
+            var (ten,zirh)=anahtar switch
+            {
+                "mob:goblin" => (new Color(.34f,.80f,.16f),new Color(.58f,.66f,.38f)),
+                "mob:goblin_bouncer" => (new Color(.29f,.56f,.14f),new Color(.77f,.32f,.14f)),
+                "mob:goblin_juggler" => (new Color(.52f,.86f,.18f),new Color(1.14f,.23f,.12f)),
+                "mob:goblin_necromancer" => (new Color(.48f,.79f,.47f),new Color(.46f,.27f,.92f)),
+                "mob:bugbear" => (new Color(.38f,.33f,.22f),new Color(.57f,.34f,.18f)),
+                "mob:hobgoblin" => (new Color(.83f,.23f,.14f),new Color(.37f,.35f,.38f)),
+                "mob:kobold" => (new Color(.68f,.21f,.11f),new Color(.79f,.43f,.18f)),
+                _ => (Color.white,Color.white)
+            };
+            foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var m=r.sharedMesh;
+                if(!m || !r.sharedMaterial)continue;
+                bool yuz=m.name=="Goblin_Yuz" || r.name=="Goblin_Yuz";
+                bool goz=m.vertexCount==122 && m.name=="Goblin";
+                if(yuz)
+                {
+                    int ix=m.GetBlendShapeIndex(anahtar.Substring(4));
+                    if(ix<0)throw new InvalidOperationException("Baş biçimi bulunamadı "+anahtar);
+                    r.SetBlendShapeWeight(ix,m.GetBlendShapeFrameWeight(ix,0));
+                }
+                if(goz && anahtar!="mob:goblin_necromancer")continue;
+                var mal=new Material(r.sharedMaterial){name=anahtar+" "+m.name};
+                var ton=goz?new Color(.23f,1.49f,1.06f):yuz?ten:zirh;
+                SavasMalzemeleri.RenkVer(mal,SavasMalzemeleri.RenkOku(mal)*ton);
+                if(mal.HasProperty("emissiveFactor"))
+                    mal.SetColor("emissiveFactor",goz?new Color(.23f,1.77f,1.22f):mal.GetColor("emissiveFactor")*ton*.62f);
+                if(mal.HasProperty("roughnessFactor") && yuz)mal.SetFloat("roughnessFactor",.69f);
+                olusanlar.Add(mal);
+                r.sharedMaterial=mal;
+            }
         }
 
         /// <summary>Yer tutucu boyama: her malzeme şablonun boyalı örneğiyle değişir (0. malzeme ana renk, ötekiler ikincil).</summary>

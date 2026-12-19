@@ -268,6 +268,10 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     decoded['COLOR_0']=renkler(mesh['name'],decoded['POSITION'])
                 alanlar=bol('ocak_avci' if izci else body,mesh['name'],skin,g['nodes'],decoded,indices,read(source,skin['inverseBindMatrices'])) if giyilen else [
                     ('ic',range(len(decoded['POSITION'])),indices,None)]
+                if body=='goblin' and mesh['name']=='Gobiln_eyes':
+                    from Modeller.goblin import ayir
+                    bas=next(i for i,j in enumerate(skin['joints']) if g['nodes'][j]['name'].split(':')[-1]=='Head')
+                    alanlar,sekiller=ayir(decoded,indices,read(source,skin['inverseBindMatrices']),bas)
                 for bolge,kose,ucgen,kalinlik in alanlar:
                     attrs={}
                     for key,vals in decoded.items():
@@ -278,7 +282,13 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     tri=write(ucgen,'SCALAR','H')
                     g['bufferViews'][g['accessors'][tri]['bufferView']]['target']=34963
                     parca=dict(attributes=attrs,indices=tri,material=prim['material'])
-                    if bolge!='ic':
+                    if bolge=='yuz':
+                        parca['targets']=[]
+                        for fark in sekiller.values():
+                            a=write(fark,'VEC3',bounds=True)
+                            g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
+                            parca['targets'].append(dict(POSITION=a))
+                    elif bolge!='ic':
                         a=write(kalinlik,'VEC3',bounds=True)
                         g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
                         parca['targets']=[dict(POSITION=a)]
@@ -293,7 +303,10 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                 n['mesh']=len(g['meshes'])
                 ad=mesh['name']
                 bicim=dict(name=ad,primitives=prims)
-                if bolge!='ic':
+                if bolge=='yuz':
+                    bicim['name']=n['name']='Goblin_Yuz'
+                    bicim.update(weights=[0.0]*len(sekiller),extras=dict(targetNames=list(sekiller)))
+                elif bolge!='ic':
                     bicim['name']=n['name']='Zirh_'+bolge+'_'+str(no)
                     bicim.update(weights=[0.0],extras=dict(targetNames=['Kabartma']))
                 g['meshes'].append(bicim)

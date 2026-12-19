@@ -517,7 +517,7 @@ namespace Korant.Savas.Arayuz
             string durum = _bekleyenSonuc.Berabere ? "beraberlik" : _bekleyenSonuc.Zafer ? "zafer" : "yenilgi";
             if (_bitisKarti != null && string.IsNullOrEmpty(_bekleyenSonuc.Baslik))
             {
-                _bitisKarti.Ac(durum, _ayarlar.jeton.zaman.bitisSn);
+                _bitisKarti.Ac(durum, _ayarlar.jeton.zaman.bitisSn, _hiz);
                 OrnekMetinleri(_bitisKarti);
             }
 
@@ -540,6 +540,8 @@ namespace Korant.Savas.Arayuz
             _sonucSayac -= Time.unscaledDeltaTime;
             if (_sonucSayac > 0f) return;
             _sonucBekliyor = false;
+            // Sonuç açılınca bitiş yazısı saydam panelin arkasında kalmasın.
+            if (_bitisKarti != null && _bitisKarti.Gorunur) _bitisKarti.Kapat();
             _sonuc.Ac(_bekleyenSonuc);
         }
 
