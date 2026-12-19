@@ -98,8 +98,12 @@ namespace Korant.Savas
             bool kalkan=false;
             foreach(var e in tek.mevcut)
             {
-                if(e==null) return false;
-                if(e.yuva=="wl") kalkan=SavasParcasi.Bul(e.taban).Tur=="shield";
+                // Eski savaşçı modelleri yalnız elleri çözebilir. Bu yola girmeden
+                // önce zırh ve takı dahil her parçanın sınıfını ve yuvasını doğrula.
+                if(e==null || e.id<=0) return false;
+                var parca=SavasParcasi.Bul(e.taban);
+                if(!parca.Eslesir(tek.sinif,e.yuva)) return false;
+                if(e.yuva=="wl") kalkan=parca.Tur=="shield";
             }
             cozum=Coz(BirimSablonu.Onizleme(tek.halk,tek.sinif,tek.cins,kalkan),tek);
             return cozum.Tanim && cozum.Donanim!=null;
