@@ -68,7 +68,10 @@ namespace Korant.Savas
         }
 
         const string Kilic="w:sword:0", Kalkan="w:shield:0";
-        Transform savasBaltasi,tekEl;
+        const string CiftKilic="w:sword2:0";
+        Transform savasBaltasi,tekEl,uzunKilic;
+        Mesh uzunBicim;
+        CiftElTutus uzunTutus;
         public Transform Siper {get;private set;}
         public int SiperKimlik {get;private set;}
         public int SiperArti {get;private set;}
@@ -97,6 +100,7 @@ namespace Korant.Savas
                 foreach(var e in set)
                 {
                     if(e==null || e.id<=0 || (e.yuva!="wr" && e.yuva!="wl"))return false;
+                    if(elentha && e.taban==CiftKilic && e.yuva=="wr" && set.Length==1)continue;
                     if(e.taban!=Kilic && !(elentha && e.taban==Kalkan && e.yuva=="wl"))return false;
                     bulundu=true;
                 }
@@ -178,6 +182,12 @@ namespace Korant.Savas
                 el.Siper=el.KalkanBagla(sol);
                 secenekler.Add(new DonanimTakimi.Secenek{yuva="wl",taban=Kalkan,parca=el.Siper.gameObject});
             }
+            if(metre)
+            {
+                el.tekEl=el.Sag;
+                el.uzunKilic=el.UzunBagla(sag,sol);
+                secenekler.Add(new DonanimTakimi.Secenek{yuva="wr",taban=CiftKilic,parca=el.uzunKilic.gameObject});
+            }
             takim.secenekler=secenekler.ToArray();
             takim.Goster(plan.mevcut);
             return takim;
@@ -236,6 +246,31 @@ namespace Korant.Savas
             return t;
         }
 
+        Transform UzunBagla(Transform sag,Transform sol)
+        {
+            var kok=new GameObject("Çift El Kılıç").transform;
+            kok.SetParent(sag,false);
+            kok.SetLocalPositionAndRotation(Sag.localPosition,Sag.localRotation);
+            uzunBicim=KisaKilic.Olustur(true);
+            kok.gameObject.AddComponent<MeshFilter>().sharedMesh=uzunBicim;
+            var mine=SavasMalzemeleri.Boyali(SavasMalzemeleri.GovdeSablonu(null),new Color32(65,172,231,255),boyalar);
+            kok.gameObject.AddComponent<MeshRenderer>().sharedMaterials=new[]{boyalar[0],boyalar[1],boyalar[2],boyalar[3],mine};
+            Transform Nokta(string ad,Transform ata,Vector3 yer,Quaternion yon)
+            {
+                var n=new GameObject(ad).transform;
+                n.SetParent(ata,false);
+                n.SetLocalPositionAndRotation(yer,yon);
+                return n;
+            }
+            var avuc=Nokta("Kılıç sol avuç",sol,Sol.localPosition,Sol.localRotation);
+            var destek=Nokta("Kılıç destek",kok,Vector3.down*.163f,Quaternion.identity);
+            var efekt=Nokta("Kılıç uç",kok,Vector3.up*1.04f,Quaternion.identity);
+            uzunTutus=kok.gameObject.AddComponent<CiftElTutus>();
+            uzunTutus.UzunKilic(avuc,destek,efekt);
+            kok.gameObject.SetActive(false);
+            return kok;
+        }
+
         Transform KalkanBagla(Transform el)
         {
             var nesne=new GameObject("Ahşap Kalkan");
@@ -261,10 +296,13 @@ namespace Korant.Savas
         internal void Esle(DonanimParcasi[] set)
         {
             if(savasBaltasi)Sag=savasBaltasi;
+            else if(uzunKilic)Sag=tekEl;
             SiperKimlik=SiperArti=SagKimlik=SolKimlik=SagArti=SolArti=0;
             foreach(var e in set)
             {
                 if(e.taban==Kalkan && e.yuva=="wl" && Siper){SiperKimlik=e.id;SiperArti=e.arti;}
+                if(e.taban==CiftKilic && uzunKilic && e.yuva=="wr")
+                { Sag=uzunKilic;SagKimlik=e.id;SagArti=e.arti;continue; }
                 if(e.taban!=Kilic && !(alcakAtak && e.taban==Balta))continue;
                 if(e.yuva=="wr"){if(tekEl && e.taban==Kilic)Sag=tekEl;SagKimlik=e.id;SagArti=e.arti;}
                 if(e.yuva=="wl"){SolKimlik=e.id;SolArti=e.arti;}
@@ -335,6 +373,11 @@ namespace Korant.Savas
             if(yon.sqrMagnitude<.01f)return;
             float an=birim.Zaman(ad).VurusAni;
             float t=DarbePozu(s,an);
+            if(uzunTutus && Sag==uzunKilic)
+            {
+                uzunTutus.VurusSaati(t);
+                return;
+            }
             if(alcakAtak || !bel || !kol)return;
             float agirlik=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an-.32f,an-.04f,t))*
                 Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an+.24f,an+.02f,t))*s.weight;
@@ -365,6 +408,7 @@ namespace Korant.Savas
 
         void OnDestroy()
         {
+            if(uzunBicim)Destroy(uzunBicim);
             if(siperBicimi)Destroy(siperBicimi);
             if(bicim)Destroy(bicim);
             foreach(var m in boyalar)if(m)Destroy(m);

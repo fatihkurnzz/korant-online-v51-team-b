@@ -32,7 +32,7 @@ static class CiftElTest
             {
                 // Ön görünüşte göz hizasındaki bıçak yüz merkezinden dışarıda kalmalı.
                 float goze = (0.223f * oran - bekle.Sag.Y) / bekle.Eksen.Y;
-                Gerek(goze > 0 && goze < uc && bekle.Uc(goze).X > 0.11f * oran, "yüz");
+                Gerek(goze > 0 && goze < uc && bekle.Uc(goze).X > 0.31f * oran, "yüz");
             }
             foreach (var ad in new[] { AnimasyonAdi.Giris, AnimasyonAdi.Hazirlik, AnimasyonAdi.Saldiri1, AnimasyonAdi.Saldiri2 })
             {

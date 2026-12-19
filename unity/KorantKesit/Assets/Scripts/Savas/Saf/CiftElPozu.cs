@@ -36,7 +36,7 @@ namespace Korant.Savas
             bool kilic = tur == CiftElTuru.Kilic;
             float olcek = boy / 1.8f;
             Vector3 merkez = new Vector3(0f, kilic ? -0.335f : -0.32f, 0.33f);
-            Vector3 yon = kilic ? new Vector3(0.39f, 0.89f, 0.26f) : new Vector3(0.86f, 0.57f, 0.18f);
+            Vector3 yon = kilic ? new Vector3(0.76f, 0.81f, 0.23f) : new Vector3(0.86f, 0.57f, 0.18f);
             if (ad == AnimasyonAdi.Saldiri1 || ad == AnimasyonAdi.Saldiri2)
             {
                 // Aynı savaş saatini izle. Temasın öncesinde kur, sonrasında kabzayı gövde önüne geri al.

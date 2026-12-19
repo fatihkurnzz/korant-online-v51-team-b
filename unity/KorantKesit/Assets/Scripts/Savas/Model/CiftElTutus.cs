@@ -16,6 +16,23 @@ namespace Korant.Savas
         [SerializeField] Transform destek;
         [SerializeField] Transform efekt;
 
+        bool _uyarla;
+        int _kare=-1;
+        float _saat;
+        internal void VurusSaati(float t)
+        {
+            _saat=Mathf.Clamp01(t);
+            _kare=Time.frameCount;
+        }
+        internal void UzunKilic(Transform sol, Transform kabza, Transform uc)
+        {
+            tur=CiftElTuru.Kilic;
+            solAvuc=sol;
+            destek=kabza;
+            efekt=uc;
+            _uyarla=true;
+        }
+
         BirimGorunumu _birim;
         Transform _pivot;
         Kol _sag, _sol;
@@ -41,6 +58,13 @@ namespace Korant.Savas
             }
 
             public Vector3 Baslangic => omuz.position;
+
+            // Sabit silah yönü için erişim küresinin merkezini avuca taşı.
+            public Vector3 AvucMerkezi(Quaternion yon) =>
+                omuz.position + yon * (Quaternion.Inverse(avuc.rotation) * (avuc.position-el.position));
+
+            public float Erisim => Vector3.Distance(omuz.position,dirsek.position)
+                + Vector3.Distance(dirsek.position,el.position) - .012f;
 
             public bool Hesapla(Vector3 konum, Quaternion yon, Vector3 dis)
             {
@@ -119,7 +143,7 @@ namespace Korant.Savas
             Vector3 dis = _pivot.right * 0.75f;
             Vector3 asagi = -_pivot.up - _pivot.forward * 0.35f;
             // Özgün vuruş klibinde silahı sağ el taşır. Konumunu değiştirmeden yalnız desteği çöz.
-            if (ad != AnimasyonAdi.Bekleme && ad != AnimasyonAdi.Giris && ad != AnimasyonAdi.Hazirlik &&
+            if (!_uyarla && ad != AnimasyonAdi.Bekleme && ad != AnimasyonAdi.Giris && ad != AnimasyonAdi.Hazirlik &&
                 (!saldiri || _birim.GercekKlip))
             {
                 if (!_sol.Hesapla(destek.position, transform.rotation, asagi - dis)) return;
@@ -129,12 +153,38 @@ namespace Korant.Savas
             else
             {
                 float aralik = Vector3.Distance(transform.position, destek.position);
-                if (!CiftElPozu.Ornekle(tur, _birim.Boy, aralik, ad, _birim.HareketOrani,
+                float saat=_kare==Time.frameCount ? _saat : _birim.HareketOrani;
+                if (!CiftElPozu.Ornekle(tur, _birim.Boy, aralik, ad, saat,
                     _birim.Zaman(ad).VurusAni, out var poz)) return;
                 Vector3 merkez = (_sag.Baslangic + _sol.Baslangic) * 0.5f;
                 Quaternion yon = _pivot.rotation * Quaternion.FromToRotation(Vector3.up, UnityVektor(poz.Eksen));
                 Vector3 sag = merkez + _pivot.rotation * UnityVektor(poz.Sag);
                 Vector3 sol = merkez + _pivot.rotation * UnityVektor(poz.Sol);
+                if(_uyarla)
+                {
+                    if(saldiri && _birim.YakinHedef)
+                    {
+                        var hedef=_birim.YakinHedef;
+                        float vurus=_birim.Zaman(ad).VurusAni;
+                        float an=Mathf.SmoothStep(0f,1f,1f-Mathf.Abs(saat-vurus)/.28f);
+                        var niyet=hedef.transform.position+Vector3.up*(hedef.Boy*.67f)-sag;
+                        var ileri=yon*Vector3.up;
+                        yon=Quaternion.FromToRotation(ileri,Vector3.Slerp(ileri,niyet.normalized,an))*yon;
+                    }
+                    // Tek gövdeyi iki kolun ortak erişimine al. Kabza aralığı,
+                    // bilek dönüşü ve kemik uzunlukları her adımda sabit kalır.
+                    var arka=yon*Vector3.up*aralik;
+                    var a=_sag.AvucMerkezi(yon);
+                    var b=_sol.AvucMerkezi(yon)+arka;
+                    float r=_sag.Erisim, l=_sol.Erisim;
+                    for(int i=0;i<6;i++)
+                    {
+                        sag=a+Vector3.ClampMagnitude(sag-a,r);
+                        sag=b+Vector3.ClampMagnitude(sag-b,l);
+                        if((sag-a).sqrMagnitude<=r*r+.00001f)break;
+                    }
+                    sol=sag-arka;
+                }
                 if (!_sag.Hesapla(sag, yon, asagi + dis) || !_sol.Hesapla(sol, yon, asagi - dis)) return;
                 _sag.Uygula();
                 _sol.Uygula();

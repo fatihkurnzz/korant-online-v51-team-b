@@ -141,6 +141,9 @@ namespace Korant.Savas
             if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,c.Insansi.silah))
                 Debug.LogWarning("[Savas] Yaratık silahı için el yuvası bulunamadı: "+c.Anahtar);
 
+            if (adres==ElDonanimi.Elentha && !ilkel)
+                tutuslar=model.GetComponentsInChildren<CiftElTutus>(true);
+
             // ---- bağlantı noktaları ----
             var noktalar = new Transform[BaglantiNoktalari.Sayi];
             var tanimlar = t != null && t.BaglantiNoktalari != null && t.BaglantiNoktalari.Length > 0 ? t.BaglantiNoktalari : BaglantiNoktasiTanimi.Varsayilan();

@@ -98,5 +98,53 @@ def measure(model):
             if name.endswith('Alcak'):check(pos[1]<1.0,'alçak hedef')
     print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else '8 çift kemikli bacak')
 
+def savas_kaynagi():
+    """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
+    import re
+    varlik=root.parents[1]
+    kaynak=Path(__file__).resolve().parents[3]/'oyun-son/models/models.json'
+    web=json.loads(kaynak.read_bytes())['characters']
+    liste=json.loads((varlik/'_Korant/Savas/karakter_kimlikleri.json').read_bytes())['canavarlar']
+    siniflar={'goblin':'Goblin','orc':'Trol','dark_knight':'KaraMuhafiz'}
+    beklenen={}
+    for u in liste:
+        ad=u['anahtar']
+        kayit=web.get(ad.removeprefix('mob:'))
+        if kayit is None or u['tur']!='insansi':continue
+        model=Path(kayit['file']).stem
+        if model not in siniflar:continue
+        beklenen[ad]=(siniflar[model],u['silah'])
+    kod=(varlik/'Scripts/Savas/Veri/GorunumCozumu.cs').read_text(encoding='utf8')
+    satirlar=re.findall(r'"(mob:\w+)"\s*=>\s*\("modeller/(\w+)\.glb",\s*"(\w+)"\)',kod)
+    gercek={k:(m,w) for k,m,w in satirlar}
+    check(len(beklenen)==25 and len(gercek)==len(satirlar) and gercek==beklenen,
+          'Gövde veya silah eşleşmesi değişti '+str(gercek.items()^beklenen.items()))
+    check({w for m,w in gercek.values()}=={'sword','axe','scythe','club','dagger'},'silah kapsamı')
+    print('Düşman eşlemesi',len(gercek),'kimlik',len(set(gercek.values())),'gövde ve silah birleşimi')
+    for model in ('ElenthaSavasci',*siniflar.values()):
+        g,values=read(model)
+        zorunlu={'idle','walk','agree','Korant_Saldiri1','Korant_Saldiri2','Korant_Vurulma','Korant_Olum'}
+        if model!='ElenthaSavasci':zorunlu.update(('Korant_Buyu','Korant_Buyu2','Korant_Yay'))
+        klipler=g['animations']
+        check({a['name'] for a in klipler}==zorunlu and len(klipler)==len(zorunlu),model+' klip listesi')
+        for yan in ('Right','Left'):
+            for ek in ('Hand','ForeArm','Arm'):
+                check(sum(n.get('name','').endswith(yan+ek) for n in g['nodes'])==1,model+' el zinciri '+yan+ek)
+        for anim in klipler:
+            hareket=set()
+            for c in anim['channels']:
+                s=anim['samplers'][c['sampler']]
+                hedef=c['target']
+                kemik=g['nodes'][hedef['node']]['name']
+                if hedef['path']=='rotation':
+                    q=values(s['output'])
+                    check(np.allclose(np.linalg.norm(q,axis=1),1,atol=1e-4),model+' bozuk dönüş '+kemik)
+                    if float(np.max(np.ptp(q,axis=0)))>.001:hareket.add(kemik)
+                if hedef['path']=='translation' and kemik.endswith('Hips'):
+                    check(np.max(np.ptp(values(s['output'])[:,[0,2]],axis=0))<1e-5,model+' yatay kayma')
+            check(len(hareket)>=4,model+' durağan klip '+anim['name'])
+        print(model,len(klipler),'klip, iki kol zinciri ve kök konumu')
+
 if __name__=='__main__':
     for m in ['Karadul','YamyamTarantula','Tarantula','KragmirSavasci']:measure(m)
+    savas_kaynagi()
