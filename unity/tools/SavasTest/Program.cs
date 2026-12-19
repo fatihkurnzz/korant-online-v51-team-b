@@ -52,6 +52,17 @@ static class Program
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         CiftElTest.Sina();
+        const string destanVII = @"{""party"":[
+          {""name"":""Şaman Yashka"",""key"":""h0"",""cls"":""priest"",""faction"":""ocak""},
+          {""name"":""Şaman Yashka"",""key"":""h0"",""cls"":""priest"",""faction"":""ocak"",""ai"":true}],
+          ""waves"":[[{""mob"":""wolfhound""}],[{""mob"":""erlik"",""name"":""Mareşal Marven""}]]}";
+        var konuk = BirimKatalogu.KurulumdanOlustur(destanVII).Tum;
+        Dogru(konuk[0].Cinsiyet == null && konuk[1].Cinsiyet == "f" && konuk[1].Id == 2, "Destan VII yalnız konuk Yashka");
+        foreach (var diger in new[] { destanVII.Replace("erlik", "wolfhound"), destanVII.Replace("true", "false"),
+            destanVII.Replace("ocak","sancak"), destanVII.Replace("Şaman Yashka","Şaman"), destanVII.Replace("priest","mage") })
+            Dogru(BirimKatalogu.KurulumdanOlustur(diger).Tum[1].Cinsiyet == null, "Yashka yalnız Destan VII konuğu");
+        Dogru(BirimKatalogu.KurulumdanOlustur(destanVII.Replace("true","true,\"gender\":\"m\"")).Tum[1].Cinsiyet=="m",
+            "Kurulumdaki açık görünüm korunur");
         const string kahraman = @"{""key"":""h0"",""cls"":""warrior"",""faction"":""ocak"",""wt"":""axe"",""wty"":""axe2"",""wm"":{""weapon"":""axe"",""shield"":false}}";
         var taraflar = BirimKatalogu.KurulumdanOlustur(@"{""party"":[" + kahraman + @"],""waves"":[[" + kahraman + "]]}").Tum;
         Dogru(taraflar[0].KendiKahramani("ocak","warrior") && !taraflar[1].KendiKahramani("ocak","warrior"), "Rakip h0 oyuncunun görünüşünü alamaz");

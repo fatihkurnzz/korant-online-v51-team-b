@@ -53,6 +53,16 @@ namespace Korant.Savas
                     kat.Ekle(s);
                 }
             }
+            // setupOf bölüm numarasını taşımaz. Destan VII'nin ikinci dalgası ve
+            // konuk yuvası birlikte ayırt edicidir. Oyuncu adına göre seçim yapma.
+            if (kat.PartiSayisi == 2 && kat.DalgaSayisi == 2 && anit == null &&
+                kat._tum.Exists(b => b.Taraf == 'B' && b.Dalga == 1 && b.Mob == "erlik" && b.Ad == "Mareşal Marven"))
+            {
+                var konuk = kat._tum[1];
+                if (konuk.YapayZeka && konuk.Hizip == "ocak" && konuk.Sinif == "priest" &&
+                    konuk.Ad == "Şaman Yashka" && string.IsNullOrEmpty(konuk.Cinsiyet))
+                    konuk.Cinsiyet = "f";
+            }
             return kat;
         }
 
