@@ -1,0 +1,869 @@
+diff --git a/unity/tools/TakvimEtkinlikTest/AyTest.cs b/unity/tools/TakvimEtkinlikTest/AyTest.cs
+new file mode 100644
+index 00000000..a49c59c8
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/AyTest.cs
+@@ -0,0 +1,99 @@
++// p35MonthClock: eski kayıt (bayrak yok) ayın 1'i 00:00–03:00 TSİ penceresinde eski ayını bitirir, 03:00'te yeni saate geçer.
++// TakvimTest yalnız görünüm kopyasında "Eski saat" yenile=03:00'ü sınar. Burada dispatch yolu: teslim, geçiş, tek sıfırlama,
++// dönem başına tek ödeme; yeni kayıtla karşılaştırma.
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json.Nodes;
++using static Dunya;
++
++static class AyTest
++{
++    const string Al = "{\"type\":\"monthly.claim\",\"id\":\"break\"}";
++    static void Bekle(bool ok, string s) { if (!ok) throw new Exception(s); }
++
++    public static void Sina(Dictionary<string, string> mod)
++    {
++        Console.WriteLine("\n[ay] Ay sınırı ve p35MonthClock (eski/yeni kayıt)");
++        foreach (var halk in new[] { "sancak", "ocak" })
++        {
++            Program.Dene("Eski kayıt · 00:30'da eski ay, 03:00'te tek geçiş, dönem başına tek ödül · " + halk, () => Eski(mod, halk));
++            Program.Dene("Yeni kayıt · 00:00 TSİ'de yeni ay, tek ödül · " + halk, () => Yeni_(mod, halk));
++        }
++        Program.Dene("Eski kayıt · pencerede ay zaten yeniyse bayrak açılır, ikinci sıfırlama yok", () => ZatenYeni(mod));
++    }
++
++    static int Akce(Dunya d) => (int)d.P["akce"];
++    static void Doldur(Dunya d) => d.Kur(p => { p["monthly"]["q"]["break"] = 120; });
++    static string Etiket(Dunya d, long an) =>
++        S(Satir(d.Getir("monthly", an), x => S(x, "ad").Contains("parçala")), "etiket");
++
++    static void Eski(Dictionary<string, string> mod, string halk)
++    {
++        var d = Yeni(mod, halk, T(2027, 1, 20, 12));
++        long ocak = (long)d.P["monthly"]["month"];
++        // Ocak dönemini eski saate taşı: bayrağı kaldır (yalnız sentetik). 31 Ocak 22:00 TSİ'de legacy==yeni → tick bayrağı geri açar;
++        // bu yüzden eski kayıt ancak geçiş penceresinde gözlemlenebilir.
++        d.Kur(p => p.Remove("p35MonthClock"));
++        d.Yap("{\"type\":\"ping\"}", T(2027, 1, 31, 22));
++        Bekle((int?)d.P["p35MonthClock"] == 1, "pencere dışında bayrak açılmalı");
++        d.Kur(p => p.Remove("p35MonthClock"));
++        Doldur(d);
++        // 1 Şubat 00:30 TSİ: eski saat → hâlâ Ocak dönemi; teslim tek kez.
++        long a = T(2027, 2, 1, 0, 30);
++        d.Yap("{\"type\":\"ping\"}", a);
++        Bekle(d.P["p35MonthClock"] == null && (long)d.P["monthly"]["month"] == ocak, "00:30 eski ay korunmalı");
++        Bekle(Yenile(d.Getir("monthly", a)) == T(2027, 2, 1, 3), "eski kayıt yenile 03:00");
++        int once = Akce(d);
++        d.Yap(Al, a);
++        Bekle(Akce(d) == once + 10000, "Ocak ödülü");
++        d.Red(Al, a + 1, "claimed");
++        Bekle(Etiket(d, a + 2) == "Alındı", "Ocak · Alındı");
++        // 02:59:59.999 hâlâ Ocak, 03:00:00.000 Şubat.
++        d.Red(Al, T(2027, 2, 1, 3) - 1, "claimed");
++        Bekle(d.P["p35MonthClock"] == null && (long)d.P["monthly"]["month"] == ocak, "02:59:59.999 eski ay");
++        d.Yap("{\"type\":\"ping\"}", T(2027, 2, 1, 3));
++        var p = d.P;
++        Bekle((int?)p["p35MonthClock"] == 1 && (long)p["monthly"]["month"] == ocak + 1, "03:00 geçiş");
++        Bekle(p["monthly"]["done"].AsObject().Count == 0, "Şubat temiz dönem");
++        Bekle(Yenile(d.Getir("monthly", T(2027, 2, 1, 3))) == T(2027, 3, 1), "yeni saat yenile 1 Mart 00:00");
++        d.Red(Al, T(2027, 2, 1, 3, 0, 1), "not-done");
++        Doldur(d);
++        once = Akce(d);
++        d.Yap(Al, T(2027, 2, 1, 3, 1));
++        d.Red(Al, T(2027, 2, 1, 3, 1, 1), "claimed");
++        Bekle(Akce(d) == once + 10000, "Şubat tek ödül");
++        // Mart: artık 00:00 TSİ (03:00 değil); 28 Şubat 23:59:59.999 hâlâ Şubat.
++        d.Red(Al, T(2027, 3, 1) - 1, "claimed");
++        d.Yap("{\"type\":\"ping\"}", T(2027, 3, 1));
++        Bekle((long)d.P["monthly"]["month"] == ocak + 2, "1 Mart 00:00 yeni ay");
++    }
++
++    static void Yeni_(Dictionary<string, string> mod, string halk)
++    {
++        var d = Yeni(mod, halk, T(2027, 1, 20, 12));
++        long ocak = (long)d.P["monthly"]["month"];
++        Doldur(d);
++        d.Yap(Al, T(2027, 1, 31, 23, 59, 59, 999));
++        d.Yap("{\"type\":\"ping\"}", T(2027, 2, 1));
++        Bekle((int?)d.P["p35MonthClock"] == 1 && (long)d.P["monthly"]["month"] == ocak + 1, "00:00 yeni ay");
++        Doldur(d);
++        int once = Akce(d);
++        d.Yap(Al, T(2027, 2, 1, 0, 30));
++        d.Red(Al, T(2027, 2, 1, 3), "claimed");
++        Bekle(Akce(d) == once + 10000 && Etiket(d, T(2027, 2, 1, 3)) == "Alındı", "Şubat tek ödül");
++    }
++
++    static void ZatenYeni(Dictionary<string, string> mod)
++    {
++        var d = Yeni(mod, "sancak", T(2027, 2, 1, 0, 10));
++        long subat = (long)d.P["monthly"]["month"];
++        Doldur(d);
++        d.Yap(Al, T(2027, 2, 1, 0, 20));
++        d.Kur(p => p.Remove("p35MonthClock"));
++        d.Yap("{\"type\":\"ping\"}", T(2027, 2, 1, 0, 30));
++        Bekle((int?)d.P["p35MonthClock"] == 1 && (long)d.P["monthly"]["month"] == subat &&
++            d.P["monthly"]["done"]?["break"] != null, "bayrak açılmalı, dönem korunmalı");
++        d.Red(Al, T(2027, 2, 1, 3, 0, 1), "claimed");
++    }
++}
+diff --git a/unity/tools/TakvimEtkinlikTest/BayatTest.cs b/unity/tools/TakvimEtkinlikTest/BayatTest.cs
+new file mode 100644
+index 00000000..2e7c7d0a
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/BayatTest.cs
+@@ -0,0 +1,152 @@
++// Açık menünün bayat veri göstermesi: Unity defteri menüyü bir kez çizer ve yalnız "yenile" anına gelince (DonemBitti →
++// DonemYenile) ya da komuttan önce yeniden çizer. Bu yüzden [t, yenile) aralığında oyuncunun dokunabileceği içerik
++// (etiket, komut, hedef) değişmemeli. Her etkinlik menüsü, bir haftalık ızgarada ve gün sınırlarının son milisaniyesinde,
++// t anındaki çizim ile yenile−1 anındaki taze çizim (ping + sorgu + Menu) karşılaştırılarak sınanır. yenile=0 olan menüler
++// ertesi gün başında yeniden çizilir. Yalnız yazı (sayı, sayaç) farkları bilgi olarak sayılır.
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json.Nodes;
++using static Dunya;
++
++static class BayatTest
++{
++    public static string[] Anahtarlar = { "anit", "monument", "seal", "vs:0:1-1", "baskin", "nobet", "hisar", "k_av", "kesif", "zaferAniti" };
++
++    // Oba Avı sandığı: klan hasarı gün içinde yapay üyelerin (env.bots) katkısıyla birikir; takvim sınırı değildir.
++    // Bu satır yalnız botlar kapalıyken birebir karşılaştırılır (Bayatlık · k_av · botsuz); botlu taramada dışarıda kalır.
++    static bool ObaSandigi(JsonNode x) => S(x, "komut").Contains("clan.claim") || S(x, "etiket") == "Sandık al" ||
++        (S(x, "ad").Contains(". sandık · ") && S(x, "ad").Contains(" hasar · "));
++
++    public static void Sina(Dictionary<string, string> mod)
++    {
++        // İsteğe bağlı daraltma (olumsuz kontrol ve hızlı tekrar): KORANT_UT8_ANAHTAR=k_av,anit
++        string suz = Environment.GetEnvironmentVariable("KORANT_UT8_ANAHTAR");
++        if (!string.IsNullOrEmpty(suz)) Anahtarlar = suz.Split(',');
++        Console.WriteLine("\n[menu] Gece yarısı, hafta ve etkinlik pencerelerinde açık menü bayatlığı");
++        long M = T(2027, 2, 8); // pazartesi 00:00 TSİ, iş 3 kaydının son zaman damgasından (4.2.2027) sonra
++        string web = WebTabani(mod, M - Gun);
++        string sentetik = SentetikTaban(mod, "ocak", M - Gun);
++        var anlar = new SortedSet<long>();
++        for (int s = 0; s <= 8 * 24; s++) { anlar.Add(M + s * Saat + 7 * Dk); anlar.Add(M + s * Saat + 17 * Dk); }
++        for (int g = 0; g <= 8; g++) { anlar.Add(M + g * Gun - 1); anlar.Add(M + g * Gun); anlar.Add(M + g * Gun + 3 * Saat - 1); }
++        if (web == null) Program.Atla("Bayatlık taraması · iş 3 Sv65 web kaydı", "KORANT_UT8_KAYIT tanımlı değil");
++        else
++        {
++            bool klan = Depodan(mod, web, "").P["clan"] != null;
++            foreach (var k in Anahtarlar)
++            {
++                if (!klan && (k == "hisar" || k == "k_av")) { Program.Atla("Bayatlık · " + k + " · iş 3 web kaydı", "kayıtta klan yok (no-clan)"); continue; }
++                Program.Dene("Bayatlık · " + k + " · iş 3 Sv65 web kaydı · " + anlar.Count + " an",
++                    () => Tara(mod, web, k, anlar, true, k == "k_av" ? ObaSandigi : null));
++            }
++        }
++        foreach (var k in Anahtarlar)
++            Program.Dene("Bayatlık · " + k + " · sentetik Sv65 · " + anlar.Count + " an",
++                () => Tara(mod, sentetik, k, anlar, true, k == "k_av" ? ObaSandigi : null));
++        Program.Dene("Bayatlık · k_av · sentetik Sv65 · botsuz (Oba sandığı dahil)", () => Tara(mod, sentetik, "k_av", anlar, false, null));
++
++        // Durumlu taramalar: gece yarısını kesen keşif, gece yarısı nöbetine kayıt, hakları bitmiş gün.
++        var durumlar = new List<(string ad, long bas, Action<Dunya> kur)>
++        {
++            ("8 saatlik keşif (pazartesi 23:00 → salı 07:00)", M + 23 * Saat, d => d.Yap("{\"type\":\"kesif.start\",\"dur\":\"k8\"}", M + 23 * Saat)),
++            ("salı 00:00 nöbetine kayıt (pazartesi 23:56)", M + 23 * Saat + 56 * Dk, d => d.Yap("{\"type\":\"nobet.join\"}", M + 23 * Saat + 56 * Dk)),
++            ("haklar bitmiş cumartesi (22:00)", M + 5 * Gun + 22 * Saat, d =>
++            {
++                d.Yap("{\"type\":\"ping\"}", M + 5 * Gun + 22 * Saat);
++                d.Kur(p => { p["daily"]["anit"] = 99; p["daily"]["baskin"] = 99; p["daily"]["farmRuns"] = 999; p["daily"]["well"] = 99; p["seals"] = 0; });
++            }),
++        };
++        foreach (var (ad, bas, kur) in durumlar)
++        {
++            var d0 = Depodan(mod, sentetik, "");
++            kur(d0);
++            string depo = d0.M.DepoJson();
++            var dar = new SortedSet<long>(anlar.Where(t => t >= bas && t <= bas + 2 * Gun));
++            dar.Add(bas);
++            foreach (var k in Anahtarlar)
++                Program.Dene("Bayatlık · " + k + " · " + ad + " · " + dar.Count + " an",
++                    () => Tara(mod, depo, k, dar, true, k == "k_av" ? ObaSandigi : null));
++        }
++    }
++
++    static string Eylem(JsonNode menu, Func<JsonNode, bool> haric)
++    {
++        if (haric == null) return Dunya.Eylem(menu);
++        var kopya = JsonNode.Parse(menu.ToJsonString()).AsObject();
++        var satirlar = new JsonArray();
++        foreach (var x in Satirlar(kopya))
++        {
++            var y = JsonNode.Parse(x.ToJsonString());
++            // Satır yerinde kalır (hizalama); yalnız bot katkısına bağlı eylemi boşaltılır.
++            if (haric(x)) { y["etiket"] = ""; y["komut"] = ""; }
++            satirlar.Add(y);
++        }
++        kopya["rows"] = satirlar;
++        return Dunya.Eylem(kopya);
++    }
++
++    static void Tara(Dictionary<string, string> mod, string depo, string k, IEnumerable<long> anlar, bool botlar, Func<JsonNode, bool> haric)
++    {
++        var d = Depodan(mod, depo, "");
++        d.E.Botlar = botlar;
++        // Taban her anda yeniden kurulur: ping kopyada çalışır, asıl taban değişmez (kayıt yalnız ileri alınır).
++        (long y, string eylem, string metin) Ciz(long an)
++        {
++            d.M.DepoYukle(depo);
++            var m = d.Getir(k, an);
++            return (Yenile(m), Eylem(m, haric), Metin(m));
++        }
++        var hatalar = new List<string>();
++        int yazi = 0, sifir = 0, zararsiz = 0;
++        foreach (long t in anlar)
++        {
++            var a = Ciz(t);
++            long sonra;
++            if (a.y > 0 && a.y <= t) { hatalar.Add(Tsi(t) + " geçmiş yenile " + Tsi(a.y)); continue; }
++            if (a.y > 0) { if (a.y - 1 == t) continue; sonra = a.y - 1; }
++            else { sifir++; sonra = ((GunAnahtari(t) + 1) * Gun - 3 * Saat); }
++            var b = Ciz(sonra);
++            if (a.eylem != b.eylem && a.y == 0 && k == "nobet" && ZararsizSonuc(d, depo, a.eylem, sonra))
++            {
++                // nobet.view sonuç ekranını (yenile=0) bitişten 6 saat sonra bırakır (shared/nobet.js mySlot). Eski
++                // ekranın komutu o anda hâlâ geçerli ve zararsız: kural kusuru değil, bilgi.
++                zararsiz++;
++                continue;
++            }
++            if (a.eylem != b.eylem)
++                hatalar.Add(Tsi(t) + " → " + Tsi(sonra) + (a.y == 0 ? " (yenile=0)" : "") + " eylem değişti:\n      " +
++                    Fark(a.eylem, b.eylem));
++            else if (a.metin != b.metin) yazi++;
++        }
++        if (yazi > 0 || sifir > 0) Program.Bilgi(k + " · yalnız yazı farkı " + yazi + " an · yenile=0 " + sifir + " an" +
++            (zararsiz > 0 ? " · nöbet sonuç ekranı 6 sa sonra değişti, eski komut geçerli: " + zararsiz + " an" : ""));
++        if (hatalar.Count > 0) throw new Exception(hatalar.Count + " bayat an; ilk: " + string.Join("\n    ", hatalar.Take(4)));
++    }
++
++    // Eski sonuç ekranındaki her nöbet komutu (Devam et / Sandık) yeni anda kabul edilmeli ve başka bir şeyi bozmamalı.
++    static bool ZararsizSonuc(Dunya d, string depo, string eylem, long an)
++    {
++        var komutlar = eylem.Split('\n').Select(x => x.Split('␟')).Where(x => x.Length == 3 && x[1].Contains("nobet.")).Select(x => x[1]).ToList();
++        if (komutlar.Count == 0 || komutlar.Any(c => !c.Contains("nobet.leave") && !c.Contains("nobet.claim"))) return false;
++        foreach (var c in komutlar)
++        {
++            d.M.DepoYukle(depo);
++            d.Gonder("{\"type\":\"ping\"}", an);
++            var r = d.Gonder(c, an);
++            if (!r.Tamam) return false;
++        }
++        return true;
++    }
++
++    static string Fark(string a, string b)
++    {
++        var x = a.Split('\n'); var y = b.Split('\n');
++        for (int i = 0; i < Math.Max(x.Length, y.Length); i++)
++        {
++            string u = i < x.Length ? x[i] : "∅", v = i < y.Length ? y[i] : "∅";
++            if (u != v) return "satır " + i + ": [" + u + "] → [" + v + "]";
++        }
++        return "";
++    }
++}
+diff --git a/unity/tools/TakvimEtkinlikTest/Dunya.cs b/unity/tools/TakvimEtkinlikTest/Dunya.cs
+new file mode 100644
+index 00000000..3a689fe4
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/Dunya.cs
+@@ -0,0 +1,135 @@
++// Ortak yardımcı: tek oyunculu motor, ileri alınan env.now ve menüyü Unity'deki Getir sırasıyla üretme
++// (ping → varsa salt okunur sorgu → Menu). Komutlar yalnız world.dispatch'ten geçer.
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Text;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++using Korant.Motor;
++
++sealed class Dunya
++{
++    public DunyaMotoru M;
++    public readonly DunyaOrtami E = new DunyaOrtami { Tohum = 801 };
++    public string Kaynak = "";
++
++    public const long Gun = 86400000, Saat = 3600000, Dk = 60000;
++
++    /// <summary>TSİ (UTC+3) takvim anı → ms.</summary>
++    public static long T(int y, int a, int g, int s = 0, int d = 0, int sn = 0, int ms = 0) =>
++        new DateTimeOffset(y, a, g, s, d, sn, TimeSpan.FromHours(3)).ToUnixTimeMilliseconds() + ms;
++    public static long GunAnahtari(long an) => (an + 3 * Saat) / Gun;          // content.js dayKey
++    public static long HaftaAnahtari(long an) => (GunAnahtari(an) + 3) / 7;    // content.js weekKey
++    public static string Tsi(long an) => DateTimeOffset.FromUnixTimeMilliseconds(an).ToOffset(TimeSpan.FromHours(3)).ToString("yyyy-MM-dd HH:mm:ss.fff");
++
++    Dunya(DunyaMotoru m) { M = m; }
++
++    /// <summary>Yeni karakter (öğretici atlanmış). Tamamen sentetik.</summary>
++    public static Dunya Yeni(Dictionary<string, string> mod, string halk, long an, string ad = "Deneme")
++    {
++        var d = new Dunya(DunyaMotoru.Olustur(mod)) { Kaynak = "yeni karakter (" + halk + ")" };
++        d.E.Simdi = an;
++        var kisi = JsonSerializer.Serialize(new { name = ad, race = halk, cls = "warrior", gender = "m" });
++        var r = d.M.HesapIslemi("local", "char.create", kisi, d.E);
++        if (!r.Tamam) throw new Exception("karakter: " + r.Kod);
++        d.Yap("{\"type\":\"tut.skip\"}", an);
++        return d;
++    }
++
++    public static Dunya Depodan(Dictionary<string, string> mod, string depo, string kaynak)
++        => new Dunya(DunyaMotoru.Olustur(mod, depo)) { Kaynak = kaynak };
++
++    /// <summary>Sentetik etkinlik tabanı: KORANT_UT8_KAYIT varsa iş 3 web kaydı (WebKaydi ile doğrulanır), yoksa null.</summary>
++    public static string WebTabani(Dictionary<string, string> mod, long an)
++    {
++        string yol = Environment.GetEnvironmentVariable("KORANT_UT8_KAYIT");
++        if (string.IsNullOrEmpty(yol) || !File.Exists(yol)) return null;
++        using var akis = File.OpenRead(yol);
++        return WebKaydi.Hazirla(akis, mod, an).GetAwaiter().GetResult().Json;
++    }
++
++    /// <summary>Kayıtsız tabanda aynı etkinlikler: Sv. 65, yeterli Akçe, Mühür Taşı ve enerji (yalnız sentetik düzenleme).</summary>
++    public static string SentetikTaban(Dictionary<string, string> mod, string halk, long an)
++    {
++        var d = Yeni(mod, halk, an, halk == "ocak" ? "SinamaKrag" : "SinamaElen");
++        d.Kur(p => { p["lvl"] = 65; p["akce"] = 5000000; p["seals"] = 5; p["energy"] = 120; p["energyAt"] = an; });
++        d.Yap("{\"type\":\"ping\"}", an);
++        // Hisar kuşatması klan üyeliği ister.
++        d.Yap("{\"type\":\"clan.create\",\"name\":\"Sınama Obası\"}", an);
++        return d.M.DepoJson();
++    }
++
++    public DunyaSonucu Gonder(string komut, long an)
++    {
++        E.Simdi = an;
++        E.Tohum++;
++        return M.Gonder(1, komut, E);
++    }
++
++    public JsonNode Yap(string komut, long an)
++    {
++        var r = Gonder(komut, an);
++        if (!r.Tamam) throw new Exception(komut + " reddedildi: " + r.Kod + " · " + r.Mesaj);
++        return JsonNode.Parse(r.SonucJson);
++    }
++
++    /// <summary>Ret beklenir ve depo bayt bayt değişmez.</summary>
++    public string Red(string komut, long an, string kod = null)
++    {
++        string once = M.DepoJson();
++        var r = Gonder(komut, an);
++        if (r.Tamam) throw new Exception(komut + " kabul edildi (ret bekleniyordu) · " + Tsi(an));
++        if (kod != null && r.Kod != kod) throw new Exception(komut + " kodu " + r.Kod + " (beklenen " + kod + ")");
++        if (M.DepoJson() != once) throw new Exception(komut + " reddedildi ama depo değişti");
++        return r.Kod;
++    }
++
++    public JsonObject P => JsonNode.Parse(M.OyuncuJson(1)).AsObject();
++
++    public void Kur(Action<JsonObject> f)
++    {
++        var d = JsonNode.Parse(M.DepoJson());
++        f(d["players"][0]["state"].AsObject());
++        M.DepoYukle(d.ToJsonString());
++    }
++
++    /// <summary>YerelGiris.Getir sırası: ping (tazele=false), Ansiklopedi/Sefer/Topluluk sorgusu, Nöbet için oda/görünüm, sonra Menu.</summary>
++    public JsonNode Getir(string key, long an)
++    {
++        var g = Gonder("{\"type\":\"ping\"}", an);
++        if (!g.Tamam) throw new Exception("ping: " + g.Kod);
++        string durum = g.DurumJson, ek = "{}";
++        string komut = key == "nobet" ? M.NobetSorgu(1) : Sefer.Sorgu(key) ?? ToplulukSorgusu.Oku(key);
++        if (komut != null)
++        {
++            var v = Gonder(komut, an);
++            if (!v.Tamam) return new JsonObject { ["hata"] = v.Kod, ["yenile"] = 0L, ["rows"] = new JsonArray() };
++            durum = v.DurumJson ?? durum;
++            ek = v.SonucJson;
++        }
++        var json = M.Menu(durum, key, an, ek);
++        if (json.Contains("undefined") || json.Contains("NaN")) throw new Exception(key + " eksik içerik");
++        return JsonNode.Parse(json);
++    }
++
++    public static JsonNode[] Satirlar(JsonNode menu) => menu["rows"].AsArray().ToArray();
++    public static string S(JsonNode x, string alan) => (string)x[alan] ?? "";
++
++    /// <summary>Satırdaki eylem imzası: etiket, komut, hedef (oyuncunun dokunabileceği her şey).</summary>
++    public static string Eylem(JsonNode menu)
++    {
++        var sb = new StringBuilder((string)menu["baslik"] ?? "");
++        if (menu["hata"] != null) sb.Append("|hata:" + (string)menu["hata"]);
++        foreach (var x in Satirlar(menu)) sb.Append('\n').Append(S(x, "etiket")).Append('␟').Append(S(x, "komut")).Append('␟').Append(S(x, "hedef"));
++        return sb.ToString();
++    }
++
++    public static string Metin(JsonNode menu) => string.Join("\n", Satirlar(menu).Select(x => S(x, "ad")));
++
++    public static long Yenile(JsonNode menu) => menu["yenile"] == null ? 0 : (long)menu["yenile"];
++
++    /// <summary>Menüde komutu verilen içeriği arayan ilk satır.</summary>
++    public static JsonNode Satir(JsonNode menu, Func<JsonNode, bool> f) => Satirlar(menu).FirstOrDefault(f);
++}
+diff --git a/unity/tools/TakvimEtkinlikTest/KesifTest.cs b/unity/tools/TakvimEtkinlikTest/KesifTest.cs
+new file mode 100644
+index 00000000..b87457d4
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/KesifTest.cs
+@@ -0,0 +1,144 @@
++// Keşif: eski kimlik ve yinelenen istekler. Web istemcisi erken dönüşü etkin keşfin kimliğiyle gönderir
++// (oyun-son/js/ui-kesif.js: run('kesif.cancel', { id: S.kesif?.id })); kesifops.js V7 F02 eski kimliği reddeder.
++// Unity Keşif menüsünün komutları burada aynı korumayı taşımalı: önceki keşfin ekranından kalan komut yeni keşfi bozmamalı.
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Text.Json.Nodes;
++using System.Threading.Tasks;
++using Korant.Motor;
++using static Dunya;
++
++static class KesifTest
++{
++    static void Bekle(bool ok, string s) { if (!ok) throw new Exception(s); }
++
++    public static async Task Sina(Dictionary<string, string> mod)
++    {
++        Console.WriteLine("\n[kesif] Keşif eski kimlik, yinelenen istek, tek ödül");
++        foreach (var halk in new[] { "sancak", "ocak" })
++        {
++            Program.Dene("Menüdeki erken dönüş komutu keşif kimliğini taşır · " + halk, () => Kimlik(mod, halk));
++            Program.Dene("Eski keşfin 'Erken dön' komutu yeni keşfi iptal etmez · " + halk, () => EskiIptal(mod, halk));
++            Program.Dene("Ödül: çift dokunma ve eski kimlik tek ödeme · " + halk, () => EskiOdul(mod, halk));
++        }
++        await KuyrukSina(mod);
++    }
++
++    static string Komut(JsonNode menu, string etiket) => S(Satir(menu, x => S(x, "etiket") == etiket) ?? new JsonObject(), "komut");
++
++    static void Kimlik(Dictionary<string, string> mod, string halk)
++    {
++        long an = T(2027, 2, 9, 10);
++        var d = Yeni(mod, halk, an);
++        d.Yap(Komut(d.Getir("kesif", an), "Keşfe çık"), an);
++        long id = (long)d.P["kesif"]["id"];
++        var don = JsonNode.Parse(Komut(d.Getir("kesif", an + 1000), "Erken dön"));
++        Bekle((string)don["type"] == "kesif.cancel", "erken dönüş satırı");
++        Bekle(don["id"] != null && (long)don["id"] == id, "kesif.cancel komutunda id yok: " + don.ToJsonString());
++    }
++
++    static void EskiIptal(Dictionary<string, string> mod, string halk)
++    {
++        long an = T(2027, 2, 9, 10);
++        var d = Yeni(mod, halk, an);
++        string basla = Komut(d.Getir("kesif", an), "Keşfe çık");
++        d.Yap(basla, an);
++        string donA = Komut(d.Getir("kesif", an + 1000), "Erken dön");
++        d.Yap(donA, an + 2000);
++        Bekle(d.P["kesif"] == null, "A iptal");
++        // Çift dokunma: aynı komut ikinci kez → etkin keşif yok, depo değişmez.
++        d.Red(donA, an + 2100, "no-kesif");
++        var b = d.Yap(basla, an + 3000)["kesif"];
++        long idB = (long)b["id"];
++        // Eski ekranın komutu B sürerken gelir: B yerinde kalmalı.
++        var r = d.Gonder(donA, an + 4000);
++        var p = d.P;
++        Bekle(p["kesif"] != null && (long)p["kesif"]["id"] == idB,
++            "eski komut (" + donA + ") yeni keşfi iptal etti: " + (r.Tamam ? "kabul" : r.Kod));
++        Bekle(!r.Tamam && r.Kod == "kesif-id", "eski kimlik kodu " + r.Kod);
++        // Doğru (güncel) erken dönüş çalışır.
++        d.Yap(Komut(d.Getir("kesif", an + 5000), "Erken dön"), an + 5000);
++        Bekle(d.P["kesif"] == null, "B güncel komutla iptal");
++    }
++
++    static void EskiOdul(Dictionary<string, string> mod, string halk)
++    {
++        long an = T(2027, 2, 9, 10);
++        var d = Yeni(mod, halk, an);
++        string basla = Komut(d.Getir("kesif", an), "Keşfe çık");
++        var a = d.Yap(basla, an)["kesif"];
++        long bit = (long)a["end"];
++        Bekle(Yenile(d.Getir("kesif", bit - 1)) == bit, "keşif yenile = bitiş");
++        Bekle(Komut(d.Getir("kesif", bit - 1), "Ödülü al") == "", "bitmeden ödül satırı");
++        // Bitiş anındaki yarış: son milisaniyede çizilen güncel 'Erken dön' bitişte gelir → kesif-done, ödül korunur.
++        string donGuncel = Komut(d.Getir("kesif", bit - 1), "Erken dön");
++        d.Red(donGuncel, bit, "kesif-done");
++        string al = Komut(d.Getir("kesif", bit), "Ödülü al");
++        Bekle(al.Contains("\"id\":" + (long)a["id"]), "ödül komutu kimlik taşır");
++        int akce = (int)d.P["akce"];
++        var o = d.Yap(al, bit);
++        int odenen = (int)d.P["akce"] - akce;
++        Bekle(odenen == (int)a["akce"] && odenen > 0, "tek ödeme");
++        // Çift dokunma: makbuz döner, ödeme yok.
++        var tekrar = d.Yap(al, bit + 1);
++        Bekle((bool?)tekrar["done"] == true && (int)d.P["akce"] == akce + odenen, "çift dokunma ödeme yaptı");
++        // Yeni keşif sürerken eski ödül komutu: makbuz, yeni keşif dokunulmaz.
++        var c = d.Yap(basla, bit + 2)["kesif"];
++        var eski = d.Yap(al, bit + 3);
++        Bekle((bool?)eski["done"] == true && (long)d.P["kesif"]["id"] == (long)c["id"] && (int)d.P["akce"] == akce + odenen,
++            "eski ödül komutu yeni keşfi etkiledi");
++        // Kimliksiz ödül isteği (kullanılmaz) erken teslim etmez.
++        d.Red("{\"type\":\"kesif.claim\"}", bit + 4, "kesif-active");
++        // Gün sınırı: günlük keşif görevi bir kez sayıldı.
++        Bekle((int)d.P["daily"]["q"]["kesif"] == 1, "günlük sayaç tek");
++    }
++
++    // YerelDunya düzeyi: aynı ekrandan sıraya giren istekler (çift dokunma ve eski ekran komutu) tek yazım kuyruğunda.
++    static async Task KuyrukSina(Dictionary<string, string> mod)
++    {
++        foreach (var halk in new[] { "sancak", "ocak" })
++        {
++            string yol = Path.Combine(Path.GetTempPath(), "korant-ut8-kesif-" + Guid.NewGuid().ToString("N"));
++            long an = T(2027, 2, 9, 10);
++            var taban = Yeni(mod, halk, an);
++            string basla = Komut(taban.Getir("kesif", an), "Keşfe çık");
++            taban.Yap(basla, an);
++            string donA = Komut(taban.Getir("kesif", an + 1000), "Erken dön");
++            using (var depo = new YerelDepo(yol)) depo.Yaz(taban.M.DepoJson());
++            YerelDunya w = null;
++            try
++            {
++                w = await YerelDunya.Ac(yol, mod);
++                long e = w.YeniEkran();
++                Program.Dene("Yazım kuyruğu · çift 'Erken dön' + yeni başlangıç + eski komut · " + halk, () =>
++                {
++                    // Beklemeden sıraya: iptal A, iptal A (çift dokunma), başlat B, eski iptal A.
++                    var t1 = w.Gonder(e, 1, donA, an + 2000, 11);
++                    var t2 = w.Gonder(e, 1, donA, an + 2001, 12);
++                    var t3 = w.Gonder(e, 1, basla, an + 3000, 13);
++                    var t4 = w.Gonder(e, 1, donA, an + 4000, 14);
++                    Task.WaitAll(t1, t2, t3, t4);
++                    Bekle(t1.Result.Tamam && !t2.Result.Tamam && t2.Result.Kod == "no-kesif" && t3.Result.Tamam, "sıra: " +
++                        t1.Result.Kod + "/" + t2.Result.Kod + "/" + t3.Result.Kod);
++                    Bekle(!t4.Result.Tamam && t4.Result.Kod == "kesif-id",
++                        "eski ekran komutu yeni keşfi " + (t4.Result.Tamam ? "İPTAL ETTİ" : "reddetti ama kod " + t4.Result.Kod));
++                });
++                // Eski ekrandan gelen istek yazım kuyruğuna girmez (ekran kimliği).
++                Program.Dene("Yazım kuyruğu · önceki ekran kimliğiyle istek reddedilir · " + halk, () =>
++                {
++                    long yeni = w.YeniEkran();
++                    try { w.Gonder(e, 1, donA, an + 5000, 15).GetAwaiter().GetResult(); throw new Exception("eski ekran kabul edildi"); }
++                    catch (InvalidOperationException) { }
++                    e = yeni;
++                });
++            }
++            finally
++            {
++                if (w != null) await w.Kapat();
++                if (Directory.Exists(yol)) Directory.Delete(yol, true);
++            }
++        }
++    }
++}
+diff --git a/unity/tools/TakvimEtkinlikTest/KilitTest.cs b/unity/tools/TakvimEtkinlikTest/KilitTest.cs
+new file mode 100644
+index 00000000..6236a2bf
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/KilitTest.cs
+@@ -0,0 +1,96 @@
++// Etkinlik menüleri arası kilit eşliği: savaş, keşif veya nöbet sürerken her menü ya giriş komutunu sunmaz ve bir gerekçe yazar
++// (dispatch da reddeder, depo değişmez) ya da sunduğu komut gerçekten kabul edilir. Çift dokunma ile ikinci giriş hak/taş harcamaz.
++// Mod başına tam savaş, ödül ve devam sınamaları MotorTest'te (AnitTest, MuhurTest, BaskinTest, NobetTest, SeferTest) zaten var.
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using System.Text.Json.Nodes;
++using static Dunya;
++
++static class KilitTest
++{
++    static void Bekle(bool ok, string s) { if (!ok) throw new Exception(s); }
++
++    // Cumartesi 11:56 TSİ: Dünya Baskını açık, 12:00 nöbetinin kaydı açık.
++    public static readonly long An = T(2027, 2, 13, 11, 56);
++    static readonly string[] Girisler = { "anit", "seal", "baskin", "vs:0:1-1", "kesif", "nobet", "monument", "k_av", "k_av#oba" };
++    // "k_av#oba": aynı Oba Avı ve Hisar menüsündeki Oba Avı (clanboss) satırı.
++    static string Menu_(string k) => k.Split('#')[0];
++
++    public static void Sina(Dictionary<string, string> mod)
++    {
++        Console.WriteLine("\n[kilit] Etkinlik menülerinde kilit gerekçesi, giriş ve çift dokunma");
++        string web = Dunya.WebTabani(mod, An - Gun);
++        if (web == null) Program.Atla("İş 3 Sv65 web kaydı ile kilit matrisi", "KORANT_UT8_KAYIT tanımlı değil");
++        else Program.Dene("Kilit matrisi · iş 3 Sv65 web kaydı", () => Matris(mod, web));
++        foreach (var halk in new[] { "sancak", "ocak" })
++            Program.Dene("Kilit matrisi · sentetik Sv65 · " + halk, () => Matris(mod, SentetikTaban(mod, halk, An - Gun)));
++    }
++
++    static string GirisKomutu(JsonNode menu, string k)
++    {
++        string tur = k == "kesif" ? "kesif.start" : k == "nobet" ? "nobet.join" : k == "monument" ? "yemin" : k == "k_av" ? "\"siege\"" : k == "k_av#oba" ? "clanboss" : "battle.start";
++        return Satirlar(menu).Select(x => S(x, "komut")).FirstOrDefault(c => c.Contains(tur)) ?? "";
++    }
++
++    static void Matris(Dictionary<string, string> mod, string taban)
++    {
++        var d = Depodan(mod, taban, "");
++        var komut = new Dictionary<string, string>();
++        foreach (var k in Girisler)
++        {
++            var menu = d.Getir(Menu_(k), An);
++            komut[k] = GirisKomutu(menu, k);
++            if (k.StartsWith("k_av") && d.P["clan"] == null) { Program.Bilgi(k + ": tabanda klan yok, bu tabanda sınanmaz"); continue; }
++            if (k != "monument")
++                Bekle(komut[k] != "", k + " tabanda giriş yok · " + S(Satirlar(menu).FirstOrDefault() ?? new JsonObject(), "etiket"));
++        }
++        string tasima = d.M.DepoJson();
++        var hatalar = new List<string>();
++        void Durum(string engel, Action kur, string beklenenEtiket)
++        {
++            d.M.DepoYukle(tasima);
++            kur();
++            string hazir = d.M.DepoJson();
++            foreach (var k in Girisler)
++            {
++                // Engelin kendi menüsü (keşif sürerken Keşif, nöbette Nöbet) devam/ayrılma gösterir; o ekran ayrıca sınanır.
++                if (komut[k] == "" || (engel == "keşif" && k == "kesif") || (engel == "nöbet" && k == "nobet")) continue;
++                d.M.DepoYukle(hazir);
++                var menu = d.Getir(Menu_(k), An + 30000);
++                string sunulan = GirisKomutu(menu, k);
++                d.M.DepoYukle(hazir);
++                var r = d.Gonder(komut[k], An + 30000);
++                bool degisti = d.M.DepoJson() != hazir;
++                if (sunulan != "" && !r.Tamam)
++                    hatalar.Add(engel + " · " + k + ": menü girişi sunuyor ama kural reddediyor (" + r.Kod + ")");
++                if (sunulan == "" && r.Tamam)
++                    Program.Bilgi(engel + " · " + k + ": menü girişi gizliyor, kural kabul ediyor (menü daha sıkı)");
++                if (!r.Tamam && degisti) hatalar.Add(engel + " · " + k + ": ret depoyu değiştirdi");
++                if (sunulan == "" && k != "monument")
++                {
++                    string etiket = string.Join(",", Satirlar(menu).Select(x => S(x, "etiket")));
++                    if (beklenenEtiket != null && !etiket.Contains(beklenenEtiket) && k != "nobet")
++                        hatalar.Add(engel + " · " + k + ": kilit gerekçesi yok [" + etiket + "]");
++                }
++            }
++        }
++        Durum("savaş", () =>
++        {
++            d.Yap(komut["anit"], An);
++            string sonra = d.M.DepoJson();
++            // Çift dokunma: aynı giriş ikinci kez → ret, hak ikinci kez harcanmaz.
++            d.Red(komut["anit"], An + 1);
++            Bekle(d.M.DepoJson() == sonra, "çift giriş");
++        }, "Savaş sürüyor");
++        Durum("keşif", () => d.Yap(komut["kesif"], An), "Keşif sürüyor");
++        Durum("nöbet", () => d.Yap(komut["nobet"], An), "Nöbet sürüyor");
++        // Mühürlü Oda çift dokunma: tek taş.
++        d.M.DepoYukle(tasima);
++        int tas = (int)d.P["seals"];
++        d.Yap(komut["seal"], An);
++        d.Red(komut["seal"], An + 1, "in-battle");
++        Bekle((int)d.P["seals"] == tas - 1, "Mühürlü Oda çift dokunma iki taş harcadı");
++        Bekle(hatalar.Count == 0, string.Join(" | ", hatalar));
++    }
++}
+diff --git a/unity/tools/TakvimEtkinlikTest/Program.cs b/unity/tools/TakvimEtkinlikTest/Program.cs
+new file mode 100644
+index 00000000..6bdd47b4
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/Program.cs
+@@ -0,0 +1,64 @@
++// UT8 · İş 8 — Etkinlik ve takvim (Unity kesiti, saf C# + Jint).
++// Kullanım (depo kökünden): nice -n 19 dotnet run --project unity/tools/TakvimEtkinlikTest -c Release -- [--saat] [--ay] [--kesif] [--kilit] [--menu]
++// Bayrak verilmezse hepsi koşar. Çıkış: 0 = kalan yok, 1 = en az bir KALDI.
++// Desteklenen test saati: YALNIZ motor ortamı (DunyaOrtami.Simdi = env.now ve Menu(now)). Saat yalnız İLERİ alınır; geri alma
++// desteklenmez ve kabul kanıtı sayılmaz. Gerçek duvar saati hiçbir sınamada okunmaz; SaatTest menülerin duvar saatine bağlı
++// olmadığını ayrıca kanıtlar.
++// Sentetik web kaydı (iş 3 dışa aktarımı, {v,dump}) KORANT_UT8_KAYIT ortam değişkeniyle verilir; yoksa o değişke "atlandı" sayılır,
++// yerine aynı sınamalar yeni (sentetik) karakterle koşar.
++using System;
++using System.Collections.Generic;
++using System.Globalization;
++using System.IO;
++using Korant.Motor;
++
++static class Program
++{
++    public static string Kok, Sa;
++    static int gecen, kalan, atlanan;
++
++    static int Main(string[] args)
++    {
++        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
++        Kok = KokBul();
++        Sa = Path.Combine(Kok, "unity", "KorantKesit", "Assets", "StreamingAssets");
++        var mod = Moduller();
++        bool hepsi = args.Length == 0;
++        bool Sec(string b) => hepsi || Array.IndexOf(args, "--" + b) >= 0;
++        Console.WriteLine("Saat kaynağı: DunyaOrtami.Simdi (env.now) ve Menu(now); yalnız ileri alınır. Duvar saati okunmaz.");
++        if (Sec("saat")) SaatTest.Sina(mod);
++        if (Sec("ay")) AyTest.Sina(mod);
++        if (Sec("kesif")) KesifTest.Sina(mod).GetAwaiter().GetResult();
++        if (Sec("kilit")) KilitTest.Sina(mod);
++        if (Sec("menu")) BayatTest.Sina(mod);
++        Console.WriteLine($"\nUT8 SONUÇ: {gecen} geçti, {kalan} kaldı, {atlanan} atlandı");
++        return kalan == 0 ? 0 : 1;
++    }
++
++    public static void Dene(string ad, Action is_)
++    {
++        try { is_(); gecen++; Console.WriteLine("  GEÇTİ   " + ad); }
++        catch (Exception e) { kalan++; Console.WriteLine("  KALDI   " + ad + " · " + e.Message); }
++    }
++
++    public static void Atla(string ad, string neden) { atlanan++; Console.WriteLine("  ATLANDI " + ad + " · " + neden); }
++
++    public static void Bilgi(string s) => Console.WriteLine("  BİLGİ   " + s);
++
++    static string KokBul()
++    {
++        var d = new DirectoryInfo(AppContext.BaseDirectory);
++        while (d != null && !Directory.Exists(Path.Combine(d.FullName, "unity", "KorantKesit"))) d = d.Parent;
++        if (d == null) throw new Exception("depo kökü bulunamadı");
++        return d.FullName;
++    }
++
++    static Dictionary<string, string> Moduller()
++    {
++        var js = Path.Combine(Sa, "js");
++        var liste = SavasMotoru.ListeyiCoz(File.ReadAllText(Path.Combine(js, "liste.json")));
++        var d = new Dictionary<string, string>();
++        foreach (var f in liste) d[f] = File.ReadAllText(Path.Combine(js, "shared", f));
++        return d;
++    }
++}
+diff --git a/unity/tools/TakvimEtkinlikTest/SaatTest.cs b/unity/tools/TakvimEtkinlikTest/SaatTest.cs
+new file mode 100644
+index 00000000..ca8ee844
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/SaatTest.cs
+@@ -0,0 +1,113 @@
++// UTC+3 gün, hafta ve ay sınırları: yıl sonu (cuma→cumartesi), pazar→pazartesi, artık yıl şubatı.
++// TakvimTest (MotorTest) Ocak 2027'de 31 günlük döngüyü ve Şubat başını zaten sınar; burada yalnız eksik sınırlar ve
++// saat kaynağı ayrımı var. İş 3'ün web motoru sınamaları (günlük sefer hakkı 100/101, haftalık ödül pazar 23:59:59) tekrarlanmaz.
++using System;
++using System.Collections.Generic;
++using System.Reflection;
++using System.Text.Json.Nodes;
++using Korant.Motor;
++using static Dunya;
++
++static class SaatTest
++{
++    static void Bekle(bool ok, string s) { if (!ok) throw new Exception(s); }
++
++    public static void Sina(Dictionary<string, string> mod)
++    {
++        Console.WriteLine("\n[saat] UTC+3 sınırları ve saat kaynağı");
++        Program.Dene("DonemSaati · son milisaniye ve TSİ saat yazısı", () =>
++        {
++            long gece = T(2028, 1, 1);
++            Bekle(DonemSaati.OyunSaati(gece - 1) == "23:59" && DonemSaati.OyunSaati(gece) == "00:00", "OyunSaati");
++            Bekle(DonemSaati.OyunSaati(T(2028, 2, 29, 2, 59, 59, 999)) == "02:59", "OyunSaati 02:59");
++            Bekle(!DonemSaati.Doldu(gece, gece - 1) && DonemSaati.Doldu(gece, gece) && !DonemSaati.Doldu(0, gece), "Doldu");
++            Bekle(DonemSaati.Saniye(gece, gece - 1) == 1 && DonemSaati.Saniye(gece, gece) == 0, "Saniye");
++        });
++
++        foreach (var halk in new[] { "sancak", "ocak" })
++        {
++            Program.Dene("Yıl sonu, pazar/pazartesi ve artık yıl · " + halk, () => Sinirlar(mod, halk));
++        }
++        Program.Dene("Menüler duvar saatini okumaz (Date.now sabitlenince aynı çıktı)", () => DuvarSaati(mod));
++        Program.Dene("Saat yalnız ileri: 2031 ortam saatinde gün anahtarı env.now'dan", () =>
++        {
++            var d = Yeni(mod, "sancak", T(2031, 6, 1, 12));
++            d.Yap("{\"type\":\"ping\"}", T(2031, 6, 2, 0, 0, 0, 1));
++            Bekle((long)d.P["daily"]["day"] == GunAnahtari(T(2031, 6, 2)), "gün anahtarı");
++        });
++        GeriAlmaBilgisi(mod);
++    }
++
++    static void Sinirlar(Dictionary<string, string> mod, string halk)
++    {
++        var d = Yeni(mod, halk, T(2027, 12, 29, 10));
++        long Y(string k, long an) => Yenile(d.Getir(k, an));
++        // 31.12.2027 cuma 23:59:59.999 → 1.1.2028 cumartesi 00:00:00.000 TSİ: gün ve ay döner, hafta dönmez.
++        long once = T(2028, 1, 1) - 1;
++        Bekle(Y("quests", once) == T(2028, 1, 1) && Y("takvim", once) == T(2028, 1, 1), "gün sonu yenile");
++        Bekle(Y("monthly", once) == T(2028, 1, 1) && Y("weekly", once) == T(2028, 1, 3), "ay/hafta yenile (yıl sonu)");
++        var p = d.P;
++        Bekle((long)p["daily"]["day"] == GunAnahtari(once) && (long)p["weekly"]["week"] == HaftaAnahtari(once), "23:59:59.999 eski gün");
++        long ay = (long)p["monthly"]["month"];
++        d.Yap("{\"type\":\"ping\"}", T(2028, 1, 1));
++        p = d.P;
++        Bekle((long)p["daily"]["day"] == GunAnahtari(once) + 1, "00:00 yeni gün");
++        Bekle((long)p["weekly"]["week"] == HaftaAnahtari(once), "cumartesi hafta aynı");
++        Bekle((long)p["monthly"]["month"] == ay + 1, "ocak yeni ay");
++        Bekle(Y("monthly", T(2028, 1, 1)) == T(2028, 2, 1) && Y("quests", T(2028, 1, 1)) == T(2028, 1, 2), "yeni dönem yenile");
++        // Pazar 23:59:59.999 → pazartesi 00:00 TSİ hafta.
++        long hafta = HaftaAnahtari(T(2028, 1, 2, 12));
++        Bekle(Y("weekly", T(2028, 1, 3) - 1) == T(2028, 1, 3), "pazar yenile");
++        Bekle((long)d.P["weekly"]["week"] == hafta, "pazar son ms eski hafta");
++        d.Yap("{\"type\":\"ping\"}", T(2028, 1, 3));
++        Bekle((long)d.P["weekly"]["week"] == hafta + 1 && Y("weekly", T(2028, 1, 3)) == T(2028, 1, 10), "pazartesi yeni hafta");
++        // 2028 artık yıl: 28 Şubat → 29 Şubat → 1 Mart.
++        Bekle(Y("quests", T(2028, 2, 29) - 1) == T(2028, 2, 29) && Y("monthly", T(2028, 2, 29) - 1) == T(2028, 3, 1), "28 Şubat");
++        long subat = (long)d.P["monthly"]["month"];
++        Bekle(Y("quests", T(2028, 3, 1) - 1) == T(2028, 3, 1) && (long)d.P["monthly"]["month"] == subat, "29 Şubat son ms");
++        d.Yap("{\"type\":\"ping\"}", T(2028, 3, 1));
++        Bekle((long)d.P["monthly"]["month"] == subat + 1 && (long)d.P["daily"]["day"] == GunAnahtari(T(2028, 3, 1)), "1 Mart");
++    }
++
++    // DunyaMotoru.Menu, Cagir ile çalışır ve SabitSaat'i kurmaz: menü yolunda Date.now() olsaydı duvar saatini okurdu.
++    // Aynı girdiyle Date.now() 0'a sabitlenip yeniden çizilen menü aynı olmalı.
++    static void DuvarSaati(Dictionary<string, string> mod)
++    {
++        long an = T(2027, 2, 13, 12, 7);
++        var taban = SentetikTaban(mod, "ocak", an - Gun);
++        var d = Depodan(mod, taban, "sentetik Sv65");
++        var alan = typeof(DunyaMotoru).GetField("_saat", BindingFlags.NonPublic | BindingFlags.Instance);
++        var saat = alan.GetValue(d.M);
++        var ms = saat.GetType().GetField("Ms");
++        foreach (var k in BayatTest.Anahtarlar)
++        {
++            var g = d.Gonder("{\"type\":\"ping\"}", an);
++            string durum = g.DurumJson, ek = "{}";
++            string komut = k == "nobet" ? d.M.NobetSorgu(1) : Sefer.Sorgu(k) ?? ToplulukSorgusu.Oku(k);
++            if (komut != null)
++            {
++                var v = d.Gonder(komut, an);
++                if (!v.Tamam) { Program.Bilgi(k + " sorgusu reddedildi (" + v.Kod + "); Unity de menüyü çizmez"); continue; }
++                durum = v.DurumJson ?? durum; ek = v.SonucJson;
++            }
++            string serbest;
++            try { serbest = d.M.Menu(durum, k, an, ek); }
++            catch (Exception e) { throw new Exception(k + ": " + e.Message); }
++            ms.SetValue(saat, (long?)0);
++            string sabit;
++            try { sabit = d.M.Menu(durum, k, an, ek); }
++            finally { ms.SetValue(saat, null); }
++            Bekle(serbest == sabit, k + " menüsü duvar saatine bağlı");
++        }
++    }
++
++    static void GeriAlmaBilgisi(Dictionary<string, string> mod)
++    {
++        // Desteklenmeyen kip: kayıt yalnız ileri giden env.now ile sınanır. Geri alma davranışı yalnız bilgi olarak yazılır.
++        var d = Yeni(mod, "sancak", T(2027, 3, 1, 10));
++        d.Yap("{\"type\":\"daily.gift\"}", T(2027, 3, 2, 10));
++        var r = d.Gonder("{\"type\":\"daily.gift\"}", T(2027, 3, 1, 23));
++        Program.Bilgi("Geri alınan saat (desteklenmez): ertesi gün alınan giriş ödülünden sonra önceki güne dönülünce daily.gift → " +
++            (r.Tamam ? "KABUL (gün anahtarı geri döner)" : "ret " + r.Kod) + ". Kabul kanıtında saat geri alınmaz.");
++    }
++}
+diff --git a/unity/tools/TakvimEtkinlikTest/TakvimEtkinlikTest.csproj b/unity/tools/TakvimEtkinlikTest/TakvimEtkinlikTest.csproj
+new file mode 100644
+index 00000000..7600e56a
+--- /dev/null
++++ b/unity/tools/TakvimEtkinlikTest/TakvimEtkinlikTest.csproj
+@@ -0,0 +1,18 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <!-- UT8 · Takvim ve etkinlik menüleri: saf C# + Jint. MotorTest'e dokunmaz; Motor/*.cs aynı biçimde bağlanır. -->
++  <PropertyGroup>
++    <OutputType>Exe</OutputType>
++    <TargetFramework>net8.0</TargetFramework>
++    <LangVersion>9.0</LangVersion>
++    <Nullable>disable</Nullable>
++    <ImplicitUsings>disable</ImplicitUsings>
++    <InvariantGlobalization>true</InvariantGlobalization>
++    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
++  </PropertyGroup>
++  <ItemGroup>
++    <Compile Include="../../KorantKesit/Assets/Scripts/Motor/*.cs" Link="Motor/%(Filename)%(Extension)" />
++  </ItemGroup>
++  <ItemGroup>
++    <PackageReference Include="Jint" Version="4.18.2" />
++  </ItemGroup>
++</Project>

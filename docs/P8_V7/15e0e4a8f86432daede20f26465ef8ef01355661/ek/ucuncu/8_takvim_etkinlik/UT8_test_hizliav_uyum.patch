@@ -1,0 +1,13 @@
+diff --git a/unity/tools/MotorTest/HizliAvTest.cs b/unity/tools/MotorTest/HizliAvTest.cs
+index 56e4e4ac..41a13e36 100644
+--- a/unity/tools/MotorTest/HizliAvTest.cs
++++ b/unity/tools/MotorTest/HizliAvTest.cs
+@@ -86,7 +86,7 @@ static class HizliAvTest
+         Yap("{\"type\":\"kesif.claim\"}","kesif-active");
+         an.Simdi++;
+         Gir();
+-        Yap(don,"kesif-done");
++        Yap("{\"type\":\"kesif.cancel\",\"id\":"+(int)ikinci["id"]+"}","kesif-done");
+         var al=Komut(Sec("kesif","tamamlandı"));
+         var odul=Yap(al);
+         Yukle();
