@@ -45,12 +45,24 @@ sazlik={'lizardman': 'Kertenkele', 'lizardman_captain': 'KertenkeleBeyi', 'lizar
 kediler={'machairodus': 'BuzDis', 'meganthereon': 'KocDis', 'saber_tooth': 'KilicDis', 'smilodon': 'KemikDis', 'wild_smilodon': 'YabanDis'}
 kurtlar={'lycan': 'Likan', 'loup_garou': 'BozkurtSaman'}
 
+atlar={'centaur': 'AtAdam', 'centaur_archer': 'AtOkcusu', 'centaur_captain': 'AtKomutani', 'centaur_ranger': 'AtIzci', 'centaur_sniper': 'AtNisancisi'}
+
+agir={'minotaur': 'Minotor', 'leader_of_barbarian': 'BarbarOnderi', 'kristalbekci': 'KristalBekci'}
+maymun={'ape': 'Maymun', 'twin_ape': 'IkizMaymun'}
+
+kanatlilar={'gargoyle': 'TasIblis', 'harpy': 'Harpi', 'harpy_queen': 'HarpiKralice', 'raven_harpy': 'KuzgunHarpi', 'red_dragon_hatchling': 'AlEjderYavru'}
+agiradim={'mastodon': 'Mastodon', 'stegodon': 'Stegodon', 'glyptodont': 'Gurzkuyruk'}
+
 def measure(model):
+    iri=model in agiradim.values()
+    kanat=model in kanatlilar.values()
+    at=model in atlar.values()
+    yay=model=='AtOkcusu'
     kedi=model in kediler.values()
     surungen=model in ('Kertenkele','KertenkeleBeyi','KertenkeleEri')
     curumus=model in ('Zombi','Curumus','CurukGoz')
-    yumruk=model in taslar.values() or model in agaclar.values()
-    kemik=surungen or model in zirhlilar.values() or model in iskeletler.values() or model in ('Tepegoz','Karadun','Kapkacci')
+    yumruk=model in taslar.values() or model in agaclar.values() or model in maymun.values()
+    kemik=model in agir.values() or surungen or model in zirhlilar.values() or model in iskeletler.values() or model in ('Tepegoz','Karadun','Kapkacci')
     bandikut=model in kurtlar.values() or model in ('LescilBandikut','YamyamBandikut','Kurtadam')
     halka=model in solucanlar.values() and model!='MagaraSulugu'
     hero=model=='KragmirSavasci'
@@ -62,7 +74,8 @@ def measure(model):
     motions={a['name']:a for a in g['animations']}
     expected=base|({'SaldiriAlcak'} if hero else set())
     check(len(motions)==len(g['animations']) and set(motions)=={'Korant_'+n for n in expected},model+' klip listesi')
-    check(len(g['skins'][0]['joints'])==(20 if hero else 29 if akrep else 25 if surungen or kedi else 21),model+' kemikler')
+    adet=26 if iri else 31 if model=="Mantikor" else 23 if model=="IkizMaymun" else 20 if hero else 32 if yay else 28 if at else 29 if akrep else 25 if surungen or kedi or model=='Esekarisi' else 21
+    check(len(g['skins'][0]['joints'])==adet,model+' kemikler')
     if hero:
         check(parents[ids['SavasBaltasi']]==ids['BaltaYuvasi'],'silah bağı')
         check('Balta_Model' not in ids,'çift balta')
@@ -76,7 +89,7 @@ def measure(model):
                 renk=values(primitive['attributes']['COLOR_0'])
                 check((renk>=0).all() and (renk<=1).all(),model+' renk sınırı')
                 check(np.isfinite(pos).all() and np.max(np.abs(pos))<5,model+' ölçü dışı köşe')
-    if model=='CifteIgne':
+    if model in ('CifteIgne','Esekarisi'):
         from scipy.spatial import cKDTree
         mesh=g['meshes'][0]['primitives'][0]['attributes']
         P=values(mesh['POSITION'])
@@ -85,6 +98,15 @@ def measure(model):
         govde=np.isin(J,[0,1,2,5,6,7,8,19,20])
         check(kuyruk.any() and govde.any(),'eksik kuyruk veya gövde')
     worst=0.
+    zemin=iri or kanat or at or model in (*agir.values(),*maymun.values(),'Mantikor','Esekarisi')
+    if zemin:
+        from scipy.spatial.transform import Rotation
+        attr=g['meshes'][0]['primitives'][0]['attributes']
+        check('TEXCOORD_0' in attr and g['accessors'][attr['TEXCOORD_0']]['count']==g['accessors'][attr['POSITION']]['count'],model+' UV')
+        check(np.all(values(attr['WEIGHTS_0'])[:,0]==1),model+' rijit beden bekleniyor')
+        pos=values(attr['POSITION'])
+        kemikler=values(attr['JOINTS_0'])[:,0]
+        gruplar={k:pos[kemikler==i] for i,k in enumerate(g['skins'][0]['joints'])}
     for name,a in motions.items():
         channels={}
         for c in a['channels']:
@@ -96,6 +118,14 @@ def measure(model):
             if key['path']=='rotation':
                 check(np.abs(np.linalg.norm(v,axis=1)-1).max()<.001,name+' döndürme')
             channels[key['node'],key['path']]=v
+        if zemin:
+            # Rijit parçalarda tüm köşelerin dünya yüksekliğini her anahtarda hesapla.
+            # Tırnağın yuvarlak alt yüzeyinde en fazla 13 mm oturma payı.
+            for k,parca in gruplar.items():
+                if not len(parca):continue
+                dikey=Rotation.from_quat(channels[k,'rotation']).as_matrix()[:,1,:]
+                h=np.einsum('ij,kj->ik',dikey,parca).min(axis=1)+channels[k,'translation'][:,1]
+                check(h.min()>=-.013,model+' zemin '+name+' '+nodes[k]['name']+' '+str(h.min()))
         if not hero:
             if kemik:
                 for k in ('Spine','Head','Jaw','LeftHand','RightHand','Silah'):
@@ -104,11 +134,35 @@ def measure(model):
                     for k in ('RightFoot','LeftFoot'):
                         check(np.max(np.abs(channels[ids[k],'translation']))<1e-6,model+' yere basma')
                 eller=['RightHand']
-                if model in ('IskeletErBasi','IskeletSavasci','Tepegoz','Karadun','KulSovalyesi','Olumsuz','KertenkeleBeyi'):eller.append('LeftHand')
+                if model in agir.values() or model in ('IskeletErBasi','IskeletSavasci','Tepegoz','Karadun','KulSovalyesi','Olumsuz','KertenkeleBeyi'):eller.append('LeftHand')
                 for el in eller:
                     for tip in ('translation','rotation'):
                         fark=channels[ids[el],tip]-channels[ids['Silah'],tip]
                         check(np.max(np.abs(fark))<1e-5,model+' sap kayması '+el+' '+name)
+            if at:
+                def yer(k,p):
+                    return rotate(channels[ids[k],'rotation'],np.array([p]))+channels[ids[k],'translation']
+                for k in ('TirnakOS','TirnakOL','TirnakAS','TirnakAL'):
+                    if name=='Korant_Bekleme':
+                        check(np.max(np.abs(channels[ids[k],'translation']))<1.e-6,model+' tırnak kayması')
+                if yay:
+                    from dovuscu import Dovuscu,dirsek,Y,Z
+                    left=Dovuscu().el[1]
+                    center=left-.181*Z
+                    def ayni(a,b,x):
+                        check(np.linalg.norm(yer(a,x)-yer(b,x),axis=1).max()<.00001,model+' kiriş bağlantısı '+name+' '+a)
+                    for prefix,taraf in [('Ust',1),('Alt',-1)]:
+                        yayUcu=dirsek(left,center,.576,.537,Y*taraf)
+                        ayni(prefix+'Yay','LeftHand',left)
+                        ayni(prefix+'Yay',prefix+'Kiris',yayUcu)
+                    ayni('UstKiris','AltKiris',center)
+                    if name.startswith('Korant_Saldiri'):
+                        germe=np.linalg.norm(yer('UstKiris',center)-yer('LeftHand',left),axis=1)
+                        check(germe.max()>.425 and germe[-1]<.2,name+' germe')
+                if model=='AtAdam':
+                    for j in ('RightHand','LeftHand'):
+                        for f in ('translation','rotation'):
+                            check(np.max(np.abs(channels[ids[j],f]-channels[ids['Silah'],f]))<1.e-5,'mızrak kabzası')
             if surungen:
                 for k in range(1,5):
                     check(np.ptp(channels[ids['Tail'+str(k)],'rotation'],axis=0).max()>.001,model+' kuyruk')
@@ -122,6 +176,9 @@ def measure(model):
                     if name=='Korant_Saldiri'+('1' if side=='Right' else '2'):
                         el=eklem(side+'Hand',b)
                         check(el[:,2].max()>.74,model+' pençe erişimi')
+            if model=='IkizMaymun':
+                for k in ('Head','Head2','Jaw','Jaw2'):
+                    check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,name+' oynatılmayan '+k)
             if yumruk:
                 from yumruk import Yumruk
                 rig=Yumruk()
@@ -140,9 +197,10 @@ def measure(model):
                         iz=konum('Fist'+son,rig.arm[i][2])
                         at=np.argmin(abs(times/times[-1]-(.45 if i==0 else .55)))
                         check(iz[at,2]>1.14 and abs(iz[at,0])<.19 and np.ptp(iz[:,2])>1.,model+' yumruk erişimi')
-            if model=='Tavsan' or kedi:
+            if iri or kedi or model in ('Tavsan','Mantikor'):
                 from sicrama import Sicrama
-                rig=Sicrama()
+                from iri_dort import AgirAdim
+                rig=AgirAdim(model!='Gurzkuyruk') if iri else Sicrama()
                 def hareket(k,p):
                     return rotate(channels[ids[k],'rotation'],np.array([p]))+channels[ids[k],'translation']
                 for i,(a,m,b,*_) in enumerate(rig.legs):
@@ -155,7 +213,20 @@ def measure(model):
                     if name.startswith('Korant_Saldiri'):
                         t=.45 if name.endswith('1') else .55
                         x=iz[np.argmin(abs(times/times[-1]-t))]-b
+                        if iri:
+                            if i<2:check(x[2]>.13,model+' hamle erişimi')
+                            else:check(abs(iz-b).max()<1e-5,model+' arka ayak kayması')
+                            continue
                         check(x[1]>.12 and x[2]>.24,name+' sıçrama')
+                if iri:
+                    for i,p in enumerate(rig.line[:-1]):
+                        part=rig.bones[21+i]
+                        prev=rig.bones[20+i] if i else 'Head' if rig.fil else 'Tail'
+                        check(np.max(np.linalg.norm(hareket(part,p)-hareket(prev,p),axis=1))<1e-5,model+' ayrıldı '+part)
+                if model=='Mantikor':
+                    for i in ('L','R'):
+                        for k in ('Wing'+i,'WingTip'+i,'Tail7'):
+                            check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k)
                 for k in ('EarL','EarR','Jaw','Tail'):
                     check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k+' '+name)
             if halka:
@@ -172,15 +243,16 @@ def measure(model):
             if model=='MagaraSulugu':
                 for k in ('Kuyruk3','Head','SolDis','SagDis','Pence5','Pence15'):
                     check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k+' '+name)
-            if bandikut or model in ('AlKanat','Dogan','CifteIgne'):
-                ekler=tuple('Kuyruk'+str(i) for i in range(6)) if model=='CifteIgne' else ('WingL','WingTipL','WingR','WingTipR')
+            if kanat or bandikut or model in ('AlKanat','Dogan','CifteIgne','Esekarisi'):
+                ekler=tuple('Kuyruk'+str(i) for i in range(6)) if model in ('CifteIgne','Esekarisi') else ('WingL','WingTipL','WingR','WingTipR')
+                if model=='Esekarisi':ekler+=('WingL','WingR','WingRearL','WingRearR')
                 if bandikut:ekler=tuple("Tail"+str(i) for i in range(6))
                 for k in (*ekler,'Jaw','LeftHand','RightHand'):
                     check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k+' '+name)
                 if name=='Korant_Bekleme':
                     for k in ('FootL','FootR'):
                         check(np.max(np.abs(channels[ids[k],'translation']))<1e-5,model+' ayak kayması')
-            if model=='CifteIgne':
+            if model in ('CifteIgne','Esekarisi'):
                 # Derinin gerçek köşelerini klip anahtarlarında ve aralarında örnekle.
                 js=g['skins'][0]['joints']
                 qs=np.array([channels[j,'rotation'] for j in js])
@@ -197,7 +269,7 @@ def measure(model):
                     check(np.isinf(d).all(),name+' iğneyle gövde yakın '+str(k))
                     if name=='Korant_Saldiri2' and abs(times[i]/times[-1]-.55)<1e-5 and not k%2:
                         check(x[kuyruk,2].max()>1.,'iğne erişimi')
-            for j in range(2,31 if akrep else 27 if surungen or kedi else 23):
+            for j in range(2,2+adet):
                 check((j,'rotation') in channels and (j,'translation') in channels,name+' bacak')
             if name.startswith('Korant_Saldiri'):
                 t=.45 if name.endswith('1') else .55
@@ -234,7 +306,7 @@ def measure(model):
             pos=world('Efekt')[2*i]
             check(pos[2]>1.0 and abs(pos[0])<.11,name+' ileri uzanım')
             if name.endswith('Alcak'):check(pos[1]<1.0,'alçak hedef')
-    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'çene, silah, tutuş ve ayaklar' if kemik else 'iki ayak, kuyruk, çene ve pençeler' if bandikut else 'sarmal, boyun ve çene' if halka else '6 bacak ve 4 kuyruk halkası' if model=='MagaraSulugu' else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else 'dört pati, eklemler ve sıçrama' if model=='Tavsan' or kedi else 'iki ayrı yumruk, eklem ve ayak' if yumruk else 'omuz, dirsek ve pençe' if curumus else '8 çift kemikli bacak')
+    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'çene, silah, tutuş ve ayaklar' if kemik else 'iki ayak, kuyruk, çene ve pençeler' if bandikut else 'sarmal, boyun ve çene' if halka else '6 bacak ve 4 kuyruk halkası' if model=='MagaraSulugu' else 'tek iğne, dört kanat ve sabit ayaklar' if model=='Esekarisi' else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if kanat or model in ('AlKanat','Dogan') else 'sabit arka ayak, hortum veya gürz' if iri else 'kanat, kuyruk ve sıçrama' if model=='Mantikor' else '8 bacak ve 8 kuyruk eklemi' if akrep else 'dört pati, eklemler ve sıçrama' if model=='Tavsan' or kedi else 'iki ayrı yumruk, eklem ve ayak' if yumruk else 'omuz, dirsek ve pençe' if curumus else 'dört tırnak ve silah' if at else '8 çift kemikli bacak')
 
 def savas_kaynagi():
     """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
@@ -268,6 +340,10 @@ def savas_kaynagi():
     kod=(varlik/'Scripts/Savas/Veri/GorunumCozumu.cs').read_text(encoding='utf8')
     ozel=dict(re.findall(r'OnekMob \+ "(\w+)"\s*=>\s*"modeller/(\w+)\.glb"',kod))
     check(ozel.get('rabbit')=='Tavsan' and ozel.get('snatcher')=='Kapkacci','Tavşan ve Kapkaççı')
+    check((kanatlilar|agiradim|{'manticore':'Mantikor'}).items()<=ozel.items(),'Üçüncü bölge eşlemesi')
+    check(ozel.get('hornet')=='Esekarisi','Eşekarısı eşlemesi')
+    check((agir|maymun).items()<=ozel.items(),'Ağır yaratık eşlemeleri')
+    check(atlar.items()<=ozel.items(),'Atlı eşlemeleri')
     check((kediler|kurtlar).items()<=ozel.items(),'Kurt ve kedi eşlemeleri')
     check((taslar|agaclar|zirhlilar|sazlik).items()<=ozel.items(),'İkinci bölge eşlemesi')
     for isim in ozel.values():check((root/(isim+'.glb')).is_file(),isim+' dosyası yok')
@@ -315,5 +391,5 @@ def savas_kaynagi():
         print(model,len(klipler),'klip, iki kol zinciri ve kök konumu')
 
 if __name__=='__main__':
-    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne',*solucanlar.values(),*iskeletler.values(),'LescilBandikut','YamyamBandikut','Tepegoz','Karadun','Kurtadam','Kapkacci','Tavsan',*taslar.values(),*agaclar.values(),*sazlik.values(),*zirhlilar.values(),*kediler.values(),*kurtlar.values(),'KragmirSavasci']:measure(m)
+    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne',*solucanlar.values(),*iskeletler.values(),'LescilBandikut','YamyamBandikut','Tepegoz','Karadun','Kurtadam','Kapkacci','Tavsan',*taslar.values(),*agaclar.values(),*sazlik.values(),*zirhlilar.values(),*kediler.values(),*kurtlar.values(),*atlar.values(),*agir.values(),*maymun.values(),'Esekarisi',*kanatlilar.values(),*agiradim.values(),'Mantikor','KragmirSavasci']:measure(m)
     savas_kaynagi()

@@ -4,7 +4,7 @@ import numpy as np
 from savas_agi import v,unit,turn,rot,combine,quat,bell,smooth
 X,Y,Z=np.eye(3)
 
-def hareket(name,t,red,sting=False,tail=None,spine=None,fare=False):
+def hareket(name,t,red,sting=False,tail=None,spine=None,fare=False,diz=False):
     # Katlanan kanatlar, gaga/çene ve pençelerle aynı göğüs dönüşüne bağlanır.
     die=smooth((t if name=='Olum' else 1-t)/.87) if name in ('Olum','Dirilme') else 0.
     run=name=='Giris'
@@ -18,9 +18,9 @@ def hareket(name,t,red,sting=False,tail=None,spine=None,fare=False):
     breath=sin(2*pi*t)*(1-die)
     flap=sin(2*pi*t)*(1. if run else .23)
     mid=v(0,.807,-.074)
-    shift=v(.038*breath if run else 0,.016*breath-.057*abs(breath)*run-.078*charge-.077*blow-.493*die,
+    shift=v(.038*breath if run else 0,.016*breath-.057*abs(breath)*run-.078*charge-.077*blow-(.291 if diz and sting else .373 if diz else .493)*die,
             .17*blow-.052*charge-.078*hurt+.052*ready)
-    body=combine(quat(Y,(1 if second else -1)*(.465*blow-.35*charge)),quat(X,.02*breath+.28*blow-.165*cast-.17*hurt+1.21*die))
+    body=combine(quat(Y,(1 if second else -1)*(.465*blow-.35*charge)),quat(X,.02*breath+.28*blow-.165*cast-.17*hurt+(1.12 if diz else 1.21)*die))
     root=(mid+shift-rot(body,mid),body)
     out=[root]+[None]*20
     def hinge(i,parent,center,q):
@@ -54,10 +54,12 @@ def hareket(name,t,red,sting=False,tail=None,spine=None,fare=False):
         w=9+side*2
         l=13+side*3
         strike=blow*active
-        hinge(a,0,p(.301,1.292,.048),combine(quat(Z,s*(.53*charge+.8*cast+.07*breath-.24*die)),
-            quat(X,-1.51*strike+.44*active*charge-.61*cast+.143*hurt+s*.39*breath*run)))
+        hinge(a,0,p(.301,1.292,.048),combine(quat(Z,s*(.53*charge+.8*cast+.07*breath+(.89 if diz else -.24)*die)),
+            quat(X,-1.51*strike+.44*active*charge-.61*cast+.143*hurt+s*.39*breath*run+(.403*die if diz else 0))))
         hinge(a+1,a,p(.557,1.039,.046),quat(X,.474*strike-.38*charge-.24*cast-.078*breath))
-        hinge(19+side,a+1,p(.641,.791,.237),quat(Y,s*(.51*strike-.091*breath)))
+        hand=quat(Y,s*(.51*strike-.091*breath))
+        if diz:hand=combine(hand,quat(X,-.19*die))
+        hinge(19+side,a+1,p(.641,.791,.237),hand)
         if not sting and not fare:
             hinge(w,0,p(.186,1.28,-.073),combine(quat(Y,s*(.348+.127*flap+.343*blow-.196*cast)),
                  quat(Z,s*(.179*flap+.125*cast-.18*charge-.42*die))))
@@ -65,7 +67,7 @@ def hareket(name,t,red,sting=False,tail=None,spine=None,fare=False):
         hip=p(.152,.77,-.046)
         knee=p(.332,.469,.157)
         heel=p(.355,.287,-.046)
-        toe=heel+p(0,.115*max(0,s*breath)*run+.082*die,.129*s*cos(2*pi*t)*run+.19*die)
+        toe=heel+p(0,.115*max(0,s*breath)*run+.082*die,.129*s*cos(2*pi*t)*run+(.018 if diz else .19)*die)
         start=root[0]+rot(root[1],hip)
         d=unit(toe-start)
         A=np.linalg.norm(knee-hip);B=np.linalg.norm(heel-knee)

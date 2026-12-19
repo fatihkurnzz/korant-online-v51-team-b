@@ -5,7 +5,8 @@ from savas_agi import v,unit,mix,atolye,yaz,combine,quat,bell
 from sicrama import Sicrama
 from dovuscu import don,uygula,X,Y,Z
 from kabuk import kabartma
-katalog={'E076':('BuzDis','1D2532 333E4F 59677B 98C3D9 D7E6EF','5BCBFF'),
+katalog={'E081':('Mantikor','261a1a 543635 8e5035 b47e4f edbd78','ff4312'),
+         'E076':('BuzDis','1D2532 333E4F 59677B 98C3D9 D7E6EF','5BCBFF'),
          'E083':('KocDis','231D1A 523E35 725344 B0825F EBC493','FF3012'),
          'E099':('KilicDis','191821 34323A 575464 837C83 C9C3BB','FFF59A'),
          'E114':('KemikDis','291D16 644A37 A1856B DDC28A EEDCBD','FFAA28'),
@@ -15,20 +16,41 @@ parser.add_argument('kod',choices=katalog)
 code=parser.parse_args().kod
 name,pal,glow=katalog[code]
 ice=code=='E076'
-ram=code=='E083'
+mantis=code=='E081'
+ram=code=='E083' or mantis
 wild=code=='E141'
 bone=code=='E114'
 thin=code=='E099'
-rig=Sicrama()
+rig=Sicrama(.185) if mantis else Sicrama()
 bones=rig.bones+['Tail2','Tail3','Tail4','Tail5']
 tail=[v(0,.55,-.424),v(0,.488,-.617),v(.05,.437,-.731),v(.122,.448,-.849),v(.159,.542,-.914),v(.133,.643,-.99)]
+if mantis:
+    bones+=['Tail6','Tail7','WingL','WingTipL','WingR','WingTipR']
+    tail=[v(0,y,z) for y,z in [(.529,-.456),(.59,-.703),(.792,-.855),(1.078,-.781),
+          (1.269,-.563),(1.331,-.236),(1.297,.014),(1.216,.216)]]
 def pose(name,t):
     q=rig.pose(name,t)
     hit=bell(t,.55 if name.endswith('2') else .45,.221) if name.startswith('Saldiri') else 0
-    for i,p in enumerate(tail[1:-1]):
+    for i,p in enumerate([] if mantis else tail[1:-1]):
         parent=q[4] if i==0 else q[-1]
         r=combine(parent[1],quat(Y,.204*sin(2*pi*t-.633*i)+.106*hit))
         q.append(don(p,r,uygula(parent,p)-p))
+    if mantis:
+        # Halka kemiklerini sırayla taşı. İkinci saldırıda yeleye değmeden ileri saplanır.
+        q=q[:21]
+        r=combine(q[0][1],quat(Y,.046*sin(2*pi*t)))
+        q[4]=don(tail[0],r,uygula(q[0],tail[0])-tail[0])
+        for i,p in enumerate(tail[1:-1]):
+            parent=q[4] if i==0 else q[-1]
+            r=combine(parent[1],combine(quat(Y,.046*sin(2*pi*t-.633*i)),quat(X,(-.16 if i<2 else .096)*hit)))
+            q.append(don(p,r,uygula(parent,p)-p))
+        for s in (1,-1):
+            a=v(.113*s,.657,.183)
+            b=v(.412*s,1.184,.017)
+            r=combine(q[0][1],combine(quat(Y,s*(.13+.23*hit)),quat(Z,s*(.088*sin(2*pi*t)-.19*hit))))
+            q.append(don(a,r,uygula(q[0],a)-a))
+            r=combine(r,quat(Y,s*(.161+.172*sin(2*pi*t))))
+            q.append(don(b,r,uygula(q[-1],b)-b))
     return q
 points=[];colors=[];joints=[];indices=[[],[]]
 sweep,bulb=atolye(points,colors,joints,indices)
@@ -99,8 +121,40 @@ for i,(a,m,b,*_) in enumerate(rig.legs):
         point(j+2,q+Z*.021,v(.006*(h-1.5),-.034,.078),.02,Y*.012,[ink,low,hi,tip,tip])
 for i,(a,b) in enumerate(zip(tail,tail[1:])):
     idx=4 if i==0 else 20+i
-    limb(idx,a,b,.041-.004*i)
+    if mantis:
+        limb(idx,a,b,.086-.005*i)
+        n=unit(v(0,-(b-a)[2],(b-a)[1]))
+        plate(idx,mix(a,b,.51)+n*.048,n,b-a,.089,.159,.064,shell)
+        point(idx,mix(a,b,.5)+n*.045,n*.125,.041)
+        for s in (-1,1):stripe(idx,a+X*(.069-.004*i)*s,(b-a)*.811,.014)
+    else:limb(idx,a,b,.041-.004*i)
     if ram or wild:point(idx,a,v(.039,.081,-.037),.021)
+if mantis:
+    c=tail[-1]
+    bulb(26,c,.093,.091,.136,low)
+    sweep(26,[c+v(0,y,z) for y,z in [(.052,-.036),(.013,.086),(-.084,.184),(-.199,.329),(-.259,.422)]],
+          [0,.076,.063,.031,0],[ink,base,glow,'da281a',tip],10,.83,True)
+    for j,s in enumerate((1,-1)):
+        def p(x,y,z):return v(s*x,y,z)
+        for i in range(9):
+            a=p(.129,.573+i*.031,.359+.034*sin(i))
+            point(8,a,p(.165,-.191+.036*i,-.05),.054)
+        a=p(.113,.657,.183)
+        b=p(.412,1.184,.017)
+        w=27+2*j
+        sweep(w,[a,mix(a,b,.182),p(.316,.831,.052),mix(a,b,.783),b,b+Y*.064],
+              [0,.071,.057,.046,.041,0],[low,base,low,base,hi,low],12)
+        point(w+1,b,p(-.128,.118,0),.036,Y*.044)
+        ends=[p(.316,.839,-.023),p(.511,.617,-.179),p(.744,.566,-.247),p(.96,.624,-.24),p(1.049,.922,-.223)]
+        for i,end in enumerate(ends):
+            point(w+1,b,(end-b)*1.131,.031,Y*.027)
+            if not i:continue
+            # Direkler arasındaki kavisli kapalı zar.
+            for h in range(13):
+                t=h/12
+                e=mix(ends[i-1],end,t)+Y*.067*sin(pi*t)
+                line=[mix(b,e,x)+Y*.027*sin(pi*x)-Z*.017*sin(pi*x)*sin(pi*t) for x in (0,.09,.38,.77,.976,1.)]
+                sweep(w+1,line,[0,.009,.016,.02,.018,0],[ink,low,base,'a76451',low,ink],6,.3,guide=unit(ends[i-1]-end))
 yaz(name,code,bones,points,colors,joints,indices,pose,doku='kircil',malzemeler=[
     dict(name='Yele',pbrMetallicRoughness=dict(metallicFactor=.087,roughnessFactor=.678)),
     dict(name='Ruh',emissiveFactor=[.071,.353,.562] if ice else [.489,.084,.014],pbrMetallicRoughness=dict(metallicFactor=.093,roughnessFactor=.38))])

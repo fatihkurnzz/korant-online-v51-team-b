@@ -4,12 +4,15 @@ import argparse
 import numpy as np
 from savas_agi import v,unit,rgb,mix,atolye,yaz
 
+from kabuk import kabartma
+ordu={'E095':'AlEjderYavru','E044':'TasIblis','E058':'Harpi','E059':'HarpiKralice','E092':'KuzgunHarpi'}
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('id',choices=['E020','E042','E119'])
+parser.add_argument('id',choices=['E020','E042','E119','E062',*ordu])
 code=parser.parse_args().id
-sting=code=='E119'
+hornet=code=='E062'
+sting=code=='E119' or hornet
 red=code!='E042'
-model='CifteIgne' if sting else 'AlKanat' if red else 'Dogan'
+model='Esekarisi' if hornet else 'CifteIgne' if sting else 'AlKanat' if red else 'Dogan'
 bones=['Spine','Head','Jaw','Tail0','Tail1','LeftArm','LeftForeArm','RightArm','RightForeArm',
        'WingL','WingTipL','WingR','WingTipR','ThighL','KneeL','FootL','ThighR','KneeR','FootR','LeftHand','RightHand']
 points=[];colors=[];joints=[];indices=[[],[]]
@@ -23,9 +26,30 @@ if sting:
     bone,horn='ab9579','534439'
     tail=[3,4,9,10,11,12]
     for i,b in enumerate(tail):bones[b]='Kuyruk'+str(i)
+if hornet:
+    bones+=['WingL','WingR','WingRearL','WingRearR']
+    dark,low,skin,hi,bright='161417','372829','564039','99613A','D9A851'
 black='150e14'
 gold='e9b550'
 X,Y,Z=np.eye(3)
+harpy=code in ('E058','E059','E092')
+statue=code=='E044'
+hatch=code=='E095'
+queen=code=='E059'
+raven=code=='E092'
+if code in ordu:
+    model=ordu[code]
+    red=statue or hatch
+    dark,low,skin,hi,bright={
+        'E095':('2b1417','6d2424','a33627','da5934','dbb27c'),
+        'E044':('231e1d','433d39','625f5e','91877a','bbb1a1'),
+        'E058':('19161f','322c36','524950','786660','b69c85'),
+        'E059':('1b101b','45162b','803143','b65660','e1ae66'),
+        'E092':('100f1b','262535','3b3d52','636d88','babdd4')}[code]
+    bone,horn=(skin,low) if hatch else (bright,low)
+    plate=kabartma(points,colors,joints,indices)
+    metal=(dark,'302834','49424b','736675',bright) if queen else (dark,low,skin,hi,bright)
+    light='ff5c14' if statue else 'ffa94c' if code=='E058' else 'ff48aa' if queen else 'b261ff'
 
 def blade(b,a,d,w,curve,paint,flat=.52,seg=8):
     sweep(b,[a,a+d*.12+curve*.37,a+d*.41+curve,a+d*.75+curve*.8,a+d],
@@ -48,21 +72,43 @@ for n in range(6):
     for i in (-1,0,1):
         blade(0,v(i*.081,y,z),v(i*.05,.115,-.197),.077,v(0,.026,0),[low,hi,skin,low,dark])
 # Baş, gaga veya kemik maske
-sweep(1,[v(0,1.44,.147),v(0,1.458,.224),v(0,1.437,.326),v(0,1.407,.41),v(0,1.38,.482),v(0,1.363,.512)],
-      [0,.16,.156,.128,.073,0],bone if red else skin,20,.91)
-if red:
-    bulb(1,v(0,1.334,.414),.104,.085,.09,black)
-    sweep(2,[v(0,1.338,.295),v(0,1.292,.374),v(0,1.257,.451),v(0,1.271,.49)],[0,.096,.073,0],bone,12,.47)
-    for j in range(-3,4):
-        x=j*.022
-        claw(1,v(x,1.383,.498-abs(x)*.34),v(0,-.051,.005),.012,v(0,0,.005),bone)
-        claw(2,v(x,1.255,.463-abs(x)*.22),v(0,.058,.005),.011,v(0,0,.004),bone)
+if harpy:
+    face='c9a9b2' if queen else 'ac887a' if not raven else '292938'
+    sweep(1,[v(0,y,z) for y,z in [(1.318,.375),(1.346,.36),(1.398,.343),(1.448,.338),(1.51,.312),(1.59,.291),(1.636,.279)]],
+          [0,.071,.114,.127,.126,.097,0],face,20,1.04)
+    if raven:
+        sweep(1,[v(0,1.48,.38),v(0,1.446,.437),v(0,1.403,.513),v(0,1.331,.56),v(0,1.245,.521)],
+              [0,.069,.056,.031,0],[dark,hi,skin,low,black],10)
+        blade(2,v(0,1.365,.392),v(0,-.053,.137),.042,v(0,0,.003),low)
+    else:
+        sweep(1,[v(0,y,z) for y,z in [(1.49,.438),(1.444,.46),(1.4,.493),(1.385,.466)]],[0,.015,.025,0],face,10)
+        bulb(2,v(0,1.363,.434),.041,.012,.012,'732236',12)
+    for j in range(-4,5):
+        a=v(.024*j,1.535,.342)
+        blade(1,a,v(.019*j,.213-.026*abs(j),-.243),.048,v(0,.084,.021),[low,skin,low,dark,black],.82)
+    if queen or raven:
+        for j in range(-2,3):
+            a=v(.051*j,1.492+.019*abs(j),.439-.019*abs(j))
+            blade(1,a,v(.029*j,.235-.038*abs(j),-.029),.031,v(-.011*j,0,.006),[dark,bright,low,bright,bright])
+        bulb(1,v(0,1.545,.452),.024,.041,.017,light,8,True)
+    for j in range(4):
+        plate(0,v(0,1.149-.088*j,.242-.051*j),Z,Y,.182-.015*j,.141,.042,metal)
 else:
-    sweep(1,[v(0,1.385,.415),v(0,1.391,.472),v(0,1.367,.523),v(0,1.322,.553),v(0,1.263,.541)],
-          [0,.076,.054,.029,0],[hi,gold,'ab7a43','5e5050',black],12,.92)
-    blade(2,v(0,1.353,.36),v(0,-.052,.172),.054,v(0,-.018,0),horn)
-    for j in range(-3,4):
-        plume(1,v(j*.021,1.496,.428),v(j*.038,.178-abs(j)*.016,-.246),.047,v(0,.04,0),hi)
+    sweep(1,[v(0,1.44,.147),v(0,1.458,.224),v(0,1.437,.326),v(0,1.407,.41),v(0,1.38,.482),v(0,1.363,.512)],
+          [0,.16,.156,.128,.073,0],bone if red else skin,20,.91)
+    if red:
+        bulb(1,v(0,1.334,.414),.104,.085,.09,black)
+        sweep(2,[v(0,1.338,.295),v(0,1.292,.374),v(0,1.257,.451),v(0,1.271,.49)],[0,.096,.073,0],bone,12,.47)
+        for j in range(-3,4):
+            x=j*.022
+            claw(1,v(x,1.383,.498-abs(x)*.34),v(0,-.051,.005),.012,v(0,0,.005),bone)
+            claw(2,v(x,1.255,.463-abs(x)*.22),v(0,.058,.005),.011,v(0,0,.004),bone)
+    else:
+        sweep(1,[v(0,1.385,.415),v(0,1.391,.472),v(0,1.367,.523),v(0,1.322,.553),v(0,1.263,.541)],
+              [0,.076,.054,.029,0],[hi,gold,'ab7a43','5e5050',black],12,.92)
+        blade(2,v(0,1.353,.36),v(0,-.052,.172),.054,v(0,-.018,0),horn)
+        for j in range(-3,4):
+            plume(1,v(j*.021,1.496,.428),v(j*.038,.178-abs(j)*.016,-.246),.047,v(0,.04,0),hi)
 
 # Kuyruk telekleri veya eklemli plakalar
 if sting:
@@ -82,9 +128,9 @@ if sting:
                 plate=mid+d*.26+X*sign*r*.74
                 blade(b,plate,outer*r+d*.37+sign*X*.047,r*.285,outer*.017,[dark,hi,bright,hi,low])
                 bulb(b,plate+X*sign*r*.145,.013,.016,.013,'bd221c',8,True)
-    for sign in (-1,1):
+    for sign in ((0,) if hornet else (-1,1)):
         a=spine[-1]+v(sign*.064,0,-.082)
-        d=v(sign*.069,-.034,.631)
+        d=v(sign*.069,-.034,.751 if hornet else .631)
         sweep(tail[-1],[a+d*u for u in (-.084,.032,.102,.189,.231,.337)],
                [0,.087,.102,.085,.106,0],[dark,low,hi,skin,bright,low],12)
         sweep(tail[-1],[a+d*u for u in (.154,.32,.42,.51,.615,.99)],
@@ -113,46 +159,81 @@ for side in range(2):
     leg=13+side*3
     shin=leg+1
     foot=leg+2
-    # Göz yuvası ve alın çıkıntısı
-    bulb(1,p(.083,1.435,.43),.056,.044,.026,black)
-    bulb(1,p(.085,1.436,.449),.027,.018,.013,'ff1a13' if sting else 'ff8b28',10,True)
-    bulb(1,p(.085,1.437,.46),.006,.014,.005,black,8)
-    blade(1,p(.012,1.436,.478),p(.172,.075,-.129),.044,p(.006,.015,.017),bone if red else bright)
-    if red:
-        sweep(1,[p(.068,1.474,.345),p(.104,1.528,.318),p(.164,1.598,.253),p(.181,1.676,.207),p(.138,1.77,.153),p(.128,1.827,.124)],
-              [0,.063,.054,.033,.019,0],[bone,horn,'ac8364',horn,low,bright],12)
-        claw(1,p(.134,1.415,.307),p(.119,.077,-.118),.058,p(.01,0,0),bone)
-        claw(1,p(.073,1.374,.464),p(.017,-.092,.019),.023,p(.006,.01,.019),bone)
-    else:
-        for k in range(5):
-            plume(1,p(.072,1.445-k*.021,.38),p(.153,.074-k*.025,-.178),.041,p(.017,.012,0))
-    blade(0,p(.019,1.166,.225),p(.295,.16,-.055),.11,p(.005,.025,.051),[low,skin,hi,skin,dark],.9,14)
-    for i in range(3):
-        blade(0,p(.011,1.129-.093*i,.16-.042*i),p(.158-.009*i,.025,-.029),.06,p(0,0,.023),skin,.69)
-    # Üst göğüste kaburga yönünü izleyen tüyler veya kırmızı pullar.
-    for k in range(4):
-        a=p(.049+k*.047,1.303+.016*k,.285-.009*k)
-        d=p(.055,-.153+.016*k,-.018)
-        blade(0,a,d,.046,p(.006,.005,.022),[dark,low,hi,skin,low],.45)
-        blade(0,p(.017,1.171-.081*k,.206-.031*k),p(.149-.01*k,.029,-.026),.049,
-              p(.014,.007,.026),[dark,skin,hi,skin,low],.87)
-    for k in range(3):
-        x=.289+.057*k
-        a=p(x,1.368-.059*k,.072)
-        bulb(arm,a,.133-.011*k,.094,.152-.011*k,skin,12)
+    if hatch:
+        # Alın mahmuzu, geriye taranmış dikenler ve burun çıkıntısı
         for j in range(5):
-            q=a+p(.054,.026,.046*(j-2))
-            if red:
-                claw(arm,q,p(.062,.109+.024*(j%2),-.028),.029,p(.007,.01,0),bone)
-            else:
-                plume(arm,q,p(.092,-.117,.025),.043,p(.046,.035,.01),hi)
-    for k in range(5):
-        a=p(.082+.016*k,1.457-.018*k,.361-.014*k)
-        blade(1,a,p(.111,.078-.025*k,-.139),.049,p(.017,.012,.012),
-              [horn,bone,bone,horn,horn] if red else [dark,hi,bright,low,dark],.59)
-    if red:
-        blade(1,p(.015,1.457,.422),p(.046,.121,-.18),.059,p(.01,.03,.018),[horn,bone,bone,bright,horn])
-        bulb(1,p(.024,1.397,.496),.014,.024,.012,black,8)
+            a=p(.078+.009*j,1.516-.037*j,.341-.017*j)
+            claw(1,a,p(.109,.153-.024*j,-.251),.057,p(.026,-.027,.004),skin)
+        for j in range(7):
+            a=p(.104,1.303-.079*j,.165-.042*j)
+            plate(0,a,p(.62,0,1),Y,.069,.086,.043,(dark,low,skin,hi,bright))
+        claw(1,p(.058,1.371,.444),p(.008,.061,.087),.027,p(.005,-.004,.007),hi)
+        bulb(1,p(.049,1.355,.505),.057,.04,.069,skin,12)
+        bulb(1,p(.041,1.369,.567),.018,.013,.009,dark,10)
+        bulb(2,p(.036,1.302,.426),.029,.018,.056,'ff8626',10,True)
+        claw(4,p(.345,.657,-.921),p(.248,.311,.093),.061,p(.019,.045,-.016),skin)
+    # Göz yuvası ve alın çıkıntısı
+    if harpy:
+        bulb(1,p(.054,1.451,.448),.043,.023,.016,black,12)
+        bulb(1,p(.055,1.45,.461),.026,.013,.008,light,10,True)
+        blade(1,p(.007,1.457,.477),p(.133,.078,-.101),.026,p(.019,-.012,.011),[low,bright,skin,bright,dark])
+        blade(1,p(.103,1.4,.343),p(.106,.165,-.061),.041,p(.016,0,.006),face)
+        if not queen:
+            claw(1,p(.104,1.531,.316),p(.087,.281,-.117),.058,p(.061,.014,.006),hi)
+        for j in range(3):
+            a=p(.091+.022*j,1.515,.287-.033*j)
+            blade(1,a,p(.134,-.279-.04*j,-.133),.057,p(.025,0,-.034),[dark,skin,low,skin,dark])
+        plate(0,p(.149,1.259,.257),p(.29,.03,1),p(.4,1,0),.167,.162,.092,metal)
+        for j in range(3):
+            plate(arm,p(.32+.059*j,1.405-.056*j,.049),p(.76,.64,.23),p(-.66,1,0),.164-.01*j,.178-.012*j,.07,metal)
+            a=p(.341+.053*j,1.405-.042*j,.061)
+            claw(arm,a,p(.097,.194-.036*j,-.052),.044,p(.009,.017,0),hi)
+            plate(leg,p(.179+.031*j,.785-.064*j,.104+.048*j),p(.75,0,1),Y,.143,.139,.051,metal)
+        plate(fore,p(.673,.925,.214),p(.52,.56,1),Y,.118,.176,.049,metal)
+        plate(shin,p(.343,.454,.229),p(.091,-.17,1),Y,.112,.14,.062,metal)
+        for j in range(4):
+            a=p(.103+.033*j,.846,-.087)
+            blade(0,a,p(.064+.058*j,-.66+.093*j,-.297),.101,p(.013,0,-.102),[low,skin,low,skin,dark])
+    else:
+        bulb(1,p(.083,1.435,.43),.056,.044,.026,black)
+        bulb(1,p(.085,1.436,.449),.027,.018,.013,light if statue else 'ff1a13' if sting else 'ff8b28',10,True)
+        bulb(1,p(.085,1.437,.46),.006,.014,.005,black,8)
+        blade(1,p(.012,1.436,.478),p(.172,.075,-.129),.044,p(.006,.015,.017),bone if red else bright)
+        if red:
+            sweep(1,[p(.068,1.474,.345),p(.104,1.528,.318),p(.164,1.598,.253),p(.181,1.676,.207),p(.138,1.77,.153),p(.128,1.827,.124)],
+                  [0,.063,.054,.033,.019,0],[bone,horn,hi if statue else 'ac8364',horn,low,bright],12)
+            claw(1,p(.134,1.415,.307),p(.119,.077,-.118),.058,p(.01,0,0),bone)
+            claw(1,p(.073,1.374,.464),p(.017,-.092,.019),.023,p(.006,.01,.019),bone)
+        else:
+            for k in range(5):
+                plume(1,p(.072,1.445-k*.021,.38),p(.153,.074-k*.025,-.178),.041,p(.017,.012,0))
+        blade(0,p(.019,1.166,.225),p(.295,.16,-.055),.11,p(.005,.025,.051),[low,skin,hi,skin,dark],.9,14)
+        for i in range(3):
+            blade(0,p(.011,1.129-.093*i,.16-.042*i),p(.158-.009*i,.025,-.029),.06,p(0,0,.023),skin,.69)
+        # Üst göğüste kaburga yönünü izleyen tüyler veya kırmızı pullar.
+        for k in range(4):
+            a=p(.049+k*.047,1.303+.016*k,.285-.009*k)
+            d=p(.055,-.153+.016*k,-.018)
+            blade(0,a,d,.046,p(.006,.005,.022),[dark,low,hi,skin,low],.45)
+            blade(0,p(.017,1.171-.081*k,.206-.031*k),p(.149-.01*k,.029,-.026),.049,
+                  p(.014,.007,.026),[dark,skin,hi,skin,low],.87)
+        for k in range(3):
+            x=.289+.057*k
+            a=p(x,1.368-.059*k,.072)
+            bulb(arm,a,.133-.011*k,.094,.152-.011*k,skin,12)
+            for j in range(5):
+                q=a+p(.054,.026,.046*(j-2))
+                if red:
+                    claw(arm,q,p(.062,.109+.024*(j%2),-.028),.029,p(.007,.01,0),bone)
+                else:
+                    plume(arm,q,p(.092,-.117,.025),.043,p(.046,.035,.01),hi)
+        for k in range(5):
+            a=p(.082+.016*k,1.457-.018*k,.361-.014*k)
+            blade(1,a,p(.111,.078-.025*k,-.139),.049,p(.017,.012,.012),
+                  [horn,bone,bone,horn,horn] if red else [dark,hi,bright,low,dark],.59)
+        if red:
+            blade(1,p(.015,1.457,.422),p(.046,.121,-.18),.059,p(.01,.03,.018),[horn,bone,bone,bright,horn])
+            bulb(1,p(.024,1.397,.496),.014,.024,.012,black,8)
     # Ön kol, pençeler, geriye açılan dirsek
     sweep(arm,[p(.219,1.309,.047),p(.328,1.293,.046),p(.409,1.203,.033),p(.503,1.107,.025),p(.561,1.042,.041),p(.614,.98,.06)],
           [0,.152,.137,.115,.081,0],[low,hi,skin,hi,low,dark],16)
@@ -170,6 +251,16 @@ for side in range(2):
         blade(hand,f,d,.028,p(.017,0,.007),hi,.85)
         claw(hand,f+d*.8,p(-.055,-.07,.016),.021,p(.017,-.019,0))
     claw(hand,p(.602,.76,.28),p(-.109,-.113,.049),.04,p(-.029,.016,0),hi)
+    if queen and side==0:
+        # Asa başı elin üstünde, sap avuçla aynı eklemi izler.
+        h=p(.64,.7,.353)
+        axis=unit(p(.139,.879,.505))
+        sweep(hand,[h+axis*x for x in (-.629,-.551,-.443,.444,.583,.691,.72)],
+              [0,.042,.023,.023,.044,.032,0],[dark,bright,low,skin,bright,low,dark],12)
+        c=h+axis*.64
+        for j in (-1,1):
+            claw(hand,c+p(.009*j,-.069,0),axis*.316+p(.088*j,0,0),.041,p(.063*j,0,0),bright)
+        sweep(hand,[c+axis*x for x in (-.05,.061,.176,.336)],[0,.066,.047,0],light,6,.54,True)
     # Üç parmak ve arka mahmuz
     sweep(leg,[p(.09,.894,-.094),p(.152,.771,-.046),p(.228,.661,.057),p(.298,.545,.147),p(.33,.478,.166),p(.367,.419,.179)],
           [0,.143,.157,.123,.098,0],[dark,skin,hi,skin,low,dark],18)
@@ -184,6 +275,26 @@ for side in range(2):
         claw(foot,a+d*.78,p(.036*k,-.041,.098),.031,p(0,.021,0))
     claw(foot,p(.36,.118,.027),p(.024,-.079,-.103),.035,p(0,.013,-.011))
     if sting:
+        if hornet:
+            # İki çift saydam görünümlü, ince, damarlı kanat aynı omuzdan farklı fazla çıkar.
+            for rear in range(2):
+                j=21+side+2*rear
+                a=p(.211,1.326-.093*rear,-.081)
+                d=p(1.061-.139*rear,.649-.527*rear,-.324)
+                for n in range(7):
+                    x=n/6
+                    mid=a+d*.42+p(0,.188*(x-.53),.019*x)
+                    end=a+d*(1-.19*x)+p(0,-.179*x,.061*x)
+                    sweep(j,[a,mix(a,mid,.35),mid,mix(mid,end,.652),end],
+                         [0,.025,.042,.043,0],[low,'B46E2B','D6A151','EDC071','FFD188'],8,.19,True,guide=Y)
+                blade(j,a,d,.016,p(0,.094,0),hi)
+                blade(j,a,d*.827+p(0,-.182,.059),.011,p(.018,-.051,0),skin)
+            for n in range(2):
+                a=p(.221,1.081-.164*n,.132)
+                d=p(.21,-.204,.181)
+                blade(0,a,d,.051,p(.041,.049,-.048),hi)
+                claw(0,a+d*.857,p(-.074,-.148,.084),.029,p(.024,-.007,.029))
+            continue
         # Orakların geniş yüzeyi kolun dışına bakar. Çentikler kesici sırtı izler.
         edge=[p(x,y,z) for x,y,z in [(.623,.964,.095),(.689,.889,.211),(.721,.797,.272),
             (.744,.661,.381),(.745,.531,.487),(.722,.435,.596),(.661,.393,.749)]]
@@ -202,6 +313,11 @@ for side in range(2):
     sweep(wing,[base,mix(base,kink,.27),kink,mix(kink,end,.51),end,end+p(.007,.043,0)],
         [0,.091,.083,.064,.071,0],[low,horn,bone,horn,bone,hi] if red else [low,skin,hi,skin,hi,skin],12)
     if red:
+        if hatch:
+            for j in range(5):
+                u=(j+.35)/5
+                a=mix(kink,end,u)
+                claw(wing,a,p(.071,.093,-.114),.031,p(.007,.014,.013),hi)
         claw(tip,end,p(.209,.157,-.025),.055,p(0,.046,0))
         claw(tip,end,p(-.17,.008,.053),.039,p(-.005,.066,0))
         ends=[p(.406,1.345,-.339),p(.696,1.012,-.428),p(.939,.954,-.391),
@@ -232,7 +348,7 @@ for side in range(2):
                                 if face*s>0:ring.reverse()
                                 a,b,c,d=ring
                                 indices[0].extend([a,b,c,a,c,d])
-                claw(tip,outer-p(.006,.016,0),p(.056 if j==4 else -.032,-.199,.016),.039,p(.034,.009,0),'94302d')
+                claw(tip,outer-p(.006,.016,0),p(.056 if j==4 else -.032,-.199,.016),.039,p(.034,.009,0),hi if statue else '94302d')
             sweep(tip,[ray(j,i/10) for i in range(11)],[0,.042,.034,.029,.024,.022,.021,.021,.025,.029,0],
                   [low,horn,bone,horn,bone,bone,bone,horn,horn,bone,low],9)
             bulb(tip,outer,.034,.041,.039,bone,10)
@@ -250,8 +366,18 @@ for side in range(2):
 from ciftayak import hareket
 
 def pose(name,t):
-    return hareket(name,t,red,True,tail,spine) if sting else hareket(name,t,red)
+    out=hareket(name,t,red,True,tail,spine,diz=hornet) if sting else hareket(name,t,red,diz=code in ordu)
+    if hornet:
+        from dovuscu import don,uygula,combine,quat
+        for j in range(4):
+            side=1-2*(j%2)
+            a=v(side*.211,1.326-.093*(j//2),-.081)
+            beat=sin(2*pi*(4*t+.14*(j//2)))
+            q=combine(out[0][1],quat(Z,side*(.283*beat-.117)))
+            out.append(don(a,q,uygula(out[0],a)-a))
+    return out
 
-yaz(model,code,bones,points,colors,joints,indices,pose,malzemeler=[
+yaz(model,code,bones,points,colors,joints,indices,pose,
+    doku='tas' if statue else 'kircil' if hatch else 'metal' if harpy or hornet else None,malzemeler=[
     dict(name='Pul' if red else 'Telek',pbrMetallicRoughness=dict(metallicFactor=.38 if sting else .1,roughnessFactor=.42 if sting else .61)),
-    dict(name='Koz',emissiveFactor=[.52,.025,.005] if sting else [1,.28,.022],pbrMetallicRoughness=dict(metallicFactor=.09,roughnessFactor=.29))])
+    dict(name='Koz',emissiveFactor=[.91,.62,1.] if harpy else [.52,.025,.005] if sting else [1,.28,.022],pbrMetallicRoughness=dict(metallicFactor=.09,roughnessFactor=.29))])

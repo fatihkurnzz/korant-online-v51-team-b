@@ -8,7 +8,8 @@ X,Y,Z=np.eye(3)
 class Sicrama:
     bones=['Spine','Head','Jaw','Hips','Tail','EarL','EarR','Chest','Neck']+[
         end+part for end in ('FrontL','FrontR','RearL','RearR') for part in ('Upper','Lower','Paw')]
-    def __init__(self):
+    def __init__(self,cokus=.284):
+        self.cokus=cokus
         self.legs=[]
         for i in range(4):
             s=1 if i%2==0 else -1
@@ -35,7 +36,7 @@ class Sicrama:
         elif name in ('Buyu','Zafer'):rise=bell(t,.47,.415)
         alive=1-fall
         lift=.145*jump
-        shift=v(0,lift-.083*crouch-.284*fall+.009*step*alive,.309*reach-.052*pain-.044*crouch)
+        shift=v(0,lift-.083*crouch-self.cokus*fall+.009*step*alive,.309*reach-.052*pain-.044*crouch)
         r=combine(quat(Y,turn),quat(X,.085*reach+.09*crouch-.09*rise+.1*fall-.05*pain))
         body=don(v(0,.51,0),r,shift)
         out=[body]*21

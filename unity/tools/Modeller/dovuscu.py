@@ -30,7 +30,9 @@ class Dovuscu:
     pelvis=v(0,.905,-.063)
     neck=v(0,1.49,.097)
     jaw=v(0,1.566,.128)
-    def __init__(self,uzun=False,asa=False):
+    def __init__(self,uzun=False,asa=False,cokus=.665,egim=1.31):
+        self.cokus=cokus
+        self.egim=egim
         self.uzun=uzun
         self.asa=asa
         self.el=[v(-.208,1.044,.369) if uzun else v(-.421,1.041,.393),v(.372,1.09,.366)]
@@ -60,10 +62,10 @@ class Dovuscu:
         phase=2*pi*t
         breath=sin(phase)*(1-dead)
         jog=breath*run
-        off=v(.053*jog+.042*wind,.011*breath-.061*abs(jog)-.082*wind-.082*impact-.665*dead,
+        off=v(.053*jog+.042*wind,.011*breath-.061*abs(jog)-.082*wind-.082*impact-self.cokus*dead,
               .123*impact-.043*wind-.06*hurt+.057*ready)
         spin=.32*wind-.183*impact-.128*after+.032*breath+.115*jog
-        rx=.035*breath+.257*impact-.192*cast-.146*hurt+1.31*dead
+        rx=.035*breath+.257*impact-.192*cast-.146*hurt+self.egim*dead
         q=combine(quat(Y,spin),quat(X,rx))
         body=don(self.pelvis,q,off)
         out=[None]*21
