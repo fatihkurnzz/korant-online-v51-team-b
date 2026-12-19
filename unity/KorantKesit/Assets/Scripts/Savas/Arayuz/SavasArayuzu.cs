@@ -488,8 +488,14 @@ namespace Korant.Savas.Arayuz
                     if (b.Birim != null && b.Metin != null) DurumSayisi(b.Birim, b.Metin);
                     break;
                 case SavasBildirimTuru.Evre:
-                    _bossCubugu?.Evre(b.Metin);
-                    DuyuruGoster("boss_uyari", b.Metin);
+                    // Eski kayıtta evre cümlesi, yaratık adı yerelleştirilmeden
+                    // önce oluşturulmuş olabilir. Yalnız gösterimi düzelt.
+                    const string kanat = " kanatlarını açıyor!";
+                    string ad = b.Birim != null ? b.Birim.Sablon?.Ad : _model.Boss?.Ad;
+                    bool ejder = !string.IsNullOrEmpty(ad) && b.Metin != null &&
+                        b.Metin.EndsWith(kanat, System.StringComparison.Ordinal);
+                    _bossCubugu?.Evre(ejder ? "Kanat açtı" : b.Metin);
+                    DuyuruGoster("boss_uyari", ejder ? ad + kanat : b.Metin);
                     break;
                 case SavasBildirimTuru.SancakPuani:
                     _biz = (int)b.Deger;

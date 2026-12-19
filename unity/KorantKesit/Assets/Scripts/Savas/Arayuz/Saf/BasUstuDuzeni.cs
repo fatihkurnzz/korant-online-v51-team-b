@@ -65,7 +65,7 @@ namespace Korant.Savas.Arayuz
                                 // Gövdeye taşınca aynı sırada en yakın yana açıl.
                                 // Çubuk kendi biriminden kopacaksa bu alan kullanılabilir.
                                 govde=true;
-                                d+=Math.Max(istek.yuk*istek.yuk*2.2f,istek.g*istek.g*.46f);
+                                d+=Math.Max(istek.yuk*istek.yuk*2.2f,istek.g*istek.g*1.05f);
                             }
                             if(d>=uzaklik)return;
                             continue;
@@ -76,7 +76,12 @@ namespace Korant.Savas.Arayuz
                             kapali=true;
                             d+=ceza;
                         }
-                        else d+=istek.g*istek.g*(kalabalik?.65f:.36f);
+                        else
+                        {
+                            // Komşu çubuk yüzün kenarını kestiğinde de yan sütunları tara.
+                            kapali=true;
+                            d+=istek.g*istek.g*(kalabalik ? 1.25f : .75f);
+                        }
                         if(d>=uzaklik)return;
                     }
                 merkezKapali=kapali;

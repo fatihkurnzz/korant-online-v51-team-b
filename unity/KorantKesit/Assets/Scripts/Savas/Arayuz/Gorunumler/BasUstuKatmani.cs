@@ -108,8 +108,13 @@ namespace Korant.Savas.Arayuz
             float olcek = o.SabitOlcek * _cubukOrani;
             float bosluk=o.BirimPx*_ayarlar.jeton.zaman.basUstuBosluk;
             var alan=o.Mobil.Alan;
+            // Çubuklar hedef de seçer. Bir becerinin veya iksirin
+            // dokunma alanının arkasına sürüklenmelerine izin verme.
+            float alt=alan.Alt;
+            if(Application.isPlaying)
+                alt=Mathf.Min(alt,Mathf.Min(o.Mobil.Oge("beceri_cubugu").y,o.Mobil.Oge("hiz").y));
             var sinirlar=new Dikdortgen((alan.x+kenar)*o.BirimPx,(alan.y+kenar)*o.BirimPx,
-                (alan.g-2*kenar)*o.BirimPx,(alan.yuk-2*kenar)*o.BirimPx);
+                (alan.g-2*kenar)*o.BirimPx,(alt-alan.y-2*kenar)*o.BirimPx);
             bool sinirla=Application.isPlaying || _cubukOrani>1f;
             for(int i=0;!sinirla && i<_etkin.Count;i++)
                 sinirla=_etkin[i].Canli && _etkin[i].EtkiVar;

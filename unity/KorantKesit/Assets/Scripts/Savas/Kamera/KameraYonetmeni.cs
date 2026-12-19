@@ -185,7 +185,7 @@ namespace Korant.Savas.Kamera
             _enBoy = EnBoy;
             int n = 0;
             _birimSayisi = savas?.Birimler.Count ?? 0;
-            _anit = false;
+            _ustSerit = false;
             _takimNoktalari = 0;
             int sol=0, sag=0;
             if (savas != null)
@@ -197,8 +197,8 @@ namespace Korant.Savas.Kamera
                     if (u == null || !u.Sahnede) continue;
                     var yuva=V(u.YuvaKonumu);
                     n += KadrajNoktalari.BirimEkle(_noktalar, n, yuva, u.Boy, 0.45f);
-                    if (u.Taraf=='N') _anit=true;
-                    else
+                    if (u.Taraf=='N' || (u.Taraf=='B' && u.Sablon!=null && u.Sablon.Boss)) _ustSerit=true;
+                    if (u.Taraf!='N')
                     {
                         if (u.Taraf=='A') sol++;
                         if (u.Taraf=='B') sag++;
@@ -209,7 +209,7 @@ namespace Korant.Savas.Kamera
                     }
                 }
             }
-            if(sol<3 || sag<3) _takimNoktalari=0;
+            if(!_ustSerit && (sol<3 || sag<3)) _takimNoktalari=0;
             // Dolu sahnede asgari stüdyo kutusu boş arka sıraları kadraja taşımasın.
             if (n == 0)
             {
@@ -220,7 +220,7 @@ namespace Korant.Savas.Kamera
             }
             var aci = kadraj;
             aci.altPay = Mathf.Max(aci.altPay,.29f);
-            aci.ustPay = Mathf.Max(aci.ustPay,_anit ? .285f : .155f);
+            aci.ustPay = Mathf.Max(aci.ustPay,_ustSerit ? .285f : .155f);
             aci.fovEnAz = Mathf.Min(aci.fovEnAz,17f);
             // Genel çekimde küçük grup da takımın arkasından görülür.
             var yon = tabanKonum - tabanBakis;
@@ -274,7 +274,7 @@ namespace Korant.Savas.Kamera
 
         int _birimSayisi;
         int _takimNoktalari;
-        bool _anit;
+        bool _ustSerit;
         readonly Vek3[] _takim = new Vek3[128];
 
         void LateUpdate()
@@ -334,8 +334,8 @@ namespace Korant.Savas.Kamera
             {
                 var alan=kadraj;
                 alan.fovEnAz=alan.fovEnCok=_genel.Fov;
-                alan.ustPay=Mathf.Max(alan.ustPay,_anit ? .285f : .165f);
-                alan.altPay=Mathf.Max(alan.altPay,.195f);
+                alan.ustPay=Mathf.Max(alan.ustPay,_ustSerit ? .285f : .165f);
+                alan.altPay=Mathf.Max(alan.altPay,.214f);
                 alan.yanOrtala=true;
                 var k=KadrajHesabi.Savas(konum,bakis,_enBoy,_takim,_takimNoktalari,alan);
                 konum=k.Konum;

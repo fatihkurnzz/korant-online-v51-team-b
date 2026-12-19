@@ -6,8 +6,39 @@ namespace Korant.Savas
     {
         // Yalnız savaş alanının dış yarısında. Yürünebilir zemine, kameralara ve
         // dizilim noktalarına dokunmadan mevcut arazi ağına eklenir.
+        // Geniş boss çekiminde kare zeminin arka kenarı görünmesin.
+        // Kapalı dağ silueti aynı ağ ve malzemede. Ayrı örnekleme
+        // dizisi sayesinde ağaç ve taşların yerleri değişmez.
+        void Sirtlar()
+        {
+            const int adet=112;
+            for(int kat=0;kat<2;kat++)
+            {
+                float yaricap=18.8f+kat*9.2f;
+                var renkli=Orman ? Color.Lerp(tas,yosun,.56f) : tas;
+                int ilk=v.Count;
+                for(int i=0;i<adet;i++)
+                {
+                    float a=2*Mathf.PI*i/adet;
+                    float u=Mathf.Sin(a*7+kat*2.3f)*.9f+Mathf.Cos(a*13-kat)*.7f;
+                    float t=Mathf.PerlinNoise(15+Mathf.Sin(a)*14,30+kat*4+Mathf.Cos(a)*14);
+                    float h=2.7f+kat*3.2f+u+4.7f*t;
+                    var yon=Yon(a);
+                    var orta=yon*(yaricap-2+t*1.3f)+Vector3.up*h*.39f;
+                    var tepe=yon*(yaricap+t*1.7f)+Vector3.up*h;
+                    int j=Ekle(yon*(yaricap-4)-Vector3.up*.7f,Ton(renkli,.31f));
+                    Ekle(orta,Ton(renkli,.56f+.34f*t));
+                    Ekle(tepe,Ton(renkli,.98f+.75f*t));
+                    int k=i==adet-1?ilk:j+3;
+                    Dort(j,k,k+1,j+1);
+                    Dort(j+1,k+1,k+2,j+2);
+                }
+            }
+        }
+
         void Ufuk()
         {
+            Sirtlar();
             Vector3 ileri=Yon(.52f),yan=Yon(.52f-Mathf.PI*.5f),y=Vector3.up;
             var metal=kizil?new Color(.28f,.104f,.054f,.5f):new Color(.29f,.34f,.39f,.5f);
             var lacivert=new Color(.038f,.074f,.19f,.5f);
