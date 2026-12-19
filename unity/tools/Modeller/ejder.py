@@ -112,12 +112,32 @@ def build(code):
             a=p(.119,1.954-.049*j,.314)
             d=p(.157,.153-.044*j,-.31+.019*j)
             spike(1,a,d,.069,p(.058,-.01,.016))
-        # Ayrı tepe biçimleri. İskelette boşluklu çift boynuz, ayazda kristal yelpaze.
-        for j in range(3 if cold or gold else 2 if bone or dark else 1):
-            a=p(.063+.046*j,1.975-.034*j,.324-.033*j)
-            d=p(.132+.063*j,.318-.081*j,-.383)
-            if hot:d=p(.313,.241,-.26)
-            spike(1,a,d,.078-.013*j,p(.041,-.078,.014))
+        # Paftalardaki baş siluetleri. Boynuzlar kafadan, boyun
+        # yeleleri boyun zincirinden hareket alır.
+        for j in range(4 if cold else 3 if gold else 2 if bone or dark else 1):
+            a=p(.056+.043*j,1.979-.041*j,.318-.034*j)
+            if cold:
+                d=p(.098+.075*j,.422-.081*j,-.172-.031*j)
+                spike(1,a,d,.071-.01*j,p(.014,-.051,.014),[base,hi,rim,hi,rim])
+            elif dark:
+                d=p(.161+.163*j,.374-.176*j,-.256)
+                spike(1,a,d,.081-.018*j,p(.104,-.023,-.068))
+            elif gold:
+                spike(1,a,p(.149+.048*j,.348-.128*j,-.182),.07-.009*j,p(.069,-.076,-.03))
+            elif bone:
+                spike(1,a,p(.128+.121*j,.265-.136*j,-.37),.063-.013*j,p(.023,-.065,.032))
+            else:
+                spike(1,a,p(.313,.241,-.26),.084,p(.062,-.103,.009))
+        if cold or gold:
+            for j in range(6):
+                i=j//3
+                a=mix(boyun[i],boyun[i+1],(j%3+.5)/3)+p(.109,.013,-.049)
+                spike(21+i,a,p(.196-.012*j,.117,-.25),.072-.005*j,p(.052,.016,-.006))
+        if hot or dark:
+            for j in range(3):
+                a=p(.048,1.309-.102*j,.401-.05*j)
+                sweep(0,[a,a+p(.061,.011,-.012),a+p(.105,.028,-.04),a+p(.167,.055,-.095)],
+                      [0,.013,.009,0],glow,6,1,True)
         wing=9+2*side
         tip=wing+1
         root=p(.186,1.28,-.073)
@@ -129,6 +149,21 @@ def build(code):
         # Katlanma ekseni bilekte. Zar ve uç kemikleri aynı uzayda örülür.
         ends=[p(.494,1.404,-.31),p(.718,1.033,-.486),p(1.093,.856,-.469),
               p(1.435,1.135,-.364),p(1.51,1.546,-.277),p(1.25,1.923,-.251)]
+        # Kanadın kökünü ve bilek eksenini değiştirmeden parmak
+        # uzunluklarını şekillendir. Altın ejderin yukarı açılan tacı,
+        # ayazın dik tepesi ve kızılın uzun alt kancası ayrı okunur.
+        if gold:
+            ends=[p(.48,1.52,-.33),p(.744,1.059,-.491),p(1.155,1.264,-.46),
+                  p(1.452,1.649,-.361),p(1.539,2.034,-.291),p(1.337,2.385,-.231)]
+        elif cold:
+            ends=[p(.488,1.449,-.31),p(.703,.909,-.471),p(.943,.827,-.442),
+                  p(1.182,1.062,-.381),p(1.315,1.473,-.307),p(1.105,2.156,-.262)]
+        elif hot:
+            ends=[p(.498,1.39,-.314),p(.722,1.025,-.449),p(1.016,.749,-.429),
+                  p(1.441,.922,-.381),p(1.616,1.353,-.333),p(1.266,1.946,-.255)]
+        elif dark:
+            ends=[p(.46,1.396,-.288),p(.711,.857,-.437),p(1.068,.926,-.5),
+                  p(1.292,1.217,-.421),p(1.373,1.646,-.351),p(1.081,2.126,-.299)]
         def ray(j,t):
             return mix(wrist,ends[j],t)+p(.028,.155 if j else 0,-.042)*sin(pi*t)
         for j,end in enumerate(ends):
@@ -140,18 +175,34 @@ def build(code):
                             z=y/10
                             c=mix(ray(j-1,t),ray(j,t),z)
                             c+=p(-.074*t**4,.153*t**4,-.071*sin(t*pi))*sin(z*pi)+Z*.003*face
+                            if dark:
+                                c+=p(-.019,.086,-.009)*t**5*sin(pi*z)*(1+sin(7*pi*z)**2)
+                            if bone:
+                                c+=Y*.051*t**3*sin(6*pi*z)
                             points.append(c)
                             joints.append([tip,0,0,0])
                             tone=mix(rgb(low),rgb(hi),(.22+.4*t)*(.27+.73*sin(pi*z)))
+                            if hot:
+                                tone=mix(tone,rgb('ff6a10'),.71*bell(t,.492,.36)*sin(pi*z))
+                            if gold:
+                                tone=mix(tone,rgb('e9b245'),.45*sin(pi*z))
+                            if bone:
+                                tone=mix(tone,rgb('3c9eaa'),.22*bell(t,.47,.31))
                             colors.append(tone*(.89+.108*cos(6*pi*z)))
                             if x and y:
                                 k=len(points)-1
                                 ix=[k-12,k-11,k,k-1]
                                 if face*s>0:ix.reverse()
                                 a,b,c,d=ix
-                                indices[0].extend((a,b,c,a,c,d))
+                                # Kemik kanadın kopuk zarları iki yüzde aynı yerde kesilir.
+                                if not bone or (x<=11 and (x<5 or (y+3*j)%8!=2)) or y in (1,10):
+                                    indices[0].extend((a,b,c,a,c,d))
             sweep(tip,[ray(j,t/12) for t in range(13)],[0]+[.043-.0018*i for i in range(11)]+[0],hi if bone else base,10)
             spike(tip,end+p(-.014,.043,0),p(.064,-.2,.007),.037,p(.051,.005,0))
+            if bone and j:
+                dal=[mix(ray(j-1,t),ray(j,t),b)+Z*.036 for t,b in
+                     ((.22,0),(.371,.18),(.346,.32),(.582,.417),(.495,.634),(.676,.814),(.583,1))]
+                sweep(tip,dal,[0,.007,.006,.011,.006,.007,0],glow,6,1,True)
             if cold or dark:
                 sweep(tip,[ray(j,t/12)+Z*.026 for t in range(10)],[0]+[.007]*8+[0],glow,6,1,True)
         arm,hand,leg=5+side*2,19+side,13+3*side
@@ -184,6 +235,12 @@ def build(code):
         if not bone:
             for j in range(4):
                 plate(0,p(.225-.018*j,1.244-.09*j,.191-.034*j),p(.78,.1,1),Y,.119,.142,.075,paint)
+    if bone:
+        # Eksilen zarda hiçbir üçgenin kullanmadığı köşeler normal hesabına girmesin.
+        kalan=sorted({k for liste in indices for k in liste})
+        esle={k:i for i,k in enumerate(kalan)}
+        points,colors,joints=([d[k] for k in kalan] for d in (points,colors,joints))
+        indices=[[esle[k] for k in liste] for liste in indices]
     yaz(name,code,iskelet,points,colors,joints,indices,pose,doku='metal' if gold else 'tas' if bone else 'kircil',malzemeler=[
         dict(name='Ejder',pbrMetallicRoughness=dict(metallicFactor=.56 if gold else .138,roughnessFactor=.476)),
         dict(name='Nefes',pbrMetallicRoughness=dict(metallicFactor=.04,roughnessFactor=.3),emissiveFactor=rgb(glow).tolist())])
