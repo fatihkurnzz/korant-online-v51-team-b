@@ -35,11 +35,15 @@ namespace Korant.Savas.Arayuz
             // Bir yüz merkezi kapanıyorsa tüm hat boyunca boş yer ara.
             float ceza=alan.g*alan.g+alan.yuk*alan.yuk+1f;
             bool merkezKapali=false;
+            bool kalabalik=baslar!=null && baslar.Count>=4;
             void Dene(float x,float y)
             {
                 var r=new Dikdortgen(x,y,istek.g,istek.yuk);
                 if(x<alan.x || y<alan.y || r.Sag>alan.Sag || r.Alt>alan.Alt) return;
                 float dx=x-istek.x,dy=y-istek.y,d=dx*dx+dy*dy;
+                // Üstteki komşu birimden yer açmak için yana kaymak,
+                // çubuğu kendi savaşçısının göğsüne indirmekten iyidir.
+                if(kalabalik && dy>0)d+=dy*dy*2f;
                 if(d>=uzaklik) return;
                 foreach(var a in dolu)
                 {
@@ -53,7 +57,14 @@ namespace Korant.Savas.Arayuz
                 if(baslar!=null)
                     foreach(var bas in baslar)
                     {
-                        if(r.Sag<=bas.x || bas.Sag<=r.x || r.Alt<=bas.y || bas.Alt<=r.y)continue;
+                        if(r.Sag<=bas.x || bas.Sag<=r.x || r.Alt<=bas.y)continue;
+                        if(bas.Alt<=r.y)
+                        {
+                            if(kalabalik && r.y<bas.Alt+bas.yuk*1.65f)
+                                d+=istek.yuk*istek.yuk*2.2f;
+                            if(d>=uzaklik)return;
+                            continue;
+                        }
                         float cy=bas.y+bas.yuk*.5f;
                         if(bas.OrtaX>r.x && bas.OrtaX<r.Sag && cy>r.y && cy<r.Alt)
                         {
@@ -92,7 +103,7 @@ namespace Korant.Savas.Arayuz
                     Dene(b.x-istek.g-bosluk,istek.y);
                     Dene(b.Sag+bosluk,istek.y);
                 }
-            if(merkezKapali)
+            if(merkezKapali || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
             {
                 foreach(var b in baslar)
                 {
@@ -100,7 +111,7 @@ namespace Korant.Savas.Arayuz
                     Sutun(b.Sag+bosluk);
                 }
             }
-            if(merkezKapali || float.IsPositiveInfinity(uzaklik))
+            if(merkezKapali || float.IsPositiveInfinity(uzaklik) || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
             {
                 foreach(var a in dolu)
                 {
