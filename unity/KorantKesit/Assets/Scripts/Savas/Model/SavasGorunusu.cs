@@ -86,12 +86,14 @@ namespace Korant.Savas
                             =>("Saç",Ton(g.hairColor,"#281f19",5f)),
                         _ when sovalye && Ad("Zirh_helm_0")=>("Ten",ten),
                         _ when muhafiz && Ad("Ocak_Sac")=>("Saç",sac),
-                        _ when muhafiz && Mat("Ocak_Zeytin")=>("Ten",ten),
+                        _ when muhafiz && (Mat("Ocak_Zeytin") || Ad("Ocak_Govde") || Ad("Ocak_Uyluk"))=>("Ten",ten),
                         _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
                         _ when (avci||sifa) && Ad("Head_Hands")=>("Ten",ten),
                         _ when (erika||orgu) && Mat("Body_MAT")=>("Ten",ten),
                         _ => ("",Color.white)
                     };
+                    if(muhafiz && Mat("Ocak_Zeytin") && m.HasProperty("_Iris") && Renk(g.eyeColor,out var iris))
+                        m.SetColor("_Iris",iris);
                     if(ton==Color.white)continue;
                     if(!boyalar.TryGetValue((m,bolge),out var ornek))
                     {

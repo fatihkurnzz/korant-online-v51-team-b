@@ -243,10 +243,19 @@ def cene(dizi):
         cene=bas*(1-gecis((y-1.01)/.089))
         kas=bas*np.exp(-((y-1.132)/.021)**2)
         burun=bas*np.exp(-((y-1.061)/.025)**2)*np.exp(-(u/.025)**2)
+        # Anatomik kıvrımlar bağ pozunda. Burun kanadı, elmacık ve ağız
+        # çevresindeki çukurlar da normal dönüşümüne katılır.
+        a=np.abs(u)
+        def yumru(cx,cy,w,h):
+            return np.exp(-((a-cx)/w)**2-((y-cy)/h)**2)
+        yanak=.011*yumru(.052,1.077,.022,.020)-.005*yumru(.048,1.053,.015,.017)
+        kanat=.006*yumru(.014,1.055,.009,.01)
+        dudak=.005*yumru(.009,1.025,.021,.008)-.004*yumru(.007,1.037,.023,.005)
         on=gecis((z-.012)/.048)
-        return np.stack((x+u*(bas*.14+cene*.42+burun*.46),
+        boyun=.47*(1.-gecis((y-.963)/.032))*(1.-gecis((abs(u)-.123)/.042))*gecis((y-.869)/.020)
+        return np.stack((x+u*(bas*.14+cene*.42+burun*.46-boyun),
                          y-on*(.004*kas+.005*cene),
-                         z+on*(.026*cene+.014*kas+.006*burun)),axis=1)
+                         z-boyun*(z+.038)+on*(.026*cene+.014*kas+.006*burun+yanak+kanat+dudak)),axis=1)
     # UV kesimlerinde aynı kopyalara aynı konum ve normal dönüşümü.
     n=np.asarray(dizi['NORMAL'],float)
     j=np.stack([(bicim(p+h)-bicim(p-h))/.00002 for h in np.eye(3)*.00001],axis=1)
@@ -266,7 +275,12 @@ def cene(dizi):
     uv[maske>.99]=alin[maske>.99]
     dizi['TEXCOORD_0']=uv.tolist()
     renk=np.ones((len(p),3))-maske[:,None]*np.array([.40,.47,.52])
-    dizi['COLOR_0']=renk.tolist()
+    # RG bağ pozundaki yüz koordinatları. B kafa derisi, A ön yüz.
+    # Sabit alanda örneklenir, dünya dönüşü ve hareketle kaymaz.
+    xx,yy,zz=np.asarray(dizi['POSITION']).T
+    renk[:,0]=np.clip(.5+(xx-.003)*4,0,1)
+    renk[:,1]=np.clip((yy-.95)*4,0,1)
+    dizi['COLOR_0']=np.column_stack((renk,gecis((zz-.01)/.04))).tolist()
 
 
 def baslik(g, yaz):
@@ -406,7 +420,7 @@ def omuzlari_ayir(dizi, ucgenler):
     return t[~dis[t[:,0]]].reshape(-1,1).tolist()
 
 
-def omuz(g,yaz):
+def omuz(g,yaz,kor=False):
     """Tek kabukta birbirini izleyen üç plaka ve kenar bordürleri."""
     adlar=[g['nodes'][i]['name'].split(':')[-1] for i in g['skins'][0]['joints']]
     tunc=(.61,.30,.104)
@@ -414,6 +428,11 @@ def omuz(g,yaz):
     celik=(.118,.083,.091)
     golge=(.024,.017,.024)
     isik=(.23,.16,.135)
+    if kor:
+        tunc=(.32,.178,.103)
+        pirinc=(.55,.383,.248)
+        celik=(.085,.059,.062)
+        isik=(.185,.14,.125)
     hat=[(.228,.141,golge),(.237,.185,tunc),(.247,.191,pirinc),(.253,.192,tunc),
          (.263,.193,celik),(.302,.227,isik),(.346,.247,celik),(.361,.257,tunc),
          (.373,.260,pirinc),(.378,.256,tunc),(.381,.218,golge),
@@ -441,9 +460,24 @@ def omuz(g,yaz):
                 dikey,arka=yuk*cos(a),r*sin(a)
                 aci=atan2(arka,dikey)*.50-.20
                 yaricap=hypot(dikey,arka)*.84
+                if kor:
+                    # Üst plakanın kendi yüzeyini yükselt. İkinci bir kabuk
+                    # veya havada asılı diken kökü oluşmasın.
+                    taban=.212+.738*(x+pay-.228)
+                    aci=atan2(arka,dikey)*.84-.062
+                    yaricap=hypot(dikey,arka)*.95
+                    tepe=max(0.,1.-abs(q-16)/3.)*max(0.,1.-abs(i-6)/2.5)
+                    dis=max(0.,1.-abs(abs(q-16)-8)/3.)*max(0.,1.-abs(i-13)/2.)
+                    taban+=.043*tepe+.038*dis
+                    yaricap+=.136*tepe+.084*dis
                 v.append((.003+yon*taban,.789+yaricap*cos(aci),-.067+yaricap*sin(aci)))
                 j.append((adlar.index(ad.replace("Arm","Shoulder")),adlar.index(ad),0,0))
                 renk.append(tunc if q in (0,n) else tuple(b*(1-.28*abs(f)) for b in c))
+                if kor:
+                    if tepe>.14 or dis>.11:
+                        renk[-1]=(.385,.284,.218) if tepe+dis>.8 else (.077,.062,.067)
+                    elif (i==5 and q in (11,12,19,20,21)) or (i==6 and q in (12,20)) or (i==12 and abs(q-16) in (6,7,8,9,10)):
+                        renk[-1]=(1.,.094,.009)
                 if i and q:
                     m=len(v)-1
                     a,b,d,e=m-n-2,m-n-1,m,m-1
@@ -497,8 +531,259 @@ def omuz(g,yaz):
     idx=yaz([(i,) for tri in t for i in tri],'SCALAR','H')
     g['bufferViews'][g['accessors'][idx]['bufferView']]['target']=34963
     mal=len(g['materials'])
-    g['materials'].append(dict(name='Kor_Muhafiz',doubleSided=True,
+    ad='Zirh_chest_kor' if kor else 'Zirh_chest_1'
+    g['materials'].append(dict(name='Kor_Savasci' if kor else 'Kor_Muhafiz',doubleSided=True,
                                pbrMetallicRoughness=dict(metallicFactor=.56,roughnessFactor=.44)))
     g['scenes'][0]['nodes'].append(len(g['nodes']))
-    g['nodes'].append(dict(name='Zirh_chest_1',mesh=len(g['meshes']),skin=0))
-    g['meshes'].append(dict(name='Zirh_chest_1',primitives=[dict(attributes=attrs,indices=idx,material=mal)]))
+    g['nodes'].append(dict(name=ad,mesh=len(g['meshes']),skin=0))
+    g['meshes'].append(dict(name=ad,primitives=[dict(attributes=attrs,indices=idx,material=mal)]))
+
+def savasci_govdesi(g,yaz):
+    """Çıplak savaşçı gövdesi ve iki yandan kemere bağlanan ayrı askı."""
+    from math import exp, sqrt
+    isimler=[g['nodes'][i]['name'].split(':')[-1] for i in g['skins'][0]['joints']]
+    v,renk,j,w,t=[],[],[],[],[]
+    def ekle(p,c,agirlik):
+        v.append(p)
+        renk.append(c)
+        toplam=sum(agirlik.values())
+        j.append(([isimler.index(a) for a in agirlik]+[0]*4)[:4])
+        w.append(([x/toplam for x in agirlik.values()]+[0.]*4)[:4])
+    def yuzey_or(satir,adet,kapali=True):
+        ilk=len(v)-adet*satir
+        for s in range(satir-1):
+            for i in range(adet if kapali else adet-1):
+                a=ilk+s*adet+i
+                b=ilk+s*adet+(i+1)%adet
+                t.extend(((a,b,b+adet),(a,b+adet,a+adet)))
+    def kapat(satir,adet):
+        # Aynı sınır kenarlarını ters sırada kullan. Silindir ucundan
+        # bakıldığında arka plan veya alttaki bot parçası görünmesin.
+        for halka,yon in ((len(v)-satir*adet,-1),(len(v)-adet,1)):
+            merkez=len(v)
+            v.append(tuple(np.mean(v[halka:halka+adet],axis=0)))
+            renk.append(renk[halka])
+            j.append(j[halka])
+            w.append(w[halka])
+            for k in range(adet):
+                t.append((merkez,halka+k,halka+(k+yon)%adet))
+    def cik(ad,mal,metal):
+        if ad!='Zirh_chest_aski':
+            from collections import Counter
+            kenar=Counter((a,b) for uc in t for a,b in zip(uc,uc[1:]+uc[:1]))
+            if any(k!=1 or kenar[b,a]!=1 for (a,b),k in kenar.items()):
+                raise ValueError(ad+' açık kenar')
+        p=np.array(v)
+        tri=np.array(t)
+        a,b,c=p[tri].transpose(1,0,2)
+        yuz=np.cross(b-a,c-a)
+        n=np.zeros_like(p)
+        for i in range(3):np.add.at(n,tri[:,i],yuz)
+        if len(p)>65535 or np.min(np.linalg.norm(yuz,axis=1))<1e-10:
+            raise ValueError(ad+' yüzey hatası')
+        n/=np.linalg.norm(n,axis=1)[:,None]
+        if not np.isfinite(n).all() or np.min(w)<0 or not np.allclose(np.sum(w,axis=1),1.):
+            raise ValueError(ad+' normal ya da kemik hatası')
+        attrs={}
+        for k,r in [('POSITION',v),('NORMAL',n.tolist()),('COLOR_0',renk),('JOINTS_0',j),('WEIGHTS_0',w)]:
+            a=yaz(r,'VEC'+str(len(r[0])),'H' if k=='JOINTS_0' else 'f',k=='POSITION')
+            g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
+            attrs[k]=a
+        idx=yaz([(i,) for tri in t for i in tri],'SCALAR','H')
+        g['bufferViews'][g['accessors'][idx]['bufferView']]['target']=34963
+        m=len(g['materials'])
+        g['materials'].append(dict(name=mal,pbrMetallicRoughness=dict(metallicFactor=metal,roughnessFactor=.62)))
+        g['scenes'][0]['nodes'].append(len(g['nodes']))
+        g['nodes'].append(dict(name=ad,mesh=len(g['meshes']),skin=0))
+        g['meshes'].append(dict(name=ad,primitives=[dict(attributes=attrs,indices=idx,material=m)]))
+        for x in (v,renk,j,w,t):x.clear()
+
+    def yumusak(x):
+        s=max(0.,min(1.,x))
+        return s*s*(3.-2.*s)
+    def omurga(y):
+        bel=1.-yumusak((y-.26)/.16)
+        karin=(1.-bel)*(1.-yumusak((y-.39)/.18))
+        boyun=yumusak((y-.885)/.10)*.70
+        return {'Hips':bel,'Spine1':karin,'Spine2':max(0.,1.-bel-karin-boyun),'Neck':boyun}
+    # Göğüs kafesi, bel ve trapez. Kesitler bağ pozundaki omurgayı izler.
+    hat=np.array([(.26,.154,.129),(.32,.182,.147),(.38,.197,.167),
+                  (.46,.211,.170),(.54,.248,.180),(.63,.283,.198),
+                  (.70,.311,.208),(.77,.327,.206),(.84,.308,.179),
+                  (.885,.254,.142),(.915,.192,.129),(.948,.138,.105),(.975,.109,.087),(.995,.078,.058)])
+    def kesit(y):
+        return tuple(np.interp(y,hat[:,0],hat[:,i]) for i in (1,2))
+    def kas(x,y):
+        u=abs(x)
+        gogus=exp(-((u-.133)/.153)**4-((y-.725)/.098)**4)*yumusak(u/.052)
+        oluk=exp(-((y-.616)/.021)**2)*exp(-((u-.136)/.114)**4)
+        karin=exp(-((u-.060)/.058)**4)*sum(exp(-((y-h)/.037)**4) for h in (.425,.495,.565))
+        return .066*gogus-.020*oluk+.032*karin
+    def on(x,y):
+        a,b=kesit(y)
+        z=sqrt(max(0.,1.-(x/a)**2))
+        return -.031+b*z+kas(x,y)*z
+    def ten(k):return (.231*k,.279*k,.058*k)
+    for y in np.linspace(.26,.995,46):
+        a,b=kesit(y)
+        for i in range(48):
+            f=i*2*pi/48
+            x=a*sin(f)
+            z=on(x,y) if cos(f)>0 else -.031+b*cos(f)
+            # Deri gölgeleri kaburga, karın ve göğüs çizgilerine bağlıdır.
+            kasik=exp(-((y-.614)/.017)**2)*yumusak((.264-abs(x))/.08)
+            kanal=exp(-(x/.018)**2)*yumusak((.84-y)/.1)
+            c=ten(.75+(.17-.27*kasik-.18*kanal+kas(x,y)*2.1)*max(0.,cos(f)))
+            ekle((.003+x,y,z),c,omurga(y))
+    yuzey_or(46,48)
+    kapat(46,48)
+    # Deltoit, pazu ve triseps hacmi dirsek kıvrımında ön kol kemiğine geçer.
+    kol=[(.196,.076),(.242,.119),(.296,.143),(.354,.155),(.394,.153),
+         (.438,.134),(.473,.12),(.515,.127),(.571,.129),(.612,.117),
+         (.657,.098),(.693,.083),(.722,.081),(.753,.069),(.807,.067),(.885,.060),(.978,.055),(1.043,.052)]
+    for s,ad in [(1,'Left'),(-1,'Right')]:
+        for x,r in kol:
+            b=yumusak((x-.19)/.208)
+            e=yumusak((x-.631)/.145)
+            for i in range(20):
+                f=i*2*pi/20
+                pazu=exp(-((x-.535)/.085)**2)*max(0.,cos(f))**3
+                rr=r*(1.+.156*pazu)
+                ekle((.003+s*x,.809-s*sin(f)*rr,-.063+cos(f)*rr),
+                     ten(.80+.22*pazu+.07*max(0.,cos(f))),{ad+'Shoulder':1-b,ad+'Arm':b-e,ad+'ForeArm':e})
+        yuzey_or(len(kol),20)
+        kapat(len(kol),20)
+    cik('Ocak_Govde','Ocak_GovdeTen',.015)
+
+    # Şeritleri tek bir yüzeye bastırmak yerine göğsün eğriliği boyunca ör.
+    deri=(.094,.037,.018)
+    golge=(.026,.01,.008)
+    bakir=(.49,.24,.092)
+    celik=(.21,.16,.115)
+    for s in (-1,1):
+        for y in np.linspace(.365,.918,48):
+            x=s*(y-.614)*.773
+            a,b=kesit(y)
+            for q,h,c in [(-1,0,golge),(-.92,.006,deri),(-.81,.007,bakir),(-.74,.006,deri),
+                          (0,.009,deri),(.74,.006,deri),(.81,.007,bakir),(.92,.006,deri),(1,0,golge)]:
+                u=(x+q*.039)*min(1.,a*.977/(abs(x)+.039))
+                # Omuz ve kemerde kayışın ucunu gövdeye göm.
+                pay=yumusak((y-.907)/.011)+yumusak((.399-y)/.034)
+                z=on(u,y)+h+.014+.016*yumusak((y-.83)/.056)-.064*pay+(.015 if s==1 else 0)*exp(-((y-.614)/.087)**4)
+                ekle((.003+u,y,z),c,omurga(y))
+        yuzey_or(48,9,False)
+    for y,h,c in [(.289,.011,golge),(.307,.022,bakir),(.314,.022,deri),
+                  (.37,.022,deri),(.379,.023,bakir),(.386,.018,golge)]:
+        a,b=kesit(y)
+        for i in range(32):
+            f=i*2*pi/32
+            ekle((.003+(a+h)*sin(f),y,-.031+(b+h)*cos(f)),c,omurga(y))
+    yuzey_or(6,32)
+    for y,x,r in [(.614,0,.068),(.34,0,.064)]+[(y,s*(y-.614)*.773,.014) for s in (-1,1) for y in (.456,.751,.814)]:
+        for a,h,c in [(1.,-.012,golge),(.98,.002,celik),(.81,.009,bakir),(.70,.008,golge),(.34,.015,bakir),(.04,.021,celik)]:
+            for i in range(8):
+                f=i*2*pi/8
+                xx=x+a*r*cos(f);yy=y+a*r*sin(f)
+                ekle((.003+xx,yy,on(xx,yy)+h+(.036 if x==0 else .021)),c,omurga(yy))
+        yuzey_or(6,8)
+    cik('Zirh_chest_aski','Ocak_Askilar',.34)
+
+    # Savaşçıya özgü bacak silueti. Diz kıvrımı bağ konumundaki
+    # UpLeg/Leg ekseni çevresinde daralır, bilekte ayak kemiğine geçer.
+    demir=(.087,.066,.068)
+    kenar=(.31,.249,.215)
+    lav=(.96,.105,.018)
+    def bacak(y,ad):
+        diz=yumusak((-.274-y)/.128)
+        ayak=yumusak((-.788-y)/.112)
+        kalca=yumusak((y-.041)/.112)
+        return {'Hips':kalca,ad+'UpLeg':1.-kalca-diz,ad+'Leg':diz-ayak,ad+'Foot':ayak}
+    def silindir(profil,n,desen):
+        for y,rx,rz,z,c in profil:
+            for k in range(n):
+                f=taraf*k*2*pi/n
+                x=.133+rx*sin(f)
+                dy,dz,renkli=desen(y,f,c)
+                ekle((.003+taraf*x,y+dy,z+rz*cos(f)+dz),renkli,bacak(y,ad))
+        yuzey_or(len(profil),n)
+        # Yansıma iki yanda da dış yüz üretmeli.
+        i=len(t)-2*n
+        a,b,d=(np.array(v[k]) for k in t[i])
+        if np.cross(b-a,d-a)[2]<=0.:
+            raise ValueError('Bacak yüz yönü '+ad)
+        kapat(len(profil),n)
+    def kaslar(y,f,c):
+        hat=max(0.,cos(f))**3*exp(-((y+.14)/.095)**2)
+        return 0.,.018*hat,ten(.88+.18*hat+.06*cos(3*f))
+    for taraf,ad in [(1,'Left'),(-1,'Right')]:
+        silindir([(-.318,.073,.078,-.014,None),(-.265,.102,.108,-.008,None),
+                  (-.227,.110,.121,-.012,None),(-.155,.121,.135,-.015,None),
+                  (-.092,.125,.144,-.016,None),(-.027,.127,.141,-.019,None),
+                  (.046,.116,.133,-.026,None),(.089,.104,.127,-.027,None),
+                  (.13,.082,.091,-.041,None)],24,kaslar)
+    cik('Ocak_Uyluk','Ocak_BacakTen',.015)
+    for taraf,ad in [(1,'Left'),(-1,'Right')]:
+        # Eğik deri kayış ve çift kenar.
+        silindir([(-.107,.117,.136,-.015,golge),(-.099,.133,.162,-.015,bakir),
+                  (-.093,.134,.164,-.015,deri),(-.055,.135,.165,-.015,deri),
+                  (-.050,.134,.164,-.015,bakir),(-.042,.121,.135,-.015,golge)],
+                  24,lambda y,f,c:(.032*sin(f)*taraf,0.,c))
+    cik('Zirh_legs_kayis','Ocak_Kayis',.27)
+    def cizme(y,f,c):
+        on=max(0.,cos(f))
+        uc=on**10
+        yuk=yumusak((y+.443)/.140)
+        iz=abs(y+.63+.047*sin(f))<.012 and on>.82
+        return .059*yuk*uc,.039*uc,lav if iz else c
+    for taraf,ad in [(1,'Left'),(-1,'Right')]:
+        silindir([(-.904,.074,.085,-.044,golge),(-.87,.098,.118,-.05,kenar),
+                  (-.853,.100,.121,-.05,demir),(-.817,.094,.114,-.06,demir),
+                  (-.804,.096,.119,-.065,bakir),(-.79,.095,.117,-.074,golge),
+                  (-.729,.089,.125,-.092,demir),(-.681,.095,.127,-.10,demir),
+                  (-.648,.103,.134,-.106,demir),(-.637,.108,.141,-.11,demir),
+                  (-.626,.112,.145,-.110,demir),(-.609,.116,.150,-.108,demir),
+                  (-.586,.12,.154,-.102,demir),(-.548,.122,.156,-.096,demir),
+                  (-.529,.124,.155,-.09,kenar),(-.52,.124,.154,-.089,golge),
+                  (-.505,.111,.144,-.086,deri),(-.447,.115,.133,-.069,deri),
+                  (-.429,.117,.141,-.053,bakir),(-.417,.123,.143,-.048,demir),
+                  (-.374,.127,.147,-.038,demir),(-.34,.129,.15,-.028,celik),
+                  (-.318,.126,.150,-.018,demir),(-.300,.123,.15,-.011,kenar),
+                  (-.29,.121,.146,-.010,golge),(-.285,.092,.096,-.010,golge)],
+                  24,cizme)
+        # Bot ucu metatars kıvrımında ayaktan parmağa geçer.
+        katlar=[(-.147,.073,.129,deri),(-.108,.104,.181,demir),(-.046,.112,.198,celik),
+                (.022,.113,.195,kenar),(.032,.112,.176,golge),(.060,.116,.169,celik),
+                (.085,.118,.161,kenar),(.092,.117,.143,golge),(.115,.119,.147,demir),
+                (.142,.121,.141,kenar),(.148,.117,.131,golge),(.19,.115,.127,celik),
+                (.233,.105,.122,demir),(.261,.087,.11,kenar),(.278,.066,.094,demir),
+                (.282,.032,.063,golge)]
+        for z,r,h,c in katlar:
+            parmak=yumusak((z-.065)/.106)
+            for i in range(20):
+                f=2*pi*i/20
+                x=taraf*(.122+.076*yumusak((z+.12)/.344))-r*sin(f)
+                y=-.994+h*(.5+.5*cos(f))**.75
+                ekle((.003+x,y,z),c if cos(f)>-.53 else golge,
+                     {ad+'Foot':1.-parmak,ad+'ToeBase':parmak})
+        yuzey_or(len(katlar),20)
+        kapat(len(katlar),20)
+    cik('Zirh_boots_kor','Ocak_Baldir',.51)
+
+    # Bileğe doğru daralan perçinli kolçak. Avuç eksenini değiştirme.
+    bilek=[(.718,.082,golge),(.738,.115,kenar),(.747,.114,demir),(.791,.123,demir),
+           (.812,.126,bakir),(.818,.127,golge),(.822,.133,kenar),(.848,.131,demir),
+           (.897,.118,celik),(.952,.107,demir),(.976,.09,golge),(.982,.097,bakir),
+           (.996,.096,deri),(1.014,.089,golge),(1.025,.072,deri)]
+    for taraf,ad in [(1,'Left'),(-1,'Right')]:
+        for x,r,c in bilek:
+            for i in range(16):
+                f=i*2*pi/16
+                sirt=max(0.,cos(f))**6
+                ridge=exp(-((x-.866)/.072)**2)*sirt
+                rr=r+.032*ridge
+                ton=lav if .823<x<.956 and (i==0 or (x==.897 and i==1)) else c
+                ekle((.003+taraf*x,.809-taraf*sin(f)*rr,-.063+cos(f)*rr),
+                     ton,{ad+'ForeArm':1.})
+        yuzey_or(len(bilek),16)
+        kapat(len(bilek),16)
+    cik('Zirh_gloves_kor','Ocak_Kolcak',.49)

@@ -222,7 +222,10 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     bicim.update(weights=[0.0],extras=dict(targetNames=['Kabartma']))
             g['meshes'].append(bicim)
         if kahraman:
+            from Modeller.muhafiz import savasci_govdesi
+            savasci_govdesi(g,write)
             omuz(g,write)
+            omuz(g,write,kor=True)
             baslik(g,write)
             pelerin(g,write,view)
     else:

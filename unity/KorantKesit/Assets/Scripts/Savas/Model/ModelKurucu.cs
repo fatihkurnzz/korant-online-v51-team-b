@@ -82,10 +82,29 @@ namespace Korant.Savas
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
-            // Saç ayrı bir ağdır. Savaşçının kazınmış başında kulak ve dişler kalır.
-            if (!ilkel && adres=="modeller/KragmirMuhafiz.glb" && c.Sinif.Meslek=="warrior")
+            // Savaşçıdaki çıplak gövde ve askı eski zırhın yerine geçer.
+            if (!ilkel && adres=="modeller/KragmirMuhafiz.glb")
+            {
+                bool savasci=c.Sinif.Meslek=="warrior";
                 foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-                    if(r.sharedMesh && r.sharedMesh.name=="Ocak_Sac")r.enabled=false;
+                {
+                    if(!r.sharedMesh)continue;
+                    switch(r.sharedMesh.name)
+                    {
+                        case "Zirh_gloves_0":
+                        case "Zirh_chest_1":
+                        case "Zirh_chest_0":
+                        case "Ocak_Sac": r.enabled=!savasci; break;
+                        case "Zirh_gloves_kor":
+                        case "Zirh_chest_kor":
+                        case "Ocak_Uyluk":
+                        case "Zirh_boots_kor":
+                        case "Zirh_legs_kayis":
+                        case "Ocak_Govde":
+                        case "Zirh_chest_aski": r.enabled=savasci; break;
+                    }
+                }
+            }
 
             if (!ilkel && !t.Prefab && adres==ElDonanimi.Elentha)
                 SavasZirhi.BasligiAyarla(model,c.Zirh);
