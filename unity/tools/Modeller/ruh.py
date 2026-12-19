@@ -90,6 +90,40 @@ def build(code):
         sweep(k,[a+d*t+curve*f for t,f in [(0,0),(.092,.269),(.21,.532),(.316,.611),(.427,.487),(.55,.147),(.688,-.207),(.769,-.295),(.861,-.236),(.947,.029),(1,.198)]],
               [0,r*.769,r,r*.923,r*.787,r*.619,r*.454,r*.321,r*.217,r*.105,0],
               [dark,base,glow,glow,tip,glow,glow,hi,base,hi,dark] if lit else [ink,dark,base,base,dark,dark,base,base,hi,base,dark],7,.571,lit)
+    # İnce duman kıvrımları, uçlarda dağılan kefen ve kapüşon etrafındaki ışık.
+    # Her tutam rüzgâra katılan en yakın pelerin, baş veya etek eklemini izler.
+    mist=code in ('E045','E088','E096')
+    def spiral(k,origin,axis,across,r,phase,lit):
+        path=[]
+        for t in np.linspace(0,1,13):
+            f=sin(2*pi*t+phase)*(1.0-.37*t)-sin(phase)*(1-t)
+            path.append(origin+t*axis+across*f)
+        widths=[0,.52,.84,1,.78,.58,.49,.6,.44,.28,.19,.1,0]
+        paint=[base,hi,glow,tip,glow,hi,glow,tip,glow,hi,base,hi,glow] if lit else [
+            ink,dark,base,hi,base,dark,base,hi,base,hi,dark,base,hi]
+        sweep(k,path,[r*x for x in widths],paint,6,.51,lit)
+    if mist or scream or veil:
+        for s in (-1,1):
+            for j in range(3):
+                u=head+v(s*(.061+.044*j),.121-.064*j,-.086)
+                drift=(.372+.107*j) if veil or scream else s*(.198+.088*j)
+                spiral(1,u,v(drift,.168-.073*j,-.278-.119*j),
+                       v(.034*s,.077-.013*j,.017),.048-.006*j,s*(.291+j),mist and j==0)
+    if mist or mana or wing or scream or chain or mage:
+        for i in range(3):
+            for s in (-1,1):
+                spread=.279+.078*i
+                a=hem[i]+v(.089*s,-.02,.121)
+                spiral(9+i,a,v(spread*s,-.103+.107*i,-.283),v(.026*s,.093,.029),
+                       .046-.006*i,.82*i+s,(i==2 or mist or mana) and not chain)
+    if not wing and not mana:
+        # Değişik boylarda çapraz kumaş şeritleri ön ve arka silueti kırar.
+        for i in range(7):
+            f=i/6
+            x=2*f-1
+            a=hem[0]+v(.138*x,.056,.067)
+            spiral(9,a,v(.48*x-.127,-.596+.171*cos(i*2.24),-.208-.051*x),
+                   v(.113,.022,.053*x),.064,i*.457,abs(x)>.98 and mist)
     def claw(k,a,d,r,curve,col):
         sweep(k,[a+d*t+curve*f for t,f in [(0,0),(.163,.641),(.427,1),(.804,.629),(1,0)]],
               [0,r,r*.734,r*.417,0],col,8)
@@ -259,12 +293,30 @@ def build(code):
             rod(k,a,b,.091,[ink,dark,base,dark,base,ink])
             sweep(k+1,[mix(b,c,t) for t in (-.19,-.009,.216,.536,.812,1,1.09)],
                   [0,.086,.109,.137 if not daggers else .076,.072,.049,0],[ink,dark,base,dark,hi,dark,ink],12)
-            for j in range(6):
-                start=mix(b,c,.447)+p(.017*j,-.031,-.013)
-                wisp(k+1,start,p(.068*cos(j),-.208-.042*(j%3),-.322+.036*j),.042,X*.052,j==4 and not veil)
-            for j in range(8):
-                start=a+p(.013*j,.022*j-.095,.068-.023*j)
-                wisp(13+i,start,p(.246+.188*cos(j),.041*j-.234,-.431-.098*cos(11*j)),.063,X*.071,j in (2,6) and not (veil or lamp or daggers))
+            # Dirsekte dar, bilekte dökülen kol yenleri. Omuzdan çıkan
+            # parçalar birbirine paralel düz dikenler oluşturmamalı.
+            sweep(k,[mix(a,b,t) for t in (-.36,-.05,.21,.48,.72,1.12)],
+                [0,.127,.142,.117,.108,0],[ink,base,hi,base,dark,ink],12,.89)
+            for j in range(5):
+                u=j/4
+                start=mix(b,c,.44+.07*cos(j))+p(.074*cos(pi*u),-.052,.031)
+                arc=p(.069,-.325+.13*cos(j*2.84),-.184+.244*u)
+                spiral(k+1,start,arc,p(.058,.019,.016),.051-.018*u,
+                       1.41*j,j==2 and (mist or mana or mage))
+            for j in range(7):
+                u=j/6
+                start=a+p(.034+.021*sin(j),.031-.118*u,.06-.156*u)
+                end=p(.234+.18*cos(3.46*j),.189-.562*u,-.317-.092*sin(j))
+                spiral(13+i,start,end,p(.051,.079-.044*u,.029),.074-.014*u,
+                       .9*j,j in (1,5) and (mist or mana or mage or scream))
+            if mist or mage or chain:
+                # Yaka omuzdan göğse kırılarak kol hareketinden bağımsız kalır.
+                for j in range(3):
+                    u=neck+p(.076,-.058-.047*j,.087)
+                    sweep(15,[u+p(x,y,z) for x,y,z in
+                        [(-.011,.029,-.064),(.048,.011,.042),(.14,.031,.032),
+                         (.245,.012,-.034),(.3,.031,-.109),(.362,.009+.053*j,-.19)]],
+                        [0,.046,.057,.052,.034,0],[ink,base,hi,base,dark,hi],7,.54)
             if chain or daggers:
                 plate(k,a+p(.029,.026,.012),p(.356,1,.227),p(-1,.426,0),.161,.144,.101,metal)
                 for j in range(2):
