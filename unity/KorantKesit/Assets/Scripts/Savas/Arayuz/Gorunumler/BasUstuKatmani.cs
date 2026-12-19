@@ -135,7 +135,8 @@ namespace Korant.Savas.Arayuz
                     var kenarNoktasi=kam.WorldToScreenPoint(merkez+kam.transform.right*(b.Boy*.091f));
                     var r=Mathf.Abs(kenarNoktasi.x-ekran.x)*o.EkranBirim;
                     var c=o.EkrandanTuvale(ekran);
-                    _baslar.Add(new Dikdortgen(c.x-r,-c.y-r,2*r,2*r));
+                    // Baş kemiği çene hizasında olabilir. Hem kemiği hem yüzü koru.
+                    _baslar.Add(new Dikdortgen(c.x-r,-c.y-r,2*r,2.4f*r));
                     // Gövde saldırı sırasında başın hizasından çıkar. Yüz ve
                     // ayakların arasındaki üst bölümün izdüşümünü koru.
                     var altNokta=Vector3.Lerp(b.BasKemigi.position,b.transform.position,.46f);

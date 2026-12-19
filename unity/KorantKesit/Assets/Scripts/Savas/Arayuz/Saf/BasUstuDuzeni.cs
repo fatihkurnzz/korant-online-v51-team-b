@@ -36,6 +36,7 @@ namespace Korant.Savas.Arayuz
             float ceza=alan.g*alan.g+alan.yuk*alan.yuk+1f;
             bool merkezKapali=false,govdeKapali=false;
             bool kalabalik=baslar!=null && baslar.Count>=4;
+            bool yanaAc=kalabalik || (govdeler!=null && govdeler.Count>1);
             void Dene(float x,float y)
             {
                 var r=new Dikdortgen(x,y,istek.g,istek.yuk);
@@ -43,7 +44,7 @@ namespace Korant.Savas.Arayuz
                 float dx=x-istek.x,dy=y-istek.y,d=dx*dx+dy*dy;
                 // Üstteki komşu birimden yer açmak için yana kaymak,
                 // çubuğu kendi savaşçısının göğsüne indirmekten iyidir.
-                if(kalabalik && dy>0)d+=dy*dy*2f;
+                if(yanaAc && dy>0)d+=dy*dy*2f;
                 if(d>=uzaklik) return;
                 foreach(var a in dolu)
                 {
@@ -133,13 +134,13 @@ namespace Korant.Savas.Arayuz
                     Dene(b.x-istek.g-bosluk,istek.y);
                     Dene(b.Sag+bosluk,istek.y);
                 }
-            if(govdeler!=null && (merkezKapali || govdeKapali))
+            if(govdeler!=null && (merkezKapali || govdeKapali || (yanaAc && enIyi.y>istek.y+istek.yuk*.6f)))
                 foreach(var b in govdeler)
                 {
                     Sutun(b.x-istek.g-bosluk);
                     Sutun(b.Sag+bosluk);
                 }
-            if(baslar!=null && (merkezKapali || govdeKapali || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f)))
+            if(baslar!=null && (merkezKapali || govdeKapali || (yanaAc && enIyi.y>istek.y+istek.yuk*.6f)))
             {
                 foreach(var b in baslar)
                 {
@@ -147,7 +148,7 @@ namespace Korant.Savas.Arayuz
                     Sutun(b.Sag+bosluk);
                 }
             }
-            if(merkezKapali || govdeKapali || float.IsPositiveInfinity(uzaklik) || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
+            if(merkezKapali || govdeKapali || float.IsPositiveInfinity(uzaklik) || (yanaAc && enIyi.y>istek.y+istek.yuk*.6f))
             {
                 foreach(var a in dolu)
                 {
