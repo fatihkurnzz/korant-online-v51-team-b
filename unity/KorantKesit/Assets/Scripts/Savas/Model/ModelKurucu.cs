@@ -82,6 +82,9 @@ namespace Korant.Savas
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
+            if (!ilkel && !t.Prefab && adres==ElDonanimi.Elentha)
+                SavasZirhi.BasligiAyarla(model,c.Zirh);
+
             if (!ilkel && c.Sinif.Adres!=null && c.Sinif.Silah!="bow")
                 foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
                     if(r.name.StartsWith("Zirh_okluk_") || r.sharedMesh.name.StartsWith("Zirh_okluk_"))

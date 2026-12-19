@@ -30,7 +30,8 @@ namespace Korant.Savas
             bool sifa=adres=="modeller/ElenthaSifaci.glb";
             bool muhafiz=adres=="modeller/KragmirMuhafiz.glb";
             bool ocakBuyu=adres=="modeller/KragmirSaman.glb" || adres=="modeller/KragmirBuyucu.glb";
-            if(!ocakBuyu && !ocak && !erika && !avci && !sifa && !muhafiz)return;
+            bool sovalye=adres==ElDonanimi.Elentha;
+            if(!sovalye && !ocakBuyu && !ocak && !erika && !avci && !sifa && !muhafiz)return;
             Color Ton(string secim,string ilk,float sinir)
             {
                 if(!Renk(secim,out var hedef)||!Renk(ilk,out var taban))return Color.white;
@@ -62,6 +63,7 @@ namespace Korant.Savas
                         _ when ocak && (Mat("Kragmir")||Mat("Deri"))=>("Ten",ten),
                         _ when adres==ElDonanimi.Kragmir && (Ad("Kol")||Ad("Pazu"))=>("Ten",ten),
                         _ when ocakBuyu && Ad("Ocak_Ten") && Mat("Ocak_Ten")=>("Ten",ten),
+                        _ when sovalye && Ad("Zirh_helm_0")=>("Ten",ten),
                         _ when muhafiz && Mat("Ocak_Zeytin")=>("Ten",ten),
                         _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
                         _ when (avci||sifa) && Ad("Head_Hands")=>("Ten",ten),

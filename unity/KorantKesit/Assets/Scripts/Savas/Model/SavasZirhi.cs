@@ -28,9 +28,20 @@ namespace Korant.Savas
             return k?.ToString()??"";
         }
 
-        static string Alan(SkinnedMeshRenderer r)
+        // Paladin kaynağında sıfır numaralı baş ağı yüz ve boyundur.
+        // Bir numaralı ağ ise kuşanılıp çıkarılabilen kapalı miğferdir.
+        internal static void BasligiAyarla(Transform model,DonanimPlani plan)
+        {
+            bool takili=plan?.mevcut!=null && plan.mevcut.Length<=13 &&
+                System.Array.Exists(plan.mevcut,e=>Uygun(e,plan.sinif,"helm"));
+            foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                if(r.sharedMesh && r.sharedMesh.name=="Zirh_helm_1")r.enabled=takili;
+        }
+
+        static string Alan(SkinnedMeshRenderer r,string adres)
         {
             string ad=r.sharedMesh.name;
+            if(adres==ElDonanimi.Elentha && ad=="Zirh_helm_0")return null;
             foreach(var y in Yuvalar)
                 if(ad.StartsWith("Zirh_"+y+"_") || r.name.StartsWith("Zirh_"+y+"_"))return y;
             // Oturmuş Kragmir iskeletinde sağ-sol kolçaklar ve omuzlar zaten ayrıdır.
@@ -82,7 +93,7 @@ namespace Korant.Savas
                 foreach(var r in yuzeyler)
                 {
                     // Baş ve avuçlar ayrı bir ağdadır. Boyun kısmı da kapüşona dahil.
-                    if(!r.sharedMesh || (Alan(r)==null && r.sharedMesh.name!="Lower_Armor"))continue;
+                    if(!r.sharedMesh || (Alan(r,adres)==null && r.sharedMesh.name!="Lower_Armor"))continue;
                     var mal=r.sharedMaterials;
                     for(int i=0;i<mal.Length;i++)
                     {
@@ -113,7 +124,7 @@ namespace Korant.Savas
                 bool bulundu=false;
                 foreach(var r in yuzeyler)
                 {
-                    if(!r.sharedMesh || Alan(r)!=e.yuva)continue;
+                    if(!r.sharedMesh || Alan(r,adres)!=e.yuva)continue;
                     bulundu=true;
                     var mal=r.sharedMaterials;
                     for(int i=0;i<mal.Length;i++)
