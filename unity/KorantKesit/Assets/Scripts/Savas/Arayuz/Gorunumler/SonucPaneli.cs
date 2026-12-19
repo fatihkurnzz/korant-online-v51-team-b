@@ -293,16 +293,18 @@ namespace Korant.Savas.Arayuz
                 rt.anchoredPosition=new Vector2(yer.x,rt.anchoredPosition.y);
             }
             for (int i = 0; i < _yildizlar.Count; i++) Goster(_yildizlar[i], s.Zafer && (s.Yildiz < 0 || i < s.Yildiz));
-            if (s.AltYazi != null && _altYazi != null) _altYazi.Yaz(s.AltYazi);
+            // Panel havuzdan geri geldiğinde bir önceki seferin satırlarını taşıma.
+            if (s.Yerel || s.AltYazi != null) _altYazi?.Yaz(s.AltYazi ?? string.Empty);
             if (_akce != null && s.Akce >= 0)
             {
                 _y.Sifirla().Ekle('+').Sayi(s.Akce);
                 _akce.Yaz(_y);
             }
 
+            else if(s.Yerel) _akce?.Yaz("—");
             Goster(_akceNot,!s.Yerel || !string.IsNullOrEmpty(s.AkceNot));
             if (_akceNot != null && s.AkceNot != null) _akceNot.Yaz(s.AkceNot);
-            if (_xp != null && s.Deneyim != null) _xp.Yaz(s.Deneyim);
+            if (s.Yerel || s.Deneyim != null) _xp?.Yaz(s.Deneyim ?? "—");
             // ek satır (bölge hâkimiyeti / yenilgi önerisi): metin varsa görünür (jetonda halka göre değişir)
             bool ekVar = !string.IsNullOrEmpty(s.Ek);
             Goster(P("ek"), ekVar);
