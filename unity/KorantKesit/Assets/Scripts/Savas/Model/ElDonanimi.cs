@@ -347,9 +347,9 @@ namespace Korant.Savas
         internal void MarvenKilicCek(bool cek)
         {
             if(!marvenEl)return;
-            if(cek && !marvenKilic)marvenKilic=KisaKilic.Olustur();
+            if(cek && !marvenKilic)marvenKilic=KisaKilic.Muhafiz(false);
             marvenEl.sharedMesh=cek?marvenKilic:bicim;
-            Sag.localScale=cek?new Vector3(1.33f,1.68f,1.22f):Vector3.one;
+            Sag.localScale=Vector3.one;
             Sag.name=cek?"Marven kılıcı":"Düşman scythe";
         }
 
@@ -358,7 +358,15 @@ namespace Korant.Savas
             var (kaynak,tur)=cozum.Insansi;
             if(!sag || string.IsNullOrEmpty(tur))return false;
             var el=model.gameObject.AddComponent<ElDonanimi>();
-            el.KilicMalzemeleri(tur);
+            if(cozum.Anahtar=="mob:death_knight" && tur=="sword")
+            {
+                el.bicim=KisaKilic.Muhafiz(true);
+                el.Boya(new Color32(248,66,24,255),.43f,.68f);
+                el.Boya(new Color32(56,50,62,255),.6f,.48f);
+                el.Boya(new Color32(183,112,53,255),.59f,.55f);
+                el.Boya(new Color32(46,26,27,255),.06f,.21f);
+            }
+            else el.KilicMalzemeleri(tur);
             el.Sag=el.Bagla(sag,1,true);
             el.Sag.name="Düşman "+tur;
             if(cozum.Anahtar=="mob:erlik" && tur=="scythe")
@@ -379,7 +387,7 @@ namespace Korant.Savas
                 siper.gameObject.SetActive(true);
             }
             if(tur=="dagger")el.Sag.localScale=new Vector3(1.09f,.94f,1.09f);
-            if(tur=="sword")el.Sag.localScale=new Vector3(1.19f,1.23f,1.1f);
+            if(tur=="sword" && cozum.Anahtar!="mob:death_knight")el.Sag.localScale=new Vector3(1.19f,1.23f,1.1f);
             el.Sag.gameObject.SetActive(true);
             return true;
         }

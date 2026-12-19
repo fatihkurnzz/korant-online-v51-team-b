@@ -6,7 +6,10 @@ namespace Korant.Savas
     // w:sword:0. Pivot kabzanın ortasında, +Y uca, +X ağızlara doğru. Ölçüler metre.
     static class KisaKilic
     {
-        public static Mesh Olustur(bool uzun=false)
+        public static Mesh Olustur(bool uzun=false) => Kur(uzun,false,false);
+        internal static Mesh Muhafiz(bool kor) => Kur(false,true,kor);
+
+        static Mesh Kur(bool uzun,bool muhafiz,bool kor)
         {
             var v=new List<Vector3>();
             var t=new[]{new List<int>(),new List<int>(),new List<int>(),new List<int>()};
@@ -36,6 +39,24 @@ namespace Korant.Savas
                     (.237f,.056f,.013f),(.735f,.052f,.013f),(.902f,.043f,.009f),(.992f,.022f,.006f)};
                 x=new[]{-1f,-.75f,-.37f,-.30f,.30f,.37f,.75f,1f};
             }
+            if(muhafiz)
+            {
+                // Sağ elin bağ noktası sabit. Marven'in uç konumu önceki
+                // .616 × 1.68 m kılıçla aynı, kabza esnetilmez.
+                kesit=new (float,float,float)[]{
+                    (.084f,.060f,.017f),(.145f,.079f,.018f),(.225f,.052f,.015f),
+                    (.256f,.065f,.014f),(.309f,.054f,.014f),(.755f,.046f,.012f),
+                    (.864f,.032f,.009f),(.908f,.020f,.006f)};
+                x=new[]{-1f,-.77f,-.33f,-.21f,.21f,.33f,.77f,1f};
+                renk=new[]{0,1,2,kor?0:1,2,1,0};
+                if(!kor)
+                    for(int i=0;i<kesit.Length;i++)
+                    {
+                        var a=kesit[i];
+                        kesit[i]=(.084f+(a.h-.084f)*1.094f,a.en*1.09f,a.d);
+                    }
+            }
+            float uc=uzun?1.069f:muhafiz?(kor?.953f:1.03488f):.616f;
             foreach(int taraf in new[]{1,-1})
             {
                 Vector3 Nokta(int k,int i)
@@ -48,7 +69,7 @@ namespace Korant.Savas
                     int k=0;
                     for(;k<kesit.Length-1;k++)
                         Dort(Nokta(k,j),Nokta(k,j+1),Nokta(k+1,j+1),Nokta(k+1,j),renk[j]);
-                    Yuz(Nokta(k,j),Nokta(k,j+1),new Vector3(0,uzun?1.069f:.616f,0),renk[j]);
+                    Yuz(Nokta(k,j),Nokta(k,j+1),new Vector3(0,uc,0),renk[j]);
                 }
                 if(uzun)
                 {
@@ -78,6 +99,9 @@ namespace Korant.Savas
             if(uzun)kol=new (float,float,float,float)[]{
                 (0,.09f,.032f,.037f),(.054f,.09f,.026f,.028f),
                 (.123f,.076f,.011f,.017f),(.162f,.108f,.018f,.019f),(.176f,.143f,.009f,.01f)};
+            if(muhafiz)kol=new (float,float,float,float)[]{
+                (0,.092f,.036f,.040f),(.062f,.094f,.032f,.030f),
+                (.114f,.070f,.015f,.017f),(.158f,.128f,.024f,.021f),(.181f,.189f,.004f,.006f)};
             foreach(int side in new[]{1,-1})
             {
                 Vector3 Kanat(int k,int j)
@@ -94,8 +118,8 @@ namespace Korant.Savas
             // Her bilezik komşusuyla aynı halkada birleşir. Üst üste binen kapak yok.
             var sap=new List<(float y,float r,int m)>{(-.119f,0,2),(-.114f,.021f,2),
                 (-.105f,.026f,2),(-.1f,.026f,1),(-.082f,.016f,2),(-.076f,.018f,2),(-.072f,.014f,2)};
-            int fazladan=uzun?12:0;
-            if(uzun)for(int k=0;k<sap.Count;k++)sap[k]=(sap[k].y-.014f*fazladan,sap[k].r*1.22f,sap[k].m);
+            int fazladan=uzun?12:muhafiz?4:0;
+            if(uzun || muhafiz)for(int k=0;k<sap.Count;k++)sap[k]=(sap[k].y-.014f*fazladan,sap[k].r*1.22f,sap[k].m);
             for(int j=0;j<9+fazladan;j++)
             {
                 float y=-.072f+(j-fazladan)*.014f;
@@ -113,7 +137,7 @@ namespace Korant.Savas
                 for(int k=1;k<sap.Count-1;k++)
                     Dort(Halka(k,j),Halka(k+1,j),Halka(k+1,j+1),Halka(k,j+1),sap[k+1].m);
             }
-            var mesh=new Mesh{name=uzun?"Çift El Kılıç":"Kısa Kılıç"};
+            var mesh=new Mesh{name=muhafiz?(kor?"Köz Muhafızı":"Marven Çeliği"):uzun?"Çift El Kılıç":"Kısa Kılıç"};
             mesh.SetVertices(v);
             mesh.subMeshCount=t.Length;
             for(int i=0;i<t.Length;i++)mesh.SetTriangles(t[i],i);
