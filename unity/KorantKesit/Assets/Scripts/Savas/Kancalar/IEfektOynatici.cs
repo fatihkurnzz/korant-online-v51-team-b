@@ -1,5 +1,10 @@
 namespace Korant.Savas
 {
+    public interface IOkUcusBilgisi
+    {
+        bool OkUcar(string anahtar);
+    }
+
     /// <summary>
     /// Görsel efekt kancası (VFX ajanı doldurur). fxTuru sözlüğü: EfektAnahtarlari ve SAVAS_CEKIRDEK.md ("dmg", "dmg.kritik", "st:burn",
     /// "vurus:&lt;beceriId&gt;", "hazirlik:&lt;beceriId&gt;", "tick:poison", "olum", "zafer" …). Bilinmeyen anahtarı sessizce yok sayabilir.

@@ -13,7 +13,7 @@ namespace Korant.Savas.Efekt
     /// Kademe QualitySettings'ten izlenir (KaliteYonetici Assembly-CSharp'ta olduğu için doğrudan bağlanamaz; adlar aynıdır).
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class EfektOynatici : MonoBehaviour, IEfektOynatici
+    public sealed class EfektOynatici : MonoBehaviour, IEfektOynatici, IOkUcusBilgisi
     {
         public const string BossGirisi = "giris.boss";
         /// <summary>Çekirdeğin varsayılan SavasZamanlamasi.EnUzunMermi'si; dönen süre bunu aşmaz.</summary>
@@ -48,6 +48,7 @@ namespace Korant.Savas.Efekt
             public ParticleSystem[] Parcacik;
             public ParticleSystemRenderer[] ParcacikR;
             public Transform MermiTr;
+            public YayDonanimi Yay;
             public ParticleSystem MermiBas, MermiIz;
             public ParticleSystemRenderer MermiBasR, MermiIzR;
             public bool[] SeritOldu, ParcacikOldu;
@@ -444,6 +445,17 @@ namespace Korant.Savas.Efekt
 
         // ---------------- IEfektOynatici ----------------
 
+        public bool OkUcar(string anahtar)
+        {
+            if(!_hazir || string.IsNullOrEmpty(anahtar))return false;
+            var c=_tablo.Coz(anahtar);
+            if(!c.Oynar)return false;
+            int i=_girdiler[c.Indeks].Tanim;
+            if(i<0 || i>=_havuzlar.Length)return false;
+            var h=_havuzlar[i];
+            return h.T!=null && h.Ornekler.Length>0 && h.T.MermiVar && h.T.mermi.tur==MermiTuru.Ok;
+        }
+
         public float Oynat(string fxTuru, BirimGorunumu kaynakBirim, BirimGorunumu hedefBirim, BaglantiNoktasi baglamNoktasi, float siddet)
         {
             if (!_hazir) return 0f;
@@ -497,6 +509,12 @@ namespace Korant.Savas.Efekt
             if (t.MermiVar && kaynakBirim != null && hedefBirim != null)
             {
                 Vector3 bas = MermiBaslangici(o, t.mermi), son = MermiHedefi(o, t.mermi);
+                if(t.mermi.tur==MermiTuru.Ok && kaynakBirim.Yay && kaynakBirim.Yay.UcusuBaslat(hedefBirim,out var uc))
+                {
+                    o.Yay=kaynakBirim.Yay;
+                    bas=uc;
+                    son=o.Yay.UcusHedefi;
+                }
                 o.MermiBaslangic = bas;
                 o.Varis = MermiSuresi.Hesapla(Vector3.Distance(bas, son), t.mermi.hiz, t.mermi.enAz, t.mermi.enCok, t.mermi.sabitSure, EnUzunMermi);
                 o.MermiTr.position = bas;
@@ -511,7 +529,7 @@ namespace Korant.Savas.Efekt
                 var ep = new ParticleSystem.EmitParams();
                 ep.startSize = t.mermi.boyut * BirimOlcegi.Hesapla(o.KaynakBoy);
                 ep.position = Vector3.zero;
-                o.MermiBas.Emit(ep, 1);
+                if(!o.Yay)o.MermiBas.Emit(ep, 1);
             }
             o.Etkin = true;
             o.Sira = ++_sira;
@@ -577,7 +595,7 @@ namespace Korant.Savas.Efekt
             if (o.Ucuyor)
             {
                 float u = Mathf.Clamp01(o.T / o.Varis);
-                Vector3 son = MermiHedefi(o, t.mermi);
+                Vector3 son = o.Yay && o.Hedef ? o.Yay.UcusHedefi : MermiHedefi(o, t.mermi);
                 if (!_erisim.HareketAz && !o.IzAcik && o.MermiIz != null && o.T > 0f)
                 {
                     var em = o.MermiIz.emission;
@@ -585,6 +603,7 @@ namespace Korant.Savas.Efekt
                     o.IzAcik = true;
                 }
                 o.MermiTr.position = Vector3.Lerp(o.MermiBaslangic, son, u) + Vector3.up * MermiSuresi.YayYuksekligi(u, t.mermi.yay);
+                if(o.Yay)o.Yay.Izle(o.MermiTr.position,son-o.MermiBaslangic+Vector3.up*(4*(1-2*u)*t.mermi.yay),u);
                 if (u >= 1f)
                 {
                     o.Ucuyor = false;
@@ -695,6 +714,7 @@ namespace Korant.Savas.Efekt
                 o.MermiIz.Clear(false);
             }
             o.Kok.SetActive(false);
+            o.Yay = null;
             o.Kaynak = null;
             o.Hedef = null;
             _butce.Birak(o.Kimlik);

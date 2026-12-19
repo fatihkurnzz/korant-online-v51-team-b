@@ -16,7 +16,7 @@ namespace Korant.Savas.Arayuz
         SavasArayuzu _hud;
         SavasHudAyarlari _ayarlar;
         float _cubukOrani=1f;
-        readonly List<Dikdortgen> _dolu=new List<Dikdortgen>(12);
+        readonly List<Dikdortgen> _dolu=new List<Dikdortgen>(18);
 
         public IReadOnlyList<BasUstuGostergesi> Etkin => _etkin;
         public event Action<int> Tiklandi;
@@ -106,7 +106,7 @@ namespace Korant.Savas.Arayuz
             for(int i=0;!sinirla && i<_etkin.Count;i++)
                 sinirla=_etkin[i].Canli && _etkin[i].EtkiVar;
             _dolu.Clear();
-            if(sinirla)BasUstuDuzeni.UstSeridiKoru(o.Mobil,o.BirimPx,_dolu);
+            if(sinirla)BasUstuDuzeni.UstSeridiKoru(o.Mobil,o.BirimPx,_dolu,_hud.OrtakCanAlani);
             for (int i = 0; i < _etkin.Count; i++)
             {
                 var g = _etkin[i];

@@ -116,6 +116,19 @@ namespace Korant.Savas
                     if (!(boy >= 0.94f && boy <= 1.06f)) boy = 1f;
                     return new GorunumCozumu(c.Anahtar, c.Tanim, c.Renk, c.IkincilRenk, c.Olcek * boy, plan, zirh:tamPlan);
                 }
+                // Yapay zekâ ve karşı takım h0 anahtarını paylaşabiliyor.
+                // Yalnız birimin kendi savaş şablonunu kullan. Özel prefabı koru.
+                if((plan==null || s.Taraf=='B' || s.YapayZeka || s.Anahtar!="h0") &&
+                    (Bul(OnekSinif+s.Sinif+":"+s.Hizip,out k) || Bul(OnekSinif+s.Sinif,out k)) &&
+                    !k.Tanim.Prefab && k.Tanim.ModelAdresi=="modeller/Xbot.glb")
+                {
+                    var kadro=SavasSinifi.Kadro(s,out var kumas);
+                    if(kadro.Adres!=null)
+                    {
+                        var c=Sonuc(k.Anahtar,k,null);
+                        return new GorunumCozumu(c.Anahtar,c.Tanim,c.Renk,c.IkincilRenk,c.Olcek,sinif:kadro,zirh:kumas);
+                    }
+                }
                 string a1 = s.Hizip != null ? OnekSinif + s.Sinif + ":" + s.Hizip : null;
                 if (a1 != null && Bul(a1, out k)) return Sonuc(a1, k, null);
                 string a2 = OnekSinif + s.Sinif;

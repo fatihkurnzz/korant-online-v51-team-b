@@ -19,7 +19,7 @@ namespace Korant.Savas
 
         public static string Silah(string tur, string sinif) => tur switch {
             "dagger"=>"hit.dagger", "axe"=>"hit.axe", "mace"=>"hit.mace",
-            "bow"=>"swing.bow", "spear"=>"hit.spear", "staff"=>"cast.arcane",
+            "bow" or "xbow"=>"swing.bow", "spear"=>"hit.spear", "staff"=>"cast.arcane",
             _=>sinif=="mage"?"cast.arcane":"hit.sword"
         };
 

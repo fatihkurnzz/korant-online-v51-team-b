@@ -301,6 +301,9 @@ namespace Korant.Savas.Arayuz
 
         // ------------------------------------------------------------------ ISavasArayuzu
 
+        internal Dikdortgen OrtakCanAlani => _bossCubugu && _bossCubugu.Gorunur
+            ? _bossCubugu.KorunanAlan : default;
+
         int _anitId = -1;
         string _anitBaslik = "Sınır Anıtı";
 

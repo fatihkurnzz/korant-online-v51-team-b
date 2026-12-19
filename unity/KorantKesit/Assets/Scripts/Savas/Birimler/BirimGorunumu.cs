@@ -20,7 +20,7 @@ namespace Korant.Savas
         AnimasyonZamani[] _zamanlar;
         List<Material> _malzemeler;
         float _boy;
-        internal YayDonanimi Yay { get; set; }
+        public YayDonanimi Yay { get; internal set; }
         internal CiftElTutus[] Tutuslar { get; set; }
         internal CiftElTutus EtkinTutus
         {
@@ -183,6 +183,18 @@ namespace Korant.Savas
 
         public void YuvayaIsinla() => Isinla(_yuva);
 
+        // Menzilli saldırıda ayakların yerini ve kamerayı değiştirmeden
+        // rakibe dön. Giriş yürüyüşüyle örtüşen atışlarda bakış önceliklidir.
+        internal void NisanYonu(BirimGorunumu hedef,float oran)
+        {
+            if(_hareket && oran<=0)return;
+            var d=hedef ? hedef.transform.position-transform.position : Vector3.zero;
+            d.y=0;
+            transform.rotation=oran>0 && d.sqrMagnitude>.001f
+                ? Quaternion.Slerp(_yuvaYonu,Quaternion.LookRotation(d),oran)
+                : _yuvaYonu;
+        }
+
         /// <summary>1x saniyede hedefe yumuşak yürür (oynatma hızıyla ölçeklenir).</summary>
         public void Git(Vector3 hedef, float sure, BirimGorunumu yakinHedef = null)
         {
@@ -190,7 +202,7 @@ namespace Korant.Savas
             _hBas = transform.position;
             _yonBas = transform.rotation;
             _yonSon = _yuvaYonu;
-            if(yakinHedef && (Cozum.YaratikModeli!=null || Cozum.Sinif.Adres==ElDonanimi.Kragmir || ElDonanimi.Adres(Cozum.Donanim,"modeller/Xbot.glb")==ElDonanimi.Kragmir))
+            if(yakinHedef && (Cozum.YaratikModeli!=null || Cozum.Sinif.Adres!=null || ElDonanimi.Adres(Cozum.Donanim,"modeller/Xbot.glb")==ElDonanimi.Kragmir))
             {
                 var yon=yakinHedef.transform.position-_hBas;
                 yon.y=0;
@@ -218,8 +230,15 @@ namespace Korant.Savas
                 + OneTasma * Mathf.Clamp01(Vector3.Dot(transform.forward, -yon));
             // Yumruk erişimi kısa. Motorun hedefini, süresini ve hasarını değiştirme.
             var plan=Cozum.Donanim;
-            if((Cozum.Sinif.Adres==ElDonanimi.Kragmir || ElDonanimi.Adres(plan,"modeller/Xbot.glb")==ElDonanimi.Kragmir) &&
-                !System.Array.Exists(plan.mevcut,e=>e.yuva=="wr" || e.yuva=="wl" && SavasParcasi.Bul(e.taban).Tur!="shield"))
+            // Rakip ve yoldaşlarda oyuncunun donanım kaydı bulunmaz.
+            // Sınıfın görünür silahı, boş el varsayılanını da kapsar.
+            var sinif=Cozum.Sinif;
+            bool yumruk=sinif.Adres!=null
+                ? sinif.Silah=="none" && (sinif.Sol==null || sinif.Kalkan)
+                : plan?.mevcut!=null && ElDonanimi.Adres(plan,"modeller/Xbot.glb")==ElDonanimi.Kragmir &&
+                  !System.Array.Exists(plan.mevcut,e=>e!=null && (e.yuva=="wr" ||
+                      e.yuva=="wl" && SavasParcasi.Bul(e.taban).Tur!="shield"));
+            if(yumruk)
                 pay=Mathf.Max(.58f,pay-.46f);
             return b + yon * Mathf.Min(pay + bosluk, m);
         }
@@ -233,7 +252,7 @@ namespace Korant.Savas
             if (_surucu != null && _surucu.Var(ad))
             {
                 _yerTutucu?.Sustur();
-                if(_surucu is GomuluKlipSurucusu glb)
+                if(!Yay && _surucu is GomuluKlipSurucusu glb)
                     glb.HedefYuksekligi(ad,YakinHedef && YakinHedef.Boy<Boy*.76f);
                 _surucu.Oynat(ad, _hiz);
                 return;

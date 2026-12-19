@@ -19,6 +19,7 @@ namespace Korant.Savas
         public string Anahtar { get; internal set; }
         /// <summary>Uzmanlık yolu (specPath).</summary>
         public string Yol { get; internal set; }
+        public string Cinsiyet { get; internal set; }
         public string SilahTuru { get; internal set; }
         // wt savaş sınıfıdır. wty tek ve çift el ayrımını, wm görsel modeli taşır.
         public string SilahTipi { get; internal set; }

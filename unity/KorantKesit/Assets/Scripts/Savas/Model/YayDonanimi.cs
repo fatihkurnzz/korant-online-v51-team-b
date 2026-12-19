@@ -13,8 +13,10 @@ namespace Korant.Savas
         readonly List<Mesh> aglar=new List<Mesh>();
         BirimGorunumu birim,hedef;
         AnimationState atis;
-        bool arbalet,firladi,tutuldu,bitti;
-        bool temasBekliyor;
+        bool arbalet,firladi,tutuldu,bitti,cekti;
+        bool temasBekliyor,ucusta,isabetli;
+        internal bool KiristeTut { get; set; }
+        Vector3 okUcu,okYonu;
         float OkBoyu => arbalet?.662f:1.002f;
         CiftElTutus.Kol sagKol,solKol;
         Transform tetik,solTutus;
@@ -77,6 +79,7 @@ namespace Korant.Savas
             avuc.localPosition=ElDonanimi.SolMerkez(adres);
             ceken=new GameObject("Kiriş parmakları").transform;
             ceken.SetParent(sag,false);
+            sagKol=new CiftElTutus.Kol(sag.parent.parent,sag.parent,sag,ceken);
             var p=avuc.localPosition;
             ceken.localPosition=new Vector3(-p.x,p.y,p.z);
             var x=Vector3.right;var y=Vector3.up;var z=Vector3.forward;
@@ -146,7 +149,6 @@ namespace Korant.Savas
                 solTutus.localPosition=avuc.localPosition;
                 solTutus.localRotation=Quaternion.LookRotation(z,new Vector3(1,.04f,0));
                 ceken.localRotation=Quaternion.LookRotation(z,new Vector3(-1,.04f,0));
-                sagKol=new CiftElTutus.Kol(sag.parent.parent,sag.parent,sag,ceken);
                 solKol=new CiftElTutus.Kol(sol.parent.parent,sol.parent,sol,solTutus);
                 orta.Kesit(3,x,(TetikYeri-y*.066f,.025f),(TetikYeri,.022f),(TetikYeri+y*.088f,.031f));
                 orta.Kesit(2,x,(TetikYeri-y*.072f,.026f),(TetikYeri-y*.058f,.026f));
@@ -186,6 +188,8 @@ namespace Korant.Savas
         internal void Nisan(BirimGorunumu u)
         {
             hedef=u;cikis=Vector3.zero;
+            KiristeTut=ucusta=isabetli=false;
+            okYonu=Vector3.zero;
             once=-1;
             firladi=false;bitti=false;temasBekliyor=false;
             if(ok)ok.gameObject.SetActive(false);
@@ -198,7 +202,36 @@ namespace Korant.Savas
             if(!hedef || hedef!=vurulan || bitti || !birim ||
                 birim.SimdikiAnimasyon is not (AnimasyonAdi.Saldiri1 or AnimasyonAdi.Saldiri2))return;
             bitti=true;
-            temasBekliyor=isabet;
+            isabetli=isabet;
+            ucusta=KiristeTut;
+            temasBekliyor=isabet && !ucusta;
+        }
+
+        // Parçacık izi ve gerçek ok aynı yörüngeyi paylaşır. Efektin saati
+        // hız ve kalite değişikliklerini yönetir, hasar işareti teması sonlandırır.
+        public bool UcusuBaslat(BirimGorunumu h,out Vector3 bas)
+        {
+            bas=Vector3.zero;
+            if(!ucusta || !h || h!=hedef || !ok || !avuc)return false;
+            bas=ok.gameObject.activeSelf ? ok.TransformPoint(Vector3.forward*OkBoyu) : avuc.position;
+            return true;
+        }
+
+        public Vector3 UcusHedefi => NisanNoktasi()+(!bitti || isabetli?Vector3.zero:birim.transform.right*.72f);
+
+        public void Izle(Vector3 uc,Vector3 yon,float u)
+        {
+            if(!ucusta)return;
+            okUcu=uc;
+            okYonu=yon.normalized;
+            if(u>=1 && !isabetli)ucusta=false;
+        }
+
+        internal void Varis(BirimGorunumu h)
+        {
+            if(!ucusta || h!=hedef)return;
+            ucusta=false;
+            temasBekliyor=isabetli;
         }
 
         Vector3 NisanNoktasi()
@@ -211,10 +244,33 @@ namespace Korant.Savas
 
         void Birak()
         {
+            if(cekti)
+            {
+                sagKol.GeriAl();
+                cekti=false;
+            }
             if(!tutuldu)return;
             sagKol.GeriAl();
             solKol.GeriAl();
             tutuldu=false;
+        }
+
+        // Nişan doğrultusunu sol el ve hedef belirler. Sağ el omuz erişimini
+        // aşmadan oku yayın içinden, yanağa doğru çeker. Bırakışta klibe dön.
+        void KirisiCek(Vector3 dayanak,Vector3 yon,float olcek,float t,float birak)
+        {
+            float cekim=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.015f,.153f,t));
+            float takip=cekim*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(birak,birak+.105f,t)));
+            if(takip<=0)return;
+            var r=ceken.rotation;
+            Vector3 arka=sagKol.AvucMerkezi(r);
+            float cekis=Mathf.Clamp(Vector3.Dot(dayanak-arka,yon)+.15f*olcek,.53f*olcek,.78f*olcek);
+            var p=dayanak-yon*cekis;
+            var g=Vector3.Lerp(ceken.position,p,takip);
+            g=arka+Vector3.ClampMagnitude(g-arka,sagKol.Erisim);
+            if(!sagKol.Hesapla(g,r,birim.transform.right-yon*.68f+Vector3.up*.12f))return;
+            sagKol.Uygula();
+            cekti=true;
         }
 
         void Kundak(Vector3 yon,float olcek,float t,bool aktif)
@@ -254,6 +310,12 @@ namespace Korant.Savas
             float t=aktif?Mathf.Clamp01(atis.normalizedTime):0;
             if(!aktif || t<once)firladi=false;
             once=t;
+            if(hedef)
+            {
+                float bak=aktif ? Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.19f,t))*
+                    Mathf.SmoothStep(0,1,Mathf.InverseLerp(.99f,.64f,t)) : 0;
+                birim.NisanYonu(hedef,ucusta || temasBekliyor ? 1f : bak);
+            }
             Vector3 merkez=avuc.position;
             float olcek=avuc.lossyScale.y;
             Vector3 up=Vector3.up;
@@ -261,6 +323,7 @@ namespace Korant.Savas
             Vector3 son=hedef && aktif?NisanNoktasi():merkez+ileri*4;
             float vur=aktif?birim.Zaman(ad).VurusAni:.45f;
             const float birak=.25f;
+            if(KiristeTut && !bitti)t=Mathf.Min(t,birak-.001f);
             Vector3 eksen=aktif?(son-merkez).normalized:ileri;
             if(eksen.sqrMagnitude<.1f || Mathf.Abs(eksen.y)>.98f)eksen=ileri;
             if(arbalet && ad!=AnimasyonAdi.Olum && ad!=AnimasyonAdi.Dirilme)
@@ -276,10 +339,12 @@ namespace Korant.Savas
             // gevşer, okun çıkış noktasını takip animasyonuyla sürükleme.
             var bas=arbalet?merkez+y*(.068f*olcek):merkez+x*(.033f*olcek);
             var bos=bas-eksen*((arbalet?.132f:.198f)*olcek);
+            if(aktif && !arbalet)KirisiCek(bas,eksen,olcek,t,birak);
             Vector3 cek=arbalet?bas-eksen*(.531f*olcek):ceken.position;
             float gergin=aktif?Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.114f,t))*
                 (1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(birak,birak+.069f,t))):0;
-            Vector3 bag=Vector3.Lerp(bos,cek,gergin);
+            // Ok kabzaya bağlıyken çentiği parmakla aynı noktada tut.
+            Vector3 bag=aktif && !arbalet && t>.055f && t<=birak ? cek : Vector3.Lerp(bos,cek,gergin);
             for(int i=0;i<2;i++)
             {
                 float c=arbalet?.518f:1f;
@@ -293,6 +358,12 @@ namespace Korant.Savas
                 var ip=kiris[i];
                 ip.SetPositionAndRotation(uc,Quaternion.LookRotation(v,avuc.right));
                 ip.localScale=new Vector3(1,1,v.magnitude/olcek);
+            }
+            if(hedef && ucusta && okYonu.sqrMagnitude>.5f)
+            {
+                ok.SetPositionAndRotation(okUcu-okYonu*OkBoyu*olcek,Quaternion.LookRotation(okYonu,up));
+                ok.gameObject.SetActive(true);
+                return;
             }
             if(hedef && temasBekliyor)
             {

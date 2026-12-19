@@ -110,7 +110,7 @@ namespace Korant.Savas
             Ekle(c, new Ipucu { Tur = IpucuTuru.HamleBasladi, Kaynak = kaynak, Hedef = nitelik.OdakHedef, Olay = h, Animasyon = sunum.Animasyon, EfektAnahtari = hazirlik, Nokta = BaglantiNoktasi.SagEl, Siddet = 1f }, 0f);
             if (yaklas)
                 Ekle(c, new Ipucu { Tur = IpucuTuru.Yaklasma, Kaynak = kaynak, Hedef = nitelik.OdakHedef, Olay = h, Sure = _ayar.YaklasmaSuresi }, _ayar.YaklasmaSuresi);
-            Ekle(c, new Ipucu { Tur = IpucuTuru.AnimasyonBasladi, Kaynak = kaynak, Hedef = nitelik.OdakHedef, Olay = h, Animasyon = sunum.Animasyon, Sure = anim.Sure }, anim.VurusSaniyesi);
+            Ekle(c, new Ipucu { Tur = IpucuTuru.AnimasyonBasladi, Kaynak = kaynak, Hedef = nitelik.OdakHedef, Olay = h, Animasyon = sunum.Animasyon, UcusAnahtari = vurus, Sure = anim.Sure }, anim.VurusSaniyesi);
             Ekle(c, new Ipucu { Tur = IpucuTuru.VurusAni, Kaynak = kaynak, Hedef = nitelik.OdakHedef, Olay = h, EfektAnahtari = vurus, Nokta = BaglantiNoktasi.Silah, Siddet = yaklas ? 1f : 0.5f }, 0f);
 
             float tepki = 0f;

@@ -25,12 +25,15 @@ namespace Korant.Savas.Arayuz
             Goster(false);
         }
 
+        internal Dikdortgen KorunanAlan { get; private set; }
+
         public float Yerlesim(HudOlcekleyici o)
         {
             var kap=P("kap")?.Rt;
             if(!kap) return o.Mobil.Alan.y;
             float birim=Hud.Tema!=null ? Hud.Tema.Birim : 2f;
             var r=o.Mobil.Boss(kap.sizeDelta.x/birim,kap.sizeDelta.y/birim);
+            KorunanAlan=new Dikdortgen(r.x*o.BirimPx,r.y*o.BirimPx,r.g*o.BirimPx,r.yuk*o.BirimPx);
             SolUst(kap,r.x*o.BirimPx,r.y*o.BirimPx,kap.sizeDelta.x,kap.sizeDelta.y);
             kap.localScale=Vector3.one*o.SabitOlcek;
             if(_ad!=null && _evre!=null)

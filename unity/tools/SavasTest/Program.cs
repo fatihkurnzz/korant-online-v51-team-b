@@ -57,6 +57,24 @@ static class Program
         Dogru(taraflar[0].KendiKahramani("ocak","warrior") && !taraflar[1].KendiKahramani("ocak","warrior"), "Rakip h0 oyuncunun görünüşünü alamaz");
         Dogru(!taraflar[0].KendiKahramani("sancak","warrior") && !taraflar[0].KendiKahramani("ocak","mage"), "Halk ve sınıf ayrımı");
         Dogru(taraflar[0].SilahTipi=="axe2" && taraflar[0].SilahModeli=="axe" && !taraflar[0].Kalkan, "Çift el balta");
+        var takim = BirimKatalogu.KurulumdanOlustur(@"{
+            ""party"":[{""key"":""h0"",""cls"":""rogue"",""gender"":""f"",""faction"":""ocak"",""wty"":""bow"",""wm"":{""weapon"":""bow""}}],
+            ""waves"":[[{""key"":""h0"",""cls"":""rogue"",""look"":{""gender"":""m""},""faction"":""sancak"",""wty"":""xbow"",""wm"":{""weapon"":""bow""}}]]}");
+        var okcu=takim.Tum[0];
+        var rakip=takim.Tum[1];
+        Dogru(okcu.Cinsiyet=="f" && rakip.Cinsiyet=="m" && rakip.SilahTipi=="xbow" && rakip.SilahModeli=="bow","Kadroda yay ve arbalet ayrımı");
+        Dogru(okcu.KendiKahramani("ocak","rogue") && !rakip.KendiKahramani("sancak","rogue"),"Rakibin ayrı görünüşü");
+        var atis=new BeceriOlayi{Birim=okcu.Id,Hedef=rakip.Id,Beceri="x_shot"};
+        atis._etkiler.Add(new HasarEtkisi{Birim=rakip.Id,Can=1});
+        var zaman=new BirimZamanlamasi();
+        zaman.Ata(okcu.Id,null,SaldiriTarzi.Uzaktan,"x_shot");
+        var dizi=new List<Ipucu>();
+        new CizelgeOlusturucu(zaman,takim,new SavasZamanlamasi()).Olustur(new List<SavasOlayi>{atis},dizi);
+        int bas=dizi.FindIndex(i=>i.Tur==IpucuTuru.AnimasyonBasladi);
+        Dogru(bas>=0 && dizi[bas].UcusAnahtari=="vurus:x_shot" && dizi[bas+1].Tur==IpucuTuru.VurusAni &&
+            dizi[bas].UcusAnahtari==dizi[bas+1].EfektAnahtari && dizi[bas+1].Hedef==rakip.Id &&
+            dizi[bas+2].Tur==IpucuTuru.EtkiUygulandi && !dizi.Exists(i=>i.Tur==IpucuTuru.Yaklasma),
+            "Menzilli atışta tek hedef ve animasyon öncesi uçuş bilgisi");
         var eski = BirimKatalogu.KurulumdanOlustur(@"{""party"":[{""key"":""h0"",""cls"":""warrior""}],""waves"":[]}").Tum[0];
         Dogru(!eski.KendiKahramani("ocak","warrior") && eski.SilahModeli==null, "Eksik eski görünüşte yedek");
         const string birim = @"{""mob"":""small_bandicoot"",""name"":""Küçük Bandikut""}";
@@ -737,9 +755,9 @@ static class Program
             Dogru(veri.Length>44 && Encoding.ASCII.GetString(veri,0,4)=="RIFF" &&
                 Encoding.ASCII.GetString(veri,8,4)=="WAVE" && veri.Skip(44).Any(b=>b!=0),"Vuruş kaydı "+kayit.Key);
         }
-        foreach(var silah in new[]{"axe","bow","spear","mace","dagger","sword","staff"})
+        foreach(var silah in new[]{"axe","bow","xbow","spear","mace","dagger","sword","staff"})
         {
-            var beklenen=silah=="bow"?"swing.bow":silah=="staff"?"cast.arcane":"hit."+silah;
+            var beklenen=silah is "bow" or "xbow"?"swing.bow":silah=="staff"?"cast.arcane":"hit."+silah;
             Dogru(SavasSesi.Silah(silah,"warrior")==beklenen,"Silah sesi "+silah);
         }
         foreach(var kip in new[]{"arena","live","feud","duel","pk","banner","anit","siege","nobet","baskin",

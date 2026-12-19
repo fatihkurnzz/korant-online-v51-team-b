@@ -9,7 +9,7 @@ namespace Korant.Savas.Arayuz
     {
         // Dalgaya koşarak giren yaratıkların çubukları çıkış düğmesi ve
         // üstteki savaş bilgileri üzerinden geçmesin. Aynı tuval birimleri.
-        public static void UstSeridiKoru(MobilSavasDuzeni mobil,float birim,List<Dikdortgen> dolu)
+        public static void UstSeridiKoru(MobilSavasDuzeni mobil,float birim,List<Dikdortgen> dolu,Dikdortgen ortak=default)
         {
             void Koru(string ad)
             {
@@ -21,6 +21,8 @@ namespace Korant.Savas.Arayuz
             Koru("hedef_karti");
             Koru("dalga");
             Koru("cikis");
+            // Sınır Anıtı ve bölüm sonu can çubuğu yalnız açıkken yer kaplar.
+            if(ortak.g>0 && ortak.yuk>0)dolu.Add(ortak);
         }
 
         public static Dikdortgen Yerlestir(Dikdortgen alan,Dikdortgen istek,float bosluk,List<Dikdortgen> dolu)

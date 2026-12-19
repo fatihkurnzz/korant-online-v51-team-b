@@ -25,6 +25,29 @@ namespace Korant.Savas.Arayuz.Testler
             }
         }
 
+        [TestCase(667,375,1)]
+        [TestCase(800,480,1)]
+        [TestCase(880,406,1)]
+        [TestCase(1600,960,2)]
+        public void AnitVeSekizKahramaninCanCubuklariAyrilir(int w,int h,int dpr)
+        {
+            var m=new MobilSavasDuzeni(Veri.Duzen,w,h,dpr,default);
+            var kap=HudAgaci.Oku(Veri.JetonMetni)["boss_cubugu"].Bul("kap").konum;
+            var r=m.Boss(kap.g,kap.yuk);
+            var ortak=new Dikdortgen(r.x*dpr,r.y*dpr,r.g*dpr,r.yuk*dpr);
+            var dolu=new List<Dikdortgen>();
+            BasUstuDuzeni.UstSeridiKoru(m,dpr,dolu,ortak);
+            Assert.AreEqual(5,dolu.Count);
+            var alan=new Dikdortgen(4,4,w-8,h-8);
+            for(int i=0;i<9;i++)
+            {
+                var istek=new Dikdortgen(ortak.OrtaX+((i%3)-1)*80*dpr,ortak.y,90*dpr,(i%2==0?20:32)*dpr);
+                var g=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu);
+                Iceride(alan,g,"Anıt");
+                for(int j=0;j<dolu.Count-1;j++)Ayri(g,dolu[j],"Anıt ve kadro "+i+" / "+j);
+            }
+        }
+
         [TestCase("w_basic","none","","Yumruk")]
         [TestCase("w_basic","none",null,"Yumruk")]
         [TestCase("w_basic",null,null,"Kılıç Darbesi")]

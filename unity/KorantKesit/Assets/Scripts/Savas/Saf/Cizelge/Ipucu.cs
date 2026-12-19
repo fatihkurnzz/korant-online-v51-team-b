@@ -20,6 +20,8 @@ namespace Korant.Savas
         public TikEtkisi Tik;
         /// <summary>IEfektOynatici'ya giden fx türü (bkz. EfektAnahtarlari; SAVAS_CEKIRDEK.md); yoksa null.</summary>
         public string EfektAnahtari;
+        // Animasyon başında, sonraki vuruşun ayrı bir uçuş süresi olup olmadığını bildirir.
+        public string UcusAnahtari;
         public BaglantiNoktasi Nokta;
         public float Siddet;
 

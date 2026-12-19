@@ -22,13 +22,7 @@ namespace Korant.Savas
             Sol=sol;
         }
 
-        public static SavasSinifi Sec(BirimSablonu s,DonanimPlani p)
-        {
-            if(s==null || p?.mevcut==null || p.secimler==null || p.secimler.Length!=0 ||
-                p.mevcut.Length>13 || !s.KendiKahramani(p.halk,p.sinif))return default;
-            var g=p.gorunus;
-            if(g!=null && (g.gender!=p.cins || g.cls!=p.sinif || g.race!=p.halk))return default;
-            var (adres,bos)=(p.halk,p.sinif,p.cins) switch
+        static (string,string) Beden(DonanimPlani p) => (p.halk,p.sinif,p.cins) switch
             {
                 ("ocak","warrior","f") => (ElDonanimi.Kragmir,"none"),
                 ("sancak","warrior","m") => (ElDonanimi.Elentha,"none"),
@@ -48,6 +42,58 @@ namespace Korant.Savas
                 ("ocak","priest","f") => ("modeller/KragmirOrgu.glb","mace"),
                 _ => (null,null)
             };
+
+        // Kadro düzeninde yalnız wm ve wty bilinebilir. Buradaki parça sıfır
+        // kimlikli bir çizim şablonudur. Kayıt ve envantere taşınmaz.
+        static DonanimParcasi Cizim(string meslek,string yuva,string tip,string model)
+        {
+            string ad=tip switch
+            {
+                "axe1" or "axe2" or "sword2" or "sword" or "spear" or "lance" or "mace2" or
+                "shield" or "staff" or "bow" or "xbow" or "dagger" or "mace" or "jamadar" => tip,
+                _ => model switch
+                {
+                    "axe"=>"axe1", "scythe"=>"lance","club"=>"mace2",
+                    "sword" or "spear" or "dagger" or "mace" or "staff" or "bow" => model,
+                    _=>null
+                }
+            };
+            if(ad==null || model=="none")return null;
+            var taban=ad switch { "xbow"=>"w:xbow:4", "jamadar"=>"w:jamadar:1", _=>"w:"+ad+":0" };
+            var parca=SavasParcasi.Bul(taban);
+            if(!parca.Eslesir(meslek,yuva) || (!string.IsNullOrEmpty(model) && parca.Model!=model))return null;
+            return new DonanimParcasi{taban=taban,yuva=yuva};
+        }
+
+        internal static SavasSinifi Kadro(BirimSablonu s,out DonanimPlani kumas)
+        {
+            kumas=null;
+            if(!s.Kahraman || s.Taraf is not ('A' or 'B'))return default;
+            // Eski kurulumda cinsiyet yok. Aynı sınıf her iki tarafta da tutarlı kalır.
+            var p=new DonanimPlani{
+                halk=s.Hizip is "ocak" or "sancak" ? s.Hizip : s.Taraf=='A'?"sancak":"ocak",
+                sinif=s.Sinif,
+                cins=s.Cinsiyet is "m" or "f"?s.Cinsiyet:s.Sinif=="rogue"?"f":"m",
+                mevcut=System.Array.Empty<DonanimParcasi>(),
+                secimler=System.Array.Empty<DonanimSecimi>()
+            };
+            var (adres,bos)=Beden(p);
+            if(adres==null)return default;
+            var sag=Cizim(s.Sinif,"wr",s.SilahTipi,s.SilahModeli??s.SilahTuru);
+            var bicim=SavasParcasi.Bul(sag?.taban);
+            var sol=bicim.El==2?null:s.Kalkan?Cizim(s.Sinif,"wl","shield","shield")
+                :Cizim(s.Sinif,"wl",null,s.SolSilahModeli);
+            kumas=p;
+            return new SavasSinifi(adres,bicim.Model??bos,sag,sol,p);
+        }
+
+        public static SavasSinifi Sec(BirimSablonu s,DonanimPlani p)
+        {
+            if(s==null || p?.mevcut==null || p.secimler==null || p.secimler.Length!=0 ||
+                p.mevcut.Length>13 || !s.KendiKahramani(p.halk,p.sinif))return default;
+            var g=p.gorunus;
+            if(g!=null && (g.gender!=p.cins || g.cls!=p.sinif || g.race!=p.halk))return default;
+            var (adres,bos)=Beden(p);
             if(adres==null)return default;
             DonanimParcasi sag=null,sol=null;
             for(int i=0;i<p.mevcut.Length;i++)

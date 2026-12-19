@@ -103,6 +103,7 @@ namespace Korant.Savas
             {
                 Id = id, Taraf = taraf, Dalga = dalga, Yuva = yuva,
                 Ad = SavasJson.Metin(d, "name"), Sinif = SavasJson.Metin(d, "cls"), Mob = SavasJson.Metin(d, "mob"), Anahtar = SavasJson.Metin(d, "key"),
+                Cinsiyet = SavasJson.Metin(d, "gender") ?? SavasJson.Metin(SavasJson.Sozluk(d,"look"), "gender"),
                 SilahTipi = SavasJson.Metin(d, "wty"), SilahModeli = SavasJson.Metin(silah, "weapon"),
                 SolSilahModeli = SavasJson.Metin(silah, "off"), Kalkan = SavasJson.Mantik(silah, "shield"),
                 Yol = SavasJson.Metin(d, "specPath"), SilahTuru = SavasJson.Metin(d, "wt"), Hizip = SavasJson.Metin(d, "faction"), Seviye = SavasJson.Tam(d, "lvl"),

@@ -137,7 +137,12 @@ namespace Korant.Savas
                 case IpucuTuru.AnimasyonBasladi:
                 {
                     var atici=G(ip.Kaynak);
-                    if(atici && atici.Yay)atici.Yay.Nisan(G(ip.Hedef));
+                    if(atici && atici.Yay)
+                    {
+                        atici.Yay.Nisan(G(ip.Hedef));
+                        if(ip.Animasyon is AnimasyonAdi.Saldiri1 or AnimasyonAdi.Saldiri2)
+                            atici.Yay.KiristeTut = _efekt is IOkUcusBilgisi ok && ok.OkUcar(ip.UcusAnahtari);
+                    }
                     atici?.Animasyon(ip.Animasyon);
                 }
                     break;
@@ -155,7 +160,11 @@ namespace Korant.Savas
                         ek = Mathf.Clamp(d, 0f, _ayar != null ? _ayar.Zamanlama.EnUzunMermi : 1.2f);
                     }
                     break;
-                case IpucuTuru.EtkiUygulandi: Etki(ip, degisim, atlandi); break;
+                case IpucuTuru.EtkiUygulandi:
+                    if(!atlandi && ip.Etki is HasarEtkisi && G(ip.Kaynak) is BirimGorunumu atan && atan.Yay)
+                        atan.Yay.Varis(G(ip.Hedef));
+                    Etki(ip, degisim, atlandi);
+                    break;
                 case IpucuTuru.Olum:
                 {
                     var b = G(ip.Hedef);
