@@ -211,6 +211,47 @@ g['materials'].append(dict(name='Savaş Baltası • çelik ve deri',doubleSided
     pbrMetallicRoughness=dict(metallicFactor=.47,roughnessFactor=.44)))
 attrs=dict(POSITION=acc(pos,'VEC3',target=34962),NORMAL=acc(norm,'VEC3',target=34962),COLOR_0=acc(cols,'VEC3',target=34962))
 g['meshes'][1]=dict(name='SavasBaltasi',primitives=[dict(attributes=attrs,indices=acc(tri,'SCALAR',5123,34963),material=metal)])
+# Kolçağın dış çelik levhası ve dikenleri astardan ayrıdır. Dolu
+# yuvada iki kesitin toplamı özgün üçgen dizisini aynen geri verir.
+def kolcak_ayir(yan, yuz, sinir):
+    ad='Kolcak.'+yan
+    dugum=next(n for n in g['nodes'] if n['name']==ad)
+    ana=g['meshes'][dugum['mesh']]['primitives'][1]
+    def oku(k):
+        a=g['accessors'][k]
+        v=g['bufferViews'][a['bufferView']]
+        boy={'VEC3':3,'VEC4':4,'VEC2':2,'SCALAR':1}[a['type']]
+        return np.frombuffer(buf,dtype={5126:'<f4',5123:'<u2',5121:'u1'}[a['componentType']],
+            count=a['count']*boy,offset=v['byteOffset']+a.get('byteOffset',0)).reshape(-1,boy).copy()
+    eski=oku(ana['indices']).ravel()
+    assert eski[:yuz*3].max()==sinir-1 and eski[yuz*3:].min()==sinir
+    ek=dict(attributes={},material=ana['material'])
+    def ayir(k,dizi,kesim,indis=False):
+        a=g['accessors'][k]
+        v=g['bufferViews'][a['bufferView']]
+        assert not a.get('byteOffset') and v['byteLength']==dizi.nbytes
+        sol,sag=dizi[:kesim],dizi[kesim:]
+        if indis:sag=sag-sinir
+        def ayarla(o,t):
+            o['count']=len(t)
+            if 'min' in o:o.update(min=t.min(0).tolist(),max=t.max(0).tolist())
+        ayarla(a,sol)
+        b=dict(a,bufferView=view(sag.tobytes(),34963 if indis else 34962))
+        ayarla(b,sag)
+        g['accessors'].append(b)
+        return len(g['accessors'])-1
+    ek['indices']=ayir(ana['indices'],eski[:,None],yuz*3,True)
+    assert np.array_equal(np.r_[oku(ana['indices']),oku(ek['indices'])+sinir].ravel(),eski)
+    for oz,k in ana['attributes'].items():
+        ek['attributes'][oz]=ayir(k,oku(k),sinir)
+    ad='KolcakPlaka.'+yan
+    g['scenes'][0]['nodes'].append(len(g['nodes']))
+    g['nodes'].append(dict(dugum,name=ad,mesh=len(g['meshes'])))
+    g['meshes'].append(dict(name='Mesh_'+ad,primitives=[ek]))
+
+kolcak_ayir('L',742,1288)
+kolcak_ayir('R',735,1292)
+
 buf.extend(bytes(-len(buf)%4))
 g['buffers'][0]['byteLength']=len(buf)
 j=json.dumps(g,separators=(',',':')).encode()

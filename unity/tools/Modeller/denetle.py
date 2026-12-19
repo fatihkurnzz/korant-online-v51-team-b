@@ -106,7 +106,7 @@ def measure(model):
     if hero:
         check(parents[ids['SavasBaltasi']]==ids['BaltaYuvasi'],'silah bağı')
         check('Balta_Model' not in ids,'çift balta')
-        for part in ['Omuz.L','Omuz.R','Eldiven.L','Eldiven.R','Orgu','Tepelik','Govde','Bacak']:
+        for part in ['Omuz.L','Omuz.R','KolcakPlaka.L','KolcakPlaka.R','Eldiven.L','Eldiven.R','Orgu','Tepelik','Govde','Bacak']:
             check('skin' in nodes[ids[part]],'iskelet eksik '+part)
     else:
         check(nodes[0]['name']==model,'yanlış yaratık')

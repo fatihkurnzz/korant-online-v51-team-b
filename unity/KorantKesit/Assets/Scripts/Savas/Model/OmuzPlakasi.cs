@@ -13,11 +13,15 @@ namespace Korant.Savas
 
         internal static void Bagla(Transform model,Transform sag,Transform sol)
         {
+            Transform solAski=null,sagAski=null;
             foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 string n=r.name;
-                if(!n.StartsWith("Omuz"))continue;
-                bool solMu=n.EndsWith("L") || n.EndsWith("L_0");
+                // glTFast kor süsünü ve çelik levhayı iki çiziciye ayırır.
+                // İkisi de aynı askıyı izler, ayrı eğim hesaplamaz.
+                if(n.StartsWith("Mesh_Omuz."))n=n.Substring(5);
+                bool solMu=n=="Omuz.L" || n.StartsWith("Omuz.L_");
+                if(!solMu && n!="Omuz.R" && !n.StartsWith("Omuz.R_"))continue;
                 var kol=solMu?sol:sag;
                 var dirsek=ModelKurucu.SonekleBul(model,solMu?"LeftForeArm":"RightForeArm");
                 if(!kol || !kol.parent || !dirsek || dirsek.parent!=kol)continue;
@@ -25,9 +29,18 @@ namespace Korant.Savas
                 int i=System.Array.IndexOf(eklemler,kol);
                 int g=System.Array.IndexOf(eklemler,kol.parent);
                 if(i<0 || g<0)continue;
+                var mevcut=solMu?solAski:sagAski;
+                if(mevcut)
+                {
+                    eklemler[i]=mevcut;
+                    r.bones=eklemler;
+                    continue;
+                }
                 var matrisler=r.sharedMesh.bindposes;
                 var bag=matrisler[g]*matrisler[i].inverse;
-                var askilik=new GameObject("Askı "+n).transform;
+                var askilik=new GameObject(solMu?"Askı Omuz.L":"Askı Omuz.R").transform;
+                if(solMu)solAski=askilik;
+                else sagAski=askilik;
                 askilik.SetParent(kol.parent,false);
                 var b=askilik.gameObject.AddComponent<OmuzPlakasi>();
                 b.kol=kol;b.dirsek=dirsek;
