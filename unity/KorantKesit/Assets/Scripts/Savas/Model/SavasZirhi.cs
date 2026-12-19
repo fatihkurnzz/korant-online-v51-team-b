@@ -49,7 +49,15 @@ namespace Korant.Savas
             foreach(var y in Yuvalar)
                 if(ad.StartsWith("Zirh_"+y+"_") || r.name.StartsWith("Zirh_"+y+"_"))return y;
             // Oturmuş Kragmir iskeletinde sağ-sol kolçaklar ve omuzlar zaten ayrıdır.
+            // glTFast aynı parçanın doku, perçin ve astar yüzlerini ayırır.
+            // Ek yüzlerde Unity düğümü Mesh_Omuz.L_1 gibi bir ad alır.
             string n=r.name;
+            if(adres==ElDonanimi.Kragmir && n.StartsWith("Mesh_",System.StringComparison.Ordinal))
+            {
+                n=n.Substring(5);
+                int son=n.LastIndexOf('_');
+                if(son>0 && int.TryParse(n.Substring(son+1),out _))n=n.Substring(0,son);
+            }
             if(n.StartsWith("Omuz") || n=="Govde")return "chest";
             if(n.StartsWith("Kolcak") || n.StartsWith("Eldiven"))return "gloves";
             if(n=="Etek" || n=="Bacak")return "legs";
@@ -78,10 +86,70 @@ namespace Korant.Savas
             return tam*Mathf.Clamp01(oran);
         }
 
+        // Ağır savaşçının temel beden yüzeyi giysinin bir parçasıdır.
+        // Kayıtta boş olan yuvada gövdeyi koru, üstündeki bağımsız
+        // savaş levhalarını kaldır. Sadece bu örneğin malzemesi değişir.
+        static void TalimGiy(SkinnedMeshRenderer[] yuzeyler,DonanimPlani plan,List<Material> sahip)
+        {
+            var shader=Resources.Load<Shader>("KorantArazi/Talim");
+            if (!shader || !shader.isSupported) return;
+            var giyili=new HashSet<string>();
+            foreach (var e in plan.mevcut)
+                if (e!=null && System.Array.IndexOf(Yuvalar,e.yuva)>=0 && Uygun(e,plan.sinif,e.yuva)) giyili.Add(e.yuva);
+            var boyalar=new Dictionary<(Material,string),Material>();
+            foreach (var r in yuzeyler)
+            {
+                if (!r.sharedMesh) continue;
+                string alan=Alan(r,ElDonanimi.Kragmir);
+                if (alan==null || giyili.Contains(alan)) continue;
+                string ad=r.name;
+                if (ad.StartsWith("Omuz") || ad.StartsWith("Mesh_Omuz") ||
+                    ad.StartsWith("Kolcak") || ad.StartsWith("Eldiven"))
+                {
+                    r.enabled=false;
+                    continue;
+                }
+                if (ad=="Mesh_Etek_2") continue;
+                var mal=r.sharedMaterials;
+                for (int i=0;i<mal.Length;i++)
+                {
+                    var m=mal[i];
+                    if (!m) continue;
+                    var key=(m,alan);
+                    if (!boyalar.TryGetValue(key,out var yeni))
+                    {
+                        yeni=new Material(shader){name="Talim "+alan+" / "+m.name};
+                        bool doku=m.name.StartsWith("Dövme") && m.HasProperty("baseColorTexture") && m.GetTexture("baseColorTexture");
+                        if (doku)
+                        {
+                            yeni.SetTexture("_BaseMap",m.GetTexture("baseColorTexture"));
+                            yeni.SetTextureScale("_BaseMap",m.GetTextureScale("baseColorTexture"));
+                            yeni.SetTextureOffset("_BaseMap",m.GetTextureOffset("baseColorTexture"));
+                        }
+                        yeni.SetFloat("_Desen",doku?1:0);
+                        Color32 ton=alan switch
+                        {
+                            "chest"=>new Color32(142,86,58,255),
+                            "legs"=>new Color32(113,52,42,255),
+                            "gloves"=>new Color32(123,83,59,255),
+                            _=>new Color32(97,65,51,255)
+                        };
+                        yeni.SetColor("_BaseColor",ton);
+                        sahip.Add(yeni);
+                        boyalar[key]=yeni;
+                    }
+                    mal[i]=yeni;
+                }
+                r.sharedMaterials=mal;
+            }
+        }
+
         internal static void Giy(Transform model,Transform bas,DonanimPlani plan,string adres,List<Material> sahip)
         {
             if(plan.mevcut==null || plan.mevcut.Length>13)return;
             var yuzeyler=model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (adres==ElDonanimi.Kragmir && plan.sinif=="warrior" && plan.halk=="ocak" && plan.cins=="f")
+                TalimGiy(yuzeyler,plan,sahip);
             // Ortak iskeletlerde yalnız giyim kumaşı değişir. Baş, gözler,
             // saç, avuç ve pelerin dokularını seçilen meslek etkilemez.
             bool celik=plan.sinif=="warrior" && (adres==ElDonanimi.Elentha || adres=="modeller/ElenthaAvci.glb");
