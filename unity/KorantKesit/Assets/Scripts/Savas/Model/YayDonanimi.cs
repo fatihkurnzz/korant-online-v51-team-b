@@ -136,7 +136,7 @@ namespace Korant.Savas
                     }
                     var o=Parca("Sadak",Yap("Sadak",kutu));
                     o.SetParent(sirt,false);
-                    o.localPosition=ocak?new Vector3(.159f,.172f,-.303f):new Vector3(.145f,.206f,-.217f);
+                    o.localPosition=new Vector3(.145f,.206f,-.217f);
                     o.localRotation=Quaternion.Euler(-4f,0,-33f);
                 }
             }

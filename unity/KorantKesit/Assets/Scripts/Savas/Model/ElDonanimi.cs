@@ -335,9 +335,9 @@ namespace Korant.Savas
         internal static (Vector3 merkez,Vector3 yon,float carpan) AvucOlcusu(string kaynak) => kaynak switch
         {
             "modeller/Trol.glb" or "modeller/KragmirSaman.glb" => (new Vector3(.025f,.201f,.053f),new Vector3(-1,.19f,.105f),1.46f),
-            "modeller/Goblin.glb" or "modeller/KragmirAvci.glb" => (new Vector3(.001f,.216f,.054f),new Vector3(-1,.22f,.048f),1.23f),
+            "modeller/Goblin.glb" => (new Vector3(.001f,.216f,.054f),new Vector3(-1,.22f,.048f),1.23f),
             "modeller/KaraMuhafiz.glb" or "modeller/KragmirMuhafiz.glb" => (new Vector3(.018f,.167f,.033f),new Vector3(-1,.25f,.143f),1f),
-            "modeller/ElenthaSifaci.glb" => (new Vector3(.015f,.143f,.031f),new Vector3(-1,.12f,.115f),1.04f),
+            "modeller/ElenthaSifaci.glb" or "modeller/KragmirAvci.glb" => (new Vector3(.015f,.143f,.031f),new Vector3(-1,.12f,.115f),1.04f),
             "modeller/KragmirBuyucu.glb" => (new Vector3(.013f,.156f,.033f),new Vector3(-1,.566f,.067f),1.08f),
             _ => (Vector3.zero,Vector3.zero,0f)
         };

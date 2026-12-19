@@ -228,6 +228,11 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
         for skin in source['skins']:
             ibm = write(read(source,skin['inverseBindMatrices']),'MAT4')
             g['skins'].append(dict(skin,inverseBindMatrices=ibm))
+        izci=kahraman and body=='priest'
+        if izci:
+            from Modeller.ocak_avci import renkler,disler
+            g['materials'][0]['emissiveFactor']=[.018,.012,.007]
+            g['materials'][0]['pbrMetallicRoughness'].update(roughnessFactor=.68,metallicFactor=.22)
         giyilen=kahraman or body in ('paladin','archer','priest','mage')
         if giyilen:from Modeller.zirh import bol
         kaynaklar={n['mesh']:n for n in g['nodes'] if 'mesh' in n}
@@ -259,12 +264,14 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     adlar=[g['nodes'][j]['name'].split(':')[-1] for j in skin['joints']]
                     decoded,indices=ayikla(no,decoded,indices,read(source,skin['inverseBindMatrices']),adlar)
                 decoded['TANGENT']=list(tangents(decoded,indices))
-                alanlar=bol(body,mesh['name'],skin,g['nodes'],decoded,indices,read(source,skin['inverseBindMatrices'])) if giyilen else [
+                if izci:
+                    decoded['COLOR_0']=renkler(mesh['name'],decoded['POSITION'])
+                alanlar=bol('ocak_avci' if izci else body,mesh['name'],skin,g['nodes'],decoded,indices,read(source,skin['inverseBindMatrices'])) if giyilen else [
                     ('ic',range(len(decoded['POSITION'])),indices,None)]
                 for bolge,kose,ucgen,kalinlik in alanlar:
                     attrs={}
                     for key,vals in decoded.items():
-                        tip='VEC4' if key=='TANGENT' else source['accessors'][prim['attributes'][key]]['type']
+                        tip='VEC4' if key=='TANGENT' else 'VEC3' if izci and key=='COLOR_0' else source['accessors'][prim['attributes'][key]]['type']
                         a=write([vals[k] for k in kose],tip,'H' if key=='JOINTS_0' else 'f',key=='POSITION')
                         attrs[key]=a
                         g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
@@ -290,6 +297,7 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     bicim['name']=n['name']='Zirh_'+bolge+'_'+str(no)
                     bicim.update(weights=[0.0],extras=dict(targetNames=['Kabartma']))
                 g['meshes'].append(bicim)
+        if izci:disler(g,write,kaynaklar[2]['skin'])
         if ocak:bas_ekle(g,source,read,write,view,OUTPUT.with_name('KragmirSavasci.glb'))
     target = {n['name']:i for i,n in enumerate(g['nodes'])}
     actions=[('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
@@ -344,7 +352,7 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
 if __name__=='__main__':
     gruplar={
         '--orgu':[('archer','KragmirOrgu')],
-        '--ocak':[('dark_knight','KragmirMuhafiz'),('goblin','KragmirAvci'),('orc','KragmirSaman')],
+        '--ocak':[('dark_knight','KragmirMuhafiz'),('priest','KragmirAvci'),('orc','KragmirSaman')],
         '--yaratiklar':[('goblin','Goblin'),('orc','Trol'),('dark_knight','KaraMuhafiz')],
         '--siniflar':[('archer','ElenthaAvci'),('priest','ElenthaSifaci'),('mage','KragmirBuyucu')]
     }

@@ -29,6 +29,10 @@ def bol(body,mesh,skin,nodes,attr,inds,ibm):
         el=np.array(['Hand' in a for a in adlar])[j]
         sinif[(w*el).sum(1)[t].mean(1)>.51]=0
         sinif[yuz]=0
+    if body=='ocak_avci' and mesh=='Lower_Armor':
+        # Yüz Head_Hands üzerindedir. Aynı kapüşon kumaşında yüz ve
+        # göğüs malzemesi arasında zikzak bir sınır oluşturma.
+        sinif[yuz]=yuvalar.index('chest')
     if body=='archer' and ('Eyes' in mesh or 'Clothes' in mesh):sinif[:]=0
     # Aynı konumun UV ve normal dikişi yüzünden birden çok kopyası olabilir.
     # Başka yuvaya dokunan tüm kopyaları sabit bırak.
@@ -66,6 +70,10 @@ def bol(body,mesh,skin,nodes,attr,inds,ibm):
     boy=np.linalg.norm(p[t]-p[np.roll(t,1,axis=1)],axis=2)
     np.minimum.at(en,g[t],np.minimum(boy,np.roll(boy,-1,axis=1))*.23)
     d=hedef[g]*en[g,None]
+    if body=='ocak_avci' and mesh=='Lower_Armor':
+        # Kapüşon, alınlıkla birlikte başa oturur. Göğüs zırhının
+        # kalınlığı onu dışarı itmesin. Yaka dikişi de ortak kalır.
+        sabit |= np.isin(g,g[t[yuz]])
     d[sabit]=0
     # Dar ve uzun üçgenler yerel normal yönünde devrilmemeli.
     def alan(q):

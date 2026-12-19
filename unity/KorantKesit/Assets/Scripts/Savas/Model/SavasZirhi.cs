@@ -118,7 +118,8 @@ namespace Korant.Savas
                             if(ornek.HasProperty("metallicFactor"))
                                 ornek.SetFloat("metallicFactor",.08f+.051f*kademe);
                             if(ornek.HasProperty("roughnessFactor"))
-                                ornek.SetFloat("roughnessFactor",.68f-.046f*kademe);
+                                ornek.SetFloat("roughnessFactor",adres=="modeller/KragmirAvci.glb" && e.yuva=="chest"
+                                    ?.76f:.68f-.046f*kademe);
                             if(ornek.HasProperty("emissiveFactor"))
                                 ornek.SetColor("emissiveFactor",ornek.GetColor("emissiveFactor")*ton);
                             sahip.Add(ornek);kaplama.Add(anahtar,ornek);
