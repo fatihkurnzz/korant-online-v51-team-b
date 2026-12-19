@@ -54,6 +54,8 @@ namespace Korant.Savas
         Quaternion _yuvaYonu = Quaternion.identity;
 
         // hareket
+        HamleAdimi _adim;
+        bool _geriAdim;
         bool _hareket;
         Vector3 _hBas, _hHedef;
         Quaternion _yonBas, _yonSon;
@@ -129,6 +131,8 @@ namespace Korant.Savas
             HavuzAnahtari = havuzAnahtari;
             _pivot = pivot;
             _model = model;
+            if(model && (cozum.Donanim!=null || cozum.Sinif.Adres!=null))
+                _adim=HamleAdimi.Kur(model);
             _canCapasi = canCapasi;
             // Kısa kılıç düzeninde Sinif.Adres boş kalır. Pelerinli gövdeyi gerçek ağından bul.
             if(model && (cozum.Sinif.Adres=="modeller/KragmirMuhafiz.glb" || cozum.Sinif.Adres==ElDonanimi.Elentha || cozum.Donanim!=null))
@@ -167,6 +171,8 @@ namespace Korant.Savas
         /// <summary>Havuza dönerken: hareket/animasyon/halka sıfırlanır, gizlenir.</summary>
         public void Sifirla()
         {
+            _adim?.GeriAl();
+            _geriAdim=false;
             _hareket = false;
             _animKalan = 0f;
             YakinHedef = null;
@@ -193,6 +199,8 @@ namespace Korant.Savas
 
         public void Isinla(Vector3 konum)
         {
+            _adim?.GeriAl();
+            _geriAdim=false;
             _hareket = false;
             YakinHedef = null;
             transform.SetPositionAndRotation(konum, _yuvaYonu);
@@ -215,6 +223,8 @@ namespace Korant.Savas
         /// <summary>1x saniyede hedefe yumuşak yürür (oynatma hızıyla ölçeklenir).</summary>
         public void Git(Vector3 hedef, float sure, BirimGorunumu yakinHedef = null)
         {
+            _adim?.GeriAl();
+            _geriAdim=false;
             YakinHedef = yakinHedef;
             _hBas = transform.position;
             _yonBas = transform.rotation;
@@ -231,7 +241,11 @@ namespace Korant.Savas
             _hareket = true;
         }
 
-        public void YuvayaDon(float sure) => Git(_yuva, sure);
+        public void YuvayaDon(float sure)
+        {
+            Git(_yuva, sure);
+            _geriAdim=true;
+        }
 
         /// <summary>Hedefin önüne (yakın dövüş): aradaki doğrunun üzerinde hedefe pay kadar uzakta durur.</summary>
         public Vector3 Onune(BirimGorunumu hedef, float pay)
@@ -282,6 +296,8 @@ namespace Korant.Savas
         /// <summary>Atlama: geçişsiz son poz (ölümde devrik, değilse bekleme), yuvada.</summary>
         public void Aninda(AnimasyonAdi ad)
         {
+            _adim?.GeriAl();
+            _geriAdim=false;
             YakinHedef = null;
             _anim = AnimasyonAdlari.SondaKalir(ad) ? ad : AnimasyonAdi.Bekleme;
             _animKalan = 0f;
@@ -308,8 +324,15 @@ namespace Korant.Savas
             _halka.SetPropertyBlock(_blok);
         }
 
+        void LateUpdate()
+        {
+            if(_hareket && (_geriAdim || YakinHedef))
+                _adim?.Uygula(_hHedef-_hBas,transform.forward,_boy,_ht,_geriAdim);
+        }
+
         void Update()
         {
+            _adim?.GeriAl();
             float dt = Time.deltaTime * _hiz;
             if(_pelerin)
             {
