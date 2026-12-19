@@ -769,6 +769,68 @@ def savasci_govdesi(g,yaz):
                   (-.050,.134,.164,-.015,bakir),(-.042,.121,.135,-.015,golge)],
                   24,lambda y,f,c:(.032*sin(f)*taraf,0.,c))
     cik('Zirh_legs_kayis','Ocak_Kayis',.27)
+    # Dış uylukta, dizlikten yukarıda biten iki bağımsız etek kanadı.
+    # Deri ve dövme çelik aynı yuvaya ait. İkisi birlikte çizilmez.
+    # Bir kanadın bütün kabartması tek kapalı yüzey, tabanda ayrı kopya yok.
+    for tam in (False, True):
+        for taraf,ad in [(1,'Left'),(-1,'Right')]:
+            ilk=len(v)
+            m=24
+            # Boyuna kesit. Alt kenar iki V, üstü kayışa kıvrılan tek levha.
+            kesitler=[(0.,-.009,golge),(.019,.002,kenar),(.046,.006,bakir),
+                      (.070,.006,kenar),(.082,-.001,golge),(.16,.002,demir),
+                      (.27,.004,celik),(.37,.005,demir),(.38,-.002,golge),
+                      (.394,.009,kenar),(.427,.010,bakir),(.446,.006,demir),
+                      (.55,.006,celik),(.635,.004,demir),(.65,-.001,golge),
+                      (.664,.012,kenar),(.691,.013,bakir),(.72,.008,demir),
+                      (.81,.005,celik),(.925,.003,demir),(.945,.005,kenar),
+                      (.975,.002,bakir),(1.,-.007,golge)]
+            if not tam:
+                kesitler=[(0.,-.008,golge),(.025,.002,deri),(.046,.002,bakir),
+                          (.06,.001,deri),(.37,0.,deri),(.67,0.,deri),
+                          (.93,0.,deri),(.955,.003,bakir),(1.,-.006,golge)]
+            for u,relief,c in kesitler:
+                for i in range(m+1):
+                    # İnce iç sınır avuç ve balta sapından uzakta kalır.
+                    f=-.49+2.69*i/m
+                    kaburga=max(0.,1-abs(i-6)/4.)+.72*max(0.,1-abs(i-18)/5.)
+                    alt=-.138-.067*kaburga+.027*sin(f)
+                    y=alt*(1-u)+(.091+.036*sin(f))*u
+                    kalinlik=.022 if tam else .013
+                    r=relief+kalinlik+(.013 if tam else .004)*kaburga
+                    ton=c
+                    if i in (0,m):ton=golge
+                    elif i in (1,m-1):ton=bakir if tam else deri
+                    elif tam and .45<u<.65 and i in (5,6,7,17,18,19):
+                        ton=lav if (i in (6,18))==bool(u>.6) else golge
+                    elif tam and i in (6,18) and .1<u<.35:ton=kenar
+                    elif not tam and i%6==0:ton=golge
+                    x=.133+(.138+r)*sin(f)
+                    z=-.015+(.164+r)*cos(f)
+                    ekle((.003+taraf*x,y,z),ton,bacak(y,ad))
+            # Ters yüzde yalnız dış sınırları ve uçları izle.
+            for i in range(m+1):
+                f=-.49+2.69*i/m
+                x=.133+.138*sin(f)
+                z=-.015+.164*cos(f)
+                ekle((.003+taraf*x,.032*sin(f)-.045,z),golge,bacak(-.045,ad))
+            n=len(kesitler)+1
+            def yuz(a,b,c):
+                t.append((a,b,c) if taraf>0 else (a,c,b))
+            for k in range(n):
+                for i in range(m):
+                    a=ilk+k*(m+1)+i
+                    b=ilk+(k+1)%n*(m+1)+i
+                    yuz(a,a+1,b+1)
+                    yuz(a,b+1,b)
+            for i in (0,m):
+                merkez=ilk+(n-1)*(m+1)+i
+                for k in range(n-2):
+                    a=ilk+k*(m+1)+i
+                    if i==0:yuz(merkez,a,a+m+1)
+                    else:yuz(merkez,a+m+1,a)
+        if tam:cik('Zirh_legs_plaka','Ocak_DovmeEtek',.48)
+        else:cik('Ocak_DeriEtek','Ocak_TalimEtegi',.06)
     def cizme(y,f,c):
         on=max(0.,cos(f))
         uc=on**10

@@ -148,6 +148,17 @@ namespace Korant.Savas
         {
             if(plan.mevcut==null || plan.mevcut.Length>13)return;
             var yuzeyler=model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if(adres=="modeller/KragmirMuhafiz.glb" && plan.sinif=="warrior" &&
+               plan.halk=="ocak" && plan.cins=="m")
+            {
+                bool plaka=System.Array.Exists(plan.mevcut,e=>Uygun(e,plan.sinif,"legs"));
+                foreach(var r in yuzeyler)
+                {
+                    if(!r.sharedMesh)continue;
+                    if(r.sharedMesh.name=="Ocak_DeriEtek")r.enabled=!plaka;
+                    if(r.sharedMesh.name=="Zirh_legs_plaka")r.enabled=plaka;
+                }
+            }
             if (adres==ElDonanimi.Kragmir && plan.sinif=="warrior" && plan.halk=="ocak" && plan.cins=="f")
                 TalimGiy(yuzeyler,plan,sahip);
             // Ortak iskeletlerde yalnız giyim kumaşı değişir. Baş, gözler,

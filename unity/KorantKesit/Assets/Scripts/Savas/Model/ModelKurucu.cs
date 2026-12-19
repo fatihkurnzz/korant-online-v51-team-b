@@ -99,6 +99,8 @@ namespace Korant.Savas
                         case "Zirh_chest_1":
                         case "Zirh_chest_0":
                         case "Ocak_Sac": r.enabled=!savasci; break;
+                        case "Zirh_legs_plaka": r.enabled=false; break;
+                        case "Ocak_DeriEtek":
                         case "Zirh_gloves_kor":
                         case "Zirh_chest_kor":
                         case "Ocak_Uyluk":
