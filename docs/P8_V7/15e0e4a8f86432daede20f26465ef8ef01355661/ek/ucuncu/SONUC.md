@@ -20,4 +20,11 @@ Tüm sonuçlar geliştirici kanıtıdır; bağımsız kabul değildir. Editör/P
 | 10 | `10_kaynak/` | `UT10_kaynak_esleme_denetle.patch` (bağımsız; yeni araç) | yok. 2 uyarı (korumasız `Resources.Load`, kusur değil). `paket_dogrula`'nın görmediği ofset kaymasını yakalar | 0 hata, 702/702 kimlik, 14 paket, çıkış 2 (Fable yeniden) | 6/6 bozulma yakalandı | D1 üretilmiş çıktı yok; geç yükleme Play Mode; `EKRANLAR.md` 37 ekran, S2/S3 durumlu 19 satır sentetik kayıt üreticisi yok → açık |
 
 ## Birleşik uygulama
-1–7, 9, 10 birlikte denendi: tüm yamalar uygulandı, tüm testler geçti (`BIRLESIK.md`). İş 8 gelince yenilenecek.
+1–10 birlikte denendi: 16 yama uygulandı, birleşik ağaçta 21 test komutunun hepsi beklenen çıkışla bitti (`BIRLESIK.md`).
+
+## Astra için öncelik (Fable önerisi)
+1. **UT8 keşif "Erken dön" kimliği (orta, hak/ödül kaybı):** `8_takvim_etkinlik/` yama 2 + 4; Play Mode §7.1 (eski onay yeni keşfi bitirmemeli).
+2. **UT4 şehir ve menü (orta):** reddedilen klan adı taslağı silinmesi ve Kral Otağı levhasının Destan açması; `4_sehir_menu/` yama 1–4, P4-1…P4-5.
+3. **Görünür kilit ve yönlendirme (düşük):** UT8 Hisar/Oba Avı kilidi (yama 3) ve UT5 m15 "Klan kur" yönlendirmesi; ardından birleşik ağaçta
+   Play Mode turu (`BIRLESIK.md`), 667×375/800×480/1280×720 HUD (UT1) ve "→" glifi (B9-1).
+Web kural gözlemleri (UT2 G1–G5, UT7 engel/davet, UT5 kazanılmamış unvan Sıralama'da) ürün kararıdır; Unity yaması bunlara bağlı değil.
