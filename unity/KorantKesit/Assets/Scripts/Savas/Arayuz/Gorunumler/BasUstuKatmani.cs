@@ -124,6 +124,14 @@ namespace Korant.Savas.Arayuz
             _dolu.Clear();
             _baslar.Clear();
             _govdeler.Clear();
+            // Kayarak gelen açılış yazısı kısa süreliğine bütün orta alanı kullanır.
+            // Kart kapanana kadar hareketli etiketler dokunma da yakalamamalı.
+            if(Application.isPlaying && _hud.AcilisKarti && _hud.AcilisKarti.Gorunur)
+            {
+                foreach(var g in _etkin)
+                    if(g.Canli && !g.SabitKonumVar)g.Kadrajda(false);
+                return;
+            }
             if(sinirla && kam && Application.isPlaying)
             {
                 foreach(var g in _etkin)
