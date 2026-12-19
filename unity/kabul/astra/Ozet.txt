@@ -1,0 +1,218 @@
+PM302 • Anıt 4+4 ve savaş başlığı
+804 KART302 3 kart karesi, 0 çakışma, 9 gösterge geri geldi
+804 CHECK963 turns=48 arrows=12
+806 EXIT 0 errors=0
+
+PM304 • Canlı savaş başlığı
+211 KART304 ilk 10 yerleşik 3 canlı 8
+227 KART304 sabit 11 görünür veya etkin 0 geri 8
+227 EXIT 0 errors=0
+
+PM303 • Üç harpi
+21 YARATIK206 harpy_queen modeller/HarpiKralice.glb Boss 1 (2.11, 2.89, 3.90) zemin 0
+55 YARATIK206 harpy modeller/Harpi.glb Yaratık 1 (0.98, 1.54, 2.08) zemin 0
+92 YARATIK206 raven_harpy modeller/KuzgunHarpi.glb Yaratık 1 (1.19, 1.82, 2.45) zemin 0
+117 YARATIK206 grubu tamam
+118 EXIT 0 errors=0
+
+PM305 • On bir ruh
+25 YARATIK206 mana_predator modeller/ManaAvcisi.glb Boss 1 (2.07, 3.03, 3.37) zemin 0.04321623
+61 YARATIK206 ghost modeller/Hayalet.glb Yaratık 1 (1.46, 1.78, 1.46) zemin 0.02607071
+95 YARATIK206 lamentation modeller/Agit.glb Yaratık 1 (1.47, 1.78, 1.52) zemin 0.02607077
+130 YARATIK206 mana_spectre modeller/ManaRuhu.glb Yaratık 1 (1.14, 1.69, 1.26) zemin 0.02382123
+164 YARATIK206 phantom modeller/AkHayalet.glb Yaratık 1 (1.46, 1.78, 1.46) zemin 0.02607071
+200 YARATIK206 red_ghost modeller/AlHayalet.glb Yaratık 1 (1.39, 1.69, 1.39) zemin 0.02476722
+235 YARATIK206 screamer modeller/Ciglik.glb Yaratık 1 (1.39, 1.69, 1.46) zemin 0.02476722
+270 YARATIK206 shadow_spectre modeller/GolgeRuhu.glb Yaratık 1 (1.60, 2.00, 1.60) zemin 0.02847195
+306 YARATIK206 specter modeller/MorTayf.glb Yaratık 1 (1.50, 1.69, 1.49) zemin 0.02639621
+341 YARATIK206 wandering_spectre modeller/GezginTayf.glb Yaratık 1 (1.56, 1.78, 1.54) zemin 0.02778554
+375 YARATIK206 wraith modeller/Tayf.glb Yaratık 1 (1.47, 1.69, 1.46) zemin 0.02639621
+400 YARATIK206 grubu tamam
+401 EXIT 0 errors=0
+
+PM308 • Takımlar ve sınıf kısıtı
+141 VIT306 sancak.warrior.m doğru 13 yanlış 0 tekrar 0
+260 VIT306 ocak.warrior.f doğru 13 yanlış 0 tekrar 0
+403 VIT306 ocak.warrior.m doğru 13 yanlış 0 tekrar 0
+540 VIT306 sancak.warrior.f doğru 13 yanlış 0 tekrar 0
+652 VIT306 ocak.rogue.m doğru 11 yanlış 0 tekrar 0
+772 VIT306 ocak.rogue.f doğru 11 yanlış 0 tekrar 0
+888 VIT306 sancak.rogue.m doğru 11 yanlış 0 tekrar 0
+1000 VIT306 sancak.rogue.f doğru 11 yanlış 0 tekrar 0
+1195 VIT306 ocak.mage.m doğru 18 yanlış 0 tekrar 0
+1384 VIT306 ocak.mage.f doğru 18 yanlış 0 tekrar 0
+1573 VIT306 sancak.mage.m doğru 18 yanlış 0 tekrar 0
+1762 VIT306 sancak.mage.f doğru 18 yanlış 0 tekrar 0
+1895 VIT306 ocak.priest.m doğru 14 yanlış 0 tekrar 0
+2028 VIT306 ocak.priest.f doğru 14 yanlış 0 tekrar 0
+2161 VIT306 sancak.priest.m doğru 14 yanlış 0 tekrar 0
+2295 VIT306 sancak.priest.f doğru 14 yanlış 0 tekrar 0
+2296 MODEL179 kontrol edilen yerleşim 16
+2297 EXIT 0 errors=0
+
+PM309 • 1-2, elle hedef, sekiz temas ve sonuç paneli
+392 KILIT297 2 kilit, HP=True MP=True oto geri geldi
+407 DOKUN242 hedef seçildi
+854 HIT CHECK 8 of 8 misses=0
+854 WAVES 1-2 mob:wild_bandicoot/mob:small_bandicoot/mob:rabid_bandicoot
+862 SONUC309 1-2 doğal id=4
+880 PANEL309 yuzuk simge=True
+884 PANEL309 eslesmedi simge=False
+886 PANEL309 yol simge=False
+888 PANEL309 yenilgi simge=False
+892 PANEL309 silah simge=True
+894 PANEL309 sayi simge=False
+911 item #2 +2 retained after regular stage
+913 EXIT 0 errors=0
+
+PM310 • Dene ekranı ve bellek
+457 RAM310 4 Mesh 16 2650000
+457 RAM310 4 Material 208 514095
+457 RAM310 4 Texture2D 752 176767792
+457 RAM310 4 RenderTexture 12 27666186
+457 RAM310 4 AnimationClip 30 7019972
+457 TUM310 4 oyun 214618045 toplam 409831170 yonetilen 874860544 eski 0
+681 RAM310 8 Mesh 16 2650000
+681 RAM310 8 Material 208 514095
+681 RAM310 8 Texture2D 752 176767792
+681 RAM310 8 RenderTexture 12 27666186
+681 RAM310 8 AnimationClip 30 7019972
+681 TUM310 8 oyun 214618045 toplam 459953659 yonetilen 954617856 eski 0
+906 RAM310 12 Mesh 16 2650000
+906 RAM310 12 Material 208 514095
+906 RAM310 12 Texture2D 752 176767792
+906 RAM310 12 RenderTexture 12 27666186
+906 RAM310 12 AnimationClip 30 7019972
+906 TUM310 12 oyun 214618045 toplam 423836040 yonetilen 904478720 eski 0
+1135 RAM310 16 Mesh 16 2650000
+1135 RAM310 16 Material 208 514095
+1135 RAM310 16 Texture2D 752 176767792
+1135 RAM310 16 RenderTexture 12 27666186
+1135 RAM310 16 AnimationClip 30 7019972
+1135 TUM310 16 oyun 214618045 toplam 473931132 yonetilen 986116096 eski 0
+1362 RAM310 20 Mesh 16 2649540
+1362 RAM310 20 Material 208 514095
+1362 RAM310 20 Texture2D 752 176767792
+1362 RAM310 20 RenderTexture 12 27666186
+1362 RAM310 20 AnimationClip 30 7019972
+1362 TUM310 20 oyun 214617585 toplam 424603543 yonetilen 921985024 eski 0
+1362 MEM310 20 doğal dönüş, süre yenilemesi 0
+1364 RAM310 21 Mesh 16 2649540
+1364 RAM310 21 Material 208 514095
+1364 RAM310 21 Texture2D 752 176767792
+1364 RAM310 21 RenderTexture 12 27666186
+1364 RAM310 21 AnimationClip 30 7019972
+1364 TUM310 21 oyun 214617585 toplam 387295280 yonetilen 816099328 eski 0
+1364 EXIT 0 errors=0
+
+PM312 • Dokuz trol, yedi goblin ve evre
+26 GARD312 troll_king True
+26 EL312 troll_king axe 4
+40 YARATIKATAK206 troll_king Korant_Saldiri1 0.45
+46 EVRE206 troll_king False 1
+46 EVRE206 troll_king True 1
+50 OLUM206 troll_king Korant_Olum
+63 GARD312 hobgoblin False
+63 EL312 hobgoblin sword 4
+77 YARATIKATAK206 hobgoblin Korant_Saldiri1 0.45
+87 OLUM206 hobgoblin Korant_Olum
+94 GARD312 bugbear False
+94 EL312 bugbear club 4
+108 YARATIKATAK206 bugbear Korant_Saldiri1 0.45
+118 OLUM206 bugbear Korant_Olum
+125 GARD312 goblin False
+125 EL312 goblin dagger 4
+139 YARATIKATAK206 goblin Korant_Saldiri1 0.45
+149 OLUM206 goblin Korant_Olum
+156 GARD312 goblin_bouncer False
+156 EL312 goblin_bouncer club 4
+170 YARATIKATAK206 goblin_bouncer Korant_Saldiri1 0.45
+180 OLUM206 goblin_bouncer Korant_Olum
+187 GARD312 goblin_juggler False
+187 EL312 goblin_juggler dagger 4
+201 YARATIKATAK206 goblin_juggler Korant_Saldiri1 0.45
+211 OLUM206 goblin_juggler Korant_Olum
+218 GARD312 goblin_necromancer True
+218 EL312 goblin_necromancer staff 5
+232 YARATIKATAK206 goblin_necromancer Korant_Saldiri1 0.45
+242 OLUM206 goblin_necromancer Korant_Olum
+249 GARD312 half_troll_captain True
+249 EL312 half_troll_captain axe 4
+263 YARATIKATAK206 half_troll_captain Korant_Saldiri1 0.45
+273 OLUM206 half_troll_captain Korant_Olum
+280 GARD312 half_troll_warrior True
+280 EL312 half_troll_warrior axe 4
+294 YARATIKATAK206 half_troll_warrior Korant_Saldiri1 0.45
+304 OLUM206 half_troll_warrior Korant_Olum
+311 GARD312 kobold False
+311 EL312 kobold kazma 4
+325 YARATIKATAK206 kobold Korant_Saldiri1 0.45
+335 OLUM206 kobold Korant_Olum
+342 GARD312 troll True
+342 EL312 troll club 4
+356 YARATIKATAK206 troll Korant_Saldiri1 0.45
+366 OLUM206 troll Korant_Olum
+373 GARD312 troll_berserker True
+373 EL312 troll_berserker axe 4
+387 YARATIKATAK206 troll_berserker Korant_Saldiri1 0.45
+397 OLUM206 troll_berserker Korant_Olum
+404 GARD312 troll_captain True
+404 EL312 troll_captain mace 4
+418 YARATIKATAK206 troll_captain Korant_Saldiri1 0.45
+428 OLUM206 troll_captain Korant_Olum
+435 GARD312 troll_shaman True
+435 EL312 troll_shaman staff 5
+449 YARATIKATAK206 troll_shaman Korant_Saldiri1 0.45
+459 OLUM206 troll_shaman Korant_Olum
+466 GARD312 troll_warrior True
+466 EL312 troll_warrior sword2 4
+480 YARATIKATAK206 troll_warrior Korant_Saldiri1 0.45
+490 OLUM206 troll_warrior Korant_Olum
+497 GARD312 troll_witch_doctor True
+497 EL312 troll_witch_doctor staff 5
+511 YARATIKATAK206 troll_witch_doctor Korant_Saldiri1 0.45
+521 OLUM206 troll_witch_doctor Korant_Olum
+523 EXIT 0 errors=0
+
+PM314 • Çift silah ve ön kol
+27 GARD314 troll_king True
+27 EL312 troll_king axe 4
+41 YARATIKATAK206 troll_king Korant_Saldiri1 0.45
+47 EVRE206 troll_king False 1
+47 EVRE206 troll_king True 1
+51 OLUM206 troll_king Korant_Olum
+65 GARD314 goblin_juggler True
+65 EL312 goblin_juggler dagger 4
+79 YARATIKATAK206 goblin_juggler Korant_Saldiri1 0.45
+89 OLUM206 goblin_juggler Korant_Olum
+96 GARD314 goblin_necromancer True
+96 EL312 goblin_necromancer staff 5
+110 YARATIKATAK206 goblin_necromancer Korant_Saldiri1 0.45
+120 OLUM206 goblin_necromancer Korant_Olum
+127 GARD314 half_troll_warrior True
+127 EL312 half_troll_warrior axe 4
+141 YARATIKATAK206 half_troll_warrior Korant_Saldiri1 0.45
+151 OLUM206 half_troll_warrior Korant_Olum
+158 GARD314 troll_berserker True
+158 EL312 troll_berserker axe 4
+172 YARATIKATAK206 troll_berserker Korant_Saldiri1 0.45
+182 OLUM206 troll_berserker Korant_Olum
+184 EXIT 0 errors=0
+
+PM313 • Eski ödül metinlerini temizleme
+932 HIT CHECK 8 of 8 misses=0
+939 SONUC309 1-2 doğal id=0
+955 YENI313 yuzuk XP ve başlık temiz
+957 PANEL309 yuzuk simge=True
+959 YENI313 eslesmedi XP ve başlık temiz
+961 PANEL309 eslesmedi simge=False
+963 YENI313 yol XP ve başlık temiz
+963 PANEL309 yol simge=False
+965 YENI313 yenilgi XP ve başlık temiz
+965 PANEL309 yenilgi simge=False
+967 YENI313 silah XP ve başlık temiz
+969 PANEL309 silah simge=True
+971 YENI313 sayi XP ve başlık temiz
+971 PANEL309 sayi simge=False
+987 item #2 +2 retained after regular stage
+989 EXIT 0 errors=0
