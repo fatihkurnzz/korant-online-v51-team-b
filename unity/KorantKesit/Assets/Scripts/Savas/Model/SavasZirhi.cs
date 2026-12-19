@@ -212,6 +212,11 @@ namespace Korant.Savas
                                 yeni.SetColor("_Kumas",iplik);
                                 yeni.SetColor("_Metal",metal);
                                 yeni.SetFloat("_Dokuma",alan=="chest"?1f:alan=="legs"?.65f:.15f);
+                                if(alan=="chest" && r.sharedMesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord1))
+                                {
+                                    yeni.SetFloat("_Nisan",plan.sinif=="rogue"?1:plan.sinif=="mage"?2:3);
+                                    yeni.SetFloat("_Kor",ocak?1:0);
+                                }
                                 yeni.SetFloat("_Atlas",adres=="modeller/ElenthaSifaci.glb"?1f:0f);
                             }
                             boyalar.Add((m,alan),yeni);sahip.Add(yeni);

@@ -300,8 +300,8 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     # Göğüsteki rün ikinci UV kanalında, omurga ile esner.
                     # İki eksende de merkez .5 olduğundan dikey UV çevrimi
                     # simetrik motifi ters çeviremez. Arka yüz işaret dışıdır.
-                    if body in ('paladin','archer') and not ocak and bolge=='chest':
-                        orta=.577 if body=='archer' else .63
+                    if bolge=='chest' and (body in ('paladin','archer') or (body=='priest' and not kahraman)):
+                        orta=.577 if body=='archer' else .475 if body=='priest' else .63
                         def run_uv(k):
                             x,y,z=decoded['POSITION'][k]
                             return (.5+x,.5+y-orta) if z>.047 else (.5+x,1.35)
