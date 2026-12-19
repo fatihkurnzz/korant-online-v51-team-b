@@ -121,5 +121,122 @@ namespace Korant.Savas
             mesh.RecalculateBounds();
             return mesh;
         }
+
+        // F08, F13 ve F14. Hançerin sapı +Y, katarın yatay tutamağı +X.
+        // Eksenlerin kesişimi üçünde de aynı avuç merkezi.
+        internal static Mesh Hancer(bool katar,bool avci)
+        {
+            var v=new List<Vector3>(1900);
+            var t=new[]{new List<int>(),new List<int>(),new List<int>(),new List<int>()};
+            void Yuz(Vector3 a,Vector3 b,Vector3 c,int boya)
+            {
+                int i=v.Count;
+                v.Add(a);v.Add(b);v.Add(c);
+                t[boya].Add(i);t[boya].Add(i+1);t[boya].Add(i+2);
+            }
+            void Dort(Vector3 a,Vector3 b,Vector3 c,Vector3 d,int boya)
+            {
+                Yuz(a,b,c,boya);Yuz(c,d,a,boya);
+            }
+            // Değişken orta sırt, iki yan kanal ve ağız pahları.
+            var hat=katar ? new (float y,float x,float en)[]{
+                (.070f,0,.051f),(.094f,0,.052f),(.112f,0,.041f),(.195f,0,.036f),
+                (.253f,0,.027f),(.300f,0,.014f)}
+                : avci ? new (float,float,float)[]{
+                (.077f,0,.028f),(.105f,.002f,.031f),(.118f,.004f,.035f),(.134f,.008f,.031f),
+                (.264f,.007f,.032f),(.298f,.006f,.028f),(.345f,-.003f,.019f)}
+                : new (float,float,float)[]{
+                (.072f,0,.029f),(.104f,.001f,.027f),(.114f,.002f,.033f),(.130f,0,.029f),
+                (.178f,-.004f,.027f),(.204f,-.002f,.039f),(.232f,.008f,.034f),
+                (.264f,.012f,.027f),(.278f,.01f,.029f),(.307f,.005f,.021f),(.330f,-.003f,.013f)};
+            float[] xs={-1,-.64f,-.26f,-.12f,0,.12f,.26f,.64f,1};
+            float[] zs={0,.72f,.58f,.87f,1,.87f,.58f,.72f,0};
+            Vector3 L(int i,int j,int yan)
+            {
+                var (y,x,en)=hat[i];
+                return new Vector3(x+en*xs[j],y,yan*zs[j]*Mathf.Min(.010f,.32f*en));
+            }
+            var uc=new Vector3(katar?0:-.022f,katar?.347f:avci?.392f:.367f,0);
+            for(int yan=-1;yan<=1;yan+=2)
+            for(int j=0;j<8;j++)
+            {
+                int a=yan>0?j:j+1,b=yan>0?j+1:j;
+                int mal=j==0||j==7||j==3||j==4?0:1;
+                for(int i=0;i<hat.Length-1;i++)
+                    Dort(L(i,a,yan),L(i,b,yan),L(i+1,b,yan),L(i+1,a,yan),mal);
+                Yuz(L(hat.Length-1,a,yan),L(hat.Length-1,b,yan),uc,mal);
+            }
+
+            // Sekiz yüzlü kesit. Bilezik, kabza ve iki kolun kapalı uçları var.
+            void Mil(Vector3 a,Vector3 b,float r,float s,int boya,float ez=1)
+            {
+                var eksen=(b-a).normalized;
+                var yan=Vector3.Cross(eksen,Mathf.Abs(eksen.z)>.99f?Vector3.up:Vector3.forward).normalized;
+                var tepe=Vector3.Cross(yan,eksen);
+                Vector3 K(int i)
+                {
+                    float aci=i*Mathf.PI*.25f;
+                    return Mathf.Cos(aci)*yan+Mathf.Sin(aci)*ez*tepe;
+                }
+                for(int j=0;j<8;j++)
+                {
+                    var u=K(j);var w=K((j+1)%8);
+                    Dort(a+r*u,b+s*u,b+s*w,a+r*w,boya);
+                    Yuz(a,a+r*u,a+r*w,boya);
+                    Yuz(b,b+s*w,b+s*u,boya);
+                }
+            }
+            void Sargi(Vector3 merkez,Vector3 yon,float boy)
+            {
+                const int n=9;
+                for(int i=0;i<n;i++)
+                {
+                    var p=merkez+yon*((i/(float)n-.5f)*boy);
+                    Mil(p,p+yon*(boy/n+.0006f),katar?.011f:.017f,katar?.009f:.0145f,3);
+                }
+            }
+            var orta=Vector3.up*.077f;
+            if(katar)
+            {
+                // İki deri tutamak da kapalı avuçta kalsın.
+                Sargi(Vector3.up*.013f,Vector3.right,.150f);
+                Sargi(Vector3.down*.015f,Vector3.right,.150f);
+                for(int j=-1;j<=1;j+=2)
+                {
+                    var a=new Vector3(j*.076f,0,0);
+                    Mil(a+Vector3.down*.143f,a+Vector3.down*.073f,.003f,.011f,1);
+                    Mil(a+Vector3.down*.074f,a+Vector3.up*.080f,.011f,.012f,1);
+                    Mil(orta,a+Vector3.up*.077f,.022f,.014f,1,.76f);
+                    Mil(a+Vector3.up*.067f,a+Vector3.up*.088f,.016f,.016f,0);
+                    foreach(float y in new[]{.013f,-.015f,.077f})
+                    {
+                        var nokta=a+Vector3.up*y;
+                        float r=y>.02f?.017f:.012f;
+                        Mil(nokta-Vector3.forward*r,nokta+Vector3.forward*r,.006f,.006f,0);
+                    }
+                }
+            }
+            else
+            {
+                Sargi(Vector3.zero,Vector3.up,.132f);
+                Mil(Vector3.down*.093f,Vector3.down*.074f,.008f,.024f,2);
+                Mil(Vector3.down*.075f,Vector3.down*.062f,.024f,.018f,1);
+                Mil(Vector3.up*.061f,Vector3.up*.090f,.019f,.025f,2);
+                for(int j=-1;j<=1;j+=2)
+                {
+                    var a=new Vector3(j*.051f,.081f,0);
+                    var b=new Vector3(j*.072f,avci?.118f:.096f,0);
+                    Mil(orta,a,.016f,.010f,2,.80f);
+                    Mil(a-j*Vector3.right*.003f,b,.011f,avci?.002f:.013f,2,.77f);
+                }
+            }
+            var mesh=new Mesh{name=katar?"Demir Katar":avci?"Avcı Hançeri":"Kısa Hançer"};
+            mesh.SetVertices(v);
+            mesh.subMeshCount=t.Length;
+            for(int i=0;i<t.Length;i++)mesh.SetTriangles(t[i],i);
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            return mesh;
+        }
     }
 }

@@ -215,7 +215,7 @@ namespace Korant.Savas
                 b.Yay.Kur(sag,sol,b,a,arbalet,el.boyalar,sinif.Adres);
                 return true;
             }
-            el.KilicMalzemeleri(sinif.SagParca.Tur=="sword2" ? "sword2" : sinif.Silah=="none" ? "sword" : sinif.Silah);
+            el.KilicMalzemeleri(sinif.SagParca.Tur=="sword2" ? "sword2" : sinif.Silah=="none" ? "sword" : sinif.Silah,sinif.Sag?.taban);
             if(sinif.Silah=="staff" || sinif.SagParca.Tur=="sword2")
             {
                 el.Boya(new Color32(69,182,226,255),.25f,.75f);
@@ -260,7 +260,7 @@ namespace Korant.Savas
             };
             el.SagKimlik=sinif.Sag?.id??0;
             el.SagArti=sinif.Sag?.arti??0;
-            if(sinif.Silah=="dagger" && sinif.SagParca.Dosya==null)Hancer(el.Sag,1);
+            if(sinif.Silah=="dagger" && sinif.SagParca.Dosya==null)Hancer(el.Sag,1,sinif.SagParca.Tur);
             el.Sag.gameObject.SetActive(sinif.Silah!="none");
             if(sinif.SagParca.El==2 && sinif.Silah!="staff")
                 el.DestekKur(sol,sinif,destek);
@@ -288,10 +288,20 @@ namespace Korant.Savas
             return true;
         }
 
-        static void Hancer(Transform yuva,int taraf)
+        static void Hancer(Transform yuva,int taraf,string tur)
         {
-            yuva.localScale=new Vector3(.85f,.72f,.88f);
-            yuva.localRotation=Quaternion.AngleAxis(-24*taraf,Vector3.up)*yuva.localRotation;
+            // Yalnız kabzanın etrafında döndür. Bilek yönündeki bir
+            // dönüş sapı kapalı parmaklardan dışarı çıkarır.
+            if(tur!="jamadar")
+            {
+                yuva.localRotation*=Quaternion.AngleAxis(-24*taraf,Vector3.up);
+                return;
+            }
+            var sap=yuva.localRotation*Vector3.up;
+            var uc=Vector3.ProjectOnPlane(yuva.localPosition,sap);
+            if(uc.sqrMagnitude<1e-8f)uc=yuva.localRotation*Vector3.forward;
+            yuva.localRotation=Quaternion.LookRotation(Vector3.Cross(sap,uc),uc);
+            yuva.name=taraf==1?"Katar":"Sol Katar";
         }
 
         // Düşman yalnız görüntü taşır. Oyuncunun donanımına veya kayıtlarına bağlanmaz.
@@ -340,9 +350,9 @@ namespace Korant.Savas
             tutus.localScale=Vector3.one*carpan;
         }
 
-        void KilicMalzemeleri(string tur="sword")
+        void KilicMalzemeleri(string tur="sword",string taban=null)
         {
-            bicim=SilahAgi(tur);
+            bicim=SilahAgi(tur,taban);
             Boya(new Color32(227,230,222,255),.46f,.73f);
             Boya(new Color32(118,131,144,255),.53f,.48f);
             Boya(new Color32(197,143,77,255),.53f,.48f);

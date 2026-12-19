@@ -7,9 +7,10 @@ namespace Korant.Savas
     {
         Mesh solBicim;
 
-        static Mesh SilahAgi(string tur) => tur switch
+        static Mesh SilahAgi(string tur,string taban=null) => tur switch
         {
-            "sword" or "dagger" => KisaKilic.Olustur(),
+            "sword" => KisaKilic.Olustur(),
+            "dagger" => KisaKilic.Hancer(SavasParcasi.Bul(taban).Tur=="jamadar",taban=="s:hancer"),
             "sword2" => KisaKilic.Olustur(true),
             _ => DusmanSilahi.Olustur(tur)
         };
@@ -19,7 +20,7 @@ namespace Korant.Savas
             // İki eldeki ağ aynı olmayabilir. Sağ elde asa veya uzun kılıç
             // kullanıldığında solda başka bir silah görünemez.
             var parca=sinif.SolParca;
-            solBicim=SilahAgi(parca.Model);
+            solBicim=SilahAgi(parca.Model,sinif.Sol.taban);
             Sol.GetComponent<MeshFilter>().sharedMesh=solBicim;
             Sol.GetComponent<MeshRenderer>().sharedMaterials=new[]{boyalar[0],boyalar[1],boyalar[2],boyalar[3]};
             var (_,yon,carpan)=AvucOlcusu(sinif.Adres);
@@ -30,7 +31,7 @@ namespace Korant.Savas
                 Sol.localRotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.forward,yon),yon);
                 Sol.localScale=Vector3.one*carpan;
             }
-            if(parca.Model=="dagger" && parca.Dosya==null)Hancer(Sol,-1);
+            if(parca.Model=="dagger" && parca.Dosya==null)Hancer(Sol,-1,parca.Tur);
         }
 
         void DestekKur(Transform sol,SavasSinifi sinif,Transform avuc)

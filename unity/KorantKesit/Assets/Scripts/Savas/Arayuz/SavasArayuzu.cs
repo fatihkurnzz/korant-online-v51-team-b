@@ -590,6 +590,22 @@ namespace Korant.Savas.Arayuz
             // Yerel oyuncunun kendi renkleri ve yaratık portreleri her zaman öncelikli.
             var hazir = PortreSaglayici?.Invoke(g);
             if (hazir) return hazir;
+            // Yerel giriş olmadan doğrudan açılan savaşta da rakibe ait
+            // özgün sefer portresini kullan. Özel sağlayıcı öncelikli kalır.
+            if (g.Sablon.Taraf=='B' && !string.IsNullOrEmpty(g.Sablon.Mob))
+            {
+                var anahtar="mob:"+g.Sablon.Mob;
+                if (_kadroResimleri.TryGetValue(anahtar,out var portre)) return portre;
+                var res=Resources.Load<Texture2D>("KorantSefer/"+g.Sablon.Mob);
+                if (res)
+                {
+                    int boy=Mathf.Min(res.width,res.height);
+                    var alan=new Rect((res.width-boy)*.5f,(res.height-boy)*.5f,boy,boy);
+                    portre=Sprite.Create(res,alan,new Vector2(.5f,.5f),100f,0,SpriteMeshType.FullRect);
+                }
+                _kadroResimleri.Add(anahtar,portre);
+                return portre;
+            }
             var anit = g.Sablon.Taraf == 'N';
             var sinif = g.Cozum.Sinif;
             if (!anit && (!g.Sablon.Kahraman || sinif.Adres == null)) return null;

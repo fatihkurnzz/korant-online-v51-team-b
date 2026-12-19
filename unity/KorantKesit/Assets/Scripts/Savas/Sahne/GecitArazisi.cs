@@ -71,6 +71,35 @@ namespace Korant.Savas
             }
         }
 
+        // Sütunlar arasındaki billurlar. Aynı arazi ağında, ayrı ışık ya da
+        // saydam geçiş gerektirmeyen koyu dip, kırık yüz ve parlak kesitler.
+        void Billur(Vector3 p,float h,int sira)
+        {
+            const int n=5;
+            var egim=Yon(sira*2.38f)*h*.10f;
+            var zirve=p+Vector3.up*h+egim;
+            int ilk=v.Count;
+            var dip=new Color(.025f,.046f,.081f,.78f);
+            var acik=new Color(.115f,.38f,.52f,.78f);
+            for(int i=0;i<n;i++)
+            {
+                var yon=Yon(i*Mathf.PI*2/n+sira);
+                // Aynı çevrimde iki örnek. Diğer arazi öğelerinin yerini koru.
+                float r=R(.29f,.42f), kesim=R(.63f,.83f);
+                Ekle(p+r*yon,dip);
+                Ekle(p+egim*kesim+r*.71f*yon+Vector3.up*(h*kesim),Ton(acik,.85f));
+            }
+            for(int i=0;i<n;i++)
+            {
+                int a=ilk+2*i,b=ilk+2*((i+1)%n);
+                var ton=Ton(acik,.38f+.17f*((i*3+sira)%5));
+                int l=Ekle(v[a+1],ton),r=Ekle(v[b+1],Ton(ton,.66f));
+                Dort(a,l,r,b);
+                int u=Ekle(zirve,Ton(acik,1.14f));
+                Uc(u,b+1,Ekle(v[a+1],Ton(ton,1.31f)));
+            }
+        }
+
         void Kaya(Vector3 p,float r)
         {
             float h=r*R(.55f,1.28f);
@@ -257,7 +286,7 @@ namespace Korant.Savas
                     for(int i=0;i<27;i++)
                     {
                         var pos=Yon(R(-1.2f,2.6f))*R(8.2f,11f);
-                        Kat(pos,.42f,.018f,R(1.8f,4.8f),new Color(.06f,.54f,1,1),5,.24f);
+                        Billur(pos,R(1.28f,3.15f),i);
                     }
                 for(int i=0;i<13;i++)
                     Sutun(Yon(-.93f+i*.2618f)*12.65f,R(4,8),i%3==0);

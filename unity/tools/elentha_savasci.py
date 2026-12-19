@@ -188,7 +188,8 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
         g['skins'].append(dict(skin,inverseBindMatrices=ibm))
         if kahraman:
             from Modeller.zirh import bol
-            from Modeller.muhafiz import boya,pelerin,cene,baslik
+            from Modeller.muhafiz import boya,pelerin,cene,baslik,omuzlari_ayir,omuz
+            triangles=omuzlari_ayir(arrays,triangles)
             cene(arrays)
             deri=boya(g)
             alanlar=bol(body,'',skin,g['nodes'],arrays,triangles,read(source,skin['inverseBindMatrices']))
@@ -220,6 +221,7 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     bicim.update(weights=[0.0],extras=dict(targetNames=['Kabartma']))
             g['meshes'].append(bicim)
         if kahraman:
+            omuz(g,write)
             baslik(g,write)
             pelerin(g,write,view)
     else:

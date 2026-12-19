@@ -83,6 +83,15 @@ Shader "Korant/Savaş/Taş geçit"
                     n=normalize(half3(tilt.x,1.,tilt.y));
                 }
                 else if (i.c.a > .95h) return half4(pigment*2.5,1);
+                else if (i.c.a > .70h)
+                {
+                    // Taşın donuk yüzeyinde ince damarlar. Alevden bağımsız,
+                    // zeminde de kullanılan doku örnekleriyle tek geçiş.
+                    half vein = 1.-smoothstep(.008h,.046h,abs(a.g*.6h+b.b*.4h-.56h));
+                    half haze = smoothstep(7.,16.,r);
+                    half3 ice = pigment*(.61h+.39h*b.g+.24h*vein);
+                    return half4(lerp(ice,_Pus.rgb,haze*.73h),1);
+                }
                 else
                 {
                     pigment *= .28 + .67*a.g + .36*b.a + .4*b.r;

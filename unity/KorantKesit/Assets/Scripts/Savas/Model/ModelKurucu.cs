@@ -188,7 +188,8 @@ namespace Korant.Savas
                 // Öne eğilen goblinde silahı başlığın veya kök ekseninin yerine
                 // Spine2 bağ uzayında göğüs kafesinin ön bölümüne yönelt.
                 bg.TemasGovdesi=omurga;
-                bg.YerelTemas=new Vector3(0,.054f,.184f);
+                // Bugbear’ın iri gövdesinde zırhın gerisindeki üst göğsü izle.
+                bg.YerelTemas=c.Anahtar=="mob:bugbear" ? new Vector3(0,.128f,.136f) : new Vector3(0,.054f,.184f);
             }
             else if(kisa && bas)
             {
