@@ -110,6 +110,8 @@ namespace Korant.Savas
                 }
             }
 
+            if (!ilkel && !t.Prefab && adres=="modeller/ElenthaAvci.glb")
+                SavasGorunusu.SancakSaci(model,c.Zirh?.gorunus);
             if (!ilkel && !t.Prefab && adres==ElDonanimi.Elentha)
                 SavasZirhi.BasligiAyarla(model,c.Zirh);
 

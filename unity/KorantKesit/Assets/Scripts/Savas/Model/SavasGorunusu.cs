@@ -18,7 +18,24 @@ namespace Korant.Savas
         static string Kod(string s)=>Renk(s,out var c)?ColorUtility.ToHtmlStringRGB(c):"-";
 
         internal static string Anahtar(KarakterGorunusu g)
-            =>g==null?"":"|g:"+Kod(g.skin)+"/"+Kod(g.hairColor)+"/"+Kod(g.eyeColor);
+            =>g==null?"":"|g:"+Kod(g.skin)+"/"+Kod(g.hairColor)+"/"+Kod(g.eyeColor)
+                +(g.race=="sancak" && g.gender=="f" ? "/s"+SacBicimi(g) : "");
+
+        // Seçim yapılmayan tanıtım ve eski kayıtta yüksek örgüyü koru.
+        // Kısa saç ana şekildir. Ek tutam yalnız diğer seçimlerde görünür.
+        static int SacBicimi(KarakterGorunusu g)
+            =>g?.GorunenSac is 1 or 3 or 4 or 5 or 6 or 8 or 9 ? g.GorunenSac : 5;
+
+        internal static void SancakSaci(Transform model,KarakterGorunusu g)
+        {
+            var secim="Sancak_Orgu_"+SacBicimi(g);
+            foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!r.sharedMesh)continue;
+                var ad=r.sharedMesh.name;
+                if(ad.StartsWith("Sancak_Orgu_",StringComparison.Ordinal))r.enabled=ad==secim;
+            }
+        }
 
         // UV adasındaki eski saç tonunu tepeye yaymadan yüz detaylarını koru.
         internal static void MuhafizTeni(Transform model,List<Material> sahip)
@@ -65,6 +82,7 @@ namespace Korant.Savas
             {
                 if(!r.sharedMesh)continue;
                 var ad=r.sharedMesh.name;
+                if(erika && !r.enabled && ad.StartsWith("Sancak_Orgu_",StringComparison.Ordinal))continue;
                 bool Ad(string k)=>ad==k || r.name==k || ad.StartsWith(k+"_",StringComparison.Ordinal);
                 var mal=r.sharedMaterials;
                 bool degisti=false;
