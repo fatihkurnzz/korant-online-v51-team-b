@@ -66,6 +66,29 @@ namespace Korant.Savas
 
         // Havuzun sahibi GLB kaynağını ve malzemelerini paylaşır.
         // Yuvayı değiştirmeden yalnız başarılı yüklemede yedek yüzeyi kapat.
+        // Büyü çağrısı avuçta kalmasın. Ölçek ve animasyon için
+        // dönüşümü görünür asanın kendi yerel uzayına bağla.
+        internal void AsaUcunuBagla(Transform nokta,SavasSinifi sinif)
+        {
+            if(!Sag || !nokta || sinif.Silah!="staff")return;
+            foreach(var ag in Sag.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if(!ag.sharedMesh || !ag.TryGetComponent<MeshRenderer>(out var cizen) || !cizen.enabled)continue;
+                float h=ag.sharedMesh.bounds.max.y;
+                if(h<=0)continue;
+                if(ag.transform!=Sag)
+                {
+                    // İki kafesli asada en uzun parça metal dal.
+                    // Işık kürenin merkezinden, ahşapta ise uçtan çıkar.
+                    if(sinif.SagParca.Dosya is "elixir_staff" or "oasis_staff")h=1.06f;
+                }
+                else if(sinif.Sag?.taban!="w:staff:0:1")h=1.04f;
+                nokta.SetParent(ag.transform,false);
+                nokta.SetLocalPositionAndRotation(Vector3.up*h,Quaternion.identity);
+                return;
+            }
+        }
+
         internal IEnumerator OzgunSilahlar(GlbOnbellegi depo,SavasSinifi sinif)
         {
             if(depo==null)yield break;

@@ -254,6 +254,9 @@ namespace Korant.Savas
                     noktalar[i] = n;
                 }
 
+            if(c.Sinif.Silah=="staff" && model.TryGetComponent<ElDonanimi>(out var asa))
+                asa.AsaUcunuBagla(noktalar[(int)BaglantiNoktasi.Silah],c.Sinif);
+
             // ---- halka ve can çubuğu çapası ----
             var halkaGo = new GameObject("SecimHalkasi");
             halkaGo.transform.SetParent(kok.transform, false);
