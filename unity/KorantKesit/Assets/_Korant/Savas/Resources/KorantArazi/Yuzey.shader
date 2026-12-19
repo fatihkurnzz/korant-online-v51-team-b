@@ -17,18 +17,20 @@ Shader "Korant/Savaş/Taş geçit"
             Cull Off
             HLSLPROGRAM
             #pragma vertex Vert
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma fragment Frag
             #pragma target 3.0
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "KorantEkIsik.hlsl"
             TEXTURE2D(_Doku); SAMPLER(sampler_Doku);
             CBUFFER_START(UnityPerMaterial)
                 half4 _Toprak, _Ot, _Tas, _Pus;
             CBUFFER_END
             struct App { float3 p:POSITION; half3 n:NORMAL; half4 c:COLOR; };
-            struct V { float4 clip:SV_POSITION; float3 world:TEXCOORD0; half3 n:TEXCOORD1; half4 c:COLOR; };
+            struct V { float4 clip:SV_POSITION; float3 world:TEXCOORD0; half3 ekIsik:TEXCOORD5; half3 n:TEXCOORD1; half4 c:COLOR; };
             V Vert(App v)
             {
                 V o;
@@ -36,6 +38,7 @@ Shader "Korant/Savaş/Taş geçit"
                 o.clip = TransformWorldToHClip(o.world);
                 o.n = TransformObjectToWorldNormal(v.n);
                 o.c = v.c;
+                o.ekIsik = VertexLighting(o.world,o.n);
                 return o;
             }
             half4 Frag(V i) : SV_Target
@@ -103,6 +106,7 @@ Shader "Korant/Savaş/Taş geçit"
                 half shade = lerp(.31,1.,smoothstep(.36,.58,f.g*.56+a.r*.44));
                 half3 lighting = half3(.32,.39,.48) + light.color*ndl*light.shadowAttenuation*shade;
                 half3 result = pigment*lighting*cavity;
+                result += .38h * pigment*cavity * KorantEkIsik(i.world,n,i.ekIsik);
                 half fog = smoothstep(8.,26.,r);
                 return half4(lerp(result,_Pus.rgb,fog*.91),1);
             }

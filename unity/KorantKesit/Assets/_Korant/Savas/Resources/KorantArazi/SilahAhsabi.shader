@@ -14,6 +14,7 @@ Shader "Korant/Savas/SilahAhsabi"
             Tags { "LightMode"="UniversalForwardOnly" }
             HLSLPROGRAM
             #pragma vertex Vert
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma fragment Frag
             #pragma target 3.0
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
@@ -21,12 +22,13 @@ Shader "Korant/Savas/SilahAhsabi"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "KorantEkIsik.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
                 half _Tokmak;
             CBUFFER_END
             struct V { float4 p:POSITION; float3 n:NORMAL; };
-            struct F { float4 p:SV_POSITION; float3 local:TEXCOORD0; float3 world:TEXCOORD1;
+            struct F { float4 p:SV_POSITION; float3 local:TEXCOORD0; float3 world:TEXCOORD1; half3 ekIsik:TEXCOORD5;
                 half3 n:TEXCOORD2; half fog:TEXCOORD3; };
             F Vert(V i)
             {
@@ -36,6 +38,7 @@ Shader "Korant/Savas/SilahAhsabi"
                 o.p=TransformWorldToHClip(o.world);
                 o.n=TransformObjectToWorldNormal(i.n);
                 o.fog=ComputeFogFactor(o.p.z);
+                o.ekIsik = VertexLighting(o.world,o.n);
                 return o;
             }
             half4 Frag(F i):SV_Target
@@ -59,6 +62,7 @@ Shader "Korant/Savas/SilahAhsabi"
                 half spec=pow(saturate(dot(n,SafeNormalize(v+key.direction))),15);
                 half3 lit=renk*(half3(.43,.41,.44)+.56*SampleSH(n));
                 lit+=key.color*key.shadowAttenuation*saturate(dot(n,key.direction))*(renk+.11*spec);
+                lit += .38h * renk * KorantEkIsik(i.world,n,i.ekIsik);
                 return half4(MixFog(lit,i.fog),1);
             }
             ENDHLSL

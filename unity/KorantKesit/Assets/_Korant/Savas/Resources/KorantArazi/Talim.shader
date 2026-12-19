@@ -15,12 +15,14 @@ Shader "Korant/Savaş/Ocak talim giysisi"
             Tags { "LightMode"="UniversalForwardOnly" }
             HLSLPROGRAM
             #pragma vertex Vert
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma fragment Frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "KorantEkIsik.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
@@ -28,7 +30,7 @@ Shader "Korant/Savaş/Ocak talim giysisi"
                 half _Desen;
             CBUFFER_END
             struct App { float4 p:POSITION; half3 n:NORMAL; float2 uv:TEXCOORD0; half3 c:COLOR; };
-            struct V { float4 p:SV_POSITION; float3 world:TEXCOORD0; half3 n:TEXCOORD1;
+            struct V { float4 p:SV_POSITION; float3 world:TEXCOORD0; half3 ekIsik:TEXCOORD5; half3 n:TEXCOORD1;
                        float2 uv:TEXCOORD2; half3 c:COLOR; half fog:TEXCOORD3; };
             V Vert(App v)
             {
@@ -39,6 +41,7 @@ Shader "Korant/Savaş/Ocak talim giysisi"
                 o.uv = TRANSFORM_TEX(v.uv,_BaseMap);
                 o.c = v.c;
                 o.fog = ComputeFogFactor(o.p.z);
+                o.ekIsik = VertexLighting(o.world,o.n);
                 return o;
             }
             half4 Frag(V i):SV_Target
@@ -56,6 +59,7 @@ Shader "Korant/Savaş/Ocak talim giysisi"
                 half3 isik = half3(.28,.31,.36)+.34h*SampleSH(n)
                            + key.color*key.shadowAttenuation*kabarti;
                 half3 kumas = tint*isik + half3(.05,.033,.024)*kenar*kenar;
+                kumas += .38h * tint * KorantEkIsik(i.world,n,i.ekIsik);
                 return half4(MixFog(kumas,i.fog),1);
             }
             ENDHLSL

@@ -43,6 +43,13 @@ namespace Korant.Savas
         public bool YapayZeka { get; internal set; }
         public string YoldasId { get; internal set; }
 
+        // Salt okunur görünüş önizlemesi. Bir savaş veya motor hamlesi oluşturmaz.
+        public static BirimSablonu Onizleme(string halk, string sinif, string cins, bool kalkan) =>
+            new BirimSablonu
+            {
+                Taraf='A', Anahtar="h0", Hizip=halk, Sinif=sinif, Cinsiyet=cins, Kalkan=kalkan
+            };
+
         public bool Kahraman => Sinif != null;
     }
 }

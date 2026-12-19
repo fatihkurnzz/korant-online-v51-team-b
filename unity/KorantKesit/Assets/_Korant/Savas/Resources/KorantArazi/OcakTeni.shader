@@ -15,6 +15,7 @@ Shader "Korant/Savas/OcakTeni"
             Tags { "LightMode"="UniversalForwardOnly" }
             HLSLPROGRAM
             #pragma vertex Vert
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma fragment Frag
             #pragma target 3.0
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
@@ -22,6 +23,7 @@ Shader "Korant/Savas/OcakTeni"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "KorantEkIsik.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             CBUFFER_START(UnityPerMaterial)
                 half4 _Iris;
@@ -33,7 +35,7 @@ Shader "Korant/Savas/OcakTeni"
                 float4 pos:SV_POSITION;
                 float2 uv:TEXCOORD0;
                 half3 n:TEXCOORD1;
-                float3 world:TEXCOORD2;
+                float3 world:TEXCOORD2; half3 ekIsik:TEXCOORD5;
                 half2 fogMask:TEXCOORD3;
                 float3 yuz:TEXCOORD4;
             };
@@ -46,6 +48,7 @@ Shader "Korant/Savas/OcakTeni"
                 o.n=TransformObjectToWorldNormal(v.n);
                 o.fogMask=half2(ComputeFogFactor(o.pos.z),saturate((1.-v.col.b)/.52));
                 o.yuz=float3((v.col.r-.5)*.25,.95+.25*v.col.g,v.col.a);
+                o.ekIsik = VertexLighting(o.world,o.n);
                 return o;
             }
             half4 Frag(F i):SV_Target
@@ -94,6 +97,7 @@ Shader "Korant/Savas/OcakTeni"
                 iris*=.06+.94*smoothstep(.0027,.0045,r);
                 iris+=.8*(1.-smoothstep(.0004,.0018,length(q-float2(-.002,.002))));
                 lit=lerp(lit,iris,goz);
+                lit += .38h * albedo * KorantEkIsik(i.world,n,i.ekIsik);
                 return half4(MixFog(lit,i.fogMask.x),1);
             }
             ENDHLSL

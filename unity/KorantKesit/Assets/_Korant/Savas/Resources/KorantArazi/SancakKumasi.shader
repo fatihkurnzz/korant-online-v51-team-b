@@ -21,6 +21,7 @@ Shader "Korant/Savas/SancakKumasi"
             Tags { "LightMode"="UniversalForwardOnly" }
             HLSLPROGRAM
             #pragma vertex Vert
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma fragment Frag
             #pragma target 3.0
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
@@ -28,6 +29,7 @@ Shader "Korant/Savas/SancakKumasi"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "KorantEkIsik.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
             CBUFFER_START(UnityPerMaterial)
@@ -41,7 +43,7 @@ Shader "Korant/Savas/SancakKumasi"
                 float2 uv:TEXCOORD0;
                 half3 n:TEXCOORD1;
                 half4 t:TEXCOORD2;
-                float3 world:TEXCOORD3;
+                float3 world:TEXCOORD3; half3 ekIsik:TEXCOORD5;
                 half fog:TEXCOORD4;
             };
             F Vert(V v)
@@ -53,6 +55,7 @@ Shader "Korant/Savas/SancakKumasi"
                 o.n=TransformObjectToWorldNormal(v.n);
                 o.t=half4(TransformObjectToWorldDir(v.t.xyz),v.t.w*GetOddNegativeScale());
                 o.fog=ComputeFogFactor(o.pos.z);
+                o.ekIsik = VertexLighting(o.world,o.n);
                 return o;
             }
             half4 Frag(F i):SV_Target
@@ -87,6 +90,7 @@ Shader "Korant/Savas/SancakKumasi"
                 lit+=key.color*key.shadowAttenuation*ndl*
                      (albedo+shine*lerp(.16+metallicFactor,.035,cloth));
                 lit+=rim*rim*rim*half3(.064,.098,.17);
+                lit += .38h * albedo * KorantEkIsik(i.world,n,i.ekIsik);
                 return half4(MixFog(lit,i.fog),1);
             }
             ENDHLSL

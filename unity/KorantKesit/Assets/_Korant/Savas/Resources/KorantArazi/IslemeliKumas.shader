@@ -16,6 +16,7 @@ Shader "Korant/Savas/IslemeliKumas"
             Cull Off
             HLSLPROGRAM
             #pragma vertex Vert
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma fragment Frag
             #pragma target 3.0
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
@@ -23,13 +24,14 @@ Shader "Korant/Savas/IslemeliKumas"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "KorantEkIsik.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor,_Astar;
                 half _Sifa;
             CBUFFER_END
             struct V { float4 pos:POSITION; float3 normal:NORMAL; float2 uv:TEXCOORD0; };
             struct F { float4 pos:SV_POSITION; half3 normal:TEXCOORD0; float2 uv:TEXCOORD1;
-                float3 world:TEXCOORD2; half fog:TEXCOORD3; };
+                float3 world:TEXCOORD2; half3 ekIsik:TEXCOORD5; half fog:TEXCOORD3; };
             F Vert(V i)
             {
                 F o;
@@ -38,6 +40,7 @@ Shader "Korant/Savas/IslemeliKumas"
                 o.normal=TransformObjectToWorldNormal(i.normal);
                 o.uv=i.uv;
                 o.fog=ComputeFogFactor(o.pos.z);
+                o.ekIsik = VertexLighting(o.world,o.normal);
                 return o;
             }
             half4 Frag(F i, FRONT_FACE_TYPE face:FRONT_FACE_SEMANTIC):SV_Target
@@ -80,6 +83,7 @@ Shader "Korant/Savas/IslemeliKumas"
                 half3 lit=c*(half3(.42,.43,.52)+.47*SampleSH(n));
                 lit+=key.color*key.shadowAttenuation*nl*(c+shine*(.04+.51*gold));
                 lit+=rim*rim*rim*half3(.062,.087,.16);
+                lit += .38h * c * KorantEkIsik(i.world,n,i.ekIsik);
                 return half4(MixFog(lit,i.fog),1);
             }
             ENDHLSL

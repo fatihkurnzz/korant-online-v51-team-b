@@ -81,6 +81,30 @@ namespace Korant.Savas
                  !bulunan.Tanim.Prefab && bulunan.Tanim.ModelAdresi=="modeller/Xbot.glb");
         }
 
+        // Şimdi ve Dene farklı diziler taşır. Savaşın tek bir takımla
+        // çalışan çözümüne yalnız ekranda seçilen parçaların kopyasını ver.
+        public bool Vitrin(Korant.Motor.DonanimPlani plan, Korant.Motor.DonanimParcasi[] parcalar,
+            out GorunumCozumu cozum)
+        {
+            cozum=default;
+            if(plan==null || parcalar==null || parcalar.Length>13) return false;
+            var g=plan.gorunus;
+            if(g!=null && (g.gender!=plan.cins || g.cls!=plan.sinif || g.race!=plan.halk)) return false;
+            var tek=new Korant.Motor.DonanimPlani {
+                halk=plan.halk, sinif=plan.sinif, cins=plan.cins, gorunus=g?.Kopya(),
+                mevcut=(Korant.Motor.DonanimParcasi[])parcalar.Clone(),
+                secimler=Array.Empty<Korant.Motor.DonanimSecimi>()
+            };
+            bool kalkan=false;
+            foreach(var e in tek.mevcut)
+            {
+                if(e==null) return false;
+                if(e.yuva=="wl") kalkan=SavasParcasi.Bul(e.taban).Tur=="shield";
+            }
+            cozum=Coz(BirimSablonu.Onizleme(tek.halk,tek.sinif,tek.cins,kalkan),tek);
+            return cozum.Tanim && cozum.Donanim!=null;
+        }
+
         bool SavasDonanimiBul(ref Korant.Motor.DonanimPlani plan, out Kayit k)
         {
             if (DonanimBul(plan, out k)) return true;
