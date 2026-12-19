@@ -34,7 +34,7 @@ namespace Korant.Savas.Arayuz
             float uzaklik=float.PositiveInfinity;
             // Bir yüz merkezi kapanıyorsa tüm hat boyunca boş yer ara.
             float ceza=alan.g*alan.g+alan.yuk*alan.yuk+1f;
-            bool merkezKapali=false;
+            bool merkezKapali=false,govdeKapali=false;
             bool kalabalik=baslar!=null && baslar.Count>=4;
             void Dene(float x,float y)
             {
@@ -53,7 +53,7 @@ namespace Korant.Savas.Arayuz
                 }
                 // Can çubukları çakışamaz. Yüz kenarına taşmayı uzaklıkla
                 // tart, yüz merkezinin kapanmasını son seçenek olarak tut.
-                bool kapali=false;
+                bool kapali=false,govde=false;
                 if(baslar!=null)
                     foreach(var bas in baslar)
                     {
@@ -61,7 +61,12 @@ namespace Korant.Savas.Arayuz
                         if(bas.Alt<=r.y)
                         {
                             if(kalabalik && r.y<bas.Alt+bas.yuk*1.65f)
-                                d+=istek.yuk*istek.yuk*2.2f;
+                            {
+                                // Gövdeye taşınca aynı sırada en yakın yana açıl.
+                                // Çubuk kendi biriminden kopacaksa bu alan kullanılabilir.
+                                govde=true;
+                                d+=Math.Max(istek.yuk*istek.yuk*2.2f,istek.g*istek.g*.46f);
+                            }
                             if(d>=uzaklik)return;
                             continue;
                         }
@@ -71,10 +76,11 @@ namespace Korant.Savas.Arayuz
                             kapali=true;
                             d+=ceza;
                         }
-                        else d+=istek.g*istek.g*.36f;
+                        else d+=istek.g*istek.g*(kalabalik?.65f:.36f);
                         if(d>=uzaklik)return;
                     }
                 merkezKapali=kapali;
+                govdeKapali=govde;
                 uzaklik=d;
                 enIyi=r;
             }
@@ -103,7 +109,7 @@ namespace Korant.Savas.Arayuz
                     Dene(b.x-istek.g-bosluk,istek.y);
                     Dene(b.Sag+bosluk,istek.y);
                 }
-            if(merkezKapali || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
+            if(merkezKapali || govdeKapali || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
             {
                 foreach(var b in baslar)
                 {
@@ -111,7 +117,7 @@ namespace Korant.Savas.Arayuz
                     Sutun(b.Sag+bosluk);
                 }
             }
-            if(merkezKapali || float.IsPositiveInfinity(uzaklik) || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
+            if(merkezKapali || govdeKapali || float.IsPositiveInfinity(uzaklik) || (kalabalik && enIyi.y>istek.y+istek.yuk*.6f))
             {
                 foreach(var a in dolu)
                 {

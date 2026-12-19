@@ -24,6 +24,26 @@ namespace Korant.Savas.Arayuz.Testler
 
         [TestCase(1)]
         [TestCase(2)]
+        public void KalabaliktaGogusYerineYandakiBosluk(float dpr)
+        {
+            var alan=new Dikdortgen(0,0,400*dpr,280*dpr);
+            var istek=new Dikdortgen(156*dpr,100*dpr,88*dpr,16*dpr);
+            var baslar=new List<Dikdortgen>{
+                new Dikdortgen(190*dpr,78*dpr,20*dpr,20*dpr),
+                new Dikdortgen(40*dpr,120*dpr,20*dpr,20*dpr),
+                new Dikdortgen(320*dpr,120*dpr,20*dpr,20*dpr),
+                new Dikdortgen(200*dpr,170*dpr,20*dpr,20*dpr)
+            };
+            var dolu=new List<Dikdortgen>{new Dikdortgen(0,0,400*dpr,80*dpr)};
+            var yer=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu,baslar);
+            Ayri(yer,new Dikdortgen(190*dpr,78*dpr,20*dpr,53*dpr),"baş ve gövde");
+            Ayri(yer,dolu[0],"üst şerit");
+            Iceride(alan,yer,"gövdeyi koru");
+            Assert.AreEqual(istek.y,yer.y);
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
         public void KadrodaBasVeCanCubugu(float dpr)
         {
             var alan=new Dikdortgen(0,0,400*dpr,280*dpr);
