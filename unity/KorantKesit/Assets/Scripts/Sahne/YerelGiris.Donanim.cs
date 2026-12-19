@@ -107,6 +107,28 @@ namespace Korant.Sahne
             DonanimGoster(teklif==null?plan.Onerilen:tercih);
         }
 
+        // Uzun bir denemede oyun süresi kaydı ilerleyebilir. Dönüşte güncel
+        // listeyi oku. Önceki bir onay bu yoldan taşınmaz veya tekrarlanmaz.
+        async Task DenemedenCantaya()
+        {
+            long istek=ekran;
+            int pid=oyuncu, id=seciliEsya;
+            var plan=donanim;
+            var liste=icerik;
+            string guncel=await dunya.EsyaKaydiniOku(istek,pid);
+            if(kapandi || !dunya.Guncel(istek) || oyuncu!=pid || !defter.activeSelf ||
+                bolum!="canta" || donanim!=plan || liste!=icerik || seciliEsya!=id || kusanma!=null) return;
+            if(guncel==null) { KapatDefter(); await Listele(); return; }
+            if(guncel==kayitDurumu && guncel==liste.esyaKaydi) { Doldur(); return; }
+            kayitDurumu=guncel;
+            if(await Getir("canta",true,sayfa,hedefEsya:id)) return;
+            if(kapandi || !dunya.Guncel(istek) || oyuncu!=pid || !defter.activeSelf ||
+                bolum!="canta" || donanim!=plan || liste!=icerik) return;
+            seciliEsya=0;
+            if(await Getir("canta",true))
+                bildirim.text="Çanta değişti. Eşyayı yeniden seç.";
+        }
+
         void KusanmaSecimineDon()
         {
             if(bolum!="canta" || kusanma.id!=seciliEsya || !kusanma.DenemeUyumlu(donanim))

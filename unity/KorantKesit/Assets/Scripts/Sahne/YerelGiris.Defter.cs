@@ -249,6 +249,7 @@ namespace Korant.Sahne
             if(atis!=null) { Calistir(()=>Topla(false)); return; }
             if(ayrinti!=null && ayrinti==orsBilgisi) { OrsSecimineDon(); return; }
             if(donanim!=null && kusanma!=null) { KusanmaSecimineDon(); return; }
+            if(donanim!=null && bolum=="canta") { Calistir(DenemedenCantaya); return; }
             if(topluListe.activeSelf) { TopluOnayaDon(); return; }
             if(donanim!=null || ayrinti!=null || bekleyen.Bekliyor || yaz.activeSelf || okuma.activeSelf) { Doldur(); return; }
             if(toplu!=null) { TopluKapat(); Doldur(); return; }

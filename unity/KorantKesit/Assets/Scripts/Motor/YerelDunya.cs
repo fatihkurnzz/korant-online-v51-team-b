@@ -61,6 +61,10 @@ namespace Korant.Motor
         public Task<DunyaSonucu> Gonder(long id, int oyuncu, string json, long zaman, uint tohum)
             => Sirala(id, () => motor.Gonder(oyuncu, json, new DunyaOrtami { Simdi = zaman, Tohum = tohum }));
 
+        // Önizlemeden dönerken sıradaki yazımları bekle, yeni bir komut gönderme.
+        public Task<string> EsyaKaydiniOku(long id,int oyuncu)
+            => Sirala(id,()=>motor.OyuncuJson(oyuncu));
+
         // Karşılaştırma ve komut tek kuyruk adımıdır. Araya giren yazım oyuncu
         // kaydını değiştirdiyse komutu çalıştırmadan güncel kaydı döndür.
         public Task<(DunyaSonucu yanit,string yeniKayit)> EsyaGonder(long id,int oyuncu,string kaynak,
