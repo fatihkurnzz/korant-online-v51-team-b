@@ -731,7 +731,7 @@ function panel(p,key,now,data) {
       } else if(key==='yerAlti'||key==='ocakKatlar'||key==='ocakDuzen'||key==='inisSonucu'||key.startsWith('ocakKat:')||key.startsWith('ocakDizi:')) {
         etkinlik=ocakPanosu(p,key,now,data,row,link);baslik=etkinlik.baslik;
       } else if(key==='siralama'||key.startsWith('siralama:')||key.startsWith('siraSec:')||key==='halkYarisi') {
-        etkinlik=siraPanosu(key,now,data,rows,row,link);
+        etkinlik=siraPanosu(p,key,now,data,rows,row,link);
         baslik=etkinlik.baslik;
       } else if(key.startsWith('tezgah:')||key.startsWith('tuccarSat:')) {
         etkinlik=dukkanMenusu(p,key,now,row,link,step);

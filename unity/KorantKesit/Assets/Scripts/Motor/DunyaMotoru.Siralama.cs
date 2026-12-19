@@ -32,7 +32,7 @@ function buyukSeferSirasi(now,d,row,link) {
   return {baslik:'Büyük Sefer',yenile:d.holder?Math.min(hafta,d.buffUntil):hafta,sayac:d.holder?'Bonus sonu':'Hafta sonu'};
 }
 
-function siraPanosu(key,now,data,rows,row,link) {
+function siraPanosu(p,key,now,data,rows,row,link) {
   if(key==='halkYarisi') return buyukSeferSirasi(now,data,row,link);
   const [ekran,tur='p',per='now',fac='0']=key.split(':');
   const oyuncu=tur==='p', genel=per==='now', halk=fac==='1';
@@ -55,7 +55,7 @@ function siraPanosu(key,now,data,rows,row,link) {
   data.top.forEach((x,i)=>{
     const puan=genel?(oyuncu?x.rating:x.power):x.score;
     const paye=oyuncu?TITLES[x.title]?.name:x.lead?TITLES.clan.name:'';
-    const unvan=oyuncu && achTitle(x.ti);
+    const unvan=oyuncu && (x.me?gorunenUnvan(p,now):achTitle(x.ti));
     const rutbe=oyuncu && x.rk!=null?rankName(x.rk)+' ':'';
     const ad='#'+(i+1)+' · '+rutbe+(unvan?'['+unvan+'] ':'')+x.name+
       (i===ben?(oyuncu?' · Sen':' · Klanın'):'')+(paye?' · '+paye:'');

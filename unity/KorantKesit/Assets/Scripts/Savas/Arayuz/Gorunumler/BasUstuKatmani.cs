@@ -15,6 +15,7 @@ namespace Korant.Savas.Arayuz
         [SerializeField] BasUstuGostergesi _sablon;
         readonly List<BasUstuGostergesi> _bos = new List<BasUstuGostergesi>();
         readonly List<BasUstuGostergesi> _etkin = new List<BasUstuGostergesi>();
+        readonly List<BasUstuGostergesi> _yerlesim = new List<BasUstuGostergesi>(12);
         SavasArayuzu _hud;
         SavasHudAyarlari _ayarlar;
         float _cubukOrani=1f;
@@ -159,9 +160,32 @@ namespace Korant.Savas.Arayuz
                 }
             }
             if(sinirla)BasUstuDuzeni.UstSeridiKoru(o.Mobil,o.BirimPx,_dolu,_hud.OrtakCanAlani);
-            for (int i = 0; i < _etkin.Count; i++)
+            // Uzak sıranın üstünde daha az alan var. Önce bu hedefleri,
+            // sabit yuva sırasıyla içten dışa koy. Can ve tıklama kimlikleri
+            // korunsun diye bağlama listesini ve çizim sırasını değiştirme.
+            _yerlesim.Clear();
+            if(sinirla && kam && Application.isPlaying && _baslar.Count>=4)
             {
-                var g = _etkin[i];
+                foreach(var g in _etkin)
+                {
+                    if(!g.Canli || g.SabitKonumVar)continue;
+                    var birim=_hud.Savasci(g.BirimId);
+                    if(!birim || birim.Taraf!='B' || !birim.Sahnede)continue;
+                    float mesafe=Mathf.Abs(birim.YuvaKonumu.z);
+                    int j=_yerlesim.Count;
+                    while(j>0 && Mathf.Abs(_hud.Savasci(_yerlesim[j-1].BirimId).YuvaKonumu.z)>mesafe)j--;
+                    _yerlesim.Insert(j,g);
+                }
+            }
+            if(_yerlesim.Count>=4)
+            {
+                foreach(var g in _etkin)if(!_yerlesim.Contains(g))_yerlesim.Add(g);
+            }
+            else _yerlesim.Clear();
+            var sirali=_yerlesim.Count>0?_yerlesim:_etkin;
+            for (int i = 0; i < sirali.Count; i++)
+            {
+                var g = sirali[i];
                 if(!g.Canli) continue;
                 var rt = g.Rt;
                 rt.localScale = new Vector3(olcek, olcek, 1f);

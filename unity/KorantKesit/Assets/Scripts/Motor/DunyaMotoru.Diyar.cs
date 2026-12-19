@@ -15,6 +15,13 @@ import { ACH,achHeld,achTitle } from './meta.js';
 import { FRAMES,frameOf } from './rankper.js';
 import { TERR, zoneBonusText, zoneWinner } from './realm.js';
 import { NUFUS, blessed } from './nufus.js';
+// Seçim ham kayıtta kalır. Profil ve kendi sıralama satırında yalnız
+// hâlâ hak edilen unvanı göster, diğer oyuncuların kaydını yorumlama.
+function gorunenUnvan(p,now){
+  const id=p.ach?.title;
+  const etkin=id && (seasonTitle(id)?markTitles(p.arena?.mark,now).includes(id):achHeld(p,id)>0);
+  return etkin && achTitle(id)||'';
+}
 function portreBilgisi(p,now){
   const secim=p.avatar, id=typeof secim==='string'?secim.slice(2):'';
   const yaratik=secim==='m:'+id && Object.hasOwn(MOBS,id) && Object.hasOwn(p.codex||{},id) && p.codex[id];
@@ -316,11 +323,10 @@ function diyar(p,key,now,row,link,data) {
     case 'sandik': return sureSandiklari(p,now,row);
     case 'takvim': return takvim(p,now,a,row,link);
     case 'profil': {
-      const id=p.ach?.title,cerceve=frameOf(p);
-      const etkin=id && (seasonTitle(id)?markTitles(p.arena?.mark,now).includes(id):achHeld(p,id)>0);
+      const cerceve=frameOf(p);
       const ad=cerceve && (Object.hasOwn(FRAMES,cerceve)?FRAMES[cerceve]:'Kayıtlı çerçeve');
       link('Portre · '+portreBilgisi(p,now).portreAdi,'portre');
-      link('Unvan · '+(etkin && achTitle(id)||'Yok'),'unvan');
+      link('Unvan · '+(gorunenUnvan(p,now)||'Yok'),'unvan');
       link('Çerçeve · '+(ad||'Otomatik'),'cerceve');
       link('Ekipman · Sv. '+itemLevel(p),'ekipman');
       link('Kariyer · '+rankName(rankIdx(p)),'kariyer');

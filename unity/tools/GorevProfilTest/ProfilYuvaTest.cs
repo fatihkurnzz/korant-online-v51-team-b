@@ -54,7 +54,7 @@ static class ProfilYuvaTest
             p["rk"]=JsonNode.Parse("{\"fr\":[\"pd\"],\"sel\":\"ty\"}");
         });
         Gorunmez(o,halk+" ilk açılış");
-        SiralamaGozlem(o,halk);
+        SiralamadaUnvan(o,halk,false);
         o.Yukle();
         Gorunmez(o,halk+" kayıt yükleme");
         var p0=o.P();
@@ -76,6 +76,7 @@ static class ProfilYuvaTest
                 x.Satir("unvan").Any(r=>Ad(r).StartsWith("Cenk Eri ·") && Tus(r)=="Kaldır"),konu);
         }
         Etkin(o,halk+" kazanılmış seçim");
+        SiralamadaUnvan(o,halk,true);
         o.Yukle();
         Etkin(o,halk+" kazanılmış seçim yükleme");
         var w2=new Oyun(mod,Aktar(mod,o.M.DepoJson()),Simdi);
@@ -85,15 +86,21 @@ static class ProfilYuvaTest
         Console.WriteLine($"UT5-F · {halk} · kazanılmamış unvan/çerçeve kayıtta, yüklemede ve web aktarımında görünmez ve seçilemez; kazanılmış seçimler korunur GEÇTİ");
     }
 
-    // Bulgu kaydı (ortak kural world.js faceOf, değiştirilmedi): Meydan kaydına yazılan ti, Sıralama satırında köşeli parantezle gösterilir.
-    static void SiralamaGozlem(Oyun o,string halk)
+    // Meydan kaydındaki ti eski veya henüz kazanılmamış olabilir.
+    // Kendi sıralama satırı profille aynı hak kontrolünü uygulamalı.
+    static void SiralamadaUnvan(Oyun o,string halk,bool hak)
     {
         var yedek=o.M.DepoJson();
-        o.Kur(p=>p["lvl"]=12);
-        o.Yap("{\"type\":\"arena.list\"}");
-        var satir=o.Ac("siralama:p:now:0")["rows"].AsArray().Select(Ad).FirstOrDefault(x=>x.Contains(" · Sen"))??"(kendi satırı yok)";
-        Console.WriteLine($"UT5-F · {halk} · GÖZLEM · kazanılmamış 'upok' kayıttayken Sıralama kendi satırı: {satir.Split('\n')[0]}");
-        o.M.DepoYukle(yedek);
+        try
+        {
+            o.Kur(p=>p["lvl"]=12);
+            o.Yap("{\"type\":\"arena.list\"}");
+            var satir=o.Ac("siralama:p:now:0")["rows"].AsArray().Select(Ad).Single(x=>x.Contains(" · Sen"));
+            Bekle(!satir.Contains("Çekiç Ustası"),halk+" sıralamada kilitli unvan");
+            Bekle(satir.Contains("[Cenk Eri]")==hak,halk+" sıralamada kazanılmış unvan");
+            Console.WriteLine($"UT5-F · {halk} · sıralamada unvan hakkı {hak} GEÇTİ");
+        }
+        finally { o.M.DepoYukle(yedek); }
     }
 
     static string Aktar(Dictionary<string,string> mod,string depo)
