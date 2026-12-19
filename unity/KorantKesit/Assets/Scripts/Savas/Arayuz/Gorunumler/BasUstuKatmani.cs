@@ -117,7 +117,8 @@ namespace Korant.Savas.Arayuz
                 if (g.SabitKonumVar) konum = o.CssdenTuvale(g.SabitKonumCss.x, g.SabitKonumCss.y);
                 else
                 {
-                    if(g.Capa==null || !g.Capa.gameObject.activeInHierarchy || kam==null)
+                    // Girişte henüz kadraja koşanların etiketini yüzlerine indirme.
+                    if(g.Capa==null || !g.Capa.gameObject.activeInHierarchy || kam==null || _hud.Giriste(g.BirimId))
                     {
                         g.Kadrajda(false);
                         continue;

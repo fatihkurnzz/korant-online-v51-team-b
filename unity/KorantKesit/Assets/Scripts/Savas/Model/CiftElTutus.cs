@@ -41,7 +41,7 @@ namespace Korant.Savas
         internal Transform Efekt => isActiveAndEnabled && _birim != null ? efekt : null;
 
         // Sol avuç ve sağ kavrama aynı yön sözleşmesini kullanır. Kemik eksenleri serbesttir.
-        struct Kol
+        internal struct Kol
         {
             readonly Transform omuz, dirsek, el, avuc;
             Quaternion ilkOmuz, ilkDirsek, ilkEl;

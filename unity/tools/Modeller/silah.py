@@ -37,33 +37,111 @@ def renk(s):
     c=np.array(list(bytes.fromhex(s)))/255.
     return np.where(c<.04045,c/12.92,((c+.055)/1.055)**2.4)
 
+# (özgün kesit, X merkezi, başlık ölçeği, avuç üstü boğum, alt uç)
+agir={
+    "iron_impact":(.426,-.021,1.19,.196,-.314),
+    "hell_breaker":(.321,.114,1.18,.207,-.315),
+    "giga_hammer":(.310,.084,1.19,.220,-.313),
+    "mirage_sword":(.376,.001,1.33,.228,-.291),
+    "lance":(-.055,-.063,1.69,.462,-.472),
+}
+
+def agirsap(ad,p,t,palet):
+    # Kaynaktaki kıvrık, süslü sap kimi açılarda avuçtan daha kalın.
+    # Başlığa çıkan yüzleri düzlemde kes, kalan özgün üst ağı koru.
+    # Kesim çevresini bilezik içine al. Destek eli için düz, uzun bir sap dön.
+    kes,x0,L,h,dip=agir[ad]
+    v=(p-[x0,kes,0])*L
+    v[:,1]+=h
+    yuz=[];ek=[];kenar={}
+    def kir(i,j):
+        key=tuple(sorted((i,j)))
+        if key not in kenar:
+            q=v[i]+(v[j]-v[i])*((h-v[i,1])/(v[j,1]-v[i,1]))
+            kenar[key]=len(v)+len(ek)
+            ek.append(q)
+        return kenar[key]
+    sec=(v[t,1]>=h)
+    yuz=t[sec.all(1)].tolist()
+    for u in t[sec.any(1)&~sec.all(1)]:
+        cevre=[]
+        for i,j in zip(u,(u[1],u[2],u[0])):
+            if v[i,1]>=h:cevre.append(i)
+            if (v[i,1]>=h)!=(v[j,1]>=h):cevre.append(kir(i,j))
+        for j in range(2,len(cevre)):yuz.append([cevre[0],cevre[j-1],cevre[j]])
+    assert len(ek)>5
+    v=np.vstack([v,ek])
+    # Geçişin alt ucunu boğuma sığdır. Başlığı avuçta küçültme.
+    f=np.clip((v[:,1]-h)/.129,0,1)
+    katsayi=np.minimum(1,.031/np.maximum(1e-9,np.linalg.norm(v[:,[0,2]],axis=1)))
+    v[:,[0,2]]*=(katsayi+(1-katsayi)*f*f*(3-2*f))[:,None]
+    v=v.tolist()
+    c=[renk(palet[0])]*len(v)
+    bronz='ce914e' if ad!='mirage_sword' else 'b9bfda'
+    demir='4f5061';sargi='512e26' if ad!='mirage_sword' else '322740'
+    # Boyuna dikişsiz kesitler. Koyu çelik pabuç, pirinç ağız, sarılı deri.
+    yol=[(dip,.001,demir),(dip+.016,.035,bronz),(dip+.028,.037,demir),
+          (dip+.042,.031,bronz),(dip+.049,.022,sargi)]
+    n=round((h-dip-.137)/.019)
+    for a,b in zip(np.linspace(dip+.05,h-.087,n+1)[:-1],np.linspace(dip+.05,h-.087,n+1)[1:]):
+        yol.extend([(a,.021,sargi),(a+.0028,.0228,'805541'),(b-.0008,.0223,sargi)])
+    yol.extend([(h-.086,.023,demir),(h-.08,.034,bronz),(h-.07,.034,bronz),
+                (h-.066,.029,demir),(h-.029,.033,demir),(h-.022,.041,bronz),
+                (h+.002,.042,bronz),(h+.010,.038,demir),(h+.011,.001,demir)])
+    m=16
+    for i,(y,r,k) in enumerate(yol):
+        pos=len(v)
+        for j in range(m):
+            a=2*np.pi*j/m
+            v.append([np.cos(a)*r,y,np.sin(a)*r]);c.append(renk(k))
+            if i:
+                l=(j+1)%m
+                yuz.extend([(pos-m+j,pos+j,pos+l),(pos-m+j,pos+l,pos-m+l)])
+        if i in (0,len(yol)-1):
+            for j in range(1,m-1):
+                yuz.append((pos,pos+j,pos+j+1) if i==0 else (pos,pos+j+1,pos+j))
+    return np.array(v),np.array(yuz),np.array(c)
+
+def denetle(ad,p,t):
+    if ad.endswith('shield'):return
+    # Bilezik, ağız veya koruma değil, kesitin tamamı iki avucun içinde kalmalı.
+    a=p[t.ravel()];b=p[np.roll(t,1,axis=1).ravel()]
+    sol={'lance':-.242,'mirage_sword':-.163}.get(ad,-.124*1.39)
+    for y in [0,sol] if ad in agir else [0]:
+        for h in y+np.array([-.033,0,.033]):
+            k=(a[:,1]<h)!=(b[:,1]<h)
+            c=a[k]+(b[k]-a[k])*((h-a[k,1])/(b[k,1]-a[k,1]))[:,None]
+            w=c[:,[0,2]]
+            en=np.ptp(w,axis=0)
+            kayma=np.linalg.norm((w.max(0)+w.min(0))*.5)
+            assert .021<en.min() and en.max()<.055 and kayma<.007,(ad,h,en,kayma)
+
 def hazirla(ad,b,tablo):
     p,t=oku(b)
-    if ad=='lance':
-        x,y,z=p.T
-        celik=(y>=.13)|(y<-.18)|(abs(x-(-.041+.35*y))>.034)
-        altin=((y>-.15)&(y<-.11))|((y>.105)&(y<.13))
-        sargi=(y>-.08)&(y<.09)
-        k=np.select([celik,altin,sargi&(np.floor((y+1)/.016)%2==1),sargi],[0,1,1,2],3)
-        palet=['c9d0d8','d9a93e','4a2e18','2b1b12']
-        p=oturt(p,t,-.225)*2
+    if ad=='lance':return agirsap(ad,p,t,['c9d0d8','d9a93e'])
+    d=tablo[ad]
+    palet=[d['a'][2:],d.get('b',d['a'])[2:]]
+    if ad in agir:return agirsap(ad,p,t,palet)
+    if 'shield' in d:
+        k=np.zeros(len(p),int)
     else:
-        d=tablo[ad]
-        if 'shield' in d:
-            k=np.zeros(len(p),int)
-        else:
-            # Renk sınırındaki köşeleri ayır. Diğer köşelerde normal süreklidir.
-            alt=p[t,1].mean(1)<float(d['grip'])
-            h=float(d['h'])
-            if ad=='iron_impact':h=.42 # .25'te balçak, kullanılabilir sap .38'de başlar
-            p=oturt(p,t,h)
-            kalan,t=np.unique((t+len(p)*alt[:,None]).ravel(),return_inverse=True)
-            k=kalan//len(p);p=p[kalan%len(p)];t=t.reshape(-1,3)
-        p=p*float(d['L'])
-        palet=[d['a'][2:],d.get('b',d['a'])[2:]]
+        alt=p[t,1].mean(1)<float(d['grip'])
+        p=oturt(p,t,float(d['h']))
+        kalan,t=np.unique((t+len(p)*alt[:,None]).ravel(),return_inverse=True)
+        k=kalan//len(p);p=p[kalan%len(p)];t=t.reshape(-1,3)
+    p=p*float(d['L'])
+    if ad.endswith('_staff'):
+        # Sapı incelt. Uçtaki küre ve süsler avuçla birlikte daralmasın.
+        a={'wood_staff':.35,'oasis_staff':.48,'elixir_staff':.445}[ad]
+        r=np.linalg.norm(p[:,[0,2]],axis=1)
+        p[:,[0,2]]*=(a+(1-a)*np.clip((r-.066)/.083,0,1))[:,None]
+    if ad=='mirage_dagger':p[:,0]*=.654+.346*np.clip((p[:,1]-.061)/.09,0,1)
+    if ad in ('cleaver_dagger','dark_vane'):
+        p[:,[0,2]]*=(.74+.26*np.clip((p[:,1]-.062)/.061,0,1))[:,None]
     return p,t,np.stack([renk(s) for s in palet])[k]
 
 def paket(ad,p,t,k):
+    denetle(ad,p,t)
     # Kaynak dizinleri 32 bit. Tek yüzey, yalnız kullanılan köşeler ve 16 bit dizin.
     u,v,w=p[t].transpose(1,0,2)
     n=np.cross(v-u,w-u)

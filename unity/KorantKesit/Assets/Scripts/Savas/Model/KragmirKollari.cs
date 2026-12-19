@@ -20,7 +20,7 @@ namespace Korant.Savas
             return x*x*(3f-2f*x);
         }
 
-        internal void Gard(BirimGorunumu birim,float t,Transform kilic,Transform siper)
+        internal void Gard(BirimGorunumu birim,float t,Transform kilic,Transform siper,Transform ikinci)
         {
             var ad=birim.SimdikiAnimasyon;
             if(ad==AnimasyonAdi.Olum || ad==AnimasyonAdi.Dirilme)return;
@@ -31,17 +31,26 @@ namespace Korant.Savas
             float hareket=ad==AnimasyonAdi.Giris?Mathf.Sin(t*2f*Mathf.PI):0f;
             float yukseklik=birim.YakinHedef?
                 Mathf.Clamp(birim.YakinHedef.Boy*.71f/govde.lossyScale.y,.85f,1.52f):1.25f;
-            float kes=kilic && saldiri ? Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an-.15f,an+.16f,t)) : 0;
-            float takip=kilic && saldiri ? Yay(t,an+.14f,.16f) : 0;
-            Kol(sag,1,ileri,geri,hareket,yukseklik+(kilic ? .098f : 0),kilic,takip);
-            Kol(sol,-1,0f,ileri,-hareket,yukseklik,siper,0);
+            float kes=(kilic || ikinci) && saldiri ? Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an-.15f,an+.16f,t)) : 0;
+            float takip=(kilic || ikinci) && saldiri ? Yay(t,an+.14f,.16f) : 0;
+            bool soldan=ikinci && (!kilic || ad==AnimasyonAdi.Saldiri2);
+            Kol(sag,1,soldan?0:ileri,soldan?ileri:geri,hareket,yukseklik+(kilic ? .098f : 0),kilic,soldan?0:takip);
+            Kol(sol,-1,soldan?ileri:0f,soldan?geri:ileri,-hareket,yukseklik,siper,soldan?takip:0);
             if(kilic)
             {
                 Vector3 durus=new Vector3(.26f,.84f,.53f);
                 Vector3 hazir=new Vector3(.58f,.79f,-.16f);
                 Vector3 yay=new Vector3(.83f-1.48f*kes,-.095f,1f);
-                var yon=Vector3.Slerp(Vector3.Slerp(durus,hazir,geri),yay,Mathf.Max(ileri,takip));
+                var yon=soldan ? durus : Vector3.Slerp(Vector3.Slerp(durus,hazir,geri),yay,Mathf.Max(ileri,takip));
                 sag.rotation=Quaternion.FromToRotation(kilic.up,govde.TransformDirection(yon))*sag.rotation;
+            }
+            if(ikinci)
+            {
+                var gard=new Vector3(-.42f,.68f,.57f);
+                var yukle=Vector3.Slerp(gard,new Vector3(-.64f,.74f,-.10f),geri);
+                var savur=new Vector3(-.83f+1.48f*kes,-.095f,1f);
+                var yon=soldan?Vector3.Slerp(yukle,savur,Mathf.Max(ileri,takip)):gard;
+                sol.rotation=Quaternion.FromToRotation(ikinci.up,govde.TransformDirection(yon))*sol.rotation;
             }
             if(siper)
             {

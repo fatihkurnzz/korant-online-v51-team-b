@@ -30,16 +30,19 @@ namespace Korant.Savas
             if(parca.Model=="dagger" && parca.Dosya==null)Hancer(Sol,-1);
         }
 
-        void DestekKur(Transform sol,SavasSinifi sinif)
+        void DestekKur(Transform sol,SavasSinifi sinif,Transform avuc)
         {
             var tur=sinif.SagParca.Tur;
             if(tur=="axe2" || tur=="mace2")
                 Sag.localScale=Vector3.Scale(Sag.localScale,new Vector3(1.22f,1.39f,1.22f));
-            var avuc=new GameObject("Sol avuç").transform;
-            avuc.SetParent(sol,false);
-            var p=Sag.localPosition;
-            avuc.localPosition=new Vector3(-p.x,p.y,p.z);
-            avuc.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(1,.04f,0));
+            if(!avuc)
+            {
+                avuc=new GameObject("Sol avuç").transform;
+                avuc.SetParent(sol,false);
+                var p=Sag.localPosition;
+                avuc.localPosition=new Vector3(-p.x,p.y,p.z);
+                avuc.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(1,.04f,0));
+            }
             var destek=new GameObject("Sol el desteği").transform;
             destek.SetParent(Sag,false);
             destek.localPosition=Vector3.down*(tur=="sword2"?.163f:tur=="lance" || tur=="spear"?.242f:.124f);

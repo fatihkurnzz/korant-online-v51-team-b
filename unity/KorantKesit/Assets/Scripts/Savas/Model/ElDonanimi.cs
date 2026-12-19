@@ -233,7 +233,26 @@ namespace Korant.Savas
             el.ilk=el.animasyon["Korant_Saldiri1"];
             el.ikinci=el.animasyon["Korant_Saldiri2"];
             el.Sag=el.Bagla(sag,1,true);
-            Kavrama(el.Sag,sinif.Adres);
+            Transform destek=null;
+            if(sinif.Adres==Kragmir)
+            {
+                // Bu iskelette sağ ve sol avuç merkezleri kliplerle birlikte ölçülüdür.
+                // Yeni silahın yerel +Y ekseni eski baltanın sapını izler.
+                var yuva=ModelKurucu.SonekleBul(model,"BaltaYuvasi");
+                var eski=ModelKurucu.SonekleBul(model,"SavasBaltasi");
+                destek=ModelKurucu.SonekleBul(model,"SolAvuc");
+                if(!yuva || !eski || !destek || yuva.parent!=sag || destek.parent!=sol ||
+                    eski.parent!=yuva || !el.animasyon.GetClip("Korant_SaldiriAlcak"))return false;
+                eski.gameObject.SetActive(false);
+                el.Sag.SetLocalPositionAndRotation(yuva.localPosition,yuva.localRotation);
+                el.alcakAtak=el.animasyon["Korant_SaldiriAlcak"];
+                if(sinif.SagParca.El!=2)
+                {
+                    el.tekEl=el.Sag;
+                    el.kollar=new KragmirKollari(model,sag,sol);
+                }
+            }
+            else Kavrama(el.Sag,sinif.Adres);
             el.Sag.name=sinif.Silah switch
             {
                 "staff"=>"Asa","dagger"=>"Hançer","sword"=>"Kılıç","axe"=>"Balta",
@@ -244,11 +263,12 @@ namespace Korant.Savas
             if(sinif.Silah=="dagger" && sinif.SagParca.Dosya==null)Hancer(el.Sag,1);
             el.Sag.gameObject.SetActive(sinif.Silah!="none");
             if(sinif.SagParca.El==2 && sinif.Silah!="staff")
-                el.DestekKur(sol,sinif);
+                el.DestekKur(sol,sinif,destek);
             if(sinif.Kalkan)
             {
                 el.Siper=el.KalkanBagla(sol,sinif.Sol.taban);
-                if(sinif.Adres=="modeller/ElenthaSifaci.glb")el.Siper.localPosition=new Vector3(-.015f,.143f,.031f);
+                if(destek)el.Siper.SetLocalPositionAndRotation(destek.localPosition,destek.localRotation);
+                else if(sinif.Adres=="modeller/ElenthaSifaci.glb")el.Siper.localPosition=new Vector3(-.015f,.143f,.031f);
                 el.SiperKimlik=sinif.Sol.id;
                 el.SiperArti=sinif.Sol.arti;
                 el.Siper.gameObject.SetActive(true);
@@ -258,6 +278,7 @@ namespace Korant.Savas
                 el.Sol=el.Bagla(sol,-1,true);
                 el.Sol.name="Sol "+sinif.SolParca.Tur;
                 el.SolSilah(sinif);
+                if(destek)el.Sol.SetLocalPositionAndRotation(destek.localPosition,destek.localRotation);
                 el.SolKimlik=sinif.Sol.id;
                 el.SolArti=sinif.Sol.arti;
                 el.Sol.gameObject.SetActive(true);
@@ -460,7 +481,7 @@ namespace Korant.Savas
                 if(alcakAtak.enabled && alcakAtak.weight>.5f)durum=alcakAtak;
                 float saat=durum!=null && durum.enabled?DarbePozu(durum,birim.Zaman(eylem).VurusAni):0f;
                 if(eylem==AnimasyonAdi.Giris)saat=animasyon["Korant_Giris"].normalizedTime;
-                kollar.Gard(birim,saat,SagKimlik>0?tekEl:null,SiperKimlik>0?Siper:null);
+                kollar.Gard(birim,saat,SagKimlik>0?tekEl:null,SiperKimlik>0?Siper:null,SolKimlik>0?Sol:null);
                 return;
             }
             if(SagKimlik==0 || !birim.YakinHedef)return;

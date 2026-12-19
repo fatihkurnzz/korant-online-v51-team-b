@@ -29,6 +29,7 @@ namespace Korant.Savas
             if(g!=null && (g.gender!=p.cins || g.cls!=p.sinif || g.race!=p.halk))return default;
             var (adres,bos)=(p.halk,p.sinif,p.cins) switch
             {
+                ("ocak","warrior","f") => (ElDonanimi.Kragmir,"none"),
                 ("sancak","warrior","m") => (ElDonanimi.Elentha,"none"),
                 ("sancak","rogue","f") => ("modeller/ElenthaAvci.glb","dagger"),
                 ("sancak","priest","m") => ("modeller/ElenthaSifaci.glb","mace"),
@@ -52,6 +53,8 @@ namespace Korant.Savas
             // Eski kısa/çift kılıç ve tahta kalkan düzeni kendi soketlerini kullanır.
             if(adres==ElDonanimi.Elentha && (sag==null || sag.taban=="w:sword:0" || sag.taban=="w:sword2:0") &&
                (sol==null || sol.taban=="w:sword:0" || sol.taban=="w:shield:0"))return default;
+            if(adres==ElDonanimi.Kragmir && (sag==null || sag.taban=="w:sword:0" || sag.taban=="w:axe2:0") &&
+               (sol==null || sol.taban=="w:shield:0"))return default;
             if((r.El==2 && sol!=null) ||
                 !string.IsNullOrEmpty(s.SilahModeli) && s.SilahModeli!=tur ||
                 s.Kalkan!=(l.Tur=="shield") ||

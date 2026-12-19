@@ -190,7 +190,7 @@ namespace Korant.Savas
             _hBas = transform.position;
             _yonBas = transform.rotation;
             _yonSon = _yuvaYonu;
-            if(yakinHedef && (Cozum.YaratikModeli!=null || ElDonanimi.Adres(Cozum.Donanim,"modeller/Xbot.glb")==ElDonanimi.Kragmir))
+            if(yakinHedef && (Cozum.YaratikModeli!=null || Cozum.Sinif.Adres==ElDonanimi.Kragmir || ElDonanimi.Adres(Cozum.Donanim,"modeller/Xbot.glb")==ElDonanimi.Kragmir))
             {
                 var yon=yakinHedef.transform.position-_hBas;
                 yon.y=0;
@@ -218,8 +218,8 @@ namespace Korant.Savas
                 + OneTasma * Mathf.Clamp01(Vector3.Dot(transform.forward, -yon));
             // Yumruk erişimi kısa. Motorun hedefini, süresini ve hasarını değiştirme.
             var plan=Cozum.Donanim;
-            if(ElDonanimi.Adres(plan,"modeller/Xbot.glb")==ElDonanimi.Kragmir &&
-                !System.Array.Exists(plan.mevcut,e=>e.yuva=="wr"))
+            if((Cozum.Sinif.Adres==ElDonanimi.Kragmir || ElDonanimi.Adres(plan,"modeller/Xbot.glb")==ElDonanimi.Kragmir) &&
+                !System.Array.Exists(plan.mevcut,e=>e.yuva=="wr" || e.yuva=="wl" && SavasParcasi.Bul(e.taban).Tur!="shield"))
                 pay=Mathf.Max(.58f,pay-.46f);
             return b + yon * Mathf.Min(pay + bosluk, m);
         }

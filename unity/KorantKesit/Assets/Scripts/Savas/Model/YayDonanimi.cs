@@ -13,7 +13,10 @@ namespace Korant.Savas
         readonly List<Mesh> aglar=new List<Mesh>();
         BirimGorunumu birim,hedef;
         AnimationState atis;
-        bool arbalet,firladi;
+        bool arbalet,firladi,tutuldu;
+        CiftElTutus.Kol sagKol,solKol;
+        Transform tetik,solTutus;
+        static readonly Vector3 TetikYeri=new Vector3(0,-.102f,-.383f);
         Vector3 cikis;
         float once=-1;
 
@@ -93,6 +96,20 @@ namespace Korant.Savas
                 orta.Kesit(2,x,(s*.073f*y,.023f),(s*.087f*y,.034f),(s*.106f*y,.027f));
             if(yatay)
             {
+                // Kundak iki elin arasından geriye, sağ omuz yönüne gider.
+                // Tetik eli serbest bırakma klibini izlemez.
+                tetik=new GameObject("Tetik").transform;
+                tetik.SetParent(avuc,false);
+                tetik.localPosition=TetikYeri;
+                solTutus=new GameObject("Ön kavrama").transform;
+                solTutus.SetParent(sol,false);
+                solTutus.localPosition=avuc.localPosition;
+                solTutus.localRotation=Quaternion.LookRotation(z,new Vector3(1,.04f,0));
+                ceken.localRotation=Quaternion.LookRotation(z,new Vector3(-1,.04f,0));
+                sagKol=new CiftElTutus.Kol(sag.parent.parent,sag.parent,sag,ceken);
+                solKol=new CiftElTutus.Kol(sol.parent.parent,sol.parent,sol,solTutus);
+                orta.Kesit(3,x,(TetikYeri-y*.066f,.025f),(TetikYeri,.022f),(TetikYeri+y*.088f,.031f));
+                orta.Kesit(2,x,(TetikYeri-y*.072f,.026f),(TetikYeri-y*.058f,.026f));
                 orta.Kesit(3,x,(-.70f*z,.064f),(-.53f*z,.039f),(-.38f*z,.048f),(.09f*z,.033f));
                 orta.Kesit(1,x,(-.57f*z+.032f*y,.018f),(.12f*z+.032f*y,.017f));
                 orta.Kesit(2,x,(-.046f*z,.05f),(.041f*z,.051f),(.07f*z,.035f));
@@ -133,6 +150,45 @@ namespace Korant.Savas
             firladi=false;
         }
 
+        void Update() => Birak();
+
+        void Birak()
+        {
+            if(!tutuldu)return;
+            sagKol.GeriAl();
+            solKol.GeriAl();
+            tutuldu=false;
+        }
+
+        void Kundak(Vector3 yon,float olcek,float t,bool aktif)
+        {
+            Vector3 sag=birim.transform.right;
+            Vector3 alt=Vector3.down;
+            var omuz=(sagKol.Baslangic+solKol.Baslangic)*.5f;
+            float hazir=aktif ? Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.162f,t))*
+                Mathf.SmoothStep(0,1,Mathf.InverseLerp(.87f,.48f,t)):0;
+            var dogrultu=Vector3.Slerp((birim.transform.forward+alt*.44f).normalized,yon,hazir);
+            var don=Quaternion.LookRotation(dogrultu,Vector3.up);
+            // Kol uzatmadan iki kavrama yerini de iki kolun ortak erişimine taşı.
+            var sr=don*Quaternion.Euler(0,-76,0);
+            var sl=don*Quaternion.Euler(0,70,0);
+            var fark=don*(TetikYeri*olcek);
+            var a=sagKol.AvucMerkezi(sr)-fark;
+            var b=solKol.AvucMerkezi(sl);
+            float geri=.036f*Mathf.Clamp01(1-Mathf.Abs(t-.29f)/.051f);
+            var on=omuz+olcek*(sag*.065f+alt*Mathf.Lerp(.225f,.006f,hazir)+dogrultu*(.56f-geri));
+            for(int i=0;i<8;i++)
+            {
+                on=a+Vector3.ClampMagnitude(on-a,sagKol.Erisim);
+                on=b+Vector3.ClampMagnitude(on-b,solKol.Erisim);
+            }
+            if(!sagKol.Hesapla(on+fark,sr,alt+sag*.84f) || !solKol.Hesapla(on,sl,alt-sag*.46f))return;
+            sagKol.Uygula();
+            solKol.Uygula();
+            tutuldu=true;
+            avuc.rotation=don;
+        }
+
         void LateUpdate()
         {
             if(!birim || !avuc || !ceken)return;
@@ -150,7 +206,13 @@ namespace Korant.Savas
             const float birak=.25f;
             Vector3 eksen=aktif?(son-merkez).normalized:ileri;
             if(eksen.sqrMagnitude<.1f || Mathf.Abs(eksen.y)>.98f)eksen=ileri;
-            avuc.rotation=Quaternion.LookRotation(eksen,up);
+            if(arbalet && ad!=AnimasyonAdi.Olum && ad!=AnimasyonAdi.Dirilme)
+            {
+                Kundak(eksen,olcek,t,aktif);
+                merkez=avuc.position;
+                eksen=avuc.forward;
+            }
+            else avuc.rotation=Quaternion.LookRotation(eksen,up);
             var y=avuc.up;
             var x=avuc.right;
             // Nişan alırken sağ el kiriş üzerindedir. Bırakıldıktan sonra kiriş
@@ -198,6 +260,7 @@ namespace Korant.Savas
 
         void OnDisable()
         {
+            Birak();
             hedef=null;once=-1;firladi=false;cikis=Vector3.zero;
         }
 
