@@ -86,6 +86,8 @@ namespace Korant.Savas
 
         /// <summary>Ölçekli boy (m).</summary>
         public float Boy => _boy;
+        internal Transform SolAyak => _adim?.SolAyak;
+        internal Transform SagAyak => _adim?.SagAyak;
         internal BirimGorunumu YakinHedef { get; private set; }
 
         // Dört ayaklı modelin standart temas alanını aşan kısmı. Oyun menzilini etkilemez.

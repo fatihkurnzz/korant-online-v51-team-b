@@ -9,6 +9,7 @@ namespace Korant.Savas
         sealed class Bacak
         {
             readonly Transform ust,diz,ayak;
+            internal Transform Ayak => ayak;
             Quaternion ilkUst,ilkDiz,ilkAyak;
             internal Bacak(Transform u,Transform d,Transform a){ust=u;diz=d;ayak=a;}
 
@@ -62,6 +63,8 @@ namespace Korant.Savas
         readonly Transform model,bel;
         Quaternion ilkBel;
         readonly Bacak sol,sag;
+        internal Transform SolAyak => sol.Ayak;
+        internal Transform SagAyak => sag.Ayak;
         Vector3 ilk;
         bool uygulandi;
         HamleAdimi(Transform kok,Bacak l,Bacak r,Transform omurga){model=kok;sol=l;sag=r;bel=omurga;}

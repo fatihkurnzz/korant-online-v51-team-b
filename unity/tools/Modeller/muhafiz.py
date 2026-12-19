@@ -66,6 +66,14 @@ def dokuma(g, blok, sancak=False):
     return dict(index=len(g['textures'])-1)
 
 
+def etkileri_sirala(eklemler, agirliklar):
+    # Eklemi ağırlığıyla birlikte taşı. Eşitlikte özgün sıra korunur.
+    a=np.asarray(agirliklar)
+    sira=np.argsort(-a,axis=1,kind='stable')
+    return (np.take_along_axis(np.asarray(eklemler),sira,axis=1).tolist(),
+            np.take_along_axis(a,sira,axis=1).tolist())
+
+
 def pelerin(g, yaz, blok, sancak=False):
     kemikler = [g['nodes'][i]['name'].split(':')[-1] for i in g['skins'][0]['joints']]
     sirt, bel, kalca = [kemikler.index(k) for k in ('Spine2','Spine1','Hips')]
@@ -137,6 +145,7 @@ def pelerin(g, yaz, blok, sancak=False):
     norm /= np.linalg.norm(norm,axis=1)[:,None]
     if not np.allclose(np.sum(agirlik,axis=1),1):
         raise ValueError('Sırt ağırlıkları')
+    joints,agirlik=etkileri_sirala(joints,agirlik)
     attrs = {}
     for ad,dizi in [('POSITION',positions),('NORMAL',norm.tolist()),('JOINTS_0',joints),('WEIGHTS_0',agirlik),('TEXCOORD_0',uv)]:
         a = yaz(dizi, 'VEC'+str(len(dizi[0])), 'H' if ad=='JOINTS_0' else 'f', ad=='POSITION')
@@ -614,8 +623,9 @@ def savasci_govdesi(g,yaz):
         n/=np.linalg.norm(n,axis=1)[:,None]
         if not np.isfinite(n).all() or np.min(w)<0 or not np.allclose(np.sum(w,axis=1),1.):
             raise ValueError(ad+' normal ya da kemik hatası')
+        eklemler,agirlik=etkileri_sirala(j,w)
         attrs={}
-        for k,r in [('POSITION',v),('NORMAL',n.tolist()),('COLOR_0',renk),('JOINTS_0',j),('WEIGHTS_0',w)]:
+        for k,r in [('POSITION',v),('NORMAL',n.tolist()),('COLOR_0',renk),('JOINTS_0',eklemler),('WEIGHTS_0',agirlik)]:
             a=yaz(r,'VEC'+str(len(r[0])),'H' if k=='JOINTS_0' else 'f',k=='POSITION')
             g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
             attrs[k]=a

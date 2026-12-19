@@ -30,6 +30,14 @@ def read(model):
         check(a['componentType']==5126 and 'byteStride' not in view,'beklenmeyen biçim')
         idx=view.get('byteOffset',0)+a.get('byteOffset',0)
         return np.frombuffer(data,'<f4',a['count']*width,idx).reshape(-1,width)
+    # Düşük grafik kademesi her köşenin ilk iki etkisini okur.
+    for mesh in g['meshes']:
+        for parca in mesh['primitives']:
+            k=parca['attributes'].get('WEIGHTS_0')
+            if k is None:continue
+            w=values(k)
+            check(np.all(w[:,:2].sum(axis=1)>1e-6),
+                  model+' '+mesh.get('name','')+' ilk iki kemik ağırlığı boş')
     return g,values
 
 def rotate(q,x):

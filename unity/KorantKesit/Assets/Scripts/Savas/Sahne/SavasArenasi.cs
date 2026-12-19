@@ -1,4 +1,5 @@
 // Karşılaşma başlamadan önce zemini, ışıkları ve üç boyutlu çevreyi bir kez kurar.
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Ortam = Korant.Savas.GecitArazisi.Ortam;
@@ -133,17 +134,100 @@ namespace Korant.Savas
             }
         }
 
+        // Bütün birlikler için tek çizim. Ana ışığın uzun gölgesine, zemine
+        // yakın noktaların çevre ışığını kesmesini ekler. Halka ayrı kalır.
+        Mesh izAgi;
+        Material izMalzemesi;
+        SavasYonetmeni yonetmen;
+        readonly List<Vector3> izKonum = new(128);
+        readonly List<Vector3> izUv = new(128);
+        readonly List<int> izUc = new(192);
+
+        void TemasKur()
+        {
+            yonetmen = FindFirstObjectByType<SavasYonetmeni>();
+            if (!yonetmen) return;
+            var shader = Resources.Load<Shader>("KorantArazi/Temas");
+            if (!shader || !shader.isSupported) return;
+            var o = new GameObject("ZeminTemasi");
+            o.transform.SetParent(transform,false);
+            izAgi = new Mesh { name="Birim temasları" };
+            izAgi.MarkDynamic();
+            izMalzemesi = new Material(shader);
+            o.AddComponent<MeshFilter>().sharedMesh = izAgi;
+            var r = o.AddComponent<MeshRenderer>();
+            r.sharedMaterial = izMalzemesi;
+            r.shadowCastingMode = ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            r.lightProbeUsage = LightProbeUsage.Off;
+            r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+        }
+
+        void Iz(Vector3 yer, Vector3 ileri, float en, float boy, float koyuluk)
+        {
+            if (koyuluk <= .001f) return;
+            int i = izKonum.Count;
+            yer.y = .009f;
+            var yan = new Vector3(ileri.z,0,-ileri.x)*en;
+            var on = ileri*boy;
+            izKonum.Add(yer-yan-on); izKonum.Add(yer-yan+on);
+            izKonum.Add(yer+yan+on); izKonum.Add(yer+yan-on);
+            izUv.Add(new Vector3(-1,-1,koyuluk)); izUv.Add(new Vector3(-1,1,koyuluk));
+            izUv.Add(new Vector3(1,1,koyuluk)); izUv.Add(new Vector3(1,-1,koyuluk));
+            izUc.Add(i); izUc.Add(i+1); izUc.Add(i+2);
+            izUc.Add(i); izUc.Add(i+2); izUc.Add(i+3);
+        }
+
+        void AyakIzi(Transform ayak, Vector3 ileri, float olcek)
+        {
+            if (!ayak) return;
+            Vector3 p = transform.InverseTransformPoint(ayak.position);
+            float temas = 1f-Mathf.InverseLerp(.12f,.31f,p.y/olcek);
+            Iz(p+ileri*(.066f*olcek),ileri,.17f*olcek,.292f*olcek,.65f*temas);
+        }
+
+        void LateUpdate()
+        {
+            if (!izAgi) return;
+            izAgi.Clear();
+            if (!yonetmen || !yonetmen.isActiveAndEnabled) return;
+            izKonum.Clear(); izUv.Clear(); izUc.Clear();
+            var birimler = yonetmen.Birimler;
+            for (int i=0; i<birimler.Count; i++)
+            {
+                var b = birimler[i];
+                if (!b || !b.isActiveAndEnabled) continue;
+                Vector3 p = transform.InverseTransformPoint(b.transform.position);
+                Vector3 ileri = transform.InverseTransformDirection(b.transform.forward);
+                ileri.y = 0;
+                ileri.Normalize();
+                float olcek = Mathf.Clamp(b.Boy/1.8f,.48f,1.8f);
+                bool ayakta = b.SolAyak && b.SagAyak;
+                float temas = 1f-Mathf.InverseLerp(.04f,.68f,p.y/olcek);
+                Iz(p,ileri,.77f*olcek,(ayakta ? .57f : 1.45f)*olcek,(ayakta ? .36f : .55f)*temas);
+                AyakIzi(b.SolAyak,ileri,olcek);
+                AyakIzi(b.SagAyak,ileri,olcek);
+            }
+            if (izKonum.Count==0) return;
+            izAgi.SetVertices(izKonum);
+            izAgi.SetUVs(0,izUv);
+            izAgi.SetTriangles(izUc,0);
+        }
+
         void OnDestroy()
         {
             Yok(ag);
             Yok(yuzey);
             Yok(doku);
+            Yok(izAgi);
+            Yok(izMalzemesi);
         }
 
         public void Kur()
         {
             if (_kuruldu) return;
             _kuruldu=true;
+            TemasKur();
             AlanKur();
             if (isiklariKur)
             {
