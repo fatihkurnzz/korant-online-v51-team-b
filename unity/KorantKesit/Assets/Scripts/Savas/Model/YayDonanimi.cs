@@ -67,15 +67,16 @@ namespace Korant.Savas
             }
         }
 
-        public void Kur(Transform sag,Transform sol,BirimGorunumu bg,Animation anim,bool yatay,List<Material> mal)
+        public void Kur(Transform sag,Transform sol,BirimGorunumu bg,Animation anim,bool yatay,List<Material> mal,string adres)
         {
             birim=bg; arbalet=yatay; atis=anim["Korant_Yay"];
             avuc=transform;
             avuc.SetParent(sol,false);
-            avuc.localPosition=new Vector3(-.009f,.086f,.027f);
+            avuc.localPosition=ElDonanimi.SolMerkez(adres);
             ceken=new GameObject("Kiriş parmakları").transform;
             ceken.SetParent(sag,false);
-            ceken.localPosition=new Vector3(.009f,.086f,.027f);
+            var p=avuc.localPosition;
+            ceken.localPosition=new Vector3(-p.x,p.y,p.z);
             var x=Vector3.right;var y=Vector3.up;var z=Vector3.forward;
             Transform Parca(string ad,Mesh ag)
             {

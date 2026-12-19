@@ -22,10 +22,13 @@ namespace Korant.Savas
             solBicim=SilahAgi(parca.Model);
             Sol.GetComponent<MeshFilter>().sharedMesh=solBicim;
             Sol.GetComponent<MeshRenderer>().sharedMaterials=new[]{boyalar[0],boyalar[1],boyalar[2],boyalar[3]};
-            if(sinif.Adres=="modeller/ElenthaSifaci.glb")
+            var (_,yon,carpan)=AvucOlcusu(sinif.Adres);
+            if(carpan>0f)
             {
-                Sol.localPosition=new Vector3(-.015f,.143f,.031f);
-                Sol.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(1,.12f,.115f));
+                Sol.localPosition=SolMerkez(sinif.Adres);
+                yon.x=-yon.x;
+                Sol.localRotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.forward,yon),yon);
+                Sol.localScale=Vector3.one*carpan;
             }
             if(parca.Model=="dagger" && parca.Dosya==null)Hancer(Sol,-1);
         }

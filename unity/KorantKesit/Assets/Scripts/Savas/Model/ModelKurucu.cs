@@ -190,6 +190,10 @@ namespace Korant.Savas
             if ((adres==ElDonanimi.Elentha || c.Sinif.Adres!=null) && !ilkel)
                 tutuslar=model.GetComponentsInChildren<CiftElTutus>(true);
 
+            if (!ilkel && adres==ElDonanimi.Kragmir) OmuzPlakasi.Bagla(model,sagKol,solKol);
+            if (!ilkel && dokulu && c.Zirh!=null && !t.Prefab)
+                SavasZirhi.Giy(model,bas,c.Zirh,adres,malzemeler);
+
             // ---- bağlantı noktaları ----
             var noktalar = new Transform[BaglantiNoktalari.Sayi];
             var tanimlar = t != null && t.BaglantiNoktalari != null && t.BaglantiNoktalari.Length > 0 ? t.BaglantiNoktalari : BaglantiNoktasiTanimi.Varsayilan();

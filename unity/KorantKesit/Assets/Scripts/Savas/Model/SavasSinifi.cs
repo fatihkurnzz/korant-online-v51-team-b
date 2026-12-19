@@ -6,15 +6,16 @@ namespace Korant.Savas
     // Yalnız h0 savaş görünümü için; başka kahramana oyuncunun takımı taşınmaz.
     public readonly struct SavasSinifi
     {
-        public readonly string Adres, Silah;
+        public readonly string Adres, Silah, Halk, Cins, Meslek;
         public readonly DonanimParcasi Sag, Sol;
         public SavasParcasi SagParca => SavasParcasi.Bul(Sag?.taban);
         public SavasParcasi SolParca => SavasParcasi.Bul(Sol?.taban);
         public bool Kalkan => SolParca.Tur=="shield";
-        public string Anahtar => Adres+"|"+Silah+"|"+Sag?.taban+"|"+Sag?.id+"+"+Sag?.arti+"|"+Sol?.taban+"|"+Sol?.id+"+"+Sol?.arti;
+        public string Anahtar => Halk+"|"+Cins+"|"+Meslek+"|"+Adres+"|"+Silah+"|"+Sag?.taban+"|"+Sag?.id+"+"+Sag?.arti+"|"+Sol?.taban+"|"+Sol?.id+"+"+Sol?.arti;
 
-        SavasSinifi(string adres,string silah,DonanimParcasi sag,DonanimParcasi sol)
+        SavasSinifi(string adres,string silah,DonanimParcasi sag,DonanimParcasi sol,DonanimPlani p)
         {
+            Halk=p.halk; Cins=p.cins; Meslek=p.sinif;
             Adres=adres;
             Silah=silah;
             Sag=sag;
@@ -31,6 +32,11 @@ namespace Korant.Savas
             {
                 ("ocak","warrior","f") => (ElDonanimi.Kragmir,"none"),
                 ("sancak","warrior","m") => (ElDonanimi.Elentha,"none"),
+                ("ocak","warrior","m") => ("modeller/KragmirMuhafiz.glb","none"),
+                ("ocak","rogue","m") => ("modeller/KragmirAvci.glb","dagger"),
+                ("ocak","priest","m") => ("modeller/KragmirSaman.glb","mace"),
+                ("sancak","mage","m") => ("modeller/ElenthaSifaci.glb","staff"),
+                ("sancak","rogue","m") => ("modeller/ElenthaSifaci.glb","dagger"),
                 ("sancak","rogue","f") => ("modeller/ElenthaAvci.glb","dagger"),
                 ("sancak","priest","m") => ("modeller/ElenthaSifaci.glb","mace"),
                 ("ocak","mage","m") => ("modeller/KragmirBuyucu.glb","staff"),
@@ -59,7 +65,7 @@ namespace Korant.Savas
                 !string.IsNullOrEmpty(s.SilahModeli) && s.SilahModeli!=tur ||
                 s.Kalkan!=(l.Tur=="shield") ||
                 !string.IsNullOrEmpty(s.SolSilahModeli) && (l.Tur=="shield" || s.SolSilahModeli!=l.Model))return default;
-            return new SavasSinifi(adres,tur,sag,sol);
+            return new SavasSinifi(adres,tur,sag,sol,p);
         }
     }
 }

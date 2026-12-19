@@ -5,9 +5,10 @@ namespace Korant.Savas
     /// <summary>Bir birim şablonu için çözülmüş görünüm: tanım + (varsa) kayda özgü renk/ölçek.</summary>
     public readonly struct GorunumCozumu
     {
-        public GorunumCozumu(string anahtar, KarakterTanimi tanim, Color renk, Color ikincilRenk, float olcek, Korant.Motor.DonanimPlani donanim = null, KarakterTanimi iskelet = null, SavasSinifi sinif = default)
+        public GorunumCozumu(string anahtar, KarakterTanimi tanim, Color renk, Color ikincilRenk, float olcek, Korant.Motor.DonanimPlani donanim = null, KarakterTanimi iskelet = null, SavasSinifi sinif = default, Korant.Motor.DonanimPlani zirh = null)
         {
             Donanim = donanim;
+            Zirh = zirh ?? donanim;
             Iskelet = iskelet;
             Sinif = sinif;
             Anahtar = anahtar;
@@ -18,6 +19,7 @@ namespace Korant.Savas
         }
 
         /// <summary>Eşleşen harita anahtarı ("sinif:warrior:ocak", "mob:bandikut", "ozel:anit", "varsayilan:canavar" …).</summary>
+        public Korant.Motor.DonanimPlani Zirh { get; }
         public Korant.Motor.DonanimPlani Donanim { get; }
         public string Anahtar { get; }
         public KarakterTanimi Tanim { get; }
@@ -183,6 +185,7 @@ namespace Korant.Savas
         public string HavuzAnahtari => (Sinif.Adres!=null ? Sinif.Anahtar : Iskelet ? "sürü|" + Anahtar : Donanim == null ? (Insansi.yol!=null ? Anahtar+"|" : "") + YaratikModeli + "|" + Insansi.silah : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
             + "|" + (Tanim != null ? Tanim.HavuzAnahtari : "-")
             + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + ColorUtility.ToHtmlStringRGB(IkincilRenk)
+            + SavasZirhi.Anahtar(Zirh)
             + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
     }
 }

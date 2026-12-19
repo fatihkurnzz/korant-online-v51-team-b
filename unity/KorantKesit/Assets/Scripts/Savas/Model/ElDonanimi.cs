@@ -212,7 +212,7 @@ namespace Korant.Savas
                 el.SagKimlik=sinif.Sag.id;
                 el.SagArti=sinif.Sag.arti;
                 b.Yay=yuva.AddComponent<YayDonanimi>();
-                b.Yay.Kur(sag,sol,b,a,arbalet,el.boyalar);
+                b.Yay.Kur(sag,sol,b,a,arbalet,el.boyalar,sinif.Adres);
                 return true;
             }
             el.KilicMalzemeleri(sinif.SagParca.Tur=="sword2" ? "sword2" : sinif.Silah=="none" ? "sword" : sinif.Silah);
@@ -268,7 +268,7 @@ namespace Korant.Savas
             {
                 el.Siper=el.KalkanBagla(sol,sinif.Sol.taban);
                 if(destek)el.Siper.SetLocalPositionAndRotation(destek.localPosition,destek.localRotation);
-                else if(sinif.Adres=="modeller/ElenthaSifaci.glb")el.Siper.localPosition=new Vector3(-.015f,.143f,.031f);
+                else el.Siper.localPosition=SolMerkez(sinif.Adres);
                 el.SiperKimlik=sinif.Sol.id;
                 el.SiperArti=sinif.Sol.arti;
                 el.Siper.gameObject.SetActive(true);
@@ -313,17 +313,26 @@ namespace Korant.Savas
         // Yerel metre cinsinden, kapalı parmakların 1. ve 3. eklemleri
         // arasındaki merkezlerden geçen mil. glTF +X, Unity'de -X olur.
         // Bağ pozunun el uzunluğu ve başparmak açısı her gövdede farklı.
+        internal static Vector3 SolMerkez(string adres)
+        {
+            var p=AvucOlcusu(adres).merkez;
+            if(p==Vector3.zero)return new Vector3(-.009f,.086f,.027f);
+            return new Vector3(-p.x,p.y,p.z);
+        }
+
+        internal static (Vector3 merkez,Vector3 yon,float carpan) AvucOlcusu(string kaynak) => kaynak switch
+        {
+            "modeller/Trol.glb" or "modeller/KragmirSaman.glb" => (new Vector3(.025f,.201f,.053f),new Vector3(-1,.19f,.105f),1.46f),
+            "modeller/Goblin.glb" or "modeller/KragmirAvci.glb" => (new Vector3(.001f,.216f,.054f),new Vector3(-1,.22f,.048f),1.23f),
+            "modeller/KaraMuhafiz.glb" or "modeller/KragmirMuhafiz.glb" => (new Vector3(.018f,.167f,.033f),new Vector3(-1,.25f,.143f),1f),
+            "modeller/ElenthaSifaci.glb" => (new Vector3(.015f,.143f,.031f),new Vector3(-1,.12f,.115f),1.04f),
+            "modeller/KragmirBuyucu.glb" => (new Vector3(.013f,.156f,.033f),new Vector3(-1,.566f,.067f),1.08f),
+            _ => (Vector3.zero,Vector3.zero,0f)
+        };
+
         static void Kavrama(Transform tutus,string kaynak)
         {
-            (Vector3 merkez,Vector3 yon,float carpan) = kaynak switch
-            {
-                "modeller/Trol.glb" => (new Vector3(.025f,.201f,.053f),new Vector3(-1,.19f,.105f),1.46f),
-                "modeller/Goblin.glb" => (new Vector3(.001f,.216f,.054f),new Vector3(-1,.22f,.048f),1.23f),
-                "modeller/KaraMuhafiz.glb" => (new Vector3(.018f,.167f,.033f),new Vector3(-1,.25f,.143f),1f),
-                "modeller/ElenthaSifaci.glb" => (new Vector3(.015f,.143f,.031f),new Vector3(-1,.12f,.115f),1.04f),
-                "modeller/KragmirBuyucu.glb" => (new Vector3(.013f,.156f,.033f),new Vector3(-1,.566f,.067f),1.08f),
-                _ => (Vector3.zero,Vector3.zero,0f)
-            };
+            var (merkez,yon,carpan)=AvucOlcusu(kaynak);
             if(carpan==0f)return;
             tutus.SetLocalPositionAndRotation(merkez,Quaternion.LookRotation(Vector3.ProjectOnPlane(Vector3.forward,yon),yon));
             tutus.localScale=Vector3.one*carpan;

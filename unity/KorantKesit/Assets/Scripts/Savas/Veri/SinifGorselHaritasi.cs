@@ -106,13 +106,15 @@ namespace Korant.Savas
                     if (!(boy >= .94f && boy <= 1.06f)) boy = 1f;
                     return new GorunumCozumu(c.Anahtar,c.Tanim,c.Renk,c.IkincilRenk,c.Olcek*boy,plan,null,sinif);
                 }
+                // Eski el takımı yalnız silahları taşır. Zırh kimliğini süzmeden sakla.
+                var tamPlan=plan;
                 if (plan != null && s.KendiKahramani(plan.halk, plan.sinif) &&
                     SavasDonanimiBul(ref plan, out k))
                 {
                     var c = Sonuc(k.Anahtar, k, null);
                     float boy = plan.gorunus?.height ?? 1f;
                     if (!(boy >= 0.94f && boy <= 1.06f)) boy = 1f;
-                    return new GorunumCozumu(c.Anahtar, c.Tanim, c.Renk, c.IkincilRenk, c.Olcek * boy, plan);
+                    return new GorunumCozumu(c.Anahtar, c.Tanim, c.Renk, c.IkincilRenk, c.Olcek * boy, plan, zirh:tamPlan);
                 }
                 string a1 = s.Hizip != null ? OnekSinif + s.Sinif + ":" + s.Hizip : null;
                 if (a1 != null && Bul(a1, out k)) return Sonuc(a1, k, null);

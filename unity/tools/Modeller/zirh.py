@@ -1,0 +1,77 @@
+"""Savaş gövdelerini iskeletin etki alanlarına göre ayrı giyilebilir yüzeylere ayır."""
+import numpy as np
+
+yuvalar=('ic','helm','chest','gloves','legs','boots')
+
+def bol(body,mesh,skin,nodes,attr,inds,ibm):
+    # Web dosyalarında miğfer ile gövde ve kirpik ile kıyafet adları ters.
+    # Her üçgenin üç köşesindeki eklem ağırlıklarını topla.
+    adlar=[nodes[i]['name'].split(':')[-1] for i in skin['joints']]
+    bolge=[]
+    for ad in adlar:
+        if ad.startswith(('Head','Neck')) or 'Eye' in ad: kod='helm'
+        elif 'Hand' in ad or 'ForeArm' in ad: kod='gloves'
+        elif 'UpLeg' in ad or 'Hips' in ad: kod='legs'
+        elif ad.endswith('Leg') or 'Toe' in ad or 'Foot' in ad: kod='boots'
+        else:kod='chest'
+        bolge.append(yuvalar.index(kod))
+    p=np.asarray(attr['POSITION'],float)
+    t=np.array(inds,dtype=int).reshape(-1,3)
+    j=np.asarray(attr['JOINTS_0'],int)
+    w=np.asarray(attr['WEIGHTS_0'])
+    assert len(w)==len(j)==len(p) and np.allclose(w.sum(axis=1),1)
+    b=np.asarray(bolge)[j]
+    agirlik=np.stack([(w*(b==k)).sum(1) for k in range(len(yuvalar))],axis=1)
+    sinif=agirlik[t].sum(1).argmax(1)
+    # Parmaklar ve yüzler kendi malzemesini korur.
+    yuz=sinif==1
+    if body!='paladin':
+        el=np.array(['Hand' in a for a in adlar])[j]
+        sinif[(w*el).sum(1)[t].mean(1)>.51]=0
+        sinif[yuz]=0
+    if body=='archer' and ('Eyes' in mesh or 'Clothes' in mesh):sinif[:]=0
+    # Aynı konumun UV ve normal dikişi yüzünden birden çok kopyası olabilir.
+    # Başka yuvaya dokunan tüm kopyaları sabit bırak.
+    _,g=np.unique(np.round(p,5),axis=0,return_inverse=True)
+    g=g.ravel()
+    n=g.max()+1
+    a=np.full(n,100);z=np.full(n,-1)
+    np.minimum.at(a,g[t],sinif[:,None]);np.maximum.at(z,g[t],sinif[:,None])
+    sabit=a[g]!=z[g]
+    # Tamamen dış sınırda kalan köşeleri de kilitle.
+    e=np.sort(np.stack([g[t].ravel(),np.roll(g[t],1,axis=1).ravel()],axis=1),axis=1)
+    kenar,sayi=np.unique(e,axis=0,return_counts=True)
+    sabit |= np.isin(g,kenar[sayi==1])
+    # Birbirine bağlı kıvrımları aynı miktarda yükselt. Yerel kalınlık
+    # en kısa kenarın dörtte birini geçmez, ince parmaklara taşmaz.
+    hedef=np.zeros((n,3))
+    normal=np.asarray(attr['NORMAL'])
+    np.add.at(hedef,g,normal)
+    hedef/=np.maximum(np.linalg.norm(hedef,axis=1,keepdims=True),1e-8)
+    M=np.linalg.inv(np.asarray(ibm).reshape(-1,4,4).transpose(0,2,1))
+    yukseklik=np.linalg.norm(M[adlar.index('Head'),:3,3]-M[adlar.index('Hips'),:3,3])
+    en=np.full(n,.023*yukseklik)
+    boy=np.linalg.norm(p[t]-p[np.roll(t,1,axis=1)],axis=2)
+    np.minimum.at(en,g[t],np.minimum(boy,np.roll(boy,-1,axis=1))*.23)
+    d=hedef[g]*en[g,None]
+    d[sabit]=0
+    # Dar ve uzun üçgenler yerel normal yönünde devrilmemeli.
+    def alan(q):
+        x,y,z=q[t].transpose(1,0,2)
+        return np.cross(y-x,z-x)
+    ilk=alan(p)
+    for _ in range(12):
+        son=alan(p+d)
+        ters=(ilk*son).sum(1)<.30*(ilk*ilk).sum(1)
+        if not ters.any():break
+        d[np.isin(g,g[t[ters]])]=0
+    assert not ters.any() and not d[sabit].any()
+    toplam=0
+    for i,yuva in enumerate(yuvalar):
+        sec=t[sinif==i]
+        if not len(sec):continue
+        toplam+=len(sec)
+        u,ix=np.unique(sec.ravel(),return_inverse=True)
+        assert np.array_equal(u[ix.reshape(-1,3)],sec)
+        yield yuva,u,ix.reshape(-1,1).tolist(),d[u].tolist()
+    assert toplam==len(t)
