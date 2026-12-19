@@ -102,7 +102,7 @@ namespace Korant.Savas.Arayuz
             var alan=o.Mobil.Alan;
             var sinirlar=new Dikdortgen((alan.x+kenar)*o.BirimPx,(alan.y+kenar)*o.BirimPx,
                 (alan.g-2*kenar)*o.BirimPx,(alan.yuk-2*kenar)*o.BirimPx);
-            bool sinirla=_cubukOrani>1f;
+            bool sinirla=Application.isPlaying || _cubukOrani>1f;
             for(int i=0;!sinirla && i<_etkin.Count;i++)
                 sinirla=_etkin[i].Canli && _etkin[i].EtkiVar;
             _dolu.Clear();

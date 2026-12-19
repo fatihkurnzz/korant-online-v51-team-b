@@ -27,7 +27,7 @@ namespace Korant.Savas
                 var kayit = set.Kayit(ad);
                 string klip = set.GomuluKlip(ad);
                 var ek = "Korant_" + ad;
-                bool yerel = string.IsNullOrEmpty(klip) && animasyon.GetClip(ek);
+                bool yerel = (string.IsNullOrEmpty(klip) || !animasyon.GetClip(klip)) && animasyon.GetClip(ek);
                 if (yerel) klip = ek;
                 if (klip == null || animasyon.GetClip(klip) == null) continue;
                 _adlar[i] = klip;
@@ -39,6 +39,21 @@ namespace Korant.Savas
                 if (durum != null) durum.wrapMode = AnimasyonAdlari.Dongulu(ad) ? WrapMode.Loop : WrapMode.ClampForever;
                 _herhangi = true;
             }
+        }
+
+        // Yere yakın ve ayaktaki hedefler aynı savaş saatini kullanır.
+        internal void HedefYuksekligi(AnimasyonAdi ad,bool alcak)
+        {
+            if(ad!=AnimasyonAdi.Saldiri1 && ad!=AnimasyonAdi.Saldiri2)return;
+            const string alttan="Korant_SaldiriAlcak";
+            if(!_animasyon.GetClip(alttan))return;
+            string varsayilan=ad==AnimasyonAdi.Saldiri1?"Korant_Saldiri1":"Korant_Saldiri2";
+            if(!_animasyon.GetClip(varsayilan))return;
+            string secim=alcak?alttan:varsayilan;
+            int i=(int)ad;
+            _klipHizi[i]*=_animasyon.GetClip(secim).length/_animasyon.GetClip(_adlar[i]).length;
+            _adlar[i]=secim;
+            _animasyon[secim].wrapMode=WrapMode.ClampForever;
         }
 
         public bool KemikleriYazar => _herhangi && _animasyon != null && _animasyon.isPlaying;

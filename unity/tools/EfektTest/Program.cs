@@ -460,6 +460,36 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
         return p;
     }
 
+    static void SavasKadrajiniSina(float oran)
+    {
+        var ayar=KadrajAyari.Varsayilan;
+        ayar.ustPay=.155f;
+        ayar.altPay=.29f;
+        ayar.fovEnAz=17;
+        var kaynak=new DizilimAyarlari();
+        var d=kaynak.SavasKopyasi();
+        Dogru(kaynak.CepheMesafesi==3.2f && d.CepheMesafesi<kaynak.CepheMesafesi,"Dizilim yalnız görünümde değişir");
+        var p=new Vek3[64];
+        foreach(var (oyuncu,dusman,boss) in new[]{(1,1,false),(1,2,false),(1,3,false),(4,3,false),(5,6,true),(1,0,true)})
+        {
+            int n=0;
+            void Ekle(DizilimKonumu k,float boy)
+            {
+                n+=KadrajNoktalari.BirimEkle(p,n,new Vek3(k.X,0,k.Z),boy,.45f);
+            }
+            for(int i=0;i<oyuncu;i++) Ekle(DizilimHesabi.Yuva('A',i,oyuncu,d),1.8f);
+            for(int i=0;i<dusman;i++) Ekle(DizilimHesabi.Yuva('B',i,dusman,d),1.01f);
+            if(boss) Ekle(DizilimHesabi.Boss('B',0,1,d),3.6f);
+            var bak=new Vek3(0,1.1f,0);
+            var kamera=KadrajHesabi.Savas(bak+new Vek3(-10.5f,6.3f,-6),bak,oran,p,n,ayar);
+            KadrajHesabi.Eksenler(kamera.Konum,kamera.Bakis,out var yon,out _,out _);
+            Dogru(yon.X>Math.Abs(yon.Z) && yon.Y<-.4f,"Takımın arkasından yüksek görüş");
+            for(int i=0;i<n;i++)
+                Dogru(KadrajHesabi.GuvenliAlanda(kamera.Konum,kamera.Bakis,kamera.Fov,oran,p[i],ayar),
+                    $"Yeni kadraj {oyuncu} / {dusman} boss={boss} oran={oran} nokta={i}");
+        }
+    }
+
     static void KadrajSina()
     {
         Console.WriteLine("\n[6] en-boy kadrajı: iki taraf (yuvalar + boss) güvenli alanda (üst %12 HUD, alt %18 beceri çubuğu, yan %3)");
@@ -471,6 +501,7 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
         var merkezBakis = new Vek3(0f, 1.1f, 0f);
         foreach (var (ad, o) in oranlar)
         {
+            SavasKadrajiniSina(o);
             var aci = KadrajHesabi.Hesapla(arka, merkezBakis, o, p, n, a);
             KadrajHesabi.Eksenler(aci.Konum, aci.Bakis, out var bak, out _, out var ust);
             Dogru(bak.X > 0.65f && bak.Y < -0.5f && ust.X > 0f, ad + " oyuncu arkasından bakış");

@@ -6,6 +6,14 @@ namespace Korant.Savas
     [Serializable]
     public sealed class DizilimAyarlari
     {
+        // Sadece sunum kopyası. Paylaşılan sahne varlığı ve hamleler değişmez.
+        public DizilimAyarlari SavasKopyasi()
+        {
+            var kopya=(DizilimAyarlari)MemberwiseClone();
+            kopya.CepheMesafesi=Math.Min(2.05f,CepheMesafesi);
+            return kopya;
+        }
+
         /// <summary>Ön sıranın merkezden uzaklığı.</summary>
         public float CepheMesafesi = 3.2f;
         /// <summary>Aynı sıradaki iki birim arası (Z).</summary>

@@ -24,7 +24,18 @@ namespace Korant.Savas
         /// <summary>Tanım ölçeğiyle çarpılmış son ölçek.</summary>
         public float Olcek { get; }
 
-        /// <summary>Havuz anahtarı: aynı tanım + aynı boya aynı örneği paylaşabilir.</summary>
-        public string HavuzAnahtari => (Donanim == null ? "" : "yerel|" + Anahtar + "|") + (Tanim != null ? Tanim.HavuzAnahtari : "-") + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+        // Aynı tür tanımını paylaşan yaratıklar farklı iskelet ve kliplerle gelebilir.
+        public string YaratikModeli => Anahtar switch
+        {
+            SinifGorselHaritasi.OnekMob + "black_widow" => "modeller/Karadul.glb",
+            SinifGorselHaritasi.OnekMob + "man_eating_tarantula" => "modeller/YamyamTarantula.glb",
+            SinifGorselHaritasi.OnekMob + "tarantula" => "modeller/Tarantula.glb",
+            _ => null
+        };
+
+        public string HavuzAnahtari => (Donanim == null ? YaratikModeli : "yerel|" + Anahtar + "|" + Donanim.cins)
+            + "|" + (Tanim != null ? Tanim.HavuzAnahtari : "-")
+            + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + ColorUtility.ToHtmlStringRGB(IkincilRenk)
+            + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
     }
 }

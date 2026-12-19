@@ -152,6 +152,16 @@ namespace Korant.Savas.Arayuz
             UcanSayiEgrisi.Konum(basX, basY, u.Dx, k, u.Satir, o.CssYuk, a, out var x, out var y);
             float oran=u.SabitVar?1f:_hud.SayiOlcegi;
             y+=u.Satir*a.satir*(oran-1f);
+            // Can çubuğunun üzerinden başla. Üstte yer kalmazsa yana açıl.
+            if(!u.SabitVar && u.Capa!=null)
+            {
+                float aralik=28f+16f*oran;
+                float ust=o.Mobil.Alan.y+16f*oran;
+                if(basY-aralik>=ust) y-=aralik;
+                else x=basX+(basX<o.Mobil.Alan.OrtaX?1:-1)*(54f+18f*oran);
+                x=Mathf.Clamp(x,o.Mobil.Alan.x+30f*oran,o.Mobil.Alan.Sag-30f*oran);
+                y=Mathf.Max(y,ust);
+            }
             var rt = u.Rt;
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0.5f, 0.5f);

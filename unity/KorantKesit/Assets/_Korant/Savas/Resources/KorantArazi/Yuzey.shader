@@ -50,35 +50,48 @@ Shader "Korant/Savaş/Taş geçit"
                 half cavity = 1;
                 if (i.c.a < .1h)
                 {
-                    // Toprak ve eş merkezli eski döşeme taşları tek yüzeyde.
-                    float2 q = i.world.xz + .075 * (a.gb-.5) + .014 * (b.gb-.5);
-                    float radius = length(q);
-                    float row = floor(radius*1.55);
-                    float sectors = 6 + 4*row;
-                    float2 grid = float2(radius*1.55, atan2(q.y,q.x)*.159154943*sectors + row*.381966);
-                    float2 edge = abs(frac(grid+.5)-.5);
-                    float joint = min(edge.x, edge.y);
-                    half stone = smoothstep(.36,.53, .41*a.r + .29*b.r + .30*f.g + .16*smoothstep(2.,4.,radius));
-                    stone *= (1.-smoothstep(5.,8.,radius))*smoothstep(.03,.4,radius);
-                    half moss = smoothstep(.43,.62, .35*a.b+.3*b.r+.35*f.r + .28*smoothstep(3.,7.,r));
-                    half chip = smoothstep(.018,.066,joint);
-                    half lip = 1.-smoothstep(.042,.095,joint);
-                    half3 dirt = lerp(_Toprak.rgb,_Ot.rgb,moss);
-                    pigment = lerp(dirt, _Tas.rgb * (.65+.55*b.g), stone);
-                    pigment *= (.64 + .55*a.r + .4*b.a);
-                    cavity = lerp(1.,.27+.73*chip+.17*lip*chip,stone);
-                    cavity *= 1.-.50*smoothstep(3.5,10.,r);
-                    n=normalize(half3((b.r-.5)*.29,1.,(a.b-.5)*.32));
+                    // Eskimiş taş döşeme. Kırık köşeleri, derzleri ve otları aynı yüzeyde
+                    // gölgelendir. Birimlerin ayaklarını etkileyen ek geometri yok.
+                    float2 p = float2(dot(uv,float2(.866,.5)),dot(uv,float2(-.5,.866)));
+                    p += .27*(a.rg-.5) + .13*(b.gr-.5) + .035*(b.ba-.5);
+                    float z = p.x*1.62;
+                    float row = floor(z);
+                    float x = p.y*(.91+.20*frac(row*.618)) + frac(row*.574)*2.;
+                    float2 cell = float2(x,z);
+                    float2 g = frac(cell)-.5;
+                    float2 d = (.5-abs(g))*float2(1.,.62);
+                    half seed = frac(dot(frac(floor(cell)*float2(.614,.491)),float2(7.41,3.7)));
+                    half joint = min(min(d.x,d.y), .71*(d.x+d.y)-.065*seed);
+                    half profile = smoothstep(.005,.053,joint);
+                    half lip = (1.-smoothstep(.036,.092,joint))*profile;
+                    half wear = saturate(.32*a.b+.27*f.g+.41*b.g + .09*(seed-.5));
+                    half dirt = smoothstep(.55,.67,wear+.18*smoothstep(3.3,5.4,r));
+                    half moss = smoothstep(.52,.64, .35*a.r+.31*b.r+.34*f.r + .17*smoothstep(3.2,5.8,r)+.073*(1-profile));
+                    half grain = saturate(.39*b.g+.22*a.b+.17*b.a+.22*b.b);
+                    half3 stone = _Tas.rgb * (.63+.60*grain+.25*seed);
+                    stone *= lerp(half3(.78,.86,1.),half3(1.14,1.,.86),a.g);
+                    half3 soil = lerp(_Toprak.rgb,_Ot.rgb,moss);
+                    half cracks = 1.-smoothstep(.007,.026,abs(b.r*.71+a.g*.29-.48));
+                    half fissure = cracks*smoothstep(.47,.64,b.g);
+                    half height = (1.-dirt)*(1.-moss*.82);
+                    pigment = lerp(soil,stone,height);
+                    pigment *= .34+.98*grain+.33*a.r;
+                    cavity = lerp(.84,.25+.75*profile+.22*lip-.31*fissure,height);
+                    cavity *= 1.-.57*smoothstep(3.2,7.,r);
+                    half2 edgeNormal = (d.x<d.y ? half2(-.50,.866)*sign(g.x) : half2(.866,.5)*sign(g.y));
+                    half2 tilt = (half2(b.r,a.b)-.5)*.8+(b.gb-.5)*.62+edgeNormal*lip*height*.71;
+                    n=normalize(half3(tilt.x,1.,tilt.y));
                 }
                 else if (i.c.a > .95h) return half4(pigment*2.5,1);
                 else
                 {
-                    pigment *= .57 + .55*a.g + .43*b.a;
-                    cavity = lerp(.38,1.,smoothstep(-.04,.72,i.world.y));
+                    pigment *= .28 + .67*a.g + .36*b.a + .4*b.r;
+                    n = normalize(n+(b.rgb-.5)*.68);
+                    cavity = lerp(.51,1.,smoothstep(-.04,.57,i.world.y));
                 }
                 Light light = GetMainLight(TransformWorldToShadowCoord(i.world));
                 half ndl = saturate(dot(n,light.direction));
-                half shade = lerp(.47,1.,smoothstep(.26,.63,f.g*.56+a.r*.44));
+                half shade = lerp(.31,1.,smoothstep(.36,.58,f.g*.56+a.r*.44));
                 half3 lighting = half3(.32,.39,.48) + light.color*ndl*light.shadowAttenuation*shade;
                 half3 result = pigment*lighting*cavity;
                 half fog = smoothstep(8.,26.,r);

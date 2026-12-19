@@ -17,7 +17,9 @@ namespace Korant.Savas
         {
             var t = c.Tanim;
             var adres = t ? ElDonanimi.Adres(c.Donanim,t.ModelAdresi) : null;
-            bool dokulu = adres == ElDonanimi.Elentha;
+            bool ozelYaratik = t && !t.Prefab && string.IsNullOrEmpty(adres) && c.YaratikModeli != null;
+            if (ozelYaratik) adres = c.YaratikModeli;
+            bool dokulu = ozelYaratik || adres == ElDonanimi.Kragmir || adres == ElDonanimi.Elentha;
             var kok = new GameObject("Birim:" + c.Anahtar);
             kok.transform.SetParent(ebeveyn, false);
             var bg = kok.AddComponent<BirimGorunumu>();
@@ -65,8 +67,11 @@ namespace Korant.Savas
             {
                 animator = model.GetComponentInChildren<Animator>(true);
                 legacy = model.GetComponentInChildren<Animation>(true);
-                if (dokulu && legacy && legacy.GetClip("idle"))
-                    legacy.GetClip("idle").SampleAnimation(legacy.gameObject,0);
+                if (dokulu && legacy)
+                {
+                    var durus=legacy.GetClip(ozelYaratik || adres == ElDonanimi.Kragmir ?"Korant_Bekleme":"idle");
+                    if(durus) durus.SampleAnimation(legacy.gameObject,0);
+                }
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
@@ -83,11 +88,15 @@ namespace Korant.Savas
             var sinir = Sinir(model, tutuslar, olculdu, out bool sinirVar);
             float hamBoy = sinirVar && sinir.size.y > 0.01f ? sinir.size.y : (ilkel ? ilkelSonuc.Boy : 1.8f);
             float olcek = hedefBoy / hamBoy * (c.Olcek > 0f ? c.Olcek : 1f);
+            // Küçük dört ayaklıların siluetini koru. Boy, temas ve sağlık çapası
+            // aynı gerçek ölçekten gelir. Uzun gövde sınırı aşağıda yine uygulanır.
+            if(dortAyak && olcek*hamBoy<1.05f)
+                olcek=Mathf.Min(olcek*1.25f,1.05f/hamBoy);
             // Uzun gövdeli bir yaratığı insansı hedef boyuna büyütmek burun ve kuyruğu
             // diğer birimlerin yuvasına taşır. Uzunluğu da dizilim ölçeğiyle sınırla.
             if (dortAyak && sinirVar && sinir.size.z > hamBoy * 2.13f)
                 olcek *= hamBoy * 2.13f / sinir.size.z;
-            if (dortAyak && sinirVar)
+            if ((dortAyak || (ozelYaratik && !ilkel)) && sinirVar)
                 bg.OneTasma = Mathf.Max(0f, (sinir.max.z - model.position.z) * olcek - .38f);
             model.localScale = model.localScale * olcek;
             // Modelin tüm eksenlerini aynı oranda büyüttük. Doğru ölçüyü tekrar örnekleme.
@@ -173,6 +182,7 @@ namespace Korant.Savas
             halka.sharedMaterial = SavasMalzemeleri.HalkaSablonu(ayar);
             halka.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             halka.receiveShadows = false;
+            halka.enabled = false;
 
             var can = new GameObject("CanCubuguCapasi").transform;
             can.SetParent(kok.transform, false);
@@ -263,7 +273,7 @@ namespace Korant.Savas
                 if (tutuslar != null)
                     foreach (var tutus in tutuslar)
                         if (rler[i].transform.IsChildOf(tutus.transform)) { silah = true; break; }
-                if (silah) continue;
+                if (silah || rler[i].name=="SavasBaltasi") continue;
                 if (durusOlc && (!rler[i].enabled || !rler[i].gameObject.activeSelf)) continue;
                 var kutu = rler[i].bounds;
                 if (durusOlc && rler[i] is SkinnedMeshRenderer deri && deri.sharedMesh && deri.sharedMesh.vertexCount > 0)

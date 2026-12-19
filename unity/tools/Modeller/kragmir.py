@@ -1,0 +1,151 @@
+"""Kavrama v10 L2 gövdesini ve yeni Savaş Baltası'nı ayrı ağlarla paketle."""
+import argparse
+from pathlib import Path
+from hashlib import sha256
+import json
+import struct
+import numpy as np
+from math import sin,cos,pi
+
+ap=argparse.ArgumentParser(description=__doc__)
+ap.add_argument("kaynak",type=Path)
+src=ap.parse_args().kaynak.read_bytes()
+if sha256(src).hexdigest()!="6d03ae7d44a4f9eaafb4d11371b056c2899edc0171049bc19f94491abda17192":
+    raise ValueError("Kavrama-L2 v10 bekleniyor")
+size=struct.unpack_from("<I",src,12)[0]
+g=json.loads(src[20:20+size])
+old=src[28+size:]
+# Anatomik gövdeye, malzemelerine ve el hareketine dokunmadan eski
+# kor baltasının üç alt ağını veriyle birlikte çıkar.
+blade=g['meshes'][1]
+assert blade['name']=='Mesh_Balta_Model'
+unused={k for part in blade['primitives'] for k in [part['indices'],*part['attributes'].values()]}
+views={g['accessors'][k]['bufferView'] for k in unused}
+buf=bytearray()
+def view(raw,target=None):
+    buf.extend(bytes(-len(buf)%4))
+    item=dict(buffer=0,byteOffset=len(buf),byteLength=len(raw))
+    if target:item['target']=target
+    g['bufferViews'].append(item)
+    buf.extend(raw)
+    return len(g['bufferViews'])-1
+raw_views=original=g['bufferViews']
+g['bufferViews']=[]
+mv={k:view(old[r['byteOffset']:r['byteOffset']+r['byteLength']],r.get('target'))
+    for k,r in enumerate(original) if k not in views}
+assert all('byteStride' not in r for r in original)
+original=g['accessors']
+g['accessors']=[]
+ma={}
+for k,item in enumerate(original):
+    if k in unused:continue
+    item['bufferView']=mv[item['bufferView']]
+    ma[k]=len(g['accessors'])
+    g['accessors'].append(item)
+for image in g['images']:image['bufferView']=mv[image['bufferView']]
+for skin in g['skins']:skin['inverseBindMatrices']=ma[skin['inverseBindMatrices']]
+for mesh in g['meshes']:
+    if mesh is blade:continue
+    for prim in mesh['primitives']:
+        prim['indices']=ma[prim['indices']]
+        prim['attributes']={k:ma[v] for k,v in prim['attributes'].items()}
+def acc(array,key,ctype=5126,target=None):
+    a=np.asarray(array,dtype={5126:'<f4',5123:'<u2'}[ctype])
+    t=dict(bufferView=view(a.tobytes(),target),componentType=ctype,count=len(a),type=key)
+    if key in ('SCALAR','VEC3'):
+        t.update(min=np.atleast_1d(a.min(0)).tolist(),max=np.atleast_1d(a.max(0)).tolist())
+    g['accessors'].append(t)
+    return len(g['accessors'])-1
+# Saldırı zamanlarını 0,45 ve 0,55 temasına getir. Desteği ve eli aynı saatle taşı.
+for clip in g['animations']:
+    name=clip['name']
+    clip['name']='Korant_'+name
+    change={'Saldiri1':(.5,.45),'Saldiri2':(.65,.55),'SaldiriAlcak':(.65,.55)}.get(name)
+    if change:
+        ki=clip['samplers'][0]['input']
+        assert all(s['input']==ki for s in clip['samplers'])
+        a=original[ki]
+        t=np.frombuffer(old,dtype='<f4',count=a['count'],offset=raw_views[next(i for i,v in mv.items() if v==a['bufferView'])]['byteOffset'])
+        u=t/t[-1]
+        data=np.asarray(t[-1]*np.interp(u,[0,change[0],1],[0,change[1],1]),dtype='<f4')
+        if name=='Saldiri1':
+            # İlk saldırının saatini başka klip kullanmaz.
+            times=ma[ki]
+            start=g['bufferViews'][a['bufferView']]['byteOffset']
+            buf[start:start+data.nbytes]=data.tobytes()
+        else:
+            times=acc(data,'SCALAR')
+    for s in clip['samplers']:
+        s['input']=times if change else ma[s['input']]
+        s['output']=ma[s['output']]
+# Birden çok hareket aynı zaman dizisini paylaşabilir.
+basic=next(c for c in g['animations'] if c['name']=='Korant_Saldiri1')
+assert all(s['input']!=basic['samplers'][0]['input'] for c in g['animations'] if c is not basic for s in c['samplers'])
+g['nodes'][3]['name']='BaltaYuvasi'
+g['nodes'][3]['children'].append(21)
+g['scenes'][0]['nodes'].remove(21)
+g['nodes'][21]={'name':'SavasBaltasi','mesh':1}
+# Eksen +Y. Sap avuç merkezlerinden geçer. Bıçak düzlemi kemik uzayında ölçüldü.
+pos=[];norm=[];cols=[];tri=[]
+def face(p,col):
+    k=len(pos)
+    n=np.cross(p[1]-p[0],p[2]-p[0])
+    assert np.linalg.norm(n)>1e-9
+    n/=np.linalg.norm(n)
+    pos.extend(p);norm.extend([n]*len(p))
+    cols.extend([np.power(np.array(list(bytes.fromhex(col)))/255.,2.2)]*len(p))
+    for i in range(2,len(p)):tri.extend([k,k+i-1,k+i])
+def point(x,y,z):
+    return np.array([.6391*x+.7691*z,y,.7691*x-.6391*z])
+def band(y,z,r,s,tone,twist=0):
+    def ring(a,height,radius):
+        return point(radius*cos(a),height+twist*a/(2*pi),radius*sin(a))
+    for i in range(12):
+        a=i*pi/6;b=(i+1)*pi/6
+        face([ring(a,y,r),ring(b,y,r),ring(b,z,s),ring(a,z,s)],tone)
+def collar(y,r,tone):
+    band(y-.013,y-.008,r-.012,r,tone)
+    band(y-.008,y+.009,r,r,tone)
+    band(y+.009,y+.014,r,r-.012,tone)
+bronze='af8250'
+band(-.79,.547,.021,.021,'67422d')
+for i in range(40):
+    y=-.73+i*.024
+    band(y,y+.021,.022,.022,'482923' if i%2 else '55342c',.024)
+for y in [-.747,-.665,-.423,-.172,.097,.225,.46,.526]:collar(y,.033,bronze)
+band(-.807,-.76,.002,.039,'756f69')
+band(-.76,-.738,.039,.023,bronze)
+band(.245,.488,.053,.043,'494347')
+band(.48,.581,.046,.001,'9c9da4')
+for side in [-1,1]:
+    # Omuz, alın, kıvrımlı ağız ve iç kavis. İki yüzde kabartmalı göbek.
+    curve=[(.018,.445),(.087,.45),(.15,.49),(.19,.553),(.222,.51),(.25,.446),
+           (.263,.372),(.252,.296),(.217,.222),(.169,.181),(.138,.263),(.093,.306),(.018,.31)]
+    for sign in [-1,1]:
+        mid=point(side*.126,.375,sign*.039)
+        def tip(i,inset):
+            x,y=curve[i%len(curve)]
+            z=.002 if 3<=i%len(curve)<=9 else .016
+            return point(side*x,y,sign*z)*(1-inset)+mid*inset
+        for i in range(len(curve)):
+            face([tip(i,0),tip(i+1,0),tip(i+1,.18),tip(i,.18)],'c5ced1' if 3<=i<9 else '7c7775')
+            face([tip(i,.18),tip(i+1,.18),mid],'535059' if i%2 else '595763')
+            if sign>0:
+                x,y=curve[i];u,v=curve[(i+1)%len(curve)]
+                face([tip(i,0),tip(i+1,0),point(side*u,v,-tip(i+1,0).dot(point(0,0,1))),
+                      point(side*x,y,-tip(i,0).dot(point(0,0,1)))],'999497')
+        for k in range(6):
+            def rim(j):return mid+point(.027*cos(j*pi/3),.027*sin(j*pi/3),.002*sign)
+            face([rim(k),rim(k+1),mid+point(0,0,.011*sign)],bronze)
+metal=len(g['materials'])
+g['materials'].append(dict(name='Savaş Baltası • çelik ve deri',doubleSided=True,
+    pbrMetallicRoughness=dict(metallicFactor=.47,roughnessFactor=.44)))
+attrs=dict(POSITION=acc(pos,'VEC3',target=34962),NORMAL=acc(norm,'VEC3',target=34962),COLOR_0=acc(cols,'VEC3',target=34962))
+g['meshes'][1]=dict(name='SavasBaltasi',primitives=[dict(attributes=attrs,indices=acc(tri,'SCALAR',5123,34963),material=metal)])
+buf.extend(bytes(-len(buf)%4))
+g['buffers'][0]['byteLength']=len(buf)
+j=json.dumps(g,separators=(',',':')).encode()
+j+=b' '*(-len(j)%4)
+out=Path(__file__).resolve().parents[2]/'KorantKesit/Assets/StreamingAssets/modeller/KragmirSavasci.glb'
+out.write_bytes(struct.pack('<4sIII4s',b'glTF',2,28+len(j)+len(buf),len(j),b'JSON')+j+struct.pack('<I4s',len(buf),b'BIN\0')+buf)
+print(out.name,len(tri)//3,'balta üçgeni',out.stat().st_size)

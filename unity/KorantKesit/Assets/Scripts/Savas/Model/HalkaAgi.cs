@@ -10,8 +10,8 @@ namespace Korant.Savas
         public static Mesh Al()
         {
             if (_ag != null) return _ag;
-            const int n = 48;
-            const float ic = 0.82f;
+            const int n = 80;
+            const float ic = 0.929f;
             var v = new Vector3[n * 2];
             var uv = new Vector2[n * 2];
             var t = new int[n * 6];

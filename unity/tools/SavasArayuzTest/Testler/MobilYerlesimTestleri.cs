@@ -156,14 +156,7 @@ namespace Korant.Savas.Arayuz.Testler
                 }
                 Iceride(m.Alan,kap,"beceri");
                 float sag=m.Alan.x;
-                for(int i=0;i<8;i++)
-                {
-                    var r=new Dikdortgen(kap.x+m.YuvaX(i,s),kap.y+s.dolguY,s.yuva,s.yuva);
-                    Assert.IsTrue(r.x>=sag+.999f && r.g>=44 && r.yuk>=44,$"yuva {i} / {w}");
-                    Iceride(kap,r,"yuva");
-                    sag=r.Sag;
-                }
-                foreach(string k in new[]{"otomatik","oto_iksir","hiz"})
+                void Dugme(string k)
                 {
                     var r=m.Oge(k);
                     Iceride(m.Alan,r,k);
@@ -174,6 +167,16 @@ namespace Korant.Savas.Arayuz.Testler
                     Assert.AreEqual(r.yuk,olcek*o.dar.yuk,.001,k);
                     sag=r.Sag;
                 }
+                Dugme("otomatik");
+                Dugme("hiz");
+                for(int i=0;i<8;i++)
+                {
+                    var r=new Dikdortgen(kap.x+m.YuvaX(i,s),kap.y+s.dolguY,s.yuva,s.yuva);
+                    Assert.IsTrue(r.x>=sag+.999f && r.g>=44 && r.yuk>=44,$"yuva {i} / {w}");
+                    Iceride(kap,r,"yuva");
+                    sag=r.Sag;
+                }
+                Dugme("oto_iksir");
                 adet++;
             }
             Assert.AreEqual(345,adet);

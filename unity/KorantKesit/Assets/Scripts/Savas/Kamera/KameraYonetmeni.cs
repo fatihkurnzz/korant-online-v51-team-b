@@ -184,28 +184,7 @@ namespace Korant.Savas.Kamera
         {
             _enBoy = EnBoy;
             int n = 0;
-            // Teke tek karşılaşmada boş arka sıraları çerçeveye alma.
-            // Geçiş sırasında ölen birimin yerine başka bir oyuncuya yakınlaşma.
-            var takim = savas != null ? savas.Birimler : null;
-            bool tekeTek = takim != null && takim.Count == 2 && takim[0] && takim[1] &&
-                takim[0].Sahnede && takim[1].Sahnede;
-            _birimSayisi = takim?.Count ?? 0;
-            // Küçük grupta boş arka sırayı çıkart. Tüm dolu yuvalar ayrıca ölçülür.
-            bool kucuk = takim!=null && takim.Count>=3 && takim.Count<=4;
-            for(int i=0;kucuk && i<takim.Count;i++)
-                if(!takim[i] || !takim[i].Sahnede || takim[i].Boy>2.35f) kucuk=false;
-            float kx = tekeTek || kucuk ? 2.7f : enAzKutu.x;
-            float ky = tekeTek || kucuk ? 1.65f : enAzKutu.y;
-            float kz = tekeTek || kucuk ? .62f : enAzKutu.z;
-            Vector3 o = Vector3.zero;   // dizilim dünya merkezine göre kurulur (A -X, B +X)
-            _noktalar[n++] = V(o + new Vector3(-kx, 0f, -kz));
-            _noktalar[n++] = V(o + new Vector3(kx, 0f, -kz));
-            _noktalar[n++] = V(o + new Vector3(-kx, 0f, kz));
-            _noktalar[n++] = V(o + new Vector3(kx, 0f, kz));
-            _noktalar[n++] = V(o + new Vector3(-kx, ky, -kz));
-            _noktalar[n++] = V(o + new Vector3(kx, ky, -kz));
-            _noktalar[n++] = V(o + new Vector3(-kx, ky, kz));
-            _noktalar[n++] = V(o + new Vector3(kx, ky, kz));
+            _birimSayisi = savas?.Birimler.Count ?? 0;
             if (savas != null)
             {
                 var b = savas.Birimler;
@@ -216,24 +195,22 @@ namespace Korant.Savas.Kamera
                     n += KadrajNoktalari.BirimEkle(_noktalar, n, V(u.YuvaKonumu), u.Boy, 0.45f);
                 }
             }
+            // Dolu sahnede asgari stüdyo kutusu boş arka sıraları kadraja taşımasın.
+            if (n == 0)
+            {
+                for (int x=-1;x<=1;x+=2)
+                for (int z=-1;z<=1;z+=2)
+                for (int y=0;y<=1;y++)
+                    _noktalar[n++]=new Vek3(x*enAzKutu.x,y*enAzKutu.y,z*enAzKutu.z);
+            }
             var aci = kadraj;
-            Vector3 goz = tabanKonum, merkez = tabanBakis;
-            if (tekeTek)
-            {
-                // Kılıç ve asa uçlarına pay bırak, ayakları alttaki eylem şeridinin üstünde tut.
-                aci.altPay = Mathf.Max(aci.altPay, .295f);
-                aci.ustPay = Mathf.Max(aci.ustPay, .15f);
-                merkez = (takim[0].YuvaKonumu + takim[1].YuvaKonumu) * .5f + Vector3.up * .32f;
-                goz = merkez + new Vector3(-7.6f, 5.5f, -7.8f);
-            }
-            if(kucuk)
-            {
-                aci.altPay = Mathf.Max(aci.altPay,.29f);
-                aci.ustPay = Mathf.Max(aci.ustPay,.16f);
-                merkez = Vector3.up * .35f;
-                goz = merkez + new Vector3(-5.6f,4.9f,-9.2f);
-            }
-            _genel = KadrajHesabi.Hesapla(V(goz), V(merkez), _enBoy, _noktalar, n, aci);
+            aci.altPay = Mathf.Max(aci.altPay,.29f);
+            aci.ustPay = Mathf.Max(aci.ustPay,.155f);
+            aci.fovEnAz = Mathf.Min(aci.fovEnAz,17f);
+            // Genel çekimde küçük grup da takımın arkasından görülür.
+            var yon = tabanKonum - tabanBakis;
+            var goz = tabanBakis + new Vector3(yon.x,yon.y*.84f,yon.z);
+            _genel = KadrajHesabi.Savas(V(goz),V(tabanBakis),_enBoy,_noktalar,n,aci);
             _genelHazir = true;
         }
 
@@ -324,7 +301,11 @@ namespace Korant.Savas.Kamera
             }
 #else
             // SabitKamera davranışı: konum sabit, yalnız FOV en-boya göre (FOV tavanı yetmezse geniş açı)
-            if (kamera != null) kamera.fieldOfView = Mathf.Clamp(_genel.GerekenFov, kadraj.fovEnAz, 75f);
+            if (kamera != null)
+            {
+                kamera.transform.SetPositionAndRotation(U(_genel.Konum),Quaternion.LookRotation(U(_genel.Bakis-_genel.Konum)));
+                kamera.fieldOfView = _genel.Fov;
+            }
 #endif
         }
 

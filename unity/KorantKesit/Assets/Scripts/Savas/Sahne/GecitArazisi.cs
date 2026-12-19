@@ -158,6 +158,73 @@ namespace Korant.Savas
             }
         }
 
+        // Yıkık siperler. Dış köşeler ve eğimli taş pahları ayrı normal taşır.
+        void Sur(Vector3 merkez, float aci, int yon)
+        {
+            Vector3 en=Yon(aci)*yon, dik=Yon(aci+Mathf.PI*.5f), up=Vector3.up;
+            void Blok(Vector3 p,float w,float d,float h,Color taban)
+            {
+                float pah=Mathf.Min(.052f,Mathf.Min(h,w)*.22f);
+                Vector3 Once(int j,float boy,float kir)
+                {
+                    float a=(w*.5f-kir), b=d*.5f-kir;
+                    return p + (j<2?en:-en)*a + (j%3==0?dik:-dik)*b + up*boy;
+                }
+                Vector3 prev=Once(3,0,0), ust=Once(3,h-pah,0), kose=Once(3,h,pah);
+                for(int j=0;j<4;j++)
+                {
+                    var alt=Once(j,0,0);var omuz=Once(j,h-pah,0);var tepe=Once(j,h,pah);
+                    int n=Ekle(prev,Ton(taban,.43f));
+                    Ekle(alt,Ton(taban,.47f)); Ekle(omuz,Ton(taban,.91f)); Ekle(ust,taban);
+                    Ekle(ust,taban); Ekle(omuz,taban); Ekle(tepe,Ton(taban,1.23f)); Ekle(kose,Ton(taban,1.22f));
+                    Ekle(kose,taban); Ekle(tepe,taban); Ekle(p+up*h,Ton(taban,1.12f));
+                    if(yon>0){Dort(n,n+1,n+2,n+3);Dort(n+4,n+5,n+6,n+7);Uc(n+8,n+9,n+10);}
+                    else{Dort(n+3,n+2,n+1,n);Dort(n+7,n+6,n+5,n+4);Uc(n+10,n+9,n+8);}
+                    prev=alt;ust=omuz;kose=tepe;
+                }
+            }
+            for(int j=0;j<5;j++)
+            {
+                for(int i=0;i<7;i++)
+                {
+                    if(j>0 && j*.53f>1.98f-.55f*Mathf.Abs(i-3)+R(-.36f,.31f))continue;
+                    Vector3 p=merkez+en*((i-3)*.74f+(j%2)*.27f)+up*(j*.363f-.055f);
+                    Blok(p+dik*R(-.051f,.032f),.728f,R(.58f,.72f),.352f,Ton(tas,R(.67f,1.31f)));
+                }
+            }
+            for(int j=0;j<6;j++)
+                Blok(merkez+up*(j*.362f-.03f),j==5?1.04f:.88f,j==5?1.12f:.94f,.352f,Ton(tas,R(.91f,1.26f)));
+            var azul=new Color(.025f,.072f,.184f,.5f);
+            Vector3 asta=merkez+up*1.94f+dik*.523f;
+            Blok(asta+up*.04f,.93f,.069f,.061f,altin);
+            for(int i=0;i<=12;i++)
+            {
+                float x=i/6f-1;
+                Vector3 kok=asta+en*x*.36f+dik*(.022f+.023f*Mathf.Cos(x*10));
+                Vector3 uc=kok-up*(1.06f+.30f*Mathf.Abs(x)) + dik*(.075f+.051f*Mathf.Sin(x*8));
+                int n=Ekle(kok+up*.053f,azul);
+                Ekle(uc,i==0||i==12?altin:Ton(azul,.69f)); Ekle(uc-up*.042f,altin);
+                if(i==0)continue;
+                Dort(n-3,n-2,n+1,n);Dort(n-2,n-1,n+2,n+1);
+            }
+            Vector3 arma=asta-up*.45f+dik*.17f;
+            for(int i=0;i<8;i++)
+            {
+                float a=i*Mathf.PI/4;
+                Vector3 UcYon(float t)=>up*Mathf.Cos(t)+en*Mathf.Sin(t);
+                int n=Ekle(arma+UcYon(a-.393f)*.087f,altin);
+                Ekle(arma+UcYon(a)*(i%2==0?.256f:.17f),altin);
+                Ekle(arma+UcYon(a+.393f)*.087f,altin); Ekle(arma,Ton(altin,.62f));
+                Dort(n,n+1,n+2,n+3);
+            }
+            for(int i=0;i<32;i++)
+            {
+                var q=merkez+en*R(-2.4f,2.4f)+dik*R(.55f,1.18f);
+                Kaya(q,R(.075f,.295f));
+                Ot(q,R(.13f,.39f));
+            }
+        }
+
         internal Mesh Kur(int kayaSayisi)
         {
             for(int i=0;i<4;i++) Ekle(new Vector3(i<2?-50:50,0,i==1||i==2?50:-50),Color.clear);
@@ -192,6 +259,11 @@ namespace Korant.Savas
             }
             foreach(float aci in new[]{-.37f,.18f,1.43f,1.98f})
                 Sutun(Yon(aci)*8.6f,aci>0 && aci<1.6f ? 1.02f : 3.38f,true);
+            if(ortam==Ortam.Ova || ortam==Ortam.Kale)
+            {
+                Sur(new Vector3(1.36f,0,6.01f),2.12f,1);
+                Sur(new Vector3(6.63f,0,-2.51f),2.18f,-1);
+            }
             var ag=new Mesh { name="Korant · "+ortam };
             if(v.Count>65535) ag.indexFormat=IndexFormat.UInt32;
             ag.SetVertices(v); ag.SetColors(renk); ag.SetTriangles(uc,0);

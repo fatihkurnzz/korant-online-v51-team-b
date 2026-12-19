@@ -15,7 +15,7 @@ namespace Korant.Savas
         public Dizilim(Transform kok, DizilimAyarlari a)
         {
             _kok = kok;
-            _a = a ?? new DizilimAyarlari();
+            _a = (a ?? new DizilimAyarlari()).SavasKopyasi();
         }
 
         public DizilimAyarlari Ayarlar => _a;

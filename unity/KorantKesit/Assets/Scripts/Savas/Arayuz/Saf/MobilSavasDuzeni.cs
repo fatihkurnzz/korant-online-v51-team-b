@@ -67,12 +67,25 @@ namespace Korant.Savas.Arayuz
                     r=new Dikdortgen(sag-kenar-i*(kenar+ara),r.OrtaY-kenar/2,kenar,kenar);
                 }
             }
+            float araKenar=1+5*Pay;
+            // Sol elle otomatik ve hız, sağ elle iksirler. Sekiz sabit hücreyi ve
+            // dokunma hedeflerini koruyarak aradaki boşluğu çubuğa dağıt.
+            if(ad=="otomatik") r.x=Alan.x+araKenar;
+            if(ad=="hiz") r.x=Oge("otomatik").Sag+araKenar;
+            if(ad=="oto_iksir") r.x=Alan.Sag-araKenar-r.g;
+            if(ad=="kontrol.sag")
+            {
+                var iksir=Oge("oto_iksir");
+                r.x=iksir.x;
+                r.g=iksir.g;
+            }
             if(ad=="beceri_cubugu")
             {
                 var s=d.BeceriSirasi(Alan.g);
                 float w=YuvaX(7,s)+s.yuva+DolguX(s);
-                float sag=Oge("otomatik").x-(1+5*Pay);
-                r.x=Math.Max(Alan.x+1+Pay,Math.Min(r.OrtaX-w/2,sag-w));
+                float sol=Oge("hiz").Sag+araKenar;
+                float sag=Oge("oto_iksir").x-araKenar;
+                r.x=Math.Max(sol,Math.Min(Alan.OrtaX-w/2,sag-w));
                 r.g=w;
             }
             if(ad=="bilgi_satiri")

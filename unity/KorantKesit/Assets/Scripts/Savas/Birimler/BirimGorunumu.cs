@@ -53,6 +53,7 @@ namespace Korant.Savas
         // hareket
         bool _hareket;
         Vector3 _hBas, _hHedef;
+        Quaternion _yonBas, _yonSon;
         float _ht, _hSure;
 
         // animasyon
@@ -183,6 +184,14 @@ namespace Korant.Savas
         {
             YakinHedef = yakinHedef;
             _hBas = transform.position;
+            _yonBas = transform.rotation;
+            _yonSon = _yuvaYonu;
+            if(yakinHedef && (Cozum.YaratikModeli!=null || ElDonanimi.Adres(Cozum.Donanim,"modeller/Xbot.glb")==ElDonanimi.Kragmir))
+            {
+                var yon=yakinHedef.transform.position-_hBas;
+                yon.y=0;
+                if(yon.sqrMagnitude>.001f)_yonSon=Quaternion.LookRotation(yon);
+            }
             _hHedef = hedef;
             _ht = 0f;
             _hSure = Mathf.Max(0.01f, sure);
@@ -203,6 +212,10 @@ namespace Korant.Savas
             var yon = d / m;
             float bosluk = hedef.OneTasma * Mathf.Clamp01(Vector3.Dot(hedef.transform.forward, yon))
                 + OneTasma * Mathf.Clamp01(Vector3.Dot(transform.forward, -yon));
+            // Yumruk erişimi kısa. Motorun hedefini, süresini ve hasarını değiştirme.
+            var plan=Cozum.Donanim;
+            if(plan?.mevcut?.Length==0 && ElDonanimi.Adres(plan,"modeller/Xbot.glb")==ElDonanimi.Kragmir)
+                pay=Mathf.Max(.58f,pay-.46f);
             return b + yon * Mathf.Min(pay + bosluk, m);
         }
 
@@ -215,6 +228,8 @@ namespace Korant.Savas
             if (_surucu != null && _surucu.Var(ad))
             {
                 _yerTutucu?.Sustur();
+                if(_surucu is GomuluKlipSurucusu glb)
+                    glb.HedefYuksekligi(ad,YakinHedef && YakinHedef.Boy<Boy*.76f);
                 _surucu.Oynat(ad, _hiz);
                 return;
             }
@@ -259,7 +274,8 @@ namespace Korant.Savas
             {
                 _ht += dt / _hSure;
                 float t = _ht >= 1f ? 1f : Egri.Degerlendir(_ht);
-                transform.position = Vector3.LerpUnclamped(_hBas, _hHedef, t);
+                transform.SetPositionAndRotation(Vector3.LerpUnclamped(_hBas,_hHedef,t),
+                    Quaternion.Slerp(_yonBas,_yonSon,Mathf.SmoothStep(0,1,t*1.5f)));
                 if (_ht >= 1f)
                 {
                     _hareket = false;

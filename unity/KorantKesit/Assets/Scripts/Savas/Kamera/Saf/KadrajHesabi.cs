@@ -55,6 +55,38 @@ namespace Korant.Savas.Kamera
     {
         public const float YakinSinir = 0.3f;
 
+        // İki tarafın gerçek yuvalarını, üst bilgi ve eylem şeridi arasına sığdır.
+        // Görüş eksenini çevirmeden kamerayı kendi yukarı ekseninde kaydırmak
+        // derinliği değiştirmez. Üst ve alt kenar için gereken açılar tekdüzedir.
+        public static KadrajSonucu Savas(Vek3 konum,Vek3 bakis,float oran,Vek3[] p,int n,KadrajAyari a)
+        {
+            if(p==null || n<=0) return Hesapla(konum,bakis,oran,p,n,a);
+            Eksenler(konum,bakis,out var ileri,out _,out var yukari);
+            float alt=1f-2f*Sinirla01(a.altPay),ust=1f-2f*Sinirla01(a.ustPay);
+            float min=float.MaxValue,max=float.MinValue;
+            for(int i=0;i<n;i++)
+            {
+                float y=Vek3.Nokta(p[i]-konum,yukari);
+                min=Math.Min(min,y);
+                max=Math.Max(max,y);
+            }
+            for(int adim=0;adim<14;adim++)
+            {
+                float orta=(min+max)*.5f,asagi=0,yuksek=0;
+                for(int i=0;i<n;i++)
+                {
+                    var d=p[i]-konum;
+                    float y=(Vek3.Nokta(d,yukari)-orta)/Math.Max(YakinSinir,Vek3.Nokta(d,ileri));
+                    asagi=Math.Max(asagi,-y);
+                    yuksek=Math.Max(yuksek,y);
+                }
+                if(yuksek*alt>asagi*ust) min=orta;
+                else max=orta;
+            }
+            var kayma=yukari*((min+max)*.5f);
+            return Hesapla(konum+kayma,bakis+kayma,oran,p,n,a);
+        }
+
         public static KadrajSonucu Hesapla(Vek3 tabanKonum, Vek3 tabanBakis, float enBoy, Vek3[] noktalar, int sayi, KadrajAyari a)
         {
             var s = new KadrajSonucu { Konum = tabanKonum, Bakis = tabanBakis, NoktaSayisi = sayi };

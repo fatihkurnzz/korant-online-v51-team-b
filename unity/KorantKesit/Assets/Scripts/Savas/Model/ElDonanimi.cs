@@ -8,13 +8,32 @@ namespace Korant.Savas
     public sealed class ElDonanimi : MonoBehaviour
     {
         public const string Elentha="modeller/ElenthaSavasci.glb";
+        public const string Kragmir="modeller/KragmirSavasci.glb";
+        const string Balta="w:axe2:0";
+
+        static bool KragmirTakimi(DonanimPlani p)
+        {
+            if(p==null || p.halk!="ocak" || p.sinif!="warrior" || p.cins!="f" ||
+               p.secimler==null || p.mevcut==null || p.mevcut.Length>1)return false;
+            bool Tam(DonanimParcasi[] d) => d!=null && (d.Length==0 ||
+                (d.Length==1 && d[0]!=null && d[0].id>0 && d[0].taban==Balta && d[0].yuva=="wr"));
+            if(!Tam(p.mevcut))return false;
+            foreach(var secim in p.secimler)if(secim==null || !Tam(secim.parcalar))return false;
+            return true;
+        }
+
         public static string Adres(DonanimPlani p,string normal)
         {
+            if(normal=="modeller/Xbot.glb" && KragmirTakimi(p))return Kragmir;
             return p!=null && p.halk=="sancak" && p.sinif=="warrior" && p.cins=="m"
                 && normal=="modeller/Xbot.glb" ? Elentha : normal;
         }
 
-        const string Kilic="w:sword:0";
+        const string Kilic="w:sword:0", Kalkan="w:shield:0";
+        public Transform Siper {get;private set;}
+        public int SiperKimlik {get;private set;}
+        public int SiperArti {get;private set;}
+        Mesh siperBicimi;
         readonly List<Material> boyalar=new List<Material>();
         Mesh bicim;
         public int SagKimlik {get;private set;}
@@ -30,13 +49,16 @@ namespace Korant.Savas
                 (p.cins!="m" && p.cins!="f") || (p.halk!="sancak" && p.halk!="ocak")) return false;
             var g=p.gorunus;
             if(g!=null && (g.gender!=p.cins || g.cls!=p.sinif || g.race!=p.halk))return false;
-            bool bulundu=Adres(p,"modeller/Xbot.glb")==Elentha;
+            if(KragmirTakimi(p))return true;
+            bool elentha=Adres(p,"modeller/Xbot.glb")==Elentha;
+            bool bulundu=elentha;
             bool Tam(DonanimParcasi[] set)
             {
                 if(set==null || set.Length>2)return false;
                 foreach(var e in set)
                 {
-                    if(e==null || e.id<=0 || e.taban!=Kilic || (e.yuva!="wr" && e.yuva!="wl"))return false;
+                    if(e==null || e.id<=0 || (e.yuva!="wr" && e.yuva!="wl"))return false;
+                    if(e.taban!=Kilic && !(elentha && e.taban==Kalkan && e.yuva=="wl"))return false;
                     bulundu=true;
                 }
                 return set.Length<2 || (set[0].id!=set[1].id && set[0].yuva!=set[1].yuva);
@@ -50,6 +72,28 @@ namespace Korant.Savas
         {
             if(!Destekler(plan))return null;
             Transform Bul(string ad)=>ModelKurucu.SonekleBul(kok,ad);
+            if(KragmirTakimi(plan))
+            {
+                var yuva=Bul("BaltaYuvasi");
+                var balta=Bul("SavasBaltasi");
+                var anim=kok.GetComponentInChildren<Animation>(true);
+                if(!yuva || !balta || balta.parent!=yuva || !Bul("SolAvuc") || !Bul("Destek") ||
+                    !anim || !anim.GetClip("Korant_SaldiriAlcak"))return null;
+                var agir=kok.gameObject.AddComponent<ElDonanimi>();
+                agir.Sag=balta;
+                agir.kollar=new KragmirKollari(kok,Bul("RightHand"),Bul("LeftHand"));
+                agir.birim=kok.GetComponentInParent<BirimGorunumu>(true);
+                agir.animasyon=anim;
+                agir.ilk=anim["Korant_Saldiri1"];
+                agir.ikinci=anim["Korant_Saldiri2"];
+                agir.alcakAtak=anim["Korant_SaldiriAlcak"];
+                var takimAgir=kok.gameObject.AddComponent<DonanimTakimi>();
+                takimAgir.halk=plan.halk;takimAgir.sinif=plan.sinif;takimAgir.cins=plan.cins;
+                takimAgir.kadraj=new Bounds(Vector3.up*.95f,new Vector3(1.84f,2.12f,1.56f));
+                takimAgir.secenekler=new[]{new DonanimTakimi.Secenek{yuva="wr",taban=Balta,parca=balta.gameObject}};
+                takimAgir.Goster(plan.mevcut);
+                return takimAgir;
+            }
             var sag=Bul("RightHand");var sol=Bul("LeftHand");
             if(!sag || !sol || !Bul("RightHandIndex1") || !Bul("LeftHandIndex1"))return null;
             var el=kok.gameObject.AddComponent<ElDonanimi>();
@@ -64,9 +108,11 @@ namespace Korant.Savas
                 el.birim=kok.GetComponentInParent<BirimGorunumu>(true);
                 el.bel=Bul("Spine");
                 el.kol=Bul("RightArm");
+                el.solKol=Bul("LeftArm");
                 var klip=kok.GetComponentInChildren<Animation>(true);
                 if(klip)
                 {
+                    el.animasyon=klip;
                     el.ilk=klip["Korant_Saldiri1"];
                     el.ikinci=klip["Korant_Saldiri2"];
                 }
@@ -78,9 +124,16 @@ namespace Korant.Savas
             takim.kadraj=metre
                 ? new Bounds(new Vector3(0,.81f,0),new Vector3(1.14f,1.78f,1.14f))
                 : new Bounds(new Vector3(0,.9f,0),new Vector3(1.48f,2,1.48f));
-            takim.secenekler=new[]{
+            var secenekler=new List<DonanimTakimi.Secenek>{
                 new DonanimTakimi.Secenek{yuva="wr",taban=Kilic,parca=el.Sag.gameObject},
                 new DonanimTakimi.Secenek{yuva="wl",taban=Kilic,parca=el.Sol.gameObject}};
+            bool SiperVar(DonanimParcasi[] parcalar)=>System.Array.Exists(parcalar,e=>e.taban==Kalkan);
+            if(SiperVar(plan.mevcut) || System.Array.Exists(plan.secimler,o=>SiperVar(o.parcalar)))
+            {
+                el.Siper=el.KalkanBagla(sol);
+                secenekler.Add(new DonanimTakimi.Secenek{yuva="wl",taban=Kalkan,parca=el.Siper.gameObject});
+            }
+            takim.secenekler=secenekler.ToArray();
             takim.Goster(plan.mevcut);
             return takim;
         }
@@ -115,12 +168,35 @@ namespace Korant.Savas
             return t;
         }
 
+        Transform KalkanBagla(Transform el)
+        {
+            var nesne=new GameObject("Ahşap Kalkan");
+            var t=nesne.transform;
+            t.SetParent(el,false);
+            t.localPosition=new Vector3(-.009f,.086f,.027f);
+            t.localRotation=Quaternion.LookRotation(Vector3.back,Vector3.right);
+            siperBicimi=AhsapKalkan.Olustur();
+            nesne.AddComponent<MeshFilter>().sharedMesh=siperBicimi;
+            var sablon=SavasMalzemeleri.GovdeSablonu(null);
+            var dis=SavasMalzemeleri.Boyali(sablon,Color.white,boyalar);
+            var resim=Resources.Load<Texture2D>("KorantEsya/w_shield_0");
+            if(resim)dis.mainTexture=resim;
+            else SavasMalzemeleri.RenkVer(dis,new Color32(125,79,48,255));
+            var demir=SavasMalzemeleri.Boyali(sablon,new Color32(114,103,91,255),boyalar);
+            if(demir.HasProperty("_Metallic"))demir.SetFloat("_Metallic",.63f);
+            if(demir.HasProperty("_Smoothness"))demir.SetFloat("_Smoothness",.42f);
+            nesne.AddComponent<MeshRenderer>().sharedMaterials=new[]{demir,dis,boyalar[3]};
+            nesne.SetActive(false);
+            return t;
+        }
+
         internal void Esle(DonanimParcasi[] set)
         {
-            SagKimlik=SolKimlik=SagArti=SolArti=0;
+            SiperKimlik=SiperArti=SagKimlik=SolKimlik=SagArti=SolArti=0;
             foreach(var e in set)
             {
-                if(e.taban!=Kilic)continue;
+                if(e.taban==Kalkan && e.yuva=="wl" && Siper){SiperKimlik=e.id;SiperArti=e.arti;}
+                if(e.taban!=Kilic && !(alcakAtak && e.taban==Balta))continue;
                 if(e.yuva=="wr"){SagKimlik=e.id;SagArti=e.arti;}
                 if(e.yuva=="wl"){SolKimlik=e.id;SolArti=e.arti;}
             }
@@ -128,9 +204,13 @@ namespace Korant.Savas
         // Ayakları ve kayıt zamanını değiştirmeden kısa hedefe doğru eğil.
         // Yalnız sağ eldeki tek elli silahın yerel yakın dövüş klipleri.
         BirimGorunumu birim;
-        Transform bel,kol;
-        AnimationState ilk,ikinci;
-        Quaternion belPozu,kolPozu;
+        Transform bel,kol,solKol;
+        KragmirKollari kollar;
+        Animation animasyon;
+        AnimationState ilk,ikinci,oncekiKlip,alcakAtak;
+        float oncekiAn;
+        bool temasGosterildi;
+        Quaternion belPozu,kolPozu,solPoz;
         bool duzeltildi;
 
         void Update()
@@ -138,31 +218,77 @@ namespace Korant.Savas
             if(!duzeltildi)return;
             if(bel)bel.localRotation=belPozu;
             if(kol)kol.localRotation=kolPozu;
+            if(solKol)solKol.localRotation=solPoz;
             duzeltildi=false;
         }
-        void OnDisable()=>Update();
+        void OnDisable()
+        {
+            Update();
+            oncekiKlip=null;
+        }
+
+        // Yüksek savaş hızında iki çizim karesi keskin savuruşun iki yanına
+        // düşebilir. Çizelge ve AnimationState saati ilerlemeye devam eder.
+        // Yalnız darbeyi geçen ilk karenin kemik pozunu temas anından al.
+        float DarbePozu(AnimationState s,float an)
+        {
+            float t=s.normalizedTime;
+            if(oncekiKlip!=s || t<oncekiAn) temasGosterildi=false;
+            oncekiKlip=s;
+            oncekiAn=t;
+            if(temasGosterildi || t<an || s.weight<.99f || t-an>.23f)return t;
+            temasGosterildi=true;
+            s.clip.SampleAnimation(animasyon.gameObject,an*s.length);
+            return an;
+        }
 
         void LateUpdate()
         {
-            if(!birim || !bel || !kol || SagKimlik==0 || !birim.YakinHedef)return;
+            if(!birim)return;
+            if(kollar!=null && SagKimlik==0)
+            {
+                var eylem=birim.SimdikiAnimasyon;
+                var durum=eylem==AnimasyonAdi.Saldiri1?ilk:eylem==AnimasyonAdi.Saldiri2?ikinci:null;
+                if(alcakAtak.enabled && alcakAtak.weight>.5f)durum=alcakAtak;
+                float saat=durum!=null && durum.enabled?DarbePozu(durum,birim.Zaman(eylem).VurusAni):0f;
+                if(eylem==AnimasyonAdi.Giris)saat=animasyon["Korant_Giris"].normalizedTime;
+                kollar.Gard(birim,saat);
+                return;
+            }
+            if(SagKimlik==0 || !birim.YakinHedef)return;
             var ad=birim.SimdikiAnimasyon;
             var s=ad==AnimasyonAdi.Saldiri1?ilk:ad==AnimasyonAdi.Saldiri2?ikinci:null;
-            if(!s || !s.enabled || s.weight<=0)return;
+            if(alcakAtak && alcakAtak.enabled && alcakAtak.weight>.5f)s=alcakAtak;
+            if(!s || !s.enabled || s.weight<=0){oncekiKlip=null;return;}
             var hedef=birim.YakinHedef;
             Vector3 yon=hedef.transform.position-birim.transform.position;
             yon.y=0;
             if(yon.sqrMagnitude<.01f)return;
             float an=birim.Zaman(ad).VurusAni;
-            float t=s.normalizedTime;
+            float t=DarbePozu(s,an);
+            if(alcakAtak || !bel || !kol)return;
             float agirlik=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an-.32f,an-.04f,t))*
                 Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(an+.24f,an+.02f,t))*s.weight;
-            if(agirlik<=0)return;
+            bool kalkan=SiperKimlik!=0 && solKol;
+            if(agirlik<=0 && !kalkan)return;
             float alcak=Mathf.InverseLerp(.94f,.40f,hedef.Boy/Mathf.Max(.1f,birim.Boy));
             float egim=alcak*agirlik*(ad==AnimasyonAdi.Saldiri1?28f:12f);
             float donus=Mathf.Clamp(Vector3.SignedAngle(birim.transform.forward,yon,Vector3.up),-32f,32f);
             belPozu=bel.localRotation;
             kolPozu=kol.localRotation;
+            if(solKol)solPoz=solKol.localRotation;
             duzeltildi=true;
+            if(kalkan)
+            {
+                // Takip hareketinde sol kolu keskin kenarın yolundan çıkar.
+                bool bir=ad==AnimasyonAdi.Saldiri1;
+                float kare=t*240f;
+                float rota=Mathf.SmoothStep(0,1,Mathf.InverseLerp(bir?103:108,bir?140:145,kare))*
+                    Mathf.SmoothStep(0,1,Mathf.InverseLerp(bir?223:237,bir?187:201,kare));
+                var eksen=bir?new Vector3(30,-10,-15):new Vector3(-40,-10,20);
+                solKol.rotation=Quaternion.AngleAxis(eksen.magnitude*rota*s.weight,
+                    transform.TransformDirection(eksen.normalized))*solKol.rotation;
+            }
             Vector3 sag=Vector3.Cross(Vector3.up,yon.normalized);
             bel.rotation=Quaternion.AngleAxis(egim*.62f,sag)*Quaternion.AngleAxis(donus*agirlik,Vector3.up)*bel.rotation;
             kol.rotation=Quaternion.AngleAxis(egim*.38f,sag)*kol.rotation;
@@ -170,6 +296,7 @@ namespace Korant.Savas
 
         void OnDestroy()
         {
+            if(siperBicimi)Destroy(siperBicimi);
             if(bicim)Destroy(bicim);
             foreach(var m in boyalar)if(m)Destroy(m);
         }

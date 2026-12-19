@@ -90,8 +90,8 @@ namespace Korant.Savas
             switch (ortam)
             {
                 case Ortam.Ova:
-                    yuzey.SetColor("_Ot", new Color(.47f,.46f,.21f));
-                    yuzey.SetColor("_Pus", new Color(.43f,.48f,.47f));
+                    yuzey.SetColor("_Ot", new Color(.33f,.37f,.145f));
+                    yuzey.SetColor("_Pus", new Color(.31f,.40f,.45f));
                     break;
                 case Ortam.Guz:
                     yuzey.SetColor("_Ot", new Color(.50f,.19f,.075f));
@@ -125,19 +125,21 @@ namespace Korant.Savas
                 anahtar.transform.SetParent(transform, false);
                 anahtar.type = LightType.Directional;
                 anahtar.color = new Color(1f, 0.85f, 0.68f);
-                anahtar.intensity = 1.2f;
+                anahtar.intensity = 1.33f;
                 anahtar.shadows = LightShadows.Soft;
-                anahtar.shadowStrength = 0.7f;
-                anahtar.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
+                anahtar.shadowStrength = .86f;
+                anahtar.shadowBias = .15f;
+                anahtar.shadowNormalBias = .25f;
+                anahtar.transform.rotation = Quaternion.Euler(41f, 147f, 0f);
                 RenderSettings.sun = anahtar;
 
                 var kenar = new GameObject("KenarIsik").AddComponent<Light>();
                 kenar.transform.SetParent(transform, false);
                 kenar.type = LightType.Directional;
-                kenar.color = new Color(0.45f, 0.6f, 1f);
-                kenar.intensity = 0.6f;
+                kenar.color = new Color(0.66f, 0.78f, 1f);
+                kenar.intensity = 0.76f;
                 kenar.shadows = LightShadows.None;
-                kenar.transform.rotation = Quaternion.Euler(25f, 160f, 0f);
+                kenar.transform.rotation = Quaternion.Euler(29f, 20f, 0f);
             }
 
             Atmosfer();
@@ -146,8 +148,8 @@ namespace Korant.Savas
         void Atmosfer()
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.34f, 0.36f, 0.46f);
-            RenderSettings.ambientEquatorColor = new Color(0.24f, 0.2f, 0.18f);
+            RenderSettings.ambientSkyColor = new Color(0.43f, 0.47f, 0.54f);
+            RenderSettings.ambientEquatorColor = new Color(0.32f, 0.29f, 0.255f);
             RenderSettings.ambientGroundColor = new Color(0.08f, 0.06f, 0.05f);
             RenderSettings.fog = sis;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
