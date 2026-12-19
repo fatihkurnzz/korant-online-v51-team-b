@@ -24,9 +24,9 @@ namespace Korant.Savas
             _saat=Mathf.Clamp01(t);
             _kare=Time.frameCount;
         }
-        internal void UzunKilic(Transform sol, Transform kabza, Transform uc)
+        internal void UzunKilic(Transform sol, Transform kabza, Transform uc, CiftElTuru bicim=CiftElTuru.Kilic)
         {
-            tur=CiftElTuru.Kilic;
+            tur=bicim;
             solAvuc=sol;
             destek=kabza;
             efekt=uc;

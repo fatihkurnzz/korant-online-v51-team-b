@@ -48,8 +48,9 @@ namespace Korant.Savas
                 }
             }
             bool topuz=tur=="club" || tur=="mace", uzun=tur=="scythe", asa=tur=="staff";
-            float dip=asa?-.51f:uzun?-.29f:-.155f;
-            float h=asa?.91f:uzun?1.03f:topuz?.57f:.69f;
+            bool mizrak=tur=="spear";
+            float dip=asa?-.51f:mizrak?-.42f:uzun?-.29f:-.155f;
+            float h=asa?.91f:mizrak?.976f:uzun?1.03f:topuz?.57f:.69f;
             Sap(dip-.047f,0,dip,.039f,2);
             Sap(dip,.039f,dip+.021f,.026f,1);
             Sap(dip+.021f,.026f,.121f,.021f,3);
@@ -77,6 +78,13 @@ namespace Korant.Savas
                 Sap(h+.018f,.079f,h+.04f,.038f,1);
                 Sap(h+.04f,.038f,h+.13f,.08f,4);
                 Sap(h+.13f,.08f,h+.255f,0,4);
+            }
+            else if(mizrak)
+            {
+                Sap(h-.084f,.048f,h-.052f,.029f,1);
+                Sap(h-.052f,.029f,h-.04f,.039f,2);
+                Sap(h-.04f,.039f,h+.015f,.026f,1);
+                Sap(h+.015f,.026f,h+.241f,0,0);
             }
             else if(topuz)
             {
@@ -121,6 +129,9 @@ namespace Korant.Savas
                 (.029f,-.054f,-.02f,.002f,.012f),(.069f,-.022f,.016f,.055f,.019f),
                 (.111f,.04f,.086f,.192f,.015f),(.125f,.172f,.208f,.238f,.009f),
                 (.129f,.26f,.26f,.26f,0f)});
+            else if(mizrak) Kanat(2,new[]{
+                (.005f,-.018f,.005f,.252f,.024f),(.044f,-.028f,.023f,.163f,.016f),
+                (.064f,-.054f,.014f,.089f,.009f),(.078f,-.076f,.01f,.024f,0f)});
             else if(tur=="mace") Kanat(6,new[]{
                 (.031f,-.064f,.015f,.091f,.017f),(.082f,-.106f,.013f,.107f,.02f),
                 (.116f,-.083f,.01f,.079f,.013f),(.135f,-.061f,.009f,.047f,.003f)});

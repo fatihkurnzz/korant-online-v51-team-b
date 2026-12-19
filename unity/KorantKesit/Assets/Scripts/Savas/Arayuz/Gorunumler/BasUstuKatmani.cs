@@ -106,6 +106,7 @@ namespace Korant.Savas.Arayuz
             for(int i=0;!sinirla && i<_etkin.Count;i++)
                 sinirla=_etkin[i].Canli && _etkin[i].EtkiVar;
             _dolu.Clear();
+            if(sinirla)BasUstuDuzeni.UstSeridiKoru(o.Mobil,o.BirimPx,_dolu);
             for (int i = 0; i < _etkin.Count; i++)
             {
                 var g = _etkin[i];

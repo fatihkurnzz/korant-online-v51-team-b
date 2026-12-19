@@ -20,6 +20,7 @@ namespace Korant.Savas
         AnimasyonZamani[] _zamanlar;
         List<Material> _malzemeler;
         float _boy;
+        internal YayDonanimi Yay { get; set; }
         internal CiftElTutus[] Tutuslar { get; set; }
         internal CiftElTutus EtkinTutus
         {

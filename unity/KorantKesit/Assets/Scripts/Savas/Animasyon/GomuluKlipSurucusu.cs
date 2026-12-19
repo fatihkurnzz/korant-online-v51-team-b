@@ -13,7 +13,7 @@ namespace Korant.Savas
         float _hiz = 1f;
         bool _herhangi;
 
-        public GomuluKlipSurucusu(Animation animasyon, AnimasyonSeti set, float gecisSuresi)
+        public GomuluKlipSurucusu(Animation animasyon, AnimasyonSeti set, float gecisSuresi, bool yay=false)
         {
             _animasyon = animasyon;
             _gecis = gecisSuresi;
@@ -28,6 +28,11 @@ namespace Korant.Savas
                 string klip = set.GomuluKlip(ad);
                 var ek = "Korant_" + ad;
                 bool yerel = (string.IsNullOrEmpty(klip) || !animasyon.GetClip(klip)) && animasyon.GetClip(ek);
+                if (yay && (ad==AnimasyonAdi.Saldiri1 || ad==AnimasyonAdi.Saldiri2) && animasyon.GetClip("Korant_Yay"))
+                {
+                    ek="Korant_Yay";
+                    yerel=true;
+                }
                 if (yerel) klip = ek;
                 if (klip == null || animasyon.GetClip(klip) == null) continue;
                 _adlar[i] = klip;

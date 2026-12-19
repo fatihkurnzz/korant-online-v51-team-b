@@ -7,6 +7,22 @@ namespace Korant.Savas.Arayuz
     // komşu sütunda en yakın boşluğu ara. Her karede aynı liste yeniden kullanılır.
     public static class BasUstuDuzeni
     {
+        // Dalgaya koşarak giren yaratıkların çubukları çıkış düğmesi ve
+        // üstteki savaş bilgileri üzerinden geçmesin. Aynı tuval birimleri.
+        public static void UstSeridiKoru(MobilSavasDuzeni mobil,float birim,List<Dikdortgen> dolu)
+        {
+            void Koru(string ad)
+            {
+                var r=mobil.Oge(ad);
+                if(r.g>0 && r.yuk>0)
+                    dolu.Add(new Dikdortgen(r.x*birim,r.y*birim,r.g*birim,r.yuk*birim));
+            }
+            Koru("oyuncu_karti");
+            Koru("hedef_karti");
+            Koru("dalga");
+            Koru("cikis");
+        }
+
         public static Dikdortgen Yerlestir(Dikdortgen alan,Dikdortgen istek,float bosluk,List<Dikdortgen> dolu)
         {
             istek.x=Math.Max(alan.x,Math.Min(alan.Sag-istek.g,istek.x));

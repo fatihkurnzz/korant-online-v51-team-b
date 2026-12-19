@@ -184,7 +184,10 @@ namespace Korant.Savas
             if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,bas,c))
                 Debug.LogWarning("[Savas] Yaratık silahı için el yuvası bulunamadı: "+c.Anahtar);
 
-            if (adres==ElDonanimi.Elentha && !ilkel)
+            if(c.Sinif.Adres!=null && !ilkel && model.TryGetComponent<ElDonanimi>(out var tasiyici))
+                yield return tasiyici.OzgunSilahlar(glb,c.Sinif);
+
+            if ((adres==ElDonanimi.Elentha || c.Sinif.Adres!=null) && !ilkel)
                 tutuslar=model.GetComponentsInChildren<CiftElTutus>(true);
 
             // ---- bağlantı noktaları ----
@@ -245,7 +248,7 @@ namespace Korant.Savas
             if (animator != null)
                 surucu = new AnimatorSurucusu(animator, t.AnimatorKontrolcusu != null ? t.AnimatorKontrolcusu : ayar != null ? ayar.TemelAnimator : null, set, gecis);
             else if (legacy != null)
-                surucu = new GomuluKlipSurucusu(legacy, set, gecis);
+                surucu = new GomuluKlipSurucusu(legacy, set, gecis, bg.Yay!=null);
             var yt = kok.AddComponent<YerTutucuAnimasyon>();
             yt.Kur(pivot, omurga, sagKol, solKol, bas, boy, surucu);
 

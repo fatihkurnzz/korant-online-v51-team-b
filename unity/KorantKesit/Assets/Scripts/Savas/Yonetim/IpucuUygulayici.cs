@@ -135,7 +135,11 @@ namespace Korant.Savas
                     break;
                 }
                 case IpucuTuru.AnimasyonBasladi:
-                    G(ip.Kaynak)?.Animasyon(ip.Animasyon);
+                {
+                    var atici=G(ip.Kaynak);
+                    if(atici && atici.Yay)atici.Yay.Nisan(G(ip.Hedef));
+                    atici?.Animasyon(ip.Animasyon);
+                }
                     break;
                 case IpucuTuru.VurusAni:
                     if (ip.EfektAnahtari != null)

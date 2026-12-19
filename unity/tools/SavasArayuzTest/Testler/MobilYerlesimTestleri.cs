@@ -6,6 +6,25 @@ namespace Korant.Savas.Arayuz.Testler
 {
     public class MobilYerlesimTestleri
     {
+        [TestCase(800,480,1)]
+        [TestCase(667,375,1)]
+        [TestCase(1600,960,2)]
+        [TestCase(1280,720,1)]
+        public void DalgaGirisindeCanCubuguUstBilgininDisindaKalir(int w,int h,int dpr)
+        {
+            var m=new MobilSavasDuzeni(Veri.Duzen,w,h,dpr,default);
+            var dolu=new List<Dikdortgen>();
+            BasUstuDuzeni.UstSeridiKoru(m,dpr,dolu);
+            Assert.AreEqual(4,dolu.Count);
+            var alan=new Dikdortgen(4,4,w-8,h-8);
+            for(int i=0;i<4;i++)
+            {
+                var istek=new Dikdortgen(dolu[i].OrtaX-45*dpr,4,90*dpr,20*dpr);
+                var r=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu);
+                for(int j=0;j<dolu.Count-1;j++)Ayri(r,dolu[j],"giriş / üst sıra");
+            }
+        }
+
         [TestCase("w_basic","none","","Yumruk")]
         [TestCase("w_basic","none",null,"Yumruk")]
         [TestCase("w_basic",null,null,"Kılıç Darbesi")]

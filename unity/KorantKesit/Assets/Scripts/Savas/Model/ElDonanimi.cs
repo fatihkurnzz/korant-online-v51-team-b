@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Korant.Savas
 {
     // GLB el soketleri için ortak üretici. Yerleşik prefab setleri önceliklidir.
-    public sealed class ElDonanimi : MonoBehaviour
+    public sealed partial class ElDonanimi : MonoBehaviour
     {
         public const string Elentha="modeller/ElenthaSavasci.glb";
         public const string Kragmir="modeller/KragmirSavasci.glb";
@@ -197,8 +197,26 @@ namespace Korant.Savas
         {
             if(!sag || !sol || sinif.Adres==null)return false;
             var el=model.gameObject.AddComponent<ElDonanimi>();
-            el.KilicMalzemeleri(sinif.Silah);
-            if(sinif.Silah=="staff")
+            if(sinif.Silah=="bow")
+            {
+                var a=model.GetComponentInChildren<Animation>(true);
+                var b=model.GetComponentInParent<BirimGorunumu>(true);
+                if(!a || !b || !a.GetClip("Korant_Yay"))return false;
+                el.Boya(new Color32(228,235,235,255),.35f,.58f);
+                el.Boya(new Color32(87,111,151,255),.56f,.46f);
+                el.Boya(new Color32(218,151,72,255),.54f,.43f);
+                el.Boya(new Color32(117,59,36,255),.06f,.28f);
+                bool arbalet=sinif.SagParca.Tur=="xbow";
+                var yuva=new GameObject(arbalet?"Arbalet":"Yay");
+                el.Sag=yuva.transform;
+                el.SagKimlik=sinif.Sag.id;
+                el.SagArti=sinif.Sag.arti;
+                b.Yay=yuva.AddComponent<YayDonanimi>();
+                b.Yay.Kur(sag,sol,b,a,arbalet,el.boyalar);
+                return true;
+            }
+            el.KilicMalzemeleri(sinif.SagParca.Tur=="sword2" ? "sword2" : sinif.Silah=="none" ? "sword" : sinif.Silah);
+            if(sinif.Silah=="staff" || sinif.SagParca.Tur=="sword2")
             {
                 el.Boya(new Color32(69,182,226,255),.25f,.75f);
                 var tas=el.boyalar[4];
@@ -216,14 +234,21 @@ namespace Korant.Savas
             el.ikinci=el.animasyon["Korant_Saldiri2"];
             el.Sag=el.Bagla(sag,1,true);
             Kavrama(el.Sag,sinif.Adres);
-            el.Sag.name=sinif.Silah=="staff"?"Asa":sinif.Silah=="dagger"?"Hançer":"Gürz";
+            el.Sag.name=sinif.Silah switch
+            {
+                "staff"=>"Asa","dagger"=>"Hançer","sword"=>"Kılıç","axe"=>"Balta",
+                "scythe"=>"Uzun mızrak","spear"=>"Mızrak",_=>"Gürz"
+            };
             el.SagKimlik=sinif.Sag?.id??0;
             el.SagArti=sinif.Sag?.arti??0;
-            if(sinif.Silah=="dagger")Hancer(el.Sag,1);
-            el.Sag.gameObject.SetActive(true);
+            if(sinif.Silah=="dagger" && sinif.SagParca.Dosya==null)Hancer(el.Sag,1);
+            el.Sag.gameObject.SetActive(sinif.Silah!="none");
+            if(sinif.SagParca.El==2 && sinif.Silah!="staff")
+                el.DestekKur(sol,sinif);
             if(sinif.Kalkan)
             {
-                el.Siper=el.KalkanBagla(sol);
+                el.Siper=el.KalkanBagla(sol,sinif.Sol.taban);
+                if(sinif.Adres=="modeller/ElenthaSifaci.glb")el.Siper.localPosition=new Vector3(-.015f,.143f,.031f);
                 el.SiperKimlik=sinif.Sol.id;
                 el.SiperArti=sinif.Sol.arti;
                 el.Siper.gameObject.SetActive(true);
@@ -231,8 +256,8 @@ namespace Korant.Savas
             else if(sinif.Sol!=null)
             {
                 el.Sol=el.Bagla(sol,-1,true);
-                el.Sol.name="Sol Hançer";
-                Hancer(el.Sol,-1);
+                el.Sol.name="Sol "+sinif.SolParca.Tur;
+                el.SolSilah(sinif);
                 el.SolKimlik=sinif.Sol.id;
                 el.SolArti=sinif.Sol.arti;
                 el.Sol.gameObject.SetActive(true);
@@ -285,7 +310,7 @@ namespace Korant.Savas
 
         void KilicMalzemeleri(string tur="sword")
         {
-            bicim=tur=="sword" || tur=="dagger" ? KisaKilic.Olustur() : DusmanSilahi.Olustur(tur);
+            bicim=SilahAgi(tur);
             Boya(new Color32(227,230,222,255),.46f,.73f);
             Boya(new Color32(118,131,144,255),.53f,.48f);
             Boya(new Color32(197,143,77,255),.53f,.48f);
@@ -347,7 +372,7 @@ namespace Korant.Savas
             return kok;
         }
 
-        Transform KalkanBagla(Transform el)
+        Transform KalkanBagla(Transform el,string taban=Kalkan)
         {
             var nesne=new GameObject("Ahşap Kalkan");
             var t=nesne.transform;
@@ -358,7 +383,7 @@ namespace Korant.Savas
             nesne.AddComponent<MeshFilter>().sharedMesh=siperBicimi;
             var sablon=SavasMalzemeleri.GovdeSablonu(null);
             var dis=SavasMalzemeleri.Boyali(sablon,Color.white,boyalar);
-            var resim=Resources.Load<Texture2D>("KorantEsya/w_shield_0");
+            var resim=Resources.Load<Texture2D>("KorantEsya/"+taban.Replace(':','_'));
             if(resim)dis.mainTexture=resim;
             else SavasMalzemeleri.RenkVer(dis,new Color32(125,79,48,255));
             var demir=SavasMalzemeleri.Boyali(sablon,new Color32(114,103,91,255),boyalar);
@@ -510,6 +535,7 @@ namespace Korant.Savas
         {
             if(baslik)Destroy(baslik);
             if(uzunBicim)Destroy(uzunBicim);
+            if(solBicim)Destroy(solBicim);
             if(siperBicimi)Destroy(siperBicimi);
             if(bicim)Destroy(bicim);
             foreach(var m in boyalar)if(m)Destroy(m);

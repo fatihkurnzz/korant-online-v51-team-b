@@ -1,0 +1,91 @@
+using System.Collections;
+using UnityEngine;
+
+namespace Korant.Savas
+{
+    public sealed partial class ElDonanimi
+    {
+        Mesh solBicim;
+
+        static Mesh SilahAgi(string tur) => tur switch
+        {
+            "sword" or "dagger" => KisaKilic.Olustur(),
+            "sword2" => KisaKilic.Olustur(true),
+            _ => DusmanSilahi.Olustur(tur)
+        };
+
+        void SolSilah(SavasSinifi sinif)
+        {
+            // İki eldeki ağ aynı olmayabilir. Sağ elde asa veya uzun kılıç
+            // kullanıldığında solda başka bir silah görünemez.
+            var parca=sinif.SolParca;
+            solBicim=SilahAgi(parca.Model);
+            Sol.GetComponent<MeshFilter>().sharedMesh=solBicim;
+            Sol.GetComponent<MeshRenderer>().sharedMaterials=new[]{boyalar[0],boyalar[1],boyalar[2],boyalar[3]};
+            if(sinif.Adres=="modeller/ElenthaSifaci.glb")
+            {
+                Sol.localPosition=new Vector3(-.015f,.143f,.031f);
+                Sol.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(1,.12f,.115f));
+            }
+            if(parca.Model=="dagger" && parca.Dosya==null)Hancer(Sol,-1);
+        }
+
+        void DestekKur(Transform sol,SavasSinifi sinif)
+        {
+            var tur=sinif.SagParca.Tur;
+            if(tur=="axe2" || tur=="mace2")
+                Sag.localScale=Vector3.Scale(Sag.localScale,new Vector3(1.22f,1.39f,1.22f));
+            var avuc=new GameObject("Sol avuç").transform;
+            avuc.SetParent(sol,false);
+            var p=Sag.localPosition;
+            avuc.localPosition=new Vector3(-p.x,p.y,p.z);
+            avuc.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(1,.04f,0));
+            var destek=new GameObject("Sol el desteği").transform;
+            destek.SetParent(Sag,false);
+            destek.localPosition=Vector3.down*(tur=="sword2"?.163f:tur=="lance" || tur=="spear"?.242f:.124f);
+            var uc=new GameObject("Silah ucu").transform;
+            uc.SetParent(Sag,false);
+            uc.localPosition=Vector3.up*(tur=="sword2"?1.04f:tur=="lance"?1.41f:tur=="spear"?1.18f:.76f);
+            uzunKilic=Sag;
+            uzunTutus=Sag.gameObject.AddComponent<CiftElTutus>();
+            uzunTutus.UzunKilic(avuc,destek,uc,tur=="axe2" || tur=="mace2" ? CiftElTuru.Balta : CiftElTuru.Kilic);
+        }
+
+        // Havuzun sahibi GLB kaynağını ve malzemelerini paylaşır.
+        // Yuvayı değiştirmeden yalnız başarılı yüklemede yedek yüzeyi kapat.
+        internal IEnumerator OzgunSilahlar(GlbOnbellegi depo,SavasSinifi sinif)
+        {
+            if(depo==null)yield break;
+            if(sinif.SagParca.Dosya!=null)
+                yield return Yuzey(depo,Sag,sinif.SagParca,false);
+            if(sinif.SolParca.Dosya!=null)
+                yield return Yuzey(depo,sinif.Kalkan?Siper:Sol,sinif.SolParca,sinif.Kalkan);
+        }
+
+        static IEnumerator Yuzey(GlbOnbellegi depo,Transform yuva,SavasParcasi parca,bool kalkan)
+        {
+            if(!yuva)yield break;
+            string adres="modeller/Silah/"+parca.Dosya+".glb";
+            yield return depo.Yukle(adres);
+            if(!depo.Yuklu(adres))yield break;
+            var kok=new GameObject("Özgün "+parca.Dosya).transform;
+            kok.SetParent(yuva,false);
+            kok.gameObject.SetActive(false);
+            if(kalkan)kok.localPosition=Vector3.forward*.164f;
+            // Yedek silahın ölçek çarpanını özgün metre ölçeğine taşıma.
+            var s=yuva.localScale;
+            kok.localScale=new Vector3(1/s.x,1/s.y,1/s.z);
+            var ok=new bool[1];
+            yield return depo.Ornekle(adres,kok,ok);
+            var ag=kok.GetComponentInChildren<MeshFilter>(true);
+            if(!ok[0] || !ag || !ag.sharedMesh || !ag.GetComponent<MeshRenderer>())
+            {
+                Debug.LogWarning("[Savas] Özgün silah yüklenemedi "+adres);
+                Destroy(kok.gameObject);
+                yield break;
+            }
+            yuva.GetComponent<MeshRenderer>().enabled=false;
+            kok.gameObject.SetActive(true);
+        }
+    }
+}

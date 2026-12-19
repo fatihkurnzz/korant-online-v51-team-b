@@ -288,7 +288,7 @@ namespace Korant.Savas
         {
             var c = CozumAl(s.Id);
             var t = c.Tanim;
-            _zaman.Ata(s.Id, t != null && t.AnimasyonSeti != null ? t.AnimasyonSeti.Zamanlar() : null, t != null ? t.SaldiriTarzi : SaldiriTarzi.YakinDovus, s.IlkBeceri);
+            _zaman.Ata(s.Id, t != null && t.AnimasyonSeti != null ? t.AnimasyonSeti.Zamanlar() : null, s.SilahModeli=="bow" ? SaldiriTarzi.Uzaktan : t != null ? t.SaldiriTarzi : SaldiriTarzi.YakinDovus, s.IlkBeceri);
         }
 
         // ------------------------------------------------------------------ kare

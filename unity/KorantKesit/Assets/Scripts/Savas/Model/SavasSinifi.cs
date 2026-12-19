@@ -8,8 +8,10 @@ namespace Korant.Savas
     {
         public readonly string Adres, Silah;
         public readonly DonanimParcasi Sag, Sol;
-        public bool Kalkan => Sol?.taban == "w:shield:0";
-        public string Anahtar => Adres+"|"+Silah+"|"+Sag?.id+"+"+Sag?.arti+"|"+Sol?.taban+"|"+Sol?.id+"+"+Sol?.arti;
+        public SavasParcasi SagParca => SavasParcasi.Bul(Sag?.taban);
+        public SavasParcasi SolParca => SavasParcasi.Bul(Sol?.taban);
+        public bool Kalkan => SolParca.Tur=="shield";
+        public string Anahtar => Adres+"|"+Silah+"|"+Sag?.taban+"|"+Sag?.id+"+"+Sag?.arti+"|"+Sol?.taban+"|"+Sol?.id+"+"+Sol?.arti;
 
         SavasSinifi(string adres,string silah,DonanimParcasi sag,DonanimParcasi sol)
         {
@@ -21,42 +23,39 @@ namespace Korant.Savas
 
         public static SavasSinifi Sec(BirimSablonu s,DonanimPlani p)
         {
-            if(p?.mevcut==null || p.secimler==null || p.secimler.Length!=0 ||
+            if(s==null || p?.mevcut==null || p.secimler==null || p.secimler.Length!=0 ||
                 p.mevcut.Length>13 || !s.KendiKahramani(p.halk,p.sinif))return default;
             var g=p.gorunus;
             if(g!=null && (g.gender!=p.cins || g.cls!=p.sinif || g.race!=p.halk))return default;
-            var (adres,tur)=(p.halk,p.sinif,p.cins) switch
+            var (adres,bos)=(p.halk,p.sinif,p.cins) switch
             {
+                ("sancak","warrior","m") => (ElDonanimi.Elentha,"none"),
                 ("sancak","rogue","f") => ("modeller/ElenthaAvci.glb","dagger"),
                 ("sancak","priest","m") => ("modeller/ElenthaSifaci.glb","mace"),
                 ("ocak","mage","m") => ("modeller/KragmirBuyucu.glb","staff"),
                 _ => (null,null)
             };
-            if(adres==null || (!string.IsNullOrEmpty(s.SilahModeli) && s.SilahModeli!=tur))return default;
+            if(adres==null)return default;
             DonanimParcasi sag=null,sol=null;
             for(int i=0;i<p.mevcut.Length;i++)
             {
                 var e=p.mevcut[i];
-                if(e==null || e.id<=0 || string.IsNullOrEmpty(e.taban))return default;
+                if(e==null || e.id<=0 || !SavasParcasi.Bul(e.taban).Eslesir(p.sinif,e.yuva))return default;
                 for(int j=0;j<i;j++)
                     if(p.mevcut[j].id==e.id || p.mevcut[j].yuva==e.yuva)return default;
-                switch(e.yuva)
-                {
-                    case "wr":
-                        if(e.taban!="w:"+tur+":0")return default;
-                        sag=e;
-                        break;
-                    case "wl":
-                        if(!(tur=="dagger" && e.taban=="w:dagger:0" || tur=="mace" && e.taban=="w:shield:0"))return default;
-                        sol=e;
-                        break;
-                    case "helm": case "chest": case "legs": case "gloves": case "boots":
-                    case "ear1": case "ear2": case "neck": case "ring1": case "ring2": case "belt": break;
-                    default:return default;
-                }
+                if(e.yuva=="wr")sag=e;
+                if(e.yuva=="wl")sol=e;
             }
-            if(s.Kalkan!=(sol?.taban=="w:shield:0") ||
-                !string.IsNullOrEmpty(s.SolSilahModeli) && (sol?.taban!="w:dagger:0" || s.SolSilahModeli!="dagger"))return default;
+            var r=SavasParcasi.Bul(sag?.taban);
+            var l=SavasParcasi.Bul(sol?.taban);
+            string tur=r.Model??bos;
+            // Eski kısa/çift kılıç ve tahta kalkan düzeni kendi soketlerini kullanır.
+            if(adres==ElDonanimi.Elentha && (sag==null || sag.taban=="w:sword:0" || sag.taban=="w:sword2:0") &&
+               (sol==null || sol.taban=="w:sword:0" || sol.taban=="w:shield:0"))return default;
+            if((r.El==2 && sol!=null) ||
+                !string.IsNullOrEmpty(s.SilahModeli) && s.SilahModeli!=tur ||
+                s.Kalkan!=(l.Tur=="shield") ||
+                !string.IsNullOrEmpty(s.SolSilahModeli) && (l.Tur=="shield" || s.SolSilahModeli!=l.Model))return default;
             return new SavasSinifi(adres,tur,sag,sol);
         }
     }
