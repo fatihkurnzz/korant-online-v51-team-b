@@ -60,6 +60,24 @@ namespace Korant.Savas.Kamera
             var merkez = Vek3.Ara(kaynak, hedef, 0.5f) + new Vek3(0f, (boy + hedefBoy) * 0.25f, 0f);
             odak.yaklasma = 0.85f;
             Hesapla(genel.Konum, genel.Bakis, merkez, taraf, odak, out var konum, out var bakis);
+            // Saldırı hattı kameraya paralelse küçük hedef kahramanın arkasında
+            // kalır. Genel görünüşteki sağ/sol sırasını iki saldırı yönünde de
+            // koru. Yalnız yatay açıyı gerektiği kadar aç, yüksekliği ve FOV'u koru.
+            var hat = new Vek3(hedef.X-kaynak.X,0f,hedef.Z-kaynak.Z).Birim;
+            var ileri = new Vek3(genel.Bakis.X-genel.Konum.X,0f,genel.Bakis.Z-genel.Konum.Z).Birim;
+            if (odak.yaw > 0f && hat.Uzunluk > 0f && ileri.Uzunluk > 0f)
+            {
+                // Hattı görüş yönüyle aynı yarı düzleme getir. Saldıranın
+                // yaklaşması veya hedefle yer değiştirmesi tarafı değiştirmesin.
+                if (Vek3.Nokta(hat,ileri)<0f) hat=-hat;
+                float yanal=Vek3.Nokta(hat,Vek3.Capraz(Vek3.Yukari,ileri));
+                float aci=(float)(Math.Asin(Math.Min(1f,Math.Abs(yanal)))*180.0/Math.PI);
+                int isaret=yanal>=0f?1:-1;
+                float mevcut=-odak.yaw*Math.Sign(taraf);
+                float gereken=24f-aci+isaret*mevcut;
+                if (gereken>0f)
+                    konum=bakis+(konum-bakis).YDondur(-isaret*gereken);
+            }
             sinir.fovEnAz = sinir.fovEnCok = genel.Fov;
             sinir.yanOrtala = true;
             return KadrajHesabi.Hesapla(konum, bakis, oran, tampon, n, sinir);

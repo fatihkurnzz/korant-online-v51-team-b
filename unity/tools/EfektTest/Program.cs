@@ -627,6 +627,26 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
                     $"ikili kadraj dışında {oran} {yon} {x} {i}");
         }
 
+        // 1-1 küçük bandikut. Son iki sırada silah tam temas ederken
+        // gövdelerin merkezi 800x480'de yalnız 4 piksel ayrılıyordu.
+        foreach(float oran in new[]{4f/3f,667f/375f,800f/480f,16f/9f,20f/9f})
+        foreach(int yon in new[]{-1,1})
+        foreach(float yol in new[]{1f,.65f,.38f})
+        foreach(float zHedef in new[]{-2f,-1f,0f,1f,2f})
+        {
+            var genel = new KadrajSonucu { Konum=new Vek3(-10.5f,7.4f,-6f), Bakis=new Vek3(0f,1.1f,0f), Fov=23.38614f };
+            var canavar = new Vek3(2.05f,0,zHedef);
+            var oyuncu = Vek3.Ara(canavar,new Vek3(-2.05f,0,0),yol);
+            var od = OdakHesabi.Ikili(genel,oran,a,OdakAyari.Varsayilan,yon,
+                yon<0?oyuncu:canavar,yon<0?1.8f:1.0075f,yon<0?canavar:oyuncu,yon<0?1.0075f:1.8f,tampon);
+            var sag = Vek3.Capraz(Vek3.Yukari,od.Bakis-od.Konum).Birim;
+            float ayrim=Vek3.Nokta((canavar-oyuncu).Birim,sag);
+            Dogru(ayrim>.34f,$"örtülen hedef {oran} {yon} {yol} {zHedef} ayrım {ayrim}");
+            Yakin(od.Fov,genel.Fov,.001f,"temasta sabit açı");
+            for(int i=0;i<od.NoktaSayisi;i++)
+                Dogru(KadrajHesabi.GuvenliAlanda(od.Konum,od.Bakis,od.Fov,oran,tampon[i],a),"yakın temas HUD");
+        }
+
         // Zafer: t=0'da genel uzaklık, yaklaşma süresi sonunda oran
         var z = ZaferAyari.Varsayilan;
         var merkez = new Vek3(-4f, 0f, 0f);
