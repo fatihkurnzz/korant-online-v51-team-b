@@ -20,6 +20,9 @@ def read(model):
         a=g['accessors'][i]
         view=g['bufferViews'][a['bufferView']]
         width={'SCALAR':1,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+        if a['componentType']==5121 and a['type']=='VEC4':
+            idx=view.get('byteOffset',0)+a.get('byteOffset',0)
+            return np.frombuffer(data,'u1',a['count']*4,idx).reshape(-1,4)
         check(a['componentType']==5126 and 'byteStride' not in view,'beklenmeyen biçim')
         idx=view.get('byteOffset',0)+a.get('byteOffset',0)
         return np.frombuffer(data,'<f4',a['count']*width,idx).reshape(-1,width)
@@ -47,6 +50,14 @@ def measure(model):
             check('skin' in nodes[ids[part]],'iskelet eksik '+part)
     else:
         check(nodes[0]['name']==model,'yanlış yaratık')
+    if model=='CifteIgne':
+        from scipy.spatial import cKDTree
+        mesh=g['meshes'][0]['primitives'][0]['attributes']
+        P=values(mesh['POSITION'])
+        J=values(mesh['JOINTS_0'])[:,0]
+        kuyruk=np.isin(J,[10,11,12])
+        govde=np.isin(J,[0,1,2,5,6,7,8,19,20])
+        check(kuyruk.any() and govde.any(),'eksik kuyruk veya gövde')
     worst=0.
     for name,a in motions.items():
         channels={}
@@ -60,12 +71,30 @@ def measure(model):
                 check(np.abs(np.linalg.norm(v,axis=1)-1).max()<.001,name+' döndürme')
             channels[key['node'],key['path']]=v
         if not hero:
-            if model in ('AlKanat','Dogan'):
-                for k in ('WingL','WingTipL','WingR','WingTipR','Jaw','LeftHand','RightHand'):
+            if model in ('AlKanat','Dogan','CifteIgne'):
+                ekler=tuple('Kuyruk'+str(i) for i in range(6)) if model=='CifteIgne' else ('WingL','WingTipL','WingR','WingTipR')
+                for k in (*ekler,'Jaw','LeftHand','RightHand'):
                     check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k+' '+name)
                 if name=='Korant_Bekleme':
                     for k in ('FootL','FootR'):
                         check(np.max(np.abs(channels[ids[k],'translation']))<1e-5,model+' ayak kayması')
+            if model=='CifteIgne':
+                # Derinin gerçek köşelerini klip anahtarlarında ve aralarında örnekle.
+                js=g['skins'][0]['joints']
+                qs=np.array([channels[j,'rotation'] for j in js])
+                us=np.array([channels[j,'translation'] for j in js])
+                for k in range(2*len(times)-1):
+                    i=k//2
+                    u,q=us[:,i],qs[:,i]
+                    if k%2:
+                        u=(u+us[:,i+1])*.5
+                        q=q+qs[:,i+1]*np.where(np.sum(q*qs[:,i+1],axis=1,keepdims=True)<0,-1.,1.)
+                        q/=np.linalg.norm(q,axis=1,keepdims=True)
+                    x=rotate(q[J],P)+u[J]
+                    d=cKDTree(x[govde]).query(x[kuyruk],distance_upper_bound=.024)[0]
+                    check(np.isinf(d).all(),name+' iğneyle gövde yakın '+str(k))
+                    if name=='Korant_Saldiri2' and abs(times[i]/times[-1]-.55)<1e-5 and not k%2:
+                        check(x[kuyruk,2].max()>1.,'iğne erişimi')
             for j in range(2,31 if akrep else 23):
                 check((j,'rotation') in channels and (j,'translation') in channels,name+' bacak')
             if name.startswith('Korant_Saldiri'):
@@ -103,7 +132,7 @@ def measure(model):
             pos=world('Efekt')[2*i]
             check(pos[2]>1.0 and abs(pos[0])<.11,name+' ileri uzanım')
             if name.endswith('Alcak'):check(pos[1]<1.0,'alçak hedef')
-    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else '8 çift kemikli bacak')
+    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'çift iğne, oraklar ve sabit ayaklar' if model=='CifteIgne' else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else '8 çift kemikli bacak')
 
 def savas_kaynagi():
     """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
@@ -166,5 +195,5 @@ def savas_kaynagi():
         print(model,len(klipler),'klip, iki kol zinciri ve kök konumu')
 
 if __name__=='__main__':
-    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','KragmirSavasci']:measure(m)
+    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','CifteIgne','KragmirSavasci']:measure(m)
     savas_kaynagi()

@@ -1,14 +1,15 @@
-"""E020 Al Kanat, E042 Doğan. +Y yukarı, +Z burun. İki kanat eklemi, çene, pençeler ve kuyruk."""
+"""E020 Al Kanat, E042 Doğan, E119 Çifte İğne. +Y yukarı, +Z burun. İki kanat eklemi, çene, pençeler ve kuyruk."""
 from math import sin,cos,pi,sqrt
 import argparse
 import numpy as np
 from savas_agi import v,unit,rgb,turn,rot,combine,quat,mix,bell,smooth,atolye,yaz
 
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('id',choices=['E020','E042'])
+parser.add_argument('id',choices=['E020','E042','E119'])
 code=parser.parse_args().id
-red=code=='E020'
-model='AlKanat' if red else 'Dogan'
+sting=code=='E119'
+red=code!='E042'
+model='CifteIgne' if sting else 'AlKanat' if red else 'Dogan'
 bones=['Spine','Head','Jaw','Tail0','Tail1','LeftArm','LeftForeArm','RightArm','RightForeArm',
        'WingL','WingTipL','WingR','WingTipR','ThighL','KneeL','FootL','ThighR','KneeR','FootR','LeftHand','RightHand']
 points=[];colors=[];joints=[];indices=[[],[]]
@@ -17,6 +18,11 @@ dark,low,skin,hi,bright=(('26131c','531f2b','91343c','b4514c','d38064') if red e
                          ('1b1618','382e2d','5c4840','846754','b08c69'))
 bone='dec59a' if red else 'a78563'
 horn='55322c' if red else '443635'
+if sting:
+    dark,low,skin,hi,bright='171419','312829','544846','807371','cbb799'
+    bone,horn='ab9579','534439'
+    tail=[3,4,9,10,11,12]
+    for i,b in enumerate(tail):bones[b]='Kuyruk'+str(i)
 black='150e14'
 gold='e9b550'
 X,Y,Z=np.eye(3)
@@ -59,7 +65,32 @@ else:
         plume(1,v(j*.021,1.496,.428),v(j*.038,.178-abs(j)*.016,-.246),.047,v(0,.04,0),hi)
 
 # Kuyruk telekleri veya eklemli plakalar
-if red:
+if sting:
+    spine=[v(0,y,z) for y,z in [(.81,-.105),(.887,-.481),(1.083,-.762),
+           (1.488,-.853),(1.913,-.803),(2.173,-.594),(2.244,-.218)]]
+    for i,b in enumerate(tail):
+        a,end=spine[i:i+2]
+        d=end-a
+        r=.17-.012*i
+        outer=unit(v(0,-d[2],d[1]))
+        bulb(b,a,r*.78,r*.81,r*.81,low,12)
+        for j in range(2):
+            mid=a+d*(.5*j)
+            sweep(b,[mid+d*u for u in (-.17,-.018,.061,.319,.501,.566,.669)],
+                   [0,r*.69,r*.81,r*.92,r,r*.92,0],[dark,low,skin,skin,hi,bright,dark],14)
+            for sign in (-1,1):
+                plate=mid+d*.26+X*sign*r*.74
+                blade(b,plate,outer*r+d*.37+sign*X*.047,r*.285,outer*.017,[dark,hi,bright,hi,low])
+                bulb(b,plate+X*sign*r*.145,.013,.016,.013,'bd221c',8,True)
+    for sign in (-1,1):
+        a=spine[-1]+v(sign*.064,0,-.082)
+        d=v(sign*.069,-.034,.631)
+        sweep(tail[-1],[a+d*u for u in (-.084,.032,.102,.189,.231,.337)],
+               [0,.087,.102,.085,.106,0],[dark,low,hi,skin,bright,low],12)
+        sweep(tail[-1],[a+d*u for u in (.154,.32,.42,.51,.615,.99)],
+               [0,.064,.106,.068,.05,0],[dark,'963124','ff7461','cd211e','a41d21','ffe2c4'],6,.81,True)
+        claw(tail[-1],a+d*.15,v(.046*sign,.147,-.146),.046,v(0,.004,-.022),hi)
+elif red:
     for n in range(2):
         sweep(3+n,[v(0,.8,-.074),v(0,.756,-.189),v(0,.639,-.405),v(.045,.57,-.61),v(.068,.533,-.702)] if n==0 else
               [v(.022,.57,-.545),v(.046,.562,-.628),v(.156,.561,-.797),v(.36,.643,-.932),v(.472,.763,-.954)],
@@ -84,7 +115,7 @@ for side in range(2):
     foot=leg+2
     # Göz yuvası ve alın çıkıntısı
     bulb(1,p(.083,1.435,.43),.056,.044,.026,black)
-    bulb(1,p(.085,1.436,.449),.027,.018,.013,'ff8b28',10,True)
+    bulb(1,p(.085,1.436,.449),.027,.018,.013,'ff1a13' if sting else 'ff8b28',10,True)
     bulb(1,p(.085,1.437,.46),.006,.014,.005,black,8)
     blade(1,p(.012,1.436,.478),p(.172,.075,-.129),.044,p(.006,.015,.017),bone if red else bright)
     if red:
@@ -152,6 +183,19 @@ for side in range(2):
         blade(foot,a,d,.043,p(0,-.008,0),hi,.84)
         claw(foot,a+d*.78,p(.036*k,-.041,.098),.031,p(0,.021,0))
     claw(foot,p(.36,.118,.027),p(.024,-.079,-.103),.035,p(0,.013,-.011))
+    if sting:
+        # Orakların geniş yüzeyi kolun dışına bakar. Çentikler kesici sırtı izler.
+        edge=[p(x,y,z) for x,y,z in [(.623,.964,.095),(.689,.889,.211),(.721,.797,.272),
+            (.744,.661,.381),(.745,.531,.487),(.722,.435,.596),(.661,.393,.749)]]
+        sweep(fore,edge,[0,.047,.058,.045,.034,.022,0],
+              [low,skin,bright,hi,skin,hi,bright],10,2.14)
+        for k in range(1,5):
+            blade(fore,edge[k],p(.022,.039,.151),.023,p(.009,.022,.003),[low,skin,bright,hi,bone],1.43)
+        claw(fore,p(.62,.947,.098),p(.172,.208,-.185),.059,p(.018,.002,.02),hi)
+        for k in range(3):
+            blade(leg,p(.265,.687-.051*k,.082+.054*k),p(.129,-.053,.089),.067,p(.007,.012,.023),
+                  [low,skin,hi,bright,dark],.88)
+        continue
     base=p(.186,1.28,-.073)
     kink=p(.435,1.476,-.244)
     end=p(.544,1.917,-.246)
@@ -228,8 +272,15 @@ def pose(name,t):
         out[i]=u+rot(r,center)-rot(a,center),a
     hinge(1,0,v(0,1.417,.209),quat(X,-.22*cast-.142*blow+.034*breath))
     hinge(2,1,v(0,1.337,.31),quat(X,.039+.36*blow+.29*cast+.044*breath))
-    hinge(3,0,v(0,.787,-.142),quat(Y,.21*breath+.245*blow))
-    hinge(4,3,v(.043,.566,-.615) if red else v(0,.787,-.142),quat(Y,.237*sin(2*pi*t-.46)))
+    if sting:
+        # İkinci darbede iğneler başın üstünden öne geçtikten sonra aşağı kıvrılır.
+        for i,b in enumerate(tail):
+            a=(.37,.21,.12,.04,.017,.24)[i]*blow*second-.081*charge
+            a+=.033*sin(2*pi*t-i*.44)-.078*die+.008*cast
+            hinge(b,tail[i-1] if i else 0,spine[i],combine(quat(X,a),quat(Y,.044*cos(2*pi*t-i*.21))))
+    else:
+        hinge(3,0,v(0,.787,-.142),quat(Y,.21*breath+.245*blow))
+        hinge(4,3,v(.043,.566,-.615) if red else v(0,.787,-.142),quat(Y,.237*sin(2*pi*t-.46)))
     for side in range(2):
         s=1-2*side
         def p(x,y,z):return v(s*x,y,z)
@@ -242,9 +293,10 @@ def pose(name,t):
             quat(X,-1.51*strike+.44*active*charge-.61*cast+.143*hurt+s*.39*breath*run)))
         hinge(a+1,a,p(.557,1.039,.046),quat(X,.474*strike-.38*charge-.24*cast-.078*breath))
         hinge(19+side,a+1,p(.641,.791,.237),quat(Y,s*(.51*strike-.091*breath)))
-        hinge(w,0,p(.186,1.28,-.073),combine(quat(Y,s*(.348+.127*flap+.343*blow-.196*cast)),
-             quat(Z,s*(.179*flap+.125*cast-.18*charge-.42*die))))
-        hinge(w+1,w,p(.544,1.917,-.246),quat(Y,s*(.184+.28*flap+.259*charge)))
+        if not sting:
+            hinge(w,0,p(.186,1.28,-.073),combine(quat(Y,s*(.348+.127*flap+.343*blow-.196*cast)),
+                 quat(Z,s*(.179*flap+.125*cast-.18*charge-.42*die))))
+            hinge(w+1,w,p(.544,1.917,-.246),quat(Y,s*(.184+.28*flap+.259*charge)))
         hip=p(.152,.77,-.046)
         knee=p(.332,.469,.157)
         heel=p(.355,.287,-.046)
@@ -266,5 +318,5 @@ def pose(name,t):
     return out
 
 yaz(model,code,bones,points,colors,joints,indices,pose,malzemeler=[
-    dict(name='Pul' if red else 'Telek',pbrMetallicRoughness=dict(metallicFactor=.1,roughnessFactor=.61)),
-    dict(name='Koz',emissiveFactor=[1,.28,.022],pbrMetallicRoughness=dict(metallicFactor=.09,roughnessFactor=.29))])
+    dict(name='Pul' if red else 'Telek',pbrMetallicRoughness=dict(metallicFactor=.38 if sting else .1,roughnessFactor=.42 if sting else .61)),
+    dict(name='Koz',emissiveFactor=[.52,.025,.005] if sting else [1,.28,.022],pbrMetallicRoughness=dict(metallicFactor=.09,roughnessFactor=.29))])

@@ -71,6 +71,7 @@ namespace Korant.Savas
             SinifGorselHaritasi.OnekMob + "paralyzer" => "modeller/FelcEden.glb",
             SinifGorselHaritasi.OnekMob + "pincers_scorpion" => "modeller/KiskacliAkrep.glb",
             SinifGorselHaritasi.OnekMob + "scorpion" => "modeller/Akrep.glb",
+            SinifGorselHaritasi.OnekMob + "stinger" => "modeller/CifteIgne.glb",
             _ => Insansi.yol
         };
 
