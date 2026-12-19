@@ -37,6 +37,56 @@ namespace Korant.Savas
             }
         }
 
+        // Destan VII konuğunun ak örgüleri, soluk gözleri ve toprak rengi
+        // kaftanı. Paylaşılan GLB ve parti üyelerinin malzemeleri değişmez.
+        internal static void Yashka(Transform model,List<Material> sahip)
+        {
+            foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!r.enabled || !r.sharedMesh)continue;
+                var mal=r.sharedMaterials;
+                bool degisti=false;
+                for(int i=0;i<mal.Length;i++)
+                {
+                    var m=mal[i];
+                    if(!m)continue;
+                    bool Ad(string a)=>m.name.StartsWith(a,StringComparison.Ordinal);
+                    bool tepe=r.sharedMesh.name=="Ocak_Tepelik";
+                    if(tepe || Ad("Örgü") || Ad("Köz"))
+                    {
+                        var k=new Material(m){name="Yashka / "+m.name};
+                        if(tepe)
+                        {
+                            // Tepedeki kabartma rengi (0,024 / 0,016 / 0,014) ağdan gelir.
+                            SavasMalzemeleri.RenkVer(k,new Color(15f,21f,21f));
+                            if(k.HasProperty("metallicFactor"))k.SetFloat("metallicFactor",.015f);
+                            if(k.HasProperty("roughnessFactor"))k.SetFloat("roughnessFactor",.74f);
+                        }
+                        else if(Ad("Örgü"))
+                            SavasMalzemeleri.RenkVer(k,new Color(5f,4.8f,4.5f));
+                        else
+                        {
+                            SavasMalzemeleri.RenkVer(k,new Color(.72f,.74f,.6f));
+                            if(k.HasProperty("emissiveFactor"))k.SetColor("emissiveFactor",new Color(.18f,.19f,.14f));
+                        }
+                        mal[i]=k;sahip.Add(k);degisti=true;
+                    }
+                    // İki kumaş malzemesi yalnız bu model oluşturulurken üretilir.
+                    else if(sahip.Contains(m) && Ad("Cübbe priest"))
+                    {
+                        m.SetColor("_BaseColor",new Color32(89,72,54,255));
+                        m.SetColor("_Astar",new Color32(53,51,36,255));
+                    }
+                    else if(sahip.Contains(m) && Ad("priest / ") && m.HasProperty("_Kumas"))
+                    {
+                        m.SetColor("_Kumas",new Color32(91,76,56,255));
+                        m.SetColor("_Metal",new Color32(153,127,79,255));
+                    }
+                }
+                if(degisti)r.sharedMaterials=mal;
+            }
+        }
+
         // UV adasındaki eski saç tonunu tepeye yaymadan yüz detaylarını koru.
         internal static void MuhafizTeni(Transform model,List<Material> sahip)
         {

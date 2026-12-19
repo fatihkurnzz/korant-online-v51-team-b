@@ -261,6 +261,8 @@ namespace Korant.Savas
                 SavasGorunusu.MuhafizTeni(model,malzemeler);
             if (!ilkel && dokulu && !t.Prefab) SavasGorunusu.Uygula(model,adres,c.Zirh?.gorunus,malzemeler);
 
+            if (!ilkel && dokulu && c.Sinif.Yashka) SavasGorunusu.Yashka(model,malzemeler);
+
             // ---- bağlantı noktaları ----
             var noktalar = new Transform[BaglantiNoktalari.Sayi];
             var tanimlar = t != null && t.BaglantiNoktalari != null && t.BaglantiNoktalari.Length > 0 ? t.BaglantiNoktalari : BaglantiNoktasiTanimi.Varsayilan();

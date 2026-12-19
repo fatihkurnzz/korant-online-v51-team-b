@@ -57,7 +57,7 @@ static class Program
           {""name"":""Şaman Yashka"",""key"":""h0"",""cls"":""priest"",""faction"":""ocak"",""ai"":true}],
           ""waves"":[[{""mob"":""wolfhound""}],[{""mob"":""erlik"",""name"":""Mareşal Marven""}]]}";
         var konuk = BirimKatalogu.KurulumdanOlustur(destanVII).Tum;
-        Dogru(konuk[0].Cinsiyet == null && konuk[1].Cinsiyet == "f" && konuk[1].Id == 2, "Destan VII yalnız konuk Yashka");
+        Dogru(konuk[0].Cinsiyet == null && konuk[1].Cinsiyet == "f" && konuk[1].Yashka && !konuk[0].Yashka && konuk[1].Id == 2, "Destan VII yalnız konuk Yashka");
         foreach (var diger in new[] { destanVII.Replace("erlik", "wolfhound"), destanVII.Replace("true", "false"),
             destanVII.Replace("ocak","sancak"), destanVII.Replace("Şaman Yashka","Şaman"), destanVII.Replace("priest","mage") })
             Dogru(BirimKatalogu.KurulumdanOlustur(diger).Tum[1].Cinsiyet == null, "Yashka yalnız Destan VII konuğu");

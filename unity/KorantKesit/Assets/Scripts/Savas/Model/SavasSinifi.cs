@@ -6,15 +6,17 @@ namespace Korant.Savas
     // Yalnız h0 savaş görünümü için; başka kahramana oyuncunun takımı taşınmaz.
     public readonly struct SavasSinifi
     {
+        internal readonly bool Yashka;
         public readonly string Adres, Silah, Halk, Cins, Meslek;
         public readonly DonanimParcasi Sag, Sol;
         public SavasParcasi SagParca => SavasParcasi.Bul(Sag?.taban);
         public SavasParcasi SolParca => SavasParcasi.Bul(Sol?.taban);
         public bool Kalkan => SolParca.Tur=="shield";
-        public string Anahtar => Halk+"|"+Cins+"|"+Meslek+"|"+Adres+"|"+Silah+"|"+Sag?.taban+"|"+Sag?.id+"+"+Sag?.arti+"|"+Sol?.taban+"|"+Sol?.id+"+"+Sol?.arti;
+        public string Anahtar => Halk+"|"+Cins+"|"+Meslek+"|"+Adres+"|"+Silah+"|"+Sag?.taban+"|"+Sag?.id+"+"+Sag?.arti+"|"+Sol?.taban+"|"+Sol?.id+"+"+Sol?.arti+(Yashka?"|yashka":"");
 
-        SavasSinifi(string adres,string silah,DonanimParcasi sag,DonanimParcasi sol,DonanimPlani p)
+        SavasSinifi(string adres,string silah,DonanimParcasi sag,DonanimParcasi sol,DonanimPlani p,bool yashka=false)
         {
+            Yashka=yashka;
             Halk=p.halk; Cins=p.cins; Meslek=p.sinif;
             Adres=adres;
             Silah=silah;
@@ -84,7 +86,7 @@ namespace Korant.Savas
             var sol=bicim.El==2?null:s.Kalkan?Cizim(s.Sinif,"wl","shield","shield")
                 :Cizim(s.Sinif,"wl",null,s.SolSilahModeli);
             kumas=p;
-            return new SavasSinifi(adres,bicim.Model??bos,sag,sol,p);
+            return new SavasSinifi(adres,bicim.Model??bos,sag,sol,p,s.Yashka);
         }
 
         public static SavasSinifi Sec(BirimSablonu s,DonanimPlani p)

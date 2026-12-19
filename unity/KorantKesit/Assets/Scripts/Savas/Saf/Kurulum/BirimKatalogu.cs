@@ -61,7 +61,10 @@ namespace Korant.Savas
                 var konuk = kat._tum[1];
                 if (konuk.YapayZeka && konuk.Hizip == "ocak" && konuk.Sinif == "priest" &&
                     konuk.Ad == "Şaman Yashka" && string.IsNullOrEmpty(konuk.Cinsiyet))
+                {
                     konuk.Cinsiyet = "f";
+                    konuk.Yashka = true;
+                }
             }
             return kat;
         }
