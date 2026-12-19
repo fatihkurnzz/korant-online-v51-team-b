@@ -163,6 +163,80 @@ namespace Korant.Savas
                 case Ortam.Baskin: case Ortam.Yemin: case Ortam.Destan:
                     Basamak(o,1.67f,tas,3);Dikme(o+y*.375f,.86f,metal,ortam==Ortam.Baskin?kor:buz);break;
             }
+            if(ortam==Ortam.Nobet)KulKristali(Nokta(-4.26f,2.91f));
+        }
+
+        // Kristal Nöbeti'nin Kül Kristali. Sınır Anıtı gibi bir savaş
+        // birimi değildir. Mevcut sahne ağı ve yüzey malzemesini paylaşır.
+        void KulKristali(Vector3 p)
+        {
+            var y=Vector3.up;
+            var patina=new Color(.125f,.094f,.068f,.5f);
+            var tunc=new Color(.73f,.49f,.25f,.5f);
+            var parlak=new Color(.13f,.70f,.95f,1f);
+            var isik=new Color(.007f,.30f,.48f,1f);
+            var deniz=new Color(.023f,.25f,.52f,.79f);
+            var turkuaz=new Color(.05f,.65f,.82f,.79f);
+            // İç içe basamaklar. Süs kuşakları ardışık ve ortak kenarlı.
+            Kat(p,.986f,.93f,.088f,patina,24);
+            Kat(p+y*.088f,.93f,.91f,.047f,tunc,24);
+            Kat(p+y*.135f,.91f,.83f,.121f,patina,24);
+            Kat(p+y*.256f,.83f,.81f,.041f,tunc,24);
+            Kat(p+y*.297f,.78f,.68f,.032f,patina,24);
+            Kat(p+y*.329f,.657f,.625f,.018f,isik,24);
+            Kat(p+y*.347f,.572f,.56f,.012f,deniz,24);
+            for(int i=0;i<8;i++)
+            {
+                var c=p+Yon(i*Mathf.PI/4)*.85f;
+                Kat(c,.143f,.106f,.312f,tunc,6);
+                Kat(c+y*.312f,.072f,.023f,.049f,parlak,6);
+            }
+            var dip=p+y*.435f;
+            var zirve=p+y*2.64f;
+            for(int i=0;i<8;i++)
+            {
+                float a=.52f+Mathf.PI*i/4;
+                var sol=Yon(a-.3926991f);
+                var sag=Yon(a+.3926991f);
+                var alt=p+y*.98f;
+                var ust=p+y*2.101f;
+                var a0=alt+sol*.491f;
+                var a1=alt+sag*.491f;
+                var b0=ust+sol*.354f;
+                var b1=ust+sag*.354f;
+                float f=(i%2==0?.89f:.58f);
+                var j=Ekle(a0,Ton(deniz,f));
+                Ekle(b0,Ton(turkuaz,.73f*f));
+                Ekle(b1,Ton(deniz,f));
+                Ekle(a1,Ton(turkuaz,.88f*f));
+                int merkez=Ekle((a0+a1+b0+b1)*.25f+Yon(a)*.029f,Ton(deniz,f*.58f));
+                for(int k=0;k<4;k++)Uc(j+k,j+(k+1)%4,merkez);
+                Uc(Ekle(dip,parlak),j,j+3);
+                Uc(Ekle(zirve,parlak),j+2,j+1);
+                // Faset başına tek rün. Şerit yüzeyin dışına oturur.
+                Vector3 Nokta(float u,float h)
+                {
+                    var l=Vector3.Lerp(a0,b0,h);
+                    var r=Vector3.Lerp(a1,b1,h);
+                    return Vector3.Lerp(l,r,u)+Yon(a)*.035f;
+                }
+                void Ciz(float u,float h,float x,float z)
+                {
+                    var yon=(Nokta(x,z)-Nokta(u,h)).normalized;
+                    var n=Vector3.Cross(yon,Yon(a))*.018f;
+                    var t=Ekle(Nokta(u,h)-n,parlak);
+                    Ekle(Nokta(u,h)+n,parlak);
+                    Ekle(Nokta(x,z)+n,parlak);
+                    Ekle(Nokta(x,z)-n,parlak);
+                    Dort(t,t+1,t+2,t+3);
+                }
+                Ciz(.48f,.12f,.48f,.36f);
+                Ciz(.48f,.36f,.21f,.49f);
+                Ciz(.21f,.49f,.52f,.62f);
+                Ciz(.52f,.62f,.8f,.49f);
+                Ciz(.8f,.49f,.48f,.36f);
+                Ciz(.52f,.62f,.52f,.84f);
+            }
         }
     }
 }
