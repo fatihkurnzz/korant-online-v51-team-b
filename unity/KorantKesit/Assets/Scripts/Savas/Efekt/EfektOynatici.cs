@@ -30,6 +30,13 @@ namespace Korant.Savas.Efekt
         [Tooltip("Katalogda olmayan anahtarı bir kez uyar.")]
         [SerializeField] private bool eksikleriUyar = true;
 
+        const int TozGrubu = 4;
+
+        static bool SadeToz(EfektTanimi t) =>
+            !t.MermiVar && !t.isik.etkin && t.sarsinti<=0f && (t.seritler?.Length??0)==0 &&
+            t.parcaciklar?.Length==1 && t.parcaciklar[0].bicim==ParcacikBicimi.Toz &&
+            t.parcaciklar[0].gecikme<=0f;
+
         sealed class Havuz
         {
             public EfektTanimi T;
@@ -41,6 +48,7 @@ namespace Korant.Savas.Efekt
         sealed class Ornek
         {
             public int Kimlik, Havuz;
+            public int TozKaresi, TozAdedi;
             public long Sira;
             public GameObject Kok;
             public ParticleSystem[] Serit;
@@ -214,6 +222,11 @@ namespace Korant.Savas.Efekt
                 bool duman = k.bicim == ParcacikBicimi.Toz;
                 o.Parcacik[i] = SistemKur(go.transform, "parcacik_" + k.bicim, duman ? katalog.dumanMalzemesi : katalog.parcacikMalzemesi, false, out o.ParcacikR[i]);
                 ParcacikAyarla(o.Parcacik[i], o.ParcacikR[i], k);
+                if (SadeToz(t))
+                {
+                    var ana = o.Parcacik[i].main;
+                    ana.maxParticles = HavuzBoyutu.ParcacikTavani(k.sayi, 1.5f, TozGrubu);
+                }
             }
             if (t.MermiVar)
             {
@@ -470,6 +483,28 @@ namespace Korant.Savas.Efekt
             var h = _havuzlar[g.Tanim];
             if (h.T == null || h.Ornekler.Length == 0) return 0f;
 
+            // Aynı karedeki giriş tozları dünya koordinatlarında çıkar.
+            // Her ayakta ayrı yayım yap, önceki askerin tozunu erken silme.
+            // Boss şeridi, ışık ve gecikmeli katmanlar kendi örneğini alır.
+            bool toz = anahtar==EfektAnahtarlari.Giris && kaynakBirim==null &&
+                hedefBirim!=null && !g.RenkVar && SadeToz(h.T);
+            if (toz)
+            {
+                for (int i=0;i<h.Ornekler.Length;i++)
+                {
+                    var e=_ornekler[h.Ornekler[i]];
+                    if (!e.Etkin || e.TozAdedi==0 || e.TozKaresi!=Time.frameCount || e.TozAdedi>=TozGrubu) continue;
+                    e.Hedef=hedefBirim;
+                    e.HedefKok=hedefBirim.transform.position;
+                    e.HedefBoy=hedefBirim.Boy;
+                    e.Cagri=baglamNoktasi;
+                    e.Siddet=siddet>0f?siddet:1f;
+                    ParcacikYay(e,0,h.T.parcaciklar[0]);
+                    e.TozAdedi++;
+                    return e.Bitis;
+                }
+            }
+
             // Havuzdan boş örnek; yoksa bu tanımın en eski örneği yeniden kullanılır (yeni nesne yok)
             Ornek o = null, enEski = null;
             for (int i = 0; i < h.Ornekler.Length; i++)
@@ -487,6 +522,8 @@ namespace Korant.Savas.Efekt
             while ((yer = _butce.YerAc()) >= 0) EnEskiyiBitir(yer);
 
             var t = h.T;
+            o.TozAdedi = toz ? 1 : 0;
+            o.TozKaresi = Time.frameCount;
             o.Kaynak = kaynakBirim;
             o.Hedef = hedefBirim;
             o.Cagri = baglamNoktasi;

@@ -185,6 +185,9 @@ namespace Korant.Savas.Kamera
             _enBoy = EnBoy;
             int n = 0;
             _birimSayisi = savas?.Birimler.Count ?? 0;
+            _anit = false;
+            _takimNoktalari = 0;
+            int sol=0, sag=0;
             if (savas != null)
             {
                 var b = savas.Birimler;
@@ -192,9 +195,21 @@ namespace Korant.Savas.Kamera
                 {
                     var u = b[i];
                     if (u == null || !u.Sahnede) continue;
-                    n += KadrajNoktalari.BirimEkle(_noktalar, n, V(u.YuvaKonumu), u.Boy, 0.45f);
+                    var yuva=V(u.YuvaKonumu);
+                    n += KadrajNoktalari.BirimEkle(_noktalar, n, yuva, u.Boy, 0.45f);
+                    if (u.Taraf=='N') _anit=true;
+                    else
+                    {
+                        if (u.Taraf=='A') sol++;
+                        if (u.Taraf=='B') sag++;
+                        // Yakın çekimde ön sıranın beli ve arka sıranın başı
+                        // sabit HUD alanlarının içinde kaybolmasın.
+                        _takimNoktalari+=KadrajNoktalari.BirimEkle(_takim,_takimNoktalari,
+                            yuva+Vek3.Yukari*(.32f*u.Boy),.65f*u.Boy,.28f);
+                    }
                 }
             }
+            if(sol<3 || sag<3) _takimNoktalari=0;
             // Dolu sahnede asgari stüdyo kutusu boş arka sıraları kadraja taşımasın.
             if (n == 0)
             {
@@ -205,7 +220,7 @@ namespace Korant.Savas.Kamera
             }
             var aci = kadraj;
             aci.altPay = Mathf.Max(aci.altPay,.29f);
-            aci.ustPay = Mathf.Max(aci.ustPay,.155f);
+            aci.ustPay = Mathf.Max(aci.ustPay,_anit ? .285f : .155f);
             aci.fovEnAz = Mathf.Min(aci.fovEnAz,17f);
             // Genel çekimde küçük grup da takımın arkasından görülür.
             var yon = tabanKonum - tabanBakis;
@@ -258,6 +273,9 @@ namespace Korant.Savas.Kamera
         }
 
         int _birimSayisi;
+        int _takimNoktalari;
+        bool _anit;
+        readonly Vek3[] _takim = new Vek3[128];
 
         void LateUpdate()
         {
@@ -286,12 +304,12 @@ namespace Korant.Savas.Kamera
                 {
                     var cift = OdakHesabi.Ikili(_genel, _enBoy, kadraj, a, taraf,
                         V(_odak.transform.position), _odak.Boy, V(_hedef.transform.position), _hedef.Boy, _noktalar);
-                    Koy(odakKamera, cift.Konum, cift.Bakis, cift.Fov);
+                    OdakKoy(cift.Konum,cift.Bakis);
                 }
                 else
                 {
                     OdakHesabi.Hesapla(_genel.Konum, _genel.Bakis, V(_odak.Nokta(BaglantiNoktasi.Gogus).position), taraf, a, out var k, out var b);
-                    Koy(odakKamera, k, b, _genel.Fov);
+                    OdakKoy(k,b);
                 }
             }
             if (_kip == Kip.Zafer)
@@ -310,6 +328,22 @@ namespace Korant.Savas.Kamera
         }
 
 #if KORANT_CINEMACHINE
+        void OdakKoy(Vek3 konum,Vek3 bakis)
+        {
+            if (_takimNoktalari>0)
+            {
+                var alan=kadraj;
+                alan.fovEnAz=alan.fovEnCok=_genel.Fov;
+                alan.ustPay=Mathf.Max(alan.ustPay,_anit ? .285f : .165f);
+                alan.altPay=Mathf.Max(alan.altPay,.195f);
+                alan.yanOrtala=true;
+                var k=KadrajHesabi.Savas(konum,bakis,_enBoy,_takim,_takimNoktalari,alan);
+                konum=k.Konum;
+                bakis=k.Bakis;
+            }
+            Koy(odakKamera,konum,bakis,_genel.Fov);
+        }
+
         static void Koy(CinemachineCamera c, Vek3 konum, Vek3 bakis, float fov)
         {
             if (c == null) return;
