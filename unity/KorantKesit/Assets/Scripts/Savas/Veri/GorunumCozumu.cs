@@ -186,6 +186,7 @@ namespace Korant.Savas
             + "|" + (Tanim != null ? Tanim.HavuzAnahtari : "-")
             + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + ColorUtility.ToHtmlStringRGB(IkincilRenk)
             + SavasZirhi.Anahtar(Zirh)
+            + SavasGorunusu.Anahtar(Zirh?.gorunus)
             + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
     }
 }

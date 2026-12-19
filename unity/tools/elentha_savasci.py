@@ -312,6 +312,9 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                 g['meshes'].append(bicim)
         if izci:disler(g,write,kaynaklar[2]['skin'])
         if ocak:bas_ekle(g,source,read,write,view,OUTPUT.with_name('KragmirSavasci.glb'))
+    if body=='paladin':
+        from Modeller.muhafiz import pelerin
+        pelerin(g,write,view,sancak=True)
     target = {n['name']:i for i,n in enumerate(g['nodes'])}
     actions=[('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
                       ('hit','Korant_Vurulma'),('death','Korant_Olum'),('victory','agree')]

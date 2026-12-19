@@ -130,12 +130,13 @@ namespace Korant.Savas
             _pivot = pivot;
             _model = model;
             _canCapasi = canCapasi;
-            if(cozum.Sinif.Adres=="modeller/KragmirMuhafiz.glb" && model)
+            // Kısa kılıç düzeninde Sinif.Adres boş kalır. Pelerinli gövdeyi gerçek ağından bul.
+            if(model && (cozum.Sinif.Adres=="modeller/KragmirMuhafiz.glb" || cozum.Sinif.Adres==ElDonanimi.Elentha || cozum.Donanim!=null))
             {
                 foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
                 {
                     var m=r.sharedMesh;
-                    if(!m || m.name!="Kor_Pelerin" || m.blendShapeCount==0)continue;
+                    if(!m || (m.name!="Kor_Pelerin" && m.name!="Sancak_Pelerin") || m.blendShapeCount==0)continue;
                     _pelerin=r;
                     _pelerinTam=m.GetBlendShapeFrameWeight(0,0);
                     break;

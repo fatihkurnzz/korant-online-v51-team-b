@@ -33,7 +33,10 @@ def bol(body,mesh,skin,nodes,attr,inds,ibm):
         # Yüz Head_Hands üzerindedir. Aynı kapüşon kumaşında yüz ve
         # göğüs malzemesi arasında zikzak bir sınır oluşturma.
         sinif[yuz]=yuvalar.index('chest')
-    if body=='archer' and ('Eyes' in mesh or 'Clothes' in mesh):sinif[:]=0
+    # Body_MAT başın yanı sıra pazu ve önkol derisini de taşıyor.
+    # Kaynak bunları Eyelashes adıyla saklıyor. Zırh kademesi teni boyamasın.
+    if body=='archer' and mesh in ('Erika_Archer_Eyes_Mesh','Erika_Archer_Clothes_Mesh','Erika_Archer_Eyelashes_Mesh'):
+        sinif[:]=0
     # Aynı konumun UV ve normal dikişi yüzünden birden çok kopyası olabilir.
     # Başka yuvaya dokunan tüm kopyaları sabit bırak.
     _,g=np.unique(np.round(p,5),axis=0,return_inverse=True)

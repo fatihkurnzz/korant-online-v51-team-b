@@ -17,7 +17,7 @@ def boya(g):
     return len(g['materials']) - 1
 
 
-def dokuma(g, blok):
+def dokuma(g, blok, sancak=False):
     """Pelerin UV alanında çözgü, atkı ve kor sırması. Tek malzeme ve çizim."""
     import struct
     import zlib
@@ -43,18 +43,30 @@ def dokuma(g, blok):
     boya = np.array([141.,26.,36.]) * parlaklik[:,:,None]
     boya[ic<.115]=np.array([209.,59.,15.])*(1-ic[ic<.115,None]*3)
     boya[metal]=np.array([224.,151.,78.])*(.68+.2*lif[metal,None]+.21*asinti[metal,None])
+    if sancak:
+        # Güneşli mavi sancak. UV en boy oranı 1:2.
+        r = np.hypot(a, 3.64*(v-.403))
+        aci = np.arctan2(3.64*(v-.403), 2*u-1)
+        kol = np.cos(12*aci)*.5+.5
+        isin = (.14+.39*kol**4)*(.79+.21*np.cos(4*aci)**2)
+        altin = (r<isin) | (np.abs(r-.178)<.012) | (np.abs(r-.208)<.004)
+        altin |= serit|dugum|alt | (np.abs(v-.938)<.009)
+        altin |= (np.abs(.039*np.cos(10*pi*u)+v-.831)<.006)&(a<.86)
+        boya = np.array([24.,64.,144.])*parlaklik[:,:,None]
+        boya[altin]=np.array([253.,195.,92.])*(.71+.11*lif[altin,None]+.19*asinti[altin,None])
+        boya[r<.094]=np.array([255.,232.,182.])
     piksel = np.clip(np.rint(boya),0,255).astype('uint8')
     def kesim(k,b):
         return struct.pack('>I',len(b))+k+b+struct.pack('>I',zlib.crc32(k+b))
     ham = b''.join(b'\x00'+satir.tobytes() for satir in piksel)
     veri = b'\x89PNG\r\n\x1a\n'+kesim(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))
     veri += kesim(b'IDAT',zlib.compress(ham,9))+kesim(b'IEND',b'')
-    g['images'].append(dict(name='Kor_Dokuma',mimeType='image/png',bufferView=blok(veri)))
+    g['images'].append(dict(name='Sancak_Dokuma' if sancak else 'Kor_Dokuma',mimeType='image/png',bufferView=blok(veri)))
     g['textures'].append(dict(source=len(g['images'])-1))
     return dict(index=len(g['textures'])-1)
 
 
-def pelerin(g, yaz, blok):
+def pelerin(g, yaz, blok, sancak=False):
     kemikler = [g['nodes'][i]['name'].split(':')[-1] for i in g['skins'][0]['joints']]
     sirt, bel, kalca = [kemikler.index(k) for k in ('Spine2','Spine1','Hips')]
     # Yükseklik, yarı genişlik, arka yüz, kıvrım, bel ve kalça ağırlığı.
@@ -98,6 +110,13 @@ def pelerin(g, yaz, blok):
             sarkma = max(0.,min(1.,(-y+.03)/.22))
             arka = z+(.045-.046*aciklik)*u*u-pile*dalga
             if i: arka -= .025*aciklik + .079*sarkma
+            if sancak:
+                # Sancak muhafızının omzu daha alçak, beli daha ince.
+                # Kaskın alt kenarında kısa tutulmuş iç dikiş.
+                x *= .95
+                asagi = .714 + (asagi-.895)*.948
+                arka = .88*arka-.017
+                if i==0:arka += .036
             positions.append((x,asagi,arka))
             joints.append((sirt,bel,kalca,0))
             agirlik.append((max(0.,1-wb-wk),wb,wk,0.))
@@ -123,9 +142,9 @@ def pelerin(g, yaz, blok):
         a = yaz(dizi, 'VEC'+str(len(dizi[0])), 'H' if ad=='JOINTS_0' else 'f', ad=='POSITION')
         g['bufferViews'][g['accessors'][a]['bufferView']]['target']=34962
         attrs[ad]=a
-    kumas = dokuma(g,blok)
+    kumas = dokuma(g,blok,sancak)
     mal = len(g['materials'])
-    g['materials'].append(dict(name='Kor_Sirma',doubleSided=True,
+    g['materials'].append(dict(name='Sancak_Sirma' if sancak else 'Kor_Sirma',doubleSided=True,
         emissiveTexture=kumas,emissiveFactor=[.083,.067,.047],
         pbrMetallicRoughness=dict(baseColorTexture=kumas,metallicFactor=.04,roughnessFactor=.84)))
     idx = yaz([(j,) for t in ucgenler for j in t],'SCALAR','H')
@@ -135,7 +154,7 @@ def pelerin(g, yaz, blok):
     fark=[]
     for j,(x,y,z) in enumerate(positions):
         u = (j%(aralik+1))*2/aralik-1
-        ust = min(1.,max(0.,(.895-y)/.135))
+        ust = min(1.,max(0.,((.714 if sancak else .895)-y)/.135))
         etek = min(1.,max(0.,(.18-y)/.32))
         dalga = sin(u*2*pi+y*4)
         fark.append((etek*(.041+.023*dalga),etek*(.075+.014*dalga),
@@ -144,8 +163,9 @@ def pelerin(g, yaz, blok):
     g['bufferViews'][g['accessors'][kabar]['bufferView']]['target']=34962
     parcalar = [dict(attributes=attrs,indices=idx,material=mal,targets=[dict(POSITION=kabar)])]
     g['scenes'][0]['nodes'].append(len(g['nodes']))
-    g['nodes'].append(dict(name='Kor_Pelerin',mesh=len(g['meshes']),skin=0))
-    g['meshes'].append(dict(name='Kor_Pelerin',primitives=parcalar,weights=[0.],extras=dict(targetNames=['Savrulma'])))
+    ad='Sancak_Pelerin' if sancak else 'Kor_Pelerin'
+    g['nodes'].append(dict(name=ad,mesh=len(g['meshes']),skin=0))
+    g['meshes'].append(dict(name=ad,primitives=parcalar,weights=[0.],extras=dict(targetNames=['Savrulma'])))
 
 
 def cene(dizi):

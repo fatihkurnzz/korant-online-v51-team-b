@@ -215,8 +215,10 @@ namespace Korant.Savas
 
             if (!ilkel && adres==ElDonanimi.Kragmir) OmuzPlakasi.Bagla(model,sagKol,solKol);
             if (!ilkel && dokulu && !t.Prefab) SinifOmzu.Kur(model,adres,c.Sinif.Meslek,malzemeler);
+            if (!ilkel && dokulu && !t.Prefab) SavasCubbesi.Kur(model,adres,c.Sinif.Meslek,malzemeler);
             if (!ilkel && dokulu && c.Zirh!=null && !t.Prefab)
                 SavasZirhi.Giy(model,bas,c.Zirh,adres,malzemeler);
+            if (!ilkel && dokulu && !t.Prefab) SavasGorunusu.Uygula(model,adres,c.Zirh?.gorunus,malzemeler);
 
             // ---- bağlantı noktaları ----
             var noktalar = new Transform[BaglantiNoktalari.Sayi];

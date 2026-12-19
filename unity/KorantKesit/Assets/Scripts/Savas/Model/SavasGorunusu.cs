@@ -1,0 +1,85 @@
+using System;
+using System.Collections.Generic;
+using Korant.Motor;
+using UnityEngine;
+
+namespace Korant.Savas
+{
+    // Donanım değişmeden kahraman değişebilir. Bir önceki kahramanın boyalı
+    // malzemeleri yeni karaktere verilmesin. Ad ve oyuncu kimliği bu anahtara girmez.
+    static class SavasGorunusu
+    {
+        static bool Renk(string s,out Color c)
+        {
+            c=Color.white;
+            return s!=null && s.Length==7 && s[0]=='#' && ColorUtility.TryParseHtmlString(s,out c);
+        }
+
+        static string Kod(string s)=>Renk(s,out var c)?ColorUtility.ToHtmlStringRGB(c):"-";
+
+        internal static string Anahtar(KarakterGorunusu g)
+            =>g==null?"":"|g:"+Kod(g.skin)+"/"+Kod(g.hairColor)+"/"+Kod(g.eyeColor);
+
+        internal static void Uygula(Transform model,string adres,KarakterGorunusu g,List<Material> sahip)
+        {
+            if(g==null)return;
+            bool orgu=adres=="modeller/KragmirOrgu.glb";
+            bool ocak=orgu || adres==ElDonanimi.Kragmir;
+            bool erika=adres=="modeller/ElenthaAvci.glb";
+            bool avci=adres=="modeller/KragmirAvci.glb";
+            bool sifa=adres=="modeller/ElenthaSifaci.glb";
+            bool muhafiz=adres=="modeller/KragmirMuhafiz.glb";
+            if(!ocak && !erika && !avci && !sifa && !muhafiz)return;
+            Color Ton(string secim,string ilk,float sinir)
+            {
+                if(!Renk(secim,out var hedef)||!Renk(ilk,out var taban))return Color.white;
+                float Deger(float a,float b)=>Mathf.Clamp(a/Mathf.Max(.05f,b),.19f,sinir);
+                return new Color(Deger(hedef.r,taban.r),Deger(hedef.g,taban.g),Deger(hedef.b,taban.b));
+            }
+            var ten=Ton(g.skin,ocak||avci||muhafiz?"#7f9a5a":"#e2b48c",1.75f);
+            var sac=Ton(g.hairColor,"#1e1a16",4f);
+            var goz=Ton(g.eyeColor,ocak?"#c9a23a":"#4a6a8a",3f);
+            var boyalar=new Dictionary<(Material,string),Material>();
+            foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!r.sharedMesh)continue;
+                var ad=r.sharedMesh.name;
+                bool Ad(string k)=>ad==k || r.name==k || ad.StartsWith(k+"_",StringComparison.Ordinal);
+                var mal=r.sharedMaterials;
+                bool degisti=false;
+                for(int i=0;i<mal.Length;i++)
+                {
+                    var m=mal[i];
+                    if(!m)continue;
+                    // Aynı GLB'de birden çok ilkel aynı düğümde olabilir.
+                    // Gözün metal kenarı, örgünün bağları ve kaş boyası korunur.
+                    bool Mat(string k)=>m.name.StartsWith(k,StringComparison.Ordinal);
+                    var (bolge,ton)=true switch
+                    {
+                        _ when ocak && Mat("Örgü") && (Ad("Orgu")||Ad("Ocak_Orgu"))=>("Saç",sac),
+                        _ when ocak && Mat("Köz") && (Ad("Goz")||Ad("Ocak_Goz"))=>("Göz",goz),
+                        _ when ocak && (Mat("Kragmir")||Mat("Deri"))=>("Ten",ten),
+                        _ when adres==ElDonanimi.Kragmir && (Ad("Kol")||Ad("Pazu"))=>("Ten",ten),
+                        _ when muhafiz && Mat("Ocak_Zeytin")=>("Ten",ten),
+                        _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
+                        _ when (avci||sifa) && Ad("Head_Hands")=>("Ten",ten),
+                        _ when (erika||orgu) && Mat("Body_MAT")=>("Ten",ten),
+                        _ => ("",Color.white)
+                    };
+                    if(ton==Color.white)continue;
+                    if(!boyalar.TryGetValue((m,bolge),out var ornek))
+                    {
+                        ornek=new Material(m){name=bolge+" / "+m.name};
+                        SavasMalzemeleri.RenkVer(ornek,SavasMalzemeleri.RenkOku(m)*ton);
+                        if(ornek.HasProperty("emissiveFactor"))
+                            ornek.SetColor("emissiveFactor",ornek.GetColor("emissiveFactor")*ton);
+                        sahip.Add(ornek);
+                        boyalar.Add((m,bolge),ornek);
+                    }
+                    mal[i]=ornek;degisti=true;
+                }
+                if(degisti)r.sharedMaterials=mal;
+            }
+        }
+    }
+}

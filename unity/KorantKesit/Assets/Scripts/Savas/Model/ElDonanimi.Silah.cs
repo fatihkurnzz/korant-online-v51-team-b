@@ -9,6 +9,12 @@ namespace Korant.Savas
 
         static Mesh SilahAgi(string tur,string taban=null) => tur switch
         {
+            "mace" when taban=="s:tirpan" => DusmanSilahi.Olustur("sertTirpan"),
+            "mace" when taban=="w:mace:0" => DusmanSilahi.Olustur("agacTopuz"),
+            "club" when taban=="w:mace2:0" => DusmanSilahi.Olustur("buyukTokmak"),
+            "spear" when taban=="w:spear:0" => DusmanSilahi.Olustur("kisaMizrak"),
+            "staff" when taban=="w:staff:0:1" => DusmanSilahi.Olustur("talim"),
+            "axe" when taban=="w:axe1:0" => DusmanSilahi.Olustur("tasBalta"),
             "sword" => KisaKilic.Olustur(),
             "dagger" => KisaKilic.Hancer(SavasParcasi.Bul(taban).Tur=="jamadar",taban=="s:hancer"),
             "sword2" => KisaKilic.Olustur(true),

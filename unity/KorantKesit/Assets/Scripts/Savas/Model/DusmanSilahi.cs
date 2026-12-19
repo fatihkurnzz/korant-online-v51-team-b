@@ -51,103 +51,322 @@ namespace Korant.Savas
             bool mizrak=tur=="spear";
             float dip=asa?-.51f:mizrak?-.42f:uzun?-.29f:-.155f;
             float h=asa?.91f:mizrak?.976f:uzun?1.03f:topuz?.57f:.69f;
-            Sap(dip-.047f,0,dip,.039f,2);
-            Sap(dip,.039f,dip+.021f,.026f,1);
-            Sap(dip+.021f,.026f,.121f,.021f,3);
-            Sap(.121f,.021f,.132f,.032f,2);
-            Sap(.132f,.032f,.158f,.032f,1);
-            Sap(.158f,.032f,.17f,.023f,2);
-            // Sapın tunç boğumları ve kabza sargısı gövdenin bir parçası.
-            for(int i=0;i<6;i++)
+            void TasBalta()
             {
-                float y=.17f+(h-.28f)*i/6;
-                float son=.17f+(h-.28f)*(i+1)/6;
-                float r=.023f+.007f*i/6;
-                int m=i%3==0?2:1;
-                Sap(y,r,y+.004f,r+.004f,m);
-                Sap(y+.004f,r+.004f,y+.011f,r+.004f,m);
-                Sap(y+.011f,r+.004f,y+.014f,r,m);
-                Sap(y+.014f,r,son,.023f+.007f*(i+1)/6,3);
+                // F11. Çakmaktaşının küt sırtı ve yontulmuş tek ağzı.
+                // Sapın kavrama ekseni ve temas uzaklığı sabit.
+                var hat=new (float x,float y,float z)[]{
+                    (-.109f,-.024f,.018f),(-.086f,-.05f,.026f),(-.021f,-.048f,.031f),
+                    (.053f,-.052f,.035f),(.098f,-.072f,.029f),(.149f,-.119f,.019f),
+                    (.179f,-.136f,.008f),(.196f,-.107f,.004f),(.203f,-.068f,.003f),
+                    (.213f,-.032f,.002f),(.211f,.007f,.003f),(.218f,.039f,.002f),
+                    (.202f,.077f,.003f),(.184f,.117f,.005f),(.17f,.133f,.006f),
+                    (.134f,.105f,.019f),(.096f,.089f,.026f),(.056f,.065f,.03f),
+                    (.007f,.054f,.033f),(-.033f,.049f,.03f),(-.073f,.042f,.026f),
+                    (-.096f,.025f,.019f),(-.115f,.004f,.017f)};
+                Vector3 Tas(int i,int taraf,int s)
+                {
+                    var (x,y,z)=hat[i%hat.Length];
+                    float k=s==0?1:s==1?.79f:.43f;
+                    float r=s==0?z:s==1?z*.53f+.017f+(i*7%5)*.0015f:.039f+(i*11%7)*.001f;
+                    return new Vector3(.051f+(x-.051f)*k,h+y*k,taraf*r);
+                }
+                for(int i=0;i<hat.Length;i++)
+                {
+                    int j=(i+1)%hat.Length;
+                    Dort(Tas(i,-1,0),Tas(j,-1,0),Tas(j,1,0),Tas(i,1,0),i>=6&&i<14?0:1);
+                    for(int k=0;k<2;k++)
+                    {
+                        int m=k==0 && i>=6 && i<14?0:1;
+                        Dort(Tas(i,1,k),Tas(j,1,k),Tas(j,1,k+1),Tas(i,1,k+1),m);
+                        Dort(Tas(i,-1,k),Tas(i,-1,k+1),Tas(j,-1,k+1),Tas(j,-1,k),m);
+                    }
+                    Yuz(Tas(i,1,2),Tas(j,1,2),new Vector3(.051f,h,.048f),1);
+                    Yuz(Tas(i,-1,2),new Vector3(.051f,h,-.048f),Tas(j,-1,2),1);
+                }
+                Sap(-.176f,0,-.169f,.036f,3);
+                Sap(-.169f,.036f,-.121f,.025f,3);
+                Sap(-.121f,.025f,.14f,.022f,3);
+                Sap(.14f,.022f,h-.114f,.029f,3);
+                Sap(h-.114f,.029f,h-.084f,.043f,3);
+                Sap(h-.084f,.043f,h+.085f,.044f,3);
+                Sap(h+.085f,.044f,h+.101f,.034f,3);
+                Sap(h+.101f,.034f,h+.103f,0,2);
+                for(int i=0;i<6;i++)
+                {
+                    float y=h+(i>=3?.059f:-.104f)+(i%3)*.012f;
+                    Sap(y,.035f,y+.004f,.048f,2);
+                    Sap(y+.004f,.048f,y+.01f,.046f,2);
+                    Sap(y+.01f,.046f,y+.012f,.036f,2);
+                }
+                for(int s=-1;s<=1;s+=2)
+                for(int k=-1;k<=1;k+=2)
+                {
+                    Vector3 Bag(float f,float bord,float d=0)
+                    {
+                        float x=k*(f-.5f)*.095f+bord*.011f;
+                        float z=.051f-.029f*Mathf.Pow(2*f-1,4)+(k==1?.007f:0);
+                        return new Vector3(x,h-.084f+.161f*f,s*(z-d));
+                    }
+                    for(int i=0;i<12;i++)
+                    {
+                        float a=i/12f,b=(i+1)/12f;
+                        Dort(Bag(a,-s),Bag(a,s),Bag(b,s),Bag(b,-s),2);
+                        Dort(Bag(a,s),Bag(a,s,.005f),Bag(b,s,.005f),Bag(b,s),3);
+                        Dort(Bag(a,-s),Bag(b,-s),Bag(b,-s,.005f),Bag(a,-s,.005f),3);
+                        Dort(Bag(a,-s,.005f),Bag(b,-s,.005f),Bag(b,s,.005f),Bag(a,s,.005f),3);
+                    }
+                }
             }
-            Sap(h-.11f,.03f,h-.084f,.048f,2);
-            if(asa)
+            // F10 ve F16–19. Yerel y ekseni avuç ortasından geçer.
+            // Tokmağın başı sapı kesen tek bir yatay torna yüzeyidir.
+            void Profil(params (float y,float r,int m)[] p)
             {
-                Sap(h-.084f,.048f,h-.038f,.037f,1);
-                Sap(h-.038f,.037f,h,.062f,2);
-                Sap(h,.062f,h+.018f,.079f,2);
-                Sap(h+.018f,.079f,h+.04f,.038f,1);
-                Sap(h+.04f,.038f,h+.13f,.08f,4);
-                Sap(h+.13f,.08f,h+.255f,0,4);
+                for(int i=1;i<p.Length;i++)Sap(p[i-1].y,p[i-1].r,p[i].y,p[i].r,p[i].m);
             }
-            else if(mizrak)
-            {
-                Sap(h-.084f,.048f,h-.052f,.029f,1);
-                Sap(h-.052f,.029f,h-.04f,.039f,2);
-                Sap(h-.04f,.039f,h+.015f,.026f,1);
-                Sap(h+.015f,.026f,h+.241f,0,0);
-            }
-            else if(topuz)
-            {
-                Sap(h-.084f,.048f,h-.069f,.065f,2);
-                Sap(h-.069f,.065f,h-.043f,.074f,1);
-                Sap(h-.043f,.074f,h-.032f,.079f,2);
-                Sap(h-.032f,.079f,h+.034f,.078f,1);
-                Sap(h+.034f,.078f,h+.048f,.075f,2);
-                Sap(h+.048f,.075f,h+.079f,.064f,1);
-                Sap(h+.079f,.064f,h+.095f,.053f,2);
-                Sap(h+.095f,.053f,h+.102f,.034f,1);
-                Sap(h+.102f,.034f,h+.18f,0,0);
-            }
-            else
-            {
-                Sap(h-.084f,.048f,h+.079f,.049f,1);
-                Sap(h+.079f,.049f,h+.096f,.043f,2);
-                Sap(h+.096f,.043f,h+.16f,0,0);
-            }
-            // Kesici ağız, omurga ve koyu yanaklar kapalı kesitlerle birleşir.
-            void Kanat(int adet,(float mesafe,float alt,float sirt,float ust,float kalinlik)[] kesit)
+            void Kayis(float alt,float ust,float r,int adet)
             {
                 for(int j=0;j<adet;j++)
                 {
-                    var r=Quaternion.Euler(0,360f*j/adet,0);
-                    Vector3 Nokta(int i,int k)
-                    {
-                        var a=kesit[i];
-                        float y=k==0?a.alt:k==2?a.ust:a.sirt;
-                        return r*new Vector3(a.mesafe,h+y,k==1?a.kalinlik:k==3?-a.kalinlik:0);
-                    }
-                    for(int i=1;i<kesit.Length;i++)
-                        for(int k=0;k<4;k++)
-                            Dort(Nokta(i-1,k),Nokta(i,k),Nokta(i,(k+1)%4),Nokta(i-1,(k+1)%4),
-                                i==kesit.Length-1 ? 0 : i==1 ? 2 : 1);
-                    int son=kesit.Length-1;
-                    if(kesit[son].kalinlik>0f)
-                        Dort(Nokta(son,0),Nokta(son,3),Nokta(son,2),Nokta(son,1),0);
+                    float y=Mathf.Lerp(alt,ust,(float)j/adet);
+                    float b=Mathf.Lerp(alt,ust,(float)(j+1)/adet);
+                    Profil((y,r-.003f,3),(y+.003f,r,3),(b-.002f,r,3),(b,r-.003f,3));
                 }
             }
-            if(asa) Kanat(4,new[]{
-                (.029f,-.054f,-.02f,.002f,.012f),(.069f,-.022f,.016f,.055f,.019f),
-                (.111f,.04f,.086f,.192f,.015f),(.125f,.172f,.208f,.238f,.009f),
-                (.129f,.26f,.26f,.26f,0f)});
-            else if(mizrak) Kanat(2,new[]{
-                (.005f,-.018f,.005f,.252f,.024f),(.044f,-.028f,.023f,.163f,.016f),
-                (.064f,-.054f,.014f,.089f,.009f),(.078f,-.076f,.01f,.024f,0f)});
-            else if(tur=="mace") Kanat(6,new[]{
-                (.031f,-.064f,.015f,.091f,.017f),(.082f,-.106f,.013f,.107f,.02f),
-                (.116f,-.083f,.01f,.079f,.013f),(.135f,-.061f,.009f,.047f,.003f)});
-            else if(topuz) Kanat(6,new[]{
-                (.048f,-.067f,.004f,.072f,.021f),(.085f,-.079f,.007f,.083f,.027f),
-                (.096f,-.072f,.008f,.077f,.023f),(.107f,-.031f,.01f,.046f,.017f),
-                (.164f,.015f,.015f,.015f,0f)});
-            else if(uzun) Kanat(1,new[]{
-                (.032f,-.055f,.02f,.072f,.028f),(.092f,-.064f,.048f,.122f,.029f),
-                (.18f,-.026f,.066f,.132f,.023f),(.29f,-.018f,.048f,.11f,.021f),
-                (.41f,-.046f,.007f,.064f,.014f),(.53f,-.1f,-.067f,-.019f,.008f),
-                (.66f,-.19f,-.19f,-.19f,0f)});
-            else Kanat(2,new[]{
-                (.03f,-.038f,.006f,.052f,.025f),(.082f,-.046f,.009f,.069f,.032f),
-                (.119f,-.086f,.008f,.094f,.026f),(.173f,-.136f,.007f,.127f,.016f),
-                (.205f,-.154f,.008f,.14f,0f)});
+            void Talim()
+            {
+                bool miz=tur=="kisaMizrak";
+                float dipY=miz?-.42f:-.51f;
+                Profil((dipY,0,2),(dipY,.023f,2),(dipY+.008f,.026f,2),(dipY+.09f,.023f,2),
+                    (dipY+.095f,.018f,2),(.914f,.02f,3));
+                Kayis(miz?-.31f:-.15f,.167f,.025f,miz?16:11);
+                if(!miz)
+                {
+                    Profil((.907f,.019f,3),(.916f,.029f,2),(.926f,.029f,1),(.933f,.025f,2),
+                        (1.006f,.027f,2),(1.012f,.024f,1),(1.016f,0,2));
+                    return;
+                }
+                Kayis(.771f,.87f,.026f,5);
+                Profil((.87f,.021f,3),(.875f,.032f,1),(.893f,.032f,0),(.914f,.026f,1),
+                    (.95f,.016f,1),(.957f,0,0));
+                // Dört yüzlü sivri uç, merkezde sırt, iki yanda bilenmiş ağız.
+                for(int s=-1;s<=1;s+=2)
+                {
+                    var a=new Vector3(0,.91f,.019f*s);
+                    var b=new Vector3(.057f*s,.984f,0);
+                    var c=new Vector3(0,1.18f,0);
+                    var d=new Vector3(0,1.004f,.021f*s);
+                    var e=new Vector3(-.057f*s,.984f,0);
+                    Yuz(a,b,d,1);Yuz(b,c,d,0);Yuz(c,e,d,1);Yuz(e,a,d,0);
+                    Yuz(a,-Vector3.forward*(.038f*s)+a,b,1);
+                }
+            }
+            void AgacTopuz(bool buyuk)
+            {
+                float dipY=buyuk?-.197f:-.165f;
+                Profil((dipY,0,3),(dipY,.028f,2),(dipY+.012f,.033f,1),(dipY+.038f,.032f,1),
+                    (dipY+.051f,.023f,2),(.186f,.021f,3),(.29f,.026f,3));
+                Kayis(dipY+.054f,.18f,.028f,12);
+                if(buyuk)
+                {
+                    Profil((.29f,.026f,3),(.472f,.029f,3),(.485f,.036f,2),(.737f,.028f,3),(.74f,0,2));
+                    int ilk=v.Count;
+                    Profil((-.204f,0,3),(-.204f,.095f,3),(-.196f,.11f,3),
+                        (-.142f,.11f,3),(-.138f,.117f,0),(-.107f,.117f,1),(-.104f,.11f,0),
+                        (.104f,.11f,3),(.107f,.117f,0),(.138f,.117f,1),(.142f,.11f,0),
+                        (.196f,.11f,3),(.204f,.095f,3),(.204f,0,3));
+                    for(int k=ilk;k<v.Count;k++)
+                    {
+                        var a=v[k];
+                        v[k]=new Vector3(a.y,.615f-a.x,a.z);
+                    }
+                    return;
+                }
+                Profil((.29f,.026f,3),(.418f,.061f,3),(.447f,.072f,3),(.69f,.077f,3),
+                    (.709f,.068f,3),(.711f,0,3));
+                for(int i=0;i<3;i++)
+                {
+                    float y=.449f+.089f*i;
+                    float r=.08f+.002f*i;
+                    Profil((y,.07f,1),(y+.004f,r,0),(y+.047f,r,1),(y+.052f,.07f,0));
+                    for(int j=0;j<8;j++)
+                    {
+                        float aci=j*Mathf.PI/4;
+                        var u=new Vector3(Mathf.Cos(aci),0,Mathf.Sin(aci));
+                        var a=Vector3.Cross(u,Vector3.up)*.009f;
+                        var b=Vector3.up*.009f;
+                        var p=u*(r-.001f)+Vector3.up*(y+.025f);
+                        var k=p+u*.007f;
+                        Yuz(p+b,p+a,k,0);Yuz(p+a,p-b,k,0);Yuz(p-b,p-a,k,0);Yuz(p-a,p+b,k,0);
+                    }
+                }
+            }
+            void Tirpan()
+            {
+                Profil((-.17f,0,1),(-.17f,.031f,1),(-.14f,.031f,1),(-.13f,.023f,2),
+                    (.277f,.023f,3),(.282f,.031f,1),(.306f,.031f,1),(.311f,.024f,1),
+                    (.546f,.029f,3),(.553f,.037f,1),(.673f,.039f,1),(.68f,.026f,2),(.68f,0,3));
+                Kayis(-.125f,.235f,.028f,13);
+                const int n=16;
+                Vector3 Kil(int i,int s)
+                {
+                    float f=(float)i/n,k=1-f*f;
+                    float y=.617f-.205f*f*f;
+                    return new Vector3(.018f+.426f*f,
+                        y+(s==0?-.055f:s==2?.041f:-.023f)*k,(s==1?.018f:s==3?-.018f:0)*k);
+                }
+                for(int i=0;i<n;i++)
+                for(int j=0;j<4;j++)
+                    Dort(Kil(i,j),Kil(i+1,j),Kil(i+1,(j+1)%4),Kil(i,(j+1)%4),j==0||j==3?0:1);
+            }
+            if(tur=="tasBalta")TasBalta();
+            else if(tur=="talim" || tur=="kisaMizrak")Talim();
+            else if(tur=="agacTopuz" || tur=="buyukTokmak")AgacTopuz(tur=="buyukTokmak");
+            else if(tur=="sertTirpan")Tirpan();
+            else Metal();
+            void Metal()
+            {
+                Sap(dip-.047f,0,dip,.039f,2);
+                Sap(dip,.039f,dip+.021f,.026f,1);
+                Sap(dip+.021f,.026f,.121f,.021f,3);
+                Sap(.121f,.021f,.132f,.032f,2);
+                Sap(.132f,.032f,.158f,.032f,1);
+                Sap(.158f,.032f,.17f,.023f,2);
+                // Sapın tunç boğumları ve kabza sargısı gövdenin bir parçası.
+                for(int i=0;i<6;i++)
+                {
+                    float y=.17f+(h-.28f)*i/6;
+                    float son=.17f+(h-.28f)*(i+1)/6;
+                    float r=.023f+.007f*i/6;
+                    int m=i%3==0?2:1;
+                    Sap(y,r,y+.004f,r+.004f,m);
+                    Sap(y+.004f,r+.004f,y+.011f,r+.004f,m);
+                    Sap(y+.011f,r+.004f,y+.014f,r,m);
+                    Sap(y+.014f,r,son,.023f+.007f*(i+1)/6,3);
+                }
+                Sap(h-.11f,.03f,h-.084f,.048f,2);
+                if(asa)
+                {
+                    Sap(h-.084f,.048f,h-.038f,.037f,1);
+                    Sap(h-.038f,.037f,h,.062f,2);
+                    Sap(h,.062f,h+.018f,.079f,2);
+                    Sap(h+.018f,.079f,h+.04f,.038f,1);
+                    Sap(h+.04f,.038f,h+.13f,.08f,4);
+                    Sap(h+.13f,.08f,h+.255f,0,4);
+                }
+                else if(mizrak)
+                {
+                    Sap(h-.084f,.048f,h-.052f,.029f,1);
+                    Sap(h-.052f,.029f,h-.04f,.039f,2);
+                    Sap(h-.04f,.039f,h+.015f,.026f,1);
+                    Sap(h+.015f,.026f,h+.241f,0,0);
+                }
+                else if(topuz)
+                {
+                    Sap(h-.084f,.048f,h-.069f,.065f,2);
+                    Sap(h-.069f,.065f,h-.043f,.074f,1);
+                    Sap(h-.043f,.074f,h-.032f,.079f,2);
+                    Sap(h-.032f,.079f,h+.034f,.078f,1);
+                    Sap(h+.034f,.078f,h+.048f,.075f,2);
+                    Sap(h+.048f,.075f,h+.079f,.064f,1);
+                    Sap(h+.079f,.064f,h+.095f,.053f,2);
+                    Sap(h+.095f,.053f,h+.102f,.034f,1);
+                    Sap(h+.102f,.034f,h+.18f,0,0);
+                }
+                else
+                {
+                    Sap(h-.084f,.048f,h+.079f,.049f,1);
+                    Sap(h+.079f,.049f,h+.096f,.043f,2);
+                    Sap(h+.096f,.043f,h+.16f,0,0);
+                }
+                // Kesici ağız, omurga ve koyu yanaklar kapalı kesitlerle birleşir.
+                void Kanat(int adet,(float mesafe,float alt,float sirt,float ust,float kalinlik)[] kesit)
+                {
+                    for(int j=0;j<adet;j++)
+                    {
+                        var r=Quaternion.Euler(0,360f*j/adet,0);
+                        Vector3 Nokta(int i,int k)
+                        {
+                            var a=kesit[i];
+                            float y=k==0?a.alt:k==2?a.ust:a.sirt;
+                            return r*new Vector3(a.mesafe,h+y,k==1?a.kalinlik:k==3?-a.kalinlik:0);
+                        }
+                        for(int i=1;i<kesit.Length;i++)
+                            for(int k=0;k<4;k++)
+                                Dort(Nokta(i-1,k),Nokta(i,k),Nokta(i,(k+1)%4),Nokta(i-1,(k+1)%4),
+                                    i==kesit.Length-1 ? 0 : i==1 ? 2 : 1);
+                        int son=kesit.Length-1;
+                        if(kesit[son].kalinlik>0f)
+                            Dort(Nokta(son,0),Nokta(son,3),Nokta(son,2),Nokta(son,1),0);
+                    }
+                }
+                // Hilalin dış hattı bilenmiş tek kenarla biter. İki yüzdeki sarı
+                // sırma ve kök demiri aynı yüzeyin kesitleri, üst üste binen levha yok.
+                void Hilal()
+                {
+                    const int n=24;
+                    for(int kanat=-1;kanat<=1;kanat+=2)
+                    {
+                        Vector3 P(int j,int k,int yuz)
+                        {
+                            float u=(2f*j-n)/n;
+                            float a=Mathf.Abs(u);
+                            float omurga=1f-a*a*.63f;
+                            float yay=.224f-.082f*a*a-.009f*a*a*a*a;
+                            float tel=.018f*Mathf.Cos(2*Mathf.PI*u)*(1-a*a)-.025f*a*a;
+                            var (x,r,z)=k switch
+                            {
+                                0=>(.031f,.051f,.026f),
+                                1=>(.064f,.057f,.031f),
+                                2=>(.071f,.058f,.032f),
+                                3=>(.082f,.061f,.025f),
+                                4=>(.116f+tel*.68f,.088f,.022f),
+                                5=>(.124f+tel*.68f,.099f,.022f),
+                                6=>(yay*.798f,.143f,.017f),
+                                7=>(yay*.832f,.151f,.015f),
+                                8=>(yay*.885f,.162f,.013f),
+                                _=>(yay,.183f,0f)
+                            };
+                            return new Vector3(kanat*x,h+.004f+u*r*(u<0?1.055f:.98f),kanat*yuz*z*omurga);
+                        }
+                        for(int k=0;k<9;k++)
+                        {
+                            int m=k==8?0:k==1||k==4||k==6?2:1;
+                            for(int j=0;j<n;j++)
+                            {
+                                Dort(P(j,k,1),P(j,k+1,1),P(j+1,k+1,1),P(j+1,k,1),m);
+                                Dort(P(j,k,-1),P(j+1,k,-1),P(j+1,k+1,-1),P(j,k+1,-1),m);
+                            }
+                            Dort(P(0,k,-1),P(0,k+1,-1),P(0,k+1,1),P(0,k,1),2);
+                            Dort(P(n,k,1),P(n,k+1,1),P(n,k+1,-1),P(n,k,-1),2);
+                        }
+                    }
+                }
+                if(asa) Kanat(4,new[]{
+                    (.029f,-.054f,-.02f,.002f,.012f),(.069f,-.022f,.016f,.055f,.019f),
+                    (.111f,.04f,.086f,.192f,.015f),(.125f,.172f,.208f,.238f,.009f),
+                    (.129f,.26f,.26f,.26f,0f)});
+                else if(mizrak) Kanat(2,new[]{
+                    (.005f,-.018f,.005f,.252f,.024f),(.044f,-.028f,.023f,.163f,.016f),
+                    (.064f,-.054f,.014f,.089f,.009f),(.078f,-.076f,.01f,.024f,0f)});
+                else if(tur=="mace") Kanat(6,new[]{
+                    (.031f,-.064f,.015f,.091f,.017f),(.082f,-.106f,.013f,.107f,.02f),
+                    (.116f,-.083f,.01f,.079f,.013f),(.135f,-.061f,.009f,.047f,.003f)});
+                else if(topuz) Kanat(6,new[]{
+                    (.048f,-.067f,.004f,.072f,.021f),(.085f,-.079f,.007f,.083f,.027f),
+                    (.096f,-.072f,.008f,.077f,.023f),(.107f,-.031f,.01f,.046f,.017f),
+                    (.164f,.015f,.015f,.015f,0f)});
+                else if(uzun) Kanat(1,new[]{
+                    (.032f,-.055f,.02f,.072f,.028f),(.092f,-.064f,.048f,.122f,.029f),
+                    (.18f,-.026f,.066f,.132f,.023f),(.29f,-.018f,.048f,.11f,.021f),
+                    (.41f,-.046f,.007f,.064f,.014f),(.53f,-.1f,-.067f,-.019f,.008f),
+                    (.66f,-.19f,-.19f,-.19f,0f)});
+                else if(tur=="axe")Hilal();
+                else Kanat(2,new[]{
+                    (.03f,-.038f,.006f,.052f,.025f),(.082f,-.046f,.009f,.069f,.032f),
+                    (.119f,-.086f,.008f,.094f,.026f),(.173f,-.136f,.007f,.127f,.016f),
+                    (.205f,-.154f,.008f,.14f,0f)});
+            }
             var mesh=new Mesh{name="Savaş "+tur,subMeshCount=t.Length};
             mesh.SetVertices(v);
             for(int i=0;i<t.Length;i++)mesh.SetTriangles(t[i],i,false);

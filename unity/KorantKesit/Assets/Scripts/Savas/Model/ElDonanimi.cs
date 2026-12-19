@@ -216,7 +216,7 @@ namespace Korant.Savas
                 return true;
             }
             el.KilicMalzemeleri(sinif.SagParca.Tur=="sword2" ? "sword2" : sinif.Silah=="none" ? "sword" : sinif.Silah,sinif.Sag?.taban);
-            if(sinif.Silah=="staff" || sinif.SagParca.Tur=="sword2")
+            if((sinif.Silah=="staff" && sinif.Sag?.taban!="w:staff:0:1") || sinif.SagParca.Tur=="sword2")
             {
                 el.Boya(new Color32(69,182,226,255),.25f,.75f);
                 var tas=el.boyalar[4];
@@ -284,6 +284,19 @@ namespace Korant.Savas
                 el.SolKimlik=sinif.Sol.id;
                 el.SolArti=sinif.Sol.arti;
                 el.Sol.gameObject.SetActive(true);
+            }
+            if(sinif.Sag?.taban=="w:axe1:0" || sinif.Sol?.taban=="w:axe1:0")
+            {
+                // Taş ağza metal yansıması verme. Aynı eldeki diğer silahın
+                // ve kalkanın paylaşılan çeliğine dokunma.
+                int ilkTas=el.boyalar.Count;
+                el.Boya(new Color32(159,151,135,255),.02f,.21f);
+                el.Boya(new Color32(94,90,87,255),.03f,.16f);
+                el.Boya(new Color32(156,108,68,255),.01f,.26f);
+                el.Boya(new Color32(101,60,34,255),0,.19f);
+                var mal=el.boyalar.GetRange(ilkTas,4).ToArray();
+                if(sinif.Sag?.taban=="w:axe1:0")el.Sag.GetComponent<MeshRenderer>().sharedMaterials=mal;
+                if(sinif.Sol?.taban=="w:axe1:0")el.Sol.GetComponent<MeshRenderer>().sharedMaterials=mal;
             }
             return true;
         }
