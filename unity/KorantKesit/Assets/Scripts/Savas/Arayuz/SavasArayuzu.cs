@@ -579,6 +579,57 @@ namespace Korant.Savas.Arayuz
             _duyuru.Ac(durum, _ayarlar.jeton.zaman.duyuruSn);
         }
 
+        readonly Dictionary<string,Sprite> _kadroResimleri = new Dictionary<string,Sprite>();
+        readonly List<Texture2D> _kadroDokulari = new List<Texture2D>();
+
+        Sprite KadroResmi(int id)
+        {
+            if (!_gorunumler.TryGetValue(id,out var g) || !g || g.Sablon == null) return null;
+            // Yerel oyuncunun kendi renkleri ve yaratık portreleri her zaman öncelikli.
+            var hazir = PortreSaglayici?.Invoke(g);
+            if (hazir) return hazir;
+            var anit = g.Sablon.Taraf == 'N';
+            var sinif = g.Cozum.Sinif;
+            if (!anit && (!g.Sablon.Kahraman || sinif.Adres == null)) return null;
+            var ad = anit ? "sinir_aniti" : sinif.Halk+"_"+sinif.Meslek+"_"+sinif.Cins;
+            if (_kadroResimleri.TryGetValue(ad,out var resim)) return resim;
+
+            Texture2D doku = null;
+            if (anit) doku = Resources.Load<Texture2D>("KorantKadro/"+ad);
+            else
+            {
+                var kaynak = Resources.Load<TextAsset>("KorantFigur/"+ad);
+                if (kaynak)
+                {
+                    try
+                    {
+                        const int boy = 216;
+                        var rgba = KahramanResmi.KadroPortresi(kaynak.bytes,boy);
+                        doku = new Texture2D(boy,boy,TextureFormat.RGBA32,true,false)
+                            { name = ad, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
+                        _kadroDokulari.Add(doku);
+                        doku.SetPixelData(rgba,0);
+                        doku.Apply(true,true);
+                    }
+                    catch (Exception e) when (e is System.IO.InvalidDataException || e is System.IO.IOException)
+                    {
+                        Debug.LogWarning("Savaş portresi okunamadı " + ad);
+                    }
+                    finally { Resources.UnloadAsset(kaynak); }
+                }
+            }
+            if (doku) resim = Sprite.Create(doku,new Rect(0,0,doku.width,doku.height),
+                new Vector2(.5f,.5f),100f,0,SpriteMeshType.FullRect);
+            _kadroResimleri.Add(ad,resim);
+            return resim;
+        }
+
+        void OnDestroy()
+        {
+            foreach (var resim in _kadroResimleri.Values) if (resim) Destroy(resim);
+            foreach (var doku in _kadroDokulari) if (doku) Destroy(doku);
+        }
+
         void KartlariYaz(HudDegisiklik d)
         {
             if ((d & (HudDegisiklik.Oyuncu | HudDegisiklik.Can | HudDegisiklik.Mana)) != 0 && _oyuncuKarti != null)
@@ -587,7 +638,7 @@ namespace Korant.Savas.Arayuz
                 if (o != null)
                 {
                     if ((d & HudDegisiklik.Oyuncu) != 0)
-                        _oyuncuKarti.Kimlik(o.Ad, o.Seviye, PortreSaglayici != null && _gorunumler.TryGetValue(o.Id, out var og) ? PortreSaglayici(og) : null);
+                        _oyuncuKarti.Kimlik(o.Ad, o.Seviye, KadroResmi(o.Id));
                     _oyuncuKarti.Degerler(o.Can, o.CanMax, o.Mp, o.MpMax, _model.DusukCan(o));
                 }
             }
@@ -599,7 +650,7 @@ namespace Korant.Savas.Arayuz
                 if (h != null)
                 {
                     if ((d & (HudDegisiklik.Hedef | HudDegisiklik.Birimler)) != 0)
-                        _hedefKarti.Kimlik(h.Ad, h.Seviye, h.Boss, PortreSaglayici != null && _gorunumler.TryGetValue(h.Id, out var hg) ? PortreSaglayici(hg) : null);
+                        _hedefKarti.Kimlik(h.Ad, h.Seviye, h.Boss, KadroResmi(h.Id));
                     _hedefKarti.Degerler(h.Can, h.CanMax);
                 }
             }

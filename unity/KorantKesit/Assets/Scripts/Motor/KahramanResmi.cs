@@ -10,6 +10,45 @@ namespace Korant.Motor
     {
         public const int En=512, Boy=768;
         const int Ek=384;
+        static void Baslik(BinaryReader oku,string ad,bool ek,out float x,out float y,out float u,out float v)
+        {
+            if(oku.ReadUInt32()!=0x3152474b || oku.ReadUInt16()!=(ek?Ek:En)
+                || oku.ReadUInt16()!=(ek?Ek:Boy))
+                throw new InvalidDataException("Görünüş biçimi "+ad);
+            x=oku.ReadSingle(); y=oku.ReadSingle(); u=oku.ReadSingle(); v=oku.ReadSingle();
+        }
+
+        static void TamOku(Stream gzip,byte[] alan,string ad)
+        {
+            int i=0;
+            while(i<alan.Length)
+            {
+                int n=gzip.Read(alan,i,alan.Length-i);
+                if(n==0) throw new InvalidDataException("Eksik görünüş "+ad);
+                i+=n;
+            }
+        }
+
+        // Savaş kadrosu için tam beden ve renk maskelerini belleğe almadan göz hattını kes.
+        public static byte[] KadroPortresi(byte[] veri,int boyut)
+        {
+            if(boyut<1 || boyut>En) throw new ArgumentOutOfRangeException(nameof(boyut));
+            using var akim=new MemoryStream(veri,false);
+            using var gzip=new GZipStream(akim,CompressionMode.Decompress);
+            using var oku=new BinaryReader(gzip);
+            Baslik(oku,"portre",false,out float x,out float y,out float u,out float v);
+            int sol=Math.Max(0,Math.Min(En-boyut,(int)Math.Round((x+u)*.5f-boyut*.5f)));
+            int ust=Math.Max(0,Math.Min(Boy-boyut,(int)Math.Round((y+v)*.5f-boyut*.46f)));
+            var satir=new byte[En*4];
+            var kare=new byte[boyut*boyut*4];
+            for(int i=0;i<ust+boyut;i++)
+            {
+                TamOku(gzip,satir,"portre");
+                if(i>=ust) Buffer.BlockCopy(satir,sol*4,kare,(ust+boyut-1-i)*boyut*4,boyut*4);
+            }
+            return kare;
+        }
+
         sealed class Katman
         {
             public string Ad;
@@ -28,20 +67,8 @@ namespace Korant.Motor
                 using var akim=new MemoryStream(getir(ad),false);
                 using var gzip=new GZipStream(akim,CompressionMode.Decompress);
                 using var oku=new BinaryReader(gzip);
-                if(oku.ReadUInt32()!=0x3152474b || oku.ReadUInt16()!=(Maske==null?Ek:En)
-                    || oku.ReadUInt16()!=(Maske==null?Ek:Boy))
-                    throw new InvalidDataException("Görünüş biçimi "+ad);
-                X=oku.ReadSingle(); Y=oku.ReadSingle(); U=oku.ReadSingle(); V=oku.ReadSingle();
-                void Doldur(byte[] alan)
-                {
-                    int i=0;
-                    while(i<alan.Length)
-                    {
-                        int n=gzip.Read(alan,i,alan.Length-i);
-                        if(n==0) throw new InvalidDataException("Eksik görünüş "+ad);
-                        i+=n;
-                    }
-                }
+                Baslik(oku,ad,Maske==null,out X,out Y,out U,out V);
+                void Doldur(byte[] alan) => TamOku(gzip,alan,ad);
                 Doldur(Renk);
                 if(Maske!=null) Doldur(Maske);
                 if(gzip.ReadByte()!=-1) throw new InvalidDataException("Fazla görünüş verisi "+ad);
