@@ -77,6 +77,8 @@ namespace Korant.Savas
                     var durus=legacy.GetClip((ozelYaratik && !insansi) || adres == ElDonanimi.Kragmir ?"Korant_Bekleme":"idle");
                     if(durus) durus.SampleAnimation(legacy.gameObject,0);
                 }
+                if (insansi && adres=="modeller/KaraMuhafiz.glb")
+                    DusmanBasligi.Muhafiz(model,c.Anahtar,malzemeler);
                 if (insansi && adres=="modeller/Goblin.glb")
                     GoblinYuzu(model,c.Anahtar,malzemeler);
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);

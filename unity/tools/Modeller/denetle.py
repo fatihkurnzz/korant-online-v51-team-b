@@ -20,6 +20,10 @@ def read(model):
         a=g['accessors'][i]
         view=g['bufferViews'][a['bufferView']]
         width={'SCALAR':1,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+        if a['componentType']==5123 and a['type']=='SCALAR':
+            idx=view.get('byteOffset',0)+a.get('byteOffset',0)
+            check('byteStride' not in view and a.get('byteOffset',0)+2*a['count']<=view['byteLength'],'indis sınırı')
+            return np.frombuffer(data,'<u2',a['count'],idx)
         if a['componentType']==5121 and a['type']=='VEC4':
             idx=view.get('byteOffset',0)+a.get('byteOffset',0)
             return np.frombuffer(data,'u1',a['count']*4,idx).reshape(-1,4)
@@ -506,8 +510,16 @@ def savas_kaynagi():
         g,values=read(model)
         adim_ve_ten(model,g)
         if model=='KaraMuhafiz':
-            check(len(g['skins'])==len(g['meshes'])==len(g['meshes'][0]['primitives'])==1,
-                  'Muhafız tek çizim')
+            check(len(g['skins'])==1 and [m['name'] for m in g['meshes']]==['KaraMuhafiz_Govde','Kor_Pelerin']
+                  and all(len(m['primitives'])==1 for m in g['meshes']),
+                  'Muhafız gövdesi tek çizim, çıkarılabilen pelerin ayrı')
+            bez=g['meshes'][1]['primitives'][0]
+            indis=values(bez['indices'])
+            kose=values(bez['attributes']['POSITION'])
+            check(len(bez['targets'])==1 and len(indis)>0 and len(indis)%3==0 and indis.max()<len(kose)
+                  and values(bez['targets'][0]['POSITION']).shape==kose.shape
+                  and np.allclose(values(bez['attributes']['WEIGHTS_0']).sum(axis=1),1,atol=1e-6),
+                  'Muhafız pelerini eksik ağırlık veya hareket')
             parca=g['meshes'][0]['primitives'][0]
             check(g['accessors'][parca['attributes']['POSITION']]['count']==13191 and
                   g['accessors'][parca['indices']]['count']==33117,'Muhafız ağ boyutu')

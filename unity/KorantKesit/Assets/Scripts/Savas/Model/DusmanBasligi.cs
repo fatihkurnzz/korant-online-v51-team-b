@@ -25,11 +25,11 @@ namespace Korant.Savas
             "mob:black_guard" => new Tanim(Bicim.Siper,.052f,2,0x97553b),
             "mob:dark_knight" => new Tanim(Bicim.Boynuz,.141f,2,0x9e2118),
             "mob:dark_soldier" => new Tanim(Bicim.Migfer,.041f,0,0x865c38),
-            "mob:death_knight" => new Tanim(Bicim.BoynuzluTac,.186f,5,0x4bdacc),
+            "mob:death_knight" => new Tanim(Bicim.BoynuzluTac,.153f,5,0xdd3521),
             "mob:doom_knight" => new Tanim(Bicim.Kanat,.159f,3,0xc24128),
             "mob:doom_soldier" => new Tanim(Bicim.Ibik,.097f,4,0x953622),
             "mob:dread_knight" => new Tanim(Bicim.Boynuz,.115f,4,0xeda42f),
-            "mob:erlik" => new Tanim(Bicim.Tac,.187f,7,0xed5329),
+            "mob:erlik" => new Tanim(Bicim.Ibik,.073f,1,0xba311a),
             "mob:shadow_knight" => new Tanim(Bicim.Kanat,.126f,2,0x7e60b4),
             "mob:bugbear" => new Tanim(Bicim.Kafatasi,.136f,2,0xde8335),
             "mob:goblin_bouncer" => new Tanim(Bicim.Siper,.06f,2,0x9d5423),
@@ -48,6 +48,52 @@ namespace Korant.Savas
             // Trol ve Goblin kendi baş biçimlerini korur.
             _ => default
         };
+
+        // İskelet ve klipler ortak. Parlak pirinç üstündeki kaynak
+        // kabartmayı koru, deri ve sırmayı kimliğe göre ayır.
+        internal static void Muhafiz(Transform model,string id,List<Material> olusanlar)
+        {
+            var (plaka,sirma,kor)=id switch
+            {
+                "mob:death_knight" => (0x625e62u,0xc2aa7eu,0x280400u),
+                "mob:erlik" => (0x685f55u,0xb79966u,0x000000u),
+                "mob:dark_knight" => (0x494849u,0xceaa70u,0x000000u),
+                "mob:dark_soldier" => (0x948977u,0x807463u,0x000000u),
+                "mob:doom_knight" => (0x483c39u,0xe4682du,0xfe4403u),
+                "mob:doom_soldier" => (0x866760u,0xb28061u,0x420800u),
+                "mob:dread_knight" => (0x4c4346u,0xd0ad6bu,0x000000u),
+                "mob:shadow_knight" => (0x413c55u,0x998e8bu,0x422365u),
+                _ => (0x484952u,0x989798u,0x000000u)
+            };
+            var shader=Resources.Load<Shader>("KorantArazi/KaraCelik");
+            foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!r.sharedMesh)continue;
+                if(r.sharedMesh.name=="Kor_Pelerin")
+                {
+                    r.enabled=id is "mob:death_knight" or "mob:erlik" or "mob:dark_knight";
+                    if(!r.enabled || !r.sharedMaterial)continue;
+                    var kumas=new Material(r.sharedMaterial);
+                    SavasMalzemeleri.RenkVer(kumas,Renk(id=="mob:dark_knight"?0x343448u:id=="mob:erlik"?0xaa7168u:0xe6a294u));
+                    if(kumas.HasProperty("emissiveFactor"))kumas.SetColor("emissiveFactor",Color.black);
+                    r.sharedMaterial=kumas;
+                    olusanlar.Add(kumas);
+                    continue;
+                }
+                var m=r.sharedMaterial;
+                if(!shader || !shader.isSupported || !m || !m.HasProperty("baseColorTexture"))continue;
+                var boya=new Material(shader){name="Kara çelik / "+id};
+                boya.SetTexture("_BaseMap",m.GetTexture("baseColorTexture"));
+                boya.SetTextureScale("_BaseMap",m.GetTextureScale("baseColorTexture"));
+                boya.SetTextureOffset("_BaseMap",m.GetTextureOffset("baseColorTexture"));
+                if(m.HasProperty("normalTexture"))boya.SetTexture("_BumpMap",m.GetTexture("normalTexture"));
+                boya.SetColor("_BaseColor",Renk(plaka));
+                boya.SetColor("_Fitil",Renk(sirma));
+                boya.SetColor("_Kor",Renk(kor));
+                r.sharedMaterial=boya;
+                olusanlar.Add(boya);
+            }
+        }
 
         static Color32 Renk(uint rgb) => new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);
 

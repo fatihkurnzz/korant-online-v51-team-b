@@ -188,7 +188,7 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
         g['skins'].append(dict(skin,inverseBindMatrices=ibm))
         if kahraman:
             from Modeller.zirh import bol
-            from Modeller.muhafiz import boya,pelerin,cene,baslik,omuzlari_ayir,omuz,tepe
+            from Modeller.muhafiz import boya,cene,baslik,omuzlari_ayir,omuz,tepe
             triangles=omuzlari_ayir(arrays,triangles)
             triangles=tepe(arrays,triangles)
             cene(arrays)
@@ -227,7 +227,10 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
             omuz(g,write)
             omuz(g,write,kor=True)
             baslik(g,write)
-            pelerin(g,write,view)
+        # Muhafız ve Kragmir gövdesi aynı bağ uzayında. Muhafızlarda
+        # yalnız pelerinli üç kimlik bu yüzeyi etkinleştirir.
+        from Modeller.muhafiz import pelerin
+        pelerin(g,write,view)
     else:
         for skin in source['skins']:
             ibm = write(read(source,skin['inverseBindMatrices']),'MAT4')

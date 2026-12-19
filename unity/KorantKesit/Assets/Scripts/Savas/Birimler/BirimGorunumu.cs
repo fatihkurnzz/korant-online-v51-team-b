@@ -135,12 +135,13 @@ namespace Korant.Savas
                 _adim=HamleAdimi.Kur(model);
             _canCapasi = canCapasi;
             // Kısa kılıç düzeninde Sinif.Adres boş kalır. Pelerinli gövdeyi gerçek ağından bul.
-            if(model && (cozum.Sinif.Adres=="modeller/KragmirMuhafiz.glb" || cozum.Sinif.Adres==ElDonanimi.Elentha || cozum.Donanim!=null))
+            if(model && (cozum.Insansi.yol=="modeller/KaraMuhafiz.glb" ||
+                cozum.Sinif.Adres=="modeller/KragmirMuhafiz.glb" || cozum.Sinif.Adres==ElDonanimi.Elentha || cozum.Donanim!=null))
             {
                 foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
                 {
                     var m=r.sharedMesh;
-                    if(!m || (m.name!="Kor_Pelerin" && m.name!="Sancak_Pelerin") || m.blendShapeCount==0)continue;
+                    if(!r.enabled || !m || (m.name!="Kor_Pelerin" && m.name!="Sancak_Pelerin") || m.blendShapeCount==0)continue;
                     _pelerin=r;
                     _pelerinTam=m.GetBlendShapeFrameWeight(0,0);
                     break;

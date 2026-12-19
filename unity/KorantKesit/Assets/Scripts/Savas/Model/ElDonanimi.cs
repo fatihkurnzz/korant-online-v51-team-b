@@ -346,6 +346,19 @@ namespace Korant.Savas
             el.Sag.name="Düşman "+tur;
             Kavrama(el.Sag,kaynak);
             el.baslik=DusmanBasligi.Tak(bas,cozum.Anahtar,kaynak,el.boyalar);
+            // Yalnız görünüm. Sol kolun koruması motorun hasar ve
+            // kalkan hesabına girmez, oyuncu envanterinden eşya almaz.
+            if(cozum.Anahtar is "mob:dark_soldier" or "mob:dread_knight" or "mob:shadow_knight")
+            {
+                var sol=ModelKurucu.SonekleBul(model,"LeftHand");
+                if(!sol)return false;
+                var siper=el.KalkanBagla(sol,"w:shield:2");
+                siper.name="Muhafız kalkanı";
+                siper.localPosition=SolMerkez(kaynak);
+                float boy=cozum.Anahtar=="mob:dread_knight"?1.49f:cozum.Anahtar=="mob:shadow_knight"?1.04f:1.21f;
+                siper.localScale=Vector3.one*boy;
+                siper.gameObject.SetActive(true);
+            }
             if(tur=="dagger")el.Sag.localScale=new Vector3(1.09f,.94f,1.09f);
             if(tur=="sword")el.Sag.localScale=new Vector3(1.19f,1.23f,1.1f);
             el.Sag.gameObject.SetActive(true);
