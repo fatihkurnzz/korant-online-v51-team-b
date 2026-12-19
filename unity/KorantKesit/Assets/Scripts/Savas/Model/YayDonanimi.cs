@@ -8,12 +8,12 @@ namespace Korant.Savas
     [DefaultExecutionOrder(250)]
     public sealed class YayDonanimi : MonoBehaviour
     {
-        Transform avuc,ceken,ok;
+        Transform avuc,ceken,ok,bas;
         readonly Transform[] kanat=new Transform[2], kiris=new Transform[2];
         readonly List<Mesh> aglar=new List<Mesh>();
         BirimGorunumu birim,hedef;
         AnimationState atis;
-        bool arbalet,firladi,tutuldu,bitti,cekti;
+        bool arbalet,firladi,tutuldu,bitti;
         bool temasBekliyor,ucusta,isabetli;
         internal bool KiristeTut { get; set; }
         Vector3 okUcu,okYonu;
@@ -80,6 +80,13 @@ namespace Korant.Savas
             ceken=new GameObject("Kiriş parmakları").transform;
             ceken.SetParent(sag,false);
             sagKol=new CiftElTutus.Kol(sag.parent.parent,sag.parent,sag,ceken);
+            if(!yatay)
+            {
+                solKol=new CiftElTutus.Kol(sol.parent.parent,sol.parent,sol,avuc);
+                foreach(var kemik in anim.GetComponentsInChildren<Transform>(true))
+                    if(kemik.name.EndsWith("Head",System.StringComparison.OrdinalIgnoreCase))
+                    { bas=kemik; break; }
+            }
             var p=avuc.localPosition;
             ceken.localPosition=new Vector3(-p.x,p.y,p.z);
             var x=Vector3.right;var y=Vector3.up;var z=Vector3.forward;
@@ -244,56 +251,81 @@ namespace Korant.Savas
 
         void Birak()
         {
-            if(cekti)
-            {
-                sagKol.GeriAl();
-                cekti=false;
-            }
             if(!tutuldu)return;
             sagKol.GeriAl();
             solKol.GeriAl();
             tutuldu=false;
         }
 
-        // Nişan doğrultusunu sol el ve hedef belirler. Sağ el omuz erişimini
-        // aşmadan oku yayın içinden, yanağa doğru çeker. Bırakışta klibe dön.
-        void KirisiCek(Vector3 dayanak,Vector3 yon,float olcek,float t,float birak)
+        // Çekişin sabit noktası çene yanı. Alçak hedefte yay kolu alçalır,
+        // kiriş eli başın üstüne çıkmaz. Ön elin erişimi çekişi sınırlar.
+        void KirisiCek(Vector3 hedefNoktasi,float olcek,float t,float birak)
         {
             float cekim=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.015f,.153f,t));
             float takip=cekim*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(birak,birak+.105f,t)));
             if(takip<=0)return;
-            var r=ceken.rotation;
-            Vector3 arka=sagKol.AvucMerkezi(r);
-            float cekis=Mathf.Clamp(Vector3.Dot(dayanak-arka,yon)+.15f*olcek,.53f*olcek,.78f*olcek);
-            var p=dayanak-yon*cekis;
-            var g=Vector3.Lerp(ceken.position,p,takip);
-            g=arka+Vector3.ClampMagnitude(g-arka,sagKol.Erisim);
-            if(!sagKol.Hesapla(g,r,birim.transform.right-yon*.68f+Vector3.up*.12f))return;
+            Vector3 sag=birim.transform.right, ileri=birim.transform.forward;
+            var omuz=(solKol.Baslangic+sagKol.Baslangic)*.5f;
+            var cene=bas ? bas.position : omuz+Vector3.up*(.117f*birim.Boy);
+            var arka=cene+olcek*(sag*.094f+ileri*.114f+Vector3.up*.016f);
+            var yon=(hedefNoktasi-arka).normalized;
+            if(yon.sqrMagnitude<.1f || Mathf.Abs(yon.y)>.98f)return;
+            var yan=Vector3.Cross(Vector3.up,yon).normalized;
+            var sr=ceken.rotation;
+            var sl=avuc.rotation;
+            var a=sagKol.AvucMerkezi(sr);
+            var b=solKol.AvucMerkezi(sl);
+            arka=a+Vector3.ClampMagnitude(arka-a,sagKol.Erisim);
+            var cikisYeri=arka-yan*(.033f*olcek);
+            var fark=b-cikisYeri;
+            float mesafe=Vector3.Dot(fark,yon);
+            float kalan=solKol.Erisim*solKol.Erisim-fark.sqrMagnitude+mesafe*mesafe;
+            float cekis=Mathf.Clamp(mesafe+Mathf.Sqrt(Mathf.Max(0,kalan)),.37f*olcek,.78f*olcek);
+            var on=cikisYeri+yon*cekis;
+            on=b+Vector3.ClampMagnitude(on-b,solKol.Erisim);
+            if(!sagKol.Hesapla(Vector3.Lerp(ceken.position,arka,takip),sr,sag-yon*.81f+Vector3.up*.16f)
+                || !solKol.Hesapla(Vector3.Lerp(avuc.position,on,takip),sl,-sag+Vector3.down*.55f))return;
             sagKol.Uygula();
-            cekti=true;
+            solKol.Uygula();
+            tutuldu=true;
         }
 
-        void Kundak(Vector3 yon,float olcek,float t,bool aktif)
+        void Kundak(Vector3 yon,Vector3 son,float olcek,float t,bool aktif)
         {
             Vector3 sag=birim.transform.right;
             Vector3 alt=Vector3.down;
             var omuz=(sagKol.Baslangic+solKol.Baslangic)*.5f;
             float hazir=aktif ? Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.162f,t))*
                 Mathf.SmoothStep(0,1,Mathf.InverseLerp(.87f,.48f,t)):0;
-            var dogrultu=Vector3.Slerp((birim.transform.forward+alt*.44f).normalized,yon,hazir);
-            var don=Quaternion.LookRotation(dogrultu,Vector3.up);
-            // Kol uzatmadan iki kavrama yerini de iki kolun ortak erişimine taşı.
-            var sr=don*Quaternion.Euler(0,-76,0);
-            var sl=don*Quaternion.Euler(0,70,0);
-            var fark=don*(TetikYeri*olcek);
-            var a=sagKol.AvucMerkezi(sr)-fark;
-            var b=solKol.AvucMerkezi(sl);
+            var bekleme=(birim.transform.forward+alt*.44f).normalized;
             float geri=.036f*Mathf.Clamp01(1-Mathf.Abs(t-.29f)/.051f);
-            var on=omuz+olcek*(sag*.065f+alt*Mathf.Lerp(.225f,.006f,hazir)+dogrultu*(.56f-geri));
-            for(int i=0;i<8;i++)
+            Quaternion don=default,sr=default,sl=default;
+            Vector3 on=default,fark=default;
+            // Klipteki avuç, kundak iki ele oturduğunda yer değiştirir. Son
+            // nişan hattı tetik ve ön kavramanın ortak erişiminden geçsin.
+            int tur=hedef && hazir>0f ? 4 : 1;
+            for(int adim=0;adim<tur;adim++)
             {
-                on=a+Vector3.ClampMagnitude(on-a,sagKol.Erisim);
-                on=b+Vector3.ClampMagnitude(on-b,solKol.Erisim);
+                var dogrultu=Vector3.Slerp(bekleme,yon,hazir);
+                don=Quaternion.LookRotation(dogrultu,Vector3.up);
+                sr=don*Quaternion.Euler(0,-76,0);
+                sl=don*Quaternion.Euler(0,70,0);
+                fark=don*(TetikYeri*olcek);
+                var a=sagKol.AvucMerkezi(sr)-fark;
+                var b=solKol.AvucMerkezi(sl);
+                float r=sagKol.Erisim,l=solKol.Erisim;
+                on=omuz+olcek*(sag*.065f+alt*Mathf.Lerp(.225f,.006f,hazir)+dogrultu*(.56f-geri));
+                for(int i=0;i<8;i++)
+                {
+                    on=a+Vector3.ClampMagnitude(on-a,r);
+                    on=b+Vector3.ClampMagnitude(on-b,l);
+                    if((on-a).sqrMagnitude<=r*r+.000001f)break;
+                }
+                if(adim+1==tur)break;
+                var ray=on+don*Vector3.up*(.068f*olcek);
+                var yeni=(son-ray).normalized;
+                if(yeni.sqrMagnitude<.1f || Mathf.Abs(yeni.y)>.98f || Vector3.Dot(yeni,yon)>.999999f)break;
+                yon=yeni;
             }
             if(!sagKol.Hesapla(on+fark,sr,alt+sag*.84f) || !solKol.Hesapla(on,sl,alt-sag*.46f))return;
             sagKol.Uygula();
@@ -324,11 +356,16 @@ namespace Korant.Savas
             float vur=aktif?birim.Zaman(ad).VurusAni:.45f;
             const float birak=.25f;
             if(KiristeTut && !bitti)t=Mathf.Min(t,birak-.001f);
+            if(aktif && !arbalet)
+            {
+                KirisiCek(son,olcek,t,birak);
+                merkez=avuc.position;
+            }
             Vector3 eksen=aktif?(son-merkez).normalized:ileri;
             if(eksen.sqrMagnitude<.1f || Mathf.Abs(eksen.y)>.98f)eksen=ileri;
             if(arbalet && ad!=AnimasyonAdi.Olum && ad!=AnimasyonAdi.Dirilme)
             {
-                Kundak(eksen,olcek,t,aktif);
+                Kundak(eksen,son,olcek,t,aktif);
                 merkez=avuc.position;
                 eksen=avuc.forward;
             }
@@ -339,7 +376,6 @@ namespace Korant.Savas
             // gevşer, okun çıkış noktasını takip animasyonuyla sürükleme.
             var bas=arbalet?merkez+y*(.068f*olcek):merkez+x*(.033f*olcek);
             var bos=bas-eksen*((arbalet?.132f:.198f)*olcek);
-            if(aktif && !arbalet)KirisiCek(bas,eksen,olcek,t,birak);
             Vector3 cek=arbalet?bas-eksen*(.531f*olcek):ceken.position;
             float gergin=aktif?Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.114f,t))*
                 (1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(birak,birak+.069f,t))):0;
