@@ -161,8 +161,12 @@ def build(body='paladin', extra=False):
     return struct.pack('<4sIII4s',b'glTF',2,28+len(header)+len(data),len(header),b'JSON')+header+struct.pack('<I4s',len(data),b'BIN\0')+data
 
 if __name__=='__main__':
-    if sys.argv[1:] in (['--yaratiklar'],['--yaratiklar','--denetle']):
-        for kaynak,ad in [('goblin','Goblin'),('orc','Trol'),('dark_knight','KaraMuhafiz')]:
+    gruplar={
+        '--yaratiklar':[('goblin','Goblin'),('orc','Trol'),('dark_knight','KaraMuhafiz')],
+        '--siniflar':[('archer','ElenthaAvci'),('priest','ElenthaSifaci'),('mage','KragmirBuyucu')]
+    }
+    if len(sys.argv)>1 and sys.argv[1] in gruplar and sys.argv[2:] in ([],['--denetle']):
+        for kaynak,ad in gruplar[sys.argv[1]]:
             hedef=OUTPUT.with_name(ad+'.glb')
             sonuc=build(kaynak,True)
             if '--denetle' in sys.argv:
@@ -175,5 +179,5 @@ if __name__=='__main__':
         if not OUTPUT.is_file() or OUTPUT.read_bytes()!=result:sys.exit('Elentha GLB güncel değil')
     elif not sys.argv[1:]:
         OUTPUT.write_bytes(result)
-    else:sys.exit('elentha_savasci.py [--yaratiklar] [--denetle]')
+    else:sys.exit('elentha_savasci.py [--yaratiklar | --siniflar] [--denetle]')
     print(OUTPUT.name,len(result))

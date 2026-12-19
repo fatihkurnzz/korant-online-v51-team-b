@@ -97,6 +97,15 @@ namespace Korant.Savas
                 return Bul(Anit, out k) ? Sonuc(Anit, k, null) : Sonuc("varsayilan:ozel", null, varsayilanOzel);
             if (s.Kahraman)
             {
+                var sinif = SavasSinifi.Sec(s,plan);
+                if (sinif.Adres!=null && (Bul(OnekSinif+s.Sinif+":"+s.Hizip,out k) || Bul(OnekSinif+s.Sinif,out k)) &&
+                    !k.Tanim.Prefab && k.Tanim.ModelAdresi=="modeller/Xbot.glb")
+                {
+                    var c = Sonuc(k.Anahtar,k,null);
+                    float boy = plan.gorunus?.height ?? 1f;
+                    if (!(boy >= .94f && boy <= 1.06f)) boy = 1f;
+                    return new GorunumCozumu(c.Anahtar,c.Tanim,c.Renk,c.IkincilRenk,c.Olcek*boy,plan,null,sinif);
+                }
                 if (plan != null && s.KendiKahramani(plan.halk, plan.sinif) &&
                     SavasDonanimiBul(ref plan, out k))
                 {
@@ -116,7 +125,14 @@ namespace Korant.Savas
                 if (s.KulKurdu && Bul(KulKurdu, out k))
                     return Sonuc(KulKurdu, k, null);
                 string a = OnekMob + s.Mob;
-                if (Bul(a, out k)) return Sonuc(a, k, null);
+                if (Bul(a, out k))
+                {
+                    var c = Sonuc(a, k, null);
+                    if (!k.Tanim.Prefab && string.IsNullOrEmpty(k.Tanim.ModelAdresi) &&
+                        Bul(SuruGorunumu.Kaynak(a), out var kaynak) && kaynak.Tanim.Prefab)
+                        return new GorunumCozumu(a, c.Tanim, c.Renk, c.IkincilRenk, c.Olcek, null, kaynak.Tanim);
+                    return c;
+                }
             }
             if (s.Boss && varsayilanBoss != null) return Sonuc("varsayilan:boss", null, varsayilanBoss);
             return Sonuc("varsayilan:canavar", null, varsayilanCanavar);

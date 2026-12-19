@@ -15,12 +15,12 @@ namespace Korant.Savas
 
         public static IEnumerator Kur(GorunumCozumu c, Transform ebeveyn, SavasAyarlari ayar, GlbOnbellegi glb, BirimGorunumu[] sonuc)
         {
-            var t = c.Tanim;
-            var adres = t ? ElDonanimi.Adres(c.Donanim,t.ModelAdresi) : null;
+            var t = c.Iskelet ? c.Iskelet : c.Tanim;
+            var adres = c.Sinif.Adres ?? (t ? ElDonanimi.Adres(c.Donanim,t.ModelAdresi) : null);
             bool insansi = t && !t.Prefab && adres=="modeller/Xbot.glb" && c.Insansi.yol!=null;
             bool ozelYaratik = insansi || (t && !t.Prefab && string.IsNullOrEmpty(adres) && c.YaratikModeli != null);
             if (ozelYaratik) adres = c.YaratikModeli;
-            bool dokulu = ozelYaratik || adres == ElDonanimi.Kragmir || adres == ElDonanimi.Elentha;
+            bool dokulu = c.Sinif.Adres!=null || ozelYaratik || adres == ElDonanimi.Kragmir || adres == ElDonanimi.Elentha;
             var kok = new GameObject("Birim:" + c.Anahtar);
             kok.transform.SetParent(ebeveyn, false);
             var bg = kok.AddComponent<BirimGorunumu>();
@@ -41,6 +41,7 @@ namespace Korant.Savas
             {
                 var o = UnityEngine.Object.Instantiate(t.Prefab, model, false);
                 o.name = t.Prefab.name;
+                if (c.Iskelet) o.AddComponent<SuruGorunumu>().Kur(c.Anahtar);
                 if (c.Donanim != null)
                 {
                     var takim = o.GetComponent<DonanimTakimi>();
@@ -135,7 +136,12 @@ namespace Korant.Savas
             }
 
             // Boya ve beden ölçümüne silah dahil edilmez. Aynı soketler Çanta'da kullanılır.
-            if (c.Donanim!=null && t && !t.Prefab && (ilkel || !ElDonanimi.Kur(model,c.Donanim)))
+            if (c.Sinif.Adres!=null && !ilkel)
+            {
+                if(!ElDonanimi.SinifSilahi(model,sagEl,solEl,c.Sinif))
+                    Debug.LogWarning("[Savas] Sınıf için el yuvası bulunamadı: "+c.Anahtar);
+            }
+            else if (c.Donanim!=null && t && !t.Prefab && (ilkel || !ElDonanimi.Kur(model,c.Donanim)))
                 Debug.LogWarning("[Savas] Silah için gerekli GLB el kemikleri bulunamadı.");
 
             if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,c.Insansi.silah))

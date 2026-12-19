@@ -5,9 +5,11 @@ namespace Korant.Savas
     /// <summary>Bir birim şablonu için çözülmüş görünüm: tanım + (varsa) kayda özgü renk/ölçek.</summary>
     public readonly struct GorunumCozumu
     {
-        public GorunumCozumu(string anahtar, KarakterTanimi tanim, Color renk, Color ikincilRenk, float olcek, Korant.Motor.DonanimPlani donanim = null)
+        public GorunumCozumu(string anahtar, KarakterTanimi tanim, Color renk, Color ikincilRenk, float olcek, Korant.Motor.DonanimPlani donanim = null, KarakterTanimi iskelet = null, SavasSinifi sinif = default)
         {
             Donanim = donanim;
+            Iskelet = iskelet;
+            Sinif = sinif;
             Anahtar = anahtar;
             Tanim = tanim;
             Renk = renk;
@@ -19,6 +21,9 @@ namespace Korant.Savas
         public Korant.Motor.DonanimPlani Donanim { get; }
         public string Anahtar { get; }
         public KarakterTanimi Tanim { get; }
+        // Yalnız gövde ve klipler ödünç alınır. Saldırı türü ve kimlik Tanim'da kalır.
+        public SavasSinifi Sinif { get; }
+        public KarakterTanimi Iskelet { get; }
         public Color Renk { get; }
         public Color IkincilRenk { get; }
         /// <summary>Tanım ölçeğiyle çarpılmış son ölçek.</summary>
@@ -64,7 +69,7 @@ namespace Korant.Savas
             _ => Insansi.yol
         };
 
-        public string HavuzAnahtari => (Donanim == null ? YaratikModeli + "|" + Insansi.silah : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
+        public string HavuzAnahtari => (Sinif.Adres!=null ? Sinif.Anahtar : Iskelet ? "sürü|" + Anahtar : Donanim == null ? YaratikModeli + "|" + Insansi.silah : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
             + "|" + (Tanim != null ? Tanim.HavuzAnahtari : "-")
             + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + ColorUtility.ToHtmlStringRGB(IkincilRenk)
             + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);

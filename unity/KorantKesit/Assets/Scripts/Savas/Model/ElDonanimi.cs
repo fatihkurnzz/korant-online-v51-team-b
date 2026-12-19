@@ -193,6 +193,58 @@ namespace Korant.Savas
             return takim;
         }
 
+        internal static bool SinifSilahi(Transform model,Transform sag,Transform sol,SavasSinifi sinif)
+        {
+            if(!sag || !sol || sinif.Adres==null)return false;
+            var el=model.gameObject.AddComponent<ElDonanimi>();
+            el.KilicMalzemeleri(sinif.Silah);
+            if(sinif.Silah=="staff")
+            {
+                el.Boya(new Color32(69,182,226,255),.25f,.75f);
+                var tas=el.boyalar[4];
+                if(tas.HasProperty("_EmissionColor")){
+                    tas.EnableKeyword("_EMISSION");
+                    tas.SetColor("_EmissionColor",new Color(.04f,.65f,1.3f));
+                }
+            }
+            el.birim=model.GetComponentInParent<BirimGorunumu>(true);
+            el.animasyon=model.GetComponentInChildren<Animation>(true);
+            el.bel=ModelKurucu.SonekleBul(model,"Spine");
+            el.kol=ModelKurucu.SonekleBul(model,"RightArm");
+            el.solKol=ModelKurucu.SonekleBul(model,"LeftArm");
+            el.ilk=el.animasyon["Korant_Saldiri1"];
+            el.ikinci=el.animasyon["Korant_Saldiri2"];
+            el.Sag=el.Bagla(sag,1,true);
+            el.Sag.name=sinif.Silah=="staff"?"Asa":sinif.Silah=="dagger"?"Hançer":"Gürz";
+            el.SagKimlik=sinif.Sag?.id??0;
+            el.SagArti=sinif.Sag?.arti??0;
+            if(sinif.Silah=="dagger")Hancer(el.Sag,1);
+            el.Sag.gameObject.SetActive(true);
+            if(sinif.Kalkan)
+            {
+                el.Siper=el.KalkanBagla(sol);
+                el.SiperKimlik=sinif.Sol.id;
+                el.SiperArti=sinif.Sol.arti;
+                el.Siper.gameObject.SetActive(true);
+            }
+            else if(sinif.Sol!=null)
+            {
+                el.Sol=el.Bagla(sol,-1,true);
+                el.Sol.name="Sol Hançer";
+                Hancer(el.Sol,-1);
+                el.SolKimlik=sinif.Sol.id;
+                el.SolArti=sinif.Sol.arti;
+                el.Sol.gameObject.SetActive(true);
+            }
+            return true;
+        }
+
+        static void Hancer(Transform yuva,int taraf)
+        {
+            yuva.localScale=new Vector3(.85f,.72f,.88f);
+            yuva.localRotation=Quaternion.AngleAxis(-24*taraf,Vector3.up)*yuva.localRotation;
+        }
+
         // Düşman yalnız görüntü taşır. Oyuncunun donanımına veya kayıtlarına bağlanmaz.
         internal static bool YaratikSilahi(Transform model,Transform sag,string tur)
         {
@@ -201,7 +253,7 @@ namespace Korant.Savas
             el.KilicMalzemeleri(tur);
             el.Sag=el.Bagla(sag,1,true);
             el.Sag.name="Düşman "+tur;
-            if(tur=="dagger")el.Sag.localScale=new Vector3(.76f,.65f,.84f);
+            if(tur=="dagger")Hancer(el.Sag,1);
             if(tur=="sword")el.Sag.localScale=new Vector3(1.19f,1.23f,1.1f);
             el.Sag.gameObject.SetActive(true);
             return true;

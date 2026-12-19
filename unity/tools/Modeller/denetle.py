@@ -105,6 +105,19 @@ def savas_kaynagi():
     kaynak=Path(__file__).resolve().parents[3]/'oyun-son/models/models.json'
     web=json.loads(kaynak.read_bytes())['characters']
     liste=json.loads((varlik/'_Korant/Savas/karakter_kimlikleri.json').read_bytes())['canavarlar']
+    suru=(varlik/'Scripts/Savas/Model/SuruGorunumu.cs').read_text(encoding='utf8')
+    kume={'Kurt':{'wolfhound','dire_wolf','hell_hound','gloom_hound'},
+          'Fare':{'bandicoot','wild_bandicoot','rabid_bandicoot'}}
+    kimlik={m['id'] for m in liste if m['tur']=='quad'}
+    renkler=set()
+    for aile,uyeler in kume.items():
+        girdiler=re.findall(r'"mob:(\w+)"\s*=>\s*new Tur\('+aile+r',([^)]+)\)',suru)
+        check(len(girdiler)==len(uyeler) and {u for u,_ in girdiler}==uyeler<=kimlik,aile+' kimlikleri')
+        for ad,palet in girdiler:
+            renk=tuple(int(x,16) for x in palet.split(','))
+            check(len(renk)==8 and all(0<=x<=0xffffff for x in renk) and renk not in renkler,ad+' UV paleti')
+            renkler.add(renk)
+    print('Dört ayaklılar',len(renkler),'ayrı post paleti, iki gövde')
     siniflar={'goblin':'Goblin','orc':'Trol','dark_knight':'KaraMuhafiz'}
     beklenen={}
     for u in liste:
@@ -121,7 +134,7 @@ def savas_kaynagi():
           'Gövde veya silah eşleşmesi değişti '+str(gercek.items()^beklenen.items()))
     check({w for m,w in gercek.values()}=={'sword','axe','scythe','club','dagger'},'silah kapsamı')
     print('Düşman eşlemesi',len(gercek),'kimlik',len(set(gercek.values())),'gövde ve silah birleşimi')
-    for model in ('ElenthaSavasci',*siniflar.values()):
+    for model in ('ElenthaSavasci','ElenthaAvci','ElenthaSifaci','KragmirBuyucu',*siniflar.values()):
         g,values=read(model)
         zorunlu={'idle','walk','agree','Korant_Saldiri1','Korant_Saldiri2','Korant_Vurulma','Korant_Olum'}
         if model!='ElenthaSavasci':zorunlu.update(('Korant_Buyu','Korant_Buyu2','Korant_Yay'))

@@ -9,7 +9,8 @@ namespace Korant.Savas
         public static Mesh Olustur(string tur)
         {
             var v=new List<Vector3>();
-            var t=new[]{new List<int>(),new List<int>(),new List<int>(),new List<int>()};
+            var t=new List<int>[tur=="staff"?5:4];
+            for(int i=0;i<t.Length;i++)t[i]=new List<int>();
             void Yuz(Vector3 a,Vector3 b,Vector3 c,int m)
             {
                 if(Vector3.Cross(b-a,c-a).sqrMagnitude<1e-15f)return;
@@ -27,9 +28,9 @@ namespace Korant.Savas
                 for(int j=0;j<12;j++)
                     Dort(P(y0,r0,j),P(y1,r1,j),P(y1,r1,j+1),P(y0,r0,j+1),boya);
             }
-            bool topuz=tur=="club", uzun=tur=="scythe";
-            float dip=uzun?-.29f:-.155f;
-            float h=uzun?1.03f:topuz?.57f:.69f;
+            bool topuz=tur=="club" || tur=="mace", uzun=tur=="scythe", asa=tur=="staff";
+            float dip=asa?-.51f:uzun?-.29f:-.155f;
+            float h=asa?.91f:uzun?1.03f:topuz?.57f:.69f;
             Sap(dip-.047f,0,dip,.039f,2);
             Sap(dip,.039f,dip+.021f,.026f,1);
             Sap(dip+.021f,.026f,.121f,.021f,3);
@@ -38,9 +39,21 @@ namespace Korant.Savas
             Sap(.158f,.032f,.17f,.023f,2);
             Sap(.17f,.023f,h-.11f,.03f,3);
             Sap(h-.11f,.03f,h-.084f,.048f,2);
-            Sap(h-.084f,.048f,h+.079f,.049f,1);
-            Sap(h+.079f,.049f,h+.096f,.043f,2);
-            Sap(h+.096f,.043f,h+.16f,0,0);
+            if(asa)
+            {
+                Sap(h-.084f,.048f,h-.038f,.037f,1);
+                Sap(h-.038f,.037f,h,.062f,2);
+                Sap(h,.062f,h+.018f,.079f,2);
+                Sap(h+.018f,.079f,h+.04f,.038f,1);
+                Sap(h+.04f,.038f,h+.13f,.08f,4);
+                Sap(h+.13f,.08f,h+.255f,0,4);
+            }
+            else
+            {
+                Sap(h-.084f,.048f,h+.079f,.049f,1);
+                Sap(h+.079f,.049f,h+.096f,.043f,2);
+                Sap(h+.096f,.043f,h+.16f,0,0);
+            }
             // Kesici ağız, omurga ve koyu yanaklar kapalı kesitlerle birleşir.
             void Kanat(int adet,(float mesafe,float alt,float sirt,float ust,float kalinlik)[] kesit)
             {
@@ -59,7 +72,14 @@ namespace Korant.Savas
                                 i==kesit.Length-1 ? 0 : i==1 ? 2 : k==1||k==2 ? 1 : 0);
                 }
             }
-            if(topuz) Kanat(7,new[]{
+            if(asa) Kanat(4,new[]{
+                (.029f,-.054f,-.02f,.002f,.012f),(.069f,-.022f,.016f,.055f,.019f),
+                (.111f,.04f,.086f,.192f,.015f),(.125f,.172f,.208f,.238f,.009f),
+                (.129f,.26f,.26f,.26f,0f)});
+            else if(tur=="mace") Kanat(6,new[]{
+                (.031f,-.064f,.015f,.091f,.017f),(.082f,-.106f,.013f,.107f,.02f),
+                (.116f,-.083f,.01f,.079f,.013f),(.135f,-.061f,.009f,.047f,.003f)});
+            else if(topuz) Kanat(7,new[]{
                 (.033f,-.085f,.01f,.077f,.015f),(.075f,-.065f,.009f,.072f,.021f),
                 (.102f,-.042f,.006f,.055f,.013f),(.137f,.014f,.014f,.014f,0f)});
             else if(uzun) Kanat(1,new[]{
