@@ -184,28 +184,67 @@ for i in range(40):
 for y in [-.747,-.665,-.423,-.172,.097,.225,.46,.526]:collar(y,.033,bronze)
 band(-.807,-.76,.002,.039,'756f69')
 band(-.76,-.738,.039,.023,bronze)
-band(.245,.488,.053,.043,'494347')
-band(.48,.581,.046,.001,'9c9da4')
-for side in [-1,1]:
-    # Omuz, alın, kıvrımlı ağız ve iç kavis. İki yüzde kabartmalı göbek.
-    curve=[(.018,.445),(.087,.45),(.15,.49),(.19,.553),(.222,.51),(.25,.446),
-           (.263,.372),(.252,.296),(.217,.222),(.169,.181),(.138,.263),(.093,.306),(.018,.31)]
-    for sign in [-1,1]:
-        mid=point(side*.126,.375,sign*.039)
-        def tip(i,inset):
-            x,y=curve[i%len(curve)]
-            z=.002 if 3<=i%len(curve)<=9 else .016
-            return point(side*x,y,sign*z)*(1-inset)+mid*inset
-        for i in range(len(curve)):
-            face([tip(i,0),tip(i+1,0),tip(i+1,.18),tip(i,.18)],'c5ced1' if 3<=i<9 else '7c7775')
-            face([tip(i,.18),tip(i+1,.18),mid],'535059' if i%2 else '595763')
-            if sign>0:
-                x,y=curve[i];u,v=curve[(i+1)%len(curve)]
-                face([tip(i,0),tip(i+1,0),point(side*u,v,-tip(i+1,0).dot(point(0,0,1))),
-                      point(side*x,y,-tip(i,0).dot(point(0,0,1)))],'999497')
-        for k in range(6):
-            def rim(j):return mid+point(.027*cos(j*pi/3),.027*sin(j*pi/3),.002*sign)
-            face([rim(k),rim(k+1),mid+point(0,0,.011*sign)],bronze)
+# Sap ağzındaki altıgen dövme ve ağırlık bilezikleri. İki eldeki
+# kavrama, Destek, Efekt ve animasyon kanalları değişmez.
+band(.245,.487,.048,.044,'403335')
+for y,r in [(.253,.055),(.281,.052),(.45,.051),(.482,.053)]:
+    band(y-.008,y-.005,r-.008,r,'755239')
+    band(y-.005,y+.004,r,r,'c08f58')
+    band(y+.004,y+.008,r,r-.008,'5a3925')
+band(.487,.512,.044,.032,'535363')
+band(.512,.518,.032,.033,'cb9959')
+band(.518,.581,.033,.001,'b2b3b1')
+
+# Kesitte her nokta tek bir yüzeye aittir. Damarları ikinci bir
+# malzeme veya eş düzlemli kaplama yerine yüzün içine oy.
+# Kök, oluk, bronz kakma, keskinleştirilmiş ağız.
+profil=[(.0,.021,'47424a'),(.116,.032,'ab7241'),(.145,.035,'d6a566'),
+        (.173,.028,'403339'),(.23,.031,'5f5860'),(.32,.033,'55505b'),
+        (.39,.031,'3d3539'),(.416,.029,'c3864b'),(.45,.033,'533f3d'),
+        (.525,.028,'494653'),(.604,.025,'56525e'),(.673,.023,'39333b'),
+        (.699,.024,'b47b43'),(.73,.022,'454352'),(.814,.018,'656370'),
+        (.847,.016,'34303a'),(.866,.017,'928a84'),(.953,.007,'c2bec1'),
+        (.984,.003,'ede8db'),(1.,.001,'6c6770')]
+n=24
+def demir(i,j,side,sign):
+    u=2*j/n-1
+    a=abs(u)
+    t,z,_=profil[i]
+    # Tabanı dar, iki boynuzu sivri ve ortası geniş hilal.
+    x=.023+t*(.241-.06*a*a-.024*a**4-.010*u)
+    yuk=.062+.124*t**2.8
+    if 5<=i<=10:
+        x+=.011*(1-abs(i-7.5)/3.5)*(1-abs(u))*(1-4*abs((3*u+.5)%1-.5))
+    y=.37+u*yuk-.008*t
+    # Kabarık, bakır çerçeveli dörtgen göbek, dövme dişleri.
+    tas=abs(i-5)/2.7+abs(j-n//2)/4
+    z=(z+.019*max(0,1-tas))*(1-.36*a*a)
+    return point(side*x,y,sign*z)
+for side in (-1,1):
+    for sign in (-1,1):
+        for i,(_,_,c) in enumerate(profil[:-1]):
+            for j in range(n):
+                col=c
+                tas=abs(i-4.5)/2.5+abs(j-11.5)/4.5
+                if tas<.43:col='dc9250'
+                elif tas<.75:col='78362a'
+                elif tas<1.04:col='bf8c4f'
+                elif j in (0,n-1) and i<16:col='9e7954'
+                elif i==9 and j in (3,4,10,13,19,20):col='ad7849'
+                elif i==10 and j in (5,9,14,18):col='cb9d68'
+                p=[demir(k,l,side,sign) for k,l in [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]]
+                if side*sign>0:p.reverse()
+                face(p,col)
+    for j in (0,n):
+        for i in range(len(profil)-1):
+            cap=[demir(k,j,side,s) for k,s in [(i,-1),(i+1,-1),(i+1,1),(i,1)]]
+            if (j==0)==(side>0):cap.reverse()
+            face(cap,'807570' if i<16 else 'd0c9be')
+    for j in range(n):
+        for i in [0,len(profil)-1]:
+            cap=[demir(i,k,side,s) for k,s in [(j,-1),(j+1,-1),(j+1,1),(j,1)]]
+            if (i==0)==(side<0):cap.reverse()
+            face(cap,'c8c5c2' if i else '403335')
 metal=len(g['materials'])
 g['materials'].append(dict(name='Savaş Baltası • çelik ve deri',doubleSided=True,
     pbrMetallicRoughness=dict(metallicFactor=.47,roughnessFactor=.44)))
