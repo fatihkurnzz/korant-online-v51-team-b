@@ -470,7 +470,7 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
         var d=kaynak.SavasKopyasi();
         Dogru(kaynak.CepheMesafesi==3.2f && d.CepheMesafesi<kaynak.CepheMesafesi,"Dizilim yalnız görünümde değişir");
         var p=new Vek3[64];
-        foreach(var (oyuncu,dusman,boss) in new[]{(1,1,false),(1,2,false),(1,3,false),(4,3,false),(5,6,true),(1,0,true)})
+        foreach(var (oyuncu,dusman,boss) in new[]{(1,1,false),(1,2,false),(1,3,false),(4,3,false),(3,4,false),(4,4,false),(5,6,true),(1,0,true)})
         {
             int n=0;
             void Ekle(DizilimKonumu k,float boy)
@@ -484,6 +484,20 @@ process.stdout.write(JSON.stringify({ beceri, durum: Object.keys(STATUS), cc: Ob
             var kamera=KadrajHesabi.Savas(bak+new Vek3(-10.5f,6.3f,-6),bak,oran,p,n,ayar);
             KadrajHesabi.Eksenler(kamera.Konum,kamera.Bakis,out var yon,out _,out _);
             Dogru(yon.X>Math.Abs(yon.Z) && yon.Y<-.4f,"Takımın arkasından yüksek görüş");
+            if(dusman==4 && oran>=1.3f)
+            {
+                // 1-12, ikinci dalga. Ölücü öndeki Öcü ile aynı yatay hedefe düşmemeli.
+                KadrajHesabi.Eksenler(kamera.Konum,kamera.Bakis,out _,out var sag,out _);
+                var ekran=new float[dusman];
+                for(int i=0;i<dusman;i++)
+                {
+                    var k=DizilimHesabi.Yuva('B',i,dusman,d);
+                    var v=new Vek3(k.X,.9f,k.Z)-kamera.Konum;
+                    ekran[i]=Vek3.Nokta(v,sag)/(2f*Vek3.Nokta(v,yon)*oran*KadrajHesabi.TanYari(kamera.Fov));
+                    for(int j=0;j<i;j++)
+                        Dogru(Math.Abs(ekran[i]-ekran[j])>.05f,$"Dört düşman hedef ayrımı {i}/{j}, oran {oran}");
+                }
+            }
             for(int i=0;i<n;i++)
                 Dogru(KadrajHesabi.GuvenliAlanda(kamera.Konum,kamera.Bakis,kamera.Fov,oran,p[i],ayar),
                     $"Yeni kadraj {oyuncu} / {dusman} boss={boss} oran={oran} nokta={i}");

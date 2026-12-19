@@ -16,6 +16,9 @@ namespace Korant.Savas
             int on = Math.Max(1, a.OnSiraKapasitesi);
             adet = Math.Max(1, adet);
             sira = Math.Max(0, Math.Min(sira, adet - 1));
+            // Yüksek çapraz kamerada 3+1 grubunun arkadaki tek birimi
+            // öndeki orta birimle örtüşüyor. Sıra ve hedef kimlikleri değişmez.
+            if (taraf == 'B' && on == 3 && adet == 4) on = 4;
             int onAdet = Math.Min(adet, on);
             float x, z;
             if (sira < onAdet)
