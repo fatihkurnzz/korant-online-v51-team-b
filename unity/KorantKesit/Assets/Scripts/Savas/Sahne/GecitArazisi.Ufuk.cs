@@ -34,6 +34,18 @@ namespace Korant.Savas
                     Dort(j+1,k+1,k+2,j+2);
                 }
             }
+            // Zirvelerin gerisinde göğün ufka yakın bölümü. Aynı ağ,
+            // ek malzeme yok. Uzak sırt en fazla 29,7 birim yarıçapta.
+            const int dilim=48;
+            int bas=v.Count;
+            for(int i=0;i<dilim;i++)
+            {
+                var uzak=Yon(2*Mathf.PI*i/dilim)*39f;
+                int k=Ekle(uzak-Vector3.up*2,Color.white);
+                Ekle(uzak+Vector3.up*25,Color.white);
+                int j=i==dilim-1?bas:k+2;
+                Dort(k,j,j+1,k+1);
+            }
         }
 
         void Ufuk()

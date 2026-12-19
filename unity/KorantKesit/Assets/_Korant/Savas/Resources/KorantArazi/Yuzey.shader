@@ -43,6 +43,16 @@ Shader "Korant/Savaş/Taş geçit"
             }
             half4 Frag(V i) : SV_Target
             {
+                // Sisle aynı paletten, alacakaranlıkta aydınlanan ufuk.
+                if (dot(i.world.xz,i.world.xz)>34.*34.)
+                {
+                    half h=smoothstep(4.,20.,i.world.y);
+                    half3 ufuk=_Pus.rgb*1.15h + half3(.08h,.054h,.032h);
+                    half3 gok=_Pus.rgb*half3(.39h,.52h,.73h);
+                    half pus=SAMPLE_TEXTURE2D_LOD(_Doku,sampler_Doku,
+                        float2(i.world.x+i.world.z*.57,i.world.y*3.)*.019,0).g;
+                    return half4(lerp(ufuk,gok,h)+(.035h*pus),1);
+                }
                 float2 uv = i.world.xz + i.world.y * float2(.43,.75);
                 half4 a = SAMPLE_TEXTURE2D(_Doku,sampler_Doku,uv*.094);
                 half4 b = SAMPLE_TEXTURE2D(_Doku,sampler_Doku,uv.yx*.347);
