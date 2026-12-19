@@ -6,7 +6,7 @@ namespace Korant.Savas
     // Savaş kimliğindeki club, axe ve scythe için avuç merkezli, metre ölçekli ağlar.
     static class DusmanSilahi
     {
-        public static Mesh Olustur(string tur)
+        public static Mesh Olustur(string tur,string taban=null)
         {
             var v=new List<Vector3>();
             var t=new List<int>[tur=="staff"?5:4];
@@ -51,6 +51,12 @@ namespace Korant.Savas
             bool mizrak=tur=="spear";
             bool ciftBalta=tur=="agirBalta";
             if(ciftBalta)tur="axe";
+            // Katalogdaki çift elli baltalar aynı kavrama uzunluğunu paylaşır.
+            // Kademe 1'de iki farklı demir var. Yalnız kademeye göre seçme.
+            bool kutuk=taban=="w:axe2:1", bicki=taban=="w:axe2:1:1";
+            bool ikiz=taban=="w:axe2:2", buyuk=taban=="w:axe2:3", yassi=taban=="w:axe2:4";
+            bool kemik=taban=="w:axe2:5", satir=taban=="w:axe2:6", yalman=taban=="w:axe2:7";
+            bool tekAgiz=kutuk || bicki || satir || yalman;
             float dip=asa?-.51f:mizrak?-.42f:uzun?-.29f:ciftBalta?-.342f:-.155f;
             float h=asa?.91f:mizrak?.976f:uzun?1.03f:topuz?.57f:.69f;
             void TasBalta()
@@ -279,7 +285,12 @@ namespace Korant.Savas
                 {
                     Sap(h-.084f,.048f,h+.079f,.049f,1);
                     Sap(h+.079f,.049f,h+.096f,.043f,2);
-                    Sap(h+.096f,.043f,h+.16f,0,0);
+                    if(tekAgiz || ikiz || yassi || kemik)
+                    {
+                        Sap(h+.096f,.043f,h+.106f,.034f,1);
+                        Sap(h+.106f,.034f,h+.108f,0,2);
+                    }
+                    else Sap(h+.096f,.043f,h+(buyuk?.214f:.16f),0,0);
                 }
                 // Kesici ağız, omurga ve koyu yanaklar kapalı kesitlerle birleşir.
                 void Kanat(int adet,(float mesafe,float alt,float sirt,float ust,float kalinlik)[] kesit)
@@ -307,7 +318,31 @@ namespace Korant.Savas
                 void Hilal()
                 {
                     const int n=24;
-                    for(int kanat=-1;kanat<=1;kanat+=2)
+                    if(tekAgiz)
+                    {
+                        // Kör sırtta tokmak, satırda sivri kemik dişler.
+                        void Sirt(float boy,float y,float r,float uc,float egim)
+                        {
+                            Vector3 Kos(int i,float x,float b,float yukari)
+                            {
+                                float a=Mathf.PI*(i+.5f)/4;
+                                return new Vector3(-x,h+y+yukari+b*Mathf.Cos(a),b*Mathf.Sin(a));
+                            }
+                            for(int i=0;i<8;i++)
+                            {
+                                var a=Kos(i,.023f,r,0);
+                                var b=Kos(i+1,.023f,r,0);
+                                var c=Kos(i+1,boy,uc,egim);
+                                var d=Kos(i,boy,uc,egim);
+                                Dort(a,d,c,b,1);
+                                Yuz(c,d,new Vector3(-boy,h+y+egim,0),0);
+                            }
+                        }
+                        if(satir)
+                            for(int i=-1;i<=1;i++)Sirt(.118f-.018f*i*i,i*.044f,.022f,0,i*.032f);
+                        else Sirt(kutuk?.118f:.091f,0,kutuk?.042f:.031f,bicki?.023f:.043f,0);
+                    }
+                    for(int kanat=tekAgiz?1:-1;kanat<=1;kanat+=2)
                     {
                         Vector3 P(int j,int k,int yuz)
                         {
@@ -329,11 +364,32 @@ namespace Korant.Savas
                                 8=>(yay*.885f,.162f,.013f),
                                 _=>(yay,.183f,0f)
                             };
-                            return new Vector3(kanat*x,h+.004f+u*r*(u<0?1.055f:.98f),kanat*yuz*z*omurga);
+                            // Varyasyonları yalnız demirin dış kısmına uygula.
+                            // İki yüz kesici ağızda tam aynı noktada birleşir.
+                            float t=Mathf.Clamp01((k-2f)/7f);
+                            float y=u*r*(u<0?1.055f:.98f);
+                            if(kutuk || bicki)
+                            {
+                                x+=t*(bicki?-.006f:-.014f);
+                                y+=t*(-.039f-.018f*u+(bicki?.016f*u*u:0));
+                            }
+                            else if(ikiz)y-=t*.022f*u;
+                            else if(buyuk) { x+=.032f*t; y+=.038f*t*u; }
+                            else if(yassi) { x+=.036f*t*u*u; y-=.014f*t*u; }
+                            else if(kemik)x+=.012f*t*Mathf.Cos(3*Mathf.PI*u);
+                            else if(satir)
+                            {
+                                x+=t*(.019f+.036f*u*u)-(k==9 && j%2==1?.011f:0);
+                                y+=t*(.056f*u-.054f);
+                            }
+                            else if(yalman) { x+=t*(.033f-.041f*u); y+=t*(.061f*u+.019f); }
+                            return new Vector3(kanat*x,h+.004f+y,kanat*yuz*z*omurga);
                         }
                         for(int k=0;k<9;k++)
                         {
                             int m=k==8?0:k==1||k==4||k==6?2:1;
+                            if(kemik && k>1)m=k==4 || k==6?2:0;
+                            if((kutuk || bicki) && k>1 && k<8)m=1;
                             for(int j=0;j<n;j++)
                             {
                                 Dort(P(j,k,1),P(j,k+1,1),P(j+1,k+1,1),P(j+1,k,1),m);
