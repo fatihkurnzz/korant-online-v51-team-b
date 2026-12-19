@@ -96,31 +96,65 @@ else:
             blade(0,v(i*.081,y,z),v(i*.05,.115,-.197),.077,v(0,.026,0),[low,hi,skin,low,dark])
 # Baş, gaga veya kemik maske
 if harpy:
-    face='c9a9b2' if queen else 'ac887a' if not raven else '292938'
-    sweep(1,[v(0,y,z) for y,z in [(1.318,.375),(1.346,.36),(1.398,.343),(1.448,.338),(1.51,.312),(1.59,.291),(1.636,.279)]],
-          [0,.071,.114,.127,.126,.097,0],face,20,1.04)
+    face='ddc1bc' if queen else 'be9482' if not raven else '292938'
+    # Yatay yüz kesitleri. Çene, dudak yolu, elmacık kemikleri ve alın aynı ağda.
+    rows=[(1.306,.392,0,0),(1.318,.373,.045,.061),(1.341,.359,.073,.082),
+          (1.368,.352,.088,.096),(1.397,.348,.104,.102),(1.42,.345,.119,.109),
+          (1.439,.341,.123,.111),(1.458,.339,.121,.112),(1.482,.332,.126,.121),
+          (1.509,.317,.128,.128),(1.555,.303,.12,.134),(1.596,.29,.105,.103),(1.646,.276,0,0)]
+    start=len(points)
+    sweep(1,[v(0,y,z) for y,z,w,h in rows],[w for y,z,w,h in rows],face,32,1)
+    k=start
+    for y,z,w,h in rows:
+        if not w:
+            k+=1
+            continue
+        for j in range(32):
+            x=points[k][0]
+            depth=z+h*sin(j*pi/16)
+            if depth>z:
+                t=abs(x)
+                cheek=np.exp(-((t-.068)/.037)**2-((y-1.414)/.028)**2)
+                socket=np.exp(-((t-.053)/.037)**2-((y-1.451)/.016)**2)
+                depth+=.012*cheek-.009*socket
+                colors[k]=rgb(face)*(.98-.36*socket-.13*cheek)
+            points[k]=v(x,y,depth)
+            k+=1
     if raven:
         sweep(1,[v(0,1.48,.38),v(0,1.446,.437),v(0,1.403,.513),v(0,1.331,.56),v(0,1.245,.521)],
               [0,.069,.056,.031,0],[dark,hi,skin,low,black],10)
         blade(2,v(0,1.365,.392),v(0,-.053,.137),.042,v(0,0,.003),low)
     else:
-        sweep(1,[v(0,y,z) for y,z in [(1.49,.438),(1.444,.46),(1.4,.493),(1.385,.466)]],[0,.015,.025,0],face,10)
-        bulb(2,v(0,1.363,.434),.041,.012,.012,'732236',12)
+        sweep(1,[v(0,y,z) for y,z in [(1.479,.436),(1.45,.445),(1.418,.459),
+                (1.4,.471),(1.393,.469),(1.385,.449)]],[0,.012,.014,.019,.016,0],face,14,.93)
+        for side in [-1,1]:
+            bulb(1,v(side*.014,1.395,.46),.011,.008,.011,face,10)
+            bulb(1,v(side*.013,1.391,.466),.005,.003,.006,'563633',8)
+        bulb(2,v(0,1.366,.446),.036,.007,.009,'59212a',14)
+        bulb(2,v(0,1.357,.444),.029,.006,.009,'a44956',14)
     # Saç kökleri alnı çevreleyip enseye döner. Tepelik doğrudan kafatasına oturur.
     bulb(1,v(0,1.526,.268),.143,.127,.153,dark,18)
     for j in range(-5,6):
         r=abs(j)/5
-        a=v(.022*j,1.48-.014*r,.437-.061*r)
-        sweep(1,[a,a+v(0,.05,-.009),v(.025*j,1.61-.056*r,.363-.021*r),
-                v(.023*j,1.669-.057*r,.274),v(.026*j,1.609-.076*r,.164),v(.035*j,1.461-.062*r,.087)],
-              [0,.031,.039,.041,.044,0],[dark,low,skin,low,dark,black],10,.85)
+        a=v(.022*j,1.515+.024*r,.433-.055*r)
+        sweep(1,[a,a+v(0,.037,-.002),v(.025*j,1.61-.037*r,.394-.053*r),
+                v(.023*j,1.669-.046*r,.274),v(.026*j,1.609-.076*r,.164),v(.035*j,1.461-.062*r,.087)],
+              [0,.028,.035,.039,.044,0],[black,dark,low,skin,dark,black],10,.85)
+    # Alınlık saç diplerini kapatır. Ön sırada taşın oturduğu ayrı bir yuva vardır.
+    rim=bright if queen else hi
+    for side in (-1,1):
+        sweep(1,[v(side*x,y,z) for x,y,z in [(0,1.489,.435),(.011,1.506,.458),
+                (.058,1.534,.441),(.105,1.549,.401),(.134,1.55,.349),(.143,1.542,.293),(.129,1.517,.207)]],
+              [0,.026,.032,.037,.042,.036,0],[dark,rim,skin,rim,skin,rim,low],9,.62,guide=Y)
     plate(0,v(0,1.243,.288),Z,Y,.073,.14,.053,metal)
     bulb(0,v(0,1.252,.332),.022,.031,.016,light,8,True)
     if queen or raven:
         for j in range(-2,3):
-            a=v(.051*j,1.463+.009*abs(j),.424-.026*abs(j))
-            blade(1,a,v(.044*j,.326-.029*abs(j),-.069),.037,v(-.011*j,0,.006),[dark,bright,low,bright,bright])
-        bulb(1,v(0,1.545,.452),.024,.041,.017,light,8,True)
+            a=v(.05*j,1.495+.011*abs(j),.451-.021*abs(j))
+            d=v(.038*j,.315-.024*abs(j),-.05)
+            blade(1,a,d,.027,v(-.021*j,.005,.015),[low,bright,skin,hi,bright],.6)
+        plate(1,v(0,1.552,.462),Z,Y,.046,.062,.021,metal)
+        bulb(1,v(0,1.548,.478),.016,.025,.012,light,10,True)
     for j in range(4):
         plate(0,v(0,1.13-.09*j,.182-.035*j),Z,Y,.147-.011*j,.122,.048,metal)
         plate(0,v(0,1.15-.096*j,-.16-.033*j),-Z,Y,.167-.008*j,.119,.045,metal)
@@ -209,9 +243,13 @@ for side in range(2):
         claw(4,p(.345,.657,-.921),p(.248,.311,.093),.061,p(.019,.045,-.016),skin)
     # Göz yuvası ve alın çıkıntısı
     if harpy:
-        bulb(1,p(.054,1.451,.448),.043,.023,.016,black,12)
-        bulb(1,p(.055,1.45,.461),.026,.013,.008,light,10,True)
-        blade(1,p(.007,1.457,.477),p(.133,.078,-.101),.026,p(.019,-.012,.011),[low,bright,skin,bright,dark])
+        for lit in (False,True):
+            q=.006 if lit else 0
+            centre=.449 if raven else .446
+            sweep(1,[p(x,y,z+q) for x,y,z in [(.018,1.447,centre),(.034,1.445,centre+.004),
+                    (.052,1.446,centre),(.071,1.45,centre-.008),(.092,1.462,centre-.019)]],
+                  [0,.007,.01,.008,0] if lit else [0,.013,.016,.014,0],light if lit else black,10,.63,lit,guide=Y)
+        blade(1,p(.006,1.456,.461),p(.116,.046,-.072),.016,p(.015,-.004,.018),[low,black,dark,low,dark])
         blade(1,p(.103,1.4,.343),p(.106,.165,-.061),.041,p(.016,0,.006),face)
         if not queen:
             claw(1,p(.104,1.531,.316),p(.087,.281,-.117),.058,p(.061,.014,.006),hi)
