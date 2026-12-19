@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 namespace Korant.Savas.Arayuz
 {
+    // Karede son kamera ve iskelet konumu belli olunca, uçan sayılardan önce.
+    [DefaultExecutionOrder(360)]
     public sealed class BasUstuKatmani : MonoBehaviour
     {
         [SerializeField] BasUstuGostergesi _sablon;
