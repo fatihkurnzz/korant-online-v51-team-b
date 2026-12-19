@@ -188,8 +188,9 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
         g['skins'].append(dict(skin,inverseBindMatrices=ibm))
         if kahraman:
             from Modeller.zirh import bol
-            from Modeller.muhafiz import boya,pelerin,cene,baslik,omuzlari_ayir,omuz
+            from Modeller.muhafiz import boya,pelerin,cene,baslik,omuzlari_ayir,omuz,tepe
             triangles=omuzlari_ayir(arrays,triangles)
+            triangles=tepe(arrays,triangles)
             cene(arrays)
             deri=boya(g)
             alanlar=bol(body,'',skin,g['nodes'],arrays,triangles,read(source,skin['inverseBindMatrices']))

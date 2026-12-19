@@ -20,6 +20,25 @@ namespace Korant.Savas
         internal static string Anahtar(KarakterGorunusu g)
             =>g==null?"":"|g:"+Kod(g.skin)+"/"+Kod(g.hairColor)+"/"+Kod(g.eyeColor);
 
+        // UV adasındaki eski saç tonunu tepeye yaymadan yüz detaylarını koru.
+        internal static void MuhafizTeni(Transform model,List<Material> sahip)
+        {
+            var shader=Resources.Load<Shader>("KorantArazi/OcakTeni");
+            if(!shader || !shader.isSupported)return;
+            foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var eski=r.sharedMaterial;
+                if(!r.sharedMesh || r.sharedMesh.name!="Zirh_ic_0" || !eski ||
+                   !eski.HasProperty("baseColorTexture"))continue;
+                var yeni=new Material(shader){name="Ocak_Zeytin"};
+                yeni.SetTexture("_BaseMap",eski.GetTexture("baseColorTexture"));
+                yeni.SetTextureScale("_BaseMap",eski.GetTextureScale("baseColorTexture"));
+                yeni.SetTextureOffset("_BaseMap",eski.GetTextureOffset("baseColorTexture"));
+                r.sharedMaterial=yeni;
+                sahip.Add(yeni);
+            }
+        }
+
         internal static void Uygula(Transform model,string adres,KarakterGorunusu g,List<Material> sahip)
         {
             if(g==null)return;
@@ -66,6 +85,7 @@ namespace Korant.Savas
                         _ when (erika && Ad("Sancak_Orgu")) || (sovalye && Ad("Sancak_KisaSac"))
                             =>("Saç",Ton(g.hairColor,"#281f19",5f)),
                         _ when sovalye && Ad("Zirh_helm_0")=>("Ten",ten),
+                        _ when muhafiz && Ad("Ocak_Sac")=>("Saç",sac),
                         _ when muhafiz && Mat("Ocak_Zeytin")=>("Ten",ten),
                         _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
                         _ when (avci||sifa) && Ad("Head_Hands")=>("Ten",ten),

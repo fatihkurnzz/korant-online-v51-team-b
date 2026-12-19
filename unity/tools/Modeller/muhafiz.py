@@ -8,8 +8,8 @@ def boya(g):
     # Yüz ve ellerin özgün doku ayrıntısını koru. Yaratıkla ortak doku değişmez.
     ten = copy.deepcopy(g['materials'][0])
     ten['name'] = 'Ocak_Zeytin'
-    ten['pbrMetallicRoughness'].update(baseColorFactor=[.37, .65, .42, 1.], metallicFactor=.05, roughnessFactor=.72)
-    ten['emissiveFactor'] = [.079, .115, .071]
+    ten['pbrMetallicRoughness'].update(baseColorFactor=[.241, .568, .278, 1.], metallicFactor=.05, roughnessFactor=.72)
+    ten['emissiveFactor'] = [.045, .083, .029]
     zirh=g['materials'][0]
     zirh['pbrMetallicRoughness'].update(baseColorFactor=[.39,.31,.29,1.],roughnessFactor=.58)
     zirh['emissiveFactor']=[.14,.10,.085]
@@ -168,6 +168,68 @@ def pelerin(g, yaz, blok, sancak=False):
     g['meshes'].append(dict(name=ad,primitives=parcalar,weights=[0.],extras=dict(targetNames=['Savrulma'])))
 
 
+def tepe(dizi,ucgenler):
+    """Kaynak saçın hacmini tek kapalı çevrimden kes. Şakak ve kaşı koru."""
+    p=np.asarray(dizi['POSITION'])
+    x,y,z=p.T
+    t=np.asarray(ucgenler,int).reshape(-1,3)
+    sil=((y-.30*z>1.115)&(np.abs(x)<.147))[t].any(1)
+    _,g=np.unique(p.round(5),axis=0,return_inverse=True)
+    g=g.ravel()
+    kenar={}
+    for a,b,c in t[sil]:
+        for i,j in ((a,b),(b,c),(c,a)):
+            u,v=g[i],g[j]
+            if (v,u) in kenar:del kenar[v,u]
+            else:kenar[u,v]=i
+    ileri={u:v for u,v in kenar}
+    if len(ileri)!=len(kenar) or len(kenar)!=58:
+        raise ValueError('Kafa kesiti değişti')
+    ilk=i=next(iter(ileri))
+    hat=[]
+    while i in ileri:
+        j=ileri.pop(i)
+        hat.append(kenar[i,j])
+        i=j
+    if ileri or i!=ilk:raise ValueError('Kafa kesitinde açık kenar')
+    alt=p[hat]
+    aci=np.unwrap(np.arctan2(alt[:,0],alt[:,2]+.014))
+    if np.min(np.diff(aci))<=0:raise ValueError('Kafa kesiti ters')
+    # Çevreyi koruyarak alın çizgisinden tepeye doğru normalleri yumuşat.
+    # Tüm hat baş kemiğine yüzde yüz bağlı. Yeni kesitle aynı ağırlığı kullan.
+    n=len(hat)
+    once=hat
+    yuz=list(t[~sil])
+    def ekle(q,norm,j):
+        i=len(dizi['POSITION'])
+        dizi['POSITION'].append(tuple(q))
+        dizi['NORMAL'].append(tuple(norm/np.linalg.norm(norm)))
+        dizi['TEXCOORD_0'].append((.503+.128*q[0],.133-.042*q[2]))
+        for ad in ['WEIGHTS_0','JOINTS_0']:dizi[ad].append(dizi[ad][hat[j]])
+        return i
+    for kat in range(1,11):
+        u=kat/11
+        a=u*pi/2
+        cevre=[]
+        for j,b in enumerate(aci):
+            r=cos(a)
+            # Yanlarda daha geniş, tepede hafifçe arkaya yatık.
+            yatay=np.array([.092*sin(b),.112*cos(b)])
+            f=min(1.,u*3.)
+            f=f*f*(3-2*f)
+            yatay=yatay*f+(alt[j,[0,2]]+[0,.014])*(1-f)
+            q=(yatay[0]*r,alt[j,1]+(1.244-alt[j,1])*sin(a),-.014+yatay[1]*r-.009*u)
+            norm=np.array([sin(b)*r/.092,sin(a)/.135,cos(b)*r/.112])
+            cevre.append(ekle(q,norm,j))
+        for j in range(n):
+            k=(j+1)%n
+            yuz.extend([(once[j],once[k],cevre[j]),(once[k],cevre[k],cevre[j])])
+        once=cevre
+    ust=ekle((0.,1.244,-.023),np.array([0.,1.,0.]),0)
+    yuz.extend((once[j],once[(j+1)%n],ust) for j in range(n))
+    return np.asarray(yuz).reshape(-1,1).tolist()
+
+
 def cene(dizi):
     """Kafatasını, alt çeneyi ve boynu bağ pozunda biçimlendir."""
     p=np.asarray(dizi['POSITION'],float)
@@ -182,9 +244,9 @@ def cene(dizi):
         kas=bas*np.exp(-((y-1.132)/.021)**2)
         burun=bas*np.exp(-((y-1.061)/.025)**2)*np.exp(-(u/.025)**2)
         on=gecis((z-.012)/.048)
-        return np.stack((x+u*(bas*.072+cene*.31+burun*.38),
+        return np.stack((x+u*(bas*.14+cene*.42+burun*.46),
                          y-on*(.004*kas+.005*cene),
-                         z+on*(.024*cene+.012*kas+.005*burun)),axis=1)
+                         z+on*(.026*cene+.014*kas+.006*burun)),axis=1)
     # UV kesimlerinde aynı kopyalara aynı konum ve normal dönüşümü.
     n=np.asarray(dizi['NORMAL'],float)
     j=np.stack([(bicim(p+h)-bicim(p-h))/.00002 for h in np.eye(3)*.00001],axis=1)
@@ -192,19 +254,23 @@ def cene(dizi):
     yeni/=np.linalg.norm(yeni,axis=1)[:,None]
     dizi['NORMAL']=yeni.tolist()
     dizi['POSITION']=bicim(p).tolist()
-    # Saç çizgisi şakaklardan enseye iner. Altındaki özgün saçın
-    # bakır tonunu yalnız bu gövdede, renk köşeleri ile koyulaştır.
+    # Kazınmış kafa için aynı atlasın alındaki ten bölgesini kullan.
+    # Kapalı kaynak saç rengini yeni deri kabuğu eklemeden ayır.
     x,y,z=p.T
     u=np.abs(x-.003)
-    kis=gecis((.136-u)/.035)
-    esik=1.185-.061*gecis((.085-z)/.07)-.15*gecis((-.006-z)/.087)
-    maske=kis*gecis((y-esik+.014)/.033)
-    renk=np.ones((len(p),3))-maske[:,None]*np.array([.94,.964,.937])
+    kis=gecis((.135-u)/.025)
+    esik=1.083+.50*z-.012*gecis((u-.045)/.037)
+    maske=kis*gecis((y-esik+.008)/.027)
+    uv=np.array(dizi['TEXCOORD_0'])
+    alin=np.stack((.503+(x-.003)*.148,.133-.038*(z-.02)),axis=1)
+    uv[maske>.99]=alin[maske>.99]
+    dizi['TEXCOORD_0']=uv.tolist()
+    renk=np.ones((len(p),3))-maske[:,None]*np.array([.40,.47,.52])
     dizi['COLOR_0']=renk.tolist()
 
 
 def baslik(g, yaz):
-    """Baş kemiğiyle hareket eden örgü, kulak ve dişler. Tek çizim."""
+    """Örgüden bağımsız kulak ve alt dişler. İkisi de aynı başa bağlı."""
     eklem=next(i for i,n in enumerate(g['skins'][0]['joints'])
                if g['nodes'][n]['name'].split(':')[-1]=='Head')
     v,renk,t=[],[],[]
@@ -234,6 +300,25 @@ def baslik(g, yaz):
     kemik=(.89,.72,.46)
     ten=(.34,.34,.086)
     bakir=(.54,.215,.051)
+    for yon in (-1,1):
+        def taraf(x,y,z):return (.003+yon*x,y,z)
+        halka([taraf(.026,1.004,.064),taraf(.031,1.015,.093),taraf(.033,1.024,.104),
+               taraf(.034,1.045,.106),taraf(.035,1.053,.106)],
+               [.013,.012,.009,.005,.0007],[(.31,.20,.084),(.57,.37,.20),kemik,kemik,kemik],9)
+        halka([taraf(.068,1.075,.002),taraf(.087,1.079,.006),taraf(.112,1.094,-.007),
+               taraf(.14,1.115,-.027),taraf(.162,1.149,-.051)],
+              [.026,.035,.029,.014,.001], [ten,ten,(.254,.24,.087),(.26,.197,.08),(.17,.115,.052)],9,(0,1,0),.42)
+        # Kulak kıvrımının önü ve içi. İkinci bir kulak kabuğu ekleme.
+        kenar=[(.088,1.062,.009),(.083,1.094,.018),(.105,1.113,.009),
+               (.132,1.128,-.012),(.155,1.142,-.040),(.128,1.096,-.012),
+               (.103,1.065,.006)]
+        halka([taraf(x,y,z) for x,y,z in kenar],
+              [.002,.004,.005,.004,.0012,.003,.0016],(.40,.39,.102),6,(0,0,1))
+        halka([taraf(.088,1.073,.017),taraf(.096,1.092,.020),
+               taraf(.112,1.104,.008),taraf(.138,1.124,-.018)],
+              [.003,.009,.007,.001],(.115,.105,.034),7,(0,1,0),.41)
+    _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Bas','Ocak_DisKulak')
+    v,renk,t=[],[],[]
     # Saçın tarama yönünü tepedeki kabartılar da izler.
     for j in range(-4,5):
         u=j/5
@@ -247,21 +332,6 @@ def baslik(g, yaz):
               (sac,koyu,tel)[j%3],7)
     for yon in (-1,1):
         def taraf(x,y,z):return (.003+yon*x,y,z)
-        halka([taraf(.022,1.004,.062),taraf(.026,1.015,.091),taraf(.027,1.024,.103),
-               taraf(.029,1.041,.104),taraf(.030,1.046,.103)],
-               [.011,.010,.008,.004,.0007],[(.31,.20,.084),(.57,.37,.20),kemik,kemik,kemik],9)
-        halka([taraf(.068,1.075,.002),taraf(.087,1.079,.006),taraf(.112,1.094,-.007),
-               taraf(.14,1.115,-.027),taraf(.162,1.149,-.051)],
-              [.026,.035,.029,.014,.001], [ten,ten,(.254,.24,.087),(.26,.197,.08),(.17,.115,.052)],9,(0,1,0),.42)
-        # Kulak kıvrımının önü ve içi. İkinci bir kulak kabuğu ekleme.
-        kenar=[(.088,1.062,.009),(.083,1.094,.018),(.105,1.113,.009),
-               (.132,1.128,-.012),(.155,1.142,-.040),(.128,1.096,-.012),
-               (.103,1.065,.006)]
-        halka([taraf(x,y,z) for x,y,z in kenar],
-              [.002,.004,.005,.004,.0012,.003,.0016],(.40,.39,.102),6,(0,0,1))
-        halka([taraf(.088,1.073,.017),taraf(.096,1.092,.020),
-               taraf(.112,1.104,.008),taraf(.138,1.124,-.018)],
-              [.003,.009,.007,.001],(.115,.105,.034),7,(0,1,0),.41)
         # Şakaklardan kulağın arkasına inen üç tutam, iki ayrı bakır bağ.
         halka([taraf(.092+.038*a,1.153-.207*a,-.038-.057*sin(a*pi))
                for a in np.linspace(0,1,15)],[.014]*15,koyu,7)
@@ -278,6 +348,10 @@ def baslik(g, yaz):
             halka([taraf(.092+.038*a,1.153-.207*a,-.038-.057*sin(a*pi))
                    for a in [u-.034,u-.024,u+.024,u+.034]],
                   [.020,.023,.023,.020],[bakir,(.72,.34,.10),bakir,(.69,.32,.10)],9)
+    _bas_parcasi(g,yaz,eklem,v,renk,t,'Ocak_Sac','Ocak_Orgu')
+
+
+def _bas_parcasi(g,yaz,eklem,v,renk,t,ad,malzeme):
     p=np.array(v)
     e=np.array(t)
     a,b,c=p[e].transpose(1,0,2)
@@ -297,10 +371,10 @@ def baslik(g, yaz):
     idx=yaz([(i,) for tri in t for i in tri],'SCALAR','H')
     g['bufferViews'][g['accessors'][idx]['bufferView']]['target']=34963
     mal=len(g['materials'])
-    g['materials'].append(dict(name='Ocak_Orgu',pbrMetallicRoughness=dict(metallicFactor=.05,roughnessFactor=.58)))
+    g['materials'].append(dict(name=malzeme,pbrMetallicRoughness=dict(metallicFactor=.05,roughnessFactor=.58)))
     g['scenes'][0]['nodes'].append(len(g['nodes']))
-    g['nodes'].append(dict(name='Ocak_Bas',mesh=len(g['meshes']),skin=0))
-    g['meshes'].append(dict(name='Ocak_Bas',primitives=[dict(attributes=attrs,indices=idx,material=mal)]))
+    g['nodes'].append(dict(name=ad,mesh=len(g['meshes']),skin=0))
+    g['meshes'].append(dict(name=ad,primitives=[dict(attributes=attrs,indices=idx,material=mal)]))
 
 
 def omuzlari_ayir(dizi, ucgenler):

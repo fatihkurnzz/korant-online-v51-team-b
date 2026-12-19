@@ -82,6 +82,11 @@ namespace Korant.Savas
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
+            // Saç ayrı bir ağdır. Savaşçının kazınmış başında kulak ve dişler kalır.
+            if (!ilkel && adres=="modeller/KragmirMuhafiz.glb" && c.Sinif.Meslek=="warrior")
+                foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                    if(r.sharedMesh && r.sharedMesh.name=="Ocak_Sac")r.enabled=false;
+
             if (!ilkel && !t.Prefab && adres==ElDonanimi.Elentha)
                 SavasZirhi.BasligiAyarla(model,c.Zirh);
 
@@ -227,6 +232,8 @@ namespace Korant.Savas
             if (!ilkel && dokulu && !t.Prefab) SavasCubbesi.Kur(model,adres,c.Sinif.Meslek,malzemeler);
             if (!ilkel && dokulu && c.Zirh!=null && !t.Prefab)
                 SavasZirhi.Giy(model,bas,c.Zirh,adres,malzemeler);
+            if (!ilkel && adres=="modeller/KragmirMuhafiz.glb")
+                SavasGorunusu.MuhafizTeni(model,malzemeler);
             if (!ilkel && dokulu && !t.Prefab) SavasGorunusu.Uygula(model,adres,c.Zirh?.gorunus,malzemeler);
 
             // ---- bağlantı noktaları ----
