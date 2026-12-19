@@ -337,6 +337,9 @@ namespace Korant.Savas
             if ((degisim & (GorselDegisim.Can | GorselDegisim.Mp)) != 0) Can(h);
             if ((degisim & GorselDegisim.Durumlar) != 0 && _durum.Bul(h.Id, out var d)) _arayuz.DurumlarDegisti(h, d.Durumlar);
             if ((degisim & GorselDegisim.Dirildi) != 0) h.Goster(true);
+            // Marven'in kılıcı evre olayından sonra kalır. Sessiz tekrar
+            // aynı görünümü kurar, can yüzdesini burada yeniden hesaplama.
+            if (e is EvreEtkisi) h.EvreGoster();
             if (atlandi) return;
 
             var k = G(ip.Kaynak);

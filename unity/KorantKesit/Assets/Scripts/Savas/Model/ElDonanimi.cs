@@ -336,6 +336,18 @@ namespace Korant.Savas
 
         // Düşman yalnız görüntü taşır. Oyuncunun donanımına veya kayıtlarına bağlanmaz.
         Mesh baslik;
+        Mesh marvenKilic;
+        MeshFilter marvenEl;
+
+        internal void MarvenKilicCek(bool cek)
+        {
+            if(!marvenEl)return;
+            if(cek && !marvenKilic)marvenKilic=KisaKilic.Olustur();
+            marvenEl.sharedMesh=cek?marvenKilic:bicim;
+            Sag.localScale=cek?new Vector3(1.33f,1.68f,1.22f):Vector3.one;
+            Sag.name=cek?"Marven kılıcı":"Düşman scythe";
+        }
+
         internal static bool YaratikSilahi(Transform model,Transform sag,Transform bas,GorunumCozumu cozum)
         {
             var (kaynak,tur)=cozum.Insansi;
@@ -344,6 +356,8 @@ namespace Korant.Savas
             el.KilicMalzemeleri(tur);
             el.Sag=el.Bagla(sag,1,true);
             el.Sag.name="Düşman "+tur;
+            if(cozum.Anahtar=="mob:erlik" && tur=="scythe")
+                el.marvenEl=el.Sag.GetComponent<MeshFilter>();
             Kavrama(el.Sag,kaynak);
             el.baslik=DusmanBasligi.Tak(bas,cozum.Anahtar,kaynak,el.boyalar);
             // Yalnız görünüm. Sol kolun koruması motorun hasar ve
@@ -618,6 +632,7 @@ namespace Korant.Savas
 
         void OnDestroy()
         {
+            if(marvenKilic)Destroy(marvenKilic);
             if(baslik)Destroy(baslik);
             if(uzunBicim)Destroy(uzunBicim);
             if(solBicim)Destroy(solBicim);

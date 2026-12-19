@@ -13,6 +13,12 @@ namespace Korant.Savas
         // ---- kurulum (havuzda kalıcı) ----
         Transform _pivot, _model, _canCapasi;
         SkinnedMeshRenderer _pelerin;
+        ElDonanimi _marven;
+        internal void EvreGoster()
+        {
+            if(_marven)_marven.MarvenKilicCek(true);
+        }
+
         float _pelerinTam, _pelerinAn;
         readonly Transform[] _noktalar = new Transform[BaglantiNoktalari.Sayi];
         Renderer _halka;
@@ -133,6 +139,8 @@ namespace Korant.Savas
             _model = model;
             if(model && (cozum.Donanim!=null || cozum.Sinif.Adres!=null || cozum.Insansi.yol!=null))
                 _adim=HamleAdimi.Kur(model);
+            if(model && cozum.Anahtar=="mob:erlik")
+                _marven=model.GetComponent<ElDonanimi>();
             _canCapasi = canCapasi;
             // Kısa kılıç düzeninde Sinif.Adres boş kalır. Pelerinli gövdeyi gerçek ağından bul.
             if(model && (cozum.Insansi.yol=="modeller/KaraMuhafiz.glb" ||
@@ -163,6 +171,7 @@ namespace Korant.Savas
         {
             Id = id;
             Sablon = sablon;
+            if(_marven)_marven.MarvenKilicCek(false);
             _pelerinAn=0f;
             if(_pelerin)_pelerin.SetBlendShapeWeight(0,0f);
             Taraf = sablon != null ? sablon.Taraf : 'B';
@@ -183,6 +192,7 @@ namespace Korant.Savas
             HalkaGoster(false, Color.clear);
             Id = 0;
             Sablon = null;
+            if(_marven)_marven.MarvenKilicCek(false);
             gameObject.SetActive(false);
         }
 
