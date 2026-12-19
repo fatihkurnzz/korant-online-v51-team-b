@@ -31,6 +31,7 @@ def rotate(q,x):
 
 def measure(model):
     hero=model=='KragmirSavasci'
+    akrep=model in ('FelcEden','KiskacliAkrep','Akrep')
     g,values=read(model)
     nodes=g['nodes']
     ids={n['name']:j for j,n in enumerate(nodes)}
@@ -38,7 +39,7 @@ def measure(model):
     motions={a['name']:a for a in g['animations']}
     expected=base|({'SaldiriAlcak'} if hero else set())
     check(len(motions)==len(g['animations']) and set(motions)=={'Korant_'+n for n in expected},model+' klip listesi')
-    check(len(g['skins'][0]['joints'])==(20 if hero else 21),model+' kemikler')
+    check(len(g['skins'][0]['joints'])==(20 if hero else 29 if akrep else 21),model+' kemikler')
     if hero:
         check(parents[ids['SavasBaltasi']]==ids['BaltaYuvasi'],'silah bağı')
         check('Balta_Model' not in ids,'çift balta')
@@ -59,7 +60,13 @@ def measure(model):
                 check(np.abs(np.linalg.norm(v,axis=1)-1).max()<.001,name+' döndürme')
             channels[key['node'],key['path']]=v
         if not hero:
-            for j in range(5,21):
+            if model in ('AlKanat','Dogan'):
+                for k in ('WingL','WingTipL','WingR','WingTipR','Jaw','LeftHand','RightHand'):
+                    check(np.max(np.ptp(channels[ids[k],'rotation'],axis=0))>.001,model+' sabit '+k+' '+name)
+                if name=='Korant_Bekleme':
+                    for k in ('FootL','FootR'):
+                        check(np.max(np.abs(channels[ids[k],'translation']))<1e-5,model+' ayak kayması')
+            for j in range(2,31 if akrep else 23):
                 check((j,'rotation') in channels and (j,'translation') in channels,name+' bacak')
             if name.startswith('Korant_Saldiri'):
                 t=.45 if name.endswith('1') else .55
@@ -96,7 +103,7 @@ def measure(model):
             pos=world('Efekt')[2*i]
             check(pos[2]>1.0 and abs(pos[0])<.11,name+' ileri uzanım')
             if name.endswith('Alcak'):check(pos[1]<1.0,'alçak hedef')
-    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else '8 çift kemikli bacak')
+    print(model,len(motions),'klip',('en büyük tutuş farkı %.3f mm'%(worst*1000)) if hero else 'kanatlar, çene, pençeler ve sabit ayaklar' if model in ('AlKanat','Dogan') else '8 bacak ve 8 kuyruk eklemi' if akrep else '8 çift kemikli bacak')
 
 def savas_kaynagi():
     """Ürün kimliklerini model üretiminden ve Unity eşlemesinden ayrı oku."""
@@ -159,5 +166,5 @@ def savas_kaynagi():
         print(model,len(klipler),'klip, iki kol zinciri ve kök konumu')
 
 if __name__=='__main__':
-    for m in ['Karadul','YamyamTarantula','Tarantula','KragmirSavasci']:measure(m)
+    for m in ['Karadul','YamyamTarantula','Tarantula','AlKanat','Dogan','FelcEden','KiskacliAkrep','Akrep','KragmirSavasci']:measure(m)
     savas_kaynagi()

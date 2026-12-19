@@ -66,6 +66,11 @@ namespace Korant.Savas
             SinifGorselHaritasi.OnekMob + "black_widow" => "modeller/Karadul.glb",
             SinifGorselHaritasi.OnekMob + "man_eating_tarantula" => "modeller/YamyamTarantula.glb",
             SinifGorselHaritasi.OnekMob + "tarantula" => "modeller/Tarantula.glb",
+            SinifGorselHaritasi.OnekMob + "crimson_wing" => "modeller/AlKanat.glb",
+            SinifGorselHaritasi.OnekMob + "falcon" => "modeller/Dogan.glb",
+            SinifGorselHaritasi.OnekMob + "paralyzer" => "modeller/FelcEden.glb",
+            SinifGorselHaritasi.OnekMob + "pincers_scorpion" => "modeller/KiskacliAkrep.glb",
+            SinifGorselHaritasi.OnekMob + "scorpion" => "modeller/Akrep.glb",
             _ => Insansi.yol
         };
 
