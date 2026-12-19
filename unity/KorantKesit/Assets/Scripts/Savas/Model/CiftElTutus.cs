@@ -40,6 +40,73 @@ namespace Korant.Savas
         public bool Temas { get; private set; }
         internal Transform Efekt => isActiveAndEnabled && _birim != null ? efekt : null;
 
+        // Bu iskeletin başparmak ve dört parmak zinciri için 25,6 mm
+        // yarıçaplı sap çevresinde ölçülmüş yerel eklem açıları.
+        // Başka gövde veya silaha bu kalıbı aktarma.
+        sealed class BaltaParmaklari
+        {
+            readonly Transform[] eklem=new Transform[30];
+            readonly Quaternion[] once=new Quaternion[30], kavra=new Quaternion[30];
+
+            public static BaltaParmaklari Hazirla(Transform sag,Transform sol)
+            {
+                var el=new BaltaParmaklari();
+                if(!el.Bagla(sag,true) || !el.Bagla(sol,false))return null;
+                return el;
+            }
+
+            bool Bagla(Transform el,bool sag)
+            {
+                int i=sag?0:15;
+                string on=sag?"RightHand":"LeftHand";
+                bool Zincir(string ad,Vector3 a,Vector3 b,Vector3 c)
+                {
+                    var kok=el;
+                    for(int j=1;j<=3;++j)
+                    {
+                        var k=ModelKurucu.SonekleBul(kok,on+ad+j);
+                        if(!k || k.parent!=kok)return false;
+                        var aci=j==1?a:j==2?b:c;
+                        float yan=sag?-1f:1f;
+                        eklem[i]=k;
+                        kavra[i++]=Quaternion.AngleAxis(yan*aci.z,Vector3.forward)
+                                 *Quaternion.AngleAxis(yan*aci.y,Vector3.up)
+                                 *Quaternion.AngleAxis(aci.x,Vector3.right);
+                        kok=k;
+                    }
+                    return true;
+                }
+                bool Buk(string ad,float a,float b,float c)=>
+                    Zincir(ad,Vector3.right*a,Vector3.right*b,Vector3.right*c);
+                return Buk("Index",40.1f,78.1f,34.2f) && Buk("Middle",75f,23f,64.3f)
+                    && Buk("Ring",67.2f,25.6f,61.1f) && Buk("Pinky",56.4f,23f,40f)
+                    && Zincir("Thumb",new Vector3(48.1f,-2.2f,-5.8f),
+                        new Vector3(-6.2f,-11.3f,24.8f),new Vector3(-8.1f,10.6f,32.9f));
+            }
+
+            bool kapali;
+            public void Tut()
+            {
+                for(int i=0;i<eklem.Length;i++)
+                {
+                    once[i]=eklem[i].localRotation;
+                    eklem[i].localRotation=kavra[i];
+                }
+                kapali=true;
+            }
+
+            public void Ac()
+            {
+                if(!kapali)return;
+                for(int i=0;i<eklem.Length;i++)if(eklem[i])eklem[i].localRotation=once[i];
+                kapali=false;
+            }
+        }
+
+        BaltaParmaklari parmaklar;
+        internal void BaltaKavramasi(Transform sag,Transform sol) =>
+            parmaklar=BaltaParmaklari.Hazirla(sag,sol);
+
         // Sol avuç ve sağ kavrama aynı yön sözleşmesini kullanır. Kemik eksenleri serbesttir.
         internal struct Kol
         {
@@ -128,6 +195,7 @@ namespace Korant.Savas
 
         void Birak()
         {
+            parmaklar?.Ac();
             if (_yazildi)
             {
                 if (!_yalnizSol) _sag.GeriAl();
@@ -217,6 +285,7 @@ namespace Korant.Savas
             _yazildi = true;
             Temas = (solAvuc.position - destek.position).sqrMagnitude < 0.000001f;
             if (!Temas) Birak();
+            else parmaklar?.Tut();
         }
     }
 }

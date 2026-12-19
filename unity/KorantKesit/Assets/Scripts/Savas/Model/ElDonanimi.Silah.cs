@@ -55,23 +55,32 @@ namespace Korant.Savas
                 avuc.localRotation=Quaternion.LookRotation(Vector3.forward,new Vector3(1,.04f,0));
             }
             bool muhafiz=sinif.Adres=="modeller/KragmirMuhafiz.glb";
+            bool agirBalta=muhafiz && sinif.Sag?.taban=="w:axe2:0";
             if(muhafiz)
             {
                 // Başparmaklar sapın ucuna bakar. Bilekleri birbirinin tersine
                 // kırmadan, kolun uzandığı ekseni kabza düzlemine yatır.
                 var eksen=AvucOlcusu(sinif.Adres).yon;
+                if(agirBalta)
+                {
+                    // Her iki avucun boğum sırasındaki eğimi aynı sapla hizala.
+                    eksen=new Vector3(-1f,.195f,.015f);
+                    Sag.localPosition=new Vector3(.018f,.153f,.049f);
+                    avuc.localPosition=new Vector3(-.018f,.153f,.049f);
+                }
                 var solEksen=new Vector3(-eksen.x,eksen.y,eksen.z);
                 Sag.localRotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(Sag.localPosition,eksen),eksen);
                 avuc.localRotation=Quaternion.LookRotation(Vector3.ProjectOnPlane(avuc.localPosition,solEksen),solEksen);
             }
             var destek=new GameObject("Sol el desteği").transform;
             destek.SetParent(Sag,false);
-            destek.localPosition=Vector3.down*(muhafiz && sinif.Sag?.taban=="w:axe2:0"?.236f:tur=="sword2"?.163f:tur=="lance" || tur=="spear"?.242f:.124f);
+            destek.localPosition=Vector3.down*(agirBalta?.236f:tur=="sword2"?.163f:tur=="lance" || tur=="spear"?.242f:.124f);
             var uc=new GameObject("Silah ucu").transform;
             uc.SetParent(Sag,false);
             uc.localPosition=Vector3.up*(tur=="sword2"?1.04f:tur=="lance"?1.41f:tur=="spear"?1.18f:.76f);
             uzunKilic=Sag;
             uzunTutus=Sag.gameObject.AddComponent<CiftElTutus>();
+            if(agirBalta)uzunTutus.BaltaKavramasi(Sag.parent,sol);
             uzunTutus.UzunKilic(avuc,destek,uc,tur=="axe2" || tur=="mace2" ? CiftElTuru.Balta : CiftElTuru.Kilic);
         }
 
