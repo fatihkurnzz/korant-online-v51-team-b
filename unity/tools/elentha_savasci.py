@@ -64,16 +64,18 @@ def time_keys(clip,keys):
         return end*(f*target/original if f<=original else target+(f-original)*(1-target)/(1-original))
     return [(remap(t),) for t, in keys]
 
-def build():
-    source = json.loads((SOURCE/'characters/paket.json').read_bytes())['characters/paladin.json']
+def build(body='paladin', extra=False):
+    source = json.loads((SOURCE/'characters/paket.json').read_bytes())['characters/'+body+'.json']
     clips = json.loads((SOURCE/'anims/paket.json').read_bytes())
     g = {key:source[key] for key in ('materials','samplers','nodes','scene','scenes')}
-    # İki ten ağı düğümünü dönüşümsüz ana kökün yanına taşı.
+    # Ten ağlarını dönüşümsüz ana kökün yanına taşı.
     root=g['nodes'][0]
-    for i in list(root['children']):
-        if 'skin' in g['nodes'][i]:
-            root['children'].remove(i)
-            g['scenes'][0]['nodes'].append(i)
+    for node in g['nodes']:
+        for i in list(node.get('children',())):
+            if 'skin' in g['nodes'][i]:
+                node['children'].remove(i)
+                g['scenes'][0]['nodes'].append(i)
+                if not node['children']:del node['children']
     g.update(asset={'version':'2.0','generator':'Korant V51'}, meshes=[], skins=[], textures=[], images=[],
              bufferViews=[], accessors=[], animations=[])
     data = bytearray()
@@ -96,7 +98,7 @@ def build():
         metal = mat['pbrMetallicRoughness']
         metal['roughnessFactor'] = .47
         mat['emissiveTexture'] = dict(metal['baseColorTexture'])
-        mat['emissiveFactor'] = [.53,.59,.72]
+        mat['emissiveFactor'] = [.53,.59,.72] if body=='paladin' else [.28,.24,.21]
     for img in source['images']:
         # glTFast'in standart PNG yolu. Kaynak piksel boyutu ve alfa kanalı korunur.
         raw = subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-frames:v','1','-vf','setsar=1','-pix_fmt','rgba','-c:v','png',
@@ -129,8 +131,11 @@ def build():
             primitives.append(dict(attributes=attrs,indices=tri,material=prim['material']))
         g['meshes'].append(dict(name=mesh['name'],primitives=primitives))
     target = {n['name']:i for i,n in enumerate(g['nodes'])}
-    for clip,name in [('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
-                      ('hit','Korant_Vurulma'),('death','Korant_Olum'),('victory','agree')]:
+    actions=[('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
+                      ('hit','Korant_Vurulma'),('death','Korant_Olum'),('victory','agree')]
+    if extra:
+        actions.extend([('cast','Korant_Buyu'),('cast2','Korant_Buyu2'),('shoot','Korant_Yay')])
+    for clip,name in actions:
         origin=clips['anims/'+clip+'.json']
         anim=origin['animations'][0]
         samplers,channels,times=[],[],{}
@@ -156,10 +161,19 @@ def build():
     return struct.pack('<4sIII4s',b'glTF',2,28+len(header)+len(data),len(header),b'JSON')+header+struct.pack('<I4s',len(data),b'BIN\0')+data
 
 if __name__=='__main__':
+    if sys.argv[1:] in (['--yaratiklar'],['--yaratiklar','--denetle']):
+        for kaynak,ad in [('goblin','Goblin'),('orc','Trol'),('dark_knight','KaraMuhafiz')]:
+            hedef=OUTPUT.with_name(ad+'.glb')
+            sonuc=build(kaynak,True)
+            if '--denetle' in sys.argv:
+                if not hedef.is_file() or hedef.read_bytes()!=sonuc:sys.exit(ad+' GLB güncel değil')
+            else:hedef.write_bytes(sonuc)
+            print(hedef.name,len(sonuc))
+        sys.exit(0)
     result=build()
     if sys.argv[1:]==['--denetle']:
         if not OUTPUT.is_file() or OUTPUT.read_bytes()!=result:sys.exit('Elentha GLB güncel değil')
     elif not sys.argv[1:]:
         OUTPUT.write_bytes(result)
-    else:sys.exit('elentha_savasci.py [--denetle]')
+    else:sys.exit('elentha_savasci.py [--yaratiklar] [--denetle]')
     print(OUTPUT.name,len(result))

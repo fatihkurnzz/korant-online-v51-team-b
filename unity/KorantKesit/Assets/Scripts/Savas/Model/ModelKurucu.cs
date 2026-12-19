@@ -17,7 +17,8 @@ namespace Korant.Savas
         {
             var t = c.Tanim;
             var adres = t ? ElDonanimi.Adres(c.Donanim,t.ModelAdresi) : null;
-            bool ozelYaratik = t && !t.Prefab && string.IsNullOrEmpty(adres) && c.YaratikModeli != null;
+            bool insansi = t && !t.Prefab && adres=="modeller/Xbot.glb" && c.Insansi.yol!=null;
+            bool ozelYaratik = insansi || (t && !t.Prefab && string.IsNullOrEmpty(adres) && c.YaratikModeli != null);
             if (ozelYaratik) adres = c.YaratikModeli;
             bool dokulu = ozelYaratik || adres == ElDonanimi.Kragmir || adres == ElDonanimi.Elentha;
             var kok = new GameObject("Birim:" + c.Anahtar);
@@ -69,7 +70,7 @@ namespace Korant.Savas
                 legacy = model.GetComponentInChildren<Animation>(true);
                 if (dokulu && legacy)
                 {
-                    var durus=legacy.GetClip(ozelYaratik || adres == ElDonanimi.Kragmir ?"Korant_Bekleme":"idle");
+                    var durus=legacy.GetClip((ozelYaratik && !insansi) || adres == ElDonanimi.Kragmir ?"Korant_Bekleme":"idle");
                     if(durus) durus.SampleAnimation(legacy.gameObject,0);
                 }
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
@@ -96,7 +97,7 @@ namespace Korant.Savas
             // diğer birimlerin yuvasına taşır. Uzunluğu da dizilim ölçeğiyle sınırla.
             if (dortAyak && sinirVar && sinir.size.z > hamBoy * 2.13f)
                 olcek *= hamBoy * 2.13f / sinir.size.z;
-            if ((dortAyak || (ozelYaratik && !ilkel)) && sinirVar)
+            if ((dortAyak || (ozelYaratik && !insansi && !ilkel)) && sinirVar)
                 bg.OneTasma = Mathf.Max(0f, (sinir.max.z - model.position.z) * olcek - .38f);
             model.localScale = model.localScale * olcek;
             // Modelin tüm eksenlerini aynı oranda büyüttük. Doğru ölçüyü tekrar örnekleme.
@@ -136,6 +137,9 @@ namespace Korant.Savas
             // Boya ve beden ölçümüne silah dahil edilmez. Aynı soketler Çanta'da kullanılır.
             if (c.Donanim!=null && t && !t.Prefab && (ilkel || !ElDonanimi.Kur(model,c.Donanim)))
                 Debug.LogWarning("[Savas] Silah için gerekli GLB el kemikleri bulunamadı.");
+
+            if(insansi && !ilkel && !ElDonanimi.YaratikSilahi(model,sagEl,c.Insansi.silah))
+                Debug.LogWarning("[Savas] Yaratık silahı için el yuvası bulunamadı: "+c.Anahtar);
 
             // ---- bağlantı noktaları ----
             var noktalar = new Transform[BaglantiNoktalari.Sayi];

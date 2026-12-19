@@ -183,9 +183,23 @@ namespace Korant.Savas
             return takim;
         }
 
-        void KilicMalzemeleri()
+        // Düşman yalnız görüntü taşır. Oyuncunun donanımına veya kayıtlarına bağlanmaz.
+        internal static bool YaratikSilahi(Transform model,Transform sag,string tur)
         {
-            bicim=KisaKilic.Olustur();
+            if(!sag || string.IsNullOrEmpty(tur))return false;
+            var el=model.gameObject.AddComponent<ElDonanimi>();
+            el.KilicMalzemeleri(tur);
+            el.Sag=el.Bagla(sag,1,true);
+            el.Sag.name="Düşman "+tur;
+            if(tur=="dagger")el.Sag.localScale=new Vector3(.76f,.65f,.84f);
+            if(tur=="sword")el.Sag.localScale=new Vector3(1.19f,1.23f,1.1f);
+            el.Sag.gameObject.SetActive(true);
+            return true;
+        }
+
+        void KilicMalzemeleri(string tur="sword")
+        {
+            bicim=tur=="sword" || tur=="dagger" ? KisaKilic.Olustur() : DusmanSilahi.Olustur(tur);
             Boya(new Color32(227,230,222,255),.46f,.73f);
             Boya(new Color32(118,131,144,255),.53f,.48f);
             Boya(new Color32(197,143,77,255),.53f,.48f);

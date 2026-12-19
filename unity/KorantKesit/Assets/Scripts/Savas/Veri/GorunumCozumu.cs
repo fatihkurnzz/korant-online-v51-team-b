@@ -25,15 +25,46 @@ namespace Korant.Savas
         public float Olcek { get; }
 
         // Aynı tür tanımını paylaşan yaratıklar farklı iskelet ve kliplerle gelebilir.
+        // Web models.json içindeki gövdeler ve savaş kimliklerindeki silahlar.
+        internal (string yol,string silah) Insansi => Anahtar switch
+        {
+            "mob:black_guard" => ("modeller/KaraMuhafiz.glb","sword"),
+            "mob:bugbear" => ("modeller/Goblin.glb","club"),
+            "mob:dark_knight" => ("modeller/KaraMuhafiz.glb","sword"),
+            "mob:dark_soldier" => ("modeller/KaraMuhafiz.glb","sword"),
+            "mob:death_knight" => ("modeller/KaraMuhafiz.glb","sword"),
+            "mob:doom_knight" => ("modeller/KaraMuhafiz.glb","scythe"),
+            "mob:doom_soldier" => ("modeller/KaraMuhafiz.glb","sword"),
+            "mob:dread_knight" => ("modeller/KaraMuhafiz.glb","axe"),
+            "mob:erlik" => ("modeller/KaraMuhafiz.glb","scythe"),
+            "mob:goblin" => ("modeller/Goblin.glb","dagger"),
+            "mob:goblin_bouncer" => ("modeller/Goblin.glb","club"),
+            "mob:goblin_juggler" => ("modeller/Goblin.glb","dagger"),
+            "mob:goblin_necromancer" => ("modeller/Goblin.glb","dagger"),
+            "mob:half_troll_captain" => ("modeller/Trol.glb","club"),
+            "mob:half_troll_warrior" => ("modeller/Trol.glb","club"),
+            "mob:hobgoblin" => ("modeller/Goblin.glb","axe"),
+            "mob:kobold" => ("modeller/Goblin.glb","dagger"),
+            "mob:shadow_knight" => ("modeller/KaraMuhafiz.glb","sword"),
+            "mob:troll" => ("modeller/Trol.glb","club"),
+            "mob:troll_berserker" => ("modeller/Trol.glb","club"),
+            "mob:troll_captain" => ("modeller/Trol.glb","club"),
+            "mob:troll_king" => ("modeller/Trol.glb","club"),
+            "mob:troll_shaman" => ("modeller/Trol.glb","club"),
+            "mob:troll_warrior" => ("modeller/Trol.glb","axe"),
+            "mob:troll_witch_doctor" => ("modeller/Trol.glb","club"),
+            _ => (null,null)
+        };
+
         public string YaratikModeli => Anahtar switch
         {
             SinifGorselHaritasi.OnekMob + "black_widow" => "modeller/Karadul.glb",
             SinifGorselHaritasi.OnekMob + "man_eating_tarantula" => "modeller/YamyamTarantula.glb",
             SinifGorselHaritasi.OnekMob + "tarantula" => "modeller/Tarantula.glb",
-            _ => null
+            _ => Insansi.yol
         };
 
-        public string HavuzAnahtari => (Donanim == null ? YaratikModeli : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
+        public string HavuzAnahtari => (Donanim == null ? YaratikModeli + "|" + Insansi.silah : "yerel|" + Anahtar + "|" + Donanim.cins + "|" + ElDonanimi.Adres(Donanim,Tanim ? Tanim.ModelAdresi : null))
             + "|" + (Tanim != null ? Tanim.HavuzAnahtari : "-")
             + "|" + ColorUtility.ToHtmlStringRGB(Renk) + "|" + ColorUtility.ToHtmlStringRGB(IkincilRenk)
             + "|" + Olcek.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);

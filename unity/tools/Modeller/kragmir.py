@@ -49,6 +49,47 @@ for mesh in g['meshes']:
     for prim in mesh['primitives']:
         prim['indices']=ma[prim['indices']]
         prim['attributes']={k:ma[v] for k,v in prim['attributes'].items()}
+# V10'un ön ve arka kumaş uçlarıyla uylukları karakter paftasının
+# gri boşluklarından uzak tut. Her UV adasını kendi paneline taşı.
+def doku_alani(ad):
+    p=next(m for m in g['meshes'] if m['name']==ad)['primitives'][0]
+    assert p['material']==1 and g['images'][0]['mimeType']=='image/png'
+    def dizi(k,t,boy):
+        a=g['accessors'][k]
+        v=g['bufferViews'][a['bufferView']]
+        assert 'byteStride' not in v
+        return np.frombuffer(buf,dtype=t,count=a['count']*boy,
+            offset=v['byteOffset']+a.get('byteOffset',0)).reshape(-1,boy)
+    uv=dizi(p['attributes']['TEXCOORD_0'],'<f4',2)
+    indis=dizi(p['indices'],'<u2',1).reshape(-1,3)
+    if ad=='Mesh_Etek':
+        assert len(indis)==640
+        for aralik,orta in [(indis[106:196],478),(indis[196:286],2016)]:
+            sec=np.unique(aralik)
+            x,y=(uv[sec]*[2496,1664]).T
+            assert len(sec)==64 and np.max(np.abs(x-orta))<91
+            d=np.clip((y-975)/210,0,1)
+            x=orta+(x-orta)*(.94-.36*d)
+            y=y-107*d*d*(3-2*d)
+            uv[sec]=np.column_stack((x/2496,y/1664))
+    else:
+        assert len(indis)==262
+        x,y=(uv*[2496,1664]).T
+        on=x<1248
+        orta=np.where(on,478,2016)
+        uzaklik=np.abs(x-orta)
+        # Her iki yanda şeritlerin arasında kalan deri ve zincir doku.
+        x=orta+np.sign(x-orta)*np.interp(uzaklik,[0,50,105,151],[94,99,127,150])
+        y=np.interp(y,[835,975,1166],[881,977,1100])
+        uv[:]=np.column_stack((x/2496,y/1664))
+
+doku_alani('Mesh_Etek')
+doku_alani('Mesh_Bacak')
+# Koyu arenada yüz ile dövme detaylarını ortam gölgesinde okunur tut.
+for material in (g['materials'][1],g['materials'][4]):
+    material['emissiveTexture']=dict(material['pbrMetallicRoughness']['baseColorTexture'])
+    material['emissiveFactor']=[.19,.16,.125] if material['name']=='Dövme' else [.29,.25,.17]
+
 def acc(array,key,ctype=5126,target=None):
     a=np.asarray(array,dtype={5126:'<f4',5123:'<u2'}[ctype])
     t=dict(bufferView=view(a.tobytes(),target),componentType=ctype,count=len(a),type=key)
@@ -56,6 +97,34 @@ def acc(array,key,ctype=5126,target=None):
         t.update(min=np.atleast_1d(a.min(0)).tolist(),max=np.atleast_1d(a.max(0)).tolist())
     g['accessors'].append(t)
     return len(g['accessors'])-1
+# İç yüz metal gibi gökyüzünü yansıtmasın. Ön ve arka etek panellerinin
+# içini aynı kemik ağırlıklarıyla, dış yüzden 3 mm içeride ayrı ör.
+def astar():
+    etek=next(m for m in g['meshes'] if m['name']=='Mesh_Etek')
+    ilk=etek['primitives'][0]
+    def oku(k,t):
+        a=g['accessors'][k]
+        v=g['bufferViews'][a['bufferView']]
+        assert 'byteStride' not in v
+        return np.frombuffer(buf,dtype=t,count=v['byteLength']//np.dtype(t).itemsize,
+                             offset=v['byteOffset']).reshape(a['count'],-1).copy()
+    dis=oku(ilk['indices'],'<u2').reshape(-1,3)[106:286]
+    sec,indis=np.unique(dis,return_inverse=True)
+    ic=indis.reshape(-1,3)[:,[0,2,1]]
+    def al(ad,t='<f4'):
+        return oku(ilk['attributes'][ad],t)[sec]
+    x=al('POSITION')
+    x[:,2]-=.003*np.sign(x[:,2])
+    ayar=dict(name='Bordo dokuma astar',doubleSided=False,
+              pbrMetallicRoughness=dict(baseColorFactor=[.105,.017,.019,1],metallicFactor=0,roughnessFactor=.96))
+    g['materials'].append(ayar)
+    attrs=dict(POSITION=acc(x,'VEC3',target=34962),
+               NORMAL=acc(-al('NORMAL'),'VEC3',target=34962),
+               JOINTS_0=acc(al('JOINTS_0','u1'),'VEC4',5123,34962),
+               WEIGHTS_0=acc(al('WEIGHTS_0'),'VEC4',target=34962))
+    etek['primitives'].append(dict(attributes=attrs,indices=acc(ic.flatten(),'SCALAR',5123,34963),material=len(g['materials'])-1))
+astar()
+
 # Saldırı zamanlarını 0,45 ve 0,55 temasına getir. Desteği ve eli aynı saatle taşı.
 for clip in g['animations']:
     name=clip['name']
