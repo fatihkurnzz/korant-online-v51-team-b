@@ -140,7 +140,7 @@ def kavrama(ek,q):
     x,y,z,w=q
     return (d*x+w*a+b*z-c*y,d*y+w*b+c*x-a*z,d*z+w*c+a*y-b*x,d*w-a*x-b*y-c*z)
 
-def build(body='paladin', extra=False, kahraman=False):
+def build(body='paladin', extra=False, kahraman=False, ocak=False):
     source = json.loads((SOURCE/'characters/paket.json').read_bytes())['characters/'+body+'.json']
     clips = json.loads((SOURCE/'anims/paket.json').read_bytes())
     g = {key:source[key] for key in ('materials','samplers','nodes','scene','scenes')}
@@ -220,7 +220,17 @@ def build(body='paladin', extra=False, kahraman=False):
         giyilen=kahraman or body in ('paladin','archer','priest','mage')
         if giyilen:from Modeller.zirh import bol
         kaynaklar={n['mesh']:n for n in g['nodes'] if 'mesh' in n}
+        if ocak:
+            from Modeller.ocak_kadin import ayikla,bas_ekle
+            assert body=='archer' and len(g['nodes'])==72
+            g['scenes'][0]['nodes']=[i for i in g['scenes'][0]['nodes'] if i<68]
+            g['nodes']=g['nodes'][:68]
+            # Avuçlar, gövde ve ellerin özgün normal haritasını koru.
+            m=g['materials'][3]
+            m['pbrMetallicRoughness']['baseColorFactor']=[.192,.735,.285,1.]
+            m['emissiveFactor']=[.045,.108,.039]
         for no,mesh in enumerate(source['meshes']):
+            if ocak and no not in (1,2):continue
             yuzeyler={}
             node=kaynaklar[no]
             skin=source['skins'][node['skin']]
@@ -234,6 +244,9 @@ def build(body='paladin', extra=False, kahraman=False):
                         vals=[tuple(x/sum(y*y for y in row)**.5 for x in row) for row in vals]
                     decoded[key]=vals
                 indices=read(source,prim['indices'])
+                if ocak:
+                    adlar=[g['nodes'][j]['name'].split(':')[-1] for j in skin['joints']]
+                    decoded,indices=ayikla(no,decoded,indices,read(source,skin['inverseBindMatrices']),adlar)
                 decoded['TANGENT']=list(tangents(decoded,indices))
                 alanlar=bol(body,mesh['name'],skin,g['nodes'],decoded,indices,read(source,skin['inverseBindMatrices'])) if giyilen else [
                     ('ic',range(len(decoded['POSITION'])),indices,None)]
@@ -253,9 +266,10 @@ def build(body='paladin', extra=False, kahraman=False):
                         parca['targets']=[dict(POSITION=a)]
                     yuzeyler.setdefault(bolge,[]).append(parca)
             for say,(bolge,prims) in enumerate(yuzeyler.items()):
-                if not say:n=node
+                if not say and not ocak:n=node
                 else:
                     n=dict(skin=node['skin'])
+                    if ocak:n['name']='Ocak_Govde_'+str(no)
                     g['scenes'][0]['nodes'].append(len(g['nodes']))
                     g['nodes'].append(n)
                 n['mesh']=len(g['meshes'])
@@ -265,6 +279,7 @@ def build(body='paladin', extra=False, kahraman=False):
                     bicim['name']=n['name']='Zirh_'+bolge+'_'+str(no)
                     bicim.update(weights=[0.0],extras=dict(targetNames=['Kabartma']))
                 g['meshes'].append(bicim)
+        if ocak:bas_ekle(g,source,read,write,view,OUTPUT.with_name('KragmirSavasci.glb'))
     target = {n['name']:i for i,n in enumerate(g['nodes'])}
     actions=[('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
                       ('hit','Korant_Vurulma'),('death','Korant_Olum'),('victory','agree')]
@@ -317,6 +332,7 @@ def build(body='paladin', extra=False, kahraman=False):
 
 if __name__=='__main__':
     gruplar={
+        '--orgu':[('archer','KragmirOrgu')],
         '--ocak':[('dark_knight','KragmirMuhafiz'),('goblin','KragmirAvci'),('orc','KragmirSaman')],
         '--yaratiklar':[('goblin','Goblin'),('orc','Trol'),('dark_knight','KaraMuhafiz')],
         '--siniflar':[('archer','ElenthaAvci'),('priest','ElenthaSifaci'),('mage','KragmirBuyucu')]
@@ -324,7 +340,7 @@ if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1] in gruplar and sys.argv[2:] in ([],['--denetle']):
         for kaynak,ad in gruplar[sys.argv[1]]:
             hedef=OUTPUT.with_name(ad+'.glb')
-            sonuc=build(kaynak,True,sys.argv[1]=='--ocak')
+            sonuc=build(kaynak,True,sys.argv[1]=='--ocak',sys.argv[1]=='--orgu')
             if '--denetle' in sys.argv:
                 if not hedef.is_file() or hedef.read_bytes()!=sonuc:sys.exit(ad+' GLB güncel değil')
             else:hedef.write_bytes(sonuc)
@@ -335,5 +351,5 @@ if __name__=='__main__':
         if not OUTPUT.is_file() or OUTPUT.read_bytes()!=result:sys.exit('Elentha GLB güncel değil')
     elif not sys.argv[1:]:
         OUTPUT.write_bytes(result)
-    else:sys.exit('elentha_savasci.py [--yaratiklar | --siniflar | --ocak] [--denetle]')
+    else:sys.exit('elentha_savasci.py [--yaratiklar | --siniflar | --ocak | --orgu] [--denetle]')
     print(OUTPUT.name,len(result))

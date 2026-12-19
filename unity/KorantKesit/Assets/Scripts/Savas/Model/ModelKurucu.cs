@@ -80,6 +80,11 @@ namespace Korant.Savas
                 if (!dokulu && t.RenkOrani > 0f) Boya(model, govdeSablon, c, t.RenkOrani, malzemeler);
             }
 
+            if (!ilkel && c.Sinif.Adres!=null && c.Sinif.Silah!="bow")
+                foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                    if(r.name.StartsWith("Zirh_okluk_") || r.sharedMesh.name.StartsWith("Zirh_okluk_"))
+                        r.gameObject.SetActive(false);
+
             var tutuslar = ilkel ? null : model.GetComponentsInChildren<CiftElTutus>(true);
 
             // ---- ölçü: boy → tanım yüksekliği × çözüm ölçeği; ayaklar zemine ----
@@ -191,6 +196,7 @@ namespace Korant.Savas
                 tutuslar=model.GetComponentsInChildren<CiftElTutus>(true);
 
             if (!ilkel && adres==ElDonanimi.Kragmir) OmuzPlakasi.Bagla(model,sagKol,solKol);
+            if (!ilkel && dokulu && !t.Prefab) SinifOmzu.Kur(model,adres,c.Sinif.Meslek,malzemeler);
             if (!ilkel && dokulu && c.Zirh!=null && !t.Prefab)
                 SavasZirhi.Giy(model,bas,c.Zirh,adres,malzemeler);
 

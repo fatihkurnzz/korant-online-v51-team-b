@@ -267,6 +267,8 @@ namespace Korant.Savas
             if(sinif.Kalkan)
             {
                 el.Siper=el.KalkanBagla(sol,sinif.Sol.taban);
+                if(sinif.Adres=="modeller/ElenthaAvci.glb" || sinif.Adres=="modeller/KragmirOrgu.glb")
+                    el.Siper.localScale=Vector3.one*.82f;
                 if(destek)el.Siper.SetLocalPositionAndRotation(destek.localPosition,destek.localRotation);
                 else el.Siper.localPosition=SolMerkez(sinif.Adres);
                 el.SiperKimlik=sinif.Sol.id;

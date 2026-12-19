@@ -40,6 +40,12 @@ namespace Korant.Savas
                 ("sancak","rogue","f") => ("modeller/ElenthaAvci.glb","dagger"),
                 ("sancak","priest","m") => ("modeller/ElenthaSifaci.glb","mace"),
                 ("ocak","mage","m") => ("modeller/KragmirBuyucu.glb","staff"),
+                ("sancak","warrior","f") => ("modeller/ElenthaAvci.glb","none"),
+                ("sancak","mage","f") => ("modeller/ElenthaAvci.glb","staff"),
+                ("sancak","priest","f") => ("modeller/ElenthaAvci.glb","mace"),
+                ("ocak","rogue","f") => ("modeller/KragmirOrgu.glb","dagger"),
+                ("ocak","mage","f") => ("modeller/KragmirOrgu.glb","staff"),
+                ("ocak","priest","f") => ("modeller/KragmirOrgu.glb","mace"),
                 _ => (null,null)
             };
             if(adres==null)return default;

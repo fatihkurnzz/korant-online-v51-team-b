@@ -116,7 +116,145 @@ def denetle(ad,p,t):
             kayma=np.linalg.norm((w.max(0)+w.min(0))*.5)
             assert .021<en.min() and en.max()<.055 and kayma<.007,(ad,h,en,kayma)
 
+def asa(ad):
+    """w_staff_0, 7 ve 7_1 ikonlarındaki damar, sarım ve taş kafesleri, mm."""
+    v,t,k=[],[],[]
+    ahsap='754329';koyu='40251e';ip='aa7545';altin='d7a159';pirinc='956341'
+    meseli=ad=='wood_staff'
+    vaha=ad=='oasis_staff'
+    metal='debf82' if vaha else '96819d'
+    govde=ahsap if meseli else '503836' if vaha else '403341'
+    renkler={}
+    def boya(c):
+        if c not in renkler:renkler[c]=renk(c)
+        return renkler[c]
+    def kesitler(halka):
+        ilk=len(v)
+        for i,(nokta,boya0) in enumerate(halka):
+            n=len(nokta)
+            q=len(v)
+            v.extend(nokta);k.extend(boya0)
+            if not i:continue
+            for j in range(n):
+                a=q+j;b=q+(j+1)%n
+                t.extend([(a-n,a,b),(a-n,b,b-n)])
+        for j in range(1,n-1):
+            t.extend([(ilk,ilk+j,ilk+j+1),(q,q+j+1,q+j)])
+    def mil(profil,n=16,damar=False):
+        a=np.arange(n)*2*np.pi/n
+        def halka(y,r,c):
+            oran=np.sin(a*5+y*.004)*.069 if damar else np.zeros(n)
+            x=4*np.sin(y*.014)*np.clip((y-90)/200,0,1) if damar else 0
+            p=np.stack([x+r*(1+oran)*np.cos(a),np.full(n,y),r*(1+oran)*np.sin(a)],axis=1)
+            return p,boya(c)[None,:]*(1+oran[:,None]*3.2)
+        kesitler([halka(*h) for h in profil])
+    def tel(y,r,kalinlik,c):
+        mil([(y-kalinlik,r-3,pirinc),(y-kalinlik*.6,r,c),(y+kalinlik*.6,r,c),(y+kalinlik,r-3,pirinc)])
+    def dal(aci,profil):
+        # Her dal boyunca teğete dik sekizgen kesit, kenarlarda sıcak metal.
+        a=np.arange(8)*np.pi/4
+        yol=np.asarray([(r*np.cos(aci+d),y,r*np.sin(aci+d)) for y,r,d,w,c in profil])
+        kesit=[]
+        for o,b,(_,_,d,w,c) in zip(yol,np.gradient(yol,axis=0),profil):
+            b=b/np.linalg.norm(b)
+            e=np.cross(b,[-np.sin(aci+d),0,np.cos(aci+d)])
+            e/=np.linalg.norm(e)
+            p=o+w*(np.cos(a)[:,None]*e+np.sin(a)[:,None]*np.cross(e,b)*.64)
+            kesit.append((p,[boya(altin if i in (2,6) else c) for i in range(8)]))
+        kesitler(kesit)
+    # Sapın iki kavrama bölgesi orijinin çevresinde kesintisiz ve doğrusal.
+    mil([(-436,5,koyu),(-418,20,pirinc),(-389,18,govde),(-350,16,govde),(-110,14,govde),
+         (94,15,govde),(207,18,govde),(368,16,govde),(550,20,govde),(643,19,govde),
+         (751,24,govde),(809,19,govde),(861,25,govde),(898,29,govde),(920,28,koyu)],damar=True)
+    for i in range(13):
+        y=-86+i*14
+        mil([(y,15,koyu),(y+3,18,ip),(y+10,18,ahsap),(y+13,16,koyu)],12)
+    for y,r,h in [(-388,24,8),(-360,21,4),(-91,20,5),(99,21,5),(716,29,8),(739,30,5),(845,30,6)]:
+        tel(y,r,h,pirinc if meseli else altin)
+    if meseli:
+        mil([(865,23,koyu),(895,34,ahsap),(948,43,ahsap),(1015,65,ahsap),
+             (1086,69,'8d5d35'),(1120,51,'916338'),(1136,22,ahsap),(1138,5,koyu)],20,True)
+        for i in range(5):
+            dal(i*2*np.pi/5,[(892,24,0,9,koyu),(971,47,.29,11,ip),(1035,66,.47,10,ahsap),
+                             (1090,66,.61,7,ip),(1135,16,.83,3,koyu)])
+        for i in range(5):tel(899+i*11,39+i*2,5,ip if i in (1,3) else pirinc)
+    else:
+        mil([(868,21,pirinc),(905,44,metal),(930,34,pirinc),(960,28,altin),(988,4,metal)])
+        isik,ton=('a9ffff','20cdd5') if vaha else ('eedbff','9376ff')
+        mil([(948,5,ton),(1002,46,ton),(1060,63,isik),(1105,51,ton),(1165,7,isik)],8)
+        for i in range(4):
+            a=i*np.pi/2+.29
+            if vaha:
+                dal(a,[(881,21,0,10,koyu),(951,76,.08,19,pirinc),(1032,122,.21,23,metal),
+                       (1111,115,.29,16,altin),(1174,71,.43,9,metal),(1207,26,.6,1,altin)])
+            else:
+                dal(a,[(873,24,0,10,koyu),(969,76,.4,15,metal),(1058,101,.93,20,pirinc),
+                       (1132,83,1.32,12,metal),(1211,122,1.64,2,altin)])
+                dal(a,[(909,34,0,14,metal),(957,104,.11,11,metal),(1025,128,.21,1,altin)])
+    p=np.asarray(v)*.001;tri=np.asarray(t)
+    e=np.sort(np.stack((tri,np.roll(tri,1,axis=1)),axis=-1).reshape(-1,2))
+    assert np.all(np.unique(e,axis=0,return_counts=True)[1]==2)
+    a,b,c=p[tri].transpose(1,0,2)
+    assert np.linalg.norm(np.cross(b-a,c-a),axis=1).min()>1e-10
+    return p,tri,np.array(k)
+
+def tek_el(ad):
+    """Lobo çekici ile Karakanat. El merkezi aynı kalır, tek parça kapalı kesitler."""
+    v=[];t=[];k=[]
+    deri='533022';kir='302329';bakir='aa7345';demir='475366';gumus='aab7c9';beyaz='dae4e6'
+    kanat=ad=='dark_vane'
+    def parca(profil,n=12,yatay=False,z=0):
+        start=len(v)
+        for i,(h,x,r,d,c) in enumerate(profil):
+            q=len(v)
+            for j in range(n):
+                a=(j+.5)*2*np.pi/n
+                u=r*np.cos(a);w=d*np.sin(a)
+                v.append([h,x-u,z+w] if yatay else [x+u,h,z+w])
+                k.append(renk(c if isinstance(c,str) else c[j%len(c)]))
+            if i:
+                for j in range(n):
+                    a=q+j;b=q+(j+1)%n
+                    t.extend([(a-n,a,b),(a-n,b,b-n)])
+        for j in range(1,n-1):t.extend([(start,start+j,start+j+1),(q,q+j+1,q+j)])
+    def mil(*p):parca([(y,0,r,r,c) for y,r,c in p])
+    alt=-101 if kanat else -158
+    ust=83 if kanat else 264
+    mil((alt-18,12,demir),(alt-12,24,gumus),(alt,27,demir),(alt+13,22,kir),
+        (alt+17,16,deri),(ust-20,15,deri),(ust,22,bakir),(ust+8,18,kir))
+    for i,y in enumerate(range(alt+22,ust-26,19)):
+        mil((y,15,kir),(y+3,18,bakir if i%5==0 else deri),(y+13,18,deri),(y+17,15,kir))
+    if kanat:
+        mil((-103,24,demir),(-97,27,'700f1c'),(-86,23,'e82535'),(-83,19,kir))
+        # İnce ağızlar ve iki yanda yükselen sırt.
+        celik=[beyaz,gumus,demir,'676a81','46445b',gumus,beyaz,gumus,demir,'676a81','46445b',gumus]
+        parca([(74,0,22,10,demir),(94,0,40,11,kir),(125,0,45,12,celik),(159,0,33,10,celik),
+               (290,2,29,9,celik),(372,10,23,7,celik),(429,22,15,5,celik),(475,44,1,1,beyaz)])
+        for s in [-1,1]:
+            for i in range(4):
+                z=6-i*5
+                parca([(62+i*8,4*s,10,7,kir),(65+i*11,31*s,13,7,demir),
+                       (64+i*12,(69+i*6)*s,8,5,'655877'),(45+i*14,(87+i*10)*s,1,1,gumus)],8,z=z)
+        mil((68,17,bakir),(73,22,demir),(83,19,gumus),(88,17,kir))
+    else:
+        mil((249,18,kir),(257,31,bakir),(272,33,gumus),(303,29,demir),
+            (324,34,bakir),(344,24,demir),(409,32,demir),(456,18,gumus),(497,1,beyaz))
+        # Sekizgen dövme yüz, omurga ve kıvrılan arka gaga.
+        parca([(-182,442,2,2,beyaz),(-151,431,18,16,gumus),(-124,416,31,24,demir),
+               (-81,384,40,31,demir),(-54,380,53,46,gumus),(-43,380,61,53,kir),
+               (-16,380,74,58,demir),(6,380,76,64,gumus),(44,380,55,49,demir),
+               (69,380,56,50,kir),(78,380,66,60,bakir),(89,380,68,62,demir),
+               (105,380,70,64,gumus),(109,380,64,59,demir)],8,True)
+        for s in [-1,1]:
+            parca([(346,-4,32,9,kir),(369,0,52,16,demir),(384,0,51,20,gumus),
+                   (403,-3,32,14,demir),(445,-38,11,8,demir),(466,-56,2,1,beyaz)],8,z=s*52)
+        for y in [267,281,296]:
+            mil((y-5,29,kir),(y-3,35,bakir),(y+3,35,bakir),(y+5,29,kir))
+    return np.asarray(v)*.001,np.asarray(t),np.array(k)
+
 def hazirla(ad,b,tablo):
+    if ad in ('lobo_hammer','dark_vane'):return tek_el(ad)
+    if ad in ('wood_staff','elixir_staff','oasis_staff'):return asa(ad)
     p,t=oku(b)
     if ad=='lance':return agirsap(ad,p,t,['c9d0d8','d9a93e'])
     d=tablo[ad]
@@ -130,11 +268,6 @@ def hazirla(ad,b,tablo):
         kalan,t=np.unique((t+len(p)*alt[:,None]).ravel(),return_inverse=True)
         k=kalan//len(p);p=p[kalan%len(p)];t=t.reshape(-1,3)
     p=p*float(d['L'])
-    if ad.endswith('_staff'):
-        # Sapı incelt. Uçtaki küre ve süsler avuçla birlikte daralmasın.
-        a={'wood_staff':.35,'oasis_staff':.48,'elixir_staff':.445}[ad]
-        r=np.linalg.norm(p[:,[0,2]],axis=1)
-        p[:,[0,2]]*=(a+(1-a)*np.clip((r-.066)/.083,0,1))[:,None]
     if ad=='mirage_dagger':p[:,0]*=.654+.346*np.clip((p[:,1]-.061)/.09,0,1)
     if ad in ('cleaver_dagger','dark_vane'):
         p[:,[0,2]]*=(.74+.26*np.clip((p[:,1]-.062)/.061,0,1))[:,None]

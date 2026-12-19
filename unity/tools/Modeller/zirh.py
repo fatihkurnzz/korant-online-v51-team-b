@@ -1,7 +1,7 @@
 """Savaş gövdelerini iskeletin etki alanlarına göre ayrı giyilebilir yüzeylere ayır."""
 import numpy as np
 
-yuvalar=('ic','helm','chest','gloves','legs','boots')
+yuvalar=('ic','helm','chest','gloves','legs','boots','okluk')
 
 def bol(body,mesh,skin,nodes,attr,inds,ibm):
     # Web dosyalarında miğfer ile gövde ve kirpik ile kıyafet adları ters.
@@ -34,6 +34,19 @@ def bol(body,mesh,skin,nodes,attr,inds,ibm):
     # Başka yuvaya dokunan tüm kopyaları sabit bırak.
     _,g=np.unique(np.round(p,5),axis=0,return_inverse=True)
     g=g.ravel()
+    M=np.linalg.inv(np.asarray(ibm).reshape(-1,4,4).transpose(0,2,1))
+    if body=='archer' and mesh=='Erika_Archer_Body_Mesh':
+        # Sırttaki sadağı ve okları dikişler boyunca ayır. Yakın dövüşte gizlenir.
+        h=np.linalg.inv(M[adlar.index('Head')])
+        yer=p@h[:3,:3].T+h[:3,3]
+        # Beşinci okun tüyü diğerlerine göre yaklaşık 2 cm öndedir.
+        sec=((yer[t,2]<-.177)|((yer[t,2]<-.135)&(yer[t,1]>.025)&(yer[t,0]<-.12))).any(1)
+        while True:
+            bagli=np.isin(g[t],g[t[sec]]).any(1)
+            if np.array_equal(sec,bagli):break
+            sec=bagli
+        assert sec.sum()==296,sec.sum()
+        sinif[sec]=yuvalar.index('okluk')
     n=g.max()+1
     a=np.full(n,100);z=np.full(n,-1)
     np.minimum.at(a,g[t],sinif[:,None]);np.maximum.at(z,g[t],sinif[:,None])
@@ -48,7 +61,6 @@ def bol(body,mesh,skin,nodes,attr,inds,ibm):
     normal=np.asarray(attr['NORMAL'])
     np.add.at(hedef,g,normal)
     hedef/=np.maximum(np.linalg.norm(hedef,axis=1,keepdims=True),1e-8)
-    M=np.linalg.inv(np.asarray(ibm).reshape(-1,4,4).transpose(0,2,1))
     yukseklik=np.linalg.norm(M[adlar.index('Head'),:3,3]-M[adlar.index('Hips'),:3,3])
     en=np.full(n,.023*yukseklik)
     boy=np.linalg.norm(p[t]-p[np.roll(t,1,axis=1)],axis=2)

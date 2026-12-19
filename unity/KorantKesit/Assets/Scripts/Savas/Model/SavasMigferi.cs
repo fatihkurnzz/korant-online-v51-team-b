@@ -15,6 +15,7 @@ namespace Korant.Savas
             // en yarıçapı, taban, derinlik merkezi, derinlik yarıçapı, yerel ölçek, eğim
             var (x,y,z,d,s,egim)=adres switch {
                 ElDonanimi.Kragmir=>(120f,183f,0f,157f,.8952f,-1.36f),
+                "modeller/KragmirOrgu.glb"=>(120f,120f,13f,157f,.8173f,-1.36f),
                 "modeller/ElenthaAvci.glb"=>(111f,147f,32f,165f,.8322f,1.53f),
                 "modeller/ElenthaSifaci.glb"=>(108f,104f,23f,139f,1.0044f,0f),
                 "modeller/KragmirMuhafiz.glb"=>(102f,97f,6f,100f,1.1463f,0f),

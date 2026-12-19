@@ -137,9 +137,9 @@ namespace Korant.Savas
                 kenar.transform.SetParent(transform, false);
                 kenar.type = LightType.Directional;
                 kenar.color = new Color(0.66f, 0.78f, 1f);
-                kenar.intensity = 0.76f;
+                kenar.intensity = 1.06f;
                 kenar.shadows = LightShadows.None;
-                kenar.transform.rotation = Quaternion.Euler(29f, 20f, 0f);
+                kenar.transform.rotation = Quaternion.Euler(22f, 53f, 0f);
             }
 
             Atmosfer();
@@ -149,11 +149,12 @@ namespace Korant.Savas
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = new Color(0.43f, 0.47f, 0.54f);
-            RenderSettings.ambientEquatorColor = new Color(0.32f, 0.29f, 0.255f);
+            RenderSettings.ambientEquatorColor = new Color(0.37f, 0.345f, 0.33f);
             RenderSettings.ambientGroundColor = new Color(0.08f, 0.06f, 0.05f);
             RenderSettings.fog = sis;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = ortam==Ortam.Sis ? .029f : .014f;
+            // Ön sıradaki koyu zırhın üzerindeki sis perdesini incelt.
+            RenderSettings.fogDensity = ortam==Ortam.Sis ? .029f : .009f;
             RenderSettings.fogColor = ortam==Ortam.Koru ? new Color(.12f,.22f,.25f) : sisRengi;
         }
 
