@@ -1,9 +1,35 @@
 """Savaş gövdelerini iskeletin etki alanlarına göre ayrı giyilebilir yüzeylere ayır."""
 import numpy as np
 
-yuvalar=('ic','helm','chest','gloves','legs','boots','okluk')
+yuvalar=('ic','helm','chest','gloves','legs','boots','okluk','ten')
 
-def bol(body,mesh,skin,nodes,attr,inds,ibm):
+def ocak_teni(body,uv,t):
+    # Yüz, açık kollar ve iki elin UV adaları. Dikişler ayrı köşe olsa
+    # da aynı UV üzerindeki parçalar tek gruptur. Atlas değişirse dur.
+    aranan={
+        'mage':{(444,222,87),(1108,713,218),(317,84,270),(317,642,765)},
+        'orc':{(856,17,336),(463,13,843),(463,825,700),(386,649,3),(350,205,162),(112,35,599)}
+    }[body]
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _,sira=np.unique(uv.round(5),axis=0,return_inverse=True)
+    sira=sira.ravel()
+    e=sira[t]
+    mat=coo_matrix((np.ones(e.size),(e.ravel(),e[:,[1,2,0]].ravel())),shape=(sira.max()+1,)*2)
+    n,k=connected_components(mat,directed=False)
+    ada=k[sira]
+    ten=np.zeros(len(uv),bool)
+    for i in range(n):
+        bolum=ada==i
+        damga=(int(bolum.sum()),*np.rint(uv[bolum].min(0)*1000).astype(int))
+        if damga in aranan:
+            aranan.remove(damga)
+            ten|=bolum
+    if aranan:raise ValueError('Ocak ten adaları değişti: '+str(aranan))
+    assert (ten[t].any(1)==ten[t].all(1)).all()
+    return ten[t[:,0]]
+
+def bol(body,mesh,skin,nodes,attr,inds,ibm,ten=False):
     # Web dosyalarında miğfer ile gövde ve kirpik ile kıyafet adları ters.
     # Her üçgenin üç köşesindeki eklem ağırlıklarını topla.
     adlar=[nodes[i]['name'].split(':')[-1] for i in skin['joints']]
@@ -37,6 +63,8 @@ def bol(body,mesh,skin,nodes,attr,inds,ibm):
     # Kaynak bunları Eyelashes adıyla saklıyor. Zırh kademesi teni boyamasın.
     if body=='archer' and mesh in ('Erika_Archer_Eyes_Mesh','Erika_Archer_Clothes_Mesh','Erika_Archer_Eyelashes_Mesh'):
         sinif[:]=0
+    if ten:
+        sinif[ocak_teni(body,np.asarray(attr['TEXCOORD_0']),t)]=yuvalar.index('ten')
     # Aynı konumun UV ve normal dikişi yüzünden birden çok kopyası olabilir.
     # Başka yuvaya dokunan tüm kopyaları sabit bırak.
     _,g=np.unique(np.round(p,5),axis=0,return_inverse=True)

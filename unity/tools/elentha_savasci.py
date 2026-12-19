@@ -233,6 +233,16 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
             from Modeller.ocak_avci import renkler,disler
             g['materials'][0]['emissiveFactor']=[.018,.012,.007]
             g['materials'][0]['pbrMetallicRoughness'].update(roughnessFactor=.68,metallicFactor=.22)
+        tenli=body=='mage' or (body=='orc' and kahraman)
+        if tenli:
+            from copy import deepcopy
+            ten=deepcopy(g['materials'][0])
+            ten['name']='Ocak_Ten'
+            ten['emissiveFactor']=[.053,.084,.034]
+            ten['pbrMetallicRoughness'].update(metallicFactor=.025,roughnessFactor=.68,
+                baseColorFactor=([.38,.72,.214,1.] if body=='mage' else [.58,.90,.36,1.]))
+            tenNo=len(g['materials'])
+            g['materials'].append(ten)
         giyilen=kahraman or body in ('paladin','archer','priest','mage')
         if giyilen:from Modeller.zirh import bol
         kaynaklar={n['mesh']:n for n in g['nodes'] if 'mesh' in n}
@@ -266,7 +276,7 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                 decoded['TANGENT']=list(tangents(decoded,indices))
                 if izci:
                     decoded['COLOR_0']=renkler(mesh['name'],decoded['POSITION'])
-                alanlar=bol('ocak_avci' if izci else body,mesh['name'],skin,g['nodes'],decoded,indices,read(source,skin['inverseBindMatrices'])) if giyilen else [
+                alanlar=bol('ocak_avci' if izci else body,mesh['name'],skin,g['nodes'],decoded,indices,read(source,skin['inverseBindMatrices']),tenli and prim['material']==0) if giyilen else [
                     ('ic',range(len(decoded['POSITION'])),indices,None)]
                 if body=='goblin' and mesh['name']=='Gobiln_eyes':
                     from Modeller.goblin import ayir
@@ -282,7 +292,9 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                     tri=write(ucgen,'SCALAR','H')
                     g['bufferViews'][g['accessors'][tri]['bufferView']]['target']=34963
                     parca=dict(attributes=attrs,indices=tri,material=prim['material'])
-                    if bolge=='yuz':
+                    if bolge=='ten':
+                        parca['material']=tenNo
+                    elif bolge=='yuz':
                         parca['targets']=[]
                         for fark in sekiller.values():
                             a=write(fark,'VEC3',bounds=True)
@@ -303,7 +315,9 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                 n['mesh']=len(g['meshes'])
                 ad=mesh['name']
                 bicim=dict(name=ad,primitives=prims)
-                if bolge=='yuz':
+                if bolge=='ten':
+                    bicim['name']=n['name']='Ocak_Ten'
+                elif bolge=='yuz':
                     bicim['name']=n['name']='Goblin_Yuz'
                     bicim.update(weights=[0.0]*len(sekiller),extras=dict(targetNames=list(sekiller)))
                 elif bolge!='ic':

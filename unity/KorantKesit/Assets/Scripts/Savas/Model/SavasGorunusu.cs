@@ -29,14 +29,15 @@ namespace Korant.Savas
             bool avci=adres=="modeller/KragmirAvci.glb";
             bool sifa=adres=="modeller/ElenthaSifaci.glb";
             bool muhafiz=adres=="modeller/KragmirMuhafiz.glb";
-            if(!ocak && !erika && !avci && !sifa && !muhafiz)return;
+            bool ocakBuyu=adres=="modeller/KragmirSaman.glb" || adres=="modeller/KragmirBuyucu.glb";
+            if(!ocakBuyu && !ocak && !erika && !avci && !sifa && !muhafiz)return;
             Color Ton(string secim,string ilk,float sinir)
             {
                 if(!Renk(secim,out var hedef)||!Renk(ilk,out var taban))return Color.white;
                 float Deger(float a,float b)=>Mathf.Clamp(a/Mathf.Max(.05f,b),.19f,sinir);
                 return new Color(Deger(hedef.r,taban.r),Deger(hedef.g,taban.g),Deger(hedef.b,taban.b));
             }
-            var ten=Ton(g.skin,ocak||avci||muhafiz?"#7f9a5a":"#e2b48c",1.75f);
+            var ten=Ton(g.skin,ocak||avci||muhafiz||ocakBuyu?"#7f9a5a":"#e2b48c",1.75f);
             var sac=Ton(g.hairColor,"#1e1a16",4f);
             var goz=Ton(g.eyeColor,ocak?"#c9a23a":"#4a6a8a",3f);
             var boyalar=new Dictionary<(Material,string),Material>();
@@ -60,6 +61,7 @@ namespace Korant.Savas
                         _ when ocak && Mat("Köz") && (Ad("Goz")||Ad("Ocak_Goz"))=>("Göz",goz),
                         _ when ocak && (Mat("Kragmir")||Mat("Deri"))=>("Ten",ten),
                         _ when adres==ElDonanimi.Kragmir && (Ad("Kol")||Ad("Pazu"))=>("Ten",ten),
+                        _ when ocakBuyu && Ad("Ocak_Ten") && Mat("Ocak_Ten")=>("Ten",ten),
                         _ when muhafiz && Mat("Ocak_Zeytin")=>("Ten",ten),
                         _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
                         _ when (avci||sifa) && Ad("Head_Hands")=>("Ten",ten),
