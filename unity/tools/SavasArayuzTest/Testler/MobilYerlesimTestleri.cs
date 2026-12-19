@@ -8,6 +8,25 @@ namespace Korant.Savas.Arayuz.Testler
     {
         [TestCase(1)]
         [TestCase(2)]
+        public void AnittaBosYanSutunVarkenGovdeMerkeziniKapatma(float dpr)
+        {
+            var alan=new Dikdortgen(0,0,667*dpr,375*dpr);
+            var istek=new Dikdortgen(250*dpr,164*dpr,88*dpr,22*dpr);
+            var govde=new Dikdortgen(319*dpr,140*dpr,32*dpr,54*dpr);
+            var dolu=new List<Dikdortgen>{
+                new Dikdortgen(0,0,667*dpr,160*dpr),
+                new Dikdortgen(0,190*dpr,667*dpr,185*dpr),
+                new Dikdortgen(140*dpr,164*dpr,102*dpr,22*dpr)};
+            var baslar=new List<Dikdortgen>();
+            for(int i=0;i<8;i++)baslar.Add(new Dikdortgen((230+26*i)*dpr,127*dpr,14*dpr,16*dpr));
+            var yer=BasUstuDuzeni.Yerlestir(alan,istek,2*dpr,dolu,baslar,new List<Dikdortgen>{govde});
+            Ayri(yer,govde,"gövde");
+            for(int i=0;i<3;i++)Ayri(yer,dolu[i],"önceki çubuk");
+            Iceride(alan,yer,"anıt");
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
         public void UcluSavastaYanaEgilenGovdeyiKoru(float dpr)
         {
             var alan=new Dikdortgen(0,0,400*dpr,260*dpr);

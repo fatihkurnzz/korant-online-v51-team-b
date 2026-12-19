@@ -94,6 +94,10 @@ namespace Korant.Savas.Arayuz
                         // Yüzün merkezini açmak her zaman önce gelir.
                         float pay=Math.Min(r.Sag,b.Sag)-Math.Max(x,b.x);
                         d+=istek.g*istek.g*(.45f+1.4f*pay/Math.Max(1f,b.g));
+                        // Sıkışık sırada çubuğun ucu komşunun göğüs
+                        // merkezine taşarsa bir sonraki boş sütunu da dene.
+                        if(kalabalik && pay>b.g*.33f)
+                            d+=istek.g*istek.g*3f;
                         if(d>=uzaklik)return;
                     }
                 merkezKapali=kapali;
