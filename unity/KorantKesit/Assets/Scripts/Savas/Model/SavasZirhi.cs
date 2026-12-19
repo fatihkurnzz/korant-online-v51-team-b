@@ -35,7 +35,11 @@ namespace Korant.Savas
             bool takili=plan?.mevcut!=null && plan.mevcut.Length<=13 &&
                 System.Array.Exists(plan.mevcut,e=>Uygun(e,plan.sinif,"helm"));
             foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
-                if(r.sharedMesh && r.sharedMesh.name=="Zirh_helm_1")r.enabled=takili;
+            {
+                if(!r.sharedMesh)continue;
+                if(r.sharedMesh.name=="Zirh_helm_1")r.enabled=takili;
+                if(r.sharedMesh.name=="Sancak_KisaSac")r.enabled=!takili;
+            }
         }
 
         static string Alan(SkinnedMeshRenderer r,string adres)

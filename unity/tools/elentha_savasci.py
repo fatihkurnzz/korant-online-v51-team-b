@@ -247,7 +247,7 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
         if giyilen:from Modeller.zirh import bol
         kaynaklar={n['mesh']:n for n in g['nodes'] if 'mesh' in n}
         if ocak:
-            from Modeller.ocak_kadin import ayikla,bas_ekle
+            from Modeller.ocak_kadin import bas_ekle
             assert body=='archer' and len(g['nodes'])==72
             g['scenes'][0]['nodes']=[i for i in g['scenes'][0]['nodes'] if i<68]
             g['nodes']=g['nodes'][:68]
@@ -270,7 +270,8 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
                         vals=[tuple(x/sum(y*y for y in row)**.5 for x in row) for row in vals]
                     decoded[key]=vals
                 indices=read(source,prim['indices'])
-                if ocak:
+                if ocak or (body=='archer' and no==1):
+                    from Modeller.ocak_kadin import ayikla
                     adlar=[g['nodes'][j]['name'].split(':')[-1] for j in skin['joints']]
                     decoded,indices=ayikla(no,decoded,indices,read(source,skin['inverseBindMatrices']),adlar)
                 decoded['TANGENT']=list(tangents(decoded,indices))
@@ -329,6 +330,9 @@ def build(body='paladin', extra=False, kahraman=False, ocak=False):
     if body=='paladin':
         from Modeller.muhafiz import pelerin
         pelerin(g,write,view,sancak=True)
+    if body in ('paladin','archer') and not ocak:
+        from Modeller.sancak_sac import ekle
+        ekle(g,source,read,write,body=='archer')
     target = {n['name']:i for i,n in enumerate(g['nodes'])}
     actions=[('combat_idle','idle'),('run','walk'),('attack','Korant_Saldiri1'),('special','Korant_Saldiri2'),
                       ('hit','Korant_Vurulma'),('death','Korant_Olum'),('victory','agree')]

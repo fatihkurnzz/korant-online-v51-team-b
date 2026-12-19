@@ -63,6 +63,8 @@ namespace Korant.Savas
                         _ when ocak && (Mat("Kragmir")||Mat("Deri"))=>("Ten",ten),
                         _ when adres==ElDonanimi.Kragmir && (Ad("Kol")||Ad("Pazu"))=>("Ten",ten),
                         _ when ocakBuyu && Ad("Ocak_Ten") && Mat("Ocak_Ten")=>("Ten",ten),
+                        _ when (erika && Ad("Sancak_Orgu")) || (sovalye && Ad("Sancak_KisaSac"))
+                            =>("Saç",Ton(g.hairColor,"#281f19",5f)),
                         _ when sovalye && Ad("Zirh_helm_0")=>("Ten",ten),
                         _ when muhafiz && Mat("Ocak_Zeytin")=>("Ten",ten),
                         _ when erika && Mat("EyeSpec_MAT")=>("Göz",goz),
