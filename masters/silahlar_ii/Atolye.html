@@ -26,11 +26,11 @@ small,#info{color:#b7bdcb;font-size:13px}#title{position:absolute;bottom:4%;widt
  strong{font-size:16px;letter-spacing:2px}button,select{font-size:14px;padding:7px 11px}#count{top:12px;left:12px}
  #title{bottom:2%}#info{font-size:12px}
 }
-</style>
+.plus{display:inline-flex;align-items:center;gap:6px;font:14px Arial;color:#efc986}.plus input{width:100px;accent-color:#e2bd81}.plus output{min-width:26px}@media(max-width:780px){.plus input{width:80px}}</style>
 <header><strong>KORANT / II</strong><small>SİLAH ATÖLYESİ</small><select id="mobile" aria-label="Eşya"></select>
 <nav><button id="front">Ön</button><button id="side">Yan</button><button id="back">Arka</button><button id="rotate">Döndür</button></nav></header>
 <main><aside></aside><article><div id="hint">Modeller yükleniyor…</div><div id="count"></div><div id="title"><h1></h1><div id="info"></div></div></article></main>
-<footer><small>İncelemek için sürükle</small><section></section><label id="draw">Kiriş <input type="range" min="0" max="100" value="0" aria-label="Gerginlik"></label><button id="next">Sonraki ›</button></footer>
+<footer><label class="plus">Güç <input id="power" aria-label="Güç" type="range" min="0" max="10" value="5"><output id="level">+5</output></label><section></section><label id="draw">Kiriş <input type="range" min="0" max="100" value="0" aria-label="Gerginlik"></label><button id="next">Sonraki ›</button></footer>
 <script>
 window.onunhandledrejection=e=>document.querySelector('#hint').textContent=String(e.reason)
 </script>
@@ -85,10 +85,10 @@ function show(j){
  }
  $('section').children[d.fx.length?1:0].click()
  $('#draw').hidden=d.type!=='Yay'
- $('input').value=0;ger(0)
+ $('#draw input').value=0;ger(0)
  layout()
 }
-$('input').oninput=e=>parts[idx].ger(e.target.value/100)
+$('#draw input').oninput=e=>parts[idx].ger(e.target.value/100)
 $('#mobile').onchange=e=>show(+e.target.value)
 $('#next').onclick=()=>show((idx+1)%parts.length)
 $('#front').onclick=()=>turn(0)
@@ -104,6 +104,11 @@ function loop(t){
  if(auto)angle+=Math.min(50,t-then)*.00072
  then=t;parts[idx].p.rotation.set(tilt,angle,0);parts[idx].tick(t*.001)
  r.render(scene,c);requestAnimationFrame(loop)
+}
+document.querySelector('#power').oninput=e=>{
+ const v=Number(e.target.value)
+ document.querySelector('#level').value='+'+v
+ parts.forEach(w=>w.guc(v))
 }
 show(0);requestAnimationFrame(loop)
 </script></html>

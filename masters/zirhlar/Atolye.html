@@ -1,0 +1,79 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korant • Zırh atölyesi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10141d;color:#fff3d9;font:15px Arial,sans-serif;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
+header,footer,nav,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:18px 4vw}
+strong{font:22px Georgia;letter-spacing:4px;color:#efca88}small{font-size:13px;color:#bdc4d0}button,select{cursor:pointer;color:inherit;background:#151b27;border:1px solid #434c60;padding:10px 16px;font-size:14px;border-radius:22px}
+button.on{color:#131723;background:#e5c68a;border-color:#e5c68a}
+main{display:grid;grid-template-columns:250px 1fr;min-height:0;border-block:1px solid #353947}
+aside{padding:12px;background:#161a26;overflow:auto}
+aside button{display:block;text-align:left;width:100%;margin:0 0 7px;border-radius:8px;border-color:transparent}
+aside small{display:block;margin-top:4px;font-size:12px}
+aside button.on small{color:#4b412e}
+article{position:relative;background:radial-gradient(ellipse at 50% 43%,#393f52,#141927 76%);overflow:hidden}
+canvas{position:absolute;inset:0;touch-action:none;cursor:grab}
+#title{position:absolute;bottom:4%;width:100%;text-align:center;pointer-events:none}h1{font:30px Georgia;margin:0 0 6px}
+label{display:inline-flex;align-items:center;gap:7px;color:#efcf99}input{accent-color:#e5c68a}
+select{display:none}output{min-width:33px}
+@media(max-width:830px){
+ main{grid-template-columns:auto}aside,header small{display:none}select{display:block;max-width:50vw}
+ strong{font-size:15px;letter-spacing:2px}header,footer{padding:10px;justify-content:center}
+ section{justify-content:center;gap:4px}button,select{font-size:12px;padding:8px 10px}h1{font-size:22px}#title{bottom:2%}
+}
+</style>
+<header><strong>KORANT / III</strong><small>ZIRH ATÖLYESİ</small><select aria-label="Zırh seti"></select><nav>
+<button id="front">Ön</button><button id="back">Arka</button><button id="spin">Döndür</button><button id="motion">Hareket</button></nav></header>
+<main><aside></aside><article><div id="title"><h1>Yükleniyor…</h1><small></small></div></article></main>
+<footer><label>Güç <input type="range" min="0" max="10" value="5"><output>+5</output></label><section></section></footer>
+<script type="module">
+import {sahne} from './js/sahne.js'
+const $=s=>document.querySelector(s)
+const {r,c,scene,items,pose}=await sahne().catch(e=>{$('h1').textContent=e.message;throw e})
+const box=$('article')
+box.prepend(r.domElement)
+r.setPixelRatio(Math.min(2,devicePixelRatio))
+let idx=0,angle=-.22,tilt=0,spin=false,motion=false,drag=null
+const buttons=items.map(({d},i)=>{
+ const b=document.createElement('button'),sub=document.createElement('small')
+ b.textContent=d.ad;sub.textContent=d.sinif;b.append(sub);b.onclick=()=>show(i);$('aside').append(b)
+ $('select').add(new Option(d.ad,i));return b
+})
+for(const [k,ad] of Object.entries({helm:'Miğfer',chest:'Gövde',gloves:'Eldiven',legs:'Bacak',boots:'Çizme'})){
+ const b=document.createElement('button')
+ b.className='on';b.textContent=ad;b.onclick=()=>{const v=b.classList.toggle('on');for(const w of items)w.goster(k,v)}
+ $('section').append(b)
+}
+function layout(){
+ const a=box.clientWidth/box.clientHeight;c.left=-a;c.right=a;c.updateProjectionMatrix()
+ r.setSize(box.clientWidth,box.clientHeight)
+ for(const {p} of items){p.position.y=.08;p.scale.setScalar(Math.min(.66,a*.98))}
+}
+function show(i){
+ idx=i;items.forEach((w,j)=>{buttons[j].classList.toggle('on',i===j);w.p.visible=i===j})
+ const d=items[idx].d
+ $('select').value=i;$('h1').textContent=d.ad;$('#title small').textContent=d.sinif+'   /   Fotoğraf '+d.foto
+}
+$('select').onchange=e=>show(+e.target.value)
+$('input').oninput=e=>{
+ const v=+e.target.value;$('output').value='+'+v
+ for(const w of items)w.guc(v)
+}
+$('#spin').onclick=e=>e.target.classList.toggle('on',spin=!spin)
+$('#motion').onclick=e=>e.target.classList.toggle('on',motion=!motion)
+function turn(a){if(spin)$('#spin').click();angle=a;tilt=0}
+$('#front').onclick=()=>turn(0);$('#back').onclick=()=>turn(Math.PI)
+box.onpointerdown=e=>{drag=e;box.setPointerCapture(e.pointerId);if(spin)$('#spin').click()}
+box.onpointermove=e=>{if(drag){angle+=(e.clientX-drag.clientX)*.012;tilt=Math.max(-1.2,Math.min(1.2,tilt+(e.clientY-drag.clientY)*.009));drag=e}}
+box.onlostpointercapture=()=>drag=null
+show(0);layout();window.onresize=layout
+let last=0
+function frame(t){
+ if(spin)angle+=Math.min(50,t-last)*.00071
+ last=t;pose(idx,t*.001,motion);items[idx].p.rotation.set(tilt,angle,0)
+ r.render(scene,c);requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script></html>

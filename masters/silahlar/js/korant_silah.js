@@ -1,5 +1,6 @@
-import * as T from '../vendor/three/build/three.module.min.js';
-import {GLTFLoader} from '../vendor/three/addons.js';
+import {parlaklik} from '../../ortak/parlaklik.js';
+import * as T from '../../../oyun-son/vendor/three/build/three.module.min.js';
+import {GLTFLoader} from '../../../oyun-son/vendor/three/addons.js';
 
 export const silahlar = {
  'w:dagger:5': {file:'egri_hancer', name:'Eğri Hançer', type:'dagger', L:.595, bottom:.120, color:0xd419ff},
@@ -60,12 +61,12 @@ export function efekt(id){
  fx.onBeforeRender=renderer=>{m.uniforms.time.value=performance.now()*.001;m.uniforms.size.value=renderer.getDrawingBufferSize(new T.Vector2()).y*.5;};
  return fx;
 }
-export async function silahYukle(id,{elde=true,parlama=true,veri=null}={}){
+export async function silahYukle(id,{elde=true,parlama=true,arti=5,veri=null}={}){
  const D=silahlar[id],loader=new GLTFLoader();
  const gl=veri?await loader.parseAsync(veri,''):await loader.loadAsync(new URL('../models/items/'+D.file+'.glb',import.meta.url).href);
- const model=gl.scene, fx=efekt(id);model.add(fx);fx.visible=parlama;
+ const model=gl.scene, guc=parlaklik(model,arti), fx=efekt(id);model.add(fx);fx.visible=parlama;
  if(elde&&D.type!=='staff'){model.rotateX(Math.PI/2);model.rotateOnWorldAxis(new T.Vector3(0,0,1),Math.PI/2);}
- return {model,fx,dispose(){
+ return {model,fx,guc,dispose(){
   model.removeFromParent();model.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});
  }};
 }
