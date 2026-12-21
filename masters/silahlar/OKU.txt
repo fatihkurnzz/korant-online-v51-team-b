@@ -1,0 +1,73 @@
+KORANT ONLINE V51   /   Üç silahın teslim notları
+
+Atolye.html dosyasını indirip WebGL destekli güncel bir tarayıcıda aç.
+Sürükleyerek incele, Efekt düğmesiyle parçacıkları açıp kapat.
+Silahlar.mp4 aynı modellerin dönüşünü gösterir. Önizlemede her silah
+kendi alanına sığacak şekilde büyütüldü. Gerçek ölçüler aşağıdadır.
+
+EŞLEŞTİRME ÖNERİLERİ
+
+1   egri_hancer.glb   •   w:dagger:5   •   Eğri Hançer
+Suikastçı / dagger / sağ veya sol el / 2.106 üçgen
+Kısa kabza, dirsekli ağız ve içe kıvrılan uç. Mor plazma ağzı izler.
+Ana elden uca 47,5 cm, dibe 12 cm. Toplam 59,5 cm.
+
+2   ocak_yaran.glb   •   w:mace2:7:1   •   Ocak Yaran Gürz
+Savaşçı veya Şifacı / mace2 / sağ ana el / 4.100 üçgen
+Bir yanda kanca, karşıda geniş baklava biçimli darbe yüzü var.
+İki elli gürz tutuşunu ve katalogdaki alevli varyantı seçtim.
+Ana elden uca 92 cm, dibe 31,4 cm. Toplam 123,4 cm.
+Sol el sapta 17,2 cm aşağıda. Ateş ve kıvılcımlar başı sarar.
+
+3   kor_asasi.glb   •   u:korasa   •   Kor Asası
+Büyücü / staff / sağ ana el / 4.738 üçgen
+Burgu gövde, çatallı yan dişler ve üçgen taç. Ateş sürümü.
+Ana elden uca 114 cm, dibe 43,6 cm. Toplam 157,6 cm.
+Asa iki yuva kullanır. Rehbere göre ikinci el sabitlenmez.
+
+DOSYALAR
+
+blend/   Blender 4.3.2, metre, ana el (0,0,0), uç +Z, geniş yüz XZ.
+Parçalar ayrı düzenlenebilir. Doku dosyanın içindedir. Kaplama ve
+süslerin birleşimlerinde iç içe geçen yüzeyler vardır. Oyun için
+tasarlanmıştır, katı baskı modeli değildir.
+models/items/   glTF 2.0, +Y yukarı, tek mesh, tek malzeme,
+1024 × 1024 gömülü JPEG. El, efekt, ışık, iskelet ve kamera içermez.
+rehber/   Her modelin geniş yüzü ve dar kenarı 1152 × 2048 saydam PNG.
+_tutus kopyasında A ana el, B destek elidir. Şablondaki konumları koru.
+Ölçüler rehberden alındı. Görsellerde efekt altında kalan biçimler,
+malzemeler, arka yüzler ve kalınlıklar görsel yorumdur.
+
+OYUNA BAĞLAMA
+
+İncelenen kaynak fatihkurnzz/korant-online-v51-team-b, 3098e48.
+Bu paket bağımsızdır. Depodaki eşya tanımlarını değiştirmez.
+oyun-son/shared/items.js içinde itemBase(b) tarafından dönen taban
+kimliğini kullan. Sadece yukarıdaki üç kimliğe uygula.
+
+oyun-son/js/models.js içindeki glbItems() mevcut paket biçimini
+bekliyor. İlk geometriye iki renk atıyor, doku yerine glbMat kullanıyor
+ve tutuşu tekrar kaydırıyor. Bu üç dosyayı o yoldan geçirme.
+js/korant_silah.js ve models/items/ altındaki GLB dosyalarını oyun-son/
+altına aynı dizin düzeniyle ekle. Sunucuda GLB dosyalarını da yayınla.
+Modül oyunun vendor/three dizinini kullanır. Örnek kullanım aşağıda.
+
+    import {silahYukle, silahlar} from './korant_silah.js';
+    const id = 'w:mace2:7:1';
+    const parca = await silahYukle(id, {parlama: true});
+    silahYuvasi.add(parca.model);
+    // Efekt kalitesi değişince
+    parca.fx.visible = true;
+    // Silah çıkarılınca
+    parca.dispose();
+
+silahYuvasi burada modelin elindeki boş THREE.Group nesnesini temsil
+eder. Mevcut silah geometrisinin yerine ekle. Yükleme asenkron olduğu
+için kuşanma değiştiyse bekleyen eski sonucu dispose() ile bırak.
+Aynı yuvada effectTip efektini ayrıca açma. Hazır yükleyici, varsayılan
+elde:true ile hançer ve gürzü oyunun +Z yönüne çevirir, asayı +Y
+yönünde tutar. İkinci kez döndürme veya ölçekleme. İnceleme için
+elde:false kullan. Parçacıklar ayrı THREE.Points katmanıdır.
+Yerel testte oyunun Three.js r160 ve GLTFLoader sürümüyle GLB'ler
+açıldı ve efektler çalıştırıldı. Canlı oyun, paketleme akışı ve
+karakter animasyonlarındaki el teması ayrıca sınanmalıdır.
