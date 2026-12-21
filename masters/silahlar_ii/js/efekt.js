@@ -48,6 +48,9 @@ export function katman(d,ad){
    p.x+=r*(.19*sin(7.*age+seed.x)+.14*age);
   }
   power=kind<.5?.17+.03*sin(time*4.+a):fade*(kind<1.5?(fire?.64:arc?.23:.41):1.15);
+  float dalga=sin(time*3.7-17.*position.y+4.*position.x);
+  power*=1.04+.29*dalga+.12*sin(time*6.1+position.y*14.);
+  w*=1.+.11*dalga;
   vec4 v=modelViewMatrix*vec4(p,1.);
   gl_Position=projectionMatrix*v;
   gl_PointSize=max(1.,w*r*size*length(modelViewMatrix[0].xyz)*projectionMatrix[1][1]/gl_Position.w);

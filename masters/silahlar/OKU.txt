@@ -48,14 +48,16 @@ kimliğini kullan. Sadece yukarıdaki üç kimliğe uygula.
 oyun-son/js/models.js içindeki glbItems() mevcut paket biçimini
 bekliyor. İlk geometriye iki renk atıyor, doku yerine glbMat kullanıyor
 ve tutuşu tekrar kaydırıyor. Bu üç dosyayı o yoldan geçirme.
-js/korant_silah.js ve models/items/ altındaki GLB dosyalarını oyun-son/
-altına aynı dizin düzeniyle ekle. Sunucuda GLB dosyalarını da yayınla.
-Modül oyunun vendor/three dizinini kullanır. Örnek kullanım aşağıda.
+masters/silahlar/ ve masters/ortak/ dizinlerini depo içindeki konumlarında
+koru. Sunucuda GLB dosyalarını ve modülleri de yayınla. Modül oyunun
+vendor/three dizinini kullanır. Aşağıdaki örnek oyun-son/js/ içindir.
 
-    import {silahYukle, silahlar} from './korant_silah.js';
+    import {silahYukle, silahlar} from '../../masters/silahlar/js/korant_silah.js';
     const id = 'w:mace2:7:1';
     const parca = await silahYukle(id, {parlama: true});
     silahYuvasi.add(parca.model);
+    // Güç değişince +0 koyu, +5 normal, +7–10 parlak
+    parca.guc(9);
     // Efekt kalitesi değişince
     parca.fx.visible = true;
     // Silah çıkarılınca

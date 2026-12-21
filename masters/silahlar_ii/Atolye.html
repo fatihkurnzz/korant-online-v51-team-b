@@ -63,7 +63,9 @@ function layout(){
  c.left=-a;c.right=a;c.updateProjectionMatrix()
  const {d,p}=parts[idx]
  p.position.set(0,.083,0)
- p.scale.setScalar(Math.min(1.4,1.95*a)/d.L)
+ // Dar ekranlarda açık kalkan uçları ve tam gerilmiş kiriş için pay bırak.
+ const yatay=d.file==='ayaz_siperi'?1.62:d.type==='Yay'?1.8:1.95
+ p.scale.setScalar(Math.min(1.4,yatay*a)/d.L)
 }
 function turn(a){
  auto=false;$('#rotate').classList.remove('on');angle=a;tilt=0
