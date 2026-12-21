@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korant • Silah atölyesi II</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131c;color:#f6efdf;font:15px Arial,sans-serif}
+body{height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav,section{display:flex;align-items:center;gap:9px}
+header,footer{padding:16px 4vw;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #373a44}strong{color:#efc986;letter-spacing:.21em;font:22px Georgia;letter-spacing:4px}
+main{display:grid;grid-template-columns:clamp(230px,23%,340px) auto;min-height:0}
+article{min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#343c51,#141926 76%)}
+aside{overflow:auto;background:#161a26;padding:10px}
+aside button{display:flex;width:100%;justify-content:space-between;text-align:left;border:1px solid transparent;padding:10px 12px;border-radius:6px;gap:10px;align-items:center}
+aside small{color:#afb9cb;font-size:11px}aside button.on small{color:#58492e}
+canvas{position:absolute;touch-action:none;cursor:grab;inset:0}
+button,select{background:transparent;color:#e0dfdf;font:inherit;padding:9px 14px;border-radius:24px;border:1px solid #404857;cursor:pointer}
+button:hover{background:#343c51}button.on{background:#e7c68c;color:#131721}
+select{display:none;max-width:100%;background:#161a26}
+h1{font:clamp(22px,2.6vw,38px) Georgia;margin:0 0 6px}
+small,#info{color:#b7bdcb;font-size:13px}#title{position:absolute;bottom:4%;width:100%;text-align:center;pointer-events:none}
+#count{position:absolute;left:24px;top:21px;letter-spacing:2px;font:14px Georgia;color:#e6bf85}
+#hint{padding:16px}footer{border-top:1px solid #373a44}
+@media(max-width:790px){
+ main{grid-template-columns:auto}aside,header small,footer small{display:none}select{display:block}header,footer{padding:10px;justify-content:center;gap:8px}
+ strong{font-size:16px;letter-spacing:2px}button,select{font-size:14px;padding:7px 11px}#count{top:12px;left:12px}
+ #title{bottom:2%}#info{font-size:12px}
+}
+</style>
+<header><strong>KORANT / II</strong><small>SİLAH ATÖLYESİ</small><select id="mobile" aria-label="Eşya"></select>
+<nav><button id="front">Ön</button><button id="side">Yan</button><button id="back">Arka</button><button id="rotate">Döndür</button></nav></header>
+<main><aside></aside><article><div id="hint">Modeller yükleniyor…</div><div id="count"></div><div id="title"><h1></h1><div id="info"></div></div></article></main>
+<footer><small>İncelemek için sürükle</small><section></section><label id="draw">Kiriş <input type="range" min="0" max="100" value="0" aria-label="Gerginlik"></label><button id="next">Sonraki ›</button></footer>
+<script>
+window.onunhandledrejection=e=>document.querySelector('#hint').textContent=String(e.reason)
+</script>
+<script type="module">
+import * as T from '../../oyun-son/vendor/three/build/three.module.min.js'
+import {katalog,yukle} from './js/atolye.js'
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})
+const scene=new T.Scene(),c=new T.OrthographicCamera(-1,1,1,-1,.01,20);c.position.z=5;
+scene.add(new T.HemisphereLight(0xe1eaff,0xfad3be,1.44));
+for (let [x,y,z,color,i] of [[-3,4,4,0xfff1da,2.45],[4,1,2,0xb1d7ff,1.68],[-1,2,-3,0xffddaa,3.5],[0,-4,1,0xf0c5ff,1.1]]){
+let l=new T.DirectionalLight(color,i);l.position.set(x,y,z);scene.add(l)}
+let parts=await Promise.all(katalog.map(async d=>{
+ const w=await yukle(d.id,{efekt:null}),p=new T.Group();p.add(w.model);w.model.position.y=d.bottom-d.L/2;scene.add(p);return {...w,p}
+}))
+const $=s=>document.querySelector(s),box=$('article'),labels={zehir:'Zehir',ates:'Ateş',buz:'Buz',elektrik:'Elektrik'}
+r.setPixelRatio(Math.min(2,devicePixelRatio))
+box.prepend(r.domElement)
+$('#hint').hidden=true
+let idx=0,angle=0,tilt=0,auto=false,last
+const buttons=parts.map(({d},j)=>{
+ const b=document.createElement('button')
+ b.textContent=d.name
+ const s=document.createElement('small');s.textContent=d.type;b.append(s)
+ b.onclick=()=>show(j);$('aside').append(b)
+ $('#mobile').add(new Option(d.name,j));return b
+})
+function layout(){
+ const w=box.clientWidth,h=box.clientHeight,a=w/h
+ r.setSize(w,h)
+ c.left=-a;c.right=a;c.updateProjectionMatrix()
+ const {d,p}=parts[idx]
+ p.position.set(0,.083,0)
+ p.scale.setScalar(Math.min(1.4,1.95*a)/d.L)
+}
+function turn(a){
+ auto=false;$('#rotate').classList.remove('on');angle=a;tilt=0
+}
+function show(j){
+ idx=j;turn(-.16)
+ const {d,sec,ger}=parts[j]
+ parts.forEach(({p,sec},k)=>{p.visible=k===j;if(k!==j)sec(null);buttons[k].classList.toggle('on',k===j)})
+ $('#mobile').value=j
+ $('#count').textContent=String(j+1).padStart(2,'0')+' / 16'
+ $('h1').textContent=d.name
+ $('#info').textContent=d.id+'  ·  '+(d.L*100).toFixed(1).replace('.',',')+' cm  ·  '+d.tri+' üçgen'
+ $('section').replaceChildren()
+ for(const a of [null,...d.fx]){
+   const b=document.createElement('button')
+   b.textContent=labels[a]||'Sade'
+   b.onclick=()=>{sec(a);for(const e of $('section').children)e.classList.toggle('on',b===e)}
+   $('section').append(b)
+ }
+ $('section').children[d.fx.length?1:0].click()
+ $('#draw').hidden=d.type!=='Yay'
+ $('input').value=0;ger(0)
+ layout()
+}
+$('input').oninput=e=>parts[idx].ger(e.target.value/100)
+$('#mobile').onchange=e=>show(+e.target.value)
+$('#next').onclick=()=>show((idx+1)%parts.length)
+$('#front').onclick=()=>turn(0)
+$('#side').onclick=()=>turn(-Math.PI/2)
+$('#back').onclick=()=>turn(Math.PI)
+$('#rotate').onclick=e=>e.target.classList.toggle('on',auto=!auto)
+box.onpointerdown=e=>{last=e;box.setPointerCapture(e.pointerId);if(auto)$('#rotate').click()}
+box.onpointermove=e=>{if(last){angle+=(e.clientX-last.clientX)*.012;tilt=T.MathUtils.clamp(tilt+(e.clientY-last.clientY)*.009,-1.45,1.45);last=e}}
+box.onlostpointercapture=()=>last=null
+window.onresize=layout
+let then=0
+function loop(t){
+ if(auto)angle+=Math.min(50,t-then)*.00072
+ then=t;parts[idx].p.rotation.set(tilt,angle,0);parts[idx].tick(t*.001)
+ r.render(scene,c);requestAnimationFrame(loop)
+}
+show(0);requestAnimationFrame(loop)
+</script></html>
