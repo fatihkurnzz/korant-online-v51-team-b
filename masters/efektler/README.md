@@ -48,7 +48,7 @@
 
 ## Buz
 
-[Buz · 4 modelin videosu](buz.mp4)
+[Buz · 4 modelin videosu](buz.mp4) · [Ayaz Siperi · kanatlarda kırağı](../silahlar_ii/AyazSiperi.mp4)
 
 | Kıymık Hançer | Ayaz Siperi |
 |:---:|:---:|

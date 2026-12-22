@@ -16,6 +16,14 @@ Kabuk Yayı’nda **Zehir** seçiliyken **Kiriş** sürgüsünü çek. Mor ış�
 
 Kabuk Siper’in yan plakaları ve orta pulları aynı dokuyu ve matlık değerini kullanır. Koyu oyma çizgileriyle dar kenar şeritleri kabartmaları ayırır.
 
+## Ayaz Siperi
+
+[Buz efektini izle · 6 sn](AyazSiperi.mp4) · [Önceki ve yeni model](AyazDegisim.jpg) · [Büyük görsel](AyazSiperi.jpg)
+
+[![Ayaz Siperi'nin iki kanadında ilerleyen kırağı](AyazSiperi.jpg)](AyazSiperi.mp4)
+
+**Buz** seçildiğinde mavi ışık iki alt uçtan yukarıya, opallerden gümüş kenarlara doğru ilerler. **Sade** seçeneği işlemeleri ve taşları doğal ışıkta gösterir. Efekt için `await yukle('u:ayazsiperi', {efekt: 'buz'})` kullan ve her karede `tick` çağır. Dört eğrinin noktaları kalkanın yerel koordinatlarındadır. `js/ayaz.js` ışık, kırağı ve yıldızları tek çizim çağrısında üretir.
+
 ## Eşleştirmeler
 
 Görsel ve tablodaki sıra aynı. Her satırda oyun adından dokulu modele, kimliğin yanından düzenlenebilir dosyaya erişebilirsin.
@@ -26,7 +34,7 @@ Görsel ve tablodaki sıra aynı. Her satırda oyun adından dokulu modele, kiml
 | [Boynuz Yay](models/items/boynuz_yay.glb) | `w:bow:6` · [BLEND](blend/boynuz_yay.blend) | Yay | 128,0 cm | 3144 | Zehir, Ateş, Elektrik | Kıvrık boynuz uçları ve sargılı gövde |
 | [Kül Dilimi Kılıç](models/items/kul_dilimi.glb) | `u:kuldilimi` · [BLEND](blend/kul_dilimi.blend) | Tek el kılıcı | 73,5 cm | 2502 | Ateş | Pençeli balçak ve yukarı kıvrılan alevli ağız |
 | [Kıymık Hançer](models/items/kiymik.glb) | `w:dagger:7` · [BLEND](blend/kiymik.blend) | Hançer | 59,5 cm | 2076 | Elektrik, Buz | Aynı kökten çıkan iki çelik tırnak |
-| [Ayaz Siperi](models/items/ayaz_siperi.glb) | `u:ayazsiperi` · [BLEND](blend/ayaz_siperi.blend) | Kalkan | 58,1 cm | 3504 | Buz | Açık merkezli kızıl gövde ve iki ayrı buzlu uç |
+| [Ayaz Siperi](models/items/ayaz_siperi.glb) | `u:ayazsiperi` · [BLEND](blend/ayaz_siperi.blend) | Kalkan | 58,2 cm | 25088 | Buz | Altın kıvrımlar, kızıl mine, gümüş pençeler ve altı buz opali |
 | [Sancak Muhafızı](models/items/sancak.glb) | `w:shield:6:1` · [BLEND](blend/sancak.blend) | Kalkan | 90,0 cm | 4076 | Sade | Lacivert bordür, bordo zemin, altın çark ve hilal |
 | [Kabuk Siper](models/items/kabuk_siper.glb) | `u:kitinsiper` · [BLEND](blend/kabuk_siper.blend) | Kalkan | 90,2 cm | 4888 | Sade | Orta pullar ve yan plakalar aynı koyu mat yüzeye sahip |
 | [Beyler Siperi](models/items/beyler.glb) | `u:beylersiperi` · [BLEND](blend/beyler.blend) | Kalkan | 90,0 cm | 3416 | Sade | Mor alan ve açık altın boynuz arması |
@@ -47,7 +55,7 @@ Her eşya önizlemede ayrı ölçeklenir. Blender dosyalarında bir birim bir me
 
 * **A** ana avuç merkezidir. Kalkanlarda bu nokta arka tutamaktadır. **B** yardımcı eldir. Dev Örs Çekici için 17,2 cm, mızrak ve tırpan için 24,2 cm aşağıdadır. Asa ikinci ele sabitlenmez.
 * Boynuz Yay üç elementi paylaşır. İki yayda da kiriş ve kollar `Ger` şekil anahtarıyla birlikte hareket eder. Kiriş ortası aynı zamanda ok yatağıdır. Yerel GLB ekseninde tam çekişte +X yönünde 37 cm ilerler. Boş durumda Kabuk Yayı için x = 25 cm, Boynuz Yay için x = 17,60 cm, y = z = 0. Kabuk Yayı’nın ışık oku ve kanat parıltıları Three.js içinde `js/kanat.js` ile çizilir. Bunlar GLB’ye gömülü değildir. Mermi, hasar ve eşya gücü oyunun kontrolündedir.
-* Kalkan, tek el topuzu ve yay için birebir tutuş şablonu verilmedi. Kalkanları 58,1–90,2 cm, tek el topuzunu 78 cm, yayları 128 ve 137,1 cm açıklıkla hazırladım. Gizli yüzler ve efektin örttüğü ayrıntılar yorumlandı.
+* Kalkan, tek el topuzu ve yay için birebir tutuş şablonu verilmedi. Kalkanları 58,2–90,2 cm, tek el topuzunu 78 cm, yayları 128 ve 137,1 cm açıklıkla hazırladım. Gizli yüzler ve efektin örttüğü ayrıntılar yorumlandı.
 
 ## Three.js kullanımı
 
