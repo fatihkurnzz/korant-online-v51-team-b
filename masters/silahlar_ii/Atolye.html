@@ -64,7 +64,7 @@ function layout(){
  const {d,p}=parts[idx]
  p.position.set(0,.083,0)
  // Dar ekranlarda açık kalkan uçları ve tam gerilmiş kiriş için pay bırak.
- const yatay=d.file==='ayaz_siperi'?1.62:d.type==='Yay'?1.8:1.95
+ const yatay=d.file==='kabuk_yayi'?1.64:d.file==='ayaz_siperi'?1.62:d.type==='Yay'?1.8:1.95
  p.scale.setScalar(Math.min(1.4,yatay*a)/d.L)
 }
 function turn(a){

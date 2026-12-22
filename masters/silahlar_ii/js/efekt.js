@@ -1,3 +1,4 @@
+import {kanatEfekti} from './kanat.js'
 import * as T from '../../../oyun-son/vendor/three/build/three.module.min.js'
 
 const renk={zehir:0xff16b8,ates:0xff4805,elektrik:0x459dff,buz:0x49e3ff}
@@ -6,6 +7,7 @@ const ortak={transparent:true,depthWrite:false,blending:T.AdditiveBlending}
 
 // Yollar santimetre cinsinden, silahın yerel koordinatlarında.
 export function katman(d,ad){
+ if(d.file==='kabuk_yayi'&&ad==='zehir')return kanatEfekti(d.paths)
  const root=new T.Group(), r=d.r/100, yay=d.type==='Yay'
  const yollar=d.paths.map(path=>new T.CurvePath())
  d.paths.forEach((path,i)=>{

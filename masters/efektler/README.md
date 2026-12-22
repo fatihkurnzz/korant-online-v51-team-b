@@ -6,7 +6,7 @@
 
 ## Zehir
 
-[Zehir · 7 modelin videosu](zehir.mp4)
+[Zehir · 7 modelin videosu](zehir.mp4) · [Kabuk Yayı · çekiş ve ışık oku](../silahlar_ii/KabukYayi.mp4)
 
 | Kabuk Yayı | Boynuz Yay | Uzun Mızrak |
 |:---:|:---:|:---:|

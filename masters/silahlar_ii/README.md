@@ -6,19 +6,29 @@
 
 ![İkinci serinin dört sıra hâlinde görünümü](Onizleme.jpg)
 
+## Kabuk Yayı ve Kabuk Siper
+
+[Çekişi izle · 6 sn](KabukYayi.mp4) · [Yayı büyüt](KabukYayi.jpg) · [İki modelin önceki ve yeni sürümleri](Kabuklar.jpg)
+
+[![Kanatların arasındaki kehribar ışık oku](KabukYayi.jpg)](KabukYayi.mp4)
+
+Kabuk Yayı’nda **Zehir** seçiliyken **Kiriş** sürgüsünü çek. Mor ışık dış kanatların damarlarından uçlara yürürken kızıl iç kanatlar ve yuvalardaki yakutlar parlar. Kehribar ok kirişle birlikte gerilir ve kiriş serbest kalınca söner. **Sade** görünümde yalnızca gövde ve kiriş hareket eder. **Güç** sürgüsü her iki görünümde de malzeme parlaklığını ayarlar.
+
+Kabuk Siper’in yan plakaları ve orta pulları aynı dokuyu ve matlık değerini kullanır. Koyu oyma çizgileriyle dar kenar şeritleri kabartmaları ayırır.
+
 ## Eşleştirmeler
 
 Görsel ve tablodaki sıra aynı. Her satırda oyun adından dokulu modele, kimliğin yanından düzenlenebilir dosyaya erişebilirsin.
 
 | Oyun adı | Önerilen kimlik | Tür | Boy | Üçgen | Efekt seçenekleri | Referans |
 |---|---|---|---:|---:|---|---|
-| [Kabuk Yayı](models/items/kabuk_yayi.glb) | `u:kitinyayi` · [BLEND](blend/kabuk_yayi.blend) | Yay | 136,4 cm | 5110 | Zehir | Yelpaze biçimli iki kanat ve altın kaburgalar |
+| [Kabuk Yayı](models/items/kabuk_yayi.glb) | `u:kitinyayi` · [BLEND](blend/kabuk_yayi.blend) | Yay | 137,1 cm | 27332 | Zehir | İki mor dış kanat, iki kızıl iç kanat, altın damarlar ve yakutlar |
 | [Boynuz Yay](models/items/boynuz_yay.glb) | `w:bow:6` · [BLEND](blend/boynuz_yay.blend) | Yay | 128,0 cm | 3144 | Zehir, Ateş, Elektrik | Kıvrık boynuz uçları ve sargılı gövde |
 | [Kül Dilimi Kılıç](models/items/kul_dilimi.glb) | `u:kuldilimi` · [BLEND](blend/kul_dilimi.blend) | Tek el kılıcı | 73,5 cm | 2502 | Ateş | Pençeli balçak ve yukarı kıvrılan alevli ağız |
 | [Kıymık Hançer](models/items/kiymik.glb) | `w:dagger:7` · [BLEND](blend/kiymik.blend) | Hançer | 59,5 cm | 2076 | Elektrik, Buz | Aynı kökten çıkan iki çelik tırnak |
 | [Ayaz Siperi](models/items/ayaz_siperi.glb) | `u:ayazsiperi` · [BLEND](blend/ayaz_siperi.blend) | Kalkan | 58,1 cm | 3504 | Buz | Açık merkezli kızıl gövde ve iki ayrı buzlu uç |
 | [Sancak Muhafızı](models/items/sancak.glb) | `w:shield:6:1` · [BLEND](blend/sancak.blend) | Kalkan | 90,0 cm | 4076 | Sade | Lacivert bordür, bordo zemin, altın çark ve hilal |
-| [Kabuk Siper](models/items/kabuk_siper.glb) | `u:kitinsiper` · [BLEND](blend/kabuk_siper.blend) | Kalkan | 90,2 cm | 4888 | Sade | Dört işlemeli gümüş levha, altın şerit ve koyu dış kabuk |
+| [Kabuk Siper](models/items/kabuk_siper.glb) | `u:kitinsiper` · [BLEND](blend/kabuk_siper.blend) | Kalkan | 90,2 cm | 4888 | Sade | Orta pullar ve yan plakalar aynı koyu mat yüzeye sahip |
 | [Beyler Siperi](models/items/beyler.glb) | `u:beylersiperi` · [BLEND](blend/beyler.blend) | Kalkan | 90,0 cm | 3416 | Sade | Mor alan ve açık altın boynuz arması |
 | [Ocak Yaran Gürz](../silahlar/models/items/ocak_yaran.glb) | `w:mace2:7:1` · [BLEND](../silahlar/blend/ocak_yaran.blend) | İki elli gürz | 123,4 cm | 4100 | Elektrik, Ateş | İlk setteki kanca başlı çekicin aynı GLB dosyası |
 | [Dev Örs Çekici](models/items/dev_ors.glb) | `u:devcekic` · [BLEND](blend/dev_ors.blend) | İki elli gürz | 123,4 cm | 3314 | Elektrik, Ateş | Ortadan dışa daralan koyu örs yüzleri ve mahmuzlar |
@@ -36,8 +46,8 @@ Depo kökünde `python3 -m http.server 8000 --bind 127.0.0.1` çalıştırıp [a
 Her eşya önizlemede ayrı ölçeklenir. Blender dosyalarında bir birim bir metre, ana el dünya merkezinde ve uç +Z yönünde. Her GLB tek mesh, tek malzeme ve gömülü 1024 × 1024 JPEG içerir. GLB'de +Y yukarı, kalkanın ön yüzü +Z yönündedir. `_genis`, `_kenar` ve `_tutus` PNG dosyaları her model için aynı ölçekte ve 1152 × 2048 çözünürlüktedir.
 
 * **A** ana avuç merkezidir. Kalkanlarda bu nokta arka tutamaktadır. **B** yardımcı eldir. Dev Örs Çekici için 17,2 cm, mızrak ve tırpan için 24,2 cm aşağıdadır. Asa ikinci ele sabitlenmez.
-* Görüntülerde tek tek ok uçları yerine iki yay gövdesi seçiliyor. Boynuz Yay üç elementi paylaşır. İki yayda da kiriş ve kollar `Ger` şekil anahtarıyla birlikte hareket eder. Kiriş ortası aynı zamanda ok yatağıdır. Yerel GLB ekseninde tam çekişte +X yönünde 37 cm ilerler. Boş durumda Kabuk Yayı için x = 25 cm, Boynuz Yay için x = 17,60 cm, y = z = 0. Ok mermisi oyuna aittir.
-* Kalkan, tek el topuzu ve yay için birebir tutuş şablonu verilmedi. Kalkanları 58,1–90,2 cm, tek el topuzunu 78 cm, yayları 128 ve 136,4 cm açıklıkla hazırladım. Gizli yüzler ve efektin örttüğü ayrıntılar yorumlandı.
+* Boynuz Yay üç elementi paylaşır. İki yayda da kiriş ve kollar `Ger` şekil anahtarıyla birlikte hareket eder. Kiriş ortası aynı zamanda ok yatağıdır. Yerel GLB ekseninde tam çekişte +X yönünde 37 cm ilerler. Boş durumda Kabuk Yayı için x = 25 cm, Boynuz Yay için x = 17,60 cm, y = z = 0. Kabuk Yayı’nın ışık oku ve kanat parıltıları Three.js içinde `js/kanat.js` ile çizilir. Bunlar GLB’ye gömülü değildir. Mermi, hasar ve eşya gücü oyunun kontrolündedir.
+* Kalkan, tek el topuzu ve yay için birebir tutuş şablonu verilmedi. Kalkanları 58,1–90,2 cm, tek el topuzunu 78 cm, yayları 128 ve 137,1 cm açıklıkla hazırladım. Gizli yüzler ve efektin örttüğü ayrıntılar yorumlandı.
 
 ## Three.js kullanımı
 
@@ -57,6 +67,6 @@ silah.guc(10)
 silah.dispose()
 ```
 
-`js/katalog.js` model, sınıf, yuva ve efekt yollarını içerir. `sec` aynı geometriyi korur. Pembe sis, alev, kıvılcım, kristal, şimşek ve asanın dönen küpü ayrı katmandadır. Yaylarda `silah.ger(0)` boş, `silah.ger(1)` tam gerilmiş durumu gösterir.
+`js/katalog.js` model, sınıf, yuva ve efekt yollarını içerir. `sec` aynı geometriyi korur. Pembe sis, alev, kıvılcım, kristal, şimşek ve asanın dönen küpü ayrı katmandadır. Yaylarda `silah.ger(0)` boş, `silah.ger(1)` tam gerilmiş durumu gösterir. Kabuk Yayı için `await yukle('u:kitinyayi', {efekt: 'zehir'})` kullan. Her karede önce `ger` ardından `tick` çağır. Katalogdaki yollar bu yay için santimetre cinsinden kübik Bézier kontrol noktalarıdır.
 
 `elde: true` seçeneği elde kullanım için başlangıç dönüşünü uygular. Sahne zaten yön veriyorsa varsayılan `elde: false` kullan. GLB malzemesini ve tutuş merkezini koru. Oyunun eski iki renkli GLB yolunda tekrar renklendirme ve merkezleme yapılır. Efekti iki kez eklememek için aynı eşyada oyun içi ikinci bir uç efekti açma. Bu seri Three.js ile kontrol edildi. Karakterin gerçek kemiklerine bağlama ve animasyon sırasında el teması oyun entegrasyonu aşamasında doğrulanmalı.
