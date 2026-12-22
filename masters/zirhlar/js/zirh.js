@@ -14,7 +14,7 @@ export async function zirhYukle(id,{arti=5,veri}={}){
  if(!setler.some(s=>s.id===id))throw new Error('Geçersiz set '+id)
  const loader=new GLTFLoader()
  const {scene:model}=veri?await loader.parseAsync(veri,''):await loader.loadAsync(new URL('../models/'+id+'.glb',import.meta.url).href)
- const gruplar=Object.fromEntries(yuvalar.map(k=>[k,[]]))
+ const gruplar=Object.fromEntries([...yuvalar,"cape"].map(k=>[k,[]]))
  const eklemler={},parcalar=[]
  model.traverse(o=>{
   if(o.isMesh){gruplar[o.userData.slot].push(o);parcalar.push(o)}
@@ -30,7 +30,7 @@ export async function zirhYukle(id,{arti=5,veri}={}){
  function dispose(){
   model.removeFromParent()
   for(const m of parcalar){m.removeFromParent();m.geometry.dispose()}
-  for(const mat of new Set(parcalar.map(m=>m.material))){mat.map?.dispose();mat.dispose()}
+  for(const mat of new Set(parcalar.map(m=>m.material))){for(const t of new Set([mat.map,mat.metalnessMap,mat.roughnessMap,mat.normalMap]))t?.dispose();mat.dispose()}
  }
  guc(arti)
  return {model,eklemler,gruplar,guc,goster,bagla,dispose}

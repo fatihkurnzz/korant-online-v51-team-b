@@ -1,27 +1,38 @@
 # Korant • Zırh atölyesi
 
-[Ön](gorsel/on.jpg) · [Arka](gorsel/arka.jpg) · [+10](gorsel/arti_10.jpg) · [Hareket ve güç videosu](gorsel/zirhlar.mp4)
+[Üç açıdan tüm setler](gorsel/uc_aci.jpg) · [Ön](gorsel/on.jpg) · [Yan](gorsel/yan.jpg) · [Arka](gorsel/arka.jpg) · [Pelerinsiz sırtlar](gorsel/pelerinsiz.jpg) · [Çapraz](gorsel/perspektif.jpg) · [+10](gorsel/arti_10.jpg) · [Dönüş ve güç videosu](gorsel/zirhlar.mp4)
 
 ![Altı zırh seti](gorsel/on.jpg)
 
-| Fotoğraf | Atölye adı | Sınıf | Kaynak | Oyun modeli |
-|---|---|---|---|---|
-| 1–2 | Altın Pençe | Suikastçı, ork | [BLEND](blend/altin_pence.blend) | [GLB](models/altin_pence.glb) |
-| 3 | Gece Muhafızı | Suikastçı, insan | [BLEND](blend/gece_muhafizi.blend) | [GLB](models/gece_muhafizi.glb) |
-| 4–5 | Aslan Yelesi | Suikastçı | [BLEND](blend/aslan_yelesi.blend) | [GLB](models/aslan_yelesi.glb) |
-| 6 | Ay Işığı | Şifacı | [BLEND](blend/ay_isigi.blend) | [GLB](models/ay_isigi.glb) |
-| 7 | Kızıl Ejder | Savaşçı | [BLEND](blend/kizil_ejder.blend) | [GLB](models/kizil_ejder.glb) |
-| 8 | Kor Bilgesi | Büyücü | [BLEND](blend/kor_bilgesi.blend) | [GLB](models/kor_bilgesi.glb) |
+| Fotoğraf | Set ve üç açıdan görünümü | Sınıf | Kaynak | Oyun modeli | Üçgen |
+|---|---|---|---|---|---:|
+| 1–2 | [Altın Pençe](gorsel/altin_pence.jpg) | Suikastçı, ork | [BLEND](blend/altin_pence.blend) | [GLB](models/altin_pence.glb) | 53.716 |
+| 3 | [Gece Muhafızı](gorsel/gece_muhafizi.jpg) | Suikastçı, insan | [BLEND](blend/gece_muhafizi.blend) | [GLB](models/gece_muhafizi.glb) | 35.402 |
+| 4–5 | [Aslan Yelesi](gorsel/aslan_yelesi.jpg) | Suikastçı | [BLEND](blend/aslan_yelesi.blend) | [GLB](models/aslan_yelesi.glb) | 36.048 |
+| 6 | [Ay Işığı](gorsel/ay_isigi.jpg) | Şifacı | [BLEND](blend/ay_isigi.blend) | [GLB](models/ay_isigi.glb) | 38.872 |
+| 7 | [Kızıl Ejder](gorsel/kizil_ejder.jpg) | Savaşçı | [BLEND](blend/kizil_ejder.blend) | [GLB](models/kizil_ejder.glb) | 34.746 |
+| 8 | [Kor Bilgesi](gorsel/kor_bilgesi.jpg) | Büyücü | [BLEND](blend/kor_bilgesi.blend) | [GLB](models/kor_bilgesi.glb) | 46.510 |
 
-Atölye adları görselleri ayırmak için verildi. 4–8 arasındaki fotoğraflar için ırk kısıtı eklenmedi. Görselde kapanan bölümler, arka yüzler ve kalınlıklar yorumlandı. Silah, pelerin, karakter yüzü ve dışarıdaki element efektleri zırha gömülmedi.
+Modeller son çizimdeki sırayı izler. Sınıf eşlemeleri ilk fotoğraflara göre korunmuştur. Altıncı set büyücüye aittir. Adlar atölyede setleri ayırt etmek için kullanılır.
+
+| Set | Ayırt edici parçalar |
+|---|---|
+| 01 · Altın Pençe | Kıvrık gagalı miğfer, kürk yaka, asimetrik göğüs işlemesi ve yırtık mavi pelerin |
+| 02 · Gece Muhafızı | Kapalı çelik vizör, ince altın kenarlar ve lacivert önlük |
+| 03 · Aslan Yelesi | Yeleli başlık, bordo omuz plakaları, işlemeli sırt ve aslan tokası |
+| 04 · Ay Işığı | Kanatlı gümüş başlık, kabartmalı göğüslük, mor etek ve açık mavi pelerin |
+| 05 · Kızıl Ejder | Kıvrık boynuzlar, dikenli kızıl omuzlar ve katmanlı kalça plakaları |
+| 06 · Kor Bilgesi | Kanatlı miğfer, sakal, mor omuz şeritleri ve işlemeli cübbe |
 
 ## İnceleme
 
-Depo kökünden yerel HTTP sunucusunu başlatmak için `python3 -m http.server 8000 --bind 127.0.0.1` komutunu kullan. [Zırh atölyesi](http://127.0.0.1:8000/masters/zirhlar/Atolye.html), [silah I](http://127.0.0.1:8000/masters/silahlar/Atolye.html) ve [silah II](http://127.0.0.1:8000/masters/silahlar_ii/Atolye.html) aynı güç denetimini kullanır. Zırhlarda parçaları gizleyebilir ve örnek eklem hareketini açabilirsin.
+Depo kökünden yerel HTTP sunucusunu başlatmak için `python3 -m http.server 8000 --bind 127.0.0.1` komutunu kullan. [Zırh atölyesi](http://127.0.0.1:8000/masters/zirhlar/Atolye.html), [silah I](http://127.0.0.1:8000/masters/silahlar/Atolye.html) ve [silah II](http://127.0.0.1:8000/masters/silahlar_ii/Atolye.html) aynı güç denetimini kullanır. Ön, yan ve arka düğmeleriyle sabit açılara geçebilir, Yakın düğmesiyle miğfer ve göğüslüğü inceleyebilirsin. Önizlemede parçaları gizleyebilir ve örnek eklem hareketini açabilirsin. Ay Işığı setindeki bronz prova başı yalnızca atölyede görünür. Miğferi gizleyince prova başı da gizlenir. Kor Bilgesi’nin sakalı miğferin parçasıdır.
 
 ## Bağlantı
 
-Blender kaynakları metre ve +Z yukarı, GLB dosyaları +Y yukarı ve ön yüz +Z düzenindedir. 1024 × 2048 JPEG her sete gömülüdür. Her GLB içinde tek malzeme ve 11 hareketli parçadan oluşan beş yuva vardır. Parçalar oyunun Three.js eklem düzenine göre sabitlenir.
+Blender kaynakları metre ve +Z yukarı, GLB dosyaları +Y yukarı ve ön yüz +Z düzenindedir. Her sette tek malzeme ve üç gömülü 1280 × 1280 doku vardır. Temel renk haritasını köşe renkleriyle birlikte kullan. Köşe renkleri metal, deri ve kumaş tonlarını ve girintilerdeki gölgeleri taşır. Diğer iki harita yüzey normallerini ve metalikliği belirler. Metalik haritanın yeşil kanalı pürüzlülüğü, mavi kanalı metalikliği içerir. Atölye metal yüzeyler için yansıma ışığı kullanır.
+
+Beş ekipman yuvasının 11 hareketli parçası vardır. 01, 04 ve 06 setlerinde ek bir pelerin parçası bulunur. Pelerin görseldir ve beş parçalı güç ortalamasına katılmaz.
 
 | Yuva | Bağlanacağı düğüm |
 |---|---|
@@ -30,6 +41,7 @@ Blender kaynakları metre ve +Z yukarı, GLB dosyaları +Y yukarı ve ön yüz +
 | gloves | elbowL, elbowR |
 | legs | hips, legL, legR |
 | boots | kneeL, kneeR |
+| cape | torso · varsa |
 
 ```js
 import {zirhYukle} from './js/zirh.js'
@@ -39,10 +51,11 @@ const set = await zirhYukle('altin_pence', {arti:5})
 set.bagla(karakter)
 set.guc({helm:9,chest:9,legs:8,gloves:7,boots:7})
 set.goster('helm', false)
+set.goster('cape', false)
 // Karakterden sökmek için set.bagla(), kaynakları bırakmak için set.dispose()
 ```
 
-İşlevler `oyun-son/js/models.js` içindeki eklem konumlarını kullanır. Mevcut karakterin giysisini otomatik kaldırmaz. Eski zırhı oluşturma aşamasında devre dışı bırakıp yeni parçaları toplu geometri birleştirmesinden sonra bağla. Cübbe kalça ile hareket eder. Kumaş simülasyonu veya başka iskeletlere otomatik uyarlama yoktur. Gerçek karakter, animasyon, çarpışma ve yayın paketinde entegrasyon kontrolü gereklidir.
+İşlevler `oyun-son/js/models.js` içindeki eklem konumlarını kullanır. Mevcut karakterin giysisini otomatik kaldırmaz. Eski zırhı oluşturma aşamasında devre dışı bırakıp yeni parçaları toplu geometri birleştirmesinden sonra bağla. Cübbe kalça ile, pelerin gövdeyle hareket eder. Hareketli pozlarda birbirini kesen sert parçalar olabilir. Kumaş simülasyonu veya başka iskeletlere otomatik uyarlama yoktur. Gerçek karakter, animasyon, çarpışma ve yayın paketinde entegrasyon kontrolü gereklidir.
 
 ## Güç ve efekt
 
