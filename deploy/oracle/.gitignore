@@ -1,0 +1,6 @@
+# Gizli bilgiler asla depoya girmez
+*.key
+*.pem
+id_*
+*.env
+korant.env
