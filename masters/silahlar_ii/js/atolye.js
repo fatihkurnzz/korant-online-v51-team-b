@@ -26,7 +26,9 @@ export async function yukle(id,{elde=false,efekt,arti=5,veri}={}){
  }
  sec(efekt===undefined?d.fx[0]:efekt)
  if(elde){
-   if(d.type==='Kalkan')model.rotation.y=-Math.PI/2
+   // Enine kabza Z boyunca kalır. Uç dirsekten yumruğa uzanan -Y eksenini izler.
+   if(d.file==='donuk_dis')model.rotation.set(Math.PI,-Math.PI/2,0,'YXZ')
+   else if(d.type==='Kalkan')model.rotation.y=-Math.PI/2
    else if(d.type!=='Asa'){model.rotateX(Math.PI/2);model.rotateOnWorldAxis(new T.Vector3(0,0,1),Math.PI/2)}
  }
  return {d,model,guc,mesh,ger,sec,tick(t){fx?.tick(t,gerilme)},dispose(){

@@ -48,12 +48,12 @@
 
 ## Buz
 
-[Buz · 4 modelin videosu](buz.mp4) · [Ayaz Siperi · kanatlarda kırağı](../silahlar_ii/AyazSiperi.mp4)
+[Buz · 4 modelin videosu](buz.mp4) · [Donuk Diş · yoğun buz sisi](../silahlar_ii/DonukDis.mp4)
 
-| Kıymık Hançer | Ayaz Siperi |
+| Kıymık Hançer | Donuk Diş |
 |:---:|:---:|
-| [![Kıymık Hançer · Buz](buz/kiymik.jpg)](buz/kiymik.jpg) | [![Ayaz Siperi · Buz](buz/ayaz_siperi.jpg)](buz/ayaz_siperi.jpg) |
-| [▶ İzle](buz/kiymik.mp4) | [▶ İzle](buz/ayaz_siperi.mp4) |
+| [![Kıymık Hançer · Buz](buz/kiymik.jpg)](buz/kiymik.jpg) | [![Donuk Diş · Buz](buz/donuk_dis.jpg)](buz/donuk_dis.jpg) |
+| [▶ İzle](buz/kiymik.mp4) | [▶ İzle](buz/donuk_dis.mp4) |
 
 | Dikenli Topuz | Kızıl Ocak Asası |
 |:---:|:---:|
