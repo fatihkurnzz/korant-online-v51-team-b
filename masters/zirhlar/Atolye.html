@@ -54,11 +54,7 @@ function layout(){
  r.setSize(box.clientWidth,box.clientHeight)
  const close=$('#zoom').classList.contains('on')
  const scale=close?Math.min(1.42,a*1.65):Math.min(.69,a*1.11)
- for(const {p,d} of items){
-  p.position.y=close ? .89-scale*1.2 : .08
-  const fit=!close && d.id==='altin_pence' ? Math.min(scale,a*.976) : scale
-  p.scale.setScalar(fit)
- }
+ for(const {p} of items){p.position.y=close ? .89-scale*1.2 : .08;p.scale.setScalar(scale)}
  $('#title').hidden=close
 }
 function show(i){
@@ -92,11 +88,10 @@ new ResizeObserver(layout).observe(box)
 let last=0
 function frame(t){
  requestAnimationFrame(frame)
- if(!dirty && !motion && !spin && !items[idx].hareketli())return
+ if(!dirty && !motion && !spin)return
  dirty=false
  if(spin)angle+=Math.min(50,t-last)*.00071
  last=t;pose(idx,t*.001,motion);items[idx].p.rotation.set(tilt,angle,0)
- items[idx].tick(t*.001)
  r.render(scene,c)
 }
 requestAnimationFrame(frame)

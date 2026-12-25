@@ -49,12 +49,6 @@ export async function sahne(){
    a['elbow'+k].rotation.x=-.116-.13*w*s
    a['leg'+k].rotation.set((i===5?.16:.39)*s*w,0,[.124,.086,.113,.089,.115,.076][i]*s)
    a['knee'+k].rotation.x=Math.max(0,s*w)*(i===5?.22:.55)
-   if(i===0){
-     a['elbow'+k].rotation.x-=s===-1?.37:.22
-     a['arm'+k].rotation.z+=s*.028
-     a['leg'+k].rotation.x+=s===-1?-.158:.062
-     a['knee'+k].rotation.x+=s===-1?.158:.035
-   }
   }
  }
  return {r,scene,c,items,pose}

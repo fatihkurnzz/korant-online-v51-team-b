@@ -1,4 +1,3 @@
-import {penceIsigi} from './pence.js'
 import {GLTFLoader} from '../../../oyun-son/vendor/three/addons.js'
 import {parlaklik, yuvalar, zirhArtisi} from '../../ortak/parlaklik.js'
 
@@ -22,27 +21,17 @@ export async function zirhYukle(id,{arti=5,veri}={}){
   else if(o.name)eklemler[o.name]=o
  })
  const uygula=parlaklik(model,arti)
- const isik=id==='altin_pence'?penceIsigi(parcalar):null
- if(isik)eklemler.torso.add(isik.root)
- function guc(p,renk){
-  const seviye=uygula(typeof p==='object'?zirhArtisi(p):p,renk)
-  isik?.guc(seviye)
-  return seviye
- }
- function tick(t){isik?.tick(t)}
- function hareketli(){return !!isik?.root.visible}
+ function guc(p,renk){return uygula(typeof p==='object'?zirhArtisi(p):p,renk)}
  function goster(yuva,acik){for(const o of gruplar[yuva])o.visible=!!acik}
  function bagla(karakter=eklemler){
   for(const m of parcalar)if(!karakter[m.userData.joint]?.isObject3D)throw new Error('Eksik eklem '+m.userData.joint)
   for(const m of parcalar)karakter[m.userData.joint].add(m)
-  if(isik)karakter.torso.add(isik.root)
  }
  function dispose(){
-  isik?.dispose()
   model.removeFromParent()
   for(const m of parcalar){m.removeFromParent();m.geometry.dispose()}
   for(const mat of new Set(parcalar.map(m=>m.material))){for(const t of new Set([mat.map,mat.metalnessMap,mat.roughnessMap,mat.normalMap]))t?.dispose();mat.dispose()}
  }
  guc(arti)
- return {model,eklemler,gruplar,guc,tick,hareketli,goster,bagla,dispose}
+ return {model,eklemler,gruplar,guc,goster,bagla,dispose}
 }
