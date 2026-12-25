@@ -1,16 +1,19 @@
-using System;
+using System; using System.Collections.Generic; using System.Linq;
 namespace Korant.Motor{ internal sealed partial class Kurallar{ internal void GucDene(){ Dunya();
- V S=Oku(_skills_SKILLS,"ofke1");
- double Hasar(V a,V d,V fx,string sk,out string et){ Yaz(S,"fx",Dizi(fx)); Console.Write(""); et=Cagir(_skills_describe,S).AsString();
-  V b=Yeni(_battle_Battle,Kayit("party",Dizi(a),"waves",Dizi(Dizi(d)),"seed",5d,"v",94d)); Yontem(b,"advance"); if(!Olur(Oku(b,"pending")))Console.WriteLine("beklenen yok, over "+Oku(b,"over")); V u=Oku(b,"pending"),t=Yok; foreach(V x in Gez(Oku(b,"units"))) if(!Olur(Ayni(Oku(x,"id"),Oku(u,"id")))) t=x;
-  Yaz(u,"crit",0d);Yaz(u,"mp",Oku(u,"maxMp"));Yaz(t,"maxHp",1e7);Yaz(t,"hp",1e7); Yontem(b,"perform",u,"ofke1",Oku(u,"id"));
-  // dağılım yüzünden ortalama
-  double top=0; Yontem(b,"perform",u,sk,Oku(t,"id")); V ol=Oku(b,"events"); if(sk=="w_basic")Console.WriteLine("  olay "+Yontem(Temel_JSON,"stringify",Oku(ol,Oku(ol,"length").Sayi-1)).AsString()); Yaz(t,"hp",1e7); for(int i=0;i<400;i++){ double h=Oku(t,"hp").Sayi; Yaz(u,"mp",Oku(u,"maxMp")); Yontem(b,"perform",u,sk,Oku(t,"id")); top+=h-Oku(t,"hp").Sayi; Yaz(t,"hp",1e7);Yaz(u,"hp",Oku(u,"maxHp")); if(!Olur(Oku(u,"alive")))Console.WriteLine("öldü"); }
-  return top/400; }
- foreach(var (sinif,sk) in new[]{("warrior","w_basic"),("mage","m_basic")}) for(uint s=1;s<400;s++){ V p=Cagir(_bots_botPlayer,(double)s*7919,50d,.6); if(!Olur(Ayni(Cagir(_roster_clsOf,p,"h0"),sinif)))continue;
-  Yaz(Oku(Oku(p,"heroes"),"h0"),"act",Dizi("ofke1"));
-  V a=Cagir(_hero_heroUnit,p,"h0"); string e; string bas=Oku(Oku(Oku(a,"skills"),0d),"id").C==Cins.Metin?Oku(Oku(Oku(a,"skills"),0d),"id").AsString():Oku(Oku(a,"skills"),0d).AsString();
-  double yok=Hasar(Cagir(_hero_heroUnit,p,"h0"),Cagir(_hero_heroUnit,p,"h0"),Kayit("k","st","s","ward","t",3d,"c",1d,"to","self"),bas,out e);
-  foreach(var (ad,fx) in new[]{("apUp boş",Kayit("k","st","s","apUp","t",9d,"c",1d,"to","self")),("apUp %20",Kayit("k","st","s","apUp","t",9d,"c",1d,"to","self","p",.2)),("apUp %50",Kayit("k","st","s","apUp","t",9d,"c",1d,"to","self","p",.5)),("atkUp",Kayit("k","st","s","atkUp","t",9d,"c",1d,"to","self"))}){ double h=Hasar(Cagir(_hero_heroUnit,p,"h0"),Cagir(_hero_heroUnit,p,"h0"),fx,bas,out e); Console.WriteLine($"{sinif} {bas} {ad}: {yok:0.0} → {h:0.0} = {h/yok:0.000} | {e}"); }
-  break; }
+ V S=Oku(_skills_SKILLS,"ofke1"); V eskiHedef=Oku(S,"target");
+ V bul(string sinif){ for(uint s=1;s<400;s++){ V p=Cagir(_bots_botPlayer,(double)s*7919,50d,.6); if(Olur(Ayni(Cagir(_roster_clsOf,p,"h0"),sinif))){ Yaz(Oku(Oku(p,"heroes"),"h0"),"act",Dizi("ofke1")); return p; } } return Yok; }
+ V pw=bul("warrior"); V H()=>Cagir(_hero_heroUnit,pw,"h0");
+ V vur=Dizi(Kayit("k","dmg","m",1d)), kor=Dizi(Kayit("k","st","s","blind","t",1d,"c",1d));
+ Yaz(S,"fx",kor); Console.WriteLine("açıklama: "+Cagir(_skills_describe,S).AsString()+" | "+Cagir(_skills_describe,Birlestir(Yay(S),"fx",Dizi(Kayit("k","st","s","blind","t",2d,"c",.5d,"to","all")))).AsString());
+ string Kur(uint tohum,int dost,int dusman,string tur,out V b,out V u){ var a=new V[dost];for(int i=0;i<dost;i++)a[i]=H(); var c=new V[dusman];for(int i=0;i<dusman;i++)c[i]=H();
+  b=Yeni(_battle_Battle,Kayit("party",Dizi(a),"waves",Dizi(Dizi(c)),"seed",(double)tohum,"v",94d)); Yontem(b,"advance"); u=Oku(b,"pending"); Yaz(S,"target",tur); foreach(V x in Gez(Oku(b,"units"))){Yaz(x,"maxHp",1e7);Yaz(x,"hp",1e7);Yaz(x,"mp",Oku(x,"maxMp"));} return ""; }
+ int Hak(V u){ foreach(V x in Gez(Oku(u,"st"))) if(Olur(Ayni(Oku(x,"s"),"blind"))) return (int)Oku(x,"t").Sayi; return 0; }
+ void Kor(V b,V u,double t)=>Yontem(b,"setStatus",u,Kayit("s","blind","t",t,"v",0d,"fresh",Yanlis));
+ string Son(V b){ V e=Oku(b,"events"); for(int i=(int)Oku(e,"length").Sayi-1;i>=0;i--) if(Olur(Ayni(Oku(Oku(e,(double)i),"t"),"skill"))) return Oku(Oku(e,(double)i),"target").Sayi+":"+string.Join(",",Dizin(Oku(Oku(e,(double)i),"fx"))); return "?"; }
+ IEnumerable<string> Dizin(V fx){ foreach(V f in Gez(fx)) yield return Oku(f,"k").AsString()+Oku(f,"u").Sayi; }
+ foreach(string et in new[]{"mark","blind"}){ var kosu=new List<string>(); for(int k=0;k<3;k++){ var sb=new System.Text.StringBuilder(); for(uint t=1;t<=4;t++){ Kur(t,3,3,"enemy",out var b,out var u); foreach(V x in Gez(Oku(b,"units"))){Yaz(x,"maxHp",30000d);Yaz(x,"hp",30000d);}
+  Yaz(S,"fx",Dizi(Kayit("k","dmg","m",1d,"to","t"),Kayit("k","st","s",et,"t",1d,"c",1d,"to","t"))); int g=0; while(!Olur(Oku(b,"over"))&&g++<200){ V q=Oku(b,"pending"); if(q.C!=Cins.Nesne)break; Yontem(b,"advance",Yontem(b,"autoChoice",q)); }
+  sb.Append('['+Oku(b,"over").ToString()+g+']'); foreach(V e in Gez(Oku(b,"events"))) if(Olur(Ayni(Oku(e,"t"),"skill"))) sb.Append(Oku(e,"u").Sayi+">"+Oku(e,"target").Sayi+Oku(e,"skill").AsString()+" "); } kosu.Add(sb.ToString()); }
+  int f=0; while(f<Math.Min(kosu[1].Length,kosu[0].Length)&&kosu[0][f]==kosu[1][f])f++; Console.WriteLine($"{et}: 1=2 {kosu[0]==kosu[1]} 2=3 {kosu[1]==kosu[2]} ilk fark {f}/{kosu[0].Length} "+kosu[0].Substring(Math.Max(0,Math.Min(f,kosu[0].Length-1)-80),Math.Min(100,kosu[0].Length-Math.Max(0,Math.Min(f,kosu[0].Length-1)-80)))); }
+ Yaz(S,"target",eskiHedef);
 }}}

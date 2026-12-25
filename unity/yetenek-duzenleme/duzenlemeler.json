@@ -2,6 +2,182 @@
  {
   "data": {
    "s": {
+    "ad": "Hızlı Saplama",
+    "anim": "melee",
+    "cd": 1,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.5
+     }
+    ],
+    "id": "hancer1",
+    "ik": 4,
+    "n": 47,
+    "req": 0,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hancer",
+    "type": "active"
+   }
+  },
+  "id": "hancer1",
+  "updatedAt": "2026-12-25T23:19:20.322907Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Kör Etme",
+    "anim": "melee",
+    "cd": 3,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 0.8
+     },
+     {
+      "c": 0.8,
+      "k": "st",
+      "s": "atkDown",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "hancer11",
+    "ik": 14,
+    "n": 57,
+    "req": 60,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hancer",
+    "type": "active"
+   }
+  },
+  "id": "hancer11",
+  "updatedAt": "2026-12-25T23:36:59.42805Z",
+  "version": 3
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Gölge Pusu",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "critUp",
+      "t": 2,
+      "to": "self"
+     }
+    ],
+    "id": "hancer12",
+    "ik": 15,
+    "n": 58,
+    "req": 50,
+    "sc": "atk",
+    "target": "self",
+    "tree": "hancer",
+    "type": "active"
+   }
+  },
+  "id": "hancer12",
+  "updatedAt": "2026-12-25T23:37:20.789699Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Ölümcül Saplama",
+    "anim": "melee",
+    "cd": 4,
+    "cls": "rogue",
+    "fx": [
+     {
+      "crit": 0.3,
+      "k": "dmg",
+      "m": 3
+     }
+    ],
+    "id": "hancer13",
+    "ik": 16,
+    "mp": 21,
+    "n": 59,
+    "req": 55,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hancer",
+    "type": "active"
+   }
+  },
+  "id": "hancer13",
+  "updatedAt": "2026-12-25T23:37:12.404471Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Çift Saplama",
+    "anim": "melee",
+    "cd": 2,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.5,
+      "pierce": 0.25
+     }
+    ],
+    "id": "hancer2",
+    "ik": 5,
+    "n": 48,
+    "req": 5,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hancer",
+    "type": "active"
+   }
+  },
+  "id": "hancer2",
+  "updatedAt": "2026-12-25T23:20:03.752379Z",
+  "version": 3
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Delip Geçme",
+    "anim": "melee",
+    "cd": 2,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.5,
+      "pierce": 0.3
+     }
+    ],
+    "id": "hancer5",
+    "ik": 8,
+    "n": 51,
+    "req": 20,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hancer",
+    "type": "active"
+   }
+  },
+  "id": "hancer5",
+  "updatedAt": "2026-12-25T23:29:49.900374Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Yarma",
     "anim": "melee",
     "cd": 1,

@@ -20,7 +20,7 @@ case'dmg':{let t=`${f.hits?f.hits+' kez ':''}${guc} × ${f.m} ${f.el?EL[f.el]+' 
 if(f.steal)t+=`, hasarın ${yz(f.steal)}'i kadar can çalar`;if(f.exec)t+=`, canı ${yz(f.exec.below)} altındaki hedefe +${yz(f.exec.bonus)} hasar`;return t}
 case'purge':return f.s.map(dAd).join(' / ')+' etkilerini siler (geri gelmez)';
 case'mpBurn':return`hedefin ${f.n} manasını siler`;
-case'st':return`${f.c<1?yz(f.c)+' şansla ':''}${f.pvpc!==undefined?`(PvP'de ${yz(f.pvpc)}) `:''}${f.t} tur ${dAd(f.s)}${ekDeger(f)}${KIME[f.to]??''}${/^spd(Up|Down)$/.test(f.s)?' (hız askıda: şu an sırayı etkilemez)':''}${f.s=='provoked'||(f.s=='taunt'&&f.to=='self')?' (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır)':''}`;
+case'st':return`${f.c<1?yz(f.c)+' şansla ':''}${f.pvpc!==undefined?`(PvP'de ${yz(f.pvpc)}) `:''}${f.t} ${f.s=='blind'?'yetenek boyunca':'tur'} ${dAd(f.s)}${ekDeger(f)}${KIME[f.to]??''}${/^spd(Up|Down)$/.test(f.s)?' (hız askıda: şu an sırayı etkilemez)':''}${f.s=='provoked'||(f.s=='taunt'&&f.to=='self')?' (yalnız grup savaşında işe yarar; tek başına savaşta düşman zaten sana saldırır)':''}`;
 case'heal':return[f.m?`büyü gücü × ${f.m}`:'',f.pct?`azami canın ${yz(f.pct)}'i`:'',f.flat?`${f.flat} can`:''].filter(Boolean).join(' + ')+' kadar şifa'+(KIME[f.to]??'');
 case'shield':return`${f.t} tur ${f.m?`büyü gücü × ${f.m}`:`azami canının ${yz(f.pctSelf||0)}'i`} kadar kalkan${KIME[f.to]??''}`;
 case'cleanse':return'zararlı etkileri temizler'+(KIME[f.to]??'');

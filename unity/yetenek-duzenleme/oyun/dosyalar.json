@@ -1,11 +1,11 @@
 {
  "Assets/_Korant/Arayuz/Resources/KorantArayuz/rehber.json": {
   "once": "6597c3ab95c3710151fa503c4f72d7f39366d8c38dc212590792139344fd8f59",
-  "sonra": "12d3dbec472de6d18d41c0b0a099905c14d92f7154723f1278773373896e3bcc"
+  "sonra": "3faff31ae1bcddcb7ba05a838c2cf95d998fd4319edfd8c1dda62d81bb0106eb"
  },
  "Assets/Scripts/Motor/Kurallar_battle.cs": {
   "once": "82bfd29c1a6bc65d171f2fa57e933004dadbbde0e446e7b38998a51dd3832af7",
-  "sonra": "62a793c55472c894cbbc1b7fb61e74e0679c039df72b1ca2596a08f7be8b5644"
+  "sonra": "389541a5305b69d8cf88bce858cb287aad121f68e75eebcb37a04b30eb6c16a0"
  },
  "Assets/Scripts/Motor/Kurallar_hero.cs": {
   "once": "8b7fad04d30df5d3fbdbbf958d7acdd443481a293f60e522ed60514033611302",
@@ -17,11 +17,11 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "362c0d521df1e812649f4cea6a71dcdf6ec10192584b03fa1a8657e601ae84a6"
+  "sonra": "e4369c0493be33d56fab2c0c213302e08870f99f781eae8662e6ca4b72ea5f4a"
  },
  "Assets/Scripts/Motor/Kurallar_content.cs": {
   "once": "02ef776d59e204dc89a4e5fd4ab71bf2582498fd6d89e0171edc5076083bbba5",
-  "sonra": "98ddd546577b9e83d9bf7d2caa7f904a401f49795a9a5d1890f63902f063b4c6"
+  "sonra": "adc78e2b966fba1172ae0686ac8325d85ae6ffb45366f76db47954c344207165"
  },
  "Assets/Scripts/Motor/Kurallar_Duzenleyici.cs": {
   "once": "32e875ebb5dfd8e5c53025463490e2bb0a323180b4c146b29d2594adcce1c3b3",
@@ -29,7 +29,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
-  "sonra": "ffe644d80df4fbb5ddfc896546095386ed11edd5c56f12f4e1a9a413af7881bf"
+  "sonra": "9688d9da21959b076b3a69867792fe1f78d107d0e84f3e2290e2015ac6e041f6"
  },
  "Assets/Scripts/Motor/Kurallar_OyunDunyasi.cs": {
   "once": "2c4de3b4c4e44029e4a15266042f828411b01b662b222786c93ee01c0e85abe7",
@@ -41,23 +41,23 @@
  },
  "Assets/_Korant/Savas/Arayuz/SavasHudAyarlari.asset": {
   "once": "0119f38ee979a709a1acc04100ef23aef077b2c1939e005885d2360902da30a8",
-  "sonra": "0667fd584ca905439bc71db3af25a092653ddc4a07a645e847eae2a5e51c63fb"
+  "sonra": "36c047963190f88562189b01d69213c33241667e7066834ba1226f997d1307b9"
  },
  "Assets/Scripts/Savas/Arayuz/Kit/HudKiti.cs": {
   "once": "8e9bf836a9b724711074811222bf5ce5fb65e37323e545b3931923f5cfd87d3a",
-  "sonra": "1e33a5108e50b4f2c110543fa1f53b84690d1890ec8f82f98352e7ff6da868fa"
+  "sonra": "bac0d9b349799157586ef3799c0fe051ed1d444701cea30344701ba4184cefa4"
  },
  "Assets/_Korant/Savas/Efekt/EfektKatalogu.asset": {
   "once": "35849b75eae4e75bc38729c6b2819b1693eb033690f0ec3650465a2d835cf681",
-  "sonra": "d84e3c9fdda53693b999eb64d5ae35b8eef01cd04832bc6ee41f6340a0b6f0a2"
+  "sonra": "6cfe525414922ef5e1a468fae5da17274c5b713d1b581d1a83db8d8a4053b163"
  },
  "Assets/StreamingAssets/kesit/kurulum_meta.json": {
   "once": "29e884028ff33661441ff2bb9dfe2db0edcca6af5c2331e2147b78e2fd403458",
-  "sonra": "26450dbe3dc2b747c7e3c0695b15d9cc5d9d6ed1f0c8ce9626f426c49b678571"
+  "sonra": "ed0791cc56afb3ab9c10ee3a3c5b032b9b45e19b64740fc50a9ccefc13762ea4"
  },
  "Assets/Scripts/Savas/Saf/Cizelge/SavasSesi.cs": {
   "once": "d0b2e64d72fe851755e8c3db4b5a6c612a53fbf1f8cd03d36da3e537e17d813a",
-  "sonra": "4c4e43cc9a8577014c5d02814fcefd3820b8feb89360c63c94539d580cad3fdf"
+  "sonra": "9ae0d83fb4eab84f8a8f44c3481eb77e52016de79c70b0a9dcda593433d97771"
  },
  "Assets/Scripts/Savas/Saf/Durum/GorselDurum.cs": {
   "once": "36e70d6b4e0b272c83fc2c53d83ddae62fcddedfc39c80b2ceae63aaf5fc20d6",
@@ -65,6 +65,30 @@
  },
  "Assets/_Korant/Savas/Efekt/efekt_eslemesi.json": {
   "once": "3dd78b507ae0f2b10c1eff7fa0fc4fb507bf7c8358c20a79e0fb88f4c45a990d",
-  "sonra": "370039f15135d0c9090ee672ade9e08c1088486a05b66f71e67e9a33bf893071"
+  "sonra": "1c974c9337111ef9ce2e2812d5d1aca29634f2a0903ecf3eb945e79422b588ca"
+ },
+ "Assets/Scripts/Savas/Arayuz/SavasArayuzu.Vahran.cs": {
+  "once": "e7d4e6e77441386b18957bf4cdf60c8321cf6bb18ed3629fa13126a27fdecdcc",
+  "sonra": "45479b6086eb98a80ca78c248deff368d77fd699acd6fe8ba32a114b73a60fbd"
+ },
+ "Assets/Scripts/Savas/Saf/Giris/GirisMetinleri.cs": {
+  "once": "27f024ad756065c2bb0306a9a7b56068e695f4bc6b0fa348bb3400ddb5b5e051",
+  "sonra": "2eea86276d302ad38de5de9b3c73e9675429a5b159fa0e0db6af11af4bfd0958"
+ },
+ "Assets/_Korant/Arayuz/Resources/KorantArayuz/kit/e_durum.png": {
+  "once": "9160681f48a32873ff74220cdad1e008fe286a8664459aaeb43454c68599fce6",
+  "sonra": "b6d4b75b412f7b9f06a1cb10baa75482871c5da7de0ca21ecdc5bf4d282642c9"
+ },
+ "Assets/_Korant/Arayuz/Resources/KorantArayuz/kit/k_durum.png": {
+  "once": "8c04cb1d812c376b0a537ebe844d02e8dd8be4d485622dd81bfc3b2afdcadff7",
+  "sonra": "a645542bdd333dbefbe0b4044ef37353f6a7529a5196b71e763bc273f6d36e44"
+ },
+ "Assets/_Korant/UI/Sprites/Savas/Durum/blind.png": {
+  "once": null,
+  "sonra": "25b0427cd2282d45d07236158e874eda7e21a3f8c24f8e1a135563f1b0a39b4c"
+ },
+ "Assets/_Korant/UI/Sprites/Savas/Durum/blind.png.meta": {
+  "once": null,
+  "sonra": "4f28fb2bacca3da590d6f696d5b123390f0676e1d6bd57f9a6092210aa460289"
  }
 }
