@@ -75,9 +75,9 @@ function show(j){
  const {d,sec,ger}=parts[j]
  parts.forEach(({p,sec},k)=>{p.visible=k===j;if(k!==j)sec(null);buttons[k].classList.toggle('on',k===j)})
  $('#mobile').value=j
- $('#count').textContent=String(j+1).padStart(2,'0')+' / 16'
+ $('#count').textContent=String(j+1).padStart(2,'0')+' / '+parts.length
  $('h1').textContent=d.name
- $('#info').textContent=d.id+'  ·  '+(d.L*100).toFixed(1).replace('.',',')+' cm  ·  '+d.tri+' üçgen'
+ $('#info').textContent=d.id+(d.hands===1?'  ·  Tek el':'')+'  ·  '+(d.L*100).toFixed(1).replace('.',',')+' cm  ·  '+d.tri+' üçgen'
  $('section').replaceChildren()
  for(const a of [null,...d.fx]){
    const b=document.createElement('button')
@@ -112,5 +112,8 @@ document.querySelector('#power').oninput=e=>{
  document.querySelector('#level').value='+'+v
  parts.forEach(w=>w.guc(v))
 }
-show(0);requestAnimationFrame(loop)
+const ilk=Math.max(0,parts.findIndex(({d})=>d.file===location.hash.slice(1)))
+show(ilk)
+if(ilk)buttons[ilk].scrollIntoView({block:'nearest'})
+requestAnimationFrame(loop)
 </script></html>

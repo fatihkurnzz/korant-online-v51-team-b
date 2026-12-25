@@ -21,7 +21,7 @@ export async function yukle(id,{elde=false,efekt,arti=5,veri}={}){
  function sec(ad){
    if(ad&&!d.fx.includes(ad))throw new Error('Geçersiz efekt '+ad)
    fx?.dispose()
-   fx=ad?katman(d,ad):null
+   fx=ad?katman(d,ad,mesh.material):null
    if(fx)model.add(fx.root)
  }
  sec(efekt===undefined?d.fx[0]:efekt)
