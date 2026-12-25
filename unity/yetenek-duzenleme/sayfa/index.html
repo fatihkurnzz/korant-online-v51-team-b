@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Yetenek Ağaçları</title>
+<meta name="claude:search" content="Korant Online yetenek ağacı düzenleyici: Savaşçı, Suikastçı, Şifacı, Büyücü skill düzenleme">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@600&display=swap">
+<link rel="stylesheet" href="stil.css"></head><body>
+<header class="ust"><div class="ust-ic">
+ <h1>Yetenek Ağaçları</h1>
+ <p id="durum" class="durum" role="status">Kayıt alanına bağlanıyor…</p>
+ <div class="ust-dg"><button id="geri" class="dg" disabled>Geri al</button><button id="liste" class="dg ana">Değişiklikler <b id="sayi">0</b></button></div>
+</div>
+<nav class="siniflar" id="siniflar" aria-label="Sınıflar"></nav></header>
+<main>
+ <div class="ara"><input id="ara" type="search" placeholder="Bütün sınıflarda yetenek ara" aria-label="Yetenek ara" autocomplete="off"></div>
+ <div id="sonuc" hidden></div>
+ <div id="govde"></div>
+</main>
+<aside id="panel" class="panel" hidden aria-label="Yetenek düzenleme"></aside>
+<dialog id="kutu" aria-label="Değişiklikler"></dialog>
+<div id="bildir" class="bildir" role="status" hidden></div>
+<script src="veri.js"></script><script src="kural.js"></script><script src="sayfa.js"></script>
+</body></html>

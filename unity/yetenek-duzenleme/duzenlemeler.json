@@ -1,0 +1,452 @@
+[
+ {
+  "data": {
+   "s": {
+    "ad": "Yarma",
+    "anim": "melee",
+    "cd": 1,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1,
+      "pierce": 0.15
+     },
+     {
+      "k": "dmg",
+      "m": 0.1,
+      "pierce": 1
+     }
+    ],
+    "id": "hucum1",
+    "ik": 7,
+    "n": 10,
+    "req": 0,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hucum",
+    "type": "active"
+   }
+  },
+  "id": "hucum1",
+  "updatedAt": "2026-12-25T22:29:36.19707Z",
+  "version": 4
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Geniş Yarma",
+    "anim": "whirl",
+    "cd": 4,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 2
+     }
+    ],
+    "id": "hucum10",
+    "ik": 16,
+    "mp": 21,
+    "n": 19,
+    "req": 45,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hucum",
+    "type": "active"
+   }
+  },
+  "id": "hucum10",
+  "updatedAt": "2026-12-25T22:35:06.245769Z",
+  "version": 2
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "İleri Saplama",
+    "anim": "melee",
+    "cd": 4,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 2.5,
+      "pierce": 0.3
+     }
+    ],
+    "id": "hucum12",
+    "ik": 18,
+    "n": 21,
+    "req": 55,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hucum",
+    "type": "active"
+   }
+  },
+  "id": "hucum12",
+  "updatedAt": "2026-12-25T22:35:29.831608Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Kılıç Dansı",
+    "anim": "whirl",
+    "cd": 4,
+    "cls": "warrior",
+    "fx": [
+     {
+      "crit": 0.2,
+      "k": "dmg",
+      "m": 2.52,
+      "pierce": 0.3
+     }
+    ],
+    "id": "hucum14",
+    "ik": 20,
+    "mp": 21,
+    "n": 23,
+    "req": 60,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hucum",
+    "type": "active"
+   }
+  },
+  "id": "hucum14",
+  "updatedAt": "2026-12-25T22:36:33.062041Z",
+  "version": 2
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Kırpma",
+    "anim": "melee",
+    "cd": 2,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.5,
+      "pierce": 0.15
+     }
+    ],
+    "id": "hucum3",
+    "ik": 9,
+    "n": 12,
+    "req": 10,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hucum",
+    "type": "active"
+   }
+  },
+  "id": "hucum3",
+  "updatedAt": "2026-12-25T22:31:08.190924Z",
+  "version": 2
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Zırh Del",
+    "anim": "melee",
+    "cd": 2,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1,
+      "pierce": 0.5
+     }
+    ],
+    "id": "hucum4",
+    "ik": 10,
+    "n": 13,
+    "req": 15,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hucum",
+    "type": "active"
+   }
+  },
+  "id": "hucum4",
+  "updatedAt": "2026-12-25T22:31:30.839762Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Bacak Biçme",
+    "anim": "melee",
+    "cd": 3,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1
+     },
+     {
+      "c": 0.5,
+      "k": "st",
+      "s": "stun",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "hucum5",
+    "ik": 11,
+    "n": 14,
+    "req": 20,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "hucum",
+    "type": "active"
+   }
+  },
+  "id": "hucum5",
+  "updatedAt": "2026-12-25T22:32:40.723988Z",
+  "version": 2
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Güç Toplama",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "warrior",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 15,
+      "s": "strUp",
+      "t": 3,
+      "to": "self"
+     }
+    ],
+    "id": "ofke1",
+    "ik": 29,
+    "n": 32,
+    "req": 5,
+    "sc": "atk",
+    "target": "self",
+    "tree": "ofke",
+    "type": "active"
+   }
+  },
+  "id": "ofke1",
+  "updatedAt": "2026-12-25T22:37:45.898959Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Taşkın Öfke",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "heal",
+      "m": 0,
+      "pct": 0.25,
+      "to": "self"
+     }
+    ],
+    "id": "ofke5",
+    "ik": 33,
+    "mpPct": 0.5,
+    "n": 36,
+    "req": 20,
+    "sc": "atk",
+    "target": "self",
+    "tree": "ofke",
+    "type": "active"
+   }
+  },
+  "id": "ofke5",
+  "updatedAt": "2026-12-25T22:52:38.711742Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Ani Saplama",
+    "anim": "melee",
+    "cd": 1,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.1
+     }
+    ],
+    "id": "r_k1",
+    "ik": 1,
+    "lvl": 3,
+    "n": 44,
+    "sc": "atk",
+    "target": "enemy",
+    "type": "active"
+   }
+  },
+  "id": "r_k1",
+  "updatedAt": "2026-12-25T22:55:02.034259Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Kurt Gücü",
+    "anim": "buff",
+    "cd": 4,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 0.2,
+      "s": "apUp",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "r_k2",
+    "ik": 36,
+    "lvl": 10,
+    "n": 45,
+    "sc": "atk",
+    "target": "allies",
+    "type": "active"
+   }
+  },
+  "id": "r_k2",
+  "updatedAt": "2026-12-25T23:03:15.68254Z",
+  "version": 11
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Vuruş",
+    "anim": "melee",
+    "cd": 2,
+    "cls": "warrior",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.1
+     },
+     {
+      "c": 0.2,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "w_k1",
+    "ik": 1,
+    "lvl": 3,
+    "n": 4,
+    "sc": "atk",
+    "target": "enemy",
+    "type": "active"
+   }
+  },
+  "id": "w_k1",
+  "updatedAt": "2026-12-25T22:08:55.991486Z",
+  "version": 2
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Atılma",
+    "anim": "buff",
+    "cd": 4,
+    "cls": "warrior",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "spdUp",
+      "t": 2,
+      "to": "self"
+     }
+    ],
+    "id": "w_k2",
+    "ik": 2,
+    "lvl": 5,
+    "n": 5,
+    "sc": "atk",
+    "target": "self",
+    "type": "active"
+   },
+   "sil": true
+  },
+  "id": "w_k2",
+  "updatedAt": "2026-12-25T22:09:40.024063Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Güçlenme",
+    "anim": "buff",
+    "cd": 4,
+    "cls": "warrior",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 50,
+      "s": "armorUp",
+      "t": 2,
+      "to": "self"
+     }
+    ],
+    "id": "w_k4",
+    "ik": 4,
+    "lvl": 5,
+    "n": 7,
+    "sc": "atk",
+    "target": "self",
+    "type": "active"
+   }
+  },
+  "id": "w_k4",
+  "updatedAt": "2026-12-25T22:43:33.276173Z",
+  "version": 10
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Taş Duruş",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "warrior",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 100,
+      "s": "armorUp",
+      "t": 3,
+      "to": "self"
+     }
+    ],
+    "id": "yeni_tasdurus",
+    "ik": 5,
+    "n": 1000,
+    "req": 25,
+    "sc": "atk",
+    "target": "self",
+    "tree": "siper",
+    "type": "active"
+   }
+  },
+  "id": "yeni_tasdurus",
+  "updatedAt": "2026-12-25T22:40:15.491835Z",
+  "version": 1
+ }
+]
