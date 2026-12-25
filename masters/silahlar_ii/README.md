@@ -18,6 +18,10 @@ Kabuk Siper’in yan plakaları ve orta pulları aynı dokuyu ve matlık değeri
 
 ## Donuk Diş
 
+Atölye [5.884 üçgenli mobil GLB’yi](models/items/donuk_dis.glb) kullanır. [Mobil Blender dosyası](blend/donuk_dis_mobil.blend) bu sürümün düzenlenebilir kaynağıdır. [31.380 üçgenli özgün kaynak](blend/donuk_dis.blend) ve önceki yakın planlar korunuyor. İki modelin boyutları, el merkezi ve efekt yolları aynıdır.
+
+[İşlemeleri aynı açıdan karşılaştır](DonukDisMobil.jpg)
+
 [Buz efektini izle · 6 sn](DonukDis.mp4) · [Elde tutuş](DonukDisTutus.jpg) · [Önceki ve yeni model](DonukDegisim.jpg) · [Yakın plan](DonukDis.jpg)
 
 [![Donuk Diş’in iki dalgalı ağzında ilerleyen buz sisi](DonukDis.jpg)](DonukDis.mp4)
@@ -44,7 +48,7 @@ Görsel ve tablodaki sıra aynı. Her satırda oyun adından dokulu modele, kiml
 | [Boynuz Yay](models/items/boynuz_yay.glb) | `w:bow:6` · [BLEND](blend/boynuz_yay.blend) | Yay | 128,0 cm | 3144 | Zehir, Ateş, Elektrik | Kıvrık boynuz uçları ve sargılı gövde |
 | [Kül Dilimi Kılıç](models/items/kul_dilimi.glb) | `u:kuldilimi` · [BLEND](blend/kul_dilimi.blend) | Tek el kılıcı | 73,5 cm | 2502 | Ateş | Pençeli balçak ve yukarı kıvrılan alevli ağız |
 | [Kıymık Hançer](models/items/kiymik.glb) | `w:dagger:7` · [BLEND](blend/kiymik.blend) | Hançer | 59,5 cm | 2076 | Elektrik, Buz | Aynı kökten çıkan iki çelik tırnak |
-| [Donuk Diş](models/items/donuk_dis.glb) | `u:donukdis` · [BLEND](blend/donuk_dis.blend) | Hançer | 67,5 cm | 31380 | Buz | Enine kabza, dalgalı kesici ağızlar ve kızıl yüzeyde altın kabartma |
+| [Donuk Diş](models/items/donuk_dis.glb) | `u:donukdis` · [BLEND](blend/donuk_dis_mobil.blend) | Hançer | 67,5 cm | 5884 | Buz | Enine kabza, dalgalı kesici ağızlar ve kızıl yüzeyde altın kabartma |
 | [Sancak Muhafızı](models/items/sancak.glb) | `w:shield:6:1` · [BLEND](blend/sancak.blend) | Kalkan | 90,0 cm | 4076 | Sade | Lacivert bordür, bordo zemin, altın çark ve hilal |
 | [Kabuk Siper](models/items/kabuk_siper.glb) | `u:kitinsiper` · [BLEND](blend/kabuk_siper.blend) | Kalkan | 90,2 cm | 4888 | Sade | Orta pullar ve yan plakalar aynı koyu mat yüzeye sahip |
 | [Beyler Siperi](models/items/beyler.glb) | `u:beylersiperi` · [BLEND](blend/beyler.blend) | Kalkan | 90,0 cm | 3416 | Sade | Mor alan ve açık altın boynuz arması |
