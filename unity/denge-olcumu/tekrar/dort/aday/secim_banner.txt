@@ -1,0 +1,8 @@
+KIT|2|46|otaci|sifa8,sifa7,sifa6,sifa4,kutsama14
+KIT|2|56|otaci|sifa8,sifa7,sifa6,kutsama17,sifa4
+KIT|2|65|otaci|sifa8,sifa7,sifa6,kutsama17,sifa4
+KIT|2|46|bozan|sifa8,sifa7,sifa6,sifa4,lanet14
+KIT||56|bozan|yeni_resurrection,sifa6,lanet5,sifa7,lanet7
+KIT||65|bozan|yeni_resurrection,sifa8,lanet5,sifa6,lanet7
+KIT||65|alaz|ates13,ates10,buz8,buz7,ates12
+KIT||65|boran|yildirim11,yildirim10,buz8,buz7,yildirim12

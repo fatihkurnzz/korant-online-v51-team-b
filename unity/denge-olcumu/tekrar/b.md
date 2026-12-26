@@ -11,7 +11,7 @@ Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün ay
 
 - **Fiziksel sınıfların geç oyun hasarı düştü.** Sv 65'te uzun savaşta Sur, Zırh Yaran ve Keskin Nişancı <<dusus(['sur','yaran','nisanci'])>>, Ağu Ustası <<dusus(['agu'])>> daha az vuruyor. Sebep iki kemerin +%50 saldırısının gitmesi: yalnız ölçüm kopyasında geri verilince hasar eski değerine döndü (oyunda değişiklik yok).
 - **Düello dengesi biraz toparlandı.** Sur <<kd('sur')>>, Ağu <<kd('agu')>>, Zırh Yaran <<kd('yaran')>> geriledi; Büyübozan <<kd('bozan')>>, Otacı <<kd('otaci')>>, Alazcı <<kd('alaz')>> yükseldi.
-- **Boran biraz daha zayıfladı.** 4 Boran'la bey savaşında <<ko('boran+boran+boran+boran')>>, 4'e 4 takım savaşında <<kk('anit','boran')>>. Kemer bunu etkilemiyor. Büyük olasılıkla sebep, isabetin artık kilit gibi zararlı etkilerin tutma şansına eklenmemesi; Boran gücünün bir kısmını kilitten alıyordu.
+- **Boran biraz daha zayıfladı.** 4 Boran'la bey savaşında <<ko('boran+boran+boran+boran')>>, takım savaşında <<kk('anit','boran')>> (Boran'ı oyunun hesaplı oyuncusu, öbür yedi karakteri basit kural oynadı). Kemer bunu etkilemiyor. Büyük olasılıkla sebep, isabetin artık kilit gibi zararlı etkilerin tutma şansına eklenmemesi; Boran gücünün bir kısmını kilitten alıyordu.
 - **Hisar'da Keskin Nişancı yükseldi** (<<kk('siege','nisanci')>>), büyük olasılıkla Karşı Atış artık gerçekten vurduğu için. Zırh Yaran (<<kk('siege','yaran')>>) ve Ağu (<<kk('siege','agu')>>) geriledi.
 - **Şifacısız fiziksel partiler zorlanıyor.** Bey savaşında 4 Sur <<ko('sur+sur+sur+sur')>>, 4 Ağu <<ko('agu+agu+agu+agu')>>. Şifacılı karışık partiler hâlâ hiç kaybetmiyor.
 

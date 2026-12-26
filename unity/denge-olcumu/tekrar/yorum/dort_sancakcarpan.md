@@ -1,0 +1,2 @@
+- **Sancak'taki savaşçı farkını da o açıyor.** Kapatılınca Sur <<D.g('banner','sur','iyi')>>'ten <<D.c('banner','sur')>>'e iniyor, Zırh Yaran <<D.g('banner','yaran','iyi')>>'dan <<D.c('banner','yaran')>>'e çıkıyor; ikisi eşitleniyor.
+- **Ama çarpanı kapatmak tek başına yetmez.** O zaman Alazcı iki kipte de fazla güçlü (<<D.c('anit','alaz')>> ve <<D.c('banner','alaz')>>), Ağu fazla zayıf (<<D.c('anit','agu')>> ve <<D.c('banner','agu')>>) kalıyor.

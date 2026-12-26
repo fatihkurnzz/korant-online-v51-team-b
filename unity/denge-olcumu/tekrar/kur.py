@@ -66,8 +66,9 @@ for n in('dngrup_benzer',):
             for y in me: GB[o['b'],y][0]+=puan(o,w); GB[o['b'],y][1]+=1
 X['GRUPBENZER']=tb(['','İyi normal','Kırık takı','Eski takı','Onarılmış takı'],[[ACK[y],y100(V['grup']['iyi',y][0])]+[y100(GB[b,y][0]/GB[b,y][1]) for b in('o0','o1','o2')] for y in Y])
 # toplam savaş sayısı
+import dort_rapor as D
 def say_(): 
-    n=sum(V['_n'].values())+sum(VB['_nb'].values()); n+=int(sum(r['tp'] for r in oku('agac_ag'))+sum(r['tp'] for r in oku('stat_st'))); return n
+    n=sum(V['_n'].values())+sum(VB['_nb'].values()); n+=int(sum(r['tp'] for r in oku('agac_ag'))+sum(r['tp'] for r in oku('stat_st'))); n+=D.SAY-V['_n'].get('dngrup',0)-V['_n'].get('dngrup_benzer',0); return n
 TOPLAM=bin_(round(say_(),-3))
 def yd(n,y): return y100(VB['duzen'][n,y][0]) if (n,y) in VB['duzen'] else y100(yeni_b.duel('duello_'+n,False)[1][7,y,'*'][0]/yeni_b.duel('duello_'+n,False)[1][7,y,'*'][1])
 def ye(n,y): return y100(VBe['duzen'][n,y][0])
@@ -103,6 +104,7 @@ def stt(sv,d_,y): return bin_(ort(r['su'] for r in oku('stat_st') if r['sv']==sv
 def ef(a): return rng([v[0] for k,v in VB['esya'].items() if k[0]==a])
 def efa(a,es): return rng([VB['esya'][a,e][0] for e in es])
 import ayir_v, karakter
+X.update(D.X)
 AY=ayir_v.veri()
 def ok_(p): return f"{y100(p[0])} → {y100(p[1])}"
 def kd(y): return ok_(AY['duello',y])

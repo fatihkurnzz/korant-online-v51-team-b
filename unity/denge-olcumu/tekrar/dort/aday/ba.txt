@@ -1,0 +1,4 @@
+KIT|2|56|otaci|sifa8,sifa7,sifa6,kutsama17,sifa4
+KIT|2|65|otaci|sifa8,sifa7,sifa6,kutsama17,sifa4
+KIT||56|bozan|yeni_resurrection,sifa6,lanet5,sifa7,lanet7
+KIT||65|bozan|yeni_resurrection,sifa8,lanet5,sifa6,lanet7

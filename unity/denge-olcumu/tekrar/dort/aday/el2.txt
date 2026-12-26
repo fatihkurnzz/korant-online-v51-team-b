@@ -1,0 +1,10 @@
+KIT|2|26|otaci|sifa8,sifa7,sifa6,kutsama19,kutsama17,sifa4,kutsama12,kutsama15,kutsama14,p_k3,p_k1
+KIT|2|26|bozan|yeni_resurrection,sifa8,sifa7,sifa6,lanet10,lanet15,sifa4,lanet7,lanet14,p_k3,p_k1
+KIT|2|36|otaci|sifa8,sifa7,sifa6,kutsama19,kutsama17,sifa4,kutsama12,kutsama15,kutsama14,p_k3,p_k1
+KIT|2|36|bozan|yeni_resurrection,sifa8,sifa7,sifa6,lanet10,lanet15,sifa4,lanet7,lanet14,p_k3,p_k1
+KIT|2|46|otaci|sifa8,sifa7,sifa6,kutsama19,kutsama17,sifa4,kutsama12,kutsama15,kutsama14,p_k3,p_k1
+KIT|2|46|bozan|yeni_resurrection,sifa8,sifa7,sifa6,lanet10,lanet15,sifa4,lanet7,lanet14,p_k3,p_k1
+KIT|2|56|otaci|sifa8,sifa7,sifa6,kutsama19,kutsama17,sifa4,kutsama12,kutsama15,kutsama14,p_k3,p_k1
+KIT|2|56|bozan|yeni_resurrection,sifa8,sifa7,sifa6,lanet10,lanet15,sifa4,lanet7,lanet14,p_k3,p_k1
+KIT|2|65|otaci|sifa8,sifa7,sifa6,kutsama19,kutsama17,sifa4,kutsama12,kutsama15,kutsama14,p_k3,p_k1
+KIT|2|65|bozan|yeni_resurrection,sifa8,sifa7,sifa6,lanet10,lanet15,sifa4,lanet7,lanet14,p_k3,p_k1
