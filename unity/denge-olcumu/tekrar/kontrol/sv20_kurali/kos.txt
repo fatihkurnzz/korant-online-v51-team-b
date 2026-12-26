@@ -1,0 +1,40 @@
+sic once_12 DB=iyi DL=12
+kk sonra_12 DB=iyi DL=12
+sic once_14 DB=iyi DL=14
+kk sonra_14 DB=iyi DL=14
+sic once_16 DB=iyi DL=16
+kk sonra_16 DB=iyi DL=16
+sic once_18 DB=iyi DL=18
+kk sonra_18 DB=iyi DL=18
+sic once_19 DB=iyi DL=19
+kk sonra_19 DB=iyi DL=19
+sic once_20 DB=iyi DL=20
+kk sonra_20 DB=iyi DL=20
+sic once_21 DB=iyi DL=21
+kk sonra_21 DB=iyi DL=21
+sic eonce_12 DB=essiz DL=12
+kk esonra_12 DB=essiz DL=12
+sic eonce_14 DB=essiz DL=14
+kk esonra_14 DB=essiz DL=14
+sic eonce_16 DB=essiz DL=16
+kk esonra_16 DB=essiz DL=16
+sic eonce_18 DB=essiz DL=18
+kk esonra_18 DB=essiz DL=18
+sic eonce_19 DB=essiz DL=19
+kk esonra_19 DB=essiz DL=19
+sic eonce_20 DB=essiz DL=20
+kk esonra_20 DB=essiz DL=20
+kk s19_duz DUZ=1 DB=iyi DL=19
+kk s20_duz DUZ=1 DB=iyi DL=20
+kk s20_c19 LVO=19 DB=iyi DL=20
+kk s19_c20 LVO=20 DB=iyi DL=19
+kk2 acik_14 DB=iyi DL=14
+kk2 kapali_14 A63=0 DB=iyi DL=14
+kk2 acik_16 DB=iyi DL=16
+kk2 kapali_16 A63=0 DB=iyi DL=16
+kk2 acik_18 DB=iyi DL=18
+kk2 kapali_18 A63=0 DB=iyi DL=18
+kk2 acik_19 DB=iyi DL=19
+kk2 kapali_19 A63=0 DB=iyi DL=19
+kk2 acik_20 DB=iyi DL=20
+kk2 kapali_20 A63=0 DB=iyi DL=20

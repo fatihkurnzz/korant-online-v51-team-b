@@ -2,7 +2,9 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
-26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık <<TOPLAM>> savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı. Hiçbir ayar değiştirilmedi.
+26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık <<TOPLAM>> savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı. Ölçüm sırasında hiçbir ayar değiştirilmedi.
+
+**Ölçümden sonra bir kural kaldırıldı:** Sv 20 altındaki düelloda hançer ve yayı yarıya indiren kural, senin isteğinle. Sv 20 altındaki <<bin_(YENIDEN)>> düellonun hepsi aynı karakterler ve tohumlarla yeniden koşuldu; aşağıdaki bütün tablolar bugünkü hâldir. Sv 20 ve üstü, yaratık savaşları ve takım savaşları birebir aynı kaldı.
 
 - **A. Sınıflar ve eşyalar:** kurallar bir önceki ölçümle aynıydı, yani bu bağımsız bir tekrar.
 - **B. Öbür konular:** bir önceki ölçüm eski kurallarla yapılmıştı; bu sayılar bugünkü kurallarla yeni.
@@ -11,14 +13,15 @@
 
 ## Kısa sonuç
 
-- **Sonuç değişmedi.** Yeni tohumlarla tekrar aynı tabloyu verdi: uzmanlıkların genel oranı en çok <<kayma()>> puan oynadı; güçlü olanlar yine güçlü, zayıf olanlar yine zayıf.
+- **Tekrar ölçüm öncekini doğruladı.** Yeni tohumlar aynı tabloyu verdi: uzmanlıkların genel oranı en çok <<kayma()>> puan oynadı; güçlü olanlar yine güçlü, zayıf olanlar yine zayıf.
 - **PvE'de herkes oynanabilir.** Kendi seviyesinde orta donanım ve üstüyle hiçbir uzmanlık tek savaş kaybetmedi. Fark zor kiplerde açılıyor: orada Keskin Nişancı, Ağu Ustası ve Zırh Yaran önde, iki Büyücü geride.
 - **Bire bir PvP'de denge seviyeye göre savruluyor.** Aynı uzmanlık bir dilimde %90, başka dilimde %10 kazanabiliyor.
-- **Boran Bilgesi her donanımda en zayıf** (düellonun <<ar('boran')>>'u). Takım savaşında ise en iyilerden (<<g('boran')>>).
+- **Boran Bilgesi her donanımda en zayıf** (düelloların <<ar('boran')>> kadarını kazanıyor). Takım savaşında ise en iyilerden (<<g('boran')>>).
 - **Zırh Yaran her donanımda ortalamanın üstünde** (<<ar('yaran')>>).
 - **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi <<h('iyi','sur')>> → <<h('essiz','sur')>> (+10'da <<h('ust','sur')>>), Alazcı <<h('iyi','alaz')>> → <<h('essiz','alaz')>>, Ağu Ustası <<h('iyi','agu')>> → <<h('essiz','agu')>>.
-- **Bunu yapan eşsiz takı değil, eşsiz silah, kalkan ve zırh.** Herkese yalnız eşsiz takı verilince Sur <<h('oe','sur')>>'a düşüyor, sıralama pek değişmiyor.
-- **Denge iki yerde tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı <<s20('iyi',19,'nisanci')>>'den <<s20('iyi',20,'nisanci')>>'e, Ağu <<s20('iyi',19,'agu')>>'ten <<s20('iyi',20,'agu')>>'e; Sv 62'den 63'e geçen Alazcı <<s63(62,'alaz')>>'den <<s63(63,'alaz')>>'e fırlıyor. Sebep gizli düello çarpanlarındaki sıçrama; yeni açılan yetenek değil (aşağıda sınandı). Hata gibi duruyor.
+- **Bunu yapan eşsiz takı değil, eşsiz silah, kalkan ve zırh.** Herkese yalnız eşsiz takı verilince Sur'un oranı <<h('oe','sur')>> oluyor, sıralama pek değişmiyor.
+- **Sv 20 altındaki gizli kural kaldırıldı.** Ağu'nun Sv 20 sıçraması bitti, ama bu kez Sv 14–19'da fazla güçlü (iyi normal donanımda <<k1('sonra_16','agu')>>–<<k1('sonra_19','agu')[1:]>>). Zayıf olan Boran daha da geriledi.
+- **Denge iki yerde hâlâ tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı <<k1('sonra_19','nisanci')>>'ten <<k1('sonra_20','nisanci')>>'e; Sv 62'den 63'e geçen Alazcı <<s63(62,'alaz')>>'den <<s63(63,'alaz')>>'e fırlıyor. Sebep, uzmanlık eşleşmelerine seviye seviye ayrı katsayı veren gizli tablo; yeni açılan yetenek değil (aşağıda sınandı).
 - **Yeni zayıf takılar sınıf dengesini bozmuyor.** Güçleri de istediğin sırada: Kırık < normal ≈ Eski < Onarılmış < eşsiz.
 - **Son kural değişiklikleri düelloyu biraz dengeledi, Boran'ı biraz zayıflattı** (B, Yeni kurallarla ne değişti).
 - **Yaman'da boş yuva çok şeyi değiştiriyor:** en çok iki zırh ve takı yuvası boş olanlar <<bosk('0–2')>>, beş ve fazlası boş olanlar <<bosk('5 ve fazlası')>> kazandı (B, Zor kipler).
@@ -28,7 +31,7 @@
 
 {{ONCESI}}
 
-> İlk sayı bir önceki ölçüm, ikincisi bu ölçüm. Kutu başına 588–1.134 düello, ±3–4 puan. Dilimlere bölünmüş 192 kutuda ortalama fark 3 puan, şans payını açıkça aşan yok.
+> İlk sayı bir önceki ölçüm, ikincisi bu ölçüm. İki ölçüm de Sv 20 altı kuralı kaldırılmadan önce yapıldı. Kutu başına 588–1.134 düello, ±3–4 puan. Dilimlere bölünmüş 192 kutuda ortalama fark 3 puan, şans payını açıkça aşan yok.
 
 ## Ölçülen donanımlar
 
@@ -73,7 +76,7 @@
 
 > Kutu başına 84–168 düello; ±8–11 puan oynayabilir. 60–65 dilimi ikiye bölündü, çünkü Sv 63'te denge birden değişiyor.
 
-- **Early (1–19):** Zırh Yaran ve Otacı baskın, Suikastçı çok geride; Sv 20'de birden düzeliyor. Eşsiz donanımda Zırh Yaran <<d('iyi','1–10','yaran')>>'dan <<d('essiz','1–10','yaran')>>'e iniyor, Sur ve Otacı <<d('essiz','1–10','sur')>>'e çıkıyor.
+- **Early (1–19):** Zırh Yaran ve Otacı baskın; Sv 14'ten sonra Ağu da onlara katılıyor. Keskin Nişancı ve Boran geride. Sv 10'da eşsiz donanım Zırh Yaran'ı düşürüyor (<<d('iyi','1–10','yaran')>> → <<d('essiz','1–10','yaran')>>), Sur'u yükseltiyor (<<d('iyi','1–10','sur')>> → <<d('essiz','1–10','sur')>>).
 - **Mid (21–40):** Suikastçı yükseliyor (Nişancı <<ar2('nisanci',['21–30','31–40'])>>). Boran çöküyor.
 - **Late (41–59):** Nişancı ve Zırh Yaran <<ar3(['nisanci','yaran'],['41–50','51–59'])>>. Boran neredeyse hiç kazanamıyor.
 - **End (60–65):** Sv 62'ye kadar Zırh Yaran ve Nişancı, Sv 63'ten sonra Büyübozan ve Alazcı.
@@ -86,13 +89,27 @@
 
 {{MAT_essiz}}
 
-### Tek seviyede dönen denge: Sv 20 ve Sv 63
+### Kaldırılan kural: Sv 20 altında hançer ve yay
 
-{{SIC20}}
+Düelloda Sv 20'nin altında hançer yetenekleri 0,45 (Sv 19'da 0,43), yay yetenekleri 0,5 ile çarpılıyordu. Aynı kural ateşi 1,15, yıldırımı 1,22, Sv 19'da baltayı 1,05 kat artırıyordu. Oyunun web sürümündeki otomatik denge denemelerinden kalmaydı. 26 Aralık'ta kaldırıldı. Aynı karakterlerle önce → sonra:
 
-> Eşyalar iki seviyede de aynı; kutu başına 42 düello, ±15 puan.
+**İyi normal donanım**
 
-Düellodaki gizli **yetenek** çarpanı Sv 20'de Ağu'da yaklaşık 3,4 kat, Nişancı'da 2,1 kat artıyor (örnek: Çift Saplama x0,69'dan x2,34'e, `06_DUELLO_EKI.md`). Suikastçı'nın Sv 20'ye kadar ezilip sonra birden öne geçmesinin ana sebebi bu.
+{{KURALIYI}}
+
+**Eşsiz +5**
+
+{{KURALESSIZ}}
+
+> Kutu başına 84 düello, ±11 puan.
+
+- **Ağu'nun sıçraması bitti.** Artık Sv 14'ten başlayarak yükseliyor. Ama iyi normal donanımda Sv 14–19 arasında fazla güçlü.
+- **Bunun sebebi ikinci bir gizli kural.** Sv 12–30 arasında hançer hasarını, en çok Sv 20'de olmak üzere ayrıca artırıyor. Kaldırılan kural bir yandan bunu bastırıyordu. İkinci kural deney kopyasında kapatılınca Ağu Sv 14'te <<a63(14)>>, Sv 16'da <<a63(16)>>, Sv 19'da <<a63(19)>> kazandı; ama Sv 20'de <<a63(20)>>'ye düştü. Oyunda duruyor.
+- **Nişancı pek değişmedi,** yalnız Sv 19'da belirgin güçlendi. Sv 20'de hâlâ sıçrıyor: <<k1('sonra_19','nisanci')>> → <<k1('sonra_20','nisanci')>>. Kalan sıçrama uzmanlık eşleşmesi tablosundan geliyor; onun katsayısı Nişancı için Sv 19'dan 20'ye birden yaklaşık 1,3 kat artıyor. Tablo kapatılınca aynı geçiş <<k1('s19_duz','nisanci')>> → <<k1('s20_duz','nisanci')>>.
+- **Alazcı ve Boran zayıfladı.** Kural onlara fazladan hasar veriyordu; şimdi karşılarında daha güçlü bir Ağu da var.
+- **Genel denge ne düzeldi ne bozuldu.** Sv 12–19'da uzmanlıkların %50'den ortalama uzaklığı iyi normal donanımda <<sapma('')>>, eşsizde <<sapma('e')>> puan. Ezilen Ağu'nun yerini Büyücü aldı; Nişancı iyi normal donanımda hâlâ geride.
+
+### Sv 63'te dönen denge
 
 {{SIC63}}
 
@@ -154,7 +171,7 @@ Karakterler neredeyse aynı, eşyalar aynı. Değişen, oyunun düelloda gizlice
 
 > İki tarafta da aynı basamak takı. Uzmanlık başına 588 düello, ±4 puan.
 
-- **Bozmuyor.** En büyük oynama Sur Bekçisi'nde (Kırık takıyla <<h('o0','sur')>>, normal takıyla <<h('orta','sur')>>) ve Keskin Nişancı'da (<<h('o0','nisanci')>>'ya <<h('orta','nisanci')>>). Takı zayıfladıkça tank biraz güçleniyor, vuran sınıflar biraz geriliyor.
+- **Bozmuyor.** En büyük oynama Sur Bekçisi'nde (Kırık takıyla <<h('o0','sur')>>, normal takıyla <<h('orta','sur')>>) ve Keskin Nişancı'da (Kırık takıyla <<h('o0','nisanci')>>, normal takıyla <<h('orta','nisanci')>>). Takı zayıfladıkça tank biraz güçleniyor, vuran sınıflar biraz geriliyor.
 - Uçlar aynı kalıyor: en üstte Zırh Yaran, en altta Boran.
 
 ### PvE'de yetiyor mu?
@@ -232,7 +249,7 @@ Kendi seviyesindeki bölümlerde Kırık takı bile yetiyor (<<bp('o0')>>). 10 s
 
 ## Ani sıçramaların sebebi: yetenek mi, çarpan mı?
 
-Sv 19, 20, 62 ve 63'te her seferinde tek bir etken bir önceki seviyenin hâline çevrildi. İyi normal donanım, uzmanlık başına 84 düello, ±11 puan.
+**Bu deney Sv 20 altı kuralı kaldırılmadan önce yapıldı.** Sv 19, 20, 62 ve 63'te her seferinde tek bir etken bir önceki seviyenin hâline çevrildi. İyi normal donanım, uzmanlık başına 84 düello, ±11 puan.
 
 <!--orta=50-->
 |  | Nişancı | Ağu |
@@ -253,15 +270,15 @@ Sv 19, 20, 62 ve 63'te her seferinde tek bir etken bir önceki seviyenin hâline
 | Sv 62, gizli çarpan Sv 63'ün çarpanı | %94 |
 
 - **Sebep çarpan.** 20 yetenek puanı isteyen yetenekler (Çoklu Atış, Delip Geçme) aslında Sv 19'da açılıyor ve orada sıçrama yok. Sv 63'te yeni yetenek açılmıyor.
-- **Sv 20'nin yeri belli:** düelloda Sv 20'nin altında hançer yetenekleri 0,43–0,45, yay yetenekleri 0,5 ile çarpılıyor. Bu indirim Sv 20'de bir anda kalkıyor (`Kurallar_battle.cs`, `z1044_factors`). Bütün düello çarpanlarıyla birlikte Ağu'nun temel hançer vuruşları 0,81 kattan 2,75 kata çıkıyor.
+- **Sv 20'de iki sebep vardı.** Biri kaldırılan kuraldı ve Ağu'yu açıklıyordu. Öbürü uzmanlık eşleşmesi tablosu; Nişancı'nın sıçramasının büyük kısmı ondan.
 - **Sv 63'ün yeri:** uzmanlık çifti tablosu. Alazcı Sv 62'de rakiplerine 0,68–0,94, Sv 63'te 1,00–1,17 kat vuruyor.
 
 ## Önerilerim
 
-Hiçbiri uygulanmadı. Yeni ölçüm bunların hiçbirini değiştirmedi.
+Hiçbiri uygulanmadı.
 
-1. **Gizli çarpanın Sv 19–20 ve Sv 62–63 arasındaki sıçramalarını yumuşat.** En ucuz ve en etkili adım; erken Suikastçı'nın sorununu da büyük ölçüde bu çözer.
+1. **Uzmanlık eşleşmesi tablosunun Sv 19–20 ve Sv 62–63 sıçramalarını gider.** Nişancı ile Alazcı'nın tek seviyede dönmesini bu çözer. Sv 12–30 arası hançer artışını da birlikte ele al; Ağu Sv 14–19'da onun yüzünden fazla güçlü.
 2. **Boran'ın tek hedefe hasarını yükselt.** Takımda iyi olduğu için dört kişiye vuran yetenekleri değil, tek hedefe vuranları.
 3. **Eşsiz asaları güçlendir.** Büyücü eşsiz silah bulunca öbür sınıflar kadar güçlenmiyor.
-4. **Eşya ve yetenek düzenlemen bitince gizli çarpanın tamamını baştan ayarla.** İki sıçrama hemen yumuşatılabilir, ama uzmanlıklar arası ince ayar şimdi boşa gider: her eşya değişikliği dengeyi kaydırıyor.
+4. **Eşya ve yetenek düzenlemen bitince gizli çarpanın tamamını baştan ayarla.** Sıçramalar hemen giderilebilir, ama uzmanlıklar arası ince ayar şimdi boşa gider: her eşya değişikliği dengeyi kaydırıyor.
 5. **Çetin, Yaman ve Kule'yi eşsiz donanıma göre sertleştir.**

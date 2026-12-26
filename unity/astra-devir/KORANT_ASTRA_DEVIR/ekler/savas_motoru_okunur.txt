@@ -2499,7 +2499,9 @@ void Kur_battle_1()
                 factor = (1 + (((2.4 * weight) * excess) / Math.max(1, u.atk)));
                 (f = {...f, m: (f.m * factor)});
             }
-            if ((kendi.v >= 40 && kendi.soloPvp()))
+            // A64 kaldırıldı (v94, kullanıcı kararı 26.12.2026): Sv 20 altındaki düelloda hançer ×0,43–0,45, yay ×0,5, ateş ×1,15, yıldırım ×1,22 yapan kural.
+            // Yalnız eski sürümde (v40–v93) kaydedilmiş savaşların tekrarı için duruyor.
+            if (((kendi.v >= 40 && kendi.v < 94) && kendi.soloPvp()))
             {
                 L = (u.lvl || 12);
                 w = (L < 20 ? 1 : 0);

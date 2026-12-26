@@ -1,6 +1,7 @@
 import yeni,yeni_b,tur,re,sys
 from ortak import *
-X,V=yeni.tablolar(); _,Ve=yeni.tablolar(True); YALNIZA='A' in sys.argv; XB,VB=({},{'_nb':{}}) if YALNIZA else yeni_b.tablolar(); X.update(XB); XE,VBe=yeni_b.tablolar(True)
+X,V=yeni.tablolar(); _,Ve=yeni.tablolar(True); _,Vk=yeni.tablolar('kural'); # Vk: Sv 20 altı kuralı varken
+YALNIZA='A' in sys.argv; XB,VB=({},{'_nb':{}}) if YALNIZA else yeni_b.tablolar(); X.update(XB); XE,VBe=yeni_b.tablolar(True)
 X['TUR'],TD=tur.tur()
 def h(b,y): return y100((V['pvp'] if b in B else V['benzersinif'])[b,y][0])
 def rng(L): a,b=int(100*min(L)+.5),int(100*max(L)+.5); return f'%{a}' if a==b else f'%{a}–{b}'
@@ -8,7 +9,7 @@ def ar(y): return rng([V['pvp'][b,y][0] for b in B])
 def d(b,dl,y): return y100(V['dil_'+b][dl,y][0])
 def ar2(y,ds): return rng([V['dil_'+b][q,y][0] for b in('iyi','essiz','ust') for q in ds])
 def ar3(ys,ds): return rng([V['dil_'+b][q,y][0] for b in('iyi','essiz','ust') for q in ds for y in ys])
-def kayma(): return max(abs(int(100*V['pvp'][k][0]+.5)-int(100*Ve['pvp'][k][0]+.5)) for k in V['pvp'])
+def kayma(): return max(abs(int(100*Vk['pvp'][k][0]+.5)-int(100*Ve['pvp'][k][0]+.5)) for k in Vk['pvp'])
 def g(y): return y100(V['grup']['hep',y][0])
 def gar(): return rng([V['grup']['hep',y][0] for y in Y if y not in('otaci','bozan')])
 W2=coz(['dnpvp_s20']); W3=coz(['dnpvp','dnpvp_ara','dnpvp_sicrama']); WK=coz(['dnpvp_duz63']); WZ=coz(['dnpvp_duz'])
@@ -33,7 +34,20 @@ def zr(b,k,y): return y100(P[b,65,y,k][0]/P[b,65,y,k][1])
 def t(y,tr,sv,e='1'):
     k=[q for q in TD if q[0]==y and q[1]==sv and q[2][:-2].rstrip('_')==tr and q[2][-1]==e][0]; return y100(TD[k][0]/TD[k][1])
 def tf(): f=lambda e:int(t('alaz','asa',65,e)[1:]); return f('1')-f('0')
-X['ONCESI']=tb(['']+[BA[b] for b in B],[[ACK[y]]+[f"%{int(100*Ve['pvp'][b,y][0]+.5)} → %{int(100*V['pvp'][b,y][0]+.5)}" for b in B] for y in Y])
+X['ONCESI']=tb(['']+[BA[b] for b in B],[[ACK[y]]+[f"%{int(100*Ve['pvp'][b,y][0]+.5)} → %{int(100*Vk['pvp'][b,y][0]+.5)}" for b in B] for y in Y])
+# Sv 20 altı kuralının kaldırılması: aynı karakter ve tohum, önce -> sonra (kk/ham)
+import sys as _s; _s.path.insert(0,'kk'); import tablo2
+def k1(t,y): q=tablo2.o(t)[y]; assert len(q)==84,(t,y,len(q)); return y100(sum(q)/84)
+def kr(l,y,p=''): return f'{k1(f"{p}once_{l}",y)} → {k1(f"{p}sonra_{l}",y)}'
+for p_,n_ in(('','KURALIYI'),('e','KURALESSIZ')):
+    assert all(tablo2.o(p_+'once_20')[y]==tablo2.o(p_+'sonra_20')[y] for y in Y)
+    X[n_]=tb(['','Sv 12','Sv 14','Sv 16','Sv 18','Sv 19','Sv 20 (değişmez)'],[[ACK[y]]+[kr(l,y,p_) for l in(12,14,16,18,19)]+[k1(p_+'sonra_20',y)] for y in Y])
+def sapma(p_):
+    f_=lambda t: sum(abs(100*sum(tablo2.o(f'{p_}{t}_{l}')[y])/84-50) for l in(12,14,16,18,19) for y in Y)/40
+    return f"{f_('once'):.0f} → {f_('sonra'):.0f}"
+def a63(l): 
+    import json as J; q=[puan(o_,'A' if o_['a']=='agu' else 'B') for o_ in map(J.loads,open(f'kk2/ham/dnpvp_kapali_{l}_0.jsonl')) if 'agu' in(o_['a'],o_['z'])]; assert len(q)==84; return y100(sum(q)/84)
+YENIDEN=sum(1 for f in glob.glob('kk/tum/*.jsonl') for l in open(f) if l.strip())
 GB=dd(lambda:[0,0])
 for n in('dngrup_benzer',):
     for o in oku(n):

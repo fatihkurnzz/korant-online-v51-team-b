@@ -16,7 +16,7 @@ düello hasarı = temel kurallarla bulunan hasar x YETENEK çarpanı x UZMANLIK 
 
 Üçü de seviyeye göre değişir ve yirmiye yakın eğrinin üst üste binmesinden oluşur. Bu yüzden hazır sonuçları **oyunun motorundan ölçtük**: Meydan'ın açıldığı 12. seviyeden 65'e kadar **her seviyede**, hem tam hem orta donanımlı karakterlerle. Tamamı `veri/duello_carpanlari.json` içindedir; ara değer hesaplama, seviyenin kendi satırını al. Ölçümde iki taraf aynı seviyededir. Seviyeler farklıysa yetenek çarpanı **vuranın** seviyesine, uzmanlık çifti iki seviyenin **yuvarlanmış ortalamasına** bakar; vuran-hedef çarpanı iki seviyeye birden bakar, yaklaşık olarak vuranınkini al. Aşağıdaki tablolar **tam donanım** içindir ve seçilmiş seviyeleri gösterir.
 
-Bu formül motorla sınandı: 12-65 arasındaki 54 seviyenin hepsinde, bütün uzmanlık eşlerinde, oyuncuya hasar verebilen bütün yeteneklerle (temel saldırı, sınıf, ortak ağaç ve uzmanlık ağacı). **Tam donanımda 34.913 vuruşta en büyük sapma %1.** Orta donanımda 35.163 vuruşun %82'sinde sapma %3'ün altında; en çok %12, yalnız Otacı'nın üç vuruşunda %20'ye kadar. Sebebi: orta donanımda çarpan eşyaya göre daha çok oynar, dosyadaki değer dört karakterin ortalamasıdır. Orta donanımı birebir tutturmak için çarpanı `ekler/duello_carpanlari_okunur.txt` içindeki kurala göre hesapla. 200'ün altındaki vuruşlar yuvarlama payı yüzünden sayılmadı; yalnız yaratığa işleyen altı yetenek sınamanın dışındadır.
+Bu formül motorla sınandı: 12-65 arasındaki 54 seviyenin hepsinde, bütün uzmanlık eşlerinde, oyuncuya hasar verebilen bütün yeteneklerle (temel saldırı, sınıf, ortak ağaç ve uzmanlık ağacı). **Tam donanımda 34.913 vuruşta en büyük sapma %1.** Orta donanımda 35.163 vuruşun %82'sinde sapma %3'ün altında; en çok %12, yalnız Otacı'nın üç vuruşunda %20'ye kadar. Sebebi: orta donanımda çarpan eşyaya göre daha çok oynar, dosyadaki değer dört karakterin ortalamasıdır. Orta donanımı birebir tutturmak için çarpanı `ekler/duello_carpanlari_okunur.txt` içindeki kurala göre hesapla. Sv 12-19 satırları, 26 Aralık'ta erken düello kuralı kaldırıldıktan sonra yeniden ölçüldü ve sınandı: tam donanımda 3.413 vuruşta en çok %0,5, orta donanımda 3.668 vuruşta en çok %8,3 sapma. 200'ün altındaki vuruşlar yuvarlama payı yüzünden sayılmadı; yalnız yaratığa işleyen altı yetenek sınamanın dışındadır.
 
 **1. Yetenek çarpanı** (`yetenek`). Aşağıda her uzmanlığın kendi ağacı; ortak ağaç ve sınıf yetenekleri de dosyadadır. Aynı yeteneğin değeri karakterin can ve saldırısına göre de oynar; dosyada `tam` ve `orta` donanım yan yana yazar. Sur Bekçisi, Otacı ve Büyübozan ağaçlarının düelloda işleyen hasar yetenekleri her seviyede 1'dir, bu yüzden tabloları yoktur. Ama Otacı'nın Topuz Darbesi, Rün Vuruşu ve Çarpışma'sı 1 değildir; değerleri dosyadadır.
 
@@ -43,69 +43,69 @@ Bu formül motorla sınandı: 12-65 arasındaki 54 seviyenin hepsinde, bütün u
 
 | Yetenek | Kimlik | Sv12 | Sv15 | Sv20 | Sv25 | Sv30 | Sv35 | Sv40 | Sv45 | Sv50 | Sv55 | Sv60 | Sv65 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Hızlı Saplama | `hancer1` | 0,33 | 0,46 | 2,2 | 1,74 | 0,97 | 1,05 | 1,11 | 1,07 | 1,05 | 1,15 | 1,11 | 0,94 |
-| Çift Saplama | `hancer2` | 0,35 | 0,49 | 2,34 | 1,85 | 1,03 | 1,12 | 1,17 | 1,14 | 1,12 | 1,22 | 1,18 | 0,99 |
-| Seri Dürtme | `hancer3` | 0,37 | 0,52 | 2,48 | 1,96 | 1,09 | 1,19 | 1,24 | 1,21 | 1,18 | 1,29 | 1,25 | 1,05 |
-| Kan Emme | `hancer4` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
-| Delip Geçme | `hancer5` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
-| Sersemletme | `hancer6` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
-| Keskin Hamle | `hancer7` | 0,45 | 0,63 | 2,99 | 2,36 | 1,31 | 1,43 | 1,5 | 1,46 | 1,42 | 1,56 | 1,51 | 1,27 |
-| Kesik Atma | `hancer8` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,59 | 1,53 | 1,29 |
-| Can Sökme | `hancer9` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
-| Kanlı Pençe | `hancer10` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,48 | 1,32 | 1,02 |
-| Kör Etme | `hancer11` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
-| Ölümcül Saplama | `hancer13` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,48 | 1,32 | 1,02 |
+| Hızlı Saplama | `hancer1` | 0,73 | 1,03 | 2,2 | 1,74 | 0,97 | 1,05 | 1,11 | 1,07 | 1,05 | 1,15 | 1,11 | 0,94 |
+| Çift Saplama | `hancer2` | 0,78 | 1,09 | 2,34 | 1,85 | 1,03 | 1,12 | 1,17 | 1,14 | 1,12 | 1,22 | 1,18 | 0,99 |
+| Seri Dürtme | `hancer3` | 0,82 | 1,15 | 2,48 | 1,96 | 1,09 | 1,19 | 1,24 | 1,21 | 1,18 | 1,29 | 1,25 | 1,05 |
+| Kan Emme | `hancer4` | 0,92 | 1,28 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Delip Geçme | `hancer5` | 0,92 | 1,28 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Sersemletme | `hancer6` | 0,92 | 1,28 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Keskin Hamle | `hancer7` | 0,99 | 1,39 | 2,99 | 2,36 | 1,31 | 1,43 | 1,5 | 1,46 | 1,42 | 1,56 | 1,51 | 1,27 |
+| Kesik Atma | `hancer8` | 1,01 | 1,41 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,59 | 1,53 | 1,29 |
+| Can Sökme | `hancer9` | 0,92 | 1,28 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Kanlı Pençe | `hancer10` | 1,01 | 1,41 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,48 | 1,32 | 1,02 |
+| Kör Etme | `hancer11` | 0,92 | 1,28 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Ölümcül Saplama | `hancer13` | 1,01 | 1,41 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,48 | 1,32 | 1,02 |
 
 **Keskin Nişancı**
 
 | Yetenek | Kimlik | Sv12 | Sv15 | Sv20 | Sv25 | Sv30 | Sv35 | Sv40 | Sv45 | Sv50 | Sv55 | Sv60 | Sv65 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Ok Atışı | `yay1` | 0,21 | 0,23 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1,07 | 1,01 | 0,86 |
-| Ok Yağmuru | `yay2` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
-| Ateş Oku | `yay3` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
-| Zehirli Ok | `yay4` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
-| Çoklu Atış | `yay5` | 0,21 | 0,23 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1,07 | 1,01 | 0,86 |
-| Güdümlü Ok | `yay6` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
-| Tam İsabet | `yay7` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
-| Yıldırım Oku | `yay8` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
-| Kavisli Atış | `yay9` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
-| Patlayıcı Ok | `yay10` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,18 | 1,03 | 0,81 |
-| Engerek Oku | `yay11` | 0,21 | 0,23 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1 | 0,87 | 0,69 |
-| Karşı Atış | `yay12` | 0,25 | 0,27 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,18 | 1,03 | 0,81 |
-| Gölge Oku | `yay13` | 0,21 | 0,23 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1 | 0,87 | 0,69 |
+| Ok Atışı | `yay1` | 0,42 | 0,46 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1,07 | 1,01 | 0,86 |
+| Ok Yağmuru | `yay2` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
+| Ateş Oku | `yay3` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
+| Zehirli Ok | `yay4` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
+| Çoklu Atış | `yay5` | 0,42 | 0,46 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1,07 | 1,01 | 0,86 |
+| Güdümlü Ok | `yay6` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
+| Tam İsabet | `yay7` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
+| Yıldırım Oku | `yay8` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
+| Kavisli Atış | `yay9` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,26 | 1,18 | 1,01 |
+| Patlayıcı Ok | `yay10` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,18 | 1,03 | 0,81 |
+| Engerek Oku | `yay11` | 0,42 | 0,46 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1 | 0,87 | 0,69 |
+| Karşı Atış | `yay12` | 0,49 | 0,54 | 0,64 | 0,95 | 1,02 | 1,12 | 1,17 | 1,17 | 1,18 | 1,18 | 1,03 | 0,81 |
+| Gölge Oku | `yay13` | 0,42 | 0,46 | 0,54 | 0,81 | 0,87 | 0,95 | 1 | 1 | 1,01 | 1 | 0,87 | 0,69 |
 
 **Alazcı**
 
 | Yetenek | Kimlik | Sv12 | Sv15 | Sv20 | Sv25 | Sv30 | Sv35 | Sv40 | Sv45 | Sv50 | Sv55 | Sv60 | Sv65 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Alev Darbesi | `ates1` | 1,35 | 1,18 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
-| Ateş Topu | `ates2` | 1,35 | 1,18 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
-| Yakma | `ates3` | 1,16 | 1,01 | 0,73 | 0,8 | 0,82 | 0,87 | 0,92 | 0,84 | 0,83 | 0,86 | 0,89 | 0,92 |
-| Ateş Mızrağı | `ates4` | 1,35 | 1,18 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
-| Alev Patlaması | `ates5` | 1,16 | 1,01 | 0,73 | 0,8 | 0,82 | 0,87 | 0,92 | 0,84 | 0,83 | 0,86 | 0,89 | 0,92 |
-| Kor Yağmuru | `ates6` | 1,35 | 1,18 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
-| Ateş Sütunu | `ates7` | 1,16 | 1,01 | 0,73 | 0,8 | 0,82 | 0,87 | 0,92 | 0,84 | 0,83 | 0,86 | 0,89 | 0,92 |
-| Alev Dikeni | `ates8` | 1,33 | 1,16 | 0,83 | 0,92 | 0,94 | 1 | 1,06 | 0,96 | 0,96 | 1,01 | 1,06 | 1,1 |
-| Kor Çarpması | `ates9` | 1,3 | 1,13 | 0,81 | 0,9 | 0,92 | 0,97 | 1,03 | 0,94 | 0,93 | 0,98 | 1,03 | 1,08 |
-| Alev Halkası | `ates10` | 1,35 | 1,18 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
-| Ateş Duvarı | `ates12` | 1,35 | 1,18 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
-| Göktaşı Düşüşü | `ates13` | 1,3 | 1,13 | 0,81 | 0,9 | 0,92 | 0,97 | 1,03 | 0,94 | 0,93 | 0,98 | 1,03 | 1,08 |
+| Alev Darbesi | `ates1` | 1,17 | 1,02 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
+| Ateş Topu | `ates2` | 1,17 | 1,02 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
+| Yakma | `ates3` | 1,01 | 0,88 | 0,73 | 0,8 | 0,82 | 0,87 | 0,92 | 0,84 | 0,83 | 0,86 | 0,89 | 0,92 |
+| Ateş Mızrağı | `ates4` | 1,17 | 1,02 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
+| Alev Patlaması | `ates5` | 1,01 | 0,88 | 0,73 | 0,8 | 0,82 | 0,87 | 0,92 | 0,84 | 0,83 | 0,86 | 0,89 | 0,92 |
+| Kor Yağmuru | `ates6` | 1,17 | 1,02 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
+| Ateş Sütunu | `ates7` | 1,01 | 0,88 | 0,73 | 0,8 | 0,82 | 0,87 | 0,92 | 0,84 | 0,83 | 0,86 | 0,89 | 0,92 |
+| Alev Dikeni | `ates8` | 1,16 | 1,01 | 0,83 | 0,92 | 0,94 | 1 | 1,06 | 0,96 | 0,96 | 1,01 | 1,06 | 1,1 |
+| Kor Çarpması | `ates9` | 1,13 | 0,99 | 0,81 | 0,9 | 0,92 | 0,97 | 1,03 | 0,94 | 0,93 | 0,98 | 1,03 | 1,08 |
+| Alev Halkası | `ates10` | 1,17 | 1,02 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
+| Ateş Duvarı | `ates12` | 1,17 | 1,02 | 0,84 | 0,93 | 0,95 | 1,01 | 1,07 | 0,98 | 0,97 | 1 | 1,04 | 1,07 |
+| Göktaşı Düşüşü | `ates13` | 1,13 | 0,99 | 0,81 | 0,9 | 0,92 | 0,97 | 1,03 | 0,94 | 0,93 | 0,98 | 1,03 | 1,08 |
 
 **Boran Bilgesi**
 
 | Yetenek | Kimlik | Sv12 | Sv15 | Sv20 | Sv25 | Sv30 | Sv35 | Sv40 | Sv45 | Sv50 | Sv55 | Sv60 | Sv65 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Yıldırım | `yildirim1` | 1,49 | 1,43 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
-| Elektrik Şoku | `yildirim2` | 1,49 | 1,43 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
-| Şimşek Oku | `yildirim4` | 1,49 | 1,43 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
-| Karşı Büyü | `yildirim5` | 1,49 | 1,43 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
-| Felç Etme | `yildirim7` | 1,49 | 1,43 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
-| Gök Gürültüsü | `yildirim8` | 1,34 | 1,28 | 0,97 | 0,9 | 0,88 | 0,97 | 1,09 | 1,06 | 1,14 | 1,17 | 1,17 | 1,1 |
-| Şimşek Dikeni | `yildirim9` | 1,34 | 1,28 | 0,97 | 0,9 | 0,88 | 0,97 | 1,09 | 1,06 | 1,14 | 1,17 | 1,17 | 1,1 |
-| Yıldırım Halkası | `yildirim10` | 1,49 | 1,43 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,3 | 1,3 | 1,22 |
-| Zincir Yıldırım | `yildirim11` | 1,18 | 1,13 | 0,86 | 0,79 | 0,77 | 0,86 | 0,96 | 0,93 | 1 | 1,03 | 1,03 | 0,97 |
-| Gök Patlaması | `yildirim12` | 1,34 | 1,28 | 0,97 | 0,9 | 0,88 | 0,97 | 1,09 | 1,06 | 1,14 | 1,17 | 1,17 | 1,1 |
-| Yıldırım Çarpması | `yildirim13` | 1,23 | 1,18 | 0,89 | 0,82 | 0,81 | 0,89 | 1,01 | 0,97 | 1,05 | 1,08 | 1,08 | 1,01 |
+| Yıldırım | `yildirim1` | 1,22 | 1,17 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
+| Elektrik Şoku | `yildirim2` | 1,22 | 1,17 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
+| Şimşek Oku | `yildirim4` | 1,22 | 1,17 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
+| Karşı Büyü | `yildirim5` | 1,22 | 1,17 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
+| Felç Etme | `yildirim7` | 1,22 | 1,17 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,23 | 1,16 | 1,04 |
+| Gök Gürültüsü | `yildirim8` | 1,1 | 1,05 | 0,97 | 0,9 | 0,88 | 0,97 | 1,09 | 1,06 | 1,14 | 1,17 | 1,17 | 1,1 |
+| Şimşek Dikeni | `yildirim9` | 1,1 | 1,05 | 0,97 | 0,9 | 0,88 | 0,97 | 1,09 | 1,06 | 1,14 | 1,17 | 1,17 | 1,1 |
+| Yıldırım Halkası | `yildirim10` | 1,22 | 1,17 | 1,08 | 1 | 0,97 | 1,08 | 1,22 | 1,17 | 1,26 | 1,3 | 1,3 | 1,22 |
+| Zincir Yıldırım | `yildirim11` | 0,97 | 0,93 | 0,86 | 0,79 | 0,77 | 0,86 | 0,96 | 0,93 | 1 | 1,03 | 1,03 | 0,97 |
+| Gök Patlaması | `yildirim12` | 1,1 | 1,05 | 0,97 | 0,9 | 0,88 | 0,97 | 1,09 | 1,06 | 1,14 | 1,17 | 1,17 | 1,1 |
+| Yıldırım Çarpması | `yildirim13` | 1,01 | 0,97 | 0,89 | 0,82 | 0,81 | 0,89 | 1,01 | 0,97 | 1,05 | 1,08 | 1,08 | 1,01 |
 
 
 **2. Uzmanlık çifti çarpanı** (`cift` → `cift`). Vuran uzmanlık, hedef uzmanlık ve iki tarafın ortalama seviyesine göre. Karşı yön bunun tersidir (1 bölü çarpan). Yanık, Zehir ve Kanama hasarına da uygulanır. Kurulum freni bunun içindedir: saldırısı canına göre olağan dışı yüksek ya da düşük olan ya da şifa, kalkan, temizleme, sökme ve durum yeteneği payı olağan dışı olan karakter cezalandırılır; kendi hasarı en çok x0,905'e iner, rakibin ona hasarı en çok x1,105 olur. Silah türünün etkisi yoktur.
@@ -159,7 +159,7 @@ Hedefin savunması için çarpan (50. seviye, fiziksel / büyü): Otacı vururke
 - **Son karşılık:** ölen taraf rakibinden az tura başladıysa (kilitli geçen tur da sayılır) 1 canla bir son hamle yapar. 45. tur dolduysa bu hak verilmez. İkisi de düşerse, rakibine canından fazla vurduğu hasar büyük olan kazanır; eşitse berabere.
 
 ## Birebir istenirse
-Tam formüller `ekler/` klasöründedir: yetenek çarpanı `savas_motoru_okunur.txt` içinde `applyFx`, vuran-hedef çarpanı ve şifa/durum ayarları aynı dosyada `defSolo` ile başlayan başlıklarda, uzmanlık çifti çarpanı ve kurulum freni `duello_carpanlari_okunur.txt` içindedir. `kendi.v` savaş kural sürümüdür ve **94**'tür: `>=` koşullarının hepsi geçerli, `===` koşulları geçersizdir. Bu dosyalar oyunun kodundan otomatik çevrildi; başvuru içindir, çalıştırılmaz. `dogrulama/` klasöründeki örnekler bu çarpanları **içermez**.
+Tam formüller `ekler/` klasöründedir: yetenek çarpanı `savas_motoru_okunur.txt` içinde `applyFx`, vuran-hedef çarpanı ve şifa/durum ayarları aynı dosyada `defSolo` ile başlayan başlıklarda, uzmanlık çifti çarpanı ve kurulum freni `duello_carpanlari_okunur.txt` içindedir. `kendi.v` savaş kural sürümüdür ve **94**'tür: `>=` koşullarının hepsi geçerli, `===` ve `< 94` koşulları geçersizdir. (`< 94` olan tek yer, Sv 20 altındaki düelloda hançer ve yayı yarıya indiren kuraldır; kullanıcı kararıyla 26 Aralık'ta kaldırıldı.) Bu dosyalar oyunun kodundan otomatik çevrildi; başvuru içindir, çalıştırılmaz. `dogrulama/` klasöründeki örnekler bu çarpanları **içermez**.
 
 ## Grup savaşı çarpanı (Sancak, Hisar, Anıt)
 Savaş başlarken karakterin azami canı, saldırısı ve büyüsü uzmanlığa ve seviyeye göre çarpılır. Ara seviyeler doğrusal bulunur, tablodaki ilk seviyenin altında ilk değer geçer; tabloda olmayan uzmanlıkta (Sancak ve Anıt'ta Otacı ile Büyübozan) çarpan 1'dir. Sayılar bugünkü motordaki gerçek değerlerdir, ama yeni yeteneklere göre yeniden ayarlanmadı. Önce hepsini 1 say.

@@ -1,0 +1,92 @@
+0 benzer 12 - _ek TO=1200
+1 benzer 12 - _ek TO=1200
+2 benzer 12 - _ek TO=1200
+3 benzer 12 - _ek TO=1200
+0 dnfark 12 - _ek TO=1200 DB=orta,essiz,normal10
+1 dnfark 12 - _ek TO=1200 DB=orta,essiz,normal10
+2 dnfark 12 - _ek TO=1200 DB=orta,essiz,normal10
+3 dnfark 12 - _ek TO=1200 DB=orta,essiz,normal10
+0 dnfark 12 - _parca_ek TO=1200 DB=esilah,etaki,ezirh
+1 dnfark 12 - _parca_ek TO=1200 DB=esilah,etaki,ezirh
+2 dnfark 12 - _parca_ek TO=1200 DB=esilah,etaki,ezirh
+3 dnfark 12 - _parca_ek TO=1200 DB=esilah,etaki,ezirh
+0 dnfark 12 - _benzer_ek TO=1200 DB=o0,o1,o2,oe DR=orta
+1 dnfark 12 - _benzer_ek TO=1200 DB=o0,o1,o2,oe DR=orta
+2 dnfark 12 - _benzer_ek TO=1200 DB=o0,o1,o2,oe DR=orta
+3 dnfark 12 - _benzer_ek TO=1200 DB=o0,o1,o2,oe DR=orta
+0 dnfark 12 - _n10e_ek TO=1200 DR=essiz DB=normal10
+1 dnfark 12 - _n10e_ek TO=1200 DR=essiz DB=normal10
+2 dnfark 12 - _n10e_ek TO=1200 DR=essiz DB=normal10
+3 dnfark 12 - _n10e_ek TO=1200 DR=essiz DB=normal10
+0 dnpvp 12 - - X=1
+1 dnpvp 12 - - X=1
+2 dnpvp 12 - - X=1
+3 dnpvp 12 - - X=1
+0 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+1 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+2 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+3 dnpvp 12 - _benzer DB=o0,o1,o2,oe
+0 benzer 6 - - X=1
+1 benzer 6 - - X=1
+2 benzer 6 - - X=1
+3 benzer 6 - - X=1
+0 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+1 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+2 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+3 dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+0 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+1 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+2 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+3 dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+0 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+1 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+2 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+3 dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+0 dnfark 4 - - X=1
+1 dnfark 4 - - X=1
+2 dnfark 4 - - X=1
+3 dnfark 4 - - X=1
+0 dnfark 4 - _n10e DR=essiz DB=normal10
+1 dnfark 4 - _n10e DR=essiz DB=normal10
+2 dnfark 4 - _n10e DR=essiz DB=normal10
+3 dnfark 4 - _n10e DR=essiz DB=normal10
+0 dnfark 4 - _parca DB=esilah,etaki,ezirh
+1 dnfark 4 - _parca DB=esilah,etaki,ezirh
+2 dnfark 4 - _parca DB=esilah,etaki,ezirh
+3 dnfark 4 - _parca DB=esilah,etaki,ezirh
+0 dnpvp 4 - _duz DUZ=1 DB=iyi,essiz
+1 dnpvp 4 - _duz DUZ=1 DB=iyi,essiz
+2 dnpvp 4 - _duz DUZ=1 DB=iyi,essiz
+3 dnpvp 4 - _duz DUZ=1 DB=iyi,essiz
+0 duello 12 1 iyi X=1
+1 duello 12 1 iyi X=1
+2 duello 12 1 iyi X=1
+3 duello 12 1 iyi X=1
+0 duello 8 1 duz DUZ=1
+1 duello 8 1 duz DUZ=1
+2 duello 8 1 duz DUZ=1
+3 duello 8 1 duz DUZ=1
+0 duello 8 1 eski ESKI=1
+1 duello 8 1 eski ESKI=1
+2 duello 8 1 eski ESKI=1
+3 duello 8 1 eski ESKI=1
+0 duello 8 0.5 orta X=1
+1 duello 8 0.5 orta X=1
+2 duello 8 0.5 orta X=1
+3 duello 8 0.5 orta X=1
+0 esya 8 1 e X=1
+1 esya 8 1 e X=1
+2 esya 8 1 e X=1
+3 esya 8 1 e X=1
+0 duello 4 1 on1 DUZ=1 ONERI=yay11:0.65,yildirim*:1.5,p_k*:1.5,lanet*:1.5,kutsama*:1.5
+1 duello 4 1 on1 DUZ=1 ONERI=yay11:0.65,yildirim*:1.5,p_k*:1.5,lanet*:1.5,kutsama*:1.5
+2 duello 4 1 on1 DUZ=1 ONERI=yay11:0.65,yildirim*:1.5,p_k*:1.5,lanet*:1.5,kutsama*:1.5
+3 duello 4 1 on1 DUZ=1 ONERI=yay11:0.65,yildirim*:1.5,p_k*:1.5,lanet*:1.5,kutsama*:1.5
+0 duello 4 1 on2 ONERI=yay11:0.65
+1 duello 4 1 on2 ONERI=yay11:0.65
+2 duello 4 1 on2 ONERI=yay11:0.65
+3 duello 4 1 on2 ONERI=yay11:0.65
+0 duello 2 1 kes X=1
+1 duello 2 1 kes X=1
+2 duello 2 1 kes X=1
+3 duello 2 1 kes X=1

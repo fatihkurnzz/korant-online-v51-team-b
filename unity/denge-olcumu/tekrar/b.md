@@ -175,7 +175,7 @@ Boran'ın ve Şifacı'nın hasar yetenekleri 1,5 kat, Engerek Oku eski gücünde
 
 > Küçük olan daha dengeli.
 
-Sv 11–59 arasında denge düzeliyor, ama bu kez Büyübozan <<yd('on1','bozan')>> ile en üste çıkıyor, Sv 10'da Boran her düelloyu kazanıyor ve Sv 60–65'te denge biraz daha kötüleşiyor. Yani tek hamlelik bir çözüm yok; çarpanı seviye seviye yeniden ayarlamak gerekiyor. PvE'de bu seti ölçmedim.
+Sv 21–59 arasında denge düzeliyor, ama bu kez Büyübozan <<yd('on1','bozan')>> ile en üste çıkıyor, Sv 10'da Boran neredeyse her düelloyu kazanıyor ve Sv 60–65'te denge biraz daha kötüleşiyor. Yani tek hamlelik bir çözüm yok; çarpanı seviye seviye yeniden ayarlamak gerekiyor. PvE'de bu seti ölçmedim.
 
 # Ölçümün sınırı
 

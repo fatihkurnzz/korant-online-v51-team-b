@@ -12,7 +12,8 @@ EV=['1–10','11–20','21–30','31–40','41–50','51–59','60–65']
 def ev(l): return 0 if l<=10 else 1 if l<=20 else 2 if l<=30 else 3 if l<=40 else 4 if l<=50 else 5 if l<60 else 6
 def oku(n,eski=False):
     # A deneyleri eskide denge/ham2 (.eski dosyaları dahil), B deneyleri denge/ham içindeydi
-    if not eski: fs=glob.glob(f'{S}denge2/ham/{n}_[0-9].jsonl')+glob.glob(f'{S}denge2/ham/{n}_ek_[0-9].jsonl')
+    if eski=='kural': fs=[g if os.path.exists(g:=f.replace('/ham/','/ham_kuralli/')) else f for f in glob.glob(f'{S}denge2/ham/{n}_[0-9].jsonl')+glob.glob(f'{S}denge2/ham/{n}_ek_[0-9].jsonl')] # Sv 20 altı kuralı varken
+    elif not eski: fs=glob.glob(f'{S}denge2/ham/{n}_[0-9].jsonl')+glob.glob(f'{S}denge2/ham/{n}_ek_[0-9].jsonl')
     elif n.startswith('dn'): fs=glob.glob(f'{S}denge/ham2/{n}_[0-9]*.jsonl')
     else: fs=glob.glob(f'{S}denge/ham/{n}_[0-9].jsonl')
     R=[]
