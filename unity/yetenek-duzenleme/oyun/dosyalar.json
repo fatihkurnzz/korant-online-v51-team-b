@@ -13,7 +13,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_battle.cs": {
   "once": "82bfd29c1a6bc65d171f2fa57e933004dadbbde0e446e7b38998a51dd3832af7",
-  "sonra": "3c97ca917edfbacb5c60bafa80654d8d7931b19bfc37bc78b07a0904281551c4"
+  "sonra": "27b598254b17b11226d567a6718337a82d7f7a8e46b1e239ef17df3a145f04a2"
  },
  "Assets/Scripts/Motor/Kurallar_content.cs": {
   "once": "02ef776d59e204dc89a4e5fd4ab71bf2582498fd6d89e0171edc5076083bbba5",
@@ -29,7 +29,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "685115b137dd93e421f3256a4926b3d3e9de68ee4d18f8da984368fefdad578f"
+  "sonra": "54d6e908eb41dab7799f0877fbbb6a7b6cc6105c535335ff5f9fa50ea5575556"
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
@@ -181,7 +181,7 @@
  },
  "Assets/Tests/Savas/TakiListesiTestleri.cs": {
   "once": "121471ef2b04e02a9e533b41da7fcd843ab31385f820ddc581e1a8dfa9967f04",
-  "sonra": "c81a3af0ff38e137ef16dcc1caf7e827fb58e6e81fc23c8cff79759aa6eea513"
+  "sonra": "efdf4d8156a5c050bc8d31cf00dba959fe1ec2a3cae722c78a38ae7596ac98e6"
  },
  "Assets/Scripts/Savas/Saf/SavasParcasi.cs": {
   "once": "617ef0469a5a9d8564c13bd2fa17b909315d4734035dc47e0e9867d5e4594bcc",
@@ -226,5 +226,9 @@
  "Assets/Scripts/Savas/Saf/BenzerTaki.cs.meta": {
   "once": null,
   "sonra": "922eff6ffe9629a3734e551b98c113348be45d3437f2469a6b33ecfee44ce460"
+ },
+ "Assets/Scripts/Motor/DunyaMotoru.cs": {
+  "once": "55a96ce60de0d3a1f512e814241ec256b9bcb4b1d304f4c86c8a3766f7c50257",
+  "sonra": "5bb22bbcbaceff47db45cae6a2333e440deb33a170c1eb6fdac713b7e2b6b305"
  }
 }

@@ -148,6 +148,18 @@ index 13bdba9..dc032dc 100644
              "yay9" => "Kavisli Atış",
              "yay10" => "Patlayıcı Ok",
              "yay11" => "Engerek Oku",
+diff --git a/Assets/Scripts/Motor/DunyaMotoru.cs b/Assets/Scripts/Motor/DunyaMotoru.cs
+index 6ea7356..82f41be 100644
+--- a/Assets/Scripts/Motor/DunyaMotoru.cs
++++ b/Assets/Scripts/Motor/DunyaMotoru.cs
+@@ -99,6 +99,7 @@ namespace Korant.Motor
+         internal string TestEsyaBilgisi(string esya,int arti) => _motor.TestEsyaBilgisi(esya,arti);
+         internal string TestEsyaDegerleri(string esya,int arti) => _motor.TestEsyaDegerleri(esya,arti);
+         internal string TestKahraman(string oyuncu) => _motor.TestKahraman(oyuncu);
++        internal double TestDuelloCarpani(double surum,double seviye,string agac) => _motor.TestDuelloCarpani(surum,seviye,agac);
+ 
+         /// <summary>Bütün depo (MemoryStore.dump()) JSON olarak: oyuncu kayıtları ve paylaşılan belgeler.</summary>
+         public string DepoJson() => Cagir("depo").AsString();
 diff --git a/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs b/Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs
 new file mode 100644
 index 0000000..c5ddc21
@@ -279,7 +291,7 @@ index a6ea7c7..b10d86f 100644
              if (Olur(z3488_agac))
              {
 diff --git a/Assets/Scripts/Motor/Kurallar_battle.cs b/Assets/Scripts/Motor/Kurallar_battle.cs
-index 07372c4..577105c 100644
+index 07372c4..51a94c5 100644
 --- a/Assets/Scripts/Motor/Kurallar_battle.cs
 +++ b/Assets/Scripts/Motor/Kurallar_battle.cs
 @@ -206,7 +206,7 @@ namespace Korant.Motor
@@ -377,7 +389,18 @@ index 07372c4..577105c 100644
                  z996_group = (Olur(Ayni(Oku(z989_f, "to"), D("self"))) ? Dizi(z987_u) : (Olur(Ayni(Oku(z989_f, "to"), D("allies"))) ? Yontem(z985_kendi, "allies", z987_u) : (Olur(Ayni(Oku(z989_f, "to"), D("foes"))) ? Yontem(z985_kendi, "foes", z987_u) : YayDizi(Yay(z991_hit)))));
                  if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(93d)) && Yontem(z985_kendi, "lsActive"))))
                  {
-@@ -3464,7 +3473,7 @@ namespace Korant.Motor
+@@ -3355,7 +3364,9 @@ namespace Korant.Motor
+                         z1040_factor = (D(1d) + (((D(2.4d) * z1038_weight) * z1039_excess) / Yontem(Temel_Math, "max", D(1d), Oku(z987_u, "atk"))));
+                         Yurut((z989_f = Birlestir(Yay(z989_f), "m", (Oku(z989_f, "m") * z1040_factor))));
+                     }
+-                    if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(40d)) && Yontem(z985_kendi, "soloPvp"))))
++                    // A64 kaldırıldı (v94, kullanıcı kararı 26.12.2026): Sv 20 altındaki düelloda hançer ×0,43–0,45, yay ×0,5, ateş ×1,15, yıldırım ×1,22 yapan kural.
++                    // Yalnız eski sürümde (v40–v93) kaydedilmiş savaşların tekrarı için duruyor.
++                    if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(40d)) && Kucuk(Oku(z985_kendi, "v"), D(94d))) && Yontem(z985_kendi, "soloPvp"))))
+                     {
+                         V z1041_L = Yok;
+                         V z1042_w = Yok;
+@@ -3464,7 +3475,7 @@ namespace Korant.Motor
                      {
                          V z1076_eff = Yok;
                          z1076_eff = Cagir(_battle_a70DaggerAttack, Oku(z987_u, "atk"), Oku(z987_u, "maxHp"), Oku(z987_u, "lvl"));
@@ -386,7 +409,7 @@ index 07372c4..577105c 100644
                      }
                      if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(51d)) && Yontem(z985_kendi, "soloPvp")) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
                      {
-@@ -3595,7 +3604,7 @@ namespace Korant.Motor
+@@ -3595,7 +3606,7 @@ namespace Korant.Motor
                          {
                              V z1104_eff = Yok;
                              z1104_eff = Yontem(Temel_Math, "max", Oku(z987_u, "atk"), ((D(1.02d) * Oku(z987_u, "mag")) + (Olur(BuyukEsit(Oku(z985_kendi, "v"), D(66d))) ? (D(1.2d) * Yontem(Temel_Math, "max", D(0d), (Oku(z987_u, "mag") - D(720d)))) : D(0d))));
@@ -395,7 +418,7 @@ index 07372c4..577105c 100644
                          }
                          if (Olur(((Ayni(Oku(z987_u, "specPath"), D("yaran")) && Ayni(Oku(z988_S, "tree"), D("hucum"))) && Farkli(Oku(z988_S, "sc"), D("mag")))))
                          {
-@@ -3619,7 +3628,7 @@ namespace Korant.Motor
+@@ -3619,7 +3630,7 @@ namespace Korant.Motor
                                  z1109_b = (z1108_a + (((D(0.65d) * D(0.55d)) * z1106_w47) * Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", z1108_a, ((Oku(z987_u, "maxHp") / D(6d)) - z1108_a)))));
                                  z1110_c = (z1109_b + ((z1107_w54 * D(0.16d)) * Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", z1109_b, ((Oku(z987_u, "maxHp") / D(5d)) - (D(0.6d) * z1109_b))))));
                                  z1111_d = Yontem(Temel_Math, "max", z1110_c, Yontem(Temel_Math, "min", (D(1.8d) * z1110_c), ((D(0.7d) * z1110_c) + (D(0.1d) * Oku(z987_u, "maxHp")))));
@@ -404,7 +427,7 @@ index 07372c4..577105c 100644
                              }
                          }
                      }
-@@ -3644,7 +3653,7 @@ namespace Korant.Motor
+@@ -3644,7 +3655,7 @@ namespace Korant.Motor
                          z1113_w = Yontem(Temel_Math, "max", D(0d), (D(1d) - (Yontem(Temel_Math, "abs", (Oku(z987_u, "lvl") - D(30d))) / D(6d))));
                          z1114_a = Oku(z987_u, "atk");
                          z1115_base = (z1114_a + (z1113_w * Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", (D(0.15d) * z1114_a), (((D(325d) * Oku(z987_u, "lvl")) / D(30d)) - z1114_a)))));
@@ -413,7 +436,7 @@ index 07372c4..577105c 100644
                      }
                      if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(74d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Yontem(z985_kendi, "defSpec", z987_u), D("otaci"))) && Farkli(Oku(z988_S, "sc"), D("mag"))) && BuyukEsit(Oku(z987_u, "lvl"), D(50d)))))
                      {
-@@ -3666,7 +3675,7 @@ namespace Korant.Motor
+@@ -3666,7 +3677,7 @@ namespace Korant.Motor
                              z1121_eff = Yontem(Temel_Math, "max", Oku(z987_u, "atk"), ((D(1.02d) * Oku(z987_u, "mag")) + (D(1.2d) * Yontem(Temel_Math, "max", D(0d), (Oku(z987_u, "mag") - D(720d))))));
                              z1122_raw = (Oku(z987_u, "atk") + (z1120_wp * (z1121_eff - Oku(z987_u, "atk"))));
                              z1123_compressed = (z1122_raw + (z1116_w * ((z1117_a + (D(0.08d) * (z1122_raw - z1117_a))) - z1122_raw)));
@@ -422,7 +445,7 @@ index 07372c4..577105c 100644
                          }
                          else 
                          {
-@@ -3802,6 +3811,7 @@ namespace Korant.Motor
+@@ -3802,6 +3813,7 @@ namespace Korant.Motor
                              {
                                  Yurut((z1142_c = (z1142_c * D(0.7d))));
                              }
@@ -430,7 +453,7 @@ index 07372c4..577105c 100644
                              if (Olur((Kucuk(z1142_c, D(1d)) && BuyukEsit(Yontem(z985_kendi, "rand"), z1142_c))))
                              {
                                  Yurut(Yontem(Oku(z992_ev, "fx"), "push", Kayit("k", D("resist"), "u", Oku(z1141_t, "id"), "s", Oku(z989_f, "s"))));
-@@ -3853,6 +3863,14 @@ namespace Korant.Motor
+@@ -3853,6 +3865,14 @@ namespace Korant.Motor
                              {
                                  Yurut((z1143_v = Oku(z989_f, "p")));
                              }
@@ -445,7 +468,7 @@ index 07372c4..577105c 100644
                              if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Oku(z989_f, "s"), D("burn"))) && Yontem(Desen("^(ates|alaz_um)", ""), "test", Oku(z988_S, "id")))))
                              {
                                  Yurut((z1143_v = Yontem(Temel_Math, "max", D(1d), Yontem(Temel_Math, "round", (z1143_v * D(0.8d))))));
-@@ -3953,11 +3971,13 @@ namespace Korant.Motor
+@@ -3953,11 +3973,13 @@ namespace Korant.Motor
                              {
                                  continue;
                              }
@@ -460,7 +483,7 @@ index 07372c4..577105c 100644
                          }
                      }
                  }
-@@ -4275,7 +4295,7 @@ namespace Korant.Motor
+@@ -4275,7 +4297,7 @@ namespace Korant.Motor
                  {
                      Yurut((z1255_power = (z1255_power * Oku(z1251_kendi, "runePower"))));
                  }
@@ -469,7 +492,7 @@ index 07372c4..577105c 100644
                  z1259_ignAC = ((Oku(z1256_f, "magic") && Ayni(Oku(z1253_u, "cls"), D("mage"))) && BuyukEsit(Oku(z1251_kendi, "v"), D(6d)));
                  z1260_rawDef = (((((Oku(z1254_t, "def") + (Olur(Oku(z1256_f, "magic")) ? D(0d) : Cagir(_battle_stv, z1254_t, D("armorUp"), D(0d)))) * z1258_dm) * (Olur(z1259_ignAC) ? (D(1d) - _battle_MAGE_AC_IGNORE) : D(1d))) * (D(1d) - (Oku(z1256_f, "pierce") || D(0d)))) * (D(1d) - Yontem(Temel_Math, "min", Oku(_items_COEF, "penCap"), (Oku(z1253_u, "pen") || D(0d)))));
                  z1261_dmDef = Yontem(z1251_kendi, "defSoloHurtMod", z1253_u, z1254_t, z1256_f, z1260_rawDef);
-@@ -4329,6 +4349,7 @@ namespace Korant.Motor
+@@ -4329,6 +4351,7 @@ namespace Korant.Motor
                  }
                  z1269_R = Oku(z1254_t, "res");
                  z1270_cut = (Olur(z1269_R) ? Yontem(Temel_Math, "min", Oku(_items_COEF, "resCap"), ((Yontem(z1251_kendi, "wcCut", z1253_u, z1269_R) + (Olur(Oku(z1256_f, "el")) ? (Oku(z1269_R, Oku(z1256_f, "el")) || D(0d)) : D(0d))) + (Olur(Oku(z1256_f, "magic")) ? (Oku(z1269_R, "magic") || D(0d)) : D(0d)))) : D(0d));
@@ -477,7 +500,7 @@ index 07372c4..577105c 100644
                  if (Olur((Buyuk(z1270_cut, D(0d)) && Oku(Oku(z1253_u, "mods"), "cutIgnore"))))
                  {
                      Yurut((z1270_cut = (z1270_cut * (D(1d) - Oku(Oku(z1253_u, "mods"), "cutIgnore")))));
-@@ -4359,7 +4380,7 @@ namespace Korant.Motor
+@@ -4359,7 +4382,7 @@ namespace Korant.Motor
                      V z1289_raw0 = Yok;
                      V z1290_cf = Yok;
                      z1288_aF = (((Olur(Cagir(_battle_has, z1253_u, D("atkDown"))) ? (D(1d) / D(0.7d)) : D(1d)) * (Olur(Oku(z1253_u, "pWeak")) ? (D(1d) / (D(1d) - Oku(Oku(z1253_u, "pWeak"), "v"))) : D(1d))) * (Olur((Degil(Oku(z1256_f, "magic")) && Cagir(_battle_has, z1253_u, D("weakP")))) ? (D(1d) / (D(1d) - Yontem(Temel_Math, "min", D(0.9d), Cagir(_battle_stv, z1253_u, D("weakP"), D(0.2d))))) : D(1d)));
@@ -486,7 +509,7 @@ index 07372c4..577105c 100644
                      z1290_cf = ((z1288_aF * (z1264_K + z1262_def)) / (z1264_K + Yontem(Temel_Math, "min", z1262_def, z1289_raw0)));
                      if (Olur(Buyuk(z1290_cf, D(1d))))
                      {
-@@ -4514,6 +4535,7 @@ namespace Korant.Motor
+@@ -4514,6 +4537,7 @@ namespace Korant.Motor
                      V z1314_exPrev = Yok;
                      V z1315_extra = Yok;
                      z1312_rs = Yontem(Temel_Math, "min", Oku(_items_COEF, "resCap"), (Varsa(Oku(z1254_t, "res"), z1316_varsa => Oku(z1316_varsa, (Oku(_battle_WFX_RES, Oku(z1253_u, "wfx")) || Oku(z1253_u, "wfx")))) || D(0d)));
@@ -661,7 +684,7 @@ index ad513f9..884d671 100644
          }
  
 diff --git a/Assets/Scripts/Motor/Kurallar_silah.cs b/Assets/Scripts/Motor/Kurallar_silah.cs
-index c069b51..b06d8d9 100644
+index c069b51..cc55019 100644
 --- a/Assets/Scripts/Motor/Kurallar_silah.cs
 +++ b/Assets/Scripts/Motor/Kurallar_silah.cs
 @@ -61,6 +61,213 @@ namespace Korant.Motor
@@ -892,7 +915,7 @@ index c069b51..b06d8d9 100644
              foreach(V it in Gez(Cagir(_hero_gearItems,p,id)))
              {
                  var s=it.C==Cins.Nesne && Oku(it,"b").IsString() ? EsyaTablosu.Bul(Oku(it,"b").AsString()) : null;
-@@ -99,16 +306,34 @@ namespace Korant.Motor
+@@ -99,16 +306,44 @@ namespace Korant.Motor
          }
          static bool Fiziksel(V f)=>!Olur(Oku(f,"magic")) && !Olur(Oku(f,"el"));
  
@@ -924,6 +947,16 @@ index c069b51..b06d8d9 100644
 +        {
 +            V f=Kayit("k","dmg","m",1d); if(element!=null) Yaz(f,"el",element);
 +            return Kacindi(Kayit("rand",Islev((V k,V[] a)=>(V)zar)),Kayit("side","A","mods",Kayit("acc",isabet)),Kayit("id",1d,"side","B","dodge",kacinma),f,Kayit("fx",Dizi()));
++        }
++
++        /// <summary>Sınama: düelloda yeteneğin hasar çarpanı (savaş sürümü, seviye, yetenek ağacı). Saldırı düşük tutulur, seviye üstü saldırı ayarları işlemez.</summary>
++        internal double TestDuelloCarpani(double surum,double seviye,string agac)
++        {
++            V Birim(string ad){ V u=Cagir(_zones_mobUnit,"tarantula",seviye); Yaz(u,"cls","rogue"); Yaz(u,"name",ad); Yaz(u,"atk",50d); Yaz(u,"mag",50d); return u; }
++            V b=Yeni(_battle_Battle,Kayit("party",Dizi(Birim("A")),"waves",Dizi(Dizi(Birim("B"))),"seed",1d,"v",surum,"turnCap",45d,"drawOnCap",Dogru)), us=Oku(b,"units"); double m=0;
++            Yaz(b,"damage",Islev((V k,V[] a)=>{ m+=Oku(a[3],"m").Sayi; return Yok; }));
++            Yontem(b,"applyFx",Oku(us,0),Kayit("id","sinama","tree",agac,"sc","atk"),Kayit("k","dmg","m",1d),Dizi(Oku(us,1)),Yeni(Temel_Set),Kayit("fx",Dizi()));
++            return m;
 +        }
 +
          /// <summary>Aynı hamlede hedefe hiç vuruş değmediyse vuruşun taşıdığı zararlı durum da işlemez.</summary>
@@ -1750,7 +1783,7 @@ index 89a3220..fc7f6e0 100644
     "ad": "Atak Kırığı",
     "iyi": false,
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..9b45179 100644
+index 20515a5..f67049c 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1774,7 +1807,7 @@ index 20515a5..9b45179 100644
              Assert.That(Sayi("lvl"),Is.EqualTo(1));
              string bos=dunya.DepoJson(); int n=0;
              foreach(string b in taki)
-@@ -177,14 +178,79 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+@@ -177,14 +178,90 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
              Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\"u:roc\",\"p\":4}").Tamam,Is.False);
          }
  
@@ -1838,6 +1871,17 @@ index 20515a5..9b45179 100644
 +        {
 +            var kurallar=new Kurallar(KuralVerisi.Denge(tablo),BeceriAdlari.Turkce);
 +            Assert.That(kurallar.TestKacma(kacinma,isabet,zar,element),Is.EqualTo(kacar));
++        }
++
++        // Sv 20 altındaki düelloda hançer ve yayı yarıya indiren kural 26.12'de kaldırıldı; yalnız eski sürümde kaydedilen savaşlarda (93 ve öncesi) sürer.
++        [TestCase("hancer",12,.45)] [TestCase("hancer",18,.45)] [TestCase("hancer",19,.43)] [TestCase("hancer",20,1)]
++        [TestCase("yay",12,.5)] [TestCase("yay",19,.5)] [TestCase("yay",20,1)]
++        [TestCase("ates",19,1.15)] [TestCase("yildirim",19,1.22)] [TestCase("hucum",19,1.05)] [TestCase("hucum",18,1)]
++        public void ErkenDuelloIndirimiYok(string agac,double seviye,double eski)
++        {
++            double simdi=dunya.TestDuelloCarpani(94,seviye,agac);
++            Assert.That(simdi,Is.GreaterThan(0));
++            Assert.That(dunya.TestDuelloCarpani(93,seviye,agac)/simdi,Is.EqualTo(eski).Within(1e-9));
 +        }
 +
 +        [Test] public void IsabetVeHasardanCanSavasaGecer()

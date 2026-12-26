@@ -6,8 +6,8 @@
 ## Klasör
 - `sayfa/` düzenleme sayfasının kaynağı.
 - `duzenlemeler.json` kullanıcının sayfada yaptığı yetenek değişiklikleri (koleksiyon `beceriler`; `sil:true` = silinecek).
-- `oyun/degisiklik.patch` Unity projesine işlenen 57 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
-- `oyun/degisen_dosyalar.tar.xz` aynı 57 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
+- `oyun/degisiklik.patch` Unity projesine işlenen 58 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
+- `oyun/degisen_dosyalar.tar.xz` aynı 58 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
 - `arac/` döküm, savaş ölçümü ve sayfa denetimi. Geçici klasör yolları içerir, yeni ortamda düzeltilir.
 
 ## Oyuna işlenenler
@@ -31,6 +31,7 @@
 18. İskelet Kemer (`u:beykemeri`) ve Kurukafa Dizisi (`u:sos`): +%50 saldırı yerine +%50 isabet (`acc`). İsabet (`acc`) kaçınmanın tersidir: yalnız fiziksel ve elementsiz vuruşta hedefin kaçınmasından düşer (`Kurallar_silah.cs` `Kacindi`, `IsabetPayi`). Zararlı etkinin tutma şansına artık EKLENMEZ, büyüye işlemez. Elf Kemeri, isabet yan statı ve set bonusları da buna bağlı. `debuffAcc` yalnız pasif bonus olarak durur (bugün hiçbir yetenek kullanmıyor). Yaratıklarda kaçınma yok.
 19. 126 yeni takı: 42 boss takısının her birinden üç zayıf benzer (`EsyaKatalogu.Benzer.cs`). Kimlik `j:<boss takısının adı>:<0|1|2>`, ör. `u:roc` → `j:roc:0/1/2`. 0 = %30 "Kırık", 1 = %40 "Eski", 2 = %60 "Onarılmış". Her değer asıl takının o artısındaki değerinin yüzdesidir, buçuk yukarı yuvarlanır; elle yazılmaz. Asıl takı değişirse benzerleri de değişir. Eşsiz değiller (Standart/Nadir), Sv 1'de giyilir, en çok +3. Ayrı resimleri yok, asıl takının resmini ve parçasını kullanırlar (`BenzerTaki.AsilTaban`; `SavasParcasi.cs` araçla üretilir, üretici `arac/parca.py` bu kuralı çağıran satırı yazar). **Henüz hiçbir yerden düşmezler**; test panelinden alınabilirler. Nereden ve ne şansla düşecekleri kullanıcı kararını bekliyor. Eski 349 eşyanın değerleri, düşmeleri, çarkı, rakip donanımı ve haberleri önce/sonra aynı (sabit tohumla karşılaştırıldı).
 20. Denge ölçümleri 26 Aralık'ta yeni tohumlarla baştan koşuldu (287.302 savaş, oyun değişmedi). Belge: `unity/astra-devir/KORANT_ASTRA_DEVIR/08_DENGE_OLCUMU.md`, araç ve ham veri: `unity/denge-olcumu/tekrar/`. Hiçbir öneri uygulanmadı; kullanıcı kararı bekler.
+21. Sv 20 altı düello kuralı kaldırıldı (26 Aralık, kullanıcı istedi). Kaynağı: web sürümünün otomatik denge araştırması, `oyun-son/shared/battle.js` içinde "A64 research", savaş kural sürümü 40. Meydan ve Canlı Meydan'da Sv 20'nin altında hançer ×0,45 (Sv 19'da ×0,43), yay ×0,5, ateş ×1,15, yıldırım ×1,22, Sv 19'da balta ×1,05 yapıyordu. `Kurallar_battle.cs`: koşula `v < 94` eklendi; bugünkü savaşlarda (v94) işlemez, v40–93 kayıtlı savaşların tekrarı için durur. Sınama: `ErkenDuelloIndirimiYok`. Öbür çarpanlara dokunulmadı: Sv 63 sıçraması (`MEYDAN_UZMAN`) ve Sv 12–30 arası hançeri güçlendiren A63 kuralı (`z1040_factor`) duruyor.
 
 ## Henüz oyuna işlenmeyenler
 `duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik, Sıyrılma, Zihin Bulandırma ve Asa Vuruşu dışında). 26 Aralık kararları sayfa kaydında: Atik Adım (`m_k2`) ve Karşı Atış (`yay12`) artık tek düşmana vurur; Kör Etme Körlük de verir; Arınma'daki (`iz5`) işlemeyen +%15 savunma kaldırıldı. Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
@@ -40,7 +41,7 @@
 2. Savaş ve arayüz testleri, Unity paketi (kod derlemesi temiz, paket henüz alınmadı; düzenleyicinin lisansı yeniden açılmalı), sonra tek paket.
 3. Denge ayarı kullanıcının kararı; kendiliğinden değiştirilmez.
 
-Son test (26 Aralık, yeni takılarla): savaş 133 geçti, arayüz 280 geçti, 6 atlandı. Unity derleyicisiyle Korant.Motor, Korant.Savas.Saf ve Korant.Savas hatasız. Paket alınmadı, telefonda denenmedi.
+Son test (26 Aralık, Sv 20 altı kuralı kaldırıldıktan sonra): savaş 144 geçti, arayüz 280 geçti, 6 atlandı. Unity derleyicisiyle Korant.Motor, Korant.Savas.Saf ve Korant.Savas hatasız. Paket alınmadı, telefonda denenmedi.
 Sunucu: 21 geçti, 1 kaldı. Kalan `Butun_savas_kipleri_temel_ozetle_ayni`: kayıtlı savaş özeti (`Sunucu/test-veri/temel_ozet.tsv`) önceki yetenek ve isabet değişikliklerinden beri eski; yeni takılardan önceki motor da aynı farkı verir. Yetenekler toplu işlenince özet yenilenecek.
 Telefonda bakılacak: uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; benzer takıların resmi görünüyor mu.
 Bilinen yan etki: eşya kitabı ve koleksiyon toplamı 349'dan 475'e çıktı (başlangıç eşyaları dahil), yeni takılar düşme yeri verilene kadar toplanamaz. Koleksiyon ödüllerinin sayıları değişmedi.
