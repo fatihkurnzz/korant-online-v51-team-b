@@ -2,94 +2,344 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
-**Ölçüm, 26 Aralık 2026 kararlarından önce yapıldı ve tekrarlanmadı.** O gün Atik Adım ve Karşı Atış oyuncunun kendisine vuruyordu, Kör Etme'de Körlük yoktu, İskelet Kemer ve Kurukafa Dizisi +%50 saldırı veriyordu, isabet de etki şansını artırıyordu. Bugünkü hâl `07_ACIK_SORULAR.md` başında ve `veri/` klasöründedir. Bu yüzden iki kemerle ilgili satırlar geçersizdir; Suikastçı ve Büyücü sonuçları da bir miktar kaymış olabilir.
+Bölüm iki parçadır:
 
-Oyunun kendi savaş motoruyla, son yetenek kayıtlarıyla ölçüldü: yaklaşık 38.500 savaş. İki tarafı da oyunun yapay oyuncusu oynadı. "·" o kutuda yeterli savaş olmadığını gösterir.
+- **A. Yeni ölçüm:** sınıfların farklı eşyalarla güç dengesi. 26 Aralık 2026'da, isabet dahil bütün yeni kararlar işlendikten sonra yapıldı. Yaklaşık 61.000 savaş.
+- **B. Önceki ölçümden kalanlar:** o kararlardan önce ölçülen ve tekrarlanmayan konular. Sayıları bir miktar kaymış olabilir. A ile çelişirse A geçerlidir.
+
+# A. Yeni ölçüm: sınıflar ve eşyalar
+
+Oyunun kendi savaş motoruyla, son yetenek kayıtlarıyla ölçüldü. İki tarafı da oyunun yapay oyuncusu oynadı. Hiçbir ayar değiştirilmedi.
 
 ## Kısa sonuç
 
-- **PvE oynanabilir durumda.** Orta donanımla her sınıf her seviyede bölümlerin en az %92’sini geçiyor. Tam donanımla (her yuva Nadir +8) 100 bölümde, Çetin’de ve Yaman’da tek kayıp yok; iyi donanımlı oyuncuya oyun fazla kolay.
-- **Bire bir PvP dengesiz.** Keskin Nişancı düelloların %80’ini, Sur Bekçisi %78’ini kazanıyor. Boran Bilgesi yalnız %14. Boran Sv 31–59 arasında 504 düellonun hiçbirini kazanamadı. Bu uçurum senin düzenlemenden önce de vardı.
-- **Takım savaşında fark çok daha küçük.** Boran 4’e 4 Anıt Savaşı’nda en iyilerden, çünkü yetenekleri dört kişiye birden vuruyor.
-- **Eşyada iki parça ayrı duruyor:** İskelet Kemer ve Kurukafa Dizisi saldırıyı %50 artırıyordu. **(Ölçümden sonra değişti: artık +%50 isabet.)**
-- **“Normal” yazan 24 silah ve bir kalkan aslında eşsiz gücünde** ve oyunun her yerinden düşüyor. Listesi aşağıda.
-- **Eşsizi yükseltmek şu an zor değil.** Başarı şansı normal eşyayla aynı; yalnız taşı pahalı. Senin “eşsiz +5, normal +7” düşüncen oyunda kendiliğinden oluşmuyor.
+- **PvE'de herkes oynanabilir.** Kendi seviyesinde orta donanım ve üstüyle hiçbir uzmanlık tek savaş kaybetmedi. Fark zor kiplerde açılıyor: orada Keskin Nişancı, Ağu Ustası ve Zırh Yaran önde, iki Büyücü geride.
+- **Bire bir PvP'de denge seviyeye göre savruluyor.** Aynı uzmanlık bir dilimde %90, başka dilimde %10 kazanabiliyor.
+- **Boran Bilgesi her donanımda en zayıf** (düellonun %8–20'si). Takım savaşında ise en iyilerden (%59).
+- **Zırh Yaran her donanımda ortalamanın üstünde** (%64–76). Bunu en çok bozan Sv 63–65.
+- **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi %45'ten %67–78'e çıkıyor, Alazcı %51'den %30'a, Ağu Ustası %61'den %41–48'e düşüyor. Eşsizler en çok Sur Bekçisi'ne yarıyor.
+- **Sv 62'den 63'e geçerken denge bir anda dönüyor.** Alazcı %24'ten %95'e fırlıyor. Sebebi eşya değil, gizli düello çarpanındaki sıçrama. Hata gibi duruyor.
+- **Eşsiz takı farkı en büyük tek eşya farkı** (%97). Bu bilerek böyle: kullanıcının kararı, eşsiz takılar güçlü ve nadir olacak.
 
-### Uzmanlıklar
+## Ölçülen donanımlar
 
-Sv 10’da her sınıf iki uzmanlıktan birini seçiyor: Savaşçı **Sur Bekçisi** ya da **Zırh Yaran**, Suikastçı **Ağu Ustası** ya da **Keskin Nişancı**, Şifacı **Otacı** ya da **Büyübozan**, Büyücü **Alazcı** (ateş) ya da **Boran Bilgesi** (yıldırım).
+| Ad | Silah | Zırh | Takı |
+|---|---|---|---|
+| Zayıf | Standart +3 | Standart +3 | Nadir +0 |
+| Orta | Nadir +5 | Nadir +5 | Nadir +1 |
+| İyi normal | Nadir +7 | Nadir +7 | Nadir +2 |
+| Eşsiz +5 | Eşsiz +5 | Sv 55'ten sonra eşsiz +5, öncesinde Nadir +7 | Eşsiz +2 |
+| Eşsiz +10 | Eşsiz +10 | Sv 55'ten sonra eşsiz +10, öncesinde Nadir +10 | Eşsiz +3 |
 
-## PvE: tek başına (100 bölüm, Sv 1–65)
+- Her uzmanlığa, seviyesinde ve nitelik şartında takabildiği en iyi silah, kalkan ve takı seçildi. Rastgele yan statlar dahildir.
+- `03_ESYALAR.md` 3.11'de eşsiz sayılan 17 silah ve 8 aday "eşsiz" tarafına kondu.
+- Takılabilecek en iyi eşsiz silah normal +7'den kötüyse normal silah bırakıldı: Zırh Yaran Sv 21–30, Ağu Sv 10–20, Alazcı Sv 56–64, Boran Sv 65.
+- Eşsiz takılar 45. seviye ve üstü yerlerden düşer ama 1. seviyede takılır. Sv 10–40 eşsiz sonuçları, takıyı başka karakterinden ya da pazardan almış oyuncuyu gösterir.
 
-### Zayıf donanımla kazanma
+## PvP: bire bir
 
-|  | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–65 |
-|---|---|---|---|---|---|---|---|
-| Savaşçı | %100 | · | · | · | · | · | · |
-| Suikastçı | %100 | · | · | · | · | · | · |
-| Şifacı | %94 | · | · | · | · | · | · |
-| Büyücü | %85 | · | · | · | · | · | · |
-| Sur Bekçisi (tank) | · | %98 | %100 | %82 | %83 | %76 | %81 |
-| Zırh Yaran (balta) | · | %100 | %100 | %100 | %92 | %88 | %91 |
-| Ağu Ustası (hançer) | · | %95 | %100 | %95 | %75 | %52 | %95 |
-| Keskin Nişancı (yay) | · | %93 | %94 | %100 | %97 | %85 | %94 |
-| Otacı (güçlendirici) | · | %90 | %89 | %85 | %83 | %82 | %79 |
-| Büyübozan (zayıflatıcı) | · | %93 | %94 | %95 | %86 | %73 | %90 |
-| Alazcı (ateş) | · | %93 | %89 | %85 | %67 | %45 | %50 |
-| Boran Bilgesi (yıldırım) | · | %79 | %94 | %82 | %78 | %42 | %71 |
+### Donanıma göre kazanma (bütün seviyeler)
 
-Zayıf donanım: yuvaların yaklaşık yarısı dolu, Standart +2. 2.268 savaş, kutu başına 33–78; yani sayılar ±10–15 puan oynayabilir. Oyuncunun seviyesi bölümün seviyesine eşit. Uzmanlıklar Sv 10’da başladığı için ilk sütunda sınıflar var.
-
-| Zayıf donanım | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–65 |
-|---|---|---|---|---|---|---|---|
-| Olağan bölüm | %95 | %96 | %99 | %97 | %90 | %74 | %89 |
-| Kapı bölümü | %92 | %85 | %75 | · | · | · | · |
-| Bey bölümü | · | %67 | · | %68 | %44 | %40 | %56 |
-
-- **Early game (1–20):** rahat. Büyücü zorlanıyor, çünkü canı en az olan sınıf. Bey bölümleri de erken bir duvar: üç denemede bir kayıp.
-- **Mid game (21–40):** en dengeli dilim. Sekiz uzmanlık da birbirine yakın.
-- **Late game (41–59):** zorluk burada tepe yapıyor. Sv 51–59 zayıf donanımla en sert yer; Alazcı, Boran ve Ağu bölümlerin yaklaşık yarısını kaybediyor.
-- **End game (60–65):** 51–59’dan **daha kolay**. Zorluk eğrisi ters dönüyor, büyük olasılıkla Sv 55 ve 65 zırhlarının getirdiği büyük sıçrama yüzünden.
-
-### Orta donanımla kazanma ve ortalama hamle
-
-|  | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–65 |
-|---|---|---|---|---|---|---|---|
-| Savaşçı | %100 · 11 | · | · | · | · | · | · |
-| Suikastçı | %100 · 9 | · | · | · | · | · | · |
-| Şifacı | %100 · 13 | · | · | · | · | · | · |
-| Büyücü | %97 · 10 | · | · | · | · | · | · |
-| Sur Bekçisi (tank) | · | %100 · 15 | %100 · 15 | %100 · 17 | %100 · 18 | %100 · 20 | %100 · 17 |
-| Zırh Yaran (balta) | · | %100 · 13 | %100 · 10 | %100 · 9 | %100 · 10 | %100 · 10 | %100 · 10 |
-| Ağu Ustası (hançer) | · | %100 · 12 | %100 · 10 | %100 · 11 | %94 · 12 | %100 · 12 | %100 · 11 |
-| Keskin Nişancı (yay) | · | %100 · 9 | %100 · 7 | %97 · 7 | %94 · 8 | %100 · 7 | %100 · 7 |
-| Otacı (güçlendirici) | · | %100 · 19 | %100 · 16 | %100 · 21 | %100 · 22 | %100 · 25 | %100 · 20 |
-| Büyübozan (zayıflatıcı) | · | %100 · 18 | %100 · 14 | %100 · 13 | %100 · 16 | %100 · 22 | %100 · 20 |
-| Alazcı (ateş) | · | %100 · 11 | %100 · 8 | %100 · 8 | %100 · 8 | %100 · 8 | %100 · 8 |
-| Boran Bilgesi (yıldırım) | · | %93 · 12 | %100 · 11 | %100 · 9 | %100 · 8 | %100 · 8 | %100 · 8 |
-
-İlk sayı kazanma, ikinci sayı savaşı bitirene kadar yapılan hamle. 2.268 savaş. Orta donanım: yuvaların yaklaşık dörtte üçü dolu, Nadir +4.
-
-Oyuncu bölümden 5 seviye gerideyken bile orta donanımla kazanma %97. Zorlanan tek dilim 1–10 (%85). Yani seviye farkından çok donanım belirliyor.
-
-### Zor kipler (Sv 65)
-
-|  | Çetin | Yaman | Kül Kulesi 1–50 | Kül Kulesi 60–80 | Kül Kulesi 90–100 |
+|  | Zayıf | Orta | İyi normal | Eşsiz +5 | Eşsiz +10 |
 |---|---|---|---|---|---|
-| Sur Bekçisi (tank) | %90 | %67 | %100 | %100 | %50 |
+| Sur Bekçisi (tank) | %34 | %37 | %45 | %67 | %78 |
+| Zırh Yaran (balta) | %76 | %72 | %75 | %67 | %64 |
+| Ağu Ustası (hançer) | %56 | %61 | %61 | %48 | %41 |
+| Keskin Nişancı (yay) | %58 | %55 | %57 | %69 | %66 |
+| Otacı (güçlendirici) | %60 | %59 | %58 | %64 | %65 |
+| Büyübozan (zayıflatıcı) | %44 | %45 | %39 | %46 | %49 |
+| Alazcı (ateş) | %52 | %53 | %51 | %30 | %30 |
+| Boran Bilgesi (yıldırım) | %20 | %19 | %15 | %9 | %8 |
+
+%50 dengeli demek. İki taraf aynı seviyede ve aynı donanımda; her uzmanlık öbür yedisiyle dövüştü. Zayıf ve Orta yedi seviyede (10, 16, 26, 36, 46, 56, 65), öbürleri 16–19 seviyede ölçüldü.
+
+- **Savaşçı:** en güçlü sınıf. Normal donanımda gücü Zırh Yaran'da, eşsizle ikisinde birden.
+- **Suikastçı:** Nişancı hep %55–69. Ağu normal donanımda iyi, eşsizde geriliyor.
+- **Şifacı:** Otacı her donanımda %58–65 ile beklenenden iyi; Büyübozan %39–49.
+- **Büyücü:** Alazcı normal donanımda dengeli, eşsizde zayıf. Boran her yerde en altta.
+
+### İyi normal donanım, seviye dilimlerine göre
+
+|  | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–62 | 63–65 | Hepsi |
+|---|---|---|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %62 | %59 | %32 | %46 | %45 | %26 | %57 | %33 | **%45** |
+| Zırh Yaran (balta) | %89 | %87 | %68 | %70 | %76 | %77 | %76 | %40 | **%75** |
+| Ağu Ustası (hançer) | %39 | %28 | %87 | %64 | %73 | %83 | %64 | %36 | **%61** |
+| Keskin Nişancı (yay) | %10 | %9 | %82 | %89 | %71 | %84 | %79 | %37 | **%57** |
+| Otacı (güçlendirici) | %83 | %79 | %62 | %26 | %60 | %50 | %40 | %50 | **%58** |
+| Büyübozan (zayıflatıcı) | %40 | %36 | %26 | %43 | %21 | %40 | %53 | %85 | **%39** |
+| Alazcı (ateş) | %47 | %69 | %35 | %51 | %53 | %41 | %24 | %96 | **%51** |
+| Boran Bilgesi (yıldırım) | %30 | %34 | %10 | %11 | %2 | %1 | %7 | %23 | **%15** |
+
+### Eşsiz +5, seviye dilimlerine göre
+
+|  | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–62 | 63–65 | Hepsi |
+|---|---|---|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %90 | %87 | %71 | %56 | %52 | %48 | %70 | %66 | **%67** |
+| Zırh Yaran (balta) | %48 | %48 | %43 | %83 | %84 | %86 | %86 | %68 | **%67** |
+| Ağu Ustası (hançer) | %13 | %13 | %67 | %66 | %58 | %71 | %59 | %32 | **%48** |
+| Keskin Nişancı (yay) | %35 | %40 | %89 | %91 | %89 | %85 | %72 | %36 | **%69** |
+| Otacı (güçlendirici) | %93 | %94 | %75 | %44 | %53 | %47 | %41 | %42 | **%64** |
+| Büyübozan (zayıflatıcı) | %69 | %60 | %32 | %27 | %25 | %43 | %52 | %83 | **%46** |
+| Alazcı (ateş) | %35 | %32 | %18 | %33 | %39 | %15 | %13 | %65 | **%30** |
+| Boran Bilgesi (yıldırım) | %17 | %24 | %6 | %0 | %0 | %5 | %8 | %7 | **%9** |
+
+### Eşsiz +10, seviye dilimlerine göre
+
+|  | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–62 | 63–65 | Hepsi |
+|---|---|---|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %95 | %94 | %82 | %62 | %73 | %68 | %87 | %65 | **%78** |
+| Zırh Yaran (balta) | %54 | %47 | %33 | %80 | %78 | %81 | %86 | %67 | **%64** |
+| Ağu Ustası (hançer) | %17 | %14 | %51 | %55 | %48 | %58 | %50 | %33 | **%41** |
+| Keskin Nişancı (yay) | %21 | %50 | %84 | %86 | %82 | %85 | %70 | %32 | **%66** |
+| Otacı (güçlendirici) | %88 | %88 | %82 | %50 | %59 | %47 | %40 | %40 | **%65** |
+| Büyübozan (zayıflatıcı) | %67 | %56 | %48 | %40 | %26 | %41 | %49 | %83 | **%49** |
+| Alazcı (ateş) | %38 | %34 | %18 | %27 | %34 | %15 | %13 | %68 | **%30** |
+| Boran Bilgesi (yıldırım) | %20 | %17 | %2 | %0 | %0 | %6 | %5 | %12 | **%8** |
+
+Kutu başına 84–168 düello; ±8–11 puan oynayabilir. 60–65 dilimi ikiye bölündü, çünkü Sv 63'te denge birden değişiyor.
+
+- **Early (1–20):** Savaşçı ve Otacı baskın, Suikastçı çok geride. Eşsiz donanımda Zırh Yaran geriliyor, çünkü bu seviyede ona yarayan bir eşsiz silah yok.
+- **Mid (21–40):** Suikastçı yükseliyor (Nişancı %82–91). Boran çöküyor.
+- **Late (41–59):** Nişancı ve Zırh Yaran %71–89. Boran neredeyse hiç kazanamıyor.
+- **End (60–65):** Sv 62'ye kadar Zırh Yaran ve Nişancı, Sv 63'ten sonra Büyübozan ve Alazcı.
+
+### Kim kimi yeniyor: iyi normal donanım, Sv 41–65
+
+| Satırdaki, sütundakini | Sur | Yaran | Ağu | Nişancı | Otacı | Bozan | Alaz | Boran |
+|---|---|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | · | %23 | %26 | %18 | %42 | %38 | %39 | %92 |
+| Zırh Yaran (balta) | %77 | · | %41 | %48 | %77 | %70 | %67 | %86 |
+| Ağu Ustası (hançer) | %74 | %59 | · | %52 | %75 | %51 | %45 | %86 |
+| Keskin Nişancı (yay) | %82 | %52 | %48 | · | %71 | %66 | %58 | %92 |
+| Otacı (güçlendirici) | %58 | %23 | %25 | %29 | · | %61 | %53 | %93 |
+| Büyübozan (zayıflatıcı) | %62 | %30 | %49 | %34 | %39 | · | %55 | %98 |
+| Alazcı (ateş) | %61 | %33 | %55 | %42 | %47 | %45 | · | %92 |
+| Boran Bilgesi (yıldırım) | %8 | %14 | %14 | %8 | %7 | %2 | %8 | · |
+
+### Kim kimi yeniyor: eşsiz +5, Sv 41–65
+
+| Satırdaki, sütundakini | Sur | Yaran | Ağu | Nişancı | Otacı | Bozan | Alaz | Boran |
+|---|---|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | · | %35 | %64 | %33 | %65 | %63 | %60 | %99 |
+| Zırh Yaran (balta) | %65 | · | %75 | %68 | %85 | %80 | %92 | %100 |
+| Ağu Ustası (hançer) | %36 | %25 | · | %39 | %69 | %48 | %70 | %95 |
+| Keskin Nişancı (yay) | %67 | %32 | %61 | · | %86 | %64 | %76 | %95 |
+| Otacı (güçlendirici) | %35 | %15 | %31 | %14 | · | %53 | %70 | %98 |
+| Büyübozan (zayıflatıcı) | %37 | %20 | %52 | %36 | %47 | · | %80 | %100 |
+| Alazcı (ateş) | %40 | %8 | %30 | %24 | %30 | %20 | · | %74 |
+| Boran Bilgesi (yıldırım) | %1 | %0 | %5 | %5 | %2 | %0 | %26 | · |
+
+### Sv 63'teki sıçrama
+
+| İyi normal donanım | Sv 60 | Sv 61 | Sv 62 | Sv 63 | Sv 64 | Sv 65 |
+|---|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %64 | %50 | %57 | %40 | %36 | %24 |
+| Zırh Yaran (balta) | %86 | %67 | %76 | %55 | %38 | %27 |
+| Ağu Ustası (hançer) | %79 | %57 | %57 | %24 | %38 | %46 |
+| Keskin Nişancı (yay) | %74 | %76 | %86 | %31 | %38 | %40 |
+| Otacı (güçlendirici) | %43 | %38 | %38 | %52 | %57 | %40 |
+| Büyübozan (zayıflatıcı) | %36 | %67 | %57 | %86 | %83 | %86 |
+| Alazcı (ateş) | %17 | %31 | %24 | %95 | %95 | %98 |
+| Boran Bilgesi (yıldırım) | %2 | %14 | %5 | %17 | %14 | %38 |
+
+Karakterler neredeyse aynı, eşyalar aynı. Değişen, oyunun düelloda gizlice uyguladığı uzmanlık çifti çarpanı (`06_DUELLO_EKI.md`). Alazcı'nın Savaşçı ve Suikastçı'ya vuruşu Sv 62'de x0,68–0,79 iken Sv 63'te x1,00–1,12 oluyor. Yani bir seviye atlayınca aynı rakibe birden %27–54 daha sert vuruyor. Çarpan kapatılıp denendi: o zaman Alazcı Sv 62'de %83, Sv 63'te %93 kazanıyor, sıçrama kayboluyor.
+
+### Gizli çarpan ne yapıyor
+
+|  | İyi normal | İyi normal, çarpan kapalı | Eşsiz +5 | Eşsiz +5, çarpan kapalı |
+|---|---|---|---|---|
+| Sur Bekçisi (tank) | %41 | %27 | %66 | %60 |
+| Zırh Yaran (balta) | %71 | %51 | %65 | %50 |
+| Ağu Ustası (hançer) | %60 | %66 | %46 | %51 |
+| Keskin Nişancı (yay) | %56 | %31 | %64 | %49 |
+| Otacı (güçlendirici) | %56 | %57 | %62 | %67 |
+| Büyübozan (zayıflatıcı) | %45 | %56 | %52 | %58 |
+| Alazcı (ateş) | %56 | %77 | %32 | %46 |
+| Boran Bilgesi (yıldırım) | %17 | %35 | %11 | %19 |
+
+Yalnız uzmanlık çifti çarpanı kapatıldı; yetenek ve vuran-hedef çarpanları açık kaldı. Uzmanlık başına 196 düello.
+
+- Çarpan Savaşçı ve Nişancı'yı yukarı, Büyücü ve Büyübozan'ı aşağı itiyor.
+- Kapatmak da çözüm değil: iyi normal donanımda bu kez Alazcı %77 ile en üste çıkıyor. Boran yine en alttakilerden.
+- Çarpan tek bir donanım düzeyine göre ayarlanmış. Eşyalar değişince denge de kayıyor.
+
+## PvP: eşya farkı ne kadar kazandırıyor
+
+| Rakipten farkı | Hepsi | Sv 10 | Sv 26 | Sv 46 | Sv 56 | Sv 65 |
+|---|---|---|---|---|---|---|
+| Yalnız takı eşsiz +2 | %97 | %100 | %98 | %94 | %91 | %96 |
+| Yalnız silah eşsiz +5 | %71 | %74 | %67 | %71 | %64 | %63 |
+| Hepsi eşsiz +5 | %99 | %100 | %100 | %96 | %95 | %100 |
+| Hepsi normal +10, takı +3 | %82 | %92 | %80 | %80 | %76 | %74 |
+| Bir basamak geride (Nadir +5, takı +1) | %26 | %20 | %18 | %32 | %31 | %22 |
+| Yalnız zırh eşsiz +5 | · | · | · | · | %69 | %84 |
+
+Rakip her zaman iyi normal donanımda (Nadir +7, takı +2), aynı seviyede. Satır başına 1.568–1.792 düello. Eşsiz zırh Sv 55'te başladığı için öncesi yok.
+
+- **Takı > silah ya da zırh.** Yalnız takısı eşsiz olan %97 kazanıyor. Bilerek böyle bırakılıyor.
+- **Normal +10, eşsiz +5'i yakalayamıyor:** baştan ayağa Nadir +10 ve takı +3 giyen, eşsiz +5 ve takı +2 giyene karşı yalnız %7 kazandı.
+- **Boran eşyayla kurtulmuyor.** Hepsi eşsizken bile "iyi normal" rakiplere karşı %88; öbür uzmanlıkların hepsi %100.
+
+## Çapulcu Dişi, kaçınma ve isabet
+
+|  | Sv 56, +5 | Sv 56, +10 | Sv 65, +5 | Sv 65, +10 |
+|---|---|---|---|---|
+| Ağu Ustası: Kıymık Hançer (kaçınmasız) | %23 | %18 | %25 | %14 |
+| Ağu Ustası: tek Çapulcu Dişi | %59 | %38 | %36 | %29 |
+| Ağu Ustası: çift Çapulcu Dişi | %73 | %53 | %46 | %30 |
+| Ağu Ustası: çift Çapulcu Dişi, rakipte İskelet Kemer | %77 | %58 | %48 | %34 |
+| Ağu Ustası: çift Çapulcu Dişi, rakipte isabet hiç yokmuş gibi | %88 | %90 | %57 | %59 |
+| Keskin Nişancı: Kıymık Hançer (kaçınmasız) | %27 | %32 | %2 | %2 |
+| Keskin Nişancı: tek Çapulcu Dişi | %75 | %84 | %34 | %34 |
+| Keskin Nişancı: çift Çapulcu Dişi | %82 | %88 | %50 | %45 |
+| Keskin Nişancı: çift Çapulcu Dişi, rakipte İskelet Kemer | %86 | %91 | %59 | %54 |
+| Keskin Nişancı: çift Çapulcu Dişi, rakipte isabet hiç yokmuş gibi | %98 | %100 | %66 | %70 |
+
+Suikastçı'nın ve rakibin geri kalan donanımı eşsiz. Uzmanlık başına 56 düello, ±13 puan. İlk satır kaçınması yalnız Sıyrılma'dan (%5) gelen hâlidir. Çift Çapulcu Dişi'nin kaçınması +5'te %31, +10'da %59'dur (Sıyrılma dahil).
+
+- **Çift Çapulcu Dişi güçlü ama her şeyi ezmiyor.** Sv 56'da Nişancı'yı %27–32'den %82–88'e çıkarıyor. Sv 65'te Ağu'da %30–46, Nişancı'da %45–50.
+- **Kaçınmayı isabet frenliyor.** Rakipte isabet olmasaydı aynı Suikastçı %57–100 kazanırdı.
+- **İsabet beklenenden bol.** Normal donanımda rastgele yan statlar tek başına %12–37 isabet veriyor. Eşsiz donanımda toplam ortalama %30–95: Savaşçı'da en çok, Büyücü'de en az. Bu yüzden Sv 56'da eşsiz +10 giyen Savaşçı, iki Çapulcu Dişi'nin %59 kaçınmasını çoğu zaman tamamen siliyor.
+- **İskelet Kemer ayrıca fark yaratmadı.** Rakip onu takınca Suikastçı daha az değil, biraz daha çok kazandı; çünkü zaten yeterince isabeti var ve daha faydalı bir kemerden oluyor.
+
+## PvP: takım savaşı (4'e 4, Anıt kuralları)
+
+|  | İyi normal | Eşsiz +10 | İkisi birlikte |
+|---|---|---|---|
+| Boran Bilgesi (yıldırım) | %60 | %58 | %59 |
+| Zırh Yaran (balta) | %56 | %60 | %58 |
+| Keskin Nişancı (yay) | %58 | %57 | %57 |
+| Alazcı (ateş) | %53 | %54 | %53 |
+| Sur Bekçisi (tank) | %49 | %57 | %53 |
+| Ağu Ustası (hançer) | %49 | %45 | %47 |
+| Büyübozan (zayıflatıcı) | %38 | %35 | %37 |
+| Otacı (güçlendirici) | %37 | %34 | %35 |
+
+O uzmanlık takımda olduğunda takımın kazanma oranı. Sv 26, 46 ve 65'te 3.000 savaş, uzmanlıklar rastgele dağıtıldı. ±2 puan.
+
+| Takımdaki şifacı sayısı | Kazanma |
+|---|---|
+| Hiç | %68 |
+| Bir | %50 |
+| İki | %33 |
+| Üç ya da dört | %9 |
+
+- **Takımda fark düellodan çok daha küçük.** Altı uzmanlık %47–59 arasında.
+- **Boran burada en iyi,** çünkü yetenekleri dört kişiye birden vuruyor.
+- **Şifacı takım savaşında yük oluyor.** Şifacısız takım %68, iki şifacılı %33. Kaybettiği hasar, iyileştirdiğinden fazla. Yapay oyuncu iyileştirmeyi iyi zamanlayamıyor; gerçek oyuncuda fark daha az olabilir.
+
+## PvE: tek başına
+
+### Kendi seviyesindeki bölümler
+
+| Kendi seviyesi | Zayıf | Orta | İyi normal | Eşsiz +5 |
+|---|---|---|---|---|
+| Sur Bekçisi (tank) | %100 · 23 · %57 | %100 · 20 · %71 | %100 · 19 · %77 | %100 · 13 · %95 |
+| Zırh Yaran (balta) | %100 · 13 · %59 | %100 · 11 · %70 | %100 · 10 · %75 | %100 · 9 · %93 |
+| Ağu Ustası (hançer) | %100 · 13 · %59 | %100 · 11 · %68 | %100 · 11 · %76 | %100 · 10 · %94 |
+| Keskin Nişancı (yay) | %100 · 8 · %69 | %100 · 7 · %77 | %100 · 7 · %81 | %100 · 8 · %92 |
+| Otacı (güçlendirici) | %93 · 22 · %71 | %100 · 20 · %77 | %100 · 19 · %79 | %100 · 15 · %95 |
+| Büyübozan (zayıflatıcı) | %100 · 20 · %68 | %100 · 17 · %73 | %100 · 16 · %77 | %100 · 13 · %95 |
+| Alazcı (ateş) | %99 · 10 · %55 | %100 · 9 · %64 | %100 · 8 · %70 | %100 · 8 · %91 |
+| Boran Bilgesi (yıldırım) | %99 · 10 · %57 | %100 · 9 · %67 | %100 · 8 · %73 | %100 · 8 · %92 |
+
+### 10 seviye üstündeki bölümler
+
+| 10 seviye üstü | Zayıf | Orta | İyi normal | Eşsiz +5 |
+|---|---|---|---|---|
+| Sur Bekçisi (tank) | %79 · 28 · %46 | %100 · 26 · %50 | %100 · 23 · %56 | %100 · 15 · %89 |
+| Zırh Yaran (balta) | %93 · 16 · %47 | %100 · 13 · %55 | %100 · 12 · %61 | %100 · 10 · %87 |
+| Ağu Ustası (hançer) | %83 · 16 · %45 | %100 · 13 · %57 | %100 · 12 · %59 | %100 · 10 · %84 |
+| Keskin Nişancı (yay) | %83 · 11 · %47 | %96 · 10 · %60 | %99 · 9 · %65 | %100 · 7 · %84 |
+| Otacı (güçlendirici) | %74 · 26 · %49 | %93 · 25 · %58 | %99 · 22 · %63 | %100 · 17 · %90 |
+| Büyübozan (zayıflatıcı) | %75 · 23 · %44 | %93 · 19 · %55 | %100 · 18 · %60 | %100 · 14 · %88 |
+| Alazcı (ateş) | %85 · 11 · %41 | %100 · 10 · %54 | %100 · 9 · %59 | %100 · 8 · %85 |
+| Boran Bilgesi (yıldırım) | %90 · 12 · %43 | %97 · 10 · %54 | %100 · 10 · %62 | %100 · 9 · %84 |
+
+Kazanma · hamle sayısı · kalan can. Uzmanlık ve donanım başına 72–84 savaş, Sv 10–65 birlikte (10 seviye üstü: Sv 10–56).
+
+- **Kendi seviyesinde kimse zorlanmıyor.** Standart +3 ile bile en kötü sonuç %93 (Otacı).
+- **Hız farkı büyük:** Nişancı 7–8 hamlede bitirirken Otacı, Sur ve Büyübozan normal donanımda 16–23 hamle istiyor.
+- **Eşsiz +5 giyen 10 seviye üstünü de hiç kaybetmiyor** ve canının %84–90'ı kalıyor. Eşsiz bulmuş oyuncuya olağan bölümler çok kolay.
+
+### Zor kipler, Sv 65: orta donanım
+
+|  | Çetin | Yaman | Kule 60 | Kule 80 | Kule 100 |
+|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %81 | %71 | %2 | %0 | %0 |
+| Zırh Yaran (balta) | %100 | %98 | %83 | %2 | %0 |
+| Ağu Ustası (hançer) | %100 | %98 | %94 | %60 | %4 |
+| Keskin Nişancı (yay) | %100 | %100 | %98 | %85 | %42 |
+| Otacı (güçlendirici) | %88 | %58 | %2 | %0 | %0 |
+| Büyübozan (zayıflatıcı) | %71 | %44 | %44 | %0 | %0 |
+| Alazcı (ateş) | %52 | %6 | %0 | %0 | %0 |
+| Boran Bilgesi (yıldırım) | %69 | %10 | %0 | %0 | %0 |
+
+### Zor kipler, Sv 65: iyi normal donanım
+
+|  | Çetin | Yaman | Kule 60 | Kule 80 | Kule 100 |
+|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %94 | %88 | %54 | %6 | %0 |
+| Zırh Yaran (balta) | %100 | %100 | %100 | %56 | %4 |
+| Ağu Ustası (hançer) | %100 | %100 | %100 | %94 | %60 |
+| Keskin Nişancı (yay) | %100 | %100 | %100 | %100 | %79 |
+| Otacı (güçlendirici) | %98 | %81 | %23 | %0 | %0 |
+| Büyübozan (zayıflatıcı) | %92 | %81 | %88 | %17 | %0 |
+| Alazcı (ateş) | %79 | %42 | %6 | %0 | %0 |
+| Boran Bilgesi (yıldırım) | %85 | %52 | %6 | %0 | %0 |
+
+### Zor kipler, Sv 65: eşsiz +5
+
+|  | Çetin | Yaman | Kule 60 | Kule 80 | Kule 100 |
+|---|---|---|---|---|---|
+| Sur Bekçisi (tank) | %100 | %100 | %100 | %100 | %100 |
 | Zırh Yaran (balta) | %100 | %100 | %100 | %100 | %100 |
-| Ağu Ustası (hançer) | %100 | %100 | %100 | %78 | %67 |
-| Keskin Nişancı (yay) | %100 | %100 | %100 | %100 | %83 |
-| Otacı (güçlendirici) | %100 | %100 | %100 | %56 | %17 |
-| Büyübozan (zayıflatıcı) | %100 | %92 | %100 | %100 | %17 |
-| Alazcı (ateş) | %100 | %65 | %100 | %67 | %17 |
-| Boran Bilgesi (yıldırım) | %98 | %65 | %94 | %67 | %17 |
+| Ağu Ustası (hançer) | %100 | %100 | %100 | %100 | %100 |
+| Keskin Nişancı (yay) | %100 | %100 | %100 | %100 | %100 |
+| Otacı (güçlendirici) | %100 | %100 | %100 | %88 | %21 |
+| Büyübozan (zayıflatıcı) | %100 | %100 | %100 | %100 | %100 |
+| Alazcı (ateş) | %100 | %100 | %100 | %100 | %100 |
+| Boran Bilgesi (yıldırım) | %100 | %100 | %100 | %100 | %100 |
 
-Çetin ve Yaman orta donanım, uzmanlık başına 60 savaş. Kule biraz daha iyi donanım, yalnız 6–18 savaş, kaba fikir verir. Tam donanımda Çetin ve Yaman 960 savaşın hepsi kazanıldı.
+Kutu başına 48 savaş, ±14 puan.
 
-- Yaman’da Sur, Alazcı ve Boran üçte bir kaybediyor; Zırh Yaran, Ağu, Nişancı ve Otacı hiç kaybetmiyor.
-- Kule’nin son katlarını Zırh Yaran ve Nişancı geçebiliyor, Ağu ve Sur bazen. Otacı, Büyübozan, Alazcı ve Boran 100. katta hiç kazanamadı.
-- Şifacılar tek başına en yavaş sınıf: savaşı bitirmeleri Nişancı’dan 2–3 kat fazla hamle istiyor.
+- **PvE'nin en güçlüleri:** Keskin Nişancı, Ağu Ustası, Zırh Yaran.
+- **En zayıfları:** Alazcı ve Boran. İyi normal donanımla Yaman'ın yarısını, Kule 60'ın neredeyse hepsini kaybediyorlar. Sert vuruyorlar ama uzun savaşa canları yetmiyor.
+- **Otacı ölmüyor ama öldüremiyor.** Kule 100'de eşsiz +5 ile bile %21.
+- **Eşsiz +5 bütün zor içeriği bitiriyor.** Otacı dışında herkes Kule 100'ü %100 geçiyor.
+
+## Silah türleri
+
+Rakipler eşsiz +5 donanımda, silah türü başına 42 düello, ±15 puan.
+
+- **Zırh Yaran çift el silaha mecbur değil.** Sv 26'da tek el silah ve kalkan %93, Sv 46'da %99 kazandı; çift el eşsiz %30 ve %95. Sv 65'te üç düzen birbirine yakın (%58–69).
+- **Sur Bekçisi kalkanı bırakınca kaybetmiyor.** Sv 65'te iki kılıçla %69, kılıç ve kalkanla %48. Tank için ters bir sonuç.
+- **Suikastçı uzmanlıkları silaha bağlı değil.** Sv 65'te yaycı Nişancı çift Çapulcu Dişi ile %48, yayla %38. Sv 26'da hançerci Ağu yayla %79, hançerle %64–67.
+- **Şifacı'da kalkan genelde iki topuzdan iyi.**
+- **Büyücü'de silah çok az fark ettiriyor:** başlangıç asası (Meşe Asa +7) en iyi eşsiz asanın 7 puan gerisinde. Eşsizin Büyücü'ye az yaramasının sebeplerinden biri bu.
+
+## Önerilerim (yeni ölçümden)
+
+Hiçbiri uygulanmadı.
+
+1. **Sv 62–63 arasındaki çarpan sıçramasını düzelt.** En ucuz ve en etkili adım.
+2. **Boran'ın tek hedefe hasarını yükselt.** Takımda iyi olduğu için dört kişiye vuran yetenekleri değil, tek hedefe vuranları.
+3. **Eşsiz Büyücü eşyalarını güçlendir.** Büyücü eşsiz bulunca öbür sınıflar kadar güçlenmiyor.
+4. **Eşya ve yetenek düzenlemen bitince gizli çarpanı baştan ayarla.** Şimdi ayarlamak boşa gider, çünkü her eşya değişikliği dengeyi kaydırıyor.
+5. **Early Suikastçı'yı destekle,** Sv 10–20'de kendi eşitleriyle yarışamıyor.
+6. **Çetin, Yaman ve Kule'yi eşsiz donanıma göre sertleştir.**
+
+## Bu ölçümün sınırı
+
+- Yapay oyuncu iki tarafı da aynı akılla oynadı; gerçek oyuncu şifayı, kilidi ve kaçınmayı daha iyi kullanabilir.
+- Nitelik puanları her karakterde aynı düzenle dağıtıldı; başka dağılımlar denenmedi.
+- Sancak, Hisar, birlikte yaratık savaşı ve yoldaşlar bu turda ölçülmedi.
+- Ara seviyelerde (ör. 12, 19, 39) bir alttaki ölçüm seviyesinin eşyası kullanıldı.
+
+# B. Önceki ölçümden kalanlar
+
+26 Aralık kararlarından **önce** ölçüldü ve tekrarlanmadı. O gün Atik Adım ve Karşı Atış oyuncunun kendisine vuruyordu, Kör Etme'de Körlük yoktu, İskelet Kemer ve Kurukafa Dizisi +%50 saldırı veriyordu, isabet etki şansını artırıyordu, eşyalarda yan stat yoktu. Eski solo PvE ve düello tabloları kaldırıldı; yerlerini A aldı.
 
 ## Parti: birlikte savaş (Sv 46–65)
 
@@ -128,42 +378,7 @@ Orta donanım, kadro başına 30 savaş, Sv 46, 52, 58, 62 ve 65 birlikte.
 - **Aynı uzmanlıktan dört kişi** genelde kötü. 4 Alazcı çok sert vurup hemen ölüyor, 4 Otacı ölmüyor ama beyi süresinde öldüremiyor. İki istisna var: 4 Zırh Yaran şifacısız hâlde her savaşı kazandı, üstelik en hızlılardan biri; 4 Büyübozan da hepsini kazandı ama dört kat yavaş.
 - İki kişilik partide şifacı olması yeterli; Ağu + Boran ikilisi beylerin çoğunda kaybetti.
 
-## PvP
-
-### Düello: kazanma oranı
-
-|  | 1–10 | 11–20 | 21–30 | 31–40 | 41–50 | 51–59 | 60–65 | Hepsi |
-|---|---|---|---|---|---|---|---|---|
-| Sur Bekçisi (tank) | %92 | %81 | %73 | %70 | %73 | %81 | %79 | %78 |
-| Zırh Yaran (balta) | %89 | %81 | %71 | %87 | %82 | %69 | %79 | %79 |
-| Ağu Ustası (hançer) | %5 | %31 | %79 | %61 | %34 | %61 | %24 | %44 |
-| Keskin Nişancı (yay) | %61 | %55 | %84 | %87 | %95 | %100 | %78 | %80 |
-| Otacı (güçlendirici) | %42 | %32 | %20 | %26 | %44 | %44 | %35 | %34 |
-| Büyübozan (zayıflatıcı) | %10 | %20 | %33 | %24 | %25 | %27 | %46 | %27 |
-| Alazcı (ateş) | %57 | %55 | %33 | %45 | %47 | %18 | %58 | %45 |
-| Boran Bilgesi (yıldırım) | %45 | %45 | %7 | %0 | %0 | %0 | %1 | %14 |
-
-Tam donanım, iki taraf aynı seviye ve aynı donanım düzeyinde. 6.048 savaş. %50 dengeli demek. İlk sütun yalnız Sv 10, çünkü uzmanlık o seviyede seçiliyor. Orta donanımla da sonuç benzer: Nişancı %75, Boran %16.
-
-- **Early (1–20):** Savaşçı çok baskın, Suikastçı’nın hançer yolu ve Büyübozan çok geride. Büyücüler bu dilimde dengeli.
-- **Mid (21–40):** Nişancı ve Ağu yükseliyor, Boran çöküyor.
-- **Late (41–59):** Nişancı %95–100 ile durdurulamıyor, Boran hiç kazanamıyor.
-- **End (60–65):** Nişancı, Sur ve Zırh Yaran %78–79’da eşitleniyor, Alazcı toparlanıyor (%58), Boran toparlanmıyor.
-
-### Kim kimi yeniyor (Sv 41–65)
-
-| Satırdaki, sütundakini | Sur | Yaran | Ağu | Nişancı | Otacı | Bozan | Alaz | Boran |
-|---|---|---|---|---|---|---|---|---|
-| Sur Bekçisi (tank) | · | %75 | %93 | %12 | %91 | %90 | %83 | %100 |
-| Zırh Yaran (balta) | %25 | · | %89 | %26 | %94 | %100 | %100 | %100 |
-| Ağu Ustası (hançer) | %7 | %11 | · | %1 | %49 | %64 | %47 | %97 |
-| Keskin Nişancı (yay) | %88 | %74 | %99 | · | %100 | %96 | %82 | %100 |
-| Otacı (güçlendirici) | %9 | %6 | %51 | %0 | · | %56 | %67 | %100 |
-| Büyübozan (zayıflatıcı) | %10 | %0 | %36 | %4 | %44 | · | %33 | %100 |
-| Alazcı (ateş) | %17 | %0 | %53 | %18 | %33 | %67 | · | %100 |
-| Boran Bilgesi (yıldırım) | %0 | %0 | %3 | %0 | %0 | %0 | %0 | · |
-
-### Senin düzenlemen mi yaptı?
+## Senin düzenlemen mi yaptı?
 
 Hayır. Aynı ölçümü eski yeteneklerle de yaptım, tablo neredeyse aynı çıktı. Düzenlemeleri geri almak sorunu çözmez.
 
@@ -180,31 +395,29 @@ Hayır. Aynı ölçümü eski yeteneklerle de yaptım, tablo neredeyse aynı ç�
 
 Son sütun yalnız ölçümde denendi.
 
-### Neden böyle
+## Düelloda neden böyle
 
 - **Direnç tavanı büyücüyü eziyor.** Silah savunması, element direnci ve büyü direnci toplanıp en çok %40 kesiyor. Sv 51’den sonra Boran’ın vuruşlarının %93’ü, Alazcı’nın %81–86’sı bu tavandan kesiliyor. Zırh Yaran, Ağu ve Nişancı’da oran %17–41, Sur’da sıfır.
 - **Boran’ın vuruşu zayıf, kilidi tutmuyor.** Alazcı’nın üçte ikisi kadar vuruyor. Bunu kilitlemeyle kapatması gerekirken, kilit şansı da aynı dirençle düşüyor. Stat ve yetenek puanlarını başka türlü dağıtmak da kurtarmadı, denedim.
 - **Gizli düello çarpanı eskidi.** Düelloda her uzmanlık eşleşmesine ayrı bir hasar çarpanı uygulanıyor ve bunlar düzenlemeden önceki yeteneklere göre ayarlı. Sv 50’de Nişancı Boran’a 1,31 kat, Boran Nişancı’ya 0,76 kat vuruyor. Çarpan Sv 12–20’de işe yarıyor, sonrasında güçlüyü daha güçlü yapabiliyor.
 - **Düzenlemenin payı:** Nişancı’nın hasarı Sv 40 üstünde %39–64 arttı (%13–18’i tek başına Engerek Oku). Boran’ınki %19–23 düştü (Zincir Yıldırım, Gök Patlaması, Yıldırım Çarpması ve Gök Gürültüsü zayıfladı). İkisi de zaten uçtaydı, düzenleme aynı yöne itti.
 
-### Takım savaşları
+## Sancak ve Hisar
 
-| Oyuncunun uzmanlığı | Anıt (4’e 4) | Sancak | Hisar (art arda 4 rakip, hep bire bir) |
-|---|---|---|---|
-| Sur Bekçisi (tank) | %73 | %82 | %18 |
-| Zırh Yaran (balta) | %77 | %95 | %59 |
-| Ağu Ustası (hançer) | %60 | %93 | %30 |
-| Keskin Nişancı (yay) | %86 | %98 | %52 |
-| Otacı (güçlendirici) | %45 | %68 | %25 |
-| Büyübozan (zayıflatıcı) | %55 | %88 | %29 |
-| Alazcı (ateş) | %73 | %95 | %32 |
-| Boran Bilgesi (yıldırım) | %89 | %80 | %4 |
+| Oyuncunun uzmanlığı | Sancak | Hisar (art arda 4 rakip, hep bire bir) |
+|---|---|---|
+| Sur Bekçisi (tank) | %82 | %18 |
+| Zırh Yaran (balta) | %95 | %59 |
+| Ağu Ustası (hançer) | %93 | %30 |
+| Keskin Nişancı (yay) | %98 | %52 |
+| Otacı (güçlendirici) | %68 | %25 |
+| Büyübozan (zayıflatıcı) | %88 | %29 |
+| Alazcı (ateş) | %95 | %32 |
+| Boran Bilgesi (yıldırım) | %80 | %4 |
 
-1.600 savaş, orta donanım, takım arkadaşları yapay. Uzmanlık başına Anıt 88, öbürleri 56 savaş; ±10–13 puan oynayabilir. Sancak, yapay rakibe karşı genel olarak kolay.
+Orta donanım, takım arkadaşları yapay. Uzmanlık başına 56 savaş; ±10–13 puan oynayabilir. Sancak, yapay rakibe karşı genel olarak kolay.
 
-- 4’e 4’te en iyiler Boran ve Nişancı: ikisi de aynı anda birkaç kişiye vuruyor. Alazcı ile Zırh Yaran da üst sırada.
 - Hisar’da arkadaş yok, dört rakiple sırayla bire bir savaşılır. Düello çarpanları işlemez; grup çarpanı ve erken Yorgunluk işler: Boran 56 savaşta iki kez kazandı.
-- Seviye dilimleri arasında takım savaşında belirgin bir kayma görmedim.
 
 ## Sınıfların ham gücü
 
@@ -257,7 +470,6 @@ Hasar sayıları hamle başına ortalama. Olağan bölüm 6–20 hamlede bittiğ
 | Takılar +2 yerine +0 | %12 | %8 | %12 | %30 | %20 | %17 | %9 |
 | Takı hiç yok | %0 | %0 | %2 | %0 | %0 | %0 | %0 |
 | Zırh hiç yok | %12 | %0 | %0 | %2 | %2 | %2 | %0 |
-| İskelet Kemer takınca (eski hâli, artık geçersiz) | %75 | %86 | %91 | %78 | %67 | %70 | %42 |
 | 5 seviye üstün | %100 | %100 | %100 | %97 | %73 | %95 | · |
 
 Aynı uzmanlıktan iki oyuncu, taban: Nadir, silah ve zırh +5, takı +2. 5.280 düello. %50 = fark yok.
@@ -268,7 +480,7 @@ Aynı uzmanlıktan iki oyuncu, taban: Nadir, silah ve zırh +5, takı +2. 5.280 
 - **5 seviye üstünlük** neredeyse kesin sonuç; en zayıf olduğu dilim Sv 41–50.
 
 - **Early (1–20):** derece farkı en sert burada. Standart giyen, Nadir giyene karşı 100 düelloda 3–16 kazanıyor.
-- **Mid (21–40):** +8’in getirisi tepe yapıyor (%91–94), İskelet Kemer'in eski hâli en çok burada fark yaratıyordu.
+- **Mid (21–40):** +8’in getirisi tepe yapıyor (%91–94).
 - **Late (41–59):** farklar biraz yumuşuyor, özellikle Sv 41–50.
 - **End (60–65):** zırh öne geçiyor. Yalnız zırhı +10 olan her düelloyu kazandı, yalnız silahı +10 olan %78.
 
@@ -383,7 +595,7 @@ Bunların hiçbirine dokunmadım.
 - Sv 55’ten sonra yeni silah yok.
 - Bazı yetenek adları Türkçe değil ya da yarım: Party Buff, Minor healing, Resurrection, “korunma 1”.
 
-## Önerilerim
+## Önceki öneriler
 
 Sıra önemli: önce hatalar, sonra yeniden ölçüm, sonra ayar. Yapay oyuncular bozuk yeteneklere de hamle harcıyor (Karşı Atış, Nişancı’nın hamlelerinin %9’u), yani hatalar düzelince sayılar biraz kayacak.
 
@@ -392,7 +604,6 @@ Sıra önemli: önce hatalar, sonra yeniden ölçüm, sonra ayar. Yapay oyuncula
 - **Eşsizlere ayrı yükseltme şansı ver.** Senin “eşsiz +5, normal +7” ölçünü hesapla tutturan bir başlangıç: +2 %70, +3 %50, +4 %35, +5 %25, +6 %15, +7 %10. Böylece eşsizi +5 yapmak da normali +7 yapmak da ortalama 10 deneme istiyor. Oyunda denenmedi.
 - **Güçlü “normal” silahları eşsiz yap** ve düşme yerlerini azalt; zayıf eşsizleri ya güçlendir ya normale çevir.
 - **Eşsiz düşme şansını düşür.** “Çok nadir” istiyorsan erken eşsizler için %1 yerine %0,1–0,2.
-- **Normal takılara giyme seviyesi koymayı düşün.** Eşsiz takılar senin kuralınla erken takılabilir kalır.
 - **Zırh Yaran’ın canını ya da hasarını biraz azalt,** Büyücü’nün canını biraz artır.
 - **Sv 55–65 arasına** her sınıf için en az bir silah ekle, Sv 60–65 bölümlerini 51–59’dan zor yap, tam donanımlı oyuncu için Çetin ve Yaman’ı sertleştir.
 - **Şifacı’nın temel vuruşunu ve yeteneklerini aynı stata bağla,** Savaşçı ile Suikastçı’nın mana bedelini azalt.
@@ -422,7 +633,7 @@ Küçük olan daha dengeli.
 
 Sv 20’den sonra denge belirgin biçimde düzeliyor. Ama hâlâ çözüm değil: Sv 10’da bu kez Boran çok baskın, Sv 51–59’da Nişancı hâlâ önde, Ağu Sv 41–50 ve 60–65’te çok geride. Yani çarpanı bütünüyle kaldırmak değil, seviye seviye yeniden ayarlamak gerekiyor. PvE’de bu seti ölçmedim.
 
-## Ölçümün sınırı
+## Önceki ölçümün sınırı
 
 - İki tarafı da oyunun yapay oyuncusu oynadı. Yetenekleri gerçek bir oyuncu kadar akıllı sıralamıyor; özellikle Otacı ve kilitleme yetenekleri gerçekte daha iyi olabilir.
 - Eşyalarda rastgele yan statlar yoktu.

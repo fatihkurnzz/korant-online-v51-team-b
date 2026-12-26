@@ -9,6 +9,7 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Arınma (`iz5`)** yalnız temizler, savunma vermez.
 - **İskelet Kemer (`u:beykemeri`)** ve **Kurukafa Dizisi (`u:sos`)** artık +%50 saldırı değil **+%50 isabet** (`acc`) verir.
 - **İsabet** yalnız fiziksel vuruşa işler ve kaçınmanın tersidir: hedefin kaçınmasından düşer. Zararlı etkilerin tutma şansına artık eklenmez.
+- **Eşsiz takıların normal takılardan çok güçlü olması bilerek böyledir.** Kullanıcının kararı: güçlü kalacaklar, çünkü nadir olacaklar. Statlarını düşürme, seviye şartı koyma.
 
 ## Sorulacaklar
 
@@ -20,6 +21,6 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 6. **Geçici ya da Türkçe olmayan adlar:** Party Buff (`yeni_my3plfjh5h8`), Resurrection (`yeni_resurrection`), Minor healing (`p_k2`), "korunma 1" (`iz2`). Kalıcı adları ne olsun?
 7. **Şu an kullanılmayan durumlar:** Himaye ve Çürüme'yi hiçbir oyuncu yeteneği vermiyor. Nişan'ı yalnız bir yaratık yeteneği veriyor. Dursun mu?
 8. **Eşsizlerin yükseltme şansı:** 3.11'deki "eşsiz +5, normal +7" kuralı için ayrı bir şans tablosu gerekiyor. Öneri (yalnız hesap, oyunda denenmedi): +2 %70, +3 %50, +4 %35, +5 %25, +6 %15, +7 %10.
-9. **Eşsizlerin düşme şansı:** erken eşsizlerde %1. "Çok nadir" için ne olsun?
+9. **Eşsizlerin düşme şansı:** erken eşsizlerde %1. "Çok nadir" için ne olsun? Eşsiz takıda tek bir parçanın şansı %0,3-0,5, ama 45. seviye ve üstü beylerin her birinden 12-17 ayrı eşsiz takı düşer; herhangi birinin gelme şansı bey başına yaklaşık %4-6 (Yaman'da x4, yaklaşık %16-22). Ayrıca 60 bey nişanı o beyin eşsizini kesin verir (olağan turda 60, Çetin'de 30, Yaman'da 20 bey).
 10. **Eşsiz sayılan 17 silah ve 8 aday (3.11):** gerçekten eşsiz dereceye mi geçecek (3 yan stat, Usta taşı, daha az düşme yeri), yoksa yalnız adı mı değişecek? 8 aday da katılsın mı?
-11. **Denge:** `yaratik_kurallari.json` içindeki tek oyunculu çarpanlar ve `06_DUELLO_EKI.md`, yetenek değişikliklerinden önce ayarlandı. Ölçüm sonuçları `08_DENGE_OLCUMU.md` içinde. Hangi öneriler uygulansın?
+11. **Denge:** `yaratik_kurallari.json` içindeki tek oyunculu çarpanlar ve `06_DUELLO_EKI.md`, yetenek değişikliklerinden önce ayarlandı. Ölçüm sonuçları `08_DENGE_OLCUMU.md` içinde. Hangi öneriler uygulansın? En acil görünen: gizli düello çarpanı Sv 62'den 63'e geçerken sıçrıyor (Alazcı düelloda %24'ten %95'e çıkıyor); düzeltilsin mi?
