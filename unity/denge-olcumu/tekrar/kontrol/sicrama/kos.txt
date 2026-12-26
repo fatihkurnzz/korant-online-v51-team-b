@@ -1,0 +1,17 @@
+s18 DL=18
+s19 DL=19
+s20 DL=20
+s20_zirh DL=20 ZK=1
+s20_dagilim DL=20 PRL=19
+s20_liste DL=20 YET=19
+s20_yetsiz DL=20 YET=18
+s20_carpan DL=20 LVO=19
+s20_hepsi DL=20 ZK=1 PRL=19 YET=19 LVO=19
+s19_carpan DL=19 LVO=20
+s19_yetsiz DL=19 YET=18
+s62 DL=62
+s63 DL=63
+s63_dagilim DL=63 PRL=62
+s63_liste DL=63 YET=62
+s63_carpan DL=63 LVO=62
+s62_carpan DL=62 LVO=63

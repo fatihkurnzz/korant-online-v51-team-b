@@ -18,7 +18,7 @@
 - **Zırh Yaran her donanımda ortalamanın üstünde** (<<ar('yaran')>>).
 - **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi <<h('iyi','sur')>> → <<h('essiz','sur')>> (+10'da <<h('ust','sur')>>), Alazcı <<h('iyi','alaz')>> → <<h('essiz','alaz')>>, Ağu Ustası <<h('iyi','agu')>> → <<h('essiz','agu')>>.
 - **Bunu yapan eşsiz takı değil, eşsiz silah, kalkan ve zırh.** Herkese yalnız eşsiz takı verilince Sur <<h('oe','sur')>>'a düşüyor, sıralama pek değişmiyor.
-- **Denge iki yerde tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı <<s20('iyi',19,'nisanci')>>'den <<s20('iyi',20,'nisanci')>>'e, Ağu <<s20('iyi',19,'agu')>>'ten <<s20('iyi',20,'agu')>>'e; Sv 62'den 63'e geçen Alazcı <<s63(62,'alaz')>>'den <<s63(63,'alaz')>>'e fırlıyor. Eşyalar aynı; sebep gizli düello çarpanlarındaki sıçrama. Hata gibi duruyor.
+- **Denge iki yerde tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı <<s20('iyi',19,'nisanci')>>'den <<s20('iyi',20,'nisanci')>>'e, Ağu <<s20('iyi',19,'agu')>>'ten <<s20('iyi',20,'agu')>>'e; Sv 62'den 63'e geçen Alazcı <<s63(62,'alaz')>>'den <<s63(63,'alaz')>>'e fırlıyor. Sebep gizli düello çarpanlarındaki sıçrama; yeni açılan yetenek değil (aşağıda sınandı). Hata gibi duruyor.
 - **Yeni zayıf takılar sınıf dengesini bozmuyor.** Güçleri de istediğin sırada: Kırık < normal ≈ Eski < Onarılmış < eşsiz.
 - **Son kural değişiklikleri düelloyu biraz dengeledi, Boran'ı biraz zayıflattı** (B, Yeni kurallarla ne değişti).
 - **Yaman'da boş yuva çok şeyi değiştiriyor:** en çok iki zırh ve takı yuvası boş olanlar <<bosk('0–2')>>, beş ve fazlası boş olanlar <<bosk('5 ve fazlası')>> kazandı (B, Zor kipler).
@@ -229,6 +229,32 @@ Kendi seviyesindeki bölümlerde Kırık takı bile yetiyor (<<bp('o0')>>). 10 s
 - **Suikastçı uzmanlıkları kendi silahına bağlı değil.** Sv 26'da ikisi de yayla biraz daha iyi. Sv 65'te ikisi de eşsiz hançer çiftiyle daha iyi: Ağu <<t('agu','hancer_ikili',65)>>'e <<t('agu','yay',65)>>, yaycı Nişancı <<t('nisanci','hancer_ikili',65)>>'a <<t('nisanci','yay',65)>>.
 - **Şifacı'da kalkan genelde iki topuzdan iyi.**
 - **Büyücü'de silah çok az fark ettiriyor:** Alazcı'da eşsiz asa, başlangıç asasına (Meşe Asa +7) Sv 65'te yalnız <<tf()>> puan ekliyor. Eşsizin Büyücü'ye az yaramasının sebebi bu.
+
+## Ani sıçramaların sebebi: yetenek mi, çarpan mı?
+
+Sv 19, 20, 62 ve 63'te her seferinde tek bir etken bir önceki seviyenin hâline çevrildi. İyi normal donanım, uzmanlık başına 84 düello, ±11 puan.
+
+<!--orta=50-->
+|  | Nişancı | Ağu |
+|---|---|---|
+| Sv 19 | %10 | %18 |
+| Sv 20 | %81 | %95 |
+| Sv 20, yeni yetenek hiç açılmamış | %86 | %90 |
+| Sv 20, zırh Sv 19'daki gibi | %83 | %96 |
+| Sv 20, nitelik dağılımı Sv 19'daki gibi | %75 | %81 |
+| Sv 20, gizli çarpan Sv 19'un çarpanı | %20 | %26 |
+| Sv 19, gizli çarpan Sv 20'nin çarpanı | %82 | %87 |
+
+|  | Alazcı |
+|---|---|
+| Sv 62 | %27 |
+| Sv 63 | %95 |
+| Sv 63, gizli çarpan Sv 62'nin çarpanı | %30 |
+| Sv 62, gizli çarpan Sv 63'ün çarpanı | %94 |
+
+- **Sebep çarpan.** 20 yetenek puanı isteyen yetenekler (Çoklu Atış, Delip Geçme) aslında Sv 19'da açılıyor ve orada sıçrama yok. Sv 63'te yeni yetenek açılmıyor.
+- **Sv 20'nin yeri belli:** düelloda Sv 20'nin altında hançer yetenekleri 0,43–0,45, yay yetenekleri 0,5 ile çarpılıyor. Bu indirim Sv 20'de bir anda kalkıyor (`Kurallar_battle.cs`, `z1044_factors`). Bütün düello çarpanlarıyla birlikte Ağu'nun temel hançer vuruşları 0,81 kattan 2,75 kata çıkıyor.
+- **Sv 63'ün yeri:** uzmanlık çifti tablosu. Alazcı Sv 62'de rakiplerine 0,68–0,94, Sv 63'te 1,00–1,17 kat vuruyor.
 
 ## Önerilerim
 
