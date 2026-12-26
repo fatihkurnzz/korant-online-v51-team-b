@@ -41,6 +41,7 @@ if __name__=='__main__':
     for b in('iyi','essiz','ust'): X['PVP_'+b]=pvpt(b)
     X['MAT_iyi']=mat('iyi',GEC); X['MAT_essiz']=mat('essiz',GEC)
     X['SICRAMA']=tb(['İyi normal donanım','Sv 60','Sv 61','Sv 62','Sv 63','Sv 64','Sv 65'],[[ACK[y]]+[y100(ort(W,['iyi'],[s],y,Y)) for s in(60,61,62,63,64,65)] for y in Y])
+    S2=dd(lambda:[0,0]); coz('dnpvp_s20',S2); X['SIC20']=tb(['','İyi normal Sv 19','İyi normal Sv 20','Eşsiz +5 Sv 19','Eşsiz +5 Sv 20'],[[ACK[y]]+[y100(ort(S2,[b],[v],y,Y)) for b in('iyi','essiz') for v in(19,20)] for y in Y])
     X['CARPAN']=tb(['','İyi normal','İyi normal, çarpan kapalı','Eşsiz +5','Eşsiz +5, çarpan kapalı'],[[ACK[y]]+[y100(ort(t,[b],SV,y,Y)) for b in('iyi','essiz') for t in(K,Dz)] for y in Y])
     X['PARCA']=tb(['Rakipten farkı','Hepsi','Sv 10','Sv 26','Sv 46','Sv 56','Sv 65'],[[ad]+[R(n,b,k) for k in('hep',10,26,46,56,65)] for ad,n,b in(('Yalnız takı eşsiz +2','dnfark_parca','etaki'),('Yalnız silah eşsiz +5','dnfark_parca','esilah'),('Hepsi eşsiz +5','dnfark','essiz'),('Hepsi normal +10, takı +3','dnfark','normal10'),('Bir basamak geride (Nadir +5, takı +1)','dnfark','orta'))]+[['Yalnız zırh eşsiz +5','· ','·','·','·',R('dnfark_parca','ezirh',56),R('dnfark_parca','ezirh',65)]])
     X['N10E']=R('dnfark_n10e','normal10','hep')
