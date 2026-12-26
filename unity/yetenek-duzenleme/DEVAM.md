@@ -6,8 +6,8 @@
 ## Klasör
 - `sayfa/` düzenleme sayfasının kaynağı.
 - `duzenlemeler.json` kullanıcının sayfada yaptığı yetenek değişiklikleri (koleksiyon `beceriler`; `sil:true` = silinecek).
-- `oyun/degisiklik.patch` Unity projesine işlenen 43 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
-- `oyun/degisen_dosyalar.tar.xz` aynı 43 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
+- `oyun/degisiklik.patch` Unity projesine işlenen 44 dosyalık değişiklik. Taban: Korant 1.4.0 (15), Unity Cloud `/main/devam-22aralik`, sürüm 69. Proje kökünde `git apply degisiklik.patch` (resimler de içinde).
+- `oyun/degisen_dosyalar.tar.xz` aynı 44 dosyanın son hâli; `oyun/dosyalar.json` önceki ve sonraki SHA-256 değerleri.
 - `arac/` döküm, savaş ölçümü ve sayfa denetimi. Geçici klasör yolları içerir, yeni ortamda düzeltilir.
 
 ## Oyuna işlenenler
@@ -27,6 +27,7 @@
 14. Dirilt etkisi mana da verebilir (`revive` içinde `mp`). Bekleme süreleri ölüyken durur; canlanan aynı tur oynayamaz (Sancak Savaşı dahil) ve vurulabilir. Resurrection yalnız sayfa kaydındadır (`yeni_resurrection`, Kara Rün); oyuna aktarmada eklenecek.
 15. Hasar etkisi kendi türünü alabilir (`sc`: atk fiziksel, mag büyü). Asa Vuruşu: 0,7 büyü + 1,4 fiziksel. Sayfa kaydında ilk vuruş Buz elementli (kullanıcı seçti).
 16. Yeni durumlar `fireRes` Ateş Direnci ve `boltRes` Yıldırım Direnci (`p` = direnç; 20 direnç o elementin hasarını %7 azaltır, doğrusal: 50 → %17,5, 80 → %28; Yıldırım Direnci yıldırım yeteneklerinin kilitleme şansını da aynı oranda düşürür, %5 → %4,65). Eşya direncinin %40 sınırına girmez, eşyadan sonra kalan hasara işler; silah alevi/şimşeği de kesilir. Aynı durum yeniden verilirse büyük olan kalır, toplanmaz. Otomatik savaş, rakipte o element yoksa kullanmaz. Büyücü yetenekleri (6/24/48 puan, 20/50/80) yalnız sayfa kaydındadır (`yeni_atesdirenc1-3`, `yeni_yildirimdirenc1-3`).
+17. Eşyadaki ateş, buz, yıldırım, zehir ve büyü direnci artık puan: ekranda "20" yazar (yüzde işareti yok), savaşa girerken 20 puan = %7 olarak çevrilir (`EsyaDirenci`, `gearRes`), azalma tavanı %40. Oyuncu karakterinde eşyadan gelen yıldırım direnci yıldırımla kilitlenme şansını da düşürür. Silah savunmaları, delme ve `ccRes` yüzde kaldı; yaratık dirençleri ve pasif `elRes` değişmedi.
 
 ## Henüz oyuna işlenmeyenler
 `duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik, Sıyrılma, Zihin Bulandırma ve Asa Vuruşu dışında). Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
