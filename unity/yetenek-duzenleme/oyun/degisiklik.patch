@@ -135,6 +135,39 @@ index f0a6fe0..d07c35b 100644
  ";
  
          public readonly struct Satir
+diff --git a/Assets/Scripts/Arayuz/Cekirdek/Saf/DokunmaSesi.cs b/Assets/Scripts/Arayuz/Cekirdek/Saf/DokunmaSesi.cs
+index dd379af..aa88f46 100644
+--- a/Assets/Scripts/Arayuz/Cekirdek/Saf/DokunmaSesi.cs
++++ b/Assets/Scripts/Arayuz/Cekirdek/Saf/DokunmaSesi.cs
+@@ -26,13 +26,13 @@ namespace Korant.Arayuz
+             "hall"=>"hub.hall", "clanhq"=>"ui.horn", "monument"=>"hub.stone", _=>"hub.knock"
+         };
+ 
+-        /// <summary>Örs sonucunun ardından gelen işaretler ve bekleme süreleri: +7 parıltı, +10 ustalık, büyük başarıda ve kırılmada ırkın imzası.</summary>
++        /// <summary>Örs sonucunun ardından gelen işaretler ve bekleme süreleri: +7 parıltı, en yüksek artıda (+9) ustalık, büyük başarıda ve kırılmada ırkın imzası.</summary>
+         public static (string ad,float sonra)[] OrsEki(string sonuc,int plus,bool kragmir)
+         {
+             string irk=kragmir?"id.ocak":"id.sancak";
+             if(sonuc=="break") return new[]{(irk,.7f)};
+             if(sonuc!="ok" || plus<7) return Array.Empty<(string,float)>();
+-            if(plus>=10) return new[]{("anvil.sparkle",.25f),("id.plus10",.5f),(irk,1.6f)};
++            if(plus>=9) return new[]{("anvil.sparkle",.25f),("id.plus10",.5f),(irk,1.6f)};
+             return plus>=8?new[]{("anvil.sparkle",.25f),(irk,.9f)}:new[]{("anvil.sparkle",.25f)};
+         }
+ 
+diff --git a/Assets/Scripts/Arayuz/Cekirdek/Saf/GorselSes.cs b/Assets/Scripts/Arayuz/Cekirdek/Saf/GorselSes.cs
+index 6047371..ec5ce15 100644
+--- a/Assets/Scripts/Arayuz/Cekirdek/Saf/GorselSes.cs
++++ b/Assets/Scripts/Arayuz/Cekirdek/Saf/GorselSes.cs
+@@ -57,7 +57,7 @@ namespace Korant.Arayuz
+         public static string Karsilik(string ad)=>ad switch {
+             "anvil.ok"=>"Örs başarılı", "anvil.fail"=>"Örs başarısız",
+             "anvil.drop" or "anvil.break"=>"Örs · Seviye düştü",
+-            "anvil.safe"=>"Örs · Muska korudu", "id.plus10"=>"Örs · +10 oldu!",
++            "anvil.safe"=>"Örs · Muska korudu", "id.plus10"=>"Örs · +9 oldu!",
+             "bt.boss"=>"Boss geliyor", "bt.wave"=>"Yeni dalga", "bt.enrage"=>"Boss öfkelendi",
+             "bt.victory"=>"Zafer", "bt.defeat"=>"Yenilgi", "id.siege"=>"Kuşatma borusu",
+             "id.ocak"=>"Ork davulu", "id.sancak"=>"İnsan borusu",
 diff --git a/Assets/Scripts/Motor/BeceriAdlari.cs b/Assets/Scripts/Motor/BeceriAdlari.cs
 index 13bdba9..dc032dc 100644
 --- a/Assets/Scripts/Motor/BeceriAdlari.cs
@@ -247,16 +280,18 @@ index e4cd0ed..4782065 100644
          static readonly Dictionary<string,string[]> siradan=new Dictionary<string,string[]>(StringComparer.Ordinal)
          {
 diff --git a/Assets/Scripts/Motor/EsyaKatalogu.cs b/Assets/Scripts/Motor/EsyaKatalogu.cs
-index 6077a2c..9450984 100644
+index 6077a2c..5ddc2c7 100644
 --- a/Assets/Scripts/Motor/EsyaKatalogu.cs
 +++ b/Assets/Scripts/Motor/EsyaKatalogu.cs
-@@ -218,6 +218,9 @@ namespace Korant.Motor
+@@ -218,6 +218,11 @@ namespace Korant.Motor
  
          /// <summary>Takının artı sınırı (kullanıcı kararı, 25.12). Eski kayıttaki fazlası açılışta buna iner; değer hesabı da bunu aşmaz.</summary>
          internal const int TakiArtiSiniri=3;
-+        /// <summary>Zırhın artı sınırı (kullanıcı kararı, 26.12): miğfer, göğüslük, bacaklık, eldiven, çizme. Silah ve kalkan +10'da kalır. Eski kayıttaki fazlası açılışta buna iner; değer hesabı da bunu aşmaz.</summary>
-+        internal const int ZirhArtiSiniri=8;
-+        internal static bool ZirhMi(string b)=>b!=null && (b.StartsWith("a:",StringComparison.Ordinal) || b.StartsWith("u:set",StringComparison.Ordinal));
++        /// <summary>Silah, kalkan ve zırhın artı sınırı (kullanıcı kararı, 26.12). Eski kayıttaki fazlası açılışta buna iner; değer hesabı da bunu aşmaz.</summary>
++        internal const int ArtiSiniri=9;
++        /// <summary>Eşya kimliğinin en çok artısı; kimlik eşyaya ait değilse 0.</summary>
++        internal static int EnCokArti(string b)
++            => b==null || b.Length<3 || b[1]!=':' || "wsauj".IndexOf(b[0])<0 ? 0 : TakiMi(b) ? TakiArtiSiniri : ArtiSiniri;
          static readonly System.Text.RegularExpressions.Regex fazlaArti=new System.Text.RegularExpressions.Regex("p\\\\*\":(?:[4-9]|[1-9][0-9])",System.Text.RegularExpressions.RegexOptions.CultureInvariant);
  
          static bool EskiVar(string metin)
@@ -305,6 +340,19 @@ index a6ea7c7..b10d86f 100644
              z3488_agac = (Olur(Oku(z3482_s, "path")) ? Oku(Oku(_paths_PATHS, Oku(z3482_s, "path")), "tree") : Oku(z3482_s, "tree"));
              if (Olur(z3488_agac))
              {
+diff --git a/Assets/Scripts/Motor/Kurallar_anagorev.cs b/Assets/Scripts/Motor/Kurallar_anagorev.cs
+index bf21360..6f0fbcd 100644
+--- a/Assets/Scripts/Motor/Kurallar_anagorev.cs
++++ b/Assets/Scripts/Motor/Kurallar_anagorev.cs
+@@ -281,7 +281,7 @@ namespace Korant.Motor
+         void Kur_anagorev_1()
+         {
+             // anagorev · 82
+-            Yurut(Yontem(_anagorev_MQ, "push", Cagir(_anagorev_N, D("m25"), D(7d), D("a"), D("Küldeki Ayak İzleri"), D("Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş."), D(1d), Cagir(_anagorev_hasStage, D("2-5")), Dizi(Kayit("t", D("akce"), "n", D(3000d))), D("gate"), Dizi(D("m12"), D("m13"))), Cagir(_anagorev_N, D("m26"), D(7d), D("b"), D("Sessiz Kılıçlar"), D("Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir."), D(100d), Cagir(_anagorev_A, D("kills")), Dizi(Kayit("t", D("energy"), "n", D(40d))), D("gate"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m27"), D(7d), D("c"), D("Demiri Bile"), D("Gölgelere karşı silahın keskin olsun: bir eşyayı +6 yap."), D(6d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("stone"), "g", D(1d), "n", D(2d))), D("anvil"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m28"), D(7d), D("d"), D("Cübbenin Sahibi"), D("Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür."), D(1d), Cagir(_anagorev_hasStage, D("2-15")), Dizi(Kayit("t", D("yakut"), "n", D(25d))), D("gate"), Dizi(D("m25"), D("m26"), D("m17"))), Cagir(_anagorev_N, D("m29"), D(8d), D("a"), D("Şamanın Çağrısı"), D("Yashka seni bekliyor: seviyeni 25’e çıkar."), D(25d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(4000d))), D("gate"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m30"), D(8d), D("b"), D("Kemik Fal"), D("Yashka’nın falı için 3 farklı Boss türü yen."), D(3d), Cagir(_anagorev_A, D("bosskind")), Dizi(Kayit("t", D("stone"), "g", D(1d), "n", D(2d))), D("gate"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m31"), D(8d), D("c"), D("Derinden Gelen Ses"), D("Avcı Seferi’nde 10 adımı tamamla; ses aşağıdan geliyor."), D(10d), Cagir(_anagorev_A, D("well")), Dizi(Kayit("t", D("energy"), "n", D(50d))), D("dungeons"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m32"), D(8d), D("d"), D("Kehanetin Kapısı"), D("Destan IV — Sözün Bedeli bölümünü tamamla."), D(1d), Cagir(_anagorev_destanDone, D(4d)), Dizi(Kayit("t", D("yakut"), "n", D(40d))), D("destan"), Dizi(D("m24"))), Cagir(_anagorev_N, D("m33"), D(9d), D("a"), D("Kızıl Bahar’a Adım"), D("İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("3-1")), Dizi(Kayit("t", D("akce"), "n", D(6000d))), D("gate"), Dizi(D("m24"))), Cagir(_anagorev_N, D("m34"), D(9d), D("b"), D("Meydanın Tozu"), D("Meydan’da 10 zafer kazan; ordunun gözü sende."), D(10d), Cagir(_anagorev_A, D("awins")), Dizi(Kayit("t", D("san"), "n", D(200d))), D("meydan"), Dizi(D("m33"))), Cagir(_anagorev_N, D("m35"), D(9d), D("c"), D("Kırık Mızraklar"), D("Toplam 20 eşya parçala ya da sat."), D(20d), Cagir(_anagorev_A, D("break")), Dizi(Kayit("t", D("akce"), "n", D(5000d))), D("anvil"), Dizi(D("m33"))), Cagir(_anagorev_N, D("m36"), D(9d), D("d"), D("Bahar Komutanı"), D("Kızıl Bahar Meydanı’nın 10. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("3-10")), Dizi(Kayit("t", D("yakut"), "n", D(40d))), D("gate"), Dizi(D("m33"))), Cagir(_anagorev_N, D("m37"), D(10d), D("a"), D("Çatlak Dikilitaş"), D("Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar."), D(40d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(8000d))), D("gate"), Dizi(D("m24"))), Cagir(_anagorev_N, D("m38"), D(10d), D("b"), D("Yemin Pazarı’nda Fısıltı"), D("Pazar’da 5 eşya sat; tüccarlar söylentileri satar."), D(5d), Cagir(_anagorev_A, D("sold")), Dizi(Kayit("t", D("energy"), "n", D(50d))), D("market"), Dizi(D("m36"))), Cagir(_anagorev_N, D("m39"), D(10d), D("c"), D("Mühürlerin Ardı"), D("Mühürlü Oda’yı 3 kez kazan."), D(3d), Cagir(_anagorev_A, D("seal")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(1d))), D("dungeons"), Dizi(D("m36"))), Cagir(_anagorev_N, D("m40"), D(10d), D("d"), D("Barışın Bekçisi"), D("Kızıl Bahar Meydanı’nın 20. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("3-20")), Dizi(Kayit("t", D("yakut"), "n", D(50d))), D("gate"), Dizi(D("m36"))), Cagir(_anagorev_N, D("m41"), D(11d), D("a"), D("Taht Salonu"), D("Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir."), D(1d), Cagir(_anagorev_zoneDone, D(3d)), Dizi(Kayit("t", D("yakut"), "n", D(60d))), D("gate"), Dizi(D("m40"))), Cagir(_anagorev_N, D("m42"), D(11d), D("b"), D("Kralın Kılıcı"), D("Krala layık ol: bir eşyayı +7 yap."), D(7d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(1d))), D("anvil"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m43"), D(11d), D("c"), D("Kızıl Bahar’ın Ardından"), D("Destan VI — Kızıl Bahar bölümünü tamamla."), D(1d), Cagir(_anagorev_destanDone, D(6d)), Dizi(Kayit("t", D("akce"), "n", D(10000d))), D("destan"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m44"), D(11d), D("d"), D("Buyruk"), D("Seviyeni 50’ye çıkar; buyruk seni Sisli Çukur’a yollar."), D(50d), _anagorev_lvl, Dizi(Kayit("t", D("yakut"), "n", D(60d))), D("gate"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m45"), D(12d), D("a"), D("Sisin Eşiği"), D("Sisli Çukur’un 1. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-1")), Dizi(Kayit("t", D("akce"), "n", D(12000d))), D("gate"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m46"), D(12d), D("b"), D("Kemik Yığını"), D("Toplam 250 düşman devir; çukur dolu."), D(250d), Cagir(_anagorev_A, D("kills")), Dizi(Kayit("t", D("energy"), "n", D(60d))), D("gate"), Dizi(D("m45"))), Cagir(_anagorev_N, D("m47"), D(12d), D("c"), D("Yerin Dibi"), D("Yeraltı Ocağı’nda 25. kata in."), D(25d), Cagir(_anagorev_A, D("depth")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(2d))), D("dungeons"), Dizi(D("m45"))), Cagir(_anagorev_N, D("m48"), D(12d), D("d"), D("Ateşsiz Kazanın Kokusu"), D("Sisli Çukur’un 8. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-8")), Dizi(Kayit("t", D("yakut"), "n", D(70d))), D("gate"), Dizi(D("m45"), D("m46"))), Cagir(_anagorev_N, D("m49"), D(13d), D("a"), D("Tarikatın Kapısı"), D("Seviyeni 58’e çıkar; tarikat güçlüye kapı açar."), D(58d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(15000d))), D("gate"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m50"), D(13d), D("b"), D("Gri Cübbeler"), D("Sisli Çukur’un 14. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-14")), Dizi(Kayit("t", D("yakut"), "n", D(70d))), D("gate"), Dizi(D("m48"))), Cagir(_anagorev_N, D("m51"), D(13d), D("c"), D("Nadide Sandık"), D("Bir Eşsiz eşyaya sahip ol."), D(1d), Cagir(_anagorev_A, D("uniq")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(2d))), D("gate"), Dizi(D("m48"))), Cagir(_anagorev_N, D("m52"), D(13d), D("d"), D("Kazanın Bekçisi"), D("Sisli Çukur’un 20. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-20")), Dizi(Kayit("t", D("yakut"), "n", D(80d))), D("gate"), Dizi(D("m50"))), Cagir(_anagorev_N, D("m53"), D(14d), D("a"), D("Mareşalin Gölgesi"), D("Seviyeni 62’ye çıkar."), D(62d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(20000d))), D("gate"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m54"), D(14d), D("b"), D("Usta Demirci"), D("Bir eşyayı +8 yap."), D(8d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(3d))), D("anvil"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m55"), D(14d), D("c"), D("Meydan Ustası"), D("Meydan’da 50 zafer kazan."), D(50d), Cagir(_anagorev_A, D("awins")), Dizi(Kayit("t", D("san"), "n", D(400d))), D("meydan"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m56"), D(14d), D("d"), D("Adsız"), D("Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan."), D(1d), Cagir(_anagorev_zoneDone, D(4d)), Dizi(Kayit("t", D("yakut"), "n", D(120d))), D("gate"), Dizi(D("m52"), D("m05"), D("m13"), D("m17"), D("m26"), D("m46"))), Cagir(_anagorev_N, D("m57"), D(15d), D("a"), D("Külden Doğan"), D("Azami seviyeye (65) ulaş."), D(65d), _anagorev_lvl, Dizi(Kayit("t", D("yakut"), "n", D(100d))), D("gate"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m58"), D(15d), D("b"), D("Mühür Efendisi"), D("Mühürlü Oda’yı 10 kez kazan."), D(10d), Cagir(_anagorev_A, D("seal")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(3d))), D("dungeons"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m59"), D(15d), D("c"), D("Bilge Gezgin"), D("Ansiklopedide 25 kayıt aç."), D(25d), Cagir(_anagorev_A, D("codex")), Dizi(Kayit("t", D("akce"), "n", D(30000d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m60"), D(15d), D("d"), D("Diyar Fatihi"), D("Normal bölge aşamalarından toplam 150 yıldız kazan."), D(150d), Cagir(_anagorev_A, D("stars")), Dizi(Kayit("t", D("yakut"), "n", D(120d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m61"), D(16d), D("a"), D("Beş Yüz Kesen"), D("Toplam 500 düşman devir."), D(500d), Cagir(_anagorev_A, D("kills")), Dizi(Kayit("t", D("energy"), "n", D(100d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m62"), D(16d), D("b"), D("Hazine Bekçisi"), D("Aynı anda 5 farklı Eşsiz eşyaya sahip ol."), D(5d), Cagir(_anagorev_A, D("uniq")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(4d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m63"), D(16d), D("c"), D("Derin Yürüyen"), D("Yeraltı Ocağı’nda 50. kata in."), D(50d), Cagir(_anagorev_A, D("depth")), Dizi(Kayit("t", D("yakut"), "n", D(100d))), D("dungeons"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m64"), D(16d), D("d"), D("Taşa Kazınan Ad"), D("Bir eşyayı +10 yap; adın Taş Yemini’ne kazınsın."), D(10d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("yakut"), "n", D(200d)), Kayit("t", D("stone"), "g", D(2d), "n", D(5d))), D("anvil"), Dizi(D("m56")))));
++            Yurut(Yontem(_anagorev_MQ, "push", Cagir(_anagorev_N, D("m25"), D(7d), D("a"), D("Küldeki Ayak İzleri"), D("Sınır karakolunun izcileri gri cübbeli gölgeler görmüş. Kül Geçidi’nin 5. aşamasına ulaş."), D(1d), Cagir(_anagorev_hasStage, D("2-5")), Dizi(Kayit("t", D("akce"), "n", D(3000d))), D("gate"), Dizi(D("m12"), D("m13"))), Cagir(_anagorev_N, D("m26"), D(7d), D("b"), D("Sessiz Kılıçlar"), D("Gölgelerin peşindeki yaratıkları sustur: toplam 100 düşman devir."), D(100d), Cagir(_anagorev_A, D("kills")), Dizi(Kayit("t", D("energy"), "n", D(40d))), D("gate"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m27"), D(7d), D("c"), D("Demiri Bile"), D("Gölgelere karşı silahın keskin olsun: bir eşyayı +6 yap."), D(6d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("stone"), "g", D(1d), "n", D(2d))), D("anvil"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m28"), D(7d), D("d"), D("Cübbenin Sahibi"), D("Kül Geçidi’nin 15. aşamasını geç; cübbelilerin izini sür."), D(1d), Cagir(_anagorev_hasStage, D("2-15")), Dizi(Kayit("t", D("yakut"), "n", D(25d))), D("gate"), Dizi(D("m25"), D("m26"), D("m17"))), Cagir(_anagorev_N, D("m29"), D(8d), D("a"), D("Şamanın Çağrısı"), D("Yashka seni bekliyor: seviyeni 25’e çıkar."), D(25d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(4000d))), D("gate"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m30"), D(8d), D("b"), D("Kemik Fal"), D("Yashka’nın falı için 3 farklı Boss türü yen."), D(3d), Cagir(_anagorev_A, D("bosskind")), Dizi(Kayit("t", D("stone"), "g", D(1d), "n", D(2d))), D("gate"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m31"), D(8d), D("c"), D("Derinden Gelen Ses"), D("Avcı Seferi’nde 10 adımı tamamla; ses aşağıdan geliyor."), D(10d), Cagir(_anagorev_A, D("well")), Dizi(Kayit("t", D("energy"), "n", D(50d))), D("dungeons"), Dizi(D("m25"))), Cagir(_anagorev_N, D("m32"), D(8d), D("d"), D("Kehanetin Kapısı"), D("Destan IV — Sözün Bedeli bölümünü tamamla."), D(1d), Cagir(_anagorev_destanDone, D(4d)), Dizi(Kayit("t", D("yakut"), "n", D(40d))), D("destan"), Dizi(D("m24"))), Cagir(_anagorev_N, D("m33"), D(9d), D("a"), D("Kızıl Bahar’a Adım"), D("İki ordunun çarpıştığı meydana gir: Kızıl Bahar Meydanı’nın 1. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("3-1")), Dizi(Kayit("t", D("akce"), "n", D(6000d))), D("gate"), Dizi(D("m24"))), Cagir(_anagorev_N, D("m34"), D(9d), D("b"), D("Meydanın Tozu"), D("Meydan’da 10 zafer kazan; ordunun gözü sende."), D(10d), Cagir(_anagorev_A, D("awins")), Dizi(Kayit("t", D("san"), "n", D(200d))), D("meydan"), Dizi(D("m33"))), Cagir(_anagorev_N, D("m35"), D(9d), D("c"), D("Kırık Mızraklar"), D("Toplam 20 eşya parçala ya da sat."), D(20d), Cagir(_anagorev_A, D("break")), Dizi(Kayit("t", D("akce"), "n", D(5000d))), D("anvil"), Dizi(D("m33"))), Cagir(_anagorev_N, D("m36"), D(9d), D("d"), D("Bahar Komutanı"), D("Kızıl Bahar Meydanı’nın 10. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("3-10")), Dizi(Kayit("t", D("yakut"), "n", D(40d))), D("gate"), Dizi(D("m33"))), Cagir(_anagorev_N, D("m37"), D(10d), D("a"), D("Çatlak Dikilitaş"), D("Kızıl Ay gecesi yarılan Taş Yemini’nin sırrı seni bekliyor: seviyeni 40’a çıkar."), D(40d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(8000d))), D("gate"), Dizi(D("m24"))), Cagir(_anagorev_N, D("m38"), D(10d), D("b"), D("Yemin Pazarı’nda Fısıltı"), D("Pazar’da 5 eşya sat; tüccarlar söylentileri satar."), D(5d), Cagir(_anagorev_A, D("sold")), Dizi(Kayit("t", D("energy"), "n", D(50d))), D("market"), Dizi(D("m36"))), Cagir(_anagorev_N, D("m39"), D(10d), D("c"), D("Mühürlerin Ardı"), D("Mühürlü Oda’yı 3 kez kazan."), D(3d), Cagir(_anagorev_A, D("seal")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(1d))), D("dungeons"), Dizi(D("m36"))), Cagir(_anagorev_N, D("m40"), D(10d), D("d"), D("Barışın Bekçisi"), D("Kızıl Bahar Meydanı’nın 20. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("3-20")), Dizi(Kayit("t", D("yakut"), "n", D(50d))), D("gate"), Dizi(D("m36"))), Cagir(_anagorev_N, D("m41"), D(11d), D("a"), D("Taht Salonu"), D("Kral seni huzuruna çağırıyor: Kızıl Bahar Meydanı’nı bitir."), D(1d), Cagir(_anagorev_zoneDone, D(3d)), Dizi(Kayit("t", D("yakut"), "n", D(60d))), D("gate"), Dizi(D("m40"))), Cagir(_anagorev_N, D("m42"), D(11d), D("b"), D("Kralın Kılıcı"), D("Krala layık ol: bir eşyayı +7 yap."), D(7d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(1d))), D("anvil"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m43"), D(11d), D("c"), D("Kızıl Bahar’ın Ardından"), D("Destan VI — Kızıl Bahar bölümünü tamamla."), D(1d), Cagir(_anagorev_destanDone, D(6d)), Dizi(Kayit("t", D("akce"), "n", D(10000d))), D("destan"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m44"), D(11d), D("d"), D("Buyruk"), D("Seviyeni 50’ye çıkar; buyruk seni Sisli Çukur’a yollar."), D(50d), _anagorev_lvl, Dizi(Kayit("t", D("yakut"), "n", D(60d))), D("gate"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m45"), D(12d), D("a"), D("Sisin Eşiği"), D("Sisli Çukur’un 1. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-1")), Dizi(Kayit("t", D("akce"), "n", D(12000d))), D("gate"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m46"), D(12d), D("b"), D("Kemik Yığını"), D("Toplam 250 düşman devir; çukur dolu."), D(250d), Cagir(_anagorev_A, D("kills")), Dizi(Kayit("t", D("energy"), "n", D(60d))), D("gate"), Dizi(D("m45"))), Cagir(_anagorev_N, D("m47"), D(12d), D("c"), D("Yerin Dibi"), D("Yeraltı Ocağı’nda 25. kata in."), D(25d), Cagir(_anagorev_A, D("depth")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(2d))), D("dungeons"), Dizi(D("m45"))), Cagir(_anagorev_N, D("m48"), D(12d), D("d"), D("Ateşsiz Kazanın Kokusu"), D("Sisli Çukur’un 8. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-8")), Dizi(Kayit("t", D("yakut"), "n", D(70d))), D("gate"), Dizi(D("m45"), D("m46"))), Cagir(_anagorev_N, D("m49"), D(13d), D("a"), D("Tarikatın Kapısı"), D("Seviyeni 58’e çıkar; tarikat güçlüye kapı açar."), D(58d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(15000d))), D("gate"), Dizi(D("m41"))), Cagir(_anagorev_N, D("m50"), D(13d), D("b"), D("Gri Cübbeler"), D("Sisli Çukur’un 14. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-14")), Dizi(Kayit("t", D("yakut"), "n", D(70d))), D("gate"), Dizi(D("m48"))), Cagir(_anagorev_N, D("m51"), D(13d), D("c"), D("Nadide Sandık"), D("Bir Eşsiz eşyaya sahip ol."), D(1d), Cagir(_anagorev_A, D("uniq")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(2d))), D("gate"), Dizi(D("m48"))), Cagir(_anagorev_N, D("m52"), D(13d), D("d"), D("Kazanın Bekçisi"), D("Sisli Çukur’un 20. aşamasını geç."), D(1d), Cagir(_anagorev_hasStage, D("4-20")), Dizi(Kayit("t", D("yakut"), "n", D(80d))), D("gate"), Dizi(D("m50"))), Cagir(_anagorev_N, D("m53"), D(14d), D("a"), D("Mareşalin Gölgesi"), D("Seviyeni 62’ye çıkar."), D(62d), _anagorev_lvl, Dizi(Kayit("t", D("akce"), "n", D(20000d))), D("gate"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m54"), D(14d), D("b"), D("Usta Demirci"), D("Bir eşyayı +8 yap."), D(8d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(3d))), D("anvil"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m55"), D(14d), D("c"), D("Meydan Ustası"), D("Meydan’da 50 zafer kazan."), D(50d), Cagir(_anagorev_A, D("awins")), Dizi(Kayit("t", D("san"), "n", D(400d))), D("meydan"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m56"), D(14d), D("d"), D("Adsız"), D("Sisli Çukur’u bitir: 25. aşamadaki Adsız karşılaşmasını kazan."), D(1d), Cagir(_anagorev_zoneDone, D(4d)), Dizi(Kayit("t", D("yakut"), "n", D(120d))), D("gate"), Dizi(D("m52"), D("m05"), D("m13"), D("m17"), D("m26"), D("m46"))), Cagir(_anagorev_N, D("m57"), D(15d), D("a"), D("Külden Doğan"), D("Azami seviyeye (65) ulaş."), D(65d), _anagorev_lvl, Dizi(Kayit("t", D("yakut"), "n", D(100d))), D("gate"), Dizi(D("m52"))), Cagir(_anagorev_N, D("m58"), D(15d), D("b"), D("Mühür Efendisi"), D("Mühürlü Oda’yı 10 kez kazan."), D(10d), Cagir(_anagorev_A, D("seal")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(3d))), D("dungeons"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m59"), D(15d), D("c"), D("Bilge Gezgin"), D("Ansiklopedide 25 kayıt aç."), D(25d), Cagir(_anagorev_A, D("codex")), Dizi(Kayit("t", D("akce"), "n", D(30000d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m60"), D(15d), D("d"), D("Diyar Fatihi"), D("Normal bölge aşamalarından toplam 150 yıldız kazan."), D(150d), Cagir(_anagorev_A, D("stars")), Dizi(Kayit("t", D("yakut"), "n", D(120d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m61"), D(16d), D("a"), D("Beş Yüz Kesen"), D("Toplam 500 düşman devir."), D(500d), Cagir(_anagorev_A, D("kills")), Dizi(Kayit("t", D("energy"), "n", D(100d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m62"), D(16d), D("b"), D("Hazine Bekçisi"), D("Aynı anda 5 farklı Eşsiz eşyaya sahip ol."), D(5d), Cagir(_anagorev_A, D("uniq")), Dizi(Kayit("t", D("stone"), "g", D(2d), "n", D(4d))), D("gate"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m63"), D(16d), D("c"), D("Derin Yürüyen"), D("Yeraltı Ocağı’nda 50. kata in."), D(50d), Cagir(_anagorev_A, D("depth")), Dizi(Kayit("t", D("yakut"), "n", D(100d))), D("dungeons"), Dizi(D("m56"))), Cagir(_anagorev_N, D("m64"), D(16d), D("d"), D("Taşa Kazınan Ad"), D("Bir eşyayı +9 yap; adın Taş Yemini’ne kazınsın."), D(9d), Cagir(_anagorev_A, D("plus")), Dizi(Kayit("t", D("yakut"), "n", D(200d)), Kayit("t", D("stone"), "g", D(2d), "n", D(5d))), D("anvil"), Dizi(D("m56")))));
+             // anagorev · 133
+             _anagorev_MQ_GROUPS = Veri_anagorev_MQ_GROUPS_2();
+             // anagorev · 134
 diff --git a/Assets/Scripts/Motor/Kurallar_battle.cs b/Assets/Scripts/Motor/Kurallar_battle.cs
 index 07372c4..51a94c5 100644
 --- a/Assets/Scripts/Motor/Kurallar_battle.cs
@@ -659,18 +707,18 @@ index 71d08aa..ef7d084 100644
      }
  }
 diff --git a/Assets/Scripts/Motor/Kurallar_items.cs b/Assets/Scripts/Motor/Kurallar_items.cs
-index 7ffc799..6396484 100644
+index 7ffc799..db9f4cc 100644
 --- a/Assets/Scripts/Motor/Kurallar_items.cs
 +++ b/Assets/Scripts/Motor/Kurallar_items.cs
-@@ -993,7 +993,7 @@ namespace Korant.Motor
-             {
-                 V z318_it = Yok;
-                 z318_it = Girdi(z317_girdi, 0);
--                return Yedek(Varsa(Oku(_items_SPECIAL, Varsa(z318_it, z319_varsa => Oku(z319_varsa, "b"))), z320_varsa => Oku(z320_varsa, "maxP")), ()=>_items_MAX_PLUS);
-+                return Yedek(Varsa(Oku(_items_SPECIAL, Varsa(z318_it, z319_varsa => Oku(z319_varsa, "b"))), z320_varsa => Oku(z320_varsa, "maxP")), ()=>EsyaKatalogu.ZirhMi(EsyaKimligi(z318_it)) ? D((double)EsyaKatalogu.ZirhArtiSiniri) : _items_MAX_PLUS);
+@@ -987,7 +987,7 @@ namespace Korant.Motor
+                 return Cagir(_items_gradeOf, Oku(z315_it, "b"), Oku(z315_it, "g"));
              });
-             // items · 395
-             _items_KO_LEGACY_PLUS = D(10d); // eski kayıtta sınırın üstüne basılmış takı kuşanılmaya devam eder
+             // items · 388
+-            _items_MAX_PLUS = D(10d);
++            _items_MAX_PLUS = D((double)EsyaKatalogu.ArtiSiniri);
+             // items · 390
+             _items_maxPlusOf = Islev((V z316_kendi, V[] z317_girdi) =>
+             {
 @@ -1357,6 +1357,7 @@ namespace Korant.Motor
                      if (Olur(Degil(z469_base)))
                      {
@@ -738,30 +786,34 @@ index ad513f9..884d671 100644
          }
  
 diff --git a/Assets/Scripts/Motor/Kurallar_katalog.cs b/Assets/Scripts/Motor/Kurallar_katalog.cs
-index 57a4b7d..6690aac 100644
+index 57a4b7d..5e036f3 100644
 --- a/Assets/Scripts/Motor/Kurallar_katalog.cs
 +++ b/Assets/Scripts/Motor/Kurallar_katalog.cs
-@@ -91,6 +91,15 @@ namespace Korant.Motor
+@@ -91,6 +91,14 @@ namespace Korant.Motor
              }
          }
  
 +        static string EsyaKimligi(V it) { if(it.C!=Cins.Nesne) return null; V b=Oku(it,"b"); return b.IsString() ? b.AsString() : null; }
-+        /// <summary>Zırhın artısı sınırı aşıyorsa eşyayı sınırdaki hâliyle okur; eşyanın kendisi değişmez.</summary>
++        /// <summary>Silah, kalkan ya da zırhın artısı sınırı aşıyorsa eşyayı sınırdaki hâliyle okur; eşyanın kendisi değişmez.</summary>
 +        static V ArtisiSinirli(V it)
 +        {
-+            if(!EsyaKatalogu.ZirhMi(EsyaKimligi(it))) return it;
 +            V p=Oku(it,"p");
-+            return p.C==Cins.Sayi && p.Sayi>EsyaKatalogu.ZirhArtiSiniri ? Birlestir(Yay(it),"p",(double)EsyaKatalogu.ZirhArtiSiniri) : it;
++            return p.C==Cins.Sayi && p.Sayi>EsyaKatalogu.ArtiSiniri && EsyaKatalogu.EnCokArti(EsyaKimligi(it))==EsyaKatalogu.ArtiSiniri ? Birlestir(Yay(it),"p",(double)EsyaKatalogu.ArtiSiniri) : it;
 +        }
 +
          static bool NesneCevir(ref V v)
          {
              V b=Oku(v,"b");
-@@ -120,6 +129,7 @@ namespace Korant.Motor
+@@ -119,7 +127,11 @@ namespace Korant.Motor
+                 }
              }
              V son=Oku(v,"b"),fazla=Oku(v,"p");
-             if(son.IsString() && fazla.C==Cins.Sayi && fazla.Sayi>EsyaKatalogu.TakiArtiSiniri && EsyaKatalogu.TakiMi(son.AsString())) { Yaz(v,"p",(double)EsyaKatalogu.TakiArtiSiniri); degisti=true; }
-+            if(son.IsString() && fazla.C==Cins.Sayi && fazla.Sayi>EsyaKatalogu.ZirhArtiSiniri && EsyaKatalogu.ZirhMi(son.AsString())) { Yaz(v,"p",(double)EsyaKatalogu.ZirhArtiSiniri); degisti=true; }
+-            if(son.IsString() && fazla.C==Cins.Sayi && fazla.Sayi>EsyaKatalogu.TakiArtiSiniri && EsyaKatalogu.TakiMi(son.AsString())) { Yaz(v,"p",(double)EsyaKatalogu.TakiArtiSiniri); degisti=true; }
++            if(son.IsString() && fazla.C==Cins.Sayi)
++            {
++                int sinir=EsyaKatalogu.EnCokArti(son.AsString());
++                if(sinir>0 && fazla.Sayi>sinir) { Yaz(v,"p",(double)sinir); degisti=true; }
++            }
              // Pazar ilanının arama dizini eşyanın türünü taşır.
              V j=Oku(v,"json"),tur=Oku(v,"k1");
              if(degisti && j.IsString() && tur.IsString())
@@ -1873,8 +1925,22 @@ index 89a3220..fc7f6e0 100644
    "weakP": {
     "ad": "Atak Kırığı",
     "iyi": false,
+diff --git a/Assets/Tests/Savas/SavasSunumTestleri.cs b/Assets/Tests/Savas/SavasSunumTestleri.cs
+index 11c0a73..75314a0 100644
+--- a/Assets/Tests/Savas/SavasSunumTestleri.cs
++++ b/Assets/Tests/Savas/SavasSunumTestleri.cs
+@@ -306,7 +306,8 @@ namespace Korant.Savas.Testler
+             Assert.AreEqual("hub.knock", DokunmaSesi.Bina("han"));
+             Assert.IsEmpty(DokunmaSesi.OrsEki("ok", 6, false));
+             Assert.IsEmpty(DokunmaSesi.OrsEki("fail", 9, false));
+-            CollectionAssert.AreEqual(new[] { ("anvil.sparkle", .25f), ("id.plus10", .5f), ("id.ocak", 1.6f) }, DokunmaSesi.OrsEki("ok", 10, true));
++            CollectionAssert.AreEqual(new[] { ("anvil.sparkle", .25f), ("id.plus10", .5f), ("id.ocak", 1.6f) }, DokunmaSesi.OrsEki("ok", 9, true));
++            CollectionAssert.AreEqual(new[] { ("anvil.sparkle", .25f), ("id.ocak", .9f) }, DokunmaSesi.OrsEki("ok", 8, true));
+             CollectionAssert.AreEqual(new[] { ("id.sancak", .7f) }, DokunmaSesi.OrsEki("break", 0, false));
+             Assert.AreEqual(SesGrubu.Arayuz, SesAyarlari.Kanal("hub.knock"));
+         }
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..0d49c21 100644
+index 20515a5..eec7430 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1975,37 +2041,37 @@ index 20515a5..0d49c21 100644
 +            Assert.That(dunya.TestDuelloCarpani(93,seviye,agac)/simdi,Is.EqualTo(eski).Within(1e-9));
 +        }
 +
-+        // Kullanıcı kararı (26.12): zırh en fazla +8. Silah ve kalkan +10, takı +3 olarak kalır.
-+        [Test] public void ZirhinArtiSiniriSekiz()
++        // Kullanıcı kararı (26.12): silah, kalkan ve zırh en fazla +9; takı +3 olarak kalır.
++        [Test] public void SilahVeZirhinArtiSiniriDokuz()
 +        {
 +            var l=Regex.Matches(dunya.TestEsyaListesi(),"\\{\"b\":\"([^\"]+)\"[^{}]*?\"grup\":([0-3])[^{}]*?\"enCok\":([0-9]+)").Cast<Match>().ToList();
-+            int zirhSayisi=l.Count(m=>m.Groups[2].Value=="2"),artan=0;
-+            Assert.That(zirhSayisi,Is.GreaterThan(100));
++            int sayi=l.Count(m=>m.Groups[2].Value!="3"),artan=0;
++            foreach(string g in new[]{"0","1","2"}) Assert.That(l.Count(m=>m.Groups[2].Value==g),Is.GreaterThan(10),g);
 +            foreach(var m in l)
 +            {
 +                string b=m.Groups[1].Value,grup=m.Groups[2].Value;
-+                Assert.That(EsyaKatalogu.ZirhMi(b),Is.EqualTo(grup=="2"),b);
-+                Assert.That(m.Groups[3].Value,Is.EqualTo(grup=="2"?"8":grup=="3"?"3":"10"),b);
-+                if(grup!="2") continue;
-+                string sekiz=dunya.TestEsyaDegerleri(b,8);
-+                if(sekiz!=dunya.TestEsyaDegerleri(b,7)) artan++; // ilk zırhlarda +8 yuvarlanınca +7 ile aynı kalabilir
-+                foreach(int p in new[]{9,10}) Assert.That(dunya.TestEsyaDegerleri(b,p),Is.EqualTo(sekiz),b+" +"+p);
++                Assert.That(EsyaKatalogu.EnCokArti(b),Is.EqualTo(grup=="3"?3:9),b);
++                Assert.That(m.Groups[3].Value,Is.EqualTo(grup=="3"?"3":"9"),b);
++                if(grup=="3") continue;
++                string dokuz=dunya.TestEsyaDegerleri(b,9);
++                if(dokuz!=dunya.TestEsyaDegerleri(b,8)) artan++; // ilk zırhlarda bir artı yuvarlanınca aynı kalabilir
++                Assert.That(dunya.TestEsyaDegerleri(b,10),Is.EqualTo(dokuz),b);
 +            }
-+            TestContext.WriteLine("Zırh: "+zirhSayisi+", +8'i +7'den güçlü: "+artan);
-+            Assert.That(artan,Is.GreaterThan(zirhSayisi*.9));
++            TestContext.WriteLine("Silah, kalkan ve zırh: "+sayi+", +9'u +8'den güçlü: "+artan);
++            Assert.That(artan,Is.GreaterThan(sayi*.9));
 +        }
 +
-+        [Test] public void EskiKayittakiFazlaZirhArtisiSekizOlur()
++        [Test] public void EskiKayittakiFazlaArtiDokuzOlur()
 +        {
-+            const string e="{\"items\":[{\"id\":4,\"b\":\"a:warrior:3:chest\",\"g\":1,\"p\":10},{\"id\":5,\"b\":\"a:mage:2:helm\",\"g\":1,\"p\":8},{\"id\":6,\"b\":\"w:shield:3\",\"g\":1,\"p\":10},{\"id\":7,\"b\":\"w:dagger:1\",\"g\":1,\"p\":9}],\"json\":\"{\\\"item\\\":{\\\"b\\\":\\\"a:rogue:4:boots\\\",\\\"p\\\":9}}\"}";
++            const string e="{\"items\":[{\"id\":4,\"b\":\"a:warrior:3:chest\",\"g\":1,\"p\":10},{\"id\":5,\"b\":\"a:mage:2:helm\",\"g\":1,\"p\":8},{\"id\":6,\"b\":\"w:shield:3\",\"g\":1,\"p\":10},{\"id\":7,\"b\":\"w:dagger:1\",\"g\":1,\"p\":9},{\"id\":8,\"b\":\"u:roc\",\"g\":2,\"p\":10},{\"id\":9,\"b\":\"s:sword\",\"g\":0,\"p\":10},{\"id\":10,\"b\":\"başka\",\"g\":0,\"p\":10}],\"json\":\"{\\\"item\\\":{\\\"b\\\":\\\"a:rogue:4:boots\\\",\\\"p\\\":10}}\"}";
 +            string y=EsyaKatalogu.Cevir(e);
-+            foreach(var (id,p) in new[]{(4,8),(5,8),(6,10),(7,9)}) Assert.That(Regex.IsMatch(y,"\"id\":"+id+",[^}]*\"p\":"+p+"\\}"),Is.True,id+" → "+y);
-+            Assert.That(Regex.Match(y,"a:rogue:4:boots[^}]*").Value,Does.EndWith(":8"));
++            foreach(var (id,p) in new[]{(4,9),(5,8),(6,9),(7,9),(8,3),(9,9),(10,10)}) Assert.That(Regex.IsMatch(y,"\"id\":"+id+",[^}]*\"p\":"+p+"\\}"),Is.True,id+" → "+y);
++            Assert.That(Regex.Match(y,"a:rogue:4:boots[^}]*").Value,Does.EndWith(":9"));
 +            Assert.That(EsyaKatalogu.Cevir(y),Is.EqualTo(y));
 +        }
 +
 +        // Yapay oyuncu duyurusu, eşyanın ulaşamayacağı artıyı yazmaz.
-+        [Test] public void DuyurudaZirhSekiziGecmez()
++        [Test] public void DuyuruArtiSiniriniGecmez()
 +        {
 +            var sinir=new Dictionary<string,int>();
 +            foreach(Match m in Regex.Matches(dunya.TestEsyaListesi(),"\\{\"b\":\"[^\"]+\",\"ad\":\"([^\"]+)\"[^{}]*?\"enCok\":([0-9]+)"))
@@ -2013,26 +2079,26 @@ index 20515a5..0d49c21 100644
 +                int n=int.Parse(m.Groups[2].Value); string ad=m.Groups[1].Value;
 +                sinir[ad]=sinir.TryGetValue(ad,out int o)?Math.Max(o,n):n;
 +            }
-+            int zirh=0,on=0;
++            int sekiz=0,dokuz=0;
 +            foreach(Match m in Regex.Matches(dunya.TestYapayDuyurular(3000),"^.*?, (.+) eşyasını \\+([0-9]+) bastı!$",RegexOptions.Multiline))
 +            {
 +                string ad=m.Groups[1].Value; int p=int.Parse(m.Groups[2].Value);
 +                Assert.That(sinir.ContainsKey(ad),Is.True,ad);
 +                Assert.That(p,Is.InRange(8,sinir[ad]),m.Value);
-+                if(sinir[ad]==8) zirh++; if(p==10) on++;
++                if(p==8) sekiz++; else dokuz++;
 +            }
-+            TestContext.WriteLine("Zırh duyurusu "+zirh+", +10 duyurusu "+on);
-+            Assert.That(zirh,Is.GreaterThan(50)); Assert.That(on,Is.GreaterThan(50));
++            TestContext.WriteLine("+8 duyurusu "+sekiz+", +9 duyurusu "+dokuz);
++            Assert.That(sekiz,Is.GreaterThan(50)); Assert.That(dokuz,Is.GreaterThan(50));
 +        }
 +
-+        [Test] public void OrsZirhiSekizdeDurdurur()
++        [Test] public void OrsDokuzdaDurdurur()
 +        {
 +            const string zirh="a:warrior:0:chest",silah="w:sword:0";
 +            Olsun("{\"type\":\"dev.seviye\",\"lvl\":65}");
 +            foreach(var ne in new[]{"akce","embers","charms"}) Olsun("{\"type\":\"dev.ver\",\"ne\":\""+ne+"\",\"n\":100000}");
 +            Olsun("{\"type\":\"dev.ver\",\"ne\":\"tas\",\"n\":5000}");
-+            Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\""+zirh+"\",\"p\":9}").Tamam,Is.False);
-+            foreach(var (b,son) in new[]{(zirh,8),(silah,10)})
++            foreach(string b in new[]{zirh,silah}) Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\""+b+"\",\"p\":10}").Tamam,Is.False,b);
++            foreach(var (b,son) in new[]{(zirh,9),(silah,9),("w:shield:1",9)})
 +            {
 +                int no=Ver(b,7),p=7;
 +                for(int i=0;i<400 && p<son;i++)

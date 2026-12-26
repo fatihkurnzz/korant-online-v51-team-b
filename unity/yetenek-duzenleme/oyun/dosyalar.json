@@ -173,7 +173,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_items.cs": {
   "once": "e4b356a84ea834c075321f4759be238dd156d0f9b86159b6fa71536f9b076878",
-  "sonra": "4d06547e341254ad9686db241fd215e3bcfd8ca20f53cee2d032feb140c2c484"
+  "sonra": "3453ac1fe58cebcc5f9662031f0ec8ea52054e77424ac6f9c0b09de32bd79688"
  },
  "Assets/Scripts/Motor/Kurallar_taki.cs": {
   "once": "89695537bec225ac16b1994dcf8606d211bea36a7e9a8859abd0f0e8d2f8d149",
@@ -181,7 +181,7 @@
  },
  "Assets/Tests/Savas/TakiListesiTestleri.cs": {
   "once": "121471ef2b04e02a9e533b41da7fcd843ab31385f820ddc581e1a8dfa9967f04",
-  "sonra": "75ebcdd2e00b500c5856f38166194e50b7520afe4d6fa46c627263ca56bbb5a2"
+  "sonra": "40f2a74f2e3df5353aac8c855af189080e217aac409b6042bd7270f2eb971e13"
  },
  "Assets/Scripts/Savas/Saf/SavasParcasi.cs": {
   "once": "617ef0469a5a9d8564c13bd2fa17b909315d4734035dc47e0e9867d5e4594bcc",
@@ -233,10 +233,26 @@
  },
  "Assets/Scripts/Motor/EsyaKatalogu.cs": {
   "once": "56311f99c8291432fa824d1f8773da93253afae892a3c79807007cfe085ca2e3",
-  "sonra": "20a3174389cb1c53d1d0f9d0cf0dd47284748478a6ac0d38e56448ae15207c91"
+  "sonra": "1fd8b25f3b10aecc754cedef47a213089c99cfb177a6f1f16174126230997f81"
  },
  "Assets/Scripts/Motor/Kurallar_katalog.cs": {
   "once": "3d5c5328c133bf5ce61b448195a4800f7dc2a813f48479b01d55e31054d895c3",
-  "sonra": "fc6a161344abecb51cfbc6e89ba9074386e4fb91bf074cff94b4730ba4f53234"
+  "sonra": "e3d6028931db4f984269eef275368c3b48d12934cda2819ae6cfe570265dfbe1"
+ },
+ "Assets/Scripts/Arayuz/Cekirdek/Saf/DokunmaSesi.cs": {
+  "once": "6f17ac053ec6766c52917bca2dd317da8d3336268335ecd5a73d7ebf847425a5",
+  "sonra": "926f902e551d9e067a7aec8b804750552989b1678e381661a8aa16d2d33b5ceb"
+ },
+ "Assets/Scripts/Arayuz/Cekirdek/Saf/GorselSes.cs": {
+  "once": "7d76024553e9fe4ea70f9ae4e03b18b87b868fb25ecf3f9e611077c952d896e4",
+  "sonra": "6b1be053251fec6bf0418a72768857191f9791bc4defebe87c8518d82e6d93ad"
+ },
+ "Assets/Scripts/Motor/Kurallar_anagorev.cs": {
+  "once": "18c8062d1f918712a3d7b8ddf818d1b61c7977bdccd99aec05fc2e0191f08374",
+  "sonra": "d6ae0ad311476604461967682dde2186982645332629ee6ca32c4f93a8da592f"
+ },
+ "Assets/Tests/Savas/SavasSunumTestleri.cs": {
+  "once": "0446f8e82ede4b967d04eaed71cf5e6160c3cf1b44f0fbe24249ded390ba266c",
+  "sonra": "7615f83b70f41157c5e70ad242ad0c8e20ae5201148edd590190815751823ab5"
  }
 }
