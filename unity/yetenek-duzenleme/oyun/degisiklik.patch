@@ -1406,7 +1406,7 @@ index b756327..2df9c17 100644
          public static void SaydamYap(Material m)
          {
 diff --git a/Assets/Scripts/Savas/Model/VahranTaki.cs b/Assets/Scripts/Savas/Model/VahranTaki.cs
-index 4085a30..d27bb54 100644
+index 4085a30..2384d6f 100644
 --- a/Assets/Scripts/Savas/Model/VahranTaki.cs
 +++ b/Assets/Scripts/Savas/Model/VahranTaki.cs
 @@ -28,7 +28,7 @@ namespace Korant.Savas
@@ -1414,10 +1414,49 @@ index 4085a30..d27bb54 100644
              bool ocak=plan.halk=="ocak";
              // Taşın rengi kolyenin simgesindeki taşla aynıdır.
 -            Color32 tas=kolye.taban switch
-+            Color32 tas=SavasParcasi.AsilTaban(kolye.taban) switch
++            Color32 tas=BenzerTaki.AsilTaban(kolye.taban) switch
              {
                  "u:drakistr" or "u:warpend" or "u:lupuspend" or "j:neck:5"=>new Color32(199,47,36,255),
                  "u:drakidex" or "u:aod"=>new Color32(38,176,92,255),
+diff --git a/Assets/Scripts/Savas/Saf/BenzerTaki.cs b/Assets/Scripts/Savas/Saf/BenzerTaki.cs
+new file mode 100644
+index 0000000..7c9fed0
+--- /dev/null
++++ b/Assets/Scripts/Savas/Saf/BenzerTaki.cs
+@@ -0,0 +1,24 @@
++namespace Korant.Savas
++{
++    /// <summary>
++    /// Boss takılarının zayıf benzerleri ("j:roc:0") kendi resmini ve parçasını taşımaz; asıl takınınkini kullanır ("u:roc").
++    /// SavasParcasi.cs araçla üretildiği için bu kural burada durur.
++    /// </summary>
++    public static class BenzerTaki
++    {
++        /// <summary>Benzer takının asıl takısı. Öteki eşyada verilen kimlik döner.</summary>
++        public static string AsilTaban(string taban)
++        {
++            int n=taban?.Length??0;
++            if(n<5 || taban[0]!='j' || taban[1]!=':' || taban[n-2]!=':' || taban[n-1]<'0' || taban[n-1]>'2') return taban;
++            string ad=taban.Substring(2,n-4);
++            return ad=="ear" || ad=="neck" || ad=="ring" || ad=="belt" || ad.IndexOf(':')>=0 || ad.IndexOf('_')>=0 ? taban : "u:"+ad;
++        }
++
++        internal static SavasParcasi Parca(string taban)
++        {
++            string asil=AsilTaban(taban);
++            return asil==taban ? default : SavasParcasi.Bul(asil);
++        }
++    }
++}
+diff --git a/Assets/Scripts/Savas/Saf/BenzerTaki.cs.meta b/Assets/Scripts/Savas/Saf/BenzerTaki.cs.meta
+new file mode 100644
+index 0000000..61598a3
+--- /dev/null
++++ b/Assets/Scripts/Savas/Saf/BenzerTaki.cs.meta
+@@ -0,0 +1,2 @@
++fileFormatVersion: 2
++guid: 9b27e4c05fd1483ea6c31d7f80b5e249
+\ No newline at end of file
 diff --git a/Assets/Scripts/Savas/Saf/Cizelge/BeceriUnsuru.cs b/Assets/Scripts/Savas/Saf/Cizelge/BeceriUnsuru.cs
 index 9629c45..9f17f8c 100644
 --- a/Assets/Scripts/Savas/Saf/Cizelge/BeceriUnsuru.cs
@@ -1607,34 +1646,20 @@ index fbedfb0..f03c017 100644
                  {
                      Denetle(d, DurumAlanlari);
 diff --git a/Assets/Scripts/Savas/Saf/SavasParcasi.cs b/Assets/Scripts/Savas/Saf/SavasParcasi.cs
-index cc30463..b75d93d 100644
+index cc30463..2136ceb 100644
 --- a/Assets/Scripts/Savas/Saf/SavasParcasi.cs
 +++ b/Assets/Scripts/Savas/Saf/SavasParcasi.cs
-@@ -698,8 +698,21 @@ namespace Korant.Savas
+@@ -698,7 +698,7 @@ namespace Korant.Savas
                      return new SavasParcasi("xbow","bow","xbow_5",2,5,2,1);
                  case "w:xbow:7":
                      return new SavasParcasi("xbow","bow","xbow_7",2,7,2,1);
 -                default: return default;
-+                default:
-+                {
-+                    string asil=AsilTaban(taban);
-+                    return asil==taban?default:Bul(asil);
-+                }
++                default: return BenzerTaki.Parca(taban);
              }
          }
-+
-+        /// <summary>Boss takısının zayıf benzeri asıl takının resmini ve parçasını kullanır: "j:roc:0" → "u:roc". Öteki eşyada verilen kimlik döner.</summary>
-+        public static string AsilTaban(string taban)
-+        {
-+            int n=taban?.Length??0;
-+            if(n<5 || taban[0]!='j' || taban[1]!=':' || taban[n-2]!=':' || taban[n-1]<'0' || taban[n-1]>'2') return taban;
-+            string ad=taban.Substring(2,n-4);
-+            return ad=="ear" || ad=="neck" || ad=="ring" || ad=="belt" || ad.IndexOf(':')>=0 || ad.IndexOf('_')>=0 ? taban : "u:"+ad;
-+        }
      }
- }
 diff --git a/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs b/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs
-index bcda446..616d475 100644
+index bcda446..1e97ac5 100644
 --- a/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs
 +++ b/Assets/Scripts/Savas/Veri/EsyaSimgesi.cs
 @@ -20,11 +20,20 @@ namespace Korant.Savas
@@ -1646,7 +1671,7 @@ index bcda446..616d475 100644
 +        {
 +            string b=yol.Substring(Klasor.Length);
 +            if(!b.StartsWith("j_",StringComparison.Ordinal)) return yol;
-+            string taban=b.Replace('_',':'),asil=SavasParcasi.AsilTaban(taban);
++            string taban=b.Replace('_',':'),asil=BenzerTaki.AsilTaban(taban);
 +            return asil==taban?yol:Klasor+asil.Replace(':','_');
 +        }
 +
@@ -1725,7 +1750,7 @@ index 89a3220..fc7f6e0 100644
     "ad": "Atak Kırığı",
     "iyi": false,
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..f05d2ce 100644
+index 20515a5..9b45179 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1795,12 +1820,12 @@ index 20515a5..f05d2ce 100644
 +            Assert.That(EsyaKatalogu.BenzerTakilar().Count(),Is.EqualTo(126));
 +            foreach(string b in EsyaKatalogu.BenzerTakilar())
 +            {
-+                Assert.That(SavasParcasi.AsilTaban(b),Is.EqualTo(EsyaKatalogu.BenzerAsli(b,out _)));
++                Assert.That(BenzerTaki.AsilTaban(b),Is.EqualTo(EsyaKatalogu.BenzerAsli(b,out _)));
 +                Assert.That(SavasParcasi.Bul(b).Tur,Is.EqualTo(EsyaKatalogu.TakiYuvasi(b)),b);
 +                Assert.That(EsyaKatalogu.Yeni(b),Is.EqualTo(b));
 +            }
 +            foreach(string b in new[]{"j:ring:0","j:ear:0:1","j:belt:3","u:roc","w:sword:2","j:roc:3","j:kor_ring:0",null})
-+                Assert.That(SavasParcasi.AsilTaban(b),Is.EqualTo(b));
++                Assert.That(BenzerTaki.AsilTaban(b),Is.EqualTo(b));
 +        }
 +
 +        // Kaçma şansı = hedefin kaçınması − vuranın isabeti. Büyü ve elementli vuruşta ikisi de işlemez.

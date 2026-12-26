@@ -181,19 +181,19 @@
  },
  "Assets/Tests/Savas/TakiListesiTestleri.cs": {
   "once": "121471ef2b04e02a9e533b41da7fcd843ab31385f820ddc581e1a8dfa9967f04",
-  "sonra": "89b2e4f5ffbc480b0a998fef3e1ee9387c65c4cabc8ca0ca5ec338524389f007"
+  "sonra": "c81a3af0ff38e137ef16dcc1caf7e827fb58e6e81fc23c8cff79759aa6eea513"
  },
  "Assets/Scripts/Savas/Saf/SavasParcasi.cs": {
   "once": "617ef0469a5a9d8564c13bd2fa17b909315d4734035dc47e0e9867d5e4594bcc",
-  "sonra": "1dac95ae9eb205c0330553733f0a347bb424b00b5979480c03b4e42a920040c8"
+  "sonra": "9e7cfd201d06d5437307f78c44c169bb22ad3fc814801e4e23e3339b701e1d5d"
  },
  "Assets/Scripts/Savas/Model/VahranTaki.cs": {
   "once": "47eea2a43d4d0276b36e39744fda7068f70ae19c9b71648ff88fbdc029ea0a9f",
-  "sonra": "70dbbf8b878015be352a9d861189d8710175852251e4c4a5ae3b05667e101eb1"
+  "sonra": "4fdcb430cee923661f17ca65d17c23fa8177271359c9ca2bb334837b2483025f"
  },
  "Assets/Scripts/Savas/Veri/EsyaSimgesi.cs": {
   "once": "491624af91accabc302974440ea97a7d68b56eea463412fcc3f16739b010b98a",
-  "sonra": "2b24519c51eb84737672092fdba6352386930b69b48f08a721c4652addd2ca46"
+  "sonra": "be6084b89a58d8760492cfd0c44c9669b3fa3cee7834aa02368eab801a78699a"
  },
  "Assets/Scripts/Motor/EsyaKatalogu.Benzer.cs": {
   "once": null,
@@ -218,5 +218,13 @@
  "Assets/Editor/EsyaAdlari.cs": {
   "once": "403a0cddb0c476f2dea0d83451fbf8b0a0828a488cd50aacac1d88a500d2bf75",
   "sonra": "13506d9c228d1afb0c39aea57916a7e2fc568520aa80dbe0cc346d8f06da87bf"
+ },
+ "Assets/Scripts/Savas/Saf/BenzerTaki.cs": {
+  "once": null,
+  "sonra": "decdd902924ea400c2925cf6acc3f128a9184cc7cfb225457975fc61546beba9"
+ },
+ "Assets/Scripts/Savas/Saf/BenzerTaki.cs.meta": {
+  "once": null,
+  "sonra": "922eff6ffe9629a3734e551b98c113348be45d3437f2469a6b33ecfee44ce460"
  }
 }
