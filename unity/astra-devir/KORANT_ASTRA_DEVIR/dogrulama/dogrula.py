@@ -82,7 +82,7 @@ def karakterler():
         r = karakter(x["sinif"], x["sv"], x["dagitilan"], t, x["pasif"], x["set"], ap, x.get("yol"), so.get("wfx") if so.get("wfx") != "poison" else None, x["basarim"])
         d = [(k, r.get(k), so.get(k)) for k in ("maxHp", "atk", "mag", "def", "fire", "bolt", "crit", "critDmg", "pen", "maxMp", "mpr", "pdmg", "mpRec", "dodge", "rep", "ccRes") if abs((r.get(k) or 0) - (so.get(k) or 0)) > 1e-6]
         if r["res"] != so.get("res"): d.append(("direnç", r["res"], so.get("res")))
-        d += [(k, r[k], so["mods"].get(k)) for k in ("dr", "steal", "healPct", "debuffAcc", "ccAcc", "critBurn", "elPct") if abs((r[k] or 0) - (so["mods"].get(k) or 0)) > 1e-6]
+        d += [(k, r[k], so["mods"].get(k)) for k in ("dr", "steal", "healPct", "debuffAcc", "acc", "ccAcc", "critBurn", "elPct") if abs((r[k] or 0) - (so["mods"].get(k) or 0)) > 1e-6]
         d += [(yi, mana_bedeli(YET[yi], x["sv"], so["maxMp"]), m) for yi, m in x["mpc"].items() if yi in YET and mana_bedeli(YET[yi], x["sv"], so["maxMp"]) != m]
         if d:
             fark += 1

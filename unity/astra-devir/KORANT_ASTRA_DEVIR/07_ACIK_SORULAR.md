@@ -8,10 +8,11 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **Körlük**, Suikastçı'nın 60 puanlık **Kör Etme (`hancer11`)** yeteneğine bağlandı: %80 şansla, 1 yetenek boyunca. Yetenekteki Zayıflık (%80, 2 tur) duruyor.
 - **Arınma (`iz5`)** yalnız temizler, savunma vermez.
 - **İskelet Kemer (`u:beykemeri`)** ve **Kurukafa Dizisi (`u:sos`)** artık +%50 saldırı değil **+%50 isabet** (`acc`) verir.
+- **İsabet** yalnız fiziksel vuruşa işler ve kaçınmanın tersidir: hedefin kaçınmasından düşer. Zararlı etkilerin tutma şansına artık eklenmez.
 
 ## Sorulacaklar
 
-1. **İsabet yalnız etkiler için mi?** Bugün isabet, zararlı etkilerin (Sersemleme, Zehir, Körlük…) tutma şansına eklenir; düz vuruşun düşmanın kaçınmasına takılma ihtimalini değiştirmez. İki kemerdeki %50 yüksek bir değerdir: şansı %50 ve üstü olan bütün zararlı etkiler, direnci olmayan hedefte kesin tutar (oyuncuya karşı Uyutma hariç). Böyle mi kalsın, kaçınmayı da mı düşürsün, sayı değişsin mi?
+1. **İsabetin kullanım alanı dar:** kaçınmayı bugün yalnız Suikastçı alabiliyor (Çapulcu Dişi el başına %5-27, Sıyrılma pasifi %5) ve hiçbir yaratıkta kaçınma yok. Bu yüzden isabet yaratığa karşı hiç, oyuncuya karşı yalnız kaçınması olan Suikastçı'ya işe yarar; Büyücü'nün büyülerinde ise hiçbir zaman işlemez. İskelet Kemer, Kurukafa Dizisi, isabet yan statı ve bazı takımların 4 parça bonusu buna bağlı. Yaratıklara ya da başka eşyalara kaçınma eklensin mi, yoksa böyle mi kalsın?
 2. **Yavaşlık ve Çabukluk etkisiz:** hız askıda. Yavaşlatma (`lanet2`) yeteneğinin tek etkisi bu olduğu için şu an hiçbir işe yaramıyor. Buz ağacındaki yavaşlatmalar da öyle.
 3. **Güçlenme (`w_k4`, Savaşçı):** adı Güçlenme ama verdiği etki Zırh +50. Güçlenme durumunu (saldırı ve büyü +%30) şu an hiçbir oyuncu yeteneği vermiyor. Ad mı değişsin, etki mi?
 4. **Patlayıcı Ok (`yay10`):** ikinci vuruşu yalnız 0,05 x saldırı ve "canı %30 altındaki hedefe ek hasar" payı %0. Bilerek mi?

@@ -67,7 +67,7 @@ Kalkan (Savaşçı, Şifacı) savunma, silah savunmaları ve direnç verir.
 | Kilit direnci | yüzde | Sersemleme ve Donma şansını azaltır |
 | Kaçınma, yansıtma | yüzde | Yalnız fiziksel ve elementsiz vuruş |
 | Can çalma, saldırı yüzdesi | yüzde | |
-| İsabet | yüzde | Zararlı durumların tutma şansına eklenir (`acc`). Kaçınmayı düşürmez, hasarı artırmaz. Elf Kemeri %20-26, İskelet Kemer ve Kurukafa Dizisi %50 verir |
+| İsabet | yüzde | Kaçınmanın tersi (`acc`): fiziksel vuruşta hedefin kaçınmasından düşer. Etki şansına ve büyüye işlemez. Kuşanılan eşya, yan stat ve set bonusu toplanır. Elf Kemeri %20-26, İskelet Kemer ve Kurukafa Dizisi %50 verir |
 | Hız | düz | **Askıda, etkisiz** |
 
 Hiçbir eşya buz direnci, asa savunması ya da savunma delme vermez. Kurallarda yerleri vardır, ileride eşya eklenirse çalışır.
@@ -105,7 +105,7 @@ Orta değerler (kademe 0-7):
 | Kritik şansı | %2 | %2,3 | %2,6 | %2,9 | %3,2 | %3,5 | %3,8 | %4,1 |
 | Kritik hasarı | %5 | %6 | %7 | %8 | %9 | %10 | %11 | %12 |
 | Kilit direnci | %3 | %3,6 | %4,2 | %4,8 | %5,4 | %6 | %6,6 | %7,2 |
-| İsabet (zararlı etki şansı) | %3 | %3,6 | %4,2 | %4,8 | %5,4 | %6 | %6,6 | %7,2 |
+| İsabet (hedefin kaçınmasını düşürür) | %3 | %3,6 | %4,2 | %4,8 | %5,4 | %6 | %6,6 | %7,2 |
 | Güç yüzdesi (saldırı ve büyü) | %3 | %3,4 | %3,8 | %4,2 | %4,6 | %5 | %5,4 | %5,8 |
 | Can yüzdesi | %3 | %3,5 | %4 | %4,5 | %5 | %5,5 | %6 | %6,5 |
 | Savunma yüzdesi | %3 | %3,5 | %4 | %4,5 | %5 | %5,5 | %6 | %6,5 |

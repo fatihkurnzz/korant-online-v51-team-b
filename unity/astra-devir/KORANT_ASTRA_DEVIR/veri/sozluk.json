@@ -145,7 +145,7 @@
    "birim": "oran (0,20 = %20)"
   },
   "acc": {
-   "ad": "İsabet (zararlı etki şansı)",
+   "ad": "İsabet (hedefin kaçınmasını düşürür)",
    "birim": "oran (0,20 = %20)"
   },
   "pwrPct": {

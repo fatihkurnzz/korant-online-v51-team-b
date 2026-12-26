@@ -1022,7 +1022,7 @@ Kemer. Sınıf: bütün sınıflar. Kuşanma seviyesi 1, kademe 4. Düşme seviy
 
 **Eşsiz**
 
-| Artı | Savunma | Çeviklik | İsabet (zararlı etki şansı) |
+| Artı | Savunma | Çeviklik | İsabet (hedefin kaçınmasını düşürür) |
 |---|---|---|---|
 | +0 | 30 | 10 | %20 |
 | +1 | 32 | 15 | %22 |
@@ -1074,7 +1074,7 @@ Kemer. Sınıf: bütün sınıflar. Kuşanma seviyesi 1, kademe 5. Düşme seviy
 
 **Eşsiz**
 
-| Artı | Savunma | Güç | Dayanıklılık | Mızrak savunması | Hançer savunması | Topuz savunması | Yıldırım direnci | İsabet (zararlı etki şansı) |
+| Artı | Savunma | Güç | Dayanıklılık | Mızrak savunması | Hançer savunması | Topuz savunması | Yıldırım direnci | İsabet (hedefin kaçınmasını düşürür) |
 |---|---|---|---|---|---|---|---|---|
 | +0 | 10 | 5 | 5 | %5 | %5 | %5 | 30 puan (%10,5) | %50 |
 | +1 | 12 | 9 | 9 | %6 | %6 | %6 | 33 puan (%11,55) | %50 |
@@ -1087,7 +1087,7 @@ Kemer. Sınıf: bütün sınıflar. Kuşanma seviyesi 1, kademe 5. Düşme seviy
 
 **Eşsiz**
 
-| Artı | Savunma | Mızrak savunması | Hançer savunması | Topuz savunması | Yıldırım direnci | İsabet (zararlı etki şansı) |
+| Artı | Savunma | Mızrak savunması | Hançer savunması | Topuz savunması | Yıldırım direnci | İsabet (hedefin kaçınmasını düşürür) |
 |---|---|---|---|---|---|---|
 | +0 | 30 | %10 | %10 | %10 | 30 puan (%10,5) | %50 |
 | +1 | 32 | %11 | %11 | %11 | 33 puan (%11,55) | %50 |

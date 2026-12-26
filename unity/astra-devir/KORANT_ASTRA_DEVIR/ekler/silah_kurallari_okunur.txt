@@ -297,14 +297,31 @@ V KacinmaYansitma(V p,V id,V pasif)
     return o;
 }
 static bool Fiziksel(V f)=>!f.magic && !f.el;
-/// <summary>Fiziksel vuruş kaçınan hedefe değmez. Statı olmayan hedefte zar atılmaz, savaşın gidişi değişmez.</summary>
+/// <summary>İsabet ("acc"): eşya, yan stat ve set bonusunun toplamı. Yalnız fiziksel vuruşta hedefin kaçınmasını düşürür; yoksa birime alan eklenmez.</summary>
+V IsabetPayi(V bonus)
+{
+    V a=bonus.acc,o={};
+    if(a.C==Cins.Sayi && a.Sayi>0) o.acc = r4(a);
+    return o;
+}
+/// <summary>
+/// Fiziksel vuruş kaçınan hedefe değmez. Şans = hedefin kaçınması − vuranın isabeti; isabet kaçınmaya yetişirse vuruş kesin değer.
+/// Kaçınma kalmayan hedefte zar atılmaz, savaşın gidişi değişmez.
+/// </summary>
 bool Kacindi(V savas,V u,V t,V f,V ev)
 {
     V d=t.dodge;
     if(d.C!=Cins.Sayi || !Fiziksel(f) || u.side === t.side) return false;
-    if(savas.rand().Sayi>=d.Sayi) return false;
+    V isabet=u.mods.acc; double sans=d.Sayi-(isabet.C==Cins.Sayi?isabet.Sayi:0);
+    if(sans<1e-9 || savas.rand().Sayi>=sans) return false;
     ev.fx.push({k: "ward", u: t.id, s: "dodge"});
     return true;
+}
+/// <summary>Sınama: verilen zarla tek vuruş kaçar mı. element boşsa vuruş fizikseldir.</summary>
+internal bool TestKacma(double kacinma,double isabet,double zar,string element=null)
+{
+    V f={k: "dmg", m: 1d}; if(element!=null) f.el = element;
+    return Kacindi({rand: (V k,V[] a)=>(V)zar},{side: "A", mods: {acc: isabet}},{id: 1d, side: "B", dodge: kacinma},f,{fx: []});
 }
 /// <summary>Aynı hamlede hedefe hiç vuruş değmediyse vuruşun taşıdığı zararlı durum da işlemez.</summary>
 bool VurusKacti(V ev,V t)

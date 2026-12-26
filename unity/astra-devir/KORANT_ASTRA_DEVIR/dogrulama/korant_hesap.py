@@ -43,7 +43,7 @@ def karakter(sinif, sv, dagitilan, esya, pasif, set_bonus, silah_ap, yol=None, s
     for kaynak in (esya, set_bonus):
         for k, v in kaynak.items():
             for hedef in {"critDmg": ["critDmg"], "pwrPct": ["atkPct", "magPct"], "hpPct": ["hpPct"], "defPct": ["defPct"], "atkPct": ["atkPct"], "magPct": ["magPct"],
-                          "ccRes": ["ccRes"], "acc": ["debuffAcc"], "steal": ["steal"], "dr": ["dr"], "healPct": ["healPct"], "critBurn": ["critBurn"]}.get(k, []):
+                          "ccRes": ["ccRes"], "acc": ["acc"], "steal": ["steal"], "dr": ["dr"], "healPct": ["healPct"], "critBurn": ["critBurn"]}.get(k, []):
                 m[hedef] = r4(m.get(hedef, 0) + v)
     P = {k: dagitilan.get(k, 0) + g(k) for k in ("str", "vit", "dex", "int", "mp")}
     hb = lambda k: (1 + (san or {}).get(k, 0) * .02) * (1 + (basarim or {}).get(k, 0))
@@ -62,7 +62,7 @@ def karakter(sinif, sv, dagitilan, esya, pasif, set_bonus, silah_ap, yol=None, s
              fire=yuvarla(g("fire") + (g("elx") if yol != "boran" else 0)), bolt=yuvarla(g("bolt") + (g("elx") if yol == "boran" else 0)),
              crit=S["kritik"] + (P["dex"] * .0005 if sinif == "rogue" else 0) + g("crit") + m.get("crit", 0), critDmg=1.5 + m.get("critDmg", 0),
              pen=r4(min(.5, g("pen") + m.get("pen", 0))), res=direnc, maxMp=mana, mpr=max(1, yuvarla(mana * S["manaYen"])),
-             dr=min(.5, m.get("dr", 0)), steal=m.get("steal", 0), healPct=m.get("healPct", 0), debuffAcc=m.get("debuffAcc", 0), ccAcc=m.get("ccAcc", 0),
+             dr=min(.5, m.get("dr", 0)), steal=m.get("steal", 0), healPct=m.get("healPct", 0), debuffAcc=m.get("debuffAcc", 0), acc=m.get("acc", 0), ccAcc=m.get("ccAcc", 0),
              ccRes=m.get("ccRes", 0), critBurn=m.get("critBurn", 0), elPct=m.get("elPct", 0))
     o["pdmg"] = g("pdmg"); o["wfx"] = silah_efekti or ("poison" if g("pdmg") else None)
     o["mpRec"] = r4(min(.1, g("mpRec"))); o["dodge"] = r4(g("dodge") + m.get("dodge", 0)); o["rep"] = r4(g("rep"))
@@ -118,8 +118,10 @@ def guc_hesapla(k, yet, sc):
 
 def vurus(k, h, guc, f, buyu, agac, zar, rakip=True):
     """Tek vuruş: (hasar, kalkanın emdiği, cana giden, silah efektinin ek hasarı, kritik mi). zar(): 0-1 arası rastgele sayı.
-    Fiziksel (büyü değil ve element yazmıyor) vuruşta hedefin kaçınması önce denenir; kaçarsa None döner."""
-    if rakip and h.get("dodge") and not buyu and not f.get("el") and zar() < h["dodge"]: return None
+    Fiziksel (büyü değil ve element yazmıyor) vuruşta önce kaçınma denenir: şans = hedefin kaçınması - vuranın isabeti. Kaçarsa None döner."""
+    if rakip and not buyu and not f.get("el"):
+        kacma = (h.get("dodge") or 0) - k["mods"].get("acc", 0)
+        if kacma >= 1e-9 and zar() < kacma: return None          # şans kalmadıysa zar atılmaz
     # savunma
     sagla = deger(h, "defUp", .4) if not buyu else 0
     carp = (1 + sagla) * (.7 if var(h, "defDown") else 1)

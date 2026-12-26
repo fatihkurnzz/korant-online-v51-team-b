@@ -2,7 +2,7 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
-**Ölçüm, 26 Aralık 2026 kararlarından önce yapıldı ve tekrarlanmadı.** O gün Atik Adım ve Karşı Atış oyuncunun kendisine vuruyordu, Kör Etme'de Körlük yoktu, İskelet Kemer ve Kurukafa Dizisi +%50 saldırı veriyordu. Bugünkü hâl `07_ACIK_SORULAR.md` başında ve `veri/` klasöründedir. Bu yüzden iki kemerle ilgili satırlar geçersizdir; Suikastçı ve Büyücü sonuçları da bir miktar kaymış olabilir.
+**Ölçüm, 26 Aralık 2026 kararlarından önce yapıldı ve tekrarlanmadı.** O gün Atik Adım ve Karşı Atış oyuncunun kendisine vuruyordu, Kör Etme'de Körlük yoktu, İskelet Kemer ve Kurukafa Dizisi +%50 saldırı veriyordu, isabet de etki şansını artırıyordu. Bugünkü hâl `07_ACIK_SORULAR.md` başında ve `veri/` klasöründedir. Bu yüzden iki kemerle ilgili satırlar geçersizdir; Suikastçı ve Büyücü sonuçları da bir miktar kaymış olabilir.
 
 Oyunun kendi savaş motoruyla, son yetenek kayıtlarıyla ölçüldü: yaklaşık 38.500 savaş. İki tarafı da oyunun yapay oyuncusu oynadı. "·" o kutuda yeterli savaş olmadığını gösterir.
 

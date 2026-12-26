@@ -37,7 +37,7 @@ Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. De�
 7. **Dayanıklılık:** dağıtılan her puan 15 can; eşyadan gelen puan sınıf ve seviyeye göre başka bir tabloya bakar.
 8. **Durumlar birikmez**, süre ve değerin büyüğü kalır. Süre, durumu taşıyanın kendi turlarıyla azalır.
 9. **Körlük** turla değil kullanılan yetenekle azalır; yalnız tek hedefli yeteneği şaşırtır. Karşı tarafta tek kişi varsa hedef değişmez. Bunu veren tek yetenek Suikastçı'nın Kör Etme'sidir (`hancer11`).
-   **İsabet** vuruşun kaçınmaya takılma ihtimalini değiştirmez; zararlı etkilerin tutma şansına eklenir.
+   **İsabet, kaçınmanın tersidir:** yalnız fiziksel vuruşta hedefin kaçınmasından düşer. Zararlı etkilerin şansına **eklenmez**, büyüye işlemez.
 10. **Görünmezlik** düşmana yetenek kullanınca biter; toplu ve rastgele yetenek görünmeze değer.
 11. **Resurrection:** %60 can ve %60 mana, eski beklemeler sürer, o tur oynayamaz ama vurulabilir.
 12. **Hız askıdadır:** herkes eşit sıklıkta oynar.
@@ -50,7 +50,7 @@ Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. De�
 ## Yapım sırası
 1. Veriyi yükle, sayıları `veri/SAYIM.json` ile karşılaştır.
 2. Karakter hesabını kur. `dogrulama/karakter_ornekleri.json` içindeki 120 karakterde can, saldırı, büyü, savunma, kritik, mana ve dirençler **aynı** çıkmalı.
-3. Hasar, durum, şifa ve hedef kurallarını kur. `dogrulama/hamle_ornekleri.json` içindeki 1.225 hamlede hasar, emilen kalkan, şifa, durum, süre ve değerler **aynı** çıkmalı.
+3. Hasar, durum, şifa ve hedef kurallarını kur. `dogrulama/hamle_ornekleri.json` içindeki 1.225 hamlede hasar, emilen kalkan, şifa, durum, süre ve değerler **aynı** çıkmalı. Bu örneklerde durumlar sınama için elle kurulmuştur: ör. bazı hedeflere sınıfına bakılmadan %27 ya da %54 kaçınma verilmiştir; oyunda kaçınmayı yalnız `03_ESYALAR.md` ve `veri/` içinde yazanlar verir.
 4. Sıra, tur başı, tur sonu, dalga, iksir ve yoldaşı ekle. `dogrulama/ornek_savaslar.json` içindeki üç savaşı hamle hamle izle.
 5. Eşya yükseltme, parçalama, düşme, tüccar, seviye ve puan dağıtımını ekle. Su verme ve tozdan taş yapımı **yoktur**.
 6. Yaratıkları, bölümleri ve otomatik savaşı ekle.

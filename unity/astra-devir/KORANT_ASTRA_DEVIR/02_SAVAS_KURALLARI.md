@@ -76,7 +76,19 @@ Saldırı Artışı ve Atak Kırığı yalnız fiziksele işler. Büyü Kırığ
 ## 2.6 Hasar formülü
 Bir vuruş şu sırayla hesaplanır:
 
-**1. Kaçınma.** Vuruş fiziksel ve elementsizse hedefin kaçınma şansı denenir. Tutarsa vuruş hiç işlemez.
+**1. Kaçınma ve isabet.** Yalnız fiziksel ve elementsiz vuruşta denenir:
+
+```
+kaçma şansı = hedefin kaçınması - vuranın isabeti      (en az 0)
+```
+
+Kaçma tutarsa vuruş hiç işlemez: hasar vermez, yan etkisi de olmaz. Şans 0 ise zar atılmaz, vuruş kesin değer. İsabetin fazlası boşa gider; hasarı, kritiği ya da etki şansını artırmaz. Büyüde ve elementli vuruşta kaçınma da isabet de işlemez.
+
+| Hedefin kaçınması | İsabet 0 | İsabet %20 | İsabet %50 |
+|---|---|---|---|
+| %5 | %5 kaçar | %0 | %0 |
+| %27 | %27 kaçar | %7 kaçar | %0 |
+| %59 (en çok: iki elde Çapulcu Dişi +10 ve Sıyrılma) | %59 kaçar | %39 kaçar | %9 kaçar |
 
 **2. İşleyen savunma.**
 ```
@@ -135,7 +147,7 @@ hasar = hasar x (1 − kesinti)
 - **Can çalma:** candan düşen hasar x (yeteneğin payı + karakterin payı). Çürüme yarıya indirir.
 - **Verilen hasardan mana** (`mpRec`): **vuran**, hedefin canından düşen miktar x pay kadar mana kazanır (yuvarlanır, en az 1; pay en çok %10; azami mana aşılmaz). Her hedef ve her vuruş için ayrı işler. Kalkanın emdiği, himaye edenin aldığı ve silah efektinin ek hasarı sayılmaz. Bu özelliği yalnız dört Şifacı silahı verir: Mabet Asası, Güneş Asası, Ak Yemin Asası (%5) ve Bozkurt Çekici (%2).
 - **Yansıtma:** hedefin yansıtma payı varsa, fiziksel ve elementsiz vuruşta alınan hasarın o kadarı vurana döner. Dönen hasar kalkana, savunmaya ve dirence takılmaz. Hedefi öldüren vuruşta da işler. Vuranı öldürmez, en az 1 can bırakır.
-- **Kritikte yanık:** set bonusu varsa kritik vuruşta o şansla 2 tur Yanık bırakır (hedef ölmediyse). İsabet eklenmez, Sakınma durdurmaz. Değeri güç x 0,35 x (1 + yanık yüzdesi).
+- **Kritikte yanık:** set bonusu varsa kritik vuruşta o şansla 2 tur Yanık bırakır (hedef ölmediyse). Sakınma durdurmaz. Değeri güç x 0,35 x (1 + yanık yüzdesi).
 - **Silah efekti:** 2.8.
 
 ## 2.7 Elementler
@@ -203,12 +215,10 @@ Element dirençleri (ateş, buz, yıldırım, zehir, büyü) **yüzde değil pua
 
 ## 2.10 Durumlar: genel kurallar
 - Aynı durum **birikmez**. Yeniden gelirse sürenin ve değerin büyüğü kalır.
-- **Şans:** yetenekte yazan şans. Zararlı durumlarda saldıranın isabeti eklenir. Kilitlerde (Sersemleme, Donma): (şans + isabet) x (1 − hedefin kilit direnci). Uyutma'da hedef oyuncuysa şans %20'dir: isabet eklenmez, yalnız hedefin kilit direnci düşürür.
-- **İsabet neyi yapmaz:** vuruşun kaçınmaya takılma ihtimalini azaltmaz, hasarı artırmaz. Bir vuruş yalnız Kaçınma'ya takılırsa ya da rakiplerin hepsi görünmezken tek hedefe atılırsa boşa gider; isabet ikisini de değiştirmez.
-- **Örnek:** %50 isabetle Vuruş'un %20 Sersemleme şansı %70, Sersemletme'nin %50 şansı %100 olur (hedefin kilit direnci bundan sonra düşer). Yıldırım büyülerindeki %5 şans, yıldırım payından önce %55 olur.
+- **Şans:** yetenekte yazan şans. İsabet eklenmez. Kilitlerde (Sersemleme, Donma): şans x (1 − hedefin kilit direnci). Uyutma'da hedef oyuncuysa şans %20'dir; onu da kilit direnci düşürür.
 - Yıldırım ağacının Sersemletme şansına ayrıca en çok %10 eklenir: 0,3 x Yıldırım Hasarı / büyü.
 - Hedefte Büyü Direnci varsa yıldırım elementli Sersemletme şansı x0,75.
-- Şans hesabı sırası: temel şans → isabet → yıldırım payı → kilit direnci → Büyü Direnci → yıldırım direnci.
+- Şans hesabı sırası: temel şans → yıldırım payı → kilit direnci → Büyü Direnci → yıldırım direnci.
 - Zararlı durum vuruş başına değil, vurulan **her hedef için bir kez** denenir (vuruşlar bittikten sonra). Yetenek üç kez vursa da Sersemleme bir kez denenir.
 - **Sakınma** tutan zararlı durumu savuşturur ve biter.
 - Hedef aynı hamlenin **bütün** fiziksel vuruşlarından kaçındıysa o yeteneğin zararlı durumu da işlemez.
@@ -263,7 +273,7 @@ Tur hasarları (Yanık, Zehir, Kanama) değer olarak yetenek kullanıldığı an
 - **Belirli silme:** Can Sömürüsü yalnız Can Artışı'nı; Atak Kır yalnız Güçlenme ve Güç Artışı'nı siler.
 - **Mana silme:** Mana Sökme 720 mana.
 - **Diriltme (Resurrection):** ölü müttefik azami canının %60'ı ve azami manasının %60'ı ile döner. Beklemeleri ölürken kaç kaldıysa **oradan sürer** (ölüyken azalmaz). Dirildiği tur oynayamaz, sıra sayacı 0'dan başlar; ama hemen saldırıya açıktır. Üstünde eski durum kalmaz.
-- **Kaçınma (Sıyrılma pasifi %5 + eşya):** toplanır. Yalnız düşmanın fiziksel ve elementsiz vuruşunda.
+- **Kaçınma (Sıyrılma pasifi %5 + eşya):** toplanır, sonra vuranın isabeti düşülür (2.6). Yalnız düşmanın fiziksel ve elementsiz vuruşunda. Yaratıkların kaçınması yoktur. Avcı Seferi'nde seçilen kaçınma özelliği o seferde +%12 ekler.
 
 ## 2.14 Beyler ve öfke
 - Fazlar: beyin canı fazın eşiğine inince üstündeki zararlı durumlar temizlenir, beklemeleri sıfırlanır ve Güçlenme (+%30, 99 tur) alır. Eşik yalnız doğrudan vuruşta denetlenir: Yanık, Zehir ve Kanama fazı başlatmaz. Bir vuruşta en çok bir faz geçilir. Sökme bu Güçlenme'yi silemez (kalan süresi 90 tur ve üstündeyken), ama Atak Kır siler.
