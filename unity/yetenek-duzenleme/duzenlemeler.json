@@ -38,6 +38,35 @@
  {
   "data": {
    "s": {
+    "ad": "Göktaşı Düşüşü",
+    "anim": "meteor",
+    "cd": 4,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "fire",
+      "k": "dmg",
+      "m": 2.5
+     }
+    ],
+    "id": "ates13",
+    "ik": 16,
+    "mp": 27,
+    "n": 147,
+    "req": 60,
+    "sc": "mag",
+    "target": "enemies",
+    "tree": "ates",
+    "type": "active"
+   }
+  },
+  "id": "ates13",
+  "updatedAt": "2026-12-26T01:27:40.750168Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Yakma",
     "anim": "bolt",
     "cd": 1,
@@ -1845,8 +1874,9 @@
     "fx": [
      {
       "el": "bolt",
+      "hits": 4,
       "k": "dmg",
-      "m": 1.3
+      "m": 0.425
      },
      {
       "c": 0.05,
@@ -1868,8 +1898,8 @@
    }
   },
   "id": "yildirim10",
-  "updatedAt": "2026-12-26T01:24:14.866921Z",
-  "version": 1
+  "updatedAt": "2026-12-26T01:26:13.45017Z",
+  "version": 8
  },
  {
   "data": {
@@ -1883,7 +1913,7 @@
       "el": "bolt",
       "hits": 4,
       "k": "dmg",
-      "m": 0.9
+      "m": 0.5
      },
      {
       "c": 0.05,
@@ -1904,8 +1934,8 @@
    }
   },
   "id": "yildirim11",
-  "updatedAt": "2026-12-26T01:23:57.957598Z",
-  "version": 2
+  "updatedAt": "2026-12-26T01:27:51.539498Z",
+  "version": 7
  },
  {
   "data": {
@@ -2073,5 +2103,75 @@
   "id": "yildirim7",
   "updatedAt": "2026-12-26T01:20:19.227245Z",
   "version": 2
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Gök Gürültüsü",
+    "anim": "bolt",
+    "cd": 3,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "bolt",
+      "k": "dmg",
+      "m": 1.6
+     },
+     {
+      "c": 0.05,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "yildirim8",
+    "ik": 32,
+    "n": 155,
+    "req": 35,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yildirim8",
+  "updatedAt": "2026-12-26T01:24:58.305664Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Şimşek Dikeni",
+    "anim": "bolt",
+    "cd": 4,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "bolt",
+      "k": "dmg",
+      "m": 1.8
+     },
+     {
+      "c": 0.3,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "yildirim9",
+    "ik": 33,
+    "n": 156,
+    "req": 40,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yildirim9",
+  "updatedAt": "2026-12-26T01:26:30.872912Z",
+  "version": 1
  }
 ]

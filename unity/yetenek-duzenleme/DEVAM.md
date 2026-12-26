@@ -1,7 +1,7 @@
 # Yetenek düzenlemesi: kaldığımız yer (26 Aralık 2026)
 
 **Düzenleme sayfası:** https://claude.ai/artifact/JKEFDjb29CA84o7S69B9eJ (Yetenek Ağaçları, yalnız sahibine açık). Sayfada yapılan her değişiklik kendiliğinden kaydolur.
-`duzenlemeler.json` o anki 66 kaydın kopyasıdır; sayfadaki daha yeniyse sayfa geçerlidir.
+`duzenlemeler.json` o anki 69 kaydın kopyasıdır; sayfadaki daha yeniyse sayfa geçerlidir.
 
 ## Klasör
 - `sayfa/` düzenleme sayfasının kaynağı.
@@ -26,7 +26,7 @@
 13. Kırık Zırh (`defDown`): savunma −%40 yerine −%30 (bütün yeteneklerde).
 14. Dirilt etkisi mana da verebilir (`revive` içinde `mp`). Bekleme süreleri ölüyken durur; canlanan aynı tur oynayamaz (Sancak Savaşı dahil) ve vurulabilir. Resurrection yalnız sayfa kaydındadır (`yeni_resurrection`, Kara Rün); oyuna aktarmada eklenecek.
 15. Hasar etkisi kendi türünü alabilir (`sc`: atk fiziksel, mag büyü). Asa Vuruşu: 0,7 büyü + 1,4 fiziksel. Sayfa kaydında ilk vuruş Buz elementli (kullanıcı seçti).
-16. Yeni durumlar `fireRes` Ateş Direnci ve `boltRes` Yıldırım Direnci (`p` = direnç; 1 direnç o elementin hasarını %1 azaltır). Eşya direncinin %40 sınırına girmez, eşyadan sonra kalan hasara işler; silah alevi/şimşeği de kesilir. Aynı durum yeniden verilirse büyük olan kalır, toplanmaz. Otomatik savaş, rakipte o element yoksa kullanmaz. Büyücü yetenekleri (6/24/48 puan, 20/50/80) yalnız sayfa kaydındadır (`yeni_atesdirenc1-3`, `yeni_yildirimdirenc1-3`).
+16. Yeni durumlar `fireRes` Ateş Direnci ve `boltRes` Yıldırım Direnci (`p` = direnç; 20 direnç o elementin hasarını %7 azaltır, doğrusal: 50 → %17,5, 80 → %28; Yıldırım Direnci yıldırım yeteneklerinin kilitleme şansını da aynı oranda düşürür, %5 → %4,65). Eşya direncinin %40 sınırına girmez, eşyadan sonra kalan hasara işler; silah alevi/şimşeği de kesilir. Aynı durum yeniden verilirse büyük olan kalır, toplanmaz. Otomatik savaş, rakipte o element yoksa kullanmaz. Büyücü yetenekleri (6/24/48 puan, 20/50/80) yalnız sayfa kaydındadır (`yeni_atesdirenc1-3`, `yeni_yildirimdirenc1-3`).
 
 ## Henüz oyuna işlenmeyenler
 `duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik, Sıyrılma, Zihin Bulandırma ve Asa Vuruşu dışında). Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
