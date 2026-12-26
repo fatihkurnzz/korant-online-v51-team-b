@@ -7,7 +7,7 @@ Buradaki karakterlerin çoğunu oyunun kendi rakip üreticisi kurdu: eşyayı oy
 
 Önceki ölçümden sonra beş şey değişmişti: İskelet Kemer ile Kurukafa Dizisi +%50 saldırı yerine isabet veriyor, isabet yalnız fiziksel vuruşu etkiliyor, Atik Adım ile Karşı Atış düşmana vuruyor, Kör Etme Körlük veriyor, Arınma'nın çalışmayan savunması kaldırıldı.
 
-Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün aynı karakterleri aynı tohumlarla bugünkü kurallarla yeniden dövüştürüldü. Bu başlıktaki oklar yalnız bu karşılaştırmadır; ilk sayı eski kural, ikincisi bugünkü. Düello dışındakiler 30–88 savaşa dayanıyor, birkaç puanlık farkı ciddiye alma.
+Bu beş değişikliğin etkisini şanstan ayırmak için, önceki ölçümün aynı karakterleri aynı tohumlarla bugünkü kurallarla yeniden dövüştürüldü. Bu başlıktaki oklar yalnız bu karşılaştırmadır; ilk sayı o beş değişiklikten önce, ikincisi sonra. Karşılaştırma Sv 20 altı kuralı kaldırılmadan önce yapıldı. Düello dışındakiler 30–88 savaşa dayanıyor, birkaç puanlık farkı ciddiye alma.
 
 - **Fiziksel sınıfların geç oyun hasarı düştü.** Sv 65'te uzun savaşta Sur, Zırh Yaran ve Keskin Nişancı <<dusus(['sur','yaran','nisanci'])>>, Ağu Ustası <<dusus(['agu'])>> daha az vuruyor. Sebep iki kemerin +%50 saldırısının gitmesi: yalnız ölçüm kopyasında geri verilince hasar eski değerine döndü (oyunda değişiklik yok).
 - **Düello dengesi biraz toparlandı.** Sur <<kd('sur')>>, Ağu <<kd('agu')>>, Zırh Yaran <<kd('yaran')>> geriledi; Büyübozan <<kd('bozan')>>, Otacı <<kd('otaci')>>, Alazcı <<kd('alaz')>> yükseldi.

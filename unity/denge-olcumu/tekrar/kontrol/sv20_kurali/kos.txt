@@ -28,6 +28,18 @@ kk s19_duz DUZ=1 DB=iyi DL=19
 kk s20_duz DUZ=1 DB=iyi DL=20
 kk s20_c19 LVO=19 DB=iyi DL=20
 kk s19_c20 LVO=20 DB=iyi DL=19
+sic once_13 DB=iyi DL=13
+kk sonra_13 DB=iyi DL=13
+sic eonce_13 DB=essiz DL=13
+kk esonra_13 DB=essiz DL=13
+sic once_15 DB=iyi DL=15
+kk sonra_15 DB=iyi DL=15
+sic eonce_15 DB=essiz DL=15
+kk esonra_15 DB=essiz DL=15
+sic once_17 DB=iyi DL=17
+kk sonra_17 DB=iyi DL=17
+sic eonce_17 DB=essiz DL=17
+kk esonra_17 DB=essiz DL=17
 kk2 acik_14 DB=iyi DL=14
 kk2 kapali_14 A63=0 DB=iyi DL=14
 kk2 acik_16 DB=iyi DL=16

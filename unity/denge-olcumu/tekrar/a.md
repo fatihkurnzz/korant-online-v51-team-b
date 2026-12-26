@@ -4,7 +4,7 @@
 
 26 Aralık 2026'da, son yetenek kayıtları ve isabet dahil bütün kararlarla baştan sona yeniden ölçüldü. Yaklaşık <<TOPLAM>> savaş, hepsi yeni rastgele tohumlarla. Kural değişikliklerinin etkisini ayırmak için yaklaşık 14.000 kontrol savaşı daha koşuldu. Oyunun kendi savaş motoru kullanıldı, iki tarafı da oyunun yapay oyuncusu oynadı. Ölçüm sırasında hiçbir ayar değiştirilmedi.
 
-**Ölçümden sonra bir kural kaldırıldı:** Sv 20 altındaki düelloda hançer ve yayı yarıya indiren kural, senin isteğinle. Sv 20 altındaki <<bin_(YENIDEN)>> düellonun hepsi aynı karakterler ve tohumlarla yeniden koşuldu; aşağıdaki bütün tablolar bugünkü hâldir. Sv 20 ve üstü, yaratık savaşları ve takım savaşları birebir aynı kaldı.
+**Ölçümden sonra bir kural kaldırıldı:** Sv 20 altındaki düelloda hançer ve yayı yarıya indiren kural, senin isteğinle. Sv 20 altındaki <<bin_(YENIDEN)>> düellonun hepsi aynı karakterler ve tohumlarla yeniden koşuldu; aksi yazmayan bütün tablolar bugünkü hâldir. Sv 20 ve üstündeki düellolar değişmedi. Yaratık, takım, Kule, Ocak ve Taş Yemini savaşlarından 673 örnek önce ve sonra karşılaştırıldı, birebir aynı çıktı.
 
 - **A. Sınıflar ve eşyalar:** kurallar bir önceki ölçümle aynıydı, yani bu bağımsız bir tekrar.
 - **B. Öbür konular:** bir önceki ölçüm eski kurallarla yapılmıştı; bu sayılar bugünkü kurallarla yeni.
@@ -20,7 +20,7 @@
 - **Zırh Yaran her donanımda ortalamanın üstünde** (<<ar('yaran')>>).
 - **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi <<h('iyi','sur')>> → <<h('essiz','sur')>> (+10'da <<h('ust','sur')>>), Alazcı <<h('iyi','alaz')>> → <<h('essiz','alaz')>>, Ağu Ustası <<h('iyi','agu')>> → <<h('essiz','agu')>>.
 - **Bunu yapan eşsiz takı değil, eşsiz silah, kalkan ve zırh.** Herkese yalnız eşsiz takı verilince Sur'un oranı <<h('oe','sur')>> oluyor, sıralama pek değişmiyor.
-- **Sv 20 altındaki gizli kural kaldırıldı.** Ağu'nun Sv 20 sıçraması bitti, ama bu kez Sv 14–19'da fazla güçlü (iyi normal donanımda <<k1('sonra_16','agu')>>–<<k1('sonra_19','agu')[1:]>>). Zayıf olan Boran daha da geriledi.
+- **Sv 20 altındaki gizli kural kaldırıldı.** Ağu artık Sv 20'de birden fırlamıyor; yükselişi Sv 12–14 arasına kaydı (<<k1('sonra_12','agu')>>, <<k1('sonra_13','agu')>>, <<k1('sonra_14','agu')>>) ve Sv 14–19'da fazla güçlü (iyi normal donanımda <<arl('sonra','agu',range(14,20))>>). Zayıf olan Boran daha da geriledi.
 - **Denge iki yerde hâlâ tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı <<k1('sonra_19','nisanci')>>'ten <<k1('sonra_20','nisanci')>>'e; Sv 62'den 63'e geçen Alazcı <<s63(62,'alaz')>>'den <<s63(63,'alaz')>>'e fırlıyor. Sebep, uzmanlık eşleşmelerine seviye seviye ayrı katsayı veren gizli tablo; yeni açılan yetenek değil (aşağıda sınandı).
 - **Yeni zayıf takılar sınıf dengesini bozmuyor.** Güçleri de istediğin sırada: Kırık < normal ≈ Eski < Onarılmış < eşsiz.
 - **Son kural değişiklikleri düelloyu biraz dengeledi, Boran'ı biraz zayıflattı** (B, Yeni kurallarla ne değişti).
@@ -103,9 +103,9 @@ Düelloda Sv 20'nin altında hançer yetenekleri 0,45 (Sv 19'da 0,43), yay yeten
 
 > Kutu başına 84 düello, ±11 puan.
 
-- **Ağu'nun sıçraması bitti.** Artık Sv 14'ten başlayarak yükseliyor. Ama iyi normal donanımda Sv 14–19 arasında fazla güçlü.
+- **Ağu artık Sv 20'de fırlamıyor.** Eskiden bir seviyede <<k1('once_19','agu')>>'den <<k1('sonra_20','agu')>>'e çıkıyordu. Şimdi yükselişi Sv 12–14 arasında: <<k1('sonra_12','agu')>>, <<k1('sonra_13','agu')>>, <<k1('sonra_14','agu')>>. Sonrasında, Sv 19'a kadar fazla güçlü (<<arl('sonra','agu',range(14,20))>>).
 - **Bunun sebebi ikinci bir gizli kural.** Sv 12–30 arasında hançer hasarını, en çok Sv 20'de olmak üzere ayrıca artırıyor. Kaldırılan kural bir yandan bunu bastırıyordu. İkinci kural deney kopyasında kapatılınca Ağu Sv 14'te <<a63(14)>>, Sv 16'da <<a63(16)>>, Sv 19'da <<a63(19)>> kazandı; ama Sv 20'de <<a63(20)>>'ye düştü. Oyunda duruyor.
-- **Nişancı pek değişmedi,** yalnız Sv 19'da belirgin güçlendi. Sv 20'de hâlâ sıçrıyor: <<k1('sonra_19','nisanci')>> → <<k1('sonra_20','nisanci')>>. Kalan sıçrama uzmanlık eşleşmesi tablosundan geliyor; onun katsayısı Nişancı için Sv 19'dan 20'ye birden yaklaşık 1,3 kat artıyor. Tablo kapatılınca aynı geçiş <<k1('s19_duz','nisanci')>> → <<k1('s20_duz','nisanci')>>.
+- **Nişancı pek değişmedi,** iyi normal donanımda en çok Sv 17–19'da güçlendi. Sv 20'de hâlâ sıçrıyor: <<k1('sonra_19','nisanci')>> → <<k1('sonra_20','nisanci')>>. Kalan sıçrama uzmanlık eşleşmesi tablosundan geliyor; onun katsayısı Nişancı için Sv 19'dan 20'ye birden yaklaşık 1,3 kat artıyor. Tablo kapatılınca aynı geçiş <<k1('s19_duz','nisanci')>> → <<k1('s20_duz','nisanci')>>.
 - **Alazcı ve Boran zayıfladı.** Kural onlara fazladan hasar veriyordu; şimdi karşılarında daha güçlü bir Ağu da var.
 - **Genel denge ne düzeldi ne bozuldu.** Sv 12–19'da uzmanlıkların %50'den ortalama uzaklığı iyi normal donanımda <<sapma('')>>, eşsizde <<sapma('e')>> puan. Ezilen Ağu'nun yerini Büyücü aldı; Nişancı iyi normal donanımda hâlâ geride.
 

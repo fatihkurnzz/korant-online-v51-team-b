@@ -41,9 +41,11 @@ def k1(t,y): q=tablo2.o(t)[y]; assert len(q)==84,(t,y,len(q)); return y100(sum(q
 def kr(l,y,p=''): return f'{k1(f"{p}once_{l}",y)} → {k1(f"{p}sonra_{l}",y)}'
 for p_,n_ in(('','KURALIYI'),('e','KURALESSIZ')):
     assert all(tablo2.o(p_+'once_20')[y]==tablo2.o(p_+'sonra_20')[y] for y in Y)
-    X[n_]=tb(['','Sv 12','Sv 14','Sv 16','Sv 18','Sv 19','Sv 20 (değişmez)'],[[ACK[y]]+[kr(l,y,p_) for l in(12,14,16,18,19)]+[k1(p_+'sonra_20',y)] for y in Y])
+    X[n_]=tb(['']+[f'Sv {l}' for l in range(12,20)]+['Sv 20 (değişmez)'],[[ACK[y]]+[kr(l,y,p_) for l in range(12,20)]+[k1(p_+'sonra_20',y)] for y in Y])
+def arl(on,y,L):
+    q=[round(100*sum(tablo2.o(f'{on}_{l}')[y])/84) for l in L]; return f'%{min(q)}–{max(q)}'
 def sapma(p_):
-    f_=lambda t: sum(abs(100*sum(tablo2.o(f'{p_}{t}_{l}')[y])/84-50) for l in(12,14,16,18,19) for y in Y)/40
+    f_=lambda t: sum(abs(100*sum(tablo2.o(f'{p_}{t}_{l}')[y])/84-50) for l in range(12,20) for y in Y)/64
     return f"{f_('once'):.0f} → {f_('sonra'):.0f}"
 def a63(l): 
     import json as J; q=[puan(o_,'A' if o_['a']=='agu' else 'B') for o_ in map(J.loads,open(f'kk2/ham/dnpvp_kapali_{l}_0.jsonl')) if 'agu' in(o_['a'],o_['z'])]; assert len(q)==84; return y100(sum(q)/84)
