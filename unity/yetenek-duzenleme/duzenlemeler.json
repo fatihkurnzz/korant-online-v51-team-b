@@ -387,6 +387,135 @@
  {
   "data": {
    "s": {
+    "ad": "korunma 1",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 200,
+      "s": "armorUp",
+      "t": 2,
+      "to": "self"
+     }
+    ],
+    "id": "iz2",
+    "ik": 31,
+    "n": 74,
+    "req": 10,
+    "sc": "atk",
+    "target": "self",
+    "tree": "iz",
+    "type": "active"
+   }
+  },
+  "id": "iz2",
+  "updatedAt": "2026-12-25T23:57:30.253214Z",
+  "version": 7
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Korunma 2 ",
+    "anim": "buff",
+    "cd": 6,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 400,
+      "s": "armorUp",
+      "t": 1,
+      "to": "self"
+     }
+    ],
+    "id": "iz4",
+    "ik": 33,
+    "n": 76,
+    "req": 20,
+    "sc": "atk",
+    "target": "self",
+    "tree": "iz",
+    "type": "active"
+   }
+  },
+  "id": "iz4",
+  "updatedAt": "2026-12-25T23:57:19.563396Z",
+  "version": 10
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Arınma",
+    "anim": "buff",
+    "cd": 3,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "cleanse",
+      "to": "t"
+     }
+    ],
+    "id": "iz5",
+    "ik": 35,
+    "mods": {
+     "defPct": 0.15
+    },
+    "n": 77,
+    "req": 30,
+    "sc": "atk",
+    "target": "self",
+    "tree": "iz",
+    "type": "active"
+   }
+  },
+  "id": "iz5",
+  "updatedAt": "2026-12-26T00:09:12.902597Z",
+  "version": 12
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Kurt Gözü",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "critUp",
+      "t": 2,
+      "to": "self"
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "s": "see",
+      "t": 2,
+      "to": "allies"
+     }
+    ],
+    "id": "iz7",
+    "ik": 36,
+    "n": 79,
+    "req": 35,
+    "sc": "atk",
+    "target": "self",
+    "tree": "iz",
+    "type": "active"
+   }
+  },
+  "id": "iz7",
+  "updatedAt": "2026-12-26T00:14:47.185041Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Güç Toplama",
     "anim": "buff",
     "cd": 5,
@@ -593,6 +722,112 @@
   "id": "w_k4",
   "updatedAt": "2026-12-25T22:43:33.276173Z",
   "version": 10
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Patlayıcı Ok",
+    "anim": "arrowBig",
+    "cd": 4,
+    "cls": "rogue",
+    "fx": [
+     {
+      "exec": {
+       "below": 0.3,
+       "bonus": 0
+      },
+      "k": "dmg",
+      "m": 1.4
+     },
+     {
+      "el": "fire",
+      "k": "dmg",
+      "m": 0.05
+     }
+    ],
+    "id": "yay10",
+    "ik": 26,
+    "mp": 27,
+    "n": 69,
+    "req": 45,
+    "sc": "atk",
+    "target": "enemies",
+    "tree": "yay",
+    "type": "active"
+   }
+  },
+  "id": "yay10",
+  "updatedAt": "2026-12-26T00:14:23.674735Z",
+  "version": 6
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Zehirli Ok",
+    "anim": "arrow",
+    "cd": 3,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.2
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "s": "poison",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "yay4",
+    "ik": 20,
+    "n": 63,
+    "req": 15,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "yay",
+    "type": "active"
+   }
+  },
+  "id": "yay4",
+  "updatedAt": "2026-12-26T00:12:09.245273Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yıldırım Oku",
+    "anim": "arrow",
+    "cd": 3,
+    "cls": "rogue",
+    "fx": [
+     {
+      "el": "bolt",
+      "k": "dmg",
+      "m": 1.4
+     },
+     {
+      "c": 0.3,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "yay8",
+    "ik": 42,
+    "n": 67,
+    "req": 35,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "yay",
+    "type": "active"
+   }
+  },
+  "id": "yay8",
+  "updatedAt": "2026-12-26T00:14:47.192219Z",
+  "version": 1
  },
  {
   "data": {
