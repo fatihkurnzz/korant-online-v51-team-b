@@ -85,7 +85,7 @@ Mana sütunu seviye 1 / 20 / 40 / 65 bedelidir; bütün seviyeler CSV dosyasınd
 | Kanlı Pençe | `hancer10` | ağaç puanı 45 | 4 | 18/33/50/70 | Tek düşman: saldırı × 2,5 hasar. Bekleme 4 tur. |
 | Gölge Pusu | `hancer12` | ağaç puanı 50 | 5 | 21/39/58/81 | Kendisi: 2 tur Keskinlik (kendine). Bekleme 5 tur. |
 | Ölümcül Saplama | `hancer13` | ağaç puanı 55 | 4 | 21/39/58/81 | Tek düşman: saldırı × 3 hasar, +%30 kritik şansı. Bekleme 4 tur. |
-| Kör Etme | `hancer11` | ağaç puanı 60 | 3 | 15/28/41/58 | Tek düşman: saldırı × 0,8 hasar; %80 şansla 2 tur Zayıflık. Bekleme 3 tur. |
+| Kör Etme | `hancer11` | ağaç puanı 60 | 3 | 15/28/41/58 | Tek düşman: saldırı × 0,8 hasar; %80 şansla 2 tur Zayıflık; %80 şansla 1 yetenek boyunca Körlük. Bekleme 3 tur. |
 
 
 ## Suikastçı: Yay ağacı (Keskin Nişancı uzmanlığı)
@@ -103,7 +103,7 @@ Mana sütunu seviye 1 / 20 / 40 / 65 bedelidir; bütün seviyeler CSV dosyasınd
 | Kavisli Atış | `yay9` | ağaç puanı 40 | 4 | 23/43/63/89 | Tüm düşmanlar: saldırı × 1,2 hasar. Bekleme 4 tur. |
 | Patlayıcı Ok | `yay10` | ağaç puanı 45 | 4 | 27/50/74/105 | Tüm düşmanlar: saldırı × 1,4 hasar, canı %30 altındaki hedefe +%0 hasar; saldırı × 0,05 ateş hasarı; 2 tur Yanık. Bekleme 4 tur. |
 | Engerek Oku | `yay11` | ağaç puanı 50 | 4 | 23/43/63/89 | Rastgele düşmanlar: 3 kez saldırı × 1,4 hasar; %90 şansla 2 tur Zehir. Bekleme 4 tur. |
-| Karşı Atış | `yay12` | ağaç puanı 55 | 5 | 21/39/58/81 | Kendisi: saldırı × 2 hasar, +%50 kritik şansı. Bekleme 5 tur. |
+| Karşı Atış | `yay12` | ağaç puanı 55 | 5 | 21/39/58/81 | Tek düşman: saldırı × 2 hasar, +%50 kritik şansı. Bekleme 5 tur. |
 | Gölge Oku | `yay13` | ağaç puanı 60 | 4 | 21/39/58/81 | Tek düşman: saldırı × 3 hasar, savunmanın %30 kadarını yok sayar. Bekleme 4 tur. |
 
 
@@ -193,7 +193,7 @@ Mana sütunu seviye 1 / 20 / 40 / 65 bedelidir; bütün seviyeler CSV dosyasınd
 |---|---|---|---|---|---|
 | Kıvılcım | `m_basic` | baştan | 0 | 0/0/0/0 | Tek düşman: büyü gücü × 1 hasar. |
 | Asa Vuruşu | `m_k1` | karakter seviyesi 3 | 1 | 9/17/25/35 | Tek düşman: büyü gücü × 0,7 buz hasarı; fiziksel saldırı × 1,4 hasar. Bekleme 1 tur. |
-| Atik Adım | `m_k2` | karakter seviyesi 5 | 4 | 18/33/50/70 | Kendisi: büyü gücü × 1,1 hasar. Bekleme 4 tur. |
+| Atik Adım | `m_k2` | karakter seviyesi 5 | 4 | 18/33/50/70 | Tek düşman: büyü gücü × 1,1 hasar. Bekleme 4 tur. |
 
 
 ## Büyücü: Ateş ağacı (Alazcı uzmanlığı)

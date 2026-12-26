@@ -2,6 +2,8 @@
 
 **Astra için not:** Bu bölüm bugünkü dengenin durumunu anlatır. Buradaki hiçbir öneriyi kendiliğinden uygulama; sayılar kullanıcı karar verene kadar `veri/` klasöründeki gibi kalır. Rapor kullanıcıya yazıldı, metindeki "sen" kullanıcıdır.
 
+**Ölçüm, 26 Aralık 2026 kararlarından önce yapıldı ve tekrarlanmadı.** O gün Atik Adım ve Karşı Atış oyuncunun kendisine vuruyordu, Kör Etme'de Körlük yoktu, İskelet Kemer ve Kurukafa Dizisi +%50 saldırı veriyordu. Bugünkü hâl `07_ACIK_SORULAR.md` başında ve `veri/` klasöründedir. Bu yüzden iki kemerle ilgili satırlar geçersizdir; Suikastçı ve Büyücü sonuçları da bir miktar kaymış olabilir.
+
 Oyunun kendi savaş motoruyla, son yetenek kayıtlarıyla ölçüldü: yaklaşık 38.500 savaş. İki tarafı da oyunun yapay oyuncusu oynadı. "·" o kutuda yeterli savaş olmadığını gösterir.
 
 ## Kısa sonuç
@@ -9,7 +11,7 @@ Oyunun kendi savaş motoruyla, son yetenek kayıtlarıyla ölçüldü: yaklaşı
 - **PvE oynanabilir durumda.** Orta donanımla her sınıf her seviyede bölümlerin en az %92’sini geçiyor. Tam donanımla (her yuva Nadir +8) 100 bölümde, Çetin’de ve Yaman’da tek kayıp yok; iyi donanımlı oyuncuya oyun fazla kolay.
 - **Bire bir PvP dengesiz.** Keskin Nişancı düelloların %80’ini, Sur Bekçisi %78’ini kazanıyor. Boran Bilgesi yalnız %14. Boran Sv 31–59 arasında 504 düellonun hiçbirini kazanamadı. Bu uçurum senin düzenlemenden önce de vardı.
 - **Takım savaşında fark çok daha küçük.** Boran 4’e 4 Anıt Savaşı’nda en iyilerden, çünkü yetenekleri dört kişiye birden vuruyor.
-- **Eşyada iki parça ayrı duruyor:** İskelet Kemer ve Kurukafa Dizisi saldırıyı %50 artırıyor. Oyundaki 68 takının başka hiçbirinde bu özellik yok.
+- **Eşyada iki parça ayrı duruyor:** İskelet Kemer ve Kurukafa Dizisi saldırıyı %50 artırıyordu. **(Ölçümden sonra değişti: artık +%50 isabet.)**
 - **“Normal” yazan 24 silah ve bir kalkan aslında eşsiz gücünde** ve oyunun her yerinden düşüyor. Listesi aşağıda.
 - **Eşsizi yükseltmek şu an zor değil.** Başarı şansı normal eşyayla aynı; yalnız taşı pahalı. Senin “eşsiz +5, normal +7” düşüncen oyunda kendiliğinden oluşmuyor.
 
@@ -255,7 +257,7 @@ Hasar sayıları hamle başına ortalama. Olağan bölüm 6–20 hamlede bittiğ
 | Takılar +2 yerine +0 | %12 | %8 | %12 | %30 | %20 | %17 | %9 |
 | Takı hiç yok | %0 | %0 | %2 | %0 | %0 | %0 | %0 |
 | Zırh hiç yok | %12 | %0 | %0 | %2 | %2 | %2 | %0 |
-| İskelet Kemer takınca | %75 | %86 | %91 | %78 | %67 | %70 | %42 |
+| İskelet Kemer takınca (eski hâli, artık geçersiz) | %75 | %86 | %91 | %78 | %67 | %70 | %42 |
 | 5 seviye üstün | %100 | %100 | %100 | %97 | %73 | %95 | · |
 
 Aynı uzmanlıktan iki oyuncu, taban: Nadir, silah ve zırh +5, takı +2. 5.280 düello. %50 = fark yok.
@@ -266,7 +268,7 @@ Aynı uzmanlıktan iki oyuncu, taban: Nadir, silah ve zırh +5, takı +2. 5.280 
 - **5 seviye üstünlük** neredeyse kesin sonuç; en zayıf olduğu dilim Sv 41–50.
 
 - **Early (1–20):** derece farkı en sert burada. Standart giyen, Nadir giyene karşı 100 düelloda 3–16 kazanıyor.
-- **Mid (21–40):** +8’in getirisi tepe yapıyor (%91–94), İskelet Kemer en çok burada fark yaratıyor.
+- **Mid (21–40):** +8’in getirisi tepe yapıyor (%91–94), İskelet Kemer'in eski hâli en çok burada fark yaratıyordu.
 - **Late (41–59):** farklar biraz yumuşuyor, özellikle Sv 41–50.
 - **End (60–65):** zırh öne geçiyor. Yalnız zırhı +10 olan her düelloyu kazandı, yalnız silahı +10 olan %78.
 
@@ -360,11 +362,11 @@ Bunların hiçbirine dokunmadım.
 
 ### Yanlış görünen kayıtlar
 
-- **İskelet Kemer ve Kurukafa Dizisi saldırıya +%50 veriyor.** Yazım hatası olabilir (0,05 yerine 0,5). İskelet Kemer’i takan, kendi eşine karşı Sv 59’a kadar düelloların %67–91’ini kazanıyor. Sv 60–65’te üstünlüğü bitiyor (%42).
-- **Atik Adım ve Karşı Atış oyuncunun kendisine hasar veriyor.** Hedefi “kendisi” olan yeteneğin içine hasar yazılmış (1,1 ve 2 kat).
-- **Kör Etme körlük vermiyor,** Zayıflık veriyor. İstediğin Körlük kuralı motorda hazır ama hiçbir yeteneğe bağlı değil.
+- **(Düzeltildi)** İskelet Kemer ve Kurukafa Dizisi saldırıya +%50 veriyordu; artık +%50 isabet veriyor. Eski hâliyle ölçüm: İskelet Kemer’i takan, kendi eşine karşı Sv 59’a kadar düelloların %67–91’ini kazanıyor. Sv 60–65’te üstünlüğü bitiyor (%42).
+- **(Düzeltildi)** Atik Adım ve Karşı Atış oyuncunun kendisine hasar veriyordu; artık tek düşmana vuruyor.
+- **(Düzeltildi)** Kör Etme artık Zayıflık'ın yanında Körlük de veriyor.
 - **Yavaşlatma, Üşütme ve Don Isırığı’nın yavaşlatması işe yaramıyor.** Hız şu anda sırayı etkilemiyor.
-- **Arınma’daki %15 savunma işlemiyor.** Kayıtta yazılıydı ama etkin yetenekte bu alan işlemez.
+- **(Karara bağlandı)** Arınma savunma vermeyecek; kayıttaki işlemeyen %15 kaldırıldı.
 - **Patlayıcı Ok’un iki parçası boşa gidiyor:** ikinci vuruşu 0,05 kat, canı %30 altındaki hedefe ek hasarı da %0.
 
 ### Yazıldığı gibi çalışıyor ama etkisi beklenenden farklı
@@ -385,7 +387,7 @@ Bunların hiçbirine dokunmadım.
 
 Sıra önemli: önce hatalar, sonra yeniden ölçüm, sonra ayar. Yapay oyuncular bozuk yeteneklere de hamle harcıyor (Karşı Atış, Nişancı’nın hamlelerinin %9’u), yani hatalar düzelince sayılar biraz kayacak.
 
-- **Yanlış görünen altı kaydı düzelt** ve ölçümü tekrarlat. İki takının +%50’si için %5–10 öneririm.
+- **Yanlış görünen kayıtların dördü düzeltildi.** Kalan ikisine (yavaşlatma, Patlayıcı Ok) karar ver ve ölçümü tekrarlat.
 - **Düelloyu dengele.** Boran’ın yıldırım hasarlarını ve Şifacı’nın hasar yeteneklerini yükselt, Engerek Oku’nu biraz indir, gizli çarpan tablosunu yeni yeteneklere göre baştan ayarla. Denemesi aşağıda.
 - **Eşsizlere ayrı yükseltme şansı ver.** Senin “eşsiz +5, normal +7” ölçünü hesapla tutturan bir başlangıç: +2 %70, +3 %50, +4 %35, +5 %25, +6 %15, +7 %10. Böylece eşsizi +5 yapmak da normali +7 yapmak da ortalama 10 deneme istiyor. Oyunda denenmedi.
 - **Güçlü “normal” silahları eşsiz yap** ve düşme yerlerini azalt; zayıf eşsizleri ya güçlendir ya normale çevir.

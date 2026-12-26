@@ -4904,9 +4904,16 @@
     "s": "atkDown",
     "t": 2,
     "to": "t"
+   },
+   {
+    "c": 0.8,
+    "k": "st",
+    "s": "blind",
+    "t": 1,
+    "to": "t"
    }
   ],
-  "aciklama": "Tek düşman: saldırı × 0,8 hasar; %80 şansla 2 tur Zayıflık. Bekleme 3 tur.",
+  "aciklama": "Tek düşman: saldırı × 0,8 hasar; %80 şansla 2 tur Zayıflık; %80 şansla 1 yetenek boyunca Körlük. Bekleme 3 tur.",
   "kullaniciDuzenledi": true
  },
  {
@@ -6284,8 +6291,8 @@
    "enAzKarakterSeviyesi": 10
   },
   "bekleme": 5,
-  "hedef": "self",
-  "hedefAdi": "Kendisi",
+  "hedef": "enemy",
+  "hedefAdi": "Tek düşman",
   "gucTuru": "atk",
   "buyununElementGucu": null,
   "manaTemel": 21,
@@ -6365,7 +6372,7 @@
     "hits": 1
    }
   ],
-  "aciklama": "Kendisi: saldırı × 2 hasar, +%50 kritik şansı. Bekleme 5 tur.",
+  "aciklama": "Tek düşman: saldırı × 2 hasar, +%50 kritik şansı. Bekleme 5 tur.",
   "kullaniciDuzenledi": true
  },
  {
@@ -11391,8 +11398,8 @@
    "deger": 5
   },
   "bekleme": 4,
-  "hedef": "self",
-  "hedefAdi": "Kendisi",
+  "hedef": "enemy",
+  "hedefAdi": "Tek düşman",
   "gucTuru": "mag",
   "buyununElementGucu": null,
   "manaTemel": 18,
@@ -11471,7 +11478,7 @@
     "hits": 1
    }
   ],
-  "aciklama": "Kendisi: büyü gücü × 1,1 hasar. Bekleme 4 tur.",
+  "aciklama": "Tek düşman: büyü gücü × 1,1 hasar. Bekleme 4 tur.",
   "kullaniciDuzenledi": true
  },
  {

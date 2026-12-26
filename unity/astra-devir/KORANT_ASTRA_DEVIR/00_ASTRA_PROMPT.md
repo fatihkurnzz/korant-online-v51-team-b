@@ -36,7 +36,8 @@ Sonra `veri/` klasöründeki JSON dosyalarını oyununun veri kaynağı yap. De�
 6. **Savaşçıda Güç**, silahın saldırısıyla çarpılır: her puan silah saldırısının %3,156'sı. Dağıtılan puan, eşya ve Güç Artışı için aynıdır.
 7. **Dayanıklılık:** dağıtılan her puan 15 can; eşyadan gelen puan sınıf ve seviyeye göre başka bir tabloya bakar.
 8. **Durumlar birikmez**, süre ve değerin büyüğü kalır. Süre, durumu taşıyanın kendi turlarıyla azalır.
-9. **Körlük** turla değil kullanılan yetenekle azalır; yalnız tek hedefli yeteneği şaşırtır.
+9. **Körlük** turla değil kullanılan yetenekle azalır; yalnız tek hedefli yeteneği şaşırtır. Karşı tarafta tek kişi varsa hedef değişmez. Bunu veren tek yetenek Suikastçı'nın Kör Etme'sidir (`hancer11`).
+   **İsabet** vuruşun kaçınmaya takılma ihtimalini değiştirmez; zararlı etkilerin tutma şansına eklenir.
 10. **Görünmezlik** düşmana yetenek kullanınca biter; toplu ve rastgele yetenek görünmeze değer.
 11. **Resurrection:** %60 can ve %60 mana, eski beklemeler sürer, o tur oynayamaz ama vurulabilir.
 12. **Hız askıdadır:** herkes eşit sıklıkta oynar.

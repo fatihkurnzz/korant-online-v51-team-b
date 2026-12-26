@@ -1,377 +1,377 @@
-﻿kimlik;ad;tür;sınıf;kuşanma seviyesi;kademe;derece;su verilmiş;artı;Savunma;Can;Mana;Güç;Dayanıklılık;Çeviklik;Zekâ;Büyü Gücü niteliği;Alev Hasarı (büyünün ateş gücü);Yıldırım Hasarı (büyünün yıldırım gücü);Kılıç savunması (%);Balta savunması (%);Mızrak savunması (%);Hançer savunması (%);Ok savunması (%);Topuz savunması (%);Ateş direnci (puan);Yıldırım direnci (puan);Zehir direnci (puan);Büyü direnci (puan);Kilit direnci (%);Can çalma (%);Saldırı yüzdesi (%);İsabet (zararlı etki şansı) (%);Yıldırım direnci gerçek kesinti (%);Ateş direnci gerçek kesinti (%);Büyü direnci gerçek kesinti (%);Zehir direnci gerçek kesinti (%);yan stat adedi;satış (akçe);parçalama taşı (beklenen adet);sonraki artı ücreti;sonraki artı şansı (%);taş;taş adedi;bir artı düşme şansı (%)
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;5;;;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;7;;;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;9;;;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;11;;;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;5;;;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;7;;;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;9;;;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;11;;;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;5;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;7;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;9;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;11;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;5;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;7;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;9;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;11;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;5;;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;7;;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;9;;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;11;;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;5;;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;7;;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;9;;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;11;;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;;;5;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;;;7;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;;;9;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;;;11;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;;;5;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;;;7;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;;;9;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;;;11;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;;5;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;;7;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;;9;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;;11;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;;5;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;;7;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;;9;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;;11;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;0;10;;50;;;;;;;;;;;;;;20;;;;20;;;;;7;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;1;12;;75;;;;;;;;;;;;;;22;;;;22;;;;;7,7;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;2;14;;100;;;;;;;;;;;;;;24;;;;24;;;;;8,4;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;3;16;;125;;;;;;;;;;;;;;26;;;;26;;;;;9,1;;;0;40;0,5;;;;;
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;0;10;;50;;;;;;;;;;;;;;20;;;;20;;;;;7;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;1;12;;75;;;;;;;;;;;;;;22;;;;22;;;;;7,7;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;2;14;;100;;;;;;;;;;;;;;24;;;;24;;;;;8,4;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;3;16;;125;;;;;;;;;;;;;;26;;;;26;;;;;9,1;;;2;160;0,6667;;;;;
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;6;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;8;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;10;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;12;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;6;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;8;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;10;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;12;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;0;0;-100;-100;10;10;10;10;10;;;;;;;;;;;;;;;;;;;;;0;50;0,6;200;100;Kaba Bileği Taşı;1;0
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;1;2;-120;-120;15;15;15;15;15;;;;;;;;;;;;;;;;;;;;;0;100;0,9;800;100;Kaba Bileği Taşı;1;0
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;2;4;-150;-150;20;20;20;20;20;;;;;;;;;;;;;;;;;;;;;0;150;1,2;1800;100;Kaba Bileği Taşı;1;0
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;3;6;-200;-200;25;25;25;25;25;;;;;;;;;;;;;;;;;;;;;0;200;1,5;;;;;
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;0;0;-100;-100;10;10;10;10;10;;;;;;;;;;;;;;;;;;;;;2;200;0,8;400;100;İnce Bileği Taşı;1;0
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;1;2;-120;-120;15;15;15;15;15;;;;;;;;;;;;;;;;;;;;;2;400;1,2;1600;100;İnce Bileği Taşı;1;0
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;2;4;-150;-150;20;20;20;20;20;;;;;;;;;;;;;;;;;;;;;2;600;1,6;3600;100;İnce Bileği Taşı;1;0
-j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;3;6;-200;-200;25;25;25;25;25;;;;;;;;;;;;;;;;;;;;;2;800;2;;;;;
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;0;20;;;;;;;;;;;;;;;;6;6;;;;;;;2,1;2,1;;;0;20;0,3;80;100;Kaba Bileği Taşı;1;0
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;1;23;;;;;;;;;;;;;;;;7;7;;;;;;;2,45;2,45;;;0;40;0,5;320;100;Kaba Bileği Taşı;1;0
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;2;26;;;;;;;;;;;;;;;;8;8;;;;;;;2,8;2,8;;;0;60;0,6;720;100;Kaba Bileği Taşı;1;0
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;3;29;;;;;;;;;;;;;;;;9;9;;;;;;;3,15;3,15;;;0;80;0,8;;;;;
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;0;20;;;;;;;;;;;;;;;;6;6;;;;;;;2,1;2,1;;;2;80;0,4;160;100;İnce Bileği Taşı;1;0
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;1;23;;;;;;;;;;;;;;;;7;7;;;;;;;2,45;2,45;;;2;160;0,6;640;100;İnce Bileği Taşı;1;0
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;2;26;;;;;;;;;;;;;;;;8;8;;;;;;;2,8;2,8;;;2;240;0,8;1440;100;İnce Bileği Taşı;1;0
-j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;3;29;;;;;;;;;;;;;;;;9;9;;;;;;;3,15;3,15;;;2;320;1;;;;;
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;;6;6;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;;8;8;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;;10;10;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;;12;12;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;;6;6;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;;8;8;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;;10;10;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;;12;12;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;0;10;50;50;;6;;;6;;;;;;;;;6;6;;;;;;;2,1;2,1;;;0;20;0,3;80;100;Kaba Bileği Taşı;1;0
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;1;12;75;75;;8;;;8;;;;;;;;;7;7;;;;;;;2,45;2,45;;;0;40;0,5;320;100;Kaba Bileği Taşı;1;0
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;2;14;100;100;;10;;;10;;;;;;;;;8;8;;;;;;;2,8;2,8;;;0;60;0,6;720;100;Kaba Bileği Taşı;1;0
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;3;16;125;125;;12;;;12;;;;;;;;;9;9;;;;;;;3,15;3,15;;;0;80;0,8;;;;;
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;0;10;50;50;;6;;;6;;;;;;;;;6;6;;;;;;;2,1;2,1;;;2;80;0,4;160;100;İnce Bileği Taşı;1;0
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;1;12;75;75;;8;;;8;;;;;;;;;7;7;;;;;;;2,45;2,45;;;2;160;0,6;640;100;İnce Bileği Taşı;1;0
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;2;14;100;100;;10;;;10;;;;;;;;;8;8;;;;;;;2,8;2,8;;;2;240;0,8;1440;100;İnce Bileği Taşı;1;0
-j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;3;16;125;125;;12;;;12;;;;;;;;;9;9;;;;;;;3,15;3,15;;;2;320;1;;;;;
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;0;10;;;;8;;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;160;100;Kaba Bileği Taşı;1;0
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;1;12;;;;10;;;;;;;;;;;;;;;;;;;;;;;;0;80;0,8;640;100;Kaba Bileği Taşı;1;0
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;2;14;;;;12;;;;;;;;;;;;;;;;;;;;;;;;0;120;1;1440;100;Kaba Bileği Taşı;1;0
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;3;16;;;;14;;;;;;;;;;;;;;;;;;;;;;;;0;160;1,3;;;;;
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;0;10;;;;8;;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;320;100;İnce Bileği Taşı;1;0
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;1;12;;;;10;;;;;;;;;;;;;;;;;;;;;;;;2;320;1;1280;100;İnce Bileği Taşı;1;0
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;2;14;;;;12;;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;2880;100;İnce Bileği Taşı;1;0
-j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;3;16;;;;14;;;;;;;;;;;;;;;;;;;;;;;;2;640;1,6667;;;;;
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;6;;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;8;;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;10;;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;12;;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;6;;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;8;;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;10;;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;12;;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;0;15;;;;;;;;;;;;;;;;;;15;15;15;;;;;;5,25;5,25;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;1;17;;;;;;;;;;;;;;;;;;17;17;17;;;;;;5,95;5,95;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;2;19;;;;;;;;;;;;;;;;;;19;19;19;;;;;;6,65;6,65;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;3;21;;;;;;;;;;;;;;;;;;21;21;21;;;;;;7,35;7,35;0;40;0,5;;;;;
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;0;15;;;;;;;;;;;;;;;;;;15;15;15;;;;;;5,25;5,25;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;1;17;;;;;;;;;;;;;;;;;;17;17;17;;;;;;5,95;5,95;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;2;19;;;;;;;;;;;;;;;;;;19;19;19;;;;;;6,65;6,65;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;3;21;;;;;;;;;;;;;;;;;;21;21;21;;;;;;7,35;7,35;2;160;0,6667;;;;;
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;0;5;;;;4;6;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;1;6;;;;5;8;;;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;2;7;;;;6;10;;;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;3;8;;;;7;12;;;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;0;5;;;;4;6;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;1;6;;;;5;8;;;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;2;7;;;;6;10;;;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
-j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;3;8;;;;7;12;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;0;10;;;;6;;;6;;;;;;;;;6;6;;;;;;;2,1;2,1;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;1;12;;;;8;;;8;;;;;;;;;7;7;;;;;;;2,45;2,45;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;2;14;;;;10;;;10;;;;;;;;;8;8;;;;;;;2,8;2,8;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;3;16;;;;12;;;12;;;;;;;;;9;9;;;;;;;3,15;3,15;;;0;40;0,5;;;;;
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;0;10;;;;6;;;6;;;;;;;;;6;6;;;;;;;2,1;2,1;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;1;12;;;;8;;;8;;;;;;;;;7;7;;;;;;;2,45;2,45;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;2;14;;;;10;;;10;;;;;;;;;8;8;;;;;;;2,8;2,8;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;3;16;;;;12;;;12;;;;;;;;;9;9;;;;;;;3,15;3,15;;;2;160;0,6667;;;;;
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;0;15;50;50;;;;;;;;;;;;;;;;10;;20;;;;;;;3,5;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;1;17;75;75;;;;;;;;;;;;;;;;12;;22;;;;;;;4,2;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;2;19;100;100;;;;;;;;;;;;;;;;15;;25;;;;;;;5,25;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;3;21;125;125;;;;;;;;;;;;;;;;20;;30;;;;;;;7;0;40;0,5;;;;;
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;0;15;50;50;;;;;;;;;;;;;;;;10;;20;;;;;;;3,5;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;1;17;75;75;;;;;;;;;;;;;;;;12;;22;;;;;;;4,2;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;2;19;100;100;;;;;;;;;;;;;;;;15;;25;;;;;;;5,25;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;3;21;125;125;;;;;;;;;;;;;;;;20;;30;;;;;;;7;2;160;0,6667;;;;;
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;0;10;;;6;4;;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;1;12;;;8;5;;;;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;2;14;;;10;6;;;;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;3;16;;;12;7;;;;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;0;10;;;6;4;;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;1;12;;;8;5;;;;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;2;14;;;10;6;;;;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
-j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;3;16;;;12;7;;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;0;15;100;;;;;;;;;;;;;;;;;10;;20;;;;;;;3,5;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;1;17;150;;;;;;;;;;;;;;;;;12;;22;;;;;;;4,2;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;2;19;200;;;;;;;;;;;;;;;;;15;;25;;;;;;;5,25;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;3;21;250;;;;;;;;;;;;;;;;;20;;30;;;;;;;7;0;40;0,5;;;;;
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;0;15;100;;;;;;;;;;;;;;;;;10;;20;;;;;;;3,5;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;1;17;150;;;;;;;;;;;;;;;;;12;;22;;;;;;;4,2;2;80;0,4;320;100;İnce Bileği Taşı;1;0
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;2;19;200;;;;;;;;;;;;;;;;;15;;25;;;;;;;5,25;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
-j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;3;21;250;;;;;;;;;;;;;;;;;20;;30;;;;;;;7;2;160;0,6667;;;;;
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;0;10;;;8;;;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;160;100;Kaba Bileği Taşı;1;0
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;1;12;;;10;;;;;;;;;;;;;;;;;;;;;;;;;0;80;0,8;640;100;Kaba Bileği Taşı;1;0
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;2;14;;;12;;;;;;;;;;;;;;;;;;;;;;;;;0;120;1;1440;100;Kaba Bileği Taşı;1;0
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;3;16;;;14;;;;;;;;;;;;;;;;;;;;;;;;;0;160;1,3;;;;;
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;0;10;;;8;;;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;320;100;İnce Bileği Taşı;1;0
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;1;12;;;10;;;;;;;;;;;;;;;;;;;;;;;;;2;320;1;1280;100;İnce Bileği Taşı;1;0
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;2;14;;;12;;;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;2880;100;İnce Bileği Taşı;1;0
-j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;3;16;;;14;;;;;;;;;;;;;;;;;;;;;;;;;2;640;1,6667;;;;;
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;0;10;;;;4;6;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;1;12;;;;5;8;;;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;2;14;;;;6;10;;;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;3;16;;;;7;12;;;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;0;10;;;;4;6;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;1;12;;;;5;8;;;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;2;14;;;;6;10;;;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
-j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;3;16;;;;7;12;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;0;20;;50;;;;10;;;;;;;;;;;;;20;;;;;;;7;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;1;24;;75;;;;12;;;;;;;;;;;;;22;;;;;;;7,7;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;2;28;;100;;;;14;;;;;;;;;;;;;24;;;;;;;8,4;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;3;32;;125;;;;16;;;;;;;;;;;;;26;;;;;;;9,1;;0;120;1;;;;;
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;0;20;;50;;;;10;;;;;;;;;;;;;20;;;;;;;7;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;1;24;;75;;;;12;;;;;;;;;;;;;22;;;;;;;7,7;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;2;28;;100;;;;14;;;;;;;;;;;;;24;;;;;;;8,4;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
-j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;3;32;;125;;;;16;;;;;;;;;;;;;26;;;;;;;9,1;;2;480;1,3333;;;;;
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;0;10;;;;;8;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;160;100;Kaba Bileği Taşı;1;0
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;1;12;;;;;10;;;;;;;;;;;;;;;;;;;;;;;0;80;0,8;640;100;Kaba Bileği Taşı;1;0
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;2;14;;;;;12;;;;;;;;;;;;;;;;;;;;;;;0;120;1;1440;100;Kaba Bileği Taşı;1;0
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;3;16;;;;;14;;;;;;;;;;;;;;;;;;;;;;;0;160;1,3;;;;;
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;0;10;;;;;8;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;320;100;İnce Bileği Taşı;1;0
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;1;12;;;;;10;;;;;;;;;;;;;;;;;;;;;;;2;320;1;1280;100;İnce Bileği Taşı;1;0
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;2;14;;;;;12;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;2880;100;İnce Bileği Taşı;1;0
-j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;3;16;;;;;14;;;;;;;;;;;;;;;;;;;;;;;2;640;1,6667;;;;;
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;0;10;;;;;;6;6;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;1;12;;;;;;8;8;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;2;14;;;;;;10;10;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;3;16;;;;;;12;12;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;0;10;;;;;;6;6;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;1;12;;;;;;8;8;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;2;14;;;;;;10;10;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
-j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;3;16;;;;;;12;12;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;0;20;;;10;;;;;;;;;;;;;;20;;20;;;;;7;;7;;0;50;0,6;200;100;Kaba Bileği Taşı;1;0
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;1;24;;;12;;;;;;;;;;;;;;22;;22;;;;;7,7;;7,7;;0;100;0,9;800;100;Kaba Bileği Taşı;1;0
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;2;28;;;14;;;;;;;;;;;;;;24;;24;;;;;8,4;;8,4;;0;150;1,2;1800;100;Kaba Bileği Taşı;1;0
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;3;32;;;16;;;;;;;;;;;;;;26;;26;;;;;9,1;;9,1;;0;200;1,5;;;;;
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;0;20;;;10;;;;;;;;;;;;;;20;;20;;;;;7;;7;;2;200;0,8;400;100;İnce Bileği Taşı;1;0
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;1;24;;;12;;;;;;;;;;;;;;22;;22;;;;;7,7;;7,7;;2;400;1,2;1600;100;İnce Bileği Taşı;1;0
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;2;28;;;14;;;;;;;;;;;;;;24;;24;;;;;8,4;;8,4;;2;600;1,6;3600;100;İnce Bileği Taşı;1;0
-j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;3;32;;;16;;;;;;;;;;;;;;26;;26;;;;;9,1;;9,1;;2;800;2;;;;;
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;0;15;;;;6;;;6;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;1;17;;;;8;;;8;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;2;19;;;;10;;;10;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;3;21;;;;12;;;12;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;0;15;;;;6;;;6;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;1;17;;;;8;;;8;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;2;19;;;;10;;;10;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
-j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;3;21;;;;12;;;12;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
-u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;0;50;50;50;8;8;8;8;8;20;;;;;;;;30;;;;;;;;;10,5;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;1;54;75;75;12;12;12;12;12;20;;;;;;;;33;;;;;;;;;11,55;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;2;58;100;100;16;16;16;16;16;30;;;;;;;;36;;;;;;;;;12,6;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;3;65;125;125;20;20;20;20;20;40;;;;;;;;39;;;;;;;;;13,65;;;3;12800;10;;;;;
-u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;0;30;50;;7;7;;;;;;;;;;;;20;;;;30;;;;;7;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;1;34;75;;10;10;;;;;;;;;;;;22;;;;32;;;;;7,7;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;2;38;100;;14;14;;;;;;;;;;;;25;;;;35;;;;;8,75;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;3;45;125;;17;17;;;;;;;;;;;;30;;;;40;;;;;10,5;;;3;8000;6,6667;;;;;
-u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;0;50;50;50;;7;7;;;;;;;;;;;;20;;;30;;;;7;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;1;54;75;75;;10;10;;;;;;;;;;;;22;;;32;;;;7,7;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;2;58;100;100;;13;13;;;;;;;;;;;;24;;;34;;;;8,4;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;3;62;125;125;;16;16;;;;;;;;;;;;26;;;36;;;;9,1;;;;3;8000;6,6667;;;;;
-u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;0;40;;50;;7;;;7;;;;;;;;;;20;;;30;;;;7;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;1;44;;75;;10;;;10;;;;;;;;;;22;;;32;;;;7,7;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;2;48;;100;;13;;;13;;;;;;;;;;24;;;34;;;;8,4;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;3;52;;125;;16;;;16;;;;;;;;;;26;;;36;;;;9,1;;;;3;8000;6,6667;;;;;
-u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;5;5;;;5;30;;;;;;;;20;5;;;;;;;1,75;7;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;7;7;;;7;45;;;;;;;;22;7;;;;;;;2,45;7,7;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;10;10;;;10;60;;;;;;;;25;10;;;;;;;3,5;8,75;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;12;12;;;12;75;;;;;;;;30;15;;;;;;;5,25;10,5;;;3;9600;7,7778;;;;;
-u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;;5;5;;5;;30;;;;;;;5;20;;;;;;;7;1,75;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;;7;7;;7;;45;;;;;;;7;22;;;;;;;7,7;2,45;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;;10;10;;10;;60;;;;;;;10;25;;;;;;;8,75;3,5;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;;12;12;;12;;75;;;;;;;15;30;;;;;;;10,5;5,25;;;3;9600;7,7778;;;;;
-u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;15;80;;5;;;;;;;;;;;;;10;10;30;;;;;;3,5;3,5;;10,5;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;17;120;;7;;;;;;;;;;;;;12;12;33;;;;;;4,2;4,2;;11,55;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;19;140;;10;;;;;;;;;;;;;15;15;36;;;;;;5,25;5,25;;12,6;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;21;160;;12;;;;;;;;;;;;;20;20;39;;;;;;7;7;;13,65;3;8000;6,6667;;;;;
-u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;5;5;;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;7;7;;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;10;10;;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;12;12;;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;80;;9;;;;;;;;;;;;;10;10;10;;;;;;3,5;3,5;;3,5;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;120;;11;;;;;;;;;;;;;12;12;10;;;;;;4,2;4,2;;3,5;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;140;;13;;;;;;;;;;;;;15;15;10;;;;;;5,25;5,25;;3,5;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;160;;15;;;;;;;;;;;;;20;20;10;;;;;;7;7;;3,5;3;9600;7,7778;;;;;
-u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;;;;5;5;;;;;;;;;;;;;;;;;;;;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;;;;7;7;;;;;;;;;;;;;;;;;;;;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;;;;10;10;;;;;;;;;;;;;;;;;;;;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;;;;12;12;;;;;;;;;;;;;;;;;;;;;;;3;8000;6,6667;;;;;
-u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;;10;;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;;15;;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;;20;;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;;25;;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;15;60;;;;9;;;;;;;;;;;10;10;;;;;;;3,5;3,5;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;17;100;;;;11;;;;;;;;;;;12;12;;;;;;;4,2;4,2;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;19;120;;;;13;;;;;;;;;;;15;15;;;;;;;5,25;5,25;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;21;140;;;;15;;;;;;;;;;;20;20;;;;;;;7;7;;;3;9600;7,7778;;;;;
-u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;10;60;10;;5;;;5;;;;;;;;;10;10;10;10;;;;;3,5;3,5;3,5;3,5;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;12;100;40;;7;;;7;;;;;;;;;12;12;12;12;;;;;4,2;4,2;4,2;4,2;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;14;120;70;;9;;;9;;;;;;;;;15;15;15;15;;;;;5,25;5,25;5,25;5,25;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;16;140;100;;11;;;11;;;;;;;;;20;20;20;20;;;;;7;7;7;7;3;9600;7,7778;;;;;
-u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;15;60;;5;5;;;;;;;;;;;;10;10;;30;;;;;3,5;3,5;10,5;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;17;100;;7;7;;;;;;;;;;;;12;12;;32;;;;;4,2;4,2;11,2;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;19;120;;9;9;;;;;;;;;;;;15;15;;35;;;;;5,25;5,25;12,25;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;21;140;;11;11;;;;;;;;;;;;20;20;;40;;;;;7;7;14;;3;9600;7,7778;;;;;
-u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;15;50;40;;;;5;;;;;;;;;;10;10;10;10;;;;;3,5;3,5;3,5;3,5;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;17;75;60;;;;7;;;;;;;;;;12;12;12;12;;;;;4,2;4,2;4,2;4,2;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;19;100;80;;;;10;;;;;;;;;;15;15;15;15;;;;;5,25;5,25;5,25;5,25;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;21;125;100;;;;12;;;;;;;;;;20;20;20;20;;;;;7;7;7;7;3;8000;6,6667;;;;;
-u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;10;;;8;;;;;;;;;;;;;;;;;;;;;;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;12;;;12;;;;;;;;;;;;;;;;;;;;;;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;15;;;16;;;;;;;;;;;;;;;;;;;;;;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;20;;;20;;;;;;;;;;;;;;;;;;;;;;;;;3;8000;6,6667;;;;;
-u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;50;;;;;;;;;;10;10;10;10;10;10;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;52;;;;;;;;;;11;11;11;11;11;11;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;54;;;;;;;;;;12;12;12;12;12;12;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;56;;;;;;;;;;13;13;13;13;13;13;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;0;30;50;;;;;10;;;;10;10;10;10;10;10;;;;;;;;;;;;;3;2800;3,5556;1680;100;Usta Bileği Taşı;1;0
-u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;1;32;75;;;;;15;;;;11;11;11;11;11;11;;;;;;;;;;;;;3;5600;5,3333;6720;100;Usta Bileği Taşı;1;0
-u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;2;34;100;;;;;20;;;;12;12;12;12;12;12;;;;;;;;;;;;;3;8400;7,1111;15120;100;Usta Bileği Taşı;1;0
-u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;3;36;125;;;;;25;;;;13;13;13;13;13;13;;;;;;;;;;;;;3;11200;8,8889;;;;;
-u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;30;;;;;;;;;;;;10;10;;10;;30;;;;;50;;10,5;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;32;;;;;;;;;;;;11;11;;11;;33;;;;;50;;11,55;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;34;;;;;;;;;;;;12;12;;12;;36;;;;;50;;12,6;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;36;;;;;;;;;;;;13;13;;13;;39;;;;;50;;13,65;;;;3;9600;7,7778;;;;;
-u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;10;;;5;5;;;;;;;;5;5;;5;;30;;;;;50;;10,5;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;12;;;9;9;;;;;;;;6;6;;6;;33;;;;;50;;11,55;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;14;;;13;13;;;;;;;;8;8;;8;;36;;;;;50;;12,6;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;16;;;17;17;;;;;;;;10;10;;10;;39;;;;;50;;13,65;;;;3;9600;7,7778;;;;;
-u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;0;30;;;;;10;;;;;;;;;;;;;;;;;;20;;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;1;32;;;;;15;;;;;;;;;;;;;;;;;;22;;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;2;34;;;;;20;;;;;;;;;;;;;;;;;;24;;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;3;36;;;;;25;;;;;;;;;;;;;;;;;;26;;;;;3;8000;6,6667;;;;;
-u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;50;50;;;10;;;;;;;;;;;20;30;;;;;;;10,5;7;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;75;75;;;14;;;;;;;;;;;23;33;;;;;;;11,55;8,05;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;100;100;;;18;;;;;;;;;;;28;38;;;;;;;13,3;9,8;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;125;125;;;22;;;;;;;;;;;35;45;;;;;;;15,75;12,25;;;3;9600;7,7778;;;;;
-u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;50;50;;10;;;;;;;;;;;;20;30;;;;;;;10,5;7;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;75;75;;14;;;;;;;;;;;;23;33;;;;;;;11,55;8,05;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;100;100;;18;;;;;;;;;;;;28;38;;;;;;;13,3;9,8;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;125;125;;22;;;;;;;;;;;;35;45;;;;;;;15,75;12,25;;;3;9600;7,7778;;;;;
-u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;;;;5;20;;;;;;10;10;10;10;10;10;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;;;;7;25;;;;;;11;11;11;11;11;11;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;;;;10;30;;;;;;12;12;12;12;12;12;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;;;;12;35;;;;;;13;13;13;13;13;13;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;21;;;1;10;;;;;;1;1;1;1;1;1;;;;;;1;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;21;;;3;15;;;;;;3;3;3;3;3;3;;;;;;3;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;21;;;6;20;;;;;;6;6;6;6;6;6;;;;;;6;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;21;;;9;25;;;;;;9;9;9;9;9;9;;;;;;9;;;;;;;3;12800;10;;;;;
-u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;21;;;;10;1;;;;;1;1;1;1;1;1;;;;;;1;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;21;;;;15;3;;;;;3;3;3;3;3;3;;;;;;3;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;21;;;;20;6;;;;;6;6;6;6;6;6;;;;;;6;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;21;;;;25;9;;;;;9;9;9;9;9;9;;;;;;9;;;;;;;3;12800;10;;;;;
-u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;21;;;;10;;2;1;;;1;1;1;1;1;1;;;;;;1;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;21;;;;15;;5;3;;;3;3;3;3;3;3;;;;;;3;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;21;;;;20;;8;6;;;6;6;6;6;6;6;;;;;;6;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;21;;;;25;;11;9;;;9;9;9;9;9;9;;;;;;9;;;;;;;3;12800;10;;;;;
-u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;100;150;5;5;5;;;;;;;;;;;30;10;;;;;;;3,5;10,5;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;150;225;7;7;7;;;;;;;;;;;32;12;;;;;;;4,2;11,2;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;200;300;10;10;10;;;;;;;;;;;35;15;;;;;;;5,25;12,25;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;250;375;12;12;12;;;;;;;;;;;40;20;;;;;;;7;14;;;3;8000;6,6667;;;;;
-u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;50;;15;;;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;75;;20;;;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;100;;25;;;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;125;;30;;;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;;50;;;15;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;;75;;;20;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;;100;;;25;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;;125;;;30;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;150;100;;10;;5;5;;;;;;;;;;;20;;20;;;;;;;7;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;225;150;;15;;7;7;;;;;;;;;;;22;;22;;;;;;;7,7;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;300;200;;20;;10;10;;;;;;;;;;;25;;25;;;;;;;8,75;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;375;250;;25;;12;12;;;;;;;;;;;30;;30;;;;;;;10,5;3;8000;6,6667;;;;;
-u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;;300;100;;;;;;;;10;;10;10;;10;;;;;;;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;;325;125;;;;;;;;11;;11;11;;11;;;;;;;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;;350;150;;;;;;;;12;;12;12;;12;;;;;;;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;;375;175;;;;;;;;13;;13;13;;13;;;;;;;;;;;;;3;12800;10;;;;;
-u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;;;;;;;;;;;10;10;;10;;10;20;20;;;;;;;7;7;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;;;;;;;;;;;11;11;;11;;11;22;22;;;;;;;7,7;7,7;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;;;;;;;;;;;12;12;;12;;12;24;24;;;;;;;8,4;8,4;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;;;;;;;;;;;13;13;;13;;13;26;26;;;;;;;9,1;9,1;;;3;12800;10;;;;;
-u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;50;50;;;;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;22;75;75;;;;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;24;100;100;;;;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;26;125;125;;;;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;10;;;;;;;;;;;;;;30;;;;;;;10,5;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;22;;;12;;;;;;;;;;;;;;32;;;;;;;11,2;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;24;;;14;;;;;;;;;;;;;;34;;;;;;;11,9;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;26;;;16;;;;;;;;;;;;;;36;;;;;;;12,6;;;;3;9600;7,7778;;;;;
-u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;30;;;;;;;;;;;;;;;;30;15;15;15;15;;;;5,25;10,5;5,25;5,25;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;32;;;;;;;;;;;;;;;;32;16;16;16;16;;;;5,6;11,2;5,6;5,6;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;34;;;;;;;;;;;;;;;;34;17;17;17;17;;;;5,95;11,9;5,95;5,95;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;36;;;;;;;;;;;;;;;;36;18;18;18;18;;;;6,3;12,6;6,3;6,3;3;9600;7,7778;;;;;
-u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;0;;;;;;8;;;;;;;;;;;15;15;;;;;;;5,25;5,25;;;3;1600;2,2222;960;100;Usta Bileği Taşı;1;0
-u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;1;;;;;;10;;;;;;;;;;;17;17;;;;;;;5,95;5,95;;;3;3200;3,3333;3840;100;Usta Bileği Taşı;1;0
-u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;2;;;;;;12;;;;;;;;;;;19;19;;;;;;;6,65;6,65;;;3;4800;4,4444;8640;100;Usta Bileği Taşı;1;0
-u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;3;;;;;;14;;;;;;;;;;;21;21;;;;;;;7,35;7,35;;;3;6400;5,5556;;;;;
-u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;10;40;40;;;5;;;;;;;;;;;10;10;;;;;;;3,5;3,5;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;12;60;60;;;7;;;;;;;;;;;12;12;;;;;;;4,2;4,2;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;14;80;80;;;10;;;;;;;;;;;15;15;;;;;;;5,25;5,25;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;16;100;100;;;12;;;;;;;;;;;20;20;;;;;;;7;7;;;3;8000;6,6667;;;;;
-u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;;5;;;5;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
-u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;;7;;;7;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
-u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;;10;;;10;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
-u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;;12;;;12;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
-u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;0;50;;;;;;;;;;10;;10;10;;10;;;;;;;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;1;52;;;;;;;;;;11;;11;11;;11;;;;;;;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;2;54;;;;;;;;;;12;;12;12;;12;;;;;;;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;3;56;;;;;;;;;;13;;13;13;;13;;;;;;;;;;;;;3;12800;10;;;;;
-u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;;100;5;;10;10;;;;;;;;;;;;15;15;15;;;;;;5,25;5,25;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
-u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;;150;7;;15;15;;;;;;;;;;;;17;17;17;;;;;;5,95;5,95;3;4000;4;4800;100;Usta Bileği Taşı;1;0
-u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;;200;10;;20;20;;;;;;;;;;;;20;20;20;;;;;;7;7;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
-u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;;250;12;;25;25;;;;;;;;;;;;25;25;25;;;;;;8,75;8,75;3;8000;6,6667;;;;;
-u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;50;;;;;;;;;;;10;10;10;;10;;;;;;;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
-u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;52;;;;;;;;;;;11;11;11;;11;;;;;;;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
-u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;54;;;;;;;;;;;12;12;12;;12;;;;;;;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
-u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;56;;;;;;;;;;;13;13;13;;13;;;;;;;;;;;;;3;12800;10;;;;;
+﻿kimlik;ad;tür;sınıf;kuşanma seviyesi;kademe;derece;su verilmiş;artı;Savunma;Can;Mana;Güç;Dayanıklılık;Çeviklik;Zekâ;Büyü Gücü niteliği;Alev Hasarı (büyünün ateş gücü);Yıldırım Hasarı (büyünün yıldırım gücü);Kılıç savunması (%);Balta savunması (%);Mızrak savunması (%);Hançer savunması (%);Ok savunması (%);Topuz savunması (%);Ateş direnci (puan);Yıldırım direnci (puan);Zehir direnci (puan);Büyü direnci (puan);Kilit direnci (%);Can çalma (%);İsabet (zararlı etki şansı) (%);Yıldırım direnci gerçek kesinti (%);Ateş direnci gerçek kesinti (%);Büyü direnci gerçek kesinti (%);Zehir direnci gerçek kesinti (%);yan stat adedi;satış (akçe);parçalama taşı (beklenen adet);sonraki artı ücreti;sonraki artı şansı (%);taş;taş adedi;bir artı düşme şansı (%)
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;5;;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;7;;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;9;;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;11;;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;5;;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;7;;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;9;;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:0;Tunç Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;11;;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;5;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;7;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;9;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;11;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;5;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;7;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;9;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:0:1;Tunç Çeviklik Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;11;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;5;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;7;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;9;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;11;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;5;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;7;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;9;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:0:2;Tunç Can Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;11;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;;;5;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;;;7;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;;;9;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;;;11;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;;;5;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;;;7;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;;;9;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:0:3;Tunç Mana Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;;;11;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;;5;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;;7;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;;9;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;;11;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;;5;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;;7;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;;9;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:0:4;Tunç Zekâ Küpesi;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;;11;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;0;10;;50;;;;;;;;;;;;;;20;;;;20;;;;7;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;1;12;;75;;;;;;;;;;;;;;22;;;;22;;;;7,7;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;2;14;;100;;;;;;;;;;;;;;24;;;;24;;;;8,4;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;3;16;;125;;;;;;;;;;;;;;26;;;;26;;;;9,1;;;0;40;0,5;;;;;
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;0;10;;50;;;;;;;;;;;;;;20;;;;20;;;;7;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;1;12;;75;;;;;;;;;;;;;;22;;;;22;;;;7,7;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;2;14;;100;;;;;;;;;;;;;;24;;;;24;;;;8,4;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ring:0;Gümüş Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;3;16;;125;;;;;;;;;;;;;;26;;;;26;;;;9,1;;;2;160;0,6667;;;;;
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;6;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;8;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;10;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;12;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;6;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;8;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;10;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:1;Gümüş Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;12;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;0;0;-100;-100;10;10;10;10;10;;;;;;;;;;;;;;;;;;;;0;50;0,6;200;100;Kaba Bileği Taşı;1;0
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;1;2;-120;-120;15;15;15;15;15;;;;;;;;;;;;;;;;;;;;0;100;0,9;800;100;Kaba Bileği Taşı;1;0
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;2;4;-150;-150;20;20;20;20;20;;;;;;;;;;;;;;;;;;;;0;150;1,2;1800;100;Kaba Bileği Taşı;1;0
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Standart;hayır;3;6;-200;-200;25;25;25;25;25;;;;;;;;;;;;;;;;;;;;0;200;1,5;;;;;
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;0;0;-100;-100;10;10;10;10;10;;;;;;;;;;;;;;;;;;;;2;200;0,8;400;100;İnce Bileği Taşı;1;0
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;1;2;-120;-120;15;15;15;15;15;;;;;;;;;;;;;;;;;;;;2;400;1,2;1600;100;İnce Bileği Taşı;1;0
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;2;4;-150;-150;20;20;20;20;20;;;;;;;;;;;;;;;;;;;;2;600;1,6;3600;100;İnce Bileği Taşı;1;0
+j:neck:1;Lanet Tılsımı;Kolye;Bütün sınıflar;1;4;Nadir;hayır;3;6;-200;-200;25;25;25;25;25;;;;;;;;;;;;;;;;;;;;2;800;2;;;;;
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;0;20;;;;;;;;;;;;;;;;6;6;;;;;;2,1;2,1;;;0;20;0,3;80;100;Kaba Bileği Taşı;1;0
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;1;23;;;;;;;;;;;;;;;;7;7;;;;;;2,45;2,45;;;0;40;0,5;320;100;Kaba Bileği Taşı;1;0
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;2;26;;;;;;;;;;;;;;;;8;8;;;;;;2,8;2,8;;;0;60;0,6;720;100;Kaba Bileği Taşı;1;0
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Standart;hayır;3;29;;;;;;;;;;;;;;;;9;9;;;;;;3,15;3,15;;;0;80;0,8;;;;;
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;0;20;;;;;;;;;;;;;;;;6;6;;;;;;2,1;2,1;;;2;80;0,4;160;100;İnce Bileği Taşı;1;0
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;1;23;;;;;;;;;;;;;;;;7;7;;;;;;2,45;2,45;;;2;160;0,6;640;100;İnce Bileği Taşı;1;0
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;2;26;;;;;;;;;;;;;;;;8;8;;;;;;2,8;2,8;;;2;240;0,8;1440;100;İnce Bileği Taşı;1;0
+j:belt:1;Gümüş Kemer;Kemer;Bütün sınıflar;1;1;Nadir;hayır;3;29;;;;;;;;;;;;;;;;9;9;;;;;;3,15;3,15;;;2;320;1;;;;;
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;;;6;6;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;;;8;8;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;;;10;10;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;;;12;12;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;;;6;6;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;;;8;8;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;;;10;10;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:2;İnci Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;;;12;12;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;0;10;50;50;;6;;;6;;;;;;;;;6;6;;;;;;2,1;2,1;;;0;20;0,3;80;100;Kaba Bileği Taşı;1;0
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;1;12;75;75;;8;;;8;;;;;;;;;7;7;;;;;;2,45;2,45;;;0;40;0,5;320;100;Kaba Bileği Taşı;1;0
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;2;14;100;100;;10;;;10;;;;;;;;;8;8;;;;;;2,8;2,8;;;0;60;0,6;720;100;Kaba Bileği Taşı;1;0
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Standart;hayır;3;16;125;125;;12;;;12;;;;;;;;;9;9;;;;;;3,15;3,15;;;0;80;0,8;;;;;
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;0;10;50;50;;6;;;6;;;;;;;;;6;6;;;;;;2,1;2,1;;;2;80;0,4;160;100;İnce Bileği Taşı;1;0
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;1;12;75;75;;8;;;8;;;;;;;;;7;7;;;;;;2,45;2,45;;;2;160;0,6;640;100;İnce Bileği Taşı;1;0
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;2;14;100;100;;10;;;10;;;;;;;;;8;8;;;;;;2,8;2,8;;;2;240;0,8;1440;100;İnce Bileği Taşı;1;0
+j:neck:2;Tanrıça Tılsımı;Kolye;Bütün sınıflar;1;1;Nadir;hayır;3;16;125;125;;12;;;12;;;;;;;;;9;9;;;;;;3,15;3,15;;;2;320;1;;;;;
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;0;10;;;;8;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;160;100;Kaba Bileği Taşı;1;0
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;1;12;;;;10;;;;;;;;;;;;;;;;;;;;;;;0;80;0,8;640;100;Kaba Bileği Taşı;1;0
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;2;14;;;;12;;;;;;;;;;;;;;;;;;;;;;;0;120;1;1440;100;Kaba Bileği Taşı;1;0
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;3;16;;;;14;;;;;;;;;;;;;;;;;;;;;;;0;160;1,3;;;;;
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;0;10;;;;8;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;320;100;İnce Bileği Taşı;1;0
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;1;12;;;;10;;;;;;;;;;;;;;;;;;;;;;;2;320;1;1280;100;İnce Bileği Taşı;1;0
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;2;14;;;;12;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;2880;100;İnce Bileği Taşı;1;0
+j:belt:2;Yaşam Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;3;16;;;;14;;;;;;;;;;;;;;;;;;;;;;;2;640;1,6667;;;;;
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;0;;;;;6;;;;;;;;;;;;;;;;;;;;;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;1;;;;;8;;;;;;;;;;;;;;;;;;;;;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;2;;;;;10;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Standart;hayır;3;;;;;12;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;;;;;
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;0;;;;;6;;;;;;;;;;;;;;;;;;;;;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;1;;;;;8;;;;;;;;;;;;;;;;;;;;;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;2;;;;;10;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ear:3;Altın Küpe;Küpe;Bütün sınıflar;1;0;Nadir;hayır;3;;;;;12;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;;;;;
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;0;15;;;;;;;;;;;;;;;;;;15;15;15;;;;;5,25;5,25;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;1;17;;;;;;;;;;;;;;;;;;17;17;17;;;;;5,95;5,95;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;2;19;;;;;;;;;;;;;;;;;;19;19;19;;;;;6,65;6,65;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Standart;hayır;3;21;;;;;;;;;;;;;;;;;;21;21;21;;;;;7,35;7,35;0;40;0,5;;;;;
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;0;15;;;;;;;;;;;;;;;;;;15;15;15;;;;;5,25;5,25;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;1;17;;;;;;;;;;;;;;;;;;17;17;17;;;;;5,95;5,95;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;2;19;;;;;;;;;;;;;;;;;;19;19;19;;;;;6,65;6,65;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:belt:3;Tunç Kemer;Kemer;Bütün sınıflar;1;0;Nadir;hayır;3;21;;;;;;;;;;;;;;;;;;21;21;21;;;;;7,35;7,35;2;160;0,6667;;;;;
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;0;5;;;;4;6;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;1;6;;;;5;8;;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;2;7;;;;6;10;;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Standart;hayır;3;8;;;;7;12;;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;0;5;;;;4;6;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;1;6;;;;5;8;;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;2;7;;;;6;10;;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
+j:ear:4;Ak Gümüş Küpe;Küpe;Bütün sınıflar;1;2;Nadir;hayır;3;8;;;;7;12;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;0;10;;;;6;;;6;;;;;;;;;6;6;;;;;;2,1;2,1;;;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;1;12;;;;8;;;8;;;;;;;;;7;7;;;;;;2,45;2,45;;;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;2;14;;;;10;;;10;;;;;;;;;8;8;;;;;;2,8;2,8;;;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Standart;hayır;3;16;;;;12;;;12;;;;;;;;;9;9;;;;;;3,15;3,15;;;0;40;0,5;;;;;
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;0;10;;;;6;;;6;;;;;;;;;6;6;;;;;;2,1;2,1;;;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;1;12;;;;8;;;8;;;;;;;;;7;7;;;;;;2,45;2,45;;;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;2;14;;;;10;;;10;;;;;;;;;8;8;;;;;;2,8;2,8;;;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:neck:4;Billur Kolye;Kolye;Bütün sınıflar;1;0;Nadir;hayır;3;16;;;;12;;;12;;;;;;;;;9;9;;;;;;3,15;3,15;;;2;160;0,6667;;;;;
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;0;15;50;50;;;;;;;;;;;;;;;;10;;20;;;;;;3,5;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;1;17;75;75;;;;;;;;;;;;;;;;12;;22;;;;;;4,2;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;2;19;100;100;;;;;;;;;;;;;;;;15;;25;;;;;;5,25;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;3;21;125;125;;;;;;;;;;;;;;;;20;;30;;;;;;7;0;40;0,5;;;;;
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;0;15;50;50;;;;;;;;;;;;;;;;10;;20;;;;;;3,5;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;1;17;75;75;;;;;;;;;;;;;;;;12;;22;;;;;;4,2;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;2;19;100;100;;;;;;;;;;;;;;;;15;;25;;;;;;5,25;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ring:4;Zümrüt Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;3;21;125;125;;;;;;;;;;;;;;;;20;;30;;;;;;7;2;160;0,6667;;;;;
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;0;10;;;6;4;;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;1;12;;;8;5;;;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;2;14;;;10;6;;;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;3;16;;;12;7;;;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;0;10;;;6;4;;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;1;12;;;8;5;;;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;2;14;;;10;6;;;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
+j:neck:5;Kara Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;3;16;;;12;7;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;0;15;100;;;;;;;;;;;;;;;;;10;;20;;;;;;3,5;0;10;0,2;40;100;Kaba Bileği Taşı;1;0
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;1;17;150;;;;;;;;;;;;;;;;;12;;22;;;;;;4,2;0;20;0,3;160;100;Kaba Bileği Taşı;1;0
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;2;19;200;;;;;;;;;;;;;;;;;15;;25;;;;;;5,25;0;30;0,4;360;100;Kaba Bileği Taşı;1;0
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Standart;hayır;3;21;250;;;;;;;;;;;;;;;;;20;;30;;;;;;7;0;40;0,5;;;;;
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;0;15;100;;;;;;;;;;;;;;;;;10;;20;;;;;;3,5;2;40;0,2667;80;100;İnce Bileği Taşı;1;0
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;1;17;150;;;;;;;;;;;;;;;;;12;;22;;;;;;4,2;2;80;0,4;320;100;İnce Bileği Taşı;1;0
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;2;19;200;;;;;;;;;;;;;;;;;15;;25;;;;;;5,25;2;120;0,5333;720;100;İnce Bileği Taşı;1;0
+j:ring:5;Yakut Yüzük;Yüzük;Bütün sınıflar;1;0;Nadir;hayır;3;21;250;;;;;;;;;;;;;;;;;20;;30;;;;;;7;2;160;0,6667;;;;;
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;0;10;;;8;;;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;160;100;Kaba Bileği Taşı;1;0
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;1;12;;;10;;;;;;;;;;;;;;;;;;;;;;;;0;80;0,8;640;100;Kaba Bileği Taşı;1;0
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;2;14;;;12;;;;;;;;;;;;;;;;;;;;;;;;0;120;1;1440;100;Kaba Bileği Taşı;1;0
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;3;16;;;14;;;;;;;;;;;;;;;;;;;;;;;;0;160;1,3;;;;;
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;0;10;;;8;;;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;320;100;İnce Bileği Taşı;1;0
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;1;12;;;10;;;;;;;;;;;;;;;;;;;;;;;;2;320;1;1280;100;İnce Bileği Taşı;1;0
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;2;14;;;12;;;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;2880;100;İnce Bileği Taşı;1;0
+j:belt:5;Güç Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;3;16;;;14;;;;;;;;;;;;;;;;;;;;;;;;2;640;1,6667;;;;;
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;0;10;;;;4;6;;;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;1;12;;;;5;8;;;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;2;14;;;;6;10;;;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;3;16;;;;7;12;;;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;0;10;;;;4;6;;;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;1;12;;;;5;8;;;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;2;14;;;;6;10;;;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
+j:neck:6;Gök Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;3;16;;;;7;12;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;0;20;;50;;;;10;;;;;;;;;;;;;20;;;;;;7;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;1;24;;75;;;;12;;;;;;;;;;;;;22;;;;;;7,7;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;2;28;;100;;;;14;;;;;;;;;;;;;24;;;;;;8,4;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Standart;hayır;3;32;;125;;;;16;;;;;;;;;;;;;26;;;;;;9,1;;0;120;1;;;;;
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;0;20;;50;;;;10;;;;;;;;;;;;;20;;;;;;7;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;1;24;;75;;;;12;;;;;;;;;;;;;22;;;;;;7,7;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;2;28;;100;;;;14;;;;;;;;;;;;;24;;;;;;8,4;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
+j:ring:6;Platin Yüzük;Yüzük;Bütün sınıflar;1;2;Nadir;hayır;3;32;;125;;;;16;;;;;;;;;;;;;26;;;;;;9,1;;2;480;1,3333;;;;;
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;0;10;;;;;8;;;;;;;;;;;;;;;;;;;;;;0;40;0,5;160;100;Kaba Bileği Taşı;1;0
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;1;12;;;;;10;;;;;;;;;;;;;;;;;;;;;;0;80;0,8;640;100;Kaba Bileği Taşı;1;0
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;2;14;;;;;12;;;;;;;;;;;;;;;;;;;;;;0;120;1;1440;100;Kaba Bileği Taşı;1;0
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Standart;hayır;3;16;;;;;14;;;;;;;;;;;;;;;;;;;;;;0;160;1,3;;;;;
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;0;10;;;;;8;;;;;;;;;;;;;;;;;;;;;;2;160;0,6667;320;100;İnce Bileği Taşı;1;0
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;1;12;;;;;10;;;;;;;;;;;;;;;;;;;;;;2;320;1;1280;100;İnce Bileği Taşı;1;0
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;2;14;;;;;12;;;;;;;;;;;;;;;;;;;;;;2;480;1,3333;2880;100;İnce Bileği Taşı;1;0
+j:belt:6;Çeviklik Kemeri;Kemer;Bütün sınıflar;1;3;Nadir;hayır;3;16;;;;;14;;;;;;;;;;;;;;;;;;;;;;2;640;1,6667;;;;;
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;0;10;;;;;;6;6;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;1;12;;;;;;8;8;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;2;14;;;;;;10;10;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Standart;hayır;3;16;;;;;;12;12;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;0;10;;;;;;6;6;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;1;12;;;;;;8;8;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;2;14;;;;;;10;10;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
+j:neck:7;Ak Ejder Kolyesi;Kolye;Bütün sınıflar;1;2;Nadir;hayır;3;16;;;;;;12;12;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;0;20;;;10;;;;;;;;;;;;;;20;;20;;;;7;;7;;0;50;0,6;200;100;Kaba Bileği Taşı;1;0
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;1;24;;;12;;;;;;;;;;;;;;22;;22;;;;7,7;;7,7;;0;100;0,9;800;100;Kaba Bileği Taşı;1;0
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;2;28;;;14;;;;;;;;;;;;;;24;;24;;;;8,4;;8,4;;0;150;1,2;1800;100;Kaba Bileği Taşı;1;0
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Standart;hayır;3;32;;;16;;;;;;;;;;;;;;26;;26;;;;9,1;;9,1;;0;200;1,5;;;;;
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;0;20;;;10;;;;;;;;;;;;;;20;;20;;;;7;;7;;2;200;0,8;400;100;İnce Bileği Taşı;1;0
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;1;24;;;12;;;;;;;;;;;;;;22;;22;;;;7,7;;7,7;;2;400;1,2;1600;100;İnce Bileği Taşı;1;0
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;2;28;;;14;;;;;;;;;;;;;;24;;24;;;;8,4;;8,4;;2;600;1,6;3600;100;İnce Bileği Taşı;1;0
+j:ring:7;Elmas Yüzük;Yüzük;Bütün sınıflar;1;4;Nadir;hayır;3;32;;;16;;;;;;;;;;;;;;26;;26;;;;9,1;;9,1;;2;800;2;;;;;
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;0;15;;;;6;;;6;;;;;;;;;;;;;;;;;;;;0;30;0,4;120;100;Kaba Bileği Taşı;1;0
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;1;17;;;;8;;;8;;;;;;;;;;;;;;;;;;;;0;60;0,6;480;100;Kaba Bileği Taşı;1;0
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;2;19;;;;10;;;10;;;;;;;;;;;;;;;;;;;;0;90;0,8;1080;100;Kaba Bileği Taşı;1;0
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Standart;hayır;3;21;;;;12;;;12;;;;;;;;;;;;;;;;;;;;0;120;1;;;;;
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;0;15;;;;6;;;6;;;;;;;;;;;;;;;;;;;;2;120;0,5333;240;100;İnce Bileği Taşı;1;0
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;1;17;;;;8;;;8;;;;;;;;;;;;;;;;;;;;2;240;0,8;960;100;İnce Bileği Taşı;1;0
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;2;19;;;;10;;;10;;;;;;;;;;;;;;;;;;;;2;360;1,0667;2160;100;İnce Bileği Taşı;1;0
+j:belt:7;Billur Kemer;Kemer;Bütün sınıflar;1;2;Nadir;hayır;3;21;;;;12;;;12;;;;;;;;;;;;;;;;;;;;2;480;1,3333;;;;;
+u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;0;50;50;50;8;8;8;8;8;20;;;;;;;;30;;;;;;;;10,5;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;1;54;75;75;12;12;12;12;12;20;;;;;;;;33;;;;;;;;11,55;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;2;58;100;100;16;16;16;16;16;30;;;;;;;;36;;;;;;;;12,6;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:felankor;Felankor Yüzüğü;Yüzük;Bütün sınıflar;1;7;Eşsiz;hayır;3;65;125;125;20;20;20;20;20;40;;;;;;;;39;;;;;;;;13,65;;;3;12800;10;;;;;
+u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;0;30;50;;7;7;;;;;;;;;;;;20;;;;30;;;;7;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;1;34;75;;10;10;;;;;;;;;;;;22;;;;32;;;;7,7;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;2;38;100;;14;14;;;;;;;;;;;;25;;;;35;;;;8,75;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:roc;Cesaret Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;3;45;125;;17;17;;;;;;;;;;;;30;;;;40;;;;10,5;;;3;8000;6,6667;;;;;
+u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;0;50;50;50;;7;7;;;;;;;;;;;;20;;;30;;;7;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;1;54;75;75;;10;10;;;;;;;;;;;;22;;;32;;;7,7;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;2;58;100;100;;13;13;;;;;;;;;;;;24;;;34;;;8,4;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:rol;Yaşam Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;3;62;125;125;;16;16;;;;;;;;;;;;26;;;36;;;9,1;;;;3;8000;6,6667;;;;;
+u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;0;40;;50;;7;;;7;;;;;;;;;;20;;;30;;;7;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;1;44;;75;;10;;;10;;;;;;;;;;22;;;32;;;7,7;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;2;48;;100;;13;;;13;;;;;;;;;;24;;;34;;;8,4;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:rom;Büyü Yüzüğü;Yüzük;Bütün sınıflar;1;4;Eşsiz;hayır;3;52;;125;;16;;;16;;;;;;;;;;26;;;36;;;9,1;;;;3;8000;6,6667;;;;;
+u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;5;5;;;5;30;;;;;;;;20;5;;;;;;1,75;7;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;7;7;;;7;45;;;;;;;;22;7;;;;;;2,45;7,7;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;10;10;;;10;60;;;;;;;;25;10;;;;;;3,5;8,75;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:flamering;Alev Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;12;12;;;12;75;;;;;;;;30;15;;;;;;5,25;10,5;;;3;9600;7,7778;;;;;
+u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;;5;5;;5;;30;;;;;;;5;20;;;;;;7;1,75;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;;7;7;;7;;45;;;;;;;7;22;;;;;;7,7;2,45;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;;10;10;;10;;60;;;;;;;10;25;;;;;;8,75;3,5;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:imirring;Imir Yüzüğü;Yüzük;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;;12;12;;12;;75;;;;;;;15;30;;;;;;10,5;5,25;;;3;9600;7,7778;;;;;
+u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;15;80;;5;;;;;;;;;;;;;10;10;30;;;;;3,5;3,5;;10,5;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;17;120;;7;;;;;;;;;;;;;12;12;33;;;;;4,2;4,2;;11,55;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;19;140;;10;;;;;;;;;;;;;15;15;36;;;;;5,25;5,25;;12,6;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:warear;Savaşçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;21;160;;12;;;;;;;;;;;;;20;20;39;;;;;7;7;;13,65;3;8000;6,6667;;;;;
+u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;5;5;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;7;7;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;10;10;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:platear;Platin Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;12;12;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;80;;9;;;;;;;;;;;;;10;10;10;;;;;3,5;3,5;;3,5;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;120;;11;;;;;;;;;;;;;12;12;10;;;;;4,2;4,2;;3,5;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;140;;13;;;;;;;;;;;;;15;15;10;;;;;5,25;5,25;;3,5;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:sirtlankupesi;Minotor Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;160;;15;;;;;;;;;;;;;20;20;10;;;;;7;7;;3,5;3;9600;7,7778;;;;;
+u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;;;;5;5;;;;;;;;;;;;;;;;;;;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;;;;7;7;;;;;;;;;;;;;;;;;;;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;;;;10;10;;;;;;;;;;;;;;;;;;;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:eme;Elf Metali Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;;;;12;12;;;;;;;;;;;;;;;;;;;;;;3;8000;6,6667;;;;;
+u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;;10;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;;15;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;;20;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:mezarkupesi;Gizli Gümüş Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;;25;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;15;60;;;;9;;;;;;;;;;;10;10;;;;;;3,5;3,5;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;17;100;;;;11;;;;;;;;;;;12;12;;;;;;4,2;4,2;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;19;120;;;;13;;;;;;;;;;;15;15;;;;;;5,25;5,25;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:coc;Kokatris Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;21;140;;;;15;;;;;;;;;;;20;20;;;;;;7;7;;;3;9600;7,7778;;;;;
+u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;10;60;10;;5;;;5;;;;;;;;;10;10;10;10;;;;3,5;3,5;3,5;3,5;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;12;100;40;;7;;;7;;;;;;;;;12;12;12;12;;;;4,2;4,2;4,2;4,2;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;14;120;70;;9;;;9;;;;;;;;;15;15;15;15;;;;5,25;5,25;5,25;5,25;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:lkp;Ölü Kral Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;16;140;100;;11;;;11;;;;;;;;;20;20;20;20;;;;7;7;7;7;3;9600;7,7778;;;;;
+u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;15;60;;5;5;;;;;;;;;;;;10;10;;30;;;;3,5;3,5;10,5;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;17;100;;7;7;;;;;;;;;;;;12;12;;32;;;;4,2;4,2;11,2;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;19;120;;9;9;;;;;;;;;;;;15;15;;35;;;;5,25;5,25;12,25;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:lillime;Lillime Küpesi;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;21;140;;11;11;;;;;;;;;;;;20;20;;40;;;;7;7;14;;3;9600;7,7778;;;;;
+u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;15;50;40;;;;5;;;;;;;;;;10;10;10;10;;;;3,5;3,5;3,5;3,5;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;17;75;60;;;;7;;;;;;;;;;12;12;12;12;;;;4,2;4,2;4,2;4,2;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;19;100;80;;;;10;;;;;;;;;;15;15;15;15;;;;5,25;5,25;5,25;5,25;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:clericear;Rahip Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;21;125;100;;;;12;;;;;;;;;;20;20;20;20;;;;7;7;7;7;3;8000;6,6667;;;;;
+u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;10;;;8;;;;;;;;;;;;;;;;;;;;;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;12;;;12;;;;;;;;;;;;;;;;;;;;;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;15;;;16;;;;;;;;;;;;;;;;;;;;;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:opalear;Opal Küpe;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;20;;;20;;;;;;;;;;;;;;;;;;;;;;;;3;8000;6,6667;;;;;
+u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;50;;;;;;;;;;10;10;10;10;10;10;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;52;;;;;;;;;;11;11;11;11;11;11;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;54;;;;;;;;;;12;12;12;12;12;12;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:ironbelt;Demir Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;56;;;;;;;;;;13;13;13;13;13;13;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;0;30;50;;;;;10;;;;10;10;10;10;10;10;;;;;;;;;;;;3;2800;3,5556;1680;100;Usta Bileği Taşı;1;0
+u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;1;32;75;;;;;15;;;;11;11;11;11;11;11;;;;;;;;;;;;3;5600;5,3333;6720;100;Usta Bileği Taşı;1;0
+u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;2;34;100;;;;;20;;;;12;12;12;12;12;12;;;;;;;;;;;;3;8400;7,1111;15120;100;Usta Bileği Taşı;1;0
+u:glassbelt;Cam Kemer;Kemer;Bütün sınıflar;1;6;Eşsiz;hayır;3;36;125;;;;;25;;;;13;13;13;13;13;13;;;;;;;;;;;;3;11200;8,8889;;;;;
+u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;30;;;;;;;;;;;;10;10;;10;;30;;;;;50;10,5;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;32;;;;;;;;;;;;11;11;;11;;33;;;;;50;11,55;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;34;;;;;;;;;;;;12;12;;12;;36;;;;;50;12,6;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:beykemeri;İskelet Kemer;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;36;;;;;;;;;;;;13;13;;13;;39;;;;;50;13,65;;;;3;9600;7,7778;;;;;
+u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;10;;;5;5;;;;;;;;5;5;;5;;30;;;;;50;10,5;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;12;;;9;9;;;;;;;;6;6;;6;;33;;;;;50;11,55;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;14;;;13;13;;;;;;;;8;8;;8;;36;;;;;50;12,6;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:sos;Kurukafa Dizisi;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;16;;;17;17;;;;;;;;10;10;;10;;39;;;;;50;13,65;;;;3;9600;7,7778;;;;;
+u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;0;30;;;;;10;;;;;;;;;;;;;;;;;20;;;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;1;32;;;;;15;;;;;;;;;;;;;;;;;22;;;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;2;34;;;;;20;;;;;;;;;;;;;;;;;24;;;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:elfbelt;Elf Kemeri;Kemer;Bütün sınıflar;1;4;Eşsiz;hayır;3;36;;;;;25;;;;;;;;;;;;;;;;;26;;;;;3;8000;6,6667;;;;;
+u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;50;50;;;10;;;;;;;;;;;20;30;;;;;;10,5;7;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;75;75;;;14;;;;;;;;;;;23;33;;;;;;11,55;8,05;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;100;100;;;18;;;;;;;;;;;28;38;;;;;;13,3;9,8;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:judbelt;Adalet Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;125;125;;;22;;;;;;;;;;;35;45;;;;;;15,75;12,25;;;3;9600;7,7778;;;;;
+u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;50;50;;10;;;;;;;;;;;;20;30;;;;;;10,5;7;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;75;75;;14;;;;;;;;;;;;23;33;;;;;;11,55;8,05;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;100;100;;18;;;;;;;;;;;;28;38;;;;;;13,3;9,8;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:lbol;Işıklı Yaşam Kemeri;Kemer;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;125;125;;22;;;;;;;;;;;;35;45;;;;;;15,75;12,25;;;3;9600;7,7778;;;;;
+u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;;;;5;20;;;;;;10;10;10;10;10;10;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;;;;7;25;;;;;;11;11;11;11;11;11;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;;;;10;30;;;;;;12;12;12;12;12;12;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:ironneck;Demir Kolye;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;;;;12;35;;;;;;13;13;13;13;13;13;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;21;;;1;10;;;;;;1;1;1;1;1;1;;;;;;1;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;21;;;3;15;;;;;;3;3;3;3;3;3;;;;;;3;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;21;;;6;20;;;;;;6;6;6;6;6;6;;;;;;6;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:drakistr;Draki Kolyesi (Güç);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;21;;;9;25;;;;;;9;9;9;9;9;9;;;;;;9;;;;;;3;12800;10;;;;;
+u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;21;;;;10;1;;;;;1;1;1;1;1;1;;;;;;1;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;21;;;;15;3;;;;;3;3;3;3;3;3;;;;;;3;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;21;;;;20;6;;;;;6;6;6;6;6;6;;;;;;6;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:drakidex;Draki Kolyesi (Çeviklik);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;21;;;;25;9;;;;;9;9;9;9;9;9;;;;;;9;;;;;;3;12800;10;;;;;
+u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;21;;;;10;;2;1;;;1;1;1;1;1;1;;;;;;1;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;21;;;;15;;5;3;;;3;3;3;3;3;3;;;;;;3;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;21;;;;20;;8;6;;;6;6;6;6;6;6;;;;;;6;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:drakimp;Draki Kolyesi (Büyü);Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;21;;;;25;;11;9;;;9;9;9;9;9;9;;;;;;9;;;;;;3;12800;10;;;;;
+u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;100;150;5;5;5;;;;;;;;;;;30;10;;;;;;3,5;10,5;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;150;225;7;7;7;;;;;;;;;;;32;12;;;;;;4,2;11,2;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;200;300;10;10;10;;;;;;;;;;;35;15;;;;;;5,25;12,25;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:warpend;Savaşçı Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;250;375;12;12;12;;;;;;;;;;;40;20;;;;;;7;14;;;3;8000;6,6667;;;;;
+u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;50;;15;;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;75;;20;;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;100;;25;;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:aos;Güç Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;125;;30;;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;0;;50;;;15;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;2;;75;;;20;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;4;;100;;;25;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:aod;Çeviklik Tılsımı;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;6;;125;;;30;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;150;100;;10;;5;5;;;;;;;;;;;20;;20;;;;;;7;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;225;150;;15;;7;7;;;;;;;;;;;22;;22;;;;;;7,7;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;300;200;;20;;10;10;;;;;;;;;;;25;;25;;;;;;8,75;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:elepend;Element Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;375;250;;25;;12;12;;;;;;;;;;;30;;30;;;;;;10,5;3;8000;6,6667;;;;;
+u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;;300;100;;;;;;;;10;;10;10;;10;;;;;;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;;325;125;;;;;;;;11;;11;11;;11;;;;;;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;;350;150;;;;;;;;12;;12;12;;12;;;;;;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:tauruspend;Taurus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;;375;175;;;;;;;;13;;13;13;;13;;;;;;;;;;;;3;12800;10;;;;;
+u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;;;;;;;;;;;10;10;;10;;10;20;20;;;;;;7;7;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;;;;;;;;;;;11;11;;11;;11;22;22;;;;;;7,7;7,7;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;;;;;;;;;;;12;12;;12;;12;24;24;;;;;;8,4;8,4;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:araratpend;Ararat Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;;;;;;;;;;;13;13;;13;;13;26;26;;;;;;9,1;9,1;;;3;12800;10;;;;;
+u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;50;50;;;;;;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;22;75;75;;;;;;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;24;100;100;;;;;;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:lobopend;Lobo Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;26;125;125;;;;;;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;10;;;;;;;;;;;;;;30;;;;;;10,5;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;22;;;12;;;;;;;;;;;;;;32;;;;;;11,2;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;24;;;14;;;;;;;;;;;;;;34;;;;;;11,9;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:lupuspend;Lupus Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;26;;;16;;;;;;;;;;;;;;36;;;;;;12,6;;;;3;9600;7,7778;;;;;
+u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;0;30;;;;;;;;;;;;;;;;30;15;15;15;15;;;5,25;10,5;5,25;5,25;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;1;32;;;;;;;;;;;;;;;;32;16;16;16;16;;;5,6;11,2;5,6;5,6;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;2;34;;;;;;;;;;;;;;;;34;17;17;17;17;;;5,95;11,9;5,95;5,95;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:lycaonpend;Lycaon Kolyesi;Kolye;Bütün sınıflar;1;5;Eşsiz;hayır;3;36;;;;;;;;;;;;;;;;36;18;18;18;18;;;6,3;12,6;6,3;6,3;3;9600;7,7778;;;;;
+u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;0;;;;;;8;;;;;;;;;;;15;15;;;;;;5,25;5,25;;;3;1600;2,2222;960;100;Usta Bileği Taşı;1;0
+u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;1;;;;;;10;;;;;;;;;;;17;17;;;;;;5,95;5,95;;;3;3200;3,3333;3840;100;Usta Bileği Taşı;1;0
+u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;2;;;;;;12;;;;;;;;;;;19;19;;;;;;6,65;6,65;;;3;4800;4,4444;8640;100;Usta Bileği Taşı;1;0
+u:kekuri;Kekuri Yüzüğü;Yüzük;Bütün sınıflar;1;3;Eşsiz;hayır;3;;;;;;14;;;;;;;;;;;21;21;;;;;;7,35;7,35;;;3;6400;5,5556;;;;;
+u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;0;10;40;40;;;5;;;;;;;;;;;10;10;;;;;;3,5;3,5;;;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;1;12;60;60;;;7;;;;;;;;;;;12;12;;;;;;4,2;4,2;;;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;2;14;80;80;;;10;;;;;;;;;;;15;15;;;;;;5,25;5,25;;;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:rogear;Suikastçı Küpesi;Küpe;Bütün sınıflar;1;4;Eşsiz;hayır;3;16;100;100;;;12;;;;;;;;;;;20;20;;;;;;7;7;;;3;8000;6,6667;;;;;
+u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;0;20;;;;5;;;5;;;;;;;;;;;;;;;;;;;;3;2400;3,1111;1440;100;Usta Bileği Taşı;1;0
+u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;1;24;;;;7;;;7;;;;;;;;;;;;;;;;;;;;3;4800;4,6667;5760;100;Usta Bileği Taşı;1;0
+u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;2;28;;;;10;;;10;;;;;;;;;;;;;;;;;;;;3;7200;6,2222;12960;100;Usta Bileği Taşı;1;0
+u:agate;Akik Küpe;Küpe;Bütün sınıflar;1;5;Eşsiz;hayır;3;35;;;;12;;;12;;;;;;;;;;;;;;;;;;;;3;9600;7,7778;;;;;
+u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;0;50;;;;;;;;;;10;;10;10;;10;;;;;;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;1;52;;;;;;;;;;11;;11;11;;11;;;;;;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;2;54;;;;;;;;;;12;;12;12;;12;;;;;;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:pontusbelt;Pontus Kemeri;Kemer;Bütün sınıflar;1;7;Eşsiz;hayır;3;56;;;;;;;;;;13;;13;13;;13;;;;;;;;;;;;3;12800;10;;;;;
+u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;0;20;;100;5;;10;10;;;;;;;;;;;;15;15;15;;;;;5,25;5,25;3;2000;2,6667;1200;100;Usta Bileği Taşı;1;0
+u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;1;24;;150;7;;15;15;;;;;;;;;;;;17;17;17;;;;;5,95;5,95;3;4000;4;4800;100;Usta Bileği Taşı;1;0
+u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;2;28;;200;10;;20;20;;;;;;;;;;;;20;20;20;;;;;7;7;3;6000;5,3333;10800;100;Usta Bileği Taşı;1;0
+u:priestpend;Rahip Kolyesi;Kolye;Bütün sınıflar;1;4;Eşsiz;hayır;3;35;;250;12;;25;25;;;;;;;;;;;;25;25;25;;;;;8,75;8,75;3;8000;6,6667;;;;;
+u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;0;50;;;;;;;;;;;10;10;10;;10;;;;;;;;;;;;3;3200;4;1920;100;Usta Bileği Taşı;1;0
+u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;1;52;;;;;;;;;;;11;11;11;;11;;;;;;;;;;;;3;6400;6;7680;100;Usta Bileği Taşı;1;0
+u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;2;54;;;;;;;;;;;12;12;12;;12;;;;;;;;;;;;3;9600;8;17280;100;Usta Bileği Taşı;1;0
+u:pontuspend;Pontus Kolyesi;Kolye;Bütün sınıflar;1;7;Eşsiz;hayır;3;56;;;;;;;;;;;13;13;13;;13;;;;;;;;;;;;3;12800;10;;;;;

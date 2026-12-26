@@ -16,7 +16,7 @@ düello hasarı = temel kurallarla bulunan hasar x YETENEK çarpanı x UZMANLIK 
 
 Üçü de seviyeye göre değişir ve yirmiye yakın eğrinin üst üste binmesinden oluşur. Bu yüzden hazır sonuçları **oyunun motorundan ölçtük**: Meydan'ın açıldığı 12. seviyeden 65'e kadar **her seviyede**, hem tam hem orta donanımlı karakterlerle. Tamamı `veri/duello_carpanlari.json` içindedir; ara değer hesaplama, seviyenin kendi satırını al. Ölçümde iki taraf aynı seviyededir. Seviyeler farklıysa yetenek çarpanı **vuranın** seviyesine, uzmanlık çifti iki seviyenin **yuvarlanmış ortalamasına** bakar; vuran-hedef çarpanı iki seviyeye birden bakar, yaklaşık olarak vuranınkini al. Aşağıdaki tablolar **tam donanım** içindir ve seçilmiş seviyeleri gösterir.
 
-Bu formül motorla sınandı: 12-65 arasındaki 54 seviyenin hepsinde, bütün uzmanlık eşlerinde, oyuncuya hasar verebilen bütün yeteneklerle (temel saldırı, sınıf, ortak ağaç ve uzmanlık ağacı). **Tam donanımda 34.033 vuruşta en büyük sapma %1.** Orta donanımda 34.232 vuruşun %83'ünde sapma %3'ün altında; en çok %12, yalnız Otacı'nın üç vuruşunda %20'ye kadar. Sebebi: orta donanımda çarpan eşyaya göre daha çok oynar, dosyadaki değer dört karakterin ortalamasıdır. Orta donanımı birebir tutturmak için çarpanı `ekler/duello_carpanlari_okunur.txt` içindeki kurala göre hesapla. 200'ün altındaki vuruşlar yuvarlama payı yüzünden sayılmadı; kendine vuran `m_k2` ve `yay12` ile yalnız yaratığa işleyen altı yetenek sınamanın dışındadır.
+Bu formül motorla sınandı: 12-65 arasındaki 54 seviyenin hepsinde, bütün uzmanlık eşlerinde, oyuncuya hasar verebilen bütün yeteneklerle (temel saldırı, sınıf, ortak ağaç ve uzmanlık ağacı). **Tam donanımda 34.913 vuruşta en büyük sapma %1.** Orta donanımda 35.163 vuruşun %82'sinde sapma %3'ün altında; en çok %12, yalnız Otacı'nın üç vuruşunda %20'ye kadar. Sebebi: orta donanımda çarpan eşyaya göre daha çok oynar, dosyadaki değer dört karakterin ortalamasıdır. Orta donanımı birebir tutturmak için çarpanı `ekler/duello_carpanlari_okunur.txt` içindeki kurala göre hesapla. 200'ün altındaki vuruşlar yuvarlama payı yüzünden sayılmadı; yalnız yaratığa işleyen altı yetenek sınamanın dışındadır.
 
 **1. Yetenek çarpanı** (`yetenek`). Aşağıda her uzmanlığın kendi ağacı; ortak ağaç ve sınıf yetenekleri de dosyadadır. Aynı yeteneğin değeri karakterin can ve saldırısına göre de oynar; dosyada `tam` ve `orta` donanım yan yana yazar. Sur Bekçisi, Otacı ve Büyübozan ağaçlarının düelloda işleyen hasar yetenekleri her seviyede 1'dir, bu yüzden tabloları yoktur. Ama Otacı'nın Topuz Darbesi, Rün Vuruşu ve Çarpışma'sı 1 değildir; değerleri dosyadadır.
 
@@ -24,37 +24,37 @@ Bu formül motorla sınandı: 12-65 arasındaki 54 seviyenin hepsinde, bütün u
 
 | Yetenek | Kimlik | Sv12 | Sv15 | Sv20 | Sv25 | Sv30 | Sv35 | Sv40 | Sv45 | Sv50 | Sv55 | Sv60 | Sv65 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Yarma | `hucum1` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,33 | 1,46 | 1,08 |
-| Şaşırtma | `hucum2` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,33 | 1,46 | 1,08 |
-| Kırpma | `hucum3` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,33 | 1,46 | 1,08 |
-| Zırh Del | `hucum4` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,33 | 1,46 | 1,08 |
-| Bacak Biçme | `hucum5` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,33 | 1,46 | 1,08 |
-| Derin Kesik | `hucum6` | 0,68 | 0,66 | 0,61 | 0,53 | 0,66 | 0,77 | 0,84 | 0,97 | 0,87 | 0,89 | 0,98 | 0,72 |
-| Koparma | `hucum7` | 0,79 | 0,76 | 0,71 | 0,61 | 0,76 | 0,89 | 0,97 | 1,12 | 1,01 | 1,03 | 1,13 | 0,84 |
-| Saplama | `hucum8` | 0,79 | 0,76 | 0,71 | 0,61 | 0,76 | 0,89 | 0,97 | 1,12 | 1,01 | 1,03 | 1,13 | 0,84 |
-| Çoklu Sarsıntı | `hucum9` | 0,79 | 0,76 | 0,71 | 0,61 | 0,76 | 0,89 | 0,97 | 1,12 | 1,01 | 1,03 | 1,13 | 0,84 |
-| Geniş Yarma | `hucum10` | 0,49 | 0,47 | 0,44 | 0,37 | 0,47 | 0,54 | 0,6 | 0,68 | 0,62 | 0,61 | 0,64 | 0,46 |
-| Parçalama | `hucum11` | 0,72 | 0,69 | 0,64 | 0,55 | 0,69 | 0,8 | 0,88 | 1,01 | 0,91 | 0,89 | 0,95 | 0,68 |
-| İleri Saplama | `hucum12` | 0,59 | 0,57 | 0,53 | 0,46 | 0,57 | 0,66 | 0,73 | 0,84 | 0,76 | 0,74 | 0,79 | 0,56 |
-| Kılıç Halesi | `hucum13` | 0,44 | 0,42 | 0,39 | 0,34 | 0,42 | 0,49 | 0,54 | 0,62 | 0,56 | 0,55 | 0,58 | 0,42 |
-| Kılıç Dansı | `hucum14` | 0,44 | 0,42 | 0,39 | 0,34 | 0,42 | 0,49 | 0,54 | 0,62 | 0,56 | 0,55 | 0,58 | 0,42 |
+| Yarma | `hucum1` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,55 | 1,54 | 1,08 |
+| Şaşırtma | `hucum2` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,55 | 1,54 | 1,08 |
+| Kırpma | `hucum3` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,55 | 1,54 | 1,08 |
+| Zırh Del | `hucum4` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,55 | 1,54 | 1,08 |
+| Bacak Biçme | `hucum5` | 1,02 | 0,98 | 0,92 | 0,79 | 0,98 | 1,14 | 1,25 | 1,44 | 1,3 | 1,55 | 1,54 | 1,08 |
+| Derin Kesik | `hucum6` | 0,68 | 0,66 | 0,61 | 0,53 | 0,66 | 0,77 | 0,84 | 0,97 | 0,87 | 1,04 | 1,03 | 0,72 |
+| Koparma | `hucum7` | 0,79 | 0,76 | 0,71 | 0,61 | 0,76 | 0,89 | 0,97 | 1,12 | 1,01 | 1,2 | 1,2 | 0,84 |
+| Saplama | `hucum8` | 0,79 | 0,76 | 0,71 | 0,61 | 0,76 | 0,89 | 0,97 | 1,12 | 1,01 | 1,2 | 1,2 | 0,84 |
+| Çoklu Sarsıntı | `hucum9` | 0,79 | 0,76 | 0,71 | 0,61 | 0,76 | 0,89 | 0,97 | 1,12 | 1,01 | 1,2 | 1,2 | 0,84 |
+| Geniş Yarma | `hucum10` | 0,49 | 0,47 | 0,44 | 0,37 | 0,47 | 0,54 | 0,6 | 0,68 | 0,62 | 0,71 | 0,68 | 0,46 |
+| Parçalama | `hucum11` | 0,72 | 0,69 | 0,64 | 0,55 | 0,69 | 0,8 | 0,88 | 1,01 | 0,91 | 1,04 | 1 | 0,68 |
+| İleri Saplama | `hucum12` | 0,59 | 0,57 | 0,53 | 0,46 | 0,57 | 0,66 | 0,73 | 0,84 | 0,76 | 0,86 | 0,83 | 0,56 |
+| Kılıç Halesi | `hucum13` | 0,44 | 0,42 | 0,39 | 0,34 | 0,42 | 0,49 | 0,54 | 0,62 | 0,56 | 0,64 | 0,62 | 0,42 |
+| Kılıç Dansı | `hucum14` | 0,44 | 0,42 | 0,39 | 0,34 | 0,42 | 0,49 | 0,54 | 0,62 | 0,56 | 0,64 | 0,62 | 0,42 |
 
 **Ağu Ustası**
 
 | Yetenek | Kimlik | Sv12 | Sv15 | Sv20 | Sv25 | Sv30 | Sv35 | Sv40 | Sv45 | Sv50 | Sv55 | Sv60 | Sv65 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Hızlı Saplama | `hancer1` | 0,33 | 0,46 | 2,2 | 1,74 | 0,97 | 1,05 | 1,11 | 1,07 | 1,05 | 1,1 | 1,1 | 0,94 |
-| Çift Saplama | `hancer2` | 0,35 | 0,49 | 2,34 | 1,85 | 1,03 | 1,12 | 1,17 | 1,14 | 1,12 | 1,17 | 1,17 | 0,99 |
-| Seri Dürtme | `hancer3` | 0,37 | 0,52 | 2,48 | 1,96 | 1,09 | 1,19 | 1,24 | 1,21 | 1,18 | 1,24 | 1,23 | 1,05 |
-| Kan Emme | `hancer4` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,38 | 1,37 | 1,17 |
-| Delip Geçme | `hancer5` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,38 | 1,37 | 1,17 |
-| Sersemletme | `hancer6` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,38 | 1,37 | 1,17 |
-| Keskin Hamle | `hancer7` | 0,45 | 0,63 | 2,99 | 2,36 | 1,31 | 1,43 | 1,5 | 1,46 | 1,42 | 1,5 | 1,49 | 1,27 |
-| Kesik Atma | `hancer8` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,52 | 1,51 | 1,29 |
-| Can Sökme | `hancer9` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,38 | 1,37 | 1,17 |
-| Kanlı Pençe | `hancer10` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,41 | 1,3 | 1,02 |
-| Kör Etme | `hancer11` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,38 | 1,37 | 1,17 |
-| Ölümcül Saplama | `hancer13` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,41 | 1,3 | 1,02 |
+| Hızlı Saplama | `hancer1` | 0,33 | 0,46 | 2,2 | 1,74 | 0,97 | 1,05 | 1,11 | 1,07 | 1,05 | 1,15 | 1,11 | 0,94 |
+| Çift Saplama | `hancer2` | 0,35 | 0,49 | 2,34 | 1,85 | 1,03 | 1,12 | 1,17 | 1,14 | 1,12 | 1,22 | 1,18 | 0,99 |
+| Seri Dürtme | `hancer3` | 0,37 | 0,52 | 2,48 | 1,96 | 1,09 | 1,19 | 1,24 | 1,21 | 1,18 | 1,29 | 1,25 | 1,05 |
+| Kan Emme | `hancer4` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Delip Geçme | `hancer5` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Sersemletme | `hancer6` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Keskin Hamle | `hancer7` | 0,45 | 0,63 | 2,99 | 2,36 | 1,31 | 1,43 | 1,5 | 1,46 | 1,42 | 1,56 | 1,51 | 1,27 |
+| Kesik Atma | `hancer8` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,59 | 1,53 | 1,29 |
+| Can Sökme | `hancer9` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Kanlı Pençe | `hancer10` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,48 | 1,32 | 1,02 |
+| Kör Etme | `hancer11` | 0,41 | 0,58 | 2,75 | 2,18 | 1,21 | 1,32 | 1,38 | 1,34 | 1,31 | 1,44 | 1,39 | 1,17 |
+| Ölümcül Saplama | `hancer13` | 0,45 | 0,64 | 3,04 | 2,4 | 1,33 | 1,46 | 1,53 | 1,48 | 1,45 | 1,48 | 1,32 | 1,02 |
 
 **Keskin Nişancı**
 

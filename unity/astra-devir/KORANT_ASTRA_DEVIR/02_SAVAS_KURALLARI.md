@@ -204,6 +204,8 @@ Element dirençleri (ateş, buz, yıldırım, zehir, büyü) **yüzde değil pua
 ## 2.10 Durumlar: genel kurallar
 - Aynı durum **birikmez**. Yeniden gelirse sürenin ve değerin büyüğü kalır.
 - **Şans:** yetenekte yazan şans. Zararlı durumlarda saldıranın isabeti eklenir. Kilitlerde (Sersemleme, Donma): (şans + isabet) x (1 − hedefin kilit direnci). Uyutma'da hedef oyuncuysa şans %20'dir: isabet eklenmez, yalnız hedefin kilit direnci düşürür.
+- **İsabet neyi yapmaz:** vuruşun kaçınmaya takılma ihtimalini azaltmaz, hasarı artırmaz. Bir vuruş yalnız Kaçınma'ya takılırsa ya da rakiplerin hepsi görünmezken tek hedefe atılırsa boşa gider; isabet ikisini de değiştirmez.
+- **Örnek:** %50 isabetle Vuruş'un %20 Sersemleme şansı %70, Sersemletme'nin %50 şansı %100 olur (hedefin kilit direnci bundan sonra düşer). Yıldırım büyülerindeki %5 şans, yıldırım payından önce %55 olur.
 - Yıldırım ağacının Sersemletme şansına ayrıca en çok %10 eklenir: 0,3 x Yıldırım Hasarı / büyü.
 - Hedefte Büyü Direnci varsa yıldırım elementli Sersemletme şansı x0,75.
 - Şans hesabı sırası: temel şans → isabet → yıldırım payı → kilit direnci → Büyü Direnci → yıldırım direnci.
@@ -227,7 +229,7 @@ Element dirençleri (ateş, buz, yıldırım, zehir, büyü) **yüzde değil pua
 | Çürüme | Aldığı şifa, yenilenme, can çalma ve can iksiri yarıya iner |
 | Can Kaybı | Azami can −%20. Can yeni tavana kırpılır. Bitince azami can döner, kaybedilen can **dönmez** |
 | Kışkırtılmış | Yalnız kışkırtana saldırabilir |
-| Körlük | Sıradaki **tek hedefli** yeteneği, seçtiği dışında aynı taraftan rastgele birine gider; başka kimse yoksa seçtiğine gider. Toplu yetenekte ve kendine kullanımda hedef değişmez. Her kullanılan yetenek bir hak harcar; turla azalmaz. Oyuncu kör olduğunu bilmelidir |
+| Körlük | Sıradaki **tek hedefli** yeteneği, seçtiği dışında aynı taraftan rastgele birine gider; başka kimse yoksa seçtiğine gider (yani tek rakibe karşı Körlük etkisizdir). Toplu yetenekte ve kendine kullanımda hedef değişmez. Her kullanılan yetenek bir hak harcar; turla azalmaz. Oyuncu kör olduğunu bilmelidir. Veren yetenek: Kör Etme (`hancer11`), %80 şansla 1 yetenek; aynı vuruş ayrı bir zarla %80 şansla 2 tur Zayıflık da verir |
 | Yavaşlık | Hız askıda olduğu için **şu an etkisiz** |
 
 Tur hasarları (Yanık, Zehir, Kanama) değer olarak yetenek kullanıldığı anda sabitlenir. Sonra savunma, direnç, kalkan ve kritik işlemez.

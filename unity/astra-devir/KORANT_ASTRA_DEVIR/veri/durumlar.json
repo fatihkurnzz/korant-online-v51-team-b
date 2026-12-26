@@ -406,7 +406,9 @@
   "kilit": false,
   "aciklama": "Sıradaki tek hedefli yeteneği, seçtiği dışında rastgele birine gider",
   "kural": "sıradaki tek hedefli yetenek rastgele hedefe gider",
-  "verenOyuncuYetenekleri": [],
+  "verenOyuncuYetenekleri": [
+   "Kör Etme"
+  ],
   "verenYaratikYetenekleri": []
  },
  {

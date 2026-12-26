@@ -67,7 +67,7 @@ Kalkan (Savaşçı, Şifacı) savunma, silah savunmaları ve direnç verir.
 | Kilit direnci | yüzde | Sersemleme ve Donma şansını azaltır |
 | Kaçınma, yansıtma | yüzde | Yalnız fiziksel ve elementsiz vuruş |
 | Can çalma, saldırı yüzdesi | yüzde | |
-| İsabet | yüzde | Zararlı durumların şansına eklenir |
+| İsabet | yüzde | Zararlı durumların tutma şansına eklenir (`acc`). Kaçınmayı düşürmez, hasarı artırmaz. Elf Kemeri %20-26, İskelet Kemer ve Kurukafa Dizisi %50 verir |
 | Hız | düz | **Askıda, etkisiz** |
 
 Hiçbir eşya buz direnci, asa savunması ya da savunma delme vermez. Kurallarda yerleri vardır, ileride eşya eklenirse çalışır.
