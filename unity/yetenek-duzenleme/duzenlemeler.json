@@ -2,6 +2,75 @@
  {
   "data": {
    "s": {
+    "ad": "Ateş Duvarı",
+    "anim": "meteor",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "burn",
+      "t": 3,
+      "to": "t"
+     },
+     {
+      "k": "dmg",
+      "m": 1
+     }
+    ],
+    "id": "ates12",
+    "ik": 15,
+    "n": 146,
+    "req": 55,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "ates",
+    "type": "active"
+   }
+  },
+  "id": "ates12",
+  "updatedAt": "2026-12-26T01:13:51.345554Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yakma",
+    "anim": "bolt",
+    "cd": 1,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "fire",
+      "k": "dmg",
+      "m": 0.6
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "s": "burn",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "ates3",
+    "ik": 6,
+    "n": 137,
+    "req": 10,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "ates",
+    "type": "active"
+   }
+  },
+  "id": "ates3",
+  "updatedAt": "2026-12-26T01:12:28.671079Z",
+  "version": 2
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Hızlı Saplama",
     "anim": "melee",
     "cd": 1,
@@ -964,6 +1033,64 @@
  {
   "data": {
    "s": {
+    "ad": "Asa Vuruşu",
+    "anim": "melee",
+    "cd": 1,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "ice",
+      "k": "dmg",
+      "m": 0.7
+     },
+     {
+      "k": "dmg",
+      "m": 1.4,
+      "sc": "atk"
+     }
+    ],
+    "id": "m_k1",
+    "ik": 1,
+    "lvl": 3,
+    "n": 133,
+    "sc": "mag",
+    "target": "enemy",
+    "type": "active"
+   }
+  },
+  "id": "m_k1",
+  "updatedAt": "2026-12-26T01:13:57.428964Z",
+  "version": 15
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Atik Adım",
+    "anim": "buff",
+    "cd": 4,
+    "cls": "mage",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 1.1
+     }
+    ],
+    "id": "m_k2",
+    "ik": 1,
+    "lvl": 5,
+    "n": 134,
+    "sc": "mag",
+    "target": "self",
+    "type": "active"
+   }
+  },
+  "id": "m_k2",
+  "updatedAt": "2026-12-26T01:09:01.790961Z",
+  "version": 3
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Güç Toplama",
     "anim": "buff",
     "cd": 5,
@@ -1460,6 +1587,34 @@
   "id": "yeni_my3plfjh5h8",
   "updatedAt": "2026-12-26T00:57:40.818583Z",
   "version": 14
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Resurrection",
+    "anim": "heal",
+    "cd": 8,
+    "cls": "priest",
+    "fx": [
+     {
+      "k": "revive",
+      "mp": 0.6,
+      "pct": 0.6
+     }
+    ],
+    "id": "yeni_resurrection",
+    "ik": 4,
+    "n": 1001,
+    "req": 55,
+    "sc": "mag",
+    "target": "dead",
+    "tree": "lanet",
+    "type": "active"
+   }
+  },
+  "id": "yeni_resurrection",
+  "updatedAt": "2026-12-26T01:13:57.436701Z",
+  "version": 1
  },
  {
   "data": {

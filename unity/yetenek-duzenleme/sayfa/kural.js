@@ -16,7 +16,7 @@ function ekDeger(f){if(f.s=='see')return' (görünmez düşmanları görür)';co
 armorUp:()=>` +${p} savunma (yalnız fiziksel hasara; birikmez; Kırık Zırh gelince silinir)`,defUp:()=>` +${yz(p)} (yalnız fiziksel hasara)`,resUp:()=>` (ateş/yıldırım hasarı −${yz(p)}, yıldırım kilidi −%25)`,
 weakP:()=>` (fiziksel saldırı −${yz(p)})`,regen:()=>` (her tur +${p} can)`}[f.s]?.()??''}
 function etkiMetni(f,guc){switch(f.k){
-case'dmg':{let t=`${f.hits?f.hits+' kez ':''}${guc} × ${f.m} ${f.el?EL[f.el]+' ':''}hasar${f.el?'ı':''}`;if(f.crit)t+=`, +${yz(f.crit)} kritik şansı`;if(f.pierce)t+=`, savunmanın ${yz(f.pierce)} kadarını yok sayar`;
+case'dmg':{let t=`${f.hits?f.hits+' kez ':''}${f.sc?(f.sc=='atk'?'fiziksel saldırı':'büyü gücü'):guc} × ${f.m} ${f.el?EL[f.el]+' ':''}hasar${f.el?'ı':''}`;if(f.crit)t+=`, +${yz(f.crit)} kritik şansı`;if(f.pierce)t+=`, savunmanın ${yz(f.pierce)} kadarını yok sayar`;
 if(f.steal)t+=`, hasarın ${yz(f.steal)}'i kadar can çalar`;if(f.exec)t+=`, canı ${yz(f.exec.below)} altındaki hedefe +${yz(f.exec.bonus)} hasar`;return t}
 case'purge':return f.s.map(dAd).join(' / ')+' etkilerini siler (geri gelmez)';
 case'mpBurn':return`hedefin ${f.n} manasını siler`;
@@ -24,7 +24,7 @@ case'st':return`${f.c<1?yz(f.c)+' şansla ':''}${f.pvpc!==undefined?`(PvP'de ${y
 case'heal':return[f.m?`büyü gücü × ${f.m}`:'',f.pct?`azami canın ${yz(f.pct)}'i`:'',f.flat?`${f.flat} can`:''].filter(Boolean).join(' + ')+' kadar şifa'+(KIME[f.to]??'');
 case'shield':return`${f.t} tur ${f.m?`büyü gücü × ${f.m}`:`azami canının ${yz(f.pctSelf||0)}'i`} kadar kalkan${KIME[f.to]??''}`;
 case'cleanse':return'zararlı etkileri temizler'+(KIME[f.to]??'');
-case'revive':return yz(f.pct)+' canla diriltir';
+case'revive':return f.mp?`${yz(f.pct)} can ve ${yz(f.mp)} mana ile diriltir (bekleme süreleri kaldığı yerden sürer, bir sonraki tur oynar)`:yz(f.pct)+' canla diriltir';
 case'guard':return`${f.t} tur Himaye: hedefin aldığı hasarın ${yz(f.share)} kadarını üstlenir${KIME[f.to]??''}`;
 case'strip':return`hedefin ${f.n} güçlendirmesini söker${KIME[f.to]??''}`}return''}
 const virgul=t=>t.replace(/(\d)\.(\d)/g,'$1,$2');

@@ -13,7 +13,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_battle.cs": {
   "once": "82bfd29c1a6bc65d171f2fa57e933004dadbbde0e446e7b38998a51dd3832af7",
-  "sonra": "d6bf023230f1326548ed0a096d7c0119c507c253e7b644151eb3acccbd00f062"
+  "sonra": "599c50402945760b81804e35c3ff1d891c85670563e339df5541cce58e183d59"
  },
  "Assets/Scripts/Motor/Kurallar_content.cs": {
   "once": "02ef776d59e204dc89a4e5fd4ab71bf2582498fd6d89e0171edc5076083bbba5",
@@ -29,11 +29,11 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "5df5496da4157c836a18ffa692321b06b01cada4737e32ba239017f3ad33d972"
+  "sonra": "7c2f0a685d318b57a42dd57019c0aebf0c907a0744ab7652737989d5933d031c"
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
-  "sonra": "30a9b409e542d148a64f52ce4fb7eb3f7dd419667bef43f08341627842bf7802"
+  "sonra": "066a5377d620a6138f2bbbd19c3605a7047ced9acc219f228dd89f7b3eb312b3"
  },
  "Assets/Scripts/Savas/Arayuz/Gorunumler/BasUstuGostergesi.cs": {
   "once": "f57f0ee88ae492a7f5cef495443d8ab3eaf64398318220356747abbd35381068",
@@ -73,7 +73,7 @@
  },
  "Assets/Scripts/Savas/Saf/Durum/GorselDurum.cs": {
   "once": "36e70d6b4e0b272c83fc2c53d83ddae62fcddedfc39c80b2ceae63aaf5fc20d6",
-  "sonra": "b47f5dd08fe2b56099b19c0462d563f4cc3ec3dc26bf104ad59bce30cadbb214"
+  "sonra": "94e17959189ddece75307ff2ad185ec8b5366ad152c4f551ead495933879d076"
  },
  "Assets/Scripts/Savas/Saf/Giris/GirisMetinleri.cs": {
   "once": "27f024ad756065c2bb0306a9a7b56068e695f4bc6b0fa348bb3400ddb5b5e051",
@@ -142,5 +142,17 @@
  "Assets/_Korant/UI/Sprites/Savas/Durum/mpDown.png.meta": {
   "once": null,
   "sonra": "77d081e43cbf8ec2c4a1f07619a5833e63cde3bc0c974a987da841fba1e7e3a6"
+ },
+ "Assets/Scripts/Savas/Saf/Etkiler/DirilisEtkisi.cs": {
+  "once": "a3e9f745b98888e43972ca3599afe1fc80dfdf0102d5795c157305aac67e5ce6",
+  "sonra": "4e794088700e8e04bfaa241b2ff1c84dd7a208c83e64a3a564924f74a2f2fb21"
+ },
+ "Assets/Scripts/Savas/Saf/Olaylar/OlayAyristirici.cs": {
+  "once": "1aea5fa058c4e52edbf6f42f8fcea03fe398ca2c10c78fd12b26a0392732276b",
+  "sonra": "ba1156006ecace33b942de79dcb14847b2e564509be35683880d88bf8fe441eb"
+ },
+ "Assets/Scripts/Sahne/OlayOynatici.cs": {
+  "once": "dcbc5aee44a23149866934c9e7dcd790ceaa072788c68afa6b3b871841a39542",
+  "sonra": "523f590a46c49f92d1f1e13792b0b576b589e4dbfac4c346ad26ca354e55e0c6"
  }
 }

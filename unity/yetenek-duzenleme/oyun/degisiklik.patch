@@ -39,7 +39,7 @@ index a6ea7c7..94733d8 100644
              if (Olur(z3488_agac))
              {
 diff --git a/Assets/Scripts/Motor/Kurallar_battle.cs b/Assets/Scripts/Motor/Kurallar_battle.cs
-index 07372c4..1c4fa25 100644
+index 07372c4..a180897 100644
 --- a/Assets/Scripts/Motor/Kurallar_battle.cs
 +++ b/Assets/Scripts/Motor/Kurallar_battle.cs
 @@ -206,7 +206,7 @@ namespace Korant.Motor
@@ -117,8 +117,11 @@ index 07372c4..1c4fa25 100644
                  "applyFx", Islev((V z985_kendi, V[] z986_girdi) =>
              {
                  V z987_u = Yok;
-@@ -3222,7 +3229,7 @@ namespace Korant.Motor
+@@ -3220,9 +3227,10 @@ namespace Korant.Motor
+                 V z994_ev2 = Yok;
+                 V z995_power = Yok;
                  V z996_group = Yok;
++                z988_S = EtkiTuru(z988_S, z989_f);
                  z993_E = Cagir(_battle_elemOf, z988_S);
                  z994_ev2 = (Olur(z993_E) ? (Oku(z987_u, z993_E) || D(0d)) : D(0d));
 -                z995_power = (Olur(Ayni(Oku(z988_S, "sc"), D("mag"))) ? ((Olur(z993_E) ? ((D(0.8d) * Oku(z987_u, "mag")) + z994_ev2) : Oku(z987_u, "mag")) * Cagir(_battle_atkMod, z987_u)) : (((Oku(z987_u, "atk") + Cagir(_battle_stv, z987_u, D("strUp"), D(0d))) * Cagir(_battle_atkMod, z987_u)) * (D(1d) - Cagir(_battle_stv, z987_u, D("weakP"), D(0.2d)))));
@@ -126,7 +129,7 @@ index 07372c4..1c4fa25 100644
                  z996_group = (Olur(Ayni(Oku(z989_f, "to"), D("self"))) ? Dizi(z987_u) : (Olur(Ayni(Oku(z989_f, "to"), D("allies"))) ? Yontem(z985_kendi, "allies", z987_u) : (Olur(Ayni(Oku(z989_f, "to"), D("foes"))) ? Yontem(z985_kendi, "foes", z987_u) : YayDizi(Yay(z991_hit)))));
                  if (Olur((BuyukEsit(Oku(z985_kendi, "v"), D(93d)) && Yontem(z985_kendi, "lsActive"))))
                  {
-@@ -3464,7 +3471,7 @@ namespace Korant.Motor
+@@ -3464,7 +3472,7 @@ namespace Korant.Motor
                      {
                          V z1076_eff = Yok;
                          z1076_eff = Cagir(_battle_a70DaggerAttack, Oku(z987_u, "atk"), Oku(z987_u, "maxHp"), Oku(z987_u, "lvl"));
@@ -135,7 +138,7 @@ index 07372c4..1c4fa25 100644
                      }
                      if (Olur(((BuyukEsit(Oku(z985_kendi, "v"), D(51d)) && Yontem(z985_kendi, "soloPvp")) && Buyuk(Oku(z987_u, "lvl"), D(20d)))))
                      {
-@@ -3595,7 +3602,7 @@ namespace Korant.Motor
+@@ -3595,7 +3603,7 @@ namespace Korant.Motor
                          {
                              V z1104_eff = Yok;
                              z1104_eff = Yontem(Temel_Math, "max", Oku(z987_u, "atk"), ((D(1.02d) * Oku(z987_u, "mag")) + (Olur(BuyukEsit(Oku(z985_kendi, "v"), D(66d))) ? (D(1.2d) * Yontem(Temel_Math, "max", D(0d), (Oku(z987_u, "mag") - D(720d)))) : D(0d))));
@@ -144,7 +147,7 @@ index 07372c4..1c4fa25 100644
                          }
                          if (Olur(((Ayni(Oku(z987_u, "specPath"), D("yaran")) && Ayni(Oku(z988_S, "tree"), D("hucum"))) && Farkli(Oku(z988_S, "sc"), D("mag")))))
                          {
-@@ -3619,7 +3626,7 @@ namespace Korant.Motor
+@@ -3619,7 +3627,7 @@ namespace Korant.Motor
                                  z1109_b = (z1108_a + (((D(0.65d) * D(0.55d)) * z1106_w47) * Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", z1108_a, ((Oku(z987_u, "maxHp") / D(6d)) - z1108_a)))));
                                  z1110_c = (z1109_b + ((z1107_w54 * D(0.16d)) * Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", z1109_b, ((Oku(z987_u, "maxHp") / D(5d)) - (D(0.6d) * z1109_b))))));
                                  z1111_d = Yontem(Temel_Math, "max", z1110_c, Yontem(Temel_Math, "min", (D(1.8d) * z1110_c), ((D(0.7d) * z1110_c) + (D(0.1d) * Oku(z987_u, "maxHp")))));
@@ -153,7 +156,7 @@ index 07372c4..1c4fa25 100644
                              }
                          }
                      }
-@@ -3644,7 +3651,7 @@ namespace Korant.Motor
+@@ -3644,7 +3652,7 @@ namespace Korant.Motor
                          z1113_w = Yontem(Temel_Math, "max", D(0d), (D(1d) - (Yontem(Temel_Math, "abs", (Oku(z987_u, "lvl") - D(30d))) / D(6d))));
                          z1114_a = Oku(z987_u, "atk");
                          z1115_base = (z1114_a + (z1113_w * Yontem(Temel_Math, "max", D(0d), Yontem(Temel_Math, "min", (D(0.15d) * z1114_a), (((D(325d) * Oku(z987_u, "lvl")) / D(30d)) - z1114_a)))));
@@ -162,7 +165,7 @@ index 07372c4..1c4fa25 100644
                      }
                      if (Olur(((((BuyukEsit(Oku(z985_kendi, "v"), D(74d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Yontem(z985_kendi, "defSpec", z987_u), D("otaci"))) && Farkli(Oku(z988_S, "sc"), D("mag"))) && BuyukEsit(Oku(z987_u, "lvl"), D(50d)))))
                      {
-@@ -3666,7 +3673,7 @@ namespace Korant.Motor
+@@ -3666,7 +3674,7 @@ namespace Korant.Motor
                              z1121_eff = Yontem(Temel_Math, "max", Oku(z987_u, "atk"), ((D(1.02d) * Oku(z987_u, "mag")) + (D(1.2d) * Yontem(Temel_Math, "max", D(0d), (Oku(z987_u, "mag") - D(720d))))));
                              z1122_raw = (Oku(z987_u, "atk") + (z1120_wp * (z1121_eff - Oku(z987_u, "atk"))));
                              z1123_compressed = (z1122_raw + (z1116_w * ((z1117_a + (D(0.08d) * (z1122_raw - z1117_a))) - z1122_raw)));
@@ -171,7 +174,7 @@ index 07372c4..1c4fa25 100644
                          }
                          else 
                          {
-@@ -3853,6 +3860,14 @@ namespace Korant.Motor
+@@ -3853,6 +3861,14 @@ namespace Korant.Motor
                              {
                                  Yurut((z1143_v = Oku(z989_f, "p")));
                              }
@@ -186,7 +189,22 @@ index 07372c4..1c4fa25 100644
                              if (Olur((((BuyukEsit(Oku(z985_kendi, "v"), D(33d)) && Yontem(z985_kendi, "soloPvp")) && Ayni(Oku(z989_f, "s"), D("burn"))) && Yontem(Desen("^(ates|alaz_um)", ""), "test", Oku(z988_S, "id")))))
                              {
                                  Yurut((z1143_v = Yontem(Temel_Math, "max", D(1d), Yontem(Temel_Math, "round", (z1143_v * D(0.8d))))));
-@@ -4275,7 +4290,7 @@ namespace Korant.Motor
+@@ -3953,11 +3969,13 @@ namespace Korant.Motor
+                             {
+                                 continue;
+                             }
++                            // Ölmeden önceki azami can artışı ya da kaybı canlanmaya taşınmaz.
++                            Yurut(Yontem(z985_kendi, "syncHp", z1170_t));
+                             Yurut(Yaz(z1170_t, "alive", Dogru));
+                             Yurut(Yaz(z1170_t, "hp", Yontem(Temel_Math, "max", D(1d), Yontem(Temel_Math, "round", (Oku(z1170_t, "maxHp") * Oku(z989_f, "pct"))))));
+                             Yurut(Yaz(z1170_t, "st", Dizi()));
+                             Yurut(Yaz(z1170_t, "tm", D(0d)));
+-                            Yurut(Yontem(Oku(z992_ev, "fx"), "push", Kayit("k", D("revive"), "u", Oku(z1170_t, "id"), "hp", Oku(z1170_t, "hp"))));
++                            Yurut(Yontem(Oku(z992_ev, "fx"), "push", Birlestir("k", D("revive"), "u", Oku(z1170_t, "id"), "hp", Oku(z1170_t, "hp"), Yay(DirilisManasi(z985_kendi, z1170_t, z989_f)))));
+                         }
+                     }
+                 }
+@@ -4275,7 +4293,7 @@ namespace Korant.Motor
                  {
                      Yurut((z1255_power = (z1255_power * Oku(z1251_kendi, "runePower"))));
                  }
@@ -195,7 +213,7 @@ index 07372c4..1c4fa25 100644
                  z1259_ignAC = ((Oku(z1256_f, "magic") && Ayni(Oku(z1253_u, "cls"), D("mage"))) && BuyukEsit(Oku(z1251_kendi, "v"), D(6d)));
                  z1260_rawDef = (((((Oku(z1254_t, "def") + (Olur(Oku(z1256_f, "magic")) ? D(0d) : Cagir(_battle_stv, z1254_t, D("armorUp"), D(0d)))) * z1258_dm) * (Olur(z1259_ignAC) ? (D(1d) - _battle_MAGE_AC_IGNORE) : D(1d))) * (D(1d) - (Oku(z1256_f, "pierce") || D(0d)))) * (D(1d) - Yontem(Temel_Math, "min", Oku(_items_COEF, "penCap"), (Oku(z1253_u, "pen") || D(0d)))));
                  z1261_dmDef = Yontem(z1251_kendi, "defSoloHurtMod", z1253_u, z1254_t, z1256_f, z1260_rawDef);
-@@ -4359,7 +4374,7 @@ namespace Korant.Motor
+@@ -4359,7 +4377,7 @@ namespace Korant.Motor
                      V z1289_raw0 = Yok;
                      V z1290_cf = Yok;
                      z1288_aF = (((Olur(Cagir(_battle_has, z1253_u, D("atkDown"))) ? (D(1d) / D(0.7d)) : D(1d)) * (Olur(Oku(z1253_u, "pWeak")) ? (D(1d) / (D(1d) - Oku(Oku(z1253_u, "pWeak"), "v"))) : D(1d))) * (Olur((Degil(Oku(z1256_f, "magic")) && Cagir(_battle_has, z1253_u, D("weakP")))) ? (D(1d) / (D(1d) - Yontem(Temel_Math, "min", D(0.9d), Cagir(_battle_stv, z1253_u, D("weakP"), D(0.2d))))) : D(1d)));
@@ -282,10 +300,10 @@ index ad513f9..884d671 100644
          }
  
 diff --git a/Assets/Scripts/Motor/Kurallar_silah.cs b/Assets/Scripts/Motor/Kurallar_silah.cs
-index c069b51..3a7c5a9 100644
+index c069b51..52c3404 100644
 --- a/Assets/Scripts/Motor/Kurallar_silah.cs
 +++ b/Assets/Scripts/Motor/Kurallar_silah.cs
-@@ -61,6 +61,136 @@ namespace Korant.Motor
+@@ -61,6 +61,160 @@ namespace Korant.Motor
              return en>0?en:c[0];
          }
  
@@ -419,10 +437,34 @@ index c069b51..3a7c5a9 100644
 +            finally { Yaz(u,"mag",m); }
 +        });
 +
++        /// <summary>
++        /// Canlanan birimin manası ("mp" oranı verilmişse) ve sırası. Bekleme süreleri ölüyken durur, olduğu gibi kalır.
++        /// Canlandığı turda oynayamaz: sıra çubuğu boş başlar, Sancak Savaşı'nda da o turun kalanlarından çıkar.
++        /// </summary>
++        V DirilisManasi(V savas,V birim,V etki)
++        {
++            V kalan=Oku(Oku(savas,"bdw") || Kayit(),"remaining");
++            if(kalan.C==Cins.Dizi)
++            {
++                var yeni=new List<V>();
++                foreach(V x in Gez(kalan)) if(!Olur(Ayni(x,Oku(birim,"id")))) yeni.Add(x);
++                Yaz(Oku(savas,"bdw"),"remaining",Dizi(yeni.ToArray()));
++            }
++            V oran=Oku(etki,"mp"),azami=Oku(birim,"maxMp");
++            if(oran.C!=Cins.Sayi || azami.C!=Cins.Sayi || !(azami.Sayi>0)) return Kayit();
++            Yaz(birim,"mp",Math.Floor(azami.Sayi*oran.Sayi+0.5));
++            return Kayit("mp",Oku(birim,"mp"));
++        }
++
++        /// <summary>Hasar etkisi kendi türünü ("sc": atk = fiziksel, mag = büyü) verirse o vuruş yeteneğin türü yerine onunla hesaplanır.</summary>
++        V EtkiTuru(V yetenek,V etki)
++            => Olur(Ayni(Oku(etki,"k"),"dmg")) && Olur(Oku(etki,"sc")) && !Olur(Ayni(Oku(etki,"sc"),Oku(yetenek,"sc")))
++                ? Birlestir(Yay(yetenek),"sc",Oku(etki,"sc")) : yetenek;
++
          /// <summary>Asanın element gücü vuruşa eklenmez, büyüye katılır; elindeki ışığı yine de o elementin rengindedir.</summary>
          V AsaParlamasi(V it)
          {
-@@ -76,10 +206,10 @@ namespace Korant.Motor
+@@ -76,10 +230,10 @@ namespace Korant.Motor
          }
  
          // ---- Kaçınma ve yansıtma ----
@@ -437,7 +479,7 @@ index c069b51..3a7c5a9 100644
              {
                  var s=it.C==Cins.Nesne && Oku(it,"b").IsString() ? EsyaTablosu.Bul(Oku(it,"b").AsString()) : null;
 diff --git a/Assets/Scripts/Motor/Kurallar_skills.cs b/Assets/Scripts/Motor/Kurallar_skills.cs
-index a2426ed..d1a5527 100644
+index a2426ed..64a615e 100644
 --- a/Assets/Scripts/Motor/Kurallar_skills.cs
 +++ b/Assets/Scripts/Motor/Kurallar_skills.cs
 @@ -304,7 +304,7 @@ namespace Korant.Motor
@@ -470,6 +512,15 @@ index a2426ed..d1a5527 100644
              // skills · 237
              Yurut(Cagir(_skills_kt, D("sifa"), D("priest"), D("mag"), Dizi(Dizi(D(0d), D("Minor Heal"), D("ally"), D(2d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("t"), Kayit("flat", D(60d))))), Dizi(D(5d), D("Heal"), D("ally"), D(2d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("t"), Kayit("flat", D(240d))))), Dizi(D(10d), D("Cure Curse"), D("ally"), D(3d), D("heal"), Dizi(Cagir(_skills_cleanse))), Dizi(D(15d), D("Greater Heal"), D("ally"), D(3d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("t"), Kayit("flat", D(720d))))), Dizi(D(20d), D("Restore"), D("ally"), D(1d), D("heal"), Dizi(Cagir(_skills_stp, D("regen"), D(4d), D(100d)))), Dizi(D(25d), D("Group Heal"), D("allies"), D(4d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("t"), Kayit("flat", D(960d))))), Dizi(D(30d), D("Complete Heal"), D("ally"), D(4d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("t"), Kayit("flat", D(1920d))))), Dizi(D(35d), D("Group Complete Heal"), D("allies"), D(5d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("t"), Kayit("flat", D(1920d))))))));
              // skills · 247
+@@ -339,7 +339,7 @@ namespace Korant.Motor
+             // skills · 254
+             Yurut(Cagir(_skills_km, D("priest"), D("bozan"), D("mag"), Dizi(Dizi(D(10d), D("Curse of Ruin"), D("enemies"), D(7d), D("meteor"), Dizi(Cagir(_skills_st, D("atkDown"), D(2d), D(0.9d)), Cagir(_skills_st, D("defDown"), D(2d), D(0.9d)))), Dizi(D(20d), D("Dark Pact"), D("enemy"), D(7d), D("bolt"), Dizi(Cagir(_skills_strip, D(3d)), Cagir(_skills_d, D(2.5d), _skills_BOLT))))));
+             // skills · 260
+-            Yurut(Cagir(_skills_kb, D("mage"), D("mag"), Dizi(Dizi(D(3d), D("Staff Attack"), D("enemy"), D(1d), D("melee"), Dizi(Cagir(_skills_d, D(0.7d)))), Dizi(D(5d), D("Sprint"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("spdUp"), D(2d), D(1d), D("self")))))));
++            Yurut(Cagir(_skills_kb, D("mage"), D("mag"), Dizi(Dizi(D(3d), D("Staff Attack"), D("enemy"), D(1d), D("melee"), Dizi(Cagir(_skills_d, D(0.7d)), Cagir(_skills_d, D(1.4d), Kayit("sc", D("atk"))))), Dizi(D(5d), D("Sprint"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("spdUp"), D(2d), D(1d), D("self")))))));
+             // skills · 264
+             Yurut(Cagir(_skills_kt, D("ates"), D("mage"), D("mag"), Dizi(Dizi(D(0d), D("Flame Strike"), D("enemy"), D(1d), D("bolt"), Dizi(Cagir(_skills_d, D(1d), _skills_FIRE))), Dizi(D(5d), D("Fire Ball"), D("enemy"), D(2d), D("bolt"), Dizi(Cagir(_skills_d, D(1.3d), _skills_FIRE))), Dizi(D(10d), D("Burn"), D("enemy"), D(3d), D("bolt"), Dizi(Cagir(_skills_d, D(0.6d), _skills_FIRE), Cagir(_skills_st, D("burn"), D(3d)))), Dizi(D(15d), D("Fire Spear"), D("enemy"), D(2d), D("bolt"), Dizi(Cagir(_skills_d, D(1.5d), _skills_FIRE))), Dizi(D(20d), D("Fire Blast"), D("enemy"), D(3d), D("bolt"), Dizi(Cagir(_skills_d, D(1.8d), _skills_FIRE))), Dizi(D(25d), D("Hell Fire"), D("enemies"), D(4d), D("meteor"), Dizi(Cagir(_skills_d, D(1d), _skills_FIRE))), Dizi(D(30d), D("Pillar of Fire"), D("enemy"), D(4d), D("meteor"), Dizi(Cagir(_skills_d, D(2.2d), _skills_FIRE))), Dizi(D(35d), D("Fire Thorn"), D("enemy"), D(4d), D("bolt"), Dizi(Cagir(_skills_d, D(1.6d), _skills_FIRE), Cagir(_skills_st, D("burn"), D(2d)))), Dizi(D(40d), D("Fire Impact"), D("enemy"), D(4d), D("meteor"), Dizi(Cagir(_skills_d, D(2.5d), _skills_FIRE))), Dizi(D(45d), D("Flame Nova"), D("enemies"), D(5d), D("meteor"), Dizi(Cagir(_skills_d, D(1.5d), _skills_FIRE))), Dizi(D(50d), D("Fire Staff"), D("passive"), D(0d), D(""), Kayit("elPct", D(0.15d))), Dizi(D(55d), D("Fire Wall"), D("enemy"), D(5d), D("meteor"), Dizi(Cagir(_skills_st, D("burn"), D(3d), D(1d)))), Dizi(D(60d), D("Meteor Fall"), D("enemies"), D(5d), D("meteor"), Dizi(Cagir(_skills_d, D(3d), _skills_FIRE))))));
+         }
 @@ -594,6 +594,8 @@ namespace Korant.Motor
          }
          void Kur_skills_3()
@@ -487,6 +538,15 @@ index a2426ed..d1a5527 100644
                          "healPct", Islev((V z228_kendi, V[] z229_girdi) =>
              {
                  V z230_v = Yok;
+@@ -1095,7 +1098,7 @@ namespace Korant.Motor
+                 if (Olur(Ayni(Oku(z289_f, "k"), D("dmg"))))
+                 {
+                     V z290_t = Yok;
+-                    z290_t = Metin("", (Olur(Oku(z289_f, "hits")) ? (Oku(z289_f, "hits") + D(" kez ")) : D("")), "", z279_power, " × ", Oku(z289_f, "m"), " ", (Olur(Oku(z289_f, "el")) ? (Oku(_skills_EL_NAME, Oku(z289_f, "el")) + D(" ")) : D("")), "hasar", (Olur(Oku(z289_f, "el")) ? D("ı") : D("")), "");
++                    z290_t = Metin("", (Olur(Oku(z289_f, "hits")) ? (Oku(z289_f, "hits") + D(" kez ")) : D("")), "", (Olur(Ayni(Oku(z289_f, "sc"), D("atk"))) ? D("fiziksel saldırı") : (Olur(Ayni(Oku(z289_f, "sc"), D("mag"))) ? D("büyü gücü") : z279_power)), " × ", Oku(z289_f, "m"), " ", (Olur(Oku(z289_f, "el")) ? (Oku(_skills_EL_NAME, Oku(z289_f, "el")) + D(" ")) : D("")), "hasar", (Olur(Oku(z289_f, "el")) ? D("ı") : D("")), "");
+                     if (Olur(Oku(z289_f, "crit")))
+                     {
+                         Yurut((z290_t = (z290_t + Metin(", +", Cagir(_skills_pc, Oku(z289_f, "crit")), " kritik şansı"))));
 @@ -1138,8 +1141,8 @@ namespace Korant.Motor
                  if (Olur(Ayni(Oku(z289_f, "k"), D("st"))))
                  {
@@ -498,7 +558,12 @@ index a2426ed..d1a5527 100644
                  }
                  if (Olur(Ayni(Oku(z289_f, "k"), D("heal"))))
                  {
-@@ -1163,7 +1166,7 @@ namespace Korant.Motor
+@@ -1159,11 +1162,11 @@ namespace Korant.Motor
+                 }
+                 if (Olur(Ayni(Oku(z289_f, "k"), D("revive"))))
+                 {
+-                    return Metin("", Cagir(_skills_pc, Oku(z289_f, "pct")), " canla diriltir");
++                    return Olur(Oku(z289_f, "mp")) ? Metin("", Cagir(_skills_pc, Oku(z289_f, "pct")), " can ve ", Cagir(_skills_pc, Oku(z289_f, "mp")), " mana ile diriltir (bekleme süreleri kaldığı yerden sürer, bir sonraki tur oynar)") : Metin("", Cagir(_skills_pc, Oku(z289_f, "pct")), " canla diriltir");
                  }
                  if (Olur(Ayni(Oku(z289_f, "k"), D("guard"))))
                  {
@@ -516,6 +581,18 @@ index a2426ed..d1a5527 100644
              return Yok;
          }
          V Veri_skills_CD_CUT_1() => JsonOku("{\"hucum10\":4,\"hucum13\":4,\"hucum14\":4,\"hancer13\":4,\"yay10\":4,\"yay13\":4,\"ates10\":4,\"ates13\":4,\"yildirim10\":4,\"yildirim13\":5,\"buz8\":4,\"yaran_um3\":6,\"agu_um3\":6,\"bozan_um2\":6,\"alaz_um1\":6,\"alaz_um2\":6,\"boran_um1\":6,\"boran_um2\":6}");
+diff --git a/Assets/Scripts/Sahne/OlayOynatici.cs b/Assets/Scripts/Sahne/OlayOynatici.cs
+index cb05481..e6a97d4 100644
+--- a/Assets/Scripts/Sahne/OlayOynatici.cs
++++ b/Assets/Scripts/Sahne/OlayOynatici.cs
+@@ -299,6 +299,7 @@ namespace Korant.Sahne
+                     case "revive":
+                         {
+                             if (V.Var(f, "hp")) t.Can = V.Dbl(f, "hp");
++                            if (V.Var(f, "mp")) t.Mp = V.Dbl(f, "mp");
+                             Ui.YuzenYazi(t, "Dirildi!", KritikSari, 30, true);
+                             y.StartCoroutine(t.Dirilis());
+                             break;
 diff --git a/Assets/Scripts/Savas/Arayuz/Gorunumler/BasUstuGostergesi.cs b/Assets/Scripts/Savas/Arayuz/Gorunumler/BasUstuGostergesi.cs
 index 0a91dd3..107d096 100644
 --- a/Assets/Scripts/Savas/Arayuz/Gorunumler/BasUstuGostergesi.cs
@@ -868,7 +945,7 @@ index 7cd48ff..0590c76 100644
          };
  
 diff --git a/Assets/Scripts/Savas/Saf/Durum/GorselDurum.cs b/Assets/Scripts/Savas/Saf/Durum/GorselDurum.cs
-index 2a0df8d..1f9adc5 100644
+index 2a0df8d..2575f4e 100644
 --- a/Assets/Scripts/Savas/Saf/Durum/GorselDurum.cs
 +++ b/Assets/Scripts/Savas/Saf/Durum/GorselDurum.cs
 @@ -37,7 +37,7 @@ namespace Korant.Savas
@@ -891,7 +968,17 @@ index 2a0df8d..1f9adc5 100644
                  case IpucuTuru.EtkiUygulandi:
                      return Etki(ip.Etki);
                  case IpucuTuru.Olum:
-@@ -200,7 +200,8 @@ namespace Korant.Savas
+@@ -186,7 +186,8 @@ namespace Korant.Savas
+                     b.Sahnede = true;
+                     b.Can = r.Can;
+                     b._durumlar.Clear();
+-                    return GorselDegisim.Dirildi | GorselDegisim.Can | GorselDegisim.Durumlar;
++                    if (r.Mp.HasValue) b.Mp = r.Mp.Value;
++                    return GorselDegisim.Dirildi | GorselDegisim.Can | GorselDegisim.Durumlar | (r.Mp.HasValue ? GorselDegisim.Mp : 0);
+                 case PatlatmaEtkisi p:
+                     b.Can = p.Can;
+                     for (int i = 0; i < p.Durumlar.Count; i++) b._durumlar.Remove(p.Durumlar[i]);
+@@ -200,7 +201,8 @@ namespace Korant.Savas
                      if (d.Durum == "defDown") b._durumlar.Remove("armorUp");
                      if (!b._durumlar.Contains(d.Durum)) b._durumlar.Add(d.Durum);
                      return CanSiniri(b, d.Durum, true) ? GorselDegisim.Can | GorselDegisim.Durumlar : GorselDegisim.Durumlar;
@@ -901,7 +988,7 @@ index 2a0df8d..1f9adc5 100644
                      b._durumlar.Remove("ward");
                      return GorselDegisim.Durumlar;
                  case SokmeEtkisi s:
-@@ -230,6 +231,19 @@ namespace Korant.Savas
+@@ -230,6 +232,19 @@ namespace Korant.Savas
              }
          }
  
@@ -921,6 +1008,27 @@ index 2a0df8d..1f9adc5 100644
          static void ZararlilariSil(BirimGorselDurumu b)
          {
              for (int i = b._durumlar.Count - 1; i >= 0; i--)
+diff --git a/Assets/Scripts/Savas/Saf/Etkiler/DirilisEtkisi.cs b/Assets/Scripts/Savas/Saf/Etkiler/DirilisEtkisi.cs
+index f36ce94..799e907 100644
+--- a/Assets/Scripts/Savas/Saf/Etkiler/DirilisEtkisi.cs
++++ b/Assets/Scripts/Savas/Saf/Etkiler/DirilisEtkisi.cs
+@@ -1,12 +1,15 @@
+ namespace Korant.Savas
+ {
+-    /// <summary>{ k:'revive', u, hp }</summary>
++    /// <summary>{ k:'revive', u, hp, mp? }</summary>
+     public sealed class DirilisEtkisi : SavasEtkisi, ICanDegistiren
+     {
+         public DirilisEtkisi() : base(EtkiTuru.Dirilis) { }
+ 
+         public double Can { get; internal set; }
+ 
++        /// <summary>Yetenek mana da veriyorsa yeni mana; vermiyorsa boş (mana değişmez).</summary>
++        public double? Mp { get; internal set; }
++
+         bool ICanDegistiren.Oldu => false;
+     }
+ }
 diff --git a/Assets/Scripts/Savas/Saf/Giris/GirisMetinleri.cs b/Assets/Scripts/Savas/Saf/Giris/GirisMetinleri.cs
 index 511d083..56ab5f9 100644
 --- a/Assets/Scripts/Savas/Saf/Giris/GirisMetinleri.cs
@@ -939,6 +1047,28 @@ index 511d083..56ab5f9 100644
          };
      }
  }
+diff --git a/Assets/Scripts/Savas/Saf/Olaylar/OlayAyristirici.cs b/Assets/Scripts/Savas/Saf/Olaylar/OlayAyristirici.cs
+index fbedfb0..f03c017 100644
+--- a/Assets/Scripts/Savas/Saf/Olaylar/OlayAyristirici.cs
++++ b/Assets/Scripts/Savas/Saf/Olaylar/OlayAyristirici.cs
+@@ -27,7 +27,7 @@ namespace Korant.Savas
+         static readonly string[] HasarAlanlari = { "k", "u", "amt", "abs", "crit", "killed", "hp", "weak", "cut", "combo", "mit", "el", "efx", "rep" };
+         static readonly string[] HimayeAlanlari = { "k", "u", "for", "amt", "abs", "killed", "hp" };
+         static readonly string[] SifaAlanlari = { "k", "u", "amt", "hp" };
+-        static readonly string[] DirilisAlanlari = { "k", "u", "hp" };
++        static readonly string[] DirilisAlanlari = { "k", "u", "hp", "mp" };
+         static readonly string[] DurumAlanlari = { "k", "u", "s", "t", "v", "by" };
+         static readonly string[] TekDurumAlanlari = { "k", "u", "s" };
+         static readonly string[] ArindirmaAlanlari = { "k", "u" };
+@@ -241,7 +241,7 @@ namespace Korant.Savas
+                     return new SifaEtkisi { Birim = Tam(d, "u"), Miktar = Sayi(d, "amt"), Can = Sayi(d, "hp") };
+                 case "revive":
+                     Denetle(d, DirilisAlanlari);
+-                    return new DirilisEtkisi { Birim = Tam(d, "u"), Can = Sayi(d, "hp") };
++                    return new DirilisEtkisi { Birim = Tam(d, "u"), Can = Sayi(d, "hp"), Mp = SayiVarsa(d, "mp") };
+                 case "st":
+                 {
+                     Denetle(d, DurumAlanlari);
 diff --git a/Assets/Scripts/Savas/Yonetim/IpucuUygulayici.cs b/Assets/Scripts/Savas/Yonetim/IpucuUygulayici.cs
 index 90159c7..10a6601 100644
 --- a/Assets/Scripts/Savas/Yonetim/IpucuUygulayici.cs
