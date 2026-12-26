@@ -387,6 +387,43 @@
  {
   "data": {
    "s": {
+    "ad": "Saklanma",
+    "anim": "buff",
+    "cd": 4,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "ward",
+      "t": 1,
+      "to": "self"
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "s": "invis",
+      "t": 1,
+      "to": "self"
+     }
+    ],
+    "id": "iz1",
+    "ik": 30,
+    "n": 73,
+    "req": 5,
+    "sc": "atk",
+    "target": "self",
+    "tree": "iz",
+    "type": "active"
+   }
+  },
+  "id": "iz1",
+  "updatedAt": "2026-12-26T00:44:01.275135Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "korunma 1",
     "anim": "buff",
     "cd": 5,
@@ -511,6 +548,50 @@
   },
   "id": "iz7",
   "updatedAt": "2026-12-26T00:14:47.185041Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Görünmezlik",
+    "anim": "buff",
+    "cd": 6,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "ward",
+      "t": 1,
+      "to": "self"
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "s": "atkUp",
+      "t": 1,
+      "to": "self"
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "s": "invis",
+      "t": 2,
+      "to": "self"
+     }
+    ],
+    "id": "iz9",
+    "ik": 38,
+    "n": 81,
+    "req": 45,
+    "sc": "atk",
+    "target": "self",
+    "tree": "iz",
+    "type": "active"
+   }
+  },
+  "id": "iz9",
+  "updatedAt": "2026-12-26T00:44:01.281414Z",
   "version": 1
  },
  {
@@ -759,6 +840,63 @@
   "id": "yay10",
   "updatedAt": "2026-12-26T00:14:23.674735Z",
   "version": 6
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Karşı Atış",
+    "anim": "arrowBig",
+    "cd": 5,
+    "cls": "rogue",
+    "fx": [
+     {
+      "crit": 0.5,
+      "k": "dmg",
+      "m": 1.5
+     }
+    ],
+    "id": "yay12",
+    "ik": 28,
+    "n": 71,
+    "req": 55,
+    "sc": "atk",
+    "target": "self",
+    "tree": "yay",
+    "type": "active"
+   }
+  },
+  "id": "yay12",
+  "updatedAt": "2026-12-26T00:44:28.952807Z",
+  "version": 13
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Gölge Oku",
+    "anim": "arrowBig",
+    "cd": 4,
+    "cls": "rogue",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 2,
+      "pierce": 0.3
+     }
+    ],
+    "id": "yay13",
+    "ik": 29,
+    "mp": 21,
+    "n": 72,
+    "req": 60,
+    "sc": "atk",
+    "target": "enemy",
+    "tree": "yay",
+    "type": "active"
+   }
+  },
+  "id": "yay13",
+  "updatedAt": "2026-12-26T00:44:07.69528Z",
+  "version": 2
  },
  {
   "data": {
