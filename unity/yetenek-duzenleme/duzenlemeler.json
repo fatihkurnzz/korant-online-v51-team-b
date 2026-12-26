@@ -15,8 +15,10 @@
       "to": "t"
      },
      {
+      "el": "fire",
       "k": "dmg",
-      "m": 1
+      "m": 3,
+      "sc": "mag"
      }
     ],
     "id": "ates12",
@@ -30,8 +32,8 @@
    }
   },
   "id": "ates12",
-  "updatedAt": "2026-12-26T01:13:51.345554Z",
-  "version": 1
+  "updatedAt": "2026-12-26T01:15:33.126479Z",
+  "version": 5
  },
  {
   "data": {
@@ -1560,6 +1562,99 @@
  {
   "data": {
    "s": {
+    "ad": "Ateş Direnci I",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 20,
+      "s": "fireRes",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "yeni_atesdirenc1",
+    "ik": 14,
+    "n": 2001,
+    "req": 6,
+    "sc": "mag",
+    "target": "ally",
+    "tree": "ates",
+    "type": "active"
+   }
+  },
+  "id": "yeni_atesdirenc1",
+  "updatedAt": "2026-12-26T01:24:16.224038Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Ateş Direnci II",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 50,
+      "s": "fireRes",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "yeni_atesdirenc2",
+    "ik": 13,
+    "n": 2002,
+    "req": 24,
+    "sc": "mag",
+    "target": "ally",
+    "tree": "ates",
+    "type": "active"
+   }
+  },
+  "id": "yeni_atesdirenc2",
+  "updatedAt": "2026-12-26T01:24:16.233674Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Ateş Direnci III",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 80,
+      "s": "fireRes",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "yeni_atesdirenc3",
+    "ik": 39,
+    "n": 2003,
+    "req": 48,
+    "sc": "mag",
+    "target": "ally",
+    "tree": "ates",
+    "type": "active"
+   }
+  },
+  "id": "yeni_atesdirenc3",
+  "updatedAt": "2026-12-26T01:24:16.242186Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Party Buff",
     "anim": "buff",
     "cd": 3,
@@ -1646,5 +1741,337 @@
   "id": "yeni_tasdurus",
   "updatedAt": "2026-12-25T22:40:15.491835Z",
   "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yıldırım Direnci I",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 20,
+      "s": "boltRes",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "yeni_yildirimdirenc1",
+    "ik": 26,
+    "n": 2011,
+    "req": 6,
+    "sc": "mag",
+    "target": "ally",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yeni_yildirimdirenc1",
+  "updatedAt": "2026-12-26T01:24:16.250756Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yıldırım Direnci II",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 50,
+      "s": "boltRes",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "yeni_yildirimdirenc2",
+    "ik": 30,
+    "n": 2012,
+    "req": 24,
+    "sc": "mag",
+    "target": "ally",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yeni_yildirimdirenc2",
+  "updatedAt": "2026-12-26T01:24:16.256986Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yıldırım Direnci III",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "p": 80,
+      "s": "boltRes",
+      "t": 3,
+      "to": "t"
+     }
+    ],
+    "id": "yeni_yildirimdirenc3",
+    "ik": 41,
+    "n": 2013,
+    "req": 48,
+    "sc": "mag",
+    "target": "ally",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yeni_yildirimdirenc3",
+  "updatedAt": "2026-12-26T01:24:16.263247Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yıldırım Halkası",
+    "anim": "meteor",
+    "cd": 4,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "bolt",
+      "k": "dmg",
+      "m": 1.3
+     },
+     {
+      "c": 0.05,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "yildirim10",
+    "ik": 34,
+    "mp": 27,
+    "n": 157,
+    "req": 45,
+    "sc": "mag",
+    "target": "enemies",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yildirim10",
+  "updatedAt": "2026-12-26T01:24:14.866921Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Zincir Yıldırım",
+    "anim": "bolt",
+    "cd": 4,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "bolt",
+      "hits": 4,
+      "k": "dmg",
+      "m": 0.9
+     },
+     {
+      "c": 0.05,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "yildirim11",
+    "ik": 35,
+    "n": 158,
+    "req": 60,
+    "sc": "mag",
+    "target": "enemies",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yildirim11",
+  "updatedAt": "2026-12-26T01:23:57.957598Z",
+  "version": 2
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Gök Patlaması",
+    "anim": "meteor",
+    "cd": 4,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "bolt",
+      "k": "dmg",
+      "m": 2
+     },
+     {
+      "c": 0.05,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "yildirim12",
+    "ik": 36,
+    "n": 159,
+    "req": 51,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yildirim12",
+  "updatedAt": "2026-12-26T01:23:46.810742Z",
+  "version": 3
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yıldırım Çarpması",
+    "anim": "bolt",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "el": "bolt",
+      "k": "dmg",
+      "m": 2.5
+     },
+     {
+      "c": 0.4,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     }
+    ],
+    "id": "yildirim13",
+    "ik": 37,
+    "mp": 24,
+    "n": 160,
+    "req": 57,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yildirim13",
+  "updatedAt": "2026-12-26T01:23:53.268065Z",
+  "version": 3
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Yükleme",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "atkUp",
+      "t": 3,
+      "to": "self"
+     }
+    ],
+    "id": "yildirim3",
+    "ik": 27,
+    "n": 150,
+    "req": 10,
+    "sc": "mag",
+    "target": "self",
+    "tree": "yildirim",
+    "type": "active"
+   },
+   "sil": true
+  },
+  "id": "yildirim3",
+  "updatedAt": "2026-12-26T01:18:59.45276Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Şimşek Kubbesi",
+    "anim": "buff",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "k": "shield",
+      "m": 1.5,
+      "t": 2,
+      "to": "self"
+     }
+    ],
+    "id": "yildirim6",
+    "ik": 30,
+    "n": 153,
+    "req": 25,
+    "sc": "mag",
+    "target": "self",
+    "tree": "yildirim",
+    "type": "active"
+   },
+   "sil": true
+  },
+  "id": "yildirim6",
+  "updatedAt": "2026-12-26T01:20:43.031281Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Felç Etme",
+    "anim": "bolt",
+    "cd": 5,
+    "cls": "mage",
+    "fx": [
+     {
+      "c": 0.8,
+      "k": "st",
+      "s": "stun",
+      "t": 1,
+      "to": "t"
+     },
+     {
+      "el": "bolt",
+      "k": "dmg",
+      "m": 1
+     }
+    ],
+    "id": "yildirim7",
+    "ik": 31,
+    "n": 154,
+    "req": 30,
+    "sc": "mag",
+    "target": "enemy",
+    "tree": "yildirim",
+    "type": "active"
+   }
+  },
+  "id": "yildirim7",
+  "updatedAt": "2026-12-26T01:20:19.227245Z",
+  "version": 2
  }
 ]
