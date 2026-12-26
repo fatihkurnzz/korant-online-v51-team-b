@@ -169,7 +169,7 @@ index 386f8f2..c2b1c6a 100644
          V Veri_content_QUESTS_13() => JsonOku("[{\"id\":\"win\",\"name\":\"5 savaş kazan\",\"key\":\"win\",\"need\":5,\"reward\":{\"t\":\"energy\",\"n\":25}},{\"id\":\"up\",\"name\":\"Örste 3 deneme yap\",\"key\":\"up\",\"need\":3,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":2}},{\"id\":\"break\",\"name\":\"5 eşya parçala ya da sat\",\"key\":\"break\",\"need\":5,\"reward\":{\"t\":\"akce\",\"n\":400}},{\"id\":\"boss\",\"name\":\"Bir günlük Boss ile savaş\",\"key\":\"boss\",\"need\":1,\"reward\":{\"t\":\"yakut\",\"n\":10}},{\"id\":\"arena\",\"name\":\"Meydanda 2 kez dövüş\",\"key\":\"arena\",\"need\":2,\"reward\":{\"t\":\"san\",\"n\":40}},{\"id\":\"collect\",\"name\":\"Maden kazancını topla\",\"key\":\"collect\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":1,\"n\":1}},{\"id\":\"spin\",\"name\":\"Kader Çarkı’nı çevir\",\"key\":\"spin\",\"need\":1,\"reward\":{\"t\":\"akce\",\"n\":200}},{\"id\":\"chest\",\"name\":\"Çevrimiçi sandık aç\",\"key\":\"chest\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":1}},{\"id\":\"fish\",\"name\":\"Bir balık tut\",\"key\":\"fish\",\"need\":1,\"reward\":{\"t\":\"akce\",\"n\":300}},{\"id\":\"kesif\",\"name\":\"Keşif ödülü al\",\"key\":\"kesif\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":6}}]");
  
 diff --git a/Assets/Scripts/Motor/Kurallar_hero.cs b/Assets/Scripts/Motor/Kurallar_hero.cs
-index 71d08aa..9db8a2a 100644
+index 71d08aa..4699b7f 100644
 --- a/Assets/Scripts/Motor/Kurallar_hero.cs
 +++ b/Assets/Scripts/Motor/Kurallar_hero.cs
 @@ -976,7 +976,7 @@ namespace Korant.Motor
@@ -181,6 +181,15 @@ index 71d08aa..9db8a2a 100644
              z302_mag = ((((((Oku(Oku(z290_C, "base"), "mag") + (Oku(Oku(z290_C, "grow"), "mag") * z292_L)) + (Oku(z298_P, "mp") * (Oku(Oku(z290_C, "k"), "mp") || D(0d)))) + (Oku(z298_P, "int") * (Oku(Oku(z290_C, "k"), "int") || D(0d)))) + Oku(z293_g, "mag")) * (D(1d) + (Oku(z294_m, "magPct") || D(0d)))) * Cagir(z297_hb, D("atk")));
              z303_def = (((((Oku(Oku(z290_C, "base"), "def") + (Oku(Oku(z290_C, "grow"), "def") * z292_L)) + (Oku(z298_P, "vit") * D(0.3d))) + Oku(z293_g, "def")) * (D(1d) + (Oku(z294_m, "defPct") || D(0d)))) * Cagir(z297_hb, D("def")));
              z304_cs = Cagir(_ahir_companionStats, z288_p);
+@@ -1004,7 +1004,7 @@ namespace Korant.Motor
+                         "res", Cagir(_hero_gearRes, z293_g, (Olur((Oku(z294_m, "wcRes") || Oku(z294_m, "elRes"))) ? Kayit("wc", Oku(z294_m, "wcRes"), "el", Oku(z294_m, "elRes")) : Bos)),
+                         Yay((Olur(Oku(z294_m, "ccRes")) ? Kayit("ccRes", Oku(z294_m, "ccRes")) : Kayit())),
+                         Yay((Olur((Cagir(_hero_wfxOf, z288_p, z289_id) || Oku(z293_g, "pdmg"))) ? Kayit("wfx", (Cagir(_hero_wfxOf, z288_p, z289_id) || D("poison"))) : Kayit())),
+-                        Yay(KacinmaYansitma(z288_p, z289_id)),
++                        Yay(KacinmaYansitma(z288_p, z289_id, z294_m)),
+                         Yay((Olur(Oku(z293_g, "mpRec")) ? Kayit("mpRec", Cagir(_hero_r4, Yontem(Temel_Math, "min", D(0.1d), Oku(z293_g, "mpRec")))) : Kayit())),
+                         Yay((Olur(Oku(z293_g, "pdmg")) ? Kayit("pdmg", Oku(z293_g, "pdmg")) : Kayit())));
+             return Yok;
 @@ -1115,17 +1115,14 @@ namespace Korant.Motor
                  return ((Oku(_skills_SKILLS, z370_x) && Degil(Oku(Oku(_skills_SKILLS, z370_x), "master"))) && Degil(Oku(Oku(_skills_SKILLS, z370_x), "pm")));
              })), "slice", D(0d), _hero_LOADOUT_ACTIVES)));
@@ -223,7 +232,7 @@ index ad513f9..884d671 100644
          }
  
 diff --git a/Assets/Scripts/Motor/Kurallar_silah.cs b/Assets/Scripts/Motor/Kurallar_silah.cs
-index c069b51..f780d2b 100644
+index c069b51..2f7c17c 100644
 --- a/Assets/Scripts/Motor/Kurallar_silah.cs
 +++ b/Assets/Scripts/Motor/Kurallar_silah.cs
 @@ -61,6 +61,116 @@ namespace Korant.Motor
@@ -343,8 +352,22 @@ index c069b51..f780d2b 100644
          /// <summary>Asanın element gücü vuruşa eklenmez, büyüye katılır; elindeki ışığı yine de o elementin rengindedir.</summary>
          V AsaParlamasi(V it)
          {
+@@ -76,10 +186,10 @@ namespace Korant.Motor
+         }
+ 
+         // ---- Kaçınma ve yansıtma ----
+-        /// <summary>Kuşanılan eşyaların kaçınma ve hasar yansıtma payı. İkisi de yoksa birime hiçbir alan eklenmez.</summary>
+-        V KacinmaYansitma(V p,V id)
++        /// <summary>Kuşanılan eşyaların kaçınma ve hasar yansıtma payı; pasif yeteneğin kaçınması eşyanınkine eklenir. İkisi de yoksa birime hiçbir alan eklenmez.</summary>
++        V KacinmaYansitma(V p,V id,V pasif)
+         {
+-            double kac=0,yan=0;
++            V pk=Oku(pasif,"dodge"); double kac=pk.C==Cins.Sayi?pk.Sayi:0,yan=0;
+             foreach(V it in Gez(Cagir(_hero_gearItems,p,id)))
+             {
+                 var s=it.C==Cins.Nesne && Oku(it,"b").IsString() ? EsyaTablosu.Bul(Oku(it,"b").AsString()) : null;
 diff --git a/Assets/Scripts/Motor/Kurallar_skills.cs b/Assets/Scripts/Motor/Kurallar_skills.cs
-index a2426ed..85920c9 100644
+index a2426ed..d0b947c 100644
 --- a/Assets/Scripts/Motor/Kurallar_skills.cs
 +++ b/Assets/Scripts/Motor/Kurallar_skills.cs
 @@ -304,7 +304,7 @@ namespace Korant.Motor
@@ -364,7 +387,7 @@ index a2426ed..85920c9 100644
 +            Yurut(Cagir(_skills_kt, D("yay"), D("rogue"), D("atk"), Dizi(Dizi(D(0d), D("Archery"), D("enemy"), D(1d), D("arrow"), Dizi(Cagir(_skills_d, D(1d)))), Dizi(D(5d), D("Arrow Shower"), D("enemies"), D(3d), D("arrowBig"), Dizi(Cagir(_skills_d, D(0.7d)))), Dizi(D(10d), D("Fire Arrow"), D("enemy"), D(3d), D("arrow"), Dizi(Cagir(_skills_d, D(1.2d), _skills_FIRE), Cagir(_skills_st, D("burn"), D(2d)))), Dizi(D(15d), D("Poison Arrow"), D("enemy"), D(3d), D("arrow"), Dizi(Cagir(_skills_d, D(1.1d)), Cagir(_skills_st, D("poison"), D(2d)))), Dizi(D(20d), D("Multiple Shot"), D("random"), D(3d), D("arrowBig"), Dizi(Cagir(_skills_d, D(0.8d), Kayit("hits", D(3d))))), Dizi(D(25d), D("Guided Arrow"), D("enemy"), D(3d), D("arrow"), Dizi(Cagir(_skills_d, D(1.4d), Kayit("pierce", D(0.3d))))), Dizi(D(30d), D("Perfect Shot"), D("enemy"), D(3d), D("arrow"), Dizi(Cagir(_skills_d, D(2d)))), Dizi(D(35d), D("Lightning Arrow"), D("enemy"), D(3d), D("arrow"), Dizi(Cagir(_skills_d, D(1.4d), _skills_BOLT), Cagir(_skills_st, D("stun"), D(1d), D(0.3d)))), Dizi(D(40d), D("Arc Shot"), D("enemies"), D(4d), D("arrowBig"), Dizi(Cagir(_skills_d, D(1.2d)))), Dizi(D(45d), D("Explosive Shot"), D("enemies"), D(5d), D("arrowBig"), Dizi(Cagir(_skills_d, D(1.4d)))), Dizi(D(50d), D("Viper"), D("random"), D(4d), D("arrowBig"), Dizi(Cagir(_skills_d, D(0.9d), Kayit("hits", D(3d))), Cagir(_skills_st, D("poison"), D(2d), D(0.5d)))), Dizi(D(55d), D("Counter Strike"), D("self"), D(5d), D("buff"), Dizi(Cagir(_skills_st, D("critUp"), D(2d), D(1d), D("self")), Cagir(_skills_st, D("ward"), D(1d), D(1d), D("self")))), Dizi(D(60d), D("Shadow Shot"), D("enemy"), D(5d), D("arrowBig"), Dizi(Cagir(_skills_d, D(3d), Kayit("pierce", D(0.3d))))))));
              // skills · 166
 -            Yurut(Cagir(_skills_kt, D("iz"), D("rogue"), D("atk"), Dizi(Dizi(D(5d), D("Hide"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("ward"), D(1d), D(1d), D("self")))), Dizi(D(10d), D("Light Feet"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("spdUp"), D(2d), D(1d), D("self")))), Dizi(D(15d), D("Evade"), D("passive"), D(0d), D(""), Kayit("dr", D(0.05d))), Dizi(D(20d), D("Safety"), D("self"), D(5d), D("buff"), Dizi(Cagir(_skills_shield, Kayit("pctSelf", D(0.2d)), D(2d), D("self")))), Dizi(D(25d), D("Scaled Skin"), D("passive"), D(0d), D(""), Kayit("defPct", D(0.15d))), Dizi(D(30d), D("Minor Healing"), D("self"), D(4d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("self"), Kayit("pct", D(0.2d))))), Dizi(D(35d), D("Lupine Eyes"), D("self"), D(5d), D("buff"), Dizi(Cagir(_skills_st, D("critUp"), D(2d), D(1d), D("self")))), Dizi(D(40d), D("Taunt"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("taunt"), D(2d), D(1d), D("self")))), Dizi(D(45d), D("Invisibility"), D("self"), D(6d), D("buff"), Dizi(Cagir(_skills_st, D("ward"), D(1d), D(1d), D("self")), Cagir(_skills_st, D("atkUp"), D(1d), D(1d), D("self")))))));
-+            Yurut(Cagir(_skills_kt, D("iz"), D("rogue"), D("atk"), Dizi(Dizi(D(5d), D("Hide"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("ward"), D(1d), D(1d), D("self")), Cagir(_skills_st, D("invis"), D(1d), D(1d), D("self")))), Dizi(D(10d), D("Light Feet"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("spdUp"), D(2d), D(1d), D("self")))), Dizi(D(15d), D("Evade"), D("passive"), D(0d), D(""), Kayit("dr", D(0.05d))), Dizi(D(20d), D("Safety"), D("self"), D(5d), D("buff"), Dizi(Cagir(_skills_shield, Kayit("pctSelf", D(0.2d)), D(2d), D("self")))), Dizi(D(25d), D("Scaled Skin"), D("passive"), D(0d), D(""), Kayit("defPct", D(0.15d))), Dizi(D(30d), D("Minor Healing"), D("self"), D(4d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("self"), Kayit("pct", D(0.2d))))), Dizi(D(35d), D("Lupine Eyes"), D("self"), D(5d), D("buff"), Dizi(Cagir(_skills_st, D("critUp"), D(2d), D(1d), D("self")), Cagir(_skills_st, D("see"), D(2d), D(1d), D("allies")))), Dizi(D(40d), D("Taunt"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("taunt"), D(2d), D(1d), D("self")))), Dizi(D(45d), D("Invisibility"), D("self"), D(6d), D("buff"), Dizi(Cagir(_skills_st, D("ward"), D(1d), D(1d), D("self")), Cagir(_skills_st, D("atkUp"), D(1d), D(1d), D("self")), Cagir(_skills_st, D("invis"), D(2d), D(1d), D("self")))))));
++            Yurut(Cagir(_skills_kt, D("iz"), D("rogue"), D("atk"), Dizi(Dizi(D(5d), D("Hide"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("ward"), D(1d), D(1d), D("self")), Cagir(_skills_st, D("invis"), D(1d), D(1d), D("self")))), Dizi(D(10d), D("Light Feet"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("spdUp"), D(2d), D(1d), D("self")))), Dizi(D(15d), D("Evade"), D("passive"), D(0d), D(""), Kayit("dodge", D(0.05d))), Dizi(D(20d), D("Safety"), D("self"), D(5d), D("buff"), Dizi(Cagir(_skills_shield, Kayit("pctSelf", D(0.2d)), D(2d), D("self")))), Dizi(D(25d), D("Scaled Skin"), D("passive"), D(0d), D(""), Kayit("defPct", D(0.15d))), Dizi(D(30d), D("Minor Healing"), D("self"), D(4d), D("heal"), Dizi(Cagir(_skills_heal, D(0d), D("self"), Kayit("pct", D(0.2d))))), Dizi(D(35d), D("Lupine Eyes"), D("self"), D(5d), D("buff"), Dizi(Cagir(_skills_st, D("critUp"), D(2d), D(1d), D("self")), Cagir(_skills_st, D("see"), D(2d), D(1d), D("allies")))), Dizi(D(40d), D("Taunt"), D("self"), D(4d), D("buff"), Dizi(Cagir(_skills_st, D("taunt"), D(2d), D(1d), D("self")))), Dizi(D(45d), D("Invisibility"), D("self"), D(6d), D("buff"), Dizi(Cagir(_skills_st, D("ward"), D(1d), D(1d), D("self")), Cagir(_skills_st, D("atkUp"), D(1d), D(1d), D("self")), Cagir(_skills_st, D("invis"), D(2d), D(1d), D("self")))))));
              // skills · 177
              Yurut(Cagir(_skills_km, D("rogue"), D("agu"), D("atk"), Dizi(Dizi(D(1d), D("Critical Point"), D("self"), D(6d), D("buff"), Dizi(Cagir(_skills_st, D("critUp"), D(2d), D(1d), D("self")), Cagir(_skills_st, D("atkUp"), D(2d), D(1d), D("self")))), Dizi(D(10d), D("Cold Wave"), D("enemies"), D(6d), D("whirl"), Dizi(Cagir(_skills_d, D(1.2d), _skills_ICE), Cagir(_skills_st, D("spdDown"), D(2d), D(0.7d)))), Dizi(D(20d), D("Eskrima"), D("enemy"), D(7d), D("melee"), Dizi(Cagir(_skills_d, D(3.5d), Kayit("pierce", D(0.3d))))))));
              // skills · 182
@@ -377,7 +400,15 @@ index a2426ed..85920c9 100644
              // skills · 359
              foreach (V z155_oge in Gez(Yontem(Temel_Object, "values", _skills_SKILLS)))
              {
-@@ -1138,8 +1140,8 @@ namespace Korant.Motor
+@@ -782,6 +784,7 @@ namespace Korant.Motor
+                 z227_v = Girdi(z226_girdi, 0);
+                 return Metin("Alınan hasar −", Cagir(_skills_pc, z227_v), "");
+             }),
++                        "dodge", Islev((V kacinma_kendi, V[] kacinma_girdi) => Metin("Fiziksel vuruşlardan ", Cagir(_skills_pc, Girdi(kacinma_girdi, 0)), " kaçınma şansı")),
+                         "healPct", Islev((V z228_kendi, V[] z229_girdi) =>
+             {
+                 V z230_v = Yok;
+@@ -1138,8 +1141,8 @@ namespace Korant.Motor
                  if (Olur(Ayni(Oku(z289_f, "k"), D("st"))))
                  {
                      V z294_P = Yok;
@@ -388,7 +419,7 @@ index a2426ed..85920c9 100644
                  }
                  if (Olur(Ayni(Oku(z289_f, "k"), D("heal"))))
                  {
-@@ -1163,7 +1165,7 @@ namespace Korant.Motor
+@@ -1163,7 +1166,7 @@ namespace Korant.Motor
                  }
                  if (Olur(Ayni(Oku(z289_f, "k"), D("guard"))))
                  {
@@ -397,7 +428,7 @@ index a2426ed..85920c9 100644
                  }
                  if (Olur(Ayni(Oku(z289_f, "k"), D("det"))))
                  {
-@@ -1177,7 +1179,7 @@ namespace Korant.Motor
+@@ -1177,7 +1180,7 @@ namespace Korant.Motor
                  return Yok;
              }));
              z281_txt = Yontem(Yontem(z280_parts, "join", D("; ")), "replace", Desen("(\\d)\\.(\\d)", "g"), D("$1,$2"));

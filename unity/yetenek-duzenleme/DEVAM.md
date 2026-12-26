@@ -1,7 +1,7 @@
 # Yetenek düzenlemesi: kaldığımız yer (26 Aralık 2026)
 
 **Düzenleme sayfası:** https://claude.ai/artifact/JKEFDjb29CA84o7S69B9eJ (Yetenek Ağaçları, yalnız sahibine açık). Sayfada yapılan her değişiklik kendiliğinden kaydolur.
-`duzenlemeler.json` o anki 32 kaydın kopyasıdır; sayfadaki daha yeniyse sayfa geçerlidir.
+`duzenlemeler.json` o anki 36 kaydın kopyasıdır; sayfadaki daha yeniyse sayfa geçerlidir.
 
 ## Klasör
 - `sayfa/` düzenleme sayfasının kaynağı.
@@ -20,9 +20,10 @@
 7. Kurt Gözü (`iz7`): Keskinlik 2 tur (kendine) ve Görüş 2 tur (bütün takıma).
 8. Buz Oku (`yay8`) artık Yıldırım Oku: saldırı × 1,4 yıldırım, %30 şansla 1 tur Sersemleme (kilit), yavaşlatma kalktı. Simge `nisanci_um1` simgesinin aynısı.
 9. Saklanma (`iz1`) 1 tur, Görünmezlik (`iz9`) 2 tur `invis` verir; eski etkileri (Sakınma, Güçlenme) duruyor.
+10. Sıyrılma (`iz3`): hasar azaltma yerine %5 kaçınma. Yeni pasif bonus `dodge`; eşyadaki kaçınmayla toplanır, yalnız fiziksel vuruşta işler.
 
 ## Henüz oyuna işlenmeyenler
-`duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma ve Görünmezlik dışında). Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
+`duzenlemeler.json` içindeki yetenek değişiklikleri (Taşkın Öfke, Kurt Gözü, Yıldırım Oku, Saklanma, Görünmezlik ve Sıyrılma dışında). Kullanıcı "bitti" deyince sayfadan son hâli okunur, hepsi birlikte işlenir ve tek pakette çıkar. O zamana kadar ara paket yapılmaz.
 
 ## Sırada
 1. "bitti" gelince kayıtları oku, oyuna işle. Yeni yetenekler (`yeni_…`) ve silinenler için ağaç, simge, eski karakterlerdeki kayıtlı yetenek yuvaları denetlenir.

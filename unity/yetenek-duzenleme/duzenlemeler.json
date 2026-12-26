@@ -455,6 +455,28 @@
  {
   "data": {
    "s": {
+    "ad": "Sıyrılma",
+    "cd": 0,
+    "cls": "rogue",
+    "id": "iz3",
+    "ik": 32,
+    "mods": {
+     "dodge": 0.05
+    },
+    "n": 75,
+    "req": 15,
+    "sc": "atk",
+    "tree": "iz",
+    "type": "passive"
+   }
+  },
+  "id": "iz3",
+  "updatedAt": "2026-12-26T00:50:35.900425Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Korunma 2 ",
     "anim": "buff",
     "cd": 6,
@@ -553,6 +575,37 @@
  {
   "data": {
    "s": {
+    "ad": "Alay Etme",
+    "anim": "buff",
+    "cd": 4,
+    "cls": "rogue",
+    "fx": [
+     {
+      "c": 1,
+      "k": "st",
+      "s": "taunt",
+      "t": 2,
+      "to": "self"
+     }
+    ],
+    "id": "iz8",
+    "ik": 37,
+    "n": 80,
+    "req": 40,
+    "sc": "atk",
+    "target": "self",
+    "tree": "iz",
+    "type": "active"
+   },
+   "sil": true
+  },
+  "id": "iz8",
+  "updatedAt": "2026-12-26T00:48:34.287393Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
     "ad": "Görünmezlik",
     "anim": "buff",
     "cd": 6,
@@ -588,11 +641,12 @@
     "target": "self",
     "tree": "iz",
     "type": "active"
-   }
+   },
+   "sil": true
   },
   "id": "iz9",
-  "updatedAt": "2026-12-26T00:44:01.281414Z",
-  "version": 1
+  "updatedAt": "2026-12-26T00:48:39.351077Z",
+  "version": 2
  },
  {
   "data": {
@@ -654,6 +708,60 @@
   "id": "ofke5",
   "updatedAt": "2026-12-25T22:52:38.711742Z",
   "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Rün Vuruşu",
+    "anim": "meteor",
+    "cd": 1,
+    "cls": "priest",
+    "fx": [
+     {
+      "k": "dmg",
+      "m": 0.7
+     }
+    ],
+    "id": "p_k1",
+    "ik": 1,
+    "lvl": 3,
+    "n": 88,
+    "sc": "mag",
+    "target": "enemy",
+    "type": "active"
+   }
+  },
+  "id": "p_k1",
+  "updatedAt": "2026-12-26T00:49:45.184483Z",
+  "version": 1
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Minor healing",
+    "anim": "buff",
+    "cd": 4,
+    "cls": "priest",
+    "fx": [
+     {
+      "flat": 100,
+      "k": "heal",
+      "m": 0,
+      "to": "t"
+     }
+    ],
+    "id": "p_k2",
+    "ik": 2,
+    "lvl": 5,
+    "n": 89,
+    "sc": "mag",
+    "target": "self",
+    "type": "active"
+   }
+  },
+  "id": "p_k2",
+  "updatedAt": "2026-12-26T00:50:31.789622Z",
+  "version": 2
  },
  {
   "data": {
@@ -824,6 +932,13 @@
       "el": "fire",
       "k": "dmg",
       "m": 0.05
+     },
+     {
+      "c": 1,
+      "k": "st",
+      "s": "burn",
+      "t": 2,
+      "to": "t"
      }
     ],
     "id": "yay10",
@@ -838,8 +953,43 @@
    }
   },
   "id": "yay10",
-  "updatedAt": "2026-12-26T00:14:23.674735Z",
-  "version": 6
+  "updatedAt": "2026-12-26T00:46:21.298686Z",
+  "version": 8
+ },
+ {
+  "data": {
+   "s": {
+    "ad": "Engerek Oku",
+    "anim": "arrowBig",
+    "cd": 4,
+    "cls": "rogue",
+    "fx": [
+     {
+      "hits": 3,
+      "k": "dmg",
+      "m": 1.4
+     },
+     {
+      "c": 0.9,
+      "k": "st",
+      "s": "poison",
+      "t": 2,
+      "to": "t"
+     }
+    ],
+    "id": "yay11",
+    "ik": 27,
+    "n": 70,
+    "req": 50,
+    "sc": "atk",
+    "target": "random",
+    "tree": "yay",
+    "type": "active"
+   }
+  },
+  "id": "yay11",
+  "updatedAt": "2026-12-26T00:45:38.691954Z",
+  "version": 3
  },
  {
   "data": {
@@ -852,7 +1002,7 @@
      {
       "crit": 0.5,
       "k": "dmg",
-      "m": 1.5
+      "m": 2
      }
     ],
     "id": "yay12",
@@ -866,37 +1016,8 @@
    }
   },
   "id": "yay12",
-  "updatedAt": "2026-12-26T00:44:28.952807Z",
-  "version": 13
- },
- {
-  "data": {
-   "s": {
-    "ad": "Gölge Oku",
-    "anim": "arrowBig",
-    "cd": 4,
-    "cls": "rogue",
-    "fx": [
-     {
-      "k": "dmg",
-      "m": 2,
-      "pierce": 0.3
-     }
-    ],
-    "id": "yay13",
-    "ik": 29,
-    "mp": 21,
-    "n": 72,
-    "req": 60,
-    "sc": "atk",
-    "target": "enemy",
-    "tree": "yay",
-    "type": "active"
-   }
-  },
-  "id": "yay13",
-  "updatedAt": "2026-12-26T00:44:07.69528Z",
-  "version": 2
+  "updatedAt": "2026-12-26T00:44:56.224015Z",
+  "version": 14
  },
  {
   "data": {

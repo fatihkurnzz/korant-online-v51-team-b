@@ -6,7 +6,7 @@ const yz=v=>'%'+Math.round(v*100);
 const isr=v=>v>0?'+':'−';
 const MOD={hpPct:['Can %',v=>`Can ${isr(v)}${yz(Math.abs(v))}`],atkPct:['Saldırı %',v=>`Saldırı ${isr(v)}${yz(Math.abs(v))}`],magPct:['Büyü gücü %',v=>`Büyü gücü +${yz(v)}`],
 defPct:['Savunma %',v=>`Savunma ${isr(v)}${yz(Math.abs(v))}`],spd:['Hız (düz sayı)',v=>`Hız +${v}`],crit:['Kritik şansı %',v=>`Kritik şansı +${yz(v)}`],critDmg:['Kritik hasarı %',v=>`Kritik hasarı +${yz(v)}`],
-dr:['Alınan hasarı azaltma %',v=>`Alınan hasar −${yz(v)}`],healPct:['Verilen şifa %',v=>`Verilen şifa +${yz(v)}`],steal:['Vuruşta can çalma %',v=>`Her vuruşta ${yz(v)} can çalma`],
+dr:['Alınan hasarı azaltma %',v=>`Alınan hasar −${yz(v)}`],dodge:['Kaçınma şansı % (Dodge)',v=>`Fiziksel vuruşlardan ${yz(v)} kaçınma şansı`],healPct:['Verilen şifa %',v=>`Verilen şifa +${yz(v)}`],steal:['Vuruşta can çalma %',v=>`Her vuruşta ${yz(v)} can çalma`],
 burnPct:['Yanık hasarı %',v=>`Yanık hasarı +${yz(v)}`],debuffAcc:['Zayıflatma şansı %',v=>`Zayıflatma şansı +${yz(v)}`],ccAcc:['Dondurma/sersemletme şansı %',v=>`Dondurma/sersemletme şansı +${yz(v)}`],
 pen:['Savunma delme %',v=>`Savunma delme +${yz(v)}`],cutIgnore:['Silah savunması ve direnç delme %',v=>`Hedefin silah savunması ve element direnci ${yz(v)} az işler`],
 dotPct:['Zehir ve kanama hasarı %',v=>`Zehir ve kanama hasarı +${yz(v)}`],shieldPct:['Verilen kalkan %',v=>`Verilen kalkan +${yz(v)}`],wcRes:['Silahlara karşı savunma %',v=>`Bütün silah türlerine karşı savunma +${yz(v)}`],

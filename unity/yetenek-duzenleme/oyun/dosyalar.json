@@ -21,7 +21,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_hero.cs": {
   "once": "8b7fad04d30df5d3fbdbbf958d7acdd443481a293f60e522ed60514033611302",
-  "sonra": "4d0415ae40f8e923649261a75a02c0aade82b77885779b9a1c440c9f2523b929"
+  "sonra": "f927fbd1b86043d74b78fa7f00a5646eb539d91b3a1c1863867a93d97cf5f153"
  },
  "Assets/Scripts/Motor/Kurallar_karakterGorsel.cs": {
   "once": "4929268cd2553689e173fe8e2ab12ef0439b88690ba522bed205d3db30ff10b7",
@@ -29,11 +29,11 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "dca2efdaca81a117fe333a2d709ba1c22ebe8c076ff66839bcd4c793f4b189ec"
+  "sonra": "72c1e1230c858ee65a51171839d53a01e220d0ac7e66ea4a59a27b90d8b14fb3"
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
-  "sonra": "79483c69089e321fc8fdcc8f38b042e7440f79e9a50b49f1df9cd183ffbf9a2a"
+  "sonra": "9b331877c1620a390a154801ef46c20431594ff177b1023f0bae3819e9750f8b"
  },
  "Assets/Scripts/Savas/Arayuz/Gorunumler/BasUstuGostergesi.cs": {
   "once": "f57f0ee88ae492a7f5cef495443d8ab3eaf64398318220356747abbd35381068",
