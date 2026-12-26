@@ -21,7 +21,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_hero.cs": {
   "once": "8b7fad04d30df5d3fbdbbf958d7acdd443481a293f60e522ed60514033611302",
-  "sonra": "317eb02332398bcaf905e8a31490f9a8868c07fad52c1208771a48e89775441f"
+  "sonra": "18204317409bf3e3bcd367b7b33ec59076ecf930cebd2511c668dab83e160fe1"
  },
  "Assets/Scripts/Motor/Kurallar_karakterGorsel.cs": {
   "once": "4929268cd2553689e173fe8e2ab12ef0439b88690ba522bed205d3db30ff10b7",
@@ -29,7 +29,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "65a0afb7088dde0ff5189d525a4870a1c83c359c4edbead7cde9b681c9165694"
+  "sonra": "1e757e042696dc5b9780efeb3817928fde50ef4b497c7880f476ba4efbb5df43"
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
@@ -181,6 +181,6 @@
  },
  "Assets/Tests/Savas/TakiListesiTestleri.cs": {
   "once": "121471ef2b04e02a9e533b41da7fcd843ab31385f820ddc581e1a8dfa9967f04",
-  "sonra": "1940e61c8bad32fe85c6754aa4ce41068c24c6099371b2a98cc39b13363a2039"
+  "sonra": "6d61f390b1d1a4841a875f5d5d984a05fab0c37626c04b0de7b59a950b5623e2"
  }
 }

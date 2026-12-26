@@ -268,7 +268,7 @@ index 386f8f2..0b7aa6f 100644
          V Veri_content_QUESTS_13() => JsonOku("[{\"id\":\"win\",\"name\":\"5 savaş kazan\",\"key\":\"win\",\"need\":5,\"reward\":{\"t\":\"energy\",\"n\":25}},{\"id\":\"up\",\"name\":\"Örste 3 deneme yap\",\"key\":\"up\",\"need\":3,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":2}},{\"id\":\"break\",\"name\":\"5 eşya parçala ya da sat\",\"key\":\"break\",\"need\":5,\"reward\":{\"t\":\"akce\",\"n\":400}},{\"id\":\"boss\",\"name\":\"Bir günlük Boss ile savaş\",\"key\":\"boss\",\"need\":1,\"reward\":{\"t\":\"yakut\",\"n\":10}},{\"id\":\"arena\",\"name\":\"Meydanda 2 kez dövüş\",\"key\":\"arena\",\"need\":2,\"reward\":{\"t\":\"san\",\"n\":40}},{\"id\":\"collect\",\"name\":\"Maden kazancını topla\",\"key\":\"collect\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":1,\"n\":1}},{\"id\":\"spin\",\"name\":\"Kader Çarkı’nı çevir\",\"key\":\"spin\",\"need\":1,\"reward\":{\"t\":\"akce\",\"n\":200}},{\"id\":\"chest\",\"name\":\"Çevrimiçi sandık aç\",\"key\":\"chest\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":1}},{\"id\":\"fish\",\"name\":\"Bir balık tut\",\"key\":\"fish\",\"need\":1,\"reward\":{\"t\":\"akce\",\"n\":300}},{\"id\":\"kesif\",\"name\":\"Keşif ödülü al\",\"key\":\"kesif\",\"need\":1,\"reward\":{\"t\":\"stone\",\"g\":0,\"n\":6}}]");
  
 diff --git a/Assets/Scripts/Motor/Kurallar_hero.cs b/Assets/Scripts/Motor/Kurallar_hero.cs
-index 71d08aa..0256a65 100644
+index 71d08aa..ef7d084 100644
 --- a/Assets/Scripts/Motor/Kurallar_hero.cs
 +++ b/Assets/Scripts/Motor/Kurallar_hero.cs
 @@ -878,7 +878,7 @@ namespace Korant.Motor
@@ -289,7 +289,15 @@ index 71d08aa..0256a65 100644
              z302_mag = ((((((Oku(Oku(z290_C, "base"), "mag") + (Oku(Oku(z290_C, "grow"), "mag") * z292_L)) + (Oku(z298_P, "mp") * (Oku(Oku(z290_C, "k"), "mp") || D(0d)))) + (Oku(z298_P, "int") * (Oku(Oku(z290_C, "k"), "int") || D(0d)))) + Oku(z293_g, "mag")) * (D(1d) + (Oku(z294_m, "magPct") || D(0d)))) * Cagir(z297_hb, D("atk")));
              z303_def = (((((Oku(Oku(z290_C, "base"), "def") + (Oku(Oku(z290_C, "grow"), "def") * z292_L)) + (Oku(z298_P, "vit") * D(0.3d))) + Oku(z293_g, "def")) * (D(1d) + (Oku(z294_m, "defPct") || D(0d)))) * Cagir(z297_hb, D("def")));
              z304_cs = Cagir(_ahir_companionStats, z288_p);
-@@ -1004,7 +1004,8 @@ namespace Korant.Motor
+@@ -997,6 +997,7 @@ namespace Korant.Motor
+                         "burnPct", ((Oku(z294_m, "burnPct") || D(0d)) + (Oku(z293_g, "burnPct") || D(0d))),
+                         "debuffAcc", (Oku(z294_m, "debuffAcc") || D(0d)),
+                         "ccAcc", (Oku(z294_m, "ccAcc") || D(0d)),
++                        Yay(IsabetPayi(z294_m)),
+                         Yay(Cagir(_hero_pathMods, z294_m))),
+                         "wt", Cagir(_hero_weaponClass, z288_p, z289_id),
+                         "wty", Cagir(_hero_weaponType, z288_p, z289_id),
+@@ -1004,7 +1005,8 @@ namespace Korant.Motor
                          "res", Cagir(_hero_gearRes, z293_g, (Olur((Oku(z294_m, "wcRes") || Oku(z294_m, "elRes"))) ? Kayit("wc", Oku(z294_m, "wcRes"), "el", Oku(z294_m, "elRes")) : Bos)),
                          Yay((Olur(Oku(z294_m, "ccRes")) ? Kayit("ccRes", Oku(z294_m, "ccRes")) : Kayit())),
                          Yay((Olur((Cagir(_hero_wfxOf, z288_p, z289_id) || Oku(z293_g, "pdmg"))) ? Kayit("wfx", (Cagir(_hero_wfxOf, z288_p, z289_id) || D("poison"))) : Kayit())),
@@ -299,7 +307,7 @@ index 71d08aa..0256a65 100644
                          Yay((Olur(Oku(z293_g, "mpRec")) ? Kayit("mpRec", Cagir(_hero_r4, Yontem(Temel_Math, "min", D(0.1d), Oku(z293_g, "mpRec")))) : Kayit())),
                          Yay((Olur(Oku(z293_g, "pdmg")) ? Kayit("pdmg", Oku(z293_g, "pdmg")) : Kayit())));
              return Yok;
-@@ -1115,17 +1116,14 @@ namespace Korant.Motor
+@@ -1115,17 +1117,14 @@ namespace Korant.Motor
                  return ((Oku(_skills_SKILLS, z370_x) && Degil(Oku(Oku(_skills_SKILLS, z370_x), "master"))) && Degil(Oku(Oku(_skills_SKILLS, z370_x), "pm")));
              })), "slice", D(0d), _hero_LOADOUT_ACTIVES)));
              z365_gs = Cagir(_hero_gearStats, z358_p, z359_id);
@@ -319,7 +327,7 @@ index 71d08aa..0256a65 100644
                      if (Olur(z374_c))
                      {
                          Yurut(Yaz(z367_mpc, z373_k, z374_c));
-@@ -1146,6 +1144,7 @@ namespace Korant.Motor
+@@ -1146,6 +1145,7 @@ namespace Korant.Motor
                          "mpc", z367_mpc,
                          "faction", Oku(z358_p, "faction"),
                          "wm", Cagir(_hero_weaponModel, z358_p, z359_id),
@@ -327,6 +335,14 @@ index 71d08aa..0256a65 100644
                          Yay((Olur(Cagir(_ahir_petOf, z358_p)) ? Kayit("pet", Cagir(_ahir_petOf, z358_p)) : Kayit())),
                          Yay((Olur(Oku(z360_h, "v")) ? Kayit("v", Oku(z360_h, "v")) : Kayit())),
                          Yay((Olur((Oku(z358_p, "clan") && Cagir(_clan_capeOf, Oku(z358_p, "clanTag")))) ? Kayit("cape", Cagir(_clan_capeOf, Oku(z358_p, "clanTag"))) : Kayit())));
+@@ -1178,6 +1178,6 @@ namespace Korant.Motor
+         }
+         V Veri_hero_PATH_KIT_1() => JsonOku("{\"sur\":{\"kit\":[\"a1\",\"a2\",\"a4\",\"a3\"],\"pas\":[\"p1\",\"p3\",\"p2\"]},\"yaran\":{\"kit\":[\"a1\",\"a4\",\"a3\",\"a2\"],\"pas\":[\"p1\",\"p3\",\"p2\"],\"w\":[\"w:axe2\"]},\"agu\":{\"kit\":[\"a1\",\"a4\",\"a3\",\"a2\"],\"pas\":[\"p1\",\"p3\",\"p2\"]},\"nisanci\":{\"kit\":[\"a1\",\"a4\",\"a2\",\"a3\"],\"pas\":[\"p1\",\"p2\",\"p3\"],\"w\":[\"w:bow\"]},\"otaci\":{\"kit\":[\"a1\",\"a4\",\"a2\",\"a3\"],\"pas\":[\"p1\",\"p3\",\"p2\"],\"heal\":true},\"bozan\":{\"kit\":[\"a4\",\"a2\",\"a1\",\"a3\"],\"pas\":[\"p1\",\"p2\",\"p3\"],\"heal\":true},\"alaz\":{\"kit\":[\"a1\",\"a3\",\"a2\",\"a4\"],\"pas\":[\"p1\",\"p2\",\"p3\"]},\"boran\":{\"kit\":[\"a1\",\"a2\",\"a4\",\"a3\"],\"pas\":[\"p3\",\"p1\",\"p2\"]}}");
+ 
+-        V Veri_hero_GEAR_MOD_2() => JsonOku("{\"pwrPct\":[\"atkPct\",\"magPct\"],\"atkPct\":[\"atkPct\"],\"magPct\":[\"magPct\"],\"hpPct\":[\"hpPct\"],\"defPct\":[\"defPct\"],\"critDmg\":[\"critDmg\"],\"acc\":[\"debuffAcc\"],\"ccRes\":[\"ccRes\"],\"steal\":[\"steal\"],\"dr\":[\"dr\"],\"healPct\":[\"healPct\"],\"critBurn\":[\"critBurn\"]}");
++        V Veri_hero_GEAR_MOD_2() => JsonOku("{\"pwrPct\":[\"atkPct\",\"magPct\"],\"atkPct\":[\"atkPct\"],\"magPct\":[\"magPct\"],\"hpPct\":[\"hpPct\"],\"defPct\":[\"defPct\"],\"critDmg\":[\"critDmg\"],\"acc\":[\"acc\"],\"ccRes\":[\"ccRes\"],\"steal\":[\"steal\"],\"dr\":[\"dr\"],\"healPct\":[\"healPct\"],\"critBurn\":[\"critBurn\"]}");
+     }
+ }
 diff --git a/Assets/Scripts/Motor/Kurallar_items.cs b/Assets/Scripts/Motor/Kurallar_items.cs
 index 7ffc799..74a3aa4 100644
 --- a/Assets/Scripts/Motor/Kurallar_items.cs
@@ -353,7 +369,7 @@ index ad513f9..884d671 100644
          }
  
 diff --git a/Assets/Scripts/Motor/Kurallar_silah.cs b/Assets/Scripts/Motor/Kurallar_silah.cs
-index c069b51..daeb96a 100644
+index c069b51..320b9f8 100644
 --- a/Assets/Scripts/Motor/Kurallar_silah.cs
 +++ b/Assets/Scripts/Motor/Kurallar_silah.cs
 @@ -61,6 +61,213 @@ namespace Korant.Motor
@@ -584,6 +600,32 @@ index c069b51..daeb96a 100644
              foreach(V it in Gez(Cagir(_hero_gearItems,p,id)))
              {
                  var s=it.C==Cins.Nesne && Oku(it,"b").IsString() ? EsyaTablosu.Bul(Oku(it,"b").AsString()) : null;
+@@ -99,12 +306,23 @@ namespace Korant.Motor
+         }
+         static bool Fiziksel(V f)=>!Olur(Oku(f,"magic")) && !Olur(Oku(f,"el"));
+ 
+-        /// <summary>Fiziksel vuruş kaçınan hedefe değmez. Statı olmayan hedefte zar atılmaz, savaşın gidişi değişmez.</summary>
++        /// <summary>İsabet ("acc"): eşya, yan stat ve set bonusunun toplamı. Yalnız fiziksel vuruşta hedefin kaçınmasını düşürür; yoksa birime alan eklenmez.</summary>
++        V IsabetPayi(V bonus)
++        {
++            V a=Oku(bonus,"acc"),o=Kayit();
++            if(a.C==Cins.Sayi && a.Sayi>0) Yaz(o,"acc",Cagir(_items_r4,a));
++            return o;
++        }
++        /// <summary>
++        /// Fiziksel vuruş kaçınan hedefe değmez. Şans = hedefin kaçınması − vuranın isabeti; isabet kaçınmaya yetişirse vuruş kesin değer.
++        /// Kaçınma kalmayan hedefte zar atılmaz, savaşın gidişi değişmez.
++        /// </summary>
+         bool Kacindi(V savas,V u,V t,V f,V ev)
+         {
+             V d=Oku(t,"dodge");
+             if(d.C!=Cins.Sayi || !Fiziksel(f) || Olur(Ayni(Oku(u,"side"),Oku(t,"side")))) return false;
+-            if(Yontem(savas,"rand").Sayi>=d.Sayi) return false;
++            V isabet=Oku(Oku(u,"mods"),"acc"); double sans=d.Sayi-(isabet.C==Cins.Sayi?isabet.Sayi:0);
++            if(sans<1e-9 || Yontem(savas,"rand").Sayi>=sans) return false;
+             Yurut(Yontem(Oku(ev,"fx"),"push",Kayit("k","ward","u",Oku(t,"id"),"s","dodge")));
+             return true;
+         }
 diff --git a/Assets/Scripts/Motor/Kurallar_skills.cs b/Assets/Scripts/Motor/Kurallar_skills.cs
 index a2426ed..776b89d 100644
 --- a/Assets/Scripts/Motor/Kurallar_skills.cs
@@ -1261,7 +1303,7 @@ index 89a3220..fc7f6e0 100644
     "ad": "Atak Kırığı",
     "iyi": false,
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..20f1845 100644
+index 20515a5..1262a58 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1275,7 +1317,7 @@ index 20515a5..20f1845 100644
  u:elfbelt | def 30 32 34 36 | dex 10 15 20 25 | %acc 20 22 24 26
  u:judbelt | def 0 2 4 6 | dex 10 14 18 22 | hp 50 75 100 125 | mana 50 75 100 125 | %rFire 20 23 28 35 | %rBolt 30 33 38 45
  u:lbol | def 0 2 4 6 | vit 10 14 18 22 | hp 50 75 100 125 | mana 50 75 100 125 | %rFire 20 23 28 35 | %rBolt 30 33 38 45
-@@ -177,12 +177,14 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+@@ -177,14 +177,16 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
              Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\"u:roc\",\"p\":4}").Tamam,Is.False);
          }
  
@@ -1288,10 +1330,13 @@ index 20515a5..20f1845 100644
 -            Assert.That(Kahraman("atk"),Is.EqualTo(atk*1.5).Within(1.01));
 +            Assert.That(Kahraman("atk"),Is.EqualTo(atk));
 +            // Kemerin %50 isabetine en çok bir "İsabet" yan statı eklenebilir (en büyüğü %8,64).
-+            Assert.That(Kahraman("debuffAcc"),Is.InRange(.5,.5864));
++            Assert.That(Kahraman("acc"),Is.InRange(.5,.5864));
              Olsun("{\"type\":\"item.equip\",\"id\":"+Ver("u:elfbelt",3)+"}");
-             Assert.That(Kahraman("debuffAcc"),Is.EqualTo(.26).Within(1e-9));
+-            Assert.That(Kahraman("debuffAcc"),Is.EqualTo(.26).Within(1e-9));
++            Assert.That(Kahraman("acc"),Is.EqualTo(.26).Within(1e-9));
              Olsun("{\"type\":\"item.equip\",\"id\":"+Ver("u:drakistr",3)+"}");
+             Assert.That(Kahraman("steal"),Is.EqualTo(.09).Within(1e-9));
+             dunya=DunyaMotoru.Olustur(tablo,bos);
 diff --git a/Assets/_Korant/Arayuz/Resources/KorantArayuz/kit/e_durum.png b/Assets/_Korant/Arayuz/Resources/KorantArayuz/kit/e_durum.png
 index 6ba0ad38c614cfc88fa0d3600d3b3c933aab1042..35f7ae4f115beee9a3593b27db46bb7845024b4c 100644
 GIT binary patch
