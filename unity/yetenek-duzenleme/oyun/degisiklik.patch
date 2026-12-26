@@ -1940,7 +1940,7 @@ index 11c0a73..75314a0 100644
              Assert.AreEqual(SesGrubu.Arayuz, SesAyarlari.Kanal("hub.knock"));
          }
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..eec7430 100644
+index 20515a5..07d76bd 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1964,7 +1964,7 @@ index 20515a5..eec7430 100644
              Assert.That(Sayi("lvl"),Is.EqualTo(1));
              string bos=dunya.DepoJson(); int n=0;
              foreach(string b in taki)
-@@ -177,14 +178,161 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+@@ -177,14 +178,183 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
              Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\"u:roc\",\"p\":4}").Tamam,Is.False);
          }
  
@@ -2110,6 +2110,28 @@ index 20515a5..eec7430 100644
 +                var r=Yap("{\"type\":\"anvil.upgrade\",\"id\":"+no+",\"charm\":false,\"ember\":false}");
 +                Assert.That(r.Tamam,Is.False); Assert.That(r.Kod,Is.EqualTo("max-plus"));
 +            }
++        }
++
++        // Son ana görev "bir eşyayı +10 yap" idi; sınır +9 olunca hedefi de +9 oldu.
++        [Test] public void SonAnaGorevDokuzdaBiter()
++        {
++            string depo=dunya.DepoJson(); const string bas="\"state\":{";
++            Assert.That(Regex.Matches(depo,Regex.Escape(bas)).Count,Is.EqualTo(1)); Assert.That(depo,Does.Not.Contain("\"mq\":"));
++            dunya=DunyaMotoru.Olustur(tablo,depo.Replace(bas,bas+"\"mq\":{\"done\":{\"m56\":1}},"));
++            Olsun("{\"type\":\"dev.seviye\",\"lvl\":65}");
++            foreach(var ne in new[]{"akce","embers","charms"}) Olsun("{\"type\":\"dev.ver\",\"ne\":\""+ne+"\",\"n\":100000}");
++            Olsun("{\"type\":\"dev.ver\",\"ne\":\"tas\",\"n\":5000}");
++            const string al="{\"type\":\"mq.claim\",\"id\":\"m64\"}";
++            int no=Ver("w:sword:0",7),p=7; bool sekizde=false;
++            for(int i=0;i<400 && p<9;i++)
++            {
++                Olsun("{\"type\":\"anvil.upgrade\",\"id\":"+no+",\"charm\":true,\"ember\":true}");
++                p=int.Parse(Regex.Match(Durum,"\"id\":"+no+",\"b\":[^{}]*?\"p\":([0-9]+)").Groups[1].Value);
++                if(p==8) { sekizde=true; Assert.That(Yap(al).Kod,Is.EqualTo("not-done")); }
++            }
++            Assert.That(p,Is.EqualTo(9)); Assert.That(sekizde,Is.True);
++            Olsun(al);
++            Assert.That(Yap(al).Kod,Is.EqualTo("claimed"));
 +        }
 +
 +        [Test] public void IsabetVeHasardanCanSavasaGecer()

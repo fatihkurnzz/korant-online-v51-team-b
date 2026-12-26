@@ -42,7 +42,7 @@
 2. Savaş ve arayüz testleri, Unity paketi (kod derlemesi temiz, paket henüz alınmadı; düzenleyicinin lisansı yeniden açılmalı), sonra tek paket.
 3. Denge ayarı kullanıcının kararı; kendiliğinden değiştirilmez.
 
-Son test (26 Aralık, artı sınırı +9 yapıldıktan sonra): savaş 148 geçti, arayüz 280 geçti, 6 atlandı. Unity derleyicisiyle Korant.Motor, Korant.Savas.Saf, Korant.Savas ve Korant.Arayuz.Saf hatasız. Paket alınmadı, telefonda denenmedi.
+Son test (26 Aralık, artı sınırı +9 yapıldıktan sonra): savaş 149 geçti, arayüz 280 geçti, 6 atlandı. Unity derleyicisiyle Korant.Motor, Korant.Savas.Saf, Korant.Savas ve Korant.Arayuz.Saf hatasız. Paket alınmadı, telefonda denenmedi.
 Sunucu: 21 geçti, 1 kaldı. Kalan `Butun_savas_kipleri_temel_ozetle_ayni`: kayıtlı savaş özeti (`Sunucu/test-veri/temel_ozet.tsv`) önceki yetenek ve isabet değişikliklerinden beri eski; yeni takılardan önceki motor da aynı farkı verir. Yetenekler toplu işlenince özet yenilenecek. 26 Aralık'ta Sv 20 altı kuralı kaldırıldıktan ve artı sınırı +9 olduktan sonra da sonuç aynı (yalnız bu test kalıyor).
 Telefonda bakılacak: uzun takı adları (en uzunu 34 harf, "Onarılmış Draki Kolyesi (Çeviklik)"; önceki en uzun ad 24) çanta, Örs ve pazar kartlarına sığıyor mu; benzer takıların resmi görünüyor mu.
 Bilinen yan etki: eşya kitabı ve koleksiyon toplamı 349'dan 475'e çıktı (başlangıç eşyaları dahil), yeni takılar düşme yeri verilene kadar toplanamaz. Koleksiyon ödüllerinin sayıları değişmedi.
