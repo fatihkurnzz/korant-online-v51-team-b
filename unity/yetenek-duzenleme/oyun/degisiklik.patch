@@ -149,13 +149,14 @@ index 13bdba9..dc032dc 100644
              "yay10" => "Patlayıcı Ok",
              "yay11" => "Engerek Oku",
 diff --git a/Assets/Scripts/Motor/DunyaMotoru.cs b/Assets/Scripts/Motor/DunyaMotoru.cs
-index 6ea7356..82f41be 100644
+index 6ea7356..1e739ec 100644
 --- a/Assets/Scripts/Motor/DunyaMotoru.cs
 +++ b/Assets/Scripts/Motor/DunyaMotoru.cs
-@@ -99,6 +99,7 @@ namespace Korant.Motor
+@@ -99,6 +99,8 @@ namespace Korant.Motor
          internal string TestEsyaBilgisi(string esya,int arti) => _motor.TestEsyaBilgisi(esya,arti);
          internal string TestEsyaDegerleri(string esya,int arti) => _motor.TestEsyaDegerleri(esya,arti);
          internal string TestKahraman(string oyuncu) => _motor.TestKahraman(oyuncu);
++        internal string TestYapayDuyurular(int kac) => _motor.TestYapayDuyurular(kac);
 +        internal double TestDuelloCarpani(double surum,double seviye,string agac) => _motor.TestDuelloCarpani(surum,seviye,agac);
  
          /// <summary>Bütün depo (MemoryStore.dump()) JSON olarak: oyuncu kayıtları ve paylaşılan belgeler.</summary>
@@ -245,6 +246,20 @@ index e4cd0ed..4782065 100644
  
          static readonly Dictionary<string,string[]> siradan=new Dictionary<string,string[]>(StringComparer.Ordinal)
          {
+diff --git a/Assets/Scripts/Motor/EsyaKatalogu.cs b/Assets/Scripts/Motor/EsyaKatalogu.cs
+index 6077a2c..9450984 100644
+--- a/Assets/Scripts/Motor/EsyaKatalogu.cs
++++ b/Assets/Scripts/Motor/EsyaKatalogu.cs
+@@ -218,6 +218,9 @@ namespace Korant.Motor
+ 
+         /// <summary>Takının artı sınırı (kullanıcı kararı, 25.12). Eski kayıttaki fazlası açılışta buna iner; değer hesabı da bunu aşmaz.</summary>
+         internal const int TakiArtiSiniri=3;
++        /// <summary>Zırhın artı sınırı (kullanıcı kararı, 26.12): miğfer, göğüslük, bacaklık, eldiven, çizme. Silah ve kalkan +10'da kalır. Eski kayıttaki fazlası açılışta buna iner; değer hesabı da bunu aşmaz.</summary>
++        internal const int ZirhArtiSiniri=8;
++        internal static bool ZirhMi(string b)=>b!=null && (b.StartsWith("a:",StringComparison.Ordinal) || b.StartsWith("u:set",StringComparison.Ordinal));
+         static readonly System.Text.RegularExpressions.Regex fazlaArti=new System.Text.RegularExpressions.Regex("p\\\\*\":(?:[4-9]|[1-9][0-9])",System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+ 
+         static bool EskiVar(string metin)
 diff --git a/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs b/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs
 index 2e67ad1..7beb289 100644
 --- a/Assets/Scripts/Motor/Kurallar_Duzenleyici.cs
@@ -544,17 +559,29 @@ index 4e55131..9e0dfdf 100644
              V z150_B = Yok;
              V z151_rows = Yok;
 diff --git a/Assets/Scripts/Motor/Kurallar_duyuru.cs b/Assets/Scripts/Motor/Kurallar_duyuru.cs
-index 27db94c..519b878 100644
+index 27db94c..1ff95fc 100644
 --- a/Assets/Scripts/Motor/Kurallar_duyuru.cs
 +++ b/Assets/Scripts/Motor/Kurallar_duyuru.cs
-@@ -55,6 +55,7 @@ namespace Korant.Motor
+@@ -55,6 +55,8 @@ namespace Korant.Motor
              {
                  V z101_b = Yok;
                  z101_b = Girdi(z100_girdi, 0);
 +                if (EsyaKatalogu.BenzerAsli(z101_b.AsString(), out _) != null) return Yanlis;
++                if (!Olur(BuyukEsit(Cagir(_items_maxPlusOf, Kayit("b", z101_b)), Oku(_duyuru_ANN, "minPlus")))) return Yanlis; // takı +8 olamaz
                  return Degil(Oku(Cagir(_items_itemBase, z101_b), "unique"));
              }));
              // duyuru · 89
+@@ -435,7 +437,9 @@ namespace Korant.Motor
+             {
+                 V z109_plus = Yok;
+                 z109_plus = (Olur(Kucuk(Yontem(z107_ctx, "rand"), D(0.2d))) ? D(10d) : (Olur(Kucuk(Yontem(z107_ctx, "rand"), D(0.45d))) ? D(9d) : D(8d)));
+-                Yurut(Cagir(_duyuru_announce, z107_ctx, D("plus"), Metin("", Oku(z108_b, "name"), ", ", DuyuruAdi(Cagir(_rng_pickFrom, Oku(z107_ctx, "rand"), _duyuru_BASES)), " eşyasını +", z109_plus, " bastı!"), Kayit("f", Oku(z108_b, "faction"), "plus", z109_plus, "bot", D(1d))));
++                V esya = Cagir(_rng_pickFrom, Oku(z107_ctx, "rand"), _duyuru_BASES);
++                z109_plus = Yontem(Temel_Math, "min", z109_plus, Cagir(_items_maxPlusOf, Kayit("b", esya)));
++                Yurut(Cagir(_duyuru_announce, z107_ctx, D("plus"), Metin("", Oku(z108_b, "name"), ", ", DuyuruAdi(esya), " eşyasını +", z109_plus, " bastı!"), Kayit("f", Oku(z108_b, "faction"), "plus", z109_plus, "bot", D(1d))));
+             }
+             else 
+             {
 diff --git a/Assets/Scripts/Motor/Kurallar_hero.cs b/Assets/Scripts/Motor/Kurallar_hero.cs
 index 71d08aa..ef7d084 100644
 --- a/Assets/Scripts/Motor/Kurallar_hero.cs
@@ -632,9 +659,18 @@ index 71d08aa..ef7d084 100644
      }
  }
 diff --git a/Assets/Scripts/Motor/Kurallar_items.cs b/Assets/Scripts/Motor/Kurallar_items.cs
-index 7ffc799..d72c7e9 100644
+index 7ffc799..6396484 100644
 --- a/Assets/Scripts/Motor/Kurallar_items.cs
 +++ b/Assets/Scripts/Motor/Kurallar_items.cs
+@@ -993,7 +993,7 @@ namespace Korant.Motor
+             {
+                 V z318_it = Yok;
+                 z318_it = Girdi(z317_girdi, 0);
+-                return Yedek(Varsa(Oku(_items_SPECIAL, Varsa(z318_it, z319_varsa => Oku(z319_varsa, "b"))), z320_varsa => Oku(z320_varsa, "maxP")), ()=>_items_MAX_PLUS);
++                return Yedek(Varsa(Oku(_items_SPECIAL, Varsa(z318_it, z319_varsa => Oku(z319_varsa, "b"))), z320_varsa => Oku(z320_varsa, "maxP")), ()=>EsyaKatalogu.ZirhMi(EsyaKimligi(z318_it)) ? D((double)EsyaKatalogu.ZirhArtiSiniri) : _items_MAX_PLUS);
+             });
+             // items · 395
+             _items_KO_LEGACY_PLUS = D(10d); // eski kayıtta sınırın üstüne basılmış takı kuşanılmaya devam eder
 @@ -1357,6 +1357,7 @@ namespace Korant.Motor
                      if (Olur(Degil(z469_base)))
                      {
@@ -643,6 +679,15 @@ index 7ffc799..d72c7e9 100644
                      }
                      Yurut(Yaz(_items_SPECIAL, (z469_base || Metin("u:", z464_id, "")), Birlestir("z", D(1d), "maxP", Oku(z471_ayir, 6), Yay(z468_X), "req", D(1d), "vt", D((double)EsyaKatalogu.TakiKademesi((int)z467_req.Sayi)))));
                  }
+@@ -1435,7 +1436,7 @@ namespace Korant.Motor
+             _items_rqOf = Islev((V z511_kendi, V[] z512_girdi) =>
+             {
+                 V z513_it = Yok;
+-                z513_it = Girdi(z512_girdi, 0);
++                z513_it = ArtisiSinirli(Girdi(z512_girdi, 0));
+                 return (Olur(Varsa(Oku(_items_SPECIAL, Varsa(z513_it, z514_varsa => Oku(z514_varsa, "b"))), z515_varsa => Oku(z515_varsa, "rq"))) ? Cagir(_items_rqAt, Oku(_items_SPECIAL, Oku(z513_it, "b")), Oku(z513_it, "p")) : (Varsa(Cagir(_items_itemBase, Oku(z513_it, "b")), z516_varsa => Oku(z516_varsa, "rq")) || Bos));
+             });
+             // items · 632
 @@ -1760,6 +1761,7 @@ namespace Korant.Motor
                  V z735_v = Yok;
                  z734_k = Girdi(z733_girdi, 0);
@@ -670,6 +715,15 @@ index 7ffc799..d72c7e9 100644
              else if (Olur(((Ayni(z262_k, D("j")) && Oku(_items_JEWELS, z263_a)) && Varsa(Oku(_items_JEWEL_NAMES, z263_a), z281_varsa => Oku(z281_varsa, Sayiya(z264_c))))))
              {
                  V z281_J = Yok;
+@@ -2378,7 +2383,7 @@ namespace Korant.Motor
+         V Kural_items_hamAnaDeger(V z541_kendi, V[] z542_girdi)
+         {
+             V z543_it = Yok;
+-            z543_it = Girdi(z542_girdi, 0);
++            z543_it = ArtisiSinirli(Girdi(z542_girdi, 0));
+             V z544_X = Yok;
+             V z545_B = Yok;
+             V z546_G = Yok;
 diff --git a/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs b/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs
 index ad513f9..884d671 100644
 --- a/Assets/Scripts/Motor/Kurallar_karakterGorsel.cs
@@ -683,8 +737,36 @@ index ad513f9..884d671 100644
                  "bekleme",TeSay(Oku(s,"cd")),"etki",TeKimlik(Cagir(_skills_describe,s)));
          }
  
+diff --git a/Assets/Scripts/Motor/Kurallar_katalog.cs b/Assets/Scripts/Motor/Kurallar_katalog.cs
+index 57a4b7d..6690aac 100644
+--- a/Assets/Scripts/Motor/Kurallar_katalog.cs
++++ b/Assets/Scripts/Motor/Kurallar_katalog.cs
+@@ -91,6 +91,15 @@ namespace Korant.Motor
+             }
+         }
+ 
++        static string EsyaKimligi(V it) { if(it.C!=Cins.Nesne) return null; V b=Oku(it,"b"); return b.IsString() ? b.AsString() : null; }
++        /// <summary>Zırhın artısı sınırı aşıyorsa eşyayı sınırdaki hâliyle okur; eşyanın kendisi değişmez.</summary>
++        static V ArtisiSinirli(V it)
++        {
++            if(!EsyaKatalogu.ZirhMi(EsyaKimligi(it))) return it;
++            V p=Oku(it,"p");
++            return p.C==Cins.Sayi && p.Sayi>EsyaKatalogu.ZirhArtiSiniri ? Birlestir(Yay(it),"p",(double)EsyaKatalogu.ZirhArtiSiniri) : it;
++        }
++
+         static bool NesneCevir(ref V v)
+         {
+             V b=Oku(v,"b");
+@@ -120,6 +129,7 @@ namespace Korant.Motor
+             }
+             V son=Oku(v,"b"),fazla=Oku(v,"p");
+             if(son.IsString() && fazla.C==Cins.Sayi && fazla.Sayi>EsyaKatalogu.TakiArtiSiniri && EsyaKatalogu.TakiMi(son.AsString())) { Yaz(v,"p",(double)EsyaKatalogu.TakiArtiSiniri); degisti=true; }
++            if(son.IsString() && fazla.C==Cins.Sayi && fazla.Sayi>EsyaKatalogu.ZirhArtiSiniri && EsyaKatalogu.ZirhMi(son.AsString())) { Yaz(v,"p",(double)EsyaKatalogu.ZirhArtiSiniri); degisti=true; }
+             // Pazar ilanının arama dizini eşyanın türünü taşır.
+             V j=Oku(v,"json"),tur=Oku(v,"k1");
+             if(degisti && j.IsString() && tur.IsString())
 diff --git a/Assets/Scripts/Motor/Kurallar_silah.cs b/Assets/Scripts/Motor/Kurallar_silah.cs
-index c069b51..cc55019 100644
+index c069b51..4d0296c 100644
 --- a/Assets/Scripts/Motor/Kurallar_silah.cs
 +++ b/Assets/Scripts/Motor/Kurallar_silah.cs
 @@ -61,6 +61,213 @@ namespace Korant.Motor
@@ -915,7 +997,7 @@ index c069b51..cc55019 100644
              foreach(V it in Gez(Cagir(_hero_gearItems,p,id)))
              {
                  var s=it.C==Cins.Nesne && Oku(it,"b").IsString() ? EsyaTablosu.Bul(Oku(it,"b").AsString()) : null;
-@@ -99,16 +306,44 @@ namespace Korant.Motor
+@@ -99,16 +306,53 @@ namespace Korant.Motor
          }
          static bool Fiziksel(V f)=>!Olur(Oku(f,"magic")) && !Olur(Oku(f,"el"));
  
@@ -949,6 +1031,15 @@ index c069b51..cc55019 100644
 +            return Kacindi(Kayit("rand",Islev((V k,V[] a)=>(V)zar)),Kayit("side","A","mods",Kayit("acc",isabet)),Kayit("id",1d,"side","B","dodge",kacinma),f,Kayit("fx",Dizi()));
 +        }
 +
++        /// <summary>Sınama: yapay oyuncu duyurularının metinleri.</summary>
++        internal string TestYapayDuyurular(int kac)
++        {
++            var l=new System.Text.StringBuilder(); uint t=77; V ops=Dizi();
++            V ctx=Kayit("now",1798100000000d,"ops",ops,"rand",Islev((V k,V[] a)=>{ t=unchecked(t*1664525u+1013904223u); return (V)(t/4294967296d); }));
++            for(int i=0;i<kac;i++) Cagir(_duyuru_botAnn,ctx);
++            foreach(V o in Gez(ops)) l.Append(Oku(Oku(o,"doc"),"text").AsString()).Append('\n');
++            return l.ToString();
++        }
 +        /// <summary>Sınama: düelloda yeteneğin hasar çarpanı (savaş sürümü, seviye, yetenek ağacı). Saldırı düşük tutulur, seviye üstü saldırı ayarları işlemez.</summary>
 +        internal double TestDuelloCarpani(double surum,double seviye,string agac)
 +        {
@@ -1783,7 +1874,7 @@ index 89a3220..fc7f6e0 100644
     "ad": "Atak Kırığı",
     "iyi": false,
 diff --git a/Assets/Tests/Savas/TakiListesiTestleri.cs b/Assets/Tests/Savas/TakiListesiTestleri.cs
-index 20515a5..f67049c 100644
+index 20515a5..0d49c21 100644
 --- a/Assets/Tests/Savas/TakiListesiTestleri.cs
 +++ b/Assets/Tests/Savas/TakiListesiTestleri.cs
 @@ -106,8 +106,8 @@ u:clericear | def 15 17 19 21 | int 5 7 10 12 | hp 50 75 100 125 | mana 40 60 80
@@ -1807,7 +1898,7 @@ index 20515a5..f67049c 100644
              Assert.That(Sayi("lvl"),Is.EqualTo(1));
              string bos=dunya.DepoJson(); int n=0;
              foreach(string b in taki)
-@@ -177,14 +178,90 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
+@@ -177,14 +178,161 @@ u:drakimp | def 21 21 21 21 | vit 10 15 20 25 | int 2 5 8 11 | mp 1 3 6 9 | %ste
              Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\"u:roc\",\"p\":4}").Tamam,Is.False);
          }
  
@@ -1882,6 +1973,77 @@ index 20515a5..f67049c 100644
 +            double simdi=dunya.TestDuelloCarpani(94,seviye,agac);
 +            Assert.That(simdi,Is.GreaterThan(0));
 +            Assert.That(dunya.TestDuelloCarpani(93,seviye,agac)/simdi,Is.EqualTo(eski).Within(1e-9));
++        }
++
++        // Kullanıcı kararı (26.12): zırh en fazla +8. Silah ve kalkan +10, takı +3 olarak kalır.
++        [Test] public void ZirhinArtiSiniriSekiz()
++        {
++            var l=Regex.Matches(dunya.TestEsyaListesi(),"\\{\"b\":\"([^\"]+)\"[^{}]*?\"grup\":([0-3])[^{}]*?\"enCok\":([0-9]+)").Cast<Match>().ToList();
++            int zirhSayisi=l.Count(m=>m.Groups[2].Value=="2"),artan=0;
++            Assert.That(zirhSayisi,Is.GreaterThan(100));
++            foreach(var m in l)
++            {
++                string b=m.Groups[1].Value,grup=m.Groups[2].Value;
++                Assert.That(EsyaKatalogu.ZirhMi(b),Is.EqualTo(grup=="2"),b);
++                Assert.That(m.Groups[3].Value,Is.EqualTo(grup=="2"?"8":grup=="3"?"3":"10"),b);
++                if(grup!="2") continue;
++                string sekiz=dunya.TestEsyaDegerleri(b,8);
++                if(sekiz!=dunya.TestEsyaDegerleri(b,7)) artan++; // ilk zırhlarda +8 yuvarlanınca +7 ile aynı kalabilir
++                foreach(int p in new[]{9,10}) Assert.That(dunya.TestEsyaDegerleri(b,p),Is.EqualTo(sekiz),b+" +"+p);
++            }
++            TestContext.WriteLine("Zırh: "+zirhSayisi+", +8'i +7'den güçlü: "+artan);
++            Assert.That(artan,Is.GreaterThan(zirhSayisi*.9));
++        }
++
++        [Test] public void EskiKayittakiFazlaZirhArtisiSekizOlur()
++        {
++            const string e="{\"items\":[{\"id\":4,\"b\":\"a:warrior:3:chest\",\"g\":1,\"p\":10},{\"id\":5,\"b\":\"a:mage:2:helm\",\"g\":1,\"p\":8},{\"id\":6,\"b\":\"w:shield:3\",\"g\":1,\"p\":10},{\"id\":7,\"b\":\"w:dagger:1\",\"g\":1,\"p\":9}],\"json\":\"{\\\"item\\\":{\\\"b\\\":\\\"a:rogue:4:boots\\\",\\\"p\\\":9}}\"}";
++            string y=EsyaKatalogu.Cevir(e);
++            foreach(var (id,p) in new[]{(4,8),(5,8),(6,10),(7,9)}) Assert.That(Regex.IsMatch(y,"\"id\":"+id+",[^}]*\"p\":"+p+"\\}"),Is.True,id+" → "+y);
++            Assert.That(Regex.Match(y,"a:rogue:4:boots[^}]*").Value,Does.EndWith(":8"));
++            Assert.That(EsyaKatalogu.Cevir(y),Is.EqualTo(y));
++        }
++
++        // Yapay oyuncu duyurusu, eşyanın ulaşamayacağı artıyı yazmaz.
++        [Test] public void DuyurudaZirhSekiziGecmez()
++        {
++            var sinir=new Dictionary<string,int>();
++            foreach(Match m in Regex.Matches(dunya.TestEsyaListesi(),"\\{\"b\":\"[^\"]+\",\"ad\":\"([^\"]+)\"[^{}]*?\"enCok\":([0-9]+)"))
++            {
++                int n=int.Parse(m.Groups[2].Value); string ad=m.Groups[1].Value;
++                sinir[ad]=sinir.TryGetValue(ad,out int o)?Math.Max(o,n):n;
++            }
++            int zirh=0,on=0;
++            foreach(Match m in Regex.Matches(dunya.TestYapayDuyurular(3000),"^.*?, (.+) eşyasını \\+([0-9]+) bastı!$",RegexOptions.Multiline))
++            {
++                string ad=m.Groups[1].Value; int p=int.Parse(m.Groups[2].Value);
++                Assert.That(sinir.ContainsKey(ad),Is.True,ad);
++                Assert.That(p,Is.InRange(8,sinir[ad]),m.Value);
++                if(sinir[ad]==8) zirh++; if(p==10) on++;
++            }
++            TestContext.WriteLine("Zırh duyurusu "+zirh+", +10 duyurusu "+on);
++            Assert.That(zirh,Is.GreaterThan(50)); Assert.That(on,Is.GreaterThan(50));
++        }
++
++        [Test] public void OrsZirhiSekizdeDurdurur()
++        {
++            const string zirh="a:warrior:0:chest",silah="w:sword:0";
++            Olsun("{\"type\":\"dev.seviye\",\"lvl\":65}");
++            foreach(var ne in new[]{"akce","embers","charms"}) Olsun("{\"type\":\"dev.ver\",\"ne\":\""+ne+"\",\"n\":100000}");
++            Olsun("{\"type\":\"dev.ver\",\"ne\":\"tas\",\"n\":5000}");
++            Assert.That(Yap("{\"type\":\"dev.esya\",\"b\":\""+zirh+"\",\"p\":9}").Tamam,Is.False);
++            foreach(var (b,son) in new[]{(zirh,8),(silah,10)})
++            {
++                int no=Ver(b,7),p=7;
++                for(int i=0;i<400 && p<son;i++)
++                {
++                    Olsun("{\"type\":\"anvil.upgrade\",\"id\":"+no+",\"charm\":true,\"ember\":true}");
++                    p=int.Parse(Regex.Match(Durum,"\"id\":"+no+",\"b\":[^{}]*?\"p\":([0-9]+)").Groups[1].Value);
++                }
++                Assert.That(p,Is.EqualTo(son),b);
++                var r=Yap("{\"type\":\"anvil.upgrade\",\"id\":"+no+",\"charm\":false,\"ember\":false}");
++                Assert.That(r.Tamam,Is.False); Assert.That(r.Kod,Is.EqualTo("max-plus"));
++            }
 +        }
 +
 +        [Test] public void IsabetVeHasardanCanSavasaGecer()

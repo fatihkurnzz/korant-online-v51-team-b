@@ -29,7 +29,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_silah.cs": {
   "once": "15f545a9d7c1ef4079dafeda44d38c4d5b30c7d894bdd310b28054410fe6f734",
-  "sonra": "54d6e908eb41dab7799f0877fbbb6a7b6cc6105c535335ff5f9fa50ea5575556"
+  "sonra": "d3fc0c4d3352d989b5a4bae670ad6deff9016ba604db42596617465ac38480ed"
  },
  "Assets/Scripts/Motor/Kurallar_skills.cs": {
   "once": "efdd425b0fb6ec19a19c0ed1a52ad0d2e4a8bd648fd8b6a3dfbe3acfca25223d",
@@ -173,7 +173,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_items.cs": {
   "once": "e4b356a84ea834c075321f4759be238dd156d0f9b86159b6fa71536f9b076878",
-  "sonra": "65c3a94834b0d6c3a52cb906906c97ef386efc5451c6964541b3dcf9eab52f27"
+  "sonra": "4d06547e341254ad9686db241fd215e3bcfd8ca20f53cee2d032feb140c2c484"
  },
  "Assets/Scripts/Motor/Kurallar_taki.cs": {
   "once": "89695537bec225ac16b1994dcf8606d211bea36a7e9a8859abd0f0e8d2f8d149",
@@ -181,7 +181,7 @@
  },
  "Assets/Tests/Savas/TakiListesiTestleri.cs": {
   "once": "121471ef2b04e02a9e533b41da7fcd843ab31385f820ddc581e1a8dfa9967f04",
-  "sonra": "efdf4d8156a5c050bc8d31cf00dba959fe1ec2a3cae722c78a38ae7596ac98e6"
+  "sonra": "75ebcdd2e00b500c5856f38166194e50b7520afe4d6fa46c627263ca56bbb5a2"
  },
  "Assets/Scripts/Savas/Saf/SavasParcasi.cs": {
   "once": "617ef0469a5a9d8564c13bd2fa17b909315d4734035dc47e0e9867d5e4594bcc",
@@ -209,7 +209,7 @@
  },
  "Assets/Scripts/Motor/Kurallar_duyuru.cs": {
   "once": "cfbcea7d10dc17200c82c442913b5f46db4e2b2ac4d3ce176884d1255fd2d572",
-  "sonra": "e0c073849755bf652a296c5a5b95e953ea567313a0f7c1b0b9e4c223222e218c"
+  "sonra": "66ac6efed38bbcc451c2c36d2edea4f3e96148e0c51da946aad6ee9b0a643fda"
  },
  "Assets/Scripts/Motor/EsyaKatalogu.Taki.cs": {
   "once": "85eaa3ba2d0272db6164a3fef941c6b9e7ca59fec1e53b4728d1fba8be2b2967",
@@ -229,6 +229,14 @@
  },
  "Assets/Scripts/Motor/DunyaMotoru.cs": {
   "once": "55a96ce60de0d3a1f512e814241ec256b9bcb4b1d304f4c86c8a3766f7c50257",
-  "sonra": "5bb22bbcbaceff47db45cae6a2333e440deb33a170c1eb6fdac713b7e2b6b305"
+  "sonra": "7faee70d16700a03fc9bb838a8fdefe6eaa6efa40993921dd9624477f8389581"
+ },
+ "Assets/Scripts/Motor/EsyaKatalogu.cs": {
+  "once": "56311f99c8291432fa824d1f8773da93253afae892a3c79807007cfe085ca2e3",
+  "sonra": "20a3174389cb1c53d1d0f9d0cf0dd47284748478a6ac0d38e56448ae15207c91"
+ },
+ "Assets/Scripts/Motor/Kurallar_katalog.cs": {
+  "once": "3d5c5328c133bf5ce61b448195a4800f7dc2a813f48479b01d55e31054d895c3",
+  "sonra": "fc6a161344abecb51cfbc6e89ba9074386e4fb91bf074cff94b4730ba4f53234"
  }
 }
