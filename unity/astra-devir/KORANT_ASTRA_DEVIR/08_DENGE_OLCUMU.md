@@ -72,7 +72,7 @@ Oyuncu bölümden 5 seviye gerideyken bile orta donanımla kazanma %97. Zorlanan
 
 ### Zor kipler (Sv 65)
 
-|  | Çetin | Yaman | Kule 1–50 | Kule 60–80 | Kule 90–100 |
+|  | Çetin | Yaman | Kül Kulesi 1–50 | Kül Kulesi 60–80 | Kül Kulesi 90–100 |
 |---|---|---|---|---|---|
 | Sur Bekçisi (tank) | %90 | %67 | %100 | %100 | %50 |
 | Zırh Yaran (balta) | %100 | %100 | %100 | %100 | %100 |

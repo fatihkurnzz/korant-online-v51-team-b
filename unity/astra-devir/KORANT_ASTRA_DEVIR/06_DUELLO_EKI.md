@@ -2,7 +2,7 @@
 
 **Bu bölüm temel kural değildir.** Bire bir oyuncu savaşında uzmanlıkları eşitlemek için, temel hasar ve şifanın üstüne sonradan eklenmiş çarpanlardır. Yaratık savaşında hiçbiri işlemez. Grup savaşının ayrı ve daha küçük bir çarpanı vardır (en altta).
 
-**Öneri:** önce temel kuralları kur ve bu çarpanlar olmadan oyna. Kullanıcı yetenekleri ve takıları değiştirdi, denge çalışmasını sonra yapacağını söyledi. Aşağıdaki sayılar **değişiklikten önceki** yeteneklere göre ayarlandı ve bugünkü yeteneklerle yeniden ölçülmedi.
+**Öneri:** önce temel kuralları kur ve bu çarpanlar olmadan oyna. Kullanıcı yetenekleri ve takıları değiştirdi, denge çalışmasını sonra yapacağını söyledi. Aşağıdaki sayılar oyunun **bugünkü motorundaki** gerçek değerlerdir. Ama bu değerler, kullanıcının yetenek değişikliklerinden **önceki** dengeye göre seçilmişti; yeni yeteneklere göre yeniden ayarlanmadı.
 
 ## Ne zaman işler
 Tam iki birim, ikisi de oyuncu karakteri, tek dalga: Meydan ve Canlı Meydan. Hisar bire birdir ama dört dalga olduğu için bu çarpanlar orada işlemez.
@@ -16,7 +16,7 @@ düello hasarı = temel kurallarla bulunan hasar x YETENEK çarpanı x UZMANLIK 
 
 Üçü de seviyeye göre değişir ve yirmiye yakın eğrinin üst üste binmesinden oluşur. Bu yüzden hazır sonuçları **oyunun motorundan ölçtük**: Meydan'ın açıldığı 12. seviyeden 65'e kadar **her seviyede**, hem tam hem orta donanımlı karakterlerle. Tamamı `veri/duello_carpanlari.json` içindedir; ara değer hesaplama, seviyenin kendi satırını al. Ölçümde iki taraf aynı seviyededir. Seviyeler farklıysa yetenek çarpanı **vuranın** seviyesine, uzmanlık çifti iki seviyenin **yuvarlanmış ortalamasına** bakar; vuran-hedef çarpanı iki seviyeye birden bakar, yaklaşık olarak vuranınkini al. Aşağıdaki tablolar **tam donanım** içindir ve seçilmiş seviyeleri gösterir.
 
-Bu formül motorla sınandı: 21 seviyede, bütün uzmanlık eşlerinde, **tam donanımda 8.123 vuruşta en büyük sapma %1**. Orta donanımda 8.145 vuruşta sapma en çok %12, vuruşların %80'inde %3'ün altında: orta donanımda çarpan eşyaya göre daha çok oynar, dosyadaki değer dört karakterin ortalamasıdır.
+Bu formül motorla sınandı: 12-65 arasındaki 54 seviyenin hepsinde, bütün uzmanlık eşlerinde, oyuncuya hasar verebilen bütün yeteneklerle (temel saldırı, sınıf, ortak ağaç ve uzmanlık ağacı). **Tam donanımda 34.033 vuruşta en büyük sapma %1.** Orta donanımda 34.232 vuruşun %83'ünde sapma %3'ün altında; en çok %12, yalnız Otacı'nın üç vuruşunda %20'ye kadar. Sebebi: orta donanımda çarpan eşyaya göre daha çok oynar, dosyadaki değer dört karakterin ortalamasıdır. Orta donanımı birebir tutturmak için çarpanı `ekler/duello_carpanlari_okunur.txt` içindeki kurala göre hesapla. 200'ün altındaki vuruşlar yuvarlama payı yüzünden sayılmadı; kendine vuran `m_k2` ve `yay12` ile yalnız yaratığa işleyen altı yetenek sınamanın dışındadır.
 
 **1. Yetenek çarpanı** (`yetenek`). Aşağıda her uzmanlığın kendi ağacı; ortak ağaç ve sınıf yetenekleri de dosyadadır. Aynı yeteneğin değeri karakterin can ve saldırısına göre de oynar; dosyada `tam` ve `orta` donanım yan yana yazar. Sur Bekçisi, Otacı ve Büyübozan ağaçlarının düelloda işleyen hasar yetenekleri her seviyede 1'dir, bu yüzden tabloları yoktur. Ama Otacı'nın Topuz Darbesi, Rün Vuruşu ve Çarpışma'sı 1 değildir; değerleri dosyadadır.
 
@@ -162,7 +162,7 @@ Hedefin savunması için çarpan (50. seviye, fiziksel / büyü): Otacı vururke
 Tam formüller `ekler/` klasöründedir: yetenek çarpanı `savas_motoru_okunur.txt` içinde `applyFx`, vuran-hedef çarpanı ve şifa/durum ayarları aynı dosyada `defSolo` ile başlayan başlıklarda, uzmanlık çifti çarpanı ve kurulum freni `duello_carpanlari_okunur.txt` içindedir. `kendi.v` savaş kural sürümüdür ve **94**'tür: `>=` koşullarının hepsi geçerli, `===` koşulları geçersizdir. Bu dosyalar oyunun kodundan otomatik çevrildi; başvuru içindir, çalıştırılmaz. `dogrulama/` klasöründeki örnekler bu çarpanları **içermez**.
 
 ## Grup savaşı çarpanı (Sancak, Hisar, Anıt)
-Savaş başlarken karakterin azami canı, saldırısı ve büyüsü uzmanlığa ve seviyeye göre çarpılır. Ara seviyeler doğrusal bulunur, tablodaki ilk seviyenin altında ilk değer geçer; tabloda olmayan uzmanlıkta (Sancak ve Anıt'ta Otacı ile Büyübozan) çarpan 1'dir. Bu çarpanlar da denge ayarıdır ve bugünkü yeteneklerle yeniden ölçülmedi. Önce hepsini 1 say.
+Savaş başlarken karakterin azami canı, saldırısı ve büyüsü uzmanlığa ve seviyeye göre çarpılır. Ara seviyeler doğrusal bulunur, tablodaki ilk seviyenin altında ilk değer geçer; tabloda olmayan uzmanlıkta (Sancak ve Anıt'ta Otacı ile Büyübozan) çarpan 1'dir. Sayılar bugünkü motordaki gerçek değerlerdir, ama yeni yeteneklere göre yeniden ayarlanmadı. Önce hepsini 1 say.
 
 | Kip | Uzmanlık | Sv20 | Sv25 | Sv30 | Sv35 | Sv40 | Sv45 | Sv50 | Sv55 | Sv60 | Sv65 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
