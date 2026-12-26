@@ -1,5 +1,7 @@
 # Sınıf × eşya denge ölçümü (26.12.2026)
 
+**Güncel ölçüm `tekrar/` klasöründe.** Bu klasördeki dosyalar ilk turdur, karşılaştırma için durur.
+
 Oyunun kendi motoruyla yapay oyuncular arasında savaş koşturur. Hiçbir oyun ayarını değiştirmez.
 Sonuçlar: `../astra-devir/KORANT_ASTRA_DEVIR/08_DENGE_OLCUMU.md`, bölüm A.
 

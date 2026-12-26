@@ -1,0 +1,5 @@
+dnfark 12 - _ek TO=1200 DB=orta,essiz,normal10
+dnfark 12 - _parca_ek TO=1200 DB=esilah,etaki,ezirh
+dnfark 12 - _benzer_ek TO=1200 DB=o0,o1,o2,oe DR=orta
+dnfark 12 - _n10e_ek TO=1200 DR=essiz DB=normal10
+benzer 12 - _ek TO=1200

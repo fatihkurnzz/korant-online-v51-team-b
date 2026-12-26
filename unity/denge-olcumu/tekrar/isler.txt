@@ -1,0 +1,47 @@
+dnpvp 12 - - X=1
+dnpvp 12 - _benzer DB=o0,o1,o2,oe
+dnfark 4 - _benzer DB=o0,o1,o2,oe DR=orta
+benzer 6 - - X=1
+dnpvp 6 - _ara DB=iyi,essiz,ust DL=12,19,29,39,49,52,59,60,62
+dnpvp 6 - _sicrama DB=iyi,essiz DL=61,62,63,64
+dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+dnpvp 4 - _duz DUZ=1 DB=iyi,essiz
+dnpvp 6 - _duz63 DUZ=1 DB=iyi DL=62,63
+dnfark 4 - - X=1
+dnfark 4 - _n10e DR=essiz DB=normal10
+dnfark 4 - _parca DB=esilah,etaki,ezirh
+dngrup 500 - - X=1
+dngrup 250 - _benzer DB=o0,o1,o2
+dnpve 12 - - X=1
+dnpve 12 - _benzer DB=o0,o1,o2
+dnpve 48 - _zor ZOR=1
+dnkac 8 - - X=1
+dnkac 8 - _sifir DK=sifir DS=cift
+dntur 6 - - X=1
+sefer 6 1 iyi X=1
+sefer 6 0.3 zayif X=1
+sefer 6 0.6 orta X=1
+sefer 6 0.6 ortageri GERI=5
+duello 12 1 iyi X=1
+duello 8 1 duz DUZ=1
+duello 8 1 eski ESKI=1
+duello 8 0.5 orta X=1
+duello 4 1 on1 DUZ=1 ONERI=yay11:0.65,yildirim*:1.5,p_k*:1.5,lanet*:1.5,kutsama*:1.5
+duello 4 1 on2 ONERI=yay11:0.65
+duello 2 1 kes X=1
+kukla 6 1 iyi X=1
+kukla 6 1 eski ESKI=1
+kukla 6 1 ksa X=1
+kukla 6 1 ksb ONERI=yay11:0.65
+silah 2 1 s X=1
+esya 8 1 e X=1
+takim 8 0.5 t X=1
+oda 6 0.6 o X=1
+derin 6 0.7 d X=1
+tur1 6 1 c X=1
+tur2 6 1 y X=1
+tur1 6 0.5 corta X=1
+tur2 6 0.5 yorta X=1
+tek 1 1 tk X=1
+stat 3 1 st X=1
+agac 4 1 ag X=1
