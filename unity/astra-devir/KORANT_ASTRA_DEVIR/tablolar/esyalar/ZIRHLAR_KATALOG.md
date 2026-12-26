@@ -19,7 +19,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 5 |
 | +8 | 5 |
 | +9 | 6 |
-| +10 | 7 |
 
 **Nadir**
 
@@ -34,7 +33,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 6 |
 | +8 | 7 |
 | +9 | 8 |
-| +10 | 9 |
 
 ## İpek Kâhin Başlık (`a:mage:1:helm`)
 
@@ -53,7 +51,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 8 |
 | +8 | 9 |
 | +9 | 11 |
-| +10 | 12 |
 
 **Nadir**
 
@@ -68,7 +65,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 11 |
 | +8 | 12 |
 | +9 | 14 |
-| +10 | 16 |
 
 ## Kadife Kâhin Başlık (`a:mage:2:helm`)
 
@@ -87,7 +83,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 12 |
 | +8 | 13 |
 | +9 | 15 |
-| +10 | 18 |
 
 **Nadir**
 
@@ -102,7 +97,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 15 |
 | +8 | 17 |
 | +9 | 20 |
-| +10 | 23 |
 
 ## Rünlü Kâhin Başlık (`a:mage:3:helm`)
 
@@ -121,7 +115,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 15 | %2 |
 | +8 | 17 | %2 |
 | +9 | 20 | %2 |
-| +10 | 24 | %2 |
 
 **Nadir**
 
@@ -136,7 +129,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 20 | %3 |
 | +8 | 23 | %3 |
 | +9 | 26 | %3 |
-| +10 | 31 | %3 |
 
 ## Gümüş Kâhin Başlık (`a:mage:4:helm`)
 
@@ -155,7 +147,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 19 | %2,5 |
 | +8 | 22 | %2,5 |
 | +9 | 25 | %2,5 |
-| +10 | 29 | %2,5 |
 
 **Nadir**
 
@@ -170,7 +161,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 25 | %3,75 |
 | +8 | 28 | %3,75 |
 | +9 | 32 | %3,75 |
-| +10 | 38 | %3,75 |
 
 ## Kristal Kâhin Başlık (`a:mage:5:helm`)
 
@@ -189,7 +179,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 23 | %3 |
 | +8 | 26 | %3 |
 | +9 | 30 | %3 |
-| +10 | 35 | %3 |
 
 **Nadir**
 
@@ -204,7 +193,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 30 | %4,5 |
 | +8 | 33 | %4,5 |
 | +9 | 38 | %4,5 |
-| +10 | 45 | %4,5 |
 
 ## Kitin Kâhin Başlık (`u:set7_m_helm`)
 
@@ -223,7 +211,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chitin
 | +7 | 60 | 15 |
 | +8 | 67 | 19 |
 | +9 | 77 | 24 |
-| +10 | 93 | 30 |
 
 ## Kabuk Kâhin Başlık (`u:set8_m_helm`)
 
@@ -242,7 +229,6 @@ Baş. Sınıf: Büyücü. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell.
 | +7 | 72 | 15 |
 | +8 | 79 | 19 |
 | +9 | 89 | 24 |
-| +10 | 105 | 30 |
 
 ## Bez Otacı Miğfer (`a:priest:0:helm`)
 
@@ -261,7 +247,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 6 |
 | +8 | 7 |
 | +9 | 8 |
-| +10 | 10 |
 
 **Nadir**
 
@@ -276,7 +261,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 8 |
 | +8 | 9 |
 | +9 | 11 |
-| +10 | 13 |
 
 ## Kapitone Otacı Miğfer (`a:priest:1:helm`)
 
@@ -295,7 +279,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded
 | +7 | 12 |
 | +8 | 13 |
 | +9 | 15 |
-| +10 | 18 |
 
 **Nadir**
 
@@ -310,7 +293,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded
 | +7 | 15 |
 | +8 | 17 |
 | +9 | 20 |
-| +10 | 23 |
 
 ## Pul Otacı Miğfer (`a:priest:2:helm`)
 
@@ -329,7 +311,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 17 |
 | +8 | 19 |
 | +9 | 22 |
-| +10 | 25 |
 
 **Nadir**
 
@@ -344,7 +325,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 22 |
 | +8 | 25 |
 | +9 | 28 |
-| +10 | 33 |
 
 ## Lamel Otacı Miğfer (`a:priest:3:helm`)
 
@@ -363,7 +343,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamell
 | +7 | 22 | %2 |
 | +8 | 25 | %2 |
 | +9 | 28 | %2 |
-| +10 | 33 | %2 |
 
 **Nadir**
 
@@ -378,7 +357,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamell
 | +7 | 28 | %3 |
 | +8 | 32 | %3 |
 | +9 | 37 | %3 |
-| +10 | 43 | %3 |
 
 ## Levha Otacı Miğfer (`a:priest:4:helm`)
 
@@ -397,7 +375,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest
 | +7 | 27 | %2,5 |
 | +8 | 31 | %2,5 |
 | +9 | 35 | %2,5 |
-| +10 | 41 | %2,5 |
 
 **Nadir**
 
@@ -412,7 +389,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest
 | +7 | 35 | %3,75 |
 | +8 | 40 | %3,75 |
 | +9 | 46 | %3,75 |
-| +10 | 53 | %3,75 |
 
 ## Ağır Otacı Miğfer (`a:priest:5:helm`)
 
@@ -431,7 +407,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy 
 | +7 | 32 | %3 |
 | +8 | 36 | %3 |
 | +9 | 42 | %3 |
-| +10 | 49 | %3 |
 
 **Nadir**
 
@@ -446,7 +421,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy 
 | +7 | 42 | %4,5 |
 | +8 | 47 | %4,5 |
 | +9 | 54 | %4,5 |
-| +10 | 64 | %4,5 |
 
 ## Kitin Otacı Miğfer (`u:set7_p_helm`)
 
@@ -465,7 +439,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım
 | +7 | 74 | 15 |
 | +8 | 81 | 19 |
 | +9 | 91 | 24 |
-| +10 | 108 | 30 |
 
 ## Kabuk Otacı Miğfer (`u:set8_p_helm`)
 
@@ -484,7 +457,6 @@ Baş. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım
 | +7 | 92 | 15 |
 | +8 | 100 | 19 |
 | +9 | 110 | 24 |
-| +10 | 127 | 30 |
 
 ## Bez Gölge Miğfer (`a:rogue:0:helm`)
 
@@ -503,7 +475,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 6 |
 | +8 | 6 |
 | +9 | 7 |
-| +10 | 9 |
 
 **Nadir**
 
@@ -518,7 +489,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 7 |
 | +8 | 8 |
 | +9 | 10 |
-| +10 | 11 |
 
 ## Deri Gölge Miğfer (`a:rogue:1:helm`)
 
@@ -537,7 +507,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 10 |
 | +8 | 12 |
 | +9 | 13 |
-| +10 | 16 |
 
 **Nadir**
 
@@ -552,7 +521,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 13 |
 | +8 | 15 |
 | +9 | 17 |
-| +10 | 20 |
 
 ## Zımbalı Gölge Miğfer (`a:rogue:2:helm`)
 
@@ -571,7 +539,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 15 |
 | +8 | 17 |
 | +9 | 19 |
-| +10 | 22 |
 
 **Nadir**
 
@@ -586,7 +553,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 19 |
 | +8 | 22 |
 | +9 | 25 |
-| +10 | 29 |
 
 ## Halka Gölge Miğfer (`a:rogue:3:helm`)
 
@@ -605,7 +571,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 19 | %2 |
 | +8 | 22 | %2 |
 | +9 | 25 | %2 |
-| +10 | 29 | %2 |
 
 **Nadir**
 
@@ -620,7 +585,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 25 | %3 |
 | +8 | 28 | %3 |
 | +9 | 33 | %3 |
-| +10 | 38 | %3 |
 
 ## Pul Gölge Miğfer (`a:rogue:4:helm`)
 
@@ -639,7 +603,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 24 | %2,5 |
 | +8 | 27 | %2,5 |
 | +9 | 31 | %2,5 |
-| +10 | 36 | %2,5 |
 
 **Nadir**
 
@@ -654,7 +617,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 31 | %3,75 |
 | +8 | 35 | %3,75 |
 | +9 | 40 | %3,75 |
-| +10 | 47 | %3,75 |
 
 ## Levha Gölge Miğfer (`a:rogue:5:helm`)
 
@@ -673,7 +635,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate
 | +7 | 28 | %3 |
 | +8 | 32 | %3 |
 | +9 | 37 | %3 |
-| +10 | 43 | %3 |
 
 **Nadir**
 
@@ -688,7 +649,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate
 | +7 | 37 | %4,5 |
 | +8 | 42 | %4,5 |
 | +9 | 48 | %4,5 |
-| +10 | 56 | %4,5 |
 
 ## Kitin Gölge Miğfer (`u:set7_r_helm`)
 
@@ -707,7 +667,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chit
 | +7 | 62 | 15 |
 | +8 | 69 | 19 |
 | +9 | 80 | 24 |
-| +10 | 96 | 30 |
 
 ## Kabuk Gölge Miğfer (`u:set8_r_helm`)
 
@@ -726,7 +685,6 @@ Baş. Sınıf: Suikastçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shel
 | +7 | 81 | 15 |
 | +8 | 88 | 19 |
 | +9 | 98 | 24 |
-| +10 | 115 | 30 |
 
 ## Keten Savaşçı Miğfer (`a:warrior:0:helm`)
 
@@ -745,7 +703,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 8 |
 | +8 | 9 |
 | +9 | 10 |
-| +10 | 12 |
 
 **Nadir**
 
@@ -760,7 +717,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 10 |
 | +8 | 11 |
 | +9 | 13 |
-| +10 | 15 |
 
 ## Deri Savaşçı Miğfer (`a:warrior:1:helm`)
 
@@ -779,7 +735,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 14 |
 | +8 | 15 |
 | +9 | 18 |
-| +10 | 21 |
 
 **Nadir**
 
@@ -794,7 +749,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 18 |
 | +8 | 20 |
 | +9 | 23 |
-| +10 | 27 |
 
 ## Zincir Savaşçı Miğfer (`a:warrior:2:helm`)
 
@@ -813,7 +767,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 20 |
 | +8 | 22 |
 | +9 | 26 |
-| +10 | 30 |
 
 **Nadir**
 
@@ -828,7 +781,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 26 |
 | +8 | 29 |
 | +9 | 33 |
-| +10 | 39 |
 
 ## Yarım Levha Miğfer (`a:warrior:3:helm`)
 
@@ -847,7 +799,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 26 | %2 |
 | +8 | 29 | %2 |
 | +9 | 33 | %2 |
-| +10 | 39 | %2 |
 
 **Nadir**
 
@@ -862,7 +813,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 34 | %3 |
 | +8 | 38 | %3 |
 | +9 | 43 | %3 |
-| +10 | 51 | %3 |
 
 ## Tam Levha Miğfer (`a:warrior:4:helm`)
 
@@ -881,7 +831,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 32 | %2,5 |
 | +8 | 36 | %2,5 |
 | +9 | 41 | %2,5 |
-| +10 | 48 | %2,5 |
 
 **Nadir**
 
@@ -896,7 +845,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 41 | %3,75 |
 | +8 | 47 | %3,75 |
 | +9 | 54 | %3,75 |
-| +10 | 63 | %3,75 |
 
 ## Ağır Levha Miğfer (`a:warrior:5:helm`)
 
@@ -915,7 +863,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 38 | %3 |
 | +8 | 43 | %3 |
 | +9 | 49 | %3 |
-| +10 | 58 | %3 |
 
 **Nadir**
 
@@ -930,7 +877,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 49 | %4,5 |
 | +8 | 56 | %4,5 |
 | +9 | 64 | %4,5 |
-| +10 | 75 | %4,5 |
 
 ## Kitin Savaşçı Miğfer (`u:set7_w_helm`)
 
@@ -949,7 +895,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chiti
 | +7 | 85 | 15 |
 | +8 | 92 | 19 |
 | +9 | 103 | 24 |
-| +10 | 120 | 30 |
 
 ## Kabuk Savaşçı Miğfer (`u:set8_w_helm`)
 
@@ -968,7 +913,6 @@ Baş. Sınıf: Savaşçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell
 | +7 | 104 | 15 |
 | +8 | 111 | 19 |
 | +9 | 122 | 24 |
-| +10 | 139 | 30 |
 
 ## Pamuk Kâhin Cübbe (`a:mage:0:chest`)
 
@@ -987,7 +931,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 5 | 8 |
 | +8 | 5 | 9 |
 | +9 | 6 | 10 |
-| +10 | 7 | 12 |
 
 **Nadir**
 
@@ -1002,7 +945,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 6 | 10 |
 | +8 | 7 | 11 |
 | +9 | 8 | 13 |
-| +10 | 9 | 15 |
 
 ## İpek Kâhin Cübbe (`a:mage:1:chest`)
 
@@ -1021,7 +963,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 9 | 14 |
 | +8 | 11 | 15 |
 | +9 | 12 | 18 |
-| +10 | 14 | 21 |
 
 **Nadir**
 
@@ -1036,7 +977,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 12 | 18 |
 | +8 | 14 | 20 |
 | +9 | 16 | 23 |
-| +10 | 19 | 27 |
 
 ## Kadife Kâhin Cübbe (`a:mage:2:chest`)
 
@@ -1055,7 +995,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 14 | 20 |
 | +8 | 16 | 22 |
 | +9 | 18 | 26 |
-| +10 | 22 | 30 |
 
 **Nadir**
 
@@ -1070,7 +1009,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 18 | 26 |
 | +8 | 21 | 29 |
 | +9 | 24 | 33 |
-| +10 | 28 | 39 |
 
 ## Rünlü Kâhin Cübbe (`a:mage:3:chest`)
 
@@ -1089,7 +1027,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 19 | 26 | %2 |
 | +8 | 21 | 29 | %2 |
 | +9 | 25 | 33 | %2 |
-| +10 | 29 | 39 | %2 |
 
 **Nadir**
 
@@ -1104,7 +1041,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 25 | 34 | %3 |
 | +8 | 28 | 38 | %3 |
 | +9 | 32 | 43 | %3 |
-| +10 | 37 | 51 | %3 |
 
 ## Gümüş Kâhin Cübbe (`a:mage:4:chest`)
 
@@ -1123,7 +1059,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 24 | 32 | %2,5 |
 | +8 | 27 | 36 | %2,5 |
 | +9 | 31 | 41 | %2,5 |
-| +10 | 36 | 48 | %2,5 |
 
 **Nadir**
 
@@ -1138,7 +1073,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 31 | 41 | %3,75 |
 | +8 | 35 | 47 | %3,75 |
 | +9 | 40 | 54 | %3,75 |
-| +10 | 47 | 63 | %3,75 |
 
 ## Kristal Kâhin Cübbe (`a:mage:5:chest`)
 
@@ -1157,7 +1091,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 28 | 38 | %3 |
 | +8 | 32 | 43 | %3 |
 | +9 | 37 | 49 | %3 |
-| +10 | 43 | 58 | %3 |
 
 **Nadir**
 
@@ -1172,7 +1105,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 37 | 49 | %4,5 |
 | +8 | 42 | 56 | %4,5 |
 | +9 | 48 | 64 | %4,5 |
-| +10 | 56 | 75 | %4,5 |
 
 ## Kitin Kâhin Cübbe (`u:set7_m_chest`)
 
@@ -1191,7 +1123,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chit
 | +7 | 87 | 15 |
 | +8 | 100 | 19 |
 | +9 | 116 | 24 |
-| +10 | 140 | 30 |
 
 ## Kabuk Kâhin Cübbe (`u:set8_m_chest`)
 
@@ -1210,7 +1141,6 @@ Gövde. Sınıf: Büyücü. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shel
 | +7 | 106 | 15 |
 | +8 | 116 | 19 |
 | +9 | 132 | 24 |
-| +10 | 156 | 30 |
 
 ## Bez Otacı Gövdelik (`a:priest:0:chest`)
 
@@ -1229,7 +1159,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabri
 | +7 | 11 |
 | +8 | 12 |
 | +9 | 14 |
-| +10 | 16 |
 
 **Nadir**
 
@@ -1244,7 +1173,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabri
 | +7 | 14 |
 | +8 | 16 |
 | +9 | 18 |
-| +10 | 21 |
 
 ## Kapitone Otacı Gövdelik (`a:priest:1:chest`)
 
@@ -1263,7 +1191,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padd
 | +7 | 19 |
 | +8 | 22 |
 | +9 | 25 |
-| +10 | 29 |
 
 **Nadir**
 
@@ -1278,7 +1205,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padd
 | +7 | 25 |
 | +8 | 28 |
 | +9 | 33 |
-| +10 | 38 |
 
 ## Pul Otacı Gövdelik (`a:priest:2:chest`)
 
@@ -1297,7 +1223,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scal
 | +7 | 28 |
 | +8 | 31 |
 | +9 | 36 |
-| +10 | 42 |
 
 **Nadir**
 
@@ -1312,7 +1237,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scal
 | +7 | 36 |
 | +8 | 41 |
 | +9 | 47 |
-| +10 | 55 |
 
 ## Lamel Otacı Gövdelik (`a:priest:3:chest`)
 
@@ -1331,7 +1255,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lame
 | +7 | 37 | %2 |
 | +8 | 41 | %2 |
 | +9 | 47 | %2 |
-| +10 | 55 | %2 |
 
 **Nadir**
 
@@ -1346,7 +1269,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lame
 | +7 | 47 | %3 |
 | +8 | 53 | %3 |
 | +9 | 62 | %3 |
-| +10 | 72 | %3 |
 
 ## Levha Otacı Gövdelik (`a:priest:4:chest`)
 
@@ -1365,7 +1287,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Prie
 | +7 | 45 | %2,5 |
 | +8 | 51 | %2,5 |
 | +9 | 59 | %2,5 |
-| +10 | 69 | %2,5 |
 
 **Nadir**
 
@@ -1380,7 +1301,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Prie
 | +7 | 59 | %3,75 |
 | +8 | 66 | %3,75 |
 | +9 | 76 | %3,75 |
-| +10 | 89 | %3,75 |
 
 ## Ağır Otacı Gövdelik (`a:priest:5:chest`)
 
@@ -1399,7 +1319,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heav
 | +7 | 54 | %3 |
 | +8 | 61 | %3 |
 | +9 | 70 | %3 |
-| +10 | 82 | %3 |
 
 **Nadir**
 
@@ -1414,7 +1333,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heav
 | +7 | 70 | %4,5 |
 | +8 | 79 | %4,5 |
 | +9 | 91 | %4,5 |
-| +10 | 106 | %4,5 |
 
 ## Kitin Otacı Gövdelik (`u:set7_p_chest`)
 
@@ -1433,7 +1351,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 55, kademe 6. Eşsiz. Tak�
 | +7 | 108 | 15 |
 | +8 | 119 | 19 |
 | +9 | 136 | 24 |
-| +10 | 160 | 30 |
 
 ## Kabuk Otacı Gövdelik (`u:set8_p_chest`)
 
@@ -1452,7 +1369,6 @@ Gövde. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 65, kademe 7. Eşsiz. Tak�
 | +7 | 137 | 15 |
 | +8 | 147 | 19 |
 | +9 | 163 | 24 |
-| +10 | 188 | 30 |
 
 ## Bez Gölge Gövdelik (`a:rogue:0:chest`)
 
@@ -1471,7 +1387,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 9 |
 | +8 | 11 |
 | +9 | 12 |
-| +10 | 14 |
 
 **Nadir**
 
@@ -1486,7 +1401,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 12 |
 | +8 | 14 |
 | +9 | 16 |
-| +10 | 19 |
 
 ## Deri Gölge Gövdelik (`a:rogue:1:chest`)
 
@@ -1505,7 +1419,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 17 |
 | +8 | 19 |
 | +9 | 22 |
-| +10 | 26 |
 
 **Nadir**
 
@@ -1520,7 +1433,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 22 |
 | +8 | 25 |
 | +9 | 29 |
-| +10 | 34 |
 
 ## Zımbalı Gölge Gövdelik (`a:rogue:2:chest`)
 
@@ -1539,7 +1451,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 25 |
 | +8 | 28 |
 | +9 | 32 |
-| +10 | 37 |
 
 **Nadir**
 
@@ -1554,7 +1465,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 32 |
 | +8 | 36 |
 | +9 | 42 |
-| +10 | 49 |
 
 ## Halka Gölge Gövdelik (`a:rogue:3:chest`)
 
@@ -1573,7 +1483,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 32 | %2 |
 | +8 | 36 | %2 |
 | +9 | 42 | %2 |
-| +10 | 49 | %2 |
 
 **Nadir**
 
@@ -1588,7 +1497,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 42 | %3 |
 | +8 | 47 | %3 |
 | +9 | 54 | %3 |
-| +10 | 64 | %3 |
 
 ## Pul Gölge Gövdelik (`a:rogue:4:chest`)
 
@@ -1607,7 +1515,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 40 | %2,5 |
 | +8 | 45 | %2,5 |
 | +9 | 52 | %2,5 |
-| +10 | 60 | %2,5 |
 
 **Nadir**
 
@@ -1622,7 +1529,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 52 | %3,75 |
 | +8 | 58 | %3,75 |
 | +9 | 67 | %3,75 |
-| +10 | 79 | %3,75 |
 
 ## Levha Gölge Gövdelik (`a:rogue:5:chest`)
 
@@ -1641,7 +1547,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Pla
 | +7 | 47 | %3 |
 | +8 | 53 | %3 |
 | +9 | 61 | %3 |
-| +10 | 72 | %3 |
 
 **Nadir**
 
@@ -1656,7 +1561,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Pla
 | +7 | 62 | %4,5 |
 | +8 | 69 | %4,5 |
 | +9 | 80 | %4,5 |
-| +10 | 94 | %4,5 |
 
 ## Kitin Gölge Gövdelik (`u:set7_r_chest`)
 
@@ -1675,7 +1579,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Ch
 | +7 | 93 | 15 |
 | +8 | 103 | 19 |
 | +9 | 118 | 24 |
-| +10 | 142 | 30 |
 
 ## Kabuk Gölge Gövdelik (`u:set8_r_chest`)
 
@@ -1694,7 +1597,6 @@ Gövde. Sınıf: Suikastçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Sh
 | +7 | 120 | 15 |
 | +8 | 130 | 19 |
 | +9 | 146 | 24 |
-| +10 | 169 | 30 |
 
 ## Keten Savaşçı Gövdelik (`a:warrior:0:chest`)
 
@@ -1713,7 +1615,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 13 |
 | +8 | 14 |
 | +9 | 16 |
-| +10 | 19 |
 
 **Nadir**
 
@@ -1728,7 +1629,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 16 |
 | +8 | 19 |
 | +9 | 21 |
-| +10 | 25 |
 
 ## Deri Savaşçı Gövdelik (`a:warrior:1:chest`)
 
@@ -1747,7 +1647,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 23 |
 | +8 | 26 |
 | +9 | 30 |
-| +10 | 35 |
 
 **Nadir**
 
@@ -1762,7 +1661,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 30 |
 | +8 | 33 |
 | +9 | 38 |
-| +10 | 45 |
 
 ## Zincir Savaşçı Gövdelik (`a:warrior:2:chest`)
 
@@ -1781,7 +1679,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 33 |
 | +8 | 37 |
 | +9 | 43 |
-| +10 | 50 |
 
 **Nadir**
 
@@ -1796,7 +1693,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 43 |
 | +8 | 48 |
 | +9 | 55 |
-| +10 | 65 |
 
 ## Yarım Levha Gövdelik (`a:warrior:3:chest`)
 
@@ -1815,7 +1711,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 43 | %2 |
 | +8 | 48 | %2 |
 | +9 | 56 | %2 |
-| +10 | 65 | %2 |
 
 **Nadir**
 
@@ -1830,7 +1725,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 56 | %3 |
 | +8 | 63 | %3 |
 | +9 | 72 | %3 |
-| +10 | 85 | %3 |
 
 ## Tam Levha Gövdelik (`a:warrior:4:chest`)
 
@@ -1849,7 +1743,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 53 | %2,5 |
 | +8 | 60 | %2,5 |
 | +9 | 69 | %2,5 |
-| +10 | 81 | %2,5 |
 
 **Nadir**
 
@@ -1864,7 +1757,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 69 | %3,75 |
 | +8 | 78 | %3,75 |
 | +9 | 90 | %3,75 |
-| +10 | 105 | %3,75 |
 
 ## Ağır Levha Gövdelik (`a:warrior:5:chest`)
 
@@ -1883,7 +1775,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate
 | +7 | 63 | %3 |
 | +8 | 71 | %3 |
 | +9 | 82 | %3 |
-| +10 | 96 | %3 |
 
 **Nadir**
 
@@ -1898,7 +1789,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate
 | +7 | 82 | %4,5 |
 | +8 | 93 | %4,5 |
 | +9 | 107 | %4,5 |
-| +10 | 125 | %4,5 |
 
 ## Kitin Savaşçı Gövdelik (`u:set7_w_chest`)
 
@@ -1917,7 +1807,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chi
 | +7 | 124 | 15 |
 | +8 | 136 | 19 |
 | +9 | 153 | 24 |
-| +10 | 177 | 30 |
 
 ## Kabuk Savaşçı Gövdelik (`u:set8_w_chest`)
 
@@ -1936,7 +1825,6 @@ Gövde. Sınıf: Savaşçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: She
 | +7 | 155 | 15 |
 | +8 | 164 | 19 |
 | +9 | 182 | 24 |
-| +10 | 205 | 30 |
 
 ## Pamuk Kâhin Omuzluk (`a:mage:0:legs`)
 
@@ -1955,7 +1843,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 6 |
 | +8 | 7 |
 | +9 | 8 |
-| +10 | 9 |
 
 **Nadir**
 
@@ -1970,7 +1857,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 8 |
 | +8 | 9 |
 | +9 | 10 |
-| +10 | 12 |
 
 ## İpek Kâhin Omuzluk (`a:mage:1:legs`)
 
@@ -1989,7 +1875,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 11 |
 | +8 | 12 |
 | +9 | 14 |
-| +10 | 17 |
 
 **Nadir**
 
@@ -2004,7 +1889,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 14 |
 | +8 | 16 |
 | +9 | 18 |
-| +10 | 22 |
 
 ## Kadife Kâhin Omuzluk (`a:mage:2:legs`)
 
@@ -2023,7 +1907,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 16 |
 | +8 | 18 |
 | +9 | 20 |
-| +10 | 24 |
 
 **Nadir**
 
@@ -2038,7 +1921,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 21 |
 | +8 | 23 |
 | +9 | 27 |
-| +10 | 31 |
 
 ## Rünlü Kâhin Omuzluk (`a:mage:3:legs`)
 
@@ -2057,7 +1939,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 21 | %2 |
 | +8 | 23 | %2 |
 | +9 | 27 | %2 |
-| +10 | 31 | %2 |
 
 **Nadir**
 
@@ -2072,7 +1953,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 27 | %3 |
 | +8 | 30 | %3 |
 | +9 | 35 | %3 |
-| +10 | 41 | %3 |
 
 ## Gümüş Kâhin Omuzluk (`a:mage:4:legs`)
 
@@ -2091,7 +1971,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 25 | %2,5 |
 | +8 | 29 | %2,5 |
 | +9 | 33 | %2,5 |
-| +10 | 39 | %2,5 |
 
 **Nadir**
 
@@ -2106,7 +1985,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 33 | %3,75 |
 | +8 | 37 | %3,75 |
 | +9 | 43 | %3,75 |
-| +10 | 50 | %3,75 |
 
 ## Kristal Kâhin Omuzluk (`a:mage:5:legs`)
 
@@ -2125,7 +2003,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 30 | %3 |
 | +8 | 34 | %3 |
 | +9 | 39 | %3 |
-| +10 | 46 | %3 |
 
 **Nadir**
 
@@ -2140,7 +2017,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 39 | %4,5 |
 | +8 | 44 | %4,5 |
 | +9 | 51 | %4,5 |
-| +10 | 60 | %4,5 |
 
 ## Kitin Kâhin Omuzluk (`u:set7_m_legs`)
 
@@ -2159,7 +2035,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chitin
 | +7 | 75 | 15 |
 | +8 | 83 | 19 |
 | +9 | 96 | 24 |
-| +10 | 116 | 30 |
 
 ## Kabuk Kâhin Omuzluk (`u:set8_m_legs`)
 
@@ -2178,7 +2053,6 @@ Omuz. Sınıf: Büyücü. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell.
 | +7 | 89 | 15 |
 | +8 | 98 | 19 |
 | +9 | 111 | 24 |
-| +10 | 131 | 30 |
 
 ## Bez Otacı Omuzluk (`a:priest:0:legs`)
 
@@ -2197,7 +2071,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 9 |
 | +8 | 10 |
 | +9 | 11 |
-| +10 | 13 |
 
 **Nadir**
 
@@ -2212,7 +2085,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 11 |
 | +8 | 13 |
 | +9 | 14 |
-| +10 | 17 |
 
 ## Kapitone Otacı Omuzluk (`a:priest:1:legs`)
 
@@ -2231,7 +2103,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded
 | +7 | 15 |
 | +8 | 17 |
 | +9 | 20 |
-| +10 | 24 |
 
 **Nadir**
 
@@ -2246,7 +2117,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded
 | +7 | 20 |
 | +8 | 23 |
 | +9 | 26 |
-| +10 | 31 |
 
 ## Pul Otacı Omuzluk (`a:priest:2:legs`)
 
@@ -2265,7 +2135,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 22 |
 | +8 | 25 |
 | +9 | 29 |
-| +10 | 34 |
 
 **Nadir**
 
@@ -2280,7 +2149,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 29 |
 | +8 | 33 |
 | +9 | 38 |
-| +10 | 44 |
 
 ## Lamel Otacı Omuzluk (`a:priest:3:legs`)
 
@@ -2299,7 +2167,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamell
 | +7 | 29 | %2 |
 | +8 | 33 | %2 |
 | +9 | 38 | %2 |
-| +10 | 44 | %2 |
 
 **Nadir**
 
@@ -2314,7 +2181,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamell
 | +7 | 38 | %3 |
 | +8 | 43 | %3 |
 | +9 | 49 | %3 |
-| +10 | 58 | %3 |
 
 ## Levha Otacı Omuzluk (`a:priest:4:legs`)
 
@@ -2333,7 +2199,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest
 | +7 | 36 | %2,5 |
 | +8 | 41 | %2,5 |
 | +9 | 47 | %2,5 |
-| +10 | 55 | %2,5 |
 
 **Nadir**
 
@@ -2348,7 +2213,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest
 | +7 | 47 | %3,75 |
 | +8 | 53 | %3,75 |
 | +9 | 61 | %3,75 |
-| +10 | 71 | %3,75 |
 
 ## Ağır Otacı Omuzluk (`a:priest:5:legs`)
 
@@ -2367,7 +2231,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy 
 | +7 | 43 | %3 |
 | +8 | 48 | %3 |
 | +9 | 56 | %3 |
-| +10 | 65 | %3 |
 
 **Nadir**
 
@@ -2382,7 +2245,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy 
 | +7 | 56 | %4,5 |
 | +8 | 63 | %4,5 |
 | +9 | 72 | %4,5 |
-| +10 | 85 | %4,5 |
 
 ## Kitin Otacı Omuzluk (`u:set7_p_legs`)
 
@@ -2401,7 +2263,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım
 | +7 | 92 | 15 |
 | +8 | 101 | 19 |
 | +9 | 114 | 24 |
-| +10 | 135 | 30 |
 
 ## Kabuk Otacı Omuzluk (`u:set8_p_legs`)
 
@@ -2420,7 +2281,6 @@ Omuz. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım
 | +7 | 115 | 15 |
 | +8 | 124 | 19 |
 | +9 | 138 | 24 |
-| +10 | 158 | 30 |
 
 ## Bez Gölge Omuzluk (`a:rogue:0:legs`)
 
@@ -2439,7 +2299,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 8 |
 | +8 | 9 |
 | +9 | 10 |
-| +10 | 12 |
 
 **Nadir**
 
@@ -2454,7 +2313,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 10 |
 | +8 | 11 |
 | +9 | 13 |
-| +10 | 15 |
 
 ## Deri Gölge Omuzluk (`a:rogue:1:legs`)
 
@@ -2473,7 +2331,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 14 |
 | +8 | 15 |
 | +9 | 18 |
-| +10 | 21 |
 
 **Nadir**
 
@@ -2488,7 +2345,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 18 |
 | +8 | 20 |
 | +9 | 23 |
-| +10 | 27 |
 
 ## Zımbalı Gölge Omuzluk (`a:rogue:2:legs`)
 
@@ -2507,7 +2363,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 20 |
 | +8 | 22 |
 | +9 | 26 |
-| +10 | 30 |
 
 **Nadir**
 
@@ -2522,7 +2377,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 26 |
 | +8 | 29 |
 | +9 | 33 |
-| +10 | 39 |
 
 ## Halka Gölge Omuzluk (`a:rogue:3:legs`)
 
@@ -2541,7 +2395,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 26 | %2 |
 | +8 | 29 | %2 |
 | +9 | 33 | %2 |
-| +10 | 39 | %2 |
 
 **Nadir**
 
@@ -2556,7 +2409,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 34 | %3 |
 | +8 | 38 | %3 |
 | +9 | 43 | %3 |
-| +10 | 51 | %3 |
 
 ## Pul Gölge Omuzluk (`a:rogue:4:legs`)
 
@@ -2575,7 +2427,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 32 | %2,5 |
 | +8 | 36 | %2,5 |
 | +9 | 41 | %2,5 |
-| +10 | 48 | %2,5 |
 
 **Nadir**
 
@@ -2590,7 +2441,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 41 | %3,75 |
 | +8 | 47 | %3,75 |
 | +9 | 54 | %3,75 |
-| +10 | 63 | %3,75 |
 
 ## Levha Gölge Omuzluk (`a:rogue:5:legs`)
 
@@ -2609,7 +2459,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate
 | +7 | 38 | %3 |
 | +8 | 43 | %3 |
 | +9 | 49 | %3 |
-| +10 | 58 | %3 |
 
 **Nadir**
 
@@ -2624,7 +2473,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate
 | +7 | 49 | %4,5 |
 | +8 | 56 | %4,5 |
 | +9 | 64 | %4,5 |
-| +10 | 75 | %4,5 |
 
 ## Kitin Gölge Omuzluk (`u:set7_r_legs`)
 
@@ -2643,7 +2491,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chit
 | +7 | 78 | 15 |
 | +8 | 87 | 19 |
 | +9 | 100 | 24 |
-| +10 | 120 | 30 |
 
 ## Kabuk Gölge Omuzluk (`u:set8_r_legs`)
 
@@ -2662,7 +2509,6 @@ Omuz. Sınıf: Suikastçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shel
 | +7 | 101 | 15 |
 | +8 | 110 | 19 |
 | +9 | 123 | 24 |
-| +10 | 143 | 30 |
 
 ## Keten Savaşçı Omuzluk (`a:warrior:0:legs`)
 
@@ -2681,7 +2527,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 10 |
 | +8 | 11 |
 | +9 | 13 |
-| +10 | 15 |
 
 **Nadir**
 
@@ -2696,7 +2541,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 13 |
 | +8 | 15 |
 | +9 | 17 |
-| +10 | 20 |
 
 ## Deri Savaşçı Omuzluk (`a:warrior:1:legs`)
 
@@ -2715,7 +2559,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 18 |
 | +8 | 21 |
 | +9 | 24 |
-| +10 | 28 |
 
 **Nadir**
 
@@ -2730,7 +2573,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 24 |
 | +8 | 27 |
 | +9 | 31 |
-| +10 | 36 |
 
 ## Zincir Savaşçı Omuzluk (`a:warrior:2:legs`)
 
@@ -2749,7 +2591,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 26 |
 | +8 | 30 |
 | +9 | 34 |
-| +10 | 40 |
 
 **Nadir**
 
@@ -2764,7 +2605,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 34 |
 | +8 | 39 |
 | +9 | 44 |
-| +10 | 52 |
 
 ## Yarım Levha Omuzluk (`a:warrior:3:legs`)
 
@@ -2783,7 +2623,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 34 | %2 |
 | +8 | 39 | %2 |
 | +9 | 45 | %2 |
-| +10 | 52 | %2 |
 
 **Nadir**
 
@@ -2798,7 +2637,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 45 | %3 |
 | +8 | 50 | %3 |
 | +9 | 58 | %3 |
-| +10 | 68 | %3 |
 
 ## Tam Levha Omuzluk (`a:warrior:4:legs`)
 
@@ -2817,7 +2655,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 42 | %2,5 |
 | +8 | 48 | %2,5 |
 | +9 | 55 | %2,5 |
-| +10 | 65 | %2,5 |
 
 **Nadir**
 
@@ -2832,7 +2669,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 55 | %3,75 |
 | +8 | 62 | %3,75 |
 | +9 | 72 | %3,75 |
-| +10 | 84 | %3,75 |
 
 ## Ağır Levha Omuzluk (`a:warrior:5:legs`)
 
@@ -2851,7 +2687,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 51 | %3 |
 | +8 | 57 | %3 |
 | +9 | 66 | %3 |
-| +10 | 77 | %3 |
 
 **Nadir**
 
@@ -2866,7 +2701,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 66 | %4,5 |
 | +8 | 74 | %4,5 |
 | +9 | 85 | %4,5 |
-| +10 | 100 | %4,5 |
 
 ## Kitin Savaşçı Omuzluk (`u:set7_w_legs`)
 
@@ -2885,7 +2719,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chiti
 | +7 | 106 | 15 |
 | +8 | 115 | 19 |
 | +9 | 129 | 24 |
-| +10 | 150 | 30 |
 
 ## Kabuk Savaşçı Omuzluk (`u:set8_w_legs`)
 
@@ -2904,7 +2737,6 @@ Omuz. Sınıf: Savaşçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell
 | +7 | 129 | 15 |
 | +8 | 139 | 19 |
 | +9 | 152 | 24 |
-| +10 | 174 | 30 |
 
 ## Pamuk Kâhin Eldiven (`a:mage:0:gloves`)
 
@@ -2923,7 +2755,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 4 |
 | +8 | 4 |
 | +9 | 5 |
-| +10 | 6 |
 
 **Nadir**
 
@@ -2938,7 +2769,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 5 |
 | +8 | 6 |
 | +9 | 6 |
-| +10 | 7 |
 
 ## İpek Kâhin Eldiven (`a:mage:1:gloves`)
 
@@ -2957,7 +2787,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 7 |
 | +8 | 8 |
 | +9 | 9 |
-| +10 | 10 |
 
 **Nadir**
 
@@ -2972,7 +2801,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 9 |
 | +8 | 10 |
 | +9 | 12 |
-| +10 | 13 |
 
 ## Kadife Kâhin Eldiven (`a:mage:2:gloves`)
 
@@ -2991,7 +2819,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 10 |
 | +8 | 11 |
 | +9 | 13 |
-| +10 | 15 |
 
 **Nadir**
 
@@ -3006,7 +2833,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 13 |
 | +8 | 14 |
 | +9 | 17 |
-| +10 | 19 |
 
 ## Rünlü Kâhin Eldiven (`a:mage:3:gloves`)
 
@@ -3025,7 +2851,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 13 | %2 |
 | +8 | 15 | %2 |
 | +9 | 17 | %2 |
-| +10 | 20 | %2 |
 
 **Nadir**
 
@@ -3040,7 +2865,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 17 | %3 |
 | +8 | 19 | %3 |
 | +9 | 22 | %3 |
-| +10 | 25 | %3 |
 
 ## Gümüş Kâhin Eldiven (`a:mage:4:gloves`)
 
@@ -3059,7 +2883,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 16 | %2,5 |
 | +8 | 18 | %2,5 |
 | +9 | 21 | %2,5 |
-| +10 | 24 | %2,5 |
 
 **Nadir**
 
@@ -3074,7 +2897,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 21 | %3,75 |
 | +8 | 23 | %3,75 |
 | +9 | 27 | %3,75 |
-| +10 | 31 | %3,75 |
 
 ## Kristal Kâhin Eldiven (`a:mage:5:gloves`)
 
@@ -3093,7 +2915,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 19 | %3 |
 | +8 | 21 | %3 |
 | +9 | 25 | %3 |
-| +10 | 29 | %3 |
 
 **Nadir**
 
@@ -3108,7 +2929,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 25 | %4,5 |
 | +8 | 28 | %4,5 |
 | +9 | 32 | %4,5 |
-| +10 | 37 | %4,5 |
 
 ## Kitin Kâhin Eldiven (`u:set7_m_gloves`)
 
@@ -3127,7 +2947,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chitin.
 | +7 | 41 | 15 |
 | +8 | 45 | 19 |
 | +9 | 52 | 24 |
-| +10 | 63 | 30 |
 
 ## Kabuk Kâhin Eldiven (`u:set8_m_gloves`)
 
@@ -3146,7 +2965,6 @@ El. Sınıf: Büyücü. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell.
 | +7 | 49 | 15 |
 | +8 | 54 | 19 |
 | +9 | 61 | 24 |
-| +10 | 72 | 30 |
 
 ## Bez Otacı Eldiven (`a:priest:0:gloves`)
 
@@ -3165,7 +2983,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 5 |
 | +8 | 6 |
 | +9 | 7 |
-| +10 | 8 |
 
 **Nadir**
 
@@ -3180,7 +2997,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 7 |
 | +8 | 8 |
 | +9 | 9 |
-| +10 | 11 |
 
 ## Kapitone Otacı Eldiven (`a:priest:1:gloves`)
 
@@ -3199,7 +3015,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded.
 | +7 | 10 |
 | +8 | 11 |
 | +9 | 13 |
-| +10 | 15 |
 
 **Nadir**
 
@@ -3214,7 +3029,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded.
 | +7 | 13 |
 | +8 | 14 |
 | +9 | 16 |
-| +10 | 19 |
 
 ## Pul Otacı Eldiven (`a:priest:2:gloves`)
 
@@ -3233,7 +3047,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 14 |
 | +8 | 16 |
 | +9 | 18 |
-| +10 | 21 |
 
 **Nadir**
 
@@ -3248,7 +3061,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 18 |
 | +8 | 20 |
 | +9 | 24 |
-| +10 | 28 |
 
 ## Lamel Otacı Eldiven (`a:priest:3:gloves`)
 
@@ -3267,7 +3079,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamellar
 | +7 | 18 | %2 |
 | +8 | 21 | %2 |
 | +9 | 24 | %2 |
-| +10 | 28 | %2 |
 
 **Nadir**
 
@@ -3282,7 +3093,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamellar
 | +7 | 24 | %3 |
 | +8 | 27 | %3 |
 | +9 | 31 | %3 |
-| +10 | 36 | %3 |
 
 ## Levha Otacı Eldiven (`a:priest:4:gloves`)
 
@@ -3301,7 +3111,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest P
 | +7 | 23 | %2,5 |
 | +8 | 25 | %2,5 |
 | +9 | 29 | %2,5 |
-| +10 | 34 | %2,5 |
 
 **Nadir**
 
@@ -3316,7 +3125,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest P
 | +7 | 29 | %3,75 |
 | +8 | 33 | %3,75 |
 | +9 | 38 | %3,75 |
-| +10 | 45 | %3,75 |
 
 ## Ağır Otacı Eldiven (`a:priest:5:gloves`)
 
@@ -3335,7 +3143,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Pl
 | +7 | 27 | %3 |
 | +8 | 30 | %3 |
 | +9 | 35 | %3 |
-| +10 | 41 | %3 |
 
 **Nadir**
 
@@ -3350,7 +3157,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Pl
 | +7 | 35 | %4,5 |
 | +8 | 39 | %4,5 |
 | +9 | 45 | %4,5 |
-| +10 | 53 | %4,5 |
 
 ## Kitin Otacı Eldiven (`u:set7_p_gloves`)
 
@@ -3369,7 +3175,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: 
 | +7 | 50 | 15 |
 | +8 | 55 | 19 |
 | +9 | 62 | 24 |
-| +10 | 73 | 30 |
 
 ## Kabuk Otacı Eldiven (`u:set8_p_gloves`)
 
@@ -3388,7 +3193,6 @@ El. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: 
 | +7 | 63 | 15 |
 | +8 | 68 | 19 |
 | +9 | 75 | 24 |
-| +10 | 86 | 30 |
 
 ## Bez Gölge Eldiven (`a:rogue:0:gloves`)
 
@@ -3407,7 +3211,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 5 | %1 |
 | +8 | 5 | %1 |
 | +9 | 6 | %1 |
-| +10 | 7 | %1 |
 
 **Nadir**
 
@@ -3422,7 +3225,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 6 | %1 |
 | +8 | 7 | %1 |
 | +9 | 8 | %1 |
-| +10 | 9 | %1 |
 
 ## Deri Gölge Eldiven (`a:rogue:1:gloves`)
 
@@ -3441,7 +3243,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 9 | %1,2 |
 | +8 | 10 | %1,2 |
 | +9 | 11 | %1,2 |
-| +10 | 13 | %1,2 |
 
 **Nadir**
 
@@ -3456,7 +3257,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 11 | %1,2 |
 | +8 | 12 | %1,2 |
 | +9 | 14 | %1,2 |
-| +10 | 17 | %1,2 |
 
 ## Zımbalı Gölge Eldiven (`a:rogue:2:gloves`)
 
@@ -3475,7 +3275,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 12 | %1,4 |
 | +8 | 14 | %1,4 |
 | +9 | 16 | %1,4 |
-| +10 | 19 | %1,4 |
 
 **Nadir**
 
@@ -3490,7 +3289,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 16 | %1,4 |
 | +8 | 18 | %1,4 |
 | +9 | 21 | %1,4 |
-| +10 | 24 | %1,4 |
 
 ## Halka Gölge Eldiven (`a:rogue:3:gloves`)
 
@@ -3509,7 +3307,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 16 | %1,6 | %2 |
 | +8 | 18 | %1,6 | %2 |
 | +9 | 21 | %1,6 | %2 |
-| +10 | 24 | %1,6 | %2 |
 
 **Nadir**
 
@@ -3524,7 +3321,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 21 | %1,6 | %3 |
 | +8 | 24 | %1,6 | %3 |
 | +9 | 27 | %1,6 | %3 |
-| +10 | 32 | %1,6 | %3 |
 
 ## Pul Gölge Eldiven (`a:rogue:4:gloves`)
 
@@ -3543,7 +3339,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 20 | %1,8 | %2,5 |
 | +8 | 22 | %1,8 | %2,5 |
 | +9 | 26 | %1,8 | %2,5 |
-| +10 | 30 | %1,8 | %2,5 |
 
 **Nadir**
 
@@ -3558,7 +3353,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 26 | %1,8 | %3,75 |
 | +8 | 29 | %1,8 | %3,75 |
 | +9 | 34 | %1,8 | %3,75 |
-| +10 | 39 | %1,8 | %3,75 |
 
 ## Levha Gölge Eldiven (`a:rogue:5:gloves`)
 
@@ -3577,7 +3371,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate.
 | +7 | 24 | %2 | %3 |
 | +8 | 27 | %2 | %3 |
 | +9 | 31 | %2 | %3 |
-| +10 | 36 | %2 | %3 |
 
 **Nadir**
 
@@ -3592,7 +3385,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate.
 | +7 | 31 | %2 | %4,5 |
 | +8 | 35 | %2 | %4,5 |
 | +9 | 40 | %2 | %4,5 |
-| +10 | 47 | %2 | %4,5 |
 
 ## Kitin Gölge Eldiven (`u:set7_r_gloves`)
 
@@ -3611,7 +3403,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chitin
 | +7 | 42 | 15 |
 | +8 | 47 | 19 |
 | +9 | 54 | 24 |
-| +10 | 65 | 30 |
 
 ## Kabuk Gölge Eldiven (`u:set8_r_gloves`)
 
@@ -3630,7 +3421,6 @@ El. Sınıf: Suikastçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell.
 | +7 | 55 | 15 |
 | +8 | 60 | 19 |
 | +9 | 67 | 24 |
-| +10 | 78 | 30 |
 
 ## Keten Savaşçı Eldiven (`a:warrior:0:gloves`)
 
@@ -3649,7 +3439,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 6 |
 | +8 | 7 |
 | +9 | 8 |
-| +10 | 10 |
 
 **Nadir**
 
@@ -3664,7 +3453,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 8 |
 | +8 | 9 |
 | +9 | 11 |
-| +10 | 12 |
 
 ## Deri Savaşçı Eldiven (`a:warrior:1:gloves`)
 
@@ -3683,7 +3471,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 11 |
 | +8 | 13 |
 | +9 | 15 |
-| +10 | 17 |
 
 **Nadir**
 
@@ -3698,7 +3485,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 15 |
 | +8 | 17 |
 | +9 | 19 |
-| +10 | 22 |
 
 ## Zincir Savaşçı Eldiven (`a:warrior:2:gloves`)
 
@@ -3717,7 +3503,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 16 |
 | +8 | 19 |
 | +9 | 21 |
-| +10 | 25 |
 
 **Nadir**
 
@@ -3732,7 +3517,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 21 |
 | +8 | 24 |
 | +9 | 28 |
-| +10 | 32 |
 
 ## Yarım Levha Eldiven (`a:warrior:3:gloves`)
 
@@ -3751,7 +3535,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 21 | %2 |
 | +8 | 24 | %2 |
 | +9 | 28 | %2 |
-| +10 | 33 | %2 |
 
 **Nadir**
 
@@ -3766,7 +3549,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 28 | %3 |
 | +8 | 31 | %3 |
 | +9 | 36 | %3 |
-| +10 | 42 | %3 |
 
 ## Tam Levha Eldiven (`a:warrior:4:gloves`)
 
@@ -3785,7 +3567,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 27 | %2,5 |
 | +8 | 30 | %2,5 |
 | +9 | 34 | %2,5 |
-| +10 | 40 | %2,5 |
 
 **Nadir**
 
@@ -3800,7 +3581,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 35 | %3,75 |
 | +8 | 39 | %3,75 |
 | +9 | 45 | %3,75 |
-| +10 | 52 | %3,75 |
 
 ## Ağır Levha Eldiven (`a:warrior:5:gloves`)
 
@@ -3819,7 +3599,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 32 | %3 |
 | +8 | 36 | %3 |
 | +9 | 41 | %3 |
-| +10 | 48 | %3 |
 
 **Nadir**
 
@@ -3834,7 +3613,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 41 | %4,5 |
 | +8 | 46 | %4,5 |
 | +9 | 53 | %4,5 |
-| +10 | 62 | %4,5 |
 
 ## Kitin Savaşçı Eldiven (`u:set7_w_gloves`)
 
@@ -3853,7 +3631,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chitin.
 | +7 | 58 | 15 |
 | +8 | 63 | 19 |
 | +9 | 70 | 24 |
-| +10 | 82 | 30 |
 
 ## Kabuk Savaşçı Eldiven (`u:set8_w_gloves`)
 
@@ -3872,7 +3649,6 @@ El. Sınıf: Savaşçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell.
 | +7 | 70 | 15 |
 | +8 | 76 | 19 |
 | +9 | 83 | 24 |
-| +10 | 95 | 30 |
 
 ## Pamuk Kâhin Çizme (`a:mage:0:boots`)
 
@@ -3891,7 +3667,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 4 | 2 |
 | +8 | 4 | 2 |
 | +9 | 5 | 2 |
-| +10 | 6 | 2 |
 
 **Nadir**
 
@@ -3906,7 +3681,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 1, kademe 0. Takım: Cotton.
 | +7 | 5 | 2 |
 | +8 | 6 | 2 |
 | +9 | 6 | 2 |
-| +10 | 7 | 2 |
 
 ## İpek Kâhin Çizme (`a:mage:1:boots`)
 
@@ -3925,7 +3699,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 7 | 3 |
 | +8 | 8 | 3 |
 | +9 | 9 | 3 |
-| +10 | 10 | 3 |
 
 **Nadir**
 
@@ -3940,7 +3713,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 10, kademe 1. Takım: Silk.
 | +7 | 9 | 3 |
 | +8 | 10 | 3 |
 | +9 | 12 | 3 |
-| +10 | 13 | 3 |
 
 ## Kadife Kâhin Çizme (`a:mage:2:boots`)
 
@@ -3959,7 +3731,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 10 | 4 |
 | +8 | 11 | 4 |
 | +9 | 13 | 4 |
-| +10 | 15 | 4 |
 
 **Nadir**
 
@@ -3974,7 +3745,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 20, kademe 2. Takım: Velvet.
 | +7 | 13 | 4 |
 | +8 | 14 | 4 |
 | +9 | 17 | 4 |
-| +10 | 19 | 4 |
 
 ## Rünlü Kâhin Çizme (`a:mage:3:boots`)
 
@@ -3993,7 +3763,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 13 | 5 | %2 |
 | +8 | 15 | 5 | %2 |
 | +9 | 17 | 5 | %2 |
-| +10 | 20 | 5 | %2 |
 
 **Nadir**
 
@@ -4008,7 +3777,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 30, kademe 3. Takım: Rune Robe.
 | +7 | 17 | 5 | %3 |
 | +8 | 19 | 5 | %3 |
 | +9 | 22 | 5 | %3 |
-| +10 | 25 | 5 | %3 |
 
 ## Gümüş Kâhin Çizme (`a:mage:4:boots`)
 
@@ -4027,7 +3795,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 16 | 6 | %2,5 |
 | +8 | 18 | 6 | %2,5 |
 | +9 | 21 | 6 | %2,5 |
-| +10 | 24 | 6 | %2,5 |
 
 **Nadir**
 
@@ -4042,7 +3809,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 40, kademe 4. Takım: Silver Robe.
 | +7 | 21 | 6 | %3,75 |
 | +8 | 23 | 6 | %3,75 |
 | +9 | 27 | 6 | %3,75 |
-| +10 | 31 | 6 | %3,75 |
 
 ## Kristal Kâhin Çizme (`a:mage:5:boots`)
 
@@ -4061,7 +3827,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 19 | 7 | %3 |
 | +8 | 21 | 7 | %3 |
 | +9 | 25 | 7 | %3 |
-| +10 | 29 | 7 | %3 |
 
 **Nadir**
 
@@ -4076,7 +3841,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 50, kademe 5. Takım: Crystal.
 | +7 | 25 | 7 | %4,5 |
 | +8 | 28 | 7 | %4,5 |
 | +9 | 32 | 7 | %4,5 |
-| +10 | 37 | 7 | %4,5 |
 
 ## Kitin Kâhin Çizme (`u:set7_m_boots`)
 
@@ -4095,7 +3859,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chitin
 | +7 | 41 | 15 |
 | +8 | 45 | 19 |
 | +9 | 52 | 24 |
-| +10 | 63 | 30 |
 
 ## Kabuk Kâhin Çizme (`u:set8_m_boots`)
 
@@ -4114,7 +3877,6 @@ Ayak. Sınıf: Büyücü. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell.
 | +7 | 49 | 15 |
 | +8 | 54 | 19 |
 | +9 | 61 | 24 |
-| +10 | 72 | 30 |
 
 ## Bez Otacı Çizme (`a:priest:0:boots`)
 
@@ -4133,7 +3895,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 5 | 2 |
 | +8 | 6 | 2 |
 | +9 | 7 | 2 |
-| +10 | 8 | 2 |
 
 **Nadir**
 
@@ -4148,7 +3909,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0. Takım: Fabric.
 | +7 | 7 | 2 |
 | +8 | 8 | 2 |
 | +9 | 9 | 2 |
-| +10 | 11 | 2 |
 
 ## Kapitone Otacı Çizme (`a:priest:1:boots`)
 
@@ -4167,7 +3927,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded
 | +7 | 10 | 3 |
 | +8 | 11 | 3 |
 | +9 | 13 | 3 |
-| +10 | 15 | 3 |
 
 **Nadir**
 
@@ -4182,7 +3941,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1. Takım: Padded
 | +7 | 13 | 3 |
 | +8 | 14 | 3 |
 | +9 | 16 | 3 |
-| +10 | 19 | 3 |
 
 ## Pul Otacı Çizme (`a:priest:2:boots`)
 
@@ -4201,7 +3959,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 14 | 4 |
 | +8 | 16 | 4 |
 | +9 | 18 | 4 |
-| +10 | 21 | 4 |
 
 **Nadir**
 
@@ -4216,7 +3973,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 20, kademe 2. Takım: Scale.
 | +7 | 18 | 4 |
 | +8 | 20 | 4 |
 | +9 | 24 | 4 |
-| +10 | 28 | 4 |
 
 ## Lamel Otacı Çizme (`a:priest:3:boots`)
 
@@ -4235,7 +3991,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamell
 | +7 | 18 | 5 | %2 |
 | +8 | 21 | 5 | %2 |
 | +9 | 24 | 5 | %2 |
-| +10 | 28 | 5 | %2 |
 
 **Nadir**
 
@@ -4250,7 +4005,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3. Takım: Lamell
 | +7 | 24 | 5 | %3 |
 | +8 | 27 | 5 | %3 |
 | +9 | 31 | 5 | %3 |
-| +10 | 36 | 5 | %3 |
 
 ## Levha Otacı Çizme (`a:priest:4:boots`)
 
@@ -4269,7 +4023,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest
 | +7 | 23 | 6 | %2,5 |
 | +8 | 25 | 6 | %2,5 |
 | +9 | 29 | 6 | %2,5 |
-| +10 | 34 | 6 | %2,5 |
 
 **Nadir**
 
@@ -4284,7 +4037,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 40, kademe 4. Takım: Priest
 | +7 | 29 | 6 | %3,75 |
 | +8 | 33 | 6 | %3,75 |
 | +9 | 38 | 6 | %3,75 |
-| +10 | 45 | 6 | %3,75 |
 
 ## Ağır Otacı Çizme (`a:priest:5:boots`)
 
@@ -4303,7 +4055,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy 
 | +7 | 27 | 7 | %3 |
 | +8 | 30 | 7 | %3 |
 | +9 | 35 | 7 | %3 |
-| +10 | 41 | 7 | %3 |
 
 **Nadir**
 
@@ -4318,7 +4069,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5. Takım: Heavy 
 | +7 | 35 | 7 | %4,5 |
 | +8 | 39 | 7 | %4,5 |
 | +9 | 45 | 7 | %4,5 |
-| +10 | 53 | 7 | %4,5 |
 
 ## Kitin Otacı Çizme (`u:set7_p_boots`)
 
@@ -4337,7 +4087,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım
 | +7 | 50 | 15 |
 | +8 | 55 | 19 |
 | +9 | 62 | 24 |
-| +10 | 73 | 30 |
 
 ## Kabuk Otacı Çizme (`u:set8_p_boots`)
 
@@ -4356,7 +4105,6 @@ Ayak. Sınıf: Şifacı / Şaman. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım
 | +7 | 63 | 15 |
 | +8 | 68 | 19 |
 | +9 | 75 | 24 |
-| +10 | 86 | 30 |
 
 ## Bez Gölge Çizme (`a:rogue:0:boots`)
 
@@ -4375,7 +4123,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 5 | 2 |
 | +8 | 5 | 2 |
 | +9 | 6 | 2 |
-| +10 | 7 | 2 |
 
 **Nadir**
 
@@ -4390,7 +4137,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 1, kademe 0. Takım: Cloth.
 | +7 | 6 | 2 |
 | +8 | 7 | 2 |
 | +9 | 8 | 2 |
-| +10 | 9 | 2 |
 
 ## Deri Gölge Çizme (`a:rogue:1:boots`)
 
@@ -4409,7 +4155,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 9 | 3 |
 | +8 | 10 | 3 |
 | +9 | 11 | 3 |
-| +10 | 13 | 3 |
 
 **Nadir**
 
@@ -4424,7 +4169,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 11 | 3 |
 | +8 | 12 | 3 |
 | +9 | 14 | 3 |
-| +10 | 17 | 3 |
 
 ## Zımbalı Gölge Çizme (`a:rogue:2:boots`)
 
@@ -4443,7 +4187,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 12 | 4 |
 | +8 | 14 | 4 |
 | +9 | 16 | 4 |
-| +10 | 19 | 4 |
 
 **Nadir**
 
@@ -4458,7 +4201,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 20, kademe 2. Takım: Studded.
 | +7 | 16 | 4 |
 | +8 | 18 | 4 |
 | +9 | 21 | 4 |
-| +10 | 24 | 4 |
 
 ## Halka Gölge Çizme (`a:rogue:3:boots`)
 
@@ -4477,7 +4219,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 16 | 5 | %2 |
 | +8 | 18 | 5 | %2 |
 | +9 | 21 | 5 | %2 |
-| +10 | 24 | 5 | %2 |
 
 **Nadir**
 
@@ -4492,7 +4233,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 30, kademe 3. Takım: Ring Mail.
 | +7 | 21 | 5 | %3 |
 | +8 | 24 | 5 | %3 |
 | +9 | 27 | 5 | %3 |
-| +10 | 32 | 5 | %3 |
 
 ## Pul Gölge Çizme (`a:rogue:4:boots`)
 
@@ -4511,7 +4251,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 20 | 6 | %2,5 |
 | +8 | 22 | 6 | %2,5 |
 | +9 | 26 | 6 | %2,5 |
-| +10 | 30 | 6 | %2,5 |
 
 **Nadir**
 
@@ -4526,7 +4265,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 40, kademe 4. Takım: Scale.
 | +7 | 26 | 6 | %3,75 |
 | +8 | 29 | 6 | %3,75 |
 | +9 | 34 | 6 | %3,75 |
-| +10 | 39 | 6 | %3,75 |
 
 ## Levha Gölge Çizme (`a:rogue:5:boots`)
 
@@ -4545,7 +4283,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate
 | +7 | 24 | 7 | %3 |
 | +8 | 27 | 7 | %3 |
 | +9 | 31 | 7 | %3 |
-| +10 | 36 | 7 | %3 |
 
 **Nadir**
 
@@ -4560,7 +4297,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 50, kademe 5. Takım: Shadow Plate
 | +7 | 31 | 7 | %4,5 |
 | +8 | 35 | 7 | %4,5 |
 | +9 | 40 | 7 | %4,5 |
-| +10 | 47 | 7 | %4,5 |
 
 ## Kitin Gölge Çizme (`u:set7_r_boots`)
 
@@ -4579,7 +4315,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chit
 | +7 | 42 | 15 |
 | +8 | 47 | 19 |
 | +9 | 54 | 24 |
-| +10 | 65 | 30 |
 
 ## Kabuk Gölge Çizme (`u:set8_r_boots`)
 
@@ -4598,7 +4333,6 @@ Ayak. Sınıf: Suikastçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shel
 | +7 | 55 | 15 |
 | +8 | 60 | 19 |
 | +9 | 67 | 24 |
-| +10 | 78 | 30 |
 
 ## Keten Savaşçı Çizme (`a:warrior:0:boots`)
 
@@ -4617,7 +4351,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 6 | 2 |
 | +8 | 7 | 2 |
 | +9 | 8 | 2 |
-| +10 | 10 | 2 |
 
 **Nadir**
 
@@ -4632,7 +4365,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 1, kademe 0. Takım: Linen.
 | +7 | 8 | 2 |
 | +8 | 9 | 2 |
 | +9 | 11 | 2 |
-| +10 | 12 | 2 |
 
 ## Deri Savaşçı Çizme (`a:warrior:1:boots`)
 
@@ -4651,7 +4383,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 11 | 3 |
 | +8 | 13 | 3 |
 | +9 | 15 | 3 |
-| +10 | 17 | 3 |
 
 **Nadir**
 
@@ -4666,7 +4397,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 10, kademe 1. Takım: Leather.
 | +7 | 15 | 3 |
 | +8 | 17 | 3 |
 | +9 | 19 | 3 |
-| +10 | 22 | 3 |
 
 ## Zincir Savaşçı Çizme (`a:warrior:2:boots`)
 
@@ -4685,7 +4415,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 16 | 4 |
 | +8 | 19 | 4 |
 | +9 | 21 | 4 |
-| +10 | 25 | 4 |
 
 **Nadir**
 
@@ -4700,7 +4429,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 20, kademe 2. Takım: Chain.
 | +7 | 21 | 4 |
 | +8 | 24 | 4 |
 | +9 | 28 | 4 |
-| +10 | 32 | 4 |
 
 ## Yarım Levha Çizme (`a:warrior:3:boots`)
 
@@ -4719,7 +4447,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 21 | 5 | %2 |
 | +8 | 24 | 5 | %2 |
 | +9 | 28 | 5 | %2 |
-| +10 | 33 | 5 | %2 |
 
 **Nadir**
 
@@ -4734,7 +4461,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 30, kademe 3. Takım: Half Plate.
 | +7 | 28 | 5 | %3 |
 | +8 | 31 | 5 | %3 |
 | +9 | 36 | 5 | %3 |
-| +10 | 42 | 5 | %3 |
 
 ## Tam Levha Çizme (`a:warrior:4:boots`)
 
@@ -4753,7 +4479,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 27 | 6 | %2,5 |
 | +8 | 30 | 6 | %2,5 |
 | +9 | 34 | 6 | %2,5 |
-| +10 | 40 | 6 | %2,5 |
 
 **Nadir**
 
@@ -4768,7 +4493,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 40, kademe 4. Takım: Plate.
 | +7 | 35 | 6 | %3,75 |
 | +8 | 39 | 6 | %3,75 |
 | +9 | 45 | 6 | %3,75 |
-| +10 | 52 | 6 | %3,75 |
 
 ## Ağır Levha Çizme (`a:warrior:5:boots`)
 
@@ -4787,7 +4511,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 32 | 7 | %3 |
 | +8 | 36 | 7 | %3 |
 | +9 | 41 | 7 | %3 |
-| +10 | 48 | 7 | %3 |
 
 **Nadir**
 
@@ -4802,7 +4525,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 50, kademe 5. Takım: Heavy Plate.
 | +7 | 41 | 7 | %4,5 |
 | +8 | 46 | 7 | %4,5 |
 | +9 | 53 | 7 | %4,5 |
-| +10 | 62 | 7 | %4,5 |
 
 ## Kitin Savaşçı Çizme (`u:set7_w_boots`)
 
@@ -4821,7 +4543,6 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 55, kademe 6. Eşsiz. Takım: Chiti
 | +7 | 58 | 15 |
 | +8 | 63 | 19 |
 | +9 | 70 | 24 |
-| +10 | 82 | 30 |
 
 ## Kabuk Savaşçı Çizme (`u:set8_w_boots`)
 
@@ -4840,5 +4561,4 @@ Ayak. Sınıf: Savaşçı. Kuşanma seviyesi 65, kademe 7. Eşsiz. Takım: Shell
 | +7 | 70 | 15 |
 | +8 | 76 | 19 |
 | +9 | 83 | 24 |
-| +10 | 95 | 30 |
 

@@ -662,7 +662,7 @@ void Kur_items_1()
         return gradeOf(it.b, it.g);
     };
     // items · 388
-    MAX_PLUS = 10;
+    MAX_PLUS = (double)EsyaKatalogu.ArtiSiniri;
     // items · 390
     maxPlusOf = fn
     { it=arg0;
@@ -950,6 +950,7 @@ void Kur_items_5()
             if (!(base))
             {
                 UNIQUES[id] = {name: name, jewel: jewel, req: req, ko: Dogru};
+                BenzerTakilariKur(id, X, ayir[6]);
             }
             SPECIAL[(base || Metin("u:", id, ""))] = {z: 1, maxP: ayir[6], ...X, req: 1, vt: (double)EsyaKatalogu.TakiKademesi((int)req.Sayi)};
         }
@@ -1007,7 +1008,8 @@ void Kur_items_5()
     };
     // items · 631
     rqOf = fn
-    { it=arg0;
+    {
+        it = ArtisiSinirli(Girdi(girdi, 0));
         return (SPECIAL[it?varsa => varsa.b]?varsa => varsa.rq ? rqAt(SPECIAL[it.b], it.p) : (itemBase(it.b)?varsa => varsa.rq || Bos));
     };
     // items · 632
@@ -1255,7 +1257,7 @@ void Kur_items_6()
         }), ...Object.keys(UNIQUES).map(fn
         { k=arg0;
             return ("u:" + k);
-        })];
+        }), ...BenzerKimlikleri()];
     };
 }
 // items · 58
@@ -1442,6 +1444,9 @@ V Kural_items_itemBase(V kendi, V[] girdi)
         }
         (def = {name: (V ? V[1][ARMOR_SLOTS.indexOf(e)] : ARMOR_NAMES[a][t][1][ARMOR_SLOTS.indexOf(e)]), kind: "armor", type: e, slots: [e], hands: 0, cls: [a], tier: t, req: TIERS[t].req, stats: stats, set: (V ? V[0] : ARMOR_SETS[a][t])});
     }
+    else if (k === "j" && def = BenzerTaki(b))
+    {
+    }
     else if (((k === "j" && JEWELS[a]) && JEWEL_NAMES[a]?varsa => varsa[Sayiya(c)]))
     {
         J = JEWELS[a];
@@ -1622,7 +1627,8 @@ V Kural_items_mainStats(V kendi, V[] girdi)
 }
 // items · 660
 V Kural_items_hamAnaDeger(V kendi, V[] girdi)
-{ it=arg0;
+{
+    it = ArtisiSinirli(Girdi(girdi, 0));
     X = SPECIAL[it.b];
     if (X)
     {
@@ -1924,3 +1930,6 @@ V Veri_items_PAPER_17() => JsonOku("{}");
     }
 }
 
+// ---- Yukarıda geçen, başka dosyada duran yardımcılar (EsyaKatalogu.cs, Kurallar_katalog.cs)
+// ArtiSiniri = 9 (silah, kalkan, zırh); TakiArtiSiniri = 3
+// ArtisiSinirli(it): artısı 9'u aşan silah, kalkan ya da zırhı +9 sayar (eski kayıtlar için)

@@ -1,0 +1,1 @@
+- **Artı sınırının +9'a inmesi dengeyi bozmadı.** En iyi eşsizlerle hiçbir uzmanlığın genel oranı <<zfark()>> puandan fazla oynamadı. En çok Sv 51–59'daki Sur düştü: <<zs('sur','51–59')>>. Yalnız silahını yükseltenin avantajı biraz azaldı: <<esz('silaharti10')>>.

@@ -1,0 +1,1 @@
+- **End (60–65):** zırh öne geçiyor. Yalnız zırhı +9 olan her düelloyu kazandı, yalnız silahı +9 olan <<efa('Yalnız silah +9',['60–65'])>>.

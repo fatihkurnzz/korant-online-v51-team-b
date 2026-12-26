@@ -1,5 +1,5 @@
 {
- "aciklama": "Standart 0, Nadir 2, Eşsiz 3 yan stat taşır. Değer = orta x (0,8 ile 1,2 arası zar). +3, +6 ve +9 olunca yan statlardan biri yeniden zar atılarak artar. Hız askıda olduğu için yeni eşyada hiçbir kademede hız çıkmaz; hız satırları yalnız eski kayıtlar içindir.",
+ "aciklama": "Standart 0, Nadir 2, Eşsiz 3 yan stat taşır. Değer = orta x (0,8 ile 1,2 arası zar). +3, +6 ve +9 olunca yan statlardan biri yeniden zar atılarak artar (en çok +3 olan takıda yalnız ilki olur). Hız askıda olduğu için yeni eşyada hiçbir kademede hız çıkmaz; hız satırları yalnız eski kayıtlar içindir.",
  "satirlar": [
   {
    "stat": "spd",

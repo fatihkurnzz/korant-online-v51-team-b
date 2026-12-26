@@ -122,9 +122,9 @@ Hayır. Aynı düellolar eski yeteneklerle de koşuldu, sıralama neredeyse ayn�
 > Aynı uzmanlıktan iki oyuncu, taban: bütün yuvalar dolu, Nadir, silah ve zırh +5, takı +2 (Sv 46'dan sonra takıların çoğu, Sv 65'te zırh da eşsiz). <<bin_(VB['_nb']['esya_e'])>> düello, kutu başına 64–128, ±9–12 puan. %50 = fark yok.
 
 - **Takı her şeyden önemli.** Takısız oyuncu hiçbir seviyede kazanamıyor. Eşsiz takının güçlü olması senin kararın, sorun değildir; onu dengeleyen nadirliğidir.
-- **Yükseltme anlamlı.** +5'ten +8'e çıkmak düelloyu <<ef('Hepsi +8')>> kazandırıyor. +10, Sv 11'den sonra neredeyse garanti.
+- **Yükseltme anlamlı.** +5'ten +8'e çıkmak düelloyu <<ef('Hepsi +8')>> kazandırıyor. Baştan ayağa +9, Sv 11'den sonra neredeyse garanti. Sınır +10'dan +9'a inince yalnız silahını yükseltenin oranı <<esz('silaharti10')>>, yalnız zırhını yükselteninki <<esz('zirharti10')>> oldu; hepsini yükselteninki aynı kaldı (<<esz('arti10')>>).
 - **Standart ile Nadir farkı** Sv 11–30'da kesin sonuç (Standart giyen <<efa('Nadir yerine Standart',['11–20','21–30'])>> kazanıyor), end game'de zayıflıyor.
-- **End (60–65):** zırh öne geçiyor. Yalnız zırhı +10 olan her düelloyu kazandı, yalnız silahı +10 olan <<efa('Yalnız silah +10',['60–65'])>>.
+- **End (60–65):** zırh öne geçiyor. Yalnız zırhı +9 olan her düelloyu kazandı, yalnız silahı +9 olan <<efa('Yalnız silah +9',['60–65'])>>.
 - **5 seviye üstünlük** neredeyse kesin sonuç; en zayıf olduğu dilim Sv 41–50.
 
 @@DURAGAN@@

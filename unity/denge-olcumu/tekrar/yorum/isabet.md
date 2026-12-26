@@ -1,0 +1,1 @@
+- **İsabet beklenenden bol.** Eşsiz donanımda toplam isabet ortalama +5'te <<ac('essiz')>>, +9'da <<ac('ust')>>. Bu yüzden Sv 56'da eşsiz +9 giyen Savaşçı, iki Çapulcu Dişi'nin %53 kaçınmasını çoğu zaman tamamen siliyor.

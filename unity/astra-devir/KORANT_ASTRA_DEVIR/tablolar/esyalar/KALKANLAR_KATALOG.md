@@ -19,7 +19,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0.
 | +7 | 27 |
 | +8 | 28 |
 | +9 | 29 |
-| +10 | 30 |
 
 **Nadir**
 
@@ -34,7 +33,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 1, kademe 0.
 | +7 | 27 |
 | +8 | 28 |
 | +9 | 29 |
-| +10 | 30 |
 
 ## Kabuk Siper (`u:kitinsiper`)
 
@@ -53,7 +51,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 3, kademe 0. E
 | +7 | 176 | 180 | %50 | %50 | %50 | %50 | 30 puan (%10,5) | 30 puan (%10,5) | Güç 71 |
 | +8 | 183 | 200 | %50 | %50 | %50 | %50 | 34 puan (%11,9) | 34 puan (%11,9) | Güç 73 |
 | +9 | 190 | 220 | %50 | %50 | %50 | %50 | 38 puan (%13,3) | 38 puan (%13,3) | Güç 75 |
-| +10 | 197 | 240 | %50 | %50 | %50 | %50 | 42 puan (%14,7) | 42 puan (%14,7) | Güç 77 |
 
 ## Yüzbaşı Muhafız Kalkanı (`s:kalkan`)
 
@@ -72,7 +69,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 5, kademe 0. E
 | +7 | 48 |
 | +8 | 50 |
 | +9 | 52 |
-| +10 | 54 |
 
 ## Küçük Kalkan (`w:shield:1`)
 
@@ -91,7 +87,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 8, kademe 0.
 | +7 | 65 |
 | +8 | 67 |
 | +9 | 69 |
-| +10 | 71 |
 
 **Nadir**
 
@@ -106,7 +101,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 8, kademe 0.
 | +7 | 65 |
 | +8 | 67 |
 | +9 | 69 |
-| +10 | 71 |
 
 ## Yuvarlak Kalkan (`w:shield:2`)
 
@@ -125,7 +119,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1.
 | +7 | 76 |
 | +8 | 79 |
 | +9 | 82 |
-| +10 | 85 |
 
 **Nadir**
 
@@ -140,7 +133,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 10, kademe 1.
 | +7 | 76 |
 | +8 | 79 |
 | +9 | 82 |
-| +10 | 85 |
 
 ## Tunga Kalkanı (`u:tungakalkani`)
 
@@ -159,7 +151,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 12, kademe 1. 
 | +7 | 125 | 220 | 220 | 12 | 12 | 13 | 60 puan (%21) | 45 puan (%15,75) | 60 puan (%21) | 45 puan (%15,75) | %45 |
 | +8 | 134 | 240 | 240 | 14 | 14 | 15 | 65 puan (%22,75) | 50 puan (%17,5) | 65 puan (%22,75) | 50 puan (%17,5) | %50 |
 | +9 | 143 | 260 | 260 | 16 | 16 | 17 | 70 puan (%24,5) | 55 puan (%19,25) | 70 puan (%24,5) | 55 puan (%19,25) | %55 |
-| +10 | 152 | 280 | 280 | 18 | 18 | 19 | 75 puan (%26,25) | 60 puan (%21) | 75 puan (%26,25) | 60 puan (%21) | %60 |
 
 ## Büyük Kalkan (`w:shield:3`)
 
@@ -178,7 +169,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 16, kademe 1.
 | +7 | 97 |
 | +8 | 100 |
 | +9 | 103 |
-| +10 | 106 |
 
 **Nadir**
 
@@ -193,7 +183,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 16, kademe 1.
 | +7 | 97 |
 | +8 | 100 |
 | +9 | 103 |
-| +10 | 106 |
 
 ## Beyler Siperi (`u:beylersiperi`)
 
@@ -212,7 +201,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 21, kademe 2. 
 | +7 | 214 | 130 | 130 | %15 | %15 | %17 | Güç 102 |
 | +8 | 224 | 160 | 160 | %20 | %20 | %20 | Güç 104 |
 | +9 | 234 | 190 | 190 | %25 | %25 | %23 | Güç 106 |
-| +10 | 244 | 220 | 220 | %30 | %30 | %26 | Güç 108 |
 
 ## Badem Kalkan (`w:shield:4`)
 
@@ -231,7 +219,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 25, kademe 2.
 | +7 | 169 |
 | +8 | 175 |
 | +9 | 181 |
-| +10 | 187 |
 
 **Nadir**
 
@@ -246,7 +233,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 25, kademe 2.
 | +7 | 169 |
 | +8 | 175 |
 | +9 | 181 |
-| +10 | 187 |
 
 ## Sekizgen Kalkan (`w:shield:5`)
 
@@ -265,7 +251,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3.
 | +7 | 176 |
 | +8 | 182 |
 | +9 | 188 |
-| +10 | 194 |
 
 **Nadir**
 
@@ -280,7 +265,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 30, kademe 3.
 | +7 | 176 |
 | +8 | 182 |
 | +9 | 188 |
-| +10 | 194 |
 
 ## Büyük Badem Kalkan (`w:shield:6`)
 
@@ -299,7 +283,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 35, kademe 3.
 | +7 | 182 |
 | +8 | 188 |
 | +9 | 194 |
-| +10 | 200 |
 
 **Nadir**
 
@@ -314,7 +297,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 35, kademe 3.
 | +7 | 182 |
 | +8 | 188 |
 | +9 | 194 |
-| +10 | 200 |
 
 ## Sancak Muhafızı (`w:shield:6:1`)
 
@@ -333,7 +315,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 41, kademe 4. 
 | +7 | 365 | 5 | %20 | %20 | %10 | 30 puan (%10,5) | 30 puan (%10,5) |
 | +8 | 391 | 6 | %25 | %25 | %15 | 34 puan (%11,9) | 34 puan (%11,9) |
 | +9 | 417 | 7 | %30 | %30 | %20 | 38 puan (%13,3) | 38 puan (%13,3) |
-| +10 | 443 | 8 | %35 | %35 | %25 | 42 puan (%14,7) | 42 puan (%14,7) |
 
 **Nadir**
 
@@ -348,7 +329,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 41, kademe 4. 
 | +7 | 365 | 5 | %20 | %20 | %10 | 30 puan (%10,5) | 30 puan (%10,5) |
 | +8 | 391 | 6 | %25 | %25 | %15 | 34 puan (%11,9) | 34 puan (%11,9) |
 | +9 | 417 | 7 | %30 | %30 | %20 | 38 puan (%13,3) | 38 puan (%13,3) |
-| +10 | 443 | 8 | %35 | %35 | %25 | 42 puan (%14,7) | 42 puan (%14,7) |
 
 ## Levha Kalkan (`w:shield:7`)
 
@@ -367,7 +347,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 46, kademe 4.
 | +7 | 238 |
 | +8 | 246 |
 | +9 | 254 |
-| +10 | 262 |
 
 **Nadir**
 
@@ -382,7 +361,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 46, kademe 4.
 | +7 | 238 |
 | +8 | 246 |
 | +9 | 254 |
-| +10 | 262 |
 
 ## Gizli Ak Kalkan (`w:shield:7:1`)
 
@@ -401,7 +379,6 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5.
 | +7 | 250 |
 | +8 | 258 |
 | +9 | 266 |
-| +10 | 274 |
 
 **Nadir**
 
@@ -416,5 +393,4 @@ Kalkan. Sınıf: Savaşçı, Şifacı / Şaman. Kuşanma seviyesi 50, kademe 5.
 | +7 | 250 |
 | +8 | 258 |
 | +9 | 266 |
-| +10 | 274 |
 

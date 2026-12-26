@@ -3,6 +3,7 @@
 Bütün ölçümler yeni tohumlarla (TO=600, ek koşular TO=1200) baştan koşuldu: 287.302 savaş. Ölçüm sırasında oyun ayarı değişmedi.
 
 **Sonra Sv 20 altı düello kuralı (A64) kaldırıldı** (kullanıcı kararı). Sv 20 altındaki 51.256 düello aynı tohumlarla yeniden koşuldu ve `birlestir_kural.py` ile `ham` içine kondu; `ham.tar.xz` bugünkü hâldir. Sv 20 ve üstü değişmez: `duello kes` baştan sona yeniden koşuldu, birleşik dosyayla birebir aynı.
+**Sonra silah, kalkan ve zırhın artı sınırı +10'dan +9'a indi** (kullanıcı kararı; takı +3). +10 kullanan her deney aynı tohumlarla yeniden koşuldu (`kontrol/arti_siniri/isler.txt`, artı `dnacc 0 1 6` ve `dnbirim 0 1 6`; 41.836 satır, kontroller dahil) ve `birlestir_arti9.py` ile `ham` içine kondu. +10 kullanmayan 1.344 + 5.376 kontrol düellosu ve aynı deneylerin +5 satırları birebir aynı çıktı.
 Sonuç: `../../astra-devir/KORANT_ASTRA_DEVIR/08_DENGE_OLCUMU.md`.
 
 - `isler.txt`, `ek_isler.txt`, `ek2_kuyruk.txt`: koşulan deneyler. `bir.sh` tek parçayı koşturur (4 parça).
@@ -18,3 +19,5 @@ Karakter dökümü: `kontrol/Olc_dokum.cs` (`dokum` deneyi) her deney karakterin
 `kontrol/sicrama/`: Sv 19→20 ve 62→63 sıçramalarının sebebini ayıran deney (yetenek, zırh, nitelik, çarpan ayrı ayrı). Yalnız ölçüm kopyasında, oyunda değişiklik yok.
 
 `kontrol/sv20_kurali/`: kural kaldırılmadan önceki ham veri (`ham_kuralli`), aynı karakterlerle önce/sonra düellolar (`kk/ham`: `once_`, `sonra_` iyi normal; `eonce_`, `esonra_` eşsiz; `_duz` uzmanlık çifti çarpanı kapalı), ikinci hançer kuralı (A63, `z1040_factor`) kapatılmış deney (`kk2/ham`: `acik_`, `kapali_`). A63 yalnız deney kopyasında kapatıldı, oyunda duruyor. `metin_kural.py` eski şablonu (`a_kuralli.md`, `b_kuralli.md`, git geçmişinde) bugünkü `a.md` ve `b.md`ye çevirir.
+
+`kontrol/arti_siniri/`: sınır +10'ken ölçülen ham veri (`ham_arti10`), iş listesi ve ölçüm programı. `metin_arti9.py`, `metin_kural.py`den sonra çalışır; yorumları `yorum/`dan alır.

@@ -3,7 +3,7 @@
 ## 3.1 Dosyalar
 | Dosya | İçinde |
 |---|---|
-| `veri/esyalar.json` | 475 eşyanın her derecesi, her artısı, su verilmiş ve verilmemiş hâli: 11.224 satır |
+| `veri/esyalar.json` | 475 eşyanın her derecesi, her artısı, su verilmiş ve verilmemiş hâli: 10.240 satır |
 | `tablolar/esyalar/silahlar.csv`, `kalkanlar.csv`, `zirhlar.csv`, `takilar.csv` | Aynı bilgi tablo olarak |
 | `tablolar/esyalar/*_KATALOG.md` | Okunur katalog (su verilmemiş hâl) |
 | `tablolar/esyalar/esya_kaynaklari.csv` | Her eşyanın nereden düştüğü ve şansı |
@@ -84,7 +84,7 @@ Hiçbir eşya buz direnci, asa savunması ya da savunma delme vermez. Kurallarda
 | Zehir | Zehir | Zayıflığı olan yaratık yok |
 | Karışık element | yok | Dirence takılmaz |
 
-Efektin ek hasarı artıyla büyür: örneğin Sancak Palası +1'de 10, +10'da 100. Hesabı `02_SAVAS_KURALLARI.md` 2.8'dedir. Efekt silahın kendisine aittir; artı yükselince yeni efekt kazanılmaz.
+Efektin ek hasarı artıyla büyür: örneğin Sancak Palası +1'de 10, +9'da 90. Hesabı `02_SAVAS_KURALLARI.md` 2.8'dedir. Efekt silahın kendisine aittir; artı yükselince yeni efekt kazanılmaz.
 
 ## 3.7 Dereceler ve yan statlar
 | Derece | Zırhta değer çarpanı | Yan stat adedi |
@@ -95,7 +95,7 @@ Efektin ek hasarı artıyla büyür: örneğin Sancak Palası +1'de 10, +10'da 1
 
 Silah, kalkan, takı ve eşsizlerde değer tablodan gelir, derece ana değeri değiştirmez; yalnız yan stat adedini değiştirir.
 
-Yan stat havuzu: hız (kapalı), kritik, kritik hasarı, isabet, kilit direnci, güç yüzdesi (saldırı ve büyü), can yüzdesi, savunma yüzdesi. Bir eşyada aynı yan stat iki kez çıkmaz. **Hız askıda olduğu için yeni eşyada hiçbir kademede hız çıkmaz**; havuz fiilen 7 stattır. Değer = orta x (0,8 - 1,2). Eşya +3, +6 ve +9'a ulaşınca taşıdığı yan statlardan rastgele biri yeni bir zar kadar artar. Zarlar eşyanın kendi sayısından üretilir; aynı eşya her açılışta aynı değerleri gösterir.
+Yan stat havuzu: hız (kapalı), kritik, kritik hasarı, isabet, kilit direnci, güç yüzdesi (saldırı ve büyü), can yüzdesi, savunma yüzdesi. Bir eşyada aynı yan stat iki kez çıkmaz. **Hız askıda olduğu için yeni eşyada hiçbir kademede hız çıkmaz**; havuz fiilen 7 stattır. Değer = orta x (0,8 - 1,2). Eşya +3, +6 ve +9'a ulaşınca taşıdığı yan statlardan rastgele biri yeni bir zar kadar artar (takı +3'te durur, onda yalnız ilki olur). Zarlar eşyanın kendi sayısından üretilir; aynı eşya her açılışta aynı değerleri gösterir.
 
 Orta değerler (kademe 0-7):
 
@@ -126,7 +126,7 @@ Aynı sınıf ve kademenin zırhından 2, 4 ve 5 parça takınca bonus gelir; ü
 
 
 ## 3.9 Yükseltme
-En çok artı: silah, kalkan ve zırhta **+10**, takıda **+3**. Silah, kalkan ve zırh +1'den, takı +0'dan başlar.
+En çok artı: silah, kalkan ve zırhta **+9**, takıda **+3**. Silah, kalkan ve zırh +1'den, takı +0'dan başlar. Sınır 26 Aralık'ta +10'dan +9'a indi (kullanıcı kararı): +9 eşya yükseltilemez, bir sonraki artısı ve şansı gösterilmez. Eski kayıttaki +10 silah, kalkan ve zırh +9 sayılır ve kayıt açılınca +9 yazılır.
 
 | Hedef artı | Temel şans | Tav Közü ile | Taş adedi | Başarısız olursa |
 |---|---|---|---|---|
@@ -139,7 +139,6 @@ En çok artı: silah, kalkan ve zırhta **+10**, takıda **+3**. Silah, kalkan v
 | +7 | %45 | %54 | 3 | artı 1 düşer (muska korur) |
 | +8 | %35 | %42 | 5 | artı 1 düşer (muska korur) |
 | +9 | %25 | %30 | 8 | artı 1 düşer (muska korur) |
-| +10 | %15 | %18 | 12 | artı 1 düşer (muska korur) |
 
 - Tav Közü şansı 1,2 ile çarpar (en çok %100). Şans zaten %100 ise köz kullanılamaz.
 - Muska, başarısızlıkta artının düşmesini önler. Şimdiki artısı +5 ve altında olan eşyada kullanılamaz, çünkü o denemede düşme yoktur. Eşya hiçbir zaman kırılmaz.
@@ -147,7 +146,7 @@ En çok artı: silah, kalkan ve zırhta **+10**, takıda **+3**. Silah, kalkan v
 - **Sis havasında** (dünyanın hava durumu; savaş durumu değildir) şans, kendisinin %5'i kadar artar; artış en çok 3 puandır.
 - Ücret = yuvarla(40 x (kademe + 1) x (şimdiki artı + 1)² x derece payı (1 / 2 / 6)). Ork halkında (Kragmir) %10 indirim vardır. Her satırın ücreti `sonrakiArti.ucretAkce` alanındadır.
 - Taş türü eşyanın **derecesine** göredir: Standart Kaba, Nadir İnce, Eşsiz Usta bileği taşı ister. Taş yalnız parçalamadan, ganimetten, ödülden ve tüccardan gelir; **tozdan taş yapımı kaldırıldı**, oyunda toz diye bir malzeme yoktur.
-- `a:` zırhında ana değerlerin artı çarpanı: +0 dan +10'a 1 · 1,06 · 1,12 · 1,18 · 1,26 · 1,34 · 1,44 · 1,58 · 1,78 · 2,05 · 2,40. Öbür eşyalarda her artının değeri tabloda ayrı yazar.
+- `a:` zırhında ana değerlerin artı çarpanı: +0'dan +9'a 1 · 1,06 · 1,12 · 1,18 · 1,26 · 1,34 · 1,44 · 1,58 · 1,78 · 2,05. Öbür eşyalarda her artının değeri tabloda ayrı yazar.
 
 **Su verme kaldırıldı.** Oyuncu artık hiçbir eşyaya su veremez; bu işlemi **kurma**. Eskiden su verilmiş eşyalar değerlerini korur, bu yüzden veride `suVerilmis: true` satırları durur (ana değerleri x1,6; tablo değerli eşyalarda yalnız saldırı ya da büyü, savunma, zekâ ve element gücü, `a:` zırhında savunma ve büyü). Yeni oyuncuda böyle bir satır hiç kullanılmaz.
 

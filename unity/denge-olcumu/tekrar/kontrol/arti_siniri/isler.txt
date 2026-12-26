@@ -1,0 +1,14 @@
+dnpvp 12 - - DB=ust
+dnpvp 6 - _ara DB=ust DL=12,19,29,39,49,52,59,60,62
+dnfark 4 - - DB=normal10,ust
+dnfark 12 - _ek TO=1200 DB=normal10
+dnfark 4 - _n10e DR=essiz DB=normal10
+dnfark 12 - _n10e_ek TO=1200 DR=essiz DB=normal10
+dngrup 500 - - DB=ust
+dnpve 12 - - DB=ust
+dnpve 48 - _zor ZOR=1 DB=ust
+dnkac 8 - - X=1
+dnkac 8 - _sifir DK=sifir DS=cift
+esya 8 1 e X=1
+dnpvp 6 - _s20 DB=iyi,essiz DL=18,19,20,21
+dnfark 4 - _parca DB=esilah,etaki,ezirh

@@ -1,0 +1,4 @@
+- **Denge aynı kaldı.** Genel oranlarda en büyük fark <<zfark()>> puan. Dilimlerde en çok Sv 51–59'daki Sur oynadı (<<zs('sur','51–59')>>); kalan farklar ölçüm payının içinde.
+- **Dövüşler uzamadı.** Sv 56 ve üstünde ortalama hamle sayısı: <<tursay('ust','arti10')>> → <<tursay('ust',None)>>.
+- **Herkes biraz zayıfladı.** Sv 65'te en iyi eşsizlerle saldırı ya da büyü gücü uzmanlığa göre %3–12, savunma %7–9 düştü. Düşüş iki tarafta da olduğu için düello dengesi değişmedi.
+- **Zirvedeki normal eşyanın avantajı az geriledi:** <<zpr('hep')>> (tablodaki "Hepsi normal +9, takı +3" satırı).

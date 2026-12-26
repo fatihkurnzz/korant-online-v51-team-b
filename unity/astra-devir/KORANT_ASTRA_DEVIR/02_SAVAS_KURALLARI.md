@@ -88,7 +88,7 @@ Kaçma tutarsa vuruş hiç işlemez: hasar vermez, yan etkisi de olmaz. Şans 0 
 |---|---|---|---|
 | %5 | %5 kaçar | %0 | %0 |
 | %27 | %27 kaçar | %7 kaçar | %0 |
-| %59 (en çok: iki elde Çapulcu Dişi +10 ve Sıyrılma) | %59 kaçar | %39 kaçar | %9 kaçar |
+| %53 (en çok: iki elde Çapulcu Dişi +9 ve Sıyrılma) | %53 kaçar | %33 kaçar | %3 kaçar |
 
 **2. İşleyen savunma.**
 ```

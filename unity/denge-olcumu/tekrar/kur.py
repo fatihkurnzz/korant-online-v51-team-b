@@ -11,6 +11,15 @@ def ar2(y,ds): return rng([V['dil_'+b][q,y][0] for b in('iyi','essiz','ust') for
 def ar3(ys,ds): return rng([V['dil_'+b][q,y][0] for b in('iyi','essiz','ust') for q in ds for y in ys])
 def kayma(): return max(abs(int(100*Vk['pvp'][k][0]+.5)-int(100*Ve['pvp'][k][0]+.5)) for k in Vk['pvp'])
 def g(y): return y100(V['grup']['hep',y][0])
+_,Vz=yeni.tablolar('arti10') # artı sınırı +10'ken; aynı karakterler ve tohumlar
+def zs(y,dl=None): return (lambda f:f"{y100(f(Vz))} → {y100(f(V))}")(lambda v:(v['dil_ust'][dl,y] if dl else v['pvp']['ust',y])[0])
+X['ARTI9']=tb(['Eşsiz donanım, en yüksek artı','1–10','11–20','21–30','31–40','41–50','51–59','60–62','63–65','Hepsi'],[[ACK[y]]+[zs(y,q) for q in('1–10','11–20','21–30','31–40','41–50','51–59','60–62','63–65')]+[zs(y)] for y in Y])
+def zfark(): return max(abs(int(100*Vz['pvp']['ust',y][0]+.5)-int(100*V['pvp']['ust',y][0]+.5)) for y in Y)
+def zpr(k): return f"{y100(Vz['parca']['Hepsi normal +9, takı +3',k][0])} → {y100(V['parca']['Hepsi normal +9, takı +3',k][0])}"
+_ez,_en=oku('esya_e','arti10'),oku('esya_e')
+def esz(d_,a=1,b=65): f=lambda R:y100(ort([puan(r) for r in R if r['d']==d_ and a<=r['sv']<=b])); return f'{f(_ez)} → {f(_en)}'
+def tursay(b,e): q=[o['t'] for o in oku('dnpvp',e)+oku('dnpvp_ara',e) if o['b']==b and o['sv']>=56]; return f"{sum(q)/len(q):.0f}"
+ZIRHSAY=sum(1 for f in glob.glob('zz/ham/*.jsonl') for l in open(f) if l.strip())
 def gar(): return rng([V['grup']['hep',y][0] for y in Y if y not in('otaci','bozan')])
 W2=coz(['dnpvp_s20']); W3=coz(['dnpvp','dnpvp_ara','dnpvp_sicrama']); WK=coz(['dnpvp_duz63']); WZ=coz(['dnpvp_duz'])
 def s20(b,s,y): return y100(pay(W2,[b],[s],y))
@@ -34,7 +43,7 @@ def zr(b,k,y): return y100(P[b,65,y,k][0]/P[b,65,y,k][1])
 def t(y,tr,sv,e='1'):
     k=[q for q in TD if q[0]==y and q[1]==sv and q[2][:-2].rstrip('_')==tr and q[2][-1]==e][0]; return y100(TD[k][0]/TD[k][1])
 def tf(): f=lambda e:int(t('alaz','asa',65,e)[1:]); return f('1')-f('0')
-X['ONCESI']=tb(['']+[BA[b] for b in B],[[ACK[y]]+[f"%{int(100*Ve['pvp'][b,y][0]+.5)} → %{int(100*Vk['pvp'][b,y][0]+.5)}" for b in B] for y in Y])
+X['ONCESI']=tb(['']+['Eşsiz +10' if b=='ust' else BA[b] for b in B],[[ACK[y]]+[f"%{int(100*Ve['pvp'][b,y][0]+.5)} → %{int(100*Vk['pvp'][b,y][0]+.5)}" for b in B] for y in Y])
 # Sv 20 altı kuralının kaldırılması: aynı karakter ve tohum, önce -> sonra (kk/ham)
 import sys as _s; _s.path.insert(0,'kk'); import tablo2
 def k1(t,y): q=tablo2.o(t)[y]; assert len(q)==84,(t,y,len(q)); return y100(sum(q)/84)
@@ -127,4 +136,6 @@ if __name__=='__main__':
     ES=open('eski08.md').read(); du=ES[ES.index('### Eşsiz +5 ile normal +7'):ES.index('### Eşyada boşluklar')].rstrip()
     e1='- Sonucu: Boynuz Yay (Sv 15) Sv 20’den 65’e kadar en iyi ya da en iyiye eşit yay. Yalman Balta (Sv 27) Sv 40’tan 65’e kadar Zırh Yaran’ın en iyi silahı. Ocak Yaran Gürz (Sv 30) Sv 65’te Sur’un en iyisi.'
     assert du.count(e1)==1; du=du.replace(e1,'- Sonucu: Boynuz Yay (Sv 15) Sv 20’den 65’e kadar en iyi yay ya da onun en çok %8 gerisinde. Yalman Balta (Sv 27) Sv 40’tan 65’e kadar Zırh Yaran’ın en iyi silahı. Ocak Yaran Gürz (Sv 30) Sv 65’te bile Sur’un en iyi silahının yalnız %5 gerisinde.')
+    e2='Şanslar birebir aynı. +6’ya kadar'; assert du.count(e2)==1; du=du.replace(e2,'Silah, kalkan ve zırh +9’da, takı +3’te durur. Şanslar birebir aynı. +6’ya kadar')
+    for q,r in((' | +9 | +10 |\n',' | +9 |\n'),('| %35 | %25 | %15 |','| %35 | %25 |'),('|---|---|---|---|---|---|---|---|---|---|\n| Normal','|---|---|---|---|---|---|---|---|---|\n| Normal')): assert q in du,q; du=du.replace(q,r)
     M=doldur(open('a.md').read()+('' if YALNIZA else open('b.md').read().replace('@@DURAGAN@@',du))); open('08_yeni.md','w').write(M); print(len(M)); print(re.sub(r'(?m)^\|.*\n','',M[M.index('# B. '):]) if '# B. ' in M else '')

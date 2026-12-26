@@ -1,0 +1,1 @@
+- **Yükseltme anlamlı.** +5'ten +8'e çıkmak düelloyu <<ef('Hepsi +8')>> kazandırıyor. Baştan ayağa +9, Sv 11'den sonra neredeyse garanti. Sınır +10'dan +9'a inince yalnız silahını yükseltenin oranı <<esz('silaharti10')>>, yalnız zırhını yükselteninki <<esz('zirharti10')>> oldu; hepsini yükselteninki aynı kaldı (<<esz('arti10')>>).

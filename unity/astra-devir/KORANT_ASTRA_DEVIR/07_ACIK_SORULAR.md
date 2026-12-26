@@ -10,6 +10,7 @@ Bunlar veride **olduğu gibi** bırakıldı. Kendiliğinden düzeltme; kullanıc
 - **İskelet Kemer (`u:beykemeri`)** ve **Kurukafa Dizisi (`u:sos`)** artık +%50 saldırı değil **+%50 isabet** (`acc`) verir.
 - **İsabet** yalnız fiziksel vuruşa işler ve kaçınmanın tersidir: hedefin kaçınmasından düşer. Zararlı etkilerin tutma şansına artık eklenmez.
 - **Eşsiz takıların normal takılardan çok güçlü olması bilerek böyledir.** Kullanıcının kararı: güçlü kalacaklar, çünkü nadir olacaklar. Statlarını düşürme, seviye şartı koyma.
+- **Silah, kalkan ve zırh en fazla +9 olur** (eşsizler dahil). Takı +3 kalır. Eski kayıttaki +10 eşya +9'a iner. Son ana görevin (`m64`, "Taşa Kazınan Ad") hedefi de +10'dan +9'a indi, yoksa bitirilemezdi; ödülü aynı.
 
 ## Sorulacaklar
 

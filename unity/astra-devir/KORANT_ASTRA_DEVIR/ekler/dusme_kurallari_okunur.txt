@@ -467,6 +467,8 @@ V Kural_drops_stageUnits(V kendi, V[] girdi)
 // drops · 138
 V Kural_drops_itemSources(V kendi, V[] girdi)
 { b=arg0; g=arg1;
+    // Boss takılarının zayıf benzerleri henüz hiçbir yerden düşmez.
+    if (EsyaKatalogu.BenzerAsli(b.AsString(), out _) != null) return [];
     key = ((b + "|") + g);
     if (_drops_cache.has(key))
     {

@@ -22,7 +22,7 @@ def tablolar(eski=False):
         for o in oku(n,eski):
             for k in((n,o['b'],'hep'),(n,o['b'],o['sv']),(n,o['b'],o['a'])): F[k][0]+=puan(o); F[k][1]+=1
     r=lambda *k: F[k][0]/F[k][1] if k in F and F[k][1] else None
-    PR=(('Yalnız takı eşsiz +2','dnfark_parca','etaki'),('Yalnız silah eşsiz +5','dnfark_parca','esilah'),('Hepsi eşsiz +5','dnfark','essiz'),('Hepsi normal +10, takı +3','dnfark','normal10'),('Bir basamak geride (Nadir +5, takı +1)','dnfark','orta'))
+    PR=(('Yalnız takı eşsiz +2','dnfark_parca','etaki'),('Yalnız silah eşsiz +5','dnfark_parca','esilah'),('Hepsi eşsiz +5','dnfark','essiz'),('Hepsi normal +9, takı +3','dnfark','normal10'),('Bir basamak geride (Nadir +5, takı +1)','dnfark','orta'))
     X['PARCA']=tb(['Rakipten farkı','Hepsi','Sv 10','Sv 26','Sv 46','Sv 56','Sv 65'],[[a]+[y100(r(n,b,k)) for k in('hep',10,26,46,56,65)] for a,n,b in PR]+[['Yalnız zırh eşsiz +5','·','·','·','·',y100(r('dnfark_parca','ezirh',56)),y100(r('dnfark_parca','ezirh',65))]])
     V['parca']={(a,k):(r(n,b,k),F[n,b,k][1]) for a,n,b in PR for k in('hep',10,16,26,36,46,56,65)}
     V['n10e']={'n10e':(r('dnfark_n10e','normal10','hep'),1792)}; V['essizfark']={y:(r('dnfark','essiz',y),F['dnfark','essiz',y][1]) for y in Y}
@@ -32,7 +32,7 @@ def tablolar(eski=False):
             k=(o['y'],o['sv'],o['art'],o['sl'],o['km']); KC[k][0]+=puan(o); KC[k][1]+=1; dg[o['sl'],o['art']].add(o['dg'])
     kc=lambda *k: KC[k][0]/KC[k][1] if KC[k][1] else None
     KR=(('Kıymık Hançer (kaçınmasız)','normal','kendi'),('tek Çapulcu Dişi','tek','kendi'),('çift Çapulcu Dişi','cift','kendi'),('çift Çapulcu Dişi, rakipte İskelet Kemer','cift','iskelet'),('çift Çapulcu Dişi, rakipte isabet hiç yokmuş gibi','cift','sifir'))
-    X['KACINMA']=tb(['','Sv 56, +5','Sv 56, +10','Sv 65, +5','Sv 65, +10'],[[f'{AD[y]}: {a}']+[y100(kc(y,s,p,sl,km)) for s in(56,65) for p in(5,10)] for y in('agu','nisanci') for a,sl,km in KR])
+    X['KACINMA']=tb(['','Sv 56, +5','Sv 56, +9','Sv 65, +5','Sv 65, +9'],[[f'{AD[y]}: {a}']+[y100(kc(y,s,p,sl,km)) for s in(56,65) for p in(5,10)] for y in('agu','nisanci') for a,sl,km in KR])
     V['kac']={(y,a,s,p):(kc(y,s,p,sl,km),KC[y,s,p,sl,km][1]) for y in('agu','nisanci') for a,sl,km in KR for s in(56,65) for p in(5,10)}; V['_dg']={k:sorted(v) for k,v in dg.items()}
     AC=dd(list)
     for o in oku('dnacc',eski): AC[o['b'],'hep'].append(o['tp']); AC[o['b'],o['y']].append(o['tp']); AC[o['b'],o['sv']].append(o['tp'])
@@ -46,7 +46,7 @@ def tablolar(eski=False):
                     for k in((o['b'],y),)+((('hep',y),) if n=='dngrup' else ()): G[k][0]+=puan(o,w); G[k][1]+=1
                 if n=='dngrup': c=min(3,sum(y in('otaci','bozan') for y in me)); H[c][0]+=puan(o,w); H[c][1]+=1
     gr=lambda b,y: G[b,y][0]/G[b,y][1] if G[b,y][1] else None
-    X['GRUP']=tb(['','İyi normal','Eşsiz +10','İkisi birlikte'],[[ACK[y]]+[y100(gr(b,y)) for b in('iyi','ust','hep')] for y in sorted(Y,key=lambda y:-(gr('hep',y) or 0))])
+    X['GRUP']=tb(['','İyi normal','Eşsiz +9','İkisi birlikte'],[[ACK[y]]+[y100(gr(b,y)) for b in('iyi','ust','hep')] for y in sorted(Y,key=lambda y:-(gr('hep',y) or 0))])
     X['SIFACI']=tb(['Takımdaki şifacı sayısı','Kazanma'],[[('Hiç','Bir','İki','Üç ya da dört')[n],y100(H[n][0]/max(1,H[n][1]))] for n in range(4)]); V['grup']={(b,y):(gr(b,y),G[b,y][1]) for b in('iyi','ust','hep') for y in Y}; V['sifaci']={n:(H[n][0]/max(1,H[n][1]),H[n][1]) for n in range(4)}
     P=dd(lambda:[0,0,0,0.])
     for n in('dnpve','dnpve_zor','dnpve_benzer'):

@@ -36,7 +36,7 @@ def tablolar(eski=False):
     X['GUC65']=tb(['','Can','Savunma','İlk 3 hamlede','Uzun savaşta'],[[ACK[y]]+[bin_(g[y,65][k]) for k in('hp','def','ilk3','surekli')] for y in Y]); V['_hasar']={k:r['surekli'] for k,r in g.items()}; V['_g']=g
     V['_hasareski']={(r['y'],r['sv']):r['surekli'] for r in oku('kukla_eski',eski)}; V['_ksa']={(r['y'],r['sv']):r['surekli'] for r in oku('kukla_ksa',eski)}; V['_ksb']={(r['y'],r['sv']):r['surekli'] for r in oku('kukla_ksb',eski)}
     EE=oku('esya_e',eski); z=[]; V['esya']={}
-    for d,a in(('arti3','Hepsi +3'),('arti8','Hepsi +8'),('arti10','Hepsi +10'),('silaharti10','Yalnız silah +10'),('zirharti10','Yalnız zırh +10'),('standart','Nadir yerine Standart'),('takiarti0','Takılar +2 yerine +0'),('takisiz','Takı hiç yok'),('zirhsiz','Zırh hiç yok'),('kemer50','İskelet Kemer takınca'),('sv5ust','5 seviye üstün')):
+    for d,a in(('arti3','Hepsi +3'),('arti8','Hepsi +8'),('arti10','Hepsi +9'),('silaharti10','Yalnız silah +9'),('zirharti10','Yalnız zırh +9'),('standart','Nadir yerine Standart'),('takiarti0','Takılar +2 yerine +0'),('takisiz','Takı hiç yok'),('zirhsiz','Zırh hiç yok'),('kemer50','İskelet Kemer takınca'),('sv5ust','5 seviye üstün')):
         s=[a]
         for e in range(7):
             x=[puan(r) for r in EE if r['d']==d and ev(r['sv'])==e]; s.append(y100(ort(x))); 

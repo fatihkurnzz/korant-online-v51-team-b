@@ -6,6 +6,8 @@
 
 **Ölçümden sonra bir kural kaldırıldı:** Sv 20 altındaki düelloda hançer ve yayı yarıya indiren kural, senin isteğinle. Sv 20 altındaki <<bin_(YENIDEN)>> düellonun hepsi aynı karakterler ve tohumlarla yeniden koşuldu; aksi yazmayan bütün tablolar bugünkü hâldir. Sv 20 ve üstündeki düellolar değişmedi. Yaratık, takım, Kule, Ocak ve Taş Yemini savaşlarından 673 örnek önce ve sonra karşılaştırıldı, birebir aynı çıktı.
 
+**Sonra silah, kalkan ve zırhın sınırı +10'dan +9'a indi** (takı +3 kaldı), yine senin isteğinle. +10 kullanan her ölçüm aynı karakterler ve tohumlarla +9'da yeniden koştu (kontrollerle birlikte <<bin_(ZIRHSAY)>> savaş). Artısı +9'u geçmeyen savaşlar değişmedi; bu da ayrıca sınandı.
+
 - **A. Sınıflar ve eşyalar:** kurallar bir önceki ölçümle aynıydı, yani bu bağımsız bir tekrar.
 - **B. Öbür konular:** bir önceki ölçüm eski kurallarla yapılmıştı; bu sayılar bugünkü kurallarla yeni.
 
@@ -18,9 +20,10 @@
 - **Bire bir PvP'de denge seviyeye göre savruluyor.** Aynı uzmanlık bir dilimde %90, başka dilimde %10 kazanabiliyor.
 - **Boran Bilgesi her donanımda en zayıf** (düelloların <<ar('boran')>> kadarını kazanıyor). Takım savaşında ise en iyilerden (<<g('boran')>>).
 - **Zırh Yaran her donanımda ortalamanın üstünde** (<<ar('yaran')>>).
-- **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi <<h('iyi','sur')>> → <<h('essiz','sur')>> (+10'da <<h('ust','sur')>>), Alazcı <<h('iyi','alaz')>> → <<h('essiz','alaz')>>, Ağu Ustası <<h('iyi','agu')>> → <<h('essiz','agu')>>.
+- **Eşsiz donanım sıralamayı değiştiriyor:** Sur Bekçisi <<h('iyi','sur')>> → <<h('essiz','sur')>> (+9'da <<h('ust','sur')>>), Alazcı <<h('iyi','alaz')>> → <<h('essiz','alaz')>>, Ağu Ustası <<h('iyi','agu')>> → <<h('essiz','agu')>>.
 - **Bunu yapan eşsiz takı değil, eşsiz silah, kalkan ve zırh.** Herkese yalnız eşsiz takı verilince Sur'un oranı <<h('oe','sur')>> oluyor, sıralama pek değişmiyor.
 - **Sv 20 altındaki gizli kural kaldırıldı.** Ağu artık Sv 20'de birden fırlamıyor; yükselişi Sv 12–14 arasına kaydı (<<k1('sonra_12','agu')>>, <<k1('sonra_13','agu')>>, <<k1('sonra_14','agu')>>) ve Sv 14–19'da fazla güçlü (iyi normal donanımda <<arl('sonra','agu',range(14,20))>>). Zayıf olan Boran daha da geriledi.
+- **Artı sınırının +9'a inmesi dengeyi bozmadı.** En iyi eşsizlerle hiçbir uzmanlığın genel oranı <<zfark()>> puandan fazla oynamadı. En çok Sv 51–59'daki Sur düştü: <<zs('sur','51–59')>>. Yalnız silahını yükseltenin avantajı biraz azaldı: <<esz('silaharti10')>>.
 - **Denge iki yerde hâlâ tek seviyede dönüyor.** Sv 19'dan 20'ye geçen Nişancı <<k1('sonra_19','nisanci')>>'ten <<k1('sonra_20','nisanci')>>'e; Sv 62'den 63'e geçen Alazcı <<s63(62,'alaz')>>'den <<s63(63,'alaz')>>'e fırlıyor. Sebep, uzmanlık eşleşmelerine seviye seviye ayrı katsayı veren gizli tablo; yeni açılan yetenek değil (aşağıda sınandı).
 - **Yeni zayıf takılar sınıf dengesini bozmuyor.** Güçleri de istediğin sırada: Kırık < normal ≈ Eski < Onarılmış < eşsiz.
 - **Son kural değişiklikleri düelloyu biraz dengeledi, Boran'ı biraz zayıflattı** (B, Yeni kurallarla ne değişti).
@@ -31,7 +34,7 @@
 
 {{ONCESI}}
 
-> İlk sayı bir önceki ölçüm, ikincisi bu ölçüm. İki ölçüm de Sv 20 altı kuralı kaldırılmadan önce yapıldı. Kutu başına 588–1.134 düello, ±3–4 puan. Dilimlere bölünmüş 192 kutuda ortalama fark 3 puan, şans payını açıkça aşan yok.
+> İlk sayı bir önceki ölçüm, ikincisi bu ölçüm. İki ölçüm de Sv 20 altı kuralı kaldırılmadan ve artı sınırı +9'a inmeden önce yapıldı. Kutu başına 588–1.134 düello, ±3–4 puan. Dilimlere bölünmüş 192 kutuda ortalama fark 3 puan, şans payını açıkça aşan yok.
 
 ## Ölçülen donanımlar
 
@@ -41,7 +44,7 @@
 | Orta | Nadir +5 | Nadir +5 | Nadir +1 |
 | İyi normal | Nadir +7 | Nadir +7 | Nadir +2 |
 | Eşsiz +5 | Eşsiz +5 | Sv 55'ten sonra eşsiz +5, öncesinde Nadir +7 | Eşsiz +2 |
-| Eşsiz +10 | Eşsiz +10 | Sv 55'ten sonra eşsiz +10, öncesinde Nadir +10 | Eşsiz +3 |
+| Eşsiz +9 | Eşsiz +9 | Sv 55'ten sonra eşsiz +9, öncesinde Nadir +9 | Eşsiz +3 |
 
 - Her uzmanlığa, seviyesinde ve nitelik şartında takabildiği en iyi silah, kalkan ve takı seçildi. Rastgele yan statlar dahildir.
 - `03_ESYALAR.md` 3.11'de eşsiz sayılan 17 silah ve 8 aday "eşsiz" tarafına kondu.
@@ -70,7 +73,7 @@
 
 {{PVP_essiz}}
 
-### Eşsiz +10, seviye dilimlerine göre
+### Eşsiz +9, seviye dilimlerine göre
 
 {{PVP_ust}}
 
@@ -109,6 +112,17 @@ Düelloda Sv 20'nin altında hançer yetenekleri 0,45 (Sv 19'da 0,43), yay yeten
 - **Alazcı ve Boran zayıfladı.** Kural onlara fazladan hasar veriyordu; şimdi karşılarında daha güçlü bir Ağu da var.
 - **Genel denge ne düzeldi ne bozuldu.** Sv 12–19'da uzmanlıkların %50'den ortalama uzaklığı iyi normal donanımda <<sapma('')>>, eşsizde <<sapma('e')>> puan. Ezilen Ağu'nun yerini Büyücü aldı; Nişancı iyi normal donanımda hâlâ geride.
 
+### Artı sınırı +9 olunca ne değişti
+
+{{ARTI9}}
+
+> İlk sayı sınır +10'ken, ikincisi +9'ken. Aynı karakterler, aynı tohumlar; iki taraf da en iyi eşsiz donanımda ve en yüksek artıda. Kutu başına 84–168 düello, ±8–11 puan.
+
+- **Denge aynı kaldı.** Genel oranlarda en büyük fark <<zfark()>> puan. Dilimlerde en çok Sv 51–59'daki Sur oynadı (<<zs('sur','51–59')>>); kalan farklar ölçüm payının içinde.
+- **Dövüşler uzamadı.** Sv 56 ve üstünde ortalama hamle sayısı: <<tursay('ust','arti10')>> → <<tursay('ust',None)>>.
+- **Herkes biraz zayıfladı.** Sv 65'te en iyi eşsizlerle saldırı ya da büyü gücü uzmanlığa göre %3–12, savunma %7–9 düştü. Düşüş iki tarafta da olduğu için düello dengesi değişmedi.
+- **Zirvedeki normal eşyanın avantajı az geriledi:** <<zpr('hep')>> (tablodaki "Hepsi normal +9, takı +3" satırı).
+
 ### Sv 63'te dönen denge
 
 {{SIC63}}
@@ -134,18 +148,18 @@ Karakterler neredeyse aynı, eşyalar aynı. Değişen, oyunun düelloda gizlice
 > Rakip her zaman iyi normal donanımda (Nadir +7, takı +2), aynı seviyede. Satır başına <<nf()>>, seviye başına 1.024 düello, 16 ayrı rastgele eşya takımıyla; tek seviyelik sayılar ±5–8 puan. Kendi uzmanlığından rakip de dahil. Eşsiz zırh Sv 55'te başladığı için öncesi yok.
 
 - **Takı > silah ya da zırh.** Yalnız takısı eşsiz olan <<pr('Yalnız takı eşsiz +2','hep')>> kazanıyor. Bilerek böyle bırakılıyor.
-- **Normal +10, eşsiz +5'i yakalayamıyor:** baştan ayağa Nadir +10 ve takı +3 giyen, eşsiz +5 ve takı +2 giyene karşı yalnız <<y100(V['n10e']['n10e'][0])>> kazandı.
+- **Normal +9, eşsiz +5'i yakalayamıyor:** baştan ayağa Nadir +9 ve takı +3 giyen, eşsiz +5 ve takı +2 giyene karşı yalnız <<y100(V['n10e']['n10e'][0])>> kazandı.
 - **Boran eşyayla kurtulmuyor.** Hepsi eşsizken bile "iyi normal" rakiplere karşı <<y100(V['essizfark']['boran'][0])>>; öbür uzmanlıkların hepsi %99–100.
 
 ## Çapulcu Dişi, kaçınma ve isabet
 
 {{KACINMA}}
 
-> Suikastçı'nın ve rakibin geri kalan donanımı eşsiz. Kutu başına 56 düello, ±13 puan. İlk satır kaçınması yalnız Sıyrılma'dan (%5) gelen hâlidir. Çift Çapulcu Dişi'nin kaçınması +5'te %31, +10'da %59'dur (Sıyrılma dahil).
+> Suikastçı'nın ve rakibin geri kalan donanımı eşsiz. Kutu başına 56 düello, ±13 puan. İlk satır kaçınması yalnız Sıyrılma'dan (%5) gelen hâlidir. Çift Çapulcu Dişi'nin kaçınması +5'te %31, +9'da %53'tür (Sıyrılma dahil).
 
-- **Çift Çapulcu Dişi güçlü ama her şeyi ezmiyor.** Sv 56'da Nişancı'yı <<kc2('nisanci','Kıymık Hançer (kaçınmasız)',56)>>'ten <<kc2('nisanci','çift Çapulcu Dişi',56)>>'a çıkarıyor. Sv 65'te Ağu'da <<kc2('agu','çift Çapulcu Dişi',65)>>, Nişancı'da <<kc2('nisanci','çift Çapulcu Dişi',65)>>.
+- **Çift Çapulcu Dişi güçlü ama her şeyi ezmiyor.** Sv 56'da Nişancı'yı <<kc2('nisanci','Kıymık Hançer (kaçınmasız)',56)>>'ten <<kc2('nisanci','çift Çapulcu Dişi',56)>> aralığına çıkarıyor. Sv 65'te Ağu'da <<kc2('agu','çift Çapulcu Dişi',65)>>, Nişancı'da <<kc2('nisanci','çift Çapulcu Dişi',65)>>.
 - **Kaçınmayı isabet frenliyor.** Rakipte isabet olmasaydı aynı Suikastçı <<kcs()>> kazanırdı.
-- **İsabet beklenenden bol.** Eşsiz donanımda toplam isabet ortalama +5'te <<ac('essiz')>>, +10'da <<ac('ust')>>. Bu yüzden Sv 56'da eşsiz +10 giyen Savaşçı, iki Çapulcu Dişi'nin %59 kaçınmasını çoğu zaman tamamen siliyor.
+- **İsabet beklenenden bol.** Eşsiz donanımda toplam isabet ortalama +5'te <<ac('essiz')>>, +9'da <<ac('ust')>>. Bu yüzden Sv 56'da eşsiz +9 giyen Savaşçı, iki Çapulcu Dişi'nin %53 kaçınmasını çoğu zaman tamamen siliyor.
 - **İskelet Kemer ayrıca fark yaratmadı.** Rakip onu takınca Suikastçı'nın oranı neredeyse aynı kalıyor; çünkü rakibin zaten yeterince isabeti var ve daha faydalı bir kemerden oluyor.
 
 ## Yeni zayıf takılar: Kırık, Eski, Onarılmış
